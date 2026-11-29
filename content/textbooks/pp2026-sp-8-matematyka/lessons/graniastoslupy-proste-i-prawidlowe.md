@@ -1,0 +1,231 @@
+---
+title: "Graniastosłupy proste i prawidłowe: budowa i przekątne"
+requirements: ["kl7-8.3.12", "kl7-8.3.4"]
+minutes: 45
+status: szkic
+goals:
+  - 'odróżnisz graniastosłup prosty od graniastosłupa prawidłowego i uzasadnisz różnicę na przykładach,'
+  - 'wskażesz przekątną podstawy, przekątną ściany bocznej oraz przekątną całej bryły,'
+  - 'wyprowadzisz wzór na przekątną sześcianu i obliczysz przekątne graniastosłupów za pomocą twierdzenia Pitagorasa.'
+keywords: [graniastosłup prosty, graniastosłup prawidłowy, wielokąt foremny, przekątna podstawy, przekątna ściany bocznej, przekątna graniastosłupa, przekątna sześcianu]
+---
+
+## Pudełko czekolady, ołówek i karton mleka
+
+Rozejrzyj się po biurku albo po kuchennej półce. Karton mleka, niezastrugany sześciokątny ołówek, trójkątna tuba po szwajcarskiej czekoladzie i kostka do gry – wszystkie te przedmioty mają wspólną cechę geometryczną. Jeśli przyjrzysz się im uważnie, każdy ma **dwie jednakowe, równoległe podstawy** oraz **ściany boczne będące prostokątami**.
+
+Co ciekawe, trójkątne pudełko z czekoladą prawie zawsze **leży** na stole na prostokątnej ścianie. Mimo to jego podstawami nadal są dwa jednakowe trójkąty po bokach, a nie prostokąt dotykający blatu! W geometrii o tym, co jest podstawą graniastosłupa, nie decyduje to, jak bryła stoi, lecz jej budowa. Dziś uporządkujemy rodzinę graniastosłupów i nauczymy się znajdować najdłuższe odcinki ukryte w ich wnętrzu – czyli **przekątne**.
+
+## Graniastosłup prosty kontra graniastosłup prawidłowy
+
+W klasie VIII spotykasz dwa blisko brzmiące określenia: **graniastosłup prosty** oraz **graniastosłup prawidłowy**. Różnica między nimi jest bardzo konkretna i często pojawia się w zadaniach testowych.
+
+```callout
+kind: definicja
+title: Graniastosłup prosty i graniastosłup prawidłowy
+text: '**Graniastosłup prosty** to wielościan, który ma dwie przystające (identyczne) i równoległe podstawy będące dowolnymi wielokątami, a wszystkie jego krawędzie boczne są prostopadłe do podstaw – dzięki temu każda ściana boczna jest prostokątem. **Graniastosłup prawidłowy** to graniastosłup prosty, którego podstawą jest **wielokąt foremny** (taki, który ma wszystkie boki równe i wszystkie kąty równe).'
+```
+
+Każdy graniastosłup prawidłowy jest więc graniastosłupem prostym, ale **nie każdy graniastosłup prosty jest prawidłowy**. Aby sprawdzić, czy graniastosłup prosty zasługuje na miano prawidłowego, spójrz wyłącznie na kształt jego podstawy:
+
+- **trójkąt równoboczny** – wszystkie trzy boki równe i kąty po $60^\circ$ → **graniastosłup prawidłowy trójkątny**,
+- **kwadrat** – wszystkie cztery boki równe i kąty po $90^\circ$ → **graniastosłup prawidłowy czworokątny** (jego szczególnym przypadkiem jest **sześcian**, w którym dodatkowo wysokość równa się krawędzi podstawy),
+- **sześciokąt foremny** – sześć równych boków i sześć kątów po $120^\circ$ → **graniastosłup prawidłowy sześciokątny**.
+
+```callout
+kind: uwaga
+title: Najczęstsze pułapki na sprawdzianie!
+text: 'Prostopadłościan o podstawie prostokąta $4\ \text{cm} \times 7\ \text{cm}$ jest graniastosłupem **prostym**, ale **nie jest prawidłowy** – prostokąt ma równe kąty, lecz różne boki. Z kolei graniastosłup prosty o podstawie rombu o kątach $60^\circ$ i $120^\circ$ ma wszystkie boki podstawy równe, ale jego kąty są różne – więc też **nie jest prawidłowy**! Wielokąt foremny musi spełniać **oba** warunki naraz.'
+```
+
+W każdym graniastosłupie prawidłowym wszystkie ściany boczne są **identycznymi (przystającymi) prostokątami** o wymiarach $a \times H$, gdzie $a$ to krawędź podstawy, a $H$ to wysokość bryły (równa długości krawędzi bocznej). Zobacz zestawienie trzech najważniejszych graniastosłupów prawidłowych:
+
+| rodzaj graniastosłupa prawidłowego | kształt podstawy | liczba ścian bocznych | liczba wszystkich ścian | liczba krawędzi | liczba wierzchołków |
+|---|---|---:|---:|---:|---:|
+| trójkątny ($n = 3$) | trójkąt równoboczny | $3$ | $5$ | $9$ | $6$ |
+| czworokątny ($n = 4$) | kwadrat | $4$ | $6$ | $12$ | $8$ |
+| sześciokątny ($n = 6$) | sześciokąt foremny | $6$ | $8$ | $18$ | $12$ |
+| ogólny ($n$-kątny) | $n$-kąt foremny | $n$ | $n + 2$ | $3n$ | $2n$ |
+
+## Trzy rodzaje przekątnych – nie pomyl ich!
+
+Wyobraź sobie swój pokój jako wielki prostopadłościan. Między jego rogami można rozciągnąć trzy zupełnie różne rodzaje napiętych sznurków – czyli **przekątnych**:
+
+1. **Przekątna podstawy ($d_p$)** – leży płasko na podłodze (albo na suficie) i łączy dwa niesąsiednie wierzchołki podstawy.
+2. **Przekątna ściany bocznej ($d_b$)** – biegnie ukośnie po jednej z pionowych ścian pokoju.
+3. **Przekątna graniastosłupa / bryły ($D$)** – przecina **powietrze w środku pokoju**! Łączy wierzchołek jednej podstawy z wierzchołkiem drugiej podstawy, które nie leżą na jednej ścianie.
+
+Spójrz na schemat prostopadłościanu poniżej. Wewnątrz bryły ukryty jest pionowy trójkąt prostokątny utworzony przez przekątną podstawy $d_p$, krawędź boczną $H$ oraz przekątną całej bryły $D$:
+
+```text
+          G-----------------F
+         /|                /|
+        / |               / |
+       H-----------------E  |
+       |  |  D (bryly)   |  |  H (wysokosc)
+       |  |    .         |  |
+       |  C----|---------+--B
+       | /   .  dp (podst.)/
+       |/  .             |/
+       D-----------------A
+
+  Trojkat prostokatny w srodku bryly:
+  przyprostokatne: dp (na podlodze) i H (pionowo w gore)
+  przeciwprostokatna: D (przekatna bryly, np. od D do F)
+```
+
+```callout
+kind: ciekawostka
+title: Który graniastosłup nie ma żadnej przekątnej bryły?
+text: '**Graniastosłup trójkątny!** W trójkącie każde dwa wierzchołki leżą na wspólnym boku, więc trójkąt nie ma przekątnych. Dlatego dowolne dwa wierzchołki leżące w różnych podstawach graniastosłupa trójkątnego należą do jednej ze ścian bocznych – każdy taki odcinek jest albo krawędzią boczną, albo przekątną ściany bocznej.'
+```
+
+## Skąd się bierze wzór na przekątną sześcianu d = a√3?
+
+Nie trzeba uczyć się wzoru na przekątną sześcianu na pamięć – wystarczy dwa razy użyć twierdzenia Pitagorasa. Przejdź przez trzy proste kroki.
+
+```steps
+title: Wyprowadzenie przekątnej sześcianu o krawędzi a
+steps:
+  - icon: '1'
+    title: 'Krok 1: przekątna podłogi (podstawy)'
+    text: 'Podstawa sześcianu to kwadrat o boku $a$. Jej przekątna $d_p$ jest przeciwprostokątną trójkąta prostokątnego o przyprostokątnych $a$ i $a$: $d_p^2 = a^2 + a^2 = 2a^2$, stąd $d_p = a\sqrt{2}$.'
+  - icon: '2'
+    title: 'Krok 2: pionowy trójkąt wewnątrz sześcianu'
+    text: 'Pionowa krawędź boczna o długości $a$ stoi pod kątem prostym do podłogi, więc tworzy kąt $90^\circ$ z przekątną podłogi $d_p = a\sqrt{2}$. Przekątna sześcianu $d$ jest przeciwprostokątną tego trójkąta.'
+  - icon: '3'
+    title: 'Krok 3: drugi raz twierdzenie Pitagorasa'
+    text: 'Liczymy: $d^2 = d_p^2 + a^2 = (a\sqrt{2})^2 + a^2 = 2a^2 + a^2 = 3a^2$. Wyciągamy pierwiastek (ponieważ $a > 0$): $d = \sqrt{3a^2} = a\sqrt{3}$!'
+done: 'Wzór gotowy: w sześcianie o krawędzi a przekątna ściany ma długość a√2, a przekątna bryły – a√3.'
+```
+
+```callout
+kind: zapamietaj
+title: Przekątne w sześcianie i prostopadłościanie
+text: 'W **sześcianie** o krawędzi $a$: przekątna ściany to $d_p = a\sqrt{2}$, a przekątna całej bryły to **$d = a\sqrt{3}$**. W dowolnym **prostopadłościanie** o krawędziach $a, b, c$ te same dwa twierdzenia Pitagorasa dają wzór **$D = \sqrt{a^2 + b^2 + c^2}$**.'
+```
+
+### Przykład 1 – prostopadłościan z dwiema trójkami pitagorejskimi
+
+Prostopadłościan ma krawędzie długości $a = 3\ \text{cm}$, $b = 4\ \text{cm}$ oraz wysokość $c = 12\ \text{cm}$. Oblicz długość przekątnej podstawy $d_p$ oraz przekątnej całej bryły $D$.
+
+1. **Przekątna podstawy ($d_p$):** podstawa to prostokąt $3\ \text{cm} \times 4\ \text{cm}$, więc
+   $$d_p = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5\ \text{cm}.$$
+2. **Przekątna bryły ($D$):** w pionowym trójkącie prostokątnym mamy przyprostokątne $d_p = 5\ \text{cm}$ oraz $c = 12\ \text{cm}$, stąd
+   $$D = \sqrt{5^2 + 12^2} = \sqrt{25 + 144} = \sqrt{169} = 13\ \text{cm}.$$
+
+Zauważ, że bezpośredni wzór daje dokładnie to samo: $D = \sqrt{3^2 + 4^2 + 12^2} = \sqrt{9 + 16 + 144} = \sqrt{169} = 13\ \text{cm}$.
+
+### Przykład 2 – dwie przekątne w graniastosłupie sześciokątnym
+
+W **graniastosłupie prawidłowym sześciokątnym** podstawa to sześciokąt foremny o boku $a$. Sześciokąt foremny dzieli się na $6$ trójkątów równobocznych o boku $a$, więc ma **dwa rodzaje przekątnych podstawy**:
+- **dłuższą przekątną podstawy** (przechodzi przez środek sześciokąta): $d_{\text{dł}} = 2a$,
+- **krótszą przekątną podstawy** (dwie wysokości trójkąta równobocznego): $d_{\text{kr}} = a\sqrt{3}$.
+
+Dlatego graniastosłup prawidłowy sześciokątny ma także **dwie długości przekątnych bryły** – najdłuższą (nad przekątną $2a$) oraz krótszą (nad przekątną $a\sqrt{3}$)! Na przykład dla $a = 3\ \text{cm}$ i $H = 8\ \text{cm}$ dłuższa przekątna podstawy wynosi $2 \cdot 3 = 6\ \text{cm}$, więc najdłuższa przekątna bryły ma długość:
+$$D = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = 10\ \text{cm}.$$
+
+## Poćwicz wyobraźnię przestrzenną
+
+```match
+title: Połącz opis graniastosłupa z jego własnością lub nazwą
+pairs:
+  - { left: 'Graniastosłup prosty o podstawie kwadratu', right: 'Graniastosłup prawidłowy czworokątny' }
+  - { left: 'Graniastosłup prosty o podstawie rombu o kącie 60°', right: 'Graniastosłup prosty (nieprawidłowy)' }
+  - { left: 'Graniastosłup prawidłowy o 18 krawędziach', right: 'Graniastosłup prawidłowy sześciokątny' }
+  - { left: 'Graniastosłup bez przekątnych bryły', right: 'Graniastosłup trójkątny' }
+  - { left: 'Sześcian o krawędzi 7 cm', right: 'Przekątna bryły wynosi 7√3 cm' }
+```
+
+```reveal
+title: Zadanie 1 – czy parasolka zmieści się w walizce?
+prompt: 'Walizka ma kształt prostopadłościanu o wymiarach wewnętrznych $30\ \text{cm} \times 40\ \text{cm} \times 60\ \text{cm}$. Czy zmieści się w niej sztywna składana parasolka o długości $75\ \text{cm}$? Sprawdź najpierw, czy wejdzie płasko na dnie, potem po przekątnej większej ściany, a na końcu po przekątnej całej walizki!'
+hint: 'Porównaj kwadrat długości parasolki ($75^2$) z kwadratami kolejnych przekątnych – nie musisz nawet wyciągać przybliżonych pierwiastków!'
+answer: |
+  Obliczamy kwadrat długości parasolki: $75^2 = 5625$.
+  - **Na dnie ($30 \times 40$):** $d_p = \sqrt{30^2 + 40^2} = \sqrt{900 + 1600} = \sqrt{2500} = 50\ \text{cm}$. Za krótko!
+  - **Po przekątnej największej ściany ($40 \times 60$):** $d_b^2 = 40^2 + 60^2 = 1600 + 3600 = 5200 < 5625$ ($d_b \approx 72{,}1\ \text{cm}$). Nadal za krótko!
+  - **Po przekątnej całej bryły:** $D^2 = d_p^2 + 60^2 = 50^2 + 60^2 = 2500 + 3600 = 6100$. Ponieważ $6100 > 5625$, mamy $D = \sqrt{6100} = 10\sqrt{61} \approx 78{,}1\ \text{cm} > 75\ \text{cm}$.
+
+  **Odpowiedź:** Tak! Parasolka **zmieści się** w walizce, jeśli ułożysz ją ukośnie wzdłuż przekątnej całej bryły.
+```
+
+```reveal
+title: Zadanie 2 – od przekątnej sześcianu do sumy krawędzi
+prompt: 'Przekątna sześcianu ma długość $d = 5\sqrt{3}\ \text{cm}$. Oblicz długość krawędzi tego sześcianu, długość przekątnej jego ściany oraz sumę długości wszystkich jego krawędzi.'
+hint: 'Porównaj zapis $d = 5\sqrt{3}\ \text{cm}$ ze wzorem $d = a\sqrt{3}$. Ile krawędzi ma sześcian?'
+answer: |
+  - Ze wzoru $d = a\sqrt{3}$ od razu otrzymujemy $a\sqrt{3} = 5\sqrt{3}$, czyli **$a = 5\ \text{cm}$**.
+  - Przekątna ściany (kwadratu o boku $5\ \text{cm}$): **$d_p = 5\sqrt{2}\ \text{cm}$**.
+  - Sześcian ma $12$ jednakowych krawędzi, więc ich suma wynosi $12 \cdot 5\ \text{cm} = \mathbf{60\ \text{cm}}$.
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Quiz: graniastosłupy proste, prawidłowe i ich przekątne'
+questions:
+  - question: 'Która z wymienionych brył JEST graniastosłupem prawidłowym?'
+    options:
+      - text: 'Graniastosłup prosty, którego podstawą jest trójkąt równoboczny'
+        correct: true
+      - text: 'Graniastosłup prosty, którego podstawą jest romb o kątach 60° i 120°'
+        feedback: 'Romb o takich kątach nie jest wielokątem foremnym – ma różne kąty.'
+      - text: 'Prostopadłościan o wymiarach 4 cm × 5 cm × 10 cm'
+        feedback: 'Prostokąt 4 cm × 5 cm nie ma wszystkich boków równych, więc nie jest wielokątem foremnym.'
+      - text: 'Graniastosłup prosty, którego podstawą jest trójkąt prostokątny równoramienny'
+        feedback: 'Taki trójkąt nie jest równoboczny – ma dwa różne rodzaje boków i kątów.'
+    explanation: 'Graniastosłup prawidłowy musi być prosty i mieć w podstawie wielokąt foremny – tutaj jest nim trójkąt równoboczny.'
+  - question: 'Ile ścian, krawędzi i wierzchołków ma graniastosłup prawidłowy pięciokątny?'
+    options:
+      - text: '7 ścian, 15 krawędzi, 10 wierzchołków'
+        correct: true
+      - text: '6 ścian, 10 krawędzi, 6 wierzchołków'
+        feedback: 'To są liczby dla ostrosłupa pięciokątnego, a nie graniastosłupa!'
+      - text: '7 ścian, 10 krawędzi, 15 wierzchołków'
+        feedback: 'Liczba krawędzi i wierzchołków została zamieniona miejscami: krawędzi jest 3n, a wierzchołków 2n.'
+      - text: '5 ścian, 15 krawędzi, 10 wierzchołków'
+        feedback: 'Graniastosłup ma 5 ścian bocznych oraz 2 podstawy, czyli razem 7 ścian.'
+    explanation: 'Dla podstawy pięciokątnej (n = 5): ścian jest n + 2 = 7, krawędzi 3n = 15, a wierzchołków 2n = 10.'
+  - question: 'Krawędź sześcianu ma długość 6 cm. Jaką długość ma przekątna tego sześcianu?'
+    options:
+      - text: '$6\sqrt{3}\ \text{cm}$'
+        correct: true
+      - text: '$6\sqrt{2}\ \text{cm}$'
+        feedback: 'To długość przekątnej jednej ściany sześcianu, a nie przekątnej całej bryły.'
+      - text: '$18\ \text{cm}$'
+        feedback: 'Przekątna sześcianu to $a\sqrt{3}$, a nie $3a$.'
+      - text: '$12\ \text{cm}$'
+        feedback: 'Sprawdź wzór: $d = \sqrt{6^2 + 6^2 + 6^2} = \sqrt{108} = 6\sqrt{3}\ \text{cm}$.'
+    explanation: 'Przekątna sześcianu o krawędzi $a$ ma długość $a\sqrt{3}$, więc dla $a = 6\ \text{cm}$ otrzymujemy $6\sqrt{3}\ \text{cm}$.'
+  - question: 'Podstawą graniastosłupa prawidłowego czworokątnego jest kwadrat o boku 5 cm, a wysokość bryły wynosi 10 cm. Jaką długość ma przekątna bryły?'
+    options:
+      - text: '$5\sqrt{6}\ \text{cm}$'
+        correct: true
+      - text: '$5\sqrt{5}\ \text{cm}$'
+        feedback: 'To przekątna ściany bocznej: $\sqrt{5^2 + 10^2} = \sqrt{125} = 5\sqrt{5}\ \text{cm}$.'
+      - text: '$15\ \text{cm}$'
+        feedback: 'W twierdzeniu Pitagorasa dodajemy kwadraty boków, a nie same boki.'
+      - text: '$10\sqrt{2}\ \text{cm}$'
+        feedback: 'Policz jeszcze raz: $d_p = 5\sqrt{2}$, więc $D^2 = (5\sqrt{2})^2 + 10^2 = 50 + 100 = 150$.'
+    explanation: 'Przekątna podstawy to $d_p = 5\sqrt{2}\ \text{cm}$. Stąd $D = \sqrt{(5\sqrt{2})^2 + 10^2} = \sqrt{50 + 100} = \sqrt{150} = \sqrt{25 \cdot 6} = 5\sqrt{6}\ \text{cm}$.'
+  - question: 'Najdłuższa przekątna graniastosłupa prawidłowego sześciokątnego o krawędzi podstawy 4 cm i wysokości 6 cm ma długość:'
+    options:
+      - text: '$10\ \text{cm}$'
+        correct: true
+      - text: '$2\sqrt{13}\ \text{cm}$'
+        feedback: 'To przekątna ściany bocznej ($\sqrt{4^2 + 6^2} = \sqrt{52} = 2\sqrt{13}$), a nie bryły!'
+      - text: '$14\ \text{cm}$'
+        feedback: 'Nie dodajemy po prostu $2a + H$, tylko korzystamy z twierdzenia Pitagorasa.'
+      - text: '$2\sqrt{21}\ \text{cm}$'
+        feedback: 'To długość krótszej przekątnej bryły (nad przekątną podstawy $4\sqrt{3}$), a pytanie dotyczy najdłuższej.'
+    explanation: 'Najdłuższa przekątna sześciokąta foremnego ma długość $2a = 8\ \text{cm}$. Z Pitagorasa: $D = \sqrt{8^2 + 6^2} = \sqrt{64 + 36} = \sqrt{100} = 10\ \text{cm}$.'
+```
+
+## Podsumowanie
+
+- **Graniastosłup prosty** ma dwie przystające, równoległe podstawy (dowolne wielokąty) oraz ściany boczne będące prostokątami prostopadłymi do podstaw.
+- **Graniastosłup prawidłowy** to graniastosłup prosty z **wielokątem foremnym** w podstawie (trójkątem równobocznym, kwadratem albo sześciokątem foremnym).
+- W graniastosłupie odróżniamy **przekątną podstawy ($d_p$)**, **przekątną ściany bocznej ($d_b$)** oraz **przekątną bryły ($D$)**, która biegnie przez wnętrze i tworzy trójkąt prostokątny z $d_p$ oraz wysokością $H$.
+- Przekątna sześcianu o krawędzi $a$ wynosi **$d = a\sqrt{3}$**, a przekątna prostopadłościanu o krawędziach $a, b, c$ wynosi **$D = \sqrt{a^2 + b^2 + c^2}$**.
+- Graniastosłup trójkątny nie ma przekątnych bryły, natomiast graniastosłup prawidłowy sześciokątny ma aż dwie ich długości – krótszą (nad $a\sqrt{3}$) i dłuższą (nad $2a$).

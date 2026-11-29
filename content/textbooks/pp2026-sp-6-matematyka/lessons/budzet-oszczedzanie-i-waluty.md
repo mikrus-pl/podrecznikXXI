@@ -1,0 +1,241 @@
+---
+title: "Budżet, oszczędzanie, wymiana walut i paragony"
+requirements: ["kl4-6.2.13", "kl4-6.5.1"]
+minutes: 45
+status: szkic
+goals:
+  - 'ułożysz prosty budżet (przychody, wydatki, oszczędności) i policzysz, ile czasu zajmie uzbieranie na cel,'
+  - 'odczytasz tabelę kursów walut w kantorze bez mylenia kolumn KUPNO i SPRZEDAŻ,'
+  - 'przeliczysz kwoty w euro (EUR), dolarach (USD) i koronach czeskich (CZK) w obie strony,'
+  - 'sprawdzisz poprawność paragonu z masą towaru, ceną jednostkową, rabatem i resztą.'
+keywords: [budżet, przychód, wydatek, oszczędzanie, kantor, kurs kupna, kurs sprzedaży, waluta, paragon]
+---
+
+## Skarbonka, wakacyjny wyjazd i paragon ze sklepu
+
+Kuba marzy o nowej deskorolce za **$320\ \text{zł}$** i zastanawia się, jak szybko uzbiera brakującą kwotę z kieszonkowego. W wakacje jego rodzina jedzie na kilka dni do Czech i w kantorze widzi na tablicy przy koronie czeskiej i euro aż **dwie różne liczby**: *Kupno* i *Sprzedaż*. A po drodze kupuje jabłka i ser na wagę, dostając długi paragon z ułamkami kilogramów.
+
+Wszystkie te sytuacje łączą jedno: **świadome zarządzanie pieniędzmi**. Pokażemy krok po kroku, jak czytać liczby na paragonie, w budżecie i na tablicy kantoru, żeby nigdy nie dać się zaskoczyć.
+
+## Budżet i oszczędzanie na cel
+
+```callout
+kind: definicja
+title: Z czego składa się budżet?
+text: |-
+  **Budżet** to uporządkowany plan finansowy na dany okres (np. miesiąc), który zestawia:
+  - **przychody** – wszystkie pieniądze, które otrzymujesz (kieszonkowe, prezent, sprzedaż nieużywanej gry),
+  - **wydatki** – pieniądze, które wydajesz (bilet, przekąski, prezenty, drobne zakupy),
+  - **oszczędności (nadwyżkę)** – różnicę między przychodami a wydatkami, którą odkładasz na większy cel lub na nieprzewidziane sytuacje.
+```
+
+Zobacz, jak Kuba zaplanował swój miesięczny budżet w tabeli:
+
+| Kategoria | Pozycja | Kwota |
+|---|---|---:|
+| **Przychody** | Kieszonkowe | $120{,}00\ \text{zł}$ |
+| | Pomoc dziadkom w ogrodzie | $40{,}00\ \text{zł}$ |
+| **Razem przychody** | | **$160{,}00\ \text{zł}$** |
+| **Wydatki** | Bilet do kina | $28{,}00\ \text{zł}$ |
+| | Przekąski ze znajomymi | $32{,}00\ \text{zł}$ |
+| | Prezent urodzinowy dla kolegi | $25{,}00\ \text{zł}$ |
+| | Drobne wydatki (rezerwa) | $15{,}00\ \text{zł}$ |
+| **Razem wydatki** | | **$100{,}00\ \text{zł}$** |
+| **Oszczędności** | Przychody minus wydatki ($160 - 100$) | **$60{,}00\ \text{zł}$** |
+
+Kuba ma już w skarbonce $80\ \text{zł}$, a wymarzona deskorolka kosztuje $320\ \text{zł}$.
+- Brakuje mu: $320 - 80 = 240\ \text{zł}$.
+- Odkładając po $60\ \text{zł}$ miesięcznie, uzbiera tę kwotę dokładnie za:
+  $$240 : 60 = \mathbf{4\ \text{miesiące}}$$
+
+```callout
+kind: wskazowka
+title: 'Złota zasada oszczędzania: odłóż NAJPIERW, wydawaj RESZTĘ'
+text: 'Jeśli na początku miesiąca od razu odłożysz zaplanowane $60\ \text{zł}$ do skarbonki, a w portfelu zostawisz $100\ \text{zł}$ na bieżące wydatki, zrealizujesz cel bez stresu. Gdy czekasz, „aż coś zostanie na koniec miesiąca”, drobne zachcianki bardzo często zjadają całą kwotę!'
+```
+
+## Kantor walutowy – najważniejsza zasada: KUPNO czy SPRZEDAŻ?
+
+Gdy wyjeżdżasz za granicę, potrzebujesz obcej waluty – na przykład **euro ($\text{EUR}$)**, **dolarów amerykańskich ($\text{USD}$)** albo **koron czeskich ($\text{CZK}$)**. W kantorze widzisz tablicę podobną do tej:
+
+| Waluta | Symbol | Kurs KUPNA (kantor kupuje od Ciebie) | Kurs SPRZEDAŻY (kantor sprzedaje Tobie) |
+|---|---|---:|---:|
+| $1$ euro | $\text{EUR}$ | $4{,}20\ \text{zł}$ | $4{,}30\ \text{zł}$ |
+| $1$ dolar amerykański | $\text{USD}$ | $3{,}90\ \text{zł}$ | $4{,}00\ \text{zł}$ |
+| $1$ korona czeska | $\text{CZK}$ | $0{,}16\ \text{zł}$ | $0{,}18\ \text{zł}$ |
+
+Dlaczego przy każdej walucie stoją dwie różne ceny? **Kantor to sklep, w którym towarem są obce pieniądze!** Nazwy kolumn są ZAWSZE napisane **z punktu widzenia kantoru**, a nie klienta!
+
+```steps
+title: Jak bezbłędnie wybrać kolumnę w kantorze?
+steps:
+  - icon: '✈️'
+    title: 'Jedziesz za granicę i chcesz dostać obcą walutę za złotówki'
+    text: 'Kantor **SPRZEDAJE** Ci walutę. Patrzysz zawsze na kolumnę **SPRZEDAŻ** (tę z wyższą ceną!).'
+  - icon: '🏠'
+    title: 'Wracasz z wyjazdu i oddajesz niewykorzystaną walutę za złotówki'
+    text: 'Kantor **KUPUJE** walutę od Ciebie. Patrzysz zawsze na kolumnę **KUPNO** (tę z niższą ceną!).'
+  - icon: '✖️'
+    title: 'Znasz liczbę euro/dolarów/koron i szukasz kwoty w złotówkach?'
+    text: '**Mnożysz** przez odpowiedni kurs! Np. kupujesz w kantorze $50\ \text{EUR}$ (kurs sprzedaży $4{,}30\ \text{zł}$): płacisz $50 \cdot 4{,}30 = \mathbf{215\ \text{zł}}$. Po powrocie oddajesz $15\ \text{EUR}$ (kurs kupna $4{,}20\ \text{zł}$): dostajesz $15 \cdot 4{,}20 = \mathbf{63\ \text{zł}}$.'
+  - icon: '➗'
+    title: 'Masz konkretną kwotę w złotówkach i pytasz, ile waluty kupisz?'
+    text: '**Dzielisz** złotówki przez kurs **sprzedaży**! Np. za $90\ \text{zł}$ kupujesz korony po $0{,}18\ \text{zł}$: $90 : 0{,}18 = 9000 : 18 = \mathbf{500\ \text{CZK}}$!'
+done: Tablica w kantorze jest już w pełni zrozumiała!
+```
+
+```callout
+kind: uwaga
+title: Uważaj na jednostki przy koronach czeskich i spread!
+text: |-
+  W niektórych kantorach cena korony czeskiej podawana jest za **$100\ \text{CZK}$** (np. kupno $16\ \text{zł}$, sprzedaż $18\ \text{zł}$), a nie za $1\ \text{CZK}$ – zawsze sprawdzaj pierwszą kolumnę!
+
+  Różnica między kursem sprzedaży a kursem kupna (tzw. **spread**) to zarobek kantoru. Jeśli kupisz $100\ \text{EUR}$ za $430\ \text{zł}$ i minutę później sprzedasz je z powrotem temu samemu kantorowi, dostaniesz tylko $420\ \text{zł}$ – stracisz $10\ \text{zł}$!
+```
+
+## Jak czytać i sprawdzać paragon?
+
+Paragon ze sklepu to nie przypadkowy ciąg cyfr, lecz dokładna tabela mnożenia i dodawania. Zobacz fragment paragonu ze sklepu spożywczego:
+
+| Towar | Ilość / masa | Cena jedn. | Wartość |
+|---|---:|---:|---:|
+| Jabłka Gala | $1{,}50\ \text{kg}$ | $4{,}60\ \text{zł/kg}$ | $6{,}90\ \text{zł}$ |
+| Ser żółty (na wagę) | $0{,}25\ \text{kg}$ | $36{,}00\ \text{zł/kg}$ | $9{,}00\ \text{zł}$ |
+| Bułka grahamka | $4\ \text{szt.}$ | $1{,}40\ \text{zł/szt.}$ | $5{,}60\ \text{zł}$ |
+| Sok jabłkowy $1\ \text{l}$ | $2\ \text{szt.}$ | $5{,}50\ \text{zł/szt.}$ | $11{,}00\ \text{zł}$ |
+| *Rabat na sok ($-20\%$)* | | | $-2{,}20\ \text{zł}$ |
+| **SUMA PLN** | | | **$30{,}30\ \text{zł}$** |
+| Gotówka | | | $50{,}00\ \text{zł}$ |
+| **RESZTA** | | | **$19{,}70\ \text{zł}$** |
+
+Sprawdźmy po kolei każdą pozycję jak prawdziwi detektywi:
+1. Jabłka: $1{,}5 \cdot 4{,}60 = 4{,}60 + 2{,}30 = 6{,}90\ \text{zł}$ – zgadza się!
+2. Ser żółty: $0{,}25\ \text{kg}$ to dokładnie $250\ \text{g}$ (ćwierć kilograma), więc $36 : 4 = 9{,}00\ \text{zł}$ – zgadza się!
+3. Bułki: $4 \cdot 1{,}40 = 5{,}60\ \text{zł}$ – zgadza się!
+4. Sok z rabatem $-20\%$: $2 \cdot 5{,}50 = 11{,}00\ \text{zł}$, a $20\%$ z $11{,}00\ \text{zł}$ to $2 \cdot 1{,}10 = 2{,}20\ \text{zł}$ – rabat naliczony poprawnie!
+5. Suma: $6{,}90 + 9{,}00 + 5{,}60 + 11{,}00 - 2{,}20 = 32{,}50 - 2{,}20 = 30{,}30\ \text{zł}$.
+6. Reszta z $50\ \text{zł}$: $50{,}00 - 30{,}30 = 19{,}70\ \text{zł}$ (dopełnij do pełnej złotówki: $30{,}30 + 0{,}70 = 31{,}00$, potem $+ 19{,}00 = 50{,}00$).
+
+```callout
+kind: ciekawostka
+title: Dlaczego warto brać paragon przy kasie?
+text: 'Po pierwsze – łatwo wyłapiesz pomyłkę (np. gdy kasjer przez przypadek nabije $4$ sztuki zamiast $1$ albo nie naliczy się promocja z półki). Po drugie – paragon jest dowodem zakupu potrzebnym do reklamacji, gdyby buty się rozkleiły albo sprzęt przestał działać!'
+```
+
+## Poćwicz w praktyce
+
+```flashcards
+title: Słowniczek finansowy – sprawdź, czy znasz każde pojęcie!
+cards:
+  - { front: 'Przychód', back: 'Wszystkie pieniądze, które wpływają do budżetu (np. kieszonkowe, wynagrodzenie, prezent).' }
+  - { front: 'Wydatek', back: 'Pieniądze wydawane na towary i usługi (potrzeby lub zachcianki).' }
+  - { front: 'Nadwyżka (oszczędność)', back: 'Kwota, która zostaje po odjęciu wydatków od przychodów.' }
+  - { front: 'Kurs sprzedaży w kantorze', back: 'Cena, po której kantor SPRZEDAJE obcą walutę klientowi (wyższa liczba na tablicy).' }
+  - { front: 'Kurs kupna w kantorze', back: 'Cena, po której kantor KUPUJE obcą walutę od klienta wracającego z wyjazdu (niższa liczba na tablicy).' }
+  - { front: 'Masa $0{,}25\ \text{kg}$ na paragonie', back: 'Ćwierć kilograma, czyli $250\ \text{g}$ (albo $25\ \text{dag}$).' }
+```
+
+```reveal
+title: Zadanie 1 – plan oszczędzania Zosi
+prompt: 'Zosia chce kupić słuchawki za $260\ \text{zł}$. Ma już $50\ \text{zł}$ oszczędności. Co miesiąc dostaje $90\ \text{zł}$ kieszonkowego i wydaje $30\ \text{zł}$ na drobne przyjemności. Po ilu miesiącach będzie mogła kupić słuchawki i ile pieniędzy zostanie jej w portfelu po zakupie?'
+hint: 'Oblicz, ile Zosia odkłada w jednym miesiącu ($90 - 30$) i ile złotych jeszcze jej brakuje ($260 - 50$).'
+answer: |-
+  - Brakująca kwota: $260 - 50 = 210\ \text{zł}$.
+  - Miesięczne oszczędności Zosi: $90 - 30 = 60\ \text{zł}$.
+  - Sprawdzamy kolejne miesiące: po $3$ miesiącach uzbiera $3 \cdot 60 = 180\ \text{zł}$ (jeszcze za mało o $30\ \text{zł}$!).
+  - Po **$4$ pełnych miesiącach** uzbiera $4 \cdot 60 = 240\ \text{zł}$ (razem ze skarbonką: $50 + 240 = 290\ \text{zł}$).
+  - Po zakupie słuchawek zostanie jej: $290 - 260 = \mathbf{30\ \text{zł}}$ zapasu!
+```
+
+```reveal
+title: Zadanie 2 – wakacje w Pradze i powrót z USA
+prompt: 'Korzystając z tabeli kursów z lekcji ($\text{CZK}$: kupno $0{,}16\ \text{zł}$, sprzedaż $0{,}18\ \text{zł}$; $\text{USD}$: kupno $3{,}90\ \text{zł}$, sprzedaż $4{,}00\ \text{zł}$), oblicz: a) Ile złotych zapłacisz w kantorze za $600\ \text{CZK}$ przed wycieczką do Pragi? b) Wujek wrócił z USA i oddał w kantorze $40\ \text{USD}$. Ile złotych otrzymał?'
+hint: 'Pamiętaj: przed wyjazdem kantor SPRZEDAJE walutę (wyższy kurs), po powrocie kantor KUPUJE walutę (niższy kurs)!'
+answer: |-
+  - a) Kantor sprzedaje korony czeskie po $0{,}18\ \text{zł}$:
+    $$600 \cdot 0{,}18\ \text{zł} = 6 \cdot 18\ \text{zł} = \mathbf{108\ \text{zł}}$$
+  - b) Kantor kupuje dolary amerykańskie po $3{,}90\ \text{zł}$:
+    $$40 \cdot 3{,}90\ \text{zł} = 4 \cdot 39\ \text{zł} = \mathbf{156\ \text{zł}}$$
+```
+
+```reveal
+title: Zadanie 3 – wykryj błąd na paragonie!
+prompt: 'Mama kupiła: $0{,}8\ \text{kg}$ pomidorów po $8{,}50\ \text{zł/kg}$, $1{,}5\ \text{kg}$ bananów po $6{,}40\ \text{zł/kg}$ oraz $3$ jogurty po $2{,}80\ \text{zł/szt.}$ Na paragonie wydrukowano sumę **$27{,}60\ \text{zł}$**. Sprawdź, czy paragon jest poprawny, czy wkradł się na niego błąd!'
+hint: 'Policz osobno koszt pomidorów, bananów i jogurtów, a potem dodaj wszystkie trzy kwoty.'
+answer: |-
+  - Pomidory: $0{,}8 \cdot 8{,}50 = 6{,}80\ \text{zł}$ (bo $8 \cdot 8{,}5 = 68$, przesuwamy przecinek o $1$ miejsce).
+  - Banany: $1{,}5 \cdot 6{,}40 = 6{,}40 + 3{,}20 = 9{,}60\ \text{zł}$.
+  - Jogurty: $3 \cdot 2{,}80 = 8{,}40\ \text{zł}$.
+  - Prawidłowa suma: $6{,}80 + 9{,}60 + 8{,}40 = \mathbf{24{,}80\ \text{zł}}$!
+
+  **Wniosek:** Na paragonie jest błąd o $27{,}60 - 24{,}80 = \mathbf{2{,}80\ \text{zł}}$ (wygląda na to, że kasjer przypadkiem nabił **cztery** jogurty zamiast trzech!). Warto natychmiast podejść do kasy i wyjaśnić pomyłkę.
+```
+
+## Sprawdź się
+
+```quiz
+title: Budżet, waluty i paragony
+questions:
+  - question: 'Wyjeżdżasz na wycieczkę do Niemiec i chcesz w kantorze wymienić złotówki na $30\ \text{EUR}$. Tablica pokazuje: $\text{EUR}$ – kupno $4{,}20\ \text{zł}$, sprzedaż $4{,}35\ \text{zł}$. Ile złotych zapłacisz?'
+    options:
+      - text: '$130{,}50\ \text{zł}$'
+        correct: true
+      - text: '$126{,}00\ \text{zł}$'
+        feedback: 'Użyto kursu KUPNA! Gdy to Ty chcesz dostać euro, kantor je SPRZEDAJE, więc obowiązuje wyższy kurs $4{,}35\ \text{zł}$.'
+      - text: '$129{,}00\ \text{zł}$'
+        feedback: 'Sprawdź mnożenie: $30 \cdot 4{,}35 = 3 \cdot 43{,}5 = 120 + 10{,}5 = 130{,}50\ \text{zł}$.'
+      - text: '$135{,}00\ \text{zł}$'
+        feedback: '$30 \cdot 4{,}50 = 135\ \text{zł}$, a tutaj kurs wynosi $4{,}35\ \text{zł}$.'
+    explanation: 'Kantor sprzedaje euro po $4{,}35\ \text{zł}$, więc za $30\ \text{EUR}$ zapłacisz $30 \cdot 4{,}35 = 130{,}50\ \text{zł}$.'
+  - question: 'Ile dolarów amerykańskich ($\text{USD}$) kupisz w kantorze za $240\ \text{zł}$, jeśli kurs kupna wynosi $3{,}85\ \text{zł}$, a kurs sprzedaży $4{,}00\ \text{zł}$?'
+    options:
+      - text: '$60\ \text{USD}$'
+        correct: true
+      - text: '$960\ \text{USD}$'
+        feedback: 'Zamiast dzielić, pomnożono! Dolar jest droższy od złotówki, więc za $240\ \text{zł}$ dostaniesz mniej niż $240\ \text{USD}$.'
+      - text: '$62\ \text{USD}$'
+        feedback: 'Podzielono przez kurs kupna, a przy zakupie waluty obowiązuje kurs sprzedaży ($4{,}00\ \text{zł}$).'
+      - text: '$40\ \text{USD}$'
+        feedback: 'Sprawdź dzielenie $240 : 4 = 60$.'
+    explanation: 'Dzielimy kwotę w złotówkach przez kurs sprzedaży kantoru: $240 : 4{,}00 = 60\ \text{USD}$.'
+  - question: 'Na paragonie widnieje pozycja: „Winogrona $0{,}4\ \text{kg} \times 14{,}50\ \text{zł/kg}$”. Ile kosztowały winogrona?'
+    options:
+      - text: '$5{,}80\ \text{zł}$'
+        correct: true
+      - text: '$58{,}00\ \text{zł}$'
+        feedback: 'Uwaga na przecinek! Kupiono mniej niż pół kilograma ($0{,}4\ \text{kg}$), więc zapłacisz mniej niż $7{,}25\ \text{zł}$.'
+      - text: '$6{,}80\ \text{zł}$'
+        feedback: 'Policz uważnie: $4 \cdot 14{,}50 = 58$, a po przesunięciu przecinka $0{,}4 \cdot 14{,}50 = 5{,}80\ \text{zł}$.'
+      - text: '$7{,}25\ \text{zł}$'
+        feedback: '$7{,}25\ \text{zł}$ to cena za pół kilograma ($0{,}5\ \text{kg}$), a tutaj jest $0{,}4\ \text{kg}$.'
+    explanation: '$0{,}4 \cdot 14{,}50 = 5{,}80\ \text{zł}$ (szacowanie: nieco mniej niż połowa z $14{,}50\ \text{zł}$).'
+  - question: 'Miesięczne przychody Antka wynoszą $150\ \text{zł}$, a jego wydatki to $115\ \text{zł}$. Ile miesięcy zajmie mu uzbieranie $140\ \text{zł}$ na nową piłkę (zaczynając od zera)?'
+    options:
+      - text: '$4$ miesiące'
+        correct: true
+      - text: '$3$ miesiące'
+        feedback: 'W $3$ miesiące Antek odłoży $3 \cdot 35 = 105\ \text{zł}$ – wciąż zabraknie mu $35\ \text{zł}$.'
+      - text: '$5$ miesięcy'
+        feedback: 'Sprawdź dokładne dzielenie: $150 - 115 = 35\ \text{zł}$ miesięcznie, a $140 : 35 = 4$.'
+      - text: '$1$ miesiąc'
+        feedback: 'Antek nie odkłada całych $150\ \text{zł}$, bo $115\ \text{zł}$ wydaje!'
+    explanation: 'Miesięczne oszczędności to $150 - 115 = 35\ \text{zł}$. Czas oszczędzania: $140 : 35 = 4$ miesiące.'
+  - question: 'Kupujesz w sklepie zakupy za $34{,}65\ \text{zł}$ i płacisz banknotem $50\ \text{zł}$. Jaką resztę należy otrzymać?'
+    options:
+      - text: '$15{,}35\ \text{zł}$'
+        correct: true
+      - text: '$16{,}35\ \text{zł}$'
+        feedback: 'Dodaj na próbę: $34{,}65 + 16{,}35 = 51{,}00\ \text{zł}$ – o złotówkę za dużo!'
+      - text: '$15{,}45\ \text{zł}$'
+        feedback: 'Do pełnej złotówki brakuje $100 - 65 = 35\ \text{gr}$, nie $45\ \text{gr}$!'
+      - text: '$14{,}35\ \text{zł}$'
+        feedback: 'Sprawdź: $34{,}65 + 0{,}35 = 35{,}00$, a $50 - 35 = 15\ \text{zł}$. Razem $15{,}35\ \text{zł}$.'
+    explanation: 'Dopełniamy do pełnej złotówki ($+0{,}35\ \text{zł}$ do $35\ \text{zł}$), a potem do $50\ \text{zł}$ ($+15\ \text{zł}$). Razem $15{,}35\ \text{zł}$.'
+```
+
+## Podsumowanie
+
+- **Budżet** porządkuje przychody i wydatki, a ich różnica to **oszczędności**. Najłatwiej oszczędzać, odkładając ustaloną kwotę na samym początku miesiąca.
+- W **kantorze** nazwy kolumn odnoszą się zawsze do kantoru: gdy kupujesz walutę przed wyjazdem, płacisz **kurs sprzedaży** (wyższy); gdy oddajesz walutę po powrocie, dostajesz **kurs kupna** (niższy).
+- Przeliczając obcą walutę na złotówki – **mnożysz** przez kurs; szukając, ile obcej waluty dostaniesz za określoną sumę złotówek – **dzielisz** przez kurs sprzedaży.
+- Na **paragonie** sprawdzaj masę w kilogramach (np. $0{,}25\ \text{kg} = 250\ \text{g}$), mnożenie przez cenę jednostkową, naliczone rabaty oraz wydaną resztę.

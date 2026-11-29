@@ -1,0 +1,251 @@
+---
+title: 'Dwie niewiadome i prosty sposób podstawiania'
+requirements: ["kl7-8.2.12", "kl7-8.5.1.c", "kl7-8.5.1.d"]
+minutes: 45
+status: szkic
+goals:
+  - 'zapiszesz treść zadania z dwiema szukanymi wielkościami za pomocą dwóch prostych równań z niewiadomymi x i y,'
+  - 'sprowadzisz dwa równania do jednego równania pierwszego stopnia za pomocą podstawiania,'
+  - 'dostrzeżesz wspólną budowę matematyczną pozornie różnych zadań (bilety, monety, zwierzęta w zagrodzie),'
+  - 'postawisz dodatkowe pytania wynikające z otrzymanego rozwiązania.'
+keywords: [dwie niewiadome, metoda podstawiania, dwa równania, podobieństwo metod, sprawdzanie rozwiązania]
+---
+
+## Kiedy dwie litery są prostsze niż jedna?
+
+Spójrz na taką zagadkę:
+
+> Suma dwóch liczb wynosi $30$, a druga liczba jest o $3$ większa od podwojonej pierwszej liczby. Jakie to liczby?
+
+Zamiast od razu główkować, jak zapisać obie liczby jedną literą, możesz zrobić coś zupełnie naturalnego: nazwij pierwszą liczbę **$x$**, a drugą **$y$**! Wtedy każde zdanie z treści zamienia się w osobne, krystalicznie czytelne równanie:
+
+$$x + y = 30 \qquad \text{oraz} \qquad y = 2x + 3$$
+
+I co teraz? Drugie równanie mówi Ci wprost, czym jest $y$: to dokładnie **$2x + 3$**. Wstaw więc zamiast $y$ w pierwszym równaniu wyrażenie $(2x + 3)$!
+
+$$x + (2x + 3) = 30$$
+$$3x + 3 = 30 \implies 3x = 27 \implies x = 9$$
+
+Skoro znamy już $x = 9$, natychmiast obliczamy drugą liczbę:
+
+$$y = 2 \cdot 9 + 3 = 21$$
+
+Sprawdzenie obu warunków: suma $9 + 21 = 30$ (zgadza się!), a druga liczba jest o $3$ większa od podwojonej pierwszej, bo $2 \cdot 9 + 3 = 21$ (zgadza się!).
+
+```callout
+kind: definicja
+title: 'Sprowadzanie dwóch równań do jednego (metoda podstawiania)'
+text: |-
+  Gdy zadanie opisuje dwie niewiadome $x$ i $y$ za pomocą dwóch prostych równań:
+  1. Z prostszego równania **wyznacz jedną niewiadomą** (np. $y = \dots$), jeśli nie jest jeszcze wyznaczona.
+  2. **Podstaw** to wyrażenie (najlepiej w nawiasie!) w miejsce tej litery do drugiego równania.
+  3. Rozwiąż otrzymane **jedno równanie** pierwszego stopnia z jedną niewiadomą.
+  4. Wróć do wzoru z kroku 1 i oblicz drugą niewiadomą.
+```
+
+## Przykład 1: wycieczka klasowa do kina
+
+Klasa VII wybrała się do kina. Kupiono razem **$24$ bilety** – część normalnych po $28\ \text{zł}$ (dla opiekunów) i część ulgowych po $20\ \text{zł}$ (dla uczniów). Łączny rachunek wyniósł **$512\ \text{zł}$**. Ile kupiono biletów normalnych, a ile ulgowych?
+
+Przejdź krok po kroku przez rozwiązanie za pomocą dwóch liter!
+
+```steps
+title: 'Rozwiązanie zadania o biletach metodą podstawiania'
+steps:
+  - icon: '1️⃣'
+    title: 'Oznacz dwie niewiadome'
+    text: 'Niech $x$ oznacza liczbę biletów normalnych, a $y$ – liczbę biletów ulgowych.'
+  - icon: '2️⃣'
+    title: 'Zapisz dwa proste równania'
+    text: 'Równanie liczby sztuk: $x + y = 24$. Równanie łącznej kwoty: $28x + 20y = 512$.'
+  - icon: '3️⃣'
+    title: 'Wyznacz jedną literę z prostszego równania'
+    text: 'Z pierwszego równania $x + y = 24$ od razu dostajemy $y = 24 - x$.'
+  - icon: '4️⃣'
+    title: 'Podstaw do drugiego równania i rozwiąż'
+    text: 'Wstawiamy $(24 - x)$ za $y$: $28x + 20(24 - x) = 512 \implies 28x + 480 - 20x = 512 \implies 8x = 32 \implies x = 4$.'
+  - icon: '5️⃣'
+    title: 'Oblicz drugą niewiadomą i sprawdź wynik'
+    text: 'Mamy $y = 24 - 4 = 20$. Sprawdzenie: $4 + 20 = 24$ bilety oraz $4 \cdot 28 + 20 \cdot 20 = 112 + 400 = 512\ \text{zł}$!'
+done: 'Kupiono 4 bilety normalne i 20 biletów ulgowych!'
+```
+
+```callout
+kind: wskazowka
+title: 'Zawsze wstawiaj wyrażenie w nawiasie!'
+text: |-
+  Kiedy podstawiasz $y = 24 - x$ do równania $28x + 20y = 512$, zapisz koniecznie $20(24 - x)$, a nie $20 \cdot 24 - x$. Bez nawiasu pomnożysz przez $20$ tylko pierwszą liczbę, a zapomnisz o $-x$!
+```
+
+## Jedna strategia, wiele różnych historii
+
+Zobaczmy jeszcze jedno klasyczne zadanie:
+
+> W zagrodzie są kury i króliki. Łącznie mają **$18$ głów** i **$50$ nóg**. Ile w zagrodzie jest kur, a ile królików?
+
+Oznaczmy: $k$ – liczba kur (każda ma $2$ nogi), $r$ – liczba królików (każdy ma $4$ nogi).
+
+$$k + r = 18 \qquad \text{oraz} \qquad 2k + 4r = 50$$
+
+Z pierwszego równania: $k = 18 - r$. Podstawiamy do drugiego:
+
+$$2(18 - r) + 4r = 50$$
+$$36 - 2r + 4r = 50$$
+$$2r = 14 \implies r = 7$$
+
+Wtedy $k = 18 - 7 = 11$. Sprawdzenie: $11 + 7 = 18$ głów, a nóg jest $11 \cdot 2 + 7 \cdot 4 = 22 + 28 = 50$.
+
+Zatrzymaj się na chwilę i porównaj zadanie o biletach do kina, zadanie o kurach i królikach oraz popularne zadanie o monetach dwuzłotowych i pięciozłotowych!
+
+| kontekst z życia | pierwsze równanie (liczba sztuk) | drugie równanie (łączna wartość) |
+|---|---|---|
+| bilety normalne i ulgowe | $x + y = 24$ | $28x + 20y = 512$ |
+| kury i króliki | $k + r = 18$ | $2k + 4r = 50$ |
+| monety $2\ \text{zł}$ i $5\ \text{zł}$ | $x + y = 15$ | $2x + 5y = 54$ |
+
+Widzisz to? Choć opowieści wydają się zupełnie różne, pod spodem kryje się **dokładnie ta sama konstrukcja matematyczna**! Gdy nauczysz się rozwiązywać jeden taki problem, potrafisz od razu rozwiązać dziesiątki podobnych – w finansach, fizyce i codziennych zakupach.
+
+## Stawianie dodatkowych pytań po rozwiązaniu
+
+Dobry matematyk nie zamyka zeszytu w sekundzie, gdy zapisze $x = 4$ i $y = 20$. Warto zadać sobie jeszcze dwa pytania, które pogłębiają rozumienie sytuacji!
+
+1. **„Czy łączny rachunek za $24$ bilety (po $28\ \text{zł}$ i $20\ \text{zł}$) mógłby wynieść $515\ \text{zł}$?”**
+   Nie! Każda z cen ($28$ i $20$) jest liczbą parzystą (a nawet podzielną przez $4$), więc suma $28x + 20y$ **zawsze** będzie parzysta. Kwota $515\ \text{zł}$ jest niemożliwa przy takim cenniku!
+2. **„Ile najmniej i ile najwięcej mogła zapłacić $24$-osobowa grupa?”**
+   Gdyby wszystkie bilety były ulgowe ($x = 0, y = 24$), rachunek wyniósłby $24 \cdot 20 = 480\ \text{zł}$. Gdyby wszystkie były normalne ($x = 24, y = 0$), zapłacono by $24 \cdot 28 = 672\ \text{zł}$. Każda możliwa kwota musi leżeć między $480\ \text{zł}$ a $672\ \text{zł}$ i różnić się od $480\ \text{zł}$ o wielokrotność $8\ \text{zł}$ (bo zamiana jednego biletu ulgowego na normalny podnosi rachunek o $28 - 20 = 8\ \text{zł}$)!
+
+```callout
+kind: ciekawostka
+title: 'Sprytna metoda „na zamianę” bez algebry!'
+text: |-
+  Spójrz na ostatnie zdanie jeszcze raz! Gdyby wszystkie $24$ bilety były ulgowe, kosztowałyby $480\ \text{zł}$. Zapłacono $512\ \text{zł}$, czyli o $32\ \text{zł}$ więcej. Ponieważ każdy bilet normalny jest o $8\ \text{zł}$ droższy od ulgowego, trzeba było zamienić dokładnie $32 : 8 = 4$ bilety na normalne! Sprawdź, że dokładnie takie samo dzielenie $8x = 32$ pojawiło się w naszym równaniu!
+```
+
+## Poćwicz w praktyce
+
+```order
+task: 'Ułóż etapy rozwiązywania zadania z dwiema niewiadomymi metodą podstawiania.'
+items:
+  - 'Wprowadź dwie czytelne niewiadome, np. x i y.'
+  - 'Zapisz dwa proste równania na podstawie treści zadania.'
+  - 'Wyznacz jedną z niewiadomych z łatwiejszego równania.'
+  - 'Podstaw otrzymane wyrażenie w nawiasie do drugiego równania i oblicz pierwszą niewiadomą.'
+  - 'Oblicz drugą niewiadomą i sprawdź oba warunki zadania.'
+```
+
+```reveal
+title: 'Zadanie 1 – skarbonka z monetami'
+prompt: 'W skarbonce jest $15$ monet – wyłącznie dwuzłotówki i pięciozłotówki. Ich łączna wartość wynosi $54\ \text{zł}$. Ile jest monet każdego rodzaju?'
+hint: 'Zapisz dwa równania: $x + y = 15$ oraz $2x + 5y = 54$, a następnie wyznacz $x = 15 - y$.'
+answer: |-
+  Niech $x$ oznacza liczbę monet $2\ \text{zł}$, a $y$ – liczbę monet $5\ \text{zł}$.
+  $$x + y = 15 \implies x = 15 - y$$
+  $$2x + 5y = 54$$
+
+  Podstawiamy $x = 15 - y$ do drugiego równania:
+  $$2(15 - y) + 5y = 54$$
+  $$30 - 2y + 5y = 54$$
+  $$3y = 24 \implies y = 8$$
+
+  Obliczamy $x$: $x = 15 - 8 = 7$.
+  Sprawdzenie: $7 + 8 = 15$ monet oraz $7 \cdot 2 + 8 \cdot 5 = 14 + 40 = 54\ \text{zł}$.
+  **Odpowiedź:** W skarbonce jest **$7$ dwuzłotówek** i **$8$ pięciozłotówek**.
+```
+
+```reveal
+title: 'Zadanie 2 – kąty przyległe'
+prompt: 'Dwa kąty przyległe mają miary $\alpha$ i $\beta$. Kąt $\beta$ jest o $36^\circ$ większy od kąta $\alpha$. Oblicz miary obu kątów.'
+hint: 'Przypomnij sobie, ile wynosi suma miar kątów przyległych ($\alpha + \beta = 180^\circ$).'
+answer: |-
+  Zapisujemy dwa równania:
+  $$\alpha + \beta = 180^\circ \qquad \text{oraz} \qquad \beta = \alpha + 36^\circ$$
+
+  Podstawiamy drugie równanie do pierwszego:
+  $$\alpha + (\alpha + 36^\circ) = 180^\circ$$
+  $$2\alpha = 144^\circ \implies \alpha = 72^\circ$$
+
+  Wtedy $\beta = 72^\circ + 36^\circ = 108^\circ$.
+  Sprawdzenie: $72^\circ + 108^\circ = 180^\circ$ oraz $108^\circ - 72^\circ = 36^\circ$.
+  **Odpowiedź:** Kąty mają miary **$72^\circ$** oraz **$108^\circ$**.
+```
+
+```reveal
+title: 'Zadanie 3 – zakupy na targu'
+prompt: 'Kilogram malin jest $2$ razy droższy od kilograma truskawek. Za $3\ \text{kg}$ truskawek i $2\ \text{kg}$ malin zapłacono razem $84\ \text{zł}$. Ile kosztuje kilogram truskawek, a ile kilogram malin?'
+hint: 'Oznacz cenę $1\ \text{kg}$ truskawek przez $t$, a malin przez $m$. Wtedy $m = 2t$ oraz $3t + 2m = 84$.'
+answer: |-
+  Mamy dwa równania:
+  $$m = 2t \qquad \text{oraz} \qquad 3t + 2m = 84$$
+
+  Podstawiamy $m = 2t$ do drugiego równania:
+  $$3t + 2 \cdot (2t) = 84$$
+  $$3t + 4t = 84$$
+  $$7t = 84 \implies t = 12$$
+
+  Cena malin: $m = 2 \cdot 12 = 24$.
+  Sprawdzenie: $3 \cdot 12 + 2 \cdot 24 = 36 + 48 = 84\ \text{zł}$.
+  **Odpowiedź:** Kilogram truskawek kosztuje **$12\ \text{zł}$**, a kilogram malin **$24\ \text{zł}$**.
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Dwa równania sprowadzane do jednego'
+questions:
+  - question: 'Mamy dwa równania: $x + y = 20$ oraz $y = 3x$. Jakie równanie z jedną niewiadomą otrzymamy po podstawieniu drugiego równania do pierwszego?'
+    options:
+      - text: '$x + 3x = 20$'
+        correct: true
+      - text: '$3x + y = 20$'
+        feedback: 'Zastępujemy literę $y$ wyrażeniem $3x$, więc $y$ powinno zniknąć z równania!'
+      - text: '$x + 3 = 20$'
+        feedback: 'Zapis $3x$ oznacza $3 \cdot x$, a nie samą liczbę $3$.'
+      - text: '$x \cdot 3x = 20$'
+    explanation: 'Wstawiamy $3x$ w miejsce $y$ w równaniu $x + y = 20$, otrzymując $x + 3x = 20$, czyli $4x = 20$, skąd $x = 5$ i $y = 15$.'
+  - question: 'Z równania $x + y = 14$ wyznaczono $y = 14 - x$ i podstawiono do równania $5x + 2y = 43$. Który zapis jest poprawny?'
+    options:
+      - text: '$5x + 2(14 - x) = 43$'
+        correct: true
+      - text: '$5x + 2 \cdot 14 - x = 43$'
+        feedback: 'Brakuje nawiasu! Przez $2$ trzeba pomnożyć całe wyrażenie $14 - x$.'
+      - text: '$5(14 - x) + 2y = 43$'
+        feedback: 'Wyraz $14 - x$ jest równy $y$, a nie $x$!'
+      - text: '$5x + 14 - x = 43$'
+    explanation: 'Podstawione wyrażenie $14 - x$ bierzemy w nawias: $5x + 2(14 - x) = 43 \implies 5x + 28 - 2x = 43 \implies 3x = 15 \implies x = 5$, $y = 9$.'
+  - question: 'Suma dwóch liczb wynosi $42$, a ich różnica wynosi $8$ ($x + y = 42$ oraz $x - y = 8$). Jakie to liczby?'
+    options:
+      - text: '$25$ i $17$'
+        correct: true
+      - text: '$24$ i $18$'
+        feedback: 'Ich suma to $42$, ale różnica $24 - 18 = 6$, a nie $8$.'
+      - text: '$26$ i $16$'
+        feedback: 'Ich różnica to $10$, a nie $8$.'
+      - text: '$34$ i $8$'
+    explanation: 'Z drugiego równania $x = y + 8$. Podstawiamy do pierwszego: $(y + 8) + y = 42 \implies 2y = 34 \implies y = 17$, skąd $x = 25$.'
+  - question: 'W sklepie sprzedano $10$ opakowań herbaty: małe po $6\ \text{zł}$ i duże po $10\ \text{zł}$. Czy łączny utarg za te $10$ opakowań mógł wynieść $75\ \text{zł}$?'
+    options:
+      - text: 'Nie, bo obie ceny są parzyste, więc łączna kwota musi być parzysta.'
+        correct: true
+      - text: 'Tak, bo $75$ leży między $60$ a $100$.'
+        feedback: 'Sprawdź równanie $6x + 10(10 - x) = 75$: wychodzi $-4x = -25$, czyli $x = 6{,}25$ opakowania – to niemożliwe!'
+      - text: 'Tak, przy $5$ małych i $5$ dużych opakowaniach.'
+        feedback: '$5 \cdot 6 + 5 \cdot 10 = 30 + 50 = 80\ \text{zł}$, nie $75\ \text{zł}$.'
+      - text: 'Nie da się tego ocenić bez znajomości $x$.'
+    explanation: 'Wyrażenie $6x + 10y$ dla całkowitych $x, y$ jest zawsze parzyste, więc kwota $75\ \text{zł}$ jest nieosiągalna.'
+  - question: 'Które z poniższych zadań ma taką samą strukturę równań jak zadanie o kurach i królikach ($k + r = S$ oraz $2k + 4r = W$)?'
+    options:
+      - text: 'Na parkingu stoi $20$ pojazdów (rowery i samochody), które mają łącznie $64$ koła.'
+        correct: true
+      - text: 'Prostokąt ma obwód $20\ \text{cm}$, a pole $24\ \text{cm}^2$.'
+        feedback: 'Pole to iloczyn $x \cdot y = 24$, a nie liniowa suma dwóch wielkości.'
+      - text: 'Cenę roweru obniżono o $20\%$, a potem podniesiono o $10\%$.'
+      - text: 'Trzej bracia podzielili $64\ \text{zł}$ w stosunku $1 : 2 : 5$.'
+    explanation: 'Rower ma $2$ koła, samochód ma $4$ koła – dostajemy identyczny układ $x + y = 20$ oraz $2x + 4y = 64$ ($x = 8$ rowerów, $y = 12$ samochodów)!'
+```
+
+## Podsumowanie
+
+- Kiedy treść naturalnie dotyczy dwóch wielkości, użyj dwóch liter ($x$ i $y$) i zapisz **dwa proste równania**.
+- **Metoda podstawiania** sprowadza dwa równania do jednego: wyznacz jedną literę z prostszego równania i wstaw ją (w nawiasie!) do drugiego.
+- Zawsze po znalezieniu $x$ pamiętaj o obliczeniu drugiej niewiadomej $y$ i sprawdzeniu **obu** warunków zadania.
+- Wiele zadań z różnych dziedzin (bilety, monety, pojazdy, zwierzęta) ma identyczną budowę matematyczną – dostrzeganie takich podobieństw przyspiesza rozwiązywanie nowych problemów.

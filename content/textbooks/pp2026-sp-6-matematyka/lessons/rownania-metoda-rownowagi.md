@@ -1,0 +1,250 @@
+---
+title: "Równanie jak waga: jak znaleźć ukrytą liczbę"
+requirements: ["kl4-6.3.4", "kl4-6.3.5"]
+minutes: 45
+status: szkic
+goals:
+  - 'wyjaśnisz, czym jest równanie oraz jego rozwiązanie, korzystając z modelu wagi szalkowej,'
+  - 'rozwiążesz proste równania pierwszego stopnia z niewiadomą po jednej stronie metodą równowagi,'
+  - 'poradzisz sobie z równaniami zawierającymi ułamek, mnożenie w nawiasie oraz liczby ujemne,'
+  - 'wykonasz obowiązkowe sprawdzenie rozwiązania przez porównanie lewej i prawej strony równania.'
+keywords: [równanie, niewiadoma, rozwiązanie równania, metoda równowagi, operacje odwrotne, sprawdzenie]
+---
+
+## Tajemnica wagi szalkowej
+
+Wyobraź sobie starą wagę szalkową z dwoma talerzami zawieszonymi na idealnie poziomym ramieniu. Na lewej szalce leżą **dwa identyczne zamknięte woreczki** (każdy o nieznanej masie $x\ \text{kg}$) oraz jeden podpisany odważnik **$7\ \text{kg}$**. Na prawej szalce stoi ciężki odważnik **$19\ \text{kg}$**. Wskazówka stoi dokładnie pośrodku – obie szalki ważą tyle samo!
+
+Tę równowagę zapisujemy krótko jako **równanie**:
+
+$$2x + 7 = 19$$
+
+Jak sprawdzić, ile waży jeden woreczek, nie rozcinając go nożyczkami? To proste!
+1. Zdejmij **$7\ \text{kg}$** z lewej szalki – żeby waga się nie przechyliła, natychmiast zdejmij **$7\ \text{kg}$** także z prawej! Zostają dwa woreczki po lewej i $19 - 7 = 12\ \text{kg}$ po prawej: $2x = 12$.
+2. Skoro dwa jednakowe woreczki ważą razem $12\ \text{kg}$, to podziel zawartość obu szalek **na pół** (przez $2$)! Zostaje jeden woreczek po lewej i $12 : 2 = 6\ \text{kg}$ po prawej: $x = 6$.
+
+Właśnie bez żadnego zgadywania udało się odkryć masę woreczka!
+
+```callout
+kind: definicja
+title: 'Równanie, niewiadoma i rozwiązanie'
+text: |-
+  **Równanie** to zapis, w którym dwa wyrażenia połączono znakiem równości ($=$) i występuje w nim co najmniej jedna litera – nazywana **niewiadomą** (najczęściej $x$).
+
+  **Rozwiązaniem (pierwiastkiem) równania** nazywamy taką liczbę, która po podstawieniu w miejsce niewiadomej sprawia, że lewa strona ($L$) jest równa prawej stronie ($P$).
+```
+
+## Złota zasada równowagi i operacje odwrotne
+
+Rozwiązywanie równania przypomina rozwijanie prezentu owiniętego w kilka warstw papieru: zdejmujemy kolejne działania w **odwrotnej kolejności**, aż niewiadoma $x$ zostanie całkiem sama po jednej stronie.
+
+Aby szalki wagi pozostały w równowadze, stosujemy jedną żelazną regułę: **cokolwiek robisz z jedną stroną równania, zrób dokładnie to samo z drugą stroną!**
+
+| Co stoi przy niewiadomej? | Działanie odwrotne (na obu stronach) | Przykład |
+| :--- | :--- | :--- |
+| dodawanie ($+ 7$) | odejmujemy $7$ (zapisujemy $\mid -7$) | $x + 7 = 15 \Rightarrow x = 8$ |
+| odejmowanie ($- 5$) | dodajemy $5$ (zapisujemy $\mid +5$) | $x - 5 = 9 \Rightarrow x = 14$ |
+| mnożenie ($4 \cdot x$) | dzielimy przez $4$ (zapisujemy $\mid :4$) | $4x = 28 \Rightarrow x = 7$ |
+| dzielenie ($\frac{x}{3}$) | mnożymy przez $3$ (zapisujemy $\mid \cdot 3$) | $\frac{x}{3} = 6 \Rightarrow x = 18$ |
+
+```callout
+kind: zapamietaj
+title: 'Pionowa kreska z boku – Twój dziennik ruchów'
+text: |-
+  Przy równaniu warto dopisywać po prawej stronie pionową kreskę i działanie, które wykonujemy na **obu** stronach naraz:
+  - $\mid -7$ oznacza „odejmuję $7$ od lewej i od prawej strony”,
+  - $\mid :2$ oznacza „dzielę lewą i prawą stronę przez $2$”.
+
+  Dzięki temu zapis jest przejrzysty i niemal niemożliwy do pomylenia!
+```
+
+## Trzy najważniejsze typy równań krok po kroku
+
+W klasie VI spotkasz trzy główne „fasony” równań z niewiadomą po jednej stronie. Prześledź uważnie każdy z nich!
+
+### Typ 1: Mnożenie i dodawanie (lub odejmowanie) – np. 2x + 7 = 19
+
+```steps
+title: 'Rozwiązujemy równanie 2x + 7 = 19'
+steps:
+  - icon: '⚖️'
+    title: 'Usuń liczbę stojącą osobno (+ 7)'
+    text: 'Najpierw pozbywamy się tego, co jest „najdalej” od $x$, czyli $+7$. Odejmujemy $7$ od obu stron ($\mid -7$): $2x + 7 - 7 = 19 - 7$, więc zostaje **$2x = 12$**.'
+  - icon: '➗'
+    title: 'Usuń mnożenie przed x (razy 2)'
+    text: 'Skoro $2$ razy $x$ daje $12$, dzielimy obie strony przez $2$ ($\mid :2$): $2x : 2 = 12 : 2$, czyli **$x = 6$**.'
+  - icon: '✅'
+    title: 'Wykonaj obowiązkowe sprawdzenie!'
+    text: 'Podstaw $x = 6$ do **początkowego** równania. Lewa strona: $L = 2 \cdot 6 + 7 = 12 + 7 = 19$. Prawa strona: $P = 19$. Ponieważ **$L = P$**, rozwiązanie jest w $100\%$ pewne!'
+done: 'Równanie rozwiązane i sprawdzone!'
+```
+
+### Typ 2: Dzielenie (ułamek) i odejmowanie – np. x/4 − 3 = 2
+
+Postępujemy dokładnie tą samą metodą „od zewnątrz do środka”:
+1. Najpierw usuwamy $-3$, dodając $3$ do obu stron:
+   $$\frac{x}{4} - 3 = 2 \quad \mid +3$$
+   $$\frac{x}{4} = 5$$
+2. Teraz usuwamy dzielenie przez $4$, mnożąc obie strony przez $4$:
+   $$\frac{x}{4} = 5 \quad \mid \cdot 4$$
+   $$x = 20$$
+3. **Sprawdzenie:** $L = \frac{20}{4} - 3 = 5 - 3 = 2$, $P = 2$, $L = P$. Wszystko się zgadza!
+
+### Typ 3: Liczba przed nawiasem – np. 3(x − 1) = 15
+
+Tu najpierw zdejmujemy zewnętrzną „warstwę”, czyli mnożenie całego nawiasu przez $3$!
+1. Dzielimy obie strony przez $3$:
+   $$3(x - 1) = 15 \quad \mid :3$$
+   $$x - 1 = 5$$
+2. Dodajemy $1$ do obu stron:
+   $$x - 1 = 5 \quad \mid +1$$
+   $$x = 6$$
+3. **Sprawdzenie:** $L = 3 \cdot (6 - 1) = 3 \cdot 5 = 15$, $P = 15$, $L = P$.
+
+```callout
+kind: wskazowka
+title: 'A co, jeśli prawą stronę trudno podzielić przez liczbę przed nawiasem?'
+text: |-
+  W równaniu $3(x - 1) = 15$ liczba $15$ pięknie dzieli się przez $3$. Ale gdybyśmy mieli np. $2(x + 3) = 11$, można skorzystać z rozdzielności mnożenia: pomnożyć każdy składnik w nawiasie przez $2$, otrzymując $2x + 6 = 11$, potem $2x = 5$ i $x = 2{,}5$. Oba sposoby prowadzą do tego samego wyniku!
+```
+
+### Typ dodatkowy: Równania z ułamkami dziesiętnymi i liczbami ujemnymi
+
+Metoda równowagi działa również wtedy, gdy w równaniu pojawiają się ułamki lub liczby ujemne:
+
+$$5x + 11 = -4 \quad \mid -11$$
+$$5x = -15 \quad \mid :5$$
+$$x = -3$$
+
+Sprawdzenie: $L = 5 \cdot (-3) + 11 = -15 + 11 = -4$, $P = -4$, $L = P$!
+
+```callout
+kind: uwaga
+title: 'Dlaczego sprawdzenie to Twoja największa supermoc?'
+text: |-
+  W przeciwieństwie do wielu innych zadań, przy równaniach nie musisz się domyślać, czy wynik jest poprawny! Jeśli po wstawieniu otrzymanej liczby do wyjściowego równania lewa strona **nie równa się** prawej ($L \neq P$), od razu wiesz, że po drodze wkradł się błąd i możesz go poprawić, zanim oddasz kartkówkę.
+```
+
+## Poćwicz w praktyce
+
+```order
+task: 'Ułóż w poprawnej kolejności kroki rozwiązywania równania $\frac{x}{4} - 3 = 2$.'
+items:
+  - 'Zapisujemy równanie wyjściowe: $\frac{x}{4} - 3 = 2$.'
+  - 'Dodajemy $3$ do obu stron, aby usunąć $-3$: otrzymujemy $\frac{x}{4} = 5$.'
+  - 'Mnożymy obie strony przez $4$, aby usunąć dzielenie: otrzymujemy $x = 20$.'
+  - 'Sprawdzamy wynik w pierwszym równaniu: $L = \frac{20}{4} - 3 = 5 - 3 = 2 = P$.'
+```
+
+```match
+title: 'Połącz każde równanie z jego rozwiązaniem'
+pairs:
+  - { left: '$3x + 4 = 19$', right: '$x = 5$' }
+  - { left: '$\frac{x}{3} + 5 = 11$', right: '$x = 18$' }
+  - { left: '$4(x + 2) = 36$', right: '$x = 7$' }
+  - { left: '$2x - 9 = 15$', right: '$x = 12$' }
+  - { left: '$5x + 8 = -7$', right: '$x = -3$' }
+  - { left: '$0{,}5x + 4 = 12$', right: '$x = 16$' }
+```
+
+```reveal
+title: 'Zadanie 1 – trzy równania z wagą'
+prompt: 'Rozwiąż równania metodą równowagi i wykonaj sprawdzenie: a) $4x - 7 = 25$, b) $\frac{x}{5} + 2 = 9$, c) $6(x - 3) = 42$.'
+hint: 'Zawsze zaczynaj od zdjęcia działania najbardziej oddalonego od $x$: w podpunkcie a dodaj $7$, w b odejmij $2$, a w c podziel przez $6$.'
+answer: |-
+  - a) $4x - 7 = 25 \mid +7 \Rightarrow 4x = 32 \mid :4 \Rightarrow x = 8$. Sprawdzenie: $L = 4 \cdot 8 - 7 = 32 - 7 = 25 = P$.
+  - b) $\frac{x}{5} + 2 = 9 \mid -2 \Rightarrow \frac{x}{5} = 7 \mid \cdot 5 \Rightarrow x = 35$. Sprawdzenie: $L = \frac{35}{5} + 2 = 7 + 2 = 9 = P$.
+  - c) $6(x - 3) = 42 \mid :6 \Rightarrow x - 3 = 7 \mid +3 \Rightarrow x = 10$. Sprawdzenie: $L = 6 \cdot (10 - 3) = 6 \cdot 7 = 42 = P$.
+```
+
+```reveal
+title: 'Zadanie 2 – znajdź błąd detektywa'
+prompt: 'Tomek rozwiązywał równanie $3x + 6 = 21$ w taki sposób: najpierw podzielił przez $3$ i zapisał $x + 6 = 7$, a potem odjął $6$ i otrzymał $x = 1$. Co poszło nie tak i jak powinno wyglądać poprawne rozwiązanie?'
+hint: 'Wykonaj sprawdzenie dla $x = 1$ oraz pamiętaj, że przy dzieleniu lewej strony przez $3$ dzielimy KAŻDY składnik, nie tylko $3x$!'
+answer: |-
+  Gdy sprawdzimy wynik Tomka ($x = 1$), dostajemy $L = 3 \cdot 1 + 6 = 9 \neq 21$ – sprawdzenie natychmiast wykrywa błąd!
+
+  Tomek podzielił przez $3$ tylko wyraz $3x$, zapominając podzielić także $+6$. Najbezpieczniej **najpierw odjąć $6$** od obu stron:
+  $$3x + 6 = 21 \quad \mid -6$$
+  $$3x = 15 \quad \mid :3$$
+  $$x = 5$$
+  Sprawdzenie: $L = 3 \cdot 5 + 6 = 15 + 6 = 21 = P$.
+```
+
+```reveal
+title: 'Zadanie 3 – ułamki i liczby ujemne w równaniu'
+prompt: 'Rozwiąż równania i sprawdź wyniki: a) $2x + 9 = 1$, b) $\frac{x}{2} - 1{,}5 = 3{,}5$.'
+hint: 'W podpunkcie a po odjęciu $9$ po prawej stronie otrzymasz liczbę ujemną ($1 - 9 = -8$). W podpunkcie b po dodaniu $1{,}5$ dostaniesz ładną liczbę całkowitą!'
+answer: |-
+  - a) $2x + 9 = 1 \mid -9 \Rightarrow 2x = -8 \mid :2 \Rightarrow x = -4$. Sprawdzenie: $L = 2 \cdot (-4) + 9 = -8 + 9 = 1 = P$.
+  - b) $\frac{x}{2} - 1{,}5 = 3{,}5 \mid +1{,}5 \Rightarrow \frac{x}{2} = 5 \mid \cdot 2 \Rightarrow x = 10$. Sprawdzenie: $L = \frac{10}{2} - 1{,}5 = 5 - 1{,}5 = 3{,}5 = P$.
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Rozwiązywanie prostych równań'
+questions:
+  - question: 'Która liczba jest rozwiązaniem równania $5x - 8 = 27$?'
+    options:
+      - text: '$x = 7$'
+        correct: true
+      - text: '$x = 3{,}8$'
+        feedback: 'Aby usunąć $-8$, trzeba dodać $8$ do obu stron ($27 + 8 = 35$), a nie odejmować!'
+      - text: '$x = 35$'
+        feedback: '$35$ to wartość $5x$ – na koniec trzeba jeszcze podzielić obie strony przez $5$.'
+      - text: '$x = 6$'
+        feedback: 'Sprawdź: $5 \cdot 6 - 8 = 30 - 8 = 22 \neq 27$.'
+    explanation: 'Dodajemy $8$ do obu stron: $5x = 35$, a następnie dzielimy przez $5$: $x = 7$. Sprawdzenie: $5 \cdot 7 - 8 = 27$.'
+  - question: 'Jaki powinien być pierwszy krok podczas rozwiązywania równania $\frac{x}{6} - 4 = 3$?'
+    options:
+      - text: 'Dodanie $4$ do obu stron równania'
+        correct: true
+      - text: 'Odjęcie $4$ od obu stron równania'
+        feedback: 'Odjęcie $4$ dałoby po lewej stronie $-8$ zamiast usunąć $-4$. Działaniem odwrotnym do odejmowania jest dodawanie!'
+      - text: 'Podzielenie obu stron przez $6$'
+        feedback: 'Niewiadoma $x$ już jest dzielona przez $6$ – żeby usunąć mianownik $6$, trzeba będzie później pomnożyć przez $6$.'
+      - text: 'Pomnożenie samej prawej strony przez $6$'
+        feedback: 'Nigdy nie zmieniamy tylko jednej strony równania – waga straciłaby równowagę!'
+    explanation: 'Najpierw usuwamy $-4$, dodając $4$ do obu stron: $\frac{x}{6} = 7$. Dopiero potem mnożymy przez $6$, dostając $x = 42$.'
+  - question: 'Rozwiązaniem równania $4(x - 2) = 24$ jest:'
+    options:
+      - text: '$x = 8$'
+        correct: true
+      - text: '$x = 4$'
+        feedback: 'Sprawdź: $4 \cdot (4 - 2) = 4 \cdot 2 = 8 \neq 24$. Po podzieleniu przez $4$ mamy $x - 2 = 6$, więc dodajemy $2$.'
+      - text: '$x = 6$'
+        feedback: '$6$ to wartość wyrażenia $x - 2$, a nie samo $x$!'
+      - text: '$x = 6{,}5$'
+        feedback: 'Liczba $4$ mnoży cały nawias – najwygodniej od razu podzielić obie strony przez $4$: $x - 2 = 6$.'
+    explanation: 'Dzielimy obie strony przez $4$: $x - 2 = 6$, potem dodajemy $2$: $x = 8$. Sprawdzenie: $4 \cdot (8 - 2) = 4 \cdot 6 = 24$.'
+  - question: 'Rozwiąż równanie $3x + 10 = -2$.'
+    options:
+      - text: '$x = -4$'
+        correct: true
+      - text: '$x = 4$'
+        feedback: 'Sprawdź: $3 \cdot 4 + 10 = 22 \neq -2$.'
+      - text: '$x = -\frac{8}{3}$'
+        feedback: 'Od $-2$ odejmujemy $10$: $-2 - 10 = -12$, a nie $-8$!'
+      - text: '$x = -12$'
+        feedback: '$-12$ to wartość $3x$ – trzeba jeszcze podzielić obie strony przez $3$.'
+    explanation: 'Odejmujemy $10$: $3x = -12$, dzielimy przez $3$: $x = -4$. Sprawdzenie: $3 \cdot (-4) + 10 = -12 + 10 = -2$.'
+  - question: 'Dla którego z poniższych równań liczba $x = 12$ JEST rozwiązaniem?'
+    options:
+      - text: '$\frac{x}{3} + 5 = 9$'
+        correct: true
+      - text: '$2x - 4 = 28$'
+        feedback: 'Podstaw $x = 12$: $2 \cdot 12 - 4 = 24 - 4 = 20 \neq 28$.'
+      - text: '$3(x - 7) = 18$'
+        feedback: 'Podstaw $x = 12$: $3 \cdot (12 - 7) = 3 \cdot 5 = 15 \neq 18$.'
+      - text: '$\frac{x}{4} - 1 = 4$'
+        feedback: 'Podstaw $x = 12$: $\frac{12}{4} - 1 = 3 - 1 = 2 \neq 4$.'
+    explanation: 'Dla $x = 12$ mamy $L = \frac{12}{3} + 5 = 4 + 5 = 9 = P$.'
+```
+
+## Podsumowanie
+
+- **Równanie** działa jak waga szalkowa: obie strony pozostają równe, jeśli wykonujesz na nich dokładnie to samo działanie.
+- Aby wyznaczyć niewiadomą $x$, zdejmujemy działania w odwrotnej kolejności (najpierw dodawanie/odejmowanie, potem mnożenie/dzielenie – chyba że liczba mnoży cały nawias jak w $3(x - 1) = 15$).
+- Każde działanie ma swojego „przeciwnika”: dodawanie $\leftrightarrow$ odejmowanie oraz mnożenie $\leftrightarrow$ dzielenie.
+- Zawsze wykonuj **sprawdzenie** ($L$ i $P$) w równaniu początkowym – daje ono $100\%$ pewności, że wynik jest bezbłędny!

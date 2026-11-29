@@ -1,0 +1,197 @@
+---
+title: "Objętość ostrosłupów: skąd we wzorze bierze się jedna trzecia?"
+requirements: ["kl7-8.3.14", "kl7-8.3.9", "kl7-8.p1.1"]
+minutes: 45
+status: szkic
+goals:
+  - 'zrozumiesz geometrycznie, skąd we wzorze na objętość ostrosłupa V = ⅓ P_p · H bierze się czynnik jedna trzecia,'
+  - 'obliczysz objętość ostrosłupów prawidłowych oraz rzeczywistych obiektów (piramidy Cheopsa, piramidy w Luwrze, dachów),'
+  - 'zaplanujesz i wykonasz mini-projekt analizy wybranego obiektu architektonicznego za pomocą brył.'
+keywords: [objętość ostrosłupa, jedna trzecia, piramida Cheopsa, piramida w Luwrze, dach czterospadowy, modelowanie architektoniczne]
+---
+
+## Eksperyment z piaskiem: dwa razy czy trzy razy?
+
+Wyobraź sobie dwa puste, przezroczyste naczynia: graniastosłup oraz ostrosłup, które mają **identyczną podstawę** i **identyczną wysokość**. Napełniasz ostrosłup po sam brzeg drobnym piaskiem i przesypujesz do graniastosłupa. Jak sądzisz – ile takich pełnych ostrosłupów piasku trzeba przesypać, żeby napełnić graniastosłup po sam rant?
+
+Na płaszczyźnie (w 2D) trójkąt zajmuje dokładnie **połowę** prostokąta o tej samej podstawie i wysokości, więc wiele osób odruchowo strzela: „dwa razy!”. Kiedy jednak naprawdę przeprowadzisz to doświadczenie, czeka niespodzianka: po dwóch przesypaniach graniastosłup wciąż nie jest pełny – do zapełnienia po brzeg potrzeba **dokładnie trzech** ostrosłupów!
+
+Dlaczego w przestrzeni trójwymiarowej pojawia się właśnie **$\frac{1}{3}$**, a nie $\frac{1}{2}$? Zobacz to na własne oczy dzięki sześcianowi!
+
+## Skąd się bierze jedna trzecia? Dwa dowody na wyobraźnię
+
+### Sposób 1 – sześcian rozcięty na 6 piramidek zbiegających się w środku
+
+Wyobraź sobie sześcian o krawędzi $a$ (jego objętość wynosi $a^3$). Zaznacz punkt $S$ dokładnie w **samym środku wnętrza sześcianu** i połącz go odcinkami ze wszystkimi $8$ narożnikami.
+
+W ten sposób sześcian rozpada się bez ani jednej szczeliny na **$6$ identycznych ostrosłupów prawidłowych czworokątnych** (po jednym opartym na każdej z sześciu ścian sześcianu – na podłodze, suficie i czterech ścianach bocznych!).
+
+Przyjrzyj się jednemu z tych sześciu ostrosłupów:
+- jego podstawa to jedna ściana sześcianu: **$P_p = a^2$**,
+- jego czubek leży w samym środku sześcianu, więc jego wysokość to dokładnie **połowa krawędzi sześcianu**: **$H = \frac{a}{2}$**,
+- jego objętość to dokładnie $\frac{1}{6}$ objętości całego sześcianu!
+
+Teraz przekształć ten zapis w jednej linijce:
+$$V_{\text{ostrosłupa}} = \frac{1}{6} a^3 = \frac{1}{3} \cdot a^2 \cdot \frac{a}{2} = \frac{1}{3} P_p \cdot H.$$
+
+Zobacz, jaka magia! Liczba $\frac{1}{6}$ rozbiła się naturalnie na $\frac{1}{3}$ oraz $\frac{1}{2}$, które weszło w wysokość $H = \frac{a}{2}$!
+
+### Sposób 2 – sześcian złożony z 3 przystających ostrosłupów skośnych
+
+Można też wybrać jeden z narożników sześcianu jako wspólny czubek $S$. Wtedy trzy ściany sześcianu, które **nie** dotykają punktu $S$ (np. podłoga, tylna ściana i prawa ściana), stają się podstawami **3 identycznych ostrosłupów**! Każdy z nich ma podstawę $P_p = a^2$ i pełną wysokość $H = a$, a wszystkie trzy razem tworzą cały sześcian o objętości $a^3$. Stąd objętość każdego z nich wynosi dokładnie $\frac{1}{3} a^3 = \frac{1}{3} P_p \cdot H$!
+
+```callout
+kind: definicja
+title: Objętość ostrosłupa
+text: 'Objętość każdego ostrosłupa (niezależnie od kształtu jego podstawy!) jest równa **jednej trzeciej** iloczynu pola jego podstawy $P_p$ i wysokości ostrosłupa $H$: **$V = \frac{1}{3} P_p \cdot H$**. Pamiętaj: wstawiamy tu pionową wysokość bryły **$H$**, a nie wysokość ściany bocznej $h_b$!'
+```
+
+```callout
+kind: ciekawostka
+title: Dlaczego w 2D jest ½, a w 3D jest ⅓?
+text: 'W 2D zwężający się trójkąt maleje w **jednym** wymiarze (szerokość spada liniowo do zera). W 3D piramida zwęża się jednocześnie w **dwóch** wymiarach (i długość, i szerokość maleją do zera!), więc w połowie wysokości jej przekrój ma już tylko $\frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$ pola podstawy! Dlatego ubywa znacznie więcej przestrzeni i zostaje dokładnie $\frac{1}{3}$ graniastosłupa.'
+```
+
+## Piramidy i dachy w liczbach
+
+### Przykład 1 – Wielka Piramida Cheopsa w Gizie
+
+Wielka Piramida Cheopsa w Egipcie ma kształt bardzo zbliżony do ostrosłupa prawidłowego czworokątnego. W uproszczonym modelu jej pierwotna krawędź podstawy wynosiła $a \approx 230\ \text{m}$, a pierwotna wysokość $H \approx 147\ \text{m}$ (dziś bez czubka ma ok. $139\ \text{m}$). Oszacuj objętość tej monumentalnej budowli.
+
+1. **Pole podstawy:** $P_p = 230^2 = 52\,900\ \text{m}^2$ (to powierzchnia ponad $7$ pełnowymiarowych boisk piłkarskich!).
+2. **Objętość (najpierw skracamy $147 : 3 = 49$):**
+   $$V = \frac{1}{3} \cdot 52\,900 \cdot 147 = 52\,900 \cdot 49 = 2\,592\,100\ \text{m}^3.$$
+
+To ponad **$2{,}59$ miliona metrów sześciennych** kamiennych bloków!
+
+### Przykład 2 – Szklana Piramida w Luwrze (Paryż)
+
+Zaprojektowana przez architekta Ieoh Ming Peia i otwarta w 1989 roku szklana piramida na dziedzińcu muzeum w Luwrze ma kształt ostrosłupa prawidłowego czworokątnego. W uproszczonym modelu przyjmijmy krawędź podstawy $a = 35\ \text{m}$ oraz wysokość $H = 21\ \text{m}$ (dokładne wymiary to ok. $35{,}4\ \text{m}$ i $21{,}6\ \text{m}$).
+
+1. **Pole podstawy:** $P_p = 35^2 = 1225\ \text{m}^2$.
+2. **Objętość (skracamy $21 : 3 = 7$):**
+   $$V = \frac{1}{3} \cdot 1225 \cdot 21 = 1225 \cdot 7 = 8575\ \text{m}^3.$$
+
+*Porównanie skali:* piramida Cheopsa jest „tylko” ok. $7$ razy wyższa od piramidy w Luwrze, ale jej objętość jest aż ponad **$300$ razy większa** ($2\,592\,100 : 8575 \approx 302$)! W trzech wymiarach objętość rośnie proporcjonalnie do sześcianu skali ($7^3 = 343$).
+
+### Przykład 3 – Dach czterospadowy i zadanie odwrotne
+
+- **Dach wieży:** ma kształt ostrosłupa prawidłowego czworokątnego o krawędzi podstawy $a = 8\ \text{m}$ i wysokości ściany bocznej $h_b = 5\ \text{m}$. Aby policzyć objętość strychu pod dachem, wyznaczamy najpierw pionową wysokość $H$ z Trójkąta 1 ($\frac{a}{2} = 4\ \text{m}$):
+  $$H = \sqrt{5^2 - 4^2} = \sqrt{25 - 16} = 3\ \text{m}.$$
+  Teraz liczymy objętość: $V = \frac{1}{3} \cdot 8^2 \cdot 3 = 64\ \text{m}^3$.
+- **Zadanie odwrotne:** ostrosłup prawidłowy czworokątny ma objętość $V = 120\ \text{cm}^3$ i krawędź podstawy $a = 6\ \text{cm}$. Ile wynosi jego wysokość $H$?
+  Podstawa ma pole $P_p = 36\ \text{cm}^2$. Podstawiamy do wzoru:
+  $$\frac{1}{3} \cdot 36 \cdot H = 120 \quad \Rightarrow \quad 12H = 120 \quad \Rightarrow \quad H = 10\ \text{cm}.$$
+
+## Mini-projekt architektoniczny: bryły wokół nas
+
+Matematyka z rozdziałów o graniastosłupach i ostrosłupach pozwala opisywać prawdziwe budowle i dzieła architektury. Możesz zrealizować ten mini-projekt samodzielnie albo w dwuosobowym zespole!
+
+```steps
+title: 'Mini-projekt: Matematyk w mieście (analiza obiektu architektonicznego)'
+steps:
+  - icon: '1'
+    title: 'Wybierz obiekt ze świata architektury lub sztuki'
+    text: 'Może to być słynna budowla (piramida w Luwrze, obelisk, wieża kościelna z ostrosłupowym hełmem, nowoczesny pawilon) albo budynek z Twojej okolicy (altana, wieża widokowa, dach ratusza).'
+  - icon: '2'
+    title: 'Stwórz uproszczony model geometryczny'
+    text: 'Rozbij obiekt na znane bryły (graniastosłupy proste i ostrosłupy prawidłowe). Zapisz, jakie uproszczenia przyjmujesz (np. pomijamy grubość ścian, zaokrąglamy wymiary do pełnych metrów).'
+  - icon: '3'
+    title: 'Wykonaj obliczenia geometryczne'
+    text: 'Oblicz najważniejsze wielkości: pole podstawy, brakujące odcinki (np. $h_b$ z Pitagorasa), pole poszycia dachu lub elewacji oraz całkowitą objętość wnętrza.'
+  - icon: '4'
+    title: 'Zaprezentuj wyniki i dodaj porównanie ze skalą'
+    text: 'Przygotuj plakat lub 3–4 slajdy ze zdjęciem, szkicem z wymiarami, przejrzystymi obliczeniami oraz jednym obrazowym porównaniem (np. ile klas szkolnych albo basenów zmieściłoby się w środku!).'
+done: 'Gotowy projekt pokaże, że bryły z podręcznika naprawdę budują otaczający świat!'
+```
+
+```reveal
+title: Wzorcowy przykład mini-projektu – wieża widokowa
+prompt: 'Drewniana wieża widokowa składa się z dolnej części w kształcie graniastosłupa prawidłowego czworokątnego ($a = 4\ \text{m}$, wysokość $H_1 = 9\ \text{m}$) oraz czterospadowego dachu w kształcie ostrosłupa prawidłowego czworokątnego (ta sama podstawa $a = 4\ \text{m}$, wysokość dachu $H_2 = 3\ \text{m}$). Oblicz całkowitą objętość wieży oraz powierzchnię dachu.'
+hint: 'Dodaj objętość graniastosłupa i ostrosłupa. Do pola dachu najpierw wyznacz $h_b$ z Trójkąta 1 ($\frac{a}{2} = 2\ \text{m}$, $H_2 = 3\ \text{m}$).'
+answer: |
+  1. **Pole podstawy:** $P_p = 4^2 = 16\ \text{m}^2$.
+  2. **Objętość dolnej części (graniastosłup):** $V_1 = 16 \cdot 9 = 144\ \text{m}^3$.
+  3. **Objętość dachu (ostrosłup):** $V_2 = \frac{1}{3} \cdot 16 \cdot 3 = 16\ \text{m}^3$.
+  4. **Całkowita objętość wieży:** $V = 144 + 16 = \mathbf{160\ \text{m}^3}$ (to mniej więcej tyle, ile objętość jednej małej sali lekcyjnej!).
+  5. **Powierzchnia dachu ($P_b$):** wysokość trójkątnej połaci to $h_b = \sqrt{3^2 + 2^2} = \sqrt{13}\ \text{m} \approx 3{,}61\ \text{m}$. Pole $4$ połaci: $P_b = 4 \cdot \frac{4 \cdot \sqrt{13}}{2} = \mathbf{8\sqrt{13}\ \text{m}^2 \approx 28{,}8\ \text{m}^2}$.
+```
+
+```reveal
+title: Zadanie treningowe – objętość ostrosłupa prawidłowego trójkątnego
+prompt: 'Oblicz objętość ostrosłupa prawidłowego trójkątnego o krawędzi podstawy $a = 6\ \text{cm}$ i wysokości bryły $H = 10\ \text{cm}$.'
+hint: 'Najpierw policz pole trójkąta równobocznego $P_p = \frac{a^2\sqrt{3}}{4}$, a potem wstaw do wzoru $V = \frac{1}{3} P_p \cdot H$.'
+answer: |
+  1. Pole podstawy: $P_p = \frac{6^2\sqrt{3}}{4} = \frac{36\sqrt{3}}{4} = 9\sqrt{3}\ \text{cm}^2$.
+  2. Objętość: $V = \frac{1}{3} \cdot 9\sqrt{3} \cdot 10 = 3\sqrt{3} \cdot 10 = \mathbf{30\sqrt{3}\ \text{cm}^3}$.
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Quiz: objętość ostrosłupów'
+questions:
+  - question: 'Graniastosłup i ostrosłup mają jednakowe podstawy i jednakowe wysokości. Objętość ostrosłupa wynosi 25 cm³. Jaką objętość ma graniastosłup?'
+    options:
+      - text: '$75\ \text{cm}^3$'
+        correct: true
+      - text: '$50\ \text{cm}^3$'
+        feedback: 'Ostrosłup to ⅓ objętości graniastosłupa, a nie ½ – więc graniastosłup jest 3 razy większy!'
+      - text: '$125\ \text{cm}^3$'
+        feedback: 'Mnożymy objętość ostrosłupa przez 3, a nie przez 5.'
+      - text: '$25\ \text{cm}^3$'
+        feedback: 'Bryły mają tę samą podstawę i wysokość, ale ostrosłup zwęża się do punktu, więc ma 3 razy mniejszą objętość.'
+    explanation: 'Ponieważ $V_{\text{ostrosłupa}} = \frac{1}{3} V_{\text{graniastosłupa}}$, objętość graniastosłupa wynosi $3 \cdot 25 = 75\ \text{cm}^3$.'
+  - question: 'Ostrosłup prawidłowy czworokątny ma krawędź podstawy 9 cm i wysokość 4 cm. Ile wynosi jego objętość?'
+    options:
+      - text: '$108\ \text{cm}^3$'
+        correct: true
+      - text: '$324\ \text{cm}^3$'
+        feedback: 'Zapomniano o czynniku $\frac{1}{3}$! 324 cm³ to objętość graniastosłupa o tej samej podstawie i wysokości.'
+      - text: '$162\ \text{cm}^3$'
+        feedback: 'Podzielono przez 2 zamiast przez 3.'
+      - text: '$36\ \text{cm}^3$'
+        feedback: 'Pole podstawy to $9^2 = 81\ \text{cm}^2$, więc $V = \frac{1}{3} \cdot 81 \cdot 4 = 27 \cdot 4 = 108\ \text{cm}^3$.'
+    explanation: '$P_p = 9^2 = 81\ \text{cm}^2$, więc $V = \frac{1}{3} \cdot 81 \cdot 4 = 27 \cdot 4 = 108\ \text{cm}^3$.'
+  - question: 'Sześcian o krawędzi 6 cm podzielono ze środka na 6 jednakowych ostrosłupów prawidłowych czworokątnych. Jaką wysokość H i jaką objętość V ma każdy z tych ostrosłupów?'
+    options:
+      - text: '$H = 3\ \text{cm},\ V = 36\ \text{cm}^3$'
+        correct: true
+      - text: '$H = 6\ \text{cm},\ V = 72\ \text{cm}^3$'
+        feedback: 'Czubek każdej z 6 piramidek leży w środku sześcianu, więc wysokość to połowa krawędzi (3 cm), a objętość to ⅙ objętości sześcianu (216 : 6 = 36 cm³).'
+      - text: '$H = 3\ \text{cm},\ V = 72\ \text{cm}^3$'
+        feedback: 'Objętość całego sześcianu to $6^3 = 216\ \text{cm}^3$; podziel przez 6 ostrosłupów: $216 : 6 = 36\ \text{cm}^3$.'
+      - text: '$H = 6\ \text{cm},\ V = 36\ \text{cm}^3$'
+        feedback: 'Gdyby wysokość wynosiła 6 cm, ostrosłup sięgałby aż do przeciwległej ściany i zmieściłyby się tylko 3 takie ostrosłupy.'
+    explanation: 'Środek sześcianu leży w odległości $H = 6 : 2 = 3\ \text{cm}$ od każdej ściany. Objętość jednej z 6 piramidek to $216 : 6 = 36\ \text{cm}^3$ (i zgadza się ze wzorem: $\frac{1}{3} \cdot 36 \cdot 3 = 36\ \text{cm}^3$).'
+  - question: 'Ostrosłup prawidłowy czworokątny ma objętość 200 cm³ i wysokość 6 cm. Jaką długość ma krawędź jego podstawy?'
+    options:
+      - text: '$10\ \text{cm}$'
+        correct: true
+      - text: '$100\ \text{cm}$'
+        feedback: '$100\ \text{cm}^2$ to POLE podstawy ($a^2 = 100$) – trzeba jeszcze wyciągnąć pierwiastek!'
+      - text: '$5\ \text{cm}$'
+        feedback: 'Dla $a = 5\ \text{cm}$ objętość wynosiłaby $\frac{1}{3} \cdot 25 \cdot 6 = 50\ \text{cm}^3$.'
+      - text: '$20\ \text{cm}$'
+        feedback: 'Podstaw do wzoru: $\frac{1}{3} \cdot a^2 \cdot 6 = 200 \Rightarrow 2a^2 = 200 \Rightarrow a^2 = 100$.'
+    explanation: 'Ze wzoru $\frac{1}{3} P_p \cdot 6 = 200$ dostajemy $2 P_p = 200 \Rightarrow P_p = 100\ \text{cm}^2$. Ponieważ podstawa jest kwadratem, $a = \sqrt{100} = 10\ \text{cm}$.'
+  - question: 'Ostrosłup prawidłowy czworokątny ma krawędź podstawy 12 cm i wysokość ściany bocznej hb = 10 cm. Ile wynosi jego objętość?'
+    options:
+      - text: '$384\ \text{cm}^3$'
+        correct: true
+      - text: '$480\ \text{cm}^3$'
+        feedback: 'Podstawiono wysokość ściany bocznej hb = 10 cm zamiast wysokości bryły H! Najpierw policz $H = \sqrt{10^2 - 6^2} = 8\ \text{cm}$.'
+      - text: '$1152\ \text{cm}^3$'
+        feedback: 'Zapomniano o pomnożeniu przez $\frac{1}{3}$ we wzorze na objętość ostrosłupa.'
+      - text: '$192\ \text{cm}^3$'
+        feedback: 'Sprawdź obliczenie: $\frac{1}{3} \cdot 144 \cdot 8 = 48 \cdot 8 = 384\ \text{cm}^3$.'
+    explanation: 'Z Trójkąta 1: $H = \sqrt{10^2 - 6^2} = \sqrt{64} = 8\ \text{cm}$. Objętość: $V = \frac{1}{3} \cdot 12^2 \cdot 8 = 48 \cdot 8 = 384\ \text{cm}^3$.'
+```
+
+## Podsumowanie
+
+- Objętość każdego ostrosłupa wynosi **$V = \frac{1}{3} P_p \cdot H$** – dokładnie jedną trzecią objętości graniastosłupa o tej samej podstawie i wysokości.
+- Czynnik **$\frac{1}{3}$** widać w rozkładzie sześcianu na **6 piramidek** ze środka ($H = \frac{a}{2}$, więc $\frac{1}{6}a^3 = \frac{1}{3}a^2 \cdot \frac{a}{2}$) lub na **3 przystające ostrosłupy skośne** ($H = a$).
+- Do objętości zawsze podstawiaj pionową **wysokość bryły $H$** (jeśli znasz tylko $h_b$ lub $k$, najpierw wyznacz $H$ z twierdzenia Pitagorasa!).
+- W zadaniach odwrotnych, aby wyznaczyć $H$ lub $P_p$, pamiętaj, że $3V = P_p \cdot H$.
+- Realne budowle (piramidy, dachy, wieże) łatwo analizować jako modele złożone z graniastosłupów i ostrosłupów.

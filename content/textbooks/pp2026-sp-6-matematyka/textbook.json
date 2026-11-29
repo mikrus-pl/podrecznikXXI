@@ -1,0 +1,761 @@
+{
+  "id": "pp2026-sp-6-matematyka",
+  "versionId": "pp2026",
+  "school": "sp",
+  "grade": 6,
+  "subjectId": "matematyka",
+  "level": null,
+  "variant": null,
+  "title": "Matematyka",
+  "subtitle": "Klasa VI szkoły podstawowej – podstawa programowa 2026",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-11-29",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Kompletny podręcznik matematyki dla klasy VI (8 rozdziałów, 46 lekcji): płynne rachunki na ułamkach, liczbach ujemnych, potęgach i nawiasach, procenty, rabaty i budżet, prędkość, czas i skala, wyrażenia algebraiczne i równania, kąty, wielokąty, koło, symetria i układ współrzędnych, pola figur i ary/hektary, bryły przestrzenne oraz statystyka i strategie rozumowania.",
+  "chapters": [
+    {
+      "id": "liczby-wymierne-i-kolejnosc",
+      "title": "Liczby wymierne, potęgi i kolejność działań",
+      "summary": "Powrót do fundamentów rachunków na wyższym poziomie: podzielność i NWD/NWW, łączenie ułamków zwykłych i dziesiętnych, liczby całkowite i wymierne, potęgi, nawiasy i szacowanie.",
+      "sections": [
+        "kl4-6.1",
+        "kl4-6.6"
+      ],
+      "lessons": [
+        {
+          "id": "liczby-naturalne-i-podzielnosc-przypomnienie",
+          "title": "Podzielność, rozkład na czynniki, NWD i NWW w zadaniach",
+          "summary": "Cechy podzielności, liczby pierwsze, rozkład na czynniki pierwsze, dzielenie z resztą oraz NWD i NWW w problemach z życia.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.3",
+            "kl4-6.1.4",
+            "kl4-6.1.5",
+            "kl4-6.1.6",
+            "kl4-6.1.7",
+            "kl4-6.1.13"
+          ]
+        },
+        {
+          "id": "ulamki-zwykle-i-dziesietne-razem",
+          "title": "Ułamki zwykłe i dziesiętne w jednym rachunku",
+          "summary": "Zamiana ułamków zwykłych na dziesiętne (także okresowe), zaokrąglanie oraz swobodny wybór wygodniejszej postaci w obliczeniach.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.22",
+            "kl4-6.1.23",
+            "kl4-6.1.24",
+            "kl4-6.1.25",
+            "kl4-6.1.26",
+            "kl4-6.1.27",
+            "kl4-6.1.28",
+            "kl4-6.1.28.a",
+            "kl4-6.1.28.b"
+          ]
+        },
+        {
+          "id": "liczby-calkowite-i-wymierne-na-osi",
+          "title": "Liczby ujemne i wymierne: oś, znaki i odległość",
+          "summary": "Dodawanie, odejmowanie, mnożenie i dzielenie liczb całkowitych i prostych liczb wymiernych oraz odległość na osi liczbowej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.16",
+            "kl4-6.1.21",
+            "kl4-6.1.30",
+            "kl4-6.1.32"
+          ]
+        },
+        {
+          "id": "potegi-nawiasy-i-kolejnosc-dzialan",
+          "title": "Potęgi ułamków, nawiasy i bezpieczna kolejność działań",
+          "summary": "Obliczanie potęg liczb naturalnych i ułamków, nawiasy zagnieżdżone i łączenie wielu działań bez pomyłek.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.15",
+            "kl4-6.1.29",
+            "kl4-6.1.36"
+          ]
+        },
+        {
+          "id": "szacowanie-i-kalkulator-z-glowa",
+          "title": "Szacowanie wyników i mądre używanie kalkulatora",
+          "summary": "Jak błyskawicznie ocenić rząd wielkości wyniku, wyłapać błąd po kalkulatorze i policzyć zadania na prawdziwych danych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.37",
+            "kl4-6.1.38",
+            "kl4-6.6.1.c"
+          ]
+        },
+        {
+          "id": "powtorka-liczby-i-dzialania-kl6",
+          "title": "Powtórka: liczby wymierne, potęgi i kolejność działań",
+          "summary": "Porządkujemy wszystkie operacje na liczbach wymiernych, potęgach i nawiasach przed sprawdzianem.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.16",
+            "kl4-6.1.24",
+            "kl4-6.1.28",
+            "kl4-6.1.29",
+            "kl4-6.1.32",
+            "kl4-6.1.36"
+          ]
+        },
+        {
+          "id": "sprawdzian-liczby-i-dzialania-kl6",
+          "title": "Sprawdzian: liczby wymierne i rachunki",
+          "summary": "Sprawdzian umiejętności rachunkowych z pierwszego rozdziału klasy VI.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.27",
+            "kl4-6.1.28",
+            "kl4-6.1.29",
+            "kl4-6.1.32",
+            "kl4-6.1.36",
+            "kl4-6.1.37"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "procenty-i-finanse-kl6",
+      "title": "Procenty, finanse i mądre zakupy",
+      "summary": "Procenty w pamięci i w zadaniach praktycznych, porównywanie promocji i cen jednostkowych, domowy budżet, waluty oraz projekt symulacji kosztów.",
+      "sections": [
+        "kl4-6.1",
+        "kl4-6.2",
+        "kl4-6.5",
+        "kl4-6.p1"
+      ],
+      "lessons": [
+        {
+          "id": "procenty-w-pamieci-i-na-co-dzien",
+          "title": "Procenty bez zgadywania: 100%, 50%, 25%, 10%, 1% i dowolny procent",
+          "summary": "Rozumienie procentu jako części całości i szybkie obliczanie procentu z danej wielkości w codziennych sytuacjach.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.31",
+            "kl4-6.1.33",
+            "kl4-6.1.34"
+          ]
+        },
+        {
+          "id": "obnizki-podwyzki-i-porownywanie-ofert",
+          "title": "Rabaty, ceny jednostkowe i pułapki promocji",
+          "summary": "Obliczanie ceny po rabacie, ceny za 1 kg lub 1 litr oraz uczciwe porównywanie promocji w sklepach.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.34",
+            "kl4-6.1.35",
+            "kl4-6.2.13"
+          ]
+        },
+        {
+          "id": "budzet-oszczedzanie-i-waluty",
+          "title": "Budżet, oszczędzanie, wymiana walut i paragony",
+          "summary": "Planowanie wydatków, przeliczanie walut przy wyjeździe oraz czytanie paragonów i rachunków z cenami i jednostkami.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.13",
+            "kl4-6.5.1"
+          ]
+        },
+        {
+          "id": "projekt-symulacja-kosztow-wycieczki",
+          "title": "Projekt: symulacja kosztów wycieczki lub remontu pokoju",
+          "summary": "Zespołowe zbieranie ofert cenowych, tworzenie budżetu, analiza średnich wydatków i wybór najbardziej opłacalnego wariantu.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.p1.2",
+            "kl4-6.5.4",
+            "kl4-6.2.13"
+          ]
+        },
+        {
+          "id": "powtorka-procenty-i-finanse-kl6",
+          "title": "Powtórka: procenty i finanse",
+          "summary": "Zestaw zadań powtórkowych z procentów, rabatów, cen jednostkowych i budżetu.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.33",
+            "kl4-6.1.34",
+            "kl4-6.1.35",
+            "kl4-6.2.13"
+          ]
+        },
+        {
+          "id": "sprawdzian-procenty-i-finanse-kl6",
+          "title": "Sprawdzian: procenty, rabaty i budżet",
+          "summary": "Sprawdzian z procentów i obliczeń ekonomiczno-finansowych.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.33",
+            "kl4-6.1.34",
+            "kl4-6.1.35",
+            "kl4-6.2.13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "predkosc-czas-i-skala",
+      "title": "Prędkość, droga, czas i skala",
+      "summary": "Obliczanie drogi, prędkości i czasu, przeliczanie km/h na m/s, obliczenia zegarowe i kalendarzowe, skala na mapach oraz projekt planu pomieszczenia.",
+      "sections": [
+        "kl4-6.2",
+        "kl4-6.6",
+        "kl4-6.p1"
+      ],
+      "lessons": [
+        {
+          "id": "predkosc-droga-czas-kmh-i-ms",
+          "title": "Prędkość, droga, czas oraz zamiana km/h na m/s",
+          "summary": "Zależności między drogą, prędkością i czasem w praktyce oraz intuicyjne przeliczanie km/h i m/s.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.12",
+            "kl4-6.2.2",
+            "kl4-6.2.9"
+          ]
+        },
+        {
+          "id": "zadania-o-ruchu-i-czasie",
+          "title": "Podróże, postoje, zegar i kalendarz",
+          "summary": "Rozwiązywanie zadań o ruchu z przerwami i zmianą tempa, obliczenia zegarowe i kalendarzowe wsparte rysunkiem.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.8",
+            "kl4-6.2.9",
+            "kl4-6.2.12",
+            "kl4-6.6.1.a"
+          ]
+        },
+        {
+          "id": "skala-plany-i-mapy",
+          "title": "Skala na mapach i planach w obie strony",
+          "summary": "Obliczanie odległości rzeczywistych i na mapie, zamiana wyrażeń dwumianowanych na ułamki dziesiętne i odwrotnie.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.11",
+            "kl4-6.2.2",
+            "kl4-6.2.10"
+          ]
+        },
+        {
+          "id": "projekt-plan-pokoju-w-skali",
+          "title": "Projekt: mierzymy i rysujemy plan pomieszczenia w skali",
+          "summary": "Własne pomiary z dokładnością do 1 mm, dobór skali, wykonanie planu lub modelu i wsparcie prostych aplikacji pomiarowych.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.p1.3",
+            "kl4-6.2.1",
+            "kl4-6.2.11",
+            "kl4-6.2.14"
+          ]
+        },
+        {
+          "id": "powtorka-i-sprawdzian-miary-i-ruch",
+          "title": "Powtórka i sprawdzian: prędkość, czas i skala",
+          "summary": "Zbiór zadań utrwalających i sprawdzających z ruchu, czasu, jednostek i skali.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.8",
+            "kl4-6.2.9",
+            "kl4-6.2.10",
+            "kl4-6.2.11",
+            "kl4-6.2.12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wyrazenia-i-rownania-kl6",
+      "title": "Wyrażenia algebraiczne i równania",
+      "summary": "Pierwsze spotkanie z językiem algebry bez lęku: litery jako pojemniki na liczby, wzory, równanie jako waga szalkowa i zadania tekstowe krok po kroku.",
+      "sections": [
+        "kl4-6.3",
+        "kl4-6.6"
+      ],
+      "lessons": [
+        {
+          "id": "litery-zamiast-liczb-wyrazenia",
+          "title": "Po co litery w matematyce? Budujemy wyrażenia algebraiczne",
+          "summary": "Opisywanie zależności z życia za pomocą liter i wyrażeń algebraicznych oraz korzystanie z prostych wzorów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.3.1",
+            "kl4-6.3.3"
+          ]
+        },
+        {
+          "id": "wartosci-wyrazen-i-wzory",
+          "title": "Obliczanie wartości wyrażeń i korzystanie ze wzorów",
+          "summary": "Podstawianie liczb w miejsce liter, porównywanie otrzymanych wyników i sprawdzanie, co oznaczają w praktyce.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.3.2",
+            "kl4-6.3.3"
+          ]
+        },
+        {
+          "id": "rownania-metoda-rownowagi",
+          "title": "Równanie jak waga: jak znaleźć ukrytą liczbę",
+          "summary": "Rozwiązywanie prostych równań pierwszego stopnia z niewiadomą po jednej stronie za pomocą operacji odwrotnych i sprawdzenia.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.3.4",
+            "kl4-6.3.5"
+          ]
+        },
+        {
+          "id": "zadania-tekstowe-z-rownaniami-kl6",
+          "title": "Zadania tekstowe z równaniami – od treści do odpowiedzi",
+          "summary": "Dzielenie zadania na etapy, układanie prostego równania i weryfikowanie sensowności rozwiązania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.3.4",
+            "kl4-6.3.5",
+            "kl4-6.6.1",
+            "kl4-6.6.1.b"
+          ]
+        },
+        {
+          "id": "powtorka-algebra-kl6",
+          "title": "Powtórka: wyrażenia i równania",
+          "summary": "Porządkujemy wyrażenia algebraiczne, wzory i rozwiązywanie równań przed sprawdzianem.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.3.1",
+            "kl4-6.3.2",
+            "kl4-6.3.3",
+            "kl4-6.3.4",
+            "kl4-6.3.5"
+          ]
+        },
+        {
+          "id": "sprawdzian-algebra-kl6",
+          "title": "Sprawdzian: wyrażenia algebraiczne i równania",
+          "summary": "Sprawdzian umiejętności z wyrażeń algebraicznych, wzorów i równań.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.3.1",
+            "kl4-6.3.2",
+            "kl4-6.3.3",
+            "kl4-6.3.4",
+            "kl4-6.3.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "katy-figury-i-wspolrzedne-kl6",
+      "title": "Kąty, trójkąty, czworokąty, koło i współrzędne",
+      "summary": "Zależności między kątami przy prostych równoległych, konstrukcje trójkątów, własności czworokątów i osi symetrii, koło i okrąg oraz cztery ćwiartki układu współrzędnych.",
+      "sections": [
+        "kl4-6.4",
+        "kl4-6.2"
+      ],
+      "lessons": [
+        {
+          "id": "katy-przylegle-wierzcholkowe-i-rownolegle",
+          "title": "Kąty przyległe, wierzchołkowe, odpowiadające i naprzemianległe",
+          "summary": "Wyznaczanie brakujących kątów bez kątomierza dzięki własnościom prostych przecinających się i równoległych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.2",
+            "kl4-6.4.3",
+            "kl4-6.4.4",
+            "kl4-6.2.3"
+          ]
+        },
+        {
+          "id": "trojkaty-katy-nierownosc-i-konstrukcja",
+          "title": "Trójkąty: konstrukcja cyrklem, nierówność trójkąta i kąty",
+          "summary": "Kiedy z trzech odcinków da się zbudować trójkąt, jak go skonstruować cyrklem oraz zadania z trójkątem równoramiennym.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.7",
+            "kl4-6.4.8",
+            "kl4-6.4.9",
+            "kl4-6.4.10"
+          ]
+        },
+        {
+          "id": "czworokaty-wlasnosci-i-symetria",
+          "title": "Czworokąty, suma ich kątów i osie symetrii",
+          "summary": "Porównanie kwadratu, prostokąta, rombu, równoległoboku i trapezu (równoramiennego i prostokątnego) oraz rysowanie osi symetrii.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.8",
+            "kl4-6.4.11",
+            "kl4-6.4.12"
+          ]
+        },
+        {
+          "id": "kolo-i-okrag-budowa-i-rysowanie",
+          "title": "Koło i okrąg: promień, średnica i cięciwa",
+          "summary": "Różnica między kołem a okręgiem, zależności między promieniem i średnicą oraz rysowanie cięciw i okręgów cyrklem.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.6"
+          ]
+        },
+        {
+          "id": "uklad-wspolrzednych-cztery-cwiartki",
+          "title": "Układ współrzędnych: cztery ćwiartki i odległości",
+          "summary": "Zaznaczanie i odczytywanie punktów o współrzędnych całkowitych oraz obliczanie długości odcinków poziomych i pionowych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.16",
+            "kl4-6.4.17"
+          ]
+        },
+        {
+          "id": "powtorka-geometria-plaska-kl6",
+          "title": "Powtórka: kąty, wielokąty, symetria i układ współrzędnych",
+          "summary": "Utrwalenie obliczeń kątów, własności figur, symetrii osiowej i punktów w układzie współrzędnych.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.4",
+            "kl4-6.4.6",
+            "kl4-6.4.8",
+            "kl4-6.4.10",
+            "kl4-6.4.11",
+            "kl4-6.4.12",
+            "kl4-6.4.16",
+            "kl4-6.4.17"
+          ]
+        },
+        {
+          "id": "sprawdzian-geometria-plaska-kl6",
+          "title": "Sprawdzian: kąty, figury i współrzędne",
+          "summary": "Sprawdzian z geometrii płaskiej i układu współrzędnych.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.4",
+            "kl4-6.4.6",
+            "kl4-6.4.8",
+            "kl4-6.4.11",
+            "kl4-6.4.12",
+            "kl4-6.4.16",
+            "kl4-6.4.17"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pola-wielokatow-kl6",
+      "title": "Pola wielokątów i jednostki pola",
+      "summary": "Zrozumienie wzorów na pola zamiast ich wkuwania, dzielenie i dopełnianie figur złożonych, przeliczanie arów i hektarów oraz zadania odwrotne.",
+      "sections": [
+        "kl4-6.4",
+        "kl4-6.2",
+        "kl4-6.3"
+      ],
+      "lessons": [
+        {
+          "id": "wysokosci-i-pola-trojkatow-i-czworokatow",
+          "title": "Skąd się biorą wzory na pola trójkątów i czworokątów?",
+          "summary": "Rysowanie wysokości oraz wyprowadzanie i stosowanie wzorów na pole prostokąta, równoległoboku, rombu, trójkąta i trapezu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.13",
+            "kl4-6.4.14",
+            "kl4-6.4.15"
+          ]
+        },
+        {
+          "id": "pola-figur-zlozonych-i-dzialek",
+          "title": "Figury złożone, działki, ary i hektary",
+          "summary": "Dzielenie i dopełnianie wielokątów oraz sprawne przeliczanie jednostek pola od milimetra kwadratowego do hektara i kilometra kwadratowego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.14",
+            "kl4-6.2.4",
+            "kl4-6.2.6"
+          ]
+        },
+        {
+          "id": "zadania-odwrotne-z-polami",
+          "title": "Zadania odwrotne: znasz pole, szukasz boku lub wysokości",
+          "summary": "Łączenie wzorów na pola z prostymi równaniami, aby obliczyć brakujący wymiar figury.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.14",
+            "kl4-6.3.3",
+            "kl4-6.3.5"
+          ]
+        },
+        {
+          "id": "powtorka-i-sprawdzian-pola-kl6",
+          "title": "Powtórka i sprawdzian: pola wielokątów i jednostki pola",
+          "summary": "Utrwalenie i sprawdzian z pól figur płaskich, zadań odwrotnych i przeliczania jednostek pola.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.13",
+            "kl4-6.4.14",
+            "kl4-6.4.15",
+            "kl4-6.2.4",
+            "kl4-6.2.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bryly-przestrzenne-kl6",
+      "title": "Bryły przestrzenne – siatki, pole powierzchni i objętość",
+      "summary": "Graniastosłupy, ostrosłupy i bryły obrotowe, siatki i modele przestrzenne, pole powierzchni i objętość prostopadłościanów oraz brył złożonych w litrach i metrach sześciennych.",
+      "sections": [
+        "kl4-6.4",
+        "kl4-6.2"
+      ],
+      "lessons": [
+        {
+          "id": "graniastoslupy-ostroslupy-i-bryly-obrotowe",
+          "title": "Graniastosłupy, ostrosłupy, walec, stożek i kula",
+          "summary": "Rozpoznawanie podstawowych brył, wskazywanie podstaw, ścian bocznych, krawędzi i wierzchołków.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.18",
+            "kl4-6.4.19"
+          ]
+        },
+        {
+          "id": "siatki-graniastoslupow-i-ostroslupow",
+          "title": "Laboratorium: siatki graniastosłupów i ostrosłupów",
+          "summary": "Rozpoznawanie, rysowanie i sklejanie modeli z siatek graniastosłupów prostych oraz ostrosłupów prawidłowych.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.20"
+          ]
+        },
+        {
+          "id": "pole-powierzchni-prostopadloscianu",
+          "title": "Pole powierzchni prostopadłościanu i sześcianu w praktyce",
+          "summary": "Obliczanie pola całkowitego oraz malowanie ścian i pakowanie pudełek bez pokrywy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.21",
+            "kl4-6.2.6"
+          ]
+        },
+        {
+          "id": "objetosc-bryly-z-prostopadloscianow-i-litry",
+          "title": "Objętość brył złożonych i przeliczanie litrów",
+          "summary": "Obliczanie objętości prostopadłościanu, brył sklejonych i z wycięciem oraz zamiana cm³, dm³, m³, ml i l.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.22",
+            "kl4-6.2.5",
+            "kl4-6.2.6"
+          ]
+        },
+        {
+          "id": "powtorka-bryly-kl6",
+          "title": "Powtórka: bryły, siatki, pola i objętość",
+          "summary": "Utrwalenie wiadomości o graniastosłupach, ostrosłupach, siatkach, polach i objętościach.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.18",
+            "kl4-6.4.19",
+            "kl4-6.4.20",
+            "kl4-6.4.21",
+            "kl4-6.4.22"
+          ]
+        },
+        {
+          "id": "sprawdzian-bryly-kl6",
+          "title": "Sprawdzian: geometria przestrzenna",
+          "summary": "Sprawdzian z brył przestrzennych, siatek, pól powierzchni i objętości.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.18",
+            "kl4-6.4.20",
+            "kl4-6.4.21",
+            "kl4-6.4.22",
+            "kl4-6.2.5",
+            "kl4-6.2.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statystyka-i-rozumowanie-kl6",
+      "title": "Statystyka, rozumowanie i podsumowanie etapu",
+      "summary": "Czytanie wykresów liniowych i średniej arytmetycznej, świadome strategie rozwiązywania problemów, projekt statystyczny oraz wielka powtórka przed klasą VII.",
+      "sections": [
+        "kl4-6.5",
+        "kl4-6.6",
+        "kl4-6.p1"
+      ],
+      "lessons": [
+        {
+          "id": "wykresy-tabele-i-srednia-arytmetyczna",
+          "title": "Wykresy liniowe, diagramy i średnia arytmetyczna",
+          "summary": "Odczytywanie wykresów wykonanych linią ciągłą, obliczanie średniej arytmetycznej i ocena opłacalności na podstawie danych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.5.1",
+            "kl4-6.5.3",
+            "kl4-6.5.4"
+          ]
+        },
+        {
+          "id": "strategie-rozumowania-i-przypadki",
+          "title": "Jak myśli matematyk: przypadki, kontrprzykłady i proporcje",
+          "summary": "Wyjaśnianie kroków rozumowania, rozważanie wszystkich przypadków, metoda prób i poprawek, zliczanie liczb z warunkami i rozumowanie proporcjonalne.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.8",
+            "kl4-6.6.1",
+            "kl4-6.6.2",
+            "kl4-6.6.2.a",
+            "kl4-6.6.2.b",
+            "kl4-6.6.3",
+            "kl4-6.6.3.a",
+            "kl4-6.6.3.b",
+            "kl4-6.6.3.c",
+            "kl4-6.6.3.d"
+          ]
+        },
+        {
+          "id": "projekt-badanie-danych-srodowiskowych",
+          "title": "Projekt: własne badanie statystyczne danych społecznych lub klimatycznych",
+          "summary": "Zbieranie i porządkowanie danych o lokalnym temacie środowiskowym lub społecznym, obliczanie średnich i prezentacja wniosków.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.5.2",
+            "kl4-6.p1.1",
+            "kl4-6.p1.4"
+          ]
+        },
+        {
+          "id": "powtorka-calej-klasy-6",
+          "title": "Wielka powtórka klasy VI – gotowość do klasy VII",
+          "summary": "Przekrojowy trening najważniejszych umiejętności całego etapu klas IV–VI.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.32",
+            "kl4-6.1.34",
+            "kl4-6.2.12",
+            "kl4-6.3.5",
+            "kl4-6.4.14",
+            "kl4-6.4.22",
+            "kl4-6.5.3"
+          ]
+        },
+        {
+          "id": "sprawdzian-koncowy-klasy-6",
+          "title": "Sprawdzian końcowy etapu klas IV–VI",
+          "summary": "Kompleksowy sprawdzian podsumowujący całą matematykę klas IV–VI.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.32",
+            "kl4-6.1.34",
+            "kl4-6.2.11",
+            "kl4-6.3.5",
+            "kl4-6.4.8",
+            "kl4-6.4.14",
+            "kl4-6.4.22",
+            "kl4-6.5.3"
+          ]
+        }
+      ]
+    }
+  ]
+}

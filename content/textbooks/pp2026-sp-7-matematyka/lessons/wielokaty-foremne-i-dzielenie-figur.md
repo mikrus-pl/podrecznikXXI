@@ -1,0 +1,229 @@
+---
+title: 'Wielokąty foremne oraz podział figur na części'
+requirements: ["kl7-8.3.3", "kl7-8.3.8"]
+minutes: 45
+status: szkic
+goals:
+  - 'wyprowadzisz wzór na sumę miar kątów wewnętrznych dowolnego n-kąta przez podział na trójkąty,'
+  - 'obliczysz miarę kąta wewnętrznego dowolnego wielokąta foremnego na dwa sposoby,'
+  - 'wyjaśnisz, dlaczego pszczoły budują plastry z sześciokątów foremnych, a nie z pięciokątów,'
+  - 'obliczysz i porównasz pola złożonych figur przez ich sprytny podział lub dopełnienie.'
+keywords: [wielokąt foremny, suma kątów wielokąta, kąt wewnętrzny, kąt zewnętrzny, podział figur, porównywanie pól, sześciokąt foremny]
+---
+
+## Zagadka plastra miodu i znaku STOP
+
+Spójrz na przyrodę i ulice wokół siebie: plastry pszczele składają się z idealnych sześciokątów bez żadnej szpary, łby śrub też są sześciokątne, a czerwony znak STOP ma kształt idealnego ośmiokąta. Dlaczego pszczoły nigdy nie budują plastra z idealnych pięciokątów?
+
+Za chwilę samodzielnie policzysz kąty każdego wielokąta foremnego – i odpowiedź na zagadkę pszczół okaże się zaskakująco prosta!
+
+```callout
+kind: definicja
+title: 'Co to jest wielokąt foremny?'
+text: |-
+  **Wielokąt foremny** to wielokąt, który spełnia **oba** poniższe warunki naraz:
+  1. wszystkie jego **boki** mają równą długość,
+  2. wszystkie jego **kąty wewnętrzne** mają równą miarę.
+```
+
+```callout
+kind: uwaga
+title: 'Dwie klasyczne pułapki: romb i prostokąt!'
+text: |-
+  Czy każdy romb jest wielokątem foremnym? **Nie!** Romb ma wprawdzie wszystkie boki równe, ale jego kąty nie muszą być równe (np. $60^\circ$ i $120^\circ$).
+
+  Czy każdy prostokąt jest foremny? **Nie!** Prostokąt ma wszystkie kąty równe ($90^\circ$), ale jego boki nie muszą być równe.
+
+  Jedynym **czworokątem foremnym** jest **kwadrat**, a jedynym **trójkątem foremnym** – **trójkąt równoboczny**!
+```
+
+## Suma kątów w n-kącie – tniemy figurę na trójkąty
+
+Każdy uczeń wie, że suma kątów trójkąta to $180^\circ$, a czworokąta to $360^\circ$. A ile wynosi suma kątów w pięciokącie, sześciokącie albo dziesięciokącie? Zamiast uczyć się tabelek na pamięć, potnij wielokąt na trójkąty!
+
+```steps
+title: 'Jak wyprowadzić wzór na sumę kątów n-kąta?'
+steps:
+  - icon: '1️⃣'
+    title: 'Wybierz jeden wierzchołek i poprowadź z niego wszystkie przekątne'
+    text: 'W **czworokącie** ($n = 4$) poprowadzisz $1$ przekątną – powstają **$2$ trójkąty**, więc suma kątów to $2 \cdot 180^\circ = 360^\circ$.'
+  - icon: '2️⃣'
+    title: 'Sprawdź pięciokąt (n = 5)'
+    text: 'Z jednego wierzchołka poprowadzisz $2$ przekątne – pięciokąt dzieli się na **$3$ trójkąty**, więc suma jego kątów wynosi $3 \cdot 180^\circ = 540^\circ$.'
+  - icon: '3️⃣'
+    title: 'Sprawdź sześciokąt (n = 6)'
+    text: 'Z jednego wierzchołka wychodzą $3$ przekątne – powstają **$4$ trójkąty**, więc suma kątów to $4 \cdot 180^\circ = 720^\circ$.'
+  - icon: '4️⃣'
+    title: 'Uogólnij dla dowolnego n-kąta!'
+    text: 'Liczba trójkątów jest zawsze o $2$ mniejsza od liczby boków $n$ (wynosi $n - 2$). Zatem suma miar wszystkich kątów wewnętrznych $n$-kąta wynosi dokładnie **$(n - 2) \cdot 180^\circ$**!'
+done: 'Wzór wyprowadzony bez żadnego kucia na pamięć!'
+```
+
+## Kąt wewnętrzny wielokąta foremnego – dwa błyskawiczne sposoby
+
+Skoro w wielokącie foremnym o $n$ bokach wszystkie $n$ kątów wewnętrznych jest równych, wystarczy podzielić całą sumę kątów przez $n$:
+
+$$\alpha = \frac{(n - 2) \cdot 180^\circ}{n}$$
+
+Ale istnieje też **drugi, jeszcze szybszy sposób**! Wyobraź sobie, że idziesz dookoła krawędzi wielokąta foremnego i na każdym z $n$ wierzchołków skręcasz o taki sam kąt (tzw. kąt zewnętrzny). Gdy wrócisz do punktu startu, wykonasz dokładnie jeden pełny obrót, czyli $360^\circ$! Każdy pojedynczy skręt wynosi więc $\frac{360^\circ}{n}$, a kąt wewnętrzny dopełnia go do $180^\circ$:
+
+$$\alpha = 180^\circ - \frac{360^\circ}{n}$$
+
+Sprawdźmy oba wzory dla najważniejszych wielokątów foremnych:
+
+| wielokąt foremny | liczba boków $n$ | liczba trójkątów $n - 2$ | suma kątów | kąt wewnętrzny $\alpha$ |
+|---|---:|---:|---:|---:|
+| trójkąt równoboczny | $3$ | $1$ | $180^\circ$ | $60^\circ$ |
+| kwadrat | $4$ | $2$ | $360^\circ$ | $90^\circ$ |
+| pięciokąt foremny | $5$ | $3$ | $540^\circ$ | $108^\circ$ |
+| sześciokąt foremny | $6$ | $4$ | $720^\circ$ | $120^\circ$ |
+| ośmiokąt foremny | $8$ | $6$ | $1080^\circ$ | $135^\circ$ |
+| dziesięciokąt foremny | $10$ | $8$ | $1440^\circ$ | $144^\circ$ |
+| dwunastokąt foremny | $12$ | $10$ | $1800^\circ$ | $150^\circ$ |
+
+I oto rozwiązanie zagadki pszczół! Aby płytki tego samego kształtu całkowicie wypełniły płaszczyznę bez szpar wokół jednego wierzchołka, ich kąty wewnętrzne muszą dzielić pełny kąt $360^\circ$ bez reszty:
+- dla trójkątów: $360^\circ : 60^\circ = 6$ (pasują!),
+- dla kwadratów: $360^\circ : 90^\circ = 4$ (pasują!),
+- dla sześciokątów: $360^\circ : 120^\circ = 3$ (pasują idealnie – stąd plaster miodu!),
+- dla pięciokątów: $3 \cdot 108^\circ = 324^\circ$ (zostaje luka $36^\circ$, a czwarty pięciokąt się nie mieści!).
+
+## Sprytny podział i dopełnianie figur – pola bez trudnych wzorów
+
+Wiele figur wyglądających na skomplikowane daje się policzyć w kilka sekund, gdy podzielisz je na prostsze kawałki albo zauważysz, że są częścią większej, łatwej figury.
+
+### Strategia 1 – podział na przystające kawałki
+
+Sześciokąt foremny można podzielić trzema najdłuższymi przekątnymi (przechodzącymi przez środek) na dokładnie **$6$ przystających trójkątów równobocznych**!
+- Jeśli pole jednego takiego trójkąta wynosi $8\ \text{cm}^2$, to pole całego sześciokąta wynosi $6 \cdot 8 = 48\ \text{cm}^2$.
+- Gdy odetniesz dolną połowę sześciokąta wzdłuż najdłuższej przekątnej, dostaniesz trapez równoramienny złożony z $3$ takich trójkątów – jego pole to dokładnie połowa sześciokąta, czyli $24\ \text{cm}^2$!
+
+### Strategia 2 – dopełnienie do większej figury i odjęcie rogów
+
+Z kwadratowej kartki o boku $10\ \text{cm}$ odcięto w czterech narożnikach jednakowe trójkąty prostokątne o przyprostokątnych $2\ \text{cm}$ i $2\ \text{cm}$, otrzymując ośmiokąt. Ile wynosi pole tego ośmiokąta?
+- Pole całego kwadratu: $10 \cdot 10 = 100\ \text{cm}^2$.
+- Pole jednego odciętego rogu: $\frac{2 \cdot 2}{2} = 2\ \text{cm}^2$.
+- Pole czterech rogów: $4 \cdot 2 = 8\ \text{cm}^2$.
+- Pole ośmiokąta: $100 - 8 = 92\ \text{cm}^2$!
+
+### Strategia 3 – porównywanie pól bez obliczania ich wartości
+
+Wyobraź sobie dowolny trójkąt $ABC$ i punkt $S$ leżący dokładnie w **środku boku $AB$**. Odcinek $CS$ (środkowa) dzieli trójkąt na dwa mniejsze trójkąty: $\triangle ASC$ i $\triangle BSC$. Nawet jeśli wyglądają zupełnie inaczej (jeden może być ostrokątny, a drugi rozwartokątny), ich pola są **dokładnie równe**! Dlaczego? Ponieważ mają równe podstawy ($|AS| = |BS|$) oraz **tę samą wysokość** $h$ opuszczoną z wierzchołka $C$!
+
+```callout
+kind: zapamietaj
+title: 'Zasada równej podstawy i wysokości'
+text: |-
+  Jeśli dwa trójkąty mają podstawy tej samej długości i taką samą wysokość opuszczoną na te podstawy, to ich **pola są równe** – niezależnie od tego, jak bardzo różnią się kształtem!
+```
+
+## Poćwicz w praktyce
+
+```match
+title: 'Połącz wielokąt foremny z miarą jego kąta wewnętrznego'
+pairs:
+  - { left: 'trójkąt równoboczny', right: '$60^\circ$' }
+  - { left: 'pięciokąt foremny', right: '$108^\circ$' }
+  - { left: 'sześciokąt foremny', right: '$120^\circ$' }
+  - { left: 'ośmiokąt foremny', right: '$135^\circ$' }
+  - { left: 'dziesięciokąt foremny', right: '$144^\circ$' }
+```
+
+```reveal
+title: 'Zadanie 1 – kąt wewnętrzny dziewięciokąta foremnego'
+prompt: 'Oblicz sumę miar kątów wewnętrznych oraz miarę jednego kąta wewnętrznego dziewięciokąta foremnego ($n = 9$).'
+hint: 'Możesz użyć wzoru $(n - 2) \cdot 180^\circ$ lub jeszcze szybciej: $180^\circ - \frac{360^\circ}{9}$.'
+answer: |-
+  - Suma miar kątów wewnętrznych: $(9 - 2) \cdot 180^\circ = 7 \cdot 180^\circ = 1260^\circ$.
+  - Miara jednego kąta wewnętrznego: $1260^\circ : 9 = 140^\circ$.
+
+  Sprawdzenie drugim sposobem: kąt zewnętrzny to $360^\circ : 9 = 40^\circ$, więc kąt wewnętrzny to $180^\circ - 40^\circ = 140^\circ$!
+```
+
+```reveal
+title: 'Zadanie 2 – odgadnij liczbę boków z miary kąta!'
+prompt: 'Kąt wewnętrzny pewnego wielokąta foremnego ma miarę $150^\circ$. Ile boków ma ten wielokąt?'
+hint: 'Oblicz najpierw kąt zewnętrzny ($180^\circ - 150^\circ$), a potem podziel pełny obrót $360^\circ$ przez ten kąt!'
+answer: |-
+  **Sposób szybki (przez kąt zewnętrzny):**
+  - Kąt zewnętrzny wynosi $180^\circ - 150^\circ = 30^\circ$.
+  - Ponieważ suma wszystkich kątów zewnętrznych to zawsze $360^\circ$, liczba boków wynosi $n = 360^\circ : 30^\circ = 12$.
+
+  **Sprawdzenie wzorem:** $\frac{(12 - 2) \cdot 180^\circ}{12} = \frac{1800^\circ}{12} = 150^\circ$.
+  **Odpowiedź:** Jest to **dwunastokąt foremny** ($12$ boków).
+```
+
+```reveal
+title: 'Zadanie 3 – pole figury po odcięciu narożników'
+prompt: 'Z kwadratowej płytki o boku $12\ \text{cm}$ odcięto w każdym z czterech rogów trójkąt prostokątny o przyprostokątnych $3\ \text{cm}$ i $3\ \text{cm}$. Oblicz pole otrzymanego ośmiokąta.'
+hint: 'Oblicz pole dużego kwadratu i odejmij od niego pole czterech jednakowych trójkątów prostokątnych.'
+answer: |-
+  - Pole całego kwadratu: $P_{\text{kw}} = 12 \cdot 12 = 144\ \text{cm}^2$.
+  - Pole jednego narożnego trójkąta: $P_1 = \frac{3 \cdot 3}{2} = 4{,}5\ \text{cm}^2$.
+  - Pole czterech odciętych trójkątów: $4 \cdot 4{,}5 = 18\ \text{cm}^2$.
+  - Pole ośmiokąta: $144 - 18 = 126\ \text{cm}^2$.
+
+  **Odpowiedź:** Pole otrzymanego ośmiokąta wynosi **$126\ \text{cm}^2$**.
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Wielokąty foremne i podział figur'
+questions:
+  - question: 'Ile wynosi suma miar wszystkich kątów wewnętrznych siedmiokąta?'
+    options:
+      - text: '$900^\circ$'
+        correct: true
+      - text: '$720^\circ$'
+        feedback: '$720^\circ$ to suma kątów sześciokąta ($4 \cdot 180^\circ$). Siedmiokąt dzieli się na $7 - 2 = 5$ trójkątów.'
+      - text: '$1080^\circ$'
+        feedback: '$1080^\circ$ to suma kątów ośmiokąta ($6 \cdot 180^\circ$).'
+      - text: '$1260^\circ$'
+    explanation: 'Siedmiokąt dzielimy z jednego wierzchołka na $7 - 2 = 5$ trójkątów, więc suma kątów wynosi $5 \cdot 180^\circ = 900^\circ$.'
+  - question: 'Jaką miarę ma kąt wewnętrzny pięciokąta foremnego?'
+    options:
+      - text: '$108^\circ$'
+        correct: true
+      - text: '$120^\circ$'
+        feedback: '$120^\circ$ to kąt sześciokąta foremnego.'
+      - text: '$72^\circ$'
+        feedback: '$72^\circ$ to kąt ZEWNĘTRZNY pięciokąta foremnego ($360^\circ : 5$). Kąt wewnętrzny to $180^\circ - 72^\circ = 108^\circ$!'
+      - text: '$105^\circ$'
+    explanation: 'Suma kątów pięciokąta to $3 \cdot 180^\circ = 540^\circ$, a każdy z pięciu równych kątów ma $540^\circ : 5 = 108^\circ$.'
+  - question: 'Który z poniższych czworokątów jest ZAWSZE wielokątem foremnym?'
+    options:
+      - text: 'Kwadrat'
+        correct: true
+      - text: 'Romb'
+        feedback: 'Romb ma równe boki, ale jego kąty mogą być różne (np. $70^\circ$ i $110^\circ$).'
+      - text: 'Prostokąt'
+        feedback: 'Prostokąt ma równe kąty, ale jego boki nie muszą być równe.'
+      - text: 'Trapez równoramienny'
+    explanation: 'Tylko kwadrat ma jednocześnie wszystkie boki równe i wszystkie kąty równe.'
+  - question: 'Sześciokąt foremny ma pole równe $54\ \text{cm}^2$. Jakie pole ma jeden z sześciu przystających trójkątów równobocznych, na które dzielą go najdłuższe przekątne?'
+    options:
+      - text: '$9\ \text{cm}^2$'
+        correct: true
+      - text: '$18\ \text{cm}^2$'
+        feedback: 'Sześciokąt dzieli się na $6$ równych trójkątów, a nie na $3$!'
+      - text: '$6\ \text{cm}^2$'
+      - text: '$27\ \text{cm}^2$'
+    explanation: 'Skoro sześciokąt składa się z $6$ przystających trójkątów równobocznych, jeden taki trójkąt ma pole $54 : 6 = 9\ \text{cm}^2$.'
+  - question: 'W prostokącie $ABCD$ o polu $40\ \text{cm}^2$ wybrano na boku $CD$ dowolny punkt $P$ i połączono go z wierzchołkami $A$ i $B$. Jakie pole ma trójkąt $ABP$?'
+    options:
+      - text: '$20\ \text{cm}^2$ – zawsze dokładnie połowę pola prostokąta'
+        correct: true
+      - text: 'Zależy od tego, gdzie dokładnie leży punkt $P$ na boku $CD$.'
+        feedback: 'Sprawdź wzór na pole trójkąta $ABP$: podstawa to zawsze bok $AB$, a wysokość to zawsze bok $BC$ prostokąta!'
+      - text: '$10\ \text{cm}^2$'
+      - text: '$30\ \text{cm}^2$'
+    explanation: 'Podstawą trójkąta $ABP$ jest bok $a = |AB|$, a jego wysokością bok $b = |BC|$. Zatem $P_{\triangle ABP} = \frac{a \cdot b}{2} = \frac{40}{2} = 20\ \text{cm}^2$, niezależnie od położenia punktu $P$!'
+```
+
+## Podsumowanie
+
+- **Wielokąt foremny** ma wszystkie boki równej długości **oraz** wszystkie kąty wewnętrzne równej miary.
+- Każdy $n$-kąt można podzielić z jednego wierzchołka na $n - 2$ trójkąty, stąd **suma miar jego kątów** wynosi **$(n - 2) \cdot 180^\circ$**.
+- **Kąt wewnętrzny wielokąta foremnego** obliczysz wzorem $\alpha = \frac{(n - 2) \cdot 180^\circ}{n}$ albo jeszcze szybciej: $\alpha = 180^\circ - \frac{360^\circ}{n}$.
+- Warto znać na pamięć kąty najczęstszych wielokątów foremnych: trójkąt **$60^\circ$**, kwadrat **$90^\circ$**, pięciokąt **$108^\circ$**, sześciokąt **$120^\circ$**, ośmiokąt **$135^\circ$**.
+- Złożone pola obliczaj sprytnie: dzieląc figurę na przystające części, odejmując odcięte narożniki od prostokąta lub kwadratu albo korzystając z zasady równej podstawy i wysokości.

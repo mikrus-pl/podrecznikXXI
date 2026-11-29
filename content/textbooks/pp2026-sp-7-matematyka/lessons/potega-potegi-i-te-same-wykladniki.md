@@ -1,0 +1,189 @@
+---
+title: "Potęga potęgi oraz iloczyn i iloraz potęg o tym samym wykładniku"
+requirements: ["kl7-8.1.5.b", "kl7-8.1.5.c"]
+minutes: 45
+status: szkic
+goals:
+  - 'wyprowadzisz z rozpisania czynników regułę potęgi potęgi $(a^m)^n = a^{m \cdot n}$ i odróżnisz ją od mnożenia $a^m \cdot a^n$,'
+  - 'zastosujesz reguły dla iloczynu i ilorazu potęg o tym samym wykładniku w obu kierunkach, aby błyskawicznie upraszczać rachunki,'
+  - 'opanujesz sztuczkę sprowadzania liczb ($4, 8, 9, 16, 25, 27$) do wspólnej podstawy.'
+keywords: [potęga potęgi, ten sam wykładnik, iloczyn potęg, iloraz potęg, wspólna podstawa]
+---
+
+## Ile to jest 2⁵ · 5⁵ bez kalkulatora?
+
+Spójrz na takie działanie: **$2^5 \cdot 5^5$**. Podstawy są różne ($2$ i $5$), więc reguła z poprzedniej lekcji tutaj nie pasuje. Czy trzeba liczyć $32 \cdot 3125$ w słupku? Wcale nie! Wystarczy połączyć dwójki i piątki w pary:
+
+$$
+2^5 \cdot 5^5 = (2 \cdot 2 \cdot 2 \cdot 2 \cdot 2) \cdot (5 \cdot 5 \cdot 5 \cdot 5 \cdot 5) = (2 \cdot 5) \cdot (2 \cdot 5) \cdot (2 \cdot 5) \cdot (2 \cdot 5) \cdot (2 \cdot 5) = 10^5 = 100\,000
+$$
+
+Zajęło to trzy sekundy! W tej lekcji poznasz **trzy potężne reguły**, które zamykają cały zestaw praw działań na potęgach i zamieniają długie rachunki w eleganckie, jednolinijkowe przekształcenia.
+
+## Reguła 1: Potęga potęgi (aᵐ)ⁿ
+
+Co oznacza zapis **$(2^3)^4$**? Zewnętrzny wykładnik $4$ mówi, żeby pomnożyć wnętrze nawiasu ($2^3$) przez siebie cztery razy:
+
+$$
+(2^3)^4 = 2^3 \cdot 2^3 \cdot 2^3 \cdot 2^3 = 2^{3 + 3 + 3 + 3} = 2^{3 \cdot 4} = 2^{12}
+$$
+
+Cztery paczki po trzy dwójki dają łącznie $4 \cdot 3 = 12$ dwójek! Reguła działa także dla wykładników ujemnych i zera:
+
+- $(3^{-2})^3 = 3^{(-2) \cdot 3} = 3^{-6} = \frac{1}{3^6}$,
+- $(2^{-3})^{-2} = 2^{(-3) \cdot (-2)} = 2^6 = 64$.
+
+```callout
+kind: uwaga
+title: Nie myl dodawania z mnożeniem wykładników!
+text: 'Porównaj dwa podobne zapisy: gdy **mnożysz dwie potęgi** tej samej liczby ($2^3 \cdot 2^4$), wykładniki **dodajesz** ($2^{3 + 4} = 2^7$). Gdy masz **potęgę potęgi** z nawiasem ($(2^3)^4$), wykładniki **mnożysz** ($2^{3 \cdot 4} = 2^{12}$). Jedna liczba to $128$, druga to aż $4096$!'
+```
+
+## Reguły 2 i 3: Ten sam wykładnik w mnożeniu i dzieleniu
+
+Gdy wykładniki są **takie same**, możemy wpakować obie podstawy pod jeden wspólny nawias (albo odwrotnie – rozbić jeden nawias na dwa czynniki):
+
+1. **Iloczyn potęg o tym samym wykładniku:**
+   $$(a \cdot b)^n = a^n \cdot b^n \qquad \text{oraz w drugą stronę:} \qquad a^n \cdot b^n = (a \cdot b)^n$$
+   Przykłady sprytnego liczenia:
+   - $2^5 \cdot 5^5 = (2 \cdot 5)^5 = 10^5 = 100\,000$,
+   - $(0{,}25)^4 \cdot 4^4 = (0{,}25 \cdot 4)^4 = 1^4 = 1$,
+   - $(2x)^3 = 2^3 \cdot x^3 = 8x^3$ (uwaga: potęga dotyczy **obu** czynników w nawiasie – także dwójki!).
+
+2. **Iloraz potęg o tym samym wykładniku** (dla $b \neq 0$):
+   $$\left(\frac{a}{b}\right)^n = \frac{a^n}{b^n} \qquad \text{oraz w drugą stronę:} \qquad \frac{a^n}{b^n} = \left(\frac{a}{b}\right)^n$$
+   Przykłady sprytnego liczenia:
+   - $\frac{18^4}{6^4} = \left(\frac{18}{6}\right)^4 = 3^4 = 81$,
+   - $\frac{15^3}{5^3} = \left(\frac{15}{5}\right)^3 = 3^3 = 27$.
+
+```callout
+kind: definicja
+title: Trzy nowe prawa działań na potęgach
+text: 'Dla $a \neq 0$, $b \neq 0$ oraz dowolnych liczb całkowitych $m, n$: potęga potęgi to $(a^m)^n = a^{m \cdot n}$; iloczyn potęg o tym samym wykładniku to $(a \cdot b)^n = a^n \cdot b^n$; iloraz potęg o tym samym wykładniku to $\left(\frac{a}{b}\right)^n = \frac{a^n}{b^n}$.'
+```
+
+## Sztuczka mistrzów: sprowadzanie do wspólnej podstawy
+
+Co zrobić, gdy trzeba pomnożyć **$4^3 \cdot 8^2$**? Na pierwszy rzut oka ani podstawy nie są takie same ($4 \neq 8$), ani wykładniki nie są takie same ($3 \neq 2$).
+
+Ale $4$ i $8$ pochodzą z **tej samej rodziny potęg dwójki**! Przecież $4 = 2^2$ oraz $8 = 2^3$. Podstawmy je w nawiasy i użyjmy reguły potęgi potęgi:
+
+$$
+4^3 \cdot 8^2 = (2^2)^3 \cdot (2^3)^2 = 2^6 \cdot 2^6 = 2^{12}
+$$
+
+Sprawdźmy na liczbach: $4^3 = 64$, $8^2 = 64$, $64 \cdot 64 = 4096$, a $2^{12} = 4096$! Działa z chirurgiczną precyzją!
+
+Oto krótka „rodzina ukrytych potęg”, którą warto rozpoznawać od pierwszego rzutu oka:
+
+| rodzina dwójki | rodzina trójki | rodzina piątki | rodzina dziesiątki |
+|---|---|---|---|
+| $4 = 2^2$ | $9 = 3^2$ | $25 = 5^2$ | $100 = 10^2$ |
+| $8 = 2^3$ | $27 = 3^3$ | $125 = 5^3$ | $1000 = 10^3$ |
+| $16 = 2^4$ | $81 = 3^4$ | $625 = 5^4$ | $0{,}01 = 10^{-2}$ |
+| $32 = 2^5$ | $243 = 3^5$ | $\frac{1}{25} = 5^{-2}$ | $0{,}001 = 10^{-3}$ |
+
+```steps
+title: 'Jak zamienić 8⁴ lub 25⁻³ na potęgę mniejszej podstawy?'
+steps:
+  - icon: 🔍
+    title: 'Krok 1: Rozpoznaj rodzinę podstawy'
+    text: 'Widzisz $8$ $\to$ to jest $2^3$. Widzisz $25$ $\to$ to jest $5^2$.'
+  - icon: 📦
+    title: 'Krok 2: Wstaw w nawias w miejsce starej podstawy'
+    text: '$8^4 = (2^3)^4$ oraz $25^{-3} = (5^2)^{-3}$.'
+  - icon: ✖️
+    title: 'Krok 3: Pomnóż wykładniki'
+    text: '$(2^3)^4 = 2^{3 \cdot 4} = 2^{12}$ oraz $(5^2)^{-3} = 5^{2 \cdot (-3)} = 5^{-6}$.'
+done: Teraz możesz łatwo mnożyć i dzielić pozornie zupełnie różne potęgi!
+```
+
+## Poćwicz trzy nowe reguły
+
+```match
+title: Połącz wyrażenie z jego równą postacią
+pairs:
+  - { left: '$(3^2)^5$', right: '$3^{10}$' }
+  - { left: '$2^4 \cdot 5^4$', right: '$10^4$' }
+  - { left: '$\frac{24^3}{8^3}$', right: '$3^3$' }
+  - { left: '$8^4$', right: '$2^{12}$' }
+  - { left: '$27^{-2}$', right: '$3^{-6}$' }
+```
+
+```reveal
+title: 'Zadanie 1: Sprytne skracanie bez wielkich liczb'
+prompt: 'Oblicz wartość wyrażenia $\frac{12^4}{4^4} \cdot \left(\frac{1}{3}\right)^4$, nie obliczając żadnej czwartej potęgi na piechotę!'
+hint: 'Wszystkie trzy potęgi mają ten sam wykładnik $4$. Wpakuj najpierw ułamek, a potem cały iloczyn pod jeden wspólny nawias do potęgi $4$.'
+answer: 'Najpierw $\frac{12^4}{4^4} = \left(\frac{12}{4}\right)^4 = 3^4$. Następnie $3^4 \cdot \left(\frac{1}{3}\right)^4 = \left(3 \cdot \frac{1}{3}\right)^4 = 1^4 = 1$!'
+```
+
+```reveal
+title: 'Zadanie 2: Sprowadzanie do wspólnej podstawy'
+prompt: 'Zapisz licznik i mianownik jako potęgi liczby $2$, a następnie oblicz $\frac{16^3}{8^4}$.'
+hint: 'Zamień $16$ na $2^4$, a $8$ na $2^3$, zastosuj regułę potęgi potęgi i odejmij wykładniki.'
+answer: 'Licznik: $16^3 = (2^4)^3 = 2^{12}$. Mianownik: $8^4 = (2^3)^4 = 2^{12}$. Iloraz: $\frac{2^{12}}{2^{12}} = 2^{12 - 12} = 2^0 = 1$!'
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: 'Wyrażenie $(5^3)^4$ zapisane w postaci jednej potęgi piątki to:'
+    options:
+      - text: '$5^{12}$'
+        correct: true
+      - text: '$5^7$'
+        feedback: 'Dodajemy wykładniki przy $5^3 \cdot 5^4$. Tutaj mamy potęgę potęgi $(5^3)^4$, więc wykładniki mnożymy: $3 \cdot 4 = 12$.'
+      - text: '$5^{81}$'
+        feedback: 'W nawiasie stoi $(5^3)^4$, a nie $5^{(3^4)}$! Mnożymy wykładniki: $3 \cdot 4 = 12$.'
+      - text: '$20^3$'
+        feedback: 'Podstawy nie mnożymy przez wykładnik zewnętrzny! Podstawa zostaje równa $5$, a wykładnik to $3 \cdot 4 = 12$.'
+  - question: 'Ile wynosi wartość iloczynu $2^6 \cdot 5^6$?'
+    options:
+      - text: '$1\,000\,000$'
+        correct: true
+      - text: '$10^{12}$'
+        feedback: 'Gdy łączymy podstawy pod wspólny wykładnik, wykładnik zostaje TEN SAM: $(2 \cdot 5)^6 = 10^6 = 1\,000\,000$ (nie dodajemy $6 + 6$!).'
+      - text: '$7^6$'
+        feedback: 'Podstawy pod wspólnym wykładnikiem **mnożymy** ($2 \cdot 5 = 10$), a nie dodajemy! Wynik to $10^6 = 1\,000\,000$.'
+      - text: '$100\,000$'
+        feedback: 'Policz zera: $10^6$ ma sześć zer, czyli jest równe $1\,000\,000$ (jeden milion).'
+  - question: 'Ile wynosi wartość ilorazu $\frac{20^3}{5^3}$?'
+    options:
+      - text: '$64$'
+        correct: true
+      - text: '$4$'
+        feedback: 'Po podzieleniu podstaw ($\frac{20}{5} = 4$) wykładnik $3$ nadal zostaje! Wynik to $4^3 = 64$.'
+      - text: '$15^3$'
+        feedback: 'Podstawy dzielimy ($\frac{20}{5} = 4$), a nie odejmujemy! Otrzymujemy $4^3 = 64$.'
+      - text: '$12$'
+        feedback: 'Pamiętaj, że $4^3 = 4 \cdot 4 \cdot 4 = 64$, a nie $4 \cdot 3 = 12$.'
+  - question: 'Która potęga dwójki jest równa liczbie $8^5$?'
+    options:
+      - text: '$2^{15}$'
+        correct: true
+      - text: '$2^8$'
+        feedback: 'Ponieważ $8 = 2^3$, mamy $8^5 = (2^3)^5 = 2^{3 \cdot 5} = 2^{15}$ (wykładniki mnożymy, nie dodajemy!).'
+      - text: '$2^{40}$'
+        feedback: 'Ósemka to $2^3$, a nie $2^8$. Zatem $(2^3)^5 = 2^{15}$.'
+      - text: '$2^{10}$'
+        feedback: 'Sprawdź potęgę dwójki dającą $8$: $2^3 = 8$, więc $(2^3)^5 = 2^{15}$.'
+  - question: 'Ile wynosi wartość wyrażenia $(2^{-2})^{-3}$?'
+    options:
+      - text: '$64$'
+        correct: true
+      - text: '$\frac{1}{64}$'
+        feedback: 'Pomnóż wykładniki ze znakami: $(-2) \cdot (-3) = +6$! Dwa minusy w mnożeniu dają plus, więc $2^6 = 64$.'
+      - text: '$-64$'
+        feedback: 'Podstawa jest dodatnia ($2$), a iloczyn wykładników to $(-2) \cdot (-3) = +6$, więc wynik to $+64$.'
+      - text: '$\frac{1}{32}$'
+        feedback: 'Tutaj wykładniki się mnożą, a nie dodają: $(-2) \cdot (-3) = 6$, stąd $2^6 = 64$.'
+```
+
+## Podsumowanie
+
+- **Potęga potęgi:** $(a^m)^n = a^{m \cdot n}$ – wykładniki **mnożymy** (w odróżnieniu od $a^m \cdot a^n = a^{m + n}$, gdzie je dodajemy!).
+- **Ten sam wykładnik w mnożeniu:** $a^n \cdot b^n = (a \cdot b)^n$ – łączymy podstawy pod jeden nawias, a wykładnik zostaje ten sam!
+- **Ten sam wykładnik w dzieleniu:** $\frac{a^n}{b^n} = \left(\frac{a}{b}\right)^n$ – najpierw dzielimy podstawy, a dopiero potem podnosimy do potęgi.
+- Gdy podstawy należą do tej samej rodziny (np. $4, 8, 16$ albo $9, 27$), zamień je na potęgi najmniejszej podstawy ($2$ lub $3$) i użyj reguły potęgi potęgi.

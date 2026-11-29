@@ -1,0 +1,255 @@
+---
+title: "Reguła mnożenia: jak zliczać pary bez wypisywania wszystkiego"
+requirements: ["kl7-8.1.11"]
+minutes: 45
+status: szkic
+goals:
+  - 'zrozumiesz, kiedy wybory mnożymy, a kiedy dodajemy, i zobaczysz to na drzewku możliwości oraz w tabelce par,'
+  - 'zastosujesz regułę mnożenia do zliczania zestawów, tras, kodów PIN oraz liczb dwucyfrowych,'
+  - 'opanujesz zliczanie liczb z powtarzaniem cyfr i bez powtarzania oraz unikniesz pułapki z zerem na pierwszym miejscu.'
+keywords: [reguła mnożenia, drzewko możliwości, zliczanie par, kombinatoryka, liczby dwucyfrowe, kody PIN]
+---
+
+## Zupa i drugie danie: dodać czy pomnożyć?
+
+Wyobraź sobie szkolną stołówkę w piątek. Na tablicy wisi menu: do wyboru są **3 zupy** (pomidorowa, rosół, żurek) oraz **4 drugie dania** (pierogi, kotlet, makaron, ryba). Każdy uczeń zamawia **jedną zupę i jedno drugie danie**.
+
+Ile różnych dwudaniowych zestawów można w ten sposób skomponować?
+
+Pierwszy odruch podpowiada czasem: „$3 + 4 = 7$”. Chwileczkę – siedem zestawów to stanowczo za mało! Spójrz, dlaczego:
+
+- Do samej **pomidorowej** można dobrać dowolne z 4 drugich dań – to już **4 zestawy**.
+- Do **rosołu** znowu pasuje każde z 4 drugich dań – kolejne **4 zestawy**.
+- Do **żurku** tak samo – jeszcze **4 zestawy**.
+
+Łącznie mamy więc $4 + 4 + 4 = 3 \cdot 4 = 12$ różnych obiadów! Kiedy dokonujemy **dwóch kolejnych wyborów** (najpierw pierwszy element pary, a *potem* drugi), liczby możliwości **mnożymy**, a nie dodajemy.
+
+## Od drzewka możliwości i tabelki do reguły mnożenia
+
+Zanim użyjemy szybkiego wzoru, warto **zobaczyć** wszystkie pary. Są na to dwa świetne sposoby: **drzewko możliwości** oraz **tabelka par**.
+
+Na drzewku możliwości zaczynamy od punktu startowego i rysujemy tyle gałęzi, ile jest wyborów w pierwszym kroku (3 zupy). Od końca *każdej* z tych gałęzi odchodzą gałęzie drugiego kroku (po 4 drugie dania). Liczba końcówek drzewka to dokładnie liczba wszystkich zestawów: $3 \cdot 4 = 12$.
+
+Ten sam obraz daje prostokątna **tabelka par**, w której wiersze to zupy, a kolumny to drugie dania:
+
+| Zupa \ Drugie danie | Pierogi | Kotlet | Makaron | Ryba |
+|---|---|---|---|---|
+| **Pomidorowa** | (pomidorowa, pierogi) | (pomidorowa, kotlet) | (pomidorowa, makaron) | (pomidorowa, ryba) |
+| **Rosół** | (rosół, pierogi) | (rosół, kotlet) | (rosół, makaron) | (rosół, ryba) |
+| **Żurek** | (żurek, pierogi) | (żurek, kotlet) | (żurek, makaron) | (żurek, ryba) |
+
+Tabelka ma $3$ wiersze i $4$ kolumny, więc zawiera dokładnie $3 \cdot 4 = 12$ pól. A co, jeśli w dużej restauracji jest 15 zup i 24 drugie dania? Rysowanie 360 pól zajęłoby pół godziny, ale przecież od razu wiemy, ile ich będzie: $15 \cdot 24 = 360$.
+
+```callout
+kind: definicja
+title: Reguła mnożenia
+text: 'Jeżeli pierwszy element pary można wybrać na $m$ sposobów, a po każdym takim wyborze drugi element można wybrać na $n$ sposobów, to całą uporządkowaną parę można utworzyć na dokładnie $m \cdot n$ sposobów.'
+```
+
+```callout
+kind: uwaga
+title: Kiedy mnożyć, a kiedy dodawać?
+text: 'Słowo **„i”** (wybieram pierwszy element, **a potem** drugi) prowadzi do **mnożenia**. Słowo **„albo”** (wybieram jedną z wykluczających się opcji, np. zupę **albo** samo drugie danie) prowadzi do **dodawania**: gdyby w stołówce wolno było wziąć tylko jedną potrawę, mielibyśmy $3 + 4 = 7$ możliwości.'
+```
+
+## Trasy A → B → C, kody i PIN-y
+
+Reguła mnożenia pojawia się wszędzie tam, gdzie budujemy wynik etap po etapie. Zobacz trzy klasyczne przykłady.
+
+### Przykład 1: Trasy rowerowe z A do C przez B
+Z miasteczka $A$ do $B$ prowadzą **3 ścieżki rowerowe**, a z $B$ do $C$ – **5 dróg**. Ile różnych tras prowadzi z $A$ do $C$ przez $B$?
+
+- Pierwszy etap ($A \to B$): $3$ sposoby.
+- Drugi etap ($B \to C$): $5$ sposobów.
+
+Liczba tras: $3 \cdot 5 = 15$.
+
+A co, jeśli między $A$ i $C$ zbudowano dodatkowo **2 bezpośrednie obwodnice** omijające $B$? Wtedy do $C$ można dotrzeć przez $B$ ($15$ tras) **albo** bezpośrednio ($2$ trasy). Razem mamy $15 + 2 = 17$ tras.
+
+### Przykład 2: Kod do szafki i PIN w telefonie
+Szkolna szafka ma zamek na **jedną literę** ze zbioru $\{A, B, C, D\}$ i **jedną cyfrę** ze zbioru $\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}$. Ile różnych kodów można ustawić?
+
+- Litera: $4$ możliwości.
+- Cyfra: $10$ możliwości (pamiętaj o zerze – od $0$ do $9$ jest dziesięć cyfr!).
+
+Łącznie: $4 \cdot 10 = 40$ kodów.
+
+A ile istnieje **dwucyfrowych kodów PIN** (od $00$ do $99$)? W kodzie PIN zero na pierwszym miejscu jest jak najbardziej legalne – kod `07` działa tak samo dobrze jak `70`!
+- Pierwsza cyfra: $10$ możliwości,
+- Druga cyfra: $10$ możliwości (jeśli cyfry mogą się powtarzać),
+- Razem: $10 \cdot 10 = 100$ kodów.
+
+Jeśli zamek wymaga **dwóch różnych cyfr**, to po wybraniu pierwszej ($10$ możliwości) na drugą zostaje o jedną mniej ($9$ możliwości). Dostajemy $10 \cdot 9 = 90$ kodów.
+
+```callout
+kind: ciekawostka
+title: Dlaczego 4-cyfrowy PIN w telefonie jest tak trudny do zgadnięcia?
+text: 'Regułę mnożenia można stosować również do trzech, czterech i więcej etapów! W 4-cyfrowym PIN-ie każdą z czterech pozycji wybieramy na $10$ sposobów, co daje aż $10 \cdot 10 \cdot 10 \cdot 10 = 10\,000$ kombinacji. Jeśli wydłużysz PIN do 6 cyfr, liczba możliwości rośnie stokrotnie – do okrągłego miliona ($1\,000\,000$)!'
+```
+
+## Liczby dwucyfrowe: uwaga na zero i powtórzenia!
+
+Tu kryje się najsłynniejsza pułapka całej kombinatoryki szkolnej. **Liczba dwucyfrowa to NIE to samo co dwucyfrowy PIN!**
+
+Dlaczego? Zapis `07` jako PIN jest poprawny, ale jako liczba oznacza po prostu $7$ – czyli liczbę **jednocyfrową**. W każdej liczbie dwucyfrowej **cyfra dziesiątek nie może być zerem**!
+
+Policzmy, ile jest liczb dwucyfrowych budowanych ze wszystkich dziesięciu cyfr $\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}$:
+
+1. **Cyfry mogą się powtarzać:**
+   - cyfra dziesiątek: $\{1, 2, 3, 4, 5, 6, 7, 8, 9\}$ → **$9$ możliwości** (zero odpada!),
+   - cyfra jedności: $\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}$ → **$10$ możliwości**,
+   - razem: $9 \cdot 10 = 90$ liczb.
+   *(Szybka kontrola: liczby dwucyfrowe to $10, 11, \dots, 99$. Od $1$ do $99$ jest $99$ liczb, odejmujemy dziewięć jednocyfrowych od $1$ do $9$ i zostaje dokładnie $90$!)*
+
+2. **Cyfry nie mogą się powtarzać (liczby o różnych cyfrach):**
+   - cyfra dziesiątek: $\{1, 2, \dots, 9\}$ → **$9$ możliwości**,
+   - cyfra jedności: spośród wszystkich $10$ cyfr odpada tylko ta jedna, którą już wpisano na miejscu dziesiątek (ale **zero wraca do gry**!) → **$9$ możliwości**,
+   - razem: $9 \cdot 9 = 81$ liczb.
+   *(Szybka kontrola: spośród $90$ liczb dwucyfrowych dokładnie $9$ ma jednakowe cyfry – są to $11, 22, 33, 44, 55, 66, 77, 88, 99$. Zatem $90 - 9 = 81$!)*
+
+Porównaj te trzy sytuacje w jednej tabeli:
+
+| Co zliczamy? | Wybór 1. cyfry | Wybór 2. cyfry | Wynik |
+|---|---|---|---|
+| Dwucyfrowy PIN (z powtarzaniem) | $10$ (może być $0$) | $10$ | $10 \cdot 10 = 100$ |
+| Liczba dwucyfrowa (z powtarzaniem) | $9$ (bez $0$) | $10$ (może być $0$) | $9 \cdot 10 = 90$ |
+| Liczba dwucyfrowa o różnych cyfrach | $9$ (bez $0$) | $9$ (bez 1. cyfry, ale z $0$) | $9 \cdot 9 = 81$ |
+
+### Jak zliczać liczby z dodatkowym warunkiem?
+
+A ile jest **dwucyfrowych liczb nieparzystych o różnych cyfrach**?
+
+```callout
+kind: wskazowka
+title: Złota zasada kolejności wyboru
+text: 'Jeśli jedna z pozycji ma mocniejszy warunek (np. liczba musi być nieparzysta albo podzielna przez $5$), zacznij zliczanie właśnie od **tej pozycji**!'
+```
+
+Sprawdźmy to w praktyce dla liczb dwucyfrowych nieparzystych o różnych cyfrach:
+1. Najpierw wybieramy **cyfrę jedności**: musi być nieparzysta, czyli z $\{1, 3, 5, 7, 9\}$ → **$5$ możliwości**.
+2. Następnie wybieramy **cyfrę dziesiątek**: spośród $10$ cyfr nie wolno użyć ani zera, ani tej nieparzystej cyfry, która już stoi na końcu. Odpadają dokładnie dwie cyfry ($0$ i użyta nieparzysta – na pewno są różne!), więc zostaje $10 - 2 = 8$ możliwości.
+3. Reguła mnożenia daje: $5 \cdot 8 = 40$ liczb.
+
+*(Kontrola: wszystkich dwucyfrowych liczb nieparzystych jest $9 \cdot 5 = 45$. Z powtarzającymi się cyframi są $11, 33, 55, 77, 99$ – razem $5$. Odejmujemy: $45 - 5 = 40$. Zgadza się co do sztuki!)*
+
+```steps
+title: Cztery kroki do bezbłędnego użycia reguły mnożenia
+steps:
+  - icon: '1️⃣'
+    title: 'Rozbij wybór na etapy'
+    text: 'Narysuj w zeszycie dwie kreski: `_  _`. Podpisz, co wybierasz na pierwszym miejscu, a co na drugim (np. cyfra dziesiątek i cyfra jedności).'
+  - icon: '2️⃣'
+    title: 'Sprawdź zakazy i ograniczenia'
+    text: 'Zapytaj o dwie rzeczy: czy na pierwszym miejscu może stać zero? Oraz czy elementy mogą się powtarzać?'
+  - icon: '3️⃣'
+    title: 'Zacznij od pozycji z najostrzejszym warunkiem'
+    text: 'Wpisz liczbę możliwości nad każdą kreską. Jeśli warunek dotyczy końca liczby (np. nieparzystość), zacznij od prawej kreski.'
+  - icon: '4️⃣'
+    title: 'Pomnóż i zrób test zdrowego rozsądku'
+    text: 'Pomnóż liczby możliwości. Dla małego zbioru wypisz kilka przykładów albo sprawdź wynik metodą odejmowania przypadków zabronionych.'
+done: 'Masz gotowy schemat na każde zadanie z regułą mnożenia!'
+```
+
+## Poćwicz w praktyce
+
+```match
+title: Dopasuj sytuację do poprawnego działania
+pairs:
+  - { left: '6 smaków lodów i 3 rodzaje posypek (po jednym z każdego)', right: '$6 \cdot 3 = 18$' }
+  - { left: 'Wybór kapitana i zastępcy (dwóch różnych osób) spośród 8 graczy', right: '$8 \cdot 7 = 56$' }
+  - { left: 'Liczby dwucyfrowe z cyfr {0, 2, 5, 7} z powtarzaniem cyfr', right: '$3 \cdot 4 = 12$' }
+  - { left: 'Liczby dwucyfrowe o różnych cyfrach z zestawu {0, 2, 5, 7}', right: '$3 \cdot 3 = 9$' }
+  - { left: 'Wybór jednego napoju: 4 soki albo 5 herbat', right: '$4 + 5 = 9$' }
+```
+
+```reveal
+title: Zadanie 1 – liczby z zestawu bez zera i z zerem
+prompt: 'Ile liczb dwucyfrowych o **różnych cyfrach** można utworzyć: (a) z cyfr $\{1, 3, 4, 8, 9\}$, (b) z cyfr $\{0, 1, 4, 6, 9\}$?'
+hint: 'W obu zestawach jest po 5 cyfr, ale w podpunkcie (b) wśród nich znajduje się zero, które nie może stać na początku liczby.'
+answer: |
+  - **(a) Zestaw $\{1, 3, 4, 8, 9\}$ (brak zera):** na pierwszym miejscu może stać dowolna z $5$ cyfr, a na drugim dowolna z $4$ pozostałych. Razem: $5 \cdot 4 = 20$ liczb.
+  - **(b) Zestaw $\{0, 1, 4, 6, 9\}$ (jest zero):** na pierwszym miejscu może stać tylko jedna z $4$ cyfr niezerowych ($\{1, 4, 6, 9\}$). Na drugim miejscu mogą stać $3$ pozostałe cyfry niezerowe **oraz zero**, czyli znowu $4$ cyfry! Razem: $4 \cdot 4 = 16$ liczb.
+```
+
+```reveal
+title: Zadanie 2 – pułapka na parzyste liczby bez powtórzeń (poziom z gwiazdką)
+prompt: 'Ile **parzystych** liczb dwucyfrowych o **różnych cyfrach** można utworzyć z zestawu cyfr $\{0, 2, 5, 7\}$?'
+hint: 'Rozbij zadanie na dwa osobne przypadki: liczby kończące się na $0$ oraz liczby kończące się na $2$. Dlaczego nie da się tego zrobić jednym mnożeniem? Bo zero i dwójka inaczej wpływają na wybór pierwszej cyfry!'
+answer: |
+  Liczba jest parzysta, gdy jej cyfra jedności to $0$ lub $2$. Ponieważ $0$ i tak nie mogłoby stać na początku, rozdzielamy dwa rozłączne przypadki:
+
+  1. **Cyfra jedności to $0$:** na pierwszym miejscu może stać każda z pozostałych trzech cyfr ($2$, $5$ lub $7$) → **$3$ liczby** ($20, 50, 70$).
+  2. **Cyfra jedności to $2$:** na pierwszym miejscu nie może stać ani $2$, ani $0$, więc zostają tylko $5$ i $7$ → **$2$ liczby** ($52, 72$).
+
+  Łącznie (przypadek pierwszy **albo** drugi → dodajemy!): $3 + 2 = 5$ liczb.
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Sprawdź się: reguła mnożenia'
+questions:
+  - question: 'Z miasta X do miasta Y prowadzą 4 drogi, a z Y do Z – 6 dróg. Na ile sposobów można przejechać z X do Z przez Y?'
+    options:
+      - text: '24'
+        correct: true
+      - text: '10'
+        feedback: 'Tu odbywają się dwa kolejne etapy podróży (z X do Y, a potem z Y do Z), więc liczby sposobów mnożymy, a nie dodajemy.'
+      - text: '12'
+        feedback: 'Sprawdź iloczyn $4 \cdot 6$.'
+      - text: '20'
+        feedback: 'Pomnóż liczbę dróg na pierwszym odcinku przez liczbę dróg na drugim: $4 \cdot 6$.'
+    explanation: 'Każdą z 4 dróg na odcinku $X \to Y$ można połączyć z każdą z 6 dróg na odcinku $Y \to Z$, co daje $4 \cdot 6 = 24$ trasy.'
+  - question: 'Ile istnieje wszystkich liczb dwucyfrowych podzielnych przez 5 (utworzonych ze wszystkich cyfr od 0 do 9)?'
+    options:
+      - text: '18'
+        correct: true
+      - text: '20'
+        feedback: 'Pamiętaj, że zero nie może stać na miejscu dziesiątek – liczby 00 i 05 nie są dwucyfrowe!'
+      - text: '15'
+        feedback: 'Cyfrę dziesiątek wybieramy na 9 sposobów, a cyfrę jedności (0 lub 5) na 2 sposoby.'
+      - text: '9'
+        feedback: 'To tylko liczby kończące się na 5 (albo tylko na 0). Liczba podzielna przez 5 może kończyć się na 0 lub na 5.'
+    explanation: 'Cyfra dziesiątek może być jedną z 9 cyfr (od $1$ do $9$), a cyfra jedności może być równa $0$ albo $5$ ($2$ możliwości). Razem: $9 \cdot 2 = 18$ liczb.'
+  - question: 'W turnieju szachowym bierze udział 6 zawodników. Na ile sposobów można przyznać 1. miejsce (złoty medal) i 2. miejsce (srebrny medal)?'
+    options:
+      - text: '30'
+        correct: true
+      - text: '36'
+        feedback: 'Ta sama osoba nie może jednocześnie zająć 1. i 2. miejsca!'
+      - text: '15'
+        feedback: 'Kolejność medali ma znaczenie: para (Ala – złoto, Jan – srebro) różni się od pary (Jan – złoto, Ala – srebro).'
+      - text: '11'
+        feedback: 'Zastosuj regułę mnożenia, a nie dodawania: $6 \cdot 5$.'
+    explanation: 'Złoty medal może zdobyć dowolny z 6 zawodników, a srebrny – dowolny z 5 pozostałych. Z reguły mnożenia: $6 \cdot 5 = 30$ sposobów.'
+  - question: 'Ile dwucyfrowych kodów PIN o różnych cyfrach można ustawić na kłódce (z cyfr od 0 do 9)?'
+    options:
+      - text: '90'
+        correct: true
+      - text: '81'
+        feedback: '81 to liczba dwucyfrowych liczb naturalnych o różnych cyfrach. W kodzie PIN zero na pierwszym miejscu jest dozwolone!'
+      - text: '100'
+        feedback: 'Tyle jest wszystkich dwucyfrowych PIN-ów, łącznie z tymi o jednakowych cyfrach (00, 11, ..., 99).'
+      - text: '19'
+        feedback: 'Liczby możliwości w kolejnych etapach mnożymy.'
+    explanation: 'W kodzie PIN pierwszą cyfrę wybieramy na 10 sposobów (włącznie z 0), a drugą – różną od pierwszej – na 9 sposobów. Razem: $10 \cdot 9 = 90$.'
+  - question: 'Z cyfr {0, 3, 5, 8} budujemy liczby dwucyfrowe, przy czym cyfry mogą się powtarzać. Ile takich liczb można utworzyć?'
+    options:
+      - text: '12'
+        correct: true
+      - text: '16'
+        feedback: 'Zero nie może stać na początku liczby dwucyfrowej, więc na miejscu dziesiątek mamy tylko 3 cyfry do wyboru.'
+      - text: '9'
+        feedback: 'Tyle byłoby liczb bez powtarzania cyfr. W treści zadania cyfry mogą się powtarzać, więc na miejscu jedności są 4 możliwości.'
+      - text: '7'
+        feedback: 'Pomnóż liczbę możliwości wyboru cyfry dziesiątek przez liczbę możliwości wyboru cyfry jedności.'
+    explanation: 'Cyfrę dziesiątek wybieramy spośród $\{3, 5, 8\}$ (3 sposoby), a cyfrę jedności spośród $\{0, 3, 5, 8\}$ (4 sposoby). Razem: $3 \cdot 4 = 12$.'
+```
+
+## Podsumowanie
+
+- **Reguła mnożenia** pozwala policzyć wszystkie uporządkowane pary bez wypisywania ich po kolei: $m$ sposobów w pierwszym wyborze i $n$ sposobów w drugim daje $m \cdot n$ par.
+- **Drzewko możliwości** i **tabelka par** pokazują naocznie, skąd bierze się mnożenie – to po prostu zliczanie gałęzi albo pól prostokąta.
+- **Mnożymy**, gdy łączymy kolejne etapy („najpierw jedno, **i** potem drugie”), a **dodajemy**, gdy łączymy wykluczające się warianty („jeden przypadek **albo** drugi”).
+- W **kodach PIN** zero może stać na początku ($10 \cdot 10 = 100$), ale w **liczbach dwucyfrowych** pierwsza cyfra nigdy nie jest zerem ($9 \cdot 10 = 90$ z powtarzaniem, $9 \cdot 9 = 81$ bez powtarzania).
+- Gdy zadanie nakłada dodatkowy warunek (np. nieparzystość), najbezpieczniej zacząć zliczanie od miejsca z najsilniejszym ograniczeniem.

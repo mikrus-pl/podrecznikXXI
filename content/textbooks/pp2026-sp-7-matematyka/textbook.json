@@ -1,0 +1,723 @@
+{
+  "id": "pp2026-sp-7-matematyka",
+  "versionId": "pp2026",
+  "school": "sp",
+  "grade": 7,
+  "subjectId": "matematyka",
+  "level": null,
+  "variant": null,
+  "title": "Matematyka",
+  "subtitle": "Klasa VII szkoły podstawowej – podstawa programowa 2026",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-11-29",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Kompletny podręcznik matematyki dla klasy VII (7 rozdziałów, 48 lekcji): procenty, finanse i proporcjonalność, potęgi o wykładnikach naturalnych i ujemnych oraz notacja wykładnicza, pierwiastki kwadratowe i sześcienne, wyrażenia algebraiczne i przekształcanie wzorów, równania pierwszego stopnia, geometria płaska z symetriami i przystawaniem trójkątów oraz krytyczna analiza danych i wykresów.",
+  "chapters": [
+    {
+      "id": "procenty-finanse-i-proporcjonalnosc",
+      "title": "Procenty, finanse i proporcjonalność",
+      "summary": "Trzy typy zadań procentowych, ceny przed i po podwyżce lub obniżce, lokaty, kredyty i podatki, proporcjonalność prosta, podział proporcjonalny oraz projekt porównania ofert finansowych.",
+      "sections": [
+        "kl7-8.1",
+        "kl7-8.p1"
+      ],
+      "lessons": [
+        {
+          "id": "procenty-trzy-typy-zadan",
+          "title": "Trzy filary procentów: jaki procent, procent liczby i szukanie całości",
+          "summary": "Rozpoznawanie trzech podstawowych typów obliczeń procentowych i sprawne przechodzenie między procentem, ułamkiem i liczbą.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.1",
+            "kl7-8.1.1.a",
+            "kl7-8.1.1.b",
+            "kl7-8.1.1.c"
+          ]
+        },
+        {
+          "id": "podwyzki-obnizki-i-punkty-procentowe",
+          "title": "Podwyżki, obniżki, cena sprzed zmiany i punkty procentowe",
+          "summary": "Obliczanie ceny po zmianie i przed zmianą, dlaczego +20% i potem -20% nie wraca do punktu wyjścia oraz czym jest punkt procentowy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.2",
+            "kl7-8.1.1.c"
+          ]
+        },
+        {
+          "id": "lokaty-kredyty-i-podatki",
+          "title": "Lokaty roczne, koszty kredytu i podatki w codziennym życiu",
+          "summary": "Obliczanie odsetek na rocznej lokacie, całkowitego kosztu kredytu i rat oraz podatku VAT i dochodowego z pomocą kalkulatora.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.2",
+            "kl7-8.1.12"
+          ]
+        },
+        {
+          "id": "proporcjonalnosc-prosta-i-podzial",
+          "title": "Proporcjonalność prosta i podział proporcjonalny",
+          "summary": "Rozpoznawanie wielkości wprost proporcjonalnych, wyznaczanie brakujących wartości oraz dzielenie kwoty lub mieszanki na dwie albo trzy części.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.10"
+          ]
+        },
+        {
+          "id": "projekt-porownanie-ofert-finansowych",
+          "title": "Projekt: porównujemy oferty finansowe za pomocą arkusza",
+          "summary": "Zespołowe zebranie realnych ofert (lokaty, konta młodzieżowe, abonamenty lub raty), policzenie łącznych kosztów i wybór najlepszej opcji.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.p1.2",
+            "kl7-8.1.2",
+            "kl7-8.1.12"
+          ]
+        },
+        {
+          "id": "powtorka-procenty-i-proporcje",
+          "title": "Powtórka: procenty, finanse i proporcjonalność",
+          "summary": "Porządkujemy wszystkie typy zadań procentowych, finansowych i proporcjonalnych przed sprawdzianem.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.1",
+            "kl7-8.1.2",
+            "kl7-8.1.10"
+          ]
+        },
+        {
+          "id": "sprawdzian-procenty-i-proporcje",
+          "title": "Sprawdzian: procenty, finanse i proporcje",
+          "summary": "Sprawdzian z obliczeń procentowych, finansowych i podziału proporcjonalnego.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.1",
+            "kl7-8.1.2",
+            "kl7-8.1.10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "potegi-i-notacja-wykladnicza",
+      "title": "Potęgi i notacja wykładnicza",
+      "summary": "Głębokie zrozumienie potęgowania liczb wymiernych, znaczenia wykładnika zerowego i ujemnego, wszystkich praw działań na potęgach oraz notacji wykładniczej.",
+      "sections": [
+        "kl7-8.1",
+        "kl7-8.5"
+      ],
+      "lessons": [
+        {
+          "id": "potegi-liczb-wymiernych-i-znaki",
+          "title": "Potęgi liczb wymiernych, znaki i tajemnica wykładnika zero",
+          "summary": "Potęgowanie ułamków i liczb ujemnych, kluczowa różnica między (-2)² a -2² oraz skąd wynika a⁰ = 1.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.3",
+            "kl7-8.5.3.c"
+          ]
+        },
+        {
+          "id": "wykladniki-ujemne-czyli-odwrotnosc",
+          "title": "Wykładniki ujemne: co właściwie znaczy potęga z minusem?",
+          "summary": "Intuicyjne przedłużenie drabiny potęg w dół i zamiana potęg o wykładniku całkowitym ujemnym na potęgi o wykładniku naturalnym.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.4",
+            "kl7-8.5.3.c"
+          ]
+        },
+        {
+          "id": "mnozenie-i-dzielenie-poteg-o-tej-samej-podstawie",
+          "title": "Mnożenie i dzielenie potęg o tej samej podstawie",
+          "summary": "Dlaczego przy mnożeniu dodajemy wykładniki, a przy dzieleniu je odejmujemy – także dla wykładników ujemnych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.5",
+            "kl7-8.1.5.a"
+          ]
+        },
+        {
+          "id": "potega-potegi-i-te-same-wykladniki",
+          "title": "Potęga potęgi oraz iloczyn i iloraz potęg o tym samym wykładniku",
+          "summary": "Zrozumienie reguł (aᵐ)ⁿ, (a·b)ⁿ i (a/b)ⁿ oraz szybkie skracanie potęg przez sprowadzanie do wspólnej podstawy lub wykładnika.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.5.b",
+            "kl7-8.1.5.c"
+          ]
+        },
+        {
+          "id": "notacja-wykladnicza-mikro-i-makroswiat",
+          "title": "Notacja wykładnicza: od rozmiaru atomu po odległości w Kosmosie",
+          "summary": "Zapisywanie bardzo dużych i bardzo małych liczb w postaci a · 10ᵏ oraz ich pewne porównywanie.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.6",
+            "kl7-8.1.12"
+          ]
+        },
+        {
+          "id": "porownywanie-i-dzialania-na-potegach",
+          "title": "Warsztat: łączenie praw działań na potęgach i notacji",
+          "summary": "Wielokrokowe upraszczanie ułamków z potęgami oraz porównywanie liczb zapisanych w różnych postaciach.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.4",
+            "kl7-8.1.5",
+            "kl7-8.1.6"
+          ]
+        },
+        {
+          "id": "powtorka-potegi-i-notacja",
+          "title": "Powtórka: potęgi i notacja wykładnicza",
+          "summary": "Mapa wszystkich praw działań na potęgach, typowe pułapki i zestaw zadań powtórkowych.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.3",
+            "kl7-8.1.4",
+            "kl7-8.1.5",
+            "kl7-8.1.6"
+          ]
+        },
+        {
+          "id": "sprawdzian-potegi-i-notacja",
+          "title": "Sprawdzian: potęgi i notacja wykładnicza",
+          "summary": "Sprawdzian z potęg o wykładnikach naturalnych i ujemnych, własności działań oraz notacji wykładniczej.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.3",
+            "kl7-8.1.4",
+            "kl7-8.1.5",
+            "kl7-8.1.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pierwiastki-kl7",
+      "title": "Pierwiastki – jak cofnąć potęgowanie",
+      "summary": "Pierwiastki kwadratowe i sześcienne od podstaw, szacowanie bez kalkulatora, działania na pierwiastkach, wyłączanie i włączanie czynnika oraz łączenie wszystkich poznanych operacji.",
+      "sections": [
+        "kl7-8.1",
+        "kl7-8.5"
+      ],
+      "lessons": [
+        {
+          "id": "pierwiastek-kwadratowy-i-szescienny",
+          "title": "Pierwiastek kwadratowy i sześcienny: co właściwie znaczy symbol √?",
+          "summary": "Szukanie boku kwadratu i krawędzi sześcianu, pierwiastki ułamków i liczb mieszanych oraz pierwiastek sześcienny z liczby ujemnej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.7"
+          ]
+        },
+        {
+          "id": "szacowanie-pierwiastkow-i-kalkulator",
+          "title": "Szacowanie wartości pierwiastków i przybliżenia na kalkulatorze",
+          "summary": "Jak bez kalkulatora ustalić, między jakimi liczbami całkowitymi leży pierwiastek lub proste wyrażenie z pierwiastkiem.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.7",
+            "kl7-8.1.8",
+            "kl7-8.1.12"
+          ]
+        },
+        {
+          "id": "pierwiastek-iloczynu-i-ilorazu",
+          "title": "Mnożenie i dzielenie pierwiastków oraz wielka pułapka dodawania",
+          "summary": "Pierwiastki iloczynu i ilorazu tego samego stopnia oraz kontrprzykład obalający błędne rozbijanie sumy pod pierwiastkiem.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.9",
+            "kl7-8.1.9.a",
+            "kl7-8.1.9.b",
+            "kl7-8.5.3.d"
+          ]
+        },
+        {
+          "id": "wylaczanie-i-wlaczanie-pod-pierwiastek",
+          "title": "Wyłączanie liczby przed znak pierwiastka i włączanie pod pierwiastek",
+          "summary": "Upraszczanie pierwiastków kwadratowych i sześciennych oraz dodawanie podobnych pierwiastków po uproszczeniu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.9.c"
+          ]
+        },
+        {
+          "id": "laczenie-poteg-pierwiastkow-i-nawiasow",
+          "title": "Warsztat: łączenie nawiasów, ułamków, potęg i pierwiastków",
+          "summary": "Spokojny trening trudniejszych wyrażeń arytmetycznych łączących wszystkie poznane dotąd działania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.3",
+            "kl7-8.1.5",
+            "kl7-8.1.8",
+            "kl7-8.1.9"
+          ]
+        },
+        {
+          "id": "powtorka-pierwiastki",
+          "title": "Powtórka: pierwiastki kwadratowe i sześcienne",
+          "summary": "Utrwalenie obliczania, szacowania, mnożenia, dzielenia oraz wyłączania czynnika przed pierwiastek.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.7",
+            "kl7-8.1.8",
+            "kl7-8.1.9"
+          ]
+        },
+        {
+          "id": "sprawdzian-pierwiastki",
+          "title": "Sprawdzian: pierwiastki",
+          "summary": "Sprawdzian umiejętności z pierwiastków kwadratowych i sześciennych.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.1.7",
+            "kl7-8.1.8",
+            "kl7-8.1.9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wyrazenia-algebraiczne-kl7",
+      "title": "Wyrażenia algebraiczne i przekształcanie wzorów",
+      "summary": "Wyrażenia z jedną i dwiema zmiennymi, jednomiany i redukcja wyrazów podobnych, nawiasy z minusem, mnożenie sum, wyłączanie przed nawias oraz wyznaczanie niewiadomej ze wzorów.",
+      "sections": [
+        "kl7-8.2"
+      ],
+      "lessons": [
+        {
+          "id": "wyrazenia-z-jedna-i-dwiema-zmiennymi",
+          "title": "Wyrażenia algebraiczne jednej i dwóch zmiennych oraz ich wartości",
+          "summary": "Zapisywanie związków z życia za pomocą jednej lub dwóch liter i pewne obliczanie wartości liczbowych (z uwagą na znaki ujemne).",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.2.1",
+            "kl7-8.2.2"
+          ]
+        },
+        {
+          "id": "jednomiany-i-redukcja-wyrazow-podobnych",
+          "title": "Jednomiany i redukcja wyrazów podobnych",
+          "summary": "Porządkowanie jednomianów oraz łączenie wyrazów o identycznej części literowej – dlaczego x i x² nie mieszają się w jedną sumę.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.2.3"
+          ]
+        },
+        {
+          "id": "dodawanie-i-odejmowanie-sum-algebraicznych",
+          "title": "Dodawanie i odejmowanie sum algebraicznych: uwaga na minus przed nawiasem",
+          "summary": "Intuicyjne wyjaśnienie opuszczania nawiasów i redukowania sum algebraicznych o współczynnikach całkowitych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.2.4"
+          ]
+        },
+        {
+          "id": "mnozenie-jednomianu-przez-sume-i-wylaczanie",
+          "title": "Mnożenie jednomianu przez sumę i wyłączanie przed nawias",
+          "summary": "Rozdzielność mnożenia względem dodawania w dwie strony: rozwijanie nawiasu i zwijanie sumy przez wyłączanie wspólnego czynnika.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.2.5",
+            "kl7-8.2.6"
+          ]
+        },
+        {
+          "id": "mnozenie-dwwoch-dwumianow",
+          "title": "Mnożenie dwóch dwumianów: pole prostokąta w czterech kawałkach",
+          "summary": "Geometrzyczny i algebraiczny sens mnożenia (a + b)(c + d) oraz porządkowanie wyniku.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.2.7"
+          ]
+        },
+        {
+          "id": "przeksztalcanie-wzorow-fizycznych-i-geometrycznych",
+          "title": "Przekształcanie wzorów z geometrii, fizyki i chemii",
+          "summary": "Wyznaczanie wskazanej wielkości ze wzorów na pola, prędkość, gęstość, siłę i stężenie bez uczenia się czterech wersji tego samego wzoru.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.2.8"
+          ]
+        },
+        {
+          "id": "powtorka-wyrazenia-algebraiczne",
+          "title": "Powtórka: wyrażenia algebraiczne i przekształcanie wzorów",
+          "summary": "Zbiór ćwiczeń powtórkowych z jednomianów, sum, mnożenia nawiasów, wyłączania i przekształcania wzorów.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.2.1",
+            "kl7-8.2.2",
+            "kl7-8.2.3",
+            "kl7-8.2.4",
+            "kl7-8.2.5",
+            "kl7-8.2.6",
+            "kl7-8.2.7",
+            "kl7-8.2.8"
+          ]
+        },
+        {
+          "id": "sprawdzian-wyrazenia-algebraiczne",
+          "title": "Sprawdzian: wyrażenia algebraiczne",
+          "summary": "Sprawdzian z całego działu o wyrażeniach algebraicznych i wzorach.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.2.1",
+            "kl7-8.2.2",
+            "kl7-8.2.3",
+            "kl7-8.2.4",
+            "kl7-8.2.5",
+            "kl7-8.2.6",
+            "kl7-8.2.7",
+            "kl7-8.2.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rownania-kl7",
+      "title": "Równania pierwszego stopnia i zadania tekstowe",
+      "summary": "Sprawdzanie rozwiązań równań, rozwiązywanie równań metodą równoważną (także z ułamkami i nawiasami), zadania tekstowe z jedną niewiadomą oraz układy dwóch równań sprowadzane do jednego.",
+      "sections": [
+        "kl7-8.2",
+        "kl7-8.5"
+      ],
+      "lessons": [
+        {
+          "id": "sprawdzanie-rozwiazan-rownan",
+          "title": "Co to znaczy, że liczba spełnia równanie?",
+          "summary": "Sprawdzanie, czy podana liczba całkowita lub wymierna jest rozwiązaniem równania pierwszego, drugiego albo trzeciego stopnia.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.2.9",
+            "kl7-8.2.10"
+          ]
+        },
+        {
+          "id": "rozwiazywanie-rownan-metoda-rownowazna",
+          "title": "Rozwiązywanie równań z nawiasami i ułamkami",
+          "summary": "Równania pierwszego stopnia i sprowadzalne do nich, pozbywanie się mianowników oraz równania oznaczone, tożsamościowe i sprzeczne.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.2.11"
+          ]
+        },
+        {
+          "id": "zadania-tekstowe-z-jedna-niewiadoma",
+          "title": "Zadania tekstowe z jedną niewiadomą krok po kroku",
+          "summary": "Planowanie rozwiązania, wybieranie wygodnej niewiadomej, upraszczanie obliczeń i krytyczne sprawdzanie wyniku.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.2.12",
+            "kl7-8.5.1",
+            "kl7-8.5.1.a",
+            "kl7-8.5.1.b"
+          ]
+        },
+        {
+          "id": "dwa-rownania-sprowadzane-do-jednego",
+          "title": "Dwie niewiadome i prosty sposób podstawiania",
+          "summary": "Rozwiązywanie zadań tekstowych z dwoma prostymi równaniami sprowadzanymi do jednego równania oraz dostrzeganie podobnych strategii.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.2.12",
+            "kl7-8.5.1.c",
+            "kl7-8.5.1.d"
+          ]
+        },
+        {
+          "id": "powtorka-rownania-kl7",
+          "title": "Powtórka: równania i zadania tekstowe",
+          "summary": "Przegląd metod rozwiązywania równań i najczęstszych typów zadań tekstowych.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.2.9",
+            "kl7-8.2.10",
+            "kl7-8.2.11",
+            "kl7-8.2.12"
+          ]
+        },
+        {
+          "id": "sprawdzian-rownania-kl7",
+          "title": "Sprawdzian: równania pierwszego stopnia",
+          "summary": "Sprawdzian ze sprawdzania i rozwiązywania równań oraz zadań tekstowych.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.2.9",
+            "kl7-8.2.10",
+            "kl7-8.2.11",
+            "kl7-8.2.12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geometria-plaska-kl7",
+      "title": "Geometria płaska – symetrie, przystawanie i wielokąty",
+      "summary": "Symetralna odcinka i dwusieczna kąta, symetria osiowa i środkowa (także w architekturze), cechy przystawania trójkątów i pierwsze dowody, wielokąty foremne oraz pola w układzie współrzędnych.",
+      "sections": [
+        "kl7-8.3",
+        "kl7-8.5",
+        "kl7-8.p1"
+      ],
+      "lessons": [
+        {
+          "id": "symetralna-odcinka-i-dwusieczna-kata",
+          "title": "Symetralna odcinka i dwusieczna kąta",
+          "summary": "Rysowanie i własności symetralnej odcinka (punkty równoodległe od końców) oraz dwusiecznej kąta (punkty równoodległe od ramion).",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.3.1"
+          ]
+        },
+        {
+          "id": "symetria-osiowa-i-srodkowa",
+          "title": "Symetria osiowa i środkowa – w geometrii i architekturze",
+          "summary": "Rozpoznawanie i rysowanie figur osiowosymetrycznych i środkowosymetrycznych oraz projekt analizy symetrii w architekturze lub sztuce.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.3.2",
+            "kl7-8.p1.1"
+          ]
+        },
+        {
+          "id": "cechy-przystawania-trojkatow",
+          "title": "Cechy przystawania trójkątów i pierwsze matematyczne dowody",
+          "summary": "Cechy BBB, BKB i KBK, budowanie krótkich uzasadnień, twierdzenie a twierdzenie odwrotne oraz proste rozumowania nie wprost.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.3.6",
+            "kl7-8.5.2",
+            "kl7-8.5.2.a",
+            "kl7-8.5.2.b",
+            "kl7-8.5.2.c",
+            "kl7-8.5.3",
+            "kl7-8.5.3.a",
+            "kl7-8.5.3.b"
+          ]
+        },
+        {
+          "id": "wielokaty-foremne-i-dzielenie-figur",
+          "title": "Wielokąty foremne oraz podział figur na części",
+          "summary": "Obliczanie miary kąta wewnętrznego wielokąta foremnego oraz porównywanie i obliczanie pól przez sprytny podział figur.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.3.3",
+            "kl7-8.3.8"
+          ]
+        },
+        {
+          "id": "wielokaty-w-ukladzie-wspolrzednych",
+          "title": "Wielokąty w układzie współrzędnych: kratki i prostokąt otaczający",
+          "summary": "Rysowanie trójkątów i czworokątów o wierzchołkach kratowych oraz obliczanie ich pól i obwodów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.3.10",
+            "kl7-8.3.11"
+          ]
+        },
+        {
+          "id": "powtorka-geometria-kl7",
+          "title": "Powtórka: symetrie, przystawanie i wielokąty",
+          "summary": "Utrwalenie konstrukcji, symetrii, cech przystawania, kątów wielokątów foremnych i pól w układzie współrzędnych.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.3.1",
+            "kl7-8.3.2",
+            "kl7-8.3.3",
+            "kl7-8.3.6",
+            "kl7-8.3.8",
+            "kl7-8.3.10",
+            "kl7-8.3.11"
+          ]
+        },
+        {
+          "id": "sprawdzian-geometria-kl7",
+          "title": "Sprawdzian: geometria płaska w klasie VII",
+          "summary": "Sprawdzian z symetrii, przystawania trójkątów, wielokątów foremnych i układu współrzędnych.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.3.1",
+            "kl7-8.3.2",
+            "kl7-8.3.3",
+            "kl7-8.3.6",
+            "kl7-8.3.10",
+            "kl7-8.3.11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statystyka-i-dane-kl7",
+      "title": "Dane, wykresy, średnia i mediana",
+      "summary": "Czytanie wykresów zmian w czasie (droga, płace, inflacja), średnia arytmetyczna kontra mediana w finansach oraz wykrywanie manipulacji wizualnych na wykresach.",
+      "sections": [
+        "kl7-8.4",
+        "kl7-8.p1"
+      ],
+      "lessons": [
+        {
+          "id": "wykresy-zaleznosci-droga-inflacja-koszty",
+          "title": "Wykresy zależności w czasie: droga, płace, koszty życia i inflacja",
+          "summary": "Wiarygodne pozyskiwanie danych oraz interpretowanie zależności między dwiema wielkościami na realnych wykresach.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.4.1",
+            "kl7-8.4.3"
+          ]
+        },
+        {
+          "id": "srednia-kontra-mediana-w-finansach",
+          "title": "Średnia arytmetyczna kontra mediana: kiedy średnia myli?",
+          "summary": "Obliczanie i krytyczne porównywanie średniej oraz mediany na przykładzie wynagrodzeń, cen mieszkań i wydatków.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.4.4",
+            "kl7-8.4.5"
+          ]
+        },
+        {
+          "id": "projekt-manipulacje-na-wykresach",
+          "title": "Projekt: ten sam zestaw danych, trzy różne wykresy",
+          "summary": "Tworzenie wykresów w arkuszu kalkulacyjnym, badanie wpływu skali na odbiór danych oraz rozwiązywanie lokalnego problemu interdyscyplinarnego.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.4.1",
+            "kl7-8.4.2",
+            "kl7-8.4.5",
+            "kl7-8.p1.4",
+            "kl7-8.p1.5"
+          ]
+        },
+        {
+          "id": "powtorka-statystyka-kl7",
+          "title": "Powtórka: dane, wykresy, średnia i mediana",
+          "summary": "Utrwalenie krytycznej interpretacji wykresów, średniej, mediany i zasad uczciwej wizualizacji danych.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.4.1",
+            "kl7-8.4.2",
+            "kl7-8.4.3",
+            "kl7-8.4.4",
+            "kl7-8.4.5"
+          ]
+        },
+        {
+          "id": "sprawdzian-statystyka-kl7",
+          "title": "Sprawdzian: analiza danych i wykresów",
+          "summary": "Sprawdzian z analizy danych, wykresów ekonomicznych, średniej i mediany.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.4.1",
+            "kl7-8.4.3",
+            "kl7-8.4.4",
+            "kl7-8.4.5"
+          ]
+        }
+      ]
+    }
+  ]
+}

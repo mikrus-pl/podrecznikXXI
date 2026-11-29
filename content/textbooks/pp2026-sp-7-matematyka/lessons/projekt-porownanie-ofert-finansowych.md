@@ -1,0 +1,166 @@
+---
+title: "Projekt: porównujemy oferty finansowe za pomocą arkusza"
+requirements: ["kl7-8.p1.2", "kl7-8.1.2", "kl7-8.1.12"]
+minutes: 45
+status: szkic
+goals:
+  - 'zbierzesz i uporządkujesz rzeczywiste dane z ofert finansowych lub telekomunikacyjnych,'
+  - 'zbudujesz w arkuszu kalkulacyjnym własną tabelę z formułami liczącymi łączny koszt lub realny zysk netto,'
+  - 'wykryjesz ukryte koszty (opłaty aktywacyjne, obowiązkowe ubezpieczenia, płatne konta) schowane w „drobnym druku”,'
+  - 'zaprezentujesz uzasadniony matematycznie wybór najkorzystniejszej oferty.'
+keywords: [projekt, arkusz kalkulacyjny, porównanie ofert, formuła, ukryte koszty, raty, lokata, abonament]
+---
+
+## Reklama mówi jedno, arkusz kalkulacyjny pokazuje prawdę
+
+Na billboardach i w internecie oferty finansowe zawsze wyglądają świetnie: **„Pół roku abonamentu za $0\ \text{zł}$!”**, **„Raty $0\%$!”**, **„Lokata aż $6\%$!”**. Dlaczego więc dwie osoby kupujące ten sam telefon albo zakładające lokatę na tę samą kwotę potrafią wyjść na tym zupełnie inaczej?
+
+Bo w finansach liczy się **całkowity bilans** za cały okres umowy – razem z opłatą aktywacyjną, obowiązkowym ubezpieczeniem, opłatą za prowadzenie konta i podatkiem Belki. W tym projekcie pracujecie w małych zespołach ($2$–$4$ osoby) jako **niezależni doradcy finansowi**: zbieracie prawdziwe oferty z internetu lub ulotek, przeliczacie je w arkuszu kalkulacyjnym i wydajecie jasną rekomendację.
+
+## Krok 1: Wybierzcie ścieżkę projektu
+
+Każdy zespół wybiera **jedną** z czterech poniższych ścieżek i zbiera po **3 prawdziwe oferty** od różnych firm lub banków (można też użyć ofert ze stron porównywarek finansowych):
+
+| ścieżka | co porównujecie? | kluczowe pytanie projektu |
+|---|---|---|
+| **A. Abonamenty lub pakiety na kartę** | $3$ oferty operatorów komórkowych na $12$ lub $24$ miesiące | Który pakiet ma najniższy łączny koszt przez $2$ lata (z aktywacją i okresem promocyjnym)? |
+| **B. Zakup sprzętu na raty kontra gotówka** | Ten sam sprzęt (np. laptop za ok. $3000\ \text{zł}$) w $3$ opcjach: gotówka, raty $0\%$ i kredyt ratalny | Ile naprawdę dopłacamy przy ratach i czy w „ratach $0\%$” kryje się obowiązkowe ubezpieczenie? |
+| **C. Lokaty i konta oszczędnościowe** | $3$ roczne lokaty dla kwoty np. $10\,000\ \text{zł}$ | Która lokata daje najwyższy realny zysk netto po podatku Belki i ewentualnej opłacie za konto? |
+| **D. Konta młodzieżowe ($13$–$17$ lat)** | $3$ rachunki bankowe dla młodzieży przez $12$ miesięcy | Jakie opłaty pojawią się przy typowym korzystaniu (karta, bankomaty, przelewy, płatności za granicą)? |
+
+## Krok 2: Zobaczcie wzorcową analizę trzech pułapek
+
+Zanim otworzycie arkusz, przyjrzyjcie się trzem krótkim przykładom pokazującym, jak łatwo pomylić się bez przeliczenia całości.
+
+### Pułapka 1: „Pół roku za darmo!” w abonamencie
+
+Porównajmy dwie $24$-miesięczne umowy na telefon:
+
+- **Plan A:** aktywacja $0\ \text{zł}$, abonament $35\ \text{zł/mies.}$ przez wszystkie $24$ miesiące.
+  Łączny koszt: $24 \cdot 35 = 840\ \text{zł}$.
+- **Plan B:** aktywacja $49\ \text{zł}$, pierwsze $6$ miesięcy za $0\ \text{zł}$, kolejne $18$ miesięcy po $45\ \text{zł}$.
+  Łączny koszt: $49 + 18 \cdot 45 = 49 + 810 = 859\ \text{zł}$.
+
+Mimo kuszącego hasła „pół roku gratis”, **Plan B jest droższy o $19\ \text{zł}$**!
+
+### Pułapka 2: „Raty 0%” z obowiązkową ochroną
+
+Laptop kosztuje $3000\ \text{zł}$. Porównujemy trzy oferty na $12$ miesięcy:
+
+| oferta | wpłata początkowa / prowizja | rata miesięczna | łączna kwota do zapłaty | całkowity koszt (względem $3000\ \text{zł}$) |
+|---|---|---|---|---|
+| **1. „Raty $0\%$” + ubezpieczenie $18\ \text{zł/mies.}$** | $0\ \text{zł}$ | $250 + 18 = 268\ \text{zł}$ | $12 \cdot 268 = 3216\ \text{zł}$ | $+216\ \text{zł}$ ($+7{,}2\%$) |
+| **2. Kredyt z prowizją** | $150\ \text{zł}$ | $260\ \text{zł}$ | $150 + 12 \cdot 260 = 3270\ \text{zł}$ | $+270\ \text{zł}$ ($+9\%$) |
+| **3. Gotówka z rabatem $5\%$** | $2850\ \text{zł}$ | $0\ \text{zł}$ | $2850\ \text{zł}$ | $-150\ \text{zł}$ (oszczędność!) |
+
+### Pułapka 3: Wyższy procent na lokacie, mniejszy zysk na rękę
+
+Wpłacamy $10\,000\ \text{zł}$ na rok:
+
+- **Lokata A:** $5{,}5\%$ w skali roku, darmowe konto ($0\ \text{zł}$).
+  Odsetki brutto: $550\ \text{zł}$. Po podatku Belki ($19\%$): $550 \cdot 0{,}81 = 445{,}50\ \text{zł}$ zysku na rękę.
+- **Lokata B:** $6{,}0\%$ w skali roku, ale wymaga płatnego konta za $8\ \text{zł/mies.}$ ($96\ \text{zł/rok}$).
+  Odsetki brutto: $600\ \text{zł}$. Po podatku Belki: $600 \cdot 0{,}81 = 486\ \text{zł}$. Odejmujemy koszt konta: $486 - 96 = 390\ \text{zł}$ zysku na rękę!
+
+Wyższe oprocentowanie w reklamie dało ostatecznie aż o **$55{,}50\ \text{zł}$ mniej**!
+
+## Krok 3: Jak zbudować arkusz kalkulacyjny?
+
+Otwórzcie dowolny arkusz kalkulacyjny (LibreOffice Calc, Arkusze Google lub Excel). Najważniejsza zasada: **nie wpisujcie gotowych wyników z ręki – niech liczą formuły!** Wtedy po zmianie kwoty lub czasu umowy cała tabela przeliczy się w ułamku sekundy.
+
+```steps
+title: 'Plan realizacji projektu w 5 etapach'
+steps:
+  - icon: 🔍
+    title: 'Etap 1: Zbieranie danych i sprawdzenie „drobnego druku”'
+    text: 'Zapiszcie dokładnie źródło każdej z $3$ ofert (nazwę firmy, datę sprawdzenia) oraz wszystkie opłaty: stałe, jednorazowe, promocyjne i warunki bezpłatności.'
+  - icon: 📊
+    title: 'Etap 2: Ujednolicenie okresu porównania'
+    text: 'Wszystkie $3$ oferty sprowadźcie do **tego samego horyzontu czasu** (np. dokładnie $12$ albo $24$ miesiące) i tej samej kwoty bazowej.'
+  - icon: 🧮
+    title: 'Etap 3: Wpisanie formuł do arkusza'
+    text: 'Przykładowa formuła łącznego kosztu abonamentu z kolumn B (aktywacja), C (miesięczna opłata), D (liczba płatnych miesięcy): `=B2+C2*D2`. Dla lokaty rocznej z kolumn B (kapitał), C (oprocentowanie), D (opłata miesięczna za konto): `=B2*C2*0,81-D2*12`.'
+  - icon: 📈
+    title: 'Etap 4: Wykres porównawczy i test „co jeśli?”'
+    text: 'Dodajcie prosty wykres kolumnowy porównujący łączny koszt lub realny zysk wszystkich $3$ ofert. Sprawdźcie też, czy wybór zmieni się np. przy dwukrotnie większej kwocie lokaty.'
+  - icon: 🎤
+    title: 'Etap 5: Krótka prezentacja (3–4 minuty)'
+    text: 'Przedstawcie klasie tabelę, wykres, jedną wykrytą pułapkę oraz jednoznaczną odpowiedź: **którą ofertę polecacie i dlaczego?**'
+done: Macie gotowy raport finansowy oparty na twardych liczbach!
+```
+
+```callout
+kind: wskazowka
+title: Jak zapisać procenty w arkuszu kalkulacyjnym?
+text: 'Jeśli w komórce `C2` wpiszesz `5,5%` (albo `0,055` i ustawisz format procentowy), arkusz sam potraktuje tę liczbę jako $0{,}055$. Wtedy formuła `=B2*C2` od razu obliczy $5{,}5\%$ kwoty z komórki `B2`! W polskich ustawieniach arkusza używaj **przecinka** jako separatora dziesiętnego (`0,81`).'
+```
+
+## Kryteria oceny projektu
+
+Zanim oddacie arkusz i wyjdziecie na środek klasy, sprawdźcie swoją pracę według poniższej listy kontrolnej:
+
+1. **Rzetelność danych:** Czy wszystkie $3$ oferty mają podane źródło, datę i komplet parametrów (w tym opłaty ukryte)?
+2. **Poprawność formuł:** Czy wyniki w kolumnie końcowej są wyliczone przez formuły (a nie wpisane ręcznie jako liczby) i poprawnie uwzględniają procenty, raty lub podatek Belki?
+3. **Uczciwe porównanie:** Czy wszystkie oferty są przeliczone dla tej samej kwoty i tego samego okresu czasu?
+4. **Wnioski i prezentacja:** Czy rekomendacja wynika wprost z obliczeń i jasno wskazuje, w jakich warunkach oferta jest najlepsza?
+
+```reveal
+title: 'Minićwiczenie przed startem: sprawdź własną formułę'
+prompt: 'W arkuszu kalkulacyjnym w komórce `A2` wpisano cenę roweru ($2400$), w `B2` liczbę rat ($12$), w `C2` wysokość jednej raty ($215$), a w `D2` jednorazową prowizję ($90$). Napisz dwie formuły: (1) na łączną kwotę do zapłaty w `E2` oraz (2) na całkowity koszt kredytu w procentach ceny roweru w `F2`.'
+hint: 'Łączna kwota to prowizja plus iloczyn liczby rat i jednej raty. Procentowy koszt kredytu to różnica między `E2` a `A2`, podzielona przez `A2`.'
+answer: '(1) W komórce `E2`: `=B2*C2+D2` (da wynik $12 \cdot 215 + 90 = 2580 + 90 = 2670\ \text{zł}$). (2) W komórce `F2`: `=(E2-A2)/A2` i ustawienie formatu procentowego (da wynik $\frac{270}{2400} = 0{,}1125 = 11{,}25\%$).'
+```
+
+## Sprawdź się przed projektem
+
+```quiz
+title: Sprawdź, czy potrafisz ocenić oferty
+questions:
+  - question: 'Porównujesz dwa abonamenty na $12$ miesięcy. Plan X: $0\ \text{zł}$ aktywacji i $30\ \text{zł/mies.}$ Plan Y: $60\ \text{zł}$ aktywacji i $26\ \text{zł/mies.}$ Który jest tańszy przez cały rok i o ile?'
+    options:
+      - text: 'Plan X jest tańszy o $12\ \text{zł}$.'
+        correct: true
+      - text: 'Plan Y jest tańszy o $48\ \text{zł}$.'
+        feedback: 'Tu pominięto opłatę aktywacyjną $60\ \text{zł}$! Plan X: $12 \cdot 30 = 360\ \text{zł}$. Plan Y: $60 + 12 \cdot 26 = 372\ \text{zł}$.'
+      - text: 'Oba kosztują dokładnie tyle samo.'
+        feedback: 'Policz uważnie: Plan X to $360\ \text{zł}$, a Plan Y to $60 + 312 = 372\ \text{zł}$. Różnica wynosi $12\ \text{zł}$.'
+      - text: 'Plan Y jest tańszy o $12\ \text{zł}$.'
+        feedback: 'Sprawdź jeszcze raz: $372\ \text{zł}$ jest większe niż $360\ \text{zł}$, więc tańszy jest Plan X.'
+  - question: 'W arkuszu kalkulacyjnym w komórce `B2` wpisano kapitał rocznej lokaty, a w `C2` oprocentowanie (np. `5%`). Która formuła oblicza odsetki NETTO po podatku Belki ($19\%$)?'
+    options:
+      - text: '`=B2*C2*0,81`'
+        correct: true
+      - text: '`=B2*C2*0,19`'
+        feedback: 'Ta formuła liczy sam podatek Belki, a nie zysk na rękę! Zysk netto to $100\% - 19\% = 81\%$ odsetek brutto.'
+      - text: '`=B2*0,81`'
+        feedback: 'Podatek Belki nigdy nie zmniejsza kapitału! Najpierw policz odsetki `B2*C2`, a dopiero je pomnóż przez `0,81`.'
+      - text: '`=B2*C2-19`'
+        feedback: 'Podatek to $19\%$ odsetek, a nie stałe $19\ \text{zł}$. Pomnóż odsetki przez `0,81`.'
+  - question: 'Sprzęt wart $2000\ \text{zł}$ oferowany jest w „ratach $0\%$”: $10$ rat po $200\ \text{zł}$, ale z obowiązkowym pakietem ochrony za $15\ \text{zł}$ doliczanym do każdej raty. Jaki jest rzeczywisty całkowity koszt tego kredytu?'
+    options:
+      - text: '$150\ \text{zł}$'
+        correct: true
+      - text: '$0\ \text{zł}$, bo w reklamie napisano „raty $0\%$”.'
+        feedback: 'Obowiązkowy pakiet ochrony zwiększa każdą ratę do $215\ \text{zł}$, więc łącznie płacisz $2150\ \text{zł}$ – o $150\ \text{zł}$ ponad cenę sprzętu.'
+      - text: '$15\ \text{zł}$'
+        feedback: 'Opłata $15\ \text{zł}$ jest pobierana co miesiąc przy każdej z $10$ rat, więc łącznie to $10 \cdot 15 = 150\ \text{zł}$.'
+      - text: '$2150\ \text{zł}$'
+        feedback: '$2150\ \text{zł}$ to suma wszystkich wpłat. Całkowity koszt kredytu to nadwyżka ponad cenę sprzętu: $2150 - 2000 = 150\ \text{zł}$.'
+  - question: 'Dlaczego podczas porównywania ofert abonamentowych lub lokat w arkuszu kalkulacyjnym trzeba zawsze wybrać ten sam okres czasu (np. $12$ lub $24$ miesiące)?'
+    options:
+      - text: 'Aby uczciwie porównać łączny koszt lub zysk, wliczając opłaty jednorazowe i okresy promocyjne.'
+        correct: true
+      - text: 'Ponieważ arkusz kalkulacyjny nie potrafi mnożyć przez liczby inne niż $12$ i $24$.'
+        feedback: 'Arkusz potrafi mnożyć przez dowolne liczby – wspólny czas jest potrzebny dla uczciwego porównania ofert.'
+      - text: 'Ponieważ opłaty aktywacyjne nie zależą od firmy.'
+        feedback: 'Opłaty aktywacyjne różnią się między firmami, a rozkładają się właśnie na cały czas trwania umowy.'
+      - text: 'Tylko po to, żeby wykres miał jednakowe kolory.'
+        feedback: 'Wspólny horyzont czasowy to wymóg matematyczny uczciwego porównania, a nie estetyka wykresu.'
+```
+
+## Podsumowanie
+
+- **Nigdy nie oceniaj oferty po jednym haśle z reklamy** – zawsze licz łączny bilans w tym samym okresie czasu.
+- **Arkusz kalkulacyjny z formułami** pozwala błyskawicznie porównać wiele ofert i sprawdzić, jak wynik zmienia się przy innych kwotach lub czasie umowy.
+- Szukaj **ukrytych kosztów**: opłat aktywacyjnych, obowiązkowych ubezpieczeń, opłat za konto oraz podatku Belki.
+- Dobra prezentacja projektu to nie tylko tabela, ale przede wszystkim **jasny wykres i konkretna rekomendacja** poparta obliczeniami.

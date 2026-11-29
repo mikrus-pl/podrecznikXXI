@@ -1,0 +1,174 @@
+---
+title: "Powtórka: procenty, finanse i proporcjonalność"
+requirements: ["kl7-8.1.1", "kl7-8.1.2", "kl7-8.1.10"]
+minutes: 45
+status: szkic
+goals:
+  - 'uporządkujesz wszystkie typy zadań procentowych, finansowych i proporcjonalnych w jednej czytelnej ściągawce,'
+  - 'rozbroisz pięć najczęstszych pułapek egzaminacyjnych przed sprawdzianem,'
+  - 'połączysz wiedzę o procentach, zmianach cen, podatkach i podziale proporcjonalnym w zadaniach wieloetapowych.'
+keywords: [powtórka, procenty, mnożnik zmiany, punkt procentowy, lokata, VAT, proporcjonalność prosta, podział proporcjonalny]
+---
+
+## Mapa całego rozdziału w jednym spojrzeniu
+
+Zanim zasiądziesz do sprawdzianu, zbierzmy w jednym miejscu wszystkie narzędzia z Rozdziału 1. Każda metoda ma swój jasny cel i prostą zasadę działania:
+
+| typ zadania | jak rozpoznać w treści? | niezawodny sposób | krótki przykład |
+|---|---|---|---|
+| **Jaki procent?** | „Jakim procentem liczby $B$ jest $A$?” | $\frac{A}{B} \cdot 100\%$ | $14$ z $40$: $\frac{14}{40} \cdot 100\% = 35\%$ |
+| **Procent liczby** | „Ile wynosi $p\%$ liczby $B$?” | zamień $p\%$ na ułamek i pomnóż | $15\%$ z $240$: $0{,}15 \cdot 240 = 36$ |
+| **Szukanie całości ($100\%$)** | „$p\%$ pewnej liczby to $A$” | znajdź $1\%$ i pomnóż przez $100$ albo podziel $A$ przez ułamek | $40\% \to 360$, więc $360 : 0{,}4 = 900$ |
+| **Podwyżka / obniżka** | „Cena wzrosła / spadła o $p\%$” | pomnóż przez mnożnik zmiany ($1 + \frac{p}{100}$ lub $1 - \frac{p}{100}$) | $-20\%$ z $180$: $180 \cdot 0{,}8 = 144$ |
+| **Cena PRZED zmianą** | „Po obniżce / podwyżce kosztuje $C$” | **podziel** nową cenę przez mnożnik zmiany | po $-20\%$ to $240$: $240 : 0{,}8 = 300$ |
+| **Punkt procentowy a procent** | „Wzrosło / spadło z $a\%$ do $b\%$” | różnica $\lvert b - a \rvert$ to $\text{p.p.}$; $\frac{\lvert b - a \rvert}{a} \cdot 100\%$ to $\%$ | z $10\%$ do $8\%$: $-2\ \text{p.p.}$, czyli $-20\%$ |
+| **Lokata roczna (Belka $19\%$)** | „Lokata na rok, $p\%$ w skali roku” | odsetki netto = $\text{kapitał} \cdot \frac{p}{100} \cdot 0{,}81$ | $5000\ \text{zł}$ na $6\%$: $300 \cdot 0{,}81 = 243\ \text{zł}$ |
+| **VAT (netto $\leftrightarrow$ brutto)** | „Cena z VAT $23\% / 8\% / 5\%$” | netto $\to$ brutto: $\cdot 1{,}23$; brutto $\to$ netto: $: 1{,}23$ | brutto $369\ \text{zł}$ (VAT $23\%$): $369 : 1{,}23 = 300\ \text{zł}$ |
+| **Proporcjonalność prosta** | „Czy wielkości są wprost proporcjonalne?” | sprawdź, czy $\frac{y}{x} = a$ jest stałe (i $y=0$ dla $x=0$) | $y = 6x$ TAK; $y = 3x + 10$ NIE |
+| **Podział proporcjonalny** | „Podziel w stosunku $a : b : c$” | metoda jednej porcji: $ax + bx + cx = S$ | $450$ w $2 : 3$: $5x = 450 \implies 180$ i $270$ |
+
+## Pięć najsłynniejszych pułapek rozdziału – sprawdź, czy w nie nie wpadasz!
+
+```callout
+kind: uwaga
+title: Pułapka 1 – Cofanie obniżki przez dodanie tego samego procentu
+text: 'Jeśli po obniżce o $20\%$ coś kosztuje $240\ \text{zł}$, to NIE dodajemy $20\%$ do $240\ \text{zł}$! Dzielimy przez $0{,}8$: $240 : 0{,}8 = 300\ \text{zł}$. Dokładnie tak samo przy odliczaniu VAT $23\%$ z ceny brutto: **dzielimy przez $1{,}23$**, a nie odejmujemy $23\%$!'
+```
+
+```callout
+kind: uwaga
+title: Pułapka 2 – Dodawanie kolejnych procentów
+text: 'Podwyżka o $20\%$ i obniżka o $20\%$ NIE wraca do $100\%$ ($1{,}2 \cdot 0{,}8 = 0{,}96$, spadek o $4\%$). Dwie obniżki po $10\%$ to NIE $20\%$, lecz $19\%$ ($0{,}9 \cdot 0{,}9 = 0{,}81$). Kolejne zmiany zawsze **mnożymy**!'
+```
+
+```callout
+kind: uwaga
+title: Pułapka 3 – Mylenie procentu z punktem procentowym
+text: 'Spadek bezrobocia z $8\%$ do $6\%$ to spadek o **$2$ punkty procentowe**, ale o **$25\%$** (bo $\frac{2}{8} = 25\%$). Zawsze pilnuj, o co pyta zadanie: o $\text{p.p.}$ czy o $\%$!'
+```
+
+```callout
+kind: uwaga
+title: Pułapka 4 – Podatek Belki od całego kapitału
+text: 'Podatek $19\%$ na lokacie zabiera się **tylko od zarobionych odsetek**, nigdy od wpłaconej kwoty! Wpłacony kapitał wraca do Ciebie w całości.'
+```
+
+```callout
+kind: uwaga
+title: Pułapka 5 – Opłata stała niszczy proporcjonalność prostą
+text: 'Jeśli w zadaniu jest abonament, opłata startowa albo kwadrat boku (pole kwadratu), wielkości **nie są wprost proporcjonalne**, nawet gdy obie rosną!'
+```
+
+## Rozgrzewka interaktywna
+
+```flashcards
+title: Fiszki powtórkowe przed sprawdzianem
+cards:
+  - { front: 'Jak obliczyć cenę netto, mając cenę brutto $B$ ze stawką VAT $8\%$?', back: 'Podzielić cenę brutto przez $1{,}08$: $\text{netto} = B : 1{,}08$.' }
+  - { front: 'Dlaczego $+20\%$ i potem $-20\%$ daje tyle samo co $-20\%$ i potem $+20\%$?', back: 'Ponieważ mnożenie jest przemienne: $1{,}2 \cdot 0{,}8 = 0{,}8 \cdot 1{,}2 = 0{,}96$ (zawsze zostaje $96\%$).' }
+  - { front: 'Jak szybko obliczyć odsetki netto na rocznej lokacie?', back: 'Pomnożyć odsetki brutto przez $0{,}81$ (bo $100\% - 19\% = 81\%$ zostaje po podatku Belki).' }
+  - { front: 'Co sprawdza test ilorazu $\frac{y}{x}$ w tabeli danych?', back: 'Czy dwie wielkości są wprost proporcjonalne – iloraz musi być taki sam w każdej kolumnie.' }
+  - { front: 'Jak dzielimy liczbę $S$ w stosunku $1 : 3 : 4$?', back: 'Układamy równanie $1x + 3x + 4x = S$, czyli $8x = S$, wyznaczamy $x$ i mnożymy przez $1$, $3$ oraz $4$.' }
+```
+
+```match
+title: Połącz opis z gotowym działaniem
+pairs:
+  - { left: 'Cena po podwyżce $x$ o $12\%$', right: '$x \cdot 1{,}12$' }
+  - { left: 'Cena przed obniżką o $15\%$, jeśli nowa cena to $C$', right: '$C : 0{,}85$' }
+  - { left: 'Odsetki netto z rocznej lokaty $K$ na $5\%$', right: '$K \cdot 0{,}05 \cdot 0{,}81$' }
+  - { left: 'Cena netto z ceny brutto $B$ przy VAT $23\%$', right: '$B : 1{,}23$' }
+  - { left: 'Jedna porcja w podziale kwoty $S$ w stosunku $2 : 5$', right: '$S : 7$' }
+```
+
+```order
+task: 'Oblicz w myślach lub na kartce i ułóż poniższe wartości od NAJMNIEJSZEJ do NAJWIĘKSZEJ.'
+items:
+  - '$15\%$ liczby $200$'
+  - 'Cena $100\ \text{zł}$ po dwóch kolejnych obniżkach po $20\%$'
+  - 'Odsetki netto z rocznej lokaty $2000\ \text{zł}$ na $5\%$ (po podatku Belki $19\%$)'
+  - 'Większa część z podziału liczby $140$ w stosunku $2 : 5$'
+  - 'Cena towaru sprzed obniżki o $20\%$, jeśli po obniżce kosztuje $100\ \text{zł}$'
+```
+
+## Zadania treningowe (poziom sprawdzianowy)
+
+Rozwiąż najpierw na kartce, a potem porównaj swój tok myślenia z rozwiązaniem.
+
+```reveal
+title: 'Trening 1: Podwójna zmiana w drugą stronę'
+prompt: 'Cena tabletu najpierw wzrosła o $10\%$, a po miesiącu została obniżona o $20\%$. Po obu zmianach tablet kosztuje $1056\ \text{zł}$. Ile kosztował na samym początku?'
+hint: 'Oblicz łączny mnożnik obu zmian: $1{,}1 \cdot 0{,}8$. Następnie podziel $1056$ przez ten mnożnik.'
+answer: 'Oznaczamy cenę początkową przez $x$. Po podwyżce o $10\%$ i obniżce o $20\%$ nowa cena wynosi $x \cdot 1{,}1 \cdot 0{,}8 = 0{,}88 \cdot x$. Stąd $0{,}88 \cdot x = 1056$, więc $x = 1056 : 0{,}88 = 105\,600 : 88 = 1200\ \text{zł}$. Sprawdzenie: $1200 \cdot 1{,}1 = 1320\ \text{zł}$, a $1320 \cdot 0{,}8 = 1056\ \text{zł}$.'
+```
+
+```reveal
+title: 'Trening 2: Podział proporcjonalny i procent w jednym zadaniu'
+prompt: 'Trzy klasy zebrały na kiermaszu łącznie $1800\ \text{zł}$, a ich zbiórki miały się do siebie jak $2 : 3 : 4$. Klasa z największą kwotą przeznaczyła $15\%$ swoich pieniędzy na zakup materiałów, a resztę wpłaciła na schronisko dla zwierząt. Ile złotych przekazała schronisku?'
+hint: 'Najpierw podziel $1800\ \text{zł}$ metodą jednej porcji $x$, znajdź największą część ($4x$), a potem policz z niej $85\%$ (czyli $100\% - 15\%$).'
+answer: 'Równanie podziału: $2x + 3x + 4x = 1800 \implies 9x = 1800 \implies x = 200\ \text{zł}$. Największa część to $4 \cdot 200 = 800\ \text{zł}$. Na schronisko trafiło $85\%$ tej kwoty: $0{,}85 \cdot 800 = 680\ \text{zł}$ (materiały kosztowały $15\% \cdot 800 = 120\ \text{zł}$).'
+```
+
+## Quiz powtórkowy
+
+```quiz
+title: Quiz powtórkowy z Rozdziału 1
+questions:
+  - question: 'Wiadomo, że $45\%$ pewnej liczby wynosi $180$. Ile wynosi cała ta liczba?'
+    options:
+      - text: '$400$'
+        correct: true
+      - text: '$81$'
+        feedback: '$81$ to $45\%$ z $180$, a my szukamy całej liczby ($100\%$)! Policz $180 : 0{,}45 = 400$.'
+      - text: '$360$'
+        feedback: '$45\%$ z $360$ to $162$. Znajdź $1\%$: $180 : 45 = 4$, więc $100\% = 400$.'
+      - text: '$450$'
+        feedback: 'Sprawdź: $0{,}45 \cdot 450 = 202{,}5 \neq 180$. Podziel $180 : 0{,}45 = 400$.'
+  - question: 'Oprocentowanie lokaty wzrosło z $5\%$ do $6\%$. O ile procent wzrosło oprocentowanie?'
+    options:
+      - text: 'O $20\%$'
+        correct: true
+      - text: 'O $1\%$'
+        feedback: 'Wzrost wynosi $1$ **punkt procentowy**, a pytanie dotyczy zmiany w **procentach**: $\frac{1}{5} \cdot 100\% = 20\%$.'
+      - text: 'O $16{,}7\%$'
+        feedback: 'Bazą porównania jest stara wartość ($5\%$), a nie nowa ($6\%$). Stąd $\frac{1}{5} = 20\%$.'
+      - text: 'O $10\%$'
+        feedback: 'Różnica wynosi $1\ \text{p.p.}$ względem bazy $5\%$: $\frac{1}{5} = 0{,}2 = 20\%$.'
+  - question: 'Usługa kosztowała $540\ \text{zł}$ brutto przy stawce podatku VAT równej $8\%$. Ile wyniosła cena netto?'
+    options:
+      - text: '$500\ \text{zł}$'
+        correct: true
+      - text: '$496{,}80\ \text{zł}$'
+        feedback: 'Nie odejmujemy $8\%$ od ceny brutto! Cena brutto to $108\%$ ceny netto, więc dzielimy: $540 : 1{,}08 = 500\ \text{zł}$.'
+      - text: '$532\ \text{zł}$'
+        feedback: 'VAT to $8\%$ ceny netto, a nie $8\ \text{zł}$. Oblicz $540 : 1{,}08 = 500\ \text{zł}$.'
+      - text: '$480\ \text{zł}$'
+        feedback: 'Sprawdź w przód: $480 \cdot 1{,}08 = 518{,}40\ \text{zł}$. Poprawny wynik to $540 : 1{,}08 = 500\ \text{zł}$.'
+  - question: 'Kwotę $220\ \text{zł}$ podzielono w stosunku $3 : 8$. Ile wynosi mniejsza część?'
+    options:
+      - text: '$60\ \text{zł}$'
+        correct: true
+      - text: '$160\ \text{zł}$'
+        feedback: '$160\ \text{zł}$ to większa część ($8x$). Pytanie dotyczy mniejszej części ($3x = 3 \cdot 20 = 60\ \text{zł}$).'
+      - text: '$20\ \text{zł}$'
+        feedback: '$20\ \text{zł}$ to jedna porcja $x$. Mniejsza część składa się z $3$ porcji: $3 \cdot 20 = 60\ \text{zł}$.'
+      - text: '$82{,}50\ \text{zł}$'
+        feedback: 'Wszystkich porcji jest $3 + 8 = 11$, więc $x = 220 : 11 = 20\ \text{zł}$, a mniejsza część to $3 \cdot 20 = 60\ \text{zł}$.'
+  - question: 'Wpłacamy $6000\ \text{zł}$ na roczną lokatę z oprocentowaniem $4\%$ w skali roku. Ile wyniosą odsetki NETTO (po $19\%$ podatku Belki)?'
+    options:
+      - text: '$194{,}40\ \text{zł}$'
+        correct: true
+      - text: '$240\ \text{zł}$'
+        feedback: '$240\ \text{zł}$ to odsetki brutto przed podatkiem. Po odjęciu $19\%$ podatku Belki zostaje $240 \cdot 0{,}81 = 194{,}40\ \text{zł}$.'
+      - text: '$221\ \text{zł}$'
+        feedback: 'Podatek Belki to $19\%$ z $240\ \text{zł}$, czyli $45{,}60\ \text{zł}$ (nie $19\ \text{zł}$!). Zostaje $240 - 45{,}60 = 194{,}40\ \text{zł}$.'
+      - text: '$45{,}60\ \text{zł}$'
+        feedback: '$45{,}60\ \text{zł}$ to sam podatek przekazany do urzędu skarbowego. Zysk na rękę to $240 - 45{,}60 = 194{,}40\ \text{zł}$.'
+```
+
+## Podsumowanie
+
+- Zawsze zaczynaj zadanie procentowe od pytania: **co jest bazą ($100\%$)?** (w obniżkach – stara cena; w VAT – cena netto; w punktach procentowych – wartość początkowa).
+- Kolejne podwyżki i obniżki licz **mnożnikami zmiany** – w przód mnożysz, a cofając się do ceny początkowej, **dzielisz**.
+- W zadaniach z proporcjonalności prostej sprawdzaj **stały iloraz $\frac{y}{x}$**, a przy podziale proporcjonalnym stosuj **metodę jednej porcji $x$**.
+- Po rozwiązaniu każdego zadania zrób szybki **test rozsądku**: czy wynik ma odpowiedni rząd wielkości i zgadza się przy sprawdzeniu w przód?

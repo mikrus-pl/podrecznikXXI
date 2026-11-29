@@ -1,0 +1,173 @@
+---
+title: "Powtórka: pierwiastki kwadratowe i sześcienne"
+requirements: ["kl7-8.1.7", "kl7-8.1.8", "kl7-8.1.9"]
+minutes: 45
+status: szkic
+goals:
+  - 'utrwalisz wszystkie najważniejsze zasady i wzory dotyczące pierwiastków kwadratowych i sześciennych,'
+  - 'przećwiczysz bezbłędne omijanie pułapek (liczby mieszane, ułamki dziesiętne, znak minus, dodawanie pod pierwiastkiem),'
+  - 'rozwiążesz przekrojowy zestaw zadań powtórkowych przed sprawdzianem z rozdziału 3.'
+keywords: [powtórka, pierwiastek kwadratowy, pierwiastek sześcienny, szacowanie, wyłączanie czynnika, włączanie czynnika, kolejność działań]
+---
+
+## Mapa rozdziału 3
+
+Zanim przystąpisz do sprawdzianu, przejdź spokojnie przez pięć filarów rozdziału o pierwiastkach i upewnij się, że każdy z nich jest w pełni jasny.
+
+```steps
+title: Pięć filarów rozdziału o pierwiastkach
+steps:
+  - icon: '🟦'
+    title: 'Sens pierwiastka i dokładne wartości'
+    text: '$\sqrt{a}$ to nieujemna liczba, której kwadrat daje $a$ (bok kwadratu). $\sqrt[3]{a}$ to liczba, której sześcian daje $a$ (krawędź sześcianu). Liczby mieszane zamieniamy na ułamki niewłaściwe ($\sqrt{2\frac{1}{4}} = \sqrt{\frac{9}{4}} = \frac{3}{2}$), a w dziesiętnych liczymy cyfry po przecinku ($\sqrt{0{,}04} = 0{,}2$, $\sqrt[3]{0{,}008} = 0{,}2$).'
+  - icon: '❄️'
+    title: 'Liczby ujemne pod pierwiastkiem'
+    text: 'Pierwiastek kwadratowy z liczby ujemnej nie istnieje ($\sqrt{-9}$ nie ma wartości). Pierwiastek sześcienny z liczby ujemnej istnieje i jest ujemny ($\sqrt[3]{-27} = -3$).'
+  - icon: '📏'
+    title: 'Szacowanie i porównywanie'
+    text: 'Zamykamy liczbę podpierwiastkową między dwoma sąsiednimi kwadratami lub sześcianami (np. $49 < 50 < 64 \implies 7 < \sqrt{50} < 8$). Aby porównać pierwiastki, włączamy czynniki pod wspólny znak.'
+  - icon: '🔗'
+    title: 'Mnożenie, dzielenie i wielki zakaz dodawania'
+    text: 'Wolno rozbijać i łączyć iloczyn oraz iloraz pierwiastków tego samego stopnia ($\sqrt{a \cdot b} = \sqrt{a}\cdot\sqrt{b}$). **Nigdy** nie rozbijamy sumy ani różnicy: $\sqrt{9 + 16} = 5 \neq 3 + 4 = 7$!'
+  - icon: '✨'
+    title: 'Wyłączanie, włączanie i łączenie z potęgami'
+    text: 'Wyłączamy największy kwadrat lub sześcian ($\sqrt{72} = 6\sqrt{2}$, $\sqrt[3]{54} = 3\sqrt[3]{2}$), co pozwala dodawać podobne pierwiastki ($\sqrt{8} + \sqrt{18} = 5\sqrt{2}$). W długich działaniach trzymamy się drabiny kolejności działań.'
+done: Mapa rozdziału odświeżona!
+```
+
+## Fiszki – sprawdź pamięć i intuicję
+
+Kliknij każdą fiszkę i sprawdź, czy potrafisz podać poprawną odpowiedź lub przykład, zanim ją odwrócisz.
+
+```flashcards
+title: Najważniejsze wzory i pułapki rozdziału 3
+cards:
+  - front: 'Co znaczy $\sqrt{a} = b$?'
+    back: 'Oznacza to, że $b^2 = a$ oraz $b \ge 0$ (dla $a \ge 0$). Wynik pierwiastka kwadratowego jest zawsze nieujemny.'
+  - front: 'Dlaczego $\sqrt[3]{-8} = -2$, a $\sqrt{-4}$ nie istnieje?'
+    back: 'Bo $(-2)^3 = -8$ (trzy minusy dają minus), natomiast kwadrat żadnej liczby rzeczywistej nie może być ujemny.'
+  - front: 'Jak obliczyć $\sqrt{2\frac{1}{4}}$?'
+    back: 'Najpierw zamieniamy liczbę mieszaną na ułamek niewłaściwy: $\sqrt{\frac{9}{4}} = \frac{3}{2} = 1\frac{1}{2}$.'
+  - front: 'Dlaczego $\sqrt{0{,}4} \neq 0{,}2$?'
+    back: 'Ponieważ $0{,}2 \cdot 0{,}2 = 0{,}04$, a nie $0{,}4$. Dokładne wartości to $\sqrt{0{,}04} = 0{,}2$ oraz $\sqrt{0{,}49} = 0{,}7$.'
+  - front: 'Kontrprzykład obalający $\sqrt{a + b} = \sqrt{a} + \sqrt{b}$'
+    back: 'Dla $a = 9, b = 16$: $\sqrt{9 + 16} = \sqrt{25} = 5$, podczas gdy $\sqrt{9} + \sqrt{16} = 3 + 4 = 7$. Ponieważ $5 \neq 7$, wzór jest fałszywy.'
+  - front: 'Jak włączyć czynnik przed pierwiastkiem w liczbie $-3\sqrt{5}$?'
+    back: 'Minus zostaje przed pierwiastkiem, a trójka wchodzi do kwadratu: $-3\sqrt{5} = -\sqrt{9 \cdot 5} = -\sqrt{45}$.'
+  - front: 'Jak obliczyć $\sqrt{8} + \sqrt{18}$?'
+    back: 'Wyłączamy czynniki przed pierwiastek: $\sqrt{8} + \sqrt{18} = 2\sqrt{2} + 3\sqrt{2} = 5\sqrt{2}$.'
+  - front: 'Ile wynosi $(\sqrt{a})^2$ oraz $(\sqrt[3]{b})^3$?'
+    back: 'Dla $a \ge 0$ mamy $(\sqrt{a})^2 = a$, a dla dowolnej liczby $b$ mamy $(\sqrt[3]{b})^3 = b$.'
+```
+
+## Rozgrzewka: dopasuj i uporządkuj
+
+```match
+title: Połącz wyrażenie z właściwym wynikiem lub opisem
+pairs:
+  - { left: '$\sqrt{1\frac{11}{25}}$', right: '$1\frac{1}{5}$' }
+  - { left: '$\sqrt[3]{-0{,}064}$', right: '$-0{,}4$' }
+  - { left: '$\sqrt{5} \cdot \sqrt{45}$', right: '$15$' }
+  - { left: '$\sqrt{108}$', right: '$6\sqrt{3}$' }
+  - { left: '$\sqrt[3]{128}$', right: '$4\sqrt[3]{2}$' }
+  - { left: '$\sqrt{36 + 64}$', right: '$10$' }
+```
+
+```order
+task: 'Ułóż liczby od NAJMNIEJSZEJ do NAJWIĘKSZEJ bez użycia kalkulatora.'
+items:
+  - '$-\sqrt{20}$'
+  - '$\sqrt[3]{-27}$'
+  - '$\sqrt[3]{10}$'
+  - '$2\sqrt{3}$'
+  - '$3\sqrt{2}$'
+```
+
+## Zestaw zadań powtórkowych
+
+Rozwiąż każde zadanie w zeszycie, a dopiero potem odsłoń rozwiązanie i sprawdź każdy krok.
+
+```reveal
+title: Zadanie 1 – dokładne pierwiastki ułamków i liczb mieszanych
+prompt: 'Oblicz bez kalkulatora: a) $\sqrt{3\frac{1}{16}}$, b) $\sqrt[3]{-0{,}027}$, c) $\sqrt{0{,}0121}$, d) $\sqrt[3]{2\frac{10}{27}}$.'
+hint: 'Liczby mieszane zamień na ułamki niewłaściwe ($3\frac{1}{16} = \frac{49}{16}$ oraz $2\frac{10}{27} = \frac{64}{27}$).'
+answer: 'a) $\sqrt{\frac{49}{16}} = \frac{7}{4} = 1\frac{3}{4}$. b) $-0{,}3$, bo $(-0{,}3)^3 = -0{,}027$. c) $0{,}11$, bo $0{,}11^2 = 0{,}0121$. d) $\sqrt[3]{\frac{64}{27}} = \frac{4}{3} = 1\frac{1}{3}$.'
+```
+
+```reveal
+title: Zadanie 2 – szacowanie i porównywanie
+prompt: 'a) Znajdź dwie kolejne liczby całkowite, między którymi leży $\sqrt{85}$. b) Znajdź dwie kolejne liczby całkowite, między którymi leży $20 - \sqrt{60}$. c) Która liczba jest większa: $4\sqrt{5}$ czy $5\sqrt{3}$?'
+hint: 'W b) najpierw oszacuj $\sqrt{60}$ między dwiema liczbami całkowitymi. W c) włącz czynniki pod pierwiastek.'
+answer: 'a) $81 < 85 < 100 \implies \mathbf{9 < \sqrt{85} < 10}$. b) $49 < 60 < 64 \implies 7 < \sqrt{60} < 8$. Odejmując od $20$ „siedem z kawałkiem”, dostajemy „dwanaście z kawałkiem”: $\mathbf{12 < 20 - \sqrt{60} < 13}$. c) $4\sqrt{5} = \sqrt{16 \cdot 5} = \sqrt{80}$, a $5\sqrt{3} = \sqrt{25 \cdot 3} = \sqrt{75}$. Zatem **większa jest liczba $4\sqrt{5}$**.'
+```
+
+```reveal
+title: Zadanie 3 – upraszczanie i łączenie z potęgami
+prompt: 'Oblicz lub zapisz w najprostszej postaci: a) $\sqrt{50} + \sqrt{98} - \sqrt{18}$, b) $\frac{\sqrt{6} \cdot \sqrt{24}}{2^{-2}}$, c) $\sqrt[3]{16} + \sqrt[3]{-54}$.'
+hint: 'W a) i c) wyłącz największy czynnik przed każdy pierwiastek. W b) pamiętaj, że dzielenie przez $2^{-2} = \frac{1}{4}$ to mnożenie przez $4$.'
+answer: 'a) $5\sqrt{2} + 7\sqrt{2} - 3\sqrt{2} = \mathbf{9\sqrt{2}}$. b) $\frac{\sqrt{144}}{\frac{1}{4}} = \frac{12}{\frac{1}{4}} = 12 \cdot 4 = \mathbf{48}$. c) $2\sqrt[3]{2} + (-3\sqrt[3]{2}) = \mathbf{-\sqrt[3]{2}}$.'
+```
+
+## Sprawdź się przed sprawdzianem
+
+```quiz
+title: Mini-test powtórkowy z rozdziału 3
+questions:
+  - question: 'Ile wynosi wartość wyrażenia $\sqrt{0{,}0144} + \sqrt[3]{-0{,}008}$?'
+    options:
+      - text: '$-0{,}08$'
+        correct: true
+      - text: '$0{,}32$'
+        feedback: 'Zwróć uwagę na minus pod pierwiastkiem sześciennym: $\sqrt[3]{-0{,}008} = -0{,}2$, więc $0{,}12 + (-0{,}2) = -0{,}08$!'
+      - text: '$1$'
+        feedback: 'Sprawdź liczbę miejsc po przecinku: $\sqrt{0{,}0144} = 0{,}12$ (a nie $1{,}2$), bo $0{,}12^2 = 0{,}0144$.'
+      - text: '$-0{,}188$'
+        feedback: 'Sprawdź: $0{,}12 - 0{,}20 = -0{,}08$, a nie $-0{,}188$.'
+  - question: 'Między jakimi kolejnymi liczbami całkowitymi leży liczba $3 + \sqrt[3]{50}$?'
+    options:
+      - text: 'Między $6$ a $7$'
+        correct: true
+      - text: 'Między $10$ a $11$'
+        feedback: 'To pierwiastek **sześcienny**, a nie kwadratowy! Ponieważ $27 < 50 < 64$, mamy $3 < \sqrt[3]{50} < 4$, czyli $6 < 3 + \sqrt[3]{50} < 7$.'
+      - text: 'Między $5$ a $6$'
+        feedback: 'Sprawdź: $3^3 = 27 < 50$, więc $\sqrt[3]{50} > 3$, a zatem $3 + \sqrt[3]{50} > 6$.'
+      - text: 'Między $7$ a $8$'
+        feedback: 'Sprawdź: $4^3 = 64 > 50$, więc $\sqrt[3]{50} < 4$, a zatem $3 + \sqrt[3]{50} < 7$.'
+  - question: 'Ile wynosi wartość wyrażenia $\frac{\sqrt{45}}{\sqrt{5}} + \sqrt{9 + 16}$?'
+    options:
+      - text: '$8$'
+        correct: true
+      - text: '$10$'
+        feedback: 'Uwaga na pułapkę dodawania pod pierwiastkiem: $\sqrt{9 + 16} = \sqrt{25} = 5$, a nie $3 + 4 = 7$! Stąd $3 + 5 = 8$.'
+      - text: '$14$'
+        feedback: 'Pierwszy składnik to $\sqrt{\frac{45}{5}} = \sqrt{9} = 3$ (a nie $9$), drugi to $5$.'
+      - text: '$2$'
+        feedback: 'Sprawdź znak między składnikami – tu jest dodawanie: $3 + 5 = 8$.'
+  - question: 'Jak wygląda wyrażenie $\sqrt{27} + \sqrt{75}$ w najprostszej postaci?'
+    options:
+      - text: '$8\sqrt{3}$'
+        correct: true
+      - text: '$\sqrt{102}$'
+        feedback: 'Nie wolno dodawać liczb pod pierwiastkami! Wyłącz czynniki: $\sqrt{27} = 3\sqrt{3}$ i $\sqrt{75} = 5\sqrt{3}$, razem $8\sqrt{3}$.'
+      - text: '$15\sqrt{3}$'
+        feedback: 'Dodajemy współczynniki przed pierwiastkami ($3 + 5 = 8$), a nie mnożymy ich!'
+      - text: '$6\sqrt{3}$'
+        feedback: 'Sprawdź: $75 = 25 \cdot 3$, więc $\sqrt{75} = 5\sqrt{3}$, a $3\sqrt{3} + 5\sqrt{3} = 8\sqrt{3}$.'
+  - question: 'Ile wynosi wartość wyrażenia $\left(\frac{1}{4}\right)^{-1} - (-2)^2 + \sqrt[3]{125}$?'
+    options:
+      - text: '$5$'
+        correct: true
+      - text: '$13$'
+        feedback: 'Uważaj na znaki: $(-2)^2 = 4$, a przed nim stoi odejmowanie! Zatem $4 - 4 + 5 = 5$.'
+      - text: '$-3$'
+        feedback: 'Wykładnik ujemny odwraca ułamek, nie zmienia znaku: $\left(\frac{1}{4}\right)^{-1} = 4$, nie $-4$!'
+      - text: '$1$'
+        feedback: 'Sprawdź sześcian: $5^3 = 125$, więc $\sqrt[3]{125} = 5$. Stąd $4 - 4 + 5 = 5$.'
+```
+
+## Podsumowanie
+
+- Jeśli zadania z tego zestawu nie sprawiły kłopotu, możesz śmiało przejść do **sprawdzianu z rozdziału 3**.
+- Jeżeli potknięcia pojawiły się przy ułamkach i liczbach ujemnych – wróć na chwilę do lekcji **1**.
+- Jeśli problemem było szacowanie lub porównywanie – zajrzyj do lekcji **2** i **4**.
+- Jeśli myliły się znaki w długich wyrażeniach – powtórz drabinę kolejności działań z lekcji **5**.

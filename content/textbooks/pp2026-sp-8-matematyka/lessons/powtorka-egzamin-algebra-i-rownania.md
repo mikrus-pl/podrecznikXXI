@@ -1,0 +1,248 @@
+---
+title: "Powtórka przed egzaminem: algebra, wzory i równania"
+requirements: ["kl7-8.2.4", "kl7-8.2.7", "kl7-8.2.8", "kl7-8.2.11", "kl7-8.2.12"]
+minutes: 45
+status: szkic
+goals:
+  - 'bezbłędnie uprościsz wyrażenia z minusem przed nawiasem, iloczynem dwumianów i wyłączaniem przed nawias,'
+  - 'wyznaczysz wskazaną zmienną ze wzorów geometrycznych i fizycznych,'
+  - 'rozwiążesz równania pierwszego stopnia z ułamkami i sprawdzisz wynik,'
+  - 'ułożysz i rozwiążesz równanie do typowego zadania tekstowego z egzaminu ósmoklasisty.'
+keywords: [wyrażenia algebraiczne, redukcja wyrazów podobnych, mnożenie dwumianów, wyłączanie przed nawias, przekształcanie wzorów, równania, zadania tekstowe]
+---
+
+## Trzy nawyki, które chronią 80% punktów w algebrze
+
+Algebra na egzaminie ósmoklasisty przypomina szwajcarski scyzoryk: jedno dobrze zapisane równanie rozwiązuje zagadki o wieku, zakupach, prostokątach, biletach i trasach bez żmudnego zgadywania.
+
+Co ciekawe, uczniowie rzadko nie wiedzą, *co* zrobić – większość straconych punktów bierze się z zaledwie **trzech drobnych poślizgów**:
+1. pozostawienia starego znaku w nawiasie, przed którym stał minus,
+2. pominięcia dwóch „środkowych” iloczynów przy mnożeniu dwumianów,
+3. zapomnienia o pomnożeniu **wszystkich** wyrazów równania przez wspólny mianownik.
+
+W tej powtórce rozbroimy wszystkie trzy pułapki i przećwiczymy pełny zestaw zadań egzaminacyjnych!
+
+## Pigułka 1: Wyrażenia algebraiczne bez potknięć
+
+| Działanie | Pułapka (NIE rób tak!) | Poprawny zapis |
+| :--- | :--- | :--- |
+| **Minus przed nawiasem** | $-(3x - 5) = -3x - 5$ | $-(3x - 5) = -3x + 5$ (zmienia się znak KAŻDEGO wyrazu!) |
+| **Mnożenie jednomianu przez sumę** | $-2x(x - 4) = -2x^2 - 8x$ | $-2x(x - 4) = -2x^2 + 8x$ |
+| **Mnożenie dwóch dwumianów** | $(x + 3)(x - 2) = x^2 - 6$ | $(x + 3)(x - 2) = x^2 - 2x + 3x - 6 = x^2 + x - 6$ |
+| **Wyłączanie przed nawias** | $6x^2 - 9x = 3x(2x - 9)$ | $6x^2 - 9x = 3x(2x - 3)$ (sprawdź przez wymnożenie!) |
+
+```callout
+kind: wskazowka
+title: Błyskawiczny „test dwójki” na egzaminie
+text: |-
+  Nie masz pewności, czy dobrze uproszczono długie wyrażenie algebraiczne? Podstaw $x = 2$ (albo $x = 1$) do wyrażenia początkowego oraz do swojego wyniku końcowego. Jeśli obie liczby wyjdą identyczne, rachunek najprawdopodobniej jest bezbłędny! Jeśli się różnią – od razu wiadomo, że gdzieś uciekł znak!
+```
+
+## Pigułka 2: Przekształcanie wzorów jak rozpakowywanie prezentu
+
+Wyznaczanie zmiennej ze wzoru fizycznego lub geometrycznego działa dokładnie jak rozwiązywanie równania – tylko zamiast konkretnych liczb przesuwamy litery. Zawsze zdejmujemy działania **od zewnątrz do środka**, wykonując działanie odwrotne na **obu stronach** wzoru.
+
+```steps
+title: Jak wyznaczyć podstawę a ze wzoru na pole trapezu?
+steps:
+  - icon: '📦'
+    title: 'Wzór wyjściowy'
+    text: 'Mamy wzór $P = \frac{(a + b)h}{2}$ i chcemy uwolnić literę $a$ (dla $h > 0$).'
+  - icon: '✖️'
+    title: 'Krok 1: Usuń dzielenie przez 2'
+    text: 'Mnożymy obie strony przez $2$: $2P = (a + b)h$.'
+  - icon: '➗'
+    title: 'Krok 2: Usuń mnożenie przez h'
+    text: 'Dzielimy obie strony przez $h$: $\frac{2P}{h} = a + b$.'
+  - icon: '➖'
+    title: 'Krok 3: Odejmij b od obu stron'
+    text: 'Odejmujemy $b$ i dostajemy gotowy wzór: $a = \frac{2P}{h} - b$.'
+done: Teraz każdy wzór geometryczny i fizyczny jest do rozpracowania!
+```
+
+## Pigułka 3: Równania z ułamkami i zadania tekstowe
+
+Kiedy w równaniu pojawiają się ułamki z $x$ w liczniku, nie trać czasu na sprowadzanie każdego z osobna do wspólnego mianownika. Najczyściej jest **pomnożyć obustronnie całe równanie przez NWW wszystkich mianowników**.
+
+Przyjrzyj się wzorcowemu rozwiązaniu równania:
+
+$$\frac{2x - 1}{3} - \frac{x + 2}{2} = 1$$
+
+Mianowniki to $3$ i $2$, więc mnożymy **każdy składnik** (także jedynkę po prawej stronie!) przez $6$:
+
+$$6 \cdot \frac{2x - 1}{3} - 6 \cdot \frac{x + 2}{2} = 6 \cdot 1$$
+
+Skracamy i **bezwzględnie zostawiamy nawiasy** przy licznikach:
+
+$$2(2x - 1) - 3(x + 2) = 6$$
+
+Teraz wymnażamy nawiasy, uważając na minus przed trójką:
+
+$$4x - 2 - 3x - 6 = 6 \implies x - 8 = 6 \implies x = 14$$
+
+**Szybkie sprawdzenie:** $\frac{2 \cdot 14 - 1}{3} - \frac{14 + 2}{2} = \frac{27}{3} - \frac{16}{2} = 9 - 8 = 1$. Lewa strona równa się prawej – wynik jest w 100% pewny!
+
+```callout
+kind: zapamietaj
+title: Cztery kroki w każdym zadaniu tekstowym
+text: |-
+  1. **Oznacz niewiadomą** (np. $x$ – cena biletu ulgowego, krótszy bok, wiek Ani) i wypisz za jej pomocą pozostałe wielkości z treści.
+  2. **Zbuduj równanie**, tłumacząc główne zdanie z treści na język matematyki („razem kosztowały...”, „pole wzrosło o...”, „za 5 lat będzie 2 razy starszy...”).
+  3. **Rozwiąż równanie** i sprawdź, czy wynik ma sens w treści zadania (np. długość boku musi być dodatnia, a liczba biletów całkowita).
+  4. **Przeczytaj pytanie jeszcze raz!** Czasem $x$ to tylko pośrednia wielkość, a zadanie pyta o $x + 5$ albo o obwód figury!
+```
+
+## Trening w stylu egzaminu ósmoklasisty
+
+```match
+title: Dopasuj przekształcenie wzoru do właściwego wyniku
+pairs:
+  - { left: 'Z $P = \frac{ah}{2}$ wyznacz $h$', right: '$h = \frac{2P}{a}$' }
+  - { left: 'Z $v = \frac{s}{t}$ wyznacz $t$', right: '$t = \frac{s}{v}$' }
+  - { left: 'Z $Obw = 2a + 2b$ wyznacz $b$', right: '$b = \frac{Obw - 2a}{2}$' }
+  - { left: 'Z $F = m \cdot a$ wyznacz $a$', right: '$a = \frac{F}{m}$' }
+  - { left: 'Z $E_p = mgh$ wyznacz $m$', right: '$m = \frac{E_p}{gh}$' }
+```
+
+```reveal
+title: Zadanie 1 (E8) – Uproszczenie wyrażenia i wartość liczbowa
+prompt: 'Doprowadź wyrażenie $(2x - 3)(x + 4) - 2x(x - 1)$ do najprostszej postaci, a następnie oblicz jego wartość dla $x = -2$.'
+hint: 'Najpierw wymnóż dwa dwumiany (cztery iloczyny), a osobno wymnóż $-2x$ przez oba wyrazy drugiego nawiasu.'
+answer: |-
+  Wymnażamy pierwszy iloczyn dwumianów:
+  $$(2x - 3)(x + 4) = 2x^2 + 8x - 3x - 12 = 2x^2 + 5x - 12$$
+
+  Wymnażamy drugą część, pilnując znaków:
+  $$-2x(x - 1) = -2x^2 + 2x$$
+
+  Łączymy wszystko i redukujemy wyrazy podobne:
+  $$2x^2 + 5x - 12 - 2x^2 + 2x = 7x - 12$$
+
+  Obliczamy wartość dla $x = -2$:
+  $$7 \cdot (-2) - 12 = -14 - 12 = -26$$
+
+  **Szybkie sprawdzenie w wersji początkowej:** $(2(-2) - 3)(-2 + 4) - 2(-2)(-2 - 1) = (-7) \cdot 2 - (-4) \cdot (-3) = -14 - 12 = -26$. Zgadza się!
+```
+
+```reveal
+title: Zadanie 2 (E8) – Równanie z ułamkami
+prompt: 'Rozwiąż równanie: $\frac{x + 3}{4} - \frac{2x - 5}{6} = \frac{1}{2}$.'
+hint: 'Pomnóż obie strony równania przez $\text{NWW}(4, 6, 2) = 12$ i nie zapomnij o nawiasach przy licznikach!'
+answer: |-
+  Mnożymy obustronnie przez $12$:
+  $$12 \cdot \frac{x + 3}{4} - 12 \cdot \frac{2x - 5}{6} = 12 \cdot \frac{1}{2}$$
+  $$3(x + 3) - 2(2x - 5) = 6$$
+
+  Opuszczamy nawiasy:
+  $$3x + 9 - 4x + 10 = 6$$
+  $$-x + 19 = 6$$
+  $$-x = -13 \implies x = 13$$
+
+  **Sprawdzenie:** $L = \frac{13 + 3}{4} - \frac{2 \cdot 13 - 5}{6} = \frac{16}{4} - \frac{21}{6} = 4 - 3{,}5 = 0{,}5 = \frac{1}{2} = P$.
+```
+
+```reveal
+title: Zadanie 3 (E8) – Zadanie tekstowe z geometrią
+prompt: 'Jeden bok prostokąta jest o $5\text{ cm}$ dłuższy od drugiego. Gdyby krótszy bok zwiększyć o $3\text{ cm}$, a dłuższy zmniejszyć o $2\text{ cm}$, to pole prostokąta zwiększyłoby się o $14\text{ cm}^2$. Oblicz długości boków pierwotnego prostokąta.'
+hint: 'Oznacz krótszy bok przez $x$, wtedy dłuższy ma $x + 5$. Zapisz pole przed zmianą i po zmianie – kwadraty $x^2$ pięknie się zredukują!'
+answer: |-
+  Oznaczenia:
+  - pierwotne boki: $x$ oraz $x + 5$ (dla $x > 0$),
+  - pierwotne pole: $P_1 = x(x + 5) = x^2 + 5x$,
+  - nowe boki: $x + 3$ oraz $(x + 5) - 2 = x + 3$,
+  - nowe pole: $P_2 = (x + 3)(x + 3) = x^2 + 6x + 9$.
+
+  Układamy równanie z warunku „nowe pole jest o $14\text{ cm}^2$ większe”:
+  $$x^2 + 6x + 9 = x^2 + 5x + 14$$
+  Odejmujemy $x^2$ od obu stron:
+  $$6x + 9 = 5x + 14 \implies x = 5$$
+
+  **Odpowiedź:** Pierwotny prostokąt ma boki długości $5\text{ cm}$ oraz $10\text{ cm}$. (Sprawdzenie: $5 \cdot 10 = 50\text{ cm}^2$, po zmianie $8 \cdot 8 = 64\text{ cm}^2$, różnica wynosi dokładnie $14\text{ cm}^2$).
+```
+
+```reveal
+title: Zadanie 4 (E8) – Bilety normalne i ulgowe
+prompt: 'Na wycieczkę klasową kupiono łącznie $24$ bilety: normalne po $35\text{ zł}$ oraz ulgowe po $20\text{ zł}$. Za wszystkie bilety zapłacono $570\text{ zł}$. Ile kupiono biletów normalnych, a ile ulgowych?'
+hint: 'Jeśli biletów normalnych jest $x$, to ulgowych musi być $24 - x$.'
+answer: |-
+  Niech $x$ oznacza liczbę biletów normalnych. Wtedy liczba biletów ulgowych wynosi $24 - x$.
+
+  Układamy równanie na łączny koszt:
+  $$35x + 20(24 - x) = 570$$
+  $$35x + 480 - 20x = 570$$
+  $$15x = 90 \implies x = 6$$
+
+  Liczba biletów ulgowych: $24 - 6 = 18$.
+
+  **Odpowiedź:** Kupiono $6$ biletów normalnych oraz $18$ biletów ulgowych. (Sprawdzenie: $6 \cdot 35 + 18 \cdot 20 = 210 + 360 = 570\text{ zł}$).
+```
+
+## Sprawdź się
+
+```quiz
+title: Powtórka E8 – algebra, wzory i równania
+questions:
+  - question: 'Po uproszczeniu wyrażenia $4a - (2a - 5b) - 3b$ otrzymamy:'
+    options:
+      - text: '$2a + 2b$'
+        correct: true
+      - text: '$2a - 8b$'
+        feedback: 'Uwaga na minus przed nawiasem! Minus przed $-5b$ daje $+5b$, a $5b - 3b = 2b$.'
+      - text: '$6a + 2b$'
+        feedback: 'Sprawdź wyrazy z literą $a$: $4a - 2a = 2a$.'
+      - text: '$2a - 2b$'
+        feedback: 'Po opuszczeniu nawiasu mamy $+5b - 3b = +2b$.'
+    explanation: 'Opuszczając nawias ze zmianą znaków, dostajemy $4a - 2a + 5b - 3b = 2a + 2b$.'
+  - question: 'Które wyrażenie powstaje po wyłączeniu największego wspólnego czynnika przed nawias z sumy $12x^2 - 8x$?'
+    options:
+      - text: '$4x(3x - 2)$'
+        correct: true
+      - text: '$4x(3x - 8)$'
+        feedback: 'Pomnóż na próbę: $4x \cdot 8 = 32x$, a nie $8x$! Drugi wyraz też dzielimy przez $4x$.'
+      - text: '$2x(6x - 4)$'
+        feedback: 'Równość jest prawdziwa, ale w nawiasie $6x - 4$ da się jeszcze wyłączyć $2$ – szukamy największego wspólnego czynnika!'
+      - text: '$4(3x^2 - 2x)$'
+        feedback: 'Oba wyrazy zawierają też wspólny czynnik $x$!'
+    explanation: 'Największy wspólny dzielnik $12$ i $8$ to $4$, a oba wyrazy dzielą się przez $x$, więc wyłączamy $4x$: $4x(3x - 2)$.'
+  - question: 'Iloczyn dwumianów $(3x - 2)(x + 5)$ po uproszczeniu jest równy:'
+    options:
+      - text: '$3x^2 + 13x - 10$'
+        correct: true
+      - text: '$3x^2 - 10$'
+        feedback: 'Zabrakło dwóch środkowych iloczynów: $3x \cdot 5 = 15x$ oraz $-2 \cdot x = -2x$!'
+      - text: '$3x^2 + 17x - 10$'
+        feedback: 'Sprawdź znak drugiego wyrazu: $15x - 2x = 13x$, a nie $17x$.'
+      - text: '$3x^2 - 13x - 10$'
+        feedback: '$15x - 2x$ daje wynik dodatni: $+13x$.'
+    explanation: 'Mnożymy każdy wyraz z każdym: $3x^2 + 15x - 2x - 10 = 3x^2 + 13x - 10$.'
+  - question: 'Ze wzoru $T = 2m - 5n$ poprawnie wyznaczono zmienną $n$. Który wzór otrzymano?'
+    options:
+      - text: '$n = \frac{2m - T}{5}$'
+        correct: true
+      - text: '$n = \frac{T - 2m}{5}$'
+        feedback: 'Uważaj na minus przed $5n$! Przenosząc $5n$ na lewą stronę, a $T$ na prawą, dostajemy $5n = 2m - T$.'
+      - text: '$n = \frac{2m + T}{5}$'
+        feedback: 'Przenosząc $T$ na drugą stronę, zmieniamy jego znak na przeciwny.'
+      - text: '$n = 2m - T - 5$'
+        feedback: 'Aby uwolnić $n$ z iloczynu $5n$, dzielimy przez $5$, a nie odejmujemy $5$.'
+    explanation: 'Dodajemy $5n$ i odejmujemy $T$: $5n = 2m - T$. Dzieląc przez $5$, otrzymujemy $n = \frac{2m - T}{5}$.'
+  - question: 'Rozwiązaniem równania $3(x - 2) = 5x + 4$ jest liczba:'
+    options:
+      - text: '$-5$'
+        correct: true
+      - text: '$5$'
+        feedback: 'Sprawdź podstawiając $x = 5$: $L = 3 \cdot 3 = 9$, $P = 25 + 4 = 29 \neq 9$.'
+      - text: '$-1$'
+        feedback: 'Sprawdź podstawiając $x = -1$: $L = 3 \cdot (-3) = -9$, $P = -5 + 4 = -1 \neq -9$.'
+      - text: '$-3$'
+        feedback: 'Wymnóż nawias uważnie: $3x - 6 = 5x + 4 \implies -2x = 10$.'
+    explanation: 'Po wymnożeniu $3x - 6 = 5x + 4 \implies -10 = 2x \implies x = -5$. Sprawdzenie: $3(-7) = -21$ oraz $5(-5) + 4 = -21$.'
+```
+
+## Podsumowanie
+
+- **Minus przed nawiasem** zmienia znak każdego wyrazu w środku; przy **mnożeniu dwumianów** zawsze powstają cztery iloczyny przed redukcją.
+- **Wyłączanie przed nawias** można w sekundę sprawdzić w głowie przez ponowne wymnożenie.
+- **Przekształcając wzory**, wykonuj działania odwrotne na obu stronach od zewnątrz do środka.
+- W **równaniach z ułamkami** pomnóż każdy wyraz przez NWW mianowników i zachowaj nawiasy przy licznikach.
+- Po rozwiązaniu **zadania tekstowego** zawsze wróć wzrokiem do pytania w treści i sprawdź wynik!

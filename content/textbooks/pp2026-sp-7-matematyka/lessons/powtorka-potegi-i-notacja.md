@@ -1,0 +1,178 @@
+---
+title: "Powtórka: potęgi i notacja wykładnicza"
+requirements: ["kl7-8.1.3", "kl7-8.1.4", "kl7-8.1.5", "kl7-8.1.6"]
+minutes: 45
+status: szkic
+goals:
+  - 'utrwalisz w jednej przejrzystej tabeli wszystkie prawa działań na potęgach o wykładnikach naturalnych, zerowych i ujemnych,'
+  - 'rozpoznasz i ominiesz sześć najsłynniejszych pułapek potęgowych przed sprawdzianem,'
+  - 'poćwiczysz upraszczanie ułamków, porównywanie potęg oraz obliczenia w notacji wykładniczej.'
+keywords: [powtórka, prawa działań na potęgach, wykładnik ujemny, wykładnik zerowy, notacja wykładnicza, pułapki]
+---
+
+## Wielka ściągawka wszystkich praw potęg
+
+Zanim zmierzysz się ze sprawdzianem z Rozdziału 2, spójrz na kompletną mapę wszystkich reguł. Zakładamy w niej, że podstawy w mianownikach oraz przy wykładnikach $0$ i ujemnych są różne od zera ($a \neq 0$, $b \neq 0$), a wykładniki $m, n$ są dowolnymi liczbami całkowitymi:
+
+| nazwa reguły | wzór | przykład z dodatnimi wykładnikami | przykład z ujemnymi wykładnikami |
+|---|---|---|---|
+| **Wykładnik $1$ i $0$** | $a^1 = a$, $a^0 = 1$ | $7^0 = 1$, $(-5)^0 = 1$ | uwaga: $-5^0 = -1$ (brak nawiasu!) |
+| **Wykładnik ujemny** | $a^{-n} = \frac{1}{a^n}$ | $2^{-3} = \frac{1}{8}$ | $\left(\frac{2}{3}\right)^{-2} = \left(\frac{3}{2}\right)^2 = \frac{9}{4}$ |
+| **Mnożenie (ta sama podstawa)** | $a^m \cdot a^n = a^{m + n}$ | $2^3 \cdot 2^4 = 2^7$ | $5^4 \cdot 5^{-6} = 5^{-2} = \frac{1}{25}$ |
+| **Dzielenie (ta sama podstawa)** | $\frac{a^m}{a^n} = a^{m - n}$ | $\frac{3^7}{3^2} = 3^5$ | $\frac{2^3}{2^{-2}} = 2^{3 - (-2)} = 2^5$ |
+| **Potęga potęgi** | $(a^m)^n = a^{m \cdot n}$ | $(2^3)^4 = 2^{12}$ | $(3^{-2})^{-3} = 3^6$ |
+| **Ten sam wykładnik (iloczyn)** | $a^n \cdot b^n = (a \cdot b)^n$ | $2^5 \cdot 5^5 = 10^5$ | $(0{,}25)^{-2} \cdot 4^{-2} = 1^{-2} = 1$ |
+| **Ten sam wykładnik (iloraz)** | $\frac{a^n}{b^n} = \left(\frac{a}{b}\right)^n$ | $\frac{18^4}{6^4} = 3^4 = 81$ | $\frac{10^{-3}}{5^{-3}} = 2^{-3} = \frac{1}{8}$ |
+| **Notacja wykładnicza** | $a \cdot 10^k$, $1 \le a < 10$ | $480\,000 = 4{,}8 \cdot 10^5$ | $0{,}00032 = 3{,}2 \cdot 10^{-4}$ |
+
+## Sześć najsłynniejszych pułapek Rozdziału 2
+
+Poniższe błędy pojawiają się na sprawdzianach najczęściej – przyjrzyj się im uważnie, żeby nigdy w nie nie wpaść!
+
+```callout
+kind: uwaga
+title: 'Pułapka 1 – Dodawanie potęg: 2³ + 2³ to NIE jest 2⁶!'
+text: 'Prawa dodawania wykładników działają **tylko przy mnożeniu**, nigdy przy dodawaniu! Gdy dodajesz dwie identyczne potęgi, liczysz sztuki: $2^3 + 2^3 = 2 \cdot 2^3 = 2^1 \cdot 2^3 = 2^4 = 16$ (sprawdź: $8 + 8 = 16$, a $2^6 = 64$!). Analogicznie $3^4 + 3^4 + 3^4 = 3 \cdot 3^4 = 3^5$.'
+```
+
+```callout
+kind: uwaga
+title: Pułapka 2 – Znak bez nawiasu kontra w nawiasie
+text: '$(-3)^2 = (-3) \cdot (-3) = +9$, ale **$-3^2 = -(3 \cdot 3) = -9$**. Podobnie $(-2)^{-2} = +\frac{1}{4}$, ale **$-2^{-2} = -\frac{1}{4}$**. Zawsze sprawdź, czy minus siedzi wewnątrz nawiasu!'
+```
+
+```callout
+kind: uwaga
+title: Pułapka 3 – Minus w wykładniku NIE robi liczby ujemnej!
+text: '$2^{-3} = \frac{1}{8}$ (liczba dodatnia!), a nie $-8$ i nie $-6$. Minus w wykładniku wyłącznie **odwraca podstawę**.'
+```
+
+```callout
+kind: uwaga
+title: Pułapka 4 – Odejmowanie ujemnego wykładnika w mianowniku
+text: '$\frac{2^3}{2^{-2}} = 2^{3 - (-2)} = 2^{3 + 2} = 2^5$, a NIE $2^1$! Gdy dzielisz przez potęgę z ujemnym wykładnikiem, zawsze zapisz minus w nawiasie.'
+```
+
+```callout
+kind: uwaga
+title: Pułapka 5 – Mylenie (2³)⁴ z 2³ · 2⁴
+text: 'W iloczynie $2^3 \cdot 2^4$ wykładniki **dodajemy** ($2^7$), a w potędze potęgi $(2^3)^4$ wykładniki **mnożymy** ($2^{12}$). I uwaga na podstawy: $2^3 \cdot 2^4$ to $2^7$, a nie $4^7$!'
+```
+
+```callout
+kind: uwaga
+title: Pułapka 6 – „Niedokończona” notacja wykładnicza
+text: 'Liczba $32 \cdot 10^5$ NIE jest jeszcze w notacji wykładniczej, bo $32 \ge 10$ – trzeba poprawić ją na $3{,}2 \cdot 10^6$. Podobnie $0{,}5 \cdot 10^{-3} = 5 \cdot 10^{-4}$.'
+```
+
+## Rozgrzewka interaktywna
+
+```flashcards
+title: Fiszki powtórkowe z Rozdziału 2
+cards:
+  - { front: 'Ile wynosi $2^5 + 2^5$ zapisane jako jedna potęga dwójki?', back: '$2 \cdot 2^5 = 2^1 \cdot 2^5 = 2^6$ (a nie $2^{10}$!).' }
+  - { front: 'Jak zamienić ułamek $\left(\frac{3}{4}\right)^{-2}$ na zwykły ułamek bez ujemnego wykładnika?', back: 'Odwracamy ułamek i kasujemy minus w wykładniku: $\left(\frac{4}{3}\right)^2 = \frac{16}{9}$.' }
+  - { front: 'Ile wynosi $\frac{5^2}{5^{-3}}$?', back: '$5^{2 - (-3)} = 5^{2 + 3} = 5^5$.' }
+  - { front: 'Jak porównać $2^{40}$ oraz $3^{30}$ bez kalkulatora?', back: 'Sprowadzamy do wspólnego wykładnika $10$: $2^{40} = (2^4)^{10} = 16^{10}$, $3^{30} = (3^3)^{10} = 27^{10}$, więc $3^{30} > 2^{40}$.' }
+  - { front: 'Jak poprawić $0{,}25 \cdot 10^{-4}$ na poprawną notację wykładniczą?', back: 'Powiększamy $0{,}25 \to 2{,}5$ ($1$ miejsce), więc zmniejszamy wykładnik o $1$: $2{,}5 \cdot 10^{-5}$.' }
+```
+
+```match
+title: Połącz wyrażenie z jego poprawnym uproszczeniem
+pairs:
+  - { left: '$2^4 + 2^4$', right: '$2^5$' }
+  - { left: '$2^4 \cdot 2^4$', right: '$2^8$' }
+  - { left: '$(2^4)^4$', right: '$2^{16}$' }
+  - { left: '$\frac{2^4}{2^{-4}}$', right: '$2^8$' }
+  - { left: '$8^4$', right: '$2^{12}$' }
+```
+
+```order
+task: 'Oblicz wartości i ułóż liczby od NAJMNIEJSZEJ do NAJWIĘKSZEJ.'
+items:
+  - '$-2^3$'
+  - '$(-2)^{-3}$'
+  - '$3 \cdot 10^{-2}$'
+  - '$2^{-3}$'
+  - '$(-5)^0$'
+  - '$\left(\frac{1}{2}\right)^{-2}$'
+```
+
+## Zadania treningowe (poziom sprawdzianowy)
+
+```reveal
+title: 'Trening 1: Wyrażenie łączące ułamek potęgowy, zero i wykładnik ujemny'
+prompt: 'Oblicz wartość wyrażenia $\frac{8^3 \cdot 4^{-2}}{2^4} + (-3)^0 - \left(\frac{2}{3}\right)^{-1}$.'
+hint: 'W ułamku zamień $8$ i $4$ na potęgi dwójki. Osobno policz $(-3)^0$ oraz odwróć $\frac{2}{3}$.'
+answer: 'Ułamek: $\frac{(2^3)^3 \cdot (2^2)^{-2}}{2^4} = \frac{2^9 \cdot 2^{-4}}{2^4} = \frac{2^5}{2^4} = 2^1 = 2$. Dalej: $(-3)^0 = 1$ oraz $\left(\frac{2}{3}\right)^{-1} = \frac{3}{2} = 1\frac{1}{2}$. Razem: $2 + 1 - 1\frac{1}{2} = 1\frac{1}{2}$.'
+```
+
+```reveal
+title: 'Trening 2: Mnożenie w notacji wykładniczej z poprawką wyniku'
+prompt: 'Oblicz iloczyn $(2{,}5 \cdot 10^{-4}) \cdot (4 \cdot 10^9)$ i zapisz wynik w poprawnej notacji wykładniczej.'
+hint: 'Pomnóż osobno $2{,}5 \cdot 4$ oraz osobno $10^{-4} \cdot 10^9$. Pamiętaj, że wynik z przodu musi być ostro mniejszy od $10$!'
+answer: 'Mamy $(2{,}5 \cdot 4) \cdot 10^{-4 + 9} = 10 \cdot 10^5$. Ponieważ $10$ nie spełnia warunku $a < 10$, poprawiamy zapis: $10 \cdot 10^5 = 1 \cdot 10^6$ (czyli dokładnie jeden milion).'
+```
+
+## Quiz powtórkowy
+
+```quiz
+title: Quiz powtórkowy z Rozdziału 2
+questions:
+  - question: 'Ile wynosi suma $2^5 + 2^5$ zapisana w postaci jednej potęgi dwójki?'
+    options:
+      - text: '$2^6$'
+        correct: true
+      - text: '$2^{10}$'
+        feedback: 'To byłby wynik mnożenia $2^5 \cdot 2^5$. W dodawaniu liczymy sztuki: dwie jednakowe potęgi to $2 \cdot 2^5 = 2^1 \cdot 2^5 = 2^6$.'
+      - text: '$4^5$'
+        feedback: 'Sprawdź na liczbach: $2^5 + 2^5 = 32 + 32 = 64 = 2^6$, podczas gdy $4^5 = 1024$.'
+      - text: '$4^{10}$'
+        feedback: 'Dodajemy dwie liczby po $32$: $32 + 32 = 64 = 2^6$.'
+  - question: 'Ile wynosi wartość wyrażenia $(-2)^4 - 2^4$?'
+    options:
+      - text: '$0$'
+        correct: true
+      - text: '$32$'
+        feedback: 'Pierwszy składnik to $(-2)^4 = 16$, a potem odejmujemy $2^4 = 16$, więc $16 - 16 = 0$.'
+      - text: '$-32$'
+        feedback: 'W pierwszym składniku minus jest W NAWIASIE przy parzystym wykładniku, więc $(-2)^4 = +16$. Odejmujemy $16$ i dostajemy $0$.'
+      - text: '$16$'
+        feedback: 'Oba składniki mają wartość $16$, a między nimi stoi odejmowanie: $16 - 16 = 0$.'
+  - question: 'Ile wynosi $\left(\frac{3}{4}\right)^{-2}$?'
+    options:
+      - text: '$\frac{16}{9}$'
+        correct: true
+      - text: '$-\frac{9}{16}$'
+        feedback: 'Wykładnik ujemny odwraca ułamek, a nie robi go ujemnym! $\left(\frac{4}{3}\right)^2 = \frac{16}{9}$.'
+      - text: '$\frac{9}{16}$'
+        feedback: 'Zapomniano odwrócić ułamek przed podniesieniem do kwadratu: $\left(\frac{3}{4}\right)^{-2} = \left(\frac{4}{3}\right)^2 = \frac{16}{9}$.'
+      - text: '$\frac{4}{3}$'
+        feedback: 'Po odwróceniu ułamka trzeba jeszcze podnieść go do drugiej potęgi: $\left(\frac{4}{3}\right)^2 = \frac{16}{9}$.'
+  - question: 'Ile wynosi iloraz $\frac{10^{-2}}{10^{-5}}$?'
+    options:
+      - text: '$1000$'
+        correct: true
+      - text: '$0{,}001$'
+        feedback: 'Policz odejmowanie w wykładniku: $-2 - (-5) = -2 + 5 = +3$, więc wynik to $10^3 = 1000$.'
+      - text: '$10^{-7}$'
+        feedback: 'Przy dzieleniu wykładniki odejmujemy, a nie dodajemy: $-2 - (-5) = +3$, czyli $1000$.'
+      - text: '$100$'
+        feedback: 'Różnica między $-2$ a $-5$ wynosi $3$, więc $10^3 = 1000$.'
+  - question: 'Która z poniższych liczb jest NAJWIĘKSZA?'
+    options:
+      - text: '$3^{30}$'
+        correct: true
+      - text: '$2^{40}$'
+        feedback: 'Sprowadź do wspólnego wykładnika $10$: $2^{40} = (2^4)^{10} = 16^{10}$, natomiast $3^{30} = (3^3)^{10} = 27^{10}$.'
+      - text: '$5^{20}$'
+        feedback: 'Ze wspólnym wykładnikiem $10$ mamy $5^{20} = (5^2)^{10} = 25^{10}$, a $3^{30} = 27^{10}$ jest większe!'
+      - text: '$20^{10}$'
+        feedback: 'Porównaj podstawy przy wykładniku $10$: $20^{10} < 25^{10} < 27^{10} = 3^{30}$.'
+```
+
+## Podsumowanie
+
+- Wszystkie prawa potęgowe mają prosty sens z rozpisania czynników i z drabiny dzielenia – jeśli kiedykolwiek zawahasz się nad wzorem, **przetestuj go w głowie na małych liczbach** (np. na dwójkach)!
+- Pamiętaj o żelaznych rozróżnieniach: $(-a)^2$ kontra $-a^2$, wykładnik ujemny to **odwrotność**, a przy dzieleniu przez ujemny wykładnik **dwa minusy dają plus**.
+- W notacji wykładniczej pilnuj zawsze warunku **$1 \le a < 10$** i pamiętaj, że przy porównywaniu najpierw decyduje wykładnik $k$.

@@ -1,0 +1,196 @@
+---
+title: "Pitagoras w świecie realnym: drabina, dach, ekran i najkrótsza droga"
+requirements: ["kl7-8.3.4", "kl7-8.3.9"]
+minutes: 45
+status: szkic
+goals:
+  - 'zbudujesz prosty model geometryczny z trójkątem prostokątnym dla rzeczywistych obiektów i wskażesz przyjęte uproszczenia,'
+  - 'obliczysz wysokość sięgania drabiny, długość krokwi dachu, szerokość i przekątną ekranu oraz zysk na trasie skrótem,'
+  - 'wykorzystasz trójkę 3–4–5 do sprawdzania kąta prostego w terenie i ocenisz sensowność otrzymanego wyniku.'
+keywords: [modelowanie geometryczne, twierdzenie Pitagorasa, drabina, dach, przekątna ekranu, skrót, kąt prosty na budowie]
+---
+
+## Czy nowy telewizor zmieści się we wnęce?
+
+Wyobraź sobie, że planujesz zakup 55-calowego telewizora i chcesz go wstawić do wnęki w meblościance o szerokości **115 cm**. Producent na wielkiej naklejce podaje wyłącznie **przekątną ekranu** (55 cali) i proporcję boków **16 : 9**, ale nigdzie nie widać szerokości w centymetrach. Czy pudło wejdzie do wnęki, czy skończy się kłopotliwym zwrotem do sklepu?
+
+To idealne zadanie dla **modelowania geometrycznego**: prawdziwy przedmiot (telewizor, drabina, dach czy boisko) zamieniasz na prosty rysunek z figurą geometryczną – najczęściej z trójkątem prostokątnym – liczysz brakujący wymiar i wracasz z odpowiedzią do realnego świata!
+
+## Jak zbudować dobry model geometryczny?
+
+Rzeczywiste przedmioty mają zaokrąglone rogi, wystające śrubki, grubość belek i lekkie nierówności. Żeby użyć matematyki, trzeba przyjąć **rozsądne uproszczenia** – na przykład potraktować drabinę jako prosty odcinek, a ścianę jako linię idealnie prostopadłą do równego podłoża.
+
+```steps
+title: Cztery kroki modelowania z twierdzeniem Pitagorasa
+steps:
+  - icon: '✏️'
+    title: '1. Naszkicuj sytuację i znajdź kąt prosty'
+    text: 'Narysuj prosty schemat i zaznacz, gdzie w naturze powstaje kąt $90^\circ$ (pionowa ściana i pozioma ziemia, krawędzie prostokątnego boiska, narożnik ekranu).'
+  - icon: '🔍'
+    title: '2. Nazwij przyjęte uproszczenia'
+    text: 'Zastanów się, co pomijasz (np. grubość ramki ekranu, ugięcie linki latawca, grubość szczebli drabiny) – dzięki temu wiesz, jak dokładny jest wynik i czy trzeba zostawić margines zapasu.'
+  - icon: '📏'
+    title: '3. Ujednolić jednostki i policz brakujący bok'
+    text: 'Zanim podniesiesz cokolwiek do kwadratu, zamień wszystkie wymiary na tę samą jednostkę (np. wszystko na metry albo wszystko na centymetry).'
+  - icon: '🧠'
+    title: '4. Sprawdź realny sens odpowiedzi'
+    text: 'Czy drabina o długości $5\ \text{m}$ może sięgać na wysokość $6\ \text{m}$? Oczywiście nie! Krótka kontrola zdrowym rozsądkiem natychmiast wyłapuje pomyłkę w dodawaniu i odejmowaniu kwadratów.'
+done: Model gotowy do działania!
+```
+
+## Cztery klasyki z codziennego życia
+
+### 1. Drabina oparta o ścianę
+
+Drabina o długości $5\ \text{m}$ stoi oparta o pionową ścianę tak, że jej podstawa jest odsunięta od ściany o $1{,}4\ \text{m}$. Na jaką wysokość sięga czubek drabiny?
+
+- **Model**: drabina to przeciwprostokątna ($5\ \text{m}$), odległość od ściany ($1{,}4\ \text{m}$) i wysokość ściany ($h$) to przyprostokątne. Zakładamy, że ściana jest pionowa, podłoże płaskie, a drabina prosta.
+- **Obliczenie**:
+  $$h^2 + 1{,}4^2 = 5^2$$
+  $$h^2 + 1{,}96 = 25 \implies h^2 = 23{,}04 \implies h = 4{,}8\ \text{m}$$
+
+*(Wskazówka bez kalkulatora: zamień metry na decymetry – dostajesz $50\ \text{dm}$ i $14\ \text{dm}$, a trójka $14, 48, 50$ to po prostu dwukrotność znanej trójki pitagorejskiej $7, 24, 25$!)*
+
+A co się stanie, jeśli podstawa drabiny odjedzie o kolejne $1{,}6\ \text{m}$ (czyli będzie stała $3\ \text{m}$ od ściany)? Wtedy $h^2 = 5^2 - 3^2 = 25 - 9 = 16 \implies h = 4\ \text{m}$. Przesunięcie dołu o $1{,}6\ \text{m}$ obniżyło górny koniec o $0{,}8\ \text{m}$!
+
+### 2. Przekątna i szerokość ekranu (telewizor 55 cali)
+
+Najpierw sprawdźmy monitor o ekranie $48\ \text{cm} \times 36\ \text{cm}$:
+$$d = \sqrt{48^2 + 36^2} = \sqrt{2304 + 1296} = \sqrt{3600} = 60\ \text{cm}$$
+Ponieważ $1\ \text{cal} = 2{,}54\ \text{cm}$, dzielimy: $60 : 2{,}54 \approx 23{,}6\ \text{cala}$ – to klasyczny monitor 24-calowy!
+
+Teraz wróćmy do naszej zagadki z początku lekcji: **telewizor 55 cali o proporcjach $16 : 9$** i wnęka $115\ \text{cm}$.
+1. Przekątna w centymetrach: $d = 55 \cdot 2{,}54 = 139{,}7\ \text{cm}$.
+2. Oznaczmy szerokość ekranu jako $16x$, a wysokość jako $9x$. Z twierdzenia Pitagorasa:
+   $$(16x)^2 + (9x)^2 = d^2$$
+   $$(256 + 81)x^2 = d^2 \implies 337x^2 = d^2 \implies d = x\sqrt{337} \approx 18{,}36x$$
+3. Wyznaczamy jednostkę $x$: $x \approx 139{,}7 : 18{,}36 \approx 7{,}61\ \text{cm}$.
+4. Szerokość samego obrazu: $16 \cdot 7{,}61 \approx \mathbf{121{,}8\ \text{cm}}$ (a z obudową jeszcze nieco więcej!).
+
+Do wnęki o szerokości $115\ \text{cm}$ ten telewizor **się nie zmieści** – brakuje prawie $7\ \text{cm}$! Jeden rachunek z twierdzenia Pitagorasa oszczędza kosztownej pomyłki.
+
+### 3. Krokwie dachu dwuspadowego
+
+Dom ma szerokość $12\ \text{m}$, a symetryczny dach dwuspadowy wznosi się w środku (w kalenicy) na wysokość $2{,}5\ \text{m}$ ponad strop. Jaką długość ma jedna ukośna belka dachu (krokiew) od kalenicy do krawędzi muru?
+
+- **Model**: przekrój dachu to trójkąt równoramienny o podstawie $12\ \text{m}$ i wysokości $2{,}5\ \text{m}$. Wysokość dzieli go na dwa trójkąty prostokątne o przyprostokątnych $6\ \text{m}$ (połowa szerokości domu!) i $2{,}5\ \text{m}$.
+- **Obliczenie**:
+  $$k^2 = 6^2 + 2{,}5^2 = 36 + 6{,}25 = 42{,}25 \implies k = 6{,}5\ \text{m}$$
+  *(Zauważ w decymetrach: $25, 60, 65$ to pięciokrotność trójki $5, 12, 13$!)*
+
+Jeśli cieśla planuje ponadto okap (część dachu wystającą poza ścianę, chroniącą przed deszczem) o długości $0{,}5\ \text{m}$ wzdłuż skosu, musi zamówić belki długości $6{,}5 + 0{,}5 = 7\ \text{m}$.
+
+### 4. Skrót po przekątnej boiska i kontrola kąta prostego 3–4–5
+
+Prostokątne boisko ma wymiary $80\ \text{m} \times 60\ \text{m}$. Kto idzie z jednego narożnika do przeciwległego wzdłuż linii bocznych, pokonuje $80 + 60 = 140\ \text{m}$. Kto pójdzie na skróty dokładnie po przekątnej, przejdzie:
+$$d = \sqrt{80^2 + 60^2} = \sqrt{6400 + 3600} = \sqrt{10000} = 100\ \text{m}$$
+Skrót jest krótszy aż o **$40\ \text{m}$**!
+
+A jak na budowie sprawdzić, czy dwie ściany fundamentu tworzą idealny kąt prosty? Wystarczy zwykła miarka zwijana i **twierdzenie odwrotne do twierdzenia Pitagorasa**! Budowlaniec odmierza od narożnika $3\ \text{m}$ wzdłuż pierwszej ściany (albo $6\ \text{m}$ przy większym budynku) i $4\ \text{m}$ wzdłuż drugiej (albo $8\ \text{m}$), po czym mierzy odległość między tymi dwoma punktami. Jeśli miarka pokazuje dokładnie **$5\ \text{m}$** (lub $10\ \text{m}$), narożnik ma pewne $90^\circ$. Jeśli wychodzi na przykład $5{,}1\ \text{m}$ – kąt jest zbyt szeroki (rozwarty) i sznurki trzeba zsunąć!
+
+```callout
+kind: uwaga
+title: Najczęstsza pułapka – mieszanie jednostek i zapomniany kontekst!
+text: 'W zadaniach praktycznych wymiary często są podane w różnych jednostkach – np. długość drabiny w metrach ($4\ \text{m}$), a odsunięcie od ściany w centymetrach ($80\ \text{cm}$). Zawsze ujednolić je przed rachunkiem! Po drugie: czytaj uważnie pytanie – np. przy latawcu trzeba dodać wysokość ręki trzymającej sznurek, a przy zamawianiu lin czy belek uwzględnić zapas.'
+```
+
+## Ułóż etapy modelowania i rozwiąż zadania z życia
+
+```order
+task: 'Ułóż etapy rozwiązywania problemu z życia metodą modelowania geometrycznego we właściwej kolejności:'
+items:
+  - 'Zrób uproszczony szkic sytuacji i wskaż ukryty trójkąt prostokątny.'
+  - 'Zapisz przyjęte uproszczenia i ujednolić wszystkie jednostki długości.'
+  - 'Oblicz szukaną długość z twierdzenia Pitagorasa (lub trójkąta szczególnego).'
+  - 'Zinterpretuj wynik w kontekście zadania (uwzględnij np. zapas lub wysokość startową) i sprawdź jego realny sens.'
+```
+
+```reveal
+title: Zadanie 1 – jak wysoko leci latawiec?
+prompt: 'Latawiec wisi na napiętej lince o długości $50\ \text{m}$. Kolega stoi dokładnie pod latawcem w odległości $30\ \text{m}$ od osoby puszczającej latawiec. Dłoń trzymająca szpulkę znajduje się na wysokości $1{,}5\ \text{m}$ nad ziemią. Na jakiej wysokości nad ziemią leci latawiec? Jakie uproszczenie przyjmujemy?'
+hint: 'Najpierw oblicz pionową wysokość latawca powyżej dłoni (z trójkąta o przeciwprostokątnej $50\ \text{m}$ i podstawie $30\ \text{m}$), a potem dodaj $1{,}5\ \text{m}$!'
+answer: 'Przyjmujemy, że linka jest idealnie prosta i napięta (bez zwisu) oraz że teren między osobami jest poziomy. Wysokość powyżej dłoni: $h^2 + 30^2 = 50^2 \implies h^2 = 2500 - 900 = 1600 \implies h = 40\ \text{m}$. Dodajemy wysokość dłoni nad ziemią: $40 + 1{,}5 = \mathbf{41{,}5\ \text{m}}$.'
+```
+
+```reveal
+title: Zadanie 2 – liny odciągowe masztu
+prompt: 'Pionowy maszt antenowy o wysokości $12\ \text{m}$ ma być podtrzymywany przez cztery jednakowe liny przyczepione do jego czubka i zakotwiczone w ziemi w odległości $5\ \text{m}$ od podstawy masztu. Ile metrów liny trzeba kupić, jeśli na węzły i mocowania należy doliczyć $10\%$ zapasu?'
+hint: 'Policz najpierw długość jednej liny, potem pomnóż przez $4$, a na koniec powiększ wynik o $10\%$.'
+answer: 'Jedna lina to przeciwprostokątna trójkąta o przyprostokątnych $12\ \text{m}$ i $5\ \text{m}$: $l = \sqrt{12^2 + 5^2} = \sqrt{144 + 25} = 13\ \text{m}$. Cztery liny wymagają $4 \cdot 13 = 52\ \text{m}$. Z zapasem $10\%$: $52 \cdot 1{,}1 = \mathbf{57{,}2\ \text{m}}$ liny (w sklepie warto kupić $58\ \text{m}$).'
+```
+
+```reveal
+title: Zadanie 3 – czy wielka płyta przejdzie przez drzwi?
+prompt: 'Stolarz chce wnieść do pracowni płaską kwadratową płytę o boku $2{,}2\ \text{m}$. Otwór prostokątnych drzwi ma wymiary $0{,}9\ \text{m}$ szerokości na $2\ \text{m}$ wysokości. Czy płyta zmieści się przez drzwi nawet po przekątnej?'
+hint: 'Nie potrzebujesz kalkulatora! Policz kwadrat przekątnej drzwi ($d^2 = 0{,}9^2 + 2^2$) i porównaj go z kwadratem boku płyty ($2{,}2^2$).'
+answer: 'Kwadrat przekątnej otworu drzwi: $d^2 = 0{,}9^2 + 2^2 = 0{,}81 + 4 = 4{,}81$. Kwadrat boku płyty: $2{,}2^2 = 4{,}84$. Ponieważ $4{,}81 < 4{,}84$, przekątna drzwi ($d = \sqrt{4{,}81} \approx 2{,}193\ \text{m}$) jest **krótsza** od boku płyty ($2{,}2\ \text{m}$). Płyta **nie przejdzie** przez drzwi – brakuje niecałego centymetra!'
+```
+
+## Sprawdź się
+
+```quiz
+title: Modelowanie obiektów rzeczywistych
+questions:
+  - question: 'Drabina o długości $10\ \text{m}$ opiera się o pionową ścianę, a jej dół stoi w odległości $6\ \text{m}$ od ściany. Na jaką wysokość sięga czubek drabiny?'
+    options:
+      - text: '$8\ \text{m}$'
+        correct: true
+      - text: '$4\ \text{m}$'
+        feedback: 'Nie odejmujemy samych długości ($10 - 6$), lecz ich kwadraty: $\sqrt{10^2 - 6^2}$.'
+      - text: '$\sqrt{136}\ \text{m}$'
+        feedback: 'Drabina ($10\ \text{m}$) jest przeciwprostokątną, więc szukana wysokość nie może być większa od $10\ \text{m}$!'
+      - text: '$9\ \text{m}$'
+        feedback: 'Sprawdź: $9^2 + 6^2 = 81 + 36 = 117 \neq 100$.'
+    explanation: 'Wysokość to przyprostokątna: $h = \sqrt{10^2 - 6^2} = \sqrt{100 - 36} = \sqrt{64} = 8\ \text{m}$.'
+  - question: 'Prostokątny park ma wymiary $120\ \text{m} \times 50\ \text{m}$. Ile metrów drogi zaoszczędzisz, idąc przekątną parku z jednego narożnika do przeciwległego zamiast dwoma bokami?'
+    options:
+      - text: '$40\ \text{m}$'
+        correct: true
+      - text: '$130\ \text{m}$'
+        feedback: '$130\ \text{m}$ to długość samej przekątnej – pytanie jest o to, ile metrów ZAOSZCZĘDZISZ!'
+      - text: '$170\ \text{m}$'
+        feedback: '$170\ \text{m}$ to droga dwoma bokami ($120 + 50$). Odejmij od niej długość przekątnej!'
+      - text: '$30\ \text{m}$'
+        feedback: 'Przekątna to $\sqrt{120^2 + 50^2} = 130\ \text{m}$, a $170 - 130 = 40\ \text{m}$.'
+    explanation: 'Dwoma bokami: $120 + 50 = 170\ \text{m}$. Przekątną: $\sqrt{120^2 + 50^2} = 130\ \text{m}$. Zysk: $170 - 130 = 40\ \text{m}$.'
+  - question: 'Murarz wyznacza kąt prosty fundamentu metodą sznura. Od narożnika odmierzył wzdłuż jednej ściany $6\ \text{m}$, a wzdłuż drugiej $8\ \text{m}$. Jaką odległość między tymi punktami powinna wskazać taśma, aby kąt był idealnie prosty?'
+    options:
+      - text: '$10\ \text{m}$'
+        correct: true
+      - text: '$14\ \text{m}$'
+        feedback: '$6 + 8 = 14\ \text{m}$ oznaczałoby, że obie ściany tworzą jedną linię prostą ($180^\circ$)!'
+      - text: '$9\ \text{m}$'
+        feedback: 'Sprawdź: $6^2 + 8^2 = 36 + 64 = 100$, a $9^2 = 81$. Przy $9\ \text{m}$ kąt byłby ostry.'
+      - text: '$12\ \text{m}$'
+        feedback: 'Przy $12\ \text{m}$ mamy $12^2 = 144 > 100$, więc kąt byłby rozwarty.'
+    explanation: 'Na mocy twierdzenia odwrotnego do twierdzenia Pitagorasa kąt jest prosty dokładnie wtedy, gdy przekątna wynosi $\sqrt{6^2 + 8^2} = 10\ \text{m}$.'
+  - question: 'Ekran tabletu ma wymiary $24\ \text{cm}$ na $18\ \text{cm}$. Jaką długość ma przekątna tego ekranu?'
+    options:
+      - text: '$30\ \text{cm}$'
+        correct: true
+      - text: '$42\ \text{cm}$'
+        feedback: 'Dodajemy kwadraty wymiarów, a nie same wymiary: $\sqrt{24^2 + 18^2}$.'
+      - text: '$28\ \text{cm}$'
+        feedback: 'Zauważ, że $18$ i $24$ to sześciokrotności liczb $3$ i $4$, więc przeciwprostokątna to $6 \cdot 5 = 30\ \text{cm}$!'
+      - text: '$32\ \text{cm}$'
+        feedback: 'Sprawdź: $24^2 + 18^2 = 576 + 324 = 900 = 30^2$.'
+    explanation: 'Mamy $d = \sqrt{24^2 + 18^2} = \sqrt{576 + 324} = \sqrt{900} = 30\ \text{cm}$.'
+  - question: 'Które z poniższych założeń są typowymi, rozsądnymi uproszczeniami w zadaniu o drabinie opartej o budynek?'
+    multiple: true
+    options:
+      - text: 'Ściana budynku jest idealnie pionowa, a podłoże poziome (tworzą kąt $90^\circ$).'
+        correct: true
+      - text: 'Drabinę traktujemy jako prosty odcinek (pomijamy jej grubość i ugięcie).'
+        correct: true
+      - text: 'Wysokość sięgania drabiny jest zawsze większa od długości samej drabiny.'
+        feedback: 'Przeciwnie! Drabina jest przeciwprostokątną, więc musi być dłuższa niż pionowa wysokość ściany.'
+      - text: 'Długość drabiny zmienia się w zależności od tego, pod jakim kątem stoi.'
+        feedback: 'Sztywna drabina ma stałą długość – zmienia się tylko wysokość sięgania i odległość od ściany.'
+```
+
+## Podsumowanie
+
+- **Modelowanie geometryczne** polega na zamianie obiektu ze świata realnego w uproszczony rysunek geometryczny, wykonaniu obliczeń i powrocie z wynikiem do rzeczywistości.
+- Zawsze pilnuj **jednakowych jednostek** przed podniesieniem liczb do kwadratu oraz sprawdzaj, czy wynik ma fizyczny sens (np. przeciwprostokątna musi być najdłuższa!).
+- W praktyce twierdzenie Pitagorasa pozwala m.in. dobrać długość **krokwi dachu** (pamiętaj o połowie szerokości domu!), policzyć zasięg **drabiny**, zmierzyć **ekran** czy oszacować oszczędność **skrótu po przekątnej**.
+- Na budowie **twierdzenie odwrotne** i trójka **3–4–5** (albo 6–8–10) pozwalają wyznaczyć idealny kąt prosty samą taśmą mierniczą.
