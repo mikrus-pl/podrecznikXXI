@@ -3,6 +3,8 @@ import "@fontsource/unbounded/600.css";
 import "@fontsource/unbounded/800.css";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/newsreader/opsz-italic.css";
 import "./styles/global.css";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";

@@ -79,6 +79,8 @@ function TermTooltip({ entry, children }: { entry: GlossaryEntry; children: Reac
   const popoverRef = useRef<HTMLDivElement>(null);
   const openTimer = useRef<number | null>(null);
   const closeTimer = useRef<number | null>(null);
+  const pointerDownRef = useRef(false);
+  const pinnedRef = useRef(false);
   const popoverId = useId();
 
   const clearTimers = () => {
@@ -134,6 +136,7 @@ function TermTooltip({ entry, children }: { entry: GlossaryEntry; children: Reac
   };
 
   const scheduleClose = (delay = 180) => {
+    if (pinnedRef.current) return;
     if (openTimer.current !== null) {
       window.clearTimeout(openTimer.current);
       openTimer.current = null;
@@ -143,6 +146,7 @@ function TermTooltip({ entry, children }: { entry: GlossaryEntry; children: Reac
 
   const closeNow = useCallback(() => {
     clearTimers();
+    pinnedRef.current = false;
     setOpen(false);
   }, []);
 
@@ -189,16 +193,33 @@ function TermTooltip({ entry, children }: { entry: GlossaryEntry; children: Reac
         role="button"
         aria-expanded={open}
         aria-describedby={open ? popoverId : undefined}
+        onPointerDown={() => {
+          pointerDownRef.current = true;
+        }}
         onMouseEnter={scheduleOpen}
         onMouseLeave={() => scheduleClose(180)}
-        onFocus={showNow}
+        onFocus={() => {
+          if (pointerDownRef.current) {
+            pointerDownRef.current = false;
+            return;
+          }
+          showNow();
+        }}
         onBlur={(e) => {
           if (popoverRef.current?.contains(e.relatedTarget as Node)) return;
           scheduleClose(120);
         }}
         onClick={(e) => {
           e.stopPropagation();
-          setOpen((v) => !v);
+          pointerDownRef.current = false;
+          clearTimers();
+          if (open && pinnedRef.current) {
+            pinnedRef.current = false;
+            setOpen(false);
+          } else {
+            pinnedRef.current = true;
+            setOpen(true);
+          }
         }}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {

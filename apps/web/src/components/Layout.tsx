@@ -5,11 +5,11 @@ import { Logo } from "./Logo";
 import { SearchDialog } from "./SearchDialog";
 
 const NAV = [
-  // spis treści i lekcje należą do „Nauki” – zakładka świeci się, żeby było wiadomo, gdzie jesteś
-  { to: "/nauka", label: "Nauka", short: "Nauka", also: ["/podrecznik/", "/lekcja/"] },
-  { to: "/mapa", label: "Mapa", short: "Mapa", also: [] as string[] },
+  // podręczniki i mapa są główną drogą do nauki; konfigurator zostaje dostępny jako narzędzie pomocnicze
+  { to: "/mapa", label: "Podręczniki", short: "Książki", also: ["/podrecznik/", "/lekcja/"] },
+  { to: "/o-projekcie", label: "Manifest", short: "Manifest", also: [] as string[] },
   { to: "/wersje", label: "Podstawy programowe", short: "Podstawy", also: ["/podstawa/"] },
-  { to: "/o-projekcie", label: "O projekcie", short: "Info", also: [] as string[] },
+  { to: "/nauka", label: "Konfigurator", short: "Wybór", also: [] as string[] },
 ];
 
 export function Layout() {
@@ -86,13 +86,13 @@ export function Layout() {
             <div className="logo" style={{ fontSize: 15 }}>
               Podręcznik<span className="gradient-text">XXI</span>
             </div>
-            <p>Interaktywne podręczniki na podstawie polskich podstaw programowych · SP kl. I–VIII · LO kl. 1–4</p>
+            <p>Darmowy, interaktywny podręcznik po polsku · bez logowania · SP kl. I–VIII · LO kl. 1–4</p>
           </div>
           <div className="row wrap" style={{ gap: 20 }}>
-            <NavLink to="/nauka">Nauka</NavLink>
-            <NavLink to="/mapa">Mapa podręczników</NavLink>
+            <NavLink to="/mapa">Podręczniki i mapa</NavLink>
+            <NavLink to="/o-projekcie">Manifest</NavLink>
             <NavLink to="/wersje">Podstawy programowe</NavLink>
-            <NavLink to="/o-projekcie">O projekcie</NavLink>
+            <NavLink to="/nauka">Konfigurator krok po kroku</NavLink>
           </div>
         </div>
       </footer>

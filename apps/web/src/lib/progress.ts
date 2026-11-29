@@ -2,7 +2,17 @@ import { useCallback, useSyncExternalStore } from "react";
 
 /** Postęp ucznia trzymamy lokalnie (localStorage) – bez kont i bez wysyłania danych. */
 const KEY = "pxxi:progress:v1";
+const LAST_KEY = "pxxi:last-lesson:v1";
 type Progress = Record<string, number>; // "<textbookId>/<lessonId>" → timestamp ukończenia
+
+export interface LastLesson {
+  textbookId: string;
+  lessonId: string;
+  title: string;
+  bookLabel: string;
+  href: string;
+  at: number;
+}
 
 const listeners = new Set<() => void>();
 let cache: Progress | null = null;
@@ -56,5 +66,52 @@ export function useProgress() {
     (tb: string) => Object.keys(progress).filter((k) => k.startsWith(`${tb}/`)).length,
     [progress],
   );
-  return { isDone, toggle, countDone };
+  const totalDone = Object.keys(progress).length;
+  return { isDone, toggle, countDone, totalDone };
+}
+
+/* ───── ostatnio otwierana lekcja (lokalnie, bez konta) ───── */
+
+const lastListeners = new Set<() => void>();
+let lastCache: LastLesson | null | undefined;
+
+function readLast(): LastLesson | null {
+  if (lastCache !== undefined) return lastCache;
+  try {
+    const raw = localStorage.getItem(LAST_KEY);
+    lastCache = raw ? (JSON.parse(raw) as LastLesson) : null;
+  } catch {
+    lastCache = null;
+  }
+  return lastCache;
+}
+
+export function recordLastLesson(entry: Omit<LastLesson, "at">) {
+  const next: LastLesson = { ...entry, at: Date.now() };
+  lastCache = next;
+  try {
+    localStorage.setItem(LAST_KEY, JSON.stringify(next));
+  } catch {
+    /* tryb prywatny / brak miejsca */
+  }
+  lastListeners.forEach((l) => l());
+}
+
+function subscribeLast(cb: () => void) {
+  lastListeners.add(cb);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === LAST_KEY) {
+      lastCache = undefined;
+      cb();
+    }
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    lastListeners.delete(cb);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+export function useLastLesson(): LastLesson | null {
+  return useSyncExternalStore(subscribeLast, readLast, () => null);
 }

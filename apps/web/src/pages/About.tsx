@@ -1,69 +1,83 @@
-import type React from "react";
 import { Link } from "react-router";
 import { plural } from "@podrecznik/shared";
-import { useCatalog } from "../lib/api";
+import { MANIFEST } from "../content/manifest";
+import { useCatalog, useGlossary } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
-import "./Learn.css";
+import "./About.css";
 
 export function AboutPage() {
-  useDocumentTitle("O projekcie");
+  useDocumentTitle("Manifest projektu");
   const { data } = useCatalog();
+  const { data: glossary } = useGlossary();
+
   return (
-    <div className="page" style={{ maxWidth: 860, paddingBottom: 40 }}>
-      <header className="learn-hero">
-        <span className="eyebrow">o projekcie</span>
-        <h1>
-          Podręcznik <span className="gradient-text">XXI</span>
+    <div className="page about-page">
+      <header className="about-header">
+        <h1 className="about-title">
+          Manifest <span className="about-accent">Podręcznika XXI</span>
         </h1>
-        <p className="muted">
-          Otwarte, interaktywne podręczniki dla szkoły podstawowej (klasy I–VIII) i liceum ogólnokształcącego (klasy 1–4) –
-          zbudowane na polskich podstawach programowych, z modelami 3D, doświadczeniami i zadaniami do samodzielnego odkrywania.
+        <p className="about-lead">
+          Otwarty, interaktywny podręcznik po polsku dla szkoły podstawowej i liceum – bez konta, bez logowania i bez
+          paywalla. Zbudowany w zgodzie z polską podstawą programową.
         </p>
       </header>
-      <div className="stack" style={{ "--gap": "18px" } as React.CSSProperties}>
-        {[
-          {
-            t: "Najpierw obraz i działanie, potem definicja",
-            d: "Każda lekcja prowadzi od prostego przykładu z życia przez sceny interaktywne i małe kroki aż do podsumowania. Zamiast ściany tekstu uczeń obraca model, przesuwa suwaki i od razu widzi, co się zmienia.",
-          },
-          {
-            t: "W pełnej zgodzie z podstawą programową",
-            d: "Rozporządzenia MEN rozkładamy na konkretne cele i wymagania szczegółowe z oficjalną numeracją. Przy każdej lekcji widać dokładnie, które wymagania realizuje – to pomoc dla nauczycieli i rodziców.",
-          },
-          {
-            t: "Cztery wersje podstawy na jednej osi czasu",
-            d: "Reformy wchodzą rocznikami, więc w tej samej szkole różne klasy uczą się według różnych podstaw (2024–2027). Portal pilnuje tych różnic i pomaga od razu trafić do właściwego programu.",
-          },
-          {
-            t: "Otwarte i stale rozwijane",
-            d: "Podręczniki powstają w otwartym repozytorium z pełną historią zmian i wersjonowaniem. Każdy rozdział może być recenzowany przez nauczycieli i ulepszany bez czekania na nowy druk.",
-          },
-        ].map((x) => (
-          <section key={x.t} className="glass" style={{ padding: 26 }}>
-            <h2 style={{ fontSize: 21, marginBottom: 8 }}>{x.t}</h2>
-            <p className="muted">{x.d}</p>
+
+      <article className="about-manifest" aria-label="Manifest projektu">
+        <aside className="about-margin">
+          <blockquote className="about-pull">{MANIFEST.pullQuote}</blockquote>
+          <p className="about-note">{MANIFEST.note}</p>
+        </aside>
+
+        <div className="about-prose">
+          {MANIFEST.sections.map((section) => (
+            <section key={section.id} className="about-section" aria-labelledby={`about-${section.id}`}>
+              <h2 id={`about-${section.id}`}>{section.heading}</h2>
+              {section.paragraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </section>
+          ))}
+          <section className="about-section about-closing" aria-labelledby="about-closing">
+            <h2 id="about-closing">{MANIFEST.closingHeading}</h2>
+            <p className="about-closing-line">
+              {MANIFEST.closingLead} <strong>{MANIFEST.closingQuote}</strong> {MANIFEST.closingTail}
+            </p>
           </section>
-        ))}
+        </div>
+      </article>
+
+      <section className="about-facts" aria-labelledby="about-stan">
+        <div className="about-facts-head">
+          <h2 id="about-stan">Stan projektu dziś</h2>
+          <p className="muted">
+            Wszystkie materiały powstają jawnie, z historią zmian i wersjonowaniem. Lekcje mają na razie status szkicu –
+            są kompletne do nauki i czekają na recenzję merytoryczną oraz dydaktyczną z nauczycielami.
+          </p>
+        </div>
+
         {data && (
-          <p className="dim mono" style={{ fontSize: 12.5 }}>
-            {data.stats.curatedTextbooks}{" "}
-            {plural(data.stats.curatedTextbooks, "opracowany podręcznik", "opracowane podręczniki", "opracowanych podręczników")} ·{" "}
-            {data.stats.lessonsWithContent}{" "}
-            {plural(data.stats.lessonsWithContent, "interaktywna lekcja", "interaktywne lekcje", "interaktywnych lekcji")} ·{" "}
-            {data.stats.lessonsWithScene} ze sceną 3D/SVG ·{" "}
-            {data.stats.requirements.toLocaleString("pl-PL")}{" "}
-            {plural(data.stats.requirements, "wymaganie podstawy", "wymagania podstawy", "wymagań podstawy")}
+          <p className="about-summary">
+            Dziś w portalu znajdziesz <strong>{data.stats.curatedTextbooks}</strong>{" "}
+            {plural(data.stats.curatedTextbooks, "opracowany podręcznik", "opracowane podręczniki", "opracowanych podręczników")},{" "}
+            <strong>{data.stats.lessonsWithContent}</strong>{" "}
+            {plural(data.stats.lessonsWithContent, "gotową lekcję", "gotowe lekcje", "gotowych lekcji")},{" "}
+            <strong>{data.stats.lessonsWithScene}</strong> interaktywnych scen oraz{" "}
+            <strong>{glossary?.entries.length ?? 100}</strong> pojęć w słowniku od podstaw.
           </p>
         )}
-        <p className="row wrap" style={{ gap: 10 }}>
-          <Link to="/nauka" className="btn btn-primary">
-            Do nauki <span className="arrow">→</span>
+
+        <div className="about-actions">
+          <Link to="/mapa" className="btn btn-primary">
+            Zobacz podręczniki i mapę <span className="arrow">→</span>
           </Link>
-          <Link to="/pracownia" className="btn">
+          <Link to="/nauka" className="btn">
+            Konfigurator krok po kroku
+          </Link>
+          <Link to="/pracownia" className="btn btn-ghost">
             Pracownia widżetów
           </Link>
-        </p>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }

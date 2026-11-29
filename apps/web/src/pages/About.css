@@ -1,0 +1,170 @@
+/* Podstrona „Manifest” – spokojny skład redakcyjny bez efektów specjalnych. */
+
+.about-page {
+  padding: clamp(40px, 6vw, 72px) 0 80px;
+}
+
+.about-header {
+  max-width: 820px;
+  padding-bottom: clamp(28px, 4vw, 44px);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(30px, 5vw, 56px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.about-accent {
+  color: var(--lime);
+}
+
+.about-lead {
+  margin-top: 20px;
+  max-width: 60ch;
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 2vw, 23px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ───── główny tekst manifestu ───── */
+
+.about-manifest {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 88px);
+  padding: clamp(36px, 5vw, 60px) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 900px) {
+  .about-manifest {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+.about-margin {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (max-width: 900px) {
+  .about-margin {
+    position: static;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+.about-pull {
+  margin: 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--lime);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(20px, 2.2vw, 25px);
+  line-height: 1.42;
+  color: var(--text);
+}
+
+.about-note {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--dim);
+}
+
+.about-prose {
+  max-width: 62ch;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.about-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.1vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.about-section p {
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.5vw, 20px);
+  line-height: 1.72;
+  color: #dcd9e6;
+}
+
+.about-section p + p {
+  margin-top: 16px;
+}
+
+.about-closing {
+  padding-top: 26px;
+  border-top: 1px solid var(--border);
+}
+
+.about-closing-line {
+  font-size: clamp(21px, 2.1vw, 26px) !important;
+  line-height: 1.48 !important;
+  color: var(--text) !important;
+}
+
+.about-closing-line strong {
+  color: var(--lime);
+  font-weight: 600;
+}
+
+/* ───── stan projektu ───── */
+
+.about-facts {
+  padding-top: clamp(36px, 5vw, 56px);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.about-facts-head {
+  max-width: 66ch;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-facts-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: -0.025em;
+}
+
+.about-summary {
+  max-width: 64ch;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 1.5vw, 20px);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.about-summary strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

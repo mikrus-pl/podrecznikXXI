@@ -6,7 +6,7 @@ import { MiniMarkdown } from "../components/MiniMarkdown";
 import { ApiError, useCatalog, useLesson, useToc } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
 import { LESSON_STATUS } from "../lib/labels";
-import { useProgress } from "../lib/progress";
+import { recordLastLesson, useProgress } from "../lib/progress";
 import "./Lesson.css";
 import { subjectTint } from "../lib/color";
 
@@ -187,6 +187,18 @@ export function LessonPage() {
   }, [navOpen]);
 
   useEffect(() => {
+    if (!data || !textbookId || !lessonId) return;
+    const label = `${subject?.name ?? "Podręcznik"}${parts ? ` · ${gradeLabel(parts.school as SchoolId, Number(parts.grade))}` : ""}`;
+    recordLastLesson({
+      textbookId,
+      lessonId,
+      title: data.frontmatter.title,
+      bookLabel: label,
+      href: `/lekcja/${textbookId}/${lessonId}`,
+    });
+  }, [data, textbookId, lessonId, subject?.name, parts?.school, parts?.grade]);
+
+  useEffect(() => {
     // Pasek postępu ustawiamy wprost w DOM, a stan Reacta zmieniamy tylko, gdy zmienia się bieżąca część lekcji —
     // inaczej każde zdarzenie przewijania renderowałoby całą lekcję od nowa (Markdown, wzory, słownik).
     let raf = 0;
@@ -301,7 +313,7 @@ export function LessonPage() {
 
         <article className="lesson-article">
           <nav className="crumbs" aria-label="Ścieżka nawigacji">
-            <Link to="/nauka">Nauka</Link>
+            <Link to="/mapa">Podręczniki</Link>
             <span aria-hidden="true">/</span>
             <Link to={backHref}>{bookLabel}</Link>
             {chapter && (

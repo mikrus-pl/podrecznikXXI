@@ -1,257 +1,464 @@
-import type { CSSProperties } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
-import { gradeLabel, plural, type Subject } from "@podrecznik/shared";
+import { gradeLabel, plural, toRoman, type CuratedTextbookSummary, type SchoolId, type Subject } from "@podrecznik/shared";
 import { ElementTile } from "../components/ElementTile";
-import { VersionStatusPill } from "../components/VersionStatusPill";
-import { useCatalog } from "../lib/api";
-import { useDocumentTitle, useSpotlight, useTilt } from "../lib/hooks";
-import { versionYear } from "../lib/labels";
+import { HomeDemo } from "../components/HomeDemo";
+import { MANIFEST } from "../content/manifest";
+import { useCatalog, useGlossary } from "../lib/api";
+import { subjectTint } from "../lib/color";
+import { useDocumentTitle } from "../lib/hooks";
+import { useLastLesson, useProgress } from "../lib/progress";
 import "./Home.css";
 
-const DEMO_LESSON = "/lekcja/pp2026-sp-4-matematyka/ulamek-jako-czesc-calosci";
+type GradeFilter = "all" | "sp-4" | "sp-5" | "sp-6" | "sp-7" | "sp-8" | "lo-1";
 
-function Orbit({ subjects }: { subjects: Subject[] }) {
-  const rings = [
-    { r: 0.36, dur: 46, items: subjects.filter((s) => ["matematyka", "fizyka", "chemia", "informatyka", "biologia"].includes(s.id)) },
-    { r: 0.5, dur: 70, items: subjects.filter((s) => ["jezyk-polski", "historia", "geografia", "jezyk-obcy-nowozytny", "edukacja-obywatelska", "filozofia", "przyroda"].includes(s.id)) },
-    { r: 0.64, dur: 96, items: subjects.filter((s) => ["muzyka", "plastyka", "edukacja-zdrowotna", "technika", "wychowanie-fizyczne", "biznes-i-zarzadzanie", "etyka", "historia-sztuki", "edukacja-dla-bezpieczenstwa"].includes(s.id)) },
-  ];
-  return (
-    <div className="orbit" aria-hidden="true">
-      <div className="orbit-core">
-        <span>XXI</span>
-      </div>
-      {rings.map((ring, ri) => (
-        <div
-          key={ri}
-          className="orbit-ring"
-          style={{ "--r": ring.r, "--dur": `${ring.dur}s`, animationDirection: ri % 2 ? "reverse" : "normal" } as CSSProperties}
-        >
-          {ring.items.map((s, i) => {
-            const angle = (360 / ring.items.length) * i + ri * 17;
-            return (
-              <div key={s.id} className="orbit-sat" style={{ "--a": `${angle}deg` } as CSSProperties}>
-                <div
-                  className="orbit-sat-inner"
-                  style={{ "--el": s.color, "--dur": `${ring.dur}s`, animationDirection: ri % 2 ? "normal" : "reverse" } as CSSProperties}
-                >
-                  {s.symbol}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      ))}
-    </div>
-  );
+const GRADE_FILTERS: { id: GradeFilter; label: string; short: string; school?: SchoolId; grade?: number }[] = [
+  { id: "all", label: "Wszystkie klasy", short: "Wszystkie" },
+  { id: "sp-4", label: "Klasa IV SP", short: "SP IV", school: "sp", grade: 4 },
+  { id: "sp-5", label: "Klasa V SP", short: "SP V", school: "sp", grade: 5 },
+  { id: "sp-6", label: "Klasa VI SP", short: "SP VI", school: "sp", grade: 6 },
+  { id: "sp-7", label: "Klasa VII SP", short: "SP VII", school: "sp", grade: 7 },
+  { id: "sp-8", label: "Klasa VIII SP", short: "SP VIII", school: "sp", grade: 8 },
+  { id: "lo-1", label: "Klasa 1 LO", short: "LO 1", school: "lo", grade: 1 },
+];
+
+const SUBJECT_ORDER = ["matematyka", "fizyka", "chemia", "biologia"];
+
+function textbookHref(tb: CuratedTextbookSummary): string {
+  return `/podrecznik/${tb.versionId}/${tb.school}/${tb.grade}/${tb.subjectId}${tb.level ? `?level=${tb.level}` : ""}`;
 }
 
-function StepCard({ n, title, text, accent }: { n: string; title: string; text: string; accent: string }) {
-  const ref = useTilt<HTMLDivElement>(6);
-  return (
-    <div ref={ref} className="step-card glass spotlight" style={{ "--accent": accent } as CSSProperties}>
-      <span className="step-n">{n}</span>
-      <h3>{title}</h3>
-      <p className="muted">{text}</p>
-    </div>
+function sortTextbooks(list: CuratedTextbookSummary[]): CuratedTextbookSummary[] {
+  return [...list].sort(
+    (a, b) =>
+      (a.school === b.school ? 0 : a.school === "sp" ? -1 : 1) ||
+      a.grade - b.grade ||
+      (SUBJECT_ORDER.indexOf(a.subjectId) === -1 ? 99 : SUBJECT_ORDER.indexOf(a.subjectId)) -
+        (SUBJECT_ORDER.indexOf(b.subjectId) === -1 ? 99 : SUBJECT_ORDER.indexOf(b.subjectId)),
   );
 }
 
 export function HomePage() {
   useDocumentTitle(undefined);
   const { data } = useCatalog();
+  const { data: glossary } = useGlossary();
+  const lastLesson = useLastLesson();
+  const { countDone } = useProgress();
+
+  const [gradeFilter, setGradeFilter] = useState<GradeFilter>("all");
+  const [subjectFilter, setSubjectFilter] = useState<string | null>(null);
+  const [showAllSubjects, setShowAllSubjects] = useState(false);
+
   const subjects = data?.subjects ?? [];
-  const ctaRef = useSpotlight<HTMLDivElement>();
-  const mainSubjects = subjects.filter((s) => s.group !== "wczesnoszkolne");
+  const subjectById = useMemo(() => new Map<string, Subject>(subjects.map((s) => [s.id, s])), [subjects]);
+
+  const textbooks = useMemo(() => sortTextbooks(data?.textbooks ?? []), [data?.textbooks]);
+  const readySubjectIds = useMemo(() => new Set(textbooks.map((tb) => tb.subjectId)), [textbooks]);
+
+  const filteredBooks = useMemo(() => {
+    const gf = GRADE_FILTERS.find((x) => x.id === gradeFilter);
+    return textbooks.filter((tb) => {
+      if (gf?.school && (tb.school !== gf.school || tb.grade !== gf.grade)) return false;
+      if (subjectFilter && tb.subjectId !== subjectFilter) return false;
+      return true;
+    });
+  }, [textbooks, gradeFilter, subjectFilter]);
+
+  // Grupowanie klasami dla widoku „Wszystkie klasy” – jedna zwarta półka zamiast ściany 15 kart
+  const groupedByGrade = useMemo(() => {
+    const groups: { key: string; school: SchoolId; grade: number; items: CuratedTextbookSummary[] }[] = [];
+    for (const tb of filteredBooks) {
+      const key = `${tb.school}-${tb.grade}`;
+      let g = groups.find((x) => x.key === key);
+      if (!g) {
+        g = { key, school: tb.school, grade: tb.grade, items: [] };
+        groups.push(g);
+      }
+      g.items.push(tb);
+    }
+    return groups;
+  }, [filteredBooks]);
+
+  const tableSubjects = useMemo(
+    () => (showAllSubjects ? subjects : subjects.filter((s) => !s.outOfScope)),
+    [subjects, showAllSubjects],
+  );
+
+  const jumpToSubjectShelf = (subjectId: string) => {
+    setGradeFilter("all");
+    setSubjectFilter((prev) => (prev === subjectId ? null : subjectId));
+    document.getElementById("podreczniki")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <div className="home">
-      <section className="hero page">
-        <div className="hero-copy">
-          <span className="eyebrow hero-eyebrow">
-            <span className="live-dot" /> Podstawy programowe 2024 → 2027 · SP I–VIII · LO 1–4
-          </span>
-          <h1 className="hero-title">
-            <span className="hero-word">Podręcznik</span>
-            <span className="hero-xxi" data-text="XXI">
-              XXI
-            </span>
-          </h1>
-          <p className="hero-lead">
-            Polskie podręczniki szkolne na nowo – z <strong>modelami 3D, doświadczeniami i zadaniami</strong>, które od razu
-            odpowiadają. Wybierz klasę i przedmiot, a dostaniesz przejrzysty spis treści i żywe lekcje zgodne z podstawą programową.
-          </p>
-          <div className="row wrap" style={{ gap: 12 }}>
-            <Link to="/nauka" className="btn btn-primary">
-              Wybierz klasę <span className="arrow">→</span>
-            </Link>
-            <Link to={DEMO_LESSON} className="btn">
-              Lekcja pokazowa
-            </Link>
-          </div>
-          <dl className="hero-stats">
-            <div>
-              <dt>{plural(data?.versions.length ?? 4, "wersja podstawy", "wersje podstawy", "wersji podstawy")}</dt>
-              <dd>{data?.versions.length ?? "–"}</dd>
-            </div>
-            <div>
-              <dt>{plural(subjects.length || 52, "przedmiot", "przedmioty", "przedmiotów")}</dt>
-              <dd>{subjects.length || "–"}</dd>
-            </div>
-            <div>
-              <dt>klas</dt>
-              <dd>12</dd>
-            </div>
-            <div>
-              <dt>wymagań w bazie</dt>
-              <dd>{data ? data.stats.requirements.toLocaleString("pl-PL") : "–"}</dd>
-            </div>
-          </dl>
-        </div>
-        <Orbit subjects={subjects} />
-      </section>
+      {/* ───── 1. Otwarcie: mocna typografia Unbounded + prawdziwy interaktywny stolik ───── */}
+      <section className="hero-band">
+        <div className="page hero-grid">
+          <div className="hero-copy">
+            <h1 className="hero-brand">
+              <span className="hero-brand-word">Podręcznik</span>
+              <span className="hero-brand-xxi" data-text="XXI">
+                XXI
+              </span>
+            </h1>
 
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee-track">
-          {[...mainSubjects, ...mainSubjects].map((s, i) => (
-            <span key={i} style={{ "--el": s.color } as CSSProperties}>
-              <b>{s.symbol}</b> {s.name}
-            </span>
-          ))}
-        </div>
-      </div>
+            <p className="hero-promise">w którym wreszcie widać, jak to działa.</p>
 
-      {data?.textbooks && data.textbooks.length > 0 && (
-        <section className="section page">
-          <div className="section-head">
-            <h2 className="section-title">
-              Zacznij <span className="gradient-text">od razu</span>
-            </h2>
-            <p className="muted" style={{ maxWidth: 440 }}>
-              Te podręczniki mają już interaktywne lekcje ze scenami 3D, przewodnikami krok po kroku i zadaniami. Kliknij i
-              wypróbuj bez szukania.
+            <p className="hero-lead">
+              Darmowy, otwarty podręcznik matematyki, fizyki, chemii i biologii dla szkoły podstawowej i liceum – bez
+              logowania, bez reklam i w zgodzie z polską podstawą programową. Z ruchomymi modelami i słownikiem pojęć
+              od podstaw, dla każdego we własnym tempie.
+            </p>
+
+            <div className="hero-actions">
+              <a href="#podreczniki" className="btn btn-primary hero-btn-rect">
+                Wybierz klasę <span className="arrow">↓</span>
+              </a>
+              <a href="#manifest" className="hero-text-link">
+                Przeczytaj manifest
+              </a>
+            </div>
+
+            <p className="hero-colophon">
+              Dziś gotowych jest <strong>{data ? data.stats.lessonsWithContent : 609}</strong> lekcji,{" "}
+              <strong>{data ? data.stats.lessonsWithScene : 564}</strong> interaktywnych scen i{" "}
+              <strong>{glossary ? glossary.entries.length : 100}</strong> haseł w słowniku od podstaw.
             </p>
           </div>
-          <div className="ready-books">
-            {data.textbooks.map((tb) => {
-              const subj = subjects.find((s) => s.id === tb.subjectId);
-              const href = `/podrecznik/${tb.versionId}/${tb.school}/${tb.grade}/${tb.subjectId}${tb.level ? `?level=${tb.level}` : ""}`;
-              return (
-                <Link
-                  key={tb.id}
-                  to={href}
-                  className="book-card glass spotlight"
-                  style={{ "--el": subj?.color ?? "var(--lime)" } as CSSProperties}
-                >
-                  <div className="book-card-top">
-                    <span className="book-symbol">{subj?.symbol ?? tb.title.slice(0, 2)}</span>
-                    <span className="pill">
-                      {tb.school === "sp" ? "Szkoła podstawowa" : "Liceum"} · {gradeLabel(tb.school, tb.grade)}
-                    </span>
-                  </div>
-                  <h3>{tb.title}</h3>
-                  <p className="muted book-desc">{tb.description}</p>
-                  <div className="book-meta">
-                    <span className="pill lime">
-                      {tb.lessonsWithContent}{" "}
-                      {plural(tb.lessonsWithContent, "gotowa lekcja", "gotowe lekcje", "gotowych lekcji")}
-                      {tb.lessonsWithScene > 0 && ` · ${tb.lessonsWithScene} ze sceną`}
-                    </span>
-                    <span className="book-go">
-                      Otwórz <span className="arrow">→</span>
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
+
+          <div className="hero-workbench">
+            <HomeDemo />
+          </div>
+        </div>
+      </section>
+
+      {/* ───── 2. Powrót do ostatnio otwartej lekcji (wyłącznie lokalnie, tylko gdy istnieje) ───── */}
+      {lastLesson && (
+        <section className="resume-band" aria-label="Powrót do nauki">
+          <div className="page">
+            <Link to={lastLesson.href} className="resume-bar">
+              <span className="resume-label mono">Wróć do nauki</span>
+              <span className="resume-title">
+                <strong>{lastLesson.title}</strong>
+                <span className="muted"> · {lastLesson.bookLabel}</span>
+              </span>
+              <span className="resume-go">Otwórz lekcję →</span>
+            </Link>
           </div>
         </section>
       )}
 
-      <section className="section page">
-        <div className="section-head">
-          <h2 className="section-title">
-            Od paragrafu do <span className="gradient-text">przygody</span>
-          </h2>
-          <p className="muted" style={{ maxWidth: 420 }}>
-            Każdy temat wyrasta z konkretnego wymagania podstawy programowej – ale w środku czekają proste wyjaśnienia, modele
-            i zadania zamiast szkolnego żargonu.
-          </p>
-        </div>
-        <div className="steps">
-          <StepCard
-            n="01"
-            accent="var(--lime)"
-            title="Podstawa programowa"
-            text="Rozporządzenia MEN 2024–2027 rozpisane na czytelne cele i wymagania szczegółowe – zawsze wiadomo, czego dotyczy dana lekcja."
-          />
-          <StepCard
-            n="02"
-            accent="var(--cyan)"
-            title="Interaktywny spis treści"
-            text="Rozdziały i tematy dla każdej klasy, mapa wiedzy, Twój postęp oraz szybki podgląd wymagań bez szukania w dokumentach."
-          />
-          <StepCard
-            n="03"
-            accent="var(--pink)"
-            title="Lekcje, które odpowiadają"
-            text="Sceny 3D, przewodniki krok po kroku, laboratoria, quizy z natychmiastowym wyjaśnieniem i fiszki do powtórki."
-          />
-        </div>
-      </section>
-
-      <section className="section page">
-        <div className="section-head">
-          <h2 className="section-title">
-            Układ okresowy <span className="gradient-text">przedmiotów</span>
-          </h2>
-          <Link to="/nauka" className="btn btn-sm">
-            Otwórz konfigurator <span className="arrow">→</span>
-          </Link>
-        </div>
-        <div className="periodic">
-          {subjects.map((s, i) => (
-            <Link key={s.id} to={`/nauka?subject=${s.id}`} className="periodic-link" title={s.tagline}>
-              <ElementTile subject={s} number={i + 1} size="sm" as="div" />
+      {/* ───── 3. Półka gotowych podręczników – bezpośrednie wejście klasą i przedmiotem ───── */}
+      <section id="podreczniki" className="shelf-section">
+        <div className="page">
+          <div className="shelf-head">
+            <div>
+              <h2>Otwórz podręcznik</h2>
+              <p className="muted shelf-sub">
+                Kliknij swoją klasę i przedmiot – od razu trafiasz do spisu lekcji, bez zakładania konta i bez wybierania
+                numeru rozporządzenia.
+              </p>
+            </div>
+            <Link to="/mapa" className="shelf-all-link">
+              Pełna mapa projektu →
             </Link>
-          ))}
+          </div>
+
+          <div className="shelf-controls">
+            <div className="grade-tabs" role="tablist" aria-label="Wybierz klasę">
+              {GRADE_FILTERS.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={gradeFilter === f.id}
+                  className={`grade-tab${gradeFilter === f.id ? " is-active" : ""}`}
+                  onClick={() => setGradeFilter(f.id)}
+                >
+                  <span className="grade-tab-long">{f.label}</span>
+                  <span className="grade-tab-short">{f.short}</span>
+                </button>
+              ))}
+            </div>
+
+            {subjectFilter && (
+              <button
+                type="button"
+                className="subject-clear"
+                onClick={() => setSubjectFilter(null)}
+              >
+                Filtr: {subjectById.get(subjectFilter)?.name ?? subjectFilter} ✕
+              </button>
+            )}
+          </div>
+
+          {gradeFilter === "all" && !subjectFilter ? (
+            <div className="shelf-directory">
+              {groupedByGrade.map((group) => (
+                <div key={group.key} className="shelf-row">
+                  <div className="shelf-row-grade">
+                    <span className="shelf-grade-num">
+                      {group.school === "sp" ? `Klasa ${toRoman(group.grade)}` : `Klasa ${group.grade}`}
+                    </span>
+                    <span className="shelf-grade-school mono">
+                      {group.school === "sp" ? "Szkoła podstawowa" : "Liceum · rok bazowy"}
+                    </span>
+                  </div>
+                  <div className={`shelf-row-books${group.items.length === 1 ? " is-single" : ""}`}>
+                    {group.items.map((tb) => {
+                      const subj = subjectById.get(tb.subjectId);
+                      const done = countDone(tb.id);
+                      const single = group.items.length === 1;
+                      return (
+                        <Link
+                          key={tb.id}
+                          to={textbookHref(tb)}
+                          className={`shelf-item${single ? " is-single" : ""}`}
+                          style={{ "--el": subjectTint(subj?.color ?? "#c8f257") } as CSSProperties}
+                        >
+                          <span className="shelf-item-sym" aria-hidden="true">
+                            {subj?.symbol ?? tb.title.slice(0, 2)}
+                          </span>
+                          <span className="shelf-item-main">
+                            <strong>{subj?.name ?? tb.title}</strong>
+                            {single && <span className="shelf-item-desc">{tb.description}</span>}
+                            <span className="shelf-item-meta mono">
+                              {tb.lessonsWithContent} {plural(tb.lessonsWithContent, "lekcja", "lekcje", "lekcji")}
+                              {tb.lessonsWithScene > 0 && ` · ${tb.lessonsWithScene} scen`}
+                              {done > 0 && ` · ukończono ${done}`}
+                            </span>
+                          </span>
+                          <span className="shelf-item-arrow" aria-hidden="true">
+                            →
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="shelf-detail-grid">
+              {filteredBooks.map((tb) => {
+                const subj = subjectById.get(tb.subjectId);
+                const done = countDone(tb.id);
+                return (
+                  <Link
+                    key={tb.id}
+                    to={textbookHref(tb)}
+                    className="shelf-detail-card"
+                    style={{ "--el": subjectTint(subj?.color ?? "#c8f257") } as CSSProperties}
+                  >
+                    <div className="shelf-detail-top">
+                      <span className="shelf-item-sym" aria-hidden="true">
+                        {subj?.symbol ?? tb.title.slice(0, 2)}
+                      </span>
+                      <span className="mono shelf-detail-grade">
+                        {tb.school === "sp" ? "SP" : "LO"} · {gradeLabel(tb.school, tb.grade)}
+                      </span>
+                    </div>
+                    <h3>{subj?.name ?? tb.title}</h3>
+                    <p className="muted shelf-detail-desc">{tb.description}</p>
+                    <div className="shelf-detail-foot">
+                      <span className="mono">
+                        {tb.lessonsWithContent} {plural(tb.lessonsWithContent, "lekcja", "lekcje", "lekcji")}
+                        {tb.lessonsWithScene > 0 && ` · ${tb.lessonsWithScene} ze sceną`}
+                        {done > 0 && ` · ✓ ${done}`}
+                      </span>
+                      <span className="shelf-detail-go">Otwórz →</span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="shelf-footnote">
+            <p className="muted">
+              Zaczynamy od przedmiotów ścisłych i przyrodniczych – tu najtrudniej o intuicyjne wyjaśnienie w ruchu.
+              Kolejne przedmioty będą dołączać sukcesywnie.
+            </p>
+            <div className="shelf-footnote-links">
+              <Link to="/mapa">Zobacz mapę pokrycia →</Link>
+              <Link to="/nauka">Konfigurator krok po kroku →</Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="section page">
-        <div className="section-head">
-          <h2 className="section-title">
-            Cztery podstawy, <span className="gradient-text">jedna oś czasu</span>
-          </h2>
-          <Link to="/wersje" className="btn btn-sm">
-            Harmonogram wdrażania <span className="arrow">→</span>
-          </Link>
+      {/* ───── 4. Manifest projektu – spokojna, redakcyjna część strony (Newsreader) ───── */}
+      <section id="manifest" className="manifest-band" aria-labelledby="manifest-title">
+        <div className="page manifest-layout">
+          <aside className="manifest-aside">
+            <h2 id="manifest-title" className="manifest-title">
+              Manifest
+            </h2>
+            <blockquote className="manifest-quote">{MANIFEST.pullQuote}</blockquote>
+            <p className="manifest-meta">{MANIFEST.note}</p>
+          </aside>
+
+          <div className="manifest-prose">
+            {MANIFEST.sections.map((section) => (
+              <div key={section.id} className="manifest-block">
+                <h3>{section.heading}</h3>
+                {section.paragraphs.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+              </div>
+            ))}
+
+            <div className="manifest-closing">
+              <p>
+                {MANIFEST.closingLead} <strong>{MANIFEST.closingQuote}</strong> {MANIFEST.closingTail}
+              </p>
+            </div>
+          </div>
         </div>
-        <ol className="timeline">
-          {(data?.versions ?? []).map((v) => (
-            <li key={v.versionId} className="timeline-node glass">
-              <span className="timeline-year">{versionYear(v.versionId)}</span>
-              <VersionStatusPill status={v.status} />
-              <h3>{v.name}</h3>
-              <p className="muted">{v.highlights[0] ?? v.summary}</p>
-              <Link to={`/nauka?v=${v.versionId}`} className="timeline-link">
-                Ucz się według tej podstawy →
-              </Link>
+      </section>
+
+      {/* ───── 5. Jak to uczy – czysta, dwukolumnowa specyfikacja ───── */}
+      <section className="principles-section" aria-labelledby="jak-uczy">
+        <div className="page">
+          <div className="principles-head">
+            <h2 id="jak-uczy">Jak zbudowana jest każda lekcja</h2>
+            <p className="muted">Bez szkolnego żargonu, bez zmuszania do wkuwania definicji bez zrozumienia.</p>
+          </div>
+
+          <ul className="principles-list">
+            <li>
+              <h3>Najpierw obraz i ruch, potem wzór</h3>
+              <div className="principles-copy">
+                <p className="muted">
+                  Trudne pojęcia zaczynają się od interaktywnej sceny, którą można obrócić, pokroić albo sprawdzić
+                  suwakiem. Wzór pojawia się dopiero wtedy, gdy wiesz już, co właściwie opisuje.
+                </p>
+                <Link to="/lekcja/pp2026-sp-7-fizyka/ladunek-i-pole" className="principles-link">
+                  Zobacz na przykładzie: Siła bez dotyku – ładunek i jego pole →
+                </Link>
+              </div>
             </li>
-          ))}
-        </ol>
+
+            <li>
+              <h3>Bez udawania, że wszystko pamiętasz</h3>
+              <div className="principles-copy">
+                <p className="muted">
+                  Pojęcia elementarne mają w tekście kropkowane podkreślenie z prostym wyjaśnieniem „Co to właściwie
+                  znaczy?” na najechanie, a w matematyce licealnej czeka bezpieczny rozdział absolutnych podstaw.
+                </p>
+                <Link to="/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc" className="principles-link">
+                  Zobacz: Nawiasy, kolejność działań i ułamki bez paniki →
+                </Link>
+              </div>
+            </li>
+
+            <li>
+              <h3>Zgodne z polską szkołą, obok książki papierowej</h3>
+              <div className="principles-copy">
+                <p className="muted">
+                  Każdy temat wyrasta z konkretnych wymagań polskich podstaw programowych 2024–2027 – w lekcji widać je
+                  dyskretnie na dole dla rodzica i nauczyciela. Portal uzupełnia podręcznik papierowy, nie próbuje go
+                  zastąpić.
+                </p>
+                <Link to="/wersje" className="principles-link">
+                  Sprawdź harmonogram podstaw programowych 2024–2027 →
+                </Link>
+              </div>
+            </li>
+          </ul>
+        </div>
       </section>
 
-      <section className="section page">
-        <div ref={ctaRef} className="final-cta glass spotlight">
-          <p className="eyebrow">gotowi do startu</p>
-          <h2>
-            Wybierz <span className="gradient-text">klasę</span>.<br />
-            Resztę zrobi wszechświat.
-          </h2>
-          <Link to="/nauka" className="btn btn-primary">
-            Startujemy <span className="arrow">→</span>
-          </Link>
+      {/* ───── 6. Element pomocniczy: Tabela przedmiotów + konfigurator krok po kroku ───── */}
+      <section className="aux-section" aria-labelledby="tabela-przedmiotow">
+        <div className="page">
+          <div className="aux-head">
+            <div>
+              <h2 id="tabela-przedmiotow">Tabela przedmiotów</h2>
+              <p className="muted aux-sub">
+                Pomocniczy przegląd przedmiotów z polskich podstaw programowych. Cztery przedmioty ścisłe z limonkowym
+                znacznikiem mają już kompletne podręczniki; pozostałe otwierają podgląd wymagań w konfiguratorze krok po
+                kroku.
+              </p>
+            </div>
+            <div className="aux-actions">
+              <div className="segmented" role="group" aria-label="Zakres tabeli przedmiotów">
+                <button
+                  type="button"
+                  aria-pressed={!showAllSubjects}
+                  onClick={() => setShowAllSubjects(false)}
+                >
+                  W planie projektu
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={showAllSubjects}
+                  onClick={() => setShowAllSubjects(true)}
+                >
+                  Wszystkie ({subjects.length || 52})
+                </button>
+              </div>
+              <Link to="/nauka" className="btn btn-sm hero-btn-rect">
+                Konfigurator krok po kroku →
+              </Link>
+            </div>
+          </div>
+
+          <div className="periodic">
+            {tableSubjects.map((s, i) => {
+              const hasBooks = readySubjectIds.has(s.id);
+              const badge = hasBooks ? <span className="mini new">gotowe</span> : undefined;
+              if (hasBooks) {
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    className="periodic-link periodic-ready"
+                    title={`${s.name} – kliknij, żeby zobaczyć gotowe podręczniki`}
+                    onClick={() => jumpToSubjectShelf(s.id)}
+                  >
+                    <ElementTile subject={s} number={i + 1} size="sm" as="div" badges={badge} />
+                  </button>
+                );
+              }
+              return (
+                <Link
+                  key={s.id}
+                  to={`/nauka?subject=${s.id}`}
+                  className={`periodic-link${s.outOfScope ? " is-out" : ""}`}
+                  title={
+                    s.outOfScope
+                      ? `${s.name} – poza planem podręczników (możesz obejrzeć podstawę programową)`
+                      : `${s.name} – ${s.tagline} (otwórz w konfiguratorze)`
+                  }
+                >
+                  <ElementTile subject={s} number={i + 1} size="sm" as="div" disabled={s.outOfScope} />
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ───── 7. Spokojne domknięcie (bez krzykliwej karty z gradientem) ───── */}
+      <section className="closing-band">
+        <div className="page closing-inner">
+          <div>
+            <h2>Gotowe do nauki – bez zakładania konta.</h2>
+            <p className="muted">
+              Twój postęp w lekcjach zapisuje się wyłącznie lokalnie w przeglądarce. Jeśli chcesz sprawdzić konkretny
+              rocznik reformy, zawsze masz pod ręką konfigurator krok po kroku.
+            </p>
+          </div>
+          <div className="closing-actions">
+            <a href="#podreczniki" className="btn btn-primary hero-btn-rect">
+              Wybierz podręcznik ↑
+            </a>
+            <Link to="/nauka" className="btn hero-btn-rect">
+              Konfigurator krok po kroku
+            </Link>
+          </div>
         </div>
       </section>
     </div>
