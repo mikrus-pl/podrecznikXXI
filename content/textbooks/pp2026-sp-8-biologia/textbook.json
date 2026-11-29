@@ -1,0 +1,497 @@
+{
+  "id": "pp2026-sp-8-biologia",
+  "versionId": "pp2026",
+  "school": "sp",
+  "grade": 8,
+  "subjectId": "biologia",
+  "level": null,
+  "variant": null,
+  "title": "Biologia",
+  "subtitle": "Klasa VIII szkoły podstawowej – podstawa programowa 2026",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-11-29",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Kompletny podręcznik biologii dla klasy VIII (5 rozdziałów, 33 lekcje): dziedziczność, DNA, mutacje i ewolucja, różnorodność roślin, bezkręgowców i kręgowców, ekologia i sieci troficzne, ochrona przyrody i klimatu ze śladem węglowym i wodnym oraz biologia jutra – biotechnologia, transplantologia, komórki macierzyste, AI i biomimetyka.",
+  "chapters": [
+    {
+      "id": "dziedzicznosc-i-ewolucja",
+      "title": "Dziedziczność, zmienność i ewolucja",
+      "summary": "Jak cechy przechodzą z pokolenia na pokolenie: DNA, mutacje, krzyżówki Mendla, dziedziczenie płci, choroby genetyczne, dobór naturalny i sztuczny oraz tempo współczesnego wymierania gatunków.",
+      "sections": [
+        "8",
+        "1",
+        "p1"
+      ],
+      "lessons": [
+        {
+          "id": "dna-instrukcja-zycia",
+          "title": "DNA i mutacje: wspólny język wszystkich komórek",
+          "summary": "Rola DNA w komórkach wszystkich organizmów, czym są mutacje oraz jak odróżnić zmienność genetyczną od środowiskowej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "8.2",
+            "8.3"
+          ]
+        },
+        {
+          "id": "mendel-i-krzyzowki",
+          "title": "Pierwsze prawo Mendla: geny, allele i krzyżówki",
+          "summary": "Badania Gregora Mendla, pojęcia genu, allelu dominującego i recesywnego, genotypu, fenotypu, homozygoty i heterozygoty oraz krzyżówki jednogenowe.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "8.1",
+            "1.p1.2"
+          ]
+        },
+        {
+          "id": "dziedziczenie-plci-i-choroby",
+          "title": "Dziedziczenie płci, choroby genetyczne i poradnictwo",
+          "summary": "Chromosomy X i Y w dziedziczeniu płci człowieka, mutacje a hemofilia i mukowiscydoza oraz rola poradnictwa genetycznego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "8.1",
+            "8.p1.1"
+          ]
+        },
+        {
+          "id": "zmiennosc-roslin-w-terenie",
+          "title": "Laboratorium terenowe: jak środowisko zmienia rośliny",
+          "summary": "Obserwacja zmienności roślin tego samego gatunku w różnych siedliskach oraz planowanie długoterminowej obserwacji przyrodniczej.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "8.3",
+            "8.p1.2",
+            "p1.3"
+          ]
+        },
+        {
+          "id": "ewolucja-i-dobor-naturalny",
+          "title": "Ewolucja i dobór naturalny: Darwin, Wallace i dowody",
+          "summary": "Znaczenie ewolucji, dowody ewolucji oraz jak dobór naturalny krok po kroku kształtuje różnorodność gatunków.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "8.4",
+            "1.p1.2"
+          ]
+        },
+        {
+          "id": "dobor-sztuczny-i-wymieranie",
+          "title": "Dobór sztuczny i tempo współczesnego wymierania gatunków",
+          "summary": "Różnice między doborem naturalnym a sztucznym oraz przyczyny i skutki gwałtownej utraty różnorodności biologicznej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "8.p1.3",
+            "8.p1.4"
+          ]
+        },
+        {
+          "id": "powtorka-genetyka-i-ewolucja",
+          "title": "Powtórka: dziedziczność, zmienność i ewolucja",
+          "summary": "Porządkujemy pojęcia genetyki, ćwiczymy krzyżówki i łączymy mutacje z doborem naturalnym.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.p1.1",
+            "8.p1.3",
+            "8.p1.4"
+          ]
+        },
+        {
+          "id": "sprawdzian-genetyka-i-ewolucja",
+          "title": "Sprawdzian: dziedziczność, zmienność i ewolucja",
+          "summary": "Zestaw zadań sprawdzających z działu o dziedziczności, zmienności i ewolucji.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roznorodnosc-roslin-i-zwierzat",
+      "title": "Różnorodność roślin i zwierząt",
+      "summary": "Przegląd świata ożywionego: dwuimienne nazwy gatunków Linneusza, fotosynteza, mchy, paprocie i rośliny nasienne, bezkręgowce, pasożyty, kręgowce oraz miejsce człowieka w przyrodzie.",
+      "sections": [
+        "9",
+        "1"
+      ],
+      "lessons": [
+        {
+          "id": "systematyka-i-fotosynteza",
+          "title": "Imiona gatunków i moc fotosyntezy",
+          "summary": "Dwuimienne nazewnictwo Karola Linneusza, samożywność i cudzożywność oraz rola fotosyntezy w podtrzymywaniu życia i klimatu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "9.p1.2",
+            "1.p1.2",
+            "9.2"
+          ]
+        },
+        {
+          "id": "mchy-paprocie-i-nasienne",
+          "title": "Od mchów i paproci do roślin nasiennych",
+          "summary": "Rozpoznawanie mchów, paproci, roślin nagonasiennych i okrytonasiennych oraz ich znaczenie dla wody, gleby i klimatu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "9.p1.3",
+            "9.3"
+          ]
+        },
+        {
+          "id": "laboratorium-nagonasienne-okrytonasienne",
+          "title": "Laboratorium: sosna i jabłoń pod lupą",
+          "summary": "Obserwacje makroskopowe szyszek, igieł, liści, kwiatów i owoców roślin nagonasiennych i okrytonasiennych.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "9.3",
+            "9.p1.3"
+          ]
+        },
+        {
+          "id": "bezkregowce-rozpoznawanie",
+          "title": "Bezkręgowce wokół nas: pierścienice, stawonogi i mięczaki",
+          "summary": "Cechy morfologiczne i rozpoznawanie pierścienic, skorupiaków, owadów, pajęczaków, ślimaków i małży.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "9.4"
+          ]
+        },
+        {
+          "id": "pasozyty-wewnetrzne-i-profilaktyka",
+          "title": "Pasożyty bez tajemnic: tasiemiec, owsik i glista ludzka",
+          "summary": "Przystosowania tasiemca nieuzbrojonego, owsika i glisty ludzkiej do pasożytnictwa oraz skuteczna profilaktyka zakażeń.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "9.p1.4"
+          ]
+        },
+        {
+          "id": "kregowce-zmienno-i-stalocieplne",
+          "title": "Kręgowce: ryby, płazy, gady, ptaki i ssaki",
+          "summary": "Rozpoznawanie pięciu gromad kręgowców na podstawie budowy ciała oraz podział na zmiennocieplne i stałocieplne.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "9.5"
+          ]
+        },
+        {
+          "id": "czlowiek-wsrod-zwierzat",
+          "title": "Człowiek wśród zwierząt: co nas łączy, a co wyróżnia",
+          "summary": "Podobieństwa budowy i czynności życiowych człowieka do innych ssaków oraz swoiste cechy naszego gatunku.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "9.p1.5"
+          ]
+        },
+        {
+          "id": "powtorka-i-sprawdzian-roznorodnosc",
+          "title": "Powtórka i sprawdzian: różnorodność organizmów",
+          "summary": "Zbiór zadań utrwalających i sprawdzających z systemu przyrody, roślin, bezkręgowców i kręgowców.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "9.2",
+            "9.3",
+            "9.4",
+            "9.5",
+            "9.p1.2",
+            "9.p1.3",
+            "9.p1.4",
+            "9.p1.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ekologia-sieci-zycia",
+      "title": "Ekologia – jak organizmy żyją razem",
+      "summary": "Relacje między organizmami w ekosystemie, cechy populacji i prognozowanie jej przyszłości, gatunki wskaźnikowe oraz sieci pokarmowe i przepływ energii.",
+      "sections": [
+        "11"
+      ],
+      "lessons": [
+        {
+          "id": "ekosystem-i-oddzialywania",
+          "title": "Sąsiedzi w ekosystemie: walka i współpraca",
+          "summary": "Gatunek, populacja, biocenoza, biotop i ekosystem; oddziaływania antagonistyczne i nieantagonistyczne między organizmami.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "11.1"
+          ]
+        },
+        {
+          "id": "cechy-populacji-i-prognozy",
+          "title": "Portret populacji: jak przewidzieć jej przyszłość",
+          "summary": "Liczebność, rozmieszczenie, struktura płciowa i wiekowa, rozrodczość i śmiertelność jako klucz do oceny stanu populacji.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "11.2"
+          ]
+        },
+        {
+          "id": "tolerancja-i-gatunki-wskaznikowe",
+          "title": "Zakres tolerancji i gatunki wskaźnikowe",
+          "summary": "Jak zmiany czynników nieożywionych działają na organizmy i w jaki sposób bioindykatory mówią o czystości środowiska.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "11.p1.2"
+          ]
+        },
+        {
+          "id": "obieg-materii-i-sieci-troficzne",
+          "title": "Kto kogo zjada: obieg materii, energia i sieci troficzne",
+          "summary": "Producenci, konsumenci i destruenci, sieci troficzne w lesie i oceanie z udziałem człowieka oraz skutki zniknięcia gatunku.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "11.3",
+            "11.p1.1",
+            "11.p1.3"
+          ]
+        },
+        {
+          "id": "powtorka-i-sprawdzian-ekologia",
+          "title": "Powtórka i sprawdzian: ekologia",
+          "summary": "Podsumowanie i sprawdzian z oddziaływań ekologicznych, cech populacji, tolerancji i sieci troficznych.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.p1.1",
+            "11.p1.2",
+            "11.p1.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ochrona-przyrody-i-klimat",
+      "title": "Ochrona przyrody i klimatu",
+      "summary": "Formy ochrony przyrody i ochrona czynna w Polsce, gatunki inwazyjne i plastik, obliczanie śladu węglowego i wodnego, powodzie błyskawiczne oraz błękitno-zielona infrastruktura.",
+      "sections": [
+        "10",
+        "1",
+        "p1"
+      ],
+      "lessons": [
+        {
+          "id": "formy-ochrony-przyrody-w-polsce",
+          "title": "Formy ochrony przyrody w Polsce i ochrona czynna",
+          "summary": "Parki narodowe, rezerwaty, pomniki przyrody, ochrona gatunkowa oraz korytarze ekologiczne, budki lęgowe i czynne utrzymanie siedlisk.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "10.1",
+            "10.2"
+          ]
+        },
+        {
+          "id": "gatunki-inwazyjne-i-plastik",
+          "title": "Gatunki inwazyjne i problem plastiku",
+          "summary": "Różnica między gatunkiem zawleczonym a inwazyjnym, zagrożenia ze strony plastiku oraz skuteczne sposoby przeciwdziałania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "10.p1.1",
+            "10.p1.3"
+          ]
+        },
+        {
+          "id": "slad-weglowy-i-wodny",
+          "title": "Laboratorium: obliczamy własny ślad węglowy i wodny",
+          "summary": "Praktyczne obliczenia śladu węglowego i śladu wodnego, analiza codziennych wyborów oraz współodpowiedzialność za klimat.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "10.4",
+            "10.p1.2"
+          ]
+        },
+        {
+          "id": "powodzie-blyskawiczne-i-spacer",
+          "title": "Powodzie błyskawiczne i spacer po błękitno-zielonej infrastrukturze",
+          "summary": "Przyczyny i skutki powodzi błyskawicznych, rola retencji miejskiej oraz plan spaceru badawczego w okolicy szkoły.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "10.p1.4",
+            "p1.4"
+          ]
+        },
+        {
+          "id": "czlowiek-przyroda-i-debata",
+          "title": "Człowiek i przyroda: aktualna wiedza, projekt i debata",
+          "summary": "Zależność człowieka od przyrody, potrzeba aktualizowania wiedzy o klimacie, debata różnych grup społecznych i lokalny projekt ekologiczny.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "10.3",
+            "1.3",
+            "p1.1",
+            "p1.1.a",
+            "p1.1.c",
+            "p1.2"
+          ]
+        },
+        {
+          "id": "sprawdzian-ochrona-przyrody",
+          "title": "Powtórka i sprawdzian: ochrona przyrody i klimatu",
+          "summary": "Podsumowanie i sprawdzian z form ochrony przyrody, klimatu, gatunków inwazyjnych, plastiku oraz śladu węglowego i wodnego.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "10.1",
+            "10.2",
+            "10.3",
+            "10.4",
+            "1.3",
+            "10.p1.1",
+            "10.p1.2",
+            "10.p1.3",
+            "10.p1.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biologia-jutra",
+      "title": "Biologia jutra – nauka dla człowieka i planety",
+      "summary": "Biotechnologia, bioinformatyka i inżynieria biomedyczna, transplantologia i krwiodawstwo, komórki macierzyste, sztuczna inteligencja w medycynie, recykling z mikroorganizmami i biomimetyka.",
+      "sections": [
+        "12",
+        "1"
+      ],
+      "lessons": [
+        {
+          "id": "biotechnologia-i-bioinformatyka",
+          "title": "Biotechnologia, bioinformatyka i inżynieria biomedyczna",
+          "summary": "Od odkryć Ludwika Pasteura do współczesnych nauk na styku biologii, informatyki i techniki: szanse i potencjalne zagrożenia.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "12.1",
+            "1.p1.2"
+          ]
+        },
+        {
+          "id": "transplantologia-i-krwiodawstwo",
+          "title": "Transplantologia i krwiodawstwo: dar, który ratuje życie",
+          "summary": "Osiągnięcia transplantologii, zgodność tkankowa oraz znaczenie honorowego krwiodawstwa i dawstwa narządów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "12.2"
+          ]
+        },
+        {
+          "id": "komorki-macierzyste-w-medycynie",
+          "title": "Komórki macierzyste: nadzieja w trudnych chorobach",
+          "summary": "Jak badania nad komórkami macierzystymi pomagają szukać terapii w chorobie Parkinsona, urazach rdzenia, cukrzycy i chorobach serca.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "12.3"
+          ]
+        },
+        {
+          "id": "ai-w-biologii-i-medycynie",
+          "title": "Sztuczna inteligencja w biologii i medycynie",
+          "summary": "Wykorzystanie AI w obrazowaniu medycznym i badaniach białek oraz granice i zagrożenia tej technologii.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "12.p1.1"
+          ]
+        },
+        {
+          "id": "mikroorganizmy-recykling-i-biomimetyka",
+          "title": "Mikroorganizmy w recyklingu i biomimetyka",
+          "summary": "Innowacyjne przetwarzanie odpadów z udziałem mikroorganizmów oraz technologie inspirowane budową organizmów żywych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "12.p1.2",
+            "12.p1.3"
+          ]
+        },
+        {
+          "id": "powtorka-i-sprawdzian-biologia-jutra",
+          "title": "Powtórka i sprawdzian: biologia jutra",
+          "summary": "Podsumowanie i sprawdzian z biotechnologii, transplantologii, komórek macierzystych, AI, recyklingu i biomimetyki.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "12.1",
+            "12.2",
+            "12.3",
+            "12.p1.1",
+            "12.p1.2",
+            "12.p1.3"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+---
+title: "Rozpuszczalność i jej krzywe: nasycony czy nienasycony?"
+requirements: ["4.4"]
+minutes: 45
+status: szkic
+goals:
+  - 'wyjaśnisz, czym jest rozpuszczalność substancji i czym różni się od stężenia procentowego,'
+  - 'sporządzisz wykres krzywej rozpuszczalności w wodzie w zależności od temperatury na podstawie tabeli danych,'
+  - 'ocenisz na podstawie położenia punktu względem krzywej (albo z tabeli), czy roztwór jest nienasycony, nasycony, czy zawiera nadmiar nierozpuszczonego osadu,'
+  - 'przewidzisz i obliczysz masę substancji, która wykrystalizuje podczas schładzania roztworu.'
+keywords: [rozpuszczalność, krzywa rozpuszczalności, roztwór nasycony, roztwór nienasycony, osad, krystalizacja, temperatura]
+---
+
+## Ile cukru zmieści się w szklance herbaty?
+
+Wsypujesz pierwszą łyżeczkę cukru do zimnej wody – po chwili znika. Drugą, trzecią, piątą – nadal się rozpuszczają. W końcu jednak kolejne kryształki opadają na dno i nie chcą zniknąć, choćby mieszać szklankę przez pół godziny. Woda osiągnęła swój **limit pojemności** dla cukru w tej temperaturze.
+
+Gdyby teraz tę samą szklankę ostrożnie podgrzać, biały osad na dnie nagle się rozpuści – w gorącej wodzie zmieści się znacznie więcej cukru niż w zimnej! Z solą kuchenną jest inaczej: w gorącej wodzie rozpuszcza się jej prawie tyle samo co w zimnej. Jak chemicy opisują i porównują te limity dla różnych substancji?
+
+## Czym dokładnie jest rozpuszczalność?
+
+Żeby uczciwie porównać, jak dobrze rozpuszczają się różne substancje, chemicy ustalili wspólną miarę: zawsze biorą dokładnie **$100\ \text{g}$ czystej wody** i sprawdzają, ile maksymalnie gramów danej substancji zmieści się w niej w wybranej temperaturze.
+
+```callout
+kind: definicja
+title: Rozpuszczalność (R)
+text: '**Rozpuszczalność ($R$)** to maksymalna liczba gramów substancji, jaką można rozpuścić w **$100\ \text{g}$ rozpuszczalnika (wody)** w określonej temperaturze (a dla gazów – także pod określonym ciśnieniem), aby otrzymać **roztwór nasycony**.'
+```
+
+```callout
+kind: uwaga
+title: 'Nie myl rozpuszczalności ze stężeniem procentowym!'
+text: '**Stężenie procentowe ($c_p$)** mówi o gramach substancji w **$100\ \text{g}$ całego roztworu**. **Rozpuszczalność ($R$)** mówi o gramach substancji w **$100\ \text{g}$ samej wody**! W tej jednej różnicy kryje się połowa sukcesu w całym dziale o roztworach.'
+```
+
+### Roztwór nienasycony, nasycony i z osadem
+
+Wyobraź sobie windę, której udźwig to dokładnie $36\ \text{g}$ soli kuchennej na $100\ \text{g}$ wody w temperaturze $20^\circ\text{C}$:
+
+- **Roztwór nienasycony** – wsypano **mniej** niż $36\ \text{g}$ soli (np. $20\ \text{g}$). Woda ma jeszcze „wolne miejsce”: w tej samej temperaturze da się rozpuścić jeszcze $16\ \text{g}$ soli.
+- **Roztwór nasycony** – wsypano **dokładnie** $36\ \text{g}$ soli. Woda jest pełna po brzegi: w $20^\circ\text{C}$ nie rozpuści się już ani jeden dodatkowy kryształek.
+- **Roztwór nasycony z osadem** – wsypano **więcej** niż $36\ \text{g}$ soli (np. $45\ \text{g}$). Rozpuści się maksymalnie $36\ \text{g}$, a pozostałe $9\ \text{g}$ opadnie na dno jako **nierozpuszczony osad**. Ciecz nad osadem to właśnie roztwór nasycony.
+
+```callout
+kind: ciekawostka
+title: 'A czy istnieje roztwór „bardziej niż nasycony”?'
+text: 'W szczególnych warunkach, przy bardzo powolnym i spokojnym schładzaniu gorącego roztworu nasyconego bez wstrząsów i pyłków, można czasem otrzymać nietrwały **roztwór przesycony** (zawiera więcej substancji, niż wynika z rozpuszczalności). Wystarczy jednak lekko nim potrząsnąć albo wrzucić jeden mikroskopijny kryształek – i nadmiar błyskawicznie krystalizuje, oddając ciepło. Dokładnie tak działają wielorazowe **żelowe ogrzewacze do rąk** z metalową blaszką w środku!'
+```
+
+## Tabela danych i krzywa rozpuszczalności
+
+Poniższa tabela przedstawia przybliżoną rozpuszczalność (w gramach substancji na $100\ \text{g}$ wody) trzech dobrze znanych soli w pięciu temperaturach:
+
+| Substancja | $0^\circ\text{C}$ | $20^\circ\text{C}$ | $40^\circ\text{C}$ | $60^\circ\text{C}$ | $80^\circ\text{C}$ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Azotan(V) potasu ($\text{KNO}_3$) | $13$ | $32$ | $64$ | $110$ | $169$ |
+| Chlorek sodu ($\text{NaCl}$) | $35{,}7$ | $36{,}0$ | $36{,}6$ | $37{,}3$ | $38{,}4$ |
+| Siarczan(VI) miedzi(II) bezwodny ($\text{CuSO}_4$) | $14$ | $21$ | $29$ | $40$ | $56$ |
+
+Spójrz na liczby w tabeli! Jak bardzo różnią się te trzy substancje:
+
+- Dla **$\text{KNO}_3$** rozpuszczalność rośnie błyskawicznie – między $0^\circ\text{C}$ a $80^\circ\text{C}$ zwiększa się aż trzynaście razy!
+- Dla **$\text{CuSO}_4$** rozpuszczalność rośnie wyraźnie i równomiernie (cztery razy).
+- Dla **$\text{NaCl}$** (soli kuchennej) temperatura prawie nie ma znaczenia – linia na wykresie jest niemal pozioma!
+
+### Jak samodzielnie narysować wykres krzywej rozpuszczalności?
+
+Gdy dane z tabeli przeniesiemy na układ współrzędnych, powstaje **krzywa rozpuszczalności**. Zobacz, jak sporządzić ją wzorowo w zeszycie w kratkę lub na papierze milimetrowym:
+
+```steps
+title: Sporządzamy wykres krzywej rozpuszczalności w 5 krokach
+steps:
+  - icon: '1'
+    title: 'Narysuj i podpisz osie wraz z jednostkami'
+    text: 'Na osi poziomej zaznacz temperaturę $T\ [^\circ\text{C}]$ (np. od $0$ do $80^\circ\text{C}$), a na osi pionowej rozpuszczalność $R\ [\text{g}/100\ \text{g}\ \text{H}_2\text{O}]$ (np. od $0$ do $180$).'
+  - icon: '2'
+    title: 'Dobierz równomierną skalę na każdej osi'
+    text: 'Pilnuj równych odstępów! Na przykład na osi poziomej $2$ kratki to $10^\circ\text{C}$, a na osi pionowej $1$ kratka to $10\ \text{g}/100\ \text{g}\ \text{H}_2\text{O}$. Nie zmieniaj skali w połowie osi.'
+  - icon: '3'
+    title: 'Nanieś punkty z tabeli'
+    text: 'Dla każdego pomiaru znajdź parę $(T, R)$ i zaznacz ją wyraźnym krzyżykiem lub kropką – na przykład dla $\text{KNO}_3$: $(0, 13)$, $(20, 32)$, $(40, 64)$, $(60, 110)$, $(80, 169)$.'
+  - icon: '4'
+    title: 'Połącz punkty gładką krzywą'
+    text: 'Rozpuszczalność zmienia się w przyrodzie płynnie, dlatego punkty łączymy miękką, gładką linią (**krzywą rozpuszczalności**), a nie ostro załamaną łamaną.'
+  - icon: '5'
+    title: 'Podpisz każdą krzywą i nadaj wykresowi tytuł'
+    text: 'Jeśli na jednym wykresie rysujesz kilka substancji ($\text{KNO}_3$, $\text{NaCl}$, $\text{CuSO}_4$), użyj różnych kolorów i podpisz każdą linię jej wzorem chemicznym.'
+done: 'Wykres pozwala błyskawicznie odczytać rozpuszczalność nawet w pośrednich temperaturach, np. w 30 °C lub 50 °C!'
+```
+
+## Jedno spojrzenie na wykres: trzy strefy roztworu
+
+Krzywa rozpuszczalności dzieli płaszczyznę wykresu na **trzy obszary**. Wystarczy zaznaczyć punkt odpowiadający Twojej mieszaninie (temperatura i liczba gramów substancji na $100\ \text{g}$ wody), aby natychmiast rozpoznać rodzaj roztworu:
+
+```text
+R [g / 100 g H2O]
+  ^
+  |                                              /
+160|                                            /  KNO3
+  |         POWYZEJ KRZYWEJ                    /
+120|      (roztwor nasycony + OSAD)           /
+  |                                         .*  <-- punkt A (60°C, 110 g):
+100|                                       / |      NA KRZYWEJ = roztwor nasycony
+  |                                      /   |
+ 80|                                   /     |  schladzanie z 60°C do 20°C:
+  |                                  /       |  110 g -> 32 g
+ 60|                               /         |  wykrystalizuje 78 g KNO3!
+  |                              /           v
+ 40|            . . . . . . . . * <----------'  punkt B (20°C, 32 g)
+  |           /                 |  PONIZEJ KRZYWEJ
+ 20|        /                   |  (roztwor nienasycony)
+  |  *----'                     |
+  +---------+---------+---------+---------+---------> T [°C]
+  0        20        40        60        80
+```
+
+- **Punkt PONIŻEJ krzywej** $\rightarrow$ **roztwór nienasycony** (cała substancja się rozpuściła i zmieściłoby się jej jeszcze więcej).
+- **Punkt NA krzywej** $\rightarrow$ **roztwór nasycony** (woda mieści dokładnie tyle substancji, ile wynosi limit w tej temperaturze).
+- **Punkt POWYŻEJ krzywej** $\rightarrow$ **roztwór nasycony z osadem** (woda nie przyjmie już więcej substancji; różnica między wysokością punktu a krzywą to masa osadu na dnie!).
+
+## Schładzanie i krystalizacja – jak wyhodować kryształy?
+
+Spójrz na strzałkę na powyższym schemacie:
+
+1. W temperaturze **$60^\circ\text{C}$** przygotowujemy nasycony roztwór $\text{KNO}_3$ w $100\ \text{g}$ wody. Z tabeli wiemy, że rozpuszcza się aż **$110\ \text{g}$** tej soli.
+2. Następnie schładzamy roztwór do **$20^\circ\text{C}$**. W $20^\circ\text{C}$ w $100\ \text{g}$ wody mieści się już tylko **$32\ \text{g}$ $\text{KNO}_3$**.
+3. Co dzieje się z nadmiarem soli? Wypada z roztworu w postaci kryształów na dnie naczynia – zachodzi **krystalizacja**!
+4. Ile soli wykrystalizowało?
+   $$m_{\text{kryst}} = 110\ \text{g} - 32\ \text{g} = 78\ \text{g}\ \text{KNO}_3$$
+
+A jak postępować, gdy wody nie jest dokładnie $100\ \text{g}$, lecz na przykład **$50\ \text{g}$** albo **$200\ \text{g}$**? Wystarczy prosta proporcja!
+
+- W **$50\ \text{g}$ wody** (połowa $100\ \text{g}$) rozpuści się dokładnie **połowa** wartości $R$ z tabeli.
+- W **$200\ \text{g}$ wody** (dwa razy więcej niż $100\ \text{g}$) rozpuści się **dwa razy więcej** niż wartość $R$ z tabeli.
+
+Na przykład w $40^\circ\text{C}$ dla $\text{KNO}_3$ mamy $R = 64\ \text{g}/100\ \text{g}$ wody, więc w $50\ \text{g}$ wody maksymalnie rozpuści się $32\ \text{g}$ tej soli. Jeśli wsypiemy $25\ \text{g}$ – roztwór będzie **nienasycony** (zmieści się jeszcze $7\ \text{g}$). Jeśli wsypiemy $40\ \text{g}$ – otrzymamy **roztwór nasycony** oraz **$8\ \text{g}$ osadu** na dnie.
+
+```callout
+kind: ciekawostka
+title: 'A co z gazami? Dlaczego ciepła cola szybciej traci bąbelki?'
+text: 'Rozpuszczalność większości ciał stałych rośnie ze wzrostem temperatury, ale dla **gazów** (np. dwutlenku węgla $\text{CO}_2$ w wodzie gazowanej albo tlenu $\text{O}_2$ w jeziorze) jest dokładnie odwrotnie – **maleje** wraz ze wzrostem temperatury! Dlatego otwarta ciepła woda gazowana błyskawicznie traci bąbelki, a latem w nagrzanych, płytkich stawach spada ilość rozpuszczonego tlenu, co zagraża rybom.'
+```
+
+## Poćwicz odczytywanie danych i ocenę roztworu
+
+Korzystaj w zadaniach z tabeli rozpuszczalności umieszczonej wyżej w lekcji.
+
+```match
+title: Połącz położenie punktu na wykresie z opisem sytuacji w zlewce
+pairs:
+  - { left: 'Punkt leży poniżej krzywej rozpuszczalności', right: 'Roztwór nienasycony – można w tej temperaturze dosypać jeszcze więcej substancji' }
+  - { left: 'Punkt leży dokładnie na krzywej rozpuszczalności', right: 'Roztwór nasycony – brak osadu, ale kolejny kryształek już się nie rozpuści' }
+  - { left: 'Punkt leży powyżej krzywej rozpuszczalności', right: 'Roztwór nasycony z osadem na dnie – wsypano więcej niż wynosi limit' }
+  - { left: 'Punkt z krzywej przesuwa się w lewo (niższa temperatura)', right: 'Rozpuszczalność spada, więc nadmiar soli zaczyna krystalizować' }
+```
+
+```reveal
+title: 'Zadanie 1 – siarczan(VI) miedzi(II) w 200 g wody'
+prompt: 'Do $200\ \text{g}$ wody o temperaturze $60^\circ\text{C}$ wsypano $80\ \text{g}$ bezwodnego $\text{CuSO}_4$ i dokładnie wymieszano. Korzystając z tabeli z lekcji, określ, czy powstał roztwór nienasycony, nasycony, czy nasycony z osadem.'
+hint: 'Odczytaj $R$ dla $\text{CuSO}_4$ w $60^\circ\text{C}$ (na $100\ \text{g}$ wody) i pomnóż przez $2$, ponieważ mamy $200\ \text{g}$ wody.'
+answer: 'Z tabeli: w $60^\circ\text{C}$ rozpuszczalność bezwodnego $\text{CuSO}_4$ wynosi $R = 40\ \text{g}/100\ \text{g}$ wody. W $200\ \text{g}$ wody może więc rozpuścić się maksymalnie $2 \cdot 40\ \text{g} = 80\ \text{g}$ tej soli. Ponieważ wsypano dokładnie $80\ \text{g}$, otrzymano **roztwór nasycony** (bez osadu na dnie).'
+```
+
+```reveal
+title: 'Zadanie 2 – sól kuchenna w 50 g wody'
+prompt: 'Do $50\ \text{g}$ wody o temperaturze $20^\circ\text{C}$ wsypano $20\ \text{g}$ $\text{NaCl}$ i mieszano przez kilka minut. Jaki roztwór otrzymano? Czy na dnie zlewki zostanie osad, a jeśli tak – jaka będzie jego masa?'
+hint: 'W $20^\circ\text{C}$ w $100\ \text{g}$ wody rozpuszcza się $36{,}0\ \text{g}$ $\text{NaCl}$. Ile zmieści się w połowie tej ilości wody ($50\ \text{g}$)?'
+answer: 'W $50\ \text{g}$ wody w temperaturze $20^\circ\text{C}$ rozpuści się maksymalnie $\frac{36{,}0\ \text{g}}{2} = 18{,}0\ \text{g}$ $\text{NaCl}$. Wsypano $20\ \text{g}$, czyli więcej niż wynosi limit. Otrzymano **roztwór nasycony z osadem**, a na dnie zostanie $20{,}0\ \text{g} - 18{,}0\ \text{g} = 2{,}0\ \text{g}$ nierozpuszczonego $\text{NaCl}$.'
+```
+
+```reveal
+title: 'Zadanie 3 – krystalizacja azotanu(V) potasu przy oziębianiu'
+prompt: 'W $50\ \text{g}$ wody o temperaturze $80^\circ\text{C}$ sporządzono roztwór nasycony $\text{KNO}_3$, a następnie schłodzono go do temperatury $40^\circ\text{C}$. Oblicz masę $\text{KNO}_3$, która wykrystalizuje na dnie zlewki.'
+hint: 'Najpierw oblicz, ile $\text{KNO}_3$ rozpuszcza się w $50\ \text{g}$ wody w $80^\circ\text{C}$ i w $40^\circ\text{C}$, korzystając z tabeli ($169\ \text{g}$ oraz $64\ \text{g}$ na $100\ \text{g}$ wody).'
+answer: '1. W $80^\circ\text{C}$ w $50\ \text{g}$ wody rozpuszcza się $\frac{169\ \text{g}}{2} = 84{,}5\ \text{g}$ $\text{KNO}_3$. 2. W $40^\circ\text{C}$ w $50\ \text{g}$ wody zmieści się już tylko $\frac{64\ \text{g}}{2} = 32{,}0\ \text{g}$ $\text{KNO}_3$. 3. Różnica wykrystalizuje: $m_{\text{kryst}} = 84{,}5\ \text{g} - 32{,}0\ \text{g} = 52{,}5\ \text{g}$. Odpowiedź: Wykrystalizuje **$52{,}5\ \text{g}$ $\text{KNO}_3$**.'
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się – rozpuszczalność i krzywe rozpuszczalności
+questions:
+  - question: 'Do jakiej masy wody odnosi się standardowa wartość rozpuszczalności podawana w tablicach i na krzywych rozpuszczalności?'
+    options:
+      - text: 'do 100 g wody (rozpuszczalnika)'
+        correct: true
+      - text: 'do 100 g całego roztworu'
+        feedback: 'Do 100 g całego roztworu odnosi się stężenie procentowe, natomiast rozpuszczalność dotyczy 100 g samej wody!'
+      - text: 'do 1000 g wody'
+        feedback: 'W szkolnych tabelach i na wykresach krzywych rozpuszczalności punktem odniesienia jest zawsze 100 g rozpuszczalnika.'
+  - question: 'Która z trzech soli omawianych na lekcji (KNO₃, NaCl, CuSO₄) ma krzywą rozpuszczalności niemal poziomą?'
+    options:
+      - text: 'NaCl (chlorek sodu)'
+        correct: true
+      - text: 'KNO₃ (azotan(V) potasu)'
+        feedback: 'Krzywa KNO₃ pnie się niezwykle stromo w górę – między 0 °C a 80 °C rozpuszczalność rośnie aż 13 razy!'
+      - text: 'CuSO₄ (siarczan(VI) miedzi(II))'
+        feedback: 'Rozpuszczalność CuSO₄ rośnie wyraźnie (od 14 g do 56 g na 100 g wody), więc jej wykres wyraźnie wznosi się w górę.'
+  - question: 'W temperaturze 40 °C rozpuszczalność KNO₃ wynosi 64 g/100 g wody. Do 100 g wody w 40 °C wsypano 50 g KNO₃. Jaki roztwór otrzymano?'
+    options:
+      - text: 'Roztwór nienasycony (można jeszcze rozpuścić 14 g soli).'
+        correct: true
+      - text: 'Roztwór nasycony bez osadu.'
+        feedback: 'Roztwór byłby nasycony dopiero po wsypaniu pełnych 64 g soli.'
+      - text: 'Roztwór nasycony z 14 g osadu na dnie.'
+        feedback: '50 g to mniej niż limit 64 g, więc cała sól rozpuści się bez śladu osadu.'
+  - question: 'Jak najłatwiej zamienić roztwór nasycony KNO₃ w roztwór nienasycony bez zmiany jego masy?'
+    options:
+      - text: 'Ogrzać roztwór (podnieść temperaturę).'
+        correct: true
+      - text: 'Schłodzić roztwór.'
+        feedback: 'Schłodzenie zmniejsza rozpuszczalność KNO₃ i powoduje krystalizację (osad), a nie roztwór nienasycony.'
+      - text: 'Dolać wody.'
+        feedback: 'Dolanie wody również uczyni roztwór nienasyconym, ale zwiększa masę roztworu – pytanie dotyczyło zmiany bez zmiany masy!'
+      - text: 'Odparować część wody.'
+        feedback: 'Odparowanie wody usuwa rozpuszczalnik i powoduje wytrącanie się kryształów, a dodatkowo zmniejsza masę roztworu.'
+  - question: 'Dlaczego w gorące letnie dni w płytkich stawach rybom może brakować tlenu?'
+    options:
+      - text: 'Ponieważ rozpuszczalność gazów (w tym tlenu) w wodzie maleje wraz ze wzrostem temperatury.'
+        correct: true
+      - text: 'Ponieważ tlen w wyższej temperaturze krystalizuje na dnie stawu.'
+        feedback: 'Tlen jest gazem, w temperaturze letniej nie tworzy stałych kryształów – ucieka z cieplejszej wody do atmosfery.'
+      - text: 'Ponieważ rozpuszczalność wszystkich substancji maleje ze wzrostem temperatury.'
+        feedback: 'Dla większości ciał stałych rozpuszczalność rośnie ze wzrostem temperatury; odwrotna zależność jest typowa dla gazów.'
+```
+
+## Podsumowanie
+
+- **Rozpuszczalność ($R$)** to maksymalna masa substancji (w gramach), jaka może rozpuścić się w **$100\ \text{g}$ wody** w danej temperaturze.
+- **Krzywa rozpuszczalności** pokazuje zależność rozpuszczalności od temperatury: dla większości soli rośnie ze wzrostem temperatury (dla $\text{KNO}_3$ gwałtownie, dla $\text{NaCl}$ prawie wcale), natomiast dla gazów **maleje**.
+- Punkt leżący **poniżej krzywej** oznacza **roztwór nienasycony**, punkt **na krzywej** – **roztwór nasycony**, a punkt **powyżej krzywej** – **roztwór nasycony z nierozpuszczonym osadem**.
+- Gdy roztwór nasycony o stromo rosnącej krzywej (np. $\text{KNO}_3$) schłodzimy, nadmiar substancji wydziela się z roztworu w procesie **krystalizacji**.
+- Dla innej masy wody niż $100\ \text{g}$ (np. $50\ \text{g}$ lub $200\ \text{g}$) limit rozpuszczalności skalujemy proporcjonalnie.

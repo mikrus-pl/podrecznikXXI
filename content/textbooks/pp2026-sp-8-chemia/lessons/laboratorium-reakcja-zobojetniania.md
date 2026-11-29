@@ -1,0 +1,215 @@
+---
+title: "Laboratorium: reakcja zobojętniania – kwas spotyka zasadę"
+requirements: ["7.8"]
+minutes: 45
+status: szkic
+goals:
+  - 'wyjaśnisz, na czym polega reakcja zobojętniania na poziomie jonów H⁺ i OH⁻,'
+  - 'przeprowadzisz i opiszesz krok po kroku doświadczenie zobojętniania zasady sodowej kwasem solnym ze wskaźnikiem,'
+  - 'zapiszesz i bezbłędnie zbilansujesz cząsteczkowe równania reakcji zobojętniania dla pięciu poznanych kwasów z wodorotlenkami.'
+keywords: [reakcja zobojętniania, sól, woda, fenoloftaleina, papierek uniwersalny, równanie cząsteczkowe, kwas, wodorotlenek, zasada]
+---
+
+## Dwie żrące ciecze, z których powstaje słona woda
+
+Wyobraź sobie dwie butelki na laboratoryjnym stole. W pierwszej znajduje się rozcieńczony **kwas chlorowodorowy** ($\text{HCl(aq)}$) – żrący roztwór o bardzo niskim $\text{pH}$, który rozpuszcza kamień w czajniku i piecze skórę. W drugiej jest **zasada sodowa** ($\text{NaOH(aq)}$) – równie niebezpieczny, śliski roztwór o bardzo wysokim $\text{pH}$, z którego produkuje się środki do udrażniania rur.
+
+Co stanie się, gdy zmieszasz te dwie groźne substancje w dokładnie dobranych proporcjach?
+
+Ani wybuch, ani jeszcze silniejsza trucizna! Dwa przeciwieństwa dosłownie się **kasują** – powstaje czysta woda oraz zwykła sól kuchenna ($\text{NaCl}$), a odczyn roztworu staje się idealnie **obojętny** ($\text{pH} = 7$). Ten sam mechanizm ratuje nas, gdy po zbyt obfitym posiłku pojawia się zgaga: tabletka z wodorotlenkiem magnezu ($\text{Mg}(\text{OH})_2$) zobojętnia nadmiar kwasu solnego w żołądku.
+
+## Co dzieje się w zlewce na poziomie jonów?
+
+Pamiętasz już z poprzednich lekcji, skąd bierze się odczyn roztworu wodnego:
+- w roztworze **kwasu** pływają kationy wodoru $\text{H}^+$ (oraz aniony reszty kwasowej),
+- w roztworze **zasady** pływają aniony wodorotlenkowe $\text{OH}^-$ (oraz kationy metalu).
+
+Kiedy wlewasz kwas do zasady, jony $\text{H}^+$ i $\text{OH}^-$ natychmiast się spotykają i łączą ze sobą. Każdy jon $\text{H}^+$ ma ładunek dodatni $+1$, a każdy jon $\text{OH}^-$ ładunek ujemny $-1$. Razem tworzą elektrycznie obojętną, doskonale znaną cząsteczkę **wody**:
+
+$$\text{H}^+ + \text{OH}^- \longrightarrow \text{H}_2\text{O}$$
+
+Gdy wszystkie jony $\text{H}^+$ znajdą swoje pary w postaci jonów $\text{OH}^-$, w roztworze nie ma już ani nadmiaru kwasu, ani nadmiaru zasady. A co zostaje z reszty? Kation metalu z wodorotlenku (np. $\text{Na}^+$) oraz anion reszty kwasowej z kwasu (np. $\text{Cl}^-$) – czyli jony budujące **sól**!
+
+```callout
+kind: definicja
+title: Reakcja zobojętniania
+text: '**Reakcja zobojętniania** to reakcja chemiczna między kwasem a wodorotlenkiem (zasadą), w której powstają **sól** i **woda**. Jej istotą jest łączenie się kationów wodoru $\text{H}^+$ z anionami wodorotlenkowymi $\text{OH}^-$ w obojętne cząsteczki wody $\text{H}_2\text{O}$.'
+```
+
+Całą przemianę można zapisać krótkim schematem ogólnym, który działa dla każdego kwasu i każdego wodorotlenku:
+
+$$\text{kwas} + \text{wodorotlenek} \longrightarrow \text{sól} + \text{woda}$$
+
+## Doświadczenie: polowanie na znikający malinowy kolor
+
+W bezbarwnej wodzie ani kwas solny, ani zasada sodowa nie mają koloru. Skąd więc wiadomo, w której dokładnie sekundzie wszystkie jony $\text{OH}^-$ zostały już zobojętnione? Pomaga **wskaźnik kwasowo-zasadowy** – najlepiej **fenoloftaleina**, która w środowisku zasadowym świeci intensywnie malinowo, a w obojętnym i kwasowym jest całkowicie bezbarwna.
+
+**Sprzęt i odczynniki:** zlewka (lub kolba stożkowa), pipeta, bagietka szklana, parownica, palnik z trójnogiem i siatką (lub płyta grzewcza), okulary ochronne i rękawiczki; rozcieńczony roztwór $\text{NaOH(aq)}$, rozcieńczony roztwór $\text{HCl(aq)}$, roztwór fenoloftaleiny, uniwersalne papierki wskaźnikowe ze skalą barwną.
+
+```steps
+title: Przebieg doświadczenia – zobojętnianie NaOH kwasem HCl(aq)
+steps:
+  - icon: 🥽
+    title: Zasady BHP przed startem
+    text: 'Załóż okulary ochronne i rękawiczki. Zarówno zasada sodowa ($\text{NaOH}$), jak i kwas solny ($\text{HCl(aq)}$) są żrące – w razie zachlapania natychmiast spłukuj skórę dużą ilością zimnej wody i powiadom osobę prowadzącą.'
+  - icon: 🧪
+    title: Przygotowanie roztworu zasady ze wskaźnikiem
+    text: 'Wlej do czystej zlewki ok. $20\ \text{cm}^3$ rozcieńczonego roztworu zasady sodowej ($\text{NaOH}$) i dodaj 2–3 krople **fenoloftaleiny**. Obserwacja: bezbarwna ciecz natychmiast przybiera intensywną, **malinową barwę** (odczyn zasadowy, $\text{pH} > 7$).'
+  - icon: 💧
+    title: Powolne wkraplanie kwasu
+    text: 'Nabierz pipetą rozcieńczony kwas chlorowodorowy ($\text{HCl(aq)}$) i powoli, kropla po kropli, wkraplaj go do zlewki, cały czas delikatnie mieszając zawartość bagietką. Zauważysz, że w miejscu wpadania kropli kolor na ułamek sekundy blednie, ale po zamieszaniu wraca.'
+  - icon: ✨
+    title: Moment zobojętnienia
+    text: 'Pod koniec wkraplaj kwas bardzo ostrożnie – po jednej kropli. W pewnym momencie jedna kropla sprawia, że **cały roztwór nagle się odbarwia** i staje się przezroczysty jak woda! Zatrzymaj wkraplanie.'
+  - icon: 📏
+    title: Potwierdzenie papierkiem uniwersalnym
+    text: 'Zanurz bagietkę w bezbarwnym roztworze i dotknij nią uniwersalnego papierka wskaźnikowego. Porównaj barwę ze skalą – papierek przyjmuje kolor żółtozielony, co oznacza **$\text{pH} \approx 7$** (odczyn obojętny). Jeśli pokazał $\text{pH} < 7$, oznacza to drobny nadmiar kwasu.'
+  - icon: 🔥
+    title: 'Opcjonalnie – sprawdźmy, co zostało w zlewce!'
+    text: 'Przelej kilka centymetrów sześciennych obojętnego roztworu do parownicy i ostrożnie odparuj wodę (pod opieką osoby prowadzącej). Na dnie naczynia pojawią się drobne, **białe kryształki** – to powstała w reakcji sól, czyli **chlorek sodu** ($\text{NaCl}$).'
+done: Obserwacje i wniosek gotowe!
+```
+
+```callout
+kind: uwaga
+title: Nigdy nie próbuj soli z laboratorium!
+text: 'Nawet jeśli z równania reakcji wynika, że w parownicy powstał chlorek sodu ($\text{NaCl}$), **bezwzględnie nie wolno go próbować smakiem**. Po pierwsze, w roztworze znajduje się dodany wcześniej wskaźnik (fenoloftaleina). Po drugie, wystarczy jedna nadmiarowa kropla $\text{HCl}$ lub $\text{NaOH}$, aby w kryształkach zostały żrące ślady reagenta.'
+```
+
+**Wniosek z doświadczenia:** Podczas dodawania kwasu chlorowodorowego do zasady sodowej zachodzi **reakcja zobojętniania**. Jony $\text{OH}^-$ zostają związane przez jony $\text{H}^+$ w cząsteczki wody, dlatego odczyn zmienia się z zasadowego na obojętny, a produktami są chlorek sodu i woda:
+
+$$\text{HCl} + \text{NaOH} \longrightarrow \text{NaCl} + \text{H}_2\text{O}$$
+
+## Jak zapisywać i bilansować równania zobojętniania?
+
+Pisanie równań zobojętniania staje się niezwykle proste, gdy zapamiętasz jedną sprytną regułę **parowania $\text{H}^+$ i $\text{OH}^-$**.
+
+```callout
+kind: wskazowka
+title: Złoty trik na bilansowanie bez zgadywania
+text: 'Każdy atom wodoru kwasowego ($\text{H}^+$) potrzebuje dokładnie jednej grupy wodorotlenkowej ($\text{OH}^-$), aby utworzyć jedną cząsteczkę wody ($\text{H}_2\text{O}$). Dlatego najpierw wyrównaj **liczbę wodorów w kwasie** z **liczbą grup $\text{OH}$ w wodorotlenku** – dokładnie tyle samo cząsteczek $\text{H}_2\text{O}$ powstanie po prawej stronie! Wzór soli układasz osobno na podstawie wartościowości metalu i reszty kwasowej.'
+```
+
+Prześledźmy tę metodę na najtrudniejszym szkolnym przykładzie – reakcji **kwasu fosforowego(V)** z **wodorotlenkiem wapnia**:
+1. Wypisujemy wzory substratów i poprawny wzór soli (wapń ma wartościowość II, reszta $\text{PO}_4$ ma wartościowość III, więc na krzyż powstaje $\text{Ca}_3(\text{PO}_4)_2$):
+   $$\text{H}_3\text{PO}_4 + \text{Ca}(\text{OH})_2 \longrightarrow \text{Ca}_3(\text{PO}_4)_2 + \text{H}_2\text{O}$$
+2. Liczymy pary $\text{H}$ i $\text{OH}$: jedna cząsteczka $\text{H}_3\text{PO}_4$ daje **3** wodory, a jeden wzór $\text{Ca}(\text{OH})_2$ daje **2** grupy $\text{OH}$. Najmniejsza wspólna wielokrotność liczb 3 i 2 to **6**.
+3. Bierzemy więc **$2\ \text{H}_3\text{PO}_4$** (razem 6 H) oraz **$3\ \text{Ca}(\text{OH})_2$** (razem 6 OH). Z sześciu par powstaje dokładnie **$6\ \text{H}_2\text{O}$**, a po lewej mamy już 3 atomy $\text{Ca}$ i 2 grupy $\text{PO}_4$ – idealnie tyle, ile w $\text{Ca}_3(\text{PO}_4)_2$!
+   $$2\ \text{H}_3\text{PO}_4 + 3\ \text{Ca}(\text{OH})_2 \longrightarrow \text{Ca}_3(\text{PO}_4)_2 + 6\ \text{H}_2\text{O}$$
+
+## Pięć kwasów w akcji – przegląd wzorcowych równań
+
+Poniższa tabela zbiera wzorcowe, zbilansowane równania cząsteczkowe dla wszystkich pięciu kwasów wymaganych w tym dziale: $\text{HCl(aq)}$, $\text{HNO}_3$, $\text{H}_2\text{SO}_4$, $\text{H}_3\text{PO}_4$ oraz $\text{CH}_3\text{COOH}$.
+
+| Kwas | Przykładowe równanie zobojętniania | Nazwa powstałej soli |
+|---|---|---|
+| kwas chlorowodorowy $\text{HCl(aq)}$ | $\text{HCl} + \text{NaOH} \to \text{NaCl} + \text{H}_2\text{O}$ | chlorek sodu |
+| kwas chlorowodorowy $\text{HCl(aq)}$ | $2\ \text{HCl} + \text{Mg}(\text{OH})_2 \to \text{MgCl}_2 + 2\ \text{H}_2\text{O}$ | chlorek magnezu |
+| kwas azotowy(V) $\text{HNO}_3$ | $2\ \text{HNO}_3 + \text{Ca}(\text{OH})_2 \to \text{Ca}(\text{NO}_3)_2 + 2\ \text{H}_2\text{O}$ | azotan(V) wapnia |
+| kwas siarkowy(VI) $\text{H}_2\text{SO}_4$ | $\text{H}_2\text{SO}_4 + 2\ \text{NaOH} \to \text{Na}_2\text{SO}_4 + 2\ \text{H}_2\text{O}$ | siarczan(VI) sodu |
+| kwas siarkowy(VI) $\text{H}_2\text{SO}_4$ | $\text{H}_2\text{SO}_4 + \text{Ca}(\text{OH})_2 \to \text{CaSO}_4 + 2\ \text{H}_2\text{O}$ | siarczan(VI) wapnia |
+| kwas fosforowy(V) $\text{H}_3\text{PO}_4$ | $\text{H}_3\text{PO}_4 + 3\ \text{KOH} \to \text{K}_3\text{PO}_4 + 3\ \text{H}_2\text{O}$ | fosforan(V) potasu |
+| kwas fosforowy(V) $\text{H}_3\text{PO}_4$ | $2\ \text{H}_3\text{PO}_4 + 3\ \text{Ca}(\text{OH})_2 \to \text{Ca}_3(\text{PO}_4)_2 + 6\ \text{H}_2\text{O}$ | fosforan(V) wapnia |
+| kwas octowy $\text{CH}_3\text{COOH}$ | $\text{CH}_3\text{COOH} + \text{NaOH} \to \text{CH}_3\text{COONa} + \text{H}_2\text{O}$ | octan sodu |
+
+```callout
+kind: zapamietaj
+title: Uwaga na kwas octowy (CH₃COOH)!
+text: 'W cząsteczce $\text{CH}_3\text{COOH}$ są cztery atomy wodoru, ale **tylko jeden** – ten stojący na samym końcu w grupie $-\text{COOH}$ – odłącza się jako $\text{H}^+$ i reaguje z $\text{OH}^-$. Trzy wodory w grupie $\text{CH}_3-$ są mocno związane z węglem i pozostają w reszcie octanowej $\text{CH}_3\text{COO}^-$. W solach kwasu octowego symbol metalu zapisujemy na końcu: $\text{CH}_3\text{COONa}$ (octan sodu), a dla metalu dwuwartościowego w nawiasie: $(\text{CH}_3\text{COO})_2\text{Ca}$ (octan wapnia).'
+```
+
+## Poćwicz w praktyce
+
+```order
+task: Ułóż etapy doświadczenia zobojętniania zasady sodowej kwasem solnym we właściwej kolejności.
+items:
+  - Założenie okularów ochronnych i rękawiczek oraz wlanie rozcieńczonego roztworu NaOH do zlewki.
+  - Dodanie 2–3 kropli fenoloftaleiny – roztwór przybiera malinową barwę.
+  - Powolne wkraplanie pipetą rozcieńczonego kwasu HCl(aq) przy ciągłym mieszaniu bagietką.
+  - Zatrzymanie wkraplania dokładnie w chwili, gdy malinowa barwa znika i roztwór staje się bezbarwny.
+  - Sprawdzenie odczynu uniwersalnym papierkiem wskaźnikowym (pH ≈ 7) oraz opcjonalne odparowanie wody w parownicy.
+```
+
+Spróbuj teraz samodzielnie zapisać i zbilansować poniższe równania w zeszycie, a dopiero potem odsłoń odpowiedzi!
+
+```reveal
+title: Zadanie 1 – kwas azotowy(V) i wodorotlenek magnezu
+prompt: 'Zapisz i zbilansuj równanie cząsteczkowe reakcji zobojętniania kwasu azotowego(V) ($\text{HNO}_3$) za pomocą wodorotlenku magnezu ($\text{Mg}(\text{OH})_2$). Podaj nazwę powstałej soli.'
+hint: 'Jedna grupa $\text{Mg}(\text{OH})_2$ dostarcza aż 2 jony $\text{OH}^-$, a $\text{HNO}_3$ tylko 1 jon $\text{H}^+$. Ile cząsteczek kwasu i ile cząsteczek wody trzeba zapisać?'
+answer: 'Równanie: $2\ \text{HNO}_3 + \text{Mg}(\text{OH})_2 \to \text{Mg}(\text{NO}_3)_2 + 2\ \text{H}_2\text{O}$. Powstała sól to **azotan(V) magnezu**. Sprawdzenie bilansu: 4 atomy H, 2 atomy N, 8 atomów O i 1 atom Mg po obu stronach.'
+```
+
+```reveal
+title: Zadanie 2 – kwas fosforowy(V) i wodorotlenek sodu
+prompt: 'Zapisz i zbilansuj równanie cząsteczkowe reakcji kwasu fosforowego(V) ($\text{H}_3\text{PO}_4$) z wodorotlenkiem sodu ($\text{NaOH}$). Podaj nazwę powstałej soli.'
+hint: 'Kwas $\text{H}_3\text{PO}_4$ ma 3 wodory kwasowe, więc potrzebuje 3 grup $\text{OH}^-$ z zasady sodowej.'
+answer: 'Równanie: $\text{H}_3\text{PO}_4 + 3\ \text{NaOH} \to \text{Na}_3\text{PO}_4 + 3\ \text{H}_2\text{O}$. Powstała sól to **fosforan(V) sodu**. Sprawdzenie bilansu: 6 H, 1 P, 7 O i 3 Na po obu stronach.'
+```
+
+```reveal
+title: Zadanie 3 – kwas octowy i wodorotlenek wapnia
+prompt: 'Zapisz i zbilansuj równanie reakcji kwasu octowego ($\text{CH}_3\text{COOH}$) z wodorotlenkiem wapnia ($\text{Ca}(\text{OH})_2$). Pamiętaj, ile wodorów kwasowych ma kwas octowy!'
+hint: 'Jedna cząsteczka $\text{CH}_3\text{COOH}$ oddaje tylko 1 jon $\text{H}^+$, a $\text{Ca}(\text{OH})_2$ ma 2 grupy $\text{OH}^-$.'
+answer: 'Równanie: $2\ \text{CH}_3\text{COOH} + \text{Ca}(\text{OH})_2 \to (\text{CH}_3\text{COO})_2\text{Ca} + 2\ \text{H}_2\text{O}$. Powstała sól to **octan wapnia**. Sprawdzenie bilansu: 4 C, 10 H, 6 O i 1 Ca po obu stronach.'
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się – reakcja zobojętniania
+questions:
+  - question: Jakie produkty powstają zawsze w reakcji zobojętniania kwasu wodorotlenkiem?
+    options:
+      - text: sól i woda
+        correct: true
+      - text: sól i wodór
+        feedback: 'Wodór wydziela się w reakcji kwasu z aktywnym metalem, a nie z wodorotlenkiem. W zobojętnianiu jony H⁺ i OH⁻ tworzą wodę!'
+      - text: dwa tlenki metali
+        feedback: W reakcji kwasu z wodorotlenkiem powstają sól oraz cząsteczki wody H₂O.
+      - text: tlen i dwutlenek węgla
+        feedback: Te gazy nie są produktami reakcji zobojętniania kwasu zasadą.
+  - question: 'Dlaczego w doświadczeniu z $\text{NaOH}$ i $\text{HCl(aq)}$ roztwór z fenoloftaleiną odbarwia się po dodaniu odpowiedniej ilości kwasu?'
+    options:
+      - text: 'Ponieważ jony $\text{OH}^-$ zostały związane przez jony $\text{H}^+$ w cząsteczki wody i roztwór przestał mieć odczyn zasadowy.'
+        correct: true
+      - text: Ponieważ kwas chlorowodorowy niszczy i odparowuje fenoloftaleinę ze zlewki.
+        feedback: Fenoloftaleina zostaje w roztworze – po prostu w środowisku obojętnym i kwasowym jest bezbarwna.
+      - text: Ponieważ sól kuchenna ma biały kolor i przykrywa barwę malinową.
+        feedback: 'Roztwór chlorku sodu jest całkowicie przezroczysty, a zmiana barwy wskaźnika wynika ze spadku pH.'
+  - question: 'Które równanie reakcji zobojętniania jest zapisane i zbilansowane POPRAWNIE?'
+    options:
+      - text: '$\text{H}_2\text{SO}_4 + 2\ \text{NaOH} \to \text{Na}_2\text{SO}_4 + 2\ \text{H}_2\text{O}$'
+        correct: true
+      - text: '$\text{H}_2\text{SO}_4 + \text{NaOH} \to \text{NaSO}_4 + \text{H}_2\text{O}$'
+        feedback: 'Sód jest jednowartościowy, a reszta siarczanowa(VI) dwuwartościowa – wzór soli to $\text{Na}_2\text{SO}_4$, więc potrzeba $2\ \text{NaOH}$ i powstają $2\ \text{H}_2\text{O}$.'
+      - text: '$\text{H}_2\text{SO}_4 + 2\ \text{NaOH} \to \text{Na}_2\text{SO}_4 + \text{H}_2\text{O}$'
+        feedback: 'Policz atomy wodoru: po lewej są 4 (2 z kwasu i 2 z zasady), więc po prawej muszą powstać $2\ \text{H}_2\text{O}$!'
+      - text: '$2\ \text{H}_2\text{SO}_4 + \text{NaOH} \to \text{Na}_2\text{SO}_4 + 2\ \text{H}_2\text{O}$'
+        feedback: 'Po lewej jest tylko 1 atom sodu, a po prawej 2 – ten zapis nie spełnia prawa zachowania masy.'
+  - question: 'Ile cząsteczek wody powstaje w zbilansowanym równaniu reakcji $2\ \text{H}_3\text{PO}_4 + 3\ \text{Ca}(\text{OH})_2 \to \text{Ca}_3(\text{PO}_4)_2 + \dots\ \text{H}_2\text{O}$?'
+    options:
+      - text: '6'
+        correct: true
+      - text: '3'
+        feedback: 'Z $2\ \text{H}_3\text{PO}_4$ mamy 6 atomów wodoru kwasowego, a z $3\ \text{Ca}(\text{OH})_2$ aż 6 grup $\text{OH}$ – razem tworzą 6 cząsteczek $\text{H}_2\text{O}$.'
+      - text: '5'
+        feedback: 'Liczby wodorów i grup OH się parują, a nie sumują ze współczynnikami (2 + 3).'
+      - text: '2'
+        feedback: 'Sprawdź liczbę atomów wodoru po lewej stronie: $2 \cdot 3 + 3 \cdot 2 = 12$ atomów H, czyli 6 cząsteczek $\text{H}_2\text{O}$.'
+  - question: 'Co jest produktem reakcji kwasu octowego ($\text{CH}_3\text{COOH}$) z wodorotlenkiem potasu ($\text{KOH}$)?'
+    options:
+      - text: '$\text{CH}_3\text{COOK} + \text{H}_2\text{O}$'
+        correct: true
+      - text: '$\text{K}_4\text{CH}_3\text{COO} + 4\ \text{H}_2\text{O}$'
+        feedback: 'W kwasie octowym tylko jeden końcowy atom wodoru reaguje z grupą $\text{OH}^-$!'
+      - text: '$\text{CH}_3\text{COOK} + \text{H}_2$'
+        feedback: 'Kwas + wodorotlenek zawsze daje sól i wodę, a nie gazowy wodór.'
+```
+
+## Podsumowanie
+
+- **Reakcja zobojętniania** zachodzi według schematu: $\text{kwas} + \text{wodorotlenek} \to \text{sól} + \text{woda}$.
+- Istotą zobojętniania jest łączenie się kationów wodoru $\text{H}^+$ z anionami wodorotlenkowymi $\text{OH}^-$ w obojętne cząsteczki wody: $\text{H}^+ + \text{OH}^- \to \text{H}_2\text{O}$.
+- Przebieg reakcji w laboratorium najłatwiej śledzić z **fenoloftaleiną**: malinowy roztwór zasady odbarwia się dokładnie w momencie zobojętnienia, a papierek uniwersalny potwierdza $\text{pH} \approx 7$.
+- Aby bezbłędnie zbilansować równanie zobojętniania, najpierw dobierz jednakową liczbę atomów wodoru kwasowego i grup $\text{OH}$ – ta sama liczba wskaże liczbę cząsteczek powstałej wody.
+- W kwasie octowym ($\text{CH}_3\text{COOH}$) odłącza się wyłącznie jeden, końcowy atom wodoru, dlatego z $\text{NaOH}$ powstaje octan sodu ($\text{CH}_3\text{COONa}$) i jedna cząsteczka wody.

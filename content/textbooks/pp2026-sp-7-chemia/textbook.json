@@ -1,0 +1,417 @@
+{
+  "id": "pp2026-sp-7-chemia",
+  "versionId": "pp2026",
+  "school": "sp",
+  "grade": 7,
+  "subjectId": "chemia",
+  "level": null,
+  "variant": null,
+  "title": "Chemia",
+  "subtitle": "Klasa VII szkoły podstawowej – podstawa programowa 2026",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-11-29",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Kompletny podręcznik chemii dla klasy VII (3 rozdziały, 28 lekcji): historia chemii i jej rola we współczesnym świecie, bezpieczeństwo i praca w laboratorium, budowa atomu, jony, izotopy, reakcje jądrowe, układ okresowy, cząsteczki, kryształy jonowe i molekularne, wartościowość oraz wzory sumaryczne i strukturalne.",
+  "chapters": [
+    {
+      "id": "chemia-i-laboratorium",
+      "title": "Chemia wokół nas i bezpieczne laboratorium",
+      "summary": "Od czterech żywiołów do współczesnej nauki, rola chemii w życiu codziennym i klimacie, krytyczna ocena źródeł, BHP, piktogramy, szkło laboratoryjne i pierwsze udokumentowane badanie.",
+      "sections": [
+        "1",
+        "2",
+        "p1"
+      ],
+      "lessons": [
+        {
+          "id": "od-alchemii-do-nauki",
+          "title": "Od czterech żywiołów do nowoczesnej chemii",
+          "summary": "Etapy rozwoju chemii, przełomowe odkrycia naukowe (m.in. obalenie teorii czterech żywiołów przez Roberta Boyle’a) i wpływ chemii na cywilizację.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "1.1",
+            "1.2"
+          ]
+        },
+        {
+          "id": "chemia-w-zyciu-i-klimacie",
+          "title": "Chemia wokół nas: szanse, ryzyka i sprawdzanie faktów",
+          "summary": "Zastosowania chemii w medycynie, rolnictwie, energetyce i ochronie środowiska, wpływ na klimat oraz krytyczna ocena informacji medialnych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "1.3",
+            "1.4"
+          ]
+        },
+        {
+          "id": "bezpieczenstwo-i-piktogramy",
+          "title": "Bezpieczeństwo w pracowni, piktogramy i karty charakterystyki",
+          "summary": "Zasady BHP w laboratorium, rozpoznawanie piktogramów zagrożeń na odczynnikach i produktach domowych, czytanie kart charakterystyki i reakcja na zagrożenie.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "2.1"
+          ]
+        },
+        {
+          "id": "szklo-i-sprzet-laboratoryjny",
+          "title": "Poznajemy pracownię: szkło i sprzęt laboratoryjny",
+          "summary": "Rozpoznawanie i zastosowania 26 naczyń, przyrządów i akcesoriów szkolnej pracowni chemicznej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "2.2"
+          ]
+        },
+        {
+          "id": "jak-opisac-doswiadczenie",
+          "title": "Jak zaplanować, opisać i udokumentować doświadczenie",
+          "summary": "Elementy opisu doświadczenia i eksperymentu (hipoteza, zmienna niezależna i zależna), tworzenie instrukcji i prowadzenie dziennika laboratoryjnego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "2.3",
+            "2.4",
+            "p1.1"
+          ]
+        },
+        {
+          "id": "laboratorium-pierwsze-badanie",
+          "title": "Laboratorium: moje pierwsze doświadczenie i raport",
+          "summary": "Przeprowadzenie rozdziału mieszaniny zgodnie z instrukcją, zapis obserwacji w dzienniku i opracowanie raportu z wnioskami.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "2.1",
+            "2.2",
+            "2.3",
+            "2.4",
+            "2.5",
+            "p1.1"
+          ]
+        },
+        {
+          "id": "powtorka-chemia-i-laboratorium",
+          "title": "Powtórka: chemia i pracownia laboratoryjna",
+          "summary": "Utrwalenie historii chemii, weryfikacji źródeł, BHP, piktogramów, sprzętu oraz zasad projektowania doświadczeń.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "1.1",
+            "1.2",
+            "1.3",
+            "1.4",
+            "2.1",
+            "2.2",
+            "2.3",
+            "2.4",
+            "2.5"
+          ]
+        },
+        {
+          "id": "sprawdzian-chemia-i-laboratorium",
+          "title": "Sprawdzian: chemia i bezpieczne laboratorium",
+          "summary": "Sprawdzian z działów o roli chemii i pracy w pracowni chemicznej.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "1.3",
+            "1.4",
+            "2.1",
+            "2.2",
+            "2.3",
+            "2.4",
+            "2.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atom-i-uklad-okresowy",
+      "title": "Atom, jądro i układ okresowy",
+      "summary": "Z czego zbudowana jest materia w najmniejszej skali: protony, neutrony, chmura elektronowa, jony, izotopy, reakcje jądrowe i układ okresowy pierwiastków.",
+      "sections": [
+        "3"
+      ],
+      "lessons": [
+        {
+          "id": "budowa-atomu-i-czastki",
+          "title": "Wnętrze atomu: jądro i chmura elektronowa",
+          "summary": "Atom jako układ elektrycznie obojętny, budowa jądra (protony, neutrony), chmura elektronowa oraz ładunki cząstek subatomowych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.1",
+            "3.2"
+          ]
+        },
+        {
+          "id": "atom-czasteczka-jon",
+          "title": "Atom, cząsteczka, kation i anion – rozpoznajemy drobiny",
+          "summary": "Klasyfikacja drobin na podstawie budowy i ładunku elektrycznego: atomy, cząsteczki, kationy i aniony.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.3"
+          ]
+        },
+        {
+          "id": "izotopy-i-zapis-jadra",
+          "title": "Liczba atomowa, masowa i izotopy",
+          "summary": "Ustalanie liczby protonów i neutronów na podstawie zapisu jądra oraz porównywanie jąder izotopów i różnych pierwiastków.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.4"
+          ]
+        },
+        {
+          "id": "reakcje-jadrowe-a-chemiczne",
+          "title": "Reakcja jądrowa a reakcja chemiczna",
+          "summary": "Czym przemiana jądrowa różni się od reakcji chemicznej, gdzie zachodzi w przyrodzie i jak korzysta z niej człowiek.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.5"
+          ]
+        },
+        {
+          "id": "uklad-okresowy-mapa-pierwiastkow",
+          "title": "Układ okresowy: mapa wszystkich pierwiastków",
+          "summary": "Porządek według rosnącej liczby atomowej, grupy i okresy oraz odczytywanie kluczowych informacji o pierwiastkach.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.6"
+          ]
+        },
+        {
+          "id": "jak-czytac-uklad-okresowy-cwiczenia",
+          "title": "Warsztat: szyfr układu okresowego i budowa drobin",
+          "summary": "Ćwiczenia praktyczne z układem okresowym, określaniem protonów, neutronów, elektronów, jonów i izotopów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4",
+            "3.6"
+          ]
+        },
+        {
+          "id": "powtorka-atom-i-uklad",
+          "title": "Powtórka: atom, jony i układ okresowy",
+          "summary": "Porządkujemy wiadomości o budowie atomu, drobinach, izotopach, reakcjach jądrowych i układzie okresowym.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4",
+            "3.5",
+            "3.6"
+          ]
+        },
+        {
+          "id": "sprawdzian-atom-i-uklad",
+          "title": "Sprawdzian: budowa atomu i układ okresowy",
+          "summary": "Sprawdzian z pierwszej części działu o budowie materii.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4",
+            "3.5",
+            "3.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "czasteczki-krysztaly-wartosciowosc",
+      "title": "Cząsteczki, kryształy i wartościowość",
+      "summary": "Jak atomy łączą się w cząsteczki i kryształy: wzory sumaryczne, kryształy molekularne i jonowe, wartościowość, nazewnictwo związków dwupierwiastkowych oraz wzory strukturalne.",
+      "sections": [
+        "3",
+        "p1"
+      ],
+      "lessons": [
+        {
+          "id": "czasteczki-wzory-i-stosunki",
+          "title": "Cząsteczki: jak czytać wzory i stosunki liczbowe atomów",
+          "summary": "Cząsteczka jako obojętny zespół atomów połączonych w określonej kolejności; określanie pierwiastków i stosunków liczbowych ze wzoru.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.7"
+          ]
+        },
+        {
+          "id": "modele-czasteczek-i-krysztaly-molekularne",
+          "title": "Modele cząsteczek i kryształy molekularne",
+          "summary": "Budowanie i analiza modeli prostych cząsteczek oraz budowa kryształów molekularnych na przykładzie lodu i cukru.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.8"
+          ]
+        },
+        {
+          "id": "krysztal-jonowy-soli",
+          "title": "Kryształ jonowy: dlaczego sól kuchenna nie ma cząsteczek",
+          "summary": "Sieć krystaliczna NaCl jako regularny układ kationów i anionów oraz różnica między kryształem jonowym a molekularnym.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.9"
+          ]
+        },
+        {
+          "id": "wzory-zwiazkow-jonowych",
+          "title": "Wzory związków jonowych: układanka ładunków",
+          "summary": "Zapisywanie wzoru sumarycznego związku jonowego na podstawie jonów oraz rozpoznawanie jonów tworzących związek dwupierwiastkowy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.10"
+          ]
+        },
+        {
+          "id": "wartosciowosc-pierwiastkow",
+          "title": "Wartościowość: ile połączeń tworzy atom?",
+          "summary": "Czym jest wartościowość w cząsteczce i w jonie prostym oraz wartościowości pierwiastków grup 1, 2, 13, 17, a także C, O, N, P i S.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.11",
+            "3.12"
+          ]
+        },
+        {
+          "id": "wzory-i-nazwy-dwupierwiastkowe",
+          "title": "Wzory i nazwy związków dwupierwiastkowych",
+          "summary": "Ustalanie wzorów i nazw związków dwupierwiastkowych oraz odczytywanie wartościowości ze wzoru sumarycznego i strukturalnego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.12"
+          ]
+        },
+        {
+          "id": "wzory-strukturalne-proste",
+          "title": "Rysujemy wzory strukturalne: proste cząsteczki",
+          "summary": "Jak zamienić wartościowość na kreski wiązań w cząsteczkach H₂, N₂, O₂, Cl₂, NH₃, H₂O, HCl, CO, CO₂ i SO₂.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.13"
+          ]
+        },
+        {
+          "id": "wzory-strukturalne-kwasy-i-wegiel",
+          "title": "Wzory strukturalne kwasów i łańcuchów węglowych",
+          "summary": "Rysowanie wzorów strukturalnych kwasów tlenowych (H₂SO₄, HNO₃, H₂CO₃, H₃PO₄) oraz alkanów, alkoholi i kwasu octowego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.13",
+            "3.12"
+          ]
+        },
+        {
+          "id": "laboratorium-modele-czasteczek",
+          "title": "Laboratorium: budujemy modele cząsteczek i kryształów",
+          "summary": "Praktyczne warsztaty modelowania cząsteczek i kryształu NaCl oraz porównywanie modeli ze wzorami strukturalnymi.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.7",
+            "3.8",
+            "3.9",
+            "3.13"
+          ]
+        },
+        {
+          "id": "projekt-chemia-na-zywo",
+          "title": "Projekt: wydarzenie popularyzujące naukę",
+          "summary": "Przygotowanie i relacja z udziału stacjonarnego lub online w pokazie, festiwalu lub wykładzie o praktycznych zastosowaniach chemii.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "1.3",
+            "p1.2"
+          ]
+        },
+        {
+          "id": "powtorka-czasteczki-i-wartosciowosc",
+          "title": "Powtórka: cząsteczki, kryształy i wartościowość",
+          "summary": "Zestawienie wzorów, nazw, modeli, kryształów i wzorów strukturalnych przed sprawdzianem.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.7",
+            "3.8",
+            "3.9",
+            "3.10",
+            "3.11",
+            "3.12",
+            "3.13"
+          ]
+        },
+        {
+          "id": "sprawdzian-czasteczki-i-wartosciowosc",
+          "title": "Sprawdzian: cząsteczki, kryształy i wartościowość",
+          "summary": "Sprawdzian z drugiej części działu o budowie materii.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.7",
+            "3.8",
+            "3.9",
+            "3.10",
+            "3.11",
+            "3.12",
+            "3.13"
+          ]
+        }
+      ]
+    }
+  ]
+}

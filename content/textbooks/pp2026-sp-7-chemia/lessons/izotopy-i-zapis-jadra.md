@@ -1,0 +1,230 @@
+---
+title: "Liczba atomowa, masowa i izotopy"
+requirements: ["3.4"]
+minutes: 45
+status: szkic
+goals:
+  - 'odczytasz liczbę atomową Z i liczbę masową A z zapisu jądra i obliczysz na ich podstawie liczbę protonów oraz neutronów,'
+  - 'wyjaśnisz, czym są izotopy, na przykładach węgla, wodoru i chloru,'
+  - 'rozstrzygniesz bezbłędnie, czy dwa zapisane jądra to izotopy tego samego pierwiastka, czy dwa różne pierwiastki (nawet gdy mają taką samą liczbę masową!).'
+keywords: [liczba atomowa, liczba masowa, izotopy, zapis jądra, proton, neutron, prot, deuter, tryt]
+---
+
+## Ten sam pierwiastek, a różna waga?
+
+Pomyśl o graficie w ołówku, diamentowym wiertle i starożytnym kawałku drewna wykopanym przez archeologów. Wszystkie te przedmioty zawierają atomy **węgla** – i wszystkie te atomy reagują chemicznie dokładnie tak samo.
+
+A jednak gdyby położyć pojedyncze atomy węgla z tego kawałka drewna na niewyobrażalnie czułej wadze, okazałoby się, że nie ważą tyle samo! Około 99% atomów węgla ma masę około $12\ \text{u}$, około 1% ma masę $13\ \text{u}$, a maleńki ułamek – masę $14\ \text{u}$.
+
+Jak to możliwe, że wszystkie są atomami węgla, skoro różnią się masą? Przecież gdyby zmienić liczbę protonów, przestałyby być węglem! Zgadza się – jedynym elementem jądra, którego liczbę można zmienić bez zmiany pierwiastka, są **obojętne neutrony**. Właśnie tak działają **izotopy**.
+
+## Dwie liczby, które opisują każde jądro: Z i A
+
+Aby dokładnie zapisać skład konkretnego jądra atomowego, chemicy i fizycy używają dwóch liczb umieszczonych po lewej stronie symbolu pierwiastka:
+
+$${}^{A}_{Z}\text{E}$$
+
+Gdzie $\text{E}$ oznacza symbol pierwiastka (np. $\text{C}$, $\text{H}$, $\text{Cl}$), natomiast dwie liczby po lewej stronie to:
+
+1. **Liczba atomowa $Z$** (zawsze **na dole**, ta mniejsza) – to **liczba protonów w jądrze atomowym**.
+   - Liczba $Z$ jest jak **dowód tożsamości (numer PESEL) pierwiastka**! Każdy atom, który ma dokładnie $6$ protonów ($Z = 6$), **jest węglem** – bez żadnych wyjątków. Każdy atom o $Z = 1$ jest wodorem, a o $Z = 17$ – chlorem.
+   - W elektrycznie obojętnym atomie liczba $Z$ mówi nam od razu także o **liczbie elektronów** (bo w atomie $p^+ = e^-$).
+
+2. **Liczba masowa $A$** (zawsze **u góry**, ta większa lub równa $Z$) – to **łączna liczba protonów i neutronów w jądrze** (czyli wszystkich ciężkich cząstek jądra, zwanych nukleonami):
+
+$$A = Z + N$$
+
+Dlaczego do liczby masowej $A$ **nie dodajemy elektronów**? Bo pamiętasz z pierwszej lekcji rozdziału, że elektron jest prawie 1840 razy lżejszy od protonu i neutronu. Jego masa prawie nic nie wnosi – to jak waga dwóch ciężkich arbuzów razem z ziarnkiem kurzu.
+
+A skoro znamy łączną liczbę protonów i neutronów ($A$) oraz samą liczbę protonów ($Z$), to **liczbę neutronów $N$** obliczamy jednym prostym odejmowaniem:
+
+$$N = A - Z$$
+
+```callout
+kind: definicja
+title: Liczba atomowa Z i liczba masowa A
+text: '**Liczba atomowa $Z$** to liczba protonów w jądrze atomowym – jednoznacznie identyfikuje pierwiastek chemiczny. **Liczba masowa $A$** to suma liczby protonów ($Z$) i neutronów ($N$) w jądrze: $A = Z + N$. Liczbę neutronów wyznaczamy ze wzoru $N = A - Z$.'
+```
+
+Przećwiczmy odczyt zapisu jądra krok po kroku na przykładzie najpowszechniejszego jądra węgla: ${}^{12}_{6}\text{C}$.
+
+```steps
+title: 'Jak odczytać zapis jądra ¹²₆C?'
+steps:
+  - icon: 🆔
+    title: 'Czytamy dolną liczbę Z'
+    text: 'Na dole po lewej stoi $Z = 6$. Oznacza to dokładnie **$6$ protonów** w jądrze – i właśnie dlatego to jest pierwiastek węgiel ($\text{C}$).'
+  - icon: ⚖️
+    title: 'Czytamy górną liczbę A'
+    text: 'U góry po lewej stoi $A = 12$. Oznacza to, że w jądrze siedzi łącznie **$12$ ciężkich cząstek** (protonów i neutronów razem).'
+  - icon: ➖
+    title: 'Odejmujemy, żeby znaleźć neutrony'
+    text: 'Liczba neutronów to $N = A - Z = 12 - 6 = 6$. W jądrze ${}^{12}_{6}\text{C}$ znajduje się więc **$6$ protonów** i **$6$ neutronów**.'
+  - icon: ☁️
+    title: 'A ile elektronów ma obojętny atom?'
+    text: 'Jeśli mamy obojętny atom ${}^{12}_{6}\text{C}$ (bez znaku ładunku po prawej), w chmurze elektronowej krąży tyle samo elektronów co protonów, czyli **$6$ elektronów**.'
+done: Proste!
+```
+
+## Izotopy – ta sama rodzina, inna liczba neutronów
+
+Teraz porównajmy dwa jądra węgla: ${}^{12}_{6}\text{C}$ i ${}^{14}_{6}\text{C}$.
+- W ${}^{12}_{6}\text{C}$ mamy $Z = 6$ protonów oraz $N = 12 - 6 = 6$ neutronów.
+- W ${}^{14}_{6}\text{C}$ mamy $Z = 6$ protonów oraz $N = 14 - 6 = 8$ neutronów.
+
+Oba jądra mają **tę samą liczbę protonów** ($Z = 6$), więc oba należą do **tego samego pierwiastka – węgla**. Różnią się wyłącznie **liczbą neutronów** (a przez to także liczbą masową $A$). Takie odmiany atomów tego samego pierwiastka nazywamy **izotopami** (z greckiego *isos* = równy, *topos* = miejsce – bo w układzie okresowym zajmują dokładnie tę samą kratkę!).
+
+```callout
+kind: definicja
+title: Izotopy
+text: '**Izotopy** to atomy (lub jądra) **tego samego pierwiastka chemicznego**, które mają **taką samą liczbę protonów** (tę samą liczbę atomową $Z$), ale **różną liczbę neutronów** (i w efekcie różną liczbę masową $A$).'
+```
+
+Poznaj trzy najsłynniejsze rodziny izotopów w przyrodzie:
+
+| Pierwiastek | Zapisy izotopów | Liczba protonów ($Z$) | Liczba neutronów ($N = A - Z$) | Co warto wiedzieć? |
+|---|---|---|---|---|
+| **Węgiel** ($\text{C}$) | ${}^{12}_{6}\text{C}$, ${}^{14}_{6}\text{C}$ | zawsze $6$ | $6$ lub $8$ | ${}^{12}_{6}\text{C}$ to ok. 99% węgla na Ziemi; ${}^{14}_{6}\text{C}$ jest promieniotwórczy i służy do datowania znalezisk archeologicznych |
+| **Wodór** ($\text{H}$) | ${}^{1}_{1}\text{H}$, ${}^{2}_{1}\text{H}$, ${}^{3}_{1}\text{H}$ | zawsze $1$ | $0$, $1$ lub $2$ | Jedyne izotopy z własnymi nazwami: **prot** (${}^{1}_{1}\text{H}$ – brak neutronu!), **deuter** (${}^{2}_{1}\text{H}$), **tryt** (${}^{3}_{1}\text{H}$) |
+| **Chlor** ($\text{Cl}$) | ${}^{35}_{17}\text{Cl}$, ${}^{37}_{17}\text{Cl}$ | zawsze $17$ | $18$ lub $20$ | W przyrodzie występują razem w stosunku ok. 3 : 1 – dlatego średnia masa atomowa chloru wynosi $35{,}45\ \text{u}$, a nie liczbę całkowitą! |
+
+```callout
+kind: ciekawostka
+title: Skrót węgiel-14 i woda, która tonie!
+text: 'W książkach i artykułach często pisze się skrótowo **węgiel-14** (${}^{14}\text{C}$) albo **chlor-35** (${}^{35}\text{Cl}$) bez podawania dolnej liczby $Z$. Dlaczego? Bo sama nazwa albo symbol pierwiastka już jednoznacznie zdradza $Z$ (węgiel zawsze ma $Z = 6$, chlor zawsze $Z = 17$). Ciekawostka o wodorze: woda zbudowana z cięższego izotopu wodoru – deuteru (${}^{2}_{1}\text{H}$) – nazywa się **ciężką wodą**. Kostka lodu z ciężkiej wody nie pływa jak zwykły lód, tylko tonie na dno szklanki ze zwykłą wodą!'
+```
+
+## Pułapka! Izotopy czy dwa różne pierwiastki?
+
+Na sprawdzianach bardzo często dostajesz parę zapisów jąder i pytanie: **jaka relacja łączy te dwa jądra?** Najczęstszy błąd polega na spojrzeniu najpierw na górną liczbę $A$. **Nigdy nie zaczynaj od góry – ZAWSZE patrz najpierw na dół, na liczbę protonów $Z$!**
+
+Porównaj dwa przypadki:
+1. **Para ${}^{35}_{17}\text{Cl}$ i ${}^{37}_{17}\text{Cl}$:**
+   - Dolne liczby $Z$: $17$ i $17$ $\Rightarrow$ **takie same!**
+   - Liczby neutronów $N$: $35 - 17 = 18$ oraz $37 - 17 = 20$ $\Rightarrow$ **różne!**
+   - Wniosek: to **izotopy tego samego pierwiastka** (chloru).
+
+2. **Para ${}^{14}_{6}\text{C}$ i ${}^{14}_{7}\text{N}$:**
+   - Uwaga! Oba jądra mają u góry tę samą liczbę masową $A = 14$! Kto nie uważa, mógłby pomyśleć, że to izotopy!
+   - Ale spójrz na dolne liczby $Z$: pierwsze jądro ma $Z = 6$ protonów (węgiel), a drugie $Z = 7$ protonów (azot) $\Rightarrow$ **różne $Z$!**
+   - Wniosek: to **jądra dwóch różnych pierwiastków chemicznych**! (Mimo takiej samej liczby masowej $A = 14$.)
+
+3. **Para ${}^{14}_{6}\text{C}$ i ${}^{16}_{8}\text{O}$:**
+   - Sprawdźmy neutrony: w węglu $14 - 6 = 8$ neutronów, w tlenie $16 - 8 = 8$ neutronów.
+   - Czy taka sama liczba neutronów czyni z nich izotopy? **Nie!** Znowu patrzymy na $Z$: $6 \neq 8$, więc to **dwa różne pierwiastki chemiczne**!
+
+```callout
+kind: zapamietaj
+title: 'Błyskawiczny test relacji dwóch jąder'
+text: 'Patrz ZAWSZE na dolną liczbę $Z$ (liczbę protonów): jeśli **$Z_1 = Z_2$** i liczby neutronów są różne $\Rightarrow$ to **izotopy tego samego pierwiastka**. Jeśli **$Z_1 \neq Z_2$** $\Rightarrow$ to **dwa różne pierwiastki chemiczne** – nawet wtedy, gdy mają identyczną liczbę masową $A$ (jak ${}^{14}_{6}\text{C}$ i ${}^{14}_{7}\text{N}$) albo identyczną liczbę neutronów!'
+```
+
+## Ćwiczenia praktyczne
+
+Poćwicz obliczanie protonów i neutronów oraz rozpoznawanie par jąder.
+
+```match
+title: Określ relację między podanymi parami jąder
+pairs:
+  - { left: '¹²₆C i ¹⁴₆C', right: 'izotopy tego samego pierwiastka (oba mają 6 protonów, różnią się neutronami)' }
+  - { left: '¹⁴₆C i ¹⁴₇N', right: 'dwa różne pierwiastki o tej samej liczbie masowej (6 i 7 protonów)' }
+  - { left: '¹₁H i ²₁H', right: 'izotopy wodoru: prot (0 neutronów) i deuter (1 neutron)' }
+  - { left: '³⁵₁₇Cl i ³⁷₁₇Cl', right: 'izotopy chloru (oba mają 17 protonów, ale 18 i 20 neutronów)' }
+  - { left: '⁴⁰₁₈Ar i ⁴⁰₂₀Ca', right: 'dwa różne pierwiastki: argon (18 protonów) i wapń (20 protonów)' }
+```
+
+```order
+task: 'Ułóż podane jądra atomowe w kolejności od NAJMNIEJSZEJ do NAJWIĘKSZEJ liczby neutronów (policz N = A − Z dla każdego!).'
+items:
+  - 'Prot ¹₁H (N = 0)'
+  - 'Deuter ²₁H (N = 1)'
+  - 'Hel ⁴₂He (N = 2)'
+  - 'Węgiel ¹²₆C (N = 6)'
+  - 'Tlen ¹⁶₈O (N = 8)'
+  - 'Sód ²³₁₁Na (N = 12)'
+```
+
+```reveal
+title: Zadanie 1 – Rozkładamy jądra na czynniki pierwsze
+prompt: 'Podaj liczbę protonów, liczbę neutronów oraz liczbę elektronów w obojętnych atomach opisanych zapisami: a) ${}^{19}_{9}\text{F}$, b) ${}^{31}_{15}\text{P}$, c) ${}^{56}_{26}\text{Fe}$.'
+hint: 'Liczba protonów $= Z$ (dolna), liczba elektronów w obojętnym atomie $= Z$, liczba neutronów $= A - Z$ (górna minus dolna).'
+answer: 'a) ${}^{19}_{9}\text{F}$ (fluor): $9$ protonów, $19 - 9 = 10$ neutronów, $9$ elektronów. b) ${}^{31}_{15}\text{P}$ (fosfor): $15$ protonów, $31 - 15 = 16$ neutronów, $15$ elektronów. c) ${}^{56}_{26}\text{Fe}$ (żelazo): $26$ protonów, $56 - 26 = 30$ neutronów, $26$ elektronów.'
+```
+
+```reveal
+title: Zadanie 2 – Zapisz jądro na podstawie opisu
+prompt: 'Zapisz w postaci ${}^{A}_{Z}\text{E}$ dwa jądra: a) jądro tlenu ($\text{O}$), które zawiera $8$ protonów i $10$ neutronów, b) jądro potasu ($\text{K}$), które zawiera $19$ protonów i $21$ neutronów.'
+hint: 'Najpierw policz górną liczbę masową $A = Z + N$!'
+answer: 'a) $Z = 8$, $A = 8 + 10 = 18$, zapis: **${}^{18}_{8}\text{O}$**. b) $Z = 19$, $A = 19 + 21 = 40$, zapis: **${}^{40}_{19}\text{K}$**.'
+```
+
+```reveal
+title: Zadanie 3 – Cztery tajemnicze jądra z notatki
+prompt: 'Badacz zapisał skład czterech jąder bez podawania symboli pierwiastków: jądro P ($17\ \text{p}^+, 18\ \text{n}^0$), jądro Q ($18\ \text{p}^+, 22\ \text{n}^0$), jądro R ($17\ \text{p}^+, 20\ \text{n}^0$), jądro S ($20\ \text{p}^+, 20\ \text{n}^0$). a) Które dwa jądra są izotopami tego samego pierwiastka? b) Które dwa jądra mają taką samą liczbę masową $A$, mimo że należą do różnych pierwiastków? c) Które dwa jądra mają taką samą liczbę neutronów, ale są różnymi pierwiastkami?'
+answer: 'Policzmy najpierw $A = Z + N$: P ma $A = 35$, Q ma $A = 40$, R ma $A = 37$, S ma $A = 40$. a) **P i R** są izotopami tego samego pierwiastka (oba mają $Z = 17$ protonów – to chlor ${}^{35}_{17}\text{Cl}$ i ${}^{37}_{17}\text{Cl}$). b) **Q i S** mają tę samą liczbę masową $A = 40$, ale różne $Z$ ($18$ i $20$), więc to różne pierwiastki (argon i wapń). c) **R i S** mają po $20$ neutronów, ale różne liczby protonów ($17$ i $20$), więc także są różnymi pierwiastkami.'
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Sprawdź się: liczba atomowa, masowa i izotopy'
+questions:
+  - question: 'Ile protonów i ile neutronów znajduje się w jądrze atomu chloru o zapisie ³⁷₁₇Cl?'
+    options:
+      - text: '17 protonów i 20 neutronów'
+        correct: true
+      - text: '17 protonów i 37 neutronów'
+        feedback: 'Górna liczba 37 to suma protonów i neutronów (A = Z + N), a nie sama liczba neutronów! Musisz odjąć: 37 − 17 = 20.'
+      - text: '37 protonów i 17 neutronów'
+        feedback: 'Liczba protonów Z stoi zawsze na dole, a liczba masowa A u góry.'
+      - text: '20 protonów i 17 neutronów'
+        feedback: 'Dolna liczba 17 wskazuje liczbę protonów, natomiast 20 to liczba neutronów (37 − 17).'
+  - question: 'Co decyduje o tym, że dany atom należy do konkretnego pierwiastka chemicznego (np. jest węglem, a nie azotem)?'
+    options:
+      - text: 'liczba protonów w jądrze (liczba atomowa Z)'
+        correct: true
+      - text: 'liczba neutronów w jądrze'
+        feedback: 'Izotopy tego samego pierwiastka mają różną liczbę neutronów, a nadal są tym samym pierwiastkiem!'
+      - text: 'liczba masowa A'
+        feedback: 'Dwa różne pierwiastki mogą mieć tę samą liczbę masową (np. ¹⁴₆C i ¹⁴₇N), więc sama liczba A nie identyfikuje pierwiastka.'
+      - text: 'wyłącznie liczba elektronów'
+        feedback: 'Atom może oddać lub przyjąć elektrony (stając się jonem), a mimo to pozostaje tym samym pierwiastkiem!'
+  - question: 'Jaką relację tworzą jądra ¹⁴₆C oraz ¹⁴₇N?'
+    options:
+      - text: 'to jądra dwóch różnych pierwiastków chemicznych'
+        correct: true
+      - text: 'to izotopy tego samego pierwiastka, bo oba mają liczbę masową 14'
+        feedback: 'Pułapka! Izotopy muszą mieć taką samą liczbę PROTONÓW (Z). Tutaj 6 ≠ 7, więc to węgiel i azot – dwa różne pierwiastki.'
+      - text: 'to dwa identyczne jądra tego samego izotopu'
+        feedback: 'Spójrz na dolną liczbę protonów: 6 i 7 to różne pierwiastki.'
+      - text: 'to dwa izotopy azotu'
+        feedback: 'Tylko jądro o Z = 7 jest azotem; jądro o Z = 6 jest węglem.'
+  - question: 'Które z poniższych jąder NIE zawiera w ogóle neutronów?'
+    options:
+      - text: 'prot ¹₁H'
+        correct: true
+      - text: 'deuter ²₁H'
+        feedback: 'W deuterze N = 2 − 1 = 1 neutron.'
+      - text: 'tryt ³₁H'
+        feedback: 'W trycie N = 3 − 1 = 2 neutrony.'
+      - text: 'hel ⁴₂He'
+        feedback: 'W helu N = 4 − 2 = 2 neutrony.'
+  - question: 'Atom pewnego izotopu ma 11 protonów i 13 neutronów. Jaki jest jego poprawny zapis jądra (symbol pierwiastka to Na)?'
+    options:
+      - text: '²⁴₁₁Na'
+        correct: true
+      - text: '¹³₁₁Na'
+        feedback: 'U góry piszemy liczbę masową A = protony + neutrony = 11 + 13 = 24, a nie samą liczbę neutronów!'
+      - text: '¹¹₂₄Na'
+        feedback: 'Zamienione miejsca: większa liczba masowa A stoi zawsze u góry, a mniejsza liczba atomowa Z na dole.'
+      - text: '²⁴₁₃Na'
+        feedback: 'Na dole stoi liczba protonów (11), a nie liczba neutronów (13).'
+```
+
+## Podsumowanie
+
+- Zapis jądra ${}^{A}_{Z}\text{E}$ zawiera dwie kluczowe liczby: dolną **liczbę atomową $Z$** (liczba protonów) oraz górną **liczbę masową $A$** (suma protonów i neutronów: $A = Z + N$).
+- Liczbę neutronów w jądrze obliczamy zawsze odejmowaniem: **$N = A - Z$**.
+- Liczba protonów ($Z$) jest „dowodem tożsamości” pierwiastka – zmieniając $Z$, zmieniasz pierwiastek.
+- **Izotopy** to atomy tego samego pierwiastka: mają **takie samo $Z$**, ale **różną liczbę neutronów $N$** (np. ${}^{12}_{6}\text{C}$ i ${}^{14}_{6}\text{C}$; ${}^{1}_{1}\text{H}$, ${}^{2}_{1}\text{H}$, ${}^{3}_{1}\text{H}$; ${}^{35}_{17}\text{Cl}$ i ${}^{37}_{17}\text{Cl}$).
+- Dwa jądra o **różnym $Z$** to zawsze **dwa różne pierwiastki**, nawet jeśli mają identyczną liczbę masową $A$ (jak ${}^{14}_{6}\text{C}$ i ${}^{14}_{7}\text{N}$).

@@ -1,0 +1,589 @@
+{
+  "id": "pp2026-sp-8-chemia",
+  "versionId": "pp2026",
+  "school": "sp",
+  "grade": 8,
+  "subjectId": "chemia",
+  "level": null,
+  "variant": null,
+  "title": "Chemia",
+  "subtitle": "Klasa VIII szkoły podstawowej – podstawa programowa 2026",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-11-29",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Kompletny podręcznik chemii dla klasy VIII (4 rozdziały, 42 lekcje): roztwory wodne, stężenie procentowe i krzywe rozpuszczalności, równania reakcji, prawo zachowania masy i szybkość reakcji, paliwa kopalne, alkany, alkohole i wodór jako paliwo przyszłości oraz kwasy, wodorotlenki, dysocjacja, pH i sole.",
+  "chapters": [
+    {
+      "id": "roztwory-wodne",
+      "title": "Roztwory wodne i rozpuszczalność",
+      "summary": "Model drobinowy roztworu, stężenie procentowe, rozcieńczanie i zatężanie, krzywe rozpuszczalności, wyznaczanie rozpuszczalności w laboratorium i przeliczanie obu wielkości.",
+      "sections": [
+        "4"
+      ],
+      "lessons": [
+        {
+          "id": "model-drobinowy-roztworu",
+          "title": "Co dzieje się w szklance? Model drobinowy roztworu",
+          "summary": "Powstawanie wodnego roztworu cukru i etanolu oraz rozcieńczanie na poziomie drobin.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "4.2"
+          ]
+        },
+        {
+          "id": "stezenie-procentowe-podstawy",
+          "title": "Stężenie procentowe: ile substancji w stu gramach roztworu",
+          "summary": "Masa substancji, masa rozpuszczalnika, masa roztworu i obliczanie stężenia procentowego na codziennych przykładach.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "4.1"
+          ]
+        },
+        {
+          "id": "rozcienczanie-i-zatezanie",
+          "title": "Rozcieńczanie i zatężanie roztworów – obliczenia krok po kroku",
+          "summary": "Jak zmienia się stężenie po dolaniu lub odparowaniu wody albo dosypaniu substancji rozpuszczonej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "4.1"
+          ]
+        },
+        {
+          "id": "laboratorium-sporzadzanie-roztworu",
+          "title": "Laboratorium: sporządzamy roztwór o zadanym stężeniu",
+          "summary": "Praktyczne przygotowanie roztworu wodnego o określonym stężeniu procentowym z użyciem wagi i cylindra miarowego.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "4.1",
+            "4.2"
+          ]
+        },
+        {
+          "id": "rozpuszczalnosc-i-wykresy",
+          "title": "Rozpuszczalność i jej krzywe: nasycony czy nienasycony?",
+          "summary": "Sporządzanie i odczytywanie wykresu zależności rozpuszczalności od temperatury oraz rozpoznawanie typu roztworu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "4.4"
+          ]
+        },
+        {
+          "id": "laboratorium-wyznaczanie-rozpuszczalnosci",
+          "title": "Laboratorium: wyznaczamy rozpuszczalność soli i szukamy błędów",
+          "summary": "Doświadczalne wyznaczanie rozpuszczalności substancji stałej, porównanie z literaturą i analiza źródeł błędów pomiarowych.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "4.3"
+          ]
+        },
+        {
+          "id": "stezenie-a-rozpuszczalnosc",
+          "title": "Przeliczanie rozpuszczalności na stężenie procentowe i odwrotnie",
+          "summary": "Związek między rozpuszczalnością a stężeniem procentowym roztworu nasyconego i obliczanie mas w porcji roztworu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "4.5"
+          ]
+        },
+        {
+          "id": "powtorka-i-sprawdzian-roztwory",
+          "title": "Powtórka i sprawdzian: roztwory wodne",
+          "summary": "Utrwalenie i sprawdzian z modelu drobinowego, stężenia procentowego oraz krzywych rozpuszczalności.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "4.1",
+            "4.2",
+            "4.3",
+            "4.4",
+            "4.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reakcje-chemiczne",
+      "title": "Reakcje chemiczne – równania, masa i szybkość",
+      "summary": "Zapisywanie i bilansowanie równań, modele cząsteczek w reakcjach, prawo zachowania masy i stałości składu, obliczenia masowe oraz cztery czynniki wpływające na szybkość reakcji.",
+      "sections": [
+        "5"
+      ],
+      "lessons": [
+        {
+          "id": "schemat-slowny-i-substraty",
+          "title": "Reakcja chemiczna: substraty, produkty i schemat słowny",
+          "summary": "Odróżnianie reakcji chemicznej od zjawiska fizycznego i zapisywanie słownych schematów przemian.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "5.1"
+          ]
+        },
+        {
+          "id": "bilansowanie-rownan-chemicznych",
+          "title": "Równania reakcji i bilansowanie współczynników",
+          "summary": "Zapisywanie cząsteczkowych równań reakcji chemicznych i dobieranie współczynników stechiometrycznych krok po kroku.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "5.2"
+          ]
+        },
+        {
+          "id": "odczytywanie-rownan-i-katalizator",
+          "title": "Jak czytać równanie reakcji i kim jest katalizator?",
+          "summary": "Odczytywanie nazw drobin i stosunków liczbowych z równania reakcji oraz rola katalizatora.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "5.3"
+          ]
+        },
+        {
+          "id": "modele-reakcji-chemicznych",
+          "title": "Modele reakcji: przestawiamy klocki atomów",
+          "summary": "Budowanie modeli cząsteczek substratów i produktów ilustrujących równanie reakcji chemicznej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "5.4"
+          ]
+        },
+        {
+          "id": "prawo-zachowania-masy-i-stalosci-skladu",
+          "title": "Laboratorium: prawo zachowania masy i prawo stałości składu",
+          "summary": "Doświadczenia w naczyniu zamkniętym potwierdzające prawo zachowania masy oraz stały stosunek masowy pierwiastków w związku.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "5.5"
+          ]
+        },
+        {
+          "id": "obliczenia-masowe-i-sklad-procentowy",
+          "title": "Obliczenia z masą substratów, produktów i składem procentowym",
+          "summary": "Wyznaczanie brakującej masy reagenta, składu procentowego związku oraz masy wybranego pierwiastka.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "5.6"
+          ]
+        },
+        {
+          "id": "laboratorium-szybkosc-reakcji",
+          "title": "Laboratorium: jak mierzymy szybkość reakcji chemicznej?",
+          "summary": "Pomiar czasu zmiany barwy roztworu, zaniku substancji stałej i wydzielenia gazu jako miary szybkości reakcji.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "5.7"
+          ]
+        },
+        {
+          "id": "cztery-czynniki-szybkosci-reakcji",
+          "title": "Co przyspiesza reakcję? Temperatura, stężenie, rozdrobnienie i katalizator",
+          "summary": "Analiza wyników pomiarów dla czterech czynników wpływających na szybkość reakcji oraz przewidywanie ich skutków.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "5.8"
+          ]
+        },
+        {
+          "id": "powtorka-reakcje-chemiczne",
+          "title": "Powtórka: równania, masa i szybkość reakcji",
+          "summary": "Zbiór zadań utrwalających z bilansowania równań, praw ilościowych i szybkości reakcji.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "5.1",
+            "5.2",
+            "5.3",
+            "5.4",
+            "5.5",
+            "5.6",
+            "5.7",
+            "5.8"
+          ]
+        },
+        {
+          "id": "sprawdzian-reakcje-chemiczne",
+          "title": "Sprawdzian: reakcje chemiczne",
+          "summary": "Sprawdzian umiejętności z działu o reakcjach chemicznych.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "5.1",
+            "5.2",
+            "5.3",
+            "5.4",
+            "5.5",
+            "5.6",
+            "5.7",
+            "5.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paliwa-i-energia",
+      "title": "Paliwa, węglowodory, alkohole i wodór",
+      "summary": "Paliwa kopalne i destylacja ropy, spalanie węgla, siarki, alkanów i alkoholi, smog, klimat i katalizatory, przemiany energii oraz wodór jako paliwo przyszłości.",
+      "sections": [
+        "6"
+      ],
+      "lessons": [
+        {
+          "id": "paliwa-kopalne-i-destylacja-ropy",
+          "title": "Paliwa kopalne i destylacja ropy naftowej",
+          "summary": "Węgle kopalne, ropa i gaz ziemny, destylacja jako metoda rozdziału mieszanin oraz właściwości i zastosowania frakcji ropy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "6.1"
+          ]
+        },
+        {
+          "id": "spalanie-wegla-i-siarki",
+          "title": "Laboratorium: spalanie węgla i siarki – jak powstają SO₂, CO i CO₂",
+          "summary": "Doświadczenia spalania siarki i węgla w różnym dostępie tlenu oraz równania powstawania SO₂, CO i CO₂.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "6.3"
+          ]
+        },
+        {
+          "id": "klimat-katalizatory-i-oze",
+          "title": "Paliwa kopalne, smog, klimat i rola katalizatorów",
+          "summary": "Wpływ emisji CO, CO₂, SO₂ i pyłów na klimat i zdrowie, rola katalizatorów w autach i elektrowniach oraz źródła odnawialne.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "6.2",
+            "6.4"
+          ]
+        },
+        {
+          "id": "alkany-budowa-i-modele",
+          "title": "Alkany: metan, etan, propan i butan",
+          "summary": "Wzory sumaryczne, wzory strukturalne, modele i nazwy czterech prostołańcuchowych alkanów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "6.5"
+          ]
+        },
+        {
+          "id": "spalanie-alkanow",
+          "title": "Spalanie całkowite i niecałkowite alkanów",
+          "summary": "Równania spalania metanu, etanu, propanu i butanu przy różnym dostępie tlenu oraz rozpoznawanie produktów reakcji.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "6.6"
+          ]
+        },
+        {
+          "id": "alkohole-metanol-i-etanol",
+          "title": "Alkohole: metanol i etanol – budowa, palność i biopaliwa",
+          "summary": "Budowa i modele metanolu i etanolu, badanie palności, równania spalania oraz rola alkoholi jako biopaliw dla klimatu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "6.7",
+            "6.8",
+            "6.9"
+          ]
+        },
+        {
+          "id": "toksycznosc-metanolu-i-etanolu",
+          "title": "Laboratorium: wpływ etanolu na białko i toksyczność alkoholi",
+          "summary": "Doświadczenie z działaniem etanolu na materiał biologiczny, silna toksyczność metanolu i skutki spożywania alkoholu.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "6.10"
+          ]
+        },
+        {
+          "id": "przemiany-energii-i-elektroliza",
+          "title": "Przemiany energii: od elektrowni do elektrolizy wody",
+          "summary": "Przemiany energii cieplnej, mechanicznej, elektrycznej, jądrowej, świetlnej i chemicznej w elektrowniach i elektrolizie wody.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "6.11"
+          ]
+        },
+        {
+          "id": "laboratorium-wodor",
+          "title": "Laboratorium: otrzymywanie i właściwości wodoru",
+          "summary": "Otrzymywanie wodoru, badanie jego właściwości fizycznych i chemicznych oraz równania elektrolizy wody i spalania wodoru.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "6.12"
+          ]
+        },
+        {
+          "id": "wodor-nosnik-energii-przyszlosci",
+          "title": "Wodór jako nośnik energii: szanse i wyzwania",
+          "summary": "Metody otrzymywania i magazynowania wodoru oraz bilans zalet i wad gospodarki wodorowej dla klimatu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "6.13"
+          ]
+        },
+        {
+          "id": "powtorka-paliwa-i-energia",
+          "title": "Powtórka: paliwa, węglowodory, alkohole i wodór",
+          "summary": "Porządkujemy wiadomości o ropie naftowej, spalaniu, alkanach, alkoholach, energii i wodorze.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "6.1",
+            "6.2",
+            "6.3",
+            "6.4",
+            "6.5",
+            "6.6",
+            "6.7",
+            "6.8",
+            "6.9",
+            "6.10",
+            "6.11",
+            "6.12",
+            "6.13"
+          ]
+        },
+        {
+          "id": "sprawdzian-paliwa-i-energia",
+          "title": "Sprawdzian: paliwa i energia przyszłości",
+          "summary": "Sprawdzian z działu o paliwach kopalnych, alkanach, alkoholach i wodorze.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "6.1",
+            "6.2",
+            "6.3",
+            "6.5",
+            "6.6",
+            "6.7",
+            "6.8",
+            "6.10",
+            "6.11",
+            "6.12",
+            "6.13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kwasy-wodorotlenki-sole",
+      "title": "Kwasy, wodorotlenki, pH i sole",
+      "summary": "Sześć kluczowych kwasów, wodorotlenki i zasady, dysocjacja elektrolityczna, skala pH i wskaźniki, sole, reakcja zobojętniania, zastosowania oraz wizyta w laboratorium i debata.",
+      "sections": [
+        "7",
+        "p1"
+      ],
+      "lessons": [
+        {
+          "id": "kwasy-wzory-nazwy-modele",
+          "title": "Sześć najważniejszych kwasów: wzory, nazwy i modele",
+          "summary": "Wzory, nazwy i modele HNO₃, H₂SO₄, H₂CO₃, H₃PO₄, CH₃COOH oraz chlorowodoru i kwasu chlorowodorowego HCl(aq).",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "7.1"
+          ]
+        },
+        {
+          "id": "wodorotlenki-i-zasady",
+          "title": "Wodorotlenki i zasady: związki jonowe metali",
+          "summary": "Budowa jonowa wodorotlenków, pisanie wzorów i nazw oraz zasady jako wodne roztwory wodorotlenków metali 1. i 2. grupy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "7.2",
+            "7.3"
+          ]
+        },
+        {
+          "id": "dysocjacja-kwasow-i-zasad",
+          "title": "Dysocjacja elektrolityczna: skąd biorą się jony H⁺ i OH⁻",
+          "summary": "Skąd wynika odczyn kwasowy i zasadowy roztworu wodnego oraz jednoetapowe równania dysocjacji kwasów i zasad.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "7.4"
+          ]
+        },
+        {
+          "id": "laboratorium-skala-ph-i-wskazniki",
+          "title": "Laboratorium: skala pH i wskaźniki w domowych produktach",
+          "summary": "Badanie odczynu codziennych produktów papierkiem uniwersalnym i wskaźnikami kwasowo-zasadowymi oraz interpretacja skali pH.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "7.5"
+          ]
+        },
+        {
+          "id": "zastosowania-kwasow-i-wodorotlenkow",
+          "title": "Kwasy i wodorotlenki w praktyce: od kuchni do przemysłu",
+          "summary": "Praktyczne zastosowania sześciu omawianych kwasów oraz wodorotlenków NaOH, Ca(OH)₂ i Mg(OH)₂.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "7.6"
+          ]
+        },
+        {
+          "id": "sole-budowa-wzory-nazwy",
+          "title": "Sole: kation metalu spotyka anion reszty kwasowej",
+          "summary": "Budowa jonowa soli, układanie wzorów sumarycznych na podstawie nazwy oraz nazywanie soli na podstawie wzoru.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "7.7"
+          ]
+        },
+        {
+          "id": "laboratorium-reakcja-zobojetniania",
+          "title": "Laboratorium: reakcja zobojętniania – kwas spotyka zasadę",
+          "summary": "Przebieg reakcji zobojętniania ze wskaźnikiem oraz cząsteczkowe równania reakcji pięciu kwasów z wodorotlenkami.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "7.8"
+          ]
+        },
+        {
+          "id": "zastosowania-soli-wokol-nas",
+          "title": "Dziewięć soli, które zbudowały nasz świat",
+          "summary": "Zastosowania soli NaCl, CaCl₂, KNO₃, CaSO₄, MgSO₄, Na₂CO₃, CaCO₃, Na₃PO₄ i Ca₃(PO₄)₂ w codzienności, medycynie i przemyśle.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "7.9"
+          ]
+        },
+        {
+          "id": "wizyta-w-laboratorium-chemika",
+          "title": "Projekt: wizyta w laboratorium chemicznym",
+          "summary": "Przewodnik po stacjonarnej lub zdalnej wizycie w laboratorium (np. stacji uzdatniania wody lub oczyszczalni) i kulisy pracy chemika.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "p1.3",
+            "7.5",
+            "7.6"
+          ]
+        },
+        {
+          "id": "debata-chemia-dla-swiata",
+          "title": "Projekt: debata – jak chemia zmienia zdrowie, środowisko i klimat",
+          "summary": "Planowanie i przeprowadzenie grupowej debaty o obecności chemii w życiu codziennym oraz jej wpływie na zdrowie i klimat.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "p1.4",
+            "6.2",
+            "7.6",
+            "7.9"
+          ]
+        },
+        {
+          "id": "powtorka-kwasy-wodorotlenki-sole",
+          "title": "Powtórka: kwasy, wodorotlenki, pH i sole",
+          "summary": "Utrwalenie wzorów, dysocjacji, skali pH, reakcji zobojętniania i zastosowań związków nieorganicznych.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "7.1",
+            "7.2",
+            "7.3",
+            "7.4",
+            "7.5",
+            "7.6",
+            "7.7",
+            "7.8",
+            "7.9"
+          ]
+        },
+        {
+          "id": "sprawdzian-kwasy-wodorotlenki-sole",
+          "title": "Sprawdzian: kwasy, wodorotlenki i sole",
+          "summary": "Sprawdzian z działu o kwasach, wodorotlenkach, odczynie pH i solach.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "7.1",
+            "7.2",
+            "7.3",
+            "7.4",
+            "7.5",
+            "7.6",
+            "7.7",
+            "7.8",
+            "7.9"
+          ]
+        }
+      ]
+    }
+  ]
+}

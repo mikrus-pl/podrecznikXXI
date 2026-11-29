@@ -1,0 +1,212 @@
+---
+title: "Warsztat: szyfr układu okresowego i budowa drobin"
+requirements: ["3.1", "3.2", "3.3", "3.4", "3.6"]
+minutes: 45
+status: szkic
+goals:
+  - 'rozwiążesz zagadki „Kim jestem?” na podstawie grupy, okresu oraz liczby protonów, neutronów i elektronów,'
+  - 'sprawnie wyznaczysz liczbę protonów, neutronów i elektronów zarówno w obojętnych atomach, jak i w kationach oraz anionach,'
+  - 'bezbłędnie zaklasyfikujesz serię drobin i ocenisz relacje między parami jąder (izotopy kontra różne pierwiastki).'
+keywords: [układ okresowy, proton, neutron, elektron, kation, anion, cząsteczka, izotopy, ćwiczenia]
+---
+
+## Laboratorium detektywów chemii
+
+Wyobraź sobie, że pracujesz w szkolnym laboratorium analitycznym. W zeszłym tygodniu z kilku etykiet na fiolkach zatarły się nazwy pierwiastków i wzory drobin – zostały tylko strzępki danych: „okres 3, grupa 17”, „$12$ protonów i $10$ elektronów”, „${}^{40}_{19}\text{K}$ i ${}^{40}_{20}\text{Ca}$”.
+
+Dziś nie poznajemy żadnych nowych definicji. Zamiast tego trenujemy w praktyce wszystkie narzędzia z Rozdziału 2, żeby rozwiązywanie zadań z układu okresowego i budowy drobin stało się szybkie, pewne i automatyczne. Na starcie masz przed sobą podręczną mapę pierwszych 20 pierwiastków – korzystaj z niej śmiało w każdej stacji warsztatu!
+
+| $Z$ | Symbol | Nazwa | Grupa | Okres | Charakter | $Z$ | Symbol | Nazwa | Grupa | Okres | Charakter |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| $1$ | $\text{H}$ | wodór | $1$ | $1$ | niemetal | $11$ | $\text{Na}$ | sód | $1$ | $3$ | metal |
+| $2$ | $\text{He}$ | hel | $18$ | $1$ | gaz szlachetny | $12$ | $\text{Mg}$ | magnez | $2$ | $3$ | metal |
+| $3$ | $\text{Li}$ | lit | $1$ | $2$ | metal | $13$ | $\text{Al}$ | glin | $13$ | $3$ | metal |
+| $4$ | $\text{Be}$ | beryl | $2$ | $2$ | metal | $14$ | $\text{Si}$ | krzem | $14$ | $3$ | półmetal |
+| $5$ | $\text{B}$ | bor | $13$ | $2$ | półmetal | $15$ | $\text{P}$ | fosfor | $15$ | $3$ | niemetal |
+| $6$ | $\text{C}$ | węgiel | $14$ | $2$ | niemetal | $16$ | $\text{S}$ | siarka | $16$ | $3$ | niemetal |
+| $7$ | $\text{N}$ | azot | $15$ | $2$ | niemetal | $17$ | $\text{Cl}$ | chlor | $17$ | $3$ | niemetal |
+| $8$ | $\text{O}$ | tlen | $16$ | $2$ | niemetal | $18$ | $\text{Ar}$ | argon | $18$ | $3$ | gaz szlachetny |
+| $9$ | $\text{F}$ | fluor | $17$ | $2$ | niemetal | $19$ | $\text{K}$ | potas | $1$ | $4$ | metal |
+| $10$ | $\text{Ne}$ | neon | $18$ | $2$ | gaz szlachetny | $20$ | $\text{Ca}$ | wapń | $2$ | $4$ | metal |
+
+## Stacja 1: Zagadki „Kim jestem?” z układem okresowym
+
+Rozszyfruj każdy z czterech pierwiastków, łącząc wskazówki o adresie w tabeli oraz liczbie cząstek subatomowych. Najpierw zapisz swoją odpowiedź w zeszycie, a dopiero potem odsłoń rozwiązanie.
+
+```reveal
+title: Zagadka 1 – Adres i rodzina
+prompt: 'Leżę w **okresie 3** i w **grupie 13**. Jestem lekkim, srebrzystym metalem, z którego robi się folię śniadaniową i ramy rowerów. Kim jestem? Podaj mój symbol, nazwę, liczbę atomową $Z$ oraz liczbę elektronów w moim obojętnym atomie.'
+hint: 'Odszukaj w tabeli powyżej wiersz, w którym Okres = 3 oraz Grupa = 13.'
+answer: 'To **glin ($\text{Al}$)**! Ma liczbę atomową **$Z = 13$**, więc w jądrze ma $13$ protonów, a w obojętnym atomie krąży **$13$ elektronów**.'
+```
+
+```reveal
+title: Zagadka 2 – Gaz szlachetny z sąsiedztwa chloru
+prompt: 'Mój obojętny atom ma dokładnie o **$1$ proton więcej** niż atom chloru ($\text{Cl}$). Nie lubię wchodzić w reakcje chemiczne, dlatego napełnia się mną przestrzeń między szybami nowoczesnych okien. Podaj moją nazwę, symbol, grupę oraz okres.'
+hint: 'Sprawdź liczbę atomową chloru ($Z = 17$) i dodaj $1$.'
+answer: 'Chlor ma $Z = 17$, więc ja mam $Z = 18$. To **argon ($\text{Ar}$)** – leży w **grupie 18** (gazy szlachetne) i w **okresie 3**.'
+```
+
+```reveal
+title: Zagadka 3 – Z liczby neutronów i liczby masowej
+prompt: 'Jedno z moich jąder ma liczbę masową $A = 31$ oraz $16$ neutronów. Kim jestem? W jakiej grupie i w jakim okresie leżę w układzie okresowym?'
+hint: 'Skoro $A = Z + N$, to liczbę protonów $Z$ obliczysz ze wzoru $Z = A - N$!'
+answer: 'Liczymy liczbę atomową: $Z = A - N = 31 - 16 = 15$. Pierwiastek o $Z = 15$ to **fosfor ($\text{P}$)**! Leży w **grupie 15** i **okresie 3** (to niemetal).'
+```
+
+```reveal
+title: 'Zagadka 4 – Poziom mistrzowski: tajemniczy jon!'
+prompt: 'Jestem kationem o ładunku **$2+$**. W mojej chmurze elektronowej krąży **$18$ elektronów**, a w moim jądrze znajduje się **$20$ neutronów**. a) Ile mam protonów i jaki pierwiastek tworzę? b) Podaj moją grupę, okres oraz pełny zapis z liczbą masową, atomową i ładunkiem!'
+hint: 'Kation o ładunku $2+$ powstał przez ODDANIE $2$ elektronów – zatem przed oddaniem (jako obojętny atom) miał o $2$ elektrony więcej, czyli tyle samo protonów!'
+answer: 'a) Skoro po oddaniu $2$ elektronów zostało $18$ elektronów, to liczba protonów wynosi $Z = 18 + 2 = 20$. Pierwiastek o $Z = 20$ to **wapń ($\text{Ca}$)**! b) Wapń leży w **grupie 2** i **okresie 4**. Liczba masowa wynosi $A = Z + N = 20 + 20 = 40$. Pełny zapis tego kationu to **${}^{40}_{20}\text{Ca}^{2+}$**.'
+```
+
+## Stacja 2: Liczymy protony, neutrony i elektrony – także w jonach!
+
+Kiedy na jednym zadaniu łączą się zapis jądra ${}^{A}_{Z}\text{E}$ oraz znak ładunku jonu, przydaje się niezawodny trzyetapowy przepis.
+
+```steps
+title: 'Niezawodny przepis na p⁺, n⁰ i e⁻ w każdej drobinie jednoatomowej'
+steps:
+  - icon: ➕
+    title: 'Krok 1: Protony (zawsze dolna liczba Z)'
+    text: 'Liczba protonów to ZAWSZE $p^+ = Z$. Ładunek jonu nigdy nie zmienia liczby protonów!'
+  - icon: ⚪
+    title: 'Krok 2: Neutrony (górna minus dolna)'
+    text: 'Liczba neutronów to ZAWSZE $n^0 = A - Z$. Ładunek jonu również nie zmienia liczby neutronów!'
+  - icon: ➖
+    title: 'Krok 3: Elektrony (tu patrz na ładunek!)'
+    text: 'W **obojętnym atomie**: $e^- = Z$. W **kationie** (znak $+$, oddane elektrony): odejmujesz ładunek od $Z$ (np. dla $2+$ liczysz $Z - 2$). W **anionie** (znak $-$, przyjęte elektrony): dodajesz wartość ładunku do $Z$ (np. dla $2-$ liczysz $Z + 2$).'
+done: Do dzieła!
+```
+
+```callout
+kind: wskazowka
+title: 'Szybka kontrola wyniku'
+text: 'Po policzeniu protonów i elektronów zawsze zrób półsekundowe sprawdzenie: dodaj $(+p^+) + (-e^-)$. Jeśli wynik dokładnie zgadza się z ładunkiem w prawym górnym rogu drobiny, masz 100% pewności, że rachunek jest bezbłędny!'
+```
+
+Przećwicz ten przepis na czterech konkretnych drobinach!
+
+```reveal
+title: Zadanie warsztatowe 1 – Kompletny bilans czterech jonów
+prompt: 'Oblicz liczbę protonów ($p^+$), neutronów ($n^0$) i elektronów ($e^-$) w każdej z poniższych drobin: a) ${}^{23}_{11}\text{Na}^+$, b) ${}^{35}_{17}\text{Cl}^-$, c) ${}^{27}_{13}\text{Al}^{3+}$, d) ${}^{16}_{8}\text{O}^{2-}$. Które z tych drobin mają identyczną liczbę elektronów?'
+answer: 'a) ${}^{23}_{11}\text{Na}^+$: $p^+ = 11$, $n^0 = 23 - 11 = 12$, $e^- = 11 - 1 = \mathbf{10}$. b) ${}^{35}_{17}\text{Cl}^-$: $p^+ = 17$, $n^0 = 35 - 17 = 18$, $e^- = 17 + 1 = \mathbf{18}$. c) ${}^{27}_{13}\text{Al}^{3+}$: $p^+ = 13$, $n^0 = 27 - 13 = 14$, $e^- = 13 - 3 = \mathbf{10}$. d) ${}^{16}_{8}\text{O}^{2-}$: $p^+ = 8$, $n^0 = 16 - 8 = 8$, $e^- = 8 + 2 = \mathbf{10}$. Zauważ ciekawą rzecz: aż trzy zupełnie różne jony ($\text{Na}^+$, $\text{Al}^{3+}$ i $\text{O}^{2-}$) mają dokładnie po **$10$ elektronów** – tyle samo co obojętny atom gazu szlachetnego neonu ($\text{Ne}$)! (A $\text{Cl}^-$ ma $18$ elektronów – jak argon $\text{Ar}$!)'
+```
+
+```order
+task: 'Ułóż podane drobiny w kolejności od NAJMNIEJSZEJ do NAJWIĘKSZEJ liczby elektronów (policz e⁻ dla każdej drobiny!).'
+items:
+  - 'Kation litu Li⁺ (Z = 3, oddał 1 elektron → 2 e⁻)'
+  - 'Obojętny atom węgla C (Z = 6 → 6 e⁻)'
+  - 'Anion fluorkowy F⁻ (Z = 9, przyjął 1 elektron → 10 e⁻)'
+  - 'Obojętny atom fosforu P (Z = 15 → 15 e⁻)'
+  - 'Anion siarczkowy S²⁻ (Z = 16, przyjął 2 elektrony → 18 e⁻)'
+```
+
+## Stacja 3: Sortownia drobin (atom / cząsteczka / kation / anion)
+
+Czas na szybki test klasyfikacji – także z podchwytliwymi jonami wieloatomowymi i cząsteczkami jedno- oraz wielopierwiastkowymi!
+
+```match
+title: Posortuj drobiny do odpowiednich kategorii
+pairs:
+  - { left: 'Ar (argon)', right: 'atom – 1 atom, ładunek 0' }
+  - { left: 'O₃ (ozon)', right: 'cząsteczka – 3 połączone atomy tlenu, ładunek 0' }
+  - { left: 'CH₄ (metan)', right: 'cząsteczka – 5 połączonych atomów (1 C i 4 H), ładunek 0' }
+  - { left: 'K⁺ (jon potasu)', right: 'kation jednoatomowy – ładunek +1' }
+  - { left: 'S²⁻ (jon siarczkowy)', right: 'anion jednoatomowy – ładunek −2' }
+  - { left: 'OH⁻ (jon wodorotlenkowy)', right: 'anion wieloatomowy – 2 atomy o łącznym ładunku −1' }
+  - { left: 'NH₄⁺ (jon amonowy)', right: 'kation wieloatomowy – 5 atomów o łącznym ładunku +1' }
+```
+
+```reveal
+title: Zadanie warsztatowe 2 – Złap różnicę w parach sobowtórów!
+prompt: 'W każdej parze wskaż rodzaj pierwszej i drugiej drobiny oraz wyjaśnij, na czym polega różnica między nimi: a) $\text{H}_2$ i $\text{H}^+$, b) $\text{S}$ i $\text{S}^{2-}$, c) $\text{H}_2\text{O}$ i $\text{OH}^-$, d) $\text{Mg}$ i $\text{Mg}^{2+}$.'
+answer: 'a) $\text{H}_2$ to **cząsteczka** (dwa połączone atomy wodoru, ładunek $0$), a $\text{H}^+$ to **kation** (pojedynczy atom wodoru po oddaniu elektronu, ładunek $+1$). b) $\text{S}$ to obojętny **atom** siarki ($16\ \text{p}^+, 16\ \text{e}^-$), a $\text{S}^{2-}$ to **anion** siarczkowy ($16\ \text{p}^+, 18\ \text{e}^-$). c) $\text{H}_2\text{O}$ to obojętna **cząsteczka** wody (ładunek $0$), a $\text{OH}^-$ to wieloatomowy **anion** wodorotlenkowy (ładunek $-1$). d) $\text{Mg}$ to obojętny **atom** magnezu ($12\ \text{p}^+, 12\ \text{e}^-$), a $\text{Mg}^{2+}$ to **kation** magnezu ($12\ \text{p}^+, 10\ \text{e}^-$).'
+```
+
+## Stacja 4: Detektyw izotopów
+
+Pamiętasz żelazną regułę? **Zawsze najpierw patrz na dolną liczbę $Z$ (liczbę protonów)!** Sprawdź swoją czujność na pięciu parach jąder.
+
+```match
+title: Oceń każdą parę jąder – izotopy czy różne pierwiastki?
+pairs:
+  - { left: '¹⁶₈O oraz ¹⁸₈O', right: 'izotopy tlenu (Z = 8 w obu, różna liczba neutronów: 8 i 10)' }
+  - { left: '³⁹₁₉K oraz ⁴⁰₁₉K', right: 'izotopy potasu (Z = 19 w obu, różna liczba neutronów: 20 i 21)' }
+  - { left: '⁴⁰₁₉K oraz ⁴⁰₂₀Ca', right: 'dwa różne pierwiastki (różne Z: 19 i 20, mimo równej liczby masowej A = 40!)' }
+  - { left: '¹⁴₆C oraz ¹⁴₇N', right: 'dwa różne pierwiastki (węgiel i azot – różne Z mimo równego A = 14!)' }
+  - { left: '²⁴₁₂Mg oraz ²⁶₁₂Mg', right: 'izotopy magnezu (Z = 12 w obu, różna liczba neutronów: 12 i 14)' }
+```
+
+```reveal
+title: Zadanie warsztatowe 3 – Uzupełnij tabelę detektywa
+prompt: 'Masz pięć nieoznaczonych jąder: A ($6\ \text{p}^+, 7\ \text{n}^0$), B ($7\ \text{p}^+, 7\ \text{n}^0$), C ($6\ \text{p}^+, 8\ \text{n}^0$), D ($8\ \text{p}^+, 8\ \text{n}^0$), E ($7\ \text{p}^+, 8\ \text{n}^0$). Korzystając z tabeli pierwszych 20 pierwiastków, zapisz każde jądro w postaci ${}^{A}_{Z}\text{E}$, a następnie wypisz **wszystkie pary izotopów**.'
+answer: 'Zapisy jąder: A = ${}^{13}_{6}\text{C}$, B = ${}^{14}_{7}\text{N}$, C = ${}^{14}_{6}\text{C}$, D = ${}^{16}_{8}\text{O}$, E = ${}^{15}_{7}\text{N}$. **Pary izotopów** (te same liczby protonów $Z$, różne neutrony): **A i C** (oba to węgiel, $Z = 6$) oraz **B i E** (oba to azot, $Z = 7$). Uwaga na pułapki: B i C mają to samo $A = 14$, a C, D i E mają po $8$ neutronów – ale w tych parach różne jest $Z$, więc to różne pierwiastki!'
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Sprawdź się: warsztat z układu okresowego i drobin'
+questions:
+  - question: 'Który pierwiastek leży w okresie 2 i grupie 17 układu okresowego?'
+    options:
+      - text: 'fluor (F, Z = 9)'
+        correct: true
+      - text: 'chlor (Cl, Z = 17)'
+        feedback: 'Chlor też leży w grupie 17, ale w okresie 3! W okresie 2, tuż nad chlorem, stoi fluor.'
+      - text: 'neon (Ne, Z = 10)'
+        feedback: 'Neon leży w okresie 2, ale w grupie 18 (gazy szlachetne).'
+      - text: 'tlen (O, Z = 8)'
+        feedback: 'Tlen leży w okresie 2 i grupie 16.'
+  - question: 'Ile protonów, neutronów i elektronów zawiera anion tlenkowy ¹⁸₈O²⁻?'
+    options:
+      - text: '8 protonów, 10 neutronów, 10 elektronów'
+        correct: true
+      - text: '8 protonów, 10 neutronów, 6 elektronów'
+        feedback: 'Anion o ładunku 2− przyjął 2 elektrony (a nie oddał!), więc elektronów jest 8 + 2 = 10.'
+      - text: '8 protonów, 18 neutronów, 10 elektronów'
+        feedback: 'Liczba neutronów to A − Z = 18 − 8 = 10 (18 to suma protonów i neutronów).'
+      - text: '10 protonów, 8 neutronów, 10 elektronów'
+        feedback: 'Dolna liczba 8 to liczba protonów – przy tworzeniu jonu liczba protonów się nie zmienia!'
+  - question: 'Który z poniższych zestawów zawiera WYŁĄCZNIE pary izotopów tego samego pierwiastka?'
+    options:
+      - text: '¹²₆C i ¹³₆C  oraz  ³⁵₁₇Cl i ³⁷₁₇Cl'
+        correct: true
+      - text: '¹⁴₆C i ¹⁴₇N  oraz  ¹₁H i ²₁H'
+        feedback: '¹⁴₆C i ¹⁴₇N mają różne Z (6 i 7), więc to dwa różne pierwiastki, a nie izotopy!'
+      - text: '⁴⁰₁₈Ar i ⁴⁰₂₀Ca  oraz  ¹⁶₈O i ¹⁸₈O'
+        feedback: '⁴⁰₁₈Ar i ⁴⁰₂₀Ca mają różne Z (18 i 20) – to argon i wapń, różne pierwiastki.'
+      - text: '²³₁₁Na i ²⁴₁₂Mg  oraz  ³⁹₁₉K i ⁴⁰₁₉K'
+        feedback: 'Sód (Z = 11) i magnez (Z = 12) to dwa różne pierwiastki.'
+  - question: 'Drobina składa się z jednego jądra o 12 protonach i 13 neutronach oraz z chmury 10 elektronów. Jaki jest jej poprawny zapis?'
+    options:
+      - text: '²⁵₁₂Mg²⁺'
+        correct: true
+      - text: '²⁵₁₂Mg²⁻'
+        feedback: 'Sprawdź znak ładunku: (+12) + (−10) = +2. Protonów jest więcej niż elektronów, więc to kation Mg²⁺!'
+      - text: '¹³₁₂Mg²⁺'
+        feedback: 'U góry stoi liczba masowa A = 12 + 13 = 25, a nie sama liczba neutronów (13).'
+      - text: '²⁵₁₀Ne²⁺'
+        feedback: 'O tym, jaki to pierwiastek, decyduje liczba protonów (12 = Mg), a nie liczba elektronów (10)!'
+  - question: 'Które z poniższych stwierdzeń są prawdziwe? (Zaznacz wszystkie poprawne.)'
+    multiple: true
+    options:
+      - text: 'Kation Na⁺ (Z = 11) i anion F⁻ (Z = 9) mają taką samą liczbę elektronów (po 10).'
+        correct: true
+      - text: 'Pierwiastek z grupy 1 i okresu 4 to potas (K), który jest metalem.'
+        correct: true
+      - text: 'Drobina O₃ jest anionem, bo zawiera trzy atomy tlenu.'
+        feedback: 'O₃ nie ma żadnego znaku ładunku w prawym górnym rogu – to elektrycznie obojętna cząsteczka (ozon)!'
+      - text: 'Liczba neutronów w kationie ²³₁₁Na⁺ jest taka sama jak w obojętnym atomie ²³₁₁Na.'
+        correct: true
+```
+
+## Podsumowanie
+
+- Z adresu w układzie okresowym (**grupa i okres**) błyskawicznie odczytasz pierwiastek, jego liczbę atomową $Z$ i charakter (metal / niemetal / gaz szlachetny).
+- Dla każdej jednoatomowej drobiny o zapisie ${}^{A}_{Z}\text{E}$ (z ewentualnym ładunkiem) działają trzy proste kroki: **$p^+ = Z$**, **$n^0 = A - Z$**, a liczbę elektronów $e^-$ dopasowujesz do ładunku (kation oddał elektrony, anion je przyjął).
+- W klasyfikacji drobin (atom / cząsteczka / kation / anion) zawsze sprawdzaj dwa fakty: obecność znaku ładunku u góry oraz liczbę połączonych atomów.
+- W parach jąder rozstrzyga wyłącznie **liczba atomowa $Z$**: równe $Z$ i różne $N$ to izotopy; różne $Z$ to zawsze dwa różne pierwiastki.
