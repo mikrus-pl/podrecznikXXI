@@ -54,6 +54,111 @@ cards:
   - { front: 'Kierunek przepływu elektronów i jonów w ogniwie', back: 'W przewodzie zewnętrznym płyną **elektrony** od anody (`-`, $\text{Zn}$) do katody (`+`, $\text{Cu}$). W elektrolicie płyną **jony**: kationy ku katodzie (`+`), aniony ku anodzie (`-`).' }
 ```
 
+Zanim przejdziesz do pułapek, sprawdź się na dwóch modelach z laboratoriów: najpierw odpowiedz na pytanie z kroku, dopiero potem przejdź dalej.
+
+```scene
+model: chemia/szereg-metali-i-kwas
+title: 'Przypomnij i sprawdź: metale w kwasie solnym'
+caption: 'Model doświadczenia z laboratorium (film przyspieszony, drobiny w umownej skali). Najpierw odpowiedz, potem przejdź do następnego kroku.'
+height: 460
+params: { widok: probowki, szereg: false, opisy: false }
+controls:
+  - id: metal
+    label: Metal pod lupą
+    type: choice
+    options: [{ value: Mg, label: magnez }, { value: Zn, label: cynk }, { value: Cu, label: miedź }]
+    value: Mg
+steps:
+  - title: 'Pytanie 1: co się stanie?'
+    text: 'Do trzech probówek z rozcieńczonym $\text{HCl}$ trafią magnez, cynk i miedź. W której probówce reakcja będzie najszybsza, a w której nie będzie jej wcale? Odpowiedz, zanim przejdziesz dalej.'
+    state: { widok: probowki, kwas: false, opisy: false, szereg: false }
+  - title: Sprawdź
+    text: 'Magnez zniknął najszybciej, cynk reaguje spokojnie, miedź nie reaguje. Możesz kliknąć **Dolej od nowa** i obejrzeć przebieg jeszcze raz.'
+    state: { widok: probowki, kwas: true, opisy: true, szereg: false }
+  - title: 'Pytanie 2: droga elektronów'
+    text: 'Lupa pokazuje powierzchnię magnezu w kwasie. Kto odda elektrony, kto je przyjmie i ile ich będzie? Która drobina jest reduktorem, a która utleniaczem?'
+    state: { widok: lupa, metal: Mg, kwas: false, opisy: false, szereg: false }
+  - title: Sprawdź
+    text: 'Atom magnezu oddaje **2 elektrony** (utlenia się – jest reduktorem), a dwa kationy $\text{H}^+$ je przyjmują (redukują się – są utleniaczem). Kliknij **Dolej od nowa**, żeby zobaczyć to w ruchu.'
+    state: { widok: lupa, metal: Mg, kwas: true, opisy: true, szereg: false }
+  - title: 'Pytanie 3: a miedź?'
+    text: 'Co zobaczysz pod lupą, gdy do kwasu trafi miedź? Zapisz, co powinno stać po prawej stronie strzałki w równaniu $\text{Cu} + \text{H}^+ \to$ …'
+    state: { widok: lupa, metal: Cu, kwas: false, opisy: false, szereg: false }
+  - title: Sprawdź
+    text: 'Nic – kationy $\text{H}^+$ podpływają i odpływają, bo miedź nie oddaje im elektronów. Kliknij **Dolej od nowa** i zobacz.'
+    state: { widok: lupa, metal: Cu, kwas: true, opisy: true, szereg: false }
+parts:
+  - id: probowka-mg
+    name: 'Probówka 1: magnez'
+    text: 'Magnez leży w szeregu daleko przed wodorem. W rozcieńczonym $\text{HCl}$ reaguje burzliwie: roztwór „gotuje się” od pęcherzyków $\text{H}_2$, metal szybko znika, a probówka mocno się nagrzewa.'
+  - id: probowka-zn
+    name: 'Probówka 2: cynk'
+    text: 'Cynk też leży przed wodorem, ale bliżej niego. Pęcherzyki $\text{H}_2$ wydzielają się spokojnym, równym strumieniem, metal ubywa powoli, probówka jest tylko ciepła.'
+  - id: probowka-cu
+    name: 'Probówka 3: miedź'
+    text: 'Miedź leży za wodorem. Kationy $\text{H}^+$ nie potrafią odebrać jej elektronów – nie ma gazu, blaszka zostaje nienaruszona, temperatura się nie zmienia.'
+  - id: lupa
+    name: Lupa – model drobinowy
+    text: 'Powiększenie powierzchni metalu w kwasie: atomy, jony i elektrony (niebieskie kulki ze znakiem minus). Przygaszone jony $\text{Cl}^-$ są obserwatorami.'
+```
+
+```scene
+model: chemia/ogniwo-volty-i-daniella
+title: 'Przypomnij i sprawdź: ogniwo Volty i ogniwo Daniella'
+caption: 'Model z laboratorium (liczba drobin i tempo umowne). Podpisy elektrod i równania są ukryte, dopóki nie przejdziesz do kroku „Sprawdź”.'
+height: 480
+params: { ogniwo: volta, napiecie: 0.85, podpisy: false, jony: false }
+controls:
+  - id: ogniwo
+    label: Ogniwo
+    type: choice
+    options: [{ value: volta, label: Volty }, { value: daniell, label: Daniella }]
+    value: volta
+  - { id: podpisy, label: Podpisy i równania, type: toggle, value: false }
+steps:
+  - title: 'Pytanie 1: anoda, katoda, elektrony'
+    text: 'Cynk i miedź stoją w rozcieńczonym kwasie. Która blaszka jest anodą i jaki ma znak? W którą stronę popłyną elektrony w drucie po zamknięciu obwodu?'
+    state: { ogniwo: volta, etap: start, podpisy: false, jony: false }
+  - title: Sprawdź
+    text: 'Anodą (−) jest cynk – tam zachodzi utlenianie. Katodą (+) jest miedź – tam zachodzi redukcja. Elektrony płyną drutem od cynku do miedzi. Kliknij **Zamknij obwód**.'
+    state: { ogniwo: volta, etap: start, podpisy: true, jony: false }
+  - title: 'Pytanie 2: co płynie w roztworze?'
+    text: 'Obwód musi być zamknięty także w zlewce. Co przenosi ładunek w elektrolicie i w którą stronę wędrują drobiny dodatnie, a w którą ujemne?'
+    state: { ogniwo: volta, etap: praca, podpisy: true, jony: false }
+  - title: Sprawdź
+    text: 'W roztworze płyną **jony**, nie elektrony: kationy ku katodzie (+), aniony ku anodzie (−).'
+    state: { ogniwo: volta, etap: praca, podpisy: true, jony: true }
+    focus: elektrolit
+  - title: 'Pytanie 3: dlaczego napięcie spada?'
+    text: 'Tak wygląda ogniwo Volty po dłuższej pracy. Co widzisz na miedzi i jak to wpływa na napięcie? Co zmienił w konstrukcji Daniell?'
+    state: { ogniwo: volta, etap: koniec, podpisy: false, jony: false }
+  - title: Sprawdź
+    text: 'Pęcherzyki $\text{H}_2$ oblepiają katodę (polaryzacja) i blokują dostęp jonów. W ogniwie Daniella miedź stoi w roztworze $\text{CuSO}_4$, więc na katodzie osadza się miedź – bez pęcherzyków. Kliknij **Zamknij obwód**.'
+    state: { ogniwo: daniell, etap: start, podpisy: true, jony: true }
+parts:
+  - id: anoda
+    name: 'Anoda (−): blaszka cynkowa'
+    text: 'Bardziej aktywny metal. Zachodzi tu **utlenianie**: $\text{Zn} \to \text{Zn}^{2+} + 2\text{e}^-$. Kationy cynku przechodzą do roztworu (blaszka robi się cieńsza), a elektrony odpływają drutem – stąd znak minus.'
+  - id: katoda
+    name: 'Katoda (+): blaszka miedziana'
+    text: 'Mniej aktywny metal. Zachodzi tu **redukcja** – elektrony, które dopłynęły drutem, są przyjmowane przez kationy z roztworu: w ogniwie Volty przez $\text{H}^+$ (powstaje $\text{H}_2$), w ogniwie Daniella przez $\text{Cu}^{2+}$ (osadza się miedź). Sama blaszka miedziana się nie roztwarza.'
+  - id: elektrolit
+    name: Elektrolit
+    text: 'Roztwór z jonami. Nie ma w nim swobodnych elektronów – ładunek przenoszą jony: kationy wędrują ku katodzie, aniony ku anodzie. W ogniwie Volty to rozcieńczony kwas, w ogniwie Daniella dwa osobne roztwory: $\text{ZnSO}_4$ i niebieski $\text{CuSO}_4$.'
+  - id: klucz
+    name: Klucz elektrolityczny
+    text: 'Rurka z żelem solnym łącząca dwie zlewki ogniwa Daniella. Przepuszcza jony (zamyka obwód wewnętrzny), ale nie pozwala roztworom się zmieszać. Elektrony przez niego nie płyną.'
+  - id: woltomierz
+    name: Woltomierz
+    text: 'Dołączony do obu blaszek mierzy napięcie ogniwa: świeże ogniwo Volty daje zwykle ok. 0,8–1,0 V, ogniwo Daniella ok. 1,1 V.'
+  - id: przewod
+    name: Przewód z wyłącznikiem i odbiornikiem
+    text: 'Obwód zewnętrzny. Po zamknięciu wyłącznika płyną nim **elektrony** – zawsze od anody (Zn) do katody (Cu) – i po drodze wykonują pracę w odbiorniku.'
+  - id: rownania
+    name: Równania elektrodowe
+    text: 'Po lewej utlenianie na anodzie, po prawej redukcja na katodzie. Licznik pośrodku pokazuje, ile elektronów przeszło drutem – każda para elektronów to jeden atom cynku mniej na anodzie.'
+```
+
 ## Najczęstsze pułapki na sprawdzianie – jak ich uniknąć?
 
 | Pułapka (częsty błąd) | Jak brzmi poprawna wersja? |

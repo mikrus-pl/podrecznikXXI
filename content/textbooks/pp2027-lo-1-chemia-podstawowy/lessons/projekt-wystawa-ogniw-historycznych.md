@@ -46,6 +46,67 @@ events:
 
 ## Pięć kluczowych konstrukcji, które warto pokazać na wystawie
 
+```scene
+model: chemia/ogniwo-volty-i-daniella
+title: 'Model na wystawę: co ma być widać i co mierzymy'
+caption: 'Jedna „kanapka” stosu (Zn – filc z elektrolitem – Cu) działa jak ogniwo ze zlewki. W modelu jedna para daje 0,65 V – tyle, ile w próbach z zadania projektowego. Liczba drobin i tempo są umowne.'
+height: 480
+params: { ogniwo: volta, napiecie: 0.65, pary: 1 }
+controls:
+  - id: ogniwo
+    label: Ogniwo
+    type: choice
+    options: [{ value: volta, label: Volty }, { value: daniell, label: Daniella }]
+    value: volta
+  - { id: pary, label: Pary Zn–Cu w stosie, type: slider, min: 1, max: 4, step: 1, value: 1 }
+  - { id: jony, label: Ruch jonów, type: toggle, value: true }
+steps:
+  - title: 'Model: jedna para = jedno ogniwo'
+    text: 'Każda warstwa stosu to to samo, co widzisz w scenie: cynk, miedź i elektrolit między nimi. Zacznijcie planszę od jednej pary – zwiedzający ma najpierw zrozumieć pojedyncze ogniwo.'
+    state: { ogniwo: volta, pary: 1, etap: start, jony: false }
+  - title: 'Części, które trzeba podpisać'
+    text: 'Na planszy muszą się znaleźć: **anoda (−) Zn**, **katoda (+) Cu**, **elektrolit** i **przewód z odbiornikiem**. Przełącz scenę w tryb „Odkrywaj” i sprawdź, czy o każdej części umiesz powiedzieć jedno zdanie.'
+    state: { ogniwo: volta, pary: 1, etap: start, jony: false }
+  - title: 'Co mierzymy: napięcie'
+    text: 'Woltomierz dołączamy do spodu i wierzchu stosu. Jedna para: 0,65 V. Przesuń suwak **Pary Zn–Cu w stosie** na 2, 3 i 4 – napięcia ogniw połączonych szeregowo się sumują. Niech zwiedzający sam odkryje tę regułę.'
+    state: { ogniwo: volta, pary: 3, etap: start, jony: false }
+  - title: 'Ruchome strzałki: elektrony'
+    text: 'Kliknij **Zamknij obwód**. Strzałka „elektrony” na Waszej tablicy może iść tylko jedną drogą: przewodem **od cynku do miedzi**.'
+    state: { ogniwo: volta, pary: 1, etap: start, jony: false }
+  - title: 'Ruchome strzałki: jony'
+    text: 'W elektrolicie strzałki są dwie: **kationy** ku katodzie (+), **aniony** ku anodzie (−). To najczęstsza pomyłka zwiedzających – w roztworze nie płyną elektrony.'
+    state: { ogniwo: volta, pary: 1, etap: praca, jony: true }
+    focus: elektrolit
+  - title: 'Wada stosu: polaryzacja'
+    text: 'Po chwili pracy pęcherzyki $\text{H}_2$ oblepiają miedź i napięcie spada. Pokażcie to na żywo: zmierzcie napięcie stosu od razu i po minucie pracy z diodą.'
+    state: { ogniwo: volta, pary: 1, etap: koniec, jony: false }
+  - title: 'Następca: ogniwo Daniella'
+    text: 'Dwie zlewki, dwa roztwory soli i klucz elektrolityczny. Kliknij **Zamknij obwód** i poszukaj różnic: co dzieje się na katodzie zamiast pęcherzyków? Jak zachowuje się napięcie?'
+    state: { ogniwo: daniell, etap: start, jony: true }
+parts:
+  - id: anoda
+    name: 'Anoda (−): blaszka cynkowa'
+    text: 'Bardziej aktywny metal. Zachodzi tu **utlenianie**: $\text{Zn} \to \text{Zn}^{2+} + 2\text{e}^-$. Kationy cynku przechodzą do roztworu (blaszka robi się cieńsza), a elektrony odpływają drutem – stąd znak minus.'
+  - id: katoda
+    name: 'Katoda (+): blaszka miedziana'
+    text: 'Mniej aktywny metal. Zachodzi tu **redukcja** – elektrony, które dopłynęły drutem, są przyjmowane przez kationy z roztworu: w ogniwie Volty przez $\text{H}^+$ (powstaje $\text{H}_2$), w ogniwie Daniella przez $\text{Cu}^{2+}$ (osadza się miedź). Sama blaszka miedziana się nie roztwarza.'
+  - id: elektrolit
+    name: Elektrolit
+    text: 'Roztwór z jonami. Nie ma w nim swobodnych elektronów – ładunek przenoszą jony: kationy wędrują ku katodzie, aniony ku anodzie. W ogniwie Volty to rozcieńczony kwas, w ogniwie Daniella dwa osobne roztwory: $\text{ZnSO}_4$ i niebieski $\text{CuSO}_4$.'
+  - id: klucz
+    name: Klucz elektrolityczny
+    text: 'Rurka z żelem solnym łącząca dwie zlewki ogniwa Daniella. Przepuszcza jony (zamyka obwód wewnętrzny), ale nie pozwala roztworom się zmieszać. Elektrony przez niego nie płyną.'
+  - id: woltomierz
+    name: Woltomierz
+    text: 'Dołączony do obu blaszek mierzy napięcie ogniwa: świeże ogniwo Volty daje zwykle ok. 0,8–1,0 V, ogniwo Daniella ok. 1,1 V.'
+  - id: przewod
+    name: Przewód z wyłącznikiem i odbiornikiem
+    text: 'Obwód zewnętrzny. Po zamknięciu wyłącznika płyną nim **elektrony** – zawsze od anody (Zn) do katody (Cu) – i po drodze wykonują pracę w odbiorniku.'
+  - id: rownania
+    name: Równania elektrodowe
+    text: 'Po lewej utlenianie na anodzie, po prawej redukcja na katodzie. Licznik pośrodku pokazuje, ile elektronów przeszło drutem – każda para elektronów to jeden atom cynku mniej na anodzie.'
+```
+
 ### 1. Stos Volty (1800) – potęga połączenia szeregowego
 Pojedyncza para krążków $\text{Zn}$ i $\text{Cu}$ przedzielona filcem nasączonym solanką ($\text{NaCl(aq)}$) lub rozcieńczonym kwasem daje napięcie zaledwie ok. 0,8–1,0 V. Geniusz Volty polegał na ułożeniu kilkudziesięciu takich „kanapek” jedna na drugiej w pionowy stos! Ponieważ kolejne ogniwa są połączone **szeregowo**, ich napięcia sumują się (stos 20 par daje kilkanaście woltów). Ograniczeniami były wysychanie elektrolitu, wyciskanie cieczy pod ciężarem górnych krążków oraz szybka **polaryzacja** pęcherzykami $\text{H}_2$.
 

@@ -27,6 +27,68 @@ text: '**Ogniwo galwaniczne** to układ dwóch różnych elektrod (zwykle metali
 
 ## Budowa ogniwa Volty i schemat jego działania
 
+```scene
+model: chemia/ogniwo-volty-i-daniella
+title: Ogniwo Volty – elektrony w drucie, jony w roztworze
+caption: 'Model ogniwa budowanego w pracowni pod kierunkiem nauczyciela (rozcieńczony $\text{H}_2\text{SO}_4$ jest żrący – okulary i rękawiczki). Liczba drobin i tempo są umowne. O ile napięcie spada przy polaryzacji, zależy od ogniwa – model pokazuje tylko, że spada.'
+height: 480
+params: { ogniwo: volta, napiecie: 0.85 }
+controls:
+  - id: ogniwo
+    label: Ogniwo
+    type: choice
+    options: [{ value: volta, label: Volty }, { value: daniell, label: Daniella }]
+    value: volta
+  - { id: jony, label: Ruch jonów, type: toggle, value: true }
+steps:
+  - title: Dwie blaszki w jednym kwasie
+    text: 'Blaszka cynkowa i miedziana stoją w rozcieńczonym kwasie i **nie dotykają się**. Wyłącznik jest otwarty – elektrony nie mają drogi. Woltomierz dołączony do blaszek już pokazuje napięcie: w tym modelu 0,85 V (świeże ogniwo daje zwykle ok. 0,8–1,0 V).'
+    state: { ogniwo: volta, etap: start, jony: false }
+  - title: Zamknij obwód
+    text: 'Kliknij **Zamknij obwód**. Niebieskie kulki to elektrony: płyną drutem **od cynku do miedzi** i po drodze zasilają odbiornik. Przyciskiem możesz zatrzymać film.'
+    state: { ogniwo: volta, etap: start, jony: false }
+  - title: 'Anoda: cynk się utlenia'
+    text: 'Na blaszce cynkowej zachodzi $\text{Zn} \to \text{Zn}^{2+} + 2\text{e}^-$. Kationy $\text{Zn}^{2+}$ odchodzą do roztworu, a elektrony – w drut. Dlatego anoda ma znak **minus** i z czasem robi się cieńsza.'
+    state: { ogniwo: volta, etap: praca, jony: false }
+    focus: anoda
+  - title: 'Katoda: wodór na miedzi'
+    text: 'Elektrony dopływają do miedzi i tam spotykają kationy $\text{H}^+$: $2\text{H}^+ + 2\text{e}^- \to \text{H}_2\uparrow$. Pęcherzyki pojawiają się **na miedzi**, choć miedź wcale się nie roztwarza – jest tylko „platformą” dla elektronów.'
+    state: { ogniwo: volta, etap: praca, jony: false }
+    focus: katoda
+  - title: W roztworze płyną jony
+    text: 'W elektrolicie nie ma swobodnych elektronów. Obwód zamykają jony: **kationy** ($\text{H}^+$, $\text{Zn}^{2+}$) wędrują ku katodzie, **aniony** ($\text{SO}_4^{2-}$) ku anodzie, gdzie równoważą nowe kationy cynku.'
+    state: { ogniwo: volta, etap: praca, jony: true }
+    focus: elektrolit
+  - title: Po dłuższej pracy – polaryzacja
+    text: 'Pęcherzyki $\text{H}_2$ oblepiły katodę. Gaz jest izolatorem, więc jonom $\text{H}^+$ coraz trudniej dotrzeć do miedzi: napięcie spada, elektrony płyną wolniej, odbiornik przygasa.'
+    state: { ogniwo: volta, etap: koniec, jony: false }
+  - title: Pomysł Daniella
+    text: 'Każda blaszka stoi w roztworze własnej soli, a zlewki łączy klucz elektrolityczny. Na katodzie zamiast gazu osadza się miedź: $\text{Cu}^{2+} + 2\text{e}^- \to \text{Cu}$. Napięcie ok. 1,1 V trzyma się stabilnie. Kliknij **Zamknij obwód** i porównaj oba ogniwa.'
+    state: { ogniwo: daniell, etap: start, jony: true }
+parts:
+  - id: anoda
+    name: 'Anoda (−): blaszka cynkowa'
+    text: 'Bardziej aktywny metal. Zachodzi tu **utlenianie**: $\text{Zn} \to \text{Zn}^{2+} + 2\text{e}^-$. Kationy cynku przechodzą do roztworu (blaszka robi się cieńsza), a elektrony odpływają drutem – stąd znak minus.'
+  - id: katoda
+    name: 'Katoda (+): blaszka miedziana'
+    text: 'Mniej aktywny metal. Zachodzi tu **redukcja** – elektrony, które dopłynęły drutem, są przyjmowane przez kationy z roztworu: w ogniwie Volty przez $\text{H}^+$ (powstaje $\text{H}_2$), w ogniwie Daniella przez $\text{Cu}^{2+}$ (osadza się miedź). Sama blaszka miedziana się nie roztwarza.'
+  - id: elektrolit
+    name: Elektrolit
+    text: 'Roztwór z jonami. Nie ma w nim swobodnych elektronów – ładunek przenoszą jony: kationy wędrują ku katodzie, aniony ku anodzie. W ogniwie Volty to rozcieńczony kwas, w ogniwie Daniella dwa osobne roztwory: $\text{ZnSO}_4$ i niebieski $\text{CuSO}_4$.'
+  - id: klucz
+    name: Klucz elektrolityczny
+    text: 'Rurka z żelem solnym łącząca dwie zlewki ogniwa Daniella. Przepuszcza jony (zamyka obwód wewnętrzny), ale nie pozwala roztworom się zmieszać. Elektrony przez niego nie płyną.'
+  - id: woltomierz
+    name: Woltomierz
+    text: 'Dołączony do obu blaszek mierzy napięcie ogniwa: świeże ogniwo Volty daje zwykle ok. 0,8–1,0 V, ogniwo Daniella ok. 1,1 V.'
+  - id: przewod
+    name: Przewód z wyłącznikiem i odbiornikiem
+    text: 'Obwód zewnętrzny. Po zamknięciu wyłącznika płyną nim **elektrony** – zawsze od anody (Zn) do katody (Cu) – i po drodze wykonują pracę w odbiorniku.'
+  - id: rownania
+    name: Równania elektrodowe
+    text: 'Po lewej utlenianie na anodzie, po prawej redukcja na katodzie. Licznik pośrodku pokazuje, ile elektronów przeszło drutem – każda para elektronów to jeden atom cynku mniej na anodzie.'
+```
+
 Przyjrzyj się uważnie schematowi klasycznego ogniwa Volty zbudowanego z elektrody cynkowej ($\text{Zn}$) i miedzianej ($\text{Cu}$), zanurzonych w rozcieńczonym kwasie siarkowym(VI) $\text{H}_2\text{SO}_4\text{(aq)}$ (jako elektrolitu można też użyć rozcieńczonego $\text{HCl}$, roztworu soli z octem lub nawet soku z cytryny):
 
 ```text
