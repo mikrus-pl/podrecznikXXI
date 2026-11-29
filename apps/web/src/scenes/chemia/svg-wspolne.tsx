@@ -18,6 +18,14 @@ import { F, FONT, MONO, clamp, fmt, lerp } from "../fizyka/svg-wspolne";
 
 export { FONT_DISPLAY, liczba, svgPoint, useElementSize, viewWidth } from "../fizyka/svg-wspolne";
 export { clamp, fmt, lerp, FONT, MONO };
+/**
+ * Gotowe odtwarzacze z pauzą (bez three.js) – nie pisz własnego:
+ * `usePlayer(klucz, sekundy, włączony)` → { t, running, paused, toggle } + przycisk SVG `Guzik` (fizyka),
+ * `useStanKroku` – stan lokalny, który wraca do ustawień kroku przy zmianie kroku,
+ * `usePlay` – start / pauza / dalej / od nowa (biologia).
+ */
+export { Guzik, usePlayer, useStanKroku } from "../fizyka/rozpad-jadra-wspolne";
+export { usePlay } from "../biologia/kosc-laboratorium-wspolne";
 
 export const C = {
   ...F,
