@@ -69,6 +69,56 @@ title: Zasada uczciwego wykresu
 text: 'Na wykresie słupkowym oś pionowa powinna zaczynać się od **zera**. Jeśli utniesz dół osi i zaczniesz ją od $95$, to niewielka różnica między $97$ a $100$ będzie wyglądać na gigantyczną – to częsta sztuczka manipulacyjna w reklamach, której w rzetelnych projektach unikamy.'
 ```
 
+Tak mogą wyglądać kroki 2–4 audytu energetycznego (ścieżka 1) – na przykładowym domu.
+
+```scene
+model: fizyka/rachunek-za-prad
+title: 'Audyt energetyczny: gdzie ucieka prąd?'
+caption: 'Przykładowy dom: sześć urządzeń z tabliczek znamionowych. Scena liczy energię na $30$ dni ze wzoru $E = P \cdot t$ i koszt przy wybranej cenie; jedna kratka to $1\ \text{kWh}$. Kliknij urządzenie, a przyciskami − i + zmieniaj czas jego pracy.'
+height: 440
+params: { zestaw: dom, dni: 30, cena: 1.1 }
+controls:
+  - { id: cena, label: Cena 1 kWh, type: slider, min: 0.5, max: 2, step: 0.05, value: 1.1, unit: zł }
+steps:
+  - title: 'Spis z tabliczek'
+    text: 'Audyt zaczyna się od tabliczek znamionowych: moc urządzenia i czas jego pracy w ciągu doby. Czajnik $2200\ \text{W}$ pracuje tylko $10$ minut dziennie, czyli $5\ \text{h}$ w miesiącu: $E = 2{,}2\ \text{kW} \cdot 5\ \text{h} = 11\ \text{kWh}$.'
+    state: { cena: 1.1, wybrane: czajnik, czasy: '' }
+  - title: Kto zużywa najwięcej?
+    text: 'Najdłuższy pasek ma lodówka: $0{,}15\ \text{kW} \cdot 150\ \text{h} = 22{,}5\ \text{kWh}$. Zaraz za nią są czajnik ($11\ \text{kWh}$) i tryb czuwania – tylko $15\ \text{W}$, ale przez całą dobę: $10{,}8\ \text{kWh}$.'
+    state: { cena: 1.1, wybrane: lodowka, czasy: '' }
+  - title: Sprawdzenie na zdrowy rozsądek
+    text: 'Razem $53{,}48\ \text{kWh}$ w miesiącu, czyli przy cenie $1{,}10\ \text{zł}$ ok. $58{,}83\ \text{zł}$. Gdyby ktoś zapomniał zamienić waty na kilowaty, wyszłoby $1000$ razy więcej – rachunek jak za fabrykę. Taki wynik od razu budzi podejrzenia.'
+    state: { cena: 1.1, wybrane: czuwanie, czasy: '' }
+  - title: 'Cel: minus 20%'
+    text: '$20\%$ z $53{,}48\ \text{kWh}$ to ok. $10{,}7\ \text{kWh}$. Starą żarówkę żarową wyłączamy (zostaje lampa LED), a listwę z czuwaniem odłączamy na noc: $16\ \text{h}$ zamiast $24\ \text{h}$. Oszczędność: $7{,}2 + 3{,}6 = 10{,}8\ \text{kWh}$ – cel osiągnięty, a rachunek spada z $58{,}83\ \text{zł}$ do $46{,}95\ \text{zł}$.'
+    state: { cena: 1.1, wybrane: czuwanie, czasy: 'zarowka=0,czuwanie=960' }
+  - title: Uczciwy wykres
+    text: 'Paski energii zaczynają się od zera, a każda kratka to tyle samo kilowatogodzin – dlatego ich długości można uczciwie porównywać. Taki wykres wstawcie do raportu, z jednostką i ceną, od której liczycie koszt.'
+    state: { cena: 1.1, wybrane: czuwanie, czasy: 'zarowka=0,czuwanie=960' }
+  - title: Twoja kolej
+    text: 'Wybierz urządzenie i przyciskami − i + zmieniaj czas jego pracy. Czy znajdziesz inną drogę do $20\%$ oszczędności? Potem spiszcie tabliczki ze swojego domu i porównajcie wyniki.'
+    state: { cena: 1.1, wybrane: czajnik, czasy: '' }
+parts:
+  - id: tabliczka
+    name: Moc z tabliczki znamionowej
+    text: 'Moc urządzenia podczas pracy, w watach. Mówi, **jak szybko** urządzenie pobiera energię, a nie ile jej zużyje.'
+  - id: czas
+    name: Czas pracy
+    text: 'Ile urządzenie pracuje w ciągu doby. Przyciski − i + zmieniają czas wybranego urządzenia. Dla lodówki liczy się tylko czas pracy sprężarki.'
+  - id: slupek
+    name: Energia w kilowatogodzinach
+    text: 'Długość paska to energia zużyta w $30$ dni: $E = P \cdot t$. Słabe urządzenie pracujące całą dobę może mieć dłuższy pasek niż mocne, ale włączane na chwilę.'
+  - id: kratka
+    name: Jedna kilowatogodzina
+    text: 'Kratka to $1\ \text{kWh} = 3{,}6\ \text{MJ}$. Wszystkie paski zaczynają się od zera – to uczciwy wykres.'
+  - id: rachunek
+    name: Rachunek krok po kroku
+    text: 'Dla wybranego urządzenia: czas pracy w miesiącu w godzinach, energia w kilowatogodzinach i w megadżulach.'
+  - id: razem
+    name: Suma i koszt
+    text: 'Energia wszystkich urządzeń razem i jej koszt: liczba kilowatogodzin razy cena jednej kilowatogodziny.'
+```
+
 ## Przelicz to w praktyce!
 
 Zanim zabierzesz się do własnego projektu, sprawdź na dwóch konkretnych przykładach, jak fizyka i matematyka zamieniają intuicję w twarde argumenty.

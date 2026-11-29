@@ -72,6 +72,56 @@ text: 'Każde doświadczenie z gorącą wodą, ogniem, prądem lub dużym ciśni
 
 Dobry pokaz łatwo rozplanować w 3–4 minuty. Zobacz, jak może brzmieć scenariusz „Nurka Kartezjusza”, a potem sprawdź na liczbach, jaka właściwie siła miażdży aluminiową puszkę.
 
+Zanim przeczytasz scenariusz, przećwicz dramaturgię na sobie – na modelu okrętu podwodnego, który działa jak nurek.
+
+```scene
+model: fizyka/archimedes
+title: 'Pokaz krok po kroku: co zrobi okręt?'
+caption: 'Model okrętu podwodnego (objętość $1\ \text{dm}^3$) w zbiorniku z wodą. Suwak wpuszcza wodę do zbiorników balastowych, a przycisk „puść” powtarza pokaz od początku. Każdy krok najpierw stawia pytanie – odpowiedz, zanim przejdziesz dalej.'
+height: 460
+params: { tryb: plywanie, cialo: okret, ciecz: woda }
+controls:
+  - { id: balast, label: Woda w zbiornikach balastowych, type: slider, min: 0, max: 100, step: 10, value: 0, unit: '%' }
+steps:
+  - title: 'Haczyk: zagłosuj'
+    text: 'Ten okręt działa jak nurek Kartezjusza: ma w środku zbiorniki, do których może wpuścić wodę. Teraz są puste – okręt wypływa i pływa. **Zagłosuj, zanim klikniesz „Dalej”:** co zrobi okręt, gdy zbiorniki napełnimy do pełna? Wypłynie wyżej, zostanie w miejscu czy pójdzie na dno?'
+    state: { balast: 0 }
+  - title: Pokaz
+    text: 'Zbiorniki pełne – okręt opada na dno. Jeśli moment zmiany umknął, naciśnij „puść”: zjawisko, które trwa chwilę, pokazujemy dwa razy.'
+    state: { balast: 100 }
+  - title: Trzeci scenariusz
+    text: 'A gdy zbiorniki są pełne tylko do połowy? Okręt wisi w miejscu – ani nie tonie, ani nie wypływa. Kto na to stawiał? Taka niespodzianka budzi w klasie największą ciekawość.'
+    state: { balast: 50 }
+  - title: Najpierw zwykłymi słowami
+    text: 'Co się stało? Do środka weszła woda, więc okręt zrobił się cięższy, a jego rozmiar się nie zmienił. Całkiem zanurzony okręt woda wypycha w górę zawsze tak samo mocno – ale to już za mało, żeby utrzymać większy ciężar.'
+    state: { balast: 100 }
+  - title: Dopiero teraz nazwa
+    text: 'Na koniec przypinamy nazwę: to **prawo Archimedesa**. Siła wyporu $F_w = 10\ \text{N}$ jest mniejsza od ciężaru $F_g = 11\ \text{N}$, bo średnia gęstość okrętu ($1100\ \text{kg/m}^3$) przekroczyła gęstość wody.'
+    state: { balast: 100 }
+  - title: 'Twoja kolej: pokaz z nurkiem'
+    text: 'Nurek ze słomki działa tak samo: ściśnięcie butelki wpycha wodę do słomki jak pompa balastowa. Przesuwaj suwak i ułóż dla klasy pytanie z trzema odpowiedziami – zanim pokażesz wynik.'
+    state: { balast: 0 }
+parts:
+  - id: cialo
+    name: Okręt podwodny
+    text: 'Stalowy kadłub z powietrzem w środku, objętość $1\ \text{dm}^3$. Z pustymi zbiornikami balastowymi jego średnia gęstość to $900\ \text{kg/m}^3$ – mniej niż wody.'
+  - id: balast
+    name: Zbiorniki balastowe
+    text: 'Okręt wpuszcza do nich wodę albo wypycha ją sprężonym powietrzem. Zmienia się masa okrętu, a objętość zostaje ta sama – jak w nurku ze słomki.'
+  - id: ciecz
+    name: Woda
+    text: 'Woda słodka o gęstości $1000\ \text{kg/m}^3$. Na całkiem zanurzony okręt działa zawsze ta sama siła wyporu – $10\ \text{N}$.'
+  - id: sila-wyporu
+    name: Siła wyporu
+    text: 'Działa w górę i jest równa ciężarowi wypartej wody: $F_w = \rho_{\text{wody}} \cdot g \cdot V$. Maleje dopiero wtedy, gdy okręt wynurza się nad powierzchnię.'
+  - id: sila-ciezkosci
+    name: Siła ciężkości
+    text: 'Działa w dół. Rośnie, gdy do zbiorników wpływa woda.'
+  - id: gestosci
+    name: Porównanie gęstości
+    text: 'Średnia gęstość okrętu i gęstość wody. Mniejsza – okręt wypływa, równa – wisi w miejscu, większa – tonie.'
+```
+
 ```reveal
 title: Gotowy scenariusz minutowy – Nurek Kartezjusza
 prompt: 'Jak w 3 minuty poprowadzić pokaz nurka ze słomki, żeby klasa sama odkryła rolę powietrza i prawa Archimedesa?'

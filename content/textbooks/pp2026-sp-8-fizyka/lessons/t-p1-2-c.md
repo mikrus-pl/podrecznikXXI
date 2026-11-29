@@ -79,6 +79,61 @@ text: 'W silniku homopolarnym drut zwiera baterię, dlatego **błyskawicznie si�
 
 Sprawdźmy na dwóch konkretnych przykładach, jak wygląda rzetelna ocena modelu oraz jak przeliczyć działanie podnośnika hydraulicznego.
 
+Zacznij od oryginału: tak wygląda prawdziwy tranzyt, który naśladuje model z lampki i kulki.
+
+```scene
+model: fizyka/tranzyt-planety
+title: 'Oryginał dla modelu: prawdziwy tranzyt'
+caption: 'Gwiazda podobna do Słońca, planeta na orbicie i krzywa blasku – jasność gwiazdy w czasie. Tak wygląda zjawisko, które ma naśladować Twój model. Umowność: orbita jest narysowana dużo bliżej gwiazdy niż w prawdziwym układzie, a oś jasności zaczyna się od 97%.'
+height: 480
+params: { widok: dni, okres: 20, nachylenie: 0 }
+controls:
+  - { id: rp, label: Promień planety (w promieniach Ziemi), type: slider, min: 1, max: 18, step: 0.1, value: 11 }
+  - { id: okres, label: Okres obiegu, type: slider, min: 5, max: 30, step: 1, value: 20, unit: dni }
+  - { id: nachylenie, label: 'Nachylenie orbity (0° – widzimy ją krawędzią)', type: slider, min: 0, max: 45, step: 1, value: 0, unit: '°' }
+steps:
+  - title: Oryginał
+    text: 'Planeta wielkości Jowisza przechodzi przed gwiazdą podobną do Słońca. Na krzywej blasku zostaje dołek: zbocze w dół, płaskie dno, zbocze w górę. Model ma oddać **ten mechanizm** – ciemne ciało zasłania część świecącej tarczy.'
+    state: { widok: tranzyt, rp: 11, okres: 20, nachylenie: 0 }
+  - title: Rozmiar planety
+    text: 'Planeta o połowę mniejszego promienia daje dołek $4$ razy płytszy. **Pytanie do Twojego modelu:** czy mniejsza kulka przed lampką też da płytszy spadek na wykresie z telefonu?'
+    state: { widok: dni, rp: 5.5, okres: 20, nachylenie: 0 }
+  - title: Okres obiegu
+    text: 'Planeta, która obiega gwiazdę w $10$ dni, daje dołki dwa razy częściej. Jak pokazać to w modelu, w którym kulkę porusza ręka?'
+    state: { widok: dni, rp: 11, okres: 10, nachylenie: 0 }
+  - title: Nachylona orbita
+    text: 'Przy nachyleniu $30^\circ$ planeta przechodzi pod tarczą gwiazdy i krzywa blasku zostaje płaska. Co trzeba zrobić z kulką, żeby ta sama sytuacja wydarzyła się w modelu?'
+    state: { widok: dni, rp: 11, okres: 20, nachylenie: 30 }
+  - title: Skala w procentach
+    text: 'Planeta wielkości Jowisza obniża jasność gwiazdy o ok. $1\%$, a planeta wielkości Ziemi – o ok. $0{,}01\%$ (przesuń suwak na $1$). Zmierz telefonem, o ile procent spada jasność w Twoim modelu, i porównaj z tymi liczbami.'
+    state: { widok: dni, rp: 11, okres: 20, nachylenie: 0 }
+  - title: 'Twoja kolej: karta granic modelu'
+    text: 'Zapisz w dwóch kolumnach, co Twój model oddaje tak jak ta krzywa blasku, a czego nie oddaje. Potem porównaj swoją kartę z wzorem poniżej.'
+    state: { widok: dni, rp: 11, okres: 20, nachylenie: 0 }
+parts:
+  - id: gwiazda
+    name: Gwiazda
+    text: 'Gwiazda podobna do Słońca, w ogromnym powiększeniu. W modelu jej rolę gra lampka – ale lampka ma oprawkę, a w pokoju świecą też okna i ściany.'
+  - id: planeta
+    name: Planeta
+    text: 'Nie świeci sama, więc przed gwiazdą wygląda jak ciemna kropka. W modelu to kulka z plasteliny – nieporównanie większa względem lampki niż planeta względem gwiazdy.'
+  - id: orbita
+    name: Orbita
+    text: 'Planetę prowadzi wokół gwiazdy grawitacja. W modelu kulkę prowadzi ręka i drucik.'
+  - id: krzywa-blasku
+    name: Krzywa blasku
+    text: 'Jasność gwiazdy w czasie. W modelu taki wykres rysuje czujnik światła w telefonie (np. w aplikacji Phyphox).'
+  - id: glebokosc
+    name: Głębokość dołka
+    text: 'Zależy od tego, jaką część tarczy gwiazdy zasłania planeta. Planeta o $2$ razy większym promieniu daje $4$ razy głębszy dołek.'
+  - id: okres
+    name: Okres obiegu
+    text: 'Odstęp między kolejnymi dołkami – jeden obieg planety wokół gwiazdy.'
+  - id: os-jasnosci
+    name: Oś jasności
+    text: 'Od $97\%$ do $100\%$ – inaczej dołek o głębokości $1\%$ byłby prawie niewidoczny.'
+```
+
 ```reveal
 title: Wzorowa karta analizy – Model metody tranzytu egzoplanety
 prompt: 'Zespół ustawił świecącą żarówkę LED na biurku, obraca wokół niej czarną kulkę z plasteliny o średnicy $2\ \text{cm}$ na cienkim druciku, a w odległości $1\ \text{m}$ położył telefon rejestrujący natężenie światła w czasie. Co ten model dobrze oddaje, a co mocno upraszcza względem prawdziwych obserwacji kosmicznych?'

@@ -26,6 +26,66 @@ Pierwsza zasada rzetelnej dyskusji to jasne rozróżnienie dwóch rodzajów zda�
 - **Fakt naukowy** – twierdzenie, które można sprawdzić pomiarami, obliczeniami lub w wiarygodnych raportach (np. „Sygnał radiowy z Marsa na Ziemię leci z prędkością światła około $300\,000\ \text{km/s}$, więc opóźnienie rozmowy wynosi od około $3$ do $22\ \text{minut}$ w jedną stronę”).
 - **Opinia** – osobista ocena lub wybór priorytetów (np. „Tak duże opóźnienie łączności sprawia, że budowa bazy załogowej na Marsie jest obecnie zbyt ryzykowna”).
 
+Sprawdźmy ten fakt samodzielnie – i zobaczmy, jak łatwo prawdziwą liczbą wprowadzić kogoś w błąd.
+
+```scene
+model: fizyka/projekt-mars
+title: Ile leci sygnał z Marsa?
+caption: 'Orbity Ziemi i Marsa w skali (widok z góry) i czas lotu sygnału radiowego między planetami. Położenia planet są liczone z prawdziwych okresów obiegu i kształtu orbit (model uproszczony). Dzień 0 to 28 sierpnia 2003 r. – Mars był wtedy najbliżej Ziemi od tysięcy lat. Przycisk wysyła pytanie na Marsa; w scenie $1\ \text{s}$ to $6$ minut.'
+height: 460
+params: { dzien: 0, wybor: zakres }
+controls:
+  - { id: dzien, label: Dzień od 28 sierpnia 2003, type: slider, min: 0, max: 800, step: 2, value: 0, unit: dni }
+  - id: wybor
+    label: Co pokazuje drużyna
+    type: choice
+    options: [{ value: zakres, label: cały wykres }, { value: min, label: tylko najlepszy dzień }, { value: max, label: tylko najgorszy dzień }]
+steps:
+  - title: Fakt, który każdy może sprawdzić
+    text: 'Dzień 0: Ziemia i Mars są po tej samej stronie Słońca, ok. $56$ mln km od siebie. Fala radiowa leci z prędkością $c \approx 300\,000\ \text{km/s}$, więc $t = s : c = 55\,700\,000\ \text{km} : 300\,000\ \text{km/s} \approx 186\ \text{s} \approx 3{,}1\ \text{min}$. To **fakt** – każdy może go przeliczyć.'
+    state: { dzien: 0, wybor: zakres }
+  - title: Planety się rozjeżdżają
+    text: 'Ziemia okrąża Słońce prawie dwa razy szybciej niż Mars i wyprzedza go. Nieco ponad rok później Mars jest po drugiej stronie Słońca: ok. $400$ mln km od Ziemi, a sygnał leci ponad $22$ minuty.'
+    state: { dzien: 374, wybor: zakres }
+  - title: 'Wybiórcze dane: Propozycja'
+    text: 'Drużyna Propozycji mówi: „Sygnał z Marsa leci tylko 3 minuty!”. Liczba jest prawdziwa, ale pochodzi z jednego, najlepszego dnia, a reszta wykresu została przemilczana. To **wybiórcze dane**.'
+    state: { dzien: 0, wybor: min }
+  - title: 'Wybiórcze dane: Opozycja'
+    text: '„Aż 22 minuty!” – też prawda i też jeden dzień, tylko najgorszy. Obie drużyny podają prawdziwe liczby, a mimo to wprowadzają publiczność w błąd.'
+    state: { dzien: 374, wybor: max }
+  - title: 'Uczciwy dowód: cały zakres'
+    text: 'Rzetelny argument pokazuje cały wykres: od ok. $3$ do ok. $22$ minut w jedną stronę, zależnie od położenia planet. Przez mniej więcej dwie trzecie czasu sygnał leci dłużej niż $10$ minut.'
+    state: { dzien: 200, wybor: zakres }
+  - title: Pytanie i odpowiedź
+    text: 'Rozmowa to sygnał w obie strony. Naciśnij „wyślij pytanie”: odpowiedź z Marsa wraca po dwa razy dłuższym czasie. Tego dnia to prawie pół godziny – łazikiem nie da się sterować jak autkiem na pilota.'
+    state: { dzien: 200, wybor: zakres }
+  - title: 'Twoja kolej: Twierdzenie – Dowód – Wniosek'
+    text: 'Zbuduj argument dla swojej drużyny: **twierdzenie** (np. o łączności z bazą), **dowód** (liczba z wykresu i rachunek $t = s : c$) i **wniosek**. Podaj uczciwie cały zakres – druga drużyna i tak go pokaże.'
+    state: { wybor: zakres }
+parts:
+  - id: orbity
+    name: Orbity i Słońce
+    text: 'Widok z góry w prawdziwej skali: Ziemia krąży $150$ mln km od Słońca, Mars średnio ok. $228$ mln km. Orbita Marsa jest wyraźnie spłaszczona, dlatego jedne zbliżenia są bliższe, a inne dalsze.'
+  - id: ziemia
+    name: Ziemia
+    text: 'Obiega Słońce w ok. $365$ dni – prawie dwa razy szybciej niż Mars.'
+  - id: mars
+    name: Mars
+    text: 'Obiega Słońce w ok. $687$ dni. Gdy jest dokładnie po drugiej stronie Słońca, łączność z łazikami przez około dwa tygodnie jest zakłócona.'
+  - id: odleglosc
+    name: Odległość i czas sygnału
+    text: 'Odległość $s$ między planetami w wybranym dniu i czas lotu sygnału $t = s : c$, gdzie $c \approx 300\,000\ \text{km/s}$.'
+  - id: sygnal
+    name: Sygnał radiowy
+    text: 'Pytanie leci z Ziemi na Marsa, a odpowiedź wraca tą samą drogą. Czas w scenie jest przyspieszony: $1\ \text{s}$ to $6$ minut.'
+  - id: wykres
+    name: Wykres czasu sygnału
+    text: 'Czas lotu sygnału w jedną stronę przez $800$ dni. Pionowa kreska to wybrany dzień.'
+  - id: zakres
+    name: Najkrótszy i najdłuższy czas
+    text: 'Skrajne wartości z wykresu. Cytowanie tylko jednej z nich, bez reszty danych, to wybiórcze dane.'
+```
+
 W debacie wolno – a nawet trzeba – bronić opinii, ale **dobra opinia stoi na twardych faktach**, a nie na manipulacjach i **błędach logicznych**. Poznaj pięć najczęstszych pułapek, które łatwo rozbroić w trakcie dyskusji:
 
 | Błąd logiczny | Na czym polega? | Przykład ze szkolnej debaty | Jak spokojnie odpowiedzieć? |

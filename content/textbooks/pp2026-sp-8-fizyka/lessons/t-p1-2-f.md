@@ -40,6 +40,63 @@ Podczas jednego spaceru szkolno-terenowego łatwo odnaleźć wszystkie kluczowe 
 | 5. Zewnętrzna stacja transformatorowa | Budynek lub słup ze zbiornikiem z żebrami chłodzącymi oraz żółte trójkątne tablice z czarną błyskawicą | **Transformator** obniża wysokie lub średnie napięcie z linii przesyłowych (np. $15\ \text{kV}$) do napięcia sieciowego używanego w szkole i domach ($230\ \text{V} / 400\ \text{V}$). Żebra odprowadzają ciepło powstające podczas pracy |
 | 6. Linie napowietrzne i izolatory na słupach | Przewody zawieszone na słupach za pośrednictwem karbowanych, ceramicznych lub szklanych „talerzyków” | **Izolatory** nie pozwalają, by prąd popłynął po słupie do ziemi. Karbowany kształt wydłuża drogę po powierzchni w deszczu. Na duże odległości energię przesyła się pod wysokim napięciem, bo dla tej samej mocy $P = U \cdot I$ wyższe $U$ oznacza mniejszy prąd $I$ i znacznie mniejsze straty ciepła w przewodach |
 
+Zanim wyjdziecie na korytarz, zobacz na modelu, co kryje się za zamkniętymi drzwiczkami rozdzielnicy: z tabliczek liczysz prąd (przystanek 2), a wyłącznik pilnuje, żeby nie był za duży (przystanek 3).
+
+```scene
+model: fizyka/rozdzielnica-domowa
+title: Co jest za drzwiczkami rozdzielnicy?
+caption: 'To model na ekranie: klikaj urządzenia i patrz na prąd w przewodzie fazowym L. Czas zadziałania wyłącznika jest skrócony do kilku sekund, a moce urządzeń są przykładowe (inne niż w zadaniu poniżej). Na spacerze rozdzielnicę tylko oglądamy – niczego nie otwieramy, nie przełączamy i nie dotykamy.'
+height: 440
+params: { widok: obciazenie }
+controls:
+  - { id: czajnik, label: Czajnik 2300 W, type: toggle, value: false }
+  - { id: toster, label: Toster 1150 W, type: toggle, value: false }
+  - { id: mikrofalowka, label: Mikrofalówka 920 W, type: toggle, value: false }
+  - { id: pralka, label: Pralka 2100 W, type: toggle, value: false }
+steps:
+  - title: Za zamkniętymi drzwiczkami
+    text: 'Na spacerze zobaczysz rozdzielnicę tylko z zewnątrz – przez szybkę albo z daleka: rząd wyłączników z opisami `B10` i `B16` oraz szerszy moduł z przyciskiem `TEST`. Ten model pokazuje, co jest w środku, dlatego niczego nie trzeba otwierać.'
+    state: { czajnik: false, toster: false, mikrofalowka: false, pralka: false }
+  - title: Z tabliczki do prądu
+    text: 'Tabliczka tego czajnika: `230 V ~ 50 Hz, 2300 W`. Po powrocie do klasy liczysz prąd: $I = P : U = 2300\ \text{W} : 230\ \text{V} = 10\ \text{A}$. Tyle płynie przewodem L, gdy czajnik pracuje.'
+    state: { czajnik: true, toster: false, mikrofalowka: false, pralka: false }
+  - title: 'Pytanie ze spaceru: ile wytrzyma obwód?'
+    text: 'Na jednym obwodzie gniazdek prądy urządzeń się sumują. Czajnik i toster to $10\ \text{A} + 5\ \text{A} = 15\ \text{A}$ – jeszcze poniżej $16\ \text{A}$, więc wyłącznik `B16` nie reaguje.'
+    state: { czajnik: true, toster: true, mikrofalowka: false, pralka: false }
+  - title: Odpowiedź modelu
+    text: 'Trzecie urządzenie: razem $19\ \text{A}$, więcej niż $16\ \text{A}$. Po chwili wyłącznik nadprądowy rozłącza obwód, zanim przewody w ścianie zdążą się przegrzać.'
+    state: { czajnik: true, toster: true, mikrofalowka: true, pralka: false }
+  - title: Wyłącznik RCD tylko oglądamy
+    text: 'Szerszy moduł to wyłącznik różnicowoprądowy. Porównuje prąd w przewodach L i N – tu są równe, więc nie reaguje. Jego przycisk `TEST` naciska elektryk albo dorosły domownik w domu – nigdy uczestnik spaceru.'
+    state: { czajnik: true, toster: true, mikrofalowka: false, pralka: false }
+    focus: rcd
+  - title: Twoja kolej
+    text: 'Na spacerze spisz z tabliczek moce kilku **wyłączonych** urządzeń. W klasie policz $I = P : U$ i sprawdź na modelu, które pary urządzeń mogą pracować razem na jednym obwodzie `B16`.'
+    state: { czajnik: false, toster: false, mikrofalowka: false, pralka: false }
+parts:
+  - id: nadpradowy
+    name: Wyłącznik nadprądowy B16
+    text: 'Pilnuje, żeby prąd w obwodzie nie przekraczał $16\ \text{A}$. Przy przeciążeniu wyłącza z opóźnieniem, przy zwarciu – natychmiast. Chroni **przewody i budynek przed pożarem**.'
+  - id: rcd
+    name: Wyłącznik różnicowoprądowy (RCD)
+    text: 'Porównuje prąd w przewodach L i N. Gdy różnica przekroczy $30\ \text{mA}$, odcina zasilanie. Chroni **życie człowieka**. Poznasz go po przycisku `TEST` – na spacerze tylko go oglądasz.'
+  - id: przewod-l
+    name: Przewód fazowy L
+    text: 'Brązowa żyła pod napięciem $230\ \text{V}$. Płynie nią **suma** prądów wszystkich włączonych urządzeń.'
+  - id: przewod-n
+    name: Przewód neutralny N
+    text: 'Niebieska żyła, którą prąd wraca. W sprawnym obwodzie płynie nią taki sam prąd jak przewodem L.'
+  - id: przewod-pe
+    name: Przewód ochronny PE
+    text: 'Żółto-zielona żyła połączona z bolcem gniazdka (przystanek 1). Podczas normalnej pracy **nie płynie nią prąd**.'
+  - id: urzadzenia
+    name: Urządzenia
+    text: 'Każde jest wpięte równolegle i pobiera prąd $I = P : U$ zależny od mocy z tabliczki znamionowej (przystanek 2).'
+  - id: komunikat
+    name: Bilans obwodu
+    text: 'Łączna moc włączonych urządzeń, prąd w przewodzie L i zapas do granicy $16\ \text{A}$.'
+```
+
 ```callout
 kind: wskazowka
 title: Mini-słownik tabliczki znamionowej
