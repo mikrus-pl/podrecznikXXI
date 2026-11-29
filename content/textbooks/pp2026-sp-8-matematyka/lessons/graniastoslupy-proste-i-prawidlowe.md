@@ -99,7 +99,7 @@ W każdym graniastosłupie prawidłowym wszystkie ściany boczne są **identyczn
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
 title: Przekątne ukryte w graniastosłupie
-caption: 'Krawędź podstawy $a = 3\ \text{cm}$. Wybierz trójkąt i obróć bryłę (przeciągnij ją albo użyj suwaka) – obok ten sam trójkąt „na płasko”. Przekątna ściany bocznej ma tu oznaczenie $d_s$ (w tekście lekcji $d_b$).'
+caption: 'Krawędź podstawy $a = 3\ \text{cm}$. Wybierz trójkąt i obróć bryłę (przeciągnij ją albo użyj suwaka) – obok ten sam trójkąt „na płasko”.'
 height: 480
 params: { bryla: graniastoslup, a: 3, jedn: cm }
 controls:
@@ -123,13 +123,13 @@ controls:
   - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 25, unit: '°' }
 steps:
   - title: Przekątna ściany bocznej
-    text: 'Graniastosłup prawidłowy czworokątny: $a = 3\ \text{cm}$, $H = 4\ \text{cm}$. Przekątna ściany $d_s$ biegnie ukośnie po jednej ścianie bocznej i z $a$ oraz $H$ tworzy trójkąt prostokątny: $d_s^2 = 4^2 + 3^2 = 25$, więc $d_s = 5\ \text{cm}$.'
+    text: 'Graniastosłup prawidłowy czworokątny: $a = 3\ \text{cm}$, $H = 4\ \text{cm}$. Przekątna ściany bocznej $d_b$ biegnie ukośnie po jednej ścianie i z $a$ oraz $H$ tworzy trójkąt prostokątny: $d_b^2 = 4^2 + 3^2 = 25$, więc $d_b = 5\ \text{cm}$.'
     state: { n: '4', H: 4, trojkat: '1', obrot: 25 }
   - title: Przekątna podstawy i przekątna bryły
     text: 'Przekątna podstawy $d_p$ leży na „podłodze”. Nad jej końcem stoi wysokość $H$, a przekątna bryły $D$ przecina **wnętrze** bryły. Razem tworzą pionowy trójkąt prostokątny.'
     state: { n: '4', H: 4, trojkat: '2', obrot: -30 }
   - title: Sześcian – przekątna ściany
-    text: 'Gdy $H = a = 3$, bryła jest sześcianem. Przekątna ściany: $d_s^2 = 3^2 + 3^2 = 18$, czyli $d_s = 3\sqrt{2}$ – to wzór $a\sqrt{2}$.'
+    text: 'Gdy $H = a = 3$, bryła jest sześcianem. Przekątna ściany: $d_b^2 = 3^2 + 3^2 = 18$, czyli $d_b = 3\sqrt{2}$ – to wzór $a\sqrt{2}$.'
     state: { n: '4', H: 3, trojkat: '1', obrot: 25 }
   - title: Sześcian – przekątna bryły
     text: 'Drugi raz twierdzenie Pitagorasa: $D^2 = 3^2 + (3\sqrt{2})^2 = 9 + 18 = 27 = 3 \cdot 3^2$. Stąd $D = 3\sqrt{3}$ – to wzór $a\sqrt{3}$.'
@@ -140,6 +140,9 @@ steps:
   - title: Trójkątny – bez przekątnej bryły
     text: 'W trójkącie każde dwa wierzchołki leżą na jednym boku. Graniastosłup trójkątny ma więc tylko przekątne ścian bocznych – trójkąta 2 nie da się w nim zbudować.'
     state: { n: '3', H: 4, trojkat: '1', obrot: 25 }
+  - title: 'Prostopadłościan 3 × 4 × 12'
+    text: 'Przykład 1 (niżej): podstawa to prostokąt $3\ \text{cm} \times 4\ \text{cm}$, wysokość $c = 12\ \text{cm}$. Przekątna podstawy: $d_p = \sqrt{3^2 + 4^2} = 5$. Przekątna bryły: $D = \sqrt{12^2 + 5^2} = 13\ \text{cm}$.'
+    state: { n: '4', b: 4, c: 12, trojkat: '2', obrot: -30 }
   - title: Twoja kolej
     text: 'Zmieniaj podstawę i wysokość. Zanim spojrzysz na rachunek, powiedz, który odcinek jest przeciwprostokątną i czy będzie dłuższy od $H$.'
     state: { n: '4', H: 6, trojkat: '2', obrot: 30 }
@@ -156,6 +159,9 @@ parts:
   - id: przekatna-bryly
     name: Przekątna bryły
     text: 'Łączy wierzchołki z dwóch różnych podstaw, które nie leżą na jednej ścianie. Biegnie przez wnętrze bryły.'
+  - id: krawedz-podstawy
+    name: Krawędź podstawy a
+    text: 'Bok podstawy – pozioma przyprostokątna trójkąta 1 na ścianie bocznej.'
   - id: wysokosc
     name: Wysokość H
     text: 'Krawędź boczna graniastosłupa prostego – stoi prostopadle do podstawy, więc przy niej jest kąt prosty.'

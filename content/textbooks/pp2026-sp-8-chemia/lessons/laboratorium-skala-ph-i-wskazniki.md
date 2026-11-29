@@ -131,7 +131,7 @@ steps:
     text: 'W soku z cytryny oranż metylowy jest **czerwony**.'
     state: { wskaznik: oranz, ph: 2.5 }
   - title: Oranż metylowy w wodzie i w zasadzie
-    text: 'W wodzie destylowanej i w zasadach oranż metylowy jest **żółty** (w wodzie z lekko pomarańczowym odcieniem). Pasek skali pokazuje dlaczego: oranż zmienia barwę z czerwonej na żółtą już między pH $3{,}1$ a $4{,}4$. Wody od zasady więc nie odróżni.'
+    text: 'W wodzie destylowanej i w zasadach oranż metylowy jest **żółty**. Pasek skali pokazuje dlaczego: oranż zmienia barwę z czerwonej na żółtą już między pH $3{,}1$ a $4{,}4$. Wody od zasady więc nie odróżni.'
     state: { wskaznik: oranz, ph: 7 }
   - title: Wywar z czerwonej kapusty
     text: 'W wodzie jest **fioletowy**. To wskaźnik pełnozakresowy – jego pasek ma wiele barw, podobnie jak papierek uniwersalny.'

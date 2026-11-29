@@ -111,7 +111,7 @@ W graniastosłupach prawidłowych w podstawie leżą wielokąty foremne o boku $
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
 title: Pole powierzchni krok po kroku
-caption: 'Rachunek obok liczy się z wymiarów bryły. Gdy w polu podstawy jest $\sqrt{3}$, scena podaje pole całkowite w przybliżeniu – dokładny wynik zapisujemy jako sumę, tak jak w przykładach poniżej.'
+caption: 'Rachunek obok liczy się z wymiarów bryły. Gdy w polu podstawy jest $\sqrt{3}$, pole całkowite zostaje w postaci dokładnej – jako suma, tak jak w przykładach poniżej.'
 height: 460
 params: { bryla: graniastoslup, n: 3, a: 6, jedn: cm, trojkat: 0, licz: pole }
 controls:
@@ -143,6 +143,9 @@ parts:
   - id: sciany-boczne
     name: Ściany boczne
     text: '$n$ jednakowych prostokątów $a \times H$. Razem dają $P_b = n \cdot a \cdot H = O_p \cdot H$.'
+  - id: krawedz-podstawy
+    name: Krawędź podstawy a
+    text: 'Bok podstawy i zarazem krótszy bok każdej ściany bocznej.'
   - id: wysokosc
     name: Wysokość H
     text: 'Krawędź boczna – wspólny bok wszystkich ścian bocznych.'

@@ -66,7 +66,6 @@ const KAPUSTA: Stop[] = [
 const MALINOWA = "#e0218a";
 const ORANZ_CZ = "#e5383b";
 const ORANZ_POM = "#f08a24";
-const ORANZ_ZP = "#f5b02a";
 const ORANZ_ZO = "#f2d02e";
 
 export interface Barwa {
@@ -86,8 +85,8 @@ export function barwaWskaznika(w: Wskaznik, ph: number): Barwa {
   }
   if (w === "oranz") {
     if (ph < 3.1) return { kolor: ORANZ_CZ, moc: 1, nazwa: "czerwona" };
-    if (ph < 4.4) return { kolor: mieszajKolor(ORANZ_CZ, ORANZ_POM, (ph - 3.1) / 1.3), moc: 1, nazwa: "pomarańczowa" };
-    if (ph < 7.5) return { kolor: mieszajKolor(ORANZ_ZP, ORANZ_ZO, (ph - 4.4) / 3.1), moc: 1, nazwa: "żółtopomarańczowa" };
+    // strefa przejścia 3,1–4,4: czerwona → pomarańczowa → żółta; od ok. 4,4 (także w wodzie, pH 7) już żółta
+    if (ph < 4.4) return { kolor: gradient([[3.1, ORANZ_CZ], [3.75, ORANZ_POM], [4.4, ORANZ_ZO]], ph), moc: 1, nazwa: "pomarańczowa" };
     return { kolor: ORANZ_ZO, moc: 1, nazwa: "żółta" };
   }
   if (w === "papierek") {

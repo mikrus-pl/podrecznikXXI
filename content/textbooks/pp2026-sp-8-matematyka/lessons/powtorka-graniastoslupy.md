@@ -54,7 +54,7 @@ text: '1) Uznawanie prostopadłościanu z podstawą prostokątną albo graniasto
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
 title: 'Przypomnij i sprawdź: jedna bryła, cztery rachunki'
-caption: 'Graniastosłup prawidłowy czworokątny: $a = 4\ \text{cm}$, $H = 3\ \text{cm}$. W krokach z pytaniem wynik jest zakryty znakiem „?” – najpierw policz w zeszycie, potem przejdź dalej. Przekątna ściany bocznej ma tu oznaczenie $d_s$.'
+caption: 'Graniastosłup prawidłowy czworokątny: $a = 4\ \text{cm}$, $H = 3\ \text{cm}$. W krokach z pytaniem wynik jest zakryty znakiem „?” – najpierw policz w zeszycie, potem przejdź dalej.'
 height: 480
 params: { bryla: graniastoslup, n: 4, a: 4, H: 3, jedn: cm }
 controls:
@@ -72,7 +72,7 @@ steps:
     text: 'Który trójkąt prowadzi do przekątnej ściany bocznej? Ile ona wynosi? Policz, zanim przejdziesz dalej.'
     state: { trojkat: '1', wynik: false, obrot: 25 }
   - title: 'Sprawdź: przekątna ściany'
-    text: 'Trójkąt na ścianie: przyprostokątne $a = 4$ i $H = 3$. $d_s^2 = 3^2 + 4^2 = 25$, więc $d_s = 5\ \text{cm}$.'
+    text: 'Trójkąt na ścianie: przyprostokątne $a = 4$ i $H = 3$. $d_b^2 = 3^2 + 4^2 = 25$, więc $d_b = 5\ \text{cm}$.'
     state: { trojkat: '1', wynik: true, obrot: 25 }
   - title: 'Przypomnij: przekątna bryły'
     text: 'Teraz trójkąt w środku bryły. Jakie są jego przyprostokątne? Ile wynosi $D$?'
@@ -95,7 +95,7 @@ steps:
 parts:
   - id: trojkat
     name: Trójkąt prostokątny
-    text: 'Na ścianie bocznej ($a$, $H$, $d_s$) albo w środku bryły ($d_p$, $H$, $D$).'
+    text: 'Na ścianie bocznej ($a$, $H$, $d_b$) albo w środku bryły ($d_p$, $H$, $D$).'
   - id: przekatna-sciany
     name: Przekątna ściany bocznej
     text: 'Przeciwprostokątna trójkąta o przyprostokątnych $a$ i $H$.'

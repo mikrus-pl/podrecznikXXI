@@ -49,7 +49,7 @@ Zanim przeczytasz rozwiązania, obejrzyj trójkąty ze wszystkich czterech warsz
 ```scene
 model: matematyka/przekroje-graniastoslupa-i-ostroslupa
 title: Trójkąty z czterech warsztatów
-caption: 'Wymiary z Warsztatów 1–4. Suwak „Patrz z góry” podnosi oko nad bryłę – z góry przekątna bryły pokrywa się ze swoim cieniem. Przekątna ściany bocznej ma tu oznaczenie $d_s$ (w tekście $d_b$); kąt nachylenia opisują kroki.'
+caption: 'Wymiary z Warsztatów 1–4. Suwak „Patrz z góry” podnosi oko nad bryłę – z góry przekątna bryły pokrywa się ze swoim cieniem. Łuk przy wierzchołku $K$ to kąt nachylenia przekątnej bryły do podstawy.'
 height: 480
 params: { bryla: graniastoslup, n: 4, a: 5, H: 7.0710678118654755, jedn: cm }
 controls:
@@ -67,9 +67,9 @@ steps:
   - title: Cień przekątnej
     text: 'Warsztat 3: $a = 5\ \text{cm}$. Patrzymy z góry, jak słońce w południe. Przekątna bryły $D$ pokrywa się wtedy ze swoim cieniem – przekątną podstawy $d_p$.'
     state: { n: 4, a: 5, H: 7.0710678118654755, trojkat: '2', pochyl: 85, obrot: 30, szukane: D }
-  - title: Kąt nachylenia przy A
-    text: 'Opuszczamy oko. Kąt nachylenia przekątnej to kąt przy $A$ między $D$ a $d_p$. Dla $45^\circ$ trójkąt jest równoramienny: $H = d_p = 5\sqrt{2}$, a $D = 10\ \text{cm}$.'
-    state: { n: 4, a: 5, H: 7.0710678118654755, trojkat: '2', pochyl: 20, obrot: 30, szukane: D }
+  - title: Kąt nachylenia przy K
+    text: 'Opuszczamy oko. Kąt nachylenia przekątnej to kąt przy $K$ między $D$ a $d_p$. Dla $45^\circ$ trójkąt jest równoramienny: $H = d_p = 5\sqrt{2}$, a $D = 10\ \text{cm}$.'
+    state: { n: 4, a: 5, H: 7.0710678118654755, trojkat: '2', pochyl: 20, obrot: 30, szukane: D, kat: przekatna }
   - title: Warsztat 1 – trójkąt na ścianie
     text: 'Graniastosłup trójkątny: $a = 6\ \text{cm}$, przekątna ściany bocznej $10\ \text{cm}$. Szukamy przyprostokątnej $H$, więc **odejmujemy** kwadraty: $H^2 = 100 - 36 = 64$, $H = 8\ \text{cm}$.'
     state: { n: 3, a: 6, H: 8, trojkat: '1', pochyl: 20, obrot: 25, szukane: H }
@@ -77,11 +77,11 @@ steps:
     text: 'Mając $H$, liczymy objętość: $V = P_p \cdot H = 9\sqrt{3} \cdot 8 = 72\sqrt{3}\ \text{cm}^3$.'
     state: { n: 3, a: 6, H: 8, trojkat: '0', licz: objetosc, pochyl: 20, obrot: 25 }
   - title: Warsztat 2 – kąt 60°
-    text: 'Przekątna $D = 12\ \text{cm}$, kąt $60^\circ$ przy $A$. Z trójkąta $30^\circ$–$60^\circ$–$90^\circ$: $d_p = 6$ (naprzeciw $30^\circ$) i $H = 6\sqrt{3}$. Pitagoras obok to potwierdza.'
-    state: { n: 4, a: 4.242640687119285, H: 10.392304845413264, trojkat: '2', pochyl: 20, obrot: -30, szukane: H }
+    text: 'Przekątna $D = 12\ \text{cm}$, kąt $60^\circ$ przy $K$. Z trójkąta $30^\circ$–$60^\circ$–$90^\circ$: $d_p = 6$ (naprzeciw $30^\circ$) i $H = 6\sqrt{3}$. Pitagoras obok to potwierdza.'
+    state: { n: 4, a: 4.242640687119285, H: 10.392304845413264, trojkat: '2', pochyl: 20, obrot: -30, szukane: H, kat: przekatna }
   - title: Warsztat 4 – sześciokąt i 30°
     text: 'Najdłuższa przekątna $D = 16\ \text{cm}$, kąt $30^\circ$. Naprzeciw $30^\circ$ leży $H = 8$, naprzeciw $60^\circ$ – przekątna podstawy $8\sqrt{3} = 2a$, więc $a = 4\sqrt{3}\ \text{cm}$.'
-    state: { n: 6, a: 6.928203230275509, H: 8, trojkat: '2', pochyl: 20, obrot: -15, szukane: D }
+    state: { n: 6, a: 6.928203230275509, H: 8, trojkat: '2', pochyl: 20, obrot: -15, szukane: D, kat: przekatna }
   - title: Twoja kolej
     text: 'Przełączaj trójkąty i obracaj bryłę z Warsztatu 4. Policz w pamięci przekątną ściany bocznej, a potem porównaj z rachunkiem.'
     state: { n: 6, a: 6.928203230275509, H: 8, trojkat: '0', pochyl: 20, obrot: -15 }
@@ -92,12 +92,18 @@ parts:
   - id: przekatna-bryly
     name: Przekątna bryły D
     text: 'Przeciwprostokątna trójkąta 2. Kąt między nią a przekątną podstawy to kąt nachylenia przekątnej do podstawy.'
+  - id: kat
+    name: Kąt nachylenia przekątnej
+    text: 'Kąt między przekątną bryły $D$ a jej cieniem – przekątną podstawy $d_p$. W warsztatach ma $45^\circ$, $60^\circ$ albo $30^\circ$.'
   - id: przekatna-podstawy
     name: Przekątna podstawy
     text: 'Cień przekątnej bryły na podstawie. W kwadracie $a\sqrt{2}$, w sześciokącie foremnym najdłuższa – $2a$.'
   - id: przekatna-sciany
     name: Przekątna ściany bocznej
     text: 'Przeciwprostokątna trójkąta 1 – leży na ścianie bocznej razem z $a$ i $H$.'
+  - id: krawedz-podstawy
+    name: Krawędź podstawy a
+    text: 'Bok podstawy – pozioma przyprostokątna trójkąta 1.'
   - id: wysokosc
     name: Wysokość H
     text: 'Pionowa przyprostokątna obu trójkątów – przy niej jest kąt prosty.'

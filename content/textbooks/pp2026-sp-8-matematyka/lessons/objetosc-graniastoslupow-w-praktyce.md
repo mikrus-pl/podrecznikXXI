@@ -59,6 +59,9 @@ parts:
   - id: podstawa
     name: Kartka – podstawa
     text: 'Jedna „kartka” stosu. Jej pole $P_p$ jest takie samo na każdej wysokości.'
+  - id: krawedz-podstawy
+    name: Krawędź podstawy a
+    text: 'Bok kartki – z niego liczysz pole podstawy $P_p$.'
   - id: wysokosc
     name: Wysokość stosu H
     text: 'Odległość między dolną a górną kartką – wysokość graniastosłupa.'

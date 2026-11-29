@@ -16,6 +16,7 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - *Stężenie procentowe – podstawy*: „Ze wzoru”, „znajdują się 3 g”, „ma masę większą” zamiast „waży”.
 - Język podstawy programowej i kody wymagań usunięte z tekstu dla ucznia (ok. 50 miejsc w 10 lekcjach): tytuły zadań i pytania sprawdzianów oraz powtórek („(wymaganie 4.2)”, „(5.6a, 5.6b)”), „dział 5/7” → „rozdział”, „z podstawy programowej”, „wymaganych”, słowo kluczowe „moduł klimatyczny”. Kody zostają we frontmatterze.
 - *Sole – budowa, wzory, nazwy*: przełącznik „Układam samodzielnie” zamiast męskiej formy „Układam sam”.
+- Scena `chemia/skala-ph-i-zobojetnianie`: oranż metylowy od pH ok. 4,4 jest żółty (także w wodzie destylowanej) – wcześniej scena podpisywała barwę przy pH 4,4–7,5 jako „żółtopomarańczową”; w strefie przejścia 3,1–4,4 barwa przechodzi od czerwonej przez pomarańczową do żółtej.
 
 ## [0.2.0] – 2026-11-29
 

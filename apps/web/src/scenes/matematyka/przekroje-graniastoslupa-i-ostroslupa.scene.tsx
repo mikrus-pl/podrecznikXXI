@@ -13,13 +13,18 @@
  *    rozsuwane suwakiem `rozsun`; przesypywanie piasku z ostrosłupa do graniastosłupa o tej samej podstawie
  *    i wysokości (3 porcje) → V = ⅓ · P_p · H.
  *  - TRYB GRANIASTOSŁUPA (`bryla: graniastoslup`) – dla zespołu od graniastosłupów: graniastosłup prawidłowy
- *    z trójkątem 1 (a, H, przekątna ściany d_s) i trójkątem 2 (przekątna podstawy d_p, H, przekątna bryły D;
- *    tylko n = 4 i n = 6), z `licz: pole` (P_c = 2·P_p + P_b) i `licz: objetosc` (V = P_p · H).
+ *    z trójkątem 1 (a, H, przekątna ściany bocznej d_b) i trójkątem 2 (przekątna podstawy d_p, H, przekątna bryły D;
+ *    tylko n = 4 i n = 6), z `licz: pole` (P_c = 2·P_p + P_b, przy √3 w postaci dokładnej, np. (18√3 + 180) cm²)
+ *    i `licz: objetosc` (V = P_p · H). Oznaczenia jak w lekcjach: d_p, d_b, D. Wierzchołki graniastosłupa mają litery
+ *    K, L, M, N, P, R (górne z primem) – litera D jest zajęta przez przekątną bryły.
+ *    `kat: przekatna` – łuk kąta nachylenia przekątnej (bryły w trójkącie 2, ściany w trójkącie 1) do podstawy.
+ *    Prostopadłościan: `n: 4` i `b` > 0 → podstawa a × b; wysokość z `c` (podpis „c”) albo z `H` (podpis „H”).
  * Wszystkie liczby liczone z modelu; długości zapisywane dokładnie (5√2, 4√3) z przybliżeniem.
  *
  * Elementy (id → YAML `parts`): "wysokosc", "wysokosc-sciany", "krawedz-boczna", "polowa-boku" (OM),
  *   "polowa-przekatnej" (OA), "polowa-krawedzi" (MA), "podstawa", "sciany-boczne", "trojkat", "kat", "obliczenia",
- *   "ostroslupy", "graniastoslup", "piasek", "przekatna-sciany", "przekatna-podstawy", "przekatna-bryly".
+ *   "ostroslupy", "graniastoslup", "piasek", "przekatna-sciany", "przekatna-podstawy", "przekatna-bryly";
+ *   tylko graniastosłup: "krawedz-podstawy" (odcinek a; "podstawa" to wielokąty obu podstaw), "krawedz-b" (prostopadłościan).
  *
  * Stan (`params` / `state` / `controls`):
  *   widok   – "bryla" (domyślnie) | "trzy" | "szesc" | "piasek"
@@ -30,7 +35,9 @@
  *   pochyl  – wzniesienie kamery w stopniach (domyślnie 20)
  *   pokaz   – lista odcinków po przecinku: H, hb, k, r (OM), R (OA), m (MA); domyślnie "H,hb,k"
  *   trojkat – 0 | 1 | 2 | 3: podświetlony trójkąt prostokątny (−1 = dobierz do kąta z `dane`); szukane – klucz szukanego boku (domyślnie przeciwprostokątna)
- *   kat     – "brak" | "sciana" | "krawedz": łuk kąta nachylenia (domyślnie zgodnie z `dane`)
+ *   kat     – "brak" | "sciana" | "krawedz": łuk kąta nachylenia (domyślnie zgodnie z `dane`);
+ *             graniastosłup: "przekatna" – kąt między przekątną z podświetlonego trójkąta a podstawą (domyślnie brak)
+ *   b, c    – tylko graniastosłup z n = 4: b > 0 robi prostopadłościan a × b; c > 0 – wysokość podpisana „c” (domyślnie 0 = brak)
  *   rozloz  – 0–100: rozkładanie siatki ostrosłupa
  *   licz    – "brak" | "odcinki" | "pole" | "objetosc": rachunek w panelu; etap – ile wierszy (1–3)
  *   wynik   – false: ostatni wiersz rachunku kończy się znakiem „?” (pytanie w powtórce)
@@ -81,6 +88,8 @@ const C_BASE = P.x;
 const C_SAND = "#d9b76a";
 const C_PIECES = ["#6fcde6", "#c8f257", "#9d8cf5"] as const;
 const LITERY = ["A", "B", "C", "D", "E", "F"];
+/** Graniastosłup: bez litery D (to przekątna bryły) i bez O. */
+const LITERY_G = ["K", "L", "M", "N", "P", "R"];
 
 const num = (v: unknown, d: number) => {
   const x = typeof v === "number" ? v : Number(v);
@@ -293,10 +302,16 @@ export default function PrzekrojeGraniastoslupaIOstroslupa() {
   const rozsunT = clamp(num(useSceneValue<unknown>("rozsun", 0), 0), 0, 100);
   const jeden = bool(useSceneValue<unknown>("jeden", false), false);
   const porcjeT = clamp(Math.round(num(useSceneValue<unknown>("porcje", 0), 0)), 0, 3);
+  const bRaw = num(useSceneValue<unknown>("b", 0), 0);
+  const cRaw = num(useSceneValue<unknown>("c", 0), 0);
+  /** prostopadłościan a × b × (c albo H) – tylko tryb graniastosłupa z kwadratową siatką wierzchołków */
+  const prosto = pryzma && n === 4 && bRaw > 0;
+  const bT = prosto ? clamp(bRaw, 0.5, 100000) : aT;
+  const sH = prosto && cRaw > 0 ? "c" : "H";
 
   const r1 = 1 / (2 * Math.tan(Math.PI / n)); // OM dla a = 1
   const R1 = 1 / (2 * Math.sin(Math.PI / n)); // OA dla a = 1
-  let HT = vH;
+  let HT = prosto && cRaw > 0 ? cRaw : vH;
   if (!pryzma) {
     if (dane === "hb") HT = Math.sqrt(Math.max(0, vHb * vHb - (aT * r1) ** 2));
     else if (dane === "k") HT = Math.sqrt(Math.max(0, vK * vK - (aT * R1) ** 2));
@@ -337,9 +352,10 @@ export default function PrzekrojeGraniastoslupaIOstroslupa() {
   const narrow = W < 460;
   const fs = narrow ? 14 : 15;
 
-  const tw = useTween([obrot + dAz, pochyl, rozlozT, rozsunT, porcjeT, aT, HT], 7, scene.motion > 0);
+  const tw = useTween([obrot + dAz, pochyl, rozlozT, rozsunT, porcjeT, aT, HT, bT], 7, scene.motion > 0);
   const a = tw[5]!;
   const H = tw[6]!;
+  const bb = tw[7]!;
   const net = widok === "bryla" && !pryzma ? smoothstep(tw[2]! / 100) : 0;
   const cam: Kamera = { az: tw[0]! * RAD, el: (tw[1]! + (90 - tw[1]!) * net) * RAD };
   const d = kierunekWidza(cam);
@@ -356,7 +372,13 @@ export default function PrzekrojeGraniastoslupaIOstroslupa() {
   const j3 = jedn ? ` ${jedn}³` : "";
 
   /* ── geometria (wartości płynne) ── */
-  const base = podstawa(n, a);
+  const prostokat = (y: number): V3[] => [
+    [-a / 2, y, bb / 2],
+    [a / 2, y, bb / 2],
+    [a / 2, y, -bb / 2],
+    [-a / 2, y, -bb / 2],
+  ];
+  const base = prosto ? prostokat(0) : podstawa(n, a);
   const O: V3 = [0, 0, 0];
   const S: V3 = [0, H, 0];
   const A = base[0]!;
@@ -364,7 +386,7 @@ export default function PrzekrojeGraniastoslupaIOstroslupa() {
   const M = srodek(A, B);
   const r = a * r1;
   const hb = Math.hypot(H, r);
-  const top = podstawa(n, a, H);
+  const top = prosto ? prostokat(H) : podstawa(n, a, H);
   const przeciwlegly = n === 6 ? 3 : 2; // wierzchołek naprzeciw A (dla trójkąta 2 graniastosłupa)
 
   /* ── trójkąt prostokątny ── */
@@ -372,7 +394,7 @@ export default function PrzekrojeGraniastoslupaIOstroslupa() {
   const trojkat = pryzma ? (n === 3 ? clamp(trojkatAuto, 0, 1) : clamp(trojkatAuto, 0, 2)) : clamp(trojkatAuto, 0, 3);
   let troj: Troj | null = null;
   if (widok === "bryla" && trojkat > 0) {
-    const bH: Bok = { klucz: "H", sym: "H", val: HT, kolor: C_H, part: "wysokosc" };
+    const bH: Bok = { klucz: "H", sym: sH, val: HT, kolor: C_H, part: "wysokosc" };
     if (!pryzma) {
       const bHb: Bok = { klucz: "hb", sym: "h_b", val: hbT, kolor: C_HB, part: "wysokosc-sciany" };
       const bK: Bok = { klucz: "k", sym: "k", val: kT, kolor: C_K, part: "krawedz-boczna" };
@@ -383,15 +405,15 @@ export default function PrzekrojeGraniastoslupaIOstroslupa() {
       else if (trojkat === 2) troj = { lit: ["S", "O", "A"], pts: [S, O, A], pion: bH, poziom: bRR, przeciw: bK };
       else troj = { lit: ["S", "M", "A"], pts: [S, M, A], pion: bHb, poziom: bM, przeciw: bK };
     } else if (trojkat === 1) {
-      const bA: Bok = { klucz: "a", sym: "a", val: aT, kolor: C_BASE, part: "podstawa" };
-      const bD: Bok = { klucz: "ds", sym: "d_s", val: Math.hypot(aT, HT), kolor: C_HB, part: "przekatna-sciany" };
-      troj = { lit: ["B'", "B", "A"], pts: [top[1]!, B, A], pion: bH, poziom: bA, przeciw: bD };
+      const bA: Bok = { klucz: "a", sym: "a", val: aT, kolor: C_BASE, part: "krawedz-podstawy" };
+      const bD: Bok = { klucz: "ds", sym: "d_b", val: Math.hypot(aT, HT), kolor: C_HB, part: "przekatna-sciany" };
+      troj = { lit: [`${LITERY_G[1]!}'`, LITERY_G[1]!, LITERY_G[0]!], pts: [top[1]!, B, A], pion: bH, poziom: bA, przeciw: bD };
     } else {
-      const dp = n === 6 ? 2 * aT : aT * Math.SQRT2;
+      const dp = n === 6 ? 2 * aT : Math.hypot(aT, bT);
       const bP: Bok = { klucz: "dp", sym: "d_p", val: dp, kolor: C_BASE, part: "przekatna-podstawy" };
       const bD: Bok = { klucz: "D", sym: "D", val: Math.hypot(dp, HT), kolor: C_K, part: "przekatna-bryly" };
-      const L = LITERY[przeciwlegly]!;
-      troj = { lit: [`${L}'`, L, "A"], pts: [top[przeciwlegly]!, base[przeciwlegly]!, A], pion: bH, poziom: bP, przeciw: bD };
+      const L = LITERY_G[przeciwlegly]!;
+      troj = { lit: [`${L}'`, L, LITERY_G[0]!], pts: [top[przeciwlegly]!, base[przeciwlegly]!, A], pion: bH, poziom: bP, przeciw: bD };
     }
   }
 
@@ -402,24 +424,26 @@ export default function PrzekrojeGraniastoslupaIOstroslupa() {
   if (troj) {
     tytul = `Trójkąt ${trojkat}: △${troj.lit.join("")}`;
     linie = rownanie(troj, szukane, wynik, jedn);
-    if (!pryzma && ((kat === "sciana" && trojkat === 1) || (kat === "krawedz" && trojkat === 2))) {
-      const deg = Math.atan2(HT, trojkat === 1 ? rT : RT) / RAD;
+    if (pryzma ? kat === "przekatna" : (kat === "sciana" && trojkat === 1) || (kat === "krawedz" && trojkat === 2)) {
+      const deg = Math.atan2(troj.pion.val, troj.poziom.val) / RAD;
       linie = [`kąt przy ${troj.lit[2]}: ${liczba(deg, 1)}°`, ...linie.filter((_, i) => !wynik || i !== 1)];
     }
   } else if (widok === "bryla") {
-    const pp = polePodstawy(n, aT);
+    const pp = prosto ? { wzor: "a · b", txt: liczba(aT * bT), val: aT * bT, pierw: false, wsp: aT * bT } : polePodstawy(n, aT);
     if (licz === "odcinki" && !pryzma) {
       linie = [`H = ${wart(HT)}   h_b = ${wart(hbT)}   k = ${wart(kT)}`];
       if (nierownosc) linie.push(`H < h_b < k, bo ${liczba(HT)} < ${liczba(hbT)} < ${liczba(kT)}`);
     } else if (licz === "pole" || licz === "objetosc") {
       const hBoku = pryzma ? HT : hbT;
       const hz = dokladnie(hBoku);
-      const pbVal = pryzma ? n * aT * HT : (n * aT * hbT) / 2;
+      const pbVal = prosto ? 2 * (aT + bT) * HT : pryzma ? n * aT * HT : (n * aT * hbT) / 2;
       const pbTxt = hz.prosta ? liczba(pbVal) : `≈ ${liczba(pbVal)}`;
       const all: string[] = [`P_p = ${pp.wzor} = ${pp.txt}${j2}`];
       if (licz === "pole") {
         all.push(
-          pryzma
+          prosto
+            ? `P_b = 2 · (a + b) · ${sH} = 2 · ${liczba(aT + bT)} · ${liczba(HT)} = ${liczba(pbVal)}${j2}`
+            : pryzma
             ? `P_b = ${n} · a · H = ${n} · ${liczba(aT)} · ${liczba(HT)} = ${liczba(pbVal)}${j2}`
             : hz.prosta
               ? `P_b = ${n} · ½ · a · h_b = ${n} · ½ · ${liczba(aT)} · ${hz.txt} = ${pbTxt}${j2}`
@@ -430,12 +454,15 @@ export default function PrzekrojeGraniastoslupaIOstroslupa() {
         all.push(
           !pp.pierw && hz.prosta
             ? `${lewa} = ${pryzma ? `2 · ${pp.txt}` : pp.txt} + ${liczba(pbVal)} = ${liczba(pcVal)}${j2}`
-            : `${lewa} ≈ ${liczba(pcVal)}${j2}`,
+            : pryzma && pp.pierw && hz.prosta
+              ? // graniastosłup: wynik dokładny jak w lekcji, np. (18√3 + 180) cm²
+                `${lewa} = (${liczba(2 * pp.wsp)}√3 + ${liczba(pbVal)})${j2}`
+              : `${lewa} ≈ ${liczba(pcVal)}${j2}`,
         );
       } else {
         const Hz = dokladnie(HT);
         const ulamek = pryzma ? "" : "⅓ · ";
-        all.push(`V = ${ulamek}P_p · H = ${ulamek}${pp.txt} · ${Hz.txt.replace("≈ ", "")}`);
+        all.push(`V = ${ulamek}P_p · ${sH} = ${ulamek}${pp.txt} · ${Hz.txt.replace("≈ ", "")}`);
         const vVal = (pp.val * HT) / (pryzma ? 1 : 3);
         const wsp = (pp.wsp * HT) / (pryzma ? 1 : 3);
         all.push(Hz.prosta ? `V = ${liczba(wsp)}${pp.pierw ? "√3" : ""}${j3}` : `V ≈ ${liczba(vVal)}${j3}`);
@@ -616,7 +643,9 @@ export default function PrzekrojeGraniastoslupaIOstroslupa() {
     }
   } else if (widok === "bryla") {
     /* ═══════════ graniastosłup prawidłowy (tryb dla zespołu od graniastosłupów) ═══════════ */
-    opis = `Graniastosłup prawidłowy, n = ${n}, a = ${liczba(aT)}, H = ${liczba(HT)}`;
+    opis = prosto
+      ? `Prostopadłościan ${liczba(aT)} × ${liczba(bT)} × ${liczba(HT)}`
+      : `Graniastosłup prawidłowy, n = ${n}, a = ${liczba(aT)}, H = ${liczba(HT)}`;
     const bryla = graniastoslupK(base, top);
     const rz = dopasuj(bryla.pts, cam, reg, narrow ? 30 : 40, narrow ? 24 : 30);
     const kr = krawedzie(bryla, rz, d, "g");
@@ -662,9 +691,27 @@ export default function PrzekrojeGraniastoslupaIOstroslupa() {
       seg(troj.poziom, Q, Bx, [0, 1]);
       seg(troj.pion, T, Q, "odsrodka");
       seg(troj.przeciw, T, Bx, [-1, -1]);
+      if (kat === "przekatna") {
+        /* kąt nachylenia przekątnej (bryły albo ściany bocznej) do podstawy – przy wierzchołku K */
+        const pozioma = dlugosc(odejmij(Q, Bx));
+        const e1 = jednostkowy(odejmij(Q, Bx));
+        const ang = Math.atan2(H, pozioma);
+        const rad = Math.min(0.24 * pozioma, 0.45 * H) + 0.04 * a;
+        const pkt = (t: number, k: number): V3 => dodaj(Bx, dodaj(razy(e1, rad * k * Math.cos(t)), [0, rad * k * Math.sin(t), 0]));
+        const luk: V3[] = Array.from({ length: 13 }, (_, i) => pkt((ang * i) / 12, 1));
+        const lp = rz(pkt(ang / 2, 1.7));
+        const degT = Math.atan2(troj.pion.val, troj.poziom.val) / RAD;
+        warstwy.push(
+          <SvgPart key="kat" id="kat" anchor={[lp[0], lp[1] - 26]}>
+            <polyline points={pts2(luk.map(rz))} fill="none" stroke={P.warn} strokeWidth={2.4} strokeLinecap="round" />
+            <Tekst x={lp[0]} y={lp[1]} size={fs} fill={P.warn} weight={700}>{`${liczba(degT, 1)}°`}</Tekst>
+          </SvgPart>,
+        );
+      }
     } else {
-      seg({ klucz: "H", sym: "H", val: HT, kolor: C_H, part: "wysokosc" }, top[1]!, B, "odsrodka");
-      seg({ klucz: "a", sym: "a", val: aT, kolor: C_BASE, part: "podstawa" }, A, B, [0, 1]);
+      seg({ klucz: "H", sym: sH, val: HT, kolor: C_H, part: "wysokosc" }, top[1]!, B, "odsrodka");
+      seg({ klucz: "a", sym: "a", val: aT, kolor: C_BASE, part: "krawedz-podstawy" }, A, B, [0, 1]);
+      if (prosto) seg({ klucz: "b", sym: "b", val: bT, kolor: C_BASE, part: "krawedz-b" }, B, base[2]!, "odsrodka");
     }
     warstwy.push(<g key="kp">{kr.przod}</g>);
     if (litery) {
@@ -674,7 +721,7 @@ export default function PrzekrojeGraniastoslupaIOstroslupa() {
         const l = Math.hypot(p[0] - o2[0], p[1] - o2[1]) || 1;
         napisy.push(
           <Tekst key={`l${i}`} x={p[0] + ((p[0] - o2[0]) / l) * 13} y={p[1] + ((p[1] - o2[1]) / l) * 13 + 4} size={13} fill={P.muted}>
-            {LITERY[i]!}
+            {LITERY_G[i]!}
           </Tekst>,
         );
       });
@@ -682,7 +729,7 @@ export default function PrzekrojeGraniastoslupaIOstroslupa() {
         const l = Math.hypot(p[0] - ot[0], p[1] - ot[1]) || 1;
         napisy.push(
           <Tekst key={`t${i}`} x={p[0] + ((p[0] - ot[0]) / l) * 13} y={p[1] + ((p[1] - ot[1]) / l) * 13 - 4} size={13} fill={P.muted}>
-            {`${LITERY[i]!}'`}
+            {`${LITERY_G[i]!}'`}
           </Tekst>,
         );
       });
