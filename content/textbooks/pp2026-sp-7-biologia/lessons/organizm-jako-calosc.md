@@ -54,6 +54,93 @@ Wszystkie poznane narządy pracują w wyspecjalizowanych układach:
 
 Zobaczmy, co dzieje się w ciągu kilkudziesięciu sekund, gdy widzisz na przystanku odjeżdżający autobus i rzucasz się biegiem. Choć myślisz tylko o nogach, w tym samym momencie współpracuje **osiem układów narządów**!
 
+```scene
+model: biologia/mapa-narzadow
+title: Sprint na autobus – suwak wysiłku
+caption: 'Przesuń suwak wysiłku i patrz, jak zmienia się praca kilku układów naraz. Strzałka ↑ albo ↓ pokazuje kierunek zmiany. Kolor = układ narządów; to schemat, proporcje są umowne.'
+height: 480
+params: { tryb: wysilek }
+controls:
+  - { id: wysilek, label: Wysiłek, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+  - { id: odtwarzaj, label: Rytm serca i oddechu na żywo, type: toggle }
+  - id: uklad
+    label: Podświetl układ
+    type: choice
+    value: wszystkie
+    options:
+      - { value: wszystkie, label: wszystkie }
+      - { value: nerwowy, label: nerwowy }
+      - { value: hormonalny, label: hormonalny }
+      - { value: ruchu, label: ruchu }
+      - { value: oddechowy, label: oddechowy }
+      - { value: krwionosny, label: krwionośny }
+      - { value: pokarmowy, label: pokarmowy }
+      - { value: powlokowy, label: powłokowy }
+      - { value: wydalniczy, label: wydalniczy }
+steps:
+  - title: Spoczynek na przystanku
+    text: 'Stoisz spokojnie. Serce bije ok. 70 razy na minutę, oddech jest spokojny, mięśnie odpoczywają, a układ pokarmowy trawi śniadanie. Po prawej widzisz odczyty pracy kilku układów.'
+    state: { wysilek: 0, uklad: wszystkie }
+  - title: Start – rozkaz z mózgu
+    text: 'Widzisz odjeżdżający autobus. **Mózg** podejmuje decyzję, a przez **rdzeń kręgowy** i nerwy wysyła impulsy do mięśni. Układ nerwowy przyspiesza też oddech i pracę serca.'
+    state: { wysilek: 25, uklad: nerwowy }
+  - title: Adrenalina z nadnerczy
+    text: '**Nadnercza** (na szczytach nerek) wydzielają do krwi adrenalinę. Przyspiesza ona serce, rozszerza drogi oddechowe i uruchamia uwalnianie glukozy z **wątroby**.'
+    state: { wysilek: 40, uklad: wszystkie, wyroznij: 'nadnercza,watroba', warstwa: 60 }
+  - title: Mięśnie, płuca i serce – razem
+    text: 'Mięśnie nóg i ramion pracują mocno i potrzebują więcej tlenu i glukozy. Dlatego **jednocześnie** pogłębia się i przyspiesza oddech, a serce bije szybciej. Naczynia w mięśniach rozszerzają się.'
+    state: { wysilek: 60, uklad: wszystkie, wyroznij: 'miesnie,pluca,serce,naczynia' }
+  - title: Sprint – serce nawet 150 razy na minutę
+    text: 'Przy pełnym wysiłku serce przyspiesza z ok. 70 do nawet 150 uderzeń na minutę. Włącz „Rytm serca i oddechu na żywo” i porównaj z rytmem w spoczynku.'
+    state: { wysilek: 100, uklad: wszystkie, wyroznij: 'serce,naczynia' }
+  - title: Skóra chłodzi, trawienie czeka
+    text: 'Pracujące mięśnie wytwarzają dużo ciepła. Naczynia w **skórze** rozszerzają się (twarz czerwienieje), pojawia się pot, który parując chłodzi ciało. **Trawienie** na chwilę zwalnia, żeby więcej krwi płynęło do mięśni.'
+    state: { wysilek: 100, uklad: wszystkie, wyroznij: 'skora,zoladek' }
+  - title: Nerki oszczędzają wodę
+    text: 'Z potem ciało traci wodę. **Nerki** na czas wysiłku ją oszczędzają, żeby krew nie zgęstniała, a po biegu oczyszczają krew z produktów pracy komórek.'
+    state: { wysilek: 100, uklad: wydalniczy }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak od spoczynku do sprintu i obserwuj, że **wszystkie odczyty zmieniają się naraz** – układy pracują jak jeden zespół. Wybierz układ w „Podświetl układ”, żeby zobaczyć jego narządy.'
+    state: { wysilek: 50, uklad: wszystkie }
+parts:
+  - id: mozg
+    name: Mózg
+    text: 'Podejmuje decyzję o biegu i koordynuje ruchy. Razem z rdzeniem przyspiesza oddech i pracę serca. Układ nerwowy.'
+  - id: rdzen
+    name: Rdzeń kręgowy
+    text: 'Przekazuje impulsy z mózgu do mięśni nóg i ramion. Układ nerwowy.'
+  - id: nadnercza
+    name: Nadnercza
+    text: 'Gruczoły na szczytach nerek. Wydzielają do krwi adrenalinę – hormon gotowości, który przyspiesza serce i uwalnia glukozę z wątroby. Układ hormonalny.'
+  - id: miesnie
+    name: Mięśnie szkieletowe
+    text: 'Kurczą się szybko i mocno, ciągnąc za kości. Zużywają dużo glukozy i tlenu, a przy tym wytwarzają ciepło. Układ ruchu.'
+  - id: pluca
+    name: Płuca
+    text: 'Przy wysiłku oddech jest głęboki i szybki: do krwi trafia więcej tlenu, a na zewnątrz – więcej dwutlenku węgla. Układ oddechowy.'
+  - id: serce
+    name: Serce
+    text: 'Przyspiesza z ok. 70 do nawet 150 uderzeń na minutę, żeby szybciej rozwozić tlen i glukozę. Układ krwionośny.'
+  - id: naczynia
+    name: Naczynia krwionośne
+    text: 'W pracujących mięśniach i w skórze rozszerzają się – płynie przez nie więcej krwi. Układ krwionośny.'
+  - id: watroba
+    name: Wątroba
+    text: 'Magazyn glukozy ze strawionego wcześniej śniadania. Pod wpływem adrenaliny szybko uwalnia glukozę do krwi. Układ pokarmowy.'
+  - id: zoladek
+    name: Żołądek
+    text: 'Podczas sprintu trawienie na chwilę zwalnia, żeby więcej krwi mogło płynąć do mięśni. Układ pokarmowy.'
+  - id: skora
+    name: Skóra
+    text: 'Chłodnica ciała: naczynia w skórze się rozszerzają (twarz czerwienieje), a pot, parując, chłodzi ciało. Układ powłokowy.'
+  - id: nerki
+    name: Nerki
+    text: 'Na czas wysiłku oszczędzają wodę, żeby krew nie zgęstniała przez pocenie się. Po biegu oczyszczają krew. Układ wydalniczy.'
+  - id: odczyty
+    name: Odczyty pracy układów
+    text: 'Paski pokazują kierunek zmian: oddech, tętno, praca mięśni i pocenie rosną, a trawienie zwalnia. Jedyne liczby to tętno z lekcji – ok. 70 i nawet 150 uderzeń na minutę.'
+```
+
 ```steps
 title: Sprint do autobusu – orkiestra układów
 steps:

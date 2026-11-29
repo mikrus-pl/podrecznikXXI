@@ -51,6 +51,107 @@ Zazwyczaj jedna tkanka odgrywa w narządzie główną rolę (w sercu jest to tka
 
 Aby łatwo zapamiętać położenie najważniejszych narządów człowieka, przejdźmy po ciele z góry na dół – od czaszki, przez klatkę piersiową i jamę brzuszną, aż po jamę miednicy. Podczas czytania przykładaj dłoń do odpowiedniego miejsca na własnym ciele – wtedy pamięć przestrzenna zadziała znacznie lepiej niż samo wkuwanie tekstu.
 
+```scene
+model: biologia/mapa-narzadow
+title: Mapa narządów – przód, tył i warstwy
+caption: 'Postać stoi przodem do Ciebie, więc **jej prawa strona jest po Twojej lewej**. Kolor = układ narządów, żółta obwódka = narząd wydziela hormony. To schemat: kształty i kolory są umowne.'
+height: 480
+params: { tryb: mapa }
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    value: przod
+    options: [{ value: przod, label: z przodu }, { value: tyl, label: z tyłu }]
+  - { id: warstwa, label: Przezroczystość, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+  - id: plec
+    label: Narządy rozrodcze
+    type: choice
+    value: k
+    options: [{ value: k, label: kobiety }, { value: m, label: mężczyzny }]
+  - id: uklad
+    label: Podświetl układ
+    type: choice
+    value: wszystkie
+    options:
+      - { value: wszystkie, label: wszystkie }
+      - { value: nerwowy, label: nerwowy }
+      - { value: krwionosny, label: krwionośny }
+      - { value: oddechowy, label: oddechowy }
+      - { value: pokarmowy, label: pokarmowy }
+      - { value: wydalniczy, label: wydalniczy }
+      - { value: rozrodczy, label: rozrodczy }
+      - { value: hormonalny, label: hormonalny }
+steps:
+  - title: Kto stoi przed Tobą?
+    text: 'Postać stoi **przodem do Ciebie**, jak osoba w lustrze. Dlatego **jej prawa strona** (napis PRAWA) jest po **Twojej lewej**. Każdy narząd na mapie opisujemy po stronie ciała tej osoby, nie po stronie kartki.'
+    state: { widok: przod, warstwa: 0, plec: k, uklad: wszystkie }
+  - title: Głowa i kręgosłup
+    text: '**Mózg** leży w jamie czaszki. Z jego podstawy w dół pleców biegnie **rdzeń kręgowy**, schowany w kanale kręgosłupa. Oba należą do układu nerwowego.'
+    state: { widok: przod, warstwa: 0, uklad: nerwowy }
+  - title: Klatka piersiowa
+    text: 'Dwa **płuca** wypełniają klatkę piersiową po obu stronach **serca**. Serce leży niemal pośrodku, za mostkiem – w lewo przechyla się tylko jego dolny koniuszek. Lewe płuco ma wcięcie, w którym mieści się serce.'
+    state: { widok: przod, warstwa: 0, uklad: wszystkie, wyroznij: 'serce,pluca' }
+  - title: Naczynia w całym ciele
+    text: '**Naczynia krwionośne** biegną od serca do czubka głowy i do końców palców. Czerwone są tętnice, niebieskie – żyły (to umowne kolory z podręczników).'
+    focus: naczynia
+    state: { widok: przod, warstwa: 0, uklad: krwionosny }
+  - title: Wątroba i żołądek – naprzeciw siebie
+    text: 'Pod przeponą, tuż pod żebrami, leżą **wątroba** – po **prawej** stronie ciała – i **żołądek** – po **lewej**. Na rysunku wątroba jest więc po lewej stronie obrazka.'
+    state: { widok: przod, warstwa: 0, uklad: wszystkie, wyroznij: 'watroba,zoladek' }
+  - title: Trzustka – schowana za żołądkiem
+    text: 'Suwak „Przezroczystość” robi przezroczystą warstwę bliżej Ciebie – zostaje z niej tylko przerywany obrys. Dopiero teraz widać **trzustkę** – podłużny gruczoł głęboko **za żołądkiem**. Należy do dwóch układów: pokarmowego i hormonalnego.'
+    focus: trzustka
+    state: { widok: przod, warstwa: 100, uklad: wszystkie }
+  - title: Nerki – wysoko z tyłu
+    text: 'Obracamy postać plecami do Ciebie – teraz **jej prawa strona jest po Twojej prawej**. **Nerki** leżą wysoko, po obu stronach kręgosłupa, częściowo pod dolnymi żebrami. Prawa nerka leży trochę niżej, bo nad nią jest wątroba.'
+    focus: nerki
+    state: { widok: tyl, warstwa: 0, uklad: wszystkie }
+  - title: Miednica
+    text: 'Nisko z przodu leży **pęcherz moczowy**, a tuż za nim – **macica**, po jej bokach **jajniki**. Przełącz „Narządy rozrodcze” na „mężczyzny”, a zobaczysz **jądra** w mosznie, poza jamą brzuszną.'
+    state: { widok: przod, warstwa: 0, plec: k, uklad: wszystkie, wyroznij: 'pecherz,macica,jajniki,jadra' }
+parts:
+  - id: mozg
+    name: Mózg
+    text: 'Leży w jamie czaszki. Odbiera i analizuje informacje ze zmysłów, kieruje myśleniem, ruchem i pracą narządów. Układ nerwowy.'
+  - id: rdzen
+    name: Rdzeń kręgowy
+    text: 'Biegnie w kanale kręgowym wewnątrz kręgosłupa, od podstawy czaszki w dół pleców. Przewodzi impulsy między mózgiem a ciałem i kieruje odruchami. Układ nerwowy.'
+  - id: pluca
+    name: Płuca
+    text: 'Wypełniają klatkę piersiową po obu stronach serca, osłonięte żebrami. Wymiana gazowa: krew pobiera tlen i oddaje dwutlenek węgla. Układ oddechowy.'
+  - id: serce
+    name: Serce
+    text: 'Niemal pośrodku klatki piersiowej, za mostkiem, koniuszkiem lekko w lewo. Mięśniowa pompa wielkości pięści – tłoczy krew do naczyń. Układ krwionośny.'
+  - id: naczynia
+    name: Naczynia krwionośne
+    text: 'Sieć tętnic, żył i naczyń włosowatych w całym ciele. Transportują krew z tlenem, pokarmem, hormonami i odpadami. Układ krwionośny.'
+  - id: watroba
+    name: Wątroba
+    text: 'Górna część jamy brzusznej, **po prawej stronie**, pod dolnymi żebrami. Największy narząd wewnętrzny: odtruwa krew, wytwarza żółć, magazynuje glikogen i witaminy. Układ pokarmowy.'
+  - id: zoladek
+    name: Żołądek
+    text: 'Górna część jamy brzusznej, **po lewej stronie**, pod żebrami. Magazynuje i miesza pokarm, odkaża go kwasem solnym i rozpoczyna trawienie białek. Układ pokarmowy.'
+  - id: trzustka
+    name: Trzustka
+    text: 'Głęboko w górnej części jamy brzusznej, **za żołądkiem**. Wytwarza sok trzustkowy z enzymami oraz hormony (insulinę i glukagon). Układ pokarmowy i hormonalny.'
+  - id: nerki
+    name: Nerki
+    text: 'Dwa narządy w kształcie fasoli, **wysoko z tyłu** jamy brzusznej, przy kręgosłupie, częściowo pod dolnymi żebrami. Filtrują krew i wytwarzają mocz. Układ wydalniczy.'
+  - id: pecherz
+    name: Pęcherz moczowy
+    text: 'Nisko z przodu, w miednicy, tuż za kością łonową. Rozciągliwy mięśniowy zbiornik, w którym gromadzi się mocz spływający z nerek. Układ wydalniczy.'
+  - id: jajniki
+    name: Jajniki
+    text: 'U kobiet: w jamie miednicy, po obu stronach macicy. Dojrzewają w nich komórki jajowe, wytwarzają żeńskie hormony płciowe. Układ rozrodczy i hormonalny.'
+  - id: macica
+    name: Macica
+    text: 'U kobiet: pośrodku jamy miednicy, tuż za pęcherzem moczowym. Mięśniowy narząd, w którym rozwija się zarodek i płód w czasie ciąży. Układ rozrodczy.'
+  - id: jadra
+    name: Jądra
+    text: 'U mężczyzn: poza jamą brzuszną, w mosznie – mają tam o 2–3 °C niższą temperaturę. Wytwarzają plemniki i męskie hormony płciowe. Układ rozrodczy i hormonalny.'
+```
+
 ### Głowa i kręgosłup – centrum dowodzenia
 
 - **Mózg** leży bezpiecznie wewnątrz jamy czaszki, pod twardym pancerzem kości. Odbiera i analizuje informacje ze wszystkich zmysłów, odpowiada za myślenie, pamięć, emocje, świadome ruchy oraz kierowanie pracą narządów wewnętrznych.
