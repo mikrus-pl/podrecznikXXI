@@ -15,9 +15,119 @@ keywords: [twierdzenie Pitagorasa, trójkąty szczególne, przystawanie trójką
 
 W zadaniach z geometrii na egzaminie ósmoklasisty trudność rzadko leży w skomplikowanych rachunkach. Cała sztuka polega na tym, aby na rysunku trapezu, rombu, sześciokąta albo ostrosłupa **dostrzec ukryty trójkąt prostokątny**.
 
+```scene
+model: matematyka/pitagoras-ukladanka
+title: 'Ukryty trójkąt prostokątny – przypomnij i sprawdź'
+caption: 'Trzy figury, które często wracają na egzaminie: trapez równoramienny, romb i trójkąt równoramienny. Najpierw sama figura z danymi, potem dorysowany trójkąt prostokątny ze znakiem „?”, na końcu rachunek. Policz w zeszycie, zanim przejdziesz dalej.'
+height: 460
+params: { tryb: figura, figura: trapez, a: 22, b: 12, c: 13 }
+controls:
+  - id: figura
+    label: Figura
+    type: choice
+    options:
+      - { value: trapez, label: trapez równoramienny }
+      - { value: romb, label: romb }
+      - { value: rownoramienny, label: trójkąt równoramienny }
+  - { id: pokaz, label: Odsłoń, type: slider, min: 0, max: 2, step: 1, value: 0 }
+steps:
+  - title: 'Sprawdź: wysokość trapezu'
+    text: 'Trapez równoramienny ma podstawy $22\ \text{cm}$ i $12\ \text{cm}$ oraz ramiona po $13\ \text{cm}$. Dorysuj wysokości z końców krótszej podstawy. Jak długi kawałek dłuższej podstawy odcina każda z nich?'
+    state: { figura: trapez, a: 22, b: 12, c: 13, pokaz: 0 }
+  - title: Ukryty trójkąt
+    text: 'Każda wysokość odcina $(22 - 12) : 2 = 5\ \text{cm}$. Powstał trójkąt prostokątny: przyprostokątne $5$ i $h$, przeciwprostokątna – ramię $13$. Ile wynosi $h$?'
+    state: { figura: trapez, a: 22, b: 12, c: 13, pokaz: 1 }
+  - title: Odpowiedź
+    text: '$h^2 = 13^2 - 5^2 = 144$, więc $h = 12\ \text{cm}$. Kto zapomni podzielić różnicę podstaw przez $2$, weźmie do rachunku złą przyprostokątną: $10$ zamiast $5$.'
+    state: { figura: trapez, a: 22, b: 12, c: 13, pokaz: 2 }
+  - title: 'Sprawdź: bok rombu'
+    text: 'Przekątne rombu mają $12\ \text{cm}$ i $16\ \text{cm}$. Ile wynosi bok rombu? Który trójkąt prostokątny tu się ukrywa?'
+    state: { figura: romb, d1: 12, d2: 16, pokaz: 0 }
+  - title: Odpowiedź
+    text: 'Przekątne rombu są prostopadłe i dzielą się na połowy: $6$ i $8$. To przyprostokątne, a bok jest przeciwprostokątną: $a^2 = 36 + 64 = 100$, $a = 10\ \text{cm}$.'
+    state: { figura: romb, d1: 12, d2: 16, pokaz: 2 }
+  - title: 'Sprawdź: wysokość trójkąta równoramiennego'
+    text: 'Trójkąt równoramienny ma podstawę $18\ \text{cm}$ i ramiona po $15\ \text{cm}$. Ile wynosi wysokość opuszczona na podstawę?'
+    state: { figura: rownoramienny, podstawa: 18, ramie: 15, pokaz: 0 }
+  - title: Odpowiedź
+    text: 'Wysokość dzieli podstawę na połowy po $9\ \text{cm}$: $h^2 = 15^2 - 9^2 = 225 - 81 = 144$, więc $h = 12\ \text{cm}$.'
+    state: { figura: rownoramienny, podstawa: 18, ramie: 15, pokaz: 2 }
+parts:
+  - id: figura
+    name: Figura
+    text: 'Figura z danymi z zadania – kąta prostego na pierwszy rzut oka nie widać.'
+  - id: kat-prosty
+    name: Ukryty trójkąt prostokątny
+    text: 'Powstaje po dorysowaniu wysokości albo przekątnych.'
+  - id: przyprostokatne
+    name: Przyprostokątne
+    text: 'Dwa boki przy kącie prostym – często połowa podstawy albo połowa przekątnej.'
+  - id: przeciwprostokatna
+    name: Przeciwprostokątna
+    text: 'Bok naprzeciwko kąta prostego – najdłuższy w trójkącie.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa zapisane dla tego trójkąta.'
+```
+
 Gdy dorysujesz wysokość trapezu, połówki przekątnych rombu albo przekrój ostrosłupa przez środek podstawy – nagle uruchamiają się dobrze znane narzędzia: twierdzenie Pitagorasa i trójkąty szczególne 30°–60°–90° oraz 45°–45°–90°. Zbierzmy w jednym miejscu cały arsenał geometryczny klas VII–VIII!
 
 ## Pigułka 1: Geometria płaska, koło i układ współrzędnych
+
+```scene
+model: matematyka/trojkaty-szczegolne
+title: 'Dwie ekierki – przypomnij i sprawdź'
+caption: 'Połowa kwadratu (45°–45°–90°) i połowa trójkąta równobocznego (30°–60°–90°). W krokach z pytaniem szukany bok ma znak „?”. Suwak „Przetnij” rysuje linię cięcia i rozsuwa połówki.'
+height: 470
+params: { tryb: kwadrat, dane: bok, zapis: polowa, a: 9, max: 10 }
+controls:
+  - id: tryb
+    label: Figura
+    type: choice
+    options: [{ value: kwadrat, label: kwadrat }, { value: rownoboczny, label: trójkąt równoboczny }]
+  - { id: tnij, label: Przetnij, type: slider, min: 0, max: 100, step: 5, value: 100, unit: '%' }
+steps:
+  - title: 'Sprawdź: przekątna kwadratu'
+    text: 'Kwadrat o boku $9\ \text{cm}$ przecięto przekątną. Każda połówka to trójkąt $45^\circ$–$45^\circ$–$90^\circ$. Ile wynosi przekątna?'
+    state: { tryb: kwadrat, dane: bok, a: 9, tnij: 100, pokaz: 1 }
+  - title: Odpowiedź
+    text: 'Boki połówki to $a$, $a$ i $a\sqrt{2}$, więc przekątna ma $9\sqrt{2} \approx 12{,}73\ \text{cm}$.'
+    state: { tryb: kwadrat, dane: bok, a: 9, tnij: 100, pokaz: 2 }
+  - title: 'Sprawdź: znasz przekątną'
+    text: 'Teraz odwrotnie: przekątna kwadratu ma $12\ \text{cm}$. Ile ma bok?'
+    state: { tryb: kwadrat, dane: przekatna, d: 12, tnij: 100, pokaz: 1 }
+  - title: Odpowiedź
+    text: 'Dzielimy przez $\sqrt{2}$: $a = \frac{12}{\sqrt{2}} = \frac{12\sqrt{2}}{2} = 6\sqrt{2} \approx 8{,}49\ \text{cm}$.'
+    state: { tryb: kwadrat, dane: przekatna, d: 12, tnij: 100, pokaz: 2 }
+  - title: 'Sprawdź: wysokość trójkąta równobocznego'
+    text: 'Trójkąt równoboczny o boku $10\ \text{cm}$ przecięto wysokością. Połówka to trójkąt $30^\circ$–$60^\circ$–$90^\circ$. Ile wynosi wysokość?'
+    state: { tryb: rownoboczny, zapis: polowa, a: 10, tnij: 100, pokaz: 1 }
+  - title: Odpowiedź
+    text: 'Boki połówki: $10$, $5$ i $h = \frac{10\sqrt{3}}{2} = 5\sqrt{3} \approx 8{,}66\ \text{cm}$. Pole całego trójkąta: $\frac{10^2\sqrt{3}}{4} = 25\sqrt{3}\ \text{cm}^2$.'
+    state: { tryb: rownoboczny, zapis: polowa, a: 10, tnij: 100, pokaz: 3 }
+  - title: Twoja kolej
+    text: 'Przełączaj figurę i przesuwaj suwak cięcia. Zapamiętaj obraz: $\sqrt{2}$ mieszka w kwadracie, a $\sqrt{3}$ – w trójkącie równobocznym.'
+    state: { tryb: kwadrat, dane: bok, a: 9, tnij: 100, pokaz: 3 }
+parts:
+  - id: polowa
+    name: Trójkąt szczególny
+    text: 'Połowa kwadratu albo połowa trójkąta równobocznego.'
+  - id: figura
+    name: Druga połowa
+    text: 'Taki sam trójkąt – razem tworzą całą figurę.'
+  - id: ciecie
+    name: Linia cięcia
+    text: 'W kwadracie przekątna, w trójkącie równobocznym wysokość.'
+  - id: katy
+    name: Kąty
+    text: 'Kąt prosty i dwa kąty ostre, które razem dają $90^\circ$.'
+  - id: boki
+    name: Długości boków
+    text: 'Dokładnie – z pierwiastkiem – i w przybliżeniu.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa zapisane dla tej połówki.'
+```
 
 | Zagadnienie | Najważniejsze fakty i wzory | Na co uważać na E8? |
 | :--- | :--- | :--- |
@@ -43,6 +153,54 @@ cards:
   - { front: 'Wysokość bryły $H$ a wysokość ściany bocznej $h_b$ w ostrosłupie', back: '$H$ biegnie pionowo z wierzchołka do środka podstawy – służy do liczenia **objętości**. $h_b$ leży na pochyłej trójkątnej ścianie bocznej – służy do liczenia **pola bocznego**!' }
   - { front: 'Kluczowy trójkąt prostokątny w ostrosłupie prawidłowym czworokątnym', back: 'Przyprostokątne to połowa krawędzi podstawy $\frac{a}{2}$ oraz wysokość bryły $H$, a przeciwprostokątną jest wysokość ściany bocznej $h_b$: $\left(\frac{a}{2}\right)^2 + H^2 = h_b^2$.' }
   - { front: 'Przekątna ściany i przekątna sześcianu o krawędzi $a$', back: 'Przekątna ściany (kwadratu): $d = a\sqrt{2}$. Przekątna całego sześcianu: $D = a\sqrt{3}$. Liczba wszystkich krawędzi sześcianu: $12$.' }
+```
+
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: 'Jeden ostrosłup, wszystkie wzory – przypomnij i sprawdź'
+caption: 'Ostrosłup prawidłowy czworokątny: $a = 10\ \text{cm}$, $H = 12\ \text{cm}$. Obracaj bryłę suwakiem albo palcem. W krokach z pytaniem wynik jest zakryty znakiem „?”.'
+height: 480
+params: { n: 4, a: 10, H: 12, jedn: cm, pokaz: 'H,hb,k' }
+controls:
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 30, unit: '°' }
+steps:
+  - title: 'Sprawdź: wysokość ściany bocznej'
+    text: 'Który trójkąt prostokątny łączy wysokość bryły $H$ z wysokością ściany bocznej $h_b$? Policz $h_b$ – pamiętaj o **połowie** krawędzi podstawy.'
+    state: { obrot: 60, trojkat: 1, wynik: false, rozloz: 0, licz: brak, pokaz: 'H,hb,k' }
+  - title: Odpowiedź
+    text: 'Trójkąt 1: przyprostokątne $H = 12$ i $\frac{a}{2} = 5$, przeciwprostokątna $h_b = 13\ \text{cm}$. Przeciwprostokątna jest najdłuższa, więc zawsze $h_b > H$.'
+    state: { obrot: 60, trojkat: 1, wynik: true, rozloz: 0, licz: brak, pokaz: 'H,hb,k' }
+  - title: 'Sprawdź: objętość'
+    text: 'Którą wysokość wstawisz do wzoru na objętość: $H$ czy $h_b$? Policz $V$.'
+    state: { obrot: 30, trojkat: 0, wynik: false, rozloz: 0, licz: objetosc, etap: 2, pokaz: 'H,hb' }
+  - title: Odpowiedź
+    text: 'Wysokość bryły $H$: $V = \frac{1}{3} \cdot 10^2 \cdot 12 = 400\ \text{cm}^3$.'
+    state: { obrot: 30, trojkat: 0, wynik: true, rozloz: 0, licz: objetosc, etap: 3, pokaz: 'H' }
+  - title: 'Sprawdź: pole powierzchni'
+    text: 'Siatka: jedna podstawa i cztery trójkąty o wysokości $h_b = 13\ \text{cm}$. Policz $P_b$, a potem $P_c$.'
+    state: { obrot: 0, trojkat: 0, wynik: false, rozloz: 100, licz: pole, etap: 2, pokaz: 'hb' }
+  - title: Odpowiedź
+    text: '$P_b = 4 \cdot \frac{10 \cdot 13}{2} = 260\ \text{cm}^2$, więc $P_c = 100 + 260 = 360\ \text{cm}^2$ – ostrosłup ma tylko **jedną** podstawę.'
+    state: { obrot: 0, trojkat: 0, wynik: true, rozloz: 100, licz: pole, etap: 3, pokaz: 'hb' }
+parts:
+  - id: wysokosc
+    name: Wysokość ostrosłupa H
+    text: 'Biegnie wewnątrz bryły, prostopadle do podstawy, i spada na jej środek. To z nią liczymy objętość.'
+  - id: wysokosc-sciany
+    name: Wysokość ściany bocznej
+    text: 'Leży na ścianie bocznej i spada pod kątem prostym na środek krawędzi podstawy. To z nią liczymy pole boczne.'
+  - id: krawedz-boczna
+    name: Krawędź boczna k
+    text: 'Łączy wierzchołek ostrosłupa z narożnikiem podstawy – najdłuższy z trzech odcinków wychodzących z wierzchołka.'
+  - id: podstawa
+    name: Podstawa
+    text: 'Kwadrat. Ostrosłup ma tylko **jedną** podstawę.'
+  - id: trojkat
+    name: Trójkąt prostokątny
+    text: 'Podświetlony w bryle i narysowany obok „na płasko”. Dwa boki znasz, trzeci liczysz z twierdzenia Pitagorasa.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Liczby policzone z wymiarów tej bryły.'
 ```
 
 ```callout

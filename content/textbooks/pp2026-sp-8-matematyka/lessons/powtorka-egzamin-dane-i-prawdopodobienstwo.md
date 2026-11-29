@@ -23,6 +23,58 @@ Właśnie takie krytyczne czytanie wykresów, tabel, statystyk i szans losowych 
 
 ### Wykres zależności drogi od czasu
 
+```scene
+model: fizyka/ruch-wykresy
+title: 'Wykres drogi od czasu – przypomnij i sprawdź'
+caption: 'Pojazd zostawia na drodze ślad co 1 s, a pod drogą rysują się wykresy drogi od czasu $s(t)$ i prędkości od czasu $v(t)$. Pojazd jest narysowany umownie. Przycisk w scenie uruchamia przejazd od nowa. W krokach z pytaniem rachunek jest ukryty.'
+height: 470
+params: { ruch: etapy, etapy: [[4, 2], [2, 0], [4, 5]], n1: rower, rachunek: brak }
+controls:
+  - id: rachunek
+    label: Rachunek
+    type: choice
+    value: brak
+    options: [{ value: brak, label: ukryty }, { value: sr, label: prędkość średnia }]
+steps:
+  - title: 'Przypomnij: trzy kształty wykresu'
+    text: 'Rower jedzie $4\ \text{s}$ wolno, stoi $2\ \text{s}$, a potem jedzie $4\ \text{s}$ szybciej. Znajdź na wykresie $s(t)$ odcinek łagodny, poziomy i stromy. Który z nich to postój?'
+    state: { etapy: [[4, 2], [2, 0], [4, 5]], rachunek: brak, graj: true }
+  - title: Sprawdź
+    text: 'Poziomy odcinek to **postój**: czas płynie, a droga stoi w miejscu (na wykresie $v(t)$ linia leży wtedy na osi czasu). Bardziej stromo – szybciej: $5\ \text{m/s}$ po postoju, $2\ \text{m/s}$ przed nim.'
+    state: { etapy: [[4, 2], [2, 0], [4, 5]], rachunek: brak, graj: true }
+  - title: 'Sprawdź: prędkość średnia z postojem'
+    text: 'Ile wynosi prędkość średnia całego przejazdu? Pamiętaj: cała droga przez **cały** czas – razem z postojem.'
+    state: { etapy: [[4, 2], [2, 0], [4, 5]], rachunek: brak, graj: true }
+  - title: Odpowiedź
+    text: 'Droga: $8 + 0 + 20 = 28\ \text{m}$, czas: $4 + 2 + 4 = 10\ \text{s}$, więc $v_{\text{śr}} = 28 : 10 = 2{,}8\ \text{m/s}$. Przerywana prosta na wykresie $s(t)$ łączy start z metą – jej nachylenie to prędkość średnia.'
+    state: { etapy: [[4, 2], [2, 0], [4, 5]], rachunek: sr, graj: true }
+  - title: 'Sprawdź: dwa równe odcinki drogi'
+    text: 'Teraz $12\ \text{m}$ z prędkością $2\ \text{m/s}$, a potem $12\ \text{m}$ z prędkością $6\ \text{m/s}$. Czy prędkość średnia to $(2 + 6) : 2 = 4\ \text{m/s}$?'
+    state: { etapy: [[6, 2], [2, 6]], rachunek: brak, graj: true }
+  - title: Odpowiedź
+    text: 'Nie. Wolna jazda trwa $6\ \text{s}$, szybka tylko $2\ \text{s}$. Cała droga $24\ \text{m}$ przez cały czas $8\ \text{s}$: $v_{\text{śr}} = 3\ \text{m/s}$. Wynik leży bliżej mniejszej prędkości, bo z nią pojazd jechał dłużej.'
+    state: { etapy: [[6, 2], [2, 6]], rachunek: sr, graj: true }
+  - title: Twoja kolej
+    text: 'Przełącz rachunek na „ukryty” i uruchom przejazd jeszcze raz. Odczytaj z wykresu $s(t)$, jaką drogę pojazd przebył po $3\ \text{s}$, a jaką po $7\ \text{s}$.'
+    state: { etapy: [[6, 2], [2, 6]], rachunek: sr, graj: false }
+parts:
+  - id: pojazd
+    name: Rower
+    text: 'Jedzie po prostej. Opis nad drogą podaje jego prędkość.'
+  - id: slady
+    name: Ślady
+    text: 'Ślad w równych odstępach czasu. Gęsto – wolna jazda, rzadko – szybka, jeden na drugim – postój.'
+  - id: wykres-s
+    name: Wykres s(t)
+    text: 'Droga od czasu: łagodny odcinek – wolna jazda, stromy – szybka, poziomy – postój.'
+  - id: wykres-v
+    name: Wykres v(t)
+    text: 'Prędkość od czasu. W czasie postoju linia leży na osi czasu.'
+  - id: rachunek
+    name: Prędkość średnia
+    text: 'Całą drogę dzielimy przez cały czas, razem z postojami.'
+```
+
 Kiedy patrzysz na wykres, na którym oś pozioma to **czas $t$**, a oś pionowa to **przebyta droga $s$**, trzy kształty mówią wszystko:
 - **Odcinek rosnący łagodnie** – powolny ruch (mniejsza prędkość).
 - **Odcinek rosnący stromo** – szybki ruch (większa prędkość, $v = \frac{\Delta s}{\Delta t}$).
@@ -44,6 +96,53 @@ text: |-
 
 ## Pigułka 2: Średnia arytmetyczna kontra mediana
 
+```scene
+model: matematyka/srednia-i-mediana
+title: 'Średnia czy mediana? – przypomnij i sprawdź'
+caption: 'Kropki to pensje w małej firmie, zielona – pensja właściciela (przeciągnij ją po osi albo użyj suwaka). Trójkąt pod osią to średnia, kreska – mediana. W krokach z pytaniem obie miary są ukryte.'
+height: 460
+params: { tryb: srednia, dane: firma }
+controls:
+  - { id: gosc, label: Pensja właściciela, type: slider, min: 0, max: 40000, step: 500, value: 30000, unit: zł }
+  - { id: pokazSrednia, label: Pokaż średnią, type: toggle, value: false }
+  - { id: pokazMediane, label: Pokaż medianę, type: toggle, value: false }
+steps:
+  - title: 'Przypomnij: dwie miary'
+    text: 'Cztery osoby zarabiają po $5000\ \text{zł}$, a właściciel $30\,000\ \text{zł}$. Policz średnią i medianę, zanim przejdziesz dalej.'
+    state: { zGosciem: true, gosc: 30000, pokazSrednia: false, pokazMediane: false }
+  - title: Sprawdź
+    text: 'Średnia: $50\,000 : 5 = 10\,000\ \text{zł}$ – nikt w firmie tyle nie zarabia. Mediana to środkowa liczba szeregu: $5000\ \text{zł}$. Typową pensję lepiej opisuje mediana.'
+    state: { zGosciem: true, gosc: 30000, pokazSrednia: true, pokazMediane: true }
+  - title: 'Sprawdź: kiedy miary się spotkają?'
+    text: 'Przy jakiej pensji właściciela średnia byłaby równa medianie? Przesuń zieloną kropkę albo suwak.'
+    state: { zGosciem: true, gosc: 30000, pokazSrednia: true, pokazMediane: true }
+  - title: Odpowiedź
+    text: 'Przy $5000\ \text{zł}$ – wtedy wszyscy zarabiają tyle samo i obie miary wynoszą $5000\ \text{zł}$. Im dalej odjeżdża wartość skrajna, tym dalej ucieka średnia, a mediana stoi w miejscu.'
+    state: { zGosciem: true, gosc: 5000, pokazSrednia: true, pokazMediane: true }
+  - title: 'Sprawdź: parzysta liczba danych'
+    text: 'Bez właściciela zostają cztery pensje. Jak policzysz medianę, gdy danych jest parzyście wiele?'
+    state: { zGosciem: false, pokazSrednia: false, pokazMediane: false }
+  - title: Odpowiedź
+    text: 'Bierzemy średnią dwóch środkowych liczb: $(5000 + 5000) : 2 = 5000\ \text{zł}$. Średnia też wynosi tu $5000\ \text{zł}$.'
+    state: { zGosciem: false, pokazSrednia: true, pokazMediane: true }
+parts:
+  - id: goscie
+    name: Pensje pracowników
+    text: 'Jedna kropka = jedna osoba. Kropki o tej samej wartości stoją jedna na drugiej.'
+  - id: odstajacy
+    name: Pensja właściciela
+    text: 'Wartość skrajna – przeciągnij ją po osi.'
+  - id: srednia
+    name: Średnia
+    text: 'Suma podzielona przez liczbę danych – wrażliwa na wartości skrajne.'
+  - id: mediana
+    name: Mediana
+    text: 'Środek szeregu uporządkowanego rosnąco – odporna na wartości skrajne.'
+  - id: szereg
+    name: Szereg uporządkowany
+    text: 'Dane ustawione rosnąco. Wyróżniona liczba (albo dwie) to środek szeregu.'
+```
+
 Wyobraź sobie małą pięcioosobową firmę, w której cztery osoby zarabiają po $5000\text{ zł}$, a właściciel firmy $30\,000\text{ zł}$:
 - **Średnia arytmetyczna:** $\frac{4 \cdot 5000 + 30\,000}{5} = \frac{50\,000}{5} = 10\,000\text{ zł}$. Jedna bardzo wysoka liczba mocno „wyciągnęła” średnią w górę – nikt w firmie tyle nie zarabia!
 - **Mediana (wartość środkowa):** po uporządkowaniu płac rosnąco ($5000, 5000, \mathbf{5000}, 5000, 30\,000$) pośrodku stoi dokładnie **$5000\text{ zł}$**. Mediana jest odporna na pojedyncze skrajne wyniki!
@@ -58,6 +157,52 @@ text: |-
 ```
 
 ## Pigułka 3: Reguła mnożenia i prawdopodobieństwo
+
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: 'Reguła mnożenia i szanse – przypomnij i sprawdź'
+caption: 'Tabelka par cyfr, tabelka $6 \times 6$ i losowanie kul. W krokach „Sprawdź” wynik i pola sprzyjające są zakryte – policz w myślach, potem przejdź dalej. Kliknij pole tabelki, żeby zobaczyć, dlaczego odpada; serią losowań sprawdzisz wynik doświadczalnie.'
+height: 470
+params: { widok: drzewko, temat: cyfry, warunek: liczba-rozne, ukryj: false }
+controls:
+  - { id: dopelnienie, label: Pokaż dopełnienie, type: toggle, value: false }
+  - { id: czerwone, label: Kule czerwone, type: slider, min: 1, max: 9, step: 1, value: 3 }
+steps:
+  - title: 'Sprawdź: liczby dwucyfrowe o różnych cyfrach'
+    text: 'Ile jest liczb dwucyfrowych o **różnych** cyfrach? Zacznij od cyfry dziesiątek – czy może nią być zero?'
+    state: { widok: drzewko, temat: cyfry, warunek: liczba-rozne, ukryj: true }
+  - title: Odpowiedź
+    text: 'Dziesiątki: $9$ cyfr (bez zera). Jedności: też $9$ – zero już wolno, ale nie wolno powtórzyć cyfry dziesiątek. Razem $9 \cdot 9 = 81$ liczb.'
+    state: { widok: drzewko, temat: cyfry, warunek: liczba-rozne, ukryj: false }
+  - title: 'Sprawdź: iloczyn oczek parzysty'
+    text: 'Rzucamy dwa razy kostką. Jakie jest prawdopodobieństwo, że **iloczyn** oczek będzie parzysty? Podpowiedź: łatwiej policzyć, kiedy jest nieparzysty.'
+    state: { widok: symulator, zdarzenie: iloczyn-parzysty, ukryj: true, dopelnienie: false, proby: 0 }
+  - title: Odpowiedź
+    text: 'Iloczyn jest nieparzysty tylko wtedy, gdy obie liczby są nieparzyste: $3 \cdot 3 = 9$ par (fioletowe). Zatem $P = 1 - \frac{9}{36} = \frac{27}{36} = \frac{3}{4}$.'
+    state: { widok: symulator, zdarzenie: iloczyn-parzysty, ukryj: false, dopelnienie: true, proby: 0 }
+  - title: 'Sprawdź: losowanie kuli'
+    text: 'W worku są $3$ kule czerwone i $5$ niebieskich. Jakie jest prawdopodobieństwo wylosowania kuli czerwonej?'
+    state: { widok: symulator, zdarzenie: czerwona, czerwone: 3, zielone: 0, niebieskie: 5, ukryj: true, dopelnienie: false, proby: 0 }
+  - title: Odpowiedź
+    text: 'Wszystkich kul jest $3 + 5 = 8$, czerwonych – $3$, więc $P = \frac{3}{8}$.'
+    state: { widok: symulator, zdarzenie: czerwona, czerwone: 3, zielone: 0, niebieskie: 5, ukryj: false, dopelnienie: false, proby: 0 }
+  - title: Twoja kolej
+    text: 'Wykonaj serię $100$ losowań i porównaj częstość z prawdopodobieństwem $\frac{3}{8}$. Potem zmień suwakiem liczbę kul czerwonych i sprawdź, jak zmienia się $P$.'
+    state: { widok: symulator, zdarzenie: czerwona, czerwone: 3, zielone: 0, niebieskie: 5, ukryj: false, dopelnienie: false, proby: 0 }
+parts:
+  - id: wzor
+    name: Reguła mnożenia
+    text: 'Liczba możliwości na pierwszym miejscu razy liczba możliwości na drugim.'
+  - id: cyfry-pierwsze
+    name: Cyfra dziesiątek
+    text: 'Wiersze tabelki. Zero na początku odpada – to byłaby liczba jednocyfrowa.'
+  - id: cyfry-drugie
+    name: Cyfra jedności
+    text: 'Kolumny tabelki. Zero wolno, ale cyfra nie może się powtórzyć.'
+  - id: pola
+    name: Pola tabelki
+    text: 'Każde pole to jedna liczba dwucyfrowa. Kliknij przekreślone pole – scena powie, dlaczego odpada.'
+```
 
 - **Reguła mnożenia:** jeśli pierwszy element pary wybieramy na $m$ sposobów, a drugi (niezależnie) na $n$ sposobów, to łącznie istnieje **$m \cdot n$** różnych par. Przy tworzeniu liczb dwucyfrowych pamiętaj, że **cyfra dziesiątek nie może być zerem**, a przy zapisie „o różnych cyfrach” liczba wyborów na drugim miejscu zmniejsza się o $1$.
 - **Prawdopodobieństwo zdarzenia $A$:**

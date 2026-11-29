@@ -39,6 +39,53 @@ W zadaniach egzaminacyjnych z procentami niemal zawsze wracają trzy schematy or
 - **Lokata roczna:** jeśli kwotę $K$ wpłacamy na rok przy oprocentowaniu $p\%$, to odsetki wynoszą $K \cdot \frac{p}{100}$. Jeśli w zadaniu jest mowa o podatku od zysków kapitałowych ($19\%$), to zabiera on $19\%$ **wyłącznie z samych odsetek**, więc na konto trafia $81\%$ wypracowanych odsetek.
 - **Podział proporcjonalny:** gdy dzielimy kwotę lub masę w stosunku $a : b : c$, oznaczamy kolejne części jako $ax$, $bx$, $cx$, układamy równanie $ax + bx + cx = \text{całość}$ i wyznaczamy wartość jednej „porcji” $x$.
 
+Zanim przeczytasz ramkę poniżej, przypomnij sobie te pułapki na słupkach.
+
+```scene
+model: matematyka/punkty-procentowe
+title: 'Trzy pułapki procentowe – przypomnij i sprawdź'
+caption: 'Słupki stoją na osi od zera, więc ich wysokości można porównywać. Niebieska klamra „100%” pokazuje, od której kwoty liczymy procent. W każdej parze kroków najpierw pytanie, potem odpowiedź; suwak „Krok rozwiązania” odsłania rachunek po kawałku.'
+height: 460
+params: { tryb: zmiany, start: 1000, zmiany: '-20;20', kolumny: 'cena wyjściowa;jesienią;wiosną' }
+controls:
+  - { id: etap, label: Krok rozwiązania, type: slider, min: 0, max: 3, step: 1, value: 1 }
+steps:
+  - title: 'Przypomnij: −20%, a potem +20%'
+    text: 'Hulajnoga za $1000\ \text{zł}$ potaniała jesienią o $20\%$, a wiosną nową cenę podniesiono o $20\%$. Czy hulajnoga znów kosztuje $1000\ \text{zł}$? Odpowiedz, zanim przejdziesz dalej.'
+    state: { tryb: zmiany, etap: 1 }
+  - title: Sprawdź
+    text: 'Nie: $800 \cdot 1{,}2 = 960\ \text{zł}$. Podwyżkę liczymy od $800\ \text{zł}$, a nie od $1000\ \text{zł}$ – bazą każdej zmiany jest poprzednia kwota.'
+    state: { tryb: zmiany, etap: 2 }
+  - title: 'Przypomnij: cena sprzed obniżki'
+    text: 'Po obniżce o $20\%$ cena wynosi $160\ \text{zł}$. Ile wynosiła przed obniżką? Czy wystarczy dodać $20\%$ do $160\ \text{zł}$?'
+    state: { tryb: cofanie, znany: 80, wartosc: 160, nazwaCalosci: 'cena przed obniżką', nazwaZnana: 'po obniżce o 20%', etap: 0, pulapka: false }
+  - title: Sprawdź
+    text: '$160\ \text{zł}$ to $80\%$ starej ceny: $1\% = 2\ \text{zł}$, więc $100\% = 200\ \text{zł}$ – krócej $160 : 0{,}8$. Dodanie $20\%$ do $160\ \text{zł}$ daje tylko $192\ \text{zł}$ (różowy pasek), bo te $20\%$ liczono od mniejszej kwoty.'
+    state: { tryb: cofanie, znany: 80, wartosc: 160, nazwaCalosci: 'cena przed obniżką', nazwaZnana: 'po obniżce o 20%', etap: 3, pulapka: true }
+  - title: 'Przypomnij: procent czy punkt procentowy?'
+    text: 'Poparcie wzrosło z $20\%$ do $25\%$. O ile punktów procentowych, a o ile procent?'
+    state: { tryb: pp, przyklad: '20-25', co: poparcie, etap: 0 }
+  - title: Sprawdź
+    text: 'Różnica $25 - 20 = 5$ **punktów procentowych**. Względnie to $5$ z $20$ kratek starego paska, czyli $\frac{5}{20} = 25\%$ – bazą jest stara wartość.'
+    state: { tryb: pp, przyklad: '20-25', co: poparcie, etap: 2 }
+parts:
+  - id: poziom
+    name: Cena na słupkach
+    text: 'Każdy słupek to cena po kolejnej zmianie. Oś zaczyna się od zera.'
+  - id: zmiana
+    name: Zmiana ceny
+    text: 'Dodany kawałek – w kolorze akcentu, odjęty – przerywany obrys.'
+  - id: baza
+    name: Baza 100%
+    text: 'Kwota, od której liczymy procent tej zmiany – zawsze cena sprzed zmiany.'
+  - id: mnoznik
+    name: Mnożnik
+    text: 'Obniżka o $20\%$ to mnożenie przez $0{,}8$, podwyżka o $20\%$ – przez $1{,}2$.'
+  - id: roznica
+    name: Różnica
+    text: 'Po obniżce i podwyżce o ten sam procent nie wracamy do ceny wyjściowej.'
+```
+
 ```callout
 kind: uwaga
 title: Dwie klasyczne pułapki procentowe na E8
@@ -48,6 +95,54 @@ text: |-
 ```
 
 ## Pigułka 2: Potęgi, notacja wykładnicza i pierwiastki
+
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: 'Potęgi na klockach – przypomnij i sprawdź'
+caption: 'Klocek to jeden czynnik: nad kreską mnożymy, pod kreską dzielimy. W krokach „Sprawdź” wynik jest zakryty – policz w zeszycie, potem przejdź dalej. Suwak „Etap” rozkłada działanie na potęgach krok po kroku, a przecinek w notacji wykładniczej przeciągniesz palcem albo przyciskami.'
+height: 440
+params: { tryb: potega, a: '3/4', n: -2, odwroc: false }
+controls:
+  - { id: etap, label: 'Etap (rozpisz, sklej, skróć, wynik)', type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: 'Przypomnij: minus w wykładniku'
+    text: 'W $\left(\frac{3}{4}\right)^{-2}$ minus w wykładniku przenosi czynniki **pod kreskę ułamkową**: $1 : \left(\frac{3}{4} \cdot \frac{3}{4}\right)$.'
+    state: { tryb: potega, a: '3/4', n: -2, odwroc: false }
+  - title: 'Przypomnij: odwróć podstawę'
+    text: 'Krócej: minus odwraca podstawę. $\left(\frac{3}{4}\right)^{-2} = \left(\frac{4}{3}\right)^2 = \frac{16}{9}$ – liczba dodatnia, a nie ujemna.'
+    state: { tryb: potega, a: '3/4', n: -2, odwroc: true }
+  - title: 'Sprawdź: wspólna podstawa'
+    text: 'Oblicz $\frac{4^5 \cdot 8^{-2}}{2^3}$. Zamień $4$ i $8$ na potęgi dwójki i policz klocki nad kreską i pod kreską.'
+    state: { tryb: dzialanie, wyr: '4^5 * 8^-2 / 2^3', etap: 0 }
+  - title: Odpowiedź
+    text: '$4^5 = 2^{10}$ i $8^{-2} = 2^{-6}$, więc wynik to $2^{10 - 6 - 3} = 2^1 = 2$.'
+    state: { tryb: dzialanie, wyr: '4^5 * 8^-2 / 2^3', etap: 3 }
+  - title: 'Sprawdź: bardzo mała liczba'
+    text: 'Średnica czerwonej krwinki to $0{,}0000075\ \text{m}$. Zapisz ją w notacji wykładniczej. W którą stronę skoczy przecinek i ile razy?'
+    state: { tryb: notacja, obiekt: krwinka, skok: 0 }
+  - title: Odpowiedź
+    text: 'Sześć skoków w prawo, więc wykładnik jest ujemny: $0{,}0000075 = 7{,}5 \cdot 10^{-6}\ \text{m}$.'
+    state: { tryb: notacja, obiekt: krwinka, skok: -6 }
+  - title: 'Sprawdź: popraw wynik mnożenia'
+    text: '$(4 \cdot 10^5) \cdot (3 \cdot 10^4) = 12 \cdot 10^9$. Czy to już notacja wykładnicza? Jeśli nie – popraw zapis.'
+    state: { tryb: notacja, obiekt: '12e9', skok: 0 }
+  - title: Odpowiedź
+    text: '$12$ nie spełnia warunku $1 \le a < 10$. Jeden skok przecinka w lewo, a wykładnik rośnie o $1$: $1{,}2 \cdot 10^{10}$.'
+    state: { tryb: notacja, obiekt: '12e9', skok: 1 }
+parts:
+  - id: zapis
+    name: Zapis
+    text: 'Potęga, którą rozpisujemy na klocki.'
+  - id: czynniki
+    name: Klocki-czynniki
+    text: 'Tyle klocków, ile wynosi wykładnik. Przy wykładniku ujemnym trafiają pod kreskę.'
+  - id: kreska
+    name: Kreska ułamkowa
+    text: 'Minus w wykładniku oznacza dzielenie: $a^{-n} = \frac{1}{a^n}$.'
+  - id: wynik
+    name: Rachunek
+    text: 'Iloczyn klocków i wynik – ułamek dodatni.'
+```
 
 Odśwież najważniejsze wzory za pomocą fiszek – klikaj kolejne karty i sprawdzaj, czy pamiętasz każdą regułę bez wahania.
 
@@ -60,6 +155,51 @@ cards:
   - { front: 'Notacja wykładnicza $a \cdot 10^k$', back: 'Liczba przed potęgą dziesiątki musi spełniać warunek $1 \le a < 10$! Przykład: $45\,000 = 4{,}5 \cdot 10^4$, a $0{,}00032 = 3{,}2 \cdot 10^{-4}$.' }
   - { front: 'Wyłączanie czynnika przed znak pierwiastka', back: 'Rozbij liczbę pod pierwiastkiem na iloczyn największego kwadratu i reszty: $\sqrt{72} = \sqrt{36 \cdot 2} = 6\sqrt{2}$. Podobnie dla sześcianów: $\sqrt[3]{54} = \sqrt[3]{27 \cdot 2} = 3\sqrt[3]{2}$.' }
   - { front: 'Szacowanie pierwiastka kwadratowego', back: 'Znajdź dwa sąsiednie kwadraty liczb całkowitych: ponieważ $49 < 55 < 64$, mamy $7 < \sqrt{55} < 8$. Liczba $55$ leży bliżej $49$, więc $\sqrt{55} < 7{,}5$.' }
+```
+
+```scene
+model: matematyka/pierwiastek-kwadrat-i-szacowanie
+title: 'Pierwiastki w obrazkach – przypomnij i sprawdź'
+caption: 'Pierwiastek kwadratowy z liczby to bok kwadratu o takim polu. Najpierw pytanie, w następnym kroku odpowiedź. Suwak „Odsłoń” pokazuje rozwiązanie kawałek po kawałku.'
+height: 440
+params: { tryb: os, wyr: '20,2,3', pokaz: 0 }
+controls:
+  - { id: pokaz, label: Odsłoń, type: slider, min: 0, max: 4, step: 1, value: 0 }
+steps:
+  - title: 'Sprawdź: szacowanie'
+    text: 'Między jakimi kolejnymi liczbami całkowitymi leży $3 + \sqrt{20}$? Najpierw znajdź kwadraty liczb całkowitych, między którymi leży $20$.'
+    state: { tryb: os, wyr: '20,2,3', pokaz: 0 }
+  - title: Odpowiedź
+    text: '$16 < 20 < 25$, więc $4 < \sqrt{20} < 5$. Dodajemy $3$ do każdej części nierówności: $7 < 3 + \sqrt{20} < 8$.'
+    state: { tryb: os, wyr: '20,2,3', pokaz: 4 }
+  - title: 'Sprawdź: suma pod pierwiastkiem'
+    text: 'Kwadraty o polach $9$ i $16$ mają boki $3$ i $4$. Czy kwadrat o polu $9 + 16$ ma bok $3 + 4 = 7$?'
+    state: { tryb: suma, para: '9,16', pokaz: 0 }
+  - title: Odpowiedź
+    text: 'Nie! Te same kratki układają się w kwadrat o polu $25$ i boku $5$, a bok $7$ dałby pole $49$. Sumy pod pierwiastkiem nie rozbijamy.'
+    state: { tryb: suma, para: '9,16', pokaz: 3 }
+  - title: 'Przypomnij: iloczyn pod pierwiastkiem'
+    text: 'Duży kwadrat ułożono z $9$ płytek o polu $4$, więc ma pole $4 \cdot 9 = 36$. W rzędzie leżą $3$ płytki o boku $2$. Czy bok to $\sqrt{4} \cdot \sqrt{9}$?'
+    state: { tryb: iloczyn, para: '4,9', pokaz: 2 }
+  - title: Sprawdź
+    text: 'Tak: $\sqrt{4 \cdot 9} = \sqrt{4} \cdot \sqrt{9} = 2 \cdot 3 = 6$. Iloczyn pod pierwiastkiem wolno rozbijać – na tym opiera się wyłączanie czynnika, np. $\sqrt{45} = \sqrt{9 \cdot 5} = 3\sqrt{5}$.'
+    state: { tryb: iloczyn, para: '4,9', pokaz: 3 }
+parts:
+  - id: zapis
+    name: Pytanie i rachunek
+    text: 'Co szacujemy i jak – zapisane liczbami.'
+  - id: sasiedzi
+    name: Sąsiednie kwadraty
+    text: 'Kwadraty liczb całkowitych, między którymi leży liczba spod pierwiastka.'
+  - id: os
+    name: Oś liczbowa
+    text: 'Nad osią stoją kwadraty liczb całkowitych: $1, 4, 9, 16, 25, \dots$'
+  - id: punkt
+    name: Pierwiastek na osi
+    text: 'Pierwiastek leży między dwiema kolejnymi liczbami całkowitymi.'
+  - id: wyrazenie
+    name: Wyrażenie z pierwiastkiem
+    text: 'Dodanie liczby przesuwa cały przedział o tyle samo.'
 ```
 
 ```callout

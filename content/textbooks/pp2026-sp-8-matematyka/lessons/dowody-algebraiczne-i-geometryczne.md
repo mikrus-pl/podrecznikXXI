@@ -117,6 +117,64 @@ text: |-
 
 Dowód geometryczny wcale nie musi być długim wypracowaniem. Najlepsze dowody zajmują zaledwie 4–5 linijek, ale przy każdym kroku podają krótką przyczynę w nawiasie – na przykład „kąty przyległe”, „kąty naprzemianległe wewnętrzne”, „suma kątów w trójkącie” albo „cecha przystawania BKB”.
 
+```scene
+model: matematyka/katy-przy-rownoleglych
+title: 'Fakty, na które powołuje się dowód'
+caption: 'Proste $a$ i $b$ przecina sieczna $c$. Obracaj ją za kropkę albo suwakiem, wybierz parę kątów i kliknij kąt. Przełącznik „Proste równoległe” odchyla prostą $b$ – sprawdź, który fakt potrzebuje założenia $a \parallel b$.'
+height: 450
+params: { skrzyzowania: 2 }
+controls:
+  - { id: kat, label: Kąt siecznej, type: slider, min: 35, max: 145, step: 1, value: 65, unit: '°' }
+  - id: para
+    label: Para kątów
+    type: choice
+    value: przylegle
+    options:
+      - { value: przylegle, label: przyległe }
+      - { value: wierzcholkowe, label: wierzchołkowe }
+      - { value: naprzemianlegle, label: naprzemianległe }
+  - { id: rownolegle, label: Proste równoległe, type: toggle, value: true }
+  - { id: wybrany, label: Wybrany kąt, type: slider, min: 1, max: 8, step: 1, value: 1 }
+steps:
+  - title: 'Fakt 1: kąty przyległe'
+    text: 'W przykładzie 3 bok $AB$ przedłużono poza $B$. Kąt trójkąta przy $B$ i kąt zewnętrzny $CBD$ to **kąty przyległe** – razem dają $180^\circ$. W dowodzie wystarczy więc dopisek „(kąty przyległe)”.'
+    state: { kat: 65, para: przylegle, wybrany: 1, rownolegle: true }
+  - title: Dla każdego kąta, nie dla jednego
+    text: 'Obróć sieczną: miary się zmieniają, a suma kątów przyległych zostaje $180^\circ$. Taki fakt działa w **każdym** przypadku – dlatego dowód się na niego powołuje, zamiast mierzyć kątomierzem.'
+    state: { kat: 115, para: przylegle, wybrany: 1, rownolegle: true }
+  - title: 'Fakt 2: kąty naprzemianległe'
+    text: 'W przykładzie 4 prosta $a$ zawiera bok $AB$, prosta $b$ – bok $CD$, a sieczna $c$ to przekątna $AC$. Z założenia $AB \parallel CD$, więc kąty naprzemianległe wewnętrzne (litera Z) są równe: $\angle BAC = \angle DCA$.'
+    state: { kat: 65, para: naprzemianlegle, wybrany: 3, rownolegle: true }
+  - title: Bez założenia nie ma wniosku
+    text: 'Gdyby $AB$ nie był równoległy do $CD$, czworokąt nie byłby równoległobokiem, a kąty Z miałyby różne miary. Krok 2 dowodu korzysta z założenia – dlatego przy każdym kroku piszemy, skąd bierze się równość.'
+    state: { kat: 65, para: naprzemianlegle, wybrany: 3, rownolegle: false }
+  - title: Co działa zawsze
+    text: 'Przy prostych nierównoległych kąty przyległe nadal dają $180^\circ$ – ten fakt nie potrzebuje równoległości. Dlatego dowód z przykładu 3 działa w każdym trójkącie.'
+    state: { kat: 65, para: przylegle, wybrany: 5, rownolegle: false }
+  - title: Twoja kolej
+    text: 'Włącz z powrotem proste równoległe, wybierz parę „naprzemianległe” i klikaj różne kąty między prostymi. Czy któryś ma partnera o innej mierze?'
+    state: { kat: 100, para: naprzemianlegle, wybrany: 4, rownolegle: true }
+parts:
+  - id: prosta-a
+    name: Prosta a
+    text: 'W przykładzie 4 – prosta zawierająca bok $AB$.'
+  - id: prosta-b
+    name: Prosta b
+    text: 'Prosta zawierająca bok $CD$. Gdy przełącznik „Proste równoległe” jest wyłączony, odchyla się i robi się różowa.'
+  - id: sieczna
+    name: Sieczna c
+    text: 'Przecina obie proste – w przykładzie 4 to przekątna $AC$. Obracaj ją za kropkę na końcu.'
+  - id: katy
+    name: Kąty
+    text: 'Po cztery przy każdym skrzyżowaniu. Kliknięty kąt staje się wybranym, a scena podświetla jego parę.'
+  - id: litera
+    name: Litera Z
+    text: 'Kształt, który tworzą proste przy kątach naprzemianległych wewnętrznych.'
+  - id: odczyt
+    name: Porównanie miar
+    text: 'Równe miary albo suma $180^\circ$ – zielony napis; różne miary – różowy napis i znak $\ne$.'
+```
+
 ### Przykład 3: Kąt zewnętrzny trójkąta
 
 **Zadanie:** W trójkącie $ABC$ przedłużono bok $AB$ poza wierzchołek $B$ do punktu $D$. Wykaż, że miara kąta zewnętrznego $\angle CBD$ jest równa sumie miar dwóch kątów wewnętrznych trójkąta nieprzyległych do niego.
@@ -162,6 +220,55 @@ Porównaj kilka klasycznych par matematycznych:
 | Jeśli czworokąt jest kwadratem, to jego przekątne są prostopadłe. | Jeśli przekątne czworokąta są prostopadłe, to jest on kwadratem. | **Nie** – kontrprzykład: romb o kącie $60^\circ$ lub deltoid. |
 | Jeśli liczba jest parzysta, to jej kwadrat jest parzysty. | Jeśli kwadrat liczby całkowitej jest parzysty, to sama liczba jest parzysta. | **Tak** (wiemy już, że kwadrat nieparzystej jest nieparzysty!). |
 | Jeśli trójkąt jest prostokątny o bokach $a, b, c$ ($c$ najdłuższy), to $a^2 + b^2 = c^2$. | Jeśli boki trójkąta spełniają $a^2 + b^2 = c^2$, to trójkąt jest prostokątny. | **Tak** – to słynne twierdzenie odwrotne do twierdzenia Pitagorasa! |
+
+Ostatnią parę z tabeli zobacz na rysunku: najpierw dowód twierdzenia Pitagorasa z przesuwanych trójkątów, potem twierdzenie odwrotne.
+
+```scene
+model: matematyka/pitagoras-ukladanka
+title: 'Twierdzenie Pitagorasa: dowód i twierdzenie odwrotne'
+caption: 'Cztery jednakowe trójkąty prostokątne w kwadracie o boku $a + b$. Suwak „Przesuń trójkąty” zmienia ich układ, suwaki $a$ i $b$ – sam trójkąt. Na końcu test twierdzenia odwrotnego: trzy dane boki i porównanie kwadratów.'
+height: 470
+params: { tryb: ukladanka }
+controls:
+  - { id: przesun, label: Przesuń trójkąty, type: slider, min: 0, max: 100, step: 1, value: 0, unit: '%' }
+  - { id: a, label: Bok a, type: slider, min: 1, max: 8, step: 1, value: 3 }
+  - { id: b, label: Bok b, type: slider, min: 1, max: 8, step: 1, value: 4 }
+steps:
+  - title: Założenie i teza
+    text: 'Twierdzenie: **jeśli** trójkąt jest prostokątny (założenie), **to** $a^2 + b^2 = c^2$ (teza). Dla boków $3$, $4$, $5$ się zgadza: $9 + 16 = 25$. Ale jeden przykład to jeszcze nie dowód.'
+    state: { tryb: kwadraty, a: 3, b: 4, pokaz: 2 }
+  - title: 'Dowód: cztery trójkąty w kwadracie'
+    text: 'Układamy cztery takie same trójkąty prostokątne w kwadracie o boku $a + b$. Kąty ostre trójkąta dają razem $90^\circ$, więc puste pole w środku ma same kąty proste – to kwadrat o polu $c^2$.'
+    state: { tryb: ukladanka, a: 3, b: 4, przesun: 0, pokaz: 1, katy: true }
+  - title: Te same klocki, inny układ
+    text: 'Przesuwamy trójkąty bez obracania. Duży kwadrat i cztery trójkąty się nie zmieniły, więc puste miejsce ma to samo pole – teraz to dwa kwadraty: $a^2$ i $b^2$. Zatem $c^2 = a^2 + b^2$.'
+    state: { tryb: ukladanka, a: 3, b: 4, przesun: 100, pokaz: 2, katy: false }
+  - title: Dowód działa dla każdego trójkąta
+    text: 'Zmień $a$ i $b$ suwakami i przesuń trójkąty jeszcze raz. W rozumowaniu nie użyliśmy żadnej konkretnej liczby, tylko pól figur – dlatego działa ono dla **każdego** trójkąta prostokątnego.'
+    state: { tryb: ukladanka, a: 2, b: 5, przesun: 100, pokaz: 2, katy: false }
+  - title: Twierdzenie odwrotne
+    text: 'Zamieniamy założenie z tezą: **jeśli** $a^2 + b^2 = c^2$, **to** trójkąt jest prostokątny. To osobne twierdzenie – i też prawdziwe. Boki $6$, $8$, $10$: $36 + 64 = 100$, więc kąt naprzeciwko boku $10$ jest prosty.'
+    state: { tryb: odwrotne, a: 6, b: 8, c: 10, pokaz: 2 }
+  - title: Gdy równości nie ma
+    text: 'Boki $5$, $6$, $8$: $25 + 36 = 61$, a $8^2 = 64$. Równości nie ma, więc trójkąt **nie jest** prostokątny – kąt naprzeciwko najdłuższego boku jest trochę większy niż $90^\circ$.'
+    state: { tryb: odwrotne, a: 5, b: 6, c: 8, pokaz: 2 }
+parts:
+  - id: duzy-kwadrat
+    name: Duży kwadrat
+    text: 'Kwadrat o boku $a + b$. Jego pole nie zmienia się przy przesuwaniu trójkątów.'
+  - id: trojkaty
+    name: Cztery trójkąty
+    text: 'Jednakowe trójkąty prostokątne o przyprostokątnych $a$, $b$ i przeciwprostokątnej $c$.'
+  - id: puste-c
+    name: Puste pole c²
+    text: 'W pierwszym układzie – kwadrat zbudowany na przeciwprostokątnej.'
+  - id: puste-ab
+    name: Puste pola a² i b²
+    text: 'W drugim układzie – dwa kwadraty zbudowane na przyprostokątnych.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Puste pole w obu układach: pole dużego kwadratu minus pola czterech trójkątów.'
+```
 
 ### Jednokrokowe rozumowanie nie wprost
 

@@ -24,6 +24,54 @@ W tej powtórce rozbroimy wszystkie trzy pułapki i przećwiczymy pełny zestaw 
 
 ## Pigułka 1: Wyrażenia algebraiczne bez potknięć
 
+```scene
+model: matematyka/kafelek-algebry-nawiasy
+title: 'Poślizgi na kafelkach – przypomnij i sprawdź'
+caption: 'Duży kwadrat to $x^2$, pasek to $x$, kwadracik to $1$; niebieski kafelek jest dodatni, różowy z przerywaną ramką – ujemny. W każdej parze kroków najpierw pytanie, potem odpowiedź. Przyciski pod rysunkiem pozwalają sprawdzić się wcześniej.'
+height: 460
+params: { przyklad: minus-nawias, etap: 0 }
+controls:
+  - id: przyklad
+    label: Zadanie
+    type: choice
+    options:
+      - { value: minus-nawias, label: '−(3x − 5)' }
+      - { value: ochronny-iloczyn, label: '(x − 2)(x + 3)' }
+      - { value: wylacz-2x, label: '6x² − 10x' }
+steps:
+  - title: 'Przypomnij: minus przed nawiasem'
+    text: 'Jak zapiszesz $-(3x - 5)$ bez nawiasu? Które kafelki zmienią kolor?'
+    state: { przyklad: minus-nawias, etap: 0 }
+  - title: Sprawdź
+    text: 'Minus przed nawiasem odwraca kolor **każdego** kafelka w środku: trzy paski stają się ujemne, a pięć ujemnych jedynek – dodatnich. $-(3x - 5) = -3x + 5$.'
+    state: { przyklad: minus-nawias, etap: 4 }
+  - title: 'Przypomnij: dwa dwumiany'
+    text: 'Boki prostokąta to $x - 2$ i $x + 3$. Ile pól („każdy z każdym”) powstanie i co zostanie po redukcji?'
+    state: { przyklad: ochronny-iloczyn, etap: 0 }
+  - title: Sprawdź
+    text: 'Cztery pola: $x^2$, $3x$, $-2x$ i $-6$. Dwa środkowe iloczyny redukują się do $x$: $(x - 2)(x + 3) = x^2 + x - 6$, a nie $x^2 - 6$.'
+    state: { przyklad: ochronny-iloczyn, etap: 3 }
+  - title: 'Przypomnij: wyłączanie przed nawias'
+    text: 'Kafelki $6x^2 - 10x$ układamy w prostokąt. Jaki jest wspólny bok, czyli czynnik przed nawiasem?'
+    state: { przyklad: wylacz-2x, etap: 0 }
+  - title: Sprawdź
+    text: '$\text{NWD}(6, 10) = 2$, a $x$ stoi w obu wyrazach, więc wspólny bok to $2x$: $6x^2 - 10x = 2x(3x - 5)$. Wymnożenie z powrotem daje sumę z początku.'
+    state: { przyklad: wylacz-2x, etap: 4 }
+parts:
+  - id: zapis
+    name: Zapis
+    text: 'Wyrażenie w bieżącym etapie.'
+  - id: kafelki
+    name: Kafelki
+    text: 'Kliknij kafelek – podświetlą się wszystkie takie same (wyrazy podobne).'
+  - id: nawias
+    name: Nawias
+    text: 'Minus przed nawiasem odwraca kolor każdego kafelka w środku.'
+  - id: ruchy
+    name: Przyciski
+    text: 'Następny etap albo krok wstecz – można sprawdzić się samodzielnie.'
+```
+
 | Działanie | Pułapka (NIE rób tak!) | Poprawny zapis |
 | :--- | :--- | :--- |
 | **Minus przed nawiasem** | $-(3x - 5) = -3x - 5$ | $-(3x - 5) = -3x + 5$ (zmienia się znak KAŻDEGO wyrazu!) |
@@ -39,6 +87,52 @@ text: |-
 ```
 
 ## Pigułka 2: Przekształcanie wzorów jak rozpakowywanie prezentu
+
+```scene
+model: matematyka/kafelek-algebry-nawiasy
+title: 'Wzór na wadze – przypomnij i sprawdź'
+caption: 'Wzór to waga w równowadze: każdy ruch wykonujemy po obu stronach naraz. Szukana litera ma kolor akcentu. „Test liczbowy” wstawia $a = 5$, $b = 3$, $h = 4$ i liczy obie strony, a „Ruch tylko po lewej” pokazuje, co się dzieje przy błędzie.'
+height: 460
+params: { przyklad: trapez, etap: 0, test: false, blad: false }
+controls:
+  - { id: test, label: Test liczbowy, type: toggle, value: false }
+  - { id: blad, label: Ruch tylko po lewej, type: toggle, value: false }
+steps:
+  - title: 'Przypomnij: od czego zacząć?'
+    text: 'Z $P = \frac{(a + b)h}{2}$ chcemy wyznaczyć $a$. Które działanie jest najbardziej „na zewnątrz” i jak je cofnąć?'
+    state: { przyklad: trapez, etap: 0, test: false, blad: false }
+  - title: Sprawdź
+    text: 'Dzielenie przez $2$ – cofamy je, mnożąc **obie** strony przez $2$: $2P = (a + b)h$.'
+    state: { przyklad: trapez, etap: 1, test: false, blad: false }
+  - title: 'Przypomnij: dwa kolejne ruchy'
+    text: 'Co teraz trzyma cały nawias $a + b$, a co trzyma samo $a$? Zaplanuj dwa ruchy.'
+    state: { przyklad: trapez, etap: 1, test: false, blad: false }
+  - title: Sprawdź
+    text: 'Dzielimy obie strony przez $h$, potem od obu odejmujemy $b$ i zamieniamy strony: $a = \frac{2P}{h} - b$.'
+    state: { przyklad: trapez, etap: 4, test: false, blad: false }
+  - title: Sprawdź liczbami
+    text: 'Wstawiamy $a = 5$, $b = 3$, $h = 4$: pole $P = 16$, a nowy wzór daje $\frac{2 \cdot 16}{4} - 3 = 5$. Wróciła piątka – wzór jest dobry.'
+    state: { przyklad: trapez, etap: 4, test: true, blad: false }
+  - title: 'Pułapka: ruch tylko po jednej stronie'
+    text: 'Tu przez $h$ podzielono tylko lewą stronę. Waga się przechyla – strony przestały być równe i dalsze przekształcenia nie mają sensu.'
+    state: { przyklad: trapez, etap: 1, test: true, blad: true }
+parts:
+  - id: lewa
+    name: Lewa strona
+    text: 'Lewa strona wzoru.'
+  - id: prawa
+    name: Prawa strona
+    text: 'Prawa strona wzoru – szukana litera ma kolor akcentu.'
+  - id: belka
+    name: Belka wagi
+    text: 'Pozioma, gdy obie strony są równe. Ruch tylko po jednej stronie ją przechyla.'
+  - id: test
+    name: Test liczbowy
+    text: 'Przykładowe liczby wstawione do obu stron – obie muszą dać ten sam wynik.'
+  - id: ruchy
+    name: Ruchy
+    text: 'Następne działanie odwrotne, wykonywane po obu stronach.'
+```
 
 Wyznaczanie zmiennej ze wzoru fizycznego lub geometrycznego działa dokładnie jak rozwiązywanie równania – tylko zamiast konkretnych liczb przesuwamy litery. Zawsze zdejmujemy działania **od zewnątrz do środka**, wykonując działanie odwrotne na **obu stronach** wzoru.
 
@@ -61,6 +155,57 @@ done: Teraz każdy wzór geometryczny i fizyczny jest do rozpracowania!
 ```
 
 ## Pigułka 3: Równania z ułamkami i zadania tekstowe
+
+```scene
+model: matematyka/rownanie-krok-po-kroku
+title: 'Równanie z ułamkami – przypomnij i sprawdź'
+caption: 'Równanie podobne do wzorcowego przykładu poniżej, z innymi liczbami. Znaki $=$ stoją jeden pod drugim, za kreską – działanie wykonane na obu stronach. W każdej parze kroków najpierw pytanie, potem odpowiedź; przyciski w scenie odsłaniają kolejne wiersze.'
+height: 470
+params: { tryb: etapy, rownanie: ulamki, etap: 0 }
+controls:
+  - id: rownanie
+    label: Równanie
+    type: choice
+    options:
+      - { value: ulamki, label: 'z ułamkami' }
+      - { value: nawiasy, label: 'z nawiasami' }
+      - { value: kwadraty, label: 'x² się redukuje' }
+steps:
+  - title: 'Przypomnij: przez co mnożymy?'
+    text: 'W równaniu $\frac{x + 1}{2} - \frac{x - 3}{3} = 2$ chcemy pozbyć się ułamków. Przez jaką liczbę pomnożysz obie strony? Co stanie się z $2$ po prawej stronie?'
+    state: { tryb: etapy, rownanie: ulamki, etap: 0 }
+  - title: Sprawdź
+    text: '$\text{NWW}(2, 3) = 6$. Mnożymy **każdy** wyraz – także $2$ po prawej stronie: $6 \cdot 2 = 12$.'
+    state: { tryb: etapy, rownanie: ulamki, etap: 1 }
+  - title: 'Przypomnij: liczniki w nawiasach'
+    text: 'Po skróceniu zostaje $3 \cdot (\dots) - 2 \cdot (\dots) = 12$. Dlaczego liczniki trzeba wziąć w nawiasy?'
+    state: { tryb: etapy, rownanie: ulamki, etap: 1 }
+  - title: Sprawdź
+    text: 'Bo mnożymy **cały** licznik: $3(x + 1) - 2(x - 3) = 12$. Bez nawiasu dwójka i minus objęłyby tylko $x$, a liczba $-3$ zostałaby z błędnym znakiem.'
+    state: { tryb: etapy, rownanie: ulamki, etap: 2 }
+  - title: 'Przypomnij: minus przed dwójką'
+    text: 'Ile wynosi $-2(x - 3)$ po opuszczeniu nawiasu?'
+    state: { tryb: etapy, rownanie: ulamki, etap: 2 }
+  - title: Sprawdź
+    text: '$-2 \cdot x = -2x$ oraz $-2 \cdot (-3) = +6$. Cały wiersz: $3x + 3 - 2x + 6 = 12$.'
+    state: { tryb: etapy, rownanie: ulamki, etap: 3 }
+  - title: Do końca i sprawdzenie
+    text: 'Po redukcji $x + 9 = 12$, więc $x = 3$. Sprawdzenie w równaniu wyjściowym: $L = \frac{4}{2} - \frac{0}{3} = 2 = P$.'
+    state: { tryb: etapy, rownanie: ulamki, etap: 6 }
+parts:
+  - id: etap
+    name: Etap
+    text: 'Co robimy w tym wierszu.'
+  - id: zapis
+    name: Zapis
+    text: 'Kolejne wiersze rozwiązania – każdy powstaje z poprzedniego.'
+  - id: wniosek
+    name: Sprawdzenie
+    text: 'Rozwiązanie wstawiamy do równania wyjściowego: lewa strona musi równać się prawej.'
+  - id: ruchy
+    name: Dalej i wstecz
+    text: 'Przejdź do następnego wiersza albo wróć do poprzedniego.'
+```
 
 Kiedy w równaniu pojawiają się ułamki z $x$ w liczniku, nie trać czasu na sprowadzanie każdego z osobna do wspólnego mianownika. Najczyściej jest **pomnożyć obustronnie całe równanie przez NWW wszystkich mianowników**.
 
