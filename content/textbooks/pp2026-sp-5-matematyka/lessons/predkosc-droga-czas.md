@@ -22,7 +22,7 @@ Zanim pojawi się jakikolwiek wzór, przeczytaj te skróty głośno po polsku:
 Jeśli to jedno zdanie masz w głowie, cała reszta robi się banalnie prosta! Skoro rower Poli w 1 godzinę pokonuje $15\text{ km}$, to:
 - w $2$ godziny przejedzie $2 \cdot 15 = 30\text{ km}$,
 - w $3$ godziny przejedzie $3 \cdot 15 = 45\text{ km}$,
-- w pół godziny ($0,5\text{ h}$) przejedzie połowę z $15\text{ km}$, czyli $7,5\text{ km}$!
+- w pół godziny ($0{,}5\text{ h}$) przejedzie połowę z $15\text{ km}$, czyli $7{,}5\text{ km}$!
 
 ```callout
 kind: definicja
@@ -144,11 +144,11 @@ kind: uwaga
 title: 30 minut to 0,5 godziny – NIE 0,3 godziny!
 text: |-
   Godzina ma **$60$ minut**, a nie $100$! Dlatego najpopularniejsze odcinki czasu zamieniamy na ułamki godziny tak:
-  - $30\text{ min} = \frac{30}{60}\text{ h} = \frac{1}{2}\text{ h} = 0,5\text{ h}$ (pół godziny),
-  - $15\text{ min} = \frac{15}{60}\text{ h} = \frac{1}{4}\text{ h} = 0,25\text{ h}$ (ćwierć godziny),
-  - $45\text{ min} = \frac{45}{60}\text{ h} = \frac{3}{4}\text{ h} = 0,75\text{ h}$ (trzy kwadranse),
+  - $30\text{ min} = \frac{30}{60}\text{ h} = \frac{1}{2}\text{ h} = 0{,}5\text{ h}$ (pół godziny),
+  - $15\text{ min} = \frac{15}{60}\text{ h} = \frac{1}{4}\text{ h} = 0{,}25\text{ h}$ (ćwierć godziny),
+  - $45\text{ min} = \frac{45}{60}\text{ h} = \frac{3}{4}\text{ h} = 0{,}75\text{ h}$ (trzy kwadranse),
   - $20\text{ min} = \frac{20}{60}\text{ h} = \frac{1}{3}\text{ h}$,
-  - $1\text{ h } 30\text{ min} = 1\frac{1}{2}\text{ h} = 1,5\text{ h}$.
+  - $1\text{ h } 30\text{ min} = 1\frac{1}{2}\text{ h} = 1{,}5\text{ h}$.
 ```
 
 Sprawdźmy teraz trasę Poli z początku akapitu: $15\text{ min}$ to dokładnie $\frac{1}{4}\text{ h}$. W godzinę rower przejeżdża $16\text{ km}$, więc w ćwierć godziny przejedzie ćwierć z $16\text{ km}$:
@@ -237,10 +237,10 @@ done: Rozumiem związek m/s i km/h!
 kind: ciekawostka
 title: Skąd się bierze słynny przelicznik 3,6?
 text: |-
-  Wiesz już, że godzina ma $3600$ sekund, a kilometr ma $1000$ metrów. Jeśli poruszasz się z prędkością **$1\text{ m/s}$**, to w godzinę pokonasz $3600\text{ m} = 3,6\text{ km}$.
+  Wiesz już, że godzina ma $3600$ sekund, a kilometr ma $1000$ metrów. Jeśli poruszasz się z prędkością **$1\text{ m/s}$**, to w godzinę pokonasz $3600\text{ m} = 3{,}6\text{ km}$.
 
   Dlatego zawsze:
-  - **$1\text{ m/s} = 3,6\text{ km/h}$** (np. $10\text{ m/s} = 36\text{ km/h}$, $20\text{ m/s} = 72\text{ km/h}$, $30\text{ m/s} = 108\text{ km/h}$).
+  - **$1\text{ m/s} = 3{,}6\text{ km/h}$** (np. $10\text{ m/s} = 36\text{ km/h}$, $20\text{ m/s} = 72\text{ km/h}$, $30\text{ m/s} = 108\text{ km/h}$).
 ```
 
 ```scene
@@ -289,12 +289,12 @@ parts:
 ```match
 title: Połącz sytuację podróżną z poprawnym wynikiem
 pairs:
-  - { left: 'Droga przy $60\text{ km/h}$ przez $2,5\text{ h}$', right: '$150\text{ km}$' }
+  - { left: 'Droga przy $60\text{ km/h}$ przez $2{,}5\text{ h}$', right: '$150\text{ km}$' }
   - { left: 'Prędkość: $100\text{ m}$ w $20\text{ s}$', right: '$5\text{ m/s}$' }
   - { left: 'Czas na $210\text{ km}$ z prędkością $70\text{ km/h}$', right: '$3\text{ h}$' }
   - { left: 'Droga przy $16\text{ km/h}$ przez $15\text{ min}$', right: '$4\text{ km}$' }
   - { left: 'Prędkość $10\text{ m/s}$ wyrażona w $\text{km/h}$', right: '$36\text{ km/h}$' }
-  - { left: 'Czas na $45\text{ km}$ z prędkością $90\text{ km/h}$', right: '$30\text{ min}$ ($0,5\text{ h}$)' }
+  - { left: 'Czas na $45\text{ km}$ z prędkością $90\text{ km/h}$', right: '$30\text{ min}$ ($0{,}5\text{ h}$)' }
 ```
 
 ```reveal
@@ -303,7 +303,7 @@ prompt: 'Pociąg pokonał trasę o długości 270 km w czasie 3 godzin ze stał�
 hint: 'W punkcie a) podziel drogę przez czas. W punkcie b) zamień 45 minut na $\frac{3}{4}$ godziny.'
 answer: |-
   - a) Prędkość pociągu: $v = 270 : 3 = 90\text{ km/h}$.
-  - b) $45\text{ min} = \frac{3}{4}\text{ h}$. Ponieważ w godzinę pociąg przejeżdża $90\text{ km}$, to w ćwierć godziny przejedzie $90 : 4 = 22,5\text{ km}$, a w trzy kwadranse: $3 \cdot 22,5 = 67,5\text{ km}$ (można też policzyć: $90 \cdot 0,75 = 67,5\text{ km}$).
+  - b) $45\text{ min} = \frac{3}{4}\text{ h}$. Ponieważ w godzinę pociąg przejeżdża $90\text{ km}$, to w ćwierć godziny przejedzie $90 : 4 = 22{,}5\text{ km}$, a w trzy kwadranse: $3 \cdot 22{,}5 = 67{,}5\text{ km}$ (można też policzyć: $90 \cdot 0{,}75 = 67{,}5\text{ km}$).
 ```
 
 ```reveal
@@ -342,7 +342,7 @@ questions:
       - text: '$120\text{ km}$'
         correct: true
       - text: '$104\text{ km}$'
-        feedback: 'Uważaj! $1\text{ h } 30\text{ min}$ to $1,5\text{ h}$, a nie $1,3\text{ h}$! Policz $80 \cdot 1,5$.'
+        feedback: 'Uważaj! $1\text{ h } 30\text{ min}$ to $1{,}5\text{ h}$, a nie $1{,}3\text{ h}$! Policz $80 \cdot 1{,}5$.'
       - text: '$80\text{ km}$'
       - text: '$160\text{ km}$'
     explanation: 'W pierwszą godzinę autobus pokona $80\text{ km}$, a w kolejne pół godziny połowę z tego ($40\text{ km}$). Razem $80 + 40 = 120\text{ km}$.'
@@ -357,13 +357,13 @@ questions:
     explanation: '$v = s : t = 36 : 2 = 18\text{ km/h}$.'
   - question: 'Dźwięk w powietrzu biegnie z prędkością około $340\text{ m/s}$. Jak daleko dotrze grzmot burzy w ciągu $5\text{ sekund}$?'
     options:
-      - text: '$1700\text{ m}$ ($1,7\text{ km}$)'
+      - text: '$1700\text{ m}$ ($1{,}7\text{ km}$)'
         correct: true
       - text: '$68\text{ m}$'
         feedback: 'Skoro w jedną sekundę dźwięk pokonuje $340\text{ m}$, to w $5$ sekund pokona pięć razy większą drogę!'
       - text: '$345\text{ m}$'
       - text: '$1500\text{ m}$'
-    explanation: 'Jednostki się zgadzają ($\text{m/s}$ i $\text{s}$), więc mnożymy: $s = 340 \cdot 5 = 1700\text{ m} = 1,7\text{ km}$.'
+    explanation: 'Jednostki się zgadzają ($\text{m/s}$ i $\text{s}$), więc mnożymy: $s = 340 \cdot 5 = 1700\text{ m} = 1{,}7\text{ km}$.'
   - question: 'Samochód jedzie z prędkością $60\text{ km/h}$. Ile minut zajmie mu przejechanie $20\text{ km}$?'
     options:
       - text: '$20\text{ minut}$'
@@ -382,12 +382,12 @@ questions:
       - text: '$36\text{ km/h}$'
         feedback: '$36\text{ km/h}$ odpowiada prędkości $10\text{ m/s}$, a tutaj mamy dwa razy szybciej.'
       - text: '$120\text{ km/h}$'
-    explanation: 'Skoro $1\text{ m/s} = 3,6\text{ km/h}$, to $20\text{ m/s} = 20 \cdot 3,6 = 72\text{ km/h}$ (w godzinę $20 \cdot 3600 = 72\,000\text{ m} = 72\text{ km}$).'
+    explanation: 'Skoro $1\text{ m/s} = 3{,}6\text{ km/h}$, to $20\text{ m/s} = 20 \cdot 3{,}6 = 72\text{ km/h}$ (w godzinę $20 \cdot 3600 = 72\,000\text{ m} = 72\text{ km}$).'
 ```
 
 ## Podsumowanie
 
 - **Prędkość** informuje, jaką drogę pokonujesz w jednej jednostce czasu: `km/h` to kilometry w 1 godzinę, a `m/s` to metry w 1 sekundę.
 - Trzy powiązane wzory ruchu ze stałą prędkością: **$s = v \cdot t$** (droga), **$v = s : t$** (prędkość) oraz **$t = s : v$** (czas).
-- Zawsze dbaj o **zgodność jednostek**: dla `km/h` zamieniaj minuty na ułamki godziny ($15\text{ min} = \frac{1}{4}\text{ h}$, $30\text{ min} = 0,5\text{ h}$, $45\text{ min} = 0,75\text{ h}$).
-- Przeliczanie między `m/s` a `km/h` wynika z $1\text{ h} = 3600\text{ s}$ i $1\text{ km} = 1000\text{ m}$, skąd **$1\text{ m/s} = 3,6\text{ km/h}$** (np. $5\text{ m/s} = 18\text{ km/h}$, $10\text{ m/s} = 36\text{ km/h}$).
+- Zawsze dbaj o **zgodność jednostek**: dla `km/h` zamieniaj minuty na ułamki godziny ($15\text{ min} = \frac{1}{4}\text{ h}$, $30\text{ min} = 0{,}5\text{ h}$, $45\text{ min} = 0{,}75\text{ h}$).
+- Przeliczanie między `m/s` a `km/h` wynika z $1\text{ h} = 3600\text{ s}$ i $1\text{ km} = 1000\text{ m}$, skąd **$1\text{ m/s} = 3{,}6\text{ km/h}$** (np. $5\text{ m/s} = 18\text{ km/h}$, $10\text{ m/s} = 36\text{ km/h}$).

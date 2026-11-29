@@ -180,7 +180,7 @@ questions:
       - text: '26,45 zł'
         feedback: 'Od 65 gr do 100 gr brakuje 35 gr ($65 + 35 = 100$).'
       - text: '27,45 zł'
-    explanation: 'Trik kasjera: $23,65 \to 24,00$ (+35 gr), $24,00 \to 50,00$ (+26 zł). Razem 26,35 zł.'
+    explanation: 'Trik kasjera: $23{,}65 \to 24{,}00$ (+35 gr), $24{,}00 \to 50{,}00$ (+26 zł). Razem 26,35 zł.'
   - question: 'Zaznacz wszystkie zdania prawdziwe.'
     multiple: true
     options:
@@ -206,10 +206,10 @@ prompt: |
 hint: 'W pierwszej części policz najpierw łączny koszt biletów w jedną stronę, a potem pomnóż przez 2. W drugiej części policz czas od 10:15 do 16:50.'
 answer: |
   **1. Koszt biletów:**
-  - Dwoje dorosłych w jedną stronę: $2 \cdot 24,50\text{ zł} = 49,00\text{ zł}$.
-  - Dwoje dzieci w jedną stronę: $2 \cdot 15,40\text{ zł} = 30,80\text{ zł}$.
-  - Cała rodzina w jedną stronę: $49,00 + 30,80 = 79,80\text{ zł}$.
-  - W obie strony: $2 \cdot 79,80\text{ zł} = \mathbf{159,60\text{ zł}}$.
+  - Dwoje dorosłych w jedną stronę: $2 \cdot 24{,}50\text{ zł} = 49{,}00\text{ zł}$.
+  - Dwoje dzieci w jedną stronę: $2 \cdot 15{,}40\text{ zł} = 30{,}80\text{ zł}$.
+  - Cała rodzina w jedną stronę: $49{,}00 + 30{,}80 = 79{,}80\text{ zł}$.
+  - W obie strony: $2 \cdot 79{,}80\text{ zł} = \mathbf{159{,}60\text{ zł}}$.
 
   **2. Czas spędzony w mieście:**
   Od 10:15 do 16:15 mija 6 godzin, a od 16:15 do 16:50 jeszcze 35 minut. Razem rodzina ma na zwiedzanie **6 godzin i 35 minut**.
@@ -220,9 +220,9 @@ title: Zadanie z rozumowaniem 2 – luty w skarbonce
 prompt: 'Każdego dnia lutego wrzucasz do skarbonki jedną monetę 2 zł i jedną monetę 50 gr. Ile pieniędzy uzbierasz przez cały luty w roku 2026, a ile w roku 2028? Wyjaśnij, skąd bierze się różnica.'
 hint: 'Sprawdź najpierw, który z tych lat jest rokiem przestępnym! Codziennie odkładasz 2,50 zł.'
 answer: |
-  Codziennie odkładasz $2,50\text{ zł}$.
-  - Rok **2026** jest zwykły, więc luty ma **28 dni**: $28 \cdot 2,50\text{ zł} = 28 \cdot 2\text{ zł} + 28 \cdot 0,50\text{ zł} = 56\text{ zł} + 14\text{ zł} = \mathbf{70,00\text{ zł}}$.
-  - Rok **2028** dzieli się przez 4, więc jest **przestępny** i luty ma **29 dni**: $70,00\text{ zł} + 2,50\text{ zł} = \mathbf{72,50\text{ zł}}$.
+  Codziennie odkładasz $2{,}50\text{ zł}$.
+  - Rok **2026** jest zwykły, więc luty ma **28 dni**: $28 \cdot 2{,}50\text{ zł} = 28 \cdot 2\text{ zł} + 28 \cdot 0{,}50\text{ zł} = 56\text{ zł} + 14\text{ zł} = \mathbf{70{,}00\text{ zł}}$.
+  - Rok **2028** dzieli się przez 4, więc jest **przestępny** i luty ma **29 dni**: $70{,}00\text{ zł} + 2{,}50\text{ zł} = \mathbf{72{,}50\text{ zł}}$.
 
   W 2028 roku uzbierasz o **2,50 zł więcej** dzięki dodatkowemu dniu 29 lutego!
 ```

@@ -9,6 +9,7 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 ## [0.5.1] – 2026-11-29
 
 ### Poprawiono
+- „Światło, którego nie widać”: podczerwień wysyła każde ciało – tym silniej, im jest cieplejsze (było: „każde ciepłe ciało”), 4 miejsca.
 - Opis rozdziału „Pole, fala, foton” (spis treści): usunięto zdanie z kodami wymagań („Wymagania do wyboru 2.p1.1 i 2.p1.3.”).
 - „Sprawdzian: jak badamy świat”: z tytułów pięciu zadań, zapowiedzi testu i tytułu testu usunięto kody wymagań (7 miejsc).
 - „Foton: światło w porcjach”: w scenie fotonu i elektronu energia czerwonego fotonu „zwiększa energię wewnętrzną metalu, czyli lekko go ogrzewa” (było: „zamienia się w ciepło metalu” – sprzeczne z definicją ciepła).

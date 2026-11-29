@@ -569,6 +569,12 @@
 .prose .katex-display > .katex {
   font-size: 1.5em;
 }
+/* telefon: wzór wyświetlany mniejszy, żeby typowe obliczenie mieściło się bez przewijania w bok */
+@media (max-width: 560px) {
+  .prose .katex-display > .katex {
+    font-size: 1.2em;
+  }
+}
 .quiz-option .katex,
 .flashcard .katex,
 .reveal .katex {

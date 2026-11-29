@@ -26,23 +26,23 @@ Zespół klasowy zebrał prawdziwie wyglądające cenniki od przewoźników, z m
 
 | Opcja transportu | Sposób rozliczenia | Cena z oferty | Koszt na 1 ucznia (przy 24 osobach) | Uwagi |
 |---|---|---:|---:|---|
-| **Autokar szkolny** | za cały pojazd | 840,00 zł | $840 : 24 = \mathbf{35,00\text{ zł}}$ | Jedzie prosto pod drzwi muzeum. |
+| **Autokar szkolny** | za cały pojazd | 840,00 zł | $840 : 24 = \mathbf{35{,}00\text{ zł}}$ | Jedzie prosto pod drzwi muzeum. |
 | **Pociąg regionalny (oferta grupowa)** | za każdego ucznia | 25,00 zł / os. | **25,00 zł** | Łącznie $600\text{ zł}$; ze stacji 15 min spaceru. |
 
 ### 2. Atrakcje
 
 | Opcja biletów | Co zawiera? | Cena z oferty | Koszt dla 24 uczniów | Koszt na 1 ucznia |
 |---|---|---|---:|---:|
-| **Bilety osobne** | Centrum Nauki (`28 zł`) + warsztaty (`14 zł`) + kolejka parkowa (`10 zł`) | $52,00\text{ zł}$ / os. | 1248,00 zł | **52,00 zł** |
-| **Pakiet „Odkrywca” + przewodnik** | Centrum Nauki + warsztaty w pakiecie (`34 zł` / os.) + przewodnik po parku (`120 zł` za całą grupę) | `34 zł` / os. + `120 zł` | $816 + 120 = \mathbf{936,00\text{ zł}}$ | $34 + 5 = \mathbf{39,00\text{ zł}}$ |
+| **Bilety osobne** | Centrum Nauki (`28 zł`) + warsztaty (`14 zł`) + kolejka parkowa (`10 zł`) | $52{,}00\text{ zł}$ / os. | 1248,00 zł | **52,00 zł** |
+| **Pakiet „Odkrywca” + przewodnik** | Centrum Nauki + warsztaty w pakiecie (`34 zł` / os.) + przewodnik po parku (`120 zł` za całą grupę) | `34 zł` / os. + `120 zł` | $816 + 120 = \mathbf{936{,}00\text{ zł}}$ | $34 + 5 = \mathbf{39{,}00\text{ zł}}$ |
 
 ### 3. Posiłek i rezerwa
 
 | Opcja | Cena na 1 ucznia | Koszt dla 24 uczniów |
 |---|---:|---:|
-| **Restauracja przy muzeum** (zestaw dwudaniowy) | 29,50 zł | $24 \cdot 29,50 = \mathbf{708,00\text{ zł}}$ |
-| **Bar grupowy** (zupa + drugie danie + kompot) | 19,50 zł | $24 \cdot 19,50 = \mathbf{468,00\text{ zł}}$ |
-| **Rezerwa na lody lub nieprzewidziane wydatki** (opcjonalnie) | 5,00 zł | $24 \cdot 5,00 = \mathbf{120,00\text{ zł}}$ |
+| **Restauracja przy muzeum** (zestaw dwudaniowy) | 29,50 zł | $24 \cdot 29{,}50 = \mathbf{708{,}00\text{ zł}}$ |
+| **Bar grupowy** (zupa + drugie danie + kompot) | 19,50 zł | $24 \cdot 19{,}50 = \mathbf{468{,}00\text{ zł}}$ |
+| **Rezerwa na lody lub nieprzewidziane wydatki** (opcjonalnie) | 5,00 zł | $24 \cdot 5{,}00 = \mathbf{120{,}00\text{ zł}}$ |
 
 ## Porównujemy trzy gotowe warianty budżetu
 
@@ -114,7 +114,7 @@ Zobacz, jak klasa IVc zestawiła trzy propozycje w jednej tabeli:
 
 ## Kalkulator to pomocnik, nie wyrocznia!
 
-W prawdziwych projektach takich jak budżet wycieczki mamy wiele dużych liczb i cen z groszami (np. $24 \cdot 29,50\text{ zł}$ albo dzielenie $840 : 24$). W takich sytuacjach **warto użyć kalkulatora** – dzięki niemu skupiasz się na planowaniu i porównywaniu ofert, zamiast tracić pół godziny na żmudne słupki.
+W prawdziwych projektach takich jak budżet wycieczki mamy wiele dużych liczb i cen z groszami (np. $24 \cdot 29{,}50\text{ zł}$ albo dzielenie $840 : 24$). W takich sytuacjach **warto użyć kalkulatora** – dzięki niemu skupiasz się na planowaniu i porównywaniu ofert, zamiast tracić pół godziny na żmudne słupki.
 
 Jest jednak jedna złota zasada, której trzymają się nawet zawodowi księgowi i inżynierowie: **zanim wciśniesz klawisz `=`, oszacuj wynik w pamięci!**
 
@@ -123,7 +123,7 @@ title: Jak mądrze korzystać z kalkulatora przy budżecie?
 steps:
   - icon: 🧠
     title: 'Krok 1: Oszacuj wynik w głowie'
-    text: 'Masz policzyć $24 \cdot 29,50\text{ zł}$. Zaokrąglij w pamięci: $29,50\text{ zł} \approx 30\text{ zł}$. Dwadzieścia cztery razy $30\text{ zł}$ to $720\text{ zł}$. Prawdziwy wynik musi być **trochę mniejszy niż 720 zł**!'
+    text: 'Masz policzyć $24 \cdot 29{,}50\text{ zł}$. Zaokrąglij w pamięci: $29{,}50\text{ zł} \approx 30\text{ zł}$. Dwadzieścia cztery razy $30\text{ zł}$ to $720\text{ zł}$. Prawdziwy wynik musi być **trochę mniejszy niż 720 zł**!'
   - icon: ⌨️
     title: 'Krok 2: Wpisz uważnie (uwaga na kropkę!)'
     text: 'Na większości kalkulatorów zamiast polskiego przecinka stoi **kropka** (`.`), więc wpisujesz `24 × 29.5`. Jeśli przypadkiem pominiesz kropkę i wstukasz `24 × 295`, dostaniesz `7080`!'
@@ -185,16 +185,16 @@ title: Zadanie projektowe 2 – test choroby (20 zamiast 24 uczniów)
 prompt: 'Sprawdź Wariant 2 (Autokar 840 zł + Pakiet 34 zł/os. + Przewodnik 120 zł + Bar 19,50 zł/os.) oraz Wariant 3 (Pociąg 25 zł/os. + Pakiet 34 zł/os. + Przewodnik 120 zł + Bar 19,50 zł/os. + rezerwa 5 zł/os.), gdy na wycieczkę pojedzie tylko 20 uczniów. Który z nich nadal zmieści się w limicie 95 zł na osobę?'
 hint: Koszty za całą grupę (autokar 840 zł i przewodnik 120 zł) podziel przez 20 zamiast przez 24! Koszty za osobę pozostają bez zmian.
 answer: |-
-  Przy 20 osobach przewodnik kosztuje $120 : 20 = 6,00\text{ zł}$ na osobę, a autokar $840 : 20 = 42,00\text{ zł}$ na osobę.  
-  - **Wariant 2:** $42,00 + 34,00 + 6,00 + 19,50 = \mathbf{101,50\text{ zł}}$ – przekracza limit o $6,50\text{ zł}$!  
-  - **Wariant 3:** $25,00 + 34,00 + 6,00 + 19,50 + 5,00 = \mathbf{89,50\text{ zł}}$ – **nadal bezpiecznie mieści się w limicie 95 zł**!
+  Przy 20 osobach przewodnik kosztuje $120 : 20 = 6{,}00\text{ zł}$ na osobę, a autokar $840 : 20 = 42{,}00\text{ zł}$ na osobę.  
+  - **Wariant 2:** $42{,}00 + 34{,}00 + 6{,}00 + 19{,}50 = \mathbf{101{,}50\text{ zł}}$ – przekracza limit o $6{,}50\text{ zł}$!  
+  - **Wariant 3:** $25{,}00 + 34{,}00 + 6{,}00 + 19{,}50 + 5{,}00 = \mathbf{89{,}50\text{ zł}}$ – **nadal bezpiecznie mieści się w limicie 95 zł**!
 ```
 
 ```reveal
 title: Zadanie projektowe 3 – złap błąd z kalkulatora!
 prompt: 'Staś liczył na kalkulatorze koszt 24 zestawów obiadowych w barze po 19,50 zł. Na ekranie wyskoczyło mu `4680`. Zanim spojrzysz w kalkulator, oszacuj wynik w pamięci i wyjaśnij, jaką pomyłkę zrobił Staś podczas wpisywania.'
 hint: Zaokrąglij 19,50 zł do 20 zł i pomnóż w głowie przez 24.
-answer: 'Szacunek: $19,50\text{ zł} \approx 20\text{ zł}$, więc $24 \cdot 20\text{ zł} = \mathbf{480\text{ zł}}$. Wynik Stasia (`4680`) jest aż **10 razy za duży**! Staś najprawdopodobniej zapomniał o kropce dziesiętnej i wpisał `24 × 195` zamiast `24 × 19.5` (poprawny wynik to **468,00 zł**).'
+answer: 'Szacunek: $19{,}50\text{ zł} \approx 20\text{ zł}$, więc $24 \cdot 20\text{ zł} = \mathbf{480\text{ zł}}$. Wynik Stasia (`4680`) jest aż **10 razy za duży**! Staś najprawdopodobniej zapomniał o kropce dziesiętnej i wpisał `24 × 195` zamiast `24 × 19.5` (poprawny wynik to **468,00 zł**).'
 ```
 
 ## Sprawdź się przed podjęciem decyzji
@@ -221,7 +221,7 @@ questions:
       - text: '640 zł'
         feedback: 640 zł to łączny koszt pakietu dla 20 osób, a pytanie brzmi, ile zaoszczędzą.
     explanation: 'Osobno: $22 + 15 = 37\text{ zł}$. Oszczędność na osobie: $37 - 32 = 5\text{ zł}$. Dla 20 uczniów: $20 \cdot 5 = 100\text{ zł}$.'
-  - question: Jak najbezpieczniej oszacować wynik działania $24 \cdot 39,50\text{ zł}$ przed użyciem kalkulatora?
+  - question: Jak najbezpieczniej oszacować wynik działania $24 \cdot 39{,}50\text{ zł}$ przed użyciem kalkulatora?
     options:
       - text: 'Zaokrąglić 39,50 do 40 i policzyć w pamięci: 24 · 40 = 960 zł.'
         correct: true

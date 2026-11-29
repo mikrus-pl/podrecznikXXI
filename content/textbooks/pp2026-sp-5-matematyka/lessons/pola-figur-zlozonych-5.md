@@ -203,17 +203,17 @@ pairs:
 ```reveal
 title: Zadanie 1 – strzałka kierunkowa na boisku
 prompt: |
-  Antek maluje białą strzałkę kierunkową na asfaltowym placu. Strzałka składa się z prostokątnego trzonu o długości $2\text{ m}$ i szerokości $0,6\text{ m}$ oraz doklejonego na jego końcu trójkątnego grotu. Podstawa trójkąta ma szerokość $1,4\text{ m}$, a jego wysokość (od końca trzonu do czubka strzałki) wynosi $1\text{ m}$. Jakie jest łączne pole strzałki?
+  Antek maluje białą strzałkę kierunkową na asfaltowym placu. Strzałka składa się z prostokątnego trzonu o długości $2\text{ m}$ i szerokości $0{,}6\text{ m}$ oraz doklejonego na jego końcu trójkątnego grotu. Podstawa trójkąta ma szerokość $1{,}4\text{ m}$, a jego wysokość (od końca trzonu do czubka strzałki) wynosi $1\text{ m}$. Jakie jest łączne pole strzałki?
 hint: Podziel strzałkę dokładnie w miejscu styku trzonu z grotem. Dostaniesz prostokąt i trójkąt!
 answer: |
   1. Pole prostokątnego trzonu:
-  $$P_1 = 2\text{ m} \cdot 0,6\text{ m} = 1,2\text{ m}^2$$
+  $$P_1 = 2\text{ m} \cdot 0{,}6\text{ m} = 1{,}2\text{ m}^2$$
 
   2. Pole trójkątnego grotu:
-  $$P_2 = \frac{1,4\text{ m} \cdot 1\text{ m}}{2} = 0,7\text{ m}^2$$
+  $$P_2 = \frac{1{,}4\text{ m} \cdot 1\text{ m}}{2} = 0{,}7\text{ m}^2$$
 
   3. Łączne pole strzałki:
-  $$P = 1,2\text{ m}^2 + 0,7\text{ m}^2 = \mathbf{1,9\text{ m}^2}$$
+  $$P = 1{,}2\text{ m}^2 + 0{,}7\text{ m}^2 = \mathbf{1{,}9\text{ m}^2}$$
 ```
 
 ```reveal
@@ -236,7 +236,7 @@ answer: |
   $$P = 600\text{ m}^2 + 360\text{ m}^2 = \mathbf{960\text{ m}^2}$$
 
   4. Zamiana na ary ($1\text{ a} = 100\text{ m}^2$):
-  $$960\text{ m}^2 = \mathbf{9,6\text{ a}}$$
+  $$960\text{ m}^2 = \mathbf{9{,}6\text{ a}}$$
 ```
 
 ```reveal

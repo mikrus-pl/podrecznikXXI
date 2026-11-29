@@ -26,9 +26,9 @@ steps:
   - icon: 🍫
     text: 'Zrób jeszcze jeden krok w prawo za jedność. Dzielimy jedną całą tabliczkę czekolady na **10 równych pasków**. Jeden pasek to jedna dziesiąta: $\frac{1}{10}$.'
   - icon: 📍
-    text: 'Żeby wszyscy wiedzieli, gdzie kończą się całe jedności, a zaczynają kawałki mniejsze od 1, stawiamy **przecinek**. Jeden pasek zapisujemy krótko: **$0,1$**.'
+    text: 'Żeby wszyscy wiedzieli, gdzie kończą się całe jedności, a zaczynają kawałki mniejsze od 1, stawiamy **przecinek**. Jeden pasek zapisujemy krótko: **$0{,}1$**.'
   - icon: 🟩
-    text: 'A gdy każdy pasek podzielimy jeszcze na **10 małych kostek**, cała tabliczka ma już **100 równych kostek**. Jedna kostka to jedna setna: $\frac{1}{100}$, czyli **$0,01$**.'
+    text: 'A gdy każdy pasek podzielimy jeszcze na **10 małych kostek**, cała tabliczka ma już **100 równych kostek**. Jedna kostka to jedna setna: $\frac{1}{100}$, czyli **$0{,}01$**.'
   - title: Wniosek
     text: 'Przecinek oddziela **całości** (po lewej) od **części ułamkowych** (po prawej). Pierwsza cyfra po przecinku to **części dziesiąte**, a druga to **części setne**.'
 done: Rozumiem!
@@ -92,20 +92,20 @@ parts:
     text: 'Ta sama liczba zapisana z kreską ułamkową: paski liczymy w dziesiątych, kostki w setnych.'
 ```
 
-Wyobraź sobie dużą czekoladę w kształcie kwadratu podzielonego na $10 \cdot 10 = 100$ małych kostek. Cała kwadratowa tabliczka to **1 całość**. Jeden długi pasek z 10 kostek to **1 część dziesiąta** ($0,1$). Jedna pojedyncza kosteczka to **1 część setna** ($0,01$).
+Wyobraź sobie dużą czekoladę w kształcie kwadratu podzielonego na $10 \cdot 10 = 100$ małych kostek. Cała kwadratowa tabliczka to **1 całość**. Jeden długi pasek z 10 kostek to **1 część dziesiąta** ($0{,}1$). Jedna pojedyncza kosteczka to **1 część setna** ($0{,}01$).
 
-Popatrz, jak w tabeli rzędów zapisujemy liczbę **$23,47$**:
+Popatrz, jak w tabeli rzędów zapisujemy liczbę **$23{,}47$**:
 
 | dziesiątki | jedności | , | części dziesiąte | części setne |
 |---|---|---|---|---|
 | 2 | 3 | , | 4 | 7 |
 
-Co oznacza każda z cyfr liczby $23,47$?
+Co oznacza każda z cyfr liczby $23{,}47$?
 
 - **2** dziesiątki $= 20$,
 - **3** jedności $= 3$,
-- **4** części dziesiąte $= \frac{4}{10} = 0,4$ (cztery paski),
-- **7** części setnych $= \frac{7}{100} = 0,07$ (siedem małych kostek).
+- **4** części dziesiąte $= \frac{4}{10} = 0{,}4$ (cztery paski),
+- **7** części setnych $= \frac{7}{100} = 0{,}07$ (siedem małych kostek).
 
 Razem mamy $23$ całości i $47$ małych kostek ze stu, czyli czytamy: **dwadzieścia trzy całe i czterdzieści siedem setnych** (albo krótko: dwadzieścia trzy i czterdzieści siedem setnych).
 
@@ -118,41 +118,41 @@ Zasada czytania jest bardzo prosta: najpierw czytamy to, co stoi **przed przecin
 
 | zapis | ile cyfr po przecinku | jak czytamy |
 |---|---|---|
-| $0,3$ | 1 | zero całych i trzy dziesiąte (trzy dziesiąte) |
-| $1,7$ | 1 | jedna cała i siedem dziesiątych |
-| $0,05$ | 2 | pięć setnych |
-| $0,28$ | 2 | dwadzieścia osiem setnych |
-| $4,09$ | 2 | cztery całe i dziewięć setnych |
-| $12,60$ | 2 | dwanaście całych i sześćdziesiąt setnych |
+| $0{,}3$ | 1 | zero całych i trzy dziesiąte (trzy dziesiąte) |
+| $1{,}7$ | 1 | jedna cała i siedem dziesiątych |
+| $0{,}05$ | 2 | pięć setnych |
+| $0{,}28$ | 2 | dwadzieścia osiem setnych |
+| $4{,}09$ | 2 | cztery całe i dziewięć setnych |
+| $12{,}60$ | 2 | dwanaście całych i sześćdziesiąt setnych |
 
 ```callout
 kind: uwaga
 title: Zero w środku ma pilnować miejsca!
-text: 'Popatrz na liczby **$0,5$** i **$0,05$**. W $0,5$ piątka stoi zaraz po przecinku, więc oznacza 5 pasków (pięć dziesiątych). W $0,05$ na miejscu części dziesiątych stoi **0** (zero pasków!), a piątka oznacza 5 malutkich kostek (pięć setnych). Zera między przecinkiem a cyfrą **nie wolno opuścić**!'
+text: 'Popatrz na liczby **$0{,}5$** i **$0{,}05$**. W $0{,}5$ piątka stoi zaraz po przecinku, więc oznacza 5 pasków (pięć dziesiątych). W $0{,}05$ na miejscu części dziesiątych stoi **0** (zero pasków!), a piątka oznacza 5 malutkich kostek (pięć setnych). Zera między przecinkiem a cyfrą **nie wolno opuścić**!'
 ```
 
 ## Magiczne zera na samym końcu
 
 A co z zerem na **samym końcu** po przecinku? Sprawdź na kwadratowej czekoladzie z 100 kostek!
 
-- Maja wzięła **4 długie paski** po 10 kostek, czyli $0,4$ czekolady.
-- Kacper wziął **40 pojedynczych kostek** ze stu, czyli $0,40$ czekolady.
+- Maja wzięła **4 długie paski** po 10 kostek, czyli $0{,}4$ czekolady.
+- Kacper wziął **40 pojedynczych kostek** ze stu, czyli $0{,}40$ czekolady.
 
 Kto dostał więcej? Oboje dostali **dokładnie tyle samo**! Bo 4 paski po 10 kostek to właśnie 40 kostek. Zatem:
 
-$$0,4 = 0,40$$
+$$0{,}4 = 0{,}40$$
 
-Tak samo działa to z całościami: $3 = 3,0 = 3,00$. Gdy na cenie widnieje **4,50 zł**, oznacza to dokładnie tyle samo, co **4,5 zł** – czyli 4 złote i 50 groszy.
+Tak samo działa to z całościami: $3 = 3{,}0 = 3{,}00$. Gdy na cenie widnieje **4,50 zł**, oznacza to dokładnie tyle samo, co **4,5 zł** – czyli 4 złote i 50 groszy.
 
 ```callout
 kind: zapamietaj
-text: 'Zera na **samym końcu** po przecinku można dopisywać albo skreślać bez zmiany wartości liczby: $0,7 = 0,70$, $2,50 = 2,5$, $6 = 6,00$. Nigdy jednak nie skreślaj zera, które stoi **przed** inną cyfrą (np. w $0,07$) ani w liczbie całkowitej (np. w $70$)!'
+text: 'Zera na **samym końcu** po przecinku można dopisywać albo skreślać bez zmiany wartości liczby: $0{,}7 = 0{,}70$, $2{,}50 = 2{,}5$, $6 = 6{,}00$. Nigdy jednak nie skreślaj zera, które stoi **przed** inną cyfrą (np. w $0{,}07$) ani w liczbie całkowitej (np. w $70$)!'
 ```
 
 ```callout
 kind: ciekawostka
 title: Przecinek czy kropka?
-text: 'W Polsce i w większości krajów Europy piszemy w ułamkach **przecinek** ($3,5$). W krajach anglojęzycznych, na wielu kalkulatorach i w językach programowania używa się **kropki** (`3.5`). Dlatego na ekranie kalkulatora liczba $4,25$ pojawi się jako `4.25` – pamiętaj, żeby w zeszycie zapisać ją z przecinkiem!'
+text: 'W Polsce i w większości krajów Europy piszemy w ułamkach **przecinek** ($3{,}5$). W krajach anglojęzycznych, na wielu kalkulatorach i w językach programowania używa się **kropki** (`3.5`). Dlatego na ekranie kalkulatora liczba $4{,}25$ pojawi się jako `4.25` – pamiętaj, żeby w zeszycie zapisać ją z przecinkiem!'
 ```
 
 ## Twoja kolej
@@ -171,16 +171,16 @@ pairs:
 
 ```reveal
 title: Zadanie 1 – wartość cyfry
-prompt: 'Wypisz wartość każdej cyfry w liczbie $14,08$. Ile w niej jest dziesiątek, jedności, części dziesiątych i części setnych?'
+prompt: 'Wypisz wartość każdej cyfry w liczbie $14{,}08$. Ile w niej jest dziesiątek, jedności, części dziesiątych i części setnych?'
 hint: 'Wpisz liczbę w myślach do tabeli: przed przecinkiem stoją dziesiątki i jedności, po przecinku części dziesiąte i setne.'
-answer: 'W liczbie $14,08$ mamy: **1** dziesiątkę ($10$), **4** jedności ($4$), **0** części dziesiątych ($0$) oraz **8** części setnych ($0,08$). Można zapisać rozkład: $14,08 = 10 + 4 + 0,08$.'
+answer: 'W liczbie $14{,}08$ mamy: **1** dziesiątkę ($10$), **4** jedności ($4$), **0** części dziesiątych ($0$) oraz **8** części setnych ($0{,}08$). Można zapisać rozkład: $14{,}08 = 10 + 4 + 0{,}08$.'
 ```
 
 ```reveal
 title: Zadanie 2 – zagadki z zerami
-prompt: 'Które zera w liczbach $0,50$, $3,05$, $20,40$, $0,08$ można skreślić bez zmiany wartości liczby? Zapisz każdą z tych liczb najkrócej, jak się da.'
+prompt: 'Które zera w liczbach $0{,}50$, $3{,}05$, $20{,}40$, $0{,}08$ można skreślić bez zmiany wartości liczby? Zapisz każdą z tych liczb najkrócej, jak się da.'
 hint: 'Wolno skreślić wyłącznie zera stojące na samym końcu po przecinku.'
-answer: 'W $0,50$ skreślamy ostatnie zero i otrzymujemy **$0,5$**. W $3,05$ zero stoi przed piątką, więc **nie wolno** go skreślić (zostaje $3,05$). W $20,40$ skreślamy tylko zero za czwórką (zera w $20$ nie ruszamy!) i mamy **$20,4$**. W $0,08$ nie wolno skreślić żadnego zera (zostaje $0,08$).'
+answer: 'W $0{,}50$ skreślamy ostatnie zero i otrzymujemy **$0{,}5$**. W $3{,}05$ zero stoi przed piątką, więc **nie wolno** go skreślić (zostaje $3{,}05$). W $20{,}40$ skreślamy tylko zero za czwórką (zera w $20$ nie ruszamy!) i mamy **$20{,}4$**. W $0{,}08$ nie wolno skreślić żadnego zera (zostaje $0{,}08$).'
 ```
 
 ## Sprawdź się
@@ -190,15 +190,15 @@ title: Pięć pytań o zapis dziesiętny
 questions:
   - question: 'Jak zapisać cyframi liczbę „trzy całe i cztery setne”?'
     options:
-      - text: '$3,04$'
+      - text: '$3{,}04$'
         correct: true
-      - text: '$3,4$'
-        feedback: '$3,4$ to trzy całe i cztery dziesiąte, a szukamy czterech setnych.'
-      - text: '$3,40$'
-        feedback: '$3,40$ to trzy całe i czterdzieści setnych.'
-      - text: '$0,34$'
+      - text: '$3{,}4$'
+        feedback: '$3{,}4$ to trzy całe i cztery dziesiąte, a szukamy czterech setnych.'
+      - text: '$3{,}40$'
+        feedback: '$3{,}40$ to trzy całe i czterdzieści setnych.'
+      - text: '$0{,}34$'
         feedback: 'Przed przecinkiem mają być 3 całości.'
-  - question: 'Co oznacza cyfra $6$ w liczbie $8,26$?'
+  - question: 'Co oznacza cyfra $6$ w liczbie $8{,}26$?'
     options:
       - text: '6 części setnych'
         correct: true
@@ -207,37 +207,37 @@ questions:
       - text: '6 jedności'
         feedback: 'Cyfra 6 stoi po prawej stronie przecinka, więc oznacza część mniejszą od 1.'
       - text: '60 części setnych'
-  - question: 'Która z poniższych liczb jest równa $1,8$?'
+  - question: 'Która z poniższych liczb jest równa $1{,}8$?'
     options:
-      - text: '$1,80$'
+      - text: '$1{,}80$'
         correct: true
-      - text: '$1,08$'
-        feedback: '$1,08$ to 1 całość i 8 setnych, a $1,8$ to 1 całość i 80 setnych.'
-      - text: '$18,0$'
+      - text: '$1{,}08$'
+        feedback: '$1{,}08$ to 1 całość i 8 setnych, a $1{,}8$ to 1 całość i 80 setnych.'
+      - text: '$18{,}0$'
         feedback: 'Tutaj całości jest 18, a nie 1.'
-      - text: '$0,18$'
-    explanation: 'Dopisanie zera na samym końcu po przecinku nie zmienia wartości liczby: $1,8 = 1,80$.'
-  - question: 'Jak przeczytać liczbę $0,09$?'
+      - text: '$0{,}18$'
+    explanation: 'Dopisanie zera na samym końcu po przecinku nie zmienia wartości liczby: $1{,}8 = 1{,}80$.'
+  - question: 'Jak przeczytać liczbę $0{,}09$?'
     options:
       - text: 'dziewięć setnych'
         correct: true
       - text: 'dziewięć dziesiątych'
         feedback: 'Po przecinku są dwie cyfry, więc to części setne.'
       - text: 'dziewięćdziesiąt setnych'
-        feedback: 'Dziewięćdziesiąt setnych zapisujemy jako $0,90$.'
+        feedback: 'Dziewięćdziesiąt setnych zapisujemy jako $0{,}90$.'
       - text: 'zero i dziewięć całych'
-  - question: 'Zaznacz wszystkie zapisy oznaczające dokładnie tę samą liczbę co $5,2$.'
+  - question: 'Zaznacz wszystkie zapisy oznaczające dokładnie tę samą liczbę co $5{,}2$.'
     multiple: true
     options:
-      - text: '$5,20$'
+      - text: '$5{,}20$'
         correct: true
       - text: '$5$ całych i $2$ dziesiąte'
         correct: true
       - text: '$5$ całych i $20$ setnych'
         correct: true
-      - text: '$5,02$'
-        feedback: '$5,02$ to pięć całych i dwie setne – dużo mniej niż dwadzieścia setnych.'
-      - text: '$52,0$'
+      - text: '$5{,}02$'
+        feedback: '$5{,}02$ to pięć całych i dwie setne – dużo mniej niż dwadzieścia setnych.'
+      - text: '$52{,}0$'
         feedback: 'To pięćdziesiąt dwa całe.'
 ```
 
@@ -245,5 +245,5 @@ questions:
 
 - **Przecinek dziesiętny** oddziela całości (po lewej stronie) od części mniejszych od jedności (po prawej).
 - Pierwsza cyfra po przecinku oznacza **części dziesiąte** ($\frac{1}{10}$), a druga **części setne** ($\frac{1}{100}$).
-- Zera stojącego między przecinkiem a cyfrą (np. w $0,05$) **nie wolno** pomijać, bo pilnuje ono pustego rzędu.
-- Zera na **samym końcu** po przecinku można dopisywać i skreślać bez zmiany liczby: $0,6 = 0,60$, $4 = 4,00$.
+- Zera stojącego między przecinkiem a cyfrą (np. w $0{,}05$) **nie wolno** pomijać, bo pilnuje ono pustego rzędu.
+- Zera na **samym końcu** po przecinku można dopisywać i skreślać bez zmiany liczby: $0{,}6 = 0{,}60$, $4 = 4{,}00$.

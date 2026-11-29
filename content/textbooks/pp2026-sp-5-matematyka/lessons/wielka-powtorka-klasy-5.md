@@ -189,17 +189,17 @@ questions:
       - text: '$\frac{1}{3}$'
         feedback: 'Skróć uważnie: $8 : 4 = 2$ w liczniku, $9 : 3 = 3$ w mianowniku – wychodzi $\frac{2}{3}$!'
     explanation: '$\frac{3}{4} : \frac{9}{8} = \frac{3}{4} \cdot \frac{8}{9} = \frac{1}{1} \cdot \frac{2}{3} = \frac{2}{3}$.'
-  - question: 'Zadanie 3. Oblicz wartość wyrażenia $2,4 \cdot 0,5 + 1,8$.'
+  - question: 'Zadanie 3. Oblicz wartość wyrażenia $2{,}4 \cdot 0{,}5 + 1{,}8$.'
     options:
       - text: '$3$'
         correct: true
-      - text: '$13,8$'
-        feedback: 'W iloczynie $2,4 \cdot 0,5$ są łącznie dwa miejsca po przecinku: $24 \cdot 5 = 120$, więc $2,4 \cdot 0,5 = 1,20 = 1,2$!'
-      - text: '$2,1$'
-        feedback: 'Najpierw wykonaj mnożenie ($2,4 \cdot 0,5 = 1,2$), a dopiero potem dodaj $1,8$!'
-      - text: '$4,2$'
-        feedback: 'Pomnożyć przez $0,5$ to wziąć połowę: połowa z $2,4$ to $1,2$, a $1,2 + 1,8 = 3$.'
-    explanation: 'Najpierw mnożenie: $2,4 \cdot 0,5 = 1,2$. Następnie dodawanie: $1,2 + 1,8 = 3$.'
+      - text: '$13{,}8$'
+        feedback: 'W iloczynie $2{,}4 \cdot 0{,}5$ są łącznie dwa miejsca po przecinku: $24 \cdot 5 = 120$, więc $2{,}4 \cdot 0{,}5 = 1{,}20 = 1{,}2$!'
+      - text: '$2{,}1$'
+        feedback: 'Najpierw wykonaj mnożenie ($2{,}4 \cdot 0{,}5 = 1{,}2$), a dopiero potem dodaj $1{,}8$!'
+      - text: '$4{,}2$'
+        feedback: 'Pomnożyć przez $0{,}5$ to wziąć połowę: połowa z $2{,}4$ to $1{,}2$, a $1{,}2 + 1{,}8 = 3$.'
+    explanation: 'Najpierw mnożenie: $2{,}4 \cdot 0{,}5 = 1{,}2$. Następnie dodawanie: $1{,}2 + 1{,}8 = 3$.'
   - question: 'Zadanie 4. W trójkącie równoramiennym kąt przy podstawie ma miarę $65^\circ$. Jaką miarę ma kąt między ramionami tego trójkąta?'
     options:
       - text: '$50^\circ$'
@@ -296,22 +296,22 @@ answer: |
 ```reveal
 title: Zadanie otwarte 3 – skrzynka na ziarno i zimowy karmnik (4 pkt)
 prompt: |
-  Filip zbudował z drewna otwartą skrzynkę (bez wieczka) na ziarno dla ptaków o wymiarach $4\text{ dm} \times 2,5\text{ dm} \times 3\text{ dm}$ (podstawa $4\text{ dm} \times 2,5\text{ dm}$, wysokość $3\text{ dm}$).  
+  Filip zbudował z drewna otwartą skrzynkę (bez wieczka) na ziarno dla ptaków o wymiarach $4\text{ dm} \times 2{,}5\text{ dm} \times 3\text{ dm}$ (podstawa $4\text{ dm} \times 2{,}5\text{ dm}$, wysokość $3\text{ dm}$).  
   a) Ile litrów ziarna zmieści się w pełnej skrzynce?  
   b) Jakie jest pole zewnętrznej powierzchni tej otwartej skrzynki (do pomalowania lakierem)?  
-  c) Przez $5$ zimowych dni ptaki zjadały ze szkolnego karmnika kolejno: $1,2\text{ l}$, $1,5\text{ l}$, $1,8\text{ l}$, $1,4\text{ l}$ oraz $1,6\text{ l}$ ziarna. Oblicz średnie dzienne zużycie ziarna i sprawdź, na ile dni wystarczy pełna skrzynka Filipa.
-hint: '(a) Pomnóż wymiary w decymetrach ($1\text{ dm}^3 = 1\text{ l}$). (b) Policz $5$ ścian – bez górnego wieczka! (c) Pogrupuj ułamki w pełne całości: $1,2 + 1,8$ i $1,4 + 1,6$.'
+  c) Przez $5$ zimowych dni ptaki zjadały ze szkolnego karmnika kolejno: $1{,}2\text{ l}$, $1{,}5\text{ l}$, $1{,}8\text{ l}$, $1{,}4\text{ l}$ oraz $1{,}6\text{ l}$ ziarna. Oblicz średnie dzienne zużycie ziarna i sprawdź, na ile dni wystarczy pełna skrzynka Filipa.
+hint: '(a) Pomnóż wymiary w decymetrach ($1\text{ dm}^3 = 1\text{ l}$). (b) Policz $5$ ścian – bez górnego wieczka! (c) Pogrupuj ułamki w pełne całości: $1{,}2 + 1{,}8$ i $1{,}4 + 1{,}6$.'
 answer: |
-  **a) Pojemność skrzynki:** $V = 4 \cdot 2,5 \cdot 3 = 10 \cdot 3 = \mathbf{30\text{ dm}^3 = 30\text{ litrów}}$.  
+  **a) Pojemność skrzynki:** $V = 4 \cdot 2{,}5 \cdot 3 = 10 \cdot 3 = \mathbf{30\text{ dm}^3 = 30\text{ litrów}}$.  
   **b) Pole powierzchni (5 ścian bez wieczka):**  
-  – dno: $4 \cdot 2,5 = 10\text{ dm}^2$,  
+  – dno: $4 \cdot 2{,}5 = 10\text{ dm}^2$,  
   – przód i tył: $2 \cdot (4 \cdot 3) = 24\text{ dm}^2$,  
-  – lewy i prawy bok: $2 \cdot (2,5 \cdot 3) = 15\text{ dm}^2$.  
+  – lewy i prawy bok: $2 \cdot (2{,}5 \cdot 3) = 15\text{ dm}^2$.  
   Razem: $10 + 24 + 15 = \mathbf{49\text{ dm}^2}$.  
   **c) Średnia i liczba dni:**  
-  Suma z pięciu dni: $(1,2 + 1,8) + (1,4 + 1,6) + 1,5 = 3,0 + 3,0 + 1,5 = 7,5\text{ l}$.  
-  Średnie dzienne zużycie: $7,5 : 5 = \mathbf{1,5\text{ litra}}$.  
-  Pełna skrzynka ($30\text{ l}$) wystarczy na: $30 : 1,5 = 300 : 15 = \mathbf{20\text{ dni}}$! *(Sprawdzenie: $20 \cdot 1,5 = 30\text{ l}$.)*
+  Suma z pięciu dni: $(1{,}2 + 1{,}8) + (1{,}4 + 1{,}6) + 1{,}5 = 3{,}0 + 3{,}0 + 1{,}5 = 7{,}5\text{ l}$.  
+  Średnie dzienne zużycie: $7{,}5 : 5 = \mathbf{1{,}5\text{ litra}}$.  
+  Pełna skrzynka ($30\text{ l}$) wystarczy na: $30 : 1{,}5 = 300 : 15 = \mathbf{20\text{ dni}}$! *(Sprawdzenie: $20 \cdot 1{,}5 = 30\text{ l}$.)*
 ```
 
 ## Co warto powtórzyć przed klasą VI?

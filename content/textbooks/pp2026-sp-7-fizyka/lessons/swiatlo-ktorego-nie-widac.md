@@ -67,7 +67,7 @@ steps:
     target: [0, 1.3, 0]
     state: { calosc: false, lupa: false, miejsce: 26 }
   - title: Podczerwień
-    text: 'Wysyła ją każde ciepłe ciało: kubek herbaty, kaloryfer, a także Ty. Skóra czuje ją jako ciepło. Widzi ją kamera termowizyjna, a pilot od telewizora „mruga” nią do odbiornika.'
+    text: 'Wysyła ją każde ciało – tym silniej, im jest cieplejsze: kubek herbaty, kaloryfer, a także Ty. Skóra czuje ją jako ciepło. Widzi ją kamera termowizyjna, a pilot od telewizora „mruga” nią do odbiornika.'
     focus: podczerwien
     camera: [0, 1.3, 10.4]
     target: [0, 1.3, 0]
@@ -104,7 +104,7 @@ parts:
     text: Fale od milimetra do metra. Wi-Fi, telefony komórkowe, GPS, radary i kuchenka mikrofalowa, w której rozgrzewają wodę zawartą w jedzeniu.
   - id: podczerwien
     name: Podczerwień
-    text: Wysyłają ją wszystkie ciepłe ciała. Korzystają z niej piloty, czujniki ruchu, kamery termowizyjne i światłowody.
+    text: Wysyłają ją wszystkie ciała – tym silniej, im są cieplejsze. Korzystają z niej piloty, czujniki ruchu, kamery termowizyjne i światłowody.
   - id: widzialne
     name: Światło widzialne
     text: 'Jedyne fale, które widzi ludzkie oko: od czerwieni (około 750 nm) do fioletu (około 380 nm). Świecą nimi Słońce, żarówki, ekrany i ogień.'
@@ -133,7 +133,7 @@ Na taśmie pojawiają się bardzo małe jednostki długości – warto je rozszy
 |---|---|---|---|
 | **fale radiowe** | ponad 1 m | nadajniki, błyskawice, gwiazdy | radio, telewizja, łączność |
 | **mikrofale** | od 1 mm do 1 m | nadajniki, tło całego kosmosu | Wi-Fi, telefony komórkowe, radar, kuchenka mikrofalowa |
-| **podczerwień** | od 750 nm do 1 mm | każde ciepłe ciało, także Ty | pilot, kamera termowizyjna, ogrzewanie |
+| **podczerwień** | od 750 nm do 1 mm | każde ciało (tym silniej, im cieplejsze), także Ty | pilot, kamera termowizyjna, ogrzewanie |
 | **światło widzialne** | od 380 nm do 750 nm | Słońce, żarówki, ekrany | widzenie, fotografia, fotosynteza |
 | **nadfiolet** | od 10 nm do 380 nm | Słońce, lampy UV | wytwarzanie witaminy D w skórze, odkażanie, sprawdzanie banknotów |
 | **promieniowanie rentgenowskie** | od 0,01 nm do 10 nm (wielkość atomu) | lampy rentgenowskie, gorący gaz w kosmosie | zdjęcia kości i zębów, kontrola bagażu |
@@ -248,7 +248,7 @@ questions:
       - text: podczerwień → fale radiowe → światło widzialne → mikrofale → nadfiolet
   - question: Kamera termowizyjna pokazuje ludzi w całkowitej ciemności. Jakie fale rejestruje?
     options:
-      - text: podczerwień, którą wysyła każde ciepłe ciało
+      - text: podczerwień, którą wysyła każde ciało – tym silniej, im jest cieplejsze
         correct: true
       - text: nadfiolet
         feedback: Nadfiolet wysyłają ciała bardzo gorące, jak Słońce. Ludzkie ciało świeci w podczerwieni.

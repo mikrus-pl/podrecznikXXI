@@ -110,7 +110,7 @@ questions:
       - text: '$4\text{ cm}^2$'
         correct: true
       - text: '$16\text{ cm}^2$'
-        feedback: 'To $16$ kratek, a każda kratka ma bok $0,5\text{ cm}$. Na $1\text{ cm}^2$ przypadają $4$ kratki!'
+        feedback: 'To $16$ kratek, a każda kratka ma bok $0{,}5\text{ cm}$. Na $1\text{ cm}^2$ przypadają $4$ kratki!'
       - text: '$8\text{ cm}^2$'
       - text: '$18\text{ cm}^2$'
     explanation: 'Cztery połówki to $2$ całe kratki, więc figura ma $14 + 2 = 16$ kratek. Ponieważ $4$ kratki to $1\text{ cm}^2$, dzielimy $16 : 4 = 4\text{ cm}^2$.'

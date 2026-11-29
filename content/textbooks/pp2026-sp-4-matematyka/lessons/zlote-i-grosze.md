@@ -113,7 +113,7 @@ text: '**0,05 zł** to tylko **5 groszy**, a **0,50 zł** (lub **0,5 zł**) to a
 Gdy dodajesz dwie kwoty, na przykład **7,85 zł + 4,40 zł**, dodaj osobno złote i osobno grosze:
 - złote: $7 + 4 = 11\text{ zł}$,
 - grosze: $85 + 40 = 125\text{ gr} = 1\text{ zł } 25\text{ gr}$,
-- razem: $11\text{ zł} + 1\text{ zł } 25\text{ gr} = \mathbf{12,25\text{ zł}}$.
+- razem: $11\text{ zł} + 1\text{ zł } 25\text{ gr} = \mathbf{12{,}25\text{ zł}}$.
 
 A jak szybko policzyć **resztę** w sklepie bez pisemnego pożyczania? Użyj tej samej sztuczki ze skokami, którą znasz już z obliczeń zegarowych! Kasjerzy nie odejmują od 20,00 zł w dół – oni **dopełniają cenę w górę** do pełnej kwoty!
 
@@ -121,11 +121,11 @@ A jak szybko policzyć **resztę** w sklepie bez pisemnego pożyczania? Użyj te
 title: 'Trik kasjera: zakupy za 13,65 zł, Pola płaci banknotem 20 zł'
 steps:
   - icon: 🦘
-    text: '**Krok 1 (skok do pełnej złotówki):** Od **13,65 zł** do **14,00 zł** brakuje $100 - 65 = \mathbf{35\text{ gr}}$ (czyli $0,35\text{ zł}$).'
+    text: '**Krok 1 (skok do pełnej złotówki):** Od **13,65 zł** do **14,00 zł** brakuje $100 - 65 = \mathbf{35\text{ gr}}$ (czyli $0{,}35\text{ zł}$).'
   - icon: 💵
     text: '**Krok 2 (pełne złotówki):** Od **14,00 zł** do **20,00 zł** brakuje $20 - 14 = \mathbf{6\text{ zł}}$.'
   - title: Łączymy oba skoki!
-    text: 'Reszta to $6\text{ zł} + 35\text{ gr} = \mathbf{6,35\text{ zł}}$. Sprawdź dodawaniem: $13,65 + 6,35 = 20,00\text{ zł}$!'
+    text: 'Reszta to $6\text{ zł} + 35\text{ gr} = \mathbf{6{,}35\text{ zł}}$. Sprawdź dodawaniem: $13{,}65 + 6{,}35 = 20{,}00\text{ zł}$!'
 ```
 
 ```callout
@@ -162,7 +162,7 @@ items:
 title: Zadanie 1 – liczymy skarbonkę Poli
 prompt: 'Pola ma w skarbonce 3 monety po 5 zł, 4 monety po 50 gr, 6 monet po 20 gr oraz 3 monety po 5 gr. Ile złotych i groszy ma Pola?'
 hint: 'Policz osobno złote z pięciozłotówek, a potem zamień wszystkie grosze na złote i grosze.'
-answer: 'Złote: $3 \cdot 5\text{ zł} = 15\text{ zł}$. Grosze: $4 \cdot 50 + 6 \cdot 20 + 3 \cdot 5 = 200 + 120 + 15 = 335\text{ gr} = 3\text{ zł } 35\text{ gr}$. Razem Pola ma $15 + 3,35 = \mathbf{18,35\text{ zł}}$.'
+answer: 'Złote: $3 \cdot 5\text{ zł} = 15\text{ zł}$. Grosze: $4 \cdot 50 + 6 \cdot 20 + 3 \cdot 5 = 200 + 120 + 15 = 335\text{ gr} = 3\text{ zł } 35\text{ gr}$. Razem Pola ma $15 + 3{,}35 = \mathbf{18{,}35\text{ zł}}$.'
 ```
 
 ```reveal
@@ -219,7 +219,7 @@ questions:
       - text: '4,85 zł'
         feedback: 'Sprawdź skok: od 5,25 zł do 6,00 zł brakuje 75 gr, a od 6,00 zł do 10,00 zł – 4 zł.'
       - text: '5,75 zł'
-    explanation: 'Razem zakupy: $1,40 + 3,85 = 5,25\text{ zł}$. Reszta z 10 zł: od 5,25 do 6,00 (+0,75) i od 6,00 do 10,00 (+4,00) = 4,75 zł.'
+    explanation: 'Razem zakupy: $1{,}40 + 3{,}85 = 5{,}25\text{ zł}$. Reszta z 10 zł: od 5,25 do 6,00 (+0,75) i od 6,00 do 10,00 (+4,00) = 4,75 zł.'
   - question: 'Ile monet po 20 groszy potrzeba, aby uzbierać dokładnie 3 złote?'
     options:
       - text: '15 monet'
@@ -244,7 +244,7 @@ questions:
 
 ## Podsumowanie
 
-- **1 zł = 100 gr**. Zapis kwoty bez przecinka od razu podaje liczbę groszy (np. $7,08\text{ zł} = 708\text{ gr}$).
+- **1 zł = 100 gr**. Zapis kwoty bez przecinka od razu podaje liczbę groszy (np. $7{,}08\text{ zł} = 708\text{ gr}$).
 - Po przecinku stoją **dwie cyfry groszy**: nie myl `0,05 zł` (5 gr) z `0,50 zł` lub `0,5 zł` (50 gr).
 - Przy dodawaniu kwot sumujemy osobno złote i grosze, zamieniając każdą setkę groszy na 1 zł.
 - Resztę najłatwiej policzyć **metodą kasjera**: najpierw doskakujesz do pełnej złotówki, a potem do kwoty zapłaconej.

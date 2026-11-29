@@ -234,9 +234,9 @@ pairs:
 
 ```reveal
 title: Zadanie 1 – pudełko na herbatę w różnych jednostkach
-prompt: 'Metalowe pudełko na herbatę ma kształt prostopadłościanu o wymiarach $1,5\text{ dm} \times 10\text{ cm} \times 8\text{ cm}$. Oblicz pole powierzchni całkowitej tego pudełka w $\text{cm}^2$ i w $\text{dm}^2$.'
-hint: 'Najpierw zamień $1,5\text{ dm}$ na centymetry ($1\text{ dm} = 10\text{ cm}$), a potem użyj metody „pół pudełka razy dwa”.'
-answer: 'Zamieniamy jednostki: $1,5\text{ dm} = 15\text{ cm}$. Pola trzech różnych ścian to: $15 \cdot 10 = 150\text{ cm}^2$, $15 \cdot 8 = 120\text{ cm}^2$ oraz $10 \cdot 8 = 80\text{ cm}^2$. Suma połowy pudełka: $150 + 120 + 80 = 350\text{ cm}^2$. Pole całkowite: $P_c = 2 \cdot 350 = \mathbf{700\text{ cm}^2}$. Ponieważ $1\text{ dm}^2 = 100\text{ cm}^2$, jest to również $\mathbf{7\text{ dm}^2}$.'
+prompt: 'Metalowe pudełko na herbatę ma kształt prostopadłościanu o wymiarach $1{,}5\text{ dm} \times 10\text{ cm} \times 8\text{ cm}$. Oblicz pole powierzchni całkowitej tego pudełka w $\text{cm}^2$ i w $\text{dm}^2$.'
+hint: 'Najpierw zamień $1{,}5\text{ dm}$ na centymetry ($1\text{ dm} = 10\text{ cm}$), a potem użyj metody „pół pudełka razy dwa”.'
+answer: 'Zamieniamy jednostki: $1{,}5\text{ dm} = 15\text{ cm}$. Pola trzech różnych ścian to: $15 \cdot 10 = 150\text{ cm}^2$, $15 \cdot 8 = 120\text{ cm}^2$ oraz $10 \cdot 8 = 80\text{ cm}^2$. Suma połowy pudełka: $150 + 120 + 80 = 350\text{ cm}^2$. Pole całkowite: $P_c = 2 \cdot 350 = \mathbf{700\text{ cm}^2}$. Ponieważ $1\text{ dm}^2 = 100\text{ cm}^2$, jest to również $\mathbf{7\text{ dm}^2}$.'
 ```
 
 ```reveal
@@ -248,9 +248,9 @@ answer: 'Sześcian ma $6$ jednakowych kwadratowych ścian, więc pole jednej śc
 
 ```reveal
 title: Zadanie 3 – malowanie garderoby Niny
-prompt: 'Nina pomaga tacie pomalować ściany boczne i sufit małej garderoby o długości $3\text{ m}$, szerokości $2\text{ m}$ i wysokości $2,5\text{ m}$. Podłogi oczywiście nie malują, a drzwi zajmują $2\text{ m}^2$ i również zostają niepomalowane. Ile metrów kwadratowych powierzchni trzeba pomalować?'
-hint: 'Policz pole sufitu ($3 \cdot 2$) oraz czterech ścian bocznych (dwie $3 \times 2,5$ i dwie $2 \times 2,5$), dodaj je, a na koniec odejmij $2\text{ m}^2$ drzwi.'
-answer: 'Sufit: $3 \cdot 2 = 6\text{ m}^2$. Dwie dłuższe ściany: $2 \cdot (3 \cdot 2,5) = 2 \cdot 7,5 = 15\text{ m}^2$. Dwie krótsze ściany: $2 \cdot (2 \cdot 2,5) = 2 \cdot 5 = 10\text{ m}^2$. Razem przed odjęciem drzwi: $6 + 15 + 10 = 31\text{ m}^2$. Odejmujemy powierzchnię drzwi: $31 - 2 = \mathbf{29\text{ m}^2}$.'
+prompt: 'Nina pomaga tacie pomalować ściany boczne i sufit małej garderoby o długości $3\text{ m}$, szerokości $2\text{ m}$ i wysokości $2{,}5\text{ m}$. Podłogi oczywiście nie malują, a drzwi zajmują $2\text{ m}^2$ i również zostają niepomalowane. Ile metrów kwadratowych powierzchni trzeba pomalować?'
+hint: 'Policz pole sufitu ($3 \cdot 2$) oraz czterech ścian bocznych (dwie $3 \times 2{,}5$ i dwie $2 \times 2{,}5$), dodaj je, a na koniec odejmij $2\text{ m}^2$ drzwi.'
+answer: 'Sufit: $3 \cdot 2 = 6\text{ m}^2$. Dwie dłuższe ściany: $2 \cdot (3 \cdot 2{,}5) = 2 \cdot 7{,}5 = 15\text{ m}^2$. Dwie krótsze ściany: $2 \cdot (2 \cdot 2{,}5) = 2 \cdot 5 = 10\text{ m}^2$. Razem przed odjęciem drzwi: $6 + 15 + 10 = 31\text{ m}^2$. Odejmujemy powierzchnię drzwi: $31 - 2 = \mathbf{29\text{ m}^2}$.'
 ```
 
 ## Sprawdź się

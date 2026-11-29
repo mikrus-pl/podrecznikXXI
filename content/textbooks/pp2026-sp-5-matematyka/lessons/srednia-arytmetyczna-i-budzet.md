@@ -113,13 +113,13 @@ Antek spisał w tabeli swoje wydatki w sklepiku szkolnym przez jeden tydzień:
 
 | Dzień | Poniedziałek | Wtorek | Środa | Czwartek | Piątek |
 |---|---|---|---|---|---|
-| Wydatek | $6,00\text{ zł}$ | $4,50\text{ zł}$ | $5,00\text{ zł}$ | $7,50\text{ zł}$ | $7,00\text{ zł}$ |
+| Wydatek | $6{,}00\text{ zł}$ | $4{,}50\text{ zł}$ | $5{,}00\text{ zł}$ | $7{,}50\text{ zł}$ | $7{,}00\text{ zł}$ |
 
 Łącznie w ciągu $5$ dni Antek wydał:
 
-$$6,00 + 4,50 + 5,00 + 7,50 + 7,00 = (4,50 + 7,50) + (6 + 5 + 7) = 12 + 18 = 30,00\text{ zł}$$
+$$6{,}00 + 4{,}50 + 5{,}00 + 7{,}50 + 7{,}00 = (4{,}50 + 7{,}50) + (6 + 5 + 7) = 12 + 18 = 30{,}00\text{ zł}$$
 
-Jego **średni dzienny wydatek** to $30,00\text{ zł} : 5 = \mathbf{6,00\text{ zł}}$. Dzięki temu Antek od razu widzi, że w czterotygodniowym miesiącu (20 dni szkolnych) wyda przy takim tempie około $20 \cdot 6 = 120\text{ zł}$! Jeśli chce odłożyć pieniądze na nową grę, łatwiej zaplanować np. średnio $4\text{ zł}$ dziennie i brać kanapkę z domu.
+Jego **średni dzienny wydatek** to $30{,}00\text{ zł} : 5 = \mathbf{6{,}00\text{ zł}}$. Dzięki temu Antek od razu widzi, że w czterotygodniowym miesiącu (20 dni szkolnych) wyda przy takim tempie około $20 \cdot 6 = 120\text{ zł}$! Jeśli chce odłożyć pieniądze na nową grę, łatwiej zaplanować np. średnio $4\text{ zł}$ dziennie i brać kanapkę z domu.
 
 ### 2. Karnet czy bilety jednorazowe? Sprawdzamy opłacalność!
 
@@ -218,16 +218,16 @@ pairs:
 
 ```reveal
 title: Zadanie 1 – jakiej oceny brakuje Kacprowi?
-prompt: 'Kacper ma cztery oceny z matematyki: $4$, $5$, $4$ i $3$. Jaką ocenę musi dostać z piątego sprawdzianu, aby jego średnia wyniosła dokładnie $4,2$?'
-hint: 'Pomyśl odwrotnie: skoro średnia z $5$ ocen ma wynosić $4,2$, to jaka musi być **suma** wszystkich pięciu ocen? Pomnóż $5 \cdot 4,2$!'
-answer: 'Aby średnia z $5$ ocen była równa $4,2$, suma wszystkich pięciu ocen musi wynosić $5 \cdot 4,2 = 21$. Dotychczasowa suma czterech ocen to $4 + 5 + 4 + 3 = 16$. Brakująca piąta ocena to $21 - 16 = \mathbf{5}$. Kacper musi dostać piątkę!'
+prompt: 'Kacper ma cztery oceny z matematyki: $4$, $5$, $4$ i $3$. Jaką ocenę musi dostać z piątego sprawdzianu, aby jego średnia wyniosła dokładnie $4{,}2$?'
+hint: 'Pomyśl odwrotnie: skoro średnia z $5$ ocen ma wynosić $4{,}2$, to jaka musi być **suma** wszystkich pięciu ocen? Pomnóż $5 \cdot 4{,}2$!'
+answer: 'Aby średnia z $5$ ocen była równa $4{,}2$, suma wszystkich pięciu ocen musi wynosić $5 \cdot 4{,}2 = 21$. Dotychczasowa suma czterech ocen to $4 + 5 + 4 + 3 = 16$. Brakująca piąta ocena to $21 - 16 = \mathbf{5}$. Kacper musi dostać piątkę!'
 ```
 
 ```reveal
 title: Zadanie 2 – autobus do szkoły (opłacalność biletu)
-prompt: 'Lena dojeżdża autobusem do szkoły i wraca nim do domu przez $20$ dni w miesiącu (to razem $40$ przejazdów). Bilet jednorazowy ulgowy kosztuje $2,20\text{ zł}$, a szkolny bilet miesięczny kosztuje $56\text{ zł}$. (a) Ile złotych zaoszczędzi Lena, wybierając bilet miesięczny? (b) Jaki jest średni koszt jednego przejazdu Leny przy bilecie miesięcznym?'
-hint: 'Najpierw oblicz koszt $40$ biletów po $2,20\text{ zł}$, a potem podziel cenę biletu miesięcznego ($56\text{ zł}$) przez $40$ przejazdów.'
-answer: '(a) Koszt $40$ biletów jednorazowych: $40 \cdot 2,20\text{ zł} = 88\text{ zł}$. Z biletem miesięcznym za $56\text{ zł}$ Lena zaoszczędzi $88 - 56 = \mathbf{32\text{ zł}}$ miesięcznie! (b) Średni koszt jednego przejazdu z biletem miesięcznym: $56\text{ zł} : 40 = 5,60 : 4 = \mathbf{1,40\text{ zł}}$ (aż o $80\text{ gr}$ taniej na każdym kursie!).'
+prompt: 'Lena dojeżdża autobusem do szkoły i wraca nim do domu przez $20$ dni w miesiącu (to razem $40$ przejazdów). Bilet jednorazowy ulgowy kosztuje $2{,}20\text{ zł}$, a szkolny bilet miesięczny kosztuje $56\text{ zł}$. (a) Ile złotych zaoszczędzi Lena, wybierając bilet miesięczny? (b) Jaki jest średni koszt jednego przejazdu Leny przy bilecie miesięcznym?'
+hint: 'Najpierw oblicz koszt $40$ biletów po $2{,}20\text{ zł}$, a potem podziel cenę biletu miesięcznego ($56\text{ zł}$) przez $40$ przejazdów.'
+answer: '(a) Koszt $40$ biletów jednorazowych: $40 \cdot 2{,}20\text{ zł} = 88\text{ zł}$. Z biletem miesięcznym za $56\text{ zł}$ Lena zaoszczędzi $88 - 56 = \mathbf{32\text{ zł}}$ miesięcznie! (b) Średni koszt jednego przejazdu z biletem miesięcznym: $56\text{ zł} : 40 = 5{,}60 : 4 = \mathbf{1{,}40\text{ zł}}$ (aż o $80\text{ gr}$ taniej na każdym kursie!).'
 ```
 
 ```reveal

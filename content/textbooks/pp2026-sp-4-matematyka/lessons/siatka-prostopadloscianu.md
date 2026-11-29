@@ -225,7 +225,7 @@ parts:
 
 ```reveal
 title: Zadanie 2 – własny projekt na kartce A5
-prompt: 'Pola chce zrobić mniejsze pudełeczko o wymiarach $5\text{ cm} \times 3\text{ cm} \times 2\text{ cm}$. Wypisz wymiary wszystkich 6 ścian jej prostopadłościanu. Oblicz szerokość i wysokość siatki (bez skrzydełek) narysowanej według naszego wzoru. Czy zmieści się na zeszytowej kartce A5 ($14,8\text{ cm} \times 21\text{ cm}$)?'
+prompt: 'Pola chce zrobić mniejsze pudełeczko o wymiarach $5\text{ cm} \times 3\text{ cm} \times 2\text{ cm}$. Wypisz wymiary wszystkich 6 ścian jej prostopadłościanu. Oblicz szerokość i wysokość siatki (bez skrzydełek) narysowanej według naszego wzoru. Czy zmieści się na zeszytowej kartce A5 ($14{,}8\text{ cm} \times 21\text{ cm}$)?'
 hint: 'Środkowy pasek niech ma szerokość $5\text{ cm}$ i zawiera kolejno boki: $3\text{ cm}$, $2\text{ cm}$, $3\text{ cm}$ i $2\text{ cm}$.'
 answer: 'Trzy pary ścian: dwie ściany $5\text{ cm} \times 3\text{ cm}$, dwie $5\text{ cm} \times 2\text{ cm}$ oraz dwie $3\text{ cm} \times 2\text{ cm}$. Wysokość środkowego paska: $3 + 2 + 3 + 2 = 10\text{ cm}$. Szerokość z bocznymi ścianami: $2 + 5 + 2 = 9\text{ cm}$. Siatka $9\text{ cm} \times 10\text{ cm}$ bez problemu zmieści się na kartce A5 (nawet z dużym zapasem na skrzydełka)!'
 ```

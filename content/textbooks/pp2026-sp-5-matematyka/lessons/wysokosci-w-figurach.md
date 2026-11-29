@@ -182,7 +182,7 @@ answer: |
 
   b) Analogicznie, wysokość opuszczona na bok $8\text{ cm}$ wynosi **$6\text{ cm}$**.
 
-  c) Trzecia wysokość jest **krótsza niż $6\text{ cm}$**, ponieważ wysokość to najkrótsza droga od wierzchołka kąta prostego do boku $10\text{ cm}$ (a bok $6\text{ cm}$ idzie do tego boku pod kątem ostrym, czyli ukośnie). W następnych lekcjach obliczysz ją dokładnie: wynosi $4,8\text{ cm}$!
+  c) Trzecia wysokość jest **krótsza niż $6\text{ cm}$**, ponieważ wysokość to najkrótsza droga od wierzchołka kąta prostego do boku $10\text{ cm}$ (a bok $6\text{ cm}$ idzie do tego boku pod kątem ostrym, czyli ukośnie). W następnych lekcjach obliczysz ją dokładnie: wynosi $4{,}8\text{ cm}$!
 ```
 
 ```reveal

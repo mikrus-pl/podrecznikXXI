@@ -170,11 +170,11 @@ parts:
 
 - **$1\text{ ar}$ ($1\text{ a}$)** to pole kwadratu o boku **$10\text{ m}$**:
   $$1\text{ a} = 10\text{ m} \cdot 10\text{ m} = 100\text{ m}^2$$
-  Wyobraź sobie niedużą działkę rekreacyjną albo powierzchnię dużej sali szkolnej z korytarzem (zwykła klasa ma ok. $0,5\text{ a}$, a duża sala gimnastyczna ok. $3$–$4\text{ a}$). Sad dziadków Hani i Stasia ($12\text{ a}$) ma zatem dokładnie $12 \cdot 100 = 1200\text{ m}^2$ (np. prostokąt $40\text{ m} \times 30\text{ m}$)!
+  Wyobraź sobie niedużą działkę rekreacyjną albo powierzchnię dużej sali szkolnej z korytarzem (zwykła klasa ma ok. $0{,}5\text{ a}$, a duża sala gimnastyczna ok. $3$–$4\text{ a}$). Sad dziadków Hani i Stasia ($12\text{ a}$) ma zatem dokładnie $12 \cdot 100 = 1200\text{ m}^2$ (np. prostokąt $40\text{ m} \times 30\text{ m}$)!
 
 - **$1\text{ hektar}$ ($1\text{ ha}$)** to pole kwadratu o boku **$100\text{ m}$**:
   $$1\text{ ha} = 100\text{ m} \cdot 100\text{ m} = 10\,000\text{ m}^2 = 100\text{ a}$$
-  Przedrostek *hekto-* oznacza po grecku „sto”, więc **hektar to dosłownie sto arów**! Ile to w praktyce? Pełnowymiarowe boisko piłkarskie ($105\text{ m} \times 68\text{ m}$) ma ok. $7140\text{ m}^2$, czyli niecałe trzy czwarte hektara ($0,7\text{ ha}$). Jeden hektar to boisko piłkarskie razem z bieżnią i trybunami dookoła!
+  Przedrostek *hekto-* oznacza po grecku „sto”, więc **hektar to dosłownie sto arów**! Ile to w praktyce? Pełnowymiarowe boisko piłkarskie ($105\text{ m} \times 68\text{ m}$) ma ok. $7140\text{ m}^2$, czyli niecałe trzy czwarte hektara ($0{,}7\text{ ha}$). Jeden hektar to boisko piłkarskie razem z bieżnią i trybunami dookoła!
 
 - Ile hektarów mieści się w **$1\text{ km}^2$**? Kwadrat o boku $1000\text{ m}$ mieści $10$ kwadratów $100$-metrowych wzdłuż jednego boku i $10$ wzdłuż drugiego, czyli:
   $$1\text{ km}^2 = 10 \cdot 10 = 100\text{ ha}$$
@@ -217,11 +217,11 @@ text: |
 
 Znasz już mnożenie i dzielenie ułamków dziesiętnych przez $100$ i $10\,000$, więc zamiana jednostek idzie błyskawicznie:
 
-- $2,5\text{ ha} = 2,5 \cdot 100\text{ a} = \mathbf{250\text{ a}}$ (1 schodek w prawo: przecinek o $2$ miejsca w prawo).
-- $2,5\text{ ha} = 2,5 \cdot 10\,000\text{ m}^2 = \mathbf{25\,000\text{ m}^2}$ (2 schodki w prawo: o $4$ miejsca w prawo).
-- $450\text{ m}^2 = 450 : 100\text{ a} = \mathbf{4,5\text{ a}}$ (1 schodek w lewo: przecinek o $2$ miejsca w lewo).
-- $0,3\text{ km}^2 = 0,3 \cdot 100\text{ ha} = \mathbf{30\text{ ha}}$ (1 schodek w prawo).
-- $3500\text{ cm}^2 = 3500 : 10\,000\text{ m}^2 = \mathbf{0,35\text{ m}^2}$ (2 schodki w lewo: o $4$ miejsca w lewo).
+- $2{,}5\text{ ha} = 2{,}5 \cdot 100\text{ a} = \mathbf{250\text{ a}}$ (1 schodek w prawo: przecinek o $2$ miejsca w prawo).
+- $2{,}5\text{ ha} = 2{,}5 \cdot 10\,000\text{ m}^2 = \mathbf{25\,000\text{ m}^2}$ (2 schodki w prawo: o $4$ miejsca w prawo).
+- $450\text{ m}^2 = 450 : 100\text{ a} = \mathbf{4{,}5\text{ a}}$ (1 schodek w lewo: przecinek o $2$ miejsca w lewo).
+- $0{,}3\text{ km}^2 = 0{,}3 \cdot 100\text{ ha} = \mathbf{30\text{ ha}}$ (1 schodek w prawo).
+- $3500\text{ cm}^2 = 3500 : 10\,000\text{ m}^2 = \mathbf{0{,}35\text{ m}^2}$ (2 schodki w lewo: o $4$ miejsca w lewo).
 
 ## Poukładaj i połącz jednostki
 
@@ -231,19 +231,19 @@ task: Ułóż podane pola od najmniejszego do największego. Najwygodniej zamien
 items:
   - '$80\,000\text{ cm}^2$'
   - '$95\text{ m}^2$'
-  - '$1,5\text{ a}$'
-  - '$0,2\text{ ha}$'
-  - '$0,01\text{ km}^2$'
+  - '$1{,}5\text{ a}$'
+  - '$0{,}2\text{ ha}$'
+  - '$0{,}01\text{ km}^2$'
 ```
 
 ```match
 title: Połącz równe sobie pola
 pairs:
-  - { left: '$3,4\text{ a}$', right: '$340\text{ m}^2$' }
-  - { left: '$0,5\text{ ha}$', right: '$5000\text{ m}^2$' }
-  - { left: '$1,2\text{ km}^2$', right: '$120\text{ ha}$' }
+  - { left: '$3{,}4\text{ a}$', right: '$340\text{ m}^2$' }
+  - { left: '$0{,}5\text{ ha}$', right: '$5000\text{ m}^2$' }
+  - { left: '$1{,}2\text{ km}^2$', right: '$120\text{ ha}$' }
   - { left: '$4\text{ m}^2$', right: '$40\,000\text{ cm}^2$' }
-  - { left: '$750\text{ mm}^2$', right: '$7,5\text{ cm}^2$' }
+  - { left: '$750\text{ mm}^2$', right: '$7{,}5\text{ cm}^2$' }
 ```
 
 ## Poćwicz w praktyce
@@ -254,20 +254,20 @@ prompt: |
   Zamień na wskazane jednostki:
   a) $6\text{ ha}$ na ary oraz na metry kwadratowe,
   b) $850\text{ m}^2$ na ary,
-  c) $4,2\text{ dm}^2$ na centymetry kwadratowe,
+  c) $4{,}2\text{ dm}^2$ na centymetry kwadratowe,
   d) $25\,000\text{ m}^2$ na hektary,
-  e) $0,08\text{ km}^2$ na hektary.
+  e) $0{,}08\text{ km}^2$ na hektary.
 hint: 'Korzystaj z drabinki $\text{km}^2 \to \text{ha} \to \text{a} \to \text{m}^2 \to \text{dm}^2 \to \text{cm}^2 \to \text{mm}^2$. Każdy schodek to przesunięcie przecinka o $2$ miejsca!'
 answer: |
   a) $6\text{ ha} = 6 \cdot 100 = \mathbf{600\text{ a}}$ oraz $6\text{ ha} = 6 \cdot 10\,000 = \mathbf{60\,000\text{ m}^2}$.
 
-  b) $850\text{ m}^2 = 850 : 100 = \mathbf{8,5\text{ a}}$.
+  b) $850\text{ m}^2 = 850 : 100 = \mathbf{8{,}5\text{ a}}$.
 
-  c) $4,2\text{ dm}^2 = 4,2 \cdot 100 = \mathbf{420\text{ cm}^2}$.
+  c) $4{,}2\text{ dm}^2 = 4{,}2 \cdot 100 = \mathbf{420\text{ cm}^2}$.
 
-  d) $25\,000\text{ m}^2 = 25\,000 : 10\,000 = \mathbf{2,5\text{ ha}}$.
+  d) $25\,000\text{ m}^2 = 25\,000 : 10\,000 = \mathbf{2{,}5\text{ ha}}$.
 
-  e) $0,08\text{ km}^2 = 0,08 \cdot 100 = \mathbf{8\text{ ha}}$.
+  e) $0{,}08\text{ km}^2 = 0{,}08 \cdot 100 = \mathbf{8\text{ ha}}$.
 ```
 
 ```reveal
@@ -313,7 +313,7 @@ questions:
       - text: '$150\text{ m}^2$'
         feedback: 'Jeden ar to kwadrat $10\text{ m} \times 10\text{ m} = 100\text{ m}^2$, więc mnożymy przez $100$, a nie przez $10$!'
       - text: '$15\,000\text{ m}^2$'
-        feedback: '$15\,000\text{ m}^2$ to $1,5\text{ ha}$ (czyli $150\text{ a}$).'
+        feedback: '$15\,000\text{ m}^2$ to $1{,}5\text{ ha}$ (czyli $150\text{ a}$).'
       - text: '$150\,000\text{ m}^2$'
     explanation: 'Ponieważ $1\text{ a} = 100\text{ m}^2$, to $15\text{ a} = 15 \cdot 100 = 1500\text{ m}^2$.'
   - question: 'Ile arów mieści się w $1$ hektarze ($1\text{ ha}$)?'
@@ -333,7 +333,7 @@ questions:
         feedback: 'Uwaga na pułapkę setki! $1\text{ m}^2 = 100\text{ cm} \cdot 100\text{ cm} = 10\,000\text{ cm}^2$, więc $3\text{ m}^2 = 30\,000\text{ cm}^2$.'
       - text: '$3000\text{ cm}^2$'
       - text: '$30\text{ a}$'
-        feedback: 'Ar jest $100$ razy większy niż metr kwadratowy, więc $3\text{ m}^2 = 0,03\text{ a}$.'
+        feedback: 'Ar jest $100$ razy większy niż metr kwadratowy, więc $3\text{ m}^2 = 0{,}03\text{ a}$.'
   - question: 'Park miejski ma kształt prostokąta o wymiarach $400\text{ m}$ na $250\text{ m}$. Ile hektarów wynosi jego powierzchnia?'
     options:
       - text: '$10\text{ ha}$'
@@ -345,15 +345,15 @@ questions:
     explanation: 'Pole: $400 \cdot 250 = 100\,000\text{ m}^2$. Skoro $1\text{ ha} = 10\,000\text{ m}^2$, to $100\,000 : 10\,000 = 10\text{ ha}$.'
   - question: 'Które z poniższych pól jest NAJWIĘKSZE?'
     options:
-      - text: '$0,05\text{ km}^2$'
+      - text: '$0{,}05\text{ km}^2$'
         correct: true
       - text: '$4\text{ ha}$'
-        feedback: 'Zamień na hektary: $0,05\text{ km}^2 = 0,05 \cdot 100 = 5\text{ ha} > 4\text{ ha}$!'
+        feedback: 'Zamień na hektary: $0{,}05\text{ km}^2 = 0{,}05 \cdot 100 = 5\text{ ha} > 4\text{ ha}$!'
       - text: '$380\text{ a}$'
-        feedback: '$380\text{ a} = 3,8\text{ ha}$.'
+        feedback: '$380\text{ a} = 3{,}8\text{ ha}$.'
       - text: '$45\,000\text{ m}^2$'
-        feedback: '$45\,000\text{ m}^2 = 4,5\text{ ha}$.'
-    explanation: 'W hektarach mamy kolejno: $0,05\text{ km}^2 = 5\text{ ha}$, $4\text{ ha}$, $380\text{ a} = 3,8\text{ ha}$ oraz $45\,000\text{ m}^2 = 4,5\text{ ha}$. Największe jest $0,05\text{ km}^2$.'
+        feedback: '$45\,000\text{ m}^2 = 4{,}5\text{ ha}$.'
+    explanation: 'W hektarach mamy kolejno: $0{,}05\text{ km}^2 = 5\text{ ha}$, $4\text{ ha}$, $380\text{ a} = 3{,}8\text{ ha}$ oraz $45\,000\text{ m}^2 = 4{,}5\text{ ha}$. Największe jest $0{,}05\text{ km}^2$.'
 ```
 
 ## Podsumowanie

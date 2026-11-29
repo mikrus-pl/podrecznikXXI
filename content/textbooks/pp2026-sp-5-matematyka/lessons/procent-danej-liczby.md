@@ -136,8 +136,8 @@ Zobaczmy oba przykłady:
    (Po skróceniu $50$ i $100$ przez $50$ rachunek staje się banalny!)
 
 2. **Oblicz $35\%$ z $80\text{ zł}$:**
-   Możesz zapisać $35\% = 0,35$ i pomnożyć:
-   $$0,35 \cdot 80 = 28\text{ zł}$$
+   Możesz zapisać $35\% = 0{,}35$ i pomnożyć:
+   $$0{,}35 \cdot 80 = 28\text{ zł}$$
    Sprawdźmy metodą klocków, czy wynik jest taki sam: $10\%$ z $80\text{ zł}$ to $8\text{ zł}$, więc $30\%$ to $24\text{ zł}$, a $5\%$ to $4\text{ zł}$. Razem: $24 + 4 = 28\text{ zł}$. Zgadza się co do złotówki!
 
 ```callout
@@ -235,7 +235,7 @@ pairs:
   - { left: '$15\%$ z $200\text{ zł}$', right: '$30\text{ zł}$' }
   - { left: '$5\%$ ze $120\text{ g}$', right: '$6\text{ g}$' }
   - { left: '$30\%$ z $60\text{ min}$', right: '$18\text{ min}$' }
-  - { left: '$1\%$ z $450\text{ zł}$', right: '$4,50\text{ zł}$' }
+  - { left: '$1\%$ z $450\text{ zł}$', right: '$4{,}50\text{ zł}$' }
 ```
 
 ```reveal
@@ -310,9 +310,9 @@ questions:
         correct: true
       - text: '$12\text{ km}$'
         feedback: '$12\%$ ze $100\text{ km}$ to $12\text{ km}$, więc z $50\text{ km}$ będzie dokładnie dwa razy mniej!'
-      - text: '$5,2\text{ km}$'
-      - text: '$0,6\text{ km}$'
-    explanation: '$10\%$ z $50\text{ km} = 5\text{ km}$, a $1\%$ to $0,5\text{ km}$. Zatem $12\% = 5 + 2 \cdot 0,5 = 6\text{ km}$ (albo $\frac{12}{100} \cdot 50 = 6\text{ km}$).'
+      - text: '$5{,}2\text{ km}$'
+      - text: '$0{,}6\text{ km}$'
+    explanation: '$10\%$ z $50\text{ km} = 5\text{ km}$, a $1\%$ to $0{,}5\text{ km}$. Zatem $12\% = 5 + 2 \cdot 0{,}5 = 6\text{ km}$ (albo $\frac{12}{100} \cdot 50 = 6\text{ km}$).'
   - question: 'Plecak kosztował $200\text{ zł}$. Najpierw obniżono jego cenę o $25\%$, a potem podniesiono nową cenę o $10\text{ zł}$. Ile teraz kosztuje plecak?'
     options:
       - text: '$160\text{ zł}$'
@@ -328,6 +328,6 @@ questions:
 ## Podsumowanie
 
 - **Metoda klocków** pozwala obliczać procenty w pamięci: rozkładaj szukany procent na proste kawałki, takie jak $10\%$, $5\%$, $1\%$, $25\%$ i $50\%$ (na przykład $15\% = 10\% + 5\%$).
-- Uniwersalny sposób na każdy procent to zamiana go na ułamek (np. $35\% = \frac{35}{100} = 0,35$) i pomnożenie przez daną wielkość.
+- Uniwersalny sposób na każdy procent to zamiana go na ułamek (np. $35\% = \frac{35}{100} = 0{,}35$) i pomnożenie przez daną wielkość.
 - Gdy cena spada o rabat procentowy, najpierw oblicz **kwotę zniżki**, a potem **odejmij ją od starej ceny**.
 - Porównując rabat kwotowy (np. −25 zł) z rabatem procentowym (np. −20%), zawsze przelicz procent na konkretne złotówki.

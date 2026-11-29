@@ -24,7 +24,7 @@ steps:
   - icon: ⚖️
     text: '**Długość, masa i skala**: $1\text{ km} = 1000\text{ m}$, $1\text{ m} = 100\text{ cm}$, $1\text{ kg} = 100\text{ dag} = 1000\text{ g}$, $1\text{ t} = 1000\text{ kg}$. Skala $1:100$ oznacza, że $1\text{ cm}$ na planie to $100\text{ cm} = 1\text{ m}$ w terenie.'
   - icon: 🔢
-    text: '**Ułamki dziesiętne**: zapis z przecinkiem ($0,3 = \frac{3}{10}$; $0,07 = \frac{7}{100}$), wyrażenia dwumianowane ($2\text{ m }5\text{ cm} = 2,05\text{ m}$), porównywanie oraz dodawanie i odejmowanie (przecinek pod przecinkiem!).'
+    text: '**Ułamki dziesiętne**: zapis z przecinkiem ($0{,}3 = \frac{3}{10}$; $0{,}07 = \frac{7}{100}$), wyrażenia dwumianowane ($2\text{ m }5\text{ cm} = 2{,}05\text{ m}$), porównywanie oraz dodawanie i odejmowanie (przecinek pod przecinkiem!).'
   - icon: 🟩
     text: '**Pole prostokąta i kwadratu**: $P = a \cdot b$, $P = a \cdot a$, jednostki pola ($1\text{ m}^2 = 10\,000\text{ cm}^2$), figury złożone oraz różnica między polem a obwodem.'
   - icon: 📦
@@ -128,7 +128,7 @@ target:
 
 ```numberline
 title: Ułamki dziesiętne na osi liczbowej
-task: 'Zaznacz na osi liczbę $1,4$ (czyli $1\frac{4}{10}$).'
+task: 'Zaznacz na osi liczbę $1{,}4$ (czyli $1\frac{4}{10}$).'
 min: 0
 max: 2
 subdivisions: 10
@@ -142,7 +142,7 @@ tolerance: 0.02
 title: Połącz pasujące pary
 pairs:
   - { left: '$\frac{3}{4}$ kilograma', right: '$750\text{ g}$' }
-  - { left: '$2\text{ m }5\text{ cm}$', right: '$2,05\text{ m}$' }
+  - { left: '$2\text{ m }5\text{ cm}$', right: '$2{,}05\text{ m}$' }
   - { left: 'średnica koła o promieniu $6\text{ cm}$', right: '$12\text{ cm}$' }
   - { left: 'liczba krawędzi prostopadłościanu', right: '$12$' }
   - { left: '$3\frac{2}{5}$ jako ułamek niewłaściwy', right: '$\frac{17}{5}$' }
@@ -176,29 +176,29 @@ questions:
     explanation: 'Dodajemy całości i liczniki: $3\frac{9}{7}$. Ponieważ $\frac{9}{7} = 1\frac{2}{7}$, razem otrzymujemy $4\frac{2}{7}$.'
   - question: 'Która z liczb dziesiętnych jest największa?'
     options:
-      - text: '$3,4$'
+      - text: '$3{,}4$'
         correct: true
-      - text: '$3,39$'
-        feedback: 'Dopisz zero na końcu, aby porównać setne: $3,40 > 3,39$!'
-      - text: '$3,09$'
-      - text: '$3,35$'
-    explanation: 'Porównujemy od części dziesiątych: w $3,4$ mamy $4$ dziesiąte, a w $3,39$ tylko $3$ dziesiąte.'
-  - question: 'Ile to jest $5,2 - 1,45$?'
+      - text: '$3{,}39$'
+        feedback: 'Dopisz zero na końcu, aby porównać setne: $3{,}40 > 3{,}39$!'
+      - text: '$3{,}09$'
+      - text: '$3{,}35$'
+    explanation: 'Porównujemy od części dziesiątych: w $3{,}4$ mamy $4$ dziesiąte, a w $3{,}39$ tylko $3$ dziesiąte.'
+  - question: 'Ile to jest $5{,}2 - 1{,}45$?'
     options:
-      - text: '$3,75$'
+      - text: '$3{,}75$'
         correct: true
-      - text: '$4,25$'
-        feedback: 'Zapisz z dopisanym zerem: $5,20 - 1,45$. Musisz rozmienić dziesiąte i jedności!'
-      - text: '$3,85$'
-      - text: '$4,75$'
-    explanation: '$5,20 - 1,45 = 3,75$ (sprawdzenie: $3,75 + 1,45 = 5,20$).'
+      - text: '$4{,}25$'
+        feedback: 'Zapisz z dopisanym zerem: $5{,}20 - 1{,}45$. Musisz rozmienić dziesiąte i jedności!'
+      - text: '$3{,}85$'
+      - text: '$4{,}75$'
+    explanation: '$5{,}20 - 1{,}45 = 3{,}75$ (sprawdzenie: $3{,}75 + 1{,}45 = 5{,}20$).'
   - question: 'Na planie w skali $1:200$ prostokątny ogród ma wymiary $4\text{ cm}$ na $3\text{ cm}$. Jakie wymiary ma ten ogród w rzeczywistości?'
     options:
       - text: '$8\text{ m}$ na $6\text{ m}$'
         correct: true
       - text: '$80\text{ m}$ na $60\text{ m}$'
         feedback: 'W skali $1:200$ każdy $1\text{ cm}$ na planie to $200\text{ cm} = 2\text{ m}$ w terenie!'
-      - text: '$2\text{ m}$ na $1,5\text{ m}$'
+      - text: '$2\text{ m}$ na $1{,}5\text{ m}$'
       - text: '$800\text{ m}$ na $600\text{ m}$'
     explanation: '$4 \cdot 200\text{ cm} = 800\text{ cm} = 8\text{ m}$ oraz $3 \cdot 200\text{ cm} = 600\text{ cm} = 6\text{ m}$.'
   - question: 'Worek mąki waży $2\text{ kg}$, a do ciasta zużyto $65\text{ dag}$. Ile mąki zostało w worku?'
@@ -253,16 +253,16 @@ answer: |
 ```reveal
 title: Wyzwanie 2 – piknik z ułamkami i wagą
 prompt: 'Na klasowy piknik kupiono 2,4 kg jabłek i 1,85 kg gruszek. Z wszystkich jabłek zjedzono dokładnie $\frac{3}{4}$ (trzy czwarte). Ile kilogramów owoców razem zostało na koniec pikniku?'
-hint: Zamień $2,4\text{ kg}$ jabłek na dekagramy lub gramy, aby łatwo policzyć ćwiartkę (czyli $\frac{1}{4}$, która została z jabłek!), a potem dodaj masę niezjedzonych gruszek.
+hint: Zamień $2{,}4\text{ kg}$ jabłek na dekagramy lub gramy, aby łatwo policzyć ćwiartkę (czyli $\frac{1}{4}$, która została z jabłek!), a potem dodaj masę niezjedzonych gruszek.
 answer: |
   Z jabłek zjedzono $\frac{3}{4}$, więc została dokładnie $\frac{1}{4}$ jabłek.  
-  Zamieniamy $2,4\text{ kg} = 2400\text{ g}$. Jedna czwarta z $2400\text{ g}$ to $2400 : 4 = 600\text{ g} = 0,6\text{ kg}$.  
-  Dodajemy gruszki (które zostały w całości): $0,6\text{ kg} + 1,85\text{ kg} = \mathbf{2,45\text{ kg}}$ owoców.
+  Zamieniamy $2{,}4\text{ kg} = 2400\text{ g}$. Jedna czwarta z $2400\text{ g}$ to $2400 : 4 = 600\text{ g} = 0{,}6\text{ kg}$.  
+  Dodajemy gruszki (które zostały w całości): $0{,}6\text{ kg} + 1{,}85\text{ kg} = \mathbf{2{,}45\text{ kg}}$ owoców.
 ```
 
 ## Podsumowanie
 
-- Ułamki zwykłe i dziesiętne to **dwa języki do opisywania tych samych liczb** – np. $\frac{1}{2} = 0,5$, $\frac{1}{4} = 0,25$, $\frac{3}{4} = 0,75$.
-- Przy dodawaniu i odejmowaniu ułamków dziesiętnych zawsze ustawiaj **przecinek pod przecinkiem**, a przy porównywaniu pamiętaj, że $3,4 = 3,40 > 3,39$.
+- Ułamki zwykłe i dziesiętne to **dwa języki do opisywania tych samych liczb** – np. $\frac{1}{2} = 0{,}5$, $\frac{1}{4} = 0{,}25$, $\frac{3}{4} = 0{,}75$.
+- Przy dodawaniu i odejmowaniu ułamków dziesiętnych zawsze ustawiaj **przecinek pod przecinkiem**, a przy porównywaniu pamiętaj, że $3{,}4 = 3{,}40 > 3{,}39$.
 - Skala $1:100$ oznacza $100$ razy większe długości w terenie – najpierw przelicz boki na rzeczywistość, a dopiero potem obliczaj pole!
 - Prostopadłościan i sześcian mają zawsze **$6$ ścian, $12$ krawędzi i $8$ wierzchołków**, a każdą siatkę można sprawdzić w wyobraźni, składając ściany do pudełka.

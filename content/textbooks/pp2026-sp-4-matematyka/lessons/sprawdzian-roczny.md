@@ -66,15 +66,15 @@ questions:
     explanation: 'Jedna ósma tabliczki to $24 : 8 = 3$ kostki. Maja zjadła $3 \cdot 3 = 9$ kostek, więc zostało $24 - 9 = 15$ kostek (czyli $\frac{5}{8}$).'
   - question: 'Zadanie 5. Który wynik działania na ułamkach dziesiętnych jest poprawny?'
     options:
-      - text: '$6,3 - 2,45 = 3,85$'
+      - text: '$6{,}3 - 2{,}45 = 3{,}85$'
         correct: true
-      - text: '$4,7 + 0,5 = 4,12$'
-        feedback: '$7$ dziesiątych plus $5$ dziesiątych to $12$ dziesiątych, czyli $1,2$, więc $4,7 + 0,5 = 5,2$!'
-      - text: '$3,08 > 3,2$'
-        feedback: 'Porównaj części dziesiąte: $3,08 < 3,20$.'
-      - text: '$1\text{ m }4\text{ cm} = 1,4\text{ m}$'
-        feedback: 'Centymetr to setna część metra, więc $1\text{ m }4\text{ cm} = 1,04\text{ m}$!'
-    explanation: 'Zapisujemy $6,30 - 2,45 = 3,85$ (sprawdzenie: $3,85 + 2,45 = 6,30$).'
+      - text: '$4{,}7 + 0{,}5 = 4{,}12$'
+        feedback: '$7$ dziesiątych plus $5$ dziesiątych to $12$ dziesiątych, czyli $1{,}2$, więc $4{,}7 + 0{,}5 = 5{,}2$!'
+      - text: '$3{,}08 > 3{,}2$'
+        feedback: 'Porównaj części dziesiąte: $3{,}08 < 3{,}20$.'
+      - text: '$1\text{ m }4\text{ cm} = 1{,}4\text{ m}$'
+        feedback: 'Centymetr to setna część metra, więc $1\text{ m }4\text{ cm} = 1{,}04\text{ m}$!'
+    explanation: 'Zapisujemy $6{,}30 - 2{,}45 = 3{,}85$ (sprawdzenie: $3{,}85 + 2{,}45 = 6{,}30$).'
   - question: 'Zadanie 6. Na mapie w skali $1:1000$ ścieżka w parku ma długość $7\text{ cm}$. Ile metrów ma ta ścieżka w rzeczywistości?'
     options:
       - text: '$70\text{ m}$'
@@ -110,14 +110,14 @@ Rozwiąż każde zadanie na kartce, zapisując wszystkie obliczenia i odpowiedź
 ```reveal
 title: Zadanie otwarte 1 – zakupy na klasowy turniej (3 pkt)
 prompt: 'Klasa IVa kupuje przekąski na turniej gier planszowych: 3 paczki jabłek po 6,40 zł każda, 2 soki po 5,85 zł każdy oraz paczkę ciastek za 7,90 zł. Skarbnik klasy płaci banknotem 50 zł. Ile złotych reszty powinien otrzymać?'
-hint: Oblicz osobno koszt jabłek, koszt soków, zsumuj cały rachunek (pamiętaj o przecinku pod przecinkiem!), a potem odejmij sumę od $50,00\text{ zł}$.
+hint: Oblicz osobno koszt jabłek, koszt soków, zsumuj cały rachunek (pamiętaj o przecinku pod przecinkiem!), a potem odejmij sumę od $50{,}00\text{ zł}$.
 answer: |
-  **Krok 1 – koszt jabłek:** $6,40 + 6,40 + 6,40 = 19,20\text{ zł}$ (można też w groszach: $3 \cdot 640\text{ gr} = 1920\text{ gr} = 19,20\text{ zł}$).  
-  **Krok 2 – koszt soków:** $5,85 + 5,85 = 11,70\text{ zł}$.  
-  **Krok 3 – łączny rachunek:** $19,20 + 11,70 + 7,90 = 30,90 + 7,90 = 38,80\text{ zł}$.  
-  **Krok 4 – reszta:** $50,00 - 38,80 = \mathbf{11,20\text{ zł}}$.  
-  **Odpowiedź:** Skarbnik powinien otrzymać **$11,20\text{ zł}$ reszty**.  
-  *Samosprawdzenie:* $38,80 + 11,20 = 50,00\text{ zł}$ – zgadza się!
+  **Krok 1 – koszt jabłek:** $6{,}40 + 6{,}40 + 6{,}40 = 19{,}20\text{ zł}$ (można też w groszach: $3 \cdot 640\text{ gr} = 1920\text{ gr} = 19{,}20\text{ zł}$).  
+  **Krok 2 – koszt soków:** $5{,}85 + 5{,}85 = 11{,}70\text{ zł}$.  
+  **Krok 3 – łączny rachunek:** $19{,}20 + 11{,}70 + 7{,}90 = 30{,}90 + 7{,}90 = 38{,}80\text{ zł}$.  
+  **Krok 4 – reszta:** $50{,}00 - 38{,}80 = \mathbf{11{,}20\text{ zł}}$.  
+  **Odpowiedź:** Skarbnik powinien otrzymać **$11{,}20\text{ zł}$ reszty**.  
+  *Samosprawdzenie:* $38{,}80 + 11{,}20 = 50{,}00\text{ zł}$ – zgadza się!
 ```
 
 ```reveal

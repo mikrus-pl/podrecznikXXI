@@ -45,7 +45,7 @@ done: Mamy plan – możemy zaczynać badanie!
 ```callout
 kind: wskazowka
 title: Jak mądrze używać kalkulatora przy prawdziwych danych?
-text: 'Kalkulator świetnie oszczędza czas, gdy dodajesz siedem rzeczywistych odczytów z licznika (np. $482,6 + 451,3 + \dots$) albo mnożysz przez $52$ tygodnie i cenę wody. **Złota zasada badacza:** zawsze oszacuj wynik przed wciśnięciem `=`. Jeśli Twoje dzienne wyniki leżą między $370\text{ l}$ a $510\text{ l}$, to średnia MUSI wypaść gdzieś w okolicach $420\text{–}450\text{ l}$. Jeśli na ekranie wyskoczy $2940$, od razu wiesz, że zapomniano podzielić sumę przez $7$!'
+text: 'Kalkulator świetnie oszczędza czas, gdy dodajesz siedem rzeczywistych odczytów z licznika (np. $482{,}6 + 451{,}3 + \dots$) albo mnożysz przez $52$ tygodnie i cenę wody. **Złota zasada badacza:** zawsze oszacuj wynik przed wciśnięciem `=`. Jeśli Twoje dzienne wyniki leżą między $370\text{ l}$ a $510\text{ l}$, to średnia MUSI wypaść gdzieś w okolicach $420\text{–}450\text{ l}$. Jeśli na ekranie wyskoczy $2940$, od razu wiesz, że zapomniano podzielić sumę przez $7$!'
 ```
 
 ## Przykładowe wyniki grupy Stasia (czteroosobowa rodzina)
@@ -63,7 +63,7 @@ Zobacz tabelę, którą przygotował Staś z rodzicami. W **Tygodniu 1** rodzina
 | Niedziela | $560$ | $480$ | $80$ |
 | **Razem w tygodniu** | **$3570\text{ l}$** | **$2940\text{ l}$** | **$630\text{ l}$** |
 | **Średnia dzienna (rodzina)** | **$510\text{ l}$** | **$420\text{ l}$** | **$90\text{ l}$** |
-| **Średnia dzienna na 1 osobę** | **$127,5\text{ l}$** | **$105\text{ l}$** | **$22,5\text{ l}$** |
+| **Średnia dzienna na 1 osobę** | **$127{,}5\text{ l}$** | **$105\text{ l}$** | **$22{,}5\text{ l}$** |
 
 ```scene
 model: matematyka/wyrownywanie-wiez
@@ -122,7 +122,7 @@ parts:
 
 Sprawdź, co od razu widać z uporządkowanej tabeli:
 1. Najwięcej wody rodzina zużywa w **soboty** (dzień prania i porządków) oraz w **niedziele** (wspólne gotowanie i kąpiele).
-2. Trzy drobne zmiany bez żadnej straty wygody obniżyły średnie dzienne zużycie rodziny aż o **$90\text{ litrów}$** (czyli o $22,5\text{ l}$ na osobę – to ponad dwa pełne wiadra wody dziennie na każdego domownika!).
+2. Trzy drobne zmiany bez żadnej straty wygody obniżyły średnie dzienne zużycie rodziny aż o **$90\text{ litrów}$** (czyli o $22{,}5\text{ l}$ na osobę – to ponad dwa pełne wiadra wody dziennie na każdego domownika!).
 
 ```callout
 kind: uwaga
@@ -136,9 +136,9 @@ Przećwicz na danych z projektu Stasia, Poli i Filipa obliczenia, które potem w
 
 ```reveal
 title: Zadanie projektowe 1 – roczna oszczędność w litrach, m³ i złotówkach
-prompt: 'Rodzina Stasia zaoszczędziła $630\text{ litrów}$ wody w jeden tydzień. Przyjmijmy, że utrzyma te nawyki przez cały rok ($52$ tygodnie), a cena $1\text{ m}^3$ wody wraz ze ściekami wynosi $14,50\text{ zł}$. (a) Ile litrów i ile metrów sześciennych wody zaoszczędzi rodzina w ciągu roku? (b) Ile złotych zostanie w domowym budżecie po roku?'
-hint: '(a) Pomnóż $52 \cdot 630$, a potem podziel wynik przez $1000$, bo $1\text{ m}^3 = 1000\text{ l}$. (b) Pomnóż liczbę metrów sześciennych przez $14,50\text{ zł}$ (użyj kalkulatora i sprawdź szacunkiem: ok. $33 \cdot 15$).'
-answer: '(a) Roczna oszczędność wody: $52 \cdot 630\text{ l} = \mathbf{32\,760\text{ litrów}}$. Zamieniamy na metry sześcienne: $32\,760 : 1000 = \mathbf{32,76\text{ m}^3}$ (to ponad $160$ pełnych wanien wody!). (b) Oszczędność finansowa: $32,76 \cdot 14,50\text{ zł} = \mathbf{475,02\text{ zł}}$. *Sprawdzenie szacunkiem:* $33 \cdot 15 = 495\text{ zł}$ – wynik $475,02\text{ zł}$ ma idealny rząd wielkości!'
+prompt: 'Rodzina Stasia zaoszczędziła $630\text{ litrów}$ wody w jeden tydzień. Przyjmijmy, że utrzyma te nawyki przez cały rok ($52$ tygodnie), a cena $1\text{ m}^3$ wody wraz ze ściekami wynosi $14{,}50\text{ zł}$. (a) Ile litrów i ile metrów sześciennych wody zaoszczędzi rodzina w ciągu roku? (b) Ile złotych zostanie w domowym budżecie po roku?'
+hint: '(a) Pomnóż $52 \cdot 630$, a potem podziel wynik przez $1000$, bo $1\text{ m}^3 = 1000\text{ l}$. (b) Pomnóż liczbę metrów sześciennych przez $14{,}50\text{ zł}$ (użyj kalkulatora i sprawdź szacunkiem: ok. $33 \cdot 15$).'
+answer: '(a) Roczna oszczędność wody: $52 \cdot 630\text{ l} = \mathbf{32\,760\text{ litrów}}$. Zamieniamy na metry sześcienne: $32\,760 : 1000 = \mathbf{32{,}76\text{ m}^3}$ (to ponad $160$ pełnych wanien wody!). (b) Oszczędność finansowa: $32{,}76 \cdot 14{,}50\text{ zł} = \mathbf{475{,}02\text{ zł}}$. *Sprawdzenie szacunkiem:* $33 \cdot 15 = 495\text{ zł}$ – wynik $475{,}02\text{ zł}$ ma idealny rząd wielkości!'
 ```
 
 ```reveal
@@ -150,9 +150,9 @@ answer: '(a) W ciągu $1$ godziny: $4 \cdot 250\text{ ml} = 1000\text{ ml} = \ma
 
 ```reveal
 title: Zadanie projektowe 3 – wariant energetyczny (prąd w kWh)
-prompt: 'Grupa Filipa zbadała dzienne zużycie energii elektrycznej w mieszkaniu przez pięć dni roboczych (w kilowatogodzinach, $\text{kWh}$): Pon $7,4$, Wt $6,8$, Śr $8,2$, Czw $7,1$, Pt $8,0$. Oblicz: (a) średnie dzienne zużycie prądu, (b) średni dzienny koszt energii, jeśli $1\text{ kWh}$ kosztuje $1,10\text{ zł}$.'
-hint: 'Dodaj pięć pomiarów (zauważ wygodną parę $6,8 + 8,2 = 15$!), podziel sumę przez $5$, a potem pomnóż wynik przez $1,10\text{ zł}$.'
-answer: '(a) Suma zużycia z $5$ dni: $(6,8 + 8,2) + (7,4 + 7,1) + 8,0 = 15,0 + 14,5 + 8,0 = 37,5\text{ kWh}$. Średnie dzienne zużycie: $37,5 : 5 = \mathbf{7,5\text{ kWh}}$. (b) Średni dzienny koszt: $7,5 \cdot 1,10\text{ zł} = 7,50 + 0,75 = \mathbf{8,25\text{ zł}}$.'
+prompt: 'Grupa Filipa zbadała dzienne zużycie energii elektrycznej w mieszkaniu przez pięć dni roboczych (w kilowatogodzinach, $\text{kWh}$): Pon $7{,}4$, Wt $6{,}8$, Śr $8{,}2$, Czw $7{,}1$, Pt $8{,}0$. Oblicz: (a) średnie dzienne zużycie prądu, (b) średni dzienny koszt energii, jeśli $1\text{ kWh}$ kosztuje $1{,}10\text{ zł}$.'
+hint: 'Dodaj pięć pomiarów (zauważ wygodną parę $6{,}8 + 8{,}2 = 15$!), podziel sumę przez $5$, a potem pomnóż wynik przez $1{,}10\text{ zł}$.'
+answer: '(a) Suma zużycia z $5$ dni: $(6{,}8 + 8{,}2) + (7{,}4 + 7{,}1) + 8{,}0 = 15{,}0 + 14{,}5 + 8{,}0 = 37{,}5\text{ kWh}$. Średnie dzienne zużycie: $37{,}5 : 5 = \mathbf{7{,}5\text{ kWh}}$. (b) Średni dzienny koszt: $7{,}5 \cdot 1{,}10\text{ zł} = 7{,}50 + 0{,}75 = \mathbf{8{,}25\text{ zł}}$.'
 ```
 
 ## Sprawdź się przed prezentacją projektu
@@ -171,28 +171,28 @@ questions:
       - text: '$40\text{ litrów}$'
         feedback: '$40 \cdot 7 = 280$, zabrakło jednego zera!'
     explanation: '$2800 : 7 = 400\text{ litrów}$ dziennie.'
-  - question: 'Wyłączanie listwy zasilającej na noc oszczędza w pokoju $0,4\text{ kWh}$ energii dziennie. Ile $\text{kWh}$ zaoszczędzisz przez $30$ dni?'
+  - question: 'Wyłączanie listwy zasilającej na noc oszczędza w pokoju $0{,}4\text{ kWh}$ energii dziennie. Ile $\text{kWh}$ zaoszczędzisz przez $30$ dni?'
     options:
       - text: '$12\text{ kWh}$'
         correct: true
-      - text: '$1,2\text{ kWh}$'
-        feedback: '$30 \cdot 0,4 = 3 \cdot 4 = 12\text{ kWh}$, nie $1,2\text{ kWh}$!'
+      - text: '$1{,}2\text{ kWh}$'
+        feedback: '$30 \cdot 0{,}4 = 3 \cdot 4 = 12\text{ kWh}$, nie $1{,}2\text{ kWh}$!'
       - text: '$120\text{ kWh}$'
-        feedback: 'Pamiętaj o jednym miejscu po przecinku: $30 \cdot 4 = 120$, więc $30 \cdot 0,4 = 12$.'
-      - text: '$7,5\text{ kWh}$'
-        feedback: 'Pomnóż $30$ przez $0,4$ (cztery dziesiąte z $30$).'
-    explanation: '$30 \cdot 0,4 = 12\text{ kWh}$.'
-  - question: 'Chcesz policzyć na kalkulatorze średnią z czterech dni: $142,8\text{ l}$, $151,2\text{ l}$, $139,6\text{ l}$ i $146,4\text{ l}$. Na ekranie kalkulatora pojawił się wynik $580$. Co najprawdopodobniej się stało?'
+        feedback: 'Pamiętaj o jednym miejscu po przecinku: $30 \cdot 4 = 120$, więc $30 \cdot 0{,}4 = 12$.'
+      - text: '$7{,}5\text{ kWh}$'
+        feedback: 'Pomnóż $30$ przez $0{,}4$ (cztery dziesiąte z $30$).'
+    explanation: '$30 \cdot 0{,}4 = 12\text{ kWh}$.'
+  - question: 'Chcesz policzyć na kalkulatorze średnią z czterech dni: $142{,}8\text{ l}$, $151{,}2\text{ l}$, $139{,}6\text{ l}$ i $146{,}4\text{ l}$. Na ekranie kalkulatora pojawił się wynik $580$. Co najprawdopodobniej się stało?'
     options:
       - text: 'Dodano liczby, ale zapomniano podzielić sumę przez 4.'
         correct: true
       - text: 'To poprawna średnia arytmetyczna.'
-        feedback: 'Średnia nie może być większa od największej z liczb ($151,2$)! Szacowanie od razu ujawnia błąd.'
+        feedback: 'Średnia nie może być większa od największej z liczb ($151{,}2$)! Szacowanie od razu ujawnia błąd.'
       - text: 'Podzielono przez 4 dwa razy.'
         feedback: 'Wtedy wynik byłby znacznie mniejszy od $140$, a nie czterokrotnie większy.'
       - text: 'Kalkulator zaokrąglił wynik do pełnych dziesiątek.'
         feedback: '$580$ to dokładna suma czterech pomiarów – trzeba ją jeszcze podzielić przez $4$ ($580 : 4 = 145\text{ l}$).'
-    explanation: 'Średnia musi leżeć między $139,6$ a $151,2$. Wynik $580$ to suma wszystkich czterech dni; po podzieleniu przez $4$ otrzymujemy $145\text{ l}$.'
+    explanation: 'Średnia musi leżeć między $139{,}6$ a $151{,}2$. Wynik $580$ to suma wszystkich czterech dni; po podzieleniu przez $4$ otrzymujemy $145\text{ l}$.'
   - question: 'Co powinno znaleźć się w dobrym raporcie lub plakacie z projektu badawczego? Zaznacz WSZYSTKIE właściwe elementy.'
     multiple: true
     options:

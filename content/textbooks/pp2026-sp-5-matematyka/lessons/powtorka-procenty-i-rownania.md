@@ -21,7 +21,7 @@ title: Pięć filarów tego rozdziału
 steps:
   - icon: '🟩'
     title: '1. Procent to część ze stu'
-    text: 'Na siatce $10 \times 10$ każda kratka to $1\% = \frac{1}{100} = 0,01$. Od ręki kojarzysz: $100\% = 1$, $50\% = \frac{1}{2}$, $25\% = \frac{1}{4}$, $10\% = \frac{1}{10}$ oraz $75\% = \frac{3}{4}$.'
+    text: 'Na siatce $10 \times 10$ każda kratka to $1\% = \frac{1}{100} = 0{,}01$. Od ręki kojarzysz: $100\% = 1$, $50\% = \frac{1}{2}$, $25\% = \frac{1}{4}$, $10\% = \frac{1}{10}$ oraz $75\% = \frac{3}{4}$.'
   - icon: '🧱'
     title: '2. Obliczanie procentu liczby'
     text: 'Z prostych klocków ($10\%$, $5\%$, $1\%$, $25\%$, $50\%$) zbudujesz każdy codzienny procent, np. $15\% = 10\% + 5\%$. Przy rabacie pamiętaj, aby odjąć kwotę obniżki od starej ceny!'
@@ -33,7 +33,7 @@ steps:
     text: 'Co zrobisz z jedną stroną równania, zrób dokładnie to samo z drugą. W równaniu $2x + 5 = 17$ najpierw usuń $+5$, potem podziel przez $2$ – i zawsze sprawdź wynik ($L = P$).'
   - icon: '🚆'
     title: '5. Prędkość, droga i czas'
-    text: 'Prędkość to droga w jednej jednostce czasu ($s = v \cdot t$, $v = s : t$, $t = s : v$). Zawsze dopasowuj jednostki: $30\text{ min} = 0,5\text{ h}$, $15\text{ min} = 0,25\text{ h}$, a $1\text{ m/s} = 3,6\text{ km/h}$.'
+    text: 'Prędkość to droga w jednej jednostce czasu ($s = v \cdot t$, $v = s : t$, $t = s : v$). Zawsze dopasowuj jednostki: $30\text{ min} = 0{,}5\text{ h}$, $15\text{ min} = 0{,}25\text{ h}$, a $1\text{ m/s} = 3{,}6\text{ km/h}$.'
 done: Cały rozdział w jednym obrazie!
 ```
 
@@ -92,14 +92,14 @@ Klikaj fiszki i sprawdzaj, czy odpowiedź pojawia się w Twojej głowie, zanim o
 ```flashcards
 title: Najważniejsze zasady rozdziału
 cards:
-  - { front: 'Jakim ułamkiem zwykłym i dziesiętnym jest $25\%$?', back: 'Ćwiercią całości: $\frac{1}{4} = 0,25$. Liczysz je przez dzielenie przez $4$.' }
+  - { front: 'Jakim ułamkiem zwykłym i dziesiętnym jest $25\%$?', back: 'Ćwiercią całości: $\frac{1}{4} = 0{,}25$. Liczysz je przez dzielenie przez $4$.' }
   - { front: 'Jak szybko obliczyć $15\%$ z danej kwoty w pamięci?', back: 'Rozbij na $10\% + 5\%$: podziel liczbę przez $10$, potem weź połowę wyniku i dodaj obie liczby.' }
   - { front: 'Co znaczy zapis $5x$ i jaka jest jego wartość dla $x = 3$?', back: 'Oznacza mnożenie $5 \cdot x$. Dla $x = 3$ wynosi $5 \cdot 3 = 15$ (nie $53$!).' }
   - { front: 'Od czego zacząć rozwiązywanie równania $3x - 4 = 17$?', back: 'Od dodania $4$ do obu stron ($3x = 21$), a dopiero potem podziel obie strony przez $3$ ($x = 7$).' }
   - { front: 'Jak upewnić się, że rozwiązanie równania jest bezbłędne?', back: 'Podstawić wynik za $x$ do początkowego równania i sprawdzić, czy lewa strona równa się prawej ($L = P$).' }
   - { front: 'Jak policzyć czas podróży $t$, znając drogę $s$ i prędkość $v$?', back: 'Podziel drogę przez prędkość: $t = s : v$ (pamiętając o zgodności jednostek!).' }
-  - { front: 'Ile to $45\text{ minut}$ zapisane w godzinach?', back: '$\frac{45}{60}\text{ h} = \frac{3}{4}\text{ h} = 0,75\text{ h}$ (trzy kwadranse).' }
-  - { front: 'Ile kilometrów na godzinę to $10\text{ m/s}$?', back: '$36\text{ km/h}$ (ponieważ $1\text{ m/s} = 3,6\text{ km/h}$, a w godzinie jest $3600$ sekund).' }
+  - { front: 'Ile to $45\text{ minut}$ zapisane w godzinach?', back: '$\frac{45}{60}\text{ h} = \frac{3}{4}\text{ h} = 0{,}75\text{ h}$ (trzy kwadranse).' }
+  - { front: 'Ile kilometrów na godzinę to $10\text{ m/s}$?', back: '$36\text{ km/h}$ (ponieważ $1\text{ m/s} = 3{,}6\text{ km/h}$, a w godzinie jest $3600$ sekund).' }
 ```
 
 ```match
@@ -126,7 +126,7 @@ questions:
         feedback: '$20\%$ to jedna piąta całości ($\frac{20}{100} = \frac{1}{5}$), a nie $20$ osób!'
       - text: '4 uczniów'
       - text: '10 uczniów'
-    explanation: '$20\% = \frac{1}{5}$, więc $25 : 5 = 5$ uczniów (albo $10\%$ z $25 = 2,5$, więc $20\% = 5$).'
+    explanation: '$20\% = \frac{1}{5}$, więc $25 : 5 = 5$ uczniów (albo $10\%$ z $25 = 2{,}5$, więc $20\% = 5$).'
   - question: 'Kurtka kosztowała $300\text{ zł}$ i została przeceniona o $15\%$. Ile kosztuje teraz?'
     options:
       - text: '$255\text{ zł}$'
@@ -150,7 +150,7 @@ questions:
     options:
       - text: '$x = 7$'
         correct: true
-      - text: '$x = 3,4$'
+      - text: '$x = 3{,}4$'
         feedback: 'Przy odejmowaniu $-9$ dodajemy $9$ do obu stron ($26 + 9 = 35$), a nie odejmujemy!'
       - text: '$x = 35$'
         feedback: '$35$ to wartość $5x$ – podziel jeszcze obie strony przez $5$.'
@@ -188,10 +188,10 @@ questions:
       - text: '$15\text{ m/s}$'
         correct: true
       - text: '$50\text{ km/h}$'
-        feedback: 'Przelicz $15\text{ m/s}$ na $\text{km/h}$: $15 \cdot 3,6 = 54\text{ km/h}$, czyli więcej niż $50\text{ km/h}$!'
+        feedback: 'Przelicz $15\text{ m/s}$ na $\text{km/h}$: $15 \cdot 3{,}6 = 54\text{ km/h}$, czyli więcej niż $50\text{ km/h}$!'
       - text: '$10\text{ m/s}$'
       - text: '$45\text{ km/h}$'
-    explanation: 'Zamieniamy wszystko na $\text{km/h}$: $10\text{ m/s} = 36\text{ km/h}$, natomiast $15\text{ m/s} = 15 \cdot 3,6 = 54\text{ km/h}$, więc $15\text{ m/s}$ jest największą prędkością.'
+    explanation: 'Zamieniamy wszystko na $\text{km/h}$: $10\text{ m/s} = 36\text{ km/h}$, natomiast $15\text{ m/s} = 15 \cdot 3{,}6 = 54\text{ km/h}$, więc $15\text{ m/s}$ jest największą prędkością.'
 ```
 
 ## Wyzwania na myślenie
@@ -235,7 +235,7 @@ hint: 'W a) odróżnij procenty od złotówek, w b) sprawdź wynik podstawieniem
 answer: |-
   - a) **Błąd:** odjęto $25\text{ zł}$ zamiast $25\%$! Poprawnie: $25\%$ ze $120\text{ zł}$ to ćwierć, czyli $120 : 4 = 30\text{ zł}$. Nowa cena po obniżce to $120 - 30 = \mathbf{90\text{ zł}}$.
   - b) **Błąd:** przy dzieleniu przez $2$ zapomniano podzielić także liczbę $4$ (sprawdzenie: $2 \cdot 4 + 4 = 12 \neq 16$). Najbezpieczniej najpierw odjąć $4$ od obu stron: $2x = 12$, a potem podzielić przez $2$: $\mathbf{x = 6}$ ($L = 2 \cdot 6 + 4 = 16 = P$).
-  - c) **Błąd:** pomnożono $\text{km/h}$ przez minuty bez zamiany jednostek! Poprawnie: $30\text{ min} = 0,5\text{ h}$, więc droga wynosi $12 \cdot 0,5 = \mathbf{6\text{ km}}$.
+  - c) **Błąd:** pomnożono $\text{km/h}$ przez minuty bez zamiany jednostek! Poprawnie: $30\text{ min} = 0{,}5\text{ h}$, więc droga wynosi $12 \cdot 0{,}5 = \mathbf{6\text{ km}}$.
 ```
 
 ## Podsumowanie
@@ -243,4 +243,4 @@ answer: |-
 - **Procenty** to po prostu ułamki o mianowniku $100$: metodą klocków ($10\%$, $5\%$, $1\%$, $25\%$, $50\%$) policzysz rabat i każdą część całości bez stresu.
 - **Wyrażenia algebraiczne** pozwalają jednym zapisem (np. $14n + 5$) opisać całą rodzinę sytuacji, a podstawienie liczby za literę daje konkretny wynik.
 - **Proste równania** rozwiązujesz zgodnie z zasadą wagi szalkowej i zawsze weryfikujesz sprawdzeniem **$L = P$**.
-- W zadaniach z **prędkością, drogą i czasem** pilnuj zgodności jednostek i pamiętaj o szybkich zamianach minut na ułamki godziny oraz zależności $1\text{ m/s} = 3,6\text{ km/h}$.
+- W zadaniach z **prędkością, drogą i czasem** pilnuj zgodności jednostek i pamiętaj o szybkich zamianach minut na ułamki godziny oraz zależności $1\text{ m/s} = 3{,}6\text{ km/h}$.

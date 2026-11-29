@@ -201,12 +201,12 @@ answer: |-
 
 ```reveal
 title: Zadanie 3 – wzór na listwy przypodłogowe
-prompt: 'Do wykończenia prostokątnego pokoju o wymiarach $a$ na $b$ (w metrach), w którym drzwi mają szerokość $1\text{ m}$, potrzeba listwy o długości opisanej wzorem $L = 2a + 2b - 1$. Ile metrów listwy trzeba kupić do pokoju o wymiarach $a = 4\text{ m}$ i $b = 3,5\text{ m}$?'
-hint: 'Podstaw $a = 4$ oraz $b = 3,5$ do wzoru i policz zgodnie z kolejnością działań.'
+prompt: 'Do wykończenia prostokątnego pokoju o wymiarach $a$ na $b$ (w metrach), w którym drzwi mają szerokość $1\text{ m}$, potrzeba listwy o długości opisanej wzorem $L = 2a + 2b - 1$. Ile metrów listwy trzeba kupić do pokoju o wymiarach $a = 4\text{ m}$ i $b = 3{,}5\text{ m}$?'
+hint: 'Podstaw $a = 4$ oraz $b = 3{,}5$ do wzoru i policz zgodnie z kolejnością działań.'
 answer: |-
-  Podstawiamy $a = 4$ oraz $b = 3,5$:
+  Podstawiamy $a = 4$ oraz $b = 3{,}5$:
 
-  $$L = 2 \cdot 4 + 2 \cdot 3,5 - 1 = 8 + 7 - 1 = 14\text{ m}$$
+  $$L = 2 \cdot 4 + 2 \cdot 3{,}5 - 1 = 8 + 7 - 1 = 14\text{ m}$$
 
   Trzeba kupić **14 metrów** listwy przypodłogowej.
 ```

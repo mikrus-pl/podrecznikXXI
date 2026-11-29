@@ -28,7 +28,7 @@ Dlatego na całym świecie umówiono się na **wspólne kwadraty jednostkowe**. 
 ```callout
 kind: ciekawostka
 title: Centymetr kwadratowy w Twoim zeszycie
-text: 'Jedna kratka w typowym zeszycie do matematyki ma bok równy pół centymetra ($0,5\text{ cm}$). Dlatego **jedna kratka to NIE jest $1\text{ cm}^2$**! Aby otrzymać kwadrat o boku $1\text{ cm}$, musisz połączyć **2 kratki w prawo i 2 kratki w dół**, czyli razem **4 kratki zeszytu = $1\text{ cm}^2$**.'
+text: 'Jedna kratka w typowym zeszycie do matematyki ma bok równy pół centymetra ($0{,}5\text{ cm}$). Dlatego **jedna kratka to NIE jest $1\text{ cm}^2$**! Aby otrzymać kwadrat o boku $1\text{ cm}$, musisz połączyć **2 kratki w prawo i 2 kratki w dół**, czyli razem **4 kratki zeszytu = $1\text{ cm}^2$**.'
 ```
 
 A czym mierzy się bardzo duże powierzchnie, na przykład pola uprawne, lasy albo całe miasta? Do tego służą jeszcze większe kwadraty:

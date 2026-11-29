@@ -263,7 +263,7 @@ answer: |
   $$P = \frac{12\text{ cm} \cdot 16\text{ cm}}{2} = 6\text{ cm} \cdot 16\text{ cm} = 96\text{ cm}^2$$
 
   2. Skoro $P = a \cdot h$, to $10\text{ cm} \cdot h = 96\text{ cm}^2$. Dzielimy przez $10$:
-  $$h = 96 : 10 = \mathbf{9,6\text{ cm}}$$
+  $$h = 96 : 10 = \mathbf{9{,}6\text{ cm}}$$
 ```
 
 ## Sprawdź się
@@ -297,7 +297,7 @@ questions:
       - text: '$140\text{ cm}^2$'
         feedback: '$28\text{ cm}$ to obwód (cztery boki razem!). Najpierw podziel obwód przez $4$, aby poznać długość jednego boku.'
       - text: '$70\text{ cm}^2$'
-      - text: '$17,5\text{ cm}^2$'
+      - text: '$17{,}5\text{ cm}^2$'
     explanation: 'Wszystkie $4$ boki rombu są równe, więc bok ma $a = 28 : 4 = 7\text{ cm}$. Pole wynosi $P = 7 \cdot 5 = 35\text{ cm}^2$.'
   - question: 'Pole rombu wynosi $42\text{ cm}^2$, a jedna z jego przekątnych ma długość $7\text{ cm}$. Jaką długość ma druga przekątna?'
     options:

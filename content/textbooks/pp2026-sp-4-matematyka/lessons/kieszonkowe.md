@@ -117,11 +117,11 @@ parts:
 | **RAZEM** | **140,00 zł** | **40,00 zł** | **100,00 zł** | **100,00 zł** |
 
 Sprawdźmy poprawność tabeli Amelii:
-- Suma przychodów: $30 + 30 + 50 + 30 = 140,00\text{ zł}$.
-- Suma wydatków: $8,50 + 16,00 + 9,50 + 6,00 = 40,00\text{ zł}$.
-- Suma oszczędności: $140,00 - 40,00 = \mathbf{100,00\text{ zł}}$.
+- Suma przychodów: $30 + 30 + 50 + 30 = 140{,}00\text{ zł}$.
+- Suma wydatków: $8{,}50 + 16{,}00 + 9{,}50 + 6{,}00 = 40{,}00\text{ zł}$.
+- Suma oszczędności: $140{,}00 - 40{,}00 = \mathbf{100{,}00\text{ zł}}$.
 
-Po czterech tygodniach Amelii brakuje już tylko $115 - 100 = \mathbf{15,00\text{ zł}}$! W piątym tygodniu bez trudu uzbiera resztę i kupi swoją grę.
+Po czterech tygodniach Amelii brakuje już tylko $115 - 100 = \mathbf{15{,}00\text{ zł}}$! W piątym tygodniu bez trudu uzbiera resztę i kupi swoją grę.
 
 ## Efekt drobiazgów – gdzie uciekają pieniądze?
 
@@ -176,9 +176,9 @@ parts:
     text: 'Rachunek tygodnia, stan skarbonki i tydzień, w którym cel zostanie osiągnięty (dalsze tygodnie liczymy jak 4. tydzień).'
 ```
 
-- Batonik ze sklepiku za **3,50 zł** kupowany codziennie przez 20 dni kosztuje $20 \cdot 3,50\text{ zł} = \mathbf{70,00\text{ zł}}$ miesięcznie!
-- Jeśli zamiast codziennie kupujesz go tylko w piątki (4 razy w miesiącu), płacisz $4 \cdot 3,50\text{ zł} = \mathbf{14,00\text{ zł}}$.
-- Różnica zostaje w skarbonce: $70,00 - 14,00 = \mathbf{56,00\text{ zł}}$ oszczędności w jeden miesiąc!
+- Batonik ze sklepiku za **3,50 zł** kupowany codziennie przez 20 dni kosztuje $20 \cdot 3{,}50\text{ zł} = \mathbf{70{,}00\text{ zł}}$ miesięcznie!
+- Jeśli zamiast codziennie kupujesz go tylko w piątki (4 razy w miesiącu), płacisz $4 \cdot 3{,}50\text{ zł} = \mathbf{14{,}00\text{ zł}}$.
+- Różnica zostaje w skarbonce: $70{,}00 - 14{,}00 = \mathbf{56{,}00\text{ zł}}$ oszczędności w jeden miesiąc!
 
 Małe kwoty powtarzane każdego dnia zamieniają się w bardzo duże sumy – zarówno wtedy, gdy je **wydajesz**, jak i wtedy, gdy je **odkładasz**!
 
@@ -212,8 +212,8 @@ answer: 'Miałaby $100 - 20 = \mathbf{80\text{ zł}}$. Do gry za 115 zł brakowa
 ```reveal
 title: Zadanie 3 – ile daje jedna mała zmiana?
 prompt: 'Zamiast kupować w szkolnym automacie butelkę wody za 3,20 zł codziennie przez 20 dni w miesiącu, zabierasz wodę w bidonie z domu. Ile zaoszczędzisz w jeden miesiąc, a ile przez 5 miesięcy szkoły?'
-hint: 'Oblicz $20 \cdot 3,20\text{ zł}$, a wynik pomnóż przez 5.'
-answer: 'W jeden miesiąc zaoszczędzisz $20 \cdot 3,20\text{ zł} = 20 \cdot 3\text{ zł} + 20 \cdot 20\text{ gr} = 60\text{ zł} + 4\text{ zł} = \mathbf{64\text{ zł}}$. Przez 5 miesięcy to aż $5 \cdot 64 = \mathbf{320\text{ zł}}$!'
+hint: 'Oblicz $20 \cdot 3{,}20\text{ zł}$, a wynik pomnóż przez 5.'
+answer: 'W jeden miesiąc zaoszczędzisz $20 \cdot 3{,}20\text{ zł} = 20 \cdot 3\text{ zł} + 20 \cdot 20\text{ gr} = 60\text{ zł} + 4\text{ zł} = \mathbf{64\text{ zł}}$. Przez 5 miesięcy to aż $5 \cdot 64 = \mathbf{320\text{ zł}}$!'
 ```
 
 ## Sprawdź się
@@ -230,7 +230,7 @@ questions:
       - text: '140,00 zł'
         feedback: '140,00 zł to łączne przychody.'
       - text: '35,50 zł'
-    explanation: '$8,50 + 16,00 + 9,50 + 6,00 = 40,00\text{ zł}$.'
+    explanation: '$8{,}50 + 16{,}00 + 9{,}50 + 6{,}00 = 40{,}00\text{ zł}$.'
   - question: 'Odkładasz po 15 zł każdego tygodnia. Ile pełnych tygodni zajmie uzbieranie na grę za 100 zł?'
     options:
       - text: '7 tygodni'
@@ -248,7 +248,7 @@ questions:
       - text: '45,00 zł'
         feedback: '45 zł to koszt tylko przez 10 dni.'
       - text: '80,50 zł'
-        feedback: '$20 \cdot 4\text{ zł} = 80\text{ zł}$, a $20 \cdot 0,50\text{ zł} = 10\text{ zł}$ → razem 90 zł.'
+        feedback: '$20 \cdot 4\text{ zł} = 80\text{ zł}$, a $20 \cdot 0{,}50\text{ zł} = 10\text{ zł}$ → razem 90 zł.'
       - text: '9,00 zł'
   - question: 'Która zasada najlepiej chroni przed tym, żeby kieszonkowe „zniknęło” przed końcem tygodnia?'
     options:

@@ -12,9 +12,9 @@ keywords: [ułamek zwykły, ułamek dziesiętny, zamiana ułamków, rozszerzanie
 
 ## Dwa różne ubrania dla tej samej liczby
 
-Lena i Filip nalewali sok jabłkowy do identycznych dzbanków o pojemności 1 litra. Na dzbanku Leny podziałka była zapisana w ułamkach zwykłych: $\frac{1}{2}\text{ l}$, a na dzbanku Filipa w ułamkach dziesiętnych: $0,5\text{ l}$. Oboje nalali sok dokładnie do połowy.
+Lena i Filip nalewali sok jabłkowy do identycznych dzbanków o pojemności 1 litra. Na dzbanku Leny podziałka była zapisana w ułamkach zwykłych: $\frac{1}{2}\text{ l}$, a na dzbanku Filipa w ułamkach dziesiętnych: $0{,}5\text{ l}$. Oboje nalali sok dokładnie do połowy.
 
-Czy któreś z nich ma więcej soku? Oczywiście, że nie! Liczby $\frac{1}{2}$ i $0,5$ to **ta sama liczba**, tylko ubrana w dwa różne stroje: raz z kreską ułamkową, a raz z przecinkiem.
+Czy któreś z nich ma więcej soku? Oczywiście, że nie! Liczby $\frac{1}{2}$ i $0{,}5$ to **ta sama liczba**, tylko ubrana w dwa różne stroje: raz z kreską ułamkową, a raz z przecinkiem.
 
 Najpierw zobacz oba „stroje” liczby na tabliczce ze 100 kostek.
 
@@ -66,20 +66,20 @@ parts:
 title: Jak zamienić ułamek o mianowniku 10 lub 100 na dziesiętny?
 steps:
   - icon: 🔟
-    text: 'Spójrz na mianownik. Jeśli pod kreską jest **$10$** (jedno zero), po przecinku będzie **jedna cyfra**: $\frac{3}{10} = 0,3$, a $2\frac{7}{10} = 2,7$.'
+    text: 'Spójrz na mianownik. Jeśli pod kreską jest **$10$** (jedno zero), po przecinku będzie **jedna cyfra**: $\frac{3}{10} = 0{,}3$, a $2\frac{7}{10} = 2{,}7$.'
   - icon: 💯
-    text: 'Jeśli pod kreską jest **$100$** (dwa zera), po przecinku będą **dwie cyfry**: $\frac{47}{100} = 0,47$, a $5\frac{19}{100} = 5,19$.'
+    text: 'Jeśli pod kreską jest **$100$** (dwa zera), po przecinku będą **dwie cyfry**: $\frac{47}{100} = 0{,}47$, a $5\frac{19}{100} = 5{,}19$.'
   - icon: ⚠️
-    text: 'Uwaga na jednocyfrowy licznik przy mianowniku $100$! Ułamek $\frac{6}{100}$ musi mieć **dwie** cyfry po przecinku, więc wpisujemy zero pomocnicze: $\frac{6}{100} = 0,06$.'
+    text: 'Uwaga na jednocyfrowy licznik przy mianowniku $100$! Ułamek $\frac{6}{100}$ musi mieć **dwie** cyfry po przecinku, więc wpisujemy zero pomocnicze: $\frac{6}{100} = 0{,}06$.'
   - icon: 🔁
-    text: 'W drugą stronę działa to identycznie: policz cyfry po przecinku. Jedna cyfra daje mianownik $10$ ($0,9 = \frac{9}{10}$), dwie cyfry dają mianownik $100$ ($1,04 = 1\frac{4}{100}$).'
+    text: 'W drugą stronę działa to identycznie: policz cyfry po przecinku. Jedna cyfra daje mianownik $10$ ($0{,}9 = \frac{9}{10}$), dwie cyfry dają mianownik $100$ ($1{,}04 = 1\frac{4}{100}$).'
 done: Rozumiem!
 ```
 
 ```callout
 kind: zapamietaj
 title: Zera w mianowniku = cyfry po przecinku
-text: 'Tyle, ile **zer** ma mianownik ($10$ ma jedno zero, $100$ ma dwa zera), tyle dokładnie **cyfr po przecinku** ma ułamek dziesiętny! Przykłady: $\frac{8}{10} = 0,8$, $\frac{8}{100} = 0,08$, $3\frac{5}{100} = 3,05$.'
+text: 'Tyle, ile **zer** ma mianownik ($10$ ma jedno zero, $100$ ma dwa zera), tyle dokładnie **cyfr po przecinku** ma ułamek dziesiętny! Przykłady: $\frac{8}{10} = 0{,}8$, $\frac{8}{100} = 0{,}08$, $3\frac{5}{100} = 3{,}05$.'
 ```
 
 ## A gdy w mianowniku nie ma 10 ani 100?
@@ -88,15 +88,15 @@ Co zrobić z ułamkiem $\frac{1}{2}$, $\frac{3}{5}$ albo $\frac{1}{4}$? Przecie�
 
 Zobacz, jak pięknie to działa:
 
-- $\frac{1}{2} = \frac{1 \cdot 5}{2 \cdot 5} = \frac{5}{10} = 0,5$
-- $\frac{3}{5} = \frac{3 \cdot 2}{5 \cdot 2} = \frac{6}{10} = 0,6$
-- $\frac{1}{4} = \frac{1 \cdot 25}{4 \cdot 25} = \frac{25}{100} = 0,25$
-- $\frac{3}{4} = \frac{3 \cdot 25}{4 \cdot 25} = \frac{75}{100} = 0,75$
-- $\frac{7}{20} = \frac{7 \cdot 5}{20 \cdot 5} = \frac{35}{100} = 0,35$
-- $\frac{9}{25} = \frac{9 \cdot 4}{25 \cdot 4} = \frac{36}{100} = 0,36$
-- $\frac{13}{50} = \frac{13 \cdot 2}{50 \cdot 2} = \frac{26}{100} = 0,26$
+- $\frac{1}{2} = \frac{1 \cdot 5}{2 \cdot 5} = \frac{5}{10} = 0{,}5$
+- $\frac{3}{5} = \frac{3 \cdot 2}{5 \cdot 2} = \frac{6}{10} = 0{,}6$
+- $\frac{1}{4} = \frac{1 \cdot 25}{4 \cdot 25} = \frac{25}{100} = 0{,}25$
+- $\frac{3}{4} = \frac{3 \cdot 25}{4 \cdot 25} = \frac{75}{100} = 0{,}75$
+- $\frac{7}{20} = \frac{7 \cdot 5}{20 \cdot 5} = \frac{35}{100} = 0{,}35$
+- $\frac{9}{25} = \frac{9 \cdot 4}{25 \cdot 4} = \frac{36}{100} = 0{,}36$
+- $\frac{13}{50} = \frac{13 \cdot 2}{50 \cdot 2} = \frac{26}{100} = 0{,}26$
 
-Dlaczego właśnie $4 \cdot 25 = 100$? Pomyśl o złotówce: 100 groszy można podzielić na 4 równe kupki po **25 groszy**! Dlatego ćwierć złotówki to $0,25\text{ zł}$, połowa złotówki to $0,50\text{ zł}$ (czyli $0,5\text{ zł}$), a trzy czwarte złotówki to $0,75\text{ zł}$.
+Dlaczego właśnie $4 \cdot 25 = 100$? Pomyśl o złotówce: 100 groszy można podzielić na 4 równe kupki po **25 groszy**! Dlatego ćwierć złotówki to $0{,}25\text{ zł}$, połowa złotówki to $0{,}50\text{ zł}$ (czyli $0{,}5\text{ zł}$), a trzy czwarte złotówki to $0{,}75\text{ zł}$.
 
 ## Złota tabelka przyjaciół
 
@@ -104,25 +104,25 @@ Tę piątkę ułamków spotkasz w matematyce i w życiu codziennym setki razy. W
 
 | ułamek zwykły | rozszerzenie do 10 lub 100 | ułamek dziesiętny | skojarzenie z pieniędzmi |
 |---|---|---|---|
-| $\frac{1}{2}$ | $\frac{5}{10}$ | $0,5$ | pół złotówki = 50 gr |
-| $\frac{1}{4}$ | $\frac{25}{100}$ | $0,25$ | ćwierć złotówki = 25 gr |
-| $\frac{3}{4}$ | $\frac{75}{100}$ | $0,75$ | trzy ćwierci = 75 gr |
-| $\frac{1}{5}$ | $\frac{2}{10}$ | $0,2$ | piąta część = 20 gr |
-| $\frac{1}{10}$ | $\frac{1}{10}$ | $0,1$ | dziesiąta część = 10 gr |
+| $\frac{1}{2}$ | $\frac{5}{10}$ | $0{,}5$ | pół złotówki = 50 gr |
+| $\frac{1}{4}$ | $\frac{25}{100}$ | $0{,}25$ | ćwierć złotówki = 25 gr |
+| $\frac{3}{4}$ | $\frac{75}{100}$ | $0{,}75$ | trzy ćwierci = 75 gr |
+| $\frac{1}{5}$ | $\frac{2}{10}$ | $0{,}2$ | piąta część = 20 gr |
+| $\frac{1}{10}$ | $\frac{1}{10}$ | $0{,}1$ | dziesiąta część = 10 gr |
 
 ```callout
 kind: wskazowka
 title: Skracanie w drugą stronę
-text: 'Gdy zamieniasz ułamek dziesiętny na zwykły, najpierw wpisz mianownik $10$ albo $100$, a potem **skróć**, jeśli się da! Na przykład: $0,4 = \frac{4}{10} = \frac{2}{5}$ albo $0,75 = \frac{75}{100} = \frac{3}{4}$.'
+text: 'Gdy zamieniasz ułamek dziesiętny na zwykły, najpierw wpisz mianownik $10$ albo $100$, a potem **skróć**, jeśli się da! Na przykład: $0{,}4 = \frac{4}{10} = \frac{2}{5}$ albo $0{,}75 = \frac{75}{100} = \frac{3}{4}$.'
 ```
 
 ## Zobacz to na pasku!
 
-Przekonaj się na pasku podzielonym na 10 części, że ułamek $\frac{3}{5}$ to dokładnie tyle samo, co $\frac{6}{10}$, czyli $0,6$.
+Przekonaj się na pasku podzielonym na 10 części, że ułamek $\frac{3}{5}$ to dokładnie tyle samo, co $\frac{6}{10}$, czyli $0{,}6$.
 
 ```fraction
 title: Rozszerzanie na pasku – zamień trzy piąte na dziesiąte
-task: 'Zamaluj na pasku z 10 części tyle, aby otrzymać dokładnie $\frac{3}{5}$ (czyli $0,6$).'
+task: 'Zamaluj na pasku z 10 części tyle, aby otrzymać dokładnie $\frac{3}{5}$ (czyli $0{,}6$).'
 denominator: 10
 lockDenominator: true
 shape: bar
@@ -142,32 +142,32 @@ text: 'Spróbuj rozszerzyć $\frac{1}{3}$ tak, żeby w mianowniku dostać $10$ a
 ```match
 title: Połącz ułamek zwykły z jego zapisem dziesiętnym
 pairs:
-  - { left: '$\frac{1}{2}$', right: '$0,5$' }
-  - { left: '$\frac{1}{4}$', right: '$0,25$' }
-  - { left: '$\frac{3}{4}$', right: '$0,75$' }
-  - { left: '$\frac{2}{5}$', right: '$0,4$' }
-  - { left: '$\frac{3}{100}$', right: '$0,03$' }
+  - { left: '$\frac{1}{2}$', right: '$0{,}5$' }
+  - { left: '$\frac{1}{4}$', right: '$0{,}25$' }
+  - { left: '$\frac{3}{4}$', right: '$0{,}75$' }
+  - { left: '$\frac{2}{5}$', right: '$0{,}4$' }
+  - { left: '$\frac{3}{100}$', right: '$0{,}03$' }
 ```
 
 ```reveal
 title: Zadanie 1 – liczby mieszane
 prompt: 'Zapisz w postaci ułamków dziesiętnych: $1\frac{1}{2}$, $3\frac{1}{4}$, $2\frac{4}{5}$, $7\frac{9}{100}$.'
 hint: 'Całości zostają bez zmian przed przecinkiem – zamieniaj tylko część ułamkową.'
-answer: '$1\frac{1}{2} = 1\frac{5}{10} = \mathbf{1,5}$; $3\frac{1}{4} = 3\frac{25}{100} = \mathbf{3,25}$; $2\frac{4}{5} = 2\frac{8}{10} = \mathbf{2,8}$; $7\frac{9}{100} = \mathbf{7,09}$.'
+answer: '$1\frac{1}{2} = 1\frac{5}{10} = \mathbf{1{,}5}$; $3\frac{1}{4} = 3\frac{25}{100} = \mathbf{3{,}25}$; $2\frac{4}{5} = 2\frac{8}{10} = \mathbf{2{,}8}$; $7\frac{9}{100} = \mathbf{7{,}09}$.'
 ```
 
 ```reveal
 title: Zadanie 2 – ułamki niewłaściwe
 prompt: 'Jak zapisać ułamek $\frac{17}{10}$ oraz $\frac{125}{100}$ w postaci dziesiętnej?'
 hint: 'Wyłącz najpierw całości z ułamka niewłaściwego!'
-answer: 'W $\frac{17}{10}$ mieści się $1$ całość i zostaje $\frac{7}{10}$, więc $\frac{17}{10} = 1\frac{7}{10} = \mathbf{1,7}$. W $\frac{125}{100}$ mieści się $1$ całość i $\frac{25}{100}$, więc $\frac{125}{100} = 1\frac{25}{100} = \mathbf{1,25}$.'
+answer: 'W $\frac{17}{10}$ mieści się $1$ całość i zostaje $\frac{7}{10}$, więc $\frac{17}{10} = 1\frac{7}{10} = \mathbf{1{,}7}$. W $\frac{125}{100}$ mieści się $1$ całość i $\frac{25}{100}$, więc $\frac{125}{100} = 1\frac{25}{100} = \mathbf{1{,}25}$.'
 ```
 
 ```reveal
 title: Zadanie 3 – w drugą stronę ze skracaniem
-prompt: 'Zamień na ułamki zwykłe nieskracalne (lub liczby mieszane): $0,8$, $0,35$, $2,25$.'
+prompt: 'Zamień na ułamki zwykłe nieskracalne (lub liczby mieszane): $0{,}8$, $0{,}35$, $2{,}25$.'
 hint: 'Zapisz z mianownikiem 10 lub 100, a potem podziel licznik i mianownik przez wspólny dzielnik.'
-answer: '$0,8 = \frac{8}{10} = \mathbf{\frac{4}{5}}$ (dzielimy przez 2); $0,35 = \frac{35}{100} = \mathbf{\frac{7}{20}}$ (dzielimy przez 5); $2,25 = 2\frac{25}{100} = \mathbf{2\frac{1}{4}}$ (dzielimy przez 25).'
+answer: '$0{,}8 = \frac{8}{10} = \mathbf{\frac{4}{5}}$ (dzielimy przez 2); $0{,}35 = \frac{35}{100} = \mathbf{\frac{7}{20}}$ (dzielimy przez 5); $2{,}25 = 2\frac{25}{100} = \mathbf{2\frac{1}{4}}$ (dzielimy przez 25).'
 ```
 
 ## Sprawdź się
@@ -177,45 +177,45 @@ title: Pięć pytań – dwa zapisy jednej liczby
 questions:
   - question: 'Który ułamek dziesiętny jest równy $\frac{3}{4}$?'
     options:
-      - text: '$0,75$'
+      - text: '$0{,}75$'
         correct: true
-      - text: '$0,34$'
+      - text: '$0{,}34$'
         feedback: 'Nie przepisujemy po prostu cyfr licznika i mianownika po przecinku! Rozszerz $\frac{3}{4}$ przez 25 do $\frac{75}{100}$.'
-      - text: '$3,4$'
-        feedback: '$3,4$ to więcej niż 3 całości, a $\frac{3}{4}$ jest mniejsze od 1.'
-      - text: '$0,25$'
-        feedback: '$0,25$ to jedna czwarta ($\frac{1}{4}$).'
-    explanation: 'Rozszerzamy licznik i mianownik przez 25: $\frac{3}{4} = \frac{75}{100} = 0,75$.'
+      - text: '$3{,}4$'
+        feedback: '$3{,}4$ to więcej niż 3 całości, a $\frac{3}{4}$ jest mniejsze od 1.'
+      - text: '$0{,}25$'
+        feedback: '$0{,}25$ to jedna czwarta ($\frac{1}{4}$).'
+    explanation: 'Rozszerzamy licznik i mianownik przez 25: $\frac{3}{4} = \frac{75}{100} = 0{,}75$.'
   - question: 'Jak zapisać $4\frac{7}{100}$ w postaci dziesiętnej?'
     options:
-      - text: '$4,07$'
+      - text: '$4{,}07$'
         correct: true
-      - text: '$4,7$'
-        feedback: '$4,7$ to $4\frac{7}{10}$, czyli siedem dziesiątych.'
-      - text: '$4,70$'
-        feedback: '$4,70$ to $4\frac{70}{100}$.'
-      - text: '$40,7$'
-  - question: 'Który ułamek zwykły jest równy $0,2$?'
+      - text: '$4{,}7$'
+        feedback: '$4{,}7$ to $4\frac{7}{10}$, czyli siedem dziesiątych.'
+      - text: '$4{,}70$'
+        feedback: '$4{,}70$ to $4\frac{70}{100}$.'
+      - text: '$40{,}7$'
+  - question: 'Który ułamek zwykły jest równy $0{,}2$?'
     options:
       - text: '$\frac{1}{5}$'
         correct: true
       - text: '$\frac{1}{2}$'
-        feedback: '$\frac{1}{2}$ to $0,5$, czyli połowa.'
+        feedback: '$\frac{1}{2}$ to $0{,}5$, czyli połowa.'
       - text: '$\frac{2}{100}$'
-        feedback: '$\frac{2}{100}$ to $0,02$.'
+        feedback: '$\frac{2}{100}$ to $0{,}02$.'
       - text: '$\frac{1}{20}$'
-    explanation: '$0,2 = \frac{2}{10}$, a po skróceniu przez 2 otrzymujemy $\frac{1}{5}$.'
+    explanation: '$0{,}2 = \frac{2}{10}$, a po skróceniu przez 2 otrzymujemy $\frac{1}{5}$.'
   - question: 'Ile wynosi $\frac{11}{25}$ w zapisie dziesiętnym?'
     options:
-      - text: '$0,44$'
+      - text: '$0{,}44$'
         correct: true
-      - text: '$0,11$'
+      - text: '$0{,}11$'
         feedback: 'W mianowniku jest 25, a nie 100 – najpierw rozszerz ułamek przez 4.'
-      - text: '$0,22$'
+      - text: '$0{,}22$'
         feedback: 'Pomnożono przez 2 (to daje mianownik 50), a trzeba pomnożyć przez 4.'
-      - text: '$1,125$'
-    explanation: 'Ponieważ $25 \cdot 4 = 100$, mnożymy także licznik przez 4: $\frac{11 \cdot 4}{25 \cdot 4} = \frac{44}{100} = 0,44$.'
-  - question: 'Zaznacz wszystkie zapisy równe liczbie $1,5$.'
+      - text: '$1{,}125$'
+    explanation: 'Ponieważ $25 \cdot 4 = 100$, mnożymy także licznik przez 4: $\frac{11 \cdot 4}{25 \cdot 4} = \frac{44}{100} = 0{,}44$.'
+  - question: 'Zaznacz wszystkie zapisy równe liczbie $1{,}5$.'
     multiple: true
     options:
       - text: '$1\frac{1}{2}$'
@@ -225,14 +225,14 @@ questions:
       - text: '$1\frac{50}{100}$'
         correct: true
       - text: '$1\frac{1}{5}$'
-        feedback: '$1\frac{1}{5} = 1\frac{2}{10} = 1,2$.'
+        feedback: '$1\frac{1}{5} = 1\frac{2}{10} = 1{,}2$.'
       - text: '$1\frac{5}{100}$'
-        feedback: '$1\frac{5}{100} = 1,05$.'
+        feedback: '$1\frac{5}{100} = 1{,}05$.'
 ```
 
 ## Podsumowanie
 
 - Ułamek dziesiętny i ułamek zwykły to dwa różne zapisy tej samej liczby.
-- Mianownik $10$ oznacza **jedną** cyfrę po przecinku ($\frac{4}{10} = 0,4$), a mianownik $100$ oznacza **dwie** cyfry po przecinku ($\frac{4}{100} = 0,04$).
+- Mianownik $10$ oznacza **jedną** cyfrę po przecinku ($\frac{4}{10} = 0{,}4$), a mianownik $100$ oznacza **dwie** cyfry po przecinku ($\frac{4}{100} = 0{,}04$).
 - Aby zamienić ułamek zwykły o mianowniku $2, 4, 5, 20, 25$ lub $50$ na dziesiętny, rozszerzamy go do mianownika $10$ lub $100$.
-- Najważniejsze pary warto znać na pamięć: $\frac{1}{2} = 0,5$, $\frac{1}{4} = 0,25$, $\frac{3}{4} = 0,75$, $\frac{1}{5} = 0,2$.
+- Najważniejsze pary warto znać na pamięć: $\frac{1}{2} = 0{,}5$, $\frac{1}{4} = 0{,}25$, $\frac{3}{4} = 0{,}75$, $\frac{1}{5} = 0{,}2$.

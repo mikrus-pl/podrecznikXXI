@@ -168,23 +168,23 @@ pairs:
 ```reveal
 title: Zadanie 1 – jedna połowa dachu altanki (z nadmiarową daną!)
 prompt: |
-  Każda z czterech ścianek dachu ogrodowej altanki ma kształt trapezu równoramiennego. Dolna krawędź (podstawa) ma $4\text{ m}$, górna krawędź ma $1,6\text{ m}$, ukośne ramię ma $2,5\text{ m}$, a wysokość trapezu wynosi $2\text{ m}$. Jakie pole ma jedna taka ścianka dachu?
-hint: 'Uważaj! Długość ukośnego ramienia ($2,5\text{ m}$) nie jest wysokością trapezu! Do wzoru weź tylko obie równoległe podstawy i wysokość.'
+  Każda z czterech ścianek dachu ogrodowej altanki ma kształt trapezu równoramiennego. Dolna krawędź (podstawa) ma $4\text{ m}$, górna krawędź ma $1{,}6\text{ m}$, ukośne ramię ma $2{,}5\text{ m}$, a wysokość trapezu wynosi $2\text{ m}$. Jakie pole ma jedna taka ścianka dachu?
+hint: 'Uważaj! Długość ukośnego ramienia ($2{,}5\text{ m}$) nie jest wysokością trapezu! Do wzoru weź tylko obie równoległe podstawy i wysokość.'
 answer: |
-  Wypisujemy potrzebne dane: $a = 4\text{ m}$, $b = 1,6\text{ m}$, $h = 2\text{ m}$ (ramię $2,5\text{ m}$ pomijamy przy obliczaniu pola).
+  Wypisujemy potrzebne dane: $a = 4\text{ m}$, $b = 1{,}6\text{ m}$, $h = 2\text{ m}$ (ramię $2{,}5\text{ m}$ pomijamy przy obliczaniu pola).
 
   Obliczamy pole:
-  $$P = \frac{(4 + 1,6) \cdot 2}{2} = 5,6 \cdot 1 = \mathbf{5,6\text{ m}^2}$$
+  $$P = \frac{(4 + 1{,}6) \cdot 2}{2} = 5{,}6 \cdot 1 = \mathbf{5{,}6\text{ m}^2}$$
   (Zauważ, jak pięknie dwójka w wysokości $h = 2$ skróciła się od razu z dwójką w mianowniku!)
 ```
 
 ```reveal
 title: Zadanie 2 – trapez prostokątny z różnymi jednostkami
 prompt: |
-  Nina wycięła z kartonu trapez prostokątny o podstawach długości $1,4\text{ dm}$ i $6\text{ cm}$. Ramię prostopadłe do podstaw ma długość $8\text{ cm}$, a drugie (ukośne) ramię ma $10\text{ cm}$. Oblicz pole i obwód tej figury w centymetrach (i centymetrach kwadratowych).
-hint: 'Najpierw zamień $1,4\text{ dm}$ na centymetry ($1\text{ dm} = 10\text{ cm}$). Do pola użyj ramienia prostopadłego jako wysokości, a do obwodu dodaj wszystkie cztery boki!'
+  Nina wycięła z kartonu trapez prostokątny o podstawach długości $1{,}4\text{ dm}$ i $6\text{ cm}$. Ramię prostopadłe do podstaw ma długość $8\text{ cm}$, a drugie (ukośne) ramię ma $10\text{ cm}$. Oblicz pole i obwód tej figury w centymetrach (i centymetrach kwadratowych).
+hint: 'Najpierw zamień $1{,}4\text{ dm}$ na centymetry ($1\text{ dm} = 10\text{ cm}$). Do pola użyj ramienia prostopadłego jako wysokości, a do obwodu dodaj wszystkie cztery boki!'
 answer: |
-  Zamieniamy jednostki: $a = 1,4\text{ dm} = 14\text{ cm}$, $b = 6\text{ cm}$, $h = 8\text{ cm}$, ukośne ramię $c = 10\text{ cm}$.
+  Zamieniamy jednostki: $a = 1{,}4\text{ dm} = 14\text{ cm}$, $b = 6\text{ cm}$, $h = 8\text{ cm}$, ukośne ramię $c = 10\text{ cm}$.
 
   **Pole:**
   $$P = \frac{(14 + 6) \cdot 8}{2} = \frac{20 \cdot 8}{2} = 10 \cdot 8 = \mathbf{80\text{ cm}^2}$$
@@ -245,7 +245,7 @@ questions:
       - text: '$6\text{ cm}$'
         correct: true
       - text: '$3\text{ cm}$'
-        feedback: 'Sprawdź: gdyby $h = 3\text{ cm}$, to $P = \frac{(7+2)\cdot 3}{2} = 13,5\text{ cm}^2$. Pamiętaj, aby najpierw podwoić pole!'
+        feedback: 'Sprawdź: gdyby $h = 3\text{ cm}$, to $P = \frac{(7+2)\cdot 3}{2} = 13{,}5\text{ cm}^2$. Pamiętaj, aby najpierw podwoić pole!'
       - text: '$9\text{ cm}$'
       - text: '$18\text{ cm}$'
     explanation: 'Podwajamy pole: $2 \cdot 27 = 54\text{ cm}^2$. Suma podstaw: $7 + 2 = 9\text{ cm}$. Wysokość: $h = 54 : 9 = 6\text{ cm}$.'

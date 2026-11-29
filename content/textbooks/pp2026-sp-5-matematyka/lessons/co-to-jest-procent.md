@@ -23,7 +23,7 @@ title: Czym jest procent?
 text: |-
   **Jeden procent ($1\%$)** to dokładnie **jedna setna część całości**:
 
-  $$1\% = \frac{1}{100} = 0,01$$
+  $$1\% = \frac{1}{100} = 0{,}01$$
 
   Gdy mówimy, że coś stanowi $25\%$ całości, mamy na myśli $25$ części ze $100$ jednakowych części tej całości.
 ```
@@ -92,16 +92,16 @@ steps:
     text: 'Zamalowujemy wszystkie **100 kratek ze 100**. Mamy cały kwadrat: $100\% = \frac{100}{100} = 1$. Bateria naładowana w $100\%$ jest pełna, a sok $100\%$ nie ma żadnych dolewek wody.'
   - icon: '🌗'
     title: '50% to dokładnie połowa'
-    text: 'Zamalowujemy **50 kratek ze 100** (czyli 5 pełnych wierszy z 10). Po skróceniu ułamka dostajemy dokładnie połowę: $50\% = \frac{50}{100} = \frac{1}{2} = 0,5$. Żeby policzyć $50\%$ czegoś, wystarczy podzielić przez $2$.'
+    text: 'Zamalowujemy **50 kratek ze 100** (czyli 5 pełnych wierszy z 10). Po skróceniu ułamka dostajemy dokładnie połowę: $50\% = \frac{50}{100} = \frac{1}{2} = 0{,}5$. Żeby policzyć $50\%$ czegoś, wystarczy podzielić przez $2$.'
   - icon: '🧩'
     title: '25% to jedna czwarta (ćwierć)'
-    text: 'Zamalowujemy **25 kratek ze 100** (na przykład kwadrat $5 \times 5$ w rogu siatki). Cała siatka mieści dokładnie cztery takie kwadraty! Stąd $25\% = \frac{25}{100} = \frac{1}{4} = 0,25$. To połowa z połowy, czyli dzielenie przez $4$.'
+    text: 'Zamalowujemy **25 kratek ze 100** (na przykład kwadrat $5 \times 5$ w rogu siatki). Cała siatka mieści dokładnie cztery takie kwadraty! Stąd $25\% = \frac{25}{100} = \frac{1}{4} = 0{,}25$. To połowa z połowy, czyli dzielenie przez $4$.'
   - icon: '📏'
     title: '10% to jedna dziesiąta'
-    text: 'Zamalowujemy jeden pełny pasek, czyli **10 kratek ze 100**. W całej siatce jest 10 takich pasków, więc $10\% = \frac{10}{100} = \frac{1}{10} = 0,1$. Żeby policzyć $10\%$, wystarczy podzielić przez $10$.'
+    text: 'Zamalowujemy jeden pełny pasek, czyli **10 kratek ze 100**. W całej siatce jest 10 takich pasków, więc $10\% = \frac{10}{100} = \frac{1}{10} = 0{,}1$. Żeby policzyć $10\%$, wystarczy podzielić przez $10$.'
   - icon: '🔹'
     title: '1% to jedna setna'
-    text: 'Zamalowujemy zaledwie **1 pojedynczą kratkę ze 100**: $1\% = \frac{1}{100} = 0,01$. Tyle wynosi dokładnie 1 grosz w stosunku do 1 złotówki, bo $1\text{ zł} = 100\text{ gr}$!'
+    text: 'Zamalowujemy zaledwie **1 pojedynczą kratkę ze 100**: $1\% = \frac{1}{100} = 0{,}01$. Tyle wynosi dokładnie 1 grosz w stosunku do 1 złotówki, bo $1\text{ zł} = 100\text{ gr}$!'
 done: Widzę wszystkie pięć procentów!
 ```
 
@@ -155,20 +155,20 @@ Procent nie jest żadnym nowym gatunkiem liczby. To po prostu inny, wygodny w co
 | procent | ile kratek ze 100 | ułamek zwykły | ułamek dziesiętny | jak policzyć w głowie |
 |---:|---:|---:|---:|---|
 | $100\%$ | $100$ | $1$ | $1$ | całość |
-| $50\%$ | $50$ | $\frac{1}{2}$ | $0,5$ | podziel przez $2$ |
-| $25\%$ | $25$ | $\frac{1}{4}$ | $0,25$ | podziel przez $4$ |
-| $75\%$ | $75$ | $\frac{3}{4}$ | $0,75$ | trzy ćwiartki ($3 \cdot 25\%$) |
-| $20\%$ | $20$ | $\frac{1}{5}$ | $0,2$ | podziel przez $5$ (albo $2 \cdot 10\%$) |
-| $10\%$ | $10$ | $\frac{1}{10}$ | $0,1$ | podziel przez $10$ |
-| $1\%$ | $1$ | $\frac{1}{100}$ | $0,01$ | podziel przez $100$ |
+| $50\%$ | $50$ | $\frac{1}{2}$ | $0{,}5$ | podziel przez $2$ |
+| $25\%$ | $25$ | $\frac{1}{4}$ | $0{,}25$ | podziel przez $4$ |
+| $75\%$ | $75$ | $\frac{3}{4}$ | $0{,}75$ | trzy ćwiartki ($3 \cdot 25\%$) |
+| $20\%$ | $20$ | $\frac{1}{5}$ | $0{,}2$ | podziel przez $5$ (albo $2 \cdot 10\%$) |
+| $10\%$ | $10$ | $\frac{1}{10}$ | $0{,}1$ | podziel przez $10$ |
+| $1\%$ | $1$ | $\frac{1}{100}$ | $0{,}01$ | podziel przez $100$ |
 
 ```callout
 kind: zapamietaj
 title: Błyskawiczna zamiana między procentem a ułamkiem
 text: |-
   Znak **%** działa jak skrót od „podziel przez $100$” (przesuń przecinek o **dwa miejsca w lewo**):
-  - $37\% = \frac{37}{100} = 0,37$,
-  - $5\% = \frac{5}{100} = 0,05$ (uważaj: $0,5$ to $50\%$, nie $5\%$!),
+  - $37\% = \frac{37}{100} = 0{,}37$,
+  - $5\% = \frac{5}{100} = 0{,}05$ (uważaj: $0{,}5$ to $50\%$, nie $5\%$!),
   - w drugą stronę, aby zamienić ułamek na procenty, rozszerz mianownik do $100$ albo pomnóż przez $100\%$: $\frac{3}{5} = \frac{60}{100} = 60\%$.
 ```
 
@@ -236,11 +236,11 @@ text: |-
 title: Połącz procent z właściwym ułamkiem lub opisem
 pairs:
   - { left: '$100\%$', right: 'całość ($1$)' }
-  - { left: '$50\%$', right: 'połowa ($\frac{1}{2} = 0,5$)' }
-  - { left: '$25\%$', right: 'ćwierć ($\frac{1}{4} = 0,25$)' }
-  - { left: '$10\%$', right: 'jedna dziesiąta ($\frac{1}{10} = 0,1$)' }
-  - { left: '$1\%$', right: 'jedna setna ($\frac{1}{100} = 0,01$)' }
-  - { left: '$75\%$', right: 'trzy czwarte ($\frac{3}{4} = 0,75$)' }
+  - { left: '$50\%$', right: 'połowa ($\frac{1}{2} = 0{,}5$)' }
+  - { left: '$25\%$', right: 'ćwierć ($\frac{1}{4} = 0{,}25$)' }
+  - { left: '$10\%$', right: 'jedna dziesiąta ($\frac{1}{10} = 0{,}1$)' }
+  - { left: '$1\%$', right: 'jedna setna ($\frac{1}{100} = 0{,}01$)' }
+  - { left: '$75\%$', right: 'trzy czwarte ($\frac{3}{4} = 0{,}75$)' }
 ```
 
 ```order
@@ -287,13 +287,13 @@ title: Rozumienie procentów
 questions:
   - question: 'Który ułamek dziesiętny jest równy $5\%$?'
     options:
-      - text: '$0,05$'
+      - text: '$0{,}05$'
         correct: true
-      - text: '$0,5$'
-        feedback: 'Uważaj! $0,5 = \frac{5}{10} = \frac{50}{100} = 50\%$, czyli aż dziesięć razy więcej niż $5\%$.'
-      - text: '$5,0$'
-      - text: '$0,005$'
-    explanation: 'Jeden procent to $0,01$, więc $5\% = \frac{5}{100} = 0,05$.'
+      - text: '$0{,}5$'
+        feedback: 'Uważaj! $0{,}5 = \frac{5}{10} = \frac{50}{100} = 50\%$, czyli aż dziesięć razy więcej niż $5\%$.'
+      - text: '$5{,}0$'
+      - text: '$0{,}005$'
+    explanation: 'Jeden procent to $0{,}01$, więc $5\% = \frac{5}{100} = 0{,}05$.'
   - question: 'Na siatce 10 na 10 zamalowano 2 pełne wiersze i jeszcze 5 pojedynczych kratek. Jaki procent kwadratu zamalowano?'
     options:
       - text: '$25\%$'
@@ -334,7 +334,7 @@ questions:
 
 ## Podsumowanie
 
-- **Procent (`%`)** oznacza część ze stu: $1\% = \frac{1}{100} = 0,01$ (jedna kratka na siatce $10 \times 10$).
+- **Procent (`%`)** oznacza część ze stu: $1\% = \frac{1}{100} = 0{,}01$ (jedna kratka na siatce $10 \times 10$).
 - Pięć bazowych procentów, które warto znać od ręki: **$100\% = 1$** (całość), **$50\% = \frac{1}{2}$** (połowa), **$25\% = \frac{1}{4}$** (ćwierć), **$10\% = \frac{1}{10}$** (jedna dziesiąta) oraz **$1\% = \frac{1}{100}$** (jedna setna).
-- Aby zamienić procent na ułamek dziesiętny, dzielimy przez $100$ (np. $25\% = 0,25$, $5\% = 0,05$).
+- Aby zamienić procent na ułamek dziesiętny, dzielimy przez $100$ (np. $25\% = 0{,}25$, $5\% = 0{,}05$).
 - Ten sam procent z dwóch różnych całości oznacza różne wielkości – zawsze zwracaj uwagę, **z czego** liczony jest procent.

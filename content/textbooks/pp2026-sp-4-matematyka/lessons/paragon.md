@@ -82,11 +82,11 @@ Zobacz, jak wygląda paragon ze sklepu „Pod Dębem”:
 
 | Towar | Ilość i cena jednostkowa | Wartość |
 |---|:---:|---:|
-| Chleb wiejski | $1\text{ szt.} \cdot 5,60\text{ zł}$ | 5,60 zł |
-| Bułka kajzerka | $4\text{ szt.} \cdot 0,85\text{ zł}$ | 3,40 zł |
-| Jabłka (waga) | $2\text{ kg} \cdot 4,50\text{ zł}$ | 9,00 zł |
-| Sok jabłkowy 1 l | $2\text{ szt.} \cdot 6,25\text{ zł}$ | 12,50 zł |
-| Ser żółty | $1\text{ op.} \cdot 8,90\text{ zł}$ | 8,90 zł |
+| Chleb wiejski | $1\text{ szt.} \cdot 5{,}60\text{ zł}$ | 5,60 zł |
+| Bułka kajzerka | $4\text{ szt.} \cdot 0{,}85\text{ zł}$ | 3,40 zł |
+| Jabłka (waga) | $2\text{ kg} \cdot 4{,}50\text{ zł}$ | 9,00 zł |
+| Sok jabłkowy 1 l | $2\text{ szt.} \cdot 6{,}25\text{ zł}$ | 12,50 zł |
+| Ser żółty | $1\text{ op.} \cdot 8{,}90\text{ zł}$ | 8,90 zł |
 | **RAZEM** | | **39,40 zł** |
 | **Rabat (karta klienta)** | | **−2,00 zł** |
 | **DO ZAPŁATY** | | **37,40 zł** |
@@ -99,9 +99,9 @@ steps:
   - icon: 🔎
     text: '**Krok 1 (ilość towarów):** Sprawdź, czy liczba sztuk zgadza się z tym, co masz w torbie (np. 4 kajzerki, 2 soki).'
   - icon: ✖️
-    text: '**Krok 2 (wartość pozycji):** Pomnóż ilość przez cenę za jedną sztukę lub kilogram, np. $4 \cdot 0,85\text{ zł} = 340\text{ gr} = \mathbf{3,40\text{ zł}}$, a $2 \cdot 6,25\text{ zł} = \mathbf{12,50\text{ zł}}$.'
+    text: '**Krok 2 (wartość pozycji):** Pomnóż ilość przez cenę za jedną sztukę lub kilogram, np. $4 \cdot 0{,}85\text{ zł} = 340\text{ gr} = \mathbf{3{,}40\text{ zł}}$, a $2 \cdot 6{,}25\text{ zł} = \mathbf{12{,}50\text{ zł}}$.'
   - icon: ➕
-    text: '**Krok 3 (suma i rabat):** Dodaj wartości wszystkich pozycji: $5,60 + 3,40 = 9,00\text{ zł}$; $9,00 + 9,00 = 18,00\text{ zł}$; $18,00 + 12,50 = 30,50\text{ zł}$; $30,50 + 8,90 = \mathbf{39,40\text{ zł}}$. Po odjęciu rabatu $2,00\text{ zł}$ zostaje **37,40 zł**.'
+    text: '**Krok 3 (suma i rabat):** Dodaj wartości wszystkich pozycji: $5{,}60 + 3{,}40 = 9{,}00\text{ zł}$; $9{,}00 + 9{,}00 = 18{,}00\text{ zł}$; $18{,}00 + 12{,}50 = 30{,}50\text{ zł}$; $30{,}50 + 8{,}90 = \mathbf{39{,}40\text{ zł}}$. Po odjęciu rabatu $2{,}00\text{ zł}$ zostaje **37,40 zł**.'
   - icon: 💵
     text: '**Krok 4 (reszta):** Sprawdź resztę z 50,00 zł: od 37,40 do 38,00 to 60 gr, od 38,00 do 50,00 to 12 zł → **12,60 zł**. Wszystko się zgadza!'
 ```
@@ -153,10 +153,10 @@ parts:
 ```
 
 Zastosuj **szacowanie w górę**! Zaokrąglij każdą cenę w górę do pełnych złotych:
-- $6,89\text{ zł} \to 7\text{ zł}$,
-- $4,95\text{ zł} \to 5\text{ zł}$,
-- $9,20\text{ zł} \to 10\text{ zł}$,
-- $7,85\text{ zł} \to 8\text{ zł}$.
+- $6{,}89\text{ zł} \to 7\text{ zł}$,
+- $4{,}95\text{ zł} \to 5\text{ zł}$,
+- $9{,}20\text{ zł} \to 10\text{ zł}$,
+- $7{,}85\text{ zł} \to 8\text{ zł}$.
 
 Dodajemy pełne złotówki w głowie: $7 + 5 + 10 + 8 = \mathbf{30\text{ zł}}$. Skoro nawet po **zawyżeniu** każdej z cen wyszło równo 30 zł, to prawdziwy rachunek na pewno jest niższy (dokładnie 28,89 zł) i Twoje 30 zł spokojnie wystarczy!
 
@@ -218,7 +218,7 @@ parts:
 
 Nie wolno porównywać samej ceny 3,00 zł z 7,20 zł, bo te opakowania mają różną wielkość! Żeby porównanie było uczciwe, musimy sprowadzić oba produkty do **tej samej ilości** – na przykład do **1 litra**, **1 kilograma** albo **1 sztuki**:
 - W 1 litrze mieszczą się **4 małe kartoniki** ($4 \cdot 250\text{ ml} = 1000\text{ ml}$).
-- Gdyby Staś kupił 4 małe kartoniki, zapłaciłby $4 \cdot 3,00\text{ zł} = \mathbf{12,00\text{ zł}}$ za litr!
+- Gdyby Staś kupił 4 małe kartoniki, zapłaciłby $4 \cdot 3{,}00\text{ zł} = \mathbf{12{,}00\text{ zł}}$ za litr!
 - Tymczasem duży karton 1 litra kosztuje tylko **7,20 zł** – aż o **4,80 zł taniej**!
 
 Sprawdźmy jeszcze trudniejszy przypadek na przykładzie orzechów:
@@ -258,7 +258,7 @@ pairs:
 title: Zadanie 1 – znajdź błąd na paragonie!
 prompt: 'Zuzia kupiła 3 zeszyty po 3,40 zł i piórnik za 18,50 zł. Na paragonie wydrukowała się suma RAZEM: 30,70 zł. Czy paragon jest poprawny? Jeśli nie, o ile pomyliła się kasa?'
 hint: 'Policz najpierw koszt 3 zeszytów, a potem dodaj cenę piórnika.'
-answer: 'Trzy zeszyty kosztują $3 \cdot 3,40\text{ zł} = 9\text{ zł} + 120\text{ gr} = 10,20\text{ zł}$. Razem z piórnikiem: $10,20 + 18,50 = \mathbf{28,70\text{ zł}}$. Paragon zawiera błąd – policzono o $30,70 - 28,70 = \mathbf{2,00\text{ zł}}$ za dużo!'
+answer: 'Trzy zeszyty kosztują $3 \cdot 3{,}40\text{ zł} = 9\text{ zł} + 120\text{ gr} = 10{,}20\text{ zł}$. Razem z piórnikiem: $10{,}20 + 18{,}50 = \mathbf{28{,}70\text{ zł}}$. Paragon zawiera błąd – policzono o $30{,}70 - 28{,}70 = \mathbf{2{,}00\text{ zł}}$ za dużo!'
 ```
 
 ```reveal
@@ -272,7 +272,7 @@ answer: 'Zaokrąglamy w górę: $19 + 12 + 7 = 38\text{ zł}$. Ponieważ nawet p
 title: Zadanie 3 – promocja „3 w cenie 2”
 prompt: 'Jeden batonik zbożowy kosztuje 2,70 zł. W promocji „kup 3, zapłać za 2” ile tak naprawdę kosztuje jeden batonik?'
 hint: 'Najpierw policz, ile zapłacisz za wszystkie 3 batoniki, a potem podziel tę kwotę przez 3 (najłatwiej w groszach!).'
-answer: 'Za 3 batoniki płacisz jak za 2: $2 \cdot 2,70\text{ zł} = 5,40\text{ zł} = 540\text{ gr}$. Dzielimy przez 3 batoniki: $540\text{ gr} : 3 = 180\text{ gr} = \mathbf{1,80\text{ zł}}$ za jeden batonik. To o 90 gr taniej na sztuce!'
+answer: 'Za 3 batoniki płacisz jak za 2: $2 \cdot 2{,}70\text{ zł} = 5{,}40\text{ zł} = 540\text{ gr}$. Dzielimy przez 3 batoniki: $540\text{ gr} : 3 = 180\text{ gr} = \mathbf{1{,}80\text{ zł}}$ za jeden batonik. To o 90 gr taniej na sztuce!'
 ```
 
 ## Sprawdź się
@@ -294,11 +294,11 @@ questions:
       - text: 'paczka 1 kg – taniej o 70 gr na kilogramie'
         correct: true
       - text: 'paczka 500 g – taniej o 4,10 zł'
-        feedback: '500 g to tylko pół kilograma! Za 1 kg w mniejszych paczkach zapłacisz $2 \cdot 4,80 = 9,60\text{ zł}$.'
+        feedback: '500 g to tylko pół kilograma! Za 1 kg w mniejszych paczkach zapłacisz $2 \cdot 4{,}80 = 9{,}60\text{ zł}$.'
       - text: 'paczka 1 kg – taniej o 1,70 zł na kilogramie'
-        feedback: 'Sprawdź różnicę: $9,60 - 8,90 = 0,70\text{ zł}$, czyli 70 groszy.'
+        feedback: 'Sprawdź różnicę: $9{,}60 - 8{,}90 = 0{,}70\text{ zł}$, czyli 70 groszy.'
       - text: 'oba kosztują tyle samo za kilogram'
-    explanation: 'Dwie paczki po 500 g to 1 kg i kosztują $2 \cdot 4,80 = 9,60\text{ zł}$. Paczka 1 kg za 8,90 zł jest tańsza o 0,70 zł (70 gr).'
+    explanation: 'Dwie paczki po 500 g to 1 kg i kosztują $2 \cdot 4{,}80 = 9{,}60\text{ zł}$. Paczka 1 kg za 8,90 zł jest tańsza o 0,70 zł (70 gr).'
   - question: 'Masz 25 zł. W koszyku są cztery produkty po: 5,99 zł, 6,49 zł, 4,89 zł i 5,79 zł. Które szacowanie daje pewność, że pieniędzy wystarczy?'
     options:
       - text: '6 + 7 + 5 + 6 = 24 zł – na pewno wystarczy'
@@ -318,7 +318,7 @@ questions:
       - text: '32,00 zł / kg'
         feedback: '4 paczki po 200 g to dopiero 800 g, a na 1 kg potrzeba 5 paczek.'
       - text: '80,00 zł / kg'
-    explanation: 'W 1 kg mieści się 5 paczek po 200 g, więc $5 \cdot 8,00\text{ zł} = 40,00\text{ zł}$ za kilogram.'
+    explanation: 'W 1 kg mieści się 5 paczek po 200 g, więc $5 \cdot 8{,}00\text{ zł} = 40{,}00\text{ zł}$ za kilogram.'
   - question: 'Kiedy NIE opłaca się kupić większego opakowania z niższą ceną za kilogram?'
     options:
       - text: 'Gdy nie zdążysz go zjeść przed końcem terminu ważności i część się zepsuje.'

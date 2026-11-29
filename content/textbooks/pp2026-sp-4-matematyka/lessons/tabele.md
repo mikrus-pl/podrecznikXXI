@@ -115,8 +115,8 @@ Milena szykuje wyprawkę na zajęcia plastyczne. Potrzebuje **2 zeszytów A5**, 
 | Zestaw kredek (12 kolorów) | 18,50 zł | 15,00 zł |
 
 Na pierwszy rzut oka sklep „Kredka” wydaje się tańszy, bo ma tańsze zeszyty i tańszy klej. Policzmy jednak koszt **całego zestawu** w każdym sklepie!
-- **Sklep „Kredka”:** $2 \cdot 3,50\text{ zł} + 6,50\text{ zł} + 4,00\text{ zł} + 18,50\text{ zł} = 7,00 + 6,50 + 4,00 + 18,50 = \mathbf{36,00\text{ zł}}$.
-- **Sklep „Plastuś”:** $2 \cdot 4,00\text{ zł} + 5,50\text{ zł} + 4,50\text{ zł} + 15,00\text{ zł} = 8,00 + 5,50 + 4,50 + 15,00 = \mathbf{33,00\text{ zł}}$.
+- **Sklep „Kredka”:** $2 \cdot 3{,}50\text{ zł} + 6{,}50\text{ zł} + 4{,}00\text{ zł} + 18{,}50\text{ zł} = 7{,}00 + 6{,}50 + 4{,}00 + 18{,}50 = \mathbf{36{,}00\text{ zł}}$.
+- **Sklep „Plastuś”:** $2 \cdot 4{,}00\text{ zł} + 5{,}50\text{ zł} + 4{,}50\text{ zł} + 15{,}00\text{ zł} = 8{,}00 + 5{,}50 + 4{,}50 + 15{,}00 = \mathbf{33{,}00\text{ zł}}$.
 
 Całe zakupy w sklepie „Plastuś” kosztują o **3,00 zł mniej**, ponieważ kredki i blok są tam znacznie tańsze!
 
@@ -160,7 +160,7 @@ pairs:
 title: Zadanie 1 – rodzina w aquaparku
 prompt: 'Korzystając z tabeli cennika aquaparku na początku lekcji, sprawdź, ile zaoszczędzi rodzina (2 dorosłych i 2 dzieci), kupując bilet rodzinny zamiast czterech osobnych biletów w niedzielę.'
 hint: Policz sumę dwóch biletów normalnych i dwóch ulgowych w kolumnie „Weekend”, a potem porównaj z biletem rodzinnym.
-answer: 'W niedzielę (weekend) 2 bilety normalne kosztują $2 \cdot 42,00\text{ zł} = 84,00\text{ zł}$, a 2 ulgowe $2 \cdot 29,00\text{ zł} = 58,00\text{ zł}$. Osobno to $84,00 + 58,00 = 142,00\text{ zł}$. Bilet rodzinny kosztuje $118,00\text{ zł}$, więc rodzina zaoszczędzi $142,00 - 118,00 = \mathbf{24,00\text{ zł}}$.'
+answer: 'W niedzielę (weekend) 2 bilety normalne kosztują $2 \cdot 42{,}00\text{ zł} = 84{,}00\text{ zł}$, a 2 ulgowe $2 \cdot 29{,}00\text{ zł} = 58{,}00\text{ zł}$. Osobno to $84{,}00 + 58{,}00 = 142{,}00\text{ zł}$. Bilet rodzinny kosztuje $118{,}00\text{ zł}$, więc rodzina zaoszczędzi $142{,}00 - 118{,}00 = \mathbf{24{,}00\text{ zł}}$.'
 ```
 
 ```reveal
@@ -174,7 +174,7 @@ answer: 'Igor musi wysiąść na przystanku „Szkoła” najpóźniej o 07:55. 
 title: Zadanie 3 – sprytne zakupy w dwóch sklepach
 prompt: 'Spójrz ponownie na tabelę ze sklepami „Kredka” i „Plastuś”. Gdyby oba sklepy stały tuż obok siebie i Milena mogła kupić każdą rzecz tam, gdzie jest najtańsza, ile zapłaciłaby za cały zestaw (2 zeszyty, blok, klej, kredki)?'
 hint: Z każdego wiersza wybierz mniejszą cenę i dodaj wszystkie kwoty.
-answer: 'Najniższe ceny z każdego wiersza: 2 zeszyty w „Kredce” ($2 \cdot 3,50 = 7,00\text{ zł}$), blok w „Plastusiu” ($5,50\text{ zł}$), klej w „Kredce” ($4,00\text{ zł}$), kredki w „Plastusiu” ($15,00\text{ zł}$). Łącznie: $7,00 + 5,50 + 4,00 + 15,00 = \mathbf{31,50\text{ zł}}$.'
+answer: 'Najniższe ceny z każdego wiersza: 2 zeszyty w „Kredce” ($2 \cdot 3{,}50 = 7{,}00\text{ zł}$), blok w „Plastusiu” ($5{,}50\text{ zł}$), klej w „Kredce” ($4{,}00\text{ zł}$), kredki w „Plastusiu” ($15{,}00\text{ zł}$). Łącznie: $7{,}00 + 5{,}50 + 4{,}00 + 15{,}00 = \mathbf{31{,}50\text{ zł}}$.'
 ```
 
 ## Sprawdź się
@@ -200,7 +200,7 @@ questions:
       - text: '98,00 zł'
         feedback: Bilet rodzinny (98 zł) jest dla 4 osób, a tu idą tylko 2 osoby.
       - text: '48,00 zł'
-    explanation: '$34,00\text{ zł} + 24,00\text{ zł} = 58,00\text{ zł}$.'
+    explanation: '$34{,}00\text{ zł} + 24{,}00\text{ zł} = 58{,}00\text{ zł}$.'
   - question: Ile minut jedzie autobus linii 14 między przystankiem „Szkoła” a przystankiem „Park” (sprawdź w dowolnym kursie z tabeli)?
     options:
       - text: '8 minut'

@@ -167,7 +167,7 @@ Sprawdź w tabeli, jak przeliczać wszystkie jednostki objętości i pojemności
 
 Akwarium Igora ma długość $60\text{ cm}$, szerokość $30\text{ cm}$ i wysokość $40\text{ cm}$. Jeśli chcemy podać pojemność w **litrach**, najwygodniej **od razu zamienić wymiary na decymetry**: $6\text{ dm}$, $3\text{ dm}$ i $4\text{ dm}$!
 - Pełne akwarium mieści: $V = 6 \cdot 3 \cdot 4 = \mathbf{72\text{ dm}^3 = 72\text{ l}}$.
-- Igor nalewa wodę tak, aby od górnej krawędzi zostało $5\text{ cm}$ ($0,5\text{ dm}$) luzu – czyli woda sięga na wysokość $4 - 0,5 = 3,5\text{ dm}$. Wtedy w akwarium jest $6 \cdot 3 \cdot 3,5 = 18 \cdot 3,5 = \mathbf{63\text{ l}}$ wody!
+- Igor nalewa wodę tak, aby od górnej krawędzi zostało $5\text{ cm}$ ($0{,}5\text{ dm}$) luzu – czyli woda sięga na wysokość $4 - 0{,}5 = 3{,}5\text{ dm}$. Wtedy w akwarium jest $6 \cdot 3 \cdot 3{,}5 = 18 \cdot 3{,}5 = \mathbf{63\text{ l}}$ wody!
 
 ## Objętość brył złożonych z kilku prostopadłościanów
 
@@ -256,21 +256,21 @@ items:
 title: Zadanie 1 – karton soku jabłkowego
 prompt: 'Karton soku jabłkowego ma kształt prostopadłościanu o podstawie $10\text{ cm} \times 5\text{ cm}$ i wysokości $20\text{ cm}$. Sprawdź obliczeniami, ile dokładnie litrów soku mieści się w tym kartonie.'
 hint: 'Policz objętość w $\text{cm}^3$, a potem podziel przez $1000$ – albo od razu zamień wymiary na decymetry!'
-answer: '**Sposób 1 (w centymetrach):** $V = 10 \cdot 5 \cdot 20 = 1000\text{ cm}^3 = 1\text{ dm}^3 = \mathbf{1\text{ litr}}$. **Sposób 2 (od razu w decymetrach):** $1\text{ dm} \cdot 0,5\text{ dm} \cdot 2\text{ dm} = \mathbf{1\text{ dm}^3 = 1\text{ litr}}$.'
+answer: '**Sposób 1 (w centymetrach):** $V = 10 \cdot 5 \cdot 20 = 1000\text{ cm}^3 = 1\text{ dm}^3 = \mathbf{1\text{ litr}}$. **Sposób 2 (od razu w decymetrach):** $1\text{ dm} \cdot 0{,}5\text{ dm} \cdot 2\text{ dm} = \mathbf{1\text{ dm}^3 = 1\text{ litr}}$.'
 ```
 
 ```reveal
 title: Zadanie 2 – podium dla zwycięzców (bryła złożona)
 prompt: 'Bartek projektuje drewniane podium sportowe złożone z trzech przylegających do siebie prostopadłościanów o głębokości $50\text{ cm}$. Każdy z trzech stopni ma szerokość $60\text{ cm}$, a ich wysokości wynoszą kolejno: $40\text{ cm}$ (2. miejsce), $60\text{ cm}$ (1. miejsce) i $20\text{ cm}$ (3. miejsce). Oblicz łączną objętość podium w $\text{dm}^3$.'
 hint: 'Zamień najpierw wszystkie wymiary z centymetrów na decymetry ($10\text{ cm} = 1\text{ dm}$), a potem policz objętość każdego z trzech prostopadłościanów i dodaj wyniki.'
-answer: 'W decymetrach: głębokość $5\text{ dm}$, każda szerokość $6\text{ dm}$, wysokości $4\text{ dm}$, $6\text{ dm}$ oraz $2\text{ dm}$. Objętości trzech części: $V_2 = 6 \cdot 5 \cdot 4 = 120\text{ dm}^3$, $V_1 = 6 \cdot 5 \cdot 6 = 180\text{ dm}^3$, $V_3 = 6 \cdot 5 \cdot 2 = 60\text{ dm}^3$. Razem: $120 + 180 + 60 = \mathbf{360\text{ dm}^3}$ (czyli $0,36\text{ m}^3$). *(Sprytny skrót: podstawa każdego stopnia ma $6 \cdot 5 = 30\text{ dm}^2$, więc $30 \cdot (4 + 6 + 2) = 30 \cdot 12 = 360\text{ dm}^3$.)*'
+answer: 'W decymetrach: głębokość $5\text{ dm}$, każda szerokość $6\text{ dm}$, wysokości $4\text{ dm}$, $6\text{ dm}$ oraz $2\text{ dm}$. Objętości trzech części: $V_2 = 6 \cdot 5 \cdot 4 = 120\text{ dm}^3$, $V_1 = 6 \cdot 5 \cdot 6 = 180\text{ dm}^3$, $V_3 = 6 \cdot 5 \cdot 2 = 60\text{ dm}^3$. Razem: $120 + 180 + 60 = \mathbf{360\text{ dm}^3}$ (czyli $0{,}36\text{ m}^3$). *(Sprytny skrót: podstawa każdego stopnia ma $6 \cdot 5 = 30\text{ dm}^2$, więc $30 \cdot (4 + 6 + 2) = 30 \cdot 12 = 360\text{ dm}^3$.)*'
 ```
 
 ```reveal
 title: Zadanie 3 – napełnianie basenu ogrodowego
-prompt: 'Basen ogrodowy ma kształt prostopadłościanu o długości $4\text{ m}$ i szerokości $2,5\text{ m}$. Nalewamy do niego wodę do głębokości $1,2\text{ m}$. Ile metrów sześciennych i ile litrów wody znajduje się w basenie?'
-hint: 'Pomnóż wymiary w metrach ($4 \cdot 2,5$ daje wygodną dziesiątkę!), a potem pamiętaj, że $1\text{ m}^3 = 1000\text{ l}$.'
-answer: 'Objętość wody w metrach sześciennych: $V = 4 \cdot 2,5 \cdot 1,2 = 10 \cdot 1,2 = \mathbf{12\text{ m}^3}$. Ponieważ $1\text{ m}^3 = 1000\text{ litrów}$, w basenie znajduje się $12 \cdot 1000 = \mathbf{12\,000\text{ litrów}}$ wody.'
+prompt: 'Basen ogrodowy ma kształt prostopadłościanu o długości $4\text{ m}$ i szerokości $2{,}5\text{ m}$. Nalewamy do niego wodę do głębokości $1{,}2\text{ m}$. Ile metrów sześciennych i ile litrów wody znajduje się w basenie?'
+hint: 'Pomnóż wymiary w metrach ($4 \cdot 2{,}5$ daje wygodną dziesiątkę!), a potem pamiętaj, że $1\text{ m}^3 = 1000\text{ l}$.'
+answer: 'Objętość wody w metrach sześciennych: $V = 4 \cdot 2{,}5 \cdot 1{,}2 = 10 \cdot 1{,}2 = \mathbf{12\text{ m}^3}$. Ponieważ $1\text{ m}^3 = 1000\text{ litrów}$, w basenie znajduje się $12 \cdot 1000 = \mathbf{12\,000\text{ litrów}}$ wody.'
 ```
 
 ## Sprawdź się
@@ -300,7 +300,7 @@ questions:
       - text: '120 litrów'
         feedback: 'Sprawdź mnożenie: $5 \cdot 4 \cdot 3 = 60$.'
     explanation: '$50\text{ cm} = 5\text{ dm}$, $40\text{ cm} = 4\text{ dm}$, $30\text{ cm} = 3\text{ dm}$, zatem $V = 5 \cdot 4 \cdot 3 = 60\text{ dm}^3 = 60\text{ l}$.'
-  - question: 'Ile centymetrów sześciennych wynosi $2,5\text{ dm}^3$?'
+  - question: 'Ile centymetrów sześciennych wynosi $2{,}5\text{ dm}^3$?'
     options:
       - text: '$2500\text{ cm}^3$'
         correct: true
@@ -309,7 +309,7 @@ questions:
       - text: '$25\text{ cm}^3$'
         feedback: 'Razy $10$ przeliczamy tylko długość ($\text{dm}$ na $\text{cm}$), a przy objętości mnożymy przez $10 \cdot 10 \cdot 10 = 1000$.'
       - text: '$25\,000\text{ cm}^3$'
-        feedback: 'Przesuń przecinek w $2,5$ o trzy miejsca w prawo: $2,5 \cdot 1000 = 2500$.'
+        feedback: 'Przesuń przecinek w $2{,}5$ o trzy miejsca w prawo: $2{,}5 \cdot 1000 = 2500$.'
   - question: 'Jeśli krawędź sześcianu powiększymy dwukrotnie (z $2\text{ cm}$ do $4\text{ cm}$), ile razy wzrośnie jego objętość?'
     options:
       - text: '8 razy'

@@ -107,7 +107,7 @@ $$P = \frac{14 \cdot 9}{2} = 7 \cdot 9 = 63\text{ cm}^2$$
 
 A jeśli **obie** liczby są nieparzyste, np. $a = 5\text{ cm}$ i $h = 7\text{ cm}$? Wtedy mnożymy normalnie i dzielimy przez $2$, zapisując wynik jako ułamek dziesiętny lub liczbę mieszaną:
 
-$$P = \frac{5 \cdot 7}{2} = \frac{35}{2} = 17,5\text{ cm}^2 \quad \left(\text{czyli } 17\frac{1}{2}\text{ cm}^2\right)$$
+$$P = \frac{5 \cdot 7}{2} = \frac{35}{2} = 17{,}5\text{ cm}^2 \quad \left(\text{czyli } 17\frac{1}{2}\text{ cm}^2\right)$$
 
 ### 2. Uwaga na przedłużenie boku w trójkącie rozwartokątnym!
 
@@ -229,16 +229,16 @@ answer: |
 ```reveal
 title: Zadanie 3 – szukamy podstawy trójkątnej rabatki
 prompt: |
-  Trójkątna rabatka kwiatowa w szkolnym ogródku ma pole równe $18\text{ m}^2$, a jej wysokość wynosi $4,5\text{ m}$. Jaką długość ma podstawa tej rabatki?
-hint: 'Najpierw pomnóż pole trójkąta przez $2$ (żeby uzyskać pole całego równoległoboku), a potem podziel przez $4,5\text{ m}$.'
+  Trójkątna rabatka kwiatowa w szkolnym ogródku ma pole równe $18\text{ m}^2$, a jej wysokość wynosi $4{,}5\text{ m}$. Jaką długość ma podstawa tej rabatki?
+hint: 'Najpierw pomnóż pole trójkąta przez $2$ (żeby uzyskać pole całego równoległoboku), a potem podziel przez $4{,}5\text{ m}$.'
 answer: |
   1. Mnożymy pole przez $2$:
   $$2 \cdot 18\text{ m}^2 = 36\text{ m}^2$$
 
-  2. Dzielimy przez wysokość $4,5\text{ m}$ (możemy przesunąć przecinek w obu liczbach o jedno miejsce w prawo: $360 : 45$):
-  $$a = 36 : 4,5 = 360 : 45 = \mathbf{8\text{ m}}$$
+  2. Dzielimy przez wysokość $4{,}5\text{ m}$ (możemy przesunąć przecinek w obu liczbach o jedno miejsce w prawo: $360 : 45$):
+  $$a = 36 : 4{,}5 = 360 : 45 = \mathbf{8\text{ m}}$$
 
-  Sprawdzenie: $P = \frac{8 \cdot 4,5}{2} = 4 \cdot 4,5 = 18\text{ m}^2$. Idealnie!
+  Sprawdzenie: $P = \frac{8 \cdot 4{,}5}{2} = 4 \cdot 4{,}5 = 18\text{ m}^2$. Idealnie!
 ```
 
 ## Sprawdź się
@@ -279,8 +279,8 @@ questions:
     options:
       - text: '$7\text{ cm}$'
         correct: true
-      - text: '$3,5\text{ cm}$'
-        feedback: 'Sprawdź: gdyby wysokość miała $3,5\text{ cm}$, pole wynosiłoby $\frac{8 \cdot 3,5}{2} = 14\text{ cm}^2$. Najpierw pomnóż pole przez $2$!'
+      - text: '$3{,}5\text{ cm}$'
+        feedback: 'Sprawdź: gdyby wysokość miała $3{,}5\text{ cm}$, pole wynosiłoby $\frac{8 \cdot 3{,}5}{2} = 14\text{ cm}^2$. Najpierw pomnóż pole przez $2$!'
       - text: '$14\text{ cm}$'
       - text: '$4\text{ cm}$'
     explanation: 'Cały równoległobok z dwóch trójkątów ma $2 \cdot 28 = 56\text{ cm}^2$. Dzielimy przez podstawę: $h = 56 : 8 = 7\text{ cm}$.'

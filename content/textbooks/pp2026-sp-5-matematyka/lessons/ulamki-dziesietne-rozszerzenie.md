@@ -13,7 +13,7 @@ keywords: [części tysięczne, oś liczbowa, porównywanie ułamków dziesiętn
 
 ## Waga kuchenna i zegarek sportowy
 
-Maja i Kacper pieką domowe bajgle. Na ekranie elektronicznej wagi kuchennej ustawionej na kilogramy pojawia się napis **$0,075\text{ kg}$** – tyle waży mała miseczka z ziarnem sezamu. Chwilę później tata sprawdza na zegarku sportowym długość porannego biegu: **$4,205\text{ km}$**.
+Maja i Kacper pieką domowe bajgle. Na ekranie elektronicznej wagi kuchennej ustawionej na kilogramy pojawia się napis **$0{,}075\text{ kg}$** – tyle waży mała miseczka z ziarnem sezamu. Chwilę później tata sprawdza na zegarku sportowym długość porannego biegu: **$4{,}205\text{ km}$**.
 
 Z klasy czwartej znasz już **części dziesiąte** (pierwsze miejsce po przecinku) i **części setne** (drugie miejsce po przecinku). Ale w obu tych zapisach po przecinku stoją aż **trzy cyfry**! Co oznacza ta trzecia pozycja?
 
@@ -21,11 +21,11 @@ Z klasy czwartej znasz już **części dziesiąte** (pierwsze miejsce po przecin
 
 System dziesiętny działa jak niezwykła lupa, która za każdym razem dzieli kawałek na **10 równych części**:
 
-- Całość ($1$) dzielimy na 10 części – dostajemy **część dziesiątą**: $\frac{1}{10} = 0,1$.
-- Jedną dziesiątą dzielimy na 10 części – dostajemy **część setną**: $\frac{1}{100} = 0,01$.
-- Jedną setną dzielimy jeszcze raz na 10 części – dostajemy **część tysięczną**: $\frac{1}{1000} = 0,001$!
+- Całość ($1$) dzielimy na 10 części – dostajemy **część dziesiątą**: $\frac{1}{10} = 0{,}1$.
+- Jedną dziesiątą dzielimy na 10 części – dostajemy **część setną**: $\frac{1}{100} = 0{,}01$.
+- Jedną setną dzielimy jeszcze raz na 10 części – dostajemy **część tysięczną**: $\frac{1}{1000} = 0{,}001$!
 
-Wyobraź sobie metr krawiecki o długości $1\text{ m}$. Dziesiąta część metra to decymetr ($0,1\text{ m}$), setna część metra to centymetr ($0,01\text{ m}$), a tysięczna część metra to **milimetr** ($0,001\text{ m}$)! A gdybyśmy podzielili jedną tysięczną na kolejne 10 części, otrzymalibyśmy **część dziesięciotysięczną** ($\frac{1}{10\,000} = 0,0001$).
+Wyobraź sobie metr krawiecki o długości $1\text{ m}$. Dziesiąta część metra to decymetr ($0{,}1\text{ m}$), setna część metra to centymetr ($0{,}01\text{ m}$), a tysięczna część metra to **milimetr** ($0{,}001\text{ m}$)! A gdybyśmy podzielili jedną tysięczną na kolejne 10 części, otrzymalibyśmy **część dziesięciotysięczną** ($\frac{1}{10\,000} = 0{,}0001$).
 
 ```callout
 kind: definicja
@@ -33,24 +33,24 @@ title: Części tysięczne i tabela rzędów
 text: 'Trzecia cyfra po przecinku oznacza **części tysięczne** ($\frac{1}{1000}$). Aby przeczytać ułamek dziesiętny, najpierw czytamy liczbę przed przecinkiem (całości), potem liczbę za przecinkiem, a na końcu dodajemy nazwę **ostatniego rzędu** – dla trzech cyfr po przecinku są to **tysięczne**.'
 ```
 
-Zobacz, jak w tabeli rzędów mieszczą się liczby $4,205$ oraz $0,075$:
+Zobacz, jak w tabeli rzędów mieszczą się liczby $4{,}205$ oraz $0{,}075$:
 
 | liczba | jedności | , | dziesiąte ($\frac{1}{10}$) | setne ($\frac{1}{100}$) | tysięczne ($\frac{1}{1000}$) | jak czytamy? |
 |---|---|---|---|---|---|---|
-| $4,205$ | 4 | , | 2 | 0 | 5 | cztery całe i dwieście pięć tysięcznych |
-| $0,075$ | 0 | , | 0 | 7 | 5 | siedemdziesiąt pięć tysięcznych |
-| $3,008$ | 3 | , | 0 | 0 | 8 | trzy całe i osiem tysięcznych |
-| $0,400$ | 0 | , | 4 | 0 | 0 | czterysta tysięcznych, czyli po prostu $0,4$ |
+| $4{,}205$ | 4 | , | 2 | 0 | 5 | cztery całe i dwieście pięć tysięcznych |
+| $0{,}075$ | 0 | , | 0 | 7 | 5 | siedemdziesiąt pięć tysięcznych |
+| $3{,}008$ | 3 | , | 0 | 0 | 8 | trzy całe i osiem tysięcznych |
+| $0{,}400$ | 0 | , | 4 | 0 | 0 | czterysta tysięcznych, czyli po prostu $0{,}4$ |
 
 Zwróć uwagę na ostatni wiersz! Dopisywanie lub skreślanie **zer na samym końcu po przecinku** nadal nie zmienia wartości liczby:
 
-$$0,4 = 0,40 = 0,400$$
+$$0{,}4 = 0{,}40 = 0{,}400$$
 
-Bo $\frac{4}{10} = \frac{40}{100} = \frac{400}{1000}$. Natomiast zera stojącego **w środku** liczby (jak w $4,205$ albo $3,008$) nigdy nie wolno usuwać, bo ono trzyma kolejne cyfry na ich właściwym miejscu!
+Bo $\frac{4}{10} = \frac{40}{100} = \frac{400}{1000}$. Natomiast zera stojącego **w środku** liczby (jak w $4{,}205$ albo $3{,}008$) nigdy nie wolno usuwać, bo ono trzyma kolejne cyfry na ich właściwym miejscu!
 
 ## Oś liczbowa z trzema przybliżeniami
 
-Na osi liczbowej większa liczba zawsze leży **bardziej na prawo**. Jak jednak znaleźć dokładny adres liczby z częściami tysięcznymi, na przykład **$0,375$**?
+Na osi liczbowej większa liczba zawsze leży **bardziej na prawo**. Jak jednak znaleźć dokładny adres liczby z częściami tysięcznymi, na przykład **$0{,}375$**?
 
 ```scene
 model: matematyka/lupa-tysiecznych
@@ -112,13 +112,13 @@ parts:
 title: 'Potrójna lupa na osi – szukamy liczby 0,375'
 steps:
   - icon: 🔍
-    text: '**Krok 1 (dziesiąte)**: dzielimy odcinek od $0$ do $1$ na 10 równych części. Nasza liczba $0,375$ zaczyna się od $0,3\ldots$, więc leży między **$0,3$ a $0,4$**.'
+    text: '**Krok 1 (dziesiąte)**: dzielimy odcinek od $0$ do $1$ na 10 równych części. Nasza liczba $0{,}375$ zaczyna się od $0{,}3\ldots$, więc leży między **$0{,}3$ a $0{,}4$**.'
   - icon: 🔎
-    text: '**Krok 2 (setne)**: bierzemy lupę i powiększamy odcinek od $0,3$ do $0,4$ (czyli od $0,30$ do $0,40$) na 10 części. Liczba $0,375$ ma $7$ setnych, więc siedzi między **$0,37$ a $0,38$**.'
+    text: '**Krok 2 (setne)**: bierzemy lupę i powiększamy odcinek od $0{,}3$ do $0{,}4$ (czyli od $0{,}30$ do $0{,}40$) na 10 części. Liczba $0{,}375$ ma $7$ setnych, więc siedzi między **$0{,}37$ a $0{,}38$**.'
   - icon: 🎯
-    text: '**Krok 3 (tysięczne)**: powiększamy odcinek od $0,370$ do $0,380$ na 10 części. Piąta kreska w środku to dokładnie **$0,375$** – leży w samej połowie między $0,37$ a $0,38$!'
+    text: '**Krok 3 (tysięczne)**: powiększamy odcinek od $0{,}370$ do $0{,}380$ na 10 części. Piąta kreska w środku to dokładnie **$0{,}375$** – leży w samej połowie między $0{,}37$ a $0{,}38$!'
   - icon: 💡
-    text: '**Ciekawy skrót**: gdyby podzielić odcinek od $0$ do $1$ na **8 równych części**, to każda działka wynosiłaby dokładnie $\frac{1}{8} = \mathbf{0,125}$! Wtedy trzy takie działki to od razu $0,375$, a pięć działek to $0,625$!'
+    text: '**Ciekawy skrót**: gdyby podzielić odcinek od $0$ do $1$ na **8 równych części**, to każda działka wynosiłaby dokładnie $\frac{1}{8} = \mathbf{0{,}125}$! Wtedy trzy takie działki to od razu $0{,}375$, a pięć działek to $0{,}625$!'
 done: Rozumiem!
 ```
 
@@ -126,7 +126,7 @@ Sprawdź to od razu na interaktywnych osiach liczbowych!
 
 ```numberline
 title: 'Oś z dziesiątymi – zaznacz 2,4'
-task: 'Każda mała działka między kolejnymi liczbami całkowitymi ma długość $0,1$. Zaznacz na osi liczbę $2,4$.'
+task: 'Każda mała działka między kolejnymi liczbami całkowitymi ma długość $0{,}1$. Zaznacz na osi liczbę $2{,}4$.'
 min: 1
 max: 3
 subdivisions: 10
@@ -134,11 +134,11 @@ target: 2.4
 tolerance: 0.01
 ```
 
-A teraz oś podzielona na **8 równych działek** między $0$ a $1$. Ponieważ $1 : 8 = 0,125$, kolejne kreski oznaczają: $0$, $0,125$, $0,25$, $0,375$, $0,5$, $0,625$, $0,75$, $0,875$ oraz $1$!
+A teraz oś podzielona na **8 równych działek** między $0$ a $1$. Ponieważ $1 : 8 = 0{,}125$, kolejne kreski oznaczają: $0$, $0{,}125$, $0{,}25$, $0{,}375$, $0{,}5$, $0{,}625$, $0{,}75$, $0{,}875$ oraz $1$!
 
 ```numberline
 title: 'Oś z tysięcznymi – zaznacz 0,625'
-task: 'Jedna działka na tej osi wynosi $\frac{1}{8} = 0,125$. Policz, która to kreska, i zaznacz na osi liczbę $0,625$!'
+task: 'Jedna działka na tej osi wynosi $\frac{1}{8} = 0{,}125$. Policz, która to kreska, i zaznacz na osi liczbę $0{,}625$!'
 min: 0
 max: 1
 subdivisions: 8
@@ -148,7 +148,7 @@ tolerance: 0.005
 
 ## Porównywanie ułamków – dlaczego 0,4 wygrywa z 0,399?
 
-Kacper porównywał dwie liczby: **$0,4$** i **$0,399$**. Na pierwszy rzut oka $399$ wygląda na dużo większe niż $4$. To jedna z najbardziej zdradliwych pułapek w całej matematyce!
+Kacper porównywał dwie liczby: **$0{,}4$** i **$0{,}399$**. Na pierwszy rzut oka $399$ wygląda na dużo większe niż $4$. To jedna z najbardziej zdradliwych pułapek w całej matematyce!
 
 ```scene
 model: matematyka/lupa-tysiecznych
@@ -194,13 +194,13 @@ parts:
 ```
 
 Żeby nigdy nie dać się nabrać, zastosuj **zasadę wyrównywania zerami**:
-1. Najpierw porównaj **całości** (część przed przecinkiem). Kto ma więcej całości, od razu wygrywa ($2,01 > 1,999$).
+1. Najpierw porównaj **całości** (część przed przecinkiem). Kto ma więcej całości, od razu wygrywa ($2{,}01 > 1{,}999$).
 2. Jeśli całości są równe, **dopisz zera na końcu**, żeby obie liczby miały tyle samo cyfr po przecinku!
 3. Porównaj liczby stojące po przecinku:
 
-$$0,4 = 0,400 \qquad \text{oraz} \qquad 0,399$$
+$$0{,}4 = 0{,}400 \qquad \text{oraz} \qquad 0{,}399$$
 
-Teraz wszystko widać jak na dłoni: $400$ tysięcznych to więcej niż $399$ tysięcznych, więc **$0,4 > 0,399$**! Można też sprawdzać cyfra po cyfrze od lewej – już w rzędzie części dziesiątych $4 > 3$ rozstrzyga pojedynek.
+Teraz wszystko widać jak na dłoni: $400$ tysięcznych to więcej niż $399$ tysięcznych, więc **$0{,}4 > 0{,}399$**! Można też sprawdzać cyfra po cyfrze od lewej – już w rzędzie części dziesiątych $4 > 3$ rozstrzyga pojedynek.
 
 ```order
 title: 'Od najmniejszej do największej'
@@ -219,53 +219,53 @@ W życiu codziennym rzadko mówimy „dwa kilometry i czterdzieści pięć metr�
 
 | jednostki | przelicznik | ile miejsc po przecinku? | przykład poprawny | częsta pułapka! |
 |---|---|---|---|---|
-| $\text{cm}$ i $\text{mm}$ | $1\text{ cm} = 10\text{ mm}$ | **1 miejsce** | $6\text{ cm } 3\text{ mm} = 6,3\text{ cm}$ | |
-| $\text{zł}$ i $\text{gr}$ | $1\text{ zł} = 100\text{ gr}$ | **2 miejsca** | $5\text{ zł } 8\text{ gr} = 5,08\text{ zł}$ | NIE $5,8\text{ zł}$! |
-| $\text{m}$ i $\text{cm}$ | $1\text{ m} = 100\text{ cm}$ | **2 miejsca** | $2\text{ m } 4\text{ cm} = 2,04\text{ m}$ | NIE $2,4\text{ m}$! |
-| $\text{kg}$ i $\text{dag}$ | $1\text{ kg} = 100\text{ dag}$ | **2 miejsca** | $3\text{ kg } 7\text{ dag} = 3,07\text{ kg}$ | NIE $3,7\text{ kg}$! |
-| $\text{km}$ i $\text{m}$ | $1\text{ km} = 1000\text{ m}$ | **3 miejsca** | $2\text{ km } 45\text{ m} = 2,045\text{ km}$ | NIE $2,45\text{ km}$! |
-| $\text{kg}$ i $\text{g}$ | $1\text{ kg} = 1000\text{ g}$ | **3 miejsca** | $1\text{ kg } 8\text{ g} = 1,008\text{ kg}$ | NIE $1,8\text{ kg}$ ani $1,08\text{ kg}$! |
-| $\text{t}$ i $\text{kg}$ | $1\text{ t} = 1000\text{ kg}$ | **3 miejsca** | $4\text{ t } 60\text{ kg} = 4,060\text{ t} = 4,06\text{ t}$ | NIE $4,6\text{ t}$! |
+| $\text{cm}$ i $\text{mm}$ | $1\text{ cm} = 10\text{ mm}$ | **1 miejsce** | $6\text{ cm } 3\text{ mm} = 6{,}3\text{ cm}$ | |
+| $\text{zł}$ i $\text{gr}$ | $1\text{ zł} = 100\text{ gr}$ | **2 miejsca** | $5\text{ zł } 8\text{ gr} = 5{,}08\text{ zł}$ | NIE $5{,}8\text{ zł}$! |
+| $\text{m}$ i $\text{cm}$ | $1\text{ m} = 100\text{ cm}$ | **2 miejsca** | $2\text{ m } 4\text{ cm} = 2{,}04\text{ m}$ | NIE $2{,}4\text{ m}$! |
+| $\text{kg}$ i $\text{dag}$ | $1\text{ kg} = 100\text{ dag}$ | **2 miejsca** | $3\text{ kg } 7\text{ dag} = 3{,}07\text{ kg}$ | NIE $3{,}7\text{ kg}$! |
+| $\text{km}$ i $\text{m}$ | $1\text{ km} = 1000\text{ m}$ | **3 miejsca** | $2\text{ km } 45\text{ m} = 2{,}045\text{ km}$ | NIE $2{,}45\text{ km}$! |
+| $\text{kg}$ i $\text{g}$ | $1\text{ kg} = 1000\text{ g}$ | **3 miejsca** | $1\text{ kg } 8\text{ g} = 1{,}008\text{ kg}$ | NIE $1{,}8\text{ kg}$ ani $1{,}08\text{ kg}$! |
+| $\text{t}$ i $\text{kg}$ | $1\text{ t} = 1000\text{ kg}$ | **3 miejsca** | $4\text{ t } 60\text{ kg} = 4{,}060\text{ t} = 4{,}06\text{ t}$ | NIE $4{,}6\text{ t}$! |
 
 ```callout
 kind: uwaga
 title: Liczba zer w przeliczniku = liczba „szufladek” po przecinku!
-text: 'Skoro $1\text{ km} = 1000\text{ m}$ (trzy zera!), to metry mają po przecinku **trzy szufladki**: $\_,\_ \_ \_\text{ km}$. Wpisujesz liczbę metrów od końca, a puste szufladki z przodu wypełniasz zerami! Dlatego $2\text{ km } 45\text{ m} = \mathbf{2,045\text{ km}}$, a $2\text{ km } 450\text{ m} = 2,450\text{ km} = \mathbf{2,45\text{ km}}$.'
+text: 'Skoro $1\text{ km} = 1000\text{ m}$ (trzy zera!), to metry mają po przecinku **trzy szufladki**: $\_,\_ \_ \_\text{ km}$. Wpisujesz liczbę metrów od końca, a puste szufladki z przodu wypełniasz zerami! Dlatego $2\text{ km } 45\text{ m} = \mathbf{2{,}045\text{ km}}$, a $2\text{ km } 450\text{ m} = 2{,}450\text{ km} = \mathbf{2{,}45\text{ km}}$.'
 ```
 
-To samo działa w drugą stronę! Gdy zamieniasz **$3,2\text{ kg}$** na kilogramy i gramy, najpierw wypełnij trzy szufladki zerami: $3,2\text{ kg} = 3,200\text{ kg} = \mathbf{3\text{ kg } 200\text{ g}}$ (a NIE $3\text{ kg } 2\text{ g}$!).
+To samo działa w drugą stronę! Gdy zamieniasz **$3{,}2\text{ kg}$** na kilogramy i gramy, najpierw wypełnij trzy szufladki zerami: $3{,}2\text{ kg} = 3{,}200\text{ kg} = \mathbf{3\text{ kg } 200\text{ g}}$ (a NIE $3\text{ kg } 2\text{ g}$!).
 
 ## Twoja kolej
 
 ```match
 title: 'Połącz wyrażenie dwumianowane z równym ułamkiem dziesiętnym'
 pairs:
-  - { left: '$4\text{ km } 7\text{ m}$', right: '$4,007\text{ km}$' }
-  - { left: '$4\text{ km } 70\text{ m}$', right: '$4,07\text{ km}$' }
-  - { left: '$4\text{ km } 700\text{ m}$', right: '$4,7\text{ km}$' }
-  - { left: '$2\text{ kg } 35\text{ g}$', right: '$2,035\text{ kg}$' }
-  - { left: '$2\text{ kg } 35\text{ dag}$', right: '$2,35\text{ kg}$' }
+  - { left: '$4\text{ km } 7\text{ m}$', right: '$4{,}007\text{ km}$' }
+  - { left: '$4\text{ km } 70\text{ m}$', right: '$4{,}07\text{ km}$' }
+  - { left: '$4\text{ km } 700\text{ m}$', right: '$4{,}7\text{ km}$' }
+  - { left: '$2\text{ kg } 35\text{ g}$', right: '$2{,}035\text{ kg}$' }
+  - { left: '$2\text{ kg } 35\text{ dag}$', right: '$2{,}35\text{ kg}$' }
 ```
 
 ```reveal
 title: 'Zadanie 1 – zapisywanie i czytanie tysięcznych'
 prompt: 'Zapisz za pomocą cyfr następujące liczby: a) zero całych i dwanaście tysięcznych, b) siedem całych i trzy tysięczne, c) dwadzieścia całych i czterysta pięć tysięcznych.'
 hint: 'Dla tysięcznych zawsze przygotuj trzy szufladki po przecinku i wpisuj liczbę od prawej strony.'
-answer: 'a) **$0,012$** (bo $12$ zajmuje dwie ostatnie szufladki, więc pierwsza po przecinku to $0$). b) **$7,003$** (dwa zera przed trójką). c) **$20,405$**.'
+answer: 'a) **$0{,}012$** (bo $12$ zajmuje dwie ostatnie szufladki, więc pierwsza po przecinku to $0$). b) **$7{,}003$** (dwa zera przed trójką). c) **$20{,}405$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – liczba dokładnie pośrodku'
-prompt: 'Podaj dwie różne liczby, które leżą na osi liczbowej między $1,42$ a $1,43$. Która liczba leży dokładnie w połowie między nimi?'
-hint: 'Dopisz zera na trzecim miejscu po przecinku: $1,42 = 1,420$ oraz $1,43 = 1,430$.'
-answer: 'Między $1,420$ a $1,430$ leżą na przykład $1,421$, $1,422$, $1,427$ albo $1,429$ (a nawet nieskończenie wiele liczb z większą liczbą cyfr po przecinku!). Dokładnie w połowie między $1,420$ a $1,430$ leży liczba **$1,425$**.'
+prompt: 'Podaj dwie różne liczby, które leżą na osi liczbowej między $1{,}42$ a $1{,}43$. Która liczba leży dokładnie w połowie między nimi?'
+hint: 'Dopisz zera na trzecim miejscu po przecinku: $1{,}42 = 1{,}420$ oraz $1{,}43 = 1{,}430$.'
+answer: 'Między $1{,}420$ a $1{,}430$ leżą na przykład $1{,}421$, $1{,}422$, $1{,}427$ albo $1{,}429$ (a nawet nieskończenie wiele liczb z większą liczbą cyfr po przecinku!). Dokładnie w połowie między $1{,}420$ a $1{,}430$ leży liczba **$1{,}425$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – zamiana w obie strony'
-prompt: 'Zamień: a) $5\text{ t } 80\text{ kg}$ na tony, b) $3\text{ m } 9\text{ mm}$ na metry, c) $1,6\text{ kg}$ na kilogramy i gramy, d) $0,05\text{ km}$ na metry.'
+prompt: 'Zamień: a) $5\text{ t } 80\text{ kg}$ na tony, b) $3\text{ m } 9\text{ mm}$ na metry, c) $1{,}6\text{ kg}$ na kilogramy i gramy, d) $0{,}05\text{ km}$ na metry.'
 hint: 'Pamiętaj o trzech miejscach po przecinku dla ton, kilometrów, kilogramów (z gramami) oraz metrów (z milimetrami).'
-answer: 'a) $5\text{ t } 80\text{ kg} = 5,080\text{ t} = \mathbf{5,08\text{ t}}$. b) $1\text{ m} = 1000\text{ mm}$, więc $3\text{ m } 9\text{ mm} = \mathbf{3,009\text{ m}}$. c) $1,6\text{ kg} = 1,600\text{ kg} = \mathbf{1\text{ kg } 600\text{ g}}$. d) $0,05\text{ km} = 0,050\text{ km} = \mathbf{50\text{ m}}$.'
+answer: 'a) $5\text{ t } 80\text{ kg} = 5{,}080\text{ t} = \mathbf{5{,}08\text{ t}}$. b) $1\text{ m} = 1000\text{ mm}$, więc $3\text{ m } 9\text{ mm} = \mathbf{3{,}009\text{ m}}$. c) $1{,}6\text{ kg} = 1{,}600\text{ kg} = \mathbf{1\text{ kg } 600\text{ g}}$. d) $0{,}05\text{ km} = 0{,}050\text{ km} = \mathbf{50\text{ m}}$.'
 ```
 
 ## Sprawdź się
@@ -275,61 +275,61 @@ title: 'Tysięczne, oś i jednostki – pięć pytań'
 questions:
   - question: 'Jaką liczbą jest zapis „sześć całych i czterdzieści pięć tysięcznych”?'
     options:
-      - text: '$6,045$'
+      - text: '$6{,}045$'
         correct: true
-      - text: '$6,45$'
-        feedback: '$6,45$ to sześć całych i czterdzieści pięć setnych (czyli czterysta pięćdziesiąt tysięcznych).'
-      - text: '$6,405$'
-        feedback: '$6,405$ to sześć całych i czterysta pięć tysięcznych.'
-      - text: '$6,0045$'
-    explanation: 'Tysięczne zajmują trzy miejsca po przecinku: $6\frac{45}{1000} = 6,045$.'
+      - text: '$6{,}45$'
+        feedback: '$6{,}45$ to sześć całych i czterdzieści pięć setnych (czyli czterysta pięćdziesiąt tysięcznych).'
+      - text: '$6{,}405$'
+        feedback: '$6{,}405$ to sześć całych i czterysta pięć tysięcznych.'
+      - text: '$6{,}0045$'
+    explanation: 'Tysięczne zajmują trzy miejsca po przecinku: $6\frac{45}{1000} = 6{,}045$.'
   - question: 'Która z poniższych liczb jest **największa**?'
     options:
-      - text: '$0,5$'
+      - text: '$0{,}5$'
         correct: true
-      - text: '$0,499$'
-        feedback: 'Dopisz zera: $0,5 = 0,500$, a $500$ tysięcznych to więcej niż $499$ tysięcznych!'
-      - text: '$0,099$'
-      - text: '$0,485$'
-    explanation: 'Po wyrównaniu do trzech miejsc po przecinku mamy $0,500 > 0,499 > 0,485 > 0,099$.'
+      - text: '$0{,}499$'
+        feedback: 'Dopisz zera: $0{,}5 = 0{,}500$, a $500$ tysięcznych to więcej niż $499$ tysięcznych!'
+      - text: '$0{,}099$'
+      - text: '$0{,}485$'
+    explanation: 'Po wyrównaniu do trzech miejsc po przecinku mamy $0{,}500 > 0{,}499 > 0{,}485 > 0{,}099$.'
   - question: 'Ile kilometrów to $3\text{ km } 60\text{ m}$?'
     options:
-      - text: '$3,06\text{ km}$'
+      - text: '$3{,}06\text{ km}$'
         correct: true
-      - text: '$3,6\text{ km}$'
-        feedback: '$3,6\text{ km} = 3,600\text{ km} = 3\text{ km } 600\text{ m}$!'
-      - text: '$3,006\text{ km}$'
-        feedback: '$3,006\text{ km}$ to $3\text{ km } 6\text{ m}$.'
-      - text: '$30,6\text{ km}$'
-    explanation: 'Ponieważ $1\text{ km} = 1000\text{ m}$, mamy $3\text{ km } 60\text{ m} = 3,060\text{ km} = 3,06\text{ km}$.'
-  - question: 'Ile gramów waży paczka o masie $0,4\text{ kg}$?'
+      - text: '$3{,}6\text{ km}$'
+        feedback: '$3{,}6\text{ km} = 3{,}600\text{ km} = 3\text{ km } 600\text{ m}$!'
+      - text: '$3{,}006\text{ km}$'
+        feedback: '$3{,}006\text{ km}$ to $3\text{ km } 6\text{ m}$.'
+      - text: '$30{,}6\text{ km}$'
+    explanation: 'Ponieważ $1\text{ km} = 1000\text{ m}$, mamy $3\text{ km } 60\text{ m} = 3{,}060\text{ km} = 3{,}06\text{ km}$.'
+  - question: 'Ile gramów waży paczka o masie $0{,}4\text{ kg}$?'
     options:
       - text: '$400\text{ g}$'
         correct: true
       - text: '$4\text{ g}$'
-        feedback: '$4\text{ g}$ to tylko $0,004\text{ kg}$!'
+        feedback: '$4\text{ g}$ to tylko $0{,}004\text{ kg}$!'
       - text: '$40\text{ g}$'
-        feedback: '$40\text{ g}$ to $0,04\text{ kg}$.'
+        feedback: '$40\text{ g}$ to $0{,}04\text{ kg}$.'
       - text: '$4000\text{ g}$'
-    explanation: 'Dopisujemy zera do trzech miejsc po przecinku: $0,4\text{ kg} = 0,400\text{ kg} = 400\text{ g}$.'
+    explanation: 'Dopisujemy zera do trzech miejsc po przecinku: $0{,}4\text{ kg} = 0{,}400\text{ kg} = 400\text{ g}$.'
   - question: 'Zaznacz wszystkie zdania **prawdziwe**.'
     multiple: true
     options:
-      - text: '$1,2 = 1,200$'
+      - text: '$1{,}2 = 1{,}200$'
         correct: true
-      - text: '$0,375$ leży dokładnie w połowie między $0,37$ a $0,38$'
+      - text: '$0{,}375$ leży dokładnie w połowie między $0{,}37$ a $0{,}38$'
         correct: true
-      - text: '$2\text{ kg } 5\text{ g} = 2,005\text{ kg}$'
+      - text: '$2\text{ kg } 5\text{ g} = 2{,}005\text{ kg}$'
         correct: true
-      - text: '$0,08 > 0,1$'
-        feedback: 'Po wyrównaniu zerami: $0,08 < 0,10$.'
-      - text: '$5\text{ m } 2\text{ cm} = 5,002\text{ m}$'
-        feedback: 'W metrze jest $100\text{ cm}$ (dwa miejsca po przecinku), więc $5\text{ m } 2\text{ cm} = 5,02\text{ m}$ ($5,002\text{ m}$ to $5\text{ m } 2\text{ mm}$).'
+      - text: '$0{,}08 > 0{,}1$'
+        feedback: 'Po wyrównaniu zerami: $0{,}08 < 0{,}10$.'
+      - text: '$5\text{ m } 2\text{ cm} = 5{,}002\text{ m}$'
+        feedback: 'W metrze jest $100\text{ cm}$ (dwa miejsca po przecinku), więc $5\text{ m } 2\text{ cm} = 5{,}02\text{ m}$ ($5{,}002\text{ m}$ to $5\text{ m } 2\text{ mm}$).'
 ```
 
 ## Podsumowanie
 
-- Trzecie miejsce po przecinku to **części tysięczne** ($\frac{1}{1000} = 0,001$).
-- Zera na samym końcu po przecinku nie zmieniają wartości liczby ($0,4 = 0,40 = 0,400$), ale zer stojących w środku nie wolno usuwać.
+- Trzecie miejsce po przecinku to **części tysięczne** ($\frac{1}{1000} = 0{,}001$).
+- Zera na samym końcu po przecinku nie zmieniają wartości liczby ($0{,}4 = 0{,}40 = 0{,}400$), ale zer stojących w środku nie wolno usuwać.
 - Aby bezbłędnie porównać ułamki dziesiętne, porównaj najpierw całości, a potem wyrównaj liczbę cyfr po przecinku dopisując zera.
 - Przy zamianie wyrażeń dwumianowanych dla jednostek z przelicznikiem $1000$ ($\text{km}$ i $\text{m}$, $\text{kg}$ i $\text{g}$, $\text{t}$ i $\text{kg}$, $\text{m}$ i $\text{mm}$) rezerwujemy **trzy miejsca po przecinku**.

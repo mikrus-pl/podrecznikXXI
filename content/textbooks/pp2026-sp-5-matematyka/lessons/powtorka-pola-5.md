@@ -111,7 +111,7 @@ pairs:
   - { left: 'romb o przekątnych 12 cm i 7 cm', right: '42 cm²' }
   - { left: 'trójkąt: podstawa 11 cm, wysokość 8 cm', right: '44 cm²' }
   - { left: 'trapez: podstawy 9 cm i 5 cm, wysokość 6 cm', right: '42 cm² (tyle co romb!)' }
-  - { left: '$0,45\text{ ha}$ w metrach kwadratowych', right: '$4500\text{ m}^2$' }
+  - { left: '$0{,}45\text{ ha}$ w metrach kwadratowych', right: '$4500\text{ m}^2$' }
 ```
 
 ## Próbny sprawdzian – jak z niego korzystać?
@@ -158,7 +158,7 @@ questions:
         correct: true
       - text: '$108\text{ cm}^2$'
         feedback: 'Nie zapomnij podzielić iloczynu przyprostokątnych przez $2$!'
-      - text: '$67,5\text{ cm}^2$'
+      - text: '$67{,}5\text{ cm}^2$'
         feedback: 'Kąt prosty leży między dwoma krótszymi bokami ($9\text{ cm}$ i $12\text{ cm}$), a nie przy najdłuższym boku $15\text{ cm}$.'
       - text: '$90\text{ cm}^2$'
     explanation: 'Mnożymy przyprostokątne i dzielimy przez $2$: $P = \frac{9 \cdot 12}{2} = 9 \cdot 6 = 54\text{ cm}^2$.'
@@ -171,16 +171,16 @@ questions:
       - text: '$18\text{ cm}$'
       - text: '$9\text{ cm}$'
     explanation: 'Podwajamy pole: $2 \cdot 36 = 72\text{ cm}^2$. Dzielimy przez wysokość: $a = 72 : 6 = 12\text{ cm}$.'
-  - question: 'Trapez ma podstawy długości $1,5\text{ dm}$ i $9\text{ cm}$ oraz wysokość $8\text{ cm}$. Ile wynosi jego pole w centymetrach kwadratowych?'
+  - question: 'Trapez ma podstawy długości $1{,}5\text{ dm}$ i $9\text{ cm}$ oraz wysokość $8\text{ cm}$. Ile wynosi jego pole w centymetrach kwadratowych?'
     options:
       - text: '$96\text{ cm}^2$'
         correct: true
       - text: '$42\text{ cm}^2$'
-        feedback: 'Uwaga na jednostki! Najpierw zamień $1,5\text{ dm} = 15\text{ cm}$, zanim dodasz podstawy!'
+        feedback: 'Uwaga na jednostki! Najpierw zamień $1{,}5\text{ dm} = 15\text{ cm}$, zanim dodasz podstawy!'
       - text: '$192\text{ cm}^2$'
         feedback: 'Nie zapomnij podzielić przez $2$ we wzorze na pole trapezu!'
       - text: '$120\text{ cm}^2$'
-    explanation: 'Zamieniamy $1,5\text{ dm} = 15\text{ cm}$. Wtedy $P = \frac{(15 + 9) \cdot 8}{2} = 24 \cdot 4 = 96\text{ cm}^2$.'
+    explanation: 'Zamieniamy $1{,}5\text{ dm} = 15\text{ cm}$. Wtedy $P = \frac{(15 + 9) \cdot 8}{2} = 24 \cdot 4 = 96\text{ cm}^2$.'
   - question: 'Zaznacz WSZYSTKIE zapisy równe dokładnie $2\text{ ha}$.'
     multiple: true
     options:
@@ -188,13 +188,13 @@ questions:
         correct: true
       - text: '$20\,000\text{ m}^2$'
         correct: true
-      - text: '$0,02\text{ km}^2$'
+      - text: '$0{,}02\text{ km}^2$'
         correct: true
       - text: '$2000\text{ m}^2$'
         feedback: '$1\text{ ha} = 10\,000\text{ m}^2$, więc $2\text{ ha} = 20\,000\text{ m}^2$, a nie $2000\text{ m}^2$!'
       - text: '$20\text{ a}$'
         feedback: '$1\text{ ha} = 100\text{ a}$, więc $2\text{ ha} = 200\text{ a}$.'
-    explanation: 'Ponieważ $1\text{ ha} = 100\text{ a} = 10\,000\text{ m}^2 = 0,01\text{ km}^2$, po pomnożeniu przez $2$ dostajemy $200\text{ a}$, $20\,000\text{ m}^2$ oraz $0,02\text{ km}^2$.'
+    explanation: 'Ponieważ $1\text{ ha} = 100\text{ a} = 10\,000\text{ m}^2 = 0{,}01\text{ km}^2$, po pomnożeniu przez $2$ dostajemy $200\text{ a}$, $20\,000\text{ m}^2$ oraz $0{,}02\text{ km}^2$.'
   - question: 'Z kwadratowego arkusza o boku $10\text{ cm}$ odcięto cztery jednakowe trójkąty prostokątne w narożnikach – każdy o przyprostokątnych $2\text{ cm}$ i $2\text{ cm}$. Jakie pole ma pozostały ośmiokąt?'
     options:
       - text: '$92\text{ cm}^2$'
@@ -228,10 +228,10 @@ answer: |
   Pole trawnika: $800\text{ m}^2 - 20\text{ m}^2 = \mathbf{780\text{ m}^2}$.
 
   **c) Liczba opakowań nasion:**
-  Dzielimy: $780 : 40 = 19$ reszty $20$ (czyli $19,5$ opakowania).
+  Dzielimy: $780 : 40 = 19$ reszty $20$ (czyli $19{,}5$ opakowania).
   Ponieważ w sklepie nie kupimy pół opakowania, a trawy musi wystarczyć na całą działkę, trzeba kupić co najmniej **$20$ opakowań**!
 
-  *Sprawdź siebie:* czy pamiętasz o zaokrągleniu liczby opakowań w górę z $19,5$ do $20$?
+  *Sprawdź siebie:* czy pamiętasz o zaokrągleniu liczby opakowań w górę z $19{,}5$ do $20$?
 ```
 
 ```reveal
@@ -252,9 +252,9 @@ answer: |
 
   **c) Wysokość rombu:**
   Skoro $P = a \cdot h$, to $10\text{ cm} \cdot h = 96\text{ cm}^2$.
-  $$h = 96 : 10 = \mathbf{9,6\text{ cm}}$$
+  $$h = 96 : 10 = \mathbf{9{,}6\text{ cm}}$$
 
-  *Sprawdź siebie:* wysokość $9,6\text{ cm}$ jest nieco krótsza od boku $10\text{ cm}$ – to świetny test sensowności, bo wysokość rombu nigdy nie może być dłuższa od jego boku!
+  *Sprawdź siebie:* wysokość $9{,}6\text{ cm}$ jest nieco krótsza od boku $10\text{ cm}$ – to świetny test sensowności, bo wysokość rombu nigdy nie może być dłuższa od jego boku!
 ```
 
 ```reveal

@@ -9,6 +9,8 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 ## [0.5.1] – 2026-11-29
 
 ### Poprawiono
+- Przecinek dziesiętny we wzorach bez odstępu: $0{,}25$ zamiast „0, 25” (1447 liczb w lekcjach z ułamkami dziesiętnymi i pieniędzmi).
+- Wielowierszowe teksty w zadaniach i ramkach (20 pól w 6 lekcjach) bez dosłownego „\n” na ekranie.
 - Neutralne zwroty do ucznia zamiast „sam” (6 miejsc): `diagramy`, `kolejnosc-dzialan`, `mnozenie-rowne-grupy`, `kwadraty-i-szesciany`, `rysujemy-cyrklem`, `skala-i-plan`.
 - „Co to jest pole? Mierzymy kwadratami”: tytuł zadania 2 zgodny z treścią („domek z połówek kratki”, było: „latawiec”), poprawiona składnia „Każda z tych pięciu figur ma zupełnie inny kształt…”.
 - „Czytamy paragon i porównujemy ceny”: w scenie pusta opcja wyboru oznaczona półpauzą (była długa pauza).
