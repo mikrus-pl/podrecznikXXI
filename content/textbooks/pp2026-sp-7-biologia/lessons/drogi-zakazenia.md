@@ -27,6 +27,77 @@ Wszystkie choroby zakaźne wywołuje jedna z czterech głównych grup patogenów
 | **Grzyby** | Organizmy jedno- lub wielokomórkowe; chorobotwórcze grzyby szczególnie dobrze rozwijają się w ciepłych i wilgotnych miejscach na skórze lub błonach śluzowych | Grzybica stóp i paznokci, grzybica skóry, kandydoza |
 | **Pasożyty** (protisty i zwierzęta pasożytnicze) | Żyją w ciele lub na powierzchni ciała gospodarza, czerpiąc z niego pokarm i osłabiając go | Malaria (protist), toksoplazmoza (protist), owsica, tasiemczyca, świerzb, wszawica |
 
+Dwie najczęstsze grupy – bakterie i wirusy – zobacz obok siebie i sprawdź, na którą z nich działa antybiotyk.
+
+```scene
+model: biologia/bakteria-a-wirus
+title: Bakteria i wirus obok siebie
+caption: 'Model nie zachowuje proporcji: wirus jest kilkadziesiąt razy mniejszy od bakterii, a komórka człowieka – kilkanaście razy większa od bakterii. Namnażanie trwa minuty i godziny, nie sekundy.'
+height: 460
+start: steps
+params: { widok: budowa, antybiotyk: false, gospodarz: false, skala: false }
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    value: budowa
+    options:
+      - { value: budowa, label: budowa }
+      - { value: namnazanie, label: namnażanie }
+  - { id: antybiotyk, label: Antybiotyk, type: toggle, value: false }
+  - { id: gospodarz, label: Komórka gospodarza, type: toggle, value: false }
+steps:
+  - title: Dwa różne drobnoustroje
+    text: 'Po lewej **bakteria**, po prawej **wirus**. Oba wywołują choroby zakaźne, ale są zbudowane zupełnie inaczej.'
+    state: { widok: budowa, antybiotyk: false, gospodarz: false }
+  - title: Bakteria to komórka
+    text: 'Ma **ścianę komórkową**, pod nią **błonę**, w środku **rybosomy** i **DNA** – ale nie ma jądra komórkowego. Sama się odżywia i sama się dzieli.'
+    camera: [-1.75, 1.0, 3.6]
+    target: [-1.75, 0.95, 0]
+    state: { widok: budowa, antybiotyk: false, gospodarz: false }
+  - title: Wirus nie jest komórką
+    text: 'To tylko **materiał genetyczny** (DNA lub RNA) w białkowej otoczce. Nie ma ani ściany komórkowej, ani rybosomów.'
+    camera: [1.75, 0.6, 3.4]
+    target: [1.75, 0.5, 0]
+    state: { widok: budowa, antybiotyk: false, gospodarz: false }
+  - title: Wirus potrzebuje gospodarza
+    text: 'Sam wirus się nie namnaża. Musi wniknąć do żywej komórki, a ta **własnymi rybosomami** buduje nowe wirusy, które potem ją opuszczają.'
+    state: { widok: namnazanie, antybiotyk: false, gospodarz: true }
+  - title: Antybiotyk niszczy bakterie
+    text: 'Fioletowe cząsteczki to antybiotyk. Uszkadza **ścianę komórkową** albo zatrzymuje **rybosomy** bakterii – bakteria ginie.'
+    camera: [-1.4, 1.0, 4.4]
+    target: [-1.4, 0.95, 0]
+    state: { widok: budowa, antybiotyk: true, gospodarz: false }
+  - title: Na wirusa antybiotyk nie działa
+    text: 'Wirus nie ma ani ściany, ani bakteryjnych rybosomów – lek nie ma w co trafić, a wirus dalej namnaża się w komórce gospodarza. Dlatego antybiotyk nie leczy grypy ani przeziębienia.'
+    state: { widok: namnazanie, antybiotyk: true, gospodarz: true }
+parts:
+  - id: sciana
+    name: Ściana komórkowa bakterii
+    text: 'Sztywna osłona komórki bakterii. Wiele antybiotyków blokuje jej budowę – bez niej bakteria pęka. Komórki człowieka nie mają ściany, więc taki lek im nie szkodzi.'
+  - id: blona
+    name: Błona komórkowa
+    text: Oddziela wnętrze komórki od otoczenia.
+  - id: rybosomy
+    name: Rybosomy
+    text: Wytwarzają białka. Rybosomy bakterii różnią się od ludzkich – niektóre antybiotyki zatrzymują tylko te bakteryjne.
+  - id: nukleoid
+    name: DNA bakterii
+    text: Materiał genetyczny bakterii leży wprost w cytoplazmie – bakteria nie ma jądra komórkowego.
+  - id: kapsyd
+    name: Białkowa otoczka wirusa
+    text: Chroni materiał genetyczny wirusa. Niektóre wirusy (np. grypy) mają na niej jeszcze osłonkę z tłuszczów.
+  - id: genom
+    name: Materiał genetyczny wirusa
+    text: DNA albo RNA z przepisem na nowe wirusy. Działa dopiero w komórce gospodarza.
+  - id: antybiotyk
+    name: Antybiotyk
+    text: Lek wycelowany w ścianę komórkową i rybosomy bakterii. W wirusie nie ma w co trafić.
+  - id: gospodarz
+    name: Komórka gospodarza
+    text: Żywa komórka (np. człowieka), do której wnika wirus. To jej rybosomy budują nowe wirusy.
+```
+
 ```callout
 kind: uwaga
 title: Antybiotyki działają WYŁĄCZNIE na bakterie!
@@ -50,6 +121,72 @@ steps:
     title: '3. Podatny organizm'
     text: 'Człowiek, do którego dociera patogen. Przerwanie ogniwa: **szczepienia ochronne**, dbanie o odporność (sen, odżywianie) oraz ochrona skóry i błon śluzowych.'
 done: Rozumiem zasadę łańcucha zakażenia
+```
+
+Zobacz, jak drobnoustrój pokonuje każdą z pięciu dróg i co go zatrzymuje.
+
+```scene
+model: biologia/drogi-zakazenia
+title: Pięć dróg zakażenia i jak je przerwać
+caption: 'Schemat: rozmiary i odległości są umowne. Klikaj sposoby ochrony pod rysunkiem i patrz, w którym ogniwie łańcucha zatrzymują drobnoustrój. Każdy z nich bardzo zmniejsza ryzyko zakażenia, ale żaden nie działa w 100% – dlatego łączymy kilka.'
+height: 480
+start: steps
+params: { droga: kropelkowa, ochrona: [] }
+controls:
+  - id: droga
+    label: Droga zakażenia
+    type: choice
+    value: kropelkowa
+    options:
+      - { value: kropelkowa, label: kropelkowa }
+      - { value: pokarmowa, label: pokarmowa }
+      - { value: kontaktowa, label: kontaktowa }
+      - { value: krew, label: przez krew }
+      - { value: wektorowa, label: wektorowa }
+steps:
+  - title: Łańcuch zakażenia
+    text: 'Chora osoba kaszle. Drobnoustroje (różowe) lecą w kropelkach śliny do **nosa i ust** zdrowej osoby. To trzy ogniwa łańcucha: **źródło** (chory) → **droga** (powietrze) → **podatna osoba**.'
+    state: { droga: kropelkowa, ochrona: [] }
+  - title: Przerwij u źródła
+    text: 'Chory zakłada **maseczkę**. Kropelki zatrzymują się tuż przy jego ustach – łańcuch pęka na pierwszym ogniwie. Podobnie działa **izolacja**: chory zostaje w domu i nie spotyka zdrowych osób.'
+    state: { droga: kropelkowa, ochrona: [maseczka] }
+  - title: Przerwij w drodze
+    text: 'Okno jest otwarte. Świeże powietrze rozrzedza i wywiewa kropelki z drobnoustrojami, więc do zdrowej osoby trafia ich dużo mniej. To **wietrzenie**.'
+    state: { droga: kropelkowa, ochrona: [wietrzenie] }
+  - title: Przerwij u podatnej osoby
+    text: 'Zdrowa osoba jest zaszczepiona (niebieska obwódka), więc jej układ odpornościowy zna już tego wirusa. Drobnoustroje docierają do nosa, ale **przeciwciała** szybko je unieszkodliwiają (szare kółka).'
+    state: { droga: kropelkowa, ochrona: [szczepienie] }
+  - title: 'Droga pokarmowa: dwa tory'
+    text: 'Bakterie salmonelli są na surowym mięsie i jajach, a wirus WZW A – na brudnych rękach. Oba trafiają do **ust**. **Dokładne gotowanie** zabija bakterie w jedzeniu, ale wirus z rąk wciąż przechodzi.'
+    state: { droga: pokarmowa, ochrona: [gotowanie] }
+  - title: Każdy tor ma swoją ochronę
+    text: 'Dopiero **mycie rąk mydłem** przed jedzeniem zamyka drugi tor. Jeden sposób ochrony nie wystarcza na wszystko – dlatego łączymy kilka.'
+    state: { droga: pokarmowa, ochrona: [gotowanie, mycie-rak] }
+  - title: Kleszcz i dwie choroby
+    text: 'Kleszcz z zakażonego zwierzęcia niesie wirusa **KZM** i bakterie **boreliozy**. Szczepionka chroni tylko przed KZM – na boreliozę szczepionki nie ma. Bakterie boreliozy przechodzą zwykle dopiero po wielu godzinach, więc chroni przed nimi **szybkie usunięcie kleszcza**. Wyłącz jedną z tych ochron i zobacz, co się zmieni.'
+    state: { droga: wektorowa, ochrona: [usuniecie, szczepienie-kzm] }
+  - title: Twoja kolej
+    text: 'Na basenie i podczas zabawy na dworze grożą dwie różne choroby. Włączaj sposoby ochrony tak, żeby zatrzymać i grzybicę, i tężec. Potem wybierz pod sceną drogę **przez krew**: przed którą chorobą chroni tam szczepienie, a co zatrzymuje obie?'
+    state: { droga: kontaktowa, ochrona: [] }
+parts:
+  - id: zrodlo
+    name: Źródło zakażenia
+    text: 'Skąd pochodzi drobnoustrój: chora osoba (także taka, która nie ma jeszcze objawów), skażone jedzenie, brudne ręce, ziemia albo zakażone zwierzę.'
+  - id: przenoszenie
+    name: Droga przenoszenia
+    text: 'Którędy drobnoustrój wędruje: w kropelkach śliny, z jedzeniem, po mokrej podłodze, na cudzej igle albo w kleszczu. W tym ogniwie łańcuch przerywają m.in. wietrzenie, sterylne narzędzia i repelent.'
+  - id: wrota
+    name: Wrota zakażenia
+    text: 'Miejsce, przez które drobnoustrój wnika do ciała: nos i usta, skóra stóp, rana, ukłucie. Przerywana obwódka robi się różowa, gdy drobnoustrój dotrze do celu.'
+  - id: osoba
+    name: Podatna osoba
+    text: 'Człowiek, który może się zakazić. Niebieska obwódka oznacza osobę zaszczepioną – jej układ odpornościowy jest przygotowany na jedną, konkretną chorobę.'
+  - id: drobnoustroje
+    name: Drobnoustroje
+    text: 'Różowe: wirusy (kulki z wypustkami), bakterie (pałeczki), bakterie boreliozy (spiralki) i grzyby. Szare i przerywane – unieszkodliwione. Naprawdę są tysiące razy mniejsze.'
+  - id: ochrona
+    name: Sposoby ochrony
+    text: 'Kliknij, żeby włączyć albo wyłączyć. Inne sposoby z lekcji: mycie warzyw i owoców, picie czystej wody, osobne deski do surowego mięsa, własny ręcznik i maszynka, rękawiczki przy opatrywaniu cudzej rany, oglądanie ciała po powrocie z lasu, moskitiery w tropikach.'
 ```
 
 Medycyna wyróżnia **pięć głównych dróg zakażenia**. Każdej z nich odpowiadają konkretne, bardzo skuteczne zasady ochrony:

@@ -43,6 +43,60 @@ steps:
 done: Rozumiem trzy wymiary zdrowia
 ```
 
+Jak te trzy wymiary są ze sobą powiązane? Zobacz.
+
+```scene
+model: biologia/wymiary-zdrowia
+title: Trzy wymiary jak połączone naczynia
+caption: 'To obraz, nie pomiar: poziom w naczyniu pokazuje tylko, czy dobrostan jest wyższy, czy niższy niż zwykle (przerywana kreska). Zdrowia nie da się zmierzyć jedną liczbą.'
+height: 460
+start: steps
+params: { nawyk: brak }
+controls:
+  - id: nawyk
+    label: Co się dzieje?
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: trzy wymiary }
+      - { value: przypadek, label: osoba z początku lekcji }
+      - { value: stres, label: przewlekły stres }
+      - { value: ruch, label: ruch na świeżym powietrzu }
+steps:
+  - title: Trzy naczynia
+    text: 'Zdrowie według WHO ma trzy wymiary: **fizyczny**, **psychiczny** i **społeczny**. Narysowaliśmy je jak trzy naczynia połączone rurką – to, co dzieje się w jednym, przepływa do pozostałych.'
+    state: { nawyk: brak }
+  - title: Osoba z początku lekcji
+    text: 'Nie ma gorączki, wyniki krwi są wzorowe – naczynie fizyczne jest na zwykłym poziomie. Ale ciągły niepokój i unikanie znajomych obniżają dwa pozostałe. Czy to pełne zdrowie? **Nie.**'
+    state: { nawyk: przypadek }
+  - title: Stres przepływa do ciała
+    text: 'Przewlekły stres zaczyna się w naczyniu psychicznym, ale w nim nie zostaje: wywołuje bóle brzucha i bezsenność, osłabia odporność i odbiera chęć do spotkań.'
+    state: { nawyk: stres }
+    focus: psychiczny
+  - title: Ruch pomaga wszystkim trzem
+    text: 'Ruch na świeżym powietrzu najpierw poprawia kondycję. Potem obniża poziom hormonów stresu i poprawia nastrój, a wspólna aktywność ułatwia nawiązywanie znajomości.'
+    state: { nawyk: ruch }
+  - title: Twoja kolej
+    text: 'Przełączaj sytuacje pod sceną i obserwuj, w którym naczyniu zaczyna się zmiana i dokąd płynie. Pomyśl o jednym swoim nawyku: na które wymiary zdrowia wpływa?'
+    state: { nawyk: brak }
+parts:
+  - id: fizyczny
+    name: Dobrostan fizyczny
+    text: 'Prawidłowa praca narządów, dobra kondycja, energia do codziennych zajęć, regenerujący sen i brak przewlekłych dolegliwości.'
+  - id: psychiczny
+    name: Dobrostan psychiczny
+    text: 'Rozpoznawanie i wyrażanie emocji, radzenie sobie ze stresem, realistyczne poczucie własnej wartości, radość z nauki i odpoczynku.'
+  - id: spoleczny
+    name: Dobrostan społeczny
+    text: 'Bezpieczne, życzliwe relacje z rodziną, przyjaciółmi i otoczeniem, empatia, współpraca i poczucie przynależności.'
+  - id: polaczenie
+    name: Połączenie naczyń
+    text: 'Wymiary nie są od siebie oddzielone: zmiana w jednym z czasem udziela się pozostałym – na gorsze albo na lepsze.'
+  - id: nawyk
+    name: Nawyk albo sytuacja
+    text: 'Codzienne wybory (ruch, sen, sposób radzenia sobie ze stresem, relacje) to **styl życia** – według pól Lalonde’a ma on największy wpływ na zdrowie.'
+```
+
 Te trzy sfery działają jak połączone naczynia. Przewlekły stres psychiczny potrafi wywołać bóle brzucha, bezsenność i osłabić odporność fizyczną. Z kolei regularny ruch fizyczny na świeżym powietrzu obniża poziom hormonów stresu, poprawia nastrój i ułatwia nawiązywanie znajomości.
 
 ## Od czego zależy nasze zdrowie? Cztery pola Lalonde’a
