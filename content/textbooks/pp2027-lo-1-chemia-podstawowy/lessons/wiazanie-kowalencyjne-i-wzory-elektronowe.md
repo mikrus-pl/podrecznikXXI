@@ -1,0 +1,272 @@
+---
+title: "Wiązanie kowalencyjne, gazy szlachetne i wzory elektronowe"
+requirements: ["I.1", "I.5", "I.6"]
+minutes: 45
+status: szkic
+goals:
+  - 'wyjaśnisz bardzo niską reaktywność gazów szlachetnych na podstawie ich trwałej konfiguracji elektronowej (dubletu i oktetu),'
+  - 'omówisz powstawanie wiązania kowalencyjnego przez uwspólnianie par elektronowych między atomami niemetali,'
+  - 'narysujesz wzory elektronowe (kropkowe i kreskowe) cząsteczek H₂, N₂, O₂, H₂O, CO₂ i CH₄, określisz krotność wiązań oraz wskażesz wolne pary elektronowe.'
+keywords: [gazy szlachetne, oktet elektronowy, dublet elektronowy, wiązanie kowalencyjne, uwspólniona para elektronowa, wzór elektronowy, wolna para elektronowa, krotność wiązania]
+---
+
+## Samotniki i nierozłączne pary w atmosferze
+
+Spójrz na wzory gazów, którymi oddychamy na co dzień: tlen zapisujemy jako $\text{O}_2$, azot jako $\text{N}_2$, a wodór jako $\text{H}_2$. Tymczasem trzeci co do ilości składnik powietrza – argon – zapisujemy zawsze jako pojedynczy atom $\text{Ar}$, podobnie jak hel ($\text{He}$) i neon ($\text{Ne}$).
+
+Dlaczego w powietrzu atomy tlenu i azotu niemal nigdy nie latają w pojedynkę, lecz natychmiast łączą się w cząsteczki, podczas gdy atomy helu, neonu i argonu wędrują przez atmosferę jak absolutni samotnicy? Ba – argon i hel są tak chemicznie obojętne, że stosuje się je jako gazy ochronne podczas spawania rozgrzanych metali czy w pakietach okiennych, bo nawet w wysokiej temperaturze z niczym nie chcą reagować!
+
+Sekret tej różnicy leży dokładnie w tabeli konfiguracji z poprzedniej lekcji.
+
+## Tajemnica obojętności gazów szlachetnych: dublet i oktet
+
+Zestawmy konfiguracje powłokowe trzech gazów szlachetnych z powietrza obok ich sąsiadów z układu okresowego:
+
+- **Hel ($\text{He}$):** $\text{K}^2$ – jedyna powłoka $\text{K}$ jest zapełniona w $100\%$ (**dublet elektronowy**, czyli $2$ elektrony).
+- **Neon ($\text{Ne}$):** $\text{K}^2\text{L}^8$ – ostatnia powłoka ma $8$ elektronów (**oktet elektronowy**).
+- **Argon ($\text{Ar}$):** $\text{K}^2\text{L}^8\text{M}^8$ – na powłoce walencyjnej znajduje się trwały **oktet elektronowy** ($8$ elektronów).
+
+Taki układ elektronów na powłoce walencyjnej (dublet dla 1. okresu lub oktet dla kolejnych okresów) ma wyjątkowo niską energię, a więc jest niezwykle trwały. Atom gazu szlachetnego niczego nie potrzebuje: oderwanie od niego elektronu wymaga ogromnej energii, a przyłączenie kolejnego elektronu na nową, dalszą powłokę w ogóle się energetycznie nie opłaca.
+
+```callout
+kind: zapamietaj
+title: Dlaczego gazy szlachetne niemal z niczym nie reagują?
+text: 'Bardzo niska reaktywność chemiczna gazów szlachetnych ($\text{He, Ne, Ar}$) wynika z **trwałej konfiguracji elektronowej** ich atomów – całkowicie zapełnionej powłoki walencyjnej (dubletu u helu, oktetu u neonu i argonu). Pozostałe atomy niemetali nie mają takiego układu, dlatego łączą się w cząsteczki, aby **upodobnić swoją powłokę walencyjną do konfiguracji najbliższego gazu szlachetnego**.'
+```
+
+## Jak niemetale zdobywają oktet? Wiązanie kowalencyjne
+
+Wyobraź sobie dwie osoby, z których każda ma na stole po $7$ złotych, a bilet do wspólnej gry kosztuje $8$ złotych. Żadna z nich nie chce oddać swojej złotówki za darmo (bo wtedy zostałaby z sześcioma), ale mogą położyć po jednej złotówce na środku stołu jako wspólną pulę. Wtedy każda osoba ma dostęp do swoich $6$ złotych oraz $2$ wspólnych – czyli razem ma pełne $8$!
+
+Dokładnie w ten sam sposób dwa atomy niemetali tworzą **wiązanie kowalencyjne** (dawniej nazywane także **wiązaniem atomowym**). Zamiast przekazywać sobie elektrony na własność, atomy **uwspólniają pary elektronów walencyjnych** (zwykle po jednym elektronie od każdego z dwóch łączących się atomów).
+
+Co fizycznie trzyma oba atomy razem? Wspólna, ujemnie naładowana para elektronów znajduje się w przestrzeni między dwoma dodatnimi jądrami atomowymi. Oba jądra jednocześnie przyciągają te wspólne elektrony – dokładnie to elektrostatyczne przyciąganie działa jak niewidzialny klej wiążący atomy w trwałą cząsteczkę.
+
+```callout
+kind: definicja
+title: Wiązanie kowalencyjne, krotność wiązania i wolne pary
+text: |
+  **Wiązanie kowalencyjne** to wiązanie chemiczne powstające między atomami niemetali w wyniku utworzenia jednej lub kilku **uwspólnionych (wiążących) par elektronowych**:
+  - $1$ wspólna para elektronów tworzy **wiązanie pojedyncze** (`-`),
+  - $2$ wspólne pary tworzą **wiązanie podwójne** (`=`),
+  - $3$ wspólne pary tworzą **wiązanie potrójne** (`≡`).
+
+  Pary elektronów walencyjnych, które nie uczestniczą w tworzeniu wiązania i pozostają przy jednym atomie, nazywamy **wolnymi (niewiążącymi) parami elektronowymi**.
+```
+
+## Jak rysować wzory elektronowe krok po kroku?
+
+Aby pokazać na kartce, które elektrony są wspólne, a które tworzą wolne pary, chemicy stosują dwa blisko spokrewnione zapisy:
+
+- **wzór elektronowy kropkowy** – każdy elektron walencyjny oznaczamy kropką (`.`); dwie kropki między symbolami atomów (`:`) to jedna uwspólniona para, a dwie kropki przy jednym atomie (`..` lub `:`) to wolna para elektronowa,
+- **wzór elektronowy kreskowy** – każdą parę elektronów zastępujemy jedną kreską: kreski między atomami (`-`, `=`, `≡`) pokazują wiązania kowalencyjne, a pojedyncze kreski przy symbolu jednego atomu (`-` nad/pod atomem lub `|` z boku) oznaczają wolne pary elektronowe.
+
+```steps
+title: Cztery kroki do bezbłędnego wzoru elektronowego
+steps:
+  - icon: 1️⃣
+    title: Policz elektrony walencyjne każdego atomu
+    text: 'Odczytaj liczbę elektronów walencyjnych z numeru grupy układu okresowego: $\text{H} \to 1$, $\text{C} \to 4$, $\text{N} \to 5$, $\text{O} \to 6$.'
+  - icon: 2️⃣
+    title: Oblicz, ilu elektronów brakuje do dubletu lub oktetu
+    text: 'Wodorowi ($\text{H}$) brakuje $1$ elektronu do dubletu ($2$). Węglowi ($\text{C}$) brakuje $4$, azotowi ($\text{N}$) brakuje $3$, a tlenowi ($\text{O}$) brakuje $2$ elektronów do oktetu ($8$). Tyle właśnie wiązań kowalencyjnych atom zazwyczaj utworzy!'
+  - icon: 3️⃣
+    title: Utwórz uwspólnione pary między atomami
+    text: 'Połącz atomy tyloma wspólnymi parami, ile potrzebują do uzupełnienia powłoki walencyjnej (pojedyncze, podwójne lub potrójne wiązanie).'
+  - icon: 4️⃣
+    title: Dopisz wolne pary i wykonaj kontrolę oktetu
+    text: 'Pozostałe elektrony walencyjne dobierz w **wolne pary** przy odpowiednich atomach. Na koniec policz elektrony wokół każdego atomu (własne + wspólne): przy $\text{H}$ muszą być dokładnie $2$, a przy $\text{C}$, $\text{N}$ i $\text{O}$ dokładnie $8$!'
+done: Algorytm gotowy do użycia!
+```
+
+## Sześć cząsteczek z powietrza pod mikroskopem
+
+Zastosujmy ten czterokrokowy plan do wszystkich sześciu kluczowych cząsteczek: $\text{H}_2$, $\text{N}_2$, $\text{O}_2$, $\text{H}_2\text{O}$, $\text{CO}_2$ oraz $\text{CH}_4$. W każdym schemacie policz kropki lub kreski wokół poszczególnych atomów, aby upewnić się, że reguła dubletu i oktetu została spełniona.
+
+### 1. Cząsteczka wodoru (H₂)
+
+Każdy atom wodoru ma $1$ elektron walencyjny ($\text{K}^1$). Aby osiągnąć trwały **dublet** helu ($\text{K}^2$), oba atomy uwspólniają po jednym elektronie. Powstaje **jedno wiązanie kowalencyjne pojedyncze** i **0 wolnych par elektronowych**.
+
+```text
+Wzor kropkowy:      H : H
+
+Wzor kreskowy:      H - H
+```
+
+### 2. Cząsteczka tlenu (O₂)
+
+Każdy atom tlenu (grupa 16) ma $6$ elektronów walencyjnych, więc brakuje mu $2$ elektronów do oktetu. Dwa atomy tlenu uwspólniają po dwa elektrony, tworząc **jedno wiązanie kowalencyjne podwójne** (dwie wspólne pary). Na każdym atomie tlenu zostają po $4$ niewiążące elektrony, czyli po **$2$ wolne pary elektronowe** (łącznie **$4$ wolne pary** w całej cząsteczce).
+
+```text
+Wzor kropkowy:      ..    ..
+                    O :: O
+                    ..    ..
+
+Wzor kreskowy:      -     -
+                    O = O
+                    -     -
+```
+
+### 3. Cząsteczka azotu (N₂)
+
+Każdy atom azotu (grupa 15) ma $5$ elektronów walencyjnych, więc do oktetu brakuje mu aż $3$ elektronów. Dwa atomy azotu uwspólniają po trzy elektrony, tworząc wyjątkowo mocne **jedno wiązanie kowalencyjne potrójne** (trzy wspólne pary). Na każdym atomie azotu pozostają po $2$ niewiążące elektrony, czyli po **$1$ wolnej parze elektronowej** (łącznie **$2$ wolne pary** w cząsteczce).
+
+```text
+Wzor kropkowy:      : N ::: N :
+
+Wzor kreskowy:      | N ≡ N |
+```
+
+```callout
+kind: ciekawostka
+title: Zagadka chipsów rozwiązana!
+text: 'Teraz już wiesz, dlaczego azot w paczce chipsów i w powietrzu jest tak mało reaktywny w temperaturze pokojowej! Trzy uwspólnione pary elektronowe w wiązaniu potrójnym $\text{N} \equiv \text{N}$ tworzą jedno z najsilniejszych wiązań w całej chemii. Dopiero potężna energia – na przykład uderzenie pioruna albo bardzo wysoka temperatura w silniku spalinowym – potrafi rozerwać to wiązanie i zmusić azot do reakcji z tlenem.'
+```
+
+### 4. Cząsteczka wody (H₂O)
+
+Atom tlenu potrzebuje $2$ elektronów do oktetu, a każdy z dwóch atomów wodoru potrzebuje $1$ elektronu do dubletu. Atom tlenu tworzy więc **dwa wiązania kowalencyjne pojedyncze** (po jednym z każdym wodorem). Z $6$ elektronów walencyjnych tlenu $2$ tworzą wiązania, a pozostałe $4$ układają się w **$2$ wolne pary elektronowe** na atomie tlenu (na atomach wodoru nie ma wolnych par).
+
+```text
+Wzor kropkowy:          ..
+                    H : O : H
+                        ..
+
+Wzor kreskowy:          -
+                    H - O - H
+                        -
+```
+
+*(Ważna uwaga: wzór elektronowy pokazuje połączenia i pary elektronów, a nie rzeczywisty kształt w 3D. W kolejnej lekcji zobaczysz, że te dwie wolne pary na tlenie wyginają cząsteczkę wody w kształt litery V!)*
+
+### 5. Cząsteczka dwutlenku węgla (CO₂)
+
+Centralny atom węgla (grupa 14) ma $4$ elektrony walencyjne – brakuje mu $4$ elektronów do oktetu. Każdy z dwóch atomów tlenu potrzebuje po $2$ elektrony. Węgiel tworzy więc z każdym atomem tlenu po jednym wiązaniu podwójnym: w całej cząsteczce są **dwa wiązania kowalencyjne podwójne**. Na atomie węgla jest **$0$ wolnych par**, natomiast na każdym atomie tlenu znajdują się po **$2$ wolne pary elektronowe** (łącznie **$4$ wolne pary** w cząsteczce).
+
+```text
+Wzor kropkowy:      ..        ..
+                    O :: C :: O
+                    ..        ..
+
+Wzor kreskowy:      -         -
+                    O = C = O
+                    -         -
+```
+
+### 6. Cząsteczka metanu (CH₄)
+
+Atom węgla ($4$ elektrony walencyjne) łączy się z czterema atomami wodoru (każdy po $1$ elektronie walencyjnym). Powstają **cztery wiązania kowalencyjne pojedyncze**. Węgiel zużywa wszystkie cztery swoje elektrony walencyjne do wiązań, a wodory zużywają po jednym – w całej cząsteczce metanu jest więc **$0$ wolnych par elektronowych**.
+
+```text
+Wzor kropkowy:          H
+                        :
+                    H : C : H
+                        :
+                        H
+
+Wzor kreskowy:          H
+                        |
+                    H - C - H
+                        |
+                        H
+```
+
+## Zestawienie zbiorcze sześciu cząsteczek
+
+| Cząsteczka | Liczba i krotność wiązań kowalencyjnych | Wolne pary elektronowe (na atomach) | Łączna liczba wolnych par w cząsteczce |
+| :--- | :--- | :--- | :---: |
+| $\text{H}_2$ | $1$ wiązanie pojedyncze ($\text{H}-\text{H}$) | brak | $0$ |
+| $\text{O}_2$ | $1$ wiązanie podwójne ($\text{O}=\text{O}$) | po $2$ na każdym atomie $\text{O}$ | $4$ |
+| $\text{N}_2$ | $1$ wiązanie potrójne ($\text{N}\equiv\text{N}$) | po $1$ na każdym atomie $\text{N}$ | $2$ |
+| $\text{H}_2\text{O}$ | $2$ wiązania pojedyncze ($\text{O}-\text{H}$) | $2$ na atomie $\text{O}$ ($0$ na $\text{H}$) | $2$ |
+| $\text{CO}_2$ | $2$ wiązania podwójne ($\text{C}=\text{O}$) | po $2$ na każdym atomie $\text{O}$ ($0$ na $\text{C}$) | $4$ |
+| $\text{CH}_4$ | $4$ wiązania pojedyncze ($\text{C}-\text{H}$) | brak | $0$ |
+
+```callout
+kind: wskazowka
+title: Szybki test sprawdzający każdy wzór elektronowy
+text: 'Po narysowaniu wzoru kreskowego policz łączną liczbę wszystkich kresek (wiążących i wolnych) i pomnóż przez $2$. Musisz otrzymać dokładnie sumę elektronów walencyjnych wszystkich atomów w cząsteczce! Sprawdźmy dla $\text{CO}_2$: węgiel daje $4$, dwa tleny dają $2 \cdot 6 = 12$, razem $16$ elektronów ($8$ par). Na rysunku mamy $4$ kreski wiążące (dwa wiązania podwójne) oraz $4$ kreski wolnych par – razem dokładnie $8$ par!'
+```
+
+## Utrwal wzory i pojęcia
+
+```flashcards
+title: Fiszki – wiązanie kowalencyjne i wzory elektronowe
+cards:
+  - { front: 'Dlaczego hel ($\text{He}$), neon ($\text{Ne}$) i argon ($\text{Ar}$) niemal nie tworzą związków chemicznych?', back: 'Ponieważ mają już trwałą, zapełnioną powłokę walencyjną: hel ma dublet ($\text{K}^2$), a neon i argon oktet ($\text{L}^8$, $\text{M}^8$).' }
+  - { front: 'Ile wspólnych par elektronowych tworzy wiązanie potrójne w cząsteczce $\text{N}_2$?', back: 'Trzy uwspólnione pary elektronowe (6 elektronów wiążących). Dodatkowo na każdym atomie azotu zostaje po 1 wolnej parze.' }
+  - { front: 'Jakie wiązania i ile wolnych par elektronowych ma cząsteczka $\text{H}_2\text{O}$?', back: 'Dwa wiązania kowalencyjne pojedyncze ($\text{O}-\text{H}$) oraz 2 wolne pary elektronowe na atomie tlenu.' }
+  - { front: 'Jakie wiązania i ile wolnych par elektronowych ma cząsteczka $\text{CO}_2$?', back: 'Dwa wiązania kowalencyjne podwójne ($\text{C}=\text{O}$) oraz 4 wolne pary elektronowe (po 2 na każdym atomie tlenu; 0 na węglu).' }
+  - { front: 'Które dwie spośród cząsteczek $\text{H}_2, \text{N}_2, \text{O}_2, \text{H}_2\text{O}, \text{CO}_2, \text{CH}_4$ nie mają ani jednej wolnej pary elektronowej?', back: 'Wodór ($\text{H}_2$) oraz metan ($\text{CH}_4$).' }
+```
+
+```match
+title: Połącz cząsteczkę z charakterystyką jej wiązań i wolnych par
+pairs:
+  - { left: '$\text{N}_2$', right: 'wiązanie potrójne, po 1 wolnej parze na każdym atomie' }
+  - { left: '$\text{O}_2$', right: 'wiązanie podwójne, po 2 wolne pary na każdym atomie' }
+  - { left: '$\text{CO}_2$', right: 'dwa wiązania podwójne, 0 wolnych par na atomie centralnym' }
+  - { left: '$\text{H}_2\text{O}$', right: 'dwa wiązania pojedyncze, 2 wolne pary na atomie centralnym' }
+  - { left: '$\text{CH}_4$', right: 'cztery wiązania pojedyncze, 0 wolnych par w całej cząsteczce' }
+```
+
+```reveal
+title: 'Zadanie treningowe: Narysuj wzór elektronowy amoniaku (NH₃)'
+prompt: 'Amoniak ($\text{NH}_3$) to związek azotu (grupa 15) i wodoru (grupa 1). Wykorzystaj czterokrokowy algorytm, aby ustalić krotność wiązań w cząsteczce $\text{NH}_3$ oraz liczbę wolnych par elektronowych na atomie azotu.'
+hint: 'Azot ma $5$ elektronów walencyjnych i potrzebuje $3$ do oktetu, a każdy z trzech atomów wodoru ma $1$ elektron i potrzebuje $1$ do dubletu.'
+answer: 'Atom azotu tworzy **trzy wiązania kowalencyjne pojedyncze** z trzema atomami wodoru ($\text{N}-\text{H}$). Z $5$ elektronów walencyjnych azotu $3$ biorą udział w wiązaniach, więc pozostają $2$ elektrony, czyli dokładnie **$1$ wolna para elektronowa** na atomie azotu. Suma par: $3$ wiążące + $1$ wolna = $4$ pary ($8$ elektronów = $5 + 3 \cdot 1$).'
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: 'Co jest bezpośrednią przyczyną bardzo niskiej reaktywności chemicznej neonu ($\text{Ne}$) i argonu ($\text{Ar}$)?'
+    options:
+      - text: 'Obecność trwałego oktetu elektronowego na powłoce walencyjnej ich atomów.'
+        correct: true
+      - text: 'Brak protonów w jądrze atomowym tych pierwiastków.'
+        feedback: 'Każdy atom ma protony w jądrze ($\text{Ne}$ ma ich $10$, a $\text{Ar}$ aż $18$). O reaktywności decyduje układ elektronów na powłoce walencyjnej.'
+      - text: 'Zbyt duża masa atomowa uniemożliwiająca zderzanie się atomów.'
+        feedback: 'Hel jest drugim najlżejszym pierwiastkiem we Wszechświecie, a mimo to również jest skrajnie mało reaktywny.'
+  - question: 'Ile łącznie uwspólnionych (wiążących) elektronów znajduje się w cząsteczce azotu ($\text{N}_2$)?'
+    options:
+      - text: '$6$ elektronów (czyli $3$ uwspólnione pary)'
+        correct: true
+      - text: '$3$ elektrony'
+        feedback: 'Jedno wiązanie to zawsze PARA elektronów ($2$ elektrony). Wiązanie potrójne to $3$ pary, czyli $6$ elektronów.'
+      - text: '$10$ elektronów'
+        feedback: '$10$ to łączna liczba wszystkich elektronów walencyjnych obu atomów azotu, ale $4$ z nich tworzą dwie wolne pary, a nie wiązanie.'
+  - question: 'W której parze obie cząsteczki zawierają wiązania podwójne?'
+    options:
+      - text: '$\text{O}_2$ i $\text{CO}_2$'
+        correct: true
+      - text: '$\text{N}_2$ i $\text{O}_2$'
+        feedback: 'W cząsteczce $\text{N}_2$ występuje wiązanie potrójne, a nie podwójne.'
+      - text: '$\text{H}_2\text{O}$ i $\text{CO}_2$'
+        feedback: 'W cząsteczce wody ($\text{H}_2\text{O}$) występują wyłącznie wiązania pojedyncze ($\text{O}-\text{H}$).'
+  - question: 'Ile wolnych par elektronowych znajduje się na centralnym atomie węgla w cząsteczce $\text{CO}_2$, a ile na centralnym atomie tlenu w cząsteczce $\text{H}_2\text{O}$?'
+    options:
+      - text: 'na atomie węgla w $\text{CO}_2$: $0$; na atomie tlenu w $\text{H}_2\text{O}$: $2$'
+        correct: true
+      - text: 'na atomie węgla w $\text{CO}_2$: $2$; na atomie tlenu w $\text{H}_2\text{O}$: $2$'
+        feedback: 'Atom węgla ma $4$ elektrony walencyjne i wszystkie $4$ wykorzystuje w dwóch wiązaniach podwójnych z tlenami, więc nie zostają mu żadne wolne pary.'
+      - text: 'na atomie węgla w $\text{CO}_2$: $4$; na atomie tlenu w $\text{H}_2\text{O}$: $0$'
+        feedback: 'W $\text{CO}_2$ cztery wolne pary znajdują się na atomach tlenu (po $2$ na każdym), a nie na atomie węgla.'
+  - question: 'Wskaż wszystkie prawdziwe stwierdzenia dotyczące cząsteczki metanu ($\text{CH}_4$).'
+    multiple: true
+    options:
+      - { text: 'Zawiera cztery wiązania kowalencyjne pojedyncze.', correct: true }
+      - { text: 'Nie ma ani jednej wolnej pary elektronowej.', correct: true }
+      - { text: 'Każdy atom wodoru osiąga w niej konfigurację dubletu, a atom węgla konfigurację oktetu.', correct: true }
+      - { text: 'Zawiera dwa wiązania podwójne między węglem a wodorem.' }
+    explanation: 'Atom wodoru może utworzyć tylko jedno wiązanie pojedyncze (ma $1$ elektron i dąży do dubletu). W metanie węgiel tworzy cztery wiązania pojedyncze i nie ma wolnych par.'
+```
+
+## Podsumowanie
+
+- Gazy szlachetne ($\text{He, Ne, Ar}$) są bardzo mało reaktywne, ponieważ ich atomy mają już trwałą konfigurację powłoki walencyjnej (**dublet** dla $\text{He}$ lub **oktet** dla $\text{Ne}$ i $\text{Ar}$).
+- Atomy niemetali dążą do uzyskania dubletu lub oktetu przez **uwspólnianie par elektronowych**, co prowadzi do powstania **wiązania kowalencyjnego** (pojedynczego, podwójnego lub potrójnego).
+- Elektrony walencyjne niebiorące udziału w wiązaniu tworzą przy atomach **wolne pary elektronowe**.
+- Wzory elektronowe sześciu podstawowych cząsteczek warto mieć w głowie: $\text{H}_2$ ($1$ pojedyncze, $0$ wolnych par), $\text{O}_2$ ($1$ podwójne, $4$ wolne pary), $\text{N}_2$ ($1$ potrójne, $2$ wolne pary), $\text{H}_2\text{O}$ ($2$ pojedyncze, $2$ wolne pary na $\text{O}$), $\text{CO}_2$ ($2$ podwójne, po $2$ wolne pary na każdym $\text{O}$ i $0$ na $\text{C}$) oraz $\text{CH}_4$ ($4$ pojedyncze, $0$ wolnych par).

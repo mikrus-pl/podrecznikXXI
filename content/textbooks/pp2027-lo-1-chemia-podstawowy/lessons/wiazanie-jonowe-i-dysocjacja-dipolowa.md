@@ -1,0 +1,275 @@
+---
+title: "Wiązanie jonowe i rola wody jako dipola w dysocjacji"
+requirements: ["II.1", "II.4", "II.9"]
+minutes: 45
+status: szkic
+goals:
+  - 'wyjaśnisz, czym jest wiązanie jonowe jako oddziaływanie elektrostatyczne między jonami w sieci krystalicznej,'
+  - 'powiążesz budowę kryształu jonowego z jego właściwościami, takimi jak wysoka temperatura topnienia, kruchość i przewodnictwo elektryczne,'
+  - 'opiszesz na modelu submikroskopowym przebieg dysocjacji elektrolitycznej z udziałem dipoli wody i powstawania otoczek hydratacyjnych,'
+  - 'zapiszesz poprawne, zbilansowane pod względem atomów i ładunku równania dysocjacji rozpuszczalnych soli i wodorotlenków.'
+keywords: [wiązanie jonowe, sieć krystaliczna, kation, anion, oddziaływanie elektrostatyczne, dysocjacja elektrolityczna, dipol elektryczny, otoczka hydratacyjna, elektrolit]
+---
+
+## Zagadka soli w szklance wody
+
+Nałóż na metalową łyżeczkę szczyptę soli kuchennej ($\text{NaCl}$) i spróbuj ją stopić nad kuchenką gazową. Mimo żaru kryształki pozostają twarde – chlorek sodu topi się dopiero w temperaturze $801\ ^\circ\text{C}$. Gdyby podłączyć do suchego kryształu soli baterię i żarówkę, żarówka nawet nie błyśnie.
+
+A teraz wsyp tę samą szczyptę soli do szklanki chłodnej wody o temperaturze $20\ ^\circ\text{C}$ i zamieszaj. W ciągu kilku sekund twarde kryształy znikają bez śladu, a roztwór natychmiast zaczyna przewodzić prąd elektryczny!
+
+Jak to możliwe, że zimna woda bez trudu rozbija strukturę, której nie potrafi stopić płomień? Odpowiedź kryje się na poziomie niewidocznych gołym okiem jonów oraz polarnych cząsteczek wody, które znasz już z poprzedniego rozdziału.
+
+## Wiązanie jonowe – elektrostatyka we wszystkich kierunkach
+
+W poprzednim rozdziale poznaliśmy wiązanie kowalencyjne, w którym atomy niemetali uwspólniają pary elektronowe. Sytuacja zmienia się diametralnie, gdy spotykają się atom o **małej elektroujemności** (najczęściej metal, np. sód $\text{Na}$ albo wapń $\text{Ca}$) oraz atom o **dużej elektroujemności** (niemetal, np. chlor $\text{Cl}$ albo tlen $\text{O}$).
+
+Zamiast dzielić się elektronami, bardziej elektroujemny atom przyciąga elektrony walencyjne tak silnie, że przejmuje je całkowicie. Powstają elektrycznie naładowane drobiny – **jony**:
+
+- **kation** (jon dodatni) powstaje, gdy atom oddaje elektrony walencyjne – np. atom sodu oddaje jeden elektron i staje się kationem $\text{Na}^+$, a atom wapnia oddaje dwa elektrony, tworząc $\text{Ca}^{2+}$;
+- **anion** (jon ujemny) powstaje, gdy atom przyjmuje elektrony – np. atom chloru przyjmuje jeden elektron i staje się anionem chlorkowym $\text{Cl}^-$.
+
+Jony mogą być też **złożone** (wieloatomowe), na przykład anion siarczanowy(VI) $\text{SO}_4^{2-}$, azotanowy(V) $\text{NO}_3^-$, węglanowy $\text{CO}_3^{2-}$, wodorotlenkowy $\text{OH}^-$ czy kation amonowy $\text{NH}_4^+$. Wewnątrz takiego jonu atomy łączą się wiązaniami kowalencyjnymi, ale cały zespół ma nadmiarowy ładunek elektryczny i zachowuje się jak jeden jon.
+
+```callout
+kind: definicja
+title: Wiązanie jonowe
+text: 'Wiązanie jonowe to oddziaływanie elektrostatyczne między jonami o przeciwnych znakach – dodatnimi kationami i ujemnymi anionami. Działa ono we wszystkich kierunkach przestrzeni, łącząc miliardy jonów w uporządkowaną sieć krystaliczną.'
+```
+
+Jak silne jest to przyciąganie? W fizyce opisuje je prawo Coulomba, które w chemii daje dwie bardzo proste intuicje:
+
+1. **Im większe ładunki jonów, tym silniejsze przyciąganie.** Jony $\text{Mg}^{2+}$ i $\text{O}^{2-}$ w tlenku magnezu przyciągają się znacznie silniej niż jony $\text{Na}^+$ i $\text{Cl}^-$ w soli kuchennej – dlatego temperatura topnienia $\text{MgO}$ przekracza $2800\ ^\circ\text{C}$!
+2. **Im mniejsza odległość między jonami, tym silniejsze wiązanie.** Małe jony mogą zbliżyć się do siebie bardziej, więc trudniej je rozdzielić.
+
+```callout
+kind: uwaga
+title: 'Różnica elektroujemności – wskazówka, nie sztywne prawo'
+text: 'Jako szybką wskazówkę pomocniczą przyjmuje się w skali Paulinga próg $\Delta E \ge 1{,}7$ – dla chlorku sodu wynosi ona $\Delta E = 3{,}16 - 0{,}93 = 2{,}23$. Warto jednak pamiętać, że nie ma ostrej granicy między wiązaniem silnie spolaryzowanym a jonowym: na przykład fluorowodór $\text{HF}$ ma $\Delta E \approx 1{,}78$, a mimo to tworzy pojedyncze cząsteczki kowalencyjne. O jonowej naturze związku decydują przede wszystkim jego struktura krystaliczna i właściwości.'
+```
+
+### Dlaczego w soli kuchennej nie ma „cząsteczek” NaCl?
+
+W krysztale chlorku sodu żaden jon $\text{Na}^+$ nie jest przypisany do jednego konkretnego jonu $\text{Cl}^-$. Ponieważ siła elektrostatyczna działa równomiernie we wszystkich kierunkach, każdy kation $\text{Na}^+$ otacza się sześcioma anionami $\text{Cl}^-$, a każdy anion $\text{Cl}^-$ sześcioma kationami $\text{Na}^+$. Powstaje sztywna, trójwymiarowa **sieć krystaliczna**. Zapis $\text{NaCl}$ oznacza więc najprostszy stosunek liczby kationów do anionów ($1:1$), a nie pojedynczą cząsteczkę.
+
+Taka budowa wyjaśnia wszystkie charakterystyczne cechy związków jonowych:
+
+| Stan związku jonowego | Ułożenie i ruchliwość jonów | Przewodnictwo elektryczne | Wyjaśnienie makroskopowe |
+| :--- | :--- | :--- | :--- |
+| Kryształ (ciało stałe) | Jony uwięzione w węzłach sieci, tylko drgają wokół swoich położeń | Nie przewodzi prądu | Brak swobodnych nośników ładunku; uderzenie przesuwa warstwy, stawia naprzeciw siebie jednoimienne jony i kryształ pęka (kruchość) |
+| Substancja stopiona (ciecz) | Sieć rozbita energią cieplną, jony przesuwają się swobodnie | Przewodzi prąd | Kationy i aniony mogą poruszać się w kierunku odpowiednich elektrod |
+| Roztwór wodny | Sieć rozbita przez dipole wody, jony uwodnione poruszają się swobodnie | Przewodzi prąd | Roztwór jest **elektrolitem** – nośnikami prądu są swobodne jony |
+
+## Jak dipol wody rozbiera kryształ – model dysocjacji
+
+Teraz możemy rozwiązać zagadkę ze wstępu. Z poprzedniego rozdziału wiesz, że cząsteczka wody ($\text{H}_2\text{O}$) ma budowę kątową ($104{,}5^\circ$), a atom tlenu jest znacznie bardziej elektroujemny od atomów wodoru. Dzięki temu cząsteczka wody jest **dipolem elektrycznym**: po stronie atomu tlenu gromadzi się cząstkowy ładunek ujemny ($\delta^-$), a po stronie atomów wodoru cząstkowy ładunek dodatni ($\delta^+$).
+
+Gdy kryształ związku jonowego wpada do wody, natychmiast otaczają go miliardy ruchliwych dipoli wody. Jedna cząsteczka wody ma niewielkie ładunki cząstkowe i sama nie wyrwałaby jonu z kryształu – ale **wiele dipoli działających wspólnie** wygrywa z przyciąganiem w sieci krystalicznej!
+
+```text
+  Orientacja dipoli wody (H2O) przy powierzchni kryształu i w roztworze:
+
+       d+  H                  (d-) O
+            \                    /   \
+             O (d-)        (d+) H     H (d+)
+            /
+       d+  H              Otaczanie kationu (np. Na+, Cu2+):
+                          dipole zwracają się biegunem (d-) [tlenem] do środka!
+
+                                   H   H
+                                    \ /
+                                   (d-) O
+                          H                H
+                           \              /
+                            O(d-) [Na+] (d-)O
+                           /              \
+                          H                H
+                                   (d-) O
+                                    / \
+                                   H   H
+
+                          Otaczanie anionu (np. Cl-, SO4 2-):
+                          dipole zwracają się biegunem (d+) [wodorami] do środka!
+
+                                     O
+                                   /   \
+                                (d+)H  H(d+)
+                         O-H(d+)           (d+)H-O
+                           |       [Cl-]       |
+                         H(d+)               (d+)H
+                                (d+)H  H(d+)
+                                   \   /
+                                     O
+```
+
+```steps
+title: 'Cztery etapy dysocjacji elektrolitycznej w wodzie'
+steps:
+  - icon: '1️⃣'
+    title: 'Zbliżenie i orientacja dipoli wody'
+    text: 'Cząsteczki wody nieustannie zderzają się z powierzchnią kryształu i ustawiają się elektrostatycznie: biegunem ujemnym ($\delta^-$, atom tlenu) w stronę wystających kationów (np. $\text{Na}^+$ lub $\text{Cu}^{2+}$), a biegunem dodatnim ($\delta^+$, atomy wodoru) w stronę anionów (np. $\text{Cl}^-$ lub $\text{SO}_4^{2-}$).'
+  - icon: '2️⃣'
+    title: 'Osłabienie wiązań w sieci krystalicznej'
+    text: 'Wspólne przyciąganie kilku dipoli wody z zewnątrz stopniowo osłabia oddziaływanie elektrostatyczne między jonem na krawędzi kryształu a jego sąsiadami wewnątrz sieci.'
+  - icon: '3️⃣'
+    title: 'Oderwanie jonu i powstanie otoczki hydratacyjnej'
+    text: 'Ruch termiczny cząsteczek wody pomaga wyrwać osłabiony jon z kryształu. Natychmiast otacza go szczelna warstwa zorientowanych dipoli wody – powstaje **otoczka hydratacyjna** (jon staje się uwodniony).'
+  - icon: '4️⃣'
+    title: 'Swobodny ruch jonów w roztworze'
+    text: 'Otoczka hydratacyjna działa jak ochronny bufor: izoluje jony od siebie i utrudnia ich ponowne zlepienie w kryształ. Swobodne, uwodnione kationy i aniony rozpraszają się w całej objętości roztworu, który odtąd przewodzi prąd elektryczny.'
+done: 'Rozpuszczenie kryształu to efekt współpracy miliardów dipoli wody – dlatego zachodzi już w temperaturze pokojowej!'
+```
+
+```callout
+kind: definicja
+title: 'Dysocjacja elektrolityczna i elektrolit'
+text: '**Dysocjacja elektrolityczna** to proces rozpadu związku chemicznego na swobodne jony pod wpływem polarnego rozpuszczalnika (najczęściej wody). Substancję, której roztwór wodny lub stop przewodzi prąd elektryczny dzięki obecności swobodnych jonów, nazywamy **elektrolitem**.'
+```
+
+```callout
+kind: ciekawostka
+title: 'Dlaczego woda z cukrem nie przewodzi prądu?'
+text: 'Cukier (sacharoza) też świetnie rozpuszcza się w wodzie, ale jest związkiem kowalencyjnym zbudowanym z obojętnych cząsteczek, a nie z jonów. Dipole wody odrywają całe cząsteczki sacharozy od kryształu cukru i otaczają je, lecz żadna cząsteczka nie rozpada się na jony. Roztwór cukru nie zawiera swobodnych nośników ładunku, dlatego jest **nieelektrolitem**.'
+```
+
+## Zapisywanie równań dysocjacji soli i wodorotlenków
+
+Gdy chcemy zapisać dysocjację rozpuszczalnego związku jonowego na poziomie symbolicznym, przestrzegamy trzech żelaznych reguł:
+
+1. Nad strzałką zapisujemy wzór rozpuszczalnika ($\xrightarrow{\text{H}_2\text{O}}$), ponieważ woda umożliwia rozpad sieci krystalicznej.
+2. Zapisujemy wzór kationu z ładunkiem dodatnim i wzór anionu z ładunkiem ujemnym (ładunek $1+$ i $1-$ zapisujemy po prostu jako $+$ i $-$, a wyższe jako $2+$, $3+$, $2-$).
+3. **Sprawdzamy dwa bilanse:** liczbę atomów każdego pierwiastka ORAZ **bilans ładunku**. Ponieważ związek jonowy przed rozpuszczeniem jest elektrycznie obojętny (ładunek $0$), suma ładunków wszystkich jonów po prawej stronie strzałki również MUSI wynosić $0$.
+
+```callout
+kind: uwaga
+title: 'Dwa najczęstsze błędy w równaniach dysocjacji'
+text: 'Po pierwsze: liczby jonów wpisujemy jako **współczynniki przed wzorem jonu**, a nie jako indeksy dolne. Z $\text{CaCl}_2$ powstają dwa osobne aniony chlorkowe ($2\ \text{Cl}^-$), a nie cząsteczka $\text{Cl}_2^-$! Po drugie: **aniony wieloatomowe** ($\text{SO}_4^{2-}$, $\text{NO}_3^-$, $\text{CO}_3^{2-}$, $\text{OH}^-$) przechodzą do roztworu w całości – nigdy nie rozbijamy ich podczas dysocjacji na osobne atomy siarki, azotu czy tlenu.'
+```
+
+Przeanalizuj dokładnie poniższe zestawienie najważniejszych rozpuszczalnych soli i wodorotlenków. Zwróć uwagę, jak indeksy ze wzoru związku zamieniają się we współczynniki przed jonami:
+
+| Związek jonowy | Równanie dysocjacji elektrolitycznej | Bilans ładunku (sprawdzenie) |
+| :--- | :--- | :--- |
+| Chlorek sodu | $\text{NaCl} \xrightarrow{\text{H}_2\text{O}} \text{Na}^+ + \text{Cl}^-$ | $(+1) + (-1) = 0$ |
+| Siarczan(VI) miedzi(II) | $\text{CuSO}_4 \xrightarrow{\text{H}_2\text{O}} \text{Cu}^{2+} + \text{SO}_4^{2-}$ | $(+2) + (-2) = 0$ |
+| Chlorek żelaza(III) | $\text{FeCl}_3 \xrightarrow{\text{H}_2\text{O}} \text{Fe}^{3+} + 3\ \text{Cl}^-$ | $(+3) + 3 \cdot (-1) = 0$ |
+| Węglan sodu | $\text{Na}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} 2\ \text{Na}^+ + \text{CO}_3^{2-}$ | $2 \cdot (+1) + (-2) = 0$ |
+| Azotan(V) wapnia | $\text{Ca(NO}_3)_2 \xrightarrow{\text{H}_2\text{O}} \text{Ca}^{2+} + 2\ \text{NO}_3^-$ | $(+2) + 2 \cdot (-1) = 0$ |
+| Siarczan(VI) glinu | $\text{Al}_2(\text{SO}_4)_3 \xrightarrow{\text{H}_2\text{O}} 2\ \text{Al}^{3+} + 3\ \text{SO}_4^{2-}$ | $2 \cdot (+3) + 3 \cdot (-2) = +6 - 6 = 0$ |
+| Wodorotlenek sodu | $\text{NaOH} \xrightarrow{\text{H}_2\text{O}} \text{Na}^+ + \text{OH}^-$ | $(+1) + (-1) = 0$ |
+| Wodorotlenek baru | $\text{Ba(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Ba}^{2+} + 2\ \text{OH}^-$ | $(+2) + 2 \cdot (-1) = 0$ |
+
+```callout
+kind: zapamietaj
+title: 'Jak rozpoznać ładunek kationu metalu o zmiennej wartościowości?'
+text: 'Niektóre metale (np. żelazo lub miedź) tworzą jony o różnym ładunku. Wystarczy spojrzeć na anion! Ponieważ anion chlorkowy ma ładunek $-1$, to w $\text{FeCl}_3$ trzy jony $\text{Cl}^-$ dają łącznie ładunek $-3$ – zatem kation żelaza musi mieć ładunek $+3$ ($\text{Fe}^{3+}$). W $\text{CuSO}_4$ anion $\text{SO}_4^{2-}$ ma ładunek $-2$, więc kation miedzi ma ładunek $+2$ ($\text{Cu}^{2+}$).'
+```
+
+## Poćwicz w praktyce
+
+```order
+task: 'Ułóż w poprawnej kolejności etapy dysocjacji elektrolitycznej kryształu siarczanu(VI) miedzi(II) w wodzie.'
+items:
+  - 'Kryształ CuSO₄ zostaje wsypany do wody zawierającej ruchliwe dipole H₂O.'
+  - 'Dipole wody orientują się biegunem δ⁻ (tlenem) w stronę jonów Cu²⁺ oraz biegunem δ⁺ (wodorami) w stronę jonów SO₄²⁻.'
+  - 'Wspólne przyciąganie cząsteczek wody osłabia wiązania elektrostatyczne na powierzchni sieci krystalicznej.'
+  - 'Pojedyncze jony Cu²⁺ i SO₄²⁻ zostają wyrwane z sieci i otoczone otoczkami hydratacyjnymi.'
+  - 'Uwodnione jony rozpraszają się swobodnie w całej objętości roztworu, który przewodzi prąd elektryczny.'
+```
+
+```match
+title: 'Dopasuj wzór związku jonowego do jonów powstających podczas jego dysocjacji w wodzie'
+pairs:
+  - { left: '$\text{FeCl}_3$', right: '$\text{Fe}^{3+} + 3\ \text{Cl}^-$' }
+  - { left: '$\text{Na}_2\text{CO}_3$', right: '$2\ \text{Na}^+ + \text{CO}_3^{2-}$' }
+  - { left: '$\text{Ca(NO}_3)_2$', right: '$\text{Ca}^{2+} + 2\ \text{NO}_3^-$' }
+  - { left: '$\text{Al}_2(\text{SO}_4)_3$', right: '$2\ \text{Al}^{3+} + 3\ \text{SO}_4^{2-}$' }
+  - { left: '$\text{Ba(OH)}_2$', right: '$\text{Ba}^{2+} + 2\ \text{OH}^-$' }
+```
+
+```reveal
+title: 'Zadanie 1: Zapisz równania dysocjacji i sprawdź bilans ładunku'
+prompt: 'Zapisz równania dysocjacji elektrolitycznej w wodzie dla: a) chlorku magnezu ($\text{MgCl}_2$), b) fosforanu(V) potasu ($\text{K}_3\text{PO}_4$), c) siarczanu(VI) żelaza(III) ($\text{Fe}_2(\text{SO}_4)_3$).'
+hint: 'Pamiętaj, że aniony wieloatomowe ($\text{PO}_4^{3-}$, $\text{SO}_4^{2-}$) przechodzą do roztworu w całości, a suma ładunków po prawej stronie musi wynosić zero.'
+answer: 'a) $\text{MgCl}_2 \xrightarrow{\text{H}_2\text{O}} \text{Mg}^{2+} + 2\ \text{Cl}^-$ (ładunek: $+2 + 2 \cdot (-1) = 0$); b) $\text{K}_3\text{PO}_4 \xrightarrow{\text{H}_2\text{O}} 3\ \text{K}^+ + \text{PO}_4^{3-}$ (ładunek: $3 \cdot (+1) + (-3) = 0$); c) $\text{Fe}_2(\text{SO}_4)_3 \xrightarrow{\text{H}_2\text{O}} 2\ \text{Fe}^{3+} + 3\ \text{SO}_4^{2-}$ (ładunek: $2 \cdot (+3) + 3 \cdot (-2) = 0$).'
+```
+
+```reveal
+title: 'Zadanie 2: Rola dipoli wody przy jonach o różnym znaku'
+prompt: 'Wyjaśnij, którą stroną cząsteczki wody zwracają się ku kationom $\text{Cu}^{2+}$, a którą ku anionom $\text{SO}_4^{2-}$ w wodnym roztworze siarczanu(VI) miedzi(II). Co działoby się, gdyby zamiast wody użyć niepolarnej benzyny?'
+hint: 'Przypomnij sobie znak ładunku cząstkowego na atomie tlenu i na atomach wodoru w cząsteczce $\text{H}_2\text{O}$.'
+answer: 'Ku dodatniemu kationowi $\text{Cu}^{2+}$ dipole wody zwracają się biegunem ujemnym ($\delta^-$), czyli atomem tlenu. Ku ujemnemu anionowi $\text{SO}_4^{2-}$ zwracają się biegunem dodatnim ($\delta^+$), czyli atomami wodoru. Cząsteczki niepolarnej benzyny nie mają wyraźnych biegunów elektrycznych, dlatego nie potrafią silnie przyciągać jonów ani rozbić sieci krystalicznej – $\text{CuSO}_4$ w benzynie nie rozpuści się i nie ulegnie dysocjacji.'
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Wiązanie jonowe i dysocjacja dipolowa'
+questions:
+  - question: 'Dlaczego kryształ chlorku sodu ($\text{NaCl}$) w temperaturze pokojowej jest kruchy i nie przewodzi prądu elektrycznego?'
+    options:
+      - text: 'Składa się z obojętnych atomów sodu i chloru, które w ogóle nie mają ładunku elektrycznego.'
+        feedback: 'W krysztale $\text{NaCl}$ występują już naładowane jony $\text{Na}^+$ i $\text{Cl}^-$, a nie obojętne atomy.'
+      - text: 'Jony są sztywno unieruchomione w sieci krystalicznej, a przesunięcie warstw po uderzeniu wywołuje odpychanie jednoimiennych ładunków.'
+        correct: true
+      - text: 'W krysztale występują wyłącznie wiązania kowalencyjne niespolaryzowane.'
+        feedback: 'Między $\text{Na}^+$ i $\text{Cl}^-$ działa elektrostatyczne wiązanie jonowe.'
+      - text: 'Cząsteczki $\text{NaCl}$ są zbyt ciężkie, by przewodzić prąd.'
+        feedback: 'Kryształ nie zawiera pojedynczych cząsteczek, a o przewodnictwie decyduje swoboda ruchu jonów, nie ich masa.'
+    explanation: 'W stałym krysztale jony są uwięzione w węzłach sieci (brak swobodnych nośników prądu), a uderzenie zbliża do siebie jony tego samego znaku, co natychmiast rozrywa kryształ.'
+
+  - question: 'W jaki sposób cząsteczki wody (dipole elektryczne) tworzą otoczkę hydratacyjną wokół anionu chlorkowego $\text{Cl}^-$?'
+    options:
+      - text: 'Zwracają się w jego stronę atomem tlenu (biegunem $\delta^-$).'
+        feedback: 'Dwa ładunki ujemne ($\text{Cl}^-$ oraz $\delta^-$ na tlenie) odpychają się, a nie przyciągają.'
+      - text: 'Zwracają się w jego stronę atomami wodoru (biegunem $\delta^+$).'
+        correct: true
+      - text: 'Ustawiają się całkowicie losowo, ponieważ ładunki cząstkowe nie oddziałują z jonami.'
+        feedback: 'To właśnie przyciąganie elektrostatyczne między jonem a przeciwnym biegunem dipola wody napędza dysocjację.'
+      - text: 'Rozrywają wiązania $\text{O-H}$ i przyłączają sam wodór do chloru.'
+        feedback: 'Podczas hydratacji cząsteczki wody pozostają w całości – oddziałują z jonem elektrostatycznie.'
+    explanation: 'Ujemny anion $\text{Cl}^-$ przyciąga dodatnie bieguny ($\delta^+$) dipoli wody, czyli atomy wodoru.'
+
+  - question: 'Które równanie dysocjacji elektrolitycznej siarczanu(VI) glinu jest zapisane poprawnie?'
+    options:
+      - text: '$\text{Al}_2(\text{SO}_4)_3 \xrightarrow{\text{H}_2\text{O}} \text{Al}_2^{3+} + (\text{SO}_4)_3^{2-}$'
+        feedback: 'Liczbę powstających jonów zapisujemy jako współczynnik przed jonem, a nie jako indeks dolny.'
+      - text: '$\text{Al}_2(\text{SO}_4)_3 \xrightarrow{\text{H}_2\text{O}} 2\ \text{Al}^{3+} + 3\ \text{S}^{6+} + 12\ \text{O}^{2-}$'
+        feedback: 'Anion wieloatomowy $\text{SO}_4^{2-}$ jest trwały i przechodzi do roztworu w całości.'
+      - text: '$\text{Al}_2(\text{SO}_4)_3 \xrightarrow{\text{H}_2\text{O}} 2\ \text{Al}^{3+} + 3\ \text{SO}_4^{2-}$'
+        correct: true
+      - text: '$\text{Al}_2(\text{SO}_4)_3 \xrightarrow{\text{H}_2\text{O}} 2\ \text{Al}^{2+} + 3\ \text{SO}_4^{3-}$'
+        feedback: 'Sprawdź ładunki: glin tworzy kation $\text{Al}^{3+}$, a reszta siarczanowa(VI) ma ładunek $-2$ ($\text{SO}_4^{2-}$).'
+    explanation: 'Z jednej jednostki wzoru $\text{Al}_2(\text{SO}_4)_3$ powstają $2$ kationy $\text{Al}^{3+}$ ($+6$) i $3$ aniony $\text{SO}_4^{2-}$ ($-6$); bilans ładunku wynosi $0$.'
+
+  - question: 'Do dwóch zlewek z wodą destylowaną wsypano: do pierwszej łyżeczkę chlorku potasu ($\text{KCl}$), a do drugiej łyżeczkę cukru (sacharozy). Który roztwór przewodzi prąd elektryczny i dlaczego?'
+    options:
+      - text: 'Oba roztwory, ponieważ obie substancje całkowicie się rozpuściły.'
+        feedback: 'Samo rozpuszczenie nie wystarcza – do przewodzenia prądu potrzebne są swobodne jony.'
+      - text: 'Tylko roztwór $\text{KCl}$, ponieważ uległ on dysocjacji elektrolitycznej na swobodne jony $\text{K}^+$ i $\text{Cl}^-$.'
+        correct: true
+      - text: 'Tylko roztwór cukru, ponieważ cząsteczki cukru są większe i przenoszą więcej ładunku.'
+        feedback: 'Cząsteczki sacharozy są elektrycznie obojętne, więc nie mogą przenosić prądu.'
+      - text: 'Żaden roztwór, ponieważ woda destylowana blokuje ruch wszystkich jonów.'
+        feedback: 'Woda destylowana niemal nie ma własnych jonów, ale doskonale umożliwia ruch jonów pochodzących z rozpuszczonej soli.'
+    explanation: 'Chlorek potasu jest elektrolitem – dysocjuje w wodzie na swobodne jony. Sacharoza jest nieelektrolitem.'
+
+  - question: 'Ile łącznie jonów powstaje w wyniku całkowitej dysocjacji jednej jednostki wzoru chlorku żelaza(III) ($\text{FeCl}_3$)?'
+    options:
+      - text: '$2$ jony: jeden $\text{Fe}^{3+}$ i jeden $\text{Cl}_3^-$'
+        feedback: 'Nie istnieje anion $\text{Cl}_3^-$; chlor tworzy trzy osobne aniony chlorkowe $\text{Cl}^-$.'
+      - text: '$3$ jony: jeden $\text{Fe}^{2+}$ i dwa $\text{Cl}^-$'
+        feedback: 'We wzorze $\text{FeCl}_3$ są trzy atomy chloru, więc ładunek żelaza wynosi $+3$, a jonów $\text{Cl}^-$ powstaje trzy.'
+      - text: '$4$ jony: jeden $\text{Fe}^{3+}$ i trzy $\text{Cl}^-$'
+        correct: true
+      - text: '$6$ jonów: trzy $\text{Fe}^+$ i trzy $\text{Cl}^-$'
+        feedback: 'W $\text{FeCl}_3$ na jeden jon żelaza przypadają trzy jony chlorkowe.'
+    explanation: 'Zgodnie z równaniem $\text{FeCl}_3 \xrightarrow{\text{H}_2\text{O}} \text{Fe}^{3+} + 3\ \text{Cl}^-$ z jednej jednostki powstaje $1 + 3 = 4$ jony.'
+```
+
+## Podsumowanie
+
+- **Wiązanie jonowe** to wielokierunkowe przyciąganie elektrostatyczne między dodatnimi kationami a ujemnymi anionami, które tworzy sztywną **sieć krystaliczną** (bez pojedynczych cząsteczek).
+- Wysokie temperatury topnienia, kruchość i brak przewodnictwa prądu w stanie stałym wynikają z unieruchomienia jonów w krysztale; po stopieniu lub rozpuszczeniu w wodzie jony stają się ruchliwe i przewodzą prąd.
+- **Dipole wody** rozbijają sieć krystaliczną przez współpracę wielu cząsteczek naraz: atomy tlenu ($\delta^-$) otaczają kationy, a atomy wodoru ($\delta^+$) otaczają aniony, tworząc **otoczki hydratacyjne**.
+- **Dysocjacja elektrolityczna** rozpuszczalnych soli i wodorotlenków dostarcza swobodnych jonów, a w jej równaniu zawsze musi się zgadzać zarówno liczba atomów, jak i **bilans ładunku** (suma ładunków równa $0$).
+- Aniony wieloatomowe ($\text{OH}^-$, $\text{NO}_3^-$, $\text{SO}_4^{2-}$, $\text{CO}_3^{2-}$) przechodzą do roztworu w całości, a liczbę jonów zapisujemy zawsze jako współczynnik przed symbolem jonu.
