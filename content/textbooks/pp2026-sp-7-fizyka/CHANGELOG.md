@@ -6,6 +6,14 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.8.0] – 2026-11-29
+
+### Dodano
+- „Światło, którego nie widać”: ciekawostka z rysunkiem „Co sprawia, że oko jedne fale widzi, a innych nie?” (scena `fizyka/oko-i-fale`) – konkretny mechanizm zamiast „tak wyszło w ewolucji”: zgięta cząsteczka barwnika w siatkówce, którą prostuje tylko światło widzialne; podczerwień tylko nią potrząsa (ciepło), nadfiolet pochłaniają rogówka i soczewka, promieniowanie rentgenowskie i fale radiowe przelatują przez oko.
+
+### Zmieniono
+- Scena „Rodzina fal elektromagnetycznych” (`fizyka/widmo`): nie obraca się (to płaska taśma), za to taśmę można przeciągnąć w bok, kliknąć nazwę fali na taśmie albo wybrać ją przyciskiem „Rodzaj fali” pod rysunkiem. Numerowane znaczniki, które zasłaniały ikony, są w tej scenie wyłączone.
+
 ## [0.7.0] – 2026-11-29
 
 ### Dodano

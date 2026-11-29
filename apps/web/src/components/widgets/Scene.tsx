@@ -368,7 +368,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
                   </>
                 ) : (
                   <p className="muted">
-                    {hasParts ? "Kliknij element modelu, numerowany znacznik albo nazwę z listy." : "Obracaj i przybliżaj model."}
+                    {hasParts ? (spec.markers === false ? "Kliknij element modelu albo nazwę z listy." : "Kliknij element modelu, numerowany znacznik albo nazwę z listy.") : "Obracaj i przybliżaj model."}
                   </p>
                 )}
               </div>

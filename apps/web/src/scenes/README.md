@@ -63,7 +63,7 @@ export default function MojaScena() {
 
 | element | do czego |
 |---|---|
-| `<SceneCanvas camera target fov minDistance maxDistance autoRotate spin swing focusDistance lockRotation maxPolarAngle lights>` | płótno: kamera (obracanie, przybliżanie), światła i odbicia w stylu portalu, wybieranie elementów, przeloty kamery w przewodniku. Ładuje się dopiero przy ekranie. |
+| `<SceneCanvas camera target fov minDistance maxDistance autoRotate spin swing focusDistance lockRotation maxPolarAngle lights gestureHint>` | płótno: kamera (obracanie, przybliżanie), światła i odbicia w stylu portalu, wybieranie elementów, przeloty kamery w przewodniku. Ładuje się dopiero przy ekranie. |
 | `<Part id anchor shell layer>` | element do klikania. `anchor` = miejsce numerowanego znacznika i cel kamery. `shell` = skorupa (błona, ściana) wybierana tylko, gdy pod kursorem nie ma nic innego; `layer` = priorytet (domyślnie 10, shell 0). |
 | `<PartMaterial color glow baseGlow opacity glass …>` | materiał, który świeci po wybraniu, przygasa, gdy wybrano inny. `glass` = półprzezroczysta, opalizująca powłoka. Przyjmuje wszystkie propsy `meshPhysicalMaterial`. |
 | `useScene()` | stan: `active`, `hovered`, `focus`, `step`, `state`, `motion`… |
@@ -142,3 +142,10 @@ podpisy rób przez `Html` albo zostaw je w panelu widżetu. Żadnych zewnętrzny
   2–3 kolory znaczeniowe na scenę.
 - **Sprawdzanie:** `npm run content:validate` (czy `id` z YAML są w scenie), `npm run typecheck`, a potem podgląd
   lekcji w portalu. Po zmianach w scenie czasem trzeba odświeżyć stronę (HMR potrafi zostawić stary stan płótna).
+- **Scena płaska nie musi się obracać.** Gdy model jest w gruncie rzeczy płaski (taśma, skala, wykres), daj
+  `lockRotation`, a przeciąganie wykorzystaj do czegoś użytecznego – w `fizyka/widmo` przeciągnięcie w bok przesuwa
+  taśmę. Powiedz o tym w `gestureHint` (podpowiedź pod sceną).
+- **Ma być widać, gdzie kliknąć.** Jeśli uczeń wybiera jeden z kilku wariantów (rodzaj fali, tryb), daj mu przyciski
+  (`controls` typu `choice`) pod rysunkiem, a nie tylko ikony w scenie; scena może uzgadniać taki wybór z suwakiem
+  (wzór: `pasmo` ↔ `miejsce` w `fizyka/widmo`). Numerowane znaczniki wyłącz (`markers: false` w YAML-u), gdy
+  zasłaniałyby rysunek.

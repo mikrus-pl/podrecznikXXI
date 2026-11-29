@@ -2,6 +2,11 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.4.1] – 2026-11-29
+
+### Zmieniono
+- „Jak poznajemy Kosmos?” (`t-5-1`): scena widma nie obraca się; taśmę można przeciągnąć w bok, kliknąć nazwę fali albo wybrać ją przyciskiem „Rodzaj fali”. Numerowane znaczniki w tej scenie są wyłączone.
+
 ## [0.4.0] – 2026-11-29
 
 ### Dodano

@@ -193,8 +193,10 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: rgba(8, 8, 22, 0.82);
+  background: rgba(8, 8, 22, 0.94);
   border: 2px solid var(--w, var(--lime));
+  /* ciemna obwódka wokół kółka: znacznik nie zlewa się z rysunkiem, na którym leży */
+  box-shadow: 0 0 0 3px rgba(6, 6, 16, 0.72);
   color: var(--text);
   font: 700 12px/1 var(--font-body);
   transition: transform 0.25s var(--ease-spring), background 0.2s;
@@ -221,7 +223,6 @@
 .scene-marker.is-visited .scene-marker-dot {
   border-color: var(--mint);
   color: var(--mint);
-  box-shadow: none;
 }
 .scene-marker:hover .scene-marker-dot,
 .scene-marker.is-hover .scene-marker-dot,

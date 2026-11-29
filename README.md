@@ -12,7 +12,7 @@ na polskich podstawach programowych **2024–2027** i wersjonowane w Git jak opr
 
 ## Stan (2026-11-29)
 
-**15 podręczników, 609 lekcji, 564 z nich ze sceną interaktywną** (303 sceny w `apps/web/src/scenes/`). Bez sceny są
+**15 podręczników, 609 lekcji, 564 z nich ze sceną interaktywną** (304 sceny w `apps/web/src/scenes/`). Bez sceny są
 celowo tylko sprawdziany i próbny egzamin ósmoklasisty:
 
 | podręcznik | lekcje | ze sceną |

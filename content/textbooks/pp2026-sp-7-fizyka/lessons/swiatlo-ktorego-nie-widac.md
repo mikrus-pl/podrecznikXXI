@@ -42,10 +42,23 @@ done: Zobaczmy całość
 ```scene
 model: fizyka/widmo
 title: Rodzina fal elektromagnetycznych
-caption: Przesuwaj suwak jak pokrętło radia – taśma jedzie pod wskaźnikiem, a nad nią zmienia się fala.
+caption: 'Wybierz rodzaj fali przyciskiem albo złap taśmę i przeciągnij ją w bok, jak skalę starego radia. Nad taśmą zmienia się fala, a oko pokazuje, czy ją widzi.'
 height: 520
+markers: false
 controls:
-  - { id: miejsce, label: Miejsce w widmie, type: slider, min: 0, max: 100, step: 0.1, value: 61.7 }
+  - id: pasmo
+    label: Rodzaj fali
+    type: choice
+    value: widzialne
+    options:
+      - { value: radio, label: radiowe }
+      - { value: mikrofale, label: mikrofale }
+      - { value: podczerwien, label: podczerwień }
+      - { value: widzialne, label: światło }
+      - { value: nadfiolet, label: nadfiolet }
+      - { value: rentgen, label: rentgenowskie }
+      - { value: gamma, label: gamma }
+  - { id: miejsce, label: Przesuń taśmę, type: slider, min: 0, max: 100, step: 0.1, value: 61.7 }
   - { id: lupa, label: Powiększ pasmo widzialne, type: toggle, value: false }
   - { id: calosc, label: Całe widmo naraz, type: toggle, value: false }
 steps:
@@ -73,7 +86,7 @@ steps:
     target: [0, 1.3, 0]
     state: { calosc: false, lupa: false, miejsce: 53.3 }
   - title: Światło widzialne
-    text: 'Wąziutki pasek, na który reaguje **oko**. W tym pasku częstotliwość widzimy jako **barwę**: światło czerwone drga najwolniej, a światło fioletowe drga najszybciej. Przesuń suwak o odrobinę i obserwuj tęczę pod taśmą.'
+    text: 'Wąziutki pasek, na który reaguje **oko**. W tym pasku częstotliwość widzimy jako **barwę**: światło czerwone drga najwolniej, a światło fioletowe drga najszybciej. Przesuń taśmę o odrobinę i obserwuj tęczę pod nią.'
     focus: widzialne
     camera: [0, 1.3, 10.4]
     target: [0, 1.3, 0]
@@ -91,7 +104,7 @@ steps:
     target: [0, 1.3, 0]
     state: { calosc: false, lupa: false, miejsce: 90 }
   - title: Dlaczego akurat ten pasek?
-    text: 'Spójrz jeszcze raz na całość: to, co widzimy, jest maleńkim wycinkiem. Słońce świeci najmocniej właśnie w nim, a ziemska atmosfera dobrze go przepuszcza – dlatego w toku ewolucji oczy zwierząt dopasowały się akurat do tego światła. Pszczoły widzą też nadfiolet, a niektóre węże wyczuwają podczerwień.'
+    text: 'Spójrz jeszcze raz na całość: to, co widzimy, jest maleńkim wycinkiem. Słońce świeci najmocniej właśnie w nim, a ziemska atmosfera dobrze go przepuszcza – dlatego w toku ewolucji oczy zwierząt dopasowały się akurat do tego światła. Pszczoły widzą też nadfiolet, a niektóre węże wyczuwają podczerwień. Co dokładnie dzieje się w oku z każdą z tych fal, zobaczysz niżej – w ciekawostce.'
     camera: [0, 1.3, 10.4]
     target: [0, 1.3, 0]
     state: { calosc: true, lupa: true, miejsce: 61.7 }
@@ -189,6 +202,63 @@ events:
 ```
 
 **Po drugie – nasze zmysły.** Ludzkie oko jest jak odbiornik radiowy nastawiony tylko na jedną, cieniutką stację. Reaguje wyłącznie na fale z wąskiego paska między czerwienią a fioletem – i właśnie ten wycinek od tysięcy lat nazywamy **światłem**. Podczerwień czujemy skórą jako ciepło, a pozostałych fal nie wyczuwamy żadnym zmysłem. Gdyby nasze oczy odbierały mikrofale, widzielibyśmy, jak router Wi-Fi świeci jak mała żarówka!
+
+Łatwo powiedzieć: „bo tak ukształtowała je ewolucja”. Ale co dokładnie – fizycznie – sprawia, że oko reaguje na jedne fale, a na inne nie? Zajrzyj do środka.
+
+```scene
+model: fizyka/oko-i-fale
+title: 'Ciekawostka: co sprawia, że oko jedne fale widzi, a innych nie?'
+caption: 'Przekrój oka z boku – fala nadbiega z lewej. Wybierz rodzaj fali i patrz, dokąd dociera i co robi z cząsteczką barwnika. Długości fal i rozmiar cząsteczki są umowne.'
+height: 400
+markers: false
+controls:
+  - id: fala
+    label: Rodzaj fali
+    type: choice
+    value: swiatlo
+    options:
+      - { value: radio, label: radiowe }
+      - { value: podczerwien, label: podczerwień }
+      - { value: swiatlo, label: światło }
+      - { value: nadfiolet, label: nadfiolet }
+      - { value: rentgen, label: rentgenowskie }
+steps:
+  - title: Czujnik to zgięta cząsteczka
+    text: 'Na dnie oka leży **siatkówka** – miliony komórek, a w każdej mnóstwo cząsteczek barwnika. Sercem takiej cząsteczki jest mały, **zgięty** łańcuszek atomów (powstaje z witaminy A). Dopóki jest zgięty, komórka nie zgłasza światła.'
+    focus: czasteczka
+    state: { fala: swiatlo }
+  - title: Światło widzialne ją prostuje
+    text: 'Fala z widzialnego paska potrafi ten łańcuszek **wyprostować** – w czasie krótszym niż bilionowa część sekundy. Wyprostowana cząsteczka rozpycha białko, w którym siedzi, i komórka uruchamia sygnał, który biegnie nerwem wzrokowym do mózgu. To jest właśnie „widzę”.'
+    state: { fala: swiatlo }
+  - title: Podczerwień – za słabe pchnięcie
+    text: 'Bliska podczerwień dociera do siatkówki, ale drga zbyt wolno: jej pchnięcia są za słabe, żeby wyprostować cząsteczkę. Potrafi nią najwyżej potrząsnąć – a drgające cząsteczki to po prostu **ciepło**. Dlatego podczerwień czujesz skórą, a nie widzisz. Jaśniejsze źródło tu nie pomoże: milion za słabych pchnięć nie zastąpi jednego dość mocnego. Dlaczego? To zagadka następnej lekcji.'
+    state: { fala: podczerwien }
+  - title: Nadfiolet – zatrzymany po drodze
+    text: 'Nadfiolet miałby dość siły, żeby wyprostować cząsteczkę. Ale prawie cały pochłaniają wcześniej **rogówka** i **soczewka** – działają jak wbudowany filtr, który chroni siatkówkę. Dowód: ludzie, którym usunięto soczewkę i nie wstawiono sztucznej z filtrem, widzą bliski nadfiolet jako białawoniebieskie światło.'
+    state: { fala: nadfiolet }
+  - title: Rentgenowskie i radiowe – przelatują
+    text: 'Promieniowanie rentgenowskie przenika przez oko na wylot i prawie nigdy nie trafia w cząsteczkę barwnika. A jeśli trafi, nie prostuje jej delikatnie, tylko wyrywa z niej elektron. Fale radiowe też przechodzą przez oko – są z kolei o wiele za słabe, żeby wyprostować cząsteczkę.'
+    state: { fala: rentgen }
+  - title: Dwa warunki naraz
+    text: 'Oko widzi falę tylko wtedy, gdy ta **dociera do siatkówki** i ma **akurat tyle siły**, żeby wyprostować cząsteczkę barwnika – nie za mało i nie za dużo. Oba warunki spełnia tylko wąski pasek od czerwieni do fioletu. Pszczoły mają inne barwniki i oczy bez takiego filtra, więc widzą także nadfiolet.'
+    state: { fala: swiatlo }
+parts:
+  - id: rogowka
+    name: Rogówka
+    text: 'Przezroczysta przednia ścianka oka. Przepuszcza światło widzialne, ale pochłania dużą część nadfioletu.'
+  - id: soczewka
+    name: Soczewka
+    text: 'Skupia światło na siatkówce. Pochłania resztę nadfioletu, która przeszła przez rogówkę – chroni w ten sposób siatkówkę.'
+  - id: siatkowka
+    name: Siatkówka
+    text: 'Warstwa komórek światłoczułych na dnie oka: czopków i pręcików. To w nich siedzą cząsteczki barwnika.'
+  - id: nerw
+    name: Nerw wzrokowy
+    text: 'Przewodzi sygnały z siatkówki do mózgu. Dopiero mózg składa z nich obraz.'
+  - id: czasteczka
+    name: Cząsteczka barwnika
+    text: 'Białko z małym, zgiętym łańcuszkiem atomów (retinalem). Światło widzialne prostuje ten łańcuszek – i to uruchamia sygnał. Na rysunku jest ogromnie powiększona: naprawdę jest miliony razy mniejsza od oka.'
+```
 
 **Po trzecie – różne zachowanie.** Choć to to samo zjawisko, fale o różnych częstotliwościach zupełnie inaczej zachowują się wobec przeszkód:
 

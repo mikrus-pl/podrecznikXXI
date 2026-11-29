@@ -28,6 +28,8 @@ export interface SceneCanvasProps {
   maxPolarAngle?: number;
   /** domyślne światła i odbicia – wyłącz, jeśli scena ustawia własne */
   lights?: boolean;
+  /** własna podpowiedź gestów pod sceną (gdy scena obsługuje przeciąganie po swojemu) */
+  gestureHint?: { mouse: string; touch: string };
 }
 
 /** Element modelu trafiony promieniem: najwyższy `layer`, a przy remisie – najbliższy kamery. */
@@ -283,6 +285,7 @@ export function SceneCanvas({
   lockRotation = false,
   maxPolarAngle = Math.PI,
   lights = true,
+  gestureHint,
 }: SceneCanvasProps) {
   const { ref, mounted, visible } = useNearViewport<HTMLDivElement>();
   const scene = useScene();
@@ -328,9 +331,9 @@ export function SceneCanvas({
       )}
       <div className="scene-gesture-hint" aria-hidden="true">
         <span className="hint-mouse">
-          {lockRotation ? "kliknij i kręć kółkiem – przybliż" : "przeciągnij – obróć · kliknij i kręć kółkiem – przybliż"}
+          {gestureHint?.mouse ?? (lockRotation ? "kliknij i kręć kółkiem – przybliż" : "przeciągnij – obróć · kliknij i kręć kółkiem – przybliż")}
         </span>
-        <span className="hint-touch">{lockRotation ? "dwa palce – przybliż" : "przesuń palcem – obróć · dwa palce – przybliż"}</span>
+        <span className="hint-touch">{gestureHint?.touch ?? (lockRotation ? "dwa palce – przybliż" : "przesuń palcem – obróć · dwa palce – przybliż")}</span>
       </div>
     </div>
   );

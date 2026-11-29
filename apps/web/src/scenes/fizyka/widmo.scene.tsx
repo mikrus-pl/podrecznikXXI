@@ -5,10 +5,14 @@
  *   miejsce – miejsce w widmie 0–100 (skala logarytmiczna: 0 = fala o długości 1 km, 100 = 1 pm), domyślnie 61,7
  *   lupa    – powiększenie pasma widzialnego (szeroka tęcza pod taśmą), domyślnie false
  *   calosc  – całe widmo naraz (taśma zmniejszona do kadru), domyślnie false
+ *   pasmo   – (opcjonalnie) wybór rodzaju fali przyciskami pod sceną: id pasma; scena sama go uzgadnia z `miejsce`
  *
  * Suwak przesuwa TAŚMĘ pod nieruchomym wskaźnikiem (jak skalę radia), więc kamera stoi w miejscu – w krokach
  * przewodnika podawaj `camera`/`target` równe kadrowi sceny, żeby `focus` tylko podświetlał stację.
- * Kliknięcie stacji przy odkrywaniu samo przewija taśmę do jej pasma.
+ *
+ * Sterowanie bez szukania: scena się nie obraca (to płaska taśma), za to można ją PRZECIĄGNĄĆ w lewo i w prawo
+ * (taśma jedzie pod wskaźnikiem), kliknąć nazwę pasma na taśmie albo ikonę nad nim – taśma sama tam dojedzie.
+ * Numerowane znaczniki wyłącz w YAML-u (`markers: false`): tu zasłaniałyby ikony.
  *
  * Fizyka: oś jest logarytmiczna (15 rzędów wielkości), pasmo widzialne 380–750 nm ma uczciwą szerokość
  * (0,3 jednego rzędu). Długość fali i częstotliwość (f = c/λ) w odczycie są liczone z położenia wskaźnika.
@@ -16,9 +20,9 @@
  * (stała – jak w próżni), ostre granice pasm (naprawdę pasma na siebie zachodzą).
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { Html, Line, RoundedBox } from "@react-three/drei";
-import { Vector3, type Group, type Mesh, type MeshBasicMaterial, type MeshStandardMaterial } from "three";
+import { Vector3, type Group, type Mesh, type MeshBasicMaterial, type MeshStandardMaterial, type PerspectiveCamera } from "three";
 import { Part, PartMaterial, SceneCanvas, alignY, damp, useScene, useSceneClock, useSceneValue, type Vec3 } from "../kit";
 import { C_LIGHT, EM, useFatSegments, wavelengthToCss, wavelengthToRgb } from "./em";
 import { FONT, MONO, Readout, Settled, Steam, bool, noRaycast, num, useCanvasTexture } from "./lab";
@@ -176,6 +180,29 @@ function Tape() {
     <mesh position={[L / 2, 0, 0]}>
       <planeGeometry args={[L, TH]} />
       <meshBasicMaterial map={tex} toneMapped={false} />
+    </mesh>
+  );
+}
+
+/**
+ * Pole pasma na taśmie: kliknięcie nazwy fali przewija do niej taśmę (pole zachowuje się jak element o id pasma).
+ * Pod kursorem i pod wskaźnikiem lekko jaśnieje – widać, że to przycisk.
+ */
+function BandHit({ band, index, view }: { band: Band; index: number; view: RefObject<View> }) {
+  const scene = useScene();
+  const mat = useRef<MeshBasicMaterial>(null);
+  const u0 = uOfLog(band.from);
+  const u1 = uOfLog(band.to);
+  const hovered = scene.hovered === band.id;
+  useFrame((_, dt) => {
+    if (!mat.current) return;
+    const current = view.current?.band === index;
+    mat.current.opacity = damp(mat.current.opacity, hovered ? 0.2 : current ? 0.07 : 0, dt, 12);
+  });
+  return (
+    <mesh position={[(u0 + u1) / 2, TH / 2 - 0.31 * TH, 0.012]} userData={{ partId: band.id, layer: 5 }}>
+      <planeGeometry args={[u1 - u0, 0.62 * TH]} />
+      <meshBasicMaterial ref={mat} color="#ffffff" transparent opacity={0} toneMapped={false} depthWrite={false} />
     </mesh>
   );
 }
@@ -567,6 +594,9 @@ const ICONS: Record<string, () => ReactNode> = {
 
 // ───────────────────────── fala, oko, odczyt ─────────────────────────
 
+/** Punkt na płaszczyźnie taśmy – do przeliczania pikseli przeciągnięcia na jednostki sceny. */
+const TAPE_PLANE = /* @__PURE__ */ new Vector3(0, 1.3, 0);
+
 const X_EYE = 2.95;
 const Y_WAVE = 3.0;
 const WAVE_X0 = -3.5;
@@ -755,7 +785,7 @@ function Model() {
   const slide = useRef<Group>(null);
   const cursor = useRef<Group>(null);
 
-  // kliknięta stacja → taśma jedzie do jej pasma
+  // kliknięta stacja albo nazwa pasma na taśmie → taśma jedzie do tego pasma
   const active = scene.active;
   useEffect(() => {
     const b = BANDS.find((x) => x.id === active);
@@ -764,6 +794,69 @@ function Model() {
     scene.setValue("calosc", false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active]);
+
+  // Przyciski „Rodzaj fali” pod sceną (kontrolka `pasmo`, jeśli lekcja ją ma): wybór przycisku przewija taśmę,
+  // a gdy taśma dojedzie do innego pasma inną drogą (suwak, przeciągnięcie, krok przewodnika) – przycisk nadąża.
+  const pasmo = useSceneValue<unknown>("pasmo", null);
+  const bandNow = BANDS[bandIndex(logOfPlace(place))]!.id;
+  const firstPasmo = useRef(true);
+  useEffect(() => {
+    if (firstPasmo.current) {
+      firstPasmo.current = false;
+      return;
+    }
+    if (typeof pasmo !== "string" || pasmo === bandNow) return;
+    const b = BANDS.find((x) => x.id === pasmo);
+    if (!b) return;
+    scene.setValue("miejsce", b.go);
+    scene.setValue("calosc", false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pasmo]);
+  useEffect(() => {
+    if (typeof pasmo === "string" && pasmo !== bandNow) scene.setValue("pasmo", bandNow);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bandNow]);
+
+  // Przeciąganie: taśma jedzie za palcem (w widoku całości – wskaźnik jedzie po taśmie). Kliknięcie bez ruchu
+  // zostaje kliknięciem (wybór pasma), bo zestaw scen sam odróżnia je od przeciągnięcia.
+  const gl = useThree((s) => s.gl);
+  const camera = useThree((s) => s.camera) as PerspectiveCamera;
+  const size = useThree((s) => s.size);
+  const live = useRef({ place, whole, height: size.height });
+  live.current = { place, whole, height: size.height };
+  useEffect(() => {
+    const el = gl.domElement;
+    let drag: { id: number; x: number; place: number } | null = null;
+    const down = (e: PointerEvent) => {
+      if (e.button !== 0 || !e.isPrimary) return;
+      drag = { id: e.pointerId, x: e.clientX, place: live.current.place };
+    };
+    const move = (e: PointerEvent) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x;
+      if (Math.abs(dx) < 4) return;
+      // ile jednostek sceny mieści się w jednym pikselu na głębokości taśmy
+      const perPx = (2 * camera.position.distanceTo(TAPE_PLANE) * Math.tan((camera.fov * Math.PI) / 360)) / Math.max(1, live.current.height);
+      const s = live.current.whole ? S_OVER : 1;
+      const dPlace = ((dx * perPx) / (L * s)) * 100;
+      const next = Math.min(100, Math.max(0, drag.place + (live.current.whole ? dPlace : -dPlace)));
+      scene.setValue("miejsce", Math.round(next * 10) / 10);
+    };
+    const up = (e: PointerEvent) => {
+      if (drag && e.pointerId === drag.id) drag = null;
+    };
+    el.addEventListener("pointerdown", down);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    return () => {
+      el.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gl, camera]);
 
   useFrame((_, dt) => {
     const v = view.current;
@@ -794,6 +887,9 @@ function Model() {
       <Part id="tasma" layer={1} anchor={[-3.25, -0.74, 0.1]}>
         <group ref={slide}>
           <Tape />
+          {BANDS.map((b, i) => (
+            <BandHit key={b.id} band={b} index={i} view={view} />
+          ))}
           <Lens view={view} />
           {BANDS.map((b, i) => (
             <Station key={b.id} band={b} index={i} view={view}>
@@ -828,7 +924,17 @@ function Model() {
 
 export default function WidmoScene() {
   return (
-    <SceneCanvas camera={[0, 1.3, 10.4]} target={[0, 1.3, 0]} fov={40} minDistance={4} maxDistance={16} autoRotate={false} focusDistance={10.4}>
+    <SceneCanvas
+      camera={[0, 1.3, 10.4]}
+      target={[0, 1.3, 0]}
+      fov={40}
+      minDistance={4}
+      maxDistance={16}
+      autoRotate={false}
+      focusDistance={10.4}
+      lockRotation
+      gestureHint={{ mouse: "przeciągnij w bok – przesuń taśmę · kliknij nazwę fali albo ikonę", touch: "przesuń palcem w bok · stuknij nazwę fali" }}
+    >
       <Settled>
         <Model />
       </Settled>

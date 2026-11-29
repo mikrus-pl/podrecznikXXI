@@ -184,10 +184,23 @@ Wszystkie fale elektromagnetyczne mają tę samą naturę fizyczną i w próżni
 ```scene
 model: fizyka/widmo
 title: Widmo fal elektromagnetycznych
-caption: Przesuwaj suwak, żeby przejść od fal radiowych do promieniowania gamma. Włącz powiększenie, aby zobaczyć barwy światła widzialnego.
+caption: 'Wybierz rodzaj fali przyciskiem albo przeciągnij taśmę w bok, żeby przejść od fal radiowych do promieniowania gamma. Włącz powiększenie, aby zobaczyć barwy światła widzialnego.'
 height: 500
+markers: false
 controls:
-  - { id: miejsce, label: Miejsce w widmie, type: slider, min: 0, max: 100, step: 0.1, value: 61.7 }
+  - id: pasmo
+    label: Rodzaj fali
+    type: choice
+    value: widzialne
+    options:
+      - { value: radio, label: radiowe }
+      - { value: mikrofale, label: mikrofale }
+      - { value: podczerwien, label: podczerwień }
+      - { value: widzialne, label: światło }
+      - { value: nadfiolet, label: nadfiolet }
+      - { value: rentgen, label: rentgenowskie }
+      - { value: gamma, label: gamma }
+  - { id: miejsce, label: Przesuń taśmę, type: slider, min: 0, max: 100, step: 0.1, value: 61.7 }
   - { id: lupa, label: Powiększ pasmo widzialne, type: toggle, value: false }
   - { id: calosc, label: Całe widmo naraz, type: toggle, value: false }
 steps:
