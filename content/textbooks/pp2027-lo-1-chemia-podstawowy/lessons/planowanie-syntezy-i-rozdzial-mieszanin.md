@@ -21,6 +21,67 @@ Profesjonalna **procedura syntezy** nie jest listą przypadkowych poleceń do wy
 
 Prześledź drogę substancji od kartki z obliczeniami aż po gotowy, zważony produkt w naczynku wagowym. Zobacz, dlaczego żaden z siedmiu etapów nie pojawia się w instrukcji przypadkowo.
 
+```scene
+model: chemia/synteza-i-wydajnosc
+title: Siedem etapów syntezy – po co każdy z nich?
+caption: 'Przykład: otrzymywanie nierozpuszczalnego CuO (strącanie Cu(OH)₂ i ogrzewanie). Kliknij kółko etapu albo „Dalej”. Długość paska strat jest umowna.'
+height: 480
+start: steps
+params: { widok: linia, przyklad: ogolny, etap: 1, porcje: 3 }
+controls:
+  - { id: etap, label: Etap syntezy, type: slider, min: 1, max: 7, step: 1, value: 1 }
+  - id: porcje
+    label: 'Przemywanie (etap 6)'
+    type: choice
+    value: 3
+    options: [{ value: 1, label: '1 × 18 cm³' }, { value: 3, label: '3 × 6 cm³' }]
+steps:
+  - title: Obliczenia i tara
+    text: 'Masy z równania, do tego niewielki nadmiar tańszego odczynnika – żeby substrat główny przereagował cały. Na wadze najpierw **TARE**: zerujemy masę naczynka.'
+    state: { etap: 1 }
+  - title: Woda destylowana
+    text: 'W roztworze jony mogą się swobodnie zderzać. Woda destylowana nie wnosi obcych jonów, które dałyby niepożądane osady.'
+    state: { etap: 2 }
+  - title: Reakcja
+    text: 'Roztwory łączymy powoli, mieszając bagietką – reakcja biegnie w całej objętości zlewki.'
+    state: { etap: 3 }
+  - title: Czy strącanie się skończyło?
+    text: 'Kropla odczynnika do klarownej cieczy nad osadem: brak zmętnienia – cały substrat główny przereagował.'
+    focus: aparatura
+    state: { etap: 4 }
+  - title: Izolacja produktu
+    text: 'Ciężki osad: najpierw dekantacja, potem sączenie przez zważony sączek. Tu pojawiają się straty – kreskowana część paska.'
+    state: { etap: 5 }
+  - title: Jedna duża porcja wody…
+    text: 'Osad trzyma $2\ \text{cm}^3$ roztworu macierzystego ze $100\ \text{mg}$ soli ubocznej. Jedna porcja $18\ \text{cm}^3$ rozcieńcza go $10$ razy – zostaje $10\ \text{mg}$.'
+    focus: aparatura
+    state: { etap: 6, porcje: 1 }
+  - title: …czy trzy małe?
+    text: 'Te same $18\ \text{cm}^3$ w trzech porcjach po $6\ \text{cm}^3$: każda rozcieńcza $4$ razy, więc zostaje $100 / 64 \approx 1{,}6\ \text{mg}$ – ponad sześć razy czyściej.'
+    focus: aparatura
+    state: { etap: 6, porcje: 3 }
+  - title: Stała masa
+    text: 'Suszenie, studzenie, ważenie – i jeszcze raz. Dopiero dwa jednakowe wyniki dają masę rzeczywistą do wzoru na wydajność.'
+    focus: wydajnosc
+    state: { etap: 7 }
+parts:
+  - id: etapy
+    name: Etapy syntezy
+    text: 'Kolejność etapów nie jest przypadkowa – każdy odpowiada na konkretne pytanie: czy reakcja doszła do końca, jak oddzielić produkt, czy jest suchy i czysty.'
+  - id: aparatura
+    name: Stanowisko
+    text: 'Sprzęt na danym etapie; na etapie 6 – rachunek przemywania małymi porcjami.'
+  - id: dane
+    name: Cel etapu
+    text: 'Po co wykonujemy dany etap; na różowo – miejsca, w których tracimy produkt.'
+  - id: masa
+    name: Pasek masy
+    text: 'Cały pasek to masa teoretyczna produktu; kreskowana część – straty po drodze.'
+  - id: wydajnosc
+    name: Wydajność
+    text: 'Liczona z masy suchego produktu: $W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\%$.'
+```
+
 ```steps
 title: Anatomia wieloetapowej syntezy związku jonowego
 steps:
@@ -72,6 +133,43 @@ Skąd chemik wie, że przemywanie można już zakończyć? Sprawdza kilka kropel
 ## Świadomy dobór metody rozdziału mieszaniny poreakcyjnej
 
 Gdy reakcja w zlewce już zaszła, musisz odpowiedzieć na jedno kluczowe pytanie: **czy nasz pożądany produkt jest ciałem stałym (osadem), czy nadal pływa rozpuszczony w wodzie?** Od tej odpowiedzi – oraz od wielkości i ciężaru ziaren osadu – zależy wybór techniki rozdziału.
+
+```scene
+model: chemia/synteza-i-wydajnosc
+title: Którą metodą oddzielić produkt?
+caption: 'Kliknij kolumnę albo wybierz metodę pod rysunkiem. Rozstrzyga postać produktu: ciężki osad, drobny lub galaretowaty osad albo substancja rozpuszczona.'
+height: 470
+start: steps
+params: { widok: rozdzial, metoda: dekantacja }
+controls:
+  - id: metoda
+    label: Metoda
+    type: choice
+    options: [{ value: dekantacja, label: dekantacja }, { value: saczenie, label: sączenie }, { value: krystalizacja, label: odparowanie i krystalizacja }]
+steps:
+  - title: Najpierw jedno pytanie
+    text: 'Czy pożądany produkt jest ciałem stałym (osadem), czy nadal pływa rozpuszczony w wodzie? A jeśli to osad – czy szybko opada?'
+    state: { metoda: dekantacja }
+  - title: Dekantacja
+    text: 'Ciężki, gruboziarnisty osad (np. odstany $\text{BaSO}_4$) opada na dno. Klarowną ciecz zlewamy po bagietce, osad zostaje w zlewce. Szybko – ale zwykle trzeba jeszcze sączyć.'
+    state: { metoda: dekantacja }
+  - title: Sączenie
+    text: 'Drobny albo galaretowaty osad (np. $\text{Cu(OH)}_2$) zatrzymuje zważony sączek z bibuły, a klarowny przesącz spływa do zlewki.'
+    state: { metoda: saczenie }
+  - title: Odparowanie i krystalizacja
+    text: 'Produkt rozpuszczony (np. $\text{NaCl}$) przeszedłby przez sączek. Odparowujemy część wody, studzimy – wydzielają się kryształy.'
+    state: { metoda: krystalizacja }
+parts:
+  - id: dekantacja
+    name: Dekantacja
+    text: 'Zlewanie cieczy znad osadu, który szybko i zwarcie opadł na dno; często etap wstępny przed sączeniem.'
+  - id: saczenie
+    name: Sączenie
+    text: 'Lejek z sączkiem z bibuły: osad zostaje na sączku, przesącz spływa niżej. Galaretowate osady sączą się wolno.'
+  - id: krystalizacja
+    name: Odparowanie i krystalizacja
+    text: 'Dla produktu dobrze rozpuszczalnego w wodzie: zatężenie roztworu, potem powolne chłodzenie i odsączenie kryształów.'
+```
 
 | Metoda rozdziału | Kiedy ją wybierasz? | Na czym polega przebieg? | Mocne strony i ograniczenia |
 | --- | --- | --- | --- |

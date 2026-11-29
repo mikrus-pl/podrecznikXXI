@@ -21,6 +21,55 @@ Tymczasem, gdy tak samo zmieszamy bezbarwne roztwory chlorku sodu ($\text{NaCl}$
 
 ## Co się dzieje w zlewce po zmieszaniu dwóch elektrolitów?
 
+```scene
+model: chemia/stracanie-osadow
+title: Dwa klarowne roztwory w jednej zlewce
+caption: 'Z lewej probówki – to, co widać. Z prawej powiększenie: jony w wodzie. Kolory drobin są umowne (kolor pierwiastka), barwy cieczy i osadu – prawdziwe. Kliknij „Zmieszaj”, żeby zobaczyć cały przebieg.'
+height: 470
+start: steps
+params: { para: pbno32-ki, etap: 0, panel: tabela }
+controls:
+  - id: para
+    label: Para roztworów
+    type: choice
+    options: [{ value: pbno32-ki, label: 'Pb(NO₃)₂ + KI' }, { value: cuso4-naoh, label: 'CuSO₄ + NaOH' }, { value: nacl-kno3, label: 'NaCl + KNO₃' }]
+steps:
+  - title: Dwa roztwory osobno
+    text: 'W probówce A jest roztwór azotanu(V) ołowiu(II), w B – jodku potasu. Oba są klarowne i bezbarwne. W powiększeniu widać, że w każdym pływają osobne jony: w A $\text{Pb}^{2+}$ i $\text{NO}_3^-$, w B $\text{K}^+$ i $\text{I}^-$.'
+    state: { para: pbno32-ki, etap: 0, panel: tabela }
+  - title: Cztery rodzaje jonów razem
+    text: 'Po zmieszaniu w jednej zlewce spotykają się cztery rodzaje jonów. Każdy kation może teraz trafić na „nowy” anion: $\text{Pb}^{2+}$ na $\text{I}^-$, a $\text{K}^+$ na $\text{NO}_3^-$.'
+    state: { para: pbno32-ki, etap: 1, panel: tabela }
+  - title: Tabela rozstrzyga
+    text: 'Szukamy w tabeli rozpuszczalności obu nowych par (w ramkach). $\text{KNO}_3$ ma symbol **R** – te jony zostaną w roztworze. $\text{PbI}_2$ ma symbol **N** – ta para wypadnie z cieczy.'
+    focus: tabela
+    state: { para: pbno32-ki, etap: 1, panel: tabela }
+  - title: Żółty osad
+    text: 'Każdy kation $\text{Pb}^{2+}$ łączy się z dwoma anionami $\text{I}^-$ w obojętny, nierozpuszczalny $\text{PbI}_2$, który opada na dno. W probówce: gęsta, intensywnie żółta zawiesina, potem żółty osad.'
+    focus: osad
+    state: { para: pbno32-ki, etap: 2, panel: tabela }
+  - title: Jony widzowie
+    text: 'Jony $\text{K}^+$ i $\text{NO}_3^-$ pływają dalej tak samo jak przed zmieszaniem – nie wzięły udziału w reakcji. To **jony widzowie**.'
+    focus: jony-widzowie
+    state: { para: pbno32-ki, etap: 2, panel: tabela }
+  - title: A gdy żadna para nie jest N?
+    text: 'Zmieszajmy $\text{NaCl}$ i $\text{KNO}_3$. Nowe pary $\text{NaNO}_3$ i $\text{KCl}$ mają w tabeli **R** – wszystkie cztery jony zostają w roztworze, ciecz jest klarowna. Reakcja strąceniowa nie zachodzi.'
+    state: { para: nacl-kno3, etap: 2, panel: tabela }
+parts:
+  - id: probowki
+    name: Probówki A i B
+    text: 'Poziom makro – to, co widać gołym okiem: barwa roztworów, zmętnienie, osad na dnie.'
+  - id: jony-widzowie
+    name: Jony widzowie
+    text: 'Jony, które po zmieszaniu dalej swobodnie pływają w roztworze, bo ich nowe pary są rozpuszczalne (R).'
+  - id: osad
+    name: Jony tworzące osad
+    text: 'Kation z jednego roztworu i anion z drugiego tworzą związek praktycznie nierozpuszczalny (N) – mikrokryształy wypadają z cieczy i opadają na dno.'
+  - id: tabela
+    name: Krzyżówka jonów
+    text: 'Na przekątnej – sole, które rozpuściliśmy (R). W ramkach – dwie nowe pary jonów; wystarczy jedna para N (lub T), żeby powstał osad.'
+```
+
 Z poprzedniej lekcji wiesz, że w wodnych roztworach rozpuszczalnych soli nie ma całych kryształów – pływają tam swobodne, uwodnione kationy i aniony. Gdy wlewasz jeden roztwór do drugiego, w naczyniu nagle spotykają się **cztery rodzaje jonów**, które zderzają się ze sobą ze wszystkich stron.
 
 Zastanów się, co rozstrzyga o losie każdej nowej pary złożonej z kationu z pierwszego roztworu i anionu z drugiego:
@@ -98,6 +147,57 @@ text: 'Dwa bezbarwne roztwory mogą dać barwny osad – dokładnie tak dzieje s
 ## Trzy poziomy zapisu równania reakcji strąceniowej
 
 Chemik opisuje reakcję strąceniową na trzech poziomach – od zapisu całego równania aż po jego najczystszą esencję jonową. Zobacz, jak to działa na przykładzie zmieszania niebieskiego roztworu $\text{CuSO}_4$ z bezbarwnym roztworem $\text{NaOH}$:
+
+```scene
+model: chemia/stracanie-osadow
+title: 'CuSO₄ + NaOH – od zlewki do równania'
+caption: 'Niebieski roztwór siarczanu(VI) miedzi(II) i bezbarwny roztwór wodorotlenku sodu. Równania pod rysunkiem uzupełniają się po strąceniu osadu.'
+height: 470
+start: steps
+params: { para: cuso4-naoh, etap: 0, panel: rownania }
+controls:
+  - id: para
+    label: Para roztworów
+    type: choice
+    options: [{ value: cuso4-naoh, label: 'CuSO₄ + NaOH' }, { value: nacl-kno3, label: 'NaCl + KNO₃' }]
+  - id: panel
+    label: Pod rysunkiem
+    type: choice
+    options: [{ value: rownania, label: równania }, { value: tabela, label: tabela rozpuszczalności }]
+steps:
+  - title: Przed zmieszaniem
+    text: 'Roztwór A jest niebieski od jonów $\text{Cu}^{2+}$, roztwór B – bezbarwny. W A pływają $\text{Cu}^{2+}$ i $\text{SO}_4^{2-}$, w B $\text{Na}^+$ i $\text{OH}^-$ – tych jest dwa razy więcej, bo na jeden $\text{Cu}^{2+}$ przypadają dwa $\text{OH}^-$.'
+    state: { para: cuso4-naoh, etap: 0, panel: rownania }
+  - title: Sprawdzenie w tabeli
+    text: 'Nowe pary jonów: $\text{Cu(OH)}_2$ – **N**, $\text{Na}_2\text{SO}_4$ – **R**. Osad da tylko pierwsza para.'
+    focus: tabela
+    state: { para: cuso4-naoh, etap: 1, panel: tabela }
+  - title: Niebieski, galaretowaty osad
+    text: 'Każdy kation $\text{Cu}^{2+}$ łączy się z dwoma anionami $\text{OH}^-$. Osad $\text{Cu(OH)}_2$ jest niebieski, a ciecz nad nim staje się bezbarwna – barwnych jonów $\text{Cu}^{2+}$ już w niej nie ma.'
+    focus: osad
+    state: { para: cuso4-naoh, etap: 2, panel: rownania }
+  - title: Równanie cząsteczkowe
+    text: 'Zapis całych związków: $\text{CuSO}_4 + 2\ \text{NaOH} \to \text{Cu(OH)}_2\downarrow + \text{Na}_2\text{SO}_4$. Współczynnik $2$ odpowiada temu, co widać w powiększeniu: dwa $\text{OH}^-$ na jeden $\text{Cu}^{2+}$.'
+    focus: rownania
+    state: { para: cuso4-naoh, etap: 2, panel: rownania }
+  - title: Widzowie i równanie skrócone
+    text: 'Jony $\text{Na}^+$ i $\text{SO}_4^{2-}$ pływają dalej – to jony widzowie. Po ich wykreśleniu zostaje istota przemiany: $\text{Cu}^{2+} + 2\ \text{OH}^- \to \text{Cu(OH)}_2\downarrow$.'
+    focus: jony-widzowie
+    state: { para: cuso4-naoh, etap: 2, panel: rownania }
+parts:
+  - id: probowki
+    name: Probówki A i B
+    text: 'Poziom makro: niebieski roztwór, bezbarwny roztwór, a po zmieszaniu niebieski galaretowaty osad i bezbarwna ciecz nad nim.'
+  - id: jony-widzowie
+    name: Jony widzowie
+    text: 'Jony obecne w tej samej postaci przed reakcją i po niej – w równaniu jonowym wykreślamy je po obu stronach strzałki.'
+  - id: osad
+    name: Jony tworzące osad
+    text: 'Kationy i aniony, które łączą się w ciało stałe. Tylko one zostają w równaniu jonowym skróconym.'
+  - id: rownania
+    name: Równania
+    text: 'Równanie cząsteczkowe (całe związki) i jonowe skrócone (tylko jony tworzące osad). Osadu nie rozpisujemy na jony.'
+```
 
 ```steps
 title: 'Jak zapisać reakcję strąceniową w 4 krokach?'

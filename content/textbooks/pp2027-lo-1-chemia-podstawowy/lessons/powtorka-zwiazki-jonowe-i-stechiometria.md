@@ -29,6 +29,65 @@ Ta powtórka zbiera wszystkie kluczowe narzędzia rozdziału w jednej przejrzyst
 
 ### 2. Tabela rozpuszczalności, barwy i zapis jonowy skrócony
 
+```scene
+model: chemia/stracanie-osadow
+title: 'Przypomnij i sprawdź: osad czy brak osadu?'
+caption: 'Najpierw odpowiedz w myślach na pytanie z kroku, dopiero potem przejdź dalej – następny krok pokazuje odpowiedź. Kolory drobin są umowne, barwy cieczy i osadów – prawdziwe.'
+height: 470
+start: steps
+params: { para: cuso4-naoh, etap: 0, panel: tabela }
+controls:
+  - id: para
+    label: Para roztworów
+    type: choice
+    options: [{ value: cuso4-naoh, label: 'CuSO₄ + NaOH' }, { value: agno3-nacl, label: 'AgNO₃ + NaCl' }, { value: nacl-kno3, label: 'NaCl + KNO₃' }]
+  - id: panel
+    label: Pod rysunkiem
+    type: choice
+    options: [{ value: tabela, label: tabela rozpuszczalności }, { value: rownania, label: równania }]
+steps:
+  - title: 'Przypomnij: nowe pary'
+    text: 'Zmieszamy roztwory $\text{CuSO}_4$ i $\text{NaOH}$. Jakie dwie nowe pary jonów trzeba sprawdzić w tabeli rozpuszczalności i która z nich da osad?'
+    state: { para: cuso4-naoh, etap: 0, panel: tabela }
+  - title: 'Sprawdź'
+    text: '$\text{Cu(OH)}_2$ – **N** (osad), $\text{Na}_2\text{SO}_4$ – **R**. Cztery rodzaje jonów spotykają się w jednej zlewce, ale razem zostaną tylko $\text{Cu}^{2+}$ i $\text{OH}^-$.'
+    focus: tabela
+    state: { para: cuso4-naoh, etap: 1, panel: tabela }
+  - title: 'Przypomnij: co zobaczysz?'
+    text: 'Jaką barwę i konsystencję będzie miał osad, jakiej barwy będzie ciecz nad nim i jak zapiszesz równanie jonowe skrócone?'
+    state: { para: cuso4-naoh, etap: 1, panel: rownania }
+  - title: 'Sprawdź'
+    text: 'Niebieski, galaretowaty osad i bezbarwna ciecz nad nim. $\text{Cu}^{2+} + 2\ \text{OH}^- \to \text{Cu(OH)}_2\downarrow$, jony widzowie: $\text{Na}^+$ i $\text{SO}_4^{2-}$.'
+    focus: osad
+    state: { para: cuso4-naoh, etap: 2, panel: rownania }
+  - title: 'Przypomnij: srebro i chlorki'
+    text: 'Teraz $\text{AgNO}_3$ i $\text{NaCl}$ – dwa bezbarwne roztwory. Co się wytrąci i które jony będą widzami?'
+    state: { para: agno3-nacl, etap: 0, panel: rownania }
+  - title: 'Sprawdź'
+    text: 'Biały, serowaty osad $\text{AgCl}$: $\text{Ag}^+ + \text{Cl}^- \to \text{AgCl}\downarrow$. Widzowie: $\text{Na}^+$ i $\text{NO}_3^-$ – to je wypłukuje się później z osadu na sączku.'
+    focus: jony-widzowie
+    state: { para: agno3-nacl, etap: 2, panel: rownania }
+  - title: 'Przypomnij: próba kontrolna'
+    text: 'A po zmieszaniu $\text{NaCl}$ i $\text{KNO}_3$? Sprawdź w myślach obie nowe pary.'
+    state: { para: nacl-kno3, etap: 0, panel: tabela }
+  - title: 'Sprawdź'
+    text: '$\text{NaNO}_3$ i $\text{KCl}$ – obie **R**. Wszystkie jony zostają w roztworze, osad nie powstaje.'
+    state: { para: nacl-kno3, etap: 2, panel: tabela }
+parts:
+  - id: probowki
+    name: Probówki A i B
+    text: 'Poziom makroskopowy: barwa roztworów, zmętnienie, barwa i wygląd osadu.'
+  - id: jony-widzowie
+    name: Jony widzowie
+    text: 'Jony, które nie zmieniają się w reakcji – wykreślamy je w zapisie jonowym skróconym.'
+  - id: osad
+    name: Jony tworzące osad
+    text: 'Para kation–anion z symbolem N w tabeli rozpuszczalności łączy się w ciało stałe.'
+  - id: tabela
+    name: Krzyżówka jonów
+    text: 'Dwie nowe pary jonów w ramkach; wystarczy jedna para N (lub T), żeby powstał osad.'
+```
+
 Aby przewidzieć, czy po zmieszaniu dwóch roztworów soli lub wodorotlenków wytrąci się osad, krzyżujesz jony w tabeli rozpuszczalności. Jeśli jeden z możliwych produktów jest **nierozpuszczalny (N)** lub **trudno rozpuszczalny (T)**, zachodzi **reakcja strąceniowa**. Jeśli oba potencjalne produkty są dobrze rozpuszczalne (R), reakcja strąceniowa **nie zachodzi** – w zlewce pływają same swobodne jony.
 
 | Substancja lub jon | Barwa i charakterystyczny wygląd | Przykładowe równanie jonowe skrócone |

@@ -64,6 +64,60 @@ text: 'Jeśli potrzebujesz $80\ \text{g}$ $10\%$ roztworu bezwodnego $\text{CuSO
 
 ## Wydajność procesu chemicznego
 
+```scene
+model: chemia/synteza-i-wydajnosc
+title: Od odważki do wydajności – synteza CuO
+caption: 'Siedem etapów syntezy 4,0 g CuO. Pasek u dołu: ile CuO da miedź, która jeszcze została w obiegu. Podział strat między etapy 5 i 6 jest umowny – lekcja podaje stratę łączną. Kliknij kółko etapu albo „Dalej”.'
+height: 480
+start: steps
+params: { widok: linia, przyklad: 4g, etap: 1, wilgotny: false }
+controls:
+  - { id: etap, label: Etap syntezy, type: slider, min: 1, max: 7, step: 1, value: 1 }
+  - { id: wilgotny, label: Osad zważony niedosuszony, type: toggle, value: false }
+steps:
+  - title: Masa teoretyczna
+    text: 'Z obliczeń stechiometrycznych: z $8{,}0\ \text{g}$ $\text{CuSO}_4$ i $4{,}0\ \text{g}$ $\text{NaOH}$ może powstać najwyżej $4{,}00\ \text{g}$ $\text{CuO}$. To **masa teoretyczna** – cały pasek.'
+    focus: masa
+    state: { etap: 1, wilgotny: false }
+  - title: Roztwory 10%
+    text: 'Suche proszki nie zareagują – najpierw roztwory: $4{,}0\ \text{g}$ $\text{NaOH}$ + $36\ \text{cm}^3$ wody daje $40\ \text{g}$ roztworu $10\%$, a $8{,}0\ \text{g}$ $\text{CuSO}_4$ + $72\ \text{cm}^3$ wody – $80\ \text{g}$.'
+    state: { etap: 2, wilgotny: false }
+  - title: Strącanie i prażenie
+    text: 'Najpierw niebieski, galaretowaty $\text{Cu(OH)}_2$, potem po ogrzaniu czarny $\text{CuO}$. Cała miedź jest jeszcze w zlewce – pasek wciąż pełny.'
+    state: { etap: 4, wilgotny: false }
+  - title: Straty przy izolacji
+    text: 'Przy dekantacji i przenoszeniu na sączek część osadu zostaje na ściankach zlewki i bagietce, drobne ziarna odpływają z cieczą. Pasek się skraca – kreskowana część to straty.'
+    focus: masa
+    state: { etap: 5, wilgotny: false }
+  - title: Przemywanie
+    text: 'Przemywanie usuwa jony widzów, ale odrobina osadu zostaje w porach sączka.'
+    state: { etap: 6, wilgotny: false }
+  - title: Ważenie i wydajność
+    text: 'Suchy produkt waży $3{,}40\ \text{g}$. Wydajność to stosunek masy rzeczywistej do teoretycznej: $W = 3{,}40\ \text{g} / 4{,}00\ \text{g} \cdot 100\% = 85{,}0\%$.'
+    focus: wydajnosc
+    state: { etap: 7, wilgotny: false }
+  - title: Więcej niż teoria?
+    text: 'Drugi zespół zważył $4{,}30\ \text{g}$, czyli $W = 107{,}5\%$. Materia nie powstała z niczego – w osadzie została woda (niebieska część paska). Wynik powyżej $100\%$ zawsze oznacza błąd.'
+    focus: wydajnosc
+    state: { etap: 7, wilgotny: true }
+parts:
+  - id: etapy
+    name: Etapy syntezy
+    text: 'Siedem etapów: obliczenia i odważenie, roztwory, strącanie, ogrzewanie, dekantacja i sączenie, przemywanie, suszenie i ważenie.'
+  - id: aparatura
+    name: Stanowisko
+    text: 'Szkło i sprzęt na danym etapie; barwy osadu jak w doświadczeniu (niebieski $\text{Cu(OH)}_2$, czarny $\text{CuO}$).'
+  - id: dane
+    name: Liczby etapu
+    text: 'Masy i objętości z lekcji; na różowo – źródła strat albo błędu.'
+  - id: masa
+    name: Pasek masy
+    text: 'Cały pasek to masa teoretyczna. Część limonkowa – CuO, który jeszcze można otrzymać; kreskowana – straty; niebieska – woda w niedosuszonym osadzie.'
+  - id: wydajnosc
+    name: Wydajność
+    text: '$W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\%$ – liczona dopiero z masy suchego, czystego produktu.'
+```
+
 Obliczenia stechiometryczne mówią nam, ile produktu powstanie w idealnym świecie bez strat. W prawdziwym laboratorium niemal zawsze uzyskujemy trochę mniej produktu. Aby liczbowo ocenić skuteczność syntezy, wprowadzamy pojęcie **wydajności procesu** ($W$).
 
 ```callout

@@ -55,6 +55,52 @@ Oto podręczny wyciąg mas atomowych pierwiastków, z których najczęściej kor
 
 Wiesz już z Lekcji 1, że związki jonowe tworzą sieć krystaliczną, a nie pojedyncze cząsteczki. Mimo to w praktyce szkolnej sumę mas atomowych wszystkich atomów występujących we wzorze związku nazywamy tradycyjnie **masą cząsteczkową** (ściślej: masą jednostki formalnej / masą wzoru).
 
+```scene
+model: chemia/stechiometria-waga
+title: Linijka mas – z czego składa się masa wzoru
+caption: 'Każdy klocek to jeden atom, a jego długość jest proporcjonalna do masy atomowej (H 1 u, O 16 u, Cu 63,5 u…). Kliknij wiersz, żeby podświetlić atomy jednego pierwiastka.'
+height: 470
+start: steps
+params: { tryb: masa, zwiazek: NaOH, suma: true }
+controls:
+  - id: zwiazek
+    label: Związek
+    type: choice
+    options: [{ value: NaOH, label: NaOH }, { value: CuO, label: CuO }, { value: CuSO4, label: 'CuSO₄' }, { value: 'Ca3(PO4)2', label: 'Ca₃(PO₄)₂' }, { value: 'CaSO4·2H2O', label: 'CaSO₄·2H₂O' }, { value: AgNO3, label: 'AgNO₃' }, { value: NaCl, label: NaCl }, { value: AgCl, label: AgCl }]
+steps:
+  - title: Atomy na linijce
+    text: 'Wodorotlenek sodu: jeden atom Na, jeden O i jeden H. Klocek wodoru jest ledwie widoczny – $1\ \text{u}$ przy $23\ \text{u}$ sodu. Suma mas wszystkich atomów to masa wzoru: $40\ \text{u}$.'
+    state: { zwiazek: NaOH, suma: true }
+  - title: Połówka zostaje
+    text: 'Tlenek miedzi(II): $63{,}5\ \text{u} + 16\ \text{u} = 79{,}5\ \text{u}$. Masę miedzi zaokrąglamy do $63{,}5$, a nie do $64$.'
+    focus: sklad
+    state: { zwiazek: CuO, suma: true }
+  - title: Indeks mnoży atom
+    text: 'W $\text{CuSO}_4$ indeks $4$ stoi przy tlenie: cztery klocki po $16\ \text{u}$, razem $64\ \text{u}$. Cały wzór: $159{,}5\ \text{u}$.'
+    state: { zwiazek: CuSO4, suma: true }
+  - title: Indeks za nawiasem
+    text: 'W $\text{Ca}_3(\text{PO}_4)_2$ indeks $2$ za nawiasem mnoży wszystko w środku: $2$ atomy P i $2 \cdot 4 = 8$ atomów O. Policz klocki tlenu na linijce.'
+    focus: linijka
+    state: { zwiazek: 'Ca3(PO4)2', suma: true }
+  - title: Hydrat – kropka to dodawanie
+    text: 'Gips $\text{CaSO}_4 \cdot 2\text{H}_2\text{O}$: do $136\ \text{u}$ soli dodajemy dwie cząsteczki wody po $18\ \text{u}$. Niebieskie klocki na końcu linijki to woda krystalizacyjna.'
+    state: { zwiazek: 'CaSO4·2H2O', suma: true }
+  - title: Twoja kolej
+    text: 'Niebieskie kryształy z pracowni, $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$. Policz w zeszycie masę soli i masę pięciu cząsteczek wody – wynik sprawdzisz w zadaniach pod lekcją.'
+    focus: sklad
+    state: { zwiazek: 'CuSO4·5H2O', suma: false }
+parts:
+  - id: linijka
+    name: Linijka mas
+    text: 'Atomy wzoru ułożone jeden za drugim; długość klocka jest proporcjonalna do masy atomowej. Cała długość to masa wzoru.'
+  - id: sklad
+    name: Skład wzoru
+    text: 'Liczba atomów każdego pierwiastka razy jego masa atomowa (w unitach, zaokrąglona jak w lekcji).'
+  - id: suma
+    name: Masa wzoru
+    text: 'Suma mas wszystkich atomów we wzorze – masa cząsteczkowa (ściślej: masa wzoru) w unitach.'
+```
+
 Jak ją obliczyć? Mnożymy masę atomową każdego pierwiastka przez liczbę jego atomów we wzorze i sumujemy wyniki. Zwróć szczególną uwagę na **nawiasy** oraz na **hydraty** (sole uwodnione)!
 
 ### Przykłady obliczeń krok po kroku
@@ -90,6 +136,56 @@ text: 'Kropka we wzorze $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ nie jest znaki
 **Stechiometria** to dział chemii zajmujący się zależnościami ilościowymi między substratami a produktami reakcji. Jej fundamentem jest prosta obserwacja: jeśli w reakcji jedna jednostka substancji A o masie $159{,}5\ \text{u}$ daje jedną jednostkę produktu C o masie $79{,}5\ \text{u}$, to dokładnie taki sam **stosunek masowy** obowiązuje dla miliardów jednostek ważonych w gramach:
 
 $$159{,}5\ \text{g}\ \text{substancji A} \longrightarrow 79{,}5\ \text{g}\ \text{produktu C}$$
+
+```scene
+model: chemia/stechiometria-waga
+title: Waga reakcji – unity i gramy
+caption: 'Na lewej szalce substraty, na prawej produkty; wysokość klocka jest proporcjonalna do masy (współczynnik · masa wzoru). Przełącz jednostkę, żeby zobaczyć ten sam stosunek mas w gramach.'
+height: 470
+start: steps
+params: { tryb: reakcja, reakcja: cuo, jednostka: u, bladWspolczynnika: false }
+controls:
+  - id: reakcja
+    label: Reakcja
+    type: choice
+    options: [{ value: cuo, label: 'CuSO₄ + 2 NaOH (→ CuO)' }, { value: agcl, label: 'AgNO₃ + NaCl (→ AgCl)' }]
+  - id: jednostka
+    label: Jednostka
+    type: choice
+    options: [{ value: u, label: unity (u) }, { value: g, label: gramy (g) }]
+  - { id: bladWspolczynnika, label: Pomiń „2” przed NaOH, type: toggle, value: false }
+steps:
+  - title: Masy po obu stronach
+    text: 'Zapis sumaryczny syntezy $\text{CuO}$. Substraty: $159{,}5\ \text{u} + 2 \cdot 40\ \text{u} = 239{,}5\ \text{u}$. Produkty: $79{,}5 + 142 + 18 = 239{,}5\ \text{u}$. Belka stoi poziomo – prawo zachowania masy.'
+    state: { reakcja: cuo, jednostka: u, bladWspolczynnika: false }
+  - title: Bez współczynnika 2
+    text: 'Gdy zapomnimy o $2$ przed $\text{NaOH}$, po lewej zostaje tylko $199{,}5\ \text{u}$. Masy się nie zgadzają – to znak, że równanie jest źle zbilansowane, a w zlewce zabrakłoby połowy wodorotlenku.'
+    focus: szalka-substraty
+    state: { reakcja: cuo, jednostka: u, bladWspolczynnika: true }
+  - title: Z unitów na gramy
+    text: 'Stosunek mas jest ten sam dla jednej jednostki wzoru i dla miliardów. Dla $4{,}0\ \text{g}$ $\text{CuO}$: $159{,}5\ \text{g} \cdot 4{,}0\ \text{g} / 79{,}5\ \text{g} \approx 8{,}0\ \text{g}$ $\text{CuSO}_4$ i $80\ \text{g} \cdot 4{,}0\ \text{g} / 79{,}5\ \text{g} \approx 4{,}0\ \text{g}$ $\text{NaOH}$.'
+    focus: rachunek
+    state: { reakcja: cuo, jednostka: g, bladWspolczynnika: false }
+  - title: Strącanie AgCl w unitach
+    text: 'Tu wszystkie współczynniki są równe $1$: $170\ \text{u} + 58{,}5\ \text{u} = 143{,}5\ \text{u} + 85\ \text{u}$.'
+    state: { reakcja: agcl, jednostka: u, bladWspolczynnika: false }
+  - title: 'AgCl w gramach: kontrola'
+    text: 'Dla $2{,}87\ \text{g}$ $\text{AgCl}$ potrzeba $3{,}40\ \text{g}$ $\text{AgNO}_3$ i $1{,}17\ \text{g}$ $\text{NaCl}$; powstaje też $1{,}70\ \text{g}$ $\text{NaNO}_3$. Obie szalki: $4{,}57\ \text{g}$.'
+    state: { reakcja: agcl, jednostka: g, bladWspolczynnika: false }
+parts:
+  - id: szalka-substraty
+    name: Substraty
+    text: 'Masy substratów z uwzględnieniem współczynników stechiometrycznych (2 NaOH to 80 u, nie 40 u).'
+  - id: szalka-produkty
+    name: Produkty
+    text: 'Masy wszystkich produktów, także tych „ubocznych”, jak $\text{Na}_2\text{SO}_4$ i woda.'
+  - id: belka
+    name: Belka wagi
+    text: 'Poziomo, gdy masy po obu stronach są równe. Przechył oznacza błąd w równaniu – masa nie może zniknąć ani powstać.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Sumy mas w unitach albo proporcja w gramach z wynikiem zaokrąglonym do liczby cyfr znaczących danej.'
+```
 
 ### Przykład 1: Ile CuSO₄ i NaOH potrzeba na 4,0 g CuO?
 

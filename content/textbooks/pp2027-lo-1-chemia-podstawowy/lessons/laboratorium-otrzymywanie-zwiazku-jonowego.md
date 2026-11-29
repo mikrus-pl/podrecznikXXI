@@ -86,6 +86,58 @@ text: 'Woda krystalizacyjna w niebieskich kryształach $\text{CuSO}_4 \cdot 5\te
 
 **Potrzebny sprzęt:** waga laboratoryjna (dokładność $0{,}01\ \text{g}$), dwie zlewki ($100\ \text{cm}^3$ i $250\ \text{cm}^3$), cylinder miarowy ($50\ \text{cm}^3$), bagietka szklana, płyta grzewcza lub palnik z siatką, termometr (opcjonalnie), lejek szklany, statyw z pierścieniem, sączek bibułowy (średnia porowatość), tryskawka z wodą destylowaną, pipeta Pasteura, uniwersalne papierki wskaźnikowe, szkiełko zegarkowe, suszarka laboratoryjna.
 
+```scene
+model: chemia/synteza-i-wydajnosc
+title: Synteza 2,00 g CuO na stanowisku
+caption: 'Liczby z tej lekcji: 6,28 g CuSO₄·5H₂O, 25,0 g roztworu NaOH 10%, sączek 0,64 g. Pasek u dołu: ile CuO da miedź, która została w obiegu; podział strat między etapy 5 i 6 jest umowny. Kliknij kółko etapu albo „Dalej”.'
+height: 480
+start: steps
+params: { widok: linia, przyklad: lab, etap: 1 }
+controls:
+  - { id: etap, label: Etap syntezy, type: slider, min: 1, max: 7, step: 1, value: 1 }
+steps:
+  - title: Ważenie sączka i hydratu
+    text: 'Najpierw pusty, suchy sączek ($0{,}64\ \text{g}$), potem $6{,}28\ \text{g}$ niebieskich kryształów $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ – tyle, ile potrzeba na $2{,}00\ \text{g}$ $\text{CuO}$, razem z wodą krystalizacyjną.'
+    state: { etap: 1 }
+  - title: Dwa roztwory
+    text: 'Kryształy + $34\ \text{cm}^3$ wody destylowanej – błękitny roztwór. Roztwór $\text{NaOH}$ ($25{,}0\ \text{g}$, $10\%$) jest żrący: okulary i rękawice.'
+    state: { etap: 2 }
+  - title: Niebieski osad
+    text: 'Roztwór $\text{NaOH}$ wlewamy powoli, mieszając. Wytrąca się niebieski, galaretowaty $\text{Cu(OH)}_2$.'
+    state: { etap: 3 }
+  - title: Ogrzewanie i kontrola
+    text: 'W $70$–$90\ ^\circ\text{C}$ osad czernieje: powstaje ciężki $\text{CuO}$. Kropla $\text{NaOH}$ do klarownej cieczy nad osadem – brak zmętnienia, strącanie jest kompletne.'
+    focus: aparatura
+    state: { etap: 4 }
+  - title: Dekantacja i sączenie
+    text: 'Zlewamy ciecz znad osadu, potem przenosimy osad na zważony sączek. Tu powstaje większość strat – osad na ściankach zlewki i bagietce, drobne ziarna w zlanej cieczy.'
+    focus: masa
+    state: { etap: 5 }
+  - title: Przemywanie do pH 7
+    text: 'Małe porcje ciepłej wody destylowanej. Gdy papierek pokaże w przesączu odczyn obojętny, nadmiar $\text{NaOH}$ i $\text{Na}_2\text{SO}_4$ są wypłukane.'
+    state: { etap: 6 }
+  - title: Stała masa i wydajność
+    text: 'Sączek z osadem waży $2{,}46\ \text{g}$, więc $m_{\text{rzecz}} = 2{,}46 - 0{,}64 = 1{,}82\ \text{g}$. Wydajność: $1{,}82 / 2{,}00 \cdot 100\% = 91{,}0\%$.'
+    focus: wydajnosc
+    state: { etap: 7 }
+parts:
+  - id: etapy
+    name: Etapy syntezy
+    text: 'Siedem etapów procedury z lekcji – od ważenia sączka do ważenia suchego produktu.'
+  - id: aparatura
+    name: Stanowisko
+    text: 'Waga, zlewki, płyta grzejna, lejek z sączkiem, tryskawka. Barwy: błękitny roztwór $\text{Cu}^{2+}$, niebieski $\text{Cu(OH)}_2$, czarny $\text{CuO}$.'
+  - id: dane
+    name: Liczby etapu
+    text: 'Masy i objętości z obliczeń przed doświadczeniem i z tabeli pomiarów; na różowo – źródła strat.'
+  - id: masa
+    name: Pasek masy
+    text: 'Cały pasek to $m_{\text{teor}} = 2{,}00\ \text{g}$ $\text{CuO}$. Kreskowana część to straty mechaniczne ($0{,}18\ \text{g}$ łącznie).'
+  - id: wydajnosc
+    name: Wydajność
+    text: '$W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\%$; masę rzeczywistą liczymy po odjęciu masy pustego sączka.'
+```
+
 ```steps
 title: 'Przebieg syntezy i izolacji czarnego tlenku miedzi(II)'
 steps:

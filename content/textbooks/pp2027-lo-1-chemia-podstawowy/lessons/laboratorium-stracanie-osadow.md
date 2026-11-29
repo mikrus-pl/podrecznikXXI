@@ -76,6 +76,62 @@ text: 'W raporcie laboratoryjnym samo zdanie „wytrącił się osad” to za ma
 
 ## Karta obserwacji i połączenie z modelem submikroskopowym
 
+```scene
+model: chemia/stracanie-osadow
+title: Pięć probówek – obserwacja i model
+caption: 'Wybierz probówkę i kliknij „Zmieszaj”. Na dole najpierw obserwacja (co widać), dopiero potem wniosek na poziomie drobin. Kolory drobin są umowne, barwy cieczy i osadów – jak w doświadczeniu. Romb to znak substancji żrącej.'
+height: 470
+start: steps
+params: { para: cuso4-naoh, etap: 0, panel: obserwacje, bhp: true }
+controls:
+  - id: para
+    label: Probówka
+    type: choice
+    options: [{ value: cuso4-naoh, label: '1: CuSO₄ + NaOH' }, { value: fecl3-naoh, label: '2: FeCl₃ + NaOH' }, { value: agno3-nacl, label: '3: AgNO₃ + NaCl' }, { value: cacl2-na2co3, label: '4: CaCl₂ + Na₂CO₃' }, { value: nacl-kno3, label: '5: NaCl + KNO₃' }]
+  - id: panel
+    label: Pod rysunkiem
+    type: choice
+    options: [{ value: obserwacje, label: karta obserwacji }, { value: tabela, label: tabela rozpuszczalności }]
+steps:
+  - title: Najpierw hipoteza
+    text: 'Probówka 1 przed zmieszaniem: roztwór A niebieski, B bezbarwny, oba klarowne. Pytajniki w tabeli to miejsce na hipotezę: czy któraś z nowych par ma symbol N? Romb przy $\text{NaOH}$ przypomina, że to substancja żrąca – okulary i rękawiczki.'
+    state: { para: cuso4-naoh, etap: 0, panel: tabela }
+  - title: 'Probówka 1: obserwacja'
+    text: 'Natychmiast wytrąca się niebieski, galaretowaty osad, a ciecz nad nim się odbarwia. To jest **obserwacja** – zapisujemy ją bez wzorów.'
+    focus: probowki
+    state: { para: cuso4-naoh, etap: 2, panel: obserwacje }
+  - title: 'Probówka 1: wniosek'
+    text: 'Dopiero teraz **wniosek**: w powiększeniu jony $\text{Cu}^{2+}$ i $\text{OH}^-$ łączą się w osad, a $\text{Na}^+$ i $\text{SO}_4^{2-}$ dalej pływają w roztworze.'
+    focus: osad
+    state: { para: cuso4-naoh, etap: 2, panel: obserwacje }
+  - title: 'Probówka 2: rdzawy osad'
+    text: 'Żółtobrązowy roztwór $\text{FeCl}_3$ z bezbarwnym $\text{NaOH}$ daje czerwonobrunatny, galaretowaty osad, a ciecz nad nim jaśnieje.'
+    state: { para: fecl3-naoh, etap: 2, panel: obserwacje }
+  - title: 'Probówka 3: biały, serowaty'
+    text: 'Z dwóch bezbarwnych roztworów powstają białe kłaczki. Romb przy $\text{AgNO}_3$: związek żrący – pozostałości zbieramy do pojemnika na odpady, nie do zlewu.'
+    state: { para: agno3-nacl, etap: 2, panel: obserwacje }
+  - title: 'Probówka 4: drobnokrystaliczny'
+    text: 'Ciecz mętnieje, a na dno powoli opada biały, proszkowy osad.'
+    state: { para: cacl2-na2co3, etap: 2, panel: obserwacje }
+  - title: 'Probówka 5: próba kontrolna'
+    text: 'Brak zmian – wszystkie jony pływają swobodnie w całej objętości. To nie „nieudane” doświadczenie: pokazuje, że samo zmieszanie dwóch soli nie daje osadu.'
+    focus: jony-widzowie
+    state: { para: nacl-kno3, etap: 2, panel: obserwacje }
+parts:
+  - id: probowki
+    name: Probówki A i B
+    text: 'Poziom makroskopowy: barwa i klarowność przed zmieszaniem, a potem barwa i konsystencja osadu oraz barwa cieczy nad nim.'
+  - id: jony-widzowie
+    name: Jony widzowie
+    text: 'Jony, które zostają swobodne w roztworze. W probówce 5 wszystkie cztery rodzaje jonów są widzami.'
+  - id: osad
+    name: Jony tworzące osad
+    text: 'Kation z roztworu A i anion z roztworu B łączą się w nierozpuszczalny związek, który opada na dno.'
+  - id: obserwacje
+    name: Karta obserwacji
+    text: 'Obserwacja opisuje tylko to, co widać (barwa, klarowność, konsystencja). Wniosek – co powstało i które jony się połączyły.'
+```
+
 Porównaj swoje zapisy z laboratorium z poniższą wzorcową kartą obserwacji. Zwróć uwagę, że w kolumnie „Obserwacje” **nie pojawiają się wzory ani nazwy produktów** – te należą wyłącznie do kolumny z wnioskami!
 
 | Nr | Stan przed zmieszaniem | Obserwacje makroskopowe po zmieszaniu | Wniosek (poziom submikroskopowy i symboliczny) |
