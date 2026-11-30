@@ -90,27 +90,26 @@ text: '**Rozszerzanie ułamka** polega na pomnożeniu licznika i mianownika prze
 Dlaczego rozszerzanie nie zmienia wartości liczby? Spójrz: gdy mnożysz licznik i mianownik np. przez $3$, w gruncie rzeczy mnożysz cały ułamek przez $\frac{3}{3}$, czyli po prostu przez **$1$**! A mnożenie przez $1$ nigdy nie zmienia liczby.
 
 ```derivation
-title: 'Jak rozszerzać i skracać krok po kroku?'
-intro: 'Przy rozszerzaniu mnożymy licznik i mianownik przez tę samą liczbę, a przy skracaniu – dzielimy przez ich wspólny dzielnik.'
-steps:
-  - label: 'Przykład 1 – Rozszerzanie $\frac{2}{5}$ do mianownika $15$'
-    eq: '\frac{2}{5}'
-    op: 'Mnożymy licznik i mianownik przez $3$'
-    why: 'Chcemy uzyskać w mianowniku $15$, a $15 : 5 = 3$, więc obie liczby mnożymy przez $3$.'
-  - eq: '\frac{2 \cdot 3}{5 \cdot 3}'
-    op: 'Obliczamy iloczyny w liczniku i mianowniku'
-    why: 'Wartość ułamka nie zmienia się – tylko tniemy każdą część na $3$ mniejsze.'
-  - eq: '\frac{6}{15}'
-  - label: 'Przykład 2 – Skracanie $\frac{18}{24}$ krok po kroku'
-    eq: '\frac{18}{24}'
-    op: 'Dzielimy licznik i mianownik przez $2$'
-    why: 'Obie liczby są parzyste, więc $2$ jest ich łatwym wspólnym dzielnikiem.'
-  - eq: '\frac{18 : 2}{24 : 2} = \frac{9}{12}'
-    op: 'Dzielimy licznik i mianownik przez $3$'
-    why: 'Liczby $9$ i $12$ wciąż mają wspólny dzielnik $3$, więc skracamy dalej.'
-  - eq: '\frac{9 : 3}{12 : 3} = \frac{3}{4}'
-    note: 'Skrót z rozdziału 1: zamiast skracać na raty, możesz od razu użyć $\text{NWD}(18, 24) = 6$, czyli $\frac{18 : 6}{24 : 6} = \frac{3}{4}$ w jednym ruchu!'
-result: 'Rozszerzanie daje **$\frac{2}{5} = \frac{6}{15}$**, a skracanie daje postać nieskracalną **$\frac{18}{24} = \frac{3}{4}$**.'
+title: Rozszerzanie i skracanie – przykłady
+parts:
+  - label: 'a) Rozszerzanie'
+    task: '\frac{2}{5} = \frac{?}{15}'
+    idea: 'Mianownik ma urosnąć z $5$ do $15$, czyli $3$ razy, bo $15 : 5 = 3$. Licznik mnożymy przez tę samą liczbę $3$.'
+    steps:
+      - eq: '\frac{2}{5} = \frac{2 \cdot 3}{5 \cdot 3}'
+        op: 'Liczymy licznik i mianownik'
+        why: 'Wartość ułamka się nie zmienia – każdy kawałek tniemy tylko na $3$ mniejsze.'
+    final: '\frac{2}{5} = \frac{6}{15}'
+  - label: 'b) Skracanie'
+    task: '\frac{18}{24}'
+    idea: 'Skracamy na raty: $18$ i $24$ są parzyste, więc najpierw dzielimy obie liczby przez $2$, a potem szukamy kolejnego wspólnego dzielnika.'
+    steps:
+      - eq: '\frac{18}{24} = \frac{18 : 2}{24 : 2} = \frac{9}{12}'
+        op: 'Dzielimy licznik i mianownik przez $3$'
+        why: 'Liczby $9$ i $12$ wciąż mają wspólny dzielnik $3$, więc skracamy dalej.'
+      - eq: '\frac{9}{12} = \frac{9 : 3}{12 : 3} = \frac{3}{4}'
+        note: 'Skrót z rozdziału 1: zamiast skracać na raty, możesz od razu użyć $\text{NWD}(18, 24) = 6$, czyli $\frac{18 : 6}{24 : 6} = \frac{3}{4}$ w jednym ruchu!'
+    final: '\frac{18}{24} = \frac{3}{4}'
 ```
 
 Przetestuj rozszerzanie na pasku czekolady! Tym razem pasek ma **12** kostek, a Twoim zadaniem jest zaznaczyć dokładnie $\frac{2}{3}$ całego paska.
@@ -249,96 +248,110 @@ questions:
 ```reveal
 title: Zadanie 1 – skróć do postaci nieskracalnej
 prompt: |-
-  Doprowadź każdy ułamek do postaci nieskracalnej:  
-  a) $\frac{16}{24}$  
-  b) $\frac{30}{45}$  
-  c) $\frac{42}{56}$  
+  Doprowadź każdy ułamek do postaci nieskracalnej:
+  a) $\frac{16}{24}$
+  b) $\frac{30}{45}$
+  c) $\frac{42}{56}$
   d) $\frac{45}{75}$
 hint: 'Wykorzystaj cechy podzielności przez $2, 3, 5$ albo poszukaj $\text{NWD}$ licznika i mianownika.'
-steps:
-  - label: 'Podpunkt a)'
-    eq: '\frac{16}{24}'
-    op: 'Dzielimy licznik i mianownik przez $\text{NWD}(16, 24) = 8$'
-    why: 'Ósemka jest największym wspólnym dzielnikiem $16$ i $24$, więc skrócimy ułamek w jednym kroku.'
-  - eq: '\frac{16 : 8}{24 : 8} = \frac{2}{3}'
-  - label: 'Podpunkt b)'
-    eq: '\frac{30}{45}'
-    op: 'Dzielimy licznik i mianownik przez $\text{NWD}(30, 45) = 15$'
-    why: 'Obie liczby dzielą się przez $5$ i przez $3$, czyli razem przez $15$.'
-  - eq: '\frac{30 : 15}{45 : 15} = \frac{2}{3}'
-  - label: 'Podpunkt c)'
-    eq: '\frac{42}{56}'
-    op: 'Skracamy najpierw przez $7$'
-    why: 'Z tabliczki mnożenia od razu widać, że $42 = 6 \cdot 7$ oraz $56 = 8 \cdot 7$.'
-  - eq: '\frac{6}{8}'
-    op: 'Skracamy jeszcze przez $2$'
-    why: 'Liczby $6$ i $8$ są parzyste – po podzieleniu przez $2$ otrzymamy ułamek nieskracalny.'
-  - eq: '\frac{3}{4}'
-    note: 'Można też od razu podzielić przez $\text{NWD}(42, 56) = 14$.'
-  - label: 'Podpunkt d)'
-    eq: '\frac{45}{75}'
-    op: 'Skracamy najpierw przez $5$'
-    why: 'Obie liczby kończą się piątką, więc na pewno dzielą się przez $5$.'
-  - eq: '\frac{9}{15}'
-    op: 'Skracamy jeszcze przez $3$'
-    why: 'Liczby $9$ i $15$ mają wspólny dzielnik $3$.'
-  - eq: '\frac{3}{5}'
-    note: 'Można też od razu podzielić przez $\text{NWD}(45, 75) = 15$.'
-result: '**Odpowiedź:** a) $\frac{2}{3}$, b) $\frac{2}{3}$, c) $\frac{3}{4}$, d) $\frac{3}{5}$.'
+parts:
+  - label: 'a)'
+    task: '\frac{16}{24}'
+    idea: 'Największy wspólny dzielnik $16$ i $24$ to $8$, więc skracamy przez $8$ w jednym ruchu.'
+    steps:
+      - eq: '\frac{16}{24} = \frac{16 : 8}{24 : 8} = \frac{2}{3}'
+    final: '\frac{16}{24} = \frac{2}{3}'
+  - label: 'b)'
+    task: '\frac{30}{45}'
+    idea: 'Obie liczby dzielą się przez $5$ i przez $3$, czyli razem przez $15$ – to ich $\text{NWD}$.'
+    steps:
+      - eq: '\frac{30}{45} = \frac{30 : 15}{45 : 15} = \frac{2}{3}'
+    final: '\frac{30}{45} = \frac{2}{3}'
+  - label: 'c)'
+    task: '\frac{42}{56}'
+    idea: 'Z tabliczki mnożenia widać, że $42 = 6 \cdot 7$ i $56 = 8 \cdot 7$, więc skracamy najpierw przez $7$.'
+    steps:
+      - eq: '\frac{42}{56} = \frac{42 : 7}{56 : 7} = \frac{6}{8}'
+        op: 'Skracamy jeszcze przez $2$'
+        why: 'Liczby $6$ i $8$ są parzyste, więc ułamek $\frac{6}{8}$ da się jeszcze skrócić. Kończymy dopiero wtedy, gdy licznik i mianownik nie mają wspólnego dzielnika większego od $1$.'
+      - eq: '\frac{6}{8} = \frac{6 : 2}{8 : 2} = \frac{3}{4}'
+        note: 'Można też od razu podzielić przez $\text{NWD}(42, 56) = 14$.'
+    final: '\frac{42}{56} = \frac{3}{4}'
+  - label: 'd)'
+    task: '\frac{45}{75}'
+    idea: 'Obie liczby kończą się piątką, więc na pewno dzielą się przez $5$ – od tego zaczynamy.'
+    steps:
+      - eq: '\frac{45}{75} = \frac{45 : 5}{75 : 5} = \frac{9}{15}'
+        op: 'Skracamy jeszcze przez $3$'
+      - eq: '\frac{9}{15} = \frac{9 : 3}{15 : 3} = \frac{3}{5}'
+        note: 'Można też od razu podzielić przez $\text{NWD}(45, 75) = 15$.'
+    final: '\frac{45}{75} = \frac{3}{5}'
 ```
 
 ```reveal
 title: Zadanie 2 – znajdź brakującą liczbę
 prompt: |-
-  Jaką liczbę trzeba wpisać zamiast znaku zapytania, aby równość była prawdziwa?  
-  a) $\frac{3}{7} = \frac{?}{28}$  
-  b) $\frac{24}{30} = \frac{4}{?}$  
-  c) $\frac{?}{9} = \frac{25}{45}$  
+  Jaką liczbę trzeba wpisać zamiast znaku zapytania, aby równość była prawdziwa?
+  a) $\frac{3}{7} = \frac{?}{28}$
+  b) $\frac{24}{30} = \frac{4}{?}$
+  c) $\frac{?}{9} = \frac{25}{45}$
   d) $\frac{18}{?} = \frac{3}{7}$
 hint: 'Sprawdź, przez ile pomnożono lub podzielono tę część ułamka (licznik albo mianownik), którą znasz po obu stronach znaku równości.'
-steps:
-  - label: 'Podpunkt a) – Porównujemy mianowniki ($7$ i $28$)'
-    eq: '28 : 7 = 4'
-    op: 'Mnożymy licznik $3$ przez $4$'
-    why: 'Skoro mianownik pomnożono przez $4$, licznik też trzeba pomnożyć przez $4$.'
-  - eq: '\frac{3 \cdot 4}{7 \cdot 4} = \frac{12}{28}'
-  - label: 'Podpunkt b) – Porównujemy liczniki ($24$ i $4$)'
-    eq: '24 : 4 = 6'
-    op: 'Dzielimy mianownik $30$ przez $6$'
-    why: 'Licznik zmniejszył się $6$ razy, więc mianownik też dzielimy przez $6$.'
-  - eq: '\frac{24 : 6}{30 : 6} = \frac{4}{5}'
-  - label: 'Podpunkt c) – Porównujemy mianowniki ($45$ i $9$)'
-    eq: '45 : 9 = 5'
-    op: 'Dzielimy licznik $25$ przez $5$'
-    why: 'Przechodząc od $45$ do $9$, dzielimy przez $5$, więc tak samo dzielimy licznik.'
-  - eq: '\frac{25 : 5}{45 : 5} = \frac{5}{9}'
-  - label: 'Podpunkt d) – Porównujemy liczniki ($3$ i $18$)'
-    eq: '18 : 3 = 6'
-    op: 'Mnożymy mianownik $7$ przez $6$'
-    why: 'Licznik $3$ został pomnożony przez $6$, więc mianownik $7$ również mnożymy przez $6$.'
-  - eq: '\frac{3 \cdot 6}{7 \cdot 6} = \frac{18}{42}'
-result: '**Odpowiedź:** Brakujące liczby to: a) **$12$**, b) **$5$**, c) **$5$**, d) **$42$**.'
+parts:
+  - label: 'a)'
+    task: '\frac{3}{7} = \frac{?}{28}'
+    idea: 'Porównaj mianowniki: z $7$ zrobiło się $28$. Sprawdzamy, ile razy, i licznik mnożymy przez tę samą liczbę.'
+    steps:
+      - eq: '28 : 7 = 4'
+        op: 'Mnożymy licznik i mianownik przez $4$'
+        why: 'Wartość ułamka zostaje taka sama tylko wtedy, gdy licznik i mianownik mnożymy przez tę samą liczbę.'
+      - eq: '\frac{3 \cdot 4}{7 \cdot 4} = \frac{12}{28}'
+    final: '\frac{3}{7} = \frac{12}{28}'
+  - label: 'b)'
+    task: '\frac{24}{30} = \frac{4}{?}'
+    idea: 'Porównaj liczniki: z $24$ zrobiło się $4$. Sprawdzamy, przez ile podzielono licznik, i mianownik dzielimy przez tę samą liczbę.'
+    steps:
+      - eq: '24 : 4 = 6'
+        op: 'Dzielimy licznik i mianownik przez $6$'
+      - eq: '\frac{24 : 6}{30 : 6} = \frac{4}{5}'
+    final: '\frac{24}{30} = \frac{4}{5}'
+  - label: 'c)'
+    task: '\frac{?}{9} = \frac{25}{45}'
+    idea: 'Porównaj mianowniki: od $45$ do $9$ dochodzimy dzieleniem. Licznik $25$ dzielimy przez tę samą liczbę.'
+    steps:
+      - eq: '45 : 9 = 5'
+        op: 'Dzielimy licznik i mianownik przez $5$'
+      - eq: '\frac{25 : 5}{45 : 5} = \frac{5}{9}'
+    final: '\frac{5}{9} = \frac{25}{45}'
+  - label: 'd)'
+    task: '\frac{18}{?} = \frac{3}{7}'
+    idea: 'Porównaj liczniki: z $3$ zrobiło się $18$. Mianownik $7$ mnożymy przez tę samą liczbę.'
+    steps:
+      - eq: '18 : 3 = 6'
+        op: 'Mnożymy licznik i mianownik przez $6$'
+      - eq: '\frac{3 \cdot 6}{7 \cdot 6} = \frac{18}{42}'
+    final: '\frac{18}{42} = \frac{3}{7}'
 ```
 
 ```reveal
 title: Zadanie 3 – tarta owocowa Niny
 prompt: 'Nina upiekła tartę owocową i pokroiła ją na $24$ równe kawałki. Na spotkaniu z przyjaciółmi zjedzono $18$ kawałków. Jaką część tarty zjedzono, a jaka część została? Zapisz oba ułamki w postaci nieskracalnej.'
 hint: 'Zapisz najpierw ułamki o mianowniku $24$, a następnie podziel ich liczniki i mianowniki przez $\text{NWD}$.'
-steps:
-  - label: 'Krok 1 – Część zjedzona'
-    eq: '\frac{18}{24}'
-    op: 'Skracamy ułamek przez $\text{NWD}(18, 24) = 6$'
-    why: 'Dzielenie licznika i mianownika przez $6$ daje od razu postać nieskracalną.'
-  - eq: '\frac{18 : 6}{24 : 6} = \frac{3}{4}'
-  - label: 'Krok 2 – Ile kawałków zostało?'
-    eq: '24 - 18 = 6'
-    op: 'Zapisujemy pozostałe $6$ kawałków jako ułamek całej tarty i skracamy przez $6$'
-    why: 'Cała tarta ma $24$ kawałki, a $\text{NWD}(6, 24) = 6$.'
-  - eq: '\frac{6}{24}'
-    op: 'Dzielimy licznik i mianownik przez $6$'
-    why: 'Otrzymujemy ułamek nieskracalny dla pozostałej części tarty.'
-  - eq: '\frac{6 : 6}{24 : 6} = \frac{1}{4}'
-result: '**Odpowiedź:** Zjedzono **$\frac{3}{4}$** tarty, a została **$\frac{1}{4}$** tarty.'
+parts:
+  - label: 'a) Jaką część tarty zjedzono?'
+    task: '\frac{18}{24}'
+    idea: 'Zjedzono $18$ z $24$ kawałków. $\text{NWD}(18, 24) = 6$, więc dzielimy licznik i mianownik przez $6$ i od razu dostajemy postać nieskracalną.'
+    steps:
+      - eq: '\frac{18}{24} = \frac{18 : 6}{24 : 6} = \frac{3}{4}'
+    final: '\frac{18}{24} = \frac{3}{4}'
+  - label: 'b) Jaka część tarty została?'
+    idea: 'Policz, ile kawałków zostało, zapisz to jako ułamek całej tarty i skróć.'
+    steps:
+      - eq: '24 - 18 = 6'
+        op: 'Zostało $6$ z $24$ kawałków – skracamy przez $\text{NWD}(6, 24) = 6$'
+      - eq: '\frac{6}{24} = \frac{6 : 6}{24 : 6} = \frac{1}{4}'
+    final: '\frac{6}{24} = \frac{1}{4}'
+result: 'Zjedzono $\frac{3}{4}$ tarty, a została $\frac{1}{4}$ tarty.'
 ```
 
 ## Podsumowanie

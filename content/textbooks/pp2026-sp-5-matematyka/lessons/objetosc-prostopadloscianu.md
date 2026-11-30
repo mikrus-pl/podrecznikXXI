@@ -174,25 +174,20 @@ Sprawdź w tabeli, jak przeliczać wszystkie jednostki objętości i pojemności
 Akwarium Igora ma długość $60\text{ cm}$, szerokość $30\text{ cm}$ i wysokość $40\text{ cm}$. Jeśli chcemy podać pojemność w **litrach**, najwygodniej **od razu zamienić wymiary na decymetry**!
 
 ```derivation
-title: Przykład – Pojemność akwarium Igora w litrach
-intro: 'Sprawdzimy najpierw, ile litrów zmieści pełne akwarium, a potem – ile wody jest w środku, gdy od górnej krawędzi zostaje $5\text{ cm}$ luzu.'
-steps:
-  - label: 'Krok 1 – Zamieniamy wymiary z centymetrów na decymetry'
-    eq: '\begin{aligned} 60\text{ cm} &= 6\text{ dm} \\ 30\text{ cm} &= 3\text{ dm} \\ 40\text{ cm} &= 4\text{ dm} \end{aligned}'
-    op: 'Obliczamy objętość pełnego akwarium w $\text{dm}^3$'
-    why: 'Ponieważ $1\text{ dm}^3 = 1\text{ l}$, wynik w decymetrach sześciennych od razu daje pojemność w litrach!'
-  - label: 'Krok 2 – Objętość pełnego akwarium'
-    eq: 'V_{\text{pełne}} = 6 \cdot 3 \cdot 4 = 72\text{ dm}^3'
-    note: 'Pełne akwarium mieści dokładnie **$72\text{ litry}$**.'
-    op: 'Odejmujemy $5\text{ cm}$ ($0{,}5\text{ dm}$) luzu od wysokości akwarium'
-    why: 'Woda nie sięga po same brzegi, więc poziom wody ma mniejszą wysokość niż całe akwarium.'
-  - label: 'Krok 3 – Wysokość słupa wody'
-    eq: 'h = 4\text{ dm} - 0{,}5\text{ dm} = 3{,}5\text{ dm}'
-    op: 'Mnożymy pole dna ($6 \cdot 3 = 18\text{ dm}^2$) przez wysokość wody ($3{,}5\text{ dm}$)'
-    why: 'Długość i szerokość się nie zmieniają – zmienia się tylko wysokość.'
-  - label: 'Krok 4 – Objętość nalanej wody'
-    eq: 'V_{\text{wody}} = 18 \cdot 3{,}5 = 63\text{ dm}^3'
-result: 'Pełne akwarium mieści **$72\text{ l}$**, a przy $5\text{ cm}$ luzu u góry znajduje się w nim dokładnie **$63\text{ l}$** wody.'
+title: Przykład – pojemność akwarium Igora w litrach
+idea: 'Od razu zamień wymiary na decymetry. Ponieważ $1\text{ dm}^3 = 1\text{ l}$, wynik w decymetrach sześciennych da pojemność w litrach.'
+parts:
+  - label: 'a) Ile litrów mieści pełne akwarium?'
+    steps:
+      - eq: '\begin{aligned} 60\text{ cm} &= 6\text{ dm} \\ 30\text{ cm} &= 3\text{ dm} \\ 40\text{ cm} &= 4\text{ dm} \end{aligned}'
+        op: 'Mnożymy długość, szerokość i wysokość'
+    final: 'V_{\text{pełne}} = 6 \cdot 3 \cdot 4 = 72\text{ dm}^3 = 72\text{ l}'
+  - label: 'b) Ile wody jest w akwarium, gdy od górnej krawędzi zostaje $5\text{ cm}$ luzu?'
+    idea: 'Woda nie sięga po same brzegi, więc zmienia się tylko wysokość: od $4\text{ dm}$ odejmujemy $5\text{ cm} = 0{,}5\text{ dm}$. Długość i szerokość zostają te same.'
+    steps:
+      - eq: 'h = 4\text{ dm} - 0{,}5\text{ dm} = 3{,}5\text{ dm}'
+        op: 'Mnożymy pole dna ($6 \cdot 3 = 18\text{ dm}^2$) przez wysokość wody'
+    final: 'V_{\text{wody}} = 18 \cdot 3{,}5 = 63\text{ dm}^3 = 63\text{ l}'
 ```
 
 ## Objętość brył złożonych z kilku prostopadłościanów
@@ -245,36 +240,29 @@ parts:
 ```
 
 ```derivation
-title: Strategia 1 – Podział (tnij i dodaj)
-intro: 'Rozcinamy drewniane schodki poziomo na dwa zwykłe prostopadłościany: dolną płytę oraz górny stopień.'
+title: Strategia 1 – podział (tnij i dodaj)
+idea: 'Rozetnij drewniane schodki poziomo na dwa zwykłe prostopadłościany – dolną płytę i górny stopień. Policz objętość każdego z nich i dodaj.'
 steps:
-  - label: 'Krok 1 – Objętość dolnej płyty ($10\text{ cm} \times 4\text{ cm} \times 3\text{ cm}$)'
+  - text: 'Dolna płyta: $10\text{ cm} \times 4\text{ cm} \times 3\text{ cm}$'
     eq: 'V_1 = 10 \cdot 4 \cdot 3 = 120\text{ cm}^3'
-    op: 'Obliczamy objętość górnego stopnia'
-    why: 'Górny stopień ma długość $5\text{ cm}$, głębokość $4\text{ cm}$ i wysokość $6 - 3 = 3\text{ cm}$.'
-  - label: 'Krok 2 – Objętość górnego stopnia ($5\text{ cm} \times 4\text{ cm} \times 3\text{ cm}$)'
+  - text: 'Górny stopień: $5\text{ cm} \times 4\text{ cm} \times 3\text{ cm}$ (wysokość $6 - 3 = 3\text{ cm}$)'
     eq: 'V_2 = 5 \cdot 4 \cdot 3 = 60\text{ cm}^3'
-    op: 'Dodajemy objętości obu rozdzielonych części'
+    op: 'Dodajemy objętości obu części'
     why: 'Części nie nakładają się na siebie, więc ich suma to objętość całych schodków.'
-  - label: 'Krok 3 – Łączna objętość schodków'
-    eq: 'V = 120 + 60 = 180\text{ cm}^3'
-result: 'Metoda podziału daje wynik **$180\text{ cm}^3$**.'
+final: 'V = 120 + 60 = 180\text{ cm}^3'
 ```
 
 ```derivation
-title: Strategia 2 – Dopełnianie (uzupełnij i odejmij)
-intro: 'Wyobrażamy sobie pełny blok $10\text{ cm} \times 4\text{ cm} \times 6\text{ cm}$, z którego wycięto prawy górny narożnik ($5\text{ cm} \times 4\text{ cm} \times 3\text{ cm}$).'
+title: Strategia 2 – dopełnianie (uzupełnij i odejmij)
+idea: 'Wyobraź sobie pełny blok $10\text{ cm} \times 4\text{ cm} \times 6\text{ cm}$, z którego wycięto prawy górny narożnik $5\text{ cm} \times 4\text{ cm} \times 3\text{ cm}$. Policz cały blok i odejmij wnękę.'
 steps:
-  - label: 'Krok 1 – Objętość pełnego bloku'
+  - text: 'Pełny blok:'
     eq: 'V_{\text{całość}} = 10 \cdot 4 \cdot 6 = 240\text{ cm}^3'
-    op: 'Obliczamy objętość wyciętej wnęki'
-    why: 'Tę pustą przestrzeń dołożyliśmy tylko na chwilę, więc musimy poznać jej objętość, żeby ją odjąć.'
-  - label: 'Krok 2 – Objętość wyciętej wnęki'
+  - text: 'Wycięta wnęka:'
     eq: 'V_{\text{wnęka}} = 5 \cdot 4 \cdot 3 = 60\text{ cm}^3'
     op: 'Odejmujemy wnękę od pełnego bloku'
-    why: 'Po usunięciu dołożonej wnęki zostaje dokładnie objętość naszych schodków.'
-  - label: 'Krok 3 – Objętość schodków'
-    eq: 'V = 240 - 60 = 180\text{ cm}^3'
+    why: 'Wnękę dołożyliśmy tylko w wyobraźni – po jej odjęciu zostaje dokładnie objętość schodków.'
+final: 'V = 240 - 60 = 180\text{ cm}^3'
 result: 'Metoda dopełniania również daje **$180\text{ cm}^3$**!'
 ```
 
@@ -307,52 +295,43 @@ items:
 title: Zadanie 1 – karton soku jabłkowego
 prompt: 'Karton soku jabłkowego ma kształt prostopadłościanu o podstawie $10\text{ cm} \times 5\text{ cm}$ i wysokości $20\text{ cm}$. Sprawdź obliczeniami, ile dokładnie litrów soku mieści się w tym kartonie.'
 hint: 'Policz objętość w $\text{cm}^3$, a potem podziel przez $1000$ – albo od razu zamień wymiary na decymetry!'
+idea: 'Policz objętość w $\text{cm}^3$, a potem zamień ją na litry: $1\text{ l} = 1\text{ dm}^3 = 1000\text{ cm}^3$.'
 steps:
-  - label: 'Krok 1 – Obliczamy objętość kartonu w $\text{cm}^3$'
-    eq: 'V = 10 \cdot 5 \cdot 20 = 1000\text{ cm}^3'
-    op: 'Zamieniamy centymetry sześcienne na decymetry sześcienne (dzielimy przez $1000$)'
-    why: 'Jeden decymetr sześcienny to dokładnie $1000\text{ cm}^3$, a $1\text{ dm}^3$ to dokładnie $1\text{ litr}$.'
-  - label: 'Krok 2 – Przeliczamy na decymetry sześcienne i litry'
-    eq: '1000\text{ cm}^3 = 1\text{ dm}^3 = 1\text{ l}'
-    note: 'Sposób 2 (od razu w decymetrach): $1\text{ dm} \cdot 0{,}5\text{ dm} \cdot 2\text{ dm} = 1\text{ dm}^3 = 1\text{ l}$.'
-result: 'W kartonie mieści się dokładnie **$1\text{ litr}$** soku.'
+  - eq: 'V = 10 \cdot 5 \cdot 20 = 1000\text{ cm}^3'
+    op: 'Zamieniamy na decymetry sześcienne, czyli litry'
+final: '1000\text{ cm}^3 = 1\text{ dm}^3 = 1\text{ l}'
+result: 'W kartonie mieści się dokładnie **$1\text{ litr}$** soku. Można też od razu liczyć w decymetrach: $1\text{ dm} \cdot 0{,}5\text{ dm} \cdot 2\text{ dm} = 1\text{ dm}^3 = 1\text{ l}$.'
 ```
 
 ```reveal
 title: Zadanie 2 – podium dla zwycięzców (bryła złożona)
 prompt: 'Bartek projektuje drewniane podium sportowe złożone z trzech przylegających do siebie prostopadłościanów o głębokości $50\text{ cm}$. Każdy z trzech stopni ma szerokość $60\text{ cm}$, a ich wysokości wynoszą kolejno: $40\text{ cm}$ (2. miejsce), $60\text{ cm}$ (1. miejsce) i $20\text{ cm}$ (3. miejsce). Oblicz łączną objętość podium w $\text{dm}^3$.'
 hint: 'Zamień najpierw wszystkie wymiary z centymetrów na decymetry ($10\text{ cm} = 1\text{ dm}$), a potem policz objętość każdego z trzech prostopadłościanów i dodaj wyniki.'
+idea: 'Zamień wymiary na decymetry, policz objętość każdego z trzech stopni (to zwykłe prostopadłościany) i dodaj wyniki.'
 steps:
-  - label: 'Krok 1 – Zamieniamy wymiary z centymetrów na decymetry'
-    text: 'Głębokość to $5\text{ dm}$, szerokość każdego stopnia to $6\text{ dm}$, a wysokości stopni wynoszą kolejno $4\text{ dm}$, $6\text{ dm}$ oraz $2\text{ dm}$.'
+  - text: 'Głębokość to $5\text{ dm}$, szerokość każdego stopnia to $6\text{ dm}$, a wysokości stopni wynoszą kolejno $4\text{ dm}$, $6\text{ dm}$ oraz $2\text{ dm}$.'
     eq: '50\text{ cm} = 5\text{ dm}, \qquad 60\text{ cm} = 6\text{ dm}'
-    op: 'Obliczamy objętość każdego z trzech stopni osobno'
-    why: 'Każdy stopień jest prostopadłościanem, więc mnożymy szerokość, głębokość i wysokość.'
-  - label: 'Krok 2 – Objętości trzech stopni'
-    eq: '\begin{aligned} V_2 &= 6 \cdot 5 \cdot 4 = 120\text{ dm}^3 \\ V_1 &= 6 \cdot 5 \cdot 6 = 180\text{ dm}^3 \\ V_3 &= 6 \cdot 5 \cdot 2 = 60\text{ dm}^3 \end{aligned}'
-    op: 'Dodajemy objętości wszystkich trzech części'
-    why: 'Podium składa się z trzech przylegających bloków, więc jego łączna objętość to ich suma.'
-  - label: 'Krok 3 – Łączna objętość podium'
-    eq: 'V = 120 + 180 + 60 = 360\text{ dm}^3'
-    note: 'Sprytny skrót: podstawa każdego stopnia ma $6 \cdot 5 = 30\text{ dm}^2$, więc $30 \cdot (4 + 6 + 2) = 30 \cdot 12 = 360\text{ dm}^3$.'
-result: 'Łączna objętość podium wynosi **$360\text{ dm}^3$** (czyli $0{,}36\text{ m}^3$).'
+    op: 'Liczymy objętość każdego stopnia osobno'
+  - eq: '\begin{aligned} V_2 &= 6 \cdot 5 \cdot 4 = 120\text{ dm}^3 \\ V_1 &= 6 \cdot 5 \cdot 6 = 180\text{ dm}^3 \\ V_3 &= 6 \cdot 5 \cdot 2 = 60\text{ dm}^3 \end{aligned}'
+    op: 'Dodajemy objętości trzech stopni'
+final: 'V = 120 + 180 + 60 = 360\text{ dm}^3'
+result: 'Łączna objętość podium wynosi **$360\text{ dm}^3$** (czyli $0{,}36\text{ m}^3$). Sprytny skrót: podstawa każdego stopnia ma $6 \cdot 5 = 30\text{ dm}^2$, więc $30 \cdot (4 + 6 + 2) = 30 \cdot 12 = 360\text{ dm}^3$.'
 ```
 
 ```reveal
 title: Zadanie 3 – napełnianie basenu ogrodowego
 prompt: 'Basen ogrodowy ma kształt prostopadłościanu o długości $4\text{ m}$ i szerokości $2{,}5\text{ m}$. Nalewamy do niego wodę do głębokości $1{,}2\text{ m}$. Ile metrów sześciennych i ile litrów wody znajduje się w basenie?'
 hint: 'Pomnóż wymiary w metrach ($4 \cdot 2{,}5$ daje wygodną dziesiątkę!), a potem pamiętaj, że $1\text{ m}^3 = 1000\text{ l}$.'
-steps:
-  - label: 'Krok 1 – Zapisujemy iloczyn trzech wymiarów wody w metrach'
-    eq: 'V = 4 \cdot 2{,}5 \cdot 1{,}2'
-    op: 'Najpierw mnożymy wygodną parę $4 \cdot 2{,}5 = 10$'
-    why: 'Mnożenie przez $10$ pozwala potem błyskawicznie przesunąć przecinek w $1{,}2$.'
-  - label: 'Krok 2 – Objętość wody w metrach sześciennych'
-    eq: 'V = 10 \cdot 1{,}2 = 12\text{ m}^3'
-    op: 'Zamieniamy metry sześcienne na litry (mnożymy przez $1000$)'
-    why: 'W jednym metrze sześciennym mieści się dokładnie $1000$ litrów wody.'
-  - label: 'Krok 3 – Objętość wody w litrach'
-    eq: '12 \cdot 1000\text{ l} = 12\,000\text{ l}'
+parts:
+  - label: 'Ile metrów sześciennych wody jest w basenie?'
+    idea: 'Mnożymy trzy wymiary wody, zaczynając od wygodnej pary $4 \cdot 2{,}5 = 10$ – potem wystarczy przesunąć przecinek w $1{,}2$.'
+    steps:
+      - eq: 'V = 4 \cdot 2{,}5 \cdot 1{,}2'
+        op: 'Najpierw $4 \cdot 2{,}5 = 10$'
+    final: 'V = 10 \cdot 1{,}2 = 12\text{ m}^3'
+  - label: 'Ile to litrów?'
+    idea: 'W jednym metrze sześciennym mieści się dokładnie $1000$ litrów, więc mnożymy przez $1000$.'
+    final: '12 \cdot 1000\text{ l} = 12\,000\text{ l}'
 result: 'W basenie znajduje się **$12\text{ m}^3$**, czyli **$12\,000\text{ litrów}$** wody.'
 ```
 

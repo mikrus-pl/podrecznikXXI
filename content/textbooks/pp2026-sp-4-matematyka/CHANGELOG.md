@@ -6,6 +6,16 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.6.1] – 2026-11-30
+
+### Zmieniono
+- Rozwiązania krok po kroku w 71 lekcjach w nowym układzie: na górze zadanie z liczbami, „Sposób” jednym zdaniem, wiersze rachunku z krótkim opisem, co robimy, i „Wynik” na końcu; osobne podpunkty (a, b, c…) we własnych kartach, bez strzałek między nimi. Usunięte nagłówki kroków („Krok 1 – …”, „Podpunkt b) – …”), zdania „Przechodzimy do podpunktu…” i objaśnienia „Dlaczego tak?”, które powtarzały rachunek słowami (856 → 113). Rachunki i wyniki bez zmian (przeliczone automatycznie).
+
+### Poprawiono
+- „Skala i plan”: tytuł zadania zgodny z treścią – „guzik pod lupą” (było: „moneta”).
+- „Pole prostokąta”, zadanie 3a: jednostka po obu stronach równości (było `54 : 6 = 9 m`).
+- „Powtórka – miary”: szyk zdania „tym przez większą liczbę dzielimy”.
+
 ## [0.6.0] – 2026-11-30
 
 ### Zmieniono

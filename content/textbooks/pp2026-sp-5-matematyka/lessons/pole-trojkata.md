@@ -108,14 +108,12 @@ Załóżmy, że chcesz obliczyć pole trójkąta o podstawie $a = 14\text{ cm}$ 
 ```derivation
 title: 'Przykład 1 – skracanie przez $2$ przed mnożeniem'
 intro: 'Trójkąt ma podstawę $a = 14\text{ cm}$ i wysokość $h = 9\text{ cm}$.'
+idea: 'Zamiast liczyć duże mnożenie $14 \cdot 9$, najpierw podziel parzyste $14$ przez $2$.'
 steps:
-  - label: 'Krok 1 – Podstawienie do wzoru'
-    eq: 'P = \frac{14 \cdot 9}{2}'
-    op: 'Skracamy parzyste $14$ przez $2$'
-    why: 'Zamiast najpierw liczyć duże mnożenie $14 \cdot 9$, od razu dzielimy $14 : 2 = 7$.'
-  - label: 'Krok 2 – Mnożenie prostszych liczb'
-    eq: 'P = 7 \cdot 9 = 63\text{ cm}^2'
-result: 'Pole trójkąta wynosi **$63\text{ cm}^2$**.'
+  - eq: 'P = \frac{14 \cdot 9}{2}'
+    op: 'Skracamy $14$ przez $2$'
+  - eq: 'P = 7 \cdot 9 = 63\text{ cm}^2'
+final: 'P = 63\text{ cm}^2'
 ```
 
 A jeśli **obie** liczby są nieparzyste, np. $a = 5\text{ cm}$ i $h = 7\text{ cm}$? Wtedy mnożymy normalnie i dzielimy przez $2$, zapisując wynik jako ułamek dziesiętny lub liczbę mieszaną:
@@ -123,19 +121,12 @@ A jeśli **obie** liczby są nieparzyste, np. $a = 5\text{ cm}$ i $h = 7\text{ c
 ```derivation
 title: 'Przykład 2 – gdy obie liczby są nieparzyste'
 intro: 'Trójkąt ma podstawę $a = 5\text{ cm}$ i wysokość $h = 7\text{ cm}$.'
+idea: 'Ani $5$, ani $7$ nie dzieli się bez reszty przez $2$, więc najpierw mnożymy, a dopiero potem dzielimy iloczyn na pół.'
 steps:
-  - label: 'Krok 1 – Podstawienie do wzoru'
-    eq: 'P = \frac{5 \cdot 7}{2}'
-    op: 'Mnożymy licznik'
-    why: 'Ani $5$, ani $7$ nie dzieli się bez reszty przez $2$, więc najpierw obliczamy iloczyn w liczniku.'
-  - label: 'Krok 2 – Zapis w postaci ułamka'
-    eq: 'P = \frac{35}{2}\text{ cm}^2'
+  - eq: 'P = \frac{5 \cdot 7}{2} = \frac{35}{2}\text{ cm}^2'
     op: 'Dzielimy $35$ przez $2$'
     why: 'Połowa z $34$ to $17$, a połowa pozostałej jedynki to $0{,}5$ (czyli $\frac{1}{2}$).'
-  - label: 'Krok 3 – Wynik końcowy'
-    eq: 'P = 17{,}5\text{ cm}^2'
-    note: 'Wynik można też zapisać jako liczbę mieszaną: $17\frac{1}{2}\text{ cm}^2$.'
-result: 'Pole trójkąta wynosi **$17{,}5\text{ cm}^2$** (czyli $17\frac{1}{2}\text{ cm}^2$).'
+final: 'P = 17{,}5\text{ cm}^2 = 17\frac{1}{2}\text{ cm}^2'
 ```
 
 ### 2. Uwaga na przedłużenie boku w trójkącie rozwartokątnym!
@@ -203,22 +194,18 @@ Pola wycięła z papieru trójkątny żagiel o polu $30\text{ cm}^2$ i podstawie
 Najprostszy trik świata: **wróć w myślach do równoległoboku**! Skoro jeden trójkąt ma pole $30\text{ cm}^2$, to dwa takie trójkąty złożone razem (cały równoległobok) mają pole dwa razy większe:
 
 ```derivation
-title: 'Przykład – jak wyznaczyć wysokość żagla ze znanego pola?'
-intro: 'Trójkątny żagiel ma pole $P = 30\text{ cm}^2$ i podstawę $a = 12\text{ cm}$. Szukamy jego wysokości $h$.'
+title: 'Przykład – wysokość żagla ze znanego pola'
+intro: 'Trójkątny żagiel ma pole $P = 30\text{ cm}^2$ i podstawę $a = 12\text{ cm}$. Ile wynosi jego wysokość $h$?'
+idea: 'Dwa takie żagle tworzą równoległobok o dwa razy większym polu, z tą samą podstawą $12\text{ cm}$ i tą samą wysokością $h$. Wysokość to podwojone pole podzielone przez podstawę.'
 steps:
-  - label: 'Krok 1 – Podwojenie pola trójkąta'
-    text: 'Składamy w myślach dwa takie żagle w jeden równoległobok.'
-    eq: '2 \cdot 30\text{ cm}^2 = 60\text{ cm}^2'
-    op: 'Zapisujemy pole równoległoboku jako iloczyn podstawy i wysokości'
-    why: 'Równoległobok ma tę samą podstawę $a = 12\text{ cm}$ i tę samą wysokość $h$, a jego pole wynosi $a \cdot h$.'
-  - label: 'Krok 2 – Równanie z wysokością'
-    eq: '12\text{ cm} \cdot h = 60\text{ cm}^2'
-    op: 'Dzielimy podwojone pole przez znaną podstawę ($12\text{ cm}$)'
-    why: 'Dzielenie jako działanie odwrotne do mnożenia od razu wyznacza brakującą wysokość.'
-  - label: 'Krok 3 – Wyznaczenie wysokości'
-    eq: 'h = 60 : 12 = 5\text{ cm}'
+  - eq: '2 \cdot 30\text{ cm}^2 = 60\text{ cm}^2'
+    op: 'Pole równoległoboku to podstawa razy wysokość'
+  - eq: '12\text{ cm} \cdot h = 60\text{ cm}^2'
+    op: 'Dzielimy podwojone pole przez podstawę $12\text{ cm}$'
+    why: 'Brakujący czynnik iloczynu znajdujemy dzieleniem – to działanie odwrotne do mnożenia.'
+  - eq: 'h = 60 : 12 = 5\text{ cm}'
     note: 'Sprawdzenie: dla podstawy $12\text{ cm}$ i wysokości $5\text{ cm}$ otrzymujemy $\frac{12 \cdot 5}{2} = 30\text{ cm}^2$. Zgadza się!'
-result: 'Wysokość żagla wynosi **$5\text{ cm}$**.'
+final: 'h = 5\text{ cm}'
 ```
 
 ```callout
@@ -248,27 +235,24 @@ prompt: |
   a) Oblicz pole tego trójkąta.
   b) Oblicz długość wysokości opuszczonej na najdłuższy bok ($13\text{ cm}$) – wynik zapisz w postaci liczby mieszanej lub ułamka zwykłego.
 hint: 'W podpunkcie a użyj wyłącznie dwóch przyprostokątnych ($5\text{ cm}$ i $12\text{ cm}$). W podpunkcie b pamiętaj, że $P = \frac{13 \cdot h}{2}$ daje to samo pole!'
-steps:
-  - label: 'Podpunkt a) – Podstawienie przyprostokątnych do wzoru'
-    text: 'Przyprostokątne są do siebie prostopadłe, więc jedna jest podstawą, a druga wysokością.'
-    eq: 'P = \frac{5\text{ cm} \cdot 12\text{ cm}}{2}'
-    op: 'Skracamy $12$ przez $2$'
-    why: 'Liczba $12$ jest parzysta, więc dzielimy ją przez $2$ jeszcze przed mnożeniem.'
-  - label: 'Podpunkt a) – Pole trójkąta'
-    eq: 'P = 5 \cdot 6 = 30\text{ cm}^2'
-    op: 'Podwajamy pole, aby wyznaczyć wysokość na najdłuższy bok ($13\text{ cm}$)'
-    why: 'Dwa takie trójkąty tworzą równoległobok o podstawie $13\text{ cm}$ i polu dwa razy większym od $30\text{ cm}^2$.'
-  - label: 'Podpunkt b) – Podwojenie pola'
-    eq: '2 \cdot 30\text{ cm}^2 = 60\text{ cm}^2'
-    op: 'Dzielimy podwojone pole przez najdłuższy bok ($13\text{ cm}$)'
-    why: 'Ponieważ $60$ nie dzieli się bez reszty przez $13$, zapisujemy iloraz w postaci ułamka zwykłego.'
-  - label: 'Podpunkt b) – Wysokość jako ułamek niewłaściwy'
-    eq: 'h = \frac{60}{13}\text{ cm}'
-    op: 'Wyłączamy całości z ułamka'
-    why: 'Sprawdzamy, ile razy $13$ mieści się w $60$: $4 \cdot 13 = 52$, a reszta wynosi $60 - 52 = 8$.'
-  - label: 'Podpunkt b) – Zapis w postaci liczby mieszanej'
-    eq: 'h = 4\frac{8}{13}\text{ cm}'
-result: 'a) Pole trójkąta wynosi **$30\text{ cm}^2$**. b) Wysokość opuszczona na bok $13\text{ cm}$ ma długość **$4\frac{8}{13}\text{ cm}$** (czyli $\frac{60}{13}\text{ cm}$).'
+parts:
+  - label: 'a) Jakie pole ma trójkąt?'
+    idea: 'Boki $5\text{ cm}$ i $12\text{ cm}$ są do siebie prostopadłe, więc jeden jest podstawą, a drugi wysokością. Bok $13\text{ cm}$ do pola nie jest potrzebny.'
+    steps:
+      - eq: 'P = \frac{5\text{ cm} \cdot 12\text{ cm}}{2}'
+        op: 'Skracamy $12$ przez $2$'
+      - eq: 'P = 5 \cdot 6 = 30\text{ cm}^2'
+    final: 'P = 30\text{ cm}^2'
+  - label: 'b) Jaka jest wysokość opuszczona na bok $13\text{ cm}$?'
+    idea: 'Dwa takie trójkąty tworzą równoległobok o podstawie $13\text{ cm}$ i polu dwa razy większym niż $30\text{ cm}^2$. Wysokość to to pole podzielone przez $13$.'
+    steps:
+      - eq: '2 \cdot 30\text{ cm}^2 = 60\text{ cm}^2'
+        op: 'Dzielimy przez najdłuższy bok $13\text{ cm}$'
+        why: '$60$ nie dzieli się bez reszty przez $13$, więc iloraz zapisujemy jako ułamek zwykły.'
+      - eq: 'h = \frac{60}{13}\text{ cm}'
+        op: 'Wyłączamy całości z ułamka'
+        why: '$13$ mieści się w $60$ cztery razy: $4 \cdot 13 = 52$, a reszta to $60 - 52 = 8$.'
+    final: 'h = \frac{60}{13}\text{ cm} = 4\frac{8}{13}\text{ cm}'
 ```
 
 ```reveal
@@ -276,15 +260,12 @@ title: Zadanie 2 – żagiel w kształcie trójkąta rozwartokątnego
 prompt: |
   Pola rysuje model żagla w kształcie trójkąta rozwartokątnego. Dolny bok (podstawa) żagla ma $8\text{ cm}$. Aby narysować wysokość z górnego czubka żagla, Pola przedłużyła dolny bok o $3\text{ cm}$ w prawo i zmierzyła pionowy odcinek wysokości równy $10\text{ cm}$. Jakie jest pole tego żagla?
 hint: 'Uważaj na liczbę $3\text{ cm}$! Czy przedłużenie boku wchodzi w skład podstawy trójkąta?'
-intro: 'Przedłużenie długości $3\text{ cm}$ leży **poza** trójkątem, więc nie dodajemy go do podstawy! Do wzoru bierzemy tylko bok $a = 8\text{ cm}$ oraz wysokość $h = 10\text{ cm}$.'
+idea: 'Przedłużenie $3\text{ cm}$ leży **poza** trójkątem, więc nie dodajemy go do podstawy. Do wzoru bierzemy tylko bok $a = 8\text{ cm}$ i wysokość $h = 10\text{ cm}$.'
 steps:
-  - label: 'Krok 1 – Podstawienie podstawy i wysokości do wzoru'
-    eq: 'P = \frac{8\text{ cm} \cdot 10\text{ cm}}{2}'
+  - eq: 'P = \frac{8\text{ cm} \cdot 10\text{ cm}}{2}'
     op: 'Skracamy $8$ przez $2$'
-    why: 'Dzielimy parzysty czynnik $8$ przez $2$ przed mnożeniem, aby szybciej policzyć wynik w pamięci.'
-  - label: 'Krok 2 – Obliczenie pola żagla'
-    eq: 'P = 4 \cdot 10 = 40\text{ cm}^2'
-result: 'Pole żagla wynosi **$40\text{ cm}^2$**.'
+  - eq: 'P = 4 \cdot 10 = 40\text{ cm}^2'
+final: 'P = 40\text{ cm}^2'
 ```
 
 ```reveal
@@ -292,20 +273,16 @@ title: Zadanie 3 – szukamy podstawy trójkątnej rabatki
 prompt: |
   Trójkątna rabatka kwiatowa w szkolnym ogródku ma pole równe $18\text{ m}^2$, a jej wysokość wynosi $4{,}5\text{ m}$. Jaką długość ma podstawa tej rabatki?
 hint: 'Najpierw pomnóż pole trójkąta przez $2$ (żeby uzyskać pole całego równoległoboku), a potem podziel przez $4{,}5\text{ m}$.'
+idea: 'Dwie takie rabatki tworzą równoległobok o dwa razy większym polu. Jego podstawę dostaniesz, dzieląc to pole przez wysokość $4{,}5\text{ m}$.'
 steps:
-  - label: 'Krok 1 – Podwojenie pola trójkąta'
-    text: 'Dwie takie rabatki utworzyłyby równoległobok o polu dwa razy większym.'
-    eq: '2 \cdot 18\text{ m}^2 = 36\text{ m}^2'
-    op: 'Dzielimy podwojone pole przez wysokość ($4{,}5\text{ m}$)'
-    why: 'Aby wyznaczyć nieznaną podstawę z iloczynu $a \cdot 4{,}5 = 36$, dzielimy $36$ przez $4{,}5$.'
-  - label: 'Krok 2 – Zapis dzielenia przez ułamek dziesiętny'
-    eq: 'a = 36 : 4{,}5'
+  - eq: '2 \cdot 18\text{ m}^2 = 36\text{ m}^2'
+    op: 'Dzielimy podwojone pole przez wysokość'
+  - eq: 'a = 36 : 4{,}5'
     op: 'Przesuwamy przecinek o $1$ miejsce w prawo w obu liczbach'
-    why: 'Mnożąc obie liczby przez $10$, pozbywamy się przecinka w dzielniku bez zmiany wyniku dzielenia.'
-  - label: 'Krok 3 – Wyznaczenie podstawy rabatki'
-    eq: 'a = 360 : 45 = 8\text{ m}'
+    why: 'Mnożąc obie liczby przez $10$, pozbywamy się przecinka w dzielniku, a wynik dzielenia się nie zmienia.'
+  - eq: 'a = 360 : 45 = 8\text{ m}'
     note: 'Sprawdzenie: dla podstawy $8\text{ m}$ i wysokości $4{,}5\text{ m}$ otrzymujemy $\frac{8 \cdot 4{,}5}{2} = 18\text{ m}^2$. Idealnie!'
-result: 'Podstawa rabatki ma długość **$8\text{ m}$**.'
+final: 'a = 8\text{ m}'
 ```
 
 ## Sprawdź się

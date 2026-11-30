@@ -259,15 +259,12 @@ questions:
 title: Wyzwanie 1 – tajemnicza liczba z resztą
 prompt: 'Szukamy liczby większej niż 30 i mniejszej niż 40. Przy dzieleniu przez 5 daje resztę 3, a przy dzieleniu przez 2 daje resztę 1. Jaka to liczba?'
 hint: 'Wypisz najpierw liczby między 31 a 39, które dzielone przez 5 dają resztę 3, a potem wybierz tę nieparzystą.'
+idea: 'Do wielokrotności piątki między $30$ a $40$ ($30$ i $35$) dodaj resztę $3$. Z otrzymanych liczb wybierz tę, która przy dzieleniu przez $2$ daje resztę $1$.'
 steps:
-  - label: 'Krok 1 – Liczby między $30$ a $40$ z resztą $3$ z dzielenia przez $5$'
-    text: 'Do wielokrotności piątki ($30$ oraz $35$) dodajemy resztę $3$:'
-    eq: '\begin{aligned} 6 \cdot 5 + 3 &= 33 \\ 7 \cdot 5 + 3 &= 38 \end{aligned}'
-    op: 'Sprawdzamy drugi warunek – reszta $1$ przy dzieleniu przez $2$'
-    why: 'Liczba dająca resztę $1$ przy dzieleniu przez $2$ musi być nieparzysta.'
-  - label: 'Krok 2 – Wybór liczby nieparzystej'
-    text: 'Liczba $38$ jest parzysta ($38 : 2 = 19$ bez reszty), natomiast $33$ jest nieparzysta:'
-    eq: '33 : 2 = 16\text{ r. }1'
+  - eq: '\begin{aligned} 6 \cdot 5 + 3 &= 33 \\ 7 \cdot 5 + 3 &= 38 \end{aligned}'
+    op: 'Wybieramy liczbę nieparzystą'
+    why: 'Resztę $1$ przy dzieleniu przez $2$ dają tylko liczby nieparzyste. $38$ jest parzysta ($38 : 2 = 19$ bez reszty), a $33$ – nie.'
+final: '33 = 6 \cdot 5 + 3 = 16 \cdot 2 + 1'
 result: 'Tajemnicza liczba to **$33$**.'
 ```
 
@@ -285,48 +282,36 @@ intro: |
   **Błąd 1:** Igor pomnożył $4 \cdot 3$ przed dzieleniem $36 : 4$, a dzielenie i mnożenie wykonuje się **od lewej do prawej**.
 
   **Błąd 2:** Igor policzył $2^3$ jako $2 \cdot 3 = 6$, a trzecia potęga to $2 \cdot 2 \cdot 2 = 8$.
-
-  Sprawdźmy poprawne obliczenie krok po kroku:
+idea: 'Najpierw potęga, potem dzielenie i mnożenie po kolei od lewej do prawej, na końcu dodawanie.'
 steps:
-  - label: 'Krok 1 – Wyrażenie wyjściowe'
-    eq: '36 : 4 \cdot 3 + 2^3'
-    op: 'Obliczamy potęgę $2^3 = 8$'
-    why: 'Potęga $2^3$ to $2 \cdot 2 \cdot 2 = 8$, a w kolejności działań potęgowanie wykonujemy przed mnożeniem, dzieleniem i dodawaniem.'
-  - label: 'Krok 2 – Po potęgowaniu'
-    eq: '36 : 4 \cdot 3 + 8'
-    op: 'Wykonujemy dzielenie $36 : 4 = 9$'
-    why: 'Dzielenie i mnożenie są równorzędne, więc liczymy je od lewej do prawej.'
-  - label: 'Krok 3 – Po dzieleniu'
-    eq: '9 \cdot 3 + 8'
-    op: 'Wykonujemy mnożenie $9 \cdot 3 = 27$'
-    why: 'Mnożenie zawsze wykonujemy przed dodawaniem.'
-  - label: 'Krok 4 – Dodawanie na koniec'
-    eq: '27 + 8 = 35'
-result: 'Poprawna wartość wyrażenia wynosi **$35$**.'
+  - eq: '36 : 4 \cdot 3 + 2^3'
+    op: 'Liczymy potęgę: $2^3 = 2 \cdot 2 \cdot 2 = 8$'
+  - eq: '36 : 4 \cdot 3 + 8'
+    op: 'Dzielimy: $36 : 4 = 9$'
+    why: 'Dzielenie i mnożenie są równorzędne, więc liczymy je po kolei od lewej do prawej – a dzielenie stoi tu pierwsze.'
+  - eq: '9 \cdot 3 + 8'
+    op: 'Mnożymy: $9 \cdot 3 = 27$'
+  - eq: '27 + 8 = 35'
+final: '36 : 4 \cdot 3 + 2^3 = 35'
 ```
 
 ```reveal
 title: Wyzwanie 3 – dwa sklepy z sokami
 prompt: 'Na klasową uroczystość potrzeba **12 soków**. W sklepie „Jabłuszko” 1 sok kosztuje 5 zł i trwa promocja „3+1 gratis”. W sklepie „Gruszka” 4-pak soków kosztuje 16 zł (bez innych promocji). Gdzie zakup 12 soków wyjdzie taniej i o ile złotych?'
 hint: 'Policz najpierw koszt 4 soków w każdym sklepie, a potem pomnóż przez 3 (bo $3 \cdot 4 = 12$ soków).'
-steps:
-  - label: 'Krok 1 – Koszt 4 soków w sklepie „Jabłuszko”'
-    text: 'W promocji „3+1 gratis” za $4$ soki płacimy jak za $3$.'
-    eq: '3 \cdot 5\text{ zł} = 15\text{ zł}'
-    op: 'Mnożymy przez $3$, aby kupić $12$ soków'
-    why: 'Dwanaście soków to dokładnie $3$ zestawy po $4$ soki ($3 \cdot 4 = 12$).'
-  - label: 'Krok 2 – Koszt 12 soków w sklepie „Jabłuszko”'
-    eq: '3 \cdot 15\text{ zł} = 45\text{ zł}'
-    op: 'Obliczamy koszt $12$ soków w sklepie „Gruszka”'
-    why: 'Porównujemy łączny koszt tej samej liczby soków w obu sklepach.'
-  - label: 'Krok 3 – Koszt 12 soków w sklepie „Gruszka”'
-    text: 'Dwanaście soków to $3$ czteropaki po $16\text{ zł}$.'
-    eq: '3 \cdot 16\text{ zł} = 48\text{ zł}'
-    op: 'Odejmujemy mniejszą kwotę od większej'
-    why: 'Różnica pokaże, o ile złotych tańsze są zakupy w tańszym sklepie.'
-  - label: 'Krok 4 – Porównanie obu cen'
-    eq: '48\text{ zł} - 45\text{ zł} = 3\text{ zł}'
-result: 'Zakup w sklepie **„Jabłuszko”** jest tańszy o **$3\text{ zł}$** ($45\text{ zł}$ zamiast $48\text{ zł}$).'
+parts:
+  - label: 'Ile kosztuje 12 soków w „Jabłuszku”?'
+    idea: 'W promocji „3+1 gratis” za $4$ soki płacisz jak za $3$. Dwanaście soków to $3$ takie zestawy, bo $3 \cdot 4 = 12$.'
+    steps:
+      - eq: '3 \cdot 5\text{ zł} = 15\text{ zł}'
+        op: 'Trzy zestawy po $4$ soki'
+    final: '3 \cdot 15\text{ zł} = 45\text{ zł}'
+  - label: 'Ile kosztuje 12 soków w „Gruszce”?'
+    idea: 'Dwanaście soków to $3$ czteropaki po $16\text{ zł}$.'
+    final: '3 \cdot 16\text{ zł} = 48\text{ zł}'
+  - label: 'O ile taniej?'
+    final: '48\text{ zł} - 45\text{ zł} = 3\text{ zł}'
+result: 'Zakup w sklepie **„Jabłuszko”** jest tańszy o **$3\text{ zł}$**.'
 ```
 
 ## Podsumowanie

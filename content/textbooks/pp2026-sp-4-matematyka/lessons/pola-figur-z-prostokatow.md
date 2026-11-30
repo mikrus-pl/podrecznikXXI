@@ -121,18 +121,15 @@ Dużo szybciej zadziała strategia **dopełnij i odejmij**:
 ```derivation
 title: 'Przykład – pole ramki na zdjęcie'
 intro: 'Zewnętrzny prostokąt (zdjęcie razem z ramką) ma wymiary $15\text{ cm} \times 10\text{ cm}$, a samo zdjęcie w środku ma wymiary $11\text{ cm} \times 6\text{ cm}$.'
+idea: 'Policz pole dużego prostokąta razem z ramką i odejmij pole zdjęcia – zostanie sama ramka.'
 steps:
-  - label: 'Krok 1 – Pole dużego prostokąta (zdjęcie razem z ramką)'
-    eq: '15\text{ cm} \cdot 10\text{ cm} = 150\text{ cm}^2'
-    op: 'Obliczamy pole samego zdjęcia w środku'
-    why: 'Żeby została sama ramka, musimy wiedzieć, jak dużą część prostokąta zajmuje wycięty środek.'
-  - label: 'Krok 2 – Pole samego zdjęcia'
-    eq: '11\text{ cm} \cdot 6\text{ cm} = 66\text{ cm}^2'
-    op: 'Odejmujemy pole zdjęcia od pola dużego prostokąta'
-    why: 'Ramka to dokładnie ta część, która zostaje wokół zdjęcia po wycięciu środka.'
-  - label: 'Krok 3 – Pole samej ramki'
-    eq: '150\text{ cm}^2 - 66\text{ cm}^2 = 84\text{ cm}^2'
-result: 'Pole samej ramki wynosi **$84\text{ cm}^2$** – wystarczyły dwa mnożenia i jedno odejmowanie!'
+  - eq: '15\text{ cm} \cdot 10\text{ cm} = 150\text{ cm}^2'
+    op: 'Teraz pole samego zdjęcia'
+  - eq: '11\text{ cm} \cdot 6\text{ cm} = 66\text{ cm}^2'
+    op: 'Odejmujemy pole zdjęcia'
+  - eq: '150\text{ cm}^2 - 66\text{ cm}^2 = 84\text{ cm}^2'
+final: '\text{pole ramki} = 84\text{ cm}^2'
+result: 'Wystarczyły dwa mnożenia i jedno odejmowanie!'
 ```
 
 ## Uporządkuj plan działania
@@ -154,59 +151,45 @@ items:
 title: Zadanie 1 – litera T z kolorowego papieru
 prompt: 'Igor wyciął z kartonu literę T. Górny poziomy pasek ma szerokość 10 cm i wysokość 2 cm. Dolna pionowa „nóżka” doklejona pod spodem ma szerokość 4 cm i wysokość 7 cm. Jakie jest pole całej litery T?'
 hint: Litera T już naturalnie dzieli się na dwa prostokąty – górny pasek i dolną nóżkę. Sprawdź, czy nie nakładają się na siebie!
+idea: 'Litera T to dwa prostokąty: górny pasek i nóżka. Policz pole każdego z nich i dodaj.'
 steps:
-  - label: 'Krok 1 – Pole górnego paska'
-    eq: '10\text{ cm} \cdot 2\text{ cm} = 20\text{ cm}^2'
-    op: 'Obliczamy pole dolnej nóżki'
-    why: 'Litera T składa się z dwóch oddzielnych prostokątów, które nie nakładają się na siebie – liczymy pole każdego z osobna.'
-  - label: 'Krok 2 – Pole dolnej nóżki'
-    text: 'Nóżka jest doklejona pod spodem, bez nakładania.'
-    eq: '4\text{ cm} \cdot 7\text{ cm} = 28\text{ cm}^2'
-    op: 'Dodajemy pola obu prostokątów'
-    why: 'Gdy figura składa się z nienakładających się części, jej pole jest sumą pól tych części.'
-  - label: 'Krok 3 – Pole całej litery T'
-    eq: '20\text{ cm}^2 + 28\text{ cm}^2 = 48\text{ cm}^2'
-result: 'Pole całej litery T wynosi **$48\text{ cm}^2$**.'
+  - eq: '10\text{ cm} \cdot 2\text{ cm} = 20\text{ cm}^2'
+    op: 'Teraz pole nóżki'
+  - eq: '4\text{ cm} \cdot 7\text{ cm} = 28\text{ cm}^2'
+    op: 'Dodajemy pola obu części'
+    why: 'Nóżka jest doklejona pod spodem i nie nachodzi na pasek, więc żaden kawałek nie zostanie policzony dwa razy.'
+  - eq: '20\text{ cm}^2 + 28\text{ cm}^2 = 48\text{ cm}^2'
+final: '\text{pole litery T} = 48\text{ cm}^2'
 ```
 
 ```reveal
 title: Zadanie 2 – ścieżka wokół klombu
 prompt: 'Na środku kwadratowego placyku o boku 10 m znajduje się prostokątny klomb z kwiatami o wymiarach 6 m na 4 m. Resztę placyku wyłożono kostką brukową. Jakie pole ma nawierzchnia z kostki?'
 hint: Zastosuj metodę „duży prostokąt minus wycięty środek”.
+idea: 'Od pola całego placyku odejmij pole klombu – kostką wyłożono wszystko poza klombem.'
 steps:
-  - label: 'Krok 1 – Pole całego kwadratowego placyku'
-    eq: '10\text{ m} \cdot 10\text{ m} = 100\text{ m}^2'
-    op: 'Obliczamy pole prostokątnego klombu'
-    why: 'Klomb nie jest wyłożony kostką, więc jego pole trzeba będzie odjąć od pola całego placyku.'
-  - label: 'Krok 2 – Pole klombu z kwiatami'
-    eq: '6\text{ m} \cdot 4\text{ m} = 24\text{ m}^2'
-    op: 'Odejmujemy pole klombu od pola całego placyku'
-    why: 'Stosujemy strategię „dopełnij i odejmij” – z dużego kwadratu usuwamy wycięty środek.'
-  - label: 'Krok 3 – Pole nawierzchni z kostki'
-    eq: '100\text{ m}^2 - 24\text{ m}^2 = 76\text{ m}^2'
-result: 'Nawierzchnia z kostki brukowej ma pole **$76\text{ m}^2$**.'
+  - eq: '10\text{ m} \cdot 10\text{ m} = 100\text{ m}^2'
+    op: 'Teraz pole klombu'
+  - eq: '6\text{ m} \cdot 4\text{ m} = 24\text{ m}^2'
+    op: 'Odejmujemy pole klombu'
+  - eq: '100\text{ m}^2 - 24\text{ m}^2 = 76\text{ m}^2'
+final: '\text{pole kostki} = 76\text{ m}^2'
 ```
 
 ```reveal
 title: Zadanie 3 – ściana z oknem i drzwiami
 prompt: 'Malujemy prostokątną ścianę o szerokości 5 m i wysokości 3 m. Na ścianie jest prostokątne okno o wymiarach 2 m na 1 m oraz drzwi o wymiarach 1 m na 2 m. Ile metrów kwadratowych ściany trzeba pomalować?'
 hint: Oblicz pole całej ściany, a potem odejmij pola okna i drzwi, których oczywiście nie malujemy farbą do ścian!
+idea: 'Od pola całej ściany odejmij pola okna i drzwi – tych miejsc nie malujemy.'
 steps:
-  - label: 'Krok 1 – Pole całej ściany'
-    eq: '5\text{ m} \cdot 3\text{ m} = 15\text{ m}^2'
-    op: 'Obliczamy pole okna'
-    why: 'Okna i drzwi nie malujemy farbą do ścian, więc najpierw wyznaczamy ich pola, aby móc je odjąć.'
-  - label: 'Krok 2 – Pole okna'
-    eq: '2\text{ m} \cdot 1\text{ m} = 2\text{ m}^2'
-    op: 'Obliczamy pole drzwi'
-    why: 'Drzwi również odejmiemy od powierzchni całej ściany.'
-  - label: 'Krok 3 – Pole drzwi'
-    eq: '1\text{ m} \cdot 2\text{ m} = 2\text{ m}^2'
-    op: 'Odejmujemy pola okna i drzwi od pola całej ściany'
-    why: 'Zostaje wyłącznie ta powierzchnia, którą trzeba pokryć farbą.'
-  - label: 'Krok 4 – Powierzchnia do pomalowania'
-    eq: '15\text{ m}^2 - 2\text{ m}^2 - 2\text{ m}^2 = 11\text{ m}^2'
-result: 'Trzeba pomalować **$11\text{ m}^2$** ściany.'
+  - eq: '5\text{ m} \cdot 3\text{ m} = 15\text{ m}^2'
+    op: 'Teraz pole okna'
+  - eq: '2\text{ m} \cdot 1\text{ m} = 2\text{ m}^2'
+    op: 'Teraz pole drzwi'
+  - eq: '1\text{ m} \cdot 2\text{ m} = 2\text{ m}^2'
+    op: 'Odejmujemy pola okna i drzwi od pola ściany'
+  - eq: '15\text{ m}^2 - 2\text{ m}^2 - 2\text{ m}^2 = 11\text{ m}^2'
+final: '\text{do pomalowania} = 11\text{ m}^2'
 ```
 
 ## Sprawdź się

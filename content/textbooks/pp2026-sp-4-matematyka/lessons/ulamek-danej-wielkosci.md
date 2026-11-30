@@ -183,31 +183,29 @@ parts:
 ```
 
 ```derivation
-title: 'Przykład 1 – Kieszonkowe Igora (2/5 z 40 zł)'
+title: 'Przykład 1 – kieszonkowe Igora'
 intro: 'Igor ma $40\text{ zł}$ kieszonkowego i odłożył $\frac{2}{5}$ tej kwoty do skarbonki. Ile złotych odłożył?'
+task: '\frac{2}{5}\text{ z } 40\text{ zł}'
+idea: 'Podziel $40\text{ zł}$ na $5$ równych części – tyle, ile mówi mianownik – a potem weź $2$ takie części, bo tyle mówi licznik.'
 steps:
-  - label: 'Krok 1 – Jedna piąta kieszonkowego'
-    text: 'Dzielimy całą kwotę przez mianownik ($5$):'
-    eq: '40\text{ zł} : 5 = 8\text{ zł}'
-    op: 'Mnożymy jedną część przez licznik ($2$)'
-    why: 'Igor odłożył dwie piąte, czyli dwie takie same części po $8\text{ zł}$.'
-  - label: 'Krok 2 – Dwie piąte kieszonkowego'
-    eq: '2 \cdot 8\text{ zł} = 16\text{ zł}'
+  - eq: '40\text{ zł} : 5 = 8\text{ zł}'
+    op: 'Bierzemy $2$ takie części'
+  - eq: '2 \cdot 8\text{ zł} = 16\text{ zł}'
     note: 'Zostało mu jeszcze $40\text{ zł} - 16\text{ zł} = 24\text{ zł}$ (czyli $\frac{3}{5}$ kieszonkowego).'
+final: '\frac{2}{5}\text{ z } 40\text{ zł} = 16\text{ zł}'
 result: 'Igor odłożył do skarbonki **$16\text{ zł}$**.'
 ```
 
 ```derivation
-title: 'Przykład 2 – Klasa na kółku sportowym (5/8 z 24 uczniów)'
+title: 'Przykład 2 – klasa na kółku sportowym'
 intro: 'W klasie jest $24$ uczniów, z czego $\frac{5}{8}$ chodzi na kółko sportowe. Ile to osób?'
+task: '\frac{5}{8}\text{ z } 24'
+idea: 'Podziel $24$ uczniów na $8$ równych grup (mianownik), a potem weź $5$ takich grup (licznik).'
 steps:
-  - label: 'Krok 1 – Jedna ósma klasy'
-    text: 'Dzielimy liczbę uczniów przez mianownik ($8$):'
-    eq: '24 : 8 = 3'
-    op: 'Mnożymy jedną część przez licznik ($5$)'
-    why: 'Potrzebujemy pięciu ósmych, więc bierzemy pięć grup po $3$ osoby.'
-  - label: 'Krok 2 – Pięć ósmych klasy'
-    eq: '5 \cdot 3 = 15'
+  - eq: '24 : 8 = 3'
+    op: 'Bierzemy $5$ grup po $3$ osoby'
+  - eq: '5 \cdot 3 = 15'
+final: '\frac{5}{8}\text{ z } 24 = 15'
 result: 'Na kółko sportowe chodzi **$15$ osób**.'
 ```
 
@@ -345,54 +343,57 @@ prompt: |
   c) $\frac{3}{10}$ metra (w centymetrach),  
   d) $\frac{5}{12}$ doby (w godzinach).
 hint: 'Zamień najpierw każdą całość na mniejszą jednostkę: 1000 g, 60 min, 100 cm, 24 godz.'
-steps:
-  - label: 'Podpunkt a) – 2/5 kilograma (1000 g)'
-    text: 'Dzielimy $1000\text{ g}$ przez mianownik $5$, aby dostać jedną piątą:'
-    eq: '1000\text{ g} : 5 = 200\text{ g}'
-    op: 'Mnożymy jedną część przez licznik $2$'
-    why: 'Potrzebujemy dwóch piątych kilograma.'
-  - eq: '2 \cdot 200\text{ g} = 400\text{ g}'
-    op: 'Przechodzimy do podpunktu b) – zamieniamy godzinę na $60\text{ min}$'
-    why: 'Dzielimy $60\text{ min}$ przez mianownik $6$, aby znaleźć $\frac{1}{6}$ godziny.'
-  - label: 'Podpunkt b) – 5/6 godziny (60 min)'
-    eq: '60\text{ min} : 6 = 10\text{ min}'
-    op: 'Mnożymy wynik przez licznik $5$'
-    why: 'Obliczamy pięć szóstych godziny.'
-  - eq: '5 \cdot 10\text{ min} = 50\text{ min}'
-    op: 'Przechodzimy do podpunktu c) – zamieniamy metr na $100\text{ cm}$'
-    why: 'Dzielimy $100\text{ cm}$ na $10$ równych części.'
-  - label: 'Podpunkt c) – 3/10 metra (100 cm)'
-    eq: '100\text{ cm} : 10 = 10\text{ cm}'
-    op: 'Mnożymy wynik przez licznik $3$'
-    why: 'Obliczamy trzy dziesiąte metra.'
-  - eq: '3 \cdot 10\text{ cm} = 30\text{ cm}'
-    op: 'Przechodzimy do podpunktu d) – zamieniamy dobę na $24\text{ godz.}$'
-    why: 'Dzielimy $24\text{ godz.}$ na $12$ równych części.'
-  - label: 'Podpunkt d) – 5/12 doby (24 godz.)'
-    eq: '24\text{ godz.} : 12 = 2\text{ godz.}'
-    op: 'Mnożymy wynik przez licznik $5$'
-    why: 'Obliczamy pięć dwunastych doby.'
-  - eq: '5 \cdot 2\text{ godz.} = 10\text{ godz.}'
-result: '**Odpowiedź:** a) **$400\text{ g}$**, b) **$50\text{ min}$**, c) **$30\text{ cm}$**, d) **$10\text{ godz.}$**.'
+parts:
+  - label: 'a)'
+    task: '\frac{2}{5}\text{ z } 1000\text{ g}'
+    idea: '$1\text{ kg} = 1000\text{ g}$. Podziel $1000\text{ g}$ na $5$ równych części i weź $2$ z nich.'
+    steps:
+      - eq: '1000\text{ g} : 5 = 200\text{ g}'
+        op: 'Bierzemy $2$ części'
+      - eq: '2 \cdot 200\text{ g} = 400\text{ g}'
+    final: '\frac{2}{5}\text{ kg} = 400\text{ g}'
+  - label: 'b)'
+    task: '\frac{5}{6}\text{ z } 60\text{ min}'
+    idea: 'Godzina to $60\text{ min}$. Podziel je na $6$ równych części i weź $5$ z nich.'
+    steps:
+      - eq: '60\text{ min} : 6 = 10\text{ min}'
+        op: 'Bierzemy $5$ części'
+      - eq: '5 \cdot 10\text{ min} = 50\text{ min}'
+    final: '\frac{5}{6}\text{ godz.} = 50\text{ min}'
+  - label: 'c)'
+    task: '\frac{3}{10}\text{ z } 100\text{ cm}'
+    idea: '$1\text{ m} = 100\text{ cm}$. Podziel $100\text{ cm}$ na $10$ równych części i weź $3$ z nich.'
+    steps:
+      - eq: '100\text{ cm} : 10 = 10\text{ cm}'
+        op: 'Bierzemy $3$ części'
+      - eq: '3 \cdot 10\text{ cm} = 30\text{ cm}'
+    final: '\frac{3}{10}\text{ m} = 30\text{ cm}'
+  - label: 'd)'
+    task: '\frac{5}{12}\text{ z } 24\text{ godz.}'
+    idea: 'Doba ma $24\text{ godz.}$ Podziel je na $12$ równych części i weź $5$ z nich.'
+    steps:
+      - eq: '24\text{ godz.} : 12 = 2\text{ godz.}'
+        op: 'Bierzemy $5$ części'
+      - eq: '5 \cdot 2\text{ godz.} = 10\text{ godz.}'
+    final: '\frac{5}{12}\text{ doby} = 10\text{ godz.}'
 ```
 
 ```reveal
 title: Zadanie 2 – oszczędności Hani
 prompt: 'Hania zbiera na rolki, które kosztują $180$ zł. Uzbierała już $\frac{4}{9}$ tej kwoty. Ile złotych ma w skarbonce, a ile jeszcze jej brakuje?'
 hint: 'Oblicz $\frac{1}{9}$ ze 180 zł, potem pomnóż przez 4, a brakującą kwotę znajdź przez odejmowanie.'
-steps:
-  - label: 'Krok 1 – Jedna dziewiąta ceny rolek'
-    eq: '180\text{ zł} : 9 = 20\text{ zł}'
-    op: 'Mnożymy jedną część przez licznik $4$'
-    why: 'Hania uzbierała już cztery dziewiąte ceny rolek.'
-  - label: 'Krok 2 – Kwota w skarbonce Hani'
-    eq: '4 \cdot 20\text{ zł} = 80\text{ zł}'
-    op: 'Odejmujemy uzbieraną kwotę od ceny rolek ($180\text{ zł}$)'
-    why: 'Różnica powie nam dokładnie, ile złotych jeszcze brakuje Hani.'
-  - label: 'Krok 3 – Brakująca kwota'
-    eq: '180\text{ zł} - 80\text{ zł} = 100\text{ zł}'
-    note: 'Zauważ, że to dokładnie $\frac{5}{9}$ ceny rolek: $5 \cdot 20\text{ zł} = 100\text{ zł}$!'
-result: '**Odpowiedź:** Hania ma w skarbonce **$80\text{ zł}$**, a brakuje jej jeszcze **$100\text{ zł}$**.'
+parts:
+  - label: 'a) Ile Hania ma w skarbonce?'
+    task: '\frac{4}{9}\text{ z } 180\text{ zł}'
+    idea: 'Podziel cenę rolek na $9$ równych części i weź $4$ z nich.'
+    steps:
+      - eq: '180\text{ zł} : 9 = 20\text{ zł}'
+        op: 'Bierzemy $4$ części'
+    final: '4 \cdot 20\text{ zł} = 80\text{ zł}'
+  - label: 'b) Ile jej brakuje?'
+    idea: 'Od ceny rolek odejmij to, co Hania już uzbierała.'
+    final: '180\text{ zł} - 80\text{ zł} = 100\text{ zł}'
+result: 'Zauważ: brakuje dokładnie $\frac{5}{9}$ ceny rolek, bo $5 \cdot 20\text{ zł} = 100\text{ zł}$.'
 ```
 
 ```reveal

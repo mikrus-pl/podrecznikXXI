@@ -117,28 +117,24 @@ Co zrobić, kiedy widzisz napis **$2{,}4\text{ m}$** i chcesz powiedzieć, ile t
 Zastosuj prosty trik: **dopisz zero na końcu**, żeby mieć **dwie** cyfry po przecinku (bo w metrze jest $100$ centymetrów, a w złotówce $100$ groszy).
 
 ```derivation
-title: Przykład – Trik z dopisanym zerem przy powrocie do dwóch jednostek
+title: Przykład – trik z dopisanym zerem
 intro: 'Zamieńmy $2{,}4\text{ m}$ na metry i centymetry oraz $6{,}8\text{ zł}$ na złote i grosze.'
-steps:
-  - label: 'Przykład A – Długość $2{,}4\text{ m}$'
-    eq: '2{,}4\text{ m}'
-    op: 'Dopisujemy zero na końcu po przecinku'
-    why: 'W metrze jest $100$ centymetrów, więc potrzebujemy dokładnie dwóch cyfr po przecinku. Dopisanie zera na końcu nie zmienia wartości liczby.'
-  - eq: '2{,}40\text{ m}'
-    op: 'Odczytujemy całe metry i centymetry'
-    why: 'Przed przecinkiem stoją $2$ metry, a po przecinku liczba $40$, czyli $40$ centymetrów (nie $4$!).'
-  - eq: '2\text{ m }40\text{ cm}'
-    op: 'Sprawdzamy ten sam trik na kwocie $6{,}8\text{ zł}$'
-    why: 'W złotówce także jest $100$ groszy, więc zasada działa identycznie.'
-  - label: 'Przykład B – Kwota $6{,}8\text{ zł}$'
-    eq: '6{,}8\text{ zł}'
-    op: 'Dopisujemy zero na końcu po przecinku'
-    why: 'Dzięki temu od razu widzimy pełną dwucyfrową liczbę groszy.'
-  - eq: '6{,}80\text{ zł}'
-    op: 'Odczytujemy złote i grosze'
-    why: 'Przed przecinkiem jest $6$ złotych, a po przecinku $80$ groszy.'
-  - eq: '6\text{ zł }80\text{ gr}'
-result: 'Zatem $2{,}4\text{ m}$ to **$2\text{ m }40\text{ cm}$**, a $6{,}8\text{ zł}$ to **$6\text{ zł }80\text{ gr}$**.'
+parts:
+  - label: 'a)'
+    task: '2{,}4\text{ m}'
+    idea: 'W metrze jest $100\text{ cm}$, więc centymetry to dwie cyfry po przecinku. Dopisz zero na końcu – wartość liczby się nie zmienia – i odczytaj centymetry.'
+    steps:
+      - eq: '2{,}4\text{ m} = 2{,}40\text{ m}'
+        op: 'Odczytujemy metry i centymetry'
+        why: 'Po przecinku stoi teraz $40$ – to $40$ centymetrów, a nie $4$!'
+    final: '2{,}4\text{ m} = 2\text{ m }40\text{ cm}'
+  - label: 'b)'
+    task: '6{,}8\text{ zł}'
+    idea: 'W złotówce też jest $100\text{ gr}$ – dopisz zero i odczytaj grosze.'
+    steps:
+      - eq: '6{,}8\text{ zł} = 6{,}80\text{ zł}'
+        op: 'Odczytujemy złote i grosze'
+    final: '6{,}8\text{ zł} = 6\text{ zł }80\text{ gr}'
 ```
 
 A przy centymetrach i milimetrach wystarczy jedna cyfra po przecinku, bo $1\text{ cm} = 10\text{ mm}$:
@@ -169,59 +165,46 @@ pairs:
 title: Zadanie 1 – portfel Niny
 prompt: 'W portfelu Niny leżą: moneta 5 zł, moneta 2 zł, moneta 5 gr i moneta 2 gr. Zapisz całą tę kwotę w złotówkach za pomocą ułamka dziesiętnego.'
 hint: 'Policz osobno złotówki i osobno grosze. Pamiętaj, ile miejsc po przecinku zajmują grosze!'
+idea: 'Policz osobno złote i osobno grosze. Grosze zajmują zawsze dwa miejsca po przecinku.'
 steps:
-  - label: 'Krok 1 – Liczymy złotówki'
-    eq: '5\text{ zł} + 2\text{ zł} = 7\text{ zł}'
-    op: 'Dodajemy osobno grosze'
-    why: 'Osobne zsumowanie monet złotowych i groszowych pomaga uniknąć pomyłki.'
-  - label: 'Krok 2 – Liczymy grosze'
-    eq: '5\text{ gr} + 2\text{ gr} = 7\text{ gr}'
-    op: 'Zapisujemy całą kwotę z przecinkiem w złotówkach'
-    why: 'W złotówce jest $100$ groszy, więc grosze zawsze zajmują dwa miejsca po przecinku.'
-  - label: 'Krok 3 – Zapis z zerem pomocniczym'
-    eq: '7\text{ zł }7\text{ gr} = 7{,}07\text{ zł}'
-    note: 'Nie $7{,}7\text{ zł}$, bo $7{,}7\text{ zł}$ oznaczałoby $7\text{ zł }70\text{ gr}$!'
-result: 'W portfelu Niny jest **$7{,}07\text{ zł}$**.'
+  - eq: '5\text{ zł} + 2\text{ zł} = 7\text{ zł}'
+  - eq: '5\text{ gr} + 2\text{ gr} = 7\text{ gr}'
+    op: 'Zapisujemy całą kwotę z przecinkiem'
+    why: 'W złotówce jest $100$ groszy, więc grosze zajmują dwa miejsca po przecinku. $7\text{ gr}$ to jedna cyfra – przed nią wpisujemy zero.'
+final: '7\text{ zł }7\text{ gr} = 7{,}07\text{ zł}'
+result: 'W portfelu Niny jest **$7{,}07\text{ zł}$** – nie $7{,}7\text{ zł}$, bo $7{,}7\text{ zł}$ oznaczałoby $7\text{ zł }70\text{ gr}$!'
 ```
 
 ```reveal
 title: Zadanie 2 – wzrost rodzeństwa
 prompt: 'Wzrost trzech osób zapisano w różnych jednostkach: Maja ma $1\text{ m }38\text{ cm}$, Bartek ma $1{,}4\text{ m}$, a mały Antek ma $98\text{ cm}$. Zapisz wzrost każdego z nich w metrach i wskaż, kto jest najwyższy.'
 hint: 'W metrze jest 100 centymetrów, więc $98\text{ cm} = \frac{98}{100}\text{ m}$, a $1{,}4\text{ m} = 1{,}40\text{ m}$.'
-steps:
-  - label: 'Krok 1 – Wzrost Mai w metrach'
-    text: 'Maja ma $1\text{ m }38\text{ cm}$. Centymetry zajmują dwa miejsca po przecinku.'
-    eq: '1\text{ m }38\text{ cm} = 1{,}38\text{ m}'
-    op: 'Dopisujemy zero na końcu wzrostu Bartka'
-    why: 'Gdy wszystkie liczby mają dwie cyfry po przecinku, łatwiej je porównać.'
-  - label: 'Krok 2 – Wzrost Bartka z dwiema cyframi po przecinku'
-    eq: '1{,}4\text{ m} = 1{,}40\text{ m}'
-    note: 'To dokładnie $1\text{ m }40\text{ cm}$.'
-    op: 'Zamieniamy wzrost Antka z centymetrów na metry'
-    why: 'Antek ma $98\text{ cm}$, czyli mniej niż $1$ metr – przed przecinkiem stanie zero.'
-  - label: 'Krok 3 – Wzrost Antka w metrach'
-    eq: '98\text{ cm} = 0{,}98\text{ m}'
-    op: 'Porównujemy wszystkie trzy wzrosty'
-    why: 'Wszystkie wielkości są już wyrażone w metrach z dwiema cyframi po przecinku.'
-  - label: 'Krok 4 – Porównanie'
-    eq: '1{,}40\text{ m} > 1{,}38\text{ m} > 0{,}98\text{ m}'
-result: 'Wzrost rodzeństwa to: Maja **$1{,}38\text{ m}$**, Bartek **$1{,}4\text{ m}$** ($1{,}40\text{ m}$), Antek **$0{,}98\text{ m}$**. Najwyższy jest **Bartek**.'
+parts:
+  - label: 'a) Wzrost w metrach'
+    idea: 'W metrze jest $100\text{ cm}$, więc centymetry zajmują dwa miejsca po przecinku. U Bartka dopisz zero, a Antek ma mniej niż metr – przed przecinkiem stanie zero.'
+    steps:
+      - eq: '1\text{ m }38\text{ cm} = 1{,}38\text{ m}'
+      - eq: '1{,}4\text{ m} = 1{,}40\text{ m}'
+        note: 'To dokładnie $1\text{ m }40\text{ cm}$.'
+      - eq: '98\text{ cm} = 0{,}98\text{ m}'
+    final: '\text{Maja } 1{,}38\text{ m}; \quad \text{Bartek } 1{,}40\text{ m}; \quad \text{Antek } 0{,}98\text{ m}'
+  - label: 'b) Kto jest najwyższy?'
+    idea: 'Gdy wszystkie wzrosty mają dwie cyfry po przecinku, łatwo je porównać.'
+    final: '1{,}40\text{ m} > 1{,}38\text{ m} > 0{,}98\text{ m}'
+result: 'Najwyższy jest **Bartek** ($1{,}4\text{ m}$).'
 ```
 
 ```reveal
 title: Zadanie 3 – waga w sklepie owocowym
 prompt: 'Na wadze położono jabłko o masie $18\text{ dag }4\text{ g}$ oraz woreczek orzechów o masie $1\text{ kg }8\text{ dag}$. Zapisz masę jabłka w dekagramach, a masę orzechów w kilogramach.'
 hint: 'Pamiętaj: $1\text{ dag} = 10\text{ g}$ (jedno miejsce po przecinku), a $1\text{ kg} = 100\text{ dag}$ (dwa miejsca po przecinku).'
-steps:
-  - label: 'Krok 1 – Masa jabłka w dekagramach'
-    text: 'Ponieważ $1\text{ dag} = 10\text{ g}$, gramy zajmują **jedno** miejsce po przecinku.'
-    eq: '18\text{ dag }4\text{ g} = 18{,}4\text{ dag}'
-    op: 'Przechodzimy do masy orzechów w kilogramach'
-    why: 'W kilogramie jest $100$ dekagramów, więc dekagramy zajmują dwa miejsca po przecinku.'
-  - label: 'Krok 2 – Masa orzechów w kilogramach'
-    text: 'Liczba dekagramów ($8$) jest jednocyfrowa, więc na pierwszym miejscu po przecinku wpisujemy zero pomocnicze.'
-    eq: '1\text{ kg }8\text{ dag} = 1{,}08\text{ kg}'
-result: 'Jabłko waży **$18{,}4\text{ dag}$**, a woreczek orzechów **$1{,}08\text{ kg}$**.'
+parts:
+  - label: 'a) Jabłko w dekagramach'
+    idea: '$1\text{ dag} = 10\text{ g}$, więc gramy zajmują **jedno** miejsce po przecinku.'
+    final: '18\text{ dag }4\text{ g} = 18{,}4\text{ dag}'
+  - label: 'b) Orzechy w kilogramach'
+    idea: '$1\text{ kg} = 100\text{ dag}$, więc dekagramy zajmują **dwa** miejsca po przecinku. $8$ to jedna cyfra – na pierwszym miejscu po przecinku wpisujemy zero.'
+    final: '1\text{ kg }8\text{ dag} = 1{,}08\text{ kg}'
 ```
 
 ## Sprawdź się

@@ -131,20 +131,18 @@ text: 'Zanim zaczniesz dodawać długości boków, zawsze zamień je na **tę sa
 Wróćmy teraz do naszego prostokąta o bokach 2 dm i 5 cm:
 
 ```derivation
-title: 'Przykład – Obwód prostokąta z różnymi jednostkami (2 dm i 5 cm)'
-intro: 'Zanim dodamy długości boków, sprowadzamy oba wymiary do centymetrów.'
+title: 'Przykład – obwód prostokąta z różnymi jednostkami'
+task: '2 \cdot (2\text{ dm} + 5\text{ cm})'
+idea: 'Najpierw zamień $2\text{ dm}$ na centymetry – dodawać można tylko długości w tej samej jednostce. Potem dodaj dwa sąsiednie boki i pomnóż przez $2$.'
 steps:
-  - label: 'Krok 1 – Zamiana decymetrów na centymetry'
-    eq: '2\text{ dm} = 20\text{ cm}'
-    op: 'Obliczamy połowę obwodu (sumę dwóch sąsiednich boków)'
-    why: 'Oba boki mamy już w centymetrach, więc możemy je bezpiecznie dodać.'
-  - label: 'Krok 2 – Suma dwóch sąsiednich boków'
-    eq: '20\text{ cm} + 5\text{ cm} = 25\text{ cm}'
-    op: 'Mnożymy wynik przez $2$, aby uzyskać cały obwód'
-    why: 'Prostokąt ma dwie takie same pary boków – pół drogi razy $2$ daje pełne obejście.'
-  - label: 'Krok 3 – Cały obwód prostokąta'
-    eq: '2 \cdot 25\text{ cm} = 50\text{ cm}'
-result: 'Obwód prostokąta wynosi **$50\text{ cm}$** (czyli **$5\text{ dm}$**). Teraz wynik ma pełny sens!'
+  - eq: '2\text{ dm} = 20\text{ cm}'
+    op: 'Dodajemy dwa sąsiednie boki'
+  - eq: '20\text{ cm} + 5\text{ cm} = 25\text{ cm}'
+    op: 'Pół drogi razy $2$'
+    why: 'Prostokąt ma dwie jednakowe pary boków – druga połowa drogi dookoła jest taka sama jak pierwsza.'
+  - eq: '2 \cdot 25\text{ cm} = 50\text{ cm}'
+final: '\text{Obw} = 50\text{ cm} = 5\text{ dm}'
+result: 'Teraz wynik ma sens – boki dodaliśmy w tej samej jednostce.'
 ```
 
 ## W drugą stronę: znamy obwód, szukamy boku
@@ -208,22 +206,18 @@ Obwód jednego kafelka to $4 \cdot 4 = 16\text{ cm}$. Bardzo kusi, żeby dodać 
 Policzmy krok po kroku wymiary i obwód otrzymanego prostokąta:
 
 ```derivation
-title: 'Przykład – Obwód dwóch sklejonych kafelków o boku 4 cm'
-intro: 'Najpierw ustalamy długość i szerokość nowego prostokąta, a dopiero potem liczymy jego obwód.'
+title: 'Przykład – obwód dwóch sklejonych kafelków'
+intro: 'Dwa kwadratowe kafelki o boku $4\text{ cm}$ sklejamy bokami w prostokąt.'
+idea: 'Najpierw ustal wymiary nowego prostokąta: dłuższy bok to dwa boki kafelka ułożone w jednej linii, krótszy – jeden bok. Dopiero potem licz obwód.'
 steps:
-  - label: 'Krok 1 – Dłuższy bok nowego prostokąta'
-    text: 'Dwa boki kwadratów ułożyły się w jednej linii:'
-    eq: '4\text{ cm} + 4\text{ cm} = 8\text{ cm}'
-    note: 'Krótszy bok nadal wynosi $4\text{ cm}$.'
-    op: 'Obliczamy połowę obwodu nowego prostokąta'
-    why: 'Dodajemy jeden dłuższy i jeden krótszy bok.'
-  - label: 'Krok 2 – Suma dwóch sąsiednich boków'
-    eq: '8\text{ cm} + 4\text{ cm} = 12\text{ cm}'
-    op: 'Mnożymy wynik przez $2$'
-    why: 'Dwie jednakowe połowy drogi dają cały obwód prostokąta.'
-  - label: 'Krok 3 – Obwód prostokąta'
-    eq: '2 \cdot 12\text{ cm} = 24\text{ cm}'
-result: 'Obwód sklejonej figury to **$24\text{ cm}$** – dokładnie o dwa schowane boki ($2 \cdot 4\text{ cm} = 8\text{ cm}$) mniej niż suma obwodów osobnych kafelków!'
+  - eq: '4\text{ cm} + 4\text{ cm} = 8\text{ cm}'
+    note: 'Krótszy bok nadal ma $4\text{ cm}$.'
+    op: 'Dodajemy dłuższy i krótszy bok'
+  - eq: '8\text{ cm} + 4\text{ cm} = 12\text{ cm}'
+    op: 'Pół drogi razy $2$'
+  - eq: '2 \cdot 12\text{ cm} = 24\text{ cm}'
+final: '\text{Obw} = 2 \cdot (8\text{ cm} + 4\text{ cm}) = 24\text{ cm}'
+result: 'To dokładnie o dwa schowane boki ($2 \cdot 4\text{ cm} = 8\text{ cm}$) mniej niż suma obwodów osobnych kafelków!'
 ```
 
 ## Twoja kolej
@@ -245,17 +239,14 @@ items:
 title: Zadanie 1 – ogródek z furtką
 prompt: Działka ma kształt prostokąta o wymiarach 15 m na 9 m. Dziadek chce ją ogrodzić siatką, ale zostawia przerwę szerokości 2 m na furtkę. Ile metrów siatki musi kupić?
 hint: Policz najpierw cały obwód prostokąta, a potem odejmij szerokość furtki – tam siatki nie zakładamy.
+idea: 'Policz cały obwód działki, a potem odejmij $2\text{ m}$ – w miejscu furtki siatki nie zakładamy.'
 steps:
-  - label: 'Krok 1 – Połowa obwodu działki'
-    eq: '15\text{ m} + 9\text{ m} = 24\text{ m}'
-    op: 'Mnożymy wynik przez $2$, aby dostać cały obwód'
-    why: 'Prostokąt ma po dwa boki każdej długości.'
-  - label: 'Krok 2 – Cały obwód działki'
-    eq: '2 \cdot 24\text{ m} = 48\text{ m}'
-    op: 'Odejmujemy szerokość furtki ($2\text{ m}$)'
-    why: 'W miejscu furtki nie montujemy siatki ogrodzeniowej.'
-  - label: 'Krok 3 – Potrzebna długość siatki'
-    eq: '48\text{ m} - 2\text{ m} = 46\text{ m}'
+  - eq: '15\text{ m} + 9\text{ m} = 24\text{ m}'
+    op: 'Pół drogi razy $2$'
+  - eq: '2 \cdot 24\text{ m} = 48\text{ m}'
+    op: 'Odejmujemy szerokość furtki'
+  - eq: '48\text{ m} - 2\text{ m} = 46\text{ m}'
+final: '2 \cdot (15\text{ m} + 9\text{ m}) - 2\text{ m} = 46\text{ m}'
 result: 'Dziadek musi kupić **$46\text{ m}$** siatki.'
 ```
 
@@ -263,43 +254,30 @@ result: 'Dziadek musi kupić **$46\text{ m}$** siatki.'
 title: Zadanie 2 – trzy kafelki w rzędzie
 prompt: Filip ułożył w jednym rzędzie trzy jednakowe kwadraty o boku 5 cm, tak aby stykały się bokami. Jaki jest obwód otrzymanego długiego prostokąta?
 hint: Jakie wymiary ma nowy prostokąt? Policz jego długość i szerokość!
+idea: 'Ustal wymiary nowego prostokąta: dłuższy bok to trzy boki kwadratu ułożone obok siebie, krótszy – jeden bok. Potem dodaj dwa sąsiednie boki i pomnóż przez $2$.'
 steps:
-  - label: 'Krok 1 – Długość dłuższego boku prostokąta'
-    text: 'Dłuższy bok składa się z trzech boków kwadratu ułożonych obok siebie:'
-    eq: '3 \cdot 5\text{ cm} = 15\text{ cm}'
-    note: 'Krótszy bok pozostaje taki sam jak bok kwadratu: $5\text{ cm}$.'
-    op: 'Dodajemy dłuższy i krótszy bok (połowa obwodu)'
-    why: 'Pół drogi dookoła prostokąta to suma dwóch sąsiednich boków.'
-  - label: 'Krok 2 – Połowa obwodu'
-    eq: '15\text{ cm} + 5\text{ cm} = 20\text{ cm}'
-    op: 'Mnożymy przez $2$, żeby obejść całą figurę'
-    why: 'Druga połowa spaceru ma dokładnie taką samą długość.'
-  - label: 'Krok 3 – Cały obwód prostokąta'
-    eq: '2 \cdot 20\text{ cm} = 40\text{ cm}'
-result: 'Obwód otrzymanego prostokąta wynosi **$40\text{ cm}$**.'
+  - eq: '3 \cdot 5\text{ cm} = 15\text{ cm}'
+    note: 'Krótszy bok ma tyle, co bok kwadratu: $5\text{ cm}$.'
+    op: 'Dodajemy dłuższy i krótszy bok'
+  - eq: '15\text{ cm} + 5\text{ cm} = 20\text{ cm}'
+    op: 'Pół drogi razy $2$'
+  - eq: '2 \cdot 20\text{ cm} = 40\text{ cm}'
+final: '\text{Obw} = 2 \cdot (15\text{ cm} + 5\text{ cm}) = 40\text{ cm}'
 ```
 
 ```reveal
 title: Zadanie 3 – brakujący bok trójkąta
 prompt: Obwód trójkąta wynosi 2 dm. Jeden z boków ma 7 cm, a drugi 55 mm. Jaką długość ma trzeci bok tego trójkąta?
 hint: Zamień wszystkie trzy długości na milimetry, zanim zaczniesz odejmować.
+idea: 'Zamień wszystkie długości na milimetry. Potem od obwodu odejmij sumę dwóch znanych boków.'
 steps:
-  - label: 'Krok 1 – Zamiana długości na milimetry'
-    eq: '2\text{ dm} = 200\text{ mm} \qquad \text{oraz} \qquad 7\text{ cm} = 70\text{ mm}'
-    note: 'Drugi bok ($55\text{ mm}$) jest już podany w milimetrach.'
-    op: 'Dodajemy długości dwóch znanych boków'
-    why: 'Wszystkie wymiary są w milimetrach – obliczamy, ile łącznie mają dwa znane boki.'
-  - label: 'Krok 2 – Suma dwóch znanych boków'
-    eq: '70\text{ mm} + 55\text{ mm} = 125\text{ mm}'
-    op: 'Odejmujemy tę sumę od całego obwodu ($200\text{ mm}$)'
-    why: 'Brakujący trzeci bok to to, czego brakuje dwóm znanym bokom do całego obwodu.'
-  - label: 'Krok 3 – Długość trzeciego boku'
-    eq: '200\text{ mm} - 125\text{ mm} = 75\text{ mm}'
-    op: 'Możemy zapisać wynik również w centymetrach i milimetrach'
-    why: 'Ponieważ $10\text{ mm} = 1\text{ cm}$, w $75\text{ mm}$ mieści się $7\text{ cm}$ i zostaje $5\text{ mm}$.'
-  - label: 'Krok 4 – Zapis w centymetrach i milimetrach'
-    eq: '75\text{ mm} = 7\text{ cm } 5\text{ mm}'
-result: 'Trzeci bok trójkąta ma długość **$75\text{ mm}$**, czyli **$7\text{ cm } 5\text{ mm}$**.'
+  - eq: '2\text{ dm} = 200\text{ mm} \qquad \text{oraz} \qquad 7\text{ cm} = 70\text{ mm}'
+    op: 'Dodajemy dwa znane boki'
+  - eq: '70\text{ mm} + 55\text{ mm} = 125\text{ mm}'
+    op: 'Odejmujemy tę sumę od obwodu'
+    why: 'Obwód to suma wszystkich trzech boków. Gdy zabierzemy z niego dwa znane boki, zostanie trzeci.'
+  - eq: '200\text{ mm} - 125\text{ mm} = 75\text{ mm}'
+final: '\text{trzeci bok} = 75\text{ mm} = 7\text{ cm } 5\text{ mm}'
 ```
 
 ## Sprawdź się

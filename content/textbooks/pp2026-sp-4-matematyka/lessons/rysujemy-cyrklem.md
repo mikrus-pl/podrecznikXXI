@@ -234,30 +234,24 @@ items:
 title: Zadanie 1 – pudełko na pizzę
 prompt: Pizzeria piecze okrągłą pizzę o promieniu 16 cm i pakuje ją w kwadratowe pudełko, w którym pizza dotyka wszystkich czterech ścianek. Jaki jest bok tego pudełka i ile wynosi jego obwód?
 hint: Szerokość całej pizzy od brzegu do brzegu to jej średnica!
-steps:
-  - label: 'Krok 1 – Obliczamy średnicę pizzy (bok pudełka)'
-    text: 'Szerokość pizzy to jej średnica $d$, czyli dwa promienie.'
-    eq: '2 \cdot 16\text{ cm} = 32\text{ cm}'
-    op: 'Obliczamy obwód kwadratowego pudełka'
-    why: 'Pizza dotyka wszystkich czterech ścianek, więc bok kwadratowego pudełka ma długość $32\text{ cm}$, a kwadrat ma $4$ równe boki.'
-  - label: 'Krok 2 – Obliczamy obwód pudełka'
-    eq: '4 \cdot 32\text{ cm} = 128\text{ cm}'
-result: 'Bok pudełka ma długość **$32\text{ cm}$**, a jego obwód wynosi **$128\text{ cm}$**.'
+parts:
+  - label: 'a) Jaki jest bok pudełka?'
+    idea: 'Pizza dotyka wszystkich czterech ścianek, więc bok pudełka jest równy szerokości pizzy, czyli jej średnicy. Średnica to dwa promienie.'
+    final: '2 \cdot 16\text{ cm} = 32\text{ cm}'
+  - label: 'b) Ile wynosi obwód pudełka?'
+    idea: 'Pudełko jest kwadratem, a kwadrat ma $4$ równe boki po $32\text{ cm}$.'
+    final: '4 \cdot 32\text{ cm} = 128\text{ cm}'
 ```
 
 ```reveal
 title: Zadanie 2 – dwa stykające się okręgi
 prompt: Emilia narysowała dwa okręgi, które dotykają się zewnętrznymi brzegami dokładnie w jednym punkcie (jak koła okularów). Pierwszy ma środek $A$ i promień 3 cm, a drugi ma środek $B$ i średnicę 8 cm. Jaka jest odległość między środkami $A$ i $B$?
 hint: Aby dojść od środka $A$ do środka $B$, przechodzisz najpierw przez promień pierwszego okręgu do punktu styku, a potem przez promień drugiego okręgu!
+idea: 'Od środka $A$ do punktu styku jest jeden promień, a od punktu styku do środka $B$ – drugi. Odległość środków to suma promieni. Drugi promień to połowa średnicy.'
 steps:
-  - label: 'Krok 1 – Promień drugiego okręgu ($r_2$)'
-    text: 'Pierwszy okrąg ma promień $r_1 = 3\text{ cm}$. Dla drugiego znamy średnicę $8\text{ cm}$, więc dzielimy ją przez $2$.'
-    eq: '8\text{ cm} : 2 = 4\text{ cm}'
-    op: 'Dodajemy oba promienie'
-    why: 'Droga od środka $A$ do punktu styku ma długość $r_1$, a od punktu styku do środka $B$ ma długość $r_2$.'
-  - label: 'Krok 2 – Odległość między środkami $A$ i $B$'
-    eq: '3\text{ cm} + 4\text{ cm} = 7\text{ cm}'
-result: 'Odległość między środkami $A$ i $B$ wynosi **$7\text{ cm}$**.'
+  - eq: '8\text{ cm} : 2 = 4\text{ cm}'
+    op: 'Dodajemy oba promienie: $3\text{ cm}$ i $4\text{ cm}$'
+final: '3\text{ cm} + 4\text{ cm} = 7\text{ cm}'
 ```
 
 ```reveal

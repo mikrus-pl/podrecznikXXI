@@ -74,22 +74,17 @@ Podobnie działa **podwajanie przy mnożeniu przez 4 i 8**:
 - Aby pomnożyć przez **8**, podwój liczbę **trzy razy**. Zobacz, jak łatwo policzyć w pamięci $8 \cdot 13$:
 
 ```derivation
-title: 'Przykład – Mnożenie przez 8 za pomocą potrójnego podwajania'
-intro: 'Obliczmy w pamięci $8 \cdot 13$, zamieniając mnożenie przez $8$ na trzy proste podwojenia.'
+title: 'Przykład – mnożenie przez 8 przez trzy podwojenia'
+task: '8 \cdot 13'
+idea: 'Razy $8$ to trzy razy podwoić, bo $8 = 2 \cdot 2 \cdot 2$.'
 steps:
-  - label: 'Krok 1 – Pierwsze podwojenie (razy 2)'
-    eq: '2 \cdot 13 = 26'
-    op: 'Podwajamy wynik po raz drugi'
-    why: 'Dwa podwojenia dają mnożenie przez $4$, bo $2 \cdot 2 = 4$.'
-  - label: 'Krok 2 – Drugie podwojenie (razy 4)'
-    eq: '2 \cdot 26 = 52'
+  - eq: '2 \cdot 13 = 26'
+    op: 'Podwajamy jeszcze raz'
+  - eq: '2 \cdot 26 = 52'
     note: 'To wynik dla $4 \cdot 13$.'
-    op: 'Podwajamy wynik po raz trzeci'
-    why: 'Trzy podwojenia dają mnożenie przez $8$, bo $2 \cdot 2 \cdot 2 = 8$.'
-  - label: 'Krok 3 – Trzecie podwojenie (razy 8)'
-    eq: '2 \cdot 52 = 104'
-    note: 'To wynik dla $8 \cdot 13$.'
-result: 'Potrójne podwojenie daje $8 \cdot 13 = \mathbf{104}$.'
+    op: 'Podwajamy po raz trzeci'
+  - eq: '2 \cdot 52 = 104'
+final: '8 \cdot 13 = 104'
 ```
 
 ## Pomocni sąsiedzi w tabliczce mnożenia
@@ -101,20 +96,17 @@ Nawet gdy zapomnisz jakiś iloczyn z tabliczki mnożenia albo dostaniesz większ
 - **Bliski sąsiad**: nie pamiętasz $7 \cdot 8$? Pamiętasz $7 \cdot 7 = 49$, więc dodaj jeszcze jedną siódemkę: $49 + 7 = \mathbf{56}$.
 
 ```derivation
-title: 'Przykład – Mnożenie przez 9 bez wysiłku (9 · 14)'
-intro: 'Zamiast mnożyć $14$ przez $9$, weźmy $10$ czternastek i odejmijmy jedną.'
+title: 'Przykład – mnożenie przez 9 bez wysiłku'
+task: '9 \cdot 14'
+idea: 'Dziewięć czternastek to dziesięć czternastek bez jednej: policz $10 \cdot 14$ – wystarczy dopisać zero – i odejmij $14$.'
 steps:
-  - label: 'Krok 1 – Zastąpienie dziewiątki przez 10 − 1'
-    eq: '9 \cdot 14 = 10 \cdot 14 - 14'
-    op: 'Obliczamy łatwy iloczyn $10 \cdot 14$'
-    why: 'Mnożenie przez $10$ jest błyskawiczne – wystarczy dopisać zero na końcu liczby $14$.'
-  - label: 'Krok 2 – Odjęcie jednej czternastki'
-    eq: '9 \cdot 14 = 140 - 14'
-    op: 'Odejmujemy $14$ od $140$'
-    why: 'W pamięci możemy najpierw odjąć $10$ (zostaje $130$), a potem jeszcze $4$ (zostaje $126$).'
-  - label: 'Krok 3 – Wynik'
-    eq: '9 \cdot 14 = 126'
-result: 'Dziewięć czternastek to **$126$**.'
+  - eq: '9 \cdot 14 = 10 \cdot 14 - 14'
+    op: 'Mnożymy przez $10$'
+  - eq: '10 \cdot 14 - 14 = 140 - 14'
+    op: 'Odejmujemy $14$'
+  - eq: '140 - 14 = 126'
+    note: 'W pamięci: najpierw odejmij $10$ (zostaje $130$), a potem jeszcze $4$ (zostaje $126$).'
+final: '9 \cdot 14 = 126'
 ```
 
 ```callout
@@ -179,25 +171,24 @@ done: Łatwe!
 Możesz też czasem **dzielić na dwa kroki**. Jeśli dzielnik da się rozłożyć na iloczyn mniejszych liczb (np. $4 = 2 \cdot 2$ albo $6 = 2 \cdot 3$), dzielimy po kolei przez każdy z tych czynników:
 
 ```derivation
-title: 'Przykłady – Dzielenie krok po kroku (84 : 4 oraz 96 : 6)'
+title: 'Przykłady – dzielenie krok po kroku'
 intro: 'Rozkładamy dzielnik na prosty iloczyn i dzielimy po kolei.'
-steps:
-  - label: 'Przykład 1 – Dzielenie 84 : 4 (ponieważ 4 = 2 · 2)'
-    text: 'Najpierw dzielimy $84$ przez $2$:'
-    eq: '84 : 2 = 42'
-    op: 'Dzielimy otrzymany wynik przez $2$ po raz drugi'
-    why: 'Dwukrotne podzielenie przez $2$ daje dokładnie taki sam wynik jak jednorazowe podzielenie przez $4$.'
-  - eq: '42 : 2 = 21'
-    note: 'Zatem $84 : 4 = 21$.'
-    op: 'Sprawdźmy podobną sztuczkę dla $96 : 6$'
-    why: 'Ponieważ $6 = 2 \cdot 3$, możemy podzielić najpierw przez $2$, a potem przez $3$.'
-  - label: 'Przykład 2 – Dzielenie 96 : 6 (ponieważ 6 = 2 · 3)'
-    text: 'Najpierw bierzemy połowę liczby $96$:'
-    eq: '96 : 2 = 48'
-    op: 'Dzielimy otrzymany wynik przez $3$'
-    why: 'Liczba $48$ jest już mniejsza i łatwiej ją podzielić przez $3$ ($30 : 3 = 10$ i $18 : 3 = 6$).'
-  - eq: '48 : 3 = 16'
-result: 'Otrzymujemy $84 : 4 = \mathbf{21}$ oraz $96 : 6 = \mathbf{16}$.'
+parts:
+  - task: '84 : 4'
+    idea: 'Dzielenie przez $4$ to dwa razy dzielenie przez $2$, bo $4 = 2 \cdot 2$.'
+    steps:
+      - eq: '84 : 2 = 42'
+        op: 'Dzielimy przez $2$ jeszcze raz'
+      - eq: '42 : 2 = 21'
+    final: '84 : 4 = 21'
+  - task: '96 : 6'
+    idea: 'Ponieważ $6 = 2 \cdot 3$, podziel najpierw przez $2$, a potem przez $3$.'
+    steps:
+      - eq: '96 : 2 = 48'
+        op: 'Dzielimy przez $3$'
+        why: 'Liczba $48$ jest już mniejsza i łatwo ją podzielić przez $3$ po kawałku: $30 : 3 = 10$ i $18 : 3 = 6$.'
+      - eq: '48 : 3 = 16'
+    final: '96 : 6 = 16'
 ```
 
 ```callout
@@ -235,66 +226,63 @@ items:
 title: Zadanie 1 – mnożenie i dzielenie na skróty
 prompt: 'Policz w pamięci i opisz swój sposób: a) $4 \cdot 23$, b) $14 \cdot 5$, c) $98 : 7$, d) $108 : 9$.'
 hint: 'W a) podwój dwa razy, w b) pomnóż przez 10 i weź połowę, w c) rozbij 98 na $70 + 28$, w d) rozbij 108 na $90 + 18$.'
-steps:
-  - label: 'Podpunkt a) – Podwajamy dwa razy (4 · 23)'
-    eq: '2 \cdot 23 = 46'
-    op: 'Podwajamy wynik po raz drugi'
-    why: 'Dwa podwojenia zastępują mnożenie przez $4$.'
-  - eq: '2 \cdot 46 = 92'
-    note: 'Zatem $4 \cdot 23 = 92$.'
-    op: 'Przechodzimy do podpunktu b) – mnożenie przez $5$'
-    why: 'Mnożenie przez $5$ to połowa mnożenia przez $10$.'
-  - label: 'Podpunkt b) – Razy 10 i na pół (14 · 5)'
-    eq: '14 \cdot 10 = 140'
-    op: 'Dzielimy otrzymany wynik przez $2$'
-    why: 'Liczba $5$ jest dwa razy mniejsza od $10$, więc wynik też musi być dwa razy mniejszy.'
-  - eq: '140 : 2 = 70'
-    note: 'Zatem $14 \cdot 5 = 70$.'
-    op: 'Przechodzimy do podpunktu c) – rozbijamy dzielną $98$'
-    why: 'Szukamy okrągłej wielokrotności siódemki ($70$) i dopisujemy resztę ($28$).'
-  - label: 'Podpunkt c) – Rozbicie dzielnej (98 : 7)'
-    eq: '98 : 7 = 70 : 7 + 28 : 7'
-    op: 'Dzielimy oba składniki osobno przez $7$'
-    why: 'Oba dzielenia ($70 : 7 = 10$ oraz $28 : 7 = 4$) znamy od razu z tabliczki mnożenia.'
-  - eq: '98 : 7 = 10 + 4'
-    op: 'Dodajemy oba ilorazy'
-    why: 'Składamy wynik z dwóch prostych części.'
-  - eq: '98 : 7 = 14'
-    op: 'Przechodzimy do podpunktu d) – rozbijamy dzielną $108$'
-    why: 'Liczbę $108$ najłatwiej rozbić na $90 + 18$, bo obie części dzielą się przez $9$.'
-  - label: 'Podpunkt d) – Rozbicie dzielnej (108 : 9)'
-    eq: '108 : 9 = 90 : 9 + 18 : 9'
-    op: 'Dzielimy oba składniki osobno przez $9$'
-    why: 'Mamy $90 : 9 = 10$ oraz $18 : 9 = 2$.'
-  - eq: '108 : 9 = 10 + 2'
-    op: 'Dodajemy oba ilorazy'
-    why: 'Łączymy oba wyniki pośrednie w ostateczny iloraz.'
-  - eq: '108 : 9 = 12'
-result: 'Wyniki: a) **$92$**, b) **$70$**, c) **$14$**, d) **$12$**.'
+parts:
+  - label: 'a)'
+    task: '4 \cdot 23'
+    idea: 'Razy $4$ to dwa razy podwoić, bo $4 = 2 \cdot 2$.'
+    steps:
+      - eq: '2 \cdot 23 = 46'
+        op: 'Podwajamy jeszcze raz'
+      - eq: '2 \cdot 46 = 92'
+    final: '4 \cdot 23 = 92'
+  - label: 'b)'
+    task: '14 \cdot 5'
+    idea: 'Zamiast razy $5$ policz razy $10$, a potem weź połowę – bo $5$ to połowa z $10$.'
+    steps:
+      - eq: '14 \cdot 10 = 140'
+        op: 'Bierzemy połowę'
+        why: 'Pomnożyliśmy przez $10$, a $10$ to dwa razy więcej niż $5$. Wynik też wyszedł dwa razy za duży, dlatego dzielimy go na pół.'
+      - eq: '140 : 2 = 70'
+    final: '14 \cdot 5 = 70'
+  - label: 'c)'
+    task: '98 : 7'
+    idea: 'Rozbij $98$ na dwie liczby, które łatwo podzielić przez $7$: $70$ i $28$.'
+    steps:
+      - eq: '98 : 7 = 70 : 7 + 28 : 7'
+        op: 'Dzielimy każdą część osobno'
+        why: 'Obie części są w tabliczce mnożenia: $7 \cdot 10 = 70$ i $7 \cdot 4 = 28$.'
+      - eq: '70 : 7 + 28 : 7 = 10 + 4 = 14'
+    final: '98 : 7 = 14'
+  - label: 'd)'
+    task: '108 : 9'
+    idea: 'Rozbij $108$ na $90$ i $18$ – obie liczby łatwo podzielić przez $9$.'
+    steps:
+      - eq: '108 : 9 = 90 : 9 + 18 : 9'
+        op: 'Dzielimy każdą część osobno'
+      - eq: '90 : 9 + 18 : 9 = 10 + 2 = 12'
+    final: '108 : 9 = 12'
 ```
 
 ```reveal
 title: Zadanie 2 – wykryj błąd
 prompt: 'Bartek chciał policzyć w pamięci $72 : 8$. Rozbił dzielnik 8 na $4 + 4$, policzył $72 : 4 = 18$ i dodał $18 + 18 = 36$. Wyjaśnij, na czym polega błąd i podaj poprawny sprytny sposób.'
 hint: 'Sprawdź wynik mnożeniem: czy $36 \cdot 8 = 72$? Jak inaczej rozłożyć 8 na iloczyn?'
-steps:
-  - label: 'Krok 1 – Sprawdzenie wyniku Bartka'
-    text: 'Dzielnika **nie wolno** rozbijać na sumę. Sprawdzenie mnożeniem od razu pokazuje, że wynik $36$ jest zdecydowanie za duży:'
-    eq: '36 \cdot 8 = 288'
-    note: 'Otrzymaliśmy $288$ zamiast $72$!'
-    op: 'Rozkładamy dzielnik $8$ na iloczyn $2 \cdot 2 \cdot 2$ i dzielimy po kolei przez $2$'
-    why: 'Dzielnik wolno rozłożyć na iloczyn – wtedy trzy kolejne dzielenia przez $2$ zastępują dzielenie przez $8$.'
-  - label: 'Krok 2 – Pierwsze dzielenie przez 2'
-    eq: '72 : 2 = 36'
-    op: 'Dzielimy wynik przez $2$ po raz drugi'
-    why: 'Wykonujemy drugi z trzech kroków dzielenia przez $2$.'
-  - label: 'Krok 3 – Drugie dzielenie przez 2'
-    eq: '36 : 2 = 18'
-    op: 'Dzielimy wynik przez $2$ po raz trzeci'
-    why: 'Trzecie dzielenie przez $2$ daje ostateczny wynik $72 : 8$.'
-  - label: 'Krok 4 – Trzecie dzielenie przez 2'
-    eq: '18 : 2 = 9'
-result: 'Poprawny wynik to **$72 : 8 = 9$** (co od razu zgadza się z tabliczką mnożenia: $9 \cdot 8 = 72$).'
+parts:
+  - label: 'a) Na czym polega błąd?'
+    task: '36 \cdot 8'
+    idea: 'Dzielnika **nie wolno** rozbijać na sumę. Sprawdź wynik Bartka mnożeniem: wynik razy $8$ powinien dać $72$.'
+    final: '36 \cdot 8 = 288 \neq 72'
+  - label: 'b) Poprawny sposób'
+    task: '72 : 8'
+    idea: 'Dzielnik wolno rozłożyć na iloczyn: $8 = 2 \cdot 2 \cdot 2$. Trzy kolejne dzielenia przez $2$ zastępują dzielenie przez $8$.'
+    steps:
+      - eq: '72 : 2 = 36'
+        op: 'Dzielimy przez $2$ drugi raz'
+      - eq: '36 : 2 = 18'
+        op: 'Dzielimy przez $2$ trzeci raz'
+      - eq: '18 : 2 = 9'
+    final: '72 : 8 = 9'
+result: 'Wynik Bartka ($36$) jest dużo za duży – sprawdzenie dało $288$ zamiast $72$. Poprawny wynik to **$72 : 8 = 9$** (co od razu zgadza się z tabliczką mnożenia: $9 \cdot 8 = 72$).'
 ```
 
 ## Sprawdź się

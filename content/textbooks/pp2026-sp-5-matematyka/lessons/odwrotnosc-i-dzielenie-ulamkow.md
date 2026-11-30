@@ -168,36 +168,31 @@ Kiedy w dzieleniu pojawiają się liczby naturalne lub liczby mieszane, postępu
 **Liczby mieszane** zawsze najpierw zamieniamy na **ułamki niewłaściwe**:
 
 ```derivation
-title: Przykład 1 – Dzielenie liczb mieszanych
+title: Przykład 1 – dzielenie liczb mieszanych
+task: '2\frac{1}{4} : 1\frac{1}{2}'
+idea: 'Najpierw zamień obie liczby mieszane na ułamki niewłaściwe – dopiero taki ułamek da się odwrócić. Potem pomnóż przez odwrotność dzielnika.'
 steps:
-  - label: 'Krok 1 – Zamieniamy obie liczby mieszane na ułamki niewłaściwe'
-    eq: '2\frac{1}{4} : 1\frac{1}{2} = \frac{9}{4} : \frac{3}{2}'
-    op: 'Zastępujemy dzielenie mnożeniem przez odwrotność dzielnika ($\frac{2}{3}$)'
-    why: 'Zawsze odwracamy drugą liczbę (dzielnik), a pierwszą przepisujemy bez zmian.'
-  - label: 'Krok 2 – Zamiana dzielenia na mnożenie'
-    eq: '\frac{9}{4} \cdot \frac{2}{3}'
-    op: 'Skracamy $9$ z $3$ przez $3$ ($3$ i $1$) oraz $2$ z $4$ przez $2$ ($1$ i $2$)'
-    why: 'Skracanie wolno wykonać dopiero po zamianie dzielenia na mnożenie.'
-  - label: 'Krok 3 – Mnożymy skrócone ułamki'
-    eq: '\frac{3 \cdot 1}{2 \cdot 1} = \frac{3}{2}'
-    op: 'Wyłączamy całość z ułamka niewłaściwego'
-    why: 'W trzech połówkach mieści się jedna całość i zostaje $\frac{1}{2}$.'
-  - label: 'Krok 4 – Wynik jako liczba mieszana'
-    eq: '\frac{3}{2} = 1\frac{1}{2}'
-result: 'Wynik dzielenia to **$1\frac{1}{2}$**.'
+  - eq: '2\frac{1}{4} : 1\frac{1}{2} = \frac{9}{4} : \frac{3}{2}'
+    op: 'Mnożymy przez odwrotność dzielnika, czyli przez $\frac{2}{3}$'
+    why: 'Odwracamy tylko drugą liczbę (dzielnik). Pierwszą przepisujemy bez zmian.'
+  - eq: '\frac{9}{4} \cdot \frac{2}{3}'
+    op: 'Skracamy $9$ z $3$ przez $3$ oraz $2$ z $4$ przez $2$'
+    why: 'Skracać wolno dopiero po zamianie dzielenia na mnożenie.'
+  - eq: '\frac{3 \cdot 1}{2 \cdot 1} = \frac{3}{2} = 1\frac{1}{2}'
+final: '2\frac{1}{4} : 1\frac{1}{2} = 1\frac{1}{2}'
 ```
 
 **Liczbę naturalną** zapisujemy w myśli z mianownikiem $1$ (np. $3 = \frac{3}{1}$, więc jej odwrotność to $\frac{1}{3}$):
 
 ```derivation
-title: Przykład 2 – Dzielenie ułamka przez liczbę naturalną
+title: Przykład 2 – dzielenie ułamka przez liczbę naturalną
+task: '\frac{6}{7} : 3'
+idea: 'Dzielenie przez $3$ zamień na mnożenie przez $\frac{1}{3}$ – to odwrotność liczby $3 = \frac{3}{1}$.'
 steps:
-  - label: 'Krok 1 – Zamieniamy dzielenie przez $3$ na mnożenie przez jej odwrotność ($\frac{1}{3}$)'
-    eq: '\frac{6}{7} : 3 = \frac{6}{7} \cdot \frac{1}{3}'
-    op: 'Skracamy $6$ i $3$ przez $3$ (zostają $2$ i $1$) i mnożymy'
-    why: 'Po skróceniu $6 : 3 = 2$ od razu dostajemy nieskracalny wynik.'
-  - label: 'Krok 2 – Wynik końcowy'
-    eq: '\frac{2 \cdot 1}{7 \cdot 1} = \frac{2}{7}'
+  - eq: '\frac{6}{7} : 3 = \frac{6}{7} \cdot \frac{1}{3}'
+    op: 'Skracamy $6$ i $3$ przez $3$ i mnożymy'
+  - eq: '\frac{2 \cdot 1}{7 \cdot 1} = \frac{2}{7}'
+final: '\frac{6}{7} : 3 = \frac{2}{7}'
 result: 'Sprawdź zdrowym rozsądkiem: $6$ siódmych podzielone równo między $3$ osoby to rzeczywiście **$\frac{2}{7}$** dla każdej!'
 ```
 
@@ -341,51 +336,61 @@ prompt: |-
   c) $6 : \frac{3}{4}$  
   d) $2\frac{2}{3} : 1\frac{1}{9}$
 hint: 'Pamiętaj: najpierw zamień liczby mieszane na niewłaściwe, potem zamień dzielenie na mnożenie przez odwrotność dzielnika, a dopiero na końcu skracaj!'
-steps:
-  - label: 'Podpunkt a) – Mnożymy przez odwrotność $\frac{2}{3}$'
-    eq: '\frac{4}{9} : \frac{2}{3} = \frac{4}{9} \cdot \frac{3}{2}'
-    op: 'Skracamy $4$ z $2$ ($2$ i $1$) oraz $3$ z $9$ ($1$ i $3$)'
-    why: 'Po zamianie na mnożenie skracamy na krzyż, żeby rachunki były najprostsze.'
-  - eq: '\frac{2 \cdot 1}{3 \cdot 1} = \frac{2}{3}'
-  - label: 'Podpunkt b) – Odwrotnością liczby $4$ jest $\frac{1}{4}$'
-    eq: '\frac{8}{11} : 4 = \frac{8}{11} \cdot \frac{1}{4}'
-    op: 'Skracamy $8$ i $4$ przez $4$ (zostają $2$ i $1$)'
-    why: 'Dzielenie na $4$ to to samo co wzięcie jednej czwartej.'
-  - eq: '\frac{2 \cdot 1}{11 \cdot 1} = \frac{2}{11}'
-  - label: 'Podpunkt c) – Mnożymy $6$ przez odwrotność $\frac{3}{4}$'
-    eq: '6 : \frac{3}{4} = 6 \cdot \frac{4}{3}'
-    op: 'Skracamy $6$ i $3$ przez $3$ (zostają $2$ i $1$)'
-    why: 'Po skróceniu mianownik znika i zostaje mnożenie liczb naturalnych.'
-  - eq: '2 \cdot 4 = 8'
-  - label: 'Podpunkt d) – Zamieniamy liczby mieszane na ułamki niewłaściwe'
-    eq: '2\frac{2}{3} : 1\frac{1}{9} = \frac{8}{3} : \frac{10}{9}'
-    op: 'Mnożymy przez odwrotność dzielnika ($\frac{9}{10}$)'
-    why: 'Zawsze odwracamy drugą liczbę, nigdy pierwszej.'
-  - eq: '\frac{8}{3} \cdot \frac{9}{10}'
-    op: 'Skracamy $8$ z $10$ przez $2$ ($4$ i $5$) oraz $9$ z $3$ przez $3$ ($3$ i $1$)'
-    why: 'Skracanie przed mnożeniem daje małe, wygodne liczby.'
-  - eq: '\frac{4 \cdot 3}{1 \cdot 5} = \frac{12}{5}'
-    op: 'Wyłączamy całości z ułamka niewłaściwego'
-    why: 'W dwunastu piątych mieszczą się $2$ całości ($\frac{10}{5}$) i zostają $\frac{2}{5}$.'
-  - eq: '\frac{12}{5} = 2\frac{2}{5}'
-result: 'Wyniki: a) **$\frac{2}{3}$**, b) **$\frac{2}{11}$**, c) **$8$**, d) **$2\frac{2}{5}$**.'
+parts:
+  - label: 'a)'
+    task: '\frac{4}{9} : \frac{2}{3}'
+    idea: 'Pomnóż przez odwrotność dzielnika, czyli przez $\frac{3}{2}$, i skróć na krzyż.'
+    steps:
+      - eq: '\frac{4}{9} : \frac{2}{3} = \frac{4}{9} \cdot \frac{3}{2}'
+        op: 'Skracamy $4$ z $2$ oraz $3$ z $9$'
+        why: 'Skracamy przed mnożeniem – wtedy mnożymy małe liczby i wynik od razu jest w najprostszej postaci.'
+      - eq: '\frac{2 \cdot 1}{3 \cdot 1} = \frac{2}{3}'
+    final: '\frac{4}{9} : \frac{2}{3} = \frac{2}{3}'
+  - label: 'b)'
+    task: '\frac{8}{11} : 4'
+    idea: 'Dzielenie przez $4$ to to samo co wzięcie jednej czwartej, więc mnożymy przez $\frac{1}{4}$.'
+    steps:
+      - eq: '\frac{8}{11} : 4 = \frac{8}{11} \cdot \frac{1}{4}'
+        op: 'Skracamy $8$ i $4$ przez $4$'
+      - eq: '\frac{2 \cdot 1}{11 \cdot 1} = \frac{2}{11}'
+    final: '\frac{8}{11} : 4 = \frac{2}{11}'
+  - label: 'c)'
+    task: '6 : \frac{3}{4}'
+    idea: 'Pomnóż $6$ przez odwrotność $\frac{3}{4}$, czyli przez $\frac{4}{3}$.'
+    steps:
+      - eq: '6 : \frac{3}{4} = 6 \cdot \frac{4}{3}'
+        op: 'Skracamy $6$ i $3$ przez $3$'
+        why: 'Po skróceniu mianownik znika i zostaje zwykłe mnożenie liczb naturalnych.'
+      - eq: '2 \cdot 4 = 8'
+    final: '6 : \frac{3}{4} = 8'
+  - label: 'd)'
+    task: '2\frac{2}{3} : 1\frac{1}{9}'
+    idea: 'Zamień liczby mieszane na ułamki niewłaściwe, a potem pomnóż przez odwrotność dzielnika.'
+    steps:
+      - eq: '2\frac{2}{3} : 1\frac{1}{9} = \frac{8}{3} : \frac{10}{9}'
+        op: 'Mnożymy przez odwrotność dzielnika, czyli przez $\frac{9}{10}$'
+        why: 'Odwracamy zawsze drugą liczbę, nigdy pierwszej.'
+      - eq: '\frac{8}{3} \cdot \frac{9}{10}'
+        op: 'Skracamy $8$ z $10$ przez $2$ oraz $9$ z $3$ przez $3$'
+      - eq: '\frac{4 \cdot 3}{1 \cdot 5} = \frac{12}{5}'
+        op: 'Wyłączamy całości'
+        why: 'W $\frac{12}{5}$ mieszczą się $2$ całości ($\frac{10}{5}$) i zostają $\frac{2}{5}$.'
+      - eq: '\frac{12}{5} = 2\frac{2}{5}'
+    final: '2\frac{2}{3} : 1\frac{1}{9} = 2\frac{2}{5}'
 ```
 
 ```reveal
 title: Zadanie 2 – dzbanek kakao Mai
 prompt: 'Maja przygotowała w dużym dzbanku $2\frac{1}{4}\text{ l}$ ciepłego kakao i rozlewa je do filiżanek o pojemności $\frac{3}{8}\text{ l}$. Ile pełnych filiżanek napełni?'
 hint: 'Zadaj pytanie o mieszczenie: ile razy $\frac{3}{8}\text{ l}$ mieści się w $2\frac{1}{4}\text{ l}$?'
+idea: 'Pytamy, ile razy $\frac{3}{8}\text{ l}$ mieści się w $2\frac{1}{4}\text{ l}$ – to dzielenie $2\frac{1}{4} : \frac{3}{8}$.'
 steps:
-  - label: 'Krok 1 – Zapisujemy dzielenie i zamieniamy liczbę mieszaną na ułamek niewłaściwy'
-    eq: '2\frac{1}{4} : \frac{3}{8} = \frac{9}{4} : \frac{3}{8}'
-    op: 'Zastępujemy dzielenie mnożeniem przez odwrotność $\frac{3}{8}$'
-    why: 'Dzielenie przez ułamek jest równe mnożeniu przez jego odwrotność ($\frac{8}{3}$).'
-  - label: 'Krok 2 – Mnożenie przez odwrotność'
-    eq: '\frac{9}{4} \cdot \frac{8}{3}'
-    op: 'Skracamy $9$ z $3$ przez $3$ ($3$ i $1$) oraz $8$ z $4$ przez $4$ ($2$ i $1$)'
-    why: 'Oba mianowniki skracają się całkowicie do jedynek!'
-  - label: 'Krok 3 – Obliczamy liczbę filiżanek'
-    eq: '3 \cdot 2 = 6'
+  - eq: '2\frac{1}{4} : \frac{3}{8} = \frac{9}{4} : \frac{3}{8}'
+    op: 'Mnożymy przez odwrotność dzielnika, czyli przez $\frac{8}{3}$'
+  - eq: '\frac{9}{4} \cdot \frac{8}{3}'
+    op: 'Skracamy $9$ z $3$ przez $3$ oraz $8$ z $4$ przez $4$'
+  - eq: '3 \cdot 2 = 6'
+final: '2\frac{1}{4} : \frac{3}{8} = 6'
 result: 'Maja napełni dokładnie **$6$ pełnych filiżanek**.'
 ```
 
@@ -393,20 +398,23 @@ result: 'Maja napełni dokładnie **$6$ pełnych filiżanek**.'
 title: Zadanie 3 – czy dzielenie zawsze zmniejsza?
 prompt: 'Oblicz dwa ilorazy: $3 : \frac{1}{2}$ oraz $3 : 1\frac{1}{2}$. Wyjaśnij własnymi słowami, dlaczego dzielenie przez ułamek właściwy daje wynik **większy** od dzielnej.'
 hint: 'Pomyśl o dzieleniu jako o liczeniu porcji: jeśli porcja jest mniejsza niż $1$ całość, czy zmieści się ich dużo, czy mało?'
-steps:
-  - label: 'Iloraz 1 – Dzielenie przez ułamek mniejszy od $1$'
-    eq: '3 : \frac{1}{2} = 3 \cdot 2'
-    op: 'Wykonujemy mnożenie'
-    why: 'Odwrotnością $\frac{1}{2}$ jest $2$ – w każdej całości mieszczą się $2$ połówki.'
-  - eq: '3 \cdot 2 = 6'
-    note: 'Wynik $6$ jest **większy** od dzielnej $3$!'
-  - label: 'Iloraz 2 – Dzielenie przez liczbę większą od $1$'
-    text: 'Zamieniamy $1\frac{1}{2} = \frac{3}{2}$ i mnożymy przez odwrotność $\frac{2}{3}$.'
-    eq: '3 : 1\frac{1}{2} = 3 \cdot \frac{2}{3}'
-    op: 'Skracamy trójki i odczytujemy wynik'
-    why: 'Trójka w liczniku i trójka w mianowniku skracają się do jedynek.'
-  - eq: '1 \cdot 2 = 2'
-    note: 'Wynik $2$ jest **mniejszy** od dzielnej $3$.'
+parts:
+  - label: 'Pierwszy iloraz'
+    task: '3 : \frac{1}{2}'
+    idea: 'Odwrotnością $\frac{1}{2}$ jest $2$ – w każdej całości mieszczą się $2$ połówki.'
+    steps:
+      - eq: '3 : \frac{1}{2} = 3 \cdot 2 = 6'
+        note: 'Wynik $6$ jest **większy** od dzielnej $3$!'
+    final: '3 : \frac{1}{2} = 6'
+  - label: 'Drugi iloraz'
+    task: '3 : 1\frac{1}{2}'
+    idea: 'Zamień $1\frac{1}{2}$ na $\frac{3}{2}$ i pomnóż przez odwrotność, czyli przez $\frac{2}{3}$.'
+    steps:
+      - eq: '3 : 1\frac{1}{2} = 3 \cdot \frac{2}{3}'
+        op: 'Skracamy trójki'
+      - eq: '1 \cdot 2 = 2'
+        note: 'Wynik $2$ jest **mniejszy** od dzielnej $3$.'
+    final: '3 : 1\frac{1}{2} = 2'
 result: 'Gdy dzielimy przez ułamek właściwy (mniejszy od $1$), sprawdzamy, ile **małych** porcji zmieści się w całości – a małych porcji zawsze zmieści się **więcej** niż całych jedności, więc wynik rośnie!'
 ```
 

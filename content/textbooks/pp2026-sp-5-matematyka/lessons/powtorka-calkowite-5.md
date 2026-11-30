@@ -258,69 +258,63 @@ questions:
 title: Zadanie z rozumowaniem 1 – łódź podwodna i śmigłowiec
 prompt: 'Łódź podwodna płynęła na głębokości −45 m, a następnie wynurzyła się o 18 m. Dokładnie nad nią śmigłowiec ratunkowy zniżył się z wysokości +60 m o 25 m. Na jakich poziomach znajdują się teraz oba pojazdy i jaka pionowa odległość je dzieli?'
 hint: 'Oblicz osobno nowy poziom łodzi (ruch w górę to dodawanie) i nowy poziom śmigłowca (ruch w dół to odejmowanie), a potem policz ich odległość przez poziom morza 0.'
-steps:
-  - label: 'Krok 1 – Nowy poziom łodzi podwodnej'
-    text: 'Wynurzenie to ruch w górę, więc do głębokości $-45\text{ m}$ dodajemy $18\text{ m}$.'
-    eq: '-45 + 18 = -27\text{ m}'
-    op: 'Obliczamy nową wysokość śmigłowca'
-    why: 'Aby wyznaczyć odległość między pojazdami, musimy znać położenie obu z nich.'
-  - label: 'Krok 2 – Nowa wysokość śmigłowca'
-    text: 'Zniżenie to ruch w dół, więc od wysokości $60\text{ m}$ odejmujemy $25\text{ m}$.'
-    eq: '60 - 25 = 35\text{ m}'
-    op: 'Dodajemy odległości obu pojazdów od poziomu morza ($0$)'
-    why: 'Pojazdy znajdują się po przeciwnych stronach zera (łódź pod wodą, śmigłowiec nad wodą), więc droga między nimi prowadzi przez poziom morza.'
-  - label: 'Krok 3 – Pionowa odległość między pojazdami'
-    eq: '27 + 35 = 62\text{ m}'
-result: 'Łódź płynie na poziomie **$-27\text{ m}$**, śmigłowiec leci na wysokości **$+35\text{ m}$**, a pionowa odległość między nimi wynosi **$62\text{ m}$**.'
+parts:
+  - label: 'Na jakim poziomie jest łódź?'
+    idea: 'Wynurzenie to ruch w górę, więc do głębokości $-45\text{ m}$ dodajemy $18\text{ m}$.'
+    final: '-45 + 18 = -27\text{ m}'
+  - label: 'Na jakiej wysokości jest śmigłowiec?'
+    idea: 'Zniżenie to ruch w dół, więc od wysokości $60\text{ m}$ odejmujemy $25\text{ m}$.'
+    final: '60 - 25 = 35\text{ m}'
+  - label: 'Jaka odległość dzieli pojazdy?'
+    idea: 'Łódź jest $27\text{ m}$ pod poziomem morza, a śmigłowiec $35\text{ m}$ nad nim. Droga między nimi prowadzi przez zero, więc dodajemy obie odległości od poziomu morza.'
+    final: '27 + 35 = 62\text{ m}'
 ```
 
 ```reveal
 title: Zadanie z rozumowaniem 2 – prostokąt w czterech ćwiartkach
 prompt: 'Trzy wierzchołki prostokąta ABCD o bokach równoległych do osi mają współrzędne A = (−5, −3), B = (3, −3) i C = (3, 4). Wyznacz współrzędne punktu D, sprawdź, w których ćwiartkach leżą wszystkie cztery wierzchołki, oraz oblicz obwód i pole tej figury.'
 hint: 'Użyj metody par współrzędnych dla punktu D, a długości boków policz przez przejście przez zero.'
-steps:
-  - label: 'Krok 1 – Współrzędne punktu $D$ i ćwiartki'
-    text: 'Parujemy brakujące współrzędne: $x = -5$ (z punktu $A$) oraz $y = 4$ (z punktu $C$).'
-    eq: 'D = (-5, 4)'
-    note: 'Ćwiartki: $C = (3, 4)$ – I ćwiartka, $D = (-5, 4)$ – II, $A = (-5, -3)$ – III, $B = (3, -3)$ – IV. Prostokąt obejmuje kawałek każdej z czterech ćwiartek!'
-    op: 'Obliczamy długości boków $AB$ i $BC$'
-    why: 'Oba boki przechodzą przez osie układu, więc dodajemy odległości końców od zera.'
-  - label: 'Krok 2 – Długości boków prostokąta'
-    text: 'Bok poziomy $AB$ biegnie od $x = -5$ do $x = 3$, a bok pionowy $BC$ od $y = -3$ do $y = 4$.'
-    eq: '|AB| = 5 + 3 = 8 \quad \text{oraz} \quad |BC| = 3 + 4 = 7'
-    op: 'Zapisujemy sumę wszystkich czterech boków (obwód)'
-    why: 'Prostokąt ma po dwa boki długości $8$ i po dwa boki długości $7$.'
-  - label: 'Krok 3 – Zapis obwodu'
-    eq: 'O = 2 \cdot 8 + 2 \cdot 7'
-    op: 'Wykonujemy mnożenia i dodajemy wyniki'
-    why: 'Najpierw mnożymy ($2 \cdot 8 = 16$ oraz $2 \cdot 7 = 14$), a potem dodajemy obie liczby.'
-  - label: 'Krok 4 – Wartość obwodu'
-    eq: 'O = 16 + 14 = 30'
-    op: 'Obliczamy pole prostokąta ($P = a \cdot b$)'
-    why: 'Pole prostokąta to iloczyn długości dwóch sąsiednich boków.'
-  - label: 'Krok 5 – Pole prostokąta'
-    eq: 'P = 8 \cdot 7 = 56'
-result: 'Brakujący wierzchołek to **$D = (-5, 4)$** (wierzchołki leżą we wszystkich czterech ćwiartkach), obwód wynosi **$30$ jednostek**, a pole **$56$ jednostek kwadratowych**.'
+parts:
+  - label: 'Punkt $D$'
+    idea: 'Boki są równoległe do osi, więc $D$ ma tę samą współrzędną $x$ co $A$ (wspólny bok pionowy) i tę samą współrzędną $y$ co $C$ (wspólny bok poziomy).'
+    final: 'D = (-5, 4)'
+  - label: 'Ćwiartki'
+    idea: 'Ćwiartkę poznajemy po znakach współrzędnych: I $(+, +)$, II $(-, +)$, III $(-, -)$, IV $(+, -)$.'
+    steps:
+      - text: '$C = (3, 4)$ – I ćwiartka, $D = (-5, 4)$ – II, $A = (-5, -3)$ – III, $B = (3, -3)$ – IV. Prostokąt obejmuje kawałek każdej z czterech ćwiartek!'
+  - label: 'Obwód'
+    idea: 'Bok $AB$ biegnie od $x = -5$ do $x = 3$, a bok $BC$ od $y = -3$ do $y = 4$. Oba przechodzą przez zero, więc dodajemy odległości końców od zera.'
+    steps:
+      - eq: '|AB| = 5 + 3 = 8 \quad \text{oraz} \quad |BC| = 3 + 4 = 7'
+        op: 'Prostokąt ma dwa boki po $8$ i dwa boki po $7$'
+      - eq: 'O = 2 \cdot 8 + 2 \cdot 7 = 16 + 14 = 30'
+    final: 'O = 30'
+  - label: 'Pole'
+    idea: 'Pole prostokąta to iloczyn dwóch sąsiednich boków: $8$ i $7$.'
+    final: 'P = 8 \cdot 7 = 56'
+result: 'Obwód wynosi **$30$ jednostek**, a pole **$56$ jednostek kwadratowych**.'
 ```
 
 ```reveal
 title: Zadanie z rozumowaniem 3 – znajdź dwa błędy
 prompt: 'Igor powiedział dwa zdania: (1) „Punkt (−5, 0) leży na osi Y, bo ma minus przy piątce”. (2) „Trójkąt o wierzchołkach (−4, 2), (2, 2) i (0, −3) ma pole równe 30”. Wyjaśnij, gdzie Igor popełnił błędy, i podaj poprawne odpowiedzi.'
 hint: 'W zdaniu (1) sprawdź, która współrzędna jest równa zero. W zdaniu (2) policz podstawę i wysokość, a potem sprawdź, czy Igor nie zapomniał o jednym działaniu we wzorze na pole trójkąta.'
-steps:
-  - label: 'Błąd 1 – Położenie punktu $(-5, 0)$'
-    text: 'O tym, na której osi leży punkt, decyduje zero, a nie znak minus! Punkt $(-5, 0)$ ma $y = 0$, więc idziemy $5$ w lewo po osi poziomej i nie ruszamy się w pionie – leży na **osi $X$**.'
-    eq: '(-5, 0) \text{ ma } y = 0'
-    op: 'Sprawdzamy wymiary trójkąta ze zdania (2)'
-    why: 'Wyznaczymy najpierw podstawę poziomą oraz wysokość trójkąta na podstawie podanych współrzędnych.'
-  - label: 'Błąd 2 – Podstawa i wysokość trójkąta'
-    text: 'Podstawa od $x = -4$ do $x = 2$ oraz wysokość od $y = 2$ do $y = -3$ przechodzą przez zero.'
-    eq: 'a = 4 + 2 = 6 \quad \text{oraz} \quad h = 2 + 3 = 5'
-    op: 'Podstawiamy wymiary do wzoru na pole trójkąta'
-    why: 'Igor pomnożył $6 \cdot 5 = 30$, ale zapomniał podzielić wynik przez $2$!'
-  - label: 'Błąd 2 – Poprawne pole trójkąta'
-    eq: 'P = \frac{6 \cdot 5}{2} = 15'
-result: '1) Punkt $(-5, 0)$ leży na **osi $X$**. 2) Prawidłowe pole trójkąta wynosi **$15$** (we wzorze na pole trójkąta dzielimy przez $2$).'
+parts:
+  - label: 'Zdanie (1) – punkt $(-5, 0)$'
+    idea: 'O tym, na której osi leży punkt, decyduje zero, a nie znak minus.'
+    steps:
+      - eq: '(-5, 0) \text{ ma } y = 0'
+        op: 'Idziemy $5$ w lewo po osi poziomej i nie ruszamy się w pionie'
+    final: '(-5, 0) \text{ leży na osi } X'
+  - label: 'Zdanie (2) – pole trójkąta'
+    idea: 'Podstawa biegnie od $x = -4$ do $x = 2$, a wysokość od $y = 2$ do $y = -3$. Obie przechodzą przez zero, więc dodajemy odległości od zera, a potem używamy wzoru $P = \frac{a \cdot h}{2}$.'
+    steps:
+      - eq: 'a = 4 + 2 = 6 \quad \text{oraz} \quad h = 2 + 3 = 5'
+        op: 'Podstawiamy do wzoru na pole trójkąta'
+        why: 'Igor pomnożył $6 \cdot 5 = 30$, ale zapomniał podzielić wynik przez $2$.'
+      - eq: 'P = \frac{6 \cdot 5}{2} = 15'
+    final: 'P = 15'
+result: '1) Punkt $(-5, 0)$ leży na **osi $X$**, nie na osi $Y$. 2) Prawidłowe pole trójkąta wynosi **$15$** (we wzorze na pole trójkąta dzielimy przez $2$).'
 ```
 
 ## Podsumowanie

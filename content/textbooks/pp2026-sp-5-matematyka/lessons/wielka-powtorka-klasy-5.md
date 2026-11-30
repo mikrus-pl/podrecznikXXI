@@ -349,120 +349,110 @@ Rozwiąż każde zadanie dokładnie na kartce, a dopiero potem odsłoń wzorcowe
 ```reveal
 title: Zadanie otwarte 1 – oszczędności Mai (ułamki i procenty, 3 pkt)
 prompt: |
-  Maja zaoszczędziła w skarbonce $180\text{ zł}$. Za $\frac{1}{3}$ tej kwoty kupiła wymarzoną książkę przygodową, a za $20\%$ kwoty, która jej **została**, kupiła zestaw kolorowych pisaków.  
-  a) Ile kosztowała książka?  
-  b) Ile kosztowały pisaki?  
+  Maja zaoszczędziła w skarbonce $180\text{ zł}$. Za $\frac{1}{3}$ tej kwoty kupiła wymarzoną książkę przygodową, a za $20\%$ kwoty, która jej **została**, kupiła zestaw kolorowych pisaków.
+  a) Ile kosztowała książka?
+  b) Ile kosztowały pisaki?
   c) Ile złotych zostało Mai w skarbonce?
 hint: 'Uważaj na słowo „została” w podpunkcie (b)! Najpierw odejmij cenę książki od $180\text{ zł}$, a dopiero z reszty policz $20\%$ (najprościej: policz $10\%$ i pomnóż przez $2$).'
-steps:
-  - label: 'Podpunkt a) – Cena książki ($\frac{1}{3}$ ze $180\text{ zł}$)'
-    eq: '\frac{1}{3} \cdot 180\text{ zł}'
-    op: 'Dzielimy $180\text{ zł}$ przez $3$'
-    why: 'Jedna trzecia kwoty to cała kwota podzielona na $3$ równe części.'
-  - eq: '60\text{ zł}'
-    op: 'Obliczamy, ile pieniędzy zostało Mai po zakupie książki'
-    why: 'Procent na pisaki liczymy z kwoty, która została, a nie z początkowych $180\text{ zł}$!'
-  - label: 'Kwota pozostała po zakupie książki'
-    eq: '180\text{ zł} - 60\text{ zł} = 120\text{ zł}'
-    op: 'Obliczamy $10\%$ z pozostałych $120\text{ zł}$'
-    why: 'Dziesięć procent znajdujemy błyskawicznie, dzieląc przez $10$.'
-  - label: 'Podpunkt b) – Cena pisaków ($20\%$ ze $120\text{ zł}$)'
-    eq: '10\% \text{ ze } 120\text{ zł} = 12\text{ zł}'
-    op: 'Mnożymy $12\text{ zł}$ przez $2$, aby dostać $20\%$'
-    why: 'Dwadzieścia procent to dwa razy tyle co $10\%$.'
-  - eq: '2 \cdot 12\text{ zł} = 24\text{ zł}'
-    op: 'Odejmujemy cenę pisaków od $120\text{ zł}$'
-    why: 'Dowiadujemy się, ile pieniędzy zostało na koniec w skarbonce.'
-  - label: 'Podpunkt c) – Reszta w skarbonce'
-    eq: '120\text{ zł} - 24\text{ zł} = 96\text{ zł}'
-    note: 'Samosprawdzenie: $60 + 24 + 96 = 180\text{ zł}$ – wszystko się zgadza!'
-result: 'Odpowiedź: a) książka kosztowała **$60\text{ zł}$**, b) pisaki kosztowały **$24\text{ zł}$**, c) Mai zostało **$96\text{ zł}$**.'
+parts:
+  - label: 'a) Ile kosztowała książka?'
+    idea: 'Jedna trzecia kwoty to cała kwota podzielona na $3$ równe części.'
+    final: '\frac{1}{3} \cdot 180\text{ zł} = 180\text{ zł} : 3 = 60\text{ zł}'
+  - label: 'b) Ile kosztowały pisaki?'
+    idea: 'Uwaga na słowo „została”: $20\%$ liczymy z kwoty, która została po kupieniu książki, a nie ze $180\text{ zł}$. Najprościej policzyć $10\%$ i pomnożyć przez $2$.'
+    steps:
+      - eq: '180\text{ zł} - 60\text{ zł} = 120\text{ zł}'
+        op: 'Liczymy $10\%$ ze $120\text{ zł}$'
+        why: 'Dziesięć procent to jedna dziesiąta, więc wystarczy podzielić przez $10$.'
+      - eq: '10\% \text{ ze } 120\text{ zł} = 12\text{ zł}'
+        op: '$20\%$ to dwa razy więcej niż $10\%$'
+      - eq: '2 \cdot 12\text{ zł} = 24\text{ zł}'
+    final: '20\% \text{ ze } 120\text{ zł} = 24\text{ zł}'
+  - label: 'c) Ile złotych zostało Mai?'
+    idea: 'Od kwoty, która została po kupieniu książki, odejmujemy cenę pisaków.'
+    final: '120\text{ zł} - 24\text{ zł} = 96\text{ zł}'
+result: 'Sprawdzenie: książka, pisaki i reszta dają razem $60 + 24 + 96 = 180\text{ zł}$ – wszystko się zgadza!'
 ```
 
 ```reveal
 title: Zadanie otwarte 2 – trójkąt w układzie współrzędnych (4 pkt)
 prompt: |
-  W układzie współrzędnych (przyjmij, że $1$ jednostka $= 1\text{ cm}$) zaznaczono trzy punkty: $A = (-2, 1)$, $B = (6, 1)$ oraz $C = (2, 7)$.  
-  a) Oblicz długość podstawy $AB$ oraz długość wysokości opuszczonej z wierzchołka $C$ na bok $AB$.  
-  b) Oblicz pole trójkąta $ABC$.  
+  W układzie współrzędnych (przyjmij, że $1$ jednostka $= 1\text{ cm}$) zaznaczono trzy punkty: $A = (-2, 1)$, $B = (6, 1)$ oraz $C = (2, 7)$.
+  a) Oblicz długość podstawy $AB$ oraz długość wysokości opuszczonej z wierzchołka $C$ na bok $AB$.
+  b) Oblicz pole trójkąta $ABC$.
   c) Sprawdź, czy trójkąt $ABC$ jest równoramienny, i krótko uzasadnij odpowiedź.
 hint: 'Punkty $A$ i $B$ mają tę samą drugą współrzędną ($y = 1$), więc odcinek $AB$ leży poziomo. Jego długość to odległość na osi $x$ od $-2$ do $6$, a wysokość to odległość w pionie od $y = 1$ do $y = 7$.'
-steps:
-  - label: 'Podpunkt a) – Długość poziomej podstawy $AB$'
-    text: 'Od $x = -2$ do $x = 0$ są $2$ jednostki, a od $0$ do $6$ jest $6$ jednostek:'
-    eq: '\lvert AB \rvert = 2 + 6 = 8\text{ cm}'
-    op: 'Wyznaczamy długość wysokości $h$ opuszczonej z $C = (2, 7)$ na prostą $y = 1$'
-    why: 'Wysokość leży pionowo, więc liczymy różnicę drugich współrzędnych ($y$).'
-  - label: 'Wysokość trójkąta'
-    eq: 'h = 7 - 1 = 6\text{ cm}'
-    op: 'Podstawiamy $a = 8\text{ cm}$ i $h = 6\text{ cm}$ do wzoru na pole trójkąta'
-    why: 'Pole trójkąta obliczamy ze wzoru $P = \frac{a \cdot h}{2}$.'
-  - label: 'Podpunkt b) – Pole trójkąta $ABC$'
-    eq: 'P = \frac{8 \cdot 6}{2}'
-    op: 'Mnożymy $8 \cdot 6 = 48$ i dzielimy przez $2$'
-    why: 'Obliczamy połowę iloczynu podstawy i wysokości.'
-  - eq: 'P = \frac{48}{2}'
-    op: 'Wykonujemy dzielenie $48 : 2$'
-    why: 'Otrzymujemy pole trójkąta w centymetrach kwadratowych.'
-  - eq: 'P = 24\text{ cm}^2'
-  - label: 'Podpunkt c) – Sprawdzenie, czy trójkąt jest równoramienny'
-    text: 'Spodek wysokości $H = (2, 1)$ dzieli podstawę $AB$ na dwa odcinki. Najpierw liczymy długość $AH$:'
-    eq: '\lvert AH \rvert = 2 + 2 = 4\text{ cm}'
-    op: 'Obliczamy długość drugiego odcinka $HB$'
-    why: 'Porównujemy oba kawałki podstawy, żeby sprawdzić, czy wysokość trafia dokładnie w środek odcinka $AB$.'
-  - eq: '\lvert HB \rvert = 6 - 2 = 4\text{ cm}'
-    note: 'Wierzchołek $C = (2, 7)$ leży dokładnie pionowo nad środkiem podstawy $AB$, więc ramiona $AC$ i $BC$ są symetryczne i mają jednakową długość.'
-result: 'Odpowiedź: a) $\lvert AB \rvert = \mathbf{8\text{ cm}}$, $h = \mathbf{6\text{ cm}}$; b) $P = \mathbf{24\text{ cm}^2}$; c) trójkąt $ABC$ **jest równoramienny**.'
+parts:
+  - label: 'a) Podstawa $AB$ i wysokość $h$'
+    idea: 'Punkty $A$ i $B$ mają tę samą drugą współrzędną, więc $AB$ leży poziomo – liczymy odległość na osi $x$. Wysokość z $C$ leży pionowo – liczymy różnicę drugich współrzędnych ($y$).'
+    steps:
+      - eq: '\lvert AB \rvert = 2 + 6 = 8\text{ cm}'
+        note: 'Od $x = -2$ do $x = 0$ są $2$ jednostki, a od $0$ do $6$ – jeszcze $6$ jednostek.'
+        op: 'Teraz wysokość z $C = (2, 7)$ na prostą $y = 1$'
+      - eq: 'h = 7 - 1 = 6\text{ cm}'
+    final: '\lvert AB \rvert = 8\text{ cm},\ h = 6\text{ cm}'
+  - label: 'b) Pole trójkąta $ABC$'
+    task: 'P = \frac{a \cdot h}{2}'
+    idea: 'Do wzoru na pole trójkąta podstawiamy $a = 8\text{ cm}$ i $h = 6\text{ cm}$.'
+    steps:
+      - eq: 'P = \frac{8 \cdot 6}{2} = \frac{48}{2}'
+    final: 'P = 24\text{ cm}^2'
+  - label: 'c) Czy trójkąt jest równoramienny?'
+    idea: 'Sprawdzamy, czy wysokość trafia w środek podstawy. Spodek wysokości to $H = (2, 1)$ – porównujemy odcinki $AH$ i $HB$.'
+    steps:
+      - eq: '\lvert AH \rvert = 2 + 2 = 4\text{ cm}'
+        op: 'Teraz drugi kawałek podstawy'
+      - eq: '\lvert HB \rvert = 6 - 2 = 4\text{ cm}'
+        note: 'Wierzchołek $C = (2, 7)$ leży dokładnie pionowo nad środkiem podstawy $AB$, więc ramiona $AC$ i $BC$ są symetryczne i mają jednakową długość.'
+    final: '\text{tak, } \lvert AC \rvert = \lvert BC \rvert'
 ```
 
 ```reveal
 title: Zadanie otwarte 3 – skrzynka na ziarno i zimowy karmnik (4 pkt)
 prompt: |
-  Filip zbudował z drewna otwartą skrzynkę (bez wieczka) na ziarno dla ptaków o wymiarach $4\text{ dm} \times 2{,}5\text{ dm} \times 3\text{ dm}$ (podstawa $4\text{ dm} \times 2{,}5\text{ dm}$, wysokość $3\text{ dm}$).  
-  a) Ile litrów ziarna zmieści się w pełnej skrzynce?  
-  b) Jakie jest pole zewnętrznej powierzchni tej otwartej skrzynki (do pomalowania lakierem)?  
+  Filip zbudował z drewna otwartą skrzynkę (bez wieczka) na ziarno dla ptaków o wymiarach $4\text{ dm} \times 2{,}5\text{ dm} \times 3\text{ dm}$ (podstawa $4\text{ dm} \times 2{,}5\text{ dm}$, wysokość $3\text{ dm}$).
+  a) Ile litrów ziarna zmieści się w pełnej skrzynce?
+  b) Jakie jest pole zewnętrznej powierzchni tej otwartej skrzynki (do pomalowania lakierem)?
   c) Przez $5$ zimowych dni ptaki zjadały ze szkolnego karmnika kolejno: $1{,}2\text{ l}$, $1{,}5\text{ l}$, $1{,}8\text{ l}$, $1{,}4\text{ l}$ oraz $1{,}6\text{ l}$ ziarna. Oblicz średnie dzienne zużycie ziarna i sprawdź, na ile dni wystarczy pełna skrzynka Filipa.
 hint: '(a) Pomnóż wymiary w decymetrach ($1\text{ dm}^3 = 1\text{ l}$). (b) Policz $5$ ścian – bez górnego wieczka! (c) Pogrupuj ułamki w pełne całości: $1{,}2 + 1{,}8$ i $1{,}4 + 1{,}6$.'
-steps:
-  - label: 'Podpunkt a) – Pojemność skrzynki'
-    eq: 'V = 4 \cdot 2{,}5 \cdot 3'
-    op: 'Mnożymy najpierw $4 \cdot 2{,}5 = 10$'
-    why: 'Cztery razy $2{,}5$ daje wygodną dziesiątkę.'
-  - eq: 'V = 10 \cdot 3'
-    op: 'Mnożymy $10 \cdot 3$ i zamieniamy $\text{dm}^3$ na litry'
-    why: 'Wymiary są w decymetrach, a $1\text{ dm}^3 = 1\text{ litr}$.'
-  - eq: 'V = 30\text{ dm}^3 = 30\text{ litrów}'
-  - label: 'Podpunkt b) – Pole powierzchni $5$ ścian (bez wieczka)'
-    text: 'Obliczamy kolejno pole dna, przodu i tyłu oraz obu boków:'
-    eq: 'P_{\text{dna}} = 4 \cdot 2{,}5 = 10\text{ dm}^2'
-    op: 'Dodajemy pole ściany przedniej i tylnej (dwie ściany $4\text{ dm} \times 3\text{ dm}$)'
-    why: 'Przód i tył skrzynki to dwa jednakowe prostokąty.'
-  - eq: 'P_{\text{przód i tył}} = 2 \cdot (4 \cdot 3) = 24\text{ dm}^2'
-    op: 'Obliczamy pole lewego i prawego boku (dwie ściany $2{,}5\text{ dm} \times 3\text{ dm}$)'
-    why: 'Boki skrzynki to również dwa jednakowe prostokąty.'
-  - eq: 'P_{\text{boki}} = 2 \cdot (2{,}5 \cdot 3) = 15\text{ dm}^2'
-    op: 'Sumujemy pola wszystkich pięciu ścian'
-    why: 'Skrzynka nie ma wieczka, więc dodajemy dno i cztery ściany boczne.'
-  - eq: 'P = 10 + 24 + 15 = 49\text{ dm}^2'
-  - label: 'Podpunkt c) – Suma ziarna z pięciu dni'
-    text: 'Grupujemy ułamki w pełne całości:'
-    eq: '(1{,}2 + 1{,}8) + (1{,}4 + 1{,}6) + 1{,}5'
-    op: 'Dodajemy liczby w nawiasach ($3{,}0$ oraz $3{,}0$)'
-    why: 'Dobieranie par dających całości znacznie ułatwia dodawanie w pamięci.'
-  - eq: '3{,}0 + 3{,}0 + 1{,}5 = 7{,}5\text{ l}'
-    op: 'Dzielimy sumę przez $5$ dni, aby otrzymać średnią dzienną'
-    why: 'Średnia arytmetyczna to suma wszystkich wyników podzielona przez ich liczbę.'
-  - label: 'Średnie dzienne zużycie ziarna'
-    eq: '7{,}5\text{ l} : 5 = 1{,}5\text{ l}'
-    op: 'Dzielimy pojemność skrzynki ($30\text{ l}$) przez dzienne zużycie ($1{,}5\text{ l}$)'
-    why: 'Sprawdzamy, ile porcji po $1{,}5\text{ l}$ mieści się w $30\text{ l}$.'
-  - label: 'Na ile dni wystarczy pełna skrzynka?'
-    eq: '30 : 1{,}5'
-    op: 'Przesuwamy przecinek o jedno miejsce w prawo w obu liczbach'
-    why: 'Mnożąc obie liczby przez $10$, dzielimy przez wygodną liczbę naturalną $15$.'
-  - eq: '300 : 15 = 20'
-    note: 'Sprawdzenie: $20 \cdot 1{,}5 = 30\text{ l}$ – zgadza się!'
-result: 'Odpowiedź: a) **$30\text{ litrów}$**, b) **$49\text{ dm}^2$**, c) średnie zużycie to **$1{,}5\text{ litra}$** dziennie, więc skrzynka wystarczy na **$20\text{ dni}$**.'
+parts:
+  - label: 'a) Ile litrów ziarna się zmieści?'
+    idea: 'Objętość skrzynki to iloczyn trzech wymiarów. Zacznij od $4 \cdot 2{,}5$, bo daje wygodną dziesiątkę.'
+    steps:
+      - eq: 'V = 4 \cdot 2{,}5 \cdot 3 = 10 \cdot 3'
+        op: 'Mnożymy i zamieniamy $\text{dm}^3$ na litry'
+        why: 'Wymiary są w decymetrach, a $1\text{ dm}^3 = 1\text{ litr}$.'
+    final: 'V = 30\text{ dm}^3 = 30\text{ litrów}'
+  - label: 'b) Ile wynosi pole powierzchni do pomalowania?'
+    idea: 'Skrzynka nie ma wieczka, więc liczymy pięć ścian: dno, przód i tył oraz dwa boki. Przód i tył to dwa jednakowe prostokąty – boki też.'
+    steps:
+      - eq: 'P_{\text{dna}} = 4 \cdot 2{,}5 = 10\text{ dm}^2'
+        op: 'Teraz przód i tył: dwa prostokąty $4\text{ dm} \times 3\text{ dm}$'
+      - eq: 'P_{\text{przód i tył}} = 2 \cdot (4 \cdot 3) = 24\text{ dm}^2'
+        op: 'Teraz boki: dwa prostokąty $2{,}5\text{ dm} \times 3\text{ dm}$'
+      - eq: 'P_{\text{boki}} = 2 \cdot (2{,}5 \cdot 3) = 15\text{ dm}^2'
+        op: 'Dodajemy pola pięciu ścian'
+    final: 'P = 10 + 24 + 15 = 49\text{ dm}^2'
+  - label: 'c) Ile ziarna ptaki zjadają średnio dziennie?'
+    task: '(1{,}2 + 1{,}5 + 1{,}8 + 1{,}4 + 1{,}6) : 5'
+    idea: 'Średnia to suma podzielona przez liczbę dni. Sumę łatwiej policzyć, gdy połączysz liczby w pary dające całości: $1{,}2 + 1{,}8$ i $1{,}4 + 1{,}6$.'
+    steps:
+      - eq: '(1{,}2 + 1{,}8) + (1{,}4 + 1{,}6) + 1{,}5'
+        op: 'Dodajemy pary'
+      - eq: '3{,}0 + 3{,}0 + 1{,}5 = 7{,}5\text{ l}'
+        op: 'Dzielimy sumę przez $5$ dni'
+      - eq: '7{,}5\text{ l} : 5 = 1{,}5\text{ l}'
+    final: '(1{,}2 + 1{,}5 + 1{,}8 + 1{,}4 + 1{,}6) : 5 = 1{,}5\text{ l}'
+  - label: 'c) Na ile dni wystarczy pełna skrzynka?'
+    idea: 'Sprawdzamy, ile porcji po $1{,}5\text{ l}$ mieści się w pełnej skrzynce, czyli w $30\text{ l}$.'
+    steps:
+      - eq: '30 : 1{,}5'
+        op: 'Przesuwamy przecinek w obu liczbach o jedno miejsce w prawo'
+        why: 'Mnożymy obie liczby przez $10$. Wynik dzielenia się nie zmienia, a dzielimy przez wygodną liczbę naturalną $15$.'
+      - eq: '300 : 15 = 20'
+        note: 'Sprawdzenie: $20 \cdot 1{,}5 = 30\text{ l}$ – zgadza się!'
+    final: '30 : 1{,}5 = 20'
+result: 'Ptaki zjadają średnio $1{,}5\text{ l}$ ziarna dziennie, więc pełna skrzynka Filipa wystarczy na **$20$ dni**.'
 ```
 
 ## Co warto powtórzyć przed klasą VI?

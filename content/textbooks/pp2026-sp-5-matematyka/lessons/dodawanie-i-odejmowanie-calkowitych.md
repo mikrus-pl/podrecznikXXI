@@ -144,19 +144,15 @@ Wyobraź sobie kieszonkowe Leny. Lena ma w skarbonce $8\text{ zł}$ gotówki, al
 W dzień urodzin brat mówi: „Dobra, **daruję Ci ten dług**!” i zabiera karteczkę z napisem $-3\text{ zł}$. Co właśnie się stało? Od bilansu $5\text{ zł}$ **odjęto** dług $(-3\text{ zł})$, czyli obliczamy $5 - (-3)$. Ile pieniędzy ma teraz Lena? Całe **$8\text{ zł}$**, bo dług zniknął!
 
 ```derivation
-title: 'Odejmowanie liczby ujemnej krok po kroku'
-intro: 'Sprawdźmy na przykładzie Leny, co dzieje się z bilansem $5\text{ zł}$ po darowaniu długu $-3\text{ zł}$.'
+title: 'Odejmowanie liczby ujemnej'
+task: '5 - (-3)'
+idea: 'Lena miała $5\text{ zł}$, a brat zabrał dług $-3\text{ zł}$. Odjęcie liczby ujemnej zamieniamy na dodanie liczby przeciwnej: $-(-3)$ to $+3$.'
 steps:
-  - label: 'Krok 1 – Zapisujemy odjęcie długu'
-    eq: '5 - (-3)'
-    op: 'Zamieniamy odjęcie liczby ujemnej na dodanie liczby przeciwnej'
-    why: 'Usunięcie długu $-3\text{ zł}$ powiększa majątek dokładnie o $3\text{ zł}$, więc $- (-3)$ zastępujemy przez $+ 3$.'
-  - label: 'Krok 2 – Przekształcony rachunek'
-    eq: '5 + 3'
-    op: 'Wykonujemy zwykłe dodawanie'
-    why: 'Zostało proste dodawanie dwóch liczb dodatnich.'
-  - label: 'Krok 3 – Wynik'
-    eq: '8'
+  - eq: '5 - (-3)'
+    op: 'Zamieniamy $-(-3)$ na $+3$'
+    why: 'Usunięcie długu $3\text{ zł}$ powiększa majątek Leny o $3\text{ zł}$ – tak samo, jakby dostała $3\text{ zł}$.'
+  - eq: '5 + 3 = 8'
+final: '5 - (-3) = 8'
 result: 'Po darowaniu długu Lena ma pełne **$8\text{ zł}$**.'
 ```
 
@@ -271,17 +267,15 @@ pairs:
 title: Zadanie 1 – winda w wysokim biurowcu
 prompt: 'Antek wsiadł do windy na podziemnym parkingu na poziomie −3. Pojechał 7 pięter w górę, żeby odebrać paczkę, a potem zjechał 6 pięter w dół. Zapisz jego drogę jednym działaniem i oblicz, na którym piętrze wysiadł.'
 hint: 'Jazda w górę to dodawanie (+7), a jazda w dół to odejmowanie (−6).'
+idea: 'Jazda w górę to dodawanie, w dół – odejmowanie. Liczymy po kolei od lewej i przechodzimy przez zero jak przez parter.'
 steps:
-  - label: 'Krok 1 – Zapisujemy drogę windy jednym wyrażeniem'
-    eq: '-3 + 7 - 6'
-    op: 'Najpierw obliczamy przejazd $7$ pięter w górę ($-3 + 7$)'
-    why: 'Dodawanie i odejmowanie wykonujemy po kolei od lewej do prawej. Od $-3$ idziemy $3$ piętra do zera i jeszcze $4$ wyżej.'
-  - label: 'Krok 2 – Po odbiorze paczki na $4.$ piętrze'
-    eq: '4 - 6'
-    op: 'Zjeżdżamy $6$ pięter w dół ($4 - 6$)'
-    why: 'Z $4.$ piętra zjeżdżamy $4$ piętra do poziomu $0$ i jeszcze $2$ piętra pod ziemię.'
-  - label: 'Krok 3 – Końcowe piętro'
-    eq: '-2'
+  - eq: '-3 + 7 - 6'
+    op: 'Najpierw $7$ pięter w górę'
+    why: 'Od $-3$ jedziemy $3$ piętra do zera i jeszcze $4$ wyżej.'
+  - eq: '4 - 6'
+    op: 'Teraz $6$ pięter w dół'
+    why: 'Z $4.$ piętra zjeżdżamy $4$ piętra do zera i jeszcze $2$ piętra pod ziemię.'
+final: '-3 + 7 - 6 = -2'
 result: 'Antek wysiadł na poziomie **$-2$**.'
 ```
 
@@ -289,14 +283,13 @@ result: 'Antek wysiadł na poziomie **$-2$**.'
 title: Zadanie 2 – zimowy dzień w górach
 prompt: 'W schronisku górskim o 6:00 było −9 °C. Do południa temperatura wzrosła o 12 °C, a po zachodzie słońca spadła o 7 °C. Jaka temperatura była wieczorem?'
 hint: 'Licz krok po kroku: najpierw przejdź przez zero w górę, a potem w dół.'
+idea: 'Wzrost temperatury to dodawanie, spadek – odejmowanie. Liczymy po kolei: najpierw temperaturę w południe, potem wieczorem.'
 steps:
-  - label: 'Krok 1 – Temperatura w południe'
-    eq: '-9 + 12 = 3'
+  - eq: '-9 + 12 = 3'
     note: 'Od $-9$ idziemy $9$ stopni do zera i jeszcze $3$ stopnie w górę – w południe było $3\text{ }^\circ\text{C}$.'
-    op: 'Odejmujemy wieczorny spadek o $7\text{ }^\circ\text{C}$'
-    why: 'Spadek temperatury oznacza przesunięcie o $7$ jednostek w lewo na osi liczbowej.'
-  - label: 'Krok 2 – Temperatura wieczorem'
-    eq: '3 - 7 = -4'
+    op: 'Wieczorem odejmujemy spadek o $7\text{ }^\circ\text{C}$'
+  - eq: '3 - 7 = -4'
+final: '-9 + 12 - 7 = -4'
 result: 'Wieczorem termometr wskazywał **$-4\text{ }^\circ\text{C}$**.'
 ```
 
@@ -304,17 +297,15 @@ result: 'Wieczorem termometr wskazywał **$-4\text{ }^\circ\text{C}$**.'
 title: Zadanie 3 – anulowana kara w grze
 prompt: 'Nina miała w grze komputerowej −2 punkty. Za znalezienie ukrytego klucza system usunął jej wcześniejszą karę wynoszącą −6 punktów. Zapisz tę sytuację za pomocą odejmowania i oblicz nowy wynik Niny.'
 hint: 'Usunięcie kary −6 oznacza odjęcie liczby −6 od aktualnego wyniku −2.'
+idea: 'Usunięcie kary zapisujemy jako odjęcie $-6$. Odjęcie liczby ujemnej zamieniamy na dodanie liczby przeciwnej.'
 steps:
-  - label: 'Krok 1 – Zapisujemy usunięcie kary jako odejmowanie'
-    eq: '-2 - (-6)'
-    op: 'Zamieniamy odjęcie liczby ujemnej na dodanie liczby przeciwnej'
-    why: 'Anulowanie kary $-6$ poprawia wynik o $6$ punktów, więc $- (-6)$ zamieniamy na $+ 6$.'
-  - label: 'Krok 2 – Przekształcony rachunek'
-    eq: '-2 + 6'
-    op: 'Przesuwamy się od $-2$ o $6$ kroków w prawo'
-    why: 'Dwa kroki doprowadzają do zera, a pozostałe $4$ kroki prowadzą na stronę dodatnią.'
-  - label: 'Krok 3 – Nowy wynik Niny'
-    eq: '4'
+  - eq: '-2 - (-6)'
+    op: 'Zamieniamy $-(-6)$ na $+6$'
+    why: 'Anulowanie kary $-6$ poprawia wynik o $6$ punktów – tak samo jak dodanie $6$.'
+  - eq: '-2 + 6'
+    op: 'Od $-2$ idziemy $6$ kroków w prawo'
+    why: 'Dwa kroki prowadzą do zera, a pozostałe $4$ – na stronę dodatnią.'
+final: '-2 - (-6) = 4'
 result: 'Nina ma teraz **$4$ punkty**.'
 ```
 

@@ -85,24 +85,17 @@ parts:
 ```
 
 ```derivation
-title: 'Ile kosztują rolki za 240 zł po rabacie 15%?'
-intro: 'Rozkładamy rabat $15\%$ na dwa proste klocki: $10\%$ oraz $5\%$.'
+title: 'Przykład – rolki za 240 zł po rabacie 15%'
+idea: 'Rabat $15\%$ składamy z dwóch prostych klocków: $10\%$ to jedna dziesiąta ceny, a $5\%$ – połowa z tego. Na końcu odejmujemy rabat od ceny.'
 steps:
-  - label: 'Krok 1 – Klocek 10%'
-    eq: '10\%\text{ z } 240\text{ zł} = 240 : 10 = 24\text{ zł}'
-    op: 'Dzielimy wartość klocka $10\%$ na pół, żeby dostać $5\%$'
-    why: 'Dziesięć procent to jedna dziesiąta całości, a $5\%$ to dokładnie połowa z $10\%$.'
-  - label: 'Krok 2 – Klocek 5%'
-    eq: '5\%\text{ z } 240\text{ zł} = 24 : 2 = 12\text{ zł}'
-    op: 'Dodajemy oba klocki ($10\% + 5\%$), żeby złożyć $15\%$'
-    why: 'Suma obu kawałków daje łączną wysokość rabatu.'
-  - label: 'Krok 3 – Złożenie rabatu 15%'
-    eq: '15\%\text{ z } 240\text{ zł} = 24\text{ zł} + 12\text{ zł} = 36\text{ zł}'
+  - eq: '10\%\text{ z } 240\text{ zł} = 240 : 10 = 24\text{ zł}'
+    op: 'Połowa z tego to $5\%$'
+  - eq: '5\%\text{ z } 240\text{ zł} = 24 : 2 = 12\text{ zł}'
+    op: 'Składamy $15\% = 10\% + 5\%$'
+  - eq: '15\%\text{ z } 240\text{ zł} = 24\text{ zł} + 12\text{ zł} = 36\text{ zł}'
     note: 'Kwota $36\text{ zł}$ to sama obniżka (rabat).'
-    op: 'Odejmujemy rabat od pierwotnej ceny rolek'
-    why: 'Rabat zmniejsza cenę, więc od $240\text{ zł}$ odejmujemy $36\text{ zł}$.'
-  - label: 'Krok 4 – Cena po obniżce'
-    eq: '240\text{ zł} - 36\text{ zł} = 204\text{ zł}'
+    op: 'Odejmujemy rabat od ceny rolek'
+final: '240\text{ zł} - 36\text{ zł} = 204\text{ zł}'
 result: 'Kacper zapłaci przy kasie dokładnie **$204\text{ zł}$**!'
 ```
 
@@ -137,29 +130,25 @@ Zobaczmy oba przykłady krok po kroku:
 
 ```derivation
 title: 'Obliczanie procentu przez zamianę na ułamek'
-intro: 'Procent zapisujemy jako ułamek zwykły albo dziesiętny, a następnie mnożymy przez daną wielkość.'
-steps:
-  - label: 'Przykład 1 – Oblicz $18\%$ z $50\text{ kg}$'
-    eq: '18\%\text{ z } 50\text{ kg}'
-    op: 'Zamieniamy $18\%$ na ułamek zwykły $\frac{18}{100}$ i mnożymy przez $50$'
-    why: 'Procent to setna część całości, więc $18\%$ to zawsze $\frac{18}{100}$.'
-  - eq: '\frac{18}{100} \cdot 50'
-    op: 'Skracamy $50$ i $100$ przez $50$'
-    why: 'W setce mieszczą się dokładnie dwie pięćdziesiątki ($100 : 50 = 2$), dzięki czemu rachunek robi się banalny!'
-  - eq: '\frac{18}{2}'
-    op: 'Dzielimy $18$ przez $2$'
-    why: 'Kreska ułamkowa zastępuje znak dzielenia.'
-  - eq: '9\text{ kg}'
-  - label: 'Przykład 2 – Oblicz $35\%$ z $80\text{ zł}$'
-    eq: '35\%\text{ z } 80\text{ zł}'
-    op: 'Zamieniamy $35\%$ na ułamek dziesiętny $0{,}35$ i mnożymy przez $80$'
-    why: 'Ułamek $\frac{35}{100}$ można od razu zapisać jako $0{,}35$.'
-  - eq: '0{,}35 \cdot 80'
-    op: 'Wykonujemy mnożenie'
-    why: 'Mnożymy $35 \cdot 8 = 280$, a następnie odpowiednio ustawiamy przecinek.'
-  - eq: '28\text{ zł}'
-    note: 'Sprawdzenie metodą klocków: $10\%$ z $80\text{ zł}$ to $8\text{ zł}$, więc $30\%$ to $24\text{ zł}$, a $5\%$ to $4\text{ zł}$. Razem: $24 + 4 = 28\text{ zł}$ – zgadza się co do złotówki!'
-result: 'Obie metody – z ułamkiem zwykłym i z ułamkiem dziesiętnym – prowadzą do dokładnego wyniku ($9\text{ kg}$ oraz $28\text{ zł}$).'
+parts:
+  - label: 'Przykład 1'
+    task: '18\%\text{ z } 50\text{ kg}'
+    idea: 'Procent to setna część całości, więc $18\% = \frac{18}{100}$. Mnożymy ten ułamek przez $50$.'
+    steps:
+      - eq: '18\%\text{ z } 50\text{ kg} = \frac{18}{100} \cdot 50'
+        op: 'Skracamy $50$ i $100$ przez $50$'
+        why: 'W setce mieszczą się dokładnie dwie pięćdziesiątki ($100 : 50 = 2$), więc zostaje proste dzielenie.'
+      - eq: '\frac{18}{2} = 9\text{ kg}'
+    final: '18\%\text{ z } 50\text{ kg} = 9\text{ kg}'
+  - label: 'Przykład 2'
+    task: '35\%\text{ z } 80\text{ zł}'
+    idea: 'Tym razem zapisujemy procent jako ułamek dziesiętny: $35\% = \frac{35}{100} = 0{,}35$, i mnożymy.'
+    steps:
+      - eq: '35\%\text{ z } 80\text{ zł} = 0{,}35 \cdot 80'
+        op: 'Mnożymy'
+        why: 'Mnożymy bez przecinka: $35 \cdot 80 = 2800$. Liczba $0{,}35$ ma dwie cyfry po przecinku, więc wynik to $28{,}00 = 28$.'
+    final: '35\%\text{ z } 80\text{ zł} = 28\text{ zł}'
+result: 'Oba zapisy procentu – ułamek zwykły i dziesiętny – prowadzą do dokładnego wyniku. Sprawdzenie przykładu 2 metodą klocków: $10\%$ z $80\text{ zł}$ to $8\text{ zł}$, więc $30\%$ to $24\text{ zł}$, a $5\%$ to $4\text{ zł}$. Razem: $24 + 4 = 28\text{ zł}$ – zgadza się co do złotówki!'
 ```
 
 ```callout
@@ -245,21 +234,20 @@ Która oferta jest korzystniejsza? Porównajmy ceny końcowe w obu sklepach krok
 
 ```derivation
 title: 'Porównanie dwóch promocji na plecak za 160 zł'
-steps:
-  - label: 'Sklep A – Rabat kwotowy −30 zł'
-    eq: '160\text{ zł} - 30\text{ zł} = 130\text{ zł}'
-  - label: 'Sklep B – Rabat 20% metodą klocków'
-    eq: '10\%\text{ ze } 160\text{ zł} = 160 : 10 = 16\text{ zł}'
-    op: 'Mnożymy klocek $10\%$ przez $2$, żeby uzyskać $20\%$'
-    why: 'Dwadzieścia procent to dokładnie dwa klocki po $10\%$.'
-  - eq: '20\%\text{ ze } 160\text{ zł} = 2 \cdot 16\text{ zł} = 32\text{ zł}'
-    op: 'Odejmujemy rabat $32\text{ zł}$ od ceny plecaka'
-    why: 'Dzięki temu poznamy cenę końcową w sklepie B.'
-  - eq: '160\text{ zł} - 32\text{ zł} = 128\text{ zł}'
-    op: 'Porównujemy ceny końcowe w obu sklepach'
-    why: 'Sprawdzamy różnicę między kwotą $130\text{ zł}$ a $128\text{ zł}$.'
-  - label: 'Porównanie ofert'
-    eq: '130\text{ zł} - 128\text{ zł} = 2\text{ zł}'
+parts:
+  - label: 'Sklep A – rabat $30\text{ zł}$'
+    final: '160\text{ zł} - 30\text{ zł} = 130\text{ zł}'
+  - label: 'Sklep B – rabat $20\%$'
+    idea: '$20\%$ to dwa klocki po $10\%$. Liczymy rabat i odejmujemy go od ceny.'
+    steps:
+      - eq: '10\%\text{ ze } 160\text{ zł} = 160 : 10 = 16\text{ zł}'
+        op: 'Bierzemy dwa takie klocki'
+      - eq: '20\%\text{ ze } 160\text{ zł} = 2 \cdot 16\text{ zł} = 32\text{ zł}'
+        op: 'Odejmujemy rabat od ceny plecaka'
+    final: '160\text{ zł} - 32\text{ zł} = 128\text{ zł}'
+  - label: 'Porównanie'
+    idea: 'Odejmujemy niższą cenę końcową od wyższej.'
+    final: '130\text{ zł} - 128\text{ zł} = 2\text{ zł}'
 result: 'Promocja procentowa w sklepie B pozwala zaoszczędzić o **$2\text{ zł}$ więcej** ($128\text{ zł}$ zamiast $130\text{ zł}$)!'
 ```
 
@@ -280,45 +268,38 @@ pairs:
 title: Zadanie 1 – słuchawki na wyprzedaży
 prompt: 'Słuchawki bezprzewodowe kosztowały 180 zł. W weekendowej promocji przeceniono je o 15%. Ile złotych wynosi obniżka, a ile kosztują słuchawki po obniżce?'
 hint: 'Rozbij 15% na 10% + 5%. Ile to 10% ze 180 zł? A ile wynosi połowa tego wyniku?'
-steps:
-  - label: 'Krok 1 – Klocek 10%'
-    eq: '10\%\text{ ze } 180\text{ zł} = 180 : 10 = 18\text{ zł}'
-    op: 'Dzielimy wynik przez $2$, aby policzyć $5\%$'
-    why: 'Pięć procent to dokładnie połowa z $10\%$.'
-  - label: 'Krok 2 – Klocek 5%'
-    eq: '5\%\text{ ze } 180\text{ zł} = 18 : 2 = 9\text{ zł}'
-    op: 'Dodajemy oba klocki, aby uzyskać rabat $15\%$'
-    why: 'Składamy $15\%$ jako sumę $10\% + 5\%$.'
-  - label: 'Krok 3 – Wysokość obniżki (15%)'
-    eq: '15\%\text{ ze } 180\text{ zł} = 18\text{ zł} + 9\text{ zł} = 27\text{ zł}'
-    op: 'Odejmujemy obniżkę od starej ceny słuchawek'
-    why: 'Cena po przecenie to cena pierwotna pomniejszona o kwotę rabatu.'
-  - label: 'Krok 4 – Nowa cena słuchawek'
-    eq: '180\text{ zł} - 27\text{ zł} = 153\text{ zł}'
-result: '**Odpowiedź:** Obniżka wynosi **$27\text{ zł}$**, a słuchawki po obniżce kosztują **$153\text{ zł}$**.'
+parts:
+  - label: 'Ile wynosi obniżka?'
+    idea: 'Rozkładamy $15\%$ na klocki $10\% + 5\%$; $5\%$ to połowa z $10\%$.'
+    steps:
+      - eq: '10\%\text{ ze } 180\text{ zł} = 180 : 10 = 18\text{ zł}'
+        op: 'Połowa z tego to $5\%$'
+      - eq: '5\%\text{ ze } 180\text{ zł} = 18 : 2 = 9\text{ zł}'
+        op: 'Składamy $15\% = 10\% + 5\%$'
+    final: '15\%\text{ ze } 180\text{ zł} = 18\text{ zł} + 9\text{ zł} = 27\text{ zł}'
+  - label: 'Ile kosztują słuchawki po obniżce?'
+    idea: 'Od starej ceny odejmujemy obniżkę.'
+    final: '180\text{ zł} - 27\text{ zł} = 153\text{ zł}'
 ```
 
 ```reveal
 title: Zadanie 2 – porównaj dwie promocje na grę planszową
 prompt: 'Ulubiona gra planszowa Igora kosztuje 120 zł. Sklep „Kostka” daje kupon na 25 zł zniżki, a sklep „Plansza” obniża cenę o 20%. W którym sklepie gra wyjdzie taniej i o ile złotych?'
 hint: 'Oblicz $20\%$ ze $120\text{ zł}$ (np. jako $2 \cdot 10\%$) i porównaj z kwotą $25\text{ zł}$.'
-steps:
-  - label: 'Sklep „Kostka” – Kupon na 25 zł zniżki'
-    eq: '120\text{ zł} - 25\text{ zł} = 95\text{ zł}'
-  - label: 'Sklep „Plansza” – Obliczamy 10% ze 120 zł'
-    eq: '10\%\text{ ze } 120\text{ zł} = 120 : 10 = 12\text{ zł}'
-    op: 'Mnożymy przez $2$, żeby otrzymać rabat $20\%$'
-    why: 'Dwadzieścia procent to dwa klocki po $10\%$.'
-  - label: 'Sklep „Plansza” – Rabat 20%'
-    eq: '20\%\text{ ze } 120\text{ zł} = 2 \cdot 12\text{ zł} = 24\text{ zł}'
-    op: 'Odejmujemy rabat od ceny gry'
-    why: 'Sprawdzamy, ile trzeba zapłacić przy kasie w sklepie „Plansza”.'
-  - label: 'Sklep „Plansza” – Cena po obniżce'
-    eq: '120\text{ zł} - 24\text{ zł} = 96\text{ zł}'
-    op: 'Porównujemy ceny w obu sklepach'
-    why: 'Odejmujemy niższą cenę od wyższej, żeby zobaczyć, ile oszczędzimy.'
-  - label: 'Porównanie cen'
-    eq: '96\text{ zł} - 95\text{ zł} = 1\text{ zł}'
+parts:
+  - label: 'Sklep „Kostka” – kupon $25\text{ zł}$'
+    final: '120\text{ zł} - 25\text{ zł} = 95\text{ zł}'
+  - label: 'Sklep „Plansza” – rabat $20\%$'
+    idea: '$20\%$ to dwa klocki po $10\%$. Liczymy rabat i odejmujemy go od ceny.'
+    steps:
+      - eq: '10\%\text{ ze } 120\text{ zł} = 120 : 10 = 12\text{ zł}'
+        op: 'Bierzemy dwa takie klocki'
+      - eq: '20\%\text{ ze } 120\text{ zł} = 2 \cdot 12\text{ zł} = 24\text{ zł}'
+        op: 'Odejmujemy rabat od ceny gry'
+    final: '120\text{ zł} - 24\text{ zł} = 96\text{ zł}'
+  - label: 'Porównanie'
+    idea: 'Odejmujemy niższą cenę od wyższej – tyle można zaoszczędzić.'
+    final: '96\text{ zł} - 95\text{ zł} = 1\text{ zł}'
 result: '**Odpowiedź:** W sklepie „Kostka” gra jest tańsza o **$1\text{ zł}$** ($95\text{ zł}$ zamiast $96\text{ zł}$).'
 ```
 
@@ -326,24 +307,22 @@ result: '**Odpowiedź:** W sklepie „Kostka” gra jest tańsza o **$1\text{ z�
 title: Zadanie 3 – etykieta czekolady i oszczędności Leny
 prompt: 'a) Tabliczka gorzkiej czekolady waży 200 g i zawiera 70% kakao. Ile gramów kakao jest w całej tabliczce, a ile gramów stanowią pozostałe składniki? b) Lena dostaje 80 zł miesięcznego kieszonkowego i postanowiła odkładać 25% tej kwoty. Ile zaoszczędzi przez 4 miesiące?'
 hint: 'W punkcie a) policz $10\%$ z $200\text{ g}$, a potem pomnóż przez $7$. W punkcie b) pamiętaj, że $25\%$ to ćwierć.'
-steps:
-  - label: 'Podpunkt a) – Masa 10% tabliczki'
-    eq: '10\%\text{ z } 200\text{ g} = 200 : 10 = 20\text{ g}'
-    op: 'Mnożymy przez $7$, aby otrzymać $70\%$ kakao'
-    why: 'Siedemdziesiąt procent składa się z siedmiu klocków po $10\%$.'
-  - label: 'Podpunkt a) – Masa kakao (70%)'
-    eq: '70\%\text{ z } 200\text{ g} = 7 \cdot 20\text{ g} = 140\text{ g}'
-    op: 'Odejmujemy masę kakao od całej masy tabliczki'
-    why: 'Wszystkie składniki razem ważą $200\text{ g}$, więc reszta to pozostałe składniki ($30\%$).'
-  - label: 'Podpunkt a) – Pozostałe składniki'
-    eq: '200\text{ g} - 140\text{ g} = 60\text{ g}'
-  - label: 'Podpunkt b) – Miesięczne oszczędności Leny (25%)'
-    eq: '25\%\text{ z } 80\text{ zł} = 80 : 4 = 20\text{ zł}'
-    op: 'Mnożymy miesięczną oszczędność przez $4$ miesiące'
-    why: 'Lena odkłada po $20\text{ zł}$ co miesiąc, więc przez $4$ miesiące uzbiera czterokrotność tej kwoty.'
-  - label: 'Podpunkt b) – Oszczędności po 4 miesiącach'
-    eq: '4 \cdot 20\text{ zł} = 80\text{ zł}'
-result: '**Odpowiedź:** a) W tabliczce jest **$140\text{ g}$** kakao i **$60\text{ g}$** pozostałych składników. b) Przez $4$ miesiące Lena zaoszczędzi **$80\text{ zł}$**.'
+parts:
+  - label: 'a) Ile gramów kakao jest w tabliczce?'
+    idea: '$70\%$ to siedem klocków po $10\%$.'
+    steps:
+      - eq: '10\%\text{ z } 200\text{ g} = 200 : 10 = 20\text{ g}'
+        op: 'Bierzemy siedem takich klocków'
+    final: '70\%\text{ z } 200\text{ g} = 7 \cdot 20\text{ g} = 140\text{ g}'
+  - label: 'a) Ile ważą pozostałe składniki?'
+    idea: 'Wszystkie składniki razem ważą $200\text{ g}$, więc pozostałe składniki to tabliczka bez kakao.'
+    final: '200\text{ g} - 140\text{ g} = 60\text{ g}'
+  - label: 'b) Ile Lena zaoszczędzi przez $4$ miesiące?'
+    idea: '$25\%$ to ćwierć, więc co miesiąc Lena odkłada $\frac{1}{4}$ kieszonkowego. Potem mnożymy przez $4$ miesiące.'
+    steps:
+      - eq: '25\%\text{ z } 80\text{ zł} = 80 : 4 = 20\text{ zł}'
+        op: 'Mnożymy przez $4$ miesiące'
+    final: '4 \cdot 20\text{ zł} = 80\text{ zł}'
 ```
 
 ## Sprawdź się

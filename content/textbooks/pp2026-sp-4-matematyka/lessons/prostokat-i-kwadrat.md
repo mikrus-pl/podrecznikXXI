@@ -222,30 +222,25 @@ pairs:
 title: Zadanie 1 – cięcie prostokąta
 prompt: 'Maja wycięła z papieru prostokąt o bokach $9\text{ cm}$ i $3\text{ cm}$. Chce go pociąć prostymi cięciami na jednakowe kwadraty o jak największym boku, tak aby nic nie zostało. Ile kwadratów otrzyma i jaki będzie bok każdego z nich?'
 hint: 'Największy możliwy bok kwadratu nie może przekraczać krótszego boku prostokąta. Sprawdź, ile razy 3 cm mieści się w 9 cm.'
-steps:
-  - label: 'Krok 1 – Wyznaczenie największego boku kwadratu'
-    text: 'Kwadrat musi zmieścić się w szerokości prostokąta, więc jego bok jest równy krótszemu bokowi prostokąta.'
-    eq: 'a = 3\text{ cm}'
-    op: 'Dzielimy dłuższy bok prostokąta ($9\text{ cm}$) przez bok kwadratu ($3\text{ cm}$)'
-    why: 'Dzielenie pokaże, ile jednakowych kwadratów zmieści się obok siebie wzdłuż dłuższego boku bez żadnych resztek.'
-  - label: 'Krok 2 – Liczba otrzymanych kwadratów'
-    eq: '9\text{ cm} : 3\text{ cm} = 3'
-result: 'Maja otrzyma dokładnie **$3$ jednakowe kwadraty** o boku **$3\text{ cm}$**.'
+parts:
+  - label: 'Jaki bok będzie miał każdy kwadrat?'
+    idea: 'Kwadrat musi zmieścić się w szerokości prostokąta, więc jego bok może być co najwyżej tak długi jak krótszy bok prostokąta.'
+    final: 'a = 3\text{ cm}'
+  - label: 'Ile kwadratów otrzyma Maja?'
+    idea: 'Sprawdź, ile razy bok kwadratu mieści się w dłuższym boku prostokąta – bez resztek.'
+    final: '9\text{ cm} : 3\text{ cm} = 3'
 ```
 
 ```reveal
 title: Zadanie 2 – zagadka z przekątnymi
 prompt: 'Przekątne prostokąta przecięły się w punkcie $S$. Odcinek od wierzchołka $A$ do punktu $S$ ma długość $4\text{ cm}$. Jaką długość ma każda z dwóch przekątnych tego prostokąta?'
 hint: 'Pamiętaj, że przekątne prostokąta są równe i dzielą się dokładnie na połowy!'
+idea: 'Przekątne prostokąta dzielą się na połowy, więc punkt $S$ jest środkiem przekątnej $AC$ – cała przekątna jest dwa razy dłuższa niż $AS$.'
 steps:
-  - label: 'Krok 1 – Długość pierwszej przekątnej'
-    text: 'Punkt $S$ dzieli przekątną $AC$ dokładnie na połowy, więc cała przekątna jest dwa razy dłuższa od odcinka $AS$.'
-    eq: 'AC = 2 \cdot 4\text{ cm} = 8\text{ cm}'
-    op: 'Korzystamy z własności równości przekątnych prostokąta'
-    why: 'W każdym prostokącie obie przekątne mają dokładnie tę samą długość.'
-  - label: 'Krok 2 – Długość drugiej przekątnej'
-    eq: 'BD = 8\text{ cm}'
-result: '**Każda z dwóch przekątnych ma długość $8\text{ cm}$.**'
+  - eq: 'AC = 2 \cdot 4\text{ cm} = 8\text{ cm}'
+    op: 'Druga przekątna jest tak samo długa'
+    why: 'W każdym prostokącie obie przekątne mają tę samą długość.'
+final: 'AC = BD = 8\text{ cm}'
 ```
 
 ```reveal

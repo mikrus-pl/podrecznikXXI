@@ -141,20 +141,15 @@ done: Znam oba kierunki!
 Na planach domów czy boisk spotkasz skale takie jak `1 : 50`, `1 : 100` albo `1 : 1000`. Na mapach miast i gór liczby są jeszcze większe, na przykład **1 : 100 000**.
 
 ```derivation
-title: 'Przykład – Ile kilometrów to 1 cm na mapie w skali 1 : 100 000?'
-intro: 'Zastosuj prosty dwustopniowy trik ze skreślaniem zer, aby szybko zamienić centymetry w terenie na kilometry.'
+title: 'Przykład – ile kilometrów to 1 cm na mapie?'
+intro: 'Skala $1 : 100\ 000$ mówi, że $1\text{ cm}$ na mapie to $100\ 000\text{ cm}$ w terenie.'
+task: '100\ 000\text{ cm} = {?}\text{ km}'
+idea: 'Zamieniaj w dwóch skokach. Najpierw na metry – skreśl $2$ zera, bo $1\text{ m} = 100\text{ cm}$. Potem na kilometry – skreśl $3$ zera, bo $1\text{ km} = 1000\text{ m}$.'
 steps:
-  - label: 'Krok 1 – Odczytujemy skalę w centymetrach'
-    text: 'Skala $1 : 100\ 000$ mówi, że $1\text{ cm}$ na mapie to w terenie:'
-    eq: '100\ 000\text{ cm}'
-    op: 'Zamieniamy centymetry na metry (skreślamy $2$ zera)'
-    why: 'Jeden metr ma $100\text{ cm}$, więc dzielenie przez $100$ ucina dwa zera na końcu liczby.'
-  - label: 'Krok 2 – Wynik w metrach'
-    eq: '1000\text{ m}'
-    op: 'Zamieniamy metry na kilometry (skreślamy $3$ zera)'
-    why: 'Jeden kilometr ma $1000\text{ m}$, więc dzielenie przez $1000$ ucina kolejne trzy zera.'
-  - label: 'Krok 3 – Wynik w kilometrach'
-    eq: '1\text{ km}'
+  - eq: '100\ 000\text{ cm} = 1000\text{ m}'
+    op: 'Teraz na kilometry – skreślamy $3$ zera'
+  - eq: '1000\text{ m} = 1\text{ km}'
+final: '100\ 000\text{ cm} = 1\text{ km}'
 result: 'Na mapie w skali **$1 : 100\ 000$** odcinek długości **$1\text{ cm}$** odpowiada dokładnie **$1\text{ km}$** w terenie.'
 ```
 
@@ -180,64 +175,43 @@ pairs:
 title: Zadanie 1 – pokój Hani
 prompt: 'Pokój Hani ma wymiary 4 m na 3 m. Jakie wymiary będzie miał prostokąt przedstawiający ten pokój na planie w skali 1 : 100, a jakie w skali 1 : 50?'
 hint: Najpierw zamień metry na centymetry ($4\text{ m} = 400\text{ cm}$, $3\text{ m} = 300\text{ cm}$), a potem podziel przez liczbę ze skali.
-steps:
-  - label: 'Krok 1 – Zamiana wymiarów pokoju na centymetry'
-    text: 'Przed obliczeniami na planie zamieniamy metry na centymetry ($1\text{ m} = 100\text{ cm}$):'
-    eq: '4\text{ m} = 400\text{ cm}'
-    note: 'Tak samo szerokość: $3\text{ m} = 300\text{ cm}$.'
-    op: 'Obliczamy wymiary w skali $1 : 100$ (dzielimy przez $100$)'
-    why: 'Skala $1 : 100$ pomniejsza każdy wymiar $100$ razy.'
-  - label: 'Krok 2 – Długość w skali 1 : 100'
-    eq: '400\text{ cm} : 100 = 4\text{ cm}'
-    op: 'Dzielimy szerokość przez $100$'
-    why: 'Oba wymiary pokoju pomniejszamy w tej samej skali.'
-  - label: 'Krok 3 – Szerokość w skali 1 : 100'
-    eq: '300\text{ cm} : 100 = 3\text{ cm}'
-  - label: 'Krok 4 – Długość w skali 1 : 50'
-    text: 'W skali $1 : 50$ każdy wymiar dzielimy przez $50$:'
-    eq: '400\text{ cm} : 50 = 8\text{ cm}'
-    op: 'Dzielimy szerokość przez $50$'
-    why: 'Dzięki temu otrzymujemy drugi bok prostokąta na większym planie.'
-  - label: 'Krok 5 – Szerokość w skali 1 : 50'
-    eq: '300\text{ cm} : 50 = 6\text{ cm}'
-result: 'W skali **$1 : 100$** pokój będzie prostokątem **$4\text{ cm}$ na $3\text{ cm}$**, a w skali **$1 : 50$** – prostokątem **$8\text{ cm}$ na $6\text{ cm}$**.'
+intro: 'Najpierw zamieniamy metry na centymetry: $4\text{ m} = 400\text{ cm}$ i $3\text{ m} = 300\text{ cm}$.'
+parts:
+  - label: 'a) Skala $1 : 100$'
+    idea: 'Skala $1 : 100$ pomniejsza każdy wymiar $100$ razy, więc długość i szerokość dzielimy przez $100$.'
+    steps:
+      - eq: '400\text{ cm} : 100 = 4\text{ cm}'
+      - eq: '300\text{ cm} : 100 = 3\text{ cm}'
+    final: '\text{prostokąt } 4\text{ cm} \times 3\text{ cm}'
+  - label: 'b) Skala $1 : 50$'
+    idea: 'Skala $1 : 50$ pomniejsza każdy wymiar $50$ razy, więc długość i szerokość dzielimy przez $50$.'
+    steps:
+      - eq: '400\text{ cm} : 50 = 8\text{ cm}'
+      - eq: '300\text{ cm} : 50 = 6\text{ cm}'
+    final: '\text{prostokąt } 8\text{ cm} \times 6\text{ cm}'
 ```
 
 ```reveal
 title: Zadanie 2 – trasa na mapie
 prompt: 'Na mapie turystycznej w skali 1 : 100 000 szlak od schroniska do punktu widokowego ma długość 7 cm. Ile kilometrów ma ten szlak w rzeczywistości?'
 hint: Sprawdź, ilu kilometrom odpowiada 1 cm na tej mapie.
+idea: 'Sprawdź, ile kilometrów w terenie to $1\text{ cm}$ na mapie, a potem weź $7$ razy tyle.'
 steps:
-  - label: 'Krok 1 – Ile centymetrów w terenie to 1 cm na mapie?'
-    eq: '100\ 000\text{ cm}'
-    op: 'Zamieniamy centymetry na metry (dzielimy przez $100$)'
-    why: 'Jeden metr ma $100\text{ cm}$, więc odcinamy dwa zera.'
-  - label: 'Krok 2 – Zamiana na metry'
-    eq: '1000\text{ m}'
-    op: 'Zamieniamy metry na kilometry (dzielimy przez $1000$)'
-    why: 'Jeden kilometr ma $1000\text{ m}$, więc odcinamy kolejne trzy zera.'
-  - label: 'Krok 3 – Ile kilometrów odpowiada 1 cm na mapie?'
-    eq: '1\text{ km}'
-    op: 'Mnożymy przez długość szlaku na mapie ($7\text{ cm}$)'
-    why: 'Skoro każdy $1\text{ cm}$ na mapie to $1\text{ km}$ w terenie, to $7\text{ cm}$ daje $7$ razy dłuższy odcinek.'
-  - label: 'Krok 4 – Rzeczywista długość szlaku'
-    eq: '7 \cdot 1\text{ km} = 7\text{ km}'
-result: 'Szlak w rzeczywistości ma długość **$7\text{ km}$**.'
+  - eq: '100\ 000\text{ cm} = 1000\text{ m} = 1\text{ km}'
+    op: 'Szlak ma na mapie $7\text{ cm}$ – bierzemy $7$ razy tyle'
+    why: 'Skala $1 : 100\ 000$ mówi, że każdy $1\text{ cm}$ na mapie to $1\text{ km}$ w terenie. $7\text{ cm}$ to $7$ takich kawałków.'
+final: '7 \cdot 1\text{ km} = 7\text{ km}'
 ```
 
 ```reveal
-title: Zadanie 3 – moneta pod lupą
+title: Zadanie 3 – guzik pod lupą
 prompt: 'Na rysunku w skali 3 : 1 średnica koła przedstawiającego guzik wynosi 6 cm. Jaką średnicę ma prawdziwy guzik?'
 hint: 'Czy w skali 3 : 1 rysunek jest większy, czy mniejszy niż prawdziwy guzik?'
+idea: 'Skala $3 : 1$ powiększa $3$ razy, więc prawdziwy guzik jest $3$ razy mniejszy niż na rysunku.'
 steps:
-  - label: 'Krok 1 – Zmniejszamy wymiar z rysunku 3 razy'
-    text: 'Skala $3 : 1$ powiększa $3$ razy, więc prawdziwy guzik jest $3$ razy mniejszy niż na rysunku:'
-    eq: '6\text{ cm} : 3 = 2\text{ cm}'
-    op: 'Możemy też zapisać wynik w milimetrach'
-    why: 'Jeden centymetr to $10\text{ mm}$, więc średnicę guzika łatwo podać w milimetrach.'
-  - label: 'Krok 2 – Zapis w milimetrach'
-    eq: '2\text{ cm} = 20\text{ mm}'
-result: 'Prawdziwy guzik ma średnicę **$2\text{ cm}$** (czyli **$20\text{ mm}$**).'
+  - eq: '6\text{ cm} : 3 = 2\text{ cm}'
+    op: 'Zapisujemy też w milimetrach: $1\text{ cm} = 10\text{ mm}$'
+final: '6\text{ cm} : 3 = 2\text{ cm} = 20\text{ mm}'
 ```
 
 ## Sprawdź się

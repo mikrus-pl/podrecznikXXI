@@ -124,33 +124,30 @@ Policz w myślach: $8 + 1 + 6 = 15$, $3 + 5 + 7 = 15$, $4 + 9 + 2 = 15$, a po pr
 title: Łamigłówka 1 – napraw kwadrat magiczny!
 prompt: 'W poniższym kwadracie magicznym (suma w każdym wierszu, kolumnie i po przekątnej wynosi 15) wiatr wywiał trzy liczby oznaczone literami A, B i C. Górny wiersz: 2, A, 6. Środkowy wiersz: 9, 5, B. Dolny wiersz: C, 3, 8. Jakie liczby kryją się pod A, B i C?'
 hint: W każdym wierszu i kolumnie brakuje tylko jednej liczby – odejmij dwie znane liczby od 15!
-steps:
-  - label: 'Górny wiersz – szukamy liczby $A$'
-    eq: '2 + A + 6 = 15'
-    op: 'Dodajemy dwie znane liczby: $2 + 6$'
-    why: 'Znamy już sumę $8$, więc łatwo sprawdzimy, ile brakuje do $15$.'
-  - eq: '8 + A = 15'
-    op: 'Odejmujemy $8$ od $15$'
-    why: 'Szukamy liczby, która dodana do $8$ daje magiczną sumę $15$.'
-  - eq: 'A = 7'
-  - label: 'Środkowy wiersz – szukamy liczby $B$'
-    eq: '9 + 5 + B = 15'
-    op: 'Dodajemy $9 + 5$'
-    why: 'Łączymy znane liczby w tym wierszu.'
-  - eq: '14 + B = 15'
-    op: 'Odejmujemy $14$ od $15$'
-    why: 'Do $15$ brakuje dokładnie jedynki.'
-  - eq: 'B = 1'
-  - label: 'Dolny wiersz – szukamy liczby $C$'
-    eq: 'C + 3 + 8 = 15'
-    op: 'Dodajemy $3 + 8$'
-    why: 'Sumujemy dwie znane liczby w dolnym wierszu.'
-  - eq: 'C + 11 = 15'
-    op: 'Odejmujemy $11$ od $15$'
-    why: 'Wyznaczamy brakującą liczbę w tym wierszu.'
-  - eq: 'C = 4'
-    note: 'Sprawdzenie po przekątnych: $2 + 5 + 8 = 15$ oraz $6 + 5 + 4 = 15$. Wszystkie cyfry od $1$ do $9$ wystąpiły dokładnie raz!'
-result: 'Szukane liczby to **$A = 7$**, **$B = 1$** oraz **$C = 4$**.'
+parts:
+  - label: 'Górny wiersz – liczba $A$'
+    steps:
+      - eq: '2 + A + 6 = 15'
+        op: 'Dodajemy znane liczby'
+      - eq: '8 + A = 15'
+        op: 'Odejmujemy $8$ od $15$'
+        why: 'Szukamy liczby, która dodana do $8$ daje $15$ – to właśnie różnica $15 - 8$.'
+    final: 'A = 7'
+  - label: 'Środkowy wiersz – liczba $B$'
+    steps:
+      - eq: '9 + 5 + B = 15'
+        op: 'Dodajemy znane liczby'
+      - eq: '14 + B = 15'
+        op: 'Odejmujemy $14$ od $15$'
+    final: 'B = 1'
+  - label: 'Dolny wiersz – liczba $C$'
+    steps:
+      - eq: 'C + 3 + 8 = 15'
+        op: 'Dodajemy znane liczby'
+      - eq: 'C + 11 = 15'
+        op: 'Odejmujemy $11$ od $15$'
+    final: 'C = 4'
+result: 'Szukane liczby to **$A = 7$**, **$B = 1$** oraz **$C = 4$**. Sprawdzenie po przekątnych: $2 + 5 + 8 = 15$ oraz $6 + 5 + 4 = 15$. Wszystkie cyfry od $1$ do $9$ wystąpiły dokładnie raz!'
 ```
 
 ## Gra na plażę i do pociągu: „Kto powie 21, ten wygrywa!”
@@ -243,19 +240,15 @@ answer: |
 title: Łamigłówka 3 – ślimak na murze
 prompt: 'Ambitny ślimak wspina się na ogrodowy mur o wysokości 10 m. W ciągu dnia wchodzi 3 m w górę, ale w nocy podczas snu zsuwa się 2 m w dół. Jeśli wyruszył w poniedziałek rano, którego dnia dotrze na sam szczyt muru?'
 hint: Nie odpowiadaj od razu „dziesiątego”! Policz wysokość ślimaka pod koniec siódmej nocy i zobacz, co wydarzy się ósmego dnia rano!
+idea: 'Przez pełną dobę ślimak zyskuje tylko $1\text{ m}$. Ale nie licz do $10$ dób – ostatniego dnia ślimak dotrze na szczyt jeszcze przed nocą i już się nie zsunie.'
 steps:
-  - label: 'Krok 1 – Zysk w jedną pełną dobę (dzień i noc)'
-    eq: '3\text{ m} - 2\text{ m} = 1\text{ m}'
-    op: 'Sprawdzamy wysokość ślimaka po $7$ pełnych dobach'
-    why: 'Nie liczymy od razu do $10$ dób, bo ostatniego dnia ślimak dotrze na szczyt jeszcze przed nocą!'
-  - label: 'Krok 2 – Wysokość rano ósmego dnia'
-    eq: '7 \cdot 1\text{ m} = 7\text{ m}'
-    op: 'Dodajemy $3\text{ m}$, które ślimak pokona w ciągu 8. dnia'
-    why: 'Rano ósmego dnia ślimak wspina się w górę o $3\text{ m}$.'
-  - label: 'Krok 3 – Wejście na szczyt ósmego dnia'
-    eq: '7\text{ m} + 3\text{ m} = 10\text{ m}'
-    note: 'Ślimak osiąga szczyt muru i w nocy nie musi się już zsuwać!'
-result: 'Ślimak dotrze na sam szczyt **8. dnia** (w następny poniedziałek).'
+  - eq: '3\text{ m} - 2\text{ m} = 1\text{ m}'
+    op: 'Liczymy wysokość po $7$ pełnych dobach'
+    why: 'Od wysokości $7\text{ m}$ wystarczy jeden dzienny skok o $3\text{ m}$, żeby dojść na szczyt, bo $10 - 3 = 7$.'
+  - eq: '7 \cdot 1\text{ m} = 7\text{ m}'
+    op: 'Ósmego dnia ślimak wchodzi $3\text{ m}$ w górę'
+final: '7\text{ m} + 3\text{ m} = 10\text{ m}'
+result: 'Ślimak dotrze na sam szczyt **8. dnia** (w następny poniedziałek) – jeszcze przed nocą, więc już się nie zsunie.'
 ```
 
 ## Wakacyjny turniej łamigłówek

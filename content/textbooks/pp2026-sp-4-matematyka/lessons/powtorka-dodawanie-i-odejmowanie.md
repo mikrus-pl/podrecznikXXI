@@ -280,27 +280,22 @@ prompt: |
   **3 ★ 8 + 2 6 ◆ = 6 2 5**.
   Jakie cyfry kryją się pod ★ i ◆? Wyjaśnij krok po kroku!
 hint: 'Zacznij jak zawsze od kolumny jedności: 8 + ◆ kończy się piątką, więc ile musi wynosić 8 + ◆?'
-steps:
-  - label: 'Krok 1 – Kolumna jedności (szukamy ◆)'
-    text: 'Suma $8 + \blacklozenge$ daje cyfrę $5$ pod kreską. Ponieważ $8 > 5$, ta suma musi wynosić $15$.'
-    eq: '8 + \blacklozenge = 15'
-    op: 'Odejmujemy $8$, aby wyznaczyć ukrytą cyfrę'
-    why: 'Działaniem odwrotnym do dodawania jest odejmowanie.'
-  - eq: '\blacklozenge = 7'
-    note: 'Pod kreską piszemy $5$, a nad kolumnę dziesiątek przenosimy $1$.'
-    op: 'Przechodzimy do kolumny dziesiątek (z przeniesieniem $1$)'
-    why: 'W dziesiątkach mamy $\bigstar + 6 + 1$, czyli $\bigstar + 7$. Skoro $7 > 2$, suma musi wynosić $12$.'
-  - label: 'Krok 2 – Kolumna dziesiątek (szukamy ★)'
-    eq: '\bigstar + 7 = 12'
-    op: 'Odejmujemy $7$, aby wyznaczyć cyfrę ★'
-    why: 'Szukamy brakującego składnika sumy równej $12$.'
-  - eq: '\bigstar = 5'
-    note: 'Pod kreską piszemy $2$, a do setek przenosimy $1$.'
-    op: 'Sprawdzamy kolumnę setek i całe dodawanie'
-    why: 'Zawsze weryfikujemy znalezione cyfry w pełnym rachunku.'
-  - label: 'Krok 3 – Sprawdzenie'
-    eq: '358 + 267 = 625'
-    note: 'W kolumnie setek: $3 + 2 + 1 = 6$. Zgadza się!'
+parts:
+  - label: 'Kolumna jedności – szukamy ◆'
+    idea: 'Suma $8 + \blacklozenge$ daje pod kreską cyfrę $5$. Ponieważ $8 > 5$, ta suma musi wynosić $15$.'
+    steps:
+      - eq: '8 + \blacklozenge = 15'
+        op: 'Odejmujemy $8$'
+    final: '\blacklozenge = 7'
+  - label: 'Kolumna dziesiątek – szukamy ★'
+    idea: 'Pod kreską w jednościach piszemy $5$, a $1$ przenosimy do dziesiątek. W dziesiątkach jest więc $\bigstar + 6 + 1$, czyli $\bigstar + 7$. Skoro $7 > 2$, suma musi wynosić $12$.'
+    steps:
+      - eq: '\bigstar + 7 = 12'
+        op: 'Odejmujemy $7$'
+    final: '\bigstar = 5'
+  - label: 'Sprawdzenie'
+    idea: 'Wstawiamy znalezione cyfry i liczymy całe dodawanie. W setkach jest $3 + 2 + 1 = 6$ (z przeniesieniem) – zgadza się!'
+    final: '358 + 267 = 625'
 result: 'Szukane cyfry to **$\bigstar = 5$** oraz **$\blacklozenge = 7$**.'
 ```
 
@@ -308,21 +303,19 @@ result: 'Szukane cyfry to **$\bigstar = 5$** oraz **$\blacklozenge = 7$**.'
 title: Wyzwanie 2 – o ile zmieni się wynik?
 prompt: 'Antek dodał dwie liczby i otrzymał sumę 420. Jak zmieni się ta suma, jeśli pierwszy składnik zwiększy o 35, a drugi składnik zmniejszy o 15? A co stałoby się z różnicą 420, gdyby zarówno odjemną, jak i odjemnik zwiększyć o 35?'
 hint: 'Dla sumy zsumuj zmiany (+35 i −15). Dla różnicy przypomnij sobie zagadkę o wieku taty i Filipa!'
-steps:
-  - label: 'Część 1 – Łączna zmiana sumy'
-    text: 'Dodajemy $35$ do pierwszego składnika i zabieramy $15$ z drugiego – obliczamy łączną zmianę.'
-    eq: '35 - 15 = 20'
-    note: 'Suma zwiększy się o $20$.'
-    op: 'Dodajemy tę zmianę do początkowej sumy $420$'
-    why: 'Skoro łączna zmiana jest na plus ($+20$), nowa suma będzie większa o $20$.'
-  - label: 'Część 1 – Nowa suma'
-    eq: '420 + 20 = 440'
-    op: 'Przechodzimy do części 2 – sprawdzamy zachowanie różnicy'
-    why: 'Różnica to odległość między odjemną a odjemnikiem na osi liczbowej.'
-  - label: 'Część 2 – Różnica po zwiększeniu obu liczb o $35$'
-    text: 'Jeśli obie liczby w odejmowaniu przesuniemy w prawo o dokładnie $35$, to ich odległość na osi liczbowej w ogóle się nie zmieni.'
-    eq: '420 + 35 - 35 = 420'
-result: 'Nowa suma wyniesie **$440$** (wzrośnie o $20$), a różnica pozostanie bez zmian i nadal wyniesie **$420$**.'
+parts:
+  - label: 'Jak zmieni się suma?'
+    idea: 'Pierwszy składnik rośnie o $35$, a drugi maleje o $15$. Policz łączną zmianę i dolicz ją do $420$.'
+    steps:
+      - eq: '35 - 15 = 20'
+        op: 'Suma rośnie o $20$'
+      - eq: '420 + 20 = 440'
+    final: '\text{nowa suma} = 440'
+  - label: 'Co stanie się z różnicą?'
+    idea: 'Różnica to odległość między odjemną a odjemnikiem na osi liczbowej. Gdy obie liczby przesuniemy w prawo o $35$, ta odległość się nie zmieni.'
+    steps:
+      - eq: '420 + 35 - 35 = 420'
+    final: '\text{różnica} = 420'
 ```
 
 ## Podsumowanie

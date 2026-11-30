@@ -194,19 +194,15 @@ $$
 $$
 
 ```derivation
-title: 'Przykład – Cofamy maszynę liczbową Hani'
-intro: 'Puszczamy maszynę **od końca do początku**, zamieniając każdy krok na działanie odwrotne.'
+title: 'Przykład – cofamy maszynę liczbową Hani'
+task: '\square + 15 - 8 = 30'
+idea: 'Puść maszynę od końca: zacznij od wyniku $30$ i każdy krok zamień na odwrotny – zamiast $-8$ dodaj $8$, a zamiast $+15$ odejmij $15$.'
 steps:
-  - label: 'Krok 1 – Cofamy ostatnie działanie (−8)'
-    text: 'Zaczynamy od wyniku końcowego $30$. Ostatni krok to było $-8$, więc cofając się, robimy $+8$:'
-    eq: '30 + 8 = 38'
-    note: 'Tyle było w maszynie po środku!'
-    op: 'Cofamy pierwsze działanie ($+15$), czyli odejmujemy $15$'
-    why: 'Działaniem odwrotnym do dodania $15$ jest odjęcie $15$ – w ten sposób wracamy na sam start.'
-  - label: 'Krok 2 – Cofamy pierwsze działanie (+15)'
-    eq: '38 - 15 = 23'
-    note: 'Sprawdzenie od początku: $23 + 15 = 38$, a następnie $38 - 8 = 30$. Zgadza się!'
-result: 'Hania pomyślała o liczbie **$23$**.'
+  - eq: '30 + 8 = 38'
+    note: 'Tyle było w maszynie po środku.'
+    op: 'Cofamy dodanie $15$'
+final: '38 - 15 = 23'
+result: 'Hania pomyślała o liczbie **$23$**. Sprawdzenie od początku: $23 + 15 = 38$, a następnie $38 - 8 = 30$ – zgadza się!'
 ```
 
 ## Twoja kolej
@@ -228,65 +224,54 @@ prompt: |
   (b) $\square - 88 = 154$,
   (c) $500 - \square = 237$.
 hint: 'W każdym przykładzie najpierw wskaż, która liczba jest całością (największą z trzech).'
-steps:
-  - label: 'Podpunkt (a) – Szukamy brakującego składnika'
-    text: 'W równaniu $\square + 146 = 320$ całością jest $320$. Szukamy części, więc odejmujemy:'
-    eq: '\square = 320 - 146'
-    op: 'Obliczamy różnicę'
-    why: 'Od całości odejmujemy znaną część, a potem sprawdzamy wynik przez podstawienie.'
-  - eq: '\square = 174'
-    note: 'Sprawdzenie: $174 + 146 = 320$ – zgadza się!'
-    op: 'Przechodzimy do podpunktu (b): $\square - 88 = 154$'
-    why: 'Od okienka odejmowano $88$, więc okienko jest całością (największą liczbą).'
-  - label: 'Podpunkt (b) – Szukamy odjemnej (całości)'
-    eq: '\square = 154 + 88'
-    op: 'Dodajemy obie części'
-    why: 'Gdy szukamy całości, składamy z powrotem obie części przez dodawanie.'
-  - eq: '\square = 242'
-    note: 'Sprawdzenie: $242 - 88 = 154$ – zgadza się!'
-    op: 'Przechodzimy do podpunktu (c): $500 - \square = 237$'
-    why: 'Uwaga na pułapkę! Całością jest $500$, a okienko to zabrana część.'
-  - label: 'Podpunkt (c) – Szukamy odjemnika (części)'
-    eq: '\square = 500 - 237'
-    op: 'Odejmujemy drugą część od całości'
-    why: 'Szukamy części, więc odejmujemy $237$ od $500$.'
-  - eq: '\square = 263'
-    note: 'Sprawdzenie: $500 - 263 = 237$ – zgadza się!'
-result: '**Odpowiedź:** (a) **$174$**, (b) **$242$**, (c) **$263$**.'
+parts:
+  - label: '(a)'
+    task: '\square + 146 = 320'
+    idea: 'Całością jest $320$, a okienko to jedna z części. Szukamy części, więc od całości odejmujemy znaną część.'
+    steps:
+      - eq: '\square = 320 - 146 = 174'
+        note: 'Sprawdzenie: $174 + 146 = 320$ – zgadza się!'
+    final: '\square = 174'
+  - label: '(b)'
+    task: '\square - 88 = 154'
+    idea: 'Od okienka odjęto $88$ i zostało $154$ – więc okienko to całość. Całość składamy z obu części przez dodawanie.'
+    steps:
+      - eq: '\square = 154 + 88 = 242'
+        note: 'Sprawdzenie: $242 - 88 = 154$ – zgadza się!'
+    final: '\square = 242'
+  - label: '(c)'
+    task: '500 - \square = 237'
+    idea: 'Uwaga, pułapka! Całością jest $500$, a okienko to zabrana część. Szukamy części, więc od całości odejmujemy drugą część.'
+    steps:
+      - eq: '\square = 500 - 237 = 263'
+        note: 'Sprawdzenie: $500 - 263 = 237$ – zgadza się!'
+    final: '\square = 263'
 ```
 
 ```reveal
 title: Zadanie 2 – cofamy maszynę liczbową
 prompt: 'Staś pomyślał pewną liczbę, odjął od niej 24, potem dodał 17 i otrzymał 51. O jakiej liczbie pomyślał Staś?'
 hint: 'Zacznij od 51 i odwracaj kroki od końca: zamiast „+17” zrób „−17”, a zamiast „−24” zrób „+24”.'
+idea: 'Zacznij od $51$ i cofaj kroki od końca, zamieniając każdy na odwrotny: zamiast $+17$ odejmij $17$, a zamiast $-24$ dodaj $24$.'
 steps:
-  - label: 'Krok 1 – Cofamy ostatnie działanie (+17)'
-    text: 'Na końcu Staś dostał $51$ po dodaniu $17$. Cofamy ten krok, odejmując $17$:'
-    eq: '51 - 17 = 34'
+  - eq: '51 - 17 = 34'
     note: 'Tyle było przed dodaniem $17$.'
-    op: 'Cofamy pierwsze działanie ($-24$), czyli dodajemy $24$'
-    why: 'Działaniem odwrotnym do odejmowania jest dodawanie – w ten sposób wracamy do liczby ze startu.'
-  - label: 'Krok 2 – Cofamy pierwsze działanie (−24)'
-    eq: '34 + 24 = 58'
-    note: 'Sprawdzenie od początku: $58 - 24 = 34$, a następnie $34 + 17 = 51$. Idealnie!'
-result: '**Odpowiedź:** Staś pomyślał o liczbie **$58$**.'
+    op: 'Cofamy odjęcie $24$'
+final: '34 + 24 = 58'
+result: 'Staś pomyślał o liczbie **$58$**. Sprawdzenie od początku: $58 - 24 = 34$, a następnie $34 + 17 = 51$ – zgadza się!'
 ```
 
 ```reveal
 title: Zadanie 3 – ile było w skarbonce?
 prompt: 'Pola miała w skarbonce pewną kwotę. Na urodziny dostała od dziadka 45 zł, a następnego dnia wydała 38 zł na grę planszową. Po tych zakupach w skarbonce zostały jej 72 zł. Ile pieniędzy miała Pola przed urodzinami?'
 hint: 'Odtwórz historię od końca: najpierw „oddaj” do skarbonki 38 zł wydane na grę, a potem zabierz 45 zł prezentu od dziadka.'
+idea: 'Odtwórz historię od końca: najpierw „oddaj” do skarbonki $38\text{ zł}$ wydane na grę, a potem zabierz $45\text{ zł}$ od dziadka.'
 steps:
-  - label: 'Krok 1 – Cofamy zakup gry (−38 zł)'
-    text: 'Na końcu zostały $72\text{ zł}$. Najpierw „oddajemy” do skarbonki $38\text{ zł}$ wydane na grę:'
-    eq: '72\text{ zł} + 38\text{ zł} = 110\text{ zł}'
+  - eq: '72\text{ zł} + 38\text{ zł} = 110\text{ zł}'
     note: 'Tyle miała Pola tuż przed kupieniem gry.'
-    op: 'Cofamy prezent od dziadka ($+45\text{ zł}$), czyli odejmujemy $45\text{ zł}$'
-    why: 'Cofamy się jeszcze o jeden krok wstecz – do stanu sprzed urodzin.'
-  - label: 'Krok 2 – Cofamy prezent od dziadka (+45 zł)'
-    eq: '110\text{ zł} - 45\text{ zł} = 65\text{ zł}'
-    note: 'Sprawdzenie od początku: $65 + 45 = 110\text{ zł}$, a następnie $110 - 38 = 72\text{ zł}$.'
-result: '**Odpowiedź:** Przed urodzinami Pola miała w skarbonce **$65\text{ zł}$**.'
+    op: 'Cofamy prezent od dziadka'
+final: '110\text{ zł} - 45\text{ zł} = 65\text{ zł}'
+result: 'Przed urodzinami Pola miała w skarbonce **$65\text{ zł}$**. Sprawdzenie od początku: $65 + 45 = 110\text{ zł}$, a następnie $110 - 38 = 72\text{ zł}$.'
 ```
 
 ## Sprawdź się

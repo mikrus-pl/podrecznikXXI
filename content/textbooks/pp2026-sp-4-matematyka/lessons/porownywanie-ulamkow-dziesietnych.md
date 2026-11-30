@@ -204,15 +204,12 @@ items:
 title: Zadanie 1 – kto pobiegł najszybciej?
 prompt: 'Na zawodach w biegu na 60 metrów czworo uczniów uzyskało czasy: Igor $9{,}8\text{ s}$, Pola $9{,}65\text{ s}$, Kacper $10{,}04\text{ s}$, Maja $9{,}6\text{ s}$. Kto zajął pierwsze miejsce?'
 hint: 'Uwaga na sportową logikę! W biegu wygrywa ten, kto miał **najmniejszy** czas. Wyrównaj czasy do dwóch miejsc po przecinku.'
+idea: 'W biegu wygrywa najmniejszy czas. Dopisz zera, żeby każdy czas miał dwie cyfry po przecinku – wtedy łatwo je porównać.'
 steps:
-  - label: 'Krok 1 – Wyrównanie liczby cyfr po przecinku'
-    text: 'Dopisujemy zero na końcu u Igora i Mai, aby wszystkie wyniki miały dwie cyfry po przecinku.'
-    eq: '\begin{aligned} \text{Igor: } & 9{,}8\text{ s} = 9{,}80\text{ s} \\ \text{Pola: } & 9{,}65\text{ s} \\ \text{Kacper: } & 10{,}04\text{ s} \\ \text{Maja: } & 9{,}6\text{ s} = 9{,}60\text{ s} \end{aligned}'
-    op: 'Porównujemy czasy od najmniejszego do największego'
-    why: 'W biegu wygrywa osoba z najmniejszym czasem – czyli ta, która dotarła do mety najszybciej.'
-  - label: 'Krok 2 – Uporządkowanie czasów rosnąco'
-    text: 'Kacper ma $10$ całości, więc biegł najdłużej. Wśród wyników z $9$ całościami porównujemy części setne ($60$, $65$ i $80$).'
-    eq: '9{,}60\text{ s} < 9{,}65\text{ s} < 9{,}80\text{ s} < 10{,}04\text{ s}'
+  - eq: '\begin{aligned} \text{Igor: } & 9{,}8\text{ s} = 9{,}80\text{ s} \\ \text{Pola: } & 9{,}65\text{ s} \\ \text{Kacper: } & 10{,}04\text{ s} \\ \text{Maja: } & 9{,}6\text{ s} = 9{,}60\text{ s} \end{aligned}'
+    op: 'Ustawiamy czasy od najmniejszego'
+    why: 'Kacper ma $10$ całości, więc biegł najdłużej. Pozostali mają po $9$ całości – u nich porównujemy setne: $60$, $65$ i $80$.'
+final: '9{,}60\text{ s} < 9{,}65\text{ s} < 9{,}80\text{ s} < 10{,}04\text{ s}'
 result: 'Pierwsze miejsce zajęła **Maja** z czasem **$9{,}6\text{ s}$**.'
 ```
 
@@ -220,16 +217,13 @@ result: 'Pierwsze miejsce zajęła **Maja** z czasem **$9{,}6\text{ s}$**.'
 title: Zadanie 2 – liczba pomiędzy
 prompt: 'Podaj dwie różne liczby dziesiętne, które leżą między $1{,}4$ a $1{,}5$.'
 hint: 'Dopisz zera na końcu: szukasz liczb między $1{,}40$ a $1{,}50$.'
+idea: 'Dopisz zero na końcu obu liczb. Wtedy od razu widać, jakie setne leżą między nimi.'
 steps:
-  - label: 'Krok 1 – Dopisanie zer na końcu'
-    text: 'Zamieniamy obie liczby na zapis z dwiema cyframi po przecinku.'
-    eq: '1{,}4 = 1{,}40 \quad \text{oraz} \quad 1{,}5 = 1{,}50'
-    op: 'Wypisujemy liczby leżące między $1{,}40$ a $1{,}50$'
-    why: 'Po dopisaniu zer od razu widać, że między $40$ a $50$ setnymi mieści się aż dziewięć liczb.'
-  - label: 'Krok 2 – Wybór dwóch liczb z tego przedziału'
-    text: 'Między $1{,}40$ a $1{,}50$ leżą liczby: $1{,}41$, $1{,}42$, $1{,}43$, $1{,}44$, $1{,}45$, $1{,}46$, $1{,}47$, $1{,}48$ oraz $1{,}49$.'
-    eq: '1{,}40 < 1{,}42 < 1{,}47 < 1{,}50'
-result: 'Każde dwie z tych dziewięciu liczb to świetna odpowiedź – na przykład **$1{,}42$** i **$1{,}47$**!'
+  - eq: '1{,}4 = 1{,}40 \quad \text{oraz} \quad 1{,}5 = 1{,}50'
+    note: 'Między nimi leżą: $1{,}41$, $1{,}42$, $1{,}43$, $1{,}44$, $1{,}45$, $1{,}46$, $1{,}47$, $1{,}48$ i $1{,}49$.'
+    op: 'Wybieramy dwie z nich'
+final: '1{,}40 < 1{,}42 < 1{,}47 < 1{,}50'
+result: 'Każde dwie z tych dziewięciu liczb to dobra odpowiedź – na przykład **$1{,}42$** i **$1{,}47$**.'
 ```
 
 ## Sprawdź się

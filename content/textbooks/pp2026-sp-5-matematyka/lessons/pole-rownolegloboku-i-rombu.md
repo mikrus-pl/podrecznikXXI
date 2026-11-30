@@ -118,21 +118,18 @@ $$
 To świetna sztuczka do znajdowania nieznanej wysokości!
 
 ```derivation
-title: 'Przykład – jak obliczyć drugą wysokość równoległoboku?'
-intro: 'Równoległobok ma boki $a = 10\text{ cm}$ i $b = 12\text{ cm}$, a wysokość opuszczona na bok $10\text{ cm}$ wynosi $h_1 = 6\text{ cm}$. Obliczamy drugą wysokość $h_2$ (opuszczoną na bok $12\text{ cm}$).'
+title: 'Przykład – druga wysokość równoległoboku'
+intro: 'Równoległobok ma boki $a = 10\text{ cm}$ i $b = 12\text{ cm}$, a wysokość opuszczona na bok $10\text{ cm}$ wynosi $h_1 = 6\text{ cm}$. Ile wynosi druga wysokość $h_2$ (opuszczona na bok $12\text{ cm}$)?'
+idea: 'Policz pole z boku $10\text{ cm}$ i jego wysokości $6\text{ cm}$, a potem podziel to pole przez drugi bok, $12\text{ cm}$.'
 steps:
-  - label: 'Krok 1 – Pole ze znanej pary (podstawa i wysokość)'
-    text: 'Mnożymy bok $a = 10\text{ cm}$ przez opuszczoną na niego wysokość $h_1 = 6\text{ cm}$.'
-    eq: 'P = 10\text{ cm} \cdot 6\text{ cm} = 60\text{ cm}^2'
-    op: 'Zapisujemy to samo pole dla drugiego boku ($b = 12\text{ cm}$)'
-    why: 'Powierzchnia równoległoboku nie zależy od wyboru podstawy, więc iloczyn drugiego boku i drugiej wysokości też musi wynosić $60\text{ cm}^2$.'
-  - label: 'Krok 2 – Równanie z drugą wysokością'
-    eq: '12\text{ cm} \cdot h_2 = 60\text{ cm}^2'
-    op: 'Dzielimy pole przez długość drugiego boku ($12\text{ cm}$)'
-    why: 'Aby wyznaczyć nieznany czynnik iloczynu, używamy działania odwrotnego do mnożenia, czyli dzielenia.'
-  - label: 'Krok 3 – Obliczenie drugiej wysokości'
-    eq: 'h_2 = 60 : 12 = 5\text{ cm}'
-result: 'Druga wysokość równoległoboku ma długość **$5\text{ cm}$**.'
+  - eq: 'P = 10\text{ cm} \cdot 6\text{ cm} = 60\text{ cm}^2'
+    op: 'To samo pole zapisujemy dla boku $12\text{ cm}$'
+    why: 'Pole równoległoboku nie zależy od wyboru podstawy, więc drugi bok razy druga wysokość też musi dać $60\text{ cm}^2$.'
+  - eq: '12\text{ cm} \cdot h_2 = 60\text{ cm}^2'
+    op: 'Dzielimy pole przez $12\text{ cm}$'
+    why: 'Brakujący czynnik iloczynu znajdujemy dzieleniem – to działanie odwrotne do mnożenia.'
+  - eq: 'h_2 = 60 : 12 = 5\text{ cm}'
+final: 'h_2 = 5\text{ cm}'
 ```
 
 Zauważ logiczną kontrolę: na dłuższy bok ($12\text{ cm}$) zawsze spada krótsza wysokość ($5\text{ cm}$), a na krótszy bok ($10\text{ cm}$) dłuższa wysokość ($6\text{ cm}$)!
@@ -213,20 +210,15 @@ done: Teraz żaden latawiec nie ma przed Tobą tajemnic!
 ```
 
 ```derivation
-title: 'Przykład – ile papieru potrzebuje Igor na latawiec?'
-intro: 'Przekątne latawca Igora mają długości $e = 60\text{ cm}$ oraz $f = 40\text{ cm}$. Podstawiamy je do wzoru na pole rombu.'
+title: 'Przykład – ile papieru na latawiec?'
+intro: 'Przekątne latawca Igora mają długości $e = 60\text{ cm}$ oraz $f = 40\text{ cm}$. Ile papieru potrzeba na latawiec?'
+idea: 'Podstaw przekątne do wzoru na pole rombu $P = \frac{e \cdot f}{2}$.'
 steps:
-  - label: 'Krok 1 – Podstawienie przekątnych do wzoru'
-    eq: 'P = \frac{60\text{ cm} \cdot 40\text{ cm}}{2}'
-    op: 'Mnożymy długości przekątnych w liczniku'
-    why: 'Iloczyn $60 \cdot 40$ to pole całego prostokąta opisanego wokół latawca.'
-  - label: 'Krok 2 – Pole opisanej ramki w liczniku'
-    eq: 'P = \frac{2400\text{ cm}^2}{2}'
-    op: 'Dzielimy przez $2$'
-    why: 'Romb zajmuje dokładnie połowę prostokąta zbudowanego na jego prostopadłych przekątnych.'
-  - label: 'Krok 3 – Pole latawca'
-    eq: 'P = 1200\text{ cm}^2'
-result: 'Na swój latawiec Igor potrzebuje **$1200\text{ cm}^2$** papieru.'
+  - eq: 'P = \frac{60\text{ cm} \cdot 40\text{ cm}}{2}'
+    op: 'Mnożymy przekątne i dzielimy przez $2$'
+    why: 'Iloczyn $60 \cdot 40$ to pole prostokąta opisanego wokół latawca, a romb zajmuje dokładnie połowę tego prostokąta.'
+  - eq: 'P = \frac{2400\text{ cm}^2}{2} = 1200\text{ cm}^2'
+final: 'P = 1200\text{ cm}^2'
 ```
 
 ```callout
@@ -266,20 +258,19 @@ prompt: |
   a) Oblicz pole tego równoległoboku.
   b) Oblicz długość drugiej wysokości (opuszczonej na bok $10\text{ cm}$).
 hint: 'W podpunkcie a użyj pary (podstawa $15\text{ cm}$, wysokość $4\text{ cm}$). W podpunkcie b podziel obliczone pole przez drugi bok ($10\text{ cm}$).'
-steps:
-  - label: 'Podpunkt a) – Pole ze znanej pary ($a = 15\text{ cm}$, $h_1 = 4\text{ cm}$)'
-    text: 'Mnożymy dłuższy bok przez wysokość dokładnie do niego prostopadłą.'
-    eq: 'P = 15\text{ cm} \cdot 4\text{ cm} = 60\text{ cm}^2'
-    op: 'Zapisujemy to samo pole dla drugiego boku ($10\text{ cm}$)'
-    why: 'Pole równoległoboku jest zawsze takie samo, więc drugi bok pomnożony przez drugą wysokość $h_2$ też musi dać $60\text{ cm}^2$.'
-  - label: 'Podpunkt b) – Równanie z drugą wysokością'
-    eq: '10\text{ cm} \cdot h_2 = 60\text{ cm}^2'
-    op: 'Dzielimy pole przez długość drugiego boku ($10\text{ cm}$)'
-    why: 'Dzielenie jako działanie odwrotne do mnożenia od razu wyznacza brakującą wysokość $h_2$.'
-  - label: 'Podpunkt b) – Wyznaczenie drugiej wysokości'
-    eq: 'h_2 = 60 : 10 = 6\text{ cm}'
-    note: 'Sprawdzenie: krótszy bok ($10\text{ cm}$) ma dłuższą wysokość ($6\text{ cm}$) – zgadza się!'
-result: 'a) Pole równoległoboku wynosi **$60\text{ cm}^2$**. b) Druga wysokość ma długość **$6\text{ cm}$**.'
+parts:
+  - label: 'a) Jakie pole ma równoległobok?'
+    idea: 'Mnożymy bok przez wysokość opuszczoną właśnie na ten bok: $15\text{ cm}$ i $4\text{ cm}$. Bok $10\text{ cm}$ do tej wysokości nie pasuje – to pułapka.'
+    final: 'P = 15\text{ cm} \cdot 4\text{ cm} = 60\text{ cm}^2'
+  - label: 'b) Ile wynosi druga wysokość?'
+    idea: 'Pole jest to samo dla każdej podstawy, więc bok $10\text{ cm}$ razy druga wysokość $h_2$ też daje $60\text{ cm}^2$.'
+    steps:
+      - eq: '10\text{ cm} \cdot h_2 = 60\text{ cm}^2'
+        op: 'Dzielimy pole przez $10\text{ cm}$'
+        why: 'Dzielenie jest działaniem odwrotnym do mnożenia – od razu daje brakującą wysokość.'
+      - eq: 'h_2 = 60 : 10 = 6\text{ cm}'
+        note: 'Sprawdzenie: krótszy bok ($10\text{ cm}$) ma dłuższą wysokość ($6\text{ cm}$) – zgadza się!'
+    final: 'h_2 = 6\text{ cm}'
 ```
 
 ```reveal
@@ -287,18 +278,15 @@ title: Zadanie 2 – witraż w kształcie rombu
 prompt: |
   Lena projektuje szklany witraż złożony z $5$ jednakowych rombów. Każdy romb ma przekątne długości $14\text{ cm}$ i $8\text{ cm}$. Jakie jest łączne pole szkła potrzebnego na wszystkie $5$ rombów?
 hint: 'Najpierw oblicz pole jednego rombu ze wzoru $P = \frac{e \cdot f}{2}$ (możesz skrócić przez $2$ przed mnożeniem!), a potem pomnóż wynik przez $5$.'
+idea: 'Policz pole jednego rombu ze wzoru $P = \frac{e \cdot f}{2}$, a potem pomnóż je przez $5$, bo rombów jest pięć.'
 steps:
-  - label: 'Krok 1 – Podstawienie przekątnych jednego rombu'
-    eq: 'P_1 = \frac{14\text{ cm} \cdot 8\text{ cm}}{2}'
+  - eq: 'P_1 = \frac{14\text{ cm} \cdot 8\text{ cm}}{2}'
     op: 'Skracamy $14$ przez $2$ przed mnożeniem'
-    why: 'Liczba $14$ jest parzysta, więc dzieląc ją od razu przez $2$, dostajemy łatwiejsze mnożenie $7 \cdot 8$.'
-  - label: 'Krok 2 – Pole jednego rombu'
-    eq: 'P_1 = 7\text{ cm} \cdot 8\text{ cm} = 56\text{ cm}^2'
-    op: 'Mnożymy pole jednego rombu przez $5$'
-    why: 'Witraż składa się z $5$ jednakowych rombów, więc potrzebujemy $5$ razy tyle szkła.'
-  - label: 'Krok 3 – Łączne pole $5$ rombów'
-    eq: 'P = 5 \cdot 56\text{ cm}^2 = 280\text{ cm}^2'
-result: 'Na wszystkie $5$ rombów Lena potrzebuje **$280\text{ cm}^2$** szkła.'
+    why: '$14$ jest parzyste, więc od razu dzielimy je na pół i zostaje łatwiejsze mnożenie $7 \cdot 8$.'
+  - eq: 'P_1 = 7\text{ cm} \cdot 8\text{ cm} = 56\text{ cm}^2'
+    op: 'Mnożymy przez $5$ rombów'
+  - eq: 'P = 5 \cdot 56\text{ cm}^2 = 280\text{ cm}^2'
+final: 'P = 280\text{ cm}^2'
 ```
 
 ```reveal
@@ -306,22 +294,17 @@ title: Zadanie 3 – dwa wzory dla tego samego rombu!
 prompt: |
   Romb ma przekątne długości $12\text{ cm}$ i $16\text{ cm}$, a jego bok ma długość $10\text{ cm}$. Jaką wysokość ma ten romb?
 hint: 'Policz pole rombu z przekątnych, a potem wykorzystaj wzór $P = a \cdot h$, dzieląc pole przez długość boku!'
+idea: 'Romb ma jedno pole, choć liczymy je dwoma wzorami. Policz je z przekątnych, a potem ze wzoru $P = a \cdot h$ wyznacz wysokość – podziel pole przez bok.'
 steps:
-  - label: 'Krok 1 – Pole rombu ze wzoru z przekątnymi'
-    eq: 'P = \frac{12\text{ cm} \cdot 16\text{ cm}}{2}'
+  - eq: 'P = \frac{12\text{ cm} \cdot 16\text{ cm}}{2}'
     op: 'Skracamy $12$ przez $2$'
-    why: 'Skrócenie parzystej liczby przed mnożeniem oszczędza rachunków i zmniejsza ryzyko pomyłki.'
-  - label: 'Krok 2 – Wynik pola rombu'
-    eq: 'P = 6\text{ cm} \cdot 16\text{ cm} = 96\text{ cm}^2'
-    op: 'Korzystamy z drugiego wzoru na pole rombu ($P = a \cdot h$)'
-    why: 'Znamy już pole ($96\text{ cm}^2$) i długość boku ($a = 10\text{ cm}$), więc możemy zapisać równanie na wysokość $h$.'
-  - label: 'Krok 3 – Równanie z wysokością'
-    eq: '10\text{ cm} \cdot h = 96\text{ cm}^2'
-    op: 'Dzielimy pole przez długość boku ($10\text{ cm}$)'
-    why: 'Dzielenie przez $10$ przesuwa przecinek o jedno miejsce w lewo i od razu daje szukaną wysokość.'
-  - label: 'Krok 4 – Obliczenie wysokości'
-    eq: 'h = 96 : 10 = 9{,}6\text{ cm}'
-result: 'Wysokość tego rombu wynosi **$9{,}6\text{ cm}$**.'
+  - eq: 'P = 6\text{ cm} \cdot 16\text{ cm} = 96\text{ cm}^2'
+    op: 'To samo pole zapisujemy wzorem $P = a \cdot h$'
+    why: 'Znamy już pole ($96\text{ cm}^2$) i bok ($a = 10\text{ cm}$), więc w równaniu brakuje tylko wysokości $h$.'
+  - eq: '10\text{ cm} \cdot h = 96\text{ cm}^2'
+    op: 'Dzielimy pole przez bok'
+  - eq: 'h = 96 : 10 = 9{,}6\text{ cm}'
+final: 'h = 9{,}6\text{ cm}'
 ```
 
 ## Sprawdź się

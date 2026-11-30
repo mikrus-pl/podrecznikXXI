@@ -141,64 +141,56 @@ Projekt możecie wykonać tradycyjnie na kartce w kratkę, ale możecie też si�
 title: Zadanie projektowe 1 – czy zmieści się regał?
 prompt: 'W klasie IVb wzdłuż tylnej ściany (600 cm) stoją dwie szafy (każda o szerokości 100 cm) oraz dywan do kącika czytelniczego (szerokość 200 cm). Grupa chce dostawić tam jeszcze regał na książki o szerokości 150 cm. Ile centymetrów wolnego miejsca zostanie przy tej ścianie i ile milimetrów zajmie ten wolny fragment na planie w skali 1 : 50?'
 hint: 'Zsumuj szerokości wszystkich mebli, odejmij od 600 cm, a resztę zamień na milimetry i podziel przez 50.'
-steps:
-  - label: 'Krok 1 – Łączna szerokość mebli i dywanu'
-    text: 'Dodajemy szerokości dwóch szaf, dywanu i nowego regału.'
-    eq: '100\text{ cm} + 100\text{ cm} + 200\text{ cm} + 150\text{ cm} = 550\text{ cm}'
-    op: 'Odejmujemy tę sumę od całej długości ściany ($600\text{ cm}$)'
-    why: 'Sprawdzamy, ile wolnego miejsca zostanie przy tylnej ścianie.'
-  - label: 'Krok 2 – Wolne miejsce w rzeczywistości'
-    eq: '600\text{ cm} - 550\text{ cm} = 50\text{ cm}'
-    op: 'Zamieniamy wynik na milimetry (mnożymy przez $10$)'
-    why: 'W zadaniu pytamy o długość na planie w milimetrach, a w milimetrach łatwo podzielimy liczbę przez $50$.'
-  - label: 'Krok 3 – Zamiana na milimetry'
-    eq: '50\text{ cm} = 500\text{ mm}'
-    op: 'Dzielimy przez $50$, ponieważ plan rysujemy w skali $1 : 50$'
-    why: 'Skala $1 : 50$ pomniejsza każdy wymiar rzeczywisty dokładnie $50$ razy.'
-  - label: 'Krok 4 – Szerokość wolnego miejsca na planie'
-    eq: '500\text{ mm} : 50 = 10\text{ mm}'
-    note: '$10\text{ mm}$ to dokładnie $1\text{ cm}$ (dwie kratki w zeszycie).'
-result: 'Przy ścianie zostanie **$50\text{ cm}$** wolnego miejsca, a na planie w skali $1 : 50$ zajmie ono **$10\text{ mm}$ ($1\text{ cm}$)**.'
+parts:
+  - label: 'Ile centymetrów wolnego miejsca zostanie?'
+    idea: 'Dodaj szerokości dwóch szaf, dywanu i nowego regału, a sumę odejmij od długości ściany.'
+    steps:
+      - eq: '100\text{ cm} + 100\text{ cm} + 200\text{ cm} + 150\text{ cm} = 550\text{ cm}'
+        op: 'Odejmujemy od długości ściany'
+    final: '600\text{ cm} - 550\text{ cm} = 50\text{ cm}'
+  - label: 'Ile milimetrów zajmie to miejsce na planie?'
+    idea: 'Skala $1 : 50$ pomniejsza każdy wymiar $50$ razy. Zamień $50\text{ cm}$ na milimetry – wtedy dzielenie przez $50$ wyjdzie bez przecinka.'
+    steps:
+      - eq: '50\text{ cm} = 500\text{ mm}'
+        op: 'Dzielimy przez $50$'
+    final: '500\text{ mm} : 50 = 10\text{ mm}'
+result: 'Na planie wolne miejsce zajmie $10\text{ mm}$, czyli $1\text{ cm}$ – dwie kratki w zeszycie.'
 ```
 
 ```reveal
 title: 'Zadanie projektowe 2 – skala 1 : 100 zamiast 1 : 50'
 prompt: 'Igor zaproponował, żeby narysować tę samą klasę (800 cm na 600 cm) w skali 1 : 100. Jakie wymiary na takim planie miałaby ławka dwuosobowa (120 cm na 50 cm)? Dlaczego grupa uznała, że skala 1 : 50 będzie wygodniejsza do rysowania?'
 hint: 'Zamień wymiary ławki na milimetry i podziel przez 100.'
-steps:
-  - label: 'Krok 1 – Wymiary ławki w milimetrach'
-    text: 'Zamieniamy centymetry na milimetry ($1\text{ cm} = 10\text{ mm}$), aby wynik od razu wyszedł w pełnych milimetrach.'
-    eq: '120\text{ cm} = 1200\text{ mm} \quad \text{oraz} \quad 50\text{ cm} = 500\text{ mm}'
-    op: 'Dzielimy długość ławki przez $100$ (skala $1 : 100$)'
-    why: 'Skala $1 : 100$ pomniejsza każdy wymiar ławki dokładnie $100$ razy.'
-  - label: 'Krok 2 – Długość ławki na planie $1 : 100$'
-    eq: '1200\text{ mm} : 100 = 12\text{ mm}'
-    op: 'Obliczamy szerokość ławki w tej samej skali'
-    why: 'Do narysowania prostokąta potrzebujemy obu jego wymiarów.'
-  - label: 'Krok 3 – Szerokość ławki na planie $1 : 100$'
-    eq: '500\text{ mm} : 100 = 5\text{ mm}'
-    note: '$5\text{ mm}$ to zaledwie jedna kratka szerokości – taki prostokąt trudno wyciąć i czytelnie podpisać.'
-result: 'W skali $1 : 100$ ławka miałaby zaledwie **$12\text{ mm}$ na $5\text{ mm}$**. Skala **$1 : 50$** (ławka $24\text{ mm}$ na $10\text{ mm}$) okazała się dwa razy większa i dużo wygodniejsza do dokładnego rysowania.'
+parts:
+  - label: 'Jakie wymiary miałaby ławka w skali $1 : 100$?'
+    idea: 'Zamień wymiary ławki na milimetry, żeby wynik wyszedł w pełnych milimetrach. Potem podziel każdy wymiar przez $100$ – tyle razy skala $1 : 100$ pomniejsza rysunek.'
+    steps:
+      - eq: '120\text{ cm} = 1200\text{ mm} \quad \text{oraz} \quad 50\text{ cm} = 500\text{ mm}'
+        op: 'Dzielimy długość przez $100$'
+      - eq: '1200\text{ mm} : 100 = 12\text{ mm}'
+        op: 'Teraz szerokość'
+      - eq: '500\text{ mm} : 100 = 5\text{ mm}'
+    final: '\text{ławka na planie: } 12\text{ mm} \times 5\text{ mm}'
+  - label: 'A w skali $1 : 50$?'
+    idea: 'W skali $1 : 50$ dzielimy tylko przez $50$, więc każdy wymiar wychodzi dwa razy większy.'
+    final: '1200\text{ mm} : 50 = 24\text{ mm} \quad \text{oraz} \quad 500\text{ mm} : 50 = 10\text{ mm}'
+result: 'Prostokąt $12\text{ mm}$ na $5\text{ mm}$ ma szerokość zaledwie jednej kratki – trudno go wyciąć i czytelnie podpisać. W skali **$1 : 50$** ławka ma $24\text{ mm}$ na $10\text{ mm}$, więc rysuje się ją dużo wygodniej.'
 ```
 
 ```reveal
 title: Zadanie projektowe 3 – sprawdzamy szerokość przejścia
 prompt: 'Na gotowym planie klasy w skali 1 : 50 Klara zmierzyła linijką odstęp między dwoma rzędami ławek. Wyszło jej dokładnie 1 cm i 4 mm. Ile centymetrów ma to przejście w prawdziwej sali? Czy zmieści się nim bezpiecznie uczeń z plecakiem (potrzeba co najmniej 60 cm)?'
 hint: 'Zamień 1 cm 4 mm na milimetry i pomnóż przez 50.'
+idea: 'W skali $1 : 50$ prawdziwa sala jest $50$ razy większa niż rysunek. Zamień pomiar na milimetry, pomnóż przez $50$, a wynik zamień na centymetry, żeby porównać go z $60\text{ cm}$.'
 steps:
-  - label: 'Krok 1 – Zamiana pomiaru z planu na milimetry'
-    text: 'Zamieniamy wyrażenie dwumianowane na jedną jednostkę ($1\text{ cm} = 10\text{ mm}$).'
-    eq: '1\text{ cm }4\text{ mm} = 14\text{ mm}'
-    op: 'Mnożymy przez $50$, aby przejść z planu do prawdziwej sali'
-    why: 'Skala $1 : 50$ oznacza, że w rzeczywistości wszystko jest $50$ razy większe niż na rysunku.'
-  - label: 'Krok 2 – Szerokość przejścia w milimetrach'
-    eq: '14\text{ mm} \cdot 50 = 700\text{ mm}'
-    op: 'Zamieniamy milimetry na centymetry (dzielimy przez $10$)'
-    why: 'Pytanie prosi o wynik w centymetrach, co pozwoli od razu porównać go z wymaganymi $60\text{ cm}$.'
-  - label: 'Krok 3 – Szerokość przejścia w centymetrach'
-    eq: '700\text{ mm} = 70\text{ cm}'
-    note: 'Ponieważ $70\text{ cm} > 60\text{ cm}$, uczeń z plecakiem przejdzie bez problemu.'
-result: 'Przejście ma w rzeczywistości **$70\text{ cm}$** – jest wygodne i bezpieczne!'
+  - eq: '1\text{ cm }4\text{ mm} = 14\text{ mm}'
+    op: 'Mnożymy przez $50$'
+  - eq: '14\text{ mm} \cdot 50 = 700\text{ mm}'
+    op: 'Zamieniamy na centymetry'
+  - eq: '700\text{ mm} = 70\text{ cm}'
+    op: 'Porównujemy z potrzebnymi $60\text{ cm}$'
+final: '70\text{ cm} > 60\text{ cm}'
+result: 'Przejście ma w rzeczywistości **$70\text{ cm}$** – uczeń z plecakiem przejdzie nim wygodnie i bezpiecznie!'
 ```
 
 ## Sprawdź się przed prezentacją planu

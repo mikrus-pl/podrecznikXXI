@@ -289,23 +289,21 @@ prompt: |
   2) Staś mówi: „Gdy dodam $\frac{4}{7} + \frac{5}{7}$, dostanę mniej niż $1$, bo wyszło $\frac{9}{14}$”.  
   Wytłumacz obojgu, gdzie kryje się błąd, i podaj poprawne odpowiedzi.
 hint: 'W pierwszej wypowiedzi skróć $\frac{6}{10}$. W drugiej przypomnij, co dzieje się z mianownikiem przy dodawaniu.'
-steps:
-  - label: 'Zadanie 1 – Sprawdzenie wypowiedzi Poli'
-    text: 'Aby porównać $\frac{6}{10}$ i $\frac{3}{5}$, skracamy pierwszy ułamek przez $2$.'
-    eq: '\frac{6}{10} = \frac{6 : 2}{10 : 2}'
-    op: 'Wykonujemy dzielenie w liczniku i mianowniku'
-    why: 'Dzieląc górę i dół przez tę samą liczbę, nie zmieniamy wartości ułamka – widzimy tę samą część w prostszym zapisie.'
-  - eq: '\frac{6}{10} = \frac{3}{5}'
-    note: 'Oba ułamki są równe – większe liczby w $\frac{6}{10}$ oznaczają tylko drobniejsze pocięcie tej samej części.'
-    op: 'Sprawdzamy drugie zadanie – dodawanie Stasia'
-    why: 'Staś popełnił częsty błąd i dodał mianowniki ($7 + 7 = 14$), choć wielkość kawałków się nie zmienia.'
-  - label: 'Zadanie 2 – Poprawne dodawanie ułamków'
-    text: 'Dodajemy wyłącznie liczniki, a mianownik $7$ przepisujemy bez zmian.'
-    eq: '\frac{4}{7} + \frac{5}{7} = \frac{9}{7}'
-    op: 'Wyłączamy całość z ułamka niewłaściwego $\frac{9}{7}$'
-    why: 'Skoro w liczniku jest $9$, a na jedną całość wystarczy $7$ siódmych, wynik jest większy od $1$.'
-  - eq: '\frac{9}{7} = 1\frac{2}{7}'
-result: '**Ani Pola, ani Staś nie mają racji.** 1) Ułamki $\frac{6}{10}$ i $\frac{3}{5}$ są **równe**. 2) Suma $\frac{4}{7} + \frac{5}{7}$ wynosi **$1\frac{2}{7}$**, co jest **większe od $1$**.'
+parts:
+  - label: '1) Czy $\frac{6}{10}$ jest większe niż $\frac{3}{5}$?'
+    idea: 'Skróć $\frac{6}{10}$ przez $2$. Dzielenie licznika i mianownika przez tę samą liczbę nie zmienia wartości ułamka – to ta sama część w prostszym zapisie.'
+    steps:
+      - eq: '\frac{6}{10} = \frac{6 : 2}{10 : 2}'
+        op: 'Dzielimy licznik i mianownik'
+    final: '\frac{6}{10} = \frac{3}{5}'
+  - label: '2) Ile to jest $\frac{4}{7} + \frac{5}{7}$?'
+    idea: 'Staś dodał mianowniki ($7 + 7 = 14$), a przecież wielkość kawałków się nie zmienia – nadal są to siódme. Dodajemy tylko liczniki.'
+    steps:
+      - eq: '\frac{4}{7} + \frac{5}{7} = \frac{9}{7}'
+        op: 'Wyłączamy całość'
+        why: 'Na jedną całość wystarczy $7$ siódmych, a mamy ich $9$ – więc wynik jest większy od $1$.'
+    final: '\frac{4}{7} + \frac{5}{7} = 1\frac{2}{7}'
+result: '**Ani Pola, ani Staś nie mają racji.** Ułamki $\frac{6}{10}$ i $\frac{3}{5}$ są **równe** – większe liczby w $\frac{6}{10}$ oznaczają tylko drobniejsze pocięcie tej samej części. Suma $1\frac{2}{7}$ jest **większa od $1$**.'
 ```
 
 ```reveal
@@ -315,33 +313,30 @@ prompt: |
   a) Ile metrów listwy zostało mu jeszcze na trzecią ścianę?  
   b) Ile to centymetrów?
 hint: 'W punkcie a najpierw dodaj zużyte kawałki, a potem odejmij od $6\text{ m}$. W punkcie b wykorzystaj to, że $1\text{ m} = 100\text{ cm}$!'
-steps:
-  - label: 'Krok 1 – Łączna długość zużytej listwy'
-    text: 'Dodajemy długości zużyte na pierwszą i drugą ścianę (osobno całości i osobno liczniki).'
-    eq: '2\frac{3}{5} + 1\frac{4}{5} = 3\frac{7}{5}'
-    op: 'Wyłączamy całość z ułamka niewłaściwego $\frac{7}{5}$'
-    why: 'W siedmiu piątych mieści się jedna całość ($\frac{5}{5}$) i zostają $\frac{2}{5}$.'
-  - eq: '3\frac{7}{5} = 4\frac{2}{5}\text{ m}'
-    op: 'Rozmieniamy jedną całość z $6\text{ m}$ na pięć piątych'
-    why: 'Aby odjąć liczbę mieszaną od liczby całkowitej $6$, zamieniamy jedną całość na ułamek o mianowniku $5$.'
-  - label: 'Krok 2 – Rozmienienie jednej całości'
-    eq: '6 = 5\frac{5}{5}'
-    op: 'Odejmujemy całości od całości i liczniki od liczników'
-    why: 'Teraz z $\frac{5}{5}$ bez problemu zabierzemy $\frac{2}{5}$.'
-  - label: 'Krok 3 – Pozostała listwa w metrach (punkt a)'
-    eq: '5\frac{5}{5} - 4\frac{2}{5} = 1\frac{3}{5}\text{ m}'
-    op: 'Obliczamy, ile centymetrów ma $\frac{1}{5}$ metra'
-    why: 'Wiemy, że $1\text{ m} = 100\text{ cm}$, więc najpierw dzielimy $100\text{ cm}$ przez mianownik $5$.'
-  - label: 'Krok 4 – Zamiana $\frac{3}{5}\text{ m}$ na centymetry'
-    eq: '100\text{ cm} : 5 = 20\text{ cm}'
-    op: 'Mnożymy jedną piątą metra przez licznik ($3$)'
-    why: 'Szukamy długości trzech piątych metra.'
-  - eq: '3 \cdot 20\text{ cm} = 60\text{ cm}'
-    op: 'Dodajemy $1$ cały metr ($100\text{ cm}$) oraz $60\text{ cm}$'
-    why: 'W ten sposób otrzymujemy całą pozostałą długość listwy w centymetrach.'
-  - label: 'Krok 5 – Pozostała listwa w centymetrach (punkt b)'
-    eq: '100\text{ cm} + 60\text{ cm} = 160\text{ cm}'
-result: 'a) Zostało **$1\frac{3}{5}$ metra** listwy. b) To dokładnie **$160\text{ cm}$**.'
+parts:
+  - label: 'a) Ile metrów listwy zostało?'
+    idea: 'Dodaj zużyte kawałki – osobno całości, osobno liczniki – i odejmij sumę od $6\text{ m}$.'
+    steps:
+      - eq: '2\frac{3}{5} + 1\frac{4}{5} = 3\frac{7}{5}'
+        op: 'Wyłączamy całość z $\frac{7}{5}$'
+        why: 'W siedmiu piątych mieści się jedna całość ($\frac{5}{5}$) i zostają $\frac{2}{5}$.'
+      - eq: '3\frac{7}{5} = 4\frac{2}{5}\text{ m}'
+        op: 'Rozmieniamy jedną całość z $6\text{ m}$ na pięć piątych'
+        why: 'Liczba $6$ nie ma części ułamkowej, więc nie da się od niej od razu zabrać $\frac{2}{5}$. Z $\frac{5}{5}$ zabierzemy je bez kłopotu.'
+      - eq: '6 = 5\frac{5}{5}'
+        op: 'Odejmujemy całości od całości i piąte od piątych'
+      - eq: '5\frac{5}{5} - 4\frac{2}{5} = 1\frac{3}{5}\text{ m}'
+    final: '6\text{ m} - 4\frac{2}{5}\text{ m} = 1\frac{3}{5}\text{ m}'
+  - label: 'b) Ile to centymetrów?'
+    task: '1\frac{3}{5}\text{ m} = \ ?\text{ cm}'
+    idea: 'Metr to $100\text{ cm}$. Policz, ile centymetrów ma $\frac{1}{5}$ metra, potem $\frac{3}{5}$ metra, i dodaj cały metr.'
+    steps:
+      - eq: '100\text{ cm} : 5 = 20\text{ cm}'
+        op: 'Trzy piąte to trzy razy więcej'
+      - eq: '3 \cdot 20\text{ cm} = 60\text{ cm}'
+        op: 'Dodajemy cały metr'
+      - eq: '100\text{ cm} + 60\text{ cm} = 160\text{ cm}'
+    final: '1\frac{3}{5}\text{ m} = 160\text{ cm}'
 ```
 
 ## Podsumowanie

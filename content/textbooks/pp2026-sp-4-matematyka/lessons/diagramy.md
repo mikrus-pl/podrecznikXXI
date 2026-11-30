@@ -172,15 +172,15 @@ items:
 title: Zadanie 1 – konkurs czytelniczy (piktogram)
 prompt: 'Spójrz na piktogram z biblioteki (1 ikona = 4 książki, pół ikony = 2 książki). O ile więcej książek wypożyczyła klasa IVc niż klasa IVb? Ile książek wypożyczyły łącznie wszystkie cztery klasy?'
 hint: Odczytaj wartości dla IVc i IVb, odejmij je od siebie, a potem dodaj wyniki wszystkich czterech klas.
-steps:
-  - label: 'Krok 1 – Odczytujemy liczby książek dla klas IVc i IVb'
-    text: 'Klasa IVc ma $6$ ikon ($6 \cdot 4 = 24$ książki), a klasa IVb ma $3$ całe ikony i połówkę ($3 \cdot 4 + 2 = 14$ książek).'
-    eq: '24 - 14 = 10'
-    note: 'Klasa IVc wypożyczyła o $10$ książek więcej niż IVb.'
-    op: 'Dodajemy liczby książek ze wszystkich czterech klas'
-    why: 'Z piktogramu mamy już wszystkie cztery wyniki (IVa: $20$, IVb: $14$, IVc: $24$, IVd: $18$), więc ich suma da łączny wynik konkursu.'
-  - label: 'Krok 2 – Łączna liczba wypożyczonych książek'
-    eq: '20 + 14 + 24 + 18 = 76'
+parts:
+  - label: 'a) O ile więcej wypożyczyła IVc niż IVb?'
+    task: '24 - 14'
+    idea: 'Odczytaj liczby z piktogramu: klasa IVc ma $6$ ikon, czyli $6 \cdot 4 = 24$ książki, a klasa IVb ma $3$ całe ikony i połówkę, czyli $3 \cdot 4 + 2 = 14$ książek. Odejmij mniejszą liczbę od większej.'
+    final: '24 - 14 = 10'
+  - label: 'b) Ile książek wypożyczyły wszystkie klasy?'
+    task: '20 + 14 + 24 + 18'
+    idea: 'Z piktogramu: IVa – $20$, IVb – $14$, IVc – $24$, IVd – $18$ książek. Dodaj wszystkie cztery liczby.'
+    final: '20 + 14 + 24 + 18 = 76'
 result: 'Klasa IVc wypożyczyła o **$10$ książek** więcej niż klasa IVb. Łącznie wszystkie cztery klasy wypożyczyły **$76$ książek**.'
 ```
 
@@ -188,18 +188,14 @@ result: 'Klasa IVc wypożyczyła o **$10$ książek** więcej niż klasa IVb. Ł
 title: Zadanie 2 – kieszonkowe Wiktora (diagram słupkowy)
 prompt: 'Wróć do diagramu wydatków Wiktora. Co miesiąc Wiktor dostaje 50 zł kieszonkowego, a niewydane pieniądze wrzuca do skarbonki. Ile złotych udało mu się zaoszczędzić przez te pięć miesięcy (od stycznia do maja)?'
 hint: Policz, ile kieszonkowego dostał łącznie w 5 miesięcy, i odejmij łączne wydatki (albo policz oszczędność w każdym miesiącu osobno!).
+idea: 'Policz, ile kieszonkowego Wiktor dostał przez $5$ miesięcy, i odejmij to, co wydał (wysokości słupków). Niewydana część to właśnie pieniądze w skarbonce.'
 steps:
-  - label: 'Krok 1 – Łączne kieszonkowe za $5$ miesięcy'
-    eq: '5 \cdot 50\text{ zł} = 250\text{ zł}'
-    op: 'Dodajemy wydatki Wiktora ze wszystkich pięciu miesięcy'
-    why: 'Odczytujemy wysokości wszystkich słupków z diagramu, aby policzyć łączne wydatki.'
-  - label: 'Krok 2 – Łączne wydatki (styczeń–maj)'
-    eq: '35\text{ zł} + 20\text{ zł} + 45\text{ zł} + 30\text{ zł} + 50\text{ zł} = 180\text{ zł}'
-    op: 'Odejmujemy łączne wydatki od całego kieszonkowego'
-    why: 'Niewydana część kieszonkowego to właśnie pieniądze wrzucone do skarbonki.'
-  - label: 'Krok 3 – Oszczędności w skarbonce'
-    eq: '250\text{ zł} - 180\text{ zł} = 70\text{ zł}'
+  - eq: '5 \cdot 50\text{ zł} = 250\text{ zł}'
+  - eq: '35\text{ zł} + 20\text{ zł} + 45\text{ zł} + 30\text{ zł} + 50\text{ zł} = 180\text{ zł}'
+    op: 'Odejmujemy wydatki od kieszonkowego'
+  - eq: '250\text{ zł} - 180\text{ zł} = 70\text{ zł}'
     note: 'Sprawdzenie miesiąc po miesiącu: $15 + 30 + 5 + 20 + 0 = 70\text{ zł}$.'
+final: '5 \cdot 50\text{ zł} - 180\text{ zł} = 70\text{ zł}'
 result: 'Przez pięć miesięcy do skarbonki Wiktora trafiło dokładnie **$70\text{ zł}$**.'
 ```
 
@@ -207,17 +203,19 @@ result: 'Przez pięć miesięcy do skarbonki Wiktora trafiło dokładnie **$70\t
 title: Zadanie 3 – pogoda na wycieczce (wykres liniowy)
 prompt: 'Spójrz na dane wykresu liniowego temperatury w górach. O ile stopni wzrosła temperatura od godziny 08:00 do 14:00? W którym dwugodzinnym przedziale temperatura spadła najszybciej?'
 hint: Porównaj temperaturę o 08:00 i 14:00, a następnie sprawdź spadki między kolejnymi godzinami po południu.
-steps:
-  - label: 'Krok 1 – Wzrost temperatury od `08:00` ($9^\circ\text{C}$) do `14:00` ($21^\circ\text{C}$)'
-    eq: '21^\circ\text{C} - 9^\circ\text{C} = 12^\circ\text{C}'
-    op: 'Sprawdzamy spadek temperatury między `16:00` a `18:00`'
-    why: 'Po godzinie `16:00` wykres opada – sprawdzimy, o ile stopni zrobiło się chłodniej w pierwszych dwóch godzinach.'
-  - label: 'Krok 2 – Spadek od `16:00` ($21^\circ\text{C}$) do `18:00` ($16^\circ\text{C}$)'
-    eq: '21^\circ\text{C} - 16^\circ\text{C} = 5^\circ\text{C}'
-    op: 'Porównujemy ze spadkiem między `18:00` a `20:00`'
-    why: 'Musimy obliczyć też drugi spadek po południu, żeby wskazać największą zmianę.'
-  - label: 'Krok 3 – Spadek od `18:00` ($16^\circ\text{C}$) do `20:00` ($12^\circ\text{C}$)'
-    eq: '16^\circ\text{C} - 12^\circ\text{C} = 4^\circ\text{C}'
+parts:
+  - label: 'a) O ile stopni wzrosła temperatura?'
+    task: '21^\circ\text{C} - 9^\circ\text{C}'
+    idea: 'Odczytaj z wykresu: o `08:00` było $9^\circ\text{C}$, a o `14:00` – $21^\circ\text{C}$. Odejmij mniejszą temperaturę od większej.'
+    final: '21^\circ\text{C} - 9^\circ\text{C} = 12^\circ\text{C}'
+  - label: 'b) Kiedy temperatura spadła najszybciej?'
+    idea: 'Po `16:00` wykres opada. Policz spadek w każdym dwugodzinnym przedziale i sprawdź, który jest większy.'
+    steps:
+      - eq: '21^\circ\text{C} - 16^\circ\text{C} = 5^\circ\text{C}'
+        note: 'Od `16:00` do `18:00`.'
+      - eq: '16^\circ\text{C} - 12^\circ\text{C} = 4^\circ\text{C}'
+        note: 'Od `18:00` do `20:00`.'
+    final: '5^\circ\text{C} > 4^\circ\text{C}'
 result: 'Od `08:00` do `14:00` temperatura wzrosła o **$12^\circ\text{C}$**. Najszybciej ochładzało się między **16:00 a 18:00** (spadek o $5^\circ\text{C}$).'
 ```
 

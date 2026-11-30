@@ -82,29 +82,24 @@ parts:
 ```
 
 ```derivation
-title: Przykład 1 – Ile metrów kwadratowych ściany trzeba pomalować?
-intro: 'Dzielimy ścianę poziomą linią na dolny prostokąt i górny trójkątny szczyt, a na końcu odejmujemy drzwi.'
+title: Przykład 1 – ile ściany trzeba pomalować?
+intro: 'Ściana domku: prostokąt $6\text{ m} \times 3\text{ m}$, nad nim trójkątny szczyt, cała wysokość $5\text{ m}$. W ścianie są drzwi $1\text{ m} \times 2\text{ m}$.'
+idea: 'Podziel ścianę poziomą linią na dolny prostokąt ($P_1$) i trójkątny szczyt ($P_2$), dodaj ich pola, a na końcu odejmij drzwi – bo drzwi nie malujemy.'
 steps:
-  - label: 'Krok 1 – Wyznaczamy brakujący wymiar (wysokość dachu)'
-    text: 'Cały domek ma $5\text{ m}$ wysokości, a dolny prostokąt ma $3\text{ m}$.'
-    eq: 'h = 5\text{ m} - 3\text{ m} = 2\text{ m}'
-    op: 'Obliczamy pole dolnego prostokąta (na razie razem z drzwiami)'
-    why: 'Znamy szerokość ($6\text{ m}$) i wysokość ($3\text{ m}$) dolnej części ściany.'
-  - label: 'Krok 2 – Pole dolnego prostokąta'
-    eq: 'P_1 = 6\text{ m} \cdot 3\text{ m} = 18\text{ m}^2'
-    op: 'Obliczamy pole trójkątnego szczytu dachu'
-    why: 'Podstawa trójkąta to szerokość ściany ($6\text{ m}$), a wysokość wynosi $2\text{ m}$.'
-  - label: 'Krok 3 – Pole trójkątnego szczytu'
-    eq: 'P_2 = \frac{6\text{ m} \cdot 2\text{ m}}{2} = 6\text{ m}^2'
-    op: 'Dodajemy pola obu części całej ściany'
-    why: 'Otrzymujemy całkowitą powierzchnię przedniej ściany razem z drzwiami.'
-  - label: 'Krok 4 – Pole całej ściany (z drzwiami)'
-    eq: 'P_{\text{całość}} = 18\text{ m}^2 + 6\text{ m}^2 = 24\text{ m}^2'
-    op: 'Liczymy pole drzwi ($1\text{ m} \times 2\text{ m}$) i odejmujemy je'
-    why: 'Drzwi nie będziemy malować farbą do ścian, więc traktujemy je jako wycięcie.'
-  - label: 'Krok 5 – Pole drzwi i powierzchnia do pomalowania'
-    eq: '\begin{aligned} P_{\text{drzwi}} &= 1\text{ m} \cdot 2\text{ m} = 2\text{ m}^2 \\ P &= 24\text{ m}^2 - 2\text{ m}^2 = 22\text{ m}^2 \end{aligned}'
-result: 'Powierzchnia ściany do pomalowania wynosi dokładnie **$22\text{ m}^2$** – bez żadnego nowego wzoru!'
+  - eq: 'P_1 = 6\text{ m} \cdot 3\text{ m} = 18\text{ m}^2'
+    op: 'Wysokość szczytu: od całej wysokości odejmujemy prostokąt'
+  - eq: 'h = 5\text{ m} - 3\text{ m} = 2\text{ m}'
+    op: 'Pole szczytu – podstawa to szerokość ściany, $6\text{ m}$'
+  - eq: 'P_2 = \frac{6\text{ m} \cdot 2\text{ m}}{2} = 6\text{ m}^2'
+    op: 'Dodajemy pola obu części'
+  - eq: 'P_{\text{całość}} = 18\text{ m}^2 + 6\text{ m}^2 = 24\text{ m}^2'
+    op: 'Liczymy pole drzwi'
+    why: 'Drzwi nie malujemy farbą do ścian, więc ich pole trzeba odjąć od pola całej ściany.'
+  - eq: 'P_{\text{drzwi}} = 1\text{ m} \cdot 2\text{ m} = 2\text{ m}^2'
+    op: 'Odejmujemy drzwi od całej ściany'
+  - eq: 'P = 24\text{ m}^2 - 2\text{ m}^2 = 22\text{ m}^2'
+final: 'P = 22\text{ m}^2'
+result: 'Trzeba pomalować **$22\text{ m}^2$** ściany – bez żadnego nowego wzoru!'
 ```
 
 ## Strategia 2: dopełnianie do prostokąta – genialny trik na ukośne figury!
@@ -159,25 +154,20 @@ parts:
 ```
 
 ```derivation
-title: Przykład 2 – Pole ukośnego trójkąta metodą ramki
-intro: 'Zamykamy ukośny trójkąt w prostokątnej ramce $6\text{ cm} \times 4\text{ cm}$, a potem odejmujemy trzy puste trójkąty prostokątne z narożników.'
+title: Przykład 2 – pole ukośnego trójkąta metodą ramki
+idea: 'Zamknij trójkąt w prostokątnej ramce $6\text{ cm} \times 4\text{ cm}$ i odejmij od niej trzy puste trójkąty prostokątne z narożników – ich boki leżą wzdłuż kratek, więc odczytasz je bez linijki.'
 steps:
-  - label: 'Krok 1 – Pole całej prostokątnej ramki ($6\text{ cm} \times 4\text{ cm}$)'
-    eq: 'P_{\text{ramki}} = 6 \cdot 4 = 24\text{ cm}^2'
-    op: 'Obliczamy pole trzech pustych trójkątów prostokątnych w narożnikach'
-    why: 'Ich przyprostokątne leżą dokładnie wzdłuż linii kratek, więc ich długości odczytamy bez linijki!'
-  - label: 'Krok 2 – Trzy narożne trójkąty prostokątne'
-    text: 'Prawy dolny ma boki $6\text{ cm}$ i $1\text{ cm}$, prawy górny $6 - 2 = 4\text{ cm}$ i $4 - 1 = 3\text{ cm}$, a lewy górny $2\text{ cm}$ i $4\text{ cm}$.'
+  - eq: 'P_{\text{ramki}} = 6 \cdot 4 = 24\text{ cm}^2'
+    op: 'Liczymy pola trzech narożnych trójkątów'
+  - text: 'Prawy dolny ma boki $6\text{ cm}$ i $1\text{ cm}$, prawy górny $6 - 2 = 4\text{ cm}$ i $4 - 1 = 3\text{ cm}$, a lewy górny $2\text{ cm}$ i $4\text{ cm}$.'
     eq: '\begin{aligned} P_1 &= \frac{6 \cdot 1}{2} = 3\text{ cm}^2 \\ P_2 &= \frac{4 \cdot 3}{2} = 6\text{ cm}^2 \\ P_3 &= \frac{2 \cdot 4}{2} = 4\text{ cm}^2 \end{aligned}'
-    op: 'Dodajemy pola wszystkich trzech narożników'
-    why: 'Poznamy łączne pole tej części ramki, która leży poza naszym trójkątem.'
-  - label: 'Krok 3 – Łączne pole pustych narożników'
-    eq: 'P_{\text{narożników}} = 3 + 6 + 4 = 13\text{ cm}^2'
-    op: 'Odejmujemy puste narożniki od całej ramki'
+    op: 'Dodajemy pola narożników'
+  - eq: 'P_{\text{narożników}} = 3 + 6 + 4 = 13\text{ cm}^2'
+    op: 'Odejmujemy narożniki od ramki'
     why: 'To, co zostanie w środku ramki, to dokładnie szukany ukośny trójkąt.'
-  - label: 'Krok 4 – Pole ukośnego trójkąta'
-    eq: 'P = 24 - 13 = 11\text{ cm}^2'
-result: 'Pole ukośnego trójkąta wynosi dokładnie **$11\text{ cm}^2$** – metoda ramki pokona każdy ukośny wielokąt!'
+  - eq: 'P = 24 - 13 = 11\text{ cm}^2'
+final: 'P = 11\text{ cm}^2'
+result: 'Metoda ramki pokona każdy ukośny wielokąt na kratkach!'
 ```
 
 ```callout
@@ -217,18 +207,15 @@ title: Zadanie 1 – strzałka kierunkowa na boisku
 prompt: |
   Antek maluje białą strzałkę kierunkową na asfaltowym placu. Strzałka składa się z prostokątnego trzonu o długości $2\text{ m}$ i szerokości $0{,}6\text{ m}$ oraz doklejonego na jego końcu trójkątnego grotu. Podstawa trójkąta ma szerokość $1{,}4\text{ m}$, a jego wysokość (od końca trzonu do czubka strzałki) wynosi $1\text{ m}$. Jakie jest łączne pole strzałki?
 hint: Podziel strzałkę dokładnie w miejscu styku trzonu z grotem. Dostaniesz prostokąt i trójkąt!
+idea: 'Podziel strzałkę na prostokątny trzon ($P_1$) i trójkątny grot ($P_2$), policz pole każdej części i dodaj.'
 steps:
-  - label: 'Krok 1 – Pole prostokątnego trzonu'
-    eq: 'P_1 = 2 \cdot 0{,}6 = 1{,}2\text{ m}^2'
-    op: 'Obliczamy pole trójkątnego grotu'
-    why: 'Znamy podstawę trójkąta ($1{,}4\text{ m}$) i wysokość ($1\text{ m}$), więc korzystamy ze wzoru $\frac{a \cdot h}{2}$.'
-  - label: 'Krok 2 – Pole trójkątnego grotu'
-    eq: 'P_2 = \frac{1{,}4 \cdot 1}{2} = 0{,}7\text{ m}^2'
-    op: 'Dodajemy pola obu części strzałki'
-    why: 'Trzon i grot tylko się ze sobą stykają (nie nakładają się), więc suma ich pól to pole całej strzałki.'
-  - label: 'Krok 3 – Łączne pole strzałki'
-    eq: 'P = 1{,}2 + 0{,}7 = 1{,}9\text{ m}^2'
-result: 'Łączne pole strzałki wynosi **$1{,}9\text{ m}^2$**.'
+  - eq: 'P_1 = 2 \cdot 0{,}6 = 1{,}2\text{ m}^2'
+    op: 'Pole grotu ze wzoru $\frac{a \cdot h}{2}$'
+  - eq: 'P_2 = \frac{1{,}4 \cdot 1}{2} = 0{,}7\text{ m}^2'
+    op: 'Dodajemy pola obu części'
+    why: 'Trzon i grot tylko się stykają, nie nakładają się – więc suma ich pól to pole całej strzałki.'
+  - eq: 'P = 1{,}2 + 0{,}7 = 1{,}9\text{ m}^2'
+final: 'P = 1{,}9\text{ m}^2'
 ```
 
 ```reveal
@@ -240,26 +227,19 @@ prompt: |
 
   Oblicz pole całej działki w metrach kwadratowych i zamień wynik na ary.
 hint: 'Policz osobno pole prostokąta oraz pole trapezu, dodaj oba wyniki, a na koniec podziel przez $100$, aby zamienić $\text{m}^2$ na ary.'
+idea: 'Dodaj pole prostokąta ($P_1$) i pole trapezu ($P_2$), a wynik w $\text{m}^2$ podziel przez $100$ – bo $1\text{ a} = 100\text{ m}^2$.'
 steps:
-  - label: 'Krok 1 – Pole dolnego prostokąta'
-    eq: 'P_1 = 30 \cdot 20 = 600\text{ m}^2'
-    op: 'Obliczamy pole górnego trapezu ze wzoru $\frac{(a + b) \cdot h}{2}$'
-    why: 'Podstawy trapezu mają długości $30\text{ m}$ i $18\text{ m}$, a jego wysokość wynosi $15\text{ m}$.'
-  - label: 'Krok 2 – Podstawienie do wzoru na pole trapezu'
-    eq: 'P_2 = \frac{(30 + 18) \cdot 15}{2}'
-    op: 'Dodajemy w nawiasie ($30 + 18 = 48$) i skracamy $48$ z $2$'
-    why: 'Po podzieleniu $48 : 2 = 24$ zostaje nam prostsze mnożenie bez ułamka.'
-  - label: 'Krok 3 – Obliczamy pole trapezu'
-    eq: 'P_2 = 24 \cdot 15 = 360\text{ m}^2'
+  - eq: 'P_1 = 30 \cdot 20 = 600\text{ m}^2'
+    op: 'Pole trapezu ze wzoru $\frac{(a + b) \cdot h}{2}$'
+  - eq: 'P_2 = \frac{(30 + 18) \cdot 15}{2}'
+    op: 'Dodajemy w nawiasie i dzielimy $48$ przez $2$'
+    why: 'Gdy najpierw podzielimy $48 : 2 = 24$, zostaje prostsze mnożenie, bez ułamka.'
+  - eq: 'P_2 = 24 \cdot 15 = 360\text{ m}^2'
     op: 'Dodajemy pole prostokąta i pole trapezu'
-    why: 'Oba wielokąty razem tworzą całą działkę.'
-  - label: 'Krok 4 – Pole całej działki w $\text{m}^2$'
-    eq: 'P = 600 + 360 = 960\text{ m}^2'
-    op: 'Zamieniamy metry kwadratowe na ary (dzielimy przez $100$)'
-    why: 'Jeden ar to $100\text{ m}^2$, więc przesuwamy przecinek o $2$ miejsca w lewo.'
-  - label: 'Krok 5 – Zamiana na ary'
-    eq: '960 : 100 = 9{,}6\text{ a}'
-result: 'Pole całej działki wynosi **$960\text{ m}^2$**, czyli **$9{,}6\text{ a}$**.'
+  - eq: 'P = 600 + 360 = 960\text{ m}^2'
+    op: 'Zamieniamy na ary – dzielimy przez $100$'
+  - eq: '960 : 100 = 9{,}6\text{ a}'
+final: 'P = 960\text{ m}^2 = 9{,}6\text{ a}'
 ```
 
 ```reveal
@@ -270,21 +250,23 @@ prompt: |
   a) Jakie pole ma żółty romb?
   b) Jakie pole ma niebieskie tło wokół rombu?
 hint: Zastanów się, jak długie są przekątne tego rombu! Łączą one środki przeciwległych boków prostokąta.
-steps:
-  - label: 'Podpunkt a) – Wyznaczamy przekątne rombu i podstawiamy do wzoru'
-    text: 'Przekątne rombu łączą środki przeciwległych boków flagi, więc są równe bokom prostokąta: $e = 80\text{ cm}$ i $f = 50\text{ cm}$.'
-    eq: 'P_{\text{rombu}} = \frac{80 \cdot 50}{2}'
-    op: 'Skracamy $80$ z $2$ ($40$) i mnożymy'
-    why: 'Skrócenie najpierw jednej z przekątnych ułatwia mnożenie w pamięci.'
-  - eq: 'P_{\text{rombu}} = 40 \cdot 50 = 2000\text{ cm}^2'
-  - label: 'Podpunkt b) – Pole całej prostokątnej flagi'
-    eq: 'P_{\text{flagi}} = 80 \cdot 50 = 4000\text{ cm}^2'
-    op: 'Odejmujemy pole żółtego rombu od pola całej flagi'
-    why: 'Niebieskie tło to cała flaga poza przyszytym rombem.'
-  - label: 'Podpunkt b) – Pole niebieskiego tła'
-    eq: 'P_{\text{tła}} = 4000 - 2000 = 2000\text{ cm}^2'
-    note: 'Piękne odkrycie: romb wpisany w środki boków dowolnego prostokąta zajmuje zawsze **dokładnie połowę** jego pola!'
-result: 'a) Pole żółtego rombu to **$2000\text{ cm}^2$**. b) Pole niebieskiego tła to również **$2000\text{ cm}^2$**.'
+parts:
+  - label: 'a) Jakie pole ma żółty romb?'
+    idea: 'Przekątne rombu łączą środki przeciwległych boków flagi, więc są równe bokom prostokąta: $e = 80\text{ cm}$ i $f = 50\text{ cm}$. Pole rombu to połowa iloczynu przekątnych.'
+    steps:
+      - eq: 'P_{\text{rombu}} = \frac{80 \cdot 50}{2}'
+        op: 'Dzielimy $80$ przez $2$ i mnożymy'
+        why: 'Gdy najpierw podzielimy jedną przekątną na pół, mnożenie łatwo policzyć w pamięci.'
+      - eq: 'P_{\text{rombu}} = 40 \cdot 50 = 2000\text{ cm}^2'
+    final: 'P_{\text{rombu}} = 2000\text{ cm}^2'
+  - label: 'b) Jakie pole ma niebieskie tło?'
+    idea: 'Tło to cała flaga bez rombu: od pola prostokąta odejmij pole rombu.'
+    steps:
+      - eq: 'P_{\text{flagi}} = 80 \cdot 50 = 4000\text{ cm}^2'
+        op: 'Odejmujemy pole rombu'
+      - eq: 'P_{\text{tła}} = 4000 - 2000 = 2000\text{ cm}^2'
+    final: 'P_{\text{tła}} = 2000\text{ cm}^2'
+result: 'Piękne odkrycie: romb wpisany w środki boków dowolnego prostokąta zajmuje zawsze **dokładnie połowę** jego pola!'
 ```
 
 ## Sprawdź się

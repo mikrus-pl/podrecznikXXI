@@ -226,19 +226,16 @@ Zrozum, **dlaczego** ten sposób działa na klockach pierwszych:
    $$
 
 ```derivation
-title: Przykład – Wyznaczamy NWD i NWW liczb 24 i 36 krok po kroku
+title: Przykład – NWD i NWW krok po kroku
+task: '\text{NWD}(24, 36), \quad \text{NWW}(24, 36)'
+idea: 'Rozłóż obie liczby na czynniki pierwsze. Czynniki wspólne dla obu rozkładów (pogrubione, jeden za jeden) dają NWD. Do NWW bierzemy całą jedną liczbę i domnażamy czynniki drugiej, których w niej brakuje.'
 steps:
-  - label: 'Krok 1 – Rozkładamy obie liczby na czynniki pierwsze'
-    eq: '\begin{aligned} 24 &= \mathbf{2} \cdot \mathbf{2} \cdot 2 \cdot \mathbf{3} \\ 36 &= \mathbf{2} \cdot \mathbf{2} \cdot \mathbf{3} \cdot 3 \end{aligned}'
-    op: 'Wybieramy wspólne pary czynników (jeden za jeden)'
-    why: 'W obu rozkładach powtarzają się dwie dwójki i jedna trójka – tylko z nich zbudujemy wspólny dzielnik.'
-  - label: 'Krok 2 – Obliczamy NWD jako iloczyn wspólnych czynników'
-    eq: '\text{NWD}(24, 36) = 2 \cdot 2 \cdot 3 = 12'
-    op: 'Do całej liczby $24$ domnażamy niezakreślone czynniki z $36$'
-    why: 'Cała liczba $24$ ma już wspólne klocki; z rozkładu $36$ brakuje tylko jednej dodatkowej trójki.'
-  - label: 'Krok 3 – Obliczamy NWW'
+  - eq: '\begin{aligned} 24 &= \mathbf{2} \cdot \mathbf{2} \cdot 2 \cdot \mathbf{3} \\ 36 &= \mathbf{2} \cdot \mathbf{2} \cdot \mathbf{3} \cdot 3 \end{aligned}'
+    op: 'Mnożymy czynniki wspólne: dwie dwójki i jedną trójkę'
+  - eq: '\text{NWD}(24, 36) = 2 \cdot 2 \cdot 3 = 12'
+  - text: 'Cała liczba $24$ ma już wspólne klocki – z rozkładu $36$ brakuje jej tylko jednej trójki:'
     eq: '\text{NWW}(24, 36) = 24 \cdot 3 = 72'
-result: 'Otrzymujemy **$\text{NWD}(24, 36) = 12$** oraz **$\text{NWW}(24, 36) = 72$**.'
+final: '\text{NWD}(24, 36) = 12, \quad \text{NWW}(24, 36) = 72'
 ```
 
 ## Ciekawe skróty i przypadki szczególne
@@ -295,17 +292,16 @@ pairs:
 title: Zadanie 1 – paczki owocowe na kiermasz (NWD)
 prompt: 'Klasa V a zebrała **30 jabłek** i **42 mandarynki**. Uczniowie chcą przygotować **jak najwięcej identycznych paczek** (w każdej tyle samo jabłek i tyle samo mandarynek), zużywając wszystkie owoce. Ile paczek powstanie i co będzie w każdej z nich?'
 hint: 'Liczba paczek musi dzielić bez reszty i 30, i 42 – szukamy więc $\text{NWD}(30, 42)$.'
-steps:
-  - label: 'Krok 1 – Rozkładamy $30$ i $42$ na czynniki pierwsze'
-    eq: '\begin{aligned} 30 &= \mathbf{2} \cdot \mathbf{3} \cdot 5 \\ 42 &= \mathbf{2} \cdot \mathbf{3} \cdot 7 \end{aligned}'
-    op: 'Mnożymy wspólne czynniki pierwsze ($2$ i $3$)'
-    why: 'Największa liczba identycznych paczek to największy wspólny dzielnik liczb $30$ i $42$.'
-  - label: 'Krok 2 – Liczba paczek'
-    eq: '\text{NWD}(30, 42) = 2 \cdot 3 = 6'
-    op: 'Dzielimy liczbę jabłek i mandarynek przez $6$ paczek'
-    why: 'W ten sposób sprawdzimy, po ile sztuk każdego owocu trafi do jednej paczki.'
-  - label: 'Krok 3 – Zawartość jednej paczki'
-    eq: '30 : 6 = 5, \qquad 42 : 6 = 7'
+parts:
+  - label: 'Ile paczek powstanie?'
+    idea: 'Liczba paczek musi dzielić bez reszty i $30$, i $42$, a ma być jak największa – szukamy więc $\text{NWD}(30, 42)$.'
+    steps:
+      - eq: '\begin{aligned} 30 &= \mathbf{2} \cdot \mathbf{3} \cdot 5 \\ 42 &= \mathbf{2} \cdot \mathbf{3} \cdot 7 \end{aligned}'
+        op: 'Mnożymy wspólne czynniki pierwsze ($2$ i $3$)'
+    final: '\text{NWD}(30, 42) = 2 \cdot 3 = 6'
+  - label: 'Co będzie w każdej paczce?'
+    idea: 'Jabłka i mandarynki rozdzielamy po równo na $6$ paczek.'
+    final: '30 : 6 = 5, \qquad 42 : 6 = 7'
 result: 'Powstanie **$6$ identycznych paczek**. W każdej paczce znajdzie się **$5$ jabłek** i **$7$ mandarynek**.'
 ```
 
@@ -313,19 +309,19 @@ result: 'Powstanie **$6$ identycznych paczek**. W każdej paczce znajdzie się *
 title: Zadanie 2 – lampki na choince (NWW)
 prompt: 'Na szkolnej choince dwa łańcuchy lampek błysnęły razem dokładnie o godzinie **16:00**. Czerwone lampki migają co **8 sekund**, a złote co **14 sekund**. Po ilu sekundach znów błysną razem? Ile razy błysną razem w ciągu pierwszych **3 minut** (nie licząc startu o 16:00)?'
 hint: 'Wyznacz $\text{NWW}(8, 14)$, a potem przelicz $3$ minuty na sekundy ($180$ s) i sprawdź, ile razy zmieści się w nich wynik.'
-steps:
-  - label: 'Krok 1 – Rozkładamy $8$ i $14$ na czynniki pierwsze'
-    eq: '\begin{aligned} 8 &= \mathbf{2} \cdot 2 \cdot 2 \\ 14 &= \mathbf{2} \cdot 7 \end{aligned}'
-    op: 'Bierzemy całą ósemkę i domnażamy brakującą siódemkę'
-    why: 'W rozkładzie $8$ mamy już dwójkę z liczby $14$, więc do NWW dokładamy tylko czynnik $7$.'
-  - label: 'Krok 2 – Czas do kolejnego wspólnego błysku'
-    eq: '\text{NWW}(8, 14) = 8 \cdot 7 = 56'
-    note: 'Lampki błyskają razem dokładnie co $56\text{ sekund}$.'
-    op: 'Przeliczamy $3$ minuty na sekundy i wypisujemy wielokrotności $56$'
-    why: 'Musimy mieć tę samą jednostkę czasu (sekundy), żeby policzyć, ile wspólnych błysków zmieści się w $3$ minutach.'
-  - label: 'Krok 3 – Wspólne błyski w ciągu $3\text{ min} = 180\text{ s}$'
-    eq: '\begin{aligned} 1 \cdot 56 &= 56\text{ s} \\ 2 \cdot 56 &= 112\text{ s} \\ 3 \cdot 56 &= 168\text{ s} \end{aligned}'
-    note: 'Czwarty wspólny błysk przypada dopiero po $4 \cdot 56 = 224\text{ s} > 180\text{ s}$.'
+parts:
+  - label: 'Po ilu sekundach znów błysną razem?'
+    idea: 'Wspólny błysk wypada w chwili, która jest wielokrotnością i $8$, i $14$ sekund. Pierwsza taka chwila to $\text{NWW}(8, 14)$.'
+    steps:
+      - eq: '\begin{aligned} 8 &= \mathbf{2} \cdot 2 \cdot 2 \\ 14 &= \mathbf{2} \cdot 7 \end{aligned}'
+        op: 'Bierzemy całą ósemkę i domnażamy brakującą siódemkę'
+        why: 'W rozkładzie $8$ jest już dwójka z liczby $14$, więc do NWW dokładamy tylko czynnik $7$.'
+    final: '\text{NWW}(8, 14) = 8 \cdot 7 = 56'
+  - label: 'Ile razy błysną razem w ciągu $3$ minut?'
+    idea: 'Przeliczamy minuty na sekundy, bo wspólne błyski liczymy w sekundach: $3\text{ min} = 180\text{ s}$. Potem wypisujemy wielokrotności $56$, które się w tym mieszczą.'
+    steps:
+      - eq: '\begin{aligned} 1 \cdot 56 &= 56\text{ s} \\ 2 \cdot 56 &= 112\text{ s} \\ 3 \cdot 56 &= 168\text{ s} \end{aligned}'
+        note: 'Czwarty wspólny błysk przypada dopiero po $4 \cdot 56 = 224\text{ s} > 180\text{ s}$.'
 result: 'Lampki błysną razem znów po **$56$ sekundach**. W ciągu pierwszych $3$ minut błysną wspólnie **$3$ razy** (po $56\text{ s}$, $112\text{ s}$ i $168\text{ s}$).'
 ```
 
@@ -333,22 +329,17 @@ result: 'Lampki błysną razem znów po **$56$ sekundach**. W ciągu pierwszych 
 title: Zadanie 3 – podwójne wyzwanie ze sprawdzeniem
 prompt: 'Wyznacz $\text{NWD}(42, 60)$ oraz $\text{NWW}(42, 60)$ za pomocą rozkładu na czynniki pierwsze. Na koniec sprawdź wynik za pomocą równości $\text{NWD}(a, b) \cdot \text{NWW}(a, b) = a \cdot b$.'
 hint: 'Rozłóż $42 = 2 \cdot 3 \cdot 7$ oraz $60 = 2 \cdot 2 \cdot 3 \cdot 5$.'
+idea: 'Czynniki wspólne dla obu rozkładów (pogrubione) dają NWD – wspólny dzielnik może korzystać tylko z nich. Do NWW bierzemy całą liczbę $60$ i domnażamy czynniki z $42$, których jej brakuje.'
 steps:
-  - label: 'Krok 1 – Rozkłady na czynniki pierwsze'
-    eq: '\begin{aligned} 42 &= \mathbf{2} \cdot \mathbf{3} \cdot 7 \\ 60 &= \mathbf{2} \cdot 2 \cdot \mathbf{3} \cdot 5 \end{aligned}'
-    op: 'Mnożymy wspólne czynniki ($2$ i $3$), aby otrzymać NWD'
-    why: 'Wspólny dzielnik może korzystać tylko z czynników obecnych w obu rozkładach.'
-  - label: 'Krok 2 – Obliczamy NWD'
-    eq: '\text{NWD}(42, 60) = 2 \cdot 3 = 6'
-    op: 'Do całej liczby $60$ dopisujemy niezakreśloną siódemkę z $42$'
-    why: 'Liczba $60$ zawiera już dwójkę i trójkę z liczby $42$ – do NWW brakuje jej tylko czynnika $7$.'
-  - label: 'Krok 3 – Obliczamy NWW'
+  - eq: '\begin{aligned} 42 &= \mathbf{2} \cdot \mathbf{3} \cdot 7 \\ 60 &= \mathbf{2} \cdot 2 \cdot \mathbf{3} \cdot 5 \end{aligned}'
+    op: 'Mnożymy wspólne czynniki: $2$ i $3$'
+  - eq: '\text{NWD}(42, 60) = 2 \cdot 3 = 6'
+  - text: 'Liczba $60$ ma już dwójkę i trójkę z $42$ – brakuje jej tylko siódemki:'
     eq: '\text{NWW}(42, 60) = 60 \cdot 7 = 420'
-    op: 'Sprawdzamy wynik wzorem $\text{NWD} \cdot \text{NWW} = a \cdot b$'
-    why: 'Jeśli oba iloczyny wyjdą identyczne, mamy pewność, że w rachunkach nie ma błędu.'
-  - label: 'Krok 4 – Sprawdzenie obu iloczynów'
+  - label: 'Sprawdzenie: $\text{NWD} \cdot \text{NWW} = a \cdot b$'
     eq: '6 \cdot 420 = 2520, \qquad 42 \cdot 60 = 2520'
-result: 'Otrzymujemy **$\text{NWD}(42, 60) = 6$** oraz **$\text{NWW}(42, 60) = 420$**. Sprawdzenie ($2520 = 2520$) potwierdza wynik!'
+    note: 'Oba iloczyny są równe, więc w rachunkach nie ma błędu.'
+final: '\text{NWD}(42, 60) = 6, \quad \text{NWW}(42, 60) = 420'
 ```
 
 ## Sprawdź się

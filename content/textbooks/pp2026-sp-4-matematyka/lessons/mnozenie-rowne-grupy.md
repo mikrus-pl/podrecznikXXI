@@ -108,19 +108,14 @@ Wyobraź sobie pudełko z klockami, które ma **2 piętra**. Na każdym piętrze
 Możesz mnożyć od lewej do prawej: najpierw $2 \cdot 7 = 14$, a potem $14 \cdot 5 = 70$. Ale jest wygodniejsza droga! Skoro kolejność i grupowanie czynników nie zmieniają liczby klocków w pudełku, połącz najpierw $2$ i $5$:
 
 ```derivation
-title: 'Przykład – Sprytne łączenie czynników w pary (2 · 7 · 5)'
-intro: 'Zamiast mnożyć po kolei od lewej strony, szukamy pary dającej okrągłą dziesiątkę.'
+title: 'Przykład – sprytne łączenie czynników w pary'
+task: '2 \cdot 7 \cdot 5'
+idea: 'Połącz w parę $2$ i $5$, bo $2 \cdot 5 = 10$, a przez $10$ mnoży się najłatwiej.'
 steps:
-  - label: 'Krok 1 – Przestawienie i połączenie wygodnej pary'
-    eq: '2 \cdot 7 \cdot 5 = (2 \cdot 5) \cdot 7'
-    op: 'Obliczamy iloczyn w nawiasie ($2 \cdot 5$)'
-    why: 'Para $2 \cdot 5$ daje okrągłą liczbę $10$, przez którą mnoży się błyskawicznie.'
-  - label: 'Krok 2 – Mnożenie przez 10'
-    eq: '2 \cdot 7 \cdot 5 = 10 \cdot 7'
-    op: 'Wykonujemy mnożenie przez $10$'
-    why: 'Dziesięć siódemek to od razu $70$.'
-  - label: 'Krok 3 – Wynik'
-    eq: '2 \cdot 7 \cdot 5 = 70'
+  - eq: '2 \cdot 7 \cdot 5 = (2 \cdot 5) \cdot 7'
+    op: 'Mnożymy parę w nawiasie'
+  - eq: '(2 \cdot 5) \cdot 7 = 10 \cdot 7 = 70'
+final: '2 \cdot 7 \cdot 5 = 70'
 result: 'W pudełku mieści się **$70$ klocków**.'
 ```
 
@@ -159,14 +154,11 @@ pairs:
 title: Zadanie 1 – płytki na ścianie
 prompt: 'Kacper układa kafelki w łazience w prostokąt o 6 rzędach po 9 kafelków. Maja układa na drugiej ścianie 9 rzędów po 6 kafelków. Kto ułoży więcej kafelków? Odpowiedz bez liczenia, a potem sprawdź wynikiem.'
 hint: 'Wyobraź sobie, że obracasz jeden prostokąt z kafelków o ćwierć obrotu.'
+idea: 'Prostokąt Mai to prostokąt Kacpra obrócony o ćwierć obrotu. Od obracania kafelków nie przybywa ani nie ubywa – to przemienność mnożenia.'
 steps:
-  - label: 'Krok 1 – Porównanie bez liczenia'
-    text: 'Oba prostokąty różnią się tylko obróceniem o ćwierć obrotu, więc na mocy przemienności mnożenia dają tę samą liczbę kafelków:'
-    eq: '6 \cdot 9 = 9 \cdot 6'
-    op: 'Sprawdzamy wynik z tabliczki mnożenia'
-    why: 'Obliczamy dokładną liczbę kafelków na każdej ścianie.'
-  - label: 'Krok 2 – Sprawdzenie wynikiem'
-    eq: '6 \cdot 9 = 54'
+  - eq: '6 \cdot 9 = 9 \cdot 6'
+    op: 'Sprawdzamy w tabliczce mnożenia'
+final: '6 \cdot 9 = 9 \cdot 6 = 54'
 result: 'Kacper i Maja ułożą **tyle samo** kafelków – po **$54$** na każdej ścianie.'
 ```
 
@@ -174,36 +166,31 @@ result: 'Kacper i Maja ułożą **tyle samo** kafelków – po **$54$** na każd
 title: Zadanie 2 – sprytny iloczyn
 prompt: 'Policz w pamięci, łącząc czynniki w wygodne pary: a) $5 \cdot 17 \cdot 2$, b) $25 \cdot 9 \cdot 4$, c) $2 \cdot 5 \cdot 8 \cdot 5 \cdot 2$.'
 hint: 'Szukaj par $2 \cdot 5 = 10$ oraz $4 \cdot 25 = 100$.'
-steps:
-  - label: 'Podpunkt a) – Łączymy 5 i 2 (5 · 17 · 2)'
-    eq: '5 \cdot 17 \cdot 2 = (5 \cdot 2) \cdot 17'
-    op: 'Mnożymy parę w nawiasie ($5 \cdot 2 = 10$)'
-    why: 'Okrągłą dziesiątkę bardzo łatwo pomnożyć przez $17$.'
-  - eq: '5 \cdot 17 \cdot 2 = 10 \cdot 17'
-    op: 'Wykonujemy mnożenie przez $10$'
-    why: 'Dopisujemy zero na końcu liczby $17$.'
-  - eq: '5 \cdot 17 \cdot 2 = 170'
-    op: 'Przechodzimy do podpunktu b) – szukamy pary dającej $100$'
-    why: 'Liczby $25$ i $4$ po pomnożeniu dają okrągłą setkę.'
-  - label: 'Podpunkt b) – Łączymy 25 i 4 (25 · 9 · 4)'
-    eq: '25 \cdot 9 \cdot 4 = (25 \cdot 4) \cdot 9'
-    op: 'Obliczamy iloczyn w nawiasie ($25 \cdot 4 = 100$)'
-    why: 'Mnożenie przez $100$ polega tylko na dopisaniu dwóch zer.'
-  - eq: '25 \cdot 9 \cdot 4 = 100 \cdot 9'
-    op: 'Wykonujemy mnożenie przez $100$'
-    why: 'Dziewięć setek to $900$.'
-  - eq: '25 \cdot 9 \cdot 4 = 900'
-    op: 'Przechodzimy do podpunktu c) – mamy aż dwie pary $2 \cdot 5$'
-    why: 'Połączenie dwóch par po $10$ zamieni długi iloczyn w mnożenie przez $100$.'
-  - label: 'Podpunkt c) – Dwie pary dziesiątek (2 · 5 · 8 · 5 · 2)'
-    eq: '2 \cdot 5 \cdot 8 \cdot 5 \cdot 2 = (2 \cdot 5) \cdot (5 \cdot 2) \cdot 8'
-    op: 'Zastępujemy obie pary przez $10$'
-    why: 'Każdy z dwóch nawiasów daje dokładnie $10$.'
-  - eq: '2 \cdot 5 \cdot 8 \cdot 5 \cdot 2 = 10 \cdot 10 \cdot 8'
-    op: 'Mnożymy $10 \cdot 10 = 100$, a potem razy $8$'
-    why: 'Sto ósemek to błyskawicznie $800$.'
-  - eq: '2 \cdot 5 \cdot 8 \cdot 5 \cdot 2 = 800'
-result: 'Wyniki: a) **$170$**, b) **$900$**, c) **$800$**.'
+parts:
+  - label: 'a)'
+    task: '5 \cdot 17 \cdot 2'
+    idea: 'Połącz w parę $5$ i $2$ – razem dają $10$.'
+    steps:
+      - eq: '5 \cdot 17 \cdot 2 = (5 \cdot 2) \cdot 17'
+        op: 'Mnożymy parę w nawiasie'
+      - eq: '(5 \cdot 2) \cdot 17 = 10 \cdot 17 = 170'
+    final: '5 \cdot 17 \cdot 2 = 170'
+  - label: 'b)'
+    task: '25 \cdot 9 \cdot 4'
+    idea: 'Połącz w parę $25$ i $4$ – razem dają $100$, a razy $100$ to dopisanie dwóch zer.'
+    steps:
+      - eq: '25 \cdot 9 \cdot 4 = (25 \cdot 4) \cdot 9'
+        op: 'Mnożymy parę w nawiasie'
+      - eq: '(25 \cdot 4) \cdot 9 = 100 \cdot 9 = 900'
+    final: '25 \cdot 9 \cdot 4 = 900'
+  - label: 'c)'
+    task: '2 \cdot 5 \cdot 8 \cdot 5 \cdot 2'
+    idea: 'Tu są aż dwie pary $2 \cdot 5$. Każda daje $10$, a $10 \cdot 10 = 100$.'
+    steps:
+      - eq: '2 \cdot 5 \cdot 8 \cdot 5 \cdot 2 = (2 \cdot 5) \cdot (5 \cdot 2) \cdot 8'
+        op: 'Każda para daje $10$'
+      - eq: '10 \cdot 10 \cdot 8 = 100 \cdot 8 = 800'
+    final: '2 \cdot 5 \cdot 8 \cdot 5 \cdot 2 = 800'
 ```
 
 ## Sprawdź się

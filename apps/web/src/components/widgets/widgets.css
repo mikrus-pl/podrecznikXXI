@@ -1087,6 +1087,132 @@
   margin: 0;
 }
 
+/* podpunkty: każde zadanie we własnej karcie – zadanie, „Sposób”, kroki, wynik; bez strzałek między kartami */
+.deriv-parts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.deriv-part {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 16px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.deriv-part-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+/* oznaczenie podpunktu – krótkie „b)” albo pytanie z zadania tekstowego („a) Ile zapłaci Ola?”) */
+.deriv-part-tag {
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--w, var(--lime));
+}
+
+.deriv-part-tag p {
+  margin: 0;
+}
+
+.deriv-part-task {
+  max-width: 100%;
+  overflow-x: auto;
+  font-size: 1.3em;
+  white-space: nowrap;
+}
+
+.deriv-part-idea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--w, var(--lime)) 7%, transparent);
+  border-left: 2px solid color-mix(in srgb, var(--w, var(--lime)) 60%, transparent);
+}
+
+.deriv-part-idea-tag,
+.deriv-part-final-tag {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.deriv-part-idea-tag {
+  color: var(--w, var(--lime));
+}
+
+.deriv-part-idea-body {
+  flex: 1 1 220px;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.deriv-part-idea-body p {
+  margin: 0;
+}
+
+.deriv-part-final {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--mint) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mint) 32%, transparent);
+  overflow-x: auto;
+}
+
+.deriv-part-final-tag {
+  color: var(--mint);
+}
+
+.deriv-part-final-eq {
+  font-size: 1.22em;
+  white-space: nowrap;
+}
+
+/* w karcie podpunktu wiersze bez własnych ramek – karta już jest ramą; zostaje linia strzałek */
+.deriv-flow .deriv-part .deriv-step-card {
+  padding: 2px 12px;
+  background: none;
+  border: none;
+}
+
+.deriv-part .deriv-eq .katex-display {
+  margin: 0;
+  padding: 2px 0;
+}
+
+.deriv-part .deriv-transition {
+  padding: 2px 0 2px 14px;
+}
+
+@media (max-width: 560px) {
+  .deriv-part {
+    padding: 12px 12px 14px;
+  }
+}
+
 /* ───── zakładka przypomnienia (recap) ───── */
 
 .widget.recap {

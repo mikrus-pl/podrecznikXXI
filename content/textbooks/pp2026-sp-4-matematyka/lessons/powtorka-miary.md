@@ -231,20 +231,14 @@ questions:
 title: Zadanie z rozumowaniem 1 – czyja skala pomniejsza bardziej?
 prompt: 'Dawid twierdzi, że plan pokoju w skali 1 : 50 będzie mniejszy niż plan tego samego pokoju w skali 1 : 100, „bo liczba 50 jest mniejsza niż 100”. Wyjaśnij spokojnie, gdzie Dawid popełnił błąd.'
 hint: 'Policz, jak długa będzie ściana o długości 400 cm w obu skalach.'
-intro: 'Liczba po dwukropku mówi, **ile razy zmniejszamy** rzeczywiste wymiary. Sprawdźmy to na ścianie o długości $400\text{ cm}$.'
+idea: 'Liczba po dwukropku mówi, **ile razy zmniejszamy** prawdziwe wymiary. Sprawdź to na ścianie o długości $400\text{ cm}$: narysuj ją w obu skalach.'
 steps:
-  - label: 'Krok 1 – Długość ściany w skali $1 : 50$'
-    text: 'W skali $1 : 50$ dzielimy rzeczywisty wymiar przez $50$.'
-    eq: '400\text{ cm} : 50 = 8\text{ cm}'
-    op: 'Obliczamy długość tej samej ściany w skali $1 : 100$'
-    why: 'Porównanie dwóch konkretnych odcinków od razu pokaże, na którym planie rysunek jest większy.'
-  - label: 'Krok 2 – Długość ściany w skali $1 : 100$'
-    text: 'W skali $1 : 100$ dzielimy ten sam wymiar aż przez $100$.'
-    eq: '400\text{ cm} : 100 = 4\text{ cm}'
-    op: 'Porównujemy oba odcinki na planie'
-    why: 'Im większa liczba po dwukropku, przez tym większą liczbę dzielimy – więc odcinek na kartce wychodzi krótszy.'
-  - label: 'Krok 3 – Porównanie wyników'
-    eq: '8\text{ cm} > 4\text{ cm}'
+  - eq: '400\text{ cm} : 50 = 8\text{ cm}'
+    op: 'Teraz ta sama ściana w skali $1 : 100$'
+  - eq: '400\text{ cm} : 100 = 4\text{ cm}'
+    op: 'Porównujemy oba odcinki'
+    why: 'Im większa liczba po dwukropku, tym przez większą liczbę dzielimy – i tym krótszy odcinek wychodzi na kartce.'
+final: '8\text{ cm} > 4\text{ cm}'
 result: 'Dawid pomylił kierunek działania skali: **skala $1 : 100$ pomniejsza bardziej** (dzieli przez $100$), więc **plan w skali $1 : 50$ jest większy**.'
 ```
 
@@ -253,19 +247,19 @@ title: Zadanie z rozumowaniem 2 – porównanie promocji
 prompt: 'W sklepie sprzedają migdały w dwóch opakowaniach: torebka 250 g kosztuje 11 zł, a puszka 500 g kosztuje 23 zł. Które opakowanie bardziej się opłaca i ile zaoszczędzisz, kupując 1 kg migdałów w korzystniejszej opcji?'
 hint: 'Policz, ile zapłacisz za 1 kg w pierwszym i w drugim wariancie.'
 intro: 'Aby uczciwie porównać ceny, sprawdzamy koszt dokładnie **$1\text{ kg}$ ($1000\text{ g}$)** migdałów w obu wariantach.'
-steps:
-  - label: 'Krok 1 – Koszt $1\text{ kg}$ w torebkach po $250\text{ g}$'
-    text: 'W $1000\text{ g}$ mieszczą się $4$ torebki po $250\text{ g}$ ($1000 : 250 = 4$).'
-    eq: '4 \cdot 11\text{ zł} = 44\text{ zł}'
-    op: 'Obliczamy koszt $1\text{ kg}$ w puszkach po $500\text{ g}$'
-    why: 'Chcemy porównać obie oferty dla dokładnie takiej samej masy.'
-  - label: 'Krok 2 – Koszt $1\text{ kg}$ w puszkach po $500\text{ g}$'
-    text: 'W $1000\text{ g}$ mieszczą się $2$ puszki po $500\text{ g}$ ($1000 : 500 = 2$).'
-    eq: '2 \cdot 23\text{ zł} = 46\text{ zł}'
-    op: 'Porównujemy oba wydatki i obliczamy różnicę'
-    why: 'Odejmowanie pokaże dokładnie, ile złotych zostanie w portfelu.'
-  - label: 'Krok 3 – Oszczędność na $1\text{ kg}$'
-    eq: '46\text{ zł} - 44\text{ zł} = 2\text{ zł}'
+parts:
+  - label: 'Ile kosztuje $1\text{ kg}$ w torebkach?'
+    steps:
+      - eq: '1000\text{ g} : 250\text{ g} = 4'
+        op: 'Cztery torebki po $11\text{ zł}$'
+    final: '4 \cdot 11\text{ zł} = 44\text{ zł}'
+  - label: 'Ile kosztuje $1\text{ kg}$ w puszkach?'
+    steps:
+      - eq: '1000\text{ g} : 500\text{ g} = 2'
+        op: 'Dwie puszki po $23\text{ zł}$'
+    final: '2 \cdot 23\text{ zł} = 46\text{ zł}'
+  - label: 'Ile zaoszczędzisz?'
+    final: '46\text{ zł} - 44\text{ zł} = 2\text{ zł}'
 result: 'Bardziej opłaca się kupić **mniejsze torebki po $250\text{ g}$** – na jednym kilogramie zaoszczędzisz **$2\text{ zł}$**!'
 ```
 

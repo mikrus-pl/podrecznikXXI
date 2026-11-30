@@ -93,67 +93,62 @@ parts:
 ```
 
 ```derivation
-title: 'Sposób 1 – rozkład na setki, dziesiątki i jedności (148 + 175)'
-intro: 'Rozbijamy obie liczby na setki, dziesiątki i jedności, a potem dodajemy części tego samego rzędu.'
+title: 'Sposób 1 – rozkład na setki, dziesiątki i jedności'
+task: '148 + 175'
+idea: 'Rozbij obie liczby na setki, dziesiątki i jedności, a potem dodaj części tego samego rzędu – takie liczby łatwo dodać w pamięci.'
 steps:
-  - label: 'Krok 1 – Rozkład obu liczb na rzędy'
-    eq: '148 = 100 + 40 + 8 \qquad \text{oraz} \qquad 175 = 100 + 70 + 5'
+  - eq: '148 = 100 + 40 + 8 \qquad \text{oraz} \qquad 175 = 100 + 70 + 5'
     op: 'Dodajemy osobno setki, dziesiątki i jedności'
-    why: 'Części tego samego rzędu najłatwiej zsumować bez pomyłki w pamięci.'
-  - label: 'Krok 2 – Sumy w poszczególnych rzędach'
-    eq: '100 + 100 = 200, \qquad 40 + 70 = 110, \qquad 8 + 5 = 13'
-    op: 'Składamy wyniki pośrednie w jedną sumę'
-    why: 'Teraz dodajemy już tylko trzy proste, okrągłe liczby.'
-  - label: 'Krok 3 – Dodanie setek i dziesiątek'
-    eq: '200 + 110 = 310'
-    op: 'Dokładamy ostatni wynik pośredni ($13$)'
-    why: 'Do $310$ bardzo łatwo dodać $13$.'
-  - label: 'Krok 4 – Końcowy wynik'
-    eq: '310 + 13 = 323'
-result: 'W oba dni wypożyczono razem **$323$ książki** ($148 + 175 = 323$).'
+  - eq: '100 + 100 = 200, \qquad 40 + 70 = 110, \qquad 8 + 5 = 13'
+    op: 'Składamy wyniki pośrednie'
+  - eq: '200 + 110 + 13 = 310 + 13 = 323'
+final: '148 + 175 = 323'
+result: 'W oba dni wypożyczono razem **$323$ książki**.'
 ```
 
 **Sposób 2 – dokładanie po kawałku (jak skoki na osi liczbowej).**
 Zaczynamy od pierwszej liczby i po kolei dokładamy setki, dziesiątki i jedności z drugiej liczby:
 
 ```derivation
-title: 'Sposób 2 – dokładanie po kawałku (148 + 175)'
-intro: 'Zapisujemy każdy skok w osobnej linijce albo w poprawnym ciągu, przepisując to, co jeszcze zostało do dodania.'
-steps:
-  - label: 'Krok 1 – Dodajemy setki (+100)'
-    eq: '148 + 175 = 248 + 75'
-    note: 'W osobnej linijce: $148 + 100 = 248$.'
-    op: 'Dokładamy dziesiątki ($+70$)'
-    why: 'Z liczby $75$ dodajemy najpierw okrągłą dziesiątkę $70$, a na koniec zostawiamy $5$.'
-  - label: 'Krok 2 – Dodajemy dziesiątki (+70)'
-    eq: '148 + 175 = 318 + 5'
-    note: 'W osobnej linijce: $248 + 70 = 318$.'
-    op: 'Dokładamy pozostałe jedności ($+5$)'
-    why: 'Zostało już tylko $5$ do dodania.'
-  - label: 'Krok 3 – Dodajemy jedności (+5)'
-    eq: '148 + 175 = 323'
-    note: 'W osobnej linijce: $318 + 5 = 323$.'
-result: 'Każda linijka daje tę samą wartość **$323$** – oba zapisy są w pełni poprawne!'
+title: 'Sposób 2 – dokładanie po kawałku'
+intro: 'Do $148$ dokładamy po kolei setki, dziesiątki i jedności liczby $175$: najpierw $100$, potem $70$, na końcu $5$. Każdy skok można zapisać na dwa sposoby.'
+parts:
+  - label: 'W jednym ciągu'
+    task: '148 + 175'
+    idea: 'W każdym wierszu dopisuj to, co jeszcze zostało do dodania – wtedy obie strony znaku $=$ są sobie równe.'
+    steps:
+      - eq: '148 + 175 = 248 + 75'
+        op: 'Dokładamy $70$'
+      - eq: '248 + 75 = 318 + 5'
+        op: 'Dokładamy $5$'
+      - eq: '318 + 5 = 323'
+    final: '148 + 175 = 323'
+  - label: 'W osobnych linijkach'
+    task: '148 + 175'
+    idea: 'Każdy skok to osobna, krótka równość. Nową linijkę zaczynasz od wyniku poprzedniej.'
+    steps:
+      - eq: '148 + 100 = 248'
+        op: 'Dokładamy $70$'
+      - eq: '248 + 70 = 318'
+        op: 'Dokładamy $5$'
+      - eq: '318 + 5 = 323'
+    final: '148 + 175 = 323'
+result: 'Oba zapisy są poprawne: w każdej linijce znak $=$ łączy liczby o tej samej wartości.'
 ```
 
 **Sposób 3 – zaokrąglenie i poprawka (idealny przy liczbach blisko setki).**
 Spójrz na odejmowanie $432 - 198$. Zamiast rozkładać $198$ na trzy części, wystarczy zauważyć, że $198$ jest o $2$ mniejsze niż $200$:
 
 ```derivation
-title: 'Sposób 3 – zaokrąglenie i poprawka (432 − 198)'
-intro: 'Odejmujemy wygodną, okrągłą liczbę $200$, a potem oddajemy nadmiarowe $2$.'
+title: 'Sposób 3 – zaokrąglenie i poprawka'
+task: '432 - 198'
+idea: '$198$ to prawie $200$. Odejmij okrągłe $200$, a potem oddaj $2$, które odjęliśmy za dużo.'
 steps:
-  - label: 'Krok 1 – Zamiana 198 na okrągłe 200 z poprawką'
-    eq: '432 - 198 = 432 - 200 + 2'
-    op: 'Odejmujemy najpierw $200$ od $432$'
-    why: 'Odjęcie pełnych setek zmienia tylko pierwszą cyfrę liczby.'
-  - label: 'Krok 2 – Dodanie poprawki (+2)'
-    eq: '432 - 198 = 232 + 2'
-    op: 'Wykonujemy dodawanie $232 + 2$'
-    why: 'Odjęliśmy o $2$ za dużo ($200$ zamiast $198$), więc teraz te $2$ oddajemy.'
-  - label: 'Krok 3 – Wynik'
-    eq: '432 - 198 = 234'
-result: 'Otrzymujemy $432 - 198 = \mathbf{234}$.'
+  - eq: '432 - 198 = 432 - 200 + 2'
+    op: 'Odejmujemy $200$, potem dodajemy $2$'
+    why: 'Mieliśmy odjąć $198$, a odjęliśmy $200$ – o $2$ za dużo. Dlatego te $2$ oddajemy, czyli dodajemy.'
+  - eq: '432 - 200 + 2 = 232 + 2 = 234'
+final: '432 - 198 = 234'
 ```
 
 ```callout
@@ -320,24 +315,30 @@ parts:
 Dlatego w odejmowaniu najbezpieczniej **rozkładać tylko odjemnik** (czyli drugą liczbę) i odejmować po kawałku – albo zastosować **dopełnianie w górę** (metodę kasjerki):
 
 ```derivation
-title: 'Przykład – Bezpieczne odejmowanie pośrednie (524 − 168)'
-intro: 'Porównaj dwa bezpieczne sposoby zapisu obliczeń pośrednich dla $524 - 168$.'
-steps:
-  - label: 'Sposób A – Odejmujemy po kawałku: najpierw setki (−100)'
-    text: 'Rozkładamy tylko drugą liczbę ($168 = 100 + 60 + 8$), a $524$ zostawiamy w całości:'
-    eq: '524 - 100 = 424'
-    op: 'Odejmujemy dziesiątki ($-60$)'
-    why: 'Z odjemnika zostało jeszcze $60$ i $8$ do odjęcia.'
-  - eq: '424 - 60 = 364'
-    op: 'Odejmujemy jedności ($-8$)'
-    why: 'Ostatni kawałek odjemnika daje końcowy wynik.'
-  - eq: '364 - 8 = 356'
-    op: 'Możemy też policzyć to samo przez dopełnianie w górę'
-    why: 'Zamiast odejmować, sprawdzamy, ile trzeba dołożyć od $168$, żeby dojść do $524$.'
-  - label: 'Sposób B – Dopełnianie w górę (metoda kasjerki)'
-    text: 'Skaczemy od $168$ do okrągłego $200$ (brakuje $32$), a potem od $200$ do $524$ (brakuje $324$):'
-    eq: '32 + 324 = 356'
-result: 'Oba bezpieczne sposoby dają ten sam wynik: $524 - 168 = \mathbf{356}$ (sprawdzenie: $356 + 168 = 524$).'
+title: 'Przykład – bezpieczne odejmowanie pośrednie'
+parts:
+  - label: 'Sposób A – odejmowanie po kawałku'
+    task: '524 - 168'
+    idea: 'Rozłóż tylko drugą liczbę: $168 = 100 + 60 + 8$. Liczbę $524$ zostaw w całości i odejmuj od niej kawałki po kolei.'
+    steps:
+      - eq: '524 - 100 = 424'
+        op: 'Odejmujemy $60$'
+      - eq: '424 - 60 = 364'
+        op: 'Odejmujemy $8$'
+      - eq: '364 - 8 = 356'
+    final: '524 - 168 = 356'
+  - label: 'Sposób B – dopełnianie w górę (metoda kasjerki)'
+    task: '524 - 168'
+    idea: 'Licz, ile trzeba dołożyć do $168$, żeby dojść do $524$: najpierw skok do okrągłego $200$, potem do $524$.'
+    steps:
+      - eq: '168 + 32 = 200'
+        op: 'Skaczemy od $200$ do $524$'
+      - eq: '200 + 324 = 524'
+        op: 'Dodajemy oba skoki'
+        why: 'Różnica to odległość od $168$ do $524$ – czyli tyle, ile trzeba razem dołożyć.'
+      - eq: '32 + 324 = 356'
+    final: '524 - 168 = 356'
+result: 'Oba bezpieczne sposoby dają ten sam wynik. Sprawdzenie: $356 + 168 = 524$.'
 ```
 
 ```callout
@@ -371,21 +372,27 @@ pairs:
 title: Zadanie 1 – dwa sposoby
 prompt: 'Oblicz $612 - 245$ na dwa różne sposoby, zapisując obliczenia pośrednie: (a) odejmując po kawałku, (b) dopełniając w górę do okrągłych setek.'
 hint: 'W (a) rozłóż 245 na 200, 40 i 5. W (b) skocz od 245 do 300, a potem od 300 do 612.'
-steps:
-  - label: 'Sposób (a) – Odejmujemy setki (−200)'
-    text: 'Rozkładamy tylko odjemnik ($245 = 200 + 40 + 5$):'
-    eq: '612 - 200 = 412'
-    op: 'Odejmujemy dziesiątki ($-40$)'
-    why: 'Zostało do odjęcia jeszcze $40$ oraz $5$.'
-  - eq: '412 - 40 = 372'
-    op: 'Odejmujemy jedności ($-5$)'
-    why: 'Odejmujemy ostatnią część odjemnika.'
-  - eq: '372 - 5 = 367'
-    op: 'Sprawdźmy wynik sposobem (b) – dopełnianiem w górę'
-    why: 'Doskakujemy od $245$ najpierw do najbliższej pełnej setki ($300$), a potem do $612$.'
-  - label: 'Sposób (b) – Dopełnianie w górę'
-    text: 'Od $245$ do $300$ brakuje $55$, a od $300$ do $612$ brakuje $312$. Sumujemy oba skoki:'
-    eq: '55 + 312 = 367'
+parts:
+  - label: '(a) Odejmowanie po kawałku'
+    task: '612 - 245'
+    idea: 'Rozłóż tylko odjemnik: $245 = 200 + 40 + 5$, i odejmuj kawałki po kolei.'
+    steps:
+      - eq: '612 - 200 = 412'
+        op: 'Odejmujemy $40$'
+      - eq: '412 - 40 = 372'
+        op: 'Odejmujemy $5$'
+      - eq: '372 - 5 = 367'
+    final: '612 - 245 = 367'
+  - label: '(b) Dopełnianie w górę'
+    task: '612 - 245'
+    idea: 'Skocz od $245$ do pełnej setki $300$, a potem do $612$. Suma obu skoków to szukana różnica.'
+    steps:
+      - eq: '245 + 55 = 300'
+        op: 'Skaczemy od $300$ do $612$'
+      - eq: '300 + 312 = 612'
+        op: 'Dodajemy oba skoki'
+      - eq: '55 + 312 = 367'
+    final: '612 - 245 = 367'
 result: 'Oba sposoby dają dokładnie ten sam wynik: **$367$**.'
 ```
 
@@ -396,30 +403,28 @@ prompt: |
   $275 + 100 = 375 + 40 = 415 + 8 = 423$.
   Czy końcowy wynik jest poprawny? Co jest nie tak w samym zapisie i jak go poprawić?
 hint: 'Sprawdź, czy lewa i prawa strona pierwszego znaku równości mają tę samą wartość.'
-steps:
-  - label: 'Krok 1 – Wykrycie błędu w zapisie'
-    text: 'Końcowy wynik **$423$** jest dobry, ale zapis jest **błędny**, ponieważ znak równości łączy różne wartości: $275 + 100$ daje $375$, podczas gdy $375 + 40$ to już $415$.'
-    eq: '275 + 100 \neq 375 + 40'
-    op: 'Zapisujemy każdy krok w osobnej linijce'
-    why: 'W osobnych linijkach po obu stronach każdego znaku równości stoją dokładnie takie same wartości.'
-  - label: 'Krok 2 – Poprawny zapis w osobnych linijkach (setki)'
-    eq: '275 + 100 = 375'
-    op: 'W następnej linijce dokładamy dziesiątki ($+40$)'
-    why: 'Zaczynamy nową równość od wyniku poprzedniego kroku.'
-  - eq: '375 + 40 = 415'
-    op: 'W trzeciej linijce dokładamy jedności ($+8$)'
-    why: 'Zamykamy obliczenie ostatnim krokiem.'
-  - eq: '415 + 8 = 423'
-    op: 'Alternatywa – zapis z zachowaniem pełnej sumy w każdym wierszu'
-    why: 'Jeśli chcemy porównywać wszystko z $275 + 148$, musimy za każdym razem dopisać to, co jeszcze zostało.'
-  - label: 'Krok 3 – Alternatywa: każda strona równa całej sumie'
-    eq: '275 + 148 = 375 + 48'
-    op: 'Dodajemy $40$ do $375$, zostawiając jeszcze $8$'
-    why: 'Obie strony wciąż mają wartość $423$.'
-  - eq: '275 + 148 = 415 + 8'
-    op: 'Dodajemy ostatnią ósemkę'
-    why: 'Otrzymujemy końcowy wynik.'
-  - eq: '275 + 148 = 423'
+intro: 'Końcowy wynik $423$ jest dobry, ale zapis jest **błędny**: $275 + 100$ to $375$, a $375 + 40$ to już $415$. Znak równości łączy tu różne liczby: $275 + 100 \neq 375 + 40$. Są dwa poprawne zapisy:'
+parts:
+  - label: 'W osobnych linijkach'
+    task: '275 + 148'
+    idea: 'Każdy skok zapisz jako osobną równość i zaczynaj nową linijkę od wyniku poprzedniej.'
+    steps:
+      - eq: '275 + 100 = 375'
+        op: 'Dokładamy $40$'
+      - eq: '375 + 40 = 415'
+        op: 'Dokładamy $8$'
+      - eq: '415 + 8 = 423'
+    final: '275 + 148 = 423'
+  - label: 'W jednym ciągu'
+    task: '275 + 148'
+    idea: 'W każdym wierszu dopisuj to, co jeszcze zostało do dodania – wtedy każda strona znaku $=$ jest równa całej sumie.'
+    steps:
+      - eq: '275 + 148 = 375 + 48'
+        op: 'Dokładamy $40$'
+      - eq: '375 + 48 = 415 + 8'
+        op: 'Dokładamy $8$'
+      - eq: '415 + 8 = 423'
+    final: '275 + 148 = 423'
 result: 'Wynik **$423$** jest poprawny, ale rachunek trzeba zapisać w osobnych linijkach albo pilnować, by w każdym kroku obie strony znaku $=$ miały wartość $423$.'
 ```
 

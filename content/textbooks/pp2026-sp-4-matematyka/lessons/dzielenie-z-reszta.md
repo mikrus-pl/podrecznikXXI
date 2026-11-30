@@ -110,29 +110,22 @@ text: 'Aby sprawdzić zapis $a : b = c \text{ r. } r$, wykonaj **dwa** sprawdzen
 Gdy dzielna jest większa, na przykład $137 : 5$, dzielimy dokładnie tak samo jak w dzieleniu pisemnym – tylko na samym dole zamiast zera zostaje liczba mniejsza od dzielnika. To właśnie **reszta**!
 
 ```derivation
-title: 'Dzielenie pisemne z resztą: $137 : 5$'
+title: Przykład – dzielenie pisemne z resztą
+task: '137 : 5'
+idea: 'Dziel po kolei od lewej: najpierw $13$ dziesiątek przez $5$, potem to, co zostało, razem z kolejną cyfrą. Na koniec zrób podwójne sprawdzenie.'
 steps:
-  - label: 'Krok 1 – Dzielimy $13$ dziesiątek przez $5$'
-    eq: '13 : 5 = 2 \text{ r. } 3'
+  - eq: '13 : 5 = 2 \text{ r. } 3'
     note: 'Bo $2 \cdot 5 = 10$, więc z $13$ zostają $3$ dziesiątki.'
-    op: 'Spisujemy kolejną cyfrę ($7$) obok reszty $3$'
-    why: 'Trzy dziesiątki i $7$ jedności tworzą razem liczbę $37$, którą podzielimy w następnym kroku.'
-  - label: 'Krok 2 – Dzielimy $37$ przez $5$'
-    eq: '37 : 5 = 7 \text{ r. } 2'
-    note: 'Bo $7 \cdot 5 = 35$, a $37 - 35 = 2$. Nie ma już żadnych cyfr do spisania!'
-    op: 'Łączymy cyfry ilorazu ($2$ i $7$) i zapisujemy wynik z resztą'
-    why: 'Dwie dziesiątki i $7$ jedności dają iloraz $27$, a na samym dole została reszta $2$.'
-  - label: 'Krok 3 – Wynik dzielenia'
-    eq: '137 : 5 = 27 \text{ r. } 2'
-    op: 'Wykonujemy podwójną kontrolę: $2 < 5$ oraz mnożymy $27 \cdot 5$'
+    op: 'Spisujemy cyfrę $7$ obok reszty $3$'
+    why: 'Trzy dziesiątki i $7$ jedności to razem $37$ – tę liczbę dzielimy dalej.'
+  - eq: '37 : 5 = 7 \text{ r. } 2'
+    note: 'Bo $7 \cdot 5 = 35$, a $37 - 35 = 2$. Nie ma już cyfr do spisania.'
+    op: 'Składamy iloraz z cyfr $2$ i $7$'
+  - eq: '137 : 5 = 27 \text{ r. } 2'
+    op: 'Sprawdzamy: $2 < 5$ i mnożenie'
     why: 'Reszta musi być mniejsza od dzielnika, a iloraz razy dzielnik plus reszta musi dać dzielną.'
-  - label: 'Krok 4 – Sprawdzenie rachunkiem'
-    eq: '27 \cdot 5 + 2 = 135 + 2'
-    op: 'Dodajemy resztę $2$'
-    why: 'Sprawdzamy, czy wrócimy dokładnie do liczby $137$.'
-  - eq: '135 + 2 = 137'
-    note: 'Oba warunki są spełnione: $2 < 5$ oraz $137 = 137$!'
-result: 'Wynik dzielenia $137 : 5$ to **$27 \text{ r. } 2$**.'
+  - eq: '27 \cdot 5 + 2 = 135 + 2 = 137'
+final: '137 : 5 = 27 \text{ r. } 2'
 ```
 
 ## Jedno działanie, trzy różne odpowiedzi!
@@ -168,33 +161,28 @@ pairs:
 title: Zadanie 1 – napraw błąd w reszcie
 prompt: 'Ktoś zapisał: $37 : 5 = 6 \text{ r. } 7$. Dlaczego ten zapis jest błędny, choć $6 \cdot 5 + 7 = 37$? Zapisz wynik poprawnie.'
 hint: 'Porównaj resztę (7) z dzielnikiem (5). Ile jeszcze piątek mieści się w 7?'
+idea: 'Reszta musi być mniejsza od dzielnika. Tu reszta $7$ jest **większa od dzielnika $5$**, więc mieści się w niej jeszcze jedna pełna piątka.'
 steps:
-  - label: 'Krok 1 – Sprawdzamy warunek na resztę'
-    text: 'W zapisie $37 : 5 = 6 \text{ r. } 7$ reszta $7$ jest **większa od dzielnika $5$**, więc w reszcie mieści się jeszcze kolejna pełna piątka.'
-    op: 'Rozkładamy resztę $7$ na pełną piątkę i nową resztę'
-    why: 'Każda pełna piątka wyjęta z reszty powiększa iloraz o $1$.'
-  - label: 'Krok 2 – Rozdzielamy resztę $7$'
-    eq: '7 = 5 + 2'
-    op: 'Dodajemy $1$ do ilorazu ($6 + 1 = 7$), a jako resztę zostawiamy $2$'
-    why: 'Nowa reszta $2$ jest już mniejsza od dzielnika $5$.'
-  - label: 'Krok 3 – Poprawny zapis'
-    eq: '37 : 5 = 7 \text{ r. } 2'
+  - eq: '7 = 5 + 2'
+    op: 'Dokładamy tę piątkę do ilorazu: $6 + 1 = 7$'
+    why: 'Każda pełna piątka wyjęta z reszty powiększa iloraz o $1$. Nowa reszta $2$ jest już mniejsza od $5$.'
+  - eq: '37 : 5 = 7 \text{ r. } 2'
     note: 'Podwójna kontrola: $2 < 5$ oraz $7 \cdot 5 + 2 = 37$.'
-result: 'Zapis był błędny, bo $7 > 5$. Poprawny wynik to **$37 : 5 = 7 \text{ r. } 2$**.'
+final: '37 : 5 = 7 \text{ r. } 2'
+result: 'Zapis był błędny, bo $7 > 5$ – w reszcie zmieściła się jeszcze jedna piątka.'
 ```
 
 ```reveal
 title: Zadanie 2 – busy na wycieczkę
 prompt: 'Na wycieczkę klasową jedzie 58 osób. Każdy bus może zabrać najwyżej 9 pasażerów. Ile busów trzeba zamówić, żeby pojechali wszyscy?'
 hint: 'Podziel $58 : 9$. Czy 4 osoby z reszty mogą zostać na przystanku?'
+idea: 'Podziel liczbę osób przez liczbę miejsc w busie. Osoby z reszty też muszą pojechać – potrzebują jeszcze jednego busa.'
 steps:
-  - label: 'Krok 1 – Dzielimy liczbę pasażerów przez liczbę miejsc w busie'
-    eq: '58 : 9 = 6 \text{ r. } 4'
+  - eq: '58 : 9 = 6 \text{ r. } 4'
     note: 'Sprawdzenie: $6 \cdot 9 = 54$, a $54 + 4 = 58$.'
-    op: 'Dodajemy $1$ dodatkowy bus dla pozostałych $4$ osób'
+    op: 'Dokładamy $1$ bus dla $4$ osób'
     why: 'Sześć pełnych busów zabierze $54$ osoby, a pozostałe $4$ osoby nie mogą zostać na przystanku.'
-  - label: 'Krok 2 – Łączna liczba busów'
-    eq: '6 + 1 = 7'
+final: '6 + 1 = 7'
 result: 'Aby pojechali wszyscy uczestnicy wycieczki, trzeba zamówić **$7$ busów**.'
 ```
 
@@ -202,28 +190,19 @@ result: 'Aby pojechali wszyscy uczestnicy wycieczki, trzeba zamówić **$7$ bus�
 title: Zadanie 3 – dzielenie pisemne z resztą
 prompt: 'Oblicz pisemnie $259 : 6$ i wykonaj podwójne sprawdzenie wyniku.'
 hint: 'Zacznij od 25 dziesiątek: $25 : 6 = 4$ (zostaje 1), potem spisz 9.'
+idea: 'Dziel od lewej: najpierw $25$ dziesiątek przez $6$, potem to, co zostało, razem z cyfrą $9$. Na koniec sprawdź resztę i wynik mnożeniem.'
 steps:
-  - label: 'Krok 1 – Dzielimy $25$ dziesiątek przez $6$'
-    eq: '25 : 6 = 4 \text{ r. } 1'
+  - eq: '25 : 6 = 4 \text{ r. } 1'
     note: 'Bo $4 \cdot 6 = 24$, więc zostaje $1$ dziesiątka.'
     op: 'Spisujemy cyfrę $9$ obok reszty $1$'
-    why: 'Jedna dziesiątka i $9$ jedności tworzą liczbę $19$.'
-  - label: 'Krok 2 – Dzielimy $19$ przez $6$'
-    eq: '19 : 6 = 3 \text{ r. } 1'
+    why: 'Jedna dziesiątka i $9$ jedności to razem $19$.'
+  - eq: '19 : 6 = 3 \text{ r. } 1'
     note: 'Bo $3 \cdot 6 = 18$, a $19 - 18 = 1$.'
-    op: 'Zapisujemy wynik i wykonujemy podwójną kontrolę'
-    why: 'Sprawdzamy najpierw, czy reszta jest mniejsza od dzielnika ($1 < 6$), a potem sprawdzamy mnożeniem.'
-  - label: 'Krok 3 – Wynik dzielenia'
-    eq: '259 : 6 = 43 \text{ r. } 1'
-    op: 'Mnożymy iloraz przez dzielnik i dodajemy resztę'
-    why: 'Iloczyn $43 \cdot 6$ powiększony o resztę $1$ musi dać dzielną $259$.'
-  - label: 'Krok 4 – Sprawdzenie rachunkiem'
-    eq: '43 \cdot 6 + 1 = 258 + 1'
-    op: 'Dodajemy resztę $1$'
-    why: 'Wracamy dokładnie do liczby $259$.'
-  - eq: '258 + 1 = 259'
-    note: 'Oba warunki są spełnione: $1 < 6$ oraz $259 = 259$.'
-result: 'Wynik dzielenia pisemnego to **$43 \text{ r. } 1$**.'
+    op: 'Składamy iloraz z cyfr $4$ i $3$'
+  - eq: '259 : 6 = 43 \text{ r. } 1'
+    op: 'Sprawdzamy: $1 < 6$ i mnożenie'
+  - eq: '43 \cdot 6 + 1 = 258 + 1 = 259'
+final: '259 : 6 = 43 \text{ r. } 1'
 ```
 
 ## Sprawdź się

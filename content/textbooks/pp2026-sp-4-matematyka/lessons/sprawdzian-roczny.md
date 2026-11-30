@@ -226,27 +226,18 @@ Rozwiąż każde zadanie na kartce, zapisując wszystkie obliczenia i odpowiedź
 title: Zadanie otwarte 1 – zakupy na klasowy turniej (3 pkt)
 prompt: 'Klasa IVa kupuje przekąski na turniej gier planszowych: 3 paczki jabłek po 6,40 zł każda, 2 soki po 5,85 zł każdy oraz paczkę ciastek za 7,90 zł. Skarbnik klasy płaci banknotem 50 zł. Ile złotych reszty powinien otrzymać?'
 hint: 'Oblicz osobno koszt jabłek, koszt soków, zsumuj cały rachunek (pamiętaj o przecinku pod przecinkiem!), a potem odejmij sumę od $50{,}00\text{ zł}$.'
+idea: 'Policz osobno jabłka i soki, dodaj cały rachunek, a na końcu odejmij go od $50{,}00\text{ zł}$.'
 steps:
-  - label: 'Krok 1 – Koszt 3 paczek jabłek'
-    eq: '6{,}40\text{ zł} + 6{,}40\text{ zł} + 6{,}40\text{ zł} = 19{,}20\text{ zł}'
+  - eq: '6{,}40\text{ zł} + 6{,}40\text{ zł} + 6{,}40\text{ zł} = 19{,}20\text{ zł}'
     note: 'Można też policzyć w groszach: $3 \cdot 640\text{ gr} = 1920\text{ gr}$, czyli $19{,}20\text{ zł}$.'
-    op: 'Obliczamy koszt 2 soków'
-    why: 'Zanim zsumujemy cały rachunek, warto policzyć osobno koszt każdego rodzaju zakupów.'
-  - label: 'Krok 2 – Koszt 2 soków'
-    eq: '5{,}85\text{ zł} + 5{,}85\text{ zł} = 11{,}70\text{ zł}'
-    op: 'Dodajemy koszt jabłek i koszt soków'
-    why: 'Łączymy kwoty po dwie (przecinek pod przecinkiem), żeby łatwiej uniknąć pomyłki.'
-  - label: 'Krok 3 – Łączny rachunek'
-    eq: '19{,}20\text{ zł} + 11{,}70\text{ zł} = 30{,}90\text{ zł}'
-    op: 'Doliczamy paczkę ciastek za $7{,}90\text{ zł}$'
-    why: 'Dodajemy ostatnią pozycję z listy zakupów, żeby poznać pełną kwotę do zapłaty.'
+  - eq: '5{,}85\text{ zł} + 5{,}85\text{ zł} = 11{,}70\text{ zł}'
+    op: 'Dodajemy jabłka i soki'
+  - eq: '19{,}20\text{ zł} + 11{,}70\text{ zł} = 30{,}90\text{ zł}'
+    op: 'Doliczamy ciastka'
   - eq: '30{,}90\text{ zł} + 7{,}90\text{ zł} = 38{,}80\text{ zł}'
-    op: 'Odejmujemy cały rachunek od $50{,}00\text{ zł}$'
-    why: 'Skarbnik płaci banknotem $50\text{ zł}$, więc reszta to różnica między $50{,}00\text{ zł}$ a sumą zakupów.'
-  - label: 'Krok 4 – Obliczenie reszty'
-    eq: '50{,}00\text{ zł} - 38{,}80\text{ zł} = 11{,}20\text{ zł}'
-    note: 'Samosprawdzenie dodawaniem: $38{,}80\text{ zł} + 11{,}20\text{ zł} = 50{,}00\text{ zł}$ – zgadza się!'
-result: '**Odpowiedź:** Skarbnik powinien otrzymać **$11{,}20\text{ zł}$ reszty**.'
+    op: 'Odejmujemy rachunek od $50{,}00\text{ zł}$'
+final: '50{,}00\text{ zł} - 38{,}80\text{ zł} = 11{,}20\text{ zł}'
+result: 'Skarbnik powinien otrzymać **$11{,}20\text{ zł}$ reszty**. Sprawdzenie dodawaniem: $38{,}80\text{ zł} + 11{,}20\text{ zł} = 50{,}00\text{ zł}$ – zgadza się.'
 ```
 
 ```reveal
@@ -257,31 +248,21 @@ prompt: |
   b) Oblicz obwód warzywnika.  
   c) Jedna drewniana deska na obrzeże ma długość 2 m. Ile pełnych desek trzeba kupić, aby ogrodzić cały warzywnik?
 hint: 'Najpierw oblicz brakujące wymiary wnęki ($8 - 3$ oraz $5 - 2$). Potem policz pole wybranym sposobem, a na koniec obwód i podziel go przez długość jednej deski!'
-steps:
-  - label: 'Krok 1 – Brakujące wymiary wnęki'
-    text: 'Od całej szerokości i całej wysokości odejmujemy znane odcinki:'
-    eq: '8\text{ m} - 3\text{ m} = 5\text{ m}, \qquad 5\text{ m} - 2\text{ m} = 3\text{ m}'
-    note: 'Wnęka ma szerokość $5\text{ m}$ i wysokość $3\text{ m}$.'
-    op: 'Obliczamy pole dużego prostokąta i pole wnęki'
-    why: 'Sposób przez dopełnienie pozwala policzyć pole figury w kształcie litery L jako różnicę dwóch prostokątów.'
-  - label: 'Podpunkt a) – Pole warzywnika'
-    eq: '8\text{ m} \cdot 5\text{ m} = 40\text{ m}^2, \qquad 5\text{ m} \cdot 3\text{ m} = 15\text{ m}^2'
-    op: 'Odejmujemy pole wnęki od pola dużego prostokąta'
-    why: 'Usuwamy prostokątną część, która nie należy do warzywnika.'
-  - eq: 'P = 40\text{ m}^2 - 15\text{ m}^2 = 25\text{ m}^2'
-    note: 'Sprawdzenie cięciem pionowym na dwa prostokąty: $3 \cdot 5 = 15\text{ m}^2$ oraz $5 \cdot 2 = 10\text{ m}^2$, razem $15 + 10 = 25\text{ m}^2$.'
-    op: 'Przechodzimy do podpunktu b) – dodajemy wszystkie boki dookoła'
-    why: 'Obwód to łączna długość wszystkich sześciu krawędzi warzywnika.'
-  - label: 'Podpunkt b) – Obwód warzywnika'
-    eq: 'O = 8\text{ m} + 5\text{ m} + 3\text{ m} + 3\text{ m} + 5\text{ m} + 2\text{ m}'
-    op: 'Sumujemy długości wszystkich sześciu krawędzi'
-    why: 'Dodajemy kolejno długości wszystkich boków figury.'
-  - eq: 'O = 26\text{ m}'
-    op: 'Dzielimy obwód przez długość jednej deski ($2\text{ m}$)'
-    why: 'Sprawdzamy, ile pełnych desek po $2\text{ m}$ potrzeba na ogrodzenie całego warzywnika.'
-  - label: 'Podpunkt c) – Liczba potrzebnych desek'
-    eq: '26\text{ m} : 2\text{ m} = 13'
-result: '**Odpowiedź:** Pole warzywnika wynosi **$25\text{ m}^2$**, obwód **$26\text{ m}$**, a na ogrodzenie potrzeba **$13$ desek**.'
+intro: 'Najpierw brakujące wymiary wnęki – od całej szerokości i całej wysokości odejmujemy znane odcinki: $8\text{ m} - 3\text{ m} = 5\text{ m}$ i $5\text{ m} - 2\text{ m} = 3\text{ m}$. Wnęka ma szerokość $5\text{ m}$ i wysokość $3\text{ m}$.'
+parts:
+  - label: 'a) Pole'
+    idea: 'Dopełnij literę L do dużego prostokąta $8\text{ m}$ na $5\text{ m}$, a potem odejmij pole wnęki $5\text{ m}$ na $3\text{ m}$, która do warzywnika nie należy.'
+    steps:
+      - eq: '8\text{ m} \cdot 5\text{ m} = 40\text{ m}^2, \qquad 5\text{ m} \cdot 3\text{ m} = 15\text{ m}^2'
+        op: 'Odejmujemy pole wnęki'
+    final: 'P = 40\text{ m}^2 - 15\text{ m}^2 = 25\text{ m}^2'
+  - label: 'b) Obwód'
+    idea: 'Obwód to suma wszystkich sześciu boków – razem z dwoma bokami wnęki.'
+    final: 'O = 8\text{ m} + 5\text{ m} + 3\text{ m} + 3\text{ m} + 5\text{ m} + 2\text{ m} = 26\text{ m}'
+  - label: 'c) Ile desek?'
+    idea: 'Deski idą dookoła warzywnika, więc obwód dzielimy przez długość jednej deski.'
+    final: '26\text{ m} : 2\text{ m} = 13'
+result: 'Sprawdzenie pola innym cięciem – pionowo na dwa prostokąty: $3 \cdot 5 = 15\text{ m}^2$ oraz $5 \cdot 2 = 10\text{ m}^2$, razem $15 + 10 = 25\text{ m}^2$. Na ogrodzenie potrzeba **$13$ desek**.'
 ```
 
 ```reveal
@@ -291,26 +272,23 @@ prompt: |
   a) Ile centymetrów drucika potrzebuje na wykonanie wszystkich krawędzi tego prostopadłościanu?  
   b) Czy z kawałka drutu o długości 1 m uda się zbudować taki szkielet? Jeśli tak, ile centymetrów drutu zostanie?
 hint: Przypomnij sobie, ile krawędzi każdej długości ma prostopadłościan! (Każda z trzech długości występuje dokładnie 4 razy.)
-steps:
-  - label: 'Podpunkt a) – Długość wszystkich krawędzi'
-    text: 'Prostopadłościan ma $12$ krawędzi: cztery po $10\text{ cm}$, cztery po $6\text{ cm}$ i cztery po $4\text{ cm}$.'
-    eq: '4 \cdot 10\text{ cm} + 4 \cdot 6\text{ cm} + 4 \cdot 4\text{ cm}'
-    op: 'Wykonujemy każde z trzech mnożeń'
-    why: 'Zgodnie z kolejnością działań najpierw mnożymy, a dopiero potem dodajemy otrzymane długości.'
-  - eq: '40\text{ cm} + 24\text{ cm} + 16\text{ cm}'
-    op: 'Dodajemy trzy długości (najwygodniej połączyć $24 + 16 = 40$)'
-    why: 'Z przyjaznej pary $24 + 16 = 40$ od razu dostajemy proste dodawanie $40 + 40$.'
-  - eq: '80\text{ cm}'
-    note: 'Sprytniejszy sposób: najpierw dodajemy trzy różne krawędzie ($10 + 6 + 4 = 20\text{ cm}$), a potem mnożymy przez $4$, dostając $4 \cdot 20\text{ cm} = 80\text{ cm}$.'
-    op: 'Przechodzimy do podpunktu b) – zamieniamy $1\text{ m}$ na centymetry'
-    why: 'Aby porównać dwa kawałki drutu i policzyć zapas, musimy zapisać obie długości w tej samej jednostce.'
-  - label: 'Podpunkt b) – Porównanie z drutem o długości 1 m'
-    eq: '1\text{ m} = 100\text{ cm}'
-    note: 'Ponieważ $100\text{ cm} > 80\text{ cm}$, drutu wystarczy na cały szkielet.'
-    op: 'Odejmujemy potrzebną długość od $100\text{ cm}$'
-    why: 'Różnica powie nam dokładnie, ile centymetrów drutu zostanie Bartkowi.'
-  - eq: '100\text{ cm} - 80\text{ cm} = 20\text{ cm}'
-result: '**Odpowiedź:** a) Bartek potrzebuje **$80\text{ cm}$** drucika. b) Kawałka o długości $1\text{ m}$ **wystarczy**, a zostanie jeszcze **$20\text{ cm}$**.'
+parts:
+  - label: 'a) Ile drucika na wszystkie krawędzie?'
+    idea: 'Prostopadłościan ma $12$ krawędzi: cztery po $10\text{ cm}$, cztery po $6\text{ cm}$ i cztery po $4\text{ cm}$.'
+    steps:
+      - eq: '4 \cdot 10\text{ cm} + 4 \cdot 6\text{ cm} + 4 \cdot 4\text{ cm}'
+        op: 'Najpierw mnożenia'
+      - eq: '40\text{ cm} + 24\text{ cm} + 16\text{ cm}'
+        op: 'Dodajemy – najwygodniej najpierw $24 + 16 = 40$'
+    final: '40\text{ cm} + 40\text{ cm} = 80\text{ cm}'
+  - label: 'b) Czy wystarczy 1 m drutu?'
+    idea: 'Zamień $1\text{ m}$ na centymetry i porównaj z $80\text{ cm}$. Różnica to drut, który zostanie.'
+    steps:
+      - eq: '1\text{ m} = 100\text{ cm}'
+        note: '$100\text{ cm} > 80\text{ cm}$, więc drutu wystarczy.'
+        op: 'Liczymy, ile zostanie'
+    final: '100\text{ cm} - 80\text{ cm} = 20\text{ cm}'
+result: 'Bartkowi wystarczy drutu i zostanie mu **$20\text{ cm}$**. Sprytniejszy sposób w a): dodaj trzy różne krawędzie ($10 + 6 + 4 = 20\text{ cm}$) i pomnóż przez $4$: $4 \cdot 20\text{ cm} = 80\text{ cm}$.'
 ```
 
 ## Co warto powtórzyć?

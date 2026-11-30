@@ -97,15 +97,13 @@ Szacowanie przydaje się w dwóch sytuacjach:
 2. **Jako wykrywacz grubych błędów!** Nawet przy liczeniu na kalkulatorze łatwo wcisnąć klawisz dwa razy albo zapomnieć o zerze. Przy liczeniu pisemnym łatwo zapomnieć o przeniesieniu albo źle podpisać kolumny. **Szybkie oszacowanie od razu bije na alarm**, gdy wynik nie ma sensu!
 
 ```derivation
-title: 'Przykład – Wykrywacz błędów dla dodawania 398 + 512'
+title: 'Przykład – wykrywacz błędów'
 intro: 'Ktoś dodał $398 + 512$ i otrzymał **9100** (albo **810**). Oszacujmy w sekundę, czy taki wynik ma sens!'
+task: '398 + 512'
+idea: 'Zaokrąglij obie liczby do setek: $398 \to 400$, $512 \to 500$. Okrągłe setki dodasz w pamięci bez liczenia pisemnego.'
 steps:
-  - label: 'Krok 1 – Zaokrąglenie obu liczb do setek'
-    eq: '398 + 512'
-    op: 'Zaokrąglamy $398 \to 400$ oraz $512 \to 500$'
-    why: 'Okrągłe setki pozwalają natychmiast oszacować wynik w głowie, bez liczenia pisemnego.'
-  - label: 'Krok 2 – Dodanie zaokrąglonych liczb'
-    eq: '400 + 500 = 900'
+  - eq: '398 + 512 \approx 400 + 500 = 900'
+final: '398 + 512 \approx 900'
 result: 'Wynik musi leżeć bardzo blisko **$900$**! Liczba $9100$ jest dziesięć razy za duża – oczywisty błąd (dokładny wynik to **$910$**).'
 ```
 
@@ -210,19 +208,14 @@ pairs:
 title: Zadanie 1 – zakupy na urodziny
 prompt: 'Maja ma 200 zł na prezent urodzinowy dla młodszego brata. Chce kupić zestaw klocków za 78 zł, grę za 56 zł i puzzle za 47 zł. Oszacuj w głowie bez dokładnego liczenia, czy 200 zł na pewno wystarczy.'
 hint: 'Zaokrąglij każdą z trzech cen w górę do pełnych dziesiątek i dodaj je w pamięci.'
+idea: 'Zaokrąglij każdą cenę **w górę** do pełnych dziesiątek. Jeśli nawet taka zawyżona suma mieści się w $200\text{ zł}$, to prawdziwy rachunek zmieści się na pewno.'
 steps:
-  - label: 'Krok 1 – Zaokrąglenie cen w górę do dziesiątek'
-    eq: '78 \to 80, \qquad 56 \to 60, \qquad 47 \to 50'
-    op: 'Dodajemy zaokrąglone ceny w pamięci'
-    why: 'Gdy sprawdzamy, czy zmieścimy się w budżecie, zaokrąglamy wszystkie ceny w górę, żeby mieć bezpieczny zapas.'
-  - label: 'Krok 2 – Obliczenie zawyżonej sumy'
-    eq: '80\text{ zł} + 60\text{ zł} + 50\text{ zł} = 190\text{ zł}'
-    op: 'Porównujemy zawyżoną sumę z budżetem $200\text{ zł}$'
-    why: 'Jeśli nawet zawyżona suma jest mniejsza niż $200\text{ zł}$, to prawdziwy rachunek na pewno się zmieści.'
-  - label: 'Krok 3 – Porównanie z budżetem'
-    eq: '190\text{ zł} < 200\text{ zł}'
-    note: 'Dla sprawdzenia: dokładna kwota zakupów to $78 + 56 + 47 = 181\text{ zł}$.'
-result: '**Odpowiedź:** Pieniędzy wystarczy **na sto procent**!'
+  - eq: '78 \to 80, \qquad 56 \to 60, \qquad 47 \to 50'
+    op: 'Dodajemy zaokrąglone ceny'
+  - eq: '80\text{ zł} + 60\text{ zł} + 50\text{ zł} = 190\text{ zł}'
+    op: 'Porównujemy z budżetem'
+final: '190\text{ zł} < 200\text{ zł}'
+result: 'Pieniędzy wystarczy **na sto procent**! Dla sprawdzenia: dokładna kwota zakupów to $78 + 56 + 47 = 181\text{ zł}$.'
 ```
 
 ```reveal
@@ -234,54 +227,46 @@ prompt: |
   (c) $1985 + 2034 = 4019$
   (d) $5012 - 1995 = 2017$
 hint: 'Zaokrąglij liczby w (a) i (b) do setek, a w (c) i (d) do tysięcy.'
-steps:
-  - label: 'Podpunkt (a) – Szacowanie do setek'
-    text: 'Zaokrąglamy: $489 \to 500$ oraz $312 \to 300$.'
-    eq: '500 + 300 = 800'
-    note: 'Wynik Kacpra (**$801$**) leży tuż przy $800$ – ma pełny sens (i jest poprawny!).'
-    op: 'Sprawdzamy podpunkt (b), zaokrąglając do setek'
-    why: 'Zaokrąglamy $714 \to 700$ i $289 \to 300$, żeby szybko sprawdzić rząd wielkości różnicy.'
-  - label: 'Podpunkt (b) – Szacowanie do setek'
-    text: 'Zaokrąglamy: $714 \to 700$ oraz $289 \to 300$.'
-    eq: '700 - 300 = 400'
-    note: 'Wynik Kacpra (**$525$**) jest o ponad $100$ za duży – **BŁĄD!** (Dokładny wynik to $425$.)'
-    op: 'Sprawdzamy podpunkt (c), zaokrąglając do tysięcy'
-    why: 'Obie liczby są bardzo blisko $2000$, więc łatwo oszacować ich sumę w pamięci.'
-  - label: 'Podpunkt (c) – Szacowanie do tysięcy'
-    text: 'Zaokrąglamy: $1985 \to 2000$ oraz $2034 \to 2000$.'
-    eq: '2000 + 2000 = 4000'
-    note: 'Wynik Kacpra (**$4019$**) leży bardzo blisko $4000$ – ma pełny sens (i jest poprawny!).'
-    op: 'Sprawdzamy podpunkt (d), zaokrąglając do tysięcy'
-    why: 'Zaokrąglamy $5012 \to 5000$ i $1995 \to 2000$, aby ocenić rząd wielkości różnicy.'
-  - label: 'Podpunkt (d) – Szacowanie do tysięcy'
-    text: 'Zaokrąglamy: $5012 \to 5000$ oraz $1995 \to 2000$.'
-    eq: '5000 - 2000 = 3000'
-    note: 'Wynik Kacpra (**$2017$**) jest o cały tysiąc za mały – **BŁĄD!** (Dokładny wynik to $3017$.)'
-result: '**Odpowiedź:** Grube błędy zawierają działania **(b)** oraz **(d)**.'
+parts:
+  - label: '(a)'
+    task: '489 + 312 \overset{?}{=} 801'
+    idea: 'Zaokrąglij do setek: $489 \to 500$, $312 \to 300$, i porównaj oszacowanie z wynikiem Kacpra.'
+    steps:
+      - eq: '489 + 312 \approx 500 + 300 = 800'
+        note: 'Wynik Kacpra **$801$** leży tuż przy $800$ – ma sens (i jest poprawny).'
+  - label: '(b)'
+    task: '714 - 289 \overset{?}{=} 525'
+    idea: 'Zaokrąglij do setek: $714 \to 700$, $289 \to 300$, i porównaj oszacowanie z wynikiem Kacpra.'
+    steps:
+      - eq: '714 - 289 \approx 700 - 300 = 400'
+        note: 'Wynik Kacpra **$525$** jest o ponad $100$ za duży – **błąd!** (Dokładny wynik to $425$.)'
+  - label: '(c)'
+    task: '1985 + 2034 \overset{?}{=} 4019'
+    idea: 'Obie liczby są bardzo blisko $2000$ – zaokrąglij do tysięcy.'
+    steps:
+      - eq: '1985 + 2034 \approx 2000 + 2000 = 4000'
+        note: 'Wynik Kacpra **$4019$** leży bardzo blisko $4000$ – ma sens (i jest poprawny).'
+  - label: '(d)'
+    task: '5012 - 1995 \overset{?}{=} 2017'
+    idea: 'Zaokrąglij do tysięcy: $5012 \to 5000$, $1995 \to 2000$, i porównaj oszacowanie z wynikiem Kacpra.'
+    steps:
+      - eq: '5012 - 1995 \approx 5000 - 2000 = 3000'
+        note: 'Wynik Kacpra **$2017$** jest o cały tysiąc za mały – **błąd!** (Dokładny wynik to $3017$.)'
+result: 'Grube błędy zawierają działania **(b)** oraz **(d)**.'
 ```
 
 ```reveal
 title: Zadanie 3 – sala kinowa i pułapka granicy
 prompt: 'Mała sala kinowa ma 90 miejsc. Na seans wybierają się trzy klasy: 28 uczniów, 31 uczniów i 29 uczniów, a także 3 nauczycieli. Czy samo szybkie oszacowanie (30 + 30 + 30 = 90) wystarczy, by mieć pewność, że wszyscy usiądą? Sprawdź dokładnie!'
 hint: 'Liczba 90 z oszacowania jest dokładnie równa liczbie miejsc w sali – w dodatku w oszacowaniu pominięto opiekunów!'
+idea: 'Oszacowanie $30 + 30 + 30 = 90$ trafia na samą granicę $90$ miejsc, a w dodatku pomija $3$ nauczycieli – **nie daje pewności**. Liczymy więc dokładnie wszystkich widzów.'
 steps:
-  - label: 'Krok 1 – Ocena samego oszacowania'
-    text: 'Oszacowanie $30 + 30 + 30 = 90$ trafia na samą granicę liczby miejsc ($90$), a w dodatku pomija $3$ nauczycieli – **nie daje pewności**, więc liczymy dokładnie!'
-    op: 'Dodajemy liczbę uczniów z pierwszych dwóch klas'
-    why: 'Sumujemy trzy liczby krok po kroku, żeby dokładnie poznać liczbę wszystkich uczniów.'
-  - label: 'Krok 2 – Dokładna liczba uczniów'
-    eq: '28 + 31 = 59'
-    op: 'Doliczamy uczniów z trzeciej klasy ($29$)'
-    why: 'Znamy już łączną liczbę uczniów jadących do kina.'
-  - eq: '59 + 29 = 88'
+  - eq: '28 + 31 + 29 = 59 + 29 = 88'
     op: 'Dodajemy $3$ nauczycieli'
-    why: 'Opiekunowie również potrzebują miejsc w sali kinowej.'
-  - label: 'Krok 3 – Wszyscy widzowie razem'
-    eq: '88 + 3 = 91'
-    op: 'Porównujemy liczbę osób z pojemnością sali ($90$ miejsc)'
-    why: 'Sprawdzamy, czy każdy widz będzie miał miejsce siedzące.'
-  - eq: '91 > 90'
-result: '**Odpowiedź:** Samo oszacowanie **nie wystarczy**. Wszystkich osób jest **$91$**, a miejsc tylko **$90$**, więc dla **jednej osoby zabraknie miejsca**! Gdy szacowanie wychodzi tuż przy granicy, zawsze robimy dokładny rachunek.'
+  - eq: '88 + 3 = 91'
+    op: 'Porównujemy z liczbą miejsc'
+final: '91 > 90'
+result: 'Samo oszacowanie **nie wystarczy**. Wszystkich osób jest **$91$**, a miejsc tylko **$90$**, więc dla **jednej osoby zabraknie miejsca**! Gdy szacowanie wychodzi tuż przy granicy, zawsze robimy dokładny rachunek.'
 ```
 
 ## Sprawdź się

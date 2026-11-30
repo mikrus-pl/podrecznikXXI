@@ -21,28 +21,23 @@ Zanim poznamy słupek dla liczb dwucyfrowych, zobaczmy **dlaczego** mnożenie $2
 Z pełną dziesiątką poradzisz sobie w sekundę, bo $20 = 2 \cdot 10$, a $30 = 3 \cdot 10$. Na przykład $23 \cdot 10 = 230$, a przy większych dziesiątkach mnożymy najpierw przez cyfrę dziesiątek, a potem przez $10$:
 
 ```derivation
-title: 'Przykłady – Mnożenie przez pełną dziesiątkę (23 · 20 oraz 48 · 30)'
-intro: 'Rozbijamy pełną dziesiątkę na iloczyn z liczbą $10$, żeby najpierw pomnożyć przez jednocyfrową liczbę.'
-steps:
-  - label: 'Przykład 1 – Obliczamy 23 · 20'
-    eq: '23 \cdot 20 = (23 \cdot 2) \cdot 10'
-    op: 'Wykonujemy mnożenie w nawiasie ($23 \cdot 2$)'
-    why: 'Podwojenie liczby $23$ łatwo policzyć w pamięci: to $46$.'
-  - eq: '23 \cdot 20 = 46 \cdot 10'
-    op: 'Mnożymy przez $10$'
-    why: 'Dopisujemy zero na końcu liczby $46$.'
-  - eq: '23 \cdot 20 = 460'
-    op: 'Tak samo policzmy $48 \cdot 30$'
-    why: 'Zastępujemy $30$ iloczynem $3 \cdot 10$.'
-  - label: 'Przykład 2 – Obliczamy 48 · 30'
-    eq: '48 \cdot 30 = (48 \cdot 3) \cdot 10'
-    op: 'Obliczamy $48 \cdot 3$'
-    why: 'Liczymy w pamięci: $40 \cdot 3 = 120$ oraz $8 \cdot 3 = 24$, razem $144$.'
-  - eq: '48 \cdot 30 = 144 \cdot 10'
-    op: 'Mnożymy przez $10$'
-    why: 'Dopisujemy jedno zero na końcu liczby $144$.'
-  - eq: '48 \cdot 30 = 1440'
-result: 'Otrzymujemy $23 \cdot 20 = \mathbf{460}$ oraz $48 \cdot 30 = \mathbf{1440}$.'
+title: 'Przykłady – mnożenie przez pełną dziesiątkę'
+parts:
+  - task: '23 \cdot 20'
+    idea: 'Zamień $20$ na $2 \cdot 10$: najpierw pomnóż przez $2$, a potem przez $10$ – to już tylko dopisanie zera.'
+    steps:
+      - eq: '23 \cdot 20 = (23 \cdot 2) \cdot 10'
+        op: 'Podwajamy $23$ i dopisujemy zero'
+      - eq: '(23 \cdot 2) \cdot 10 = 46 \cdot 10 = 460'
+    final: '23 \cdot 20 = 460'
+  - task: '48 \cdot 30'
+    idea: 'Tak samo: $30 = 3 \cdot 10$, więc mnożymy przez $3$, a potem przez $10$.'
+    steps:
+      - eq: '48 \cdot 30 = (48 \cdot 3) \cdot 10'
+        op: 'Liczymy w pamięci $48 \cdot 3$ i dopisujemy zero'
+        why: '$40 \cdot 3 = 120$ i $8 \cdot 3 = 24$, razem $144$.'
+      - eq: '(48 \cdot 3) \cdot 10 = 144 \cdot 10 = 1440'
+    final: '48 \cdot 30 = 1440'
 ```
 
 Ta umiejętność to klucz do mnożenia przez dowolną liczbę dwucyfrową!
@@ -203,33 +198,27 @@ text: 'Bo druga cyfra od prawej w liczbie dwucyfrowej to **dziesiątki**, a nie 
 W mnożeniu dużych liczb często pojawiają się zera. Zobacz, jak zrobić to czysto i bez pomyłek.
 
 ```derivation
-title: 'Dwa ważne przypadki z zerami (340 · 250 oraz 205 · 34)'
-intro: 'Zobacz krok po kroku, jak poradzić sobie z zerami na końcu i z zerem ukrytym w środku liczby.'
-steps:
-  - label: 'Przypadek 1 – Zera na końcu (340 · 250): pierwszy wiersz słupka'
-    text: 'Odkładamy dwa końcowe zera na bok i mnożymy w słupku samo $34 \cdot 25$. Najpierw przez jedności ($5$):'
-    eq: '34 \cdot 5 = 170'
-    op: 'Obliczamy drugi wiersz słupka (mnożymy $34$ przez $20$)'
-    why: 'Cyfra $2$ w liczbie $25$ oznacza dwie dziesiątki, więc drugi wiersz przesuwamy w lewo.'
-  - eq: '34 \cdot 20 = 680'
-    op: 'Dodajemy oba wiersze słupka'
-    why: 'Otrzymujemy dokładny wynik mnożenia $34 \cdot 25$.'
-  - eq: '170 + 680 = 850'
-    op: 'Dopisujemy oba odłożone na początku zera'
-    why: 'W czynnikach $340$ i $250$ były dwa końcowe zera – teraz wracają na koniec wyniku.'
-  - eq: '340 \cdot 250 = 85\ 000'
-    op: 'Przechodzimy do przypadku 2 – zero w środku czynnika ($205 \cdot 34$)'
-    why: 'Zera ze środka liczby nie odkładamy na bok – mnożymy w słupku normalnie, pilnując rzędów.'
-  - label: 'Przypadek 2 – Zero w środku (205 · 34): pierwszy wiersz słupka'
-    eq: '205 \cdot 4 = 820'
-    op: 'Obliczamy drugi wiersz słupka (mnożymy $205$ przez $30$)'
-    why: 'Mnożymy przez $3$ dziesiątki, pamiętając o przesunięciu wyniku o jedno miejsce w lewo.'
-  - eq: '205 \cdot 30 = 6150'
-    op: 'Dodajemy oba wiersze'
-    why: 'Suma obu iloczynów częściowych daje wynik całego działania.'
-  - eq: '820 + 6150 = 6970'
-    note: 'Szacowanie: $200 \cdot 34 = 6800$ – wynik $6970$ ma pełny sens!'
-result: 'Otrzymujemy $340 \cdot 250 = \mathbf{85\ 000}$ oraz $205 \cdot 34 = \mathbf{6970}$.'
+title: 'Przykłady – zera w mnożeniu pisemnym'
+parts:
+  - label: 'Zera na końcu'
+    task: '340 \cdot 250'
+    idea: 'Odłóż na bok końcowe zera obu liczb – razem są dwa – i pomnóż w słupku samo $34 \cdot 25$. Na koniec dopisz te zera do wyniku.'
+    steps:
+      - eq: '34 \cdot 25 = 34 \cdot 5 + 34 \cdot 20'
+        op: 'Liczymy oba wiersze słupka i dodajemy'
+        why: 'Cyfra $2$ w liczbie $25$ to dwie dziesiątki, czyli $20$. Dlatego w słupku drugi wiersz przesuwamy o jedno miejsce w lewo.'
+      - eq: '170 + 680 = 850'
+        op: 'Dopisujemy dwa odłożone zera'
+    final: '340 \cdot 250 = 85\ 000'
+  - label: 'Zero w środku'
+    task: '205 \cdot 34'
+    idea: 'Zera ze środka liczby nie odkładamy na bok – mnożymy w słupku zwyczajnie i pilnujemy, żeby cyfry stały w swoich rzędach.'
+    steps:
+      - eq: '205 \cdot 34 = 205 \cdot 4 + 205 \cdot 30'
+        op: 'Liczymy oba wiersze słupka i dodajemy'
+      - eq: '820 + 6150 = 6970'
+        note: 'Szacowanie: $200 \cdot 34 = 6800$ – wynik $6970$ ma sens.'
+    final: '205 \cdot 34 = 6970'
 ```
 
 ```callout
@@ -253,71 +242,62 @@ pairs:
 title: Zadanie 1 – model prostokąta
 prompt: 'Oblicz $32 \cdot 16$, rozpisując prostokąt na cztery pokoje ($30 + 2$ oraz $10 + 6$).'
 hint: 'Policz cztery małe iloczyny: $30 \cdot 10$, $2 \cdot 10$, $30 \cdot 6$ i $2 \cdot 6$, a potem je dodaj.'
+idea: 'Rozbij $32$ na $30 + 2$, a $16$ na $10 + 6$. Prostokąt dzieli się wtedy na cztery pokoje – policz pole każdego z nich i dodaj.'
 steps:
-  - label: 'Krok 1 – Górny pasek (dwa pokoje razy 10)'
-    eq: '30 \cdot 10 = 300 \qquad \text{oraz} \qquad 2 \cdot 10 = 20'
-    op: 'Obliczamy dolny pasek (dwa pokoje razy $6$)'
-    why: 'Każdą część liczby $32$ ($30$ i $2$) mnożymy także przez jedności drugiego czynnika, czyli przez $6$.'
-  - label: 'Krok 2 – Dolny pasek (dwa pokoje razy 6)'
-    eq: '30 \cdot 6 = 180 \qquad \text{oraz} \qquad 2 \cdot 6 = 12'
-    op: 'Dodajemy pola wszystkich czterech pokoi'
-    why: 'Suma czterech małych prostokątów daje całe pole prostokąta $32 \times 16$.'
-  - label: 'Krok 3 – Suma wszystkich pokoi'
-    eq: '300 + 20 + 180 + 12 = 512'
-result: 'Iloczyn wynosi $32 \cdot 16 = \mathbf{512}$.'
+  - eq: '32 \cdot 16 = 30 \cdot 10 + 2 \cdot 10 + 30 \cdot 6 + 2 \cdot 6'
+    op: 'Liczymy pole każdego pokoju'
+    why: 'Każdą część liczby $32$ mnożymy przez każdą część liczby $16$. Gdy jednego iloczynu zabraknie, zgubimy kawałek prostokąta.'
+  - eq: '300 + 20 + 180 + 12 = 512'
+final: '32 \cdot 16 = 512'
 ```
 
 ```reveal
 title: Zadanie 2 – mnożenie pisemne w słupku
 prompt: 'Najpierw oszacuj, a potem policz pisemnie: $218 \cdot 34$.'
 hint: 'Oszacuj $200 \cdot 35 = 7000$. W słupku policz $218 \cdot 4$ oraz $218 \cdot 30$ (pamiętaj o przesunięciu w lewo!).'
-steps:
-  - label: 'Krok 1 – Szybkie oszacowanie'
-    text: 'Zaokrąglamy czynniki do wygodnych liczb: $218 \approx 200$ oraz $34 \approx 35$.'
-    eq: '200 \cdot 35 = 7000'
-    op: 'Obliczamy pierwszy wiersz słupka ($218 \cdot 4$)'
-    why: 'Zaczynamy od mnożenia przez cyfrę jedności drugiego czynnika.'
-  - label: 'Krok 2 – Pierwszy wiersz słupka'
-    eq: '218 \cdot 4 = 872'
-    op: 'Obliczamy drugi wiersz słupka ($218 \cdot 30$)'
-    why: 'Mnożymy przez $3$ dziesiątki ($30$), więc drugi wiersz przesuwamy o jedno miejsce w lewo.'
-  - label: 'Krok 3 – Drugi wiersz słupka'
-    eq: '218 \cdot 30 = 6540'
-    op: 'Dodajemy oba wiersze słupka'
-    why: 'Suma dwóch iloczynów częściowych daje końcowy wynik.'
-  - label: 'Krok 4 – Suma wierszy'
-    eq: '872 + 6540 = 7412'
-    note: 'Wynik $7412$ leży blisko oszacowania $7000$ – rachunek ma pełny sens!'
-result: 'Dokładny wynik to $218 \cdot 34 = \mathbf{7412}$.'
+parts:
+  - label: 'Oszacowanie'
+    task: '218 \cdot 34'
+    idea: 'Zaokrąglij czynniki do wygodnych liczb: $218 \approx 200$, a $34 \approx 35$.'
+    final: '218 \cdot 34 \approx 200 \cdot 35 = 7000'
+  - label: 'Rachunek w słupku'
+    task: '218 \cdot 34'
+    idea: 'Pomnóż $218$ osobno przez $4$ jedności i przez $3$ dziesiątki, a potem dodaj oba wiersze.'
+    steps:
+      - eq: '218 \cdot 34 = 218 \cdot 4 + 218 \cdot 30'
+        op: 'Liczymy oba wiersze słupka i dodajemy'
+        why: 'Cyfra $3$ to trzy dziesiątki, czyli $30$. Dlatego drugi wiersz w słupku przesuwamy o jedno miejsce w lewo.'
+      - eq: '872 + 6540 = 7412'
+    final: '218 \cdot 34 = 7412'
+result: 'Wynik $7412$ leży blisko oszacowania $7000$ – rachunek ma sens.'
 ```
 
 ```reveal
 title: Zadanie 3 – detektyw błędów i zadanie z kina
 prompt: 'a) Oskar policzył w słupku $52 \cdot 13$: zapisał $156$ i pod nim $52$ (bez przesunięcia), po czym dostał $208$. Wyjaśnij błąd i podaj poprawny wynik. b) W kinie jest 18 rzędów po 24 fotele, a każdy bilet kosztuje 25 zł. Ile złotych wpłynie do kasy przy pełnej sali?'
 hint: 'W a) sprawdź szacowanie $50 \cdot 10 = 500$. W b) najpierw policz liczbę miejsc ($18 \cdot 24$), potem pomnóż przez 25.'
-steps:
-  - label: 'Podpunkt a) – Naprawa błędu Oskara (52 · 13)'
-    text: 'Oskar nie przesunął drugiego wiersza w lewo – mnożył przez $10$, więc drugi wiersz to $520$, a nie $52$. Pierwszy i drugi wiersz wynoszą:'
-    eq: '52 \cdot 3 = 156 \qquad \text{oraz} \qquad 52 \cdot 10 = 520'
-    op: 'Dodajemy poprawnie oba wiersze'
-    why: 'Z przesunięciem w lewo wynik będzie blisko oszacowania $50 \cdot 10 = 500$.'
-  - eq: '156 + 520 = 676'
-    op: 'Przechodzimy do podpunktu b) – liczymy liczbę foteli w kinie ($18 \cdot 24$)'
-    why: 'Najpierw musimy wiedzieć, ile osób mieści się w całej sali.'
-  - label: 'Podpunkt b) – Liczba foteli w kinie (18 · 24)'
-    eq: '18 \cdot 4 = 72 \qquad \text{oraz} \qquad 18 \cdot 20 = 360'
-    op: 'Dodajemy oba wiersze słupka'
-    why: 'Otrzymamy łączną liczbę foteli we wszystkich $18$ rzędach.'
-  - eq: '72 + 360 = 432'
-    note: 'W sali kinowej są $432$ miejsca.'
-    op: 'Mnożymy liczbę miejsc przez cenę biletu ($432 \cdot 25\text{ zł}$)'
-    why: 'Każde z $432$ miejsc przynosi $25\text{ zł}$ wpływu do kasy.'
-  - label: 'Podpunkt b) – Wpływ do kasy (432 · 25 zł)'
-    eq: '432 \cdot 5 = 2160 \qquad \text{oraz} \qquad 432 \cdot 20 = 8640'
-    op: 'Dodajemy oba wiersze'
-    why: 'Suma daje pełny dochód ze sprzedaży wszystkich biletów.'
-  - eq: '2160 + 8640 = 10\ 800'
-result: 'a) Poprawny wynik to **$676$**. b) Przy pełnej sali do kasy wpłynie **$10\ 800\text{ zł}$**.'
+parts:
+  - label: 'a)'
+    task: '52 \cdot 13'
+    idea: 'Cyfra $1$ w liczbie $13$ to jedna dziesiątka, więc drugi wiersz słupka to $52 \cdot 10 = 520$, a nie $52$. Oskar zapomniał przesunąć go w lewo.'
+    steps:
+      - eq: '52 \cdot 13 = 52 \cdot 3 + 52 \cdot 10'
+        op: 'Liczymy oba wiersze i dodajemy'
+      - eq: '156 + 520 = 676'
+        note: 'Wynik jest blisko szacowania $50 \cdot 10 = 500$, a $208$ było o wiele za małe.'
+    final: '52 \cdot 13 = 676'
+  - label: 'b) Ile złotych wpłynie do kasy?'
+    task: '18 \cdot 24 \cdot 25\text{ zł}'
+    idea: 'Najpierw policz miejsca w sali: $18$ rzędów po $24$ fotele. Potem pomnóż liczbę miejsc przez cenę biletu.'
+    steps:
+      - eq: '18 \cdot 24 = 18 \cdot 4 + 18 \cdot 20'
+        op: 'Liczymy oba wiersze słupka i dodajemy'
+      - eq: '72 + 360 = 432'
+        op: 'Każde z $432$ miejsc daje $25\text{ zł}$'
+      - eq: '432 \cdot 25 = 432 \cdot 5 + 432 \cdot 20'
+        op: 'Liczymy oba wiersze słupka i dodajemy'
+      - eq: '2160 + 8640 = 10\ 800'
+    final: '18 \cdot 24 \cdot 25\text{ zł} = 10\ 800\text{ zł}'
 ```
 
 ## Sprawdź się

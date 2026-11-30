@@ -103,18 +103,14 @@ Gdy mnożysz $6\text{ cm} \cdot 4\text{ cm}$, nie otrzymujesz $24\text{ cm}$ (to
 Wyobraź sobie prostokątną zakładkę do książki o długości $2\text{ dm}$ i szerokości $5\text{ cm}$. Ktoś policzył w pośpiechu: „$2 \cdot 5 = 10$”. Tylko $10$ czego?! Kwadrat o boku $1\text{ dm}$ na $1\text{ cm}$ w ogóle nie jest kwadratem!
 
 ```derivation
-title: 'Przykład – pole zakładki o bokach $2\text{ dm}$ i $5\text{ cm}$'
-intro: 'Zanim pomnożysz długości boków, zawsze sprowadź je do tej samej jednostki.'
+title: 'Przykład – pole zakładki do książki'
+task: '2\text{ dm} \cdot 5\text{ cm}'
+idea: 'Najpierw zamień $2\text{ dm}$ na centymetry ($1\text{ dm} = 10\text{ cm}$) – mnożyć można tylko boki w tej samej jednostce. Potem pomnóż długość przez szerokość.'
 steps:
-  - label: 'Krok 1 – Zamiana decymetrów na centymetry'
-    text: 'Zamieniamy większą jednostkę na mniejszą, bo $1\text{ dm} = 10\text{ cm}$.'
-    eq: '2\text{ dm} = 20\text{ cm}'
-    op: 'Mnożymy oba boki wyrażone w centymetrach'
-    why: 'Teraz oba wymiary mają tę samą jednostkę ($20\text{ cm}$ i $5\text{ cm}$), więc możemy bezpiecznie zastosować wzór $P = a \cdot b$.'
-  - label: 'Krok 2 – Pole prostokąta ($P = a \cdot b$)'
-    eq: '20\text{ cm} \cdot 5\text{ cm} = 100\text{ cm}^2'
-    note: 'Ponieważ $100\text{ cm}^2 = 1\text{ dm}^2$, wynik można też zapisać jako $1\text{ dm}^2$.'
-result: 'Pole zakładki wynosi **$100\text{ cm}^2$** (czyli $1\text{ dm}^2$).'
+  - eq: '2\text{ dm} = 20\text{ cm}'
+    op: 'Mnożymy długość przez szerokość'
+  - eq: '20\text{ cm} \cdot 5\text{ cm} = 100\text{ cm}^2'
+final: 'P = 100\text{ cm}^2 = 1\text{ dm}^2'
 ```
 
 ```callout
@@ -161,33 +157,27 @@ pairs:
 title: Zadanie 1 – dywan w pokoju Antka
 prompt: 'Pokój Antka ma kształt prostokąta o wymiarach 4 m na 3 m. Antek chce położyć w nim dywan o wymiarach 2 m na 3 m. Jakie pole podłogi zostanie nieprzykryte dywanem?'
 hint: Oblicz osobno pole całego pokoju i pole dywanu, a następnie odejmij mniejsze pole od większego.
+idea: 'Od pola całego pokoju odejmij pole dywanu – zostanie odkryta podłoga.'
 steps:
-  - label: 'Krok 1 – Pole całego pokoju'
-    eq: '4\text{ m} \cdot 3\text{ m} = 12\text{ m}^2'
-    op: 'Obliczamy pole dywanu'
-    why: 'Żeby sprawdzić, ile podłogi pozostanie odkryte, musimy znać powierzchnię zajętą przez dywan.'
-  - label: 'Krok 2 – Pole dywanu'
-    eq: '2\text{ m} \cdot 3\text{ m} = 6\text{ m}^2'
+  - eq: '4\text{ m} \cdot 3\text{ m} = 12\text{ m}^2'
+    op: 'Teraz pole dywanu'
+  - eq: '2\text{ m} \cdot 3\text{ m} = 6\text{ m}^2'
     op: 'Odejmujemy pole dywanu od pola pokoju'
-    why: 'Różnica obu pól da powierzchnię podłogi nieprzykrytej dywanem.'
-  - label: 'Krok 3 – Pole nieprzykrytej podłogi'
-    eq: '12\text{ m}^2 - 6\text{ m}^2 = 6\text{ m}^2'
-result: 'Nieprzykryta część podłogi ma pole **$6\text{ m}^2$** – dokładnie połowa pokoju!'
+  - eq: '12\text{ m}^2 - 6\text{ m}^2 = 6\text{ m}^2'
+final: '\text{nieprzykryta podłoga} = 6\text{ m}^2'
+result: 'To dokładnie połowa pokoju!'
 ```
 
 ```reveal
 title: Zadanie 2 – pułapka z jednostkami
 prompt: 'Oblicz pole prostokątnej deseczki o długości 3 dm i szerokości 8 cm. Podaj wynik w centymetrach kwadratowych.'
 hint: 'Zanim pomnożysz, zamień decymetry na centymetry ($1\text{ dm} = 10\text{ cm}$).'
+idea: 'Zamień $3\text{ dm}$ na centymetry. Gdy oba boki są w centymetrach, ich iloczyn od razu daje pole w centymetrach kwadratowych.'
 steps:
-  - label: 'Krok 1 – Zamiana długości na centymetry'
-    text: 'Sprowadzamy oba wymiary do tej samej jednostki ($1\text{ dm} = 10\text{ cm}$).'
-    eq: '3\text{ dm} = 30\text{ cm}'
-    op: 'Obliczamy pole ze wzoru $P = a \cdot b$'
-    why: 'Gdy oba boki są podane w centymetrach, ich iloczyn daje pole w centymetrach kwadratowych.'
-  - label: 'Krok 2 – Pole prostokątnej deseczki ($P$)'
-    eq: '30\text{ cm} \cdot 8\text{ cm} = 240\text{ cm}^2'
-result: 'Pole prostokątnej deseczki wynosi **$240\text{ cm}^2$**.'
+  - eq: '3\text{ dm} = 30\text{ cm}'
+    op: 'Mnożymy długość przez szerokość'
+  - eq: '30\text{ cm} \cdot 8\text{ cm} = 240\text{ cm}^2'
+final: 'P = 240\text{ cm}^2'
 ```
 
 ```reveal
@@ -196,17 +186,20 @@ prompt: |
   a) Prostokątny ogródek ma pole 54 m², a jego szerokość wynosi 6 m. Jaka jest jego długość?  
   b) Kwadratowa płytka ma pole 64 cm². Jakiej długości jest bok tej płytki?
 hint: W podpunkcie a podziel pole przez znany bok. W podpunkcie b przypomnij sobie, jaka liczba pomnożona przez samą siebie daje 64.
-steps:
-  - label: 'Podpunkt a) – Długość prostokątnego ogródka'
-    text: 'Dzielimy pole prostokąta przez jego znaną szerokość.'
-    eq: '54 : 6 = 9\text{ m}'
-    note: 'Sprawdzenie: $6\text{ m} \cdot 9\text{ m} = 54\text{ m}^2$.'
-    op: 'Przechodzimy do podpunktu b) z kwadratową płytką'
-    why: 'Dla kwadratu szukamy liczby, która pomnożona przez samą siebie daje jego pole.'
-  - label: 'Podpunkt b) – Bok kwadratowej płytki'
-    text: 'Szukamy w tabliczce mnożenia liczby, której kwadrat wynosi $64$.'
-    eq: '8 \cdot 8 = 64'
-result: 'a) Długość ogródka wynosi **$9\text{ m}$**. b) Bok kwadratowej płytki ma długość **$8\text{ cm}$**.'
+parts:
+  - label: 'a) Jaka jest długość ogródka?'
+    task: '6\text{ m} \cdot\ ? = 54\text{ m}^2'
+    idea: 'Pole to szerokość razy długość. Szukamy liczby, która pomnożona przez $6$ da $54$ – dlatego dzielimy pole przez znany bok.'
+    steps:
+      - eq: '54 : 6 = 9'
+        note: 'Sprawdzenie: $6\text{ m} \cdot 9\text{ m} = 54\text{ m}^2$.'
+    final: '\text{długość} = 9\text{ m}'
+  - label: 'b) Jaki bok ma płytka?'
+    task: 'a \cdot a = 64\text{ cm}^2'
+    idea: 'Szukamy w tabliczce mnożenia liczby, która pomnożona przez samą siebie daje $64$.'
+    steps:
+      - eq: '8 \cdot 8 = 64'
+    final: 'a = 8\text{ cm}'
 ```
 
 ## Sprawdź się

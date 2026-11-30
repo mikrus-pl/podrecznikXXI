@@ -164,27 +164,23 @@ parts:
 ```
 
 ```derivation
-title: 'Przykład – Ile tasiemki potrzeba na krawędzie pudełka 8 cm × 5 cm × 3 cm?'
-intro: 'Każdy z trzech wymiarów pudełka ($8\text{ cm}$, $5\text{ cm}$ i $3\text{ cm}$) powtarza się $4$ razy. Zobacz dwa sposoby obliczenia łącznej długości wszystkich $12$ krawędzi.'
-steps:
-  - label: 'Sposób 1 – Liczymy czwórkami krawędzi'
-    text: 'Zapisujemy sumę trzech czwórek równych krawędzi:'
-    eq: '4 \cdot 8 + 4 \cdot 5 + 4 \cdot 3'
-    op: 'Obliczamy długość każdej czwórki osobno'
-    why: 'W pudełku są $4$ krawędzie po $8\text{ cm}$, $4$ krawędzie po $5\text{ cm}$ i $4$ krawędzie po $3\text{ cm}$.'
-  - eq: '32 + 20 + 12'
-    op: 'Dodajemy wszystkie trzy wyniki'
-    why: 'Łączymy długości wszystkich $12$ krawędzi pudełka w jedną sumę.'
-  - eq: '64\text{ cm}'
-  - label: 'Sposób 2 – Sprytny skrót (przez nawias)'
-    text: 'Najpierw bierzemy trzy różne krawędzie z jednego rogu pudełka i mnożymy ich sumę przez $4$:'
-    eq: '4 \cdot (8 + 5 + 3)'
-    op: 'Dodajemy trzy różne długości w nawiasie'
-    why: 'Działanie w nawiasie wykonujemy najpierw – dzięki temu wykonamy tylko jedno mnożenie zamiast trzech.'
-  - eq: '4 \cdot 16'
-    op: 'Mnożymy sumę przez $4$'
-    why: 'Takie same trójki krawędzi powtarzają się w pudełku dokładnie $4$ razy.'
-  - eq: '64\text{ cm}'
+title: 'Przykład – ile tasiemki na krawędzie pudełka?'
+intro: 'Pudełko ma wymiary $8\text{ cm} \times 5\text{ cm} \times 3\text{ cm}$. Każdy z tych wymiarów powtarza się na $4$ krawędziach – razem krawędzi jest $12$.'
+parts:
+  - label: 'Sposób 1 – czwórkami krawędzi'
+    task: '4 \cdot 8 + 4 \cdot 5 + 4 \cdot 3'
+    idea: 'W pudełku są $4$ krawędzie po $8\text{ cm}$, $4$ po $5\text{ cm}$ i $4$ po $3\text{ cm}$. Policz każdą czwórkę osobno i dodaj wyniki.'
+    steps:
+      - eq: '4 \cdot 8 + 4 \cdot 5 + 4 \cdot 3 = 32 + 20 + 12'
+        op: 'Dodajemy trzy wyniki'
+    final: '4 \cdot 8\text{ cm} + 4 \cdot 5\text{ cm} + 4 \cdot 3\text{ cm} = 64\text{ cm}'
+  - label: 'Sposób 2 – skrót przez nawias'
+    task: '4 \cdot (8 + 5 + 3)'
+    idea: 'Weź trzy różne krawędzie z jednego rogu pudełka, dodaj je i pomnóż sumę przez $4$ – takie trójki powtarzają się $4$ razy. Zamiast trzech mnożeń wystarczy jedno.'
+    steps:
+      - eq: '4 \cdot (8 + 5 + 3) = 4 \cdot 16'
+        op: 'Mnożymy przez $4$'
+    final: '4 \cdot (8\text{ cm} + 5\text{ cm} + 3\text{ cm}) = 64\text{ cm}'
 result: 'Oba sposoby dają ten sam wynik: na ozdobienie wszystkich krawędzi pudełka potrzeba **$64\text{ cm}$** tasiemki.'
 ```
 
@@ -269,55 +265,47 @@ pairs:
 title: Zadanie 1 – szkielet ze słomek i plasteliny
 prompt: 'Filip buduje szkielet prostopadłościanu o wymiarach $10\text{ cm} \times 6\text{ cm} \times 4\text{ cm}$ ze słomek połączonych kulkami z plasteliny. Ile kulek plasteliny musi ulepić? Ile słomek i jakiej długości potrzebuje? Jaka będzie łączna długość wszystkich użytych słomek?'
 hint: 'Kulki plasteliny to wierzchołki, a słomki to krawędzie. Pamiętaj, że każda z trzech długości występuje 4 razy.'
-steps:
-  - label: 'Krok 1 – Liczba kulek i słomek'
-    text: 'Prostopadłościan ma **8 wierzchołków** (potrzeba $8$ kulek plasteliny) oraz **12 krawędzi** (potrzeba $12$ słomek: po $4$ długości $10\text{ cm}$, $6\text{ cm}$ i $4\text{ cm}$).'
-    op: 'Zapisujemy łączną długość słomek za pomocą nawiasu'
-    why: 'Zamiast mnożyć każdą długość osobno, możemy najpierw dodać trzy różne słomki z jednego rogu, a potem pomnożyć wynik przez $4$.'
-  - label: 'Krok 2 – Suma długości słomek'
-    eq: '4 \cdot (10 + 6 + 4)'
-    op: 'Dodajemy trzy wymiary w nawiasie'
-    why: 'Najpierw obliczamy długość jednej trójki różnych słomek: $10 + 6 + 4 = 20$.'
-  - eq: '4 \cdot 20'
-    op: 'Mnożymy przez $4$'
-    why: 'Każda z trzech długości występuje dokładnie $4$ razy.'
-  - eq: '80\text{ cm}'
-    note: 'Można też policzyć osobno czwórkami: $40 + 24 + 16 = 80\text{ cm}$.'
-result: 'Potrzeba **8 kulek plasteliny** oraz **12 słomek** (po $4$ długości $10\text{ cm}$, $6\text{ cm}$ i $4\text{ cm}$) o łącznej długości **$80\text{ cm}$**.'
+parts:
+  - label: 'Ile kulek plasteliny?'
+    idea: 'Kulki łączą słomki w rogach bryły, czyli w wierzchołkach. Prostopadłościan ma $8$ wierzchołków.'
+    final: '\text{kulki} = 8'
+  - label: 'Ile słomek i jakiej długości?'
+    idea: 'Słomki to krawędzie. Prostopadłościan ma $12$ krawędzi, a każda z trzech długości występuje na $4$ z nich.'
+    final: '12\text{ słomek: } 4 \times 10\text{ cm}, \ 4 \times 6\text{ cm}, \ 4 \times 4\text{ cm}'
+  - label: 'Jaka jest łączna długość słomek?'
+    idea: 'Dodaj trzy różne słomki z jednego rogu i pomnóż sumę przez $4$ – zamiast trzech mnożeń wystarczy jedno.'
+    steps:
+      - eq: '4 \cdot (10 + 6 + 4) = 4 \cdot 20'
+        note: 'Można też policzyć osobno czwórkami: $40 + 24 + 16 = 80$.'
+    final: '4 \cdot (10\text{ cm} + 6\text{ cm} + 4\text{ cm}) = 80\text{ cm}'
 ```
 
 ```reveal
 title: Zadanie 2 – drut na sześcian
 prompt: 'Lena ma kawałek drutu o długości $84\text{ cm}$ i chce z niego zbudować szkielet sześcianu, wykorzystując cały drut. Jaką długość będzie miała jedna krawędź tego sześcianu?'
 hint: 'Sześcian ma 12 jednakowych krawędzi. Jakie działanie podzieli cały drut na 12 równych części?'
+idea: 'Sześcian ma $12$ jednakowych krawędzi, więc cały drut dzielimy na $12$ równych części.'
 steps:
-  - label: 'Krok 1 – Dzielimy długość drutu przez liczbę krawędzi'
-    text: 'Sześcian ma dokładnie $12$ krawędzi jednakowej długości, więc dzielimy $84\text{ cm}$ przez $12$.'
-    eq: '84\text{ cm} : 12 = 7\text{ cm}'
-    op: 'Sprawdzamy wynik mnożeniem'
-    why: 'Mnożenie przez $12$ pozwala szybko upewnić się, czy z $12$ odcinków po $7\text{ cm}$ powstanie dokładnie $84\text{ cm}$ drutu.'
-  - label: 'Krok 2 – Sprawdzenie'
-    eq: '12 \cdot 7\text{ cm} = 84\text{ cm}'
-result: 'Jedna krawędź sześcianu będzie miała długość **$7\text{ cm}$**.'
+  - eq: '84\text{ cm} : 12 = 7\text{ cm}'
+    op: 'Sprawdzamy mnożeniem'
+  - eq: '12 \cdot 7\text{ cm} = 84\text{ cm}'
+final: '\text{krawędź} = 7\text{ cm}'
 ```
 
 ```reveal
 title: Zadanie 3 – prostopadłościan z kwadratowymi podstawami
 prompt: 'Pudełko na krem ma wymiary $5\text{ cm} \times 5\text{ cm} \times 8\text{ cm}$. Czy to pudełko jest sześcianem? Ile jego ścian jest kwadratami, a ile prostokątami, które nie są kwadratami? Oblicz sumę długości wszystkich jego krawędzi.'
 hint: 'Sprawdź wymiary trzech par ścian: $5 \times 5$, $5 \times 8$ oraz $5 \times 8$.'
-steps:
-  - label: 'Krok 1 – Kształt bryły i ścian'
-    text: 'To **nie jest sześcian**, bo krawędź $8\text{ cm}$ jest dłuższa od pozostałych. Kwadratami są dokładnie **2 ściany** (podstawy $5\text{ cm} \times 5\text{ cm}$), a pozostałe **4 ściany boczne** to prostokąty $5\text{ cm} \times 8\text{ cm}$.'
-    op: 'Zapisujemy sumę długości wszystkich $12$ krawędzi'
-    why: 'Każdy z trzech wymiarów pudełka ($5\text{ cm}$, $5\text{ cm}$ i $8\text{ cm}$) powtarza się $4$ razy.'
-  - label: 'Krok 2 – Obliczenie sumy krawędzi'
-    eq: '4 \cdot (5 + 5 + 8)'
-    op: 'Dodajemy trzy długości w nawiasie'
-    why: 'Działanie w nawiasie wykonujemy przed mnożeniem.'
-  - eq: '4 \cdot 18'
-    op: 'Mnożymy przez $4$'
-    why: 'Obliczamy łączną długość czterech takich trójek krawędzi.'
-  - eq: '72\text{ cm}'
+parts:
+  - label: 'Czy to sześcian? Jakie ma ściany?'
+    idea: 'Sześcian ma wszystkie krawędzie równe, a tu krawędź $8\text{ cm}$ jest dłuższa od pozostałych – to nie jest sześcian. Ściany tworzą trzy pary: $5 \times 5$, $5 \times 8$ i $5 \times 8$.'
+    steps:
+      - eq: '\begin{aligned} &2\text{ ściany: } 5\text{ cm} \times 5\text{ cm} \ (\text{kwadraty}) \\ &4\text{ ściany: } 5\text{ cm} \times 8\text{ cm} \ (\text{prostokąty}) \end{aligned}'
+  - label: 'Jaka jest suma długości krawędzi?'
+    idea: 'Każdy z trzech wymiarów – $5\text{ cm}$, $5\text{ cm}$ i $8\text{ cm}$ – powtarza się na $4$ krawędziach. Dodaj je i pomnóż sumę przez $4$.'
+    steps:
+      - eq: '4 \cdot (5 + 5 + 8) = 4 \cdot 18'
+    final: '4 \cdot (5\text{ cm} + 5\text{ cm} + 8\text{ cm}) = 72\text{ cm}'
 result: 'Pudełko **nie jest sześcianem** – ma **2 ściany kwadratowe** i **4 prostokątne** (niebędące kwadratami), a suma długości wszystkich jego krawędzi wynosi **$72\text{ cm}$**.'
 ```
 

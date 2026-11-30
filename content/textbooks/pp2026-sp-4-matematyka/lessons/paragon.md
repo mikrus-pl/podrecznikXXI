@@ -107,32 +107,36 @@ steps:
 ```
 
 ```derivation
-title: 'Sprawdzamy sumę, rabat i resztę z paragonu krok po kroku'
-intro: 'Dodajemy kolejno pięć pozycji ze sklepu „Pod Dębem”, odejmujemy rabat i kontrolujemy resztę z $50{,}00\text{ zł}$.'
-steps:
-  - label: 'Krok 1 – Chleb i kajzerki'
-    eq: '5{,}60\text{ zł} + 3{,}40\text{ zł} = 9{,}00\text{ zł}'
-    op: 'Dokładamy wartość jabłek ($9{,}00\text{ zł}$)'
-    why: 'Z chleba i bułek wyszła równa kwota $9{,}00\text{ zł}$, do której łatwo dodać kolejne $9{,}00\text{ zł}$.'
-  - label: 'Krok 2 – Dokładamy jabłka'
-    eq: '9{,}00\text{ zł} + 9{,}00\text{ zł} = 18{,}00\text{ zł}'
-    op: 'Dokładamy dwa soki ($12{,}50\text{ zł}$)'
-    why: 'Dodajemy najpierw pełne złote ($18 + 12 = 30$) i dopisujemy $50\text{ gr}$.'
-  - label: 'Krok 3 – Dokładamy soki'
-    eq: '18{,}00\text{ zł} + 12{,}50\text{ zł} = 30{,}50\text{ zł}'
-    op: 'Dokładamy ostatnią pozycję – ser żółty ($8{,}90\text{ zł}$)'
-    why: 'Sumujemy wszystkie pięć pozycji, aby sprawdzić pole RAZEM na paragonie.'
-  - label: 'Krok 4 – Suma RAZEM'
-    eq: '30{,}50\text{ zł} + 8{,}90\text{ zł} = 39{,}40\text{ zł}'
-    op: 'Odejmujemy rabat z karty klienta ($2{,}00\text{ zł}$)'
-    why: 'Rabat pomniejsza kwotę do zapłaty przy kasie.'
-  - label: 'Krok 5 – Kwota DO ZAPŁATY'
-    eq: '39{,}40\text{ zł} - 2{,}00\text{ zł} = 37{,}40\text{ zł}'
-    op: 'Sprawdzamy resztę z $50{,}00\text{ zł}$'
-    why: 'Od $37{,}40\text{ zł}$ do $38{,}00\text{ zł}$ brakuje $0{,}60\text{ zł}$, a od $38{,}00\text{ zł}$ do $50{,}00\text{ zł}$ dokładnie $12{,}00\text{ zł}$.'
-  - label: 'Krok 6 – Kontrola reszty'
-    eq: '0{,}60\text{ zł} + 12{,}00\text{ zł} = 12{,}60\text{ zł}'
-result: 'Wszystkie kwoty na paragonie (RAZEM **$39{,}40\text{ zł}$**, DO ZAPŁATY **$37{,}40\text{ zł}$**, RESZTA **$12{,}60\text{ zł}$**) zgadzają się co do grosza!'
+title: 'Sprawdzamy sumę, rabat i resztę z paragonu'
+intro: 'Paragon ze sklepu „Pod Dębem”: pięć pozycji, rabat z karty klienta i reszta z $50{,}00\text{ zł}$.'
+parts:
+  - label: 'Suma RAZEM'
+    task: '5{,}60 + 3{,}40 + 9{,}00 + 12{,}50 + 8{,}90'
+    idea: 'Dodawaj pozycje po kolei. Chleb i kajzerki dają razem równe $9{,}00\text{ zł}$ – do takiej kwoty łatwo dokładać następne.'
+    steps:
+      - eq: '5{,}60\text{ zł} + 3{,}40\text{ zł} = 9{,}00\text{ zł}'
+        op: 'Dokładamy jabłka'
+      - eq: '9{,}00\text{ zł} + 9{,}00\text{ zł} = 18{,}00\text{ zł}'
+        op: 'Dokładamy dwa soki'
+      - eq: '18{,}00\text{ zł} + 12{,}50\text{ zł} = 30{,}50\text{ zł}'
+        op: 'Dokładamy ser żółty'
+      - eq: '30{,}50\text{ zł} + 8{,}90\text{ zł} = 39{,}40\text{ zł}'
+    final: '\text{RAZEM} = 39{,}40\text{ zł}'
+  - label: 'Kwota DO ZAPŁATY'
+    task: '39{,}40\text{ zł} - 2{,}00\text{ zł}'
+    idea: 'Od sumy RAZEM odejmij rabat z karty klienta.'
+    final: '39{,}40\text{ zł} - 2{,}00\text{ zł} = 37{,}40\text{ zł}'
+  - label: 'RESZTA z $50{,}00\text{ zł}$'
+    task: '50{,}00\text{ zł} - 37{,}40\text{ zł}'
+    idea: 'Doliczaj jak kasjerka: od $37{,}40\text{ zł}$ do pełnego złotego, a potem do $50{,}00\text{ zł}$.'
+    steps:
+      - eq: '37{,}40\text{ zł} + 0{,}60\text{ zł} = 38{,}00\text{ zł}'
+        op: 'Doliczamy do $50{,}00\text{ zł}$'
+      - eq: '38{,}00\text{ zł} + 12{,}00\text{ zł} = 50{,}00\text{ zł}'
+        op: 'Dodajemy oba doliczenia'
+      - eq: '0{,}60\text{ zł} + 12{,}00\text{ zł} = 12{,}60\text{ zł}'
+    final: '50{,}00\text{ zł} - 37{,}40\text{ zł} = 12{,}60\text{ zł}'
+result: 'Wszystkie kwoty na paragonie – RAZEM, DO ZAPŁATY i RESZTA – zgadzają się co do grosza!'
 ```
 
 ## Szacowanie w kolejce – czy wystarczy mi pieniędzy?
@@ -248,43 +252,40 @@ parts:
 Nie wolno porównywać samej ceny 3,00 zł z 7,20 zł, bo te opakowania mają różną wielkość! Żeby porównanie było uczciwe, musimy sprowadzić oba produkty do **tej samej ilości** – na przykład do **1 litra**, **1 kilograma** albo **1 sztuki**:
 
 ```derivation
-title: 'Przykład 1 – Który sok jest naprawdę tańszy?'
-intro: 'Porównujemy mały kartonik ($250\text{ ml}$ za $3{,}00\text{ zł}$) z dużym kartonem ($1\text{ l} = 1000\text{ ml}$ za $7{,}20\text{ zł}$), przeliczając oba na $1$ litr.'
+title: 'Przykład 1 – który sok jest naprawdę tańszy?'
+intro: 'Mały kartonik: $250\text{ ml}$ za $3{,}00\text{ zł}$. Duży karton: $1\text{ l} = 1000\text{ ml}$ za $7{,}20\text{ zł}$.'
+idea: 'Policz, ile kosztuje $1$ litr soku z małych kartoników. Wtedy obie ceny dotyczą tej samej ilości i można je uczciwie porównać.'
 steps:
-  - label: 'Krok 1 – Ile małych kartoników mieści się w 1 litrze?'
-    eq: '1000\text{ ml} : 250\text{ ml} = 4'
-    op: 'Obliczamy cenę $4$ małych kartoników'
-    why: 'Cztery małe kartoniki dają dokładnie $1$ litr soku – tyle samo co duży karton.'
-  - label: 'Krok 2 – Cena 1 litra w małych kartonikach'
-    eq: '4 \cdot 3{,}00\text{ zł} = 12{,}00\text{ zł}'
-    op: 'Porównujemy z ceną dużego kartonu ($7{,}20\text{ zł}$)'
-    why: 'Teraz obie kwoty dotyczą dokładnie $1$ litra, więc możemy obliczyć różnicę.'
-  - label: 'Krok 3 – O ile tańszy jest duży karton?'
-    eq: '12{,}00\text{ zł} - 7{,}20\text{ zł} = 4{,}80\text{ zł}'
-result: 'Duży karton ($7{,}20\text{ zł}$ za litr) jest aż o **$4{,}80\text{ zł}$ tańszy** na każdym litrze niż małe kartoniki ($12{,}00\text{ zł}$ za litr)!'
+  - eq: '1000\text{ ml} : 250\text{ ml} = 4'
+    op: 'Liczymy cenę $4$ kartoników'
+    why: 'Cztery małe kartoniki to razem $1$ litr – tyle samo, co duży karton.'
+  - eq: '4 \cdot 3{,}00\text{ zł} = 12{,}00\text{ zł}'
+    op: 'Porównujemy z ceną dużego kartonu'
+final: '7{,}20\text{ zł} < 12{,}00\text{ zł}'
+result: 'Duży karton jest tańszy – na każdym litrze oszczędzasz $12{,}00\text{ zł} - 7{,}20\text{ zł} = 4{,}80\text{ zł}$.'
 ```
 
 Sprawdźmy jeszcze trudniejszy przypadek na przykładzie orzechów:
 
 ```derivation
-title: 'Przykład 2 – Orzechy: 200 g za 10 zł czy 250 g za 12 zł?'
-intro: 'Obie paczki mają inną wagę, więc przeliczamy każdą z nich na **1 kilogram** ($1\text{ kg} = 1000\text{ g}$).'
-steps:
-  - label: 'Krok 1 – Pierwsza paczka (200 g): ile paczek wchodzi w 1 kg?'
-    eq: '1000\text{ g} : 200\text{ g} = 5'
-    op: 'Mnożymy liczbę paczek przez cenę jednej ($10\text{ zł}$)'
-    why: 'Pięć paczek po $200\text{ g}$ waży dokładnie $1\text{ kg}$.'
-  - label: 'Krok 2 – Cena 1 kg dla pierwszej paczki'
-    eq: '5 \cdot 10\text{ zł} = 50\text{ zł}'
-    op: 'Tak samo sprawdzamy drugą paczkę ($250\text{ g}$ za $12\text{ zł}$)'
-    why: 'Aby porównanie było uczciwe, drugą ofertę też sprowadzamy do $1\text{ kg}$.'
-  - label: 'Krok 3 – Druga paczka (250 g): ile paczek wchodzi w 1 kg?'
-    eq: '1000\text{ g} : 250\text{ g} = 4'
-    op: 'Mnożymy liczbę paczek przez cenę jednej ($12\text{ zł}$)'
-    why: 'Cztery paczki po $250\text{ g}$ dają łącznie $1\text{ kg}$.'
-  - label: 'Krok 4 – Cena 1 kg dla drugiej paczki'
-    eq: '4 \cdot 12\text{ zł} = 48\text{ zł}'
-result: 'Tańsza w przeliczeniu na kilogram jest **druga paczka ($250\text{ g}$ za $12\text{ zł}$)** – oszczędzasz **$2\text{ zł}$** na każdym kilogramie ($50\text{ zł} - 48\text{ zł} = 2\text{ zł}$)!'
+title: 'Przykład 2 – która paczka orzechów jest tańsza?'
+intro: 'Paczki mają inną wagę, więc przeliczamy cenę każdej z nich na **1 kilogram** ($1\text{ kg} = 1000\text{ g}$).'
+parts:
+  - label: 'Paczka $200\text{ g}$ za $10\text{ zł}$'
+    idea: 'Sprawdź, ile takich paczek waży razem $1\text{ kg}$ – tyle razy zapłacisz $10\text{ zł}$.'
+    steps:
+      - eq: '1000\text{ g} : 200\text{ g} = 5'
+        op: 'Pięć paczek po $10\text{ zł}$'
+      - eq: '5 \cdot 10\text{ zł} = 50\text{ zł}'
+    final: '\text{cena } 1\text{ kg} = 50\text{ zł}'
+  - label: 'Paczka $250\text{ g}$ za $12\text{ zł}$'
+    idea: 'Tak samo: ile paczek po $250\text{ g}$ waży razem $1\text{ kg}$?'
+    steps:
+      - eq: '1000\text{ g} : 250\text{ g} = 4'
+        op: 'Cztery paczki po $12\text{ zł}$'
+      - eq: '4 \cdot 12\text{ zł} = 48\text{ zł}'
+    final: '\text{cena } 1\text{ kg} = 48\text{ zł}'
+result: 'Tańsza w przeliczeniu na kilogram jest **druga paczka** ($250\text{ g}$ za $12\text{ zł}$) – na każdym kilogramie oszczędzasz $50\text{ zł} - 48\text{ zł} = 2\text{ zł}$.'
 ```
 
 ```callout
@@ -311,18 +312,19 @@ pairs:
 title: Zadanie 1 – znajdź błąd na paragonie!
 prompt: 'Zuzia kupiła 3 zeszyty po 3,40 zł i piórnik za 18,50 zł. Na paragonie wydrukowała się suma RAZEM: 30,70 zł. Czy paragon jest poprawny? Jeśli nie, o ile pomyliła się kasa?'
 hint: 'Policz najpierw koszt 3 zeszytów, a potem dodaj cenę piórnika.'
-steps:
-  - label: 'Krok 1 – Koszt trzech zeszytów'
-    text: 'Mnożymy osobno złote ($3 \cdot 3\text{ zł} = 9\text{ zł}$) i grosze ($3 \cdot 40\text{ gr} = 120\text{ gr}$, czyli $1{,}20\text{ zł}$):'
-    eq: '3 \cdot 3{,}40\text{ zł} = 10{,}20\text{ zł}'
-    op: 'Dodajemy cenę piórnika ($18{,}50\text{ zł}$)'
-    why: 'Otrzymamy prawdziwą sumę wszystkich zakupów Zuzi.'
-  - label: 'Krok 2 – Prawdziwa suma zakupów'
-    eq: '10{,}20\text{ zł} + 18{,}50\text{ zł} = 28{,}70\text{ zł}'
-    op: 'Porównujemy z kwotą na paragonie ($30{,}70\text{ zł}$)'
-    why: 'Odejmując prawdziwy koszt od sumy z paragonu, sprawdzimy wielkość pomyłki.'
-  - label: 'Krok 3 – Wielkość pomyłki kasy'
-    eq: '30{,}70\text{ zł} - 28{,}70\text{ zł} = 2{,}00\text{ zł}'
+parts:
+  - label: 'Czy paragon jest poprawny?'
+    task: '3 \cdot 3{,}40\text{ zł} + 18{,}50\text{ zł}'
+    idea: 'Policz prawdziwą sumę i porównaj ją z paragonem. Zeszyty mnóż osobno w złotych i w groszach: $3 \cdot 3\text{ zł} = 9\text{ zł}$, $3 \cdot 40\text{ gr} = 120\text{ gr}$.'
+    steps:
+      - eq: '3 \cdot 3{,}40\text{ zł} = 9\text{ zł} + 1{,}20\text{ zł} = 10{,}20\text{ zł}'
+        op: 'Dodajemy piórnik'
+      - eq: '10{,}20\text{ zł} + 18{,}50\text{ zł} = 28{,}70\text{ zł}'
+        op: 'Porównujemy z paragonem'
+    final: '28{,}70\text{ zł} \neq 30{,}70\text{ zł}'
+  - label: 'O ile pomyliła się kasa?'
+    task: '30{,}70\text{ zł} - 28{,}70\text{ zł}'
+    final: '30{,}70\text{ zł} - 28{,}70\text{ zł} = 2{,}00\text{ zł}'
 result: 'Paragon zawiera błąd – kasa policzyła o **$2{,}00\text{ zł}$** za dużo!'
 ```
 
@@ -330,39 +332,26 @@ result: 'Paragon zawiera błąd – kasa policzyła o **$2{,}00\text{ zł}$** za
 title: Zadanie 2 – szybkie szacowanie w sklepie
 prompt: 'Staś ma 40 zł i chce kupić zestaw klocków za 18,90 zł, flamastry za 11,80 zł oraz klej za 6,70 zł. Oszacuj w pamięci (bez dokładnego dodawania groszy), czy 40 zł wystarczy.'
 hint: 'Zaokrąglij każdą cenę w górę do pełnych złotych i zsumuj.'
+idea: 'Zaokrąglij każdą cenę w górę do pełnych złotych. Jeśli nawet taka zawyżona suma mieści się w $40\text{ zł}$, to prawdziwa suma – mniejsza – też się zmieści.'
 steps:
-  - label: 'Krok 1 – Zaokrąglenie każdej ceny w górę'
-    eq: '18{,}90\text{ zł} \to 19\text{ zł}, \qquad 11{,}80\text{ zł} \to 12\text{ zł}, \qquad 6{,}70\text{ zł} \to 7\text{ zł}'
-    op: 'Dodajemy zaokrąglone ceny w pamięci'
-    why: 'Ponieważ każdą cenę zawyżyliśmy, dokładny rachunek na pewno będzie mniejszy od tej sumy.'
-  - label: 'Krok 2 – Suma oszacowanych cen'
-    eq: '19\text{ zł} + 12\text{ zł} + 7\text{ zł} = 38\text{ zł}'
-    op: 'Porównujemy szacunek z kwotą w portfelu ($40\text{ zł}$)'
-    why: 'Jeśli nawet zawyżona suma nie przekracza $40\text{ zł}$, pieniędzy na pewno wystarczy.'
-  - label: 'Krok 3 – Porównanie z budżetem'
-    eq: '38\text{ zł} < 40\text{ zł}'
-result: '**Pieniędzy na pewno wystarczy!** (Dokładny koszt to $37{,}40\text{ zł}$, więc Stasiowi zostanie jeszcze $2{,}60\text{ zł}$ reszty).'
+  - eq: '18{,}90\text{ zł} \to 19\text{ zł}, \qquad 11{,}80\text{ zł} \to 12\text{ zł}, \qquad 6{,}70\text{ zł} \to 7\text{ zł}'
+    op: 'Dodajemy zaokrąglone ceny'
+  - eq: '19\text{ zł} + 12\text{ zł} + 7\text{ zł} = 38\text{ zł}'
+    op: 'Porównujemy z kwotą w portfelu'
+final: '38\text{ zł} < 40\text{ zł}'
+result: '**Pieniędzy na pewno wystarczy!** Dokładny koszt to $37{,}40\text{ zł}$, więc Stasiowi zostanie jeszcze $2{,}60\text{ zł}$.'
 ```
 
 ```reveal
 title: Zadanie 3 – promocja „3 w cenie 2”
 prompt: 'Jeden batonik zbożowy kosztuje 2,70 zł. W promocji „kup 3, zapłać za 2” ile tak naprawdę kosztuje jeden batonik?'
 hint: 'Najpierw policz, ile zapłacisz za wszystkie 3 batoniki, a potem podziel tę kwotę przez 3 (najłatwiej w groszach!).'
+idea: 'Za trzy batoniki płacisz jak za dwa. Tę kwotę podziel na $3$ – najłatwiej w groszach, bez przecinka.'
 steps:
-  - label: 'Krok 1 – Kwota do zapłaty za 3 batoniki (jak za 2)'
-    eq: '2 \cdot 2{,}70\text{ zł} = 5{,}40\text{ zł}'
-    op: 'Zamieniamy tę kwotę na grosze'
-    why: 'W groszach łatwo wykonać dzielenie przez $3$ bez przecinka.'
-  - label: 'Krok 2 – Zamiana na grosze'
-    eq: '5{,}40\text{ zł} = 540\text{ gr}'
-    op: 'Dzielimy łączną kwotę równo przez $3$ batoniki'
-    why: 'Otrzymujemy cenę jednego batonika w promocji.'
-  - label: 'Krok 3 – Cena jednego batonika w groszach'
-    eq: '540\text{ gr} : 3 = 180\text{ gr}'
-    op: 'Zamieniamy wynik z powrotem na złote i grosze'
-    why: 'Ponieważ $100\text{ gr} = 1\text{ zł}$, kwota $180\text{ gr}$ to $1{,}80\text{ zł}$.'
-  - label: 'Krok 4 – Zapis w złotych'
-    eq: '180\text{ gr} = 1{,}80\text{ zł}'
+  - eq: '2 \cdot 2{,}70\text{ zł} = 5{,}40\text{ zł} = 540\text{ gr}'
+    op: 'Dzielimy na $3$ batoniki'
+  - eq: '540\text{ gr} : 3 = 180\text{ gr} = 1{,}80\text{ zł}'
+final: '5{,}40\text{ zł} : 3 = 1{,}80\text{ zł}'
 result: 'W tej promocji jeden batonik kosztuje **$1{,}80\text{ zł}$** – o $90\text{ gr}$ taniej na każdej sztuce!'
 ```
 

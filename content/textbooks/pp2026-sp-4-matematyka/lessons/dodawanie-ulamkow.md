@@ -95,19 +95,15 @@ text: 'Pomyśl o dwóch połówkach jabłka: $\frac{1}{2} + \frac{1}{2}$ to oczy
 Odejmowanie działa dokładnie tak samo jak dodawanie: skoro $7$ jabłek minus $4$ jabłka to $3$ jabłka, to **$7$ dziewiątych minus $4$ dziewiąte** daje **$3$ dziewiąte**!
 
 ```derivation
-title: 'Odejmowanie ułamków $\frac{7}{9} - \frac{4}{9}$ krok po kroku'
+title: Przykład – odejmowanie ułamków o tym samym mianowniku
+task: '\frac{7}{9} - \frac{4}{9}'
+idea: 'Odejmij liczniki, a mianownik $9$ przepisz bez zmian – mianownik mówi, jakie to części (dziewiąte), a to się nie zmienia.'
 steps:
-  - label: 'Krok 1 – Zapisujemy działanie'
-    eq: '\frac{7}{9} - \frac{4}{9}'
-    op: 'Odejmujemy liczniki, a mianownik $9$ przepisujemy bez zmian'
-    why: 'Mianownik określa wielkość części (dziewiąte), więc podczas odejmowania nie zmienia się.'
-  - label: 'Krok 2 – Odejmowanie w liczniku'
-    eq: '\frac{7 - 4}{9} = \frac{3}{9}'
-    op: 'Skracamy otrzymany ułamek przez $3$'
-    why: 'Zarówno $3$, jak i $9$ dzielą się przez $3$, dzięki czemu wynik będzie zapisany najprościej.'
-  - label: 'Krok 3 – Najprostsza postać'
-    eq: '\frac{3}{9} = \frac{1}{3}'
-result: 'Wynik odejmowania to **$\frac{1}{3}$** – po skróceniu wygląda czysto i elegancko!'
+  - eq: '\frac{7}{9} - \frac{4}{9} = \frac{7 - 4}{9} = \frac{3}{9}'
+    op: 'Skracamy przez $3$'
+    why: 'I $3$, i $9$ dzielą się przez $3$ – po skróceniu wynik jest zapisany najprościej.'
+  - eq: '\frac{3}{9} = \frac{1}{3}'
+final: '\frac{7}{9} - \frac{4}{9} = \frac{1}{3}'
 ```
 
 ```callout
@@ -301,48 +297,55 @@ prompt: |
   c) $\frac{11}{15} - \frac{6}{15}$  
   d) $1 - \frac{5}{12}$
 hint: 'Po wykonaniu działania zawsze zapytaj: czy licznik jest większy od mianownika? Czy licznik i mianownik mają wspólny dzielnik?'
-steps:
-  - label: 'Podpunkt a) – Dodajemy liczniki'
-    eq: '\frac{4}{9} + \frac{2}{9} = \frac{6}{9}'
-    op: 'Skracamy ułamek przez $3$'
-    why: 'Zarówno $6$, jak i $9$ dzielą się przez $3$, więc upraszczamy wynik.'
-  - eq: '\frac{6}{9} = \frac{2}{3}'
-  - label: 'Podpunkt b) – Dodajemy liczniki'
-    eq: '\frac{7}{10} + \frac{9}{10} = \frac{16}{10}'
-    op: 'Wyłączamy $1$ całość z ułamka niewłaściwego'
-    why: 'W szesnastu dziesiątych mieści się jedna całość ($\frac{10}{10}$) i zostają $\frac{6}{10}$.'
-  - eq: '\frac{16}{10} = 1\frac{6}{10}'
-    op: 'Skracamy część ułamkową przez $2$'
-    why: 'Liczby $6$ i $10$ są parzyste, więc dzielimy licznik i mianownik przez $2$.'
-  - eq: '1\frac{6}{10} = 1\frac{3}{5}'
-  - label: 'Podpunkt c) – Odejmujemy liczniki'
-    eq: '\frac{11}{15} - \frac{6}{15} = \frac{5}{15}'
-    op: 'Skracamy ułamek przez $5$'
-    why: 'Zarówno $5$, jak i $15$ dzielą się przez $5$.'
-  - eq: '\frac{5}{15} = \frac{1}{3}'
-  - label: 'Podpunkt d) – Zamieniamy jedność na $\frac{12}{12}$'
-    eq: '1 = \frac{12}{12}'
-    op: 'Odejmujemy $\frac{5}{12}$ od $\frac{12}{12}$'
-    why: 'Mamy ten sam mianownik $12$, więc wystarczy odjąć liczniki ($12 - 5$).'
-  - eq: '\frac{12}{12} - \frac{5}{12} = \frac{7}{12}'
-result: 'Najprostsze wyniki: a) **$\frac{2}{3}$**, b) **$1\frac{3}{5}$**, c) **$\frac{1}{3}$**, d) **$\frac{7}{12}$**.'
+parts:
+  - label: 'a)'
+    task: '\frac{4}{9} + \frac{2}{9}'
+    steps:
+      - eq: '\frac{4}{9} + \frac{2}{9} = \frac{6}{9}'
+        op: 'Skracamy przez $3$'
+      - eq: '\frac{6}{9} = \frac{2}{3}'
+    final: '\frac{4}{9} + \frac{2}{9} = \frac{2}{3}'
+  - label: 'b)'
+    task: '\frac{7}{10} + \frac{9}{10}'
+    idea: 'Dodaj liczniki. Licznik wyjdzie większy od mianownika, więc wyłącz całość, a potem skróć.'
+    steps:
+      - eq: '\frac{7}{10} + \frac{9}{10} = \frac{16}{10}'
+        op: 'Wyłączamy $1$ całość'
+        why: 'W $16$ dziesiątych mieści się jedna całość ($\frac{10}{10}$) i zostają $\frac{6}{10}$.'
+      - eq: '\frac{16}{10} = 1\frac{6}{10}'
+        op: 'Skracamy przez $2$'
+      - eq: '1\frac{6}{10} = 1\frac{3}{5}'
+    final: '\frac{7}{10} + \frac{9}{10} = 1\frac{3}{5}'
+  - label: 'c)'
+    task: '\frac{11}{15} - \frac{6}{15}'
+    steps:
+      - eq: '\frac{11}{15} - \frac{6}{15} = \frac{5}{15}'
+        op: 'Skracamy przez $5$'
+      - eq: '\frac{5}{15} = \frac{1}{3}'
+    final: '\frac{11}{15} - \frac{6}{15} = \frac{1}{3}'
+  - label: 'd)'
+    task: '1 - \frac{5}{12}'
+    idea: 'Zamień $1$ na $\frac{12}{12}$ – wtedy oba ułamki mają mianownik $12$ i wystarczy odjąć liczniki.'
+    steps:
+      - eq: '1 = \frac{12}{12}'
+        op: 'Odejmujemy liczniki: $12 - 5$'
+      - eq: '\frac{12}{12} - \frac{5}{12} = \frac{7}{12}'
+    final: '1 - \frac{5}{12} = \frac{7}{12}'
 ```
 
 ```reveal
 title: Zadanie 2 – dzbanek lemoniady
 prompt: 'W dzbanku była pełna porcja lemoniady. Hania wlała do swojej szklanki $\frac{2}{9}$ dzbanka, Filip $\frac{3}{9}$, a Kacper $\frac{1}{9}$. Jaka część lemoniady została jeszcze w dzbanku? Zapisz wynik w postaci nieskracalnej.'
 hint: 'Najpierw dodaj części wypite przez całą trójkę, a potem odejmij tę sumę od $1 = \frac{9}{9}$.'
+idea: 'Dodaj części, które dzieci wlały do szklanek, i odejmij tę sumę od pełnego dzbanka. Pełny dzbanek to jedna całość, czyli $\frac{9}{9}$.'
 steps:
-  - label: 'Krok 1 – Ile lemoniady wypili razem?'
-    eq: '\frac{2}{9} + \frac{3}{9} + \frac{1}{9} = \frac{6}{9}'
-    op: 'Zapisujemy cały dzbanek jako $\frac{9}{9}$ i odejmujemy wypitą część'
-    why: 'Pełny dzbanek to jedna całość, czyli dziewięć dziewiątych.'
-  - label: 'Krok 2 – Ile zostało w dzbanku?'
-    eq: '\frac{9}{9} - \frac{6}{9} = \frac{3}{9}'
-    op: 'Skracamy ułamek przez $3$'
+  - eq: '\frac{2}{9} + \frac{3}{9} + \frac{1}{9} = \frac{6}{9}'
+    op: 'Odejmujemy od pełnego dzbanka'
+  - eq: '\frac{9}{9} - \frac{6}{9} = \frac{3}{9}'
+    op: 'Skracamy przez $3$'
     why: 'Zadanie prosi o postać nieskracalną, a $3$ i $9$ dzielą się przez $3$.'
-  - label: 'Krok 3 – Postać nieskracalna'
-    eq: '\frac{3}{9} = \frac{1}{3}'
+  - eq: '\frac{3}{9} = \frac{1}{3}'
+final: '\frac{9}{9} - \frac{6}{9} = \frac{1}{3}'
 result: 'W dzbanku została dokładnie **$\frac{1}{3}$** lemoniady.'
 ```
 
@@ -350,17 +353,15 @@ result: 'W dzbanku została dokładnie **$\frac{1}{3}$** lemoniady.'
 title: Zadanie 3 – znajdź błąd
 prompt: 'Antek obliczył $\frac{3}{5} + \frac{4}{5} = \frac{7}{10}$ i ucieszył się, że ułamek jest nieskracalny. Jak najprościej wyjaśnić Antkowi, że jego wynik na pewno nie może być poprawny?'
 hint: 'Porównaj oba składniki i wynik Antka z liczbą $\frac{1}{2}$ albo z $1$!'
+idea: 'Oszacuj: oba ułamki $\frac{3}{5}$ i $\frac{4}{5}$ są większe niż połowa, więc ich suma musi być **większa od $1$**. Tymczasem $\frac{7}{10}$ jest mniejsze od $1$ – Antek błędnie dodał mianowniki. Policzmy poprawnie.'
 steps:
-  - label: 'Krok 1 – Szybkie oszacowanie pokazuje błąd'
-    text: 'Oba ułamki $\frac{3}{5}$ i $\frac{4}{5}$ są większe niż połowa ($\frac{1}{2}$), więc ich suma musi być **większa od $1$**! Tymczasem $\frac{7}{10}$ jest mniejsze od $1$, bo Antek błędnie dodał mianowniki.'
-    op: 'Liczymy poprawnie: dodajemy tylko liczniki, a mianownik $5$ przepisujemy'
+  - eq: '\frac{3}{5} + \frac{4}{5}'
+    op: 'Dodajemy tylko liczniki'
     why: 'Dodajemy piąte części do piątych części, więc nazwa kawałka (mianownik) się nie zmienia.'
-  - label: 'Krok 2 – Poprawne dodawanie'
-    eq: '\frac{3}{5} + \frac{4}{5} = \frac{7}{5}'
-    op: 'Wyłączamy całość z ułamka niewłaściwego'
-    why: 'Pięć piątych tworzy jedną całość ($\frac{5}{5} = 1$), a ponad całość zostają jeszcze $2$ piąte.'
-  - label: 'Krok 3 – Zapis w postaci liczby mieszanej'
-    eq: '\frac{7}{5} = 1\frac{2}{5}'
+  - eq: '\frac{3 + 4}{5} = \frac{7}{5}'
+    op: 'Wyłączamy całość'
+  - eq: '\frac{7}{5} = 1\frac{2}{5}'
+final: '\frac{3}{5} + \frac{4}{5} = 1\frac{2}{5}'
 result: 'Wynik Antka ($\frac{7}{10}$) jest mniejszy od $1$, choć suma dwóch ułamków większych od połowy musi przekraczać $1$. Poprawny wynik to **$1\frac{2}{5}$**.'
 ```
 

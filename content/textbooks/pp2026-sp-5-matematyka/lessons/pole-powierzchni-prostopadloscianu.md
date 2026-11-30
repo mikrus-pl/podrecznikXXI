@@ -92,44 +92,32 @@ Gdy rozłożysz pudełko Hani na płaską siatkę, od razu zobaczysz porządek! 
 Zobacz krok po kroku, jak błyskawicznie policzyć pole powierzchni pudełka Hani.
 
 ```derivation
-title: Sposób 1 – Liczymy trzy pary ścian pudełka 30 cm × 20 cm × 5 cm
+title: Sposób 1 – trzy pary ścian
+idea: 'Pudełko $30\text{ cm} \times 20\text{ cm} \times 5\text{ cm}$ ma trzy pary jednakowych ścian. Policz pole jednej ściany z każdej pary, podwój je i dodaj wszystkie trzy wyniki.'
 steps:
-  - label: 'Para 1 – Dół i góra (dwie podstawy $30\text{ cm} \times 20\text{ cm}$)'
-    text: 'Jedna podstawa ma pole $30 \cdot 20 = 600\text{ cm}^2$, więc obie razem:'
-    eq: 'P_1 = 2 \cdot 600 = 1200\text{ cm}^2'
-    op: 'Liczymy drugą parę ścian: przód i tył'
-    why: 'Zostały jeszcze dwie pary jednakowych prostokątów.'
-  - label: 'Para 2 – Przód i tył (dwie ściany $30\text{ cm} \times 5\text{ cm}$)'
-    text: 'Przednia ściana ma pole $30 \cdot 5 = 150\text{ cm}^2$, więc razem z tylną:'
-    eq: 'P_2 = 2 \cdot 150 = 300\text{ cm}^2'
-    op: 'Liczymy trzecią parę ścian: lewy i prawy bok'
-    why: 'To ostatnie dwie ściany z sześciu.'
-  - label: 'Para 3 – Lewy i prawy bok (dwie ściany $20\text{ cm} \times 5\text{ cm}$)'
-    text: 'Jedna boczna ściana ma pole $20 \cdot 5 = 100\text{ cm}^2$, więc oba boki:'
-    eq: 'P_3 = 2 \cdot 100 = 200\text{ cm}^2'
-    op: 'Dodajemy pola wszystkich trzech par ścian'
-    why: 'Suma sześciu ścian daje pole powierzchni całkowitej pudełka.'
-  - label: 'Krok 4 – Suma trzech par'
-    eq: 'P_c = 1200 + 300 + 200 = 1700\text{ cm}^2'
-result: 'Pole powierzchni pudełka wynosi **$1700\text{ cm}^2$**. Hania ma $2000\text{ cm}^2$ papieru, więc spokojnie wystarczy – zostanie jeszcze zapas na zakładki!'
+  - text: 'Dół i góra – dwie ściany $30\text{ cm} \times 20\text{ cm}$:'
+    eq: 'P_1 = 2 \cdot (30 \cdot 20) = 2 \cdot 600 = 1200\text{ cm}^2'
+    op: 'Przód i tył – dwie ściany $30\text{ cm} \times 5\text{ cm}$'
+  - eq: 'P_2 = 2 \cdot (30 \cdot 5) = 2 \cdot 150 = 300\text{ cm}^2'
+    op: 'Lewy i prawy bok – dwie ściany $20\text{ cm} \times 5\text{ cm}$'
+  - eq: 'P_3 = 2 \cdot (20 \cdot 5) = 2 \cdot 100 = 200\text{ cm}^2'
+    op: 'Dodajemy pola trzech par'
+  - eq: 'P_c = 1200 + 300 + 200 = 1700\text{ cm}^2'
+final: 'P_c = 1700\text{ cm}^2'
+result: 'Hania ma $2000\text{ cm}^2$ papieru, więc spokojnie wystarczy – zostanie jeszcze zapas na zakładki!'
 ```
 
 Możesz też policzyć to jeszcze sprytniej, metodą **„pół pudełka razy dwa”**: najpierw dodaj pola tylko trzech różnych ścian (dół + przód + prawy bok), a potem wynik pomnóż przez $2$:
 
 ```derivation
-title: Sposób 2 – „Pół pudełka razy dwa”
+title: Sposób 2 – „pół pudełka razy dwa”
+idea: 'Dodaj pola trzech różnych ścian (dół, przód, prawy bok) – to połowa pudełka – i wynik pomnóż przez $2$, bo każda ściana ma swoją parę.'
 steps:
-  - label: 'Krok 1 – Zapisujemy sumę trzech różnych ścian pomnożoną przez $2$'
-    eq: 'P_c = 2 \cdot (30 \cdot 20 + 30 \cdot 5 + 20 \cdot 5)'
-    op: 'Obliczamy pola trzech ścian w nawiasie'
-    why: 'Mnożenie wykonujemy przed dodawaniem.'
-  - label: 'Krok 2 – Suma pól połowy pudełka'
-    eq: 'P_c = 2 \cdot (600 + 150 + 100)'
-    op: 'Dodajemy liczby w nawiasie ($600 + 150 + 100 = 850$)'
-    why: 'Otrzymamy łączne pole trzech różnych ścian.'
-  - label: 'Krok 3 – Podwajamy wynik'
-    eq: 'P_c = 2 \cdot 850 = 1700\text{ cm}^2'
-result: 'Wychodzi identycznie: **$1700\text{ cm}^2$** – a mnożenie przez $2$ wykonujemy tylko raz!'
+  - eq: 'P_c = 2 \cdot (30 \cdot 20 + 30 \cdot 5 + 20 \cdot 5)'
+    op: 'Najpierw mnożenia w nawiasie, potem dodawanie'
+  - eq: 'P_c = 2 \cdot (600 + 150 + 100) = 2 \cdot 850 = 1700\text{ cm}^2'
+final: 'P_c = 1700\text{ cm}^2'
+result: 'Wychodzi tyle samo co sposobem 1 – a mnożenie przez $2$ wykonujemy tylko raz!'
 ```
 
 Jeśli krawędzie wychodzące z jednego wierzchołka prostopadłościanu oznaczymy literami $a$, $b$, $c$, to oba sposoby zapiszemy krótko:
@@ -230,28 +218,21 @@ parts:
 ```
 
 ```derivation
-title: Przykład – Ile szkła potrzeba na otwarte akwarium Stasia?
-intro: 'Akwarium jest otwarte z góry, więc liczymy dokładnie **$5$ szyb** (bez górnej pokrywy): jedno dno i cztery szyby boczne.'
+title: Przykład – ile szkła na otwarte akwarium?
+idea: 'Akwarium $50\text{ cm} \times 30\text{ cm} \times 40\text{ cm}$ nie ma pokrywy, więc liczymy tylko $5$ szyb: dno i cztery szyby boczne. Na końcu zamieniamy $\text{cm}^2$ na $\text{dm}^2$.'
 steps:
-  - label: 'Krok 1 – Dno (tylko jedna szyba $50\text{ cm} \times 30\text{ cm}$)'
+  - text: 'Dno – jedna szyba $50\text{ cm} \times 30\text{ cm}$:'
     eq: 'P_{\text{dna}} = 50 \cdot 30 = 1500\text{ cm}^2'
-    op: 'Obliczamy pole przedniej i tylnej szyby'
-    why: 'Dwie szyby o wymiarach $50\text{ cm} \times 40\text{ cm}$ mają po $2000\text{ cm}^2$ każda.'
-  - label: 'Krok 2 – Przód i tył (dwie szyby)'
-    eq: 'P_{\text{przód-tył}} = 2 \cdot 2000 = 4000\text{ cm}^2'
-    op: 'Obliczamy pole lewej i prawej szyby bocznej'
-    why: 'Dwie szyby boczne o wymiarach $30\text{ cm} \times 40\text{ cm}$ mają po $1200\text{ cm}^2$ każda.'
-  - label: 'Krok 3 – Lewy i prawy bok (dwie szyby)'
-    eq: 'P_{\text{boki}} = 2 \cdot 1200 = 2400\text{ cm}^2'
-    op: 'Dodajemy pola wszystkich pięciu szyb'
-    why: 'Suma da łączną powierzchnię potrzebnego szkła w $\text{cm}^2$.'
-  - label: 'Krok 4 – Łączna powierzchnia szkła w $\text{cm}^2$'
-    eq: 'P = 1500 + 4000 + 2400 = 7900\text{ cm}^2'
-    op: 'Zamieniamy $\text{cm}^2$ na $\text{dm}^2$ (dzielimy przez $100$)'
-    why: 'Ponieważ $1\text{ dm}^2 = 10 \cdot 10 = 100\text{ cm}^2$, skreślamy dwa zera.'
-  - label: 'Krok 5 – Wynik w decymetrach kwadratowych'
-    eq: '7900\text{ cm}^2 = 79\text{ dm}^2'
-result: 'Szklarz zużyje dokładnie **$7900\text{ cm}^2$**, czyli **$79\text{ dm}^2$** szkła.'
+    op: 'Przód i tył – dwie szyby $50\text{ cm} \times 40\text{ cm}$'
+  - eq: 'P_{\text{przód-tył}} = 2 \cdot (50 \cdot 40) = 2 \cdot 2000 = 4000\text{ cm}^2'
+    op: 'Lewy i prawy bok – dwie szyby $30\text{ cm} \times 40\text{ cm}$'
+  - eq: 'P_{\text{boki}} = 2 \cdot (30 \cdot 40) = 2 \cdot 1200 = 2400\text{ cm}^2'
+    op: 'Dodajemy pola pięciu szyb'
+  - eq: 'P = 1500 + 4000 + 2400 = 7900\text{ cm}^2'
+    op: 'Zamieniamy na $\text{dm}^2$ – dzielimy przez $100$'
+    why: 'Kwadrat o boku $1\text{ dm} = 10\text{ cm}$ ma pole $10 \cdot 10 = 100\text{ cm}^2$. Dlatego liczba $\text{dm}^2$ jest $100$ razy mniejsza – skreślamy dwa zera.'
+  - eq: '7900\text{ cm}^2 = 79\text{ dm}^2'
+final: 'P = 7900\text{ cm}^2 = 79\text{ dm}^2'
 ```
 
 ## Twoja kolej
@@ -280,68 +261,50 @@ pairs:
 title: Zadanie 1 – pudełko na herbatę w różnych jednostkach
 prompt: 'Metalowe pudełko na herbatę ma kształt prostopadłościanu o wymiarach $1{,}5\text{ dm} \times 10\text{ cm} \times 8\text{ cm}$. Oblicz pole powierzchni całkowitej tego pudełka w $\text{cm}^2$ i w $\text{dm}^2$.'
 hint: 'Najpierw zamień $1{,}5\text{ dm}$ na centymetry ($1\text{ dm} = 10\text{ cm}$), a potem użyj metody „pół pudełka razy dwa”.'
+idea: 'Zamień $1{,}5\text{ dm}$ na centymetry, żeby wszystkie krawędzie były w tej samej jednostce. Potem policz „pół pudełka razy dwa” i zamień wynik na $\text{dm}^2$.'
 steps:
-  - label: 'Krok 1 – Ujednolicamy jednostki na centymetry'
-    eq: '1{,}5\text{ dm} = 15\text{ cm}'
-    op: 'Obliczamy pola trzech różnych ścian pudełka'
-    why: 'Wszystkie krawędzie mamy teraz w centymetrach: $15\text{ cm}$, $10\text{ cm}$ i $8\text{ cm}$.'
-  - label: 'Krok 2 – Pola trzech różnych ścian (połowa pudełka)'
-    eq: '\begin{aligned} P_1 &= 15 \cdot 10 = 150\text{ cm}^2 \\ P_2 &= 15 \cdot 8 = 120\text{ cm}^2 \\ P_3 &= 10 \cdot 8 = 80\text{ cm}^2 \end{aligned}'
-    op: 'Dodajemy pola trzech ścian'
-    why: 'Otrzymujemy pole połowy pudełka, które potem wystarczy pomnożyć przez $2$.'
-  - label: 'Krok 3 – Suma połowy pudełka'
-    eq: '150 + 120 + 80 = 350\text{ cm}^2'
-    op: 'Mnożymy przez $2$, aby uwzględnić wszystkie sześć ścian'
-    why: 'Każda z trzech obliczonych ścian ma swoją identyczną parę po przeciwnej stronie.'
-  - label: 'Krok 4 – Pole powierzchni całkowitej w $\text{cm}^2$'
-    eq: 'P_c = 2 \cdot 350 = 700\text{ cm}^2'
-    op: 'Zamieniamy $\text{cm}^2$ na $\text{dm}^2$ (dzielimy przez $100$)'
-    why: 'Ponieważ $1\text{ dm}^2 = 100\text{ cm}^2$, dzielimy $700$ przez $100$.'
-  - label: 'Krok 5 – Pole w $\text{dm}^2$'
-    eq: '700 : 100 = 7\text{ dm}^2'
-result: 'Pole powierzchni całkowitej pudełka wynosi **$700\text{ cm}^2$**, czyli **$7\text{ dm}^2$**.'
+  - eq: '1{,}5\text{ dm} = 15\text{ cm}'
+    op: 'Pola trzech różnych ścian: $15 \times 10$, $15 \times 8$, $10 \times 8$'
+  - eq: '\begin{aligned} P_1 &= 15 \cdot 10 = 150\text{ cm}^2 \\ P_2 &= 15 \cdot 8 = 120\text{ cm}^2 \\ P_3 &= 10 \cdot 8 = 80\text{ cm}^2 \end{aligned}'
+    op: 'Dodajemy – to pole połowy pudełka'
+  - eq: '150 + 120 + 80 = 350\text{ cm}^2'
+    op: 'Mnożymy przez $2$'
+    why: 'Każda z trzech policzonych ścian ma po przeciwnej stronie identyczną parę.'
+  - eq: 'P_c = 2 \cdot 350 = 700\text{ cm}^2'
+    op: 'Zamieniamy na $\text{dm}^2$ – dzielimy przez $100$, bo $1\text{ dm}^2 = 100\text{ cm}^2$'
+  - eq: '700 : 100 = 7\text{ dm}^2'
+final: 'P_c = 700\text{ cm}^2 = 7\text{ dm}^2'
 ```
 
 ```reveal
 title: Zadanie 2 – zagadkowa krawędź sześcianu
 prompt: 'Na oklejenie wszystkich sześciu ścian pewnego sześcianu zużyto dokładnie $150\text{ cm}^2$ kolorowego papieru. Jaką długość ma jedna krawędź tego sześcianu?'
 hint: 'Podziel całe pole powierzchni przez liczbę ścian sześcianu, aby poznać pole jednego kwadratu.'
+idea: 'Sześcian ma $6$ jednakowych kwadratowych ścian, więc najpierw podziel całe pole przez $6$. Potem znajdź bok kwadratu o takim polu.'
 steps:
-  - label: 'Krok 1 – Pole jednej kwadratowej ściany'
-    text: 'Sześcian ma $6$ jednakowych ścian, więc dzielimy całe pole przez $6$.'
-    eq: 'P_{\text{ściany}} = 150 : 6 = 25\text{ cm}^2'
+  - eq: 'P_{\text{ściany}} = 150 : 6 = 25\text{ cm}^2'
     op: 'Szukamy boku kwadratu o polu $25\text{ cm}^2$'
     why: 'Pole kwadratu to $a \cdot a$, więc szukamy liczby, która pomnożona przez samą siebie daje $25$.'
-  - label: 'Krok 2 – Długość krawędzi sześcianu'
-    text: 'Ponieważ $5 \cdot 5 = 25$, szukany bok kwadratu ma długość $5\text{ cm}$.'
-    eq: 'a = 5\text{ cm}'
-result: 'Jedna krawędź tego sześcianu ma długość **$5\text{ cm}$**.'
+  - eq: '5 \cdot 5 = 25'
+final: 'a = 5\text{ cm}'
 ```
 
 ```reveal
 title: Zadanie 3 – malowanie garderoby Niny
 prompt: 'Nina pomaga tacie pomalować ściany boczne i sufit małej garderoby o długości $3\text{ m}$, szerokości $2\text{ m}$ i wysokości $2{,}5\text{ m}$. Podłogi oczywiście nie malują, a drzwi zajmują $2\text{ m}^2$ i również zostają niepomalowane. Ile metrów kwadratowych powierzchni trzeba pomalować?'
 hint: 'Policz pole sufitu ($3 \cdot 2$) oraz czterech ścian bocznych (dwie $3 \times 2{,}5$ i dwie $2 \times 2{,}5$), dodaj je, a na koniec odejmij $2\text{ m}^2$ drzwi.'
+idea: 'Podłogi nie malujemy, więc dodajemy tylko $5$ powierzchni: sufit i cztery ściany. Na końcu odejmujemy $2\text{ m}^2$ drzwi.'
 steps:
-  - label: 'Krok 1 – Pole sufitu ($3\text{ m} \times 2\text{ m}$)'
-    eq: 'P_{\text{sufitu}} = 3 \cdot 2 = 6\text{ m}^2'
-    op: 'Liczymy pole dwóch dłuższych ścian ($3\text{ m} \times 2{,}5\text{ m}$)'
-    why: 'Jedna dłuższa ściana ma pole $3 \cdot 2{,}5 = 7{,}5\text{ m}^2$, a ściany są dwie.'
-  - label: 'Krok 2 – Dwie dłuższe ściany'
-    eq: 'P_{\text{dłuższe}} = 2 \cdot 7{,}5 = 15\text{ m}^2'
-    op: 'Liczymy pole dwóch krótszych ścian ($2\text{ m} \times 2{,}5\text{ m}$)'
-    why: 'Jedna krótsza ściana ma pole $2 \cdot 2{,}5 = 5\text{ m}^2$, a ściany są dwie.'
-  - label: 'Krok 3 – Dwie krótsze ściany'
-    eq: 'P_{\text{krótsze}} = 2 \cdot 5 = 10\text{ m}^2'
-    op: 'Dodajemy sufit i wszystkie cztery ściany boczne'
-    why: 'Podłogi nie malujemy, więc sumujemy tylko $5$ powierzchni.'
-  - label: 'Krok 4 – Powierzchnia przed odjęciem drzwi'
-    eq: '6 + 15 + 10 = 31\text{ m}^2'
-    op: 'Odejmujemy powierzchnię drzwi ($2\text{ m}^2$)'
-    why: 'Drzwi zostają niepomalowane, więc zmniejszają powierzchnię malowania.'
-  - label: 'Krok 5 – Powierzchnia do pomalowania'
-    eq: 'P = 31 - 2 = 29\text{ m}^2'
-result: 'Trzeba pomalować dokładnie **$29\text{ m}^2$** powierzchni.'
+  - eq: 'P_{\text{sufitu}} = 3 \cdot 2 = 6\text{ m}^2'
+    op: 'Dwie dłuższe ściany $3\text{ m} \times 2{,}5\text{ m}$'
+  - eq: 'P_{\text{dłuższe}} = 2 \cdot (3 \cdot 2{,}5) = 2 \cdot 7{,}5 = 15\text{ m}^2'
+    op: 'Dwie krótsze ściany $2\text{ m} \times 2{,}5\text{ m}$'
+  - eq: 'P_{\text{krótsze}} = 2 \cdot (2 \cdot 2{,}5) = 2 \cdot 5 = 10\text{ m}^2'
+    op: 'Dodajemy sufit i cztery ściany'
+  - eq: '6 + 15 + 10 = 31\text{ m}^2'
+    op: 'Odejmujemy drzwi'
+  - eq: 'P = 31 - 2 = 29\text{ m}^2'
+final: 'P = 29\text{ m}^2'
 ```
 
 ## Sprawdź się

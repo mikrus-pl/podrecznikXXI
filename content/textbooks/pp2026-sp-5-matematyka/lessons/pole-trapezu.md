@@ -89,18 +89,13 @@ done: Teraz wzór na trapez ma 100% sensu!
 ```derivation
 title: 'Przykład – pole jednej ławki Niny i Bartka'
 intro: 'Blat ławki ma podstawy $a = 100\text{ cm}$ i $b = 60\text{ cm}$ oraz wysokość $h = 50\text{ cm}$.'
+idea: 'Podstaw dane do wzoru $P = \frac{(a + b) \cdot h}{2}$, a przed mnożeniem podziel parzystą liczbę przez $2$.'
 steps:
-  - label: 'Krok 1 – Podstawienie danych do wzoru'
-    eq: 'P = \frac{(100 + 60) \cdot 50}{2}'
-    op: 'Dodajemy długości obu podstaw w nawiasie'
-    why: 'Zgodnie z kolejnością działań najpierw wyznaczamy sumę obu podstaw równoległoboku złożonego z dwóch ławek.'
-  - label: 'Krok 2 – Suma podstaw w liczniku'
-    eq: 'P = \frac{160 \cdot 50}{2}'
+  - eq: 'P = \frac{(100 + 60) \cdot 50}{2} = \frac{160 \cdot 50}{2}'
     op: 'Skracamy $160$ przez $2$'
-    why: 'Liczba $160$ jest parzysta, więc dzielimy ją przez $2$ od razu ($160 : 2 = 80$), aby liczyć w pamięci na mniejszych liczbach.'
-  - label: 'Krok 3 – Obliczenie pola blatu'
-    eq: 'P = 80 \cdot 50 = 4000\text{ cm}^2'
-result: 'Pole jednej ławki wynosi **$4000\text{ cm}^2$**.'
+    why: 'Gdy od razu policzymy $160 : 2 = 80$, mnożymy w pamięci mniejsze liczby.'
+  - eq: 'P = 80 \cdot 50 = 4000\text{ cm}^2'
+final: 'P = 4000\text{ cm}^2'
 ```
 
 ```callout
@@ -157,39 +152,31 @@ Każdą zagadkę odwrotną w trapezie rozwiązujemy dokładnie tak samo jak w tr
 ```derivation
 title: 'Przykład 1 – szukamy wysokości trapezu ($h$)'
 intro: 'Trapez ma podstawy $a = 9\text{ cm}$ i $b = 5\text{ cm}$ oraz pole $P = 42\text{ cm}^2$. Ile wynosi jego wysokość?'
+idea: 'Dwa takie trapezy tworzą równoległobok o dwa razy większym polu i podstawie $a + b$. Wysokość to pole tego równoległoboku podzielone przez jego podstawę.'
 steps:
-  - label: 'Krok 1 – Podwojenie pola trapezu'
-    text: 'Dwa takie trapezy tworzą razem równoległobok o polu dwa razy większym.'
-    eq: '2 \cdot 42\text{ cm}^2 = 84\text{ cm}^2'
-    op: 'Dodajemy obie podstawy trapezu'
-    why: 'Podstawa powstałego równoległoboku to suma podstaw $a + b$.'
-  - label: 'Krok 2 – Podstawa równoległoboku ($a + b$)'
-    eq: 'a + b = 9\text{ cm} + 5\text{ cm} = 14\text{ cm}'
-    op: 'Dzielimy podwojone pole przez sumę podstaw ($14\text{ cm}$)'
-    why: 'Skoro pole równoległoboku to podstawa razy wysokość, dzielenie od razu wyznacza szukaną wysokość $h$.'
-  - label: 'Krok 3 – Wyznaczenie wysokości'
-    eq: 'h = 84 : 14 = 6\text{ cm}'
+  - eq: '2 \cdot 42\text{ cm}^2 = 84\text{ cm}^2'
+    op: 'Podstawa równoległoboku to suma podstaw trapezu'
+  - eq: 'a + b = 9\text{ cm} + 5\text{ cm} = 14\text{ cm}'
+    op: 'Dzielimy podwojone pole przez $14\text{ cm}$'
+    why: 'Pole równoległoboku to podstawa razy wysokość, więc wysokość dostaniemy, dzieląc pole przez podstawę.'
+  - eq: 'h = 84 : 14 = 6\text{ cm}'
     note: 'Sprawdzenie: suma podstaw to $14\text{ cm}$, więc pole trapezu wynosi $\frac{14 \cdot 6}{2} = 42\text{ cm}^2$. Zgadza się!'
-result: 'Wysokość tego trapezu wynosi **$6\text{ cm}$**.'
+final: 'h = 6\text{ cm}'
 ```
 
 ```derivation
 title: 'Przykład 2 – szukamy brakującej podstawy trapezu ($b$)'
 intro: 'Trapez ma pole $P = 35\text{ cm}^2$, wysokość $h = 5\text{ cm}$ i dłuższą podstawę $a = 10\text{ cm}$. Jaka jest długość krótszej podstawy $b$?'
+idea: 'Dwa takie trapezy tworzą równoległobok o dwa razy większym polu. Podziel to pole przez wysokość – dostaniesz sumę podstaw $a + b$ – i odejmij znaną podstawę.'
 steps:
-  - label: 'Krok 1 – Podwojenie pola trapezu'
-    text: 'Wracamy do całego równoległoboku złożonego z dwóch takich trapezów.'
-    eq: '2 \cdot 35\text{ cm}^2 = 70\text{ cm}^2'
-    op: 'Dzielimy podwojone pole przez wysokość ($5\text{ cm}$)'
-    why: 'Otrzymamy w ten sposób długość podstawy całego równoległoboku, czyli sumę obu podstaw trapezu ($a + b$).'
-  - label: 'Krok 2 – Suma obu podstaw ($a + b$)'
-    eq: 'a + b = 70 : 5 = 14\text{ cm}'
-    op: 'Odejmujemy znaną dłuższą podstawę ($a = 10\text{ cm}$)'
-    why: 'Skoro obie podstawy razem mają $14\text{ cm}$, a jedna ma $10\text{ cm}$, odejmowanie wskaże drugą podstawę.'
-  - label: 'Krok 3 – Wyznaczenie krótszej podstawy'
-    eq: 'b = 14 - 10 = 4\text{ cm}'
+  - eq: '2 \cdot 35\text{ cm}^2 = 70\text{ cm}^2'
+    op: 'Dzielimy podwojone pole przez wysokość $5\text{ cm}$'
+    why: 'Pole równoległoboku to podstawa razy wysokość, więc dzielenie przez wysokość daje jego podstawę, czyli $a + b$.'
+  - eq: 'a + b = 70 : 5 = 14\text{ cm}'
+    op: 'Odejmujemy znaną podstawę $a = 10\text{ cm}$'
+  - eq: 'b = 14 - 10 = 4\text{ cm}'
     note: 'Sprawdzenie: dla podstaw $10\text{ cm}$ i $4\text{ cm}$ (suma $14\text{ cm}$) pole wynosi $\frac{14 \cdot 5}{2} = 35\text{ cm}^2$. Brawo!'
-result: 'Krótsza podstawa trapezu ma długość **$4\text{ cm}$**.'
+final: 'b = 4\text{ cm}'
 ```
 
 ## Poćwicz obliczenia
@@ -209,19 +196,12 @@ title: Zadanie 1 – jedna połowa dachu altanki (z nadmiarową daną!)
 prompt: |
   Każda z czterech ścianek dachu ogrodowej altanki ma kształt trapezu równoramiennego. Dolna krawędź (podstawa) ma $4\text{ m}$, górna krawędź ma $1{,}6\text{ m}$, ukośne ramię ma $2{,}5\text{ m}$, a wysokość trapezu wynosi $2\text{ m}$. Jakie pole ma jedna taka ścianka dachu?
 hint: 'Uważaj! Długość ukośnego ramienia ($2{,}5\text{ m}$) nie jest wysokością trapezu! Do wzoru weź tylko obie równoległe podstawy i wysokość.'
-intro: 'Wypisujemy potrzebne dane: $a = 4\text{ m}$, $b = 1{,}6\text{ m}$, $h = 2\text{ m}$ (ukośne ramię $2{,}5\text{ m}$ pomijamy przy obliczaniu pola).'
+idea: 'Do wzoru bierzemy tylko podstawy $a = 4\text{ m}$, $b = 1{,}6\text{ m}$ i wysokość $h = 2\text{ m}$. Ukośne ramię $2{,}5\text{ m}$ nie jest wysokością, więc przy polu je pomijamy.'
 steps:
-  - label: 'Krok 1 – Podstawienie danych do wzoru na pole trapezu'
-    eq: 'P = \frac{(4 + 1{,}6) \cdot 2}{2}'
-    op: 'Dodajemy długości obu podstaw w nawiasie'
-    why: 'Najpierw obliczamy sumę podstaw w nawiasie: $4 + 1{,}6 = 5{,}6$.'
-  - label: 'Krok 2 – Suma podstaw w liczniku'
-    eq: 'P = \frac{5{,}6 \cdot 2}{2}'
+  - eq: 'P = \frac{(4 + 1{,}6) \cdot 2}{2} = \frac{5{,}6 \cdot 2}{2}'
     op: 'Skracamy dwójkę w liczniku z dwójką w mianowniku'
-    why: 'Mnożenie przez $2$ i dzielenie przez $2$ wzajemnie się znoszą, więc od razu dostajemy gotowy wynik.'
-  - label: 'Krok 3 – Pole jednej ścianki dachu'
-    eq: 'P = 5{,}6\text{ m}^2'
-result: 'Jedna ścianka dachu ma pole **$5{,}6\text{ m}^2$**.'
+    why: 'Mnożenie przez $2$ i dzielenie przez $2$ wzajemnie się znoszą, więc zostaje sama suma podstaw.'
+final: 'P = 5{,}6\text{ m}^2'
 ```
 
 ```reveal
@@ -229,27 +209,20 @@ title: Zadanie 2 – trapez prostokątny z różnymi jednostkami
 prompt: |
   Nina wycięła z kartonu trapez prostokątny o podstawach długości $1{,}4\text{ dm}$ i $6\text{ cm}$. Ramię prostopadłe do podstaw ma długość $8\text{ cm}$, a drugie (ukośne) ramię ma $10\text{ cm}$. Oblicz pole i obwód tej figury w centymetrach (i centymetrach kwadratowych).
 hint: 'Najpierw zamień $1{,}4\text{ dm}$ na centymetry ($1\text{ dm} = 10\text{ cm}$). Do pola użyj ramienia prostopadłego jako wysokości, a do obwodu dodaj wszystkie cztery boki!'
-steps:
-  - label: 'Krok 1 – Zamiana jednostek na centymetry'
-    text: 'Ponieważ $1\text{ dm} = 10\text{ cm}$, zamieniamy dłuższą podstawę na centymetry. Pozostałe boki to $b = 6\text{ cm}$, $h = 8\text{ cm}$ oraz ramię ukośne $c = 10\text{ cm}$.'
-    eq: 'a = 1{,}4\text{ dm} = 14\text{ cm}'
-    op: 'Podstawiamy wymiary w centymetrach do wzoru na pole'
-    why: 'W trapezie prostokątnym ramię prostopadłe do podstaw ($8\text{ cm}$) jest gotową wysokością $h$.'
-  - label: 'Krok 2 – Wzór na pole trapezu'
-    eq: 'P = \frac{(14 + 6) \cdot 8}{2}'
-    op: 'Obliczamy sumę podstaw w nawiasie'
-    why: 'Dodajemy obie równoległe podstawy: $14 + 6 = 20$.'
-  - label: 'Krok 3 – Suma podstaw w liczniku'
-    eq: 'P = \frac{20 \cdot 8}{2}'
-    op: 'Skracamy $20$ przez $2$'
-    why: 'Dzielenie parzystej liczby $20$ przez $2$ od razu upraszcza rachunek do prostego mnożenia $10 \cdot 8$.'
-  - label: 'Krok 4 – Pole trapezu'
-    eq: 'P = 10 \cdot 8 = 80\text{ cm}^2'
-    op: 'Dodajemy wszystkie cztery boki, aby obliczyć obwód'
-    why: 'Do obwodu wliczamy wszystkie boki dookoła figury – również ukośne ramię długości $10\text{ cm}$.'
-  - label: 'Krok 5 – Obwód trapezu'
-    eq: '\text{Obw} = 14 + 6 + 8 + 10 = 38\text{ cm}'
-result: 'Pole trapezu wynosi **$80\text{ cm}^2$**, a jego obwód to **$38\text{ cm}$**.'
+parts:
+  - label: 'Pole trapezu'
+    idea: 'Zamień $1{,}4\text{ dm}$ na centymetry, żeby wszystkie wymiary były w tej samej jednostce, i podstaw je do wzoru na pole trapezu.'
+    steps:
+      - eq: 'a = 1{,}4\text{ dm} = 14\text{ cm}'
+        op: 'Podstawiamy $a = 14$, $b = 6$ i $h = 8$ do wzoru'
+        why: 'W trapezie prostokątnym ramię prostopadłe do podstaw ($8\text{ cm}$) jest gotową wysokością $h$.'
+      - eq: 'P = \frac{(14 + 6) \cdot 8}{2} = \frac{20 \cdot 8}{2}'
+        op: 'Skracamy $20$ przez $2$'
+      - eq: 'P = 10 \cdot 8 = 80\text{ cm}^2'
+    final: 'P = 80\text{ cm}^2'
+  - label: 'Obwód trapezu'
+    idea: 'Dodaj wszystkie cztery boki dookoła figury – także ukośne ramię $10\text{ cm}$.'
+    final: '\text{Obw} = 14 + 6 + 8 + 10 = 38\text{ cm}'
 ```
 
 ```reveal
@@ -257,20 +230,16 @@ title: Zadanie 3 – brakująca podstawa grządki
 prompt: |
   Bartek pomaga zaplanować grządkę warzywną w kształcie trapezu o polu $36\text{ m}^2$ i wysokości $4\text{ m}$. Dłuższy z dwóch równoległych boków grządki ma $11\text{ m}$. Jaką długość ma krótsza podstawa?
 hint: 'Podwój pole trapezu, podziel przez wysokość $4\text{ m}$, a dostaniesz sumę obu podstaw ($a + b$). Potem odejmij znaną podstawę $11\text{ m}$!'
+idea: 'Dwie takie grządki tworzą równoległobok o dwa razy większym polu. Podziel to pole przez wysokość – dostaniesz sumę podstaw $a + b$ – i odejmij znaną podstawę $11\text{ m}$.'
 steps:
-  - label: 'Krok 1 – Podwojenie pola grządki'
-    text: 'Dwie jednakowe grządki utworzyłyby równoległobok o dwa razy większym polu.'
-    eq: '2 \cdot 36\text{ m}^2 = 72\text{ m}^2'
-    op: 'Dzielimy podwojone pole przez wysokość ($4\text{ m}$)'
-    why: 'Otrzymamy w ten sposób podstawę całego równoległoboku, czyli sumę obu podstaw grządki ($a + b$).'
-  - label: 'Krok 2 – Suma obu podstaw ($a + b$)'
-    eq: 'a + b = 72 : 4 = 18\text{ m}'
-    op: 'Odejmujemy znaną dłuższą podstawę ($11\text{ m}$)'
-    why: 'Różnica między sumą obu podstaw a znanym dłuższym bokiem da długość krótszej podstawy $b$.'
-  - label: 'Krok 3 – Wyznaczenie krótszej podstawy'
-    eq: 'b = 18 - 11 = 7\text{ m}'
+  - eq: '2 \cdot 36\text{ m}^2 = 72\text{ m}^2'
+    op: 'Dzielimy podwojone pole przez wysokość $4\text{ m}$'
+    why: 'Pole równoległoboku to podstawa razy wysokość, więc dzielenie przez wysokość daje jego podstawę, czyli $a + b$.'
+  - eq: 'a + b = 72 : 4 = 18\text{ m}'
+    op: 'Odejmujemy znaną podstawę $11\text{ m}$'
+  - eq: 'b = 18 - 11 = 7\text{ m}'
     note: 'Sprawdzenie: dla podstaw $11\text{ m}$ i $7\text{ m}$ (suma $18\text{ m}$) pole wynosi $\frac{18 \cdot 4}{2} = 36\text{ m}^2$. Zgadza się!'
-result: 'Krótsza podstawa grządki ma długość **$7\text{ m}$**.'
+final: 'b = 7\text{ m}'
 ```
 
 ## Sprawdź się

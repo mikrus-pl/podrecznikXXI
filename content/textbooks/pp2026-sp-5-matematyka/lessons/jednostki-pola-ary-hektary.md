@@ -241,32 +241,32 @@ Znasz już mnożenie i dzielenie ułamków dziesiętnych przez $100$ i $10\,000$
 ```derivation
 title: 'Przeliczanie jednostek pola z ułamkami dziesiętnymi'
 intro: 'Policz liczbę schodków na drabince i przesuń przecinek o $2$ miejsca za każdy schodek.'
-steps:
-  - label: 'Przykład 1 – $2{,}5\text{ ha}$ na ary'
-    eq: '2{,}5\text{ ha} = 2{,}5 \cdot 100\text{ a}'
-    op: 'Przesuwamy przecinek o $2$ miejsca w prawo'
-    why: 'Z hektarów na ary idziemy o $1$ schodek w prawo, więc mnożymy przez $100$.'
-  - eq: '250\text{ a}'
-  - label: 'Przykład 2 – $2{,}5\text{ ha}$ na metry kwadratowe'
-    eq: '2{,}5\text{ ha} = 2{,}5 \cdot 10\,000\text{ m}^2'
-    op: 'Przesuwamy przecinek o $4$ miejsca w prawo'
-    why: 'Z hektarów na metry kwadratowe idziemy o $2$ schodki w prawo, więc mnożymy przez $10\,000$.'
-  - eq: '25\,000\text{ m}^2'
-  - label: 'Przykład 3 – $450\text{ m}^2$ na ary'
-    eq: '450\text{ m}^2 = 450 : 100\text{ a}'
-    op: 'Przesuwamy przecinek o $2$ miejsca w lewo'
-    why: 'Z metrów kwadratowych na ary idziemy o $1$ schodek w lewo, więc dzielimy przez $100$.'
-  - eq: '4{,}5\text{ a}'
-  - label: 'Przykład 4 – $0{,}3\text{ km}^2$ na hektary'
-    eq: '0{,}3\text{ km}^2 = 0{,}3 \cdot 100\text{ ha}'
-    op: 'Przesuwamy przecinek o $2$ miejsca w prawo'
-    why: 'Jeden schodek w prawo na drabince oznacza mnożenie przez $100$.'
-  - eq: '30\text{ ha}'
-  - label: 'Przykład 5 – $3500\text{ cm}^2$ na metry kwadratowe'
-    eq: '3500\text{ cm}^2 = 3500 : 10\,000\text{ m}^2'
-    op: 'Przesuwamy przecinek o $4$ miejsca w lewo'
-    why: 'Z centymetrów kwadratowych na metry kwadratowe idziemy o $2$ schodki w lewo, więc dzielimy przez $10\,000$.'
-  - eq: '0{,}35\text{ m}^2'
+parts:
+  - label: '$2{,}5\text{ ha}$ na ary'
+    idea: 'Z hektarów na ary to $1$ schodek w prawo – mnożymy przez $100$, czyli przesuwamy przecinek o $2$ miejsca w prawo.'
+    steps:
+      - eq: '2{,}5\text{ ha} = 2{,}5 \cdot 100\text{ a}'
+    final: '2{,}5\text{ ha} = 250\text{ a}'
+  - label: '$2{,}5\text{ ha}$ na metry kwadratowe'
+    idea: 'Z hektarów na metry kwadratowe to $2$ schodki w prawo – mnożymy przez $10\,000$, czyli przesuwamy przecinek o $4$ miejsca w prawo.'
+    steps:
+      - eq: '2{,}5\text{ ha} = 2{,}5 \cdot 10\,000\text{ m}^2'
+    final: '2{,}5\text{ ha} = 25\,000\text{ m}^2'
+  - label: '$450\text{ m}^2$ na ary'
+    idea: 'Z metrów kwadratowych na ary to $1$ schodek w lewo – dzielimy przez $100$, czyli przesuwamy przecinek o $2$ miejsca w lewo.'
+    steps:
+      - eq: '450\text{ m}^2 = (450 : 100)\text{ a}'
+    final: '450\text{ m}^2 = 4{,}5\text{ a}'
+  - label: '$0{,}3\text{ km}^2$ na hektary'
+    idea: 'Z kilometrów kwadratowych na hektary to $1$ schodek w prawo – mnożymy przez $100$.'
+    steps:
+      - eq: '0{,}3\text{ km}^2 = 0{,}3 \cdot 100\text{ ha}'
+    final: '0{,}3\text{ km}^2 = 30\text{ ha}'
+  - label: '$3500\text{ cm}^2$ na metry kwadratowe'
+    idea: 'Z centymetrów kwadratowych na metry kwadratowe to $2$ schodki w lewo – dzielimy przez $10\,000$, czyli przesuwamy przecinek o $4$ miejsca w lewo.'
+    steps:
+      - eq: '3500\text{ cm}^2 = (3500 : 10\,000)\text{ m}^2'
+    final: '3500\text{ cm}^2 = 0{,}35\text{ m}^2'
 ```
 
 ## Poukładaj i połącz jednostki
@@ -304,21 +304,35 @@ prompt: |
   d) $25\,000\text{ m}^2$ na hektary,
   e) $0{,}08\text{ km}^2$ na hektary.
 hint: 'Korzystaj z drabinki $\text{km}^2 \to \text{ha} \to \text{a} \to \text{m}^2 \to \text{dm}^2 \to \text{cm}^2 \to \text{mm}^2$. Każdy schodek to przesunięcie przecinka o $2$ miejsca!'
-steps:
-  - label: 'Podpunkt a) – $6\text{ ha}$ na ary i metry kwadratowe'
-    eq: '6 \cdot 100 = 600\text{ a}'
-    op: 'Przechodzimy o kolejny schodek w prawo (z arów na metry kwadratowe)'
-    why: 'Każdy ar ma $100\text{ m}^2$, czyli $1\text{ ha} = 10\,000\text{ m}^2$.'
-  - eq: '6 \cdot 10\,000 = 60\,000\text{ m}^2'
-  - label: 'Podpunkt b) – $850\text{ m}^2$ na ary ($1$ schodek w lewo)'
-    eq: '850 : 100 = 8{,}5\text{ a}'
-  - label: 'Podpunkt c) – $4{,}2\text{ dm}^2$ na $\text{cm}^2$ ($1$ schodek w prawo)'
-    eq: '4{,}2 \cdot 100 = 420\text{ cm}^2'
-  - label: 'Podpunkt d) – $25\,000\text{ m}^2$ na hektary ($2$ schodki w lewo)'
-    eq: '25\,000 : 10\,000 = 2{,}5\text{ ha}'
-  - label: 'Podpunkt e) – $0{,}08\text{ km}^2$ na hektary ($1$ schodek w prawo)'
-    eq: '0{,}08 \cdot 100 = 8\text{ ha}'
-result: 'Wyniki: a) **$600\text{ a}$** i **$60\,000\text{ m}^2$**, b) **$8{,}5\text{ a}$**, c) **$420\text{ cm}^2$**, d) **$2{,}5\text{ ha}$**, e) **$8\text{ ha}$**.'
+parts:
+  - label: 'a) $6\text{ ha}$ na ary i na metry kwadratowe'
+    idea: 'Z hektarów na ary to $1$ schodek w prawo (razy $100$), a na metry kwadratowe – jeszcze jeden schodek (razem razy $10\,000$).'
+    steps:
+      - eq: '6 \cdot 100 = 600\text{ a}'
+        op: 'Jeszcze jeden schodek w prawo – na metry kwadratowe'
+        why: 'Każdy ar ma $100\text{ m}^2$, więc hektar ma $100 \cdot 100\text{ m}^2$, czyli $1\text{ ha} = 10\,000\text{ m}^2$.'
+      - eq: '6 \cdot 10\,000 = 60\,000\text{ m}^2'
+    final: '6\text{ ha} = 600\text{ a} = 60\,000\text{ m}^2'
+  - label: 'b) $850\text{ m}^2$ na ary'
+    idea: '$1$ schodek w lewo – dzielimy przez $100$.'
+    steps:
+      - eq: '850 : 100 = 8{,}5\text{ a}'
+    final: '850\text{ m}^2 = 8{,}5\text{ a}'
+  - label: 'c) $4{,}2\text{ dm}^2$ na centymetry kwadratowe'
+    idea: '$1$ schodek w prawo – mnożymy przez $100$.'
+    steps:
+      - eq: '4{,}2 \cdot 100 = 420\text{ cm}^2'
+    final: '4{,}2\text{ dm}^2 = 420\text{ cm}^2'
+  - label: 'd) $25\,000\text{ m}^2$ na hektary'
+    idea: '$2$ schodki w lewo (przez ary) – dzielimy przez $10\,000$.'
+    steps:
+      - eq: '25\,000 : 10\,000 = 2{,}5\text{ ha}'
+    final: '25\,000\text{ m}^2 = 2{,}5\text{ ha}'
+  - label: 'e) $0{,}08\text{ km}^2$ na hektary'
+    idea: '$1$ schodek w prawo – mnożymy przez $100$.'
+    steps:
+      - eq: '0{,}08 \cdot 100 = 8\text{ ha}'
+    final: '0{,}08\text{ km}^2 = 8\text{ ha}'
 ```
 
 ```reveal
@@ -326,23 +340,17 @@ title: Zadanie 2 – pole uprawne w kształcie trapezu
 prompt: |
   Pole uprawne obok sadu dziadków Hani i Stasia ma kształt trapezu o równoległych podstawach długości $300\text{ m}$ i $200\text{ m}$ oraz wysokości $120\text{ m}$. Jaką powierzchnię ma to pole w arach, a jaką w hektarach?
 hint: 'Najpierw policz pole trapezu w metrach kwadratowych ($P = \frac{(a + b) \cdot h}{2}$), a potem podziel wynik przez $100$ (ary) i przez $10\,000$ (hektary).'
+idea: 'Najpierw policz pole trapezu w metrach kwadratowych, a potem zamień je na ary i na hektary – każdy schodek w lewo na drabince to dzielenie przez $100$.'
 steps:
-  - label: 'Krok 1 – Podstawiamy wymiary do wzoru na pole trapezu'
-    eq: 'P = \frac{(300 + 200) \cdot 120}{2}'
+  - eq: 'P = \frac{(300 + 200) \cdot 120}{2}'
     op: 'Dodajemy podstawy w nawiasie i dzielimy $120$ przez $2$'
-    why: 'Suma podstaw daje okrągłe $500$, a skrócenie $120 : 2 = 60$ ułatwi mnożenie.'
-  - eq: 'P = 500 \cdot 60'
-    op: 'Obliczamy iloczyn'
-    why: 'Mnożymy $5 \cdot 6 = 30$ i dopisujemy trzy zera.'
-  - eq: 'P = 30\,000\text{ m}^2'
-    op: 'Zamieniamy metry kwadratowe na ary (dzielimy przez $100$)'
-    why: 'Przechodzimy o $1$ schodek w lewo na drabince, ponieważ $1\text{ a} = 100\text{ m}^2$.'
-  - label: 'Krok 2 – Zamiana na ary'
-    eq: '30\,000 : 100 = 300\text{ a}'
-    op: 'Zamieniamy ary na hektary (dzielimy przez $100$)'
-    why: 'Przechodzimy o kolejny schodek w lewo, bo $1\text{ ha} = 100\text{ a}$.'
-  - label: 'Krok 3 – Zamiana na hektary'
-    eq: '300 : 100 = 3\text{ ha}'
+    why: 'Suma podstaw daje okrągłe $500$, a połowa ze $120$ to $60$ – zamiast dzielić duży iloczyn, mnożymy wygodne $500 \cdot 60$.'
+  - eq: 'P = 500 \cdot 60 = 30\,000\text{ m}^2'
+    op: 'Na ary: $1$ schodek w lewo, bo $1\text{ a} = 100\text{ m}^2$'
+  - eq: '30\,000 : 100 = 300\text{ a}'
+    op: 'Na hektary: jeszcze $1$ schodek w lewo, bo $1\text{ ha} = 100\text{ a}$'
+  - eq: '300 : 100 = 3\text{ ha}'
+final: 'P = 30\,000\text{ m}^2 = 300\text{ a} = 3\text{ ha}'
 result: 'Pole uprawne ma powierzchnię **$300\text{ a}$**, czyli dokładnie **$3\text{ ha}$**.'
 ```
 
@@ -351,29 +359,27 @@ title: Zadanie 3 – ile płytek na podłogę w kuchni?
 prompt: |
   Podłoga w kuchni ma kształt prostokąta o wymiarach $4\text{ m}$ na $3\text{ m}$. Tata chce ją wyłożyć kwadratowymi płytkami o boku $20\text{ cm}$. Ile co najmniej takich płytek trzeba kupić?
 hint: 'Oblicz pole podłogi w $\text{cm}^2$ (pamiętając, że $1\text{ m}^2 = 10\,000\text{ cm}^2$!) i podziel przez pole jednej płytki ($20 \cdot 20\text{ cm}^2$). Możesz też sprawdzić inaczej: ile płytek zmieści się wzdłuż $4\text{ m}$, a ile wzdłuż $3\text{ m}$!'
-steps:
-  - label: 'Sposób 1, krok 1 – Pole podłogi w $\text{m}^2$'
-    eq: '4\text{ m} \cdot 3\text{ m} = 12\text{ m}^2'
-    op: 'Zamieniamy metry kwadratowe na $\text{cm}^2$ (mnożymy przez $10\,000$)'
-    why: 'Wymiary płytki są w centymetrach, więc pole podłogi też wyrażamy w centymetrach kwadratowych.'
-  - eq: '12 \cdot 10\,000\text{ cm}^2 = 120\,000\text{ cm}^2'
-    op: 'Obliczamy pole jednej kwadratowej płytki'
-    why: 'Kwadrat o boku $20\text{ cm}$ ma pole $20\text{ cm} \cdot 20\text{ cm}$.'
-  - label: 'Sposób 1, krok 2 – Pole jednej płytki'
-    eq: '20\text{ cm} \cdot 20\text{ cm} = 400\text{ cm}^2'
-    op: 'Dzielimy pole podłogi przez pole jednej płytki'
-    why: 'Sprawdzamy, ile pól po $400\text{ cm}^2$ zmieści się w $120\,000\text{ cm}^2$.'
-  - label: 'Sposób 1, krok 3 – Liczba płytek'
-    eq: '120\,000 : 400 = 1200 : 4'
-    op: 'Wykonujemy skrócone dzielenie'
-    why: 'Po skreśleniu dwóch zer w obu liczbach łatwiej podzielić $1200$ przez $4$.'
-  - eq: '300'
-  - label: 'Sposób 2 (sprawdzenie rzędami) – Liczba płytek wzdłuż obu boków'
-    eq: '400 : 20 = 20 \quad \text{oraz} \quad 300 : 20 = 15'
-    note: 'Wzdłuż $4\text{ m} = 400\text{ cm}$ wchodzi $20$ płytek, a wzdłuż $3\text{ m} = 300\text{ cm}$ wchodzi $15$ płytek.'
-    op: 'Mnożymy liczbę płytek w rzędzie przez liczbę rzędów'
-    why: 'Prostokątny układ płytek tworzy siatkę $20$ na $15$.'
-  - eq: '20 \cdot 15 = 300'
+parts:
+  - label: 'Sposób 1 – porównujemy pola'
+    idea: 'Policz pole podłogi w $\text{cm}^2$ (bo płytka ma wymiary w centymetrach) i sprawdź, ile razy zmieści się w nim pole jednej płytki.'
+    steps:
+      - text: 'Pole podłogi:'
+        eq: '4\text{ m} \cdot 3\text{ m} = 12\text{ m}^2'
+        op: 'Zamieniamy na $\text{cm}^2$ – mnożymy przez $10\,000$'
+      - eq: '12 \cdot 10\,000\text{ cm}^2 = 120\,000\text{ cm}^2'
+      - text: 'Pole jednej płytki:'
+        eq: '20\text{ cm} \cdot 20\text{ cm} = 400\text{ cm}^2'
+        op: 'Dzielimy pole podłogi przez pole płytki'
+      - eq: '120\,000 : 400 = 1200 : 4 = 300'
+        note: 'Skreślamy po dwa zera w obu liczbach – iloraz się nie zmienia, a łatwiej podzielić $1200$ przez $4$.'
+    final: '120\,000\text{ cm}^2 : 400\text{ cm}^2 = 300'
+  - label: 'Sposób 2 – rzędy płytek (sprawdzenie)'
+    idea: 'Policz, ile płytek zmieści się wzdłuż każdego boku, i pomnóż – płytki ułożą się w prostokątną siatkę.'
+    steps:
+      - eq: '400 : 20 = 20 \quad \text{oraz} \quad 300 : 20 = 15'
+        note: 'Wzdłuż $4\text{ m} = 400\text{ cm}$ wchodzi $20$ płytek, a wzdłuż $3\text{ m} = 300\text{ cm}$ wchodzi $15$ płytek.'
+        op: 'Mnożymy liczbę płytek w rzędzie przez liczbę rzędów'
+    final: '20 \cdot 15 = 300'
 result: 'Trzeba kupić co najmniej **$300$ płytek** – oba sposoby dają dokładnie ten sam wynik!'
 ```
 

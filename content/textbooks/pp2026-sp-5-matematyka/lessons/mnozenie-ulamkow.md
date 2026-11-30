@@ -18,17 +18,16 @@ Mnożenie przez liczbę naturalną to po prostu skrócony zapis powtarzanego dod
 
 ```derivation
 title: Trzy kubki kakao – ułamek razy liczba naturalna
+task: '3 \cdot \frac{2}{5}'
+idea: 'Mnożenie przez $3$ to dodanie trzech takich samych porcji. Wszystkie porcje to piąte części litra, więc dodajemy liczniki, a mianownik zostaje.'
 steps:
-  - label: 'Krok 1 – Zapisujemy mnożenie jako dodawanie trzech porcji'
-    eq: '3 \cdot \frac{2}{5} = \frac{2}{5} + \frac{2}{5} + \frac{2}{5}'
+  - eq: '3 \cdot \frac{2}{5} = \frac{2}{5} + \frac{2}{5} + \frac{2}{5}'
     op: 'Dodajemy liczniki, a mianownik $5$ przepisujemy bez zmian'
-    why: 'Wszystkie porcje to piąte części litra, więc zmienia się tylko ich liczba.'
-  - label: 'Krok 2 – Mnożymy liczbę naturalną z licznikiem'
-    eq: '\frac{3 \cdot 2}{5} = \frac{6}{5}'
+  - eq: '\frac{3 \cdot 2}{5} = \frac{6}{5}'
     op: 'Wyłączamy całość z ułamka niewłaściwego'
     why: 'W sześciu piątych mieści się jeden pełny litr ($\frac{5}{5}$) i zostaje $\frac{1}{5}$ litra.'
-  - label: 'Krok 3 – Wynik w postaci liczby mieszanej'
-    eq: '\frac{6}{5} = 1\frac{1}{5}'
+  - eq: '\frac{6}{5} = 1\frac{1}{5}'
+final: '3 \cdot \frac{2}{5} = 1\frac{1}{5}'
 result: 'Zosia przygotowała łącznie **$1\frac{1}{5}$ litra** kakao.'
 ```
 
@@ -132,20 +131,15 @@ Spójrz na iloczyn $\frac{8}{15} \cdot \frac{5}{12}$. Gdyby od razu pomnożyć g
 Ponieważ mnożenie jest **przemienne**, w zapisie $\frac{8 \cdot 5}{15 \cdot 12}$ możesz zamienić czynniki w mianowniku miejscami: $\frac{8 \cdot 5}{12 \cdot 15} = \frac{8}{12} \cdot \frac{5}{15}$. A teraz każdy ułamek skracasz osobno! W praktyce nawet nie przepisujemy czynników – po prostu **skracamy dowolny licznik z dowolnym mianownikiem** jeszcze przed mnożeniem (czyli w pionie lub „na krzyż”!).
 
 ```derivation
-title: Przykład 1 – Skracanie przed mnożeniem
-intro: 'Obliczamy $\frac{8}{15} \cdot \frac{5}{12}$, skracając liczby jeszcze przed mnożeniem.'
+title: Przykład 1 – skracanie przed mnożeniem
+task: '\frac{8}{15} \cdot \frac{5}{12}'
+idea: 'Skróć liczby jeszcze przed mnożeniem, na krzyż: $8$ i $12$ przez $4$ (zostają $2$ i $3$), a $5$ i $15$ przez $5$ (zostają $1$ i $3$). Wtedy mnożysz malutkie liczby zamiast liczyć $\frac{40}{180}$.'
 steps:
-  - label: 'Krok 1 – Szukamy par do skrócenia na krzyż'
-    eq: '\frac{8}{15} \cdot \frac{5}{12}'
-    op: 'Dzielimy $8$ i $12$ przez $4$ (zostają $2$ i $3$) oraz $5$ i $15$ przez $5$ (zostają $1$ i $3$)'
-    why: 'Skracanie przed mnożeniem pozwala pracować na malutkich liczbach zamiast na $\frac{40}{180}$.'
-  - label: 'Krok 2 – Zapisujemy skrócony iloczyn'
-    eq: '\frac{2}{3} \cdot \frac{1}{3}'
+  - eq: '\frac{8}{15} \cdot \frac{5}{12} = \frac{2}{3} \cdot \frac{1}{3}'
     op: 'Mnożymy licznik przez licznik i mianownik przez mianownik'
     why: 'Nie ma już wspólnych dzielników, więc mnożenie da od razu postać nieskracalną.'
-  - label: 'Krok 3 – Wynik końcowy'
-    eq: '\frac{2 \cdot 1}{3 \cdot 3} = \frac{2}{9}'
-result: 'Krótko, czysto i od razu nieskracalnie: **$\frac{2}{9}$**!'
+  - eq: '\frac{2 \cdot 1}{3 \cdot 3} = \frac{2}{9}'
+final: '\frac{8}{15} \cdot \frac{5}{12} = \frac{2}{9}'
 ```
 
 ## Mnożenie liczb mieszanych
@@ -153,20 +147,17 @@ result: 'Krótko, czysto i od razu nieskracalnie: **$\frac{2}{9}$**!'
 A jak pomnożyć $2\frac{1}{2} \cdot 1\frac{1}{3}$? Tu obowiązuje jedna żelazna zasada: **przed mnożeniem ZAWSZE zamieniamy liczby mieszane na ułamki niewłaściwe!**
 
 ```derivation
-title: Przykład 2 – Mnożenie liczb mieszanych
+title: Przykład 2 – mnożenie liczb mieszanych
+task: '2\frac{1}{2} \cdot 1\frac{1}{3}'
+idea: 'Najpierw zamień liczby mieszane na ułamki niewłaściwe: $2\frac{1}{2} = \frac{5}{2}$ i $1\frac{1}{3} = \frac{4}{3}$. Potem sprawdź, czy coś da się skrócić przed mnożeniem.'
 steps:
-  - label: 'Krok 1 – Zamieniamy obie liczby mieszane na ułamki niewłaściwe'
-    text: 'Zamieniamy $2\frac{1}{2} = \frac{5}{2}$ oraz $1\frac{1}{3} = \frac{4}{3}$.'
-    eq: '2\frac{1}{2} \cdot 1\frac{1}{3} = \frac{5}{2} \cdot \frac{4}{3}'
+  - eq: '2\frac{1}{2} \cdot 1\frac{1}{3} = \frac{5}{2} \cdot \frac{4}{3}'
     op: 'Skracamy $4$ i $2$ przez $2$ (zostają $2$ i $1$)'
-    why: 'Zawsze sprawdzamy skracanie przed mnożeniem – tutaj $4$ w liczniku i $2$ w mianowniku dzielą się przez $2$.'
-  - label: 'Krok 2 – Mnożymy po skróceniu'
-    eq: '\frac{5 \cdot 2}{1 \cdot 3} = \frac{10}{3}'
+  - eq: '\frac{5 \cdot 2}{1 \cdot 3} = \frac{10}{3}'
     op: 'Wyłączamy całości z ułamka niewłaściwego'
     why: 'W dziesięciu trzecich mieszczą się $3$ całe jedynki ($\frac{9}{3}$) i zostaje $\frac{1}{3}$.'
-  - label: 'Krok 3 – Zapis w postaci liczby mieszanej'
-    eq: '\frac{10}{3} = 3\frac{1}{3}'
-result: 'Wynik mnożenia to **$3\frac{1}{3}$**.'
+  - eq: '\frac{10}{3} = 3\frac{1}{3}'
+final: '2\frac{1}{2} \cdot 1\frac{1}{3} = 3\frac{1}{3}'
 ```
 
 Liczby mieszane też da się pokazać na siatce – wtedy prostokąt jest większy niż jeden kwadrat.
@@ -347,48 +338,52 @@ prompt: |-
   c) $2\frac{2}{5} \cdot 1\frac{7}{8}$  
   d) $\frac{3}{4} \cdot \frac{8}{9} \cdot \frac{3}{2}$
 hint: 'W podpunkcie d) możesz skracać dowolny z trzech liczników z dowolnym z trzech mianowników!'
-steps:
-  - label: 'Podpunkt a) – Skracamy na krzyż przed mnożeniem'
-    eq: '\frac{9}{14} \cdot \frac{7}{12}'
-    op: 'Dzielimy $9$ i $12$ przez $3$ ($3$ i $4$) oraz $7$ i $14$ przez $7$ ($1$ i $2$)'
-    why: 'Po skróceniu dostajemy od razu najmniejsze możliwe liczby do pomnożenia.'
-  - eq: '\frac{3 \cdot 1}{2 \cdot 4} = \frac{3}{8}'
-  - label: 'Podpunkt b) – Skracamy $15$ i $25$ przez $5$'
-    eq: '15 \cdot \frac{4}{25} = \frac{3 \cdot 4}{5}'
-    op: 'Mnożymy licznik i wyłączamy całości'
-    why: 'Iloczyn $3 \cdot 4 = 12$ daje ułamek niewłaściwy $\frac{12}{5}$, więc wyłączamy $2$ całości.'
-  - eq: '\frac{12}{5} = 2\frac{2}{5}'
-  - label: 'Podpunkt c) – Zamieniamy liczby mieszane na ułamki niewłaściwe'
-    eq: '2\frac{2}{5} \cdot 1\frac{7}{8} = \frac{12}{5} \cdot \frac{15}{8}'
-    op: 'Skracamy $12$ z $8$ przez $4$ ($3$ i $2$) oraz $15$ z $5$ przez $5$ ($3$ i $1$)'
-    why: 'Zamiast mnożyć duże liczby $12 \cdot 15$, skracamy je na krzyż.'
-  - eq: '\frac{3 \cdot 3}{1 \cdot 2} = \frac{9}{2}'
-    op: 'Wyłączamy całości z ułamka niewłaściwego'
-    why: 'W dziewięciu połówkach mieszczą się $4$ całości i zostaje $\frac{1}{2}$.'
-  - eq: '\frac{9}{2} = 4\frac{1}{2}'
-  - label: 'Podpunkt d) – Skracamy w iloczynie trzech ułamków'
-    eq: '\frac{3}{4} \cdot \frac{8}{9} \cdot \frac{3}{2}'
-    op: 'Skracamy $3 \cdot 3 = 9$ z $9$ w mianowniku oraz $8$ z $4 \cdot 2 = 8$'
-    why: 'W liczniku i w mianowniku stoją dokładnie te same iloczyny ($72$ na górze i $72$ na dole).'
-  - eq: '\frac{1 \cdot 1 \cdot 1}{1 \cdot 1 \cdot 1} = 1'
-result: 'Wyniki: a) **$\frac{3}{8}$**, b) **$2\frac{2}{5}$**, c) **$4\frac{1}{2}$**, d) **$1$**.'
+parts:
+  - label: 'a)'
+    task: '\frac{9}{14} \cdot \frac{7}{12}'
+    idea: 'Skracamy na krzyż: $9$ i $12$ przez $3$ (zostają $3$ i $4$), a $7$ i $14$ przez $7$ (zostają $1$ i $2$).'
+    steps:
+      - eq: '\frac{3 \cdot 1}{2 \cdot 4} = \frac{3}{8}'
+    final: '\frac{9}{14} \cdot \frac{7}{12} = \frac{3}{8}'
+  - label: 'b)'
+    task: '15 \cdot \frac{4}{25}'
+    idea: 'Skracamy $15$ i $25$ przez $5$ – zostają $3$ i $5$.'
+    steps:
+      - eq: '15 \cdot \frac{4}{25} = \frac{3 \cdot 4}{5}'
+        op: 'Mnożymy licznik i wyłączamy całości'
+      - eq: '\frac{12}{5} = 2\frac{2}{5}'
+    final: '15 \cdot \frac{4}{25} = 2\frac{2}{5}'
+  - label: 'c)'
+    task: '2\frac{2}{5} \cdot 1\frac{7}{8}'
+    idea: 'Zamień liczby mieszane na ułamki niewłaściwe, a potem skróć na krzyż – zamiast mnożyć duże liczby $12 \cdot 15$.'
+    steps:
+      - eq: '2\frac{2}{5} \cdot 1\frac{7}{8} = \frac{12}{5} \cdot \frac{15}{8}'
+        op: 'Skracamy $12$ z $8$ przez $4$ ($3$ i $2$) oraz $15$ z $5$ przez $5$ ($3$ i $1$)'
+      - eq: '\frac{3 \cdot 3}{1 \cdot 2} = \frac{9}{2}'
+        op: 'Wyłączamy całości z ułamka niewłaściwego'
+      - eq: '\frac{9}{2} = 4\frac{1}{2}'
+    final: '2\frac{2}{5} \cdot 1\frac{7}{8} = 4\frac{1}{2}'
+  - label: 'd)'
+    task: '\frac{3}{4} \cdot \frac{8}{9} \cdot \frac{3}{2}'
+    idea: 'Przy trzech ułamkach skracamy dowolny licznik z dowolnym mianownikiem: $3 \cdot 3 = 9$ z $9$ w mianowniku, a $8$ z $4 \cdot 2 = 8$.'
+    steps:
+      - eq: '\frac{1 \cdot 1 \cdot 1}{1 \cdot 1 \cdot 1} = 1'
+        note: 'Wszystko się skróciło, bo w liczniku i w mianowniku stoją te same iloczyny: $72$ na górze i $72$ na dole.'
+    final: '\frac{3}{4} \cdot \frac{8}{9} \cdot \frac{3}{2} = 1'
 ```
 
 ```reveal
 title: Zadanie 2 – pole prostokątnego ogródka
 prompt: 'Prostokątna grządka ma długość $3\frac{1}{2}\text{ m}$ i szerokość $2\frac{2}{7}\text{ m}$. Oblicz jej pole w metrach kwadratowych.'
 hint: 'Pole prostokąta to iloczyn długości jego boków. Zamień obie liczby mieszane na ułamki niewłaściwe i poszukaj skracania!'
+idea: 'Pole prostokąta to iloczyn długości boków. Przed mnożeniem zamień liczby mieszane na ułamki niewłaściwe ($3\frac{1}{2} = \frac{7}{2}$ i $2\frac{2}{7} = \frac{16}{7}$) i poszukaj skracania.'
 steps:
-  - label: 'Krok 1 – Zapisujemy wzór na pole prostokąta'
-    eq: 'P = 3\frac{1}{2} \cdot 2\frac{2}{7}'
-    op: 'Zamieniamy obie liczby mieszane na ułamki niewłaściwe'
-    why: 'Przed mnożeniem liczb mieszanych zawsze przechodzimy na ułamki niewłaściwe ($3\frac{1}{2} = \frac{7}{2}$ i $2\frac{2}{7} = \frac{16}{7}$).'
-  - label: 'Krok 2 – Mnożenie ułamków niewłaściwych'
-    eq: 'P = \frac{7}{2} \cdot \frac{16}{7}'
+  - eq: 'P = 3\frac{1}{2} \cdot 2\frac{2}{7}'
+    op: 'Zamieniamy liczby mieszane na ułamki niewłaściwe'
+  - eq: 'P = \frac{7}{2} \cdot \frac{16}{7}'
     op: 'Skracamy siódemki przez $7$ oraz $16$ i $2$ przez $2$'
-    why: 'Wszystko pięknie się skraca na krzyż i mianowniki znikają!'
-  - label: 'Krok 3 – Obliczamy pole'
-    eq: 'P = \frac{1 \cdot 8}{1 \cdot 1} = 8'
+  - eq: 'P = \frac{1 \cdot 8}{1 \cdot 1} = 8'
+final: 'P = 3\frac{1}{2}\text{ m} \cdot 2\frac{2}{7}\text{ m} = 8\text{ m}^2'
 result: 'Pole prostokątnej grządki wynosi dokładnie **$8\text{ m}^2$**.'
 ```
 
@@ -396,17 +391,19 @@ result: 'Pole prostokątnej grządki wynosi dokładnie **$8\text{ m}^2$**.'
 title: Zadanie 3 – czy mnożenie zawsze powiększa?
 prompt: 'W młodszych klasach mnożenie kojarzyło się z tym, że wynik rośnie. Sprawdź oba iloczyny: $6 \cdot \frac{1}{2}$ oraz $6 \cdot 1\frac{1}{2}$. Kiedy pomnożenie liczby dodatniej przez ułamek daje wynik **mniejszy** od tej liczby, a kiedy **większy**?'
 hint: 'Porównaj ułamek, przez który mnożysz, z liczbą $1$.'
-steps:
-  - label: 'Iloczyn 1 – Mnożenie przez ułamek mniejszy od $1$'
-    eq: '6 \cdot \frac{1}{2} = 3'
-    note: 'Wynik $3$ jest **mniejszy** od $6$, ponieważ bierzemy tylko połowę szóstki.'
-  - label: 'Iloczyn 2 – Mnożenie przez liczbę większą od $1$'
-    text: 'Zamieniamy $1\frac{1}{2}$ na ułamek niewłaściwy $\frac{3}{2}$.'
-    eq: '6 \cdot 1\frac{1}{2} = 6 \cdot \frac{3}{2}'
-    op: 'Skracamy $6$ i $2$ przez $2$, a potem mnożymy $3 \cdot 3$'
-    why: 'Po skróceniu mianownik znika i zostaje proste mnożenie liczb naturalnych.'
-  - eq: '3 \cdot 3 = 9'
-    note: 'Wynik $9$ jest **większy** od $6$, bo bierzemy całą szóstkę i jeszcze jej połowę!'
+parts:
+  - label: 'Przez ułamek mniejszy od $1$'
+    task: '6 \cdot \frac{1}{2}'
+    idea: 'Pomnożyć przez $\frac{1}{2}$ to wziąć tylko połowę szóstki – wynik jest **mniejszy** od $6$.'
+    final: '6 \cdot \frac{1}{2} = 3'
+  - label: 'Przez liczbę większą od $1$'
+    task: '6 \cdot 1\frac{1}{2}'
+    idea: 'Bierzemy całą szóstkę i jeszcze jej połowę – wynik jest **większy** od $6$. Zamieniamy $1\frac{1}{2}$ na ułamek niewłaściwy $\frac{3}{2}$.'
+    steps:
+      - eq: '6 \cdot 1\frac{1}{2} = 6 \cdot \frac{3}{2}'
+        op: 'Skracamy $6$ i $2$ przez $2$, a potem mnożymy'
+      - eq: '3 \cdot 3 = 9'
+    final: '6 \cdot 1\frac{1}{2} = 9'
 result: 'Gdy mnożymy liczbę dodatnią przez **ułamek właściwy** (mniejszy od $1$), wynik jest **mniejszy**. Gdy mnożymy przez liczbę **większą od $1$**, wynik jest **większy**.'
 ```
 

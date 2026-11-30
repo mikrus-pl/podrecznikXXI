@@ -198,17 +198,16 @@ Jak obliczyć długość całej łamanej? Wystarczy dodać długości wszystkich
 title: Zadanie 1 – znów złamana linijka
 prompt: 'Filip przyłożył patyczek do ułamanej linijki. Jeden koniec patyczka leży przy kresce 2 cm 5 mm, a drugi przy kresce 9 cm 8 mm. Jaką długość ma patyczek?'
 hint: 'Zamień oba odczyty na milimetry albo odejmij osobno centymetry i milimetry.'
+idea: 'Zamień oba odczyty na milimetry. Długość patyczka to różnica między jego końcem a początkiem.'
 steps:
-  - label: 'Krok 1 – Zamiana obu odczytów na milimetry'
-    eq: '2\text{ cm } 5\text{ mm} = 25\text{ mm} \qquad \text{oraz} \qquad 9\text{ cm } 8\text{ mm} = 98\text{ mm}'
+  - eq: '2\text{ cm } 5\text{ mm} = 25\text{ mm}'
+  - eq: '9\text{ cm } 8\text{ mm} = 98\text{ mm}'
     op: 'Odejmujemy mniejszy odczyt od większego'
-    why: 'Gdy oba odczyty są w tej samej jednostce (milimetrach), długość patyczka to różnica między jego końcem a początkiem.'
-  - label: 'Krok 2 – Obliczenie różnicy'
-    eq: '98\text{ mm} - 25\text{ mm} = 73\text{ mm}'
-    op: 'Zamieniamy wynik na centymetry i milimetry'
+  - eq: '98\text{ mm} - 25\text{ mm} = 73\text{ mm}'
+    op: 'Zamieniamy na centymetry i milimetry'
     why: 'Każde $10\text{ mm}$ to $1\text{ cm}$, więc w $73\text{ mm}$ mieści się $7$ pełnych centymetrów i zostają $3\text{ mm}$.'
-  - label: 'Krok 3 – Zapis w centymetrach i milimetrach'
-    eq: '73\text{ mm} = 7\text{ cm } 3\text{ mm}'
+  - eq: '73\text{ mm} = 7\text{ cm } 3\text{ mm}'
+final: '9\text{ cm } 8\text{ mm} - 2\text{ cm } 5\text{ mm} = 7\text{ cm } 3\text{ mm}'
 result: 'Patyczek ma długość **$73\text{ mm}$**, czyli **$7\text{ cm } 3\text{ mm}$**.'
 ```
 
@@ -216,14 +215,12 @@ result: 'Patyczek ma długość **$73\text{ mm}$**, czyli **$7\text{ cm } 3\text
 title: Zadanie 2 – liczymy po kratkach
 prompt: 'Lena narysowała w zeszycie w kratkę poziomy odcinek zajmujący dokładnie 11 kratek. Ile wynosi jego długość w milimetrach oraz w centymetrach i milimetrach?'
 hint: 'Jedna kratka w zeszycie ma szerokość 5 mm.'
+idea: 'Jedna kratka ma $5\text{ mm}$, więc pomnóż liczbę kratek przez $5\text{ mm}$. Potem wydziel pełne centymetry – każde $10\text{ mm}$ to $1\text{ cm}$.'
 steps:
-  - label: 'Krok 1 – Długość odcinka w milimetrach'
-    text: 'Jedna kratka ma długość $5\text{ mm}$, więc mnożymy liczbę kratek przez $5\text{ mm}$:'
-    eq: '11 \cdot 5\text{ mm} = 55\text{ mm}'
-    op: 'Zamieniamy milimetry na centymetry i milimetry'
-    why: 'Ponieważ $10\text{ mm} = 1\text{ cm}$, z $55\text{ mm}$ wydzielamy $50\text{ mm} = 5\text{ cm}$ i dopisujemy pozostałe $5\text{ mm}$.'
-  - label: 'Krok 2 – Zapis w centymetrach i milimetrach'
-    eq: '55\text{ mm} = 5\text{ cm } 5\text{ mm}'
+  - eq: '11 \cdot 5\text{ mm} = 55\text{ mm}'
+    op: 'Zamieniamy na centymetry i milimetry'
+    why: 'Z $55\text{ mm}$ wydzielamy $50\text{ mm} = 5\text{ cm}$ i zostaje $5\text{ mm}$.'
+final: '55\text{ mm} = 5\text{ cm } 5\text{ mm}'
 result: 'Odcinek ma długość **$55\text{ mm}$**, czyli **$5\text{ cm } 5\text{ mm}$**.'
 ```
 
@@ -231,22 +228,15 @@ result: 'Odcinek ma długość **$55\text{ mm}$**, czyli **$5\text{ cm } 5\text{
 title: Zadanie 3 – długość łamanej
 prompt: 'Łamana składa się z trzech odcinków o długościach: $3\text{ cm } 5\text{ mm}$, $4\text{ cm}$ oraz $25\text{ mm}$. Oblicz całkowitą długość tej łamanej i wyraź ją w centymetrach oraz w decymetrach.'
 hint: 'Najwygodniej zamienić wszystkie trzy długości na milimetry i je dodać.'
+idea: 'Długości można dodać, gdy wszystkie są w tej samej jednostce. Zamień je na milimetry, dodaj, a wynik zamień na centymetry ($10\text{ mm} = 1\text{ cm}$) i decymetry ($10\text{ cm} = 1\text{ dm}$).'
 steps:
-  - label: 'Krok 1 – Zamiana długości na milimetry'
-    eq: '3\text{ cm } 5\text{ mm} = 35\text{ mm}, \qquad 4\text{ cm} = 40\text{ mm}'
+  - eq: '3\text{ cm } 5\text{ mm} = 35\text{ mm}'
+  - eq: '4\text{ cm} = 40\text{ mm}'
     note: 'Trzeci odcinek ($25\text{ mm}$) jest już podany w milimetrach.'
-    op: 'Dodajemy długości wszystkich trzech odcinków'
-    why: 'Wszystkie odcinki są już w tej samej jednostce, więc możemy dodać je do siebie.'
-  - label: 'Krok 2 – Suma długości odcinków'
-    eq: '35\text{ mm} + 40\text{ mm} + 25\text{ mm} = 100\text{ mm}'
-    op: 'Zamieniamy milimetry na centymetry'
-    why: 'Skoro $10\text{ mm} = 1\text{ cm}$, dzielimy $100$ przez $10$ i otrzymujemy $10\text{ cm}$.'
-  - label: 'Krok 3 – Zamiana na centymetry'
-    eq: '100\text{ mm} = 10\text{ cm}'
-    op: 'Zamieniamy centymetry na decymetry'
-    why: 'Jeden decymetr to dokładnie $10$ centymetrów ($1\text{ dm} = 10\text{ cm}$).'
-  - label: 'Krok 4 – Zamiana na decymetry'
-    eq: '10\text{ cm} = 1\text{ dm}'
+    op: 'Dodajemy wszystkie trzy odcinki'
+  - eq: '35\text{ mm} + 40\text{ mm} + 25\text{ mm} = 100\text{ mm}'
+    op: 'Zamieniamy na centymetry i decymetry'
+final: '100\text{ mm} = 10\text{ cm} = 1\text{ dm}'
 result: 'Całkowita długość łamanej wynosi **$10\text{ cm}$**, czyli dokładnie **$1\text{ dm}$**.'
 ```
 

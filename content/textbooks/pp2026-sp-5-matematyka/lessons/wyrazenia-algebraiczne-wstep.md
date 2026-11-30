@@ -173,22 +173,15 @@ Wzory w matematyce i przyrodzie to nic innego jak bardzo przydatne wyrażenia al
 Jak korzystać z dowolnego, nawet całkiem nowego wzoru? Na przykład w kuchni przelicznik wagi makaronu na liczbę osób bywa zapisywany jako $M = 80n + 40$ (w gramach, gdzie $n$ to liczba osób, a $40\text{ g}$ to porcja „na dokładkę”). Jeśli gotujesz obiad dla $n = 4$ osób, podstawiasz $4$ za $n$:
 
 ```derivation
-title: 'Przykład – Obliczanie ilości makaronu ze wzoru M = 80n + 40'
-intro: 'Sprawdźmy krok po kroku, ile gramów makaronu trzeba ugotować dla $n = 4$ osób.'
+title: Przykład – podstawiamy liczbę do wzoru
+task: 'M = 80n + 40, \quad n = 4'
+idea: 'Wstawiamy $4$ w miejsce $n$ i dopisujemy kropkę mnożenia – bez niej $80n$ zamieniłoby się w $804$. Potem liczymy w zwykłej kolejności: najpierw mnożenie, potem dodawanie.'
 steps:
-  - label: 'Krok 1 – Wzór wyjściowy'
-    eq: 'M = 80n + 40'
-    op: 'Podstawiamy $n = 4$ i przywracamy znak mnożenia'
-    why: 'Między dwiema liczbami zawsze piszemy kropkę mnożenia, żeby $80n$ nie zamieniło się w $804$.'
-  - label: 'Krok 2 – Podstawienie liczby'
-    eq: 'M = 80 \cdot 4 + 40'
-    op: 'Najpierw wykonujemy mnożenie $80 \cdot 4$'
-    why: 'Zgodnie z kolejnością działań mnożenie ma pierwszeństwo przed dodawaniem.'
+  - eq: 'M = 80 \cdot 4 + 40'
+    op: 'Najpierw mnożenie $80 \cdot 4$'
   - eq: 'M = 320 + 40'
-    op: 'Dodajemy porcję „na dokładkę” ($40\text{ g}$)'
-    why: 'Zostało już tylko końcowe dodawanie.'
-  - eq: 'M = 360\text{ g}'
-result: 'Dla $4$ osób potrzeba **$360\text{ g}$** makaronu.'
+    op: 'Dodajemy porcję „na dokładkę”'
+final: 'M = 360\text{ g}'
 ```
 
 Nie musisz zgadywać, jak działa wzór – wystarczy uważnie przeczytać, co oznacza każda litera, i podstawić liczby!
@@ -210,81 +203,58 @@ pairs:
 title: Zadanie 1 – wiek rodzeństwa Hani
 prompt: 'Hania ma $a$ lat. Jej starszy brat jest od niej o 4 lata starszy, a kuzynka ma dokładnie 2 razy mniej lat niż Hania. a) Zapisz za pomocą wyrażeń algebraicznych wiek brata i wiek kuzynki. b) Oblicz, ile lat ma brat i ile lat ma kuzynka, gdy Hania ma $a = 12$ lat.'
 hint: '„O 4 lata starszy” oznacza dodawanie, a „2 razy mniej” oznacza dzielenie przez 2.'
-steps:
-  - label: 'Podpunkt a) – Zapisujemy wyrażenia algebraiczne'
-    text: 'Starszy o $4$ lata to dodawanie $4$, a $2$ razy młodsza to dzielenie przez $2$:'
-    eq: '\text{brat: } a + 4 \qquad \text{kuzynka: } \frac{a}{2}'
-    op: 'Podstawiamy $a = 12$ do obu wyrażeń'
-    why: 'W podpunkcie b) znamy już konkretny wiek Hani ($12$ lat), więc możemy obliczyć wartości liczbowe.'
-  - label: 'Podpunkt b) – Wiek brata dla $a = 12$'
-    eq: '12 + 4 = 16'
-    op: 'Obliczamy wiek kuzynki dla $a = 12$'
-    why: 'Dzielimy wiek Hani przez $2$.'
-  - label: 'Wiek kuzynki dla $a = 12$'
-    eq: '12 : 2 = 6'
-result: 'Odpowiedź: a) brat: **$a + 4$**, kuzynka: **$a : 2$** (czyli **$\frac{a}{2}$**); b) brat ma **$16$ lat**, a kuzynka ma **$6$ lat**.'
+parts:
+  - label: 'a) Wyrażenia'
+    idea: '„O $4$ lata starszy” to dodawanie $4$, a „$2$ razy mniej” to dzielenie przez $2$.'
+    final: '\text{brat: } a + 4 \qquad \text{kuzynka: } \frac{a}{2} = a : 2'
+  - label: 'b) Wiek dla $a = 12$'
+    idea: 'Wstawiamy $12$ w miejsce $a$ do obu wyrażeń.'
+    steps:
+      - eq: 'a + 4 = 12 + 4 = 16'
+        op: 'Teraz wiek kuzynki'
+      - eq: '\frac{a}{2} = 12 : 2 = 6'
+    final: '\text{brat: } 16 \text{ lat} \qquad \text{kuzynka: } 6 \text{ lat}'
 ```
 
 ```reveal
 title: Zadanie 2 – porównanie wartości wyrażeń
 prompt: 'Oblicz wartości wyrażeń $3x + 5$ oraz $5x - 3$ dla: a) $x = 2$, b) $x = 4$, c) $x = 6$. Dla którego z tych podstawień oba wyrażenia dają ten sam wynik?'
 hint: 'Pamiętaj, że $3x$ oznacza $3 \cdot x$, a $5x$ oznacza $5 \cdot x$. Najpierw wykonuj mnożenie!'
-steps:
-  - label: 'Podpunkt a) – Pierwsze wyrażenie dla $x = 2$'
-    eq: '3 \cdot 2 + 5'
-    op: 'Najpierw mnożymy $3 \cdot 2 = 6$, potem dodajemy $5$'
-    why: 'Mnożenie wykonujemy przed dodawaniem.'
-  - eq: '6 + 5 = 11'
-  - label: 'Podpunkt a) – Drugie wyrażenie dla $x = 2$'
-    eq: '5 \cdot 2 - 3'
-    op: 'Najpierw mnożymy $5 \cdot 2 = 10$, potem odejmujemy $3$'
-    why: 'Mnożenie wykonujemy przed odejmowaniem.'
-  - eq: '10 - 3 = 7'
-  - label: 'Podpunkt b) – Pierwsze wyrażenie dla $x = 4$'
-    eq: '3 \cdot 4 + 5'
-    op: 'Mnożymy $3 \cdot 4 = 12$ i dodajemy $5$'
-    why: 'Zachowujemy kolejność działań.'
-  - eq: '12 + 5 = 17'
-  - label: 'Podpunkt b) – Drugie wyrażenie dla $x = 4$'
-    eq: '5 \cdot 4 - 3'
-    op: 'Mnożymy $5 \cdot 4 = 20$ i odejmujemy $3$'
-    why: 'Zachowujemy kolejność działań.'
-  - eq: '20 - 3 = 17'
-    note: 'Oba wyrażenia dały ten sam wynik: $17$!'
-  - label: 'Podpunkt c) – Pierwsze wyrażenie dla $x = 6$'
-    eq: '3 \cdot 6 + 5'
-    op: 'Mnożymy $3 \cdot 6 = 18$ i dodajemy $5$'
-    why: 'Zachowujemy kolejność działań.'
-  - eq: '18 + 5 = 23'
-  - label: 'Podpunkt c) – Drugie wyrażenie dla $x = 6$'
-    eq: '5 \cdot 6 - 3'
-    op: 'Mnożymy $5 \cdot 6 = 30$ i odejmujemy $3$'
-    why: 'Zachowujemy kolejność działań.'
-  - eq: '30 - 3 = 27'
-result: 'Wyniki: a) $11$ i $7$; b) $17$ i $17$; c) $23$ i $27$. Oba wyrażenia dają dokładnie ten sam wynik ($17$) dla **$x = 4$**!'
+parts:
+  - label: 'a) $x = 2$'
+    idea: 'Wstawiamy $2$ w miejsce $x$ do obu wyrażeń. W każdym najpierw mnożymy, a dopiero potem dodajemy albo odejmujemy. Na koniec porównujemy oba wyniki.'
+    steps:
+      - eq: '3 \cdot 2 + 5 = 6 + 5 = 11'
+        op: 'Teraz drugie wyrażenie'
+      - eq: '5 \cdot 2 - 3 = 10 - 3 = 7'
+    final: '11 > 7'
+  - label: 'b) $x = 4$'
+    steps:
+      - eq: '3 \cdot 4 + 5 = 12 + 5 = 17'
+        op: 'Teraz drugie wyrażenie'
+      - eq: '5 \cdot 4 - 3 = 20 - 3 = 17'
+    final: '17 = 17'
+  - label: 'c) $x = 6$'
+    steps:
+      - eq: '3 \cdot 6 + 5 = 18 + 5 = 23'
+        op: 'Teraz drugie wyrażenie'
+      - eq: '5 \cdot 6 - 3 = 30 - 3 = 27'
+    final: '23 < 27'
+result: 'Oba wyrażenia dają dokładnie ten sam wynik ($17$) dla **$x = 4$**!'
 ```
 
 ```reveal
 title: Zadanie 3 – wzór na listwy przypodłogowe
 prompt: 'Do wykończenia prostokątnego pokoju o wymiarach $a$ na $b$ (w metrach), w którym drzwi mają szerokość $1\text{ m}$, potrzeba listwy o długości opisanej wzorem $L = 2a + 2b - 1$. Ile metrów listwy trzeba kupić do pokoju o wymiarach $a = 4\text{ m}$ i $b = 3{,}5\text{ m}$?'
 hint: 'Podstaw $a = 4$ oraz $b = 3{,}5$ do wzoru i policz zgodnie z kolejnością działań.'
+idea: 'Wstawiamy $a = 4$ i $b = 3{,}5$ do wzoru – zapisy $2a$ i $2b$ to mnożenie przez $2$. Potem liczymy w kolejności działań: najpierw oba mnożenia, a dodawanie i odejmowanie od lewej do prawej.'
 steps:
-  - label: 'Krok 1 – Wzór na długość listwy'
-    eq: 'L = 2a + 2b - 1'
-    op: 'Podstawiamy $a = 4$ oraz $b = 3{,}5$ i przywracamy znaki mnożenia'
-    why: 'Zapisy $2a$ oraz $2b$ oznaczają mnożenie długości obu boków przez $2$.'
-  - label: 'Krok 2 – Podstawienie wymiarów pokoju'
-    eq: 'L = 2 \cdot 4 + 2 \cdot 3{,}5 - 1'
-    op: 'Wykonujemy oba mnożenia: $2 \cdot 4 = 8$ oraz $2 \cdot 3{,}5 = 7$'
-    why: 'Mnożenie wykonujemy przed dodawaniem i odejmowaniem.'
+  - eq: 'L = 2 \cdot 4 + 2 \cdot 3{,}5 - 1'
+    op: 'Najpierw oba mnożenia'
   - eq: 'L = 8 + 7 - 1'
-    op: 'Dodajemy $8 + 7 = 15$ (od lewej do prawej)'
-    why: 'Dodawanie i odejmowanie wykonujemy w kolejności od lewej do prawej.'
-  - eq: 'L = 15 - 1'
-    op: 'Odejmujemy szerokość drzwi ($1\text{ m}$)'
-    why: 'W miejscu drzwi nie montujemy listwy przypodłogowej.'
-  - eq: 'L = 14\text{ m}'
-result: 'Trzeba kupić **$14$ metrów** listwy przypodłogowej.'
+    op: 'Od lewej do prawej: dodajemy, potem odejmujemy $1\text{ m}$ na drzwi'
+    why: 'W miejscu drzwi nie montujemy listwy, dlatego we wzorze jest $-\,1$.'
+final: 'L = 14\text{ m}'
 ```
 
 ## Sprawdź się

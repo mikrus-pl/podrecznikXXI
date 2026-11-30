@@ -224,37 +224,36 @@ pairs:
 title: Zadanie 1 – która działka ma większe pole, a która dłuższy płot?
 prompt: 'Działka A ma wymiary 20 m na 5 m. Działka B to kwadrat o boku 11 m. Która działka ma większy obwód (wymaga dłuższego płotu), a która ma większe pole?'
 hint: Oblicz osobno obwód i pole dla działki A oraz dla działki B, a potem porównaj wyniki.
-steps:
-  - label: 'Krok 1 – Obwód działki A ($20\text{ m} \times 5\text{ m}$)'
-    eq: '2 \cdot 20\text{ m} + 2 \cdot 5\text{ m} = 50\text{ m}'
-    note: 'Czyli $40\text{ m} + 10\text{ m} = 50\text{ m}$.'
-    op: 'Obliczamy pole działki A'
-    why: 'Dla działki A wyznaczamy obie wielkości – długość płotu (obwód) i powierzchnię (pole).'
-  - label: 'Krok 2 – Pole działki A'
-    eq: '20\text{ m} \cdot 5\text{ m} = 100\text{ m}^2'
-    op: 'Przechodzimy do kwadratowej działki B ($11\text{ m} \times 11\text{ m}$)'
-    why: 'Liczymy obwód i pole drugiej działki, żeby móc porównać wyniki.'
-  - label: 'Krok 3 – Obwód działki B'
-    eq: '4 \cdot 11\text{ m} = 44\text{ m}'
-    op: 'Obliczamy pole działki B'
-    why: 'Pole kwadratu obliczamy, mnożąc bok przez samego siebie.'
-  - label: 'Krok 4 – Pole działki B'
-    eq: '11\text{ m} \cdot 11\text{ m} = 121\text{ m}^2'
-result: 'Działka A wymaga **dłuższego płotu** ($50\text{ m} > 44\text{ m}$), ale to działka B ma **większe pole** ($121\text{ m}^2 > 100\text{ m}^2$)!'
+parts:
+  - label: 'Która działka wymaga dłuższego płotu?'
+    idea: 'Długość płotu to obwód. Prostokąt A ma po dwa boki $20\text{ m}$ i $5\text{ m}$, a kwadrat B – cztery boki po $11\text{ m}$.'
+    steps:
+      - eq: '2 \cdot 20\text{ m} + 2 \cdot 5\text{ m} = 40\text{ m} + 10\text{ m} = 50\text{ m}'
+        op: 'Teraz obwód kwadratu B'
+      - eq: '4 \cdot 11\text{ m} = 44\text{ m}'
+        op: 'Porównujemy obwody'
+    final: '50\text{ m} > 44\text{ m}'
+  - label: 'Która działka ma większe pole?'
+    idea: 'Pole prostokąta to długość razy szerokość, a pole kwadratu – bok razy bok.'
+    steps:
+      - eq: '20\text{ m} \cdot 5\text{ m} = 100\text{ m}^2'
+        op: 'Teraz pole kwadratu B'
+      - eq: '11\text{ m} \cdot 11\text{ m} = 121\text{ m}^2'
+        op: 'Porównujemy pola'
+    final: '121\text{ m}^2 > 100\text{ m}^2'
+result: 'Działka A wymaga **dłuższego płotu**, ale to działka B ma **większe pole**!'
 ```
 
 ```reveal
 title: Zadanie 2 – maksymalne pole z 20 m sznurka
 prompt: 'Masz sznurek długości 20 m i chcesz wyznaczyć na plaży prostokątne boisko o bokach będących liczbami naturalnymi (w metrach). Jakie wymiary wybrać, aby boisko miało jak największe pole? A jakie dadzą najmniejsze pole?'
 hint: 'Połowa obwodu to $20 : 2 = 10\text{ m}$ – tyle musi wynosić suma długości i szerokości. Wypisz pary liczb, które dają w sumie $10$.'
+idea: 'Sznurek to obwód boiska, więc długość i szerokość muszą dawać razem połowę sznurka. Wypisz wszystkie takie pary boków i porównaj pola.'
 steps:
-  - label: 'Krok 1 – Suma dwóch sąsiednich boków (połowa obwodu)'
-    text: 'Cały sznurek ma $20\text{ m}$, więc suma długości i szerokości boiska wynosi połowę obwodu.'
-    eq: '20\text{ m} : 2 = 10\text{ m}'
-    op: 'Wypisujemy wszystkie pary boków o sumie $10\text{ m}$ i obliczamy ich pola'
-    why: 'Boki są liczbami naturalnymi, więc możliwości jest tylko pięć – łatwo porównać każde pole.'
-  - label: 'Krok 2 – Pola wszystkich pięciu możliwych boisk'
-    eq: '\begin{aligned} 9\text{ m} \cdot 1\text{ m} &= 9\text{ m}^2 \\ 8\text{ m} \cdot 2\text{ m} &= 16\text{ m}^2 \\ 7\text{ m} \cdot 3\text{ m} &= 21\text{ m}^2 \\ 6\text{ m} \cdot 4\text{ m} &= 24\text{ m}^2 \\ 5\text{ m} \cdot 5\text{ m} &= 25\text{ m}^2 \end{aligned}'
+  - eq: '20\text{ m} : 2 = 10\text{ m}'
+    op: 'Wypisujemy pary boków o sumie $10\text{ m}$ i liczymy pola'
+    why: 'Boki mają być liczbami naturalnymi, więc takich par jest tylko pięć – łatwo sprawdzić każdą.'
+  - eq: '\begin{aligned} 9\text{ m} \cdot 1\text{ m} &= 9\text{ m}^2 \\ 8\text{ m} \cdot 2\text{ m} &= 16\text{ m}^2 \\ 7\text{ m} \cdot 3\text{ m} &= 21\text{ m}^2 \\ 6\text{ m} \cdot 4\text{ m} &= 24\text{ m}^2 \\ 5\text{ m} \cdot 5\text{ m} &= 25\text{ m}^2 \end{aligned}'
 result: '**Największe pole ($25\text{ m}^2$)** daje kwadrat **$5\text{ m} \times 5\text{ m}$**, a **najmniejsze pole ($9\text{ m}^2$)** daje wąski pasek **$9\text{ m} \times 1\text{ m}$**.'
 ```
 
@@ -262,15 +261,12 @@ result: '**Największe pole ($25\text{ m}^2$)** daje kwadrat **$5\text{ m} \time
 title: Zadanie 3 – z obwodu do pola kwadratu
 prompt: 'Kwadratowy serwetnik ma obwód równy 36 cm. Ile wynosi jego pole?'
 hint: Najpierw z obwodu kwadratu oblicz długość jednego boku, a dopiero potem jego pole.
+idea: 'Kwadrat ma $4$ równe boki, więc najpierw podziel obwód przez $4$ – dostaniesz bok. Potem policz pole: bok razy bok.'
 steps:
-  - label: 'Krok 1 – Długość jednego boku kwadratu'
-    text: 'Kwadrat ma $4$ równe boki, więc dzielimy obwód przez $4$.'
-    eq: '36\text{ cm} : 4 = 9\text{ cm}'
-    op: 'Obliczamy pole kwadratu ze wzoru $P = a \cdot a$'
-    why: 'Gdy znamy już długość boku, wystarczy pomnożyć go przez samego siebie.'
-  - label: 'Krok 2 – Pole kwadratu ($P$)'
-    eq: '9\text{ cm} \cdot 9\text{ cm} = 81\text{ cm}^2'
-result: 'Pole kwadratowego serwetnika wynosi **$81\text{ cm}^2$**.'
+  - eq: '36\text{ cm} : 4 = 9\text{ cm}'
+    op: 'Mnożymy bok przez bok'
+  - eq: '9\text{ cm} \cdot 9\text{ cm} = 81\text{ cm}^2'
+final: 'P = 81\text{ cm}^2'
 ```
 
 ## Sprawdź się

@@ -241,18 +241,13 @@ pairs:
 title: Zadanie 1 – które płatki wybrać?
 prompt: 'Płatki owsiane marki A kosztują 4 zł za paczkę 500 g. Płatki marki B kosztują 7 zł za paczkę 1 kg. Które płatki są tańsze w przeliczeniu na 1 kg i o ile złotych?'
 hint: Ile paczek po 500 g trzeba kupić, żeby dostać 1 kg?
+idea: 'Porównaj ceny za taką samą masę – $1\text{ kg}$. Marka B kosztuje $7\text{ zł}$ za kilogram. Policz, ile paczek marki A daje $1\text{ kg} = 1000\text{ g}$ i ile one kosztują.'
 steps:
-  - label: 'Krok 1 – Ile paczek marki A tworzy $1\text{ kg}$?'
-    text: 'Jeden kilogram to $1000\text{ g}$, a jedna paczka marki A waży $500\text{ g}$.'
-    eq: '1000\text{ g} : 500\text{ g} = 2'
-    op: 'Mnożymy cenę jednej paczki ($4\text{ zł}$) przez $2$'
-    why: 'Aby porównać obie marki uczciwie, musimy obliczyć cenę za taką samą masę ($1\text{ kg}$).'
-  - label: 'Krok 2 – Cena $1\text{ kg}$ płatków marki A'
-    eq: '2 \cdot 4\text{ zł} = 8\text{ zł}'
-    op: 'Porównujemy z ceną $1\text{ kg}$ płatków marki B ($7\text{ zł}$)'
-    why: 'Odejmujemy niższą cenę od wyższej, aby znaleźć różnicę na kilogramie.'
-  - label: 'Krok 3 – Różnica cen za kilogram'
-    eq: '8\text{ zł} - 7\text{ zł} = 1\text{ zł}'
+  - eq: '1000\text{ g} : 500\text{ g} = 2'
+    op: 'Dwie paczki marki A po $4\text{ zł}$'
+  - eq: '2 \cdot 4\text{ zł} = 8\text{ zł}'
+    op: 'Porównujemy z marką B ($7\text{ zł}$)'
+final: '8\text{ zł} - 7\text{ zł} = 1\text{ zł}'
 result: '**Marka B jest tańsza o $1\text{ zł}$ na każdym kilogramie** ($7\text{ zł}$ zamiast $8\text{ zł}$).'
 ```
 
@@ -260,19 +255,12 @@ result: '**Marka B jest tańsza o $1\text{ zł}$ na każdym kilogramie** ($7\tex
 title: Zadanie 2 – czy wytrzyma papierowa torba?
 prompt: 'Tata i Staś włożyli do papierowej torby: 2 kg ziemniaków, 1 kg 50 dag jabłek, 60 dag marchwi, 200 g masła i 50 dag makaronu. Torba ma napis „udźwig do 5 kg”. Czy zakupy bezpiecznie się w niej zmieszczą?'
 hint: Zamień wszystkie masy na dekagramy (albo gramy) i dodaj je do siebie.
+idea: 'Masy można dodać dopiero wtedy, gdy wszystkie są w tej samej jednostce. Zamień je na dekagramy: ziemniaki $200\text{ dag}$, jabłka $150\text{ dag}$, marchew $60\text{ dag}$, masło $20\text{ dag}$, makaron $50\text{ dag}$. Sumę porównaj z udźwigiem torby.'
 steps:
-  - label: 'Krok 1 – Zamiana wszystkich mas na dekagramy'
-    text: 'Ziemniaki: $200\text{ dag}$, jabłka: $150\text{ dag}$, marchew: $60\text{ dag}$, masło: $20\text{ dag}$, makaron: $50\text{ dag}$.'
-    eq: '200\text{ dag} + 150\text{ dag} + 60\text{ dag} + 20\text{ dag} + 50\text{ dag}'
-    op: 'Dodajemy wszystkie składniki w tej samej jednostce'
-    why: 'Dopiero gdy wszystkie masy są zapisane w dekagramach, możemy je bezpiecznie zsumować.'
-  - label: 'Krok 2 – Łączna masa zakupów'
-    eq: '480\text{ dag}'
+  - eq: '(200 + 150 + 60 + 20 + 50)\text{ dag} = 480\text{ dag}'
     note: 'To dokładnie $4\text{ kg } 80\text{ dag}$.'
-    op: 'Porównujemy z udźwigiem torby ($5\text{ kg} = 500\text{ dag}$)'
-    why: 'Sprawdzamy, czy łączna masa jest mniejsza niż $500\text{ dag}$.'
-  - label: 'Krok 3 – Porównanie z udźwigiem torby'
-    eq: '480\text{ dag} < 500\text{ dag}'
+    op: 'Porównujemy z udźwigiem $5\text{ kg} = 500\text{ dag}$'
+final: '480\text{ dag} < 500\text{ dag}'
 result: 'Torba **wytrzyma** – zakupy ważą **$4\text{ kg } 80\text{ dag}$**, więc zostało jeszcze **$20\text{ dag}$** zapasu.'
 ```
 
@@ -280,25 +268,18 @@ result: 'Torba **wytrzyma** – zakupy ważą **$4\text{ kg } 80\text{ dag}$**, 
 title: Zadanie 3 – sprawdzamy paragon z warzywniaka
 prompt: 'Pola kupiła: 2 kg pomidorów po 8 zł za kg, 50 dag ogórków po 10 zł za kg oraz 25 dag malin po 24 zł za kg. Podała kasjerce banknot 50 zł. Ile reszty powinna otrzymać?'
 hint: Policz koszt każdego produktu osobno, dodaj wszystkie kwoty i odejmij od 50 zł.
+idea: 'Policz koszt każdego produktu osobno. $50\text{ dag}$ to pół kilograma, więc płacimy połowę ceny za kilogram, a $25\text{ dag}$ to ćwierć kilograma – płacimy jedną czwartą ceny. Potem dodaj kwoty i odejmij od $50\text{ zł}$.'
 steps:
-  - label: 'Krok 1 – Koszt pomidorów ($2\text{ kg}$ po $8\text{ zł}$)'
-    eq: '2 \cdot 8\text{ zł} = 16\text{ zł}'
-    op: 'Obliczamy koszt ogórków ($50\text{ dag} = \frac{1}{2}\text{ kg}$)'
-    why: 'Za pół kilograma płacimy dokładnie połowę ceny za kilogram.'
-  - label: 'Krok 2 – Koszt ogórków'
-    eq: '10\text{ zł} : 2 = 5\text{ zł}'
-    op: 'Obliczamy koszt malin ($25\text{ dag} = \frac{1}{4}\text{ kg}$)'
-    why: 'Za ćwierć kilograma płacimy jedną czwartą ceny za kilogram.'
-  - label: 'Krok 3 – Koszt malin'
-    eq: '24\text{ zł} : 4 = 6\text{ zł}'
-    op: 'Dodajemy ceny wszystkich trzech produktów'
-    why: 'Poznamy w ten sposób łączną kwotę do zapłaty przy kasie.'
-  - label: 'Krok 4 – Razem do zapłaty'
-    eq: '16\text{ zł} + 5\text{ zł} + 6\text{ zł} = 27\text{ zł}'
-    op: 'Odejmujemy kwotę rachunku od banknotu $50\text{ zł}$'
-    why: 'Różnica to reszta, którą powinna wydać kasjerka.'
-  - label: 'Krok 5 – Obliczenie reszty'
-    eq: '50\text{ zł} - 27\text{ zł} = 23\text{ zł}'
+  - eq: '2 \cdot 8\text{ zł} = 16\text{ zł}'
+    note: 'Pomidory.'
+  - eq: '10\text{ zł} : 2 = 5\text{ zł}'
+    note: 'Ogórki – pół kilograma.'
+  - eq: '24\text{ zł} : 4 = 6\text{ zł}'
+    note: 'Maliny – ćwierć kilograma.'
+    op: 'Dodajemy wszystkie trzy kwoty'
+  - eq: '16\text{ zł} + 5\text{ zł} + 6\text{ zł} = 27\text{ zł}'
+    op: 'Odejmujemy od $50\text{ zł}$'
+final: '50\text{ zł} - 27\text{ zł} = 23\text{ zł}'
 result: 'Pola powinna otrzymać **$23\text{ zł}$** reszty.'
 ```
 

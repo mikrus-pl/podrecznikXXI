@@ -237,22 +237,46 @@ cards:
 
 ### `reveal` — zadanie z podpowiedzią i rozwiązaniem
 
-Zadania rachunkowe i dowodowe zapisujemy z listą `steps`, tak aby **każde równanie stało w osobnej linii**, a przejścia między liniami miały przypis `op` + `why` (opis rozwijany kliknięciem lub dotknięciem, na szerokim ekranie dymek obok widżetu – tłumaczy następną operację i powód jej wyboru). Dla prostych odpowiedzi słownych można użyć samego `answer`.
+Zadania rachunkowe i dowodowe zapisujemy z listą `steps`, tak aby **każde równanie stało w osobnej linii**, a przejścia między liniami miały krótki opis `op` (co robimy) i – tylko gdy jest co wyjaśnić – `why` (dlaczego; rozwija się kliknięciem lub dotknięciem, na szerokim ekranie jako dymek obok widżetu). Zasady pisania kroków i układ zadania z kilkoma podpunktami – niżej, „Jak pisać rozwiązania krok po kroku”. Dla prostych odpowiedzi słownych można użyć samego `answer`.
 
 ```yaml
 title: Zadanie 1
 prompt: 'Rozwiąż równanie $2x + 6 = 14$.'
 hint: Najpierw przenieś liczbę bez niewiadomej na prawą stronę.
+idea: 'Odejmij $6$ od obu stron, a potem podziel przez $2$ – po lewej zostanie samo $x$.'
 steps:
-  - label: Krok 1 – Oddzielenie wyrazu z niewiadomą
-    eq: 2x + 6 = 14
-    op: Odejmujemy $6$ od obu stron równania
-    why: 'Chcemy, aby po lewej stronie został wyłącznie składnik zawierający niewiadomą $x$.'
+  - eq: 2x + 6 = 14
+    op: Odejmujemy $6$ od obu stron
   - eq: 2x = 8
     op: Dzielimy obie strony przez $2$
-    why: 'Dzielenie przez współczynnik przy $x$ daje samą niewiadomą po lewej stronie.'
+    why: '$2x$ to dwa razy $x$ – połowa z tego to jedno $x$.'
   - eq: x = 4
-result: 'Jedynym rozwiązaniem równania jest $x = 4$.'
+final: x = 4
+```
+
+Zadanie z kilkoma **osobnymi podpunktami** (a, b, c…) – każdy podpunkt we własnej karcie, bez strzałek między nimi:
+
+```yaml
+title: Zadanie 1 – mnożenie i dzielenie na skróty
+prompt: 'Policz w pamięci: a) $4 \cdot 23$, b) $14 \cdot 5$.'
+parts:
+  - label: 'a)'
+    task: '4 \cdot 23'
+    idea: 'Razy $4$ to dwa razy podwoić, bo $4 = 2 \cdot 2$.'
+    steps:
+      - eq: '2 \cdot 23 = 46'
+        op: 'Podwajamy jeszcze raz'
+      - eq: '2 \cdot 46 = 92'
+    final: '4 \cdot 23 = 92'
+  - label: 'b)'
+    task: '14 \cdot 5'
+    idea: 'Zamiast razy $5$ policz razy $10$, a potem weź połowę – bo $5$ to połowa z $10$.'
+    steps:
+      - eq: '14 \cdot 10 = 140'
+        op: 'Bierzemy połowę'
+        why: 'Pomnożyliśmy przez $10$, a $10$ to dwa razy więcej niż $5$ – wynik wyszedł dwa razy za duży.'
+      - eq: '140 : 2 = 70'
+    final: '14 \cdot 5 = 70'
 ```
 
 ### `derivation` — przekształcenie równania krok po kroku (z przypisami przejść)
@@ -272,6 +296,45 @@ steps:
   - eq: 2 E_k = m v^2
 result: Końcowy wniosek (opcjonalnie).
 ```
+
+Przykład rozwiązany z liczbami – zadanie na górze, sposób, kroki, wynik:
+
+```yaml
+title: Przykład – dodawanie kwot
+task: '7{,}85\text{ zł} + 4{,}40\text{ zł}'
+idea: 'Dodaj osobno złote i osobno grosze. Gdy groszy uzbiera się $100$ albo więcej, wymień $100\text{ gr}$ na $1\text{ zł}$.'
+steps:
+  - eq: '7\text{ zł} + 4\text{ zł} = 11\text{ zł}'
+    op: 'Teraz grosze'
+  - eq: '85\text{ gr} + 40\text{ gr} = 125\text{ gr}'
+    op: 'Wymieniamy $100\text{ gr}$ na $1\text{ zł}$'
+    why: '$125\text{ gr}$ to więcej niż złotówka. Odkładamy $100\text{ gr}$ – to $1\text{ zł}$ – i zostaje $25\text{ gr}$.'
+  - eq: '125\text{ gr} = 1\text{ zł}\ 25\text{ gr}'
+    op: 'Doliczamy tę złotówkę do $11\text{ zł}$'
+  - eq: '11\text{ zł} + 1\text{ zł}\ 25\text{ gr} = 12\text{ zł}\ 25\text{ gr}'
+final: '7{,}85\text{ zł} + 4{,}40\text{ zł} = 12{,}25\text{ zł}'
+```
+
+#### Jak pisać rozwiązania krok po kroku (`derivation`, `reveal`)
+
+Pola: `task` – zadanie do policzenia (czysty LaTeX, na górze karty); `idea` – sposób jednym zdaniem (wyświetla się
+z etykietą „Sposób”); `steps` – wiersze rachunku; `final` – pełna równość z wynikiem (czysty LaTeX, etykieta „Wynik”);
+`parts` – lista osobnych podpunktów, każdy z własnymi `label`, `task`, `idea`, `steps`, `final`. W `reveal` zadaniem
+jest `prompt`, więc dla jednego zadania wystarczą `idea`, `steps` i `final`.
+
+1. **Najpierw zadanie z liczbami** (`task` albo `prompt`), nie hasło. Nagłówki kroków typu „Krok 1 – Dodajemy złote”
+   czy „Podpunkt b) – Razy 10 i na pół” nie mówią, co liczymy – w kl. IV–VI nie używamy `label` w krokach.
+2. **Sposób nazwany wprost** (`idea`): jedno pełne zdanie z liczbami tego zadania i powodem
+   („Zamiast razy 5 policz razy 10, a potem weź połowę – bo 5 to połowa z 10”).
+3. **`op` mówi, co robimy** – krótko, językiem ucznia („Bierzemy połowę”, „Teraz grosze”). Bez „Przechodzimy do…”.
+4. **`why` tylko wtedy, gdy wyjaśnia decyzję albo regułę**, której nie widać ze wzoru. Nie powtarzamy słowami
+   rachunku („Łączymy 85 gr oraz 40 gr”). Zwykle jedno, najwyżej dwa `why` na zadanie; bez `why` opis przejścia jest
+   zwykłym tekstem (bez „?” do klikania).
+5. **Każdy wiersz wynika z poprzedniego.** Proste kroki łączymy w jeden łańcuch (`70 : 7 + 28 : 7 = 10 + 4 = 14`).
+6. **Na końcu `final`** – pełna równość odpowiadająca na zadanie (z jednostką). `result` („Wniosek”) tylko wtedy,
+   gdy jest coś więcej niż liczba (odpowiedź słowna w zadaniu tekstowym, porównanie, sprawdzenie).
+7. **Osobne podpunkty = osobne karty (`parts`)**. Strzałka łączy tylko wiersze, które z siebie wynikają.
+   W zadaniu tekstowym z kilkoma pytaniami każde pytanie to osobny podpunkt (`label: 'a) Ile zapłaci Ola?'`).
 
 ### `recap` — zakładka przypomnienia wcześniejszych powiązanych pojęć
 

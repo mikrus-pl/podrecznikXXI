@@ -249,50 +249,46 @@ prompt: |
   1. Ile kosztują bilety całej rodziny w obie strony?
   2. Ile godzin i minut rodzina spędzi w odwiedzanym mieście między przyjazdem a odjazdem?
 hint: 'W pierwszej części policz najpierw łączny koszt biletów w jedną stronę, a potem pomnóż przez 2. W drugiej części policz czas od 10:15 do 16:50.'
-steps:
-  - label: 'Część 1 – Bilety dla dwojga dorosłych (w jedną stronę)'
-    eq: '2 \cdot 24{,}50\text{ zł} = 49{,}00\text{ zł}'
-    op: 'Obliczamy koszt biletów dla dwojga dzieci (w jedną stronę)'
-    why: 'Bilety ulgowe mają inną cenę, więc obliczamy je osobno.'
-  - label: 'Część 1 – Bilety dla dwojga dzieci (w jedną stronę)'
-    eq: '2 \cdot 15{,}40\text{ zł} = 30{,}80\text{ zł}'
-    op: 'Dodajemy koszt biletów dorosłych i dzieci'
-    why: 'Dostajemy łączny koszt przejazdu całej rodziny w jedną stronę.'
-  - label: 'Część 1 – Cała rodzina w jedną stronę'
-    eq: '49{,}00\text{ zł} + 30{,}80\text{ zł} = 79{,}80\text{ zł}'
-    op: 'Mnożymy przez $2$, aby uwzględnić powrót'
-    why: 'Bilety powrotne kosztują tyle samo co przejazd w pierwszą stronę.'
-  - label: 'Część 1 – Bilety w obie strony'
-    eq: '2 \cdot 79{,}80\text{ zł} = 159{,}60\text{ zł}'
-    op: 'Przechodzimy do części 2 – liczymy czas zwiedzania od 10:15 do 16:50'
-    why: 'Najwygodniej najpierw odliczyć pełne godziny od 10:15 do 16:15 ($6\text{ h}$), a potem doliczyć brakujące minuty.'
-  - label: 'Część 2 – Brakujące minuty (od 16:15 do 16:50)'
-    text: 'Od 10:15 do 16:15 mija dokładnie $6$ godzin. Doliczamy pozostałe minuty:'
-    eq: '50\text{ min} - 15\text{ min} = 35\text{ min}'
-result: '1. Bilety dla całej rodziny w obie strony kosztują **$159{,}60\text{ zł}$**. 2. Rodzina spędzi w mieście **$6$ godzin i $35$ minut**.'
+parts:
+  - label: '1. Ile kosztują bilety w obie strony?'
+    idea: 'Policz osobno bilety dorosłych i dzieci w jedną stronę – mają inne ceny. Dodaj je, a sumę pomnóż przez $2$, bo powrót kosztuje tyle samo.'
+    steps:
+      - eq: '2 \cdot 24{,}50\text{ zł} = 49{,}00\text{ zł}'
+        op: 'Teraz bilety dzieci'
+      - eq: '2 \cdot 15{,}40\text{ zł} = 30{,}80\text{ zł}'
+        op: 'Dodajemy – to cała rodzina w jedną stronę'
+      - eq: '49{,}00\text{ zł} + 30{,}80\text{ zł} = 79{,}80\text{ zł}'
+        op: 'Razy $2$ – tam i z powrotem'
+      - eq: '2 \cdot 79{,}80\text{ zł} = 159{,}60\text{ zł}'
+    final: '\text{bilety} = 159{,}60\text{ zł}'
+  - label: '2. Ile czasu rodzina spędzi w mieście?'
+    idea: 'Licz od przyjazdu $10{:}15$ do odjazdu $16{:}50$: najpierw pełne godziny do $16{:}15$, potem brakujące minuty.'
+    steps:
+      - eq: '10{:}15 \xrightarrow{+6\text{ h}} 16{:}15'
+        op: 'Doliczamy minuty do $16{:}50$'
+      - eq: '50\text{ min} - 15\text{ min} = 35\text{ min}'
+    final: '10{:}15 \xrightarrow{+6\text{ h } 35\text{ min}} 16{:}50'
 ```
 
 ```reveal
 title: Zadanie z rozumowaniem 2 – luty w skarbonce
 prompt: 'Każdego dnia lutego wrzucasz do skarbonki jedną monetę 2 zł i jedną monetę 50 gr. Ile pieniędzy uzbierasz przez cały luty w roku 2026, a ile w roku 2028? Wyjaśnij, skąd bierze się różnica.'
 hint: 'Sprawdź najpierw, który z tych lat jest rokiem przestępnym! Codziennie odkładasz 2,50 zł.'
-steps:
-  - label: 'Krok 1 – Kwota odkładana każdego dnia'
-    text: 'Moneta $2\text{ zł}$ i moneta $50\text{ gr}$ ($0{,}50\text{ zł}$) razem dają:'
-    eq: '2\text{ zł} + 0{,}50\text{ zł} = 2{,}50\text{ zł}'
-    op: 'Obliczamy oszczędności za $28$ dni lutego 2026 roku'
-    why: 'Rok 2026 nie dzieli się przez $4$, więc jest zwykły i luty ma $28$ dni. Rozbicie $2{,}50\text{ zł}$ na $2\text{ zł}$ i $0{,}50\text{ zł}$ pozwala łatwo policzyć wszystko w pamięci.'
-  - label: 'Krok 2 – Luty 2026 ($28$ dni): osobno złotówki i pięćdziesięciogroszówki'
-    eq: '\begin{aligned} 28 \cdot 2\text{ zł} &= 56\text{ zł} \\ 28 \cdot 0{,}50\text{ zł} &= 14\text{ zł} \end{aligned}'
-    op: 'Dodajemy oba wyniki'
-    why: 'Otrzymujemy pełną kwotę uzbieraną w lutym 2026 roku.'
-  - label: 'Krok 3 – Suma za luty 2026'
-    eq: '56\text{ zł} + 14\text{ zł} = 70{,}00\text{ zł}'
-    op: 'Doliczamy jeden dodatkowy dzień w przestępnym roku 2028'
-    why: 'Liczba $2028$ dzieli się przez $4$ bez reszty, więc luty ma $29$ dni – dokładnie o jeden dzień ($2{,}50\text{ zł}$) więcej.'
-  - label: 'Krok 4 – Suma za luty 2028 ($29$ dni)'
-    eq: '70{,}00\text{ zł} + 2{,}50\text{ zł} = 72{,}50\text{ zł}'
-result: 'W lutym 2026 uzbierasz **$70{,}00\text{ zł}$**, a w lutym 2028 aż **$72{,}50\text{ zł}$** – różnica **$2{,}50\text{ zł}$** bierze się z dodatkowego dnia 29 lutego!'
+intro: 'Każdego dnia wrzucasz $2\text{ zł} + 0{,}50\text{ zł} = 2{,}50\text{ zł}$.'
+parts:
+  - label: 'Ile uzbierasz w lutym 2026?'
+    idea: 'Rok 2026 nie dzieli się przez $4$, więc jest zwykły i luty ma $28$ dni. Złotówki i pięćdziesięciogroszówki policz osobno – tak łatwo liczyć w pamięci.'
+    steps:
+      - eq: '\begin{aligned} 28 \cdot 2\text{ zł} &= 56\text{ zł} \\ 28 \cdot 0{,}50\text{ zł} &= 14\text{ zł} \end{aligned}'
+        op: 'Dodajemy oba wyniki'
+      - eq: '56\text{ zł} + 14\text{ zł} = 70{,}00\text{ zł}'
+    final: '28 \cdot 2{,}50\text{ zł} = 70{,}00\text{ zł}'
+  - label: 'Ile uzbierasz w lutym 2028?'
+    idea: 'Liczba $2028$ dzieli się przez $4$ bez reszty, więc to rok przestępny i luty ma $29$ dni – o jeden dzień, czyli o $2{,}50\text{ zł}$, więcej.'
+    steps:
+      - eq: '70{,}00\text{ zł} + 2{,}50\text{ zł} = 72{,}50\text{ zł}'
+    final: '29 \cdot 2{,}50\text{ zł} = 72{,}50\text{ zł}'
+result: 'Różnica **$2{,}50\text{ zł}$** bierze się z dodatkowego dnia – 29 lutego!'
 ```
 
 ## Podsumowanie

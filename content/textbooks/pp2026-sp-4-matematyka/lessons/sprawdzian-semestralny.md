@@ -198,77 +198,65 @@ Każde z trzech zadań łączy kilka umiejętności z całego półrocza. Rozwi�
 title: Zadanie otwarte 1 – zakupy w sklepie papierniczym (4 punkty)
 prompt: Franek kupił 3 zeszyty po 4 zł 50 gr, 2 ołówki po 2 zł 25 gr oraz cyrkiel za 16 zł. Zapłacił w kasie banknotem 50 zł. Ile reszty otrzymał?
 hint: Policz osobno koszt zeszytów i koszt ołówków (zamieniając każde 100 groszy na 1 złoty), dodaj cenę cyrkla, a na koniec odejmij sumę od 50 zł.
+idea: 'Policz osobno zeszyty i ołówki – złote i grosze oddzielnie, a każde $100\text{ gr}$ wymieniaj na $1\text{ zł}$. Potem dodaj cyrkiel i odejmij cały rachunek od $50\text{ zł}$.'
 steps:
-  - label: 'Krok 1 – Koszt 3 zeszytów (1 pkt)'
-    text: 'Mnożymy osobno złotówki i grosze dla $3$ zeszytów po $4\text{ zł } 50\text{ gr}$:'
-    eq: '3 \cdot 4\text{ zł} = 12\text{ zł}, \qquad 3 \cdot 50\text{ gr} = 150\text{ gr}'
-    op: 'Zamieniamy $150\text{ gr}$ na złotówki i grosze, a potem dodajemy do $12\text{ zł}$'
-    why: 'Każde $100\text{ gr}$ to $1\text{ zł}$, więc $150\text{ gr}$ to $1\text{ zł } 50\text{ gr}$.'
+  - eq: '3 \cdot 4\text{ zł} = 12\text{ zł}, \qquad 3 \cdot 50\text{ gr} = 150\text{ gr}'
+    op: 'Wymieniamy $100\text{ gr}$ na $1\text{ zł}$'
+    why: '$150\text{ gr}$ to więcej niż złotówka: $150\text{ gr} = 1\text{ zł } 50\text{ gr}$.'
   - eq: '12\text{ zł} + 1\text{ zł } 50\text{ gr} = 13\text{ zł } 50\text{ gr}'
-    op: 'Obliczamy koszt 2 ołówków po $2\text{ zł } 25\text{ gr}$'
-    why: 'Liczymy osobno drugi produkt z listy, także rozdzielając złotówki i grosze.'
-  - label: 'Krok 2 – Koszt 2 ołówków (1 pkt)'
-    eq: '2 \cdot 2\text{ zł} = 4\text{ zł}, \qquad 2 \cdot 25\text{ gr} = 50\text{ gr}'
-    note: 'Razem dwa ołówki kosztują **$4\text{ zł } 50\text{ gr}$**.'
-    op: 'Dodajemy koszt zeszytów i koszt ołówków'
-    why: 'Połączenie $50\text{ gr} + 50\text{ gr}$ daje równy $1\text{ zł}$, więc kwota ładnie wyrówna się do pełnych złotówek!'
-  - label: 'Krok 3 – Łączny rachunek (1 pkt)'
-    eq: '13\text{ zł } 50\text{ gr} + 4\text{ zł } 50\text{ gr} = 18\text{ zł}'
-    op: 'Doliczamy cenę cyrkla ($16\text{ zł}$)'
-    why: 'Dodajemy ostatni produkt, aby poznać pełną kwotę do zapłaty w kasie.'
+  - eq: '2 \cdot 2\text{ zł} = 4\text{ zł}, \qquad 2 \cdot 25\text{ gr} = 50\text{ gr}'
+    note: 'Dwa ołówki kosztują razem $4\text{ zł } 50\text{ gr}$.'
+    op: 'Dodajemy zeszyty i ołówki'
+    why: '$50\text{ gr} + 50\text{ gr}$ to równa złotówka, więc wyjdą same pełne złote.'
+  - eq: '13\text{ zł } 50\text{ gr} + 4\text{ zł } 50\text{ gr} = 18\text{ zł}'
+    op: 'Doliczamy cyrkiel'
   - eq: '18\text{ zł} + 16\text{ zł} = 34\text{ zł}'
-    op: 'Odejmujemy cały rachunek od banknotu $50\text{ zł}$'
-    why: 'Reszta to różnica między kwotą podaną kasjerowi a kosztem zakupów.'
-  - label: 'Krok 4 – Reszta (1 pkt)'
-    eq: '50\text{ zł} - 34\text{ zł} = 16\text{ zł}'
-result: '**Odpowiedź:** Franek otrzymał **$16\text{ zł}$** reszty.'
+    op: 'Odejmujemy rachunek od $50\text{ zł}$'
+final: '50\text{ zł} - 34\text{ zł} = 16\text{ zł}'
+result: 'Franek otrzymał **$16\text{ zł}$** reszty.'
 ```
 
 ```reveal
 title: Zadanie otwarte 2 – wyjazd harcerski Julii (3 punkty)
 prompt: Julia wyjeżdża na obóz harcerski we wtorek 12 maja o godzinie 9:00. Powrót zaplanowano dokładnie 10 dób później, czyli również o godzinie 9:00. Jakiego dnia miesiąca i w jaki dzień tygodnia Julia wróci do domu?
 hint: Sprawdź najpierw, ile dni ma maj, żeby dodać 10 dni do daty. Potem użyj dzielenia z resztą przez 7 (liczba dni w tygodniu), aby wyznaczyć dzień tygodnia!
-steps:
-  - label: 'Krok 1 – Data powrotu (1 pkt)'
-    text: 'Maj ma $31$ dni, więc dodajemy $10$ dni do $12$ maja:'
-    eq: '12 + 10 = 22'
-    note: 'Julia wróci **22 maja**.'
-    op: 'Dzielimy $10$ dni przez $7$ (liczbę dni w tygodniu)'
-    why: 'Po każdym pełnym tygodniu wracamy do tego samego dnia tygodnia (wtorku), a reszta z dzielenia mówi, ile dni trzeba jeszcze doliczyć.'
-  - label: 'Krok 2 – Dzień tygodnia (2 pkt)'
-    eq: '10 : 7 = 1\text{ reszty } 3'
-    op: 'Doliczamy $3$ dni po wtorku'
-    why: 'Jeden pełny tydzień daje znów wtorek, więc przesuwamy się o jeszcze $3$ dni do przodu.'
-  - text: 'Odliczamy kolejno trzy dni po wtorku: **środa** ($1$), **czwartek** ($2$), **piątek** ($3$).'
-result: '**Odpowiedź:** Julia wróci w **piątek 22 maja**.'
+parts:
+  - label: 'a) Jakiego dnia miesiąca?'
+    idea: 'Maj ma $31$ dni, więc po dodaniu $10$ dni do $12$ maja wciąż jesteśmy w maju.'
+    final: '12\text{ maja} + 10\text{ dni} = 22\text{ maja}'
+  - label: 'b) W jaki dzień tygodnia?'
+    idea: 'Po każdym pełnym tygodniu ($7$ dni) znów wypada wtorek. Podziel $10$ przez $7$ z resztą – reszta mówi, o ile dni przesunąć się za wtorek.'
+    steps:
+      - eq: '10 : 7 = 1\text{ reszty } 3'
+        op: 'Odliczamy $3$ dni po wtorku: środa, czwartek, piątek'
+    final: '\text{wtorek} + 3\text{ dni} = \text{piątek}'
+result: 'Julia wróci w **piątek 22 maja**.'
 ```
 
 ```reveal
 title: Zadanie otwarte 3 – szkolny klomb (4 punkty)
 prompt: Staś projektuje prostokątny klomb kwiatowy o wymiarach 4 m na 2 m 50 cm. a) Ile metrów drewnianego obrzeża trzeba kupić, aby otoczyć klomb dookoła? b) W samym środku klombu Staś chce wysypać kamykami okrągłą rabatę o promieniu 80 cm. Czy taka rabata zmieści się wewnątrz klombu bez wychodzenia poza obrzeże? Uzasadnij odpowiedź obliczeniami!
 hint: W podpunkcie a zamień wymiary na centymetry, policz obwód i wróć do metrów. W podpunkcie b sprawdź, jaką średnicę ma koło o promieniu 80 cm, i porównaj ją z krótszym bokiem klombu!
-steps:
-  - label: 'Podpunkt a) – Zamiana wymiarów na centymetry (2 pkt)'
-    eq: '4\text{ m} = 400\text{ cm}, \qquad 2\text{ m } 50\text{ cm} = 250\text{ cm}'
-    op: 'Dodajemy długość i szerokość klombu'
-    why: 'Najpierw obliczamy sumę dwóch sąsiednich boków prostokąta w jednakowej jednostce.'
-  - eq: '400\text{ cm} + 250\text{ cm} = 650\text{ cm}'
-    op: 'Mnożymy wynik przez $2$, aby otrzymać cały obwód'
-    why: 'Prostokąt ma dwie pary równych boków.'
-  - eq: 'O = 2 \cdot 650\text{ cm} = 1300\text{ cm}'
-    op: 'Zamieniamy centymetry z powrotem na metry'
-    why: 'W pytaniu proszono o metry obrzeża ($1\text{ m} = 100\text{ cm}$, więc dzielimy przez $100$).'
-  - eq: '1300\text{ cm} = 13\text{ m}'
-    note: 'Na otoczenie klombu potrzeba **$13\text{ m}$** obrzeża.'
-    op: 'Przechodzimy do podpunktu b) – obliczamy średnicę okrągłej rabaty'
-    why: 'Aby sprawdzić, czy koło zmieści się w prostokącie, potrzebujemy całej szerokości koła (średnicy $d = 2 \cdot r$), a nie tylko promienia.'
-  - label: 'Podpunkt b) – Średnica rabaty i porównanie z klombem (2 pkt)'
-    eq: 'd = 2 \cdot 80\text{ cm} = 160\text{ cm}'
-    op: 'Porównujemy średnicę rabaty z krótszym bokiem klombu ($250\text{ cm}$)'
-    why: 'Jeśli koło mieści się w krótszym wymiarze prostokąta, to w dłuższym ($400\text{ cm}$) zmieści się tym bardziej.'
-  - eq: '160\text{ cm} < 250\text{ cm}'
-    note: 'Z każdej strony zostanie jeszcze spory zapas miejsca!'
-result: '**Odpowiedź:** a) Potrzeba **$13\text{ m}$** obrzeża. b) Okrągła rabata **zmieści się bez problemu**.'
+parts:
+  - label: 'a) Ile metrów obrzeża?'
+    idea: 'Obrzeże idzie dookoła klombu, więc liczymy obwód. Zamień wymiary na centymetry, dodaj dwa sąsiednie boki, pomnóż przez $2$ i wróć do metrów.'
+    steps:
+      - eq: '4\text{ m} = 400\text{ cm}, \qquad 2\text{ m } 50\text{ cm} = 250\text{ cm}'
+        op: 'Dodajemy dwa sąsiednie boki'
+      - eq: '400\text{ cm} + 250\text{ cm} = 650\text{ cm}'
+        op: 'Mnożymy przez $2$'
+        why: 'Prostokąt ma dwie pary równych boków, więc obwód to dwa razy suma dwóch sąsiednich boków.'
+      - eq: 'O = 2 \cdot 650\text{ cm} = 1300\text{ cm}'
+        op: 'Wracamy do metrów: $100\text{ cm} = 1\text{ m}$'
+    final: '1300\text{ cm} = 13\text{ m}'
+  - label: 'b) Czy rabata się zmieści?'
+    idea: 'Sprawdź, jak szerokie jest koło – to jego średnica, czyli dwa promienie – i porównaj ją z krótszym bokiem klombu.'
+    steps:
+      - eq: 'd = 2 \cdot 80\text{ cm} = 160\text{ cm}'
+        op: 'Porównujemy z krótszym bokiem klombu'
+        why: 'Jeśli koło mieści się w krótszym boku ($250\text{ cm}$), to w dłuższym ($400\text{ cm}$) zmieści się tym bardziej.'
+    final: '160\text{ cm} < 250\text{ cm}'
+result: 'Rabata **zmieści się** w klombie – z każdej strony zostanie jeszcze zapas miejsca.'
 ```
 
 ## Co warto powtórzyć?

@@ -140,36 +140,29 @@ questions:
 ```reveal
 title: Zadanie 1
 prompt: 'Zapisz w postaci ułamka: $4 : 9$, $11 : 3$, $10 : 10$.'
-steps:
-  - label: 'Pierwszy iloraz: $4 : 9$'
-    eq: '4 : 9 = \frac{4}{9}'
-    op: 'Przechodzimy do drugiego ilorazu: $11 : 3$'
-    why: 'Dzielna ($4$) trafia nad kreskę ułamkową (do licznika), a dzielnik ($9$) pod kreskę (do mianownika).'
-  - label: 'Drugi iloraz: $11 : 3$'
-    eq: '11 : 3 = \frac{11}{3}'
-    op: 'Przechodzimy do trzeciego ilorazu: $10 : 10$'
-    why: 'Zasada działa tak samo, nawet gdy dzielna jest większa od dzielnika – liczba $11$ idzie do licznika, a $3$ do mianownika.'
-  - label: 'Trzeci iloraz: $10 : 10$'
-    eq: '10 : 10 = \frac{10}{10}'
-    op: 'Upraszczamy ułamek o równym liczniku i mianowniku'
-    why: 'Gdy dzielimy $10$ na $10$ równych części, każda część ma dokładnie wartość $1$ całości.'
-  - eq: '\frac{10}{10} = 1'
-result: 'Otrzymane ułamki to kolejno: $\frac{4}{9}$, $\frac{11}{3}$ oraz $\frac{10}{10}$ (czyli $1$).'
+parts:
+  - task: '4 : 9'
+    idea: 'Dzielna idzie nad kreskę ułamkową (do licznika), a dzielnik pod kreskę (do mianownika).'
+    final: '4 : 9 = \frac{4}{9}'
+  - task: '11 : 3'
+    idea: 'Tak samo, nawet gdy dzielna jest większa od dzielnika: $11$ do licznika, $3$ do mianownika.'
+    final: '11 : 3 = \frac{11}{3}'
+  - task: '10 : 10'
+    idea: 'Gdy dzielimy $10$ na $10$ równych części, każda część to dokładnie $1$ – ułamek o równym liczniku i mianowniku to jedna całość.'
+    final: '10 : 10 = \frac{10}{10} = 1'
 ```
 
 ```reveal
 title: Zadanie 2 – wyzwanie
 prompt: Pięć metrów wstążki trzeba pociąć na 6 równych kawałków. Jak długi będzie każdy kawałek? Czy będzie dłuższy, czy krótszy niż metr?
 hint: 'Zapisz dzielenie $5 : 6$ w postaci ułamka.'
-steps:
-  - label: 'Krok 1 – Zapisanie dzielenia w postaci ułamka'
-    text: 'Dzielimy $5\text{ m}$ wstążki na $6$ równych kawałków.'
-    eq: '5 : 6 = \frac{5}{6}'
-    op: 'Porównujemy długość kawałka z jednym metrem ($1 = \frac{6}{6}$)'
-    why: 'Sprawdzamy, czy $\frac{5}{6}$ metra to mniej, czy więcej niż całość.'
-  - label: 'Krok 2 – Porównanie z jednym metrem'
-    eq: '\frac{5}{6} < \frac{6}{6}'
-    note: 'Licznik $5$ jest mniejszy od mianownika $6$, więc ułamek jest mniejszy od $1$.'
+parts:
+  - label: 'a) Jak długi będzie każdy kawałek?'
+    idea: '$5\text{ m}$ dzielimy na $6$ równych kawałków – takie dzielenie zapisujemy ułamkiem.'
+    final: '5\text{ m} : 6 = \frac{5}{6}\text{ m}'
+  - label: 'b) Dłuższy czy krótszy niż metr?'
+    idea: 'Porównaj z całym metrem: $1 = \frac{6}{6}$. Licznik $5$ jest mniejszy od mianownika $6$, więc ułamek jest mniejszy od $1$.'
+    final: '\frac{5}{6} < \frac{6}{6} = 1'
 result: 'Każdy kawałek będzie miał **$\frac{5}{6}$ metra** i będzie **krótszy** niż metr.'
 ```
 

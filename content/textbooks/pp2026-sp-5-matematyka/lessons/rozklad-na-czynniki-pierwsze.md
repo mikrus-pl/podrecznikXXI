@@ -97,24 +97,18 @@ Gdy dobrze znasz tabliczkę mnożenia, najszybszą metodą w pamięci albo na br
 Zobacz, jak rozgałęzia się liczba **72**:
 
 ```derivation
-title: 'Drzewko rozkładu liczby 72 krok po kroku'
-intro: 'Rozbijamy liczbę $72$ na kolejne czynniki, aż zostaną wyłącznie liczby pierwsze.'
+title: Przykład – drzewko rozkładu
+task: '\text{Rozłóż na czynniki pierwsze: } 72'
+idea: 'Zacznij od iloczynu z tabliczki mnożenia: $72 = 8 \cdot 9$. Każdą liczbę złożoną rozbijaj dalej, aż na końcach gałązek zostaną same liczby pierwsze.'
 steps:
-  - label: 'Start – Pierwszy podział z tabliczki mnożenia'
-    eq: '72 = 8 \cdot 9'
-    op: 'Rozkładamy oba czynniki złożone: $8 = 2 \cdot 4$ oraz $9 = 3 \cdot 3$'
-    why: 'Ani $8$, ani $9$ nie jest liczbą pierwszą, więc rozgałęziamy obie gałęzie drzewka.'
-  - label: 'Krok 2 – Rozgałęzienie gałęzi $8$ i $9$'
-    eq: '72 = (2 \cdot 4) \cdot (3 \cdot 3)'
-    op: 'Rozkładamy jeszcze liczbę złożoną $4 = 2 \cdot 2$'
-    why: 'Czynniki $2$ i $3$ są już liczbami pierwszymi (liśćmi), została tylko czwórka.'
-  - label: 'Krok 3 – Wszystkie czynniki są już pierwsze'
-    eq: '72 = 2 \cdot 2 \cdot 2 \cdot 3 \cdot 3'
-    op: 'Skracamy powtarzające się czynniki zapisem potęgowym'
-    why: 'Trzy dwójki zapisujemy krótko jako $2^3$, a dwie trójki jako $3^2$.'
-  - label: 'Krok 4 – Zapis z potęgami'
-    eq: '72 = 2^3 \cdot 3^2'
-result: 'Wszystkie liście drzewka liczby $72$ dają iloczyn **$2^3 \cdot 3^2$**.'
+  - eq: '72 = 8 \cdot 9'
+    op: 'Rozbijamy $8 = 2 \cdot 4$ i $9 = 3 \cdot 3$'
+    why: 'Ani $8$, ani $9$ nie jest liczbą pierwszą, więc obie gałązki rosną dalej.'
+  - eq: '72 = (2 \cdot 4) \cdot (3 \cdot 3)'
+    op: 'Rozbijamy jeszcze $4 = 2 \cdot 2$'
+  - eq: '72 = 2 \cdot 2 \cdot 2 \cdot 3 \cdot 3'
+    op: 'Trzy dwójki to $2^3$, dwie trójki to $3^2$'
+final: '72 = 2^3 \cdot 3^2'
 ```
 
 Drzewko jest świetne dla liczb, których czynniki od razu widzisz (jak $72 = 8 \cdot 9$ albo $45 = 5 \cdot 9$). A co, gdy trafisz na większą albo mniej oczywistą liczbę, taką jak $180$ czy $252$? Wtedy niezawodna jest **pionowa kreska**!
@@ -228,23 +222,25 @@ Gdy rozkładasz liczbę zakończoną zerem, nie musisz jej od razu męczyć dzie
 Zobacz, jak błyskawicznie rozłożysz **$360$** oraz **$700$**:
 
 ```derivation
-title: 'Skrót z zerami – rozkład liczb 360 i 700'
-intro: 'Zamiast dzielić krok po kroku przy kresce, odcinamy zera jako iloczyny $10 = 2 \cdot 5$ albo $100 = 2^2 \cdot 5^2$.'
-steps:
-  - label: 'Przykład 1 – Liczba 360'
-    eq: '360 = 36 \cdot 10'
-    op: 'Rozkładamy osobno $36 = 2^2 \cdot 3^2$ oraz $10 = 2 \cdot 5$'
-    why: 'Liczba $36 = 4 \cdot 9 = 2^2 \cdot 3^2$, a jedno zero na końcu to zawsze para $2 \cdot 5$.'
-  - eq: '360 = (2^2 \cdot 3^2) \cdot (2 \cdot 5)'
-    op: 'Łączymy powtarzające się dwójki i porządkujemy czynniki rosnąco'
-    why: 'Dwie dwójki i jedna dwójka dają razem trzy dwójki, czyli $2^3$.'
-  - eq: '360 = 2^3 \cdot 3^2 \cdot 5'
-  - label: 'Przykład 2 – Liczba 700'
-    eq: '700 = 7 \cdot 100'
-    op: 'Zastępujemy $100$ rozkładem $2^2 \cdot 5^2$ i porządkujemy czynniki'
-    why: 'Dwa zera na końcu to od razu dwie dwójki i dwie piątki, a $7$ jest już liczbą pierwszą.'
-  - eq: '700 = 2^2 \cdot 5^2 \cdot 7'
-result: 'Dzięki skrótowi z zerami rozkładamy $360 = 2^3 \cdot 3^2 \cdot 5$ i $700 = 2^2 \cdot 5^2 \cdot 7$ w kilka sekund!'
+title: Skrót z zerami
+parts:
+  - label: 'a)'
+    task: '360'
+    idea: 'Odetnij zero: $360 = 36 \cdot 10$. Zero na końcu to zawsze para $2 \cdot 5$, a $36 = 4 \cdot 9$ rozkładamy osobno.'
+    steps:
+      - eq: '360 = 36 \cdot 10'
+        op: 'Rozkładamy $36 = 2^2 \cdot 3^2$ i $10 = 2 \cdot 5$'
+      - eq: '360 = (2^2 \cdot 3^2) \cdot (2 \cdot 5)'
+        op: 'Łączymy dwójki'
+        why: 'Dwie dwójki i jeszcze jedna dwójka to razem trzy dwójki, czyli $2^3$.'
+    final: '360 = 2^3 \cdot 3^2 \cdot 5'
+  - label: 'b)'
+    task: '700'
+    idea: 'Dwa zera na końcu to $100 = 2^2 \cdot 5^2$, a $7$ jest już liczbą pierwszą.'
+    steps:
+      - eq: '700 = 7 \cdot 100'
+        op: 'Zamieniamy $100$ na $2^2 \cdot 5^2$ i ustawiamy czynniki od najmniejszego'
+    final: '700 = 2^2 \cdot 5^2 \cdot 7'
 ```
 
 Co jeszcze daje rozkład na czynniki pierwsze? Pozwala błyskawicznie odpowiadać na pytania o podzielność bez żadnego dzielenia! Spójrz na rozkład liczby $180$:
@@ -289,41 +285,38 @@ items:
 title: Zadanie 1 – rozkład trzech liczb
 prompt: 'Rozłóż na czynniki pierwsze (drzewkiem albo z pionową kreską) i zapisz z potęgami: a) $96$, b) $140$, c) $225$.'
 hint: 'Dla $140$ pamiętaj o zerze na końcu ($14 \cdot 10$). Dla $225$ sprawdź podzielność przez $5$ oraz przez $3$.'
-steps:
-  - label: 'Podpunkt a) – Liczba 96'
-    eq: '96 = 2 \cdot 48'
-    op: 'Dzielimy $48$ przez $2$'
-    why: 'Liczba $48$ jest parzysta, więc wyciągamy kolejną dwójkę.'
-  - eq: '96 = 2 \cdot 2 \cdot 24'
-    op: 'Rozbijamy parzystą liczbę $24$ przez $2$'
-    why: 'Każde dzielenie przez $2$ zmniejsza liczbę o połowę.'
-  - eq: '96 = 2 \cdot 2 \cdot 2 \cdot 12'
-    op: 'Rozbijamy $12 = 2 \cdot 6$, a potem $6 = 2 \cdot 3$'
-    why: 'Powtarzamy dzielenie przez $2$, aż zostanie liczba pierwsza $3$.'
-  - eq: '96 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 3'
-    op: 'Zapisujemy pięć dwójek jako potęgę $2^5$'
-    why: 'Zapis potęgowy jest krótszy i czytelniejszy.'
-  - eq: '96 = 2^5 \cdot 3'
-  - label: 'Podpunkt b) – Liczba 140 (skrót z zerem)'
-    eq: '140 = 14 \cdot 10'
-    op: 'Rozkładamy osobno $14 = 2 \cdot 7$ oraz $10 = 2 \cdot 5$'
-    why: 'Oba mniejsze czynniki od razu rozpadają się na liczby pierwsze.'
-  - eq: '140 = (2 \cdot 7) \cdot (2 \cdot 5)'
-    op: 'Porządkujemy czynniki rosnąco i łączymy dwie dwójki w $2^2$'
-    why: 'Mnożenie jest przemienne, więc możemy ustawić czynniki od najmniejszego.'
-  - eq: '140 = 2^2 \cdot 5 \cdot 7'
-  - label: 'Podpunkt c) – Liczba 225 (pionowa kreska)'
-    eq: '225 : 3 = 75'
-    op: 'Sprawdzamy $75$ przez $3$'
-    why: 'Suma cyfr $7 + 5 = 12$ dzieli się przez $3$, więc znów dzielimy przez $3$.'
-  - eq: '75 : 3 = 25'
-    op: 'Dzielimy $25$ przez $5$ dwa razy'
-    why: 'Liczba $25 = 5 \cdot 5$, więc dostajemy dwie piątki i kończymy na jedynce.'
-  - eq: '225 = 3 \cdot 3 \cdot 5 \cdot 5'
-    op: 'Skracamy powtarzające się czynniki potęgami'
-    why: 'Dwie trójki to $3^2$, a dwie piątki to $5^2$.'
-  - eq: '225 = 3^2 \cdot 5^2'
-result: '**Odpowiedź:** a) $96 = 2^5 \cdot 3$, b) $140 = 2^2 \cdot 5 \cdot 7$, c) $225 = 3^2 \cdot 5^2$.'
+parts:
+  - label: 'a)'
+    task: '96'
+    idea: 'Liczba $96$ jest parzysta, więc wyciągamy dwójki, dopóki zostaje liczba parzysta.'
+    steps:
+      - eq: '96 = 2 \cdot 48 = 2 \cdot 2 \cdot 24 = 2 \cdot 2 \cdot 2 \cdot 12'
+        op: 'Rozbijamy $12 = 2 \cdot 6$, a potem $6 = 2 \cdot 3$'
+      - eq: '96 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 3'
+        op: 'Pięć dwójek to $2^5$'
+    final: '96 = 2^5 \cdot 3'
+  - label: 'b)'
+    task: '140'
+    idea: 'Odetnij zero: $140 = 14 \cdot 10$. Obie mniejsze liczby od razu rozpadają się na liczby pierwsze.'
+    steps:
+      - eq: '140 = 14 \cdot 10'
+        op: 'Rozkładamy $14 = 2 \cdot 7$ i $10 = 2 \cdot 5$'
+      - eq: '140 = (2 \cdot 7) \cdot (2 \cdot 5)'
+        op: 'Ustawiamy czynniki od najmniejszego, dwie dwójki to $2^2$'
+        why: 'Przy mnożeniu kolejność czynników nie zmienia wyniku, więc możemy je ustawić od najmniejszego.'
+    final: '140 = 2^2 \cdot 5 \cdot 7'
+  - label: 'c)'
+    task: '225'
+    idea: 'Suma cyfr $2 + 2 + 5 = 9$ dzieli się przez $3$, więc przy pionowej kresce dzielimy najpierw przez $3$, a potem przez $5$.'
+    steps:
+      - eq: '225 : 3 = 75'
+        op: 'Znów dzielimy przez $3$'
+        why: 'Suma cyfr $7 + 5 = 12$ też dzieli się przez $3$.'
+      - eq: '75 : 3 = 25'
+        op: 'Zostało $25 = 5 \cdot 5$ – zbieramy wszystkie czynniki'
+      - eq: '225 = 3 \cdot 3 \cdot 5 \cdot 5'
+        op: 'Dwie trójki to $3^2$, dwie piątki to $5^2$'
+    final: '225 = 3^2 \cdot 5^2'
 ```
 
 ```reveal
@@ -334,49 +327,56 @@ prompt: |
   b) $54 = 2 \cdot 3 \cdot 9$
   c) $63 = 1 \cdot 3 \cdot 3 \cdot 7$
 hint: 'Sprawdź, czy wszystkie czynniki po prawej stronie są naprawdę liczbami pierwszymi!'
-steps:
-  - label: 'Podpunkt a) – Liczby $4$ i $6$ są złożone'
-    eq: '48 = 2 \cdot 4 \cdot 6'
-    op: 'Rozbijamy złożone czynniki: $4 = 2 \cdot 2$ oraz $6 = 2 \cdot 3$'
-    why: 'W rozkładzie na czynniki pierwsze wolno zostawić wyłącznie liczby pierwsze.'
-  - eq: '48 = 2 \cdot (2 \cdot 2) \cdot (2 \cdot 3)'
-    op: 'Zliczamy wszystkie dwójki i zapisujemy z potęgą'
-    why: 'Mamy cztery dwójki i jedną trójkę.'
-  - eq: '48 = 2^4 \cdot 3'
-  - label: 'Podpunkt b) – Liczba $9$ jest złożona'
-    eq: '54 = 2 \cdot 3 \cdot 9'
-    op: 'Rozbijamy $9 = 3 \cdot 3$'
-    why: 'Dziewiątka dzieli się przez $3$, więc trzeba ją rozłożyć dalej.'
-  - eq: '54 = 2 \cdot 3 \cdot 3 \cdot 3'
-    op: 'Zapisujemy trzy trójki jako $3^3$'
-    why: 'Otrzymujemy uporządkowany zapis z potęgą.'
-  - eq: '54 = 2 \cdot 3^3'
-  - label: 'Podpunkt c) – Jedynka nie jest liczbą pierwszą'
-    eq: '63 = 1 \cdot 3 \cdot 3 \cdot 7'
-    op: 'Usuwamy jedynkę i łączymy dwie trójki w potęgę $3^2$'
-    why: 'Liczba $1$ nie jest liczbą pierwszą, więc nigdy nie wpisujemy jej do rozkładu.'
-  - eq: '63 = 3^2 \cdot 7'
-result: '**Odpowiedź:** a) $48 = 2^4 \cdot 3$, b) $54 = 2 \cdot 3^3$, c) $63 = 3^2 \cdot 7$.'
+parts:
+  - label: 'a)'
+    task: '48 = 2 \cdot 4 \cdot 6'
+    idea: 'Liczby $4$ i $6$ nie są pierwsze, a w rozkładzie mogą zostać tylko liczby pierwsze. Rozbijamy $4 = 2 \cdot 2$ i $6 = 2 \cdot 3$.'
+    steps:
+      - eq: '48 = 2 \cdot (2 \cdot 2) \cdot (2 \cdot 3)'
+        op: 'Są cztery dwójki i jedna trójka'
+    final: '48 = 2^4 \cdot 3'
+  - label: 'b)'
+    task: '54 = 2 \cdot 3 \cdot 9'
+    idea: 'Liczba $9$ nie jest pierwsza, bo $9 = 3 \cdot 3$ – rozbijamy ją dalej.'
+    steps:
+      - eq: '54 = 2 \cdot 3 \cdot 3 \cdot 3'
+        op: 'Trzy trójki to $3^3$'
+    final: '54 = 2 \cdot 3^3'
+  - label: 'c)'
+    task: '63 = 1 \cdot 3 \cdot 3 \cdot 7'
+    idea: 'Jedynka nie jest liczbą pierwszą, więc nigdy nie wpisujemy jej do rozkładu. Usuwamy ją, reszta czynników jest dobra.'
+    steps:
+      - eq: '63 = 3 \cdot 3 \cdot 7'
+        op: 'Dwie trójki to $3^2$'
+    final: '63 = 3^2 \cdot 7'
 ```
 
 ```reveal
 title: Zadanie 3 – podzielność prosto z kodu DNA!
 prompt: 'Liczba $A$ ma rozkład na czynniki pierwsze $A = 2 \cdot 2 \cdot 3 \cdot 5 \cdot 7$. Bez obliczania samej liczby $A$ odpowiedz, czy $A$ dzieli się przez: a) $14$, b) $20$, c) $9$, d) $35$?'
 hint: 'Rozłóż każdy pytany dzielnik na czynniki pierwsze i sprawdź, czy wszystkie jego klocki znajdują się w rozkładzie liczby $A$.'
-steps:
-  - label: 'Podpunkt a) – Czy $A$ dzieli się przez $14$?'
-    eq: '14 = 2 \cdot 7'
-    note: 'W rozkładzie liczby $A$ jest i dwójka, i siódemka – więc **TAK**!'
-  - label: 'Podpunkt b) – Czy $A$ dzieli się przez $20$?'
-    eq: '20 = 2 \cdot 2 \cdot 5'
-    note: 'W rozkładzie liczby $A$ są dwie dwójki i piątka – więc **TAK**!'
-  - label: 'Podpunkt c) – Czy $A$ dzieli się przez $9$?'
-    eq: '9 = 3 \cdot 3'
-    note: 'W rozkładzie liczby $A$ jest tylko **jedna** trójka, a potrzebujemy dwóch – więc **NIE**!'
-  - label: 'Podpunkt d) – Czy $A$ dzieli się przez $35$?'
-    eq: '35 = 5 \cdot 7'
-    note: 'W rozkładzie liczby $A$ jest i piątka, i siódemka – więc **TAK**!'
-result: '**Odpowiedź:** Liczba $A$ dzieli się przez **$14$**, **$20$** oraz **$35$**, natomiast **nie dzieli się** przez **$9$**.'
+parts:
+  - label: 'a) Czy $A$ dzieli się przez $14$?'
+    idea: 'Rozłóż $14$ na czynniki pierwsze i sprawdź, czy każdy z nich jest w rozkładzie $A = 2 \cdot 2 \cdot 3 \cdot 5 \cdot 7$.'
+    steps:
+      - eq: '14 = 2 \cdot 7'
+        note: 'W rozkładzie $A$ jest dwójka i jest siódemka.'
+    final: '\text{tak, } A \text{ dzieli się przez } 14'
+  - label: 'b) Czy $A$ dzieli się przez $20$?'
+    steps:
+      - eq: '20 = 2 \cdot 2 \cdot 5'
+        note: 'W rozkładzie $A$ są dwie dwójki i piątka.'
+    final: '\text{tak, } A \text{ dzieli się przez } 20'
+  - label: 'c) Czy $A$ dzieli się przez $9$?'
+    steps:
+      - eq: '9 = 3 \cdot 3'
+        note: 'Potrzebne są dwie trójki, a w rozkładzie $A$ jest tylko **jedna**.'
+    final: '\text{nie, } A \text{ nie dzieli się przez } 9'
+  - label: 'd) Czy $A$ dzieli się przez $35$?'
+    steps:
+      - eq: '35 = 5 \cdot 7'
+        note: 'W rozkładzie $A$ jest piątka i jest siódemka.'
+    final: '\text{tak, } A \text{ dzieli się przez } 35'
 ```
 
 ## Sprawdź się

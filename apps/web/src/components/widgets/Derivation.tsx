@@ -17,13 +17,35 @@ export interface DerivationStep {
   why?: string;
 }
 
+/**
+ * Jedno zadanie (podpunkt) rozwiązywane osobno: własna karta z zadaniem, sposobem, krokami i wynikiem.
+ * Między podpunktami nie ma strzałek – nie wynikają jeden z drugiego.
+ */
+export interface DerivationPart {
+  /** oznaczenie podpunktu, np. „b)” */
+  label?: string;
+  /** zadanie do policzenia (czysty LaTeX), np. `14 \cdot 5` – pokazane na górze karty */
+  task?: string;
+  /** sposób (strategia) jednym zdaniem – nazwany wprost etykietą „Sposób” */
+  idea?: string;
+  steps?: DerivationStep[];
+  /** pełna równość z wynikiem (czysty LaTeX), np. `14 \cdot 5 = 70` */
+  final?: string;
+}
+
 export interface DerivationSpec {
   title?: string;
   intro?: string;
-  steps: DerivationStep[];
+  steps?: DerivationStep[];
   result?: string;
   /** jeśli true, opisy przejść są domyślnie rozwinięte pod każdym łącznikiem */
   showAll?: boolean;
+  /** skrót dla jednego zadania: to samo co `parts` z jednym elementem */
+  task?: string;
+  idea?: string;
+  final?: string;
+  /** kilka osobnych zadań (podpunktów) – każde we własnej karcie */
+  parts?: DerivationPart[];
 }
 
 function normalizeEquation(raw: unknown): string {
@@ -317,25 +339,122 @@ function TransitionPill({
  * a między liniami znajduje się interaktywny przypis (hover/klik) tłumaczący
  * operację i logikę wyboru kolejnego kroku.
  */
+function cleanSteps(steps: unknown): DerivationStep[] {
+  // pusty element listy w YAML („- ”) daje null – pomijamy go, zamiast wywracać całą lekcję
+  return (Array.isArray(steps) ? steps : []).filter((s): s is DerivationStep => Boolean(s) && typeof s === "object");
+}
+
+/** Lista wierszy połączonych strzałkami (jeden ciąg przekształceń). */
+function StepList({ steps, tail, expandedAll }: { steps: DerivationStep[]; tail: boolean; expandedAll: boolean }) {
+  return (
+    <ol className="deriv-list">
+      {steps.map((step, idx) => {
+        const isLast = idx === steps.length - 1;
+        const hasTransition = Boolean(step.op || step.why) && (!isLast || tail);
+        const eqBlock = step.eq ? `$$\n${normalizeEquation(step.eq)}\n$$` : null;
+        return (
+          <li key={idx} className="deriv-item">
+            <div className="deriv-step-card">
+              {step.label && (
+                <div className="deriv-step-label">
+                  <MiniMarkdown text={inlineText(step.label)} inline />
+                </div>
+              )}
+              {step.text && (
+                <div className="deriv-step-text">
+                  <MiniMarkdown text={step.text} />
+                </div>
+              )}
+              {eqBlock && (
+                <div className="deriv-eq">
+                  <MiniMarkdown text={eqBlock} glossary={false} />
+                </div>
+              )}
+              {step.note && (
+                <div className="deriv-step-note">
+                  <MiniMarkdown text={step.note} />
+                </div>
+              )}
+            </div>
+            {hasTransition && <TransitionPill op={step.op} why={step.why} expandedAll={expandedAll} />}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** Karta jednego zadania: zadanie → „Sposób” → kroki → wynik. */
+function PartCard({ part, expandedAll }: { part: DerivationPart; expandedAll: boolean }) {
+  const steps = cleanSteps(part.steps);
+  const task = part.task ? normalizeEquation(part.task) : "";
+  const final = part.final ? normalizeEquation(part.final) : "";
+  return (
+    <section className="deriv-part">
+      {(part.label || task) && (
+        <div className="deriv-part-head">
+          {part.label && (
+            <span className="deriv-part-tag">
+              <MiniMarkdown text={inlineText(part.label)} inline glossary={false} />
+            </span>
+          )}
+          {task && (
+            <span className="deriv-part-task">
+              <MiniMarkdown text={`$${task}$`} inline glossary={false} />
+            </span>
+          )}
+        </div>
+      )}
+      {part.idea && (
+        <div className="deriv-part-idea">
+          <span className="deriv-part-idea-tag">Sposób</span>
+          <div className="deriv-part-idea-body">
+            <MiniMarkdown text={part.idea} />
+          </div>
+        </div>
+      )}
+      {steps.length > 0 && <StepList steps={steps} tail={Boolean(final)} expandedAll={expandedAll} />}
+      {final && (
+        <div className="deriv-part-final">
+          <span className="deriv-part-final-tag">Wynik</span>
+          <span className="deriv-part-final-eq">
+            <MiniMarkdown text={`$${final}$`} inline glossary={false} />
+          </span>
+        </div>
+      )}
+    </section>
+  );
+}
+
 export function DerivationSteps({
   intro,
   steps,
   result,
   showAll = false,
   embedded = false,
+  parts,
+  task,
+  idea,
+  final,
 }: {
   intro?: string;
-  steps: DerivationStep[];
+  steps?: DerivationStep[];
   result?: string;
   showAll?: boolean;
   embedded?: boolean;
+  parts?: DerivationPart[];
+  task?: string;
+  idea?: string;
+  final?: string;
 }) {
   const [expandedAll, setExpandedAll] = useState(showAll);
-  // pusty element listy w YAML („- ”) daje null – pomijamy go, zamiast wywracać całą lekcję
-  const safeSteps = (Array.isArray(steps) ? steps : []).filter(
-    (s): s is DerivationStep => Boolean(s) && typeof s === "object",
-  );
-  const hasWhy = safeSteps.some((s) => Boolean(s?.why));
+  const safeSteps = cleanSteps(steps);
+  const partList: DerivationPart[] | null = Array.isArray(parts)
+    ? parts.filter((p): p is DerivationPart => Boolean(p) && typeof p === "object")
+    : task || idea || final
+      ? [{ task, idea, final, steps: safeSteps }]
+      : null;
+  const hasWhy = (partList ? partList.flatMap((p) => cleanSteps(p.steps)) : safeSteps).some((s) => Boolean(s?.why));
 
   return (
     <div className={`deriv-flow${embedded ? " is-embedded" : ""}`}>
@@ -363,42 +482,23 @@ export function DerivationSteps({
       {intro && hasWhy && !expandedAll && (
         <p className="deriv-tip-sub">{TIP}</p>
       )}
-      <ol className="deriv-list">
-        {safeSteps.map((step, idx) => {
-          const isLast = idx === safeSteps.length - 1;
-          const hasTransition = Boolean(step.op || step.why) && (!isLast || Boolean(result));
-          const eqBlock = step.eq ? `$$\n${normalizeEquation(step.eq)}\n$$` : null;
-          return (
-            <li key={idx} className="deriv-item">
-              <div className="deriv-step-card">
-                {step.label && (
-                  <div className="deriv-step-label">
-                    <MiniMarkdown text={inlineText(step.label)} inline />
-                  </div>
-                )}
-                {step.text && (
-                  <div className="deriv-step-text">
-                    <MiniMarkdown text={step.text} />
-                  </div>
-                )}
-                {eqBlock && (
-                  <div className="deriv-eq">
-                    <MiniMarkdown text={eqBlock} glossary={false} />
-                  </div>
-                )}
-                {step.note && (
-                  <div className="deriv-step-note">
-                    <MiniMarkdown text={step.note} />
-                  </div>
-                )}
-              </div>
-              {hasTransition && (
-                <TransitionPill op={step.op} why={step.why} expandedAll={expandedAll} />
-              )}
-            </li>
-          );
-        })}
-      </ol>
+      {partList && Array.isArray(parts) && idea && (
+        <div className="deriv-part-idea is-shared">
+          <span className="deriv-part-idea-tag">Sposób</span>
+          <div className="deriv-part-idea-body">
+            <MiniMarkdown text={idea} />
+          </div>
+        </div>
+      )}
+      {partList ? (
+        <div className="deriv-parts">
+          {partList.map((part, i) => (
+            <PartCard key={i} part={part} expandedAll={expandedAll} />
+          ))}
+        </div>
+      ) : (
+        <StepList steps={safeSteps} tail={Boolean(result)} expandedAll={expandedAll} />
+      )}
       {result && (
         <div className="deriv-result">
           <span className="deriv-result-tag">Wniosek</span>
@@ -422,6 +522,10 @@ export function Derivation({ spec }: { spec: DerivationSpec }) {
         steps={spec.steps ?? []}
         result={spec.result}
         showAll={spec.showAll}
+        parts={spec.parts}
+        task={spec.task}
+        idea={spec.idea}
+        final={spec.final}
       />
     </div>
   );

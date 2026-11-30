@@ -31,10 +31,18 @@ poprzednią i przeliczył ok. 47 tys. wyrażeń – bez ubytków treści (5 przy
 przeglądarce (458 przerobionych lekcji przy 375 px, 45 lekcji rozszerzonych ze wszystkimi scenami przy 375 i
 1280 px: błędy konsoli i widżetów, montaż scen, kroki i „Odkrywaj”, szerokość strony, ucięte wzory) – bez uwag.
 
+**Rozwiązania krok po kroku w kl. IV–V (2026-11-30).** Po uwagach autora projektu (nagłówki kroków nie mówiły, jakie
+zadanie liczymy; „Dlaczego tak?” powtarzało rachunek; strzałki łączyły osobne podpunkty) widżety `derivation` i
+`reveal` dostały układ: zadanie z liczbami (`task`) → „Sposób” jednym zdaniem (`idea`) → wiersze rachunku → „Wynik”
+(`final`), a osobne podpunkty – własne karty (`parts`). Autor zatwierdził go na dwóch wzorcach; sześć zespołów
+przerobiło 119 lekcji matematyki kl. IV i V (objaśnień „Dlaczego tak?” 1543 → 263). Rachunki przeliczone automatycznie
+(3687 równości), wyniki porównane z poprzednią wersją, przegląd w przeglądarce z rozwiniętymi rozwiązaniami przy 375
+i 1280 px – bez uwag. Zasady pisania – `docs/CONTENT_GUIDE.md`, „Jak pisać rozwiązania krok po kroku”.
+
 | podręcznik | wersja | lekcje (z tematów) | ze sceną | co dalej |
 |---|---|---|---|---|
-| `pp2026-sp-4-matematyka` | 0.6.0 | 106 / 106 | 98 | przegląd dydaktyczny z nauczycielem, test przeciągania w scenach na telefonie |
-| `pp2026-sp-5-matematyka` | 0.4.0 | 56 / 56 | 56 | przegląd dydaktyczny z nauczycielem; lupa na osi liczbowej dla zakresu ujemnego (`lupa-na-osi`) |
+| `pp2026-sp-4-matematyka` | 0.6.1 | 106 / 106 | 98 | przegląd dydaktyczny z nauczycielem, test przeciągania w scenach na telefonie |
+| `pp2026-sp-5-matematyka` | 0.4.1 | 56 / 56 | 56 | przegląd dydaktyczny z nauczycielem; lupa na osi liczbowej dla zakresu ujemnego (`lupa-na-osi`) |
 | `pp2026-sp-6-matematyka` | 0.3.0 | 46 / 46 | 40 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen (drobne napisy na telefonie, własne dane z lekcji w starszych scenach klas IV–V) |
 | `pp2026-sp-7-matematyka` | 0.3.0 | 48 / 48 | 41 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen; scena wykresu droga–czas |
 | `pp2026-sp-8-matematyka` | 0.3.0 | 36 / 36 | 30 | recenzja nowych lekcji z nauczycielem; litery wierzchołków prostopadłościanu w tekście (A–H) zgodne ze sceną przekrojów |
@@ -115,9 +123,9 @@ Rzeczy, które działają, ale można je dopracować przy recenzji z nauczyciele
   (obejście: `key`); brak wspólnego komponentu osi i wykresu funkcji dla scen SVG (kopie w `*-wspolne`); `useKadr`
   i odtwarzacz `usePlay` żyją w plikach fizyki i biologii (sceny matematyki importują je między przedmiotami);
   kontrolka `choice` ustawia jeden klucz.
-- Wyprowadzenia (`derivation`), uwagi z audytu do recenzji z nauczycielem: w kl. 4–5 bardzo dużo komentarzy (mediana
-  89 słów na blok, dymek nawet przy „7 zł + 4 zł = 11 zł”); 234 przejścia łączą strzałką osobne podpunkty zadania,
-  jakby wynikały z siebie (np. SP4 `mnozenie-i-dzielenie`, zadanie 1); w wyjaśnieniach quizów i tabelach część ogniw
+- Wyprowadzenia (`derivation`): kl. IV–V mają już nowy układ (zadanie → Sposób → kroki → Wynik, podpunkty osobno);
+  kl. VI–VIII, fizyka i chemia SP oraz liceum mają jeszcze układ Neona – dużo objaśnień i strzałki między osobnymi
+  podpunktami – do przerobienia tak samo (decyzja autora). Z audytu Neona zostaje: w wyjaśnieniach quizów i tabelach część ogniw
   pośrednich znikła (np. `\sqrt{125}` w SP8 `graniastoslupy-proste-i-prawidlowe`); w 15 lekcjach SP Neon zmienił teksty
   kroków scen (rozbite łańcuchy równości, rachunek przeniesiony pod scenę – zostawione); angielskie nazwy wielkości
   w nawiasach w fizyce liceum. Wygląd: zmiana Neona zmniejszyła wzory także w innych widżetach; przy 320 px wzór w

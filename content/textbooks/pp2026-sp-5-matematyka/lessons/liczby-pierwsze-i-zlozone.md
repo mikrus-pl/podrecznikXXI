@@ -215,19 +215,15 @@ Spójrz na cztery najsłynniejsze „przebierańce” poniżej $100$:
 - **$91$**: nie dzieli się przez $2$, $3$ ani $5$ – ale zobacz, jak szybko sprawdza się siódemkę!
 
 ```derivation
-title: Jak zdemaskować przebierańca 91?
+title: Jak zdemaskować przebierańca?
 intro: 'Liczba $91$ nie dzieli się przez $2$ (jest nieparzysta), przez $3$ (suma cyfr $9 + 1 = 10$) ani przez $5$ (nie kończy się na $0$ ani $5$). Sprawdzamy dzielenie przez $7$!'
+idea: 'Rozbij $91$ na dwie części, które łatwo rozpoznać w tabliczce mnożenia przez $7$: $70$ i $21$.'
 steps:
-  - label: 'Krok 1 – Rozbijamy $91$ na wygodną wielokrotność $7$ i resztę'
-    eq: '91 = 70 + 21'
-    op: 'Zapisujemy oba składniki jako wielokrotności liczby $7$'
-    why: 'Zarówno $70$, jak i $21$ łatwo rozpoznać w tabliczce mnożenia przez $7$.'
-  - label: 'Krok 2 – Wyciągamy wspólny czynnik $7$'
-    eq: '70 + 21 = 7 \cdot 10 + 7 \cdot 3'
-    op: 'Łączymy liczbę siódemek ($10 + 3$)'
-    why: 'Dziesięć siódemek i jeszcze trzy siódemki to razem trzynaście siódemek.'
-  - label: 'Krok 3 – Zapisujemy $91$ jako iloczyn'
-    eq: '91 = 7 \cdot 13'
+  - eq: '91 = 70 + 21'
+    op: 'Zapisujemy obie części jako siódemki'
+  - eq: '70 + 21 = 7 \cdot 10 + 7 \cdot 3'
+    op: 'Dziesięć siódemek i trzy siódemki to trzynaście siódemek'
+final: '91 = 7 \cdot 13'
 result: 'Liczba $91$ dzieli się przez $7$ i przez $13$, więc jest **liczbą złożoną**!'
 ```
 
@@ -273,24 +269,26 @@ items:
 title: Zadanie 1 – sprawdź cztery podejrzane liczby
 prompt: 'Rozstrzygnij, które z liczb: $43$, $57$, $67$, $77$ są pierwsze, a które złożone. Dla każdej złożonej podaj dzielnik większy od $1$ i mniejszy od niej samej.'
 hint: 'Skorzystaj z testu dla liczb poniżej 100: sprawdź podzielność przez $2, 3, 5$ i $7$.'
-steps:
-  - label: 'Liczba $43$ – test przez $2$, $3$, $5$ i $7$'
-    text: 'Liczba $43$ jest nieparzysta (nie przez $2$), suma cyfr $4 + 3 = 7$ nie dzieli się przez $3$, nie kończy się na $5$. Sprawdzamy dzielenie przez $7$:'
-    eq: '43 : 7 = 6\text{ r. }1'
-    note: 'Żadna z liczb $2, 3, 5, 7$ nie dzieli $43$, więc $43$ jest **liczbą pierwszą**.'
-  - label: 'Liczba $57$ – sprawdzamy sumę cyfr'
-    eq: '5 + 7 = 12'
-    op: 'Dzielimy $57$ przez $3$'
-    why: 'Suma cyfr wynosi $12$, a $12$ dzieli się przez $3$, więc cała liczba $57$ też dzieli się przez $3$.'
-  - eq: '57 = 3 \cdot 19'
-    note: 'Liczba $57$ jest **złożona** (dzielniki: $3$ lub $19$).'
-  - label: 'Liczba $67$ – test przez $2$, $3$, $5$ i $7$'
-    text: 'Liczba $67$ jest nieparzysta (nie przez $2$), suma cyfr $6 + 7 = 13$ nie dzieli się przez $3$, nie kończy się na $5$. Sprawdzamy dzielenie przez $7$:'
-    eq: '67 : 7 = 9\text{ r. }4'
-    note: 'Żadna z liczb $2, 3, 5, 7$ nie dzieli $67$, więc $67$ jest **liczbą pierwszą**.'
-  - label: 'Liczba $77$ – sprawdzamy podzielność przez $7$'
-    eq: '77 = 7 \cdot 11'
-    note: 'Liczba $77$ jest **złożona** (dzielniki: $7$ lub $11$).'
+parts:
+  - label: 'Liczba $43$'
+    idea: '$43$ jest nieparzysta (nie przez $2$), suma cyfr $4 + 3 = 7$ nie dzieli się przez $3$, a liczba nie kończy się na $0$ ani $5$. Zostaje sprawdzić dzielenie przez $7$.'
+    steps:
+      - eq: '43 : 7 = 6\text{ r. }1'
+        note: 'Żadna z liczb $2, 3, 5, 7$ nie dzieli $43$, więc $43$ jest **liczbą pierwszą**.'
+  - label: 'Liczba $57$'
+    idea: 'Suma cyfr $5 + 7 = 12$ dzieli się przez $3$, więc cała liczba $57$ też dzieli się przez $3$.'
+    steps:
+      - eq: '5 + 7 = 12'
+        op: 'Dzielimy $57$ przez $3$'
+    final: '57 = 3 \cdot 19'
+  - label: 'Liczba $67$'
+    idea: '$67$ jest nieparzysta (nie przez $2$), suma cyfr $6 + 7 = 13$ nie dzieli się przez $3$, a liczba nie kończy się na $0$ ani $5$. Zostaje sprawdzić dzielenie przez $7$.'
+    steps:
+      - eq: '67 : 7 = 9\text{ r. }4'
+        note: 'Żadna z liczb $2, 3, 5, 7$ nie dzieli $67$, więc $67$ jest **liczbą pierwszą**.'
+  - label: 'Liczba $77$'
+    idea: 'Sprawdzamy dzielenie przez $7$: $77$ to $70$ i jeszcze $7$.'
+    final: '77 = 7 \cdot 11'
 result: 'Liczby pierwsze to **$43$** i **$67$**. Liczby złożone to **$57$** (dzieli się np. przez $3$) oraz **$77$** (dzieli się np. przez $7$).'
 ```
 

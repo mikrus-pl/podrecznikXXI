@@ -28,30 +28,36 @@ Trójki zajmują cały wyświetlacz i wyglądają, jakby nigdy nie miały się s
 Każdy skończony ułamek dziesiętny to zamaskowany ułamek zwykły o mianowniku $10$, $100$ albo $1000$. Wystarczy go uważnie przeczytać i na końcu **skrócić do postaci nieskracalnej**:
 
 ```derivation
-title: 'Przykłady – Zamiana ułamka dziesiętnego na zwykły nieskracalny'
-intro: 'Najpierw zapisujemy liczbę z mianownikiem $10$, $100$ lub $1000$, a potem skracamy przez wspólny dzielnik licznika i mianownika.'
-steps:
-  - label: 'Przykład 1 – Części dziesiąte ($0{,}6$)'
-    eq: '0{,}6 = \frac{6}{10}'
-    op: 'Skracamy licznik i mianownik przez $2$'
-    why: 'Zarówno $6$, jak i $10$ dzielą się przez $2$.'
-  - eq: '\frac{3}{5}'
-  - label: 'Przykład 2 – Części setne ($0{,}35$)'
-    eq: '0{,}35 = \frac{35}{100}'
-    op: 'Skracamy przez $5$'
-    why: 'Obie liczby kończą się na $5$ lub $0$, więc dzielą się przez $5$.'
-  - eq: '\frac{7}{20}'
-  - label: 'Przykład 3 – Części tysięczne ($0{,}125$)'
-    eq: '0{,}125 = \frac{125}{1000}'
-    op: 'Skracamy przez $125$'
-    why: 'W $1000$ mieści się dokładnie osiem razy $125$ ($8 \cdot 125 = 1000$).'
-  - eq: '\frac{1}{8}'
-  - label: 'Przykład 4 – Liczba z całościami ($2{,}08$)'
-    eq: '2{,}08 = 2\frac{8}{100}'
-    op: 'Zostawiamy $2$ całości, a część ułamkową skracamy przez $4$'
-    why: 'Całości się nie zmieniają – skracamy wyłącznie licznik i mianownik ułamka.'
-  - eq: '2\frac{2}{25}'
-result: 'Wyniki w postaci nieskracalnej: $\frac{3}{5}$, $\frac{7}{20}$, $\frac{1}{8}$ oraz $2\frac{2}{25}$.'
+title: Przykłady – ułamek dziesiętny na zwykły
+parts:
+  - label: 'a) Części dziesiąte'
+    task: '0{,}6'
+    idea: 'Sześć dziesiątych to $\frac{6}{10}$. Licznik i mianownik dzielą się przez $2$, więc skracamy.'
+    steps:
+      - eq: '0{,}6 = \frac{6}{10}'
+        op: 'Skracamy przez $2$'
+    final: '0{,}6 = \frac{3}{5}'
+  - label: 'b) Części setne'
+    task: '0{,}35'
+    idea: 'Trzydzieści pięć setnych to $\frac{35}{100}$. Obie liczby kończą się na $5$ lub $0$, więc dzielą się przez $5$.'
+    steps:
+      - eq: '0{,}35 = \frac{35}{100}'
+        op: 'Skracamy przez $5$'
+    final: '0{,}35 = \frac{7}{20}'
+  - label: 'c) Części tysięczne'
+    task: '0{,}125'
+    idea: 'Sto dwadzieścia pięć tysięcznych to $\frac{125}{1000}$, a w $1000$ mieści się dokładnie osiem razy $125$.'
+    steps:
+      - eq: '0{,}125 = \frac{125}{1000}'
+        op: 'Skracamy przez $125$'
+    final: '0{,}125 = \frac{1}{8}'
+  - label: 'd) Liczba z całościami'
+    task: '2{,}08'
+    idea: 'Całości zostają bez zmian – skracamy tylko część ułamkową $\frac{8}{100}$.'
+    steps:
+      - eq: '2{,}08 = 2\frac{8}{100}'
+        op: 'Skracamy część ułamkową przez $4$'
+    final: '2{,}08 = 2\frac{2}{25}'
 ```
 
 ## Zamiana ułamka zwykłego na dziesiętny – dwie metody
@@ -61,49 +67,47 @@ Kiedy chcesz zamienić ułamek zwykły na dziesiętny, masz do wyboru dwie drogi
 **Droga 1 – rozszerzanie mianownika do $10$, $100$ lub $1000$** (najszybsza, gdy mianownik to dzielnik $10$, $100$ lub $1000$!):
 
 ```derivation
-title: 'Droga 1 – Rozszerzanie mianownika do 10, 100 lub 1000'
-intro: 'Dobieramy taki mnożnik, aby w mianowniku pojawiła się potęga dziesiątki.'
-steps:
-  - label: 'Przykład 1 – Mianownik $5$ rozszerzamy do $10$'
-    eq: '\frac{3}{5} = \frac{3 \cdot 2}{5 \cdot 2}'
-    op: 'Obliczamy nowy licznik i mianownik'
-    why: 'Ponieważ $5 \cdot 2 = 10$, otrzymujemy części dziesiąte.'
-  - eq: '\frac{6}{10} = 0{,}6'
-  - label: 'Przykład 2 – Mianownik $20$ rozszerzamy do $100$'
-    eq: '\frac{7}{20} = \frac{7 \cdot 5}{20 \cdot 5}'
-    op: 'Obliczamy ułamek o mianowniku $100$ i zapisujemy z przecinkiem'
-    why: 'Ponieważ $20 \cdot 5 = 100$, dostajemy części setne.'
-  - eq: '\frac{35}{100} = 0{,}35'
-  - label: 'Przykład 3 – Mianownik $25$ rozszerzamy do $100$'
-    eq: '\frac{9}{25} = \frac{9 \cdot 4}{25 \cdot 4}'
-    op: 'Mnożymy licznik i mianownik przez $4$'
-    why: 'Cztery dwudziestki piątki dają równą setkę.'
-  - eq: '\frac{36}{100} = 0{,}36'
-  - label: 'Przykład 4 – Mianownik $8$ rozszerzamy do $1000$'
-    eq: '\frac{3}{8} = \frac{3 \cdot 125}{8 \cdot 125}'
-    op: 'Mnożymy licznik i mianownik przez $125$'
-    why: 'Warto zapamiętać parę $8 \cdot 125 = 1000$ – daje od razu części tysięczne!'
-  - eq: '\frac{375}{1000} = 0{,}375'
+title: 'Droga 1 – rozszerzanie mianownika do 10, 100 lub 1000'
+parts:
+  - label: 'a)'
+    task: '\frac{3}{5}'
+    idea: 'Rozszerzamy przez $2$, bo $5 \cdot 2 = 10$ – dostaniemy części dziesiąte.'
+    steps:
+      - eq: '\frac{3}{5} = \frac{3 \cdot 2}{5 \cdot 2} = \frac{6}{10}'
+    final: '\frac{3}{5} = 0{,}6'
+  - label: 'b)'
+    task: '\frac{7}{20}'
+    idea: 'Rozszerzamy przez $5$, bo $20 \cdot 5 = 100$ – dostaniemy części setne.'
+    steps:
+      - eq: '\frac{7}{20} = \frac{7 \cdot 5}{20 \cdot 5} = \frac{35}{100}'
+    final: '\frac{7}{20} = 0{,}35'
+  - label: 'c)'
+    task: '\frac{9}{25}'
+    idea: 'Rozszerzamy przez $4$, bo cztery dwudziestki piątki dają równą setkę.'
+    steps:
+      - eq: '\frac{9}{25} = \frac{9 \cdot 4}{25 \cdot 4} = \frac{36}{100}'
+    final: '\frac{9}{25} = 0{,}36'
+  - label: 'd)'
+    task: '\frac{3}{8}'
+    idea: 'Rozszerzamy przez $125$, bo $8 \cdot 125 = 1000$ – tę parę warto zapamiętać, daje od razu części tysięczne.'
+    steps:
+      - eq: '\frac{3}{8} = \frac{3 \cdot 125}{8 \cdot 125} = \frac{375}{1000}'
+    final: '\frac{3}{8} = 0{,}375'
 result: 'Gdy mianownik dzieli $10$, $100$ lub $1000$, rozszerzanie prowadzi błyskawicznie do ułamka dziesiętnego.'
 ```
 
 **Droga 2 – dzielenie licznika przez mianownik** (działa dla **każdego** ułamka zwykłego na świecie, bo kreska ułamkowa to po prostu znak dzielenia!):
 
 ```derivation
-title: 'Droga 2 – Dzielenie licznika przez mianownik dla 3/8'
-intro: 'Kreskę ułamkową zamieniamy na dzielenie i dopisujemy zera po przecinku.'
+title: 'Droga 2 – dzielenie licznika przez mianownik'
+task: '\frac{3}{8}'
+idea: 'Kreska ułamkowa to znak dzielenia, więc dzielimy $3 : 8$. Do dzielnej dopisujemy przecinek i zera, żeby dzielić pisemnie dalej, aż do części tysięcznych.'
 steps:
-  - label: 'Krok 1 – Zapis jako iloraz'
-    eq: '\frac{3}{8} = 3 : 8'
-    op: 'Dopisujemy przecinek i zera do dzielnej ($3 = 3{,}000$)'
-    why: 'Dzięki zerom po przecinku możemy bezpiecznie wykonać dzielenie pisemne do części tysięcznych.'
-  - label: 'Krok 2 – Dzielenie z zerami po przecinku'
-    eq: '3{,}000 : 8'
+  - eq: '\frac{3}{8} = 3 : 8 = 3{,}000 : 8'
     op: 'Dzielimy kolejno: $30 : 8 = 3$ (reszta $6$), $60 : 8 = 7$ (reszta $4$), $40 : 8 = 5$ (reszta $0$)'
     why: 'Gdy reszta spada do $0$, dzielenie się kończy.'
-  - label: 'Krok 3 – Wynik'
-    eq: '0{,}375'
-result: 'Obie drogi dają dokładnie ten sam wynik: **$\frac{3}{8} = 0{,}375$**.'
+final: '\frac{3}{8} = 0{,}375'
+result: 'Obie drogi dają dokładnie ten sam wynik.'
 ```
 
 ## Kiedy dzielenie wpada w pętlę? Rozwinięcia okresowe!
@@ -268,80 +272,91 @@ pairs:
 title: 'Zadanie 1 – zamiana w obie strony'
 prompt: 'Zamień na ułamek zwykły nieskracalny: a) $0{,}45$, b) $1{,}04$. Zamień na ułamek dziesiętny: c) $\frac{13}{25}$, d) $\frac{7}{8}$.'
 hint: 'W c) rozszerz mianownik $25$ przez $4$ do $100$. W d) rozszerz mianownik $8$ przez $125$ do $1000$ (albo podziel $7 : 8$).'
-steps:
-  - label: 'Podpunkt a) – $0{,}45$ na ułamek zwykły'
-    eq: '0{,}45 = \frac{45}{100}'
-    op: 'Skracamy licznik i mianownik przez $5$'
-    why: 'Obie liczby dzielą się przez $5$, a po skróceniu otrzymamy ułamek nieskracalny.'
-  - eq: '\frac{9}{20}'
-  - label: 'Podpunkt b) – $1{,}04$ na liczbę mieszaną'
-    eq: '1{,}04 = 1\frac{4}{100}'
-    op: 'Skracamy część ułamkową przez $4$'
-    why: 'Jedna całość zostaje bez zmian, a $100 : 4 = 25$.'
-  - eq: '1\frac{1}{25}'
-  - label: 'Podpunkt c) – $\frac{13}{25}$ na ułamek dziesiętny'
-    eq: '\frac{13}{25} = \frac{13 \cdot 4}{25 \cdot 4}'
-    op: 'Mnożymy licznik i mianownik przez $4$'
-    why: 'W mianowniku dostaniemy $100$, czyli wygodne części setne.'
-  - eq: '\frac{52}{100} = 0{,}52'
-  - label: 'Podpunkt d) – $\frac{7}{8}$ na ułamek dziesiętny'
-    eq: '\frac{7}{8} = \frac{7 \cdot 125}{8 \cdot 125}'
-    op: 'Mnożymy licznik i mianownik przez $125$'
-    why: 'Ponieważ $8 \cdot 125 = 1000$, od razu odczytujemy części tysięczne.'
-  - eq: '\frac{875}{1000} = 0{,}875'
-result: 'Wyniki: a) **$\frac{9}{20}$**, b) **$1\frac{1}{25}$**, c) **$0{,}52$**, d) **$0{,}875$**.'
+parts:
+  - label: 'a)'
+    task: '0{,}45'
+    idea: 'Czterdzieści pięć setnych to $\frac{45}{100}$. Obie liczby dzielą się przez $5$.'
+    steps:
+      - eq: '0{,}45 = \frac{45}{100}'
+        op: 'Skracamy przez $5$'
+    final: '0{,}45 = \frac{9}{20}'
+  - label: 'b)'
+    task: '1{,}04'
+    idea: 'Jedna całość zostaje bez zmian, a część ułamkową $\frac{4}{100}$ skracamy – bo $100 : 4 = 25$.'
+    steps:
+      - eq: '1{,}04 = 1\frac{4}{100}'
+        op: 'Skracamy część ułamkową przez $4$'
+    final: '1{,}04 = 1\frac{1}{25}'
+  - label: 'c)'
+    task: '\frac{13}{25}'
+    idea: 'Rozszerzamy przez $4$, bo $25 \cdot 4 = 100$ – dostaniemy wygodne części setne.'
+    steps:
+      - eq: '\frac{13}{25} = \frac{13 \cdot 4}{25 \cdot 4} = \frac{52}{100}'
+    final: '\frac{13}{25} = 0{,}52'
+  - label: 'd)'
+    task: '\frac{7}{8}'
+    idea: 'Rozszerzamy przez $125$, bo $8 \cdot 125 = 1000$ – od razu odczytamy części tysięczne.'
+    steps:
+      - eq: '\frac{7}{8} = \frac{7 \cdot 125}{8 \cdot 125} = \frac{875}{1000}'
+    final: '\frac{7}{8} = 0{,}875'
 ```
 
 ```reveal
 title: 'Zadanie 2 – test dwójek i piątek bez dzielenia!'
 prompt: 'Nie wykonując dzielenia, sprawdź, które z poniższych ułamków mają rozwinięcie dziesiętne skończone, a które okresowe: a) $\frac{7}{40}$, b) $\frac{5}{14}$, c) $\frac{6}{15}$, d) $\frac{9}{24}$.'
 hint: 'Pamiętaj o najważniejszym pierwszym kroku: najpierw sprawdź, czy dany ułamek da się skrócić!'
-steps:
-  - label: 'Podpunkt a) – $\frac{7}{40}$'
-    text: 'Ułamek jest nieskracalny. Rozkładamy mianownik na czynniki pierwsze:'
-    eq: '40 = 2 \cdot 2 \cdot 2 \cdot 5'
-    note: 'Występują wyłącznie dwójki i piątki – rozwinięcie jest **skończone** ($0{,}175$).'
-  - label: 'Podpunkt b) – $\frac{5}{14}$'
-    text: 'Ułamek jest nieskracalny. Rozkładamy mianownik:'
-    eq: '14 = 2 \cdot 7'
-    note: 'Pojawia się czynnik $7$ (inny niż $2$ i $5$) – rozwinięcie jest **okresowe**.'
-  - label: 'Podpunkt c) – $\frac{6}{15}$'
-    eq: '\frac{6}{15}'
-    op: 'Najpierw skracamy ułamek przez $3$'
-    why: 'Test dwójek i piątek działa dopiero po skróceniu ułamka do postaci nieskracalnej!'
-  - eq: '\frac{2}{5}'
-    note: 'W mianowniku została sama piątka – rozwinięcie jest **skończone** ($0{,}4$).'
-  - label: 'Podpunkt d) – $\frac{9}{24}$'
-    eq: '\frac{9}{24}'
-    op: 'Najpierw skracamy ułamek przez $3$'
-    why: 'Trójka z mianownika ($24 = 2 \cdot 2 \cdot 2 \cdot 3$) zniknie podczas skracania.'
-  - eq: '\frac{3}{8}'
-    note: 'Mianownik to $8 = 2 \cdot 2 \cdot 2$ (same dwójki) – rozwinięcie jest **skończone** ($0{,}375$)!'
-result: 'Rozwinięcie **skończone**: a) $\frac{7}{40}$, c) $\frac{6}{15}$, d) $\frac{9}{24}$. Rozwinięcie **okresowe**: b) $\frac{5}{14}$.'
+parts:
+  - label: 'a)'
+    task: '\frac{7}{40}'
+    idea: 'Ułamek jest nieskracalny, więc od razu rozkładamy mianownik na czynniki pierwsze. Same dwójki i piątki oznaczają rozwinięcie skończone.'
+    steps:
+      - eq: '40 = 2 \cdot 2 \cdot 2 \cdot 5'
+        note: 'Występują wyłącznie dwójki i piątki.'
+    final: '\frac{7}{40} = 0{,}175 \ \text{– skończone}'
+  - label: 'b)'
+    task: '\frac{5}{14}'
+    idea: 'Ułamek jest nieskracalny – rozkładamy mianownik na czynniki pierwsze.'
+    steps:
+      - eq: '14 = 2 \cdot 7'
+        note: 'Pojawia się czynnik $7$ – inny niż $2$ i $5$.'
+    final: '\frac{5}{14} \ \text{– okresowe}'
+  - label: 'c)'
+    task: '\frac{6}{15}'
+    idea: 'Najpierw skracamy przez $3$, bo test dwójek i piątek działa dopiero dla ułamka nieskracalnego!'
+    steps:
+      - eq: '\frac{6}{15} = \frac{2}{5}'
+        note: 'W mianowniku została sama piątka.'
+    final: '\frac{6}{15} = 0{,}4 \ \text{– skończone}'
+  - label: 'd)'
+    task: '\frac{9}{24}'
+    idea: 'Najpierw skracamy przez $3$ – wtedy trójka z mianownika $24 = 2 \cdot 2 \cdot 2 \cdot 3$ zniknie.'
+    steps:
+      - eq: '\frac{9}{24} = \frac{3}{8}'
+        note: 'Mianownik to $8 = 2 \cdot 2 \cdot 2$ – same dwójki.'
+    final: '\frac{9}{24} = 0{,}375 \ \text{– skończone}'
 ```
 
 ```reveal
 title: 'Zadanie 3 – polowanie na cyfrę w okresie'
 prompt: 'Zapisz ułamek $\frac{4}{11}$ w postaci dziesiętnej z okresem, a następnie wyznacz **19. cyfrę po przecinku** w tym rozwinięciu.'
 hint: 'Podziel pisemnie $4 : 11$, sprawdź długość okresu, a potem podziel $19$ przez długość okresu i spójrz na resztę.'
-steps:
-  - label: 'Krok 1 – Dzielenie $4 : 11$ (pierwsza cyfra po przecinku)'
-    text: 'Ponieważ $4 < 11$, przed przecinkiem wpisujemy $0$ i dopisujemy zero do reszty:'
-    eq: '40 : 11 = 3 \quad (\text{reszta } 7)'
-    op: 'Dopisujemy zero do reszty $7$ i dzielimy dalej'
-    why: 'Szukamy drugiej cyfry po przecinku.'
-  - label: 'Krok 2 – Druga cyfra po przecinku'
-    eq: '70 : 11 = 6 \quad (\text{reszta } 4)'
-    op: 'Zauważamy, że wróciła początkowa reszta $4$'
-    why: 'Skoro reszta $4$ się powtórzyła, para cyfr $36$ będzie powtarzać się bez końca.'
-  - label: 'Krok 3 – Zapis z okresem'
-    eq: '\frac{4}{11} = 0{,}(36)'
-    op: 'Dzielimy numer pozycji ($19$) przez długość okresu ($2$)'
-    why: 'Okres ma $2$ cyfry: na pozycjach nieparzystych stoi $3$, a na parzystych $6$.'
-  - label: 'Krok 4 – Wyznaczenie 19. cyfry po przecinku'
-    eq: '19 : 2 = 9 \quad (\text{reszta } 1)'
-    note: 'Reszta $1$ oznacza pierwszą cyfrę okresu `36`, czyli cyfrę $3$.'
-result: 'Mamy $\frac{4}{11} = \mathbf{0{,}(36)}$, a **19. cyfrą po przecinku** jest **$3$**.'
+parts:
+  - label: 'a) Zapis z okresem'
+    task: '4 : 11'
+    idea: 'Dzielimy pisemnie: przed przecinkiem stoi $0$, bo $4 < 11$, a potem dopisujemy zera do reszt. Gdy powtórzy się reszta, powtórzą się też cyfry wyniku.'
+    steps:
+      - eq: '40 : 11 = 3 \quad (\text{reszta } 7)'
+        op: 'Dopisujemy zero do reszty $7$'
+      - eq: '70 : 11 = 6 \quad (\text{reszta } 4)'
+        op: 'Wróciła reszta $4$ – cyfry $36$ będą się powtarzać'
+        why: 'Od reszty $4$ zaczynaliśmy dzielenie. Skoro wróciła, dalej wszystko potoczy się tak samo: znów $3$, potem $6$ – i tak bez końca.'
+    final: '\frac{4}{11} = 0{,}(36)'
+  - label: 'b) Jaka jest 19. cyfra po przecinku?'
+    idea: 'Okres ma $2$ cyfry: na miejscach nieparzystych stoi $3$, a na parzystych $6$. Dzielimy numer miejsca przez długość okresu i patrzymy na resztę.'
+    steps:
+      - eq: '19 : 2 = 9 \quad (\text{reszta } 1)'
+        note: 'Reszta $1$ oznacza pierwszą cyfrę okresu $36$, czyli $3$.'
+    final: '\text{19. cyfra po przecinku to } 3'
 ```
 
 ## Sprawdź się

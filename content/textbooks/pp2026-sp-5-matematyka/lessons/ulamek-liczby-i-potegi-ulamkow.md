@@ -221,37 +221,33 @@ done: Zapamiętane!
 ```
 
 ```derivation
-title: 'Przykłady – Potęgowanie z nawiasem, bez nawiasu i z liczbą mieszaną'
-intro: 'Prześledź krok po kroku trzy typowe przykłady, w których łatwo o pomyłkę z nawiasem albo liczbą mieszaną.'
-steps:
-  - label: 'Przykład 1 – Cały ułamek w nawiasie'
-    eq: '\left(\frac{2}{3}\right)^2'
-    op: 'Zapisujemy potęgę jako mnożenie ułamka przez siebie'
-    why: 'Wykładnik $2$ za nawiasem oznacza, że mnożymy przez siebie cały ułamek $\frac{2}{3}$.'
-  - eq: '\frac{2}{3} \cdot \frac{2}{3}'
-    op: 'Mnożymy licznik przez licznik i mianownik przez mianownik'
-    why: 'W ten sposób otrzymujemy $\frac{2^2}{3^2}$.'
-  - eq: '\frac{4}{9}'
-  - label: 'Przykład 2 – Bez nawiasu'
-    eq: '\frac{2^2}{3}'
-    op: 'Podnosimy do kwadratu tylko licznik $2$'
-    why: 'Brak nawiasu sprawia, że potęga dotyczy wyłącznie dwójki w liczniku, a mianownik $3$ zostaje bez zmian.'
-  - eq: '\frac{4}{3}'
-    op: 'Wyłączamy całości z ułamka niewłaściwego'
-    why: 'W liczbie $4$ mieści się jedna trójka i zostaje reszta $1$.'
-  - eq: '1\frac{1}{3}'
-  - label: 'Przykład 3 – Liczba mieszana do kwadratu'
-    eq: '\left(1\frac{1}{2}\right)^2'
-    op: 'Zamieniamy liczbę mieszaną na ułamek niewłaściwy'
-    why: 'Liczby mieszanej nie potęgujemy po kawałku – musimy zapisać ją jako jeden ułamek ($1\frac{1}{2} = \frac{3}{2}$).'
-  - eq: '\left(\frac{3}{2}\right)^2'
-    op: 'Podnosimy do kwadratu licznik i mianownik'
-    why: 'Liczymy $3^2 = 9$ w liczniku oraz $2^2 = 4$ w mianowniku.'
-  - eq: '\frac{9}{4}'
-    op: 'Wyłączamy całości'
-    why: 'W $9$ mieszczą się dwie czwórki ($2 \cdot 4 = 8$) i zostaje $\frac{1}{4}$.'
-  - eq: '2\frac{1}{4}'
-result: 'Wyniki to odpowiednio: **$\frac{4}{9}$**, **$1\frac{1}{3}$** oraz **$2\frac{1}{4}$**.'
+title: Przykłady – potęga ułamka
+intro: 'Trzy przykłady, w których łatwo o pomyłkę z nawiasem albo z liczbą mieszaną.'
+parts:
+  - label: 'a) Cały ułamek w nawiasie'
+    task: '\left(\frac{2}{3}\right)^2'
+    idea: 'Wykładnik $2$ za nawiasem dotyczy całego ułamka, więc mnożymy $\frac{2}{3}$ przez siebie.'
+    steps:
+      - eq: '\left(\frac{2}{3}\right)^2 = \frac{2}{3} \cdot \frac{2}{3}'
+        op: 'Mnożymy licznik przez licznik i mianownik przez mianownik'
+    final: '\left(\frac{2}{3}\right)^2 = \frac{4}{9}'
+  - label: 'b) Bez nawiasu'
+    task: '\frac{2^2}{3}'
+    idea: 'Bez nawiasu potęga dotyczy tylko licznika $2$ – mianownik $3$ zostaje bez zmian.'
+    steps:
+      - eq: '\frac{2^2}{3} = \frac{4}{3}'
+        op: 'Wyłączamy całości'
+        why: 'W liczbie $4$ mieści się jedna trójka i zostaje reszta $1$.'
+    final: '\frac{2^2}{3} = 1\frac{1}{3}'
+  - label: 'c) Liczba mieszana do kwadratu'
+    task: '\left(1\frac{1}{2}\right)^2'
+    idea: 'Liczby mieszanej nie potęgujemy po kawałku. Najpierw zapisujemy ją jako jeden ułamek: $1\frac{1}{2} = \frac{3}{2}$.'
+    steps:
+      - eq: '\left(1\frac{1}{2}\right)^2 = \left(\frac{3}{2}\right)^2'
+        op: 'Potęgujemy licznik i mianownik: $3^2 = 9$, $2^2 = 4$'
+      - eq: '\left(\frac{3}{2}\right)^2 = \frac{9}{4}'
+        op: 'Wyłączamy całości: $9 = 2 \cdot 4 + 1$'
+    final: '\left(1\frac{1}{2}\right)^2 = 2\frac{1}{4}'
 ```
 
 ```callout
@@ -396,126 +392,103 @@ questions:
 ```reveal
 title: Zadanie 1 – ułamki wielkości z codziennego życia
 prompt: |-
-  Oblicz:  
-  a) $\frac{3}{8}$ z $64\text{ zł}$  
-  b) $\frac{5}{12}$ godziny (podaj wynik w minutach)  
-  c) $\frac{2}{5}$ kilograma (podaj wynik w gramach)  
+  Oblicz:
+  a) $\frac{3}{8}$ z $64\text{ zł}$
+  b) $\frac{5}{12}$ godziny (podaj wynik w minutach)
+  c) $\frac{2}{5}$ kilograma (podaj wynik w gramach)
   d) $\frac{3}{4}$ z $1\frac{1}{3}\text{ m}$
 hint: 'Pamiętaj o zamianie jednostek: $1\text{ godz.} = 60\text{ min}$, $1\text{ kg} = 1000\text{ g}$.'
-steps:
-  - label: 'Podpunkt a) – $\frac{3}{8}$ z $64\text{ zł}$'
-    eq: '\frac{3}{8} \cdot 64\text{ zł}'
-    op: 'Skracamy $64$ i $8$ przez $8$'
-    why: 'Ponieważ $64 : 8 = 8$, mianownik zamienia się w $1$ i zostaje proste mnożenie.'
-  - eq: '3 \cdot 8\text{ zł}'
-    op: 'Mnożymy $3 \cdot 8$'
-    why: 'Obliczamy wartość trzech ósmych z całej kwoty.'
-  - eq: '24\text{ zł}'
-  - label: 'Podpunkt b) – $\frac{5}{12}$ godziny'
-    text: 'Zamieniamy $1$ godzinę na $60\text{ min}$:'
-    eq: '\frac{5}{12} \cdot 60\text{ min}'
-    op: 'Skracamy $60$ i $12$ przez $12$'
-    why: 'W $60$ mieści się dokładnie pięć dwunastek ($60 : 12 = 5$).'
-  - eq: '5 \cdot 5\text{ min}'
-    op: 'Mnożymy $5 \cdot 5$'
-    why: 'Wyznaczamy wynik w minutach.'
-  - eq: '25\text{ min}'
-  - label: 'Podpunkt c) – $\frac{2}{5}$ kilograma'
-    text: 'Zamieniamy $1\text{ kg}$ na $1000\text{ g}$:'
-    eq: '\frac{2}{5} \cdot 1000\text{ g}'
-    op: 'Skracamy $1000$ i $5$ przez $5$'
-    why: 'Jedna piąta kilograma to $1000 : 5 = 200\text{ g}$.'
-  - eq: '2 \cdot 200\text{ g}'
-    op: 'Mnożymy $2 \cdot 200$'
-    why: 'Bierzemy dwie piąte kilograma.'
-  - eq: '400\text{ g}'
-  - label: 'Podpunkt d) – $\frac{3}{4}$ z $1\frac{1}{3}\text{ m}$'
-    eq: '\frac{3}{4} \cdot 1\frac{1}{3}\text{ m}'
-    op: 'Zamieniamy liczbę mieszaną na ułamek niewłaściwy'
-    why: 'Przed mnożeniem zapisujemy $1\frac{1}{3}$ jako $\frac{4}{3}$.'
-  - eq: '\frac{3}{4} \cdot \frac{4}{3}\text{ m}'
-    op: 'Skracamy na krzyż przez $3$ oraz przez $4$'
-    why: 'Mnożymy dwie liczby odwrotne, więc ich iloczyn wynosi dokładnie $1$.'
-  - eq: '1\text{ m}'
-result: 'Wyniki: a) **$24\text{ zł}$**, b) **$25\text{ min}$**, c) **$400\text{ g}$**, d) **$1\text{ m}$**.'
+parts:
+  - label: 'a)'
+    task: '\frac{3}{8}\text{ z }64\text{ zł}'
+    idea: 'Ułamek z liczby to mnożenie. Przed mnożeniem skracamy $64$ z $8$, bo $64 : 8 = 8$ – zostanie proste mnożenie.'
+    steps:
+      - eq: '\frac{3}{8} \cdot 64\text{ zł}'
+        op: 'Skracamy $64$ i $8$ przez $8$'
+      - eq: '3 \cdot 8\text{ zł} = 24\text{ zł}'
+    final: '\frac{3}{8}\text{ z }64\text{ zł} = 24\text{ zł}'
+  - label: 'b)'
+    task: '\frac{5}{12}\text{ godziny}'
+    idea: 'Godzina to $60\text{ min}$, więc liczymy $\frac{5}{12}$ z $60\text{ min}$. W $60$ mieści się dokładnie pięć dwunastek.'
+    steps:
+      - eq: '\frac{5}{12} \cdot 60\text{ min}'
+        op: 'Skracamy $60$ i $12$ przez $12$'
+      - eq: '5 \cdot 5\text{ min} = 25\text{ min}'
+    final: '\frac{5}{12}\text{ godziny} = 25\text{ min}'
+  - label: 'c)'
+    task: '\frac{2}{5}\text{ kg}'
+    idea: 'Kilogram to $1000\text{ g}$, więc liczymy $\frac{2}{5}$ z $1000\text{ g}$. Jedna piąta kilograma to $1000 : 5 = 200\text{ g}$.'
+    steps:
+      - eq: '\frac{2}{5} \cdot 1000\text{ g}'
+        op: 'Skracamy $1000$ i $5$ przez $5$'
+      - eq: '2 \cdot 200\text{ g} = 400\text{ g}'
+    final: '\frac{2}{5}\text{ kg} = 400\text{ g}'
+  - label: 'd)'
+    task: '\frac{3}{4}\text{ z }1\frac{1}{3}\text{ m}'
+    idea: 'Przed mnożeniem zamieniamy liczbę mieszaną na ułamek niewłaściwy: $1\frac{1}{3} = \frac{4}{3}$.'
+    steps:
+      - eq: '\frac{3}{4} \cdot 1\frac{1}{3}\text{ m} = \frac{3}{4} \cdot \frac{4}{3}\text{ m}'
+        op: 'Skracamy na krzyż przez $3$ oraz przez $4$'
+        why: 'Ułamki $\frac{3}{4}$ i $\frac{4}{3}$ to liczby odwrotne – ich iloczyn wynosi dokładnie $1$.'
+    final: '\frac{3}{4}\text{ z }1\frac{1}{3}\text{ m} = 1\text{ m}'
 ```
 
 ```reveal
 title: Zadanie 2 – potęgi z nawiasem i bez nawiasu
 prompt: |-
-  Oblicz i zapisz w najprostszej postaci:  
-  a) $\left(\frac{5}{6}\right)^2$  
-  b) $\left(\frac{1}{3}\right)^3$  
-  c) $\left(2\frac{1}{2}\right)^2$  
+  Oblicz i zapisz w najprostszej postaci:
+  a) $\left(\frac{5}{6}\right)^2$
+  b) $\left(\frac{1}{3}\right)^3$
+  c) $\left(2\frac{1}{2}\right)^2$
   d) $\frac{4^2}{5} - \left(\frac{2}{5}\right)^2$
 hint: 'W podpunkcie c) zamień liczbę mieszaną na ułamek niewłaściwy. W podpunkcie d) zwróć uwagę, gdzie stoi nawias!'
-steps:
-  - label: 'Podpunkt a)'
-    eq: '\left(\frac{5}{6}\right)^2'
-    op: 'Podnosimy do kwadratu licznik i mianownik'
-    why: 'Nawias obejmuje cały ułamek, więc liczymy $5^2$ w liczniku i $6^2$ w mianowniku.'
-  - eq: '\frac{5^2}{6^2}'
-    op: 'Obliczamy potęgi ($5 \cdot 5 = 25$, $6 \cdot 6 = 36$)'
-    why: 'Otrzymujemy ułamek nieskracalny.'
-  - eq: '\frac{25}{36}'
-  - label: 'Podpunkt b)'
-    eq: '\left(\frac{1}{3}\right)^3'
-    op: 'Podnosimy do trzeciej potęgi licznik i mianownik'
-    why: 'Wykładnik $3$ dotyczy całego ułamka w nawiasie.'
-  - eq: '\frac{1^3}{3^3}'
-    op: 'Obliczamy $1 \cdot 1 \cdot 1 = 1$ oraz $3 \cdot 3 \cdot 3 = 27$'
-    why: 'Wyznaczamy końcowy ułamek.'
-  - eq: '\frac{1}{27}'
-  - label: 'Podpunkt c)'
-    eq: '\left(2\frac{1}{2}\right)^2'
-    op: 'Zamieniamy liczbę mieszaną na ułamek niewłaściwy'
-    why: 'Ponieważ $2\frac{1}{2} = \frac{2 \cdot 2 + 1}{2} = \frac{5}{2}$, możemy teraz bezpiecznie potęgować cały ułamek.'
-  - eq: '\left(\frac{5}{2}\right)^2'
-    op: 'Podnosimy licznik i mianownik do kwadratu'
-    why: 'Liczymy $5^2 = 25$ oraz $2^2 = 4$.'
-  - eq: '\frac{25}{4}'
-    op: 'Wyłączamy całości'
-    why: 'W $25$ mieści się $6$ czwórek ($6 \cdot 4 = 24$) i zostaje reszta $1$.'
-  - eq: '6\frac{1}{4}'
-  - label: 'Podpunkt d)'
-    eq: '\frac{4^2}{5} - \left(\frac{2}{5}\right)^2'
-    op: 'Obliczamy obie potęgi, pilnując roli nawiasu'
-    why: 'W pierwszym ułamku bez nawiasu potęgujemy tylko licznik ($4^2 = 16$), a w drugim z nawiasem i licznik, i mianownik ($\frac{2^2}{5^2} = \frac{4}{25}$).'
-  - eq: '\frac{16}{5} - \frac{4}{25}'
-    op: 'Rozszerzamy pierwszy ułamek do wspólnego mianownika $25$'
-    why: 'Mnożymy licznik i mianownik ułamka $\frac{16}{5}$ przez $5$, aby móc odjąć liczniki.'
-  - eq: '\frac{80}{25} - \frac{4}{25}'
-    op: 'Odejmujemy liczniki ($80 - 4 = 76$)'
-    why: 'Mianowniki są już takie same.'
-  - eq: '\frac{76}{25}'
-    op: 'Wyłączamy całości'
-    why: 'W $76$ mieszczą się $3$ razy po $25$ ($3 \cdot 25 = 75$) i zostaje $\frac{1}{25}$.'
-  - eq: '3\frac{1}{25}'
-result: 'Wyniki: a) **$\frac{25}{36}$**, b) **$\frac{1}{27}$**, c) **$6\frac{1}{4}$**, d) **$3\frac{1}{25}$**.'
+parts:
+  - label: 'a)'
+    task: '\left(\frac{5}{6}\right)^2'
+    idea: 'Nawias obejmuje cały ułamek, więc do kwadratu podnosimy i licznik, i mianownik.'
+    steps:
+      - eq: '\left(\frac{5}{6}\right)^2 = \frac{5^2}{6^2} = \frac{25}{36}'
+    final: '\left(\frac{5}{6}\right)^2 = \frac{25}{36}'
+  - label: 'b)'
+    task: '\left(\frac{1}{3}\right)^3'
+    idea: 'Wykładnik $3$ dotyczy całego ułamka w nawiasie: licznik i mianownik mnożymy przez siebie trzy razy.'
+    steps:
+      - eq: '\left(\frac{1}{3}\right)^3 = \frac{1^3}{3^3} = \frac{1}{27}'
+    final: '\left(\frac{1}{3}\right)^3 = \frac{1}{27}'
+  - label: 'c)'
+    task: '\left(2\frac{1}{2}\right)^2'
+    idea: 'Najpierw zamieniamy liczbę mieszaną na ułamek niewłaściwy: $2\frac{1}{2} = \frac{2 \cdot 2 + 1}{2} = \frac{5}{2}$. Dopiero wtedy potęgujemy.'
+    steps:
+      - eq: '\left(2\frac{1}{2}\right)^2 = \left(\frac{5}{2}\right)^2 = \frac{25}{4}'
+        op: 'Wyłączamy całości'
+        why: 'W $25$ mieści się $6$ czwórek ($6 \cdot 4 = 24$) i zostaje reszta $1$.'
+    final: '\left(2\frac{1}{2}\right)^2 = 6\frac{1}{4}'
+  - label: 'd)'
+    task: '\frac{4^2}{5} - \left(\frac{2}{5}\right)^2'
+    idea: 'Uważaj na nawiasy: w $\frac{4^2}{5}$ potęgujemy tylko licznik, a w $\left(\frac{2}{5}\right)^2$ – licznik i mianownik. Potem sprowadzamy ułamki do wspólnego mianownika $25$ i odejmujemy.'
+    steps:
+      - eq: '\frac{4^2}{5} - \left(\frac{2}{5}\right)^2 = \frac{16}{5} - \frac{4}{25}'
+        op: 'Rozszerzamy $\frac{16}{5}$ przez $5$'
+        why: 'Liczniki można odjąć dopiero wtedy, gdy mianowniki są takie same.'
+      - eq: '\frac{16}{5} - \frac{4}{25} = \frac{80}{25} - \frac{4}{25} = \frac{76}{25}'
+        op: 'Wyłączamy całości: $76 = 3 \cdot 25 + 1$'
+    final: '\frac{4^2}{5} - \left(\frac{2}{5}\right)^2 = 3\frac{1}{25}'
 ```
 
 ```reveal
 title: Zadanie 3 – zakupy Stasia
 prompt: 'Staś miał $180\text{ zł}$ oszczędności. Wydał $\frac{2}{9}$ tej kwoty na książkę i $\frac{1}{4}$ pierwotnej kwoty na grę planszową. Ile złotych mu zostało?'
 hint: 'Oblicz osobno cenę książki i cenę gry, a potem odejmij ich sumę od $180\text{ zł}$ (albo policz, jaka część oszczędności mu została!).'
+idea: 'Oblicz osobno cenę książki i cenę gry – obie jako część ze $180\text{ zł}$. Potem odejmij wszystkie wydatki od oszczędności.'
 steps:
-  - label: 'Krok 1 – Cena książki ($\frac{2}{9}$ ze $180\text{ zł}$)'
-    eq: '\frac{2}{9} \cdot 180\text{ zł}'
-    op: 'Skracamy $180$ i $9$ przez $9$ ($180 : 9 = 20$) i mnożymy przez $2$'
-    why: 'Jedna dziewiąta oszczędności to $20\text{ zł}$, więc dwie dziewiąte to $2 \cdot 20\text{ zł}$.'
-  - eq: '40\text{ zł}'
-  - label: 'Krok 2 – Cena gry planszowej ($\frac{1}{4}$ ze $180\text{ zł}$)'
-    eq: '\frac{1}{4} \cdot 180\text{ zł}'
-    op: 'Dzielimy $180$ przez $4$'
-    why: 'Gra kosztowała czwartą część pierwotnej kwoty.'
-  - eq: '45\text{ zł}'
-  - label: 'Krok 3 – Łączne wydatki Stasia'
-    eq: '40\text{ zł} + 45\text{ zł} = 85\text{ zł}'
-    op: 'Odejmujemy łączne wydatki od początkowych oszczędności'
-    why: 'Różnica powie nam, ile pieniędzy zostało Stasiowi po zakupach.'
-  - label: 'Krok 4 – Kwota, która została'
-    eq: '180\text{ zł} - 85\text{ zł} = 95\text{ zł}'
-result: 'Stasiowi zostało **$95\text{ zł}$**.'
+  - eq: '\frac{2}{9} \cdot 180\text{ zł} = 2 \cdot 20\text{ zł} = 40\text{ zł}'
+    op: 'Teraz gra: $\frac{1}{4}$ ze $180\text{ zł}$'
+    why: 'Grę też liczymy ze $180\text{ zł}$, bo w zadaniu jest „pierwotna kwota”, a nie to, co zostało po kupieniu książki.'
+  - eq: '\frac{1}{4} \cdot 180\text{ zł} = 180\text{ zł} : 4 = 45\text{ zł}'
+    op: 'Dodajemy oba wydatki'
+  - eq: '40\text{ zł} + 45\text{ zł} = 85\text{ zł}'
+    op: 'Odejmujemy wydatki od oszczędności'
+final: '180\text{ zł} - 85\text{ zł} = 95\text{ zł}'
 ```
 
 ## Podsumowanie

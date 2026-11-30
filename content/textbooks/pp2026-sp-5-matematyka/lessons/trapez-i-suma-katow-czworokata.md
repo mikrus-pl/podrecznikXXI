@@ -210,49 +210,34 @@ Spróbuj rozwiązać każde zadanie najpierw samodzielnie!
 title: Zadanie 1 – kąty w trapezie prostokątnym
 prompt: 'Kąt rozwarty w trapezie prostokątnym ma miarę $134^\circ$. Podaj miary wszystkich czterech kątów tego trapezu.'
 hint: 'Dwa kąty przy prostopadłym ramieniu są proste ($90^\circ$), a czwarty kąt tworzy z kątem $134^\circ$ parę przy drugim ramieniu.'
+idea: 'Ramię prostopadłe do podstaw tworzy dwa kąty proste. Kąt ostry przy drugim ramieniu dopełnia $134^\circ$ do $180^\circ$, bo kąty przy jednym ramieniu trapezu dają razem $180^\circ$.'
 steps:
-  - label: 'Krok 1 – Kąty przy prostopadłym ramieniu'
-    text: 'Ramię prostopadłe do podstaw tworzy dwa kąty proste:'
-    eq: '90^\circ \text{ oraz } 90^\circ'
-    op: 'Obliczamy kąt ostry przy drugim ramieniu'
-    why: 'Dwa kąty przy tym samym ramieniu każdego trapezu dają razem $180^\circ$.'
-  - label: 'Krok 2 – Kąt ostry przy drugim ramieniu'
-    eq: '180^\circ - 134^\circ = 46^\circ'
+  - eq: '180^\circ - 134^\circ = 46^\circ'
     op: 'Sprawdzamy sumę wszystkich czterech kątów'
-    why: 'Suma kątów każdego czworokąta musi wynosić dokładnie $360^\circ$.'
-  - label: 'Krok 3 – Sprawdzenie'
-    eq: '90^\circ + 90^\circ + 134^\circ + 46^\circ = 360^\circ'
-result: '**Odpowiedź:** Cztery kąty tego trapezu mają miary **$90^\circ, 90^\circ, 134^\circ, 46^\circ$**.'
+    why: 'Kąty każdego czworokąta dają razem $360^\circ$. Jeśli suma wyjdzie inna, gdzieś jest błąd.'
+final: '90^\circ + 90^\circ + 134^\circ + 46^\circ = 360^\circ'
 ```
 
 ```reveal
 title: Zadanie 2 – trapez równoramienny z jednym znanym kątem
 prompt: 'W trapezie równoramiennym jeden z kątów przy krótszej podstawie ma $118^\circ$. Oblicz miary pozostałych trzech kątów tego trapezu.'
 hint: 'W trapezie równoramiennym kąty przy tej samej podstawie są równe, a kąty przy tym samym ramieniu sumują się do $180^\circ$.'
+idea: 'W trapezie równoramiennym kąty przy tej samej podstawie są równe, więc drugi kąt przy krótszej podstawie też ma $118^\circ$. Kąt przy dłuższej podstawie leży przy tym samym ramieniu co kąt $118^\circ$, więc razem dają $180^\circ$.'
 steps:
-  - label: 'Krok 1 – Drugi kąt przy krótszej podstawie'
-    text: 'W trapezie równoramiennym kąty przy tej samej podstawie są równe:'
-    eq: '118^\circ'
-    op: 'Obliczamy kąty przy dłuższej podstawie (dopełnienie do $180^\circ$)'
-    why: 'Kąt przy dłuższej podstawie tworzy parę przy tym samym ramieniu z kątem $118^\circ$, więc ich suma to $180^\circ$.'
-  - label: 'Krok 2 – Każdy z dwóch równych kątów przy dłuższej podstawie'
-    eq: '180^\circ - 118^\circ = 62^\circ'
+  - eq: '180^\circ - 118^\circ = 62^\circ'
     note: 'Oba kąty przy dłuższej podstawie są równe, więc każdy z nich ma $62^\circ$.'
-result: '**Odpowiedź:** Wszystkie cztery kąty tego trapezu to **$118^\circ, 118^\circ, 62^\circ, 62^\circ$**.'
+final: '118^\circ + 118^\circ + 62^\circ + 62^\circ = 360^\circ'
 ```
 
 ```reveal
 title: Zadanie 3 – czwarty kąt krzywego czworokąta
 prompt: 'W pewnym czworokącie bez boków równoległych trzy kąty mają miary $85^\circ$, $112^\circ$ i $68^\circ$. Jaką miarę ma czwarty kąt tego czworokąta?'
 hint: 'Suma wszystkich czterech kątów każdego czworokąta to $360^\circ$.'
+idea: 'Kąty każdego czworokąta dają razem $360^\circ$. Dodaj trzy znane kąty i odejmij ich sumę od $360^\circ$.'
 steps:
-  - label: 'Krok 1 – Suma trzech znanych kątów'
-    eq: '85^\circ + 112^\circ + 68^\circ = 265^\circ'
-    op: 'Odejmujemy tę sumę od $360^\circ$'
-    why: 'Wszystkie cztery kąty dowolnego czworokąta sumują się zawsze do $360^\circ$.'
-  - label: 'Krok 2 – Miara czwartego kąta'
-    eq: '360^\circ - 265^\circ = 95^\circ'
-result: '**Odpowiedź:** Czwarty kąt ma miarę **$95^\circ$**.'
+  - eq: '85^\circ + 112^\circ + 68^\circ = 265^\circ'
+    op: 'Odejmujemy od $360^\circ$'
+final: '360^\circ - 265^\circ = 95^\circ'
 ```
 
 ## Sprawdź się

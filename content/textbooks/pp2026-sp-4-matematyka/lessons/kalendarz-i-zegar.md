@@ -242,21 +242,19 @@ answer: 'Dokładnie 30 dni mają **cztery miesiące**: **kwiecień (IV), czerwie
 title: Zadanie 2 – z tarczy na zegar cyfrowy
 prompt: 'Kacper kończy lekcje „za dziesięć druga po południu”, a trening zaczyna „wpół do piątej po południu”. Zapisz obie godziny w systemie 24-godzinnym.'
 hint: '„Za dziesięć druga” oznacza 10 minut przed drugą, czyli 1:50 po południu. Po południu dodajemy 12 godzin.'
-steps:
+parts:
   - label: 'Koniec lekcji – „za dziesięć druga po południu”'
-    text: 'Dziesięć minut przed drugą po południu to godzina **1:50 po południu**.'
-    eq: '1 + 12'
-    op: 'Dodajemy $12$ do liczby godzin'
-    why: 'Po południu wskazówka godzinowa robi drugie okrążenie, więc w zapisie 24-godzinnym dodajemy $12$ godzin (minuty zostają bez zmian).'
-  - eq: '13'
-    note: 'Z dopisanymi minutami otrzymujemy godzinę **13:50**.'
+    idea: 'Dziesięć minut przed drugą to **1:50**. Po południu wskazówka godzinowa robi drugie okrążenie, więc do liczby godzin dodajemy $12$. Minuty zostają bez zmian.'
+    steps:
+      - eq: '1 + 12 = 13'
+        op: 'Dopisujemy minuty'
+    final: '\text{1:50 po południu} = \text{13:50}'
   - label: 'Początek treningu – „wpół do piątej po południu”'
-    text: 'Pół godziny do piątej po południu to godzina **4:30 po południu**.'
-    eq: '4 + 12'
-    op: 'Dodajemy $12$ do liczby godzin'
-    why: 'Tak samo przeliczamy godzinę popołudniową na zapis 24-godzinny.'
-  - eq: '16'
-    note: 'Z dopisanymi minutami otrzymujemy godzinę **16:30**.'
+    idea: 'Pół godziny przed piątą to **4:30**. Tak samo dodajemy $12$ do liczby godzin.'
+    steps:
+      - eq: '4 + 12 = 16'
+        op: 'Dopisujemy minuty'
+    final: '\text{4:30 po południu} = \text{16:30}'
 result: 'Kacper kończy lekcje o **13:50**, a trening zaczyna o **16:30**.'
 ```
 
@@ -264,19 +262,13 @@ result: 'Kacper kończy lekcje o **13:50**, a trening zaczyna o **16:30**.'
 title: Zadanie 3 – ile sekund trwa lekcja?
 prompt: 'Jedna lekcja w szkole trwa 45 minut. Ile to sekund?'
 hint: 'Każda minuta ma 60 sekund. Oblicz iloczyn $45 \cdot 60$.'
+idea: 'Każda z $45$ minut ma $60$ sekund. Mnożenie przez $60$ rozbij na mnożenie przez $6$, a potem przez $10$ – tak łatwiej policzyć w pamięci.'
 steps:
-  - label: 'Krok 1 – Zapisanie mnożenia'
-    text: 'Każda z $45$ minut ma po $60$ sekund.'
-    eq: '45 \cdot 60'
-    op: 'Rozbijamy liczbę $60$ na iloczyn $6 \cdot 10$'
-    why: 'Mnożenie najpierw przez $6$, a potem przez $10$ jest dużo prostsze do policzenia w pamięci.'
-  - eq: '45 \cdot 6 \cdot 10'
-    op: 'Obliczamy $45 \cdot 6$'
-    why: 'Liczymy w myślach: $40 \cdot 6 = 240$ oraz $5 \cdot 6 = 30$, co daje razem $270$.'
-  - eq: '270 \cdot 10'
-    op: 'Mnożymy wynik przez $10$'
-    why: 'Przy mnożeniu liczby naturalnej przez $10$ dopisujemy jedno zero na końcu.'
-  - eq: '2700'
+  - eq: '45 \cdot 60 = 45 \cdot 6 \cdot 10'
+    op: 'Liczymy $45 \cdot 6$, potem dopisujemy zero'
+  - eq: '45 \cdot 6 \cdot 10 = 270 \cdot 10 = 2700'
+    note: '$45 \cdot 6$ w pamięci: $40 \cdot 6 = 240$ i $5 \cdot 6 = 30$, razem $270$.'
+final: '45 \cdot 60 = 2700'
 result: 'Jedna lekcja szkolna trwa **$2700$ sekund**.'
 ```
 

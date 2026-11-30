@@ -156,49 +156,42 @@ Spróbuj policzyć w pamięci: **$16 \cdot 25$**. Wygląda groźnie? A teraz wyo
 3. Liczba płytek w ogóle się nie zmieniła! Zrób to jeszcze raz:
 
 ```derivation
-title: 'Przykład 1 – Obliczamy 16 · 25 przez połowienie i podwajanie'
-intro: 'Jedną liczbę dzielimy przez $2$, a drugą mnożymy przez $2$ – liczba płytek w prostokącie w ogóle się nie zmienia!'
+title: 'Przykład 1 – połowienie i podwajanie'
+task: '16 \cdot 25'
+idea: 'Podziel $16$ przez $2$, a $25$ pomnóż przez $2$ – prostokąt przecięty na pół i dostawiony z boku ma tyle samo płytek. Zrób tak dwa razy, aż dojdziesz do mnożenia przez $100$.'
 steps:
-  - label: 'Krok 1 – Prostokąt 16 × 25'
-    eq: '16 \cdot 25'
-    op: 'Dzielimy $16$ przez $2$, a $25$ mnożymy przez $2$'
-    why: 'Przecinamy prostokąt na pół i dostawiamy drugą połowę z boku – powstaje wygodniejsza liczba $50$.'
-  - label: 'Krok 2 – Prostokąt 8 × 50'
-    eq: '8 \cdot 50'
-    op: 'Powtarzamy: dzielimy $8$ przez $2$, a $50$ mnożymy przez $2$'
-    why: 'Z liczby $50$ dostajemy równą setkę ($100$), przez którą mnoży się w pamięci najłatwiej.'
-  - label: 'Krok 3 – Prostokąt 4 × 100'
-    eq: '4 \cdot 100'
-    op: 'Mnożymy przez $100$'
-    why: 'Dopisujemy dwa zera i mamy wynik!'
-  - eq: '400'
-result: 'Iloczyn $16 \cdot 25$ wynosi **$400$**.'
+  - eq: '16 \cdot 25 = 8 \cdot 50'
+    op: 'Jeszcze raz: $8$ dzielimy przez $2$, $50$ mnożymy przez $2$'
+    why: 'Z $50$ zrobi się równa setka, a przez $100$ mnoży się najłatwiej – wystarczy dopisać dwa zera.'
+  - eq: '8 \cdot 50 = 4 \cdot 100 = 400'
+final: '16 \cdot 25 = 400'
 ```
 
 Zobacz, jak błyskawicznie ta sama zasada działa w kolejnych przykładach:
 
 ```derivation
-title: 'Przykład 2 – Więcej szybkich mnożeń w pamięci'
-steps:
-  - label: 'Przykład A – Do pełnej dziesiątki ($14 \cdot 5$)'
-    eq: '14 \cdot 5'
-    op: 'Dzielimy $14$ przez $2$, a $5$ mnożymy przez $2$'
-    why: 'Zamiast mnożyć przez $5$, dostajemy łatwe mnożenie przez $10$.'
-  - eq: '7 \cdot 10 = 70'
-  - label: 'Przykład B – Dwa kroki do setki ($12 \cdot 25$)'
-    eq: '12 \cdot 25'
-    op: 'Dzielimy $12$ przez $2$, a $25$ mnożymy przez $2$'
-    why: 'Zbliżamy się do pełnej setki, zamieniając $25$ na $50$.'
-  - eq: '6 \cdot 50'
-    op: 'Ponownie dzielimy przez $2$ i mnożymy przez $2$'
-    why: 'Z liczby $50$ powstaje $100$.'
-  - eq: '3 \cdot 100 = 300'
-  - label: 'Przykład C – Jeden krok do setki ($18 \cdot 50$)'
-    eq: '18 \cdot 50'
-    op: 'Dzielimy $18$ przez $2$, a $50$ mnożymy przez $2$'
-    why: 'Liczba $50$ po podwojeniu od razu staje się setką.'
-  - eq: '9 \cdot 100 = 900'
-result: '$14 \cdot 5 = 70$, $12 \cdot 25 = 300$ oraz $18 \cdot 50 = 900$.'
+title: 'Przykład 2 – więcej szybkich mnożeń'
+parts:
+  - label: 'a)'
+    task: '14 \cdot 5'
+    idea: 'Podziel $14$ przez $2$, a $5$ pomnóż przez $2$ – zamiast mnożenia przez $5$ dostaniesz łatwe mnożenie przez $10$.'
+    steps:
+      - eq: '14 \cdot 5 = 7 \cdot 10 = 70'
+    final: '14 \cdot 5 = 70'
+  - label: 'b)'
+    task: '12 \cdot 25'
+    idea: 'Dwa razy podziel pierwszą liczbę przez $2$, a drugą pomnóż przez $2$ – z $25$ zrobi się $50$, a potem $100$.'
+    steps:
+      - eq: '12 \cdot 25 = 6 \cdot 50'
+        op: 'Jeszcze raz: $6$ przez $2$, $50$ razy $2$'
+      - eq: '6 \cdot 50 = 3 \cdot 100 = 300'
+    final: '12 \cdot 25 = 300'
+  - label: 'c)'
+    task: '18 \cdot 50'
+    idea: 'Podziel $18$ przez $2$, a $50$ pomnóż przez $2$ – od razu wyjdzie mnożenie przez $100$.'
+    steps:
+      - eq: '18 \cdot 50 = 9 \cdot 100 = 900'
+    final: '18 \cdot 50 = 900'
 ```
 
 ### Sztuczka 2: Równoczesne mnożenie lub dzielenie w dzieleniu
@@ -252,32 +245,28 @@ parts:
 Sprawdźmy to na dwóch rachunkach:
 
 ```derivation
-title: 'Przykład – Rozszerzanie i skracanie w dzieleniu'
-intro: 'W dzieleniu obie liczby zmieniamy w tę samą stronę – albo obie mnożymy, albo obie dzielimy przez tę samą liczbę.'
-steps:
-  - label: 'Przykład A – Rozszerzanie (mnożymy obie liczby przez $2$)'
-    eq: '150 : 25'
-    op: 'Mnożymy obie liczby przez $2$'
-    why: 'Zamiast dzielić przez $25$, zbliżamy się do łatwego dzielenia przez $100$.'
-  - eq: '300 : 50'
-    op: 'Ponownie mnożymy obie liczby przez $2$'
-    why: 'Podwojenie $50$ daje $100$, a dzielenie przez $100$ wykonujemy od razu w głowie.'
-  - eq: '600 : 100'
-    op: 'Dzielimy przez $100$'
-    why: 'W $600$ mieści się dokładnie $6$ setek.'
-  - eq: '6'
-  - label: 'Przykład B – Skracanie (dzielimy obie liczby przez $2$)'
-    eq: '360 : 12'
-    op: 'Dzielimy obie liczby przez $2$'
-    why: 'Zmniejszamy obie liczby dwukrotnie, żeby dzielnik był prostszy.'
-  - eq: '180 : 6'
-    op: 'Ponownie dzielimy obie liczby przez $2$'
-    why: 'Dzielenie przez $3$ jest jeszcze szybsze niż przez $6$.'
-  - eq: '90 : 3'
-    op: 'Dzielimy $90$ przez $3$'
-    why: 'Ponieważ $9 : 3 = 3$, to $90 : 3 = 30$.'
-  - eq: '30'
-result: '$150 : 25 = 6$ oraz $360 : 12 = 30$.'
+title: 'Przykład – rozszerzanie i skracanie w dzieleniu'
+intro: 'W dzieleniu obie liczby zmieniamy w tę samą stronę – albo obie mnożymy, albo obie dzielimy przez tę samą liczbę. Wynik się nie zmienia.'
+parts:
+  - label: 'a) Rozszerzanie'
+    task: '150 : 25'
+    idea: 'Pomnóż obie liczby przez $2$, i jeszcze raz – dzielnik $25$ zmieni się w $50$, a potem w $100$. Przez $100$ dzieli się najłatwiej.'
+    steps:
+      - eq: '150 : 25 = 300 : 50'
+        op: 'Jeszcze raz obie liczby razy $2$'
+      - eq: '300 : 50 = 600 : 100 = 6'
+    final: '150 : 25 = 6'
+  - label: 'b) Skracanie'
+    task: '360 : 12'
+    idea: 'Podziel obie liczby przez $2$, i jeszcze raz – dzielnik zmaleje z $12$ do $3$, a przez $3$ dzieli się szybko.'
+    steps:
+      - eq: '360 : 12 = 180 : 6'
+        op: 'Jeszcze raz obie liczby przez $2$'
+      - eq: '180 : 6 = 90 : 3'
+        op: 'Dzielimy $90$ przez $3$'
+        why: '$9 : 3 = 3$, więc $9$ dziesiątek podzielone przez $3$ to $3$ dziesiątki, czyli $30$.'
+      - eq: '90 : 3 = 30'
+    final: '360 : 12 = 30'
 ```
 
 ```callout
@@ -352,76 +341,77 @@ pairs:
 title: Zadanie 1 – koszulki na dwa sposoby
 prompt: 'Trzy jednakowe koszulki sportowe kosztują 45 zł. Ile zapłacisz za 9 takich koszulek? Rozwiąż zadanie na dwa sposoby: skokiem proporcjonalnym oraz przez cenę 1 sztuki.'
 hint: 'Ile razy więcej jest 9 koszulek niż 3 koszulki?'
-steps:
-  - label: 'Sposób 1 – Skok proporcjonalny (ile razy więcej koszulek?)'
-    eq: '9 : 3 = 3'
-    op: 'Mnożymy koszt $3$ koszulek przez $3$'
-    why: '$9$ koszulek to dokładnie $3$ razy więcej niż $3$ koszulki, więc zapłacimy $3$ razy więcej.'
-  - eq: '45\text{ zł} \cdot 3 = 135\text{ zł}'
-  - label: 'Sposób 2 – Przejście przez cenę 1 sztuki'
-    eq: '45\text{ zł} : 3 = 15\text{ zł}'
-    op: 'Mnożymy cenę $1$ koszulki przez $9$'
-    why: 'Skoro jedna koszulka kosztuje $15\text{ zł}$, to $9$ koszulek kosztuje $9$ razy więcej.'
-  - eq: '9 \cdot 15\text{ zł} = 135\text{ zł}'
-result: 'Za $9$ koszulek zapłacisz **$135\text{ zł}$** – oba sposoby dają dokładnie ten sam wynik.'
+parts:
+  - label: 'Sposób 1 – skok proporcjonalny'
+    idea: 'Sprawdź, ile razy więcej jest koszulek. Ile razy więcej koszulek, tyle razy więcej trzeba zapłacić.'
+    steps:
+      - eq: '9 : 3 = 3'
+        op: 'Płacimy $3$ razy tyle co za trzy koszulki'
+    final: '45\text{ zł} \cdot 3 = 135\text{ zł}'
+  - label: 'Sposób 2 – przez cenę 1 koszulki'
+    idea: 'Najpierw policz, ile kosztuje jedna koszulka, a potem weź $9$ razy tyle.'
+    steps:
+      - eq: '45\text{ zł} : 3 = 15\text{ zł}'
+        op: 'Jedna koszulka kosztuje $15\text{ zł}$ – mnożymy przez $9$'
+    final: '9 \cdot 15\text{ zł} = 135\text{ zł}'
+result: 'Za $9$ koszulek zapłacisz **$135\text{ zł}$** – oba sposoby dają ten sam wynik.'
 ```
 
 ```reveal
 title: Zadanie 2 – przepis na gofry
 prompt: 'Z przepisu na **6 gofrów** wynika, że potrzeba **180 g mąki** i **2 jajka**. Ile mąki i ile jajek potrzeba na **15 gofrów**?'
 hint: 'Liczba 15 nie jest wielokrotnością 6, ale jest wielokrotnością 3! Policz najpierw składniki na połowę przepisu (3 gofry).'
-steps:
-  - label: 'Krok 1 – Połowa przepisu (na 3 gofry)'
-    text: 'Dzielimy składniki na $6$ gofrów przez $2$, aby dostać przepis na $3$ gofry.'
-    eq: '180\text{ g} : 2 = 90\text{ g}'
-    note: 'Liczba jajek na $3$ gofry: $2 : 2 = 1$ jajko.'
-    op: 'Sprawdzamy, ile razy więcej jest $15$ gofrów niż $3$ gofry'
-    why: 'Liczba $15$ jest wielokrotnością $3$, więc łatwo przeskalujemy przepis z $3$ na $15$ gofrów.'
-  - label: 'Krok 2 – Wyznaczamy mnożnik'
-    eq: '15 : 3 = 5'
-    op: 'Mnożymy ilość mąki na $3$ gofry przez $5$'
-    why: 'Potrzebujemy $5$ razy większej porcji ciasta niż na $3$ gofry.'
-  - label: 'Krok 3 – Mąka na 15 gofrów'
-    eq: '5 \cdot 90\text{ g} = 450\text{ g}'
-    op: 'Mnożymy liczbę jajek na $3$ gofry przez $5$'
-    why: 'Wszystkie składniki przepisu zwiększamy tyle samo razy.'
-  - label: 'Krok 4 – Jajka na 15 gofrów'
-    eq: '5 \cdot 1 = 5'
-result: 'Na $15$ gofrów potrzeba **$450\text{ g}$ mąki** i **$5$ jajek**.'
+parts:
+  - label: 'a) Ile mąki?'
+    idea: 'Policz mąkę na $3$ gofry – to połowa przepisu. $15$ gofrów to $5$ razy po $3$ gofry, więc mąki trzeba $5$ razy tyle.'
+    steps:
+      - eq: '180\text{ g} : 2 = 90\text{ g}'
+        op: 'Sprawdzamy, ile razy więcej jest gofrów'
+        why: '$15$ nie dzieli się przez $6$, ale dzieli się przez $3$. Dlatego przechodzimy przez przepis na $3$ gofry.'
+      - eq: '15 : 3 = 5'
+        op: 'Bierzemy $5$ razy tyle mąki'
+    final: '5 \cdot 90\text{ g} = 450\text{ g}'
+  - label: 'b) Ile jajek?'
+    idea: 'Tak samo: na $3$ gofry wystarczy połowa jajek, a na $15$ gofrów trzeba $5$ razy tyle.'
+    steps:
+      - eq: '2 : 2 = 1'
+        op: 'Bierzemy $5$ razy tyle jajek'
+        why: 'Wszystkie składniki zwiększamy tyle samo razy co liczbę gofrów – inaczej gofry wyjdą inne niż w przepisie.'
+    final: '5 \cdot 1 = 5'
 ```
 
 ```reveal
 title: Zadanie 3 – sprytne rachunki w pamięci
 prompt: |
-  Oblicz w pamięci, wykorzystując podwajanie i połowienie albo równoczesne skalowanie dzielnej i dzielnika:  
-  a) $24 \cdot 25$  
-  b) $350 : 50$  
+  Oblicz w pamięci, wykorzystując podwajanie i połowienie albo równoczesne skalowanie dzielnej i dzielnika:
+  a) $24 \cdot 25$
+  b) $350 : 50$
   c) $200 : 25$
 hint: 'Dla mnożenia przez 25 spróbuj dojść do mnożenia przez 100. Dla dzielenia przez 25 lub 50 spróbuj dojść do dzielenia przez 100.'
-steps:
-  - label: 'Podpunkt a) – Połowienie i podwajanie'
-    eq: '24 \cdot 25'
-    op: 'Dzielimy $24$ przez $2$, a $25$ mnożymy przez $2$'
-    why: 'W mnożeniu zmieniamy czynniki przeciwnie, aby dojść do okrągłej liczby $50$.'
-  - eq: '12 \cdot 50'
-    op: 'Ponownie dzielimy przez $2$ i mnożymy przez $2$'
-    why: 'Z liczby $50$ powstaje $100$, przez które mnoży się natychmiast.'
-  - eq: '6 \cdot 100 = 600'
-  - label: 'Podpunkt b) – Rozszerzanie dzielenia'
-    eq: '350 : 50'
-    op: 'Mnożymy obie liczby przez $2$'
-    why: 'W dzieleniu obie liczby mnożymy przez to samo – dzielnik $50$ staje się setką.'
-  - eq: '700 : 100 = 7'
-    note: 'Można też skrócić obie liczby przez $10$: $35 : 5 = 7$.'
-  - label: 'Podpunkt c) – Rozszerzanie do dzielenia przez 100'
-    eq: '200 : 25'
-    op: 'Mnożymy obie liczby przez $2$'
-    why: 'Zmieniamy dzielnik z $25$ na $50$, nie zmieniając wyniku.'
-  - eq: '400 : 50'
-    op: 'Ponownie mnożymy obie liczby przez $2$'
-    why: 'Teraz dzielimy już przez równą setkę.'
-  - eq: '800 : 100 = 8'
-result: 'a) **$600$**, b) **$7$**, c) **$8$**.'
+parts:
+  - label: 'a)'
+    task: '24 \cdot 25'
+    idea: 'W mnożeniu zmieniaj liczby przeciwnie: dwa razy podziel $24$ przez $2$, a $25$ pomnóż przez $2$ – dojdziesz do mnożenia przez $100$.'
+    steps:
+      - eq: '24 \cdot 25 = 12 \cdot 50'
+        op: 'Jeszcze raz: $12$ przez $2$, $50$ razy $2$'
+      - eq: '12 \cdot 50 = 6 \cdot 100 = 600'
+    final: '24 \cdot 25 = 600'
+  - label: 'b)'
+    task: '350 : 50'
+    idea: 'W dzieleniu zmieniaj obie liczby tak samo: pomnóż obie przez $2$, a dzielnik $50$ zmieni się w $100$.'
+    steps:
+      - eq: '350 : 50 = 700 : 100 = 7'
+        note: 'Można też podzielić obie liczby przez $10$: $35 : 5 = 7$.'
+    final: '350 : 50 = 7'
+  - label: 'c)'
+    task: '200 : 25'
+    idea: 'Dwa razy pomnóż obie liczby przez $2$ – dzielnik $25$ zmieni się w $50$, a potem w $100$.'
+    steps:
+      - eq: '200 : 25 = 400 : 50'
+        op: 'Jeszcze raz obie liczby razy $2$'
+      - eq: '400 : 50 = 800 : 100 = 8'
+    final: '200 : 25 = 8'
 ```
 
 ## Sprawdź się

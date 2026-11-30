@@ -221,14 +221,11 @@ Zanim odsłonisz odpowiedź, spróbuj zapisać własny pomysł na kartce!
 title: Zadanie z rozumowaniem 1 – dwa różne prostokąty o takim samym obwodzie
 prompt: 'Igor mówi: „Jeśli dwa prostokąty mają jednakowy obwód 20 cm, to muszą mieć dokładnie takie same długości boków”. Czy Igor ma rację? Podaj przynajmniej dwa różne prostokąty o obwodzie 20 cm (o bokach wyrażonych w pełnych centymetrach).'
 hint: Jeśli cały obwód wynosi 20 cm, to ile wynosi suma dwóch sąsiednich boków (połowa obwodu)? Na ile sposobów możesz rozłożyć tę liczbę na sumę dwóch liczb naturalnych?
+idea: 'Długość i szerokość prostokąta dają razem połowę obwodu. Rozłóż tę połowę na dwie liczby na różne sposoby – każdy sposób to inny prostokąt o obwodzie $20\text{ cm}$.'
 steps:
-  - label: 'Krok 1 – Połowa obwodu prostokąta'
-    text: 'Suma dwóch sąsiednich boków (długości i szerokości) jest równa połowie obwodu.'
-    eq: '20\text{ cm} : 2 = 10\text{ cm}'
-    op: 'Rozkładamy $10\text{ cm}$ na sumy dwóch liczb naturalnych'
-    why: 'Każda para liczb dająca w sumie $10$ tworzy boki innego prostokąta o obwodzie $20\text{ cm}$.'
-  - label: 'Krok 2 – Wszystkie możliwe pary boków'
-    eq: '\begin{aligned} 9\text{ cm} + 1\text{ cm} &= 10\text{ cm} \\ 8\text{ cm} + 2\text{ cm} &= 10\text{ cm} \\ 7\text{ cm} + 3\text{ cm} &= 10\text{ cm} \\ 6\text{ cm} + 4\text{ cm} &= 10\text{ cm} \\ 5\text{ cm} + 5\text{ cm} &= 10\text{ cm} \end{aligned}'
+  - eq: '20\text{ cm} : 2 = 10\text{ cm}'
+    op: 'Rozkładamy $10\text{ cm}$ na dwa boki'
+  - eq: '\begin{aligned} 9\text{ cm} + 1\text{ cm} &= 10\text{ cm} \\ 8\text{ cm} + 2\text{ cm} &= 10\text{ cm} \\ 7\text{ cm} + 3\text{ cm} &= 10\text{ cm} \\ 6\text{ cm} + 4\text{ cm} &= 10\text{ cm} \\ 5\text{ cm} + 5\text{ cm} &= 10\text{ cm} \end{aligned}'
     note: 'Powstaje aż pięć różnych prostokątów (w tym kwadrat $5\text{ cm} \times 5\text{ cm}$).'
 result: 'Igor **nie ma racji**! O obwodzie $20\text{ cm}$ możemy zbudować np. prostokąty **$8\text{ cm} \times 2\text{ cm}$**, **$7\text{ cm} \times 3\text{ cm}$**, **$6\text{ cm} \times 4\text{ cm}$**, **$9\text{ cm} \times 1\text{ cm}$** oraz kwadrat **$5\text{ cm} \times 5\text{ cm}$**.'
 ```
@@ -237,20 +234,17 @@ result: 'Igor **nie ma racji**! O obwodzie $20\text{ cm}$ możemy zbudować np. 
 title: Zadanie z rozumowaniem 2 – kwadrat i największe koło w środku
 prompt: Pola narysowała kwadrat o obwodzie 24 cm, a w jego wnętrzu największe koło, jakie tylko się zmieści (dotykające wszystkich czterech boków kwadratu). Oblicz długość boku kwadratu, długość średnicy i promienia tego koła. Pod jakim kątem przecinają się przekątne tego kwadratu?
 hint: Najpierw znajdź bok kwadratu z obwodu. Zastanów się, jak bok kwadratu ma się do średnicy koła w środku!
-steps:
-  - label: 'Krok 1 – Długość boku kwadratu'
-    text: 'Kwadrat ma $4$ równe boki, więc dzielimy obwód przez $4$.'
-    eq: '24\text{ cm} : 4 = 6\text{ cm}'
-    op: 'Wyznaczamy średnicę koła wpisanego w kwadrat'
-    why: 'Największe koło w kwadracie dotyka przeciwległych boków, więc jego średnica ma dokładnie taką samą długość jak bok kwadratu.'
-  - label: 'Krok 2 – Średnica koła ($d$)'
-    eq: 'd = 6\text{ cm}'
-    op: 'Dzielimy średnicę przez $2$, aby wyznaczyć promień'
-    why: 'Średnica jest dwa razy dłuższa od promienia ($d = 2 \cdot r$), więc promień to jej połowa.'
-  - label: 'Krok 3 – Promień koła ($r$)'
-    eq: '6\text{ cm} : 2 = 3\text{ cm}'
-    note: 'Przekątne kwadratu przecinają się dokładnie w środku tego koła pod **kątem prostym**.'
-result: 'Bok kwadratu ma **$6\text{ cm}$**, średnica koła wynosi **$6\text{ cm}$**, jego promień to **$3\text{ cm}$**, a przekątne kwadratu przecinają się pod **kątem prostym**.'
+parts:
+  - label: 'Jaki bok ma kwadrat?'
+    idea: 'Kwadrat ma $4$ równe boki, więc dzielimy obwód przez $4$.'
+    final: '24\text{ cm} : 4 = 6\text{ cm}'
+  - label: 'Jaką średnicę i jaki promień ma koło?'
+    idea: 'Największe koło w kwadracie dotyka przeciwległych boków, więc jego średnica jest tak długa jak bok kwadratu. Promień to połowa średnicy, bo $d = 2 \cdot r$.'
+    steps:
+      - eq: 'd = 6\text{ cm}'
+        op: 'Bierzemy połowę średnicy'
+    final: 'r = 6\text{ cm} : 2 = 3\text{ cm}'
+result: 'Przekątne kwadratu przecinają się dokładnie w środku koła pod **kątem prostym**.'
 ```
 
 ## Podsumowanie

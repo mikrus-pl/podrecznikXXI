@@ -245,49 +245,39 @@ prompt: |
   a) Jakie jest pole tego trawnika?  
   b) Ile metrów obrzeża trzeba kupić, aby otoczyć cały trawnik dookoła?
 hint: 'Najpierw wyznacz długości dwóch nieopisanych boków wnęki (odejmij znane kawałki od całej szerokości i wysokości). Pole policz przez podział albo dopełnienie, a obwód jako sumę wszystkich sześciu boków!'
-steps:
-  - label: 'Krok 1 – Brakujące boki wnęki'
-    text: 'Odejmujemy znane krótsze krawędzie od całej szerokości ($9\text{ m}$) i całej wysokości ($7\text{ m}$).'
-    eq: '9\text{ m} - 4\text{ m} = 5\text{ m} \quad \text{oraz} \quad 7\text{ m} - 3\text{ m} = 4\text{ m}'
-    op: 'Dopełniamy literę L do dużego prostokąta $9\text{ m} \times 7\text{ m}$'
-    why: 'Metoda dopełnienia pozwala szybko obliczyć pole dużego prostokąta, a potem odjąć tylko pustą wnękę w rogu.'
-  - label: 'Krok 2 – Pole dużego prostokąta'
-    eq: 'P_{\text{duży}} = 9\text{ m} \cdot 7\text{ m} = 63\text{ m}^2'
-    op: 'Obliczamy pole pustej wnęki o wymiarach $5\text{ m} \times 4\text{ m}$'
-    why: 'Ten fragment nie należy do trawnika, więc za chwilę go odejmiemy.'
-  - label: 'Krok 3 – Pole pustej wnęki'
-    eq: 'P_{\text{wnęki}} = 5\text{ m} \cdot 4\text{ m} = 20\text{ m}^2'
-    op: 'Odejmujemy pole wnęki od pola dużego prostokąta'
-    why: 'Zostaje dokładnie powierzchnia zielonego trawnika w kształcie litery L.'
-  - label: 'Krok 4 – Pole trawnika (punkt a)'
-    eq: 'P = 63\text{ m}^2 - 20\text{ m}^2 = 43\text{ m}^2'
-    note: 'Sprawdzenie cięciem pionowym na dwa prostokąty: $4 \cdot 7 = 28\text{ m}^2$ i $5 \cdot 3 = 15\text{ m}^2$, razem $28 + 15 = 43\text{ m}^2$.'
-    op: 'Dodajemy długości wszystkich sześciu boków dookoła figury'
-    why: 'Obrzeże biegnie wzdłuż całego brzegu trawnika, więc szukamy jego obwodu.'
-  - label: 'Krok 5 – Długość obrzeża (punkt b)'
-    eq: 'O = 9\text{ m} + 7\text{ m} + 4\text{ m} + 4\text{ m} + 5\text{ m} + 3\text{ m} = 32\text{ m}'
-    note: 'Zauważ, że to dokładnie tyle samo, ile wynosi obwód całego prostokąta $9\text{ m} \times 7\text{ m}$ ($2 \cdot 9 + 2 \cdot 7 = 32\text{ m}$)!'
-result: 'a) Pole trawnika wynosi **$43\text{ m}^2$**. b) Trzeba kupić **$32\text{ m}$** obrzeża.'
+parts:
+  - label: 'a) Jakie jest pole trawnika?'
+    idea: 'Dopełnij literę L do dużego prostokąta $9\text{ m} \times 7\text{ m}$ i odejmij pustą wnękę w rogu. Najpierw wyznacz boki wnęki: odejmij znane kawałki od całej szerokości i wysokości.'
+    steps:
+      - eq: '9\text{ m} - 4\text{ m} = 5\text{ m} \quad \text{oraz} \quad 7\text{ m} - 3\text{ m} = 4\text{ m}'
+        op: 'Liczymy pole dużego prostokąta'
+      - eq: 'P_{\text{duży}} = 9\text{ m} \cdot 7\text{ m} = 63\text{ m}^2'
+        op: 'Teraz pole wnęki $5\text{ m} \times 4\text{ m}$'
+      - eq: 'P_{\text{wnęki}} = 5\text{ m} \cdot 4\text{ m} = 20\text{ m}^2'
+        op: 'Odejmujemy wnękę – nie należy do trawnika'
+      - eq: 'P = 63\text{ m}^2 - 20\text{ m}^2 = 43\text{ m}^2'
+        note: 'Sprawdzenie cięciem pionowym na dwa prostokąty: $4 \cdot 7 = 28\text{ m}^2$ i $5 \cdot 3 = 15\text{ m}^2$, razem $28 + 15 = 43\text{ m}^2$.'
+    final: 'P = 43\text{ m}^2'
+  - label: 'b) Ile metrów obrzeża?'
+    idea: 'Obrzeże biegnie wzdłuż całego brzegu trawnika, więc dodajemy długości wszystkich sześciu boków.'
+    steps:
+      - eq: 'O = 9\text{ m} + 7\text{ m} + 4\text{ m} + 4\text{ m} + 5\text{ m} + 3\text{ m} = 32\text{ m}'
+        note: 'Zauważ, że to dokładnie tyle samo, ile wynosi obwód całego prostokąta $9\text{ m} \times 7\text{ m}$ ($2 \cdot 9 + 2 \cdot 7 = 32\text{ m}$)!'
+    final: 'O = 32\text{ m}'
 ```
 
 ```reveal
 title: Wyzwanie 2 – czy dwa razy dłuższe boki to dwa razy większe pole?
 prompt: 'Zuzia ma kwadratową chustkę o boku 20 cm. Jej mama ma kwadratowy obrus o boku dwa razy dłuższym (40 cm). Zuzia mówi: „Skoro bok jest 2 razy dłuższy, to pole obrusu jest 2 razy większe niż pole mojej chustki”. Czy Zuzia ma rację? Sprawdź obliczeniami!'
 hint: 'Oblicz pole chustki i pole obrusu, a potem podziel większe pole przez mniejsze.'
+idea: 'Policz pole chustki i pole obrusu ze wzoru $P = a \cdot a$. Potem podziel większe pole przez mniejsze – wynik powie, ile chustek zmieści się na obrusie.'
 steps:
-  - label: 'Krok 1 – Pole chustki Zuzi'
-    text: 'Korzystamy ze wzoru na pole kwadratu ($P = a \cdot a$).'
-    eq: 'P_{\text{chustki}} = 20\text{ cm} \cdot 20\text{ cm} = 400\text{ cm}^2'
-    op: 'Obliczamy pole kwadratowego obrusu o boku $40\text{ cm}$'
-    why: 'Aby porównać oba pola, musimy obliczyć, ile centymetrów kwadratowych ma większy kwadrat.'
-  - label: 'Krok 2 – Pole obrusu mamy'
-    eq: 'P_{\text{obrusu}} = 40\text{ cm} \cdot 40\text{ cm} = 1600\text{ cm}^2'
+  - eq: 'P_{\text{chustki}} = 20\text{ cm} \cdot 20\text{ cm} = 400\text{ cm}^2'
+    op: 'Teraz pole obrusu'
+  - eq: 'P_{\text{obrusu}} = 40\text{ cm} \cdot 40\text{ cm} = 1600\text{ cm}^2'
     op: 'Dzielimy większe pole przez mniejsze'
-    why: 'Dzielenie pokaże, ile razy pole obrusu jest większe od pola chustki (czyli ile chustek zmieści się na obrusie).'
-  - label: 'Krok 3 – Porównanie obu pól'
-    eq: '1600 : 400 = 4'
-    note: 'Gdy wydłużymy oba boki kwadratu $2$ razy, pole rośnie aż $2 \cdot 2 = 4$ razy.'
-result: 'Zuzia **nie ma racji**! Pole obrusu jest aż **$4$ razy większe** – na obrusie zmieszczą się dokładnie $4$ chustki Zuzi!'
+final: '1600 : 400 = 4'
+result: 'Zuzia **nie ma racji**! Pole obrusu jest aż **$4$ razy większe** – zmieszczą się na nim $4$ chustki. Gdy oba boki kwadratu wydłużymy $2$ razy, pole rośnie $2 \cdot 2 = 4$ razy.'
 ```
 
 ## Podsumowanie

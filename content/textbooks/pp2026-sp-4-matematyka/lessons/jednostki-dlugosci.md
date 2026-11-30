@@ -163,22 +163,19 @@ answer: 'Piesek ma **35 cm** (około trzech i pół decymetra), smycz ma **2 m**
 title: Zadanie 2 – sprawdzamy w zeszycie
 prompt: 'Jedna kratka w zeszycie ma bok długości 5 mm. Ile kratek ma odcinek o długości 1 cm? A ile kratek ma odcinek o długości 1 dm?'
 hint: Przypomnij sobie, ile milimetrów mieści się w 1 cm oraz ile centymetrów mieści się w 1 dm.
-steps:
-  - label: 'Krok 1 – Zamieniamy $1\text{ cm}$ na milimetry'
-    eq: '1\text{ cm} = 10\text{ mm}'
-    op: 'Dzielimy $10\text{ mm}$ przez bok jednej kratki ($5\text{ mm}$)'
-    why: 'Sprawdzamy, ile kratek po $5\text{ mm}$ zmieści się w jednym centymetrze.'
-  - label: 'Krok 2 – Liczba kratek w $1\text{ cm}$'
-    eq: '10\text{ mm} : 5\text{ mm} = 2'
-    note: 'Odcinek długości $1\text{ cm}$ ma dokładnie $2$ kratki.'
-    op: 'Zamieniamy $1\text{ dm}$ na centymetry'
-    why: 'Skoro wiemy, ile kratek ma $1\text{ cm}$, łatwo policzymy liczbę kratek w całym decymetrze.'
-  - label: 'Krok 3 – Zamiana $1\text{ dm}$ na centymetry'
-    eq: '1\text{ dm} = 10\text{ cm}'
-    op: 'Mnożymy $10\text{ cm}$ przez $2$ kratki na każdy centymetr'
-    why: 'Każdy z dziesięciu centymetrów to dokładnie $2$ kratki.'
-  - label: 'Krok 4 – Liczba kratek w $1\text{ dm}$'
-    eq: '10 \cdot 2 = 20'
+parts:
+  - label: 'a) Ile kratek ma odcinek $1\text{ cm}$?'
+    idea: 'Zamień $1\text{ cm}$ na milimetry i sprawdź, ile kratek po $5\text{ mm}$ się w nim zmieści.'
+    steps:
+      - eq: '1\text{ cm} = 10\text{ mm}'
+        op: 'Dzielimy przez bok kratki'
+    final: '10\text{ mm} : 5\text{ mm} = 2'
+  - label: 'b) Ile kratek ma odcinek $1\text{ dm}$?'
+    idea: 'Zamień $1\text{ dm}$ na centymetry. Każdy centymetr to $2$ kratki.'
+    steps:
+      - eq: '1\text{ dm} = 10\text{ cm}'
+        op: 'Mnożymy przez $2$ kratki'
+    final: '10 \cdot 2 = 20'
 result: 'Odcinek długości **$1\text{ cm}$** ma **$2$ kratki**, a odcinek długości **$1\text{ dm}$** ma **$20$ kratek**.'
 ```
 

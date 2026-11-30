@@ -93,6 +93,36 @@ function checkDerivationSteps(rawSteps: unknown, prefix: string): string[] {
   return errs;
 }
 
+/** Czysty LaTeX (pola eq, task, final): widżet sam dokłada $ – dolar w środku rozbija wzór. */
+function checkPureLatex(value: unknown, where: string): string[] {
+  if (value === undefined) return [];
+  if (typeof value !== "string") return [`${where}: oczekiwano napisu`];
+  const inner = value.trim().replace(/^\$\$?/, "").replace(/\$\$?$/, "");
+  return /(^|[^\\])\$/.test(inner) ? [`${where}: to czysty LaTeX – bez znaków $ w środku`] : [];
+}
+
+/** Podpunkty `parts` (każdy we własnej karcie) albo skrót task/idea/final dla jednego zadania. */
+function checkParts(spec: Record<string, unknown>, prefix: string): string[] {
+  const errs: string[] = [];
+  errs.push(...checkPureLatex(spec.task, `${prefix}.task`), ...checkPureLatex(spec.final, `${prefix}.final`));
+  errs.push(...checkMathFields(spec, ["idea"], prefix));
+  if (spec.parts === undefined) return errs;
+  if (!Array.isArray(spec.parts) || spec.parts.length === 0) return [...errs, `${prefix}.parts: oczekiwano niepustej listy podpunktów`];
+  (spec.parts as unknown[]).forEach((raw, i) => {
+    const where = `${prefix}.parts[${i}]`;
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+      errs.push(`${where}: oczekiwano obiektu podpunktu`);
+      return;
+    }
+    const part = raw as Record<string, unknown>;
+    errs.push(...checkPureLatex(part.task, `${where}.task`), ...checkPureLatex(part.final, `${where}.final`));
+    errs.push(...checkMathFields(part, ["label", "idea"], where));
+    if (part.steps !== undefined) errs.push(...checkDerivationSteps(part.steps, `${where}.steps`));
+    if (part.steps === undefined && !part.final) errs.push(`${where}: podpunkt potrzebuje kroków (steps) albo wyniku (final)`);
+  });
+  return errs;
+}
+
 /** Dodatkowe sprawdzenia widżetów, które odwołują się do kodu (sceny) lub mają wymagane pola. */
 function checkWidget(name: string, spec: Record<string, unknown>): string[] {
   const errs: string[] = [];
@@ -142,7 +172,8 @@ function checkWidget(name: string, spec: Record<string, unknown>): string[] {
     if (!Array.isArray(spec.steps) || spec.steps.length === 0) errs.push("steps: oczekiwano niepustej listy kroków");
   }
   if (name === "derivation") {
-    errs.push(...checkDerivationSteps(spec.steps, "steps"));
+    if (spec.parts === undefined || spec.steps !== undefined) errs.push(...checkDerivationSteps(spec.steps, "steps"));
+    errs.push(...checkParts(spec, "derivation"));
     errs.push(...checkMathFields(spec, ["title", "intro", "result"], "derivation"));
   }
   if (name === "reveal") {
@@ -150,10 +181,12 @@ function checkWidget(name: string, spec: Record<string, unknown>): string[] {
       errs.push("reveal: brak treści prompt");
     }
     const hasAnswer = typeof spec.answer === "string" && spec.answer.trim().length > 0;
-    const hasSteps = Array.isArray(spec.steps) && spec.steps.length > 0;
+    const hasSteps =
+      (Array.isArray(spec.steps) && spec.steps.length > 0) || (Array.isArray(spec.parts) && spec.parts.length > 0);
     if (!hasAnswer && !hasSteps) {
-      errs.push("reveal: wymagane jest pole answer albo niepusta lista steps");
+      errs.push("reveal: wymagane jest pole answer albo niepusta lista steps / parts");
     }
+    errs.push(...checkParts(spec, "reveal"));
     if (spec.steps !== undefined) {
       errs.push(...checkDerivationSteps(spec.steps, "reveal.steps"));
     }

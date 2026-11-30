@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { MiniMarkdown } from "../MiniMarkdown";
-import { DerivationSteps, WidgetTitle, type DerivationStep } from "./Derivation";
+import { DerivationSteps, WidgetTitle, type DerivationPart, type DerivationStep } from "./Derivation";
 
 export interface RevealSpec {
   title?: string;
@@ -12,6 +12,11 @@ export interface RevealSpec {
   steps?: DerivationStep[];
   /** końcowy wniosek po krokach rozwiązania */
   result?: string;
+  /** kilka osobnych podpunktów – każdy we własnej karcie (zadanie, sposób, kroki, wynik) */
+  parts?: DerivationPart[];
+  /** skrót dla jednego zadania: sposób i pełna równość z wynikiem */
+  idea?: string;
+  final?: string;
   /** klasyczna odpowiedź w Markdownie (lub komentarz/punktacja pod krokami) */
   answer?: string;
 }
@@ -20,7 +25,8 @@ export interface RevealSpec {
 export function Reveal({ spec }: { spec: RevealSpec }) {
   const [hint, setHint] = useState(false);
   const [open, setOpen] = useState(false);
-  const hasSteps = Array.isArray(spec.steps) && spec.steps.length > 0;
+  const hasSteps =
+    (Array.isArray(spec.steps) && spec.steps.length > 0) || (Array.isArray(spec.parts) && spec.parts.length > 0);
   return (
     <div className="widget reveal">
       <div className="widget-label">
@@ -47,8 +53,11 @@ export function Reveal({ spec }: { spec: RevealSpec }) {
           {hasSteps && (
             <DerivationSteps
               intro={spec.intro}
-              steps={spec.steps!}
+              steps={spec.steps}
               result={spec.result}
+              parts={spec.parts}
+              idea={spec.idea}
+              final={spec.final}
               embedded
             />
           )}

@@ -17,19 +17,13 @@ Nina, Bartek i Igor wrzucają swoje oszczędności do wspólnej skarbonki na pre
 Jeśli policzysz ściśle po kolei: $17 + 29 = 46$, a potem $46 + 23 = 69$, trzeba się chwilę zastanowić. A co się stanie, jeśli najpierw połączysz oszczędności Niny i Igora?
 
 ```derivation
-title: 'Przykład – Skarbonka Niny, Bartka i Igora'
-intro: 'Sprawdźmy, jak szybko policzymy tę samą sumę, gdy najpierw połączymy $17$ i $23$:'
+title: 'Przykład – skarbonka Niny, Bartka i Igora'
+task: '17 + 29 + 23'
+idea: 'Najpierw połącz $17$ i $23$: jedności $7$ i $3$ dają razem $10$, więc ta para daje pełne dziesiątki.'
 steps:
-  - label: 'Krok 1 – Zapisanie całej sumy'
-    eq: '17 + 29 + 23'
-    op: 'Przestawiamy $23$ obok $17$ i łączymy je w nawias'
-    why: 'Cyfry jedności $7$ i $3$ dają razem $10$, więc $17$ i $23$ tworzą przyjazną parę do pełnej dziesiątki.'
-  - label: 'Krok 2 – Dodanie przyjaznej pary'
-    eq: '(17 + 23) + 29'
-    op: 'Obliczamy sumę w nawiasie ($17 + 23 = 40$)'
-    why: 'Okrągłą czterdziestkę dodamy potem do $29$ w jednej sekundzie.'
-  - label: 'Krok 3 – Wynik końcowy'
-    eq: '40 + 29 = 69'
+  - eq: '17 + 29 + 23 = (17 + 23) + 29'
+  - eq: '(17 + 23) + 29 = 40 + 29 = 69'
+final: '17 + 29 + 23 = 69'
 result: 'W skarbonce jest dokładnie **$69\text{ zł}$** – ten sam wynik, a obliczenie zajmuje dwie sekundy!'
 ```
 
@@ -266,19 +260,16 @@ text: 'Nie wolno przestawiać liczb w odejmowaniu, ale jest jeden świetny spos�
 ```
 
 ```derivation
-title: 'Przykład – Dwa wydatki ze 100 zł'
-intro: 'Ze $100\text{ zł}$ wydajesz najpierw $24\text{ zł}$, a potem $36\text{ zł}$. Zobacz, jak policzyć resztę jednym odejmowaniem:'
+title: 'Przykład – dwa wydatki'
+intro: 'Ze $100\text{ zł}$ wydajesz najpierw $24\text{ zł}$, a potem $36\text{ zł}$.'
+task: '100 - 24 - 36'
+idea: 'Zamiast odejmować dwa razy, najpierw dodaj oba wydatki – $24 + 36$ to przyjazna para, bo $4 + 6 = 10$ – i odejmij tylko raz.'
 steps:
-  - label: 'Krok 1 – Zapisanie obu wydatków'
-    eq: '100 - 24 - 36'
-    op: 'Łączymy oba wydatki w jedną sumę w nawiasie'
-    why: 'Zamiast odejmować dwa razy po kolei, możemy najpierw zsumować, ile pieniędzy razem ubyło z portfela.'
-  - label: 'Krok 2 – Suma wydatków'
-    eq: '100 - (24 + 36)'
-    op: 'Obliczamy przyjazną parę w nawiasie ($24 + 36 = 60$)'
-    why: 'Cyfry jedności $4$ i $6$ dają $10$, więc od razu powstaje okrągłe $60$.'
-  - label: 'Krok 3 – Jedno proste odejmowanie'
-    eq: '100 - 60 = 40'
+  - eq: '100 - 24 - 36 = 100 - (24 + 36)'
+    op: 'Najpierw nawias: $24 + 36 = 60$'
+    why: 'Najpierw ubywa $24\text{ zł}$, potem $36\text{ zł}$ – razem z portfela ubywa tyle, ile wynosi suma obu wydatków.'
+  - eq: '100 - (24 + 36) = 100 - 60 = 40'
+final: '100 - 24 - 36 = 40'
 result: 'W portfelu zostaje **$40\text{ zł}$** – ten sam wynik, a odejmujemy tylko raz!'
 ```
 
@@ -298,21 +289,12 @@ pairs:
 title: Zadanie 1 – jak młody Gauss
 prompt: 'Oblicz w pamięci sumę wszystkich liczb od 1 do 9: $1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9$.'
 hint: 'Połącz liczby z brzegów w pary dające 10: (1 + 9), (2 + 8)... Która liczba zostanie bez pary w środku?'
+idea: 'W dodawaniu wolno przestawiać i grupować liczby. Połącz je z brzegów w pary: $1 + 9$, $2 + 8$, $3 + 7$, $4 + 6$ – każda daje $10$. Środkowa $5$ zostaje bez pary.'
 steps:
-  - label: 'Krok 1 – Zapisanie całej sumy'
-    eq: '1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9'
-    op: 'Łączymy liczby z brzegów w przyjazne pary do $10$'
-    why: 'Dodawanie jest przemienne i łączne, więc możemy dowolnie przestawiać i grupować składniki.'
-  - label: 'Krok 2 – Grupowanie w nawiasy'
-    eq: '(1 + 9) + (2 + 8) + (3 + 7) + (4 + 6) + 5'
-    op: 'Obliczamy każdą parę w nawiasie'
-    why: 'Każda z czterech par daje dokładnie $10$, a środkowa piątka zostaje bez pary.'
-  - label: 'Krok 3 – Dodanie dziesiątek i piątki'
-    eq: '10 + 10 + 10 + 10 + 5'
-    op: 'Sumujemy cztery dziesiątki ($40$) i dodajemy $5$'
-    why: 'Okrągłe dziesiątki liczy się w głowie błyskawicznie.'
-  - eq: '40 + 5 = 45'
-result: '**Odpowiedź:** Suma wynosi **$45$**.'
+  - eq: '(1 + 9) + (2 + 8) + (3 + 7) + (4 + 6) + 5'
+    op: 'Każda para daje $10$'
+  - eq: '10 + 10 + 10 + 10 + 5 = 40 + 5 = 45'
+final: '1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = 45'
 ```
 
 ```reveal
@@ -322,46 +304,34 @@ prompt: |
   (a) $125 + 340 + 75 + 160$,
   (b) $299 + 458 + 1 + 42$.
 hint: 'W obu przykładach szukaj par, które dają pełne setki.'
-steps:
-  - label: 'Podpunkt (a) – Szukanie przyjaznych par'
-    eq: '125 + 340 + 75 + 160'
-    op: 'Łączymy $125$ z $75$ oraz $340$ ze $160$'
-    why: 'Końcówki $25 + 75 = 100$ i $40 + 60 = 100$ dają pełne setki.'
-  - eq: '(125 + 75) + (340 + 160)'
-    op: 'Obliczamy każdą parę w nawiasie'
-    why: 'Otrzymujemy dwie proste, okrągłe liczby: $200$ i $500$.'
-  - eq: '200 + 500 = 700'
-    op: 'Przechodzimy do podpunktu (b)'
-    why: 'Tutaj również szukamy par dopełniających się do pełnych setek.'
-  - label: 'Podpunkt (b) – Szukanie przyjaznych par'
-    eq: '299 + 458 + 1 + 42'
-    op: 'Łączymy $299$ z $1$ oraz $458$ z $42$'
-    why: 'Liczbie $299$ brakuje tylko $1$ do $300$, a $58 + 42 = 100$ dopełnia $458$ do $500$.'
-  - eq: '(299 + 1) + (458 + 42)'
-    op: 'Obliczamy każdą parę w nawiasie'
-    why: 'Zamieniamy długą sumę na proste dodawanie pełnych setek.'
-  - eq: '300 + 500 = 800'
-result: '**Odpowiedź:** (a) **$700$**, (b) **$800$**.'
+parts:
+  - label: '(a)'
+    task: '125 + 340 + 75 + 160'
+    idea: 'Połącz $125$ z $75$ oraz $340$ ze $160$ – końcówki $25 + 75$ i $40 + 60$ dają pełne setki.'
+    steps:
+      - eq: '125 + 340 + 75 + 160 = (125 + 75) + (340 + 160)'
+      - eq: '(125 + 75) + (340 + 160) = 200 + 500 = 700'
+    final: '125 + 340 + 75 + 160 = 700'
+  - label: '(b)'
+    task: '299 + 458 + 1 + 42'
+    idea: 'Połącz $299$ z $1$ – brakuje mu tylko $1$ do $300$ – oraz $458$ z $42$, bo $58 + 42 = 100$.'
+    steps:
+      - eq: '299 + 458 + 1 + 42 = (299 + 1) + (458 + 42)'
+      - eq: '(299 + 1) + (458 + 42) = 300 + 500 = 800'
+    final: '299 + 458 + 1 + 42 = 800'
 ```
 
 ```reveal
 title: Zadanie 3 – wydatki z budżetu
 prompt: 'Pola dostała 200 zł na zakupy szkolne. Wydała 47 zł na plecak, 68 zł na buty na WF i 53 zł na przybory. Ile pieniędzy jej zostało? Policz sprytnie.'
 hint: 'Zsumuj wszystkie wydatki, najpierw łącząc 47 i 53 w przyjazną parę, a dopiero potem odejmij całość od 200.'
+idea: 'Najpierw dodaj wszystkie wydatki – zacznij od przyjaznej pary $47 + 53 = 100$ – a potem odejmij sumę od $200\text{ zł}$.'
 steps:
-  - label: 'Krok 1 – Suma wszystkich wydatków'
-    eq: '47\text{ zł} + 68\text{ zł} + 53\text{ zł}'
-    op: 'Łączymy przyjazną parę $47$ i $53$ w nawias'
-    why: 'Cyfry jedności $7$ i $3$ dają $10$, więc $47 + 53 = 100$ – pełna setka!'
-  - eq: '(47 + 53) + 68'
-    op: 'Obliczamy nawias ($47 + 53 = 100$) i dodajemy $68$'
-    why: 'Do setki bardzo łatwo dodać dowolną liczbę dwucyfrową.'
-  - eq: '100 + 68 = 168\text{ zł}'
-    op: 'Odejmujemy łączne wydatki od $200\text{ zł}$'
-    why: 'Różnica powie nam, ile pieniędzy zostało Poli po zakupach.'
-  - label: 'Krok 2 – Ile pieniędzy zostało Poli?'
-    eq: '200\text{ zł} - 168\text{ zł} = 32\text{ zł}'
-result: '**Odpowiedź:** Poli zostało **$32\text{ zł}$**.'
+  - eq: '47 + 68 + 53 = (47 + 53) + 68'
+  - eq: '(47 + 53) + 68 = 100 + 68 = 168'
+    op: 'Odejmujemy wydatki od $200\text{ zł}$'
+final: '200\text{ zł} - 168\text{ zł} = 32\text{ zł}'
+result: 'Poli zostało **$32\text{ zł}$**.'
 ```
 
 ## Sprawdź się

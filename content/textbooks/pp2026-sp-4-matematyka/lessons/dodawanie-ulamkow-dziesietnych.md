@@ -252,24 +252,34 @@ prompt: |-
   b) $6 + 3{,}48$  
   c) $0{,}95 + 1{,}05$
 hint: 'Pamiętaj o ustawieniu przecinka pod przecinkiem i dopisaniu brakujących zer ($12{,}70$ oraz $6{,}00$).'
-steps:
-  - label: 'Podpunkt a) – Wyrównujemy miejsca po przecinku'
-    eq: '12{,}70 + 4{,}85'
-    op: 'Dodajemy kolumnami od prawej (setne, dziesiąte, jedności, dziesiątki)'
-    why: 'Setne: $0 + 5 = 5$; dziesiąte: $7 + 8 = 15$ (piszemy $5$ i przenosimy $1$); jedności: $1 + 2 + 4 = 7$; dziesiątki: $1$.'
-  - eq: '12{,}70 + 4{,}85 = 17{,}55'
-  - label: 'Podpunkt b) – Dopisujemy przecinek i dwa zera do liczby $6$'
-    eq: '6{,}00 + 3{,}48'
-    op: 'Dodajemy jedności i przepisujemy część ułamkową'
-    why: 'W części ułamkowej dodajemy zera, więc zmieniają się tylko całości ($6 + 3 = 9$).'
-  - eq: '6{,}00 + 3{,}48 = 9{,}48'
-  - label: 'Podpunkt c) – Dodajemy kolumnami od prawej'
-    eq: '0{,}95 + 1{,}05 = 2{,}00'
-    note: 'Setne: $5 + 5 = 10$ ($0$ i $1$ dalej); dziesiąte: $1 + 9 + 0 = 10$ ($0$ i $1$ dalej); jedności: $1 + 0 + 1 = 2$.'
-    op: 'Skreślamy zbędne zera na końcu po przecinku'
-    why: 'Dwie całości i zero setnych to po prostu liczba naturalna $2$.'
-  - eq: '2{,}00 = 2'
-result: 'Wyniki: a) **$17{,}55$**, b) **$9{,}48$**, c) **$2$**.'
+parts:
+  - label: 'a)'
+    task: '12{,}7 + 4{,}85'
+    idea: 'Dopisz zero, żeby obie liczby miały po dwie cyfry po przecinku: $12{,}7 = 12{,}70$. Ustaw przecinek pod przecinkiem i dodawaj kolumnami od prawej.'
+    steps:
+      - eq: '12{,}7 + 4{,}85 = 12{,}70 + 4{,}85'
+        op: 'Dodajemy kolumnami od prawej'
+      - eq: '12{,}70 + 4{,}85 = 17{,}55'
+        note: 'Setne: $0 + 5 = 5$. Dziesiąte: $7 + 8 = 15$ – piszemy $5$, a $1$ przenosimy do jedności. Jedności: $1 + 2 + 4 = 7$. Dziesiątki: $1$.'
+    final: '12{,}7 + 4{,}85 = 17{,}55'
+  - label: 'b)'
+    task: '6 + 3{,}48'
+    idea: 'Dopisz do $6$ przecinek i dwa zera: $6 = 6{,}00$. Po przecinku dodajesz do zer, więc zmieniają się tylko całości.'
+    steps:
+      - eq: '6 + 3{,}48 = 6{,}00 + 3{,}48'
+        op: 'Dodajemy kolumnami'
+      - eq: '6{,}00 + 3{,}48 = 9{,}48'
+    final: '6 + 3{,}48 = 9{,}48'
+  - label: 'c)'
+    task: '0{,}95 + 1{,}05'
+    idea: 'Dodawaj kolumnami od prawej i pamiętaj o przeniesieniach.'
+    steps:
+      - eq: '0{,}95 + 1{,}05 = 2{,}00'
+        note: 'Setne: $5 + 5 = 10$ ($0$ i $1$ dalej); dziesiąte: $1 + 9 + 0 = 10$ ($0$ i $1$ dalej); jedności: $1 + 0 + 1 = 2$.'
+        op: 'Skreślamy zera na końcu po przecinku'
+        why: 'Zera na końcu po przecinku nie zmieniają liczby: dwie całości i zero setnych to po prostu $2$.'
+      - eq: '2{,}00 = 2'
+    final: '0{,}95 + 1{,}05 = 2'
 ```
 
 ```reveal
@@ -279,41 +289,49 @@ prompt: |-
   a) $8{,}3 - 2{,}74$  
   b) $10 - 3{,}65$
 hint: 'W przykładzie a) zapisz $8{,}3$ jako $8{,}30$. W przykładzie b) zapisz $10$ jako $10{,}00$.'
-steps:
-  - label: 'Podpunkt a) – Dopisujemy zero pomocnicze'
-    eq: '8{,}30 - 2{,}74'
-    op: 'Odejmujemy kolumnami z pożyczaniem od prawej'
-    why: 'Pożyczamy $1$ z dziesiątych ($10 - 4 = 6$), potem $1$ z jedności ($12 - 7 = 5$), a w jednościach zostaje $7 - 2 = 5$.'
-  - eq: '8{,}30 - 2{,}74 = 5{,}56'
-    op: 'Sprawdzamy wynik dodawaniem'
-    why: 'Suma różnicy i odjemnika musi wrócić dokładnie do liczby $8{,}30$.'
-  - eq: '5{,}56 + 2{,}74 = 8{,}30'
-  - label: 'Podpunkt b) – Zapisujemy $10$ z przecinkiem i dwoma zerami'
-    eq: '10{,}00 - 3{,}65'
-    op: 'Rozmieniamy dziesiątkę kolejno aż do setnych i odejmujemy'
-    why: 'Po rozmienieniu mamy $9$ jedności, $9$ dziesiątych i $10$ setnych: $10 - 5 = 5$, $9 - 6 = 3$ oraz $9 - 3 = 6$.'
-  - eq: '10{,}00 - 3{,}65 = 6{,}35'
-    op: 'Sprawdzamy wynik dodawaniem'
-    why: 'Dodając $6{,}35$ i $3{,}65$, powinniśmy otrzymać z powrotem $10{,}00$.'
-  - eq: '6{,}35 + 3{,}65 = 10{,}00'
-result: 'Wyniki: a) **$5{,}56$**, b) **$6{,}35$**. Oba sprawdzenia dodawaniem potwierdzają poprawność obliczeń!'
+parts:
+  - label: 'a)'
+    task: '8{,}3 - 2{,}74'
+    idea: 'Dopisz zero pomocnicze: $8{,}3 = 8{,}30$. Odejmuj kolumnami od prawej i pożyczaj, gdy górna cyfra jest za mała.'
+    steps:
+      - eq: '8{,}3 - 2{,}74 = 8{,}30 - 2{,}74'
+        op: 'Odejmujemy kolumnami z pożyczaniem'
+      - eq: '8{,}30 - 2{,}74 = 5{,}56'
+        note: 'Setne: $0 - 4$ się nie da – pożyczamy $1$ z dziesiątych: $10 - 4 = 6$. Dziesiąte: zostały $2$, pożyczamy $1$ z jedności: $12 - 7 = 5$. Jedności: zostało $7$, więc $7 - 2 = 5$.'
+        op: 'Sprawdzamy dodawaniem'
+        why: 'Wynik odejmowania dodany do liczby, którą odejmowaliśmy, musi dać z powrotem $8{,}30$.'
+      - eq: '5{,}56 + 2{,}74 = 8{,}30'
+    final: '8{,}3 - 2{,}74 = 5{,}56'
+  - label: 'b)'
+    task: '10 - 3{,}65'
+    idea: 'Zapisz $10$ jako $10{,}00$. Żeby odjąć setne, rozmień dziesiątkę aż do setnych.'
+    steps:
+      - eq: '10 - 3{,}65 = 10{,}00 - 3{,}65'
+        op: 'Rozmieniamy i odejmujemy kolumnami'
+      - eq: '10{,}00 - 3{,}65 = 6{,}35'
+        note: 'Po rozmienieniu mamy $9$ jedności, $9$ dziesiątych i $10$ setnych: $10 - 5 = 5$, $9 - 6 = 3$ oraz $9 - 3 = 6$.'
+        op: 'Sprawdzamy dodawaniem'
+      - eq: '6{,}35 + 3{,}65 = 10{,}00'
+    final: '10 - 3{,}65 = 6{,}35'
 ```
 
 ```reveal
 title: Zadanie 3 – znajdź błąd Stasia!
 prompt: 'Staś liczył w zeszycie $4{,}6 - 1{,}25$ i otrzymał wynik $3{,}45$. Bez liczenia słupka zgadnij, czy wynik jest za duży, czy za mały, a potem wskaż, gdzie Staś popełnił błąd.'
 hint: 'Sprawdź wynik Stasia dodawaniem: ile to $3{,}45 + 1{,}25$?'
-steps:
-  - label: 'Krok 1 – Sprawdzamy wynik Stasia dodawaniem'
-    eq: '3{,}45 + 1{,}25 = 4{,}70'
-    op: 'Porównujemy otrzymaną sumę z liczbą $4{,}60$'
-    why: 'Wyszło $4{,}70$ zamiast $4{,}60$, więc wynik Stasia jest za duży dokładnie o $0{,}10$.'
-  - label: 'Krok 2 – Wskazujemy błąd w słupku'
-    text: 'Staś dopisał zero do $4{,}60$ i pożyczył $1$ z szóstki, żeby odjąć $10 - 5 = 5$, ale **zapomniał zmniejszyć szóstkę na piątkę** i odjął $6 - 2 = 4$ zamiast $5 - 2 = 3$.'
-    op: 'Wykonujemy odejmowanie z uwzględnieniem pożyczki'
-    why: 'Gdy w kolumnie dziesiątych odejmiemy poprawnie $5 - 2 = 3$, dostaniemy właściwy wynik.'
-  - label: 'Krok 3 – Poprawny wynik'
-    eq: '4{,}60 - 1{,}25 = 3{,}35'
+parts:
+  - label: 'a) Za duży czy za mały?'
+    task: '3{,}45 + 1{,}25'
+    idea: 'Sprawdź wynik Stasia dodawaniem. Gdyby był dobry, wyszłoby dokładnie $4{,}60$.'
+    steps:
+      - eq: '3{,}45 + 1{,}25 = 4{,}70'
+        op: 'Porównujemy z $4{,}60$'
+        why: 'Suma wyszła większa niż $4{,}60$, więc Staś odjął za mało – jego wynik jest za duży.'
+    final: '4{,}70 - 4{,}60 = 0{,}10'
+  - label: 'b) Gdzie jest błąd?'
+    task: '4{,}60 - 1{,}25'
+    idea: 'Staś dopisał zero do $4{,}60$ i pożyczył $1$ z szóstki, żeby odjąć $10 - 5 = 5$, ale **zapomniał zmniejszyć szóstkę na piątkę**. Odjął $6 - 2 = 4$ zamiast $5 - 2 = 3$.'
+    final: '4{,}60 - 1{,}25 = 3{,}35'
 result: 'Wynik Stasia jest **za duży o $0{,}10$**. Poprawny wynik tego odejmowania to **$3{,}35$**.'
 ```
 

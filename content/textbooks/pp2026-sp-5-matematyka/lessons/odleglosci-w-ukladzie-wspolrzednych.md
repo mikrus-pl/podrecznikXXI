@@ -103,19 +103,17 @@ text: 'Ta sama druga współrzędna ($y$) oznacza **odcinek poziomy** (równoleg
 Sprawdź teraz na naszym placu zabaw Filipa, ile płotu (obwód) i jaką powierzchnię (pole) ma prostokąt o bokach $7\text{ m}$ i $4\text{ m}$:
 
 ```derivation
-title: Przykład – Obwód płotu i pole placu zabaw Filipa
-steps:
-  - label: 'Krok 1 – Zapisujemy obwód prostokąta o bokach $7\text{ m}$ i $4\text{ m}$'
-    eq: 'Ob = 2 \cdot 7 + 2 \cdot 4'
-    op: 'Najpierw wykonujemy oba mnożenia'
-    why: 'Prostokąt ma dwie pary równych boków: dwa po $7\text{ m}$ i dwa po $4\text{ m}$.'
-  - label: 'Krok 2 – Dodajemy długości par boków'
-    eq: 'Ob = 14 + 8 = 22\text{ m}'
-    op: 'Obliczamy pole prostokąta jako iloczyn sąsiednich boków'
-    why: 'W środku mieści się $7$ kolumn po $4$ kratki jednostkowe.'
-  - label: 'Krok 3 – Pole placu zabaw'
-    eq: 'P = 7 \cdot 4 = 28\text{ m}^2'
-result: 'Płot ma długość **$22\text{ m}$**, a powierzchnia placu zabaw wynosi **$28\text{ m}^2$**.'
+title: Przykład – obwód płotu i pole placu zabaw Filipa
+parts:
+  - label: 'a) Ile płotu? – obwód'
+    idea: 'Prostokąt ma dwie pary równych boków: dwa po $7\text{ m}$ i dwa po $4\text{ m}$.'
+    steps:
+      - eq: 'Ob = 2 \cdot 7 + 2 \cdot 4'
+        op: 'Najpierw oba mnożenia, potem dodawanie'
+    final: 'Ob = 14 + 8 = 22\text{ m}'
+  - label: 'b) Jaka powierzchnia? – pole'
+    idea: 'Pole prostokąta to iloczyn sąsiednich boków – w środku mieści się $7$ kolumn po $4$ kratki jednostkowe.'
+    final: 'P = 7 \cdot 4 = 28\text{ m}^2'
 ```
 
 Połącz pary punktów z kierunkiem i długością odcinka, który je łączy.
@@ -189,20 +187,16 @@ text: 'W prostokącie o bokach równoległych do osi **każda wartość $x$ poja
 Policzmy jeszcze wymiary, obwód i pole figury $KLMN$:
 
 ```derivation
-title: Przykład – Wymiary, obwód i pole figury KLMN
+title: Przykład – wymiary, obwód i pole figury KLMN
+idea: 'Końce każdego boku leżą po przeciwnych stronach zera, więc długość boku to suma odległości obu końców od zera.'
 steps:
-  - label: 'Krok 1 – Długość boku poziomego $KL$ (od $x = -2$ do $x = 3$)'
-    text: 'Końce leżą po przeciwnych stronach zera, więc dodajemy odległości od zera.'
+  - text: 'Bok poziomy $KL$: od $x = -2$ do $x = 3$'
     eq: '|KL| = 2 + 3 = 5'
-    op: 'Obliczamy długość boku pionowego $LM$ (od $y = -1$ do $y = 4$)'
-    why: 'Znowu przechodzimy przez zero na osi Y, więc dodajemy $1$ i $4$.'
-  - label: 'Krok 2 – Długość boku pionowego $LM$'
+  - text: 'Bok pionowy $LM$: od $y = -1$ do $y = 4$'
     eq: '|LM| = 1 + 4 = 5'
     note: 'Oba sąsiednie boki są równe ($5$), więc figura $KLMN$ to **kwadrat**!'
-    op: 'Obliczamy obwód i pole kwadratu o boku $5$'
-    why: 'Dla kwadratu o boku $a$ mamy $Ob = 4 \cdot a$ oraz $P = a \cdot a$.'
-  - label: 'Krok 3 – Obwód i pole kwadratu'
-    eq: '\begin{aligned} Ob &= 4 \cdot 5 = 20 \\ P &= 5 \cdot 5 = 25 \end{aligned}'
+    op: 'Kwadrat o boku $a$: $Ob = 4 \cdot a$, $P = a \cdot a$'
+final: 'Ob = 4 \cdot 5 = 20, \quad P = 5 \cdot 5 = 25'
 result: 'Figura $KLMN$ to kwadrat o boku **$5$**, obwodzie **$20$** i polu **$25$** jednostek kwadratowych!'
 ```
 
@@ -213,24 +207,15 @@ A jak policzyć pole trójkąta o wierzchołkach $P = (-2, -1)$, $Q = (6, -1)$ o
 Dwa boki są tu ukośne, ale jeden bok ($PQ$) jest idealnie **poziomy**, bo punkty $P$ i $Q$ mają tę samą drugą współrzędną ($y = -1$). To nasza wymarzona **podstawa**!
 
 ```derivation
-title: Przykład – Pole trójkąta PQR krok po kroku
-intro: 'Wybieramy poziomy bok $PQ$ (na linii $y = -1$) jako podstawę $a$, a z punktu $R = (1, 4)$ opuszczamy na nią pionową wysokość $h$.'
+title: Przykład – pole trójkąta PQR krok po kroku
+idea: 'Za podstawę $a$ weź poziomy bok $PQ$ (na linii $y = -1$), a wysokość $h$ opuść pionowo z punktu $R = (1, 4)$. Potem skorzystaj ze wzoru $P = \frac{a \cdot h}{2}$.'
 steps:
-  - label: 'Krok 1 – Długość poziomej podstawy $a = |PQ|$'
-    text: 'Liczymy odległość między $x = -2$ a $x = 6$ (po przeciwnych stronach zera).'
+  - text: 'Podstawa: od $x = -2$ do $x = 6$ (po przeciwnych stronach zera)'
     eq: 'a = 2 + 6 = 8'
-    op: 'Wyznaczamy pionową wysokość $h$ z punktu $R = (1, 4)$ na linię $y = -1$'
-    why: 'Wysokość spada prostopadle z poziomu $y = 4$ na poziom $y = -1$, więc przechodzi przez zero.'
-  - label: 'Krok 2 – Długość wysokości $h$'
+  - text: 'Wysokość: od $y = 4$ do $y = -1$ – też przez zero'
     eq: 'h = 4 + 1 = 5'
-    op: 'Podstawiamy $a = 8$ i $h = 5$ do wzoru na pole trójkąta $P = \frac{a \cdot h}{2}$'
-    why: 'Mamy już podstawę i prostopadłą do niej wysokość, więc możemy od razu obliczyć pole.'
-  - label: 'Krok 3 – Podstawienie do wzoru'
-    eq: 'P = \frac{8 \cdot 5}{2}'
-    op: 'Mnożymy w liczniku i dzielimy przez $2$'
-    why: 'Iloczyn $8 \cdot 5 = 40$, a połowa z $40$ to $20$.'
-  - label: 'Krok 4 – Wynik końcowy'
-    eq: 'P = \frac{40}{2} = 20'
+    op: 'Podstawiamy $a = 8$ i $h = 5$ do wzoru na pole trójkąta'
+final: 'P = \frac{8 \cdot 5}{2} = \frac{40}{2} = 20'
 result: 'Pole trójkąta $PQR$ wynosi **$20$ jednostek kwadratowych**.'
 ```
 
@@ -248,22 +233,19 @@ Dokładnie tak samo działa układ, gdy podstawa trójkąta jest **pionowa** –
 title: Zadanie 1 – brakujący wierzchołek, obwód i pole
 prompt: 'Punkty A = (−4, −2), B = (2, −2) i C = (2, 3) są trzema wierzchołkami prostokąta ABCD o bokach równoległych do osi. Wyznacz współrzędne punktu D oraz oblicz obwód i pole tego prostokąta.'
 hint: 'Użyj sztuczki z parami współrzędnych dla punktu D, a potem oblicz długość boku poziomego AB i pionowego BC.'
-steps:
-  - label: 'Krok 1 – Wyznaczamy brakujący wierzchołek $D$'
-    text: 'Współrzędne $x$ to $-4, 2, 2$ (brakuje $-4$), a współrzędne $y$ to $-2, -2, 3$ (brakuje $3$).'
-    eq: 'D = (-4, 3)'
-    op: 'Obliczamy długość boku poziomego $AB$ i boku pionowego $BC$'
-    why: 'Oba odcinki przechodzą przez osie, więc dodajemy odległości końców od zera.'
-  - label: 'Krok 2 – Długości sąsiednich boków prostokąta'
-    eq: '\begin{aligned} |AB| &= 4 + 2 = 6 \\ |BC| &= 2 + 3 = 5 \end{aligned}'
-    op: 'Obliczamy obwód prostokąta ($2 \cdot 6 + 2 \cdot 5$)'
-    why: 'Prostokąt ma dwa boki długości $6$ i dwa boki długości $5$.'
-  - label: 'Krok 3 – Obwód prostokąta'
-    eq: 'Ob = 12 + 10 = 22'
-    op: 'Obliczamy pole prostokąta (iloczyn długości boków)'
-    why: 'Mnożymy szerokość przez wysokość prostokąta.'
-  - label: 'Krok 4 – Pole prostokąta'
-    eq: 'P = 6 \cdot 5 = 30'
+parts:
+  - label: 'Wierzchołek $D$'
+    idea: 'W prostokącie o bokach równoległych do osi każda współrzędna występuje dwa razy. Współrzędne $x$ to $-4, 2, 2$ (brakuje $-4$), a współrzędne $y$ to $-2, -2, 3$ (brakuje $3$).'
+    final: 'D = (-4, 3)'
+  - label: 'Obwód'
+    idea: 'Boki $AB$ i $BC$ przechodzą przez osie, więc dodajemy odległości końców od zera. Prostokąt ma dwa boki takie jak $AB$ i dwa takie jak $BC$.'
+    steps:
+      - eq: '\begin{aligned} |AB| &= 4 + 2 = 6 \\ |BC| &= 2 + 3 = 5 \end{aligned}'
+        op: 'Dodajemy dwa boki po $6$ i dwa boki po $5$'
+    final: 'Ob = 2 \cdot 6 + 2 \cdot 5 = 12 + 10 = 22'
+  - label: 'Pole'
+    idea: 'Pole prostokąta to iloczyn długości sąsiednich boków: $6$ i $5$.'
+    final: 'P = 6 \cdot 5 = 30'
 result: 'Czwarty wierzchołek to **$D = (-4, 3)$**, obwód wynosi **$22$ jednostki**, a pole **$30$ jednostek kwadratowych**.'
 ```
 
@@ -271,22 +253,14 @@ result: 'Czwarty wierzchołek to **$D = (-4, 3)$**, obwód wynosi **$22$ jednost
 title: Zadanie 2 – trójkąt o pionowej podstawie
 prompt: 'Oblicz pole trójkąta o wierzchołkach A = (2, −3), B = (2, 5) i C = (−4, 1).'
 hint: 'Które dwa punkty mają taką samą pierwszą współrzędną? To będzie pionowa podstawa. Wtedy wysokość mierzymy poziomo od linii x = 2 do punktu C.'
+idea: 'Punkty $A$ i $B$ mają wspólną współrzędną $x = 2$, więc $AB$ to pionowa podstawa. Wysokość z punktu $C$ jest do niej prostopadła, czyli biegnie poziomo – od $x = -4$ do $x = 2$.'
 steps:
-  - label: 'Krok 1 – Długość pionowej podstawy $a = |AB|$'
-    text: 'Punkty $A$ i $B$ mają wspólną współrzędną $x = 2$, więc odcinek $AB$ jest pionowy. Liczymy odległość od $y = -3$ do $y = 5$.'
+  - text: 'Podstawa: od $y = -3$ do $y = 5$'
     eq: 'a = 3 + 5 = 8'
-    op: 'Wyznaczamy poziomą wysokość $h$ z punktu $C = (-4, 1)$ do prostej $x = 2$'
-    why: 'Wysokość prostopadła do pionowej podstawy biegnie poziomo – liczymy odległość między $x = -4$ a $x = 2$.'
-  - label: 'Krok 2 – Długość wysokości $h$'
+  - text: 'Wysokość: od $x = -4$ do $x = 2$'
     eq: 'h = 4 + 2 = 6'
-    op: 'Podstawiamy $a = 8$ i $h = 6$ do wzoru na pole trójkąta'
-    why: 'Pole trójkąta to połowa iloczynu podstawy i wysokości.'
-  - label: 'Krok 3 – Podstawienie do wzoru'
-    eq: 'P = \frac{8 \cdot 6}{2}'
-    op: 'Mnożymy w liczniku i dzielimy przez $2$'
-    why: 'Iloczyn $8 \cdot 6 = 48$, a $48 : 2 = 24$.'
-  - label: 'Krok 4 – Pole trójkąta'
-    eq: 'P = \frac{48}{2} = 24'
+    op: 'Podstawiamy $a = 8$ i $h = 6$ do wzoru $P = \frac{a \cdot h}{2}$'
+final: 'P = \frac{8 \cdot 6}{2} = \frac{48}{2} = 24'
 result: 'Pole trójkąta $ABC$ wynosi **$24$ jednostki kwadratowe**.'
 ```
 
@@ -294,15 +268,13 @@ result: 'Pole trójkąta $ABC$ wynosi **$24$ jednostki kwadratowe**.'
 title: Zadanie 3 – środek odcinka
 prompt: 'Punkt S = (1, 2) jest środkiem poziomego odcinka AB, a punkt A ma współrzędne (−3, 2). Jakie współrzędne ma drugi koniec odcinka, czyli punkt B?'
 hint: 'Skoro odcinek jest poziomy, wszystkie trzy punkty mają y = 2. Sprawdź, ile kroków dzieli A od S, i zrób tyle samo kroków w prawo od S.'
+idea: 'Środek $S$ leży dokładnie w połowie odcinka, więc od $S$ do $B$ jest tyle samo kroków, co od $A$ do $S$. Odcinek jest poziomy, więc wszystkie trzy punkty mają $y = 2$.'
 steps:
-  - label: 'Krok 1 – Odległość pozioma od $A = (-3, 2)$ do środka $S = (1, 2)$'
-    text: 'Wszystkie trzy punkty leżą na wysokości $y = 2$. Liczymy, ile kroków w prawo dzieli $x = -3$ od $x = 1$.'
+  - text: 'Od $x = -3$ do $x = 1$ jest kroków w prawo:'
     eq: '3 + 1 = 4'
-    op: 'Robimy tyle samo kroków ($4$) w prawo od środka $x = 1$'
-    why: 'Środek $S$ leży dokładnie w połowie między $A$ i $B$, więc oba odcinki $AS$ i $SB$ są równe.'
-  - label: 'Krok 2 – Współrzędna $x$ punktu $B$'
-    eq: 'x_B = 1 + 4 = 5'
-result: 'Ponieważ druga współrzędna nie zmienia się ($y = 2$), drugi koniec odcinka to **$B = (5, 2)$**.'
+    op: 'Robimy tyle samo kroków w prawo od $x = 1$'
+  - eq: 'x_B = 1 + 4 = 5'
+final: 'B = (5, 2)'
 ```
 
 ## Sprawdź się

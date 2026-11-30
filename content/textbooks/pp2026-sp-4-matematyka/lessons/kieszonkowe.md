@@ -177,28 +177,20 @@ parts:
 ```
 
 ```derivation
-title: 'Przykład – Ile kosztuje codzienny batonik w skali miesiąca?'
+title: 'Przykład – ile kosztuje codzienny batonik przez miesiąc?'
 intro: 'Porównajmy koszt batonika za $3{,}50\text{ zł}$ kupowanego codziennie w szkole ($20$ dni) z kupowaniem go tylko w piątki ($4$ razy w miesiącu).'
-steps:
-  - label: 'Krok 1 – Batonik każdego dnia szkolnego (20 dni)'
-    eq: '20 \cdot 3{,}50\text{ zł}'
-    op: 'Mnożymy $20 \cdot 3\text{ zł}$ i $20 \cdot 50\text{ gr}$'
-    why: 'Rozbicie kwoty na złote ($60\text{ zł}$) i grosze ($10\text{ zł}$) pozwala łatwo policzyć rachunek w pamięci.'
-  - eq: '70{,}00\text{ zł}'
-    op: 'Sprawdzamy koszt batonika tylko w piątki ($4$ razy)'
-    why: 'Chcemy zobaczyć, ile pieniędzy zostanie w skarbonce, gdy ograniczymy ten drobny wydatek.'
-  - label: 'Krok 2 – Batonik tylko w piątki (4 dni)'
-    eq: '4 \cdot 3{,}50\text{ zł}'
-    op: 'Obliczamy iloczyn'
-    why: 'Dwa batoniki kosztują $7\text{ zł}$, więc cztery batoniki kosztują $2 \cdot 7\text{ zł} = 14\text{ zł}$.'
-  - eq: '14{,}00\text{ zł}'
-    op: 'Odejmujemy mniejszy koszt od większego'
-    why: 'Różnica pokaże, ile zaoszczędzimy w jeden miesiąc.'
-  - label: 'Krok 3 – Miesięczna oszczędność'
-    eq: '70{,}00\text{ zł} - 14{,}00\text{ zł}'
-    op: 'Wykonujemy odejmowanie'
-    why: 'Obliczamy kwotę, która zamiast na drobiazgi trafi prosto do skarbonki.'
-  - eq: '56{,}00\text{ zł}'
+parts:
+  - label: 'Codziennie ($20$ dni)'
+    task: '20 \cdot 3{,}50\text{ zł}'
+    idea: 'Pomnóż osobno złote i grosze: $20 \cdot 3\text{ zł} = 60\text{ zł}$ oraz $20 \cdot 50\text{ gr} = 10\text{ zł}$.'
+    final: '20 \cdot 3{,}50\text{ zł} = 70{,}00\text{ zł}'
+  - label: 'Tylko w piątki ($4$ dni)'
+    task: '4 \cdot 3{,}50\text{ zł}'
+    idea: 'Dwa batoniki kosztują $7\text{ zł}$, więc cztery batoniki kosztują $2 \cdot 7\text{ zł} = 14\text{ zł}$.'
+    final: '4 \cdot 3{,}50\text{ zł} = 14{,}00\text{ zł}'
+  - label: 'Ile zostaje w skarbonce?'
+    task: '70{,}00\text{ zł} - 14{,}00\text{ zł}'
+    final: '70{,}00\text{ zł} - 14{,}00\text{ zł} = 56{,}00\text{ zł}'
 result: 'Jedna mała zmiana nawyku daje aż **$56{,}00\text{ zł}$** oszczędności w jeden miesiąc!'
 ```
 
@@ -221,22 +213,17 @@ items:
 title: Zadanie 1 – kask rowerowy Oskara
 prompt: 'Oskar chce uzbierać 140 zł na kask rowerowy. Dostaje 25 zł kieszonkowego co tydzień i postanawia każdego tygodnia odkładać 18 zł (a 7 zł zostawiać na drobiazgi). Po ilu pełnych tygodniach uzbiera na kask i ile pieniędzy zostanie mu po zakupie?'
 hint: 'Sprawdź wielokrotności liczby 18: ile to jest $7 \cdot 18$, a ile $8 \cdot 18$?'
-steps:
-  - label: 'Krok 1 – Ile Oskar ma po 7 tygodniach?'
-    eq: '7 \cdot 18\text{ zł} = 126\text{ zł}'
-    note: 'To jeszcze za mało – do $140\text{ zł}$ brakuje $14\text{ zł}$.'
-    op: 'Sprawdzamy stan skarbonki po $8$ tygodniach'
-    why: 'Skoro po $7$ tygodniach brakuje pieniędzy, Oskar musi poczekać jeszcze jeden tydzień.'
-  - label: 'Krok 2 – Ile Oskar ma po 8 tygodniach?'
-    eq: '8 \cdot 18\text{ zł} = 144\text{ zł}'
-    note: 'Ta kwota wystarcza na zakup kasku za $140\text{ zł}$.'
-    op: 'Odejmujemy cenę kasku od uzbieranej kwoty'
-    why: 'Sprawdzamy, ile pieniędzy zostanie w skarbonce po zakupie.'
-  - label: 'Krok 3 – Ile zostanie po zakupie?'
-    eq: '144\text{ zł} - 140\text{ zł}'
-    op: 'Wykonujemy odejmowanie'
-    why: 'Obliczamy resztę w skarbonce.'
-  - eq: '4\text{ zł}'
+parts:
+  - label: 'a) Po ilu tygodniach Oskar uzbiera na kask?'
+    idea: 'Sprawdzaj, ile Oskar ma po kolejnych tygodniach, aż uzbiera co najmniej $140\text{ zł}$.'
+    steps:
+      - eq: '7 \cdot 18\text{ zł} = 126\text{ zł}'
+        note: 'To jeszcze za mało – do $140\text{ zł}$ brakuje $14\text{ zł}$.'
+        op: 'Odkładamy jeszcze jeden tydzień'
+    final: '8 \cdot 18\text{ zł} = 144\text{ zł}'
+  - label: 'b) Ile zostanie po zakupie?'
+    task: '144\text{ zł} - 140\text{ zł}'
+    final: '144\text{ zł} - 140\text{ zł} = 4\text{ zł}'
 result: 'Oskar uzbiera na kask po **8 pełnych tygodniach**, a po zakupie zostaną mu jeszcze **4 zł**.'
 ```
 
@@ -244,19 +231,14 @@ result: 'Oskar uzbiera na kask po **8 pełnych tygodniach**, a po zakupie zostan
 title: Zadanie 2 – budżet Amelii bez pomocy cioci
 prompt: 'Gdyby w 3. tygodniu Amelia nie dostała dodatkowych 20 zł od cioci (a wydatki pozostałyby bez zmian), ile miałaby w skarbonce po 4 tygodniach i ile brakowałoby jej do gry za 115 zł?'
 hint: 'Odejmij 20 zł od jej oszczędności po 4 tygodniach.'
-steps:
-  - label: 'Krok 1 – Stan skarbonki bez dodatkowych 20 zł'
-    eq: '100\text{ zł} - 20\text{ zł}'
-    op: 'Odejmujemy kwotę od cioci od jej wcześniejszych oszczędności'
-    why: 'Bez dodatkowego przychodu w skarbonce byłoby dokładnie o $20\text{ zł}$ mniej.'
-  - eq: '80\text{ zł}'
-    op: 'Odejmujemy tę kwotę od ceny gry ($115\text{ zł}$)'
-    why: 'Sprawdzamy, ile jeszcze brakowałoby Amelii do wymarzonego zakupu.'
-  - label: 'Krok 2 – Ile brakowałoby do gry?'
-    eq: '115\text{ zł} - 80\text{ zł}'
-    op: 'Wykonujemy odejmowanie'
-    why: 'Obliczamy brakującą kwotę.'
-  - eq: '35\text{ zł}'
+parts:
+  - label: 'a) Ile Amelia miałaby w skarbonce?'
+    task: '100\text{ zł} - 20\text{ zł}'
+    idea: 'Po $4$ tygodniach Amelia ma $100\text{ zł}$. Bez pieniędzy od cioci byłoby w skarbonce dokładnie o $20\text{ zł}$ mniej.'
+    final: '100\text{ zł} - 20\text{ zł} = 80\text{ zł}'
+  - label: 'b) Ile brakowałoby do gry?'
+    task: '115\text{ zł} - 80\text{ zł}'
+    final: '115\text{ zł} - 80\text{ zł} = 35\text{ zł}'
 result: 'Amelia miałaby w skarbonce **$80\text{ zł}$**, a do gry brakowałoby jej **$35\text{ zł}$** (czyli musiałaby oszczędzać jeszcze przez około dwa tygodnie).'
 ```
 
@@ -264,25 +246,20 @@ result: 'Amelia miałaby w skarbonce **$80\text{ zł}$**, a do gry brakowałoby 
 title: Zadanie 3 – ile daje jedna mała zmiana?
 prompt: 'Zamiast kupować w szkolnym automacie butelkę wody za 3,20 zł codziennie przez 20 dni w miesiącu, zabierasz wodę w bidonie z domu. Ile zaoszczędzisz w jeden miesiąc, a ile przez 5 miesięcy szkoły?'
 hint: 'Oblicz $20 \cdot 3{,}20\text{ zł}$, a wynik pomnóż przez 5.'
-steps:
-  - label: 'Krok 1 – Oszczędność w jeden miesiąc (20 dni)'
-    eq: '20 \cdot 3{,}20\text{ zł}'
-    op: 'Rozbijamy $3{,}20\text{ zł}$ na $3\text{ zł}$ i $20\text{ gr}$'
-    why: 'Łatwiej policzyć osobno całe złote i osobno grosze, a potem je dodać.'
-  - eq: '20 \cdot 3\text{ zł} + 20 \cdot 20\text{ gr}'
-    op: 'Obliczamy oba iloczyny'
-    why: 'Mamy $20 \cdot 3\text{ zł} = 60\text{ zł}$ oraz $20 \cdot 20\text{ gr} = 400\text{ gr}$, czyli $4\text{ zł}$.'
-  - eq: '60\text{ zł} + 4\text{ zł}'
-    op: 'Dodajemy obie kwoty'
-    why: 'Otrzymujemy miesięczną oszczędność.'
-  - eq: '64\text{ zł}'
-    op: 'Mnożymy miesięczną oszczędność przez $5$'
-    why: 'Chcemy sprawdzić, ile uzbiera się przez $5$ miesięcy nauki.'
-  - label: 'Krok 2 – Oszczędność przez 5 miesięcy'
-    eq: '5 \cdot 64\text{ zł}'
-    op: 'Obliczamy iloczyn'
-    why: 'Liczymy $5 \cdot 60 = 300$ oraz $5 \cdot 4 = 20$, razem $320$.'
-  - eq: '320\text{ zł}'
+parts:
+  - label: 'a) Ile zaoszczędzisz w jeden miesiąc?'
+    task: '20 \cdot 3{,}20\text{ zł}'
+    idea: 'Policz osobno złote i grosze: $3{,}20\text{ zł}$ to $3\text{ zł}$ i $20\text{ gr}$.'
+    steps:
+      - eq: '20 \cdot 3\text{ zł} = 60\text{ zł}'
+      - eq: '20 \cdot 20\text{ gr} = 400\text{ gr} = 4\text{ zł}'
+        op: 'Dodajemy obie kwoty'
+      - eq: '60\text{ zł} + 4\text{ zł} = 64\text{ zł}'
+    final: '20 \cdot 3{,}20\text{ zł} = 64\text{ zł}'
+  - label: 'b) Ile zaoszczędzisz przez 5 miesięcy?'
+    task: '5 \cdot 64\text{ zł}'
+    idea: 'Pomnóż osobno dziesiątki i jedności: $5 \cdot 60 = 300$ oraz $5 \cdot 4 = 20$, razem $320$.'
+    final: '5 \cdot 64\text{ zł} = 320\text{ zł}'
 result: 'W jeden miesiąc zaoszczędzisz **$64\text{ zł}$**, a przez 5 miesięcy aż **$320\text{ zł}$**!'
 ```
 

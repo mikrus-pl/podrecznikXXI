@@ -89,41 +89,27 @@ Co zrobić z ułamkiem $\frac{1}{2}$, $\frac{3}{5}$ albo $\frac{1}{4}$? Przecie�
 Zobacz krok po kroku, jak działa rozszerzanie do mianownika $10$ i do mianownika $100$:
 
 ```derivation
-title: Przykład 1 – Rozszerzanie do mianownika 10
+title: Przykład 1 – rozszerzanie do mianownika 10
 intro: 'Zamieńmy ułamek $\frac{3}{5}$ na ułamek dziesiętny.'
+idea: 'Rozszerz ułamek tak, żeby w mianowniku było $10$: $5 \cdot 2 = 10$, więc licznik i mianownik mnożymy przez $2$. Wartość ułamka się nie zmienia.'
 steps:
-  - label: 'Krok 1 – Wybieramy mnożnik dla mianownika $5$'
-    eq: '\frac{3}{5}'
-    op: 'Mnożymy licznik i mianownik przez $2$'
-    why: 'Aby z mianownika $5$ dostać $10$, mnożymy przez $2$ ($5 \cdot 2 = 10$). Licznik mnożymy przez tę samą liczbę, żeby wartość ułamka się nie zmieniła.'
-  - eq: '\frac{3 \cdot 2}{5 \cdot 2}'
-    op: 'Wykonujemy mnożenie w liczniku i mianowniku'
-    why: 'Liczymy górę ($3 \cdot 2 = 6$) oraz dół ($5 \cdot 2 = 10$).'
-  - label: 'Krok 2 – Zamiana na zapis z przecinkiem'
-    eq: '\frac{6}{10}'
-    op: 'Zapisujemy z jedną cyfrą po przecinku'
-    why: 'Mianownik $10$ ma jedno zero, więc po przecinku stoi dokładnie jedna cyfra.'
-  - eq: '0{,}6'
-result: 'Ułamek $\frac{3}{5}$ w postaci dziesiętnej to **$0{,}6$**.'
+  - eq: '\frac{3}{5} = \frac{3 \cdot 2}{5 \cdot 2} = \frac{6}{10}'
+    op: 'Zapisujemy z przecinkiem'
+    why: 'Mianownik $10$ to dziesiąte części – po przecinku stoi jedna cyfra.'
+  - eq: '\frac{6}{10} = 0{,}6'
+final: '\frac{3}{5} = 0{,}6'
 ```
 
 ```derivation
-title: Przykład 2 – Rozszerzanie do mianownika 100
+title: Przykład 2 – rozszerzanie do mianownika 100
 intro: 'Zamieńmy ułamek $\frac{9}{25}$ na ułamek dziesiętny.'
+idea: 'Z $25$ nie zrobisz $10$, ale zrobisz $100$: $25 \cdot 4 = 100$. Rozszerz więc ułamek przez $4$.'
 steps:
-  - label: 'Krok 1 – Szukamy mnożnika do mianownika $100$'
-    eq: '\frac{9}{25}'
-    op: 'Mnożymy licznik i mianownik przez $4$'
-    why: 'Z liczby $25$ nie zrobimy $10$, więc celujemy w $100$. Ponieważ $25 \cdot 4 = 100$, rozszerzamy ułamek przez $4$.'
-  - eq: '\frac{9 \cdot 4}{25 \cdot 4}'
-    op: 'Obliczamy nowy licznik i mianownik'
-    why: 'Mnożymy górę ($9 \cdot 4 = 36$) oraz dół ($25 \cdot 4 = 100$).'
-  - label: 'Krok 2 – Zamiana na zapis z przecinkiem'
-    eq: '\frac{36}{100}'
-    op: 'Zapisujemy z dwiema cyframi po przecinku'
-    why: 'Mianownik $100$ ma dwa zera, dlatego po przecinku stoją dwie cyfry.'
-  - eq: '0{,}36'
-result: 'Ułamek $\frac{9}{25}$ w postaci dziesiętnej to **$0{,}36$**.'
+  - eq: '\frac{9}{25} = \frac{9 \cdot 4}{25 \cdot 4} = \frac{36}{100}'
+    op: 'Zapisujemy z przecinkiem'
+    why: 'Mianownik $100$ to setne części – po przecinku stoją dwie cyfry.'
+  - eq: '\frac{36}{100} = 0{,}36'
+final: '\frac{9}{25} = 0{,}36'
 ```
 
 Zobacz ten sam sposób na innych często spotykanych mianownikach:
@@ -199,79 +185,64 @@ pairs:
 title: Zadanie 1 – liczby mieszane
 prompt: 'Zapisz w postaci ułamków dziesiętnych: $1\frac{1}{2}$, $3\frac{1}{4}$, $2\frac{4}{5}$, $7\frac{9}{100}$.'
 hint: 'Całości zostają bez zmian przed przecinkiem – zamieniaj tylko część ułamkową.'
-steps:
-  - label: 'Liczba $1\frac{1}{2}$'
-    eq: '1\frac{1}{2} = 1\frac{5}{10}'
-    op: 'Zapisujemy z jedną cyfrą po przecinku'
-    why: 'Rozszerzamy część ułamkową $\frac{1}{2}$ przez $5$, a całość $1$ zostawiamy przed przecinkiem. Mianownik $10$ daje jedną cyfrę po przecinku.'
-  - eq: '1\frac{5}{10} = 1{,}5'
-    op: 'Przechodzimy do liczby $3\frac{1}{4}$'
-    why: 'Zostawiamy $3$ całości i rozszerzamy część ułamkową $\frac{1}{4}$ do mianownika $100$.'
-  - label: 'Liczba $3\frac{1}{4}$'
-    eq: '3\frac{1}{4} = 3\frac{25}{100}'
-    op: 'Zapisujemy z dwiema cyframi po przecinku'
-    why: 'Ponieważ $4 \cdot 25 = 100$, rozszerzyliśmy ułamek przez $25$. Mianownik $100$ oznacza dwie cyfry po przecinku.'
-  - eq: '3\frac{25}{100} = 3{,}25'
-    op: 'Przechodzimy do liczby $2\frac{4}{5}$'
-    why: 'Teraz rozszerzamy $\frac{4}{5}$ przez $2$, aby dostać mianownik $10$.'
-  - label: 'Liczba $2\frac{4}{5}$'
-    eq: '2\frac{4}{5} = 2\frac{8}{10}'
-    op: 'Zapisujemy z jedną cyfrą po przecinku'
-    why: 'Mianownik $10$ ma jedno zero, więc po przecinku stoi jedna cyfra.'
-  - eq: '2\frac{8}{10} = 2{,}8'
-    op: 'Przechodzimy do liczby $7\frac{9}{100}$'
-    why: 'Tu w mianowniku jest już $100$, więc nie musimy rozszerzać – pilnujemy tylko liczby cyfr po przecinku.'
-  - label: 'Liczba $7\frac{9}{100}$'
-    eq: '7\frac{9}{100} = 7{,}09'
-    note: 'Wpisujemy zero pomocnicze na miejscu części dziesiątych, bo mianownik $100$ wymaga dwóch cyfr po przecinku.'
-result: 'Wyniki w postaci dziesiętnej to kolejno: **$1{,}5$**, **$3{,}25$**, **$2{,}8$** oraz **$7{,}09$**.'
+parts:
+  - task: '1\frac{1}{2}'
+    idea: 'Całość $1$ zostaje przed przecinkiem. Część ułamkową rozszerz przez $5$ do dziesiątych – po przecinku będzie jedna cyfra.'
+    steps:
+      - eq: '1\frac{1}{2} = 1\frac{5}{10} = 1{,}5'
+    final: '1\frac{1}{2} = 1{,}5'
+  - task: '3\frac{1}{4}'
+    idea: 'Całość $3$ zostaje. $4 \cdot 25 = 100$, więc część ułamkową rozszerz przez $25$ do setnych – po przecinku będą dwie cyfry.'
+    steps:
+      - eq: '3\frac{1}{4} = 3\frac{25}{100} = 3{,}25'
+    final: '3\frac{1}{4} = 3{,}25'
+  - task: '2\frac{4}{5}'
+    idea: 'Całość $2$ zostaje, a $\frac{4}{5}$ rozszerz przez $2$ do dziesiątych.'
+    steps:
+      - eq: '2\frac{4}{5} = 2\frac{8}{10} = 2{,}8'
+    final: '2\frac{4}{5} = 2{,}8'
+  - task: '7\frac{9}{100}'
+    idea: 'Mianownik to już $100$ – nie trzeba rozszerzać. Setne to dwie cyfry po przecinku, więc na miejscu części dziesiątych wpisujemy zero.'
+    final: '7\frac{9}{100} = 7{,}09'
 ```
 
 ```reveal
 title: Zadanie 2 – ułamki niewłaściwe
 prompt: 'Jak zapisać ułamek $\frac{17}{10}$ oraz $\frac{125}{100}$ w postaci dziesiętnej?'
 hint: 'Wyłącz najpierw całości z ułamka niewłaściwego!'
-steps:
-  - label: 'Ułamek $\frac{17}{10}$ – wyłączamy całości'
-    eq: '\frac{17}{10} = 1\frac{7}{10}'
-    op: 'Zapisujemy wynik w postaci dziesiętnej'
-    why: 'W $17$ dziesiątych mieści się $1$ pełna całość ($10$ dziesiątych) i zostaje $7$ dziesiątych. Mianownik $10$ daje jedną cyfrę po przecinku.'
-  - eq: '1\frac{7}{10} = 1{,}7'
-    op: 'Przechodzimy do ułamka $\frac{125}{100}$'
-    why: 'Tak samo najpierw wyłączymy całości z ułamka o mianowniku $100$.'
-  - label: 'Ułamek $\frac{125}{100}$ – wyłączamy całości'
-    eq: '\frac{125}{100} = 1\frac{25}{100}'
-    op: 'Zapisujemy wynik z dwiema cyframi po przecinku'
-    why: 'W $125$ setnych mieści się $1$ całość ($100$ setnych) i zostaje $25$ setnych. Mianownik $100$ oznacza dwie cyfry po przecinku.'
-  - eq: '1\frac{25}{100} = 1{,}25'
-result: 'W zapisie dziesiętnym otrzymujemy **$1{,}7$** oraz **$1{,}25$**.'
+parts:
+  - task: '\frac{17}{10}'
+    idea: 'Wyłącz całości: w $17$ dziesiątych mieści się $1$ całość ($10$ dziesiątych) i zostaje $7$ dziesiątych.'
+    steps:
+      - eq: '\frac{17}{10} = 1\frac{7}{10} = 1{,}7'
+    final: '\frac{17}{10} = 1{,}7'
+  - task: '\frac{125}{100}'
+    idea: 'W $125$ setnych mieści się $1$ całość ($100$ setnych) i zostaje $25$ setnych – to dwie cyfry po przecinku.'
+    steps:
+      - eq: '\frac{125}{100} = 1\frac{25}{100} = 1{,}25'
+    final: '\frac{125}{100} = 1{,}25'
 ```
 
 ```reveal
 title: Zadanie 3 – w drugą stronę ze skracaniem
 prompt: 'Zamień na ułamki zwykłe nieskracalne (lub liczby mieszane): $0{,}8$, $0{,}35$, $2{,}25$.'
 hint: 'Zapisz z mianownikiem 10 lub 100, a potem podziel licznik i mianownik przez wspólny dzielnik.'
-steps:
-  - label: 'Liczba $0{,}8$'
-    eq: '0{,}8 = \frac{8}{10}'
-    op: 'Skracamy ułamek przez $2$'
-    why: 'Jedna cyfra po przecinku daje mianownik $10$. Liczby $8$ i $10$ są parzyste, więc obie dzielą się przez $2$.'
-  - eq: '\frac{8 : 2}{10 : 2} = \frac{4}{5}'
-    op: 'Przechodzimy do liczby $0{,}35$'
-    why: 'Ułamek $\frac{4}{5}$ jest już nieskracalny.'
-  - label: 'Liczba $0{,}35$'
-    eq: '0{,}35 = \frac{35}{100}'
-    op: 'Skracamy ułamek przez $5$'
-    why: 'Dwie cyfry po przecinku dają mianownik $100$. Liczby $35$ i $100$ dzielą się przez $5$.'
-  - eq: '\frac{35 : 5}{100 : 5} = \frac{7}{20}'
-    op: 'Przechodzimy do liczby $2{,}25$'
-    why: 'Ułamek $\frac{7}{20}$ nie da się już skrócić.'
-  - label: 'Liczba $2{,}25$'
-    eq: '2{,}25 = 2\frac{25}{100}'
-    op: 'Skracamy część ułamkową przez $25$'
-    why: 'Całości ($2$) zostawiamy bez zmian, a licznik i mianownik ułamka $\frac{25}{100}$ dzielimy przez $25$.'
-  - eq: '2\frac{25 : 25}{100 : 25} = 2\frac{1}{4}'
-result: 'Ułamki nieskracalne (i liczba mieszana) to kolejno: **$\frac{4}{5}$**, **$\frac{7}{20}$** oraz **$2\frac{1}{4}$**.'
+parts:
+  - task: '0{,}8'
+    idea: 'Jedna cyfra po przecinku to dziesiąte, więc mianownik to $10$. Liczby $8$ i $10$ są parzyste – skróć przez $2$.'
+    steps:
+      - eq: '0{,}8 = \frac{8}{10} = \frac{8 : 2}{10 : 2} = \frac{4}{5}'
+    final: '0{,}8 = \frac{4}{5}'
+  - task: '0{,}35'
+    idea: 'Dwie cyfry po przecinku to setne, więc mianownik to $100$. Liczby $35$ i $100$ dzielą się przez $5$.'
+    steps:
+      - eq: '0{,}35 = \frac{35}{100} = \frac{35 : 5}{100 : 5} = \frac{7}{20}'
+    final: '0{,}35 = \frac{7}{20}'
+  - task: '2{,}25'
+    idea: 'Całości $2$ zostają bez zmian, a ułamek $\frac{25}{100}$ skracamy przez $25$.'
+    steps:
+      - eq: '2{,}25 = 2\frac{25}{100} = 2\frac{25 : 25}{100 : 25} = 2\frac{1}{4}'
+    final: '2{,}25 = 2\frac{1}{4}'
 ```
 
 ## Sprawdź się

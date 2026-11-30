@@ -2,6 +2,16 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.4.1] – 2026-11-30
+
+### Zmieniono
+- Rozwiązania krok po kroku w 48 lekcjach w nowym układzie: na górze zadanie z liczbami, „Sposób” jednym zdaniem, wiersze rachunku z krótkim opisem, co robimy, i „Wynik” na końcu; osobne podpunkty (a, b, c…) we własnych kartach, bez strzałek między nimi. Usunięte nagłówki kroków („Krok 1 – …”, „Podpunkt b) – …”), zdania „Przechodzimy do podpunktu…” i objaśnienia „Dlaczego tak?”, które powtarzały rachunek słowami (687 → 150). Rachunki i wyniki bez zmian (przeliczone automatycznie).
+
+### Poprawiono
+- „Procent danej liczby”: jasne wyjaśnienie, gdzie postawić przecinek w $35\% \text{ z } 80\text{ zł}$ ($35 \cdot 80 = 2800$, dwie cyfry po przecinku).
+- „Jednostki pola – ary i hektary”: zapis $(450 : 100)\text{ a}$ i $(3500 : 10\,000)\text{ m}^2$ z nawiasem – bez niego czytało się jak dzielenie przez $100$ arów.
+- „Równoległobok i romb”, zadanie 1: kąt podany w treści nazwany $\alpha$, zanim rozwiązanie użyje nazw pozostałych kątów.
+
 ## [0.4.0] – 2026-11-30
 
 ### Zmieniono
