@@ -1,0 +1,229 @@
+{
+  "id": "pp2027-lo-3-matematyka-podstawowy",
+  "versionId": "pp2027",
+  "school": "lo",
+  "grade": 3,
+  "subjectId": "matematyka",
+  "level": "podstawowy",
+  "variant": null,
+  "title": "Matematyka",
+  "subtitle": "Klasa III liceum – zakres podstawowy, podstawa 2027",
+  "version": "1.0.0",
+  "status": "w-budowie",
+  "updated": "2026-11-30",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Kompletny podręcznik matematyki dla klasy III liceum w zakresie podstawowym (4 rozdziały, 14 lekcji): funkcja wykładnicza i odwrotna proporcjonalność, ciągi arytmetyczne i geometryczne z matematyką finansową, trygonometria kątów od 0° do 180° oraz geometria analityczna na płaszczyźnie.",
+  "chapters": [
+    {
+      "id": "funkcja-wykladnicza-i-hiperbola",
+      "title": "Funkcja wykładnicza i odwrotna proporcjonalność",
+      "summary": "Wzrost i zanik wykładniczy oraz wielkości odwrotnie proporcjonalne opisane funkcją f(x) = a/x.",
+      "sections": [
+        "III"
+      ],
+      "lessons": [
+        {
+          "id": "funkcja-wykladnicza",
+          "title": "Funkcja wykładnicza f(x) = aˣ: wzrost lawinowy, rozpad promieniotwórczy i granica podwajania",
+          "summary": "Własności i wykres funkcji wykładniczej dla a > 1 oraz 0 < a < 1, asymptota pozioma i modelowanie realnych procesów wzrostu oraz zaniku.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.4"
+          ]
+        },
+        {
+          "id": "funkcja-odwrotna-proporcjonalnosc",
+          "title": "Funkcja f(x) = a/x (hiperbola): gdy jedno rośnie dwa razy, drugie maleje o połowę",
+          "summary": "Wykres hiperboli w ćwiartkach układu współrzędnych, dziedzina x ≠ 0, stały iloczyn x·y = a oraz zastosowania w fizyce, pracy zespołowej i ekonomii.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ciagi-i-finanse",
+      "title": "Ciągi liczbowe i matematyka finansowa",
+      "summary": "Wzór ogólny ciągu, ciągi arytmetyczne i geometryczne, wzory na n-ty wyraz i sumę oraz świadoma analiza ofert finansowych.",
+      "sections": [
+        "I",
+        "S1"
+      ],
+      "lessons": [
+        {
+          "id": "ciag-liczbowy-i-wzor-ogolny",
+          "title": "Ciągi liczbowe i wzór ogólny: jak zapisać nieskończoną listę liczb jednym przepisem?",
+          "summary": "Indeksy naturalne n, obliczanie wyrazów ze wzoru ogólnego, badanie monotoniczności ciągu oraz odróżnianie ciągów arytmetycznych i geometrycznych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.8"
+          ]
+        },
+        {
+          "id": "ciag-arytmetyczny",
+          "title": "Ciąg arytmetyczny: stały krok r, wzór na n-ty wyraz i sprytna sztuczka Gaussa na sumę",
+          "summary": "Wyprowadzenie wzoru aₙ = a₁ + (n − 1)r i sumy Sₙ z metody parowania Gaussa oraz średnia arytmetyczna sąsiadów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.8",
+            "I.9"
+          ]
+        },
+        {
+          "id": "ciag-geometryczny",
+          "title": "Ciąg geometryczny: stały mnożnik q, wzór na n-ty wyraz i suma n wyrazów",
+          "summary": "Wyprowadzenie wzoru aₙ = a₁ · qⁿ⁻¹ oraz wzoru na sumę Sₙ przez sprytne mnożenie przez q i odejmowanie, a także średnia geometryczna.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.8",
+            "I.9"
+          ]
+        },
+        {
+          "id": "zadania-z-ciagami-i-wlasnosci",
+          "title": "Ciągi w zadaniach: trzy kolejne wyrazy, monotoniczność i zadania tekstowe",
+          "summary": "Wykorzystanie własności trzech kolejnych wyrazów (b = (a+c)/2 i b² = ac) oraz rozwiązywanie zadań z ratami, premiami i wzrostem wielkości.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.10"
+          ]
+        },
+        {
+          "id": "matematyka-finansowa-lokaty-i-kredyty",
+          "title": "Projekt finansowy: procent składany, lokaty, inflacja i porównywanie ofert bankowych",
+          "summary": "Procent składany jako ciąg geometryczny, kapitalizacja roczna i kwartalna, podatek Belki, realna stopa zwrotu przy inflacji oraz analiza rzeczywistych ofert.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.10",
+            "VI.2",
+            "S1.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trygonometria-0-180",
+      "title": "Trygonometria kątów od 0° do 180°",
+      "summary": "Rozszerzenie definicji sinusa, cosinusa i tangensa na kąty proste i rozwarte oraz obliczenia pól i boków w geometrii.",
+      "sections": [
+        "IV"
+      ],
+      "lessons": [
+        {
+          "id": "trygonometria-kata-rozwartego",
+          "title": "Sinus, cosinus i tangens dla kątów od 0° do 180°: dlaczego cosinus kąta rozwartego jest ujemny?",
+          "summary": "Definicja w układzie współrzędnych za pomocą punktu P(x, y) na ramieniu kąta, wzory redukcyjne dla 180° − α oraz znaki w I i II ćwiartce.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.3"
+          ]
+        },
+        {
+          "id": "trygonometria-w-obliczeniach-geometrycznych",
+          "title": "Trygonometria w polu trójkąta, równoległoboku i tożsamościach z jedynką trygonometryczną",
+          "summary": "Wzór na pole trójkąta P = ½ab sin γ i równoległoboku, wyznaczanie pozostałych funkcji z jednej danej dla kątów ostrych i rozwartych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geometria-analityczna",
+      "title": "Geometria analityczna na płaszczyźnie",
+      "summary": "Symetrie, długość i środek odcinka, równanie kierunkowe i pionowe prostej, równoległość i prostopadłość oraz projekt interdyscyplinarny.",
+      "sections": [
+        "IV",
+        "S1"
+      ],
+      "lessons": [
+        {
+          "id": "symetrie-odleglosc-i-srodek-odcinka",
+          "title": "Symetrie w układzie współrzędnych, odległość dwóch punktów i środek odcinka",
+          "summary": "Odbicia względem osi OX, OY i początku układu (0, 0), wzór na odległość z twierdzenia Pitagorasa oraz środek odcinka jako średnia współrzędnych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.7",
+            "IV.8"
+          ]
+        },
+        {
+          "id": "rownanie-prostej-i-wspolczynnik-kierunkowy",
+          "title": "Równanie prostej y = ax + b oraz x = a: prosta przez dwa punkty i punkt przecięcia",
+          "summary": "Sens geometryczny współczynników a i b, dlaczego proste pionowe zapisujemy x = a, wyznaczanie prostej przez dwa punkty i rozwiązywanie układów równań.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.9"
+          ]
+        },
+        {
+          "id": "proste-rownolegle-i-prostopadle",
+          "title": "Proste równoległe i prostopadłe: dlaczego iloczyn współczynników kierunkowych daje −1?",
+          "summary": "Geometryczny dowód warunku a₁ · a₂ = −1 przez obrót trójkąta o 90° oraz znajdowanie prostych równoległych, prostopadłych, wysokości i symetralnych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.9"
+          ]
+        },
+        {
+          "id": "projekt-interdyscyplinarny-matematyka-w-zyciu",
+          "title": "Projekt interdyscyplinarny: modelowanie rzeczywistego problemu z użyciem funkcji, ciągów i geometrii",
+          "summary": "Jak zamienić realne pytanie z geografii, fizyki, biologii lub ekonomii w model matematyczny, policzyć go i krytycznie ocenić ograniczenia modelu.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "S1.3",
+            "VI.2",
+            "VI.3"
+          ]
+        },
+        {
+          "id": "powtorka-matematyka-lo3",
+          "title": "Powtórka i sprawdzian: funkcje, ciągi, trygonometria 0°–180° i geometria analityczna",
+          "summary": "Kompleksowa powtórka klasy III łącząca ciągi, funkcje wykładnicze i hiperbolę z trygonometrią i geometrią analityczną.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.9",
+            "I.10",
+            "III.4",
+            "III.5",
+            "IV.3",
+            "IV.8",
+            "IV.9"
+          ]
+        }
+      ]
+    }
+  ]
+}

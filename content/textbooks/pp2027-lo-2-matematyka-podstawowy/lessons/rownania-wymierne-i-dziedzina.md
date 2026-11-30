@@ -1,0 +1,305 @@
+---
+title: "Równania wymierne: najpierw dziedzina, potem mnożenie na krzyż i sprawdzenie"
+requirements: ["II.8"]
+minutes: 45
+status: szkic
+goals:
+  - wyjaśnisz, dlaczego dzielenie przez zero prowadzi do sprzeczności lub zburzenia praw arytmetyki,
+  - wyznaczysz dziedzinę równania wymiernego, zanim wykonasz jakiekolwiek przekształcenia,
+  - zrozumiesz, skąd bierze się metoda mnożenia na krzyż oraz kiedy ułamek jest równy zero,
+  - zastosujesz czterokrokowy schemat rozwiązywania równań wymiernych (z równaniem liniowym lub kwadratowym po drodze),
+  - rozpoznasz i odrzucisz pierwiastek obcy na etapie konfrontacji z dziedziną.
+keywords: [równanie wymierne, dziedzina równania, dzielenie przez zero, mnożenie na krzyż, proporcja, pierwiastek obcy, równanie sprzeczne]
+---
+
+## Rowerzysta pod wiatr i pułapka ułamka z iksem
+
+Wyobraź sobie wycieczkę rowerową w wietrzny dzień. Wiatr wieje ze stałą prędkością $5\text{ km/h}$. Z tą samą siłą w nogach pokonujesz $20\text{ km}$ pod wiatr (czyli z prędkością $v - 5$) w dokładnie takim samym czasie, w jakim z wiatrem (z prędkością $v + 5$) przejeżdżasz $30\text{ km}$. Skoro czas to droga przez prędkość, dostajesz równanie:
+
+$$
+\frac{20}{v - 5} = \frac{30}{v + 5}
+$$
+
+To klasyczne **równanie wymierne** – czyli równanie, w którym niewiadoma pojawia się w **mianowniku ułamka**. W fizyce, chemii, ekonomii i codziennych proporcjach spotkasz je na każdym kroku. Ale w takich równaniach kryje się jedna groźna mina: niewiadoma w mianowniku może dla pewnych liczb zmienić mianownik w **zero**. Zanim policzymy prędkość rowerzysty, zajrzyjmy pod maskę i sprawdźmy, dlaczego zero w mianowniku to absolutny zakaz wjazdu.
+
+## Głębokie „dlaczego?”: czemu NAPRAWDĘ nie wolno dzielić przez zero?
+
+Większość osób słyszała tylko szkolny zakaz: „pamiętaj, nie dziel przez zero, bo nie wolno”. Ale matematyka nie składa się z kaprysów nauczycieli – za każdym zakazem stoi konkretna katastrofa logiczna. Zobacz, co się stanie, jeśli na chwilę spróbujemy złamać tę zasadę!
+
+Czym w ogóle jest dzielenie? Zapis $\frac{a}{b} = k$ to po prostu skrót zdania: **„szukamy liczby $k$, która pomnożona przez $b$ daje $a$”**, czyli:
+
+$$
+\frac{a}{b} = k \iff b \cdot k = a
+$$
+
+Na przykład $\frac{6}{2} = 3$, ponieważ $2 \cdot 3 = 6$. Teraz wstaw w miejsce $b$ zero i sprawdź oba możliwe przypadki:
+
+1. **Liczba niezerowa przez zero, np. $\frac{6}{0} = k$:**
+   Z definicji dzielenia musiałoby zachodzić $0 \cdot k = 6$. Ale zero pomnożone przez **jakąkolwiek** liczbę daje zawsze $0$, nigdy $6$! Otrzymujemy sprzeczność $0 = 6$. Liczba $k$ po prostu **nie istnieje**.
+
+2. **Zero przez zero, czyli $\frac{0}{0} = k$:**
+   Tu definicja daje $0 \cdot k = 0$. Z pozoru świetnie, ale pomyśl chwilę: ta równość jest prawdziwa dla **każdej** liczby $k$! Zarówno $0 \cdot 2 = 0$, jak i $0 \cdot 5 = 0$. Gdyby uznać $\frac{0}{0}$ za zwykłą liczbę, trzeba by przyznać, że jednocześnie $\frac{0}{0} = 2$ oraz $\frac{0}{0} = 5$, co natychmiast pozwalałoby „udowodnić”, że $2 = \frac{0}{0} = 5$. Cała arytmetyka runęłaby jak domek z kart!
+
+Właśnie dlatego zapis z zerem w mianowniku **nie ma żadnego sensu liczbowego**. Gdy rozwiązujesz równanie z niewiadomą w mianowniku, Twoim pierwszym ruchem jest zawsze wyznaczenie **dziedziny równania ($D$)** – czyli zbioru wszystkich liczb rzeczywistych, dla których żaden mianownik nie staje się zerem.
+
+```callout
+kind: definicja
+title: Dziedzina równania wymiernego
+text: |
+  **Dziedziną równania wymiernego** (oznaczaną $D$) nazywamy zbiór wszystkich liczb rzeczywistych, dla których **wszystkie mianowniki występujące w równaniu są różne od zera**.
+
+  Każda liczba, która zeruje choć jeden mianownik, zostaje wykluczona z dziedziny – nawet jeśli w późniejszych rachunkach „wyskoczy” jako kandydat na rozwiązanie!
+```
+
+## Dwa główne oblicza równań wymiernych
+
+Na tej lekcji pracujemy z równaniami wymiernymi postaci:
+
+$$
+\frac{W_1(x)}{V_1(x)} = \frac{W_2(x)}{V_2(x)}
+$$
+
+gdzie liczniki $W_1(x), W_2(x)$ oraz mianowniki $V_1(x), V_2(x)$ są wielomianami stopnia co najwyżej pierwszego (czyli wyrażeniami liniowymi typu $3x - 4$ albo zwykłymi liczbami).
+
+### Przypadek 1: ułamek równy zeru
+
+Kiedy ułamek $\frac{W(x)}{V(x)}$ ma wartość $0$? Wyobraź sobie dzielenie cukierków między znajomych: każdy dostanie $0$ cukierków dokładnie wtedy, gdy w pudełku jest **$0$ cukierków** ($W(x) = 0$), pod warunkiem że w ogóle istnieje grupa osób do podziału ($V(x) \neq 0$)!
+
+$$
+\frac{W(x)}{V(x)} = 0 \iff W(x) = 0 \quad \text{oraz} \quad V(x) \neq 0
+$$
+
+Sprawdź od razu dwa niemal identyczne przykłady, które pokazują potęgę dziedziny:
+- $\frac{2x - 6}{x + 1} = 0$: dziedzina $x + 1 \neq 0 \iff x \neq -1$, czyli $D = \mathbb{R} \setminus \{-1\}$. Przyrównujemy licznik do zera: $2x - 6 = 0 \iff x = 3$. Sprawdzamy: $3 \in D$, więc rozwiązaniem jest $x = 3$.
+- $\frac{x - 3}{2x - 6} = 0$: dziedzina $2x - 6 \neq 0 \iff x \neq 3$, czyli $D = \mathbb{R} \setminus \{3\}$. Przyrównujemy licznik do zera: $x - 3 = 0 \iff x = 3$. Sprawdzamy z dziedziną: **$3 \notin D$**! Gdyby wstawić $x = 3$, wyszłoby zakazane $\frac{0}{0}$. To równanie **nie ma żadnego rozwiązania** ($x \in \emptyset$)!
+
+### Przypadek 2: skąd się bierze „mnożenie na krzyż”?
+
+Dla równania $\frac{A}{B} = \frac{C}{D}$ często słyszy się hasło „pomnóż na krzyż: $A \cdot D = C \cdot B$”. To żadna czarna magia – zobacz, co naprawdę robimy pod spodem. Gdy już wiemy z dziedziny, że $B \neq 0$ oraz $D \neq 0$, ich iloczyn $B \cdot D$ też jest różny od zera. Wtedy (i **wyłącznie w dziedzinie**, czyli przy warunkach $B \neq 0$ oraz $D \neq 0$) mnożymy obie strony równania przez $B \cdot D$ i otrzymujemy przejście równoważne:
+
+$$
+\frac{A}{B} \cdot (B \cdot D) = \frac{C}{D} \cdot (B \cdot D) \iff A \cdot D = C \cdot B \qquad (\text{dla } B \neq 0 \text{ i } D \neq 0)
+$$
+
+Po lewej stronie skraca się $B$, a po prawej skraca się $D$ – ułamki znikają! Pamiętaj tylko o dwóch sprawach: **zawsze bierz liczniki i mianowniki w nawiasy** (np. $(3x - 4)(x + 1)$) i pamiętaj, że przejście to jest równoważne wyłącznie w dziedzinie ($B \neq 0$ i $D \neq 0$) – bez konfrontacji z dziedziną równanie $A \cdot D = C \cdot B$ potrafi wyprodukować fałszywych kandydatów!
+
+## Żelazny 4-krokowy rytuał
+
+Aby nigdy nie stracić punktów na równaniu wymiernym, trzymaj się zawsze dokładnie tej samej kolejności działań:
+
+```text
+  [1. DZIEDZINA]  -->  [2. NA KRZYZ]  -->  [3. ROZWIAZ]  -->  [4. KONFRONTACJA]
+   mianowniki != 0     usun ulamki         liniowe lub         czy kandydat
+   zapisz zbior D      (w nawiasach!)      kwadratowe          nalezy do D?
+```
+
+```steps
+title: Cztery kroki bezbłędnego rozwiązywania równań wymiernych
+steps:
+  - icon: 1️⃣
+    title: Wyznacz dziedzinę równania (D)
+    text: 'Wypisz wszystkie mianowniki zawierające niewiadomą, przyrównaj je do zera (lub zapisz warunek $\neq 0$) i wyrzuć zakazane liczby ze zbioru $\mathbb{R}$. Zrób to **zanim** cokolwiek pomnożysz albo skrócisz!'
+  - icon: 2️⃣
+    title: Pozbądź się ułamków
+    text: 'Dla równania $\frac{W_1(x)}{V_1(x)} = \frac{W_2(x)}{V_2(x)}$ pomnóż na krzyż: $W_1(x) \cdot V_2(x) = W_2(x) \cdot V_1(x)$. (Jeśli po prawej stronie stoi zwykła liczba, np. $2$, zapisz ją jako ułamek $\frac{2}{1}$; a jeśli stoi tam $0$, po prostu przyrównaj licznik do zera: $W_1(x) = 0$.) Zawsze pamiętaj o nawiasach!'
+  - icon: 3️⃣
+    title: Rozwiąż otrzymane równanie wielomianowe
+    text: 'Wymnóż nawiasy, przenieś wszystko na jedną stronę i zredukuj wyrazy podobne. Otrzymasz równanie liniowe albo kwadratowe – rozwiąż je, wyznaczając wszystkich kandydatów na rozwiązanie.'
+  - icon: 4️⃣
+    title: Konfrontacja z dziedziną – odrzuć pierwiastki obce!
+    text: 'Sprawdź **każdego** otrzymanego kandydata, czy należy do dziedziny $D$. Jeśli jakaś liczba została wykluczona w kroku 1, musisz ją skreślić – to **pierwiastek obcy**!'
+done: Rytuał opanowany!
+```
+
+## Trzy przykłady od rozgrzewki po klasyczną pułapkę
+
+### Przykład 1: wracamy do naszego rowerzysty (równanie liniowe)
+
+Rozwiążmy równanie $\frac{20}{v - 5} = \frac{30}{v + 5}$:
+1. **Dziedzina:** $v - 5 \neq 0 \iff v \neq 5$ oraz $v + 5 \neq 0 \iff v \neq -5$, więc $D = \mathbb{R} \setminus \{-5, 5\}$ (w zadaniu praktycznym dodatkowo $v > 5$, bo rowerzysta jedzie do przodu pod wiatr).
+2. **Mnożenie na krzyż:** $20(v + 5) = 30(v - 5)$.
+3. **Rozwiązanie:** $20v + 100 = 30v - 150 \iff 250 = 10v \iff v = 25$.
+4. **Konfrontacja z dziedziną:** $25 \in D$. Sprawdzamy w oryginale: $\frac{20}{25 - 5} = \frac{20}{20} = 1\text{ h}$ oraz $\frac{30}{25 + 5} = \frac{30}{30} = 1\text{ h}$. Prędkość rowerzysty w bezwietrzny dzień to **$25\text{ km/h}$**.
+
+### Przykład 2: mnożenie na krzyż daje równanie kwadratowe
+
+Rozwiąż równanie:
+
+$$
+\frac{3x - 4}{x - 2} = \frac{2x}{x + 1}
+$$
+
+1. **Dziedzina:** $x - 2 \neq 0 \iff x \neq 2$ oraz $x + 1 \neq 0 \iff x \neq -1$, czyli $D = \mathbb{R} \setminus \{-1, 2\}$.
+2. **Mnożenie na krzyż:** $(3x - 4)(x + 1) = 2x(x - 2)$.
+3. **Rozwiązanie równania kwadratowego:**
+   - wymnażamy obie strony: $3x^2 + 3x - 4x - 4 = 2x^2 - 4x$, czyli $3x^2 - x - 4 = 2x^2 - 4x$,
+   - przenosimy na lewą stronę: $x^2 + 3x - 4 = 0$,
+   - obliczamy wyróżnik: $\Delta = 3^2 - 4 \cdot 1 \cdot (-4) = 9 + 16 = 25$, więc $\sqrt{\Delta} = 5$,
+   - wyznaczamy kandydatów: $x_1 = \frac{-3 - 5}{2} = -4$ oraz $x_2 = \frac{-3 + 5}{2} = 1$.
+4. **Konfrontacja z dziedziną ($D = \mathbb{R} \setminus \{-1, 2\}$):**
+   - $x_1 = -4 \in D$ – przyjmujemy! (Sprawdzenie w oryginale: $\frac{-12 - 4}{-4 - 2} = \frac{-16}{-6} = \frac{8}{3}$ oraz $\frac{-8}{-4 + 1} = \frac{-8}{-3} = \frac{8}{3}$.)
+   - $x_2 = 1 \in D$ – przyjmujemy! (Sprawdzenie: $\frac{3 - 4}{1 - 2} = \frac{-1}{-1} = 1$ oraz $\frac{2}{1 + 1} = \frac{2}{2} = 1$.)
+
+Równanie ma dwa rozwiązania: $x = -4$ lub $x = 1$.
+
+### Przykład 3: klasyczna pułapka – pierwiastek obcy!
+
+Zobacz uważnie, co dzieje się w tym równaniu:
+
+$$
+\frac{x + 2}{x - 3} = \frac{3x - 2}{2x - 6}
+$$
+
+1. **Dziedzina:** $x - 3 \neq 0 \iff x \neq 3$ oraz $2x - 6 \neq 0 \iff x \neq 3$, czyli $D = \mathbb{R} \setminus \{3\}$.
+2. **Mnożenie na krzyż:** $(x + 2)(2x - 6) = (3x - 2)(x - 3)$.
+3. **Rozwiązanie:**
+   - lewa strona: $2x^2 - 6x + 4x - 12 = 2x^2 - 2x - 12$,
+   - prawa strona: $3x^2 - 9x - 2x + 6 = 3x^2 - 11x + 6$,
+   - przenosimy wszystko na jedną stronę: $0 = x^2 - 9x + 18$,
+   - liczymy wyróżnik: $\Delta = (-9)^2 - 4 \cdot 1 \cdot 18 = 81 - 72 = 9$, więc $\sqrt{\Delta} = 3$,
+   - otrzymujemy dwóch kandydatów: $x_1 = \frac{9 - 3}{2} = 3$ oraz $x_2 = \frac{9 + 3}{2} = 6$.
+4. **KONFRONTACJA Z DZIEDZINĄ ($D = \mathbb{R} \setminus \{3\}$):**
+   - **$x_1 = 3 \notin D$ – PIERWIASTEK OBCY!** Gdyby wstawić $x = 3$ do wyjściowego równania, wyszłoby $\frac{5}{0} = \frac{7}{0}$. Bezwzględnie odrzucamy $x = 3$!
+   - **$x_2 = 6 \in D$** – sprawdzamy: $\frac{6 + 2}{6 - 3} = \frac{8}{3}$ oraz $\frac{3 \cdot 6 - 2}{2 \cdot 6 - 6} = \frac{16}{6} = \frac{8}{3}$. Zgadza się!
+
+Jedynym rozwiązaniem równania jest **$x = 6$**.
+
+```callout
+kind: ciekawostka
+title: Skąd wziął się „pasażer na gapę” x = 3 w przykładzie 3?
+text: |
+  Zauważ, że drugi mianownik to $2x - 6 = 2(x - 3)$. Oba mianowniki dzieliły się przez $(x - 3)$!
+
+  Kiedy mnożysz na krzyż, mnożysz równanie przez iloczyn **obu** mianowników, czyli przez $(x - 3) \cdot 2(x - 3)$. Ponieważ czynnik $(x - 3)$ pojawił się dwa razy, po skróceniu ułamków został jeden nadmiarowy czynnik $(x - 3)$ po obu stronach – i to on wyprodukował sztuczne rozwiązanie $x = 3$!
+
+  Jeśli zauważysz wspólny mianownik $2(x - 3)$ i pomnożysz równanie od razu przez niego, dostaniesz natychmiast krótsze równanie liniowe: $2(x + 2) = 3x - 2 \iff 2x + 4 = 3x - 2 \iff x = 6$. Tak czy inaczej, **krok 1 (dziedzina) i krok 4 (konfrontacja) zawsze chronią Cię przed pomyłką!**
+```
+
+## Poćwicz samodzielnie
+
+Rozwiąż dwa poniższe równania, zapisując starannie wszystkie cztery kroki rytuału!
+
+```reveal
+title: Zadanie 1 – Proporcja z równaniem kwadratowym
+prompt: 'Rozwiąż równanie $\frac{3x - 6}{x - 1} = \frac{2x}{x + 1}$.'
+hint: 'Wyznacz dziedzinę z obu mianowników ($x - 1 \neq 0$ i $x + 1 \neq 0$), pomnóż na krzyż, przenieś wszystko na lewą stronę i rozwiąż równanie kwadratowe.'
+answer: |
+  **1. Dziedzina:** $x - 1 \neq 0 \iff x \neq 1$ oraz $x + 1 \neq 0 \iff x \neq -1$, czyli $D = \mathbb{R} \setminus \{-1, 1\}$.
+
+  **2. Mnożenie na krzyż:**
+  $(3x - 6)(x + 1) = 2x(x - 1)$
+
+  **3. Rozwiązanie równania kwadratowego:**
+  $3x^2 + 3x - 6x - 6 = 2x^2 - 2x$
+  $3x^2 - 3x - 6 = 2x^2 - 2x$
+  $x^2 - x - 6 = 0$
+  $\Delta = (-1)^2 - 4 \cdot 1 \cdot (-6) = 1 + 24 = 25$, $\sqrt{\Delta} = 5$.
+  $x_1 = \frac{1 - 5}{2} = -2$, $\quad x_2 = \frac{1 + 5}{2} = 3$.
+
+  **4. Konfrontacja z dziedziną:** zarówno $-2 \in D$, jak i $3 \in D$.
+
+  **Odpowiedź:** $x = -2$ lub $x = 3$.
+```
+
+```reveal
+title: Zadanie 2 – Polowanie na pierwiastek obcy
+prompt: 'Rozwiąż równanie $\frac{x - 1}{x + 2} = \frac{2x + 2}{3x + 6}$.'
+hint: 'Wyznacz dziedzinę ($D$). Pamiętaj, że po wymnożeniu na krzyż możesz dostać kandydata, który zeruje mianowniki – koniecznie skonfrontuj wyniki z dziedziną!'
+answer: |
+  **1. Dziedzina:** $x + 2 \neq 0 \iff x \neq -2$ oraz $3x + 6 \neq 0 \iff x \neq -2$, więc $D = \mathbb{R} \setminus \{-2\}$.
+
+  **2. Mnożenie na krzyż:**
+  $(x - 1)(3x + 6) = (2x + 2)(x + 2)$
+
+  **3. Rozwiązanie:**
+  $3x^2 + 6x - 3x - 6 = 2x^2 + 4x + 2x + 4$
+  $3x^2 + 3x - 6 = 2x^2 + 6x + 4$
+  $x^2 - 3x - 10 = 0$
+  $\Delta = (-3)^2 - 4 \cdot 1 \cdot (-10) = 9 + 40 = 49$, $\sqrt{\Delta} = 7$.
+  $x_1 = \frac{3 - 7}{2} = -2$, $\quad x_2 = \frac{3 + 7}{2} = 5$.
+
+  **4. Konfrontacja z dziedziną ($D = \mathbb{R} \setminus \{-2\}$):**
+  - $x_1 = -2 \notin D$ – **pierwiastek obcy, odrzucamy!**
+  - $x_2 = 5 \in D$ – przyjmujemy (sprawdzenie: $\frac{5 - 1}{5 + 2} = \frac{4}{7}$ oraz $\frac{10 + 2}{15 + 6} = \frac{12}{21} = \frac{4}{7}$).
+
+  **Odpowiedź:** Jedynym rozwiązaniem jest $x = 5$.
+```
+
+## Utrwal kolejność i wyznaczanie dziedziny
+
+```order
+task: Ułóż cztery kroki rozwiązywania równania wymiernego w poprawnej kolejności.
+items:
+  - Wyznacz dziedzinę równania (wszystkie mianowniki różne od zera)
+  - Pozbądź się ułamków (pomnóż na krzyż lub przyrównaj licznik do zera)
+  - Rozwiąż otrzymane równanie liniowe lub kwadratowe
+  - Skonfrontuj otrzymane wyniki z dziedziną i odrzuć pierwiastki obce
+```
+
+```match
+title: Dopasuj równanie wymierne do jego dziedziny
+pairs:
+  - { left: '$\frac{x + 5}{x - 4} = 2$', right: '$D = \mathbb{R} \setminus \{4\}$' }
+  - { left: '$\frac{3}{2x + 6} = \frac{1}{x}$', right: '$D = \mathbb{R} \setminus \{-3, 0\}$' }
+  - { left: '$\frac{x - 1}{5} = \frac{2x + 3}{x + 1}$', right: '$D = \mathbb{R} \setminus \{-1\}$' }
+  - { left: '$\frac{4x}{3x - 1} = \frac{2}{x - 7}$', right: '$D = \mathbb{R} \setminus \{\frac{1}{3}, 7\}$' }
+```
+
+## Sprawdź się
+
+```quiz
+title: Równania wymierne – sprawdzian zrozumienia
+questions:
+  - question: 'Dlaczego w matematyce wyrażeniu $\frac{0}{0}$ NIE można przypisać żadnej konkretnej wartości liczbowej?'
+    options:
+      - text: 'Ponieważ nie istnieje żadna liczba $k$ spełniająca warunek $0 \cdot k = 0$.'
+        feedback: 'To dotyczy przypadku $\frac{6}{0}$ (gdzie $0 \cdot k = 6$ nie ma rozwiązania). Równanie $0 \cdot k = 0$ ma wręcz odwrotny problem!'
+      - text: 'Ponieważ warunek $0 \cdot k = 0$ spełnia każda liczba rzeczywista $k$, więc $\frac{0}{0}$ byłoby równe jednocześnie dowolnym dwóm różnym liczbom (np. $2$ i $5$).'
+        correct: true
+      - text: 'Ponieważ ułamki mogą mieć w liczniku wyłącznie liczby dodatnie.'
+        feedback: 'Zero w liczniku jest w pełni dozwolone, o ile mianownik jest niezerowy – na przykład $\frac{0}{5} = 0$.'
+      - text: 'Można mu przypisać wartość $1$, bo każda liczba podzielona przez samą siebie daje $1$.'
+        feedback: 'Reguła $\frac{a}{a} = 1$ obowiązuje wyłącznie dla $a \neq 0$. Gdyby $\frac{0}{0} = 1$, to mnożenie przez $2$ dałoby $\frac{0}{0} = 2$, czyli sprzeczność $1 = 2$!'
+    explanation: 'Dla $\frac{6}{0} = k$ dostajemy sprzeczne $0 \cdot k = 6$, a dla $\frac{0}{0} = k$ dostajemy nieoznaczone $0 \cdot k = 0$, prawdziwe dla każdego $k$. Dlatego dzielenie przez zero jest zawsze niewykonalne.'
+  - question: 'Jaka jest dziedzina równania $\frac{x + 1}{2x - 6} = \frac{4}{x + 5}$?'
+    options:
+      - text: '$D = \mathbb{R} \setminus \{-5, -1, 3\}$'
+        feedback: 'Liczba $-1$ zeruje licznik ($x + 1 = 0$), a nie mianownik! Licznik jak najbardziej może być zerem.'
+      - text: '$D = \mathbb{R} \setminus \{-5, 3\}$'
+        correct: true
+      - text: '$D = \mathbb{R} \setminus \{-3, 5\}$'
+        feedback: 'Sprawdź znaki przy rozwiązywaniu równań $2x - 6 = 0$ oraz $x + 5 = 0$: z pierwszego wychodzi $x = 3$, a z drugiego $x = -5$.'
+      - text: '$D = \mathbb{R} \setminus \{3\}$'
+        feedback: 'Nie zapominaj o drugim mianowniku! Warunek $x + 5 \neq 0$ wyklucza również liczbę $-5$.'
+    explanation: 'Wykluczamy wyłącznie miejsca zerowe mianowników: $2x - 6 = 0 \iff x = 3$ oraz $x + 5 = 0 \iff x = -5$. Zatem $D = \mathbb{R} \setminus \{-5, 3\}$.'
+  - question: 'Ile rozwiązań rzeczywistych ma równanie $\frac{3x - 12}{x - 4} = 0$?'
+    options:
+      - text: 'Jedno rozwiązanie: $x = 4$.'
+        feedback: 'Sprawdź dziedzinę! Dla $x = 4$ mianownik wynosi $4 - 4 = 0$, więc $4$ jest pierwiastkiem obcym.'
+      - text: 'Nieskończenie wiele rozwiązań, bo ułamek skraca się do $3$.'
+        feedback: 'Dla $x \neq 4$ ułamek rzeczywiście ma wartość $3$, a równanie $3 = 0$ jest sprzeczne – nie spełnia go żadna liczba!'
+      - text: 'Zero rozwiązań (równanie sprzeczne).'
+        correct: true
+      - text: 'Dwa rozwiązania: $x = 4$ oraz $x = 0$.'
+        feedback: 'Dla $x = 0$ lewa strona wynosi $\frac{-12}{-4} = 3 \neq 0$, a $x = 4$ nie należy do dziedziny.'
+    explanation: 'Dziedzina to $D = \mathbb{R} \setminus \{4\}$. Przyrównanie licznika do zera daje $3x - 12 = 0 \iff x = 4$, ale $4 \notin D$. Zatem równanie nie ma żadnego rozwiązania.'
+  - question: 'Rozwiązaniem równania $\frac{x + 3}{x - 2} = \frac{4}{3}$ jest:'
+    options:
+      - text: '$x = 1$'
+        feedback: 'Sprawdź znaki po wymnożeniu na krzyż: $3(x + 3) = 4(x - 2)$ daje $3x + 9 = 4x - 8$, a nie $3x + 9 = 4x + 8$.'
+      - text: '$x = 17$'
+        correct: true
+      - text: '$x = -17$'
+        feedback: 'Przenosząc $3x$ na prawą stronę i $-8$ na lewą, otrzymujesz $9 + 8 = 4x - 3x$, czyli $x = 17$.'
+      - text: 'brak rozwiązań, bo $x = 2$ wypada z dziedziny'
+        feedback: 'Dziedzina to $D = \mathbb{R} \setminus \{2\}$, ale z rozwiązania wychodzi $x = 17$, które bez problemu należy do dziedziny!'
+    explanation: 'Dziedzina: $x \neq 2$. Mnożymy na krzyż: $3(x + 3) = 4(x - 2) \iff 3x + 9 = 4x - 8 \iff x = 17$. Ponieważ $17 \in D$, jest to poprawne rozwiązanie (sprawdzenie: $\frac{20}{15} = \frac{4}{3}$).'
+```
+
+## Podsumowanie
+
+- **Dlaczego nie wolno dzielić przez zero?** Zapis $\frac{6}{0} = k$ daje sprzeczne $0 \cdot k = 6$, a zapis $\frac{0}{0} = k$ spełnia każda liczba, co zburzyłoby równość w całej matematyce.
+- **Zawsze zaczynaj od dziedziny ($D$):** wypisz wszystkie mianowniki i wyklucz liczby, które je zerują – zanim wykonasz jakiekolwiek skracanie lub mnożenie!
+- **Ułamek równy zero:** $\frac{W(x)}{V(x)} = 0$ dokładnie wtedy, gdy licznik $W(x) = 0$ **i jednocześnie** mianownik $V(x) \neq 0$.
+- **Mnożenie na krzyż** to po prostu pomnożenie obu stron równania przez iloczyn niezerowych mianowników; zawsze zapisuj wielowyrazowe liczniki i mianowniki w nawiasach.
+- **Konfrontacja z dziedziną jest obowiązkowa:** kandydat na rozwiązanie, który nie należy do dziedziny $D$, jest **pierwiastkiem obcym** i musi zostać odrzucony.

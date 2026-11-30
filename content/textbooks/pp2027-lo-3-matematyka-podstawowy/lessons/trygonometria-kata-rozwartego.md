@@ -1,0 +1,265 @@
+---
+title: "Sinus, cosinus i tangens dla kątów od 0° do 180°: dlaczego cosinus kąta rozwartego jest ujemny?"
+requirements: ["IV.3"]
+minutes: 45
+status: szkic
+goals:
+  - wyjaśnisz, jak i dlaczego rozszerzamy definicję sinusa, cosinusa i tangensa na kąty od 0° do 180° za pomocą układu współrzędnych,
+  - uzasadnisz znaki wartości sinusa, cosinusa i tangensa w I oraz II ćwiartce układu współrzędnych,
+  - wyznaczysz wartości funkcji trygonometrycznych dla kątów granicznych 0°, 90° i 180° oraz wyjaśnisz, dlaczego tangens 90° nie istnieje,
+  - zastosujesz wzory redukcyjne dla kątów przyległych (180° − α) do obliczania wartości funkcji dla kątów rozwartych.
+keywords: [trygonometria, kąt rozwarty, układ współrzędnych, sinus, cosinus, tangens, kąty przyległe, wzory redukcyjne]
+---
+
+## Kąt 120° nie mieści się w trójkącie prostokątnym – więc jak policzyć jego cosinus?
+
+W młodszych klasach funkcje trygonometryczne poznaje się w **trójkącie prostokątnym**: sinus kąta ostrego to stosunek przyprostokątnej naprzeciwko do przeciwprostokątnej, cosinus to stosunek przyprostokątnej przyległej do przeciwprostokątnej, a tangens to iloraz przyprostokątnych. Ta definicja ma jednak poważne ograniczenie. Ponieważ suma kątów w trójkącie wynosi $180^\circ$, a jeden kąt ma już $90^\circ$, to oba pozostałe kąty muszą być **ostre** – mniejsze niż $90^\circ$.
+
+W trójkącie prostokątnym po prostu **nie da się narysować** kąta $120^\circ$, $135^\circ$ ani $150^\circ$. A mimo to konstruktor dachu o rozwartym kącie kalenicowym, geodeta mierzący działkę o kształcie trójkąta rozwartokątnego albo programista obracający postać w grze 3D bez przerwy potrzebują wartości $\sin 120^\circ$, $\cos 150^\circ$ czy $\operatorname{tg} 135^\circ$. Co więcej, gdy wpiszesz w kalkulator naukowy (w trybie stopni) $\cos 120^\circ$, ekran bez wahania wyświetli **$-0{,}5$**.
+
+Skąd w ogóle wziął się ten **znak minus**, skoro długości boków trójkąta nigdy nie są ujemne? Aby to zobaczyć na własne oczy, nie potrzebujesz żadnej magicznej sztuczki – wystarczy przenieść kąt z papierowego trójkąta do **układu współrzędnych**.
+
+## Pomysł genialny w swej prostocie: przeprowadzka do układu współrzędnych
+
+Ustawmy dowolny kąt $\alpha$ z przedziału $[0^\circ; 180^\circ]$ zawsze w dokładnie ten sam, uporządkowany sposób:
+
+1. Wierzchołek kąta przypinamy w początku układu współrzędnych $O = (0, 0)$.
+2. Pierwsze (początkowe) ramię kładziemy wzdłuż **dodatniej półosi $OX$** (w prawo).
+3. Drugie (końcowe) ramię obracamy wokół środka $O$ **przeciwnie do ruchu wskazówek zegara** dokładnie o kąt $\alpha$.
+4. Na tym drugim ramieniu wybieramy **dowolny punkt $P = (x, y)$** różny od $(0, 0)$ i mierzymy jego odległość $r$ od początku układu. Z twierdzenia Pitagorasa odległość ta wynosi:
+
+$$
+r = \sqrt{x^2 + y^2} > 0
+$$
+
+Zauważ, że dla kąta ostrego ($0^\circ < \alpha < 90^\circ$) punkt $P$ leży w I ćwiartce, więc $x > 0$ jest dokładnie długością przyprostokątnej przyległej, $y > 0$ jest długością przyprostokątnej naprzeciwko kąta, a $r$ jest przeciwprostokątną! Stara definicja z trójkąta prostokątnego zostaje więc zachowana co do joty – ale nowa działa także wtedy, gdy ramię przekroczy pionową oś $OY$ i wejdzie do **II ćwiartki**!
+
+```text
+    I cwiartka: 0° < alpha < 90°          II cwiartka: 90° < alpha < 180°
+         (x > 0, y > 0)                        (x < 0, y > 0)
+
+             y ^                                      y ^
+               |      * P(x, y)          P(x, y) *      |
+               |     /|                          |\     |
+               |  r / |                          | \ r  |
+               |   /  | y                      y |  \   |
+               |  /   |                          |   \  |  alpha
+               | / a  |                          |    \,+--,
+               |/  )  |                          |     \|   \
+       --------+------+-------> x       ---------+------O---+-----> x
+             O(0,0)  x                           x     O(0,0)
+```
+
+Możesz zapytać: *„Chwileczkę – a jeśli na tym samym ramieniu wybiorę punkt dwa razy dalej od środka, to czy wyniki się nie zmienią?”*. Sprawdźmy! Każdy inny punkt na tym samym półprostym ramieniu powstaje przez przeskalowanie współrzędnych $k$-krotnie (dla pewnego $k > 0$), czyli ma postać $P_2 = (kx, ky)$. Jego odległość od środka wynosi $r_2 = \sqrt{(kx)^2 + (ky)^2} = k\sqrt{x^2 + y^2} = kr$. W każdym ułamku skala $k$ natychmiast się skróci (dla $\operatorname{tg}\alpha$ zakładamy dodatkowo $x \neq 0$):
+
+$$
+\frac{ky}{kr} = \frac{y}{r}, \qquad \frac{kx}{kr} = \frac{x}{r}, \qquad \frac{ky}{kx} = \frac{y}{x}
+$$
+
+To dlatego wynik zależy **wyłącznie od miary kąta $\alpha$**, a nigdy od tego, jak daleko od środka postawisz punkt $P$. Jeśli dodatkowo wybierzesz punkt w odległości $r = 1$ (czyli na **górnym półokręgu jednostkowym** o promieniu $1$), dzieje się coś jeszcze piękniejszego: $\cos\alpha = x$ i $\sin\alpha = y$ – wartości sinusa i cosinusa stają się po prostu współrzędnymi punktu na okręgu jednostkowym! Od razu stąd widać, dlaczego w całym przedziale $[0^\circ; 180^\circ]$ sinus nigdy nie spada poniżej $0$, a cosinus zmienia się od $1$ aż do $-1$.
+
+```callout
+kind: definicja
+title: 'Funkcje trygonometryczne kąta $\alpha \in [0^\circ; 180^\circ]$'
+text: 'Niech kąt $\alpha \in [0^\circ; 180^\circ]$ (spotkasz czasem także zapis $\langle 0^\circ; 180^\circ \rangle$ – w tym podręczniku stosujemy jednolite nawiasy kwadratowe) ma wierzchołek w punkcie $O = (0, 0)$, początkowe ramię na dodatniej półosi $OX$, a na drugim ramieniu leży dowolny punkt $P = (x, y)$ różny od $(0, 0)$ w odległości $r = \sqrt{x^2 + y^2} > 0$ od początku układu. Wówczas: $\sin\alpha = \frac{y}{r}$, $\cos\alpha = \frac{x}{r}$ oraz $\operatorname{tg}\alpha = \frac{y}{x}$ (dla $\alpha \neq 90^\circ$, czyli gdy $x \neq 0$).'
+```
+
+## Co się zmienia po przekroczeniu 90°? Zagadka znaku minus
+
+Teraz na chłopski rozum widać odpowiedź na tytułowe pytanie całej lekcji. Wyobraź sobie ruchome ramię (jak wskazówka radaru) zamocowane w punkcie $(0, 0)$, które startuje skierowane w prawo ($\alpha = 0^\circ$) i powoli obraca się **przeciwnie do ruchu wskazówek zegara** aż do położenia płaskiego ($\alpha = 180^\circ$). Prześledź tę podróż krok po kroku!
+
+```steps
+title: Podróż wskazówki od 0° do 180°
+steps:
+  - icon: ↗️
+    title: 'I ćwiartka ($0^\circ < \alpha < 90^\circ$): oba kroki na plusie'
+    text: 'Punkt $P = (x, y)$ leży na prawo od osi $OY$ ($x > 0$) i nad osią $OX$ ($y > 0$). Odległość $r$ od środka jest zawsze dodatnia ($r > 0$). Dlatego wszystkie trzy ilorazy są dodatnie: $\sin\alpha > 0$, $\cos\alpha > 0$ i $\operatorname{tg}\alpha > 0$.'
+  - icon: ↖️
+    title: 'Przekroczenie $90^\circ$ (II ćwiartka: $90^\circ < \alpha < 180^\circ$): $x$ przechodzi na minus!'
+    text: 'Gdy ramię mija pionową oś $OY$ i pochyla się w lewo, punkt $P$ nadal jest **nad osią $OX$** ($y > 0$), ale znajduje się już **na lewo od osi $OY$**, więc jego współrzędna pozioma jest ujemna ($x < 0$). Odległość $r > 0$ pozostaje dodatnia.'
+  - icon: ➕
+    title: Dlaczego sinus kąta rozwartego jest nadal dodatni?
+    text: 'Bo $\sin\alpha = \frac{y}{r}$. Licznik $y > 0$ (jesteśmy nad osią $OX$) i mianownik $r > 0$ (odległość jest zawsze dodatnia). Plus podzielony przez plus daje **plus**!'
+  - icon: ➖
+    title: Dlaczego cosinus i tangens kąta rozwartego są ujemne?
+    text: 'Bo $\cos\alpha = \frac{x}{r}$ (minus przez plus daje **minus**!) oraz $\operatorname{tg}\alpha = \frac{y}{x}$ (plus przez minus daje **minus**!). Cała tajemnica znaku minus bierze się wyłącznie z tego, że punkt $P$ przekroczył oś $OY$ i ma ujemne $x$!'
+done: Teraz znaki w I i II ćwiartce wynikają wprost z rysunku!
+```
+
+| Przedział kąta $\alpha$ | Położenie punktu $P(x, y)$ | Znak $x$ | Znak $y$ | $\sin\alpha = \frac{y}{r}$ | $\cos\alpha = \frac{x}{r}$ | $\operatorname{tg}\alpha = \frac{y}{x}$ |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| $0^\circ < \alpha < 90^\circ$ (kąt ostry) | I ćwiartka | $+$ | $+$ | $+$ | $+$ | $+$ |
+| $90^\circ < \alpha < 180^\circ$ (kąt rozwarty) | II ćwiartka | $-$ | $+$ | $+$ | $-$ | $-$ |
+
+## Kąty graniczne: 0°, 90° i 180° – oraz dlaczego tangens 90° nie istnieje
+
+Nowa definicja pozwala bez najmniejszego wysiłku policzyć wartości funkcji nawet dla kątów „płaskich” i kąta prostego, dla których w ogóle nie da się narysować klasycznego trójkąta. Wystarczy wybrać na drugim ramieniu najprostszy punkt w odległości $r = 1$:
+
+- **Dla $\alpha = 0^\circ$**: drugie ramię pokrywa się z dodatnią półosią $OX$. Bierzemy punkt $P = (1, 0)$, więc $x = 1$, $y = 0$, $r = 1$:
+  $$
+  \sin 0^\circ = \frac{0}{1} = 0, \qquad \cos 0^\circ = \frac{1}{1} = 1, \qquad \operatorname{tg} 0^\circ = \frac{0}{1} = 0
+  $$
+- **Dla $\alpha = 90^\circ$**: drugie ramię leży pionowo na dodatniej półosi $OY$. Bierzemy punkt $P = (0, 1)$, więc $x = 0$, $y = 1$, $r = 1$:
+  $$
+  \sin 90^\circ = \frac{1}{1} = 1, \qquad \cos 90^\circ = \frac{0}{1} = 0
+  $$
+  A co z $\operatorname{tg} 90^\circ$? Trzeba by policzyć $\frac{y}{x} = \frac{1}{0}$ – **dzielenie przez zero jest niewykonalne**, dlatego **$\operatorname{tg} 90^\circ$ nie istnieje**! Intuicyjnie widać, co się dzieje: gdy kąt zbliża się do $90^\circ$ od lewej strony ($89^\circ$, $89{,}9^\circ$, $89{,}99^\circ$), współrzędna $x$ maleje niemal do zera i $\operatorname{tg}\alpha$ rośnie bez granic do $+\infty$, a tuż za $90^\circ$ ($90{,}01^\circ$) przeskakuje nagle na gigantyczne liczby ujemne. W samym $90^\circ$ istnieje przepaść.
+- **Dla $\alpha = 180^\circ$**: drugie ramię leży na ujemnej półosi $OX$. Bierzemy punkt $P = (-1, 0)$, więc $x = -1$, $y = 0$, $r = 1$:
+  $$
+  \sin 180^\circ = \frac{0}{1} = 0, \qquad \cos 180^\circ = \frac{-1}{1} = -1, \qquad \operatorname{tg} 180^\circ = \frac{0}{-1} = 0
+  $$
+
+```callout
+kind: uwaga
+title: Nie myl „zero” z „nie istnieje”!
+text: 'Częsty błąd na sprawdzianach: $\cos 90^\circ = 0$ (bo $\frac{0}{1} = 0$ – zero w liczniku jest całkowicie poprawne!), natomiast $\operatorname{tg} 90^\circ$ **nie istnieje** (bo $\frac{1}{0}$ ma zero w mianowniku). Zapamiętaj też, że dla $\alpha = 180^\circ$ tangens wynosi $0$, bo $\frac{0}{-1} = 0$.'
+```
+
+## Lustrzane odbicie w osi OY: wzory redukcyjne dla kątów przyległych
+
+Czy musisz osobno uczyć się na pamięć nowej tabelki dla $120^\circ$, $135^\circ$ i $150^\circ$? Absolutnie nie! Spójrz jeszcze raz na rysunek układu współrzędnych i porównaj dowolny kąt ostry $\alpha$ z jego **kątem przyległym** $180^\circ - \alpha$ (np. $60^\circ$ i $120^\circ$, albo $30^\circ$ i $150^\circ$).
+
+Ponieważ razem te kąty dają półpełne $180^\circ$, ramię kąta $180^\circ - \alpha$ jest dokładnym **lustrzanym odbiciem** ramienia kąta $\alpha$ względem pionowej osi $OY$! Jeśli na ramieniu kąta $\alpha$ w odległości $r$ leży punkt $P = (x, y)$, to po drugiej stronie osi $OY$ w tej samej odległości $r$ leży punkt $P' = (-x, y)$.
+
+Porównaj współrzędne obu punktów:
+- wysokość $y$ jest **dokładnie taka sama**,
+- odległość $r$ jest **dokładnie taka sama**,
+- jedynie pierwsza współrzędna $x$ zamieniła się na liczbę przeciwną $-x$!
+
+Stąd natychmiast wynikają trzy **wzory redukcyjne dla kątów przyległych**:
+
+$$
+\sin(180^\circ - \alpha) = \frac{y}{r} = \sin\alpha
+$$
+
+$$
+\cos(180^\circ - \alpha) = \frac{-x}{r} = -\cos\alpha
+$$
+
+$$
+\operatorname{tg}(180^\circ - \alpha) = \frac{y}{-x} = -\operatorname{tg}\alpha \qquad (\alpha \neq 90^\circ)
+$$
+
+Wzory dla sinusa i cosinusa zachodzą dla **każdego** kąta $\alpha \in [0^\circ; 180^\circ]$ (również na granicach $0^\circ, 90^\circ, 180^\circ$ oraz wtedy, gdy $\alpha$ samo jest kątem rozwartym), a wzór dla tangensa dla każdego $\alpha \in [0^\circ; 180^\circ] \setminus \{90^\circ\}$.
+
+```callout
+kind: zapamietaj
+title: Błyskawiczny przepis na kąt rozwarty
+text: 'Chcesz policzyć funkcję dla kąta rozwartego, np. $150^\circ$? Sprawdź, ile brakuje mu do $180^\circ$: $180^\circ - 150^\circ = 30^\circ$. Następnie weź wartość dla $30^\circ$ i dopasuj znak dla II ćwiartki: **sinus zostaje z plusem** ($\sin 150^\circ = \sin 30^\circ = \frac{1}{2}$), a **cosinus i tangens dostają minus** ($\cos 150^\circ = -\cos 30^\circ = -\frac{\sqrt{3}}{2}$, $\operatorname{tg} 150^\circ = -\operatorname{tg} 30^\circ = -\frac{\sqrt{3}}{3}$).'
+```
+
+Poniżej znajdziesz pełną mapę wartości dokładnych dla wszystkich kluczowych kątów od $0^\circ$ do $180^\circ$ – zwróć uwagę na symetrię względem kolumny $90^\circ$:
+
+| $\alpha$ | $0^\circ$ | $30^\circ$ | $45^\circ$ | $60^\circ$ | $90^\circ$ | $120^\circ$ | $135^\circ$ | $150^\circ$ | $180^\circ$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $\sin\alpha$ | $0$ | $\frac{1}{2}$ | $\frac{\sqrt{2}}{2}$ | $\frac{\sqrt{3}}{2}$ | $1$ | $\frac{\sqrt{3}}{2}$ | $\frac{\sqrt{2}}{2}$ | $\frac{1}{2}$ | $0$ |
+| $\cos\alpha$ | $1$ | $\frac{\sqrt{3}}{2}$ | $\frac{\sqrt{2}}{2}$ | $\frac{1}{2}$ | $0$ | $-\frac{1}{2}$ | $-\frac{\sqrt{2}}{2}$ | $-\frac{\sqrt{3}}{2}$ | $-1$ |
+| $\operatorname{tg}\alpha$ | $0$ | $\frac{\sqrt{3}}{3}$ | $1$ | $\sqrt{3}$ | nie istnieje | $-\sqrt{3}$ | $-1$ | $-\frac{\sqrt{3}}{3}$ | $0$ |
+
+Zwróć uwagę na bardzo ważną konsekwencję tej symetrii: **równanie $\sin\alpha = \frac{1}{2}$ w przedziale $[0^\circ; 180^\circ]$ ma DWA rozwiązania** ($\alpha = 30^\circ$ oraz $\alpha = 150^\circ$), ponieważ oba te punkty leżą na tej samej wysokości $y$. Natomiast cosinus maleje ściśle od $1$ aż do $-1$, więc równanie $\cos\alpha = -\frac{1}{2}$ ma w tym przedziale **tylko jedno rozwiązanie** ($\alpha = 120^\circ$)!
+
+## Przykłady rozwiązane krok po kroku
+
+### Przykład 1: Wyznaczanie wartości funkcji ze współrzędnych punktu
+
+Punkt $P = (-3, 4)$ leży na końcowym ramieniu kąta $\alpha \in [0^\circ; 180^\circ]$. Oblicz $\sin\alpha$, $\cos\alpha$ oraz $\operatorname{tg}\alpha$.
+
+1. Odczytujemy współrzędne: $x = -3$, $y = 4$. Ponieważ $x < 0$ i $y > 0$, punkt leży w II ćwiartce – już na starcie wiemy, że kąt $\alpha$ jest rozwarty ($\sin > 0$, $\cos < 0$, $\operatorname{tg} < 0$).
+2. Obliczamy odległość $r$ punktu $P$ od początku układu współrzędnych:
+   $$
+   r = \sqrt{(-3)^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5
+   $$
+3. Podstawiamy do definicji:
+   $$
+   \sin\alpha = \frac{y}{r} = \frac{4}{5} = 0{,}8, \qquad \cos\alpha = \frac{x}{r} = \frac{-3}{5} = -\frac{3}{5} = -0{,}6, \qquad \operatorname{tg}\alpha = \frac{y}{x} = \frac{4}{-3} = -\frac{4}{3}
+   $$
+
+### Przykład 2: Obliczanie wartości wyrażenia za pomocą wzorów redukcyjnych
+
+Oblicz dokładną wartość wyrażenia $W = \sin 150^\circ \cdot \cos 120^\circ + \operatorname{tg} 135^\circ$.
+
+1. Sprowadzamy każdy kąt rozwarty do kąta ostrego za pomocą wzorów dla $180^\circ - \alpha$:
+   - $\sin 150^\circ = \sin(180^\circ - 30^\circ) = \sin 30^\circ = \frac{1}{2}$,
+   - $\cos 120^\circ = \cos(180^\circ - 60^\circ) = -\cos 60^\circ = -\frac{1}{2}$,
+   - $\operatorname{tg} 135^\circ = \operatorname{tg}(180^\circ - 45^\circ) = -\operatorname{tg} 45^\circ = -1$.
+2. Podstawiamy otrzymane liczby do wyrażenia (pamiętając o kolejności działań):
+   $$
+   W = \frac{1}{2} \cdot \left(-\frac{1}{2}\right) + (-1) = -\frac{1}{4} - 1 = -\frac{5}{4} = -1{,}25
+   $$
+
+## Ćwiczenia do samodzielnego rozwiązania
+
+```match
+title: Połącz wyrażenie z jego dokładną wartością
+pairs:
+  - { left: '$\sin 120^\circ$', right: '$\frac{\sqrt{3}}{2}$' }
+  - { left: '$\cos 150^\circ$', right: '$-\frac{\sqrt{3}}{2}$' }
+  - { left: '$\operatorname{tg} 135^\circ$', right: '$-1$' }
+  - { left: '$\cos 180^\circ$', right: '$-1$ (punkt $(-1, 0)$ na osi $OX$)' }
+  - { left: '$\sin 90^\circ$', right: '$1$' }
+```
+
+```reveal
+title: 'Zadanie 1: Punkt w II ćwiartce i sprawdzenie jedynki trygonometrycznej'
+prompt: 'Na końcowym ramieniu kąta $\alpha \in [0^\circ; 180^\circ]$ leży punkt $P = (-5, 12)$. Oblicz $\sin\alpha$, $\cos\alpha$ oraz $\operatorname{tg}\alpha$, a następnie sprawdź rachunkiem, czy dla tego kąta rozwartego nadal zachodzi równość $\sin^2\alpha + \cos^2\alpha = 1$.'
+hint: 'Oblicz najpierw $r = \sqrt{x^2 + y^2}$. Pamiętaj, że $(-5)^2 = 25$ (kwadrat liczby ujemnej jest dodatni), ale w samym cosinusie i tangensie używasz ujemnego $x = -5$.'
+answer: 'Mamy $x = -5$ oraz $y = 12$. Odległość od początku układu wynosi $r = \sqrt{(-5)^2 + 12^2} = \sqrt{25 + 144} = \sqrt{169} = 13$. Z definicji otrzymujemy: $\sin\alpha = \frac{12}{13}$, $\cos\alpha = \frac{-5}{13} = -\frac{5}{13}$ oraz $\operatorname{tg}\alpha = \frac{12}{-5} = -\frac{12}{5}$. Sprawdzamy jedynkę trygonometryczną: $\sin^2\alpha + \cos^2\alpha = \left(\frac{12}{13}\right)^2 + \left(-\frac{5}{13}\right)^2 = \frac{144}{169} + \frac{25}{169} = \frac{169}{169} = 1$. Równość jest spełniona!'
+```
+
+```reveal
+title: 'Zadanie 2: Wzory redukcyjne i równanie z sinusem'
+prompt: 'a) Oblicz dokładną wartość wyrażenia $W = 2\sin 135^\circ \cdot \cos 135^\circ + \cos 180^\circ$. b) Wyznacz wszystkie kąty $\alpha \in [0^\circ; 180^\circ]$, które spełniają równanie $\sin\alpha = \frac{\sqrt{3}}{2}$.'
+hint: 'W podpunkcie a) zamień $135^\circ$ na $180^\circ - 45^\circ$ i pamiętaj, że $\cos 135^\circ < 0$ oraz $\cos 180^\circ = -1$. W podpunkcie b) zastanów się, czy w II ćwiartce istnieje drugi kąt o tej samej wysokości $y$.'
+answer: 'a) Ponieważ $\sin 135^\circ = \sin 45^\circ = \frac{\sqrt{2}}{2}$, $\cos 135^\circ = -\cos 45^\circ = -\frac{\sqrt{2}}{2}$ oraz $\cos 180^\circ = -1$, otrzymujemy: $W = 2 \cdot \frac{\sqrt{2}}{2} \cdot \left(-\frac{\sqrt{2}}{2}\right) + (-1) = 2 \cdot \left(-\frac{2}{4}\right) - 1 = -1 - 1 = -2$. b) W I ćwiartce $\sin 60^\circ = \frac{\sqrt{3}}{2}$. Ze wzoru $\sin(180^\circ - \alpha) = \sin\alpha$ drugie rozwiązanie leży w II ćwiartce: $\alpha = 180^\circ - 60^\circ = 120^\circ$. Odpowiedź: $\alpha = 60^\circ$ lub $\alpha = 120^\circ$.'
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: 'Dlaczego cosinus każdego kąta rozwartego ($90^\circ < \alpha < 180^\circ$) jest liczbą ujemną?'
+    options:
+      - text: 'Ponieważ punkt $P(x, y)$ na drugim ramieniu leży w II ćwiartce, więc $x < 0$, a odległość $r > 0$ – stąd $\cos\alpha = \frac{x}{r} < 0$.'
+        correct: true
+      - text: 'Ponieważ odległość $r$ punktu od początku układu dla kątów rozwartych staje się ujemna.'
+        feedback: 'Odległość $r = \sqrt{x^2 + y^2}$ jest zawsze liczbą dodatnią. Znak minus pochodzi wyłącznie z ujemnej współrzędnej $x$.'
+      - text: 'Ponieważ w II ćwiartce obie współrzędne $x$ i $y$ punktu $P$ są ujemne.'
+        feedback: 'W II ćwiartce punkt leży nad osią $OX$, więc $y > 0$ (dlatego sinus kąta rozwartego jest dodatni!). Ujemna jest tylko współrzędna $x$.'
+    explanation: 'W II ćwiartce $x < 0$, $y > 0$ oraz $r > 0$. Z definicji $\cos\alpha = \frac{x}{r}$ jest ilorazem liczby ujemnej i dodatniej, więc zawsze przyjmuje wartość ujemną.'
+  - question: 'Dla którego kąta z przedziału $[0^\circ; 180^\circ]$ tangens **nie istnieje**?'
+    options:
+      - text: '$90^\circ$'
+        correct: true
+      - text: '$0^\circ$'
+        feedback: 'Dla $0^\circ$ mamy punkt $(1, 0)$, więc $\operatorname{tg} 0^\circ = \frac{0}{1} = 0$ (istnieje i wynosi zero).'
+      - text: '$180^\circ$'
+        feedback: 'Dla $180^\circ$ mamy punkt $(-1, 0)$, więc $\operatorname{tg} 180^\circ = \frac{0}{-1} = 0$ (istnieje i wynosi zero).'
+    explanation: 'Dla $\alpha = 90^\circ$ każdy punkt na drugim ramieniu leży na osi $OY$ i ma $x = 0$. Wzór $\operatorname{tg}\alpha = \frac{y}{x}$ wymagałby dzielenia przez zero.'
+  - question: 'Na końcowym ramieniu kąta $\alpha \in [0^\circ; 180^\circ]$ leży punkt $P = (-2, 2)$. Ile wynosi $\cos\alpha$?'
+    options:
+      - text: '$-\frac{\sqrt{2}}{2}$'
+        correct: true
+      - text: '$\frac{\sqrt{2}}{2}$'
+        feedback: 'Uwaga na znak! Punkt $P = (-2, 2)$ leży w II ćwiartce ($x = -2 < 0$), więc cosinus musi być ujemny.'
+      - text: '$-1$'
+        feedback: '$-1$ to wartość $\operatorname{tg}\alpha = \frac{2}{-2} = -1$. Dla cosinusa trzeba podzielić $x = -2$ przez $r = \sqrt{(-2)^2 + 2^2} = 2\sqrt{2}$.'
+    explanation: 'Obliczamy $r = \sqrt{(-2)^2 + 2^2} = \sqrt{8} = 2\sqrt{2}$. Stąd $\cos\alpha = \frac{-2}{2\sqrt{2}} = -\frac{1}{\sqrt{2}} = -\frac{\sqrt{2}}{2}$ (to kąt $\alpha = 135^\circ$).'
+  - question: 'Ile rozwiązań w przedziale $[0^\circ; 180^\circ]$ ma równanie $\sin\alpha = \frac{1}{2}$, a ile równanie $\cos\alpha = -\frac{1}{2}$?'
+    options:
+      - text: 'Pierwsze ma dwa rozwiązania ($30^\circ$ i $150^\circ$), a drugie jedno ($120^\circ$).'
+        correct: true
+      - text: 'Oba równania mają dokładnie po jednym rozwiązaniu.'
+        feedback: 'Pamiętaj, że $\sin(180^\circ - \alpha) = \sin\alpha$, więc każdą dodatnią wartość mniejszą od $1$ sinus przyjmuje dwa razy – dla kąta ostrego i dla jego kąta przyległego!'
+      - text: 'Oba równania mają po dwa rozwiązania.'
+        feedback: 'Cosinus jest ujemny wyłącznie dla kątów rozwartych i w przedziale $[0^\circ; 180^\circ]$ stale maleje od $1$ do $-1$, więc wartość $-\frac{1}{2}$ przyjmuje tylko raz – dla $120^\circ$.'
+    explanation: 'Kąty $30^\circ$ i $150^\circ$ mają tę samą dodatnią wysokość $y$, stąd dwa rozwiązania dla sinusa. Cosinus jednoznacznie odróżnia kąt ostry (znak $+$) od rozwartego (znak $-$).'
+```
+
+## Podsumowanie
+
+- Dla kąta $\alpha \in [0^\circ; 180^\circ]$ z wierzchołkiem w $(0, 0)$ i punktem $P(x, y)$ na drugim ramieniu (w odległości $r = \sqrt{x^2 + y^2} > 0$) definiujemy: $\sin\alpha = \frac{y}{r}$, $\cos\alpha = \frac{x}{r}$ oraz $\operatorname{tg}\alpha = \frac{y}{x}$ (dla $\alpha \neq 90^\circ$).
+- W I ćwiartce ($0^\circ < \alpha < 90^\circ$) wszystkie trzy funkcje są dodatnie; w II ćwiartce ($90^\circ < \alpha < 180^\circ$) punkt leży po lewej stronie osi $OY$ ($x < 0, y > 0$), dlatego **sinus jest dodatni**, a **cosinus i tangens są ujemne**.
+- Dla kątów granicznych zachodzi: $\sin 0^\circ = 0, \cos 0^\circ = 1, \operatorname{tg} 0^\circ = 0$; $\sin 90^\circ = 1, \cos 90^\circ = 0$ ($\operatorname{tg} 90^\circ$ **nie istnieje**); $\sin 180^\circ = 0, \cos 180^\circ = -1, \operatorname{tg} 180^\circ = 0$.
+- Kąty przyległe $\alpha$ i $180^\circ - \alpha$ są symetryczne względem osi $OY$, skąd wynikają wzory redukcyjne: $\sin(180^\circ - \alpha) = \sin\alpha$, $\cos(180^\circ - \alpha) = -\cos\alpha$ oraz $\operatorname{tg}(180^\circ - \alpha) = -\operatorname{tg}\alpha$.
+- Sinus przyjmuje tę samą wartość dodatnią dla kąta ostrego i jego kąta przyległego, natomiast znak cosinusa natychmiast zdradza, czy kąt jest ostry, prosty, czy rozwarty.

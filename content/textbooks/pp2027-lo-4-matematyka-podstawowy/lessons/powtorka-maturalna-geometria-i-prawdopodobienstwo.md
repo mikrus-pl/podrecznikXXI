@@ -1,0 +1,327 @@
+---
+title: "Powtórka maturalna cz. 2: trygonometria, geometria analityczna, stereometria i prawdopodobieństwo"
+requirements: ["I.12", "IV.3", "IV.9", "IV.12", "IV.13", "V.1", "VI.2"]
+minutes: 45
+status: szkic
+goals:
+  - bezbłędnie określisz znaki sinusa, cosinusa i tangensa w II ćwiartce układu współrzędnych,
+  - wyznaczysz równanie prostej prostopadłej, w tym w przypadku szczególnym prostej pionowej x = c,
+  - wskażesz właściwy trójkąt prostokątny w ostrosłupie prawidłowym i stożku oraz zastosujesz prawa skali k, k² i k³,
+  - obliczysz prawdopodobieństwo metodą zdarzenia przeciwnego oraz rozwiążesz 5 przekrojowych zadań maturalnych.
+keywords: [trygonometria kąta rozwartego, proste prostopadłe, prosta pionowa, ostrosłup prawidłowy, stożek, skala podobieństwa, zdarzenie przeciwne, prawdopodobieństwo klasyczne]
+---
+
+## Dlaczego geometria i prawdopodobieństwo dają najpewniejsze punkty na maturze?
+
+Wiele osób boi się zadań ze stereometrii albo z geometrii analitycznej, ponieważ na pierwszy rzut oka widać w nich mniej gotowych wzorów do podstawienia niż w algebrze. Tymczasem druga połowa matury podstawowej jest zaskakująco przewidywalna. Większość punktów zdobywa się tu nie dzięki długim rachunkom, lecz dzięki **jednej trafnej decyzji na samym początku zadania**: jaki znak ma cosinus kąta rozwartego, który odcinek w podstawie ostrosłupa tworzy trójkąt prostokątny z wysokością, do której potęgi podnieść skalę podobieństwa oraz czy lepiej liczyć zdarzenie wprost, czy przez zdarzenie przeciwne.
+
+Ta lekcja zbiera całą geometryczno-probabilistyczną połowę egzaminu w pięć czytelnych filarów, tłumaczy, **dlaczego** każda z tych zasad działa, i pozwala przećwiczyć je w pięciu przekrojowych zadaniach.
+
+## Mapa strategiczna: cztery działy, jedna logika
+
+Zobacz, z jakich bloków składa się ta część arkusza i na czym najczęściej potykają się zdający:
+
+```text
++-------------------------------------------------------------------------+
+|            CZESC GEOMETRYCZNO-PROBABILISTYCZNA MATURY                   |
++-------------------------------------------------------------------------+
+| 1. TRYGONOMETRIA          -> katy ostre i rozwarte (II cwiartka:        |
+|                              sin > 0, cos < 0, tg < 0)                  |
+| 2. GEOMETRIA ANALITYCZNA  -> prosta y = ax + b, prostopadlosc a1*a2=-1, |
+|                              przypadek pionowy x = c, odleglosc punktow |
+| 3. STEREOMETRIA I SKALA   -> wyjecie wlasciwego trojkata prostokatnego  |
+|                              z bryly 3D; prawa skali k, k^2, k^3        |
+| 4. KOMBINATORYKA I SZANSE -> regula mnozenia, |Omega|, zdarzenie        |
+|                              przeciwne P(A) = 1 - P(A')                 |
++-------------------------------------------------------------------------+
+```
+
+```steps
+title: Cztery kroki, które porządkują każde zadanie z geometrii i brył
+steps:
+  - icon: 1
+    title: 'Zrób duży, czytelny rysunek pomocniczy'
+    text: 'Nawet koślawy rysunek ołówkiem ratuje przed błędem widzenia przestrzennego. Zaznacz kąt prosty łukiem z kropką (lub kwadracikiem), podpisz znane krawędzie i oznacz szukany odcinek wyraźną literą.'
+  - icon: 2
+    title: 'Wyjmij płaski trójkąt prostokątny z bryły 3D'
+    text: 'W zadaniu ze stereometrii nie rozwiązujesz bryły w 3D naraz – wycinasz z niej jeden płaski trójkąt prostokątny i rysujesz go obok na płasko. Od tej chwili masz zwykłą planimetrię.'
+  - icon: 3
+    title: 'Sprawdź znaki i przypadek szczególny'
+    text: 'Przy kącie rozwartym sprawdź, czy nie uciekł minus przy $\cos\alpha$ lub $\operatorname{tg}\alpha$. Przy prostych sprawdź, czy któraś nie jest pionowa ($x = c$).'
+  - icon: 4
+    title: 'Zweryfikuj jednostki, skalę i zakres wyniku'
+    text: 'Prawdopodobieństwo musi spełniać $0 \le P(A) \le 1$. Przeciwprostokątna musi być dłuższa od obu przyprostokątnych. Skala objętości to sześcian skali długości ($k^3$).'
+done: Dzięki tym czterem krokom nawet zadanie z rysunkiem przestrzennym staje się przejrzyste!
+```
+
+## Pięć kluczowych mechanizmów – i głębokie „dlaczego?”
+
+### 1. Znaki funkcji trygonometrycznych w II ćwiartce (kąt rozwarty)
+
+Gdy kąt $\alpha$ jest ostry ($0^\circ < \alpha < 90^\circ$), wszystkie funkcje trygonometryczne są dodatnie, bo powstają jako ilorazy długości boków trójkąta prostokątnego. Co jednak dzieje się, gdy kąt $\alpha$ przekracza $90^\circ$ i staje się **rozwarty** ($90^\circ < \alpha < 180^\circ$)?
+
+**Głębokie dlaczego?** W układzie współrzędnych kąt $\alpha$ odmierzamy od dodatniej półosi $OX$ w stronę przeciwną do ruchu wskazówek zegara. Na jego końcowym ramieniu wybieramy punkt $P = (x, y)$ w odległości $r = \sqrt{x^2 + y^2} > 0$ od początku układu. Wtedy:
+
+$$
+\sin\alpha = \frac{y}{r}, \qquad \cos\alpha = \frac{x}{r}, \qquad \operatorname{tg}\alpha = \frac{y}{x} \quad (\text{dla } x \neq 0)
+$$
+
+Dla kąta rozwartego ($90^\circ < \alpha < 180^\circ$) ramię końcowe wpada do **II ćwiartki**: punkt $P$ wciąż leży **nad osią $OX$** (więc $y > 0$), ale znajduje się już **na lewo od osi $OY$** (więc $x < 0$). Promień $r$ jest zawsze dodatni. Stąd bez żadnego zgadywania wynikają wszystkie znaki w II ćwiartce:
+- $\sin\alpha = \frac{y}{r} > 0$ (plus przez plus daje plus),
+- $\cos\alpha = \frac{x}{r} < 0$ (minus przez plus daje minus),
+- $\operatorname{tg}\alpha = \frac{y}{x} < 0$ (plus przez minus daje minus).
+
+```callout
+kind: uwaga
+title: Najczęstsza pułapka z jedynką trygonometryczną
+text: 'Kiedy z równości $\sin^2\alpha + \cos^2\alpha = 1$ dostajesz na przykład $\cos^2\alpha = \frac{144}{169}$, to algebraicznie istnieją **dwie** liczby o tym kwadracie: $+\frac{12}{13}$ oraz $-\frac{12}{13}$. Jeśli w treści zadania stoi „kąt $\alpha$ jest rozwarty”, musisz wybrać **ujemną** wartość $\cos\alpha = -\frac{12}{13}$.'
+```
+
+### 2. Prosta prostopadła a₁ · a₂ = −1 oraz przypadek prostej pionowej x = c
+
+Dwie proste zapisane w postaci kierunkowej $y = a_1 x + b_1$ oraz $y = a_2 x + b_2$ (żadna z nich nie jest pionowa) są prostopadłe wtedy i tylko wtedy, gdy iloczyn ich współczynników kierunkowych wynosi $-1$:
+
+$$
+a_1 \cdot a_2 = -1 \quad \Longleftrightarrow \quad a_2 = -\frac{1}{a_1} \quad (\text{dla } a_1 \neq 0)
+$$
+
+Na chłopski rozum: aby uzyskać współczynnik prostej prostopadłej do prostej ukośnej, **odwracasz ułamek i zmieniasz jego znak** (na przykład z $-\frac{2}{3}$ robisz $+\frac{3}{2}$, a z $4 = \frac{4}{1}$ robisz $-\frac{1}{4}$).
+
+**Skąd bierze się to odwrócenie i zmiana znaku?** Wyobraź sobie „schodek” na prostej o nachyleniu $a_1 = \frac{3}{2}$: idziesz $2$ jednostki w prawo i $3$ w górę. Gdy obrócisz ten trójkąt schodkowy o $90^\circ$ w prawo, pion zamienia się miejscami z poziomem: teraz idziesz $3$ jednostki w prawo i $2$ w **dół**. Nowe nachylenie to $\frac{-2}{3} = -\frac{2}{3}$ – ułamek odwrócił się do góry nogami i zmienił znak, dlatego iloczyn zawsze daje $-1$.
+
+**Głębokie dlaczego prosta pionowa nie ma współczynnika kierunkowego $a$?** Współczynnik kierunkowy mierzy nachylenie: $a = \frac{\Delta y}{\Delta x}$ – o ile zmienia się wysokość $y$, gdy przesuniemy się o $1$ w prawo. Na prostej pionowej (na przykład $x = 5$) wszystkie punkty mają tę samą współrzędną $x = 5$, więc zmiana pozioma wynosi $\Delta x = 0$. Nie wolno dzielić przez zero! Dlatego prosta pionowa **nie daje się zapisać w postaci $y = ax + b$** – ma po prostu równanie $x = c$. Każda prosta do niej prostopadła jest pozioma i ma równanie $y = d$ (czyli $a = 0$, dla którego także nie dzielimy przez $a_1$ we wzorze $a_2 = -\frac{1}{a_1}$).
+
+### 3. Wybór właściwego trójkąta prostokątnego w ostrosłupie i stożku
+
+Najdroższy błąd w stereometrii polega na pomyleniu dwóch kątów w ostrosłupie prawidłowym czworokątnym (o podstawie kwadratu o boku $a$): kąta nachylenia **krawędzi bocznej** do podstawy z kątem nachylenia **ściany bocznej** do podstawy. Dlaczego przy kącie ściany bocznej pojawia się $\frac{a}{2}$ i wysokość ściany bocznej $h_b$? Bo kąt między dwiema płaszczyznami (kąt dwuścienny) mierzymy zawsze między dwoma odcinkami **prostopadłymi do wspólnej krawędzi podstawy** – w ścianie bocznej jest to jej wysokość $h_b$, a w podstawie odcinek od środka tej krawędzi do środka kwadratu, czyli $\frac{a}{2}$. Spójrz na przekrój i tabelę porównawczą – widać w nich dokładnie, który odcinek leży w podstawie:
+
+```text
+          S (wierzcholek)                  S (wierzcholek)
+         /|\                              /|\
+        / | \                            / | \
+     k /  |H \ k                     hb /  |H \ hb
+      /   |   \                        /   |   \
+     /alfa|    \                      /beta|    \
+    A-----+-----C                    M-----+-----N
+      d/2   d/2                        a/2   a/2
+  (przekroj wzdluz przekatnej       (przekroj prostopadly do
+   podstawy: d/2 = a*sqrt(2)/2)      krawedzi podstawy: a/2)
+```
+
+| Obiekt i dany kąt | Pionowa przyprostokątna | Pozioma przyprostokątna (w podstawie) | Przeciwprostokątna |
+|---|---|---|---|
+| Ostrosłup prawidłowy czworokątny – kąt **krawędzi bocznej** z podstawą | wysokość bryły $H$ | połowa przekątnej podstawy $\frac{d}{2} = \frac{a\sqrt{2}}{2}$ | krawędź boczna $k$ |
+| Ostrosłup prawidłowy czworokątny – kąt **ściany bocznej** z podstawą | wysokość bryły $H$ | połowa boku podstawy $\frac{a}{2}$ | wysokość ściany bocznej $h_b$ |
+| Stożek – kąt **tworzącej** z podstawą | wysokość stożka $H$ | promień podstawy $r$ | tworząca stożka $l$ |
+
+### 4. Skala podobieństwa k, k² i k³
+
+**Głębokie dlaczego?** Jeśli powiększasz model samochodu albo stożka w skali $k = 3$, to rozciągasz go $3$ razy wzdłuż szerokości, $3$ razy wzdłuż głębokości i $3$ razy wzdłuż wysokości:
+- każda **długość** (krawędź, obwód, przekątna, promień) jest jednowymiarowa, więc mnoży się przez **$k$** ($3$ razy),
+- każde **pole** (pole podstawy, pole ściany, pole powierzchni całkowitej) jest dwuwymiarowe (długość $\times$ szerokość), więc mnoży się przez $k \cdot k = \mathbf{k^2}$ ($9$ razy),
+- każda **objętość** (pojemność, masa bryły z tego samego materiału) jest trójwymiarowa (długość $\times$ szerokość $\times$ wysokość), więc mnoży się przez $k \cdot k \cdot k = \mathbf{k^3}$ ($27$ razy).
+
+### 5. Potęga zdarzenia przeciwnego w prawdopodobieństwie
+
+```callout
+kind: zapamietaj
+title: Słowo-klucz „co najmniej raz” = włącz zdarzenie przeciwne!
+text: 'Dla każdego zdarzenia $A$ i jego zdarzenia przeciwnego $A''$ zachodzi $P(A) + P(A'') = 1$, czyli $P(A) = 1 - P(A'')$. Gdy w zadaniu widzisz zwroty **„co najmniej raz”**, **„przynajmniej jeden”** albo sytuację, w której przeciwieństwo ma zaledwie jeden prosty przypadek (np. „wypadły różne liczby oczek” $\to$ przeciwieństwo: „wypadły takie same oczka”), znacznie szybciej i bezpieczniej policzyć $P(A'')$ i odjąć je od $1$.'
+```
+
+## Trening maturalny: 5 przekrojowych zadań z pełnymi omówieniami
+
+Rozwiąż każde zadanie najpierw na kartce. Zadbaj o rysunek pomocniczy i wyraźne zapisanie każdego etapu rozumowania.
+
+```reveal
+title: 'Zadanie 1: Trygonometria kąta rozwartego'
+prompt: 'Kąt $\alpha$ jest rozwarty ($90^\circ < \alpha < 180^\circ$) i spełnia warunek $\sin\alpha = \frac{5}{13}$. Oblicz dokładne wartości $\cos\alpha$ oraz $\operatorname{tg}\alpha$.'
+hint: 'Użyj jedynki trygonometrycznej $\sin^2\alpha + \cos^2\alpha = 1$, wybierz ujemny znak dla cosinusa w II ćwiartce, a następnie oblicz $\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$.'
+answer: |
+  **Krok 1 – Obliczenie $\cos^2\alpha$ z jedynki trygonometrycznej:**
+  $\sin^2\alpha + \cos^2\alpha = 1$
+  $\left(\frac{5}{13}\right)^2 + \cos^2\alpha = 1$
+  $\frac{25}{169} + \cos^2\alpha = 1$
+  $\cos^2\alpha = 1 - \frac{25}{169} = \frac{144}{169}$.
+
+  **Krok 2 – Dobór znaku cosinusa (II ćwiartka):**
+  Ponieważ $90^\circ < \alpha < 180^\circ$, kąt leży w II ćwiartce, w której $\cos\alpha < 0$. Zatem:
+  $\cos\alpha = -\sqrt{\frac{144}{169}} = -\frac{12}{13}$.
+
+  **Krok 3 – Obliczenie tangensa:**
+  $\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha} = \frac{\frac{5}{13}}{-\frac{12}{13}} = \frac{5}{13} \cdot \left(-\frac{13}{12}\right) = -\frac{5}{12}$.
+
+  **Odpowiedź:** $\cos\alpha = -\frac{12}{13}$ oraz $\operatorname{tg}\alpha = -\frac{5}{12}$.
+```
+
+```reveal
+title: 'Zadanie 2: Prosta prostopadła i sprawdzenie przynależności punktu'
+prompt: 'Wyznacz równanie prostej $k$ prostopadłej do prostej $l\colon y = -\frac{2}{3}x + 5$ i przechodzącej przez punkt $P = (4, -1)$. Następnie sprawdź rachunkowo, czy punkt $Q = (8, 5)$ należy do prostej $k$.'
+hint: 'Wyznacz współczynnik $a_k$ z warunku $a_l \cdot a_k = -1$, wstaw współrzędne punktu $P$, aby wyliczyć $b$, a na końcu podstaw $x = 8$ do gotowego wzoru prostej $k$.'
+answer: |
+  **Krok 1 – Współczynnik kierunkowy prostej prostopadłej:**
+  Dla prostej $l$ mamy $a_l = -\frac{2}{3}$. Z warunku prostopadłości $a_l \cdot a_k = -1$:
+  $-\frac{2}{3} \cdot a_k = -1 \implies a_k = \frac{3}{2}$.
+  Równanie prostej $k$ ma więc postać $y = \frac{3}{2}x + b$.
+
+  **Krok 2 – Wyznaczenie wyrazu wolnego $b$:**
+  Punkt $P = (4, -1)$ leży na prostej $k$, więc jego współrzędne spełniają jej równanie:
+  $-1 = \frac{3}{2} \cdot 4 + b \implies -1 = 6 + b \implies b = -7$.
+  Zatem równanie prostej $k$ to $y = \frac{3}{2}x - 7$.
+
+  **Krok 3 – Sprawdzenie punktu $Q = (8, 5)$:**
+  Podstawiamy $x = 8$ do równania prostej $k$:
+  $y = \frac{3}{2} \cdot 8 - 7 = 12 - 7 = 5$.
+  Otrzymana wartość $y = 5$ zgadza się z drugą współrzędną punktu $Q$, więc punkt $Q$ należy do prostej $k$.
+
+  *(Uwaga uzupełniająca: gdyby prosta $l$ była pionowa, np. $l\colon x = 4$, to prosta prostopadła przechodząca przez $P = (4, -1)$ byłaby pozioma i miałaby równanie $y = -1$.)*
+
+  **Odpowiedź:** $k\colon y = \frac{3}{2}x - 7$; tak, punkt $Q = (8, 5)$ należy do prostej $k$.
+```
+
+```reveal
+title: 'Zadanie 3: Ostrosłup prawidłowy czworokątny – wybór trójkąta prostokątnego'
+prompt: 'W ostrosłupie prawidłowym czworokątnym krawędź podstawy ma długość $a = 12\text{ cm}$, a ściana boczna jest nachylona do płaszczyzny podstawy pod kątem $60^\circ$. Oblicz objętość $V$ oraz pole powierzchni całkowitej $P_c$ tego ostrosłupa.'
+hint: 'Uwaga na wybór trójkąta! Kąt dotyczy **ściany bocznej** (nie krawędzi bocznej), więc poziomą przyprostokątną jest połowa boku podstawy $\frac{a}{2} = 6\text{ cm}$, a przeciwprostokątną wysokość ściany bocznej $h_b$.'
+answer: |
+  **Krok 1 – Wybór trójkąta prostokątnego:**
+  Podstawą jest kwadrat o boku $a = 12\text{ cm}$, więc $P_p = a^2 = 12^2 = 144\text{ cm}^2$.
+  Kąt $60^\circ$ między ścianą boczną a podstawą leży w trójkącie prostokątnym o:
+  - przyprostokątnej w podstawie równej połowie boku kwadratu: $\frac{a}{2} = 6\text{ cm}$,
+  - pionowej przyprostokątnej równej wysokości ostrosłupa $H$,
+  - przeciwprostokątnej równej wysokości ściany bocznej $h_b$.
+
+  **Krok 2 – Obliczenie $H$ oraz $h_b$ z trygonometrii:**
+  $\operatorname{tg} 60^\circ = \frac{H}{6} \implies \sqrt{3} = \frac{H}{6} \implies H = 6\sqrt{3}\text{ cm}$.
+  $\cos 60^\circ = \frac{6}{h_b} \implies \frac{1}{2} = \frac{6}{h_b} \implies h_b = 12\text{ cm}$.
+  *(Szybkie sprawdzenie z Pitagorasa: $6^2 + (6\sqrt{3})^2 = 36 + 108 = 144 = 12^2$ – idealnie!)*
+
+  **Krok 3 – Objętość $V$:**
+  $V = \frac{1}{3} P_p \cdot H = \frac{1}{3} \cdot 144 \cdot 6\sqrt{3} = 48 \cdot 6\sqrt{3} = 288\sqrt{3}\text{ cm}^3$.
+
+  **Krok 4 – Pole powierzchni całkowitej $P_c$:**
+  Powierzchnię boczną tworzą $4$ jednakowe trójkąty równoramienne o podstawie $a = 12\text{ cm}$ i wysokości $h_b = 12\text{ cm}$:
+  $P_b = 4 \cdot \frac{1}{2} \cdot 12 \cdot 12 = 288\text{ cm}^2$.
+  $P_c = P_p + P_b = 144 + 288 = 432\text{ cm}^2$.
+
+  **Odpowiedź:** $V = 288\sqrt{3}\text{ cm}^3$ oraz $P_c = 432\text{ cm}^2$.
+```
+
+```reveal
+title: 'Zadanie 4: Bryły podobne i prawa skali k, k², k³'
+prompt: 'Dwa stożki są podobne. Pole powierzchni całkowitej większego stożka jest równe $360\text{ cm}^2$, a mniejszego wynosi $40\text{ cm}^2$. Objętość mniejszego stożka jest równa $50\text{ cm}^3$. Oblicz skalę podobieństwa $k$ większego stożka do mniejszego oraz objętość większego stożka.'
+hint: 'Stosunek pól powierzchni brył podobnych to $k^2$, a stosunek ich objętości to $k^3$. Najpierw wyciągnij pierwiastek ze stosunku pól, żeby znaleźć $k$!'
+answer: |
+  **Krok 1 – Wyznaczenie skali podobieństwa $k$ ze stosunku pól:**
+  Pola figur i brył podobnych zmieniają się jak kwadrat skali podobieństwa:
+  $k^2 = \frac{P_2}{P_1} = \frac{360}{40} = 9$.
+  Ponieważ skala podobieństwa jest liczbą dodatnią ($k > 0$), otrzymujemy $k = \sqrt{9} = 3$.
+
+  **Krok 2 – Obliczenie objętości większego stożka:**
+  Objętości brył podobnych zmieniają się jak sześcian skali podobieństwa ($k^3$):
+  $\frac{V_2}{V_1} = k^3 = 3^3 = 27$.
+  Stąd:
+  $V_2 = 27 \cdot V_1 = 27 \cdot 50 = 1\,350\text{ cm}^3$.
+
+  *(Uwaga: nie trzeba było w ogóle znać promienia ani wysokości żadnego ze stożków – prawa skali działają dla wszystkich brył podobnych bez wyjątku!)*
+
+  **Odpowiedź:** Skala podobieństwa wynosi $k = 3$, a objętość większego stożka to $1\,350\text{ cm}^3$.
+```
+
+```reveal
+title: 'Zadanie 5: Prawdopodobieństwo klasyczne i zdarzenie przeciwne'
+prompt: 'Rzucamy dwukrotnie symetryczną sześcienną kostką do gry. Oblicz prawdopodobieństwo zdarzenia $A$ polegającego na tym, że **co najmniej raz** wypadnie szóstka.'
+hint: 'Słowa „co najmniej raz” to sygnał dla zdarzenia przeciwnego $A''$: ani razu nie wypadnie szóstka (w obu rzutach wypadnie wynik od $1$ do $5$).'
+answer: |
+  **Krok 1 – Liczba wszystkich zdarzeń elementarnych $\lvert \Omega \rvert$:**
+  Każdy wynik zapisujemy jako uporządkowaną parę $(a, b)$, gdzie $a, b \in \{1, 2, 3, 4, 5, 6\}$.
+  Z reguły mnożenia: $\lvert \Omega \rvert = 6 \cdot 6 = 36$.
+
+  **Krok 2 – Zdarzenie przeciwne $A'$:**
+  Zdarzenie przeciwne do „co najmniej raz wypadnie $6$” to „ani w pierwszym, ani w drugim rzucie nie wypadnie $6$”.
+  W pierwszym rzucie mamy $5$ możliwości ($\{1, 2, 3, 4, 5\}$), w drugim także $5$ możliwości:
+  $\lvert A' \rvert = 5 \cdot 5 = 25$.
+  Stąd $P(A') = \frac{25}{36}$.
+
+  **Krok 3 – Obliczenie $P(A)$:**
+  $P(A) = 1 - P(A') = 1 - \frac{25}{36} = \frac{11}{36}$.
+
+  *(Dlaczego to bezpieczniejsze niż liczenie wprost? Wiele osób dodaje $6$ par z szóstką na pierwszym miejscu i $6$ par z szóstką na drugim miejscu, dostając błędnie $12$, bo liczy parę $(6, 6)$ dwa razy! Metoda zdarzenia przeciwnego eliminuje ten błąd z automatu.)*
+
+  **Odpowiedź:** $P(A) = \frac{11}{36}$.
+```
+
+## Fiszki: kluczowe wzory i ich prawdziwy sens
+
+Obróć każdą fiszkę i sprawdź, czy oprócz samego wzoru potrafisz jednym zdaniem wyjaśnić, **dlaczego** on działa i kiedy go użyć.
+
+```flashcards
+title: Kluczowe wzory geometrii i prawdopodobieństwa – wzór oraz jego sens
+cards:
+  - { front: '$\sin^2\alpha + \cos^2\alpha = 1$ (jedynka trygonometryczna)', back: 'To twierdzenie Pitagorasa $x^2 + y^2 = r^2$ podzielone przez $r^2$. Pozwala wyznaczyć drugą funkcję z jednej znanej – pamiętaj o ujemnym znaku $\cos\alpha$ w II ćwiartce!' }
+  - { front: '$a_1 \cdot a_2 = -1$ (warunek prostopadłości prostych ukośnych)', back: 'Prosta prostopadła ma nachylenie odwrotne i przeciwnego znaku ($a_2 = -\frac{1}{a_1}$ dla $a_1 \neq 0$). Wyjątek: prosta pionowa $x = c$ jest prostopadła do poziomej $y = d$.' }
+  - { front: '$\lvert AB \rvert = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$', back: 'To także twierdzenie Pitagorasa w układzie współrzędnych: $\Delta x$ i $\Delta y$ to długości przyprostokątnych między punktami $A$ i $B$.' }
+  - { front: '$V_{\text{ostrosłupa}} = \frac{1}{3} P_p \cdot H$ oraz $V_{\text{stożka}} = \frac{1}{3} \pi r^2 H$', back: 'Bryła ze szpicem (ostrosłup, stożek) mieści dokładnie $\frac{1}{3}$ objętości graniastosłupa lub walca o tej samej podstawie i wysokości.' }
+  - { front: '$P_{\text{boczne stożka}} = \pi r l$', back: 'Po rozcięciu i rozłożeniu powierzchni bocznej stożka powstaje wycinek koła o promieniu $l$ i łuku $2\pi r$, stąd pole $\frac{1}{2} \cdot 2\pi r \cdot l = \pi r l$.' }
+  - { front: 'Prawa skali: długość $\times k$, pole $\times k^2$, objętość $\times k^3$', back: 'Każdy wymiar (1D, 2D, 3D) dokłada jeden czynnik skali $k$. Powiększenie krawędzi $2$ razy zwiększa pole $4$ razy, a objętość aż $8$ razy.' }
+  - { front: '$P(A) = 1 - P(A'')$ (zdarzenie przeciwne)', back: 'Albo zdarzenie zajdzie, albo nie zajdzie – suma szans to $100\% = 1$. Złote narzędzie przy słowach „co najmniej raz” i „przynajmniej jeden”.' }
+```
+
+## Sprawdź się
+
+```quiz
+title: Mini-test z geometrii, stereometrii i prawdopodobieństwa
+questions:
+  - question: 'Kąt $\alpha$ jest rozwarty ($90^\circ < \alpha < 180^\circ$) i $\cos\alpha = -\frac{3}{5}$. Ile wynosi $\sin\alpha$?'
+    options:
+      - text: '$-\frac{4}{5}$'
+        feedback: 'W II ćwiartce cosinus jest ujemny, ale sinus jest zawsze **dodatni** (bo punkt na ramieniu kąta leży nad osią $OX$, więc $y > 0$).'
+      - text: '$\frac{2}{5}$'
+        feedback: 'Korzystamy z kwadratów: $\sin^2\alpha = 1 - \left(-\frac{3}{5}\right)^2 = 1 - \frac{9}{25} = \frac{16}{25}$, skąd $\sin\alpha = \frac{4}{5}$.'
+      - text: '$\frac{4}{5}$'
+        correct: true
+      - text: '$\frac{16}{25}$'
+        feedback: 'Liczba $\frac{16}{25}$ to $\sin^2\alpha$ – trzeba jeszcze wyciągnąć pierwiastek kwadratowy.'
+    explanation: 'Z jedynki trygonometrycznej $\sin^2\alpha = 1 - \frac{9}{25} = \frac{16}{25}$. Dla kąta rozwartego (II ćwiartka) $\sin\alpha > 0$, więc $\sin\alpha = \frac{4}{5}$.'
+  - question: 'Która z poniższych prostych jest prostopadła do prostej $x = 5$ i przechodzi przez punkt $P = (2, -3)$?'
+    options:
+      - text: '$x = 2$'
+        feedback: 'Prosta $x = 2$ jest pionowa, więc jest **równoległa** (a nie prostopadła) do prostej $x = 5$.'
+      - text: '$y = -3$'
+        correct: true
+      - text: '$y = -\frac{1}{5}x - 3$'
+        feedback: 'Prosta $x = 5$ jest pionowa – nie ma współczynnika kierunkowego $a = 5$. Prostopadła do pionowej jest prosta pozioma $y = \text{stała}$.'
+      - text: '$y = 2$'
+        feedback: 'Prosta pozioma przechodząca przez $P = (2, -3)$ ma stałą współrzędną $y = -3$, a nie $2$.'
+    explanation: 'Prosta $x = 5$ jest pionowa, więc prostopadła do niej musi być pozioma ($y = d$). Skoro przechodzi przez punkt $(2, -3)$, jej równanie to $y = -3$.'
+  - question: 'Wszystkie krawędzie sześcianu zwiększono $2$ razy. Jak zmieniło się jego pole powierzchni całkowitej oraz objętość?'
+    options:
+      - text: 'Zarówno pole powierzchni, jak i objętość wzrosły $2$ razy.'
+        feedback: 'Skala $k = 2$ dotyczy wyłącznie długości. Pole jest dwuwymiarowe ($k^2 = 4$), a objętość trójwymiarowa ($k^3 = 8$).'
+      - text: 'Pole powierzchni wzrosło $4$ razy, a objętość $6$ razy.'
+        feedback: 'Objętość mnoży się przez $k^3 = 2^3 = 2 \cdot 2 \cdot 2 = 8$, a nie przez $2 \cdot 3 = 6$.'
+      - text: 'Pole powierzchni wzrosło $8$ razy, a objętość $16$ razy.'
+        feedback: 'Dla skali $k = 2$ mamy $k^2 = 4$ dla pola i $k^3 = 8$ dla objętości.'
+      - text: 'Pole powierzchni wzrosło $4$ razy, a objętość $8$ razy.'
+        correct: true
+    explanation: 'Przy skali podobieństwa $k = 2$ pole rośnie $k^2 = 4$ razy, a objętość $k^3 = 8$ razy.'
+  - question: 'W pudełku są $3$ kule białe i $5$ kul czarnych. Losujemy kolejno $2$ kule **ze zwracaniem**. Jakie jest prawdopodobieństwo, że co najmniej jedna z wylosowanych kul będzie biała?'
+    options:
+      - text: '$\frac{25}{64}$'
+        feedback: 'To prawdopodobieństwo zdarzenia **przeciwnego** $A''$ (obie kule czarne). Aby otrzymać $P(A)$, odejmij ten wynik od $1$: $1 - \frac{25}{64} = \frac{39}{64}$.'
+      - text: '$\frac{39}{64}$'
+        correct: true
+      - text: '$\frac{9}{64}$'
+        feedback: '$\frac{9}{64}$ to szansa, że **obie** kule będą białe, a pytamy o sytuację „co najmniej jedna biała” (czyli biało-biała, biało-czarna lub czarno-biała).'
+      - text: '$\frac{3}{8}$'
+        feedback: '$\frac{3}{8}$ to szansa wylosowania kuli białej w jednym losowaniu, a losujemy dwukrotnie.'
+    explanation: 'Wszystkich wyników jest $\lvert \Omega \rvert = 8 \cdot 8 = 64$. Zdarzenie przeciwne $A''$ (obie kule czarne) ma $\lvert A'' \rvert = 5 \cdot 5 = 25$ wyników. Zatem $P(A) = 1 - \frac{25}{64} = \frac{39}{64}$.'
+```
+
+## Podsumowanie
+
+- **W II ćwiartce ($90^\circ < \alpha < 180^\circ$)** sinus jest dodatni, natomiast cosinus i tangens są ujemne – wynika to wprost z położenia punktu $(x, y)$ na lewo od osi $OY$ i nad osią $OX$.
+- **Prostopadłość prostych** sprawdzamy warunkiem $a_1 \cdot a_2 = -1$, pamiętając o parze szczególnej: prosta pionowa $x = c$ jest prostopadła do poziomej $y = d$.
+- **W ostrosłupie prawidłowym czworokątnym** kąt krawędzi bocznej z podstawą tworzy trójkąt z połową przekątnej $\frac{a\sqrt{2}}{2}$, a kąt ściany bocznej z podstawą – z połową boku $\frac{a}{2}$.
+- **Prawa skali podobieństwa** to $k$ dla długości, $k^2$ dla pól i $k^3$ dla objętości.
+- **Zdarzenie przeciwne** $P(A) = 1 - P(A')$ oszczędza czas i eliminuje błędy podwójnego liczenia w zadaniach ze zwrotem „co najmniej raz”. Teraz czas na pełny próbny arkusz maturalny!

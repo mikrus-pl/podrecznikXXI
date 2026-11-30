@@ -1,0 +1,265 @@
+---
+title: "Funkcja wykładnicza f(x) = aˣ: wzrost lawinowy, rozpad promieniotwórczy i granica podwajania"
+requirements: ["III.4"]
+minutes: 45
+status: szkic
+goals:
+  - 'wyjaśnisz, dlaczego funkcja wykładnicza rośnie lub maleje w zupełnie innym tempie niż funkcja potęgowa,'
+  - 'opiszesz i naszkicujesz wykres funkcji $f(x) = a^x$ dla podstawy $a > 1$ oraz $0 < a < 1$,'
+  - 'uzasadnisz, skąd biorą się punkt $(0, 1)$, zbiór wartości $(0, +\infty)$ oraz asymptota pozioma $y = 0$,'
+  - 'rozwiążesz proste równania wykładnicze przez sprowadzenie obu stron do wspólnej podstawy i zamodelujesz procesy wzrostu oraz zaniku.'
+keywords: [funkcja wykładnicza, wzrost wykładniczy, zanik wykładniczy, asymptota pozioma, monotoniczność, czas połowicznego rozpadu, równanie wykładnicze]
+---
+
+## Ziarna ryżu, kartka papieru i droga na Księżyc
+
+Stara indyjska legenda opowiada o wynalazcy szachów, którego władca chciał wynagrodzić za wspaniałą grę. Mędrzec poprosił o pozornie skromną zapłatę: na pierwsze pole szachownicy jedno ziarnko ryżu, na drugie – dwa, na trzecie – cztery, na czwarte – osiem, i tak dalej, podwajając liczbę ziarenek na każdym z $64$ pól.
+
+Władca roześmiał się, myśląc, że wystarczy worek zboża. Szybko okazało się jednak, że na samym ostatnim, $64.$ polu trzeba by położyć $2^{63}$ ziarenek, czyli ponad $9$ trylionów ($9{,}22 \cdot 10^{18}$), a na całej szachownicy niemal dwa razy tyle – więcej ryżu, niż cała ludzkość produkuje przez tysiąc lat!
+
+Podobny szok daje prosty eksperyment myślowy ze zwykłą kartką papieru o grubości $0{,}1\text{ mm}$ ($10^{-7}\text{ km}$). Gdyby dało się ją składać na pół dowolnie wiele razy, grubość pliku podwajałaby się przy każdym zgięciu:
+
+- po $10$ złożeniach: $0{,}1 \cdot 2^{10}\text{ mm} = 102{,}4\text{ mm} \approx 10\text{ cm}$ (grubość grubej książki),
+- po $20$ złożeniach: $0{,}1 \cdot 2^{20}\text{ mm} \approx 105\text{ m}$ (wysokość sporego wieżowca),
+- po $42$ złożeniach: $0{,}1 \cdot 2^{42}\text{ mm} \approx 440\,000\text{ km}$ – taki stos sięgnąłby **Księżyca**, który krąży średnio $384\,400\text{ km}$ od Ziemi!
+
+Zaledwie $42$ kroki wystarczą, by z ułamka milimetra dolecieć w kosmos. Tak właśnie działa **funkcja wykładnicza** – matematyczny opis wzrostu lawinowego i nagłego zaniku.
+
+## Głębokie dlaczego: co zmienia przeniesienie x do wykładnika?
+
+Na pierwszy rzut oka wzory $g(x) = x^2$ i $f(x) = 2^x$ wyglądają podobnie – w obu występuje dwójka, zmienna $x$ i potęgowanie. W rzeczywistości należą do dwóch zupełnie różnych światów:
+
+- W funkcji potęgowej $g(x) = x^2$ zmienna $x$ stoi w **podstawie**, a wykładnik jest zamrożony na liczbie $2$.
+- W funkcji wykładniczej $f(x) = 2^x$ podstawa jest stała, a zmienna $x$ siedzi w **wykładniku**.
+
+Zobacz, jak dramatycznie rozjeżdżają się ich wartości, gdy $x$ rośnie:
+
+| $x$ | funkcja potęgowa $g(x) = x^2$ | funkcja wykładnicza $f(x) = 2^x$ |
+|---|---|---|
+| $1$ | $1$ | $2$ |
+| $2$ | $4$ | $4$ |
+| $4$ | $16$ | $16$ |
+| $10$ | $100$ | $1024$ |
+| $20$ | $400$ | $1\,048\,576$ |
+
+**Dlaczego funkcja wykładnicza w końcu wyprzedza każdą potęgę $x^2$, $x^3$, a nawet $x^{100}$?** Sprawdźmy, co dzieje się z wartością $f(x) = a^x$, gdy argument $x$ zwiększymy tylko o $1$:
+
+$$
+f(x + 1) = a^{x + 1} = a^x \cdot a = a \cdot f(x)
+$$
+
+Każdy krok w prawo o $1$ **mnoży** dotychczasowy wynik przez stałą podstawę $a$. Im większy jest wynik dzisiaj, tym większy przyrost dostaje jutro! W funkcji $g(x) = x^2$ przy przejściu z $x = 10$ na $x = 11$ wynik rośnie ze $100$ do $121$ (o $21\%$), a z $x = 100$ na $x = 101$ już tylko o ok. $2\%$. Tymczasem w $f(x) = 2^x$ **każdy** kolejny krok w prawo zwiększa wynik dokładnie o $100\%$ – zawsze go podwaja!
+
+```callout
+kind: definicja
+title: Funkcja wykładnicza
+text: 'Funkcją wykładniczą nazywamy funkcję określoną dla wszystkich liczb rzeczywistych wzorem $f(x) = a^x$, gdzie stała $a$ (podstawa funkcji) spełnia warunki $a > 0$ oraz $a \neq 1$. Dziedziną funkcji wykładniczej jest cały zbiór liczb rzeczywistych: $D_f = \mathbb{R}$.'
+```
+
+### Dlaczego w definicji wymagamy a > 0 oraz a ≠ 1?
+
+Te dwa ograniczenia nie są arbitralną umową – każde z nich usuwa przypadek, w którym funkcja albo traci sens, albo przestaje być „wykładnicza”:
+
+- **Dlaczego nie $a = 1$?** Ponieważ $1^x = 1$ dla każdego $x$. Wykres byłby płaską poziomą prostą – funkcja stała niczego nie powiększa ani nie pomniejsza.
+- **Dlaczego nie $a = 0$?** Dla ujemnych wykładników (np. $x = -2$) dostalibyśmy $0^{-2} = \frac{1}{0^2}$, czyli zakazane dzielenie przez zero, a wyrażenie $0^0$ w analizie matematycznej pozostaje nieokreślone.
+- **Dlaczego nie $a < 0$?** Gdyby $a = -2$, to dla wykładnika ułamkowego $x = \frac{1}{2}$ otrzymalibyśmy $(-2)^{\frac{1}{2}} = \sqrt{-2}$, a pierwiastek kwadratowy z liczby ujemnej nie istnieje w zbiorze liczb rzeczywistych. Wykres rozpadłby się na chaotyczny pył pojedynczych punktów.
+
+## Dwa oblicza wykresu: wzrost lawinowy i łagodny zanik
+
+Kształt wykresu funkcji $f(x) = a^x$ zależy wyłącznie od tego, czy podstawa $a$ jest większa od $1$, czy leży między $0$ a $1$. Prześledźmy tabelę wartości dla pary „lustrzanych” funkcji: $f(x) = 2^x$ oraz $g(x) = \left(\frac{1}{2}\right)^x$.
+
+| $x$ | $-3$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
+|---|---|---|---|---|---|---|---|
+| $f(x) = 2^x$ | $\frac{1}{8}$ | $\frac{1}{4}$ | $\frac{1}{2}$ | $1$ | $2$ | $4$ | $8$ |
+| $g(x) = \left(\frac{1}{2}\right)^x$ | $8$ | $4$ | $2$ | $1$ | $\frac{1}{2}$ | $\frac{1}{4}$ | $\frac{1}{8}$ |
+
+Zauważ niesamowitą symetrię: ponieważ $\left(\frac{1}{2}\right)^x = (2^{-1})^x = 2^{-x}$, wykres funkcji $g(x) = \left(\frac{1}{2}\right)^x$ jest dokładnym **odbiciem lustrzanym** wykresu $f(x) = 2^x$ względem osi $OY$!
+
+```text
+     Wzrost wykładniczy (a > 1)               Zanik wykładniczy (0 < a < 1)
+             y = 2^x                                  y = (1/2)^x
+
+             y ^                                  y ^
+             8 +        *                  *        + 8
+               |       *                    *       |
+             4 +     *                        *     + 4
+               |    *                          *    |
+             2 +  *                              *  + 2
+             1 * <--- (0, 1)                        * 1 (0, 1)
+         *  *  |                                    |  *  *
+     ----+--+--+--+--+--+---> x         ---+--+--+--+--+--+---> x
+        -2 -1  0  1  2  3                 -3 -2 -1  0  1  2
+         asymptota y = 0                        asymptota y = 0
+```
+
+### Trzy żelazne własności każdej funkcji f(x) = aˣ
+
+Niezależnie od tego, czy wybierzesz $a = 2$, $a = 10$, czy $a = 0{,}01$, każdy wykres $f(x) = a^x$ ma trzy wspólne fundamenty:
+
+1. **Zawsze przechodzi przez punkt $(0, 1)$.** Skąd wiadomo, że $a^0 = 1$? Skoro przesunięcie o $1$ w prawo mnoży wynik przez $a$, to cofnięcie o $1$ w lewo **dzieli** wynik przez $a$. Cofając się z $x = 1$ do $x = 0$, dzielimy $a^1$ przez $a$ (co wolno zrobić, bo $a > 0$), czyli otrzymujemy $a^0 = \frac{a}{a} = 1$.
+2. **Przyjmuje wyłącznie wartości dodatnie: $Z_f = (0, +\infty)$.** Wielokrotne mnożenie lub dzielenie liczby dodatniej $a$ nigdy nie da zera ani liczby ujemnej! Dla $f(x) = 2^x$ i $x = -10$ dostajemy $2^{-10} = \frac{1}{1024} \approx 0{,}00098$ – liczba mikroskopijna, ale wciąż ściśle większa od zera. Dlatego wykres leży w całości **nad osią $OX$** i funkcja nie ma miejsc zerowych.
+3. **Oś $OX$ (prosta $y = 0$) jest asymptotą poziomą.** Oznacza to, że jedno z ramion wykresu zbliża się do osi $OX$ dowolnie blisko, lecz nigdy jej nie dotyka ani nie przecina. Dla $a > 1$ wykres „przykleja się” do osi $OX$ po lewej stronie (gdy $x \to -\infty$), a dla $0 < a < 1$ – po prawej stronie (gdy $x \to +\infty$).
+
+| Własność | Przypadek $a > 1$ (np. $y = 2^x$) | Przypadek $0 < a < 1$ (np. $y = 0{,}5^x$) |
+|---|---|---|
+| Dziedzina $D_f$ | $\mathbb{R}$ | $\mathbb{R}$ |
+| Zbiór wartości $Z_f$ | $(0, +\infty)$ | $(0, +\infty)$ |
+| Punkt wspólny z osią $OY$ | $(0, 1)$ | $(0, 1)$ |
+| Miejsca zerowe | brak | brak |
+| Monotoniczność | ściśle **rosnąca** w $\mathbb{R}$ | ściśle **malejąca** w $\mathbb{R}$ |
+| Asymptota pozioma | prosta $y = 0$ (przy $x \to -\infty$) | prosta $y = 0$ (przy $x \to +\infty$) |
+
+```callout
+kind: zapamietaj
+title: Różnowartościowość – klucz do równań wykładniczych
+text: 'Skoro funkcja $f(x) = a^x$ jest ściśle rosnąca (dla $a > 1$) albo ściśle malejąca (dla $0 < a < 1$), to żadna wartość nie powtarza się dla dwóch różnych argumentów. Dlaczego wykres nigdy nie zawraca? Bo dla $a > 1$ każde przesunięcie w prawo o $\Delta x > 0$ mnoży wynik przez $a^{\Delta x} > 1$ (zawsze go powiększa), a dla $0 < a < 1$ – przez $a^{\Delta x} < 1$ (zawsze go pomniejsza). Wynika z tego potężna reguła: dla ustalonej podstawy $a > 0$, $a \neq 1$ zachodzi równoważność $a^{x_1} = a^{x_2} \iff x_1 = x_2$. Dwie potęgi o tej samej podstawie są równe wtedy i tylko wtedy, gdy mają równe wykładniki!'
+```
+
+## Proste równania wykładnicze krok po kroku
+
+Dzięki własności różnowartościowości potrafimy rozwiązywać równania, w których niewiadoma $x$ kryje się w wykładniku. Najważniejszy pomysł polega na tym, aby obie strony równania zapisać jako potęgi **tej samej podstawy**. Prześledźmy to na równaniu $4^{x - 1} = \frac{1}{8}$.
+
+```steps
+title: 'Rozwiązujemy równanie $4^{x - 1} = \frac{1}{8}$'
+steps:
+  - icon: 🔍
+    title: Szukamy wspólnej podstawy
+    text: 'Liczby $4$ i $8$ są potęgami tej samej liczby $2$: mamy $4 = 2^2$ oraz $8 = 2^3$, więc $\frac{1}{8} = 2^{-3}$.'
+  - icon: 🔄
+    title: Przepisujemy obie strony przy podstawie $2$
+    text: 'Zastępujemy $4$ przez $2^2$, a $\frac{1}{8}$ przez $2^{-3}$: otrzymujemy $(2^2)^{x - 1} = 2^{-3}$.'
+  - icon: ⚙️
+    title: Upraszczamy potęgę potęgi
+    text: 'Korzystamy z prawa $(a^m)^n = a^{m \cdot n}$, pamiętając o nawiasie wokół całego wykładnika: $2^{2(x - 1)} = 2^{-3}$, czyli $2^{2x - 2} = 2^{-3}$.'
+  - icon: ⚖️
+    title: Porównujemy wykładniki
+    text: 'Ponieważ funkcja $f(x) = 2^x$ jest różnowartościowa, możemy opuścić jednakowe podstawy: $2x - 2 = -3$. Stąd $2x = -1$, czyli $x = -\frac{1}{2}$.'
+  - icon: ✅
+    title: Krótkie sprawdzenie
+    text: 'Podstawiamy $x = -\frac{1}{2}$ do lewej strony: $4^{-\frac{1}{2} - 1} = 4^{-\frac{3}{2}} = \frac{1}{(\sqrt{4})^3} = \frac{1}{2^3} = \frac{1}{8}$. Lewa strona równa się prawej!'
+done: Wspólna podstawa zamienia równanie wykładnicze w zwykłe równanie liniowe!
+```
+
+```callout
+kind: uwaga
+title: 'Najczęstsza pułapka: równanie bez rozwiązań'
+text: 'Jeśli natrafisz na równanie typu $3^x = -9$ albo $5^{x + 2} = 0$, nie próbuj na siłę szukać wspólnej podstawy! Ponieważ zbiór wartości funkcji wykładniczej to $(0, +\infty)$, jej wartość nigdy nie może być ujemna ani równa zeru. Takie równanie jest po prostu **sprzeczne** ($x \in \emptyset$).'
+```
+
+## Wzrost i zanik wykładniczy w przyrodzie
+
+Funkcja wykładnicza rządzi wszędzie tam, gdzie tempo zmiany jest proporcjonalne do aktualnej wielkości:
+
+1. **Rozpad promieniotwórczy i datowanie węglowe $^{14}\text{C}$.** Atomy izotopu promieniotwórczego rozpadają się niezależnie od siebie. Dla węgla $^{14}\text{C}$ **czas połowicznego rozpadu** wynosi $T_{1/2} \approx 5730\text{ lat}$ – po każdych $5730$ latach zostaje dokładnie połowa początkowej masy:
+
+$$
+m(t) = m_0 \cdot \left(\frac{1}{2}\right)^{\frac{t}{T_{1/2}}}
+$$
+
+Jeśli próbka zawierała pierwotnie $80\text{ mg}$ izotopu, to po trzech okresach połowicznego rozpadu ($3 \cdot 5730 = 17\,190\text{ lat}$) zostanie:
+
+$$
+m = 80 \cdot \left(\frac{1}{2}\right)^3 = 80 \cdot \frac{1}{8} = 10\text{ mg}
+$$
+
+2. **Stygnięcie gorącej kawy (prawo stygnięcia Newtona).** Różnica temperatur między filiżanką a powietrzem w pokoju maleje wykładniczo. Jeśli nadwyżka temperatury spada co $10\text{ minut}$ o $20\%$, oznacza to, że co $10\text{ minut}$ mnoży się przez $0{,}8$. Kawa stygnie najszybciej na samym początku, a potem powoli zbliża się do temperatury otoczenia – czyli nadwyżka temperatury ponad temperaturę pokoju dąży asymptotycznie do zera (im kawa jest bliżej temperatury pokoju, tym wolniej traci kolejne ułamki stopnia).
+
+```callout
+kind: ciekawostka
+title: Dlaczego na wykresie rozpadu nigdy nie dochodzimy do zera?
+text: 'Model wykładniczy $m(t) = m_0 \cdot \left(\frac{1}{2}\right)^{t / T_{1/2}}$ zakłada, że masę można dzielić na połowy w nieskończoność. W prawdziwej fizyce po wystarczająco długim czasie w próbce zostaje już tylko kilkanaście pojedynczych jąder atomowych, a w końcu rozpada się ostatnie z nich. Każdy model matematyczny ma swoje granice stosowalności – i świadomość tych granic jest znakiem dobrego badacza!'
+```
+
+## Zadania z rozwiązaniem
+
+Spróbuj rozwiązać każde z poniższych zadań samodzielnie na kartce, zanim odsłonisz podpowiedź i odpowiedź.
+
+```reveal
+title: 'Zadanie 1: Wyznaczanie wzoru z jednego punktu'
+prompt: 'Wykres funkcji wykładniczej $f(x) = a^x$ przechodzi przez punkt $P = \left(3, \frac{1}{27}\right)$. Wyznacz podstawę $a$, określ monotoniczność funkcji $f$ oraz oblicz $f(-2)$.'
+hint: 'Współrzędne punktu $P = (x, y)$ spełniają równanie $y = a^x$. Podstaw $x = 3$ oraz $y = \frac{1}{27}$.'
+answer: 'Podstawiamy współrzędne punktu $P$: $a^3 = \frac{1}{27}$. Ponieważ $\left(\frac{1}{3}\right)^3 = \frac{1}{27}$, otrzymujemy $a = \frac{1}{3}$. Spełniony jest warunek $0 < \frac{1}{3} < 1$, zatem funkcja $f(x) = \left(\frac{1}{3}\right)^x$ jest **malejąca** w całej dziedzinie $\mathbb{R}$. Na koniec obliczamy $f(-2) = \left(\frac{1}{3}\right)^{-2} = 3^2 = 9$.'
+```
+
+```reveal
+title: 'Zadanie 2: Równanie z pierwiastkiem w podstawie'
+prompt: 'Rozwiąż równanie wykładnicze $9^x = 27 \cdot \sqrt{3}$.'
+hint: 'Zapisz liczby $9$, $27$ oraz $\sqrt{3}$ jako potęgi liczby $3$, a następnie dodaj wykładniki po prawej stronie.'
+answer: 'Sprowadzamy obie strony do podstawy $3$: mamy $9 = 3^2$, $27 = 3^3$ oraz $\sqrt{3} = 3^{\frac{1}{2}}$. Równanie przyjmuje postać $(3^2)^x = 3^3 \cdot 3^{\frac{1}{2}}$, czyli $3^{2x} = 3^{3 + \frac{1}{2}} = 3^{\frac{7}{2}}$. Z różnowartościowości funkcji wykładniczej porównujemy wykładniki: $2x = \frac{7}{2}$, skąd $x = \frac{7}{4} = 1{,}75$.'
+```
+
+```reveal
+title: 'Zadanie 3: Zanik leku w organizmie'
+prompt: 'Pacjent przyjął dawkę $400\text{ mg}$ pewnego leku. Czas połowicznego wydalania tego leku z organizmu wynosi $6\text{ godzin}$. Ile miligramów substancji czynnej pozostanie w organizmie dokładnie po jednej dobie ($24\text{ godziny}$)?'
+hint: 'Policz, ile pełnych okresów po $6\text{ godzin}$ mieści się w $24\text{ godzinach}$, a następnie użyj mnożnika $\frac{1}{2}$ w odpowiedniej potędze.'
+answer: 'W ciągu doby mija $\frac{24}{6} = 4$ okresy połowicznego zaniku. W każdym okresie ilość leku zmniejsza się dwukrotnie, więc po $24\text{ godzinach}$ pozostanie $m = 400 \cdot \left(\frac{1}{2}\right)^4 = 400 \cdot \frac{1}{16} = 25\text{ mg}$ leku.'
+```
+
+## Połącz wzór z własnością
+
+```match
+title: Rozpoznaj cechę funkcji wykładniczej
+pairs:
+  - { left: '$f(x) = 3^x$', right: 'funkcja rosnąca; każdy krok w prawo o $1$ mnoży wynik przez $3$' }
+  - { left: '$f(x) = 0{,}5^x$', right: 'funkcja malejąca; odbicie wykresu $y = 2^x$ względem osi $OY$' }
+  - { left: 'punkt $(0, 1)$', right: 'punkt wspólny wykresów wszystkich funkcji $f(x) = a^x$' }
+  - { left: 'prosta $y = 0$', right: 'asymptota pozioma każdej funkcji wykładniczej $f(x) = a^x$' }
+  - { left: 'równanie $2^x = -4$', right: 'równanie sprzeczne, bo $2^x > 0$ dla każdego $x \in \mathbb{R}$' }
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się – funkcja wykładnicza
+questions:
+  - question: 'Dlaczego wykres funkcji $f(x) = 3^x$ nigdy nie przecina osi $OX$?'
+    options:
+      - text: 'Ponieważ dla każdego $x \in \mathbb{R}$ potęga liczby dodatniej jest ściśle dodatnia ($3^x > 0$).'
+        correct: true
+      - text: 'Ponieważ dziedzina tej funkcji to wyłącznie liczby dodatnie $x > 0$.'
+        feedback: 'Dziedziną $f(x) = 3^x$ jest cały zbiór $\mathbb{R}$ – do wykładnika można wstawiać także zero i liczby ujemne. To wartości funkcji (a nie argumenty) są zawsze dodatnie.'
+      - text: 'Ponieważ funkcja wykładnicza jest stała dla ujemnych argumentów.'
+        feedback: 'Dla ujemnych $x$ wartości $3^x$ cały czas maleją w stronę zera (np. $3^{-1} = \frac{1}{3}$, $3^{-2} = \frac{1}{9}$), nigdy nie zatrzymując się na stałej liczbie.'
+    explanation: 'Zbiór wartości funkcji $f(x) = a^x$ to przedział $(0, +\infty)$. Wykres zbliża się do prostej $y = 0$ (asymptoty poziomej), ale nigdy nie osiąga wartości $0$.'
+  - question: 'Która z poniższych funkcji wykładniczych jest **malejąca** w zbiorze $\mathbb{R}$?'
+    options:
+      - text: '$g(x) = (\sqrt{2} - 1)^x$'
+        correct: true
+      - text: '$f(x) = \left(\frac{3}{2}\right)^x$'
+        feedback: 'Ułamek $\frac{3}{2} = 1{,}5$ jest większy od $1$, więc ta funkcja jest rosnąca.'
+      - text: '$h(x) = \pi^x$'
+        feedback: 'Liczba $\pi \approx 3{,}14$ jest większa od $1$, zatem funkcja $h$ jest rosnąca.'
+      - text: '$k(x) = 2^{x + 1}$'
+        feedback: 'Ponieważ $2^{x + 1} = 2 \cdot 2^x$, wartości rosną wraz ze wzrostem $x$ (podstawa potęgi wynosi $2 > 1$, a dodanie $1$ w wykładniku jedynie przesuwa wykres o $1$ w lewo).'
+    explanation: 'Ponieważ $\sqrt{2} \approx 1{,}41$, podstawa $\sqrt{2} - 1 \approx 0{,}41$ spełnia warunek $0 < a < 1$. Taka funkcja wykładnicza jest ściśle malejąca.'
+  - question: 'Jakie jest rozwiązanie równania $8^x = \frac{1}{4}$?'
+    options:
+      - text: '$x = -\frac{2}{3}$'
+        correct: true
+      - text: '$x = -\frac{3}{2}$'
+        feedback: 'Sprawdź wykładniki przy podstawie $2$: $8^x = (2^3)^x = 2^{3x}$, a $\frac{1}{4} = 2^{-2}$. Z równości $3x = -2$ dostajemy $x = -\frac{2}{3}$, nie $-\frac{3}{2}$.'
+      - text: '$x = \frac{2}{3}$'
+        feedback: 'Dla dodatniego wykładnika $8^{\frac{2}{3}} = (\sqrt[3]{8})^2 = 4$, a po prawej stronie mamy odwrotność $\frac{1}{4}$, więc wykładnik musi być ujemny.'
+      - text: 'równanie nie ma rozwiązań'
+        feedback: 'Prawa strona $\frac{1}{4}$ jest dodatnia, więc równanie ma dokładnie jedno rozwiązanie.'
+    explanation: 'Sprowadzając obie strony do podstawy $2$, otrzymujemy $2^{3x} = 2^{-2}$, skąd $3x = -2$, czyli $x = -\frac{2}{3}$.'
+  - question: 'Liczba bakterii w hodowli podwaja się co $30\text{ minut}$. Na początku w próbce jest $500$ bakterii. Ile bakterii będzie po $2{,}5\text{ godziny}$?'
+    options:
+      - text: '$16\,000$'
+        correct: true
+      - text: '$8000$'
+        feedback: 'To wynik po $4$ podwojeniach ($2\text{ godziny}$). W $2{,}5\text{ godziny}$ mieści się $150\text{ minut}$, czyli $5$ okresów po $30\text{ minut}$.'
+      - text: '$2500$'
+        feedback: 'Bakterie podwajają się wykładniczo ($500 \cdot 2^5$), a nie rosną liniowo ($500 \cdot 5$).'
+      - text: '$32\,000$'
+        feedback: 'Wynik $32\,000 = 500 \cdot 2^6$ odpowiada $6$ okresom, czyli $3\text{ godzinom}$.'
+    explanation: 'Czas $2{,}5\text{ h} = 150\text{ min}$ to dokładnie $5$ okresów podwajania. Stąd liczba bakterii wynosi $500 \cdot 2^5 = 500 \cdot 32 = 16\,000$.'
+```
+
+## Podsumowanie
+
+- **Funkcja wykładnicza** $f(x) = a^x$ (dla $a > 0$, $a \neq 1$) różni się od potęgowej tym, że zmienna znajduje się w wykładniku: każdy krok w prawo o $1$ **mnoży** wartość funkcji przez $a$.
+- Dla $a > 1$ funkcja jest **rosnąca** (wzrost lawinowy), a dla $0 < a < 1$ jest **malejąca** (zanik wykładniczy, np. rozpad promieniotwórczy).
+- Każdy wykres $f(x) = a^x$ przechodzi przez punkt $(0, 1)$, przyjmuje wyłącznie wartości dodatnie ($Z_f = (0, +\infty)$) i ma asymptotę poziomą $y = 0$.
+- Wykresy $y = a^x$ oraz $y = \left(\frac{1}{a}\right)^x = a^{-x}$ są symetryczne względem osi $OY$.
+- Dzięki różnowartościowości funkcji wykładniczej proste równania rozwiązujemy przez sprowadzenie obu stron do wspólnej podstawy i porównanie wykładników: $a^{x_1} = a^{x_2} \iff x_1 = x_2$.

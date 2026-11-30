@@ -1,0 +1,303 @@
+---
+title: "Wartość bezwzględna bez strachu: dlaczego |x − a| to po prostu odległość na osi?"
+requirements: ["I.7"]
+minutes: 45
+status: szkic
+goals:
+  - wyjaśnisz geometryczny sens wartości bezwzględnej jako odległości na osi liczbowej,
+  - zrozumiesz przedziałową definicję wartości bezwzględnej i wyjaśnisz, dlaczego wyrażenie −x dla ujemnego x jest dodatnie,
+  - odczytasz wyrażenia typu |x − a| oraz |x + c| jako odległość liczby x od właściwego punktu na osi,
+  - uprościsz wyrażenia z wartością bezwzględną (w tym z pierwiastkami i liczbą π), badając najpierw znak wyrażenia w środku.
+keywords: [wartość bezwzględna, moduł liczby, odległość na osi liczbowej, definicja przedziałowa, liczby przeciwne, znak wyrażenia, pierwiastki]
+---
+
+## Ile pięter przejeżdża winda?
+
+Wyobraź sobie wieżowiec z trzypoziomowym garażem podziemnym. Parter ma numer $0$, poziomy parkingu to $-1$, $-2$ i $-3$, a piętra biurowe to $+1$, $+2$, $+3$ i tak dalej.
+
+Gdy zjeżdżasz windą z parteru ($0$) na poziom $-3$, winda pokonuje dokładnie **trzy kondygnacje** – tyle samo, ile przy wjeździe z parteru na $+3$. Nikt nie mówi, że winda przejechała „minus trzy piętra”. Odległość w fizyce i życiu codziennym nigdy nie jest ujemna: może być równa zero (jeśli stoisz w miejscu) albo dodatnia.
+
+Jeszcze ciekawszy przykład to zimowy termometr. W nocy było $-4^\circ\text{C}$, a w południe $+7^\circ\text{C}$. O ile stopni zmieniła się temperatura? Na osi temperatur między $-4$ a $+7$ mieści się $4$ stopnie do zera i jeszcze $7$ stopni powyżej zera, czyli razem **$11$ stopni**:
+
+$$
+\lvert 7 - (-4) \rvert = \lvert 11 \rvert = 11 \qquad \text{oraz} \qquad \lvert -4 - 7 \rvert = \lvert -11 \rvert = 11
+$$
+
+Właśnie po to w matematyce istnieje **wartość bezwzględna** (zwana też modułem liczby) – żeby mierzyć **odległość na osi liczbowej** niezależnie od kierunku.
+
+## Dlaczego wartość bezwzględna to NIE „maszynka do zjadania minusa”?
+
+Ze szkoły podstawowej wiele osób pamięta szybki skrót: „kreski po prostu kasują znak minus”. Dla konkretnych liczb ten skrót wydaje się działać: $\lvert -5 \rvert = 5$, $\lvert 5 \rvert = 5$, $\lvert 0 \rvert = 0$.
+
+Kłopot zaczyna się w liceum, kiedy między kreskami zamiast gołej liczby pojawia się litera $x$ albo wyrażenie z pierwiastkiem, na przykład $\lvert \sqrt{5} - 3 \rvert$. W zapisie $\lvert x \rvert$ **nie widać żadnego minusa do skasowania**, a przecież pod literą $x$ może kryć się liczba $-5$!
+
+Dlatego matematycy zapisują definicję wartości bezwzględnej w dwóch gałęziach – i tu pojawia się znak, który na pierwszy rzut oka budzi zdziwienie:
+
+$$
+\lvert x \rvert = \begin{cases} x & \text{dla } x \ge 0 \\ -x & \text{dla } x < 0 \end{cases}
+$$
+
+**Co tu się tak naprawdę dzieje w dolnej linijce?** Jak wartość bezwzględna – która ma być zawsze nieujemna – może być równa $-x$?!
+
+Cała tajemnica znika w jednej sekundzie, gdy przestaniesz czytać znak minus przed literą jako etykietę „liczba ujemna”. **Znak minus przed wyrażeniem to polecenie: „zmień znak na przeciwny”!**
+
+Sprawdź to na konkretnym podstawieniu $x = -5$:
+- Czy $-5 \ge 0$? Nie, $-5 < 0$, więc wchodzisz w dolną gałąź definicji: $\lvert x \rvert = -x$.
+- Podstawiasz $x = -5$ w miejsce litery $x$:
+
+$$
+\lvert -5 \rvert = -(-5) = +5
+$$
+
+Widzisz? Ten minus w definicji wcale nie robi z liczby czegoś ujemnego – on **odwraca znak liczby, która już była ujemna**, zamieniając ją z powrotem na dodatnią! Jeśli w pudełku o nazwie $x$ siedzi liczba $-5$, to pudełko $-x$ zawiera liczbę $+5$.
+
+```callout
+kind: definicja
+title: Definicja wartości bezwzględnej (algebraiczna i geometryczna)
+text: 'Wartością bezwzględną liczby rzeczywistej $x$ (zapisywaną jako $\lvert x \rvert$) nazywamy samą liczbę $x$, gdy $x \ge 0$, oraz liczbę przeciwną $-x$, gdy $x < 0$. Geometrycznie $\lvert x \rvert$ jest **odległością punktu $x$ od zera** na osi liczbowej.'
+```
+
+```callout
+kind: uwaga
+title: Najważniejsze odkrycie tej lekcji
+text: 'Wyrażenie $-x$ NIE musi być ujemne! Jeśli $x = -10$, to $-x = 10 > 0$. Zapamiętaj to raz na zawsze: znak minus przed literą oznacza **liczbę przeciwną**, a nie ujemną.'
+```
+
+## Najważniejsza intuicja: |x − a| to po prostu odległość na osi
+
+Skoro $\lvert x \rvert$ to odległość liczby $x$ od zera, to co opisuje wyrażenie $\lvert x - a \rvert$?
+
+Wybierz dowolne dwa punkty na osi liczbowej, na przykład $2$ i $7$. Jaka jest odległość między nimi? Pięć jednostek. Możesz ją policzyć na dwa sposoby – odejmując mniejszą od większej albo większą od mniejszej, a potem biorąc wartość bezwzględną:
+
+```text
+                |<-------------- odleglosc: 5 -------------->|
+  -----+--------+--------+--------+--------+--------+--------+----->
+       1        2        3        4        5        6        7
+
+  |7 - 2| = |5| = 5          oraz          |2 - 7| = |-5| = 5
+```
+
+Nieważne, czy punkt $x$ leży na prawo od punktu $a$ (wtedy $x - a > 0$), czy na lewo od $a$ (wtedy $x - a < 0$): **wartość bezwzględna różnicy $\lvert x - a \rvert$ jest zawsze dokładnie równa odległości między liczbą $x$ a liczbą $a$ na osi liczbowej.**
+
+Zauważ, że nasz pierwszy wzór $\lvert x \rvert$ jest tylko szczególnym przypadkiem tej zasady dla $a = 0$:
+
+$$
+\lvert x \rvert = \lvert x - 0 \rvert
+$$
+
+### Pułapka ze znakiem plus w środku: co oznacza |x + 3|?
+
+We wzorze na odległość $\lvert x - a \rvert$ między literą $x$ a liczbą $a$ zawsze stoi **minus** (bo odległość liczymy jako różnicę współrzędnych). Co więc zrobić, gdy w zadaniu zobaczysz plus, na przykład $\lvert x + 3 \rvert$?
+
+Wystarczy zamienić plus na **odejmowanie liczby przeciwnej** (dwa minusy dają plus):
+
+$$
+\lvert x + 3 \rvert = \lvert x - (-3) \rvert
+$$
+
+Teraz wszystko widać jak na dłoni: **$\lvert x + 3 \rvert$ oznacza odległość liczby $x$ od liczby $-3$**, a nie od $+3$!
+
+Możesz to błyskawicznie przetestować: odległość punktu od samego siebie musi wynosić $0$. Dla jakiego $x$ wyrażenie $\lvert x + 3 \rvert$ zeruje się? Właśnie dla $x = -3$, bo $\lvert -3 + 3 \rvert = \lvert 0 \rvert = 0$.
+
+| wyrażenie | zapis w postaci różnicy | interpretacja na osi liczbowej |
+|---|---|---|
+| $\lvert x \rvert$ | $\lvert x - 0 \rvert$ | odległość liczby $x$ od punktu $0$ |
+| $\lvert x - 4 \rvert$ | $\lvert x - 4 \rvert$ | odległość liczby $x$ od punktu $4$ |
+| $\lvert x + 3 \rvert$ | $\lvert x - (-3) \rvert$ | odległość liczby $x$ od punktu $-3$ |
+| $\lvert x + 1{,}5 \rvert$ | $\lvert x - (-1{,}5) \rvert$ | odległość liczby $x$ od punktu $-1{,}5$ |
+| $\lvert 5 - x \rvert$ | $\lvert x - 5 \rvert$ | odległość liczby $x$ od punktu $5$ (odległość jest symetryczna!) |
+
+*(Skąd algebraicznie wiemy, że $\lvert 5 - x \rvert = \lvert x - 5 \rvert$? Wyrażenia $5 - x$ oraz $x - 5$ to liczby przeciwne, bo $5 - x = -(x - 5)$, a każda liczba i liczba do niej przeciwna mają dokładnie tę samą wartość bezwzględną: $\lvert -u \rvert = \lvert u \rvert$.)*
+
+## Jak opuszczać kreski w wyrażeniach typu |√5 − 3|?
+
+W zadaniach z pierwiastkami i liczbą $\pi$ nie możesz policzyć środka w pamięci jednym ruchem, bo liczby niewymierne mają nieskończone rozwinięcia dziesiętne. Za to możesz zastosować niezawodny trzyetapowy **test znaku środka**.
+
+```steps
+title: Trzy kroki do bezbłędnego opuszczania wartości bezwzględnej
+steps:
+  - icon: 🔎
+    title: 'Krok 1: Zbadaj znak wyrażenia w środku'
+    text: 'Sprawdź, czy liczba wewnątrz kresek jest nieujemna ($\ge 0$), czy ujemna ($< 0$). Gdy porównujesz liczbę całkowitą z pierwiastkiem, włącz liczbę pod pierwiastek (np. $3 = \sqrt{9}$, $2\sqrt{3} = \sqrt{12}$).'
+  - icon: ✅
+    title: 'Krok 2a: Środek jest nieujemny ($\ge 0$)'
+    text: 'Opuszczasz kreski **bez zmieniania znaków**. Jeśli przed kreskami stoi znak minus albo mnożenie, zamień kreski na zwykłe nawiasy okrągłe.'
+  - icon: 🔄
+    title: 'Krok 2b: Środek jest ujemny ($< 0$)'
+    text: 'Opuszczasz kreski i **zmieniasz znak całego wyrażenia w środku** (stawiasz minus przed nawiasem). Dla różnicy $u - v$ daje to po prostu odwrócenie kolejności: $-(u - v) = v - u$.'
+  - icon: 🎯
+    title: 'Krok 3: Szybka kontrola zdrowego rozsądku'
+    text: 'Oszacuj swój końcowy wynik w przybliżeniu dziesiętnym. Pojedyncza wartość bezwzględna musi dać liczbę nieujemną!'
+done: Zero zgadywania – czysty rachunek znaku!
+```
+
+Prześledźmy to na trzech konkretnych przykładach.
+
+### Przykład 1: |√5 − 3|
+
+1. Badamy znak środka: wiemy, że $3 = \sqrt{9}$. Ponieważ $5 < 9$, zachodzi $\sqrt{5} < \sqrt{9}$, czyli $\sqrt{5} < 3$ (w przybliżeniu $\sqrt{5} \approx 2{,}24 < 3$).
+2. Skoro od mniejszej liczby odejmujemy większą, środek $\sqrt{5} - 3$ jest **ujemny**.
+3. Zmieniamy znak całego wyrażenia w środku:
+
+$$
+\lvert \sqrt{5} - 3 \rvert = -(\sqrt{5} - 3) = -\sqrt{5} + 3 = 3 - \sqrt{5}
+$$
+
+Kontrola: $3 - \sqrt{5} \approx 3 - 2{,}24 = 0{,}76 > 0$. Wynik jest dodatni – dokładnie tak, jak powinien.
+
+### Przykład 2: |2√3 − 3|
+
+1. Włączamy dwójkę pod pierwiastek: $2\sqrt{3} = \sqrt{4 \cdot 3} = \sqrt{12}$. Z kolei $3 = \sqrt{9}$.
+2. Ponieważ $\sqrt{12} > \sqrt{9}$, wyrażenie $2\sqrt{3} - 3$ jest **dodatnie** ($\approx 3{,}46 - 3 = 0{,}46 > 0$).
+3. Opuszczamy kreski bez zmiany znaków:
+
+$$
+\lvert 2\sqrt{3} - 3 \rvert = 2\sqrt{3} - 3
+$$
+
+### Przykład 3: Dwie wartości bezwzględne i minus między nimi
+
+Oblicz wyrażenie $\lvert \pi - 4 \rvert - \lvert 2 - \pi \rvert$.
+
+Wiemy, że $\pi \approx 3{,}14$. Badamy osobno znak wnętrza każdego modułu:
+- Pierwszy środek: $\pi - 4 \approx 3{,}14 - 4 = -0{,}86 < 0 \implies \lvert \pi - 4 \rvert = 4 - \pi$.
+- Drugi środek: $2 - \pi \approx 2 - 3{,}14 = -1{,}14 < 0 \implies \lvert 2 - \pi \rvert = \pi - 2$.
+
+Teraz uwaga na znak minus pomiędzy modułami! Wstawiamy oba wyniki w nawiasy okrągłe, żeby nie zgubić zmiany znaku:
+
+$$
+\begin{aligned}
+\lvert \pi - 4 \rvert - \lvert 2 - \pi \rvert &= (4 - \pi) - (\pi - 2) \\
+&= 4 - \pi - \pi + 2 \\
+&= 6 - 2\pi
+\end{aligned}
+$$
+
+Sprawdźmy wynik numerycznie: $6 - 2 \cdot 3{,}14 = -0{,}28$, a z wyjściowego wyrażenia $0{,}86 - 1{,}14 = -0{,}28$. Zwróć uwagę na bardzo pouczający fakt: **pojedyncza wartość bezwzględna nigdy nie jest ujemna, ale różnica dwóch wartości bezwzględnych jak najbardziej może być ujemna!**
+
+```callout
+kind: ciekawostka
+title: 'Tajna więź z pierwiastkiem: √(a²) = |a|'
+text: 'Ile wynosi $\sqrt{(-5)^2}$? Wielu uczniów automatycznie „skraca” pierwiastek z kwadratem i pisze $-5$. To błąd! Najpierw podnosisz do kwadratu: $(-5)^2 = 25$, a potem bierzesz pierwiastek arytmetyczny: $\sqrt{25} = 5$. Dla **każdej** liczby rzeczywistej $a$ zachodzi fundamentalna równość $\sqrt{a^2} = \lvert a \rvert$. Dzięki temu bez trudu obliczysz na przykład $\sqrt{(2 - \sqrt{7})^2} = \lvert 2 - \sqrt{7} \rvert = \sqrt{7} - 2$.'
+```
+
+## Pięć własności, które warto mieć pod ręką
+
+Każda własność wartości bezwzględnej ma natychmiastowe uzasadnienie geometryczne:
+
+- **Nieujemność:** $\lvert x \rvert \ge 0$, przy czym $\lvert x \rvert = 0 \iff x = 0$ (odległość jest zerowa wyłącznie wtedy, gdy punkt stoi w samym zerze).
+- **Symetria względem zera:** $\lvert -x \rvert = \lvert x \rvert$ oraz $\lvert a - b \rvert = \lvert b - a \rvert$ (droga z $a$ do $b$ ma taką samą długość jak droga z $b$ do $a$).
+- **Mnożenie:** $\lvert a \cdot b \rvert = \lvert a \rvert \cdot \lvert b \rvert$ (np. $\lvert -3 \cdot 5 \rvert = 15 = 3 \cdot 5$).
+- **Dzielenie:** $\left\lvert \frac{a}{b} \right\rvert = \frac{\lvert a \rvert}{\lvert b \rvert}$ dla $b \neq 0$.
+- **Uwaga na dodawanie!** Wartość bezwzględna sumy **nie zawsze** jest równa sumie wartości bezwzględnych. Sprawdź dla $a = 3$ i $b = -5$: $\lvert 3 + (-5) \rvert = \lvert -2 \rvert = 2$, podczas gdy $\lvert 3 \rvert + \lvert -5 \rvert = 3 + 5 = 8$. Zawsze zachodzi słynna nierówność trójkąta: $\lvert a + b \rvert \le \lvert a \rvert + \lvert b \rvert$.
+
+## Poćwicz samodzielnie
+
+```reveal
+title: 'Zadanie 1: Pierwiastek kontra liczba całkowita'
+prompt: 'Zapisz wyrażenie $\lvert 4 - \sqrt{20} \rvert$ bez znaku wartości bezwzględnej i doprowadź do najprostszej postaci.'
+hint: 'Zamień $4$ na pierwiastek: $4 = \sqrt{16}$. Porównaj $\sqrt{16}$ z $\sqrt{20}$, aby ustalić znak środka.'
+answer: |
+  Ponieważ $4 = \sqrt{16} < \sqrt{20}$, różnica $4 - \sqrt{20}$ jest liczbą **ujemną**. Zmieniamy znak całego wyrażenia w środku:
+
+  $\lvert 4 - \sqrt{20} \rvert = -(4 - \sqrt{20}) = \sqrt{20} - 4 = 2\sqrt{5} - 4$.
+
+  (Kontrola: $\sqrt{20} \approx 4{,}47$, więc wynik wynosi około $0{,}47 > 0$.)
+```
+
+```reveal
+title: 'Zadanie 2: Suma dwóch odległości – algebra i geometria w jednym!'
+prompt: 'Oblicz wartość wyrażenia $\lvert \sqrt{10} - 3 \rvert + \lvert \sqrt{10} - 4 \rvert$.'
+hint: 'Porównaj $\sqrt{10}$ z liczbami $3 = \sqrt{9}$ oraz $4 = \sqrt{16}$. Zastanów się też, co ta suma oznacza na osi liczbowej!'
+answer: |
+  Ponieważ $\sqrt{9} < \sqrt{10} < \sqrt{16}$, mamy $3 < \sqrt{10} < 4$:
+  - pierwszy środek $\sqrt{10} - 3 > 0$, więc $\lvert \sqrt{10} - 3 \rvert = \sqrt{10} - 3$,
+  - drugi środek $\sqrt{10} - 4 < 0$, więc $\lvert \sqrt{10} - 4 \rvert = 4 - \sqrt{10}$.
+
+  Dodajemy: $(\sqrt{10} - 3) + (4 - \sqrt{10}) = 1$.
+
+  **Bonus geometryczny:** pytaliśmy o sumę odległości punktu $\sqrt{10}$ od punktu $3$ oraz od punktu $4$. Skoro punkt $\sqrt{10}$ leży **pomiędzy** $3$ a $4$, to oba odcinki razem tworzą dokładnie cały odcinek $[3; 4]$ o długości $4 - 3 = 1$!
+```
+
+```reveal
+title: 'Zadanie 3: Opuszczanie modułów dla x z danego przedziału'
+prompt: 'Zapisz wyrażenie $\lvert x - 2 \rvert + \lvert x + 5 \rvert$ bez znaku wartości bezwzględnej, wiedząc, że $x \in (-5; 2)$.'
+hint: 'Wybierz próbną liczbę z przedziału $(-5; 2)$, na przykład $x = 0$, żeby błyskawicznie sprawdzić znak każdego ze środków (albo sprawdź nierówności $-5 < x < 2$).'
+answer: |
+  Skoro $-5 < x < 2$:
+  - $x < 2 \implies x - 2 < 0$, więc $\lvert x - 2 \rvert = -(x - 2) = 2 - x$,
+  - $x > -5 \implies x + 5 > 0$, więc $\lvert x + 5 \rvert = x + 5$.
+
+  Dodajemy oba wyrażenia: $(2 - x) + (x + 5) = 7$.
+
+  Wynik w ogóle nie zależy od $x$! Geometrycznie to suma odległości punktu $x \in (-5; 2)$ od końców odcinka $[-5; 2]$ – zawsze równa całej długości tego odcinka, czyli $2 - (-5) = 7$.
+```
+
+```match
+title: 'Dopasuj wyrażenie do jego sensu geometrycznego lub uproszczonej postaci'
+pairs:
+  - { left: '$\lvert x + 7 \rvert$', right: 'odległość liczby $x$ od liczby $-7$' }
+  - { left: '$\lvert x - 7 \rvert$', right: 'odległość liczby $x$ od liczby $7$' }
+  - { left: '$\lvert \sqrt{7} - 3 \rvert$', right: '$3 - \sqrt{7}$' }
+  - { left: '$\lvert \sqrt{11} - 3 \rvert$', right: '$\sqrt{11} - 3$' }
+  - { left: '$\lvert x \rvert$ dla $x < 0$', right: '$-x$ (liczba dodatnia)' }
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: 'W definicji wartości bezwzględnej dla $x < 0$ piszemy $\lvert x \rvert = -x$. Dlaczego wynik tej gałęzi nie jest liczbą ujemną?'
+    options:
+      - text: 'Bo dla $x < 0$ wartość bezwzględna rzeczywiście bywa ujemna.'
+        feedback: 'Wartość bezwzględna to odległość na osi – nigdy nie jest ujemna!'
+      - text: 'Bo minus przed literą zawsze można pominąć.'
+        feedback: 'Nie wolno pomijać minusa! Dla $x = -5$ samo $x$ to $-5$, dopiero $-x = -(-5) = 5$ daje poprawny wynik.'
+      - text: 'Bo znak minus przed $x$ zmienia znak liczby ujemnej na przeciwny, więc dla $x < 0$ wyrażenie $-x$ jest dodatnie.'
+        correct: true
+      - text: 'Bo $x$ w definicji musi być większe od zera.'
+        feedback: 'W dolnej gałęzi definicji wyraźnie zakładamy $x < 0$, czyli liczby ujemne.'
+    explanation: 'Jeśli $x$ jest ujemne (np. $x = -5$), to liczba przeciwna $-x = -(-5) = 5$ jest dodatnia.'
+  - question: 'Wyrażenie $\lvert x + 4 \rvert$ oznacza na osi liczbowej:'
+    options:
+      - text: 'odległość liczby $x$ od liczby $-4$'
+        correct: true
+      - text: 'odległość liczby $x$ od liczby $4$'
+        feedback: 'Odległość od liczby $4$ zapisujemy jako $\lvert x - 4 \rvert$. Zauważ, że $\lvert x + 4 \rvert = \lvert x - (-4) \rvert$.'
+      - text: 'sumę odległości liczby $x$ od $0$ i od $4$'
+        feedback: 'Tę sumę zapisalibyśmy jako $\lvert x \rvert + \lvert x - 4 \rvert$. Tutaj mamy jedną wartość bezwzględną.'
+      - text: 'odległość liczby $x$ od zera powiększoną o $4$'
+        feedback: 'To byłoby $\lvert x \rvert + 4$, z czwórką poza kreskami wartości bezwzględnej.'
+    explanation: 'Zapisując plus jako podwójny minus, otrzymujemy $\lvert x + 4 \rvert = \lvert x - (-4) \rvert$, czyli odległość punktu $x$ od $-4$.'
+  - question: 'Która z poniższych liczb jest równa $\lvert 2 - \sqrt{6} \rvert$?'
+    options:
+      - text: '$2 - \sqrt{6}$'
+        feedback: 'Sprawdź znak! Skoro $2 = \sqrt{4} < \sqrt{6}$, to $2 - \sqrt{6} < 0$, więc trzeba zmienić znak całego wyrażenia.'
+      - text: '$\sqrt{6} - 2$'
+        correct: true
+      - text: '$2 + \sqrt{6}$'
+        feedback: 'Wartość bezwzględna nie zamienia minusa między składnikami na plus – zmienia znak **całego** wyrażenia: $-(2 - \sqrt{6}) = \sqrt{6} - 2$.'
+      - text: '$-2 - \sqrt{6}$'
+        feedback: 'To liczba ujemna, a wartość bezwzględna jest zawsze nieujemna.'
+    explanation: 'Ponieważ $2 = \sqrt{4} < \sqrt{6}$, środek jest ujemny: $\lvert 2 - \sqrt{6} \rvert = -(2 - \sqrt{6}) = \sqrt{6} - 2$.'
+  - question: 'Ile wynosi wartość wyrażenia $\lvert \sqrt{3} - 2 \rvert + \lvert \sqrt{3} - 1 \rvert$?'
+    options:
+      - text: '$2\sqrt{3} - 3$'
+        feedback: 'Zwróć uwagę na pierwszy moduł: $\sqrt{3} \approx 1{,}73 < 2$, więc $\sqrt{3} - 2$ jest ujemne i musi zmienić znak na $2 - \sqrt{3}$.'
+      - text: '$3 - 2\sqrt{3}$'
+        feedback: 'W drugim module $\sqrt{3} > 1$, więc $\lvert \sqrt{3} - 1 \rvert = \sqrt{3} - 1$ bez zmiany znaku.'
+      - text: '$3$'
+        feedback: 'Dodaj uważnie: $(2 - \sqrt{3}) + (\sqrt{3} - 1) = 2 - 1 = 1$.'
+      - text: '$1$'
+        correct: true
+    explanation: 'Mamy $1 < \sqrt{3} < 2$, stąd $\lvert \sqrt{3} - 2 \rvert = 2 - \sqrt{3}$ oraz $\lvert \sqrt{3} - 1 \rvert = \sqrt{3} - 1$. Ich suma to $(2 - \sqrt{3}) + (\sqrt{3} - 1) = 1$ (czyli długość odcinka $[1; 2]$).'
+```
+
+## Podsumowanie
+
+- **Geometrycznie** wartość bezwzględna $\lvert x - a \rvert$ to dokładnie **odległość między liczbą $x$ a liczbą $a$** na osi liczbowej (dla $a = 0$ dostajemy $\lvert x \rvert$ – odległość od zera).
+- **W definicji przedziałowej** zapis $\lvert x \rvert = -x$ dla $x < 0$ nie oznacza liczby ujemnej, lecz **zmianę znaku liczby już ujemnej** na przeciwny (np. dla $x = -5$ mamy $-x = -(-5) = 5$).
+- Widząc plus wewnątrz kresek, zawsze zamień go na podwójny minus: $\lvert x + c \rvert = \lvert x - (-c) \rvert$, czyli odległość od liczby ujemnej $-c$.
+- Aby bezbłędnie opuścić wartość bezwzględną z wyrażenia (np. $\lvert \sqrt{5} - 3 \rvert$), **najpierw zbadaj znak środka**: jeśli środek jest nieujemny, zostawiasz go bez zmian; jeśli jest ujemny, zmieniasz znak każdego składnika.
+- Dla każdej liczby rzeczywistej zachodzi $\sqrt{a^2} = \lvert a \rvert$, a pojedyncza wartość bezwzględna nigdy nie daje wyniku ujemnego.

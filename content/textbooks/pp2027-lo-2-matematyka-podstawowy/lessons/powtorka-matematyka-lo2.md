@@ -1,0 +1,246 @@
+---
+title: "Powtórka i sprawdzian: logarytmy, wartość bezwzględna, wielomiany i funkcja kwadratowa"
+requirements: ["I.4", "I.6", "I.7", "II.7", "II.8", "III.3", "III.6"]
+minutes: 45
+status: szkic
+goals:
+  - zbierzesz w jedną spójną mapę wszystkie kluczowe wzory i metody rozwiązywania zadań z przedziałów, wartości bezwzględnej, logarytmów, wielomianów, równań wymiernych, przesunięć wykresów i funkcji kwadratowej,
+  - rozpoznasz bez pudła najczęstsze pułapki rachunkowe i dziedzinowe przed sprawdzianem,
+  - przećwiczysz pięć przekrojowych zadań łączących różne działy matematyki klasy II,
+  - sprawdzisz swoją gotowość w krótkim teście kontrolnym obejmującym wszystkie główne tematy roku.
+keywords: [powtórka, przedziały liczbowe, wartość bezwzględna, prawa logarytmów, równania wielomianowe, równania wymierne, przesunięcie wykresu, funkcja kwadratowa]
+---
+
+## Cztery filary matematyki klasy II w jednym miejscu
+
+Cały materiał klasy II układa się w cztery ściśle połączone filary, które razem tworzą potężny zestaw narzędzi do opisu liczb, równań i wykresów:
+
+1. **Oś liczbowa i wykładniki:** działania na przedziałach, geometryczne czytanie wartości bezwzględnej jako odległości oraz prawa działań na logarytmach.
+2. **Algebra równań:** rozkład wielomianów na czynniki oraz równania wymierne, w których żelazną tarczą jest dziedzina.
+3. **Geometria wykresów:** przesuwanie dowolnego wykresu o wektor $[a, b]$ bez mylenia znaku przy $x$.
+4. **Król modeli – funkcja kwadratowa:** trzy postacie wzoru, wierzchołek i symetria, nierówności z rysunku paraboli oraz optymalizacja.
+
+Zamiast wkuwać luźne wzory, spójrz na całą mapę od strony intuicji i najgroźniejszych pułapek.
+
+## Mapa wzorów, intuicji i pułapek klasy II
+
+| Dział | Kluczowe wzory i reguły | Na chłopski rozum | Najczęstsza pułapka! |
+| :--- | :--- | :--- | :--- |
+| **Przedziały** | $A \cup B$ (suma), $A \cap B$ (część wspólna), $A \setminus B$ (różnica) | Rysuj oba zbiory na jednej osi na dwóch piętrach. | Jeśli koniec zbioru $B$ wpada do $A$, to w różnicy $A \setminus B$ jego nawias się odwraca: koniec domknięty w $B$ znika (staje się otwarty), a otwarty w $B$ zostaje (staje się domknięty)! |
+| **Wartość bezwzględna** | $\lvert x - a \rvert = r$, $\lvert x - a \rvert < r$, $\lvert x - a \rvert \ge r$ | $\lvert x - a \rvert$ to **odległość** punktu $x$ od punktu startowego $a$ na osi. | W zapisie $\lvert x + 3 \rvert$ punktem startowym jest $a = -3$ (bo $x + 3 = x - (-3)$), a nie $+3$! |
+| **Prawa logarytmów** | $\log_a(xy) = \log_a x + \log_a y$, $\log_a\frac{x}{y} = \log_a x - \log_a y$, $\log_a(x^k) = k\log_a x$ (dla $a > 0$, $a \neq 1$, $x, y > 0$) | Logarytm to **wykładnik potęgi** – zamienia mnożenie liczb na dodawanie wykładników. | $\log_a(x + y) \neq \log_a x + \log_a y$! Pilnuj założeń ($x, y > 0$) i nie łącz logarytmów o różnych podstawach! |
+| **Równania wielomianowe** | $W(x) = 0$ w postaci iloczynowej; $x^2 - a = 0$ vs $x^3 - b = 0$ | Iloczyn jest zerem, gdy którykolwiek czynnik jest zerem. | Gubienie $x = 0$ po wyłączeniu $x$ oraz mylenie $x^2 = -4$ (brak) z $x^3 = -8$ ($x = -2$)! |
+| **Równania wymierne** | $\frac{W_1(x)}{V_1(x)} = \frac{W_2(x)}{V_2(x)}$ | Najpierw wyklucz zera z mianowników, potem mnóż na krzyż. | Zapomnienie o sprawdzeniu, czy obliczone $x$ należy do dziedziny (pierwiastek obcy!). |
+| **Przesuwanie wykresu** | $g(x) = f(x - a) + b$, wektor $\vec{u} = [a, b]$ | Poza nawiasem ($+b$) zgodnie ze znakiem (pion); w nawiasie ($x - a$) odwrotnie do znaku (poziom). | Mylenie kierunku przesunięcia poziomego oraz przesuwanie miejsc zerowych przy ruchu w pionie. |
+| **Funkcja kwadratowa** | Ogólna $ax^2 + bx + c$, kanoniczna $a(x - p)^2 + q$, iloczynowa $a(x - x_1)(x - x_2)$ | $p = -\frac{b}{2a} = \frac{x_1 + x_2}{2}$, $q = f(p)$; nierówności czytaj zawsze ze szkicu paraboli. | Gubi się $a$ przed nawiasem; bierze się $q$ na przedziale $[\alpha; \beta]$, gdy $p \notin [\alpha; \beta]$; myli się $\Delta < 0$ z pustym zbiorem w nierówności! |
+
+```callout
+kind: zapamietaj
+title: Pięć czerwonych lampek na sprawdzianie
+text: |
+  Zanim oddasz kartkę, przeleć wzrokiem pięć miejsc, w których najłatwiej stracić punkty mimo dobrej wiedzy:
+  1. **Ułamek z $x$ w mianowniku?** Zapisz dziedzinę w pierwszej linijce rozwiązania i wróć do niej na samym końcu!
+  2. **Nierówność kwadratowa?** Narysuj oś $OX$, parabolę i sprawdź kółka (otwarte vs zamalowane) oraz czy przy $\Delta \le 0$ nie umknął punkt styczności lub cała prosta $\mathbb{R}$!
+  3. **Minimum / maksimum na przedziale domkniętym lub w optymalizacji?** Sprawdź jawnie, czy $p$ wpada do dziedziny!
+  4. **Zamiana postaci funkcji kwadratowej?** Sprawdź, czy współczynnik $a$ stoi przed nawiasem!
+  5. **Wartość bezwzględna lub przesunięcie wykresu?** Zawsze zamieniaj $+3$ w myśli na $-(-3)$!
+```
+
+```steps
+title: Strategia 4 kroków na trudne zadanie sprawdzianowe
+steps:
+  - icon: '1'
+    title: Rozpoznaj rodzaj narzędzia, zanim zaczniesz liczyć
+    text: 'Zobacz, co masz w treści: mianownik z $x$ → najpierw dziedzina; wartość bezwzględna $\lvert x - a \rvert$ → oś liczbowa; wierzchołek paraboli → postać kanoniczna; iloczyn wielomianów równy zero → przyrównaj każdy czynnik do zera.'
+  - icon: '2'
+    title: Zadbaj o czystą formę wejściową
+    text: 'W nierówności kwadratowej zrób zero po prawej stronie. W wyrażeniu logarytmicznym wciągnij liczby sprzed logarytmów do wykładników potęg.'
+  - icon: '3'
+    title: Używaj rysunków pomocniczych
+    text: 'Dwie sekundy na szkic osi liczbowej (przy przedziałach i wartości bezwzględnej) albo szkic paraboli (przy nierównościach i ekstremach) eliminują większość błędów znakowych.'
+  - icon: '4'
+    title: Zrób test kontrolny jednej liczby
+    text: 'W równaniu podstaw wynik do pierwotnego wzoru. W nierówności sprawdź jedną liczbę ze znalezionego przedziału (np. $x = 0$) i jeden kraniec przedziału.'
+done: Strategia sprawdzianowa opanowana!
+```
+
+## Rozgrzewka: trzy postacie paraboli i przesunięcia
+
+```match
+title: Połącz wzór z poprawnym opisem geometrycznym lub przekształceniem
+pairs:
+  - { left: '$f(x) = -2(x + 3)^2 + 5$', right: 'kanoniczna: wierzchołek $W(-3, 5)$, $ZW = (-\infty; 5]$' }
+  - { left: '$f(x) = 3(x - 1)(x + 5)$', right: 'iloczynowa: miejsca zerowe $1$ i $-5$, oś symetrii $x = -2$' }
+  - { left: '$f(x) = x^2 - 4x + 7$', right: 'ogólna: przecięcie z osią $OY$ w $(0, 7)$, ramiona w górę' }
+  - { left: '$g(x) = f(x - 4) + 2$', right: 'wykres $f$ przesunięty o wektor $[4, 2]$ ($4$ w prawo, $2$ w górę)' }
+  - { left: '$g(x) = f(x + 4) - 2$', right: 'wykres $f$ przesunięty o wektor $[-4, -2]$ ($4$ w lewo, $2$ w dół)' }
+  - { left: '$f(x) = 2(x - 3)^2 + 4$', right: 'cała parabola nad osią $OX$ – brak postaci iloczynowej' }
+```
+
+## Pięć przekrojowych zadań do samodzielnego rozwiązania
+
+Rozwiąż każde zadanie najpierw na kartce, a dopiero potem odsłoń podpowiedź lub pełne rozwiązanie.
+
+```reveal
+title: Zadanie 1 – Wartość bezwzględna i działania na przedziałach
+prompt: 'Dane są zbiory $A = \{x \in \mathbb{R} : \lvert x - 2 \rvert \le 3\}$ oraz $B = \{x \in \mathbb{R} : \lvert x + 1 \rvert > 2\}$. Zapisz zbiory $A$ i $B$ za pomocą przedziałów, a następnie wyznacz $A \cap B$ oraz $A \setminus B$.'
+hint: 'Zinterpretuj oba warunki jako odległość na osi liczbowej: w $A$ startujesz z $2$ z promieniem $3$ (do środka), a w $B$ startujesz z $-1$ z promieniem $2$ (na zewnątrz, z kółkami otwartymi). W różnicy $A \setminus B$ zwróć szczególną uwagę na liczbę $1$!'
+answer: |
+  1. **Wyznaczamy zbiór $A$:** $\lvert x - 2 \rvert \le 3$ oznacza liczby odległe od $2$ o co najwyżej $3$ jednostki:
+     od $2 - 3 = -1$ do $2 + 3 = 5$, więc $A = [-1;\; 5]$.
+  2. **Wyznaczamy zbiór $B$:** $\lvert x - (-1) \rvert > 2$ oznacza liczby odległe od $-1$ o więcej niż $2$ jednostki:
+     poniżej $-1 - 2 = -3$ lub powyżej $-1 + 2 = 1$, więc $B = (-\infty; -3) \cup (1; +\infty)$.
+  3. **Część wspólna $A \cap B$:** elementy należące jednocześnie do $[-1; 5]$ oraz do $(-\infty; -3) \cup (1; +\infty)$:
+     $A \cap B = (1;\; 5]$ (liczba $1$ nie należy do $B$, więc nawias przy $1$ jest otwarty).
+  4. **Różnica $A \setminus B$:** ze zbioru $[-1; 5]$ wyrzucamy wszystkie liczby należące do $B$ (czyli przedział $(1; +\infty)$). Ponieważ sama liczba $1$ NIE należy do $B$, nie zostaje wyrzucona!
+     $A \setminus B = [-1;\; 1]$.
+```
+
+```reveal
+title: Zadanie 2 – Wszystkie trzy prawa działań na logarytmach
+prompt: 'Oblicz dokładną wartość wyrażenia $W = \log_3 18 + 2\log_3 \sqrt{6} - \log_3 4$.'
+hint: 'Najpierw użyj prawa logarytmu potęgi, żeby wciągnąć dwójkę sprzed drugiego logarytmu do wykładnika: $2\log_3 \sqrt{6} = \log_3\bigl((\sqrt{6})^2\bigr)$. Potem połącz wszystko w jeden logarytm o podstawie $3$.'
+answer: |
+  Stosujemy kolejno prawo logarytmu potęgi, iloczynu oraz ilorazu (wszystkie logarytmy mają wspólną podstawę $3$):
+  - $2\log_3 \sqrt{6} = \log_3\bigl((\sqrt{6})^2\bigr) = \log_3 6$.
+  - Łączymy dodawanie w mnożenie: $\log_3 18 + \log_3 6 = \log_3(18 \cdot 6) = \log_3 108$.
+  - Łączymy odejmowanie w dzielenie: $\log_3 108 - \log_3 4 = \log_3\left(\frac{108}{4}\right) = \log_3 27$.
+  - Ponieważ $3^3 = 27$, otrzymujemy **$W = 3$**.
+```
+
+```reveal
+title: Zadanie 3 – Równanie wielomianowe i równanie wymierne z pułapką
+prompt: 'Rozwiąż równania: a) $(x^3 - 5x)(x^3 + 8) = 0$, b) $\frac{x + 4}{x - 2} = \frac{3x + 2}{2x - 4}$.'
+hint: 'W podpunkcie a) wyłącz $x$ przed nawias z pierwszego czynnika i pamiętaj, że $x^3 = -8$ ma dokładnie jedno rozwiązanie. W podpunkcie b) zacznij bezwzględnie od dziedziny i na końcu sprawdź, czy nie pojawił się pierwiastek obcy!'
+answer: |
+  **Podpunkt a) $(x^3 - 5x)(x^3 + 8) = 0$:**
+  Wyłączamy $x$ przed pierwszy nawias:
+  $x(x^2 - 5)(x^3 + 8) = 0$.
+  Iloczyn wynosi zero, gdy którykolwiek czynnik wynosi zero:
+  - $x = 0$,
+  - $x^2 - 5 = 0 \iff x^2 = 5 \iff x = -\sqrt{5} \text{ lub } x = \sqrt{5}$,
+  - $x^3 + 8 = 0 \iff x^3 = -8 \iff x = \sqrt[3]{-8} = -2$.
+  **Odpowiedź a):** $x \in \{-\sqrt{5},\; -2,\; 0,\; \sqrt{5}\}$.
+
+  **Podpunkt b) $\frac{x + 4}{x - 2} = \frac{3x + 2}{2x - 4}$:**
+  1. **Dziedzina:** $x - 2 \neq 0$ oraz $2x - 4 \neq 0 \implies x \neq 2$, czyli $D = \mathbb{R} \setminus \{2\}$.
+  2. **Mnożenie na krzyż:**
+     $(x + 4)(2x - 4) = (3x + 2)(x - 2)$,
+     $2x^2 + 4x - 16 = 3x^2 - 4x - 4$,
+     $0 = x^2 - 8x + 12$,
+     $(x - 2)(x - 6) = 0 \implies x = 2 \text{ lub } x = 6$.
+  3. **Kontrola dziedziny:** liczba $x = 2 \notin D$ jest pierwiastkiem obcym – **odrzucamy ją**! Liczba $x = 6 \in D$ spełnia równanie (sprawdzenie: $\frac{10}{4} = \frac{20}{8} = \frac{5}{2}$).
+  *(Ciekawostka: gdyby od razu zauważyć, że $2x - 4 = 2(x - 2)$, i pomnożyć obie strony przez wspólny mianownik $2(x - 2)$, dostalibyśmy od razu równanie liniowe $2(x + 4) = 3x + 2 \implies x = 6$ bez fałszywego kandydata $x = 2$!)*
+  **Odpowiedź b):** $x = 6$.
+```
+
+```reveal
+title: Zadanie 4 – Kompleksowa analiza paraboli i nierówność kwadratowa
+prompt: 'Dana jest funkcja kwadratowa $f(x) = -x^2 + 4x + 5$. a) Zapisz ją w postaci kanonicznej, podaj zbiór wartości i przedziały monotoniczności. b) Rozwiąż nierówność $f(x) \ge 0$. c) Wyznacz najmniejszą i największą wartość funkcji $f$ w przedziale domkniętym $[3; 6]$.'
+hint: 'Oblicz $p = -\frac{b}{2a}$ i $q = f(p)$. W podpunkcie b) narysuj parabolę z ramionami w dół. W podpunkcie c) sprawdź koniecznie, czy $p$ należy do $[3; 6]$!'
+answer: |
+  Mamy $a = -1 < 0$ (ramiona w dół), $b = 4$, $c = 5$.
+
+  **a) Postać kanoniczna i własności:**
+  - $p = -\frac{4}{2 \cdot (-1)} = 2$,
+  - $q = f(2) = -2^2 + 4 \cdot 2 + 5 = -4 + 8 + 5 = 9$.
+  Postać kanoniczna: $f(x) = -(x - 2)^2 + 9$.
+  Zbiór wartości: $ZW = (-\infty; 9]$.
+  Monotoniczność: rosnąca w $(-\infty; 2]$, malejąca w $[2; +\infty)$.
+
+  **b) Nierówność $-x^2 + 4x + 5 \ge 0$:**
+  $\Delta = 4^2 - 4 \cdot (-1) \cdot 5 = 16 + 20 = 36$, $\sqrt{\Delta} = 6$.
+  Miejsca zerowe: $x_1 = \frac{-4 - 6}{-2} = 5$, $x_2 = \frac{-4 + 6}{-2} = -1$.
+  Ramiona skierowane w dół, znak $\ge$ (nad osią lub na osi, kółka zamalowane):
+  $x \in [-1;\; 5]$.
+
+  **c) Ekstrema w przedziale $[3; 6]$:**
+  Sprawdzamy: $p = 2 \notin [3; 6]$! Wierzchołek leży poza przedziałem, więc liczymy wyłącznie końce (na $[3; 6]$ funkcja jest malejąca):
+  - $f(3) = -3^2 + 4 \cdot 3 + 5 = 8$,
+  - $f(6) = -6^2 + 4 \cdot 6 + 5 = -36 + 24 + 5 = -7$.
+  **Odpowiedź c):** $y_{\max} = 8$ (dla $x = 3$) oraz $y_{\min} = -7$ (dla $x = 6$).
+```
+
+```reveal
+title: Zadanie 5 – Optymalizacja przychodu ze sprzedaży deskorolek
+prompt: 'Sklep sportowy sprzedaje deskorolki po $240\text{ zł}$ za sztukę i w tej cenie sprzedaje $60$ sztuk miesięcznie. Z badań wynika, że każda obniżka ceny o $10\text{ zł}$ zwiększa sprzedaż o $5$ sztuk miesięcznie. Jaką cenę należy ustalić, aby miesięczny przychód był największy, i ile wyniesie?'
+hint: 'Oznacz przez $x$ liczbę obniżek o $10\text{ zł}$ ($x \ge 0$). Zapisz cenę jako $240 - 10x$ (musi być dodatnia!), liczbę sztuk jako $60 + 5x$, zbuduj funkcję przychodu $R(x)$ i wyznacz wierzchołek.'
+answer: |
+  Niech $x$ oznacza liczbę obniżek po $10\text{ zł}$.
+  - Nowa cena jednej deskorolki: $240 - 10x$ (zł).
+  - Nowa liczba sprzedanych sztuk: $60 + 5x$.
+  - **Dziedzina praktyczna:** $x \ge 0$ oraz $240 - 10x > 0 \iff x < 24$, czyli $D = [0; 24)$.
+
+  **Funkcja przychodu:**
+  $R(x) = (240 - 10x)(60 + 5x) = 14\,400 + 1\,200x - 600x - 50x^2 = -50x^2 + 600x + 14\,400$.
+
+  Ponieważ $a = -50 < 0$, funkcja ma maksimum w wierzchołku:
+  $p = -\frac{600}{2 \cdot (-50)} = \frac{600}{100} = 6$.
+
+  Liczba $6$ należy do dziedziny $[0; 24)$ i jest całkowita:
+  - optymalna cena: $240 - 10 \cdot 6 = 180\text{ zł}$,
+  - liczba sprzedanych sztuk: $60 + 5 \cdot 6 = 90$ sztuk,
+  - maksymalny przychód: $R(6) = 180 \cdot 90 = 16\,200\text{ zł}$.
+```
+
+## Sprawdź się – test końcowy klasy II
+
+```quiz
+title: Przekrojowy sprawdzian wiedzy z klasy II
+questions:
+  - question: 'Ile wynosi dokładna wartość wyrażenia $\log_2 24 - \log_2 3 + \log_2 4$?'
+    options:
+      - text: '$3$'
+        feedback: 'Liczba $3$ to wartość samej różnicy $\log_2 24 - \log_2 3 = \log_2 8 = 3$, ale trzeba jeszcze dodać $\log_2 4 = 2$!'
+      - text: '$4$'
+        feedback: 'Policz krok po kroku: $\log_2\frac{24}{3} = \log_2 8 = 3$ oraz $\log_2 4 = 2$, a $3 + 2 = 5$.'
+      - text: '$5$'
+        correct: true
+      - text: '$8$'
+        feedback: 'Uwaga: $\log_2 8$ to wykładnik potęgi dwójki dającej $8$, czyli $3$, a nie samo $8$.'
+    explanation: 'Korzystając ze wzorów na logarytm ilorazu i iloczynu: $\log_2\left(\frac{24}{3} \cdot 4\right) = \log_2(8 \cdot 4) = \log_2 32 = 5$, ponieważ $2^5 = 32$.'
+
+  - question: 'Niech $A$ będzie zbiorem rozwiązań nierówności $\lvert x + 3 \rvert < 5$. Który przedział jest równy różnicy $A \setminus [0; +\infty)$?'
+    options:
+      - text: '$(-8;\; 0]$'
+        feedback: 'Uwaga na koniec $0$! Liczba $0$ NALEŻY do odejmowanego przedziału $[0; +\infty)$, więc zostaje wyrzucona – przy zerze musi być nawias otwarty.'
+      - text: '$(-8;\; 0)$'
+        correct: true
+      - text: '$(-2;\; 0)$'
+        feedback: 'Sprawdź punkt startowy w $\lvert x + 3 \rvert = \lvert x - (-3) \rvert$: środek to $-3$, nie $+3$! Stąd $A = (-3 - 5;\; -3 + 5) = (-8; 2)$.'
+      - text: '$[-8;\; 0)$'
+        feedback: 'Nierówność $\lvert x + 3 \rvert < 5$ jest ostra, więc $-8$ nie należy już do samego zbioru $A$.'
+    explanation: 'Z nierówności $\lvert x - (-3) \rvert < 5$ dostajemy $A = (-8; 2)$. Odejmując $[0; +\infty)$, usuwamy z $A$ zero oraz wszystkie liczby dodatnie, więc zostaje przedział otwarty $(-8; 0)$.'
+
+  - question: 'Ile rozwiązań w zbiorze liczb rzeczywistych ma równanie $(x^2 + 4)(x^3 - 27) = 0$?'
+    options:
+      - text: 'Dokładnie $3$'
+        feedback: 'Sprawdź pierwszy czynnik: równanie $x^2 + 4 = 0 \iff x^2 = -4$ NIE ma rozwiązań rzeczywistych (kwadrat liczby rzeczywistej nigdy nie jest ujemny)!'
+      - text: 'Dokładnie $2$'
+        feedback: 'Równanie $x^3 = 27$ ma dokładnie JEDNO rozwiązanie rzeczywiste ($x = 3$, bo $(-3)^3 = -27 \neq 27$), a $x^2 + 4 = 0$ nie ma żadnego.'
+      - text: 'Zero (brak rozwiązań)'
+        feedback: 'Pierwszy czynnik się nie zeruje, ale iloczyn wynosi zero już wtedy, gdy wyzeruje się DRUGI czynnik: $x^3 - 27 = 0 \implies x = 3$.'
+      - text: 'Dokładnie $1$'
+        correct: true
+    explanation: 'Iloczyn jest zerem, gdy $x^2 + 4 = 0$ (brak rozwiązań w $\mathbb{R}$, bo $x^2 \ge 0$) lub $x^3 - 27 = 0 \iff x^3 = 27 \iff x = 3$. Jedynym rozwiązaniem jest $x = 3$.'
+
+  - question: 'Wykres funkcji $f(x) = -2(x - 1)^2 + 3$ przesunięto o wektor $\vec{u} = [-3, 2]$, otrzymując wykres funkcji $g$. Jaki jest zbiór wartości funkcji $g$ i równanie jej osi symetrii?'
+    options:
+      - text: '$ZW_g = (-\infty; 5]$, oś symetrii $x = 4$'
+        feedback: 'Pierwsza współrzędna wektora to $-3$ (przesunięcie w LEWO), więc wierzchołek przechodzi z $x = 1$ na $1 + (-3) = -2$, nie na $4$.'
+      - text: '$ZW_g = (-\infty; 5]$, oś symetrii $x = -2$'
+        correct: true
+      - text: '$ZW_g = [5; +\infty)$, oś symetrii $x = -2$'
+        feedback: 'Przesunięcie nie odwraca ramion paraboli! Współczynnik $a = -2 < 0$, więc ramiona nadal idą w dół i $5$ jest wartością największą.'
+      - text: '$ZW_g = (-\infty; 1]$, oś symetrii $x = -2$'
+        feedback: 'Druga współrzędna wektora to $+2$ (w GÓRĘ), więc wierzchołek podnosi się z wysokości $3$ na $3 + 2 = 5$.'
+    explanation: 'Funkcja $f$ ma $a = -2 < 0$ i wierzchołek $W_f(1, 3)$. Po przesunięciu o wektor $\vec{u} = [-3, 2]$ nowy wierzchołek trafia do $W_g(1 - 3,\; 3 + 2) = W_g(-2, 5)$. Oś symetrii to $x = -2$, a przy ramionach w dół zbiór wartości to $ZW_g = (-\infty; 5]$.'
+```
+
+## Podsumowanie
+
+- **Myśl obrazem, nie samymi regułkami:** przedziały i $\lvert x - a \rvert$ rysuj na osi liczbowej, przesunięcia wykresów sprawdzaj na jednym punkcie kontrolnym, a nierówności kwadratowe czytaj zawsze ze szkicu paraboli.
+- **Dziedzina idzie na pierwszy ogień:** w każdym równaniu wymiernym, przy sprawdzaniu wykresu w aplikacji cyfrowej i w zadaniach optymalizacyjnych zawsze zaczynaj od wyznaczenia dozwolonych $x$ i wracaj do nich na końcu.
+- **Logarytmy to język wykładników:** pilnuj wspólnej podstawy, wciągaj współczynniki w potęgi i pamiętaj, że suma logarytmów to logarytm iloczynu (nigdy sumy!).
+- **Parabola w trzech odsłonach:** wybieraj świadomie postać ogólną, kanoniczną albo iloczynową w zależności od danych i nie gub współczynnika $a$.
+- **Wierzchołek na cenzurowanym:** w zadaniach o wartość największą i najmniejszą na przedziale domkniętym oraz w optymalizacji zawsze sprawdzaj, czy $p$ mieści się w dziedzinie zadania!

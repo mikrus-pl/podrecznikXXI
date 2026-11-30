@@ -1,0 +1,227 @@
+{
+  "id": "pp2027-lo-2-matematyka-podstawowy",
+  "versionId": "pp2027",
+  "school": "lo",
+  "grade": 2,
+  "subjectId": "matematyka",
+  "level": "podstawowy",
+  "variant": null,
+  "title": "Matematyka",
+  "subtitle": "Klasa II liceum – zakres podstawowy, podstawa 2027",
+  "version": "1.0.0",
+  "status": "w-budowie",
+  "updated": "2026-11-30",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Kompletny podręcznik matematyki dla klasy II liceum w zakresie podstawowym (4 rozdziały, 14 lekcji): działania na przedziałach, wartość bezwzględna w interpretacji geometrycznej, prawa logarytmów, wielomiany i równania wymierne, przesuwanie wykresów oraz pełna teoria i zastosowania funkcji kwadratowej.",
+  "chapters": [
+    {
+      "id": "przedzialy-wartosc-bezwzgledna-logarytmy",
+      "title": "Przedziały, wartość bezwzględna i prawa logarytmów",
+      "summary": "Operacje na przedziałach, geometryczny sens wartości bezwzględnej w równaniach i nierównościach oraz prawa działań na logarytmach.",
+      "sections": [
+        "I"
+      ],
+      "lessons": [
+        {
+          "id": "dzialania-na-przedzialach",
+          "title": "Suma, część wspólna i różnica przedziałów na osi liczbowej",
+          "summary": "Jak bezbłędnie wyznaczać sumę, iloczyn i różnicę przedziałów z uwzględnieniem końców otwartych i domkniętych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.6"
+          ]
+        },
+        {
+          "id": "wartosc-bezwzgledna-jako-odleglosc",
+          "title": "Wartość bezwzględna bez strachu: dlaczego |x − a| to po prostu odległość na osi?",
+          "summary": "Intuicyjna i formalna definicja wartości bezwzględnej, obliczanie wartości wyrażeń oraz geometryczny sens wyrażenia |x − a|.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.7"
+          ]
+        },
+        {
+          "id": "rownania-i-nierownosci-z-wartoscia-bezwzgledna",
+          "title": "Równania i nierówności typu |x − a| = r, < r oraz ≥ r metodą geometryczną",
+          "summary": "Szybkie i zrozumiałe rozwiązywanie równań oraz nierówności z wartością bezwzględną przez zaznaczanie punktu startowego i promienia na osi liczbowej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.7"
+          ]
+        },
+        {
+          "id": "prawa-dzialan-na-logarytmach",
+          "title": "Logarytm iloczynu, ilorazu i potęgi: jak logarytm zamienia mnożenie w dodawanie?",
+          "summary": "Wyprowadzenie i stosowanie trzech wzorów logarytmicznych z praw potęgowania oraz unikanie najczęstszych pułapek rachunkowych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wielomiany-i-rownania-wymierne",
+      "title": "Wielomiany i równania wymierne",
+      "summary": "Dodawanie, odejmowanie i mnożenie wielomianów, równania wielomianowe w postaci iloczynowej oraz równania wymierne z dziedziną.",
+      "sections": [
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "dzialania-na-wielomianach",
+          "title": "Dodawanie, odejmowanie i mnożenie wielomianów jednej i wielu zmiennych",
+          "summary": "Stopień wielomianu, porządkowanie wyrazów podobnych, mnożenie wielomianów bez gubienia znaków oraz rola wielomianów w modelowaniu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.3"
+          ]
+        },
+        {
+          "id": "rownania-wielomianowe-w-postaci-iloczynowej",
+          "title": "Równania wielomianowe: kiedy iloczyn jest równy zero, wyłączanie jednomianu oraz x² − a i x³ − b",
+          "summary": "Rozwiązywanie równań W(x) = 0 przez rozkład na czynniki, wyłączanie jednomianu oraz rozpoznawanie, kiedy x² − a ma rozwiązania, a x³ − b zawsze ma jedno.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.7"
+          ]
+        },
+        {
+          "id": "rownania-wymierne-i-dziedzina",
+          "title": "Równania wymierne: najpierw dziedzina, potem mnożenie na krzyż i sprawdzenie",
+          "summary": "Dlaczego nie wolno dzielić przez zero, jak wyznaczać dziedzinę równań ułamkowych i jak odrzucać pierwiastki obce.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funkcja-kwadratowa-i-przesuniecia",
+      "title": "Funkcja kwadratowa i przesuwanie wykresów",
+      "summary": "Przesunięcia wykresu y = f(x − a) + b, trzy postacie wzoru funkcji kwadratowej, własności paraboli, nierówności kwadratowe i optymalizacja.",
+      "sections": [
+        "III"
+      ],
+      "lessons": [
+        {
+          "id": "przesuwanie-wykresu-funkcji",
+          "title": "Przesuwanie wykresów y = f(x − a) + b: dlaczego minus przy x przesuwa w PRAWO?",
+          "summary": "Intuicyjne wyjaśnienie przesunięć poziomych i pionowych wykresu dowolnej funkcji oraz wpływ przesunięcia na dziedzinę i zbiór wartości.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.6"
+          ]
+        },
+        {
+          "id": "funkcja-kwadratowa-trzy-postacie-paraboli",
+          "title": "Funkcja kwadratowa: postać ogólna, kanoniczna i iloczynowa – trzy okulary na tę samą parabolę",
+          "summary": "Co każda z trzech postaci mówi o wykresie na pierwszy rzut oka i jak sprawnie przechodzić między nimi.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.3"
+          ]
+        },
+        {
+          "id": "wlasnosci-funkcji-kwadratowej-z-wykresu-i-wzoru",
+          "title": "Wierzchołek, oś symetrii, zbiór wartości i monotoniczność paraboli",
+          "summary": "Wyznaczanie wierzchołka W(p, q), największej i najmniejszej wartości funkcji w przedziale domkniętym oraz czytanie własności z wykresu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.3"
+          ]
+        },
+        {
+          "id": "nierownosci-kwadratowe",
+          "title": "Nierówności kwadratowe: dlaczego rysunek paraboli bije na głowę zgadywanie znaków?",
+          "summary": "Czterokrokowy schemat rozwiązywania nierówności kwadratowych wraz z przypadkami szczególnymi Δ = 0 i Δ < 0.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.3"
+          ]
+        },
+        {
+          "id": "optymalizacja-z-funkcja-kwadratowa",
+          "title": "Zadania optymalizacyjne: jak znaleźć największe pole działki albo największy zysk?",
+          "summary": "Modelowanie zagadnień optymalizacyjnych funkcją kwadratową, pilnowanie dziedziny praktycznej i znajdowanie ekstremum w wierzchołku lub na krańcu przedziału.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.3",
+            "VI.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narzedzia-i-powtorka-mat-lo2",
+      "title": "Narzędzia cyfrowe, weryfikacja danych i powtórka",
+      "summary": "Eksploracja wykresów w aplikacjach matematycznych, krytyczna analiza danych z mediów oraz powtórka materiału klasy II.",
+      "sections": [
+        "VI",
+        "S1",
+        "I",
+        "II",
+        "III"
+      ],
+      "lessons": [
+        {
+          "id": "eksploracja-wykresow-i-danych-w-sieci",
+          "title": "Wykresy w GeoGebrze i Desmosie oraz demaskowanie matematycznych manipulacji w mediach",
+          "summary": "Jak za pomocą suwaków w aplikacjach cyfrowych badać parametry funkcji oraz jak wykrywać błędy i zmanipulowane wykresy w internecie.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.3",
+            "S1.1",
+            "S1.2"
+          ]
+        },
+        {
+          "id": "powtorka-matematyka-lo2",
+          "title": "Powtórka i sprawdzian: logarytmy, wartość bezwzględna, wielomiany i funkcja kwadratowa",
+          "summary": "Kompleksowa powtórka działów klasy II ze zbiorem zadań przekrojowych i quizem kontrolnym.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.4",
+            "I.6",
+            "I.7",
+            "II.7",
+            "II.8",
+            "III.3",
+            "III.6"
+          ]
+        }
+      ]
+    }
+  ]
+}

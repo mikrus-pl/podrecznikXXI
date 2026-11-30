@@ -1,0 +1,248 @@
+---
+title: "Wykresy w GeoGebrze i Desmosie oraz demaskowanie matematycznych manipulacji w mediach"
+requirements: ["VI.3", "S1.1", "S1.2"]
+minutes: 45
+status: szkic
+goals:
+  - wykorzystasz suwaki w GeoGebrze lub Desmosie do samodzielnego badania wpływu parametrów $a, b, c, p, q$ na wykres paraboli,
+  - sprawdzisz graficznie rozwiązania równań (w tym równań wymiernych) jako punkty przecięcia dwóch wykresów,
+  - wskażesz realne ograniczenia aplikacji matematycznych (zaokrąglenia, dziury w dziedzinie, dobór skali widoku),
+  - rozpoznasz i zdemaskujesz najczęstsze manipulacje wykresami i liczbami w mediach (ucięta oś, manipulacja skalą, procenty a punkty procentowe, średnia bez mediany).
+keywords: [GeoGebra, Desmos, suwaki parametrów, graficzne rozwiązywanie równań, dziura w dziedzinie, manipulacje na wykresach, punkty procentowe, mediana]
+---
+
+## Czy komputer i wykres z wiadomości zawsze mówią prawdę?
+
+W dzisiejszym świecie z wykresami spotykasz się codziennie – nie tylko na matematyce, ale w wiadomościach, mediach społecznościowych, reklamach banków czy raportach sportowych. Z drugiej strony masz w kieszeni darmowe narzędzia o ogromnej mocy – takie jak **GeoGebra** i **Desmos** – które w ułamku sekundy narysują dowolną funkcję i wyznaczą punkty przecięcia.
+
+Tu jednak kryje się ważna lekcja dojrzałości matematycznej: **narzędzie cyfrowe jest znakomitym wsparciem, ale nie zastąpi myślenia**, a **ładny wykres w internecie potrafi legalnie wprowadzić w błąd**. W tej lekcji projektowej połączysz dwa zadania detektywistyczne: najpierw poeksperymentujesz z wykresami w aplikacji, a potem prześwietlisz sztuczki stosowane w mediach.
+
+## Część A – Laboratorium wykresów w GeoGebrze i Desmosie
+
+### Eksperyment 1: Suwaki i „żywa” parabola
+
+Otwórz darmowy kalkulator graficzny **Desmos** (`desmos.com/calculator`) lub **GeoGebra** (`geogebra.org/calculator`). Zamiast rysować pojedyncze, sztywne parabole, wpisz wzory z literami – aplikacja sama zaproponuje dodanie **suwaków** (*sliders*):
+
+1. Wpisz postać kanoniczną: `g(x) = a*(x - p)^2 + q` i dodaj suwaki dla `a`, `p`, `q`.
+   - Przesuwaj **suwak $p$**: zauważysz, że parabola sunie sztywno w poziomie, a wierzchołek zawsze ma pierwszą współrzędną równą $p$.
+   - Przesuwaj **suwak $q$**: parabola jedzie wyłącznie w górę i w dół.
+   - Przesuwaj **suwak $a$**: przy rosnącym $\lvert a \rvert$ ramiona zwężają się do środka; gdy $a$ przechodzi przez zero na liczby ujemne, parabola wywija się do góry nogami. Zatrzymaj suwak dokładnie na **$a = 0$** – co widzisz? Parabola spłaszcza się w poziomą prostą $y = q$, bo wyraz kwadratowy zniknął!
+2. Teraz ukryj $g(x)$ i wpisz postać ogólną: `f(x) = a*x^2 + b*x + c` z suwakami `a`, `b`, `c` (ustaw np. `a = 1`, `c = 2`).
+   - Zobacz, co robi **suwak $c$**: przesuwa parabolę w pionie, bo punkt $(0, c)$ zawsze leży na osi $OY$.
+   - A teraz najciekawsza obserwacja – poruszaj samym **suwakiem $b$** (przy stałych $a$ i $c$)! Wierzchołek wcale nie przesuwa się poziomo – kreśli w powietrzu **łuk odwróconej paraboli**!
+
+```callout
+kind: ciekawostka
+title: Dlaczego suwak b przesuwa wierzchołek po odwróconej paraboli?
+text: 'Możesz to od razu udowodnić algebrą! Skoro $p = -\frac{b}{2a}$, to $b = -2ap$. Podstawmy to do wzoru na $q = f(p) = ap^2 + bp + c$: dostajemy $q = ap^2 + (-2ap)p + c = -ap^2 + c$. Przy stałych $a$ i $c$ punkt wierzchołka $(p, q)$ spełnia równanie $y = -ax^2 + c$ – czyli podróżuje po dokładnym odbiciu paraboli $y = ax^2 + c$ względem poziomej prostej $y = c$ (identyczna szerokość ramion, ale odwróconych w przeciwną stronę i ze wspólnym wierzchołkiem $(0, c)$)! Wpisz w Desmosie dodatkowo `y = -a*x^2 + c` i obserwuj, jak wierzchołek jedzie idealnie po tym torze.'
+```
+
+### Eksperyment 2: Sprawdzanie równań przez przecięcie dwóch wykresów
+
+Masz trudne równanie – na przykład równanie wymierne $\frac{2x + 1}{x - 1} = 3$ – i chcesz błyskawicznie sprawdzić swoje obliczenia? Każde równanie postaci $L(x) = P(x)$ możesz zobaczyć jako **spotkanie dwóch wykresów**: $y = L(x)$ oraz $y = P(x)$.
+
+1. Wpisz w pierwszym wierszu `y = (2x + 1)/(x - 1)`.
+2. Wpisz w drugim wierszu `y = 3`.
+3. Kliknij szary punkt przecięcia obu wykresów – aplikacja wyświetli $(4, 3)$. Pierwsza współrzędna tego punktu to szukane rozwiązanie: **$x = 4$**!
+
+Sprawdźmy algebraicznie: dziedzina $x \neq 1$; mnożymy przez $x - 1$: $2x + 1 = 3(x - 1) = 3x - 3 \implies x = 4 \in D$. Zgadza się co do joty!
+
+### Głębokie dlaczego: gdzie kalkulator graficzny może Cię oszukać?
+
+Mimo swojej szybkości komputer nie „rozumie” matematyki – wykonuje tylko obliczenia na skończonej siatce pikseli i z ograniczoną liczbą cyfr. Zawsze uważaj na **trzy pułapki narzędzi cyfrowych**:
+
+| Ograniczenie narzędzia | Konkretny przykład | Jak się obronić? |
+| :--- | :--- | :--- |
+| **Zaokrąglenia zamiast dokładnych liczb** | Dla $x^2 - 2 = 0$ wykres pokazuje $x \approx 1{,}414$, choć dokładna liczba to $\sqrt{2}$ (a $1{,}414^2 = 1{,}999396 \neq 2$). | Traktuj wykres jako sprawdzenie przybliżenia; dokładny wynik (ułamek, pierwiastek) wyznaczaj algebraicznie. |
+| **Niewidzialne dziury w dziedzinie** | Wpisz `h(x) = (x^2 - 4)/(x - 2)`. Ekran rysuje ciągłą prostą $y = x + 2$ – brakujący punkt dla $x = 2$ ma szerokość $0$ pikseli, więc go nie widać! | **Zawsze** ręcznie wyznaczaj dziedzinę przed patrzeniem na wykres (mianownik $\neq 0$). |
+| **Złe okno widoku (zoom)** | Miejsca zerowe paraboli leżą np. w $x = 80$ i $x = 82$, a na domyślnym ekranie $[-10; 10]$ wykres w ogóle się nie pojawia. | Policz orientacyjnie wierzchołek $p = -\frac{b}{2a}$ i dopasuj skalę obu osi. |
+
+## Część B – Demaskowanie matematycznych manipulacji w mediach
+
+Dlaczego nasz mózg tak łatwo daje się zwieść nagłówkom i kolorowym grafikom? Ponieważ układ wzrokowy w ułamku sekundy ocenia **wysokość słupków** i **stromość wykresu**, zanim świadomie przeczytasz liczby na osiach. Zobacz cztery najczęstsze chwyty, które codziennie przewijają się przez media i internet.
+
+### Chwyt 1: Ucięta oś pionowa (sztuczne powiększenie różnicy)
+
+Wyobraź sobie, że zdawalność egzaminu w pewnym mieście wzrosła z $96\%$ do $98\%$. Zmiana jest niewielka (o $2$ punkty procentowe). Zobacz jednak, jak kompletnie inaczej wygląda ta sama para liczb, gdy autor grafiki utnie oś pionową na poziomie $95\%$:
+
+```text
+  WYKRES ZMANIPULOWANY (os od 95%)          WYKRES UCZCIWY (os od 0%)
+  98% |            #####                    100% |  #####     #####
+  97% |            #####                     75% |  #####     #####
+  96% |   #####    #####                     50% |  #####     #####
+  95% +--------------------                  25% |  #####     #####
+          2025     2026                       0% +--------------------
+      (slupek 3x wyzszy!)                           2025      2026
+                                                 (prawie identyczne!)
+```
+
+Po lewej stronie słupek dla 2026 roku ma wysokość $98 - 95 = 3$ działki, a dla 2025 roku $96 - 95 = 1$ działkę – wygląda więc jak **trzykrotny skok**! Na uczciwej osi zaczynającej się od $0\%$ widać od razu, że oba słupki są niemal równe.
+
+```callout
+kind: uwaga
+title: Złota zasada audytu wykresów słupkowych
+text: 'Na **wykresie słupkowym** oś wartości MUSI zaczynać się od zera! Tylko wtedy stosunek wysokości słupków odpowiada stosunkowi prawdziwych wartości. Jeśli na wykresie słupkowym na dole osi widzisz np. $95\%$ albo $1\,000\text{ zł}$ zamiast $0$, wykres optycznie wyolbrzymia różnicę.'
+```
+
+### Chwyt 2: Manipulacja skalą osi i wycinanie wygodnego okresu
+
+Nawet jeśli oś pionowa zaczyna się od zera, można zniekształcić wrażenie na dwa sposoby:
+- **Nierówne odstępy na osi czasu:** postawienie obok siebie w równych odległościach lat `2015`, `2020`, `2023`, `2024` sprawia, że pięcioletni odstęp wygląda tak samo jak roczny – sztucznie spłaszcza stare trendy i wyostrza najnowsze!
+- **Wycinanie wygodnego fragmentu (*cherry-picking*):** pokazanie wzrostu cen albo temperatur z trzech najgorętszych dni w roku, gdy w skali dwunastu miesięcy trend jest zupełnie inny.
+
+### Chwyt 3: Mylenie punktów procentowych (p.p.) z procentami (%)
+
+To najczęstszy błąd i jednocześnie ulubiona sztuczka nagłówków klikbajtowych. Załóżmy, że oprocentowanie lokaty wzrosło z **$4\%$** do **$6\%$**. Ile wynosi ten wzrost?
+- W **punktach procentowych** (zwykła różnica liczb wyrażonych w procentach):
+  $$
+  6\% - 4\% = 2\text{ p.p.}
+  $$
+- W **procentach** (wzrost względny w stosunku do wartości początkowej $4\%$):
+  $$
+  \frac{6 - 4}{4} \cdot 100\% = \frac{2}{4} \cdot 100\% = 50\%
+  $$
+
+Spójrz, jak łatwo tu o manipulację: napisanie „oprocentowanie wzrosło o $2\%$” jest **błędem matematycznym** (bo $4\%$ powiększone o $2\%$ z siebie daje $4{,}08\%$, a nie $6\%$!). Z kolei krzykliwy nagłówek „Oprocentowanie SKOCZYŁO O 50%!” bez podania bazy wyjściowej ($4\%$) może wywołać panikę, choć zmiana to zaledwie $2$ punkty procentowe.
+
+### Chwyt 4: „Średnia” bez mediany (pułapka wartości odstających)
+
+Wyobraź sobie 10-osobową firmę: $9$ pracowników zarabia po $4\,000\text{ zł}$, a właściciel zarabia $44\,000\text{ zł}$. Policzmy dwie miary:
+- **Średnia arytmetyczna:**
+  $$
+  \bar{x} = \frac{9 \cdot 4\,000 + 44\,000}{10} = \frac{36\,000 + 44\,000}{10} = \frac{80\,000}{10} = 8\,000\text{ zł}
+  $$
+- **Mediana** (środkowa pensja po ustawieniu 10 osób od najmniej do najlepiej zarabiającej – średnia 5. i 6. wartości):
+  $$
+  Me = \frac{4\,000 + 4\,000}{2} = 4\,000\text{ zł}
+  $$
+
+Reklama „U nas średnia pensja to aż $8\,000\text{ zł}$!” jest formalnie prawdziwa, ale $90\%$ pracowników dostaje dokładnie połowę tej kwoty! Jedna skrajna liczba (**wartość odstająca**) potrafi drastycznie zawyżyć średnią, ale prawie nie rusza mediany. Dlatego przy zarobkach, cenach mieszkań czy czasach oczekiwania zawsze pytaj o **medianę**.
+
+## Twój projekt: schemat mini-audytu medialnego
+
+Ten 5-etapowy plan możesz zrealizować indywidualnie albo w dwu- lub trzyosobowym zespole i zaprezentować klasie (np. na 3–4 slajdach lub krótkiej karcie raportu):
+
+```steps
+title: Jak przeprowadzić rzetelny mini-audyt wykresu lub artykułu z sieci
+steps:
+  - icon: '1'
+    title: Zdobądź materiał źródłowy
+    text: 'Znajdź w portalu informacyjnym, reklamie lub mediach społecznościowych wykres albo nagłówek z danymi liczbowymi (np. o cenach, sporcie, klimacie, wynikach egzaminów). Zrób zrzut ekranu i zanotuj datę oraz źródło.'
+  - icon: '2'
+    title: Sprawdź geometrię wykresu
+    text: 'Zweryfikuj trzy punkty: czy oś pionowa w wykresie słupkowym zaczyna się od $0$? Czy odstępy na osi czasu są równe? Czy wykres nie ucina szerszego okresu?'
+  - icon: '3'
+    title: Przelicz liczby i jednostki
+    text: 'Sprawdź, czy autor nie myli procentów z punktami procentowymi. Jeśli artykuł podaje średnią, sprawdź, czy ujawniono medianę oraz wielkość próby (ile osób lub przypadków zbadano).'
+  - icon: '4'
+    title: Odtwórz uczciwą wersję w aplikacji cyfrowej
+    text: 'Wpisz surowe dane do arkusza kalkulacyjnego, GeoGebry lub Desmosa i wygeneruj poprawny wykres z uczciwą skalą (od zera i z równą osią czasu). Zestaw obok siebie wersję medialną i poprawioną.'
+  - icon: '5'
+    title: Zapisz krótką refleksję o narzędziu
+    text: 'Dodaj 3–4 zdania podsumowania: w czym aplikacja cyfrowa przyspieszyła analizę, a czego program NIE sprawdził automatycznie (np. wiarygodności źródła, sensu dziedziny, ukrytych zaokrągleń).'
+done: Mini-audyt gotowy do prezentacji!
+```
+
+## Czas na samodzielną próbę
+
+```reveal
+title: Zadanie 1 – Niewidzialna dziura w Desmosie
+prompt: 'Po wpisaniu do Desmosa funkcji $f(x) = \frac{x^2 - 9}{x - 3}$ oraz stałej $y = 6$ oba wykresy wyglądają na ekranie tak, jakby przecinały się w punkcie $(3, 6)$. Rozstrzygnij algebraicznie, ile rozwiązań ma równanie $\frac{x^2 - 9}{x - 3} = 6$, i wyjaśnij, skąd wzięło się złudzenie na ekranie.'
+hint: 'Zacznij od wyznaczenia dziedziny wyrażenia po lewej stronie! Czy wolno podstawić $x = 3$?'
+answer: |
+  **Dziedzina równania:** mianownik nie może być zerem, więc $x - 3 \neq 0 \iff x \neq 3$, czyli $D = \mathbb{R} \setminus \{3\}$.
+
+  Dla każdego $x \neq 3$ możemy rozłożyć licznik ze wzoru na różnicę kwadratów i skrócić ułamek:
+  $\frac{x^2 - 9}{x - 3} = \frac{(x - 3)(x + 3)}{x - 3} = x + 3$.
+
+  Rozwiązujemy $x + 3 = 6 \implies x = 3$. Jednak liczba $x = 3$ **nie należy do dziedziny** ($3 \notin D$), więc musimy ją odrzucić!
+  **Odpowiedź:** równanie **nie ma żadnego rozwiązania** ($x \in \emptyset$). Na wykresie w punkcie $(3, 6)$ znajduje się pojedyncza „dziura” o zerowej szerokości, której ekran nie potrafi domyślnie narysować jako przerwy w linii – dopiero algebraiczna kontrola dziedziny ratuje przed błędem.
+```
+
+```reveal
+title: Zadanie 2 – Mini-audyt reklamy kursu
+prompt: 'Reklama kursu głosi: „Zdawalność naszych kursantów wzrosła z $80\%$ do $84\%$ – to wzrost aż o $4\%$!”. Do tekstu dołączono wykres słupkowy z osią pionową zaczynającą się od $78\%$. Wskaż błąd rachunkowy w tekście, oblicz rzeczywisty wzrost procentowy (względny) oraz ustal, ile razy wyższy wydaje się nowy słupek na zmanipulowanym wykresie.'
+hint: 'Rozróżnij różnicę w punktach procentowych od wzrostu względnego $\frac{\text{zmiana}}{\text{wartość początkowa}} \cdot 100\%$. Dla słupków oblicz ich wysokości ponad uciętą podstawę $78\%$.'
+answer: |
+  1. **Błąd w opisie:** wzrost z $80\%$ do $84\%$ to wzrost o **$4$ punkty procentowe (4 p.p.)**, a nie o $4\%$.
+  2. **Rzeczywisty wzrost procentowy (względny):**
+     $\frac{84 - 80}{80} \cdot 100\% = \frac{4}{80} \cdot 100\% = 5\%$.
+  3. **Zniekształcenie optyczne na wykresie (oś ucięta na $78\%$):**
+     - wysokość pierwszego słupka nad osią: $80 - 78 = 2$ jednostki,
+     - wysokość drugiego słupka nad osią: $84 - 78 = 6$ jednostek.
+     Stosunek wysokości słupków wynosi $\frac{6}{2} = 3$. Wykres sprawia wrażenie, że zdawalność wzrosła **trzykrotnie**, choć w rzeczywistości wzrosła o zaledwie $5\%$ (z $80\%$ do $84\%$).
+```
+
+## Rozpoznaj pułapkę cyfrową lub medialną
+
+```match
+title: Połącz opisaną sytuację z właściwą nazwą błędu lub ograniczenia
+pairs:
+  - { left: 'Wykres słupkowy zarobków zaczyna oś pionową od $4\,500\text{ zł}$ zamiast od $0\text{ zł}$', right: 'ucięta oś pionowa – optyczne powiększenie różnicy' }
+  - { left: 'Dla $f(x) = \frac{x^2 - 1}{x - 1}$ aplikacja rysuje gładką prostą bez przerwy w $x = 1$', right: 'niewidzialna dziura w dziedzinie wykresu' }
+  - { left: 'Nagłówek: „Podatek wzrósł z $5\%$ do $7\%$, czyli o $2\%$”', right: 'mylenie punktów procentowych z procentami' }
+  - { left: 'Dziewięć mieszkań za $400\text{ tys. zł}$ i jeden pałac za $10\text{ mln zł}$ dają średnią $1{,}36\text{ mln zł}$', right: 'średnia zniekształcona przez wartość odstającą (brak mediany)' }
+  - { left: 'Kalkulator graficzny podaje dodatni pierwiastek równania $x^2 = 3$ jako $1{,}732$', right: 'zaokrąglenie zamiast dokładnej liczby niewymiernej' }
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź swoją odporność na błędy cyfrowe i manipulacje medialne
+questions:
+  - question: 'Co zobaczysz w GeoGebrze lub Desmosie dla funkcji $f(x) = a(x - p)^2 + q$, jeśli ustawisz suwak $a$ dokładnie na $a = 0$ (przy np. $p = 2$, $q = 5$)?'
+    options:
+      - text: 'Pionową prostą $x = 2$, ponieważ oś symetrii przejmuje cały wykres.'
+        feedback: 'Po podstawieniu $a = 0$ otrzymujesz $f(x) = 0 \cdot (x - 2)^2 + 5 = 5$ – dla każdego $x$ wynik to $5$, czyli pozioma prosta.'
+      - text: 'Bardzo wąską parabolę skierowaną w górę.'
+        feedback: 'Im mniejsze $\lvert a \rvert$, tym parabola staje się SZERSZA, aż dla $a = 0$ całkowicie się rozprostowuje w poziomą prostą.'
+      - text: 'Pusty układ współrzędnych, bo dla $a = 0$ dziedzina jest pusta.'
+        feedback: 'Dla $a = 0$ wzór daje $f(x) = 5$, co jest zupełnie poprawną funkcją stałą określoną dla każdego $x \in \mathbb{R}$.'
+      - text: 'Poziomą prostą $y = 5$, ponieważ wyraz $a(x - p)^2$ znika i funkcja przestaje być kwadratowa.'
+        correct: true
+    explanation: 'Podstawienie $a = 0$ do $a(x - p)^2 + q$ zeruje cały czynnik kwadratowy i pozostawia funkcję stałą $f(x) = q$. To najlepszy wizualny dowód, dlaczego w definicji funkcji kwadratowej wymagamy $a \neq 0$.'
+
+  - question: 'Dlaczego nie wolno bezkrytycznie ufać punktowi przecięcia wykresów $y = \frac{x^2 - 16}{x - 4}$ i $y = 8$ odczytanemu z ekranu aplikacji graficznej?'
+    options:
+      - text: 'Ponieważ aplikacje graficzne nie potrafią rysować prostych poziomych typu $y = 8$.'
+        feedback: 'Proste poziome aplikacje rysują bez najmniejszego problemu – kłopot leży w punkcie $x = 4$ wykluczonym z dziedziny ułamka.'
+      - text: 'Ponieważ aplikacja może nie pokazać jednopunktowej dziury w dziedzinie przy $x = 4$, przez co $x = 4$ wygląda na rozwiązanie, choć jest poza dziedziną.'
+        correct: true
+      - text: 'Ponieważ wyrażenie $\frac{x^2 - 16}{x - 4}$ nie istnieje dla żadnej liczby dodatniej.'
+        feedback: 'Wyrażenie istnieje dla wszystkich liczb rzeczywistych z wyjątkiem jednej: $x = 4$.'
+      - text: 'Ponieważ licznik $x^2 - 16$ nie dzieli się przez $x - 4$.'
+        feedback: 'Licznik rozkłada się ze wzoru na różnicę kwadratów jako $(x - 4)(x + 4)$, jednak skrócenie przez $(x - 4)$ wolno wykonać wyłącznie dla $x \neq 4$.'
+    explanation: 'Dla $x = 4$ mianownik wynosi zero, więc $4 \notin D$. Pojedynczy brakujący punkt nie zajmuje żadnej szerokości na ekranie, dlatego wykres wygląda jak ciągła linia – tylko analiza dziedziny wykrywa pułapkę.'
+
+  - question: 'Stopa zwrotu z pewnej inwestycji spadła z $10\%$ do $8\%$. Który opis tej zmiany jest matematycznie poprawny?'
+    options:
+      - text: 'Spadła o $2\%$, co oznacza spadek o $20$ punktów procentowych.'
+        feedback: 'Odwrotnie! Zwykła różnica $10 - 8 = 2$ to punkty procentowe (p.p.), a zmiana względna $\frac{2}{10} \cdot 100\% = 20\%$ to procenty.'
+      - text: 'Spadła o $2$ punkty procentowe, czyli również o $2\%$.'
+        feedback: 'Spadek o $2\%$ z $10\%$ dałby $10\% - 0{,}2\% = 9{,}8\%$, a nie $8\%$. Zmiana względna to $\frac{10 - 8}{10} \cdot 100\% = 20\%$.'
+      - text: 'Spadła o $2$ punkty procentowe, co oznacza spadek względny o $20\%$.'
+        correct: true
+      - text: 'Spadła o $25\%$, ponieważ $2$ stanowi czwartą część liczby $8$.'
+        feedback: 'Wzrost lub spadek procentowy zawsze odnosimy do wartości POCZĄTKOWEJ ($10\%$), a nie końcowej ($8\%$): $\frac{2}{10} = 20\%$.'
+    explanation: 'Różnica między $10\%$ a $8\%$ to $2$ punkty procentowe. Względem wartości początkowej $10\%$ jest to spadek o $\frac{10 - 8}{10} \cdot 100\% = 20\%$.'
+
+  - question: 'Na wykresie słupkowym z osią pionową uciętą na poziomie $50\%$ pokazano wyniki dwóch klas: klasa A ma $52\%$, a klasa B ma $58\%$. Ile razy wyższy jest słupek klasy B od słupka klasy A na tym zmanipulowanym rysunku?'
+    options:
+      - text: '$3$ razy wyższy'
+        feedback: 'Policz wysokości ponad linią bazową $50\%$: klasa A ma $52 - 50 = 2$ jednostki, a klasa B ma $58 - 50 = 8$ jednostek. Ile to $8 : 2$?'
+      - text: 'Około $1{,}12$ razy wyższy'
+        feedback: 'Stosunek $\frac{58}{52} \approx 1{,}12$ to PRAWDZIWY stosunek wyników (taki byłby na uczciwym wykresie od zera), a pytanie dotyczy zmanipulowanego rysunku od $50\%$!'
+      - text: '$4$ razy wyższy'
+        correct: true
+      - text: '$6$ razy wyższy'
+        feedback: 'Liczba $6$ to różnica wyników ($58 - 52 = 6\text{ p.p.}$), a nie iloraz wysokości słupków ponad poziomem $50\%$.'
+    explanation: 'Ponad uciętą podstawą $50\%$ słupek klasy A ma wysokość $52 - 50 = 2$ jednostki, a słupek klasy B ma wysokość $58 - 50 = 8$ jednostek. Słupek B jest $\frac{8}{2} = 4$ razy wyższy, choć prawdziwa przewaga to zaledwie $6\text{ p.p.}$'
+```
+
+## Podsumowanie
+
+- **Suwaki w GeoGebrze i Desmosie** pozwalają błyskawicznie zobaczyć wpływ parametrów: $a$ steruje ramionami (dla $a = 0$ parabola staje się prostą), $p$ i $q$ przesuwają wykres sztywno w poziomie i pionie, a $b$ przesuwa wierzchołek po odwróconej paraboli.
+- **Graficzne sprawdzanie równań:** rozwiązanie równania $L(x) = P(x)$ to pierwsza współrzędna ($x$) punktu przecięcia wykresów $y = L(x)$ i $y = P(x)$.
+- **Krytycyzm wobec ekranu:** aplikacje zaokrąglają liczby niewymierne, zależą od skali widoku i często nie pokazują jednopunktowych dziur w dziedzinie – dlatego algebraiczna kontrola dziedziny jest zawsze obowiązkowa.
+- **BHP czytania wykresów w mediach:** na wykresie słupkowym sprawdzaj, czy oś zaczyna się od zera, a na osi czasu – czy odstępy między datami są równe.
+- **BHP czytania liczb w nagłówkach:** odróżniaj punkty procentowe (różnica) od procentów (zmiana względna do wartości początkowej) oraz pamiętaj, że pojedyncza wartość odstająca potrafi mocno zniekształcić średnią – pytaj o medianę!

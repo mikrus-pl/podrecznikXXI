@@ -1,0 +1,284 @@
+---
+title: "Zliczanie i prawdopodobieństwo w zadaniach z kostkami, kartami i losowaniem bez zwracania"
+requirements: ["I.12", "V.1"]
+minutes: 45
+status: szkic
+goals:
+  - sprawnie zastosujesz tabelkę 6 × 6 oraz zdarzenie przeciwne w zadaniach z rzutem dwiema kostkami,
+  - rozróżnisz losowanie ze zwracaniem i bez zwracania oraz wykażesz, dlaczego spójny wybór modelu (z kolejnością lub bez kolejności) zawsze daje ten sam wynik P(A),
+  - połączysz regułę mnożenia i dodawania z prawdopodobieństwem w zadaniach z losowo tworzonymi liczbami naturalnymi,
+  - policzysz szanse zdarzeń w talii 52 kart za pomocą drzewka probabilistycznego bez zwracania.
+keywords: [tabelka dwóch kostek, losowanie ze zwracaniem, losowanie bez zwracania, talia kart, drzewko bez zwracania, iloczyn parzysty, spójność modelu]
+---
+
+## Zakład o iloczyn oczek – czy naprawdę jest pół na pół?
+
+Wyobraź sobie taką grę na przerwie. Rzucacie dwiema uczciwymi sześciennymi kostkami i **mnożycie** dwie wyrzucone liczby oczek. Ktoś proponuje zakład: „Jeżeli iloczyn będzie **parzysty**, wygrywasz Ty. Jeśli **nieparzysty**, wygrywam ja. Uczciwy zakład – pół na pół, zgoda?”.
+
+Brzmi sprawiedliwie? Zanim podasz rękę, sprawdź liczby! Okazuje się, że iloczyn parzysty wypada aż w **$75\%$ rzutów**, a nieparzysty zaledwie w **$25\%$**! Kto obstawia parzysty iloczyn, wygrywa średnio trzy razy częściej!
+
+Dlaczego tak się dzieje? Kiedy mnożysz dwie liczby całkowite $a \cdot b$, wynik jest parzysty, gdy parzysta jest pierwsza liczba, druga liczba **albo** obie naraz. Natomiast wynik jest **nieparzysty wyłącznie wtedy, gdy OBA czynniki są nieparzyste**! Na każdej kostce są tylko $3$ wyniki nieparzyste ($1, 3, 5$), więc takich par jest zaledwie $3 \cdot 3 = 9$ spośród wszystkich $36$. Reszta – aż $36 - 9 = 27$ par – daje iloczyn parzysty:
+
+$$
+P(\text{iloczyn parzysty}) = 1 - \frac{9}{36} = \frac{27}{36} = \frac{3}{4} = 75\%
+$$
+
+W tej lekcji połączysz kombinatorykę z rachunkiem prawdopodobieństwa w czterech najważniejszych typach zadań: z kostkami, kulami, losowymi liczbami oraz talią kart.
+
+## Warsztat 1: Tabelka 6 × 6 – niezawodna mapa dla dwóch kostek
+
+Gdy w zadaniu pojawia się dwukrotny rzut kostką (albo jednoczesny rzut dwiema kostkami), przestrzeń $\Omega$ liczy $|\Omega| = 6 \cdot 6 = 36$ równoprawnych par $(a, b)$. W kilkanaście sekund możesz naszkicować na brudno tabelkę $6 \times 6$ i **zobaczyć** rozwiązanie zamiast zgadywać.
+
+Spójrz na tabelkę par $(a, b)$ oraz ich sum $a + b$:
+
+```text
+  a \ b |   1      2      3      4      5      6
+  ------+------------------------------------------
+    1   | (1,1)  (1,2)  (1,3)  (1,4)  (1,5)  (1,6)
+    2   | (2,1)  (2,2)  (2,3)  (2,4)  (2,5)  (2,6)
+    3   | (3,1)  (3,2)  (3,3)  (3,4)  (3,5)  (3,6)
+    4   | (4,1)  (4,2)  (4,3)  (4,4)  (4,5)  (4,6)
+    5   | (5,1)  (5,2)  (5,3)  (5,4)  (5,5)  (5,6)
+    6   | (6,1)  (6,2)  (6,3)  (6,4)  (6,5)  (6,6)
+```
+
+Zobacz, jak błyskawicznie odczytasz z tej siatki trzy popularne zadania:
+
+1. **Suma oczek jest większa od $9$ (czyli wynosi $10, 11$ albo $12$):**
+   Patrzysz w prawy dolny róg tabelki (tam leżą największe sumy – po przekątnych!):
+   - suma $10$: $(4, 6), (5, 5), (6, 4)$ – $3$ pary,
+   - suma $11$: $(5, 6), (6, 5)$ – $2$ pary,
+   - suma $12$: $(6, 6)$ – $1$ para.
+   Razem $3 + 2 + 1 = 6$ par, więc $P(\text{suma} > 9) = \frac{6}{36} = \frac{1}{6}$.
+2. **W pierwszym rzucie wypadło więcej oczek niż w drugim ($a > b$):**
+   Zamiast liczyć pola ręcznie, wykorzystaj symetrię tabelki! Na głównej przekątnej leży $6$ remisów ($a = b$). Zostaje $36 - 6 = 30$ pól, które dzielą się idealnie na pół na dolny trójkąt ($a > b$) i górny trójkąt ($a < b$). Stąd $|A| = \frac{30}{2} = 15$, czyli $P(a > b) = \frac{15}{36} = \frac{5}{12}$.
+3. **Iloczyn oczek jest parzysty:**
+   Zamiast zaznaczać $27$ kratek, liczysz zdarzenie przeciwne $A'$ („obie liczby są nieparzyste”): $3 \cdot 3 = 9$ par, więc $P(A) = 1 - \frac{9}{36} = \frac{27}{36} = \frac{3}{4}$.
+
+## Warsztat 2: Ze zwracaniem czy bez zwracania? I czy kolejność ma znaczenie?
+
+To jedno z najważniejszych pytań w całym rachunku prawdopodobieństwa. Sprawdź je na konkretnym pudełku, w którym leży **$5$ ponumerowanych kul**:
+
+- **$3$ kule białe** (numery $1, 2, 3$),
+- **$2$ kule czarne** (numery $4, 5$).
+
+Szukamy prawdopodobieństwa zdarzenia $A$: **wylosowano dwie kule białe**.
+
+### Wariant 1: Losowanie ZE ZWRACANIEM
+
+Wyciągasz jedną kulę, zapisujesz jej numer, **wrzucasz ją z powrotem** i wyciągasz drugą kulę. Ta sama kula może zostać wylosowana dwukrotnie (np. $(2, 2)$).
+
+- Wszystkie możliwe pary: $|\Omega| = 5 \cdot 5 = 25$.
+- Pary z dwiema białymi kulami: $|A| = 3 \cdot 3 = 9$.
+- Prawdopodobieństwo: $P(A) = \frac{9}{25} = 0{,}36$.
+
+### Wariant 2: Losowanie BEZ ZWRACANIA (albo obu kul naraz)
+
+Wyciągasz dwie kule bez oddawania pierwszej z powrotem (co matematycznie odpowiada złapaniu dwóch kul naraz jedną ręką – bo w chwili złapania i tak da się je rozróżnić albo ustawić np. według numerów, więc szansa na każdy zestaw dwóch kul jest dokładnie taka sama). Ta sama kula nie może trafić się dwa razy! I tu pojawia się kluczowy dylemat: **czy trzeba uwzględniać kolejność wyciągania, czy dzielić przez $2$?**
+
+Policzmy to samo zadanie **na oba sposoby** i porównajmy wyniki:
+
+| Podejście | Liczba wszystkich wyników $\lvert \Omega \rvert$ | Liczba wyników „obie białe” $\lvert A \rvert$ | Prawdopodobieństwo $P(A)$ |
+|---|---|---|---|
+| **Model I (z kolejnością):** pierwsza kula, potem druga | $5 \cdot 4 = 20$ par uporządkowanych | $3 \cdot 2 = 6$ par uporządkowanych | $\frac{6}{20} = \frac{3}{10} = 0{,}3$ |
+| **Model II (bez kolejności):** nieuporządkowana para kul | $\frac{5 \cdot 4}{2} = 10$ par (każdą parę dzielimy przez $2$) | $\frac{3 \cdot 2}{2} = 3$ pary ($\{1, 2\}, \{1, 3\}, \{2, 3\}$) | $\frac{3}{10} = 0{,}3$ |
+
+**Głębokie „dlaczego?”: skąd identyczny wynik?**
+W Modelu II każda para $\{x, y\}$ występuje raz zamiast dwa razy (jako $(x, y)$ oraz $(y, x)$), więc dzielimy przez $2$ **zarówno licznik, jak i mianownik**:
+
+$$
+P(A) = \frac{\frac{3 \cdot 2}{2}}{\frac{5 \cdot 4}{2}} = \frac{3 \cdot 2}{5 \cdot 4} = \frac{3}{10}
+$$
+
+Dwójki w liczniku i mianowniku po prostu się skracają! Sprawdź dla pewności drugie zdarzenie z tego samego pudełka – **kule różnych kolorów**:
+- W Modelu I (z kolejnością): najpierw biała, potem czarna ($3 \cdot 2 = 6$) **albo** najpierw czarna, potem biała ($2 \cdot 3 = 6$). Razem $12$ par na $20$, czyli $P(\text{różne kolory}) = \frac{12}{20} = \frac{3}{5}$.
+- W Modelu II (bez kolejności): wybieramy $1$ z $3$ białych **i** $1$ z $2$ czarnych, czyli $3 \cdot 2 = 6$ par (tu nie mnożymy razy $2$, bo para $\{\text{biała}, \text{czarna}\}$ nie ma kolejności!). Na $10$ wszystkich par daje to $P(\text{różne kolory}) = \frac{6}{10} = \frac{3}{5}$.
+
+```callout
+kind: zapamietaj
+title: Żelazna zasada spójności modelu
+text: 'W zadaniu z dwukrotnym losowaniem bez zwracania wolno wybrać **albo** model z kolejnością ($|\Omega| = n(n - 1)$), **albo** model bez kolejności ($|\Omega| = \frac{n(n - 1)}{2}$) – oba dają **dokładnie to samo** $P(A)$! Jedyny warunek: **zachowaj konsekwencję** w liczniku i w mianowniku. Najgroźniejszy błąd polega na tym, żeby w $|\Omega|$ pominąć kolejność, a w $|A|$ kolejność uwzględnić (wtedy wynik wychodzi dokładnie dwa razy za duży!).'
+```
+
+## Warsztat 3: Losowa liczba wielocyfrowa i badanie podzielności
+
+Zadania tego typu łączą wprost metodę pudełek z definicją klasyczną Laplace'a.
+
+### Przykład 1: Losowa liczba 3-cyfrowa o różnych cyfrach podzielna przez 5
+
+**Treść:** Ze zbioru wszystkich liczb **3-cyfrowych o różnych cyfrach** losujemy jedną liczbę. Jakie jest prawdopodobieństwo, że wylosowana liczba jest podzielna przez $5$?
+
+```steps
+title: Od pudełek do prawdopodobieństwa w 3 krokach
+steps:
+  - icon: 1️⃣
+    title: 'Liczymy wszystkie liczby w przestrzeni $\Omega$'
+    text: 'Liczba 3-cyfrowa o różnych cyfrach: pierwsze pudełko bez zera ($9$ możliwości), drugie z zerem bez pierwszej cyfry ($9$ możliwości), trzecie bez dwóch użytych ($8$ możliwości). Stąd $|\Omega| = 9 \cdot 9 \cdot 8 = 648$.'
+  - icon: 2️⃣
+    title: 'Liczymy liczby sprzyjające (podzielne przez $5$)'
+    text: 'Liczba dzieli się przez $5$, gdy kończy się cyfrą $0$ albo $5$. Rozbijamy na dwa rozłączne przypadki względem zera: koniec na $0$ daje $9 \cdot 8 \cdot 1 = 72$ liczby; koniec na $5$ daje $8 \cdot 8 \cdot 1 = 64$ liczby (bo w pierwszym pudełku odpadają zarówno $0$, jak i $5$). Łącznie $|A| = 72 + 64 = 136$.'
+  - icon: 3️⃣
+    title: 'Obliczamy prawdopodobieństwo i skracamy ułamek'
+    text: 'Dzielimy obie liczby przez $8$: $P(A) = \frac{136}{648} = \frac{17}{81} \approx 0{,}210$ (około $21\%$).'
+  - icon: 💡
+    title: 'Szybka kontrola intuicji'
+    text: 'Wśród wszystkich liczb naturalnych co piąta ($20\%$) dzieli się przez $5$. Wynik $21\%$ leży bardzo blisko $20\%$ – jest minimalnie wyższy dlatego, że końcówka $0$ uwalnia w pierwszym pudełku $9$ zamiast $8$ cyfr!'
+done: Połączenie kombinatoryki i prawdopodobieństwa w najczystszej postaci!
+```
+
+## Warsztat 4: Talia 52 kart i drzewko bez zwracania
+
+Zanim rozwiążesz zadanie z kartami, upewnij się, że pamiętasz budowę klasycznej **talii $52$ kart**:
+
+- Są **4 kolory**: kier (czerwony), karo (czerwony), pik (czarny) i trefl (czarny).
+- W każdym kolorze znajduje się dokładnie **$13$ kart**: blotki od $2$ do $10$ oraz walet, dama, król i as.
+- Oznacza to, że w całej talii jest m.in. **$26$ kart czerwonych**, **$26$ kart czarnych**, **$4$ asy**, **$4$ króle** oraz **$12$ figur** (4 walety, 4 damy, 4 króle; asy liczymy osobno).
+
+### Przykład 2: Dwa asy z talii bez zwracania
+
+**Treść:** Z pełnej talii $52$ kart losujemy kolejno **dwie karty bez zwracania**. Oblicz prawdopodobieństwo, że:
+a) obie wylosowane karty będą asami,
+b) wśród dwóch wylosowanych kart będzie **dokładnie jeden** as.
+
+**Rozwiązanie z drzewkiem bez zwracania:** W drugim kroku w talii zostaje już tylko **$51$ kart**, a liczba pozostałych asów zależy od tego, co wypadło w pierwszym losowaniu!
+
+```text
+                       Start (52 karty: 4 asy, 48 innych)
+                       /                                \
+              4/52    /                                  \   48/52
+                     /                                    \
+                   As                                     Inna
+             (51: 3A, 48I)                           (51: 4A, 47I)
+              /         \                             /         \
+       3/51  /           \ 48/51               4/51  /           \ 47/51
+            As          Inna                        As          Inna
+
+   P(A,A) = 4/52 * 3/51       P(A,I) = 4/52 * 48/51    P(I,A) = 48/52 * 4/51    P(I,I) = 48/52 * 47/51
+```
+
+Obliczamy prawdopodobieństwa, skracając ułamki przed mnożeniem (to oszczędza dużych rachunków!):
+
+a) **Dwa asy** (jedna gałąź: $\text{As} \to \text{As}$):
+
+$$
+P(\text{dwa asy}) = \frac{4}{52} \cdot \frac{3}{51} = \frac{1}{13} \cdot \frac{1}{17} = \frac{1}{221}
+$$
+
+b) **Dokładnie jeden as** (dwie rozłączne gałęzie: $\text{As} \to \text{Inna}$ **albo** $\text{Inna} \to \text{As}$):
+
+$$
+P(\text{dokładnie 1 as}) = \frac{4}{52} \cdot \frac{48}{51} + \frac{48}{52} \cdot \frac{4}{51} = 2 \cdot \frac{1}{13} \cdot \frac{16}{17} = \frac{32}{221}
+$$
+
+Test kontrolny: gałąź „zero asów” daje $\frac{48}{52} \cdot \frac{47}{51} = \frac{12}{13} \cdot \frac{47}{51} = \frac{4 \cdot 47}{13 \cdot 17} = \frac{188}{221}$. Suma wszystkich trzech zdarzeń wynosi $\frac{1}{221} + \frac{32}{221} + \frac{188}{221} = \frac{221}{221} = 1$. Wszystko się zgadza co do jednego ułamka!
+
+## Poćwicz samodzielnie
+
+```reveal
+title: 'Zadanie 1: Dwie kostki i iloczyn podzielny przez 5'
+prompt: 'Rzucamy dwiema symetrycznymi sześciennymi kostkami do gry. Oblicz prawdopodobieństwo, że **iloczyn** wyrzuconych liczb oczek jest podzielny przez $5$.'
+hint: 'Liczba $5$ jest liczbą pierwszą! Iloczyn dwóch wyników od $1$ do $6$ dzieli się przez $5$ wyłącznie wtedy, gdy na **co najmniej jednej** kostce wypadła piątka. Użyj zdarzenia przeciwnego!'
+answer: |
+  Przestrzeń zdarzeń elementarnych liczy $|\Omega| = 6 \cdot 6 = 36$ par.
+  Zdarzenie przeciwne $A'$ oznacza: „iloczyn NIE dzieli się przez $5$”, czyli na **żadnej** z dwóch kostek nie wypadła piątka.
+  Na każdej kostce zostaje po $5$ dozwolonych wyników ($1, 2, 3, 4, 6$), więc $|A'| = 5 \cdot 5 = 25$, a $P(A') = \frac{25}{36}$.
+  Ostatecznie:
+  $P(A) = 1 - \frac{25}{36} = \frac{11}{36}$.
+```
+
+```reveal
+title: 'Zadanie 2: Dwie kule tego samego koloru bez zwracania'
+prompt: 'W urnie znajduje się $6$ kul zielonych i $4$ kule czerwone (razem $10$ kul). Losujemy jednocześnie dwie kule (bez zwracania). Oblicz prawdopodobieństwo, że **obie wylosowane kule mają ten sam kolor**.'
+hint: 'Wybierz jeden spójny model (z kolejnością albo bez kolejności) i dodaj dwa rozłączne przypadki: „obie zielone” albo „obie czerwone”.'
+answer: |
+  **Sposób z kolejnością (jak na drzewku bez zwracania):**
+  - Liczba wszystkich uporządkowanych par bez powtórzeń: $|\Omega| = 10 \cdot 9 = 90$.
+  - Obie zielone: $6 \cdot 5 = 30$ par.
+  - Obie czerwone: $4 \cdot 3 = 12$ par.
+  - Łącznie $|A| = 30 + 12 = 42$, więc $P(A) = \frac{42}{90} = \frac{7}{15}$.
+
+  *(Dla porównania bez kolejności: $|\Omega| = \frac{10 \cdot 9}{2} = 45$, obie zielone $\frac{6 \cdot 5}{2} = 15$, obie czerwone $\frac{4 \cdot 3}{2} = 6$, co daje $P(A) = \frac{21}{45} = \frac{7}{15}$ – dokładnie ten sam wynik!)*
+```
+
+```reveal
+title: 'Zadanie 3: Losowa liczba 3-cyfrowa ze zbioru {1, 2, 3, 4, 5}'
+prompt: 'Ze zbioru cyfr $\{1, 2, 3, 4, 5\}$ tworzymy losowo liczbę **3-cyfrową o różnych cyfrach**. Oblicz prawdopodobieństwo, że otrzymana liczba będzie **parzysta**.'
+hint: 'Policz $|\Omega|$ metodą pudełek (bez zera w zbiorze!), a następnie policz liczby parzyste, zaczynając od ostatniego pudełka.'
+answer: |
+  - Wszystkich liczb 3-cyfrowych o różnych cyfrach z tego zbioru jest $|\Omega| = 5 \cdot 4 \cdot 3 = 60$.
+  - Aby liczba była parzysta, na końcu musi stać $2$ albo $4$ ($2$ możliwości). Na pierwszym miejscu może stać dowolna z $4$ pozostałych cyfr, a na środkowym dowolna z $3$ pozostałych. Zatem $|A| = 4 \cdot 3 \cdot 2 = 24$.
+  - Szukane prawdopodobieństwo: $P(A) = \frac{24}{60} = \frac{2}{5} = 0{,}4$.
+
+  *(Zauważ piękną intuicję: z pięciu równoprawnych cyfr dwie są parzyste, więc szansa, że na ostatnim miejscu wyląduje cyfra parzysta, wynosi dokładnie $\frac{2}{5}$!)*
+```
+
+## Dopasuj doświadczenie do liczby wszystkich wyników
+
+```match
+title: Połącz doświadczenie losowe z poprawnym wzorem na liczbę wyników lub prawdopodobieństwo
+pairs:
+  - { left: 'Rzut dwiema kostkami sześciennymi – przestrzeń $\Omega$', right: '$|\Omega| = 6 \cdot 6 = 36$ par uporządkowanych' }
+  - { left: 'Losowanie $2$ kul z $8$ **ze zwracaniem**', right: '$|\Omega| = 8 \cdot 8 = 64$' }
+  - { left: 'Losowanie $2$ kul z $8$ **bez zwracania** (z uwzględnieniem kolejności)', right: '$|\Omega| = 8 \cdot 7 = 56$' }
+  - { left: 'Losowanie $2$ kul z $8$ **bez zwracania** (bez uwzględniania kolejności)', right: '$|\Omega| = \frac{8 \cdot 7}{2} = 28$' }
+  - { left: 'Dwa asy pod rząd z talii $52$ kart bez zwracania', right: '$P = \frac{4}{52} \cdot \frac{3}{51} = \frac{1}{221}$' }
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź swoje umiejętności w zadaniach kombinatoryczno-probabilistycznych
+questions:
+  - question: 'Z pudełka z $7$ kulami (w tym $4$ białymi) losujemy jednocześnie $2$ kule. W rozwiązaniu zapisano $|\Omega| = \frac{7 \cdot 6}{2} = 21$ (bez kolejności) oraz $|A| = 4 \cdot 3 = 12$ (z kolejnością), uzyskując $P(A) = \frac{12}{21} = \frac{4}{7}$. Co jest nie tak z tym rozwiązaniem?'
+    options:
+      - text: 'Pomieszano dwa niespójne modele: w mianowniku pominięto kolejność (podzielono przez $2$), a w liczniku kolejność zostawiono. Poprawny wynik to $\frac{6}{21} = \frac{2}{7}$.'
+        correct: true
+      - text: 'Wynik jest poprawny, bo przy losowaniu bez zwracania w liczniku nie wolno dzielić przez $2$.'
+        feedback: 'Jeśli w $|\Omega|$ dzielisz przez $2$ (traktując parę $\{b_1, b_2\}$ jako jedną możliwość), to w $|A|$ również każda para białych kul musi być policzona raz: $\frac{4 \cdot 3}{2} = 6$.'
+      - text: 'Błąd polega na tym, że przy losowaniu bez zwracania w ogóle nie wolno używać modelu z kolejnością.'
+        feedback: 'Model z kolejnością jak najbardziej działa! Daje $|\Omega| = 7 \cdot 6 = 42$ i $|A| = 4 \cdot 3 = 12$, czyli $P(A) = \frac{12}{42} = \frac{2}{7}$ – ten sam wynik.'
+      - text: 'Należało policzyć $|\Omega| = 7 \cdot 7 = 49$.'
+        feedback: '$7 \cdot 7$ dotyczy losowania ze zwracaniem, a tu losujemy jednocześnie dwie różne kule.'
+    explanation: 'Kluczem jest konsekwencja: oba modele (z kolejnością: $\frac{12}{42}$, oraz bez kolejności: $\frac{6}{21}$) dają ten sam wynik $\frac{2}{7}$. Mieszanie modeli podwaja albo zmniejsza o połowę wynik.'
+  - question: 'Rzucamy dwiema symetrycznymi kostkami sześciennymi. Jakie jest prawdopodobieństwo, że na obu kostkach wypadnie **ta sama liczba oczek**?'
+    options:
+      - text: '$\frac{1}{6}$'
+        correct: true
+      - text: '$\frac{1}{36}$'
+        feedback: '$\frac{1}{36}$ to szansa na jedną konkretną parę, np. dwie szóstki $(6, 6)$. Par o równych wynikach jest sześć: $(1, 1), (2, 2), \ldots, (6, 6)$.'
+      - text: '$\frac{1}{12}$'
+        feedback: 'Zlicz wszystkie pary na głównej przekątnej tabelki $6 \times 6$ – jest ich dokładnie $6$, więc $\frac{6}{36} = \frac{1}{6}$.'
+      - text: '$\frac{5}{6}$'
+        feedback: '$\frac{5}{6}$ to prawdopodobieństwo zdarzenia przeciwnego – że na kostkach wypadną **różne** liczby oczek.'
+    explanation: 'Na głównej przekątnej tabelki $6 \times 6$ leży $6$ par z równymi wynikami. Stąd $P = \frac{6}{36} = \frac{1}{6}$.'
+  - question: 'Z pełnej talii $52$ kart (w której jest $13$ kierów) losujemy kolejno **dwie karty bez zwracania**. Jakie jest prawdopodobieństwo, że obie wylosowane karty to kiery?'
+    options:
+      - text: '$\frac{1}{17}$'
+        correct: true
+      - text: '$\frac{1}{16}$'
+        feedback: 'Wynik $\frac{13}{52} \cdot \frac{13}{52} = \frac{1}{16}$ odpowiada losowaniu **ze zwracaniem**. Po wyciągnięciu pierwszego kiera w talii zostaje już tylko $12$ kierów na $51$ kart!'
+      - text: '$\frac{12}{51}$'
+        feedback: '$\frac{12}{51}$ to dopiero prawdopodobieństwo drugiego kroku na drzewku – trzeba je pomnożyć przez prawdopodobieństwo pierwszego kroku $\frac{13}{52}$.'
+      - text: '$\frac{25}{103}$'
+        feedback: 'Wzdłuż ścieżki drzewka prawdopodobieństwa mnożymy, a nie dodajemy liczników i mianowników.'
+    explanation: 'Wzdłuż gałęzi drzewka bez zwracania mnożymy: $\frac{13}{52} \cdot \frac{12}{51} = \frac{1}{4} \cdot \frac{4}{17} = \frac{1}{17}$.'
+  - question: 'W pudełku są $3$ kule białe i $5$ kul czarnych. Losujemy **dwie kule bez zwracania**. Jakie jest prawdopodobieństwo, że obie wylosowane kule będą **czarne**?'
+    options:
+      - text: '$\frac{5}{14}$'
+        correct: true
+      - text: '$\frac{25}{64}$'
+        feedback: '$\frac{5}{8} \cdot \frac{5}{8} = \frac{25}{64}$ to wynik dla losowania ze zwracaniem. Bez zwracania w drugim kroku zostają $4$ czarne kule na $7$ wszystkich.'
+      - text: '$\frac{5}{7}$'
+        feedback: 'Prawdopodobnie policzono $|\Omega|$ bez kolejności ($\frac{8 \cdot 7}{2} = 28$), a $|A|$ z kolejnością ($5 \cdot 4 = 20$), co zawyżyło wynik dwukrotnie!'
+      - text: '$\frac{15}{56}$'
+        feedback: '$\frac{15}{56}$ odpowiada wylosowaniu najpierw czarnej, a potem białej kuli ($\frac{5}{8} \cdot \frac{3}{7}$).'
+    explanation: 'W modelu z kolejnością (lub z drzewka): $P = \frac{5}{8} \cdot \frac{4}{7} = \frac{20}{56} = \frac{5}{14}$. W modelu bez kolejności: $\frac{5 \cdot 4 / 2}{8 \cdot 7 / 2} = \frac{10}{28} = \frac{5}{14}$.'
+```
+
+## Podsumowanie
+
+- W zadaniach z **dwiema kostkami** niezawodnym narzędziem jest tabelka $6 \times 6$ (sumy układają się na przekątnych, a dla warunków typu „iloczyn parzysty” lub „iloczyn podzielny przez 5” najszybsze jest zdarzenie przeciwne).
+- W losowaniu **ze zwracaniem** mianownik pozostaje stały ($|\Omega| = n \cdot n$), natomiast **bez zwracania** pula zmniejsza się o jeden w każdym kolejnym kroku ($n \cdot (n - 1)$ z kolejnością lub $\frac{n(n - 1)}{2}$ bez kolejności).
+- Oba spójne modele losowania bez zwracania (z kolejnością oraz bez kolejności) dają **zawsze identyczny wynik $P(A)$** – najważniejsze to nie mieszać ich między licznikiem a mianownikiem.
+- W zadaniach z **losowymi liczbami** najpierw metodą pudełek wyznaczasz $|\Omega|$ i $|A|$ (pamiętając o rozbiciu względem zera, gdy trzeba), a dopiero na końcu dzielisz i skracasz ułamek.
+- W zadaniach z **talią $52$ kart** ($4$ kolory po $13$ kart) drzewko bez zwracania pozwala od razu zapisać iloczyn ułamków i skrócić je przed mnożeniem.

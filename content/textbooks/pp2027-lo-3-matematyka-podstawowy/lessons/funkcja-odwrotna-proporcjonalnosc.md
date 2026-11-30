@@ -1,0 +1,236 @@
+---
+title: "Funkcja f(x) = a/x (hiperbola): gdy jedno rośnie dwa razy, drugie maleje o połowę"
+requirements: ["III.5"]
+minutes: 45
+status: szkic
+goals:
+  - 'rozpoznasz wielkości odwrotnie proporcjonalne po stałym iloczynie $x \cdot y = a$,'
+  - 'wyznaczysz dziedzinę, ćwiartki wykresu, asymptoty i zbiór wartości hiperboli $f(x) = \frac{a}{x}$,'
+  - 'wyjaśnisz, dlaczego funkcja $f(x) = \frac{a}{x}$ jest monotoniczna osobno w każdym z przedziałów, lecz nie w całej dziedzinie,'
+  - 'zastosujesz funkcję odwrotnej proporcjonalności w zadaniach z ruchem, prawami fizyki i wspólną pracą.'
+keywords: [odwrotna proporcjonalność, hiperbola, współczynnik proporcjonalności, asymptota pionowa, asymptota pozioma, dziedzina funkcji, monotoniczność przedziałami]
+---
+
+## 240 kilometrów do przejechania i 24 kawałki pizzy
+
+Wyobraź sobie podróż o długości dokładnie $240\text{ km}$. Ile czasu zajmie przejazd? To zależy od średniej prędkości $v$:
+
+| Średnia prędkość $v\text{ [km/h]}$ | Czas podróży $t = \frac{240}{v}\text{ [h]}$ | Iloczyn $v \cdot t$ |
+|---|---|---|
+| $30$ | $8$ | $30 \cdot 8 = 240$ |
+| $60$ | $4$ | $60 \cdot 4 = 240$ |
+| $80$ | $3$ | $80 \cdot 3 = 240$ |
+| $120$ | $2$ | $120 \cdot 2 = 240$ |
+
+Spójrz uważnie na pierwszą i drugą kolumnę. Gdy prędkość **rośnie dwa razy** (z $30$ na $60\text{ km/h}$), czas podróży **maleje dwa razy** (z $8$ do $4\text{ godzin}$). Gdy prędkość rośnie czterokrotnie (z $30$ na $120\text{ km/h}$), czas kurczy się czterokrotnie (z $8$ do $2\text{ godzin}$).
+
+Ta sama reguła działa na imprezie, na której leżą $24$ kawałki pizzy: dla $3$ osób przypada po $8$ kawałków, dla $6$ osób po $4$, a dla $12$ osób już tylko po $2$ kawałki. W obu sytuacjach obowiązuje jedna prosta zasada – **iloczyn obu wielkości jest zawsze stały**:
+
+$$
+v \cdot t = 240 \qquad \text{oraz} \qquad n \cdot k = 24
+$$
+
+Taka zależność nazywa się **odwrotną proporcjonalnością**.
+
+```callout
+kind: definicja
+title: Odwrotna proporcjonalność i hiperbola
+text: 'Wielkości $x$ i $y$ są odwrotnie proporcjonalne, gdy dla każdej pary ich niezerowych wartości iloczyn $x \cdot y = a$ jest stałą niezerową liczbą ($a \neq 0$). Opisuje je funkcja $f(x) = \frac{a}{x}$, której dziedziną jest zbiór $D_f = \mathbb{R} \setminus \{0\}$. Wykresem tej funkcji jest krzywa złożona z dwóch oddzielnych gałęzi, nazywana **hiperbolą**.'
+```
+
+## Głębokie dlaczego: przepaść w zerze, dwie gałęzie i wybór ćwiartek
+
+Zauważ fundamentalną różnicę między proporcjonalnością prostą ($y = ax$, stały **iloraz** $\frac{y}{x} = a$) a odwrotną ($y = \frac{a}{x}$, stały **iloczyn** $x \cdot y = a$). W proporcjonalności prostej wykres to jedna ciągła linia prosta przez $(0, 0)$. Dlaczego wykres $f(x) = \frac{a}{x}$ rozrywa się na dwie zupełnie osobne krzywe?
+
+### 1. Dlaczego x = 0 rozrywa wykres na pół i dlaczego a ≠ 0?
+
+Oczywiście nie wolno dzielić przez zero – stąd dziedzina $D_f = \mathbb{R} \setminus \{0\}$. Ale spójrz, co dzieje się z funkcją $f(x) = \frac{1}{x}$, gdy zbliżamy się do zera coraz mniejszymi krokami:
+
+- Z prawej strony (liczby dodatnie): $f(1) = 1$, $f(0{,}1) = 10$, $f(0{,}01) = 100$, $f(0{,}001) = 1000$. Im mniejszy dodatni mianownik, tym gwałtowniej wynik szybuje w stronę $+\infty$!
+- Z lewej strony (liczby ujemne): $f(-1) = -1$, $f(-0{,}1) = -10$, $f(-0{,}01) = -100$, $f(-0{,}001) = -1000$. Z lewej strony zera wykres spada pionowo w przepaść ku $-\infty$!
+
+Właśnie ta przepaść sprawia, że prosta $x = 0$ (oś $OY$) jest **asymptotą pionową** hiperboli. Z kolei gdy $\lvert x \rvert$ staje się ogromne (np. $x = 10\,000$ albo $x = -10\,000$), ułamek $\frac{a}{x}$ kurczy się niemal do zera, ale nigdy go nie osiąga (bo licznik $a \neq 0$). Dlatego prosta $y = 0$ (oś $OX$) jest **asymptotą poziomą**, a zbiór wartości wynosi $Z_f = \mathbb{R} \setminus \{0\}$.
+
+A dlaczego w definicji wymagamy $a \neq 0$? Gdyby $a = 0$, mielibyśmy $f(x) = \frac{0}{x} = 0$ dla każdego $x \neq 0$. Wykres zamieniłby się wtedy w poziomą prostą z dziurą w punkcie $(0, 0)$ – zwykłą funkcję stałą, a nie hiperbolę!
+
+### 2. Dlaczego gałęzie leżą w I i III albo w II i IV ćwiartce?
+
+Nie trzeba uczyć się tej zasady na pamięć – wystarczy równanie $x \cdot y = a$:
+
+- **Gdy $a > 0$:** iloczyn $x \cdot y$ jest dodatni, więc $x$ i $y$ muszą mieć **ten sam znak**. Oba dodatnie to **I ćwiartka** ($+, +$), a oba ujemne to **III ćwiartka** ($-, -$).
+- **Gdy $a < 0$:** iloczyn $x \cdot y$ jest ujemny, więc $x$ i $y$ muszą mieć **przeciwne znaki**. Ujemne $x$ i dodatnie $y$ to **II ćwiartka** ($-, +$), a dodatnie $x$ i ujemne $y$ to **IV ćwiartka** ($+, -$).
+
+```text
+          a > 0 (np. y = 4/x)                a < 0 (np. y = -4/x)
+            I i III ćwiartka                   II i IV ćwiartka
+
+                 y ^                                y ^
+                   | *                            * |
+                   | *                            * |
+             II    |  *     I               II   *  |      I
+                   |    * *                    * *  |
+         ----------+---------> x          ----------+---------> x
+              * *  |                                |  * *
+            III  * |       IV               III     | *    IV
+                 * |                                | *
+                 * |                                | *
+```
+
+Zauważ jeszcze jedną elegancką cechę: jeśli punkt $(x, y)$ leży na hiperboli, to punkt $(-x, -y)$ też na niej leży (bo $(-x) \cdot (-y) = x \cdot y = a$). Oznacza to, że każda hiperbola $f(x) = \frac{a}{x}$ jest **środkowo symetryczna względem początku układu $(0, 0)$**.
+
+## Słynna pułapka: czy hiperbola jest malejąca w całej dziedzinie?
+
+To jedna z najczęstszych pułapek na sprawdzianach i egzaminach. Spójrz na wykres $f(x) = \frac{1}{x}$ (dla $a > 0$):
+
+- Gdy wędrujesz po lewej gałęzi w przedziale $(-\infty, 0)$ od lewej do prawej, wykres opada w dół – funkcja jest **malejąca w przedziale $(-\infty, 0)$**.
+- Gdy wędrujesz po prawej gałęzi w przedziale $(0, +\infty)$ od lewej do prawej, wykres też opada w dół – funkcja jest **malejąca w przedziale $(0, +\infty)$**.
+
+Kusi, żeby połączyć te dwa zdania w jedno i powiedzieć: „funkcja $f(x) = \frac{1}{x}$ jest malejąca w całej swojej dziedzinie”. **Stop! Sprawdźmy to na dwóch konkretnych liczbach!**
+
+Weźmy $x_1 = -1$ oraz $x_2 = 1$. Oczywiście $x_1 < x_2$, bo $-1 < 1$. Gdyby funkcja była malejąca w całej dziedzinie, musiałoby zachodzić $f(-1) > f(1)$. Obliczamy wartości:
+
+$$
+f(-1) = \frac{1}{-1} = -1 \qquad \text{oraz} \qquad f(1) = \frac{1}{1} = 1
+$$
+
+Tymczasem $-1 < 1$, czyli $f(-1) < f(1)$! Przy przeskoku przez asymptotę $x = 0$ z lewej gałęzi na prawą wartość funkcji **wzrosła** z $-1$ do $+1$.
+
+```callout
+kind: uwaga
+title: Monotoniczność hiperboli – zapisuj zawsze przedziałami!
+text: 'Dla $a > 0$ funkcja $f(x) = \frac{a}{x}$ jest **malejąca w przedziale $(-\infty, 0)$ oraz malejąca w przedziale $(0, +\infty)$** (nigdy nie pisz ze znakiem sumy $\cup$ ani „w całej dziedzinie”!). Analogicznie dla $a < 0$ funkcja jest **rosnąca w przedziale $(-\infty, 0)$ oraz rosnąca w przedziale $(0, +\infty)$**.'
+```
+
+## Odwrotna proporcjonalność w fizyce, technice i codzienności
+
+Wzór $y = \frac{a}{x}$ pojawia się nieustannie w naukach przyrodniczych, ponieważ wiele praw natury mówi o zachowaniu pewnego stałego iloczynu:
+
+| Dziedzina | Zależność | Stały iloczyn | Interpretacja „na chłopski rozum” |
+|---|---|---|---|
+| Ruch jednostajny | $t = \frac{s}{v}$ | $v \cdot t = s$ | Dwa razy szybsza jazda skraca czas podróży o połowę. |
+| Prawo Boyle'a–Mariotte'a (gazy, stała masa i $T = \text{const}$) | $p = \frac{\text{const}}{V}$ | $p \cdot V = \text{const}$ | Gdy zatkasz strzykawkę i ściśniesz powietrze do połowy objętości, ciśnienie wzrośnie dwukrotnie. |
+| Prawo Ohma (stałe napięcie $U$) | $I = \frac{U}{R}$ | $I \cdot R = U$ | Dwukrotnie większy opór opornika zmniejsza natężenie prądu o połowę. |
+| Wspólna praca (ta sama wydajność) | $t = \frac{W}{n}$ | $n \cdot t = W$ | Dwa razy więcej identycznych pomp opróżni basen dwa razy szybciej. |
+| Prostokąt o stałym polu $P$ | $b = \frac{P}{a}$ | $a \cdot b = P$ | Aby zachować pole działki przy dwukrotnym wydłużeniu jednego boku, drugi trzeba skrócić o połowę. |
+
+## Jak rozwiązywać zadania z odwrotnej proporcjonalności?
+
+Wielu uczniów próbuje rozwiązywać zadania o pompach, pracownikach czy prędkości za pomocą „proporcji na krzyż” – i wpada w pułapkę, bo proporcja na krzyż działa dla proporcjonalności **prostej**, nie odwrotnej! Zamiast zgadywać, korzystaj z niezawodnej metody **stałego iloczynu**. Zobaczmy ją na przykładzie: *Sześć identycznych pomp opróżnia zbiornik w $10\text{ godzin}$. W jakim czasie opróżnią go $4$ takie same pompy?*
+
+```steps
+title: Metoda stałego iloczynu – 6 pomp i 10 godzin
+steps:
+  - icon: 🧠
+    title: Test logiczny (prosta czy odwrotna?)
+    text: 'Zastanów się: jeśli pomp będzie **mniej** (z $6$ spadnie do $4$), to praca zajmie **więcej** czasu czy mniej? Oczywiście więcej! Jedno maleje, drugie rośnie – to odwrotna proporcjonalność.'
+  - icon: ✖️
+    title: Obliczamy stały iloczyn $a = x \cdot y$
+    text: 'Mnożymy liczbę pomp przez czas pracy: $a = 6 \cdot 10 = 60\text{ pompo-godzin}$. Tyle łącznie „pracy pomp” wymaga ten zbiornik (jedna pompa pracowałaby sama $60\text{ godzin}$).'
+  - icon: ➗
+    title: Dzielimy stałą przez nową wartość
+    text: 'Dla $4$ pomp czas musi spełniać warunek $4 \cdot t = 60$. Stąd $t = \frac{60}{4} = 15\text{ godzin}$.'
+  - icon: ✅
+    title: Szybka weryfikacja sensu
+    text: 'Liczba pomp zmalała z $6$ do $4$ (zostały $\frac{2}{3}$ pomp), więc czas wydłużył się z $10$ do $15\text{ godzin}$ (wzrósł $\frac{3}{2}$ raza). Wszystko się zgadza!'
+done: Stały iloczyn całkowicie eliminuje pomyłki z proporcją na krzyż!
+```
+
+```callout
+kind: ciekawostka
+title: Czy odwrotna proporcjonalność w pracy zespołowej działa bez granic?
+text: 'Jeśli $1$ murarz stawia mur w $10\text{ dni}$, to $10$ murarzy może go postawić w $1\text{ dzień}$. Ale czy $10\,000$ murarzy postawi ten sam mur w $86\text{ sekund}$? Nie – przeszkadzaliby sobie na placu budowy! Podobnie w samochodzie nie da się zwiększać prędkości w nieskończoność. Matematyczny wzór $y = \frac{a}{x}$ opisuje zjawisko dobrze tylko w rozsądnym przedziale argumentów.'
+```
+
+## Zadania z rozwiązaniem
+
+```reveal
+title: 'Zadanie 1: Wyznaczanie wzoru hiperboli i jej własności'
+prompt: 'Wykres funkcji $f(x) = \frac{a}{x}$ przechodzi przez punkt $A = (-4, 3)$. Wyznacz współczynnik $a$, podaj ćwiartki układu współrzędnych, w których leży wykres, oraz oblicz $f(6)$.'
+hint: 'Dla każdego punktu $(x, y)$ na hiperboli zachodzi $a = x \cdot y$. Znak liczby $a$ od razu zdradza ćwiartki.'
+answer: 'Obliczamy współczynnik ze stałego iloczynu: $a = (-4) \cdot 3 = -12$, więc wzór funkcji to $f(x) = \frac{-12}{x}$. Ponieważ $a = -12 < 0$, obie gałęzie hiperboli leżą w **II i IV ćwiartce**. Wartość funkcji dla argumentu $6$ wynosi $f(6) = \frac{-12}{6} = -2$.'
+```
+
+```reveal
+title: 'Zadanie 2: Prawo Boyle''a–Mariotte''a w laboratorium'
+prompt: 'Powietrze zamknięte w szczelnym cylindrze z tłokiem zajmuje objętość $V_1 = 6\text{ dm}^3$ pod ciśnieniem $p_1 = 100\text{ kPa}$. Jakie będzie ciśnienie $p_2$, jeśli w stałej temperaturze ściśniemy powietrze do objętości $V_2 = 2{,}5\text{ dm}^3$?'
+hint: 'W przemianie izotermicznej iloczyn ciśnienia i objętości jest stały: $p_1 \cdot V_1 = p_2 \cdot V_2$.'
+answer: 'Z prawa Boyle''a–Mariotte''a mamy $p_1 \cdot V_1 = 100 \cdot 6 = 600\text{ kPa}\cdot\text{dm}^3$. Dla nowej objętości $V_2 = 2{,}5\text{ dm}^3$ zachodzi $p_2 \cdot 2{,}5 = 600$, skąd $p_2 = \frac{600}{2{,}5} = \frac{6000}{25} = 240\text{ kPa}$. Ciśnienie wzrosło do $240\text{ kPa}$.'
+```
+
+```reveal
+title: 'Zadanie 3: Uważne czytanie – dodatkowi pracownicy'
+prompt: 'Ekipa $5$ malarzy maluje halę sportową w $12\text{ dni}$. Ilu **dodatkowych** malarzy o takiej samej wydajności trzeba zatrudnić, aby pomalować tę halę w $10\text{ dni}$?'
+hint: 'Najpierw oblicz łączną liczbę malarzy potrzebnych na $10\text{ dni}$ ze stałego iloczynu, a dopiero potem odejmij $5$ obecnych pracowników.'
+answer: 'Stały iloczyn pracy wynosi $a = 5 \cdot 12 = 60\text{ osobodni}$. Aby zakończyć malowanie w $10\text{ dni}$, potrzeba łącznie $n = \frac{60}{10} = 6$ malarzy. Ponieważ pracuje już $5$ osób, należy zatrudnić $6 - 5 = 1$ dodatkowego malarza.'
+```
+
+## Dopasuj pojęcie do własności
+
+```match
+title: Hiperbola i proporcjonalność – połącz pary
+pairs:
+  - { left: 'odwrotna proporcjonalność $y = \frac{a}{x}$', right: 'stały iloczyn $x \cdot y = a$ dla każdej pary niezerowych wartości' }
+  - { left: 'proporcjonalność prosta $y = ax$', right: 'stały iloraz $\frac{y}{x} = a$; wykres to prosta przez $(0, 0)$' }
+  - { left: 'hiperbola $f(x) = \frac{-6}{x}$', right: 'gałęzie w II i IV ćwiartce; rosnąca przedziałami' }
+  - { left: 'prosta $x = 0$ (oś $OY$)', right: 'asymptota pionowa każdej funkcji $f(x) = \frac{a}{x}$' }
+  - { left: 'punkt $(0, 0)$', right: 'środek symetrii wykresu hiperboli $f(x) = \frac{a}{x}$' }
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się – odwrotna proporcjonalność i hiperbola
+questions:
+  - question: 'Które z poniższych zdań o funkcji $f(x) = \frac{4}{x}$ jest **prawdziwe**?'
+    options:
+      - text: 'Funkcja jest malejąca w przedziale $(-\infty, 0)$ i malejąca w przedziale $(0, +\infty)$, ale nie jest malejąca w całej swojej dziedzinie.'
+        correct: true
+      - text: 'Funkcja jest malejąca w całej swojej dziedzinie $\mathbb{R} \setminus \{0\}$.'
+        feedback: 'To klasyczna pułapka! Sprawdź argumenty $-1 < 1$: mamy $f(-1) = -4 < 4 = f(1)$, więc na całej dziedzinie warunek funkcji malejącej nie zachodzi.'
+      - text: 'Funkcja ma jedno miejsce zerowe w punkcie $x = 0$.'
+        feedback: 'Liczba $0$ nie należy do dziedziny, a ułamek $\frac{4}{x}$ nigdy nie przyjmuje wartości $0$.'
+      - text: 'Wykres funkcji leży w II i IV ćwiartce.'
+        feedback: 'Współczynnik $a = 4$ jest dodatni, więc $x$ i $y$ mają ten sam znak – wykres leży w I i III ćwiartce.'
+    explanation: 'Monotoniczność hiperboli $f(x) = \frac{a}{x}$ określamy zawsze osobno w każdym z dwóch przedziałów dziedziny: $(-\infty, 0)$ oraz $(0, +\infty)$.'
+  - question: 'Wykres funkcji $f(x) = \frac{a}{x}$ przechodzi przez punkt $P = (2, -5)$. W których ćwiartkach układu współrzędnych leży ten wykres?'
+    options:
+      - text: 'w II i IV ćwiartce'
+        correct: true
+      - text: 'w I i III ćwiartce'
+        feedback: 'Sprawdź znak współczynnika: $a = 2 \cdot (-5) = -10 < 0$. Dla ujemnego $a$ gałęzie leżą w ćwiartkach o przeciwnych znakach współrzędnych.'
+      - text: 'tylko w IV ćwiartce'
+        feedback: 'Każda hiperbola $f(x) = \frac{a}{x}$ ($a \neq 0$) określona na $\mathbb{R} \setminus \{0\}$ składa się z dwóch symetrycznych gałęzi w dwóch przeciwległych ćwiartkach.'
+      - text: 'w I i IV ćwiartce'
+        feedback: 'W I ćwiartce iloczyn $x \cdot y$ jest dodatni, a w IV ujemny – nie mogą jednocześnie spełniać warunku $x \cdot y = -10$.'
+    explanation: 'Współczynnik proporcjonalności wynosi $a = 2 \cdot (-5) = -10 < 0$, dlatego gałęzie hiperboli leżą w II i IV ćwiartce.'
+  - question: 'Z jaką średnią prędkością musi jechać pociąg, aby pokonać trasę długości $360\text{ km}$ w czasie $2\text{ godziny i } 15\text{ minut}$?'
+    options:
+      - text: '$160\text{ km/h}$'
+        correct: true
+      - text: '$167\text{ km/h}$'
+        feedback: 'Uważaj przy zamianie minut na godziny! $15\text{ minut}$ to $\frac{15}{60} = 0{,}25\text{ godziny}$, a nie $0{,}15\text{ godziny}$.'
+      - text: '$144\text{ km/h}$'
+        feedback: 'Sprawdź dzielenie: $2\text{ h } 15\text{ min} = 2{,}25\text{ h} = \frac{9}{4}\text{ h}$, więc $v = 360 : \frac{9}{4} = 360 \cdot \frac{4}{9} = 160\text{ km/h}$.'
+      - text: '$180\text{ km/h}$'
+        feedback: 'Z prędkością $180\text{ km/h}$ pociąg przejechałby $360\text{ km}$ w równe $2\text{ godziny}$.'
+    explanation: 'Zamieniamy czas na godziny: $t = 2{,}25\text{ h} = \frac{9}{4}\text{ h}$. Ze wzoru $v = \frac{s}{t}$ otrzymujemy $v = \frac{360}{\frac{9}{4}} = 360 \cdot \frac{4}{9} = 160\text{ km/h}$.'
+  - question: 'Dodatnie wielkości $x$ i $y$ są odwrotnie proporcjonalne. Jeżeli wielkość $x$ wzrośnie czterokrotnie, to wielkość $y$:'
+    options:
+      - text: 'zmaleje czterokrotnie (stanie się $4$ razy mniejsza).'
+        correct: true
+      - text: 'wzrośnie czterokrotnie.'
+        feedback: 'Tak zachowuje się proporcjonalność prosta ($y = ax$), a nie odwrotna.'
+      - text: 'zmaleje o $4$.'
+        feedback: 'W odwrotnej proporcjonalności wielkości zmieniają się przez mnożenie i dzielenie (ile razy), a nie przez dodawanie i odejmowanie.'
+      - text: 'zmaleje dwukrotnie.'
+        feedback: 'Aby iloczyn $x \cdot y$ pozostał bez zmian, pomnożenie $x$ przez $4$ musi zostać zrównoważone podzieleniem $y$ dokładnie przez $4$.'
+    explanation: 'Skoro $(4x) \cdot y_{\text{nowe}} = x \cdot y$, to $y_{\text{nowe}} = \frac{y}{4}$.'
+```
+
+## Podsumowanie
+
+- **Odwrotna proporcjonalność** $f(x) = \frac{a}{x}$ ($a \neq 0$) oznacza, że dla każdej pary argumentu i wartości iloczyn $x \cdot y = a$ jest stały: gdy $x$ rośnie $k$-krotnie, $y$ maleje $k$-krotnie.
+- Dziedziną i zbiorem wartości hiperboli jest zbiór $\mathbb{R} \setminus \{0\}$. Prosta $x = 0$ (oś $OY$) jest asymptotą pionową, a prosta $y = 0$ (oś $OX$) – asymptotą poziomą.
+- Dla $a > 0$ gałęzie hiperboli leżą w **I i III ćwiartce** (funkcja jest malejąca osobno w $(-\infty, 0)$ i osobno w $(0, +\infty)$), a dla $a < 0$ – w **II i IV ćwiartce** (rosnąca osobno w obu przedziałach).
+- Nigdy nie pisz, że hiperbola jest monotoniczna „w całej dziedzinie” – przeskok przez asymptotę $x = 0$ odwraca nierówność między wartościami funkcji!
+- W zadaniach praktycznych (czas i prędkość, prawo Boyle'a–Mariotte'a, prawo Ohma, wspólna praca) zamiast zgadywać proporcję, wyznaczaj stały iloczyn $a = x_1 \cdot y_1 = x_2 \cdot y_2$.
