@@ -255,7 +255,7 @@ parts:
         why: 'Prędkość stoi we wzorze w kwadracie: dwa razy większa prędkość to $2 \cdot 2 = 4$ razy większe $v^2$ – i cztery razy większa potrzebna siła.'
       - eq: 'F_{\text{d}2} = \frac{1\,200 \cdot 400}{50}\text{ N} = 1\,200 \cdot 8\text{ N}'
     final: 'F_{\text{d}2} = 9\,600\text{ N}'
-result: 'Prędkość wzrosła $2\times$, a potrzebna siła tarcia aż **$4\times$** – z $2\,400\text{ N}$ do $9\,600\text{ N}$. Na mokrej albo oblodzonej drodze tarcie może tyle nie dać – i auto wypada z zakrętu.'
+result: 'Prędkość wzrosła $2\times$, a potrzebna siła tarcia aż **$4\times$** – z $2\,400\text{ N}$ do $9\,600\text{ N}$.'
 ```
 
 **Wnioski z życia:** Na idealnie suchym asfalcie opony takiego auta mogą wygenerować maksymalnie około $9\,500\text{–}10\,000\text{ N}$ tarcia – więc przy $72\text{ km/h}$ jedziesz na absolutnej granicy poślizgu. Po deszczu maksymalne tarcie spada do ok. $4\,700\text{ N}$ – za mało już przy $72\text{ km/h}$. A na lodzie wynosi tylko ok. $1\,200\text{ N}$: wówczas nawet przy $36\text{ km/h}$ (potrzeba $2\,400\text{ N}$) tarcie nie udźwignie etatu siły dośrodkowej i samochód wyjedzie z zakrętu w stronę stycznej!
