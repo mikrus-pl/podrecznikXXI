@@ -7,12 +7,18 @@
  *   npm run film -- pion                # tylko pionowy
  *   npm run film -- --klatki=3,7.5,14   # zamiast filmu: kadry PNG z podanych sekund (szybki podgląd)
  *   npm run film -- --tylko-social      # bez nagrywania: same wersje do serwisów z gotowych plików
+ *   npm run film -- --petla             # wersja zapętlona → filmy/podrecznik-xxi-poziom-petla.mp4 i …-pion-petla.mp4
  *
  * Każdy format powstaje w dwóch plikach:
  *   podrecznik-xxi-<format>.mp4         – pełna jakość (60 kl./s, bez dźwięku): do montażu i archiwum
  *   podrecznik-xxi-<format>-social.mp4  – do wrzucenia na Facebooka, X, LinkedIna: 30 kl./s, ok. 8 Mb/s
  *                                         (kilkanaście MB) i cicha ścieżka dźwięku – takie ustawienia mieszczą się
  *                                         w wymaganiach wszystkich trzech serwisów
+ *
+ * Wersja zapętlona (`--petla`, pliki z końcówką `-petla`) to osobny film do odtwarzania w kółko: zaczyna się
+ * od gotowej sceny, a ostatnia klatka przechodzi w pierwszą bez skoku. Po nagraniu skrypt to sprawdza – robi jeszcze
+ * jedną klatkę (pierwszą następnego obiegu) i porównuje ją z pierwszą klatką filmu. Opcje `--klatki`
+ * i `--tylko-social` działają z `--petla` tak samo; kadr z sekundy dłuższej niż pętla pochodzi z następnego obiegu.
  *
  * Opcje: --url=http://localhost:5273  --out=filmy  --crf=15 (mniej = lepsza jakość i większy plik)
  *        --rysunki=dna,neuron,atom (inne rysunki nad książką niż ustawione w filmie – do prób)
@@ -25,9 +31,9 @@
  * Wymaga: Google Chrome (inna ścieżka: zmienna CHROME) i ffmpeg. Chrome pracuje na karcie graficznej; naraz działa
  * jedna przeglądarka, a po zakończeniu (także po błędzie) skrypt po sobie sprząta.
  */
-import { execFileSync, spawn } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
-import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -42,6 +48,9 @@ if (unknown.length) {
   process.exit(1);
 }
 const formats = wanted.length ? wanted : Object.keys(FORMATS);
+const looped = args.includes("--petla");
+/** Nazwa pliku bez rozszerzenia: podrecznik-xxi-poziom, podrecznik-xxi-pion-petla… */
+const nameOf = (format) => `podrecznik-xxi-${format}${looped ? "-petla" : ""}`;
 const base = opt("url", "http://localhost:5273").replace(/\/$/, "");
 const outDir = resolve(opt("out", "filmy"));
 const crf = opt("crf", "15");
@@ -63,17 +72,20 @@ const megabytes = (file) => `${(statSync(file).size / 1e6).toFixed(1)} MB`;
  * Wersja do serwisów społecznościowych z gotowego pliku w pełnej jakości. Pełna jakość ma 60 kl./s i ok. 30 Mb/s –
  * to więcej, niż serwisy przyjmują bez kłopotów (LinkedIn: do 25–30 Mb/s, Facebook zaleca 30 kl./s). Tu zostaje co
  * druga klatka (30 kl./s), strumień jest ograniczony do ok. 8 Mb/s, a do obrazu dochodzi cicha ścieżka AAC,
- * bo część narzędzi do publikacji odrzuca pliki bez dźwięku.
+ * bo część narzędzi do publikacji odrzuca pliki bez dźwięku. Cisza kończy się odrobinę przed obrazem: odtwarzacz,
+ * który zapętla film, nie może czekać na dźwięk dłuższy od obrazu, bo na szwie pętli stanąłby na ułamek sekundy.
  */
 function social(master) {
   const file = master.replace(/\.mp4$/, "-social.mp4");
+  const seconds = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", master], { encoding: "utf8" }));
+  if (!(seconds > 1)) fail(`Nie umiem odczytać długości filmu: ${master}`);
   execFileSync(
     "ffmpeg",
     [
       "-y", "-loglevel", "error",
       "-i", master,
-      "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000",
-      "-map", "0:v:0", "-map", "1:a:0", "-shortest",
+      "-f", "lavfi", "-i", `anullsrc=channel_layout=stereo:sample_rate=48000:duration=${(seconds - 0.1).toFixed(3)}`,
+      "-map", "0:v:0", "-map", "1:a:0",
       "-vf", "fps=30",
       "-c:v", "libx264", "-preset", "slow", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M",
       "-profile:v", "high", "-level:v", "4.1", "-pix_fmt", "yuv420p", "-g", "60",
@@ -85,6 +97,24 @@ function social(master) {
   );
   console.log(`  do serwisów: ${file} · ${megabytes(file)}`);
 }
+
+/**
+ * Podobieństwo dwóch zrzutów (PNG) jako PSNR w decybelach: im więcej, tym bliższe sobie; Infinity = identyczne.
+ * Dla orientacji: sąsiednie klatki filmu mają ok. 30–40 dB, a różnicy powyżej 50 dB oko nie widzi.
+ */
+function psnr(a, b) {
+  const dir = mkdtempSync(join(tmpdir(), "podrecznik-film-szew-"));
+  try {
+    writeFileSync(join(dir, "a.png"), a);
+    writeFileSync(join(dir, "b.png"), b);
+    const r = spawnSync("ffmpeg", ["-hide_banner", "-i", join(dir, "a.png"), "-i", join(dir, "b.png"), "-lavfi", "psnr", "-f", "null", "-"], { encoding: "utf8" });
+    const m = /average:(inf|[\d.]+)/.exec(r.stderr ?? "");
+    return m ? (m[1] === "inf" ? Infinity : Number(m[1])) : NaN;
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+const decibels = (x) => (x === Infinity ? "identyczne" : `${x.toFixed(1)} dB`);
 
 const needFfmpeg = () => {
   try {
@@ -98,8 +128,8 @@ const needFfmpeg = () => {
 if (args.includes("--tylko-social")) {
   needFfmpeg();
   for (const format of formats) {
-    const master = join(outDir, `podrecznik-xxi-${format}.mp4`);
-    if (!existsSync(master)) fail(`Nie ma pliku ${master} – najpierw nagraj film: npm run film -- ${format}`);
+    const master = join(outDir, `${nameOf(format)}.mp4`);
+    if (!existsSync(master)) fail(`Nie ma pliku ${master} – najpierw nagraj film: npm run film -- ${format}${looped ? " --petla" : ""}`);
     console.log(`${format}:`);
     social(master);
   }
@@ -210,7 +240,7 @@ await send("Page.enable");
 for (const format of formats) {
   const [width, height] = FORMATS[format];
   await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
-  await send("Page.navigate", { url: `${base}/film?nagranie${figures ? `&rysunki=${encodeURIComponent(figures)}` : ""}` });
+  await send("Page.navigate", { url: `${base}/film?nagranie${looped ? "&petla" : ""}${figures ? `&rysunki=${encodeURIComponent(figures)}` : ""}` });
   let ready = false;
   for (let i = 0; i < 300 && !ready; i++) {
     await sleep(100);
@@ -225,19 +255,20 @@ for (const format of formats) {
     mkdirSync(dir, { recursive: true });
     let at = 0;
     for (const s of [...stills].sort((a, b) => a - b)) {
-      const frame = Math.min(frames, Math.max(1, Math.round(s * fps)));
+      // pętla nie ma końca: sekunda dłuższa niż okres to kadr z następnego obiegu
+      const frame = Math.max(1, looped ? Math.round(s * fps) : Math.min(frames, Math.round(s * fps)));
       if (frame - at > 1) await page(`(async () => { for (let i = 0; i < ${frame - at - 1}; i++) await __film.frame(false); })()`);
       if (frame > at) await page("__film.frame()");
       at = frame;
-      const file = join(dir, `${format}-${s.toFixed(2).padStart(5, "0")}s.png`);
+      const file = join(dir, `${looped ? "petla-" : ""}${format}-${s.toFixed(2).padStart(5, "0")}s.png`);
       writeFileSync(file, await shot());
       console.log("kadr", file);
     }
     continue;
   }
 
-  const file = join(outDir, `podrecznik-xxi-${format}.mp4`);
-  console.log(`${format}: ${width}×${height}, ${seconds} s, ${fps} kl./s (${frames} klatek) → ${file}`);
+  const file = join(outDir, `${nameOf(format)}.mp4`);
+  console.log(`${format}${looped ? ", pętla" : ""}: ${width}×${height}, ${seconds} s, ${fps} kl./s (${frames} klatek) → ${file}`);
   ffmpeg = spawn(
     "ffmpeg",
     [
@@ -259,8 +290,8 @@ for (const format of formats) {
   const started = Date.now();
   let previous = null;
   let repeats = 0;
-  for (let i = 0; i < frames; i++) {
-    if (encoderDown) fail("ffmpeg zakończył pracę przed końcem nagrania.", 5);
+  /** Następna klatka filmu jako zrzut PNG. */
+  const nextFrame = async () => {
     await page("__film.frame()");
     let png = await shot();
     // dwie klatki nigdy nie są identyczne (cząstki migoczą); taki sam zrzut znaczy, że ekran nie zdążył się odświeżyć
@@ -270,6 +301,13 @@ for (const format of formats) {
       png = await shot();
     }
     previous = png;
+    return png;
+  };
+  const opening = [];
+  for (let i = 0; i < frames; i++) {
+    if (encoderDown) fail("ffmpeg zakończył pracę przed końcem nagrania.", 5);
+    const png = await nextFrame();
+    if (looped && i < 2) opening.push(png);
     if (!encoder.stdin.write(png)) await once(encoder.stdin, "drain");
     if ((i + 1) % 120 === 0 || i + 1 === frames) {
       const perFrame = (Date.now() - started) / (i + 1);
@@ -281,9 +319,18 @@ for (const format of formats) {
   ffmpeg = null;
   if (code !== 0) fail(`ffmpeg zakończył się błędem (${code}).`, 5);
   console.log(`  pełna jakość: ${megabytes(file)}${repeats ? ` · powtórzonych zrzutów: ${repeats}` : ""}`);
+  if (looped) {
+    // Szew pętli: klatka po ostatniej ma być pierwszą klatką filmu. Dla porównania – o ile różnią się dwie
+    // pierwsze klatki (zwykły ruch w scenie); szew jest dobry, gdy różnica na nim jest wyraźnie mniejsza.
+    const seam = psnr(opening[0], await nextFrame());
+    const motion = psnr(opening[0], opening[1]);
+    const good = seam >= 45 && seam >= motion + 6;
+    console.log(`  szew pętli: klatka po ostatniej a pierwsza – ${decibels(seam)} (dwie sąsiednie klatki: ${decibels(motion)})${good ? "" : "  ← UWAGA: pętla się nie domyka"}`);
+    if (!good) process.exitCode = 6;
+  }
   social(file);
 }
 
 clearTimeout(hard);
 ws.close();
-process.exit(0);
+process.exit(process.exitCode ?? 0);

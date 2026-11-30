@@ -13,7 +13,7 @@
 import type { Cloud } from "./cloud";
 import { HERO_SHAPES, scatterForm, type HeroShape } from "./forms";
 import { apply3, ID3, lensShift, lookAt, mul3, mul4, mulberry32, perspective, rotX, rotY, type M3, type V3 } from "./math";
-import { PLANET_VERT, planetFrag, POINTS_FRAG, POINTS_VERT } from "./shaders";
+import { loopDefine, PLANET_VERT, planetFrag, POINTS_FRAG, POINTS_VERT } from "./shaders";
 import { BEAM, beam, book, dust, DUST_BOX, ground, groundY, kid, robot, WORLD } from "./stage";
 
 export interface StageRect {
@@ -49,6 +49,13 @@ export interface HeroEngineOptions {
    * `figure` – sam rysunek z cząstek na przezroczystym tle (ilustracja w lekcji); kolejne rysunki wybiera `goTo`.
    */
   mode?: "world" | "figure";
+  /**
+   * Film w pętli: okres (s), po którym scena ma wrócić dokładnie do tego samego stanu. Drżenie i migotanie cząstek,
+   * wędrujące impulsy, kręgi na gruncie i dryf pyłu dopasowują wtedy tempo tak, żeby w okresie zmieściła się ich
+   * całkowita liczba (makra w `shaders.ts`). Resztę – przemiany, gesty, kamerę i obrót rysunków (`rot`) – musi
+   * powtarzać co okres ten, kto steruje sceną (`HeroFilm.tsx`).
+   */
+  loopSeconds?: number;
 }
 
 const FOV = (28 * Math.PI) / 180;
@@ -223,8 +230,9 @@ export class HeroEngine {
     const count = (k: keyof typeof COUNTS) => this.count(k);
     this.dprCap = this.quality < 1 ? 1.75 : 2;
 
-    this.points = this.program(POINTS_VERT, POINTS_FRAG, ["aA", "aB", "aMA", "aMB", "aSeed"]);
-    this.planet = this.program(PLANET_VERT, planetFrag(Boolean(gl.getExtension("OES_standard_derivatives"))), ["aP"]);
+    const loop = opts.loopSeconds ? loopDefine(opts.loopSeconds) : "";
+    this.points = this.program(loop + POINTS_VERT, POINTS_FRAG, ["aA", "aB", "aMA", "aMB", "aSeed"]);
+    this.planet = this.program(PLANET_VERT, loop + planetFrag(Boolean(gl.getExtension("OES_standard_derivatives"))), ["aP"]);
     for (const n of [
       "uViewProj", "uRotA", "uRotB", "uOrigin", "uScale", "uMorph", "uSpread", "uChaos", "uIntro", "uTime", "uPx", "uFocus", "uAperture",
       "uGain", "uSize", "uMinPx", "uPulse", "uFlash", "uCam", "uPlanet", "uLight", "uKey", "uFalloff", "uAmbient", "uSolid", "uWrapMin", "uWrapSize", "uDrift",
@@ -340,11 +348,12 @@ export class HeroEngine {
   /**
    * Jedna klatka o zadanym kroku czasu – do nagrań klatka po klatce. Własna pętla silnika ma wtedy stać
    * (`setVisible(false)`), a czas przesuwa ten, kto nagrywa: wynik nie zależy od szybkości sprzętu.
+   * Z `draw = false` scena tylko liczy stan – tak przewija się czas, którego nikt nie ogląda (rozbieg przed pętlą).
    */
-  step(dt: number) {
+  step(dt: number, draw = true) {
     if (this.destroyed) return;
     this.update(dt);
-    this.draw();
+    if (draw) this.draw();
   }
 
   /**
@@ -353,6 +362,11 @@ export class HeroEngine {
    */
   get flashLevel() {
     return this.flash;
+  }
+
+  /** Czy wejście sceny już się skończyło: postaci, książka i pierwszy rysunek stoją na swoich miejscach. */
+  get entered() {
+    return this.introT >= 1 && this.from >= 0;
   }
 
   /** Scena od początku: rozsypane gwiazdy i wejście (pierwszy rysunek z listy). */

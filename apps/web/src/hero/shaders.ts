@@ -9,11 +9,32 @@
  * Mieszanie jest addytywne, a alfa każdej cząstki równa się jej jasności – piksele pozostają poprawnie
  * „przemnożone przez alfę”, więc przeglądarka składa płótno z tłem strony tak, jakby światło się dodawało
  * (zapis „kolor bez alfy” część przeglądarek po prostu pomija). Nieprzezroczysta jest tylko tarcza planety.
+ *
+ * Film w pętli: silnik dopisuje na początku obu shaderów `#define LOOP <sekundy>` (`loopDefine`). Wszystko, co zależy
+ * od czasu, ma wtedy po jednym okresie wrócić dokładnie do tego samego stanu – ostatnia klatka filmu przechodzi
+ * w pierwszą bez skoku. Na stronie LOOP nie ma i shadery liczą dokładnie to, co bez tych makr.
  */
+
+/** Nagłówek dla filmu w pętli: okres (s), po którym scena wraca do tego samego stanu. */
+export const loopDefine = (seconds: number) => `#define LOOP ${seconds.toFixed(4)}\n`;
+
+/**
+ * Tempo dopasowane do pętli: w jednym okresie ma się zmieścić całkowita liczba drgań (FREQ, częstość w rad/s)
+ * albo obiegów (RATE, obiegi na sekundę). Bez LOOP makra niczego nie zmieniają.
+ */
+const LOOP_MACROS = /* glsl */ `
+#ifdef LOOP
+#define FREQ(w) (floor((w) * LOOP / 6.2831853 + 0.5) * 6.2831853 / LOOP)
+#define RATE(r) (floor((r) * LOOP + 0.5) / LOOP)
+#else
+#define FREQ(w) (w)
+#define RATE(r) (r)
+#endif
+`;
 
 export const POINTS_VERT = /* glsl */ `
 precision highp float;
-
+${LOOP_MACROS}
 attribute vec4 aA;      // kształt A: pozycja + parametr krzywej
 attribute vec4 aB;      // kształt B
 attribute vec4 aMA;     // A: przepływ, ton, rozmiar, normalna
@@ -83,7 +104,7 @@ void main() {
   float cs = cos(ang);
   float sn = sin(ang);
   p.xz = vec2(p.x * cs - p.z * sn, p.x * sn + p.z * cs);
-  vec3 q = p * 1.4 + aSeed.yzw * 6.2831 + uTime * 0.31;
+  vec3 q = p * 1.4 + aSeed.yzw * 6.2831 + uTime * FREQ(0.31);
   vec3 turb = vec3(
     sin(q.y * 1.7) + sin(q.z * 2.3 + 1.3),
     sin(q.z * 1.9 + 2.1) + sin(q.x * 2.1 + 0.7),
@@ -91,12 +112,21 @@ void main() {
   p += k * uChaos * 0.2 * turb;
 
   // spoczynek: ledwie widoczne drżenie, żeby obraz żył
-  p += 0.005 * vec3(sin(uTime * 0.9 + aSeed.y * 40.0), cos(uTime * 0.8 + aSeed.z * 40.0), sin(uTime * 0.7 + aSeed.w * 40.0));
+  p += 0.005 * vec3(sin(uTime * FREQ(0.9) + aSeed.y * 40.0), cos(uTime * FREQ(0.8) + aSeed.z * 40.0), sin(uTime * FREQ(0.7) + aSeed.w * 40.0));
 
   vec3 world = p * uScale + uOrigin;
 
+#ifdef LOOP
+  // Pył w pętli nie może odpłynąć na dobre: drobina dryfuje przez jeden okres, gaśnie, wraca na początek swojej
+  // drogi i jaśnieje znowu. Każda robi to w innej chwili, więc pyłu jest stale tyle samo.
+  float life = fract(uTime / LOOP + aSeed.y);
+#endif
   if (uWrapMin.w > 0.5) {
+#ifdef LOOP
+    world += uDrift * ((life - 0.5) * LOOP) * (0.35 + aSeed.x);
+#else
     world += uDrift * uTime * (0.35 + aSeed.x);
+#endif
     world = mod(world - uWrapMin.xyz, uWrapSize) + uWrapMin.xyz;
   }
 
@@ -139,7 +169,7 @@ void main() {
   float pulse = 0.0;
   if (afl >= 1.0) {
     float cnt = floor(afl);
-    float rate = fract(afl);
+    float rate = RATE(fract(afl));
     float ph = fl > 0.0 ? fract(uTime * rate - u * cnt) : fract(uTime * rate + u * cnt);
     pulse = pow(1.0 - ph, 7.0) * uPulse;
   }
@@ -154,7 +184,11 @@ void main() {
   float coc = abs(depth - uFocus) / depth * uAperture * uPx / uFocus;
   float size = px + coc;
   float alpha = uGain * lit * (1.0 + pulse * 0.7 + uFlash);
-  alpha *= 0.84 + 0.16 * sin(uTime * (1.3 + aSeed.z * 2.0) + aSeed.w * 6.2831);
+  alpha *= 0.84 + 0.16 * sin(uTime * FREQ(1.3 + aSeed.z * 2.0) + aSeed.w * 6.2831);
+#ifdef LOOP
+  // średnia jasność okna to 0,8 – stąd mnożnik 1,25: pyłu ma być w pętli tyle samo, co bez niej
+  if (uWrapMin.w > 0.5) alpha *= 1.25 * smoothstep(0.0, 0.2, life) * (1.0 - smoothstep(0.8, 1.0, life));
+#endif
   alpha *= pow(px / size, 1.45);
   float s = max(size, uMinPx);
   alpha *= (size * size) / (s * s);     // drobiny mniejsze od piksela przygasają, zamiast migotać
@@ -210,7 +244,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-
+${LOOP_MACROS}
 varying vec2 vNdc;
 uniform vec3 uCam;
 uniform vec3 uFwd;
@@ -273,7 +307,7 @@ void main() {
 #ifdef DERIV
       // kręgi rozchodzące się od książki po gruncie – jak fale po wodzie
       float arc = R * acos(clamp(n.y, -1.0, 1.0));
-      float v = arc * 1.15 - uTime * 0.16;
+      float v = arc * 1.15 - uTime * RATE(0.16);
       float fw = fwidth(v);
       float tri = abs(fract(v - 0.5) - 0.5);
       float ring = (1.0 - smoothstep(0.0, fw * 1.6, tri)) * smoothstep(0.4, 0.08, fw);
@@ -298,7 +332,7 @@ void main() {
     float x = length(pb.xz) / rb;
     float body = sqrt(max(1.0 - x * x, 0.0)) * smoothstep(1.0, 0.72, x);
     float ends = smoothstep(0.0, 0.025, hb) * (1.0 - smoothstep(0.5, 1.0, hb));
-    float streak = 0.84 + 0.16 * sin(hb * 38.0 - uTime * 2.4);
+    float streak = 0.84 + 0.16 * sin(hb * 38.0 - uTime * FREQ(2.4));
     col += RAY * body * ends * streak * pow(uBeam.z / rb, 0.62) * uBeamGain;
   }
 

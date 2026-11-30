@@ -96,6 +96,7 @@ npm run film                        # filmy/podrecznik-xxi-poziom.mp4 (1920×108
 npm run film -- pion                # tylko jeden format
 npm run film -- --klatki=3,7.5,14   # zamiast filmu kadry PNG z podanych sekund – szybki podgląd po zmianie
 npm run film -- --tylko-social      # bez nagrywania: same wersje do serwisów z gotowych plików
+npm run film -- --petla             # wersja zapętlona: …-poziom-petla.mp4 i …-pion-petla.mp4 (opis niżej)
 ```
 
 Każdy format powstaje w dwóch plikach: `podrecznik-xxi-<format>.mp4` to pełna jakość (60 kl./s, ok. 30 Mb/s, bez
@@ -104,15 +105,15 @@ ok. 8 Mb/s, czyli kilkanaście MB, z cichą ścieżką dźwięku). Pełna jakoś
 przyjmuje strumień do 25–30 Mb/s, a Facebook zaleca 30 kl./s.
 
 - `HeroFilm.tsx` – strona `/film` (tylko tryb deweloperski, do builda nie trafia) i **przebieg filmu** w stałej
-  `FILM`: długość, rysunki, chwile przemian, obrót, gesty. Otwarta w przeglądarce odtwarza film w pętli; kadr
-  dopasowuje się do okna (poziomy albo pionowy). W pionie adres stoi wyżej, bo dół kadru zasłaniają w aplikacjach
-  przyciski i podpis.
+  `FILM`: długość, rysunki, chwile przemian, obrót, gesty (wersja zapętlona: stała `LOOP`, strona `/film?petla`).
+  Otwarta w przeglądarce odtwarza film na żywo; kadr dopasowuje się do okna (poziomy albo pionowy). W pionie adres
+  stoi wyżej, bo dół kadru zasłaniają w aplikacjach przyciski i podpis.
 - `scripts/film.mjs` – nagranie. Chrome bez okna otwiera `/film?nagranie`, a skrypt przesuwa film **klatka po klatce**
   (`window.__film.frame()`), robi zrzut i podaje go do ffmpeg. Czas filmu nie zależy od szybkości sprzętu.
   Wymaga Chrome i ffmpeg; folder `filmy/` nie jest wersjonowany.
 - W silniku służą do tego trzy metody: `setOrbit(yaw, pitch, zoom)` – obrót całej sceny wokół osi planety
   (kamera okrąża scenę, pył i niebo stoją, światło kierunkowe idzie za kamerą), `step(dt)` – jedna klatka
-  o zadanym kroku czasu, `restart()` – scena od początku.
+  o zadanym kroku czasu (`step(dt, false)` liczy stan bez rysowania), `restart()` – scena od początku.
 - **Adres na dole** ma wyglądać jak część sceny, a nie naklejka: krój i barwy znaku marki (nazwa biała, końcówka
   w limonce, przedrostek przygaszony), litery lekko jaśniejsze u góry, miękka poświata jak cząstki. Przy wejściu
   napis łapie ostrość, a gdy rysunek się domyka i scena rozbłyska, jaśnieje też poświata napisu (`flashLevel`
@@ -121,6 +122,32 @@ przyjmuje strumień do 25–30 Mb/s, a Facebook zaleca 30 kl./s.
   bokiem i jedna postać staje za drugą, silnik przygasza tę tylną – inaczej oczy robota świeciłyby na głowie dziecka.
 - **Rysunki do filmu muszą być zwarte.** Przy obrocie planety rysunek ustawia się też bokiem do widza; długa fala
   wychodzi wtedy poza pionowy kadr. Stąd w filmie atom, DNA, magnes i ostrosłup.
+
+### Wersja zapętlona
+
+`npm run film -- --petla` nagrywa osobny film do odtwarzania w kółko: `podrecznik-xxi-<format>-petla.mp4`
+i `…-petla-social.mp4`. Zaczyna się od gotowej sceny (postaci, książka, pierwszy rysunek), trwa 16 s i kończy się
+tak, że ostatnia klatka przechodzi w pierwszą bez skoku. Podgląd na żywo: `/film?petla`.
+
+Nie ma tu przenikania obrazu ani montażu – scena jest po prostu **okresowa**: po 16 s wszystko wraca dokładnie
+do tego samego stanu. Składa się na to kilka rzeczy:
+
+- **Przebieg** (stała `LOOP` w `HeroFilm.tsx`): planeta robi cały obrót – zwalnia, gdy stoi przodem, ale nie
+  staje; są cztery przemiany, z których ostatnia wraca do pierwszego rysunku; gesty postaci są zaraz po starcie.
+  Zdarzenia są przypisane do numerów klatek, więc każdy obieg jest taki sam co do klatki.
+- **Zegary rysunków.** Obrót rysunku (`rot(t)`) liczy się od środka czasu, w którym rysunek jest na ekranie, a zegar
+  cofa się o okres wtedy, gdy rysunku nie widać. Rysunek wraca więc w każdym obiegu ustawiony tak samo.
+- **Silnik z opcją `loopSeconds`** dopisuje do shaderów `#define LOOP`. Drżenie i migotanie cząstek, impulsy
+  na krzywych, kręgi na gruncie i smugi w snopie zaokrąglają wtedy tempo tak, żeby w okresie zmieściła się
+  całkowita liczba drgań (makra `FREQ` i `RATE` w `shaders.ts`). Pył nie może odpłynąć na dobre, więc każda drobina
+  dryfuje przez jeden okres, gaśnie, wraca i jaśnieje znowu – każda w innej chwili. Bez tej opcji shadery liczą
+  dokładnie to, co wcześniej.
+- **Rozbieg.** Przed pierwszą klatką scena przechodzi bez rysowania wejście i jeden pełny obieg, żeby rozbłysk
+  i gesty były w tym samym stanie, w jakim będą na końcu każdego następnego obiegu.
+- **Kontrola szwu.** Po nagraniu skrypt robi jeszcze jedną klatkę – pierwszą następnego obiegu – i porównuje ją
+  z pierwszą klatką filmu. Mają być niemal identyczne (ok. 80 dB i więcej; sąsiednie klatki mają ok. 40 dB).
+  Przy gorszym wyniku skrypt ostrzega i kończy się kodem 6. Jeśli dodasz do sceny coś, co zależy od czasu,
+  tu wyjdzie, czy pętla nadal się domyka.
 
 ## Zasady
 

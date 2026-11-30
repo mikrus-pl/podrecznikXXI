@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CosmicBackground } from "../components/CosmicBackground";
-import type { HeroEngine, Who } from "./engine";
+import type { HeroEngine, HeroEngineOptions, Who } from "./engine";
+import { HERO_SHAPES, type HeroShape } from "./forms";
 import "./HeroFilm.css";
 
 /**
@@ -39,6 +40,34 @@ export const FILM = {
   ] as { at: number; who: Who }[],
 };
 
+/**
+ * Wersja zapętlona (`/film?petla`): film bez początku i końca, do odtwarzania w kółko. Już pierwsza klatka pokazuje
+ * gotową scenę – postaci, książkę i pierwszy rysunek – a ostatnia przechodzi w pierwszą bez skoku.
+ *
+ * Żeby tak było, po `seconds` sekundach wszystko musi wrócić dokładnie do tego samego stanu: planeta robi cały
+ * obrót, ostatnia przemiana wraca do pierwszego rysunku, każdy rysunek ma własny zegar (`loopPlayer`), a silnik
+ * dopasowuje do długości pętli tempo drgań, impulsów i pyłu (`loopSeconds`). Zdarzenia są przypisane do numerów
+ * klatek, więc każdy obieg jest taki sam co do klatki.
+ */
+export const LOOP = {
+  seconds: 16,
+  fps: 60,
+  figures: FILM.figures,
+  morphSeconds: 2,
+  /** początek pierwszej przemiany – po gestach postaci; kolejne są rozłożone równo aż do ostatniej */
+  firstMorphAt: 2,
+  /** ostatnia przemiana wraca do pierwszego rysunku; tyle sekund przed końcem pętli rysunek już stoi */
+  settledBeforeEnd: 0.6,
+  /** obroty planety na pętlę – liczba całkowita, inaczej koniec nie trafi w początek (minus jak w filmie) */
+  turns: -1,
+  /** o ile obrót zwalnia, gdy scena stoi przodem do widza, i przyspiesza, gdy stoi tyłem (0 = stałe tempo) */
+  linger: 0.4,
+  /** zaraz po starcie, gdy scena stoi przodem: dziecko podskakuje, robot robi piruet */
+  gestures: [
+    { at: 0.25, who: "kid" },
+    { at: 0.65, who: "robot" },
+  ] as { at: number; who: Who }[],
+};
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const smooth = (x: number) => {
@@ -56,8 +85,14 @@ function glide(x: number, r: number) {
   return v * (x - r / 2);
 }
 
-/** Kamera w chwili t: obrót sceny, lekkie spojrzenie z góry w połowie obrotu, dojazd na początku i na końcu. */
-function camera(t: number) {
+interface Camera {
+  yaw: number;
+  pitch: number;
+  zoom: number;
+}
+
+/** Kamera filmu w chwili t: obrót sceny, lekkie spojrzenie z góry w połowie obrotu, dojazd na początku i na końcu. */
+function camera(t: number): Camera {
   const x = clamp01((t - FILM.turn.from) / (FILM.turn.to - FILM.turn.from));
   const arrive = 1 - (1 - clamp01(t / 2.8)) ** 3;
   return {
@@ -67,8 +102,147 @@ function camera(t: number) {
   };
 }
 
+/**
+ * Kamera pętli w chwili t. Obrót nigdy nie staje, tylko zwalnia przy widoku z przodu; gdy scena stoi tyłem,
+ * patrzymy lekko z góry i z nieco dalsza. Każda z tych wielkości wraca po `LOOP.seconds` do tej samej wartości
+ * i tego samego tempa zmian.
+ */
+function loopCamera(t: number): Camera {
+  const a = (Math.PI * 2 * t) / LOOP.seconds;
+  const back = Math.sin(a / 2) ** 2;
+  return { yaw: LOOP.turns * (a - LOOP.linger * Math.sin(a)), pitch: 0.075 * back, zoom: 0.97 + 0.03 * back };
+}
+
+/** Początki przemian w pętli z `n` rysunkami; ostatnia wraca do rysunku pierwszego. */
+function loopMorphs(n: number): number[] {
+  if (n < 2) return [];
+  const first = LOOP.firstMorphAt;
+  const last = LOOP.seconds - LOOP.settledBeforeEnd - LOOP.morphSeconds;
+  return Array.from({ length: n }, (_, i) => first + ((last - first) * i) / (n - 1));
+}
+
 /** Wejście adresu (0…1): napis wyostrza się i zbiera litery, jak obraz łapiący ostrość. */
 const addressIn = (t: number) => smooth((t - 0.3) / 1.1);
+
+/** Ustawia kamerę sceny i widoczność adresu (0…1). */
+type Show = (e: HeroEngine, cam: Camera, address: number) => void;
+
+/** To, czym film różni się od pętli: jak scena startuje i jak przechodzi do następnej klatki. */
+interface Player {
+  seconds: number;
+  fps: number;
+  /** ustawienia silnika: rysunki, czas przemiany, a w pętli także kształty z własnym zegarem i okres */
+  engine: Pick<HeroEngineOptions, "figures" | "shapes" | "morphSeconds" | "loopSeconds">;
+  /** scena gotowa do pierwszej klatki (świeża albo po `restart()`) */
+  start(e: HeroEngine): void;
+  /** następna klatka nagrania */
+  frame(e: HeroEngine): void;
+  /** podgląd na żywo: minęło `dt` sekund */
+  live(e: HeroEngine, dt: number): void;
+}
+
+function filmPlayer(ids: string[], show: Show): Player {
+  let t = 0;
+  const pose = (e: HeroEngine) => show(e, camera(t), addressIn(t));
+  const advance = (e: HeroEngine, dt: number) => {
+    const before = t;
+    t += dt;
+    FILM.morphAt.forEach((at, i) => {
+      if (before < at && at <= t) e.goTo(i + 1);
+    });
+    for (const g of FILM.gestures) if (before < g.at && g.at <= t) e.poke(g.who);
+    pose(e);
+    e.step(dt);
+  };
+  // początek filmu: scena jest już `lead` sekund po starcie (liczone drobnymi krokami, jak na żywo)
+  const start = (e: HeroEngine) => {
+    t = 0;
+    pose(e);
+    for (let left = FILM.lead; left > 1e-6; left -= 1 / 60) e.step(Math.min(left, 1 / 60));
+  };
+  return {
+    seconds: FILM.seconds,
+    fps: FILM.fps,
+    engine: { figures: ids, morphSeconds: FILM.morphSeconds },
+    start,
+    frame: (e) => advance(e, 1 / FILM.fps),
+    // po ostatniej klatce chwila przerwy i film zaczyna się od nowa
+    live(e, dt) {
+      if (t < FILM.seconds) advance(e, dt);
+      else if ((t += dt) > FILM.seconds + 1.5) {
+        e.restart();
+        start(e);
+      }
+    },
+  };
+}
+
+function loopPlayer(ids: string[], show: Show): Player {
+  const T = LOOP.seconds;
+  const dt = 1 / LOOP.fps;
+  const frames = Math.round(T * LOOP.fps);
+  const count = ids.length;
+  const morphAt = loopMorphs(count);
+  /** numer klatki w pętli, 0…frames−1 (klatka `frames` to znowu klatka 0) */
+  let frame = 0;
+  const now = () => frame / LOOP.fps;
+
+  // Każdy rysunek ma własny zegar, liczony od środka czasu, w którym jest na ekranie (od początku przemiany w niego
+  // do końca przemiany z niego). Zegar cofa się o okres wtedy, gdy rysunku nie widać – dzięki temu rysunek wraca
+  // w każdym obiegu ustawiony i obrócony tak samo, a obraca się w zwykłym tempie.
+  const shapes: Record<string, HeroShape> = {};
+  ids.forEach((id, i) => {
+    const base = HERO_SHAPES[id];
+    if (!base) throw new Error(`Nieznany rysunek sceny: ${id}`);
+    let clock = () => 0; // jedyny rysunek jest na ekranie cały czas, więc stoi; obraca go sama planeta
+    if (count > 1) {
+      const from = i === 0 ? morphAt[count - 1]! - T : morphAt[i - 1]!;
+      const mid = (from + morphAt[i]! + LOOP.morphSeconds) / 2;
+      clock = () => ((((now() - mid + T / 2) % T) + T) % T) - T / 2;
+    }
+    shapes[`petla-${i + 1}`] = { ...base, rot: () => base.rot(clock()) };
+  });
+
+  const frameOf = (at: number) => Math.round(at * LOOP.fps) % frames;
+  const morphFrames = morphAt.map(frameOf);
+  const gestureFrames = LOOP.gestures.map((g) => ({ frame: frameOf(g.at), who: g.who }));
+  const pose = (e: HeroEngine) => show(e, loopCamera(now()), 1);
+  const tick = (e: HeroEngine, draw: boolean) => {
+    frame = (frame + 1) % frames;
+    morphFrames.forEach((f, i) => {
+      if (f === frame) e.goTo((i + 1) % count);
+    });
+    for (const g of gestureFrames) if (g.frame === frame) e.poke(g.who);
+    pose(e);
+    e.step(dt, draw);
+  };
+
+  let owed = 0;
+  return {
+    seconds: T,
+    fps: LOOP.fps,
+    engine: { figures: Object.keys(shapes), shapes, morphSeconds: LOOP.morphSeconds, loopSeconds: T },
+    // Rozbieg, którego nikt nie ogląda: wejście sceny i jeden pełny obieg pętli. Po nim stan sceny (rysunek,
+    // rozbłysk, gesty) jest dokładnie taki, jaki będzie na końcu każdego następnego obiegu.
+    start(e) {
+      for (let i = 0; i < 20 * LOOP.fps && !e.entered; i++) e.step(dt, false);
+      frame = 0;
+      for (let i = 0; i < frames; i++) tick(e, false);
+      // klatka 0: sam obraz, bez przesuwania czasu
+      pose(e);
+      e.step(0);
+    },
+    frame: (e) => tick(e, true),
+    // stały krok, jak w nagraniu: klatka, gdy minęło dość czasu (po przestoju nie nadrabiamy)
+    live(e, real) {
+      owed = Math.min(owed + real, 3 * dt);
+      while (owed >= 0.75 * dt) {
+        owed -= dt;
+        tick(e, owed < 0.75 * dt);
+      }
+    },
+  };
+}
 
 interface FilmApi {
   seconds: number;
@@ -76,7 +250,7 @@ interface FilmApi {
   frames: number;
   ready: boolean;
   /** Następna klatka. Z `present` obietnica spełnia się dopiero, gdy klatka jest na ekranie (do zrzutu). */
-  frame(present?: boolean): Promise<number>;
+  frame(present?: boolean): Promise<void>;
   rewind(): void;
 }
 
@@ -84,9 +258,10 @@ interface FilmApi {
  * Scena otwarcia jako krótki film: sama scena, wycentrowana, z obrotem całej planety i adresem portalu na dole.
  * Kadr dopasowuje się do okna – poziomy (16:9) albo pionowy (9:16).
  *
- * Strona działa tylko w trybie deweloperskim, pod adresem `/film`. Otwarta zwyczajnie odtwarza film w pętli
- * (podgląd). Z parametrem `?nagranie` stoi na pierwszej klatce i czeka na `window.__film.frame()` – tak nagrywa ją
- * `npm run film`, klatka po klatce, więc wynik nie zależy od szybkości sprzętu.
+ * Strona działa tylko w trybie deweloperskim, pod adresem `/film`; z parametrem `?petla` pokazuje wersję zapętloną
+ * (`LOOP`). Otwarta zwyczajnie odtwarza film na żywo (podgląd). Z parametrem `?nagranie` stoi na pierwszej klatce
+ * i czeka na `window.__film.frame()` – tak nagrywa ją `npm run film`, klatka po klatce, więc wynik nie zależy
+ * od szybkości sprzętu.
  */
 export function HeroFilmPage() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -101,44 +276,32 @@ export function HeroFilmPage() {
     if (!root || !canvas || !url) return;
     const query = new URLSearchParams(window.location.search);
     const recording = query.has("nagranie");
-    const figures = query.get("rysunki")?.split(",").filter(Boolean) ?? FILM.figures;
+    const looped = query.has("petla");
+    const ids = query.get("rysunki")?.split(",").filter(Boolean) ?? (looped ? LOOP.figures : FILM.figures);
     const host = window as unknown as { __film?: FilmApi };
     let engine: HeroEngine | null = null;
     let gone = false;
     let raf = 0;
     let ro: ResizeObserver | undefined;
-    let t = 0;
-
-    const pose = (e: HeroEngine) => {
-      const c = camera(t);
-      e.setOrbit(c.yaw, c.pitch, c.zoom);
-      url.style.setProperty("--in", addressIn(t).toFixed(4));
-    };
-    const advance = (e: HeroEngine, dt: number) => {
-      const before = t;
-      t += dt;
-      FILM.morphAt.forEach((at, i) => {
-        if (before < at && at <= t) e.goTo(i + 1);
-      });
-      for (const g of FILM.gestures) if (before < g.at && g.at <= t) e.poke(g.who);
-      pose(e);
-      e.step(dt);
-      // adres świeci światłem sceny: gdy rysunek się domyka i scena rozbłyska, jaśnieje też poświata napisu
-      url.style.setProperty("--pulse", e.flashLevel.toFixed(4));
-    };
 
     void import("./engine")
       .then(({ HeroEngine }) => {
         if (gone) return;
+        const show: Show = (e, cam, address) => {
+          e.setOrbit(cam.yaw, cam.pitch, cam.zoom);
+          url.style.setProperty("--in", address.toFixed(4));
+        };
+        const player = looped ? loopPlayer(ids, show) : filmPlayer(ids, show);
         const e = new HeroEngine(canvas, {
-          figures,
-          morphSeconds: FILM.morphSeconds,
+          ...player.engine,
           reducedMotion: false,
           onForm: () => {},
           onFail: () => setOff(true),
           dragTarget: root,
         });
         engine = e;
+        // adres świeci światłem sceny: gdy rysunek się domyka i scena rozbłyska, jaśnieje też poświata napisu
+        const glow = () => url.style.setProperty("--pulse", e.flashLevel.toFixed(4));
         const measure = () => {
           const W = root.clientWidth;
           const H = root.clientHeight;
@@ -150,33 +313,31 @@ export function HeroFilmPage() {
           if (tall) e.resize(W, H, { x: W * 0.055, y: H * 0.12, w: W * 0.89, h: H * 0.7 }, 1.02);
           else e.resize(W, H, { x: 0, y: H * 0.02, w: W, h: H * 0.95 }, 0.8);
         };
-        // początek filmu: scena jest już `lead` sekund po starcie (liczone drobnymi krokami, jak na żywo)
-        const lead = () => {
-          t = 0;
-          pose(e);
-          for (let left = FILM.lead; left > 1e-6; left -= 1 / 60) e.step(Math.min(left, 1 / 60));
+        const start = () => {
+          player.start(e);
+          glow();
         };
         measure();
-        lead();
+        start();
         ro = new ResizeObserver(measure);
         ro.observe(root);
-        const rewind = () => {
-          e.restart();
-          lead();
-        };
 
         if (recording) {
           const api: FilmApi = {
-            seconds: FILM.seconds,
-            fps: FILM.fps,
-            frames: Math.round(FILM.seconds * FILM.fps),
+            seconds: player.seconds,
+            fps: player.fps,
+            frames: Math.round(player.seconds * player.fps),
             ready: false,
             frame: (present = true) => {
-              advance(e, 1 / FILM.fps);
-              if (!present) return Promise.resolve(t);
-              return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(t))));
+              player.frame(e);
+              glow();
+              if (!present) return Promise.resolve();
+              return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done())));
             },
-            rewind,
+            rewind: () => {
+              e.restart();
+              start();
+            },
           };
           host.__film = api;
           // gotowe dopiero, gdy czcionka adresu jest wczytana, a tło narysowane
@@ -189,8 +350,8 @@ export function HeroFilmPage() {
           const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
           last = now;
           if (!document.hidden) {
-            if (t < FILM.seconds) advance(e, dt);
-            else if ((t += dt) > FILM.seconds + 1.5) rewind();
+            player.live(e, dt);
+            glow();
           }
           raf = requestAnimationFrame(loop);
         };
