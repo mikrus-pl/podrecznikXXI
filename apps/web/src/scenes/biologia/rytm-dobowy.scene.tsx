@@ -18,7 +18,13 @@
  * Stan (`controls` / `state` / `params`):
  *   godzina     (13)   – godzina na zegarze 0–24 (np. 22.5 = 22:30); ustawia ją też suwak i przycisk „Odtwórz dobę”,
  *   ekranDo     (19)   – o której wieczorem odkładasz ekran: 19 (bez ekranu wieczorem) | 21 | 22.5 | 23.5,
- *   swiatloRano (true) – rano odsłonięte okno (światło dzienne od 7:00).
+ *   swiatloRano (true) – rano odsłonięte okno (światło dzienne od 7:00),
+ *   temperatura (false) – (opcjonalnie, liceum) na wykresie dodatkowo dobowa fala temperatury wnętrza ciała (rdzenia)
+ *                         z odczytem przy kursorze: minimum 36,2 °C ok. 4:30, maksimum 37,1 °C ok. 18:00 (amplituda 0,9 °C –
+ *                         w zakresie 0,5–1,0 °C z lekcji LO kl. III; wartości typowe dla osoby śpiącej nocą). Dwa łuki
+ *                         kosinusa: spadek 18:00 → 4:30 (10,5 h), wzrost 4:30 → 18:00 (13,5 h). Krzywa jest typowa –
+ *                         nie zależy od `ekranDo` ani `swiatloRano` (w lekcji z temperaturą tych kontrolek nie ma).
+ *                         Element: "temperatura". Domyślnie wyłączone – dawny wygląd sceny.
  */
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { SvgPart, SvgStage, smooth, useScene, useSceneValue } from "../kit";
@@ -66,6 +72,17 @@ function model(ekranDo: number, rano: boolean) {
   };
   return { tS, tOn, tDay, mel, light, sleepH: 19 - tOn };
 }
+
+/** temperatura rdzenia (°C) w chwili t (godz. od południa): maksimum 37,1 °C o 18:00 (t = 6), minimum 36,2 °C o 4:30 (t = 16,5) */
+const T_SR = 36.65;
+const T_AMP = 0.45;
+function tempRdzenia(t: number) {
+  if (t >= 6 && t <= 16.5) return T_SR + T_AMP * Math.cos((Math.PI * (t - 6)) / 10.5);
+  const u = (((t - 16.5) % 24) + 24) % 24; // 0…13,5 h od minimum
+  return T_SR - T_AMP * Math.cos((Math.PI * u) / 13.5);
+}
+const C_TEMP = "#ee9a78";
+const stopnie = (v: number) => `${v.toFixed(1).replace(".", ",")} °C`;
 
 const clock = (h: number) => {
   const m = Math.round((((h % 24) + 24) % 24) * 4) * 15;
@@ -135,6 +152,7 @@ export default function RytmDobowy() {
   const godzina = Number(useSceneValue<number>("godzina", 13));
   const ekranDo = clamp(Number(useSceneValue<number>("ekranDo", 19)), 19, 23.5);
   const rano = useSceneValue<boolean>("swiatloRano", true) !== false;
+  const pokazTemp = useSceneValue<boolean>("temperatura", false) === true;
   const M = model(ekranDo, rano);
   const t = toT(Number.isFinite(godzina) ? godzina : 13);
   const m = M.mel(t);
@@ -214,6 +232,12 @@ export default function RytmDobowy() {
   for (let s = 0; s <= 24.001; s += 0.1) curve.push([XT(s), yOf(M.mel(s))]);
   const curveD = smoothPath(curve);
   const areaD = `${curveD} L${X1},${PLOT.base} L${X0},${PLOT.base} Z`;
+  // temperatura rdzenia: 36,0 °C = podstawa wykresu, 37,3 °C = góra
+  const yT = (v: number) => PLOT.base - ((v - 36) / 1.3) * (PLOT.base - PLOT.top);
+  const tempPts: Pt[] = [];
+  for (let s = 0; s <= 24.001; s += 0.25) tempPts.push([XT(s), yT(tempRdzenia(s))]);
+  const tempD = smoothPath(tempPts);
+  const tNow = tempRdzenia(t);
   const segs: { a: number; b: number; l: Light }[] = [];
   {
     const cuts = [0, 7, Math.max(7, M.tS), M.tOn, 19, M.tDay, 24];
@@ -252,7 +276,7 @@ export default function RytmDobowy() {
     <SvgStage
       viewBox={`0 0 ${BOX.w} ${BOX.h}`}
       role="img"
-      aria-label={`Rytm dobowy. Godzina ${clock(godzina)}. Światło: ${srcName}. Melatonina: ${melState}. Sen od ${clock(toH(M.tOn))} do 7:00, czyli ${M.sleepH} h.`}
+      aria-label={`Rytm dobowy. Godzina ${clock(godzina)}. Światło: ${srcName}. Melatonina: ${melState}.${pokazTemp ? ` Temperatura rdzenia: ${stopnie(tNow)}.` : ""} Sen od ${clock(toH(M.tOn))} do 7:00, czyli ${M.sleepH} h.`}
       style={{ fontFamily: FONT }}
     >
       {/* ───── zegar i przycisk ───── */}
@@ -385,6 +409,14 @@ export default function RytmDobowy() {
         <path d={curveD} fill="none" stroke={C.mel} strokeWidth={4} strokeLinejoin="round" />
       </SvgPart>
       <Label x={X0 + 6} y={PLOT.top + 26} anchor="start" color={C.mel} weight={700}>melatonina</Label>
+      {pokazTemp && (
+        <SvgPart id="temperatura" anchor={[XT(6), yT(37.1) - 4]}>
+          <path d={tempD} fill="none" stroke={C_TEMP} strokeWidth={4} strokeLinejoin="round" strokeLinecap="round" />
+          {Math.abs(t - 6) > 1.5 && <Label x={XT(6)} y={yT(37.1) + 30} size={22} color={C_TEMP} weight={700}>max 37,1 °C</Label>}
+          {Math.abs(t - 16.5) > 1.5 && <Label x={XT(16.5)} y={yT(36.2) - 14} size={22} color={C_TEMP} weight={700}>min 36,2 °C</Label>}
+          <Label x={X0 + 6} y={PLOT.base - 24} anchor="start" size={22} color={C_TEMP} weight={700}>temperatura rdzenia</Label>
+        </SvgPart>
+      )}
 
       <SvgPart id="sen" anchor={[XT(M.tOn) - 2, SLEEP.y + SLEEP.h / 2]}>
         <rect x={XT(M.tOn)} y={SLEEP.y} width={XT(19) - XT(M.tOn)} height={SLEEP.h} rx={SLEEP.h / 2} fill={C.sleep} stroke={C.mel} strokeWidth={1.5} />
@@ -446,6 +478,16 @@ export default function RytmDobowy() {
       <g pointerEvents="none">
         <line x1={XT(t)} x2={XT(t)} y1={STRIP.y - 6} y2={AXIS_Y} stroke={B.accent} strokeWidth={2.5} />
         <circle cx={XT(t)} cy={yOf(m)} r={7} fill={C.mel} stroke={B.accent} strokeWidth={2.5} />
+        {pokazTemp && (
+          <>
+            <circle cx={XT(t)} cy={yT(tNow)} r={7} fill={C_TEMP} stroke={B.accent} strokeWidth={2.5} />
+            {/* odczyt obok kropki: po prawej, a przy prawym brzegu – po lewej */}
+            <rect x={XT(t) > X1 - 110 ? XT(t) - 108 : XT(t) + 10} y={yT(tNow) - 7} width={98} height={30} rx={8} fill="#14143a" opacity={0.85} />
+            <Label x={XT(t) > X1 - 110 ? XT(t) - 59 : XT(t) + 59} y={yT(tNow) + 16} size={22} color={C_TEMP} weight={700}>
+              {stopnie(tNow)}
+            </Label>
+          </>
+        )}
         <circle cx={XT(t)} cy={AXIS_Y} r={14} fill={B.accent} stroke={N.ink} strokeWidth={2} />
       </g>
     </SvgStage>

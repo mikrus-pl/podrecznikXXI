@@ -95,6 +95,63 @@ title: Najczęstszy błąd podczas symulacji
 text: 'Drapieżnik nie może celowo „polować na najtrudniejsze koraliki dla wyzwania”. W naturze ptak oszczędza energię i chwyta ofiarę, którą dostrzega jako pierwszą. Zadbaj też o jednakowe oświetlenie arkusza w każdej rundzie – zmiana światła zniekształciłaby kontrast i zaburzyła wynik.'
 ```
 
+Zanim przeanalizujesz tabele z koralikami, zobacz ten sam mechanizm w modelu, w którym pokolenia mijają w kilka sekund.
+
+```scene
+model: biologia/dobor-naturalny
+title: Drozd i ślimaki – trzy podłoża, trzy rodzaje doboru
+caption: 'Model odpowiada symulacji z koralikami: podłoże to tło planszy, drozd to pęseta, barwa muszli to klasa szarości. Każde ustawienie zaczyna od tej samej populacji 80 ślimaków. Liczby są umowne i inne niż w tabelach lekcji – zgadza się kierunek zmian.'
+height: 500
+start: steps
+params: { podloze: ciemne, drozd: true, rzeka: false, pokolenie: 0, odtwarzaj: false }
+steps:
+  - title: Pokolenie wyjściowe
+    text: 'Słupki pod planszą to rozkład cechy: najwięcej ślimaków ma muszle pośrednie, najmniej – skrajnie jasne i skrajnie ciemne. Tak samo wyglądał Twój zestaw koralików w pokoleniu P.'
+    focus: histogram
+    state: { podloze: ciemne, drozd: true, rzeka: false, pokolenie: 0, odtwarzaj: false }
+  - title: Ciemne podłoże
+    text: 'Drozd najłatwiej dostrzega muszle odcinające się od tła, czyli jasne. Rozmnażają się ocalałe. Patrz na jasnozieloną kreskę średniej: z pokolenia na pokolenie przesuwa się w stronę ciemnych muszli.'
+    state: { podloze: ciemne, drozd: true, rzeka: false, odtwarzaj: true }
+  - title: Dobór kierunkowy
+    text: 'Po 30 pokoleniach cały rozkład przesunął się w jedną stronę. Żaden ślimak nie pociemniał za życia – zmieniło się to, które warianty zostawiały potomstwo.'
+    state: { podloze: ciemne, drozd: true, rzeka: false, pokolenie: 30, odtwarzaj: false }
+  - title: Szare podłoże
+    text: 'Teraz giną obie skrajności: i najjaśniejsze, i najciemniejsze muszle. Porównaj słupki z kropkowaną linią z pokolenia 0: średnia stoi w miejscu, ale rozkład jest węższy. To **dobór stabilizujący**.'
+    state: { podloze: szare, drozd: true, rzeka: false, pokolenie: 30, odtwarzaj: false }
+  - title: Dwa podłoża
+    text: 'Po lewej jasne skały, po prawej ciemne. Pośrednie, szare ślimaki widać na obu, więc to one giną najczęściej. Rozkład rozdziela się na dwa szczyty – **dobór rozrywający**.'
+    state: { podloze: dwa, drozd: true, rzeka: false, pokolenie: 30, odtwarzaj: false }
+  - title: Próba kontrolna
+    text: 'Wyłącz drozda. Ślimaki nadal giną, ale przypadkowe – barwa nie ma znaczenia. Sprawdź, czy rozkład zmienia się wtedy w jakimś stałym kierunku.'
+    state: { podloze: ciemne, drozd: false, rzeka: false, pokolenie: 30, odtwarzaj: false }
+parts:
+  - id: podloze
+    name: Podłoże
+    text: Tło, na którym żyją ślimaki. Od jego barwy zależy, które muszle są ukryte, a które rzucają się w oczy.
+  - id: slimaki
+    name: Ślimaki
+    text: Każdy ma muszlę o barwie wyznaczonej przez geny odziedziczone po rodzicach. Za życia barwa się nie zmienia.
+  - id: drozd
+    name: Drozd
+    text: 'Drapieżnik polujący wzrokiem – **czynnik doboru**. Od niego zależy, które warianty barwy przeżyją.'
+  - id: ofiary
+    name: Rozbite muszle
+    text: Ślimaki zjedzone w tym pokoleniu – zwykle te, których muszla najbardziej odcina się od tła.
+  - id: histogram
+    name: Rozkład barw
+    text: 'Słupki pokazują, ile ślimaków ma muszlę o danej barwie: od jasnej (po lewej) do ciemnej (po prawej). Kropkowana linia to stan z pokolenia 0, jasnozielona kreska – średnia.' 
+controls:
+  - id: podloze
+    label: Podłoże
+    type: choice
+    value: ciemne
+    options: [{ value: jasne, label: jasne }, { value: szare, label: szare }, { value: ciemne, label: ciemne }, { value: dwa, label: dwa }]
+  - { id: drozd, label: Drozd poluje, type: toggle, value: true }
+  - { id: rzeka, label: Rzeka, type: toggle, value: false }
+  - { id: pokolenie, label: Pokolenie, type: slider, min: 0, max: 30, step: 1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
+
 ## Analiza trzech scenariuszy: dane z pokoleń P, F1 i F5
 
 Poniżej zestawiono wyniki wzorcowej symulacji dla populacji o stałej liczebności $N = 100$ osobników. Zwróć szczególną uwagę na ostatnią kolumnę: **średnią wartość cechy** w populacji, obliczaną ze wzoru na średnią ważoną:

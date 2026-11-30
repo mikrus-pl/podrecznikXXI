@@ -62,6 +62,65 @@ Co to oznacza dla łańcucha połączonych atomów węgla? Taki łańcuch w rzec
 
 Wyobraź sobie, że masz opisać znajomym cząsteczkę **butanu** (gazu z zapalniczek). Możesz to zrobić na cztery różne sposoby – od krótkiej „listy zakupów” po błyskawiczny rysunek architektoniczny. Każda z tych form zapisu służy do czegoś innego.
 
+Zanim poznasz te zapisy po kolei, obejrzyj je na jednej cząsteczce – atomy przesuwają się z modelu do wzoru i z powrotem.
+
+```scene
+model: chemia/wzory-i-izomery-wegla
+title: 'Butan na cztery sposoby'
+caption: 'Te same 4 atomy węgla i 10 atomów wodoru w czterech zapisach – przełączaj je przyciskami pod rysunkiem. W modelu grafitowe kulki to węgiel, jasne – wodór; wielkość kulek jest umowna, kąty między wiązaniami są takie jak w prawdziwej cząsteczce.'
+height: 470
+params: { widok: wzory, czasteczka: butan }
+controls:
+  - id: zapis
+    label: Zapis
+    type: choice
+    value: model
+    options: [{ value: model, label: model 3D }, { value: strukturalny, label: strukturalny }, { value: polstrukturalny, label: półstrukturalny }, { value: szkieletowy, label: szkieletowy }]
+  - { id: obrot, label: Obróć model, type: slider, min: 0, max: 360, step: 15, value: 0, unit: '°' }
+  - { id: ukryte, label: Pokaż atomy ukryte we wzorze szkieletowym, type: toggle, value: false }
+steps:
+  - title: Butan w przestrzeni
+    text: 'Model kulkowo-pręcikowy: **4 grafitowe kulki** (węgiel) i **10 jasnych** (wodór). Od każdego atomu węgla odchodzą 4 pręciki, od każdego wodoru – jeden.'
+    state: { zapis: model, obrot: 0, ukryte: false }
+  - title: Łańcuch to zygzak
+    text: 'Obróć model. Cztery wiązania wokół każdego węgla rozchodzą się pod kątem ok. $109{,}5^\circ$, więc atomy węgla nie leżą na jednej prostej, a atomy wodoru sterczą przed i za płaszczyznę zygzaka.'
+    state: { zapis: model, obrot: 60, ukryte: false }
+  - title: Wzór strukturalny
+    text: 'Te same 14 atomów rozłożone na płasko. Każda kreska to jedno wiązanie – jest ich **13**. Kąty proste to umowa rysunku, nie kształt cząsteczki.'
+    state: { zapis: strukturalny, obrot: 0, ukryte: false }
+  - title: Wzór półstrukturalny
+    text: 'Atomy wodoru „zwijają się” do swojego węgla: powstają grupy $\text{CH}_3$ i $\text{CH}_2$. Zostają tylko 3 kreski szkieletu.'
+    state: { zapis: polstrukturalny, obrot: 0, ukryte: false }
+  - title: Wzór szkieletowy
+    text: 'Znikają litery. Zostają **trzy odcinki** – i ten sam zygzak, który widać w modelu.'
+    state: { zapis: szkieletowy, obrot: 0, ukryte: false }
+  - title: Gdzie są atomy?
+    text: 'Każdy koniec i każde załamanie to atom węgla (kropki). Z końca wychodzi 1 kreska, więc brakuje $4 - 1 = 3$ wiązań: to $\text{CH}_3$. Z załamania wychodzą 2 kreski: $4 - 2 = 2$, czyli $\text{CH}_2$.'
+    state: { zapis: szkieletowy, obrot: 0, ukryte: true }
+  - title: Twoja kolej
+    text: 'Przełączaj zapisy i śledź jeden wybrany atom węgla. Który zapis rysuje się najszybciej, a który pokazuje najwięcej?'
+    state: { zapis: model, obrot: 0, ukryte: false }
+parts:
+  - id: atom-c
+    name: Atomy węgla
+    text: 'Węgiel tworzy zawsze **4 wiązania**. W modelu to grafitowe kulki, we wzorze szkieletowym – każdy koniec kreski i każde załamanie.'
+  - id: atom-h
+    name: Atomy wodoru
+    text: 'Wodór tworzy **1 wiązanie**. We wzorze półstrukturalnym jest zwinięty w grupy $\text{CH}_3$, $\text{CH}_2$, $\text{CH}$, a we wzorze szkieletowym przy węglu nie rysuje się go wcale.'
+  - id: wiazania
+    name: Wiązania
+    text: 'Każda kreska to jedna wspólna para elektronów. W modelu kąt między dowolnymi dwoma wiązaniami przy tym samym atomie węgla wynosi ok. $109{,}5^\circ$.'
+  - id: wzor-sumaryczny
+    name: Wzór sumaryczny
+    text: 'Podaje tylko, ile jest atomów każdego pierwiastka. Nie mówi nic o tym, jak są połączone – dlatego ten sam wzór sumaryczny może mieć kilka izomerów.'
+  - id: nazwa
+    name: Nazwa i klasa związku
+    text: 'Nazwa systematyczna jednoznacznie opisuje kolejność połączeń atomów. Dwa rysunki o tej samej nazwie to ta sama cząsteczka.'
+  - id: opis-zapisu
+    name: Co pokazuje ten zapis
+    text: 'Krótka podpowiedź, jak czytać bieżący zapis: co w nim widać, a co jest ukryte.'
+```
+
 ### 1. Wzór sumaryczny – „lista zakupów”
 Podaje wyłącznie **rodzaj i liczbę atomów** każdego pierwiastka w cząsteczce, w ustalonej kolejności: najpierw $\text{C}$, potem $\text{H}$, a następnie pozostałe pierwiastki alfabetycznie (np. $\text{Br}, \text{Cl}, \text{F}, \text{O}$). Dla butanu jest to po prostu:
 
@@ -194,6 +253,58 @@ Rozpiszmy każdy atom węgla po kolei:
 ### Przykład 3: Z modelu przestrzennego do wszystkich czterech wzorów
 Wyobraź sobie model kulkowo-pręcikowy cząsteczki zbudowanej z **trzech czarnych kulek** (węgiel) połączonych pojedynczymi pręcikami w łańcuch, przy czym do środkowej czarnej kulki doczepiona jest **czerwona kulka** (tlen) połączona z jedną **białą kulką** (wodór), a wszystkie pozostałe wolne otwory w czarnych kulkach wypełnione są białymi kulkami.
 
+Taki model możesz obejrzeć poniżej. Policz kulki, zanim przeczytasz analizę (w szkolnych zestawach węgiel bywa czarny – tu jest grafitowy, żeby było go widać na ciemnym tle).
+
+```scene
+model: chemia/wzory-i-izomery-wegla
+title: 'Od modelu do czterech wzorów'
+caption: 'Model z przykładu 3. Najpierw odczytaj z niego, co się da – wzór sumaryczny odsłoni się w czwartym kroku.'
+height: 470
+params: { widok: wzory, czasteczka: propan-2-ol, sumaryczny: false, nazwy: false }
+controls:
+  - id: zapis
+    label: Zapis
+    type: choice
+    value: model
+    options: [{ value: model, label: model 3D }, { value: strukturalny, label: strukturalny }, { value: polstrukturalny, label: półstrukturalny }, { value: szkieletowy, label: szkieletowy }]
+  - { id: obrot, label: Obróć model, type: slider, min: 0, max: 360, step: 15, value: 0, unit: '°' }
+steps:
+  - title: Policz kulki
+    text: 'Trzy grafitowe kulki w łańcuchu, jedna czerwona przy środkowej i jasne kulki we wszystkich wolnych miejscach. Ile jest jasnych?'
+    state: { zapis: model, obrot: 0, sumaryczny: false, nazwy: false, ukryte: false }
+  - title: Obejrzyj z każdej strony
+    text: 'Obróć model, żeby zobaczyć kulki schowane z tyłu. Przy skrajnych węglach są po 3 atomy wodoru, przy środkowym – 1, a ósmy jest przy tlenie.'
+    state: { zapis: model, obrot: 120, sumaryczny: false, nazwy: false, ukryte: false }
+  - title: Wzór strukturalny
+    text: 'Każdy atom i każde wiązanie na płasko. Sprawdź środkowy węgiel: dwie kreski do sąsiednich węgli, jedna do tlenu, jedna do wodoru – razem 4.'
+    state: { zapis: strukturalny, obrot: 0, sumaryczny: false, nazwy: false, ukryte: false }
+  - title: Wzór półstrukturalny i sumaryczny
+    text: 'Grupy: $\text{CH}_3$, $\text{CH}$ z grupą $-\text{OH}$ i $\text{CH}_3$. Razem 3 atomy C, $3 + 1 + 3 + 1 = 8$ atomów H i 1 atom O: $\text{C}_3\text{H}_8\text{O}$.'
+    state: { zapis: polstrukturalny, obrot: 0, sumaryczny: true, nazwy: true, ukryte: false }
+  - title: Wzór szkieletowy
+    text: '„Daszek” z dwóch odcinków to trzy atomy węgla. Trzecia kreska prowadzi do $\text{OH}$ – jej koniec **nie jest** węglem.'
+    state: { zapis: szkieletowy, obrot: 0, sumaryczny: true, nazwy: true, ukryte: true }
+parts:
+  - id: atom-c
+    name: Atomy węgla
+    text: 'Węgiel tworzy zawsze **4 wiązania**. W modelu to grafitowe kulki, we wzorze szkieletowym – każdy koniec kreski i każde załamanie.'
+  - id: atom-h
+    name: Atomy wodoru
+    text: 'Wodór tworzy **1 wiązanie**. We wzorze półstrukturalnym jest zwinięty w grupy $\text{CH}_3$, $\text{CH}_2$, $\text{CH}$, a we wzorze szkieletowym przy węglu nie rysuje się go wcale.'
+  - id: atom-o
+    name: Atom tlenu
+    text: 'Tlen tworzy **2 wiązania**. Jest heteroatomem, więc w każdym zapisie – także szkieletowym – wpisujemy go jawnie, razem z atomem H, jeśli jest z nim związany ($-\text{OH}$).'
+  - id: wiazania
+    name: Wiązania
+    text: 'Każda kreska to jedna wspólna para elektronów. W modelu kąt między dowolnymi dwoma wiązaniami przy tym samym atomie węgla wynosi ok. $109{,}5^\circ$.'
+  - id: wzor-sumaryczny
+    name: Wzór sumaryczny
+    text: 'Podaje tylko, ile jest atomów każdego pierwiastka. Nie mówi nic o tym, jak są połączone – dlatego ten sam wzór sumaryczny może mieć kilka izomerów.'
+  - id: nazwa
+    name: Nazwa i klasa związku
+    text: 'Nazwa systematyczna jednoznacznie opisuje kolejność połączeń atomów. Dwa rysunki o tej samej nazwie to ta sama cząsteczka.'
+```
+
 - **Analiza modelu:**
   - Lewy węgiel ma $1$ wiązanie z węglem środkowym $\to$ potrzebuje $3$ białych kulek ($\text{CH}_3$).
   - Środkowy węgiel ma $2$ wiązania z sąsiednimi węglami i $1$ z tlenem ($-\text{OH}$) $\to$ potrzebuje $1$ białej kulki ($\text{CH}$).
@@ -301,7 +412,7 @@ questions:
 
 ## Podsumowanie
 
-- **Fenomen węgla** wynika z połączenia jego **czterowartościowości** ($4$ elektrony walencyjne tworzące $4$ trwałe wiązania kowalencyjne), pośredniej elektroujemności ($2{,}5$) i niewielkiego rozmiaru atomu – dzięki temu atomy $\text{C}$ tworzą mocne łańcuchy proste, rozgałęzione, pierścienie oraz wiązania wielokrotne.
+- **Fenomen węgla** wynika z połączenia jego **czterowartościowości** ($4$ elektrony walencyjne tworzące $4$ trwałe wiązania kowalencyjne), pośredniej elektroujemności ($2{,}55$) i niewielkiego rozmiaru atomu – dzięki temu atomy $\text{C}$ tworzą mocne łańcuchy proste, rozgałęzione, pierścienie oraz wiązania wielokrotne.
 - Zgodnie z **teorią strukturalną** w związkach organicznych: węgiel tworzy zawsze **$4$** wiązania, tlen **$2$**, wodór **$1$**, a halogeny ($\text{F}, \text{Cl}, \text{Br}, \text{I}$) **$1$** wiązanie.
 - Tę samą cząsteczkę zapisujemy na cztery sposoby: **wzór sumaryczny** (sam skład ilościowy), **strukturalny** (wszystkie atomy i wiązania), **półstrukturalny** (zwinięte grupy $\text{CH}_3$, $\text{CH}_2$, $\text{CH}$) oraz **szkieletowy** (zygzak, w którym końce i załamania to atomy $\text{C}$, a wodory przy węglach dopełniają liczbę kresek do $4$).
 - Odczytując wzór szkieletowy, pamiętaj: **heteroatomy ($\text{O}, \text{F}, \text{Cl}, \text{Br}, \text{I}$) oraz przyłączone do nich atomy wodoru wpisujemy zawsze jawnie**, a punkt styku kreski z symbolem heteroatomu **nie** jest atomem węgla.

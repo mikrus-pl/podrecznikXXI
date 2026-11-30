@@ -29,6 +29,56 @@ W tej lekcji połączysz kombinatorykę z rachunkiem prawdopodobieństwa w czter
 
 Gdy w zadaniu pojawia się dwukrotny rzut kostką (albo jednoczesny rzut dwiema kostkami), przestrzeń $\Omega$ liczy $|\Omega| = 6 \cdot 6 = 36$ równoprawnych par $(a, b)$. W kilkanaście sekund możesz naszkicować na brudno tabelkę $6 \times 6$ i **zobaczyć** rozwiązanie zamiast zgadywać.
 
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: Tabelka 6 × 6 w akcji
+caption: 'Każde pole to jedna z $36$ równie prawdopodobnych par $(a, b)$: wiersz – pierwsza kostka, kolumna – druga. Wybierz zdarzenie, włącz dopełnienie albo wykonaj serię rzutów przyciskami w scenie.'
+height: 470
+params: { widok: symulator, doswiadczenie: dwie-kostki }
+controls:
+  - id: zdarzenie
+    label: Zdarzenie A
+    type: choice
+    value: iloczyn-parzysty
+    options:
+      - { value: iloczyn-parzysty, label: iloczyn parzysty }
+      - { value: suma-wieksza-9, label: suma większa od 9 }
+      - { value: pierwsza-wieksza, label: a > b }
+  - { id: dopelnienie, label: Pokaż zdarzenie przeciwne, type: toggle, value: false }
+steps:
+  - title: Zakład o iloczyn
+    text: 'Pola w kolorze akcentu to pary z iloczynem parzystym. Jest ich aż $27$ z $36$ – zakład „pół na pół” wcale nie jest uczciwy.'
+    state: { zdarzenie: iloczyn-parzysty, dopelnienie: false, proby: 0 }
+  - title: Szybciej przez dopełnienie
+    text: 'Fioletowe pola to $A''$: iloczyn nieparzysty, czyli obie liczby nieparzyste – $3 \cdot 3 = 9$ par. Stąd $P(A) = 1 - \frac{9}{36} = \frac{3}{4}$.'
+    state: { zdarzenie: iloczyn-parzysty, dopelnienie: true, proby: 0 }
+  - title: Suma większa od 9
+    text: 'Duże sumy leżą w prawym dolnym rogu, na przekątnych: $3 + 2 + 1 = 6$ par, więc $P = \frac{6}{36} = \frac{1}{6}$.'
+    state: { zdarzenie: suma-wieksza-9, dopelnienie: false, proby: 0 }
+  - title: Pierwsza kostka wygrywa
+    text: 'Pod przekątną remisów leży $\frac{36 - 6}{2} = 15$ par z $a > b$. Symetria tabelki zastępuje liczenie pól: $P = \frac{15}{36} = \frac{5}{12}$.'
+    state: { zdarzenie: pierwsza-wieksza, dopelnienie: false, proby: 0 }
+  - title: Twoja kolej
+    text: 'Wróć do iloczynu parzystego i wykonaj serię $1000$ rzutów. Czy częstość zbliża się do $0{,}75$?'
+    state: { zdarzenie: iloczyn-parzysty, dopelnienie: false, proby: 0 }
+parts:
+  - id: wyniki
+    name: Tabelka 6 × 6
+    text: 'Wszystkie $36$ par $(a, b)$. W polach – iloczyny albo sumy oczek.'
+  - id: zdarzenie
+    name: Zdarzenie A
+    text: 'Opis zdarzenia i liczba wszystkich par.'
+  - id: prawdopodobienstwo
+    name: Prawdopodobieństwo
+    text: 'Liczba pól sprzyjających przez $36$, skrócona.'
+  - id: losowanie
+    name: Przyciski losowania
+    text: 'Pojedynczy rzut albo serie $10$, $100$, $1000$ rzutów.'
+  - id: wykres
+    name: Częstość
+    text: 'Częstość zdarzenia po kolejnych próbach i przerywana linia $P(A)$.'
+```
+
 Spójrz na tabelkę par $(a, b)$ oraz ich sum $a + b$:
 
 ```text
@@ -63,6 +113,52 @@ To jedno z najważniejszych pytań w całym rachunku prawdopodobieństwa. Sprawd
 - **$2$ kule czarne** (numery $4, 5$).
 
 Szukamy prawdopodobieństwa zdarzenia $A$: **wylosowano dwie kule białe**.
+
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: Pięć kul – ze zwracaniem i bez
+caption: 'Tabelka wszystkich par: wiersz – pierwsza kula, kolumna – druga (B – biała, Cz – czarna). Bez zwracania pola na przekątnej są przekreślone, bo tej samej kuli nie wylosujesz dwa razy.'
+height: 470
+params: { widok: symulator, doswiadczenie: dwie-kule, czerwone: 0, zielone: 0, niebieskie: 0, biale: 3, czarne: 2 }
+controls:
+  - { id: zwracanie, label: Ze zwracaniem, type: toggle, value: true }
+  - id: zdarzenie
+    label: Zdarzenie A
+    type: choice
+    value: dwie-biale
+    options:
+      - { value: dwie-biale, label: dwie białe }
+      - { value: rozne-kolory, label: różne kolory }
+steps:
+  - title: Ze zwracaniem – 25 par
+    text: 'Każda z $5$ kul może być pierwsza i każda druga: $5 \cdot 5 = 25$ par. Dwie białe: $3 \cdot 3 = 9$ pól, więc $P = \frac{9}{25}$.'
+    state: { zwracanie: true, zdarzenie: dwie-biale, proby: 0 }
+  - title: Bez zwracania – 20 par
+    text: 'Przekątna znika: $5 \cdot 4 = 20$ par uporządkowanych. Dwie białe: $3 \cdot 2 = 6$ pól, więc $P = \frac{6}{20} = \frac{3}{10}$.'
+    state: { zwracanie: false, zdarzenie: dwie-biale, proby: 0 }
+  - title: Bez kolejności to samo
+    text: 'Para $(B_1, B_2)$ i $(B_2, B_1)$ to ten sam zestaw kul. Liczysz połowę pól i w liczniku, i w mianowniku: $\frac{3}{10}$ – dwójki się skracają.'
+    state: { zwracanie: false, zdarzenie: dwie-biale, proby: 0 }
+  - title: Różne kolory
+    text: 'Biała, potem czarna albo czarna, potem biała: $6 + 6 = 12$ pól z $20$, czyli $P = \frac{3}{5}$.'
+    state: { zwracanie: false, zdarzenie: rozne-kolory, proby: 0 }
+  - title: Twoja kolej
+    text: 'Włącz zwracanie przy „różnych kolorach”. Ile pól sprzyja teraz i na ile wszystkich?'
+    state: { zwracanie: false, zdarzenie: rozne-kolory, proby: 0 }
+parts:
+  - id: wyniki
+    name: Tabelka par kul
+    text: 'Każde pole to uporządkowana para (pierwsza kula, druga kula).'
+  - id: zdarzenie
+    name: Zdarzenie A
+    text: 'Opis zdarzenia i liczba wszystkich par.'
+  - id: prawdopodobienstwo
+    name: Prawdopodobieństwo
+    text: 'Pola sprzyjające przez wszystkie możliwe pola.'
+  - id: losowanie
+    name: Losowanie
+    text: 'Seria losowań – częstość zbliża się do prawdopodobieństwa.'
+```
 
 ### Wariant 1: Losowanie ZE ZWRACANIEM
 

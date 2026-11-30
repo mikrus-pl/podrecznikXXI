@@ -29,6 +29,51 @@ Problem zaczyna się wtedy, gdy kwaśna treść żołądka cofnie się w górę 
 
 Jak szybko zmniejszyć stężenie jonów $\text{H}^+$ w żołądku? Wystarczy wrzucić do niego substancję o charakterze zasadowym (tzw. **antacidum**, środek zobojętniający), która zwiąże kwas w zwykłej **reakcji zobojętniania**!
 
+Tę reakcję znasz – przypomnij ją sobie na modelu drobinowym.
+
+```scene
+model: chemia/skala-ph-i-zobojetnianie
+title: 'Przypomnij sobie w obrazie: zasada wiąże jony H⁺'
+caption: 'Model: w zlewce jest kwas solny, a wkraplana zasada to NaOH. Leki na zgagę zawierają inne zasadowe substancje (dalej w lekcji), ale istota jest ta sama: ubywa jonów H⁺. Liczby drobin są umowne. To ilustracja reakcji, a nie wskazówka dawkowania.'
+height: 460
+params: { widok: zobojetnianie, wskaznik: brak, kierunek: zasada-do-kwasu }
+controls:
+  - { id: krople, label: Wkroplone krople zasady, type: slider, min: 0, max: 5, step: 1, value: 0 }
+steps:
+  - title: Kwas solny
+    text: 'W lupie widać jony $\text{H}^+$ – to one drażnią ściankę przełyku. Odczyn jest silnie kwasowy.'
+    state: { krople: 0, wkraplanie: false, sol: false }
+    focus: jon-h
+  - title: Pierwsza kropla zasady
+    text: 'Każdy jon $\text{OH}^-$ z kropli łączy się z jednym jonem $\text{H}^+$ w cząsteczkę wody. Jonów $\text{H}^+$ ubyło.'
+    state: { krople: 1, wkraplanie: false, sol: false }
+    focus: woda
+  - title: Coraz mniej jonów H⁺
+    text: 'Po kolejnych kroplach wolnych jonów $\text{H}^+$ jest coraz mniej, pH rośnie.'
+    state: { krople: 3, wkraplanie: false, sol: false }
+    focus: skala
+  - title: Zobojętnienie
+    text: 'Gdy liczba dodanych jonów $\text{OH}^-$ zrówna się z liczbą jonów $\text{H}^+$, zostaje woda i jony soli.'
+    state: { krople: 5, wkraplanie: false, sol: true }
+    focus: sol
+parts:
+  - id: jon-h
+    name: Jony H⁺
+    text: 'Odpowiadają za kwasowy odczyn soku żołądkowego.'
+  - id: jon-oh
+    name: Jony OH⁻
+    text: 'Pochodzą z zasady. Każdy wiąże jeden jon $\text{H}^+$.'
+  - id: woda
+    name: Woda
+    text: 'Produkt reakcji $\text{H}^+ + \text{OH}^- \to \text{H}_2\text{O}$.'
+  - id: sol
+    name: Jony soli
+    text: 'Zostają w roztworze – w zobojętnianiu nie biorą udziału.'
+  - id: skala
+    name: Skala pH
+    text: 'Pokazuje odczyn roztworu po każdej kropli.'
+```
+
 Najczęściej stosowane substancje czynne w lekach na zgagę to:
 - **węglan wapnia ($\text{CaCO}_3$)** – ten sam związek, który tworzy kredę i marmur, tyle że farmaceutycznie czysty,
 - **wodorotlenek magnezu ($\text{Mg(OH)}_2$)** oraz **wodorotlenek glinu ($\text{Al(OH)}_3$)**,
@@ -74,7 +119,7 @@ Zwykły kawałek węgla drzewnego ma stosunkowo gładką powierzchnię. Gdy jedn
 
 Skala tego zjawiska robi ogromne wrażenie: **1 gram węgla aktywnego ma powierzchnię rozwiniętą od ok. $500$ do nawet $2\,000$–$3\,000\text{ m}^2$** (czyli kilku kortów tenisowych, a przy pojedynczej dawce leczniczej kilku gramów – powierzchnię pełnowymiarowego **boiska do piłki nożnej**!).
 
-Gdy toksyny bakteryjne, gazy jelitowe lub niektóre szkodliwe związki organiczne napotkają tę gigantyczną powierzchnię, przywierają do ścianek porów dzięki słabym oddziaływaniom międzycząsteczkowym (siłom van der Waalsa). Węgiel przechodzi przez jelita w całości i usuwa związane ze sobą toksyny na zewnątrz organizmu. Warto jednak wiedzieć, czego węgiel aktywny **nie wiąże skutecznie**: słabo adsorbuje drobne jony nieorganiczne, mocne kwasy i zasady, metale ciężkie (np. sole żelaza czy litu) oraz alkohole (etanol, metanol), ponieważ te cząsteczki silniej oddziałują z wodą niż z niepolarnymi ściankami porów węgla. W każdym podejrzeniu ciężkiego zatrucia należy niezwłocznie wezwać pomoc medyczną (numer 112), a nie polegać wyłącznie na preparatach z apteczki!
+Gdy toksyny bakteryjne, gazy jelitowe lub niektóre szkodliwe związki organiczne napotkają tę gigantyczną powierzchnię, przywierają do ścianek porów dzięki słabym oddziaływaniom międzycząsteczkowym (siłom van der Waalsa). Węgiel przechodzi przez jelita w całości i usuwa związane ze sobą toksyny na zewnątrz organizmu. Warto jednak wiedzieć, czego węgiel aktywny **nie wiąże skutecznie**: słabo adsorbuje drobne jony nieorganiczne, mocne kwasy i zasady, sole metali (np. żelaza czy litu) oraz alkohole (etanol, metanol), ponieważ te cząsteczki silniej oddziałują z wodą niż z niepolarnymi ściankami porów węgla. W każdym podejrzeniu ciężkiego zatrucia należy niezwłocznie wezwać pomoc medyczną (numer 112), a nie polegać wyłącznie na preparatach z apteczki!
 
 ```callout
 kind: definicja
@@ -127,7 +172,7 @@ Leki przeciwbólowe i przeciwgorączkowe działają jak **blokada enzymu COX**: 
 | :--- | :--- | :--- |
 | **Paracetamol** | Przeciwbólowe, przeciwgorączkowe (prawie brak działania przeciwzapalnego w tkankach) | Hamuje aktywność COX głównie w ośrodkowym układzie nerwowym, nie blokując ochronnych prostaglandyn w żołądku – więc **nie podrażnia żołądka**. W wątrobie część dawki zamienia się w toksyczny metabolit neutralizowany przez zapasy glutationu. **Przedawkowanie (dla zdrowego dorosłego $> 50\text{ kg}$ ponad $4\text{ g}$ na dobę, a przy niższej masie ciała lub chorobach wątroby jeszcze mniej) albo połączenie z alkoholem** wyczerpuje glutation i prowadzi do ciężkiego, nawet śmiertelnego uszkodzenia wątroby! |
 | **Ibuprofen** (grupa **NLPZ** – niesteroidowe leki przeciwzapalne) | Przeciwbólowe, przeciwgorączkowe, **przeciwzapalne** | Hamuje enzymy COX w całym organizmie – świetnie zwalcza stan zapalny (np. ból zęba, mięśni), ale osłabia warstwę śluzu w żołądku i naczynia nerkowe. Grozi **podrażnieniem błony śluzowej, zgagą, a przy długim stosowaniu wrzodami i krwawieniem z żołądka** oraz uszkodzeniem nerek (szczególnie przy odwodnieniu!). W ulotkach zaleca się zwykle przyjmowanie w trakcie lub po posiłku; maksymalna dawka dobowa OTC dla dorosłych bez konsultacji z lekarzem to $1\,200\text{ mg}$. |
-| **Kwas acetylosalicylowy** (aspiryna, grupa **NLPZ**) | Przeciwbólowe, przeciwgorączkowe, **przeciwzapalne**, hamuje krzepnięcie (nieodwracalnie blokuje COX w płytkach krwi) | Podobnie jak ibuprofen podrażnia żołądek i wyraźnie wydłuża czas krwawienia. **Bezwzględny zakaz stosowania u dzieci poniżej 12. roku życia** (a w wielu zaleceniach i preparatach także u młodzieży do 16. roku życia bez wyraźnego zlecenia lekarza) w infekcjach wirusowych z powodu ryzyka rzadkiego, ale bardzo groźnego **zespołu Reye’a** (ostrego uszkodzenia wątroby i mózgu). |
+| **Kwas acetylosalicylowy** (aspiryna, grupa **NLPZ**) | Przeciwbólowe, przeciwgorączkowe, **przeciwzapalne**, hamuje krzepnięcie (nieodwracalnie blokuje COX w płytkach krwi) | Podobnie jak ibuprofen podrażnia żołądek i wyraźnie wydłuża czas krwawienia. **Przeciwwskazany u dzieci poniżej 12. roku życia** (a w wielu zaleceniach i preparatach także u młodzieży do 16. roku życia bez wyraźnego zlecenia lekarza) w infekcjach wirusowych z powodu ryzyka rzadkiego, ale bardzo groźnego **zespołu Reye’a** (ostrego uszkodzenia wątroby i mózgu). |
 
 ```callout
 kind: uwaga
@@ -185,7 +230,7 @@ pairs:
   - { left: 'Węgiel aktywny', right: 'Fizyczna adsorpcja toksyn (i innych leków!) na porowatej powierzchni' }
   - { left: 'Witaminy A, D, E, K', right: 'Rozpuszczalne w tłuszczach – nadmiar kumuluje się i grozi hiperwitaminozą' }
   - { left: 'Paracetamol', right: 'Oszczędza żołądek w zalecanych dawkach, ale przedawkowanie lub połączenie z alkoholem uszkadza wątrobę' }
-  - { left: 'Kwas acetylosalicylowy', right: 'Hamuje enzymy COX i płytki krwi; zakazany u dzieci poniżej 12. roku życia' }
+  - { left: 'Kwas acetylosalicylowy', right: 'Hamuje enzymy COX i płytki krwi; przeciwwskazany u dzieci poniżej 12. roku życia' }
 ```
 
 ```reveal

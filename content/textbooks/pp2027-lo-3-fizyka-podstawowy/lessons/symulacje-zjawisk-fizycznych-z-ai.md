@@ -21,6 +21,64 @@ Dlaczego tak się zdarza? Ponieważ współczesne narzędzia AI generują kod na
 
 W prostych zadaniach szkolnych, na przykład podczas spadania kamienia bez oporu powietrza, możemy zapisać jeden gotowy wzór na drogę w dowolnej chwili $t$. Ale w prawdziwym świecie siła rzadko bywa stała! Gdy satelita krąży wokół Ziemi, kierunek siły grawitacji zmienia się nieustannie. Gdy piłka leci w powietrzu, siła oporu zależy od kwadratu jej chwilowej prędkości. Dla większości takich realnych układów **nie istnieje prosty, gotowy wzór szkolny**.
 
+Przypomnij sobie w obrazie symulację, w której tor powstaje właśnie krok po kroku – działo Newtona.
+
+```scene
+model: fizyka/dzialo-newtona
+title: 'Symulacja liczona krok po kroku: działo Newtona'
+caption: 'Kula wylatuje poziomo ze szczytu góry wystającej ponad atmosferę (w modelu ok. 320 km). Tor jest liczony numerycznie z prawa ciążenia, małymi krokami czasu. Ziemia i tory są w skali, kula jest powiększona.'
+height: 460
+controls:
+  - { id: v, label: Prędkość początkowa kuli, type: slider, min: 2, max: 12, step: 0.1, value: 5, unit: km/s }
+  - { id: bezgrawitacji, label: Wyłącz grawitację w locie, type: toggle, value: false }
+  - { id: wektory, label: Strzałki prędkości i siły, type: toggle, value: true }
+steps:
+  - title: Siła, która wciąż zmienia kierunek
+    text: 'Kula leci z prędkością $5\ \text{km/s}$. Fioletowa strzałka – siła grawitacji – w każdym punkcie toru wskazuje środek Ziemi, więc jej kierunek ciągle się zmienia. Wzór $s = \frac{1}{2} g t^2$ zakłada stałą siłę i tu nie wystarcza.'
+    state: { v: 5, bezgrawitacji: false, wektory: true }
+  - title: Tor z małych kroków
+    text: 'Program powtarza w kółko to samo: policz siłę w bieżącym położeniu, z niej przyspieszenie, popraw prędkość, przesuń kulę o mały kawałek. Z tysięcy takich kawałków powstaje gładki łuk, a kula spada ok. $1700\text{ km}$ od góry.'
+    focus: tor
+    state: { v: 5, bezgrawitacji: false, wektory: true }
+  - title: 'Test z teorii: 7,9 km/s'
+    text: 'Dla orbity kołowej tuż nad Ziemią wzór $v = \sqrt{\frac{G M}{r}}$ daje ok. $7{,}9\ \text{km/s}$. Symulacja to potwierdza: przy tej prędkości tor zamyka się w okrąg, choć nikt nie wpisał do programu słowa „okrąg” – wynika on z samych kroków.'
+    state: { v: 7.9, bezgrawitacji: false, wektory: true }
+  - title: 'Test zamkniętej orbity: 10 km/s'
+    text: 'Kula zakreśla elipsę i wraca **dokładnie** nad szczyt góry. To znak, że rachunek nie gubi ani nie dopisuje energii. W źle napisanej symulacji (zbyt duży krok, jawna metoda Eulera) tor rozwijałby się w spiralę – jak planeta z początku lekcji.'
+    state: { v: 10, bezgrawitacji: false, wektory: true }
+  - title: 'Przypadek graniczny: siła równa zero'
+    text: 'Wyłączamy grawitację w trakcie lotu. Jeśli program jest poprawny, kula musi od tej chwili lecieć po linii prostej ze stałą prędkością – zgodnie z I zasadą dynamiki. Każde zakrzywienie toru oznaczałoby błąd w kodzie.'
+    state: { v: 7.9, bezgrawitacji: true, wektory: true }
+  - title: 'Drugi próg: 11,2 km/s'
+    text: 'Przy drugiej prędkości kosmicznej kula już nie wraca. Trzy liczby – $7{,}9$, między nimi elipsy, $11{,}2$ – znasz z teorii, więc możesz nimi sprawdzać każdą symulację orbity, także tę wygenerowaną przez AI.'
+    state: { v: 11.2, bezgrawitacji: false, wektory: true }
+  - title: Twoja kolej
+    text: 'Ustaw $9\ \text{km/s}$, a potem $7\ \text{km/s}$. Zanim klikniesz strzał, przewidź kształt toru. Blade ślady poprzednich strzałów pozwalają porównać wyniki – tak samo porównasz tory w swoim teście kroku $\Delta t$.'
+    state: { v: 9, bezgrawitacji: false, wektory: true }
+parts:
+  - id: ziemia
+    name: Ziemia
+    text: 'Źródło siły. W modelu przyciąganie dobrano tak, by prędkości graniczne miały podręcznikowe wartości $7{,}9$ i $11{,}2\ \text{km/s}$.'
+  - id: gora
+    name: Góra z działem
+    text: 'Warunek początkowy symulacji: położenie startowe i pozioma prędkość początkowa. Szczyt wystaje ponad atmosferę, więc w modelu nie ma oporu powietrza.'
+  - id: kula
+    name: Kula
+    text: 'Ciało, którego ruch liczymy. Działa na nie jedna siła – grawitacja Ziemi.'
+  - id: tor
+    name: Tor kuli
+    text: 'Wynik pętli: siła → przyspieszenie → nowa prędkość → nowe położenie, powtarzanej dla kolejnych małych kroków czasu.'
+  - id: predkosc
+    name: Prędkość kuli
+    text: 'Niebieska strzałka, zawsze styczna do toru. W każdym kroku grawitacja trochę ją zmienia.'
+  - id: grawitacja
+    name: Siła grawitacji
+    text: 'Fioletowa strzałka skierowana do środka Ziemi. Dalej od Ziemi jest krótsza, bo siła maleje z kwadratem odległości – program musi ją liczyć od nowa w każdym kroku.'
+  - id: skala-predkosci
+    name: Skala prędkości
+    text: 'Kliknij albo przeciągnij, żeby zmienić prędkość początkową. Znaczniki $7{,}9$ i $11{,}2\ \text{km/s}$ to pierwsza i druga prędkość kosmiczna.'
+```
+
 Jak więc radzą sobie symulatory NASA i silniki fizyczne w grach komputerowych? Zamiast szukać jednego wzoru na cały lot, **tną czas na maleńkie kawałki** zwane **krokiem czasowym** $\Delta t$ (ang. *time step*, na przykład $\Delta t = 0{,}01\text{ s}$ – jedna setna sekundy). W tak krótkiej chwili siła i przyspieszenie niemal nie zdążą się zmienić. Komputer oblicza malutki przeskok położenia i prędkości, przesuwa zegar o $\Delta t$ i powtarza tę samą prostą procedurę sto razy na sekundę!
 
 Ten fundamentalny przepis nazywa się **metodą Eulera** (ang. *Euler method*).
@@ -121,6 +179,84 @@ Oto gotowy szablon specyfikacji (promptu), który możesz dopasować do wybraneg
 ```
 
 ## Cztery bezlitosne testy fizyka: jak złapać halucynację AI?
+
+Zobacz najpierw, jak takie testy wyglądają na gotowej symulacji spadania z oporem powietrza $F_{\text{op}} = k \cdot v^2$ – tym samym modelem, który wpisujesz do promptu.
+
+```scene
+model: fizyka/spadanie
+title: 'Testy fizyka na gotowej symulacji spadania'
+caption: 'Dwie rury, w każdej zaczep puszcza ciało w tej samej chwili. Ruch liczy model $m \cdot a = m \cdot g - k \cdot v^2$ krok po kroku; masy i rozmiary ciał są realistyczne. Animacja jest zwolniona 4 razy, ale stopery pokazują prawdziwy czas spadania.'
+height: 500
+controls:
+  - id: lewe
+    label: Lewa rura
+    type: choice
+    value: stal
+    options:
+      - { value: stal, label: stal }
+      - { value: pingpong, label: piłeczka }
+      - { value: papier, label: kulka z papieru }
+      - { value: kartka, label: płaska kartka }
+      - { value: piorko, label: piórko }
+  - id: prawe
+    label: Prawa rura
+    type: choice
+    value: kartka
+    options:
+      - { value: stal, label: stal }
+      - { value: pingpong, label: piłeczka }
+      - { value: papier, label: kulka z papieru }
+      - { value: kartka, label: płaska kartka }
+      - { value: piorko, label: piórko }
+  - { id: powietrze, label: Powietrze w rurach, type: toggle, value: true }
+  - { id: slady, label: Ślady co 0,1 s, type: toggle, value: false }
+steps:
+  - title: Symulacja do sprawdzenia
+    text: 'Stalowa kulka i płaska kartka spadają z $2\text{ m}$ w powietrzu. Wynik wygląda wiarygodnie – kartka opada wolniej. Ale „wygląda” to za mało: sprawdźmy model czterema testami.'
+    state: { lewe: stal, prawe: kartka, powietrze: true, wysokosc: 2, slady: false }
+  - title: 'Test jednostek i skali'
+    text: 'Miarka jest w metrach, stopery w sekundach, masy w gramach (kartka $5\text{ g}$, stalowa kulka $33\text{ g}$). Fizyka liczy się w jednostkach SI, a zwolnienie filmu dotyczy tylko rysowania – stoper pokazuje czas z modelu, nie z animacji.'
+    focus: miarka
+    state: { lewe: stal, prawe: kartka, powietrze: true, wysokosc: 2, slady: false }
+  - title: 'Przypadek graniczny: k = 0'
+    text: 'Wypompowujemy powietrze, czyli zerujemy opór. Dla tego przypadku istnieje wzór: $t = \sqrt{\frac{2 h}{g}} = \sqrt{\frac{2 \cdot 2\text{ m}}{9{,}81\ \text{m/s}^2}} \approx 0{,}64\text{ s}$ – taki sam dla każdego ciała. Porównaj z oboma stoperami.'
+    focus: pompa
+    state: { lewe: stal, prawe: piorko, powietrze: false, wysokosc: 2, slady: false }
+  - title: Drugi punkt kontrolny
+    text: 'Jedna zgodna liczba mogłaby być przypadkiem. Zmieniamy wysokość na $1\text{ m}$: wzór daje $t = \sqrt{\frac{2 \cdot 1}{9{,}81}}\text{ s} \approx 0{,}45\text{ s}$, czyli $\sqrt{2}$ razy krócej, a nie dwa razy krócej. Symulacja powinna pokazać to samo.'
+    state: { lewe: stal, prawe: piorko, powietrze: false, wysokosc: 1, slady: false }
+  - title: 'Kontrola znaku: opór tylko hamuje'
+    text: 'Wraca powietrze. Kulka z papieru spada ok. $0{,}68\text{ s}$, płaska kartka ok. $1{,}6\text{ s}$ – oba czasy są **dłuższe** niż $0{,}64\text{ s}$ w próżni. Gdyby jakieś ciało spadało w powietrzu szybciej niż w próżni, siła oporu miałaby w kodzie zły znak i dodawała energię.'
+    state: { lewe: papier, prawe: kartka, powietrze: true, wysokosc: 2, slady: false }
+  - title: Prędkość graniczna na śladach
+    text: 'Ślady pokazują położenie co $0{,}1\text{ s}$. Odstępy między śladami stali rosną do samego dołu – kulka wciąż przyspiesza. Odstępy kartki szybko się wyrównują: opór $k \cdot v^2$ zrównał się z ciężarem $m \cdot g$ i dalej kartka opada ze stałą prędkością. Tego wymaga II zasada dynamiki, gdy siła wypadkowa spada do zera.'
+    state: { lewe: stal, prawe: kartka, powietrze: true, wysokosc: 2, slady: true }
+  - title: Twoja kolej
+    text: 'Wybierz dwa inne ciała i najpierw przewidź, które spadnie pierwsze w powietrzu, a które w próżni. Tej sceny nie da się zapytać o krok $\Delta t$ – w swojej symulacji dodaj taki suwak i wykonaj czwarty test samodzielnie.'
+    state: { lewe: pingpong, prawe: piorko, powietrze: true, wysokosc: 2, slady: false }
+parts:
+  - id: cialo-lewe
+    name: Ciało w lewej rurze
+    text: 'Wybierasz je pod modelem. Masa jest podana nad rurą – to parametr wejściowy symulacji.'
+  - id: cialo-prawe
+    name: Ciało w prawej rurze
+    text: 'Porównuj ciała parami i zmieniaj jedną cechę naraz, inaczej nie rozstrzygniesz, co wpłynęło na wynik.'
+  - id: rury
+    name: Szklane rury
+    text: 'Identyczne warunki dla obu ciał. W obu jest powietrze albo w obu próżnia.'
+  - id: powietrze
+    name: Powietrze
+    text: 'Źródło siły oporu $F_{\text{op}} = k \cdot v^2$, skierowanej przeciwnie do prędkości. Współczynnik $k$ zależy od kształtu i przekroju ciała.'
+  - id: pompa
+    name: Pompa próżniowa
+    text: 'Przełącznik przypadku granicznego: bez powietrza $k = 0$ i zostaje sama grawitacja.'
+  - id: miarka
+    name: Miarka
+    text: 'Skala w metrach. Dzięki niej wynik symulacji można porównać z rachunkiem na kartce.'
+  - id: zaczep
+    name: Zaczepy
+    text: 'Puszczają oba ciała w tej samej chwili i bez prędkości początkowej – to warunki początkowe symulacji.'
+```
 
 Gdy dostaniesz pierwszy działający kod, **nie wierz animacji na słowo**. Przeprowadź cztery systematyczne testy i zapisz ich wyniki w krótkiej karcie ewaluacji:
 

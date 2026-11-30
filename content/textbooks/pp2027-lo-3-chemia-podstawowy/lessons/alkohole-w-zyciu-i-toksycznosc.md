@@ -17,6 +17,54 @@ Na stole laboratoryjnym stoją dwie przezroczyste butelki z bezbarwnymi, ruchliw
 
 Obok stoi trzecia butelka z **glicerolem** – alkoholem o trzech atomach węgla i aż trzech grupach $-\text{OH}$. Ta ciecz jest tak gęsta jak miód, wrze dopiero w $290^\circ\text{C}$, ma słodki smak i jest całkowicie nietoksyczna – codziennie nawilża skórę w kremach do rąk. Jak tak drobna zmiana liczby atomów węgla albo grup $-\text{OH}$ potrafi całkowicie odmienić właściwości fizyczne i biologiczne substancji?
 
+Zanim poszukasz odpowiedzi, przypomnij sobie budowę dwóch pierwszych cząsteczek.
+
+```scene
+model: chemia/alkany-i-alkohole
+title: 'Przypomnij sobie w obrazie: metanol i etanol'
+caption: 'Model: kąty i długości wiązań jak w prawdziwych cząsteczkach, wielkość kulek umowna. Scena pokazuje tylko dwa najprostsze alkohole z tej lekcji.'
+height: 460
+controls:
+  - { id: n, label: Liczba atomów węgla, type: slider, min: 1, max: 2, step: 1, value: 1 }
+  - { id: oh, label: Grupa –OH zamiast jednego H, type: toggle, value: true }
+  - id: widok
+    label: Zapis
+    type: choice
+    value: wzor
+    options: [{ value: wzor, label: wzór strukturalny }, { value: model, label: model kulkowo-pręcikowy }]
+steps:
+  - title: Metanol
+    text: 'Jeden atom węgla, trzy atomy wodoru i grupa $-\text{OH}$. To zawartość drugiej butelki.'
+    state: { n: 1, oh: true, widok: wzor }
+  - title: Etanol – o jedno ogniwo dłuższy
+    text: 'Różnica to jedna grupa $-\text{CH}_2-$: jeden atom węgla i dwa atomy wodoru więcej. Grupa $-\text{OH}$ jest ta sama.'
+    state: { n: 2, oh: true, widok: wzor }
+  - title: Grupa hydroksylowa
+    text: 'Tlen ściąga ku sobie wspólną parę elektronową wiązania $\text{O}-\text{H}$. To przez ten biegunowy fragment cząsteczki alkoholi „czepiają się” siebie nawzajem i wody.'
+    state: { n: 2, oh: true, widok: model }
+    focus: grupa-oh
+  - title: Bez grupy –OH
+    text: 'Wyłącz grupę $-\text{OH}$: zostaje etan, w $20^\circ\text{C}$ gaz. Sama zamiana jednego atomu wodoru na $-\text{OH}$ robi z gazu ciecz – za chwilę zobaczysz dlaczego.'
+    state: { n: 2, oh: false, widok: model }
+    focus: wlasciwosci
+  - title: Podobne z wyglądu
+    text: 'Przełączaj suwak między 1 a 2 atomami węgla. Cząsteczki metanolu i etanolu są do siebie bardzo podobne – a organizm przerabia je na zupełnie różne produkty.'
+    state: { n: 1, oh: true, widok: model }
+parts:
+  - id: grupa-oh
+    name: Grupa hydroksylowa –OH
+    text: 'Grupa funkcyjna alkoholi: atom tlenu połączony z atomem wodoru.'
+  - id: atom-c
+    name: Atomy węgla
+    text: 'Zawsze cztery wiązania. Metanol ma jeden atom węgla, etanol dwa.'
+  - id: atom-h
+    name: Atomy wodoru
+    text: 'Zawsze jedno wiązanie.'
+  - id: wlasciwosci
+    name: Właściwości
+    text: 'Stan skupienia w $20^\circ\text{C}$ i temperatura wrzenia.'
+```
+
 ## Głębokie „dlaczego?” #1: wiązania wodorowe – molekularne rzepy alkoholi
 
 Wszystkie alkohole zawierają polarną **grupę hydroksylową ($-\text{OH}$)** połączoną z nasyconym atomem węgla. Ponieważ tlen ma znacznie wyższą elektroujemność ($3{,}44$) niż wodór ($2{,}20$), silnie przeciąga ku sobie wspólną parę elektronową. Powstaje wyraźny dipol lokalny: $\text{O}^{\delta-}-\text{H}^{\delta+}$.

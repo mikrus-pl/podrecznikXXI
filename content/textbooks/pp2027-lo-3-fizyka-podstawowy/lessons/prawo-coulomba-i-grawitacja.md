@@ -4,7 +4,7 @@ requirements: ["X.2"]
 minutes: 45
 status: szkic
 goals:
-  - wyjaśnisz, dlaczego siła elektryczna jest o ponad 36 rzędów wielkości silniejsza od grawitacji, a mimo to w skali planet i galaktyk rządzi grawitacja,
+  - wyjaśnisz, dlaczego siła elektryczna jest o 36 rzędów wielkości silniejsza od grawitacji, a mimo to w skali planet i galaktyk rządzi grawitacja,
   - zastosujesz prawo Coulomba do obliczania siły oddziaływania dwóch ładunków punktowych z użyciem przedrostków (μC, nC, cm),
   - określisz, jak zmienia się siła elektrostatyczna przy zmianie wartości ładunków oraz odległości między nimi,
   - porównasz prawo Coulomba i prawo powszechnego ciążenia pod względem podobieństw oraz kluczowych różnic.
@@ -20,6 +20,58 @@ W dół ciągnie ten skrawek **cała planeta Ziemia** – kula skał i żelaza o
 To codzienne zjawisko zdradza oszałamiającą tajemnicę przyrody: **oddziaływanie elektrostatyczne jest niewyobrażalnie silniejsze od grawitacji**. Ale skoro tak jest, to natychmiast pojawia się genialne pytanie: dlaczego Księżyc krąży wokół Ziemi za sprawą słabiutkiej grawitacji, a nie gigantycznej siły elektrycznej?
 
 ## Prawo Coulomba – jak policzyć siłę między ładunkami?
+
+Zanim poznasz wynik Coulomba, powtórz jego pomiar w scenie: przesuwaj mały ładunek i czytaj, jak siła zależy od odległości.
+
+```scene
+model: fizyka/pole-ladunku
+title: 'Pomiar Coulomba: siła a odległość'
+caption: 'Złap mały ładunek i przesuwaj go po stole. Odległość jest liczona w kratkach stołu, a siła w jednostkach umownych: 1 to siła w odległości jednej kratki. Wartości obu ładunków są w scenie stałe; strzałka pokazuje siłę działającą na mały ładunek.'
+height: 480
+controls:
+  - id: zrodlo
+    label: Duży ładunek
+    type: choice
+    value: plus
+    options:
+      - { value: plus, label: dodatni }
+      - { value: minus, label: ujemny }
+  - { id: pole, label: Siła w innych miejscach, type: toggle, value: false }
+steps:
+  - title: Dwa ładunki punktowe
+    text: 'Duży ładunek $q_1$ stoi na środku stołu, mały dodatni ładunek $q_2$ leży obok. Nic ich nie łączy, a jednak na $q_2$ działa siła – żółta strzałka. Dwa plusy się odpychają, więc strzałka wskazuje **od** $q_1$, wzdłuż prostej łączącej oba ładunki.'
+    state: { zrodlo: plus, drugi: brak, probnik: true, pole: false, probniki: false, linie: false, przestrzen: false }
+  - title: 'Pomiar 1: odległość 1'
+    text: 'Przeciągnij mały ładunek jak najbliżej dużego, aż etykieta pokaże **odległość 1,0**. Odczytaj siłę: **1,00**. To nasz punkt odniesienia, tak jak pierwszy pomiar na wadze skręceń.'
+    state: { zrodlo: plus, drugi: brak, probnik: true, pole: false, probniki: false, linie: false, przestrzen: false }
+  - title: 'Pomiar 2: dwa razy dalej'
+    text: 'Odsuń mały ładunek na **odległość 2,0**. Gdyby siła malała jak $\frac{1}{r}$, etykieta pokazałaby 0,50. Co pokazuje naprawdę? Porównaj z $\frac{1}{2^2}$.'
+    state: { zrodlo: plus, drugi: brak, probnik: true, pole: false, probniki: false, linie: false, przestrzen: false }
+  - title: 'Pomiar 3: trzy razy dalej'
+    text: 'Teraz **odległość 3,0**. Odczyt to około 0,11, czyli $\frac{1}{3^2} = \frac{1}{9}$ siły początkowej. Trzy pomiary układają się w jedną regułę: siła jest odwrotnie proporcjonalna do **kwadratu** odległości, $F \propto \frac{1}{r^2}$.'
+    state: { zrodlo: plus, drugi: brak, probnik: true, pole: false, probniki: false, linie: false, przestrzen: false }
+  - title: Skąd kwadrat?
+    text: 'Strzałki pokazują teraz siłę, jaka zadziałałaby na mały ładunek w wielu miejscach – także nad stołem. Wpływ ładunku rozchodzi się we wszystkie strony jednakowo. Dwa razy dalej ten sam wpływ rozkłada się na sferze o polu $4\pi (2r)^2$, czyli cztery razy większym – na każdy jej kawałek przypada cztery razy mniej. Obróć model.'
+    camera: [0, 5.4, 8.4]
+    target: [0, 0.5, 0]
+    state: { zrodlo: plus, drugi: brak, probnik: false, pole: true, probniki: false, linie: false, przestrzen: true }
+  - title: Zmieniamy znak ładunku
+    text: 'Duży ładunek jest teraz ujemny. Postaw mały ładunek znów w odległości 1,0, potem 2,0: liczby są **te same**, odwrócił się tylko zwrot strzałki – ładunki się przyciągają. Dlatego we wzorze stoi $\lvert q_1 \cdot q_2 \rvert$: wzór daje wartość siły, a o zwrocie decydują znaki.'
+    state: { zrodlo: minus, drugi: brak, probnik: true, pole: false, probniki: false, linie: false, przestrzen: false }
+parts:
+  - id: zrodlo
+    name: 'Ładunek q₁'
+    text: 'Pierwszy z dwóch ładunków punktowych. Dodatni jest różowy, ujemny – niebieski. Na niego też działa siła: o tej samej wartości co na mały ładunek i o przeciwnym zwrocie (III zasada dynamiki) – scena jej nie rysuje.'
+  - id: probnik
+    name: 'Ładunek q₂'
+    text: 'Mały ładunek dodatni, który możesz przeciągać. Etykieta przy nim podaje odległość od $q_1$ i wartość siły.'
+  - id: sila
+    name: Siła elektrostatyczna
+    text: 'Żółta strzałka leży zawsze na prostej łączącej ładunki (siła centralna). Jej wartość maleje z kwadratem odległości: 2 razy dalej – 4 razy mniejsza, 3 razy dalej – 9 razy mniejsza.'
+  - id: pole
+    name: Siła w innych miejscach
+    text: 'Strzałki pokazują zwrot i (w złagodzonej skali) wartość siły, jaka zadziałałaby na mały ładunek w danym miejscu. Do dokładnych porównań służą liczby w etykiecie, nie długości strzałek.'
+```
 
 W 1785 roku francuski fizyk i inżynier **Charles-Augustin de Coulomb** zmierzył dokładnie siłę między dwiema małymi naelektryzowanymi kulkami za pomocą niezwykle czułej wagi skręceń (ang. *torsion balance*). Odkrył dwa proste, a zarazem głębokie fakty:
 
@@ -107,6 +159,59 @@ G \cdot m_p^2 &= 6{,}67 \cdot 10^{-11} \cdot (1{,}67 \cdot 10^{-27})^2 \approx 1
 $$
 
 Ponad **jeden sekstylion** ($10^{36}$ – jedynka z trzydziestoma sześcioma zerami!) razy silniejsza! Zatem **dlaczego na co dzień o orbitach planet, spadaniu jabłek i kształcie galaktyk decyduje grawitacja, a nie prawo Coulomba?**
+
+Odpowiedź zaczyna się w pojedynczym atomie – zobacz ją, zanim przeczytasz wyjaśnienie.
+
+```scene
+model: fizyka/po-czym-poznac-ladunek
+title: Dlaczego atom nie ciągnie elektrycznie?
+caption: 'Przesuwaj cząstki po stole; żółte strzałki to siły elektryczne w jednostkach umownych. Sił grawitacji scena nie rysuje – między cząstkami są około $10^{36}$ razy mniejsze.'
+height: 460
+controls:
+  - id: zrodlo
+    label: Duży ładunek
+    type: choice
+    value: plus
+    options:
+      - { value: plus, label: dodatni }
+      - { value: minus, label: ujemny }
+  - { id: atom, label: Złóż atom, type: toggle, value: false }
+steps:
+  - title: Proton i elektron osobno
+    text: 'Proton ($+e$) i elektron ($-e$) leżą w tej samej odległości od dużego ładunku dodatniego. Prawo Coulomba daje obu siłę o **tej samej wartości**, bo $\lvert q \rvert$ jest u nich jednakowe. Różni się tylko zwrot: jednoimienne się odpychają, różnoimienne przyciągają.'
+    state: { pokaz: 2, zrodlo: plus, atom: false, nazwy: znaki }
+  - title: Neutron
+    text: 'Dokładamy neutron. Jego ładunek to zero, więc $F = k \frac{\lvert Q \cdot 0 \rvert}{r^2} = 0$ – strzałki nie ma. Neutron ma jednak masę, więc grawitacja na niego działa. Tyle że jest tak słaba, że jej strzałki nie dałoby się tu narysować.'
+    state: { pokaz: 3, zrodlo: plus, atom: false, nazwy: znaki }
+  - title: Składamy atom
+    text: 'Elektron otacza proton chmurą. Odpychanie protonu i przyciąganie elektronu mają równe wartości i przeciwne zwroty, więc etykieta pokazuje **siłę razem 0**. Potężna siła elektryczna nie zniknęła – dwie jej składowe dokładnie się znoszą.'
+    state: { pokaz: 3, zrodlo: plus, atom: true, nazwy: znaki }
+  - title: Zmień znak dużego ładunku
+    text: 'Teraz duży ładunek jest ujemny. Obie składowe odwróciły zwroty, a ich suma to nadal zero. Obojętny atom nie jest elektrycznie ani przyciągany, ani odpychany przez żaden ładunek – niezależnie od jego znaku.'
+    state: { pokaz: 3, zrodlo: minus, atom: true, nazwy: znaki }
+  - title: Od atomu do planety
+    text: 'Ziemia i Księżyc to ogromne zbiory takich obojętnych atomów, więc siły elektryczne między nimi znoszą się prawie do zera. Z masą jest inaczej: proton, neutron i elektron mają masy **tego samego znaku**. Każda cząstka dokłada swoje przyciąganie i nic się nie znosi.'
+    state: { pokaz: 3, zrodlo: plus, atom: true, nazwy: znaki }
+parts:
+  - id: zrodlo
+    name: Duży ładunek
+    text: 'Naelektryzowane ciało, które działa na cząstki siłą Coulomba. Jego znak zmienisz pod sceną.'
+  - id: proton
+    name: Proton
+    text: 'Ładunek $+e$, masa $m_p \approx 1{,}67 \cdot 10^{-27}\text{ kg}$. Dwa protony odpychają się elektrycznie około $10^{36}$ razy mocniej, niż przyciągają grawitacyjnie.'
+  - id: elektron
+    name: Elektron
+    text: 'Ładunek $-e$, czyli tej samej wartości co u protonu. W tej samej odległości od dużego ładunku dostaje siłę o tej samej wartości i przeciwnym zwrocie.'
+  - id: neutron
+    name: Neutron
+    text: 'Ładunek zero – prawo Coulomba daje dla niego siłę równą zeru. Ma masę, więc oddziałuje grawitacyjnie.'
+  - id: sila
+    name: Siła elektryczna
+    text: 'Żółta strzałka pokazuje zwrot i wartość siły Coulomba działającej na cząstkę. Rośnie, gdy cząstka zbliża się do dużego ładunku.'
+  - id: atom
+    name: Obojętny atom
+    text: 'Proton i elektron razem: $(+e) + (-e) = 0$. Siły elektryczne działające na obie cząstki znoszą się, dlatego duże ciała zbudowane z atomów praktycznie nie oddziałują elektrycznie.'
+```
 
 ```steps
 title: 'Dlaczego słabiutka grawitacja wygrywa w skali kosmicznej?'

@@ -36,7 +36,7 @@ Wyobraź sobie, że w środku pustego pokoju wisi mały pistolet natryskowy, kt�
 
 W odległości $r$ od źródła cały ten strumień przechodzi przez powierzchnię wyobrażonej kuli o polu $S_1 = 4\pi r^2$. Wytnijmy z tej kuli malutkie kwadratowe „okienko” o boku $1\text{ cm}$ – wpada przez nie pewna liczba kropelek farby (albo linii pola grawitacyjnego).
 
-A teraz cofnijmy ekran dwa razy dalej – na odległość $2r$. Linie rozchodzące się prostoliniowo ze źródła rozbiegają się zarówno w szerz (2 razy szerzej), jak i w górę i w dół (2 razy wyżej)! Ten sam strumień, który wcześniej mieścił się w jednym okienku $1\times 1$, teraz rozkłada się równomiernie na **czterech takich samych okienkach** ($2 \times 2 = 4$). Cała powierzchnia sfery wzrosła $2^2 = 4\text{ razy}$, więc na każde okienko przypada **$4\text{ razy}$ mniej** farby (lub $4\text{ razy}$ słabsze pole)! W odległości $3r$ ten sam strumień rozlewa się już na $3 \times 3 = 9$ okienek, więc słabnie **$9\text{ razy}$**!
+A teraz cofnijmy ekran dwa razy dalej – na odległość $2r$. Linie rozchodzące się prostoliniowo ze źródła rozbiegają się zarówno wszerz (2 razy szerzej), jak i w górę i w dół (2 razy wyżej)! Ten sam strumień, który wcześniej mieścił się w jednym okienku $1\times 1$, teraz rozkłada się równomiernie na **czterech takich samych okienkach** ($2 \times 2 = 4$). Cała powierzchnia sfery wzrosła $2^2 = 4\text{ razy}$, więc na każde okienko przypada **$4\text{ razy}$ mniej** farby (lub $4\text{ razy}$ słabsze pole)! W odległości $3r$ ten sam strumień rozlewa się już na $3 \times 3 = 9$ okienek, więc słabnie **$9\text{ razy}$**!
 
 ```text
 Rozchodzenie sie pola w trojwymiarowej przestrzeni (prawo odwrotnych kwadratow):
@@ -52,6 +52,72 @@ Rozchodzenie sie pola w trojwymiarowej przestrzeni (prawo odwrotnych kwadratow):
 ```
 
 Właśnie dlatego w naszym trójwymiarowym Wszechświecie wszystkie oddziaływania rozchodzące się równomiernie z punktowego źródła – grawitacja, natężenie światła żarówki, siła elektrostatyczna Coulomba – słabną z **kwadratem odległości** ($\frac{1}{r^2}$). To czysta geometria przestrzeni 3D!
+
+Zobacz, jak to prawo działa nad Ziemią: jabłko w pokoju i takie samo jabłko kilkaset kilometrów wyżej.
+
+```scene
+model: fizyka/dzialo-newtona
+title: Jabłko przy Ziemi i na orbicie – odległość liczymy od środka
+caption: 'Po lewej Ziemia i orbita w prawdziwej skali, po prawej kabina z jabłkiem o masie 0,1 kg. Scena liczy przyciąganie z prawa odwrotnych kwadratów, przyjmując przy powierzchni $9{,}8\ \text{N/kg}$ (w lekcji $9{,}81$) i promień Ziemi 6370 km. Stacja, kabina i jabłko są powiększone, a obieg – przyspieszony.'
+height: 460
+params: { tryb: iss }
+controls:
+  - id: miejsce
+    label: Gdzie jest jabłko?
+    type: choice
+    options: [{ value: pokoj, label: przy powierzchni Ziemi }, { value: iss, label: na orbicie }]
+  - { id: h, label: Wysokość orbity nad Ziemią, type: slider, min: 0, max: 2000, step: 50, value: 400, unit: km }
+steps:
+  - title: Jabłko Newtona
+    text: 'Jabłko o masie 0,1 kg leży na wadze w pokoju. Ziemia ciągnie je w dół siłą **0,98 N** (fioletowa strzałka). Od środka Ziemi dzieli je $r = 6370\ \text{km}$ – cały promień planety.'
+    state: { miejsce: pokoj, h: 400 }
+  - title: 400 km wyżej
+    text: 'To samo jabłko w kabinie stacji kosmicznej, 400 km nad Ziemią. Grawitacja wcale nie znikła: ciągnie jabłko siłą **0,87 N**, czyli ok. 89% tego co w pokoju. (Waga pokazuje 0 N, bo kabina spada razem z jabłkiem – wrócimy do tego w lekcji o nieważkości).'
+    state: { miejsce: iss, h: 400 }
+  - title: Dlaczego ubyło tak mało?
+    text: 'Bo odległość liczymy **od środka** Ziemi: $r = 6370\ \text{km} + 400\ \text{km} = 6770\ \text{km}$. To tylko ok. 1,063 raza więcej niż przy powierzchni. Siła maleje z kwadratem: $1{,}063^2 \approx 1{,}13$, więc $9{,}8 : 1{,}13 \approx 8{,}7\ \text{N/kg}$. Orbita na rysunku jest cienkim paskiem tuż nad planetą – tak wygląda 400 km w prawdziwej skali.'
+    state: { miejsce: iss, h: 400 }
+  - title: 1000 km nad Ziemią
+    text: 'Teraz $r = 7370\ \text{km}$, czyli ok. 1,16 promienia Ziemi. Kwadrat tej liczby to ok. 1,34, więc przyciąganie spada do $9{,}8 : 1{,}34 \approx 7{,}3\ \text{N/kg}$ – zostaje 75%. Fioletowa strzałka przy stacji jest wyraźnie krótsza niż przy powierzchni.'
+    state: { miejsce: iss, h: 1000 }
+  - title: 2000 km nad Ziemią
+    text: 'Przy $r = 8370\ \text{km}$ (ok. 1,31 promienia Ziemi) to samo pole rozkłada się na sferze o powierzchni $1{,}31^2 \approx 1{,}73$ raza większej. Na każdy kilogram przypada już tylko ok. $5{,}7\ \text{N}$ (58%), a jabłko jest przyciągane siłą 0,57 N.'
+    state: { miejsce: iss, h: 2000 }
+  - title: A Księżyc?
+    text: 'Suwak tak daleko nie sięga, ale rachunek jest ten sam. Księżyc krąży ok. 384 000 km od środka Ziemi, czyli ok. 60 promieni Ziemi. Przyciąganie jest tam $60^2 = 3600$ razy słabsze niż w sadzie: $9{,}8 : 3600 \approx 0{,}0027\ \text{N/kg}$. Newton sprawdził, że właśnie takie przyspieszenie zakrzywia tor Księżyca – jabłkiem i Księżycem rządzi ta sama siła.'
+    state: { miejsce: iss, h: 2000 }
+  - title: Twoja kolej
+    text: 'Zanim przesuniesz suwak na 1500 km, policz: ile wynosi $r$, ile razy jest większe od promienia Ziemi i ile niutonów przypadnie na kilogram? Potem sprawdź wynik w scenie.'
+    state: { miejsce: iss, h: 400 }
+parts:
+  - id: ziemia
+    name: Ziemia
+    text: 'Promień ok. 6370 km. Jednorodna kula przyciąga ciała na zewnątrz tak, jakby cała jej masa była skupiona w środku – dlatego $r$ mierzymy od środka.'
+  - id: orbita
+    name: Orbita
+    text: 'Okrąg o promieniu $r = 6370\ \text{km} + h$. Ziemia i orbita są narysowane w tej samej skali.'
+  - id: stacja
+    name: Stacja kosmiczna
+    text: 'Krąży wokół Ziemi bez pracujących silników. Niebieska strzałka to jej prędkość, fioletowa – siła grawitacji, która zakrzywia tor.'
+  - id: g-powierzchnia
+    name: Przyciąganie przy powierzchni
+    text: '9,8 N na każdy kilogram masy. Strzałka zawsze celuje w środek Ziemi.'
+  - id: g-orbita
+    name: Przyciąganie na orbicie
+    text: 'Długość strzałki jest proporcjonalna do przyciągania na wybranej wysokości. Maleje z kwadratem odległości od środka Ziemi, ale nigdzie nie spada do zera.'
+  - id: kabina
+    name: Kabina
+    text: 'Pokój na Ziemi albo wnętrze stacji – wybierz miejsce pod rysunkiem.'
+  - id: jablko
+    name: Jabłko
+    text: 'Masa 0,1 kg – wszędzie taka sama. Zmienia się tylko siła, z jaką przyciąga je Ziemia.'
+  - id: sila-grawitacji
+    name: Siła grawitacji
+    text: 'Fioletowa strzałka: z taką siłą Ziemia przyciąga jabłko. Jabłko przyciąga Ziemię siłą o tej samej wartości.'
+  - id: waga
+    name: Waga
+    text: 'Mierzy nacisk jabłka na szalkę, a nie samą grawitację. Na orbicie pokazuje 0 N, choć Ziemia nadal przyciąga jabłko.'
+```
 
 ## Wzór Newtona i słowniczek liter z angielskiego
 
@@ -132,6 +198,68 @@ $$
 
 Dokładnie znana nam z doświadczeń wartość $9{,}81\text{ m/s}^2$! A w 1971 roku podczas misji **Apollo 15** na pozbawionym atmosfery Księżycu astronauta David Scott upuścił jednocześnie geologiczny młotek i piórko sokoła – oba przedmioty uderzyły w księżycowy pył w dokładnie tej samej ułamkowej części sekundy.
 
+Ten sam wzór daje inne $g$ na innych ciałach niebieskich – zobacz, co pokaże siłomierz z ciężarkiem o masie 1 kg.
+
+```scene
+model: fizyka/silomierz-planety
+title: Jedno G, różne g – ciężarek 1 kg na czterech ciałach niebieskich
+caption: 'Jednakowe ciężarki: jeden wisi na siłomierzu (zakres 30 N), drugi leży na szalce wagi z odważnikami. Scena używa zaokrąglonych wartości $g$: Ziemia $10\ \text{N/kg}$ (dokładniej $9{,}81$), Księżyc $1{,}6$, Mars $3{,}7$, Jowisz $25$ (na poziomie chmur – Jowisz nie ma twardej powierzchni). Długość fioletowej strzałki jest proporcjonalna do siły ciężkości.'
+height: 460
+params: { zakres: 30, dzialka: 1, co: 5, widok: waga, budowa: false, sily: true, sprezystosc: false, skalaSil: 2, zawies: true }
+controls:
+  - id: planeta
+    label: Gdzie jesteśmy?
+    type: choice
+    options:
+      - { value: ziemia, label: Ziemia }
+      - { value: ksiezyc, label: Księżyc }
+      - { value: mars, label: Mars }
+      - { value: jowisz, label: Jowisz }
+  - { id: masa, label: Masa ciężarka, type: slider, min: 0.1, max: 1, step: 0.1, value: 1, unit: kg }
+steps:
+  - title: Na Ziemi
+    text: 'Ciężarek o masie **1 kg** rozciąga sprężynę siłą ok. 10 N. To właśnie $g_Z = \frac{G M_Z}{R_Z^2}$ policzone przed chwilą (scena zaokrągla $9{,}81$ do $10$): tyle niutonów przypada przy powierzchni Ziemi na każdy kilogram.'
+    state: { planeta: ziemia, masa: 1 }
+  - title: Na Jowiszu
+    text: 'Stała $G$ jest ta sama, ale zmieniły się $M$ i $R$. Jowisz ma masę ok. 318 razy większą niż Ziemia – a siłomierz pokazuje tylko **25 N**, nie 3180 N. Dlaczego? Bo jego promień jest ok. 11,2 raza większy, więc ciężarek wisi 11,2 raza dalej od środka: $318 : 11{,}2^2 \approx 318 : 125 \approx 2{,}5$.'
+    state: { planeta: jowisz, masa: 1 }
+  - title: Na Marsie
+    text: 'Mars ma ok. 0,107 masy Ziemi i ok. 0,53 jej promienia. Mała masa osłabia przyciąganie, mały promień je wzmacnia (powierzchnia jest bliżej środka): $0{,}107 : 0{,}53^2 \approx 0{,}107 : 0{,}28 \approx 0{,}38$. Siłomierz pokazuje **3,7 N**.'
+    state: { planeta: mars, masa: 1 }
+  - title: Na Księżycu
+    text: 'Tu sprężyna prawie się nie rozciąga: **1,6 N**. Skąd dokładnie ta liczba – policzysz w Zadaniu 2 z masy i promienia Księżyca.'
+    state: { planeta: ksiezyc, masa: 1 }
+  - title: Co się nie zmieniło?
+    text: 'Waga szalkowa wszędzie równoważy ciężarek tym samym odważnikiem 1 kg, bo planeta przyciąga obie szalki jednakowo. **Masa** ciężarka jest ta sama, stała $G$ też. Zmienia się tylko lokalne $g = \frac{GM}{R^2}$ – a razem z nim siła ciężkości $F_g = m \cdot g$.'
+    state: { planeta: ksiezyc, masa: 1 }
+    focus: waga
+  - title: Twoja kolej
+    text: 'Wybierz planetę i masę ciężarka. Zanim spojrzysz na siłomierz, policz w pamięci $F_g = m \cdot g$.'
+    state: { planeta: mars, masa: 0.5 }
+parts:
+  - id: silomierz
+    name: Siłomierz
+    text: 'Mierzy siłę ciężkości w niutonach. Sprężyna rozciąga się tym bardziej, im większe jest lokalne $g$.'
+  - id: ciezarek
+    name: Ciężarek na siłomierzu
+    text: 'Jego masę ustawiasz suwakiem. Nie zmienia się podczas podróży – zmienia się tylko siła, z jaką przyciąga go planeta.'
+  - id: sila-ciezkosci
+    name: Siła ciężkości
+    text: 'Fioletowa strzałka: $F_g = m \cdot g$, gdzie $g = \frac{GM}{R^2}$ zależy od masy i promienia ciała niebieskiego.'
+  - id: waga
+    name: Waga szalkowa
+    text: 'Porównuje masę ciężarka z masą odważników. Belka jest w poziomie, gdy masy są równe – niezależnie od $g$.'
+  - id: ciezarek-na-wadze
+    name: Ciężarek na wadze
+    text: 'Taki sam jak ten na siłomierzu. Planeta przyciąga go tak samo jak odważniki po drugiej stronie.'
+  - id: odwazniki
+    name: Odważniki
+    text: 'Walce o znanej masie. Ich łączna masa jest równa masie ciężarka.'
+  - id: odczyt
+    name: Planeta i wyniki
+    text: 'Wartość $g$ w wybranym miejscu, siła ciężkości policzona ze wzoru $F_g = m \cdot g$ i masa odczytana z wagi szalkowej.'
+```
+
 ```callout
 kind: ciekawostka
 title: 'Doświadczenie Cavendisha (1798): jak „zważono Ziemię” w ogrodowej szopie?'
@@ -167,7 +295,7 @@ $$
 F = 6{,}67 \cdot 10^{-11} \cdot 3600\text{ N} \approx 2{,}4 \cdot 10^{-7}\text{ N}
 $$
 
-To zaledwie $0{,}24$ milionowej części niutona – mniej więcej ciężar jednego mikroskopijnego ziarnka pyłku! Nic dziwnego, że na co dzień nie czujemy wzajemnego przyciągania ludzi ani mebli.
+To zaledwie $0{,}24$ milionowej części niutona – mniej więcej ciężar jednego drobnego ziarenka piasku! Nic dziwnego, że na co dzień nie czujemy wzajemnego przyciągania ludzi ani mebli.
 
 ## Zadania z rozwiązaniem
 

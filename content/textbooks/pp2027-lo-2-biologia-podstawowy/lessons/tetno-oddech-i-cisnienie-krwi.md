@@ -19,6 +19,66 @@ Skąd układ krążenia i układ oddechowy w ułamku chwili wiedzą, jak wielki 
 
 ## Co tu się naprawdę dzieje? Fizjologiczny łańcuch dostaw i alarm CO₂
 
+Przypomnij sobie w obrazie, po co serce i płuca przyspieszają razem.
+
+```scene
+model: biologia/tetno-po-wysilku
+title: Płuca, serce i mięśnie – jeden łańcuch dostaw
+caption: 'Schemat bez skali. Czerwone kropki – krew z tlenem, niebieskie – krew, która tlen oddała (kolory umowne). Liczby dotyczą przykładowej osoby z tej sceny: tętno 72 w spoczynku i 140 tuż po wysiłku – to inne dane niż w tabeli niżej. Uproszczenie: każdy skurcz serca wypycha taką samą porcję krwi; naprawdę podczas wysiłku rośnie też objętość wyrzutowa.'
+height: 480
+start: steps
+params: { widok: dlaczego, moment: spoczynek, uklad: oba }
+controls:
+  - id: moment
+    label: Moment pomiaru
+    type: choice
+    value: spoczynek
+    options: [{ value: spoczynek, label: spoczynek }, { value: "0", label: 0 min po }, { value: "2", label: 2 min po }, { value: "5", label: 5 min po }]
+  - id: uklad
+    label: Co przyspiesza
+    type: choice
+    value: oba
+    options: [{ value: oba, label: oba układy }, { value: tylko-serce, label: tylko serce }, { value: tylko-pluca, label: tylko oddech }]
+steps:
+  - title: Spoczynek
+    text: 'Serce bije 72 razy na minutę. Każdy skurcz wypycha porcję krwi, więc tyle porcji krwi z tlenem dociera w ciągu minuty do mięśni. Naciśnij **„Pokaż 10 s”**.'
+    state: { moment: spoczynek, uklad: oba }
+  - title: Mięśnie wystawiają rachunek
+    text: 'Podczas wysiłku mięśnie odtwarzają dużo więcej ATP: zabierają z krwi więcej tlenu i oddają do niej więcej $\text{CO}_2$. To właśnie wzrost $\text{CO}_2$ jest sygnałem dla chemoreceptorów.'
+    focus: miesnie
+    state: { moment: "0", uklad: oba }
+  - title: Odpowiedź serca
+    text: 'Tętno rośnie do 140 na minutę. Pojemność minutowa to tętno razy objętość wyrzutowa – w tym uproszczonym modelu rośnie tylko pierwszy czynnik.'
+    focus: serce
+    state: { moment: "0", uklad: oba }
+  - title: Odpowiedź płuc
+    text: 'Oddechy są częstsze i głębsze, więc krew płynąca przez płuca zdąży oddać $\text{CO}_2$ i zabrać tlen.'
+    focus: pluca
+    state: { moment: "0", uklad: oba }
+  - title: Gdyby przyspieszyło tylko serce
+    text: 'Krew krążyłaby szybciej, ale płuca nie nadążałyby z wymianą gazów. Sprawdź też drugą możliwość: „tylko oddech”.'
+    state: { moment: "0", uklad: tylko-serce }
+  - title: Powrót do spoczynku
+    text: 'Dwie minuty po wysiłku tętno i oddech są jeszcze podwyższone: organizm nadal usuwa nadmiar $\text{CO}_2$. Im szybciej wracają do wartości spoczynkowych, tym lepiej wytrenowany układ krążenia i mięśnie.'
+    state: { moment: "2", uklad: oba }
+parts:
+  - id: pluca
+    name: Płuca
+    text: 'Tu krew oddaje dwutlenek węgla i zabiera tlen. Przy wysiłku rośnie i częstość, i głębokość oddechów.'
+  - id: serce
+    name: Serce
+    text: 'Pompuje krew do płuc i do mięśni. Pojemność minutowa = tętno · objętość wyrzutowa.'
+  - id: miesnie
+    name: Mięśnie
+    text: 'Zużywają tlen do odtwarzania ATP i oddają do krwi dwutlenek węgla.'
+  - id: porcje-krwi
+    name: Porcje krwi
+    text: 'Każdy skurcz serca wypycha jedną porcję. Czerwone niosą tlen, niebieskie wracają po niego do płuc.'
+  - id: bilans
+    name: Bilans
+    text: 'Porównanie tego, ile tlenu dociera do mięśni, z tym, ile go potrzebują.'
+```
+
 Kiedy mięśnie zaczynają intensywnie pracować, zużywają ogromne ilości **ATP**. Żeby odtwarzać ATP w mitochondriach, muszą spalać znacznie więcej glukozy i kwasów tłuszczowych w oddychaniu tlenowym. To natychmiast wywołuje dwa skutki w krwi przepływającej przez mięśnie:
 1. gwałtownie rośnie pobór **tlenu ($\text{O}_2$)** z krwi,
 2. do krwi trafia lawina ubocznego produktu oddychania – **dwutlenku węgla ($\text{CO}_2$)**.

@@ -37,6 +37,82 @@ Prześledź na jednej mapie cały łańcuch tematów z tego roku:
                                       (woda vs tluszcz), enzymy COX i receptory w mozgu!
 ```
 
+Zanim przejdziesz do tabeli, przypomnij sobie dwa mechanizmy na modelach. Najpierw polimeryzacja.
+
+```scene
+model: chemia/polimeryzacja-addycyjna
+title: 'Przypomnij i sprawdź: od monomeru do meru'
+caption: 'Pytanie w jednym kroku, odpowiedź w następnym. Cztery cząsteczki to wycinek łańcucha; zapis płaski, jak we wzorze strukturalnym.'
+height: 470
+params: { monomer: styren }
+steps:
+  - title: 'Przypomnij: co się otwiera?'
+    text: 'Cztery cząsteczki styrenu. Które wiązanie pęka w polimeryzacji addycyjnej i co dzieje się z pierścieniem $\text{C}_6\text{H}_5$? Odpowiedz, a potem naciśnij **Polimeryzuj**.'
+    state: { polimer: false, mer: false, zagadka: false }
+  - title: Sprawdź
+    text: 'Otwiera się słabsze wiązanie z $\text{C}=\text{C}$, a cząsteczki łączą się pojedynczymi wiązaniami $\text{C}-\text{C}$. Pierścień przepisuje się bez zmian – wisi przy co drugim atomie węgla.'
+    state: { polimer: true, mer: false, zagadka: false }
+    focus: lancuch
+  - title: 'Przypomnij: gdzie jest mer?'
+    text: 'Ile atomów węgla łańcucha głównego obejmuje jeden mer? Ile wiązań podwójnych zostało po reakcji i ile powstało produktów ubocznych?'
+    state: { polimer: true, mer: false, zagadka: false }
+  - title: Sprawdź
+    text: 'Mer to **dwa** atomy węgla łańcucha głównego z podstawnikami. Wiązań $\text{C}=\text{C}$ w łańcuchu głównym nie ma, produktu ubocznego też nie – liczba atomów się nie zmieniła.'
+    state: { polimer: true, mer: true, zagadka: false }
+    focus: mer
+parts:
+  - id: lancuch
+    name: Łańcuch główny
+    text: 'Atomy węgla połączone pojedynczymi wiązaniami.'
+  - id: mer
+    name: Mer
+    text: 'Powtarzający się fragment: dwa atomy węgla łańcucha głównego z podstawnikami.'
+  - id: podstawnik
+    name: Podstawniki
+    text: 'W polistyrenie: atomy wodoru i pierścień $\text{C}_6\text{H}_5$.'
+  - id: licznik
+    name: Liczniki
+    text: 'Cząsteczki, wiązania podwójne i atomy – liczone z rysunku.'
+```
+
+Teraz mydło i twarda woda.
+
+```scene
+model: chemia/cis-tluszcze-i-micele-mydla
+title: 'Przypomnij i sprawdź: ile mydła zabierze wapń?'
+caption: 'Pytanie w jednym kroku, odpowiedź w następnym. Model umowny: 14 anionów mydła, proporcje nie w skali.'
+height: 520
+markers: false
+params: { widok: micela }
+steps:
+  - title: 'Przypomnij: gdzie staną głowy?'
+    text: 'Aniony mydła pływają wokół kropelki tłuszczu. Która część anionu wejdzie w tłuszcz, a która zostanie po stronie wody?'
+    state: { etap: 0, ca: 0 }
+  - title: Sprawdź
+    text: 'Niepolarne ogony wchodzą w tłuszcz, ujemne głowy $-\text{COO}^-$ zostają na zewnątrz. Powierzchnia miceli jest ujemna.'
+    state: { etap: 1, ca: 0 }
+  - title: 'Przypomnij: cztery jony wapnia'
+    text: 'Do wody trafiają cztery jony $\text{Ca}^{2+}$. Ile z 14 anionów mydła zostanie w miceli?'
+    state: { etap: 1, ca: 0 }
+  - title: Sprawdź
+    text: 'Każdy jon wiąże dwa aniony: $4 \cdot 2 = 8$ trafia do osadu, w miceli zostaje $14 - 8 = 6$.'
+    state: { etap: 1, ca: 4 }
+    focus: bilans
+parts:
+  - id: glowa
+    name: Głowa hydrofilowa
+    text: 'Grupa $-\text{COO}^-$.'
+  - id: ogon
+    name: Ogon hydrofobowy
+    text: 'Łańcuch węglowodorowy.'
+  - id: osad
+    name: Osad
+    text: 'Sól wapniowa kwasu tłuszczowego – nierozpuszczalna w wodzie.'
+  - id: bilans
+    name: Bilans anionów
+    text: 'Suma zawsze wynosi 14.'
+```
+
 ## Kompletna tabela syntetyczna chemii w życiu człowieka
 
 Traktuj tę tabelę jako swoją mapę nawigacyjną – w jednym miejscu masz zebrane wszystkie dziewięć obszarów i ich najważniejsze mechanizmy:

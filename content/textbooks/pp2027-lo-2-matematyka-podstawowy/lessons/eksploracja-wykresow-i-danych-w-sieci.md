@@ -31,6 +31,54 @@ Otwórz darmowy kalkulator graficzny **Desmos** (`desmos.com/calculator`) lub **
    - Zobacz, co robi **suwak $c$**: przesuwa parabolę w pionie, bo punkt $(0, c)$ zawsze leży na osi $OY$.
    - A teraz najciekawsza obserwacja – poruszaj samym **suwakiem $b$** (przy stałych $a$ i $c$)! Wierzchołek wcale nie przesuwa się poziomo – kreśli w powietrzu **łuk odwróconej paraboli**!
 
+Zanim otworzysz aplikację, wypróbuj te same suwaki tutaj.
+
+```scene
+model: matematyka/parabola-i-delta
+title: Suwaki a, b, c – przypomnij sobie w obrazie
+caption: 'Parabola y = ax² + bx + c z suwakami jak w GeoGebrze. Śledź wierzchołek, gdy ruszasz samym suwakiem b.'
+height: 480
+params: { a: 1, b: 0, c: 2 }
+controls:
+  - { id: a, label: a, type: slider, min: -3, max: 3, step: 0.5, value: 1 }
+  - { id: b, label: b, type: slider, min: -8, max: 8, step: 1, value: 0 }
+  - { id: c, label: c, type: slider, min: -8, max: 8, step: 1, value: 2 }
+steps:
+  - title: Start – a = 1, b = 0, c = 2
+    text: 'Wierzchołek w $(0, 2)$, czyli w punkcie $(0, c)$ na osi $y$.'
+    focus: wierzcholek
+    state: { a: 1, b: 0, c: 2 }
+  - title: Suwak c – w pionie
+    text: 'Zmiana $c$ podnosi i opuszcza całą parabolę, bo punkt $(0, c)$ zawsze leży na osi $y$.'
+    focus: wyraz-wolny
+    state: { a: 1, b: 0, c: -3 }
+  - title: Suwak b – wierzchołek w drodze
+    text: 'Przy $b = -2$ wierzchołek trafia do $(1, 1)$, a przy $b = -4$ do $(2, -2)$. Nie jedzie poziomo – zakręca w dół.'
+    focus: wierzcholek
+    state: { a: 1, b: -4, c: 2 }
+  - title: Druga strona
+    text: 'Dla $b = 4$ wierzchołek jest w $(-2, -2)$. Punkty $(-2, -2)$, $(-1, 1)$, $(0, 2)$, $(1, 1)$, $(2, -2)$ leżą na odwróconej paraboli $y = -x^2 + 2$.'
+    focus: wierzcholek
+    state: { a: 1, b: 4, c: 2 }
+  - title: a = 0 – koniec paraboli
+    text: 'Przesuń suwak $a$ na zero: wyraz $ax^2$ znika i zostaje prosta. Dlatego w definicji funkcji kwadratowej $a \ne 0$.'
+    focus: delta
+    state: { a: 0, b: 1, c: 2 }
+parts:
+  - id: parabola
+    name: Parabola
+    text: 'Wykres $y = ax^2 + bx + c$ dla bieżących suwaków.'
+  - id: wierzcholek
+    name: Wierzchołek
+    text: 'Ma współrzędne $p = -\frac{b}{2a}$, $q = f(p)$ – przy stałych $a$ i $c$ wędruje po paraboli $y = -ax^2 + c$.'
+  - id: wyraz-wolny
+    name: 'Punkt (0, c)'
+    text: 'Przecięcie z osią $y$ – zależy tylko od $c$.'
+  - id: delta
+    name: Panel
+    text: 'Wyróżnik i miejsca zerowe; przy $a = 0$ scena mówi, że to już nie jest równanie kwadratowe.'
+```
+
 ```callout
 kind: ciekawostka
 title: Dlaczego suwak b przesuwa wierzchołek po odwróconej paraboli?
@@ -74,6 +122,39 @@ Wyobraź sobie, że zdawalność egzaminu w pewnym mieście wzrosła z $96\%$ do
           2025     2026                       0% +--------------------
       (slupek 3x wyzszy!)                           2025      2026
                                                  (prawie identyczne!)
+```
+
+```scene
+model: matematyka/uczciwa-os
+title: Ucięta oś – przypomnij sobie w obrazie
+caption: 'Te same liczby, inny początek osi pionowej. Nad wykresem: ile razy naprawdę, a ile razy na rysunku.'
+height: 450
+params: { dane: wydatki, start: 0, porownaj: '4,1' }
+controls:
+  - { id: start, label: Oś zaczyna się od, type: slider, min: 0, max: 30, step: 5, value: 0, unit: zł }
+steps:
+  - title: Oś od zera
+    text: 'Maj ($50\ \text{zł}$) i luty ($20\ \text{zł}$): $50 : 20 = 2{,}5$. Na uczciwej osi słupek maja jest dokładnie $2{,}5$ raza wyższy.'
+    focus: porownanie
+    state: { start: 0, wybor: '', porownaj: '4,1' }
+  - title: Oś od 15
+    text: 'Teraz słupki mają wysokości $50 - 15 = 35$ i $20 - 15 = 5$ – na rysunku aż $7$ razy. Ten sam rachunek co przy zdawalności: $98 - 95 = 3$ wobec $96 - 95 = 1$.'
+    focus: porownanie
+    state: { start: 15, wybor: '', porownaj: '4,1' }
+  - title: Najpierw spójrz na dół osi
+    text: 'Pierwsza liczba na osi to $15$, a nie $0$ – to sygnał, że wykres słupkowy wyolbrzymia różnice.'
+    focus: os
+    state: { start: 15, wybor: '', porownaj: '4,1' }
+parts:
+  - id: os
+    name: Oś pionowa
+    text: 'Uczciwy wykres słupkowy zaczyna się od $0$.'
+  - id: slupek
+    name: Słupki
+    text: 'Wysokość słupka odpowiada wartości. Kliknij słupek, żeby odczytać liczbę.'
+  - id: porownanie
+    name: Naprawdę i na rysunku
+    text: 'Górna linijka: stosunek prawdziwych liczb. Dolna: stosunek wysokości słupków na rysunku.'
 ```
 
 Po lewej stronie słupek dla 2026 roku ma wysokość $98 - 95 = 3$ działki, a dla 2025 roku $96 - 95 = 1$ działkę – wygląda więc jak **trzykrotny skok**! Na uczciwej osi zaczynającej się od $0\%$ widać od razu, że oba słupki są niemal równe.

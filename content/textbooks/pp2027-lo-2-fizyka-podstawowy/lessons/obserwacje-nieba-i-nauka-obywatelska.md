@@ -25,6 +25,53 @@ Nie potrzebujesz drogiego teleskopu, aby prowadzić wartościowe obserwacje. Two
 
 Dlaczego po wyjściu z jasnego pokoju na ciemne podwórko z początku prawie nic nie widzisz, a po 20–30 minutach dostrzegasz nawet kontury drzew i słabe gwiazdy?
 
+Najpierw sprawdź to na modelu – letnie niebo i oko, które dopiero wyszło z jasnego pokoju.
+
+```scene
+model: fizyka/nocne-niebo
+title: Oko w ciemności – pół godziny cierpliwości
+caption: 'Letnie niebo nad południowym horyzontem z dala od miasta. Czas w ciemności płynie w modelu szybciej – 30 minut w kilkanaście sekund. Słabe gwiazdy tła są rozmieszczone umownie, a napis „widać ok. … gwiazd” dotyczy całego nieba nad horyzontem.'
+height: 460
+params: { tryb: wzrok, widok: poludnie, luna: 0 }
+controls:
+  - id: pora
+    label: Pora roku
+    type: choice
+    options: [{ value: lato, label: lato }, { value: zima, label: zima }]
+    value: lato
+  - { id: nazwy, label: Linie gwiazdozbiorów, type: toggle, value: true }
+steps:
+  - title: Prosto z jasnego pokoju
+    text: 'Wychodzisz pod ciemne niebo, ale oko nie jest gotowe: widać zaledwie kilkanaście najjaśniejszych gwiazd, wśród nich Wegę i Altaira z Trójkąta Letniego. Pasek pod okiem pokazuje, że pręciki są gotowe w 0%.'
+    state: { pora: lato, minuty: 0, czekaj: false }
+  - title: Źrenica – kilka sekund
+    text: 'Źrenica rozszerza się w kilka sekund i wpuszcza więcej światła. To pomaga niewiele – z kilkunastu gwiazd robi się niewiele więcej. Prawdziwy zapas czułości jest gdzie indziej.'
+    focus: oko
+    state: { pora: lato, minuty: 0, czekaj: false }
+  - title: Pręciki – 20–30 minut
+    text: 'Scena sama odlicza czas w ciemności. Przez pierwsze minuty przybywa niewiele gwiazd, potem coraz szybciej: w pręcikach odbudowuje się **rodopsyna**, którą jasne światło wcześniej rozbiło. Po 30 minutach widać ok. **3300 gwiazd** i mleczną smugę Drogi Mlecznej.'
+    state: { pora: lato, minuty: 0, czekaj: true }
+  - title: Jedno zerknięcie na telefon
+    text: 'Kliknij w scenie **telefon**. Białe światło ekranu zawiera dużo fal niebiesko-zielonych, na które rodopsyna jest najczulsza – w sekundę rozbija jej zapas. Licznik wraca do kilkunastu gwiazd i trzeba czekać od nowa.'
+    state: { pora: lato, minuty: 30, czekaj: false }
+  - title: Czerwona latarka
+    text: 'Teraz kliknij **latarka**. Błysk jest czerwony, a liczba gwiazd się nie zmienia: rodopsyna prawie nie pochłania długich fal czerwonych, więc jej zapas zostaje. Mapę nieba widzisz dzięki czopkom.'
+    state: { pora: lato, minuty: 30, czekaj: false }
+  - title: Twoja kolej
+    text: 'Kliknij **telefon**, a potem **czekaj** i zatrzymaj odliczanie po 10 minutach. Ile gwiazd widać wtedy, a ile po pełnych 30 minutach? Dlatego na obserwacje wychodzi się z zapasem czasu.'
+    state: { pora: lato, minuty: 30, czekaj: false }
+parts:
+  - id: oko
+    name: Oko
+    text: 'Źrenica rozszerza się w ciemności w kilka sekund. Pasek pod okiem pokazuje, w jakiej części odbudowała się już rodopsyna w pręcikach – pełna adaptacja trwa 20–30 minut.'
+  - id: droga-mleczna
+    name: Droga Mleczna
+    text: 'Delikatna, mleczna smuga – dysk naszej Galaktyki widziany od środka. Widać ją tylko pod ciemnym niebem i po pełnej adaptacji wzroku.'
+  - id: trojkat-letni
+    name: Trójkąt Letni
+    text: 'Wega, Deneb i Altair – trzy jasne gwiazdy z trzech gwiazdozbiorów. Wegę i Altaira widać od razu po wyjściu z jasnego pokoju, Deneba – gdy tylko rozszerzy się źrenica.'
+```
+
 Na siatkówce oka (*retina*) pracują dwa rodzaje światłoczułych receptorów:
 
 - **czopki (*cones*)** – odpowiadają za widzenie kolorów i ostrość w dzień (widzenie fotopowe), ale wymagają dużego strumienia fotonów;
@@ -39,6 +86,72 @@ Dlaczego w takim razie astronomowie czytają mapy nieba przy **słabej czerwonej
 - Tymczasem jedno sekundowe spojrzenie na biały ekran smartfona (bogaty w fale niebieskie) natychmiast rozbija rodopsynę i cofa pół godziny adaptacji do zera!
 
 ### Orientacja na niebie i dziennik obserwacji
+
+```scene
+model: fizyka/nocne-niebo
+title: Kompas na niebie – od Wielkiego Wozu do Polarnej
+caption: 'Niebo nad Polską (52° szerokości geograficznej) w połowie miesiąca o 22:00. Położenia gwiazd są prawdziwe, rysunek przypomina widok w programie planetarium. Przycisk „obracaj niebo” pokazuje 6 godzin nocy w kilkanaście sekund.'
+height: 460
+params: { tryb: kompas }
+controls:
+  - id: widok
+    label: Patrzysz na
+    type: choice
+    options: [{ value: polnoc, label: północ }, { value: poludnie, label: południe }]
+    value: polnoc
+  - id: pora
+    label: Pora roku
+    type: choice
+    options: [{ value: zima, label: zima }, { value: wiosna, label: wiosna }, { value: lato, label: lato }, { value: jesien, label: jesień }]
+    value: lato
+  - { id: pomoc, label: Linie prowadzące, type: toggle, value: false }
+  - { id: slady, label: Ślady gwiazd, type: toggle, value: true }
+steps:
+  - title: Patrzymy na północ
+    text: 'Sierpniowy wieczór, patrzysz na północ. **Gwiazda Polarna** nie jest bardzo jasna, ale stoi nad punktem północy. Jej wysokość nad horyzontem jest równa szerokości geograficznej miejsca obserwacji – w scenie 52°.'
+    focus: gwiazda-polarna
+    state: { widok: polnoc, pora: lato, pomoc: false, slady: true, obrot: false }
+  - title: Wielki Wóz
+    text: 'Zacznij od **Wielkiego Wozu**: siedem jasnych gwiazd w kształcie rondla z rączką. W letni wieczór znajdziesz go po lewej stronie Polarnej, na północnym zachodzie.'
+    focus: wielki-woz
+    state: { widok: polnoc, pora: lato, pomoc: false, slady: true, obrot: false }
+  - title: Pięć razy dalej
+    text: 'Weź dwie gwiazdy rondla leżące najdalej od rączki – Merak i Dubhe. Przedłuż odcinek między nimi około **5 razy** w stronę otwarcia rondla. Pierwsza wyraźna gwiazda na tej linii to Polarna.'
+    focus: wskazowka
+    state: { widok: polnoc, pora: lato, pomoc: true, slady: true, obrot: false }
+  - title: Niebo się obraca
+    text: 'Ziemia obraca się wokół osi, więc całe niebo krąży wokół bieguna – o 15° na godzinę, przeciwnie do ruchu wskazówek zegara. Polarna leży niecały stopień od bieguna, dlatego prawie stoi. Do dziennika zapisuj więc zawsze godzinę obserwacji.'
+    state: { widok: polnoc, pora: lato, pomoc: false, slady: true, obrot: true }
+  - title: Odwróć się na południe
+    text: 'W letni wieczór wysoko na południu świeci **Trójkąt Letni**: Wega, Deneb i Altair. Przez Trójkąt przebiega pas Drogi Mlecznej – na ciemnym niebie to dobry cel pierwszej obserwacji.'
+    focus: trojkat-letni
+    state: { widok: poludnie, pora: lato, pomoc: false, slady: true, obrot: false }
+  - title: Twoja kolej
+    text: 'Zmień porę roku i sprawdź, gdzie o 22:00 stoi Wielki Wóz zimą, a gdzie wiosną. Polarna zostaje w tym samym miejscu – dlatego nadaje się na kompas przez cały rok.'
+    state: { widok: polnoc, pora: zima, pomoc: true, slady: true, obrot: false }
+parts:
+  - id: gwiazda-polarna
+    name: Gwiazda Polarna
+    text: 'Leży niecały stopień od północnego bieguna nieba, więc w ciągu nocy niemal się nie przesuwa i wskazuje północ. Należy do Małej Niedźwiedzicy.'
+  - id: wysokosc
+    name: Wysokość Polarnej
+    text: 'Kąt między horyzontem a Polarną. Jest w przybliżeniu równy szerokości geograficznej $\varphi$ miejsca obserwacji – w Polsce ok. $49^\circ$–$55^\circ$.'
+  - id: wielki-woz
+    name: Wielki Wóz
+    text: 'Siedem jasnych gwiazd w kształcie rondla – część gwiazdozbioru Wielkiej Niedźwiedzicy. W Polsce nigdy nie zachodzi.'
+  - id: wskazowka
+    name: Linie prowadzące
+    text: 'Odcinek Merak–Dubhe przedłużony ok. 5 razy prowadzi do Polarnej, a dalej – do Kasjopei.'
+  - id: kasjopeja
+    name: Kasjopeja
+    text: 'Pięć jasnych gwiazd w kształcie litery W, po przeciwnej stronie Polarnej niż Wielki Wóz. W Polsce nigdy nie zachodzi.'
+  - id: mala-niedzwiedzica
+    name: Mała Niedźwiedzica
+    text: 'Mniejszy i słabszy „wóz”. Ostatnia gwiazda jego dyszla to Gwiazda Polarna.'
+  - id: trojkat-letni
+    name: Trójkąt Letni
+    text: 'Wega (Lutnia), Deneb (Łabędź) i Altair (Orzeł) – trzy jasne gwiazdy wysoko na letnim niebie.'
+```
 
 Zanim otworzysz aplikację mapy nieba, naucz się rozpoznawać najważniejsze punkty orientacyjne gołym okiem:
 
@@ -71,14 +184,57 @@ Rzetelna obserwacja staje się danymi naukowymi dopiero wtedy, gdy ją zapiszesz
                     |                     | o 22:41 (wejscie w cien)
   Perseidy          | caly niebosklon     | 11 meteorow w 30 min,
                     |                     | tory od strony Perseusza
-  Jowisz            | wschod, wys. ~25 st | Bardzo jasny, brak
-                    |                     | migotania (tarcza katowa)
+  Arktur            | zachod, wys. ~20 st | Pomaranczowy, wyraznie
+                    |                     | migocze (zrodlo punktowe)
   ===================================================================
 ```
 
 ## Część B: Zanieczyszczenie światłem – fizyka nocnej łuny
 
 Dlaczego nad miastem niebo nie jest czarne, lecz ma pomarańczową lub szaroniebieską poświatę, zwaną **łuną miejską** (*skyglow*), przez którą znika ponad $95\%$ gwiazd? To nie wina samego „istnienia” latarni, lecz kierunku i widma światła, jakie one wysyłają w atmosferę.
+
+Zobacz, jak to samo letnie niebo wygląda z coraz jaśniejszych miejsc – oko jest tu już w pełni przyzwyczajone do ciemności.
+
+```scene
+model: fizyka/nocne-niebo
+title: Łuna nad miastem – gdzie znikają gwiazdy?
+caption: 'Letnie niebo nad południowym horyzontem po 30 minutach w ciemności. Suwak zmienia tylko jasność łuny: 0% to ciemna wieś, 100% – centrum dużego miasta. Liczba „widać ok. … gwiazd” dotyczy całego nieba nad horyzontem; słabe gwiazdy tła są rozmieszczone umownie.'
+height: 460
+params: { tryb: wzrok, widok: poludnie, pora: lato }
+controls:
+  - { id: luna, label: Zanieczyszczenie światłem, type: slider, min: 0, max: 100, step: 1, value: 0, unit: '%' }
+  - { id: nazwy, label: Linie gwiazdozbiorów, type: toggle, value: true }
+steps:
+  - title: Ciemna wieś
+    text: 'Daleko od latarni, po pełnej adaptacji wzroku: nad horyzontem widać ok. **3300 gwiazd** i wyraźną smugę Drogi Mlecznej.'
+    state: { luna: 0, minuty: 30 }
+  - title: Przedmieścia
+    text: 'Łuna na poziomie 30%. Gwiazd nikt nie zgasił – ale światło lamp rozproszone w powietrzu wraca z całego nieba do oka i rozjaśnia tło. Słabe gwiazdy przestają się od niego odróżniać: zostaje ok. **790**, a Droga Mleczna znika jako pierwsza.'
+    state: { luna: 30, minuty: 30 }
+  - title: Miasto
+    text: 'Przy 70% tło jest już tak jasne, że widać tylko ok. **200** najjaśniejszych gwiazd. Im jaśniejsze tło, tym jaśniejsza musi być gwiazda, żeby oko wychwyciło różnicę.'
+    focus: latarnia
+    state: { luna: 70, minuty: 30 }
+  - title: Centrum dużego miasta
+    text: 'Suwak na 100%: zostaje ok. **78 gwiazd** – „kilkadziesiąt, może setka”, jak w zagadce z początku lekcji. Z ponad trzech tysięcy znikło ponad 95%.'
+    state: { luna: 100, minuty: 30 }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak i znajdź poziom łuny, przy którym znika Droga Mleczna. Model pokazuje tylko jasność łuny; od czego zależy, ile światła lamp trafia w niebo i jak mocno się rozprasza, przeczytasz poniżej.'
+    state: { luna: 15, minuty: 30 }
+parts:
+  - id: latarnia
+    name: Latarnia
+    text: 'Źle osłonięta latarnia świeci także w górę. To światło niczego nie oświetla – rozprasza się na cząsteczkach powietrza i pyle, rozjaśnia niebo i marnuje energię elektryczną.'
+  - id: droga-mleczna
+    name: Droga Mleczna
+    text: 'Słaba, rozległa poświata miliardów odległych gwiazd. Ma mały kontrast względem tła, dlatego łuna wymazuje ją najwcześniej.'
+  - id: trojkat-letni
+    name: Trójkąt Letni
+    text: 'Wega, Deneb i Altair należą do najjaśniejszych gwiazd nieba – widać je nawet z centrum dużego miasta.'
+  - id: oko
+    name: Oko
+    text: 'Tutaj w pełni zaadaptowane do ciemności. O tym, co widać, decyduje już nie oko, lecz jasność tła nieba.'
+```
 
 ### Głębokie „dlaczego?”: rozpraszanie Rayleigha i Mie w atmosferze
 
@@ -98,7 +254,7 @@ Do oceny jakości nocnego nieba astronomowie i uczestnicy projektów ekologiczny
 
 | Klasa Bortle'a | Typowe miejsce | Zasięg gołym okiem (magnitudo) | Wygląd nieba i Drogi Mlecznej |
 | :---: | :--- | :---: | :--- |
-| **1–2** | Parki ciemnego nieba, dalekie góry | $7{,}1\text{–}7{,}6\text{ mag}$ | Ponad $2\,500\text{–}3\,000$ gwiazd; Droga Mleczna niezwykle szczegółowa |
+| **1–2** | Parki ciemnego nieba, dalekie góry | $7{,}1\text{–}8{,}0\text{ mag}$ | Ponad $2\,500\text{–}3\,000$ gwiazd; Droga Mleczna niezwykle szczegółowa |
 | **3–4** | Ciemna wieś z dala od aglomeracji | $6{,}1\text{–}7{,}0\text{ mag}$ | Wyraźna Droga Mleczna; widoczna łuna miast przy horyzoncie |
 | **5–6** | Przedmieścia i małe miasteczka | $5{,}1\text{–}6{,}0\text{ mag}$ | Droga Mleczna słaba lub widoczna tylko wysoko w zenicie |
 | **7** | Obrzeża dużego miasta | $4{,}6\text{–}5{,}0\text{ mag}$ | Całe niebo ma jasnoszare tło; Droga Mleczna niewidoczna |
@@ -165,7 +321,97 @@ Stąd narodziła się **nauka obywatelska** (*citizen science*) – otwarte proj
 | **Planet Hunters TESS** (*Zooniverse*) | Oglądasz wykresy jasności gwiazd w czasie i zaznaczasz regularne, drobne „dołki” na krzywej blasku. | **Metoda tranzytu** (*transit method*): egzoplaneta przechodzi przed tarczą gwiazdy i zasłania ułamek jej światła. |
 | **CREDO** (*Cosmic-Ray Extremely Distributed Observatory*) | Zaklejasz czarną taśmą obiektyw smartfona i uruchamiasz aplikację detektora (projekt zainicjowany przez fizyków z IFJ PAN w Krakowie!). | Cząstki wtórne promieniowania kosmicznego (np. miony) przenikają obudowę i wybijają ładunek w pikselach matrycy CMOS, zostawiając jasne ślady. |
 
+Tak wygląda zadanie z projektu Galaxy Zoo – trzy podstawowe kształty, które rozpoznaje się na zdjęciach galaktyk:
+
+```scene
+model: fizyka/galaktyki-z-czastek
+title: Galaxy Zoo w pigułce – trzy kształty galaktyk
+caption: 'Rysunek z cząstek światła – możesz go złapać i obrócić. Jedna kropka to nie jedna gwiazda: w prawdziwej galaktyce są ich miliardy. Cieplejszy odcień oznacza starsze gwiazdy.'
+height: 420
+controls:
+  - id: ksztalt
+    label: Kształt galaktyki
+    type: choice
+    options: [{ value: spiralna, label: spiralna }, { value: eliptyczna, label: eliptyczna }, { value: nieregularna, label: nieregularna }]
+    value: spiralna
+steps:
+  - title: Spiralna
+    text: 'Płaski, wirujący dysk z **ramionami spiralnymi** i jasnym zgrubieniem w środku. Rysunek ma proporcje Drogi Mlecznej; żółtozielony znacznik pokazuje położenie Słońca. Obróć rysunek: z boku dysk jest bardzo cienki, więc na zdjęciu taka galaktyka może wyglądać jak kreska.'
+    state: { ksztalt: spiralna }
+  - title: Eliptyczna
+    text: 'Kula albo spłaszczona kula, bez dysku i bez ramion. Świeci gładko, najjaśniej w środku. Gwiazdy krążą w niej po orbitach ustawionych we wszystkich kierunkach, dlatego nie powstaje płaski dysk.'
+    state: { ksztalt: eliptyczna }
+  - title: Nieregularna
+    text: 'Bez wyraźnego kształtu – często mała galaktyka zniekształcona przez przyciąganie większej sąsiadki albo ślad po zderzeniu galaktyk. Jasne skupiska to obszary, w których rodzą się nowe gwiazdy.'
+    state: { ksztalt: nieregularna }
+  - title: Twoja kolej
+    text: 'Obracaj galaktykę spiralną i poszukaj ustawienia, w którym trudno ją odróżnić od eliptycznej. Właśnie w takich przypadkach programy się mylą, a głosy wielu osób dają pewniejszą klasyfikację.'
+    state: { ksztalt: spiralna }
+```
+
 Warto też zwrócić uwagę na obserwacje meteorów raportowane do międzynarodowej bazy **IMO** (*International Meteor Organization*) – liczenie meteorów z określeniem czasu, jasności i przynależności do roju pomaga badaczom wyznaczać gęstość strumieni pyłu kometarnego w Układzie Słonecznym.
+
+A tak powstaje „dołek”, którego szuka się w projekcie Planet Hunters TESS:
+
+```scene
+model: fizyka/tranzyt-planety
+title: Metoda tranzytu – skąd bierze się dołek na krzywej blasku?
+caption: 'U góry tarcza gwiazdy podobnej do Słońca (promień 109 promieni Ziemi) i planeta, u dołu krzywa blasku – jasność gwiazdy w czasie. Umowność: orbita jest narysowana dużo bliżej gwiazdy niż w prawdziwym układzie, a oś jasności zaczyna się od 97%, nie od zera.'
+height: 480
+params: { okres: 20, nachylenie: 0 }
+controls:
+  - id: widok
+    label: Oś czasu
+    type: choice
+    options: [{ value: tranzyt, label: jeden tranzyt }, { value: dni, label: 60 dni }]
+    value: tranzyt
+  - { id: rp, label: Promień planety (w promieniach Ziemi), type: slider, min: 2, max: 8, step: 0.5, value: 8 }
+  - { id: nachylenie, label: 'Nachylenie orbity (0° – widzimy ją krawędzią)', type: slider, min: 0, max: 45, step: 1, value: 0, unit: '°' }
+steps:
+  - title: Przed tranzytem
+    text: 'Planeta o promieniu 8 promieni Ziemi krąży wokół gwiazdy, ale jeszcze nie zasłania jej tarczy. Do teleskopu dociera całe światło: krzywa blasku biegnie poziomo na wysokości **100%**.'
+    state: { widok: tranzyt, rp: 8, nachylenie: 0, od: 0, do: 0.2 }
+  - title: Wejście na tarczę i płaskie dno
+    text: 'Planeta nasuwa się na brzeg tarczy – zasłonięty kawałek rośnie i jasność **opada**. Gdy cała ciemna tarcza planety jest już na tle gwiazdy, zasłonięte pole przestaje rosnąć: jasność stoi na ok. **99,46%**. Spadek to stosunek pól dwóch kół: $(8 : 109)^2 \approx 0{,}54\%$.'
+    state: { widok: tranzyt, rp: 8, nachylenie: 0, od: 0.2, do: 0.5 }
+  - title: Zejście z tarczy
+    text: 'Planeta zsuwa się z drugiego brzegu, zasłania coraz mniej i jasność wraca do 100%. Na wykresie zostaje dołek: zbocze, płaskie dno, zbocze – „podpis” przechodzącej planety.'
+    state: { widok: tranzyt, rp: 8, nachylenie: 0, od: 0.5, do: 1 }
+  - title: Dołki wracają co okres obiegu
+    text: 'Oś czasu obejmuje teraz 60 dni. Planeta okrąża gwiazdę w 20 dni, więc dołki wypadają w dniach 5, 25 i 45 – zawsze tak samo głębokie. Regularne powtarzanie odróżnia planetę od przypadkowego zakłócenia pomiaru.'
+    state: { widok: dni, rp: 8, nachylenie: 0, od: 0, do: 1 }
+  - title: Dwa razy mniejszy promień
+    text: 'Planeta o promieniu 4 promieni Ziemi (jak Neptun) ma **4 razy** mniejsze pole tarczy, więc zasłania 4 razy mniej światła: spadek ok. **0,13%** zamiast 0,54%. Głębokość dołka zależy od kwadratu promienia.'
+    state: { widok: dni, rp: 4, nachylenie: 0, od: 0, do: 1 }
+  - title: Nie każdą planetę widać
+    text: 'Orbita nachylona o 30°: planeta mija tarczę gwiazdy bokiem i niczego nie zasłania. Krzywa blasku jest płaska, choć planeta istnieje – metoda tranzytu wykrywa tylko układy ustawione do nas niemal krawędzią.'
+    state: { widok: dni, rp: 8, nachylenie: 30, od: 0, do: 1 }
+  - title: Twoja kolej
+    text: 'Zmieniaj promień planety i odczytuj spadek jasności. Suwak kończy się na 8 promieniach Ziemi – planetę z zadania poniżej (spadek 1%) wyznacz rachunkiem.'
+    state: { widok: dni, rp: 6, nachylenie: 0, od: 0, do: 1 }
+parts:
+  - id: gwiazda
+    name: Gwiazda
+    text: 'Gwiazda podobna do Słońca w ogromnym powiększeniu. Teleskop widzi ją jako jeden punkt, ale bardzo dokładnie mierzy, ile światła z niej dociera.'
+  - id: planeta
+    name: Planeta
+    text: 'Nie świeci sama, więc na tle gwiazdy jest ciemnym krążkiem. Gdy jest za gwiazdą albo obok niej, niczego nie zasłania.'
+  - id: orbita
+    name: Orbita
+    text: 'Przy nachyleniu 0° widzimy ją krawędzią i planeta przechodzi przez środek tarczy. Im większe nachylenie, tym dalej od środka przechodzi planeta, aż w końcu mija tarczę.'
+  - id: krzywa-blasku
+    name: Krzywa blasku
+    text: 'Wykres jasności gwiazdy w czasie, rysowany na żywo. Takie wykresy ogląda się w projekcie Planet Hunters TESS.'
+  - id: os-jasnosci
+    name: Oś jasności
+    text: 'Zaczyna się od 97%, a nie od zera – inaczej dołek o głębokości ułamka procenta byłby niewidoczny.'
+  - id: glebokosc
+    name: Głębokość dołka
+    text: 'Względny spadek jasności w pełnym tranzycie: $\frac{\Delta I}{I} = \frac{R_p^2}{R_*^2}$. Z głębokości dołka wyznacza się promień planety.'
+  - id: okres
+    name: Okres obiegu
+    text: 'Odstęp czasu między dwoma kolejnymi dołkami – tyle trwa jeden obieg planety wokół gwiazdy. Widać go na osi czasu 60 dni.'
+```
 
 ```reveal
 title: 'Zadanie 2: Odkrycie egzoplanety metodą tranzytu (Planet Hunters)'

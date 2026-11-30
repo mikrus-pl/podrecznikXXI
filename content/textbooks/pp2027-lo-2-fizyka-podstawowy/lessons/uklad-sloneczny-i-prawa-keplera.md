@@ -118,6 +118,80 @@ Najpierw spójrz na rysunek elipsy. Najprościej wyobrazić sobie elipsę tak: w
   W tym samym czasie dt promien wodzacy z (S) zakresla rowne pola: P1 = P2!
 ```
 
+Zanim nazwiemy prawa, obejrzyj je na jednej orbicie:
+
+```scene
+model: fizyka/prawa-keplera-orbita
+title: 'Jedna orbita, trzy prawa Keplera'
+caption: 'Ruch planety liczy się z równania Keplera – nie jest „dorysowany”. Zamalowane wycinki odpowiadają równym odcinkom czasu (1/12 okresu). Jeden obieg trwa na filmie zawsze 9 s; rozmiary Słońca i planety są umowne. j.a. – jednostka astronomiczna (AU).'
+height: 460
+markers: false
+params: { tryb: orbita, n: 12 }
+controls:
+  - { id: e, label: Mimośród orbity e, type: slider, min: 0, max: 0.8, step: 0.05, value: 0.5 }
+  - { id: a, label: Półoś wielka a, type: slider, min: 1, max: 5.2, step: 0.7, value: 1, unit: 'j.a.' }
+  - { id: pola, label: Pokaż wycinki równych czasów, type: toggle, value: false }
+  - { id: ziemia, label: Pokaż orbitę Ziemi (1 j.a.), type: toggle, value: false }
+steps:
+  - title: Okrąg – tak myślał Kopernik
+    text: 'Mimośród $e = 0$: orbita jest okręgiem, Słońce stoi w środku, a planeta ma przez cały czas tę samą prędkość (dla $a = 1\ \text{j.a.}$ to $29{,}8\ \text{km/s}$ – tyle co Ziemia).'
+    state: { e: 0, a: 1, pola: false, ziemia: false }
+  - title: Elipsa ze Słońcem w ognisku
+    text: 'Dla $e = 0{,}5$ orbita jest wyraźnie spłaszczona. Słońce **nie leży w środku**, tylko w jednym z ognisk; drugie ognisko (krzyżyk) jest puste. Najbliżej Słońca planeta jest w peryhelium ($0{,}5\ \text{j.a.}$), najdalej w aphelium ($1{,}5\ \text{j.a.}$). To I prawo Keplera.'
+    focus: orbita
+    state: { e: 0.5, a: 1, pola: false, ziemia: false }
+  - title: Prędkość się zmienia
+    text: 'Puść obieg i patrz na liczby. W peryhelium planeta pędzi $51{,}6\ \text{km/s}$, w aphelium wlecze się $17{,}2\ \text{km/s}$ – trzy razy wolniej, bo jest trzy razy dalej od Słońca. Zbliżając się do Słońca, „spada” ku niemu i grawitacja ją rozpędza; oddalając się – hamuje.'
+    state: { e: 0.5, a: 1, pola: false, ziemia: false }
+  - title: Równe pola w równych czasach
+    text: 'Okres podzielono na 12 równych odcinków czasu. Wycinek przy peryhelium jest krótki i szeroki, przy aphelium – długi i wąski, ale ich pola są **takie same** ($0{,}227\ \text{j.a.}^2$). Porównaj długości łuków: blisko Słońca planeta przebywa w tym samym czasie trzy razy dłuższą drogę. To II prawo Keplera.'
+    focus: pola
+    state: { e: 0.5, a: 1, pola: true, ziemia: false }
+  - title: Prawie okrąg
+    text: 'Dla $e = 0{,}2$ (mniej więcej tyle ma Merkury) oba wycinki są do siebie podobne, a prędkość zmienia się słabiej. Orbita Ziemi ma $e \approx 0{,}017$ – na rysunku nie odróżnisz jej od okręgu.'
+    state: { e: 0.2, a: 1, pola: true, ziemia: false }
+  - title: Większa orbita – dłuższy rok
+    text: 'Półoś wielka $a = 5{,}2\ \text{j.a.}$, jak u Jowisza. Zielona orbita Ziemi skurczyła się do małego kółka przy Słońcu. Z III prawa: $T = \sqrt{a^3} = \sqrt{5{,}2^3} \approx 11{,}86$ roku. Gdy planeta robi jedno okrążenie, zielona Ziemia zdąży obiec Słońce prawie 12 razy.'
+    state: { e: 0.05, a: 5.2, pola: false, ziemia: true }
+  - title: Twoja kolej
+    text: 'Zmieniaj półoś wielką i mimośród. Sprawdź: czy okres $T$ zależy od mimośrodu, czy tylko od półosi wielkiej? I czy pola dwóch wycinków pozostają równe dla każdej orbity?'
+    state: { e: 0.6, a: 1.7, pola: true, ziemia: true }
+parts:
+  - id: slonce
+    name: Słońce
+    text: 'Leży w jednym z dwóch ognisk elipsy, nie w jej środku.'
+  - id: planeta
+    name: Planeta
+    text: 'Jej położenie w każdej chwili wynika z równania Keplera. Najszybsza jest w peryhelium.'
+  - id: orbita
+    name: Orbita – elipsa
+    text: 'Im większy mimośród $e$, tym bardziej spłaszczona. Dla $e = 0$ jest okręgiem.'
+  - id: ognisko-puste
+    name: Drugie ognisko
+    text: 'Puste – nic tam nie ma. Suma odległości planety od obu ognisk jest stała.'
+  - id: peryhelium
+    name: Peryhelium
+    text: 'Punkt orbity najbliższy Słońcu: odległość $a(1 - e)$, prędkość największa.'
+  - id: aphelium
+    name: Aphelium
+    text: 'Punkt najdalszy od Słońca: odległość $a(1 + e)$, prędkość najmniejsza.'
+  - id: promien-wodzacy
+    name: Promień wodzący
+    text: 'Odcinek od Słońca do planety. W równych czasach zakreśla równe pola.'
+  - id: pola
+    name: Wycinki równych czasów
+    text: 'Różowy – zaraz za peryhelium, niebieski – zaraz za aphelium; każdy zakreślony w 1/12 okresu. Zielonkawy rośnie na bieżąco.'
+  - id: polos-wielka
+    name: Półoś wielka
+    text: 'Połowa najdłuższej średnicy elipsy. Od niej (a nie od mimośrodu) zależy okres obiegu: $T^2 = a^3$ w latach i j.a.'
+  - id: predkosc
+    name: Wektor prędkości
+    text: 'Styczny do orbity; jego długość pokazuje, jak szybko planeta się porusza.'
+  - id: ziemia
+    name: Orbita Ziemi
+    text: 'Okrąg o promieniu 1 j.a. z okresem 1 roku – punkt odniesienia dla III prawa.'
+```
+
 Rozłóżmy teraz wszystkie trzy prawa Keplera krok po kroku – nie tylko **co** mówią, ale przede wszystkim **dlaczego** tak się dzieje!
 
 ```steps

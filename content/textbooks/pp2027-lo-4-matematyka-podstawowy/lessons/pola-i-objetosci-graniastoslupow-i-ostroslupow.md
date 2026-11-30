@@ -17,6 +17,60 @@ Wyobraź sobie dwa puste naczynia o **identycznej kwadratowej podstawie** i **do
 
 Nic dziwnego, że wiele osób oczekuje w 3D tego samego wyniku – połowy! Jeśli jednak napełnisz ostrosłup piaskiem i przesypiesz go do pudełka, po dwóch przesypaniach pudełko wciąż będzie dalekie od pełnego. Zapełni się po brzegi dopiero za **trzecim razem**! Skąd w przestrzeni 3D bierze się tajemniczy czynnik $\frac{1}{3}$ zamiast $\frac{1}{2}$?
 
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: Skąd jedna trzecia?
+caption: 'Najpierw przesypuj piasek przyciskiem w scenie. Potem rozetnij sześcian na ostrosłupy – suwak „Rozsuń” odsuwa kawałki od siebie.'
+height: 480
+params: { n: 4, a: 6, H: 6, jedn: '' }
+controls:
+  - id: widok
+    label: Doświadczenie
+    type: choice
+    value: piasek
+    options:
+      - { value: piasek, label: piasek }
+      - { value: szesc, label: 6 ostrosłupów }
+      - { value: trzy, label: 3 ostrosłupy }
+  - { id: porcje, label: Przesypane ostrosłupy, type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - { id: rozsun, label: Rozsuń, type: slider, min: 0, max: 100, step: 10, value: 0 }
+steps:
+  - title: Ta sama podstawa i wysokość
+    text: 'Ostrosłup i graniastosłup mają tę samą kwadratową podstawę i tę samą wysokość $H$. Ile razy trzeba przesypać piasek, żeby napełnić pudełko?'
+    state: { widok: piasek, porcje: 0 }
+  - title: Dwie porcje to za mało
+    text: 'Po dwóch porcjach pudełko jest pełne dopiero w dwóch trzecich – „połowa” z płaskiego trójkąta tu nie działa.'
+    state: { widok: piasek, porcje: 2 }
+  - title: Trzecia porcja
+    text: 'Dopiero trzy ostrosłupy piasku wypełniają graniastosłup: $V = \frac{1}{3} P_p \cdot H$.'
+    state: { widok: piasek, porcje: 3 }
+  - title: Sześcian z sześciu ostrosłupów
+    text: 'Łączymy środek sześcianu z jego wierzchołkami. Powstaje $6$ przystających ostrosłupów – każdy stoi na jednej ścianie sześcianu.'
+    state: { widok: szesc, rozsun: 70, jeden: false, etap: 0 }
+  - title: Jeden z sześciu
+    text: 'Podstawa $a^2$, wysokość $\frac{a}{2}$ – od środka do ściany. Sześć takich daje $a^3$, więc jeden ma $\frac{1}{6}a^3 = \frac{1}{3} \cdot a^2 \cdot \frac{a}{2}$.'
+    state: { widok: szesc, rozsun: 0, jeden: true, etap: 2 }
+  - title: Trzy ostrosłupy z jednego narożnika
+    text: 'Drugi podział: wspólny wierzchołek w narożniku, podstawy na trzech ścianach, które go nie dotykają. Każdy ma wysokość $a$: $V = \frac{1}{3}a^2 \cdot a$.'
+    state: { widok: trzy, rozsun: 70, etap: 2 }
+parts:
+  - id: ostroslupy
+    name: Ostrosłupy
+    text: 'Przystające kawałki sześcianu (albo miarka z piaskiem) – wszystkie mają tę samą objętość.'
+  - id: graniastoslup
+    name: Graniastosłup (sześcian)
+    text: 'Bryła o tej samej podstawie i wysokości co ostrosłup – mieści dokładnie trzy jego objętości.'
+  - id: piasek
+    name: Piasek
+    text: 'Każda porcja to objętość jednego ostrosłupa; kreski pokazują trzecie części wysokości.'
+  - id: wysokosc
+    name: Wysokość
+    text: 'Wspólna wysokość $H$ (przy piasku) albo wysokość jednego ostrosłupa ($a$ lub $\frac{a}{2}$).'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Objętość jednego ostrosłupa z podziału sześcianu.'
+```
+
 ## Głębokie „dlaczego?”: Sześcian rozcięty na 6 identycznych ostrosłupów
 
 Nie musisz wierzyć na słowo ani używać rachunku całkowego – wystarczy jeden genialny pomysł z **sześcianem o krawędzi $a$**!
@@ -60,6 +114,63 @@ A dlaczego w 2D mamy $\frac{1}{2}$, a w 3D już $\frac{1}{3}$? W płaskim trójk
 ## Przekątna prostopadłościanu: twierdzenie Pitagorasa dwa razy pod rząd
 
 Skąd bierze się słynny wzór na najdłuższą przekątną prostopadłościanu (na przykład na najdłuższy kij, który zmieści się w zamkniętym pudełku o wymiarach $a$, $b$, $c$)?
+
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: Pitagoras dwa razy pod rząd
+caption: 'Pudełko $12 \times 9 \times 8$. Najpierw trójkąt leżący na podłodze, potem trójkąt stojący pionowo – jego poziomą przyprostokątną jest przekątna podłogi.'
+height: 460
+params: { bryla: graniastoslup, n: 4, a: 12, b: 9, c: 8, wierzcholki: A1, jedn: '' }
+controls:
+  - id: trojkat
+    label: Trójkąt
+    type: choice
+    value: '4'
+    options:
+      - { value: '0', label: samo pudełko }
+      - { value: '4', label: 'na podłodze (ABC)' }
+      - { value: '2', label: 'pionowy (ACC₁)' }
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 30, unit: '°' }
+  - { id: pochyl, label: Patrz z góry, type: slider, min: 0, max: 90, step: 5, value: 20, unit: '°' }
+steps:
+  - title: Pudełko a × b × c
+    text: 'Krawędzie: $a = 12$, $b = 9$, wysokość $c = 8$. Szukamy najdłuższego kija, który zmieści się w środku – przekątnej $AC_1$.'
+    state: { trojkat: '0', obrot: 30, pochyl: 20, a: 12, b: 9, c: 8 }
+  - title: Krok 1 – po podłodze
+    text: 'Trójkąt $ABC$ leży na dnie, kąt prosty przy $B$: $d^2 = a^2 + b^2 = 144 + 81 = 225$, więc przekątna podłogi $d = 15$.'
+    state: { trojkat: '4', obrot: 30, pochyl: 65, a: 12, b: 9, c: 8 }
+  - title: Krok 2 – pionowo w górę
+    text: 'Z $C$ idziemy pionowo do $C_1$. Odcinki $d$ i $c$ są prostopadłe: $D^2 = d^2 + c^2 = 225 + 64 = 289$, więc $D = 17$.'
+    state: { trojkat: '2', obrot: 30, pochyl: 20, a: 12, b: 9, c: 8 }
+  - title: Jeden wzór
+    text: 'Podstawiając $d^2 = a^2 + b^2$, dostajemy $D^2 = a^2 + b^2 + c^2$: $144 + 81 + 64 = 289$.'
+    state: { trojkat: '2', obrot: -20, pochyl: 25, a: 12, b: 9, c: 8 }
+  - title: Sześcian
+    text: 'Dla sześcianu o krawędzi $6$: $D = \sqrt{3 \cdot 36} = 6\sqrt{3}$ – ogólnie $D = a\sqrt{3}$.'
+    state: { trojkat: '2', obrot: 30, pochyl: 20, a: 6, b: 6, c: 6 }
+parts:
+  - id: trojkat
+    name: Trójkąt prostokątny
+    text: 'Podświetlony w bryle i narysowany obok „na płasko”.'
+  - id: przekatna-podstawy
+    name: Przekątna podłogi d
+    text: 'Przeciwprostokątna pierwszego trójkąta i przyprostokątna drugiego – „most” między dwoma twierdzeniami Pitagorasa.'
+  - id: przekatna-bryly
+    name: Przekątna bryły D
+    text: '$D = \sqrt{a^2 + b^2 + c^2}$ – najdłuższy odcinek w prostopadłościanie.'
+  - id: wysokosc
+    name: Wysokość c
+    text: 'Krawędź pionowa – druga przyprostokątna trójkąta $ACC_1$.'
+  - id: krawedz-podstawy
+    name: Krawędź a
+    text: 'Dłuższy bok podłogi.'
+  - id: krawedz-b
+    name: Krawędź b
+    text: 'Krótszy bok podłogi.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa dla podświetlonego trójkąta.'
+```
 
 Wystarczy dwukrotnie użyć twierdzenia Pitagorasa:
 1. Najpierw leżymy płasko na podłodze (prostokąt $a \times b$). Przekątna podłogi $d$ spełnia warunek:
@@ -132,6 +243,49 @@ done: Ten pięciokrokowy schemat rozwiązuje niemal każde zadanie maturalne z w
 
 ### Przykład 1: Graniastosłup prawidłowy trójkątny z kątem 60°
 
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: Przekątna ściany bocznej i kąt 60°
+caption: 'Graniastosłup prawidłowy trójkątny z Przykładu 1. Ściana boczna jest prostokątem $a \times H$ – jej przekątna $d_b$ tworzy z krawędzią podstawy kąt $\alpha$.'
+height: 460
+params: { bryla: graniastoslup, n: 3, a: 4, dane: kat-przekatnej, trojkat: 1, wierzcholki: A1, jedn: '' }
+controls:
+  - { id: alfa, label: Kąt α, type: slider, min: 30, max: 75, step: 15, value: 60, unit: '°' }
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 25, unit: '°' }
+steps:
+  - title: Trójkąt na ścianie bocznej
+    text: 'Przekątna $AB_1$ dzieli prostokątną ścianę na dwa trójkąty prostokątne. Kąt $60^\circ$ leży przy $A$, między przekątną a krawędzią podstawy.'
+    state: { alfa: 60, obrot: 25 }
+  - title: Dwa boki z jednej przekątnej
+    text: '$a = 8\cos 60^\circ = 4$ i $H = 8\sin 60^\circ = 4\sqrt{3}$. Rachunek obok sprawdza: $4^2 + (4\sqrt{3})^2 = 64 = 8^2$.'
+    state: { alfa: 60, obrot: 25 }
+  - title: Objętość i pole
+    text: 'Podstawa – trójkąt równoboczny o boku $4$: $P_p = 4\sqrt{3}$. Stąd $V = 4\sqrt{3} \cdot 4\sqrt{3} = 48$ i $P_c = 2 \cdot 4\sqrt{3} + 3 \cdot 4 \cdot 4\sqrt{3} = 56\sqrt{3}$.'
+    state: { alfa: 60, obrot: -30 }
+  - title: Twoja kolej
+    text: 'Zmień kąt na $45^\circ$ przy tej samej krawędzi $a = 4$. Jaką figurą jest teraz ściana boczna?'
+    state: { alfa: 45, obrot: 25 }
+parts:
+  - id: trojkat
+    name: Trójkąt na ścianie bocznej
+    text: 'Połowa prostokątnej ściany: przyprostokątne $a$ i $H$, przeciwprostokątna $d_b$.'
+  - id: przekatna-sciany
+    name: Przekątna ściany d_b
+    text: 'W Przykładzie 1 ma długość $8$.'
+  - id: krawedz-podstawy
+    name: Krawędź podstawy a
+    text: 'Przyprostokątna przy kącie $\alpha$: $a = d_b \cos\alpha$.'
+  - id: wysokosc
+    name: Wysokość H
+    text: 'Przyprostokątna naprzeciw kąta $\alpha$: $H = d_b \sin\alpha$.'
+  - id: kat
+    name: Kąt α
+    text: 'Kąt między przekątną ściany a krawędzią podstawy.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa i miara kąta dla trójkąta na ścianie.'
+```
+
 **Zadanie:** Przekątna ściany bocznej graniastosłupa prawidłowego trójkątnego ma długość $d_b = 8$ i tworzy z krawędzią podstawy kąt $\alpha = 60^\circ$. Oblicz objętość $V$ oraz pole powierzchni całkowitej $P_c$ tego graniastosłupa.
 
 **Rozwiązanie:**
@@ -173,6 +327,59 @@ P_c = 2 P_p + P_b = 2 \cdot 4\sqrt{3} + 48\sqrt{3} = 8\sqrt{3} + 48\sqrt{3} = 56
 $$
 
 ### Przykład 2: Ostrosłup prawidłowy czworokątny z danym cosinusem kąta
+
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: Od kąta do pola i objętości ostrosłupa
+caption: 'Przykłady 2 i 3. Trójkąt ściany bocznej (SOM) i trójkąt krawędzi bocznej (SOA) – przełączaj je i patrz, którą długość daje każdy z nich.'
+height: 480
+params: { n: 4, jedn: '', krawedz: b, kat: trojkat }
+controls:
+  - id: trojkat
+    label: Trójkąt
+    type: choice
+    value: '1'
+    options:
+      - { value: '0', label: rachunek pól i objętości }
+      - { value: '1', label: 'ściany bocznej (SOM)' }
+      - { value: '2', label: 'krawędzi bocznej (SOA)' }
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 50, unit: '°' }
+steps:
+  - title: 'Przykład 2: h_b = 15, cos β = 3/5'
+    text: 'W trójkącie $SOM$ przeciwprostokątną jest $h_b = 15$, a $r = 15 \cdot \frac{3}{5} = 9$. Stąd $a = 18$ i $H = \sqrt{225 - 81} = 12$; kąt $\beta \approx 53{,}1^\circ$.'
+    state: { trojkat: '1', a: 18, dane: hb, hb: 15, licz: brak, obrot: 50 }
+  - title: Objętość
+    text: '$P_p = 18^2 = 324$, więc $V = \frac{1}{3} \cdot 324 \cdot 12 = 1296$.'
+    state: { trojkat: '0', a: 18, dane: hb, hb: 15, licz: objetosc, etap: 3, obrot: 30 }
+  - title: Pole całkowite
+    text: 'Do pola ściany bocznej bierzemy $h_b$, nie $H$: $P_b = 4 \cdot \frac{1}{2} \cdot 18 \cdot 15 = 540$ i $P_c = 324 + 540 = 864$ – tylko **jedna** podstawa.'
+    state: { trojkat: '0', a: 18, dane: hb, hb: 15, licz: pole, etap: 3, obrot: 30 }
+  - title: 'Przykład 3: b = 10, kąt 45°'
+    text: 'Kąt krawędzi bocznej leży w trójkącie $SOA$: $H = R = 10 \cdot \frac{\sqrt{2}}{2} = 5\sqrt{2}$, a z $R = \frac{a\sqrt{2}}{2}$ wychodzi $a = 10$.'
+    state: { trojkat: '2', a: 10, dane: kat-krawedzi, alfa: 45, licz: brak, obrot: -40 }
+  - title: Most do drugiego trójkąta
+    text: 'Do pola potrzebujemy $h_b$, więc przechodzimy do trójkąta $SOM$: $h_b = \sqrt{5^2 + (5\sqrt{2})^2} = 5\sqrt{3}$. Krawędź boczna $b = 10$ to nie $h_b$!'
+    state: { trojkat: '1', a: 10, dane: kat-krawedzi, alfa: 45, licz: brak, obrot: 50 }
+parts:
+  - id: trojkat
+    name: Trójkąt prostokątny
+    text: 'Podświetlony w bryle i narysowany obok „na płasko”.'
+  - id: wysokosc
+    name: Wysokość H
+    text: 'Do objętości: $V = \frac{1}{3} P_p \cdot H$.'
+  - id: wysokosc-sciany
+    name: Wysokość ściany h_b
+    text: 'Do pola bocznego: $P_b = n \cdot \frac{1}{2} a h_b$.'
+  - id: krawedz-boczna
+    name: Krawędź boczna b
+    text: 'Ramię trójkąta ściany bocznej – nie jest jego wysokością.'
+  - id: kat
+    name: Kąt nachylenia
+    text: 'Kąt ściany przy $M$, kąt krawędzi przy $A$.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa albo kolejne wiersze rachunku pól i objętości.'
+```
 
 **Zadanie:** W ostrosłupie prawidłowym czworokątnym wysokość ściany bocznej ma długość $h_b = 15$, a cosinus kąta $\beta$ nachylenia ściany bocznej do podstawy wynosi $\cos\beta = \frac{3}{5}$. Oblicz objętość $V$ i pole powierzchni całkowitej $P_c$ ostrosłupa.
 

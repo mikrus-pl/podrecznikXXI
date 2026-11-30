@@ -17,6 +17,56 @@ Wyobraź sobie, że właśnie zjadasz solidny obiad i popijasz go słodkim napoj
 
 Dlatego anatomia człowieka zawiera genialne zabezpieczenie. Cała krew żylna odpływająca z jelit, żołądka i śledziony zbiera się w jedno potężne naczynie – **żyłę wrotną** – i trafia najpierw do **wątroby** (największego gruczołu ciała, ważącego u dorosłego ok. $1{,}3\text{–}1{,}5\text{ kg}$). Ponieważ krew z żyły wrotnej jest już uboga w tlen, wątroba ma podwójne doprowadzenie krwi: **tętnica wątrobowa** dostarcza jej natlenowaną krew potrzebną do intensywnej pracy hepatocytów, a **żyła wrotna** przywozi świeżo wchłonięty ładunek z jelit. Dopiero po przejściu przez gęstą sieć drobnych naczyń między komórkami wątroby (**hepatocytami**) krew wraca **żyłami wątrobowymi** do żyły głównej dolnej i dalej do serca oraz dużego obiegu.
 
+```scene
+model: biologia/insulina-glukagon
+title: Z jelita najpierw do wątroby
+caption: 'Schemat bez skali: krew krąży w pętli jelito → wątroba → mięśnie → trzustka. Żółte romby to glukoza, sześciokąty – glikogen, fioletowe kropki – insulina, różowe – glukagon. Scena pokazuje tylko jedno z zadań wątroby: wyrównywanie stężenia glukozy. Krzywa jest modelem.'
+height: 480
+start: steps
+params: { zdarzenie: posilek, od: 0, do: 0 }
+steps:
+  - title: Pierwsza stacja za jelitem
+    text: 'Prześledź kierunek przepływu: krew, która zebrała składniki z **jelita**, płynie żyłą wrotną najpierw do **wątroby**. Dopiero potem trafia do reszty ciała.'
+    focus: watroba
+    state: { tryb: zdrowa, zdarzenie: posilek, od: 0, do: 0 }
+  - title: Fala glukozy po posiłku
+    text: 'Po posiłku z jelita napływa do krwi dużo glukozy. Stężenie rośnie ponad normę na czczo.'
+    state: { zdarzenie: posilek, od: 0, do: 28 }
+  - title: Wątroba wychwytuje nadmiar
+    text: 'Trzustka wydziela **insulinę**. Pod jej wpływem wątroba łączy glukozę w **glikogen** (glikogeneza) – sześciokąty się zapełniają, a stężenie glukozy we krwi wraca do normy.'
+    focus: watroba
+    state: { zdarzenie: posilek, od: 28, do: 150 }
+  - title: Noc bez jedzenia
+    text: 'Między posiłkami glukozy ubywa. Teraz przeważa **glukagon**: wątroba rozkłada glikogen (glikogenoliza) i oddaje glukozę do krwi.'
+    focus: watroba
+    state: { zdarzenie: glod, od: 0, do: 240 }
+  - title: Bufor
+    text: 'Dzięki wątrobie stężenie glukozy we krwi waha się niewiele, choć jesz tylko kilka razy na dobę. Pozostałe „laboratoria” wątroby poznasz poniżej.'
+    state: { zdarzenie: glod, od: 240, do: 240 }
+parts:
+  - id: jelito
+    name: Jelito cienkie
+    text: 'Po posiłku glukoza wchłania się tu do krwi. Krew z jelita płynie żyłą wrotną najpierw do wątroby.'
+  - id: watroba
+    name: Wątroba
+    text: 'Magazyn glikogenu dla całego organizmu (ok. 80–100 g). Nadmiar glukozy łączy w glikogen, a między posiłkami rozkłada go i oddaje glukozę do krwi.'
+  - id: miesnie
+    name: Mięśnie
+    text: 'Mają własny glikogen (ok. 300–400 g), ale zużywają go same – nie oddają z niego glukozy do krwi.'
+  - id: trzustka
+    name: Trzustka
+    text: 'Mierzy stężenie glukozy we krwi i wydziela insulinę (gdy glukozy przybywa) albo glukagon (gdy jej ubywa).'
+  - id: krew
+    name: Krew
+    text: 'Rozwozi glukozę (żółte romby) i hormony. Im więcej znaczków, tym większe stężenie.'
+  - id: hormony
+    name: Insulina i glukagon
+    text: 'Insulina każe magazynować glukozę, glukagon – uwalniać ją z glikogenu wątroby.'
+  - id: wykres
+    name: Wykres glukozy
+    text: 'Stężenie glukozy we krwi w ciągu 4 godzin. Pasmo to norma na czczo: 70–99 mg/dl. Krzywa jest modelem.' 
+```
+
 ```text
    JELITO CIENKIE (wchlanianie po posilku: cukry, aminokwasy, leki, alkohol)
                                    |

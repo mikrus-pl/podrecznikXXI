@@ -22,6 +22,41 @@ Wyobraź sobie podróż o długości dokładnie $240\text{ km}$. Ile czasu zajmi
 | $80$ | $3$ | $80 \cdot 3 = 240$ |
 | $120$ | $2$ | $120 \cdot 2 = 240$ |
 
+```scene
+model: matematyka/wykladnicza-hiperbola-i-ciagi
+title: 240 km – prędkość i czas
+caption: 'Przeciągnij punkt P po krzywej albo przesuń suwak prędkości. Prostokąt pod punktem ma boki v i t – jego pole to zawsze cała droga, 240 km.'
+height: 440
+params: { tryb: hiperbola, a: 240, dodatnie: true, xmax: 130, ymax: 10, krokX: 10, nazwy: 'v;t', jednostki: 'km/h;h' }
+controls:
+  - { id: x, label: 'Prędkość v', type: slider, min: 30, max: 130, step: 10, value: 30, unit: 'km/h' }
+steps:
+  - title: 30 km/h – 8 godzin
+    text: 'Jadąc ze średnią prędkością $30\text{ km/h}$, jedziesz $8$ godzin. Prostokąt pod punktem ma boki $30$ i $8$, a jego pole $30 \cdot 8 = 240$ to cała droga.'
+    focus: prostokat
+    state: { x: 30 }
+  - title: Dwa razy szybciej – dwa razy krócej
+    text: 'Przy $60\text{ km/h}$ czas spada do $4$ godzin. Prostokąt jest dwa razy szerszy i dwa razy niższy – pole zostaje to samo: $60 \cdot 4 = 240$.'
+    focus: prostokat
+    state: { x: 60 }
+  - title: Cztery razy szybciej
+    text: 'Przy $120\text{ km/h}$ jest $t = 240 : 120 = 2$ godziny. Prędkość wzrosła $4$ razy, czas zmalał $4$ razy.'
+    state: { x: 120 }
+  - title: Krzywa, nie prosta
+    text: 'Punkty $(v, t)$ układają się w łuk, który opada coraz łagodniej. Przesuwaj punkt $P$ i patrz na prostokąt: kształt się zmienia, pole – nigdy.'
+    state: { x: 80 }
+parts:
+  - id: prostokat
+    name: Prostokąt v · t
+    text: 'Boki: prędkość $v$ (błękitny) i czas $t$ (fioletowy). Pole $v \cdot t = 240$ jest stałe – to droga.'
+  - id: wykres
+    name: 'Wykres t = 240/v'
+    text: 'Gałąź hiperboli: im większa prędkość, tym krótszy czas – ale nigdy zero.'
+  - id: punkt
+    name: Punkt P
+    text: 'Przeciągnij go – suwak prędkości przesunie się razem z nim.'
+```
+
 Spójrz uważnie na pierwszą i drugą kolumnę. Gdy prędkość **rośnie dwa razy** (z $30$ na $60\text{ km/h}$), czas podróży **maleje dwa razy** (z $8$ do $4\text{ godzin}$). Gdy prędkość rośnie czterokrotnie (z $30$ na $120\text{ km/h}$), czas kurczy się czterokrotnie (z $8$ do $2\text{ godzin}$).
 
 Ta sama reguła działa na imprezie, na której leżą $24$ kawałki pizzy: dla $3$ osób przypada po $8$ kawałków, dla $6$ osób po $4$, a dla $12$ osób już tylko po $2$ kawałki. W obu sytuacjach obowiązuje jedna prosta zasada – **iloczyn obu wielkości jest zawsze stały**:
@@ -39,6 +74,59 @@ text: 'Wielkości $x$ i $y$ są odwrotnie proporcjonalne, gdy dla każdej pary i
 ```
 
 ## Głębokie dlaczego: przepaść w zerze, dwie gałęzie i wybór ćwiartek
+
+```scene
+model: matematyka/wykladnicza-hiperbola-i-ciagi
+title: 'Hiperbola y = a/x'
+caption: 'Przeciągnij punkt P albo przesuń suwak x. Prostokąt od (0, 0) do P ma zawsze „pole ze znakiem” x · y = a. Suwak a zmienia współczynnik – także na ujemny.'
+height: 460
+params: { tryb: hiperbola, krokX: 0.25 }
+controls:
+  - { id: a, label: 'Współczynnik a', type: slider, min: -6, max: 6, step: 1, value: 1 }
+  - { id: x, label: 'Punkt P: x', type: slider, min: -6, max: 6, step: 0.25, value: 1 }
+  - { id: pulapka, label: 'Pokaż x = −1 i x = 1', type: toggle, value: false }
+steps:
+  - title: Blisko zera – przepaść
+    text: 'Dla $y = \frac{1}{x}$: $f(1) = 1$, $f(0{,}5) = 2$, $f(0{,}25) = 4$. Im bliżej zera, tym wyżej, a w samym $x = 0$ wykresu nie ma – nie wolno dzielić przez zero. Oś $OY$ to **asymptota pionowa**.'
+    state: { a: 1, x: 0.25, pulapka: false }
+  - title: Daleko od zera – prawie zero
+    text: 'Dla $x = 6$ jest $y = \frac{1}{6}$. Im dalej, tym bliżej osi $OX$, ale nigdy zero, bo licznik $a \neq 0$. Oś $OX$ to **asymptota pozioma**.'
+    state: { a: 1, x: 6, pulapka: false }
+  - title: Stały iloczyn
+    text: 'Dla $y = \frac{4}{x}$ i $x = 2$ jest $y = 2$. Prostokąt od $(0, 0)$ do $P$ ma pole $2 \cdot 2 = 4$. Przesuń $P$ – iloczyn ciągle wynosi $4 = a$.'
+    focus: prostokat
+    state: { a: 4, x: 2, pulapka: false }
+  - title: 'a > 0: ćwiartki I i III'
+    text: 'Skoro $x \cdot y = 4 > 0$, współrzędne mają ten sam znak. Dla $x = -2$ jest $y = -2$ – punkt w III ćwiartce. Punkt $(-x, -y)$ też leży na wykresie: hiperbola jest symetryczna względem $(0, 0)$.'
+    state: { a: 4, x: -2, pulapka: false }
+  - title: 'a < 0: ćwiartki II i IV'
+    text: 'Dla $y = \frac{-4}{x}$ iloczyn $x \cdot y = -4$ jest ujemny, więc znaki współrzędnych są przeciwne. Gałęzie przenoszą się do II i IV ćwiartki.'
+    focus: cwiartki
+    state: { a: -4, x: 2, pulapka: false }
+  - title: 'Pułapka: −1 < 1, ale…'
+    text: 'Dla $y = \frac{1}{x}$ obie gałęzie opadają. A jednak $f(-1) = -1 < f(1) = 1$: przy przeskoku przez $x = 0$ wartość **wzrosła**. Funkcja jest malejąca osobno w $(-\infty, 0)$ i w $(0, +\infty)$, ale nie w całej dziedzinie.'
+    focus: pulapka
+    state: { a: 1, x: 2, pulapka: true }
+parts:
+  - id: wykres
+    name: Hiperbola
+    text: 'Dwie oddzielne gałęzie – w $x = 0$ wykres się rwie.'
+  - id: punkt
+    name: Punkt P
+    text: 'Przeciągnij go na drugą gałąź – suwak $x$ przesunie się razem z nim.'
+  - id: prostokat
+    name: Prostokąt x · y
+    text: 'Boki to współrzędne punktu $P$. Ich iloczyn jest zawsze równy $a$.'
+  - id: asymptoty
+    name: Asymptoty x = 0 i y = 0
+    text: 'Osie układu. Wykres zbliża się do nich dowolnie blisko, ale ich nie przecina.'
+  - id: cwiartki
+    name: Ćwiartki
+    text: 'Jasne numery to ćwiartki z gałęziami: dla $a > 0$ – I i III, dla $a < 0$ – II i IV.'
+  - id: pulapka
+    name: 'Punkty x = −1 i x = 1'
+    text: 'Pokazują, że przeskok przez asymptotę odwraca nierówność między wartościami.'
+```
 
 Zauważ fundamentalną różnicę między proporcjonalnością prostą ($y = ax$, stały **iloraz** $\frac{y}{x} = a$) a odwrotną ($y = \frac{a}{x}$, stały **iloczyn** $x \cdot y = a$). W proporcjonalności prostej wykres to jedna ciągła linia prosta przez $(0, 0)$. Dlaczego wykres $f(x) = \frac{a}{x}$ rozrywa się na dwie zupełnie osobne krzywe?
 

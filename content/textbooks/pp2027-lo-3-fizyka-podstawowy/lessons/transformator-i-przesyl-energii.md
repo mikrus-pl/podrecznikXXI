@@ -43,6 +43,51 @@ Spójrz uważnie na ten drugi wzór: **straty ciepła nie zależą wprost od nap
 
 Załóżmy, że niewielka elektrownia przesyła do miasteczka moc $P = 1\text{ MW} = 1\,000\,000\text{ W}$ (tyle, ile pobiera około $500$ włączonych naraz czajników elektrycznych) linią przesyłową o całkowitym oporze przewodów $R = 2\ \Omega$. Porównajmy dwa warianty – w drugim podnosimy napięcie dokładnie **$100$ razy**:
 
+```scene
+model: fizyka/pradnica-i-transformator
+title: 'Ta sama moc, różne napięcie przesyłu'
+caption: 'Elektrownia wysyła do miasta stale $1\text{ MW}$ linią o oporze $2\ \Omega$. Wybierz napięcie przesyłu i zobacz, jaki prąd musi płynąć i ile mocy zamienia się w ciepło w przewodach. Rysunek jest schematem.'
+height: 440
+markers: false
+params: { tryb: linia, moc: 1, opor: 2, baza: 2 }
+controls:
+  - id: napiecie
+    label: Napięcie przesyłu
+    type: choice
+    value: 2
+    options: [{ value: 2, label: 2 kV }, { value: 20, label: 20 kV }, { value: 200, label: 200 kV }, { value: 400, label: 400 kV }]
+steps:
+  - title: 'Wariant A: 2 kV'
+    text: 'Żeby przy napięciu $2\text{ kV}$ przesłać $1\text{ MW}$, w linii musi płynąć prąd $I = \frac{P}{U} = 500\text{ A}$. Gruba zielona strzałka to ten prąd.'
+    focus: linia
+    state: { napiecie: 2 }
+  - title: Połowa mocy grzeje druty
+    text: 'Elektrony zderzają się z atomami metalu i oddają im energię. Moc tych strat to $I^2 R = (500\text{ A})^2 \cdot 2\ \Omega = 500\text{ kW}$ – połowa tego, co wysłała elektrownia. Pomarańczowa część paska nie dociera do miasta.'
+    state: { napiecie: 2 }
+  - title: 'Wariant B: 200 kV'
+    text: 'Napięcie jest $100$ razy wyższe, więc tę samą moc przenosi prąd $100$ razy mniejszy: $5\text{ A}$. Straty zależą od **kwadratu** prądu: $(5\text{ A})^2 \cdot 2\ \Omega = 50\text{ W}$, czyli $10\,000$ razy mniej.'
+    state: { napiecie: 200 }
+  - title: Sprawdź regułę
+    text: 'Ustaw $20\text{ kV}$. Napięcie jest $10$ razy wyższe niż w wariancie A. Zanim spojrzysz na liczby, przewidź: ile razy zmalał prąd i ile razy zmalały straty?'
+    state: { napiecie: 20 }
+  - title: Twoja kolej
+    text: 'Wybierz $400\text{ kV}$ – tyle mają główne linie w Polsce. Policz prąd i straty w zeszycie, a potem porównaj z modelem.'
+    state: { napiecie: 400 }
+parts:
+  - id: elektrownia
+    name: Elektrownia
+    text: 'Wysyła stałą moc $P = U \cdot I$. Im wyższe napięcie przesyłu, tym mniejszy prąd wystarcza.'
+  - id: linia
+    name: Linia przesyłowa
+    text: 'Przewody o oporze $R$. Płynący prąd ogrzewa je z mocą $I^2 R$.'
+  - id: miasto
+    name: Odbiorcy
+    text: 'Do miasta dociera moc pomniejszona o straty w linii.'
+  - id: straty
+    name: Bilans mocy
+    text: 'Zielona część paska to moc, która dociera do miasta, pomarańczowa – ciepło oddane przez przewody do otoczenia.'
+```
+
 **Wariant A: niskie napięcie przesyłowe $U_{\text{A}} = 2\text{ kV} = 2\,000\text{ V}$**
 
 Najpierw obliczamy potrzebne natężenie prądu:
@@ -97,6 +142,60 @@ text: |
 ## Jak zbudowany jest transformator i jak działa pod maską?
 
 Skoro wysokie napięcie ratuje sieć przed stratami, potrzebujemy niezawodnego urządzenia, które przy elektrowni podniesie napięcie do $400\text{ kV}$, a pod Twoim blokiem bezpiecznie obniży je z powrotem do $230\text{ V}$. Tym urządzeniem jest **transformator** (ang. *transformer*, od łac. *transformare* = przekształcać).
+
+```scene
+model: fizyka/pradnica-i-transformator
+title: 'Transformator: dwa uzwojenia na wspólnym rdzeniu'
+caption: 'Jedna pętla na rysunku to około 100 zwojów. Fioletowe strzałki pokazują strumień magnetyczny w rdzeniu, wykresy – strumień i napięcie wtórne w czasie (ruch zwolniony, przy prądzie stałym oś czasu jest umowna). Transformator jest idealny.'
+height: 480
+markers: false
+params: { tryb: transformator, i2: 0.8 }
+controls:
+  - id: zrodlo
+    label: Źródło
+    type: choice
+    value: ac
+    options: [{ value: ac, label: 'przemienne 230 V' }, { value: dc, label: 'stałe 12 V' }]
+  - { id: n1, label: 'Zwoje pierwotne n₁', type: slider, min: 80, max: 2000, step: 20, value: 1600 }
+  - { id: n2, label: 'Zwoje wtórne n₂', type: slider, min: 80, max: 2000, step: 20, value: 80 }
+  - { id: ruch, label: Pokaż przebieg w czasie, type: toggle, value: false }
+  - { id: bilans, label: Prądy i moc, type: toggle, value: false }
+steps:
+  - title: Trzy części
+    text: 'Z lewej **uzwojenie pierwotne** ($n_1 = 1600$ zwojów) podłączone do sieci, z prawej **uzwojenie wtórne** ($n_2 = 80$ zwojów) z żarówką. Uzwojenia nie są połączone żadnym przewodem – łączy je tylko stalowy **rdzeń**.'
+    state: { zrodlo: ac, n1: 1600, n2: 80, ruch: false, bilans: false }
+  - title: Zmienny prąd, zmienny strumień
+    text: 'Prąd przemienny w uzwojeniu pierwotnym namagnesowuje rdzeń raz w jedną, raz w drugą stronę. Strumień $\Phi$ w rdzeniu (fioletowy wykres) rośnie, maleje i zmienia zwrot. Napięcie wtórne jest największe wtedy, gdy strumień zmienia się najszybciej – gdy fioletowa krzywa przecina oś.'
+    state: { zrodlo: ac, n1: 1600, n2: 80, ruch: true, bilans: false }
+  - title: Tyle samo woltów na każdy zwój
+    text: 'Przez każdy zwój obu uzwojeń przechodzi ten sam zmienny strumień, więc na każdym indukuje się takie samo napięcie: $\frac{230\text{ V}}{1600} \approx 0{,}144\text{ V}$. Uzwojenie wtórne ma $80$ zwojów połączonych szeregowo: $80 \cdot 0{,}144\text{ V} = 11{,}5\text{ V}$.'
+    state: { zrodlo: ac, n1: 1600, n2: 80, ruch: false, bilans: false }
+  - title: Zamieniamy liczby zwojów
+    text: 'Teraz po stronie wtórnej jest $20$ razy **więcej** zwojów niż po pierwotnej. Na każdy zwój przypada $\frac{230\text{ V}}{80}$, a zwojów wtórnych jest $1600$ – transformator podwyższa napięcie $20$ razy.'
+    state: { zrodlo: ac, n1: 80, n2: 1600, ruch: false, bilans: false }
+  - title: Źródło stałe
+    text: 'Podłączamy akumulator $12\text{ V}$. W chwili włączenia strumień narasta i żarówka błyska. Potem prąd pierwotny jest stały, strumień przestaje się zmieniać ($\Delta\Phi = 0$) i napięcie wtórne spada do zera – niezależnie od liczby zwojów.'
+    state: { zrodlo: dc, n1: 80, n2: 1600, ruch: true, bilans: false }
+  - title: Napięcie w dół, prąd w górę
+    text: 'Wracamy do transformatora dzwonkowego. Żarówka pobiera $0{,}8\text{ A}$ przy $11{,}5\text{ V}$, czyli $9{,}2\text{ W}$. Tę samą moc uzwojenie pierwotne pobiera z sieci przy $230\text{ V}$ – wystarcza do tego prąd $20$ razy mniejszy. Transformator nie wytwarza energii.'
+    state: { zrodlo: ac, n1: 1600, n2: 80, ruch: false, bilans: true }
+parts:
+  - id: zrodlo-napiecia
+    name: Źródło napięcia
+    text: 'Sieć $230\text{ V}$ prądu przemiennego albo akumulator $12\text{ V}$ prądu stałego.'
+  - id: uzwojenie-pierwotne
+    name: Uzwojenie pierwotne
+    text: 'Zwojnica o $n_1$ zwojach podłączona do źródła. Jej prąd wytwarza strumień magnetyczny w rdzeniu.'
+  - id: rdzen
+    name: Rdzeń
+    text: 'Zamknięta ramka ze stalowych blaszek. Prowadzi niemal cały strumień magnetyczny przez oba uzwojenia.'
+  - id: uzwojenie-wtorne
+    name: Uzwojenie wtórne
+    text: 'Zwojnica o $n_2$ zwojach. Zmienny strumień indukuje w niej napięcie $U_2 = U_1 \cdot \frac{n_2}{n_1}$.'
+  - id: odbiornik
+    name: Odbiornik
+    text: 'Żarówka podłączona do uzwojenia wtórnego. Świeci tylko wtedy, gdy strumień w rdzeniu się zmienia.'
+```
 
 Jego budowa jest zadziwiająco prosta – nie ma tu żadnych wirników, szczotek ani ścierających się łożysk! Składa się zaledwie z trzech części:
 

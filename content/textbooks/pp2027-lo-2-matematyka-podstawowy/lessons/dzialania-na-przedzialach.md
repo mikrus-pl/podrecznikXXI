@@ -55,6 +55,66 @@ text: 'Symbole $-\infty$ oraz $+\infty$ nie są konkretnymi liczbami, do któryc
 
 Aby nigdy nie pogubić się w kreskowaniu, stosuj prostą zasadę: **zbiór $A$ rysujesz na górnym piętrze nad osią, a zbiór $B$ na dolnym piętrze (lub w innym kierunku kreskowania)**. Dzięki temu jednym spojrzeniem w pionie widzisz, w których miejscach osi znajduje się każde piętro.
 
+```scene
+model: matematyka/przedzialy
+title: Metoda dwóch pięter
+caption: 'Górne piętro – zbiór A, dolne – zbiór B, najniżej wynik działania. Wybierz działanie pod rysunkiem i czytaj oś w pionie; suwakami zmienisz zbiór B.'
+height: 420
+params: { tryb: dzialania, nawiasy: kwadratowe, lewyA: -3, prawyA: 4, lewyADomkniety: false, prawyADomkniety: true, lewyB: 1, prawyB: 7, lewyBDomkniety: true, prawyBDomkniety: false, dzialanie: brak }
+controls:
+  - id: dzialanie
+    label: Działanie
+    type: choice
+    value: brak
+    options: [{ value: brak, label: tylko piętra }, { value: suma, label: "A ∪ B" }, { value: czesc, label: "A ∩ B" }, { value: roznica, label: "A \\ B" }, { value: roznica-ba, label: "B \\ A" }]
+  - { id: lewyB, label: 'Lewy kraniec B', type: slider, min: -8, max: 8, step: 1, value: 1 }
+  - { id: prawyB, label: 'Prawy kraniec B', type: slider, min: -8, max: 8, step: 1, value: 7 }
+  - { id: lewyBDomkniety, label: 'Lewy kraniec B należy', type: toggle, value: true }
+  - { id: prawyBDomkniety, label: 'Prawy kraniec B należy', type: toggle, value: false }
+steps:
+  - title: Dwa piętra
+    text: 'Nad osią $A = (-3; 4]$, pod osią $B = [1; 7)$. Pionowe kreski przez krańce pomagają czytać oba piętra naraz.'
+    state: { lewyA: -3, prawyA: 4, lewyADomkniety: false, prawyADomkniety: true, lewyB: 1, prawyB: 7, lewyBDomkniety: true, prawyBDomkniety: false, dzialanie: brak }
+  - title: 'Suma – choć jedno piętro'
+    text: 'Bierzemy każdy punkt, nad którym albo pod którym coś leży: $A \cup B = (-3; 7)$. Krańce $-3$ i $7$ nie należą do żadnego zbioru.'
+    focus: wynik
+    state: { lewyA: -3, prawyA: 4, lewyADomkniety: false, prawyADomkniety: true, lewyB: 1, prawyB: 7, lewyBDomkniety: true, prawyBDomkniety: false, dzialanie: suma }
+  - title: 'Część wspólna – oba piętra'
+    text: 'Tylko tam, gdzie są oba piętra naraz: $A \cap B = [1; 4]$. I $1$, i $4$ należą do obu zbiorów.'
+    focus: wynik
+    state: { lewyA: -3, prawyA: 4, lewyADomkniety: false, prawyADomkniety: true, lewyB: 1, prawyB: 7, lewyBDomkniety: true, prawyBDomkniety: false, dzialanie: czesc }
+  - title: 'Różnica A \ B – nożyczki'
+    text: 'Z piętra $A$ wycinamy wszystko, pod czym leży $B$. Zostaje $(-3; 1)$ – jedynka wypadła, bo należy do $B$.'
+    focus: wynik
+    state: { lewyA: -3, prawyA: 4, lewyADomkniety: false, prawyADomkniety: true, lewyB: 1, prawyB: 7, lewyBDomkniety: true, prawyBDomkniety: false, dzialanie: roznica }
+  - title: 'Kolejność ma znaczenie'
+    text: '$B \setminus A = (4; 7)$ – teraz wycinamy z $B$ wszystko, nad czym leży $A$, łącznie z czwórką.'
+    focus: wynik
+    state: { lewyA: -3, prawyA: 4, lewyADomkniety: false, prawyADomkniety: true, lewyB: 1, prawyB: 7, lewyBDomkniety: true, prawyBDomkniety: false, dzialanie: roznica-ba }
+  - title: 'Przypadek 1: kraniec domknięty w B'
+    text: '$[-2; 6] \setminus [3; 8]$: trójka należy do $B$, więc nożyczki ją zabierają – $[-2; 3)$.'
+    focus: wynik
+    state: { lewyA: -2, prawyA: 6, lewyADomkniety: true, prawyADomkniety: true, lewyB: 3, prawyB: 8, lewyBDomkniety: true, prawyBDomkniety: true, dzialanie: roznica }
+  - title: 'Przypadek 2: kraniec otwarty w B'
+    text: 'Zmieniamy jeden nawias: $B = (3; 8]$. Trójki w $B$ nie ma, więc zostaje w wyniku – $[-2; 3]$. Przełącz „Lewy kraniec B należy” i patrz na trójkę.'
+    focus: wynik
+    state: { lewyA: -2, prawyA: 6, lewyADomkniety: true, prawyADomkniety: true, lewyB: 3, prawyB: 8, lewyBDomkniety: false, prawyBDomkniety: true, dzialanie: roznica }
+  - title: Wycinanie ze środka
+    text: '$[-4; 5] \setminus (0; 2]$ rozpada się na dwa kawałki: zero zostaje (nie należy do $B$), dwójka wypada (należy do $B$) – $[-4; 0] \cup (2; 5]$.'
+    focus: wynik
+    state: { lewyA: -4, prawyA: 5, lewyADomkniety: true, prawyADomkniety: true, lewyB: 0, prawyB: 2, lewyBDomkniety: false, prawyBDomkniety: true, dzialanie: roznica }
+parts:
+  - id: pietro-a
+    name: Górne piętro – zbiór A
+    text: 'Kółko pełne – kraniec należy, puste – nie należy.'
+  - id: pietro-b
+    name: Dolne piętro – zbiór B
+    text: 'Ten sam sposób rysowania, drugi kolor. Krańce obu zbiorów łączą pionowe kreski.'
+  - id: wynik
+    name: Wynik działania
+    text: 'Suma – choć jedno piętro, część wspólna – oba naraz, różnica $A \setminus B$ – piętro $A$ bez tego, co leży w $B$.'
+```
+
 ```text
   Gorne pietro (zbior A):         o==================*
                                  -3                  4

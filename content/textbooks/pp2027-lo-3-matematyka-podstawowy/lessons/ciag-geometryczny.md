@@ -19,6 +19,56 @@ $$
 3,\quad 6,\quad 12,\quad 24,\quad 48,\quad 96,\quad \dots
 $$
 
+```scene
+model: matematyka/wykladnicza-hiperbola-i-ciagi
+title: Słupki mnożone przez q
+caption: 'Każdy słupek powstaje z poprzedniego przez pomnożenie przez q. Kliknij słupek albo przesuń suwak n – mnożenia od a₁ do aₙ zapalą się na zielono.'
+height: 460
+params: { tryb: ciagi, rodzaj: geometryczny, nazwy: 'arytm.;geom.' }
+controls:
+  - id: rodzaj
+    label: Pokaż
+    type: choice
+    value: geometryczny
+    options:
+      - { value: geometryczny, label: geometryczny }
+      - { value: oba, label: 'obok arytmetycznego' }
+  - { id: a1, label: 'Pierwszy wyraz a₁', type: slider, min: -16, max: 16, step: 1, value: 3 }
+  - { id: q, label: 'Iloraz q', type: slider, min: -2, max: 3, step: 0.5, value: 2 }
+  - { id: ile, label: 'Ile wyrazów', type: slider, min: 2, max: 10, step: 1, value: 6 }
+  - { id: n, label: 'Wybrany wyraz n', type: slider, min: 1, max: 10, step: 1, value: 1 }
+steps:
+  - title: Razy 2 w każdej godzinie
+    text: 'Nowi widzowie filmiku: $3, 6, 12, 24, 48, 96$. Każdy słupek to poprzedni **razy** $q = 2$ – więc każdy przyrost jest większy od poprzedniego.'
+    state: { rodzaj: geometryczny, a1: 3, q: 2, ile: 6, n: 0 }
+  - title: Dodawanie kontra mnożenie
+    text: 'Obok ciąg arytmetyczny o tym samym początku $3, 6$, który co krok **dodaje** $3$. Po sześciu wyrazach: $18$ kontra $96$.'
+    state: { rodzaj: oba, a1: 3, r: 3, q: 2, ile: 6, n: 6 }
+  - title: n − 1 mnożeń
+    text: 'Do $a_n$ prowadzi $n - 1$ mnożeń przez $q$. W dziesiątej godzinie $a_{10} = 3 \cdot 2^9 = 1536$ – pierwsze słupki są przy nim prawie niewidoczne.'
+    focus: krok
+    state: { rodzaj: geometryczny, a1: 3, q: 2, ile: 10, n: 10 }
+  - title: Ułamkowe q
+    text: 'Dla $q = \frac{1}{2}$ dodatnie słupki maleją ($16, 8, 4, 2, 1$). Na rysunku $a_1 = -16$: ciąg $-16, -8, -4, -2, -1$ **rośnie** – zbliża się do zera od dołu.'
+    state: { rodzaj: geometryczny, a1: -16, q: 0.5, ile: 5, n: 0 }
+  - title: Ujemne q – naprzemiennie
+    text: 'Dla $q = -2$ znak zmienia się w każdym kroku: $3, -6, 12, -24, \dots$ Taki ciąg nie jest ani rosnący, ani malejący.'
+    state: { rodzaj: geometryczny, a1: 3, q: -2, ile: 6, n: 0 }
+  - title: Ile osób łącznie?
+    text: 'Suma dziesięciu słupków to wszyscy widzowie z $10$ godzin: $S_{10} = 3 \cdot \frac{2^{10} - 1}{2 - 1} = 3069$.'
+    state: { rodzaj: geometryczny, a1: 3, q: 2, ile: 10, n: 0, suma: true }
+parts:
+  - id: wyrazy
+    name: Wyrazy ciągu
+    text: 'Słupki $a_1, a_2, a_3, \dots$ – fioletowe w ciągu geometrycznym, niebieskie w arytmetycznym.'
+  - id: krok
+    name: Mnożenie przez q
+    text: 'Łuki $\cdot q$ między słupkami: każdy wyraz to poprzedni razy iloraz $q$.'
+  - id: wyraz
+    name: Wybrany wyraz
+    text: 'Kliknij słupek albo przesuń suwak $n$ – u góry rachunek $a_n = a_1 \cdot q^{n-1}$.'
+```
+
 Porównaj tę listę z ciągiem arytmetycznym. Tam w każdym kroku **dodawaliśmy** tę samą liczbę $r$. Tutaj w każdym kroku **mnożymy** przez tę samą stałą liczbę $q = 2$. W dziesiątej godzinie nagranie dociera już do $3 \cdot 2^9 = 1536$ nowych osób, a łącznie w ciągu dziesięciu godzin obejrzy je aż $3069$ widzów! Taki ciąg, napędzany stałym mnożnikiem, nazywamy **ciągiem geometrycznym**.
 
 ```callout

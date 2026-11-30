@@ -15,6 +15,66 @@ keywords: [prędkość orbitalna, pierwsza prędkość kosmiczna, siła dośrodk
 
 Jeśli rzucisz kamień poziomo przed siebie, zakreśli on łuk i spadnie kilka metrów dalej. Jeśli rzucisz go mocniej, poleci dalej, zanim dotknie trawy. W 1687 roku Izaak Newton zaproponował słynny eksperyment myślowy, który genialnie wyjaśnia cały sekret lotów kosmicznych: **armatę Newtona** (*Newton's cannonball*).
 
+Najpierw oddaj kilka strzałów z tej armaty – potem opiszemy słowami, co widać.
+
+```scene
+model: fizyka/dzialo-newtona
+title: Armata Newtona – strzelaj coraz szybciej
+caption: 'Kula wylatuje poziomo ze szczytu góry wystającej ponad atmosferę, więc nie hamuje jej powietrze. Tor jest liczony krok po kroku z prawa powszechnego ciążenia. Ziemia, góra i tory są w skali; kula jest powiększona, a lot – przyspieszony. Uproszczenie modelu: góra ma ok. 320 km, a przyciąganie dobrano tak, żeby orbita kołowa wymagała podręcznikowych 7,9 km/s (wartości liczonej tuż przy powierzchni).'
+height: 460
+controls:
+  - { id: v, label: Prędkość początkowa kuli, type: slider, min: 2, max: 12, step: 0.1, value: 2, unit: km/s }
+  - { id: bezgrawitacji, label: Wyłącz grawitację w locie, type: toggle, value: false }
+  - { id: wektory, label: Strzałki prędkości i siły, type: toggle, value: true }
+steps:
+  - title: 'Strzał A: 2 km/s'
+    text: 'Lufa jest ustawiona **poziomo**. Kula wylatuje z prędkością $2\ \text{km/s}$ (niebieska strzałka), a siła grawitacji (fioletowa strzałka) od pierwszej chwili ciągnie ją ku środkowi Ziemi. Tor zagina się w dół i po ok. 4,5 minuty kula spada ok. 530 km od góry.'
+    state: { v: 2, bezgrawitacji: false }
+  - title: 'Strzał B: 6 km/s'
+    text: 'Trzy razy szybciej. Kula spada tak samo chętnie jak poprzednio, ale zanim dotknie gruntu, zdąży przelecieć ok. 2400 km. Blada kropkowana linia to ślad strzału A.'
+    state: { v: 6, bezgrawitacji: false }
+  - title: 'Prawie: 7,8 km/s'
+    text: 'Teraz widać **kulistość Ziemi**: grunt „ucieka” spod kuli prawie tak szybko, jak ona spada. Kula okrąża niemal pół planety (ok. 17 800 km) i uderza w powierzchnię dopiero po 38 minutach.'
+    state: { v: 7.8, bezgrawitacji: false }
+  - title: 'Strzał C: 7,9 km/s'
+    text: 'Wystarczyło dodać 0,1 km/s. Tor kuli zakrzywia się dokładnie tak samo jak powierzchnia Ziemi, więc kula **cały czas spada i ani trochę się nie zbliża** do gruntu. Po niecałych 90 minutach wraca nad szczyt góry z tą samą prędkością – to orbita kołowa. Zwróć uwagę: fioletowa strzałka jest stale prostopadła do niebieskiej, więc grawitacja skręca tor, ale nie zmienia szybkości.'
+    state: { v: 7.9, bezgrawitacji: false }
+  - title: Co by było bez grawitacji?
+    text: 'Ta sama kula, ale po ćwierci okrążenia wyłączamy grawitację. Kula nie krąży dalej ani nie odlatuje „od środka” – leci **po prostej stycznej** do dawnego toru, ze stałą prędkością 7,9 km/s, tak jak każe I zasada Newtona. Wniosek: na orbicie nic nie pcha satelity do przodu. Potrzebna jest tylko siła, która stale zagina jego tor ku środkowi Ziemi.'
+    state: { v: 7.9, bezgrawitacji: true }
+  - title: 'Szybciej: 9 km/s'
+    text: 'Kula jest za szybka, żeby grawitacja zagięła jej tor w okrąg. Oddala się od Ziemi (najdalej ok. 6000 km nad powierzchnię), po drodze zwalnia, zawraca i wraca nad górę po ok. 2,5 godziny. Tor zamyka się w **elipsę**. Kadr oddalił się, żeby ją zmieścić.'
+    state: { v: 9, bezgrawitacji: false }
+  - title: '11,2 km/s: bez powrotu'
+    text: 'Grawitacja nadal hamuje kulę, ale z każdym kilometrem jest słabsza. Przy tej prędkości początkowej coraz słabsze hamowanie nigdy nie odbierze kuli całej prędkości, więc kula już nie zawróci – odlatuje od Ziemi na zawsze. To **druga prędkość kosmiczna**, o której przeczytasz w ciekawostce niżej.'
+    state: { v: 11.2, bezgrawitacji: false }
+  - title: Twoja kolej
+    text: 'Przesuń suwak albo kliknij skalę prędkości pod rysunkiem. Sprawdź strzały tuż poniżej i tuż powyżej 7,9 km/s. Wyłącz grawitację przy innej prędkości i przewidź, w którą stronę poleci kula.'
+    state: { v: 8.5, bezgrawitacji: false }
+parts:
+  - id: ziemia
+    name: Ziemia
+    text: 'Promień ok. 6370 km. Cienka obwódka to atmosfera – w tej skali ledwie ją widać.'
+  - id: gora
+    name: Góra z armatą
+    text: 'Wymyślona góra, której szczyt wystaje ponad atmosferę, żeby kuli nie hamowało powietrze. Lufa jest ustawiona poziomo.'
+  - id: kula
+    name: Kula
+    text: 'Po wystrzale działa na nią tylko jedna siła – grawitacja Ziemi. Nie ma silnika ani oporu powietrza. Jej masa nie ma znaczenia dla kształtu toru.'
+  - id: tor
+    name: Tor kuli
+    text: 'Liczony krok po kroku: grawitacja w każdej chwili trochę zmienia prędkość kuli, a prędkość – jej położenie. Wolna kula spada blisko, szybsza coraz dalej, a przy 7,9 km/s tor zamyka się w okrąg.'
+  - id: predkosc
+    name: Prędkość kuli
+    text: 'Niebieska strzałka – zawsze styczna do toru. Im dłuższa, tym szybciej leci kula.'
+  - id: grawitacja
+    name: Siła grawitacji
+    text: 'Fioletowa strzałka – zawsze skierowana do środka Ziemi. Na orbicie kołowej to ona pełni rolę siły dośrodkowej.'
+  - id: skala-predkosci
+    name: Skala prędkości
+    text: 'Kliknij albo przeciągnij, żeby zmienić prędkość. Znacznik 7,9 km/s to pierwsza prędkość kosmiczna (orbita kołowa), 11,2 km/s – druga (ucieczka). Pomiędzy nimi orbity są elipsami.'
+```
+
 Wyobraź sobie niewyobrażalnie wysoką górę, której szczyt wystaje ponad całą ziemską atmosferę (żeby powietrze nie hamowało pocisku). Na tym szczycie stoi potężna armata wycelowana dokładnie **poziomo**, równolegle do powierzchni Ziemi. Strzelamy z niej coraz szybciej:
 
 - **Strzał A (zbyt wolny):** kula leci kilkaset kilometrów, grawitacja zagina jej tor i kula spada na Ziemię.
@@ -86,6 +146,59 @@ $$
 v = \sqrt{\frac{G \cdot M}{r}}
 $$
 
+Zanim wyjaśnimy ten wzór słowami, sprawdź go suwakiem: podnoś orbitę i obserwuj prędkość oraz czas obiegu.
+
+```scene
+model: fizyka/dzialo-newtona
+title: Im wyżej, tym wolniej – orbita kołowa na różnych wysokościach
+caption: 'Po lewej Ziemia i orbita w prawdziwej skali; pod spodem przyciąganie na tej wysokości, prędkość orbitalna i czas obiegu. Scena liczy z promieniem Ziemi 6370 km i $g = 9{,}8\ \text{m/s}^2$ przy powierzchni, więc wyniki mogą się różnić od rachunków lekcji o ostatnią cyfrę. Po prawej kabina satelity: jabłko i waga spadają razem z nią, dlatego waga pokazuje 0 N.'
+height: 460
+params: { tryb: iss, miejsce: iss }
+controls:
+  - { id: h, label: Wysokość orbity h nad Ziemią, type: slider, min: 0, max: 2000, step: 50, value: 0, unit: km }
+steps:
+  - title: Tuż nad powierzchnią
+    text: 'Wysokość $h = 0$, więc promień orbity to sam promień Ziemi: $r = 6370\ \text{km}$. Przyciąganie jest tu największe ($9{,}8\ \text{N/kg}$), więc tor trzeba zaginać najmocniej – satelita musi pędzić **7,9 km/s** i okrąża Ziemię w ok. 84 minuty. (Prawdziwy satelita tak nisko nie poleci, bo zahamuje go atmosfera).'
+    state: { h: 0 }
+  - title: Wysokość stacji ISS
+    text: 'Dla $h = 400\ \text{km}$ promień orbity to $r = 6370\ \text{km} + 400\ \text{km} = 6770\ \text{km}$ – liczony od **środka** Ziemi. Przyciąganie spadło do $8{,}7\ \text{N/kg}$, a prędkość orbitalna do ok. **7,7 km/s**. Jedno okrążenie trwa ok. 92 minuty.'
+    state: { h: 400 }
+  - title: 1000 km
+    text: 'Promień orbity $r = 7370\ \text{km}$. Prędkość maleje do ok. 7,3 km/s, a obieg wydłuża się do ok. 105 minut: droga do przebycia jest dłuższa, a satelita leci wolniej.'
+    state: { h: 1000 }
+  - title: Górna granica niskich orbit
+    text: 'Przy $h = 2000\ \text{km}$ satelita leci już tylko ok. **6,9 km/s** i potrzebuje ponad 2 godzin na okrążenie. Fioletowa strzałka siły grawitacji przy stacji jest wyraźnie krótsza niż przy powierzchni: zostało $5{,}7\ \text{N/kg}$.'
+    state: { h: 2000 }
+  - title: Dlaczego wyżej znaczy wolniej?
+    text: 'Grawitacja jest jedyną siłą, która zagina tor satelity. Wyżej jest słabsza, więc zagina go łagodniej. Gdyby satelita pędził tam 7,9 km/s, tor byłby za mało zakrzywiony na okrąg i satelita zacząłby się oddalać od Ziemi. Na okręgu utrzyma się tylko przy mniejszej prędkości – dokładnie takiej, przy której potrzebne przyspieszenie dośrodkowe $\frac{v^2}{r}$ jest równe temu, które daje grawitacja.'
+    state: { h: 2000 }
+  - title: Twoja kolej
+    text: 'Satelity Starlink krążą ok. 550 km nad Ziemią. Policz najpierw promień orbity $r = R + h$, przewidź, czy lecą szybciej, czy wolniej niż ISS, a potem ustaw suwak i sprawdź.'
+    state: { h: 400 }
+parts:
+  - id: ziemia
+    name: Ziemia
+    text: 'Promień $R \approx 6370\ \text{km}$. Środek Ziemi jest środkiem każdej orbity kołowej.'
+  - id: orbita
+    name: Orbita
+    text: 'Okrąg o promieniu $r = R + h$. Ziemia i orbita są narysowane w tej samej skali – niskie orbity leżą tuż nad powierzchnią.'
+  - id: stacja
+    name: Satelita
+    text: 'Niebieska strzałka to jego prędkość – styczna do orbity. Silniki nie pracują: satelita leci bezwładnie, a grawitacja zagina jego tor.'
+  - id: g-powierzchnia
+    name: Przyciąganie przy powierzchni
+    text: '9,8 N na każdy kilogram. Strzałka celuje w środek Ziemi.'
+  - id: g-orbita
+    name: Przyciąganie na orbicie
+    text: 'Słabsze niż przy powierzchni, ale nie zerowe. To ta siła pełni na orbicie rolę siły dośrodkowej.'
+  - id: kabina
+    name: Kabina satelity
+    text: 'Kabina, waga i jabłko spadają razem, z tym samym przyspieszeniem – dlatego jabłko nie naciska na wagę.'
+  - id: jablko
+    name: Jabłko
+    text: 'Masa 0,1 kg. Prędkość orbitalna nie zależy od masy, więc jabłko krąży razem z kabiną, choć nic go do niej nie przywiązuje.'
+```
+
 Dlaczego wyżej oznacza wolniej? Im dalej satelita znajduje się od środka planety, tym słabsze jest przyciąganie grawitacyjne ($F_g \propto \frac{1}{r^2}$). Gdyby na wysokiej orbicie satelita pędził tak szybko jak tuż nad Ziemią, słabsza grawitacja nie zdołałaby zakrzywić jego toru w okrąg i satelita odleciałby w głąb kosmosu! Dlatego Księżyc (odległy o $384\,000\text{ km}$) porusza się z prędkością zaledwie ok. $1\text{ km/s}$, podczas gdy satelity tuż nad Ziemią pędzą prawie $8\text{ km/s}$!
 
 ## Pierwsza prędkość kosmiczna i największa pułapka w zadaniach
@@ -131,7 +244,7 @@ Dziś wokół Ziemi krążą tysiące satelitów. Inżynierowie dobierają ich w
 **Dlaczego orbita geostacjonarna (*geostationary orbit*) jest tak wyjątkowa?**
 Jeżeli umieścimy satelitę dokładnie nad **równikiem**, w kierunku zgodnym z obrotem Ziemi (z zachodu na wschód), na ściśle określonej wysokości $h \approx 35\,786\text{ km}$ (czyli $r \approx 42\,164\text{ km}$), to jego okres obiegu wyniesie dokładnie tyle, ile trwa jeden pełny obrót Ziemi wokół własnej osi (ok. $23\text{ h } 56\text{ min}$ – tyle trwa **doba gwiazdowa**; doba słoneczna trwa $24\text{ h}$, bo Ziemia dodatkowo przesuwa się po orbicie wokół Słońca). Z perspektywy obserwatora na Ziemi satelita „stoi” w jednym, niezmiennym punkcie nieba przez całą dobę! Właśnie dlatego talerz anteny telewizji satelitarnej na balkonie przykręca się raz na sztywno – nie musi śledzić uciekającego satelity.
 
-Dlaczego w takim razie nie wrzucimy wszystkich satelitów (w tym internetu) na orbitę geostacjonarną? Bo $35\,800\text{ km}$ to strasznie daleko! Sygnał radiowy lecący w górę i z powrotem przebywa ponad $71\,000\text{ km}$, co wprowadza odczuwalne opóźnienie (ponad ćwierć sekundy – zabójcze dla rozmów wideo i gier), a zdjęcia z tej odległości nie mają dużej ostrości. Stąd pomysł na satelity na niskiej orbicie **LEO** (jak Starlink): są ponad $60\text{ razy}$ bliżej, mają minimalne opóźnienia, ale pędzą tak szybko, że przelatują nad horyzontem w kilka minut – trzeba ich więc wysłać tysiące, by jeden przekazywał pałeczkę następnemu!
+Dlaczego w takim razie nie wrzucimy wszystkich satelitów (w tym internetu) na orbitę geostacjonarną? Bo $35\,800\text{ km}$ to strasznie daleko! Sygnał radiowy lecący w górę i z powrotem przebywa ponad $71\,000\text{ km}$, co wprowadza odczuwalne opóźnienie (prawie ćwierć sekundy – zabójcze dla rozmów wideo i gier), a zdjęcia z tej odległości nie mają dużej ostrości. Stąd pomysł na satelity na niskiej orbicie **LEO** (jak Starlink): są ponad $60\text{ razy}$ bliżej, mają minimalne opóźnienia, ale pędzą tak szybko, że przelatują nad horyzontem w kilka minut – trzeba ich więc wysłać tysiące, by jeden przekazywał pałeczkę następnemu!
 
 ## Przykład rozwiązany: jak szybko pędzi Międzynarodowa Stacja Kosmiczna?
 

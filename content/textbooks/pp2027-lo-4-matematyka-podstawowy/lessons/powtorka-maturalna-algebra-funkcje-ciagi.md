@@ -70,9 +70,89 @@ Zestawienie poniżej gromadzi siedem błędów, które powtarzają się co roku 
 
 ### Głębokie „dlaczego?” dla czterech najbardziej podstępnych pułapek
 
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: 'Przypomnij i sprawdź: logarytm iloczynu to suma wykładników'
+caption: 'Każdy klocek to jeden czynnik $2$. Etapy rozpisują potęgi, sklejają je i liczą wynik – to samo prawo stoi za wzorem na logarytm iloczynu.'
+height: 440
+params: { tryb: dzialanie, wyr: '2^3 * 2^4' }
+controls:
+  - { id: etap, label: Etap, type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: 'Przypomnij: dwie potęgi dwójki'
+    text: '$8 = 2^3$ to trzy klocki, $16 = 2^4$ – cztery klocki.'
+    state: { wyr: '2^3 * 2^4', etap: 0 }
+  - title: 'Sprawdź: ile wynosi log₂(8 · 16)?'
+    text: 'Logarytm o podstawie $2$ pyta: „ile dwójek trzeba wymnożyć?”. Policz klocki po sklejeniu, zanim przejdziesz dalej.'
+    state: { wyr: '2^3 * 2^4', etap: 1 }
+  - title: Odpowiedź
+    text: '$8 \cdot 16 = 2^{3 + 4} = 2^7$, więc $\log_2(8 \cdot 16) = 7 = \log_2 8 + \log_2 16$. Wykładniki się dodają – tak jak logarytmy.'
+    state: { wyr: '2^3 * 2^4', etap: 3 }
+  - title: 'Sprawdź: log₂ 4 + log₂ 32'
+    text: 'Ile klocków będzie po sklejeniu $4 \cdot 32$? Odpowiedz, zanim przejdziesz dalej.'
+    state: { wyr: '2^2 * 2^5', etap: 0 }
+  - title: Odpowiedź
+    text: '$4 \cdot 32 = 2^{2 + 5} = 2^7 = 128$, więc $\log_2 4 + \log_2 32 = 2 + 5 = 7$.'
+    state: { wyr: '2^2 * 2^5', etap: 3 }
+parts:
+  - id: zapis
+    name: Zapis działania
+    text: 'Iloczyn potęg o tej samej podstawie.'
+  - id: licznik
+    name: Klocki
+    text: 'Każdy klocek to jeden czynnik $2$ – ich liczba to wykładnik, czyli logarytm o podstawie $2$.'
+  - id: wynik
+    name: Wynik
+    text: '$2^m \cdot 2^n = 2^{m + n}$, a więc $\log_2(xy) = \log_2 x + \log_2 y$.'
+```
+
 **1. Dlaczego w $\log_a b + \log_a c = \log_a(bc)$ musimy sprawdzać dziedzinę przed użyciem wzoru?**
 
 Logarytm $\log_a b$ to po prostu pytanie: **„do jakiej potęgi muszę podnieść $a$, żeby dostać $b$?”**. Wzór na sumę logarytmów to lustrzane odbicie prawa działań na potęgach $a^m \cdot a^n = a^{m + n}$ (gdy mnożysz potęgi, dodajesz wykładniki). Ale uwaga: w zbiorze liczb rzeczywistych dodatnia podstawa $a > 0$ podniesiona do dowolnej potęgi zawsze daje wynik **dodatni**. Dlatego zapis $\log_2(-4)$ nie ma żadnego sensu liczbowego! Jeśli bez sprawdzenia dziedziny połączysz $\log_2(-4) + \log_2(-4)$ w $\log_2\big((-4) \cdot (-4)\big) = \log_2 16 = 4$, to z dwóch nieistniejących obiektów wyczarujesz liczbę $4$ – klasyczny błąd utraty punktów przy równaniach logarytmicznych.
+
+```scene
+model: matematyka/parabola-i-delta
+title: 'Przypomnij i sprawdź: przesunięcie i ujemne a'
+caption: 'Parabola $y = ax^2 + bx + c$ z suwakami. W krokach „Sprawdź” najpierw odpowiedz w myślach, potem przejdź dalej – scena pokaże wynik.'
+height: 460
+params: { a: 1, b: 0, c: 0 }
+controls:
+  - { id: a, label: a, type: slider, min: -3, max: 3, step: 0.5, value: 1 }
+  - { id: b, label: b, type: slider, min: -8, max: 8, step: 1, value: 0 }
+  - { id: c, label: c, type: slider, min: -8, max: 8, step: 1, value: 0 }
+steps:
+  - title: 'Przypomnij: f(x) = x²'
+    text: 'Wierzchołek leży w $(0, 0)$ – dla argumentu $0$ funkcja ma wartość najmniejszą.'
+    state: { a: 1, b: 0, c: 0 }
+  - title: 'Sprawdź: gdzie trafi wierzchołek (x − 2)²?'
+    text: 'Po rozwinięciu $(x - 2)^2 = x^2 - 4x + 4$. W którą stronę przesunie się wierzchołek – w lewo czy w prawo?'
+    state: { a: 1, b: 0, c: 0 }
+  - title: Odpowiedź – w prawo
+    text: 'Wierzchołek jest w $(2, 0)$: nawias zeruje się dopiero dla $x = 2$, więc nowa funkcja „czeka” dwie jednostki dłużej.'
+    state: { a: 1, b: -4, c: 4 }
+  - title: 'Przypomnij: x² − 2x − 3'
+    text: 'Miejsca zerowe $-1$ i $3$, ramiona w górę: wartości dodatnie leżą **na zewnątrz** pierwiastków.'
+    state: { a: 1, b: -2, c: -3 }
+  - title: 'Sprawdź: −x² + 2x + 3 ≥ 0'
+    text: 'Mnożymy wzór przez $-1$. Miejsca zerowe się nie zmienią – a gdzie teraz wykres leży nad osią?'
+    state: { a: 1, b: -2, c: -3 }
+  - title: Odpowiedź – między pierwiastkami
+    text: 'Przy $a < 0$ ramiona idą w dół, więc $-x^2 + 2x + 3 \ge 0$ dla $x \in \langle -1, 3 \rangle$.'
+    state: { a: -1, b: 2, c: 3 }
+parts:
+  - id: parabola
+    name: Parabola
+    text: 'Wykres $y = ax^2 + bx + c$ dla bieżących suwaków.'
+  - id: wierzcholek
+    name: Wierzchołek
+    text: '$p = -\frac{b}{2a}$, $q = f(p)$.'
+  - id: miejsca-zerowe
+    name: Miejsca zerowe
+    text: 'Przy $\Delta > 0$ leżą symetrycznie po obu stronach osi symetrii.'
+  - id: delta
+    name: Wyróżnik
+    text: '$\Delta = b^2 - 4ac$ – mówi, ile jest miejsc zerowych.'
+```
 
 **2. Dlaczego minus w $g(x) = f(x - 3)$ przesuwa wykres w PRAWO, a nie w lewo?**
 
@@ -88,6 +168,46 @@ Dzielenie przez liczbę różną od zera (na przykład przez $2$) jest bezpieczn
 kind: uwaga
 title: Złota zasada dzielenia w równaniach
 text: 'Możesz bezpiecznie dzielić obie strony równania wyłącznie przez wyrażenie, o którym **na pewno wiesz**, że nigdy nie jest równe zeru (np. przez $3$, przez $-2$, przez $x^2 + 1$). Jeśli w wyrażeniu stoi samo $x$ albo nawias typu $(x - 2)$, przenieś wszystko na jedną stronę i wyłącz wspólny czynnik przed nawias.'
+```
+
+```scene
+model: matematyka/lokata-i-podatek
+title: 'Przypomnij i sprawdź: podatek bierze część odsetek'
+caption: 'U góry kapitał i odsetki w prawdziwej skali, niżej odsetki w powiększeniu. Fioletowa część to podatek – $19\%$ samych odsetek.'
+height: 460
+params: { tryb: lokata, miesiace: 12, podatek: 19 }
+controls:
+  - { id: stopa, label: Oprocentowanie w skali roku, type: slider, min: 1, max: 8, step: 0.5, value: 5, unit: '%' }
+  - { id: etap, label: Krok, type: slider, min: 0, max: 4, step: 1, value: 0 }
+steps:
+  - title: 'Przypomnij: odsetki brutto'
+    text: '$10\,000\ \text{zł}$ na $5\%$: po roku bank dopisuje $500\ \text{zł}$ odsetek.'
+    state: { kapital: 10000, stopa: 5, etap: 1 }
+  - title: Podatek od zysku, nie od kapitału
+    text: '$19\%$ z $500\ \text{zł}$ to $95\ \text{zł}$. Zostaje $405\ \text{zł}$, czyli $0{,}81$ odsetek – stopa netto $4{,}05\%$.'
+    state: { kapital: 10000, stopa: 5, etap: 4 }
+  - title: 'Sprawdź: lokata na 4%'
+    text: 'Te same $10\,000\ \text{zł}$ na $4\%$. Ile zostanie na rękę po podatku i jaki jest roczny mnożnik $q$?'
+    state: { kapital: 10000, stopa: 4, etap: 1 }
+  - title: Odpowiedź
+    text: 'Brutto $400\ \text{zł}$, podatek $76\ \text{zł}$, netto $324\ \text{zł}$. Mnożnik $q = 1 + 0{,}81 \cdot 0{,}04 = 1{,}0324$.'
+    state: { kapital: 10000, stopa: 4, etap: 4 }
+parts:
+  - id: kapital
+    name: Kapitał
+    text: 'Wpłacona kwota – podatek jej nie dotyka.'
+  - id: odsetki
+    name: Odsetki brutto
+    text: '$p\%$ kapitału za rok.'
+  - id: podatek
+    name: Podatek
+    text: '$19\%$ odsetek.'
+  - id: netto
+    name: Odsetki netto
+    text: '$81\%$ odsetek – to one powiększają kapitał.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Kapitał plus odsetki netto.'
 ```
 
 **4. Dlaczego podatek Belki ($19\%$) mnoży stopę procentową przez $0{,}81$, a nie cały kapitał?**

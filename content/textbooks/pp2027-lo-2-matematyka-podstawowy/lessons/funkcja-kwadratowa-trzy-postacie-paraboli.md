@@ -46,6 +46,62 @@ title: Funkcja kwadratowa
 text: '**Funkcją kwadratową** nazywamy funkcję określoną wzorem $f(x) = ax^2 + bx + c$, gdzie $a, b, c \in \mathbb{R}$ oraz **$a \neq 0$**. Warunek $a \neq 0$ jest niezbędny, ponieważ dla $a = 0$ wyraz $x^2$ znika i zostaje funkcja liniowa $f(x) = bx + c$, której wykresem jest prosta, a nie parabola.'
 ```
 
+```scene
+model: matematyka/parabola-i-delta
+title: Jedna parabola, trzy informacje
+caption: 'Wykres y = ax² + bx + c z suwakami. Kliknij punkt na osi y, wierzchołek albo miejsca zerowe – każdą z tych rzeczy pokazuje inna postać wzoru.'
+height: 480
+params: { a: 2, b: -8, c: 6 }
+controls:
+  - { id: a, label: a, type: slider, min: -3, max: 3, step: 0.5, value: 2 }
+  - { id: b, label: b, type: slider, min: -12, max: 12, step: 1, value: -8 }
+  - { id: c, label: c, type: slider, min: -12, max: 12, step: 1, value: 6 }
+steps:
+  - title: 'Postać ogólna: punkt (0, c)'
+    text: 'Dla $f(x) = 2x^2 - 8x + 6$ podstawienie $x = 0$ zostawia samo $c$: wykres przecina oś $y$ w $(0, 6)$. Współczynnik $a = 2 > 0$ – ramiona w górę.'
+    focus: wyraz-wolny
+    state: { a: 2, b: -8, c: 6 }
+  - title: 'Postać kanoniczna: wierzchołek'
+    text: 'Ta sama parabola to $2(x - 2)^2 - 2$ – parabola $y = 2x^2$ przesunięta o $[2, -2]$. Wierzchołek $W(2, -2)$ widać bez liczenia.'
+    focus: wierzcholek
+    state: { a: 2, b: -8, c: 6 }
+  - title: 'Postać iloczynowa: miejsca zerowe'
+    text: 'I jeszcze raz ta sama parabola: $2(x - 1)(x - 3)$. Iloczyn jest zerem dla $x = 1$ i $x = 3$ – tu wykres przecina oś $x$.'
+    focus: miejsca-zerowe
+    state: { a: 2, b: -8, c: 6 }
+  - title: Wierzchołek w połowie drogi
+    text: 'Oś symetrii leży pośrodku miejsc zerowych: $p = \frac{1 + 3}{2} = 2 = -\frac{-8}{2 \cdot 2}$. Pierwiastki z delty po obu stronach się znoszą.'
+    focus: os-symetrii
+    state: { a: 2, b: -8, c: 6 }
+  - title: 'Przykład 1: a = −1'
+    text: '$-x^2 + 6x - 5 = -(x - 3)^2 + 4 = -(x - 1)(x - 5)$. Ramiona w dół; minus z przodu stoi we wszystkich trzech postaciach.'
+    focus: parabola
+    state: { a: -1, b: 6, c: -5 }
+  - title: 'Gdy Δ < 0'
+    text: '$x^2 - 4x + 5 = (x - 2)^2 + 1$: wierzchołek nad osią, ramiona w górę – parabola nie dotyka osi $x$. Postać ogólna i kanoniczna są, iloczynowej nie ma.'
+    focus: delta
+    state: { a: 1, b: -4, c: 5 }
+parts:
+  - id: parabola
+    name: Parabola
+    text: 'Wykres funkcji kwadratowej – ta sama krzywa niezależnie od postaci wzoru.'
+  - id: wyraz-wolny
+    name: 'Punkt (0, c)'
+    text: 'Przecięcie z osią $y$ – widać je w postaci ogólnej.'
+  - id: wierzcholek
+    name: 'Wierzchołek W(p, q)'
+    text: 'Widać go w postaci kanonicznej $a(x - p)^2 + q$.'
+  - id: miejsca-zerowe
+    name: Miejsca zerowe
+    text: 'Widać je w postaci iloczynowej $a(x - x_1)(x - x_2)$ – o ile $\Delta \ge 0$.'
+  - id: os-symetrii
+    name: Oś symetrii
+    text: 'Prosta $x = p$, dokładnie w połowie między miejscami zerowymi.'
+  - id: delta
+    name: Wyróżnik
+    text: '$\Delta = b^2 - 4ac$ mówi, czy postać iloczynowa istnieje.'
+```
+
 Zobacz teraz, co od razu „widzi” każda z trzech postaci na naszym przykładzie $f(x) = 2x^2 - 8x + 6$:
 
 - **Okulary 1 – postać ogólna $f(x) = ax^2 + bx + c$:**

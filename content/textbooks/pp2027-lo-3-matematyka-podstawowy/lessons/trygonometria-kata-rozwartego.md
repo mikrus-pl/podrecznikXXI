@@ -32,6 +32,57 @@ $$
 r = \sqrt{x^2 + y^2} > 0
 $$
 
+```scene
+model: matematyka/trygonometria-polokregu-0-180
+title: Dowolny punkt na ramieniu kąta
+caption: 'Suwak α obraca ramię, suwak r przesuwa punkt P wzdłuż ramienia. Współrzędne x, y i odległość r się zmieniają, a ilorazy w ramce – nie. Punkt P możesz też przeciągać.'
+height: 460
+params: { tryb: okrag }
+controls:
+  - { id: alfa, label: 'Kąt α', type: slider, min: 0, max: 180, step: 1, value: 40, unit: '°' }
+  - { id: r, label: 'Odległość r', type: slider, min: 1, max: 5, step: 0.5, value: 3 }
+steps:
+  - title: Kąt w układzie współrzędnych
+    text: 'Wierzchołek kąta stoi w $O = (0, 0)$, pierwsze ramię leży na dodatniej półosi $OX$, a drugie jest obrócone o $\alpha$ przeciwnie do ruchu wskazówek zegara. Na drugim ramieniu leży punkt $P = (x, y)$ w odległości $r$ od $O$.'
+    focus: ramie
+    state: { alfa: 40, r: 3 }
+  - title: Stary trójkąt prostokątny
+    text: 'Dla kąta ostrego $x$ to przyprostokątna przy kącie, $y$ – przyprostokątna naprzeciw kąta, a $r$ – przeciwprostokątna. Ilorazy $\frac{y}{r}$, $\frac{x}{r}$ i $\frac{y}{x}$ to znane $\sin\alpha$, $\cos\alpha$ i $\operatorname{tg}\alpha$.'
+    state: { alfa: 40, r: 3 }
+  - title: Punkt bliżej – te same ilorazy
+    text: 'Przesuwamy $P$ dwa razy bliżej środka ($r = 1{,}5$). Liczby $x$, $y$ i $r$ zmalały dwa razy, a ilorazy zostały – skala $k$ skraca się w każdym ułamku.'
+    state: { alfa: 40, r: 1.5 }
+  - title: Półokrąg jednostkowy
+    text: 'Dla $r = 1$ dzielenie przez $r$ niczego nie zmienia: $\cos\alpha = x$ i $\sin\alpha = y$ to po prostu współrzędne punktu $P$ na półokręgu o promieniu $1$.'
+    focus: punkt
+    state: { alfa: 40, r: 1 }
+  - title: 'Przykład: P = (−3, 4)'
+    text: 'Punkt $P = (-3, 4)$ leży w II ćwiartce, a $r = \sqrt{9 + 16} = 5$. Stąd $\sin\alpha = \frac{4}{5}$, $\cos\alpha = -\frac{3}{5}$ i $\operatorname{tg}\alpha = -\frac{4}{3}$. Mała kropka na półokręgu jednostkowym ma współrzędne $(-0{,}6;\ 0{,}8)$ – te same ilorazy.'
+    state: { alfa: 126.8698976, r: 5 }
+parts:
+  - id: ramie
+    name: Ramię końcowe OP
+    text: 'Drugie ramię kąta. Jego długość do punktu $P$ to $r = \sqrt{x^2 + y^2}$ – zawsze dodatnia.'
+  - id: punkt
+    name: Punkt P = (x, y)
+    text: 'Dowolny punkt na drugim ramieniu, różny od $(0, 0)$. Przeciągnij go po łuku.'
+  - id: cosinus
+    name: Współrzędna x
+    text: 'Błękitny odcinek na osi $OX$. Na prawo od osi $OY$ dodatni, na lewo – ujemny.'
+  - id: sinus
+    name: Współrzędna y
+    text: 'Fioletowa wysokość punktu nad osią $OX$. Dla kątów od $0^\circ$ do $180^\circ$ nigdy nie jest ujemna.'
+  - id: tangens
+    name: 'Iloraz y/x'
+    text: 'Tangens kąta $\alpha$. Jak sinus i cosinus zależy tylko od kąta, a nie od tego, jak daleko leży punkt $P$.'
+  - id: jednostkowy
+    name: Punkt na półokręgu jednostkowym
+    text: 'Punkt na tym samym ramieniu w odległości $1$ od $O$. Jego współrzędne to $(\cos\alpha;\ \sin\alpha)$.'
+  - id: kat
+    name: Kąt α
+    text: 'Mierzony od dodatniej półosi $OX$ przeciwnie do ruchu wskazówek zegara.'
+```
+
 Zauważ, że dla kąta ostrego ($0^\circ < \alpha < 90^\circ$) punkt $P$ leży w I ćwiartce, więc $x > 0$ jest dokładnie długością przyprostokątnej przyległej, $y > 0$ jest długością przyprostokątnej naprzeciwko kąta, a $r$ jest przeciwprostokątną! Stara definicja z trójkąta prostokątnego zostaje więc zachowana co do joty – ale nowa działa także wtedy, gdy ramię przekroczy pionową oś $OY$ i wejdzie do **II ćwiartki**!
 
 ```text
@@ -67,6 +118,61 @@ text: 'Niech kąt $\alpha \in [0^\circ; 180^\circ]$ (spotkasz czasem także zapi
 ## Co się zmienia po przekroczeniu 90°? Zagadka znaku minus
 
 Teraz na chłopski rozum widać odpowiedź na tytułowe pytanie całej lekcji. Wyobraź sobie ruchome ramię (jak wskazówka radaru) zamocowane w punkcie $(0, 0)$, które startuje skierowane w prawo ($\alpha = 0^\circ$) i powoli obraca się **przeciwnie do ruchu wskazówek zegara** aż do położenia płaskiego ($\alpha = 180^\circ$). Prześledź tę podróż krok po kroku!
+
+```scene
+model: matematyka/trygonometria-polokregu-0-180
+title: Wskazówka od 0° do 180°
+caption: 'Przeciągnij punkt P po półokręgu jednostkowym albo przesuń suwak α. Błękitny odcinek na osi to x = cos α, fioletowa wysokość to y = sin α.'
+height: 460
+params: { tryb: okrag, gotowe: '0;90;180' }
+controls:
+  - { id: alfa, label: 'Kąt α', type: slider, min: 0, max: 180, step: 1, value: 30, unit: '°' }
+  - { id: symetria, label: 'Pokaż kąt 180° − α', type: toggle, value: false }
+steps:
+  - title: I ćwiartka – wszystko dodatnie
+    text: 'Dla $\alpha = 30^\circ$ punkt $P$ leży na prawo od osi $OY$ i nad osią $OX$: $x > 0$ i $y > 0$. Sinus, cosinus i tangens są dodatnie.'
+    state: { alfa: 30, symetria: false }
+  - title: 'α = 90°: x = 0'
+    text: 'Ramię stoi pionowo, $P = (0, 1)$. Zatem $\sin 90^\circ = 1$, $\cos 90^\circ = 0$, a tangens wymagałby dzielenia $\frac{1}{0}$ – **nie istnieje**.'
+    focus: tangens
+    state: { alfa: 90, symetria: false }
+  - title: Za osią OY x jest ujemne
+    text: 'Dla $\alpha = 130^\circ$ punkt jest nadal nad osią $OX$ ($y > 0$), ale już na lewo od osi $OY$ ($x < 0$). Dlatego $\cos\alpha = x < 0$ i $\operatorname{tg}\alpha = \frac{y}{x} < 0$, a $\sin\alpha = y > 0$.'
+    focus: cosinus
+    state: { alfa: 130, symetria: false }
+  - title: Ramię na osi OX
+    text: 'Dla $180^\circ$ ramię leży na ujemnej półosi $OX$, $P = (-1, 0)$: $\cos 180^\circ = -1$, $\sin 180^\circ = 0$, $\operatorname{tg} 180^\circ = \frac{0}{-1} = 0$. Dla $0^\circ$ jest punkt $(1, 0)$.'
+    state: { alfa: 180, symetria: false }
+  - title: Lustro w osi OY
+    text: 'Kąt $180^\circ - \alpha$ to ramię odbite w osi $OY$: punkt $P^\prime = (-x, y)$. Ta sama wysokość – ten sam sinus; przeciwne $x$ – przeciwny cosinus i tangens.'
+    focus: symetria
+    state: { alfa: 40, symetria: true }
+  - title: Twoja kolej
+    text: 'Przeciągaj $P$ od $0^\circ$ do $180^\circ$. Przy jakim kącie cosinus zmienia znak? Czy sinus kiedykolwiek spada poniżej zera?'
+    state: { alfa: 20, symetria: false }
+parts:
+  - id: punkt
+    name: Punkt P na półokręgu
+    text: 'Koniec ramienia w odległości $1$ od $O$. Przeciągnij go po łuku.'
+  - id: cosinus
+    name: cos α = x
+    text: 'Błękitny odcinek na osi $OX$ od $O$ do rzutu punktu $P$. Na lewo od osi $OY$ jest ujemny – stąd minus przy kątach rozwartych.'
+  - id: sinus
+    name: sin α = y
+    text: 'Wysokość punktu $P$ nad osią $OX$. Dla kątów od $0^\circ$ do $180^\circ$ zawsze $y \ge 0$.'
+  - id: tangens
+    name: tg α = y/x
+    text: 'Iloraz współrzędnych. Dla $90^\circ$ mianownik $x = 0$, więc tangens nie istnieje.'
+  - id: cwiartki
+    name: I i II ćwiartka
+    text: 'W I ćwiartce $x > 0$, $y > 0$; w II ćwiartce $x < 0$, $y > 0$.'
+  - id: symetria
+    name: Kąt 180° − α
+    text: 'Ramię odbite w osi $OY$: $\sin(180^\circ - \alpha) = \sin\alpha$, $\cos(180^\circ - \alpha) = -\cos\alpha$.'
+  - id: gotowe
+    name: Kąty graniczne
+    text: 'Przyciski ustawiają $0^\circ$, $90^\circ$ i $180^\circ$ – ramię leży wtedy na osi.'
+```
 
 ```steps
 title: Podróż wskazówki od 0° do 180°

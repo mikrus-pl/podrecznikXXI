@@ -56,6 +56,61 @@ To właśnie zobaczysz w klasycznym **doświadczeniu z pieprzem na wodzie**: gdy
 
 ### 2. Zamykają tłuszcz w mikroskopijnych kulkach – powstawanie miceli
 
+Najpierw obejrzyj tę „akcję ratunkową” na modelu.
+
+```scene
+model: chemia/cis-tluszcze-i-micele-mydla
+title: 'Jak aniony mydła otaczają kropelkę tłuszczu'
+caption: 'Model umowny: 14 anionów zamiast miliardów, proporcje nie w skali, cząsteczek wody nie narysowano.'
+height: 520
+markers: false
+params: { widok: micela, ca: 0 }
+controls:
+  - id: etap
+    label: Etap
+    type: choice
+    value: 0
+    options: [{ value: 0, label: mydło w wodzie }, { value: 1, label: micela }, { value: 2, label: dwie micele }]
+steps:
+  - title: Mydło rozpuszczone w wodzie
+    text: 'Stearynian sodu rozpadł się na jony. Fioletowe kółka z plusem to kationy $\text{Na}^+$. Każdy anion ma niebieską **głowę** $-\text{COO}^-$ i długi **ogon** węglowodorowy. W środku pływa kropelka tłuszczu.'
+    state: { etap: 0, ca: 0 }
+  - title: Głowa lubi wodę
+    text: 'Głowa ma pełny ładunek ujemny, więc silnie przyciąga dodatnie bieguny cząsteczek wody. Jest **hydrofilowa**.'
+    state: { etap: 0, ca: 0 }
+    focus: glowa
+  - title: Ogon wody unika
+    text: 'Ogon $\text{C}_{17}\text{H}_{35}-$ jest niepolarny, tak jak tłuszcz. Woda go wypycha, a tłuszcz „przyjmuje”. Jest **hydrofobowy**.'
+    state: { etap: 0, ca: 0 }
+    focus: ogon
+  - title: Ogony wbijają się w tłuszcz
+    text: 'Aniony ustawiają się wokół kropelki: ogony do środka, głowy na zewnątrz, ku wodzie. Tak powstaje **micela**.'
+    state: { etap: 1, ca: 0 }
+  - title: Ujemny płaszcz
+    text: 'Cała powierzchnia miceli jest pokryta głowami $-\text{COO}^-$ – ma ładunek ujemny i styka się z wodą jak coś rozpuszczalnego.'
+    state: { etap: 1, ca: 0 }
+    focus: glowa
+  - title: Dlaczego kropelki się nie zlewają
+    text: 'Druga micela ma taki sam ujemny płaszcz. Ładunki jednoimienne **odpychają się**, więc kropelki tłuszczu pozostają osobno – jako emulsja, którą woda spłukuje.'
+    state: { etap: 2, ca: 0 }
+parts:
+  - id: glowa
+    name: Głowa hydrofilowa
+    text: 'Grupa $-\text{COO}^-$ z ładunkiem ujemnym. Zostaje po stronie wody.'
+  - id: ogon
+    name: Ogon hydrofobowy
+    text: 'Łańcuch $\text{C}_{17}\text{H}_{35}-$. Łączy się z tłuszczem oddziaływaniami van der Waalsa.'
+  - id: tluszcz
+    name: Kropelka tłuszczu
+    text: 'Niepolarna, nie miesza się z wodą. W miceli jest zamknięta w środku.'
+  - id: jon-sodu
+    name: Kationy sodu
+    text: 'Pozostają w roztworze – nie biorą udziału w tworzeniu miceli.'
+  - id: bilans
+    name: Bilans anionów
+    text: 'Ile anionów mydła jest wolnych, ile w miceli, a ile w osadzie.'
+```
+
 Gdy woda z mydłem dociera do tłustej plamy, zaczyna się akcja ratunkowa na skalę nanometrów:
 
 ```text
@@ -101,6 +156,57 @@ items:
 ```
 
 ## Dlaczego mydło przegrywa z twardą wodą?
+
+Sprawdź na modelu, co jony wapnia robią z anionami mydła.
+
+```scene
+model: chemia/cis-tluszcze-i-micele-mydla
+title: 'Twarda woda zabiera mydło'
+caption: 'Dodawaj jony wapnia suwakiem. Model umowny: 14 anionów mydła, proporcje nie w skali. Jony magnezu działają tak samo.'
+height: 520
+markers: false
+params: { widok: micela, etap: 1 }
+controls:
+  - { id: ca, label: 'Jony Ca²⁺ w wodzie', type: slider, min: 0, max: 7, step: 1, value: 0 }
+steps:
+  - title: Woda miękka
+    text: 'Bez jonów wapnia wszystkie 14 anionów mydła otacza kropelkę tłuszczu. Płaszcz jest szczelny.'
+    state: { etap: 1, ca: 0 }
+  - title: Jeden jon wapnia
+    text: 'Kation $\text{Ca}^{2+}$ ma ładunek $2+$, więc przyciąga **dwa** aniony mydła naraz. Powstaje obojętna, nierozpuszczalna drobina – opada na dno.'
+    state: { etap: 1, ca: 1 }
+    focus: jon-wapnia
+  - title: Ile mydła zabiorą trzy jony?
+    text: 'Zanim przejdziesz dalej, policz: ile anionów zwiążą trzy jony $\text{Ca}^{2+}$ i ile zostanie w miceli?'
+    state: { etap: 1, ca: 1 }
+  - title: Sprawdź
+    text: 'Trzy jony wiążą $3 \cdot 2 = 6$ anionów, w miceli zostaje 8. W płaszczu kropelki pojawiają się luki.'
+    state: { etap: 1, ca: 3 }
+    focus: bilans
+  - title: Osad zamiast piany
+    text: 'Szarobiały nalot na wannie to właśnie te drobiny: sól wapniowa kwasu tłuszczowego. Mydło, które trafiło do osadu, już nie myje.'
+    state: { etap: 1, ca: 5 }
+    focus: osad
+  - title: Bardzo twarda woda
+    text: 'Siedem jonów wapnia wiąże wszystkie 14 anionów. Kropelka tłuszczu zostaje bez osłony. Dopiero nadmiar mydła – ponad to, co zabrał wapń – zacznie myć.'
+    state: { etap: 1, ca: 7 }
+parts:
+  - id: jon-wapnia
+    name: Jon wapnia
+    text: 'Kation $\text{Ca}^{2+}$ z twardej wody. Jeden wiąże dwa aniony mydła.'
+  - id: osad
+    name: Osad
+    text: 'Stearynian wapnia $(\text{C}_{17}\text{H}_{35}\text{COO})_2\text{Ca}$ – nierozpuszczalny w wodzie.'
+  - id: glowa
+    name: Głowy anionów
+    text: 'Ujemne grupy $-\text{COO}^-$: w miceli zwrócone ku wodzie, w osadzie – ku jonowi wapnia.'
+  - id: tluszcz
+    name: Kropelka tłuszczu
+    text: 'Im mniej anionów zostaje, tym większe luki w jej osłonie.'
+  - id: bilans
+    name: Bilans anionów i równanie
+    text: 'Suma zawsze wynosi 14: część w miceli, część w osadzie.'
+```
 
 Teraz rozwikłamy drugą zagadkę: dlaczego w twardej wodzie mydło prawie się nie pieni i zostawia na wannie trudny do domycia szarobiały nalot?
 
@@ -149,7 +255,7 @@ $$
   Następnie mieszaninę wlewa się do nasyconego roztworu chlorku sodu ($\text{NaCl}$) – zachodzi **wysalanie** (mydło wytrąca się na powierzchni jako biały skrzep, podczas gdy glicerol i nadmiar $\text{NaOH}$ zostają w roztworze). Produkt odsącza się na lejku i przemywa odrobiną zimnej wody.
 
 - **Wariant B – bezpieczny projekt z bazy mydlanej (glicerynowej) i analiza składu INCI:**
-  Zespół analizuje etykietę składników kosmetycznej bazy mydlanej (wyszukując nazwy INCI mydeł, np. *Sodium Stearate* = stearynian sodu, *Sodium Palmate* = palmitynian sodu, *Sodium Cocoate*, *Glycerin* = glicerol), odważa ok. $30\text{ g}$ bazy pokrojonej w kostkę, topi ją łagodnie w zlewce w kąpieli wodnej ($60\text{–}70^\circ\text{C}$), dobiera bezpieczne dodatki (np. $2\text{–}3$ krople olejku zapachowego, szczyptę płatków owsianych lub naturalnego barwnika), wlewa do silikonowej foremki i studzi do zastygnięcia.
+  Zespół analizuje etykietę składników kosmetycznej bazy mydlanej (wyszukując nazwy INCI mydeł, np. *Sodium Stearate* = stearynian sodu, *Sodium Palmitate* = palmitynian sodu, *Sodium Cocoate*, *Glycerin* = glicerol), odważa ok. $30\text{ g}$ bazy pokrojonej w kostkę, topi ją łagodnie w zlewce w kąpieli wodnej ($60\text{–}70^\circ\text{C}$), dobiera bezpieczne dodatki (np. $2\text{–}3$ krople olejku zapachowego, szczyptę płatków owsianych lub naturalnego barwnika), wlewa do silikonowej foremki i studzi do zastygnięcia.
 
 ### Etap II: Samodzielne badanie właściwości otrzymanego mydła
 
@@ -204,9 +310,9 @@ answer: '(a) **Probówka A** ($44\text{ mm}$, klarowna) to **woda destylowana** 
 
 ```reveal
 title: 'Zadanie 2: Przeczytaj etykietę INCI z łazienki'
-prompt: 'Na opakowaniu kostki mydła widnieje początek składu: *Sodium Palmate, Sodium Stearate, Aqua, Glycerin*. (a) Podaj polskie nazwy chemiczne dwóch głównych składników myjących i wskaż, czy jest to mydło twarde, czy miękkie. (b) Wyjaśnij, skąd w kostce mydła naturalnie bierze się *Glycerin* (glicerol) podczas klasycznej produkcji ze zwierzęcego lub roślinnego tłuszczu.'
-hint: 'Angielskie *Sodium* oznacza sód, *Palmate* to sól kwasu palmitynowego, a *Stearate* – sól kwasu stearynowego. Przypomnij sobie równanie reakcji zmydlania tłuszczu.'
-answer: '(a) *Sodium Palmate* to **palmitynian sodu** ($\text{C}_{15}\text{H}_{31}\text{COONa}$), a *Sodium Stearate* to **stearynian sodu** ($\text{C}_{17}\text{H}_{35}\text{COONa}$). Ponieważ są to sole **sodowe**, jest to mydło **twarde** (kostkowe). (b) *Glycerin* (glicerol, $\text{C}_3\text{H}_5(\text{OH})_3$) jest naturalnym drugim produktem reakcji **zmydlania** tłuszczu właściwego za pomocą $\text{NaOH}$ (nawilża skórę, dlatego często pozostawia się go w mydle lub dodatkowo domieszkowuje).'
+prompt: 'Na opakowaniu kostki mydła widnieje początek składu: *Sodium Palmitate, Sodium Stearate, Aqua, Glycerin*. (a) Podaj polskie nazwy chemiczne dwóch głównych składników myjących i wskaż, czy jest to mydło twarde, czy miękkie. (b) Wyjaśnij, skąd w kostce mydła naturalnie bierze się *Glycerin* (glicerol) podczas klasycznej produkcji ze zwierzęcego lub roślinnego tłuszczu.'
+hint: 'Angielskie *Sodium* oznacza sód, *Palmitate* to sól kwasu palmitynowego, a *Stearate* – sól kwasu stearynowego. Przypomnij sobie równanie reakcji zmydlania tłuszczu.'
+answer: '(a) *Sodium Palmitate* to **palmitynian sodu** ($\text{C}_{15}\text{H}_{31}\text{COONa}$), a *Sodium Stearate* to **stearynian sodu** ($\text{C}_{17}\text{H}_{35}\text{COONa}$). Ponieważ są to sole **sodowe**, jest to mydło **twarde** (kostkowe). (b) *Glycerin* (glicerol, $\text{C}_3\text{H}_5(\text{OH})_3$) jest naturalnym drugim produktem reakcji **zmydlania** tłuszczu właściwego za pomocą $\text{NaOH}$ (nawilża skórę, dlatego często pozostawia się go w mydle lub dodatkowo domieszkowuje).'
 ```
 
 ## Sprawdź się

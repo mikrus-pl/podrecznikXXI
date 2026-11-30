@@ -19,6 +19,38 @@ Wyobraź sobie dwie osoby, które wpłacają po $10\,000\text{ zł}$ na $20$ lat
 - **Osoba A (procent prosty):** każdego roku wypłaca wypracowane odsetki ($600\text{ zł}$) i odkłada je do domowej skarbonki. Po $20$ latach ma $10\,000 + 20 \cdot 600 = 22\,000\text{ zł}$ (ciąg arytmetyczny!).
 - **Osoba B (procent składany):** nie rusza odsetek – po każdym roku bank dopisuje je do kapitału (następuje **kapitalizacja odsetek**), więc w kolejnym roku $6\%$ nalicza się również od wcześniejszych odsetek!
 
+```scene
+model: matematyka/wykladnicza-hiperbola-i-ciagi
+title: Procent prosty kontra składany
+caption: 'Błękitne słupki – osoba A (co rok +600 zł), fioletowe – osoba B (co rok · 1,06). Kliknij słupek albo przesuń suwak lat.'
+height: 460
+params: { tryb: ciagi, rodzaj: oba, a1: 10000, r: 600, q: 1.06, ile: 21, od: 0, litera: K, jednostka: zł, nazwy: 'A;B', okres: rok }
+controls:
+  - { id: n, label: 'Lata oszczędzania', type: slider, min: 0, max: 20, step: 1, value: 0 }
+steps:
+  - title: Start – po 10 000 zł
+    text: 'Obie osoby wpłacają $10\,000\text{ zł}$ przy $6\%$ w skali roku. Pierwszy słupek to chwila wpłaty, czyli rok $0$.'
+    focus: wyraz
+    state: { n: 0 }
+  - title: Po roku – remis
+    text: 'Po pierwszym roku obie mają $10\,600\text{ zł}$: odsetki liczone od tych samych $10\,000\text{ zł}$ to $600\text{ zł}$.'
+    focus: wyraz
+    state: { n: 1 }
+  - title: Po 5 latach – B ucieka
+    text: 'Osoba A co rok dostaje te same $600\text{ zł}$ (ciąg arytmetyczny). Osoba B dostaje $6\%$ od coraz większej kwoty – także od dawnych odsetek: $10\,000 \cdot 1{,}06^5 \approx 13\,382{,}26\text{ zł}$.'
+    state: { n: 5 }
+  - title: Po 20 latach
+    text: 'A ma $22\,000\text{ zł}$, a B około $32\,071{,}35\text{ zł}$ – ponad $10\,000\text{ zł}$ więcej, choć obie wpłaciły tyle samo. Na końcu słupki B rosną szybciej, bo każdy jest **razy** $1{,}06$ większy od poprzedniego.'
+    state: { n: 20 }
+parts:
+  - id: wyrazy
+    name: Stan konta w kolejnych latach
+    text: 'Błękitne – procent prosty ($K_n = 10\,000 + 600n$), fioletowe – procent składany ($K_n = 10\,000 \cdot 1{,}06^n$).'
+  - id: wyraz
+    name: Wybrany rok
+    text: 'Kliknij słupek albo przesuń suwak – u góry stan obu kont i różnica.'
+```
+
 Ile uzbiera Osoba B? W każdym roku stan jej konta mnoży się przez $1{,}06$ – to czysty **ciąg geometryczny**! Po $20$ latach na jej koncie leży:
 
 $$
@@ -52,6 +84,55 @@ Częstsza kapitalizacja daje więcej pieniędzy, bo odsetki szybciej zaczynają 
 ## Podatek Belki (19%): najczęstszy błąd i poprawne liczenie zysku netto
 
 W Polsce od odsetek z lokat bankowych i kont oszczędnościowych pobierany jest **podatek od zysków kapitałowych** w wysokości **$19\%$** (potocznie nazywany **podatkiem Belki**).
+
+```scene
+model: matematyka/lokata-i-podatek
+title: Podatek Belki – tylko od odsetek
+caption: 'U góry kapitał i odsetki w prawdziwej skali, niżej odsetki w powiększeniu. Podatek (fioletowy) zabiera 19% samych odsetek – kapitał zostaje nietknięty.'
+height: 460
+params: { tryb: lokata }
+controls:
+  - { id: kapital, label: Kapitał, type: slider, min: 1000, max: 10000, step: 500, value: 10000, unit: zł }
+  - { id: stopa, label: Oprocentowanie w skali roku, type: slider, min: 1, max: 8, step: 0.5, value: 6, unit: "%" }
+  - { id: etap, label: Krok, type: slider, min: 0, max: 4, step: 1, value: 4 }
+steps:
+  - title: 'Kapitał: 10 000 zł'
+    text: 'Wpłacamy $10\,000\text{ zł}$ na rok przy $6\%$ w skali roku. To nasz kapitał – wróci do nas w całości.'
+    focus: kapital
+    state: { kapital: 10000, stopa: 6, etap: 0 }
+  - title: Odsetki brutto
+    text: 'Bank dopisuje $6\%$ kapitału: $0{,}06 \cdot 10\,000 = 600\text{ zł}$. Na tle kapitału to cienki pasek, więc niżej widać go w powiększeniu.'
+    focus: odsetki
+    state: { kapital: 10000, stopa: 6, etap: 1 }
+  - title: Podatek tylko od odsetek
+    text: '$19\%$ z $600\text{ zł}$ to $114\text{ zł}$ – ta część trafia do urzędu skarbowego. Kapitału podatek nie dotyka.'
+    focus: podatek
+    state: { kapital: 10000, stopa: 6, etap: 2 }
+  - title: Odsetki netto
+    text: 'Zostaje $81\%$ odsetek: $600 \cdot 0{,}81 = 486\text{ zł}$, czyli $4{,}86\%$ kapitału – tyle wynosi oprocentowanie po podatku.'
+    focus: netto
+    state: { kapital: 10000, stopa: 6, etap: 3 }
+  - title: Po roku
+    text: '$10\,000 + 486 = 10\,486\text{ zł}$. Przy lokacie na dłużej z kapitalizacją roczną kolejny rok zaczyna się już od $10\,486\text{ zł}$ – stąd mnożnik $1{,}0486$ w każdym roku.'
+    focus: rachunek
+    state: { kapital: 10000, stopa: 6, etap: 4 }
+parts:
+  - id: kapital
+    name: Kapitał
+    text: 'Pieniądze wpłacone na lokatę. Wracają w całości – podatek ich nie dotyczy.'
+  - id: odsetki
+    name: Odsetki brutto
+    text: 'Wynagrodzenie od banku: procent kapitału za dany czas, jeszcze przed podatkiem.'
+  - id: podatek
+    name: Podatek od zysków (19%)
+    text: 'Bank pobiera $19\%$ **samych odsetek** i przekazuje je do urzędu skarbowego.'
+  - id: netto
+    name: Odsetki netto
+    text: 'To, co zostaje: $81\%$ odsetek brutto.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Kolejne kroki: odsetki brutto, podatek, odsetki netto i kwota do wypłaty.'
+```
 
 ```callout
 kind: uwaga

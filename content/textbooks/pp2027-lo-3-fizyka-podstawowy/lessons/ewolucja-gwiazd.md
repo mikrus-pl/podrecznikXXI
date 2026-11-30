@@ -25,6 +25,56 @@ Wyobraź sobie gigantyczną kulę gorącego gazu o masie $330\,000$ razy większ
 
 Dlaczego nie dzieje się ani jedno, ani drugie? Ponieważ wewnątrz gwiazdy trwa nieustanne przeciąganie liny pomiędzy dwiema siłami. **Grawitacja** (ang. *gravity*, siła $F_g$ od ang. *Force*) ciągnie każdą warstwę materii ku środkowi. W odpowiedzi ściskane jądro nagrzewa się do kilkunastu milionów kelwinów i uruchamia **syntezę termojądrową** (ang. *nuclear fusion*), czyli łączenie lekkich jąder atomowych w cięższe.
 
+```scene
+model: fizyka/synteza-jadrowa
+title: 'Dlaczego synteza wymaga milionów kelwinów?'
+caption: 'Model pokazuje dwa izotopy wodoru: deuter i tryt (tę reakcję bada się w ziemskich reaktorach). W gwiazdach łańcuch zaczyna się od zwykłych protonów, ale przeszkoda jest ta sama – odpychanie dodatnich jąder. Próg 100 mln °C jest umowny i ostry, bo model pomija zjawiska kwantowe; skala energii też jest umowna.'
+height: 440
+params: { widok: zderzenie, temperatura: 10 }
+controls:
+  - { id: temperatura, label: Temperatura plazmy, type: slider, min: 1, max: 150, step: 1, value: 10, unit: mln °C }
+steps:
+  - title: Dwa dodatnie jądra
+    text: 'W kurczącej się protogwieździe jądra lecą na siebie coraz szybciej. Oba są dodatnie, więc się **odpychają** – tym mocniej, im są bliżej. Przy $10$ milionach stopni zawracają daleko od siebie.'
+    state: { temperatura: 10 }
+  - title: Górka i dołek
+    text: 'Różowa krzywa to energia odpychania elektrycznego – górka, na którą jądra muszą się wtoczyć. Tuż za szczytem jest głęboki dołek: tam zaczyna działać przyciągające **oddziaływanie silne**, ale tylko wtedy, gdy jądra niemal się stykają.'
+    focus: gorka
+    state: { temperatura: 15 }
+  - title: Temperatura to prędkość jąder
+    text: 'Limonkowa kreska to energia ruchu jąder, proporcjonalna do temperatury. Przy $50$ milionach stopni jądra podchodzą pięć razy bliżej niż przy $10$ milionach. Grawitacja, ściskając jądro gwiazdy, podnosi właśnie tę kreskę.'
+    focus: energia-ruchu
+    state: { temperatura: 50 }
+  - title: Zapłon
+    text: 'Gdy kreska sięga szczytu górki, jądra wpadają do dołka i łączą się w hel, a uwolniona energia staje się energią ruchu produktów – czyli ciepłem gwiazdy. W Słońcu wystarcza kilkanaście milionów kelwinów, bo protonom pomagają efekty kwantowe (tunelowanie przez górkę), których ten model nie pokazuje.'
+    state: { temperatura: 120 }
+  - title: Termostat gwiazdy
+    text: 'Gwiazda się lekko kurczy → jądro się ogrzewa → kreska idzie w górę → więcej zderzeń kończy się syntezą → rośnie ciśnienie i wypycha warstwy z powrotem. Gdy jądro się rozszerzy, stygnie i reakcje zwalniają. Tak utrzymuje się równowaga hydrostatyczna.'
+    state: { temperatura: 100 }
+  - title: 'Twoja kolej: a co z helem?'
+    text: 'Przesuwaj suwak i klikaj **zderz**. Jądro helu ma dwa protony, więc dwa takie jądra odpychają się cztery razy silniej niż dwa jądra wodoru – górka jest wyższa. Jak myślisz, dlaczego hel zapala się dopiero przy ok. $100$ milionach kelwinów, a węgiel (sześć protonów) tylko w gwiazdach masywnych?'
+    state: { temperatura: 60 }
+parts:
+  - id: deuter
+    name: Deuter
+    text: 'Jądro wodoru-2: proton i neutron, ładunek $+e$. W Słońcu powstaje po drodze, z połączenia dwóch protonów.'
+  - id: tryt
+    name: Tryt
+    text: 'Jądro wodoru-3: proton i dwa neutrony, ładunek $+e$. W modelu stoi w miejscu, bo liczy się tylko to, jak szybko jądra zbliżają się do siebie.'
+  - id: gorka
+    name: Energia odpychania
+    text: 'Dwa dodatnie ładunki odpychają się tym silniej, im są bliżej. Wysokość górki rośnie z iloczynem ładunków jąder – dlatego każde kolejne paliwo gwiazdy wymaga wyższej temperatury.'
+  - id: energia-ruchu
+    name: Energia ruchu jąder
+    text: 'Rośnie z temperaturą plazmy. Kulka pokazuje, jak wysoko na górkę jądra zdołały się wspiąć, zanim zawróciły.'
+  - id: dolek
+    name: Dołek oddziaływania silnego
+    text: 'Oddziaływanie silne przyciąga bardzo mocno, ale tylko z bliska. Jądra, które wpadły do dołka, zostają razem i oddają energię.'
+  - id: produkty
+    name: Hel-4 i neutron
+    text: 'Produkty tej reakcji. Ich energia ruchu to energia uwolniona w syntezie – w gwieździe zamienia się w ciepło i promieniowanie.'
+```
+
 W jądrze Słońca w każdej sekundzie około $600$ milionów ton wodoru zamienia się w hel. Masa powstałego jądra helu jest o ułamek procenta mniejsza niż łączna masa czterech protonów, które je utworzyły. Ten drobny ubytek masy $\Delta m$ nie znika – zamienia się w ogromną porcję energii promieniowania zgodnie z najsłynniejszym wzorem Alberta Einsteina:
 
 $$
@@ -32,6 +82,50 @@ E = \Delta m \cdot c^2
 $$
 
 gdzie $E$ to uwolniona energia (ang. *Energy*), $\Delta m$ to ubytek masy (ang. *mass*), a $c \approx 300\,000\text{ km/s}$ to prędkość światła w próżni (z łacińskiego *celeritas* – szybkość). Uwolnione ciepło i lawina fotonów wytwarzają potężne **ciśnienie gazu i promieniowania** (ang. *gas and radiation pressure*, symbol $p$ od *pressure*), które pcha warstwy gwiazdy na zewnątrz.
+
+```scene
+model: fizyka/synteza-jadrowa
+title: 'Ubytek masy na wadze: skąd gwiazda bierze energię?'
+caption: 'Na wadze leżą jądra z reakcji deuteru z trytem; masy podano w jednostkach masy atomowej u. Przechył wagi jest mocno przesadzony – prawdziwa różnica to ułamek procenta. Przeliczenie na mieszkania zakłada zużycie 2500 kWh rocznie.'
+height: 440
+params: { widok: bilans, ubytek: 1 }
+controls:
+  - { id: ubytek, label: Ubytek masy Δm, type: slider, min: 0.1, max: 1, step: 0.1, value: 1, unit: g }
+steps:
+  - title: Te same nukleony przed i po
+    text: 'Po lewej jądra przed syntezą, po prawej – po niej. Policz kulki: po obu stronach są $2$ protony i $3$ neutrony. Żaden nukleon nie zniknął.'
+    state: { ubytek: 1 }
+  - title: A jednak po prawej jest lżej
+    text: 'Lewa strona ma masę $5{,}0301\text{ u}$, prawa $5{,}0113\text{ u}$. Brakuje $\Delta m = 0{,}0188\text{ u}$, czyli ok. $0{,}37\%$. Nukleony związane mocniej mają mniejszą energię, a więc i mniejszą masę. Gdy w Słońcu z czterech protonów powstaje jądro helu, ubywa ok. $0{,}7\%$ masy.'
+    focus: ubytek
+    state: { ubytek: 1 }
+  - title: 'Przelicznik $c^2$'
+    text: 'Ubytek masy zamienia się w energię: $E = \Delta m \cdot c^2$. Dla zaledwie $1\text{ g}$ to $0{,}001\text{ kg} \cdot (3 \cdot 10^8\text{ m/s})^2 = 9 \cdot 10^{13}\text{ J}$ – tyle, ile tysiące mieszkań zużywa przez rok. Czynnik $c^2$ jest ogromny, dlatego wystarcza ułamek procenta masy.'
+    focus: energia
+    state: { ubytek: 1 }
+  - title: Rachunek dla Słońca
+    text: 'Słońce przetwarza ok. $600$ milionów ton wodoru na sekundę. Ubywa z tego $0{,}7\%$, czyli ok. $4$ miliony ton masy **w każdej sekundzie**: $E \approx 4 \cdot 10^9\text{ kg} \cdot 9 \cdot 10^{16}\text{ m}^2/\text{s}^2 \approx 3{,}6 \cdot 10^{26}\text{ J}$. To jest moc promieniowania Słońca.'
+    state: { ubytek: 1 }
+  - title: Twoja kolej
+    text: 'Ustaw suwakiem $\Delta m = 0{,}5\text{ g}$ i przed spojrzeniem na wynik przewidź energię. Potem oszacuj: ile sekund świecenia Słońca odpowiada ubytkowi masy równemu masie Ziemi ($6 \cdot 10^{24}\text{ kg}$)? Ile to lat?'
+    state: { ubytek: 1 }
+parts:
+  - id: substraty
+    name: Jądra przed syntezą
+    text: 'Deuter o masie $2{,}0141\text{ u}$ i tryt o masie $3{,}0160\text{ u}$ – razem $5{,}0301\text{ u}$.'
+  - id: wynik
+    name: Jądra po syntezie
+    text: 'Hel-4 o masie $4{,}0026\text{ u}$ i neutron o masie $1{,}0087\text{ u}$ – razem $5{,}0113\text{ u}$. Te same nukleony, inaczej połączone.'
+  - id: waga
+    name: Waga
+    text: 'Porównuje łączną masę przed reakcją i po niej. Przechył narysowano z dużą przesadą.'
+  - id: ubytek
+    name: Ubytek masy Δm
+    text: 'Różnica mas substratów i produktów. To on – pomnożony przez $c^2$ – jest źródłem energii gwiazd.'
+  - id: energia
+    name: Energia z ubytku masy
+    text: 'Wynik wzoru $E = \Delta m \cdot c^2$ dla ubytku ustawionego suwakiem, także w kilowatogodzinach.'
+```
 
 ```callout
 kind: definicja
@@ -57,7 +151,7 @@ Gdy temperatura w centrum protogwiazdy przekroczy około $10$ milionów kelwinó
 
 W tym miejscu pojawia się jeden z największych paradoksów astrofizyki. Intuicja podpowiada: jeśli jakaś gwiazda ma $10$ razy większą masę niż Słońce, to ma $10$ razy większy bak paliwa, więc powinna świecić $10$ razy dłużej. Rzeczywistość jest dokładnie odwrotna: **im masywniejsza gwiazda, tym krócej żyje**!
 
-Dlaczego tak się dzieje? Ponieważ w ciężkiej gwieździe grawitacja ściska jądro z niewyobrażalnie większą siłą. Aby nie doszło do natychmiastowego zapadnięcia, temperatura w środku musi być znacznie wyższa, a tempo syntezy jądrowej rośnie z temperaturą lawinowo. Moc promieniowania gwiazdy ciągu głównego – zwana przez astronomów **jasnością absolutną** (symbol $L$ od ang. *Luminosity*) – zależy od jej masy $M$ (od ang. *Mass*) w przybliżeniu według zależności potęgowej:
+Dlaczego tak się dzieje? Ponieważ w ciężkiej gwieździe grawitacja ściska jądro z niewyobrażalnie większą siłą. Aby nie doszło do natychmiastowego zapadnięcia, temperatura w środku musi być znacznie wyższa, a tempo syntezy jądrowej rośnie z temperaturą lawinowo. **Moc promieniowania** gwiazdy ciągu głównego – energia wysyłana przez nią w każdej sekundzie (symbol $L$ od ang. *Luminosity*) – zależy od jej masy $M$ (od ang. *Mass*) w przybliżeniu według zależności potęgowej:
 
 $$
 \frac{L}{L_\odot} \approx \left(\frac{M}{M_\odot}\right)^{3{,}5}
@@ -68,6 +162,51 @@ Symbol $\odot$ oznacza Słońce ($M_\odot$ to jedna masa Słońca, a $L_\odot$ t
 ## Dwie wielkie drogi śmierci gwiazd
 
 Prędzej czy później wodór w jądrze każdej gwiazdy się kończy. Termojądrowy piec przygasa, ciśnienie spada i grawitacja znów przejmuje kontrolę, ściskając jądro. To, co wydarzy się dalej, zależy niemal wyłącznie od jednego parametru – **masy początkowej gwiazdy**. Granicą rozdzielającą dwa zupełnie różne scenariusze jest masa około $8\,M_\odot$.
+
+Zanim prześledzisz obie ścieżki krok po kroku, zobacz gwiazdy na różnych etapach życia na zimowym niebie.
+
+```scene
+model: fizyka/nocne-niebo
+title: 'Etapy życia gwiazd na zimowym niebie'
+caption: 'Niebo nad Polską, widok na południe, 15 stycznia o 22:00. Położenia i jasności jasnych gwiazd są prawdziwe, barwy oddano w przybliżeniu. Słabe gwiazdy tła rozmieszczono umownie.'
+height: 460
+params: { tryb: kompas, widok: poludnie, pora: zima }
+controls:
+  - { id: nazwy, label: Linie i nazwy gwiazdozbiorów, type: toggle, value: true }
+  - { id: pomoc, label: Linie prowadzące, type: toggle, value: false }
+steps:
+  - title: Orion i Syriusz
+    text: 'Wszystkie te punkty wyglądają podobnie, ale to gwiazdy o różnych masach i w różnym wieku. Trzy z nich pokazują trzy rozdziały tej lekcji: **Syriusz**, **Betelgeza** i **Rigel**.'
+    state: { nazwy: true, pomoc: false, luna: 0 }
+  - title: 'Syriusz: ciąg główny'
+    text: 'Najjaśniejsza gwiazda nocnego nieba ma masę ok. $2\,M_\odot$ i tak jak Słońce spokojnie zamienia wodór w hel. Krąży wokół niej niewidoczny gołym okiem towarzysz, Syriusz B – **biały karzeł**: masa zbliżona do Słońca ściśnięta do rozmiarów Ziemi. Tak wygląda koniec ścieżki 1.'
+    focus: syriusz
+    state: { nazwy: true, pomoc: true, luna: 0 }
+  - title: 'Betelgeza: czerwony nadolbrzym'
+    text: 'Gwiazda w lewym górnym rogu Oriona ma pomarańczowy odcień. To gwiazda o masie kilkunastu $M_\odot$, która zużyła wodór w jądrze i rozdęła się setki razy. Jej powierzchnia ostygła do ok. $3500\text{ K}$ – stąd barwa. Czeka ją wybuch supernowej: koniec ścieżki 2.'
+    focus: orion
+    state: { nazwy: true, pomoc: false, luna: 0 }
+  - title: 'Rigel: masywna i gorąca'
+    text: 'Gwiazda w prawym dolnym rogu Oriona świeci niebieskawo: powierzchnia Rigla ma ok. $12\,000\text{ K}$. To też gwiazda masywna, o mocy promieniowania dziesiątki tysięcy razy większej niż Słońce. Takie gwiazdy żyją zaledwie miliony lat – wszystkie, które dziś widzisz, są kosmicznie młode.'
+    focus: orion
+    state: { nazwy: true, pomoc: false, luna: 0 }
+  - title: Gdzie rodzą się nowe gwiazdy?
+    text: 'Poniżej trzech gwiazd Pasa Oriona leży Mgławica Oriona – obłok gazu i pyłu, w którym właśnie powstają gwiazdy (scena jej nie rysuje; pod ciemnym niebem widać ją jako mglistą plamkę). Materię do takich obłoków dostarczyły wcześniejsze pokolenia gwiazd.'
+    state: { nazwy: true, pomoc: true, luna: 0 }
+  - title: 'Twoja kolej: ile pożyje Syriusz?'
+    text: 'Skorzystaj ze wzoru $\frac{L}{L_\odot} \approx \left(\frac{M}{M_\odot}\right)^{3{,}5}$ dla $M = 2\,M_\odot$ i oszacuj czas życia Syriusza na ciągu głównym, jeśli Słońce ma na to $10$ miliardów lat. Kliknij też **obracaj niebo** i sprawdź, w którą stronę wędruje Orion w ciągu nocy.'
+    state: { nazwy: true, pomoc: false, luna: 0 }
+parts:
+  - id: orion
+    name: Orion
+    text: 'Gwiazdozbiór z dwiema masywnymi gwiazdami u kresu życia: pomarańczową Betelgezą (czerwony nadolbrzym) i niebieskawym Riglem. Barwa gwiazdy zdradza temperaturę jej powierzchni.'
+  - id: syriusz
+    name: Syriusz
+    text: 'Gwiazda ciągu głównego o masie ok. $2\,M_\odot$, odległa o niecałe 9 lat świetlnych. Jej towarzysz, Syriusz B, to jeden z najbliższych białych karłów.'
+  - id: droga-mleczna
+    name: Droga Mleczna
+    text: 'Dysk naszej Galaktyki widziany od środka. W jego obłokach gazu i pyłu rodzą się kolejne pokolenia gwiazd.'
+```
 
 ```steps
 title: Ścieżka 1 – gwiazdy o małej i średniej masie (jak Słońce, do ok. 8 mas Słońca)

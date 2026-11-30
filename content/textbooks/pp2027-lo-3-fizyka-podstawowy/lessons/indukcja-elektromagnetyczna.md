@@ -86,6 +86,59 @@ Zwróć też uwagę na sam wzór $\Phi = B \cdot S \cdot \cos\alpha$: strumień 
 
 Dobrze, wzór działa, ale zapytajmy głębiej: **co TAK NAPRAWDĘ popycha elektrony swobodne wewnątrz miedzianego drutu?** Miedź to przecież sieć jonów z morzem swobodnych elektronów. Same z siebie nie ruszają się w jednym kierunku bez przyczyny – musi na nie zadziałać siła!
 
+Zacznij od obrazu: cewka stoi nieruchomo, baterii nie ma, a elektrony w drucie i tak ruszają.
+
+```scene
+model: fizyka/magnes-i-cewka
+title: Co popycha elektrony w nieruchomej cewce?
+caption: 'Cewka jest połączona z żaróweczką i wskaźnikiem prądu – bez baterii. Żółte strzałki to wirowe pole elektryczne wokół środkowego zwoju. Elektrony są w modelu ogromne i szybkie, a opór i samoindukcję cewki pominięto.'
+height: 440
+controls:
+  - { id: pokaz-pole, label: Wirowe pole elektryczne, type: toggle, value: false }
+  - { id: ruch, label: Magnes sam się rusza, type: toggle, value: false }
+  - { id: tempo, label: Tempo ruchu, type: slider, min: 0.2, max: 2, step: 0.1, value: 1 }
+steps:
+  - title: Drut stoi, magnes stoi
+    text: 'Magnes leży nieruchomo w cewce. Elektrony w zwojach nie płyną w żadną stronę: w obwodzie nie ma baterii i nic nie działa na nie siłą wzdłuż drutu. Wskazówka stoi na zerze, choć pole magnetyczne w cewce jest teraz najsilniejsze.'
+    focus: elektrony
+    state: { scenka: w-srodku, ruch: false, biegun: n, pokaz-pole: false }
+  - title: Magnes rusza, drut dalej stoi
+    text: 'Magnes wyjeżdża z cewki. Drut nadal się nie porusza – a elektrony w całym obwodzie ruszają jednocześnie w jedną stronę i żaróweczka błyska. Coś musi działać na nie siłą wzdłuż drutu.'
+    state: { scenka: wysun, ruch: false, biegun: n, pokaz-pole: false }
+  - title: Wirowe pole elektryczne
+    text: 'Włączamy żółte strzałki. Pole magnetyczne w cewce się zmienia i to wystarcza, żeby wokół powstało **pole elektryczne** o liniach zamkniętych w pętlę – takich jak zwoje. Elektrony są ujemne, więc suną **przeciwnie** do strzałek.'
+    camera: [4.5, 2.2, 3.5]
+    target: [0.15, 0.8, 0.15]
+    state: { scenka: wysun, ruch: false, biegun: n, pokaz-pole: true }
+  - title: 'Strumień rośnie, strumień maleje'
+    text: 'Magnes jeździ tam i z powrotem. Gdy się zbliża, strumień w cewce rośnie i strzałki krążą w jedną stronę; gdy się oddala, strumień maleje i strzałki zawracają. W chwili zawracania magnesu, kiedy przez moment stoi, strzałki znikają.'
+    camera: [4.5, 2.2, 3.5]
+    target: [0.15, 0.8, 0.15]
+    state: { scenka: tam-i-z-powrotem, ruch: false, tempo: 0.8, biegun: n, pokaz-pole: true }
+  - title: Twoja kolej
+    text: 'Złap magnes i przesuwaj go samodzielnie. Zatrzymaj go w dowolnym miejscu: pole magnetyczne w cewce jest wtedy stałe i żółte strzałki gasną. Wirowe pole elektryczne istnieje tylko wtedy, gdy pole magnetyczne **zmienia się w czasie**.'
+    state: { scenka: swobodnie, ruch: false, biegun: n, pokaz-pole: true }
+parts:
+  - id: cewka
+    name: Cewka
+    text: 'Kilkanaście zwojów miedzianego drutu połączonych szeregowo. Stoi nieruchomo – elektrony nie jadą razem z drutem przez pole magnetyczne, więc nie wprawia ich w ruch siła Lorentza.'
+  - id: magnes
+    name: Magnes
+    text: 'Magnes sztabkowy; fioletowe linie to jego pole magnetyczne, które jedzie razem z nim. Możesz go przeciągać wzdłuż prowadnicy.'
+  - id: elektrony
+    name: Elektrony
+    text: 'Swobodne elektrony w drucie. Płyną tylko wtedy, gdy działa na nie pole elektryczne – tutaj jedynym jego źródłem jest zmiana pola magnetycznego.'
+  - id: pole-e
+    name: Wirowe pole elektryczne
+    text: 'Powstaje wokół zmieniającego się strumienia magnetycznego. Jego linie są zamkniętymi pętlami – inaczej niż linie pola elektrostatycznego, które zaczynają się i kończą na ładunkach.'
+  - id: zarowka
+    name: Żaróweczka
+    text: 'Świeci tym jaśniej, im większy prąd indukcyjny płynie w obwodzie.'
+  - id: wskaznik
+    name: Wskaźnik prądu
+    text: 'Miernik z zerem pośrodku skali: pokazuje wartość i kierunek prądu indukcyjnego.'
+```
+
 Okazuje się, że w zależności od tego, co się porusza, widzimy dwa piękne oblicza tej samej fizyki:
 
 1. **Gdy poruszasz drutem w stałym polu magnetycznym (np. przesuwasz metalowy pręt między biegunami magnesu):**
@@ -114,6 +167,63 @@ Prześledźmy klasyczne doświadczenie Faradaya, które można wykonać w szkoln
                                         +-----( G )----+
                                           galwanometr
                                        (zero na srodku!)
+```
+
+Najpierw wykonaj to doświadczenie w scenie, a potem porównaj swoje obserwacje z opisem pięciu prób.
+
+```scene
+model: fizyka/magnes-i-cewka
+title: 'Doświadczenie Faradaya: magnes, zwojnica, galwanometr'
+caption: 'Zwojnica jest połączona ze wskaźnikiem o zerze pośrodku skali (galwanometrem) i z żaróweczką – baterii w obwodzie nie ma. Magnes przesuwasz wzdłuż prowadnicy palcem albo myszą. Wychylenie wskazówki jest liczone z rzeczywistej szybkości zmian strumienia.'
+height: 440
+controls:
+  - id: biegun
+    label: Biegun zwrócony do zwojnicy
+    type: choice
+    value: n
+    options:
+      - { value: n, label: N }
+      - { value: s, label: S }
+  - { id: ruch, label: Magnes sam się rusza, type: toggle, value: false }
+  - { id: tempo, label: Tempo ruchu, type: slider, min: 0.2, max: 2, step: 0.1, value: 1 }
+steps:
+  - title: Magnes obok zwojnicy
+    text: 'Magnes leży tuż przed zwojnicą, biegunem N w jej stronę. Jego pole przenika zwoje, więc strumień $\Phi$ przez zwojnicę nie jest zerem. Mimo to wskazówka stoi na zerze, a żaróweczka jest ciemna – tak wyglądało dziesięć lat prób Faradaya.'
+    state: { scenka: obok, ruch: false, biegun: n, pokaz-pole: false }
+  - title: Wsuwamy biegun N
+    text: 'Magnes wjeżdża do zwojnicy. Strumień rośnie i **w czasie ruchu** wskazówka się wychyla, a żaróweczka błyska. Zapamiętaj, w którą stronę poszła wskazówka. Gdy magnes staje, wskazówka wraca – pokaz powtarza się co kilka sekund.'
+    state: { scenka: wsun, ruch: false, biegun: n, pokaz-pole: false }
+  - title: Wysuwamy biegun N
+    text: 'Teraz magnes wyjeżdża. Strumień maleje, więc $\Delta\Phi$ ma przeciwny znak niż przy wsuwaniu. Porównaj kierunek wychylenia wskazówki z poprzednim krokiem.'
+    state: { scenka: wysun, ruch: false, biegun: n, pokaz-pole: false }
+  - title: Powoli
+    text: 'Magnes jeździ tam i z powrotem w wolnym tempie. Ta sama zmiana strumienia $\lvert \Delta\Phi \rvert$ rozkłada się na długi czas $\Delta t$, więc ułamek $\frac{\lvert \Delta\Phi \rvert}{\Delta t}$ jest mały: wskazówka wychyla się słabo, a żaróweczka ledwie świeci.'
+    state: { scenka: tam-i-z-powrotem, ruch: false, tempo: 0.4, biegun: n, pokaz-pole: false }
+  - title: Szybko
+    text: 'Ten sam ruch, ale w pięć razy krótszym czasie. Zmiana strumienia jest taka sama, $\Delta t$ pięć razy mniejsze – napięcie indukcyjne jest pięć razy większe. Wskazówka wychyla się znacznie mocniej, a żaróweczka świeci wyraźnie jaśniej.'
+    state: { scenka: tam-i-z-powrotem, ruch: false, tempo: 2, biegun: n, pokaz-pole: false }
+  - title: Odwracamy magnes
+    text: 'Do zwojnicy wjeżdża biegun **S**. Linie pola przechodzą teraz przez zwoje w przeciwną stronę, więc ten sam ruch daje zmianę strumienia o przeciwnym znaku. Porównaj wychylenie wskazówki z krokiem „Wsuwamy biegun N”.'
+    state: { scenka: wsun, ruch: false, biegun: s, pokaz-pole: false }
+  - title: Twoja kolej
+    text: 'Przesuwaj magnes samodzielnie: raz powoli, raz gwałtownie, potem zatrzymaj go w środku zwojnicy. Sprawdź każdą z pięciu prób opisanych niżej – i to, kiedy wskazówka stoi na zerze, choć magnes jest tuż przy zwojach.'
+    state: { scenka: swobodnie, ruch: false, biegun: n, pokaz-pole: false }
+parts:
+  - id: cewka
+    name: Zwojnica
+    text: 'Kilkanaście zwojów połączonych szeregowo. W każdym indukuje się napięcie, a napięcia zwojów się dodają – stąd czynnik $N$ w prawie Faradaya.'
+  - id: magnes
+    name: Magnes sztabkowy
+    text: 'Źródło strumienia magnetycznego przez zwojnicę. Fioletowe linie to jego pole; im bliżej zwojów, tym więcej linii je przenika.'
+  - id: wskaznik
+    name: Galwanometr
+    text: 'Czuły wskaźnik prądu z zerem pośrodku. Wychylenie jest proporcjonalne do napięcia indukcyjnego, a jego strona mówi o kierunku prądu.'
+  - id: zarowka
+    name: Żaróweczka
+    text: 'Jej jasność rośnie z kwadratem napięcia indukcyjnego. Energia światła pochodzi z pracy wykonanej przy przesuwaniu magnesu.'
+  - id: elektrony
+    name: Elektrony w obwodzie
+    text: 'Gdy strumień się zmienia, ruszają jednocześnie w całym obwodzie; przy odwrotnej zmianie strumienia płyną w przeciwną stronę.'
 ```
 
 ```steps
@@ -192,7 +302,7 @@ Magnes jest jednocześnie wypychany od dołu i trzymany od góry! Siła hamując
 
 ### Gdzie spotykasz indukcję i prądy wirowe na co dzień?
 
-- **Hamulce wiroprądowe** (ang. *eddy-current brakes*) – stosuje się je w wagonikach kolejek górskich (*roller coasters*) oraz w pociągach dużych prędkości (np. TGV, ICE). Między magnesami przesuwa się metalowa płyta (lub odwrotnie). Powstające prądy wirowe hamują pojazd płynnie, bez dotykania i bez żadnego zużywania klocków hamulcowych – a co najważniejsze, działają nawet podczas awarii zasilania!
+- **Hamulce wiroprądowe** (ang. *eddy-current brakes*) – stosuje się je w wagonikach kolejek górskich (*roller coasters*) oraz w pociągach dużych prędkości (np. TGV, ICE). Między magnesami przesuwa się metalowa płyta (lub odwrotnie). Powstające prądy wirowe hamują pojazd płynnie, bez dotykania i bez żadnego zużywania klocków hamulcowych – a jeśli pole wytwarzają magnesy trwałe (jak w kolejkach górskich), działają nawet podczas awarii zasilania!
 - **Kuchenka indukcyjna** (ang. *induction cooktop*) – pod gładką płytą szklano-ceramiczną ukryta jest płaska miedziana cewka. Płynie przez nią szybko zmienny prąd (o częstotliwości kilkudziesięciu tysięcy herców), wytwarzający silne, szybko zmienne pole magnetyczne. Przenika ono bez przeszkód przez szklaną płytę (szkło jest izolatorem, więc samo nie ma w sobie prądów wirowych i pozostaje chłodne!), a następnie wnika w **stalowe dno garnka**. Tam indukuje potężne prądy wirowe, które błyskawicznie rozgrzewają sam garnek od środka! Dlatego kuchenka indukcyjna jest tak szybka i oszczędna – i dlatego wymaga garnków z ferromagnetycznym dnem (szkło jest izolatorem, a czyste aluminium ma zbyt mały opór i nie jest ferromagnetyczne, więc elektronika kuchenki nie załącza pod nim grzania).
 - **Ładowarka bezprzewodowa** (ang. *wireless charger*, standard Qi) i płatności zbliżeniowe (NFC) – w podstawce ładowarki siedzi cewka nadawcza ze zmiennym prądem. Jej zmienne pole magnetyczne przenika przez plastikową lub szklaną obudowę smartfona i trafia w cienką cewkę odbiorczą pod tylną klapką telefonu, indukując w niej napięcie ładujące baterię. Bez żadnego kabla i bez gniazda!
 - **Gitara elektryczna** – pod każdą struną znajduje się cewka nawinięta na mały magnes (*pickup*). Gdy szarpiesz stalową strunę, drga ona tuż nad magnesem, co cyklicznie zmienia strumień magnetyczny przechodzący przez cewkę. Powstaje słaby sygnał elektryczny o dokładnie takiej samej częstotliwości jak drgania struny – wzmacniacz powiększa go i wysyła na głośnik!

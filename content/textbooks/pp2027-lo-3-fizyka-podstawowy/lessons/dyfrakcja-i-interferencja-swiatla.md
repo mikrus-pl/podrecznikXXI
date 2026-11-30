@@ -51,6 +51,61 @@ text: '**Dyfrakcja** to zjawisko uginania się fali na przeszkodach oraz przy pr
 
 Dyfrakcja sprawia, że za każdą z dwóch wąskich szczelin w doświadczeniu Thomasa Younga (*Young's double-slit experiment*) fala świetlna rozchodzi się półkoliście na boki. Ponieważ szczeliny leżą bardzo blisko siebie, dwie rozchodzące się fale nakładają się na siebie w przestrzeni przed ekranem.
 
+```scene
+model: fizyka/polaryzacja-i-interferencja
+title: 'Doświadczenie Younga: różnica dróg decyduje o jasności'
+caption: 'Widok z góry. Rysunek jest schematem: szczeliny dzieli ułamek milimetra, a ekran stoi 2 m dalej. Położenia prążków na ekranie (w zakresie od −16 do 16 mm) są policzone z modelu. Punkt P przesuwasz suwakiem albo kliknięciem w ekran.'
+height: 480
+markers: false
+params: { tryb: young }
+controls:
+  - { id: punkt, label: Położenie punktu P na ekranie, type: slider, min: -16, max: 16, step: 0.5, value: 0, unit: mm }
+  - { id: lambda, label: 'Długość fali λ', type: slider, min: 400, max: 700, step: 10, value: 600, unit: nm }
+  - { id: rozstaw, label: Odległość szczelin d, type: slider, min: 0.1, max: 0.5, step: 0.05, value: 0.2, unit: mm }
+  - { id: jedna, label: Zasłoń jedną szczelinę, type: toggle, value: false }
+steps:
+  - title: Środek ekranu
+    text: 'Z obu szczelin do środka ekranu jest tak samo daleko: $\Delta r = 0$. Grzbiety obu fal docierają tam jednocześnie i sumują się – na dole widzisz falę o dwa razy większej amplitudzie. To **jasny prążek** środkowy.'
+    state: { punkt: 0, lambda: 600, rozstaw: 0.2, jedna: false }
+  - title: 'Trzy milimetry wyżej: ciemno'
+    text: 'Do tego punktu fala z dolnej szczeliny ma dalej o $300\text{ nm}$, czyli o pół długości fali. Jej grzbiet trafia na dolinę fali z górnej szczeliny. Wychylenia znoszą się w każdej chwili – suma jest płaska. To **ciemny prążek**.'
+    state: { punkt: 3, lambda: 600, rozstaw: 0.2, jedna: false }
+  - title: 'Sześć milimetrów: znów jasno'
+    text: 'Tu różnica dróg wynosi $600\text{ nm} = 1 \cdot \lambda$. Druga fala spóźnia się o cały okres, więc grzbiet znów trafia na grzbiet. Jasne prążki leżą tam, gdzie $\Delta r = k\lambda$.'
+    state: { punkt: 6, lambda: 600, rozstaw: 0.2, jedna: false }
+  - title: Zasłaniamy jedną szczelinę
+    text: 'Wróć do ciemnego miejsca i zasłoń jedną szczelinę. Dociera tam teraz tylko jedna fala i nie ma jej co wygasić – w ciemnym dotąd punkcie robi się **jaśniej**, choć światła jest mniej. Prążki znikają.'
+    state: { punkt: 3, lambda: 600, rozstaw: 0.2, jedna: true }
+  - title: Krótsza fala, gęstsze prążki
+    text: 'Światło niebieskie ma krótszą falę, więc różnica dróg równa $\lambda$ pojawia się bliżej środka ekranu. Prążki zagęszczają się: ich odstęp jest proporcjonalny do $\lambda$.'
+    state: { punkt: 0, lambda: 450, rozstaw: 0.2, jedna: false }
+  - title: Szczeliny dalej od siebie
+    text: 'Gdy szczeliny są dwa razy dalej od siebie, różnica dróg rośnie dwa razy szybciej przy przesuwaniu punktu P. Prążki leżą dwa razy gęściej.'
+    state: { punkt: 0, lambda: 600, rozstaw: 0.4, jedna: false }
+  - title: Twoja kolej
+    text: 'Ustaw światło czerwone ($700\text{ nm}$) i szczeliny odległe o $0{,}1\text{ mm}$. Znajdź punkt P, w którym $\Delta r = 0{,}5\lambda$. Ile milimetrów od środka leży pierwszy ciemny prążek?'
+    state: { punkt: 0, lambda: 700, rozstaw: 0.1, jedna: false }
+parts:
+  - id: zrodlo-swiatla
+    name: Laser
+    text: 'Jedno źródło światła o jednej długości fali. Dzięki temu fale wychodzące z obu szczelin są spójne.'
+  - id: szczeliny
+    name: Dwie szczeliny
+    text: 'Każda szczelina ugina światło i staje się źródłem fali rozchodzącej się na boki. Obie fale nakładają się przed ekranem.'
+  - id: punkt-p
+    name: 'Drogi do punktu P'
+    text: 'Odcinki $r_1$ i $r_2$ od szczelin do punktu ekranu. Liczy się ich różnica $\Delta r$.'
+  - id: prazki
+    name: Ekran z prążkami
+    text: 'Jasne i ciemne prążki. Szara krzywa obok pokazuje natężenie światła w każdym miejscu ekranu.'
+  - id: roznica-drog
+    name: Różnica dróg
+    text: 'Różnica dróg w nanometrach i w długościach fali. Całkowita liczba $\lambda$ daje wzmocnienie, połówkowa – wygaszenie.'
+  - id: fale
+    name: Dodawanie fal
+    text: 'Wychylenia dwóch fal docierających do punktu P i ich suma. Przesunięcie drugiej fali wynika z różnicy dróg.'
+```
+
 Co dzieje się w każdym punkcie ekranu, do którego docierają jednocześnie dwie fale? Zgodnie z **zasadą superpozycji** (*superposition principle*) w każdej chwili ich wychylenia – w przypadku światła wektory pola elektrycznego $\vec{E}_1$ i $\vec{E}_2$ – po prostu się dodają. I tutaj dzieje się magia, której nie potrafią kulki bilardowe, lecz potrafią fale:
 
 ```text
@@ -115,7 +170,7 @@ steps:
   - title: 'Doświadczenie 2: Płyta CD i DVD jako siatka dyfrakcyjna'
     text: 'Oświetl czystą powierzchnię zapisu płyty CD białym światłem z latarki smartfona, a następnie porównaj ten obraz z płytą DVD. Na obu płytach zobaczysz jaskrawe tęczowe pasma, ale na DVD barwy są wyraźnie szerzej rozciągnięte! Dzieje się tak, ponieważ ścieżki na DVD leżą znacznie gęściej ($d_{\text{DVD}} \approx 0{,}74\text{ }\mu\text{m}$) niż na CD ($d_{\text{CD}} \approx 1{,}6\text{ }\mu\text{m}$).'
   - title: 'Doświadczenie 3: Pojedynczy włos w wiązce lasera'
-    text: 'Rozepnij pojedynczy włos na tekturowej ramce i ustaw go pionowo w poprzek wiązki szkolnego lasera skierowanego na odległą matową ścianę. Zamiast jednego cienkiego cienia włosa zobaczysz szeroki, poziomy pas złożony z jasnych i ciemnych prążków! Światło ugięło się po obu stronach włosa i zinterferowało za nim jak za dwiema szczelinami.'
+    text: 'Rozepnij pojedynczy włos na tekturowej ramce i ustaw go pionowo w poprzek wiązki szkolnego lasera skierowanego na odległą matową ścianę. Zamiast jednego cienkiego cienia włosa zobaczysz szeroki, poziomy pas złożony z jasnych i ciemnych prążków! Światło ugięło się na krawędziach włosa, a prążki wyglądają tak samo jak za pojedynczą szczeliną o szerokości włosa (to tzw. zasada Babineta).'
   - title: 'Doświadczenie 4: Bańka mydlana przed pęknięciem'
     text: 'Wytwórz dużą bańkę mydlaną w jasnym pomieszczeniu i obserwuj jej ściankę przez kilkanaście sekund. Zobaczysz wędrujące barwne pasy (zieleniejące, różowe, złote), a na samej górze bańki – tuż przed pęknięciem – pojawi się niemal niewidzialna, ciemna plama. Tam błonka ścieńczyła się do ułamka długości fali światła i fale odbite od obu jej stron wygaszają się (przy odbiciu od zewnętrznej granicy powietrze–woda faza fali odwraca się o pół okresu, więc dla niemal zerowej grubości błonki obie fale dokładnie się znoszą!).'
 done: 'Obserwacje gotowe – czas je wyjaśnić!'

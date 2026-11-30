@@ -50,6 +50,69 @@ Im **dłuższy łańcuch węglowy** (większa masa cząsteczkowa i powierzchnia 
                       +-------------------------+
 ```
 
+Zobacz to na modelu kolumny – na trzech węglowodorach z przykładu z rzepem.
+
+```scene
+model: chemia/wieza-destylacyjna-i-spalanie
+title: 'Kolumna rektyfikacyjna: każdy węglowodór skrapla się na swojej wysokości'
+caption: 'Przesuń suwak temperatury wrzenia albo kliknij „Podgrzej ropę”. Model: temperatura w kolumnie spada równomiernie od 350 °C przy dnie do 40 °C na szczycie; granice frakcji są przybliżone i nieco prostsze niż na schemacie powyżej (tam zakresy sąsiednich frakcji się nakładają).'
+height: 460
+params: { widok: wieza }
+controls:
+  - { id: twrz, label: Temperatura wrzenia składnika, type: slider, min: -45, max: 450, step: 1, value: 126, unit: "°C" }
+steps:
+  - title: Gorąco na dole, chłodniej u góry
+    text: 'Piec podgrzewa ropę, pary wchodzą do dołu kolumny i wędrują w górę. Im wyżej, tym niższa temperatura.'
+    state: { twrz: 126, skladnik: false }
+    focus: termometr
+  - title: Oktan z benzyny
+    text: 'Oktan $\text{C}_8\text{H}_{18}$ wrze w $126^\circ\text{C}$. Jako para mija gorące półki i skrapla się dopiero tam, gdzie jest chłodniej niż $126^\circ\text{C}$ – na półce benzyn.'
+    state: { twrz: 126, skladnik: true }
+    focus: skladnik
+  - title: Gdzie zatrzyma się heksadekan?
+    text: 'Heksadekan $\text{C}_{16}\text{H}_{34}$ ma dwa razy dłuższy łańcuch i wrze w $287^\circ\text{C}$. Wyżej czy niżej niż oktan? Odpowiedz, zanim przejdziesz dalej.'
+    state: { twrz: 126, skladnik: true }
+  - title: Sprawdź
+    text: 'Niżej: długi łańcuch mocniej trzyma się sąsiadów, więc skrapla się już w gorącej części kolumny – z olejami napędowymi.'
+    state: { twrz: 287, skladnik: true }
+    focus: oleje
+  - title: Propan ucieka szczytem
+    text: 'Propan $\text{C}_3\text{H}_8$ wrze w $-42^\circ\text{C}$. W całej kolumnie jest dla niego za ciepło, więc opuszcza ją jako gaz – stąd bierze się LPG.'
+    state: { twrz: -42, skladnik: true }
+    focus: gaz
+  - title: Cała ropa naraz
+    text: 'Kliknij **Podgrzej ropę** i zobacz, jak mieszanina rozdziela się na frakcje. Większa kropka to cięższy składnik.'
+    state: { twrz: 126, skladnik: false }
+parts:
+  - id: piec
+    name: Piec
+    text: 'Podgrzewa ropę do ok. $380\text{–}400^\circ\text{C}$.'
+  - id: kolumna
+    name: Kolumna
+    text: 'Wysoka wieża z półkami. Temperatura spada od dołu ku górze.'
+  - id: termometr
+    name: Temperatura w kolumnie
+    text: 'Najgoręcej przy dnie, najchłodniej na szczycie.'
+  - id: gaz
+    name: Gazy rafineryjne
+    text: 'Najkrótsze łańcuchy (C1–C4). Źródło LPG.'
+  - id: benzyny
+    name: Benzyny
+    text: 'Łańcuchy ok. C5–C12 – paliwo silników iskrowych.'
+  - id: nafty
+    name: Nafty
+    text: 'Paliwo lotnicze.'
+  - id: oleje
+    name: Oleje napędowe
+    text: 'Dłuższe łańcuchy (ok. C12–C20) – paliwo silników Diesla.'
+  - id: mazut
+    name: Pozostałość (mazut)
+    text: 'Najdłuższe cząsteczki, które w tej temperaturze nie odparowują. Surowiec na oleje smarowe i asfalt.'
+  - id: skladnik
+    name: Wybrany składnik
+    text: 'Limonkowa kropka pokazuje, na jakiej wysokości skropli się węglowodór o ustawionej temperaturze wrzenia.'
+```
+
 Podgrzana do ok. $380\text{–}400^\circ\text{C}$ ropa wpada na dół kolumny w postaci gorących par i ciężkiej cieczy. Pary wędrują w górę przez półki, w miarę jak temperatura spada. Gdy dana grupa węglowodorów dotrze na piętro chłodniejsze od swojej temperatury wrzenia, **skrapla się** i spływa osobną rurą do zbiornika! Najcięższe frakcje w ogóle nie odparowują i zostają na samym dole (asfalt), a najlżejsze gazy (propan, butan) nie skraplają się aż do samego szczytu.
 
 ## Co trafia do baku? Porównanie LPG, benzyny i oleju napędowego

@@ -54,6 +54,67 @@ Spójrz na **propan-1-ol** zapisany wszystkimi czterema sposobami, których wyma
                             /    \/                  tlen i wodor przy tlenie PISZEMY!
 ```
 
+Sprawdź się najpierw na rysunku: w każdej parze kroków pierwszy zadaje pytanie, a drugi pokazuje odpowiedź.
+
+```scene
+model: chemia/wzory-i-izomery-wegla
+title: 'Przypomnij i sprawdź: jeden związek, cztery zapisy'
+caption: 'Odpowiedz w myślach, zanim klikniesz „Dalej”. Czerwony symbol to tlen.'
+height: 470
+params: { widok: wzory, czasteczka: propan-1-ol, sumaryczny: false, nazwy: false }
+controls:
+  - id: zapis
+    label: Zapis
+    type: choice
+    value: szkieletowy
+    options: [{ value: model, label: model 3D }, { value: strukturalny, label: strukturalny }, { value: polstrukturalny, label: półstrukturalny }, { value: szkieletowy, label: szkieletowy }]
+  - { id: obrot, label: Obróć model, type: slider, min: 0, max: 360, step: 15, value: 0, unit: '°' }
+steps:
+  - title: 'Przypomnij: ile tu atomów węgla?'
+    text: 'Wzór szkieletowy alkoholu. Ile atomów węgla i ile atomów wodoru ma ta cząsteczka?'
+    state: { zapis: szkieletowy, ukryte: false, sumaryczny: false, nazwy: false, lancuch: false, obrot: 0 }
+  - title: Sprawdź
+    text: 'Lewy koniec i dwa załamania to 3 atomy węgla; koniec przy $\text{OH}$ węglem **nie jest**. Wodory: $3 + 2 + 2$ przy węglach i 1 przy tlenie – razem 8. Wzór sumaryczny: $\text{C}_3\text{H}_8\text{O}$.'
+    state: { zapis: szkieletowy, ukryte: true, sumaryczny: true, nazwy: false, lancuch: false, obrot: 0 }
+  - title: 'Przypomnij: wzór półstrukturalny'
+    text: 'Jakie grupy zapiszesz po kolei, od lewej do prawej?'
+    state: { zapis: szkieletowy, ukryte: false, sumaryczny: true, nazwy: false, lancuch: false, obrot: 0 }
+  - title: Sprawdź
+    text: '$\text{CH}_3-\text{CH}_2-\text{CH}_2-\text{OH}$: wodory zwinięte do swoich węgli, widać tylko wiązania szkieletu.'
+    state: { zapis: polstrukturalny, ukryte: false, sumaryczny: true, nazwy: false, lancuch: false, obrot: 0 }
+  - title: 'Przypomnij: ile kresek?'
+    text: 'Ile wiązań (kresek) będzie we wzorze strukturalnym tej cząsteczki?'
+    state: { zapis: polstrukturalny, ukryte: false, sumaryczny: true, nazwy: false, lancuch: false, obrot: 0 }
+  - title: Sprawdź
+    text: 'Jest ich **11**: 2 wiązania $\text{C}-\text{C}$, 7 wiązań $\text{C}-\text{H}$, 1 wiązanie $\text{C}-\text{O}$ i 1 wiązanie $\text{O}-\text{H}$. Przy każdym węglu 4 kreski, przy tlenie 2.'
+    state: { zapis: strukturalny, ukryte: false, sumaryczny: true, nazwy: false, lancuch: false, obrot: 0 }
+  - title: 'Przypomnij: nazwa systematyczna'
+    text: 'Od którego końca numerujesz łańcuch i jak nazywa się ten związek?'
+    state: { zapis: model, ukryte: false, sumaryczny: true, nazwy: false, lancuch: false, obrot: 0 }
+  - title: Sprawdź
+    text: 'Numer 1 dostaje węgiel związany z grupą $-\text{OH}$. Łańcuch 3 atomów węgla, końcówka `-ol`: **propan-1-ol**.'
+    state: { zapis: model, ukryte: false, sumaryczny: true, nazwy: true, lancuch: true, obrot: 0 }
+parts:
+  - id: atom-c
+    name: Atomy węgla
+    text: 'Węgiel tworzy zawsze **4 wiązania**. W modelu to grafitowe kulki, we wzorze szkieletowym – każdy koniec kreski i każde załamanie.'
+  - id: atom-h
+    name: Atomy wodoru
+    text: 'Wodór tworzy **1 wiązanie**. We wzorze półstrukturalnym jest zwinięty w grupy $\text{CH}_3$, $\text{CH}_2$, $\text{CH}$, a we wzorze szkieletowym przy węglu nie rysuje się go wcale.'
+  - id: atom-o
+    name: Atom tlenu
+    text: 'Tlen tworzy **2 wiązania**. Jest heteroatomem, więc w każdym zapisie – także szkieletowym – wpisujemy go jawnie, razem z atomem H, jeśli jest z nim związany ($-\text{OH}$).'
+  - id: wiazania
+    name: Wiązania
+    text: 'Każda kreska to jedna wspólna para elektronów. W modelu kąt między dowolnymi dwoma wiązaniami przy tym samym atomie węgla wynosi ok. $109{,}5^\circ$.'
+  - id: wzor-sumaryczny
+    name: Wzór sumaryczny
+    text: 'Podaje tylko, ile jest atomów każdego pierwiastka. Nie mówi nic o tym, jak są połączone – dlatego ten sam wzór sumaryczny może mieć kilka izomerów.'
+  - id: nazwa
+    name: Nazwa i klasa związku
+    text: 'Nazwa systematyczna jednoznacznie opisuje kolejność połączeń atomów. Dwa rysunki o tej samej nazwie to ta sama cząsteczka.'
+```
+
 ### Trzy rodzaje izomerii konstytucyjnej w pigułce
 
 **Izomery konstytucyjne** mają **ten sam wzór sumaryczny**, ale różnią się kolejnością połączenia atomów (i mają inne temperatury wrzenia oraz właściwości!):
@@ -61,6 +122,62 @@ Spójrz na **propan-1-ol** zapisany wszystkimi czterema sposobami, których wyma
 - **Izomeria szkieletowa:** różny kształt łańcucha węglowego (np. prosty **butan** kontra rozgałęziony **2-metylopropan**, oba $\text{C}_4\text{H}_{10}$).
 - **Izomeria położenia** (wiązania wielokrotnego, podstawnika lub grupy funkcyjnej): ten sam szkielet, inne miejsce grupy (np. **butan-1-ol** kontra **butan-2-ol**, albo **but-1-en** kontra **but-2-en**).
 - **Izomeria grup funkcyjnych:** te same atomy tworzą różne klasy związków (np. alkohol **etanol** $\text{C}_2\text{H}_5\text{OH}$, $T_{\text{wrz}} = +78^\circ\text{C}$, kontra **eter dimetylowy** $\text{CH}_3-\text{O}-\text{CH}_3$, $T_{\text{wrz}} = -24^\circ\text{C}$; albo **kwas butanowy** kontra ester **octan etylu**, oba $\text{C}_4\text{H}_8\text{O}_2$!).
+
+Przypomnij sobie w obrazie, skąd biorą się te różnice temperatur wrzenia.
+
+```scene
+model: chemia/wiazania-wodorowe-i-wrzenie
+title: 'Przypomnij i sprawdź: kto trzyma się mocniej?'
+caption: 'Rysunek jest płaski i umowny: atomów wodoru przy węglu nie rysujemy, cząsteczek jest tylko kilka, a w gazie byłyby od siebie dużo dalej.'
+height: 460
+params: { substancja: etan, temperatura: 20 }
+controls:
+  - id: substancja
+    label: Substancja
+    type: choice
+    value: etan
+    options: [{ value: etan, label: etan }, { value: eter, label: eter dimetylowy }, { value: etanol, label: etanol }, { value: kwas, label: kwas octowy }]
+  - { id: temperatura, label: Temperatura, type: slider, min: -100, max: 300, step: 2, value: 20, unit: '°C' }
+steps:
+  - title: 'Przypomnij: etan w 20 °C'
+    text: 'Cząsteczki etanu są rozrzucone po całym naczyniu – to gaz. Czego brakuje tym cząsteczkom, żeby mogły tworzyć wiązania wodorowe?'
+    state: { substancja: etan, temperatura: 20 }
+  - title: Sprawdź
+    text: 'Nie ma w nich ani atomu tlenu, ani wodoru związanego z tlenem. Dopiero w $-89^\circ\text{C}$ słabe siły dyspersyjne utrzymują je razem.'
+    state: { substancja: etan, temperatura: -96 }
+  - title: 'Przypomnij: etanol w 20 °C'
+    text: 'Zanim klikniesz „Dalej”: jak ułożą się cząsteczki etanolu w tej samej temperaturze i co je połączy?'
+    state: { substancja: etan, temperatura: 20 }
+  - title: Sprawdź
+    text: 'Ciecz. Wodór $\delta^+$ z grupy $-\text{OH}$ jednej cząsteczki przyciąga tlen $\delta^-$ sąsiedniej – kropkowane linie to **wiązania wodorowe**.'
+    state: { substancja: etanol, temperatura: 20 }
+    focus: wiazanie-wodorowe
+  - title: 'Przypomnij: kwas octowy'
+    text: 'Grupa $-\text{COOH}$ ma i wodór przy tlenie, i drugi atom tlenu. Jak dwie cząsteczki kwasu mogą to wykorzystać?'
+    state: { substancja: etanol, temperatura: 20 }
+  - title: Sprawdź
+    text: 'Łączą się w pary (**dimery**) spięte dwoma mostkami naraz. Dlatego kwas octowy wrze dopiero w $+118^\circ\text{C}$.'
+    state: { substancja: kwas, temperatura: 20 }
+  - title: Co zostaje po odparowaniu?
+    text: 'Ogrzej etanol powyżej $78^\circ\text{C}$. Znikają tylko kropkowane linie – każda cząsteczka jest nadal cała.'
+    state: { substancja: etanol, temperatura: 90 }
+parts:
+  - id: czasteczka
+    name: Cząsteczka
+    text: 'Szara kulka to atom węgla razem ze swoimi atomami wodoru (nie są narysowane), czerwona – tlen, mała jasna – atom wodoru związany z tlenem. Pełne kreski to wiązania kowalencyjne: nie zrywają się ani podczas parowania, ani wrzenia.'
+  - id: grupa-oh
+    name: Grupa O–H
+    text: 'Tlen mocno ściąga wspólną parę elektronów ($\Delta E = 1{,}24$): przy tlenie jest $\delta^-$, przy wodorze $\delta^+$. Tylko taki „odsłonięty” wodór może utworzyć mostek.'
+  - id: wiazanie-wodorowe
+    name: Wiązanie wodorowe
+    text: 'Kropkowana linia: przyciąganie między wodorem $\delta^+$ z grupy $\text{O}-\text{H}$ a wolną parą elektronową tlenu $\delta^-$ **sąsiedniej** cząsteczki. Dużo słabsze od wiązania kowalencyjnego, ale ok. 10 razy silniejsze od zwykłych oddziaływań między cząsteczkami niepolarnymi.'
+  - id: termometr
+    name: Temperatura i punkt wrzenia
+    text: 'Limonkowa kreska to temperatura wrzenia wybranej substancji. Im mocniej cząsteczki trzymają się nawzajem, tym dalej w prawo leży.'
+  - id: odczyty
+    name: Odczyty
+    text: 'Masa cząsteczkowa policzona z atomów, liczba wiązań $\text{O}-\text{H}$ w jednej cząsteczce i liczba mostków wodorowych widocznych na rysunku.'
+```
 
 ## Wszystkie 11 obowiązkowych nazw zwyczajowych – trenuj na fiszkach!
 

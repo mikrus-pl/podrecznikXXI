@@ -17,6 +17,61 @@ Pchnij książkę po stole i puść ją. Po pół sekundy książka staje. Pchni
 
 Dlaczego tak genialny obserwator się pomylił?
 
+Sprawdź to na skrzynce pchniętej po stole – i zobacz, co się zmienia, gdy stół robi się coraz gładszy.
+
+```scene
+model: fizyka/wozek-sily
+title: Pchnięta skrzynka – czy ruch trzeba podtrzymywać?
+caption: 'Skrzynka o masie 1 kg (zamiast książki z początku lekcji) dostała pchnięcie i sunie z prędkością 2 m/s. Pomarańczowa strzałka to tarcie $T$, fioletowa – pchanie $F$, limonkowa – siła wypadkowa $F_w$. Kreski na podłożu są co 1 m; blada przerywana linia na wykresie to poprzedni przebieg.'
+height: 460
+params: { tryb: wozek, ksztalt: skrzynia, lewa: tarcie, rachunek: fw, m: 1, skala: 5, czas: 5, v0: 2, vmax: 2, n1: F, n2: T, poprzedni: true }
+controls:
+  - { id: f1, label: Pchanie F, type: slider, min: 0, max: 5, step: 0.5, value: 0, unit: N }
+  - { id: f2, label: Tarcie T, type: slider, min: 0, max: 5, step: 0.2, value: 4, unit: N }
+  - { id: rozped, label: Skrzynka dostała wcześniej pchnięcie, type: toggle, value: true }
+steps:
+  - title: Puszczona skrzynka staje
+    text: 'Ręka już nie pcha, a skrzynka po **pół sekundy** stoi. Arystoteles powiedziałby: „bo nikt jej nie pcha”. Spójrz jednak na pomarańczową strzałkę: stół działa na skrzynkę tarciem 4 N **przeciwnie do ruchu**. To ta siła odbiera prędkość – w każdej sekundzie aż 4 m/s.'
+    state: { f1: 0, f2: 4, rozped: true, graj: true }
+  - title: Gładszy stół
+    text: 'Wygładzamy blat: tarcie maleje do 1 N. Ta sama skrzynka, to samo pchnięcie – a jedzie cztery razy dłużej (2 s) i cztery razy dalej (2 m zamiast 0,5 m). Porównaj nową linię na wykresie z bladą linią poprzedniego przebiegu.'
+    state: { f1: 0, f2: 1, rozped: true, graj: true }
+  - title: Tafla lodu
+    text: 'Na lodzie tarcie to już tylko 0,2 N. Po 5 s skrzynka wciąż sunie z prędkością 1 m/s. Im słabsza siła hamująca, tym wolniej ubywa prędkości – nic nie wskazuje na to, żeby skrzynka „chciała” się zatrzymać.'
+    state: { f1: 0, f2: 0.2, rozped: true, graj: true }
+  - title: Eksperyment myślowy Galileusza
+    text: 'A gdyby tarcia nie było wcale? Na skrzynkę nie działa żadna siła pozioma, więc nie ma czemu zmienić jej prędkości: jedzie **stale 2 m/s** i wykres jest poziomą linią. Tak od dziesięcioleci leci sonda Voyager 1.'
+    state: { f1: 0, f2: 0, rozped: true, graj: true }
+  - title: Co naprawdę widział Arystoteles
+    text: 'Wracamy na zwykły stół (tarcie 4 N) i pchamy skrzynkę siłą 4 N. Skrzynka jedzie ze stałą prędkością – ale nie dlatego, że pchanie „podtrzymuje ruch”. Pchanie tylko **równoważy tarcie**: $F_w = 4\ \text{N} - 4\ \text{N} = 0\ \text{N}$, a przy zerowej sile wypadkowej prędkość się nie zmienia.'
+    state: { f1: 4, f2: 4, rozped: true, graj: true }
+  - title: Bezwładność w drugą stronę
+    text: 'Zamiast skrzynki – wózek z luźnym klockiem, który leży na nim bez tarcia. Wózek gwałtownie rusza (2 N), a klocek **zostaje w miejscu**, aż dogoni go tylna burta. Nic go nie odepchnęło do tyłu: żadna siła pozioma na niego nie działała, więc jego prędkość (zero) się nie zmieniła. Tak samo zachowa się moneta na szarpniętym kartoniku, o której przeczytasz niżej.'
+    state: { ksztalt: wozek, klocek: true, f1: 2, f2: 0, rozped: false, graj: true }
+  - title: Twoja kolej
+    text: 'Ustaw pchanie i tarcie. Zanim naciśniesz start, przewidź: prędkość skrzynki będzie rosła, malała czy zostanie stała? Sprawdź też skrzynkę, która nie dostała wcześniej pchnięcia.'
+    state: { f1: 3, f2: 2, rozped: true, graj: false }
+parts:
+  - id: wozek
+    name: Skrzynka
+    text: 'Masa 1 kg. Sama z siebie nie zmienia prędkości – robi to dopiero niezrównoważona siła.'
+  - id: sila-ciagu
+    name: Pchanie F
+    text: 'Siła, którą ręka pcha skrzynkę w prawo. Po puszczeniu skrzynki znika od razu – ręka przestała jej dotykać.'
+  - id: sila-oporu
+    name: Tarcie T
+    text: 'Działa przeciwnie do ruchu. To ono zatrzymuje puszczoną skrzynkę. Gdy skrzynka stoi i nikt jej nie pcha, tarcie znika – nie ma czego hamować.'
+  - id: sila-wypadkowa
+    name: Siła wypadkowa Fw
+    text: 'Gdy jest równa zeru (pusty krążek), prędkość skrzynki się nie zmienia: skrzynka stoi albo jedzie ruchem jednostajnym prostoliniowym.'
+  - id: tor
+    name: Podłoże
+    text: 'Kreski co 1 m, liczby co 5 m. Kamera jedzie razem ze skrzynką, więc to podłoże przesuwa się pod nią.'
+  - id: wykres
+    name: Wykres v(t)
+    text: 'Prędkość od czasu. Im większe tarcie, tym bardziej stromo opada linia. Bez tarcia linia jest pozioma.'
+```
+
 **Głębokie „dlaczego?”: niewidzialny złodziej prędkości w tle**
 
 Na Ziemi w absolutnie każdym codziennym doświadczeniu czai się w tle niewidzialny hamulec: **tarcie** (*friction*) o podłoże oraz **opór powietrza** (*air resistance*). Kiedy puszczasz książkę, na jej ruch wcale nie „przestaje działać siła” – przestaje działać Twoja ręka, ale tarcie natychmiast przejmuje stery i kradnie prędkość!
@@ -67,6 +122,55 @@ Ponieważ na orbicie zniknęło odczucie ciężaru, **ale nie zniknęła masa**!
 ## III zasada Newtona: nie da się dotknąć bez bycia dotkniętym
 
 Połóż dłoń na ścianie i lekko ją popchnij. Potem popchnij mocniej. Czujesz, jak ściana coraz silniej wbija się w Twoją skórę? Newton odkrył, że w całym Wszechświecie **siły nigdy nie występują pojedynczo** – zawsze rodzą się dokładnie parami, jako dwie strony tego samego wzajemnego oddziaływania.
+
+Zobacz to na dwóch osobach na deskorolkach – tu widać ruch obu ciał naraz.
+
+```scene
+model: fizyka/wozek-sily
+title: Odepchnięcie na deskorolkach – siły zawsze parami
+caption: 'Osoby A i B stoją na deskorolkach i przez pół sekundy odpychają się dłońmi. Błękitna strzałka to siła działająca na A, żółta – siła działająca na B. Opory ruchu pomijamy. Kreski na torze są co 1 m.'
+height: 460
+params: { tryb: para, czas: 4, kontakt: 0.5, skala: 200 }
+controls:
+  - { id: ma, label: Masa osoby A, type: slider, min: 20, max: 100, step: 10, value: 60, unit: kg }
+  - { id: mb, label: Masa osoby B, type: slider, min: 20, max: 1000, step: 20, value: 60, unit: kg }
+  - { id: sila, label: Siła odpychania, type: slider, min: 50, max: 200, step: 10, value: 150, unit: N }
+steps:
+  - title: Kto kogo pcha?
+    text: 'A opiera dłonie o dłonie B i mocno prostuje ręce. B nie robi nic – po prostu stoi. **Przewiduj:** czy odjedzie tylko B, a A zostanie w miejscu? Uruchom odpychanie przyciskiem w scenie.'
+    state: { ma: 60, mb: 60, sila: 150, graj: false }
+  - title: Dwie siły w tej samej chwili
+    text: 'A działa na B siłą **150 N** w prawo. W tej samej chwili B działa na A siłą **150 N** w lewo – choć „nic nie robi”. Ściśnięte dłonie zachowują się jak sprężyna między dwoma ciałami: rozpychają oba końce jednakowo mocno. Odjeżdżają obie osoby, każda z prędkością 1,25 m/s.'
+    state: { ma: 60, mb: 60, sila: 150, graj: true }
+  - title: Dlaczego te siły się nie znoszą?
+    text: 'Błękitna strzałka jest zaczepiona **na A**, żółta – **na B**. Na każdą osobę działa w poziomie tylko jedna siła, więc nie ma jej co zrównoważyć: każda zmienia ruch innego ciała. Znosić mogą się tylko siły przyłożone do tego samego ciała.'
+    state: { ma: 60, mb: 60, sila: 150, graj: true }
+  - title: Po rozłączeniu dłoni
+    text: 'Po pół sekundy dłonie się rozłączają i obie siły znikają **jednocześnie** – nie ma jednej bez drugiej. Dalej nie działa żadna siła pozioma, więc zgodnie z I zasadą obie osoby jadą ze stałą prędkością: na wykresie dwie poziome linie.'
+    state: { ma: 60, mb: 60, sila: 150, graj: true }
+  - title: B prawie jak ściana
+    text: 'Niech B ma masę 1000 kg. Siły nadal są **równe** – po 150 N – ale B rusza z prędkością mniejszą niż 0,1 m/s, a A odjeżdża z prędkością 1,25 m/s, tak jak poprzednio. Prawdziwa ściana jest połączona z budynkiem i Ziemią, więc jej ruchu nie da się już zmierzyć – wrócimy do tego niżej, w krokach o odbiciu od ściany na rolkach.'
+    state: { ma: 60, mb: 1000, sila: 150, graj: true }
+  - title: Twoja kolej
+    text: 'Zmieniaj masy i siłę. Czy potrafisz ustawić suwaki tak, żeby siła działająca na A była większa niż siła działająca na B? Zanim naciśniesz start, przewidź, kto odjedzie szybciej.'
+    state: { ma: 40, mb: 80, sila: 100, graj: false }
+parts:
+  - id: osoba-a
+    name: Osoba A
+    text: 'Pcha osobę B, a mimo to sama odjeżdża w lewo – bo B działa na nią siłą o tej samej wartości i przeciwnym zwrocie.'
+  - id: osoba-b
+    name: Osoba B
+    text: 'Nie musi „chcieć” pchać: skoro A na nią naciska, to ona naciska na A. Oddziaływanie jest zawsze wzajemne.'
+  - id: sila-na-a
+    name: Siła działająca na A
+    text: 'B działa na A. Ta sama wartość i ten sam kierunek co siła działająca na B, przeciwny zwrot – i inne ciało, do którego jest przyłożona.'
+  - id: sila-na-b
+    name: Siła działająca na B
+    text: 'A działa na B. Ta siła zmienia ruch osoby B, a nie A – dlatego nie może się „znieść” z siłą działającą na A.'
+  - id: wykres
+    name: Wykres v(t)
+    text: 'Prędkości obu osób od czasu: A – linia ciągła, B – przerywana. Rosną tylko przez pół sekundy, póki dłonie się stykają; potem są stałe.'
+```
 
 ```callout
 kind: definicja
@@ -121,6 +225,68 @@ steps:
     title: 'Krok 3: Ściana odpycha Ciebie do tyłu'
     text: 'W dokładnie tej samej chwili ściana działa **na Twoje dłonie** siłą reakcji $\vec{F}_{2} = -\vec{F}_{1}$ o wartości $150\text{ N}$ w lewo. Ponieważ rolki mają małe tarcie, ta siła rozpędza Cię w lewo! Ściana też dostaje $150\text{ N}$ w prawo, ale jest trwale zakotwiczona w gigantycznej masie budynku i Ziemi, więc jej ruch jest niemierzalnie mały.'
 done: Rozumiem, dlaczego dwie siły z pary nie znoszą się wzajemnie
+```
+
+Zanim przeczytasz ostrzeżenie, policz strzałki na rysunku książki leżącej na stole.
+
+```scene
+model: fizyka/sily-wokol-nas
+title: Książka na stole – trzy strzałki, dwa ciała
+caption: 'Książka o masie 1 kg leży nieruchomo na stole. Kliknij strzałkę: karta u góry powie, kto działa na co. Fioletowa strzałka to siła działająca na odległość, żółte – siły kontaktowe. Scena przyjmuje $g = 10\ \text{N/kg}$; strzałki sił kontaktowych są rozsunięte na boki, żeby nie leżały na sobie.'
+height: 460
+params: { sytuacja: stol }
+controls:
+  - id: sytuacja
+    label: Sytuacja
+    type: choice
+    options:
+      - { value: stol, label: Książka na stole }
+      - { value: sanki, label: Sanki }
+      - { value: spadochron, label: Spadochron }
+steps:
+  - title: Ziemia działa na książkę
+    text: 'Pierwsza siła: **Ziemia** przyciąga **książkę** w dół siłą 10 N. Strzałka zaczyna się w środku książki. To siła grawitacyjna – działa na odległość.'
+    state: { sytuacja: stol }
+    focus: ciezkosc
+  - title: Stół działa na książkę
+    text: 'Druga siła: ugięty blat wypycha **książkę** w górę siłą 10 N. To siła sprężysta – kontaktowa, zaczepiona na powierzchni styku.'
+    state: { sytuacja: stol }
+    focus: sprezystosc
+  - title: Dwie siły na jednym ciele
+    text: 'Obie te strzałki są przyłożone do **książki**: 10 N w dół i 10 N w górę. Skoro działają na to samo ciało, wolno je dodać – wypadkowa jest zerem i książka zgodnie z I zasadą leży nieruchomo. Zauważ, że mają różną naturę: jedna jest grawitacyjna, druga sprężysta.'
+    state: { sytuacja: stol }
+  - title: Trzecia strzałka działa na stół
+    text: 'Jest jeszcze jedna siła 10 N skierowana w dół: **książka** naciska na **stół**. Jej punkt przyłożenia leży na blacie. Do sił działających na książkę nie wolno jej doliczać – to siła przyłożona do innego ciała.'
+    state: { sytuacja: stol }
+    focus: nacisk
+  - title: Która para to akcja i reakcja?
+    text: 'Para z III zasady to dwie siły tego samego oddziaływania: te same dwa ciała zamienione rolami i ta sama natura sił. Klikaj strzałki, czytaj drugą linię karty („kto działa na co”) i wskaż taką parę. Czy dla każdej strzałki znajdziesz na rysunku jej partnerkę? Odpowiedź sprawdzisz w ramce pod sceną.'
+    state: { sytuacja: stol }
+  - title: Twoja kolej
+    text: 'Przełącz na sanki ciągnięte równym tempem. Wskaż wszystkie siły działające **na sanki** i znajdź te, które się równoważą. Dla każdej z nich powiedz, jaka siła byłaby jej partnerką z III zasady – i do którego ciała byłaby przyłożona.'
+    state: { sytuacja: sanki }
+parts:
+  - id: ciezkosc
+    name: Siła ciężkości
+    text: 'Ziemia działa na ciało, bez dotyku. Jej partnerką z III zasady jest siła, którą to ciało przyciąga Ziemię – na rysunku jej nie ma, bo byłaby zaczepiona w środku Ziemi.'
+  - id: sprezystosc
+    name: Siła sprężystości podłoża
+    text: 'Podłoże (blat, śnieg) działa na ciało, które na nim leży. Kontaktowa, prostopadła do powierzchni.'
+  - id: nacisk
+    name: Siła nacisku
+    text: 'Książka działa na stół. Strzałka zaczyna się na blacie i wchodzi w stół, bo to stół jest jej odbiorcą.'
+  - id: tarcie
+    name: Siła tarcia
+    text: 'Śnieg działa na sanki, przeciwnie do ruchu. Partnerka z III zasady: sanki działają na śnieg tarciem w przód.'
+  - id: ciag
+    name: Siła ciągu sznurka
+    text: 'Sznurek działa na sanki. Partnerka z III zasady: sanki ciągną sznurek do tyłu z taką samą siłą.'
+  - id: opor
+    name: Siła oporu powietrza
+    text: 'Powietrze działa na czaszę spadochronu w górę. Partnerka z III zasady: czasza pcha powietrze w dół.'
+  - id: legenda
+    name: Kolory i skala
+    text: 'Żółte strzałki to siły kontaktowe, fioletowe – działające na odległość. Para akcji i reakcji ma zawsze ten sam kolor, bo obie siły mają tę samą naturę.'
 ```
 
 ```callout

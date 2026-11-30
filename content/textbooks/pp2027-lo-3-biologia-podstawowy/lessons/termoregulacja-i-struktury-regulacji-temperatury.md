@@ -90,6 +90,68 @@ Każdy element tej pętli ma ściśle określoną lokalizację w organizmie i wy
 
 Poznajmy fizykę i biologię stojącą za pracą poszczególnych efektorów. Zauważ, jak sprytnie organizm korzysta z podstawowych praw przyrody.
 
+```scene
+model: biologia/skora-termostat
+title: 'Efektory w akcji: od mrozu do parnego upału'
+caption: 'Przekrój skóry – schemat, nie w skali. Progi reakcji są umowne (osoba w spoczynku), kierunki zmian – prawdziwe. Termometr pokazuje temperaturę rdzenia: w modelu zmienia się tylko o dziesiąte części stopnia, dopóki chłodzenie nadąża.'
+height: 480
+start: steps
+params: { tryb: skora }
+steps:
+  - title: Komfort
+    text: 'Przy 22 °C podwzgórze nie musi nic korygować: naczynia skóry mają zwykłą szerokość, gruczoły potowe odpoczywają, mięśnie nie drżą.'
+    state: { temperatura: 22, wilgotne: false }
+  - title: 'Upał – wazodylatacja'
+    text: 'Podwzgórze rozluźnia mięśnie gładkie tętniczek skóry. Naczynia się **rozszerzają**, ciepła krew z rdzenia płynie tuż pod naskórkiem i oddaje ciepło przez promieniowanie i konwekcję – skóra czerwienieje.'
+    focus: naczynia
+    state: { temperatura: 32, wilgotne: false }
+  - title: Chłodzi parowanie
+    text: 'Gruczoł potowy wydziela pot na naskórek. Chłodzi dopiero **parowanie**: każdy kilogram wody zamieniony w parę zabiera z ciała ok. 2400 kJ.'
+    focus: gruczol-potowy
+    state: { temperatura: 32, wilgotne: false }
+  - title: Parny upał
+    text: 'Przy wilgotności bliskiej 100% powietrze jest nasycone parą. Pot nie paruje, tylko spływa – nie zabiera ciepła parowania. Zobacz, jak temperatura rdzenia wychodzi ponad normę.'
+    focus: termometr
+    state: { temperatura: 36, wilgotne: true }
+  - title: 'Mróz – wazokonstrykcja'
+    text: 'Termoreceptory w skórze meldują zimno, zanim ochłodzi się krew. Podwzgórze **zwęża** tętniczki skóry: skóra blednie, a ciepła krew zostaje w rdzeniu, przy mózgu i sercu.'
+    focus: naczynia
+    state: { temperatura: -12, wilgotne: false }
+  - title: Drżenie i izolacja
+    text: 'Gdy oszczędzanie nie wystarcza, mięśnie szkieletowe zaczynają **drżeć** (pigułka „dreszcze” u góry) – energia z ATP prawie w całości zamienia się w ciepło. Biała tkanka tłuszczowa pod skórą izoluje.'
+    focus: tkanka-podskorna
+    state: { temperatura: -12, wilgotne: false }
+  - title: Gęsia skórka
+    text: 'Mięsień przywłosowy stawia włos. Ssakom z gęstym futrem zatrzymuje to poduszkę ciepłego powietrza, u człowieka to głównie ewolucyjna pamiątka.'
+    focus: miesien-wlosa
+    state: { temperatura: -12, wilgotne: false }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak od −15 do +38 °C. W jakiej kolejności włączają się reakcje, gdy robi się coraz zimniej? Porównaj je z tabelą struktur poniżej.'
+    state: { temperatura: 22, wilgotne: false }
+parts:
+  - id: receptory
+    name: Termoreceptory skóry
+    text: 'Zakończenia nerwowe w skórze właściwej, osobne dla ciepła i zimna. Ostrzegają podwzgórze o zmianie temperatury otoczenia z wyprzedzeniem.'
+  - id: naczynia
+    name: Naczynia krwionośne skóry
+    text: 'Tętniczki i naczynia włosowate skóry właściwej. W upale się rozszerzają (wazodylatacja), na mrozie zwężają (wazokonstrykcja).'
+  - id: gruczol-potowy
+    name: Gruczoł potowy (ekrynowy)
+    text: 'Wydziela pot na naskórek. Ciepło odbiera dopiero parowanie potu – ok. 2400 kJ na kilogram wody.'
+  - id: miesien-wlosa
+    name: Mięsień przywłosowy
+    text: 'Mięsień gładki przy mieszku włosowym. Kurczy się na zimnie – powstaje gęsia skórka.'
+  - id: tkanka-podskorna
+    name: Tkanka podskórna
+    text: 'Biała tkanka tłuszczowa – warstwa izolująca rdzeń przed utratą ciepła.'
+  - id: termometr
+    name: Temperatura rdzenia
+    text: 'Temperatura mózgu i narządów wewnętrznych. Wszystkie reakcje skóry i mięśni służą temu, żeby prawie się nie zmieniała.'
+controls:
+  - { id: temperatura, label: Temperatura otoczenia, type: slider, min: -15, max: 38, step: 1, value: 22, unit: "°C" }
+  - { id: wilgotne, label: Parne powietrze, type: toggle, value: false }
+```
+
 ```steps
 title: Jak współpracują struktury termoregulacji?
 steps:

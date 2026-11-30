@@ -74,6 +74,57 @@ Sekundy w mianowniku i liczniku **skracają się**, zostawiając czyste metry!
 
 Jest jednak jeszcze głębszy, genialny obraz „na chłopski rozum”, który stanowi pomost aż do matematyki wyższej (rachunku całkowego). Wyobraź sobie skuter jadący ze stałą prędkością $v = 5\text{ m/s}$ przez $6\text{ s}$. Pokrój prostokąt pod wykresem $v(t)$ na wąskie, pionowe paski o szerokości dokładnie $1\text{ s}$ każdy:
 
+```scene
+model: fizyka/ruch-wykresy
+title: 'Skuter: sekunda po sekundzie'
+caption: 'Skuter jedzie ze stałą prędkością i co sekundę zostawia ślad. Pod drogą rysują się wykresy $s(t)$ i $v(t)$; kropki na wykresach to te same chwile co ślady. Pojazd jest narysowany umownie, a pasków pod wykresem $v(t)$ scena nie zamalowuje – wyobraź je sobie między kropkami. Przycisk w scenie uruchamia i zatrzymuje przejazd.'
+height: 470
+params: { ruch: jednostajny, v: 5, czas: 6, n1: skuter, smax: 30, vmax: 5, odstepy: true, rachunek: s }
+controls:
+  - { id: v, label: Prędkość, type: slider, min: 1, max: 5, step: 0.5, value: 5, unit: m/s }
+  - { id: odstepy, label: Droga w każdej sekundzie, type: toggle, value: true }
+  - id: przyrost
+    label: Schodki na wykresie s(t)
+    type: choice
+    value: brak
+    options: [{ value: brak, label: ukryte }, { value: s, label: 'co sekundę +…' }]
+steps:
+  - title: Pierwsza sekunda
+    text: 'Skuter jedzie $5\ \text{m/s}$. Po pierwszej sekundzie zostawia ślad $5\ \text{m}$ od startu. Na wykresie $v(t)$ powstał pierwszy pasek: wysokość $5\ \text{m/s}$, szerokość $1\ \text{s}$, czyli $5\ \text{m}$ drogi.'
+    state: { v: 5, czas: 6, do: 1, odstepy: true, przyrost: brak, rachunek: s, graj: true }
+  - title: Trzy sekundy – trzy paski
+    text: 'Każda następna sekunda dokłada taki sam pasek i taki sam odcinek drogi. Po $3\ \text{s}$: $3 \cdot 5\ \text{m} = 15\ \text{m}$ – tyle pokazuje licznik drogi.'
+    state: { v: 5, czas: 6, do: 3, odstepy: true, przyrost: brak, rachunek: s, graj: true }
+  - title: Cały prostokąt
+    text: 'Po $6\ \text{s}$ pod poziomą linią $v(t)$ leży prostokąt o wysokości $5\ \text{m/s}$ i szerokości $6\ \text{s}$. Jego pole: $5\ \text{m/s} \cdot 6\ \text{s} = 30\ \text{m}$ – dokładnie tyle, ile skuter przejechał.'
+    state: { v: 5, czas: 6, do: 0, odstepy: true, przyrost: brak, rachunek: s, graj: true }
+  - title: Ta sama historia na wykresie s(t)
+    text: 'Na wykresie $s(t)$ każda sekunda to jeden schodek w górę o $5\ \text{m}$. Równe schodki układają się w linię prostą o nachyleniu $30\ \text{m} : 6\ \text{s} = 5\ \text{m/s}$.'
+    state: { v: 5, czas: 6, do: 0, odstepy: true, przyrost: s, rachunek: s, graj: true }
+  - title: Dwa razy wolniej
+    text: 'Przy $2{,}5\ \text{m/s}$ linia $v(t)$ leży w połowie wysokości, więc prostokąt ma połowę pola: $2{,}5\ \text{m/s} \cdot 6\ \text{s} = 15\ \text{m}$. Ślady leżą gęściej, a schodki na wykresie $s(t)$ są dwa razy niższe.'
+    state: { v: 2.5, czas: 6, do: 0, odstepy: true, przyrost: s, rachunek: s, graj: true }
+  - title: Twoja kolej
+    text: 'Suwak stoi na $4\ \text{m/s}$. Najpierw policz pole prostokąta dla $6\ \text{s}$ jazdy, a potem uruchom przejazd i porównaj wynik z licznikiem drogi.'
+    state: { v: 4, czas: 6, do: 0, odstepy: false, przyrost: brak, rachunek: brak, graj: false }
+parts:
+  - id: pojazd
+    name: Skuter
+    text: 'Jedzie po prostej ze stałą prędkością. Napis nad drogą podaje ją w $\text{m/s}$ i w $\text{km/h}$.'
+  - id: slady
+    name: Ślady co sekundę
+    text: 'W ruchu jednostajnym odstępy między śladami są równe: w każdej sekundzie skuter pokonuje taki sam odcinek.'
+  - id: wykres-s
+    name: Wykres s(t)
+    text: 'Droga od czasu. Linia prosta – im większa prędkość, tym większe nachylenie.'
+  - id: wykres-v
+    name: Wykres v(t)
+    text: 'Prędkość od czasu: pozioma linia. Pole prostokąta między tą linią a osią czasu jest równe przebytej drodze.'
+  - id: rachunek
+    name: Rachunek drogi
+    text: 'Dla ostatniego śladu: $s = v \cdot t$.'
+```
+
 ```text
   Wykres v(t)                              Wykres s(t)
   v [m/s]                                  s [m]
@@ -135,6 +186,51 @@ Zauważ ważną cechę prawdziwych danych laboratoryjnych: przy $20\text{ cm}$ s
 ## Przykład rozwiązany krok po kroku
 
 **Problem:** Pociąg podmiejski na prostym odcinku toru jedzie przez pierwsze $30\text{ s}$ ze stałą prędkością $v_1 = 20\text{ m/s}$. Następnie wjeżdża w strefę ograniczenia prędkości i przez kolejne $20\text{ s}$ porusza się ze stałą prędkością $v_2 = 15\text{ m/s}$. Oblicz całkowitą drogę pociągu metodą pola pod wykresem $v(t)$ oraz jego prędkość średnią na całym odcinku.
+
+Zanim policzysz, obejrzyj ten przejazd w miniaturze: prędkości są te same, a czasy dziesięć razy krótsze.
+
+```scene
+model: fizyka/ruch-wykresy
+title: 'Dwa etapy, jedna prędkość średnia'
+caption: 'Miniatura przejazdu z przykładu: $3\ \text{s}$ z prędkością $20\ \text{m/s}$ i $2\ \text{s}$ z prędkością $15\ \text{m/s}$ (w przykładzie czasy są dziesięć razy dłuższe). Pojazd jest narysowany umownie. Przycisk w scenie uruchamia i zatrzymuje przejazd.'
+height: 470
+params: { ruch: etapy, etapy: [[3, 20], [2, 15]], n1: pociąg, rachunek: brak }
+controls:
+  - id: rachunek
+    label: Rachunek
+    type: choice
+    value: brak
+    options: [{ value: brak, label: ukryty }, { value: sr, label: prędkość średnia }]
+steps:
+  - title: Pierwszy prostokąt
+    text: 'Przez $3\ \text{s}$ pociąg jedzie $20\ \text{m/s}$. Pod linią $v(t)$ powstaje prostokąt $20\ \text{m/s} \cdot 3\ \text{s} = 60\ \text{m}$.'
+    state: { etapy: [[3, 20], [2, 15]], do: 3, rachunek: brak, graj: true }
+  - title: Drugi, niższy prostokąt
+    text: 'W strefie ograniczenia linia $v(t)$ opada na $15\ \text{m/s}$. Drugi prostokąt: $15\ \text{m/s} \cdot 2\ \text{s} = 30\ \text{m}$. Ślady leżą gęściej, a linia $s(t)$ załamuje się i rośnie łagodniej. Razem $60\ \text{m} + 30\ \text{m} = 90\ \text{m}$.'
+    state: { etapy: [[3, 20], [2, 15]], do: 0, rachunek: brak, graj: true }
+  - title: Cała droga przez cały czas
+    text: 'Prędkość średnia: $90\ \text{m} : 5\ \text{s} = 18\ \text{m/s}$. Przerywana prosta na wykresie $s(t)$ łączy start z metą – jej nachylenie to prędkość średnia. Na wykresie $v(t)$ przerywana linia leży bliżej $20$ niż $15$.'
+    state: { etapy: [[3, 20], [2, 15]], do: 0, rachunek: sr, graj: true }
+  - title: Dlaczego nie 17,5?
+    text: 'Z większą prędkością pociąg jechał dłużej ($3\ \text{s}$ wobec $2\ \text{s}$), więc to ona waży więcej. W przykładzie czasy wynoszą $30\ \text{s}$ i $20\ \text{s}$ – proporcja jest ta sama, więc prędkość średnia też wyjdzie $18\ \text{m/s}$, a droga będzie dziesięć razy dłuższa.'
+    state: { etapy: [[3, 20], [2, 15]], do: 0, rachunek: sr, graj: true }
+parts:
+  - id: pojazd
+    name: Pociąg
+    text: 'Jedzie po prostej w dwóch etapach. Napis nad drogą podaje jego bieżącą prędkość.'
+  - id: slady
+    name: Ślady co sekundę
+    text: 'W pierwszym etapie co $20\ \text{m}$, w drugim co $15\ \text{m}$.'
+  - id: wykres-s
+    name: Wykres s(t)
+    text: 'Dwa odcinki proste: stromy i łagodniejszy. Załamanie wypada w chwili zmiany prędkości.'
+  - id: wykres-v
+    name: Wykres v(t)
+    text: 'Dwa poziome odcinki. Pola obu prostokątów pod nimi dają razem całą drogę.'
+  - id: rachunek
+    name: Prędkość średnia
+    text: 'Cała droga podzielona przez cały czas – nie średnia arytmetyczna prędkości.'
+```
 
 **Rozwiązanie:**
 

@@ -39,12 +39,55 @@ events:
     text: 'Kluczowe zdjęcie dyfrakcyjne ujawnia strukturę podwójnej helisy DNA. Wykorzystanie wyników Franklin bez jej pełnej wiedzy staje się słynną lekcją etyki współautorstwa w nauce.'
   - year: 1987
     label: 'Protokół Montrealski – świat reaguje na naukę'
-    text: 'Państwa świata zgodnie zakazują produkcji freonów niszczących stratosferyczny ozon. Warstwa ozonowa zaczyna się powoli odbudowywać – dowód, że odpowiedzialna nauka i polityka działają!'
+    text: 'Państwa świata zobowiązują się stopniowo ograniczyć i wycofać produkcję freonów niszczących stratosferyczny ozon. Warstwa ozonowa zaczyna się powoli odbudowywać – dowód, że odpowiedzialna nauka i polityka działają!'
 ```
 
 ## Cztery historie, cztery lekcje etyki nauki
 
 ### 1. Fritz Haber i Carl Bosch – „chleb z powietrza” i chmura chloru
+
+```scene
+model: chemia/bilans-i-masa-reakcji
+title: 'Przypomnij sobie w obrazie: równanie, o które toczy się ta historia'
+caption: 'Ustaw współczynniki przyciskami + i −. Waga porównuje masę atomów po obu stronach; modele drobin są umowne. Warunków reakcji (temperatura, ciśnienie, katalizator) scena nie pokazuje.'
+height: 460
+params: { widok: bilans, reakcja: amoniak }
+steps:
+  - title: Azot i wodór
+    text: 'Cząsteczka azotu $\text{N}_2$ z powietrza, cząsteczka wodoru $\text{H}_2$ i produkt – amoniak $\text{NH}_3$. Z samymi jedynkami atomy się nie zgadzają.'
+    state: { k1: 1, k2: 1, k3: 1, k4: 1 }
+    focus: licznik
+  - title: Twoja kolej
+    text: 'Dobierz współczynniki tak, żeby waga stanęła poziomo. Ile cząsteczek wodoru potrzeba na jedną cząsteczkę azotu?'
+    state: { k1: 1, k2: 1, k3: 1, k4: 1 }
+    focus: wspolczynnik
+  - title: Sprawdź
+    text: 'Jedna cząsteczka azotu i trzy cząsteczki wodoru dają dwie cząsteczki amoniaku: 2 atomy N i 6 atomów H po każdej stronie.'
+    state: { k1: 1, k2: 3, k3: 2, k4: 1 }
+    focus: rownanie
+  - title: Cztery cząsteczki stają się dwiema
+    text: 'Po lewej są 4 cząsteczki gazu, po prawej 2. Zapamiętaj tę obserwację – za chwilę wyjaśni, po co w reaktorze ogromne ciśnienie.'
+    state: { k1: 1, k2: 3, k3: 2, k4: 1 }
+parts:
+  - id: rownanie
+    name: Równanie reakcji
+    text: 'Synteza amoniaku z azotu i wodoru.'
+  - id: wspolczynnik
+    name: Współczynniki
+    text: 'Liczby cząsteczek każdej substancji.'
+  - id: substraty
+    name: Substraty
+    text: 'Azot $\text{N}_2$ i wodór $\text{H}_2$.'
+  - id: produkty
+    name: Produkt
+    text: 'Amoniak $\text{NH}_3$ – surowiec do nawozów azotowych.'
+  - id: waga
+    name: Waga
+    text: 'Staje poziomo, gdy po obu stronach jest tyle samo atomów każdego pierwiastka.'
+  - id: licznik
+    name: Licznik atomów
+    text: 'Atomy azotu i wodoru po lewej i po prawej stronie.'
+```
 
 **Głębokie „dlaczego?” chemiczne:** Powietrze składa się aż w $78\%$ z azotu ($\text{N}_2$), a azot jest absolutnie niezbędny do budowy białek i DNA każdej rośliny. Dlaczego więc jeszcze na przełomie XIX i XX wieku światu groziła katastrofalna klęska głodu z braku nawozów? Ponieważ dwa atomy w cząsteczce $\text{N}_2$ spaja niezwykle silne **wiązanie potrójne ($\text{N}\equiv\text{N}$)**! Rośliny nie potrafią go same rozerwać.
 
@@ -84,7 +127,7 @@ $$
 \text{ClO}\cdot + \text{O} \to \text{Cl}\cdot + \text{O}_2
 $$
 
-Zauważ, że atom chloru **wraca na końcu niezmieniony**! Jeden jedyny atom chloru z cząsteczki freonu potrafi zniszczyć **dziesiątki tysięcy cząsteczek ozonu**, otwierając (szczególnie w specyficznych warunkach zimowo-wiosennych nad Antarktydą) **dziurę ozonową**! Po odkryciu tego mechanizmu przez Mario Molinę, F. Sherwooda Rowlanda i Paula Crutzena (Nobel 1995) świat podpisał w 1987 r. **Protokół Montrealski** – globalny zakaz produkcji CFC. Dziura ozonowa stopniowo się zabliźnia, co jest jednym z największych triumfów nauki i dyplomacji środowiskowej.
+Zauważ, że atom chloru **wraca na końcu niezmieniony**! Jeden jedyny atom chloru z cząsteczki freonu potrafi zniszczyć **dziesiątki tysięcy cząsteczek ozonu**, otwierając (szczególnie w specyficznych warunkach zimowo-wiosennych nad Antarktydą) **dziurę ozonową**! Po odkryciu tego mechanizmu przez Mario Molinę, F. Sherwooda Rowlanda i Paula Crutzena (Nobel 1995) świat podpisał w 1987 r. **Protokół Montrealski**, w którym państwa zobowiązały się stopniowo ograniczyć i wycofać produkcję CFC. Dziura ozonowa stopniowo się zabliźnia, co jest jednym z największych triumfów nauki i dyplomacji środowiskowej.
 
 ```callout
 kind: ciekawostka
@@ -157,7 +200,7 @@ pairs:
   - { left: 'Maria Skłodowska-Curie', right: 'Rezygnacja z patentu na rad i mobilne pracownie RTG dla dobra wspólnego' }
   - { left: 'Thomas Midgley Jr.', right: 'Czteroetylek ołowiu i freony – rozwiązanie inżynierskie, które wywołało globalne kryzysy' }
   - { left: 'Rosalind Franklin', right: 'Fotografia 51 DNA i spór o uczciwe uznanie autorstwa danych badawczych' }
-  - { left: 'Protokół Montrealski (1987)', right: 'Globalny zakaz produkcji CFC prowadzący do stopniowej odbudowy warstwy ozonowej' }
+  - { left: 'Protokół Montrealski (1987)', right: 'Stopniowe wycofanie produkcji CFC prowadzące do odbudowy warstwy ozonowej' }
 ```
 
 ```reveal

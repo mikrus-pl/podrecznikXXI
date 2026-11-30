@@ -37,6 +37,52 @@ text: '**Ciśnienie osmotyczne** roztworu zależy od liczby cząstek (jonów i c
 
 Komórki roślinne posiadają sztywną celulozową ścianę komórkową, która chroni je przed rozsadzeniem. Komórki zwierzęce – w tym Twoje krwinki czerwone (erytrocyty) i neurony w mózgu – **nie mają ściany komórkowej**! Są otoczone wyłącznie cienką, delikatną błoną białkowo-lipidową. Zobacz, co dzieje się z erytrocytem, gdy otoczenie przestaje być izotoniczne:
 
+```scene
+model: biologia/blona-plynna-mozaika-i-plazmoliza
+title: Krwinka czerwona w trzech roztworach
+caption: 'Model bez skali. Żółte kropki to cząstki rozpuszczone (jony), błękitne strzałki – woda przechodząca przez błonę w obie strony; grubsza strzałka oznacza większy strumień. Po pęknięciu krwinki scena przy zmianie roztworu pokazuje nową krwinkę.'
+height: 470
+start: steps
+params: { widok: osmoza, komorka: erytrocyt, roztwor: izo }
+controls:
+  - id: roztwor
+    label: Roztwór na zewnątrz
+    type: choice
+    value: izo
+    options: [{ value: hipo, label: hipotoniczny }, { value: izo, label: izotoniczny }, { value: hiper, label: hipertoniczny }]
+steps:
+  - title: Sól fizjologiczna
+    text: 'Krwinka pływa w $0{,}9\%$ $\text{NaCl}$. Po obu stronach błony jest tyle samo cząstek rozpuszczonych w tej samej objętości wody – ciśnienie osmotyczne jest równe. Woda przechodzi w obie strony w tym samym tempie.'
+    state: { roztwor: izo }
+  - title: Dwa równe strumienie
+    text: 'Równowaga nie oznacza bezruchu. Cząsteczki wody stale przechodzą przez błonę, tylko tyle samo w każdą stronę. Dlatego objętość krwinki się nie zmienia.'
+    focus: woda
+    state: { roztwor: izo }
+  - title: Czysta woda w żyle
+    text: 'Teraz wokół krwinki jest czysta woda. Na zewnątrz nie ma jonów, więc w błonę uderza stamtąd więcej wolnych cząsteczek wody niż od środka. Przeważa strumień **do krwinki**: pęcznieje, a jej błona pęka. To **hemoliza**.'
+    state: { roztwor: hipo }
+  - title: Dlaczego nic jej nie zatrzymało?
+    text: 'Komórkę roślinną w wodzie podtrzymuje ściana komórkowa. Krwinka ma tylko cienką błonę, więc napływ wody nie ma się na czym zatrzymać.'
+    focus: krwinka
+    state: { roztwor: hipo }
+  - title: Woda morska
+    text: 'W wodzie morskiej (ok. $3{,}5\%$ soli) cząstek rozpuszczonych na zewnątrz jest prawie cztery razy więcej niż w krwince. Przeważa strumień wody **z krwinki** – komórka się kurczy i marszczy.'
+    state: { roztwor: hiper }
+  - title: Twoja kolej
+    text: 'Wróć do roztworu izotonicznego, a potem wybieraj pozostałe. Zanim klikniesz, przewidź, która strzałka zgrubieje.'
+    state: { roztwor: izo }
+parts:
+  - id: krwinka
+    name: Krwinka czerwona (erytrocyt)
+    text: 'Komórka bez ściany komórkowej. Jej objętość zależy od tego, ile wody przejdzie przez błonę.'
+  - id: roztwor
+    name: Roztwór wokół krwinki
+    text: 'Im więcej kropek, tym więcej cząstek rozpuszczonych i tym wyższe ciśnienie osmotyczne roztworu.'
+  - id: woda
+    name: Przepływ wody
+    text: 'Woda przechodzi przez błonę w obie strony. Przepływ netto idzie do roztworu o wyższym ciśnieniu osmotycznym.'
+```
+
 ```text
   ROZTWOR HIPOTONICZNY      ROZTWOR IZOTONICZNY       ROZTWOR HIPERTONICZNY
   (np. czysta woda)         (np. 0,9% NaCl)           (np. woda morska 3,5% NaCl)

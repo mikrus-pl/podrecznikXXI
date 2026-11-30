@@ -49,6 +49,66 @@ Przyjrzyjmy się głębokiemu „dlaczego?” stojącemu za każdym z tych pięc
 - **Jan Czochralski – porządek atomów decyduje o działaniu komputera.** W zwykłym kawałku krzemu atomy tworzą miliony drobnych, chaotycznie ustawionych kryształków, a ich granice hamują przepływ elektronów. W **metodzie Czochralskiego** (ang. *Czochralski process*) z roztopionego materiału powoli wyciąga się obracający się zarodek, na którym atomy osadzają się w jednym, ciągłym **monokrysztale** (*single crystal*). Choć sam Czochralski opracował ją w 1916 roku na metalach (m.in. cynie i ołowiu), by badać szybkość krystalizacji, od połowy XX wieku stała się ona fundamentem produkcji krzemowych wafli do procesorów. *Pomysł na inscenizację*: kilkudniowa hodowla jednego dużego kryształu ałunu lub soli kuchennej na nitce z zarodkiem jako wizualna analogia uporządkowanego wzrostu kryształu.
 - **Aleksander Wolszczan – jak wykryć ciemną planetę z odległości 2300 lat świetlnych?** Pierwszych **planet pozasłonecznych** (ang. *exoplanets*) nie dało się po prostu sfotografować. Wolszczan wykorzystał pulsar PSR B1257+12 – szybko wirującą gwiazdę neutronową działającą jak najdokładniejszy zegar w kosmosie (ponad $160$ obrotów na sekundę!). Krążące wokół niej planety delikatnie przyciągały pulsar grawitacją, przez co raz zbliżał się on minimalnie do Ziemi, a raz oddalał. Ponieważ fale radiowe biegną ze skończoną prędkością $c$, powodowało to cykliczne wyprzedzenia i opóźnienia impulsów radiowych rzędu tysięcznych części sekundy! *Pomysł na inscenizację*: prezentacja modelu „kołysania się” gwiazdy i planety wokół wspólnego środka masy.
 
+Przypomnij sobie w obrazie, skąd w rudzie uranu wzięły się rad i polon – i dlaczego ruda promieniuje silniej niż czysty uran.
+
+```scene
+model: fizyka/rozpad-jadra
+title: 'Od uranu do radu i polonu'
+caption: 'Kolejne prawdziwe przemiany szeregu uranowo-radowego (rzadkie boczne gałęzie pominięto). Nukleony leżą płasko, żeby dało się je policzyć; cząstka α i elektron są powiększone, antyneutrina z rozpadu β⁻ nie rysujemy.'
+height: 440
+params: { widok: rozpad, jadro: U-238, wykonane: 0 }
+controls:
+  - id: jadro
+    label: Jądro startowe
+    type: choice
+    value: U-238
+    options:
+      - { value: U-238, label: uran-238 }
+      - { value: Ra-226, label: rad-226 }
+steps:
+  - title: Uran-238 w rudzie
+    text: 'Blenda smolista to ruda uranu. Jądro uranu-238 ma $92$ protony i $146$ neutronów. Jest nietrwałe, choć rozpada się bardzo powoli – połowa jąder potrzebuje na to ok. $4{,}5$ miliarda lat.'
+    state: { jadro: U-238, wykonane: 0 }
+  - title: Pierwsza przemiana
+    text: 'Z jądra odlatuje **cząstka α** (2 protony i 2 neutrony). Zostaje $90$ protonów – to już nie uran, lecz tor-234. Promieniotwórczość zmienia jeden pierwiastek w inny: jest cechą samego atomu, a nie związku chemicznego, w którym atom siedzi.'
+    state: { jadro: U-238, wykonane: 1 }
+  - title: Dwa rozpady β⁻
+    text: 'Tor-234 też jest nietrwały. W dwóch kolejnych rozpadach $\beta^-$ neutron zmienia się w proton i z jądra wylatuje elektron. Liczba protonów rośnie: $90 \to 91 \to 92$. Znów mamy uran, ale lżejszy: uran-234.'
+    state: { jadro: U-238, wykonane: 3 }
+  - title: 'Rad: 88 protonów'
+    text: 'Dwa następne rozpady α zabierają po 2 protony: $92 \to 90 \to 88$. Powstał **rad-226** – pierwiastek, który Maria Skłodowska-Curie i Piotr Curie wydzielili z ton rudy w śladowej ilości.'
+    focus: liczniki
+    state: { jadro: U-238, wykonane: 5 }
+  - title: 'Polon: 84 protony'
+    text: 'Rad rozpada się dalej: przez gazowy radon-222 do **polonu-218**. Niżej w szeregu są jeszcze polon-214 i polon-210 – ten ostatni, najtrwalszy z nich, to izotop wykryty w 1898 roku i nazwany na cześć Polski.'
+    state: { jadro: U-238, wykonane: 7 }
+  - title: Dlaczego ruda świeci mocniej niż uran?
+    text: 'W rudzie leżącej w skale przez miliony lat nagromadziły się wszystkie ogniwa szeregu. Każde jest promieniotwórcze, więc na jeden rozpad uranu przypada po jednym rozpadzie każdego z kilkunastu kolejnych jąder. Czysty, świeżo wydzielony uran tych ogniw nie ma – dlatego elektrometr pokazywał dla rudy kilkakrotnie większy prąd jonizacji.'
+    state: { jadro: U-238, wykonane: 7 }
+  - title: 'Twoja kolej: do trwałego ołowiu'
+    text: 'Klikaj podświetlone przyciski przemian, aż dojdziesz do trwałego ołowiu-206. Przed każdym kliknięciem przewidź nowe $A$ i $Z$. Ile rozpadów α i ile β⁻ dzieli uran-238 od ołowiu-206? Sprawdź rachunkiem: $A$ maleje tylko w rozpadach α, każdy o $4$.'
+    state: { jadro: U-238, wykonane: 7 }
+parts:
+  - id: proton
+    name: Protony
+    text: 'Różowe kulki. Ich liczba $Z$ decyduje, jaki to pierwiastek: 92 – uran, 88 – rad, 84 – polon, 82 – ołów.'
+  - id: neutron
+    name: Neutrony
+    text: 'Szare kulki. W rozpadzie α ubywają dwa, a w rozpadzie β⁻ jeden neutron zmienia się w proton.'
+  - id: liczniki
+    name: Liczniki Z, N, A
+    text: 'Po każdej przemianie pokazują skład jądra i zmianę: α to $-2$, $-2$, $-4$, a β⁻ to $+1$, $-1$, $0$.'
+  - id: zapis
+    name: Równanie przemiany
+    text: 'Zapis ostatniej przemiany. Sumy górnych indeksów i sumy dolnych indeksów po obu stronach strzałki są równe.'
+  - id: czastka
+    name: Wyrzucona cząstka
+    text: 'Cząstka α (jądro helu), elektron albo foton γ. To one jonizowały powietrze w komorze, a elektrometr mierzył powstały prąd.'
+  - id: przemiany
+    name: Przyciski przemian
+    text: 'Jaśniejszy przycisk to przemiana, której bieżące jądro naprawdę ulega. Pozostałe nie zadziałają.'
+```
+
 ## Warsztat spotkania z nauką: jak skorzystać z wykładu lub festiwalu?
 
 Udział w wykładzie otwartym na uczelni, w centrum nauki albo na festiwalu naukowym daje najwięcej, gdy traktujesz go jak aktywne śledztwo, a nie bierne słuchanie.
@@ -114,6 +174,63 @@ text: 'Nigdy nie wprowadzaj trzech poprawek jednocześnie! Zmień **tylko jeden 
 ```
 
 ### Ścieżka B: Analiza przemian energii mechanicznej w wybranej dyscyplinie sportu
+
+Zanim rozpiszesz przemiany energii w sporcie, przypomnij sobie ich księgowość na modelu, w którym wszystko da się zmierzyć.
+
+```scene
+model: fizyka/kolejka-energii
+title: 'Księgowość energii: wzór dla obu ścieżek projektu'
+caption: 'Wagonik rusza bez prędkości; w modelu $g = 10\ \text{m/s}^2$. Opory ruchu to stała siła równa wybranemu procentowi ciężaru. Tor jest w skali, wagonik powiększony, film przyspieszony.'
+height: 460
+params: { poziom: 0 }
+controls:
+  - { id: h, label: Wysokość startu, type: slider, min: 5, max: 20, step: 1, value: 10, unit: m }
+  - { id: masa, label: Masa wagonika, type: slider, min: 250, max: 750, step: 50, value: 500, unit: kg }
+  - { id: tarcie, label: Opory ruchu, type: slider, min: 0, max: 20, step: 1, value: 0, unit: '% ciężaru' }
+  - { id: jazda, label: Jazda, type: toggle, value: false }
+steps:
+  - title: Zapas na starcie
+    text: 'Wagonik o masie $500\text{ kg}$ stoi na wysokości $10\text{ m}$. Cała jego energia to energia potencjalna grawitacji: $E_p = m g h = 500\text{ kg} \cdot 10\ \text{m/s}^2 \cdot 10\text{ m} = 50\text{ kJ}$.'
+    state: { h: 10, masa: 500, tarcie: 0, jazda: false }
+  - title: 'Wysokość zamienia się w ruch'
+    text: 'Na dnie doliny cały zapas stał się energią kinetyczną: $\frac{1}{2} m v^2 = 50\text{ kJ}$, czyli $v = \sqrt{2 g h} \approx 14\ \text{m/s}$. W skoku o tyczce ta sama przemiana biegnie w drugą stronę: prędkość rozbiegu zamienia się w wysokość.'
+    state: { h: 10, masa: 500, tarcie: 0, jazda: true, do: dolina }
+  - title: Masa się skraca
+    text: 'Cięższy wagonik ($750\text{ kg}$) ma półtora raza wyższe słupki energii, ale na dole jedzie **tak samo szybko**. W równaniu $m g h = \frac{1}{2} m v^2$ masa stoi po obu stronach. Dlatego o wysokości skoku decyduje prędkość rozbiegu, a nie masa zawodniczki czy zawodnika.'
+    state: { h: 10, masa: 750, tarcie: 0, jazda: true, do: dolina }
+  - title: 'Rzeczywisty układ: opory i sprawność'
+    text: 'Start z $20\text{ m}$ i opory równe $10\%$ ciężaru. Na dole wagonik ma $81\text{ kJ}$ energii kinetycznej ze $100\text{ kJ}$ zapasu – sprawność tej przemiany to $\eta = 81\%$. Pozostałe $19\text{ kJ}$ nie zniknęło: ogrzało tor, koła i powietrze (pomarańczowy słupek).'
+    state: { h: 20, masa: 500, tarcie: 10, jazda: true, do: dolina }
+  - title: Suma się zgadza zawsze
+    text: 'Limonkowy słupek – suma energii potencjalnej, kinetycznej i rozproszonej – nie drgnął ani razu. Taki sam bilans zapisz dla swojego prototypu albo dyscypliny: co jest energią wejściową, co użyteczną, a dokąd ucieka reszta.'
+    focus: energia-calkowita
+    state: { h: 20, masa: 500, tarcie: 10, jazda: true, do: zwrot }
+  - title: 'Twoja kolej: jeden parametr naraz'
+    text: 'Zostaw wysokość $20\text{ m}$ i zmieniaj **tylko** opory: $0\%$, $5\%$, $10\%$, $20\%$. Za każdym razem puść wagonik, odczytaj energię kinetyczną na dnie doliny i policz sprawność. Potem wróć do oporów $0\%$ i sprawdź przewidywanie: czy start z dwa razy większej wysokości ($20\text{ m}$ zamiast $10\text{ m}$) daje na dole dwa razy większą prędkość?'
+    state: { h: 20, masa: 500, tarcie: 0, jazda: false }
+parts:
+  - id: wagonik
+    name: Wagonik
+    text: 'Rusza bez prędkości. Błękitna strzałka pokazuje jego prędkość. Na starcie możesz go przeciągnąć po torze wyżej albo niżej.'
+  - id: tor
+    name: Tor
+    text: 'Dolina, wzniesienie 12 m, druga dolina i stroma ściana. Przy włączonych oporach tor w miejscach przejazdu robi się pomarańczowy – tam energia mechaniczna zamienia się w ciepło.'
+  - id: energia-potencjalna
+    name: Energia potencjalna grawitacji
+    text: '$E_p = m g h$. W skoku o tyczce to ona rośnie na końcu, kosztem energii sprężystości zgiętej tyczki.'
+  - id: energia-kinetyczna
+    name: Energia kinetyczna
+    text: '$E_k = \frac{1}{2} m v^2$. Zależy od kwadratu prędkości, więc niewielki wzrost prędkości daje wyraźnie większy zapas energii.'
+  - id: energia-rozproszona
+    name: Energia rozproszona
+    text: 'Część, którą opory zamieniły w ciepło. W prototypie to ona obniża sprawność $\eta$ poniżej $100\%$.'
+  - id: energia-calkowita
+    name: Suma energii
+    text: 'Potencjalna + kinetyczna + rozproszona. Nie zmienia się w żadnej chwili – energia tylko zmienia formę.'
+  - id: bilans
+    name: Bilans w liczbach
+    text: 'Te same energie w kilodżulach. Zatrzymaj wagonik w dowolnej chwili i sprawdź, czy suma się zgadza.'
+```
 
 Sport to wielkie laboratorium zasad dynamiki i energii! Wybierz jedną dyscyplinę, nagraj krótki fragment lub przeanalizuj ogólnodostępne dane z zawodów i rozpisz łańcuch przemian energii:
 - **Skok o tyczce** (ang. *pole vault*): energia chemiczna mięśni podczas rozbiegu zamienia się w **energię kinetyczną** ($E_k = \frac{1}{2} m v^2$). W chwili wbicia tyczki energia kinetyczna magazynuje się chwilowo jako **energia potencjalna sprężystości** ($E_{\text{spr}}$) zgiętej tyczki z włókna szklanego i węglowego, a następnie niemal bez strat przechodzi w **energię potencjalną grawitacji** ($E_p = m g h$), wynosząc sportowca ponad 6 metrów nad ziemię! Dlaczego giętka tyczka bije na głowę sztywną bambusową lub aluminiową? Bo działa jak sprawna **sprężyna buforowa** – łagodnie zamienia poziomy pęd rozbiegu w wygięcie bez bolesnego szarpnięcia (pozwalając biec szybciej i trzymać tyczkę wyżej), a potem oddaje zmagazynowaną energię sprężystości w górę!

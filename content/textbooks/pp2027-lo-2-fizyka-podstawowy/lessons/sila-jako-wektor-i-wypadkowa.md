@@ -33,6 +33,82 @@ Zanim zaczniemy rysować strzałki i układać wzory, rozszyfrujmy pochodzenie l
 
 Wyobraź sobie, że pomagasz przestawić ciężką szafę i słyszysz polecenie: „Popchnij ją siłą $100\text{ N}$!”. Nadal nie wiesz, co dokładnie zrobić. Masz pchnąć w lewo czy w prawo? Poziomo czy ukośnie w górę? Chwycić u dołu przy podłodze czy u samej góry (gdzie szafa łatwo się przewróci)?
 
+Zanim nazwiemy te informacje, obejrzyj je na strzałce jednej siły.
+
+```scene
+model: fizyka/sily-wokol-nas
+title: Jedna strzałka, cztery informacje
+caption: 'Ciągniesz sanki z bagażem (razem 15 kg) równym tempem. Każda strzałka to jedna siła działająca na sanki. Długości strzałek są proporcjonalne do wartości sił (pasek w legendzie pokazuje skalę; w każdej sytuacji jest inna). Scena przyjmuje $g = 10\ \text{N/kg}$. Żółte strzałki to siły kontaktowe, fioletowe – działające na odległość.'
+height: 460
+params: { sytuacja: sanki }
+controls:
+  - id: sytuacja
+    label: Sytuacja
+    type: choice
+    options:
+      - { value: sanki, label: Sanki }
+      - { value: stol, label: Książka }
+      - { value: spadochron, label: Spadochron }
+      - { value: pilka, label: Piłka }
+      - { value: magnes, label: Magnes }
+      - { value: balon, label: Balon }
+steps:
+  - title: Siła ma nadawcę i odbiorcę
+    text: 'Sznurek ciągnie sanki. Żółta strzałka pokazuje tę jedną siłę, a karta u góry mówi, **kto działa na co**: sznurek (Twoja ręka) działa na sanki. Bez drugiego ciała nie byłoby żadnej strzałki – siła to zawsze oddziaływanie dwóch ciał.'
+    state: { sytuacja: sanki }
+    focus: ciag
+  - title: 'Pierwsza informacja: wartość'
+    text: 'Jak mocno? **30 N** – to ostatnia liczba na karcie. Na rysunku wartość widać jako **długość** strzałki: pasek w legendzie na dole odpowiada 50 N, więc strzałka 30 N jest od niego krótsza.'
+    state: { sytuacja: sanki }
+    focus: ciag
+  - title: 'Druga informacja: kierunek'
+    text: 'Przerywana linia przechodząca przez strzałkę to prosta, wzdłuż której działa siła. Tutaj jest **pozioma**. Sam kierunek nie mówi jeszcze, czy siła działa w prawo, czy w lewo.'
+    state: { sytuacja: sanki }
+    focus: ciag
+  - title: 'Trzecia informacja: zwrot'
+    text: 'Zwrot pokazuje **grot**. Porównaj siłę tarcia śniegu o płozy z siłą ciągu: ta sama wartość (30 N), ten sam kierunek (poziomy), ale zwrot **w lewo** zamiast w prawo. Dwie siły mogą się różnić wyłącznie zwrotem – i wtedy działają przeciwko sobie.'
+    state: { sytuacja: sanki }
+    focus: tarcie
+  - title: 'Czwarta informacja: punkt przyłożenia'
+    text: 'Kropka na początku strzałki to miejsce, w którym siła „chwyta” ciało. Siłę ciężkości rysujemy od **środka** sanek, bo Ziemia przyciąga każdy ich kawałek. Siła ciągu zaczyna się tam, gdzie przywiązany jest sznurek, a tarcie – na styku płóz ze śniegiem.'
+    state: { sytuacja: sanki }
+    focus: ciezkosc
+  - title: Twoja kolej
+    text: 'Wybierz inną sytuację i kliknij dowolną strzałkę. Zanim przeczytasz kartę, powiedz na głos cztery informacje: wartość, kierunek, zwrot i punkt przyłożenia – oraz to, które dwa ciała na siebie działają.'
+    state: { sytuacja: spadochron }
+parts:
+  - id: ciag
+    name: Siła ciągu sznurka
+    text: 'Wartość 30 N, kierunek poziomy, zwrot w prawo, punkt przyłożenia – miejsce, w którym sznurek jest przywiązany do sanek. Działa: sznurek na sanki.'
+  - id: tarcie
+    name: Siła tarcia
+    text: 'Wartość 30 N, kierunek poziomy, zwrot w lewo (przeciwnie do ruchu), punkt przyłożenia – styk płóz ze śniegiem. Działa: śnieg na sanki.'
+  - id: ciezkosc
+    name: Siła ciężkości
+    text: 'Kierunek pionowy, zwrot w dół, punkt przyłożenia – środek ciała. Działa: Ziemia na ciało, bez dotyku. Dla sanek z bagażem (15 kg) jej wartość to 150 N.'
+  - id: sprezystosc
+    name: Siła sprężystości podłoża
+    text: 'Kierunek pionowy, zwrot w górę, punkt przyłożenia – powierzchnia styku. Podłoże ugina się odrobinę i wypycha ciało prostopadle do swojej powierzchni.'
+  - id: nacisk
+    name: Siła nacisku
+    text: 'Uwaga na odbiorcę: książka naciska **na stół**. Punkt przyłożenia tej siły leży na blacie, a nie na książce.'
+  - id: opor
+    name: Siła oporu powietrza
+    text: 'Kierunek pionowy, zwrot w górę – przeciwnie do ruchu opadającego spadochronu. Punkt przyłożenia: czasza, w którą uderza powietrze.'
+  - id: wypor
+    name: Siła wyporu
+    text: 'Kierunek pionowy, zwrot w górę. Punkt przyłożenia: środek zanurzonej części piłki, czyli niżej niż punkt przyłożenia siły ciężkości.'
+  - id: magnetyczna
+    name: Siła magnetyczna
+    text: 'Magnes działa na spinacz bez dotyku. Kierunek pionowy, zwrot w górę, wartość 0,05 N – większa niż siła ciężkości spinacza (0,02 N).'
+  - id: elektryczna
+    name: Siła elektryczna
+    text: 'Naelektryzowany balon działa na skrawek papieru bez dotyku. Wartość jest malutka (0,003 N), ale strzałka nadal ma kierunek, zwrot i punkt przyłożenia.'
+  - id: legenda
+    name: Kolory i skala
+    text: 'Pasek „skala” mówi, ilu niutonom odpowiada dana długość strzałki. Bez skali z rysunku nie da się odczytać wartości siły.'
+```
+
 Aby całkowicie opisać wektor siły, trzeba podać **cztery cechy**:
 
 1. **Wartość** (*magnitude*) – liczba z jednostką, np. $100\text{ N}$. Na rysunku odpowiada jej długość strzałki w ustalonej skali (np. $1\text{ cm} \leftrightarrow 20\text{ N}$).
@@ -93,6 +169,70 @@ Ciało nie potrafi „posłuchać” każdej siły osobno i rozlecieć się w cz
 kind: definicja
 title: Siła wypadkowa
 text: '**Siła wypadkowa** ($\vec{F}_{\text{w}}$, ang. *net force*) to jedna siła, która zastępuje jednoczesne działanie kilku sił przyłożonych do tego samego ciała – wywołuje dokładnie taki sam skutek dynamiczny jak wszystkie te siły razem. Zapisujemy ją jako sumę wektorową: $\vec{F}_{\text{w}} = \vec{F}_1 + \vec{F}_2 + \dots$'
+```
+
+Najpierw zobacz to na wózku, który pchają dwie osoby – reguły zapiszemy zaraz potem.
+
+```scene
+model: fizyka/wozek-sily
+title: Dwie siły na jednej prostej – jedna siła wypadkowa
+caption: 'Ciężki wózek (250 kg) na poziomym torze, opory ruchu pomijamy. $F_1$ zawsze działa w prawo, zwrot $F_2$ wybierasz pod sceną. Limonkowa strzałka u góry to siła wypadkowa $F_w$ (pusty krążek oznacza $F_w = 0$). Kreski na torze są co 1 m, kamera jedzie razem z wózkiem.'
+height: 460
+params: { tryb: wozek, rachunek: fw, m: 250, skala: 400, czas: 5, v0: 2, vmax: 8, n1: 'F₁', n2: 'F₂', poprzedni: false }
+controls:
+  - { id: f1, label: 'Siła F₁ (w prawo)', type: slider, min: 0, max: 200, step: 10, value: 200, unit: N }
+  - { id: f2, label: 'Siła F₂', type: slider, min: 0, max: 200, step: 10, value: 0, unit: N }
+  - id: lewa
+    label: Zwrot siły F₂
+    type: choice
+    options:
+      - { value: zgodna, label: 'w prawo, jak F₁' }
+      - { value: lina, label: 'w lewo, przeciwnie' }
+  - { id: rozped, label: Rozpędź wcześniej wózek, type: toggle, value: false }
+steps:
+  - title: Jedna siła
+    text: 'Jedna osoba pcha wózek w prawo siłą $F_1 = 200\ \text{N}$. Innych sił poziomych nie ma, więc ta jedna siła jest od razu siłą wypadkową: $F_w = 200\ \text{N}$ w prawo.'
+    state: { f1: 200, f2: 0, lewa: zgodna, rozped: false, graj: false }
+  - title: Ten sam zwrot – dodajemy
+    text: 'Dołącza druga osoba i pcha w tę samą stronę siłą $F_2 = 150\ \text{N}$ – jak przy zepsutym aucie z Kroku 1 poniżej. Strzałki ustawiają się jedna za drugą: $F_w = 200\ \text{N} + 150\ \text{N} = 350\ \text{N}$. Wózek reaguje tak, jakby pchała go jedna osoba siłą 350 N – i szybko nabiera prędkości.'
+    state: { f1: 200, f2: 150, lewa: zgodna, rozped: false, graj: true }
+  - title: Przeciwne zwroty – odejmujemy
+    text: 'Druga osoba przechodzi na drugą stronę i pcha **w lewo** siłą 150 N. Teraz siły działają przeciwko sobie: 150 N z siły $F_1$ idzie na zniesienie $F_2$, a na zmianę ruchu zostaje tylko nadwyżka: $F_w = 200\ \text{N} - 150\ \text{N} = 50\ \text{N}$ w prawo. Wózek rusza, ale siedem razy wolniej nabiera prędkości niż przed chwilą.'
+    state: { f1: 200, f2: 150, lewa: lina, rozped: false, graj: true }
+  - title: Zwrot wypadkowej wyznacza silniejsza siła
+    text: 'Zamieniamy wartości: w prawo 150 N, w lewo 200 N. Wartość wypadkowej jest ta sama, $F_w = 200\ \text{N} - 150\ \text{N} = 50\ \text{N}$, ale jej zwrot jest teraz **w lewo** – i w lewo rusza wózek. Na wykresie prędkość schodzi poniżej zera, czyli wózek jedzie w lewo.'
+    state: { f1: 150, f2: 200, lewa: lina, rozped: false, graj: true }
+  - title: Równowaga sił w spoczynku
+    text: 'Obie osoby pchają tak samo mocno: 200 N w prawo i 200 N w lewo. $F_w = 0\ \text{N}$ – zamiast strzałki widzisz pusty krążek. Siły **działają**, ale się równoważą, więc stojący wózek dalej stoi.'
+    state: { f1: 200, f2: 200, lewa: lina, rozped: false, graj: true }
+  - title: Równowaga sił w ruchu
+    text: 'Te same siły, 200 N i 200 N, ale wózek wcześniej rozpędzono do 2 m/s. Wypadkowa znów jest zerem, więc nic nie zmienia prędkości: wózek jedzie dalej ze **stałą prędkością** 2 m/s, a wykres $v(t)$ jest poziomą linią. Równowaga sił to nie bezruch, tylko brak zmiany prędkości.'
+    state: { f1: 200, f2: 200, lewa: lina, rozped: true, graj: true }
+  - title: Wypadkowa przeciwna do ruchu
+    text: 'Wózek jedzie w prawo z prędkością 2 m/s, a siła w lewo przeważa: $F_w = 50\ \text{N}$ w lewo, czyli przeciwnie do prędkości. Wózek **hamuje** – po 5 s jedzie już tylko 1 m/s, choć wciąż w prawo.'
+    state: { f1: 150, f2: 200, lewa: lina, rozped: true, graj: true }
+  - title: Twoja kolej
+    text: 'Ustaw obie siły i zwrot $F_2$. Zanim naciśniesz start, policz wartość $F_w$, określ jej zwrot i przewidź: wózek ruszy, przyspieszy, zahamuje czy zachowa prędkość? Sprawdź też wózek wcześniej rozpędzony.'
+    state: { f1: 120, f2: 80, lewa: lina, rozped: false, graj: false }
+parts:
+  - id: wozek
+    name: Wózek
+    text: 'Ciało, na które działają obie siły. Wypadkową wolno liczyć tylko z sił przyłożonych do **tego samego** ciała.'
+  - id: sila-ciagu
+    name: Siła F₁ (i F₂ o tym samym zwrocie)
+    text: 'Fioletowe strzałki działają w prawo. Gdy $F_2$ ma ten sam zwrot co $F_1$, jej strzałka jest doklejona za strzałką $F_1$ – długości, a więc i wartości, się dodają.'
+  - id: sila-oporu
+    name: Siła F₂ o przeciwnym zwrocie
+    text: 'Pomarańczowa strzałka w lewo. Ma ten sam kierunek co $F_1$ (poziomy), ale przeciwny zwrot, dlatego jej wartość odejmujemy.'
+  - id: sila-wypadkowa
+    name: Siła wypadkowa Fw
+    text: 'Jedna siła, która zastępuje obie. Jej zwrot jest taki jak zwrot silniejszej siły. Pusty krążek oznacza $F_w = 0\ \text{N}$ – siły się równoważą.'
+  - id: tor
+    name: Tor
+    text: 'Kreski co 1 m, liczby co 5 m. Kamera jedzie razem z wózkiem, więc to tor przesuwa się pod kołami.'
+  - id: wykres
+    name: Wykres v(t)
+    text: 'Prędkość wózka od czasu. Linia rośnie albo opada tylko wtedy, gdy $F_w \neq 0$; przy równowadze sił jest pozioma. Wartości poniżej zera oznaczają jazdę w lewo.'
 ```
 
 Jak wyznaczyć wypadkową graficznie i liczbowo? Przejdź przez trzy podstawowe przypadki krok po kroku.

@@ -21,7 +21,7 @@ Tę samą pułapkę, tylko znacznie lepiej zamaskowaną, spotkasz w grach plansz
 
 ## Głębokie „dlaczego?”: jeden święty warunek definicji Laplace'a
 
-Pod koniec XVIII wieku francuski matematyk Pierre-Simon Laplace sformułował **klasyczną definicję prawdopodobieństwa**:
+Na początku XIX wieku (w 1812 roku, w dziele *Théorie analytique des probabilités*) francuski matematyk Pierre-Simon Laplace sformułował **klasyczną definicję prawdopodobieństwa**:
 
 $$
 P(A) = \frac{|A|}{|\Omega|}
@@ -43,6 +43,52 @@ Sprawdź, co się dzieje, gdy ten warunek zostanie złamany:
    - **Suma $7$** powstaje aż na **6** różnych sposobów: $(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)$. Stąd $P(\text{suma } 7) = \frac{6}{36} = \frac{1}{6}$.
 
 Dlatego suma $7$ wypada dokładnie **sześć razy częściej** niż suma $2$!
+
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: 'Suma 7 kontra suma 2'
+caption: 'Pierwsza kostka – wiersze (niebieskie liczby), druga – kolumny (fioletowe); w polach sumy oczek. Przełączaj zdarzenia i wykonuj serie rzutów przyciskami w scenie.'
+height: 470
+params: { widok: symulator }
+controls:
+  - id: zdarzenie
+    label: Zdarzenie A
+    type: choice
+    value: suma-7
+    options:
+      - { value: suma-7, label: suma 7 }
+      - { value: suma-2, label: suma 2 }
+      - { value: co-najmniej-orzel, label: 'dwie monety: co najmniej orzeł' }
+steps:
+  - title: 36 równoprawnych par
+    text: 'Jednakowo prawdopodobne są **pary** $(a, b)$, a nie sumy. Suma $7$ leży na całej przekątnej: $6$ pól z $36$, więc $P = \frac{1}{6}$.'
+    state: { zdarzenie: suma-7, proby: 0 }
+  - title: Suma 2 – jedno pole
+    text: 'Sumę $2$ daje tylko para $(1, 1)$: $P = \frac{1}{36}$. Siódemka ma sześć razy więcej sprzyjających par.'
+    state: { zdarzenie: suma-2, proby: 0 }
+  - title: Tysiąc rzutów
+    text: 'Po $1000$ rzutach częstość sumy $7$ leży blisko $\frac{1}{6} \approx 0{,}167$ – a nie blisko $\frac{1}{11}$, jak sugerowałoby „$11$ możliwych sum”.'
+    state: { zdarzenie: suma-7, proby: 1000 }
+  - title: Pułapka d’Alemberta
+    text: 'Dwie monety dają $4$ równoprawne pary: $OO$, $OR$, $RO$, $RR$. Co najmniej jeden orzeł – $3$ z $4$, czyli $\frac{3}{4}$, a nie $\frac{2}{3}$.'
+    state: { zdarzenie: co-najmniej-orzel, proby: 0 }
+parts:
+  - id: wyniki
+    name: Przestrzeń Ω
+    text: 'Wszystkie równoprawne wyniki – tu uporządkowane pary.'
+  - id: zdarzenie
+    name: Zdarzenie A
+    text: 'Opis zdarzenia i liczba elementów $\lvert \Omega \rvert$.'
+  - id: prawdopodobienstwo
+    name: P(A)
+    text: '$\frac{\lvert A \rvert}{\lvert \Omega \rvert}$ – liczba pól sprzyjających przez liczbę wszystkich pól.'
+  - id: wykres
+    name: Częstość
+    text: 'Częstość po kolejnych próbach zbliża się do $P(A)$.'
+  - id: losowanie
+    name: Przyciski losowania
+    text: 'Pojedynczy rzut albo serie rzutów.'
+```
 
 ```callout
 kind: ciekawostka
@@ -122,6 +168,46 @@ Gdy doświadczenie przebiega **etap po etapie**, a szanse poszczególnych wynik�
 ### Przykład 2: Dwa losowania z pudełka ze zwracaniem
 
 **Treść:** W nieprzezroczystym pudełku znajdują się **$3$ kule białe** i **$2$ kule czarne** (razem $5$ kul). Losujemy jedną kulę, zapisujemy jej kolor, **wrzucamy ją z powrotem do pudełka** i losujemy drugi raz. Jakie jest prawdopodobieństwo, że wylosujemy kule **różnych kolorów**?
+
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: Drzewko w tabelce – 25 par kul
+caption: 'Te same dwa losowania ze zwracaniem co na drzewku poniżej. Wiersz – pierwsza kula, kolumna – druga; pól sprzyjających jest tyle, ile iloczyn liczników na gałęziach.'
+height: 470
+params: { widok: symulator, doswiadczenie: dwie-kule, czerwone: 0, zielone: 0, niebieskie: 0, biale: 3, czarne: 2, zwracanie: true }
+controls:
+  - id: zdarzenie
+    label: Zdarzenie
+    type: choice
+    value: rozne-kolory
+    options:
+      - { value: rozne-kolory, label: różne kolory }
+      - { value: dwie-biale, label: dwie białe }
+      - { value: dwie-czarne, label: dwie czarne }
+steps:
+  - title: Różne kolory
+    text: 'Biała, potem czarna: $3 \cdot 2 = 6$ pól; czarna, potem biała: kolejne $6$. Razem $12$ z $25$, czyli $\frac{12}{25}$ – tyle co suma dwóch gałęzi drzewka.'
+    state: { zdarzenie: rozne-kolory, proby: 0 }
+  - title: Dwie białe
+    text: '$3 \cdot 3 = 9$ pól z $25$: $\frac{9}{25} = \frac{3}{5} \cdot \frac{3}{5}$ – wzdłuż gałęzi prawdopodobieństwa się mnożą.'
+    state: { zdarzenie: dwie-biale, proby: 0 }
+  - title: Kontrola sumą
+    text: 'Dwie czarne to $4$ pola. $9 + 6 + 6 + 4 = 25$ – końcówki drzewka dają razem $1$.'
+    state: { zdarzenie: dwie-czarne, proby: 0 }
+  - title: Twoja kolej
+    text: 'Wróć do różnych kolorów i wykonaj serię $1000$ losowań. Czy częstość zbliża się do $0{,}48$?'
+    state: { zdarzenie: rozne-kolory, proby: 0 }
+parts:
+  - id: wyniki
+    name: Tabelka par kul
+    text: 'Każda para (pierwsza kula, druga kula) jest tak samo prawdopodobna – $\frac{1}{25}$.'
+  - id: prawdopodobienstwo
+    name: Prawdopodobieństwo
+    text: 'Pola sprzyjające przez $25$.'
+  - id: losowanie
+    name: Losowanie
+    text: 'Serie losowań ze zwracaniem.'
+```
 
 **Rozwiązanie z drzewkiem:** Ponieważ kulę wrzucamy z powrotem, w obu losowaniach szansa na kulę białą wynosi $\frac{3}{5}$, a na czarną $\frac{2}{5}$.
 

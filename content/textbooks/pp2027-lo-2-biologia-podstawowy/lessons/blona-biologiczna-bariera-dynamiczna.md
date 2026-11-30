@@ -17,12 +17,76 @@ Wyobraź sobie, że projektujesz miniaturową fabrykę zanurzoną w słonej wodz
 
 1. Ma grubość zaledwie około $7\text{–}10\text{ nm}$ (nanometrów – jest około $10\,000$ razy cieńszy od kartki papieru!).
 2. Jeśli mikroskopijna igła przebije go na wylot, dziura musi **sama natychmiast się zasklepić**, bez żadnego murarza.
-3. Musi swobodnie wpuszczać tlen ($\text{O}_2$) i wypuszczać dwutlenek węgla ($\text{CO}_2$), przepuszczać wodę oraz glukozę, ale **bezwzględnie blokować przypadkowe jony** ($\text{Na}^+$, $\text{K}^+$, $\text{Ca}^{2+}$), które zalałyby wnętrze fabryki.
+3. Musi swobodnie wpuszczać tlen ($\text{O}_2$) i wypuszczać dwutlenek węgla ($\text{CO}_2$), przepuszczać wodę, glukozę wpuszczać tylko przez specjalne „bramki”, a **bezwzględnie blokować przypadkowe jony** ($\text{Na}^+$, $\text{K}^+$, $\text{Ca}^{2+}$), które zalałyby wnętrze fabryki.
 4. Musi pozwolić całej fabryce rosnąć, dzielić się na pół, wyginać i wysyłać na zewnątrz zapakowane paczki białek.
 
 Sztywny betonowy mur nie sprostałby żadnemu z tych zadań – pękłby przy pierwszym ruchu. Dlatego życie na Ziemi zbudowało granicę komórki z **płynnego filmu lipidowo-białkowego**, przypominającego konsystencją oliwę z oliwek, w której swobodnie pływają wyspecjalizowane białkowe „bramki”.
 
 ## Głębokie dlaczego: jak woda sama zmusza tłuszcz do ułożenia błony?
+
+Najpierw obejrzyj błonę w przekroju – nazwy jej części poznasz krok po kroku.
+
+```scene
+model: biologia/blona-plynna-mozaika-i-plazmoliza
+title: Błona komórkowa w przekroju – płynna mozaika
+caption: 'Schemat bez skali: prawdziwa błona ma grubość ok. 7–10 nm i zawiera miliony fosfolipidów. Wskaźnik płynności jest umowny – pokazuje kierunek zmian, a nie wynik pomiaru.'
+height: 460
+start: steps
+params: { widok: blona, transport: brak, temperatura: 25, cholesterol: true }
+controls:
+  - { id: temperatura, label: Temperatura, type: slider, min: 0, max: 45, step: 1, value: 25, unit: "°C" }
+  - { id: cholesterol, label: Cholesterol w błonie, type: toggle, value: true }
+steps:
+  - title: Kulka i dwie nitki
+    text: 'Każda kulka z dwiema nitkami to jedna cząsteczka **fosfolipidu**. Kulka (główka) dobrze czuje się w wodzie. Nitki (ogony kwasów tłuszczowych) woda wypycha ze swojego otoczenia.'
+    focus: fosfolipidy
+    state: { transport: brak, temperatura: 25, cholesterol: true }
+  - title: Woda jest po obu stronach
+    text: 'Nad błoną jest płyn pozakomórkowy, pod nią cytozol – po obu stronach woda. Ogony mogą się przed nią schować tylko w jeden sposób: dwie warstwy ustawiają się ogonami do siebie, a główkami do wody. Tak powstaje **dwuwarstwa**.'
+    state: { transport: brak, temperatura: 25, cholesterol: true }
+  - title: Mozaika białek
+    text: 'W dwuwarstwie tkwią białka przechodzące przez nią na wylot: **kanałowe** (tunel z porem pośrodku), **nośnikowe** (dwa ruchome płaty) i **pompa**. Kliknij każde z nich w trybie „Odkrywaj”.'
+    state: { transport: brak, temperatura: 25, cholesterol: true }
+  - title: Cukry tylko na zewnątrz
+    text: 'Zielone, rozgałęzione łańcuchy to reszty cukrowe przyczepione do białka i do lipidu. Sterczą wyłącznie po zewnętrznej stronie – obie warstwy błony nie są takie same (**asymetria**).'
+    focus: glikokaliks
+    state: { transport: brak, temperatura: 25, cholesterol: true }
+  - title: Cholesterol między ogonami
+    text: 'Żółte, sztywne cząsteczki **cholesterolu** siedzą między ogonami fosfolipidów. Zobacz, co robią, gdy zmienia się temperatura.'
+    focus: cholesterol
+    state: { transport: brak, temperatura: 25, cholesterol: true }
+  - title: Chłód bez cholesterolu
+    text: 'Temperatura spada do 2 °C, a cholesterolu nie ma. Ogony prawie przestają się ruszać, prostują się i układają ciasno jeden przy drugim. Błona sztywnieje – białka nie mogłyby w niej zmieniać kształtu.'
+    state: { transport: brak, temperatura: 2, cholesterol: false }
+  - title: Ten sam chłód z cholesterolem
+    text: 'Cząsteczki cholesterolu wciśnięte między ogony nie pozwalają im ułożyć się ciasno. Błona zostaje płynna, choć temperatura się nie zmieniła.'
+    state: { transport: brak, temperatura: 2, cholesterol: true }
+  - title: Upał – i Twoja kolej
+    text: 'W 44 °C bez cholesterolu ogony drgają zbyt gwałtownie, fosfolipidy się rozsuwają i błona robi się nieszczelna. Włącz cholesterol: jego sztywne pierścienie hamują ruch sąsiednich ogonów. Ten sam związek działa więc w obie strony – jak **bufor płynności**.'
+    state: { transport: brak, temperatura: 44, cholesterol: false }
+parts:
+  - id: fosfolipidy
+    name: Fosfolipidy
+    text: 'Budują dwuwarstwę. Hydrofilowe główki zwracają się do wody po obu stronach błony, hydrofobowe ogony chowają się w środku. Tłuste wnętrze zatrzymuje jony i duże cząsteczki polarne.'
+  - id: cholesterol
+    name: Cholesterol
+    text: 'Sztywny lipid w błonach komórek zwierzęcych. W cieple ogranicza ruch fosfolipidów, w chłodzie nie pozwala im ciasno się ułożyć.'
+  - id: bialko-kanalowe
+    name: Białko kanałowe
+    text: 'Tworzy w błonie hydrofilowy tunel. Przez takie kanały przechodzą jony, a przez **akwaporyny** – woda.'
+  - id: bialko-nosnikowe
+    name: Białko nośnikowe
+    text: 'Wiąże cząsteczkę (np. glukozę) po jednej stronie błony, zmienia kształt i uwalnia ją po drugiej. Na rysunku ma też łańcuch cukrowy – jest **glikoproteiną**.'
+  - id: pompa
+    name: Pompa sodowo-potasowa
+    text: 'Białko, które przenosi jony wbrew różnicy stężeń. Potrzebuje do tego energii z ATP.'
+  - id: glikokaliks
+    name: Glikokaliks
+    text: 'Łańcuchy cukrowe glikoprotein i glikolipidów po zewnętrznej stronie błony. Po nich komórki rozpoznają się nawzajem; odbierają też sygnały.'
+  - id: plynnosc
+    name: Wskaźnik płynności
+    text: 'Pokazuje, czy błona jest zbyt sztywna, w sam raz czy zbyt płynna przy danej temperaturze. Skala jest umowna.'
+```
 
 Podstawową cegiełką błony biologicznej jest **fosfolipid** – cząsteczka o podwójnej naturze (mówimy, że jest **amfipatyczna**):
 
@@ -74,6 +138,65 @@ text: 'Komórki roślin, ryb arktycznych i bakterii żyjących w chłodzie potra
 ## Selektywna przepuszczalność: kto wchodzi bez biletu, a kto potrzebuje pompy?
 
 Tłuste, hydrofobowe wnętrze dwuwarstwy działa jak rygorystyczny bramkarz – mówimy, że błona jest **selektywnie przepuszczalna** (w przeciwieństwie do zwykłej sztucznej błony **półprzepuszczalnej**, która przepuszcza niemal wyłącznie rozpuszczalnik, żywa błona za pomocą białkowych kanałów i pomp aktywnie decyduje, które jony i cząsteczki mogą przez nią przejść). Zależnie od rozmiaru cząsteczki, jej ładunku elektrycznego oraz kierunku różnicy stężeń (gradientu stężeń) komórka korzysta z czterech głównych sposobów transportu.
+
+```scene
+model: biologia/blona-plynna-mozaika-i-plazmoliza
+title: Cztery drogi przez błonę
+caption: 'Schemat bez skali. Liczba cząsteczek po każdej stronie pokazuje, gdzie stężenie jest większe. Przycisk „Pokaż przejście” uruchamia przebieg, a w trakcie zamienia się w pauzę.'
+height: 460
+start: steps
+params: { widok: blona, transport: prosta, temperatura: 30, cholesterol: true }
+controls:
+  - id: transport
+    label: Rodzaj transportu
+    type: choice
+    value: prosta
+    options: [{ value: prosta, label: dyfuzja prosta }, { value: kanal, label: kanał }, { value: nosnik, label: nośnik }, { value: pompa, label: pompa }]
+steps:
+  - title: Tlen – prosto przez lipidy
+    text: 'Czerwone kropki to cząsteczki tlenu. Na zewnątrz jest ich więcej niż w cytozolu. Naciśnij **„Pokaż przejście”**: małe, niepolarne cząsteczki prześlizgują się między fosfolipidami. Nie potrzebują ani białka, ani ATP.'
+    state: { transport: prosta }
+  - title: Woda – przez kanał
+    text: 'Cząsteczka wody jest mała, ale polarna, więc tłuste wnętrze błony ją hamuje. Szybką drogę daje jej białko kanałowe – **akwaporyna**. Kierunek ten sam: stamtąd, gdzie cząsteczek jest więcej.'
+    focus: bialko-kanalowe
+    state: { transport: kanal }
+  - title: Glukoza – przez nośnik
+    text: 'Glukoza jest za duża na kanał. **Białko nośnikowe** otwiera się na zewnątrz, przyjmuje cząsteczkę, zmienia kształt i otwiera się do cytozolu. Uruchom przejście i obserwuj płaty białka.'
+    focus: bialko-nosnikowe
+    state: { transport: nosnik }
+  - title: Co łączy te trzy drogi?
+    text: 'W każdej z nich cząsteczki płynęły z miejsca o większym stężeniu do miejsca o mniejszym. Napędza je sam chaotyczny ruch cieplny, więc komórka nie wydaje na to ATP. To **transport bierny**.'
+    state: { transport: nosnik }
+  - title: Pompa – policz jony
+    text: 'Teraz inaczej. Pomarańczowych jonów $\text{Na}^+$ jest dużo na zewnątrz, fioletowych $\text{K}^+$ – dużo w cytozolu. Pompa ma przenosić sód **na zewnątrz**, a potas **do środka**, czyli tam, gdzie każdego z nich już jest więcej.'
+    focus: pompa
+    state: { transport: pompa }
+  - title: Trzy za dwa i jeden ATP
+    text: 'Naciśnij **„Pokaż przejście”**. Do pompy wchodzą 3 jony $\text{Na}^+$, cząsteczka ATP rozpada się na ADP i resztę fosforanową, a białko wypycha sód na zewnątrz. Potem 2 jony $\text{K}^+$ wędrują do cytozolu. Ruch wbrew różnicy stężeń wymaga energii – to **transport aktywny**.'
+    state: { transport: pompa }
+  - title: Twoja kolej
+    text: 'Przełączaj rodzaje transportu i przed każdym uruchomieniem przewiduj: w którą stronę popłyną cząsteczki i czy potrzebne będzie ATP?'
+    state: { transport: prosta }
+parts:
+  - id: fosfolipidy
+    name: Dwuwarstwa fosfolipidów
+    text: 'Jej tłuste wnętrze przepuszcza małe cząsteczki niepolarne (tlen, dwutlenek węgla), a zatrzymuje jony i duże cząsteczki polarne.'
+  - id: bialko-kanalowe
+    name: Białko kanałowe (akwaporyna)
+    text: 'Hydrofilowy tunel przez błonę. Przepływ jest bierny – zgodny z różnicą stężeń, bez ATP.'
+  - id: bialko-nosnikowe
+    name: Białko nośnikowe
+    text: 'Przenosi np. glukozę: wiąże ją, zmienia kształt i uwalnia po drugiej stronie. To nadal transport bierny (dyfuzja ułatwiona).'
+  - id: pompa
+    name: Pompa sodowo-potasowa
+    text: 'W jednym cyklu zużywa 1 cząsteczkę ATP, wyrzuca 3 jony sodu na zewnątrz i wprowadza 2 jony potasu do cytozolu.'
+  - id: cholesterol
+    name: Cholesterol
+    text: 'Utrzymuje odpowiednią płynność błony. Bez niej białka nie mogłyby zmieniać kształtu.'
+  - id: glikokaliks
+    name: Glikokaliks
+    text: 'Łańcuchy cukrowe po zewnętrznej stronie błony.'
+```
 
 ```steps
 title: 'Jak substancje pokonują błonę biologiczną?'

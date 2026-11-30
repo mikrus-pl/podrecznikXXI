@@ -77,6 +77,69 @@ To samo działa w prostopadłościanie dla przekątnej ściany i krawędzi podst
 
 Zobacz, jak błyskawicznie działa zasada pionowego cienia w prostopadłościanie (i w szczególności w graniastosłupie prawidłowym czworokątnym, którego podstawą jest kwadrat o boku $a$, a wysokością jest krawędź boczna $H$).
 
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: Ta sama przekątna – dwa różne kąty
+caption: 'Liczby z Przykładu 1: graniastosłup prawidłowy czworokątny o krawędzi podstawy $a = 6$, przekątna $AC_1$ nachylona do podstawy pod kątem $\alpha$. Wybierz trójkąt, obróć bryłę (przeciągnij ją albo użyj suwaka) i porównaj z trójkątem narysowanym obok „na płasko”.'
+height: 480
+params: { bryla: graniastoslup, n: 4, a: 6, dane: kat-przekatnej, wierzcholki: A1, jedn: '' }
+controls:
+  - id: trojkat
+    label: Kąt przekątnej
+    type: choice
+    value: '2'
+    options:
+      - { value: '0', label: sama bryła }
+      - { value: '2', label: 'z podstawą (ACC₁)' }
+      - { value: '3', label: 'ze ścianą boczną (AB₁C₁)' }
+  - { id: alfa, label: Kąt α z podstawą, type: slider, min: 30, max: 75, step: 15, value: 60, unit: '°' }
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 30, unit: '°' }
+steps:
+  - title: Bryła i jej przekątna
+    text: 'Podstawa to kwadrat $ABCD$ o boku $6$, krawędzie boczne stoją pionowo. Przekątna bryły łączy $A$ z $C_1$.'
+    state: { trojkat: '0', alfa: 60, obrot: 30, pochyl: 20 }
+  - title: Cień na podłodze
+    text: 'Pion z $C_1$ trafia w $C$, więc cieniem przekątnej na podstawie jest przekątna podstawy $AC = d_p = 6\sqrt{2}$. Trójkąt $ACC_1$ ma kąt prosty przy $C$.'
+    state: { trojkat: '2', alfa: 60, obrot: 30, pochyl: 20 }
+  - title: Liczymy z kąta 60°
+    text: '$\operatorname{tg} 60^\circ = \frac{H}{6\sqrt{2}}$, więc $H = 6\sqrt{6}$, a przekątna $D = 12\sqrt{2}$. Rachunek obok sprawdza to twierdzeniem Pitagorasa.'
+    state: { trojkat: '2', alfa: 60, obrot: 30, pochyl: 20 }
+  - title: Teraz „ziemią” jest ściana boczna
+    text: 'Pion z $C_1$ na ścianę $ABB_1A_1$ trafia w $B_1$, bo krawędź $B_1C_1$ jest prostopadła do całej tej ściany. Trójkąt $AB_1C_1$ ma kąt prosty przy $B_1$, choć na rysunku 3D tego nie widać.'
+    state: { trojkat: '3', alfa: 60, obrot: 60, pochyl: 25 }
+  - title: Kąt γ jest dużo mniejszy
+    text: 'Naprzeciw kąta $\gamma$ leży krawędź $B_1C_1 = 6$, a przeciwprostokątną jest $D = 12\sqrt{2}$: $\sin\gamma = \frac{6}{12\sqrt{2}} = \frac{\sqrt{2}}{4}$, czyli $\gamma \approx 20{,}7^\circ$.'
+    state: { trojkat: '3', alfa: 60, obrot: 60, pochyl: 25 }
+  - title: Twoja kolej
+    text: 'Zmieniaj kąt $\alpha$ i przełączaj trójkąty. Który z dwóch kątów rośnie szybciej, gdy graniastosłup robi się wyższy?'
+    state: { trojkat: '2', alfa: 45, obrot: 30, pochyl: 20 }
+parts:
+  - id: trojkat
+    name: Wyciągnięty trójkąt prostokątny
+    text: 'Podświetlony w bryle i narysowany obok „na płasko” – z kątem prostym tam, gdzie wynika to z geometrii bryły, a nie z rysunku.'
+  - id: przekatna-bryly
+    name: Przekątna bryły D
+    text: 'Odcinek $AC_1$ – przeciwprostokątna w obu trójkątach.'
+  - id: przekatna-podstawy
+    name: Przekątna podstawy
+    text: 'Cień przekątnej bryły na podstawie: $d_p = a\sqrt{2}$.'
+  - id: przekatna-sciany
+    name: Przekątna ściany bocznej
+    text: 'Cień przekątnej bryły na ścianie $ABB_1A_1$: $d_b = \sqrt{a^2 + H^2}$.'
+  - id: krawedz-podstawy
+    name: Krawędź B₁C₁
+    text: 'Prostopadła do ściany $ABB_1A_1$ – to „pion” dla kąta ze ścianą boczną.'
+  - id: wysokosc
+    name: Wysokość H
+    text: 'Krawędź boczna graniastosłupa prostego – prostopadła do podstawy.'
+  - id: kat
+    name: Szukany kąt
+    text: 'Zawsze przy punkcie $A$, w którym przekątna przebija płaszczyznę.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Długości zapisane dokładnie, z przybliżeniem, i miara kąta liczona z modelu.'
+```
+
 Mamy tu dwa klasyczne, ale **różne** kąty dla tej samej przekątnej bryły $AC_1 = D$:
 
 1. **Kąt $\alpha$ między przekątną graniastosłupa $AC_1$ a płaszczyzną podstawy $ABCD$:**
@@ -114,6 +177,74 @@ text: 'W trójkącie $AB_1C_1$ kąt prosty leży przy wierzchołku **$B_1$**, mi
 ## Pułapka nr 1 w stereometrii: krawędź boczna czy ściana boczna ostrosłupa?
 
 Teraz przechodzimy do najważniejszego rozróżnienia w całym rozdziale. Rozważmy **ostrosłup prawidłowy** (jego podstawa jest wielokątem foremnym – np. kwadratem lub trójkątem równobocznym – a spodek wysokości $O$ leży dokładnie w środku podstawy).
+
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: Kąt krawędzi bocznej czy kąt ściany bocznej?
+caption: 'Liczby z Przykładu 2: $a = 8$, $H = 4\sqrt{3}$. Różowy łuk to kąt nachylenia do podstawy: przy narożniku $A$ dla krawędzi bocznej, przy środku boku $M$ dla ściany bocznej.'
+height: 480
+params: { a: 8, H: 6.928203230275509, krawedz: b, jedn: '', kat: trojkat }
+controls:
+  - id: trojkat
+    label: Trójkąt
+    type: choice
+    value: '2'
+    options:
+      - { value: '2', label: 'krawędzi bocznej (SOA)' }
+      - { value: '1', label: 'ściany bocznej (SOM)' }
+  - id: n
+    label: Podstawa
+    type: choice
+    value: '4'
+    options:
+      - { value: '4', label: kwadrat }
+      - { value: '3', label: trójkąt równoboczny }
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 30, unit: '°' }
+steps:
+  - title: Najpierw podłoga
+    text: 'Z góry: od środka $O$ do narożnika $A$ jest $R = \frac{a\sqrt{2}}{2} = 4\sqrt{2}$, a do środka boku $M$ tylko $r = \frac{a}{2} = 4$.'
+    state: { trojkat: '0', n: '4', obrot: 20, pochyl: 62, pokaz: 'r,R' }
+  - title: Krawędź boczna – trójkąt SOA
+    text: 'Cieniem krawędzi bocznej $SA$ jest $OA = R$. W trójkącie $SOA$: $\operatorname{tg}\alpha = \frac{4\sqrt{3}}{4\sqrt{2}} = \frac{\sqrt{6}}{2}$, czyli $\alpha \approx 50{,}8^\circ$.'
+    state: { trojkat: '2', n: '4', obrot: -40, pochyl: 20, pokaz: 'H,hb,k' }
+  - title: Ściana boczna – trójkąt SOM
+    text: 'Kąt dwuścienny mierzymy prostopadle do krawędzi $BC$: wysokością ściany $SM$ i odcinkiem $OM = r$. $\operatorname{tg}\beta = \frac{4\sqrt{3}}{4} = \sqrt{3}$, więc $\beta = 60^\circ$.'
+    state: { trojkat: '1', n: '4', obrot: 50, pochyl: 20, pokaz: 'H,hb,k' }
+  - title: Ta sama wysokość, inna droga w poziomie
+    text: 'Oba trójkąty mają pionową przyprostokątną $H$. Krótszy odcinek w podstawie ($r < R$) daje bardziej stromy kąt – dlatego zawsze $\beta > \alpha$.'
+    state: { trojkat: '1', n: '4', obrot: 10, pochyl: 35, pokaz: 'H,hb,k,r,R' }
+  - title: Podstawa trójkątna
+    text: 'W trójkącie równobocznym środek dzieli wysokość $h_p$ w stosunku $2 : 1$: do ściany bocznej bierzesz $r = \frac{1}{3}h_p = \frac{a\sqrt{3}}{6}$, do krawędzi $R = \frac{2}{3}h_p = \frac{a\sqrt{3}}{3}$.'
+    state: { trojkat: '1', n: '3', obrot: 30, pochyl: 20, pokaz: 'H,hb,k' }
+  - title: Twoja kolej
+    text: 'Przełączaj trójkąty i podstawy. Sprawdź, czy przy każdej podstawie kąt ściany jest większy od kąta krawędzi.'
+    state: { trojkat: '2', n: '3', obrot: -40, pochyl: 20, pokaz: 'H,hb,k' }
+parts:
+  - id: trojkat
+    name: Trójkąt prostokątny
+    text: 'Podświetlony w bryle i narysowany obok „na płasko”.'
+  - id: kat
+    name: Kąt nachylenia do podstawy
+    text: 'Kąt krawędzi bocznej leży przy narożniku $A$, kąt ściany bocznej – przy środku krawędzi podstawy $M$.'
+  - id: wysokosc
+    name: Wysokość H
+    text: 'Odcinek $SO$ – pionowa przyprostokątna w obu trójkątach.'
+  - id: wysokosc-sciany
+    name: Wysokość ściany bocznej h_b
+    text: 'Odcinek $SM$, prostopadły do krawędzi podstawy – ramię kąta dwuściennego.'
+  - id: krawedz-boczna
+    name: Krawędź boczna b
+    text: 'Odcinek $SA$ – przeciwprostokątna trójkąta $SOA$.'
+  - id: polowa-boku
+    name: Odcinek OM = r
+    text: 'Promień okręgu wpisanego w podstawę – leży w trójkącie ściany bocznej.'
+  - id: polowa-przekatnej
+    name: Odcinek OA = R
+    text: 'Promień okręgu opisanego na podstawie – cień krawędzi bocznej.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Miara kąta i twierdzenie Pitagorasa dla podświetlonego trójkąta.'
+```
 
 ### 1. Kąt nachylenia krawędzi bocznej do podstawy (α)
 

@@ -34,6 +34,44 @@ Jedną z najczęstszych pomyłek szkolnych jest mylenie symetrii względem osi $
                          |
 ```
 
+```scene
+model: matematyka/symetralna-i-dwusieczna
+title: Przez które lustro skacze punkt?
+caption: 'Wybierz rodzaj symetrii i patrz na współrzędne obrazu pod rysunkiem. Punkt A (róg litery L) można przeciągać po kratkach.'
+height: 470
+params: { widok: symetria, ax: 3, ay: 2 }
+controls:
+  - id: rodzaj
+    label: Symetria względem
+    type: choice
+    value: ox
+    options: [{ value: ox, label: osi OX }, { value: oy, label: osi OY }, { value: srodek, label: 'punktu (0, 0)' }]
+  - { id: postep, label: Przebieg, type: slider, min: 0, max: 100, step: 5, value: 100, unit: "%" }
+steps:
+  - title: Lustro poziome – oś OX
+    text: 'Punkt przeskakuje w pionie przez oś $OX$: położenie lewo–prawo zostaje, zmienia się tylko wysokość. $(3, 2) \mapsto (3, -2)$.'
+    state: { rodzaj: ox, postep: 100, ax: 3, ay: 2 }
+  - title: Lustro pionowe – oś OY
+    text: 'Teraz skok w poziomie przez oś $OY$: wysokość zostaje, zmienia się znak $x$. $(3, 2) \mapsto (-3, 2)$.'
+    state: { rodzaj: oy, postep: 100, ax: 3, ay: 2 }
+  - title: Przez środek układu
+    text: 'Symetria względem $(0, 0)$ to obrót o $180^\circ$ – zmieniają się obie współrzędne: $(3, 2) \mapsto (-3, -2)$.'
+    state: { rodzaj: srodek, postep: 100, ax: 3, ay: 2 }
+  - title: W połowie obrotu
+    text: 'Suwak „Przebieg” pokazuje drogę: w połowie obrotu figura leży „na boku”. Dopiero pełne $180^\circ$ daje obraz w symetrii środkowej.'
+    state: { rodzaj: srodek, postep: 50, ax: 3, ay: 2 }
+parts:
+  - id: figura
+    name: Figura wyjściowa
+    text: 'Litera L nie ma osi ani środka symetrii, więc dobrze widać, co robi z nią każde przekształcenie.'
+  - id: punkt
+    name: Punkt A
+    text: 'Róg litery – przeciągnij go po kratkach, figura pójdzie za nim.'
+  - id: obraz
+    name: Obraz figury
+    text: 'Po odbiciu w osi albo po obrocie o $180^\circ$ wokół $(0, 0)$.'
+```
+
 Sprawdź każdy z trzech skoków na chłopski rozum:
 
 - **Symetria względem osi $OX$ (poziome lustro)**: przeskakujesz w pionie nad poziomą osią $OX$ (z góry na dół albo z dołu na górę). Twoje położenie lewo–prawo ($x$) **wcale się nie zmienia**, zmienia się wyłącznie wysokość ($y \to -y$)!
@@ -59,6 +97,49 @@ Zobacz, jak działają te reguły dla punktu z ujemną współrzędną, np. $P =
 ## Odległość dwóch punktów – to nie nowy wzór, tylko ukryty Pitagoras!
 
 Wróćmy do gracza w punkcie $A = (-2, 1)$ i skarbu w $B = (4, 9)$. Jak daleko jest z $A$ do $B$ w linii prostej?
+
+```scene
+model: matematyka/pitagoras-ukladanka
+title: Odległość z kratek – ukryty Pitagoras
+caption: 'Punkty A i B możesz przeciągać po kratkach. Najpierw ruch w poziomie, potem w pionie – a odcinek AB jest przeciwprostokątną.'
+height: 480
+params: { tryb: kratki, ax: -2, ay: 1, bx: 4, by: 9 }
+controls:
+  - { id: pokaz, label: Odsłoń kolejne etapy, type: slider, min: 0, max: 3, step: 1, value: 3 }
+steps:
+  - title: Gracz i cel
+    text: 'Gracz stoi w $A = (-2, 1)$, cel jest w $B = (4, 9)$. Jak daleko jest w linii prostej?'
+    focus: odcinek
+    state: { pokaz: 0, ax: -2, ay: 1, bx: 4, by: 9 }
+  - title: Najpierw w poziomie
+    text: 'Od $x_A = -2$ do $x_B = 4$: $\Delta x = 4 - (-2) = 6$. Odejmowanie liczby ujemnej to dodawanie.'
+    focus: poziomo
+    state: { pokaz: 1, ax: -2, ay: 1, bx: 4, by: 9 }
+  - title: Potem w pionie
+    text: 'Od $y_A = 1$ do $y_B = 9$: $\Delta y = 8$. Krok poziomy i pionowy są prostopadłe – razem z odcinkiem $AB$ tworzą trójkąt prostokątny.'
+    focus: pionowo
+    state: { pokaz: 2, ax: -2, ay: 1, bx: 4, by: 9 }
+  - title: Twierdzenie Pitagorasa
+    text: '$\lvert AB \rvert = \sqrt{6^2 + 8^2} = \sqrt{100} = 10$. To właśnie wzór $\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$ – przeciągnij punkty i sprawdź inne pary.'
+    focus: rachunek
+    state: { pokaz: 3, ax: -2, ay: 1, bx: 4, by: 9 }
+parts:
+  - id: punkty
+    name: Punkty A i B
+    text: 'Przeciągnij je po kratkach – długość policzy się na nowo.'
+  - id: poziomo
+    name: Ruch w poziomie
+    text: 'Pierwsza przyprostokątna: $\lvert x_B - x_A \rvert$.'
+  - id: pionowo
+    name: Ruch w pionie
+    text: 'Druga przyprostokątna: $\lvert y_B - y_A \rvert$.'
+  - id: odcinek
+    name: Odcinek AB
+    text: 'Przeciwprostokątna trójkąta z kroków po kratkach.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa zapisane we współrzędnych.'
+```
 
 Wyobraź sobie, że najpierw idziesz tylko wzdłuż linii siatki: od $x_A = -2$ w prawo do $x_B = 4$ (pokonujesz w poziomie $\Delta x = 4 - (-2) = 6$ jednostek), a potem od $y_A = 1$ w górę do $y_B = 9$ (pokonujesz w pionie $\Delta y = 9 - 1 = 8$ jednostek). Ten poziomy krok i pionowy krok są do siebie **prostopadłe** – razem z odcinkiem $AB$ tworzą **trójkąt prostokątny**!
 

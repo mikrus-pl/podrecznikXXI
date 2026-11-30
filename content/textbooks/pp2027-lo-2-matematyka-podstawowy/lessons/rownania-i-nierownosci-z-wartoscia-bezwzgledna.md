@@ -33,6 +33,69 @@ Zauważ, że nie trzeba tu żadnych magicznych wzorów z nawiasami i spójnikami
 
 ## Jeden rysunek zamiast sześciu regułek na pamięć
 
+```scene
+model: matematyka/wartosc-bezwzgledna-odleglosc
+title: Jeden rysunek dla =, <, ≤, > i ≥
+caption: 'Kliknij znak nad osią – zbiór rozwiązań zmienia się od razu. Środek a przeciągniesz po osi, promień r – za groty strzałek (albo suwakami).'
+height: 440
+params: { tryb: rownanie, od: -10, do: 10 }
+controls:
+  - { id: a, label: 'Środek a', type: slider, min: -8, max: 8, step: 1, value: 3 }
+  - { id: r, label: 'Prawa strona r', type: slider, min: -5, max: 8, step: 1, value: 4 }
+steps:
+  - title: Środek i promień
+    text: 'Stań w $a = 3$ i odmierz $r = 4$ w lewo i w prawo: lądujesz w $-1$ i w $7$. Równanie $\lvert x - 3 \rvert = 4$ ma dokładnie te dwa rozwiązania.'
+    focus: promien
+    state: { tryb: rownanie, a: 3, r: 4, znak: "=", punkt: false }
+  - title: 'Smycz psa: „<”'
+    text: 'Kliknij $<$: liczby **bliżej** niż $4$ od budy w $3$ to wnętrze odcinka $(-1; 7)$. Końce są puste, bo odległość $4$ nie jest mniejsza od $4$.'
+    focus: rozwiazanie
+    state: { tryb: rownanie, a: 3, r: 4, znak: "<", punkt: false }
+  - title: Ostry czy nieostry znak
+    text: 'Przy $\le$ końce się zamalowują: $[-1; 7]$. Sam obszar jest ten sam – zmienia się tylko to, czy granice należą.'
+    focus: rozwiazanie
+    state: { tryb: rownanie, a: 3, r: 4, znak: "<=", punkt: false }
+  - title: 'Strefa zakazana: „≥”'
+    text: '$\lvert x + 1 \rvert \ge 3$ to $\lvert x - (-1) \rvert \ge 3$: środek $-1$, promień $3$. Co najmniej $3$ od środka – dwie półproste $(-\infty; -4] \cup [2; +\infty)$.'
+    focus: rozwiazanie
+    state: { tryb: rownanie, a: -1, r: 3, znak: ">=", punkt: false }
+  - title: Plus w środku
+    text: '$\lvert x + 2 \rvert = 5$: środkiem jest $-2$. Odskok o $5$ w lewo i w prawo daje $x = -7$ lub $x = 3$.'
+    focus: srodek
+    state: { tryb: rownanie, a: -2, r: 5, znak: "=", punkt: false }
+  - title: Sprawdź jedną liczbę
+    text: 'Biały punkt to próba. Dla $x = 5$: $\lvert 5 - 3 \rvert = 2 < 4$ – spełnia. Przeciągnij go za $7$ i zobacz, jak zmienia się werdykt.'
+    focus: sprawdzenie
+    state: { tryb: rownanie, a: 3, r: 4, znak: "<", punkt: true, x: 5 }
+  - title: Gdy r = 0
+    text: '$\lvert x - 3 \rvert \le 0$: mniejsza od zera odległość być nie może, równa zero – tylko w samym środku. Zbiór $\{3\}$. Kliknij $<$ i $>$, żeby zobaczyć $\emptyset$ i $\mathbb{R} \setminus \{3\}$.'
+    focus: rozwiazanie
+    state: { tryb: rownanie, a: 3, r: 0, znak: "<=", punkt: false }
+  - title: Gdy r < 0
+    text: '$\lvert x - 3 \rvert > -4$: każda odległość ($\ge 0$) jest większa od $-4$, więc $x \in \mathbb{R}$. Kliknij $<$ – nie spełnia jej żadna liczba.'
+    focus: rozwiazanie
+    state: { tryb: rownanie, a: 3, r: -4, znak: ">", punkt: false }
+parts:
+  - id: zapis
+    name: Równanie lub nierówność
+    text: 'Zapis $\lvert x - a \rvert$ z odczytanym środkiem i to samo zdanie w języku odległości.'
+  - id: znaki
+    name: Znak relacji
+    text: '$=$ – dwa punkty, $<$ i $\le$ – wnętrze odcinka, $>$ i $\ge$ – dwie zewnętrzne półproste.'
+  - id: srodek
+    name: Środek a
+    text: 'Punkt startowy. Przy $\lvert x + c \rvert$ środkiem jest $-c$.'
+  - id: promien
+    name: Promień r
+    text: 'Odległość odmierzana od środka w obie strony: granice $a - r$ i $a + r$.'
+  - id: rozwiazanie
+    name: Zbiór rozwiązań
+    text: 'Kółko pełne – granica należy (znak $\le$, $\ge$, $=$), puste – nie należy ($<$, $>$).'
+  - id: sprawdzenie
+    name: Komentarz i próba
+    text: 'Opis zbioru albo sprawdzenie wybranej liczby: liczymy jej odległość od środka i porównujemy z $r$.'
+```
+
 Wiele osób uczy się na pamięć osobnych schematów dla znaków $=$, $<$, $\le$, $>$, $\ge$ – i w stresie na sprawdzianie myli, kiedy ma być jeden przedział, a kiedy suma dwóch półprostych.
 
 Tymczasem **wszystkie te przypadki wyrastają z jednego rysunku na osi liczbowej** (dla dodatniego promienia $r > 0$):
@@ -309,7 +372,7 @@ questions:
       - text: '$[3;\, 7]$'
         feedback: 'Pułapka plusa! $\lvert x + 5 \rvert = \lvert x - (-5) \rvert$, więc środkiem jest $-5$, a nie $+5$.'
       - text: '$(-\infty;\, -7] \cup [-3;\, +\infty)$'
-        feedback: 'Znak $\le$ oznacza „bliżej niż $2$”, czyli wnętrze odcinka, a nie jego zewnętrze.'
+        feedback: 'Znak $\le$ oznacza „nie dalej niż $2$”, czyli wnętrze odcinka, a nie jego zewnętrze.'
       - text: '$[-7;\, -3]$'
         correct: true
       - text: '$(-7;\, -3)$'

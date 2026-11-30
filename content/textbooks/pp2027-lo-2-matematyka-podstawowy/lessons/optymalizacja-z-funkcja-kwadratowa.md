@@ -71,6 +71,71 @@ Masz $60\text{ m}$ siatki i chcesz ogrodzić prostokątny ogródek przylegający
                      y = 60 - 2x
 ```
 
+```scene
+model: matematyka/przesuniecia-wykresu-i-optymalizacja
+title: Ogródek przy ścianie – pole jako parabola
+caption: 'Przesuń suwak x (albo przeciągnij punkt na wykresie). Ogródek rysuje się w skali, a punkt (x, P(x)) wędruje po paraboli P(x) = x(60 − 2x).'
+height: 460
+params: { tryb: dzialka, siatka: 60, sciana: 0 }
+controls:
+  - { id: x, label: 'x – bok prostopadły do ściany', type: slider, min: 0, max: 30, step: 0.5, value: 1, unit: m }
+  - id: sciana
+    label: Długość ściany
+    type: choice
+    value: 0
+    options: [{ value: 0, label: bardzo długa }, { value: 20, label: "20 m" }]
+steps:
+  - title: Wąski korytarz
+    text: 'Dla $x = 1\text{ m}$ na bok przy ścianie zostaje $60 - 2 = 58\text{ m}$. Długi, ale płytki ogródek: tylko $58\text{ m}^2$.'
+    focus: ogrodek
+    state: { x: 1, sciana: 0 }
+  - title: Głęboki, ale wąski
+    text: 'Dla $x = 29\text{ m}$ bok przy ścianie ma już tylko $2\text{ m}$ – znowu $58\text{ m}^2$. Obie skrajności dają mało.'
+    focus: ogrodek
+    state: { x: 29, sciana: 0 }
+  - title: Punkt wędruje po paraboli
+    text: 'Każde $x$ to jeden punkt $(x, P(x))$. Dla $x = 10$ i dla $x = 20$ pole jest takie samo – $400\text{ m}^2$. Szczyt musi leżeć pośrodku.'
+    focus: punkt-pola
+    state: { x: 10, sciana: 0 }
+  - title: Wierzchołek
+    text: 'Dla $x = 15\text{ m}$: bok przy ścianie $30\text{ m}$, pole $15 \cdot 30 = 450\text{ m}^2$ – najwięcej, ile się da. To wierzchołek $p = \frac{0 + 30}{2} = 15$.'
+    focus: wierzcholek-pola
+    state: { x: 15, sciana: 0 }
+  - title: Ściana ma tylko 20 m
+    text: 'Teraz bok przy ścianie nie może przekroczyć $20\text{ m}$, więc $60 - 2x \le 20$, czyli $x \ge 20$. Dla $x = 15$ ogródek się nie mieści – wierzchołek wypadł z dziedziny.'
+    focus: dziedzina-praktyczna
+    state: { x: 15, sciana: 20 }
+  - title: Najlepiej na krańcu dziedziny
+    text: 'W $[20; 30)$ parabola tylko maleje, więc największe pole jest na lewym krańcu: $x = 20\text{ m}$, $P = 20 \cdot 20 = 400\text{ m}^2$.'
+    focus: rachunek-pola
+    state: { x: 20, sciana: 20 }
+parts:
+  - id: sciana
+    name: Ściana
+    text: 'Wzdłuż ściany nie stawiamy siatki. Przy krótkiej ścianie bok równoległy nie może być dłuższy od niej.'
+  - id: ogrodek
+    name: Ogródek
+    text: 'Prostokąt w skali: głębokość $x$, długość $60 - 2x$.'
+  - id: boki
+    name: Siatka
+    text: 'Dwa boki $x$ i jeden bok $60 - 2x$ – razem zawsze $60\text{ m}$.'
+  - id: wykres-pola
+    name: Wykres pola
+    text: '$P(x) = x(60 - 2x) = -2x^2 + 60x$ – ramiona w dół, miejsca zerowe $0$ i $30$. Jasna linia to droga, którą punkt już przeszedł.'
+  - id: punkt-pola
+    name: Punkt (x, P(x))
+    text: 'Przeciągnij go w bok – suwak i ogródek pójdą za nim.'
+  - id: wierzcholek-pola
+    name: Wierzchołek
+    text: '$W(15; 450)$ – największe pole, o ile $15$ należy do dziedziny praktycznej.'
+  - id: dziedzina-praktyczna
+    name: Dziedzina praktyczna
+    text: 'Pas na osi $x$: $(0; 30)$, a przy ścianie $20\text{ m}$ – tylko $[20; 30)$.'
+  - id: rachunek-pola
+    name: Rachunek
+    text: 'Długość drugiego boku, pole i komentarz: czy jesteśmy w dziedzinie i gdzie szukać maksimum.'
+```
+
 **Rozwiązanie:**
 
 1. **Zmienna:** niech $x$ oznacza długość boku prostopadłego do ściany (w metrach). Ponieważ są dwa takie boki, na bok równoległy do ściany zostaje $y = 60 - 2x$.

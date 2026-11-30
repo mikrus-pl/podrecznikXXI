@@ -112,6 +112,66 @@ Wewnątrz każdego **głośnika** (ang. *loudspeaker*) kryje się pierścieniowy
 
 **Silnik elektryczny prądu stałego** (ang. *DC electric motor*) to urządzenie, które zamienia **energię elektryczną w energię mechaniczną ruchu obrotowego**. To właśnie on kręci kołami hulajnogi, wiertłem wkrętarki, śmigłami drona i wentylatorem w komputerze.
 
+Zanim nazwiemy jego części, obejrzyj model: obróć go, przejdź kroki i sprawdź, co się dzieje z ramką bez komutatora.
+
+```scene
+model: fizyka/silnik-dc-i-komutator
+title: 'Silnik prądu stałego: ramka, para sił i komutator'
+caption: 'Fioletowe strzałki to pole $\vec{B}$ (od N do S), zielone – umowny kierunek prądu $I$, pomarańczowe – siły elektrodynamiczne $\vec{F}$. Bok A ramki ma jasną opaskę. Model ma jedną ramkę, a tarcie w łożyskach jest umowne.'
+height: 480
+controls:
+  - { id: komutator, label: 'Komutator (przecięty pierścień)', type: toggle, value: true }
+  - { id: graj, label: Ruch ramki, type: toggle, value: false }
+  - { id: prad, label: Natężenie prądu, type: slider, min: 0, max: 5, step: 0.5, value: 5, unit: A }
+  - { id: kat, label: Położenie startowe ramki, type: slider, min: 0, max: 180, step: 5, value: 0, unit: '°' }
+  - { id: wektory, label: 'Strzałki B, I, F', type: toggle, value: true }
+steps:
+  - title: Pole między biegunami
+    text: 'Między biegunami magnesu pole $\vec{B}$ biegnie poziomo od **N** do **S**. Ramka z drutu leży poziomo i może się obracać wokół osi skierowanej ku Tobie. Prąd jest wyłączony – na ramkę nie działa żadna siła magnetyczna.'
+    state: { komutator: false, graj: false, prad: 0, kat: 0, wektory: true }
+  - title: 'Włączamy prąd: para sił'
+    text: 'W boku A (z lewej) prąd płynie ku Tobie, w prawym boku – w głąb. Ustaw lewą dłoń: linie $\vec{B}$ wbijają się w jej wnętrze, cztery palce wzdłuż prądu. Kciuk pokazuje siłę **w górę** na lewy bok i **w dół** na prawy. Każda ma wartość $F = B I l = 0{,}4\text{ T} \cdot 5\text{ A} \cdot 0{,}2\text{ m} = 0{,}4\text{ N}$. Taka para sił obraca ramkę.'
+    state: { komutator: false, graj: false, prad: 5, kat: 0, wektory: true }
+  - title: 'Ramka pionowo: siły są, obrotu nie ma'
+    text: 'Po ćwierć obrotu boki nadal są prostopadłe do $\vec{B}$, więc siły mają tę samą wartość i ten sam kierunek: w górę i w dół. Teraz jednak leżą na jednej prostej przechodzącej przez oś – ich ramię jest równe zeru. Nie kręcą ramką, tylko ją rozciągają. Odczyt nad modelem pokazuje moment pary sił: $0\%$.'
+    state: { komutator: false, graj: false, prad: 5, kat: 90, wektory: true }
+  - title: Bez komutatora ramka staje
+    text: 'Tu końce ramki są połączone ze źródłem na stałe, przez dwa pełne pierścienie. W boku A prąd zawsze płynie ku Tobie, więc siła zawsze pcha go w górę. Dopóki bok A jest z lewej, to napędza obrót. Gdy z rozpędu minie pion i znajdzie się z prawej, ta sama siła w górę **zawraca** ramkę. Ramka waha się wokół pionu i staje.'
+    state: { komutator: false, graj: true, prad: 5, kat: 0, wektory: true }
+  - title: Przecięty pierścień
+    text: 'Zamieniamy dwa pierścienie na jeden, przecięty na dwie odizolowane połówki. Każda połówka jest połączona z jednym bokiem ramki i obraca się razem z nią, a szczotki stoją w miejscu. Gdy ramka mija pion, pod szczotkami przesuwają się przerwy i połówki zamieniają się szczotkami.'
+    focus: komutator
+    state: { komutator: true, graj: false, prad: 5, kat: 0, wektory: true }
+  - title: Z komutatorem kręci się dalej
+    text: 'Patrz na zielone strzałki prądu: przy każdym przejściu przez pion odwracają się. Dzięki temu w boku, który jest akurat z lewej, prąd zawsze płynie ku Tobie i siła zawsze pcha go w górę. W samym pionie moment jest równy zeru – ramkę przenosi przez to położenie jej bezwładność.'
+    state: { komutator: true, graj: true, prad: 5, kat: 0, wektory: true }
+  - title: Twoja kolej
+    text: 'Zmniejsz natężenie prądu i porównaj siłę $F = B I l$ oraz tempo obrotu. Potem zatrzymaj ruch, ustaw ramkę pionowo ($90^\circ$) i włącz ruch jeszcze raz. Czy silnik z jedną ramką ruszy z tego położenia? Dlatego prawdziwe silniki mają wiele cewek ustawionych pod różnymi kątami.'
+    state: { komutator: true, graj: true, prad: 2.5, kat: 0, wektory: true }
+parts:
+  - id: stojan
+    name: Stojan
+    text: 'Nieruchomy magnes. Jego bieguny **N** i **S** wytwarzają między sobą stałe pole $\vec{B}$.'
+  - id: pole-b
+    name: 'Pole magnetyczne B'
+    text: 'Linie pola biegną od bieguna N do bieguna S. Długie boki ramki są do nich prostopadłe w każdym położeniu.'
+  - id: wirnik
+    name: 'Wirnik (ramka)'
+    text: 'Obracająca się ramka z prądem. W prawdziwym silniku to wiele zwojów nawiniętych na żelazny rdzeń.'
+  - id: sily
+    name: Siły elektrodynamiczne
+    text: 'Na każdy długi bok działa siła $F = B I l$, zawsze pionowa. O obrocie decyduje ramię tej pary sił: największe przy ramce poziomej, zerowe przy pionowej.'
+  - id: komutator
+    name: Komutator
+    text: 'Pierścień przecięty na dwie odizolowane połówki, obraca się razem z ramką. Co pół obrotu zamienia połączenie boków ramki z biegunami źródła.'
+  - id: szczotki
+    name: Szczotki
+    text: 'Nieruchome grafitowe styki, które ślizgają się po komutatorze i doprowadzają prąd do obracającej się ramki.'
+  - id: zrodlo
+    name: Źródło prądu stałego
+    text: 'Bateria. Prąd umownie płynie od bieguna „+” przez prawą szczotkę, ramkę i lewą szczotkę do bieguna „−”.'
+```
+
 Składa się z czterech kluczowych elementów:
 - **Stojan** (ang. *stator*) – nieruchomy magnes trwały (lub elektromagnes) wytwarzający stałe pole magnetyczne $\vec{B}$ od bieguna N do bieguna S.
 - **Wirnik** (ang. *rotor / armature*) – obracająca się na osi ramka (w praktyce wielozwojowa cewka na żelaznym rdzeniu), przez którą płynie prąd $I$.

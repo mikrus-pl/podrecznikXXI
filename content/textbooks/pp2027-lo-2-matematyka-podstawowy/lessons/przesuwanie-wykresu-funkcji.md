@@ -28,6 +28,78 @@ Sprawdź dla godziny $17$: $h(17) = f(17 - 3) = f(14) = 20$. Szczyt pojawił si�
 
 ## Głębokie dlaczego: skąd bierze się „odwrotny” znak przy x?
 
+```scene
+model: matematyka/przesuniecia-wykresu-i-optymalizacja
+title: Dlaczego x − 3 przesuwa w prawo?
+caption: 'Przerywany wykres to f, biały – g(x) = f(x − a) + b. Punkt kontrolny jedzie najpierw w bok o a (niebieska strzałka), potem w pionie o b (fioletowa). Obie osie mają te same jednostki.'
+height: 460
+params: { tryb: przesuniecie, f: x2, a: 0, b: 0 }
+controls:
+  - id: f
+    label: Funkcja f
+    type: choice
+    value: x2
+    options: [{ value: x2, label: "x²" }, { value: abs, label: "|x|" }, { value: lamana, label: łamana }, { value: hiperbola, label: "2/x" }]
+  - { id: a, label: 'a – w poziomie', type: slider, min: -6, max: 6, step: 1, value: 0 }
+  - { id: b, label: 'b – w pionie', type: slider, min: -5, max: 5, step: 1, value: 0 }
+  - { id: tabela, label: Kilka punktów naraz, type: toggle, value: false }
+  - { id: wlasnosci, label: 'Dziedzina, zbiór wartości, zera', type: toggle, value: false }
+steps:
+  - title: Wierzchołek tam, gdzie pod kwadratem jest zero
+    text: 'Dla $f(x) = x^2$ najważniejszy punkt to wierzchołek $(0, 0)$ – tam pod kwadratem stoi zero.'
+    focus: punkt
+    state: { f: x2, a: 0, b: 0, tabela: false, wlasnosci: false, x0: 0, cx: 0, cy: 1 }
+  - title: 'g(x) = (x − 3)²'
+    text: 'Żeby w nawiasie znów wyszło $0$, trzeba wrzucić $x = 3$: $g(3) = f(3 - 3) = f(0) = 0$. Wierzchołek pojawia się o $3$ **w prawo** – mimo minusa we wzorze.'
+    focus: rachunek
+    state: { f: x2, a: 3, b: 0, tabela: false, wlasnosci: false, x0: 0, cx: 0, cy: 1 }
+  - title: Cała tabela się spóźnia
+    text: 'Każdy punkt $f$ wędruje o $3$ w prawo: $(-2, 4) \to (1, 4)$, $(-1, 1) \to (2, 1)$, $(2, 4) \to (5, 4)$. Nowa funkcja dostaje te same argumenty o $3$ później.'
+    focus: wykres-g
+    state: { f: x2, a: 3, b: 0, tabela: true, wlasnosci: false, x0: 0, cx: 0, cy: 1 }
+  - title: 'x + 2 = x − (−2)'
+    text: '$k(x) = (x + 2)^2$: zero pod kwadratem już dla $x = -2$. Wykres „wyprzedza” $f$ o $2$ – jest o $2$ **w lewo**.'
+    focus: wektor
+    state: { f: x2, a: -2, b: 0, tabela: true, wlasnosci: false, x0: 0, cx: 0, cy: 1 }
+  - title: Liczba poza nawiasem – zgodnie ze znakiem
+    text: '$g(x) = (x - 3)^2 - 2$: najpierw $3$ w prawo, potem $2$ w dół. Wektor przesunięcia $\vec{u} = [3, -2]$.'
+    focus: wektor
+    state: { f: x2, a: 3, b: -2, tabela: false, wlasnosci: false, x0: 0, cx: 0, cy: 1 }
+  - title: 'Przykład 1: dziedzina i zbiór wartości'
+    text: '$g(x) = f(x - 2) - 3$: dziedzina $[-2; 4] \to [0; 6]$ (tylko $a$), zbiór wartości $[-1; 3] \to [-4; 0]$ (tylko $b$). Dawne zera $-1$ i $3$ spadły do $(1, -3)$ i $(5, -3)$ – nowym zerem jest $3$.'
+    focus: miejsca-zerowe
+    state: { f: lamana, a: 2, b: -3, tabela: false, wlasnosci: true, x0: 1, cx: 1, cy: 0 }
+  - title: Zakazany argument też jedzie
+    text: '$g(x) = \frac{2}{x - 1} - 3$: punkt wyłączony z dziedziny przesuwa się z $0$ na $1$, a cały wykres – o $1$ w prawo i $3$ w dół.'
+    focus: dziedzina
+    state: { f: hiperbola, a: 1, b: -3, tabela: false, wlasnosci: true, x0: 2, cx: 1, cy: -2 }
+parts:
+  - id: wykres-f
+    name: Wykres f
+    text: 'Wykres wyjściowy (przerywany) – z niego przesuwamy.'
+  - id: wykres-g
+    name: 'Wykres g(x) = f(x − a) + b'
+    text: 'Ten sam kształt, przesunięty jak sztywny drut: nie obraca się i nie rozciąga.'
+  - id: punkt
+    name: Punkt kontrolny
+    text: 'Punkt $(x_0, y_0)$ wykresu $f$ przechodzi w $(x_0 + a,\; y_0 + b)$.'
+  - id: wektor
+    name: Wektor [a, b]
+    text: 'Niebieska strzałka – ruch w poziomie o $a$, fioletowa – w pionie o $b$.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Żeby w nawiasie wyszło $x_0$, trzeba wziąć $x = x_0 + a$ – stąd ruch w prawo dla $x - a$ (gdy $a > 0$).'
+  - id: dziedzina
+    name: Dziedzina
+    text: 'Pas na osi $x$. Przesuwa się tylko o $a$ – razem z punktami wyłączonymi.'
+  - id: zbior-wartosci
+    name: Zbiór wartości
+    text: 'Pas na osi $y$. Przesuwa się tylko o $b$.'
+  - id: miejsca-zerowe
+    name: Miejsca zerowe g
+    text: 'Przy ruchu w pionie trzeba je wyznaczyć od nowa – ich liczba może się zmienić.'
+```
+
 To jedna z największych zagadek w szkolnej matematyce: dlaczego $f(x) + 3$ przesuwa wykres w górę (zgodnie z plusem), a $f(x - 3)$ przesuwa wykres w prawo (na przekór minusowi)? Gdy rozłożymy to na czynniki pierwsze, okaże się, że nie ma tu żadnego kaprysu matematyków – jest czysta logika.
 
 Porównajmy funkcję wyjściową $f(x) = x^2$ z nową funkcją $g(x) = f(x - 3) = (x - 3)^2$. W funkcji $f$ najważniejszy punkt – wierzchołek paraboli – wypada tam, gdzie podnosimy do kwadratu **zero**, czyli dla $x = 0$.

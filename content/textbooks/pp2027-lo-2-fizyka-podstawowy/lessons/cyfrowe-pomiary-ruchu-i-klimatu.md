@@ -68,6 +68,62 @@ Akcelerometr w telefonie mierzy więc **przyspieszenie właściwe** – dokładn
 
 Pojedyncza liczba spisana z ekranu nie jest jeszcze wynikiem naukowym. Każdy przyrząd ma ograniczoną rozdzielczość, a na wynik wpływają przypadkowe drgania ręki, opór powietrza albo moment naciśnięcia przycisku. Dlatego w fizyce zawsze wykonujesz **serię pomiarów** i wyznaczasz **niepewność pomiarową** (*measurement uncertainty*).
 
+```scene
+model: fizyka/rozrzut
+title: 'Seria pomiarów: średnia i rozstęp'
+caption: 'Przykład serii: okres wahadła mierzony stoperem (w modelu prawdziwa wartość to 2,00 s). Każda kulka to jeden wynik. Zmieniaj liczbę pomiarów i niedokładność refleksu. Wyniki są losowane w powtarzalny sposób; model nie zawiera błędów systematycznych.'
+height: 480
+controls:
+  - { id: pomiary, label: Liczba pomiarów, type: slider, min: 1, max: 60, step: 1, value: 5 }
+  - { id: reakcja, label: Niedokładność refleksu, type: slider, min: 0.02, max: 0.2, step: 0.01, value: 0.08, unit: s }
+  - { id: dziesiec, label: Mierzę 10 wahnięć i dzielę przez 10, type: toggle, value: false }
+  - { id: srednia, label: Pokaż średnią, type: toggle, value: true }
+steps:
+  - title: Jedna liczba to jeszcze nie wynik
+    text: 'Jeden pomiar okresu wahadła – jedna kulka na osi czasu. Nie wiesz, czy trafiła blisko prawdziwej wartości, czy daleko od niej: z jednej liczby nie da się ocenić rozrzutu.'
+    focus: wyniki
+    state: { pomiary: 1, reakcja: 0.08, dziesiec: false, srednia: false }
+  - title: Pięć powtórzeń
+    text: 'Pięć prób w tych samych warunkach daje pięć różnych wyników. Palec na stoperze raz naciska za wcześnie, raz za późno – to niepewność przypadkowa.'
+    focus: wyniki
+    state: { pomiary: 5, reakcja: 0.08, dziesiec: false, srednia: false }
+  - title: Średnia arytmetyczna
+    text: 'Sumę wyników dzielimy przez ich liczbę. Odchyłki „za wcześnie” i „za późno” częściowo się znoszą, więc **średnia** leży zwykle bliżej prawdziwej wartości niż pojedynczy pomiar. Odczytaj ją nad znacznikiem.'
+    focus: srednia
+    state: { pomiary: 5, reakcja: 0.08, dziesiec: false, srednia: true }
+  - title: Rozstęp i jego połowa
+    text: 'Klamra obejmuje wyniki od najkrótszego do najdłuższego – to **rozstęp** $x_{\max} - x_{\min}$. Jego połowę przyjmujemy za niepewność $\Delta x$. Odczytaj obie skrajne wartości i policz $\Delta x$ dla tej serii.'
+    focus: rozrzut
+    state: { pomiary: 5, reakcja: 0.08, dziesiec: false, srednia: true }
+  - title: Trzydzieści pomiarów
+    text: 'Większość kulek skupia się blisko prawdziwej wartości, a średnia prawie przestaje się zmieniać. Rozstęp nie maleje – w długiej serii łatwiej o pojedynczy wynik skrajny. Dlatego połowa rozstępu to proste, ostrożne oszacowanie szkolne.'
+    focus: wyniki
+    state: { pomiary: 30, reakcja: 0.08, dziesiec: false, srednia: true }
+  - title: Lepsza metoda zamiast lepszego refleksu
+    text: 'Mierzymy czas $10$ wahnięć i dzielimy przez $10$. Pomyłka palca jest taka sama, ale rozkłada się na $10$ okresów, więc rozrzut maleje około dziesięciokrotnie. Czujnik cyfrowy robi krok dalej: w ogóle usuwa z pomiaru czas reakcji człowieka.'
+    focus: rozrzut
+    state: { pomiary: 30, reakcja: 0.08, dziesiec: true, srednia: true }
+parts:
+  - id: wahadlo
+    name: Wahadło
+    text: 'Wahadło o okresie 2,00 s (długość ok. 99 cm). Jego okres mierzymy stoperem.'
+  - id: wyniki
+    name: Wyniki pomiarów
+    text: 'Każda kulka to jeden wynik. Kulki o zbliżonym wyniku układają się w słupek.'
+  - id: os
+    name: Oś czasu
+    text: 'Skala wyników w sekundach. Najmniejsza kreska to 0,01 s – rozdzielczość stopera.'
+  - id: srednia
+    name: Średnia
+    text: 'Suma wszystkich wyników podzielona przez ich liczbę – najlepsze przybliżenie mierzonej wielkości.'
+  - id: wartosc
+    name: Prawdziwa wartość
+    text: 'W modelu ją znamy (2,00 s). W prawdziwym doświadczeniu jej nie znamy – dlatego potrzebujemy średniej i niepewności.'
+  - id: rozrzut
+    name: Rozstęp wyników
+    text: 'Od najmniejszego do największego wyniku. Połowa rozstępu to proste oszacowanie niepewności serii.'
+```
+
 ```callout
 kind: definicja
 title: 'Średnia arytmetyczna i niepewność pomiarowa'
@@ -154,6 +210,52 @@ Przejdźmy teraz z pojedynczego pokoju na skalę całej miejscowości i dekad. W
 
 Aby odpowiedzieć na takie stwierdzenie nie opinią, lecz fizyką i statystyką, trzeba zrozumieć fundamentalną różnicę między **pogodą** (*weather*) a **klimatem** (*climate*).
 
+```scene
+model: fizyka/dane-z-wykresu
+title: 'Jedna doba i sześć dekad'
+caption: 'Dwa zestawy danych: temperatura w ciągu jednej majowej doby oraz średnia temperatura roczna w Polsce w kolejnych dekadach (dane IMGW-PIB, w przybliżeniu). Kliknij punkt – odczytasz wartość A; kliknij drugi – scena policzy zmianę i tempo zmiany. Suwak przesuwa początek osi pionowej.'
+height: 440
+params: { dane: pogoda, start: 0, a: -1, b: -1 }
+controls:
+  - id: dane
+    label: Dane
+    type: choice
+    options: [{ value: pogoda, label: 'pogoda: jedna doba' }, { value: klimat, label: 'klimat: dekady' }]
+  - { id: start, label: Początek osi pionowej, type: slider, min: 0, max: 7, step: 1, value: 0, unit: '°C' }
+steps:
+  - title: 'Pogoda: jedna doba'
+    text: 'Temperatura powietrza co $3$ godziny w słoneczny majowy dzień. Linia wyraźnie faluje – to stan atmosfery tu i teraz.'
+    state: { dane: pogoda, start: 0, a: -1, b: -1 }
+  - title: Piętnaście stopni w kilka godzin
+    text: 'O 6:00 było $8\ ^\circ\text{C}$, o 15:00 już $23\ ^\circ\text{C}$: zmiana o $15\ ^\circ\text{C}$ w $9$ godzin. Tak duże wahania są w pogodzie czymś zwyczajnym.'
+    state: { dane: pogoda, start: 0, a: 2, b: 5 }
+  - title: 'Klimat: każdy punkt to dziesięć lat'
+    text: 'Teraz każdy punkt to średnia z całej dekady – z tysięcy dobowych pomiarów. Dobowe i sezonowe skoki się w niej znoszą, więc linia jest spokojna.'
+    state: { dane: klimat, start: 0, a: -1, b: -1 }
+  - title: Niecałe dwa stopnie w pół wieku
+    text: 'Od dekady 1961–1970 do dekady 2011–2020 średnia wzrosła z $7{,}5\ ^\circ\text{C}$ do $9{,}4\ ^\circ\text{C}$: o $1{,}9\ ^\circ\text{C}$ w $50$ lat, czyli średnio $0{,}38\ ^\circ\text{C}$ na każde $10$ lat. Liczba mała w porównaniu z dobowym skokiem – ale dotyczy średniej z całego kraju i całych dekad.'
+    state: { dane: klimat, start: 0, a: 0, b: 5 }
+  - title: Tempo nie jest stałe
+    text: 'Między dwiema ostatnimi dekadami średnia wzrosła o $0{,}8\ ^\circ\text{C}$ – ponad dwa razy szybciej niż średnio w całym okresie.'
+    state: { dane: klimat, start: 0, a: 4, b: 5 }
+  - title: 'Twoja kolej: uważaj na oś'
+    text: 'Oś pionowa zaczyna się teraz od $7\ ^\circ\text{C}$ i ten sam wzrost wygląda dużo stromiej. Przesuń suwak z powrotem na $0$ i porównaj. Liczby się nie zmieniły – zmienił się tylko rysunek, dlatego zawsze sprawdzaj, od czego zaczyna się oś.'
+    state: { dane: klimat, start: 7, a: 0, b: 5 }
+parts:
+  - id: wykres
+    name: Seria danych
+    text: 'Punkty z tabeli pomiarów. Kliknij jeden, a potem drugi, żeby je porównać.'
+  - id: os
+    name: Oś pionowa
+    text: 'Skala temperatury. Zanim cokolwiek odczytasz, sprawdź jednostkę i to, od jakiej liczby zaczyna się oś.'
+  - id: odczyt
+    name: Odczyty A i B
+    text: 'Wartości odczytane z dwóch wybranych punktów.'
+  - id: porownanie
+    name: Zmiana i tempo
+    text: 'Różnica dwóch odczytów oraz zmiana podzielona przez czas, który upłynął: w $^\circ\text{C}$ na godzinę albo w $^\circ\text{C}$ na $10$ lat.'
+```
+
 ### Głębokie „dlaczego?”: fala na plaży kontra przypływ
 
 Wyobraź sobie, że stoisz nad brzegiem oceanu i mierzysz wysokość wody w jednym miejscu:
@@ -161,6 +263,66 @@ Wyobraź sobie, że stoisz nad brzegiem oceanu i mierzysz wysokość wody w jedn
 - **Pogoda (*weather*)** to pojedyncze fale rozbijające się o brzeg – raz woda sięga wyżej, za chwilę cofa się o pół metra. Atmosfera jest układem chaotycznym o krótkiej pamięci (dni do tygodni): pojedyncze wyże, niże i meandry prądu strumieniowego (*jet stream*) potrafią na tydzień sprowadzić arktyczny mróz albo zwrotnikowy upał.
 - **Klimat (*climate*)** to średni poziom morza – statystyczny obraz pogody w danym miejscu uśredniony przez **co najmniej $30$ lat** (taki okres referencyjny przyjmuje Światowa Organizacja Meteorologiczna, WMO).
 - **Trend klimatyczny (*climate trend*)** to powoli podnoszący się przypływ. Nawet podczas przypływu trafiają się mniejsze fale (chłodniejsze lata), ale średni poziom wody systematycznie rośnie – bo zmienia się globalny bilans energetyczny planety wskutek wzrostu stężenia antropogenicznych gazów cieplarnianych.
+
+Przypomnij sobie w obrazie, jak gazy cieplarniane zmieniają ten bilans.
+
+```scene
+model: fizyka/efekt-cieplarniany
+title: 'Przypomnij sobie: bilans energii Ziemi'
+caption: 'Zmieniaj ilość gazów cieplarnianych i patrz na termometr. Model jest uproszczony – jedna warstwa atmosfery, fale nie w skali, a sekunda w modelu to wiele lat. Liczby są orientacyjne.'
+height: 480
+controls:
+  - id: gazy
+    label: Gazy cieplarniane
+    type: choice
+    options: [{ value: brak, label: brak }, { value: naturalnie, label: naturalna ilość }, { value: wiecej, label: więcej CO₂ }]
+    value: naturalnie
+  - { id: podczerwien, label: Pokaż podczerwień, type: toggle, value: true }
+steps:
+  - title: Dopływ i odpływ energii
+    text: 'Słońce ogrzewa powierzchnię Ziemi światłem widzialnym. Ogrzana powierzchnia sama wysyła **podczerwień** (w modelu dłuższe, szare paczki fal). Gdyby cała uciekała w kosmos, średnia temperatura wynosiłaby ok. $-18\ ^\circ\text{C}$.'
+    focus: powierzchnia
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: brak, podczerwien: true }
+  - title: Cząsteczki, które łapią podczerwień
+    text: 'Para wodna i dwutlenek węgla pochłaniają podczerwień, a po chwili wysyłają ją w losową stronę – także z powrotem w dół. Powierzchnię dogrzewa więc i Słońce, i atmosfera.'
+    focus: gazy
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: naturalnie, podczerwien: true }
+  - title: 'Równowaga: +15 °C'
+    text: 'Temperatura rośnie, aż odpływ energii w kosmos zrówna się z dopływem ze Słońca. Przy naturalnej ilości gazów cieplarnianych dzieje się to przy ok. $+15\ ^\circ\text{C}$.'
+    focus: termometr
+    camera: [1.7, 2.0, 9.6]
+    target: [1.7, 1.4, 0]
+    state: { gazy: naturalnie, podczerwien: true }
+  - title: Więcej CO₂ – nowa równowaga
+    text: 'Dokładamy dwutlenku węgla (w modelu mniej więcej dwa razy tyle). Przez pewien czas ucieka mniej energii, niż przychodzi, więc powierzchnia się ogrzewa – aż do nowej, wyższej równowagi (w modelu ok. $+18\ ^\circ\text{C}$). To jest fizyczna przyczyna „przypływu” widocznego w wieloletnich danych.'
+    focus: termometr
+    camera: [1.7, 2.0, 9.6]
+    target: [1.7, 1.4, 0]
+    state: { gazy: wiecej, podczerwien: true }
+parts:
+  - id: slonce
+    name: Słońce
+    text: 'Wysyła energię głównie jako światło widzialne, które atmosfera prawie w całości przepuszcza.'
+  - id: powierzchnia
+    name: Powierzchnia Ziemi
+    text: 'Pochłania światło i się nagrzewa. Sama wysyła podczerwień – tym więcej, im jest cieplejsza.'
+  - id: podczerwien
+    name: Podczerwień
+    text: 'Niewidzialne promieniowanie cieplne, którym Ziemia oddaje energię. W modelu kolor i długość fal są umowne.'
+  - id: azot-tlen
+    name: Azot i tlen
+    text: 'Główne składniki powietrza. Podczerwieni prawie nie pochłaniają.'
+  - id: gazy
+    name: Gazy cieplarniane
+    text: 'Para wodna, dwutlenek węgla, metan. Pochłaniają podczerwień i oddają energię we wszystkie strony – także w dół.'
+  - id: termometr
+    name: Termometr
+    text: 'Średnia temperatura powierzchni. Zmienia się stopniowo, aż dopływ i odpływ energii się wyrównają.'
+```
 
 ### Jak wydobyć trend z szumu? Średnia krocząca na danych IMGW
 
@@ -216,7 +378,7 @@ answer: |
   - Lata 2–6: $\bar{T}_{2\text{–}6} = \frac{19{,}4 + 18{,}0 + 19{,}6 + 19{,}8 + 20{,}6}{5} = \frac{97{,}4}{5} = 19{,}48^\circ\text{C} \approx 19{,}5^\circ\text{C}$.
 
   **2. Ocena stwierdzenia:**
-  Argument jest błędny z dwóch powodów. Po pierwsze, pojedynczy chłodniejszy sezon (rok 3) to naturalne **wahanie pogodowe**, a nie dowód na brak trendu – w tym samym okresie 5-letnia średnia krocząca wzrosła o $0{,}5^\circ\text{C}$. Po drugie, zarówno do potwierdzenia, jak i do obalenia trendu klimatycznego nie wystarcza porównanie dwóch wybranych lat ani nawet 6-letnia seria – rzetelna analiza klimatyczna wymaga porównania danych z co najmniej **30 lat**.
+  Argument jest błędny z dwóch powodów. Po pierwsze, pojedynczy chłodniejszy sezon (rok 3) to naturalne **wahanie pogodowe**, a nie dowód na brak trendu – w tym samym okresie 5-letnia średnia krocząca wzrosła o ok. $0{,}5^\circ\text{C}$ (dokładnie o $0{,}48^\circ\text{C}$). Po drugie, zarówno do potwierdzenia, jak i do obalenia trendu klimatycznego nie wystarcza porównanie dwóch wybranych lat ani nawet 6-letnia seria – rzetelna analiza klimatyczna wymaga porównania danych z co najmniej **30 lat**.
 ```
 
 ## Połącz angielskie i polskie pojęcia warsztatu badacza

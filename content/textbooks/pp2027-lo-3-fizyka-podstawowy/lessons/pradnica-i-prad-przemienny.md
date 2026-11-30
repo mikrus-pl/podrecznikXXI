@@ -46,6 +46,49 @@ $$
 
 Kiedy ramka obraca się ze stałą prędkością, kąt $\alpha$ rośnie jednostajnie od $0^\circ$ do $360^\circ$. Ale uwaga – tutaj kryje się jedna z najważniejszych niespodzianek całej lekcji! **Napięcie indukcyjne NIE jest największe wtedy, gdy strumień $\Phi$ jest największy, lecz wtedy, gdy strumień NAJSZYBCIEJ SIĘ ZMIENIA!**
 
+Najpierw zobacz to w przekroju prądnicy: ramka obraca się między biegunami, a obok rysuje się wykres napięcia.
+
+```scene
+model: fizyka/pradnica-i-transformator
+title: 'Obrót ramki rysuje sinusoidę'
+caption: 'Patrzysz wzdłuż osi obrotu: ramkę widać jako odcinek, a jej dwa długie boki jako kółka. Zielona strzałka to ta część prędkości boku, która jest skierowana w poprzek linii pola. Ruch jest zwolniony – w sieci jeden obrót trwa 20 ms.'
+height: 460
+markers: false
+params: { tryb: pradnica, poziomy: false }
+controls:
+  - { id: kat, label: Kąt obrotu ramki, type: slider, min: 0, max: 720, step: 15, value: 0, unit: '°' }
+  - { id: ruch, label: Obracaj ramkę, type: toggle, value: false }
+steps:
+  - title: '0°: boki suną wzdłuż linii pola'
+    text: 'Płaszczyzna ramki jest prostopadła do pola, przez ramkę przechodzi największy strumień. Jej boki poruszają się w tej chwili **wzdłuż** linii pola (szara strzałka prędkości jest pozioma), więc ich nie przecinają. Zielonej strzałki nie ma i napięcie $u = 0$.'
+    state: { kat: 0, ruch: false, kwadrat: false, poziomy: false }
+  - title: '45°: boki zaczynają ciąć linie'
+    text: 'Prędkość boku ma już składową w poprzek linii pola – to zielona strzałka. Tylko ta składowa popycha elektrony wzdłuż drutu (siła Lorentza), więc napięcie jest do niej proporcjonalne: $u = U_{\max} \sin\alpha$.'
+    state: { kat: 45, ruch: false, kwadrat: false, poziomy: false }
+  - title: '90°: napięcie największe'
+    text: 'Przez ramkę nie przechodzi teraz żadna linia pola ($\Phi = 0$), ale boki tną linie prostopadle: cała prędkość jest „w poprzek”. Strumień zmienia się najszybciej i napięcie osiąga $+U_{\max}$. Kropka i krzyżyk w bokach pokazują zwrot prądu.'
+    state: { kat: 90, ruch: false, kwadrat: false, poziomy: false }
+  - title: '180°: znów zero'
+    text: 'Ramka stoi jak na początku, tylko „do góry nogami”. Boki znów suną wzdłuż linii pola i napięcie spada do zera.'
+    state: { kat: 180, ruch: false, kwadrat: false, poziomy: false }
+  - title: '270°: ten sam bok idzie w drugą stronę'
+    text: 'Jasny bok, który przy $90^\circ$ szedł w dół, teraz idzie w górę przez to samo pole (drugi bok – odwrotnie). Siła Lorentza popycha elektrony w przeciwną stronę – kropka i krzyżyk zamieniły się miejscami, a napięcie wynosi $-U_{\max}$.'
+    state: { kat: 270, ruch: false, kwadrat: false, poziomy: false }
+  - title: Dwa pełne obroty
+    text: 'Teraz ramka obraca się jednostajnie. Kąt rośnie równomiernie, a zielona strzałka rośnie i maleje jak $\sin\alpha$ – na wykresie powstaje sinusoida. Jeden obrót to jeden okres: przy $50\text{ Hz}$ trwa $20\text{ ms}$, a napięcie zmienia znak co $10\text{ ms}$.'
+    state: { kat: 0, ruch: true, kwadrat: false, poziomy: false }
+parts:
+  - id: magnes
+    name: Stojan
+    text: 'Bieguny magnesu wytwarzają pole $\vec{B}$ skierowane od N do S.'
+  - id: ramka
+    name: 'Wirnik (ramka)'
+    text: 'Dwa długie boki ramki krążą po okręgu. Napięcie powstaje tylko wtedy, gdy przecinają linie pola.'
+  - id: wykres
+    name: 'Wykres u(t)'
+    text: 'Napięcie chwilowe w kolejnych chwilach obrotu. Dwa obroty ramki to dwa okresy sinusoidy.'
+```
+
 Prześledźmy jeden pełny obrót ramki krok po kroku i sprawdźmy, co czują elektrony w jej długich bokach:
 
 ```steps
@@ -151,6 +194,43 @@ text: 'Niemal cała kontynentalna Europa (od Portugalii i Hiszpanii aż po Polsk
 ## Napięcie skuteczne 230 V kontra amplituda 325 V – na chłopski rozum!
 
 Rozwiążmy teraz największą zagadkę z tabliczki czajnika. Jeśli napięcie w gniazdku nieustannie wędruje od $0\text{ V}$ do $+325\text{ V}$, wraca do $0\text{ V}$ i spada do $-325\text{ V}$, to **skąd wzięła się liczba $230\text{ V}$**?
+
+```scene
+model: fizyka/pradnica-i-transformator
+title: 'Skąd 230 V, skoro szczyt to 325 V?'
+caption: 'Ten sam wykres napięcia w gniazdku co wcześniej. Przełącznik zamienia go na wykres $u^2$ – od tej wielkości zależy moc grzania.'
+height: 460
+markers: false
+params: { tryb: pradnica, kat: 720, poziomy: true }
+controls:
+  - { id: kwadrat, label: 'Pokaż u² zamiast u', type: toggle, value: false }
+  - { id: poziomy, label: Poziomy na wykresie, type: toggle, value: true }
+  - { id: kat, label: Kąt obrotu ramki, type: slider, min: 0, max: 720, step: 15, value: 720, unit: '°' }
+steps:
+  - title: Dwa poziomy na jednym wykresie
+    text: 'Napięcie w gniazdku wędruje między $+325\text{ V}$ a $-325\text{ V}$. Żółta linia $230\text{ V}$ leży poniżej szczytów – przez część okresu napięcie jest od niej większe, przez resztę mniejsze.'
+    state: { kat: 720, ruch: false, kwadrat: false, poziomy: true }
+  - title: Zwykła średnia nic nie mówi
+    text: 'Połówka dodatnia i ujemna mają ten sam kształt, więc średnia arytmetyczna napięcia w całym okresie wynosi $0\text{ V}$. Czajnik jednak grzeje – trzeba uśredniać coś innego.'
+    state: { kat: 720, ruch: false, kwadrat: false, poziomy: true }
+  - title: 'Moc zależy od u²'
+    text: 'Moc chwilowa grzałki to $P(t) = \frac{u(t)^2}{R}$. Kwadrat jest dodatni także wtedy, gdy napięcie jest ujemne, więc wykres $u^2$ leży cały nad osią i ma dwa garby na każdy okres napięcia.'
+    state: { kat: 720, ruch: false, kwadrat: true, poziomy: false }
+  - title: Średnia leży w połowie
+    text: 'Wykres $u^2$ faluje symetrycznie między $0$ a $U_{\max}^2$: garby nad żółtą linią dokładnie wypełniają doliny pod nią. Średnia wynosi więc $\frac{1}{2} U_{\max}^2$. Napięcie stałe o tej samej mocy grzania musi spełniać $U_{\text{sk}}^2 = \frac{1}{2} U_{\max}^2$.'
+    focus: poziom-sk
+    state: { kat: 720, ruch: false, kwadrat: true, poziomy: true }
+  - title: Z powrotem do woltów
+    text: 'Po spierwiastkowaniu: $U_{\text{sk}} = \frac{U_{\max}}{\sqrt{2}} \approx \frac{325\text{ V}}{1{,}414} \approx 230\text{ V}$. To właśnie żółta linia na wykresie napięcia i liczba z tabliczki czajnika.'
+    state: { kat: 720, ruch: false, kwadrat: false, poziomy: true }
+parts:
+  - id: wykres
+    name: Wykres
+    text: 'Napięcie chwilowe $u(t)$ albo – po przełączeniu – jego kwadrat, od którego zależy moc grzania.'
+  - id: poziom-sk
+    name: Napięcie skuteczne
+    text: 'Poziom $U_{\text{sk}} = \frac{U_{\max}}{\sqrt{2}}$: takie napięcie stałe grzałoby ten sam opornik z tą samą średnią mocą.'
+```
 
 Na początek uważaj na pierwszą pułapkę: gdyby policzyć **zwykłą średnią arytmetyczną** napięcia w pełnym okresie, wyszłoby dokładnie **$0\text{ V}$**, bo tyle samo czasu fala spędza na plusie, co na minusie! Gdyby patrzeć na zwykłą średnią, czajnik nigdy nie zagotowałby wody.
 

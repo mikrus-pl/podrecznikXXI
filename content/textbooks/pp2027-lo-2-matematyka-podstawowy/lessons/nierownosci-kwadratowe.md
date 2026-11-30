@@ -33,6 +33,74 @@ Jak rozwiązywać nierówności kwadratowe tak, żeby **nigdy** nie zgubić żad
 
 ## Głębokie dlaczego: pytanie o wysokość nad poziomem morza
 
+```scene
+model: matematyka/parabola-i-delta
+title: Nad osią czy pod osią?
+caption: 'Wybierz znak nierówności pod rysunkiem. Część paraboli, która spełnia warunek, świeci, a zbiór rozwiązań rysuje się na osi x: kółko pełne – miejsce zerowe należy, puste – nie należy.'
+height: 480
+params: { a: 1, b: 0, c: -9, znak: ">", symetria: false }
+controls:
+  - id: znak
+    label: Nierówność
+    type: choice
+    value: ">"
+    options: [{ value: ">", label: "> 0" }, { value: ">=", label: "≥ 0" }, { value: "<", label: "< 0" }, { value: "<=", label: "≤ 0" }]
+  - { id: a, label: a, type: slider, min: -3, max: 3, step: 0.5, value: 1 }
+  - { id: b, label: b, type: slider, min: -12, max: 12, step: 1, value: 0 }
+  - { id: c, label: c, type: slider, min: -12, max: 12, step: 1, value: -9 }
+steps:
+  - title: 'x² > 9 to pytanie o wysokość'
+    text: 'Przenosimy $9$: $x^2 - 9 > 0$. Parabola wisi nad osią na **dwóch** skrzydłach – na lewo od $-3$ i na prawo od $3$. Odpowiedź $x > 3$ gubiła całe lewe skrzydło.'
+    focus: rozwiazanie
+    state: { a: 1, b: 0, c: -9, znak: ">" }
+  - title: Kółka zamalowane
+    text: 'Przy $x^2 - 9 \ge 0$ dochodzą same miejsca zerowe: $(-\infty; -3] \cup [3; +\infty)$. Zmienia się tylko rodzaj kółek.'
+    focus: miejsca-zerowe
+    state: { a: 1, b: 0, c: -9, znak: ">=" }
+  - title: 'Przykład 1: brzuch pod osią'
+    text: '$2x^2 - 5x - 3 \le 0$: ramiona w górę, miejsca zerowe $-\frac{1}{2}$ i $3$. Pod osią lub na niej jest tylko odcinek między nimi: $\left[-\frac{1}{2}; 3\right]$.'
+    focus: rozwiazanie
+    state: { a: 2, b: -5, c: -3, znak: "<=" }
+  - title: 'Przykład 2: ramiona w dół'
+    text: '$-x^2 + 4x - 3 > 0$: teraz nad osią wystaje „garb” między $1$ a $3$, kółka puste – $(1; 3)$.'
+    focus: rozwiazanie
+    state: { a: -1, b: 4, c: -3, znak: ">" }
+  - title: 'Przykład 3: bez dzielenia przez x'
+    text: '$3x^2 - 12x \ge 0$, czyli $3x(x - 4) \ge 0$. Miejsca zerowe $0$ i $4$, skrzydła nad osią: $(-\infty; 0] \cup [4; +\infty)$. Dzieląc przez $x$, zgubilibyśmy lewe skrzydło.'
+    focus: rozwiazanie
+    state: { a: 3, b: -12, c: 0, znak: ">=" }
+  - title: 'Δ = 0: parabola tylko dotyka osi'
+    text: '$4x^2 - 12x + 9 \le 0$: wierzchołek leży na osi w $x = \frac{3}{2}$, a reszta wisi nad nią. Pod osią lub na niej – jeden punkt.'
+    focus: rozwiazanie
+    state: { a: 4, b: -12, c: 9, znak: "<=" }
+  - title: 'Δ < 0 to nie zawsze brak rozwiązań'
+    text: '$-2x^2 + 4x - 7 < 0$: parabola w całości leży pod osią, a pytamy właśnie o „pod osią” – spełnia ją każda liczba, $x \in \mathbb{R}$. Kliknij $> 0$: wtedy $\emptyset$.'
+    focus: rozwiazanie
+    state: { a: -2, b: 4, c: -7, znak: "<" }
+  - title: Twoja kolej
+    text: 'Ustaw własną parabolę suwakami i sprawdź wszystkie cztery znaki. Rysunek odpowiada na każdy z nich jednym spojrzeniem.'
+    state: { a: 1, b: -2, c: -3, znak: ">=" }
+parts:
+  - id: parabola
+    name: Parabola
+    text: 'Wartość $f(x)$ to wysokość punktu wykresu nad osią $x$ (albo pod nią).'
+  - id: os-x
+    name: Oś x – poziom morza
+    text: 'Prawa strona nierówności to zero, czyli sama oś $x$.'
+  - id: miejsca-zerowe
+    name: Miejsca zerowe
+    text: 'Tu parabola przecina oś lub jej dotyka. Przy $\ge$ i $\le$ należą do rozwiązania.'
+  - id: rozwiazanie
+    name: Zbiór rozwiązań
+    text: 'Świecąca część paraboli i odpowiadający jej kawałek osi $x$. Zapis z nawiasami w panelu.'
+  - id: delta
+    name: Wyróżnik i zapis
+    text: '$\Delta$ mówi, ile jest miejsc zerowych; pod nim nierówność i zbiór rozwiązań.'
+  - id: wierzcholek
+    name: Wierzchołek
+    text: 'Najniższy (albo najwyższy) punkt paraboli. Przy $\Delta = 0$ leży na osi.'
+```
+
 Każdą nierówność kwadratową po przeniesieniu wszystkich wyrazów na lewą stronę można zapisać tak, aby po prawej stało **zero**, na przykład:
 
 $$

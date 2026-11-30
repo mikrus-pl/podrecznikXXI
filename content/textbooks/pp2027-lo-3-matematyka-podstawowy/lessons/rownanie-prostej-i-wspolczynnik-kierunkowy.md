@@ -23,6 +23,52 @@ Dokładnie tym samym – miarą **stromości schodów** – jest współczynnik 
 
 ## Co NAPRAWDĘ oznaczają liczby w równaniu y = ax + b?
 
+```scene
+model: matematyka/wykres-funkcji
+title: Prosta y = ax + b – start i stromość
+caption: 'Suwak b przesuwa punkt startu na osi y, suwak a zmienia stromość. Schodek pokazuje: krok o 1 w prawo, a w górę (albo w dół). Punkt na osi x możesz przeciągać.'
+height: 520
+params: { funkcja: liniowa }
+controls:
+  - { id: a, label: 'a – nachylenie', type: slider, min: -3, max: 3, step: 0.5, value: 2 }
+  - { id: b, label: 'b – start na osi y', type: slider, min: -6, max: 6, step: 1, value: -1 }
+  - { id: x, label: Argument x, type: slider, min: -6, max: 6, step: 0.5, value: 0 }
+steps:
+  - title: Wyraz wolny b – wysokość startu
+    text: 'Prosta $y = 2x - 1$. Dla $x = 0$ zostaje samo $b$: prosta przecina oś $OY$ w punkcie $(0, -1)$.'
+    focus: wyraz-wolny
+    state: { a: 2, b: -1, x: 0 }
+  - title: Współczynnik a – schodek
+    text: 'Krok o $1$ w prawo podnosi prostą o $a = 2$. Tak samo jak znak „$10\%$” na drodze: zmiana wysokości na jednostkę drogi w poziomie.'
+    focus: schodek
+    state: { a: 2, b: -1, x: 1 }
+  - title: Ujemne a – prosta opada
+    text: 'Dla $y = -\frac{1}{2}x + 4$ każdy krok w prawo to $\frac{1}{2}$ w dół. Start na wysokości $4$.'
+    focus: schodek
+    state: { a: -0.5, b: 4, x: 2 }
+  - title: 'a = 0 – prosta pozioma'
+    text: 'Dla $y = 5$ krok w prawo niczego nie zmienia: wszystkie punkty leżą na wysokości $5$.'
+    focus: wykres
+    state: { a: 0, b: 5, x: 2 }
+  - title: Prosta przez A(−2, 5) i B(4, −7)
+    text: 'Z przykładu poniżej: $a = \frac{-7 - 5}{4 - (-2)} = -2$ i $b = 1$. Odczyt dla $x = -2$ daje $5$ – to punkt $A$. Przesuń suwak $x$ na $4$ i sprawdź punkt $B$.'
+    focus: punkt
+    state: { a: -2, b: 1, x: -2 }
+parts:
+  - id: wykres
+    name: Prosta
+    text: 'Wykres funkcji liniowej – stałe tempo zmian, więc linia prosta.'
+  - id: wyraz-wolny
+    name: 'Punkt (0, b)'
+    text: 'Tu prosta przecina oś $OY$. Wartość dla $x = 0$ to dokładnie $b$.'
+  - id: schodek
+    name: 'Schodek: +1 w prawo, +a w górę'
+    text: 'Gdy $x$ rośnie o $1$, wartość zmienia się o $a$. Dodatnie $a$ – w górę, ujemne – w dół, zero – poziomo.'
+  - id: punkt
+    name: Punkt odczytu
+    text: 'Przeciągnij go po osi $x$ – odczytasz wartość funkcji.'
+```
+
 Prosta na płaszczyźnie to zbiór wszystkich punktów $(x, y)$, które spełniają pewien stały warunek łączący ich współrzędne. W postaci kierunkowej $y = ax + b$ występują tylko dwie liczby – i każda ma jedno, bardzo namacalne zadanie:
 
 - **Wyraz wolny $b$** to **wysokość startu** na osi pionowej $OY$. Gdy wstawisz $x = 0$, otrzymujesz $y = a \cdot 0 + b = b$, więc prosta zawsze przecina oś $OY$ dokładnie w punkcie $(0, b)$.
@@ -125,6 +171,48 @@ Wyznacz równanie prostej przechodzącej przez punkty $A = (-2, 5)$ oraz $B = (4
    Lewa strona równa się prawej, więc **punkt $C$ leży na prostej $AB$ – punkty $A, B, C$ są współliniowe!** (Alternatywnie można policzyć nachylenie $a_{AC} = \frac{-1 - 5}{1 - (-2)} = \frac{-6}{3} = -2 = a_{AB}$ – równe nachylenia z tego samego punktu $A$ również dowodzą współliniowości; a gdyby punkty miały tę samą pierwszą współrzędną $x_A = x_B = x_C$, wszystkie trzy leżałyby na jednej prostej pionowej $x = x_A$).
 
 ## Punkt przecięcia dwóch prostych – geometria spotyka algebrę
+
+```scene
+model: matematyka/dwie-proste
+title: Dwie proste – jeden punkt, żaden albo nieskończenie wiele
+caption: 'Prosta I jest stała, prostą II zmieniasz suwakami (zapis a·x + b·y = c). Scena sama rozpoznaje, czy proste się przecinają, są równoległe, czy się pokrywają.'
+height: 480
+params: { tryb: uklad, a1: 2, b1: -1, c1: 3 }
+controls:
+  - { id: a2, label: 'II: współczynnik przy x', type: slider, min: -6, max: 6, step: 1, value: 1 }
+  - { id: b2, label: 'II: współczynnik przy y', type: slider, min: -6, max: 6, step: 1, value: 1 }
+  - { id: c2, label: 'II: prawa strona', type: slider, min: -12, max: 12, step: 1, value: 6 }
+steps:
+  - title: Punkt leżący na obu prostych
+    text: 'Prosta I to $y = 2x - 3$, czyli $2x - y = 3$; prosta II to $y = -x + 6$, czyli $x + y = 6$. Punkt wspólny spełnia **oba** równania naraz: $P = (3, 3)$.'
+    focus: punkt-wspolny
+    state: { a1: 2, b1: -1, c1: 3, a2: 1, b2: 1, c2: 6 }
+  - title: Równoległe – układ sprzeczny
+    text: 'Proste $y = 2x + 1$ i $y = 2x + 6$ mają to samo nachylenie i różne $b$. Odejmowanie równań daje fałsz $0 = 5$ – nie ma punktu wspólnego.'
+    focus: rachunek
+    state: { a1: 2, b1: -1, c1: -1, a2: 2, b2: -1, c2: -6 }
+  - title: Pokrywające się – układ nieoznaczony
+    text: 'Prosta $4x - 2y + 2 = 0$ to po podzieleniu przez $-2$ znowu $y = 2x + 1$. Rachunek daje $0 = 0$ – każdy punkt prostej jest wspólny.'
+    focus: rachunek
+    state: { a1: 2, b1: -1, c1: -1, a2: 4, b2: -2, c2: -2 }
+  - title: Prosta pionowa x = 3
+    text: 'Gdy współczynnik przy $y$ wynosi $0$, zostaje $x = 3$ – prosta pionowa, bez współczynnika kierunkowego. Przecina $y = 2x - 3$ w punkcie $(3, 3)$.'
+    focus: prosta-2
+    state: { a1: 2, b1: -1, c1: 3, a2: 1, b2: 0, c2: 3 }
+parts:
+  - id: prosta-1
+    name: Prosta I
+    text: 'Stała prosta z przykładu.'
+  - id: prosta-2
+    name: Prosta II
+    text: 'Zmieniasz ją suwakami. Gdy współczynnik przy $y$ to $0$, prosta jest pionowa.'
+  - id: punkt-wspolny
+    name: Punkt wspólny
+    text: 'Jego współrzędne spełniają oba równania – to rozwiązanie układu.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Rodzaj układu: jeden punkt wspólny, sprzeczny (proste równoległe) albo nieoznaczony (ta sama prosta).'
+```
 
 Co to znaczy w języku współrzędnych, że dwie proste $k$ i $l$ przecinają się w pewnym punkcie $P = (x, y)$? Dokładnie tyle, że ten jeden punkt **leży jednocześnie na prostej $k$ i na prostej $l$** – więc jego współrzędne $x$ oraz $y$ spełniają **oba równania w tym samym czasie**!
 

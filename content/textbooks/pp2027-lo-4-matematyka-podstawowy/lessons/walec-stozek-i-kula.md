@@ -23,7 +23,111 @@ Ten jeden eksperyment z nożyczkami kryje w sobie całe wyjaśnienie wzorów na 
 
 ## Walec: prostokąt w obrocie, przekrój osiowy i rozwinięta etykieta
 
+```scene
+model: matematyka/bryly-obrotowe
+title: Płaska figura w obrocie zakreśla bryłę
+caption: 'Wybierz figurę i przesuń suwak kąta: prostokąt daje walec, trójkąt prostokątny – stożek, półkole – kulę. Patyczek to oś obrotu.'
+height: 440
+controls:
+  - id: figura
+    label: Figura
+    type: choice
+    value: prostokat
+    options:
+      - { value: prostokat, label: prostokąt }
+      - { value: trojkat, label: trójkąt prostokątny }
+      - { value: polkole, label: półkole }
+  - { id: kat, label: Kąt obrotu, type: slider, min: 0, max: 360, step: 15, value: 0, unit: '°' }
+steps:
+  - title: Prostokąt na osi
+    text: 'Prostokąt o bokach $r$ i $H$ jest przyczepiony jednym bokiem do osi. Jeszcze się nie obrócił.'
+    focus: figura
+    state: { figura: prostokat, kat: 0 }
+  - title: Pół obrotu
+    text: 'Bok równoległy do osi zakreśla powierzchnię boczną, a boki prostopadłe do osi – kawałki dwóch kół o promieniu $r$.'
+    state: { figura: prostokat, kat: 180 }
+  - title: Pełny obrót – walec
+    text: 'Po $360^\circ$ mamy walec: dwie przystające podstawy i powierzchnię boczną.'
+    focus: powierzchnia-boczna
+    state: { figura: prostokat, kat: 360 }
+  - title: Trójkąt – stożek
+    text: 'Trójkąt prostokątny obracany wokół przyprostokątnej $H$ daje stożek. Przeciwprostokątna $l$ – tworząca – zakreśla jego powierzchnię boczną.'
+    state: { figura: trojkat, kat: 360 }
+  - title: Półkole – kula
+    text: 'Półkole obracane wokół średnicy daje kulę – bryłę bez podstaw, z samą zakrzywioną powierzchnią (sferą).'
+    state: { figura: polkole, kat: 360 }
+parts:
+  - id: os
+    name: Oś obrotu
+    text: 'Prosta, wokół której obraca się figura. W walcu i stożku jest na niej wysokość $H$.'
+  - id: figura
+    name: Obracana figura
+    text: 'Połowa przekroju osiowego bryły: prostokąt $r \times H$, trójkąt $(r, H, l)$ albo półkole.'
+  - id: powierzchnia-boczna
+    name: Powierzchnia boczna
+    text: 'Ślad boku figury, który nie leży na osi.'
+  - id: podstawa
+    name: Podstawa
+    text: 'Koło o promieniu $r$ zakreślone przez bok prostopadły do osi.'
+```
+
 **Walec** powstaje, gdy obrócisz prostokąt o bokach $r$ i $H$ wokół jednego z jego boków (nazywamy go **osią obrotu**). Bok równoległy do osi zatacza powierzchnię boczną, a boki prostopadłe do osi zakreślają dwie przystające, okrągłe podstawy o promieniu $r$.
+
+```scene
+model: matematyka/przekroj-osiowy-i-rozwiniecie
+title: 'Walec: przekrój osiowy i rozwinięta etykieta'
+caption: 'Liczby z Przykładu 1: przekątna przekroju $d = 12$ nachylona do podstawy pod kątem $\alpha$. Suwak kąta zmienia walec, a „Rozwiń” rozcina etykietę i kładzie ją płasko.'
+height: 460
+params: { bryla: walec, dane: przekatna, d: 12 }
+controls:
+  - { id: alfa, label: Kąt α, type: slider, min: 15, max: 75, step: 15, value: 30, unit: '°' }
+  - { id: przekroj, label: Przekrój osiowy, type: toggle, value: true }
+  - { id: rozwin, label: Rozwiń, type: slider, min: 0, max: 100, step: 10, value: 0 }
+steps:
+  - title: Płaszczyzna przez oś
+    text: 'Tniemy walec płaszczyzną, w której leży oś obrotu. Przekrój to **prostokąt** – jego wysokość to $H$, a szerokość to **średnica** $2r$, nie promień.'
+    state: { alfa: 30, przekroj: true, rozwin: 0, katy: false, licz: przekroj }
+  - title: Kąt przekątnej z podstawą
+    text: 'Przekątna $d = 12$ tworzy z podstawą kąt $30^\circ$. W trójkącie $ABC$: $H = 12 \sin 30^\circ = 6$, a $2r = 12 \cos 30^\circ = 6\sqrt{3}$, czyli $r = 3\sqrt{3}$.'
+    state: { alfa: 30, przekroj: true, rozwin: 0, katy: true, licz: przekroj }
+  - title: Objętość
+    text: '$V = \pi r^2 H = \pi \cdot 27 \cdot 6 = 162\pi$. Promień podnosimy do kwadratu: $(3\sqrt{3})^2 = 27$.'
+    state: { alfa: 30, przekroj: false, rozwin: 0, katy: false, licz: objetosc }
+  - title: Rozcinamy etykietę
+    text: 'Etykieta rozprostowuje się w prostokąt. Jego szerokość to długość okręgu podstawy, który wcześniej owijała: $2\pi r$.'
+    state: { alfa: 30, przekroj: false, rozwin: 100, katy: false, licz: siatka }
+  - title: Pole całkowite
+    text: 'Siatka walca: dwa koła i prostokąt $2\pi r \times H$. Stąd $P_c = 2\pi r^2 + 2\pi r H = 54\pi + 36\sqrt{3}\pi$.'
+    state: { alfa: 30, przekroj: false, rozwin: 100, katy: false, licz: pole }
+  - title: Twoja kolej
+    text: 'Ustaw kąt $45^\circ$. Jaką figurą jest teraz przekrój osiowy? Sprawdź $2r$ i $H$ w panelu.'
+    state: { alfa: 45, przekroj: true, rozwin: 0, katy: true, licz: przekroj }
+parts:
+  - id: przekroj
+    name: Przekrój osiowy
+    text: 'Prostokąt $2r \times H$. Każda płaszczyzna przez oś daje taki sam prostokąt.'
+  - id: promien
+    name: Średnica 2r
+    text: 'Dolny bok przekroju to średnica podstawy – dwa promienie.'
+  - id: wysokosc
+    name: Wysokość H
+    text: 'Bok przekroju równoległy do osi – wysokość walca.'
+  - id: przekatna
+    name: Przekątna przekroju d
+    text: 'Przeciwprostokątna trójkąta o przyprostokątnych $2r$ i $H$: $d^2 = (2r)^2 + H^2$.'
+  - id: kat
+    name: Kąt nachylenia przekątnej
+    text: 'Kąt między przekątną a podstawą leży przy podstawie $2r$: $\operatorname{tg}\alpha = \frac{H}{2r}$.'
+  - id: powierzchnia-boczna
+    name: Powierzchnia boczna
+    text: 'Po rozcięciu – prostokąt $2\pi r \times H$, więc $P_b = 2\pi r H$.'
+  - id: podstawa
+    name: Podstawy
+    text: 'Dwa koła o promieniu $r$, razem $2\pi r^2$.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Liczony z wymiarów walca; wyniki z $\pi$ i w przybliżeniu.'
+```
 
 Kiedy przetniesz walec płaszczyzną przechodzącą dokładnie przez jego oś obrotu, otrzymasz **przekrój osiowy walca**. Jest nim prostokąt o wysokości $H$ i szerokości równej **średnicy podstawy**, czyli **$2r$**!
 
@@ -58,6 +162,65 @@ text: 'Jeśli w zadaniu przeczytasz, że *„przekrój osiowy walca jest kwadrat
 $$
 r^2 + H^2 = l^2
 $$
+
+```scene
+model: matematyka/przekroj-osiowy-i-rozwiniecie
+title: 'Stożek: dwa kąty w przekroju i wycinek koła'
+caption: 'Liczby z Przykładu 2: wysokość $H = 6\sqrt{3}$ i kąt rozwarcia $60^\circ$. Zmieniaj kąt rozwarcia i rozwijaj powierzchnię boczną – wycinek ma zawsze promień $l$.'
+height: 460
+params: { bryla: stozek, dane: rozwarcie, H: 10.392304845413264 }
+controls:
+  - { id: rozwarcie, label: Kąt rozwarcia 2α, type: slider, min: 30, max: 120, step: 30, value: 60, unit: '°' }
+  - { id: polowa, label: Wyjmij połówkę, type: toggle, value: false }
+  - { id: rozwin, label: Rozwiń, type: slider, min: 0, max: 100, step: 10, value: 0 }
+steps:
+  - title: Przekrój osiowy – trójkąt równoramienny
+    text: 'Płaszczyzna przez oś tnie stożek wzdłuż trójkąta o podstawie $2r$, ramionach $l$ i wysokości $H$.'
+    state: { rozwarcie: 60, przekroj: true, polowa: false, katy: false, rozwin: 0, licz: przekroj }
+  - title: Dwa różne kąty
+    text: 'Przy podstawie leży kąt nachylenia tworzącej $\beta$, przy wierzchołku – cały kąt rozwarcia $2\alpha$. Tu $2\alpha = 60^\circ$, więc $\beta = 60^\circ$: przekrój jest trójkątem równobocznym.'
+    state: { rozwarcie: 60, przekroj: true, polowa: false, katy: true, rozwin: 0, licz: przekroj }
+  - title: Połówka przekroju
+    text: 'Wyjmujemy trójkąt prostokątny $(r, H, l)$. Przy wierzchołku jest tylko **połowa** kąta rozwarcia: $\alpha = 30^\circ$. Stąd $r = H \operatorname{tg} 30^\circ = 6$ i $l = 12$.'
+    state: { rozwarcie: 60, przekroj: true, polowa: true, katy: true, rozwin: 0, licz: przekroj }
+  - title: Rozcinamy czapeczkę
+    text: 'Każdy punkt brzegu podstawy był odległy od czubka o $l$, więc po rozłożeniu leży na łuku koła o promieniu $l = 12$. Łuk ma długość $2\pi r = 12\pi$ – tyle, ile obwód podstawy.'
+    state: { rozwarcie: 60, przekroj: false, polowa: false, katy: false, rozwin: 100, licz: siatka }
+  - title: Wycinek to ułamek r/l koła
+    text: 'Wycinek stanowi $\frac{r}{l} = \frac{6}{12} = \frac{1}{2}$ koła o promieniu $l$: kąt $\gamma = 180^\circ$ i pole $P_b = \frac{r}{l} \cdot \pi l^2 = \pi r l = 72\pi$.'
+    state: { rozwarcie: 60, przekroj: false, polowa: false, katy: false, rozwin: 100, licz: siatka }
+  - title: Objętość i pole całkowite
+    text: '$V = \frac{1}{3}\pi r^2 H = 72\sqrt{3}\pi$, a $P_c = \pi r^2 + \pi r l = 36\pi + 72\pi = 108\pi$.'
+    state: { rozwarcie: 60, przekroj: false, polowa: false, katy: false, rozwin: 0, licz: pole }
+  - title: Twoja kolej
+    text: 'Ustaw kąt rozwarcia $90^\circ$ i rozwiń stożek. Czy wycinek jest większy, czy mniejszy od półkola? Dlaczego – w języku ułamka $\frac{r}{l}$?'
+    state: { rozwarcie: 90, przekroj: false, polowa: false, katy: false, rozwin: 100, licz: siatka }
+parts:
+  - id: przekroj
+    name: Przekrój osiowy
+    text: 'Trójkąt równoramienny o podstawie $2r$, ramionach $l$ i wysokości $H$.'
+  - id: polowa
+    name: Połówka przekroju
+    text: 'Trójkąt prostokątny $(r, H, l)$ – ten sam, który obracany wokół $H$ daje stożek.'
+  - id: kat
+    name: Kąty
+    text: 'Kąt nachylenia tworzącej $\beta$ przy podstawie i kąt rozwarcia $2\alpha$ przy wierzchołku; zawsze $\alpha + \beta = 90^\circ$.'
+  - id: tworzaca
+    name: Tworząca l
+    text: 'Odcinek od wierzchołka do brzegu podstawy; po rozwinięciu – promień wycinka.'
+  - id: wysokosc
+    name: Wysokość H
+    text: 'Odcinek od wierzchołka do środka podstawy, prostopadły do niej.'
+  - id: promien
+    name: Promień podstawy
+    text: 'W całym przekroju widać średnicę $2r$, w połówce – promień $r$.'
+  - id: powierzchnia-boczna
+    name: Powierzchnia boczna
+    text: 'Po rozcięciu wzdłuż tworzącej – wycinek koła o promieniu $l$ i kącie $\gamma = \frac{r}{l} \cdot 360^\circ$.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Liczony z wysokości i kąta rozwarcia.'
+```
 
 **Przekrój osiowy stożka** to **trójkąt równoramienny** o podstawie $2r$, ramionach długości $l$ i wysokości $H$. Zwróć szczególną uwagę na **dwa różne kąty** w tym przekroju:
 - **kąt nachylenia tworzącej do płaszczyzny podstawy** ($\beta$) – leży przy podstawie trójkąta równoramiennego,
@@ -117,6 +280,45 @@ $$
 kind: definicja
 title: Pole powierzchni i objętość kuli
 text: 'Dla kuli o promieniu $R$: pole powierzchni sfery wynosi $P = 4\pi R^2$, a objętość wynosi $V = \frac{4}{3} \pi R^3$. Intuicja dla pola: powierzchnia kuli odpowiada dokładnie **czterem kołom wielkim** (gdyby obrać pomarańczę na cieniutką skórkę i ułożyć ją płasko, wypełni $4$ koła o promieniu tej pomarańczy). A skąd współczynnik $\frac{4}{3}$ w objętości? Wyobraź sobie kulę złożoną z milionów maleńkich ostrosłupów o podstawach leżących na skórce sfery i wspólnych wierzchołkach w środku kuli – każdy ma wysokość $R$, więc łączna objętość to $V = \frac{1}{3} \cdot P_{\text{sfery}} \cdot R = \frac{1}{3} \cdot 4\pi R^2 \cdot R = \frac{4}{3}\pi R^3$!'
+```
+
+```scene
+model: matematyka/przekroj-osiowy-i-rozwiniecie
+title: Kula wpisana w walec
+caption: 'Kula o promieniu $R$ dotyka obu podstaw i ściany walca o promieniu $R$ i wysokości $2R$. Przełącznik dokłada stożek o tej samej podstawie i wysokości.'
+height: 440
+params: { bryla: kula, licz: archimedes }
+controls:
+  - { id: R, label: Promień R, type: slider, min: 1, max: 5, step: 1, value: 3 }
+  - { id: stozek, label: Pokaż stożek, type: toggle, value: false }
+steps:
+  - title: Kula w walcu
+    text: 'Walec ma promień $R$ i wysokość $2R$ – kula mieści się w nim „na styk”.'
+    focus: kula
+    state: { R: 3, stozek: false }
+  - title: Dwie trzecie objętości
+    text: 'Dla $R = 3$: kula ma $\frac{4}{3}\pi \cdot 27 = 36\pi$, walec $\pi \cdot 9 \cdot 6 = 54\pi$. Stosunek $36 : 54 = 2 : 3$.'
+    focus: obliczenia
+    state: { R: 3, stozek: false }
+  - title: Stożek, kula, walec
+    text: 'Stożek o tej samej podstawie i wysokości ma $\frac{1}{3}$ objętości walca. Objętości stożka, kuli i walca mają się jak $1 : 2 : 3$.'
+    state: { R: 3, stozek: true }
+  - title: Twoja kolej
+    text: 'Zmieniaj $R$. Objętości rosną jak $R^3$, ale stosunek $2 : 3$ się nie zmienia – dlaczego?'
+    state: { R: 5, stozek: false }
+parts:
+  - id: kula
+    name: Kula
+    text: '$V = \frac{4}{3}\pi R^3$, $P = 4\pi R^2$ – tyle samo co pole boczne walca, w który jest wpisana.'
+  - id: powierzchnia-boczna
+    name: Walec
+    text: 'Promień $R$, wysokość $2R$: $V = 2\pi R^3$, $P_c = 6\pi R^2$.'
+  - id: stozek-w-walcu
+    name: Stożek
+    text: 'Ta sama podstawa i wysokość co walec: $V = \frac{1}{3} \cdot 2\pi R^3$.'
+  - id: obliczenia
+    name: Stosunki Archimedesa
+    text: 'Objętości i pola kuli i walca mają się jak $2 : 3$.'
 ```
 
 ```callout

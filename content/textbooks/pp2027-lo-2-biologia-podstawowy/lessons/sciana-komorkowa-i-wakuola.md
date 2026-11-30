@@ -27,6 +27,58 @@ Dokładnie tak funkcjonuje każda żywa komórka roślinna:
 - „Balonem” jest wypełniona wodą **wakuola** (otoczona półprzepuszczalną błoną – **tonoplastem**), która zasysa wodę przez osmozę.
 - „Mocną siatką” jest zewnętrzna **ściana komórkowa z włókien celulozy**, która nie pozwala komórce pęknąć.
 
+```scene
+model: biologia/blona-plynna-mozaika-i-plazmoliza
+title: Balon w siatce – wakuola, ściana i turgor
+caption: 'Model jednej komórki roślinnej (skórka czerwonej cebuli – wakuola jest fioletowa od antocyjanów). Żółte kropki to cząstki rozpuszczone, błękitne strzałki – woda przechodząca przez błonę. Proporcje i liczby są umowne.'
+height: 470
+start: steps
+params: { widok: osmoza, komorka: cebula, roztwor: hipo }
+controls:
+  - id: roztwor
+    label: Roztwór na zewnątrz
+    type: choice
+    value: hipo
+    options: [{ value: hipo, label: hipotoniczny }, { value: izo, label: izotoniczny }, { value: hiper, label: hipertoniczny }]
+steps:
+  - title: Napompowany balon
+    text: 'Komórka ma pod dostatkiem wody. **Wakuola** jest pełna i dociska protoplast do ściany – limonkowe strzałki pokazują ten nacisk. To **turgor**.'
+    focus: wakuola
+    state: { roztwor: hipo }
+  - title: Skąd wakuola bierze wodę?
+    text: 'W soku komórkowym jest dużo cząstek rozpuszczonych (żółte kropki), a na zewnątrz prawie wcale. Woda przechodzi więc przez błonę głównie do środka – tak działa osmoza. Wakuola niczego nie „pompuje”.'
+    state: { roztwor: hipo }
+  - title: Mocna siatka
+    text: 'Bez ściany taka komórka pęczniałaby aż do pęknięcia. **Ściana komórkowa** z włókien celulozy nie daje się rozciągnąć: przejmuje nacisk i zatrzymuje napływ wody.'
+    focus: sciana
+    state: { roztwor: hipo }
+  - title: Zapomniany tulipan
+    text: 'Gdy wody zaczyna brakować, wakuola przestaje napierać na ścianę. Ściany mają ten sam kształt co przedtem, ale komórki są wiotkie – łodyga traci podporę i się zwiesza.'
+    state: { roztwor: izo }
+  - title: Balon bez powietrza
+    text: 'W roztworze bardziej stężonym niż sok komórkowy woda wypływa z wakuoli. Protoplast kurczy się i odstaje od ściany. Ściana zostaje na miejscu – sama nie daje jędrności, potrzebuje nacisku od środka.'
+    state: { roztwor: hiper }
+  - title: Podlewamy
+    text: 'Wraca woda, wakuola znowu pęcznieje i dociska protoplast do ściany. Duet „balon i siatka” znów trzyma roślinę w pionie.'
+    state: { roztwor: hipo }
+parts:
+  - id: sciana
+    name: Ściana komórkowa
+    text: '„Siatka”: włókna celulozy wytrzymałe na rozciąganie. Przepuszcza wodę i substancje rozpuszczone, a komórce nie pozwala pęknąć.'
+  - id: wakuola
+    name: Wakuola
+    text: '„Balon”: zbiornik soku komórkowego otoczony tonoplastem. Rozpuszczone w nim cukry i jony sprawiają, że woda napływa do środka.'
+  - id: protoplast
+    name: Protoplast
+    text: 'Błona komórkowa, cytoplazma z jądrem i wakuola. W turgorze przylega do ściany na całej powierzchni.'
+  - id: roztwor
+    name: Roztwór wokół komórki
+    text: 'Im więcej kropek, tym większe stężenie substancji rozpuszczonych na zewnątrz.'
+  - id: woda
+    name: Przepływ wody
+    text: 'Woda przechodzi przez błonę w obie strony. Grubsza strzałka pokazuje, który strumień przeważa.'
+```
+
 Wewnątrz żywej komórki roślinnej panuje ciśnienie hydrostatyczne (**turgor**) rzędu **$5\text{–}10$ atmosfer** – ponad dwukrotnie wyższe niż w napompowanej oponie samochodowej! To właśnie miliony takich miniaturowych „opon” ściśniętych obok siebie utrzymują w pionie łodygę tulipana i chrupkość liścia sałaty. A u drzew ściany wtórne zostają dodatkowo zabetonowane twardym polimerem – **ligniną** – tworząc materiał, który w przeliczeniu na jednostkę masy dorównuje wytrzymałością stali!
 
 ```text
@@ -51,6 +103,68 @@ Wewnątrz żywej komórki roślinnej panuje ciśnienie hydrostatyczne (**turgor*
 ## Trzy ściany komórkowe: celuloza, chityna i mureina
 
 Ściana komórkowa nie powstała tylko u roślin – wykształciły ją także **grzyby** oraz **bakterie**. W każdej z tych trzech grup zbudowana jest jednak z **innego głównego polimeru**, ściśle dopasowanego do trybu życia organizmu!
+
+```scene
+model: biologia/cztery-komorki
+title: Kto ma ścianę komórkową?
+caption: 'Modele bez skali: komórka bakterii jest naprawdę ok. 10 razy mniejsza od pozostałych. Ściana ma w modelu ten sam kolor u wszystkich – naprawdę zbudowana jest z trzech różnych związków.'
+height: 480
+start: steps
+controls:
+  - { id: ruch, label: Ruch cytoplazmy, type: toggle, value: false }
+  - { id: etykiety, label: Podpisy komórek, type: toggle, value: true }
+steps:
+  - title: Trzy ściany i jeden wyjątek
+    text: 'Podświetlona powłoka to **ściana komórkowa**. Mają ją komórka roślinna, grzybowa i bakteryjna. Komórka zwierzęca jej nie ma.'
+    focus: sciana
+    camera: [0.55, 0.9, 8.7]
+    target: [0.15, -0.05, 0]
+    state: { ruch: false }
+  - title: Roślina – celuloza
+    text: 'Ściana roślinna to sieć włókien **celulozy**. W środku widać wielką wakuolę – to ona napiera na ścianę od wewnątrz.'
+    focus: wakuola
+    camera: [2.15, 1.75, 4.4]
+    target: [1.75, 1.3, 0]
+    state: { ruch: false }
+  - title: Grzyb – chityna
+    text: 'Ściana komórki drożdży zawiera **chitynę** – ten sam związek, który buduje pancerze owadów.'
+    camera: [-1.45, -0.95, 3.6]
+    target: [-1.6, -1.3, 0]
+    state: { ruch: false }
+  - title: Bakteria – mureina
+    text: 'Ściana bakterii jest z **mureiny**. Tego związku nie ma w żadnej komórce człowieka, dlatego lek, który w niego celuje, nie szkodzi naszym komórkom.'
+    camera: [2.1, -1.0, 3.3]
+    target: [1.7, -1.35, 0]
+    state: { ruch: false }
+parts:
+  - id: sciana
+    name: Ściana komórkowa
+    text: 'U **bakterii** z mureiny, u **roślin** z celulozy, u **grzybów** z chityną. Komórka zwierzęca jej nie ma.'
+  - id: jadro
+    name: Jądro komórkowe
+    text: 'Mają je komórki roślin, grzybów i zwierząt (eukariotyczne). Bakteria ma zamiast niego nukleoid.'
+  - id: nukleoid
+    name: Nukleoid i plazmidy
+    text: 'Kolisty chromosom bakterii leżący w cytoplazmie, bez otoczki. Plazmidy to małe, koliste cząsteczki DNA.'
+  - id: chloroplasty
+    name: Chloroplasty
+    text: 'Tylko w komórce roślinnej. Zielone, soczewkowate ziarna widoczne już w mikroskopie świetlnym.'
+  - id: wakuola
+    name: Wakuola
+    text: 'W komórce roślinnej jedna, duża, centralna. U grzybów jedna lub kilka mniejszych. W komórce zwierzęcej brak dużej wakuoli.'
+  - id: mitochondria
+    name: Mitochondria
+    text: 'W komórkach roślin, grzybów i zwierząt. Bakterie ich nie mają.'
+  - id: rybosomy
+    name: Rybosomy
+    text: 'We wszystkich czterech komórkach. U bakterii mniejsze (70S), w cytoplazmie eukariontów większe (80S).'
+  - id: blona
+    name: Błona komórkowa
+    text: 'Mają ją wszystkie komórki – oddziela wnętrze od otoczenia i kontroluje transport.'
+  - id: rzeska
+    name: Wić bakterii
+    text: 'Występuje u części bakterii; obraca się i napędza komórkę.' 
+```
 
 ### 1. Ściana komórkowa roślin – naturalny żelbeton z kanałami łączności
 

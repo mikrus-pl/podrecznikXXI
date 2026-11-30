@@ -19,6 +19,64 @@ Codzienna intuicja krzyczy: „Oczywiście, że nie! Przecież cały czas jedzie
 
 Jak to możliwe? Wyjaśnienie kryje się w najważniejszej lekcji pierwszego rozdziału: **prędkość jest wektorem**.
 
+Popatrz na to rondo z góry:
+
+```scene
+model: fizyka/zakret-i-sila-dosrodkowa
+title: 'Rondo z lotu ptaka: licznik stoi, strzałka się obraca'
+caption: 'Widok z góry. Niebieska strzałka to wektor prędkości samochodu. Film jest przyspieszony 6 razy; liczby są prawdziwe. Samochód jest narysowany większy, niż wynika ze skali ronda.'
+height: 460
+markers: false
+params: { obiekt: auto, m: 1200, pokaz: okres, nawierzchnia: sucha, rmax: 60 }
+controls:
+  - { id: v, label: Szybkość, type: slider, min: 5, max: 14, step: 1, value: 14, unit: 'm/s' }
+  - { id: r, label: Promień ronda, type: slider, min: 30, max: 60, step: 5, value: 50, unit: m }
+  - { id: sila, label: 'Pokaż siłę, która zakrzywia tor', type: toggle, value: false }
+steps:
+  - title: Licznik ani drgnie
+    text: 'Samochód jedzie po rondzie o promieniu 50 m z szybkością $14\ \text{m/s}$, czyli ok. $50\ \text{km/h}$. Długość niebieskiej strzałki jest przez cały czas taka sama – to właśnie pokazuje prędkościomierz.'
+    state: { v: 14, r: 50, sila: false }
+  - title: Ale strzałka się obraca
+    text: 'Zatrzymaj film w kilku miejscach. Na dole ronda strzałka celuje w prawo, ćwierć okrążenia dalej – w górę, potem w lewo. **Kierunek** wektora $\vec{v}$ zmienia się bez przerwy, więc $\Delta\vec{v} \neq \vec{0}$: samochód ma przyspieszenie, choć szybkość jest stała.'
+    focus: predkosc
+    state: { v: 14, r: 50, sila: false }
+  - title: Zawsze po stycznej
+    text: 'W każdym punkcie strzałka dotyka okręgu tylko „bokiem”: jest **styczna** do toru i prostopadła do promienia $r$ (linia przerywana od środka).'
+    state: { v: 14, r: 50, sila: false }
+  - title: Co zagina tor?
+    text: 'Włączona różowa strzałka to siła tarcia opon o asfalt. Celuje w środek ronda – prostopadle do prędkości, więc nie zmienia jej wartości, tylko **kierunek**. Tam, dokąd celuje siła, celuje też przyspieszenie: do środka okręgu. Więcej o tej sile – w następnej lekcji.'
+    focus: sila-dosrodkowa
+    state: { v: 14, r: 50, sila: true }
+  - title: Jedno okrążenie
+    text: 'Obwód ronda to $2\pi r = 2\pi \cdot 50\ \text{m} \approx 314\ \text{m}$. Przy $14\ \text{m/s}$ okrążenie trwa $T \approx 22{,}4\ \text{s}$ – ten czas za chwilę nazwiemy **okresem**.'
+    state: { v: 14, r: 50, sila: false }
+  - title: Twoja kolej
+    text: 'Zmniejsz szybkość do $7\ \text{m/s}$. Przewidź, ile potrwa okrążenie, i sprawdź w scenie. A co się stanie z czasem okrążenia, gdy przy tej samej szybkości zmniejszysz promień ronda?'
+    state: { v: 7, r: 50, sila: false }
+parts:
+  - id: cialo
+    name: Samochód
+    text: 'Jedzie ze stałą szybkością – prędkościomierz pokazuje cały czas to samo.'
+  - id: predkosc
+    name: Wektor prędkości
+    text: 'Styczny do okręgu, prostopadły do promienia. Jego długość jest stała, kierunek ciągle się zmienia.'
+  - id: tor
+    name: Jezdnia ronda
+    text: 'Okrąg o promieniu $r$. Jedno okrążenie to droga $2\pi r$.'
+  - id: promien
+    name: Promień
+    text: 'Odcinek od środka ronda do samochodu, zawsze prostopadły do prędkości.'
+  - id: srodek
+    name: Środek ronda
+    text: 'W tę stronę celuje przyspieszenie samochodu.'
+  - id: sila-dosrodkowa
+    name: Siła zakrzywiająca tor
+    text: 'Tarcie opon o asfalt, skierowane do środka ronda. Bez niej samochód pojechałby prosto.'
+  - id: bilans
+    name: Liczby
+    text: 'Czas jednego okrążenia $T = \frac{2\pi r}{v}$ i liczba okrążeń na sekundę $f = \frac{1}{T}$ dla ustawionych wartości.'
+```
+
 ## Głębokie „dlaczego?” 1: stała szybkość to nie stała prędkość
 
 Prędkościomierz na desce rozdzielczej pokazuje wyłącznie **szybkość** (ang. *speed* – samą wartość liczbową $v = 50\text{ km/h}$). Natomiast fizyczna **prędkość** (ang. *velocity*, $\vec{v}$) to strzałka mająca wartość, kierunek i zwrot.
@@ -36,6 +94,64 @@ Dlaczego to przyspieszenie celuje akurat **do środka okręgu**, a nie do przodu
 W **ruchu jednostajnym po okręgu** (ang. *uniform circular motion*) przyspieszenie nie zmienia szybkości ciała, lecz nieustannie „zakręca” kierunek wektora prędkości w stronę środka okręgu (dlatego nazywamy je **przyspieszeniem dośrodkowym**, ang. *centripetal acceleration* – jego przyczynę, czyli siłę dośrodkową, poznasz dokładnie w kolejnym rozdziale).
 
 ## Głębokie „dlaczego?” 2: czemu wektor prędkości jest zawsze styczny do okręgu?
+
+Zanim przeczytasz odpowiedź, sprawdź ją na modelu ciężarka kręconego na lince:
+
+```scene
+model: fizyka/zakret-i-sila-dosrodkowa
+title: 'Ciężarek na lince: dokąd poleci po przecięciu?'
+caption: 'Widok z góry na gładki stół. Film jest zwolniony 3 razy; liczby są prawdziwe. Linkę przetniesz przyciskiem w scenie albo przełącznikiem pod nią.'
+height: 460
+markers: false
+params: { obiekt: ciezarek, m: 0.5, pokaz: okres, sila: false }
+controls:
+  - { id: v, label: Szybkość ciężarka, type: slider, min: 1, max: 6, step: 0.5, value: 4, unit: 'm/s' }
+  - { id: r, label: Długość linki, type: slider, min: 0.4, max: 1.2, step: 0.1, value: 0.8, unit: m }
+  - { id: przecieta, label: Przetnij linkę po 1¼ okrążenia, type: toggle, value: false }
+  - { id: drugi, label: Drugi ciężarek w połowie linki, type: toggle, value: false }
+steps:
+  - title: Kręcimy
+    text: 'Ciężarek krąży po okręgu o promieniu $0{,}8\ \text{m}$ z szybkością $4\ \text{m/s}$. Niebieska strzałka prędkości jest w każdej chwili styczna do okręgu.'
+    state: { v: 4, r: 0.8, przecieta: false, drugi: false }
+  - title: Pytanie
+    text: 'Za chwilę, gdy ciężarek będzie po prawej stronie okręgu i będzie poruszał się w górę rysunku, nożyczki przetną linkę. Dokąd poleci: w prawo (od środka), dalej po łuku czy prosto w górę? Zdecyduj, zanim przejdziesz dalej.'
+    state: { v: 4, r: 0.8, przecieta: false, drugi: false }
+  - title: Sprawdź
+    text: 'Po przecięciu nic już nie zagina toru, więc ciężarek leci tam, dokąd w tej chwili celowała strzałka prędkości: **po prostej stycznej** do okręgu, ze stałą szybkością $4\ \text{m/s}$. Nie na zewnątrz wzdłuż promienia i nie po łuku.'
+    state: { v: 4, r: 0.8, przecieta: true, drugi: false }
+  - title: Okres i częstotliwość
+    text: 'Jedno okrążenie to droga $2\pi r$. Dzielimy ją przez szybkość: $T = \frac{2\pi \cdot 0{,}8}{4} \approx 1{,}26\ \text{s}$. W ciągu sekundy ciężarek robi więc $f = \frac{1}{T} \approx 0{,}80$ okrążenia.'
+    state: { v: 4, r: 0.8, przecieta: false, drugi: false }
+  - title: Dwa ciężarki na jednej lince
+    text: 'Fioletowy ciężarek jest przywiązany w połowie linki. Oba kończą okrążenie w tej samej chwili (ten sam okres $T$), ale fioletowy ma dwa razy krótszy okrąg do przebycia – jego prędkość liniowa to $2\ \text{m/s}$, połowa prędkości zewnętrznego.'
+    focus: drugie-cialo
+    state: { v: 4, r: 0.8, przecieta: false, drugi: true }
+  - title: Twoja kolej
+    text: 'Wydłuż linkę do $1{,}2\ \text{m}$, nie zmieniając szybkości. Przewidź, czy okres wzrośnie, czy zmaleje – i ile razy. Sprawdź w scenie.'
+    state: { v: 4, r: 1.2, przecieta: false, drugi: false }
+parts:
+  - id: cialo
+    name: Ciężarek
+    text: 'Ślizga się po gładkim stole; w poziomie działa na niego tylko linka.'
+  - id: predkosc
+    name: Wektor prędkości
+    text: 'Styczny do okręgu. Po przecięciu linki ciężarek leci dokładnie wzdłuż niego.'
+  - id: promien
+    name: Linka
+    text: 'Ma długość $r$ – to promień okręgu. Jest zawsze prostopadła do prędkości.'
+  - id: srodek
+    name: Kołek
+    text: 'Środek okręgu: tu przywiązana jest linka.'
+  - id: styczna
+    name: Styczna
+    text: 'Prosta dotykająca okręgu w jednym punkcie, prostopadła do promienia. To tor ciężarka po przecięciu linki.'
+  - id: drugie-cialo
+    name: Ciężarek w połowie linki
+    text: 'Ten sam okres i częstotliwość, dwa razy mniejszy promień – więc dwa razy mniejsza prędkość liniowa.'
+  - id: bilans
+    name: Liczby
+    text: 'Okres $T = \frac{2\pi r}{v}$ i częstotliwość $f = \frac{1}{T}$ dla ustawionych wartości.'
+```
 
 Wyobraź sobie dwa bardzo konkretne obrazy:
 

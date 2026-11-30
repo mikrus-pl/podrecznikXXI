@@ -17,7 +17,7 @@ Wyobraź sobie dwa szkolne plakaty na temat sezonowej grypy i higieny rąk.
 
 Plakat A zaczyna się wielkim czerwonym napisem: *„Nie myjesz rąk i nie szczepisz się? Narażasz innych na śmierć! Liczba zgonów w sezonie wyniosła…”* – a poniżej widnieje gęsta ściana drobnego druku i pięć wykresów słupkowych.
 
-Plakat B ma trzy czytelne ilustracje i krótkie hasło: *„20 sekund z mydłem rozrywa tłuszczową otoczkę wirusa grypy szybciej niż dezynfekcja na sucho”*. Pod spodem jest prosty schemat, jak działają komórki pamięci po szczepieniu, oraz adres zaufanej strony z informacjami dla zainteresowanych.
+Plakat B ma trzy czytelne ilustracje i krótkie hasło: *„20 sekund z mydłem rozrywa tłuszczową otoczkę wirusa grypy i spłukuje go z rąk – a gdy nie ma wody, pomoże żel z co najmniej 60% alkoholu”*. Pod spodem jest prosty schemat, jak działają komórki pamięci po szczepieniu, oraz adres zaufanej strony z informacjami dla zainteresowanych.
 
 Na pierwszy rzut oka oba plakaty zawierają prawdziwe informacje. W praktyce jednak Plakat A większość przechodniów omija wzrokiem lub wręcz reaguje na niego irytacją, a przy Plakacie B zatrzymują się i zapamiętują konkretną zasadę. Dlaczego tak się dzieje? Aby zaprojektować skuteczną kampanię zdrowotną, trzeba zrozumieć nie tylko **immunologię**, lecz także **psychologię odbioru informacji naukowych**.
 
@@ -54,7 +54,115 @@ Każdy patogen ma swoją główną drogę przenoszenia – skuteczna profilaktyk
 
 ### Obszar 3: Szczepienia ochronne, komórki pamięci i odporność populacyjna
 
+```scene
+model: biologia/odpowiedz-immunologiczna
+title: 'Przypomnij sobie w obrazie: jak szczepionka uczy układ odpornościowy'
+caption: 'Liczby są umowne – to typowy przebieg dla jednego patogenu. Wykres rysuje się tylko do wybranego dnia. Taki obraz mechanizmu to dobry materiał do kampanii: tłumaczy, zamiast straszyć.'
+height: 480
+start: steps
+params: { scenariusz: szczepionka, kontakt: 40, dzien: 0, odtwarzaj: false }
+steps:
+  - title: 'Dzień 0: szczepionka'
+    text: 'Do organizmu trafia bezpieczny antygen – fioletowe „atrapy”, które się nie namnażają. Wykres patogenu jest pusty: **nie ma choroby**.'
+    state: { scenariusz: szczepionka, kontakt: 40, dzien: 3, odtwarzaj: false }
+  - title: Odpowiedź pierwotna bez choroby
+    text: 'Limfocyty uczą się rozpoznawać antygen i po ok. dwóch tygodniach we krwi krążą przeciwciała. To ta sama odpowiedź co po zakażeniu – ale bez objawów i powikłań.'
+    state: { scenariusz: szczepionka, kontakt: 40, dzien: 16, odtwarzaj: false }
+  - title: Zostają komórki pamięci
+    text: 'Antygen się rozłożył, przeciwciał ubywa. Na straży zostają długowieczne **komórki pamięci** – „list gończy” z plakatu B.'
+    focus: pamiec
+    state: { scenariusz: szczepionka, kontakt: 40, dzien: 38, odtwarzaj: false }
+  - title: Prawdziwy patogen
+    text: 'Dzień 40: komórki pamięci uruchamiają odpowiedź wtórną. W dwa dni przeciwciał jest więcej niż po szczepieniu, a patogen ginie daleko pod progiem objawów.'
+    state: { scenariusz: szczepionka, kontakt: 40, dzien: 47, odtwarzaj: false }
+  - title: Bez szczepionki
+    text: 'Ten sam patogen u osoby nieszczepionej: zanim przeciwciał jest dość, patogen przekracza próg objawów. Pamięć powstaje – ale okupiona chorobą.'
+    state: { scenariusz: zakazenie, kontakt: 40, dzien: 14, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Opisz ten wykres jednym zdaniem dla wybranej grupy docelowej – bez żargonu i bez straszenia. Co będzie Twoim „prostym mechanizmem”?'
+    state: { scenariusz: szczepionka, kontakt: 40, dzien: 0, odtwarzaj: false }
+parts:
+  - id: preparat
+    name: Szczepionka
+    text: 'Fioletowy romb na osi to zastrzyk w dniu 0. Antygen ma kształt patogenu, ale nie namnaża się i nie wywołuje choroby.'
+  - id: przeciwciala
+    name: Przeciwciała
+    text: 'Białka w kształcie litery Y, które organizm wytwarza sam po rozpoznaniu antygenu – odporność czynna.'
+  - id: pamiec
+    name: Komórki pamięci
+    text: 'Długowieczne limfocyty, które zostają po szczepieniu. Dzięki nim odpowiedź na prawdziwy patogen rusza szybko i silnie.'
+  - id: patogen
+    name: Patogen
+    text: 'Różowe kulki z wypustkami (antygenami). Wykres pokazuje, ile patogenu jest w organizmie.'
+  - id: prog
+    name: Próg objawów
+    text: 'Dopóki patogenu jest mniej, zakażenie przebiega bez objawów.'
+controls:
+  - id: scenariusz
+    label: W dniu 0
+    type: choice
+    value: szczepionka
+    options:
+      - { value: szczepionka, label: szczepionka }
+      - { value: zakazenie, label: zakażenie bez szczepionki }
+  - { id: dzien, label: Dzień, type: slider, min: 0, max: 60, step: 0.5, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
+
 Szczepionka wywołuje **odporność czynną sztuczną**. Podaje układowi odpornościowemu bezpieczny bodziec (osłabiony lub zabity patogen, jego oczyszczone białko albo instrukcję mRNA do wytworzenia nieszkodliwego białka powierzchniowego patogenu przez nasze własne rybosomy). Limfocyty B i T uczą się rozpoznawać ten konkretny antygen i tworzą długowieczne **komórki pamięci**. Jeśli później pojawi się prawdziwy, groźny patogen, reakcja wtórna jest tak szybka i silna, że drobnoustrój zostaje zneutralizowany, zanim wywoła ciężkie powikłania.
+
+```scene
+model: biologia/odpornosc-populacyjna
+title: 'Przypomnij sobie w obrazie: łańcuch zakażeń w grupie 120 osób'
+caption: 'Jedna z wielu możliwych historii, wybrana tak, żeby próg było wyraźnie widać – w prawdziwej epidemii decyduje przypadek. Uproszczenia: każdy może spotkać każdego, a szczepionka chroni w 100%.'
+height: 480
+start: steps
+params: { choroba: odra, zaszczepieni: 0, krok: 0, prog: false, odtwarzaj: false }
+steps:
+  - title: Jeden chory na odrę
+    text: 'Każdy pionek to jedna osoba; szare są podatne. Pięć osób z bursztynową obwódką **nie może być zaszczepionych** – np. noworodki albo osoby w trakcie chemioterapii.'
+    state: { choroba: odra, zaszczepieni: 0, krok: 0, prog: false, odtwarzaj: false }
+  - title: Epidemia
+    text: 'Gdy nikt nie jest odporny, chory na odrę zakaża średnio ok. 15 osób, a każda z nich – kolejne. Po kilku krokach chorują wszyscy, także osoby, których nie można szczepić.'
+    state: { choroba: odra, zaszczepieni: 0, krok: 14, prog: false, odtwarzaj: false }
+  - title: 85% to za mało
+    text: 'Niebieskie pionki to osoby zaszczepione. Mimo to łańcuch znajduje nieodpornych – chorują też osoby z bursztynową obwódką.'
+    state: { choroba: odra, zaszczepieni: 85, krok: 14, prog: false, odtwarzaj: false }
+  - title: '95%: łańcuch się urywa'
+    text: 'Wszystkie kontakty chorego trafiają na zaszczepionych. Pięć osób nadal nie jest zaszczepionych – **chroni je otoczenie**. Kreska na pasku to próg dla odry: $1 - \frac{1}{15} \approx 93\%$.'
+    state: { choroba: odra, zaszczepieni: 95, krok: 14, prog: true, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Jak pokazać ten mechanizm rodzicom małych dzieci w dwóch zdaniach? Przełącz grypę i porównaj, jak próg zależy od zaraźliwości choroby.'
+    state: { choroba: grypa, zaszczepieni: 0, krok: 0, prog: false, odtwarzaj: false }
+parts:
+  - id: podatni
+    name: Osoby podatne
+    text: 'Nie były szczepione i nie chorowały. Po kontakcie z chorym zakażą się i podadzą zarazek dalej.'
+  - id: zaszczepieni
+    name: Osoby zaszczepione
+    text: 'Mają komórki pamięci – nie chorują i nie podają zarazka dalej. Każda to ślepy zaułek łańcucha zakażeń.'
+  - id: bez-szczepienia
+    name: Osoby, których nie można szczepić
+    text: 'Noworodki, osoby po przeszczepach, w trakcie chemioterapii. Chroni je tylko to, że zarazek do nich nie dociera.'
+  - id: zakazeni
+    name: Chorzy
+    text: 'Pionek w przerywanym kółku to pierwszy chory, różowe pionki – zakażeni w kolejnych krokach.'
+  - id: prog
+    name: Odsetek zaszczepionych i próg
+    text: 'Niebieski pasek to część grupy zaszczepiona. Przerywana kreska to próg odporności populacyjnej $p_c = 1 - \frac{1}{R_0}$.'
+controls:
+  - id: choroba
+    label: Choroba
+    type: choice
+    value: odra
+    options:
+      - { value: grypa, label: 'grypa (R₀ ≈ 2)' }
+      - { value: odra, label: 'odra (R₀ ≈ 15)' }
+  - { id: zaszczepieni, label: Zaszczepieni, type: slider, min: 0, max: 95, step: 5, value: 0, unit: "%" }
+  - { id: krok, label: Krok łańcucha zakażeń, type: slider, min: 0, max: 14, step: 1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+  - { id: prog, label: Pokaż próg, type: toggle, value: false }
+```
 
 Szczepienia chronią nie tylko zaszczepioną osobę, lecz także całą społeczność dzięki **odporności populacyjnej** (zbiorowiskowej). Gdy wystarczająco duża część populacji jest uodporniona, wirus lub bakteria nie może znaleźć kolejnych podatnych gospodarzy i łańcuch transmisji wygasa. To jedyna biologiczna tarcza dla noworodków, osób po przeszczepach oraz pacjentów w trakcie chemioterapii, których nie można zaszczepić.
 

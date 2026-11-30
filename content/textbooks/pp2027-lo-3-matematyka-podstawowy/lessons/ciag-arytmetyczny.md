@@ -46,6 +46,47 @@ Monotoniczność ciągu arytmetycznego widać natychmiast po znaku różnicy $r$
 - gdy $r < 0$ – ciąg jest **malejący** (schodzimy po schodach w dół),
 - gdy $r = 0$ – ciąg jest **stały** (stoimy na jednym poziomie).
 
+```scene
+model: matematyka/wykladnicza-hiperbola-i-ciagi
+title: Schody o stałym stopniu r
+caption: 'Każdy słupek to wyraz ciągu, a każdy stopień schodów to krok +r. Kliknij słupek albo przesuń suwak n – kroki od startu do wybranego wyrazu zapalą się na zielono.'
+height: 460
+params: { tryb: ciagi, rodzaj: arytmetyczny }
+controls:
+  - { id: a1, label: 'Pierwszy wyraz a₁', type: slider, min: -10, max: 20, step: 1, value: 2 }
+  - { id: r, label: 'Różnica r', type: slider, min: -5, max: 5, step: 1, value: 3 }
+  - { id: ile, label: 'Ile wyrazów', type: slider, min: 2, max: 12, step: 1, value: 10 }
+  - { id: n, label: 'Wybrany wyraz n', type: slider, min: 1, max: 12, step: 1, value: 1 }
+steps:
+  - title: Start na pierwszym stopniu
+    text: 'Ciąg $2, 5, 8, 11, \dots$ zaczyna się od $a_1 = 2$, a każdy następny wyraz to poprzedni plus $r = 3$. Na pierwszym stopniu już stoisz – zero kroków.'
+    focus: wyraz
+    state: { a1: 2, r: 3, ile: 10, n: 1 }
+  - title: Czwarty stopień – trzy kroki
+    text: 'Do $a_4$ prowadzą tylko $3$ kroki: $a_4 = 2 + 3 \cdot 3 = 11$. Zielonych stopni jest o jeden mniej, niż wynosi numer wyrazu.'
+    state: { a1: 2, r: 3, ile: 10, n: 4 }
+  - title: Dziesiąty stopień – dziewięć kroków
+    text: 'Do $a_{10}$ jest $9$ kroków: $a_{10} = 2 + 9 \cdot 3 = 29$. Ogólnie do $n$-tego stopnia prowadzi $n - 1$ kroków, czyli $a_n = a_1 + (n - 1)r$.'
+    state: { a1: 2, r: 3, ile: 10, n: 10 }
+  - title: Przeskok z a₄ do a₁₀
+    text: 'Między $a_4 = 11$ a $a_{10} = 29$ jest $10 - 4 = 6$ stopni, więc $6r = 29 - 11 = 18$ i $r = 3$. Cofając się z $a_4$ o $3$ stopnie, dostajesz $a_1 = 11 - 9 = 2$.'
+    focus: krok
+    state: { a1: 2, r: 3, ile: 10, n: 10, z: 4 }
+  - title: Schody w dół
+    text: 'Dla $r < 0$ schodzimy: $a_1 = 10$ i $r = -2$ dają $10, 8, 6, 4, \dots$ – ciąg malejący. Ustaw suwakiem $r = 0$: wszystkie stopnie znajdą się na jednej wysokości.'
+    state: { a1: 10, r: -2, ile: 8, n: 0 }
+parts:
+  - id: wyrazy
+    name: Wyrazy ciągu
+    text: 'Słupki o wysokościach $a_1, a_2, a_3, \dots$ nad kolejnymi numerami $n$.'
+  - id: krok
+    name: Stopnie +r
+    text: 'Każdy stopień podnosi (albo obniża) wysokość o tę samą liczbę $r$ – różnicę ciągu.'
+  - id: wyraz
+    name: Wybrany wyraz
+    text: 'Kliknij słupek albo przesuń suwak $n$ – u góry pojawi się rachunek $a_n = a_1 + (n - 1)r$.'
+```
+
 ### Dlaczego we wzorze na aₙ stoi (n − 1), a nie n?
 
 Wiele osób odruchowo pisze błędnie $a_1 + n \cdot r$. Żeby raz na zawsze wyleczyć się z tej pomyłki, wyobraź sobie schody ponumerowane od $1$ w górę, gdzie każdy stopień jest wyższy od poprzedniego o $r$:
@@ -99,6 +140,40 @@ Każdy wyraz (od drugiego począwszy) jest dokładnie **średnią arytmetyczną*
 ## Głębokie dlaczego #3: wyprowadzenie obu wzorów na sumę Sₙ
 
 Nie musisz uczyć się wzoru na sumę $S_n = a_1 + a_2 + \dots + a_n$ na ślepo – wyprowadzimy go dokładnie sztuczką małego Gaussa, ale w wersji, która działa zarówno dla parzystej, jak i nieparzystej liczby wyrazów $n$!
+
+```scene
+model: matematyka/wykladnicza-hiperbola-i-ciagi
+title: Suma Gaussa – ten sam ciąg od końca
+caption: 'Przełącznik kładzie na słupkach ten sam ciąg w odwrotnej kolejności. Każda kolumna ma wtedy wysokość a₁ + aₙ, a wszystkie razem – dwie sumy.'
+height: 460
+params: { tryb: ciagi, rodzaj: arytmetyczny }
+controls:
+  - { id: suma, label: 'Dołóż ciąg od końca', type: toggle, value: false }
+  - { id: a1, label: 'Pierwszy wyraz a₁', type: slider, min: 1, max: 10, step: 1, value: 1 }
+  - { id: r, label: 'Różnica r', type: slider, min: 1, max: 5, step: 1, value: 1 }
+  - { id: ile, label: 'Ile wyrazów n', type: slider, min: 2, max: 12, step: 1, value: 10 }
+steps:
+  - title: 1 + 2 + … + 10
+    text: 'Mała wersja zadania Gaussa: dziesięć słupków o wysokościach $1, 2, \dots, 10$. Ich łączna wysokość to szukana suma $S_{10}$.'
+    state: { suma: false, a1: 1, r: 1, ile: 10 }
+  - title: Ten sam ciąg do góry nogami
+    text: 'Na każdy słupek kładziemy ten sam ciąg od końca: na $1$ kładziemy $10$, na $2$ – $9$, i tak dalej. Każda kolumna ma wysokość $1 + 10 = 11$.'
+    focus: suma
+    state: { suma: true, a1: 1, r: 1, ile: 10 }
+  - title: Dwie sumy w jednym prostokącie
+    text: 'Dziesięć kolumn po $11$ to $110$ – ale każdą liczbę policzyliśmy dwa razy. Zatem $S_{10} = \frac{110}{2} = 55$, czyli $S_n = \frac{a_1 + a_n}{2} \cdot n$.'
+    state: { suma: true, a1: 1, r: 1, ile: 10 }
+  - title: Działa dla każdego ciągu arytmetycznego
+    text: 'Ciąg $2, 5, 8, 11, 14, 17$: każda kolumna to $2 + 17 = 19$, więc $2S_6 = 6 \cdot 19 = 114$ i $S_6 = 57$. Wypróbuj suwakami inne ciągi.'
+    state: { suma: true, a1: 2, r: 3, ile: 6 }
+parts:
+  - id: wyrazy
+    name: Wyrazy ciągu
+    text: 'Słupki $a_1, a_2, \dots, a_n$ – ich łączna wysokość to suma $S_n$.'
+  - id: suma
+    name: Ten sam ciąg od końca
+    text: 'Na $a_1$ leży $a_n$, na $a_2$ leży $a_{n-1}$… W każdej kolumnie $+r$ i $-r$ się znoszą, więc każda ma wysokość $a_1 + a_n$.'
+```
 
 ```steps
 title: Wyprowadzenie wzoru na sumę Sₙ metodą Gaussa

@@ -64,11 +64,117 @@ Biologia nie jest zbiorem osobnych szufladek z definicjami do zakucia przed spra
 | **osmoza, plazmoliza i deplazmoliza** | woda przenika biernie przez błonę półprzepuszczalną z roztworu o niższym stężeniu substancji (wyższy potencjał wody) do wyższego. W roztworze **hipertonicznym** komórka roślinna traci wodę, a protoplast odstaje od ściany (**plazmoliza**); po przeniesieniu do wody (**hipotonicznego**) woda wraca (**deplazmoliza**), a sztywna ściana celulozowa chroni przed pęknięciem (w przeciwieństwie do komórki zwierzęcej!) |
 | **RER, SER i aparat Golgiego** | **RER** (z rybosomami): synteza i zwijanie białek błonowych/wydzielniczych → pęcherzyk transportowy → **aparat Golgiego**: modyfikacja (np. dołączanie cukrów), sortowanie i pakowanie do pęcherzyków (egzocytoza lub lizosomy). **SER** (gładkie): synteza lipidów, magazynowanie $\text{Ca}^{2+}$ i detoksykacja (szczególnie rozwinięte w wątrobie!) |
 
+```scene
+model: biologia/blona-plynna-mozaika-i-plazmoliza
+title: 'Przypomnij i sprawdź: drogi przez błonę'
+caption: 'Scena z lekcji o błonie biologicznej, bez skali. Najpierw odpowiedz na pytanie z kroku, potem przejdź dalej i sprawdź.'
+height: 460
+start: steps
+params: { widok: blona, transport: brak, temperatura: 30, cholesterol: true }
+controls:
+  - id: transport
+    label: Rodzaj transportu
+    type: choice
+    value: brak
+    options: [{ value: brak, label: budowa }, { value: prosta, label: dyfuzja prosta }, { value: kanal, label: kanał }, { value: nosnik, label: nośnik }, { value: pompa, label: pompa }]
+steps:
+  - title: Pytanie 1
+    text: 'Przed Tobą przekrój błony. Którą drogą przejdzie przez nią cząsteczka tlenu: przez białko czy między fosfolipidami? Czy komórka zużyje na to ATP?'
+    state: { transport: brak }
+  - title: Sprawdź
+    text: 'Tlen jest mały i niepolarny, więc prześlizguje się **między fosfolipidami** – to dyfuzja prosta, bez ATP. Naciśnij „Pokaż przejście”.'
+    state: { transport: prosta }
+  - title: Pytanie 2
+    text: 'W scenie widać trzy białka błonowe. Które z nich potrzebuje ATP? W którą stronę – względem różnicy stężeń – przenosi jony?'
+    state: { transport: brak }
+  - title: Sprawdź
+    text: '**Pompa sodowo-potasowa.** Przenosi 3 jony $\text{Na}^+$ na zewnątrz i 2 jony $\text{K}^+$ do środka – każdy tam, gdzie już jest go więcej. Ruch wbrew różnicy stężeń wymaga energii z ATP.'
+    focus: pompa
+    state: { transport: pompa }
+  - title: Pytanie 3
+    text: 'Glukoza wchodzi do komórki przez białko nośnikowe, zgodnie z różnicą stężeń. Jak nazywa się taki transport?'
+    state: { transport: brak }
+  - title: Sprawdź
+    text: '**Dyfuzja ułatwiona** – transport bierny z udziałem białka. Nośnik zmienia kształt, ale ATP nie zużywa.'
+    focus: bialko-nosnikowe
+    state: { transport: nosnik }
+parts:
+  - id: fosfolipidy
+    name: Dwuwarstwa fosfolipidów
+    text: 'Hydrofilowe główki na zewnątrz, hydrofobowe ogony w środku.'
+  - id: cholesterol
+    name: Cholesterol
+    text: 'Bufor płynności błony w komórkach zwierzęcych.'
+  - id: bialko-kanalowe
+    name: Białko kanałowe
+    text: 'Tunel dla jonów albo wody (akwaporyna). Transport bierny.'
+  - id: bialko-nosnikowe
+    name: Białko nośnikowe
+    text: 'Przenosi np. glukozę, zmieniając kształt. Transport bierny.'
+  - id: pompa
+    name: Pompa sodowo-potasowa
+    text: 'Transport aktywny: 3 jony sodu na zewnątrz, 2 jony potasu do środka, 1 ATP.'
+  - id: glikokaliks
+    name: Glikokaliks
+    text: 'Łańcuchy cukrowe po zewnętrznej stronie błony.'
+```
+
 ### Blok 3 i 4: Odporność lokalna, paliwa, ATP i wątroba
 
 - **Mikrobiota i stan zapalny:** mutualizm z ~38 bilionami bakterii (opór kolonizacyjny, fermentacja błonnika do **maślanu**, witaminy K i z grupy B, trening **GALT**); **probiotyk** (żywy, przebadany szczep w dawce CFU, odstęp $2\text{–}3\text{ h}$ od antybiotyku) vs **prebiotyk** (błonnik – pożywka). **Ostry stan zapalny**: histamina + cytokiny → rozszerzenie i rozszczelnienie naczyń → *rubor, calor, tumor, dolor, functio laesa* + diapedeza neutrofili/makrofagów i fagocytoza.
 - **Paliwa i ATP:** węglowodany ($17\text{ kJ/g}$, szybkie, działają też beztlenowo, ale glikogen wiąże ok. $3\text{ g}$ wody/g), tłuszcze ($38\text{ kJ/g}$, bezwodny magazyn, wymagają $\text{O}_2$), białka ($17\text{ kJ/g}$, awaryjne). $\text{ATP} + \text{H}_2\text{O} \to \text{ADP} + \text{P}_i$ uwalnia energię odpychania fosforanów; oddychanie tlenowe daje ok. **$30\text{–}32\text{ ATP}$** ($\text{CO}_2 + \text{H}_2\text{O}$), fermentacja mleczanowa **$2\text{ ATP}$** ($2\text{C}_3\text{H}_6\text{O}_3$, cytozol, bez $\text{O}_2$).
 - **Wątroba i parametry życiowe:** żyła wrotna → regulacja glikemii, cykl mocznikowy ($\text{NH}_3 \to \text{mocznik}$), żółć (**emulgacja**, bez enzymów!), magazyn A, D, E, K, $\text{B}_{12}$, Fe, detoksykacja. Normy spoczynkowe dorosłego: tętno $60\text{–}80/\text{min}$, oddechy $12\text{–}16/\text{min}$, ciśnienie optymalne $< 120/80\text{ mmHg}$ (nadciśnienie $\ge 140/90\text{ mmHg}$).
+
+```scene
+model: biologia/stan-zapalny-i-mikrobiota
+title: 'Przypomnij i sprawdź: skąd biorą się objawy zapalenia?'
+caption: 'Scena z lekcji o stanie zapalnym, bez skali. Podpisy objawów są wyłączone w krokach z pytaniem. Najpierw odpowiedz, potem przejdź dalej i sprawdź.'
+height: 470
+start: steps
+markers: false
+params: { widok: zapalenie, etap: 0, odtwarzaj: false, podpisy: false }
+controls:
+  - { id: etap, label: Etap, type: slider, min: 0, max: 6, step: 1, value: 0 }
+steps:
+  - title: Pytanie 1
+    text: 'Drzazga wniosła bakterie pod skórę. Która komórka tkanki pierwsza uruchomi alarm chemiczny i jaką substancję uwolni?'
+    state: { etap: 0, podpisy: false }
+  - title: Sprawdź
+    text: '**Komórka tuczna (mastocyt)** uwalnia **histaminę** – żółte kropki rozchodzą się w stronę naczynia.'
+    focus: histamina
+    state: { etap: 1, podpisy: false }
+  - title: Pytanie 2
+    text: 'Naczynie właśnie się rozszerzyło, a komórki jego ściany odsunęły się od siebie. Które trzy objawy zapalenia z tego wynikają?'
+    state: { etap: 2, podpisy: false }
+  - title: Sprawdź
+    text: 'Więcej ciepłej krwi pod skórą to **zaczerwienienie** i **ocieplenie**. Osocze, które przeszło przez szczeliny do tkanki, to **obrzęk**.'
+    state: { etap: 2, podpisy: true }
+  - title: Pytanie 3
+    text: 'Neutrofile wyszły z naczynia i dotarły do bakterii. Co zrobią z nimi za chwilę i jak nazywa się ten proces?'
+    state: { etap: 3, podpisy: false }
+  - title: Sprawdź
+    text: 'Pochłoną je i strawią – to **fagocytoza**, odmiana endocytozy. Pomaga im makrofag.'
+    state: { etap: 5, podpisy: true }
+parts:
+  - id: komorka-tuczna
+    name: Komórka tuczna
+    text: 'Przechowuje histaminę w ziarnach.'
+  - id: histamina
+    name: Histamina
+    text: 'Rozszerza naczynia i zwiększa przepuszczalność ich ścian.'
+  - id: naczynie
+    name: Naczynie krwionośne
+    text: 'W stanie zapalnym szersze i bardziej przepuszczalne.'
+  - id: neutrofile
+    name: Neutrofile
+    text: 'Pierwsze białe krwinki na miejscu; pochłaniają bakterie.'
+  - id: makrofag
+    name: Makrofag
+    text: 'Komórka żerna tkanki.'
+  - id: nerw
+    name: Zakończenie nerwowe
+    text: 'Receptor bólu pobudzany uciskiem obrzęku i mediatorami zapalnymi.'
+```
 
 ## Fiszki powtórkowe – 10 kluczowych pojęć
 

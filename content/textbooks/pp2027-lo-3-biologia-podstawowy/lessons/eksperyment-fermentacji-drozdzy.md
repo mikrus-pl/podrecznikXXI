@@ -76,6 +76,61 @@ done: Procedura laboratoryjna zaplanowana!
 
 ## Wariant A: co temperatura robi z enzymami drożdży?
 
+```scene
+model: biologia/eksperyment-drozdze
+title: 'Wariant A: pięć łaźni, jedna zmienna'
+caption: 'Model 3D – obróć go palcem albo myszą. Objętości CO₂ to wyniki z tabeli poniżej (3 g drożdży, 100 ml roztworu 5% sacharozy); w scenie gaz przybywa równomiernie – tak jak średnie tempo z tabeli. Każda temperatura to osobna, świeża kolba: model nie pamięta, gdzie kolba stała wcześniej.'
+height: 440
+start: steps
+params: { dane: tabela, cukier: 5, pomiar: true, czas: 0, temperatura: 35, cukierB: false, etykiety: true }
+steps:
+  - title: Start w 35 °C
+    text: 'Kolba A: roztwór 5% sacharozy i 3 g drożdży. Kolba B: te same drożdże w czystej wodzie – próba kontrolna. Przesuń suwak czasu albo przejdź dalej.'
+    state: { temperatura: 35, czas: 0 }
+  - title: 35 °C po 20 minutach
+    text: 'W kolbie A zebrano **110 ml CO₂** – średnio 5,5 ml/min, balonik pełny. W kolbie B tylko 2 ml: bez cukru drożdże rozkładają jedynie swoje skromne zapasy.'
+    focus: balony
+    state: { temperatura: 35, czas: 20 }
+  - title: 5 °C – woda z lodem
+    text: 'Tylko **4 ml**. Drożdże żyją, ale cząsteczki poruszają się niemrawo i rzadko zderzają się z enzymami.'
+    state: { temperatura: 5, czas: 20 }
+  - title: 20 °C – temperatura pokojowa
+    text: '**36 ml**. Wyższa energia kinetyczna cząsteczek – zderzenia z enzymami są częstsze i silniejsze.'
+    state: { temperatura: 20, czas: 20 }
+  - title: 50 °C – za gorąco
+    text: 'Tylko **18 ml**, choć jest cieplej niż w optimum. Powyżej ok. 45–50 °C drgania cieplne zrywają słabe wiązania utrzymujące kształt enzymów – zaczyna się denaturacja.'
+    state: { temperatura: 50, czas: 20 }
+  - title: 70 °C – koniec fermentacji
+    text: '**0 ml**. Enzymy są zdenaturowane, błony uszkodzone, komórki drożdży martwe – balonik ani drgnie.'
+    state: { temperatura: 70, czas: 20 }
+  - title: Twoja kolej
+    text: 'Wybierz temperaturę i przesuwaj czas. Wypisz zmienną niezależną, zależną i trzy zmienne kontrolowane tego doświadczenia.'
+    state: { temperatura: 35, czas: 0 }
+parts:
+  - id: proba-badawcza
+    name: Kolba A – próba badawcza
+    text: 'Drożdże + roztwór 5% sacharozy. Między łaźniami zmienia się tylko temperatura.'
+  - id: proba-kontrolna
+    name: Kolba B – próba kontrolna
+    text: 'Te same drożdże bez cukru. Pokazuje „tło” – ile gazu dają drożdże z własnych zapasów.'
+  - id: kapiel-wodna
+    name: Łaźnia wodna
+    text: 'Utrzymuje stałą temperaturę – zmienną niezależną wariantu A.'
+  - id: balony
+    name: Baloniki
+    text: 'Zbierają CO₂ – zmienną zależną. Dokładniej mierzy się ją metodą wypierania wody w cylindrze.'
+  - id: termometr
+    name: Termometr
+    text: 'Kontrola temperatury łaźni w trakcie pomiaru – woda stygnie, trzeba ją dogrzewać.'
+controls:
+  - id: temperatura
+    label: Łaźnia wodna
+    type: choice
+    value: 35
+    options: [{ value: 5, label: '5 °C' }, { value: 20, label: '20 °C' }, { value: 35, label: '35 °C' }, { value: 50, label: '50 °C' }, { value: 70, label: '70 °C' }]
+  - { id: czas, label: Czas pomiaru, type: slider, min: 0, max: 20, step: 1, value: 0, unit: min }
+```
+
 Spójrz na przykładowe wyniki pomiarów zebrane w opisanym układzie (czas pomiaru $t = 20\text{ min}$, stężenie cukru $5\%$, masa drożdży $3\text{ g}$):
 
 | próba | temperatura łaźni | objętość $\text{CO}_2$ po $20\text{ min}$ | średnie tempo fermentacji | obserwacja wizualna |
@@ -90,17 +145,17 @@ Jeśli naniesiesz średnie tempo na wykres, zobaczysz charakterystyczną **asyme
 
 ```text
   Tempo CO2 [ml/min]
-   6 |                      * (35 st. C: 5,5 ml/min - OPTIMUM)
-   5 |                     / \
-   4 |                    /   \
-   3 |                   /     \
-   2 |            *     /       \   <-- ponad 45-50 st. C:
-   1 |          /   \  /         *      DENATURACJA ENZYMOW!
-   0 +----*----/-----------------\--------*---------> Temperatura
-        5 C  20 C     35 C      50 C    70 C
-         ^
-         niska energia kinetyczna czasteczek
-         (enzymy zyja, ale pracuja bardzo wolno)
+   6 |                       * (35 st. C: 5,5 ml/min - OPTIMUM)
+   5 |                      / \
+   4 |                    /     \
+   3 |                  /        \
+   2 |             / *             \   <-- ponad 45-50 st. C:
+   1 |           /                   *     DENATURACJA ENZYMOW!
+   0 +--------*-------------------------\------*----> Temperatura
+              5 C   20 C    35 C    50 C      70 C
+              ^
+              niska energia kinetyczna czasteczek
+              (enzymy zyja, ale pracuja bardzo wolno)
 ```
 
 ### Głębokie „dlaczego?”: dwa przeciwstawne zjawiska fizykochemiczne
@@ -111,6 +166,49 @@ Dlaczego krzywa ma akurat taki kształt? Ponieważ w żywej komórce ścierają 
 2. **Gwałtowny spadek powyżej $45\text{–}50^\circ\text{C}$ – denaturacja białek:** Każdy enzym działa tylko dlatego, że jego łańcuch białkowy jest precyzyjnie zwinięty w kształt 3D tworzący tzw. **centrum aktywne** (jak zamek dopasowany do klucza). Ten delikatny kształt utrzymują słabe oddziaływania (m.in. wiązania wodorowe, oddziaływania hydrofobowe i jonowe). Kiedy temperatura przekroczy ok. $45\text{–}50^\circ\text{C}$, drgania cieplne atomów stają się tak gwałtowne, że **zrywają słabe wiązania**. Białko rozwija się, traci swój kształt i przestaje pasować do substratu – to nieodwracalna **denaturacja**. W temperaturze $70^\circ\text{C}$ enzymy są zniszczone, błony komórkowe uszkodzone, a komórki drożdży giną – produkcja $\text{CO}_2$ spada do zera.
 
 ## Wariant B: paradoks gęstego syropu
+
+```scene
+model: biologia/eksperyment-drozdze
+title: 'Wariant B: więcej cukru – szybciej?'
+caption: 'Wszystkie kolby w łaźni 35 °C, 3 g drożdży, 100 ml roztworu. Objętości CO₂ – z tabeli poniżej; kolba B to próba kontrolna B0 (0% cukru). Gaz przybywa w scenie równomiernie, jak średnie tempo z tabeli.'
+height: 440
+start: steps
+params: { dane: tabela, cukier: 5, pomiar: true, czas: 20, temperatura: 35, cukierB: false, etykiety: true }
+steps:
+  - title: 5% cukru
+    text: 'Kolba A z roztworem 5%: **110 ml CO₂** w 20 minut. Kolba B (0%, próba kontrolna): 2 ml.'
+    state: { cukier: 5, czas: 20 }
+  - title: 15% – trzy razy więcej cukru
+    text: 'Cukru trzy razy więcej, a gazu nieco mniej: **94 ml**. Komórki zaczynają odczuwać lekki stres osmotyczny.'
+    state: { cukier: 15, czas: 20 }
+  - title: 45% – gęsty syrop
+    text: 'Tylko **12 ml** (0,6 ml/min). Syrop jest silnie hipertoniczny: woda ucieka z komórek drożdży przez osmozę, cytoplazma się kurczy (plazmoliza), a enzymy prawie stają.'
+    focus: proba-badawcza
+    state: { cukier: 45, czas: 20 }
+  - title: Twoja kolej
+    text: 'Porównaj kolbę A z 45% cukru i kolbę B bez cukru. Obie dają mało gazu – ale z zupełnie innego powodu. Z jakiego?'
+    state: { cukier: 45, czas: 20 }
+parts:
+  - id: proba-badawcza
+    name: Kolba A – próba badawcza
+    text: 'Zmienia się w niej tylko stężenie sacharozy: 5%, 15% albo 45%.'
+  - id: proba-kontrolna
+    name: Kolba B – próba kontrolna
+    text: 'Drożdże w czystej wodzie (0% cukru) – poziom „tła”.'
+  - id: balony
+    name: Baloniki
+    text: 'Im więcej CO₂, tym bardziej nadmuchane.'
+  - id: pecherzyki
+    name: Pęcherzyki CO₂
+    text: 'Gaz z fermentacji alkoholowej. W gęstym syropie prawie ich nie ma.'
+controls:
+  - id: cukier
+    label: Cukier w kolbie A
+    type: choice
+    value: 5
+    options: [{ value: 5, label: '5%' }, { value: 15, label: '15%' }, { value: 45, label: '45%' }]
+  - { id: czas, label: Czas pomiaru, type: slider, min: 0, max: 20, step: 1, value: 20, unit: min }
+```
 
 Teraz utrzymujemy w czterech butelkach idealną temperaturę **$35^\circ\text{C}$** i zmieniamy wyłącznie stężenie sacharozy (czas pomiaru nadal $t = 20\text{ min}$, masa drożdży $3\text{ g}$):
 

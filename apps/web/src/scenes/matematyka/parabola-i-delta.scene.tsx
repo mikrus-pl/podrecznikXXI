@@ -10,10 +10,15 @@
  *
  * Elementy (id → YAML `parts`): parabola, delta, miejsca-zerowe, wyraz-wolny, wierzcholek, os-symetrii, os-x.
  * Stan: a, b, c (liczby; a = 0 – scena mówi, że to nie jest równanie kwadratowe), symetria (bool, domyślnie true).
+ * Dodatkowe (domyślnie wyłączone – dotychczasowe osadzenia działają bez zmian; dopisał zespół M2):
+ *   znak (">" | ">=" | "<" | "<=") – nierówność y ⋈ 0: część paraboli nad osią (> 0) albo pod nią (< 0) świeci,
+ *   zbiór rozwiązań rysuje się na osi x (kółko pełne – miejsce zerowe należy, puste – nie należy), a w panelu
+ *   zapis „x ∈ …” (nawiasy kwadratowe); element "rozwiazanie".
  */
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
 import { FONT, FONT_DISPLAY, P, liczba, useElementSize, viewWidth } from "./plansza";
 import { useTween } from "./wspolne-2d";
+import { ZbiorNaOsi, zapisZbioru, zbiorZWarunku } from "./wartosc-bezwzgledna-odleglosc-wspolne";
 
 const H = 480;
 
@@ -56,6 +61,8 @@ export default function ParabolaIDelta() {
   const b = Number(useSceneValue("b", -2));
   const c = Number(useSceneValue("c", -3));
   const symetria = useSceneValue<unknown>("symetria", true) !== false;
+  const znakRaw = String(useSceneValue("znak", "")).trim();
+  const znak = znakRaw === ">" || znakRaw === ">=" || znakRaw === "<" || znakRaw === "<=" ? znakRaw : znakRaw === "≥" ? ">=" : znakRaw === "≤" ? "<=" : "";
   const [svgRef, size] = useElementSize<SVGSVGElement>();
   const W = viewWidth(size, H, 360, 960);
   const narrow = W < 640;
@@ -99,6 +106,28 @@ export default function ParabolaIDelta() {
     const y = Math.max(-ym * 3, Math.min(ym * 3, f(x)));
     d += `${i ? "L" : "M"}${X(x).toFixed(1)},${Y(y).toFixed(1)}`;
   }
+
+  /* ── nierówność (opcjonalnie) ── */
+  const spelnia = (x: number) => {
+    const v = f(x);
+    const z = Math.abs(v) < 1e-9 ? 0 : v;
+    return znak === ">" ? z > 0 : znak === ">=" ? z >= 0 : znak === "<" ? z < 0 : z <= 0;
+  };
+  const Zn = znak ? zbiorZWarunku(spelnia, roots) : [];
+  let dZn = "";
+  if (znak) {
+    let pen = false;
+    for (let i = 0; i <= NP * 2; i++) {
+      const x = -XM + (XM * i) / NP;
+      const yv = f(x);
+      const ok = (spelnia(x) || roots.some((r) => Math.abs(r - x) < (XM / NP) * 1.01)) && Math.abs(yv) < ym * 3;
+      if (ok) {
+        dZn += `${pen ? "L" : "M"}${X(x).toFixed(1)},${Y(Math.max(-ym * 3, Math.min(ym * 3, yv))).toFixed(1)}`;
+        pen = true;
+      } else pen = false;
+    }
+  }
+  const znakT = znak === ">=" ? "≥" : znak === "<=" ? "≤" : znak;
 
   const yStep = ymT === 6 ? (narrow ? 2 : 1) : ymT === 12 ? (narrow ? 4 : 2) : narrow ? 10 : 5;
   const xTicks: number[] = [];
@@ -146,6 +175,14 @@ export default function ParabolaIDelta() {
       if (!narrow) rows.push({ t: "√Δ nie istnieje w ℝ", c: P.warn });
       rows.push({ t: narrow ? "√Δ nie istnieje – brak miejsc zerowych" : "brak miejsc zerowych", c: P.warn, bold: true });
     }
+  }
+  if (znak && kwadratowa) {
+    rows.push({ t: `${trojmian(a, b, c)} ${znakT} 0`, c: P.text, bold: true });
+    const fmtU = (v: number) => {
+      const u = ulamek(v);
+      return u.startsWith("≈") ? liczba(v, 2) : u;
+    };
+    rows.push({ t: `x ∈ ${zapisZbioru(Zn, "kwadratowe", fmtU)}`, c: Zn.length ? P.accent : P.warn, bold: true });
   }
   const pills = [
     { k: "plus", t: "Δ > 0", n: "2", c: P.accent },
@@ -257,6 +294,16 @@ export default function ParabolaIDelta() {
         </g>
       </SvgPart>
 
+      {/* nierówność: część paraboli spełniająca warunek i zbiór rozwiązań na osi x */}
+      {znak && kwadratowa && (
+        <SvgPart id="rozwiazanie" anchor={[R - 30, y0 + (a > 0 ? 44 : -44)]}>
+          <g clipPath="url(#pd-plot)" pointerEvents="none">
+            <path d={dZn} fill="none" stroke={P.accent} strokeWidth={7} strokeOpacity={0.55} strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+          <ZbiorNaOsi Z={Zn} X={X} y={y0} od={-XM} do={XM} kolor={P.accent} grubosc={7} promien={7} />
+        </SvgPart>
+      )}
+
       {/* wyraz wolny: punkt (0, c) */}
       <SvgPart id="wyraz-wolny" anchor={[x0 + 30, Y(Math.max(-ym * 0.9, Math.min(ym * 0.9, c))) - 24]}>
         {cVisible && (
@@ -293,7 +340,7 @@ export default function ParabolaIDelta() {
           .map((r, i) => (
             <g key={i}>
               <circle cx={X(r)} cy={y0} r={11} fill="none" stroke={rodzaj === "zero" ? P.y : P.accent} strokeWidth={3} />
-              <circle cx={X(r)} cy={y0} r={5} fill={rodzaj === "zero" ? P.y : P.accent} />
+              {!znak && <circle cx={X(r)} cy={y0} r={5} fill={rodzaj === "zero" ? P.y : P.accent} />}
               <text
                 x={X(r)}
                 y={y0 + (a > 0 ? -18 : 34)}
@@ -332,6 +379,7 @@ export default function ParabolaIDelta() {
           );
         })}
         {kwadratowa &&
+          !(znak && narrow) &&
           pills.map((pl, i) => {
             const on = pl.k === rodzaj;
             const x = pillsX0 + i * (pillW + pillGap);

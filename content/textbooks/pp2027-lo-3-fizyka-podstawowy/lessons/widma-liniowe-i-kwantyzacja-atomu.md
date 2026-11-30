@@ -48,6 +48,60 @@ Innymi słowy: każdy gaz w stanie atomowym pochłania wyłącznie te same, ści
 
 ## Co dzieje się w atomie? Drabina energetyczna Nielsa Bohra
 
+Zacznij od obrazu: ten sam atom sodu w modelu sprzed Bohra i w modelu Bohra.
+
+```scene
+model: chemia/ewolucja-modeli-atomu
+title: 'Od pochylni do drabiny: atom przed Bohrem i po nim'
+caption: 'Portret atomu z 11 elektronami (sód) w kolejnych modelach. Rysunek jest umowny: prawdziwe jądro jest ok. 100 000 razy mniejsze od atomu, a okręgi powłok pokazują kolejność poziomów energii, nie ich wartości.'
+height: 460
+params: { widok: atom }
+controls:
+  - id: etap
+    label: Model
+    type: choice
+    value: rutherford
+    options: [{ value: dalton, label: Dalton }, { value: thomson, label: Thomson }, { value: rutherford, label: Rutherford }, { value: bohr, label: Bohr }, { value: kwantowy, label: kwantowy }]
+steps:
+  - title: '1911: elektron może krążyć gdziekolwiek'
+    text: 'W modelu Rutherforda elektrony krążą wokół maleńkiego jądra jak planety – w **dowolnej** odległości, a więc z dowolną energią. To jest właśnie gładka pochylnia: elektron mógłby oddać każdą porcję energii i wysłać foton dowolnej barwy.'
+    state: { etap: rutherford, widok: atom }
+  - title: Dwa kłopoty tego modelu
+    text: 'Krążący ładunek stale przyspiesza, więc według elektrodynamiki powinien bez przerwy promieniować, tracić energię i po spirali spaść na jądro. Atom nie byłby trwały, a gaz świeciłby **ciągłą tęczą**. Tymczasem atomy są trwałe, a rozrzedzony gaz daje kilka ostrych linii.'
+    focus: elektrony
+    state: { etap: rutherford, widok: atom }
+  - title: '1913: tylko wybrane powłoki'
+    text: 'Bohr przyjął, że elektron może przebywać wyłącznie na wybranych **powłokach** o ściśle określonej energii – to szczeble drabiny. Między szczeblami nie ma dozwolonych stanów, więc elektron nie może oddawać energii po trochu.'
+    focus: powloki
+    state: { etap: bohr, widok: atom }
+  - title: Powłoki to poziomy energetyczne
+    text: 'Najbliżej jądra leży poziom o najniższej energii. W sodzie 10 elektronów zapełnia dwie wewnętrzne powłoki, a jedenasty siedzi samotnie na trzeciej. Gdy zderzenie w gorącym gazie wrzuci go na wyższy poziom, elektron po chwili spada z powrotem i wysyła **jeden foton** o energii równej różnicy poziomów.'
+    state: { etap: bohr, widok: atom }
+  - title: Żółte światło sodu
+    text: 'Dla tego jedenastego elektronu najczęstszy przeskok ma $\Delta E \approx 2{,}1\text{ eV}$, co daje $\lambda = \frac{h \cdot c}{\Delta E} \approx 589\text{ nm}$ – żółtą linię lamp sodowych. Zawsze tę samą, bo odstęp szczebli jest sztywny. Napis na dole sceny podaje, jakie fakty wymusiły ten model.'
+    focus: anomalia
+    state: { etap: bohr, widok: atom }
+  - title: 'Co zostało z modelu Bohra?'
+    text: 'W dzisiejszym modelu kwantowo-mechanicznym elektron nie ma toru – jest chmurą prawdopodobieństwa. **Skwantowane poziomy energii zostały**, i to one tłumaczą widma liniowe. Dlatego w tej lekcji wystarczy nam drabina energii, bez rysowania orbit.'
+    state: { etap: kwantowy, widok: atom }
+parts:
+  - id: os-czasu
+    name: Oś czasu
+    text: 'Kliknij punkt osi, żeby zmienić model. Od modelu jądrowego (1911) do drabiny Bohra (1913) minęły zaledwie dwa lata.'
+  - id: jadro
+    name: Jądro
+    text: 'Dodatnie jądro przyciąga elektrony. To przyciąganie tworzy „studnię”, w której leżą poziomy energetyczne – stąd ujemne wartości energii na drabinie wodoru.'
+  - id: elektrony
+    name: Elektrony
+    text: 'W modelu Bohra każdy elektron ma jedną z dozwolonych energii. Zmiana poziomu oznacza pochłonięcie albo emisję dokładnie jednego fotonu.'
+  - id: powloki
+    name: Powłoki
+    text: 'Dozwolone stany elektronów. Najniższy to stan podstawowy, wyższe – stany wzbudzone. Każdy pierwiastek ma własny układ poziomów.'
+  - id: anomalia
+    name: Fakt, który wymusił model
+    text: 'Dla modelu Bohra: trwałość atomu i ostre linie widmowe. Istnienie widm liniowych jest doświadczalnym dowodem kwantyzacji energii atomu.'
+```
+
 Klasyczna fizyka nie miała żadnej odpowiedzi na pytanie o widma liniowe. Jeśli wyobrażasz sobie atom jako małą kulkę toczącą się po gładkiej **pochylni**, mogłaby ona zatrzymywać się na dowolnej wysokości i oddawać dowolną ilość energii – gaz musiałby wtedy świecić płynną tęczą, a nie kilkoma ostrymi kreskami.
 
 Przełom przyniósł w 1913 roku duński fizyk Niels Bohr. W jego modelu atom nie przypomina pochylni, lecz **drabinę ze szczeblami rozmieszczonymi na ściśle ustalonych wysokościach**:
@@ -120,6 +174,73 @@ Dlaczego przy energiach poziomów stoją **znaki minus**? To ta sama intuicja st
 
 Zwróć uwagę na jeszcze jeden szczegół drabiny: szczeble **nie są równo oddalone**! Największy skok dzieli $n = 1$ od $n = 2$ (aż $10{,}20\text{ eV}$ – takie fotony leżą w dalekim nadfiolecie), natomiast wyżej szczeble leżą coraz gęściej. Przeskoki kończące się na poziomie $n = 2$ (tzw. **seria Balmera**) dają właśnie słynne widzialne linie wodoru!
 
+```scene
+model: fizyka/widmo
+title: 'Gdzie na taśmie widma leżą linie wodoru?'
+caption: 'Taśma to całe widmo fal elektromagnetycznych w skali logarytmicznej; wskaźnik pokazuje długość fali i częstotliwość. Scena nie rysuje samych linii wodoru – ustawiamy wskaźnik w miejscu, w którym leży foton z danego przeskoku. Taśmę można też przeciągać.'
+height: 500
+markers: false
+controls:
+  - { id: miejsce, label: Przesuń taśmę, type: slider, min: 0, max: 100, step: 0.01, value: 61.7 }
+  - { id: lupa, label: Powiększ pasmo widzialne, type: toggle, value: true }
+  - { id: calosc, label: Całe widmo naraz, type: toggle, value: false }
+steps:
+  - title: Widmo ciągłe – cała tęcza
+    text: 'Pod taśmą widać powiększone pasmo widzialne: od ok. $750\text{ nm}$ (czerwień) do ok. $380\text{ nm}$ (fiolet). Rozgrzany żarnik świeci **wszystkimi** tymi długościami fali naraz. Atom wodoru potrafi wysłać tylko kilka z nich.'
+    focus: widzialne
+    camera: [0, 1.3, 10.4]
+    target: [0, 1.3, 0]
+    state: { calosc: false, lupa: true, miejsce: 61.7 }
+  - title: 'Przeskok 3 → 2: czerwona kreska'
+    text: 'Różnica poziomów to $\Delta E = -1{,}51\text{ eV} - (-3{,}40\text{ eV}) = 1{,}89\text{ eV}$. Foton o takiej energii ma długość fali ok. $656\text{ nm}$ – wskaźnik stoi w czerwonej części tęczy. To linia $H_\alpha$; rachunek zobaczysz w przykładzie poniżej.'
+    camera: [0, 1.3, 10.4]
+    target: [0, 1.3, 0]
+    state: { calosc: false, lupa: true, miejsce: 61.22 }
+  - title: 'Pytanie: dokąd pojedzie wskaźnik?'
+    text: 'Przeskok $2 \to 1$ to największy stopień drabiny: $\Delta E = 10{,}20\text{ eV}$, ponad pięć razy więcej niż $1{,}89\text{ eV}$. Zanim przejdziesz dalej, przewidź: w którą stronę taśmy przesunie się wskaźnik i czy ta linia będzie widoczna dla oka?'
+    camera: [0, 1.3, 10.4]
+    target: [0, 1.3, 0]
+    state: { calosc: false, lupa: true, miejsce: 61.22 }
+  - title: 'Odpowiedź: daleki nadfiolet'
+    text: 'Większa energia fotonu to większa częstotliwość i **krótsza** fala: $\lambda = \frac{h \cdot c}{\Delta E} \approx 122\text{ nm}$. Wskaźnik wyjechał poza tęczę, w nadfiolet. Dlatego najsilniejszej linii wodoru nie widać gołym okiem.'
+    focus: nadfiolet
+    camera: [0, 1.3, 10.4]
+    target: [0, 1.3, 0]
+    state: { calosc: false, lupa: true, miejsce: 66.1 }
+  - title: 'Przeskok 4 → 3: mały stopień'
+    text: 'Wysoko na drabinie szczeble leżą gęsto: $\Delta E = -0{,}85\text{ eV} - (-1{,}51\text{ eV}) = 0{,}66\text{ eV}$. Mała porcja energii to długa fala, ok. $1{,}9\ \mu\text{m}$ – po drugiej stronie tęczy, w podczerwieni.'
+    focus: podczerwien
+    camera: [0, 1.3, 10.4]
+    target: [0, 1.3, 0]
+    state: { calosc: false, lupa: true, miejsce: 58.18 }
+  - title: Jeden atom, trzy pasma widma
+    text: 'Linie jednego atomu są rozrzucone od nadfioletu po podczerwień. Oko widzi tylko te, które wpadają w wąskie pasmo widzialne – dla wodoru to przeskoki kończące się na poziomie $n = 2$ (seria Balmera).'
+    camera: [0, 1.3, 10.4]
+    target: [0, 1.3, 0]
+    state: { calosc: true, lupa: true, miejsce: 61.22 }
+  - title: 'Twoja kolej: żółta linia helu'
+    text: 'Ustaw wskaźnik na ok. $588\text{ nm}$ – tam w 1868 roku zobaczono linię nieznanego pierwiastka. Jaką ma barwę? Tuż obok, przy $589\text{ nm}$, leży para linii sodu: na tej taśmie tak małej różnicy prawie nie widać, a spektroskop ją rozdziela – dlatego hel dało się odróżnić od sodu.'
+    camera: [0, 1.3, 10.4]
+    target: [0, 1.3, 0]
+    state: { calosc: false, lupa: true, miejsce: 61.7 }
+parts:
+  - id: widzialne
+    name: Światło widzialne
+    text: 'Pasmo od ok. $380\text{ nm}$ do $750\text{ nm}$. Tu leżą cztery widzialne linie wodoru: $656$, $486$, $434$ i $410\text{ nm}$.'
+  - id: nadfiolet
+    name: Nadfiolet (UV)
+    text: 'Krótsze fale i większe energie fotonów. Tu trafiają przeskoki wodoru kończące się na poziomie $n = 1$, np. $2 \to 1$ ($10{,}20\text{ eV}$).'
+  - id: podczerwien
+    name: Podczerwień
+    text: 'Dłuższe fale i mniejsze energie fotonów. Tu trafiają przeskoki między gęsto leżącymi wysokimi poziomami, np. $4 \to 3$ ($0{,}66\text{ eV}$).'
+  - id: oko
+    name: Ludzkie oko
+    text: 'Otwiera się tylko wtedy, gdy wskaźnik stoi w paśmie widzialnym. Linie spoza tego pasma rejestrują detektory nadfioletu i podczerwieni.'
+  - id: tasma
+    name: Skala logarytmiczna widma
+    text: 'Każda główna kreska to fala dziesięć razy krótsza i foton o dziesięć razy większej energii, bo $E = \frac{h \cdot c}{\lambda}$.'
+```
+
 ### Przykład rozwiązany: skąd bierze się czerwony blask mgławic wodorowych?
 
 W wielkich obłokach gazu w kosmosie (takich jak Mgławica Oriona) elektrony w atomach wodoru przeskakują z poziomu $E_3 = -1{,}51\text{ eV}$ na poziom $E_2 = -3{,}40\text{ eV}$. Oblicz energię wyemitowanego fotonu w $\text{eV}$ i w $\text{J}$ oraz wyznacz jego długość fali $\lambda$. Przyjmij $h = 6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s}$, $c = 3 \cdot 10^8\text{ m/s}$, $1\text{ eV} = 1{,}6 \cdot 10^{-19}\text{ J}$.
@@ -145,7 +266,7 @@ Długość fali około $656\text{ nm}$ odpowiada intensywnej **barwie czerwonej*
 Dlaczego na podstawie widma da się bezbłędnie odróżnić wodór od helu, sodu, żelaza czy wapnia? Ponieważ atomy różnych pierwiastków mają **różną liczbę protonów w jądrze** (inną siłę przyciągania elektrycznego) oraz inną liczbę wzajemnie odpychających się elektronów. Skutek jest jeden: **każdy pierwiastek ma własny, niepowtarzalny rozkład szczebli na drabinie energetycznej**, a więc i niepowtarzalny zestaw linii widmowych – jak odcisk palca albo kod kreskowy w sklepie!
 
 Oto jak astronomowie czytają kosmiczne kody kreskowe:
-- **Skład Słońca i gwiazd**: Gorące, gęste wnętrze gwiazdy (fotosfera) emituje jasne widmo ciągłe. Światło to musi jednak przebić się przez nieco chłodniejsze, rozrzedzone zewnętrzne warstwy atmosfery gwiazdy. Atomy wodoru, helu, wapnia, żelaza czy magnezu wycinają z tęczy swoje charakterystyczne ciemne linie absorpcyjne (**linie Fraunhofera**). Porównując ich położenie z widmami zmierzonymi w laboratorium na Ziemi, astronomowie wyznaczają skład chemiczny gwiazdy odległej choćby o miliony lat świetlnych!
+- **Skład Słońca i gwiazd**: Gorąca, gęsta warstwa powierzchniowa gwiazdy (fotosfera) emituje jasne widmo ciągłe. Światło to musi jednak przebić się przez nieco chłodniejsze, rozrzedzone zewnętrzne warstwy atmosfery gwiazdy. Atomy wodoru, helu, wapnia, żelaza czy magnezu wycinają z tęczy swoje charakterystyczne ciemne linie absorpcyjne (**linie Fraunhofera**). Porównując ich położenie z widmami zmierzonymi w laboratorium na Ziemi, astronomowie wyznaczają skład chemiczny gwiazdy odległej o tysiące lat świetlnych, a nawet całej galaktyki odległej o miliony!
 - **Odkrycie helu (1868)**: Podczas zaćmienia Słońca w 1868 roku spektroskopy pokazały jasną żółtą linię emisyjną o długości fali $587{,}6\text{ nm}$, która leżała tuż obok znanej żółtej pary linii sodu ($589\text{ nm}$), ale do niej nie pasowała. Norman Lockyer odważnie ogłosił istnienie nowego, „słonecznego” pierwiastka – helu. Dopiero w 1895 roku chemik William Ramsay wyodrębnił gaz z ziemskiego minerału uranowego i zobaczył w spektroskopie tę samą żółtą linię $587{,}6\text{ nm}$!
 - **Atmosfery egzoplanet**: Dziś Kosmiczny Teleskop Jamesa Webba wykorzystuje tę samą metodę na planetach krążących wokół odległych gwiazd. Gdy egzoplaneta przechodzi przed tarczą swojej gwiazdy, cienki pierścień jej atmosfery filtruje światło gwiazdy i pozostawia w nim ślady absorpcyjne cząsteczek wody, dwutlenku węgla czy metanu!
 

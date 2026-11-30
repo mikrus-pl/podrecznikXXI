@@ -33,6 +33,61 @@ Gracze dobierają na rękę karty klocków: fragmenty łańcuchów (`-CH3`, `-CH
 ### Koncepcja 2: „Polowanie na Izomery i Cztery Wzory” (gra karciana typu kwartet / domino)
 Talia składa się z zestawów po $4$ karty dla kilkunastu kluczowych związków (m.in. etanolu, etylenu, acetylenu, glicerolu, kwasów: mrówkowego, octowego, mlekowego, salicylowego, oraz par izomerów takich jak butan / 2-metylopropan czy propan-1-ol / propan-2-ol). Cztery karty w zestawie to: **(1) wzór sumaryczny**, **(2) wzór półstrukturalny**, **(3) wzór szkieletowy**, **(4) nazwa i zastosowanie**. Zwrot akcji: wzór sumaryczny pasuje do **obu izomerów**, więc gracze mogą podbierać sobie wzory sumaryczne, jeśli potrafią udowodnić, że mają w ręku inny izomer o tej samej liczbie atomów!
 
+Zanim zaprojektujesz takie karty, przypomnij sobie w obrazie, ile różnych związków kryje jeden wzór sumaryczny.
+
+```scene
+model: chemia/wzory-i-izomery-wegla
+title: 'Przypomnij sobie w obrazie: siedem związków z jednego wzoru'
+caption: 'Wszystkie izomery konstytucyjne $\text{C}_4\text{H}_{10}\text{O}$: cztery alkohole i trzy etery. Kliknij miniaturę – to gotowy materiał na komplet kart (wzór sumaryczny, półstrukturalny, szkieletowy, nazwa).'
+height: 480
+params: { widok: izomery, wzor: C4H10O }
+controls:
+  - id: zapis
+    label: Zapis
+    type: choice
+    value: szkieletowy
+    options: [{ value: model, label: model 3D }, { value: strukturalny, label: strukturalny }, { value: polstrukturalny, label: półstrukturalny }, { value: szkieletowy, label: szkieletowy }]
+  - { id: lancuch, label: Łańcuch główny i numery, type: toggle, value: false }
+steps:
+  - title: Jeden wzór sumaryczny
+    text: 'Karta „$\text{C}_4\text{H}_{10}\text{O}$” pasuje do siedmiu różnych związków. Pierwszy z nich: łańcuch prosty z grupą $-\text{OH}$ na końcu.'
+    state: { nr: 1, zapis: szkieletowy, lancuch: false }
+  - title: Izomery położenia
+    text: 'Ten sam łańcuch, grupa $-\text{OH}$ przy drugim atomie węgla. Zmienił się tylko lokant: butan-1-ol i butan-2-ol.'
+    state: { nr: 2, zapis: szkieletowy, lancuch: true }
+  - title: Izomery szkieletowe
+    text: 'Łańcuch rozgałęziony: jeszcze dwa alkohole (miniatury 3 i 4). Razem cztery.'
+    state: { nr: 3, zapis: szkieletowy, lancuch: true }
+  - title: Inna klasa związków
+    text: 'Tlen między atomami węgla – to już **eter**, nie alkohol. Karta sędziego: tak, $\text{C}_4\text{H}_{10}\text{O}$ może być eterem.'
+    state: { nr: 5, zapis: polstrukturalny, lancuch: false }
+  - title: Komplet czterech kart
+    text: 'Dla każdego związku masz cztery zapisy: sumaryczny w panelu, półstrukturalny, szkieletowy i nazwę. Przełączaj je przyciskami pod rysunkiem.'
+    state: { nr: 6, zapis: polstrukturalny, lancuch: false }
+  - title: Twoja kolej
+    text: 'Wybierz dwie miniatury, które dadzą najciekawszą parę kart „ten sam wzór sumaryczny, inna temperatura wrzenia”.'
+    state: { nr: 4, zapis: model, lancuch: false }
+parts:
+  - id: izomery
+    name: Pasek izomerów
+    text: 'Każda miniatura to inny izomer konstytucyjny – ten sam wzór sumaryczny, inna kolejność połączeń. Kliknij miniaturę, żeby obejrzeć izomer w dużym polu.'
+  - id: atom-c
+    name: Atomy węgla
+    text: 'Węgiel tworzy zawsze **4 wiązania**. W modelu to grafitowe kulki, we wzorze szkieletowym – każdy koniec kreski i każde załamanie.'
+  - id: atom-o
+    name: Atom tlenu
+    text: 'Tlen tworzy **2 wiązania**. Jest heteroatomem, więc w każdym zapisie – także szkieletowym – wpisujemy go jawnie, razem z atomem H, jeśli jest z nim związany ($-\text{OH}$).'
+  - id: wzor-sumaryczny
+    name: Wzór sumaryczny
+    text: 'Podaje tylko, ile jest atomów każdego pierwiastka. Nie mówi nic o tym, jak są połączone – dlatego ten sam wzór sumaryczny może mieć kilka izomerów.'
+  - id: nazwa
+    name: Nazwa i klasa związku
+    text: 'Nazwa systematyczna jednoznacznie opisuje kolejność połączeń atomów. Dwa rysunki o tej samej nazwie to ta sama cząsteczka.'
+  - id: lancuch-glowny
+    name: Łańcuch główny i lokanty
+    text: 'Najdłuższy ciągły łańcuch atomów węgla (limonkowe wiązania) i numery jego atomów – **lokanty**. Numerujemy od tego końca, który daje niższe numery.'
+```
+
 ### Koncepcja 3: „Wyścig Rozpuszczalności” (gra planszowa z wyborem trasy)
 Plansza ma dwa równoległe tory prowadzące od startu do mety – **„Rzekę Polarną ($\text{H}_2\text{O}$)”** oraz **„Szlak Niepolarny (Benzyna ekstrakcyjna)”** – połączone co kilka pól kładkami **„Most Etanolowy”**. Gracze zagrywają z ręki karty cząsteczek (np. glukoza, kwas cytrynowy, sacharoza, heksan, ksylen, mentol, kwas stearynowy, aspiryna, witamina C, limonen). Cząsteczka posuwa pionek naprzód **tylko na pasującym torze** (np. mentol na torze wodnym stoi w miejscu, ale na benzynie lub moście etanolowym pędzi $3$ pola do przodu!). Pola specjalne uruchamiają mini-wyzwania: *rozpoznaj grupę funkcyjną w leku*, *porównaj temperatury wrzenia* albo *rozszyfruj wzór szkieletowy*.
 

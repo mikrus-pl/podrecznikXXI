@@ -29,6 +29,55 @@ W zdecydowanej większości związków organicznych spotykamy trzy główne pier
 - węgiel ($\text{C}$): $E_{\text{C}} = 2{,}55$,
 - tlen ($\text{O}$): $E_{\text{O}} = 3{,}44$.
 
+```scene
+model: chemia/wiazanie-kowalencyjne-i-dipol
+title: 'Kto mocniej ciągnie wspólną parę?'
+caption: 'Niebieska chmura to wspólna para elektronów. Rysunek jest umowny, a scena zaokrągla $\Delta E$ do jednej cyfry po przecinku (w tabeli niżej znajdziesz wartości dokładniejsze: 0,35; 0,89; 1,24).'
+height: 460
+params: { tryb: polaryzacja, para: CH, de: 0.3 }
+controls:
+  - id: para
+    label: Wiązanie
+    type: choice
+    value: CH
+    options: [{ value: CH, label: C–H }, { value: CO, label: C–O }, { value: OH, label: O–H }]
+  - { id: de, label: ΔE, type: slider, min: 0, max: 3.3, step: 0.1, value: 0.3 }
+steps:
+  - title: Węgiel i wodór
+    text: 'Węgiel ciągnie wspólną parę tylko odrobinę mocniej niż wodór. Chmura leży prawie pośrodku – nie ma wyraźnych biegunów.'
+    state: { para: CH, de: 0.3 }
+  - title: Węgiel i tlen
+    text: 'Tlen jest dużo bardziej elektroujemny od węgla. Chmura przesuwa się ku niemu: przy tlenie pojawia się $\delta^-$, przy węglu $\delta^+$.'
+    state: { para: CO, de: 0.9 }
+    focus: ladunki
+  - title: Tlen i wodór
+    text: 'Największa różnica z całej trójki. Wodór ma tylko jeden elektron, a tlen odciąga go prawie w całości – stąd silny biegun $\delta^+$ na wodorze.'
+    state: { para: OH, de: 1.2 }
+  - title: Gdzie na skali?
+    text: 'Wiązanie $\text{C}-\text{H}$ leży poniżej progu $0{,}4$ (niespolaryzowane). Wiązania $\text{C}-\text{O}$ i $\text{O}-\text{H}$ są spolaryzowane, ale daleko im do jonowych.'
+    state: { para: OH, de: 1.2 }
+    focus: skala
+  - title: Twoja kolej
+    text: 'Przełączaj trzy wiązania. Które z nich znajdziesz w łańcuchu węglowodorowym, a które w grupach $-\text{OH}$ i $-\text{COOH}$?'
+    state: { para: CH, de: 0.3 }
+parts:
+  - id: chmura
+    name: Wspólna para elektronów
+    text: 'Im większa różnica elektroujemności, tym bardziej chmura przesuwa się ku atomowi, który ciągnie mocniej.'
+  - id: atom-slabszy
+    name: Atom o mniejszej elektroujemności
+    text: 'Elektrony częściowo się od niego odsuwają, więc zyskuje ładunek cząstkowy $\delta^+$.'
+  - id: atom-silniejszy
+    name: Atom o większej elektroujemności
+    text: 'Po jego stronie gromadzi się nadmiar ładunku ujemnego: $\delta^-$.'
+  - id: ladunki
+    name: Ładunki cząstkowe
+    text: '$\delta^+$ i $\delta^-$ to ułamki ładunku elementarnego – elektron nie został oddany, para nadal jest wspólna.'
+  - id: skala
+    name: Skala ΔE
+    text: 'Do $0{,}4$ wiązanie uznajemy za niespolaryzowane, między $0{,}4$ a $1{,}7$ za spolaryzowane.'
+```
+
 Policzmy teraz różnice elektroujemności ($\Delta E$) dla każdego typu wiązania, które buduje alkohole i kwasy karboksylowe. Liczby nie kłamią – natychmiast ujawniają przepaść między dwoma światami wewnątrz jednej cząsteczki:
 
 | Wiązanie | Obliczenie $\Delta E$ | Co dzieje się z chmurą elektronową? | Charakter wiązania |
@@ -40,6 +89,46 @@ Policzmy teraz różnice elektroujemności ($\Delta E$) dla każdego typu wiąza
 | $\text{O}-\text{H}$ | $3{,}44 - 2{,}20 = 1{,}24$ | Ogromna asymetria! Elektron ucieka od wodoru do tlenu ($\text{O}^{\delta-}-\text{H}^{\delta+}$) | Bardzo silnie spolaryzowane |
 
 Zatrzymajmy się na chwilę przy tych dwóch światach.
+
+```scene
+model: chemia/wiazanie-kowalencyjne-i-dipol
+title: 'Ciecz polarna i niepolarna przy naelektryzowanej pałeczce'
+caption: 'Schemat doświadczenia: cienka strużka cieczy i naelektryzowana pałeczka. Odchylenie strużki i rozmiary drobin są umowne. „Ciecz niepolarna” to np. heksan albo olej – same łańcuchy węglowodorowe.'
+height: 460
+params: { tryb: strumien }
+controls:
+  - { id: zblizenie, label: Zbliż pałeczkę, type: slider, min: 0, max: 100, step: 5, value: 0, unit: '%' }
+  - id: ciecz
+    label: Ciecz
+    type: choice
+    value: woda
+    options: [{ value: woda, label: woda }, { value: olej, label: ciecz niepolarna }]
+  - { id: lupa, label: Pokaż drobiny, type: toggle, value: false }
+steps:
+  - title: Strużka wody
+    text: 'Naelektryzowana pałeczka jest daleko – woda leci pionowo.'
+    state: { zblizenie: 0, ciecz: woda, lupa: false }
+  - title: Woda skręca
+    text: 'Pałeczka nie dotyka wody, a strużka się odchyla. Cząsteczki wody mają trwałe bieguny $\delta^+$ i $\delta^-$ – jest za co „chwycić”.'
+    state: { zblizenie: 100, ciecz: woda, lupa: true }
+    focus: strumien
+  - title: Ciecz niepolarna leci prosto
+    text: 'W drobinach zbudowanych z samych wiązań $\text{C}-\text{C}$ i $\text{C}-\text{H}$ ładunek jest rozłożony równomiernie. Pałeczka nie ma czego przyciągać.'
+    state: { zblizenie: 100, ciecz: olej, lupa: true }
+  - title: Dwie strefy w jednej cząsteczce
+    text: 'Cząsteczka alkoholu ma oba te fragmenty naraz: łańcuch zachowuje się jak ciecz niepolarna, a grupa $-\text{OH}$ jak woda.'
+    state: { zblizenie: 100, ciecz: woda, lupa: true }
+parts:
+  - id: strumien
+    name: Strużka cieczy
+    text: 'Przerywana linia pokazuje tor bez pałeczki. Odchyla się tylko ciecz zbudowana z dipoli.'
+  - id: paleczka
+    name: Naelektryzowana pałeczka
+    text: 'Ma ładunek ujemny i nie dotyka cieczy.'
+  - id: lupa
+    name: Drobiny w powiększeniu
+    text: 'Dipole wody obracają się biegunem $\delta^+$ (wodorami) do pałeczki. Drobiny niepolarne nie mają biegunów, więc układają się bezładnie.'
+```
 
 W łańcuchu węglowodorowym (np. $-\text{CH}_2-\text{CH}_2-\text{CH}_3$) są wyłącznie wiązania $\text{C}-\text{C}$ ($\Delta E = 0{,}00$) i $\text{C}-\text{H}$ ($\Delta E = 0{,}35$). Chmura elektronowa okrywa taki łańcuch gładko i równomiernie – nigdzie nie gromadzi się wyraźny nadmiar ani niedobór ładunku. Cząsteczka wody (silny dipol $\text{H}^{\delta+}-\text{O}^{\delta-}-\text{H}^{\delta+}$) nie ma się tam czego „chwycić” elektrostatycznie! Dlatego łańcuch węglowodorowy nazywamy **fragmentem niepolarnym (hydrofobowym)**.
 

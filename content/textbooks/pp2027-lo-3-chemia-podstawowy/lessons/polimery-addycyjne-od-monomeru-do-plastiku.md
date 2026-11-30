@@ -20,6 +20,75 @@ Odpowiedź kryje się w jednym z najbardziej genialnych mechanizmów chemii – 
 
 ## Głębokie „dlaczego?”: jak działa polimeryzacja addycyjna?
 
+Zanim przeczytasz wyjaśnienie, zobacz tę reakcję na czterech cząsteczkach etenu.
+
+```scene
+model: chemia/polimeryzacja-addycyjna
+title: 'Od czterech cząsteczek gazu do jednego łańcucha'
+caption: 'Naciśnij „Polimeryzuj” (w trakcie – pauza). Cztery cząsteczki to wycinek: w prawdziwym łańcuchu są ich tysiące. Zapis płaski, jak we wzorze strukturalnym – nie pokazuje kątów między wiązaniami.'
+height: 470
+controls:
+  - id: monomer
+    label: Monomer
+    type: choice
+    value: eten
+    options:
+      - { value: eten, label: eten }
+      - { value: propen, label: propen }
+      - { value: chlorek-winylu, label: chlorek winylu }
+      - { value: tetrafluoroeten, label: tetrafluoroeten }
+      - { value: styren, label: styren }
+      - { value: metakrylan, label: metakrylan metylu }
+  - { id: polimer, label: Gotowy łańcuch, type: toggle, value: false }
+  - { id: mer, label: Zaznacz mer, type: toggle, value: true }
+steps:
+  - title: Cztery cząsteczki etenu
+    text: 'Każda cząsteczka to dwa atomy węgla i cztery atomy wodoru. Między atomami węgla są **dwie kreski** – wiązanie podwójne $\text{C}=\text{C}$. Limonkowa kreska to to słabsze, „drugie” wiązanie.'
+    state: { monomer: eten, polimer: false, mer: true }
+    focus: wiazanie-podwojne
+  - title: Twoja kolej – uruchom reakcję
+    text: 'Naciśnij **Polimeryzuj**. W pierwszej cząsteczce słabsze wiązanie się otwiera: każdy z dwóch atomów węgla zostaje z jednym niesparowanym elektronem (żółta kropka) i „szuka” sąsiada.'
+    state: { monomer: eten, polimer: false, mer: true }
+  - title: Efekt domina
+    text: 'Każda kolejna cząsteczka robi to samo: otwiera swoje wiązanie podwójne i łączy się **pojedynczym** wiązaniem $\text{C}-\text{C}$ z końcem łańcucha. Popatrz na liczniki – cząsteczek ubywa, wiązań podwójnych też.'
+    state: { monomer: eten, polimer: true, mer: false }
+    focus: lancuch
+  - title: Nic nie odpadło
+    text: 'Liczba atomów przed reakcją i po niej jest **taka sama** – wszystkie weszły do łańcucha. Dlatego polimeryzację addycyjną zapisujemy bez produktu ubocznego.'
+    state: { monomer: eten, polimer: true, mer: false }
+    focus: licznik
+  - title: Mer – powtarzający się fragment
+    text: 'Nawias obejmuje **dwa atomy węgla łańcucha głównego z ich podstawnikami**. To jest mer. Litera $n$ mówi, ile razy się powtarza, a przerywane linie – że łańcuch biegnie dalej w obie strony.'
+    state: { monomer: eten, polimer: true, mer: true }
+    focus: mer
+  - title: Inny podstawnik – ten sam mechanizm
+    text: 'W chlorku winylu jeden atom wodoru zastępuje atom chloru. Wiązanie podwójne otwiera się tak samo, a chlor **przepisuje się bez zmian** – trafia co drugi atom węgla łańcucha.'
+    state: { monomer: chlorek-winylu, polimer: true, mer: true }
+    focus: podstawnik
+  - title: Sprawdź pozostałe monomery
+    text: 'Wybierz pod sceną propen, tetrafluoroeten, styren albo metakrylan metylu i uruchom reakcję. Za każdym razem zmienia się tylko to, co wisi z boku łańcucha.'
+    state: { monomer: propen, polimer: false, mer: true }
+parts:
+  - id: wiazanie-podwojne
+    name: Wiązanie podwójne C=C
+    text: 'Dwie wspólne pary elektronowe. Jedna tworzy mocne wiązanie na linii łączącej atomy węgla, druga – słabsze, które otwiera się pod wpływem katalizatora albo inicjatora.'
+  - id: lancuch
+    name: Łańcuch główny
+    text: 'Atomy węgla połączone pojedynczymi wiązaniami $\text{C}-\text{C}$. Limonkowe kreski to nowe wiązania, które powstały między cząsteczkami monomeru.'
+  - id: podstawnik
+    name: Podstawniki
+    text: 'Atomy i grupy przyczepione z boku łańcucha: H, Cl, F, $\text{CH}_3$, pierścień $\text{C}_6\text{H}_5$ albo grupa estrowa. To one decydują o właściwościach tworzywa.'
+  - id: mer
+    name: Mer
+    text: 'Najmniejszy powtarzający się fragment łańcucha: dwa atomy węgla łańcucha głównego wraz z podstawnikami. Widoczny po zakończeniu reakcji.'
+  - id: rownanie
+    name: Równanie reakcji
+    text: 'Zapis ogólny: $n$ cząsteczek monomeru daje łańcuch z $n$ merów. Po prawej stronie nie ma żadnego produktu ubocznego.'
+  - id: licznik
+    name: Liczniki
+    text: 'Liczone z rysunku: ile jest osobnych cząsteczek, ile wiązań podwójnych i ile atomów razem.'
+```
+
 Spójrz na cząsteczkę etenu: $\text{CH}_2=\text{CH}_2$. Pomiędzy dwoma atomami węgla znajduje się **wiązanie podwójne**. Z lekcji o wiązaniach chemicznych wiesz, że dwie kreski to dwie wspólne pary elektronowe, ale **nie są one równe**:
 - pierwsza para tworzy mocne, trwałe wiązanie leżące dokładnie na linii łączącej jądra atomów węgla;
 - **druga para tworzy wiązanie słabsze i bardziej odsłonięte** – elektrony znajdują się nad i pod osią cząsteczki, dlatego łatwo je „ruszyć”.
@@ -64,6 +133,41 @@ text: |
 ## Jak z wzoru polimeru błyskawicznie odzyskać wzór monomeru?
 
 To jedna z najważniejszych praktycznych umiejętności w chemii tworzyw. Jeśli dostaniesz fragment łańcucha polimeru addycyjnego – nawet takiego, którego nazwy jeszcze nie znasz – zawsze możesz cofnąć reakcję w głowie i zapisać jego monomer.
+
+Najpierw zobacz ten algorytm na rysunku.
+
+```scene
+model: chemia/polimeryzacja-addycyjna
+title: 'Cofnij reakcję: od łańcucha do monomeru'
+caption: 'Przejdź kroki po kolei. W dwóch pierwszych nazwa i wzór monomeru są zakryte – spróbuj podać je, zanim przejdziesz dalej.'
+height: 470
+params: { monomer: chlorek-winylu }
+steps:
+  - title: Fragment nieznanego łańcucha
+    text: 'Widzisz kawałek polimeru. W łańcuchu głównym są same pojedyncze wiązania, a co drugi atom węgla ma atom chloru. Co się tu powtarza?'
+    state: { polimer: true, mer: false, zagadka: true }
+  - title: Wytnij mer
+    text: 'Najmniejszy powtarzający się klocek to **dwa atomy węgla łańcucha głównego** z podstawnikami: $-\text{CH}_2-\text{CHCl}-$. Z jakiej cząsteczki powstał? Zapisz wzór na kartce.'
+    state: { polimer: true, mer: true, zagadka: true }
+    focus: mer
+  - title: Zamknij wolne końce
+    text: 'Po wycięciu każdy z dwóch atomów węgla ma tylko 3 wiązania. Brakujące wiązanie zamykają między sobą – wraca wiązanie podwójne. Monomer to $\text{CH}_2=\text{CHCl}$, czyli chloroeten (chlorek winylu).'
+    state: { polimer: false, mer: true, zagadka: false }
+    focus: wiazanie-podwojne
+  - title: Kontrola
+    text: 'Policz kreski przy każdym atomie węgla monomeru: zawsze cztery. Uruchom **Polimeryzuj** i sprawdź, że z tych cząsteczek powstaje dokładnie ten sam łańcuch.'
+    state: { polimer: false, mer: true, zagadka: false }
+parts:
+  - id: mer
+    name: Mer
+    text: 'Dwa atomy węgla łańcucha głównego z podstawnikami – fragment, który powtarza się $n$ razy.'
+  - id: wiazanie-podwojne
+    name: Wiązanie podwójne monomeru
+    text: 'Powstaje w myśli z dwóch „wolnych końców” wyciętego meru.'
+  - id: podstawnik
+    name: Podstawniki
+    text: 'Przepisujesz je bez zmian – w monomerze są przy tych samych atomach węgla co w merze.'
+```
 
 ```steps
 title: Algorytm odzyskiwania monomeru w 4 prostych krokach
@@ -181,7 +285,7 @@ questions:
     options:
       - text: 'Obecność wiązania wielokrotnego (najczęściej podwójnego $\text{C}=\text{C}$), które może się otworzyć i połączyć z sąsiednimi cząsteczkami.'
         correct: true
-      - text: 'Obecność wyłącznie pojedynczych wiązań $\text{C}-\text{C}$ jak w metanie czy etanie.'
+      - text: 'Obecność wyłącznie pojedynczych wiązań $\text{C}-\text{C}$ jak w etanie czy propanie.'
         feedback: 'Alkany mają same nasycone wiązania pojedyncze i nie ulegają polimeryzacji addycyjnej – brakuje im „dodatkowej pary rąk” z wiązania podwójnego.'
       - text: 'Wydzielanie cząsteczki wody przy przyłączaniu każdego kolejnego monomeru.'
         feedback: 'W polimeryzacji addycyjnej nie powstaje żaden produkt uboczny – wszystkie atomy monomerów wbudowują się w łańcuch.'

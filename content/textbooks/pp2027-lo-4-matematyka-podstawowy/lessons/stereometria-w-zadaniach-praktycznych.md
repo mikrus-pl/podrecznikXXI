@@ -56,6 +56,50 @@ done: Gotowe narzędzia w dłoni – wchodzimy do czterech prawdziwych pracowni!
 a) Oblicz wysokość dachu $H$ oraz długość krokwi środkowej (wysokości ściany bocznej $h_b$).
 b) Oblicz powierzchnię dachu, a następnie ustal, ile pełnych paczek dachówki trzeba zamówić, jeśli na docinki należy doliczyć **$10\%$ zapasu**, a jedna paczka wystarcza na $2{,}5\text{ m}^2$. Przyjmij $\sqrt{3} \approx 1{,}73$.
 
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: Dach czterospadowy jako ostrosłup
+caption: 'Budynek $12\ \text{m} \times 12\ \text{m}$, połacie nachylone do sufitu pod kątem $30^\circ$. Suwak „Rozłóż dach” kładzie połacie na płasko – widać, ile powierzchni kryje dachówka.'
+height: 480
+params: { n: 4, a: 12, dane: kat-sciany, krawedz: b, jedn: m }
+controls:
+  - { id: alfa, label: Nachylenie połaci, type: slider, min: 15, max: 45, step: 15, value: 30, unit: '°' }
+  - { id: rozloz, label: Rozłóż dach, type: slider, min: 0, max: 100, step: 10, value: 0 }
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 50, unit: '°' }
+steps:
+  - title: Kąt połaci to kąt ściany bocznej
+    text: 'Kąt $30^\circ$ leży w trójkącie $SOM$: przy środku krawędzi okapu, między krokwią środkową $h_b$ a odcinkiem $r = \frac{a}{2} = 6\ \text{m}$.'
+    state: { alfa: 30, trojkat: 1, licz: brak, rozloz: 0, obrot: 50 }
+  - title: Wysokość dachu i krokiew
+    text: '$H = 6 \operatorname{tg} 30^\circ = 2\sqrt{3} \approx 3{,}46\ \text{m}$ i $h_b = \frac{6}{\cos 30^\circ} = 4\sqrt{3}\ \text{m}$. Scena liczy z dokładnym $\sqrt{3}$, dlatego pokazuje $6{,}93$, a z $\sqrt{3} \approx 1{,}73$ wychodzi $6{,}92$.'
+    state: { alfa: 30, trojkat: 1, licz: brak, rozloz: 0, obrot: 50 }
+  - title: Dachówka tylko na połaciach
+    text: 'Rozkładamy dach: cztery trójkąty to $P_b$, kwadrat w środku to sufit $P_p$ – jego nie kryjemy. $P_b = 2 \cdot 12 \cdot 4\sqrt{3} = 96\sqrt{3} \approx 166\ \text{m}^2$.'
+    state: { alfa: 30, trojkat: 0, licz: pole, etap: 2, rozloz: 100, obrot: 50 }
+  - title: Twoja kolej
+    text: 'Ustaw nachylenie $45^\circ$. Ile metrów kwadratowych dachówki przybyło? Pamiętaj potem o zapasie $10\%$ i zaokrągleniu paczek w górę.'
+    state: { alfa: 45, trojkat: 0, licz: pole, etap: 2, rozloz: 100, obrot: 50 }
+parts:
+  - id: trojkat
+    name: Przekrój przez środek dachu
+    text: 'Trójkąt $SOM$: wysokość dachu $H$, połowa szerokości budynku $r$ i krokiew środkowa $h_b$.'
+  - id: kat
+    name: Nachylenie połaci
+    text: 'Kąt dwuścienny między połacią a sufitem – przy środku krawędzi okapu.'
+  - id: sciany-boczne
+    name: Połacie
+    text: 'Cztery trójkątne ściany boczne – tylko je kryjemy dachówką.'
+  - id: podstawa
+    name: Sufit
+    text: 'Podstawa ostrosłupa – nie wchodzi do powierzchni dachu.'
+  - id: wysokosc-sciany
+    name: Krokiew środkowa
+    text: 'Wysokość ściany bocznej $h_b$ – potrzebna do pola połaci.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Pole podstawy i pole boczne dla ustawionego nachylenia.'
+```
+
 **Rozwiązanie krok po kroku:**
 
 1. **Przekrój pionowy przez środek dachu:**
@@ -102,6 +146,42 @@ $$
 - **Wariant B (proporcjonalna – przekrój osiowy to kwadrat $H = 2r$):** $r_B = 4\text{ cm}$, $H_B = 8\text{ cm}$,
 - **Wariant C (szeroka i płaska jak puszka tuńczyka):** $r_C = 8\text{ cm}$, $H_C = 2\text{ cm}$.
 
+```scene
+model: matematyka/przekroj-osiowy-i-rozwiniecie
+title: Puszki o tej samej pojemności
+caption: 'Każda puszka mieści $128\pi\ \text{cm}^3$: gdy zmieniasz promień, wysokość dopasowuje się sama ($H = \frac{128}{r^2}$). Wszystkie puszki są w tej samej skali; wykres pokazuje zużycie blachy.'
+height: 480
+params: { bryla: walec, objetosc: 128, rmin: 2, rmax: 8, licz: puszka, wykres: true, jedn: cm }
+controls:
+  - { id: r, label: Promień r, type: slider, min: 2, max: 8, step: 1, value: 2, unit: cm }
+steps:
+  - title: 'Wariant A: wysoka i wąska'
+    text: '$r = 2$, $H = 32$. Denka są małe ($8\pi$), ale ścianka boczna ogromna ($128\pi$): razem $136\pi\ \text{cm}^2$.'
+    state: { r: 2 }
+  - title: 'Wariant B: H = 2r'
+    text: '$r = 4$, $H = 8$ – przekrój osiowy jest kwadratem. Denka $32\pi$ i ścianka $64\pi$: razem tylko $96\pi\ \text{cm}^2$, najmniej ze wszystkich.'
+    state: { r: 4 }
+  - title: 'Wariant C: szeroka i płaska'
+    text: '$r = 8$, $H = 2$. Teraz to denka zabierają najwięcej ($128\pi$): razem $160\pi\ \text{cm}^2$.'
+    state: { r: 8 }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak i patrz na kropkę na wykresie. Przy którym $r$ jest najniżej – i jaki jest wtedy stosunek $H$ do $r$?'
+    state: { r: 3 }
+parts:
+  - id: podstawa
+    name: Denka
+    text: 'Dwa koła: $2\pi r^2$ – rosną z kwadratem promienia.'
+  - id: powierzchnia-boczna
+    name: Ścianka boczna
+    text: 'Prostokąt $2\pi r \times H$; przy stałej objętości $2\pi r H = \frac{256\pi}{r}$ – maleje, gdy puszka się poszerza.'
+  - id: wykres
+    name: Wykres zużycia blachy
+    text: 'Pole całkowite $P_c(r) = 2\pi r^2 + \frac{256\pi}{r}$ – najmniejsze dla $r = 4$, czyli $H = 2r$.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Pola denek, ścianki i całej puszki dla ustawionego promienia.'
+```
+
 Sprawdź, czy wszystkie trzy mieszczą tyle samo napoju, i porównaj zużycie blachy (pole całkowite $P_c = 2\pi r^2 + 2\pi r H$).
 
 **Rozwiązanie i analiza inżynierska:**
@@ -142,6 +222,47 @@ c) Ile metrów kwadratowych blachy potrzeba na zewnętrzną powłokę silosu (p�
                '.     .'
                  '. .'
                    v
+```
+
+```scene
+model: matematyka/przekroj-osiowy-i-rozwiniecie
+title: Silos – walec na stożkowym leju
+caption: 'Model w prawdziwych proporcjach: walec o promieniu $3\ \text{m}$ i wysokości $H_1$ na leju o wysokości $4\ \text{m}$. Różowa przerywana linia to krążek styku – w silosie go nie ma.'
+height: 480
+params: { bryla: silos, r: 3, H2: 4, pi: 3.14, jedn: m, licz: silos }
+controls:
+  - { id: H1, label: Wysokość walca H₁, type: slider, min: 4, max: 12, step: 1, value: 8, unit: m }
+  - { id: pochyl, label: Patrz z góry, type: slider, min: 5, max: 60, step: 5, value: 22, unit: '°' }
+steps:
+  - title: Bryła złożona
+    text: 'Silos to walec ($r = 3\ \text{m}$, $H_1 = 8\ \text{m}$) i stożkowy lej ($H_2 = 4\ \text{m}$) o tej samej średnicy $6\ \text{m}$.'
+    state: { H1: 8, pochyl: 22 }
+  - title: Pusty krążek styku
+    text: 'Między walcem a lejem nie ma blachy – ziarno musi spływać w dół. Ten krążek nie wchodzi ani do objętości dwa razy, ani do blachy.'
+    focus: styk
+    state: { H1: 8, pochyl: 35 }
+  - title: Objętość i blacha
+    text: '$V = 72\pi + 12\pi = 84\pi \approx 263{,}76\ \text{m}^3$, a blacha: dach $9\pi$, ściana walca $48\pi$ i lej $15\pi$ (tworząca $l = 5\ \text{m}$) – razem $72\pi \approx 226{,}08\ \text{m}^2$.'
+    state: { H1: 8, pochyl: 22 }
+  - title: Twoja kolej
+    text: 'Ustaw $H_1 = 10\ \text{m}$. O ile metrów sześciennych wzrosła pojemność i ile to ton pszenicy przy $780\ \text{kg}$ na $1\ \text{m}^3$?'
+    state: { H1: 10, pochyl: 22 }
+parts:
+  - id: powierzchnia-boczna
+    name: Ściana walca
+    text: 'Prostokąt po rozwinięciu: $2\pi r H_1$.'
+  - id: lej
+    name: Lej stożkowy
+    text: 'Pole boczne stożka $\pi r l$, objętość $\frac{1}{3}\pi r^2 H_2$.'
+  - id: dach
+    name: Płaski dach
+    text: 'Koło o promieniu $r$: $\pi r^2$.'
+  - id: styk
+    name: Krążek styku
+    text: 'Wspólna podstawa walca i leja – leży w środku bryły, więc nie liczymy jej do powierzchni zewnętrznej.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Z przybliżeniem $\pi \approx 3{,}14$, jak w zadaniu.'
 ```
 
 **Rozwiązanie krok po kroku:**

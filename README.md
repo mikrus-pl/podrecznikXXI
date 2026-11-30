@@ -10,10 +10,10 @@ na polskich podstawach programowych **2024–2027** i wersjonowane w Git jak opr
 - **Przeglądarka podstawy programowej** i **macierz wdrażania** reform (która podstawa obowiązuje w której klasie).
 - **Baza wiedzy** (`knowledge/`) — rozporządzenia MEN, teksty, dane strukturalne, notatki o reformie „Kompas Jutra”, ramowe plany, egzaminy CKE.
 
-## Stan (2026-11-29)
+## Stan (2026-11-30)
 
-**15 podręczników, 609 lekcji, 564 z nich ze sceną interaktywną** (304 sceny w `apps/web/src/scenes/`). Bez sceny są
-celowo tylko sprawdziany i próbny egzamin ósmoklasisty:
+**24 podręczniki, 744 lekcje, 698 z nich ze sceną interaktywną** (331 scen w `apps/web/src/scenes/`). Bez sceny są
+celowo tylko sprawdziany, próbny egzamin ósmoklasisty i próbny arkusz maturalny:
 
 | podręcznik | lekcje | ze sceną |
 |---|---|---|
@@ -32,10 +32,20 @@ celowo tylko sprawdziany i próbny egzamin ósmoklasisty:
 | Fizyka, LO kl. 1, podstawa (PP 2027, projekt) | 18 – komplet roku bazowego | 18 |
 | Biologia, LO kl. 1, podstawa (PP 2027, projekt) | 15 – komplet roku bazowego | 15 |
 | Chemia, LO kl. 1, podstawa (PP 2027, projekt) | 28 – komplet roku bazowego | 25 |
+| Matematyka, LO kl. 2, podstawa (PP 2027, projekt) | 14 – komplet | 14 |
+| Matematyka, LO kl. 3, podstawa (PP 2027, projekt) | 14 – komplet | 14 |
+| Matematyka, LO kl. 4, podstawa (PP 2027, projekt) | 13 – komplet | 12 |
+| Fizyka, LO kl. 2, podstawa (PP 2027, projekt) | 19 – komplet | 19 |
+| Fizyka, LO kl. 3, podstawa (PP 2027, projekt) | 19 – komplet | 19 |
+| Biologia, LO kl. 2, podstawa (PP 2027, projekt) | 17 – komplet | 17 |
+| Biologia, LO kl. 3, podstawa (PP 2027, projekt) | 14 – komplet | 14 |
+| Chemia, LO kl. 2, podstawa (PP 2027, projekt) | 11 – komplet | 11 |
+| Chemia, LO kl. 3, podstawa (PP 2027, projekt) | 14 – komplet | 14 |
 
 Wszystkie lekcje mają na razie status `szkic` – czekają na recenzję merytoryczną i dydaktyczną z nauczycielem.
-Runda jakości (2026-11-29): wszystkie lekcje przeszły automatyczny przegląd w przeglądarce przy 375 i 1280 px bez uwag,
-słownik pojęć ma 100 haseł.
+Runda jakości (2026-11-29): wszystkie lekcje przeszły automatyczny przegląd w przeglądarce przy 375 i 1280 px bez uwag.
+Podręczniki LO kl. 2–4 (zakres podstawowy) napisał Neon (Gemini); sceny i recenzja merytoryczna – 2026-11-30.
+Słownik pojęć ma 122 hasła.
 
 Pozostałe przedmioty i klasy mają na razie szkic spisu tematów wygenerowany z podstawy. Aktualny stan na żywo: strona
 `/mapa` w portalu; plan i „co dalej” dla każdego podręcznika: [docs/ROADMAP.md](docs/ROADMAP.md).

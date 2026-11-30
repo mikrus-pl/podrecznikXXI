@@ -46,6 +46,64 @@ W młodych, dzielących się komórkach (tkankach twórczych) wszystkie plastydy
 
 ## Klasyfikacja plastydów i jak rozpoznać je pod mikroskopem
 
+Najpierw przypomnij sobie w obrazie najlepiej znany plastyd – chloroplast – i to, co robi z nim światło.
+
+```scene
+model: biologia/fotosynteza-i-oddychanie
+title: Chloroplast – plastyd, który pracuje tylko w świetle
+caption: 'Scena z klasy I: komórka miękiszu liścia i chloroplast w powiększeniu, bez skali. Pokazuje tylko chloroplasty – chromoplastów, amyloplastów i etioplastów nie rysuje. Tempo fotosyntezy jest umowne.'
+height: 470
+start: steps
+params: { widok: komorka, swiatlo: 100, co2: 100, woda: 100, odtwarzaj: false }
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    value: komorka
+    options: [{ value: komorka, label: komórka liścia }, { value: chloroplast, label: chloroplast }]
+  - { id: swiatlo, label: Światło, type: slider, min: 0, max: 100, step: 5, value: 100, unit: "%" }
+  - { id: odtwarzaj, label: Odtwarzaj ruch, type: toggle, value: false }
+steps:
+  - title: Zielone ziarna przy ścianie
+    text: 'W komórce liścia **chloroplasty** leżą w cienkiej warstwie cytoplazmy przy ścianie komórkowej. Środek zajmuje wakuola. To plastydy, które zobaczysz w zwykłym mikroskopie świetlnym.'
+    focus: chloroplast
+    state: { widok: komorka, swiatlo: 100, odtwarzaj: false }
+  - title: Elektrownia słoneczna
+    text: 'W pełnym świetle chloroplast wytwarza glukozę i tlen z dwutlenku węgla i wody. Zielony chlorofil pochłania do tego energię światła.'
+    state: { widok: chloroplast, swiatlo: 100, odtwarzaj: false }
+  - title: Gasimy światło
+    text: 'Bez światła fotosynteza staje. Utrzymywanie całej maszynerii chloroplastu w ciemności byłoby dla komórki wydatkiem bez zysku.'
+    state: { widok: chloroplast, swiatlo: 0, odtwarzaj: false }
+  - title: Dlatego plastydy się przebudowują
+    text: 'W bulwie pod ziemią plastydy są bezbarwnymi magazynami skrobi, a w siewce rosnącej w ciemności – bladymi etioplastami. Dopiero światło uruchamia ich przebudowę w chloroplasty. O tym jest ta lekcja.'
+    state: { widok: komorka, swiatlo: 0, odtwarzaj: false }
+parts:
+  - id: chloroplast
+    name: Chloroplast
+    text: 'Plastyd z chlorofilem. Zachodzi w nim fotosynteza – ale tylko wtedy, gdy dociera światło.'
+  - id: sciana
+    name: Ściana komórkowa
+    text: 'Sztywna osłona komórki roślinnej z celulozy.'
+  - id: wakuola
+    name: Wakuola
+    text: 'Zbiornik soku komórkowego. Barwniki rozpuszczone w wakuoli (antocyjany) barwią ją równomiernie – inaczej niż ziarniste plastydy.'
+  - id: jadro
+    name: Jądro komórkowe
+    text: 'Zawiera większość genów potrzebnych do budowy plastydów; reszta jest w DNA samych plastydów.'
+  - id: mitochondrium
+    name: Mitochondrium
+    text: 'Tu zachodzi oddychanie komórkowe – także w ciemności.'
+  - id: substraty
+    name: Substraty fotosyntezy
+    text: 'Dwutlenek węgla i woda.'
+  - id: produkty
+    name: Produkty fotosyntezy
+    text: 'Glukoza i tlen.'
+  - id: swiatlo
+    name: Światło
+    text: 'Źródło energii dla fotosyntezy i sygnał, który przełącza rozwój plastydów.'
+```
+
 ```callout
 kind: definicja
 title: Plastydy

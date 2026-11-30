@@ -22,6 +22,50 @@ Wokół używek narosło mnóstwo haseł marketingowych i obiegowych mitów. Zam
 
 ### Jak cząsteczki sterują mózgiem? Zasada „zamka i klucza”
 
+```scene
+model: biologia/synapsa
+title: 'Przypomnij sobie w obrazie: synapsa, klucz i zamek'
+caption: 'Model nie zachowuje proporcji ani czasu. Pokazuje zwykłe przekazywanie sygnału – bez żadnej substancji z zewnątrz. Obracaj model i przybliżaj.'
+height: 480
+start: steps
+params: { impulsy: true, czestotliwosc: 0.6, wychwyt: true, receptory: 14, tempo: 0.5 }
+steps:
+  - title: Dwa neurony i szczelina
+    text: 'U góry zakończenie neuronu, który przekazuje sygnał, na dole neuron odbierający. Między nimi jest wąska szczelina.'
+    state: { tempo: 0.35, impulsy: true, wychwyt: true, receptory: 14 }
+    focus: szczelina
+  - title: Klucz – neuroprzekaźnik
+    text: 'Gdy dociera impuls, pęcherzyki wyrzucają do szczeliny cząsteczki **neuroprzekaźnika**. Każdy rodzaj ma swój kształt.'
+    state: { tempo: 0.35, impulsy: true, wychwyt: true, receptory: 14 }
+    focus: neuroprzekaznik
+  - title: Zamek – receptor
+    text: '**Receptor** to białko w błonie neuronu odbierającego. Przyjmuje tylko cząsteczkę o pasującym kształcie – wtedy neuron dostaje sygnał.'
+    state: { tempo: 0.35, impulsy: true, wychwyt: true, receptory: 14 }
+    focus: receptory
+  - title: Trzy sposoby ingerencji
+    text: 'Cząsteczka z zewnątrz może zająć zamek i nie wpuścić klucza, udawać klucz albo zmienić czułość zamków. Zapamiętaj ten obraz – każda z trzech substancji w tej lekcji robi jedną z tych rzeczy.'
+    state: { tempo: 0.5, impulsy: true, wychwyt: true, receptory: 14 }
+parts:
+  - id: zakonczenie
+    name: Zakończenie aksonu
+    text: 'Stąd uwalniany jest neuroprzekaźnik.'
+  - id: pecherzyki
+    name: Pęcherzyki
+    text: 'Magazyn cząsteczek neuroprzekaźnika.'
+  - id: szczelina
+    name: Szczelina synaptyczna
+    text: 'Przestrzeń między neuronami.'
+  - id: neuroprzekaznik
+    name: Neuroprzekaźnik
+    text: 'Cząsteczka-klucz, np. adenozyna, acetylocholina, dopamina, GABA.'
+  - id: receptory
+    name: Receptory
+    text: 'Białka-zamki w błonie neuronu odbierającego.'
+  - id: neuron-odbierajacy
+    name: Neuron odbierający
+    text: 'Odbiera sygnał, gdy receptory są zajęte.'
+```
+
 Komórki nerwowe (neurony) komunikują się ze sobą w miejscach zwanych **synapsami** za pomocą cząsteczek chemicznych – **neuroprzekaźników** (takich jak adenozyna, acetylocholina, dopamina, GABA czy glutaminian). Każdy neuroprzekaźnik ma ściśle określony kształt przestrzenny i działa jak **klucz**, który pasuje do odpowiedniego białkowego **zamka – receptora** na błonie kolejnego neuronu.
 
 **Substancje psychoaktywne** zawarte w używkach potrafią ingerować w ten system na trzy sposoby: mogą **zablokować zamek** (nie wpuszczając prawdziwego klucza), **udawać naturalny klucz** i uruchamiać receptor zbyt mocno albo **rozregulować czułość zamków** hamujących i pobudzających.
@@ -43,7 +87,7 @@ A teraz popatrz na kofeinę: jej szkielet cząsteczkowy ma kształt uderzająco 
                    (adenozyny )                         |  (zatyczka)
                         |                               v
                         v                          ( Receptor )
-             Sygnal: "Jestem zmeczony,             (adenozyny ) --> ZABLOKOWANY!
+             Sygnal: "Zmeczenie -                  (adenozyny ) --> ZABLOKOWANY!
                       pora na sen!"
                                            Uwaga: adenozyna nadal sie gromadzi!
 ```
@@ -65,7 +109,7 @@ text: 'Europejski Urząd ds. Bezpieczeństwa Żywności (EFSA) wskazuje, że u m
 Podczas zaciągania się dymem lub aerozolem **nikotyna ($\text{C}_{10}\text{H}_{14}\text{N}_2$)** wchłania się przez pęcherzyki płucne do krwi i dociera do mózgu w zaledwie **7–10 sekund** – szybciej niż po zastrzyku dożylnym (bo krew z płuc płynie żyłą płucną prosto do lewej części serca i stamtąd tętnicami bezpośrednio do mózgu, omijając krążenie żylne i wątrobę!). Tam działa jak podrobiony klucz: naśladuje naturalny neuroprzekaźnik **acetylocholinę** i pobudza tzw. nikotynowe receptory cholinergiczne.
 
 To pobudzenie uruchamia lawinę w dwóch układach naraz:
-1. **Układ nagrody w mózgu:** gwałtowny wyrzut **dopaminy** daje krótkotrwałe uczucie ulgi, skupienia lub „kopa”. Ponieważ skok jest błyskawiczny i krótki, mózg uczy się błyskawicznie kojarzyć czynność z nagrodą – dlatego nikotyna należy do **najsilniej uzależniających substancji znanych nauce**. Z czasem neurony dostosowują się do jej obecności (rozwija się **tolerancja**): po 30–60 minutach od ostatniej dawki pojawiają się niepokój, rozdrażnienie i spadek koncentracji. Kolejna dawka nie poprawia już sprawności ponad normę – tylko chwilowo likwiduje głód, który sama wywołała!
+1. **Układ nagrody w mózgu:** gwałtowny wyrzut **dopaminy** daje krótkotrwałe uczucie ulgi, skupienia lub „kopa”. Ponieważ skok jest błyskawiczny i krótki, mózg uczy się błyskawicznie kojarzyć czynność z nagrodą – dlatego nikotyna należy do **najsilniej uzależniających substancji znanych nauce**. Z czasem neurony dostosowują się do jej obecności: rozwija się **tolerancja** (do tego samego efektu potrzeba coraz więcej nikotyny), a po 30–60 minutach od ostatniej dawki pojawia się **głód nikotynowy** – niepokój, rozdrażnienie i spadek koncentracji. Kolejna dawka nie poprawia już sprawności ponad normę – tylko chwilowo likwiduje głód, który sama wywołała!
 2. **Układ krążenia:** nikotyna stymuluje wydzielanie **adrenaliny**, co przyspiesza bicie serca, podnosi ciśnienie tętnicze i **zwęża naczynia krwionośne** (niedotlenienie tkanek, przyspieszone uszkodzenie śródbłonka naczyń).
 
 Szczególnie wrażliwy jest **rozwijający się mózg młodych ludzi** (kora przedczołowa dojrzewa mniej więcej do 25. roku życia): regularna ekspozycja na nikotynę utrwala niekorzystne połączenia nerwowe odpowiedzialne za kontrolę impulsów, koncentrację i większą podatność na uzależnienia w przyszłości.
@@ -192,7 +236,7 @@ questions:
       - text: 'Aldehyd octowy (etanal, $\text{CH}_3\text{CHO}$)'
         correct: true
       - text: 'Dwutlenek węgla ($\text{CO}_2$)'
-        feedback: 'Dwutlenek węgla powstaje dopiero na samym końcu przemian kwasu octowego w cyklu komórkowym.'
+        feedback: 'Dwutlenek węgla powstaje dopiero na samym końcu przemian kwasu octowego w oddychaniu komórkowym.'
       - text: 'Glicerol ($\text{C}_3\text{H}_8\text{O}_3$)'
         feedback: 'Glicerol jest alkoholem trihydroksylowym wchodzącym w skład tłuszczów i nie powstaje z utleniania etanolu.'
     explanation: 'Wątroba utlenia etanol w dwóch krokach: $\text{C}_2\text{H}_5\text{OH} \to \text{CH}_3\text{CHO} \to \text{CH}_3\text{COOH}$. Pośredni aldehyd octowy jest silnie toksyczny i rakotwórczy.'

@@ -51,6 +51,58 @@ Z zderzenia tych dwóch sił wynikają trzy wielkie wzorce dróg ewolucji:
                   \---> lozyskowce Eurazji:   wilk szary       kret europejski
 ```
 
+### Przypomnij sobie w obrazie: jeden przodek, dwa środowiska
+
+Model ze ślimakami nie pokazuje narządów, ale pokazuje sam mechanizm: to środowisko decyduje, w którą stronę dobór przesuwa cechę.
+
+```scene
+model: biologia/dobor-naturalny
+title: Dwie odcięte populacje – w różne strony albo w tę samą
+caption: 'Model doboru naturalnego z klasy I: drozd zjada ślimaki, których muszla odcina się od tła. Rzeka dzieli populację na dwie części, które się nie krzyżują. Liczby są umowne; 30 pokoleń w modelu to w przyrodzie zwykle tysiące lat.'
+height: 500
+start: steps
+params: { podloze: dwa, drozd: true, rzeka: true, pokolenie: 0, odtwarzaj: false }
+steps:
+  - title: Jedna populacja, jedna pula genów
+    text: 'Na początku po obu stronach rzeki żyją takie same ślimaki – potomkowie wspólnych przodków. Po lewej są jasne skały, po prawej ciemne.'
+    state: { podloze: dwa, drozd: true, rzeka: true, pokolenie: 0, odtwarzaj: false }
+  - title: Różne środowiska – różne kierunki
+    text: 'Na jasnym brzegu drozd wyjada ciemne muszle, na ciemnym – jasne. Populacje nie wymieniają genów, więc każda zmienia się osobno. Po 30 pokoleniach potomkowie tych samych przodków wyglądają inaczej. Tak działa **ewolucja rozbieżna**.'
+    state: { podloze: dwa, drozd: true, rzeka: true, pokolenie: 30, odtwarzaj: false }
+  - title: Takie samo środowisko – ten sam kierunek
+    text: 'Teraz oba brzegi są ciemne. Populacje dalej są odcięte od siebie, a mimo to obie ciemnieją – **niezależnie**, bo działa na nie ten sam czynnik. Gdy dotyczy to blisko spokrewnionych linii, mówimy o **ewolucji równoległej**.'
+    state: { podloze: ciemne, drozd: true, rzeka: true, pokolenie: 30, odtwarzaj: false }
+  - title: Czego model nie pokazuje?
+    text: 'Ewolucji zbieżnej: tam podobne rozwiązanie powstaje u organizmów **odlegle spokrewnionych**, z zupełnie innych struktur wyjściowych. W dalszej części lekcji sprawdzisz to na skrzydłach, oczach i płetwach.'
+    state: { podloze: ciemne, drozd: true, rzeka: true, pokolenie: 30, odtwarzaj: false }
+parts:
+  - id: podloze
+    name: Podłoże
+    text: Tło, na którym żyją ślimaki. Od jego barwy zależy, które muszle są ukryte, a które rzucają się w oczy.
+  - id: slimaki
+    name: Ślimaki
+    text: Każdy ma muszlę o barwie wyznaczonej przez geny odziedziczone po rodzicach. Za życia barwa się nie zmienia.
+  - id: drozd
+    name: Drozd
+    text: 'Drapieżnik polujący wzrokiem – **czynnik doboru**. Od niego zależy, które warianty barwy przeżyją.'
+  - id: ofiary
+    name: Rozbite muszle
+    text: Ślimaki zjedzone w tym pokoleniu – zwykle te, których muszla najbardziej odcina się od tła.
+  - id: histogram
+    name: Rozkład barw
+    text: 'Słupki pokazują, ile ślimaków ma muszlę o danej barwie: od jasnej (po lewej) do ciemnej (po prawej). Kropkowana linia to stan z pokolenia 0, jasnozielona kreska – średnia.' 
+controls:
+  - id: podloze
+    label: Podłoże
+    type: choice
+    value: dwa
+    options: [{ value: jasne, label: jasne }, { value: szare, label: szare }, { value: ciemne, label: ciemne }, { value: dwa, label: dwa }]
+  - { id: drozd, label: Drozd poluje, type: toggle, value: true }
+  - { id: rzeka, label: Rzeka, type: toggle, value: true }
+  - { id: pokolenie, label: Pokolenie, type: slider, min: 0, max: 30, step: 1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
+
 ## Ewolucja rozbieżna (dywergencja) i narządy homologiczne
 
 Kiedy populacje wywodzące się od **wspólnego przodka** trafiają do odmiennych środowisk lub zajmują różne nisze pokarmowe, dobór naturalny przekształca ich ciała w różne strony. Ten proces nazywamy **ewolucją rozbieżną (dywergencją)**.

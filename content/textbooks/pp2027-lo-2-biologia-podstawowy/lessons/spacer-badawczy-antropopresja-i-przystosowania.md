@@ -53,6 +53,66 @@ W terenie szukaj trzech głównych rodzajów przystosowań:
 
 Kiedy patrzysz na wybetonowany plac albo idealnie wystrzyżony trawnik, nie widzisz na pierwszy rzut oka „katastrofy”. Z perspektywy fizjologii roślin, owadów i płazów zachodzą tam jednak gwałtowne zmiany warunków życia:
 
+### Przypomnij sobie w obrazie: ta sama działka z betonem i z zielenią
+
+```scene
+model: biologia/blekitno-zielone-miasto
+title: Plac z kostki i ten sam plac z drzewem i łąką
+caption: 'Przekrój dwóch takich samych działek: u góry wszystko uszczelnione, u dołu z elementami zieleni. Ten sam deszcz i to samo słońce nad obiema. Proporcje i ilości wody są umowne – model pokazuje kierunek zmian, a nie pomiar.'
+height: 470
+start: steps
+params: { tryb: upal, deszcz: 3, dach: false, ogrod: false, drzewa: true, laka: true, azur: false, niecka: false, tytulA: 'Plac z kostki i asfaltu', tytulB: 'Ten sam plac z drzewem i łąką' }
+steps:
+  - title: Upalny dzień
+    text: 'Kolor nawierzchni pokazuje, jak mocno się nagrzewa. Asfalt i kostka nagrzewają się najmocniej (nawet do $50\text{–}60\text{ }^\circ\text{C}$), a pod koroną drzewa jest najchłodniej: cień zatrzymuje promieniowanie, a liście oddają wodę w transpiracji.'
+    state: { tryb: upal }
+  - title: Ulewa nad betonem
+    text: 'Teraz pada. Z uszczelnionej działki prawie cała woda spływa do studzienki. Kanalizacja nie nadąża i przy studzience robi się podtopienie, a do gleby nie trafia nic.'
+    focus: podtopienie
+    state: { tryb: ulewa, deszcz: 3 }
+  - title: Ulewa nad zielenią
+    text: 'Na dolnej działce część wody wsiąka pod łąką i drzewem. To zapas, z którego rośliny skorzystają w czasie suszy.'
+    focus: wsiakanie
+    state: { tryb: ulewa, deszcz: 3 }
+  - title: Co zanotować na spacerze?
+    text: 'Włączaj kolejne elementy i sprawdzaj, jak zmienia się pasek pod rysunkiem. Podczas spaceru szukaj tych samych rozwiązań albo miejsc, w których ich brakuje.'
+    state: { tryb: ulewa, deszcz: 3 }
+parts:
+  - id: plac
+    name: Uszczelniona nawierzchnia
+    text: 'Kostka i asfalt nie przepuszczają wody i mocno nagrzewają się w słońcu.'
+  - id: kanalizacja
+    name: Kanalizacja deszczowa
+    text: 'Przyjmuje tylko tyle wody, ile przewidziano na zwykły deszcz.'
+  - id: podtopienie
+    name: Podtopienie
+    text: 'Nadmiar wody, którego kanalizacja nie zdążyła odebrać.'
+  - id: drzewa
+    name: Drzewo
+    text: 'Daje cień, chłodzi powietrze przez transpirację, zatrzymuje część deszczu na liściach.'
+  - id: laka-kwietna
+    name: Łąka kwietna
+    text: 'Przepuszcza wodę do gleby i daje pokarm zapylaczom.'
+  - id: wsiakanie
+    name: Wsiąkanie
+    text: 'Woda, która trafiła do gleby zamiast do studzienki.'
+  - id: bilans
+    name: Bilans wody
+    text: 'Pasek pokazuje, jaka część opadu spłynęła, wsiąkła albo została zatrzymana.'
+controls:
+  - { id: deszcz, label: Natężenie deszczu, type: slider, min: 1, max: 4, step: 1, value: 3 }
+  - { id: drzewa, label: Drzewo, type: toggle, value: true }
+  - { id: laka, label: Łąka kwietna, type: toggle, value: true }
+  - { id: ogrod, label: Ogród deszczowy, type: toggle, value: false }
+  - id: tryb
+    label: Pogoda
+    type: choice
+    value: upal
+    options:
+      - { value: ulewa, label: ulewa }
+      - { value: upal, label: upał }
+```
+
 1. **Betonowanie i miejska wyspa ciepła.**
    Ciemny asfalt, beton i kostka brukowa pochłaniają energię słoneczną – w słoneczny letni dzień ich powierzchnia nagrzewa się nawet do **$50\text{–}60\text{ }^\circ\text{C}$**, podczas gdy zacieniona ziemia pod krzewami ma ok. $22\text{–}26\text{ }^\circ\text{C}$. Co więcej, zabetonowana powierzchnia odcina dopływ wody do gleby. Deszczówka spływa błyskawicznie do studzienek kanalizacyjnych zamiast zasilać grunt (brak **retencji**), a bez wilgoci i roślin nie działa naturalna klimatyzacja przyrody – chłodzenie przez parowanie wody z liści (**transpiracja**). W efekcie powietrze w centrum miasta bywa o $3\text{–}8\text{ }^\circ\text{C}$ gorętsze niż na podmiejskiej łące!
 2. **Koszenie trawników „na zero”.**

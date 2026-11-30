@@ -21,6 +21,58 @@ Powód nie ma nic wspólnego z biologią egzoszkieletu – to czysta, bezlitosna
 
 Zamiast zaczynać od gotowych wzorów, zbuduj większy sześcian z identycznych kostek cukru o krawędzi $1\text{ cm}$. Teraz powiększ każdy wymiar (szerokość, głębokość i wysokość) w skali **$k = 2$** (czyli dwukrotnie), a potem w skali **$k = 3$** (trzykrotnie). Policz dokładnie trzy zupełnie różne wielkości:
 
+```scene
+model: matematyka/skalowanie-bryl-podobnych
+title: Kostki cukru w skali k
+caption: 'Po lewej kostka o krawędzi $1\ \text{cm}$, po prawej sześcian $k$ razy większy w każdym kierunku. Wyróżniaj po kolei długość, pole i objętość, a „Rozsuń kostki” pokaże też kostki ze środka.'
+height: 440
+params: { tryb: kostki }
+controls:
+  - { id: k, label: Skala k, type: slider, min: 1, max: 4, step: 1, value: 2 }
+  - id: pokaz
+    label: Wyróżnij
+    type: choice
+    value: wszystko
+    options:
+      - { value: krawedz, label: 'długość (1D)' }
+      - { value: sciany, label: 'pole (2D)' }
+      - { value: kostki, label: 'objętość (3D)' }
+      - { value: wszystko, label: bez wyróżnienia }
+  - { id: rozsun, label: Rozsuń kostki, type: slider, min: 0, max: 100, step: 10, value: 0 }
+steps:
+  - title: Oryginał i powiększenie
+    text: 'Kostka cukru ma krawędź $1\ \text{cm}$. Obok stoi sześcian w skali $k = 2$: jego szerokość, głębokość i wysokość są $2$ razy większe.'
+    state: { k: 2, pokaz: wszystko, rozsun: 0 }
+  - title: 1D – długość rośnie k razy
+    text: 'Krawędź ma teraz $2\ \text{cm}$ – kreski co $1\ \text{cm}$ dzielą ją na $2$ odcinki. Każda długość i każdy obwód mnoży się przez $k$.'
+    state: { k: 2, pokaz: krawedz, rozsun: 0 }
+  - title: 2D – pole rośnie k² razy
+    text: 'Ściana rośnie **i** w szerokość, **i** w wysokość, więc mieści $2 \cdot 2 = 4$ kwadraciki. Na sześciu ścianach jest ich $6 \cdot 4 = 24$ zamiast $6$.'
+    state: { k: 2, pokaz: sciany, rozsun: 0 }
+  - title: 3D – objętość rośnie k³ razy
+    text: 'Po rozsunięciu widać $2 \cdot 2 \cdot 2 = 8$ kostek – także te, których nie widać z zewnątrz. Z tego samego cukru masa też rośnie $8$ razy.'
+    state: { k: 2, pokaz: kostki, rozsun: 60 }
+  - title: Skala k = 3
+    text: 'Krawędź $\times 3$, pole $\times 9$ ($54$ kwadraciki), objętość $\times 27$ ($27$ kostek). Mnożniki $k$, $k^2$, $k^3$ rozjeżdżają się coraz szybciej.'
+    state: { k: 3, pokaz: kostki, rozsun: 40 }
+  - title: Twoja kolej
+    text: 'Ustaw $k = 4$. Ile kostek będzie w środku i na zewnątrz razem? Policz po rozsunięciu warstw, a potem porównaj z $4^3$.'
+    state: { k: 4, pokaz: kostki, rozsun: 0, wynik: false }
+parts:
+  - id: oryginal
+    name: Oryginał
+    text: 'Kostka $1\ \text{cm} \times 1\ \text{cm} \times 1\ \text{cm}$: pole powierzchni $6\ \text{cm}^2$, objętość $1\ \text{cm}^3$.'
+  - id: powiekszenie
+    name: Sześcian w skali k
+    text: 'Każdy odcinek jest $k$ razy dłuższy niż w oryginale. Dla całkowitego $k$ składa się z $k^3$ kostek, a na jego ścianach leży $6k^2$ kwadracików.'
+  - id: krawedz
+    name: Krawędź (1D)
+    text: 'Jeden wymiar – jeden czynnik $k$. Tak samo rosną obwody, przekątne i wysokości.'
+  - id: obliczenia
+    name: Mnożniki
+    text: 'Długość $\times k$, pole $\times k^2$, objętość $\times k^3$ – liczone z ustawionej skali.'
+```
+
 ```text
   Skala k = 1           Skala k = 2                  Skala k = 3
   (1 x 1 x 1)           (2 x 2 x 2)                  (3 x 3 x 3)
@@ -58,6 +110,44 @@ text: 'Jeśli bryła $B_2$ jest podobna do bryły $B_1$ w skali $k$ (każdy odci
 ```
 
 ## Jak skala k, k² i k³ rządzi makietami, zwierzętami i Twoją kuchnią
+
+```scene
+model: matematyka/skalowanie-bryl-podobnych
+title: Mnożniki dla dowolnej skali
+caption: 'Skala nie musi być liczbą całkowitą. Przesuń suwak i porównaj trzy mnożniki; przełącznik pokazuje zmianę w procentach.'
+height: 420
+params: { tryb: kostki, pokaz: wszystko }
+controls:
+  - { id: k, label: Skala k, type: slider, min: 0.1, max: 3, step: 0.1, value: 1.2 }
+  - { id: procent, label: Zmiana w procentach, type: toggle, value: true }
+  - { id: stosunek, label: 'Pole : objętość', type: toggle, value: false }
+steps:
+  - title: Wymiary większe o 20%
+    text: 'Skala $k = 1{,}2$. Krawędź rośnie o $20\%$, ale pole o $44\%$ ($1{,}2^2 = 1{,}44$), a objętość aż o $72{,}8\%$ ($1{,}2^3 = 1{,}728$).'
+    state: { k: 1.2, procent: true, stosunek: false }
+  - title: Większe o połowę
+    text: 'Skala $k = \frac{3}{2}$: pole $\times \frac{9}{4}$, objętość $\times \frac{27}{8}$. Właśnie ten most wykorzystasz w Przykładzie 1: stosunek objętości $\frac{54}{16} = \frac{27}{8}$ prowadzi do $k = \frac{3}{2}$, a potem do pola $\times \frac{9}{4}$.'
+    state: { k: 1.5, procent: false, stosunek: false }
+  - title: 'Makieta 1 : 10'
+    text: 'Skala $k = 0{,}1$: makieta jest $10$ razy niższa, potrzebuje $100$ razy mniej farby, a z tego samego materiału waży $1000$ razy mniej.'
+    state: { k: 0.1, procent: false, stosunek: false }
+  - title: Powierzchnia do objętości
+    text: 'Dla sześcianu pole : objętość $= \frac{6k^2}{k^3} = \frac{6}{k}$. Im większe $k$, tym mniej powierzchni przypada na każdy centymetr sześcienny – dlatego słoń trudniej oddaje ciepło niż ryjówka.'
+    state: { k: 3, procent: false, stosunek: true }
+  - title: Twoja kolej
+    text: 'Ustaw $k = 2$, a potem $k = 0{,}5$. O ile procent zmienia się wtedy objętość? Sprawdź z przełącznikiem procentów.'
+    state: { k: 2, procent: false, stosunek: false }
+parts:
+  - id: powiekszenie
+    name: Sześcian w skali k
+    text: 'Gładki sześcian o krawędzi $k\ \text{cm}$ – przy skali niecałkowitej nie składa się z pełnych kostek, ale mnożniki działają tak samo.'
+  - id: oryginal
+    name: Oryginał
+    text: 'Kostka $1\ \text{cm}$ – punkt odniesienia dla wszystkich mnożników.'
+  - id: obliczenia
+    name: Mnożniki
+    text: 'Gdy $k$ jest ułamkiem $\frac{p}{q}$, panel podaje też ułamki $\frac{p^2}{q^2}$ i $\frac{p^3}{q^3}$.'
+```
 
 Spójrz na tabelę kilku typowych skal – zwróć uwagę, jak gwałtownie rozjeżdżają się kolumny $k$, $k^2$ i $k^3$:
 
@@ -165,6 +255,56 @@ $$
 Zauważ ten kontrast: pomnik jest tylko $5$ razy wyższy, wymaga $25$ razy więcej lakieru, ale do jego podniesienia nie wystarczy już jedna osoba – waży aż $150\text{ kg}$!
 
 ### Przykład 3: Przekrój ostrosłupa w połowie wysokości – klasyk maturalny!
+
+```scene
+model: matematyka/skalowanie-bryl-podobnych
+title: Odcięty wierzchołek jest podobny do całości
+caption: 'Płaszczyzna równoległa do podstawy odcina u góry mały ostrosłup o wysokości $h = k \cdot H$. Przesuń płaszczyznę suwakiem; „Podnieś” odsuwa odciętą część.'
+height: 440
+params: { tryb: przekroj }
+controls:
+  - { id: k, label: 'k = h : H', type: slider, min: 0.1, max: 1, step: 0.1, value: 0.5 }
+  - { id: rozsun, label: Podnieś górę, type: slider, min: 0, max: 100, step: 10, value: 0 }
+  - id: bryla
+    label: Bryła
+    type: choice
+    value: ostroslup
+    options:
+      - { value: ostroslup, label: ostrosłup }
+      - { value: kieliszek, label: kieliszek (stożek) }
+steps:
+  - title: Cięcie w połowie wysokości
+    text: 'Odcięty ostrosłup ma wysokość $h = \frac{1}{2} H$. Jego krawędzie podstawy i krawędzie boczne też są $2$ razy krótsze – to bryła podobna w skali $k = \frac{1}{2}$.'
+    state: { k: 0.5, rozsun: 0, bryla: ostroslup }
+  - title: Przekrój – pole k²
+    text: 'Kwadrat przekroju ma boki $2$ razy krótsze niż podstawa, więc pole $\left(\frac{1}{2}\right)^2 = \frac{1}{4}$ pola podstawy.'
+    state: { k: 0.5, rozsun: 50, bryla: ostroslup }
+  - title: Objętość – k³
+    text: 'Mały ostrosłup ma $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$ objętości całości. Na dolną część zostaje $\frac{7}{8}$, czyli $87{,}5\%$.'
+    state: { k: 0.5, rozsun: 50, bryla: ostroslup }
+  - title: Kieliszek do połowy wysokości
+    text: 'To samo działa dla stożka. Sok nalany do połowy wysokości kieliszka tworzy stożek w skali $\frac{1}{2}$ – zajmuje tylko $\frac{1}{8}$ pojemności.'
+    state: { k: 0.5, rozsun: 0, bryla: kieliszek }
+  - title: Twoja kolej
+    text: 'Ustaw $k = 0{,}8$. Kieliszek wygląda na prawie pełny – jaką część pojemności zajmuje sok? Porównaj z panelem.'
+    state: { k: 0.8, rozsun: 0, bryla: kieliszek }
+parts:
+  - id: maly
+    name: Odcięta część
+    text: 'Mały ostrosłup (albo stożek soku) – podobny do całej bryły w skali $k$, więc ma $k^3$ jej objętości.'
+  - id: reszta
+    name: Reszta bryły
+    text: 'Ostrosłup ścięty (albo pusta część kieliszka): $(1 - k^3)$ objętości całości.'
+  - id: przekroj
+    name: Przekrój
+    text: 'Figura podobna do podstawy w skali $k$ – ma $k^2$ jej pola.'
+  - id: wysokosc
+    name: Wysokości
+    text: 'Niebieska – wysokość całej bryły $H$, zielona – wysokość odciętej części $h = k \cdot H$.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Liczony z ustawionego $k$; ułamki zwykłe, gdy $k$ jest „ładnym” ułamkiem.'
+```
 
 **Zadanie:** Ostrosłup przecięto płaszczyzną równoległą do podstawy dokładnie w połowie jego wysokości. Jaką część objętości całego ostrosłupa stanowi dolna część (ostrosłup ścięty)?
 
