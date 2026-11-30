@@ -181,6 +181,8 @@ export interface MapCell {
   textbooks: MapTextbookRef[];
   levels: (Level | null)[];
   variants: number;
+  /** komórka poza planem projektu (np. kl. I–III SP dla przedmiotu obecnego także w starszych klasach) */
+  outOfScope?: boolean;
 }
 
 export interface MapRow {

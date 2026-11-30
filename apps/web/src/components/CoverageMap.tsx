@@ -210,7 +210,7 @@ export function CoverageMap({ subjects, highlight }: { subjects: Map<string, Sub
             <p className="muted">
               {school === "lo"
                 ? "W projekcie nowej podstawy klasa 1 to wspólny rok w zakresie podstawowym, a rozszerzenia zaczynają się od klasy 2. Zakres podstawowy to wspólny program dla wszystkich; rozszerzony sięga głębiej i przygotowuje do rozszerzonej matury."
-                : "W nowej podstawie fizyka, chemia i biologia zaczynają się w klasie VII. Klasy I–III są w przygotowaniu."}{" "}
+                : "W nowej podstawie fizyka, chemia i biologia zaczynają się w klasie VII. Dla klas I–III nie przygotowujemy lekcji."}{" "}
               {planned > 0 && `Kolejne przedmioty (${planned}) dołączą później.`}
             </p>
             <div className="cov-foot-links">

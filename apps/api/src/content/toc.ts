@@ -180,11 +180,14 @@ export function generateTextbook(p: {
     status: "plan",
     updated: new Date().toISOString().slice(0, 10),
     authors: [],
-    description: subject?.outOfScope
-      ? "Ten przedmiot jest poza planem projektu – nie przygotowujemy do niego lekcji. Szkic pokazuje działy podstawy programowej (rozdziały) i wymagania szczegółowe (tematy)."
-      : subject?.distribution === "sequential" && sections.length < set.sections.length
-        ? "Działy podstawy rozłożono na klasy proporcjonalnie do liczby wymagań — to propozycja do weryfikacji przez zespół przedmiotowy."
-        : "Rozdziały odpowiadają działom podstawy programowej, tematy — wymaganiom szczegółowym. Do weryfikacji przez zespół przedmiotowy.",
+    description:
+      p.school === "sp" && grade <= 3
+        ? "Klasy I–III są poza planem projektu – nie przygotowujemy lekcji dla edukacji wczesnoszkolnej. Szkic pokazuje działy podstawy programowej (rozdziały) i wymagania szczegółowe (tematy)."
+        : subject?.outOfScope
+          ? "Ten przedmiot jest poza planem projektu – nie przygotowujemy do niego lekcji. Szkic pokazuje działy podstawy programowej (rozdziały) i wymagania szczegółowe (tematy)."
+          : subject?.distribution === "sequential" && sections.length < set.sections.length
+            ? "Działy podstawy rozłożono na klasy proporcjonalnie do liczby wymagań — to propozycja do weryfikacji przez zespół przedmiotowy."
+            : "Rozdziały odpowiadają działom podstawy programowej, tematy — wymaganiom szczegółowym. Do weryfikacji przez zespół przedmiotowy.",
     chapters,
   };
 }

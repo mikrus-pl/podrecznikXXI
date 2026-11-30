@@ -1,10 +1,52 @@
 # Teksty o projekcie – zestaw do wyboru
 
-Robocze teksty do postów, portfolio i stron prywatnych. Wszystkie wypływają z manifestu
-(`apps/web/src/content/manifest.ts`). Pięć kierunków, każdy z tym samym kompletem: hasła, tekst przewodni, krótki post
-i opis do portfolio. Na końcu drobne formy, które pasują do każdego kierunku.
+## Między jednym rysunkiem a drugim
 
-Stan: szkic do wyboru, 2026-11-30. `[adres]` oznacza adres portalu.
+**Na stronę prywatną lub do osobistego postu**
+
+Jako dziecko chciałem czasem, żeby rysunek w podręczniku ruszył się choć na chwilę.
+
+Weźmy falę na sznurze. Na kartce widać jej kształt. Strzałka pokazuje, dokąd fala biegnie. A co po drodze robi sam sznur?
+
+W Podręczniku XXI przywiązałem do sznura czerwoną wstążkę. Wstążka podskakuje i opada w tym samym miejscu, a fala biegnie dalej. Gdybym mógł pokazać jedną stronę tego podręcznika chłopakowi, którym byłem w podstawówce, otworzyłbym właśnie tę.
+
+**Do portfolio**
+
+W szkolnych książkach najbardziej brakowało mi tego, co dzieje się między jednym rysunkiem a drugim. Dziś tworzę Podręcznik XXI dla uczniów, którzy tak jak ja potrzebują czasem zobaczyć coś w ruchu, żeby to zrozumieć.
+
+## Ale dlaczego wyszło więcej?
+
+**Post**
+
+Trzy podzielone przez jedną drugą daje sześć. Rachunek się zgadza. Tylko dlaczego po dzieleniu wyszło więcej?
+
+Wyobraź sobie trzy litry soku. Ile półlitrowych butelek napełnisz? Sześć. Soku jest tyle samo. Teraz liczysz butelki.
+
+Lubię takie wyjaśnienia, po których można zamknąć książkę i wytłumaczyć coś drugiej osobie po swojemu. Tak chcę pisać Podręcznik XXI.
+
+**Do portfolio**
+
+Można poprawnie podzielić ułamki i wciąż mieć bardzo dobre pytanie o to, skąd się wziął wynik. W Podręczniku XXI szukam takich wyjaśnień, po których uczeń sam umiałby opowiedzieć, dlaczego wyszło właśnie tyle.
+
+## Ryba zaciekawiła cię właśnie dziś
+
+**Post**
+
+Wyobraź sobie, że masz dziesięć lat i chcesz się dowiedzieć, jak ryba oddycha pod wodą. Znajdujesz świetny film. Widać każdy szczegół. Lektor mówi po angielsku, a ty dopiero uczysz się nazw kolorów.
+
+Chciałbym, żeby równie łatwo dało się znaleźć takie wyjaśnienie po polsku. Angielskiego zdążysz się nauczyć, a ryba zaciekawiła cię właśnie dziś.
+
+Dlatego tworzę Podręcznik XXI.
+
+**Do portfolio**
+
+Chcę, żeby dziecko, które pyta, jak ryba oddycha pod wodą, mogło za chwilę zapytać, jak w takim razie oddycha wieloryb. Dlatego tworzę Podręcznik XXI po polsku. Dobre wyjaśnienie powinno być pod ręką wtedy, kiedy coś nas zaciekawi.
+
+---
+
+## Wcześniejsze propozycje robocze
+
+Pięć kierunków rozwiniętych na podstawie [manifestu projektu](../apps/web/src/content/manifest.ts). Oznaczenie `[adres]` wskazuje miejsce na link do portalu.
 
 ## Zasady, których trzymają się wszystkie teksty
 
@@ -16,61 +58,66 @@ Stan: szkic do wyboru, 2026-11-30. `[adres]` oznacza adres portalu.
 4. **Pierwsza osoba, zwykłe słowa.** Bez „rewolucji”, „przełomu” i „misji”. Pisze człowiek, który podpisuje się
    nazwiskiem.
 
-## Sedno
+## Architektura przekazu
 
-Myśl, z której wychodzą wszystkie kierunki:
+Te teksty nie potrzebują pięciu niezależnych „wielkich idei”. Potrzebują jednej myśli i kilku wejść dopasowanych do
+miejsca publikacji.
 
-> Mamy dziś narzędzia, które potrafią wytłumaczyć prawie wszystko. Żadne dziecko nie powinno już zostawać samo z tym,
-> czego nie rozumie.
+- **Główna zasada:** dobre wyjaśnienie nie powinno być przywilejem.
+- **Przekonanie dydaktyczne:** nie każde „nie rozumiem” znaczy „nie potrafię”. Czasem znaczy: pokaż mi to inaczej.
+- **Chwila, do której dąży projekt:** „o, wreszcie rozumiem!”.
+- **Historia autora:** buduję podręcznik, którego sam szukałem jako dziecko.
+- **Kontekst zawodowy:** czas, by sztuczna inteligencja dała coś od siebie.
+
+Nie należy ich upychać w jednym tekście. Pierwsze trzy mogą budować stały język projektu. Pozostałe są osobnymi
+punktami wejścia: do mediów i organizacji, na stronę prywatną oraz na LinkedIn.
 
 To samo w układzie „dlaczego → jak → co”:
 
-- **Dlaczego.** Wierzę, że każde dziecko potrafi zrozumieć matematykę, fizykę, chemię i biologię. Gdy nie rozumie, to
-  znaczy, że nikt mu tego jeszcze dobrze nie pokazał.
+- **Dlaczego.** Dziecko nie powinno uznawać, że „nie ma głowy” do przedmiotu tylko dlatego, że jedno wyjaśnienie do
+  niego nie trafiło.
 - **Jak.** Trudne rzeczy pokazuję więc tak, żeby dało się je zobaczyć i poruszyć: po polsku, w kolejności, w jakiej
-  wymaga ich szkoła. Sztuczna inteligencja pomaga mi je budować, a ja przechodzę lekcja po lekcji i podpisuję się pod
-  całością nazwiskiem.
+  wymaga ich szkoła. Sztuczna inteligencja pomaga mi je budować, a ja przechodzę lekcja po lekcji, poprawiam i
+  podpisuję się pod całością nazwiskiem.
 - **Co.** Tak powstaje Podręcznik XXI: interaktywny podręcznik do szkoły podstawowej i liceum, otwarty jak biblioteka.
 
 ---
 
-## Kierunek 1. Ściana nie stoi w dziecku
+## Kierunek 1. „Pokaż mi to inaczej”
 
-**Myśl:** dziecko, które nie rozumie, zwykle uznaje, że coś jest nie tak z nim. Ten kierunek mówi wprost, że zawiodło
-tłumaczenie.
+**Myśl:** zbyt łatwo zamieniamy jedno nieskuteczne wyjaśnienie w ocenę możliwości dziecka. Ten kierunek nie obwinia
+nauczyciela ani ucznia – zostawia miejsce na inne tempo i inny sposób pokazania tego samego tematu.
 **Gdzie pasuje:** wszędzie; najbardziej do rodziców i nauczycieli.
 
 **Hasła**
 
-- Każdy potrafi zrozumieć. Nie każdemu ktoś dobrze pokazał.
+- Nie każde „nie rozumiem” znaczy „nie potrafię”.
+- Czasem trzeba tylko pokazać to inaczej.
 - „Nie mam głowy do matmy” to nie diagnoza.
-- Ściana nie stoi w dziecku.
 
 **Tekst przewodni** (dłuższy post, sekcja „o projekcie”, lektor do filmu)
 
 > „Nie mam głowy do matmy.”
 >
-> Prawie każdy zna kogoś, kto tak o sobie mówi. To zdanie brzmi jak fakt, a zwykle jest pamiątką po lekcji, na której
-> klasa poszła dalej, a ktoś został z czymś, czego nikt nie wytłumaczył drugi raz, inaczej.
+> Prawie każdy zna kogoś, kto tak o sobie mówi. To zdanie brzmi jak diagnoza, a często jest tylko pamiątką po lekcji,
+> na której klasa poszła dalej, a jedno wyjaśnienie nie wystarczyło.
 >
-> Nie wierzę w dzieci bez głowy do matematyki, fizyki czy chemii. Wierzę, że ułamek da się zobaczyć, falę da się puścić
-> w ruch, a do komórki da się zajrzeć. Kiedy dziecko wreszcie to zobaczy, ściana znika. Dziecko jest to samo co wczoraj,
-> zmieniło się tylko tłumaczenie.
+> Nie każde „nie rozumiem” znaczy „nie potrafię”. Czasem znaczy: pokaż mi to inaczej. Ułamek można zobaczyć, falę
+> puścić w ruch, a do komórki zajrzeć. Dziecko jest to samo co chwilę wcześniej. Zmienia się sposób, w jaki widzi temat.
 >
 > Po to powstaje Podręcznik XXI.
 
 **Krótki post**
 
-> Dziecko, które nie rozumie ułamków, nie jest mniej zdolne od tego, które rozumie. Po prostu nikt mu ich jeszcze nie
-> pokazał tak, żeby dało się je zobaczyć.
+> Nie każde „nie rozumiem” znaczy „nie potrafię”. Czasem znaczy tylko: pokaż mi to inaczej.
 >
-> Buduję miejsce, w którym da się je zobaczyć: [adres]
+> Buduję podręcznik, który właśnie od tego zaczyna: [adres]
 
 **Opis do portfolio**
 
-> **Podręcznik XXI.** Zbudowałem go z przekonania, że dzieci „bez głowy do matematyki” nie istnieją. Są tylko rzeczy,
-> których nikt im dobrze nie pokazał. To interaktywny podręcznik do polskiej szkoły: każdy trudny temat zaczyna się od
-> obrazu, który można poruszyć, i prowadzi przez to, czego szkoła naprawdę wymaga.
+> **Podręcznik XXI.** Powstaje z przekonania, że jedno nieskuteczne wyjaśnienie nie powinno stawać się oceną możliwości
+> dziecka. To interaktywny podręcznik do polskiej szkoły: trudne tematy zaczyna od obrazu i ruchu, a potem prowadzi przez
+> to, czego wymaga podstawa programowa.
 
 ---
 
@@ -92,9 +139,9 @@ tłumaczenie.
 > Coś, co od tygodnia było ścianą znaków, nagle układa się w całość. Na moment robi się cicho, a potem pada: „aaa, to
 > o to chodzi”.
 >
-> Ta chwila nie jest nagrodą dla zdolnych. Przychodzi do każdego, komu ktoś pokazał rzecz z właściwej strony i we
-> właściwym tempie. Tyle że lekcja trwa czterdzieści pięć minut, nauczyciel ma przed sobą całą klasę, a w papierowej
-> książce nic się nie rusza.
+> Ta chwila nie jest nagrodą zarezerwowaną dla najlepszych. Często przychodzi wtedy, gdy ktoś pokaże rzecz z innej
+> strony albo w innym tempie. Tyle że lekcja trwa czterdzieści pięć minut, nauczyciel ma przed sobą całą klasę, a w
+> papierowej książce nic się nie rusza.
 >
 > Podręcznik XXI buduję dla tej jednej chwili. Ma jedną miarę sukcesu: jeśli pomoże choć jednemu dziecku powiedzieć
 > „o, wreszcie rozumiem!”, spełnił swoje zadanie.
@@ -130,11 +177,12 @@ Jest najbliżej obecnego otwarcia strony.
 >
 > Mnie ciekawi trzecie pytanie: co mogłaby po prostu dać?
 >
-> Pracuję z AI na co dzień i widzę, ile potrafi. Skoro potrafi tyle, to jako pierwszy powinien odejść do lamusa problem
-> stary jak szkoła: dziecko chce coś zrozumieć i nie ma nikogo, kto pokaże mu to jeszcze raz, inaczej.
+> Pracuję z AI na co dzień i widzę, ile potrafi. Skoro mamy takie narzędzia, jako jeden z pierwszych powinien odejść do
+> lamusa problem stary jak szkoła: dziecko chce coś zrozumieć i nie ma gdzie zobaczyć tego jeszcze raz, inaczej.
 >
-> Dlatego razem z nią buduję podręcznik dla polskich uczniów. AI pisze i rysuje. Ja przechodzę lekcja po lekcji,
-> poprawiam i podpisuję całość własnym nazwiskiem.
+> Dlatego z pomocą AI buduję podręcznik dla polskich uczniów. Sztuczna inteligencja pomaga pisać, rysować i tworzyć
+> interaktywne modele. Ja wybieram kierunek, przechodzę lekcja po lekcji, poprawiam i podpisuję całość własnym
+> nazwiskiem.
 
 **Krótki post**
 
@@ -144,9 +192,9 @@ Jest najbliżej obecnego otwarcia strony.
 
 **Opis do portfolio**
 
-> **Podręcznik XXI.** Moja odpowiedź na pytanie, co sztuczna inteligencja może dać od siebie. Zespół agentów AI pod moim
-> kierunkiem buduje interaktywny podręcznik do polskiej szkoły. Ja odpowiadam za kierunek i dydaktykę, przechodzę lekcja
-> po lekcji i podpisuję całość nazwiskiem.
+> **Podręcznik XXI.** Moja odpowiedź na pytanie, co sztuczna inteligencja może dać od siebie. Z jej pomocą buduję
+> interaktywny podręcznik do polskiej szkoły. Odpowiadam za kierunek, redakcję i ostateczny kształt materiałów;
+> przechodzę lekcja po lekcji i podpisuję całość nazwiskiem.
 
 ---
 
@@ -164,10 +212,11 @@ reklamować.
 
 **Tekst przewodni**
 
-> To, czy dziecko zrozumie fizykę, zależy dziś w dużej mierze od szczęścia.
+> To, czy dziecko zrozumie fizykę, zbyt często zależy dziś od szczęścia.
 >
-> Od tego, czy trafi na nauczyciela, który ma czas wytłumaczyć drugi raz. Czy w domu są pieniądze na korepetycje. Czy
-> zna angielski na tyle, żeby sięgnąć po najlepsze materiały, bo większość z nich powstała tylko w tym języku.
+> Od tego, czy w ważnym momencie trafi na wyjaśnienie, które do niego przemówi. Czy nauczyciel ma warunki, by pokazać
+> temat jeszcze raz, inaczej. Czy w domu są pieniądze na korepetycje. Czy zna angielski na tyle, żeby sięgnąć po dobre
+> materiały, bo wiele z nich powstało tylko w tym języku.
 >
 > Nie zgadzam się na tę loterię. Dzieci są różne, mają różne talenty i własne tempo, ale ciekawość mają wszystkie. Dobre
 > wytłumaczenie powinno leżeć tam, gdzie każdy może po nie sięgnąć, jak książka w bibliotece.
@@ -182,9 +231,9 @@ reklamować.
 
 **Opis do portfolio**
 
-> **Podręcznik XXI.** Wyrasta z jednego przekonania: zrozumienie nie powinno zależeć od nauczyciela, na którego się
-> trafiło, od pieniędzy na korepetycje ani od znajomości angielskiego. Interaktywny podręcznik do polskiej szkoły,
-> otwarty tak, jak otwarta jest biblioteka.
+> **Podręcznik XXI.** Wyrasta z jednego przekonania: zrozumienie nie powinno zależeć od szczęścia, pieniędzy na
+> korepetycje ani znajomości angielskiego. To interaktywny podręcznik do polskiej szkoły, otwarty tak, jak otwarta jest
+> biblioteka.
 
 ---
 
@@ -230,11 +279,11 @@ reklamować.
 
 - Buduję Podręcznik XXI: miejsce, w którym polski uczeń może zobaczyć to, czego uczy się w szkole.
 - Pracuję z AI i sprawdzam, co może dać dzieciom. Autor Podręcznika XXI.
-- Autor Podręcznika XXI. Wierzę, że każde dziecko potrafi zrozumieć, jeśli ktoś mu dobrze pokaże.
+- Autor Podręcznika XXI. Nie każde „nie rozumiem” znaczy „nie potrafię”.
 
 ### Opis pod linkiem (podgląd w komunikatorach i w wyszukiwarce, do 155 znaków)
 
-- Każde dziecko potrafi zrozumieć, jeśli ktoś mu dobrze pokaże. Interaktywny podręcznik do polskiej szkoły.
+- Nie każde „nie rozumiem” znaczy „nie potrafię”. Interaktywny podręcznik do polskiej szkoły.
 - Zobacz, jak działa to, czego uczysz się w szkole. Matematyka, fizyka, chemia i biologia w ruchu.
 - Czas, by sztuczna inteligencja dała coś od siebie. Interaktywny podręcznik dla polskich uczniów.
 
@@ -248,8 +297,8 @@ reklamować.
 
 ### Do rodziców
 
-> Kiedy dziecko mówi „nie rozumiem”, rzadko chodzi o to, że nie potrafi. Częściej nikt mu jeszcze nie pokazał tej rzeczy
-> tak, żeby mogło ją zobaczyć.
+> Kiedy dziecko mówi „nie rozumiem”, nie musi to znaczyć, że nie potrafi. Czasem potrzebuje tylko zobaczyć temat z
+> innej strony.
 >
 > W Podręczniku XXI może: ułamek się dzieli, fala się rozchodzi, komórka pracuje. Tematy są ułożone według polskiej
 > podstawy programowej, klasa po klasie. [adres]
@@ -266,3 +315,19 @@ reklamować.
 - Lekcje pisze i rysuje AI pod kierunkiem autora. Mówimy to wprost.
 - Portal nie ma dziś adresu kontaktowego ani formularza uwag, więc zaproszenie dla nauczycieli działa tylko tam, gdzie
   da się odpisać (komentarz, wiadomość).
+
+## Rekomendowany układ
+
+Gdyby projekt miał dziś dostać jeden spójny język zamiast wybierać tylko jeden z pięciu kierunków:
+
+1. **Główna zasada marki:** „Dobre wyjaśnienie nie powinno być przywilejem.”
+2. **Przekonanie dydaktyczne:** „Nie każde «nie rozumiem» znaczy «nie potrafię».”
+3. **Ludzkie domknięcie:** „Dla chwili, w której pada: «o, wreszcie rozumiem!»”.
+4. **Post otwierający projekt:** kierunek 5, czyli osobista historia autora.
+5. **Kolejne posty:** na zmianę kierunek 1 (inne wyjaśnienie), 2 (chwila zrozumienia) i 3 (odpowiedzialne użycie AI).
+6. **Portfolio zawodowe:** kierunek 3, ale po pierwszym zdaniu dopiero konkrety o skali i sposobie budowy.
+7. **Media, fundacje, samorządy:** kierunek 4.
+
+To tworzy jedną opowieść: problemem nie jest brak kolejnej platformy edukacyjnej. Problemem jest chwila, w której
+dziecko nie rozumie i zaczyna wierzyć, że nie potrafi. Podręcznik XXI ma dać mu drugie wyjaśnienie, zanim ta myśl się
+utrwali.

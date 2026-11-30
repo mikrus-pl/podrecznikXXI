@@ -193,7 +193,7 @@ export function LearnPage() {
           <SchoolCard
             id="sp"
             title="Szkoła podstawowa"
-            sub="Edukacja wczesnoszkolna i przedmioty, aż do egzaminu ósmoklasisty."
+            sub="Klasy IV–VIII aż do egzaminu ósmoklasisty (klasy I–III poza planem projektu)."
             range="I–VIII"
             color="var(--lime)"
             selected={s === "sp"}
@@ -214,33 +214,39 @@ export function LearnPage() {
       <Step id="krok-klasa" n="03" title="Klasa" locked={!s}>
         {school && (
           <div className="stages">
-            {school.stages.map((stage) => (
-              <div key={stage.id} className="stage">
-                <p className="eyebrow">{stage.name}</p>
-                <div className="grades">
-                  {stage.grades.map((gr) => {
-                    const inForce = s ? versionInForce(s, gr) : undefined;
-                    return (
-                      <button
-                        key={gr}
-                        type="button"
-                        className={`grade-btn${g === gr ? " is-selected" : ""}`}
-                        aria-pressed={g === gr}
-                        aria-label={gradeLabel(school.id, gr)}
-                        onClick={() => update({ g: gr }, "krok-przedmiot")}
-                      >
-                        <span className="grade-num">{school.id === "sp" ? toRoman(gr) : gr}</span>
-                        {inForce && (
-                          <span className={`grade-inforce${inForce === v ? " match" : ""}`} title={`W roku ${schoolYear} w tej klasie obowiązuje ${inForce}`}>
-                            {schoolYear.slice(2, 4)}/{schoolYear.slice(7, 9)}: {inForce.replace("pp", "")}
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })}
+            {school.stages.map((stage) => {
+              const stageOut = stage.id === "sp-1-3";
+              return (
+                <div key={stage.id} className={`stage${stageOut ? " is-out" : ""}`}>
+                  <p className="eyebrow">
+                    {stage.name}
+                    {stageOut ? " · poza planem projektu" : ""}
+                  </p>
+                  <div className="grades">
+                    {stage.grades.map((gr) => {
+                      const inForce = s ? versionInForce(s, gr) : undefined;
+                      return (
+                        <button
+                          key={gr}
+                          type="button"
+                          className={`grade-btn${g === gr ? " is-selected" : ""}`}
+                          aria-pressed={g === gr}
+                          aria-label={gradeLabel(school.id, gr)}
+                          onClick={() => update({ g: gr }, "krok-przedmiot")}
+                        >
+                          <span className="grade-num">{school.id === "sp" ? toRoman(gr) : gr}</span>
+                          {inForce && (
+                            <span className={`grade-inforce${inForce === v ? " match" : ""}`} title={`W roku ${schoolYear} w tej klasie obowiązuje ${inForce}`}>
+                              {schoolYear.slice(2, 4)}/{schoolYear.slice(7, 9)}: {inForce.replace("pp", "")}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </Step>
@@ -266,9 +272,9 @@ export function LearnPage() {
         {offerings.data?.notice && <div className="empty">{offerings.data.notice}</div>}
         {offerings.data && offerings.data.subjects.length > 0 && (
           <div className="subjects">
-            {/* przedmioty poza planem portalu zostają w układzie (żeby było widać całą klasę), ale wyłączone i na końcu */}
+            {/* przedmioty poza planem portalu (i całe kl. I–III SP) zostają w układzie, ale wyłączone i na końcu */}
             {[...offerings.data.subjects]
-              .sort((a, b) => Number(outOfScope.has(a.subjectId)) - Number(outOfScope.has(b.subjectId)))
+              .sort((a, b) => Number(outOfScope.has(a.subjectId) || a.stage === "sp-1-3") - Number(outOfScope.has(b.subjectId) || b.stage === "sp-1-3"))
               .map((o, i) => {
                 const subj = catalog?.subjects.find((x) => x.id === o.subjectId) ?? {
                   id: o.subjectId,
@@ -276,7 +282,7 @@ export function LearnPage() {
                   symbol: o.name.slice(0, 2),
                   color: "#c6ff3d",
                 };
-                const out = outOfScope.has(o.subjectId);
+                const out = outOfScope.has(o.subjectId) || o.stage === "sp-1-3";
                 const available = !out && (o.hasRequirements || o.hasCuratedTextbook);
                 return (
                   <ElementTile
@@ -286,7 +292,15 @@ export function LearnPage() {
                     size="md"
                     selected={subjectParam === o.subjectId}
                     disabled={!available}
-                    title={out ? "Poza planem portalu – nie przygotowujemy lekcji do tego przedmiotu" : available ? undefined : "Wymagania tej podstawy są jeszcze importowane"}
+                    title={
+                      out
+                        ? o.stage === "sp-1-3"
+                          ? "Poza planem portalu – nie przygotowujemy lekcji dla klas I–III"
+                          : "Poza planem portalu – nie przygotowujemy lekcji do tego przedmiotu"
+                        : available
+                          ? undefined
+                          : "Wymagania tej podstawy są jeszcze importowane"
+                    }
                     mass={out ? "poza planem" : available ? `${o.requirementCount} ${plural(o.requirementCount, "wymaganie", "wymagania", "wymagań")}` : "w przygotowaniu"}
                     badges={
                       <>

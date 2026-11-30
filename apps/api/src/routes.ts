@@ -168,6 +168,8 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
             const status: MapCell["status"] =
               lessonsWithContent > 0 ? "lekcje" : textbooks.length > 0 ? "rozklad" : hasRequirements ? "szkic" : "brak-danych";
             const best = [...textbooks].sort((a, b) => b.lessonsWithContent - a.lessonsWithContent)[0];
+            const outOfScope = store.subject(first.subjectId)?.outOfScope === true;
+            const gradeOutOfScope = sch.id === "sp" && grade <= 3;
             const cell: MapCell = {
               grade,
               status,
@@ -178,13 +180,13 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
               textbooks,
               levels: [...new Set(group.map((o) => o.level ?? null))],
               variants: new Set(group.map((o) => o.variant ?? null)).size,
+              ...(gradeOutOfScope ? { outOfScope: true } : {}),
             };
-            const outOfScope = store.subject(first.subjectId)?.outOfScope === true;
             totals.lessonsWithContent += lessonsWithContent;
             totals.lessonsWithScene += lessonsWithScene;
             totals.textbooks += textbooks.length;
-            // przedmioty poza planem projektu nie wchodzą do licznika pól („X z Y pól ma lekcje”)
-            if (!outOfScope) {
+            // przedmioty i klasy poza planem projektu (w tym kl. I–III SP) nie wchodzą do licznika pól („X z Y pól ma lekcje”)
+            if (!outOfScope && !gradeOutOfScope) {
               totals.cells++;
               if (status === "lekcje") totals.withLessons++;
               else if (status === "rozklad") totals.withPlan++;

@@ -493,11 +493,17 @@ a.pm-cell.is-rozklad:hover {
   filter: grayscale(1);
   opacity: 0.45;
 }
-.pm-scroll.is-out .pm-cell.is-szkic::after {
+.pm-scroll.is-out .pm-cell.is-szkic::after,
+.pm-cell.is-out.is-szkic::after {
   background: var(--border);
 }
-.pm-scroll.is-out a.pm-cell.is-szkic:hover::after {
+.pm-scroll.is-out a.pm-cell.is-szkic:hover::after,
+a.pm-cell.is-out.is-szkic:hover::after {
   background: var(--muted);
+}
+.pm-grade.is-out {
+  color: var(--dim);
+  opacity: 0.55;
 }
 
 @media (max-width: 360px) {

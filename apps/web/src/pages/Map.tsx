@@ -21,11 +21,12 @@ function gradeName(school: SchoolId, grade: number) {
 
 function cellLabel(subject: string, school: SchoolId, c: MapCell) {
   const base = `${subject}, ${gradeLabel(school, c.grade)}`;
+  const suffix = c.outOfScope ? " (poza planem projektu)" : "";
   if (c.status === "lekcje") {
     const scenes = c.lessonsWithScene > 0 ? `, ${c.lessonsWithScene} ze sceną interaktywną` : "";
-    return `${base}: ${c.lessonsWithContent} z ${c.totalLessons} tematów ma lekcje${scenes}`;
+    return `${base}: ${c.lessonsWithContent} z ${c.totalLessons} tematów ma lekcje${scenes}${suffix}`;
   }
-  return `${base}: ${STATUS_TEXT[c.status]}`;
+  return `${base}: ${STATUS_TEXT[c.status]}${suffix}`;
 }
 
 /** Jedna komórka mapy: przedmiot × klasa. */
@@ -47,7 +48,7 @@ function Cell({ cell, subject, school }: { cell: MapCell; subject: string; schoo
       )}
     </>
   );
-  const cls = `pm-cell is-${cell.status}`;
+  const cls = `pm-cell is-${cell.status}${cell.outOfScope ? " is-out" : ""}`;
   if (!cell.href)
     return (
       <span className={cls} title={label} aria-label={label} role="img">
@@ -103,11 +104,20 @@ function Grid({ school, rows, subjects, label, out = false }: { school: MapSchoo
           <span className="pm-name" role="columnheader">
             przedmiot
           </span>
-          {school.grades.map((g) => (
-            <span key={g} className="pm-grade" role="columnheader" aria-label={gradeLabel(school.school, g)}>
-              {gradeName(school.school, g)}
-            </span>
-          ))}
+          {school.grades.map((g) => {
+            const gradeOut = school.school === "sp" && g <= 3;
+            return (
+              <span
+                key={g}
+                className={`pm-grade${gradeOut ? " is-out" : ""}`}
+                role="columnheader"
+                aria-label={`${gradeLabel(school.school, g)}${gradeOut ? " (poza planem projektu)" : ""}`}
+                title={gradeOut ? "Klasy I–III – poza planem projektu" : undefined}
+              >
+                {gradeName(school.school, g)}
+              </span>
+            );
+          })}
         </div>
         {rows.map((r) => {
           const subj = subjects.get(r.subjectId);

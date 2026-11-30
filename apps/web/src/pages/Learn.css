@@ -275,6 +275,13 @@
 .stage .eyebrow {
   margin-bottom: 12px;
 }
+.stage.is-out {
+  opacity: 0.48;
+  filter: grayscale(0.8);
+}
+.stage.is-out:has(.grade-btn.is-selected) {
+  opacity: 0.72;
+}
 .grades {
   display: flex;
   flex-wrap: wrap;
