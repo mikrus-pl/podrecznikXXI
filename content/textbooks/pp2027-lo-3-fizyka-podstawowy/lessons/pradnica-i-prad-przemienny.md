@@ -1,0 +1,324 @@
+---
+title: "Prądnica i prąd przemienny (AC): dlaczego w gniazdku mamy 50 Hz?"
+requirements: ["X.11"]
+minutes: 45
+status: szkic
+goals:
+  - wyjaśnisz budowę i zasadę działania prądnicy prądu przemiennego oraz skąd na wykresie napięcia bierze się sinusoida,
+  - porównasz prąd stały (DC) z prądem przemiennym (AC) i wskażesz ich typowe źródła oraz zastosowania w codziennych urządzeniach,
+  - zinterpretujesz parametry polskiej sieci energetycznej ($50\text{ Hz}$, $230\text{ V}$) i wyjaśnisz, dlaczego oko nie dostrzega migotania żarówki,
+  - rozróżnisz napięcie skuteczne ($U_{\text{sk}}$) od amplitudy napięcia ($U_{\max}$) i zastosujesz związek $U_{\max} = U_{\text{sk}} \cdot \sqrt{2}$ w obliczeniach.
+keywords: [prądnica, alternator, prąd przemienny, prąd stały, częstotliwość 50 Hz, wykres sinusoidalny, napięcie skuteczne, amplituda napięcia]
+---
+
+## Zagadka z tabliczki czajnika: co oznacza „230 V ~ 50 Hz”?
+
+Gdy zajrzysz pod spód czajnika elektrycznego albo na obudowę ładowarki do laptopa, niemal zawsze znajdziesz drobny napis: `230 V ~ 50 Hz`. Z pozoru to nudne dane techniczne, ale kryje się za nimi zadziwiająca fizyka.
+
+Ten mały falisty znaczek `~` oznacza, że z gniazdka w ścianie płynie **prąd przemienny** (ang. *AC – Alternating Current*). Elektrony w przewodzie czajnika wcale nie biegną spokojnym pochodem z elektrowni do Twojej kuchni – zamiast tego **drgają tam i z powrotem dokładnie 50 razy na sekundę**, zawracając aż **100 razy w każdej sekundzie**! W dodatku napięcie w gniazdku wcale nie wynosi cały czas $230\text{ V}$: przez chwilę spada do zera, a ułamek sekundy później sięga aż **$325\text{ V}$**!
+
+Dlaczego elektrownie produkują taki „falujący” prąd zamiast równego prądu jak z baterii? Dlaczego żarówka w pokoju świeci równym światłem, skoro prąd gaśnie w niej sto razy na sekundę? I skąd na naklejce wzięło się tajemnicze $230\text{ V}$, skoro szczyt fali to $325\text{ V}$? Rozłóżmy to od samych fundamentów.
+
+## Jak zamienić ruch w ciągły prąd? Zasada działania prądnicy
+
+W poprzedniej lekcji wystarczyło wsuwać i wysuwać magnes ze zwojnicy, aby uzyskać impulsy prądu. Nikt jednak nie będzie w elektrowni machać magnesem w przód i w tył – w inżynierii najłatwiej wytwarzać i podtrzymywać **ruch obrotowy**. Turbinę może obracać para wodna (w elektrowni węglowej, gazowej lub jądrowej), strumień spadającej wody (w elektrowni wodnej), wiatr (w turbinie wiatrowej) albo po prostu opona roweru (w dynamie rowerowym).
+
+Urządzenie zamieniające energię mechaniczną ruchu obrotowego w energię elektryczną nazywamy **prądnicą** lub **generatorem** (ang. *AC generator* lub *alternator*). W najprostszej, szkolnej wersji składa się ono z czterech elementów:
+
+1. **Stojan** (ang. *stator* – od łac. *stare*, stać) – nieruchoma część z magnesem lub elektromagnesem wytwarzającym pole magnetyczne $B$.
+2. **Wirnik** (ang. *rotor* – od łac. *rotare*, obracać się) – obracająca się w polu magnetycznym ramka z drutu (zwojnica o $N$ zwojach).
+3. **Pierścienie ślizgowe** (ang. *slip rings*) – dwa gładkie, osobne metalowe pierścienie połączone z końcami drutu ramki; obracają się razem z wirnikiem, dzięki czemu przewody zewnętrzne nie plączą się jak skręcony kabel słuchawek.
+4. **Szczotki** (ang. *brushes*) – nieruchome grafitowe styki delikatnie dociskane do wirujących pierścieni, które odbierają wyindukowany prąd i przekazują go do obwodu zewnętrznego.
+
+```callout
+kind: wskazowka
+title: Jak to wygląda w prawdziwej elektrowni i w samochodzie?
+text: 'W wielkich elektrowniach oraz w samochodowym **alternatorze** role są sprytnie odwrócone: wirnikiem jest obracający się elektromagnes, a prąd o ogromnym natężeniu odbiera się z nieruchomych zwojnic stojana na zewnątrz. Dzięki temu potężny prąd nie musi przechodzić przez iskrzące ruchome szczotki! Z punktu widzenia fizyki nic się nie zmienia – nadal liczy się względny obrót cewek i pola magnetycznego.'
+```
+
+### Głębokie „dlaczego?”: skąd w prądnicy bierze się piękna sinusoida?
+
+Przypomnij sobie wzór na strumień magnetyczny przez ramkę o polu powierzchni $S$ obracającą się w stałym polu $B$:
+
+$$
+\Phi = B \cdot S \cdot \cos\alpha
+$$
+
+Kiedy ramka obraca się ze stałą prędkością, kąt $\alpha$ rośnie jednostajnie od $0^\circ$ do $360^\circ$. Ale uwaga – tutaj kryje się jedna z najważniejszych niespodzianek całej lekcji! **Napięcie indukcyjne NIE jest największe wtedy, gdy strumień $\Phi$ jest największy, lecz wtedy, gdy strumień NAJSZYBCIEJ SIĘ ZMIENIA!**
+
+Prześledźmy jeden pełny obrót ramki krok po kroku i sprawdźmy, co czują elektrony w jej długich bokach:
+
+```steps
+title: Jeden pełny obrót ramki w prądnicy (0° -> 360°)
+steps:
+  - icon: 1️⃣
+    title: 'Położenie 0° (płaszczyzna ramki prostopadła do linii pola B)'
+    text: 'Przez ramkę wpada maksymalna liczba linii pola ($\Phi = \Phi_{\max}$). W tej ułamkowej chwili górny i dolny bok ramki poruszają się **równolegle** do linii pola – nie przecinają ich wcale! Szybkość zmiany strumienia wynosi zero, więc napięcie $u = 0\text{ V}$.'
+  - icon: 2️⃣
+    title: 'Położenie 90° (płaszczyzna ramki równoległa do linii pola B)'
+    text: 'Ramka obróciła się o ćwierć obrotu. Chwilowo przez jej środek nie przechodzi żadna linia pola ($\Phi = 0$), ALE boki ramki tną teraz linie pola idealnie **prostopadle**! Strumień zmienia się najszybciej, siła Lorentza na elektrony jest maksymalna i napięcie osiąga szczyt $+U_{\max}$.'
+  - icon: 3️⃣
+    title: 'Położenie 180° (ramka znów prostopadła do linii pola)'
+    text: 'Po połowie obrotu ramka znów stoi prostopadle do pola (tylko „do góry nogami”). Boki znów na moment suną wzdłuż linii pola, więc napięcie opada dokładnie do $u = 0\text{ V}$.'
+  - icon: 4️⃣
+    title: 'Położenie 270° (ramka znów równoległa – kierunek prądu się odwraca!)'
+    text: 'Ten sam bok ramki, który przy $90^\circ$ szedł w górę, teraz w tym samym polu magnetycznym idzie w dół! Siła Lorentza popycha elektrony w **przeciwną stronę**. Napięcie znów osiąga maksymalną wartość, ale z przeciwnym znakiem: $-U_{\max}$.'
+  - icon: 5️⃣
+    title: 'Położenie 360° (powrót do punktu wyjścia)'
+    text: 'Ramka kończy pełny obrót, napięcie wraca do $0\text{ V}$ i cały cykl zaczyna się od nowa. Taki płynny, powtarzalny wykres ma dokładnie kształt matematycznej **sinusoidy** (ang. *sine wave*).'
+done: Widzę, dlaczego obrót ramki daje falę sinusoidalną
+```
+
+Na wykresie napięcia chwilowego $u(t)$ w czasie wygląda to jak piękna, regularna fala:
+
+```text
+   u(t) [V]
+    ^
++325|        ***                 (U_max = +325 V)
+    |      *     *
++230|- - -*-------*- - - - - - - (U_sk  =  230 V  - poziom skuteczny)
+    |    *         *
+   0+---*-----------*-----------*---> t [ms]
+    |   0     5    10    15    20
+    |                *         *
+-230|                 *       *
+    |                  *     *
+-325|                    ***      (-U_max = -325 V)
+
+        |<---- 10 ms ---->|
+        |<--------- T = 20 ms = 0,02 s --------->|
+          (1 pelny cykl przy f = 50 Hz;
+           kierunek zmienia sie co 10 ms = 100 razy/s!)
+```
+
+Matematycznie przebieg napięcia przemiennego opisuje wzór:
+
+$$
+u(t) = U_{\max} \cdot \sin\left(\frac{2\pi}{T} \cdot t\right)
+$$
+
+gdzie $U_{\max}$ to **amplituda napięcia** (maksymalna wartość szczytowa, ang. *peak voltage*), a $T$ to **okres** jednego pełnego obrotu ramki (jednego pełnego cyklu fali). Nie musisz wkuwać wartości funkcji sinus z pamięci – najważniejsze, aby rozumieć sens tego wykresu: płynny obrót po okręgu nieuchronnie rodzi falę sinusoidalną, która co pół okresu odwraca znak!
+
+## Prąd stały (DC) kontra prąd przemienny (AC)
+
+W życiu codziennym korzystamy z obu rodzajów prądu – i każdy z nich ma swoje niezastąpione zastosowania. Zanim je porównamy, spójrzmy na pochodzenie angielskich skrótów i symboli, które spotkasz na każdym zasilaczu i mierniku elektronicznym.
+
+| Pojęcie (polski) | Odpowiednik angielski | Symbol / skrót | Skąd oznaczenie i znaczenie? |
+| :--- | :--- | :---: | :--- |
+| Prąd przemienny | *Alternating Current* | **AC** / `~` | Ang. *alternate* = występować naprzemiennie; zmienia wartość i kierunek |
+| Prąd stały | *Direct Current* | **DC** / `=` | Ang. *direct* = w jednym kierunku; płynie stale w tę samą stronę |
+| Napięcie elektryczne | *voltage* | $U$ (w ang. często $V$) | W Polsce symbol $U$ od niem. *Unterschied* (różnica potencjałów); jednostka wolt ($\text{V}$) |
+| Natężenie prądu | *electric current* | $I$ | Od fr. *intensité*; jednostka amper ($\text{A}$) |
+| Częstotliwość | *frequency* | $f$ | Ang. *frequency*; liczba pełnych cykli w $1\text{ s}$, jednostka herc ($\text{Hz}$) |
+| Okres | *period* | $T$ | Od ang. *time*; czas jednego pełnego cyklu, $T = \frac{1}{f}$, jednostka sekunda ($\text{s}$) |
+| Amplituda napięcia (maksymalne) | *peak voltage* / *amplitude* | $U_{\max}$ (lub $U_0$) | Najwyższy punkt grzbietu sinusoidy; jednostka wolt ($\text{V}$) |
+| Napięcie skuteczne | *RMS voltage* (*Root Mean Square*) | $U_{\text{sk}}$ (lub $U_{\text{RMS}}$) | Odpowiednik napięcia stałego dającego tę samą moc średnią grzania |
+| Natężenie skuteczne | *RMS current* | $I_{\text{sk}}$ (lub $I_{\text{RMS}}$) | Odpowiednik natężenia stałego dającego tę samą moc średnią |
+
+Jak w praktyce dzielą się rolami DC i AC?
+
+- **Prąd stały (DC)** wytwarzają **baterie, akumulatory** (w smartfonach, laptopach, samochodach elektrycznych) oraz **panele fotowoltaiczne (PV)**. Prądu stałego potrzebuje też niemal cała współczesna **elektronika** (procesory, ekrany, diody LED), bo układy cyfrowe wymagają stabilnych poziomów napięcia $0$ i $1$.
+- **Prąd przemienny (AC)** wytwarzają **prądnice w elektrowniach** – to właśnie on płynie w sieci energetycznej i w domowych gniazdkach. Dlaczego sieć energetyczna na całym świecie postawiła na AC? O tym przekonasz się w następnej lekcji (kluczem okaże się **transformator**!).
+
+Skoro gniazdko daje $230\text{ V AC}$, a smartfon potrzebuje np. $5\text{ V DC}$ (lub $20\text{ V DC}$ przy szybkim ładowaniu), to co siedzi w kostce ładowarki? Układ elektroniczny z **prostownikiem** (ang. *rectifier*), który „wyprostowuje” falę przemienną i obniża napięcie do równego prądu stałego. Z kolei w domach z panelami słonecznymi na dachu działa urządzenie odwrotne – **falownik**, zwany też **inwerterem** (ang. *inverter*), który zamienia prąd stały z paneli na idealnie zsynchronizowany prąd przemienny $230\text{ V}$, $50\text{ Hz}$!
+
+## Co naprawdę oznacza 50 Hz – i dlaczego żarówka nie migocze?
+
+W Polsce i całej Europie częstotliwość prądu w sieci wynosi dokładnie $f = 50\text{ Hz}$ (w USA, Kanadzie czy części Japonii przyjęto $f = 60\text{ Hz}$). Policzmy czas jednego pełnego cyklu (okres $T$):
+
+$$
+T = \frac{1}{f} = \frac{1}{50\text{ Hz}} = 0{,}02\text{ s} = 20\text{ ms}
+$$
+
+Przyjrzyj się wykresowi sinusoidy z poprzedniej sekcji:
+- Jeden pełny cykl trwa $0{,}02\text{ s}$ ($20$ tysięcznych sekundy).
+- W ciągu jednego cyklu prąd **dwa razy** przechodzi przez zero i **dwa razy** zmienia kierunek (co pół okresu, czyli co $0{,}01\text{ s} = 10\text{ ms}$).
+- Skoro cykli jest $50$ w każdej sekundzie, to prąd w domowej instalacji **zmienia kierunek aż $100$ razy na sekundę**!
+
+Pojawia się naturalne pytanie: jeśli prąd w żarówce gaśnie do zera sto razy na sekundę, **dlaczego widzimy równomierne, spokojne światło zamiast oszałamiającego stroboskopu?**
+
+Chronią nas przed tym dwa współpracujące zjawiska:
+
+1. **Bezwładność cieplna żarnika** (ang. *thermal inertia*) – w klasycznej żarówce wolframowe włókno rozgrzane jest do około $2500^\circ\text{C}$. W ciągu zaledwie $0{,}01\text{ s}$ (jednej setnej sekundy), gdy prąd na ułamek chwili znika, rozżarzony metal po prostu nie zdąży wystygnąć – świeci praktycznie bez przerwy!
+2. **Bezwładność ludzkiego wzroku** (ang. *persistence of vision*) – ludzka siatkówka i mózg nie rejestrują pojedynczych błysków szybszych niż około $50\text{–}60$ na sekundę, lecz zlewają je w ciągły, płynny obraz. Sto impulsów mocy na sekundę ($100\text{ Hz}$) to dla oka znacznie za szybko! Jeśli jednak nagrasz kamerą telefonu w trybie *slow motion* ($240\text{ kl./s}$) tanią świetlówkę albo słabej jakości diodę LED (które w przeciwieństwie do żarnika niemal nie mają bezwładności cieplnej), na nagraniu od razu zobaczysz wyraźne pulsowanie jasności!
+
+```callout
+kind: ciekawostka
+title: Jedna wielka europejska orkiestra 50,00 Hz
+text: 'Niemal cała kontynentalna Europa (od Portugalii i Hiszpanii aż po Polskę i Grecję) jest połączona w jedną wspólną sieć synchroniczną. Oznacza to, że potężne wirniki turbin w tysiącach elektrowni kręcą się w idealnie wspólnym rytmie $50{,}00\text{ Hz}$! Gdy wieczorem miliony ludzi jednocześnie włączają czajniki i telewizory, obciążenie sieci rośnie i wszystkie turbiny w Europie zwalniają o ułamek herca (np. do $49{,}95\text{ Hz}$). Automatyka w elektrowniach błyskawicznie wykrywa ten spadek częstotliwości i dokłada pary lub wody do turbin, przywracając idealne $50{,}00\text{ Hz}$.'
+```
+
+## Napięcie skuteczne 230 V kontra amplituda 325 V – na chłopski rozum!
+
+Rozwiążmy teraz największą zagadkę z tabliczki czajnika. Jeśli napięcie w gniazdku nieustannie wędruje od $0\text{ V}$ do $+325\text{ V}$, wraca do $0\text{ V}$ i spada do $-325\text{ V}$, to **skąd wzięła się liczba $230\text{ V}$**?
+
+Na początek uważaj na pierwszą pułapkę: gdyby policzyć **zwykłą średnią arytmetyczną** napięcia w pełnym okresie, wyszłoby dokładnie **$0\text{ V}$**, bo tyle samo czasu fala spędza na plusie, co na minusie! Gdyby patrzeć na zwykłą średnią, czajnik nigdy nie zagotowałby wody.
+
+Dlaczego jednak czajnik grzeje wyśmienicie? Zastanów się, jak prąd ogrzewa grzałkę: elektrony drgające w metalowym drucie zderzają się z atomami sieci krystalicznej i przekazują im energię cieplną. Atomom drutu jest zupełnie obojętne, czy elektrony uderzają w nie od lewej, czy od prawej strony! Matematycznie widać to we wzorze na chwilową moc wydzielaną na oporniku $R$:
+
+$$
+P(t) = \frac{u(t)^2}{R}
+$$
+
+Kwadrat każdej liczby (zarówno $+325\text{ V}$, jak i $-325\text{ V}$) jest **dodatni**! Wykres $u(t)^2$ leży całkowicie nad osią czasu i symetrycznie faluje między $0$ a $U_{\max}^2$ (dokładnie jak podniesiona fala o podwójnej częstotliwości). Skoro faluje symetrycznie między $0$ a $U_{\max}^2$, to jego **średnia wartość** leży dokładnie w połowie maksymalnej wysokości:
+
+$$
+P_{\text{śr}} = \frac{1}{2} \cdot \frac{U_{\max}^2}{R}
+$$
+
+I teraz zadajemy genialnie praktyczne pytanie „na chłopski rozum”: **jakie STAŁE napięcie $U_{\text{sk}}$ musiałoby zasilać ten sam czajnik, żeby zagotował wodę w tym samym czasie (czyli wydzielał taką samą moc średnią)?**
+
+Porównujemy moc prądu stałego o napięciu $U_{\text{sk}}$ ze średnią mocą prądu przemiennego:
+
+$$
+\frac{U_{\text{sk}}^2}{R} = \frac{U_{\max}^2}{2R} \implies U_{\text{sk}}^2 = \frac{U_{\max}^2}{2} \implies U_{\text{sk}} = \frac{U_{\max}}{\sqrt{2}}
+$$
+
+Dokładnie tak samo zachowuje się natężenie prądu:
+
+$$
+I_{\text{sk}} = \frac{I_{\max}}{\sqrt{2}}
+$$
+
+Z tej równości natychmiast otrzymujemy amplitudę napięcia w europejskim gniazdku ($U_{\text{sk}} = 230\text{ V}$, przy $\sqrt{2} \approx 1{,}414$):
+
+$$
+U_{\max} = U_{\text{sk}} \cdot \sqrt{2} \approx 230\text{ V} \cdot 1{,}414 \approx 325\text{ V}
+$$
+
+```callout
+kind: definicja
+title: Napięcie skuteczne i natężenie skuteczne (RMS)
+text: |
+  **Napięcie skuteczne** $U_{\text{sk}}$ (ang. *RMS voltage* – *Root Mean Square*) prądu przemiennego to taka wartość napięcia **stałego**, przy której na tym samym oporniku w takim samym czasie wydzieliłaby się dokładnie taka sama ilość ciepła (taka sama średnia moc).
+
+  Dla przebiegu sinusoidalnego: $U_{\text{sk}} = \frac{U_{\max}}{\sqrt{2}}$ oraz $I_{\text{sk}} = \frac{I_{\max}}{\sqrt{2}}$, a średnia moc opornika (np. czajnika, żelazka, grzałki) wynosi po prostu $P = U_{\text{sk}} \cdot I_{\text{sk}}$.
+```
+
+Zwróć uwagę na cudowną przejrzystość angielskiego skrótu **RMS (*Root Mean Square*)**, który często widzisz na głośnikach, wzmacniaczach i miernikach! Czytany od końca opisuje dokładnie te trzy kroki matematyczne, które właśnie zrobiliśmy:
+1. *Square* – podnieś napięcie do kwadratu ($u^2$),
+2. *Mean* – policz wartość średnią w czasie ($\frac{1}{2} U_{\max}^2$),
+3. *Root* – wyciągnij pierwiastek kwadratowy ($\frac{U_{\max}}{\sqrt{2}}$)!
+
+```callout
+kind: uwaga
+title: 230 V na naklejce, 325 V w szczycie – dlaczego to ważne dla bezpieczeństwa?
+text: 'Izolacja przewodów w ścianach oraz elementy elektroniczne w zasilaczach muszą być zaprojektowane tak, by bez przebicia wytrzymać **szczytową** wartość napięcia, czyli co najmniej $325\text{ V}$ (a w praktyce z dużym zapasem bezpieczeństwa). Z tego samego powodu prąd przemienny o napięciu skutecznym $230\text{ V}$ jest dla człowieka bardzo niebezpieczny – co więcej, częstotliwość $50\text{ Hz}$ potrafi łatwo zakłócić naturalny rytm pracy serca.'
+```
+
+## Przykład rozwiązany krok po kroku
+
+**Zadanie:** Czajnik elektryczny podłączony do domowego gniazdka ($U_{\text{sk}} = 230\text{ V}$, $f = 50\text{ Hz}$) ma moc średnią $P = 2300\text{ W}$. Oblicz:
+a) natężenie skuteczne prądu $I_{\text{sk}}$ płynącego przez grzałkę,
+b) amplitudę (wartość maksymalną) natężenia prądu $I_{\max}$,
+c) opór elektryczny grzałki $R$,
+d) ile razy prąd zmienia kierunek podczas gotowania wody trwającego $2\text{ min}$.
+
+**Rozwiązanie:**
+
+1. **Natężenie skuteczne $I_{\text{sk}}$:** korzystamy z tego, że dla wartości skutecznych działa zwykły wzór na moc $P = U_{\text{sk}} \cdot I_{\text{sk}}$:
+
+$$
+I_{\text{sk}} = \frac{P}{U_{\text{sk}}} = \frac{2300\text{ W}}{230\text{ V}} = 10\text{ A}
+$$
+
+2. **Amplituda natężenia $I_{\max}$:**
+
+$$
+I_{\max} = I_{\text{sk}} \cdot \sqrt{2} \approx 10\text{ A} \cdot 1{,}414 \approx 14{,}1\text{ A}
+$$
+
+3. **Opór grzałki $R$:** z prawa Ohma dla wartości skutecznych:
+
+$$
+R = \frac{U_{\text{sk}}}{I_{\text{sk}}} = \frac{230\text{ V}}{10\text{ A}} = 23\ \Omega
+$$
+
+4. **Liczba zmian kierunku prądu w ciągu $t = 2\text{ min} = 120\text{ s}$:**
+   Przy częstotliwości $f = 50\text{ Hz}$ w każdej sekundzie zachodzi $50$ pełnych cykli, czyli $2 \cdot 50 = 100$ zmian kierunku prądu. W czasie $120\text{ s}$ otrzymujemy:
+
+$$
+N_{\text{zmian}} = 120\text{ s} \cdot 100\text{ s}^{-1} = 12\,000
+$$
+
+**Odpowiedź:** $I_{\text{sk}} = 10\text{ A}$, $I_{\max} \approx 14{,}1\text{ A}$, $R = 23\ \Omega$; podczas dwuminutowego gotowania prąd zmienia kierunek aż $12\,000$ razy!
+
+## Zadania do samodzielnego sprawdzenia
+
+```reveal
+title: 'Zadanie 1: Amerykańskie gniazdko elektryczne'
+prompt: 'W Stanach Zjednoczonych gniazdka sieciowe mają napięcie skuteczne $U_{\text{sk}} = 120\text{ V}$ i częstotliwość $f = 60\text{ Hz}$. Oblicz okres $T$ (w milisekundach) oraz maksymalną wartość (amplitudę) napięcia $U_{\max}$ w amerykańskiej sieci.'
+hint: 'Skorzystaj ze wzorów $T = \frac{1}{f}$ oraz $U_{\max} = U_{\text{sk}} \cdot \sqrt{2}$ (przyjmij $\sqrt{2} \approx 1{,}414$). Pamiętaj, że $1\text{ s} = 1000\text{ ms}$.'
+answer: 'Okres wynosi $T = \frac{1}{60\text{ Hz}} \approx 0{,}0167\text{ s} = 16{,}7\text{ ms}$. Amplituda napięcia to $U_{\max} = 120\text{ V} \cdot \sqrt{2} \approx 120\text{ V} \cdot 1{,}414 \approx 170\text{ V}$ (dokładniej $169{,}7\text{ V}$). W amerykańskiej sieci prąd zmienia kierunek $120$ razy na sekundę.'
+```
+
+```reveal
+title: 'Zadanie 2: Szybsza jazda z rowerową prądnicą (dynamem)'
+prompt: 'Klasyczne dynamo rowerowe to miniaturowa prądnica prądu przemiennego napędzana obrotem koła. Wyobraź sobie, że przyspieszasz na rowerze dokładnie dwukrotnie (z $10\text{ km/h}$ do $20\text{ km/h}$). Co dzieje się z: a) częstotliwością $f$ wytwarzanego prądu, b) amplitudą napięcia $U_{\max}$?'
+hint: 'Pomyśl nie tylko o liczbie obrotów na sekundę, ale także o prawie Faradaya $\lvert U_{\text{ind}} \rvert = N \cdot \frac{\lvert \Delta \Phi \rvert}{\Delta t}$ – w jakim czasie zmienia się teraz strumień?'
+answer: 'Gdy jedziesz dwa razy szybciej, wirnik prądnicy wykonuje dwa razy więcej obrotów na sekundę, więc **częstotliwość $f$ rośnie dwukrotnie** (okres $T$ skraca się o połowę). Ponieważ ta sama zmiana strumienia magnetycznego $\Delta \Phi$ zachodzi teraz w dwa razy krótszym czasie $\Delta t$, zgodnie z prawem Faradaya **amplituda napięcia $U_{\max}$ również rośnie dwukrotnie**! Dlatego w dawnych rowerach bez elektronicznego stabilizatora światło lampki stawało się znacznie jaśniejsze przy szybkim zjeździe z górki.'
+```
+
+## Poćwicz pojęcia i symbole
+
+```match
+title: Połącz pojęcie lub symbol z jego poprawnym opisem
+pairs:
+  - { left: 'AC (*Alternating Current*)', right: 'Prąd przemienny – okresowo zmienia swoją wartość i kierunek (np. sieć $230\text{ V}$, $50\text{ Hz}$)' }
+  - { left: 'DC (*Direct Current*)', right: 'Prąd stały – płynie zawsze w jednym kierunku (np. bateria, akumulator, panel fotowoltaiczny)' }
+  - { left: '$U_{\text{sk}}$ (*RMS voltage*)', right: 'Wartość napięcia stałego, które grzałoby ten sam opornik z taką samą średnią mocą ($\frac{U_{\max}}{\sqrt{2}}$)' }
+  - { left: '$U_{\max}$ (*peak voltage*)', right: 'Amplituda napięcia przemiennego – w polskim gniazdku sięga około $325\text{ V}$' }
+  - { left: 'Prostownik (*rectifier*)', right: 'Układ w ładowarce zamieniający prąd przemienny AC na prąd stały DC' }
+  - { left: 'Falownik / inwerter (*inverter*)', right: 'Urządzenie przy panelach słonecznych zamieniające prąd stały DC na sieciowy AC ($50\text{ Hz}$)' }
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: 'W którym położeniu obracającej się w jednorodnym polu magnetycznym ramki prądnicy indukowane napięcie osiąga wartość maksymalną ($+U_{\max}$ lub $-U_{\max}$)?'
+    explanation: 'Napięcie zależy od szybkości zmiany strumienia, a nie od jego wartości! Gdy ramka jest ustawiona równolegle do linii pola, jej boki tną linie pola pod kątem prostym – strumień wynosi chwilowo $0$, ale zmienia się najszybciej.'
+    options:
+      - text: 'Gdy płaszczyzna ramki jest równoległa do linii pola magnetycznego – wtedy strumień chwilowo wynosi zero, ale zmienia się najszybciej.'
+        correct: true
+      - text: 'Gdy płaszczyzna ramki jest prostopadła do linii pola – wtedy przez ramkę przechodzi największy strumień.'
+        feedback: 'Gdy strumień osiąga maksimum, jego chwilowa szybkość zmiany wynosi zero (jak piłka w najwyższym punkcie lotu), więc indukowane napięcie w tej chwili wynosi dokładnie $0\text{ V}$!'
+      - text: 'Napięcie jest identyczne w każdym położeniu ramki podczas równomiernego obrotu.'
+        feedback: 'Kąt między ramką a liniami pola ciągle się zmienia, dlatego szybkość zmiany strumienia (a więc napięcie) płynnie rośnie i maleje według sinusoidy.'
+  - question: 'Częstotliwość prądu w polskich gniazdkach wynosi $f = 50\text{ Hz}$. Ile razy w ciągu jednej sekundy prąd zmienia kierunek przepływu?'
+    explanation: 'W każdym z $50$ pełnych cykli na sekundę prąd przez pół okresu płynie w jedną stronę, a przez drugie pół w przeciwną – zmienia więc kierunek $2$ razy w cyklu, czyli $2 \cdot 50 = 100$ razy w ciągu sekundy.'
+    options:
+      - text: '100 razy'
+        correct: true
+      - text: '50 razy'
+        feedback: '$50$ to liczba pełnych cykli na sekundę. W każdym pełnym cyklu prąd dwukrotnie przechodzi przez zero i dwukrotnie odwraca kierunek!'
+      - text: '25 razy'
+        feedback: 'Okres trwa $0{,}02\text{ s}$, a zmiana kierunku zachodzi co pół okresu ($0{,}01\text{ s}$), czyli $\frac{1\text{ s}}{0{,}01\text{ s}} = 100$ razy na sekundę.'
+  - question: 'Na mierniku podłączonym do źródła sinusoidalnego prądu przemiennego odczytujesz napięcie skuteczne $U_{\text{sk}} = 100\text{ V}$. Co oznacza ta liczba?'
+    explanation: 'Wartość skuteczna $U_{\text{sk}}$ równa się stałemu napięciu o tym samym efekcie cieplnym (tej samej średniej mocy na oporniku), a amplituda jest większa $\sqrt{2}$ razy ($100\text{ V} \cdot 1{,}414 \approx 141\text{ V}$).'
+    options:
+      - text: 'Takie samo grzanie opornika dałoby stałe napięcie $100\text{ V}$, natomiast chwilowe szczyty fali osiągają około $141\text{ V}$.'
+        correct: true
+      - text: 'Napięcie nigdy nie przekracza $100\text{ V}$, a przez większość czasu jest mniejsze.'
+        feedback: 'Mylisz wartość skuteczną z amplitudą $U_{\max}$. Szczyt sinusoidy jest zawsze $\sqrt{2} \approx 1{,}414$ razy wyższy od wartości skutecznej!'
+      - text: 'Jest to średnia arytmetyczna napięcia w ciągu jednego pełnego okresu.'
+        feedback: 'Średnia arytmetyczna sinusoidalnego napięcia w pełnym okresie wynosi zawsze $0\text{ V}$, bo połówki dodatnia i ujemna dokładnie się znoszą.'
+  - question: 'Dlaczego ludzkie oko nie zauważa migotania klasycznej żarówki wolframowej zasilanej prądem $50\text{ Hz}$?'
+    explanation: 'Moc grzania pulsuje z częstotliwością $100\text{ Hz}$ (co $10\text{ ms}$). W tak krótkim czasie rozżarzone włókno nie zdąży ostygnąć, a nasz układ wzrokowy zlewa błyski szybsze niż ok. $50\text{–}60\text{ Hz}$ w ciągły obraz.'
+    options:
+      - text: 'Z powodu bezwładności cieplnej rozgrzanego żarnika oraz bezwładności ludzkiego wzroku przy $100$ pulsach mocy na sekundę.'
+        correct: true
+      - text: 'Ponieważ w każdej żarówce wbudowany jest prostownik zamieniający prąd AC na idealnie stały DC.'
+        feedback: 'Klasyczna żarówka wolframowa to po prostu cienki drucik oporowy w szklanej bańce – nie zawiera żadnej elektroniki ani prostownika.'
+      - text: 'Ponieważ przy prądzie przemiennym elektrony nigdy nie zatrzymują się w drucie.'
+        feedback: 'Podczas zmiany kierunku prądu (100 razy na sekundę) natężenie chwilowo spada dokładnie do zera – światło nie gaśnie dzięki temperaturze włókna i właściwościom oka.'
+```
+
+## Podsumowanie
+
+- **Prądnica (generator AC / alternator)** zamienia ruch obrotowy turbiny lub koła w prąd elektryczny: obracająca się w polu magnetycznym ramka cyklicznie zmienia kąt względem linii pola, co naturalnie wytwarza **sinusoidalne napięcie przemienne**.
+- **Prąd przemienny (AC)** zmienia okresowo wartość i kierunek (sieć energetyczna), natomiast **prąd stały (DC)** płynie zawsze w tę samą stronę (baterie, akumulatory, panele PV, wnętrze elektroniki).
+- Częstotliwość $f = 50\text{ Hz}$ oznacza okres $T = 0{,}02\text{ s}$ ($20\text{ ms}$) oraz **$100$ zmian kierunku prądu na sekundę**; oko nie widzi migotania żarówki dzięki bezwładności cieplnej włókna i bezwładności wzroku.
+- **Napięcie skuteczne** $U_{\text{sk}} = \frac{U_{\max}}{\sqrt{2}}$ (ang. *RMS*) to takie napięcie stałe, które wydzielałoby na oporniku tę samą średnią moc co dany prąd przemienny.
+- W domowym gniazdku $U_{\text{sk}} = 230\text{ V}$, ale szczytowa **amplituda napięcia** wynosi aż $U_{\max} = 230\text{ V} \cdot \sqrt{2} \approx 325\text{ V}$.

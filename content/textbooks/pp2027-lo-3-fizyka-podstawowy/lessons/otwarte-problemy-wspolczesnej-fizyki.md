@@ -1,0 +1,232 @@
+---
+title: "Ciemna materia, ciemna energia i grawitacja kwantowa: granice naszej wiedzy"
+requirements: ["XII.3", "S1.G1.2", "S1.1"]
+minutes: 45
+status: szkic
+goals:
+  - wyjaśnisz na podstawie obserwacji astronomicznych, dlaczego fizycy wnioskują o istnieniu ciemnej materii i ciemnej energii,
+  - scharakteryzujesz problem połączenia ogólnej teorii względności z mechaniką kwantową oraz zagadkę asymetrii materia–antymateria,
+  - ocenisz krytycznie doniesienia popularnonaukowe w mediach, odróżniając rzetelną naukę od sensacyjnego clickbaitu,
+  - sformułujesz i uargumentujesz swoje stanowisko w debacie naukowej o sensie finansowania badań podstawowych.
+keywords: [ciemna materia, krzywa rotacji galaktyki, ciemna energia, przyspieszające rozszerzanie Wszechświata, grawitacja kwantowa, antymateria, krytyczna ocena źródeł, recenzja naukowa]
+---
+
+## Znamy dopiero 5% Wszechświata – i to jest wspaniała wiadomość
+
+Wyobraź sobie kartografa, który po latach ciężkiej pracy ogłasza: *„Stworzyłem zadziwiająco dokładną mapę 5% powierzchni Ziemi. O pozostałych 95% wiem na razie tyle, że na pewno istnieją, bo widzę, jak sterują prądami morskimi i pogodą”*. Dokładnie w takim punkcie znajduje się dziś fizyka i kosmologia.
+
+Wszystkie znane atomy z układu okresowego – każda gwiazda, planeta, mgławica, oceany, powietrze i ludzkie ciała – stanowią zaledwie około **$5\%$** całkowitego bilansu masy i energii Wszechświata. Około **$27\%$** to niewidzialna **ciemna materia**, a aż **$68\%$** przypada na tajemniczą **ciemną energię**.
+
+```text
+  BILANS MASY I ENERGII WSZECHSWIATA
+  +-----+------------------+----------------------------------------------+
+  |  5% |       27%        |                     68%                      |
+  +-----+------------------+----------------------------------------------+
+   zwykla     ciemna                           ciemna
+   materia    materia                          energia
+   (atomowa)  (trzyma galaktyki)               (przyspiesza rozszerzanie)
+```
+
+Czy to znaczy, że nauka poniosła porażkę? Wręcz przeciwnie! Największa siła fizyki polega na uczciwości: tam, gdzie pomiary nie zgadzają się z dotychczasową teorią, nie zamiatamy ich pod dywan, lecz traktujemy jak mapę skarbów wskazującą następne wielkie odkrycie. Zobaczmy, skąd fizycy w ogóle wiedzą, że istnieje coś, czego nie widać przez żaden teleskop.
+
+## Zagadka 1: Ciemna materia – galaktyki wirują za szybko!
+
+Przypomnij sobie ruch planet wokół Słońca. Planeta o masie $m$ krąży po orbicie o promieniu $r$ (od ang. *radius*) z prędkością $v$ (od ang. *velocity*), bo siła grawitacji pełni rolę siły dośrodkowej:
+
+$$
+\frac{m v^2}{r} = G \frac{M m}{r^2} \qquad \Longrightarrow \qquad v = \sqrt{\frac{G M}{r}}
+$$
+
+gdzie $G$ to stała grawitacji (ang. *gravitational constant*), a $M$ to masa skupiona wewnątrz orbity (ang. *Mass*). Z tego wzoru wynika jasna reguła: im dalej od środka (większe $r$), tym **wolniej** krąży planeta. Merkury pędzi prawie $48\text{ km/s}$, Ziemia około $30\text{ km/s}$, a odległy Neptun zaledwie $5{,}4\text{ km/s}$.
+
+Astronomowie spodziewali się dokładnie tego samego w galaktykach spiralnych, ponieważ większość jasnych gwiazd i świecącego gazu skupia się w centralnej części galaktyki. Jednak w latach 70. XX wieku amerykańska astronomka **Vera Rubin** (wspólnie z Kentem Fordem) zmierzyła prędkości gwiazd i obłoków wodoru w dziesiątkach galaktyk spiralnych – i zobaczyła coś, co nie miało prawa się wydarzyć.
+
+```text
+  predkosc v
+     ^
+     |         ___________________________________  <-- OBSERWACJE VERY RUBIN
+     |       /                                          (plaska krzywa rotacji!)
+     |      /
+     |     /   \
+     |    /      \                                  <-- PRZEWIDYWANIE Z SAMEJ
+     |   /         ' - . _                              WIDZIALNEJ MATERII (1/sqrt(r))
+     |  /                  ' - . _
+     +---------------------------------------------> odleglosc od centrum r
+```
+
+W samym centrum galaktyki prędkość początkowo rośnie od zera (bo im większy promień wewnątrz gęstego jądra, tym więcej masy się w nim mieści), ale poza głównym skupiskiem gwiazd powinna spadać wraz z oddalaniem się od środka. Tymczasem gwiazdy na dalekich obrzeżach galaktyk wcale nie zwalniają – pędzą po ponad $200\text{ km/s}$, tak samo szybko jak gwiazdy bliżej środka! Przy takiej prędkości grawitacja wszystkich widzialnych gwiazd i gazu jest kilkukrotnie za słaba: zewnętrzne gwiazdy powinny dawno wylecieć w pusty kosmos, niczym krople wody z rozpędzonej wirówki.
+
+**Głębokie „dlaczego?”**: Skoro galaktyki się nie rozpadają, musi je spajać potężna dodatkowa grawitacja. Najlepiej potwierdzonym wyjaśnieniem jest **ciemna materia** (ang. *dark matter*) – nieznany dotąd rodzaj materii otaczający galaktyki w formie rozległego, niewidzialnego halo. Słowo „ciemna” oznacza tu, że jej cząstki nie oddziałują elektromagnetycznie: nie świecą, nie odbijają ani nie pochłaniają światła. Istnienie ciemnej materii potwierdza niezależnie **soczewkowanie grawitacyjne** (*gravitational lensing*): światło odległych galaktyk ugina się wokół gromad galaktyk znacznie silniej, niż pozwalałaby na to masa samej widzialnej materii.
+
+```callout
+kind: ciekawostka
+title: Gromada Pocisk (Bullet Cluster) – kosmiczne zderzenie, które rozdzieliło materię
+text: 'Jak rozstrzygnąć, czy szybkie wirowanie galaktyk wywołuje niewidzialna materia, czy może drobna modyfikacja samego prawa grawitacji? Potężnej wskazówki dostarczyła **Gromada Pocisk** – dwa ogromne skupiska galaktyk sfotografowane tuż po zderzeniu. Gorący gaz (większość zwykłej materii atomowej!) zderzył się jak dwie chmury i wyhamował pośrodku, świecąc w promieniowaniu rentgenowskim. Tymczasem mapy soczewkowania grawitacyjnego pokazały, że największa masa – źródło grawitacji – przeleciała niemal bez oporu dalej na boki, dokładnie tak, jak powinna zachować się **ciemna materia**, której cząstki nie zderzają się ze sobą elektromagnetycznie!'
+```
+
+## Zagadka 2: Ciemna energia – kto wciska kosmiczny pedał gazu?
+
+Od 1929 roku (odkrycie Edwina Hubble’a) wiemy, że Wszechświat się rozszerza – odległe galaktyki oddalają się od siebie wraz z rozciągającą się przestrzenią. Na chłopski rozum: jeśli podrzucisz piłkę do góry, grawitacja Ziemi ją hamuje. Przez dekady kosmolodzy byli pewni, że grawitacja wszystkich galaktyk musi w ten sam sposób **spowalniać** rozszerzanie się Wszechświata.
+
+W 1998 roku dwa niezależne zespoły astronomów (uhonorowane Nagrodą Nobla z fizyki w 2011 roku) postanowiły dokładnie zmierzyć tempo tego hamowania. Użyli odległych wybuchów **supernowych typu Ia** (ang. *Type Ia supernovae*) jako „świec standardowych” (*standard candles*). Dlaczego mają one niemal zawsze taką samą moc promieniowania? Taki wybuch zachodzi wtedy, gdy biały karzeł ściąga materię z pobliskiej gwiazdy towarzyszącej aż do osiągnięcia dokładnie tej samej granicznej masy (ok. $1{,}4\,M_\odot$), po czym wybucha w reakcji termojądrowej – dlatego na podstawie jego pozornej jasności na niebie da się precyzyjnie wyznaczyć odległość.
+
+Wynik wywrócił kosmologię do góry nogami: odległe supernowe były wyraźnie słabsze (czyli leżały dalej), niż przewidywał model spowalniającego kosmosu. Rozszerzanie Wszechświata nie zwalnia – od kilku miliardów lat **przyspiesza** (ang. *accelerating expansion*)! Coś w samej strukturze przestrzeni wywiera efekt podobny do kosmicznego odpychania, silniejszy w wielkich skalach od przyciągania grawitacyjnego. Fizycy nazwali tę nieznaną przyczynę **ciemną energią** (ang. *dark energy*). Jedną z wiodących hipotez jest energia samej próżni kwantowej, ale jej natura pozostaje jedną z największych zagadek XXI wieku.
+
+### Ciemna materia kontra ciemna energia – nie pomyl tych dwóch pojęć!
+
+Ponieważ obie nazwy zaczynają się od słowa „ciemna”, łatwo je pomylić – a w kosmosie działają w zupełnie przeciwny sposób:
+
+| Cecha | **Ciemna materia** (*dark matter*) | **Ciemna energia** (*dark energy*) |
+| :--- | :--- | :--- |
+| Udział we Wszechświecie | ok. $27\%$ | ok. $68\%$ |
+| Gdzie występuje? | Skupia się w rozległych halo wokół galaktyk i gromad galaktyk | Wypełnia równomiernie całą przestrzeń kosmiczną |
+| Jak działa na kosmos? | **Przyciąga** grawitacyjnie jak zwykła masa – spaja galaktyki | Działa jak kosmiczne **odpychanie** – przyspiesza rozszerzanie przestrzeni |
+| Główny dowód | Płaskie krzywe rotacji galaktyk, soczewkowanie grawitacyjne i Gromada Pocisk | Odległe supernowe typu Ia słabsze, niż przewidywał model hamowania |
+
+## Zagadka 3 i 4: Grawitacja kwantowa oraz zaginiona antymateria
+
+Nawet poza ciemną stroną kosmosu współczesna fizyka stoi przed dwoma fundamentalnymi pytaniami:
+
+- **Grawitacja kwantowa** (ang. *quantum gravity*): mamy dziś dwie najdokładniejsze teorie w dziejach nauki. **Ogólna teoria względności** (*general relativity*) opisuje świat wielkich mas jako gładką, ciągłą, przewidywalną geometrię czasoprzestrzeni. **Mechanika kwantowa** (*quantum mechanics*) opisuje świat atomów i cząstek jako skwantowany (ziarnisty) i rządzony prawdopodobieństwem. Na co dzień obie teorie nie wchodzą sobie w drogę, bo dla dwóch elektronów grawitacja jest ponad $10^{42}$ razy słabsza od sił elektrycznych. Problem wybucha tam, gdzie gigantyczna masa jest ściśnięta do mikroskopijnych rozmiarów – **w centrum czarnej dziury** i **w pierwszych ułamkach sekundy Wielkiego Wybuchu**. Próby prostego połączenia równań obu teorii dają bezsensowne nieskończoności. Teoretycy rozwijają dziś obiecujące podejścia, takie jak teoria strun (*string theory*) czy pętlowa grawitacja kwantowa (*loop quantum gravity*), ale wciąż czekają one na rozstrzygające testy doświadczalne.
+- **Asymetria materia–antymateria** (ang. *matter–antimatter asymmetry*): każda cząstka (np. elektron $e^-$) ma swój lustrzany odpowiednik z przeciwnym ładunkiem (pozyton $e^+$). Gdy materia spotka antymaterię, obie zamieniają się w błysk wysokoenergetycznych fotonów gamma (anihilacja). Z obecnych praw fizyki wynika, że w Wielkim Wybuchu materia i antymateria powinny powstać w idealnie równych ilościach i wzajemnie się unicestwić. Tymczasem na każdy miliard cząstek antymaterii powstało miliard **i jedna** cząstek zwykłej materii. Z tej minimalnej nadwyżki zbudowane są wszystkie galaktyki, planety i my – ale fizycy wciąż badają, jaki dokładnie mechanizm przechylił szalę na korzyść materii.
+
+```callout
+kind: definicja
+title: Czym różni się otwarty problem naukowy od pseudonauki?
+text: 'W fizyce **otwarty problem** (np. natura ciemnej materii) opiera się na twardych, powtarzalnych pomiarach, których nie tłumaczy jeszcze żaden pojedynczy model. Proponowane hipotezy muszą być **falsyfikowalne** – muszą podawać konkretne przewidywania liczbowe, które da się sprawdzić i ewentualnie obalić w laboratorium lub obserwatorium.'
+```
+
+## Warsztat krytycznego czytelnika: jak nie dać się nabrać na clickbait?
+
+Im bardziej tajemniczy temat (czarne dziury, ciemna energia, mechanika kwantowa), tym łatwiej w internecie o sensacyjne nagłówki w stylu: *„SZOK! Naukowcy obalili Einsteina!”* albo *„Wielki Wybuch to kłamstwo!”*. Zanim udostępnisz taki tekst albo użyjesz go w dyskusji, przepuść go przez pięć filtrów detektywa nauki.
+
+```steps
+title: Pięć kroków weryfikacji artykułu popularnonaukowego
+steps:
+  - icon: 📄
+    title: '1. Szukaj źródła pierwotnego i recenzji (peer review)'
+    text: 'Rzetelny tekst popularnonaukowy zawsze podaje autorów, instytucję oraz link do oryginalnej publikacji. Sprawdź, czy praca przeszła **recenzję naukową** (ang. *peer review* – krytyczną weryfikację przez niezależnych ekspertów przed drukiem w czasopiśmie takim jak *Nature*, *Science*, *Physical Review Letters* czy *Astronomy & Astrophysics*), czy jest dopiero niezweryfikowanym szkicem (preprintem).'
+  - icon: 🚨
+    title: '2. Odróżniaj wynik wstępny od rewolucji'
+    text: 'Pojedynczy nieoczekiwany pomiar rzadko natychmiast „obala” teorię potwierdzoną tysiącami wcześniejszych doświadczeń. Uczciwi dziennikarze piszą: „nowe obserwacje stawiają pytanie” lub „zespół proponuje hipotezę”, a nie „podręczniki do kosza!”.'
+  - icon: 📊
+    title: '3. Zwróć uwagę na niepewności i zastrzeżenia'
+    text: 'W prawdziwej nauce każdy wynik ma przedział niepewności pomiarowej. Jeśli artykuł w ogóle nie wspomina o ograniczeniach metody ani możliwych błędach systematycznych, zachowaj dużą ostrożność.'
+  - icon: 🗣️
+    title: '4. Szukaj komentarza niezależnych fizyków'
+    text: 'Dobra redakcja prosi o opinię badaczy spoza zespołu autorów. Cytat osoby, która nie uczestniczyła w odkryciu i spokojnie wskazuje, co jeszcze trzeba potwierdzić, to znak wysokiej jakości dziennikarstwa.'
+  - icon: 🔍
+    title: '5. Porównaj z wiarygodnymi serwisami naukowymi'
+    text: 'Jeśli jakaś wiadomość naprawdę wywróciła fizykę do góry nogami, w ciągu kilku godzin opiszą ją oficjalne portale instytucji badawczych (np. NASA, ESA, CERN, Obserwatorium ESO) oraz cenione czasopisma popularnonaukowe.'
+done: Potrafię weryfikować doniesienia naukowe w mediach
+```
+
+## Scenariusz debaty klasowej: miliardy na teleskopy czy na problemy na Ziemi?
+
+Współczesne obserwatoria (takie jak Kosmiczny Teleskop Jamesa Webba czy podziemne detektory ciemnej materii) kosztują miliardy euro. Czy warto je budować? Przygotujcie krótką, uporządkowaną debatę klasową (15 minut):
+
+- **Teza debaty**: *Państwa powinny dalej zwiększać nakłady na badania podstawowe w fizyce i astronomii (ciemna materia, zderzacze cząstek, teleskopy kosmiczne), nawet jeśli nie przynoszą one natychmiastowego zysku.*
+- **Podział ról**: zespół **ZA** (3–4 osoby), zespół **PRZECIW** (3–4 osoby), moderator pilnujący czasu oraz reszta klasy w roli publiczności i sędziów oceniających jakość dowodów (a nie głośność głosu!).
+- **Wskazówka merytoryczna**: w argumentacji ZA warto przypomnieć, jak badania czysto poznawcze nieoczekiwanie zmieniły codzienność (np. sieć WWW stworzona przez fizyków w CERN, obrazowanie rezonansem magnetycznym MRI wywodzące się z fizyki jądrowej, GPS korzystający z teorii Einsteina, technologia Wi-Fi wywodząca się z analizy sygnałów w radioastronomii czy ultraczułe matryce cyfrowe udoskonalone na potrzeby teleskopów). W argumentacji PRZECIW można rozważyć koszty alternatywne (finansowanie medycyny, edukacji, transformacji energetycznej) oraz pytanie o priorytety i współpracę międzynarodową.
+
+## Słowniczek fizyka: polski, angielski i kluczowe terminy
+
+| Pojęcie po polsku | Po angielsku | Znaczenie fizyczne / symbol |
+| :--- | :--- | :--- |
+| Prędkość orbitalna i promień | *Orbital velocity*, *Radius* | $v = \sqrt{\frac{GM}{r}}$ ($v$ – *velocity*, $r$ – *radius*, $G$ – *gravitational constant*, $M$ – *Mass*) |
+| Ciemna materia | *Dark matter* | ok. $27\%$ Wszechświata; działa grawitacyjnie, nie oddziałuje ze światłem |
+| Krzywa rotacji galaktyki | *Galaxy rotation curve* | wykres prędkości gwiazd $v(r)$ w funkcji odległości od środka galaktyki |
+| Ciemna energia | *Dark energy* | ok. $68\%$ Wszechświata; odpowiada za przyspieszające rozszerzanie kosmosu |
+| Supernowa typu Ia | *Type Ia supernova* | kosmiczna „świeca standardowa” (*standard candle*) do pomiaru wielkich odległości |
+| Grawitacja kwantowa | *Quantum gravity* | poszukiwana teoria łącząca ogólną teorię względności i mechanikę kwantową |
+| Antymateria | *Antimatter* | materia z antycząstek o przeciwnych ładunkach (np. pozyton $e^+$) |
+| Recenzja naukowa | *Peer review* | niezależna kontrola jakości pracy naukowej przed publikacją |
+
+## Zadania z rozwiązaniem
+
+```reveal
+title: 'Zadanie 1: Rachunek Very Rubin – ile masy brakuje w galaktyce?'
+prompt: 'Gwiazda krąży wokół centrum galaktyki spiralnej w odległości $r_1 = 10\,000$ lat świetlnych z prędkością $v_1 = 220\text{ km/s}$. Gdyby cała masa galaktyki $M_1$ znajdowała się wewnątrz tej orbity (bez żadnej dodatkowej ciemnej materii na zewnątrz), z wzoru $v = \sqrt{\frac{GM}{r}}$ wynikałoby, że prędkość maleje odwrotnie proporcjonalnie do $\sqrt{r}$. Oblicz: (a) jaką prędkość $v_2$ miałaby wtedy gwiazda leżąca cztery razy dalej ($r_2 = 40\,000$ lat świetlnych), (b) ile razy większa musi być rzeczywista masa $M_2$ wewnątrz promienia $r_2$, skoro obserwacje pokazują, że tam również gwiazdy pędzą z prędkością $220\text{ km/s}$?'
+hint: 'W podpunkcie (a) zauważ, że zwiększenie $r$ czterokrotnie zwiększa mianownik pod pierwiastkiem $4$ razy, a $\sqrt{4} = 2$. W podpunkcie (b) przekształć wzór do postaci $M = \frac{v^2 r}{G}$.'
+answer: |
+  **(a) Przewidywanie bez ciemnej materii**:
+  Ponieważ $r_2 = 4 r_1$ i zakładamy stałą masę $M_1$:
+  $v_2 = \sqrt{\frac{GM_1}{4 r_1}} = \frac{1}{2}\sqrt{\frac{GM_1}{r_1}} = \frac{v_1}{2} = \frac{220\text{ km/s}}{2} = 110\text{ km/s}$.
+  Bez dodatkowej masy gwiazdy na obrzeżach powinny krążyć dwukrotnie wolniej!
+
+  **(b) Masa wynikająca z płaskiej krzywej rotacji**:
+  Z zależności $v^2 = \frac{GM}{r}$ wyznaczamy masę: $M = \frac{v^2 r}{G}$.
+  Skoro dla $r_2 = 4 r_1$ prędkość nadal wynosi $v_2 = v_1 = 220\text{ km/s}$, to:
+  $M_2 = \frac{v_1^2 \cdot (4 r_1)}{G} = 4 \cdot \frac{v_1^2 r_1}{G} = 4 M_1$.
+  Wewnątrz większej orbity musi kryć się aż **cztery razy więcej masy** niż w całym jasnym centrum – mimo że w teleskopach widać tam tylko nieliczne gwiazdy!
+```
+
+```reveal
+title: 'Zadanie 2: Audyt clickbaitowego nagłówka z mediów społecznościowych'
+prompt: 'Trafiasz w sieci na popularny wpis o tytule: „SENSACJA! Jedno zdjęcie z teleskopu DOWODZI, że Wielki Wybuch to oszustwo! Fizycy ukrywają prawdę!”. W treści nie ma linku do żadnego artykułu naukowego, autor powołuje się na „anonimowego profesora”, a zamiast danych pokazuje grafikę wygenerowaną przez AI. Wskaż trzy konkretne czerwone flagi i wyjaśnij, jak zweryfikować tę wiadomość.'
+hint: 'Sięgnij po pięć kroków detektywa nauki: źródło pierwotne, język emocji kontra ostrożność naukowa, niezależne potwierdzenie.'
+answer: |
+  **Trzy wyraźne czerwone flagi:**
+  1. **Sensacyjny, spiskowy język** („SENSACJA!”, „oszustwo”, „ukrywają prawdę”) zamiast spokojnego opisu hipotezy – w nauce odkrycie błędu w powszechnej teorii przynosi sławę i Nagrodę Nobla, więc fizycy nie mają powodu, by cokolwiek ukrywać.
+  2. **Brak źródła pierwotnego i recenzowanej publikacji** – „anonimowy profesor” i brak linku do czasopisma uniemożliwiają sprawdzenie danych oraz metody pomiaru.
+  3. **Brak danych i zastąpienie ich grafiką AI** – prawdziwe odkrycia astronomiczne opierają się na publicznie dostępnych katalogach pomiarów i widmach.
+
+  **Jak to zweryfikować:** poszukaj informacji o tym odkryciu na oficjalnych stronach NASA, ESA, ESO albo w recenzowanych czasopismach naukowych (zawsze sprawdzając, czy praca przeszła już *peer review*, a nie jest tylko niezweryfikowanym szkicem) i zobacz, co naprawdę zmierzono oraz jak komentują to niezależni astronomowie.
+```
+
+```match
+title: Połącz wielką zagadkę współczesnej fizyki z jej główną wskazówką
+task: Dopasuj nazwę problemu do odpowiadającej mu obserwacji lub trudności teoretycznej.
+pairs:
+  - { left: 'Ciemna materia (*dark matter*)', right: 'Gwiazdy na obrzeżach galaktyk krążą znacznie szybciej, niż pozwalałaby na to grawitacja widzialnej materii' }
+  - { left: 'Ciemna energia (*dark energy*)', right: 'Obserwacje odległych supernowych typu Ia wykazały, że rozszerzanie Wszechświata przyspiesza' }
+  - { left: 'Grawitacja kwantowa (*quantum gravity*)', right: 'Ogólna teoria względności i mechanika kwantowa dają nieskończoności przy próbie opisu wnętrza czarnej dziury' }
+  - { left: 'Asymetria materia–antymateria', right: 'W dzisiejszym kosmosie dominuje zwykła materia, mimo że po Wielkim Wybuchu oba rodzaje powinny się wzajemnie unicestwić' }
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź swoją wiedzę o granicach współczesnej fizyki
+questions:
+  - question: 'Dlaczego pomiary krzywych rotacji galaktyk wykonane przez Verę Rubin stały się jednym z najsilniejszych argumentów za istnieniem ciemnej materii?'
+    options:
+      - text: 'Ponieważ zewnętrzne gwiazdy w galaktykach krążą znacznie szybciej, niż wynikałoby z przyciągania samej świecącej materii, więc musi je spajać dodatkowa, niewidzialna masa.'
+        correct: true
+      - text: 'Ponieważ Vera Rubin sfotografowała czarne cząstki ciemnej materii bezpośrednio przez zwykły teleskop optyczny.'
+        feedback: 'Ciemna materia nie emituje ani nie pochłania światła – jej istnienie wnioskujemy pośrednio z oddziaływań grawitacyjnych.'
+      - text: 'Ponieważ wykazała, że w galaktykach nie działa prawo grawitacji.'
+        feedback: 'Wręcz przeciwnie – zakładając, że prawo grawitacji działa, z prędkości gwiazd wylicza się brakującą masę.'
+  - question: 'Co zaskakującego ujawniły w 1998 roku obserwacje bardzo odległych supernowych typu Ia?'
+    options:
+      - text: 'Że rozszerzanie Wszechświata nie zwalnia pod wpływem grawitacji, lecz przyspiesza, co doprowadziło do hipotezy ciemnej energii.'
+        correct: true
+      - text: 'Że Wszechświat przestał się rozszerzać i zaczął się kurczyć.'
+        feedback: 'Obserwacje pokazały dokładnie odwrotny efekt: tempo rozszerzania w ostatnich miliardach lat rośnie.'
+      - text: 'Że zwykła materia atomowa stanowi ponad 95% masy Wszechświata.'
+        feedback: 'Zwykła materia atomowa stanowi zaledwie około 5% budżetu masy i energii Wszechświata.'
+  - question: 'W jakich ekstremalnych warunkach współczesna fizyka potrzebuje jeszcze nieodkrytej teorii grawitacji kwantowej?'
+    options:
+      - text: 'Tam, gdzie jednocześnie panuje gigantyczna grawitacja i skala mikroskopijna, np. w centrum czarnej dziury lub tuż po Wielkim Wybuchu.'
+        correct: true
+      - text: 'Przy obliczaniu lotu piłki nożnej i ruchu samochodów na autostradzie.'
+        feedback: 'Do zjawisk codziennych z gigantycznym zapasem dokładności wystarcza mechanika klasyczna Newtona.'
+      - text: 'Wyłącznie przy obliczaniu oporu elektrycznego w domowej żarówce.'
+        feedback: 'Obwody elektryczne opisuje elektromagnetyzm i mechanika kwantowa bez potrzeby kwantowania grawitacji.'
+  - question: 'Która z poniższych cech najlepiej świadczy o tym, że artykuł popularnonaukowy w internecie jest wiarygodny?'
+    options:
+      - text: 'Podaje link do recenzowanej publikacji naukowej, cytuje komentarz niezależnych badaczy i otwarcie informuje o niepewnościach wyników.'
+        correct: true
+      - text: 'Ma krzykliwy tytuł z wieloma wykrzyknikami oraz obiecuje, że jedno zdjęcie obaliło całą fizykę XX wieku.'
+        feedback: 'Krzykliwy, sensacyjny ton bez źródeł to klasyczny sygnał clickbaitu, a nie rzetelnego dziennikarstwa naukowego.'
+      - text: 'Został udostępniony tysiąc razy w mediach społecznościowych i zawiera efektowne ilustracje.'
+        feedback: 'Popularność w sieci i atrakcyjna grafika nie mają żadnego związku z naukową prawdziwością tezy.'
+```
+
+## Podsumowanie
+
+- Zwykła materia atomowa stanowi tylko około **$5\%$** budżetu masy i energii Wszechświata; resztę tworzą **ciemna materia** (ok. $27\%$) i **ciemna energia** (ok. $68\%$).
+- O istnieniu **ciemnej materii** (*dark matter*) świadczą płaskie krzywe rotacji galaktyk (odkrycie Very Rubin) oraz silne soczewkowanie grawitacyjne w gromadach galaktyk.
+- O istnieniu **ciemnej energii** (*dark energy*) świadczą obserwacje odległych supernowych typu Ia, które pokazały, że rozszerzanie Wszechświata **przyspiesza**.
+- Jednym z największych celów fizyki teoretycznej jest **grawitacja kwantowa** (*quantum gravity*), łącząca ogólną teorię względności z mechaniką kwantową, oraz wyjaśnienie nadwyżki materii nad antymaterią.
+- Krytyczny odbiorca informacji naukowych zawsze sprawdza źródło pierwotne, status **recenzji naukowej** (*peer review*), skalę niepewności oraz opinie niezależnych specjalistów.

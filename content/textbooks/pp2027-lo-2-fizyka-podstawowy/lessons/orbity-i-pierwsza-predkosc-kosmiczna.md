@@ -1,0 +1,243 @@
+---
+title: "Jak satelita spada i nigdy nie trafia w Ziemię? Prędkość orbitalna"
+requirements: ["IX.3"]
+minutes: 45
+status: szkic
+goals:
+  - wyjaśnisz za pomocą eksperymentu myślowego z armatą Newtona, dlaczego satelita na orbicie nieustannie spada, a mimo to nie uderza w Ziemię,
+  - wyprowadzisz wzór na prędkość orbitalną i pierwszą prędkość kosmiczną, traktując siłę grawitacji jako siłę dośrodkową,
+  - poprawnie zastosujesz związek $r = R + h$ w obliczeniach prędkości i okresu obiegu satelity,
+  - porównasz właściwości niskiej orbity okołoziemskiej (LEO) oraz orbity geostacjonarnej (GEO).
+keywords: [prędkość orbitalna, pierwsza prędkość kosmiczna, siła dośrodkowa, armata Newtona, promień orbity, orbita LEO, orbita geostacjonarna]
+---
+
+## Armata Newtona: sztuka spadania i pudłowania w planetę
+
+Jeśli rzucisz kamień poziomo przed siebie, zakreśli on łuk i spadnie kilka metrów dalej. Jeśli rzucisz go mocniej, poleci dalej, zanim dotknie trawy. W 1687 roku Izaak Newton zaproponował słynny eksperyment myślowy, który genialnie wyjaśnia cały sekret lotów kosmicznych: **armatę Newtona** (*Newton's cannonball*).
+
+Wyobraź sobie niewyobrażalnie wysoką górę, której szczyt wystaje ponad całą ziemską atmosferę (żeby powietrze nie hamowało pocisku). Na tym szczycie stoi potężna armata wycelowana dokładnie **poziomo**, równolegle do powierzchni Ziemi. Strzelamy z niej coraz szybciej:
+
+- **Strzał A (zbyt wolny):** kula leci kilkaset kilometrów, grawitacja zagina jej tor i kula spada na Ziemię.
+- **Strzał B (szybszy):** kula przelatuje pół kontynentu, ale wciąż uderza w powierzchnię.
+- **Strzał C (w sam raz – prędkość orbitalna!):** kula leci w bok tak obłędnie szybko, że zanim grawitacja ściągnie ją w dół, **zakrzywiona powierzchnia Ziemi ucieka spod niej dokładnie tak samo szybko**!
+
+**Co tu się TAK NAPRAWDĘ dzieje liczbowo?** Ziemia jest kulą o promieniu $R_Z \approx 6370\text{ km}$. Z geometrii koła wynika zadziwiający fakt: na każdych **$8\text{ kilometrach}$** w poziomie powierzchnia Ziemi opada (zakrzywia się w dół) o około **$5\text{ metrów}$**. A jak daleko spada w dół dowolne ciało w ciągu pierwszej sekundy swobodnego spadku przy Ziemi? Ze wzoru $s = \frac{1}{2}gt^2 = \frac{1}{2} \cdot 9{,}81 \cdot 1^2 \approx 4{,}9\text{ m}$ – również niemal dokładnie **$5\text{ metrów}$**!
+
+Teraz połącz te dwie liczby! Jeżeli wystrzelisz satelitę poziomo z prędkością około **$7{,}9\text{ km/s}$** (prawie $8\text{ km}$ w jedną sekundę!), to w pierwszej sekundzie grawitacja ściągnie go w dół o $4{,}9\text{ m}$ – ale dokładnie w tej samej sekundzie krzywizna Ziemi „odsunie” grunt pod nim o te same $4{,}9\text{ m}$! Po sekundzie satelita nadal znajduje się na dokładnie tej samej wysokości i wciąż leci równolegle do powierzchni. W kolejnej sekundzie znów spada o $4{,}9\text{ m}$ i znów nie trafia w planetę. **Satelita na orbicie kołowej to po prostu obiekt, który nieustannie spada na Ziemię i za każdym razem w nią nie trafia!**
+
+```text
+Eksperyment myslowy z armata Newtona:
+
+               [ARMATA] ====> A (za wolno: spada blisko)
+              /  |  \  =====> B (szybciej: spada dalej)
+             /   |   \ =====> C (ok. 7,9 km/s: orbita kolowa!)
+            |  (   )  |   . '
+            | (ZIEMIA)| .'    C stale spada ku srodkowi, ale krzywizna
+            |  (   )  |/      Ziemi rownie szybko "ucieka" pod nim!
+             \       /
+              '-----'
+```
+
+## Grawitacja w roli siły dośrodkowej: wyprowadzamy prędkość orbitalną
+
+Wiesz już z mechaniki, że ciało poruszające się po okręgu o promieniu $r$ ze stałą wartością prędkości $v$ nieustannie zmienia kierunek swojego ruchu – ma więc przyspieszenie dośrodkowe $a_d = \frac{v^2}{r}$. Aby je wywołać, na ciało musi działać **siła dośrodkowa** (*centripetal force*) skierowana zawsze do środka okręgu:
+
+$$
+F_d = \frac{m \cdot v^2}{r}
+$$
+
+Pamiętaj najważniejszą zasadę z dynamiki: siła dośrodkowa to nie żaden nowy rodzaj oddziaływania, lecz **rola**, którą pełni jakaś konkretna siła (na zakręcie drogi jest nią tarcie, na karuzeli napięcie łańcucha). Co trzyma satelitę na orbicie w pustce kosmosu? Żadnych linek ani szyn tam nie ma! Rolę siły dośrodkowej pełni w całości **siła grawitacji** między planetą a satelitą!
+
+Zanim zapiszemy równanie, sprawdź polsko-angielskie pochodzenie symboli w tej lekcji:
+
+| wielkość fizyczna | nazwa angielska | symbol | źródło symbolu | jednostka SI |
+|---|---|---|---|---|
+| prędkość orbitalna | *orbital velocity* | $v$ | *Velocity* (prędkość) | $\text{m/s}$ (lub $\text{km/s}$) |
+| pierwsza prędkość kosmiczna | *first cosmic velocity* | $v_I$ | prędkość orbity tuż nad powierzchnią | $\text{m/s}$ (lub $\text{km/s}$) |
+| siła dośrodkowa | *centripetal force* | $F_d$ (lub $F_c$) | *Force* + *centripetal* (dążąca do środka) | $\text{N}$ |
+| promień orbity | *orbital radius* | $r$ | *Radius* – odległość od środka planety! | $\text{m}$ |
+| promień planety | *planetary radius* | $R$ | *Radius* – od środka do powierzchni | $\text{m}$ |
+| wysokość nad powierzchnią | *altitude / height* | $h$ | *Height* (wysokość ponad gruntem) | $\text{m}$ |
+| okres obiegu | *orbital period* | $T$ | *Time* (czas jednego pełnego okrążenia) | $\text{s}$ |
+
+Wyprowadźmy teraz wzór na prędkość orbitalną w czterech prostych krokach!
+
+```steps
+title: Wyprowadzenie prędkości orbitalnej satelity
+steps:
+  - icon: 🎯
+    title: 'Przyrównujemy siłę dośrodkową do siły grawitacji'
+    text: 'Skoro siła grawitacji planety o masie $M$ pełni rolę siły dośrodkowej dla satelity o masie $m$ na orbicie kołowej o promieniu $r$, zapisujemy $F_d = F_g$, czyli $\frac{m \cdot v^2}{r} = G \frac{M \cdot m}{r^2}$.'
+  - icon: ✂️
+    title: 'Skracamy masę satelity $m$ po obu stronach'
+    text: 'Dzielimy obie strony przez $m$: $\frac{v^2}{r} = G \frac{M}{r^2}$. Zatrzymaj się na sekundę nad tym wynikiem! **Prędkość orbitalna w ogóle nie zależy od masy satelity!** Ważąca ponad $400\text{ ton}$ Międzynarodowa Stacja Kosmiczna i upuszczona przez astronautę $10$-gramowa śrubka potrzebują dokładnie tej samej prędkości, by krążyć po tej samej orbicie.'
+  - icon: ✖️
+    title: 'Mnożymy obie strony przez $r$'
+    text: 'Jedno $r$ w mianowniku po prawej stronie się skraca i dostajemy $v^2 = \frac{G \cdot M}{r}$.'
+  - icon: ✅
+    title: 'Wyciągamy pierwiastek kwadratowy'
+    text: 'Otrzymujemy końcowy wzór na **prędkość orbitalną**: $v = \sqrt{\frac{G \cdot M}{r}}$. Zauważ zaskakujący wniosek: $r$ stoi w mianowniku! Oznacza to, że **im wyżej nad planetą krąży satelita, tym WOLNIEJ musi lecieć**!'
+done: Rozumiem wyprowadzenie i jego zaskakujące wnioski!
+```
+
+Zapiszmy ten fundamentalny wzór osobno:
+
+$$
+v = \sqrt{\frac{G \cdot M}{r}}
+$$
+
+Dlaczego wyżej oznacza wolniej? Im dalej satelita znajduje się od środka planety, tym słabsze jest przyciąganie grawitacyjne ($F_g \propto \frac{1}{r^2}$). Gdyby na wysokiej orbicie satelita pędził tak szybko jak tuż nad Ziemią, słabsza grawitacja nie zdołałaby zakrzywić jego toru w okrąg i satelita odleciałby w głąb kosmosu! Dlatego Księżyc (odległy o $384\,000\text{ km}$) porusza się z prędkością zaledwie ok. $1\text{ km/s}$, podczas gdy satelity tuż nad Ziemią pędzą prawie $8\text{ km/s}$!
+
+## Pierwsza prędkość kosmiczna i największa pułapka w zadaniach
+
+A jaka jest największa możliwa prędkość orbity kołowej wokół danej planety? Taka, kiedy satelita leci niemal przy samej jej powierzchni ($h \approx 0$, więc $r = R$), przy założeniu, że pomijamy opór atmosfery. Nazywamy ją **pierwszą prędkością kosmiczną**.
+
+```callout
+kind: definicja
+title: Pierwsza prędkość kosmiczna (*first cosmic velocity*, $v_I$)
+text: 'Minimalna prędkość, jaką należy nadać ciału poziomo tuż przy powierzchni planety (z pominięciem oporu powietrza), aby weszło na orbitę kołową wokół tej planety ($r = R$). Wyraża się wzorem $v_I = \sqrt{\frac{GM}{R}}$, a ponieważ na powierzchni planety $g = \frac{GM}{R^2}$ (czyli $\frac{GM}{R} = gR$), można ją również bardzo wygodnie policzyć jako $v_I = \sqrt{g \cdot R}$.'
+```
+
+Policzmy pierwszą prędkość kosmiczną dla Ziemi ($g_Z \approx 9{,}81\text{ m/s}^2$, $R_Z \approx 6{,}37 \cdot 10^6\text{ m}$):
+
+$$
+v_I = \sqrt{g_Z \cdot R_Z} = \sqrt{9{,}81\ \frac{\text{m}}{\text{s}^2} \cdot 6{,}37 \cdot 10^6\text{ m}} \approx \sqrt{6{,}249 \cdot 10^7\ \frac{\text{m}^2}{\text{s}^2}} \approx 7905\ \frac{\text{m}}{\text{s}} \approx 7{,}9\ \frac{\text{km}}{\text{s}}
+$$
+
+$7{,}9\text{ km/s}$ to aż około **$28\,400\text{ km/h}$** – ponad dwudziestokrotność prędkości dźwięku! Żaden zwykły samolot nie zbliża się nawet do jednej dziesiątej tej prędkości; dlatego wyniesienie satelity na orbitę wymaga potężnych wielostopniowych rakiet.
+
+```callout
+kind: uwaga
+title: 'Najczęstsza pułapka rachunkowa: $r = R + h$!'
+text: 'W treści zadań prawie zawsze podana jest **wysokość $h$ nad powierzchnią planety** (np. $400\text{ km}$), a NIE promień orbity $r$. Promień orbity we wzorach $v = \sqrt{\frac{GM}{r}}$ oraz $T = \frac{2\pi r}{v}$ mierzymy ZAWSZE od **środka planety**! Zanim podstawisz cokolwiek do wzoru, dodaj promień planety: $r = R + h$ i zamień kilometry na metry!'
+```
+
+```callout
+kind: ciekawostka
+title: A co, jeśli wystrzelimy rakietę jeszcze szybciej?
+text: 'Jeśli na powierzchni Ziemi rozpędzimy sondę szybciej niż $7{,}9\text{ km/s}$, jej orbita rozciągnie się w coraz dłuższą elipsę. Gdy osiągnie **drugą prędkość kosmiczną** (*escape velocity*, $v_{II} = \sqrt{2} \cdot v_I \approx 11{,}2\text{ km/s}$ dla Ziemi), nie zawróci już ku Ziemi – ucieknie z ziemskiej studni grawitacyjnej na zawsze, jak sondy wysyłane w stronę Marsa czy Jowisza!'
+```
+
+## Nie każda orbita jest taka sama: LEO kontra orbita geostacjonarna
+
+Dziś wokół Ziemi krążą tysiące satelitów. Inżynierowie dobierają ich wysokość $h$ zależnie od tego, jaką pracę mają wykonywać – bo wysokość jednocześnie narzuca prędkość $v$ i okres obiegu $T = \frac{2\pi r}{v}$!
+
+| typ orbity | angielska nazwa | wysokość $h$ nad Ziemią | prędkość $v$ | czas jednego obiegu $T$ | główne zastosowania i przykłady |
+|---|---|---|---|---|---|
+| **niska orbita (LEO)** | *Low Earth Orbit* | ok. $200\text{–}2000\text{ km}$ | ok. $6{,}9\text{–}7{,}8\text{ km/s}$ | ok. $88\text{–}127\text{ min}$ | Międzynarodowa Stacja Kosmiczna ISS ($h \approx 400\text{ km}$), Teleskop Hubble'a, satelity fotografujące Ziemię, konstelacje internetowe Starlink ($h \approx 550\text{ km}$) |
+| **średnia orbita (MEO)** | *Medium Earth Orbit* | ok. $2000\text{–}35\,000\text{ km}$ | ok. $3{,}1\text{–}6{,}9\text{ km/s}$ | ok. $2\text{–}24\text{ h}$ | satelity nawigacyjne GPS ($h \approx 20\,200\text{ km}$, $T \approx 12\text{ h}$) oraz europejski system Galileo ($h \approx 23\,200\text{ km}$) |
+| **orbita geostacjonarna (GEO)** | *Geostationary Orbit* | ok. $35\,800\text{ km}$ ($35\,786\text{ km}$ nad równikiem!) | ok. $3{,}07\text{ km/s}$ | dokładnie $23\text{ h } 56\text{ min}$ (doba gwiazdowa) | satelity telewizyjne i meteorologiczne (np. Meteosat) – „wiszą” stale nad tym samym punktem równika |
+
+**Dlaczego orbita geostacjonarna (*geostationary orbit*) jest tak wyjątkowa?**
+Jeżeli umieścimy satelitę dokładnie nad **równikiem**, w kierunku zgodnym z obrotem Ziemi (z zachodu na wschód), na ściśle określonej wysokości $h \approx 35\,786\text{ km}$ (czyli $r \approx 42\,164\text{ km}$), to jego okres obiegu wyniesie dokładnie tyle, ile trwa jeden pełny obrót Ziemi wokół własnej osi (ok. $23\text{ h } 56\text{ min}$ – tyle trwa **doba gwiazdowa**; doba słoneczna trwa $24\text{ h}$, bo Ziemia dodatkowo przesuwa się po orbicie wokół Słońca). Z perspektywy obserwatora na Ziemi satelita „stoi” w jednym, niezmiennym punkcie nieba przez całą dobę! Właśnie dlatego talerz anteny telewizji satelitarnej na balkonie przykręca się raz na sztywno – nie musi śledzić uciekającego satelity.
+
+Dlaczego w takim razie nie wrzucimy wszystkich satelitów (w tym internetu) na orbitę geostacjonarną? Bo $35\,800\text{ km}$ to strasznie daleko! Sygnał radiowy lecący w górę i z powrotem przebywa ponad $71\,000\text{ km}$, co wprowadza odczuwalne opóźnienie (ponad ćwierć sekundy – zabójcze dla rozmów wideo i gier), a zdjęcia z tej odległości nie mają dużej ostrości. Stąd pomysł na satelity na niskiej orbicie **LEO** (jak Starlink): są ponad $60\text{ razy}$ bliżej, mają minimalne opóźnienia, ale pędzą tak szybko, że przelatują nad horyzontem w kilka minut – trzeba ich więc wysłać tysiące, by jeden przekazywał pałeczkę następnemu!
+
+## Przykład rozwiązany: jak szybko pędzi Międzynarodowa Stacja Kosmiczna?
+
+Międzynarodowa Stacja Kosmiczna (ISS) krąży wokół Ziemi na średniej wysokości $h = 400\text{ km}$. Obliczmy jej prędkość orbitalną $v$ oraz czas jednego pełnego okrążenia Ziemi $T$.
+Dane: $G = 6{,}67 \cdot 10^{-11}\ \frac{\text{N}\cdot\text{m}^2}{\text{kg}^2}$, $M_Z = 5{,}97 \cdot 10^{24}\text{ kg}$, $R_Z = 6370\text{ km}$.
+
+1. **Najpierw promień orbity $r$ w metrach (pamiętamy o pułapce!):**
+   $$
+   r = R_Z + h = 6370\text{ km} + 400\text{ km} = 6770\text{ km} = 6{,}77 \cdot 10^6\text{ m}
+   $$
+2. **Prędkość orbitalna:**
+   $$
+   v = \sqrt{\frac{G \cdot M_Z}{r}} = \sqrt{\frac{6{,}67 \cdot 10^{-11} \cdot 5{,}97 \cdot 10^{24}}{6{,}77 \cdot 10^6}} \approx \sqrt{5{,}882 \cdot 10^7}\ \frac{\text{m}}{\text{s}} \approx 7669\ \frac{\text{m}}{\text{s}} \approx 7{,}67\ \frac{\text{km}}{\text{s}}
+   $$
+3. **Okres jednego pełnego obiegu (obwód koła $2\pi r$ dzielony przez prędkość $v$):**
+   $$
+   T = \frac{2\pi r}{v} \approx \frac{2 \cdot 3{,}1416 \cdot 6{,}77 \cdot 10^6\text{ m}}{7669\text{ m/s}} \approx 5547\text{ s} \approx 92{,}4\text{ min}
+   $$
+
+Jedno pełne okrążenie Ziemi zajmuje stacji ISS zaledwie półtorej godziny! W ciągu jednej ziemskiej doby astronauci na pokładzie widzą aż **15–16 wschodów i zachodów Słońca**!
+
+## Zadania z rozwiązaniem
+
+```reveal
+title: 'Zadanie 1: Satelita na wysokości równej promieniowi Ziemi'
+prompt: 'Satelita naukowy krąży po orbicie kołowej na wysokości $h = R_Z$ nad powierzchnią Ziemi. Wiedząc, że pierwsza prędkość kosmiczna dla Ziemi wynosi $v_I \approx 7{,}91\text{ km/s}$, oblicz prędkość orbitalną tego satelity bez używania masy Ziemi i stałej $G$.'
+hint: 'Wyznacz promień orbity $r = R_Z + h$ i podstaw go do wzoru $v = \sqrt{\frac{GM_Z}{r}}$, a potem wyłącz $\sqrt{\frac{GM_Z}{R_Z}} = v_I$.'
+answer: 'Promień orbity satelity wynosi $r = R_Z + h = R_Z + R_Z = 2R_Z$. Podstawiamy do wzoru na prędkość orbitalną: $v = \sqrt{\frac{GM_Z}{2R_Z}} = \frac{1}{\sqrt{2}} \cdot \sqrt{\frac{GM_Z}{R_Z}} = \frac{v_I}{\sqrt{2}}$. Obliczamy liczbowo: $v \approx \frac{7{,}91\text{ km/s}}{1{,}414} \approx 5{,}59\text{ km/s}$. Na tej wysokości satelita porusza się o ok. $29\%$ wolniej niż tuż przy powierzchni!'
+```
+
+```reveal
+title: 'Zadanie 2: Pierwsza prędkość kosmiczna na Księżycu'
+prompt: 'Przyspieszenie grawitacyjne na powierzchni Księżyca wynosi $g_K \approx 1{,}62\text{ m/s}^2$, a jego promień to $R_K \approx 1{,}74 \cdot 10^6\text{ m}$. Oblicz pierwszą prędkość kosmiczną dla Księżyca i wyjaśnij, dlaczego lądownik misji Apollo mógł wystartować z Księżyca z powrotem na orbitę za pomocą stosunkowo niewielkiego silnika.'
+hint: 'Użyj wygodnej postaci wzoru $v_{I,K} = \sqrt{g_K \cdot R_K}$.'
+answer: 'Podstawiamy dane do wzoru $v_{I,K} = \sqrt{g_K \cdot R_K} = \sqrt{1{,}62\text{ m/s}^2 \cdot 1{,}74 \cdot 10^6\text{ m}} = \sqrt{2{,}8188 \cdot 10^6\text{ m}^2/\text{s}^2} \approx 1679\text{ m/s} \approx 1{,}68\text{ km/s}$. To niemal pięć razy mniej niż na Ziemi ($7{,}9\text{ km/s}$), a do tego Księżyc nie ma atmosfery stawiającej opór! Dlatego powrót z Księżyca na orbitę wymagał wielokrotnie mniej paliwa niż start gigantycznej rakiety Saturn V z Ziemi.'
+```
+
+## Ułóż w kolejności i utrwal pojęcia
+
+```order
+task: 'Ułóż obiekty krążące wokół Ziemi od NAJMNIEJSZEJ do NAJWIĘKSZEJ prędkości orbitalnej (pamiętaj, jak prędkość zależy od wysokości!).'
+items:
+  - 'Księżyc (odległość ok. $384\,000\text{ km}$, $v \approx 1{,}0\text{ km/s}$)'
+  - 'Satelita geostacjonarny (wysokość ok. $35\,800\text{ km}$, $v \approx 3{,}1\text{ km/s}$)'
+  - 'Satelita nawigacyjny GPS (wysokość ok. $20\,200\text{ km}$, $v \approx 3{,}9\text{ km/s}$)'
+  - 'Satelita internetowy Starlink (wysokość ok. $550\text{ km}$, $v \approx 7{,}6\text{ km/s}$)'
+  - 'Międzynarodowa Stacja Kosmiczna ISS (wysokość ok. $400\text{ km}$, $v \approx 7{,}7\text{ km/s}$)'
+```
+
+```flashcards
+title: Słowniczek polsko-angielski – ruch orbitalny
+cards:
+  - { front: 'Prędkość orbitalna ($v$)', back: '*Orbital velocity*: $v = \sqrt{\frac{GM}{r}}$ – nie zależy od masy satelity i maleje wraz ze wzrostem promienia $r$' }
+  - { front: 'Pierwsza prędkość kosmiczna ($v_I$)', back: '*First cosmic velocity*: $v_I = \sqrt{\frac{GM}{R}} = \sqrt{gR}$; dla Ziemi ok. $7{,}9\text{ km/s}$' }
+  - { front: 'Druga prędkość kosmiczna ($v_{II}$)', back: '*Escape velocity*: $v_{II} = \sqrt{2}\,v_I$; dla Ziemi ok. $11{,}2\text{ km/s}$ – prędkość ucieczki od planety' }
+  - { front: 'Siła dośrodkowa ($F_d$)', back: '*Centripetal force*: $F_d = \frac{mv^2}{r}$ – na orbicie jej rolę pełni siła grawitacji' }
+  - { front: 'Niska orbita okołoziemska (LEO)', back: '*Low Earth Orbit* – wysokość $200\text{–}2000\text{ km}$, np. stacja ISS i satelity Starlink' }
+  - { front: 'Orbita geostacjonarna (GEO)', back: '*Geostationary orbit* – wysokość ok. $35\,800\text{ km}$ nad równikiem, okres równy dobie gwiazdowej ($23\text{ h } 56\text{ min}$)' }
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: 'Co utrzymuje satelitę na kołowej orbicie wokół Ziemi i nie pozwala mu odlecieć po linii prostej w przestrzeń kosmiczną?'
+    options:
+      - text: 'Siła grawitacji Ziemi, która pełni rolę siły dośrodkowej i nieustannie zakrzywia tor lotu satelity.'
+        correct: true
+      - text: 'Ciągła praca silników rakietowych satelity popychających go do przodu.'
+        feedback: 'W próżni na orbicie satelita porusza się bezwładnie i nie potrzebuje stale włączonych silników (wykonuje tylko sporadyczne korekty orbity).'
+      - text: 'Równowaga siły grawitacji i siły odśrodkowej – siła wypadkowa działająca na satelitę wynosi zero.'
+        feedback: 'Gdyby siła wypadkowa wynosiła zero, satelita z I zasady Newtona poleciałby po linii prostej! W układzie inercjalnym działa na niego niezrównoważona siła grawitacji skierowana do środka Ziemi.'
+  - question: 'Satelita A ma masę $100\text{ kg}$, a satelita B ma masę $4000\text{ kg}$. Oba krążą wokół Ziemi po kołowych orbitach na tej samej wysokości $h = 600\text{ km}$. Porównaj ich prędkości orbitalne:'
+    options:
+      - text: 'Obie prędkości są dokładnie takie same, bo masa satelity skraca się we wzorze $v = \sqrt{\frac{GM}{r}}$.'
+        correct: true
+      - text: 'Satelita B musi lecieć szybciej, bo Ziemia przyciąga go $40\text{ razy}$ mocniej.'
+        feedback: 'Ziemia przyciąga go $40\text{ razy}$ mocniej, ale satelita B potrzebuje też dokładnie $40\text{ razy}$ większej siły dośrodkowej ($F_d = \frac{mv^2}{r}$), żeby zakręcać po tym samym okręgu! Masa $m$ skraca się całkowicie.'
+      - text: 'Satelita A leci szybciej, bo jest lżejszy.'
+        feedback: 'W próżni ruch orbitalny pod wpływem samej grawitacji nie zależy od masy satelity.'
+  - question: 'Jeśli promień kołowej orbity satelity zwiększymy $4\text{ razy}$, to jego prędkość orbitalna:'
+    options:
+      - text: 'zmaleje $2\text{ razy}$.'
+        correct: true
+      - text: 'zmaleje $4\text{ razy}$.'
+        feedback: 'Promień $r$ znajduje się pod znakiem pierwiastka kwadratowego: $v = \sqrt{\frac{GM}{r}}$, a $\sqrt{4} = 2$.'
+      - text: 'wzrośnie $2\text{ razy}$.'
+        feedback: 'Im większy promień $r$, tym słabsza grawitacja i tym mniejsza prędkość orbitalna!'
+      - text: 'zmaleje $16\text{ razy}$.'
+        feedback: 'Siła grawitacji maleje $16\text{ razy}$, ale prędkość orbitalna zależy od $\frac{1}{\sqrt{r}}$, czyli maleje tylko $2\text{ razy}$.'
+  - question: 'Który warunek MUSI spełnić satelita, aby pozostać pozornie nieruchomy nad jednym punktem Ziemi (orbita geostacjonarna)?'
+    options:
+      - text: 'Musi krążyć dokładnie nad równikiem (z zachodu na wschód) na wysokości ok. $35\,800\text{ km}$, z okresem równym okresowi obrotu Ziemi.'
+        correct: true
+      - text: 'Może krążyć nad dowolnym miastem (np. bezpośrednio nad Warszawą), byle jego okres obiegu wynosił $24\text{ godziny}$.'
+        feedback: 'Środek każdej orbity musi pokrywać się ze środkiem Ziemi! Gdyby orbita przechodziła nad Warszawą ($52^\circ\text{ N}$), musiałaby też zahaczać o $52^\circ\text{ S}$ – satelita wędrowałby więc stale w górę i w dół na niebie.'
+      - text: 'Musi znajdować się tak daleko, gdzie grawitacja Ziemi jest już równa zeru.'
+        feedback: 'Na orbicie geostacjonarnej grawitacja wcale nie wynosi zero – to właśnie ona zawraca satelitę po okręgu!'
+    explanation: 'Płaszczyzna każdej orbity przechodzi przez środek Ziemi. Jedyną płaszczyzną stale pokrywającą się z ruchem punktu na powierzchni obracającej się Ziemi jest płaszczyzna równika.'
+```
+
+## Podsumowanie
+
+- **Satelita na orbicie nieustannie spada** w stronę planety, lecz porusza się poziomo tak szybko, że krzywizna planety „ucieka” pod nim w tym samym tempie (eksperyment myślowy z **armatą Newtona**).
+- Rolę **siły dośrodkowej** na orbicie kołowej pełni **siła grawitacji**: $\frac{mv^2}{r} = G\frac{Mm}{r^2}$, co daje wzór na **prędkość orbitalną** $v = \sqrt{\frac{GM}{r}}$.
+- Prędkość orbitalna **nie zależy od masy satelity** i **maleje** wraz ze wzrostem odległości $r$ od środka planety (pamiętaj zawsze: $r = R + h$!).
+- **Pierwsza prędkość kosmiczna** $v_I = \sqrt{\frac{GM}{R}} = \sqrt{gR}$ to prędkość orbitalna tuż nad powierzchnią planety – dla Ziemi wynosi około **$7{,}9\text{ km/s}$**.
+- Satelity na **niskiej orbicie (LEO)** – jak ISS czy Starlink – krążą szybko (ok. $90\text{ min}$), a satelity na **orbicie geostacjonarnej (GEO)** ok. $35\,800\text{ km}$ nad równikiem dotrzymują kroku obrotowi Ziemi i „wiszą” stale nad jednym punktem.

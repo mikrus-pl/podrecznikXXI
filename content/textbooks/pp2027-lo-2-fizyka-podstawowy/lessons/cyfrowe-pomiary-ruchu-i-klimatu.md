@@ -1,0 +1,292 @@
+---
+title: "Cyfrowe czujniki w ruchu oraz dane pogodowe i klimatyczne"
+requirements: ["S1.G1.1", "S1.G1.5", "S1.2", "S1.4"]
+minutes: 45
+status: szkic
+goals:
+  - wyjaśnisz, jak mikroskopijny akcelerometr MEMS w smartfonie mierzy przyspieszenie,
+  - zaplanujesz i przeprowadzisz serię pomiarów cyfrowym czujnikiem, obliczysz średnią i oszacujesz niepewność pomiarową,
+  - odróżnisz krótkoterminowe wahania pogody od wieloletniego trendu klimatycznego na podstawie danych pomiarowych,
+  - obliczysz średnią kroczącą z danych pogodowych i sformułujesz praktyczne wnioski dla swojej miejscowości.
+keywords: [akcelerometr MEMS, czujniki cyfrowe, niepewność pomiarowa, średnia arytmetyczna, pogoda i klimat, średnia krocząca, miejska wyspa ciepła, retencja wody]
+---
+
+## Laboratorium za miliony w Twojej kieszeni
+
+Pięćdziesiąt lat temu laboratorium zdolne mierzyć przyspieszenie sto razy na sekundę, rejestrować mikroskopijne zmiany ciśnienia powietrza i zapisywać widmo dźwięku zajmowało cały pokój i kosztowało fortunę. Dziś nosisz taki zestaw w kieszeni – we własnym smartfonie. Jednocześnie kilkoma kliknięciami masz dostęp do wieloletnich archiwów stacji meteorologicznych z całej Polski.
+
+Co łączy pomiar ruszającej windy w szkole z analizą fali upałów w Twojej gminie? W obu przypadkach dostajesz **surowy, poszarpany strumień liczb**, w którym prawdziwy sygnał fizyczny miesza się z przypadkowym szumem. W tej lekcji laboratoryjnej przećwiczysz dwie ścieżki warsztatu badawczego: **Ścieżkę A** (pomiary ruchu i otoczenia smartfonem) oraz **Ścieżkę B** (analizę lokalnych danych pogodowych i klimatycznych).
+
+## Ścieżka A: Fizyka w Twoim smartfonie
+
+Smartfon wie, kiedy obracasz ekran, na którym piętrze budynku się znajdujesz i jak głośno jest na szkolnym korytarzu, ponieważ w jego obudowie wlutowano zestaw precyzyjnych czujników fizycznych (*sensors*). Darmowe aplikacje dydaktyczne, takie jak **Phyphox** (stworzona przez fizyków z uniwersytetu w Akwizgranie), pozwalają odczytywać surowe dane z tych czujników i eksportować je do arkusza kalkulacyjnego w formacie CSV.
+
+Zanim zaczniesz pomiary, poznaj angielskie nazwy czujników oraz symbole wielkości fizycznych, które pojawiają się na wykresach w aplikacjach pomiarowych:
+
+| Czujnik (PL / EN) | Mierzona wielkość (PL / EN) | Symbol i źródło litery | Jednostka SI / praktyczna | Przykładowe badanie |
+| :--- | :--- | :--- | :--- | :--- |
+| Akcelerometr (*accelerometer*) | Przyspieszenie (*acceleration*) | $a$ (ang. *acceleration*) | $\text{m/s}^2$ | Ruszanie windy, swobodny spadek na poduszkę |
+| Barometr (*barometer*) | Ciśnienie (*pressure*) | $p$ (ang. *pressure*) | $\text{Pa}$ lub $\text{hPa}$ | Zmiana ciśnienia między parterem a 3. piętrem |
+| Mikrofon (*microphone*) | Poziom ciśnienia akustycznego (*sound level*) i częstotliwość (*frequency*) | $L$ (ang. *level*), $f$ (ang. *frequency*) | $\text{dB}$, $\text{Hz}$ | Hałas na korytarzu w czasie przerwy i lekcji |
+| Czujnik światła (*ambient light sensor*) | Natężenie oświetlenia (*illuminance*) | $E$ (od fr. *éclairement*) | $\text{lx}$ (luks) | Spadek natężenia światła z kwadratem odległości |
+| Magnetometr (*magnetometer*) | Indukcja magnetyczna (*magnetic flux density*) | $B$ (tradycyjny symbol Maxwella) | $\text{T}$ lub $\mu\text{T}$ | Pole magnetyczne Ziemi i magnesu sztabkowego |
+
+### Głębokie „dlaczego?”: jak krzemowy akcelerometr MEMS mierzy przyspieszenie?
+
+Skąd telefon bez okienka i bez GPS-u wie, że właśnie ruszasz w górę w zamkniętej windzie? Pod obudową nie ma żadnej ciężkiej kulki na stalowej sprężynie – a jednocześnie **dokładnie to tam jest**, tylko zmniejszone milion razy!
+
+Wewnątrz maleńkiego układu scalonego (mniejszego niż ziarenko ryżu) wytrawiono w monokrysztale krzemu strukturę **MEMS** (ang. *Micro-Electro-Mechanical Systems*). Na mikroskopijnych, elastycznych krzemowych „sprężynkach” wisi tam ruchoma **masa próbna** (*proof mass*) o masie rzędu ułamka mikrograma. Z jej boków wystają drobne ząbki – tworzą one grzebień wsuwający się między nieruchome ząbki przymocowane na stałe do obudowy telefonu.
+
+Co dzieje się na poziomie fizyki, gdy telefon przyspiesza?
+
+1. **Bezwładność (I zasada Newtona):** Gdy winda rusza w górę, obudowa smartfona wraz z nieruchomymi elektrodami zaczyna przyspieszać w górę. Mikroskopijna masa próbna na ułamek sekundy „chce zostać na miejscu”, więc sprężynki uginają się w dół.
+2. **Kondensator o zmiennej pojemności:** Sąsiadujące ząbki ruchome i nieruchome działają jak okładki mikroskopijnego **kondensatora** (*capacitor*). Przesunięcie masy próbnej choćby o ułamek nanometra zmniejsza odległość między jedną parą ząbków, a zwiększa między drugą.
+3. **Zamiana ruchu na liczbę:** Zmiana odległości okładek zmienia pojemność elektryczną $C$ (*capacitance*) kondensatora. Elektronika mierzy tę minimalną zmianę ładunku i napięcia, a potem przelicza ugięcie sprężynek na wartość przyspieszenia $a$ w $\text{m/s}^2$.
+
+Teraz uwaga na zagadkę, która zaskakuje każdego przy pierwszym uruchomieniu aplikacji Phyphox! Połóż smartfon płasko na nieruchomym stole i włącz odczyt akcelerometru (bez odejmowania grawitacji). Zamiast $0\text{ m/s}^2$ zobaczysz na osi pionowej $a_z \approx 9{,}81\text{ m/s}^2$. Natomiast gdy puścisz telefon swobodnie na miękką poduszkę, przez ułamek sekundy lotu wykres spadnie niemal dokładnie do **$0\text{ m/s}^2$**!
+
+Dlaczego? Spójrz na zachowanie krzemowej masy próbnej w trzech sytuacjach:
+
+```text
+  1. NA STOLE (spoczynek)       2. WINDA RUSZA W GORE        3. SWOBODNY SPADEK
+  +---------------------+       +---------------------+      +---------------------+
+  |      obudowa        |       |   obudowa (a w gore)|      |  obudowa spada (g)  |
+  |        | |          |       |        | |          |      |        | |          |
+  |        | |          |       |        | |          |      |     [  masa ]       |
+  |     [  masa ]       |       |        | |          |      |        | |          |
+  |       |   |         |       |     [  masa ]       |      |  (sprezynki luzne!) |
+  +---------------------+       +---------------------+      +---------------------+
+   Grawitacja ciagnie mase       Winda dociska jeszcze        Obudowa i masa spadaja
+   w dol, sprezynki ja           mocniej -> wieksze           razem z tym samym g ->
+   podtrzymuja (ugiecie 1g).     ugiecie sprezyn (a > g).     brak nacisku miedzy nimi!
+   Odczyt: ~9,81 m/s^2           Odczyt: np. 10,61 m/s^2      Odczyt: ~0,00 m/s^2
+```
+
+Akcelerometr w telefonie mierzy więc **przyspieszenie właściwe** – dokładnie to, co czuje Twoje ciało i co wskazuje waga łazienkowa pod stopami. W stanie swobodnego spadku zarówno obudowa telefonu, jak i krzemowa masa próbna spadają razem z przyspieszeniem $g$, więc względem siebie pozostają w spoczynku i sprężynki w ogóle się nie uginają. W trybie „Przyspieszenie liniowe” (*linear acceleration*) oprogramowanie telefonu (korzystając także z żyroskopu) odejmuje wyznaczony wektor przyspieszenia ziemskiego o wartości $9{,}81\text{ m/s}^2$, aby pokazywać samo przyspieszenie względem podłoża.
+
+## Jak zaplanować i opracować pomiar cyfrowy?
+
+Pojedyncza liczba spisana z ekranu nie jest jeszcze wynikiem naukowym. Każdy przyrząd ma ograniczoną rozdzielczość, a na wynik wpływają przypadkowe drgania ręki, opór powietrza albo moment naciśnięcia przycisku. Dlatego w fizyce zawsze wykonujesz **serię pomiarów** i wyznaczasz **niepewność pomiarową** (*measurement uncertainty*).
+
+```callout
+kind: definicja
+title: 'Średnia arytmetyczna i niepewność pomiarowa'
+text: 'Jeśli wykonasz $n$ niezależnych pomiarów tej samej wielkości ($x_1, x_2, \dots, x_n$), to najlepszym przybliżeniem wyniku jest **średnia arytmetyczna**: $\bar{x} = \frac{x_1 + x_2 + \dots + x_n}{n}$. W szkolnych laboratoriach prostym oszacowaniem rozrzutu serii jest **połowa rozstępu**: $\Delta x = \frac{x_{\max} - x_{\min}}{2}$ (o ile nie jest mniejsza od rozdzielczości przyrządu pomiarowego). Końcowy wynik zapisujesz w postaci $x = \bar{x} \pm \Delta x$ z jednostką.'
+```
+
+Przejdź krok po kroku przez schemat rzetelnego doświadczenia z czujnikiem cyfrowym – możesz go wykorzystać zarówno do badania windy, jak i pomiaru hałasu w szkole czy czasu swobodnego spadku.
+
+```steps
+title: 'Planowanie i realizacja pomiaru ze smartfonem'
+steps:
+  - icon: '🎯'
+    title: 'Krok 1: Pytanie badawcze i hipoteza'
+    text: 'Sformułuj konkretne pytanie, np.: „Jakie jest maksymalne przyspieszenie przy ruszaniu szkolnej windy w górę?” albo „O ile decybeli wzrasta poziom hałasu na korytarzu podczas przerwy względem lekcji?”. Zapisz przewidywaną odpowiedź (hipotezę).'
+  - icon: '⚙️'
+    title: 'Krok 2: Zmienne kontrolowane i bezpieczeństwo'
+    text: 'Ustal stałe warunki: połóż telefon płasko na podłodze windy (drżąca dłoń wprowadza ogromny szum!) albo przy badaniu spadku użyj grubego materaca lub dwóch poduszek i wysokości nie większej niż $1{,}2\text{ m}$. Sprawdź w ustawieniach częstotliwość próbkowania (*sampling rate*), np. $100\text{ Hz}$ (100 odczytów na sekundę).'
+  - icon: '🔁'
+    title: 'Krok 3: Seria co najmniej 5 powtórzeń'
+    text: 'Wykonaj minimum $5$ niezależnych prób w tych samych warunkach. Jednorazowy pomiar nie pozwala wykryć przypadkowego błędu (np. szturchnięcia czy przejścia innej osoby obok mikrofonu).'
+  - icon: '📊'
+    title: 'Krok 4: Eksport danych, średnia i niepewność'
+    text: 'Wyeksportuj tabelę CSV do arkusza kalkulacyjnego, odczytaj interesujące wartości z wykresu, policz średnią $\bar{x}$ oraz niepewność $\Delta x = \frac{x_{\max} - x_{\min}}{2}$. Jeśli rozrzut wyjdzie mniejszy niż działka przyrządu, za niepewność przyjmij rozdzielczość czujnika.'
+  - icon: '✍️'
+    title: 'Krok 5: Zaokrąglenie i ocena wiarygodności'
+    text: 'Zaokrąglij niepewność $\Delta x$ do 1 (maksymalnie 2) cyfr znaczących, a średnią $\bar{x}$ do **tego samego miejsca po przecinku**. Wskazuj realne źródła niepewności (np. drgania mechaniczne, opór powietrza, niedokładny pomiar wysokości linijką).'
+done: 'Masz gotowy schemat laboratorium!'
+```
+
+### Przykład rozwiązany: przyspieszenie windy
+
+Zespół uczniów położył smartfon na płaskiej podłodze windy i włączył rejestrację przyspieszenia liniowego (po odjęciu $g$) podczas pięciu przejazdów z parteru na 3. piętro. Odczytane maksymalne przyspieszenia przy ruszaniu w górę wyniosły:
+
+$$
+a_1 = 0{,}82\text{ m/s}^2,\quad a_2 = 0{,}76\text{ m/s}^2,\quad a_3 = 0{,}85\text{ m/s}^2,\quad a_4 = 0{,}79\text{ m/s}^2,\quad a_5 = 0{,}78\text{ m/s}^2
+$$
+
+1. **Obliczamy średnią arytmetyczną:**
+
+$$
+\bar{a} = \frac{0{,}82 + 0{,}76 + 0{,}85 + 0{,}79 + 0{,}78}{5}\text{ m/s}^2 = \frac{4{,}00}{5}\text{ m/s}^2 = 0{,}80\text{ m/s}^2
+$$
+
+2. **Szacujemy niepewność (połowa rozstępu):** Największa wartość to $a_{\max} = 0{,}85\text{ m/s}^2$, a najmniejsza $a_{\min} = 0{,}76\text{ m/s}^2$:
+
+$$
+\Delta a = \frac{0{,}85 - 0{,}76}{2}\text{ m/s}^2 = \frac{0{,}09}{2}\text{ m/s}^2 = 0{,}045\text{ m/s}^2 \approx 0{,}05\text{ m/s}^2
+$$
+
+3. **Zapisujemy wynik końcowy i niepewność względną:**
+
+$$
+a = (0{,}80 \pm 0{,}05)\text{ m/s}^2, \qquad \frac{\Delta a}{\bar{a}} = \frac{0{,}05}{0{,}80} = 0{,}0625 \approx 6\%
+$$
+
+Wniosek fizyczny: przyspieszenie windy podczas komfortowego rozruchu stanowi mniej niż $10\%$ przyspieszenia ziemskiego $g$, więc odczuwane przeciążenie jest łagodne (ok. $1{,}08g$).
+
+```callout
+kind: uwaga
+title: 'Pułapka „fałszywej dokładności” kalkulatora'
+text: 'Jeśli niepewność wynosi $\Delta a = 0{,}05\text{ m/s}^2$, to już druga cyfra po przecinku jest niepewna. Zapisanie wyniku jako $0{,}801428\text{ m/s}^2$ sugeruje nieistniejącą precyzję! Zawsze dopasuj liczbę miejsc po przecinku średniej do zaokrąglonej niepewności.'
+```
+
+```reveal
+title: 'Zadanie laboratoryjne 1: Wyznaczanie przyspieszenia g ze spadku swobodnego'
+prompt: 'Zespół badawczy badał swobodny spadek smartfona z wysokości $h = 1{,}20\text{ m}$ na gruby materac gimnastyczny. Z wykresu akcelerometru odczytano czas trwania stanu nieważkości (gdy odczyt spadał w okolice $0\text{ m/s}^2$) w pięciu próbach: $0{,}48\text{ s}$, $0{,}51\text{ s}$, $0{,}49\text{ s}$, $0{,}52\text{ s}$ oraz $0{,}50\text{ s}$. Oblicz: (a) średni czas spadku $\bar{t}$ i jego niepewność $\Delta t$ metodą połowy rozstępu, (b) doświadczalną wartość przyspieszenia ziemskiego ze wzoru $g = \frac{2h}{\bar{t}^2}$ i oceń, czy wynik jest wiarygodny.'
+hint: 'W ruchu jednostajnie przyspieszonym bez prędkości początkowej droga wynosi $h = \frac{1}{2}gt^2$, skąd $g = \frac{2h}{t^2}$. Najpierw zsumuj pięć czasów, podziel przez $5$, a niepewność policz jako $\frac{t_{\max} - t_{\min}}{2}$.'
+answer: |
+  **a) Średni czas spadku i niepewność:**
+  Suma pomiarów: $0{,}48 + 0{,}51 + 0{,}49 + 0{,}52 + 0{,}50 = 2{,}50\text{ s}$.
+  Średnia arytmetyczna: $\bar{t} = \frac{2{,}50\text{ s}}{5} = 0{,}50\text{ s}$.
+  Połowa rozstępu: $\Delta t = \frac{0{,}52 - 0{,}48}{2}\text{ s} = \frac{0{,}04}{2}\text{ s} = 0{,}02\text{ s}$.
+  Zapis wyniku: $t = (0{,}50 \pm 0{,}02)\text{ s}$.
+
+  **b) Wyznaczenie przyspieszenia ziemskiego $g$:**
+  $g = \frac{2h}{\bar{t}^2} = \frac{2 \cdot 1{,}20\text{ m}}{(0{,}50\text{ s})^2} = \frac{2{,}40\text{ m}}{0{,}25\text{ s}^2} = 9{,}60\text{ m/s}^2$.
+
+  **Ocena wiarygodności:** Różnica względem wartości tablicowej $9{,}81\text{ m/s}^2$ wynosi zaledwie ok. $2\%$ i mieści się w granicach niepewności pomiaru czasu (wystarczy czas krótszy o $0{,}005\text{ s}$, by otrzymać $g \approx 9{,}80\text{ m/s}^2$). Główne źródła rozbieżności to moment puszczenia telefonu z ręki, niepewność pomiaru wysokości $h$ oraz opór powietrza.
+```
+
+## Ścieżka B: Pogoda a klimat na twardych danych
+
+Przejdźmy teraz z pojedynczego pokoju na skalę całej miejscowości i dekad. W dyskusjach o zmianie klimatu niezwykle często pojawia się pozornie błyskotliwy argument: „W styczniu było u nas $-18^\circ\text{C}$, a zeszły lipiec był chłodniejszy niż dwa lata temu – gdzie tu ocieplenie?”.
+
+Aby odpowiedzieć na takie stwierdzenie nie opinią, lecz fizyką i statystyką, trzeba zrozumieć fundamentalną różnicę między **pogodą** (*weather*) a **klimatem** (*climate*).
+
+### Głębokie „dlaczego?”: fala na plaży kontra przypływ
+
+Wyobraź sobie, że stoisz nad brzegiem oceanu i mierzysz wysokość wody w jednym miejscu:
+
+- **Pogoda (*weather*)** to pojedyncze fale rozbijające się o brzeg – raz woda sięga wyżej, za chwilę cofa się o pół metra. Atmosfera jest układem chaotycznym o krótkiej pamięci (dni do tygodni): pojedyncze wyże, niże i meandry prądu strumieniowego (*jet stream*) potrafią na tydzień sprowadzić arktyczny mróz albo zwrotnikowy upał.
+- **Klimat (*climate*)** to średni poziom morza – statystyczny obraz pogody w danym miejscu uśredniony przez **co najmniej $30$ lat** (taki okres referencyjny przyjmuje Światowa Organizacja Meteorologiczna, WMO).
+- **Trend klimatyczny (*climate trend*)** to powoli podnoszący się przypływ. Nawet podczas przypływu trafiają się mniejsze fale (chłodniejsze lata), ale średni poziom wody systematycznie rośnie – bo zmienia się globalny bilans energetyczny planety wskutek wzrostu stężenia antropogenicznych gazów cieplarnianych.
+
+### Jak wydobyć trend z szumu? Średnia krocząca na danych IMGW
+
+Otwarte dane wieloletnie dla Polski znajdziesz w publicznym repozytorium **IMGW-PIB** (Instytut Meteorologii i Gospodarki Wodnej – Dane Publiczne), gdzie dla setek stacji synoptycznych i klimatologicznych zapisano dobowe i miesięczne temperatury średnie, maksymalne, sumy opadów, liczbę **dni upalnych** ($T_{\max} \ge 30^\circ\text{C}$) oraz **nocy tropikalnych** ($T_{\min} \ge 20^\circ\text{C}$).
+
+Gdy narysujesz wykres rocznych wartości z kolejnych lat, zobaczysz poszarpaną „piłę” – to szum pogodowy. Jak go wygładzić? Stosuje się **średnią kroczącą** (*moving average*, np. 5-letnią lub 10-letnią): zamiast pojedynczego roku liczysz średnią z okna kolejnych 5 lat, a potem przesuwasz to okno o rok w przód.
+
+```text
+  Temp. / dni upalne
+    ^               * (rok ekstremalny)       Legenda:
+    |         *    / \     *                  * --- *  dane roczne (szum pogodowy)
+    |    *   / \  /   \   /                   =======  srednia kroczaca (trend)
+    |   / \ /   \/     \=/=====>
+    |  *   *    =======
+    | =======
+    +-----------------------------> czas (lata)
+```
+
+Sprawdź, jak działa średnia krocząca na konkretnym przykładzie. Poniżej podano roczną liczbę dni upalnych ($T_{\max} \ge 30^\circ\text{C}$) zarejestrowaną na przykładowej stacji w Polsce środkowej w 7 kolejnych latach:
+
+| Rok | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Liczba dni upalnych | $14$ | $18$ | $10$ | $13$ | $15$ | $19$ | $23$ |
+
+Obliczmy kolejne **5-letnie średnie kroczące**:
+
+- **Okno 2018–2022:** $\frac{14 + 18 + 10 + 13 + 15}{5} = \frac{70}{5} = 14{,}0$ dnia
+- **Okno 2019–2023:** $\frac{18 + 10 + 13 + 15 + 19}{5} = \frac{75}{5} = 15{,}0$ dnia
+- **Okno 2020–2024:** $\frac{10 + 13 + 15 + 19 + 23}{5} = \frac{80}{5} = 16{,}0$ dnia
+
+Zauważ, jak działa ten filtr: choć w roku 2020 nastąpił wyraźny spadek do $10$ dni (chłodniejsze lato), średnia krocząca przesunęła się płynnie w górę ($14{,}0 \to 15{,}0 \to 16{,}0$).
+
+```callout
+kind: wskazowka
+title: 'Jak zrobić rzetelny miniprojekt klimatyczny dla swojej gminy?'
+text: 'Powyższy 7-letni przykład pokazuje samą technikę liczenia średniej kroczącej. W prawdziwej analizie klimatycznej pobierz z bazy IMGW serię co najmniej **30–50 lat** (np. porównaj okres 1961–1990 z okresem 1991–2020) dla najbliższej stacji. Policz zmianę średniej temperatury roku, liczby dni upalnych oraz liczby dni z opadem nawalnym, a następnie odnieś wyniki do planów zagospodarowania swojej miejscowości.'
+```
+
+### Co twarde dane mówią samorządowi Twojej miejscowości?
+
+Fizyka klimatu przekłada się wprost na codzienne decyzje w mieście i na wsi:
+
+1. **Miejska wyspa ciepła (*Urban Heat Island*, UHI):** Ciemny asfalt, blaszane dachy i beton mają niskie albedo (pochłaniają dużo światła słonecznego) oraz dużą pojemność cieplną – w dzień działają jak wielkie piece akumulacyjne, a w nocy oddają ciepło. Brak drzew i wilgotnej gleby wyłącza naturalne chłodzenie przez parowanie wody z gleby i roślin (**ewapotranspiracja**, *evapotranspiration*). Skutek? W upalną noc w zabetonowanym centrum miasta bywa o **$3\text{–}7^\circ\text{C}$ cieplej** niż na zadrzewionych obrzeżach!
+2. **Retencja wody (*water retention*):** Cieplejsza atmosfera potrafi pomieścić więcej pary wodnej (około $7\%$ więcej na każdy $1^\circ\text{C}$ wzrostu temperatury – to fizyczna zależność Clausiusa-Clapeyrona). Dlatego w ocieplającym się klimacie okresy długich susz przeplatają się z gwałtownymi ulewami nawalnymi. Jeśli miasto jest szczelnie wybetonowane, cała woda błyskawicznie spływa do kanalizacji i powoduje lokalne podtopienia, zamiast wsiąkać w grunt. Rozwiązaniem są **ogrody deszczowe**, rozszczelnianie placów, zielone dachy, drzewa dające cień i zbiorniki małej retencji.
+
+```reveal
+title: 'Zadanie laboratoryjne 2: Średnia krocząca i weryfikacja argumentu'
+prompt: 'Na lokalnej stacji meteorologicznej zarejestrowano w sześciu kolejnych latach następujące średnie temperatury lata (VI–VIII): rok 1: $18{,}2^\circ\text{C}$, rok 2: $19{,}4^\circ\text{C}$, rok 3: $18{,}0^\circ\text{C}$, rok 4: $19{,}6^\circ\text{C}$, rok 5: $19{,}8^\circ\text{C}$, rok 6: $20{,}6^\circ\text{C}$. Oblicz dwie kolejne 5-letnie średnie kroczące (dla lat 1–5 oraz 2–6), a następnie oceń stwierdzenie: „W roku 3 było chłodniej niż w roku 1, więc klimat w naszej gminie się nie ociepla”.'
+hint: 'Dla lat 1–5 dodaj pięć pierwszych temperatur i podziel przez $5$. Dla lat 2–6 odrzuć pierwszy pomiar ($18{,}2^\circ\text{C}$) i dopisz szósty ($20{,}6^\circ\text{C}$). Pamiętaj też o minimalnej długości serii do pełnej oceny klimatu!'
+answer: |
+  **1. Obliczenie 5-letnich średnich kroczących:**
+  - Lata 1–5: $\bar{T}_{1\text{–}5} = \frac{18{,}2 + 19{,}4 + 18{,}0 + 19{,}6 + 19{,}8}{5} = \frac{95{,}0}{5} = 19{,}0^\circ\text{C}$.
+  - Lata 2–6: $\bar{T}_{2\text{–}6} = \frac{19{,}4 + 18{,}0 + 19{,}6 + 19{,}8 + 20{,}6}{5} = \frac{97{,}4}{5} = 19{,}48^\circ\text{C} \approx 19{,}5^\circ\text{C}$.
+
+  **2. Ocena stwierdzenia:**
+  Argument jest błędny z dwóch powodów. Po pierwsze, pojedynczy chłodniejszy sezon (rok 3) to naturalne **wahanie pogodowe**, a nie dowód na brak trendu – w tym samym okresie 5-letnia średnia krocząca wzrosła o $0{,}5^\circ\text{C}$. Po drugie, zarówno do potwierdzenia, jak i do obalenia trendu klimatycznego nie wystarcza porównanie dwóch wybranych lat ani nawet 6-letnia seria – rzetelna analiza klimatyczna wymaga porównania danych z co najmniej **30 lat**.
+```
+
+## Połącz angielskie i polskie pojęcia warsztatu badacza
+
+```match
+title: 'Dopasuj czujnik lub pojęcie (PL / EN) do jego roli fizycznej'
+pairs:
+  - { left: 'Akcelerometr MEMS (*accelerometer*)', right: 'mierzy przyspieszenie przez zmianę pojemności kondensatora przy ugięciu krzemowych sprężynek' }
+  - { left: 'Niepewność pomiarowa (*measurement uncertainty*)', right: 'przedział wokół średniej określający dokładność i rozrzut serii pomiarów' }
+  - { left: 'Częstotliwość próbkowania (*sampling rate*)', right: 'liczba odczytów zapisywanych przez czujnik cyfrowy w ciągu jednej sekundy' }
+  - { left: 'Średnia krocząca (*moving average*)', right: 'wygładza krótkoterminowe wahania pogody, aby odsłonić wieloletni trend' }
+  - { left: 'Miejska wyspa ciepła (*Urban Heat Island*)', right: 'nocne przegrzewanie zabetonowanych centrów miast względem okolic zadrzewionych' }
+  - { left: 'Retencja wody (*water retention*)', right: 'zatrzymywanie wody opadowej w glebie i zbiornikach zamiast szybkiego spływu do kanałów' }
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Sprawdź swoje rozumienie warsztatu badawczego'
+questions:
+  - question: 'Smartfon leżący nieruchomo na biurku pokazuje w akcelerometrze pionowym około $9{,}81\text{ m/s}^2$, a upuszczony swobodnie na miękką poduszkę wskazuje w trakcie lotu niemal $0\text{ m/s}^2$. Dlaczego?'
+    options:
+      - text: 'Podczas spadku grawitacja Ziemi na chwilę przestaje działać na telefon.'
+        feedback: 'Grawitacja działa cały czas – to właśnie ona powoduje przyspieszenie spadającego telefonu!'
+      - text: 'W trakcie swobodnego spadku obudowa telefonu i mikroskopijna masa próbna MEMS spadają z tym samym przyspieszeniem $g$, więc krzemowe sprężynki nie uginają się.'
+        correct: true
+      - text: 'Podczas szybkiego ruchu czujnik nie nadąża z próbkowaniem i zawiesza odczyt na zerze.'
+        feedback: 'Akcelerometr próbkuje nawet 100–400 razy na sekundę i dokładnie rejestruje przejście od $9{,}81$ do $0\text{ m/s}^2$.'
+      - text: 'Powietrze wypycha telefon w górę z siłą równą jego ciężarowi od pierwszej milisekundy lotu.'
+        feedback: 'Na małych wysokościach i małych prędkościach opór powietrza jest znikomy w porównaniu z ciężarem telefonu.'
+    explanation: 'Na biurku sprężynki akcelerometru muszą podtrzymywać krzemową masę próbną przeciw grawitacji (ugięcie odpowiada $1g$). Podczas swobodnego spadku układ jest w stanie nieważkości, więc sprężynki są rozluźnione i pojemność kondensatora odpowiada odczytowi $0\text{ m/s}^2$.'
+  - question: 'W czterech pomiarach przyspieszenia wózka uzyskano wyniki: $1{,}42$, $1{,}36$, $1{,}44$ i $1{,}38\text{ m/s}^2$. Który zapis końcowego wyniku ze średnią i niepewnością (połową rozstępu) jest poprawny?'
+    options:
+      - text: '$a = (1{,}40 \pm 0{,}04)\text{ m/s}^2$'
+        correct: true
+      - text: '$a = (1{,}40 \pm 0{,}08)\text{ m/s}^2$'
+        feedback: 'Rozstęp wynosi $1{,}44 - 1{,}36 = 0{,}08\text{ m/s}^2$, ale niepewność szacujemy jako jego połowę!'
+      - text: '$a = (1{,}4 \pm 0{,}04)\text{ m/s}^2$'
+        feedback: 'Liczba miejsc po przecinku w średniej ($1{,}40$) musi zgadzać się z rzędem zaokrąglonej niepewności ($0{,}04$).'
+      - text: '$a = (1{,}400 \pm 0{,}04)\text{ m/s}^2$'
+        feedback: 'Trzecia cyfra po przecinku to fałszywa dokładność – już druga cyfra po przecinku ma niepewność $\pm 4$.'
+    explanation: 'Średnia wynosi $\bar{a} = \frac{1{,}42 + 1{,}36 + 1{,}44 + 1{,}38}{4} = \frac{5{,}60}{4} = 1{,}40\text{ m/s}^2$, a połowa rozstępu to $\Delta a = \frac{1{,}44 - 1{,}36}{2} = 0{,}04\text{ m/s}^2$. Obie liczby zapisujemy do drugiego miejsca po przecinku.'
+  - question: 'Dlaczego w analizie wieloletnich danych ze stacji meteorologicznej często nakłada się na wykres średnią kroczącą (np. 5-letnią lub 10-letnią)?'
+    options:
+      - text: 'Aby usunąć ze zbioru wszystkie lata, które nie pasują do założonej hipotezy.'
+        feedback: 'Nigdy nie usuwamy poprawnych pomiarów! Średnia krocząca uwzględnia wszystkie kolejne lata bez wyjątku.'
+      - text: 'Aby wygładzić krótkoterminowe, naturalne wahania pogodowe i wyraźniej zobaczyć długoterminowy trend klimatyczny.'
+        correct: true
+      - text: 'Ponieważ dane z pojedynczych lat mają różne jednostki temperatury.'
+        feedback: 'Wszystkie lata są mierzone w tej samej skali temperatur (np. w stopniach Celsjusza).'
+      - text: 'Aby zamienić temperaturę powietrza na sumę opadów atmosferycznych.'
+        feedback: 'Średnia krocząca nie zmienia mierzonej wielkości fizycznej – uśrednia ją jedynie w przesuwającym się oknie czasowym.'
+    explanation: 'Naturalna zmienność pogody z roku na rok tworzy na wykresie „poszarpaną piłę”. Średnia krocząca tłumi ten krótkookresowy szum, zachowując prawdziwy kierunek wieloletnich zmian.'
+  - question: 'W lokalnej gminie dane z ostatnich 40 lat pokazują wyraźny wzrost liczby nocy tropikalnych oraz częstsze ulewy nawalne powodujące podtopienia rynku. Które rozwiązanie najlepiej odpowiada na oba te zjawiska naraz?'
+    options:
+      - text: 'Wyłożenie całego placu nową, ciemną kostką granitową i powiększenie rur kanalizacyjnych.'
+        feedback: 'Ciemna, nieprzepuszczalna nawierzchnia jeszcze silniej nagrzewa się w słońcu (wzmacnia wyspę ciepła) i nie zatrzymuje wody w gruncie.'
+      - text: 'Rozszczelnienie części nawierzchni, posadzenie wysokich drzew dających cień oraz założenie ogrodów deszczowych zatrzymujących wodę opadową.'
+        correct: true
+      - text: 'Zainstalowanie większej liczby klimatyzatorów w budynkach otaczających rynek.'
+        feedback: 'Klimatyzatory chłodzą wnętrza, ale wyrzucają dodatkowe ciepło na zewnątrz – pogłębiając miejską wyspę ciepła – i nie pomagają w retencji wody.'
+      - text: 'Codzienne podlewanie rozgrzanego betonu wodą pitną z wodociągu.'
+        feedback: 'To marnowanie zasobów wody pitnej przy minimalnym i bardzo krótkotrwałym efekcie chłodzenia.'
+    explanation: 'Drzewa i ogrody deszczowe jednocześnie obniżają temperaturę (cień + chłodzenie przez parowanie wody z roślin i gleby) oraz zwiększają lokalną retencję, przyjmując nadmiar wody podczas ulewy.'
+```
+
+## Podsumowanie
+
+- **Akcelerometr MEMS** w smartfonie wykorzystuje bezwładność mikroskopijnej krzemowej masy na sprężynkach i pomiar pojemności kondensatora; reaguje na przyspieszenie właściwe (dlatego na stole wskazuje ok. $9{,}81\text{ m/s}^2$, a w swobodnym spadku $0\text{ m/s}^2$).
+- **Rzetelny wynik pomiarowy** to nie pojedyncza liczba, lecz średnia arytmetyczna z serii powtórzeń wraz z oszacowaną niepewnością ($x = \bar{x} \pm \Delta x$), zapisana z dopasowaną liczbą cyfr znaczących.
+- **Pogoda** to krótkoterminowy, zmienny stan atmosfery, natomiast **klimat** to wieloletnia statystyka (co najmniej $30$ lat). Pojedynczy chłodny sezon nie obala wieloletniego trendu klimatycznego.
+- **Średnia krocząca** pozwala oddzielić roczny szum pogodowy od długoterminowego trendu w otwartych danych (np. z baz IMGW-PIB).
+- **Fizyka wspiera decyzje lokalne:** analiza danych o upałach i opadach wskazuje, dlaczego miasta potrzebują zieleni, cienia i małej retencji zamiast kolejnych hektarów szczelnego betonu.

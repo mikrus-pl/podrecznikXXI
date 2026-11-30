@@ -1,0 +1,248 @@
+---
+title: "Ruch po okręgu: okres T, częstotliwość f i prędkość liniowa"
+requirements: ["VII.5"]
+minutes: 45
+status: szkic
+goals:
+  - wyjaśnisz, dlaczego ciało jadące po okręgu ze stałą szybkością jest w ruchu przyspieszonym,
+  - uzasadnisz doświadczalnie, dlaczego wektor prędkości liniowej jest zawsze styczny do okręgu,
+  - powiążesz okres T, częstotliwość f, promień r i prędkość liniową v z ich angielskimi odpowiednikami,
+  - obliczysz okres, częstotliwość i prędkość liniową w realnych przykładach technicznych i astronomicznych.
+keywords: [ruch jednostajny po okręgu, okres, częstotliwość, prędkość liniowa, wektor styczny, promień okręgu, przyspieszenie dośrodkowe, obr./min]
+---
+
+## Paradoks ronda: jak można przyspieszać, trzymając równo 50 km/h?
+
+Wjeżdżasz samochodem na duże, okrągłe rondo. Przez cały czas utrzymujesz wskazówkę prędkościomierza idealnie na $50\text{ km/h}$ – nie wciskasz gazu mocniej i nie dotykasz hamulca. Ktoś siedzący obok pyta: „Czy ten samochód właśnie przyspiesza?”.
+
+Codzienna intuicja krzyczy: „Oczywiście, że nie! Przecież cały czas jedziemy $50\text{ km/h}$!”. Tymczasem fizyka odpowiada stanowczo: **tak – samochód na rondzie bez przerwy jest w ruchu przyspieszonym!**
+
+Jak to możliwe? Wyjaśnienie kryje się w najważniejszej lekcji pierwszego rozdziału: **prędkość jest wektorem**.
+
+## Głębokie „dlaczego?” 1: stała szybkość to nie stała prędkość
+
+Prędkościomierz na desce rozdzielczej pokazuje wyłącznie **szybkość** (ang. *speed* – samą wartość liczbową $v = 50\text{ km/h}$). Natomiast fizyczna **prędkość** (ang. *velocity*, $\vec{v}$) to strzałka mająca wartość, kierunek i zwrot.
+
+Obserwuj tę strzałkę podczas jazdy po rondzie:
+
+- Gdy jesteś na wschodniej krawędzi ronda, wektor $\vec{v}$ celuje na **północ**.
+- Ćwierć obrotu dalej (na północy ronda) ta sama strzałka celuje już na **zachód**.
+- Po kolejnej ćwiartce obrotu wskazuje **południe**.
+
+Długość strzałki nie zmieniła się ani o milimetr, ale **zmienił się jej kierunek**! A skoro wektor prędkości w dowolnej chwili późniejszej jest inny niż wcześniej ($\Delta \vec{v} \neq \vec{0}$ w każdym przedziale $\Delta t$), to z definicji przyspieszenia $\vec{a} = \frac{\Delta \vec{v}}{\Delta t}$ wynika, że ciało **ma niezerowe przyspieszenie**.
+
+Dlaczego to przyspieszenie celuje akurat **do środka okręgu**, a nie do przodu czy na zewnątrz? Zobacz to na dwóch sąsiednich chwilach bardzo blisko siebie: gdy przystawisz wektor prędkości przed skrętem ($\vec{v}_1$) i po minimalnym skręcie ($\vec{v}_2$) do jednego wspólnego początku, oba mają równą długość, ale $\vec{v}_2$ jest lekko odchylony do wnętrza okręgu. Krótka strzałka zmiany prędkości $\Delta \vec{v} = \vec{v}_2 - \vec{v}_1$ łącząca grot $\vec{v}_1$ z grotem $\vec{v}_2$ jest więc ustawiona prostopadle do toru – dokładnie **ku środkowi okręgu**!
+
+W **ruchu jednostajnym po okręgu** (ang. *uniform circular motion*) przyspieszenie nie zmienia szybkości ciała, lecz nieustannie „zakręca” kierunek wektora prędkości w stronę środka okręgu (dlatego nazywamy je **przyspieszeniem dośrodkowym**, ang. *centripetal acceleration* – jego przyczynę, czyli siłę dośrodkową, poznasz dokładnie w kolejnym rozdziale).
+
+## Głębokie „dlaczego?” 2: czemu wektor prędkości jest zawsze styczny do okręgu?
+
+Wyobraź sobie dwa bardzo konkretne obrazy:
+
+1. **Ciężarek na sznurku:** kręcisz małym ciężarkiem na lince w płaszczyźnie poziomej i w pewnym ułamku sekundy nagle puszczasz linkę. W którą stronę poleci ciężarek? Wiele osób intuicyjnie obstawia „na zewnątrz wzdłuż promienia” albo „jeszcze trochę po łuku”. Tymczasem w chwili puszczenia linki nic już nie zakręca ciężarka – leci on dalej dokładnie w tym kierunku, w którym poruszał się tuż przed puszczeniem, czyli **po prostej stycznej do okręgu** (prostopadłej do promienia w punkcie puszczenia)!
+2. **Iskry ze szlifierki kątowej i krople z mokrego koła roweru:** rozgrzane drobinki metalu odrywające się od wirującej tarczy szlifierki (albo krople wody z opony roweru) nigdy nie kreślą spirali – tworzą idealnie **proste smugi styczne** do brzegu tarczy.
+
+```text
+                       v (styczna na polnocy)
+                    <==========*
+                          .  90|  .
+                       .       | r    .
+                     .         |        .
+               v    *----------+---------*    ^ v
+           (w dol)  | .        O       . |    | (w gore)
+                    v   .             .       |
+                          .         .
+                             *==========>
+                                 v (styczna na poludniu)
+
+  W kazdym punkcie wektor predkosci liniowej v jest STYCZNY do okregu
+  i PROSTOPADLY do promienia r (kat 90 stopni).
+```
+
+## Język ruchu po okręgu: T, f, r oraz v
+
+Aby dokładnie obliczać parametry ruchu po okręgu, potrzebujemy zaledwie czterech wielkości. Zobacz ich polskie i angielskie nazwy – jak zwykle litery we wzorach biorą się wprost z języka angielskiego:
+
+| Wielkość (polski) | Nazwa angielska / źródło | Symbol | Jednostka SI | Sens fizyczny |
+| --- | --- | --- | --- | --- |
+| okres | *period* (od *Time*) | $T$ | sekunda ($\text{s}$) | czas **jednego pełnego** okrążenia ($T = \frac{t}{N}$) |
+| częstotliwość | *frequency* | $f$ | herc ($\text{Hz} = \frac{1}{\text{s}}$, od H. Hertza) | liczba pełnych okrążeń w **jednej sekundzie** ($f = \frac{N}{t} = \frac{1}{T}$) |
+| promień okręgu | *radius* | $r$ | metr ($\text{m}$) | odległość ciała od środka (osi) obrotu |
+| prędkość liniowa | *linear velocity* (wartość: *linear / tangential speed*) | $\vec{v}$ (wartość $v$) | metr na sekundę ($\text{m/s}$) | długość łuku pokonywana w jednostce czasu |
+
+Wyprowadźmy wzór na prędkość liniową bez żadnego kucia na pamięć:
+
+```steps
+title: Skąd bierze się wzór v = 2πr / T = 2πrf?
+steps:
+  - icon: ⭕
+    title: Droga w jednym pełnym okrążeniu
+    text: 'W czasie dokładnie jednego pełnego okrążenia ciało obiega cały obwód okręgu o promieniu $r$. Z geometrii wiemy, że długość okręgu wynosi $s = 2\pi r$.'
+  - icon: ⏱️
+    title: Czas tego jednego okrążenia
+    text: 'Czas trwania jednego pełnego obiegu ma swoją własną nazwę – to **okres** $T$.'
+  - icon: ➗
+    title: Dzielimy drogę przez czas
+    text: 'Ponieważ szybkość jest stała, stosujemy znany wzór $v = \frac{s}{t}$ i otrzymujemy $v = \frac{2\pi r}{T}$.'
+  - icon: 🔁
+    title: Podstawiamy częstotliwość f = 1/T
+    text: 'Dzielenie przez okres $T$ to dokładnie to samo co mnożenie przez częstotliwość $f = \frac{1}{T}$. Dostajemy drugą, równie wygodną postać: $v = 2\pi r f$.'
+done: Potrafię wyprowadzić oba wzory w pięć sekund!
+```
+
+```callout
+kind: definicja
+title: Związki w ruchu jednostajnym po okręgu
+text: |
+  Okres $T$ i częstotliwość $f$ są swoimi odwrotnościami: $f = \frac{1}{T}$ oraz $T = \frac{1}{f}$.
+
+  Wartość prędkości liniowej (stycznej do okręgu) wyrażamy przez okres albo częstotliwość:
+
+  $v = \frac{2\pi r}{T} = 2\pi r f$
+```
+
+```callout
+kind: zapamietaj
+title: Zagadka karuzeli – ten sam okres, różne prędkości!
+text: |
+  Wyobraź sobie dwie osoby na obracającej się karuzeli: jedna siedzi blisko środka (mały promień $r_1$), a druga na samej krawędzi (duży promień $r_2 = 2r_1$). Obie robią pełne kółko w **dokładnie tym samym czasie**, więc mają **identyczny okres $T$** i **identyczną częstotliwość $f$**. Jednak osoba przy krawędzi musi w tym samym czasie pokonać dwa razy dłuższy obwód – dlatego jej **prędkość liniowa $v$ jest dwa razy większa**!
+```
+
+## Trzy przykłady ze świata rzeczywistego (z obliczeniami)
+
+### Przykład 1: Bęben pralki na wirowaniu 1200 obr./min
+
+Nowoczesna pralka wiruje z prędkością obrotową $1200\text{ obr./min}$ (w instrukcjach technicznych zobaczysz też angielski skrót *rpm* – *revolutions per minute*). Promień bębna wynosi $r = 25\text{ cm} = 0{,}25\text{ m}$. Jak szybko pędzi mokra skarpetka przyciśnięta do ścianki bębna?
+
+1. Przeliczamy obroty na minutę na **herce** (obroty na sekundę), dzieląc przez $60\text{ s}$:
+
+$$
+f = \frac{1200}{60\text{ s}} = 20\text{ Hz}
+$$
+
+2. Okres jednego obrotu bębna wynosi więc zaledwie:
+
+$$
+T = \frac{1}{f} = \frac{1}{20\text{ Hz}} = 0{,}05\text{ s}
+$$
+
+3. Obliczamy prędkość liniową skarpetki (przyjmując $\pi \approx 3{,}14$):
+
+$$
+v = 2\pi r f \approx 2 \cdot 3{,}14 \cdot 0{,}25\text{ m} \cdot 20\text{ }\frac{1}{\text{s}} = 31{,}4\text{ }\frac{\text{m}}{\text{s}}
+$$
+
+Zamieńmy to na kilometry na godzinę: $31{,}4 \cdot 3{,}6 \approx 113\text{ km/h}$! Podczas zwykłego prania ubrania w Twojej łazience śmigają z prędkością samochodu na drodze ekspresowej!
+
+### Przykład 2: Wskazówki zegara ściennego
+
+W zwykłym zegarze analogowym każda wskazówka ma inny okres:
+
+- wskazówka **sekundowa**: $T = 60\text{ s}$,
+- wskazówka **minutowa**: $T = 60\text{ min} = 3600\text{ s}$,
+- wskazówka **godzinowa**: $T = 12\text{ h} = 43\,200\text{ s}$.
+
+Jeśli wskazówka sekundowa zegara na ścianie pracowni ma długość $r = 15\text{ cm} = 0{,}15\text{ m}$, to jej czubek porusza się z prędkością liniową:
+
+$$
+v = \frac{2\pi r}{T} \approx \frac{2 \cdot 3{,}14 \cdot 0{,}15\text{ m}}{60\text{ s}} = \frac{0{,}942\text{ m}}{60\text{ s}} \approx 0{,}0157\text{ }\frac{\text{m}}{\text{s}} = 1{,}57\text{ }\frac{\text{cm}}{\text{s}}
+$$
+
+### Przykład 3: Obrót Ziemi na równiku i w Polsce
+
+Ziemia obraca się wokół własnej osi z okresem jednej doby: $T \approx 24\text{ h}$ (ściślej doba gwiazdowa trwa $23\text{ h } 56\text{ min}$, w prostych szacunkach przyjmujemy $24\text{ h}$).
+
+- **Na równiku** poruszasz się po największym możliwym okręgu o promieniu równikowym Ziemi $R_{\text{Z}} \approx 6378\text{ km}$ (obwód ok. $40\,074\text{ km}$):
+
+$$
+v_{\text{równik}} = \frac{2\pi R_{\text{Z}}}{T} \approx \frac{40\,074\text{ km}}{24\text{ h}} \approx 1670\text{ }\frac{\text{km}}{\text{h}} \approx 464\text{ }\frac{\text{m}}{\text{s}}
+$$
+
+To szybciej niż prędkość dźwięku w powietrzu ($340\text{ m/s}$)!
+
+- **W Polsce** (szerokość geograficzna około $52^\circ\text{ N}$, np. okolice Warszawy i Poznania) leżymy bliżej osi obrotu Ziemi niż równik. Promień naszego równoleżnika wynosi $r \approx R_{\text{Z}} \cdot \cos 52^\circ \approx 3930\text{ km}$ (obwód ok. $24\,690\text{ km}$):
+
+$$
+v_{\text{Polska}} \approx \frac{24\,690\text{ km}}{24\text{ h}} \approx 1030\text{ }\frac{\text{km}}{\text{h}} \approx 286\text{ }\frac{\text{m}}{\text{s}}
+$$
+
+Dokładnie tak jak na karuzeli: Polska i równik mają ten sam okres $T = 24\text{ h}$, ale w Polsce zataczamy mniejszy okrąg, więc pędzimy z prędkością liniową ok. $1030\text{ km/h}$, natomiast stojąc dokładnie na biegunie ($r = 0$), mamy prędkość liniową równą zeru!
+
+## Zadania do samodzielnego sprawdzenia
+
+```reveal
+title: 'Zadanie 1: Koło roweru na ścieżce'
+prompt: 'Koło roweru ma promień $r = 35\text{ cm}$ i podczas równomiernej jazdy wykonuje $180$ pełnych obrotów w ciągu jednej minuty. Oblicz częstotliwość $f$, okres $T$ oraz prędkość liniową punktu na bieżniku opony (w $\text{m/s}$ i $\text{km/h}$). Przyjmij $\pi \approx 3{,}14$.'
+hint: 'Zamień najpierw promień na metry ($0{,}35\text{ m}$) i minutę na sekundy ($60\text{ s}$). Częstotliwość to liczba obrotów podzielona przez czas w sekundach, a prędkość liniowa to $v = 2\pi r f$.'
+answer: 'Częstotliwość: $f = \frac{180}{60\text{ s}} = 3\text{ Hz}$. Okres: $T = \frac{1}{3\text{ Hz}} \approx 0{,}33\text{ s}$. Prędkość liniowa punktu na oponie (równa szybkości jazdy roweru): $v = 2 \cdot 3{,}14 \cdot 0{,}35\text{ m} \cdot 3\text{ Hz} \approx 6{,}59\text{ m/s}$ (ok. $6{,}6\text{ m/s}$), czyli po pomnożeniu przez $3{,}6$ około $23{,}7\text{ km/h}$.'
+```
+
+```reveal
+title: 'Zadanie 2: Diabelski młyn i lampka w połowie ramienia'
+prompt: 'Koło widokowe (diabelski młyn) ma promień $r = 20\text{ m}$ i wykonuje jeden pełny obrót w czasie $T = 80\text{ s}$. Oblicz częstotliwość obrotu oraz prędkość liniową pasażera w wagoniku na brzegu koła ($\pi \approx 3{,}14$). Jaki okres i jaką prędkość liniową ma ozdobna lampka zamontowana na ramieniu konstrukcji dokładnie w połowie promienia ($r_2 = 10\text{ m}$)?'
+hint: 'Dla wagonika policz $f = \frac{1}{T}$ oraz $v = \frac{2\pi r}{T}$. Zastanów się, czy lampka przykręcona do tej samej sztywnej konstrukcji potrzebuje tyle samo, czy mniej czasu na jeden obrót.'
+answer: 'Częstotliwość koła: $f = \frac{1}{80\text{ s}} = 0{,}0125\text{ Hz}$. Prędkość liniowa wagonika: $v = \frac{2 \cdot 3{,}14 \cdot 20\text{ m}}{80\text{ s}} = \frac{125{,}6\text{ m}}{80\text{ s}} = 1{,}57\text{ m/s}$. Lampka obraca się razem z całym kołem, więc ma dokładnie **ten sam okres** $T = 80\text{ s}$ (i tę samą częstotliwość), natomiast ponieważ leży $2$ razy bliżej osi ($r_2 = 10\text{ m}$), jej prędkość liniowa jest $2$ razy mniejsza: $v_2 = \frac{1{,}57\text{ m/s}}{2} \approx 0{,}79\text{ m/s}$.'
+```
+
+## Fiszki: pojęcia i wzory ruchu po okręgu
+
+```flashcards
+title: Powtórz język ruchu po okręgu
+cards:
+  - { front: 'Ruch jednostajny po okręgu', back: 'ang. uniform circular motion – ruch po okręgu ze stałą szybkością, ale ciągle zmieniającym się kierunkiem wektora prędkości' }
+  - { front: 'Okres ($T$)', back: 'ang. period (symbol od Time) – czas jednego pełnego okrążenia w sekundach: $T = \frac{t}{N} = \frac{1}{f}$' }
+  - { front: 'Częstotliwość ($f$)', back: 'ang. frequency – liczba pełnych okrążeń w ciągu jednej sekundy w hercach ($\text{Hz}$): $f = \frac{N}{t} = \frac{1}{T}$' }
+  - { front: 'Prędkość liniowa ($v$)', back: 'ang. linear speed – zawsze styczna do okręgu; jej wartość wynosi $v = \frac{2\pi r}{T} = 2\pi r f$' }
+  - { front: 'Przeliczenie obr./min na Hz', back: 'Dzielimy liczbę obrotów na minutę przez $60\text{ s}$, np. $1200\text{ obr./min} = \frac{1200}{60}\text{ Hz} = 20\text{ Hz}$' }
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: 'Samochód jedzie po okrągłym rondzie ze stałym wskazaniem prędkościomierza $40\text{ km/h}$. Dlaczego fizyka uznaje ten ruch za przyspieszony?'
+    options:
+      - text: 'Ponieważ prędkość jest wektorem, a na rondzie nieustannie zmienia się jej kierunek, więc $\Delta \vec{v} \neq \vec{0}$.'
+        correct: true
+      - text: 'Ponieważ wskazówka prędkościomierza w rzeczywistości zawsze minimalnie drga.'
+        feedback: 'Nawet przy idealnie stałej szybkości $40{,}000\text{ km/h}$ ruch po okręgu nadal jest przyspieszony z powodu ciągłej zmiany kierunku wektora prędkości.'
+      - text: 'To nieprawda – skoro szybkość jest stała, przyspieszenie musi wynosić zero.'
+        feedback: 'Przyspieszenie wynosi zero tylko wtedy, gdy stały jest cały **wektor** prędkości (zarówno wartość, jak i kierunek oraz zwrot), czyli w ruchu prostoliniowym jednostajnym.'
+    explanation: 'Zmiana kierunku wektora prędkości jest zmianą wektora prędkości, co z definicji $\vec{a} = \frac{\Delta \vec{v}}{\Delta t}$ oznacza niezerowe przyspieszenie (dośrodkowe).'
+  - question: 'Kręcisz w poziomie piłeczką na sznurku przeciwnie do ruchu wskazówek zegara (patrząc z góry). Gdy piłeczka mija najbardziej południowy punkt okręgu (poruszając się w tej chwili w prawo), nagle puszczasz sznurek. Po jakim torze (patrząc z góry) poleci piłeczka tuż po puszczeniu?'
+    options:
+      - text: 'Prosto w prawo – wzdłuż prostej stycznej do okręgu w punkcie puszczenia.'
+        correct: true
+      - text: 'Prosto w dół (na południe) – po przedłużeniu promienia od środka okręgu.'
+        feedback: 'To bardzo częsty mit! Piłeczka nie poruszała się „od środka” – w chwili puszczenia jej wektor prędkości był skierowany stycznie w prawo, więc dokładnie tam poleci.'
+      - text: 'Nadal po łuku okręgu, ale o coraz większym promieniu.'
+        feedback: 'Po puszczeniu sznurka nic już nie zakręca piłeczki w poziomie, więc jej tor z lotu ptaka jest linią prostą styczną do okręgu.'
+    explanation: 'Wektor prędkości liniowej jest w każdej chwili styczny do okręgu – po ustaniu działania linki ciało kontynuuje ruch prosto wzdłuż tej stycznej (jak iskry ze szlifierki).'
+  - question: 'Łopatka wentylatora wykonuje $600\text{ obr./min}$. Ile wynoszą jej częstotliwość $f$ i okres $T$?'
+    options:
+      - text: '$f = 10\text{ Hz}$, $T = 0{,}1\text{ s}$'
+        correct: true
+      - text: '$f = 600\text{ Hz}$, $T = 60\text{ s}$'
+        feedback: 'Herc oznacza liczbę obrotów na **sekundę**, a nie na minutę! Podziel $600$ obrotów przez $60$ sekund.'
+      - text: '$f = 0{,}1\text{ Hz}$, $T = 10\text{ s}$'
+        feedback: 'Tu okres i częstotliwość zostały zamienione miejscami: $10$ obrotów na sekundę to $f = 10\text{ Hz}$, a jeden obrót trwa dziesiątą część sekundy ($T = 0{,}1\text{ s}$).'
+    explanation: 'Częstotliwość wynosi $f = \frac{600}{60\text{ s}} = 10\text{ Hz}$, a okres jest jej odwrotnością: $T = \frac{1}{10\text{ Hz}} = 0{,}1\text{ s}$.'
+  - question: 'Maja i Kuba jadą na tej samej obracającej się karuzeli. Maja siedzi w odległości $r_1 = 2\text{ m}$ od osi obrotu, a Kuba w odległości $r_2 = 4\text{ m}$. Które zdanie jest prawdziwe?'
+    options:
+      - text: 'Maja i Kuba mają ten sam okres $T$ i częstotliwość $f$, ale prędkość liniowa Kuby jest dwa razy większa niż prędkość liniowa Mai.'
+        correct: true
+      - text: 'Kuba ma dwa razy krótszy okres obrotu niż Maja, bo porusza się szybciej.'
+        feedback: 'Karuzela obraca się jako jedna sztywna całość – oboje wykonują pełne okrążenie w dokładnie tym samym czasie $T$.'
+      - text: 'Oboje mają taką samą prędkość liniową, bo siedzą na tej samej karuzeli.'
+        feedback: 'Ze wzoru $v = \frac{2\pi r}{T}$ przy tym samym okresie $T$ dwa razy większy promień oznacza dwa razy dłuższy okrąg, a więc dwa razy większą prędkość liniową.'
+    explanation: 'Wszystkie punkty sztywnej karuzeli mają ten sam okres $T$ i częstotliwość $f$, natomiast prędkość liniowa $v = 2\pi r f$ rośnie wprost proporcjonalnie do promienia $r$.'
+```
+
+## Podsumowanie
+
+- **Ruch jednostajny po okręgu** (*uniform circular motion*) ma stałą wartość prędkości (szybkość), ale jest ruchem **przyspieszonym**, ponieważ bez przerwy zmienia się **kierunek wektora prędkości $\vec{v}$**.
+- Wektor prędkości liniowej jest w każdym punkcie **styczny do okręgu** (prostopadły do promienia) – dlatego iskry ze szlifierki i puszczony ciężarek na lince lecą po prostej stycznej.
+- **Okres $T$** (*period*, w sekundach) to czas jednego pełnego okrążenia, a **częstotliwość $f$** (*frequency*, w hercach) to liczba okrążeń w jednej sekundzie; łączy je związek $f = \frac{1}{T}$.
+- Wartość **prędkości liniowej** opisuje wzór $v = \frac{2\pi r}{T} = 2\pi r f$, który wynika bezpośrednio z podzielenia obwodu okręgu ($2\pi r$) przez czas jednego obiegu ($T$).
+- Punkty leżące na jednym obracającym się ciele (karuzela, koło widokowe, powierzchnia Ziemi) mają ten sam okres $T$, ale im dalej leżą od osi obrotu (większe $r$), tym większa jest ich prędkość liniowa $v$.

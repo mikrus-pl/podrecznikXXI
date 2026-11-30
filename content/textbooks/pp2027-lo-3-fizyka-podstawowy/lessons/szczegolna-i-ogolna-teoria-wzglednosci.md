@@ -1,0 +1,246 @@
+---
+title: "Czas, który zwalnia, i zakrzywiona przestrzeń: teorie względności Einsteina"
+requirements: ["XII.2"]
+minutes: 45
+status: szkic
+goals:
+  - wyjaśnisz, jak stałość prędkości światła prowadzi logicznie do dylatacji czasu i skrócenia długości,
+  - wyprowadzisz intuicyjnie spowolnienie czasu za pomocą eksperymentu myślowego z zegarem świetlnym i twierdzenia Pitagorasa,
+  - objaśnisz zasadę równoważności oraz istotę grawitacji jako zakrzywienia czasoprzestrzeni w ogólnej teorii względności,
+  - podasz konkretne dowody doświadczalne i techniczne obu teorii względności, w tym rolę poprawek relatywistycznych w nawigacji GPS.
+keywords: [szczególna teoria względności, prędkość światła, dylatacja czasu, skrócenie długości, ogólna teoria względności, zakrzywienie czasoprzestrzeni, soczewkowanie grawitacyjne, GPS]
+---
+
+## Dowód na teorie Einsteina, który masz w kieszeni
+
+Gdy otwierasz mapę w smartfonie, niebieska kropka pokazuje Twoje położenie z dokładnością do kilku metrów. Umożliwia to konstelacja satelitów GPS krążących na wysokości około $20\,200\text{ km}$ nad Ziemią z prędkością prawie $14\,000\text{ km/h}$. Każdy satelita wysyła sygnał radiowy z dokładnym znacznikiem czasu ze swojego zegara atomowego, a telefon oblicza odległość od satelitów, mierząc opóźnienie sygnału.
+
+Jest jednak pewien zadziwiający szczegół: inżynierowie muszą fabrycznie przestawiać tempo tykania zegarów na satelitach według równań Alberta Einsteina sprzed ponad stu lat. Bez poprawek z teorii względności zegary na orbicie rozjeżdżałyby się z zegarami na Ziemi o około $38$ mikrosekund ($38 \cdot 10^{-6}\text{ s}$) każdego dnia. Brzmi jak drobiazg? Sygnał radiowy pędzi z prędkością światła $c \approx 3 \cdot 10^8\text{ m/s}$, więc błąd odległości narastający każdej doby wyniósłby:
+
+$$
+\Delta s = c \cdot \Delta t = 3 \cdot 10^8\text{ m/s} \cdot 38 \cdot 10^{-6}\text{ s} = 11\,400\text{ m} = 11{,}4\text{ km}
+$$
+
+Po jednym dniu nawigacja myliłaby się o ponad $11$ kilometrów, a po tygodniu – o prawie $80$ kilometrów! Skąd biorą się te tajemnicze $38$ mikrosekund i dlaczego czas w ogóle potrafi płynąć w różnym tempie?
+
+## Głębokie „dlaczego?”: jeden fakt doświadczalny, który wywrócił fizykę
+
+W codziennym życiu prędkości po prostu się dodają. Jeśli jedziesz pociągiem z prędkością $100\text{ km/h}$ i rzucasz piłkę do przodu z prędkością $30\text{ km/h}$ względem wagonu, to osoba stojąca na peronie widzi piłkę lecącą z prędkością $100 + 30 = 130\text{ km/h}$.
+
+Wyobraź sobie teraz, że zamiast rzucać piłką, włączasz w tym samym pociągu latarkę. Na chłopski rozum światło dla osoby na peronie powinno pędzić z prędkością $c + v$ (gdzie $c$ to prędkość światła w próżni, a $v$ to prędkość pociągu). A jednak już równania fal elektromagnetycznych Maxwella pokazywały coś dziwnego: wyliczona z nich prędkość światła $c$ zależy wyłącznie od stałych właściwości samej próżni – nigdzie nie występuje w nich prędkość źródła ani obserwatora! W 1887 roku niezwykle precyzyjne doświadczenie Michelsona i Morleya potwierdziło, że ruch Ziemi wokół Słońca niczego tu nie zmienia: **prędkość światła w próżni jest zawsze dokładnie taka sama dla każdego obserwatora**, niezależnie od tego, czy zbliża się on do źródła światła, czy od niego ucieka!
+
+$$
+c \approx 300\,000\text{ km/s} = 3 \cdot 10^8\text{ m/s}
+$$
+
+W 1905 roku młody Albert Einstein nie próbował „naprawiać” tego wyniku – przyjął go jako twarde prawo natury i zapytał: *skoro prędkość światła nie chce się dopasować do naszych pojęć przestrzeni i czasu, to może same przestrzeń i czas muszą się dopasować do prędkości światła?* Tak narodziła się **szczególna teoria względności** (ang. *special relativity*).
+
+```callout
+kind: definicja
+title: Dwa fundamenty szczególnej teorii względności (1905)
+text: |
+  1. **Zasada względności**: prawa fizyki mają dokładnie taką samą postać we wszystkich układach odniesienia poruszających się względem siebie ruchem jednostajnym prostoliniowym (układach inercjalnych).
+  2. **Stałość prędkości światła**: prędkość światła w próżni $c \approx 3 \cdot 10^8\text{ m/s}$ jest jednakowa we wszystkich układach inercjalnych i stanowi maksymalną prędkość przekazywania energii oraz informacji.
+```
+
+## Zegar świetlny: jak z twierdzenia Pitagorasa wynika zwalniający czas
+
+Aby zobaczyć, że spowolnienie czasu nie jest żadną magią, lecz nieuniknioną konsekwencją stałości $c$, wystarczy najprostszy eksperyment myślowy Einsteina – **zegar świetlny** (ang. *light clock*) – oraz znane z podstawówki twierdzenie Pitagorasa.
+
+Zbudujmy zegar z dwóch luster: jedno leży na podłodze wagonu, a drugie wisi na suficie w odległości $h$. Między lustrami odbija się pojedynczy impuls światła. Jedno „tyknięcie” zegara to przelot błysku z dołu do góry.
+
+```text
+  WIDOK W WAGONIE (spoczynek)          WIDOK Z PERONU (wagon pedzi w prawo z predkoscia v)
+
+        lustro gorne                   lustro gorne (t=0)         lustro gorne (t=dt)
+        ============                   ============               ============
+             ^                                                        / ^
+             |                                                      /   |
+       h = c * dt0                                        c * dt  /     | h = c * dt0
+             |                                                  /       |
+             |                                                /         |
+        ============                   ============ ---------> ============
+        lustro dolne                   lustro dolne  v * dt    lustro dolne
+```
+
+Prześledź krok po kroku, co widzą dwaj obserwatorzy – pasażer w wagonie i osoba stojąca na peronie.
+
+```steps
+title: Wyprowadzenie dylatacji czasu z twierdzenia Pitagorasa
+steps:
+  - icon: 🚆
+    title: 'Czas własny w wagonie'
+    text: 'Dla pasażera w wagonie światło biegnie idealnie pionowo z prędkością $c$. Jeśli ten przelot trwa czas własny $\Delta t_0$, to wysokość wagonu wynosi $h = c \cdot \Delta t_0$. Ponieważ kierunek pionowy jest prostopadły do ruchu pociągu, dla osoby na peronie wysokość wagonu ma dokładnie tę samą wartość $h$.'
+  - icon: 🛤️
+    title: 'Ukośny tor widziany z peronu'
+    text: 'Dla obserwatora na peronie cały wagon pędzi w prawo z prędkością $v$. Zanim światło dotrze do sufitu (w czasie $\Delta t$ zmierzonym na peronie), górne lustro przesunie się w bok o drogę $v \cdot \Delta t$. Światło musi więc pokonać dłuższą, ukośną przeciwprostokątną o długości $c \cdot \Delta t$.'
+  - icon: 📐
+    title: 'Dłuższa droga przy tej samej prędkości c'
+    text: 'To kluczowy moment! Skoro światło biegnie po **dłuższej** ukośnej drodze z **dokładnie tą samą** prędkością $c$, to dla obserwatora na peronie jedno tyknięcie zegara w wagonie musi trwać **dłużej**: $\Delta t > \Delta t_0$. Zegar w ruchu tyka wolniej!'
+  - icon: 🧮
+    title: 'Wzór z trójkąta prostokątnego'
+    text: 'Z twierdzenia Pitagorasa zapisujemy: $(c \cdot \Delta t)^2 = (c \cdot \Delta t_0)^2 + (v \cdot \Delta t)^2$. Przenosimy wyraz z $v$ na lewą stronę: $(\Delta t)^2 (c^2 - v^2) = c^2 (\Delta t_0)^2$. Dzielimy obie strony przez $c^2$, dostając $(\Delta t)^2 \left(1 - \frac{v^2}{c^2}\right) = (\Delta t_0)^2$, a po podzieleniu przez nawias i spierwiastkowaniu otrzymujemy wzór na dylatację czasu.'
+done: Rozumiem, skąd bierze się spowolnienie czasu
+```
+
+Oto gotowy, ścisły wzór na **dylatację czasu** (ang. *time dilation*, z łac. *dilatare* – rozciągać):
+
+$$
+\Delta t = \frac{\Delta t_0}{\sqrt{1 - \frac{v^2}{c^2}}} = \gamma \cdot \Delta t_0
+$$
+
+Wielkość $\gamma = \frac{1}{\sqrt{1 - \frac{v^2}{c^2}}}$ nazywamy **czynnikiem Lorentza** (ang. *Lorentz factor*). Dla każdej prędkości $v < c$ czynnik $\gamma$ jest większy od $1$. Dlaczego więc nie dostrzegamy spowolnienia czasu w pociągu czy samolocie? Bo przy prędkości samolotu $v = 300\text{ m/s}$ stosunek $\frac{v}{c}$ wynosi zaledwie $10^{-6}$, a jego kwadrat $\frac{v^2}{c^2} = 10^{-12}$! Czynnik $\gamma \approx 1{,}0000000000005$ różni się od jedynki dopiero na trzynastym miejscu po przecinku (o pół bilionowej części!). Efekt staje się wyraźny dopiero przy ułamkach prędkości światła albo w ultradokładnych zegarach atomowych.
+
+```callout
+kind: ciekawostka
+title: A co widzi pasażer, gdy patrzy na zegar na peronie?
+text: 'Skoro ruch jednostajny jest względny, pasażer w pociągu z pełnym prawem uznaje, że to peron mija go z prędkością $v$ – i obserwuje, że to zegar na peronie tyka wolniej! Nie ma tu sprzeczności, bo w układach inercjalnych zmienia się również ocena równoczesności zdarzeń w różnych miejscach (*relativity of simultaneity*). Symetria łamie się dopiero wtedy, gdy jeden z obserwatorów zawraca i przyspiesza (słynny **paradoks bliźniąt**, ang. *twin paradox*) – po powrocie młodsza jest ta osoba, która zmieniła układ odniesienia.'
+```
+
+## Skrócenie długości i twardy dowód z mionów kosmicznych
+
+Czas i przestrzeń tworzą w fizyce jedną całość, dlatego dylatacja czasu wymusza drugie niezwykłe zjawisko: **skrócenie długości** (ang. *length contraction*). Wyobraź sobie dwa słupki ustawione na Ziemi w odległości spoczynkowej $L_0$ (symbol $L$ od ang. *Length*), między którymi przelatuje rakieta z prędkością $v$. Z punktu widzenia Ziemi przelot trwa $\Delta t = \frac{L_0}{v}$. Załoga rakiety mierzy tę samą względną prędkość $v$, ale na jej własnym zegarze mija tylko krótszy czas własny $\Delta t_0 = \frac{\Delta t}{\gamma}$. Skoro odległość to prędkość razy czas, odległość między słupkami zmierzona przez załogę musi być $\gamma$-krotnie krótsza: $L = v \cdot \Delta t_0 = \frac{v \cdot \Delta t}{\gamma} = \frac{L_0}{\gamma}$.
+
+Ogólnie każdy obiekt o długości spoczynkowej $L_0$, który pędzi obok obserwatora z prędkością $v$, ma wzdłuż kierunku ruchu długość krótszą:
+
+$$
+L = L_0 \sqrt{1 - \frac{v^2}{c^2}} = \frac{L_0}{\gamma}
+$$
+
+Czy dylatację czasu i skrócenie długości da się zobaczyć bezpośrednio w przyrodzie? Tak – i to nad naszą głową w każdej sekundzie! Około $15\text{ km}$ nad powierzchnią Ziemi cząstki promieniowania kosmicznego zderzają się z atmosferą i wytwarzają nietrwałe cząstki elementarne zwane **mionami**. Mion w spoczynku żyje średnio zaledwie $\Delta t_0 \approx 2{,}2 \cdot 10^{-6}\text{ s}$ (dwie milionowe części sekundy). Nawet gdyby leciał niemal z prędkością światła, bez teorii względności zdążyłby przebyć średnio tylko:
+
+$$
+s_{\text{klas}} = c \cdot \Delta t_0 \approx 3 \cdot 10^8\text{ m/s} \cdot 2{,}2 \cdot 10^{-6}\text{ s} = 660\text{ m}
+$$
+
+Tymczasem na powierzchni Ziemi – $15\text{ km}$ niżej! – detektory rejestrują mnóstwo mionów. Jak to możliwe? Zjawisko tłumaczą dwa równoważne punkty widzenia dla szybkich mionów lecących np. z prędkością $v \approx 0{,}999\,c$ ($\gamma \approx 22$):
+- **Z perspektywy obserwatora na Ziemi (dylatacja czasu)**: wewnętrzny zegar mionu biegnie dla nas około $22$ razy wolniej, więc średni czas jego życia wydłuża się do $\Delta t \approx 49\,\mu\text{s}$ – i bez trudu przelatuje on średnio blisko $15\text{ km}$ przez atmosferę.
+- **Z perspektywy mionu (skrócenie długości)**: jego własny zegar tyka normalnie ($2{,}2\,\mu\text{s}$), ale to pędząca ku niemu atmosfera Ziemi ulega wzdłuż kierunku lotu $22$-krotnemu skróceniu – z $15\text{ km}$ kurczy się do około $\frac{15\,000\text{ m}}{22} \approx 680\text{ m}$, czyli dystansu porównywalnego ze zwykłym zasięgiem mionu!
+
+## Ogólna teoria względności: winda Einsteina i zakrzywiona czasoprzestrzeń
+
+Szczególna teoria względności opisywała tylko ruch ze stałą prędkością. Przez kolejne dziesięć lat Einstein zastanawiał się, jak włączyć do tego obrazu przyspieszenie i grawitację. Przełom przyniosła myśl, którą nazwał „najszczęśliwszą w życiu” – **zasada równoważności** (ang. *equivalence principle*).
+
+Wyobraź sobie, że znajdujesz się w zamkniętej windzie bez okien. Upuszczasz klucze, a one spadają na podłogę z przyspieszeniem $9{,}81\text{ m/s}^2$. Czy potrafisz jakimkolwiek doświadczeniem wewnątrz kabiny rozstrzygnąć, czy winda stoi nieruchomo na Ziemi (gdzie działa grawitacja), czy też leci w pustej przestrzeni kosmicznej popychana silnikiem rakietowym z przyspieszeniem $a = 9{,}81\text{ m/s}^2$ ($a$ od ang. *acceleration*) w górę? Okazuje się, że **nie** – lokalnie (w małej kabinie, gdzie grawitację można uznać za jednorodną) oba te stany są fizycznie nierozróżnialne.
+
+A teraz puść w tej windzie poziomą wiązkę laserową od lewej ściany do prawej. W przyspieszającej rakiecie podłoga zbliża się do promienia podczas jego lotu, więc obserwator w środku zobaczy, że tor światła **ugina się w dół**. Skoro grawitacja jest lokalnie równoważna przyspieszeniu, to **grawitacja również musi zakrzywiać tor światła**! Ale światło w próżni biegnie zawsze po najprostszej możliwej linii w danej geometrii (linii geodezyjnej). Jedyny logiczny wniosek wstrząsnął fizyką XX wieku: w pobliżu dużych mas sama **czasoprzestrzeń** (ang. *spacetime*) jest zakrzywiona!
+
+```callout
+kind: definicja
+title: Ogólna teoria względności (general relativity, 1915)
+text: 'Grawitacja nie jest tajemniczą siłą działającą natychmiastowo na odległość przez pustą przestrzeń, lecz przejawem **zakrzywienia czasoprzestrzeni** (ang. *spacetime curvature*) wywołanego obecnością masy i energii. Planety i promienie światła poruszają się po najprostszych możliwych torach w tak wygiętej geometrii.'
+```
+
+```callout
+kind: uwaga
+title: Pułapka popularnej analogii z kulą na trampolinie
+text: 'Często pokazuje się grawitację jako ciężką kulę wgniatającą elastyczną gumę. To pomocny obrazek, ale pamiętaj o jego ograniczeniu: grawitacja zakrzywia nie tylko trójwymiarową przestrzeń, lecz **czterowymiarową czasoprzestrzeń** – w tym tempo upływu czasu! Im silniejsze pole grawitacyjne (bliżej masywnej planety, gwiazdy albo czarnej dziury), tym wolniej płynie czas (zjawisko **grawitacyjnej dylatacji czasu**).'
+```
+
+Ogólna teoria względności przewidziała zjawiska, które dziś obserwujemy rutynowo:
+- **Soczewkowanie grawitacyjne** (ang. *gravitational lensing*): światło odległych galaktyk ugina się wokół masywnych gromad galaktyk jak w szklanej soczewce, tworząc kosmiczne łuki i zwielokrotnione obrazy.
+- **Czarne dziury i horyzont zdarzeń** (ang. *black holes*, *event horizon*): w skrajnie zakrzywionej czasoprzestrzeni powstaje granica, za którą wszystkie tory prowadzą już tylko do wnętrza.
+- **Fale grawitacyjne** (ang. *gravitational waves*): zderzające się czarne dziury wywołują zmarszczki samej czasoprzestrzeni pędzące z prędkością światła (zarejestrowane po raz pierwszy bezpośrednio w 2015 roku przez obserwatoria LIGO).
+- **Korekta zegarów GPS**: na orbicie satelity poruszają się szybko, więc efekt **szczególnej teorii względności** spowalnia ich zegary o ok. $7\,\mu\text{s}$ na dobę. Jednak na wysokości $20\,200\text{ km}$ grawitacja Ziemi jest znacznie słabsza niż na powierzchni, więc efekt **ogólnej teorii względności** przyspiesza zegary na satelitach aż o ok. $45\,\mu\text{s}$ na dobę! Suma obu efektów daje dokładnie $+45 - 7 = +38\,\mu\text{s}$ dziennie – czyli owe $11{,}4\text{ km}$ błędu, od których zaczęła się nasza lekcja!
+
+## Słowniczek fizyka: polski, angielski i symbole
+
+| Pojęcie po polsku | Po angielsku | Symbol i pochodzenie |
+| :--- | :--- | :--- |
+| Prędkość światła w próżni | *Speed of light in vacuum* | $c$ (z łac. *celeritas* – szybkość) |
+| Prędkość i przyspieszenie | *Velocity*, *Acceleration* | $v$ (od *velocity*), $a$ (od *acceleration*) |
+| Czas / czas własny | *Time* / *Proper time* | $t$, $\Delta t_0$ (od *time*) |
+| Długość / długość własna | *Length* / *Proper length* | $L$, $L_0$ (od *Length*) |
+| Czynnik Lorentza | *Lorentz factor* | $\gamma = \frac{1}{\sqrt{1 - v^2/c^2}}$ (grecka *gamma*) |
+| Dylatacja czasu | *Time dilation* | rozciągnięcie upływu czasu w ruchu lub silnej grawitacji |
+| Skrócenie długości | *Length contraction* | skrócenie wymiaru wzdłuż kierunku ruchu |
+| Zasada równoważności | *Equivalence principle* | lokalna nierozróżnialność grawitacji i przyspieszenia |
+| Czasoprzestrzeń | *Spacetime* | czterowymiarowe połączenie przestrzeni i czasu |
+| Soczewkowanie i fale grawitacyjne | *Gravitational lensing*, *Gravitational waves* | ugięcie światła wokół mas i zmarszczki czasoprzestrzeni |
+
+## Zadania z rozwiązaniem
+
+```reveal
+title: 'Zadanie 1: Podróż kosmiczna z prędkością 0,6 c'
+prompt: 'Rakieta przyszłości leci z prędkością $v = 0{,}6\,c$ względem Ziemi. Na zegarze wewnątrz statku upływa dokładnie $\Delta t_0 = 8\text{ lat}$. Oblicz czynnik Lorentza $\gamma$ oraz sprawdź, ile lat upłynie w tym samym czasie na Ziemi.'
+hint: 'Najpierw policz $\frac{v^2}{c^2} = (0{,}6)^2 = 0{,}36$, a potem pierwiastek z $1 - 0{,}36$.'
+answer: |
+  1. Obliczamy stosunek kwadratów prędkości: $\frac{v^2}{c^2} = (0{,}6)^2 = 0{,}36$.
+  2. Obliczamy pierwiastek ze wzoru na czynnik Lorentza: $\sqrt{1 - 0{,}36} = \sqrt{0{,}64} = 0{,}8$.
+  3. Wyznaczamy czynnik Lorentza: $\gamma = \frac{1}{0{,}8} = 1{,}25$.
+  4. Obliczamy czas na Ziemi: $\Delta t = \gamma \cdot \Delta t_0 = 1{,}25 \cdot 8\text{ lat} = 10\text{ lat}$.
+  Podczas gdy załoga rakiety postarzeje się o $8$ lat, na Ziemi minie pełne $10$ lat.
+```
+
+```reveal
+title: 'Zadanie 2: Długość i czas pędzącego statku kosmicznego'
+prompt: 'Statek kosmiczny ma w spoczynku długość własną $L_0 = 100\text{ m}$. Przelatuje obok stacji badawczej z prędkością $v = 0{,}8\,c$. Oblicz: (a) jaką długość $L$ statku zmierzą przyrządy na stacji, (b) ile sekund upłynie na stacji, gdy na zegarze pokładowym statku minie dokładnie jedna minuta ($\Delta t_0 = 60\text{ s}$).'
+hint: 'Oblicz $\sqrt{1 - (0{,}8)^2} = \sqrt{1 - 0{,}64}$. Pamiętaj: długość mnożysz przez ten pierwiastek (skraca się), a czas przez ten pierwiastek dzielisz (wydłuża się).'
+answer: |
+  1. Wyznaczamy pierwiastek relatywistyczny:
+     $\sqrt{1 - \frac{v^2}{c^2}} = \sqrt{1 - (0{,}8)^2} = \sqrt{1 - 0{,}64} = \sqrt{0{,}36} = 0{,}6$.
+  2. **(a) Skrócenie długości**:
+     $L = L_0 \cdot 0{,}6 = 100\text{ m} \cdot 0{,}6 = 60\text{ m}$.
+     Dla obserwatorów na stacji statek skrócił się wzdłuż kierunku lotu ze $100\text{ m}$ do $60\text{ m}$.
+  3. **(b) Dylatacja czasu**:
+     $\Delta t = \frac{\Delta t_0}{0{,}6} = \frac{60\text{ s}}{0{,}6} = 100\text{ s}$.
+     Jednej minucie na pokładzie statku odpowiada na stacji aż $100$ sekund!
+```
+
+```match
+title: Połącz zjawisko relatywistyczne z jego dowodem lub wyjaśnieniem
+task: Dopasuj każdą parę.
+pairs:
+  - { left: 'Stałość prędkości światła $c$', right: 'Światło w próżni ma prędkość ok. 300 000 km/s niezależnie od ruchu źródła i obserwatora' }
+  - { left: 'Dylatacja czasu (*time dilation*)', right: 'Zegar świetlny w pędzącym pociągu tyka wolniej dla obserwatora na peronie' }
+  - { left: 'Skrócenie długości (*length contraction*)', right: 'Z perspektywy pędzącego mionu atmosfera Ziemi ma znacznie mniejszą grubość' }
+  - { left: 'Zasada równoważności (*equivalence principle*)', right: 'W zamkniętej windzie nie da się odróżnić grawitacji od jednostajnego przyspieszenia rakiety' }
+  - { left: 'Soczewkowanie grawitacyjne (*gravitational lensing*)', right: 'Zakrzywiona czasoprzestrzeń wokół masywnej galaktyki ugina promienie światła jak soczewka' }
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź, jak dobrze rozumiesz teorie względności
+questions:
+  - question: 'Dlaczego w eksperymencie myślowym z zegarem świetlnym jedno tyknięcie w pędzącym wagonie trwa dłużej z punktu widzenia osoby na peronie?'
+    options:
+      - text: 'Ponieważ dla osoby na peronie błysk światła przebywa dłuższą, ukośną drogę, a mimo to porusza się dokładnie z tą samą prędkością $c$.'
+        correct: true
+      - text: 'Ponieważ w pędzącym wagonie prędkość światła maleje proporcjonalnie do prędkości pociągu.'
+        feedback: 'Wręcz przeciwnie! Fundamentem teorii Einsteina jest to, że prędkość światła $c$ w próżni nigdy nie maleje i jest taka sama dla każdego obserwatora.'
+      - text: 'Ponieważ opór powietrza w wagonie hamuje fotony.'
+        feedback: 'Zegar świetlny działa w próżni; spowolnienie wynika z samej geometrii przestrzeni i czasu.'
+  - question: 'Miony z górnych warstw atmosfery docierają do powierzchni Ziemi, choć przy swoim krótkim czasie życia w spoczynku powinny się rozpaść po kilkuset metrach. Jak tłumaczy to szczególna teoria względności z punktu widzenia samego mionu?'
+    options:
+      - text: 'Czas mionu płynie dla niego normalnie, ale pędząca ku niemu atmosfera Ziemi ulega silnemu skróceniu długości.'
+        correct: true
+      - text: 'Mion porusza się z prędkością dziesięciokrotnie większą od prędkości światła $c$.'
+        feedback: 'Żadna cząstka mająca masę nie może osiągnąć ani przekroczyć prędkości światła $c$.'
+      - text: 'Grawitacja Ziemi wyłącza rozpad promieniotwórczy mionów.'
+        feedback: 'Decydującym zjawiskiem jest tu ruch z prędkością bliską $c$ (skrócenie długości w układzie mionu, a dylatacja czasu w układzie Ziemi).'
+  - question: 'W systemie GPS działają jednocześnie dwa efekty relatywistyczne: szybki ruch satelity (STW) oraz słabsza grawitacja na orbicie (OTW). Jak wpływają one na tempo zegara satelitarnego względem zegara na Ziemi?'
+    options:
+      - text: 'Ruch go spowalnia (ok. -7 mikrosekund na dobę), ale słabsza grawitacja go przyspiesza (ok. +45 mikrosekund na dobę), więc łącznie spieszy się o ok. 38 mikrosekund dziennie.'
+        correct: true
+      - text: 'Oba efekty dokładnie się znoszą do zera, więc GPS nie wymaga żadnych poprawek Einsteina.'
+        feedback: 'Efekt grawitacyjny jest na orbicie GPS znacznie silniejszy niż efekt prędkości – bez korekty błąd rósłby o ponad 11 km dziennie.'
+      - text: 'Słabsza grawitacja na orbicie spowalnia zegar satelity aż do zatrzymania.'
+        feedback: 'Jest odwrotnie: to silniejsza grawitacja (bliżej masy) spowalnia czas, więc wyżej nad Ziemią czas płynie szybciej.'
+  - question: 'Jeśli cząstka pędzi z prędkością $v = 0{,}6\,c$ (dla której $\sqrt{1 - v^2/c^2} = 0{,}8$), to jak zmienia się czas jej życia mierzony w laboratorium względem czasu życia w spoczynku $\Delta t_0$?'
+    options:
+      - text: 'Wydłuża się i wynosi $1{,}25 \cdot \Delta t_0$.'
+        correct: true
+      - text: 'Skraca się i wynosi $0{,}8 \cdot \Delta t_0$.'
+        feedback: 'Pamiętaj o wzorze: $\Delta t = \frac{\Delta t_0}{\sqrt{1 - v^2/c^2}} = \frac{\Delta t_0}{0{,}8} = 1{,}25 \cdot \Delta t_0$. Zegar w ruchu tyka wolniej, więc cząstka żyje dłużej.'
+      - text: 'Nie zmienia się, bo $0{,}6\,c$ to za mała prędkość na efekty relatywistyczne.'
+        feedback: 'Przy $60\%$ prędkości światła efekty relatywistyczne wynoszą już aż $25\%$!'
+```
+
+## Podsumowanie
+
+- Fundamentem **szczególnej teorii względności** (*special relativity*) jest doświadczalny fakt, że **prędkość światła w próżni** ($c \approx 300\,000\text{ km/s}$) jest jednakowa dla każdego obserwatora w układzie inercjalnym.
+- Bezpośrednim skutkiem stałości $c$ są **dylatacja czasu** ($\Delta t = \gamma \Delta t_0$) oraz **skrócenie długości** ($L = L_0 / \gamma$), świetnie potwierdzone m.in. przez miony kosmiczne docierające do powierzchni Ziemi.
+- **Ogólna teoria względności** (*general relativity*) wychodzi od **zasady równoważności** grawitacji i przyspieszenia i opisuje grawitację jako **zakrzywienie czasoprzestrzeni** przez masę i energię.
+- W silniejszym polu grawitacyjnym czas płynie wolniej, a światło ugina się wokół wielkich mas (**soczewkowanie grawitacyjne**).
+- Codzienna dokładność **nawigacji GPS** dowodzi prawdziwości obu teorii Einsteina naraz: bez korekty $+38\,\mu\text{s/dobę}$ błąd położenia rósłby o ponad $11\text{ km}$ każdego dnia.

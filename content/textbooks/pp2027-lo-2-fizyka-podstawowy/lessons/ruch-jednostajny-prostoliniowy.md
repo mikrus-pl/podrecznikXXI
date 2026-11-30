@@ -1,0 +1,242 @@
+---
+title: "Ruch jednostajny prostoliniowy i pole pod wykresem v(t)"
+requirements: ["VII.2"]
+minutes: 45
+status: szkic
+goals:
+  - wyjaśnisz względność ruchu i rolę układu odniesienia na przykładach z życia,
+  - zdefiniujesz ruch jednostajny prostoliniowy i powiążesz jego wzór z nazwami angielskimi i łacińskimi,
+  - uzasadnisz fizycznie, dlaczego pole pod wykresem v(t) jest równe przebytej drodze,
+  - opiszesz sposoby doświadczalnego badania ruchu jednostajnego i obliczysz drogę z wykresu v(t).
+keywords: [ruch jednostajny prostoliniowy, prędkość stała, układ odniesienia, względność ruchu, wykres v(t), wykres s(t), pole pod wykresem, prędkość średnia]
+---
+
+## Kawa w pociągu jadącym 160 km/h – czy ona się porusza?
+
+Siedzisz przy oknie w szybkim pociągu, który jedzie idealnie równo po prostym torze z prędkością $160\text{ km/h}$ (czyli ponad $44\text{ m}$ w każdą sekundę!). Na stoliku przed Tobą stoi kubek z gorącą kawą. Powierzchnia płynu jest idealnie płaska, nic się nie rozlewa, a kiedy sięgasz po kubek, stoi dokładnie tam, gdzie stał przed chwilą.
+
+Zadaj sobie proste, lecz głębokie pytanie: **czy ta kawa się porusza, czy jest w spoczynku?**
+
+Z Twojej perspektywy – względem stolika i wagonu – kawa jest w **całkowitym spoczynku** ($v = 0$). Ale dla osoby stojącej na peronie, którą właśnie mijacie, ten sam kubek z kawą śmiga obok niej z prędkością $160\text{ km/h}$! Kto z Was ma rację? **Obie strony mają rację!**
+
+W przyrodzie nie istnieje „absolutny spoczynek”. Nawet gdy siedzisz nieruchomo w pokoju, Ziemia obraca Cię wokół własnej osi i jednocześnie pędzi wokół Słońca z szybkością około $30\text{ km/s}$ ($108\,000\text{ km/h}$). Dlatego w fizyce każde zdanie o ruchu musi wskazywać (jawnie lub domyślnie) **układ odniesienia** (ang. *frame of reference*) – czyli ciało, względem którego mierzymy położenie i czas. Tę cechę natury nazywamy **względnością ruchu**.
+
+## Czym jest ruch jednostajny prostoliniowy?
+
+Gdy już wybierzemy układ odniesienia (na przykład tory kolejowe lub ziemię), możemy opisać najprostszy możliwy rodzaj ruchu – **ruch jednostajny prostoliniowy** (ang. *uniform rectilinear motion*). Rozłóżmy tę nazwę na dwa konkretne warunki:
+
+- **Prostoliniowy** (*rectilinear*) – tor ruchu jest linią prostą; ciało nie zakręca i nie zawraca.
+- **Jednostajny** (*uniform*) – w każdych jednakowych odstępach czasu (np. w każdej kolejnej sekundzie) ciało pokonuje dokładnie takie same odcinki drogi.
+
+Połączenie obu warunków oznacza jedno krótkie zdanie w języku wektorów: **wektor prędkości jest stały** ($\vec{v} = \text{const}$) – nie zmienia się ani jego wartość, ani kierunek, ani zwrot.
+
+Spójrz na wielkości występujące w opisie tego ruchu i ich językowe korzenie:
+
+- **prędkość** – ang. *velocity* $\to$ symbol $v$ (lub wektorowo $\vec{v}$), jednostka $\text{m/s}$,
+- **droga** – ang. *distance*, symbol $s$ pochodzi od łacińskiego *spatium* (przestrzeń, odcinek drogi), jednostka $\text{m}$,
+- **czas** – ang. *time* $\to$ symbol $t$, jednostka $\text{s}$.
+
+```callout
+kind: definicja
+title: Prędkość i droga w ruchu jednostajnym prostoliniowym
+text: |
+  W ruchu jednostajnym prostoliniowym iloraz przebytej drogi $s$ i czasu jej trwania $t$ jest stały i równy wartości prędkości $v$:
+
+  $v = \frac{s}{t}$ oraz po przekształceniu $s = v \cdot t$ i $t = \frac{s}{v}$.
+
+  Fizyczny sens prędkości $v = 8\text{ m/s}$ brzmi: **w każdą pojedynczą sekundę ciało pokonuje dokładnie $8$ metrów**.
+```
+
+Jeśli ciało zaczyna ruch na osi liczbowej $x$ w początkowym położeniu $x_0$ (ang. *initial position*), to jego położenie (ang. *position*) po czasie $t$ wynosi po prostu:
+
+$$
+x(t) = x_0 + v_x \cdot t
+$$
+
+Symbol $v_x$ oznacza tu współrzędną prędkości (ang. *velocity component*) wzdłuż osi $x$ – ma znak $+$ przy ruchu zgodnie ze zwrotem osi, a znak $-$ przy ruchu w stronę przeciwną. To wzór znany z matematyki jako funkcja liniowa – i zaraz zobaczymy, jak pięknie przekłada się on na wykresy.
+
+## Głębokie „dlaczego?”: jak pole na wykresie może być drogą?
+
+Na pierwszy rzut oka twierdzenie „droga jest równa polu figury pod wykresem $v(t)$” brzmi niemal absurdalnie. Przecież w geometrii pole mierzy się w centymetrach albo metrach kwadratowych ($\text{m}^2$), a droga to długość w metrach ($\text{m}$)! Skąd więc ta równość?
+
+Cała tajemnica znika, kiedy spojrzysz na **jednostki na osiach wykresu**:
+
+- Oś pionowa nie jest wyrażona w centymetrach, tylko w metrach na sekundę ($\frac{\text{m}}{\text{s}}$).
+- Oś pozioma nie jest wyrażona w centymetrach, tylko w sekundach ($\text{s}$).
+
+Kiedy obliczasz „pole prostokąta” pod poziomą linią $v = \text{const}$, mnożysz jego „wysokość” ($v$) przez „szerokość” ($t$). Zobacz, co dzieje się wtedy z jednostkami:
+
+$$
+\text{Pole} = v \cdot t \qquad \longrightarrow \qquad \frac{\text{m}}{\text{s}} \cdot \text{s} = \text{m}
+$$
+
+Sekundy w mianowniku i liczniku **skracają się**, zostawiając czyste metry!
+
+Jest jednak jeszcze głębszy, genialny obraz „na chłopski rozum”, który stanowi pomost aż do matematyki wyższej (rachunku całkowego). Wyobraź sobie skuter jadący ze stałą prędkością $v = 5\text{ m/s}$ przez $6\text{ s}$. Pokrój prostokąt pod wykresem $v(t)$ na wąskie, pionowe paski o szerokości dokładnie $1\text{ s}$ każdy:
+
+```text
+  Wykres v(t)                              Wykres s(t)
+  v [m/s]                                  s [m]
+   6 |                                      30 |                    * (6 s, 30 m)
+   5 +---+---+---+---+---+---+              25 |                 *
+     |5m |5m |5m |5m |5m |5m |              20 |              *
+     |   |   |   |   |   |   |              15 |           *
+     |   |   |   |   |   |   |              10 |        *
+   0 +---+---+---+---+---+---+--> t [s]      5 |     *
+     0   1   2   3   4   5   6               0 +--+--+--+--+--+--+--> t [s]
+     |<----- 6 paskow po 5 m ----->|           0  1  2  3  4  5  6
+     Pole = 5 m/s * 6 s = 30 m                 Nachylenie = 30 m / 6 s = 5 m/s
+```
+
+Spójrz na każdy pojedynczy pasek po lewej stronie: ma wysokość $5\text{ m/s}$ i szerokość $1\text{ s}$, więc reprezentuje dokładnie **$5\text{ m}$ drogi** pokonanej w tej jednej sekundzie. W drugiej sekundzie skuter dokłada kolejny pasek $5\text{ m}$ (razem $10\text{ m}$), w trzeciej – następny ($15\text{ m}$), aż po $6\text{ s}$ suma wszystkich sześciu pasków daje $6 \cdot 5\text{ m} = 30\text{ m}$, czyli dokładnie pole całego prostokąta!
+
+To rozumowanie jest tak potężne, że działa nawet wtedy, gdy prędkość się zmienia (na przykład rośnie albo maleje) – w kolejnej lekcji pokroimy na paski trójkąt i trapez!
+
+```callout
+kind: uwaga
+title: Najczęstsza pułapka przy czytaniu wykresów!
+text: |
+  Zawsze najpierw patrz na **podpis osi pionowej**! Pozioma linia nad osią czasu oznacza dwie zupełnie różne rzeczy:
+
+  - na wykresie **$s(t)$** linia pozioma znaczy, że droga się nie zmienia – ciało **stoi w miejscu** ($v = 0$),
+  - na wykresie **$v(t)$** linia pozioma (na wysokości $v > 0$) znaczy, że prędkość jest stała – ciało **jedzie ruchem jednostajnym**.
+
+  A na wykresie $s(t)$ im bardziej stroma jest linia prosta (większe nachylenie, ang. *slope*), tym większa jest prędkość ciała.
+```
+
+## Jak badamy ruch jednostajny w pracowni i w codziennym życiu?
+
+W naturze idealnie stałą prędkość trzeba umieć wywołać i zmierzyć, bo zazwyczaj tarcie spowalnia poruszające się przedmioty. Zobacz trzy sprawdzone sposoby badania ruchu jednostajnego:
+
+```steps
+title: Trzy laboratoria badania ruchu jednostajnego
+steps:
+  - icon: 🫧
+    title: Pęcherzyk powietrza w rurce z cieczą
+    text: 'Klasyczne doświadczenie w szkolnej pracowni. Przezroczysta rurka wypełniona wodą lub gliceryną ma w środku jeden pęcherzyk powietrza i znaczniki co $10\text{ cm}$. Po lekkim pochyleniu rurki składowa siły wyporu wzdłuż rurki szybko równoważy się z oporem cieczy i pęcherzyk płynie ze stałą prędkością. Mierzysz stoperem czasy mijania kolejnych kresek i sprawdzasz, czy wykres $s(t)$ tworzy linię prostą.'
+  - icon: 🛒
+    title: Wózek na torze i analiza wideo
+    text: 'Wózek puszczony na torze powietrznym (gdzie poduszka powietrza niemal likwiduje tarcie) albo na lekko nachylonej szynie (tak dobranej, by nieznaczna składowa ciężaru równoważyła opory toczenia) porusza się bez zwalniania. Czas przejazdu rejestrują bramki fotoelektryczne albo zwykły smartfon nagrywający wideo (np. $30$ lub $60$ klatek na sekundę) na tle przymiaru linijkowego.'
+  - icon: 📱
+    title: Krokomierz, zegarek sportowy i GPS
+    text: 'Podczas marszu, biegu czy jazdy na rowerze aplikacja sportowa zapisuje Twoje położenie co sekundę i rysuje profil szybkości. Na płaskim, równym odcinku drogi wykres $v(t)$ układa się niemal poziomo, a aplikacja liczy dystans dokładnie jak fizyk – sumując małe odcinki $v \cdot \Delta t$!'
+done: Wiem, jak zbadać ruch jednostajny doświadczalnie
+```
+
+Spójrz na przykładowe, realistyczne wyniki pomiaru ruchu pęcherzyka powietrza w pochylonej rurce z wodą:
+
+| Przebyta droga $s\text{ [cm]}$ | $0$ | $10$ | $20$ | $30$ | $40$ | $50$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| Zmierzony czas $t\text{ [s]}$ | $0{,}0$ | $1{,}6$ | $3{,}1$ | $4{,}8$ | $6{,}4$ | $8{,}0$ |
+| Iloraz $v = \frac{s}{t}\text{ [cm/s]}$ | – | $6{,}25$ | $6{,}45$ | $6{,}25$ | $6{,}25$ | $6{,}25$ |
+
+Zauważ ważną cechę prawdziwych danych laboratoryjnych: przy $20\text{ cm}$ stoper zatrzymał się ułamek sekundy wcześniej ($3{,}1\text{ s}$ zamiast idealnego $3{,}2\text{ s}$), więc wynik wyszedł $6{,}45\text{ cm/s}$ zamiast $6{,}25\text{ cm/s}$. Taki drobny rozrzut wynika z ludzkiego czasu reakcji – mimo niego widać wyraźnie, że prędkość pęcherzyka jest stała i wynosi około $6{,}3\text{ cm/s}$ ($0{,}063\text{ m/s}$).
+
+## Przykład rozwiązany krok po kroku
+
+**Problem:** Pociąg podmiejski na prostym odcinku toru jedzie przez pierwsze $30\text{ s}$ ze stałą prędkością $v_1 = 20\text{ m/s}$. Następnie wjeżdża w strefę ograniczenia prędkości i przez kolejne $20\text{ s}$ porusza się ze stałą prędkością $v_2 = 15\text{ m/s}$. Oblicz całkowitą drogę pociągu metodą pola pod wykresem $v(t)$ oraz jego prędkość średnią na całym odcinku.
+
+**Rozwiązanie:**
+
+1. Wyobraź sobie wykres $v(t)$ – tworzą go dwa przylegające prostokąty (wyższy o szerokości $30\text{ s}$ i niższy o szerokości $20\text{ s}$). Obliczamy pole każdego z nich:
+
+$$
+s_1 = v_1 \cdot t_1 = 20\text{ }\frac{\text{m}}{\text{s}} \cdot 30\text{ s} = 600\text{ m}
+$$
+
+$$
+s_2 = v_2 \cdot t_2 = 15\text{ }\frac{\text{m}}{\text{s}} \cdot 20\text{ s} = 300\text{ m}
+$$
+
+2. Sumujemy oba pola, aby otrzymać całkowitą drogę:
+
+$$
+s = s_1 + s_2 = 600\text{ m} + 300\text{ m} = 900\text{ m}
+$$
+
+3. Prędkość średnia (ściślej szybkość średnia, ang. *average speed*, oznaczana $v_{\text{śr}}$ – w ruchu prostoliniowym w jedną stronę równa wartości średniej prędkości) to **całkowita droga podzielona przez całkowity czas** ($t = 30\text{ s} + 20\text{ s} = 50\text{ s}$):
+
+$$
+v_{\text{śr}} = \frac{s}{t} = \frac{900\text{ m}}{50\text{ s}} = 18\text{ }\frac{\text{m}}{\text{s}}
+$$
+
+Zwróć uwagę na bardzo pouczający szczegół: średnia prędkość wyszła $18\text{ m/s}$, a **nie** średnia arytmetyczna $\frac{20 + 15}{2} = 17{,}5\text{ m/s}$! Dlaczego? Ponieważ pociąg jechał dłużej z większą prędkością ($30\text{ s}$ wobec $20\text{ s}$), więc to ona miała większy „wpływ” na wynik.
+
+## Zadania do samodzielnego sprawdzenia
+
+```reveal
+title: 'Zadanie 1: Droga rowerzystki z trzech etapów na wykresie v(t)'
+prompt: 'Rowerzystka jedzie ścieżką prostoliniową: od $t = 0\text{ s}$ do $t = 10\text{ s}$ ze stałą prędkością $6\text{ m/s}$, od $10\text{ s}$ do $15\text{ s}$ stoi na czerwonym świetle ($v = 0\text{ m/s}$), a od $15\text{ s}$ do $25\text{ s}$ jedzie ze stałą prędkością $8\text{ m/s}$. Oblicz całkowitą przebytą drogę (jako pole pod wykresem) oraz prędkość średnią na całym $25$-sekundowym odcinku.'
+hint: 'Policz pole każdego z trzech przedziałów czasu oddzielnie (dla postoju pole wynosi zero). Pamiętaj, że do całkowitego czasu wlicza się również $5\text{ s}$ postoju na światłach!'
+answer: 'Etap 1 ($10\text{ s}$): $s_1 = 6\text{ m/s} \cdot 10\text{ s} = 60\text{ m}$. Etap 2 (postój $5\text{ s}$): $s_2 = 0\text{ m/s} \cdot 5\text{ s} = 0\text{ m}$. Etap 3 ($25\text{ s} - 15\text{ s} = 10\text{ s}$): $s_3 = 8\text{ m/s} \cdot 10\text{ s} = 80\text{ m}$. Łączna droga to $s = 60\text{ m} + 0\text{ m} + 80\text{ m} = 140\text{ m}$. Prędkość średnia w całym czasie $25\text{ s}$ wynosi $v_{\text{śr}} = \frac{140\text{ m}}{25\text{ s}} = 5{,}6\text{ m/s}$.'
+```
+
+```reveal
+title: 'Zadanie 2: Względność ruchu na dwóch torach'
+prompt: 'Po sąsiednich, równoległych torach jadą pociąg ekspresowy ($108\text{ km/h}$) oraz pociąg towarowy ($72\text{ km/h}$) o długości $400\text{ m}$. Oblicz wartość prędkości względnej ekspresu względem towarowego oraz czas, przez jaki pasażerka przy oknie ekspresu mija cały pociąg towarowy, gdy oba pociągi jadą: a) w tę samą stronę, b) naprzeciw siebie.'
+hint: 'Zamień najpierw obie prędkości na $\text{m/s}$ (podziel przez $3{,}6$). Gdy pociągi jadą w tę samą stronę, prędkości się odejmują; gdy jadą naprzeciw siebie – dodają.'
+answer: 'Przeliczamy: $108\text{ km/h} = 30\text{ m/s}$ oraz $72\text{ km/h} = 20\text{ m/s}$. a) Jadąc w tę samą stronę, ekspres wyprzedza towarowy z prędkością względną $v_{\text{wzgl}} = 30\text{ m/s} - 20\text{ m/s} = 10\text{ m/s}$ ($36\text{ km/h}$). Minięcie $400\text{ m}$ trwa $t = \frac{400\text{ m}}{10\text{ m/s}} = 40\text{ s}$. b) Jadąc naprzeciw siebie, pociągi mijają się z prędkością względną $v_{\text{wzgl}} = 30\text{ m/s} + 20\text{ m/s} = 50\text{ m/s}$ ($180\text{ km/h}$). Wtedy pasażerka mija cały pociąg towarowy w zaledwie $t = \frac{400\text{ m}}{50\text{ m/s}} = 8\text{ s}$!'
+```
+
+## Fiszki: język i intuicje ruchu jednostajnego
+
+```flashcards
+title: Powtórz pojęcia po polsku i po angielsku
+cards:
+  - { front: 'Ruch jednostajny prostoliniowy', back: 'ang. uniform rectilinear motion – ruch po prostej ze stałym wektorem prędkości ($\vec{v} = \text{const}$)' }
+  - { front: 'Układ odniesienia', back: 'ang. frame of reference – wybrane ciało (z zegarem i osiami), względem którego opisujemy ruch' }
+  - { front: 'Symbol drogi $s$', back: 'ang. distance; litera $s$ pochodzi od łacińskiego słowa spatium (odległość, przestrzeń)' }
+  - { front: 'Pole pod wykresem $v(t)$', back: 'Jest liczbowo równe przebytej drodze, ponieważ mnożenie jednostek $\frac{\text{m}}{\text{s}} \cdot \text{s}$ daje metry ($\text{m}$)' }
+  - { front: 'Nachylenie (ang. slope) wykresu $s(t)$', back: 'Im bardziej stroma prosta na wykresie $s(t)$, tym większa stała prędkość ciała' }
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: 'Dlaczego pole prostokąta pod wykresem $v(t)$ w ruchu jednostajnym jest równe przebytej drodze, a nie powierzchni w metrach kwadratowych?'
+    options:
+      - text: 'Bo „wysokość” prostokąta ma jednostkę $\text{m/s}$, a „szerokość” jednostkę $\text{s}$, więc po pomnożeniu sekundy się skracają i zostają metry.'
+        correct: true
+      - text: 'Bo na każdym wykresie fizycznym pole zawsze ma jednostkę metrów.'
+        feedback: 'Nie na każdym! Jednostka pola pod wykresem zależy zawsze od iloczynu jednostek obu osi – na przykład pod wykresem siły od drogi daje dżule (pracę).'
+      - text: 'To tylko umowna reguła bez związku z jednostkami na osiach.'
+        feedback: 'W fizyce analiza jednostek zawsze potwierdza sens wzoru: $\frac{\text{m}}{\text{s}} \cdot \text{s} = \text{m}$ daje dokładnie jednostkę drogi.'
+    explanation: 'Każdy pasek o szerokości $1\text{ s}$ pod wykresem $v(t)$ odpowiada drodze przebytej w ciągu tej jednej sekundy, a iloczyn jednostek $\frac{\text{m}}{\text{s}} \cdot \text{s} = \text{m}$.'
+  - question: 'Pasażer siedzi w autobusie jadącym prostą ulicą ze stałą prędkością $50\text{ km/h}$ i trzyma na kolanach plecak. Które zdanie jest poprawne?'
+    options:
+      - text: 'Plecak jest w spoczynku względem autobusu, ale porusza się z prędkością $50\text{ km/h}$ względem przystanku na chodniku.'
+        correct: true
+      - text: 'Plecak na pewno się porusza, niezależnie od wybranego układu odniesienia.'
+        feedback: 'Stan spoczynku lub ruchu zależy od układu odniesienia – względem fotela i pasażera plecak w ogóle nie zmienia położenia.'
+      - text: 'Plecak stoi w miejscu względem Ziemi, bo pasażer trzyma go nieruchomo.'
+        feedback: 'Pasażer wraz z autobusem przemieszcza się względem Ziemi, więc plecak również jedzie $50\text{ km/h}$ względem ulicy.'
+    explanation: 'Ruch jest względny: to samo ciało może jednocześnie spoczywać względem jednego układu odniesienia (autobusu) i poruszać się względem innego (chodnika).'
+  - question: 'Na wykresie $v(t)$ od chwili $t_1 = 5\text{ s}$ do chwili $t_2 = 20\text{ s}$ widnieje poziomy odcinek na wysokości $v = 12\text{ m/s}$. Jaką drogę przebyło ciało dokładnie w tym przedziale czasu?'
+    options:
+      - text: '$180\text{ m}$'
+        correct: true
+      - text: '$240\text{ m}$'
+        feedback: 'Uwaga na szerokość prostokąta! Przedział trwa od $5\text{ s}$ do $20\text{ s}$, czyli $\Delta t = 20\text{ s} - 5\text{ s} = 15\text{ s}$, a nie $20\text{ s}$.'
+      - text: '$0\text{ m}$, bo linia jest pozioma'
+        feedback: 'Pozioma linia oznacza spoczynek na wykresie $s(t)$, a nie na wykresie $v(t)$! Tu prędkość cały czas wynosi $12\text{ m/s}$.'
+    explanation: 'Szerokość prostokąta wynosi $\Delta t = 20\text{ s} - 5\text{ s} = 15\text{ s}$, a wysokość $v = 12\text{ m/s}$. Pole daje drogę $s = 12\text{ m/s} \cdot 15\text{ s} = 180\text{ m}$.'
+  - question: 'Na wspólnym wykresie $s(t)$ narysowano dwie półproste wychodzące z punktu $(0, 0)$ dla biegacza A i biegacza B. Linia biegacza A biegnie wyraźnie bardziej stromo w górę niż linia biegacza B. Co z tego wynika?'
+    options:
+      - text: 'Biegacz A porusza się z większą stałą prędkością niż biegacz B.'
+        correct: true
+      - text: 'Biegacz A przyspiesza, a biegacz B biegnie ze stałą prędkością.'
+        feedback: 'Obie linie są proste, więc obaj biegacze poruszają się ruchem jednostajnym (ze stałą prędkością). Różnią się tylko jej wartością.'
+      - text: 'Biegacz B wyprzedza biegacza A, bo jego linia jest dłuższa w prawo.'
+        feedback: 'W tym samym czasie $t$ wyżej leży punkt na bardziej stromej linii A, co oznacza większą przebytą drogę.'
+    explanation: 'Na wykresie $s(t)$ nachylenie linii prostej jest równe prędkości $v = \frac{s}{t}$ – im bardziej stroma prosta, tym większa prędkość.'
+```
+
+## Podsumowanie
+
+- **Ruch jest względny** – bez wskazania **układu odniesienia** (*frame of reference*) nie da się powiedzieć, czy ciało spoczywa, czy się porusza.
+- W **ruchu jednostajnym prostoliniowym** (*uniform rectilinear motion*) wektor prędkości jest stały ($\vec{v} = \text{const}$), a drogę i prędkość łączą wzory $v = \frac{s}{t}$ oraz $s = v \cdot t$.
+- **Pole pod wykresem $v(t)$** jest równe przebytej drodze, ponieważ mnożenie jednostek $\frac{\text{m}}{\text{s}} \cdot \text{s} = \text{m}$ daje metry, a każdy pasek o szerokości $1\text{ s}$ odpowiada drodze pokonanej w ciągu jednej sekundy.
+- Na wykresie $s(t)$ ruch jednostajny to skośna linia prosta (im bardziej stroma, tym większa prędkość), a linia pozioma oznacza spoczynek; na wykresie $v(t)$ pozioma linia nad osią oznacza ruch ze stałą prędkością.
+- **Prędkość średnia** to zawsze **całkowita droga podzielona przez całkowity czas** (włącznie z postojami), a nie zwykła średnia arytmetyczna prędkości z poszczególnych etapów.

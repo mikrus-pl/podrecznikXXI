@@ -1,0 +1,259 @@
+---
+title: "Pole elektrostatyczne, linie pola i klatka Faradaya w czasie burzy"
+requirements: ["X.3", "X.4"]
+minutes: 45
+status: szkic
+goals:
+  - wyjaśnisz, czym jest pole elektrostatyczne oraz obliczysz jego natężenie ze wzoru E = F/q₀,
+  - odczytasz z mapy linii pola kierunek i względną wartość natężenia pola oraz uzasadnisz, dlaczego linie pola nigdy się nie przecinają,
+  - wytłumaczysz na poziomie swobodnych elektronów, jak działa klatka Faradaya i dlaczego wewnątrz metalowej powłoki pole elektryczne wynosi zero,
+  - uzasadnisz fizycznie zasady bezpieczeństwa podczas burzy (w samochodzie, w górach, na otwartej przestrzeni i nad wodą).
+keywords: [pole elektrostatyczne, natężenie pola, ładunek próbny, linie pola elektrycznego, pole jednorodne, klatka Faradaya, napięcie krokowe, bezpieczeństwo w czasie burzy]
+---
+
+## Piorun uderza w samochód – dlaczego pasażerowie wychodzą bez szwanku?
+
+Jedziesz samochodem podczas gwałtownej letniej burzy. Nagle w metalowy dach tuż nad Twoją głową uderza piorun – potężny impuls prądu o natężeniu kilkudziesięciu tysięcy amperów! Błysk oślepia, huk ogłusza, ale osoby siedzące w środku nie doznają nawet lekkiego porażenia.
+
+Gdy zapytasz przechodniów, dlaczego auto ochroniło pasażerów, niemal każdy odpowie bez wahania: „Bo samochód stoi na gumowych oponach, a guma jest izolatorem!”. **Zatrzymaj się na chwilę i sprawdź tę teorię zdrowym rozsądkiem.** Ten piorun właśnie przeskoczył przez **dwa kilometry** powietrza – doskonałego izolatora! Czy naprawdę wierzysz, że po pokonaniu $2\,000$ metrów powietrza piorun nagle przestraszy się $15$ centymetrów mokrej gumy? Zdecydowanie nie – prąd bez trudu przeskakuje z podwozia po mokrej powierzchni opon do asfaltu!
+
+Prawdziwa odpowiedź kryje się w jednym z najpiękniejszych pojęć fizyki: w **polu elektrostatycznym** i w zachowaniu swobodnych elektronów wewnątrz metalu, czyli w tzw. **klatce Faradaya**.
+
+## Głębokie „dlaczego?”: jak ładunki „wiedzą o sobie” przez pustkę?
+
+Zanim wejdziemy do metalowego auta, rozwiążmy jeszcze głębszą zagadkę. Wyobraź sobie dwa ładunki elektryczne zawieszone w idealnej próżni, w odległości jednego metra od siebie. Między nimi nie ma żadnego sznurka, żadnego patyka, nawet jednej cząsteczki powietrza. A mimo to ładunek A popycha ładunek B!
+
+**Jak ładunek B „wie”, że ładunek A w ogóle istnieje?**
+
+W XIX wieku angielski samouk i genialny eksperymentator **Michael Faraday** zaproponował rewolucyjną odpowiedź, która zmieniła całą fizykę. Uznał, że ładunki nie działają na siebie „magicznie na odległość” (*action at a distance*). Zamiast tego **każdy ładunek zmienia stan samej przestrzeni wokół siebie** – wytwarza wokół siebie **pole elektrostatyczne** (ang. *electric field*).
+
+Pomyśl o tym tak:
+- Ładunek źródłowy $Q$ rozpościera w przestrzeni wokół siebie niewidzialną „mapę napięć” – pole elektrostatyczne.
+- Gdy w jakimś punkcie tej przestrzeni umieścisz drugi ładunek, **nie rozmawia on bezpośrednio z dalekim ładunkiem $Q$**, lecz czuje pole w tym konkretnym punkcie, w którym sam się znajduje!
+- Pole jest zupełnie realnym bytem fizycznym: przenosi energię, a gdy nagle szarpniesz ładunek $Q$, zmiana pola nie dotrze do drugiego ładunku natychmiast, lecz pobiegnie przez przestrzeń z prędkością światła $c$ (jako fala elektromagnetyczna!).
+
+## Natężenie pola elektrostatycznego – jak zmierzyć niewidzialne?
+
+Jak zmierzyć, czy pole w danym punkcie pokoju jest silne, czy słabe i w którą stronę pcha ładunki? Wprowadzamy mały dodatni **ładunek próbny** $q_0$ (ang. *test charge*) – na tyle niewielki, aby sam nie poprzestawiał ładunków, które badamy. Mierzymy siłę $\vec{F}$, jaka działa na niego w tym punkcie, i dzielimy tę siłę przez wartość ładunku próbnego:
+
+```callout
+kind: definicja
+title: 'Natężenie pola elektrostatycznego (Electric field strength)'
+text: '**Natężenie pola elektrostatycznego** $\vec{E}$ w danym punkcie przestrzeni to wielkość wektorowa równa stosunkowi siły elektrostatycznej $\vec{F}$ działającej na dodatni ładunek próbny $q_0$ umieszczony w tym punkcie do wartości tego ładunku.'
+```
+
+$$
+\vec{E} = \frac{\vec{F}}{q_0}, \qquad E = \frac{F}{q_0}
+$$
+
+Sprawdźmy pochodzenie liter i jednostek w zestawieniu polsko-angielskim:
+
+| wielkość po polsku | po angielsku (źródło symbolu) | symbol | jednostka w układzie SI |
+|---|---|---|---|
+| natężenie pola elektrycznego | *electric field strength* (*Electric*) | $\vec{E}$ | $\frac{\text{N}}{\text{C}}$ (równoważnie $\frac{\text{V}}{\text{m}}$) |
+| siła elektrostatyczna | *electrostatic force* (*Force*) | $\vec{F}$ | niuton ($\text{N}$) |
+| ładunek źródłowy | *source charge* (*Quantity*) | $Q$ | kulomb ($\text{C}$) |
+| ładunek próbny | *test charge* | $q_0$ | kulomb ($\text{C}$) |
+
+Zwróć uwagę na bardzo ważną własność: **natężenie $E$ NIE zależy od ładunku próbnego $q_0$!** Jeśli włożysz w to samo miejsce dwa razy większy ładunek próbny, to zadziała na niego dwa razy większa siła $F$, więc iloraz $F / q_0$ pozostanie identyczny. Dla pojedynczego ładunku punktowego $Q$ w próżni otrzymujemy z prawa Coulomba:
+
+$$
+E = \frac{F}{q_0} = \frac{k \cdot \frac{\lvert Q \rvert \cdot q_0}{r^2}}{q_0} = k \cdot \frac{\lvert Q \rvert}{r^2}
+$$
+
+A jeśli w znanym polu $\vec{E}$ umieścisz dowolny ładunek $q$, siłę na niego obliczasz natychmiast jako $F = \lvert q \rvert \cdot E$. Zapamiętaj kierunek tej siły:
+- na ładunek **dodatni** ($q > 0$) siła działa **zgodnie** ze zwrotem wektora $\vec{E}$,
+- na ładunek **ujemny** ($q < 0$, np. elektron) siła działa **przeciwnie** do zwrotu wektora $\vec{E}$!
+
+## Linie pola elektrostatycznego – mapa niewidzialnych sił
+
+Skoro pola nie widać gołym okiem, Faraday wymyślił genialny sposób jego rysowania: **linie pola elektrycznego** (ang. *electric field lines*). W szkolnym laboratorium możesz je nawet zobaczyć na własne oczy – wystarczy wsypać drobinki kaszy manny do płaskiego naczynia z olejem rycynowym i zanurzyć naelektryzowane elektrody. Drobinki kaszy polaryzują się i ustawiają w wyraźne łańcuszki dokładnie wzdłuż linii pola!
+
+Każdą mapę linii pola elektrostatycznego czytasz według czterech żelaznych reguł:
+
+1. **Skąd i dokąd biegną:** linie pola zawsze **wychodzą z ładunków dodatnich ($+$)** i **wchodzą do ładunków ujemnych ($-$)** (albo biegną do nieskończoności). Dlaczego? Bo pokazują drogę, w którą popchnięty zostałby **dodatni** ładunek próbny – ucieka on od plusów i dąży do minusów!
+2. **Styczność:** w każdym punkcie wektor natężenia pola $\vec{E}$ jest **styczny** (ang. *tangent*) do linii pola i ma zgodny z nią grot.
+3. **Gęstość linii = siła pola:** tam, gdzie linie biegną **gęsto**, pole jest **silne** (duże $E$); tam, gdzie linie rozchodzą się **rzadko**, pole jest **słabe**. Jeśli linie są równoległe i jednakowo oddalone, pole ma wszędzie taką samą wartość i zwrot – nazywamy je **polem jednorodnym** (ang. *uniform electric field*).
+4. **Linie pola NIGDY się nie przecinają!** **Dlaczego?** Wyobraź sobie, że dwie linie pola przecięłyby się w jednym punkcie $P$. Gdybyśmy postawili tam dodatni ładunek próbny, musiałby on jednocześnie doznać wypadkowej siły w dwóch różnych kierunkach – a to fizyczna sprzeczność, bo w jednym punkcie siła wypadkowa może mieć tylko jeden ściśle określony kierunek!
+
+Zobacz, jak wyglądają najważniejsze konfiguracje linii pola:
+
+```text
+1) Pojedynczy ładunek (+)    2) Pojedynczy ładunek (-)    3) Pole jednorodne (okładki)
+
+        ^                            |                     + | --------------> | -
+      \ | /                        \ v /                   + | --------------> | -
+    <--(+)-->                    -->(-)<--                 + | --------------> | -
+      / | \                        / ^ \                   + | --------------> | -
+        v                            |                     + | --------------> | -
+  (linie wychodzą z +)        (linie wchodzą do -)          (linie równoległe, E = const)
+
+4) Dipol elektryczny (+ i -): linie wychodzą z + i łukami wchodzą do -
+               .------->-------.
+             .'   .---->----.   '.
+            /   .'           '.   \
+       <--(+)--------->---------(-)<--
+            \   '.           .'   /
+             '.   '---->----'   .'
+               '------->-------'
+```
+
+## Głębokie „dlaczego?”: jak naprawdę działa klatka Faradaya?
+
+Teraz wracamy do pioruna i metalowego samochodu! Wyobraź sobie pustą w środku metalową skrzynkę, puszkę albo nawet drucianą siatkę – to właśnie **klatka Faradaya** (ang. *Faraday cage*). Wstawiamy ją w potężne zewnętrzne pole elektryczne (na przykład między chmurą burzową a ziemią). Co wydarzy się w jej wnętrzu?
+
+```steps
+title: 'Co robią elektrony w klatce Faradaya? Krok po kroku'
+steps:
+  - title: '1. Pojawia się zewnętrzne pole elektryczne'
+    text: 'Zewnętrzne pole $\vec{E}_{\text{zewn}}$ (np. skierowane w prawo) zaczyna działać na wszystkie ładunki znajdujące się w metalowych ściankach obudowy.'
+  - title: '2. Swobodne elektrony błyskawicznie się przesuwają'
+    text: 'W metalu swobodne elektrony mogą się swobodnie poruszać. Ponieważ mają ładunek ujemny, zewnętrzne pole popycha je w stronę przeciwną (w lewo). W ciągu ułamka nanosekundy gromadzą się na lewej ściance, a na prawej zostaje niedobór elektronów, czyli ładunek dodatni.'
+  - title: '3. Powstaje własne „kontrpole” metalu'
+    text: 'Rozsunięte ładunki na ściankach klatki ($+$ po prawej, $-$ po lewej) wytwarzają własne, wewnętrzne pole indukcyjne $\vec{E}_{\text{ind}}$, skierowane dokładnie **przeciwnie** (w lewo) do pola zewnętrznego!'
+  - title: '4. Idealna równowaga: zero w środku!'
+    text: 'Elektrony przesuwają się dokładnie do momentu, aż pole wewnętrzne w całości zniesie pole zewnętrzne. Wewnątrz pustej przestrzeni klatki wypadkowe natężenie pola wynosi **dokładnie zero**: $\vec{E}_{\text{wewn}} = \vec{E}_{\text{zewn}} + \vec{E}_{\text{ind}} = \vec{0}$!'
+done: 'Metalowa powłoka automatycznie „kasuje” zewnętrzne pole elektryczne we własnym wnętrzu.'
+```
+
+```text
+Zewnętrzne pole E_zewn (---->)      Klatka Faradaya (metal)
+                                      +-----------------+
+   ------------------------>       -  |                 |  +       ------------------------>
+   ------------------------>       -  |   E_wewn = 0    |  +       ------------------------>
+   ------------------------>       -  |  (bezpiecznie!) |  +       ------------------------>
+                                      +-----------------+
+                             (elektrony)    <-- E_ind    (jony +)
+```
+
+A co się dzieje, gdy w taką metalową obudowę uderzy piorun, dostarczając jej ogromny ładunek? Ponieważ jednoimienne ładunki silnie się odpychają, uciekają od siebie jak najdalej – czyli **wyłącznie na zewnętrzną powierzchnię metalu** (wewnątrz samej metalowej ścianki i w pustej przestrzeni kabiny pole elektryczne pozostaje równe zeru), po której prąd pioruna spływa ku ziemi. Wnętrze kabiny pozostaje wolne od pola elektrycznego i porażenia!
+
+```callout
+kind: ciekawostka
+title: 'Klatki Faradaya wokół Ciebie – od samolotu po mikrofalówkę'
+text: 'Każdy samolot pasażerski dostaje trafienie piorunem średnio raz lub dwa razy w roku i leci spokojnie dalej, bo metalowy (lub pokryty przewodzącą siatką) kadłub działa jak latająca klatka Faradaya. Metalowa siatka w drzwiczkach kuchenki mikrofalowej też jest klatką Faradaya: jej oczka są znacznie mniejsze niż długość mikrofal ($12\text{ cm}$), więc nie wypuszcza mikrofal na zewnątrz, ale bez przeszkód przepuszcza tysiące razy krótsze fale światła widzialnego – dlatego widzisz grzejący się posiłek! Z kolei winda o metalowych ścianach osłabia zasięg telefonu komórkowego.'
+```
+
+## Bezpieczeństwo podczas burzy – fizyka, która ratuje życie
+
+Zrozumienie pola elektrycznego i klatki Faradaya pozwala zastąpić mity skutecznymi zasadami postępowania w czasie burzy:
+
+1. **Samochód z metalowym dachem – bezpieczna klatka Faradaya.** Zamknij wszystkie okna i nie dotykaj metalowych elementów nadwozia połączonych z karoserią. Uwaga: kabriolet z brezentowym dachem, rower ani motocykl **nie są** klatką Faradaya!
+2. **Dlaczego piorun uderza w wysokie i ostro zakończone obiekty?** Nad ostrymi wierzchołkami (maszty, samotne drzewa, szczyty górskie, głowa człowieka na płaskiej łące) linie pola elektrycznego niezwykle silnie się zagęszczają. Natężenie pola przekracza tam granicę wytrzymałości powietrza (ok. $3 \cdot 10^6\text{ N/C}$), powietrze jonizuje się i otwiera kanał dla wyładowania. Na tej zasadzie działa **piorunochron** (ang. *lightning rod*) wynaleziony przez Benjamina Franklina – specjalnie „przechwytuje” uderzenie i bezpiecznym, grubym przewodem odprowadza prąd prosto do ziemi.
+3. **Na otwartym terenie i w górach:** natychmiast zejdź z grani i szczytów, oddal się od samotnych drzew, słupów i metalowych ogrodzeń. Jeśli burza zaskoczy Cię na pustym polu, **kucnij nisko ze złączonymi stopami** (nie kładź się na ziemi!). **Dlaczego stopy muszą być złączone?** Gdy piorun uderzy w ziemię kilkanaście metrów obok, prąd rozpływa się po gruncie i tworzy tzw. **napięcie krokowe** (ang. *step voltage*) – dużą różnicę potencjałów między punktami oddalonymi choćby o jeden krok. Jeśli stoisz szeroko lub leżysz, prąd może popłynąć przez Twoje nogi i ciało. Złączone stopy minimalizują tę różnicę!
+4. **W wodzie i na łódce:** wyjdź z wody natychmiast, zanim burza dotrze nad akwen! Woda dobrze przewodzi prąd, a głowa pływaka stanowi najwyższy punkt nad płaską taflą.
+5. **W budynku:** pozostań wewnątrz, z dala od otwartych okien; w starszych budynkach bez sprawnej instalacji odgromowej unikaj kąpieli (rury mogą przewodzić wyładowanie) oraz odłącz wrażliwą elektronikę od sieci.
+
+## Przykłady rozwiązane krok po kroku
+
+### Przykład 1. Natężenie pola i siła działająca na elektron
+
+W pewnym punkcie pola elektrostatycznego na dodatni ładunek próbny $q_0 = +2\text{ nC}$ działa siła $F = 6 \cdot 10^{-5}\text{ N}$ skierowana pionowo w górę.
+a) Oblicz wartość i określ kierunek natężenia pola $\vec{E}$ w tym punkcie.
+b) Jaką siłą i w którą stronę to samo pole zadziała na pojedynczy elektron umieszczony w tym punkcie?
+
+**Rozwiązanie:**
+a) Zamieniamy ładunek próbny na kulomby: $q_0 = 2\text{ nC} = 2 \cdot 10^{-9}\text{ C}$. Obliczamy natężenie pola ze wzoru $E = \frac{F}{q_0}$:
+
+$$
+E = \frac{6 \cdot 10^{-5}\text{ N}}{2 \cdot 10^{-9}\text{ C}} = 3 \cdot 10^{-5 - (-9)}\text{ }\frac{\text{N}}{\text{C}} = 3 \cdot 10^4\text{ }\frac{\text{N}}{\text{C}} = 30\,000\text{ }\frac{\text{N}}{\text{C}}
+$$
+
+Ponieważ ładunek próbny jest dodatni, wektor $\vec{E}$ ma ten sam zwrot co siła $\vec{F}$ – **pionowo w górę**.
+
+b) Wartość ładunku elektronu wynosi $\lvert q_e \rvert = e = 1{,}6 \cdot 10^{-19}\text{ C}$. Obliczamy wartość siły:
+
+$$
+F_e = e \cdot E = 1{,}6 \cdot 10^{-19}\text{ C} \cdot 3 \cdot 10^4\text{ }\frac{\text{N}}{\text{C}} = 4{,}8 \cdot 10^{-15}\text{ N}
+$$
+
+Ponieważ elektron ma ładunek **ujemny**, siła $\vec{F}_e$ działa **przeciwnie** do wektora $\vec{E}$, czyli **pionowo w dół**.
+
+### Przykład 2. Kiedy powietrze przestaje być izolatorem?
+
+W suchym powietrzu dochodzi do przeskoku iskry elektrycznej (przebicia powietrza), gdy natężenie pola osiągnie ok. $E = 3 \cdot 10^6\text{ N/C}$. Jaki ładunek punktowy $Q$ wytwarza tak silne pole w odległości $r = 30\text{ cm}$ od siebie?
+
+**Rozwiązanie:**
+1. Zamieniamy odległość na metry: $r = 30\text{ cm} = 0{,}3\text{ m}$, więc $r^2 = 0{,}09\text{ m}^2 = 9 \cdot 10^{-2}\text{ m}^2$.
+2. Korzystamy ze wzoru na natężenie pola ładunku punktowego $E = k \frac{\lvert Q \rvert}{r^2}$ i wyznaczamy $\lvert Q \rvert$:
+
+$$
+\lvert Q \rvert = \frac{E \cdot r^2}{k} = \frac{3 \cdot 10^6 \cdot 9 \cdot 10^{-2}}{9 \cdot 10^9} = 3 \cdot 10^{6 - 2 - 9}\text{ C} = 3 \cdot 10^{-5}\text{ C} = 30\text{ }\mu\text{C}
+$$
+
+Wystarczy zaledwie $30$ mikrokulombów skupionych w jednym punkcie, by w promieniu $30\text{ cm}$ powietrze zaczęło się jonizować!
+
+## Zadania do samodzielnego sprawdzenia
+
+```reveal
+title: 'Zadanie 1: Ładunek ujemny w polu jednorodnym'
+prompt: 'Między dwiema równoległymi metalowymi płytami panuje jednorodne pole elektrostatyczne o natężeniu $E = 4\,000\text{ N/C}$, skierowane poziomo w prawo. W polu tym umieszczono małą kulkę o ładunku $q = -5\text{ }\mu\text{C}$. Oblicz wartość siły działającej na kulkę oraz podaj jej zwrot.'
+hint: 'Skorzystaj ze wzoru $F = \lvert q \rvert \cdot E$. Pamiętaj o zamianie $\mu\text{C}$ na $10^{-6}\text{ C}$ oraz o tym, jak znak minus wpływa na zwrot siły.'
+answer: 'Wartość siły wynosi $F = 5 \cdot 10^{-6}\text{ C} \cdot 4 \cdot 10^3\text{ N/C} = 20 \cdot 10^{-3}\text{ N} = 0{,}02\text{ N}$. Ponieważ ładunek kulki jest **ujemny**, siła działa **przeciwnie** do linii pola $\vec{E}$, czyli poziomo w **lewo**.'
+```
+
+```reveal
+title: 'Zadanie 2: Telefon w folii aluminiowej a telefon w aucie'
+prompt: 'Jeśli szczelnie owiniesz smartfon folią aluminiową i spróbujesz na niego zadzwonić z innego aparatu, połączenie nie dotrze – telefon straci zasięg. Dlaczego jednak bez problemu rozmawiasz przez telefon w samochodzie, skoro metalowe nadwozie auta też jest klatką Faradaya?'
+hint: 'Zastanów się, z czego zrobione są okna samochodu i jak ich rozmiar ma się do długości fal telefonii komórkowej (kilkanaście centymetrów).'
+answer: 'Szczelna folia aluminiowa tworzy zamkniętą klatkę Faradaya, która blokuje fale elektromagnetyczne sieci komórkowej (prądy wyindukowane w folii znoszą pole fali w środku). Samochód ma jednak duże szklane okna – są one wielokrotnie większe od długości fal telefonii komórkowej (rzędu $10\text{–}30\text{ cm}$), więc sygnał bez trudu wnika przez szyby. Mimo to ciągła metalowa rama i dach nadal skutecznie pełnią rolę klatki Faradaya wobec wyładowania piorunowego, odprowadzając prąd po zewnętrznej powierzchni karoserii.'
+```
+
+## Dopasuj sytuację w czasie burzy do fizycznego wyjaśnienia
+
+```match
+title: 'Fizyka bezpieczeństwa w czasie burzy'
+pairs:
+  - { left: 'Pozostanie w zamkniętym aucie z metalowym dachem', right: 'nadwozie działa jak klatka Faradaya – prąd płynie po zewnątrz, $E_{\text{wewn}} = 0$' }
+  - { left: 'Kucnięcie na otwartym polu ze złączonymi stopami', right: 'obniżenie sylwetki i uniknięcie groźnego napięcia krokowego w gruncie' }
+  - { left: 'Zejście ze szczytu góry i oddalenie się od samotnego drzewa', right: 'nad wysokimi, ostrymi obiektami linie pola zagęszczają się najsilniej' }
+  - { left: 'Natychmiastowe wyjście z jeziora na brzeg', right: 'woda dobrze przewodzi prąd, a głowa pływaka jest najwyższym punktem na tafli' }
+  - { left: 'Zamontowanie piorunochronu na dachu budynku', right: 'przechwycenie wyładowania i bezpieczne odprowadzenie ładunku do ziemi' }
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Sprawdź się: pole elektrostatyczne i klatka Faradaya'
+questions:
+  - question: 'Dlaczego dwie linie pola elektrostatycznego NIGDY nie mogą się ze sobą przeciąć?'
+    options:
+      - text: 'Gdyby się przecięły, w punkcie przecięcia wektor siły wypadkowej na ładunek próbny musiałby wskazywać jednocześnie dwa różne kierunki, co jest fizycznie niemożliwe.'
+        correct: true
+      - text: 'Bo linie pola są materialnymi nitkami, które się odpychają.'
+        feedback: 'Linie pola nie są materialnymi nitkami – to graficzny sposób przedstawiania kierunku wektora $\vec{E}$ w przestrzeni.'
+      - text: 'Mogą się przecinać, ale tylko wtedy, gdy pole jest bardzo silne.'
+        feedback: 'Nawet w najsilniejszym polu wektor natężenia w każdym punkcie ma dokładnie jeden zwrot, więc linie nigdy się nie krzyżują.'
+  - question: 'Co jest prawdziwą przyczyną bezpieczeństwa pasażerów w samochodzie z metalowym dachem podczas uderzenia pioruna?'
+    options:
+      - text: 'Efekt klatki Faradaya: metalowe nadwozie ekranuje wnętrze, a prąd spływa po zewnętrznej powierzchni karoserii do ziemi.'
+        correct: true
+      - text: 'Gumowe opony całkowicie zatrzymują ładunek i nie pozwalają piorunowi uderzyć w auto.'
+        feedback: 'Piorun pokonał wcześniej kilometry powietrza – kilkanaście centymetrów mokrej gumy nie stanowi dla niego przeszkody.'
+      - text: 'Powietrze w kabinie jest nieruchome, więc nie ma w nim ładunków elektrycznych.'
+        feedback: 'Kluczowe nie jest powietrze, lecz przewodząca metalowa obudowa otaczająca kabinę.'
+  - question: 'W pewnym punkcie pola elektrostatycznego o natężeniu $E = 2\,500\text{ N/C}$ umieszczono ładunek próbny $q_0 = +4\text{ }\mu\text{C}$. Jaką wartość ma siła działająca na ten ładunek?'
+    options:
+      - text: '$0{,}01\text{ N}$'
+        correct: true
+      - text: '$10\text{ N}$'
+        feedback: 'Pamiętaj o zamianie mikrokulombów na kulomby: $4\text{ }\mu\text{C} = 4 \cdot 10^{-6}\text{ C}$.'
+      - text: '$625\text{ N}$'
+        feedback: 'Siłę obliczamy mnożąc $F = q_0 \cdot E$, a nie dzieląc $E$ przez $q_0$.'
+    explanation: 'Ze wzoru $E = \frac{F}{q_0}$ mamy $F = q_0 \cdot E = 4 \cdot 10^{-6}\text{ C} \cdot 2{,}5 \cdot 10^3\text{ N/C} = 10 \cdot 10^{-3}\text{ N} = 0{,}01\text{ N}$.'
+  - question: 'Jak zmienia się natężenie pola elektrostatycznego $E$ w danym punkcie, jeśli włożymy tam ładunek próbny o wartości trzy razy większej?'
+    options:
+      - text: 'Nie zmienia się – natężenie pola jest własnością przestrzeni wytworzoną przez ładunki źródłowe, a nie przez ładunek próbny.'
+        correct: true
+      - text: 'Rośnie trzykrotnie.'
+        feedback: 'Trzykrotnie rośnie siła $F$, ale w ilorazie $E = F/q_0$ trójki się skracają!'
+      - text: 'Maleje trzykrotnie.'
+        feedback: 'Gdy rośnie $q_0$, proporcjonalnie rośnie także siła $F$, więc iloraz $F/q_0$ pozostaje stały.'
+```
+
+## Podsumowanie
+
+- **Pole elektrostatyczne** (*electric field*) to realna właściwość przestrzeni wokół każdego ładunku; jego siłę w danym punkcie mierzy **natężenie** $\vec{E} = \frac{\vec{F}}{q_0}$ (w $\text{N/C}$), które nie zależy od ładunku próbnego $q_0$.
+- **Linie pola** wychodzą z ładunków dodatnich ($+$), wchodzą do ujemnych ($-$), nigdy się nie przecinają, a ich zagęszczenie informuje o wartości natężenia $E$. Równoległe, równo rozmieszczone linie oznaczają **pole jednorodne**.
+- W **klatce Faradaya** swobodne elektrony w metalowej powłoce przesuwają się natychmiast tak, że ich własne pole dokładnie znosi pole zewnętrzne wewnątrz klatki ($E_{\text{wewn}} = 0$).
+- Podczas burzy samochód z metalowym dachem chroni **dzięki klatce Faradaya, a nie gumowym oponom**. Na otwartej przestrzeni należy unikać samotnych obiektów, wyjść z wody i w razie konieczności kucnąć ze **złączonymi stopami** (ochrona przed napięciem krokowym).

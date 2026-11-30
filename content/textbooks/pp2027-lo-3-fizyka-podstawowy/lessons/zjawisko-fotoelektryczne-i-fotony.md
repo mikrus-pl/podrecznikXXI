@@ -1,0 +1,281 @@
+---
+title: "Dualizm korpuskularno-falowy, fotony i zjawisko fotoelektryczne"
+requirements: ["XI.3"]
+minutes: 45
+status: szkic
+goals:
+  - wyjaśnisz przebieg zjawiska fotoelektrycznego zewnętrznego i wskażesz, dlaczego klasyczny opis falowy nie potrafił go wytłumaczyć,
+  - obliczysz energię fotonu ze wzoru $E = h \cdot f = \frac{h \cdot c}{\lambda}$ w dżulach oraz w elektronowoltach (eV),
+  - zinterpretujesz równanie Einsteina $h \cdot f = W + E_{k\max}$ oraz pojęcia pracy wyjścia i częstotliwości granicznej,
+  - rozróżnisz falowy i korpuskularny opis promieniowania oraz materii, podając przykłady zastosowań (fotokomórki, panele fotowoltaiczne, mikroskop elektronowy).
+keywords: [foton, zjawisko fotoelektryczne, stała Plancka, praca wyjścia, częstotliwość graniczna, elektronowolt, dualizm korpuskularno-falowy, fale de Broglie'a]
+---
+
+## Zagadka płytki cynkowej: potężna czerwień nie robi nic, a słaby nadfiolet wyrzuca elektrony
+
+Pod koniec XIX wieku fizycy mieli powody do triumfu. Doświadczenie Younga, siatki dyfrakcyjne, polaryzacja i równania elektromagnetyzmu Maxwella tworzyły spójny, potężny gmach: wydawało się absolutnie pewne, że światło jest wyłącznie ciągłą falą elektromagnetyczną.
+
+Aż nagle pewna niewielka obserwacja wywróciła ten obraz do góry nogami. Wyobraź sobie czystą płytkę z cynku zamocowaną na elektroskopie i naładowaną **ujemnie** (ma nadmiar swobodnych elektronów, więc listki elektroskopu są szeroko rozchylone).
+
+1. Kierujesz na płytkę oślepiająco jasny reflektor **czerwonego** światła. Grzejesz ją mocno, dostarczasz ogromnej ilości energii – i nie dzieje się zupełnie **nic**. Wskazówka elektroskopu ani drgnie. Z metalu nie wyskakuje ani jeden elektron!
+2. Gasisz potężny reflektor i włączasz w zamian słabiutką lampkę emitującą **nadfiolet (UV)** – o znacznie mniejszej mocy całkowitej. W ułamku sekundy wskazówka elektroskopu opada! Elektrony natychmiast uciekają z cynku w przestrzeń.
+
+To zjawisko wybijania elektronów z powierzchni metalu przez padające promieniowanie nazywamy **zjawiskiem fotoelektrycznym zewnętrznym** (*photoelectric effect*). Dlaczego klasyczna teoria falowa poniosła na nim sromotną klęskę?
+
+Według fizyki falowej energia fali zależy od jej **natężenia** (jasności, czyli kwadratu amplitudy pola $\vec{E}$). Jasna czerwona fala powinna bez trudu rozhuśtać elektrony w cynku i prędzej czy później wyrzucić je z metalu. Tymczasem nawet najsilniejsza czerwień nie potrafi wybić ani jednego elektronu, a najsłabszy nadfiolet robi to **natychmiast**, bez żadnego opóźnienia na „rozgrzewkę”!
+
+## Rozwiązanie Einsteina: fotony i studnia energetyczna
+
+W 1905 roku dwudziestosześcioletni Albert Einstein (rozwijając wcześniejszą ideę Maxa Plancka z 1900 roku) zaproponował rewolucyjne wyjaśnienie – i to właśnie za tę pracę, a nie za teorię względności, otrzymał w 1921 roku Nagrodę Nobla.
+
+Einstein stwierdził, że podczas wymiany energii z materią światło nie płynie jak ciągły strumień wody z węża ogrodowego. Zamiast tego przekazuje energię w **niepodzielnych porcjach** – kwantach światła, które dziś nazywamy **fotonami** (*photons*). Energia jednego fotonu nie zależy od jasności lampy, lecz **wyłącznie od częstotliwości fali $f$** (czyli od jej barwy):
+
+$$
+E = h \cdot f = \frac{h \cdot c}{\lambda}
+$$
+
+gdzie:
+- $h \approx 6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s}$ to **stała Plancka** (*Planck constant*), fundamentalna stała świata kwantów,
+- $c \approx 3 \cdot 10^8\text{ m/s}$ to prędkość światła w próżni (*speed of light*, od łac. *celeritas*).
+
+### Na chłopski rozum: piłeczki pingpongowe kontra kula do kręgli
+
+Aby poczuć, co dzieje się na powierzchni cynku, wyobraź sobie, że każdy swobodny elektron w metalu siedzi na dnie **studni energetycznej**. Ściany studni symbolizują siły przyciągania ze strony dodatnich jonów metalu. Minimalną energię potrzebną, by wydobyć elektron z dna studni na zewnątrz metalu, nazywamy **pracą wyjścia $W$** (*work function*). Każdy metal ma własną głębokość studni (np. dla cezu $W \approx 2{,}1\text{ eV}$, dla cynku $W \approx 4{,}3\text{ eV}$, dla miedzi $W \approx 4{,}7\text{ eV}$).
+
+Kluczowa zasada mikroświata brzmi: **jeden elektron pochłania naraz tylko jeden foton (oddziaływanie 1-do-1)**. Nie potrafi zbierać drobnych porcji energii na raty.
+
+```text
+   Czerwone swiatlo (milion pileczek      Nadfiolet UV (jedna ciezka kula
+   pingpongowych, kazda ma hf < W):       do kregli, ma hf > W):
+
+      o o o o o   (duzo fotonow,               O     (jeden foton UV!)
+       o o o o     ale kazdy za slaby)         |
+   ---|       |---                         ---| |---       e- wylatuje
+      |   e-  |  <- elektron zostaje          | v  \___>   z energia Ek_max!
+      |_______|     w studni                  |_______|
+      glebokosc W                             glebokosc W
+```
+
+- Fotony czerwonego światła przypominają lekkie **piłeczki pingpongowe**. Możesz wrzucić do studni milion piłeczek w ciągu sekundy (oślepiająco jasny reflektor!), ale żadna z nich w pojedynkę nie ma dość energii, by wyrzucić elektron na powierzchnię.
+- Foton nadfioletu jest jak ciężka **kula do kręgli** ($h \cdot f \ge W$). Wystarczy jedno trafienie – nawet przy bardzo słabej lampce UV – aby elektron natychmiast wyskoczył ze studni!
+- Co dzieje się z nadwyżką energii, jeśli kula do kręgli niosła więcej energii niż wynosi głębokość studni $W$? Zgodnie z zasadą zachowania energii cała reszta zamienia się w **energię kinetyczną** rozpędzonego elektronu!
+
+Zapisujemy to w postaci słynnego **równania Einsteina dla zjawiska fotoelektrycznego**:
+
+$$
+h \cdot f = W + E_{k\max}
+$$
+
+Dlaczego piszemy $E_{k\max}$ (energia maksymalna)? Ponieważ elektrony leżące tuż przy samej powierzchni metalu opuszczają go bez dodatkowych strat i unoszą całą nadwyżkę $h f - W$, natomiast elektrony z głębszych warstw tracą część energii po drodze w zderzeniach z atomami i wylatują z mniejszą prędkością.
+
+```steps
+title: 'Cztery scenariusze oświetlania płytki metalowej'
+steps:
+  - title: '1. Zbyt mała częstotliwość ($h \cdot f < W$)'
+    text: 'Energia pojedynczego fotonu jest mniejsza od pracy wyjścia metalu. Żaden elektron nie zostaje wybity, nawet gdyby lampa świeciła z ogromną mocą.'
+  - title: '2. Próg zjawiska – częstotliwość graniczna ($h \cdot f_0 = W$)'
+    text: 'Częstotliwość $f_0 = \frac{W}{h}$ (oraz odpowiadająca jej długość fali $\lambda_0 = \frac{c}{f_0}$) wyznacza dolną granicę, od której zjawisko w ogóle rusza. Wybity elektron ma zerową energię kinetyczną ($E_{k\max} = 0$).'
+  - title: '3. Powyżej progu ($h \cdot f > W$)'
+    text: 'Każdy pochłonięty foton wybija elektron, który odlatuje z maksymalną energią kinetyczną $E_{k\max} = h \cdot f - W$. Im większa częstotliwość światła, tym szybciej odlatują elektrony.'
+  - title: '4. Zwiększenie jasności (natężenia) powyżej progu ($f > f_0$)'
+    text: 'Mocniejsza lampa tej samej barwy wysyła **więcej fotonów na sekundę**, ale energia jednego fotonu ($h \cdot f$) się nie zmienia. W efekcie wylatuje **więcej elektronów na sekundę** (rośnie natężenie prądu fotoelektrycznego), natomiast maksymalna energia kinetyczna pojedynczego elektronu $E_{k\max}$ pozostaje dokładnie taka sama!'
+done: 'Mechanizm zjawiska fotoelektrycznego opanowany!'
+```
+
+```callout
+kind: definicja
+title: Zjawisko fotoelektryczne zewnętrzne, foton i praca wyjścia
+text: '**Zjawisko fotoelektryczne zewnętrzne** (*photoelectric effect*) to emisja elektronów z powierzchni metalu pod wpływem padającego promieniowania elektromagnetycznego. Zachodzi wyłącznie wtedy, gdy energia pojedynczego **fotonu** (*photon*) $E = h \cdot f$ jest co najmniej równa **pracy wyjścia** (*work function*) $W$ danego metalu ($h \cdot f \ge W$).'
+```
+
+Sprawdźmy polskie i angielskie nazwy wielkości oraz źródła liter pojawiających się we wzorach:
+
+| Wielkość / pojęcie po polsku | Odpowiednik angielski | Symbol i jego źródło |
+|---|---|---|
+| energia fotonu | *photon energy* | $E$ (ang. *Energy*) |
+| stała Plancka | *Planck constant* | $h$ (od niem. *Hilfsgröße* – „wielkość pomocnicza”) |
+| częstotliwość | *frequency* | $f$ (ang. *Frequency*; w starszych książkach greckie $\nu$) |
+| prędkość światła w próżni | *speed of light* | $c$ (łac. *celeritas* – szybkość) |
+| długość fali | *wavelength* | $\lambda$ (grecka litera lambda) |
+| praca wyjścia | *work function* | $W$ (ang. *Work*) |
+| maksymalna energia kinetyczna | *maximum kinetic energy* | $E_{k\max}$ (ang. *Kinetic energy*) |
+| częstotliwość graniczna | *threshold frequency* | $f_0$ (częstotliwość progowa dla $E_{k\max} = 0$) |
+| elektronowolt | *electronvolt* | $\text{eV}$ ($1\text{ eV} = 1{,}6 \cdot 10^{-19}\text{ J}$) |
+
+## Jak wygodnie liczyć energię fotonów? Poznaj elektronowolt (eV)
+
+Dżul ($\text{J}$) sprawdza się w świecie codziennym – uniesienie jabłka na wysokość jednego metra wymaga około $1\text{ J}$. Tymczasem energia pojedynczego fotonu światła widzialnego jest rzędu $10^{-19}\text{ J}$ – to ułamek z osiemnastoma zerami po przecinku!
+
+Dlatego w fizyce atomowej i kwantowej wprowadzono poręczną jednostkę: **elektronowolt ($\text{eV}$)**. Jest to energia, jaką zyskuje jeden elektron (o ładunku elementarnym $e \approx 1{,}6 \cdot 10^{-19}\text{ C}$) przyspieszony napięciem równym $1\text{ V}$:
+
+$$
+1\text{ eV} = 1{,}6 \cdot 10^{-19}\text{ J}
+$$
+
+- Aby przeliczyć **z $\text{eV}$ na $\text{J}$**, mnożysz przez $1{,}6 \cdot 10^{-19}$.
+- Aby przeliczyć **z $\text{J}$ na $\text{eV}$**, dzielisz przez $1{,}6 \cdot 10^{-19}$.
+
+W tej jednostce energie fotonów światła widzialnego mieszczą się w wygodnym przedziale od ok. $1{,}7\text{ eV}$ (czerwień) do ok. $3{,}2\text{ eV}$ (fiolet).
+
+### Przykład rozwiązany: dlaczego czerwień nie rusza cynku, a UV wybija elektrony?
+
+Praca wyjścia dla cynku wynosi $W_{\text{Zn}} = 4{,}30\text{ eV}$. Oblicz w dżulach i elektronowoltach energię:
+**(a)** fotonu światła czerwonego o długości fali $\lambda_{\text{cz}} = 663\text{ nm}$,
+**(b)** fotonu nadfioletu o długości fali $\lambda_{\text{UV}} = 250\text{ nm}$.
+Sprawdź w obu przypadkach, czy zajdzie zjawisko fotoelektryczne na płytce cynkowej, a jeśli tak – oblicz $E_{k\max}$ wybitych elektronów.
+Przyjmij: $h = 6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s}$, $c = 3 \cdot 10^8\text{ m/s}$, $1\text{ eV} = 1{,}6 \cdot 10^{-19}\text{ J}$.
+
+**Rozwiązanie (a) – światło czerwone:**
+1. Zamieniamy długość fali na metry: $\lambda_{\text{cz}} = 663\text{ nm} = 6{,}63 \cdot 10^{-7}\text{ m}$.
+2. Obliczamy energię fotonu w dżulach:
+   $$
+   E_{\text{cz}} = \frac{h \cdot c}{\lambda_{\text{cz}}} = \frac{6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s} \cdot 3 \cdot 10^8\text{ m/s}}{6{,}63 \cdot 10^{-7}\text{ m}} = 3{,}0 \cdot 10^{-19}\text{ J}
+   $$
+3. Przeliczamy na elektronowolty:
+   $$
+   E_{\text{cz}} = \frac{3{,}0 \cdot 10^{-19}\text{ J}}{1{,}6 \cdot 10^{-19}\text{ J/eV}} = 1{,}875\text{ eV} \approx 1{,}88\text{ eV}
+   $$
+4. Porównujemy z pracą wyjścia cynku: $1{,}88\text{ eV} < 4{,}30\text{ eV}$. Foton jest ponad dwukrotnie za słaby – **zjawisko fotoelektryczne nie zachodzi**.
+
+**Rozwiązanie (b) – nadfiolet (UV):**
+1. Zamieniamy długość fali na metry: $\lambda_{\text{UV}} = 250\text{ nm} = 2{,}5 \cdot 10^{-7}\text{ m}$.
+2. Obliczamy energię fotonu w dżulach:
+   $$
+   E_{\text{UV}} = \frac{6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s} \cdot 3 \cdot 10^8\text{ m/s}}{2{,}5 \cdot 10^{-7}\text{ m}} = \frac{19{,}89 \cdot 10^{-26}}{2{,}5 \cdot 10^{-7}}\text{ J} = 7{,}956 \cdot 10^{-19}\text{ J} \approx 7{,}96 \cdot 10^{-19}\text{ J}
+   $$
+3. Przeliczamy na elektronowolty:
+   $$
+   E_{\text{UV}} = \frac{7{,}956 \cdot 10^{-19}\text{ J}}{1{,}6 \cdot 10^{-19}\text{ J/eV}} \approx 4{,}97\text{ eV}
+   $$
+4. Porównujemy z pracą wyjścia cynku: $4{,}97\text{ eV} > 4{,}30\text{ eV}$ – **zjawisko zachodzi!** Maksymalna energia kinetyczna wybitych elektronów wynosi:
+   $$
+   E_{k\max} = E_{\text{UV}} - W_{\text{Zn}} = 4{,}97\text{ eV} - 4{,}30\text{ eV} = 0{,}67\text{ eV} \approx 1{,}07 \cdot 10^{-19}\text{ J}
+   $$
+
+## Fala czy cząstka? Dualizm korpuskularno-falowy światła i materii
+
+Po tych dwóch lekcjach w Twojej głowie może brzmieć jedno zasadnicze pytanie: **„To w końcu światło jest falą czy strumieniem cząstek?”**
+
+Odpowiedź współczesnej fizyki jest głęboka i zaskakująca: światło nie jest ani klasyczną falą na wodzie, ani zbiorem klasycznych kulek bilardowych. Jest obiektem kwantowym wykazującym **dualizm korpuskularno-falowy** (*wave-particle duality*):
+
+- Kiedy światło **rozchodzi się w przestrzeni** (przechodzi przez szczeliny, ugina się na przeszkodach, nakłada na ekranie, polaryzuje), ujawnia swoją **naturę falową**.
+- Kiedy światło **wymienia energię z materią** (jest emitowane lub pochłaniane przez atomy, wybija elektrony z metalu, naświetla piksele aparatu cyfrowego), ujawnia swoją **naturę korpuskularną** – działa w porcjach zwanych fotonami.
+
+| Zjawisko fizyczne | Który opis je wyjaśnia? | Dlaczego? |
+|---|---|---|
+| polaryzacja światła | **opis falowy** | wymaga poprzecznych drgań pola elektrycznego $\vec{E}$ |
+| dyfrakcja i interferencja (doświadczenie Younga) | **opis falowy** | wymaga nakładania się grzbietów i dolin fal spójnych |
+| zjawisko fotoelektryczne zewnętrzne | **opis korpuskularny** | wymaga oddziaływania 1-do-1 elektronu z pojedynczym fotonem o $E = h f$ |
+| działanie matrycy aparatu (CMOS/CCD) i fotokomórki | **opis korpuskularny** | pojedyncze fotony uwalniają ładunki elektryczne w pikselach i półprzewodnikach |
+
+### Jeszcze większa niespodzianka: fale materii de Broglie'a i mikroskop elektronowy
+
+W 1924 roku młody francuski fizyk Louis de Broglie zadał niezwykle śmiałe pytanie: skoro coś, co uważaliśmy za falę (światło), ma cechy cząstki (foton), to czy coś, co uważamy za cząstkę materii (elektron, proton, atom, a nawet piłka), ma cechy **fali**?
+
+De Broglie zaproponował wzór wiążący długość fali z pędem $p = m \cdot v$ każdej poruszającej się cząstki (gdzie $m$ – masa, ang. *mass*; $v$ – prędkość, ang. *velocity*; a symbol pędu $p$ pochodzi od łac. *petere* – dążyć, w ang. *momentum*):
+
+$$
+\lambda = \frac{h}{p} = \frac{h}{m \cdot v}
+$$
+
+Trzy lata później eksperymenty potwierdziły to z pełną mocą: **wiązka elektronów przepuszczona przez cienki kryształ lub dwie wąskie szczeliny tworzy dokładnie takie same jasne i ciemne prążki interferencyjne jak wiązka lasera!** Dualizm korpuskularno-falowy dotyczy więc nie tylko światła, lecz **całej materii**.
+
+Dlaczego więc na co dzień nie widzisz, by piłka do koszykówki albo idąca osoba ulegały dyfrakcji w drzwiach? Policzymy to w pamięci: dla piłki o masie $m = 0{,}5\text{ kg}$ lecącej z prędkością $v = 10\text{ m/s}$ pęd wynosi $p = 5\text{ kg}\cdot\text{m/s}$, więc jej długość fali de Broglie'a wynosi:
+
+$$
+\lambda = \frac{6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s}}{5\text{ kg}\cdot\text{m/s}} \approx 1{,}3 \cdot 10^{-34}\text{ m}
+$$
+
+To miliardy miliardów razy mniej niż rozmiar pojedynczego protonu! Dla dużych obiektów efekty falowe są całkowicie niemierzalne. Natomiast dla maleńkiego **elektronu** ($m_e \approx 9{,}11 \cdot 10^{-31}\text{ kg}$) długość fali de Broglie'a jest porównywalna z rozmiarami atomów!
+
+```callout
+kind: ciekawostka
+title: 'Jak dualizm materii i fotonów zmienił technologię?'
+text: '1. **Mikroskop elektronowy** (*electron microscope*): zwykły mikroskop optyczny nie zobaczy szczegółów mniejszych niż ok. $200\text{ nm}$ z powodu dyfrakcji światła. Zastępując światło rozpędzoną wiązką elektronów, których fala de Broglie''a jest tysiące razy krótsza, naukowcy oglądają wirusy, białka, nanostruktury skrzydeł motyla, a nawet pojedyncze rzędy atomów! 2. **Fotokomórki i panele fotowoltaiczne**: fotokomórki (np. z cezem o małej pracy wyjścia) sterują automatycznymi drzwiami i bramkami bezpieczeństwa, a **ogniwa fotowoltaiczne** wykorzystują wewnętrzny efekt fotoelektryczny w krzemie, by energię fotonów Słońca zamieniać bezpośrednio w prąd elektryczny.'
+```
+
+## Zadania i utrwalenie
+
+```reveal
+title: 'Zadanie 1: Foton niebieskozielony kontra cez i miedź'
+prompt: 'Oblicz w dżulach i w elektronowoltach energię fotonu światła niebieskozielonego o częstotliwości $f = 6 \cdot 10^{14}\text{ Hz}$. Następnie rozstrzygnij, czy takie światło wywoła zjawisko fotoelektryczne na płytce z cezu ($W_{\text{Cs}} = 2{,}10\text{ eV}$) oraz na płytce z miedzi ($W_{\text{Cu}} = 4{,}70\text{ eV}$). Jeśli zjawisko zajdzie, oblicz $E_{k\max}$.'
+hint: 'Użyj wzoru $E = h \cdot f$, potem podziel wynik w dżulach przez $1{,}6 \cdot 10^{-19}\text{ J/eV}$ i porównaj z pracą wyjścia obu metali.'
+answer: 'Energia fotonu w dżulach: $E = h \cdot f = 6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s} \cdot 6 \cdot 10^{14}\text{ Hz} = 3{,}978 \cdot 10^{-19}\text{ J} \approx 3{,}98 \cdot 10^{-19}\text{ J}$. W elektronowoltach: $E = \frac{3{,}978 \cdot 10^{-19}}{1{,}6 \cdot 10^{-19}}\text{ eV} \approx 2{,}49\text{ eV}$. Dla **cezu**: $2{,}49\text{ eV} > 2{,}10\text{ eV}$, więc zjawisko **zachodzi**, a $E_{k\max} = 2{,}49\text{ eV} - 2{,}10\text{ eV} = 0{,}39\text{ eV}$. Dla **miedzi**: $2{,}49\text{ eV} < 4{,}70\text{ eV}$, więc zjawisko **nie zachodzi**.'
+```
+
+```reveal
+title: 'Zadanie 2: Dwukrotnie mocniejsza lampa tej samej barwy'
+prompt: 'Na płytkę z cezu ($W = 2{,}10\text{ eV}$) pada światło o częstotliwości $f = 6 \cdot 10^{14}\text{ Hz}$ i wybija z niej elektrony. Co stanie się z: (a) liczbą wybijanych elektronów na sekundę, (b) maksymalną energią kinetyczną $E_{k\max}$ pojedynczego elektronu, jeśli zwiększysz moc lampy dwukrotnie, nie zmieniając barwy światła?'
+hint: 'Pamiętaj, co w obrazie fotonowym oznacza większa moc (natężenie) światła, a od czego zależy energia pojedynczego fotonu.'
+answer: '(a) Zwiększenie mocy lampy dwukrotnie przy tej samej barwie oznacza, że w każdej sekundzie na płytkę pada **dwa razy więcej fotonów**, więc liczba wybijanych elektronów na sekundę (natężenie prądu fotoelektrycznego) wzrośnie **dwukrotnie**. (b) Maksymalna energia kinetyczna $E_{k\max} = h \cdot f - W$ **nie zmieni się**, ponieważ częstotliwość $f$ (energia pojedynczego fotonu) oraz praca wyjścia $W$ pozostały takie same.'
+```
+
+```flashcards
+title: 'Fiszki polsko-angielskie: fotony i dualizm'
+cards:
+  - { front: 'foton (ang. ?) i wzór na jego energię', back: 'photon – kwant promieniowania elektromagnetycznego o energii $E = h \cdot f = \frac{h \cdot c}{\lambda}$' }
+  - { front: 'stała Plancka (ang. ?) i jej wartość', back: 'Planck constant – $h \approx 6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s}$' }
+  - { front: 'praca wyjścia (ang. ?) i symbol', back: 'work function ($W$) – minimalna energia potrzebna do wyrwania elektronu z powierzchni metalu' }
+  - { front: 'elektronowolt (ang. ?) w dżulach', back: 'electronvolt ($\text{eV}$) – $1\text{ eV} = 1{,}6 \cdot 10^{-19}\text{ J}$' }
+  - { front: 'dualizm korpuskularno-falowy (ang. ?)', back: 'wave-particle duality – właściwość światła i materii przejawiania cech falowych lub cząstkowych zależnie od rodzaju zjawiska' }
+  - { front: 'fale materii de Broglie''a (ang. ?)', back: 'matter waves / de Broglie waves – każda poruszająca się cząstka ma długość fali $\lambda = \frac{h}{m \cdot v}$' }
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: 'Dlaczego bardzo silne światło czerwone nie wybija elektronów z płytki cynkowej, podczas gdy słabe światło nadfioletowe robi to natychmiast?'
+    options:
+      - text: 'Każdy elektron pochłania naraz pojedynczy foton; fotony czerwone mają energię mniejszą niż praca wyjścia cynku ($h f < W$), a fotony nadfioletu mają energię większą ($h f > W$).'
+        correct: true
+      - text: 'Światło czerwone odbija się od cynku w 100 procentach i w ogóle do niego nie dociera.'
+        feedback: 'Metal pochłania część czerwonego światła (nagrzewa się), jednak pojedyncze fotony czerwone nie mają dość energii, aby wybić elektron ze studni energetycznej.'
+      - text: 'Nadfiolet porusza się w powietrzu znacznie szybciej niż światło czerwone.'
+        feedback: 'Wszystkie fale elektromagnetyczne biegną w próżni (i niemal dokładnie tak samo w powietrzu) z tą samą prędkością $c \approx 3 \cdot 10^8\text{ m/s}$.'
+      - text: 'W świetle czerwonym fotony w ogóle nie występują – składa się ono wyłącznie z fali.'
+        feedback: 'Każde promieniowanie elektromagnetyczne – od fal radiowych po gamma – składa się z fotonów o energii $E = h f$.'
+    explanation: 'O wybiciu elektronu decyduje energia pojedynczego fotonu ($h f$), nie łączna moc wiązki. Foton nadfioletu ma większą częstotliwość, więc przekracza próg pracy wyjścia $W$.'
+  - question: 'Ile wynosi energia fotonu promieniowania nadfioletowego o częstotliwości $f = 10^{15}\text{ Hz}$? Przyjmij $h = 6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s}$ oraz $1\text{ eV} = 1{,}6 \cdot 10^{-19}\text{ J}$.'
+    options:
+      - text: '$6{,}63 \cdot 10^{-19}\text{ J}$ (około $4{,}14\text{ eV}$)'
+        correct: true
+      - text: '$6{,}63 \cdot 10^{-49}\text{ J}$ (około $4{,}14 \cdot 10^{-30}\text{ eV}$)'
+        feedback: 'Przy mnożeniu potęg dziesiątki wykładniki dodajemy: $-34 + 15 = -19$, a nie $-49$.'
+      - text: '$1{,}6 \cdot 10^{-19}\text{ J}$ ($1\text{ eV}$)'
+        feedback: 'Należy pomnożyć stałą Plancka przez częstotliwość: $6{,}63 \cdot 10^{-34} \cdot 10^{15} = 6{,}63 \cdot 10^{-19}\text{ J}$, a potem podzielić przez $1{,}6 \cdot 10^{-19}\text{ J/eV}$.'
+      - text: '$1{,}06 \cdot 10^{-37}\text{ J}$'
+        feedback: 'Nie mnożymy energii w dżulach przez ładunek elektronu – aby uzyskać $\text{eV}$, dzielimy przez $1{,}6 \cdot 10^{-19}\text{ J/eV}$.'
+    explanation: '$E = h \cdot f = 6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s} \cdot 10^{15}\text{ Hz} = 6{,}63 \cdot 10^{-19}\text{ J}$. Dzieląc przez $1{,}6 \cdot 10^{-19}\text{ J/eV}$, otrzymujemy ok. $4{,}14\text{ eV}$.'
+  - question: 'Płytka metalowa jest oświetlana światłem fioletowym wywołującym zjawisko fotoelektryczne. Jak można zwiększyć maksymalną energię kinetyczną $E_{k\max}$ wybijanych elektronów?'
+    options:
+      - text: 'Zastosować promieniowanie o jeszcze większej częstotliwości (krótszej długości fali), na przykład nadfiolet.'
+        correct: true
+      - text: 'Zwiększyć dwukrotnie jasność (moc) tej samej lampy fioletowej.'
+        feedback: 'Większa jasność zwiększy liczbę wybijanych elektronów na sekundę, ale nie zmieni energii pojedynczego fotonu ani $E_{k\max}$.'
+      - text: 'Przysunąć lampę fioletową bliżej płytki metalowej.'
+        feedback: 'Przysunięcie lampy zwiększa tylko natężenie światła (liczbę fotonów na sekundę), lecz nie zmienia ich częstotliwości.'
+      - text: 'Wydłużyć czas naświetlania płytki.'
+        feedback: 'Elektrony nie gromadzą energii w czasie – każdy oddziałuje natychmiast z pojedynczym fotonem.'
+    explanation: 'Z równania Einsteina $E_{k\max} = h \cdot f - W$ wynika, że dla danego metalu jedynym sposobem zwiększenia $E_{k\max}$ jest zwiększenie częstotliwości $f$ (skrócenie długości fali $\lambda$).'
+  - question: 'Dlaczego mikroskop elektronowy pozwala oglądać struktury tysiące razy mniejsze niż mikroskop optyczny?'
+    options:
+      - text: 'Rozpędzone elektrony zachowują się jak fale materii de Broglie''a o długości fali znacznie krótszej niż długość fali światła widzialnego, co zmniejsza ograniczenia wynikające z dyfrakcji.'
+        correct: true
+      - text: 'Elektrony są całkowicie pozbawione właściwości falowych, więc w ogóle nie ulegają dyfrakcji.'
+        feedback: 'Elektrony również mają naturę falową i ulegają dyfrakcji – przewaga mikroskopu elektronowego wynika z tego, że ich długość fali $\lambda = \frac{h}{m v}$ jest tysiące razy mniejsza niż dla światła.'
+      - text: 'Elektrony poruszają się szybciej od prędkości światła w próżni.'
+        feedback: 'Żadna cząstka o niezerowej masie nie może poruszać się szybciej od światła $c$.'
+      - text: 'W mikroskopie elektronowym używa się zwykłych szklanych soczewek o większym powiększeniu.'
+        feedback: 'Wiązkę elektronów skupia się za pomocą pól magnetycznych i elektrycznych, a kluczowa przewaga rozdzielczości wynika z krótkiej długości fali de Broglie''a.'
+    explanation: 'Rozdzielczość mikroskopu jest ograniczona przez dyfrakcję rzędu długości używanej fali; szybkie elektrony mają długość fali de Broglie''a znacznie krótszą od fali światła widzialnego.'
+```
+
+## Podsumowanie
+
+- **Zjawisko fotoelektryczne zewnętrzne** obaliło czysto falowy obraz światła: elektrony opuszczają metal tylko wtedy, gdy częstotliwość światła przekracza **częstotliwość graniczną $f_0$**, niezależnie od jasności wiązki.
+- Światło wymienia energię z materią porcjami zwanymi **fotonami**, których energia zależy wyłącznie od częstotliwości: $E = h \cdot f = \frac{h \cdot c}{\lambda}$ (gdzie $h \approx 6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s}$), a do obliczeń wygodnie używać elektronowoltów ($1\text{ eV} = 1{,}6 \cdot 10^{-19}\text{ J}$).
+- **Równanie Einsteina** $h \cdot f = W + E_{k\max}$ wyraża zasadę zachowania energii w zderzeniu jednego fotonu z jednym elektronem: część energii pokrywa **pracę wyjścia $W$**, a reszta staje się energią kinetyczną elektronu.
+- Zwiększenie natężenia światła (przy $f > f_0$) zwiększa **liczbę** wybijanych elektronów na sekundę, ale nie zmienia ich maksymalnej energii kinetycznej.
+- Zarówno promieniowanie, jak i materia (fale de Broglie'a, $\lambda = \frac{h}{m v}$) wykazują **dualizm korpuskularno-falowy**, który znajduje zastosowanie w fotokomórkach, panelach fotowoltaicznych i mikroskopach elektronowych.
