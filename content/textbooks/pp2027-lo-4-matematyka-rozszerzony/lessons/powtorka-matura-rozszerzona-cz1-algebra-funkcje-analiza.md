@@ -1,0 +1,510 @@
+---
+title: 'Powtórka przed maturą rozszerzoną cz. 1: algebra, parametr, granice, szeregi i pochodne'
+requirements: ["I.1", "I.2", "II.1", "II.3", "II.4", "II.6", "II.7", "III.1", "III.2", "III.8", "III.9", "III.10"]
+minutes: 60
+status: szkic
+goals:
+  - 'połączysz w spójny system najważniejsze metody algebry i analizy z poziomu rozszerzonego: dzielenie z resztą, logarytmy z zamianą podstawy, wzory na sześciany, wzory Viète''a, analizę parametru, twierdzenie Bézouta, nierówności wielomianowe i wymierne, granice ciągów i funkcji, szereg geometryczny oraz rachunek różniczkowy,'
+  - rozpoznasz po konkretnych sygnałach w treści zadania, od jakiego warunku lub przekształcenia należy rozpocząć rozwiązanie, aby uniknąć utraty punktów za brak założeń,
+  - przećwiczysz wieloetapowe zadania otwarte z pełnym uzasadnieniem każdego kroku oraz sprawdzisz swoją gotowość w przekrojowym teście diagnostycznym.
+keywords:
+  - powtórka maturalna
+  - dzielenie z resztą
+  - zamiana podstawy logarytmu
+  - wzory na sześciany
+  - wzory Viète'a
+  - równanie z parametrem
+  - twierdzenie Bézouta
+  - nierówność wymierna
+  - granica ciągu
+  - szereg geometryczny
+  - granica funkcji
+  - pochodna i optymalizacja
+---
+
+## Mapa algebry i analizy rozszerzonej – jak rozpoznać właściwe narzędzie?
+
+Wyobraź sobie ślusarza, który stoi przed drzwiami z pękiem dwunastu kluczy. Na sprawdzianie z jednego działu ktoś podaje właściwy klucz prosto do ręki, bo temat działu widnieje w nagłówku. Na maturze rozszerzonej nagłówków brakuje, a jedno zadanie często wymaga użycia dwóch albo trzech kluczy po kolei – na przykład najpierw trzeba obliczyć granicę ciągu, potem potraktować tę granicę jako sumę szeregu geometrycznego, a na końcu sprawdzić warunek zbieżności.
+
+Najwięcej czasu i punktów na egzaminie nie pochłaniają trudne rachunki, lecz **wybór złej drogi na starcie**. Jeśli w zadaniu z parametrem widzisz warunek na sumę kwadratów pierwiastków $x_1^2 + x_2^2 = 8$, to bezpośrednie liczenie pierwiastków z wzoru z pierwiastkiem z wyróżnika $\Delta$ prowadzi do plątaniny ułamków, podczas gdy wzory Viète'a rozwiązują problem w czterech przejrzystych wierszach. Zanim przejdziesz do przykładów, spójrz na mapę czterech głównych bloków pierwszej części powtórki.
+
+| Blok tematyczny | Sygnał w treści zadania | Główne narzędzie | Typowa pułapka maturalna |
+|---|---|---|---|
+| **Reszty, logarytmy i sześciany** | Reszta z dzielenia, różne podstawy logarytmów, wyrażenia z $a^3 \pm b^3$ lub $(a \pm b)^3$ | Zapis $n = dk + r$, zamiana podstawy $\log_a b = \frac{\log_c b}{\log_c a}$, wzory na sześciany | Pomylenie znaku w czynniku $a^2 \mp ab + b^2$ lub wstawienie podwojonego iloczynu $2ab$ zamiast $ab$ |
+| **Parametr, wielomiany i nierówności** | Liczba rozwiązań zależna od $m$, warunki na $x_1, x_2$, reszta z dzielenia $W(x)$ przez $x - a$, ułamek z niewiadomą w mianowniku | Analiza przypadku $a(m) = 0$, znak $\Delta$ i wzory Viète'a, twierdzenie Bézouta, wspólny mianownik i iloczyn $P(x)Q(x)$ | Użycie wzorów Viète'a bez sprawdzenia $\Delta > 0$ lub mnożenie nierówności wymiernej przez mianownik o nieznanym znaku |
+| **Ciągi, granice i szereg geometryczny** | Monotoniczność $(a_n)$, $\lim_{n \to \infty}$, $\lim_{x \to x_0^\pm}$, nieskończona suma $a_1 + a_1 q + \dots$ | Różnica $a_{n+1} - a_n$, dzielenie przez najwyższą potęgę $n$, rozkład symbolu $\left[\frac{0}{0}\right]$, warunek $\lvert q \rvert < 1$ | Wstawienie ilorazu $q$ do wzoru $S = \frac{a_1}{1 - q}$ bez kontroli warunku zbieżności $\lvert q \rvert < 1$ |
+| **Pochodna, styczna i optymalizacja** | Prędkość chwilowa, równanie stycznej, przedziały monotoniczności, największa lub najmniejsza wartość | Reguły różniczkowania (potęga, iloczyn, iloraz, funkcja złożona), znak $f'(x)$ w dziedzinie modelu | Zakończenie optymalizacji na równaniu $f'(x) = 0$ bez zbadania zmiany znaku pochodnej i dziedziny |
+
+```recap
+title: 'Przypomnienie 1: Fundamenty algebry z poziomu podstawowego'
+prompt: 'Jeśli chcesz odświeżyć bazowe reguły dla logarytmów, nierówności kwadratowych i dziedziny wyrażeń wymiernych, wybierz odpowiednią kartę.'
+tabs:
+  - label: 'Prawa działań na logarytmach'
+    text: 'Dla dodatnich liczb $x, y$ oraz podstawy $a > 0$, $a \neq 1$ zachodzą wzory: $\log_a(xy) = \log_a x + \log_a y$, $\log_a\frac{x}{y} = \log_a x - \log_a y$ oraz $\log_a(x^r) = r\log_a x$. Wszystkie te wzory działają jednak dopiero wtedy, gdy oba logarytmy mają **tę samą podstawę**.'
+    link: /lekcja/pp2027-lo-2-matematyka-podstawowy/prawa-dzialan-na-logarytmach
+    linkLabel: 'Wróć do praw działań na logarytmach'
+  - label: 'Nierówności kwadratowe'
+    text: 'Rozwiązując nierówność $ax^2 + bx + c > 0$, wyznaczamy miejsca zerowe trójmianu kwadratowego, szkicujemy położenie ramion paraboli (w górę dla $a > 0$, w dół dla $a < 0$) i odczytujemy przedziały z odpowiednim znakiem wartości.'
+    link: /lekcja/pp2027-lo-2-matematyka-podstawowy/nierownosci-kwadratowe
+    linkLabel: 'Wróć do nierówności kwadratowych'
+  - label: 'Równania wymierne i dziedzina'
+    text: 'W każdym wyrażeniu wymiernym $\frac{P(x)}{Q(x)}$ pierwszym krokiem jest wyznaczenie dziedziny z warunku $Q(x) \neq 0$, ponieważ dzielenie przez zero nie istnieje w zbiorze liczb rzeczywistych.'
+    link: /lekcja/pp2027-lo-2-matematyka-podstawowy/rownania-wymierne-i-dziedzina
+    linkLabel: 'Wróć do równań wymiernych i dziedziny'
+  - label: 'Jak to się łączy z dzisiejszą powtórką?'
+    text: 'Na poziomie rozszerzonym prawa działań na logarytmach uzupełniamy o wzór na zamianę podstawy, rozwiązywanie nierówności kwadratowych staje się narzędziem do badania wyróżnika $\Delta(m)$ w zadaniach z parametrem, a dziedzina wyrażenia wymiernego chroni nas przed zgubieniem lub dodaniem fałszywych punktów w nierównościach wymiernych i granicach funkcji.'
+```
+
+```recap
+title: 'Przypomnienie 2: Fundamenty ciągów i optymalizacji z poziomu podstawowego'
+prompt: 'Druga zakładka łączy ciąg geometryczny i optymalizację kwadratową z granicami, szeregami i pochodną.'
+tabs:
+  - label: 'Ciąg geometryczny'
+    text: 'W ciągu geometrycznym każdy kolejny wyraz powstaje przez pomnożenie poprzedniego przez stały iloraz $q$: $a_{n+1} = a_n \cdot q$. Suma $n$ pierwszych wyrazów dla $q \neq 1$ wynosi $S_n = a_1 \cdot \frac{1 - q^n}{1 - q}$, zaś dla $q = 1$ wszystkie wyrazy są równe $a_1$, więc $S_n = n \cdot a_1$.'
+    link: /lekcja/pp2027-lo-3-matematyka-podstawowy/ciag-geometryczny
+    linkLabel: 'Wróć do ciągu geometrycznego'
+  - label: 'Optymalizacja kwadratowa'
+    text: 'Gdy wielkość optymalizowana da się zapisać jako funkcję kwadratową $f(x) = ax^2 + bx + c$, wystarcza dziedzina i wierzchołek paraboli $p = -\frac{b}{2a}$. Ta metoda zawodzi jednak, gdy w modelu pojawi się trzecia potęga $x^3$ albo ułamek $\frac{1}{x}$.'
+    link: /lekcja/pp2027-lo-2-matematyka-podstawowy/optymalizacja-z-funkcja-kwadratowa
+    linkLabel: 'Wróć do optymalizacji kwadratowej'
+  - label: 'Jak to się łączy z granicami i pochodną?'
+    text: 'Gdy liczba wyrazów $n$ dąży do nieskończoności i $\lvert q \rvert < 1$ (dla $a_1 \neq 0$), potęga $q^n$ dąży do zera, a skończona suma $S_n$ przechodzi w sumę szeregu geometrycznego $S = \frac{a_1}{1 - q}$. Z kolei pochodna $f''(x)$ uogólnia metodę wierzchołka paraboli na wielomiany wyższych stopni, funkcje wymierne i pierwiastkowe.'
+```
+
+## Blok 1: Reszty z dzielenia, zamiana podstawy logarytmu i wzory na sześciany
+
+Zacznijmy od trzech narzędzi algebraicznych, które otwierają trudniejsze dowody i obliczenia. Po pierwsze, **dzielenie z resztą liczb całkowitych** pozwala podzielić cały nieskończony zbiór liczb całkowitych na skończoną liczbę klas. Jeśli dzielimy liczbę całkowitą $n$ przez $3$, to jedynymi możliwymi resztami są $0$, $1$ oraz $2$ – na przykład $14 = 3 \cdot 4 + 2$ ma resztę $2$, a każda liczba o reszcie $2$ przy dzieleniu przez $3$ ma postać $n = 3k + 2$ dla pewnej liczby całkowitej $k \in \mathbb{Z}$.
+
+Po drugie, **wzory skróconego mnożenia trzeciego stopnia** pozwalają zarówno rozwijać sześciany dwumianów, jak i rozkładać sumę lub różnicę sześcianów na czynniki. Sprawdź ich działanie na małych liczbach, zanim użyjesz liter: $3^3 - 2^3 = 27 - 8 = 19$, a z drugiej strony $(3 - 2)(3^2 + 3 \cdot 2 + 2^2) = 1 \cdot (9 + 6 + 4) = 19$. Zwróć uwagę, dlaczego w nawiasie $(a^2 + ab + b^2)$ stoi iloczyn $ab$, a **nie** $2ab$: przy wymnażaniu $(a - b)(a^2 + ab + b^2)$ wyrazy $a^2 b$ i $-a^2 b$ oraz $ab^2$ i $-ab^2$ muszą się dokładnie wyzerować.
+
+Po trzecie, **wzór na zamianę podstawy logarytmu** rozwiązuje ograniczenie podstawowych praw działań, które wymagają identycznej podstawy. Jak obliczyć $\log_4 8$, skoro $8$ nie jest całkowitą potęgą liczby $4$? Obie liczby ($4 = 2^2$ oraz $8 = 2^3$) są natomiast potęgami liczby $2$, więc mierzymy obie wspólną jednostką o podstawie $2$: $\log_4 8 = \frac{\log_2 8}{\log_2 4}$, czyli $\frac{3}{2}$.
+
+```callout
+kind: zapamietaj
+title: 'Niezbędnik Bloku 1: trzy grupy wzorów bez potknięć w znakach'
+text: |
+  - **Sześciany dwumianu:** $(a + b)^3 = a^3 + 3a^2 b + 3ab^2 + b^3$ oraz $(a - b)^3 = a^3 - 3a^2 b + 3ab^2 - b^3$.
+  - **Różnica i suma sześcianów:** $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$ oraz $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$. Dla $b \neq 0$ trójmiany $a^2 \pm ab + b^2$ nie rozkładają się dalej nad $\mathbb{R}$, ponieważ ich wyróżnik względem zmiennej $a$ wynosi $\Delta = b^2 - 4b^2 = -3b^2 < 0$ (natomiast dla $b = 0$ trójmiany te redukują się do $a^2$).
+  - **Zamiana podstawy logarytmu:** dla $a, b, c > 0$ oraz $a \neq 1$, $c \neq 1$ zachodzi $\log_a b = \frac{\log_c b}{\log_c a}$.
+```
+
+```derivation
+title: 'Przykład 1: Zamiana podstawy logarytmu oraz reszta z dzielenia sześcianu'
+intro: 'Oblicz dokładną wartość liczby $a = \log_8 27 \cdot \log_3 4 + \log_5 50 - \log_5 2$, a następnie uzasadnij, że jeśli liczba całkowita $n$ daje przy dzieleniu przez $3$ resztę $2$, to liczba $n^3 + 1$ jest podzielna przez $9$.'
+steps:
+  - label: 'Krok 1 – Zamiana różnych podstaw logarytmów w iloczynie na wspólną podstawę 2'
+    text: 'W iloczynie $\log_8 27 \cdot \log_3 4$ podstawy wynoszą $8$ i $3$, a liczby $8 = 2^3$ oraz $4 = 2^2$ są potęgami dwójki. Przechodzimy więc w obu czynnikach na podstawę $c = 2$.'
+    eq: '\log_8 27 \cdot \log_3 4 = \frac{\log_2 27}{\log_2 8} \cdot \frac{\log_2 4}{\log_2 3}'
+    op: 'Zapisujemy $27 = 3^3$, obliczamy $\log_2 8 = 3$ oraz $\log_2 4 = 2$ i stosujemy wzór $\log_2(3^3) = 3\log_2 3$'
+    why: 'Wyciągnięcie wykładnika $3$ przed logarytm ujawnia wspólny niezerowy czynnik $\log_2 3$ w liczniku pierwszego ułamka i w mianowniku drugiego ułamka.'
+  - label: 'Krok 2 – Skrócenie czynnika log_2 3 i obliczenie iloczynu'
+    eq: '\frac{3\log_2 3}{3} \cdot \frac{2}{\log_2 3} = 2'
+    op: 'Łączymy pozostałą różnicę logarytmów o podstawie $5$ w jeden logarytm ilorazu'
+    why: 'Oba składniki $\log_5 50$ i $\log_5 2$ mają tę samą podstawę $5$, a iloraz $\frac{50}{2} = 25$ jest dokładną potęgą piątki ($5^2$).'
+  - label: 'Krok 3 – Wyznaczenie wartości liczby a'
+    eq: 'a = 2 + \log_5 \frac{50}{2}'
+    note: 'Ponieważ $\log_5 25 = 2$, otrzymujemy wartość $a = 2 + 2 = 4$.'
+    op: 'Przechodzimy do drugiej części: zapisujemy liczbę $n$ o reszcie $2$ przy dzieleniu przez $3$ jako $n = 3k + 2$ ($k \in \mathbb{Z}$)'
+    why: 'Zapis ogólny z parametrem $k \in \mathbb{Z}$ obejmuje wszystkie liczby całkowite o tej reszcie, nie tylko pojedyncze przykłady liczbowe takie jak $n = 2$ czy $n = 5$.'
+  - label: 'Krok 4 – Podstawienie n = 3k + 2 do wyrażenia n^3 + 1'
+    eq: 'n^3 + 1 = (3k + 2)^3 + 1'
+    op: 'Rozwijamy $(3k + 2)^3$ ze wzoru na sześcian sumy $(u + v)^3 = u^3 + 3u^2 v + 3uv^2 + v^3$'
+    why: 'Dla $u = 3k$ i $v = 2$ otrzymamy wyraz wolny $2^3 = 8$, który po dodaniu jedynki utworzy liczbę $9$ – wielokrotność dziewiątki.'
+  - label: 'Krok 5 – Rozwinięcie sześcianu i połączenie wyrazów wolnych'
+    eq: 'n^3 + 1 = 27k^3 + 54k^2 + 36k + 8 + 1'
+    op: 'Dodajemy $8 + 1 = 9$ i wyłączamy wspólny czynnik $9$ przed nawias'
+    why: 'Każdy ze współczynników $27$, $54$, $36$ i $9$ dzieli się przez $9$, więc rozkład na iloczyn natychmiast wykaże podzielność przez $9$.'
+  - label: 'Krok 6 – Postać iloczynowa kończąca dowód podzielności'
+    eq: 'n^3 + 1 = 9(3k^3 + 6k^2 + 4k + 1)'
+    note: 'Ponieważ $k$ jest liczbą całkowitą, wartość wyrażenia $3k^3 + 6k^2 + 4k + 1$ również jest liczbą całkowitą.'
+result: 'Wartość wyrażenia logarytmicznego wynosi $a = 4$, a liczba $n^3 + 1$ dla każdego $n = 3k + 2$ ($k \in \mathbb{Z}$) jest wielokrotnością liczby $9$, więc jest podzielna przez $9$.'
+```
+
+## Blok 2: Równania z parametrem, wzory Viète'a, twierdzenie Bézouta i nierówności
+
+W równaniach kwadratowych z parametrem najgroźniejszy błąd polega na mechanicznym podstawieniu wzorów Viète'a bez sprawdzenia, czy pierwiastki rzeczywiste w ogóle istnieją. Przekonaj się na prostym przykładzie: w równaniu $x^2 + 1 = 0$ iloraz $\frac{c}{a} = \frac{1}{1} = 1$ jest dodatni, a mimo to równanie nie ma **żadnych** pierwiastków rzeczywistych, ponieważ jego wyróżnik wynosi $\Delta = 0^2 - 4 \cdot 1 \cdot 1 = -4 < 0$. Wzory Viète'a opisują relacje między pierwiastkami rzeczywistymi dopiero po zagwarantowaniu odpowiedniego znaku wyróżnika $\Delta$.
+
+Podobna dyscyplina obowiązuje w pracy z wielomianami i nierównościami wymiernymi. **Twierdzenie o reszcie** mówi, że reszta z dzielenia wielomianu $W(x)$ przez dwumian $x - a$ jest dokładnie równa wartości $W(a)$, zaś **twierdzenie Bézouta** jest jego szczególnym przypadkiem: dwumian $x - a$ dzieli wielomian $W(x)$ bez reszty wtedy i tylko wtedy, gdy $W(a) = 0$. Z kolei w nierówności wymiernej $\frac{P(x)}{Q(x)} \le 0$ **nie wolno** mnożyć obu stron przez mianownik $Q(x)$, bo dla części argumentów $Q(x)$ jest dodatni, a dla części ujemny (co odwraca znak nierówności). Zamiast tego wyznaczamy dziedzinę $Q(x) \neq 0$ i korzystamy z faktu, że w dziedzinie $Q(x) \neq 0$ iloraz $\frac{P(x)}{Q(x)}$ ma zawsze taki sam znak jak iloczyn $P(x) \cdot Q(x)$.
+
+```callout
+kind: uwaga
+title: 'Trzy kontrolki bezpieczeństwa w Bloku 2'
+text: |
+  1. **Współczynnik przy $x^2$ z parametrem:** jeśli w równaniu $a(m)x^2 + b(m)x + c(m) = 0$ parametr występuje przy $x^2$, najpierw rozpatrz osobno przypadek liniowy $a(m) = 0$, a warunek na dwa pierwiastki zawsze zacznij od $a(m) \neq 0$.
+  2. **Kolejność w zadaniu ze wzorami Viète'a:** najpierw dziedzina parametru (np. $a \neq 0$ i $\Delta > 0$ dla dwóch **różnych** pierwiastków, albo $\Delta \ge 0$ dla dwóch niekoniecznie różnych), dopiero potem warunek algebraiczny na $x_1$ i $x_2$.
+  3. **Nierówność wymierna:** przenoś wszystko na jedną stronę, sprowadź do wspólnego mianownika (np. $\frac{P(x)}{Q(x)} \le 0$ albo $\frac{P(x)}{Q(x)} > 0$), a w odpowiedzi bezwzględnie wyklucz miejsca zerowe mianownika $Q(x)$.
+```
+
+```derivation
+title: 'Przykład 2: Równanie z parametrem i wzory Viète''a z pułapką brzegową'
+intro: 'Wyznacz wszystkie wartości parametru $m \in \mathbb{R}$, dla których równanie $x^2 - 2mx + m + 2 = 0$ ma dwa różne pierwiastki rzeczywiste $x_1, x_2$ spełniające warunek $x_1^2 + x_2^2 = 8$.'
+steps:
+  - label: 'Krok 1 – Sprawdzenie stopnia równania i warunku dwóch różnych pierwiastków'
+    text: 'Współczynnik przy $x^2$ wynosi $a = 1 \neq 0$, więc równanie jest kwadratowe dla każdego $m \in \mathbb{R}$. Aby miało dwa **różne** pierwiastki rzeczywiste, jego wyróżnik $\Delta$ musi być ściśle dodatni.'
+    eq: '\Delta = (-2m)^2 - 4 \cdot 1 \cdot (m + 2) > 0'
+    op: 'Rozwijamy wyrażenie i dzielimy obie strony nierówności przez dodatnią liczbę $4$'
+    why: 'Dzielenie nierówności przez dodatnią liczbę $4$ nie zmienia jej zwrotu, a sprowadza trójmian do prostej postaci z jedynką przy $m^2$.'
+  - label: 'Krok 2 – Nierówność kwadratowa na parametr m'
+    eq: 'm^2 - m - 2 > 0'
+    op: 'Rozkładamy trójmian $m^2 - m - 2$ na postać iloczynową $(m + 1)(m - 2)$'
+    why: 'Pierwiastkami trójmianu są liczby $-1$ oraz $2$, a ramiona paraboli skierowane są w górę, więc wartości dodatnie leżą na zewnątrz przedziału $[-1, 2]$.'
+  - label: 'Krok 3 – Dziedzina parametru z warunku istnienia dwóch różnych pierwiastków'
+    eq: 'm \in (-\infty,\; -1) \cup (2,\; +\infty)'
+    op: 'Zapisujemy wzory Viète''a dla współczynników $a = 1$, $b = -2m$, $c = m + 2$'
+    why: 'Chcemy wyrazić sumę kwadratów $x_1^2 + x_2^2$ przez sumę $x_1 + x_2$ oraz iloczyn $x_1 x_2$, bez wyliczania samych pierwiastków $x_1, x_2$.'
+  - label: 'Krok 4 – Suma i iloczyn pierwiastków ze wzorów Viète''a'
+    eq: 'x_1 + x_2 = 2m \qquad \text{oraz} \qquad x_1 x_2 = m + 2'
+    op: 'Przekształcamy warunek $x_1^2 + x_2^2 = 8$ tożsamością $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2$'
+    why: 'Z rozwinięcia $(x_1 + x_2)^2 = x_1^2 + 2x_1 x_2 + x_2^2$ wynika, że odjęcie $2x_1 x_2$ daje dokładnie $x_1^2 + x_2^2$.'
+  - label: 'Krok 5 – Podstawienie wyrażeń z parametrem m do warunku'
+    eq: '(2m)^2 - 2(m + 2) = 8'
+    op: 'Podnosimy $2m$ do kwadratu, opuszczamy nawias i przenosimy $8$ na lewą stronę'
+    why: 'Otrzymujemy równanie $4m^2 - 2m - 12 = 0$, a po podzieleniu obu stron przez $2$ uproszczone równanie kwadratowe względem $m$.'
+  - label: 'Krok 6 – Uproszczone równanie kwadratowe względem parametru m'
+    eq: '2m^2 - m - 6 = 0'
+    op: 'Obliczamy wyróżnik $\Delta_m = (-1)^2 - 4 \cdot 2 \cdot (-6) = 49$ i wyznaczamy oba rozwiązania'
+    why: 'Pierwiastek z wyróżnika wynosi $\sqrt{49} = 7$, skąd $m_1 = \frac{1 - 7}{4}$ oraz $m_2 = \frac{1 + 7}{4}$.'
+  - label: 'Krok 7 – Kandydaci na wartość parametru m i weryfikacja z warunkiem delta > 0'
+    eq: 'm_1 = -\frac{3}{2} \qquad \text{lub} \qquad m_2 = 2'
+    note: 'Liczba $m_2 = 2$ **nie należy** do zbioru $(-\infty, -1) \cup (2, +\infty)$ – dla $m = 2$ wyróżnik $\Delta$ jest równy $0$, więc równanie $x^2 - 4x + 4 = 0$ ma tylko jeden pierwiastek podwójny $x_0 = 2$ zamiast dwóch różnych. Warunek spełnia wyłącznie $m_1 = -\frac{3}{2}$.'
+result: 'Jedyną wartością parametru spełniającą wszystkie warunki zadania jest $m = -\frac{3}{2}$.'
+```
+
+## Blok 3: Monotoniczność ciągów, granice ciągów i funkcji oraz szereg geometryczny
+
+Przejdźmy do procesów nieskończonych. W analizie ciągów pamiętaj o dwóch podstawowych granicach, które budują niemal wszystkie zadania maturalne: $\lim_{n \to \infty} \frac{1}{n} = 0$ oraz $\lim_{n \to \infty} \sqrt[n]{a} = 1$ dla każdej stałej dodatniej $a > 0$. Dlaczego $\sqrt[n]{5}$ dąży do $1$, a nie do $0$? Sprawdź liczbowo: $\sqrt[10]{5} \approx 1{,}17$, $\sqrt[100]{5} \approx 1{,}016$, a dla coraz większego stopnia pierwiastka liczba ta zbiega od góry do jedynki, nigdy nie spadając poniżej $1$.
+
+Przy **szeregu geometrycznym** $\sum_{n=1}^{\infty} a_1 q^{n-1}$ wyobraź sobie marsz ku ścianie oddalonej o $2\ \text{m}$: najpierw robisz krok długości $1\ \text{m}$, potem $\frac{1}{2}\ \text{m}$, potem $\frac{1}{4}\ \text{m}$ – suma nieskończenie wielu dodatnich kroków jest skończona i równa $2\ \text{m}$, bo iloraz $q = \frac{1}{2}$ spełnia $\lvert q \rvert < 1$. Jeśli jednak ktoś użyje wzoru $S = \frac{a_1}{1 - q}$ dla szeregu $1 + 2 + 4 + 8 + \dots$ ($q = 2$), otrzyma absurdalny wynik $\frac{1}{1 - 2} = -1$ dla sumy samych liczb dodatnich! Stąd żelazna zasada: **dla $a_1 \neq 0$ warunek $\lvert q \rvert < 1$ jest częścią rozwiązania, nie ozdobą** (natomiast dla $a_1 = 0$ wszystkie wyrazy są równe zero i suma wynosi $0$).
+
+W **granicach funkcji** kluczowe jest rozróżnienie dwóch zachowań w punkcie wyrzuconym z dziedziny:
+- symbol nieoznaczony $\left[\frac{0}{0}\right]$ oznacza wspólny czynnik $(x - x_0)$ w liczniku i mianowniku, który po rozkładzie na czynniki skraca się w sąsiedztwie punktu $x_0$ i daje skończoną granicę;
+- symbol $\left[\frac{c}{0}\right]$ dla $c \neq 0$ wymaga obliczenia **granic jednostronnych** ($x \to x_0^-$ oraz $x \to x_0^+$), aby ustalić, czy mianownik dąży do zera przez wartości ujemne ($0^-$), czy dodatnie ($0^+$).
+
+```derivation
+title: 'Przykład 3: Granica funkcji z symbolem [0/0] oraz granice jednostronne'
+intro: 'Oblicz granicę $\lim_{x \to 2} \frac{x^3 - 8}{x^2 - 4}$, a następnie zbadaj granice jednostronne funkcji $g(x) = \frac{x + 1}{x - 3}$ w punkcie $x_0 = 3$ i rozstrzygnij, czy istnieje granica obustronna $\lim_{x \to 3} g(x)$.'
+steps:
+  - label: 'Krok 1 – Rozpoznanie symbolu nieoznaczonego w pierwszej granicy'
+    text: 'Po podstawieniu $x = 2$ licznik daje $2^3 - 8 = 0$, a mianownik $2^2 - 4 = 0$. Mamy więc symbol nieoznaczony $\left[\frac{0}{0}\right]$, co oznacza, że oba wielomiany dzielą się przez $(x - 2)$.'
+    eq: '\lim_{x \to 2} \frac{x^3 - 8}{x^2 - 4}'
+    op: 'Rozkładamy licznik ze wzoru $a^3 - b^3$ oraz mianownik ze wzoru $a^2 - b^2$'
+    why: 'Wydobycie czynnika $(x - 2)$ z licznika i mianownika pozwoli skrócić ten czynnik w sąsiedztwie punktu $x = 2$, ponieważ w granicy rozważamy wyłącznie argumenty $x \neq 2$.'
+  - label: 'Krok 2 – Postać iloczynowa licznika i mianownika'
+    eq: '\lim_{x \to 2} \frac{(x - 2)(x^2 + 2x + 4)}{(x - 2)(x + 2)}'
+    op: 'Skracamy niezerowy czynnik $(x - 2)$ i przechodzimy do granicy przy $x \to 2$'
+    why: 'Po skróceniu mianownik $(x + 2)$ dąży do $4 \neq 0$, więc funkcja pod znakiem granicy jest już ciągła w punkcie $x = 2$ i wolno podstawić $x = 2$.'
+  - label: 'Krok 3 – Wyznaczenie pierwszej granicy'
+    eq: '\lim_{x \to 2} \frac{x^2 + 2x + 4}{x + 2} = \frac{4 + 4 + 4}{2 + 2}'
+    note: 'Otrzymujemy $\frac{12}{4} = 3$.'
+    op: 'Przechodzimy do funkcji $g(x) = \frac{x + 1}{x - 3}$ przy $x \to 3^-$ (zbliżamy się do trójki z lewej strony, czyli dla $x < 3$)'
+    why: 'Licznik $x + 1$ dąży do dodatniej liczby $4$, natomiast mianownik $x - 3$ jest ujemny i dąży do zera ($0^-$), więc iloraz liczby dodatniej przez bardzo małą liczbę ujemną ucieka do $-\infty$.'
+  - label: 'Krok 4 – Granica lewostronna funkcji g w punkcie x_0 = 3'
+    eq: '\lim_{x \to 3^-} \frac{x + 1}{x - 3} = \left[\frac{4}{0^-}\right] = -\infty'
+    op: 'Obliczamy granicę prawostronną przy $x \to 3^+$ (zbliżamy się do trójki z prawej strony, czyli dla $x > 3$)'
+    why: 'Dla $x > 3$ mianownik $x - 3$ jest dodatni i dąży do zera ($0^+$), podczas gdy licznik $x + 1$ wciąż dąży do dodatniej liczby $4$.'
+  - label: 'Krok 5 – Granica prawostronna funkcji g w punkcie x_0 = 3'
+    eq: '\lim_{x \to 3^+} \frac{x + 1}{x - 3} = \left[\frac{4}{0^+}\right] = +\infty'
+    note: 'Granica lewostronna ($-\infty$) i granica prawostronna ($+\infty$) są różne, zatem granica obustronna $\lim_{x \to 3} g(x)$ nie istnieje.'
+result: 'Pierwsza granica jest równa $3$. Dla funkcji $g(x)$ granica lewostronna w $x_0 = 3$ wynosi $-\infty$, prawostronna wynosi $+\infty$, więc granica obustronna w tym punkcie nie istnieje.'
+```
+
+## Blok 4: Pochodna, reguły różniczkowania, styczna, monotoniczność i optymalizacja
+
+Pochodna łączy dwa intuicyjne obrazy: w fizyce pochodna położenia po czasie $s'(t_0)$ to **prędkość chwilowa** (granica prędkości średniej $\frac{s(t_0 + h) - s(t_0)}{h}$ przy $h \to 0$), a w geometrii pochodna $f'(x_0)$ to **współczynnik kierunkowy stycznej** do wykresu funkcji $f$ w punkcie $(x_0, f(x_0))$. Z tej interpretacji natychmiast wynika równanie stycznej:
+
+$$
+y - f(x_0) = f'(x_0)(x - x_0)
+$$
+
+oraz sens badania monotoniczności: tam, gdzie styczna wznosi się w górę ($f'(x) > 0$), funkcja rośnie; tam, gdzie styczna opada w dół ($f'(x) < 0$), funkcja maleje. Aby sprawnie obliczać pochodne na maturze, potrzebujesz pięciu reguł:
+1. **Funkcja potęgowa o wykładniku rzeczywistym:** $(x^\alpha)' = \alpha x^{\alpha - 1}$ w odpowiedniej dziedzinie różniczkowalności (np. dla $\sqrt{x} = x^{\frac{1}{2}}$ przy $x > 0$ dostajemy $(\sqrt{x})' = \frac{1}{2\sqrt{x}}$, a dla $\frac{1}{x} = x^{-1}$ przy $x \neq 0$ dostajemy $-\frac{1}{x^2}$).
+2. **Suma i różnica:** $(f \pm g)' = f' \pm g'$ oraz stały czynnik $(c \cdot f)' = c \cdot f'$.
+3. **Iloczyn:** $(f \cdot g)' = f' \cdot g + f \cdot g'$.
+4. **Iloraz:** $\left(\frac{f}{g}\right)' = \frac{f' \cdot g - f \cdot g'}{g^2}$ dla $g(x) \neq 0$.
+5. **Funkcja złożona:** $(f(g(x)))' = f'(g(x)) \cdot g'(x)$ – nigdy nie zapominaj o pomnożeniu przez pochodną wnętrza $g'(x)$!
+
+```derivation
+title: 'Przykład 4: Reguła ilorazu, równanie stycznej, monotoniczność i minimum globalne'
+intro: 'Rozważmy funkcję $f(x) = \frac{x^2 + 4}{x}$ określoną w dziedzinie $x \in (0,\; +\infty)$. Wyznacz pochodną $f''(x)$, równanie stycznej do wykresu funkcji $f$ w punkcie o odciętej $x_0 = 1$, przedziały monotoniczności oraz najmniejszą wartość funkcji $f$ w tej dziedzinie.'
+steps:
+  - label: 'Krok 1 – Obliczenie pochodnej z reguły ilorazu'
+    text: 'Stosujemy wzór na pochodną ilorazu dla licznika $u(x) = x^2 + 4$ ($u''(x) = 2x$) oraz mianownika $v(x) = x$ ($v''(x) = 1$).'
+    eq: 'f''(x) = \frac{2x \cdot x - (x^2 + 4) \cdot 1}{x^2}'
+    op: 'Wymnażamy składniki w liczniku i redukujemy wyrazy podobne $2x^2 - x^2$'
+    why: 'Uporządkowanie licznika pozwoli łatwo rozłożyć pochodną na czynniki i zbadać jej znak dla $x > 0$.'
+  - label: 'Krok 2 – Uproszczony wzór pochodnej f''(x)'
+    eq: 'f''(x) = \frac{x^2 - 4}{x^2}'
+    note: 'Szybka kontrola z pochodnej funkcji potęgowej: $f(x) = x + 4x^{-1}$, skąd $f''(x) = 1 - 4x^{-2} = \frac{x^2 - 4}{x^2}$ – oba sposoby dają identyczny wynik.'
+    op: 'Obliczamy wartość funkcji $f(1)$ oraz współczynnik kierunkowy stycznej $f''(1)$ dla $x_0 = 1$'
+    why: 'Do napisania równania stycznej $y - f(x_0) = f''(x_0)(x - x_0)$ potrzebujemy punktu styczności $(1, f(1))$ oraz nachylenia $f''(1)$.'
+  - label: 'Krok 3 – Punkt styczności i nachylenie stycznej dla x_0 = 1'
+    eq: 'f(1) = \frac{1^2 + 4}{1} = 5 \qquad \text{oraz} \qquad f''(1) = \frac{1^2 - 4}{1^2} = -3'
+    op: 'Podstawiamy $x_0 = 1$, $f(1) = 5$ oraz $f''(1) = -3$ do równania stycznej'
+    why: 'Zapis $y - 5 = -3(x - 1)$ po uporządkowaniu daje postać kierunkową prostej stycznej.'
+  - label: 'Krok 4 – Równanie stycznej w punkcie o odciętej x_0 = 1'
+    eq: 'y = -3x + 8'
+    op: 'Badamy znak pochodnej $f''(x) = \frac{(x - 2)(x + 2)}{x^2}$ w dziedzinie $x \in (0,\; +\infty)$'
+    why: 'Dla każdego $x > 0$ zarówno mianownik $x^2$, jak i czynnik $(x + 2)$ są ściśle dodatnie, więc znak całej pochodnej $f''(x)$ zależy wyłącznie od znaku czynnika $(x - 2)$.'
+  - label: 'Krok 5 – Przedziały znaku pochodnej i monotoniczność funkcji f'
+    eq: '\begin{aligned} f''(x) < 0 &\iff x \in (0,\; 2) \\ f''(x) = 0 &\iff x = 2 \\ f''(x) > 0 &\iff x \in (2,\; +\infty) \end{aligned}'
+    op: 'Wyciągamy wniosek o monotoniczności i obliczamy wartość minimalną $f(2)$'
+    why: 'Funkcja $f$ jest ściśle malejąca w przedziale $(0,\; 2]$ i ściśle rosnąca w przedziale $[2,\; +\infty)$, więc w punkcie $x = 2$ osiąga nie tylko minimum lokalne, lecz także najmniejszą wartość w całej dziedzinie $(0,\; +\infty)$.'
+  - label: 'Krok 6 – Najmniejsza wartość funkcji f dla x > 0'
+    eq: 'f(2) = \frac{2^2 + 4}{2} = 4'
+result: 'Pochodna wynosi $f''(x) = \frac{x^2 - 4}{x^2}$, styczna w $x_0 = 1$ ma równanie $y = -3x + 8$, funkcja $f$ maleje w przedziale $(0,\; 2]$, rośnie w przedziale $[2,\; +\infty)$, a jej najmniejsza wartość w $(0,\; +\infty)$ wynosi $4$ (dla $x = 2$).'
+```
+
+```match
+title: 'Szybka diagnoza narzędzi z części pierwszej powtórki'
+task: 'Połącz każdy problem egzaminacyjny z warunkiem, od którego należy rozpocząć rozwiązanie.'
+pairs:
+  - left: 'Reszta z dzielenia wielomianu $W(x)$ przez dwumian $x - a$'
+    right: 'Obliczenie wartości $W(a)$ z twierdzenia o reszcie'
+  - left: 'Zbieżność nieskończonego szeregu geometrycznego o ilorazie $q$ ($a_1 \neq 0$)'
+    right: 'Sprawdzenie ostrej nierówności $\lvert q \rvert < 1$'
+  - left: 'Dwa różne pierwiastki rzeczywiste trójmianu $ax^2 + bx + c = 0$ ($a \neq 0$)'
+    right: 'Rozwiązanie warunku $\Delta > 0$ przed użyciem wzorów Viète''a'
+  - left: 'Minimum lokalne funkcji różniczkowalnej w punkcie wewnętrznym $x_0$'
+    right: 'Zerowanie się $f''(x_0) = 0$ oraz zmiana znaku pochodnej z ujemnego na dodatni'
+```
+
+## Zadania do samodzielnego rozwiązania
+
+Rozwiąż poniższe trzy zadania na kartce z pełnym zapisem założeń i wniosków (przeznacz ok. 20 minut łącznie), a następnie sprawdź każdy krok i schemat punktowania.
+
+```reveal
+title: 'Zadanie otwarte 1 (4 pkt): Twierdzenie Bézouta, dzielenie wielomianu i nierówność wymierna'
+prompt: 'Dany jest wielomian $W(x) = x^3 - 4x^2 + x + 6$. Wykaż za pomocą twierdzenia Bézouta, że liczba $2$ jest pierwiastkiem wielomianu $W(x)$, podziel $W(x)$ przez dwumian $x - 2$, rozłóż wielomian $W(x)$ na czynniki liniowe, a następnie rozwiąż nierówność wymierną $\frac{W(x)}{x - 1} \le 0$.'
+hint: 'Oblicz $W(2)$, wykonaj dzielenie pisemne (lub wyłączanie czynnika przez grupowanie) przez $x - 2$, a w nierówności wymiernej zacznij od dziedziny $x \neq 1$ i zamień iloraz na iloczyn $(x + 1)(x - 1)(x - 2)(x - 3) \le 0$.'
+steps:
+  - label: 'Krok 1 – Weryfikacja pierwiastka z twierdzenia Bézouta'
+    text: 'Zgodnie z twierdzeniem Bézouta liczba $2$ jest pierwiastkiem wielomianu $W(x)$ wtedy i tylko wtedy, gdy $W(2) = 0$. Podstawiamy $x = 2$ do wzoru wielomianu:'
+    eq: 'W(2) = 2^3 - 4 \cdot 2^2 + 2 + 6'
+    note: 'Po obliczeniu dostajemy $8 - 16 + 2 + 6 = 0$, więc wielomian $W(x)$ dzieli się bez reszty przez dwumian $x - 2$.'
+    op: 'Dzielimy wielomian $x^3 - 4x^2 + x + 6$ przez dwumian $x - 2$'
+    why: 'Podzielenie wielomianu trzeciego stopnia przez znany czynnik liniowy $(x - 2)$ obniża stopień do drugiego i pozwala rozłożyć resztę metodą równania kwadratowego.'
+  - label: 'Krok 2 – Wynik dzielenia wielomianu przez dwumian x - 2'
+    text: 'Kolejne etapy dzielenia dają $x^3 : x = x^2$ (reszta $-2x^2 + x$), następnie $-2x^2 : x = -2x$ (reszta $-3x + 6$), a na końcu $-3x : x = -3$ (reszta $0$):'
+    eq: 'W(x) = (x - 2)(x^2 - 2x - 3)'
+    op: 'Rozkładamy trójmian kwadratowy $x^2 - 2x - 3$ na czynniki liniowe'
+    why: 'Wyróżnik trójmianu wynosi $\Delta = (-2)^2 - 4 \cdot 1 \cdot (-3) = 16$, więc pierwiastkami są $x_1 = \frac{2 - 4}{2} = -1$ oraz $x_2 = \frac{2 + 4}{2} = 3$.'
+  - label: 'Krok 3 – Pełny rozkład wielomianu W(x) na czynniki liniowe'
+    eq: 'W(x) = (x + 1)(x - 2)(x - 3)'
+    op: 'Wyznaczamy dziedzinę nierówności $\frac{W(x)}{x - 1} \le 0$ i zamieniamy znak ilorazu na znak iloczynu'
+    why: 'Mianownik nie może się zerować, więc $x \neq 1$. Dla $x \neq 1$ iloraz ma taki sam znak jak iloczyn licznika i mianownika.'
+  - label: 'Krok 4 – Równoważna nierówność wielomianowa w dziedzinie x różne od 1'
+    eq: '(x + 1)(x - 1)(x - 2)(x - 3) \le 0 \qquad (x \neq 1)'
+    op: 'Wyznaczamy miejsca zerowe $-1, 1, 2, 3$ i odczytujemy znaki wielomianu czwartego stopnia'
+    why: 'Współczynnik przy $x^4$ jest dodatni ($+1$), a wszystkie cztery pierwiastki są jednokrotne (nieparzystej krotności), więc wykres przychodzi z góry dla $x > 3$ i zmienia znak przy przejściu przez każdy pierwiastek.'
+  - label: 'Krok 5 – Zbiór rozwiązań nierówności z uwzględnieniem dziedziny'
+    eq: 'x \in [-1,\; 1) \cup [2,\; 3]'
+    note: 'W punktach $x = -1$, $x = 2$ oraz $x = 3$ ułamek przyjmuje wartość $0$ (przedziały domknięte), natomiast punkt $x = 1$ wyrzucamy z powodu dziedziny (nawias otwarty).'
+result: 'Wielomian ma postać $W(x) = (x + 1)(x - 2)(x - 3)$, a zbiorem rozwiązań nierówności wymiernej jest $x \in [-1,\; 1) \cup [2,\; 3]$.'
+answer: |
+  **Schemat punktowania (0–4 pkt):**
+  - **1 pkt** – wykazanie $W(2) = 0$ i powołanie się na twierdzenie Bézouta,
+  - **1 pkt** – poprawne podzielenie $W(x)$ przez $x - 2$ i uzyskanie ilorazu $x^2 - 2x - 3$,
+  - **1 pkt** – rozkład na czynniki liniowe $(x + 1)(x - 2)(x - 3)$ oraz wyznaczenie dziedziny $x \neq 1$,
+  - **1 pkt** – poprawne rozwiązanie nierówności wymiernej i zapis $x \in [-1,\; 1) \cup [2,\; 3]$ z wykluczeniem liczby $1$.
+```
+
+```reveal
+title: 'Zadanie otwarte 2 (4 pkt): Monotoniczność ciągu, granica ciągu i równanie z szeregiem geometrycznym'
+prompt: 'Dany jest ciąg o wyrazie ogólnym $a_n = \frac{2n - 1}{n + 1}$ dla $n \ge 1$. Wykaż, że ciąg $(a_n)$ jest rosnący, i oblicz jego granicę $g = \lim_{n \to \infty} a_n$. Następnie rozwiąż równanie $1 + (x - 1) + (x - 1)^2 + \dots = g$, którego lewa strona jest nieskończonym szeregiem geometrycznym.'
+hint: 'Aby udowodnić monotoniczność ciągu $(a_n)$, policz różnicę $a_{n+1} - a_n$ na wspólnym mianowniku. Przy szeregu geometrycznym najpierw zapisz warunek zbieżności $\lvert x - 1 \rvert < 1$!'
+steps:
+  - label: 'Krok 1 – Badanie monotoniczności ciągu (a_n) przez różnicę a_{n+1} - a_n'
+    text: 'Wyznaczamy wyraz $a_{n+1} = \frac{2(n + 1) - 1}{(n + 1) + 1} = \frac{2n + 1}{n + 2}$ i odejmujemy od niego wyraz $a_n$:'
+    eq: 'a_{n+1} - a_n = \frac{2n + 1}{n + 2} - \frac{2n - 1}{n + 1}'
+    op: 'Sprowadzamy oba ułamki do wspólnego mianownika $(n + 2)(n + 1)$'
+    why: 'Jedna kreska ułamkowa pozwala uprościć licznik i jednoznacznie określić znak różnicy dla każdego naturalnego $n \ge 1$.'
+  - label: 'Krok 2 – Uproszczenie licznika różnicy'
+    text: 'Rozpisujemy oba iloczyny w liczniku: $(2n + 1)(n + 1) = 2n^2 + 3n + 1$ oraz $(2n - 1)(n + 2) = 2n^2 + 3n - 2$, dzięki czemu zapisujemy różnicę na wspólnej kresce ułamkowej:'
+    eq: 'a_{n+1} - a_n = \frac{(2n^2 + 3n + 1) - (2n^2 + 3n - 2)}{(n + 2)(n + 1)}'
+    op: 'Redukujemy wyrazy podobne w liczniku: $2n^2 - 2n^2 = 0$, $3n - 3n = 0$ oraz $1 - (-2) = 3$'
+    why: 'Wszystkie wyrazy z niewiadomą $n$ w liczniku znoszą się, zostawiając dodatnią stałą $3$.'
+  - label: 'Krok 3 – Wniosek o monotoniczności ciągu (a_n)'
+    eq: 'a_{n+1} - a_n = \frac{3}{(n + 2)(n + 1)} > 0'
+    note: 'Dla każdego $n \ge 1$ mianownik $(n + 2)(n + 1)$ jest dodatni, więc $a_{n+1} - a_n > 0$ – ciąg $(a_n)$ jest ściśle rosnący.'
+    op: 'Obliczamy granicę $g = \lim_{n \to \infty} \frac{2n - 1}{n + 1}$, dzieląc licznik i mianownik przez $n$'
+    why: 'Dzielenie przez najwyższą potęgę mianownika ($n$) usuwa symbol nieoznaczony $\left[\frac{\infty}{\infty}\right]$ i wykorzystuje granicę $\lim_{n \to \infty} \frac{1}{n} = 0$.'
+  - label: 'Krok 4 – Granica ciągu g'
+    eq: 'g = \lim_{n \to \infty} \frac{2 - \frac{1}{n}}{1 + \frac{1}{n}} = 2'
+    op: 'Wyznaczamy warunek zbieżności szeregu geometrycznego o pierwszym wyrazie $b_1 = 1$ i ilorazie $q = x - 1$'
+    why: 'Wzór na sumę $S = \frac{b_1}{1 - q}$ wolno zastosować wyłącznie wtedy, gdy spełniona jest nierówność $\lvert q \rvert < 1$.'
+  - label: 'Krok 5 – Dziedzina zbieżności szeregu i równanie na sumę'
+    eq: '\lvert x - 1 \rvert < 1 \iff x \in (0,\; 2)'
+    op: 'Dla $x \in (0,\; 2)$ podstawiamy $b_1 = 1$, $q = x - 1$ i $g = 2$ do wzoru $S = \frac{b_1}{1 - q}$'
+    why: 'Mianownik $1 - (x - 1) = 2 - x$ jest ściśle dodatni w przedziale $(0,\; 2)$, więc można pomnożyć obie strony równania przez $2 - x$.'
+  - label: 'Krok 6 – Rozwiązanie równania i kontrola z dziedziną zbieżności'
+    eq: '\frac{1}{2 - x} = 2'
+    note: 'Po pomnożeniu przez $(2 - x)$ dostajemy $1 = 4 - 2x$, skąd $2x = 3$, czyli $x = \frac{3}{2}$. Ponieważ $\frac{3}{2} \in (0,\; 2)$, otrzymany wynik spełnia warunek zbieżności.'
+result: 'Ciąg $(a_n)$ jest ściśle rosnący i ma granicę $g = 2$. Jedynym rozwiązaniem równania z szeregiem geometrycznym jest $x = \frac{3}{2}$.'
+answer: |
+  **Schemat punktowania (0–4 pkt):**
+  - **1 pkt** – wyznaczenie $a_{n+1} - a_n = \frac{3}{(n + 2)(n + 1)} > 0$ i uzasadnienie, że ciąg $(a_n)$ jest rosnący,
+  - **1 pkt** – obliczenie granicy $g = 2$,
+  - **1 pkt** – jawne zapisanie i rozwiązanie warunku zbieżności $\lvert x - 1 \rvert < 1$, czyli $x \in (0,\; 2)$,
+  - **1 pkt** – ułożenie równania $\frac{1}{2 - x} = 2$, wyznaczenie $x = \frac{3}{2}$ i sprawdzenie przynależności do przedziału $(0,\; 2)$.
+```
+
+```reveal
+title: 'Zadanie otwarte 3 (4 pkt): Optymalizacja z pochodną funkcji złożonej i iloczynu'
+prompt: 'Z kwadratowego arkusza blachy o boku $12\ \text{dm}$ odcinamy w czterech narożnikach jednakowe kwadraty o boku $x$, a następnie zaginamy powstałe krawędzie pod kątem prostym do góry, tworząc otwarte od góry pudełko prostopadłościenne. Wyznacz długość $x$, dla której objętość pudełka $V(x)$ jest największa, oraz oblicz tę maksymalną objętość.'
+hint: 'Po odcięciu kwadratów o boku $x$ z obu końców każdej krawędzi podstawa pudełka jest kwadratem o boku $12 - 2x$, a wysokość pudełka wynosi $x$. Pamiętaj o dziedzinie $x \in (0,\; 6)$ i sprawdzeniu znaku pochodnej $V''(x)$!'
+steps:
+  - label: 'Krok 1 – Model objętości i dziedzina fizyczna zmiennej x'
+    text: 'Krawędź kwadratowej podstawy pudełka ma długość $12 - 2x$, a jego wysokość wynosi $x$. Oba wymiary muszą być ściśle dodatnie ($x > 0$ oraz $12 - 2x > 0$), skąd $x \in (0,\; 6)$.'
+    eq: 'V(x) = x(12 - 2x)^2, \qquad x \in (0,\; 6)'
+    op: 'Obliczamy pochodną $V''(x)$ z reguły iloczynu oraz pochodnej funkcji złożonej'
+    why: 'Zastosowanie reguły iloczynu do czynników $x$ i $(12 - 2x)^2$ pozwala zachować wspólny czynnik $(12 - 2x)$ i od razu otrzymać postać iloczynową pochodnej.'
+  - label: 'Krok 2 – Pochodna funkcji objętości V''(x)'
+    eq: 'V''(x) = 1 \cdot (12 - 2x)^2 + x \cdot 2(12 - 2x) \cdot (-2)'
+    op: 'Wyłączamy wspólny czynnik $(12 - 2x)$ przed nawias'
+    why: 'W drugim składniku $x \cdot 2 \cdot (-2) = -4x$, więc po wyłączeniu $(12 - 2x)$ w drugim nawiasie zostanie $12 - 2x - 4x = 12 - 6x$.'
+  - label: 'Krok 3 – Postać iloczynowa pochodnej V''(x)'
+    eq: 'V''(x) = (12 - 2x)(12 - 6x)'
+    op: 'Wyciągamy $2$ z pierwszego nawiasu oraz $6$ z drugiego nawiasu i szukamy miejsc zerowych w dziedzinie $(0,\; 6)$'
+    why: 'Zapis $V''(x) = 12(6 - x)(2 - x) = 12(x - 2)(x - 6)$ natychmiast pokazuje pierwiastki $x = 2$ oraz $x = 6$, przy czym w otwartej dziedzinie $(0,\; 6)$ leży tylko $x = 2$.'
+  - label: 'Krok 4 – Badanie znaku pochodnej w dziedzinie (0, 6)'
+    eq: '\begin{aligned} V''(x) > 0 &\iff x \in (0,\; 2) \\ V''(x) = 0 &\iff x = 2 \\ V''(x) < 0 &\iff x \in (2,\; 6) \end{aligned}'
+    note: 'Funkcja $V$ jest ściśle rosnąca w przedziale $(0,\; 2]$ i ściśle malejąca w przedziale $[2,\; 6)$, więc dla $x = 2\ \text{dm}$ przyjmuje największą wartość w całej dziedzinie.'
+    op: 'Podstawiamy $x = 2$ do wzoru funkcji $V(x)$'
+    why: 'Obliczamy dokładną maksymalną objętość pudełka dla wyznaczonego wymiaru optymalnego.'
+  - label: 'Krok 5 – Maksymalna objętość pudełka'
+    eq: 'V_{\max} = 2 \cdot (12 - 2 \cdot 2)^2 = 128\ \text{dm}^3'
+result: 'Objętość pudełka jest największa dla wyciętych kwadratów o boku $x = 2\ \text{dm}$ i wynosi wówczas $128\ \text{dm}^3$.'
+answer: |
+  **Schemat punktowania (0–4 pkt):**
+  - **1 pkt** – zapisanie wzoru funkcji objętości $V(x) = x(12 - 2x)^2$ oraz wyznaczenie dziedziny $x \in (0,\; 6)$,
+  - **1 pkt** – poprawne obliczenie pochodnej $V'(x) = 12x^2 - 96x + 144$ (lub w postaci iloczynowej $12(x - 2)(x - 6)$),
+  - **1 pkt** – wyznaczenie punktu stacjonarnego $x = 2 \in (0,\; 6)$ oraz pełne uzasadnienie maksimum globalnego przez znak pochodnej $V'(x)$,
+  - **1 pkt** – obliczenie maksymalnej objętości $V_{\max} = 128\ \text{dm}^3$.
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Test diagnostyczny: algebra, parametr, granice, szeregi i pochodne'
+questions:
+  - question: 'Liczba całkowita $n$ przy dzieleniu przez $4$ daje resztę $3$. Jaką resztę przy dzieleniu przez $4$ daje liczba $n^3 + 1$?'
+    options:
+      - text: '$1$'
+        feedback: 'Sprawdź wynik na konkretnej liczbie o reszcie $3$ z dzielenia przez $4$, na przykład dla $n = 3$: $3^3 + 1 = 28 = 4 \cdot 7 + 0$.'
+      - text: '$0$'
+        correct: true
+      - text: '$2$'
+        feedback: 'Rozwiń $(4k + 3)^3 + 1$: wszystkie składniki z $k$ dzielą się przez $4$, a wyrazy wolne dają $3^3 + 1 = 28 = 4 \cdot 7$, więc reszta wynosi $0$.'
+      - text: '$3$'
+        feedback: 'Sama liczba $3^3 = 27$ daje resztę $3$ z dzielenia przez $4$, ale po dodaniu jedynki otrzymujemy $28$, czyli pełną wielokrotność czwórki.'
+    explanation: |
+      Zapisujemy dowolną liczbę całkowitą dającą resztę $3$ przy dzieleniu przez $4$ w postaci $n = 4k + 3$ (dla $k \in \mathbb{Z}$) i rozwijamy sześcian sumy:
+
+      $$
+      n^3 + 1 = (4k + 3)^3 + 1
+      $$
+
+      $$
+      n^3 + 1 = 64k^3 + 144k^2 + 108k + 27 + 1
+      $$
+
+      $$
+      n^3 + 1 = 4(16k^3 + 36k^2 + 27k + 7)
+      $$
+
+      Ponieważ czynnik w nawiasie jest liczbą całkowitą, liczba $n^3 + 1$ jest podzielna przez $4$, czyli daje resztę $0$.
+  - question: 'Ile wynosi reszta z dzielenia wielomianu $W(x) = 2x^3 - 5x^2 + 3x + 1$ przez dwumian $x + 1$?'
+    options:
+      - text: '$1$'
+        feedback: 'Wartość $W(1) = 1$ to reszta z dzielenia przez $x - 1$, natomiast dwumian $x + 1$ zapisujemy jako $x - (-1)$ i obliczamy $W(-1)$.'
+      - text: '$-3$'
+        feedback: 'Sprawdź dokładnie znak drugiego składnika: $-5 \cdot (-1)^2 = -5 \cdot 1 = -5$, a nie $+5$.'
+      - text: '$9$'
+        feedback: 'Zwróć uwagę na znaki przy potęgach liczby $-1$: $2(-1)^3 = -2$, $-5(-1)^2 = -5$ oraz $3(-1) = -3$, więc suma z jedynką jest ujemna.'
+      - text: '$-9$'
+        correct: true
+    explanation: |
+      Dwumian $x + 1$ ma postać $x - (-1)$, więc na mocy twierdzenia o reszcie szukana reszta jest równa wartości $W(-1)$:
+
+      $$
+      W(-1) = 2 \cdot (-1)^3 - 5 \cdot (-1)^2 + 3 \cdot (-1) + 1
+      $$
+
+      $$
+      W(-1) = -2 - 5 - 3 + 1
+      $$
+
+      $$
+      W(-1) = -9
+      $$
+  - question: 'Ile wynosi granica ciągu $\lim_{n \to \infty} \left(\frac{4n^2 - 3n}{2n^2 + 5} - \sqrt[n]{7}\right)$?'
+    options:
+      - text: '$1$'
+        correct: true
+      - text: '$2$'
+        feedback: 'Dla każdej stałej dodatniej $a > 0$ granica $\lim_{n \to \infty} \sqrt[n]{a}$ wynosi $1$, a nie $0$. Dlatego od $2$ odejmujemy $1$.'
+      - text: '$-5$'
+        feedback: 'Wraz ze wzrostem $n$ pierwiastek $\sqrt[n]{7}$ maleje do $1$, a nie pozostaje równy $7$.'
+      - text: '$3$'
+        feedback: 'Sprawdź znak między składnikami w treści pytania: odejmujemy $\sqrt[n]{7}$ (granica $1$) od granicy ułamka (równej $2$), otrzymując $2 - 1 = 1$.'
+    explanation: |
+      Obliczamy oddzielnie granice obu zbieżnych ciągów. W pierwszym składniku dzielimy licznik i mianownik przez $n^2$:
+
+      $$
+      \lim_{n \to \infty} \frac{4n^2 - 3n}{2n^2 + 5} = \lim_{n \to \infty} \frac{4 - \frac{3}{n}}{2 + \frac{5}{n^2}}
+      $$
+
+      $$
+      \frac{4 - 0}{2 + 0} = 2
+      $$
+
+      Drugi składnik ma znaną granicę:
+
+      $$
+      \lim_{n \to \infty} \sqrt[n]{7} = 1
+      $$
+
+      Z twierdzenia o granicy różnicy ciągów zbieżnych dostajemy:
+
+      $$
+      2 - 1 = 1
+      $$
+  - question: 'Pochodna funkcji $f(x) = \sqrt{3x + 1}$ dla $x > -\frac{1}{3}$ wyraża się wzorem:'
+    options:
+      - text: '$f''(x) = \frac{1}{2\sqrt{3x + 1}}$'
+        feedback: 'Zabrakło czynnika z pochodnej funkcji wewnętrznej! Zgodnie z regułą funkcji złożonej należy pomnożyć wynik przez $(3x + 1)'' = 3$.'
+      - text: '$f''(x) = \frac{3}{\sqrt{3x + 1}}$'
+        feedback: 'Pochodna zewnętrznej funkcji potęgowej $u^{\frac{1}{2}}$ zawiera współczynnik $\frac{1}{2}$, stąd w mianowniku musi stać $2\sqrt{3x + 1}$.'
+      - text: '$f''(x) = \frac{3}{2\sqrt{3x + 1}}$'
+        correct: true
+      - text: '$f''(x) = \frac{3}{2}\sqrt{3x + 1}$'
+        feedback: 'Podczas różniczkowania wykładnik maleje o $1$: $\frac{1}{2} - 1 = -\frac{1}{2}$, więc pierwiastek trafia do mianownika.'
+    explanation: |
+      Zapisujemy funkcję $f$ jako złożenie funkcji potęgowej o wykładniku $\frac{1}{2}$ z funkcją liniową $g(x) = 3x + 1$:
+
+      $$
+      f(x) = (3x + 1)^{\frac{1}{2}}
+      $$
+
+      Stosujemy regułę różniczkowania funkcji złożonej $(u^{\frac{1}{2}})' = \frac{1}{2} u^{-\frac{1}{2}} \cdot u'$ dla funkcji wewnętrznej $u = g(x) = 3x + 1$:
+
+      $$
+      f'(x) = \frac{1}{2}(3x + 1)^{-\frac{1}{2}} \cdot (3x + 1)'
+      $$
+
+      $$
+      f'(x) = \frac{1}{2\sqrt{3x + 1}} \cdot 3
+      $$
+
+      $$
+      f'(x) = \frac{3}{2\sqrt{3x + 1}}
+      $$
+```
+
+## Podsumowanie
+
+- **Założenia i dziedzina zawsze wyprzedzają rachunek:** w zadaniach z parametrem najpierw sprawdzaj współczynnik przy $x^2$ i znak wyróżnika $\Delta$, w nierównościach wymiernych wykluczaj zera mianownika, a w szeregu geometrycznym zawsze zapisuj warunek $\lvert q \rvert < 1$.
+- **Struktura wyrażeń oszczędza czas i błędy:** wzór na zamianę podstawy logarytmu, rozkład sześcianów $a^3 \pm b^3$, wzory Viète'a oraz twierdzenie Bézouta pozwalają uprościć zadanie, zanim pojawią się uciążliwe rachunki.
+- **Granice funkcji dzielą się na dwa czytelne scenariusze:** symbol $\left[\frac{0}{0}\right]$ rozkładamy i skracamy, natomiast przy symbolu $\left[\frac{c}{0}\right]$ ($c \neq 0$) zawsze wyznaczamy obie granice jednostronne.
+- **Pochodna zamyka zadania o stycznej, monotoniczności i optymalizacji:** równanie $f'(x) = 0$ wskazuje dopiero kandydata na ekstremum – pełny dowód maksimum lub minimum wymaga zbadania zmiany znaku pochodnej $f'(x)$ w dziedzinie modelu.
+- **Dzielenie z resztą porządkuje nieskończone zbiory liczb całkowitych:** zapis $n = dk + r$ w połączeniu ze wzorami na sześciany przekształca dowody podzielności w krótkie, przejrzyste rachunki algebraiczne.

@@ -1,0 +1,229 @@
+{
+  "id": "pp2027-lo-2-matematyka-rozszerzony",
+  "versionId": "pp2027",
+  "school": "lo",
+  "grade": 2,
+  "subjectId": "matematyka",
+  "level": "rozszerzony",
+  "variant": null,
+  "title": "Matematyka – poziom rozszerzony",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-11-30",
+  "authors": [
+    "Zespół redakcyjny Podręcznika XXI"
+  ],
+  "description": "Matematyka w klasie II liceum ogólnokształcącego i technikum na poziomie rozszerzonym według projektu podstawy programowej 2027 (IBE PIB): dzielenie z resztą, logarytmy o dowolnej podstawie i funkcja logarytmiczna, symetrie wykresów, wzory sześcianów, wyrażenia wymierne, wielomiany i twierdzenie Bézouta, wzory Viète'a, równania z parametrem, dwie wartości bezwzględne, podstawienia i układy kwadratowe oraz planimetria (Tales, środkowe i dwusieczna).",
+  "chapters": [
+    {
+      "id": "liczby-logarytmy-i-symetrie",
+      "title": "Dzielenie z resztą, logarytmy i symetrie wykresów",
+      "summary": "Zaczynamy od tego, co kryje się za resztą z dzielenia, uczymy się swobodnie przeliczać logarytmy między dowolnymi podstawami oraz poznajemy funkcję logarytmiczną i symetrie wykresów.",
+      "sections": [
+        "I",
+        "III"
+      ],
+      "lessons": [
+        {
+          "id": "dzielenie-z-reszta-i-kongruencje-intuicja",
+          "title": "Dzielenie z resztą liczb całkowitych: jak reszty dają supermoc w dowodach podzielności?",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "VI.1"
+          ]
+        },
+        {
+          "id": "logarytmy-i-zamiana-podstawy",
+          "title": "Logarytm o dowolnej podstawie i wzór na zamianę podstawy",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2"
+          ]
+        },
+        {
+          "id": "funkcja-logarytmiczna-i-symetrie-wykresow",
+          "title": "Funkcja logarytmiczna oraz symetrie wykresów y = −f(x) i y = f(−x)",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.3",
+            "III.4",
+            "VI.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "szesciany-wymierne-i-wielomiany",
+      "title": "Wzory sześcianów, wyrażenia wymierne i wielomiany",
+      "summary": "Opanowujemy wzory stopnia trzeciego, działania na wyrażeniach wymiernych z pełną kontrolą dziedziny, twierdzenie Bézouta oraz rozkład wielomianów do czwartego stopnia i rozwiązywanie nierówności.",
+      "sections": [
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "wzory-skroconego-mnozenia-szesciany",
+          "title": "Wzory skróconego mnożenia stopnia trzeciego: (a ± b)³ oraz a³ ± b³ bez zgadywania znaków",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.1"
+          ]
+        },
+        {
+          "id": "dzialania-na-wyrazeniach-wymiernych",
+          "title": "Działania na wyrażeniach wymiernych: dziedzina, skracanie i wspólny mianownik",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.2"
+          ]
+        },
+        {
+          "id": "dzielenie-wielomianu-twierdzenie-bezouta-i-reszta",
+          "title": "Dzielenie wielomianu przez (x − a), twierdzenie o reszcie i twierdzenie Bézouta",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.5",
+            "II.6"
+          ]
+        },
+        {
+          "id": "rozklad-wielomianow-rownania-i-nierownosci",
+          "title": "Pierwiastki całkowite, rozkład wielomianów oraz równania i nierówności wielomianowe i wymierne",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.5",
+            "II.7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "viete-parametr-wartosc-bezwzgledna-uklady",
+      "title": "Wzory Viète'a, parametr, wartość bezwzględna i układy kwadratowe",
+      "summary": "Rozwiązujemy najczęstsze zadania maturalne z algebry rozszerzonej: badamy znaki pierwiastków ze wzorów Viète'a, analizujemy parametr w równaniach i nierównościach, dzielimy oś na przedziały dla dwóch modułów i stosujemy podstawienia.",
+      "sections": [
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "wzory-vieta-w-rownaniach-kwadratowych",
+          "title": "Wzory Viète'a: jak znać sumę i iloczyn pierwiastków bez wyliczania samych pierwiastków?",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.3"
+          ]
+        },
+        {
+          "id": "rownania-i-nierownosci-z-parametrem",
+          "title": "Równania i nierówności z parametrem: wszystkie przypadki bez jednego przeoczenia",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.4"
+          ]
+        },
+        {
+          "id": "dwie-wartosci-bezwzgledne-przedzialy",
+          "title": "Równania i nierówności z dwiema wartościami bezwzględnymi: metoda przedziałów krok po kroku",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.8"
+          ]
+        },
+        {
+          "id": "rownania-sprowadzalne-podstawieniem-i-uklady-kwadratowe",
+          "title": "Równania sprowadzalne podstawieniem i układy równań prowadzące do równania kwadratowego",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.9",
+            "II.10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planimetria-hipotezy-i-powtorka-lo2",
+      "title": "Planimetria syntetyczna, stawianie hipotez i powtórka klasy II",
+      "summary": "Poznajemy klasyczne narzędzia planimetrii – twierdzenie Talesa, własności środkowych oraz twierdzenie o dwusiecznej – a następnie ćwiczymy stawianie i obalanie hipotez oraz utrwalamy cały materiał klasy II.",
+      "sections": [
+        "IV",
+        "VI",
+        "S1"
+      ],
+      "lessons": [
+        {
+          "id": "twierdzenie-talesa-i-odwrotne",
+          "title": "Twierdzenie Talesa i twierdzenie odwrotne: proporcje odcinków między prostymi równoległymi",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.1"
+          ]
+        },
+        {
+          "id": "srodkowe-i-dwusieczna-w-trojkacie",
+          "title": "Twierdzenie o środkowych i twierdzenie o dwusiecznej kąta wewnętrznego w trójkącie",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.2"
+          ]
+        },
+        {
+          "id": "stawianie-i-weryfikacja-hipotez-matematycznych",
+          "title": "Projekt badawczy: stawianie hipotez matematycznych, dowodzenie i szukanie kontrprzykładów",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "S1.4",
+            "VI.1",
+            "VI.3"
+          ]
+        },
+        {
+          "id": "powtorka-matematyka-rozszerzona-lo2",
+          "title": "Powtórka i sprawdzian klasy II: logarytmy, wielomiany, Viète, parametr, moduły i planimetria",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.2",
+            "II.1",
+            "II.3",
+            "II.4",
+            "II.6",
+            "II.7",
+            "II.8",
+            "IV.1",
+            "IV.2"
+          ]
+        }
+      ]
+    }
+  ]
+}

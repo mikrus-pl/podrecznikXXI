@@ -2260,5 +2260,149 @@
     "example": "Przy rzucie dwiema kostkami suma 7 ma 6 sprzyjających par z 36 możliwych (szansa 1/6), podczas gdy suma 2 ma tylko jedną parę (1, 1), czyli szansę 1/36.",
     "lessonHref": "/lekcja/pp2027-lo-4-matematyka-podstawowy/prawdopodobienstwo-klasyczne",
     "lessonTitle": "Prawdopodobieństwo klasyczne: kiedy szanse są naprawdę równe, zdarzenie przeciwne i drzewka"
+  },
+  {
+    "id": "wzory-vieta",
+    "term": "Wzory Viète'a",
+    "subjects": ["matematyka"],
+    "forms": [
+      "wzory Viète'a",
+      "wzorów Viète'a",
+      "wzorami Viète'a",
+      "wzorze Viète'a"
+    ],
+    "short": "Dwa wzory łączące sumę (x₁ + x₂ = −b/a) oraz iloczyn (x₁ · x₂ = c/a) pierwiastków równania kwadratowego ax² + bx + c = 0 bezpośrednio z jego współczynnikami, gdy wyróżnik Δ ≥ 0.",
+    "deep": "Wzory Viète'a pozwalają sprawdzać znaki pierwiastków lub liczyć wyrażenia takie jak x₁² + x₂² bez męczącego wyliczania niewymiernych pierwiastków z delty. Najważniejszy warunek bezpieczeństwa: przed ich zastosowaniem w zbiorze liczb rzeczywistych zawsze sprawdzaj, czy pierwiastki w ogóle istnieją (czyli Δ ≥ 0, a dla dwóch różnych pierwiastków Δ > 0).",
+    "example": "Dla równania x² − 5x + 6 = 0 od razu widać, że suma pierwiastków wynosi 5, a ich iloczyn wynosi 6 (to liczby 2 i 3).",
+    "lessonHref": "/lekcja/pp2027-lo-2-matematyka-rozszerzony/wzory-vieta-w-rownaniach-kwadratowych",
+    "lessonTitle": "Wzory Viète'a: jak znać sumę i iloczyn pierwiastków bez wyliczania samych pierwiastków?"
+  },
+  {
+    "id": "twierdzenie-bezouta",
+    "term": "Twierdzenie Bézouta",
+    "subjects": ["matematyka"],
+    "forms": [
+      "twierdzenie Bézouta",
+      "twierdzenia Bézouta",
+      "twierdzeniem Bézouta"
+    ],
+    "short": "Wielomian W(x) dzieli się bez reszty przez dwumian (x − a) wtedy i tylko wtedy, gdy liczba a jest jego pierwiastkiem, czyli W(a) = 0.",
+    "deep": "To szczególny przypadek twierdzenia o reszcie (reszta z dzielenia W(x) przez x − a wynosi dokładnie W(a)). W praktyce zamienia trudne rozkładanie wielomianu wyższego stopnia w prostą strategię: zgadujesz pierwiastek całkowity a wśród dzielników wyrazu wolnego, upewniasz się, że W(a) = 0, a potem dzielisz wielomian przez (x − a) i obniżasz jego stopień o jeden.",
+    "example": "Dla W(x) = x³ − 8 mamy W(2) = 0, więc z twierdzenia Bézouta wielomian W(x) dzieli się bez reszty przez (x − 2).",
+    "lessonHref": "/lekcja/pp2027-lo-2-matematyka-rozszerzony/dzielenie-wielomianu-twierdzenie-bezouta-i-reszta",
+    "lessonTitle": "Dzielenie wielomianu przez (x − a), twierdzenie o reszcie i twierdzenie Bézouta"
+  },
+  {
+    "id": "radian",
+    "term": "Radian (miara łukowa kąta)",
+    "subjects": ["matematyka", "fizyka"],
+    "forms": [
+      "radian",
+      "radiana",
+      "radianem",
+      "radiany",
+      "radianów",
+      "radianach",
+      "miara łukowa",
+      "miary łukowej",
+      "miarę łukową"
+    ],
+    "short": "Naturalna jednostka kąta oparta na geometrii okręgu: 1 radian to kąt środkowy oparty na łuku o długości dokładnie równej promieniowi okręgu (ok. 57,3°).",
+    "deep": "Podział koła na 360 stopni był wyborem historycznym, a radian wynika wprost z samego kształtu koła: pełny obwód to 2π promieni, więc kąt pełny 360° wynosi dokładnie 2π radianów, a kąt półpełny 180° to π radianów. Dzięki miarze łukowej długość łuku to po prostu l = r · α, a w rachunku różniczkowym wzory na pochodne funkcji trygonometrycznych przyjmują najprostszą możliwą postać.",
+    "example": "Kąt prosty 90° ma miarę π/2 radiana, a kąt 60° ma miarę π/3 radiana.",
+    "lessonHref": "/lekcja/pp2027-lo-3-matematyka-rozszerzony/radiany-i-funkcje-dowolnego-kata",
+    "lessonTitle": "Miara łukowa kąta (radiany) i funkcje trygonometryczne dowolnego kąta"
+  },
+  {
+    "id": "granica-ciagu-i-funkcji",
+    "term": "Granica ciągu i granica funkcji",
+    "subjects": ["matematyka"],
+    "forms": [
+      "granica ciągu",
+      "granicy ciągu",
+      "granicę ciągu",
+      "granica funkcji",
+      "granicy funkcji",
+      "granicę funkcji",
+      "granica jednostronna",
+      "granice jednostronne"
+    ],
+    "short": "Liczba, do której wartości ciągu (gdy numer wyrazu n rośnie nieograniczenie) albo wartości funkcji (gdy argument x zbliża się do punktu x₀) podchodzą dowolnie blisko.",
+    "deep": "Granica nie pyta o to, jaka jest wartość dokładnie w samym punkcie x₀ (tego punktu może nawet nie być w dziedzinie, jak w wyrażeniu (x² − 1)/(x − 1) dla x = 1!), lecz o cel, do którego funkcja zmierza tuż obok niego. Jeśli granica lewostronna i prawostronna w punkcie x₀ są sobie równe, istnieje jedna wspólna granica obustronna.",
+    "example": "Ciąg aₙ = 1/n nigdy nie osiąga zera, ale zbliża się do niego dowolnie blisko, więc jego granica przy n → ∞ wynosi 0.",
+    "lessonHref": "/lekcja/pp2027-lo-3-matematyka-rozszerzony/granica-ciagu-i-arytmetyka-granic",
+    "lessonTitle": "Granica ciągu i arytmetyka granic: dlaczego 1/n dąży do zera i jak opanować symbole nieoznaczone?"
+  },
+  {
+    "id": "szereg-geometryczny",
+    "term": "Szereg geometryczny",
+    "subjects": ["matematyka"],
+    "forms": [
+      "szereg geometryczny",
+      "szeregu geometrycznego",
+      "szeregiem geometrycznym",
+      "szeregi geometryczne"
+    ],
+    "short": "Nieskończona suma wszystkich wyrazów ciągu geometrycznego a₁ + a₁q + a₁q² + …; gdy |q| < 1, suma ta jest skończoną liczbą równą S = a₁ / (1 − q).",
+    "deep": "Choć dodajesz nieskończenie wiele liczb, każdy kolejny składnik kurczy się tak szybko, że sumy częściowe zatrzymują się przed nieprzekraczalną barierą. Jeśli |q| ≥ 1 (i a₁ ≠ 0), wyrazy wcale nie maleją do zera i szereg jest rozbieżny – nie wolno wtedy podstawiać q do wzoru a₁ / (1 − q), bo wynik byłby bez sensu.",
+    "example": "Suma nieskończona 1/2 + 1/4 + 1/8 + 1/16 + … wypełnia dokładnie jeden cały kwadrat, więc wynosi (1/2) / (1 − 1/2) = 1.",
+    "lessonHref": "/lekcja/pp2027-lo-3-matematyka-rozszerzony/szereg-geometryczny-zbieznosc-i-suma",
+    "lessonTitle": "Szereg geometryczny i znak sumy Σ: kiedy nieskończona suma daje skończoną liczbę?"
+  },
+  {
+    "id": "pochodna-funkcji",
+    "term": "Pochodna funkcji",
+    "subjects": ["matematyka", "fizyka"],
+    "forms": [
+      "pochodna funkcji",
+      "pochodnej funkcji",
+      "pochodną funkcji",
+      "pochodna",
+      "pochodnej",
+      "pochodną",
+      "różniczkowanie",
+      "różniczkowania"
+    ],
+    "short": "Chwilowe tempo zmian funkcji f w punkcie x₀: geometrycznie jest współczynnikiem kierunkowym prostej stycznej do wykresu w tym punkcie, a fizycznie prędkością chwilową.",
+    "deep": "Gdy liczysz średnią prędkość na coraz krótszych odcinkach czasu h → 0, prosta sieczna przechodząca przez dwa punkty wykresu obraca się płynnie w prostą styczną w jednym punkcie. Znak pochodnej działa jak kompas wykresu: tam, gdzie f'(x) > 0, funkcja rośnie; tam, gdzie f'(x) < 0, maleje; a miejsca, w których pochodna zeruje się i zmienia znak, wskazują lokalne szczyty i doliny (ekstrema).",
+    "example": "Dla położenia s(t) = 5t² pochodna wynosi s'(t) = 10t i daje dokładną prędkość chwilową w dowolnej sekundzie t.",
+    "lessonHref": "/lekcja/pp2027-lo-4-matematyka-rozszerzony/pochodna-funkcji-sens-geometryczny-i-fizyczny",
+    "lessonTitle": "Pochodna funkcji: jak prędkość chwilowa i nachylenie stycznej są tym samym pojęciem?"
+  },
+  {
+    "id": "prawdopodobienstwo-warunkowe-i-bayes",
+    "term": "Prawdopodobieństwo warunkowe i reguła Bayesa",
+    "subjects": ["matematyka"],
+    "forms": [
+      "prawdopodobieństwo warunkowe",
+      "prawdopodobieństwa warunkowego",
+      "prawdopodobieństwem warunkowym",
+      "reguła Bayesa",
+      "reguły Bayesa",
+      "regułą Bayesa",
+      "twierdzenie Bayesa",
+      "prawdopodobieństwo całkowite",
+      "prawdopodobieństwa całkowitego"
+    ],
+    "short": "Prawdopodobieństwo zajścia zdarzenia A pod warunkiem, że zaszło już zdarzenie B: P(A|B) = P(A ∩ B) / P(B). Reguła Bayesa pozwala odwracać kierunek warunku – z P(B|A) wyliczać P(A|B).",
+    "deep": "Nowa informacja zawęża cały zbiór rozpatrywanych przypadków z przestrzeni Ω do samego zdarzenia B. Reguła Bayesa chroni przed słynnym błędem bazowym: nawet test o 99% czułości daje dużo fałszywych alarmów, jeśli badana choroba jest bardzo rzadka, bo zdrowych ludzi poddanych testowi jest kilkadziesiąt razy więcej niż chorych.",
+    "example": "Jeśli zaszło zdarzenie B (wyrzucono parzystą liczbę oczek: {2, 4, 6}), szansa na szóstkę wzrasta z 1/6 do 1/3.",
+    "lessonHref": "/lekcja/pp2027-lo-4-matematyka-rozszerzony/prawdopodobienstwo-calkowite-i-regula-bayesa",
+    "lessonTitle": "Prawdopodobieństwo całkowite i reguła Bayesa: dlaczego intuicja myli się przy testach medycznych?"
+  },
+  {
+    "id": "symbol-newtona",
+    "term": "Symbol Newtona",
+    "subjects": ["matematyka"],
+    "forms": [
+      "symbol Newtona",
+      "symbolu Newtona",
+      "symbolem Newtona"
+    ],
+    "short": "Liczba sposobów wybrania k-elementowego podzbioru ze zbioru n-elementowego (bez zwracania i bez uwzględniania kolejności), zapisywana jako (n nad k) = n! / (k! · (n − k)!).",
+    "deep": "Kiedy wybierasz 3 osoby do wspólnej delegacji z klasy 10-osobowej, nie ma znaczenia, kogo wyczytano jako pierwszego, a kogo jako trzeciego. Wariacja 10 · 9 · 8 liczy każdą trójkę dokładnie 3! = 6 razy (we wszystkich możliwych kolejnościach), więc dzielenie przez k! usuwa dokładnie te powtórzenia.",
+    "example": "Z 5 smaków lodów można wybrać 2 różne smaki na 5! / (2! · 3!) = 10 sposobów.",
+    "lessonHref": "/lekcja/pp2027-lo-4-matematyka-rozszerzony/kombinatoryka-strategie-zliczania-i-symbol-newtona",
+    "lessonTitle": "Kombinatoryczne strategie zliczania: permutacje, wariacje, kombinacje i symbol Newtona"
   }
 ]

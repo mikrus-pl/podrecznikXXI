@@ -1,0 +1,256 @@
+{
+  "id": "pp2027-lo-4-matematyka-rozszerzony",
+  "versionId": "pp2027",
+  "school": "lo",
+  "grade": 4,
+  "subjectId": "matematyka",
+  "level": "rozszerzony",
+  "variant": null,
+  "title": "Matematyka – poziom rozszerzony",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-11-30",
+  "authors": [
+    "Zespół redakcyjny Podręcznika XXI"
+  ],
+  "description": "Matematyka w klasie IV liceum ogólnokształcącego i technikum na poziomie rozszerzonym według projektu podstawy programowej 2027 (IBE PIB): granice funkcji i rachunek różniczkowy (pochodna, styczna, monotoniczność, optymalizacja), przekroje graniastosłupów i ostrosłupów, kombinatoryka rozszerzona, prawdopodobieństwo warunkowe, niezależność, prawdopodobieństwo całkowite i reguła Bayesa, wieloetapowe dowody, historyczne błędy matematyczne oraz pełna powtórka i próbny arkusz maturalny rozszerzony.",
+  "chapters": [
+    {
+      "id": "granice-funkcji-i-pochodna",
+      "title": "Granice funkcji i rachunek różniczkowy",
+      "summary": "Odkrywamy, jak funkcja zachowuje się w pobliżu punktu i w nieskończoności, rozumiemy fizyczny i geometryczny sens pochodnej, opanowujemy reguły różniczkowania i używamy pochodnej do stycznej, monotoniczności i optymalizacji.",
+      "sections": [
+        "III",
+        "VI"
+      ],
+      "lessons": [
+        {
+          "id": "granice-funkcji-i-granice-jednostronne",
+          "title": "Granice funkcji i granice jednostronne: co dzieje się tuż obok punktu?",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.8"
+          ]
+        },
+        {
+          "id": "pochodna-funkcji-sens-geometryczny-i-fizyczny",
+          "title": "Pochodna funkcji: jak prędkość chwilowa i nachylenie stycznej są tym samym pojęciem?",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.9"
+          ]
+        },
+        {
+          "id": "reguly-rozniczkowania-i-funkcja-zlozona",
+          "title": "Reguły liczenia pochodnych: funkcja potęgowa, suma, iloczyn, iloraz i funkcja złożona",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.9"
+          ]
+        },
+        {
+          "id": "styczna-monotonicznosc-i-ekstrema-funkcji",
+          "title": "Równanie stycznej, badanie monotoniczności funkcji i ekstrema z użyciem pochodnej",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.10"
+          ]
+        },
+        {
+          "id": "optymalizacja-z-pochodna",
+          "title": "Zadania optymalizacyjne z pochodną: od modelu do weryfikacji ekstremum",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.10",
+            "VI.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "przekroje-bryl-w-stereometrii",
+      "title": "Przekroje graniastosłupów i ostrosłupów",
+      "summary": "Uczymy się wyobrażać i wyznaczać przekroje płaskie w przestrzeni 3D oraz obliczać ich pola, łącząc stereometrię z twierdzeniem Pitagorasa i trygonometrią.",
+      "sections": [
+        "IV"
+      ],
+      "lessons": [
+        {
+          "id": "przekroje-graniastoslupow-prostych",
+          "title": "Przekroje graniastosłupów prostych: jak rozpoznać figurę przekroju i obliczyć jej pole?",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.9",
+            "IV.5"
+          ]
+        },
+        {
+          "id": "przekroje-ostroslupow-prawidlowych",
+          "title": "Przekroje ostrosłupów prawidłowych: przekroje osiowe, ukośne i trójkąty pomocnicze",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.9",
+            "IV.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kombinatoryka-i-regula-bayesa",
+      "title": "Kombinatoryka rozszerzona, prawdopodobieństwo warunkowe i reguła Bayesa",
+      "summary": "Budujemy spójne strategie zliczania bez zgadywania wzorów, a następnie badamy, jak nowa informacja zmienia szanse zdarzeń – aż po twierdzenie o prawdopodobieństwie całkowitym i regułę Bayesa.",
+      "sections": [
+        "I",
+        "V",
+        "VI"
+      ],
+      "lessons": [
+        {
+          "id": "kombinatoryka-strategie-zliczania-i-symbol-newtona",
+          "title": "Kombinatoryczne strategie zliczania: permutacje, wariacje, kombinacje i symbol Newtona",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.4"
+          ]
+        },
+        {
+          "id": "prawdopodobienstwo-warunkowe-i-niezaleznosc",
+          "title": "Prawdopodobieństwo warunkowe i niezależność zdarzeń: jak nowa wiedza zmienia szanse?",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.1"
+          ]
+        },
+        {
+          "id": "prawdopodobienstwo-calkowite-i-regula-bayesa",
+          "title": "Prawdopodobieństwo całkowite i reguła Bayesa: dlaczego intuicja myli się przy testach medycznych?",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.2",
+            "VI.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dowody-historia-i-matura-rozszerzona",
+      "title": "Wieloetapowe dowody, historia błędów i matura rozszerzona",
+      "summary": "Szlifujemy język formalnego dowodu, przyglądamy się słynnym błędom i wykładom popularyzującym matematykę, a na koniec porządkujemy cały materiał i sprawdzamy siły na próbnym arkuszu maturalnym rozszerzonym.",
+      "sections": [
+        "VI",
+        "S1"
+      ],
+      "lessons": [
+        {
+          "id": "wieloetapowe-dowody-matematyczne",
+          "title": "Wieloetapowe dowody matematyczne: dowód wprost, analiza starożytnych i dowód nie wprost",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.1",
+            "I.1"
+          ]
+        },
+        {
+          "id": "wyklad-i-historyczne-bledy-matematyczne",
+          "title": "Projekt badawczy: wykład popularnonaukowy i analiza historycznych błędów matematycznych",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "S1.3",
+            "S1.5",
+            "VI.1"
+          ]
+        },
+        {
+          "id": "powtorka-matura-rozszerzona-cz1-algebra-funkcje-analiza",
+          "title": "Powtórka przed maturą rozszerzoną cz. 1: algebra, parametr, granice, szeregi i pochodne",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 60,
+          "requirements": [
+            "I.1",
+            "I.2",
+            "II.1",
+            "II.3",
+            "II.4",
+            "II.6",
+            "II.7",
+            "III.1",
+            "III.2",
+            "III.8",
+            "III.9",
+            "III.10"
+          ]
+        },
+        {
+          "id": "powtorka-matura-rozszerzona-cz2-trygonometria-geometria-bayes",
+          "title": "Powtórka przed maturą rozszerzoną cz. 2: trygonometria, geometria, przekroje, kombinatoryka i Bayes",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 60,
+          "requirements": [
+            "I.4",
+            "III.5",
+            "III.6",
+            "III.7",
+            "IV.1",
+            "IV.2",
+            "IV.3",
+            "IV.4",
+            "IV.6",
+            "IV.7",
+            "IV.8",
+            "IV.9",
+            "V.1",
+            "V.2"
+          ]
+        },
+        {
+          "id": "probny-arkusz-maturalny-rozszerzony",
+          "title": "Próbny arkusz maturalny z matematyki (poziom rozszerzony) z pełnymi omówieniami",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 90,
+          "requirements": [
+            "I.2",
+            "I.4",
+            "II.4",
+            "II.7",
+            "III.2",
+            "III.6",
+            "III.10",
+            "IV.3",
+            "IV.7",
+            "IV.9",
+            "V.2",
+            "VI.1",
+            "VI.2"
+          ]
+        }
+      ]
+    }
+  ]
+}
