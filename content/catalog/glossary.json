@@ -1840,5 +1840,425 @@
     "example": "Sok z cytryny ma pH ok. 2 (odczyn kwasowy), czysta woda – 7 (obojętny), a roztwór mydła – ok. 9–10 (zasadowy).",
     "lessonHref": "/lekcja/pp2026-sp-8-chemia/laboratorium-skala-ph-i-wskazniki#skala-ph-chemiczny-termometr-odczynu",
     "lessonTitle": "Laboratorium: skala pH i wskaźniki w domowych produktach"
+  },
+  {
+    "id": "ped",
+    "term": "Pęd (ang. momentum)",
+    "subjects": ["fizyka"],
+    "forms": [
+      "pęd",
+      "pędu",
+      "pędowi",
+      "pędem",
+      "pędzie"
+    ],
+    "short": "Iloczyn masy i prędkości poruszającego się ciała (p = m · v) – miara tego, jak trudno jest zatrzymać lub zawrócić rozpędzony obiekt.",
+    "deep": "Na chłopski rozum pęd to „siła rozpędu” z określonym kierunkiem. Ciężarówka tocząca się powoli i mała piłeczka wystrzelona bardzo szybko mogą mieć ten sam pęd, bo pęd zależy jednocześnie od masy i od prędkości. Litera p pochodzi od łacińskiego słowa petere (dążyć, pędzić), a po angielsku wielkość ta nazywa się momentum. W układzie izolowanym całkowity pęd przed zderzeniem i po zderzeniu jest zawsze taki sam – dlatego rakieta potrafi przyspieszać w pustej próżni, odpychając się od własnych spalin.",
+    "example": "Astronauta popychający w kosmosie ciężki klucz w prawo sam zaczyna płynąć w lewo – suma ich pędów nadal wynosi zero.",
+    "lessonHref": "/lekcja/pp2027-lo-2-fizyka-podstawowy/ped-zasada-zachowania-i-odrzut",
+    "lessonTitle": "Pęd, zderzenia i zjawisko odrzutu: od kałamarnicy do rakiety"
+  },
+  {
+    "id": "sila-dosrodkowa",
+    "term": "Siła dośrodkowa (ang. centripetal force)",
+    "subjects": ["fizyka"],
+    "forms": [
+      "siła dośrodkowa",
+      "siły dośrodkowej",
+      "sile dośrodkowej",
+      "siłę dośrodkową",
+      "siłą dośrodkową"
+    ],
+    "short": "Siła (albo wypadkowa sił) skierowana zawsze do środka okręgu, która nieustannie zakrzywia tor ciała i nie pozwala mu odlecieć po linii prostej.",
+    "deep": "Najważniejsza prawda o sile dośrodkowej: to NIE jest jakiś nowy, tajemniczy rodzaj oddziaływania w przyrodzie. To po prostu „etat” (rola), który w różnych sytuacjach pełnią znane już siły – na zakręcie tę rolę gra tarcie opon o asfalt, w karuzeli łańcuchowej napięcie łańcucha, a przy ruchu Księżyca wokół Ziemi grawitacja. Gdy ta siła nagle zniknie (np. pęknie linka albo koła wpadną na lód), ciało nie wylatuje „na zewnątrz od środka”, tylko jedzie dalej prosto po stycznej.",
+    "example": "Gdy samochód wjeżdża w zakręt dwa razy szybciej, potrzebna siła tarcia w roli siły dośrodkowej rośnie aż czterokrotnie (bo prędkość stoi we wzorze w kwadracie).",
+    "lessonHref": "/lekcja/pp2027-lo-2-fizyka-podstawowy/sila-dosrodkowa",
+    "lessonTitle": "Siła dośrodkowa: dlaczego zakręt nie wymaga „siły odśrodkowej”?"
+  },
+  {
+    "id": "niewazkosc",
+    "term": "Nieważkość (ang. weightlessness)",
+    "subjects": ["fizyka"],
+    "forms": [
+      "nieważkość",
+      "nieważkości",
+      "nieważkością",
+      "stan nieważkości",
+      "stanie nieważkości"
+    ],
+    "short": "Stan, w którym ciało nie naciska na żadne podłoże ani zawieszenie (siła nacisku wynosi zero), ponieważ spada swobodnie wyłącznie pod wpływem grawitacji.",
+    "deep": "Na Międzynarodowej Stacji Kosmicznej (400 km nad Ziemią) grawitacja Ziemi wcale nie znika – ma tam aż prawie 90% swojej ziemskiej siły! Astronauci unoszą się dlatego, że stacja razem z nimi nieustannie „spada” wokół zakrzywionej Ziemi. Ponieważ nasze ciało nie czuje samej grawitacji (ciągnie ona równo każdą komórkę naraz), a jedynie nacisk podłogi na stopy, brak tego nacisku odczuwamy jako pełną nieważkość.",
+    "example": "Przez ułamek sekundy stan nieważkości można poczuć na szczycie gwałtownego podjazdu kolejki górskiej albo podczas skoku z trampoliny.",
+    "lessonHref": "/lekcja/pp2027-lo-2-fizyka-podstawowy/przeciazenie-niedociazenie-i-niewazkosc",
+    "lessonTitle": "Przeciążenie, niedociążenie i nieważkość: co czuje ciało w windzie i na ISS?"
+  },
+  {
+    "id": "klatka-faradaya",
+    "term": "Klatka Faradaya (ang. Faraday cage)",
+    "subjects": ["fizyka"],
+    "forms": [
+      "klatka Faradaya",
+      "klatki Faradaya",
+      "klatce Faradaya",
+      "klatkę Faradaya",
+      "klatką Faradaya"
+    ],
+    "short": "Zamknięta obudowa lub siatka z przewodnika (metalu), która całkowicie ekranuje swoje wnętrze przed zewnętrznym polem elektrostatycznym.",
+    "deep": "Gdy na metalową obudowę działa zewnętrzne pole elektryczne (albo uderza w nią piorun), swobodne elektrony w metalu błyskawicznie przesuwają się po jej zewnętrznej powierzchni. Układają się dokładnie tak, że ich własne pole znosi pole zewnętrzne wewnątrz klatki do zera. To dlatego samochód z metalowym dachem chroni w czasie burzy – wcale nie przez gumowe opony, lecz właśnie dlatego, że działa jak klatka Faradaya.",
+    "example": "Metalowa siatka w drzwiczkach kuchenki mikrofalowej zatrzymuje mikrofale wewnątrz urządzenia, a jednocześnie pozwala zajrzeć do środka.",
+    "lessonHref": "/lekcja/pp2027-lo-3-fizyka-podstawowy/pole-elektrostatyczne-i-klatka-faradaya",
+    "lessonTitle": "Pole elektrostatyczne, linie pola i klatka Faradaya w czasie burzy"
+  },
+  {
+    "id": "sila-lorentza",
+    "term": "Siła Lorentza (ang. Lorentz force)",
+    "subjects": ["fizyka"],
+    "forms": [
+      "siła Lorentza",
+      "siły Lorentza",
+      "sile Lorentza",
+      "siłę Lorentza",
+      "siłą Lorentza"
+    ],
+    "short": "Siła, jaką pole magnetyczne działa na pojedynczą cząstkę obdarzoną ładunkiem elektrycznym, gdy ta cząstka się porusza.",
+    "deep": "Pole magnetyczne ma niezwykłą cechę: ignoruje nieruchome ładunki, a na poruszające się działa zawsze pod kątem prostym do ich prędkości. Ponieważ pcha cząstkę w bok (jak siła dośrodkowa), nie zmienia jej szybkości, tylko zakrzywia jej tor w okrąg lub spiralę. To dzięki sile Lorentza ziemskie pole magnetyczne kieruje naładowane cząstki wiatru słonecznego w stronę biegunów, tworząc zorze polarne.",
+    "example": "W Wielkim Zderzaczu Hadronów (LHC) potężne elektromagnesy zakrzywiają siłą Lorentza tor protonów pędzących niemal z prędkością światła.",
+    "lessonHref": "/lekcja/pp2027-lo-3-fizyka-podstawowy/sila-elektrodynamiczna-lorentza-i-silnik",
+    "lessonTitle": "Siła elektrodynamiczna, siła Lorentza i zasada działania silnika elektrycznego"
+  },
+  {
+    "id": "polaryzacja-swiatla",
+    "term": "Polaryzacja światła (ang. polarization)",
+    "subjects": ["fizyka"],
+    "forms": [
+      "polaryzacja",
+      "polaryzacji",
+      "polaryzację",
+      "polaryzacją",
+      "polaryzator",
+      "polaryzatora",
+      "polaryzatory",
+      "światło spolaryzowane",
+      "światła spolaryzowanego"
+    ],
+    "short": "Uporządkowanie drgań fali poprzecznej (np. pola elektrycznego w fali świetlnej) tak, aby odbywały się w jednej wybranej płaszczyźnie.",
+    "deep": "Zwykłe światło ze Słońca czy żarówki jest chaotyczne – jego pole elektryczne drga prostopadle do biegu promienia we wszystkich kierunkach naraz (w górę-dół, na boki i po skosie). Filtr polaryzacyjny działa jak wąska szczelina w płocie, przepuszczając tylko jeden kierunek drgań. Dwa takie filtry skrzyżowane pod kątem prostym blokują światło niemal do zera – na tym opierają się okulary wycinające odblaski z mokrej drogi oraz ekrany LCD.",
+    "example": "Gdy przechylisz okulary z polaryzacją o 90 stopni przed ekranem telefonu, ekran może całkowicie ściemnieć.",
+    "lessonHref": "/lekcja/pp2027-lo-3-fizyka-podstawowy/polaryzacja-swiatla",
+    "lessonTitle": "Polaryzacja światła: jak działają okulary przeciwsłoneczne i ekrany LCD?"
+  },
+  {
+    "id": "interferencja",
+    "term": "Interferencja i dyfrakcja (ang. interference & diffraction)",
+    "subjects": ["fizyka"],
+    "forms": [
+      "interferencja",
+      "interferencji",
+      "interferencję",
+      "interferencją",
+      "dyfrakcja",
+      "dyfrakcji",
+      "dyfrakcję",
+      "dyfrakcją"
+    ],
+    "short": "Dyfrakcja to uginanie się fali na przeszkodach i szczelinach; interferencja to nakładanie się fal, które potrafią się wzmacniać albo nawzajem wygaszać.",
+    "deep": "Gdy na ekranie spotykają się dwie spójne fale światła, może stać się coś wbrew codziennej intuicji: światło dodane do światła daje ciemność! Dzieje się tak wtedy, gdy grzbiet jednej fali trafia dokładnie w dolinę drugiej i oba zaburzenia się znoszą. Energia nie znika – przesuwa się do sąsiednich jasnych prążków, gdzie grzbiety trafiają na grzbiety.",
+    "example": "Tęczowe barwy na cienkiej bańce mydlanej lub na powierzchni płyty CD powstają właśnie wskutek interferencji i dyfrakcji światła.",
+    "lessonHref": "/lekcja/pp2027-lo-3-fizyka-podstawowy/dyfrakcja-i-interferencja-swiatla",
+    "lessonTitle": "Dyfrakcja i interferencja: kiedy światło + światło daje ciemność?"
+  },
+  {
+    "id": "zjawisko-fotoelektryczne",
+    "term": "Zjawisko fotoelektryczne (ang. photoelectric effect)",
+    "subjects": ["fizyka"],
+    "forms": [
+      "zjawisko fotoelektryczne",
+      "zjawiska fotoelektrycznego",
+      "zjawisku fotoelektrycznym",
+      "efekt fotoelektryczny",
+      "efektu fotoelektrycznego"
+    ],
+    "short": "Wyrywanie elektronów z powierzchni metalu (lub innego materiału) pod wpływem padającego światła albo promieniowania nadfioletowego.",
+    "deep": "To zjawisko wywróciło fizykę do góry nogami. Okazało się, że nawet oślepiająco jasne czerwone światło nie potrafi wybić z cynku ani jednego elektronu, a słaby nadfiolet robi to natychmiast. Albert Einstein wyjaśnił, że światło oddaje energię w pojedynczych paczkach – fotonach (E = h · f). Każdy elektron pochłania naraz tylko jeden foton, więc jeśli pojedyncza „paczka” jest za mała, milion takich paczek też nie wystarczy.",
+    "example": "Zasada oddziaływania fotonów z elektronami leży u podstaw działania fotokomórek w drzwiach automatycznych oraz ogniw fotowoltaicznych.",
+    "lessonHref": "/lekcja/pp2027-lo-3-fizyka-podstawowy/zjawisko-fotoelektryczne-i-fotony",
+    "lessonTitle": "Dualizm korpuskularno-falowy, fotony i zjawisko fotoelektryczne"
+  },
+  {
+    "id": "dylatacja-czasu",
+    "term": "Dylatacja czasu (ang. time dilation)",
+    "subjects": ["fizyka"],
+    "forms": [
+      "dylatacja czasu",
+      "dylatacji czasu",
+      "dylatację czasu",
+      "dylatacją czasu"
+    ],
+    "short": "Zjawisko wolniejszego upływu czasu w poruszającym się układzie odniesienia lub w silniejszym polu grawitacyjnym względem zegara spoczywającego daleko od masy.",
+    "deep": "Dylatacja czasu nie jest błędem mechanizmu zegarka ani złudzeniem – sam czas płynie inaczej dla różnych obserwatorów. Wynika to wprost z faktu, że prędkość światła w próżni c jest zawsze taka sama dla każdego, bez względu na to, jak szybko się porusza. Przy codziennych prędkościach efekt jest mikroskopijny, ale dla satelitów GPS ma ogromne znaczenie: bez poprawek z teorii względności nawigacja w telefonie myliłaby się o kilkanaście kilometrów dziennie.",
+    "example": "Krótkożyciowe miony powstające w górnych warstwach atmosfery docierają aż do powierzchni Ziemi, bo z naszej perspektywy ich wewnętrzny „zegar” zwalnia kilkanaście–kilkadziesiąt razy.",
+    "lessonHref": "/lekcja/pp2027-lo-3-fizyka-podstawowy/szczegolna-i-ogolna-teoria-wzglednosci",
+    "lessonTitle": "Czas, który zwalnia, i zakrzywiona przestrzeń: teorie względności Einsteina"
+  },
+  {
+    "id": "grupa-funkcyjna",
+    "term": "Grupa funkcyjna",
+    "subjects": ["chemia", "biologia"],
+    "forms": [
+      "grupa funkcyjna",
+      "grupy funkcyjnej",
+      "grupie funkcyjnej",
+      "grupę funkcyjną",
+      "grupą funkcyjną",
+      "grupy funkcyjne",
+      "grup funkcyjnych",
+      "grupami funkcyjnymi"
+    ],
+    "short": "Charakterystyczny atom lub mały zestaw atomów dołączony do szkieletu węglowego, który decyduje o właściwościach chemicznych i przynależności związku organicznego do danej klasy.",
+    "deep": "Sam łańcuch atomów węgla i wodoru jest jak gładki, mało reaktywny drut. Dopiero przypięta do niego grupa funkcyjna – na przykład –OH (hydroksylowa w alkoholach) albo –COOH (karboksylowa w kwasach) – działa jak aktywny uchwyt. To ona decyduje, czy cząsteczka rozpuści się w wodzie, jak będzie pachnieć, czy wykaże odczyn kwasowy i w jakie reakcje wejdzie.",
+    "example": "Ten sam dwuwęglowy szkielet z grupą –OH daje etanol, a po zamianie końca na grupę –COOH staje się kwasem octowym.",
+    "lessonHref": "/lekcja/pp2027-lo-2-chemia-podstawowy/grupy-funkcyjne-i-klasy-zwiazkow",
+    "lessonTitle": "Grupy funkcyjne i klasy związków: jak rozpoznać charakter cząsteczki na pierwszy rzut oka?"
+  },
+  {
+    "id": "izomer-konstytucyjny",
+    "term": "Izomer konstytucyjny",
+    "subjects": ["chemia"],
+    "forms": [
+      "izomer",
+      "izomeru",
+      "izomerem",
+      "izomery",
+      "izomerów",
+      "izomerami",
+      "izomeria",
+      "izomerii",
+      "izomer konstytucyjny",
+      "izomery konstytucyjne",
+      "izomerów konstytucyjnych"
+    ],
+    "short": "Związek chemiczny mający dokładnie ten sam wzór sumaryczny (tę samą liczbę atomów każdego pierwiastka) co inny związek, ale inną kolejność ich połączenia.",
+    "deep": "Wyobraź sobie zestaw dokładnie takich samych klocków Lego – można z nich złożyć domek albo ciężarówkę. W chemii z tego samego zestawu atomów (np. C₂H₆O) powstają dwie zupełnie różne substancje: ciekły etanol wrzący w 78°C i gazowy eter dimetylowy wrzący w −24°C. O zachowaniu substancji decyduje nie sam spis atomów, lecz architektura całej cząsteczki.",
+    "example": "Butan (łańcuch prosty) i 2-metylopropan (łańcuch rozgałęziony) mają wspólny wzór C₄H₁₀, ale różne temperatury wrzenia.",
+    "lessonHref": "/lekcja/pp2027-lo-2-chemia-podstawowy/izomeria-konstytucyjna",
+    "lessonTitle": "Te same atomy, zupełnie inne substancje: izomery konstytucyjne"
+  },
+  {
+    "id": "wiazanie-wodorowe",
+    "term": "Wiązanie wodorowe",
+    "subjects": ["chemia", "biologia", "fizyka"],
+    "forms": [
+      "wiązanie wodorowe",
+      "wiązania wodorowego",
+      "wiązaniu wodorowym",
+      "wiązaniem wodorowym",
+      "wiązania wodorowe",
+      "wiązań wodorowych",
+      "wiązaniami wodorowymi"
+    ],
+    "short": "Silne oddziaływanie międzycząsteczkowe między atomem wodoru połączonym z bardzo elektroujemnym atomem (O, N lub F) a wolną parą elektronową takiego atomu w sąsiedniej cząsteczce.",
+    "deep": "Gdy wodór łączy się z zachłannym tlenem (np. w wodzie lub grupie –OH), tlen tak mocno odciąga od niego elektrony, że wodór staje się prawie „odsłoniętym” biegunem dodatnim. Zaczyna wtedy silnie przyciągać ujemnie naładowany tlen z sąsiedniej cząsteczki. Choć jedno wiązanie wodorowe jest słabsze od wiązania kowalencyjnego, miliardy takich „rzepów” sprawiają, że woda jest w temperaturze pokojowej cieczą, a dwie nici DNA trzymają się razem.",
+    "example": "Etanol (tworzy wiązania wodorowe) wrze w +78°C, a jego izomer eter dimetylowy (bez grupy –OH) już w −24°C.",
+    "lessonHref": "/lekcja/pp2027-lo-2-chemia-podstawowy/wiazania-wodorowe-i-wlasciwosci-fizyczne",
+    "lessonTitle": "Skąd się biorą temperatury wrzenia, zapach i lepkość związków organicznych?"
+  },
+  {
+    "id": "polimer-i-monomer",
+    "term": "Polimer, monomer i mer",
+    "subjects": ["chemia", "biologia"],
+    "forms": [
+      "polimer",
+      "polimeru",
+      "polimerem",
+      "polimery",
+      "polimerów",
+      "monomer",
+      "monomeru",
+      "monomery",
+      "monomerów",
+      "polimeryzacja",
+      "polimeryzacji"
+    ],
+    "short": "Polimer to gigantyczna cząsteczka (łańcuch) zbudowana z tysięcy powtarzających się fragmentów zwanych merami, powstałych przez połączenie małych cząsteczek wyjściowych – monomerów.",
+    "deep": "Pomyśl o długim pociągu towarowym: monomer to pojedynczy wagon przed sprzęgnięciem, polimeryzacja to łączenie wagonów w skład, a mer to powtarzający się segment już wpięty w łańcuch. W polimeryzacji addycyjnej „otwiera się” słabsze drugie wiązanie w wiązaniu podwójnym C=C, dzięki czemu cząsteczki gazu (np. etenu) spinają się w trwały, giętki plastik (polietylen).",
+    "example": "Z tysięcy cząsteczek gazowego etenu (monomeru) powstaje folia i butelki z polietylenu (polimeru); naturalnymi polimerami są skrobia, celuloza i białka.",
+    "lessonHref": "/lekcja/pp2027-lo-3-chemia-podstawowy/polimery-addycyjne-od-monomeru-do-plastiku",
+    "lessonTitle": "Polimery addycyjne (PE, PP, PCW, PTFE, PS, PMMA): jak z małych monomerów powstają gigantyczne łańcuchy?"
+  },
+  {
+    "id": "surfaktant-i-micela",
+    "term": "Surfaktant (substancja powierzchniowo czynna) i micela",
+    "subjects": ["chemia", "biologia"],
+    "forms": [
+      "surfaktant",
+      "surfaktantu",
+      "surfaktanty",
+      "surfaktantów",
+      "substancja powierzchniowo czynna",
+      "substancji powierzchniowo czynnych",
+      "micela",
+      "miceli",
+      "micelę",
+      "micele",
+      "micel"
+    ],
+    "short": "Surfaktant to cząsteczka o podwójnej naturze (polarna główka lubiąca wodę i niepolarny ogon lubiący tłuszcz), która tworzy wokół kropelek brudu kuliste „kapsułki” zwane micelami.",
+    "deep": "Woda nie potrafi sama zmyć tłustej plamy, bo ich cząsteczki nie tworzą ze sobą korzystnych oddziaływań. Cząsteczki mydła działają jak dyplomatyczny most: ich niepolarne ogony wbijają się w tłuszcz, a naładowane główki wystają na zewnątrz do wody. Tworzą się maleńkie kulki (micele), które z wierzchu są przyjazne wodzie i odpychają się od siebie, dzięki czemu brud spływa z wodą zamiast znów osiadać na dłoniach.",
+    "example": "Mydło i płyn do naczyń zawierają surfaktanty – te same mechanizmy pozwalają mydłu rozrywać lipidową otoczkę wielu wirusów.",
+    "lessonHref": "/lekcja/pp2027-lo-3-chemia-podstawowy/mydla-surfaktanty-i-twarda-woda",
+    "lessonTitle": "Laboratorium i projekt mydlarski: jak mydło rozpuszcza tłuszcz w wodzie i dlaczego przegrywa z twardą wodą?"
+  },
+  {
+    "id": "osmoza-i-plazmoliza",
+    "term": "Osmoza i plazmoliza",
+    "subjects": ["biologia", "chemia"],
+    "forms": [
+      "osmoza",
+      "osmozy",
+      "osmozę",
+      "osmozą",
+      "osmotyczny",
+      "osmotyczne",
+      "osmotycznego",
+      "plazmoliza",
+      "plazmolizy",
+      "plazmolizę",
+      "deplazmoliza",
+      "deplazmolizy"
+    ],
+    "short": "Osmoza to samorzutny przepływ wody przez błonę półprzepuszczalną z roztworu mniej stężonego do bardziej stężonego; plazmoliza to utrata wody i odklejenie się wnętrza komórki roślinnej od jej ściany w zbyt stężonym otoczeniu.",
+    "deep": "Woda nie ma rozumu i „nie wie”, gdzie jest bardziej słono. W bardziej stężonym roztworze wiele cząsteczek wody jest zajętych otaczaniem jonów soli lub cząsteczek cukru, więc mniej wolnych cząsteczek wody uderza w błonę od tej strony. W efekcie statystycznie więcej wody przenika ze strony rozcieńczonej do stężonej. Gdy komórka roślinna znajdzie się w słonym lub bardzo słodkim roztworze, traci wodę i kurczy się w środku sztywnej ściany (plazmoliza) – właśnie tak sól i cukier konserwują żywność, odwadniając bakterie.",
+    "example": "Posypanie pokrojonych ogórków solą sprawia, że w ciągu kilku minut puszczają dużo soku i miękną – to osmoza w działaniu.",
+    "lessonHref": "/lekcja/pp2027-lo-2-biologia-podstawowy/plazmoliza-deplazmoliza-i-osmoza-w-zywnosci",
+    "lessonTitle": "Laboratorium osmozy: plazmoliza, deplazmoliza i dlaczego sól oraz cukier konserwują jedzenie?"
+  },
+  {
+    "id": "atp",
+    "term": "ATP (adenozynotrifosforan)",
+    "subjects": ["biologia", "chemia"],
+    "forms": [
+      "ATP",
+      "adenozynotrifosforan",
+      "adenozynotrifosforanu"
+    ],
+    "short": "Uniwersalny, natychmiast gotowy do użycia nośnik energii w każdej żywej komórce – biologiczna „waluta energetyczna” napędzająca skurcz mięśni, pompy błonowe i syntezę białek.",
+    "deep": "Cząsteczka ATP ma na końcu trzy ujemnie naładowane grupy fosforanowe ustawione tuż obok siebie. Ponieważ jednakowe ładunki mocno się odpychają, taki ogon przypomina ściśniętą sprężynę. Gdy komórka potrzebuje energii, odłącza ostatnią grupę fosforanową (ATP → ADP + Pi), uwalniając napięcie do wykonania pracy. Później mitochondria z powrotem „ściskają sprężynę” z energii pochodzącej z pokarmu.",
+    "example": "W ciągu jednej doby Twój organizm zużywa i nieustannie odtwarza z tych samych cząsteczek ADP masę ATP porównywalną z masą całego Twojego ciała.",
+    "lessonHref": "/lekcja/pp2027-lo-2-biologia-podstawowy/atp-oddychanie-tlenowe-i-fermentacja",
+    "lessonTitle": "ATP – uniwersalna waluta energetyczna komórki: oddychanie tlenowe kontra fermentacja mleczanowa"
+  },
+  {
+    "id": "mikrobiota-jelitowa",
+    "term": "Mikrobiota jelitowa (i probiotyki / prebiotyki)",
+    "subjects": ["biologia"],
+    "forms": [
+      "mikrobiota",
+      "mikrobioty",
+      "mikrobiotę",
+      "mikrobiotą",
+      "mikrobiota jelitowa",
+      "probiotyk",
+      "probiotyki",
+      "probiotyków",
+      "prebiotyk",
+      "prebiotyki",
+      "prebiotyków"
+    ],
+    "short": "Zespół bilionów mikroorganizmów (głównie bakterii) zasiedlających przewód pokarmowy człowieka, wspierających trawienie, produkcję witamin i szkolenie układu odpornościowego.",
+    "deep": "Jelito grube to świetnie działający ekosystem mutualistyczny: bakterie dostają ciepły dom i niestrawny dla nas błonnik (prebiotyki), a w zamian wypierają groźne patogeny, wytwarzają witaminę K oraz maślan odżywiający komórki nabłonka i trenują komórki odpornościowe. Warto pamiętać o różnicy: probiotyk to żywe, przebadane szczepy dobrych mikroorganizmów, a prebiotyk to pokarm (błonnik), którym te bakterie się żywią.",
+    "example": "Błonnik z owsa, cykorii, cebuli i strączków jest naturalnym prebiotykiem, który dokarmia pożyteczne bakterie jelitowe.",
+    "lessonHref": "/lekcja/pp2027-lo-2-biologia-podstawowy/mikrobiota-jelitowa-prebiotyki-i-probiotyki",
+    "lessonTitle": "Mikrobiota jelitowa: jak biliony bakterii wspierają odporność i jak mądrze stosować prebiotyki oraz probiotyki?"
+  },
+  {
+    "id": "wazopresyna-adh",
+    "term": "Wazopresyna (ADH) i aldosteron",
+    "subjects": ["biologia"],
+    "forms": [
+      "wazopresyna",
+      "wazopresyny",
+      "wazopresynę",
+      "ADH",
+      "aldosteron",
+      "aldosteronu",
+      "aldosteronem"
+    ],
+    "short": "Dwa kluczowe hormony sterujące pracą nerek: wazopresyna oszczędza czystą wodę (zagęszcza mocz), a aldosteron zwiększa odzysk sodu (a za nim wody), podnosząc objętość i ciśnienie krwi.",
+    "deep": "Gdy krew staje się zbyt zagęszczona (np. w upale albo po słonym posiłku), podwzgórze wysyła przez przysadkę wazopresynę (ADH). Ten hormon każe komórkom kanalików nerkowych wstawić w błonę dodatkowe kanały wodne (akwaporyny), dzięki czemu woda wraca z moczu do krwi. Aldosteron z kory nadnerczy uruchamia się przy spadku ciśnienia krwi lub niedoborze sodu i nasila aktywne wchłanianie jonów Na⁺ w nerce.",
+    "example": "Alkohol hamuje wydzielanie wazopresyny (ADH) – dlatego mimo picia płynów nerki przepuszczają dużo rozcieńczonego moczu, co prowadzi do odwodnienia.",
+    "lessonHref": "/lekcja/pp2027-lo-3-biologia-podstawowy/wazopresyna-i-aldosteron-sterowanie-nerkami",
+    "lessonTitle": "Wazopresyna (ADH) i aldosteron: jak hormony sterują zagęszczaniem moczu i ciśnieniem osmotycznym krwi?"
+  },
+  {
+    "id": "bioremediacja",
+    "term": "Bioremediacja",
+    "subjects": ["biologia", "chemia"],
+    "forms": [
+      "bioremediacja",
+      "bioremediacji",
+      "bioremediację",
+      "bioremediacją"
+    ],
+    "short": "Oczyszczanie skażonej gleby, wód lub osadów z użyciem żywych organizmów – najczęściej wyspecjalizowanych bakterii, grzybów lub roślin.",
+    "deep": "Dla człowieka ropa naftowa w morzu czy toksyczne związki w glebie to groźne zanieczyszczenie, ale dla niektórych mikroorganizmów te cząsteczki są po prostu źródłem węgla i energii. Inżynierowie środowiska dostarczają takim bakteriom tlenu i brakujących soli mineralnych (azotu i fosforu), aby przyspieszyć naturalny rozkład skażeń do nieszkodliwego dwutlenku węgla i wody.",
+    "example": "Bakterie z rodzaju Alcanivorax pomagają rozkładać plamy ropy naftowej na morzu, a mikroorganizmy osadu czynnego codziennie oczyszczają ścieki komunalne.",
+    "lessonHref": "/lekcja/pp2027-lo-3-biologia-podstawowy/bioreaktory-bioremediacja-i-biopaliwa",
+    "lessonTitle": "Mikroorganizmy sprzątają planetę: bioreaktory, kompostowanie, bioremediacja i biopaliwa kontra paliwa kopalne"
+  },
+  {
+    "id": "parabola-i-wierzcholek",
+    "term": "Parabola i wierzchołek funkcji kwadratowej",
+    "subjects": ["matematyka", "fizyka"],
+    "forms": [
+      "parabola",
+      "paraboli",
+      "parabolę",
+      "parabolą",
+      "wierzchołek paraboli",
+      "wierzchołka paraboli",
+      "funkcja kwadratowa",
+      "funkcji kwadratowej"
+    ],
+    "short": "Symetryczna krzywa będąca wykresem funkcji kwadratowej f(x) = ax² + bx + c; jej wierzchołek W(p, q) to jedyny punkt, w którym parabola zawraca, osiągając wartość najmniejszą lub największą.",
+    "deep": "Parabola jest lustrzanie symetryczna względem pionowej prostej x = p przechodzącej przez wierzchołek, ponieważ kwadrat odległości (x − p)² daje ten sam wynik po lewej i po prawej stronie od p. Jeśli a > 0, ramiona patrzą w górę jak uśmiech i wierzchołek jest najniższym punktem; jeśli a < 0, ramiona opadają w dół i wierzchołek wyznacza szczyt – właśnie dlatego funkcja kwadratowa rozwiązuje zadania o największym polu działki czy maksymalnym zysku.",
+    "example": "Tor rzuconej ukośnie piłki w próżni jest parabolą, a jej najwyższy punkt lotu odpowiada wierzchołkowi wykresu.",
+    "lessonHref": "/lekcja/pp2027-lo-2-matematyka-podstawowy/funkcja-kwadratowa-trzy-postacie-paraboli",
+    "lessonTitle": "Funkcja kwadratowa: postać ogólna, kanoniczna i iloczynowa – trzy okulary na tę samą parabolę"
+  },
+  {
+    "id": "ciag-arytmetyczny-i-geometryczny",
+    "term": "Ciąg arytmetyczny i ciąg geometryczny",
+    "subjects": ["matematyka"],
+    "forms": [
+      "ciąg arytmetyczny",
+      "ciągu arytmetycznego",
+      "ciągiem arytmetycznym",
+      "ciąg geometryczny",
+      "ciągu geometrycznego",
+      "ciągiem geometrycznym"
+    ],
+    "short": "W ciągu arytmetycznym każdy kolejny wyraz powstaje przez dodanie tej samej liczby (różnicy r), a w ciągu geometrycznym przez pomnożenie przez tę samą liczbę (iloraz q).",
+    "deep": "To dwa najważniejsze wzorce zmian na świecie. Ciąg arytmetyczny opisuje zmianę stałym krokiem – jak oszczędzanie dokładnie 200 zł co miesiąc do skarbonki. Ciąg geometryczny opisuje zmianę procentową (stałym mnożnikiem) – jak procent składany na lokacie, spadek wartości samochodu o 15% rocznie czy podwajanie liczby bakterii. Dlatego wzrost geometryczny z czasem zawsze wyprzedza wzrost arytmetyczny.",
+    "example": "Liczby 5, 8, 11, 14 tworzą ciąg arytmetyczny (krok +3), a liczby 5, 10, 20, 40 tworzą ciąg geometryczny (mnożnik ×2).",
+    "lessonHref": "/lekcja/pp2027-lo-3-matematyka-podstawowy/ciag-arytmetyczny",
+    "lessonTitle": "Ciąg arytmetyczny: stały krok r, wzór na n-ty wyraz i sprytna sztuczka Gaussa na sumę"
+  },
+  {
+    "id": "prawdopodobienstwo-klasyczne",
+    "term": "Prawdopodobieństwo klasyczne",
+    "subjects": ["matematyka"],
+    "forms": [
+      "prawdopodobieństwo",
+      "prawdopodobieństwa",
+      "prawdopodobieństwu",
+      "prawdopodobieństwem",
+      "zdarzenie przeciwne",
+      "zdarzenia przeciwnego"
+    ],
+    "short": "Liczba z przedziału od 0 do 1 określająca szansę zajścia zdarzenia jako stosunek liczby wyników sprzyjających do liczby wszystkich jednakowo prawdopodobnych wyników doświadczenia.",
+    "deep": "Wzór Laplace'a P(A) = |A| / |Ω| działa tylko wtedy, gdy wszystkie elementarne wyniki w przestrzeni Ω mają dokładnie taką samą szansę (jak ścianki uczciwej kostki). Dlatego błędem jest mówienie „albo wygram na loterii, albo nie, więc mam 50%” – te dwie opcje nie są równoprawne. Często o wiele prościej policzyć szansę zdarzenia przeciwnego („ani razu nie wypadnie szóstka”) i odjąć ją od jedynki.",
+    "example": "Przy rzucie dwiema kostkami suma 7 ma 6 sprzyjających par z 36 możliwych (szansa 1/6), podczas gdy suma 2 ma tylko jedną parę (1, 1), czyli szansę 1/36.",
+    "lessonHref": "/lekcja/pp2027-lo-4-matematyka-podstawowy/prawdopodobienstwo-klasyczne",
+    "lessonTitle": "Prawdopodobieństwo klasyczne: kiedy szanse są naprawdę równe, zdarzenie przeciwne i drzewka"
   }
 ]
