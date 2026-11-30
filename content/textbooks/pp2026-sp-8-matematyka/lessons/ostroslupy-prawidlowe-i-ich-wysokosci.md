@@ -218,54 +218,51 @@ items:
 
 ```reveal
 title: Zadanie 1 – detektyw błędnych pomiarów
-prompt: 'Na lekcji techniki zmierzono tekturowy model ostrosłupa prawidłowego czworokątnego i zapisano wyniki w zeszycie: krawędź podstawy $a = 10\ \text{cm}$, wysokość ostrosłupa $H = 12\ \text{cm}$, wysokość ściany bocznej $h_b = 10\ \text{cm}$, krawędź boczna $k = 13\ \text{cm}$. Bez rysowania bryły wskaż, który z pomiarów na pewno zawiera błąd, i wyjaśnij dlaczego.'
+prompt: 'Na lekcji techniki zmierzono tekturowy model ostrosłupa prawidłowego czworokątnego i zapisano wyniki w zeszycie: krawędź podstawy $a = 10\ \text{cm}$, wysokość ostrosłupa $H = 12\ \text{cm}$, wysokość ściany bocznej $h_b = 10\ \text{cm}$, krawędź boczna $k = 13\ \text{cm}$. Bez rysowania bryły wykaż, że te pomiary nie mogą być wszystkie poprawne: wskaż dwa zapisy, które sobie przeczą, i wyjaśnij dlaczego.'
 hint: 'Sprawdź złotą nierówność $H < h_b < k$!'
-steps:
-  - label: 'Krok 1 – Sprawdzenie złotej nierówności $H < h_b < k$'
-    text: 'Porównujemy zapisane w zeszycie wartości wysokości bryły ($H = 12\ \text{cm}$) i wysokości ściany bocznej ($h_b = 10\ \text{cm}$).'
-    eq: 'H = 12\ \text{cm} > 10\ \text{cm} = h_b'
-    note: 'To **niemożliwe** – w każdym ostrosłupie prawidłowym zawsze musi zachodzić $H < h_b$.'
-    op: 'Obliczamy, ile naprawdę powinna wynosić $h_b$ dla $a = 10\ \text{cm}$ i $H = 12\ \text{cm}$'
-    why: 'Wysokość ściany bocznej $h_b$ jest przeciwprostokątną trójkąta prostokątnego utworzonego przez $H$ oraz połowę boku podstawy $\frac{a}{2}$.'
-  - label: 'Krok 2 – Połowa krawędzi podstawy'
-    eq: '\frac{a}{2} = \frac{10\ \text{cm}}{2} = 5\ \text{cm}'
-    op: 'Zapisujemy twierdzenie Pitagorasa dla trójkąta z odcinkami $H$, $\frac{a}{2}$ i $h_b$'
-    why: 'Odcinki $H = 12\ \text{cm}$ i $\frac{a}{2} = 5\ \text{cm}$ są przyprostokątnymi, a $h_b$ jest przeciwprostokątną.'
-  - label: 'Krok 3 – Wyznaczenie prawdziwej wysokości ściany bocznej'
-    eq: 'h_b^2 = 12^2 + 5^2'
-    op: 'Podnosimy obie przyprostokątne do kwadratu'
-    why: 'Najpierw obliczamy $12^2 = 144$ i $5^2 = 25$, zanim je dodamy.'
-  - eq: 'h_b^2 = 144 + 25'
-    op: 'Dodajemy otrzymane kwadraty'
-    why: 'Szukamy przeciwprostokątnej, więc sumujemy pola kwadratów na przyprostokątnych.'
-  - eq: 'h_b^2 = 169'
-    op: 'Wyciągamy pierwiastek kwadratowy'
-    why: 'Długość odcinka jest dodatnia, a $13 \cdot 13 = 169$.'
-  - eq: 'h_b = \sqrt{169} = 13\ \text{cm}'
-result: 'Błąd dotyczy zapisu **$h_b = 10\ \text{cm}$** (prawdopodobnie pomylono oznaczenia $H$ i $h_b$ albo źle zmierzono ścianę). Dla $a = 10\ \text{cm}$ i $H = 12\ \text{cm}$ wysokość ściany bocznej wynosiłaby **$13\ \text{cm}$**, a krawędź boczna $k$ musiałaby być jeszcze dłuższa od $13\ \text{cm}$.'
+parts:
+  - label: 'a) które zapisy sobie przeczą?'
+    task: 'H < h_b < k'
+    idea: 'W trójkącie $SOM$ kąt prosty jest przy środku podstawy $O$, a $h_b$ leży naprzeciw niego – jest przeciwprostokątną, czyli najdłuższym bokiem. Dlatego w każdym ostrosłupie prawidłowym $h_b > H$. Porównujemy zapisane $H$ i $h_b$.'
+    steps:
+      - eq: 'H = 12\ \text{cm} > 10\ \text{cm} = h_b'
+        note: 'To **niemożliwe** – przyprostokątna $H$ nie może być dłuższa od przeciwprostokątnej $h_b$.'
+    final: 'H > h_b\ \text{– sprzeczność ze złotą nierównością}'
+  - label: 'b) ile wynosiłaby $h_b$ przy $H = 12\ \text{cm}$?'
+    task: 'h_b^2 = H^2 + \left(\frac{a}{2}\right)^2'
+    idea: 'Trójkąt $SOM$: wysokość $H$ spada pionowo na środek podstawy $O$, a $OM$ biegnie od środka kwadratu do środka boku. Kąt prosty jest przy $O$, więc $H$ i $OM$ to przyprostokątne, a $h_b$ – przeciwprostokątna.'
+    steps:
+      - eq: '\frac{a}{2} = \frac{10\ \text{cm}}{2} = 5\ \text{cm}'
+        op: 'Wstawiamy $H = 12$ i $\frac{a}{2} = 5$ do twierdzenia Pitagorasa'
+        why: 'Środek kwadratu jest w równej odległości od wszystkich boków – do środka boku jest od niego dokładnie pół krawędzi.'
+      - eq: 'h_b^2 = 12^2 + 5^2'
+        op: 'Liczymy kwadraty i dodajemy'
+        why: 'Szukamy przeciwprostokątnej, więc kwadraty przyprostokątnych dodajemy.'
+      - eq: 'h_b^2 = 144 + 25 = 169'
+        op: 'Wyciągamy pierwiastek: $13 \cdot 13 = 169$'
+      - eq: 'h_b = \sqrt{169}'
+    final: 'h_b = 13\ \text{cm}'
+result: 'Zapisy **$H = 12\ \text{cm}$** i **$h_b = 10\ \text{cm}$** nie mogą być oba poprawne – wysokość ostrosłupa musi być krótsza od wysokości ściany (może pomylono oznaczenia $H$ i $h_b$). Same dane nie rozstrzygają, który z nich jest zły. Jeśli dobrze zmierzono $a = 10\ \text{cm}$ i $H = 12\ \text{cm}$, to $h_b = 13\ \text{cm}$, a krawędź boczna $k$ musiałaby być jeszcze dłuższa od $13\ \text{cm}$ – wtedy błędne byłyby aż dwa zapisy: $h_b$ i $k$.'
 ```
 
 ```reveal
 title: Zadanie 2 – krawędzie i wysokość ściany w czworościanie foremnym
 prompt: 'Krawędź czworościanu foremnego ma długość $a = 6\ \text{cm}$. Oblicz: (a) sumę długości wszystkich krawędzi tej bryły, (b) wysokość ściany bocznej $h_b$.'
 hint: 'Ile krawędzi ma ostrosłup trójkątny? Jaką figurą jest każda ściana czworościanu foremnego?'
-steps:
-  - label: 'Podpunkt (a) – Suma długości wszystkich krawędzi'
-    text: 'Czworościan foremny ma $3$ krawędzie podstawy i $3$ krawędzie boczne – razem **$6$ jednakowych krawędzi** o długości $a = 6\ \text{cm}$.'
-    eq: 'S = 6 \cdot 6\ \text{cm}'
-    op: 'Wykonujemy mnożenie'
-    why: 'Wszystkie $6$ krawędzi czworościanu foremnego ma dokładnie tę samą długość.'
-  - eq: 'S = 36\ \text{cm}'
-  - label: 'Podpunkt (b) – Wzór na wysokość ściany bocznej $h_b$'
-    text: 'Każda ściana czworościanu foremnego to trójkąt równoboczny o boku $a = 6\ \text{cm}$, więc $h_b$ jest po prostu wysokością tego trójkąta.'
-    eq: 'h_b = \frac{a\sqrt{3}}{2}'
-    op: 'Podstawiamy $a = 6\ \text{cm}$ do wzoru'
-    why: 'Wstawiamy znaną długość krawędzi, aby obliczyć wysokość ściany.'
-  - eq: 'h_b = \frac{6\sqrt{3}}{2}'
-    op: 'Skracamy ułamek przez $2$'
-    why: 'Dzielimy $6$ przez $2$, aby uzyskać najprostszą postać wyniku.'
-  - eq: 'h_b = 3\sqrt{3}\ \text{cm}'
-result: '**(a)** Suma długości wszystkich krawędzi wynosi **$36\ \text{cm}$**. **(b)** Wysokość ściany bocznej wynosi **$3\sqrt{3}\ \text{cm}$**.'
+parts:
+  - label: 'a) suma długości krawędzi'
+    task: 'S = 6 \cdot a'
+    idea: 'Czworościan foremny to ostrosłup trójkątny, którego wszystkie ściany są trójkątami równobocznymi. Ma $3$ krawędzie podstawy i $3$ krawędzie boczne – razem $6$ jednakowych krawędzi.'
+    steps:
+      - eq: 'S = 6 \cdot 6\ \text{cm}'
+    final: 'S = 36\ \text{cm}'
+  - label: 'b) wysokość ściany bocznej'
+    task: 'h_b = \frac{a\sqrt{3}}{2}'
+    idea: 'Każda ściana to trójkąt równoboczny o boku $a$, więc $h_b$ to wysokość tego trójkąta. Wysokość tnie go na dwa trójkąty prostokątne o przeciwprostokątnej $a$ i przyprostokątnej $\frac{a}{2}$ – z twierdzenia Pitagorasa $h^2 = a^2 - \frac{a^2}{4} = \frac{3a^2}{4}$, stąd wzór $h = \frac{a\sqrt{3}}{2}$.'
+    steps:
+      - eq: 'h_b = \frac{6\sqrt{3}}{2}'
+        op: 'Skracamy: $6 : 2 = 3$'
+    final: 'h_b = 3\sqrt{3}\ \text{cm}'
 ```
 
 ## Sprawdź się

@@ -142,25 +142,29 @@ Ten sam metr nie pasuje do wszystkiego. Odległość do innego miasta w metrach 
 
 ```derivation
 title: 'Jak zamieniać jednostki z przedrostkami?'
-intro: 'Zamień przedrostek na odpowiadającą mu liczbę (kilo → $1000$, centy → $0{,}01$, mili → $0{,}001$) i pomnóż.'
-steps:
-  - label: 'Przykład 1 – Ile metrów to 2,5 km?'
-    eq: '2{,}5\ \text{km}'
-    op: 'Zamieniamy przedrostek kilo ($\text{k}$) na $1000$'
-    why: 'Przedrostek **kilo** znaczy „tysiąc razy więcej”, więc $1\ \text{km} = 1000\ \text{m}$.'
-  - eq: '2{,}5 \cdot 1000\ \text{m}'
-    op: 'Wykonujemy mnożenie'
-    why: 'Mnożenie przez $1000$ przesuwa przecinek o trzy miejsca w prawo.'
-  - eq: '2500\ \text{m}'
-  - label: 'Przykład 2 – Ile litrów to 750 ml?'
-    eq: '750\ \text{ml}'
-    op: 'Zamieniamy przedrostek mili ($\text{m}$) na $0{,}001$'
-    why: 'Przedrostek **mili** znaczy „tysiąc razy mniej”, więc $1\ \text{ml} = 0{,}001\ \text{l}$.'
-  - eq: '750 \cdot 0{,}001\ \text{l}'
-    op: 'Wykonujemy mnożenie'
-    why: 'Mnożenie przez $0{,}001$ (czyli dzielenie przez $1000$) przesuwa przecinek o trzy miejsca w lewo.'
-  - eq: '0{,}75\ \text{l}'
-result: '$2{,}5\ \text{km} = 2500\ \text{m}$ oraz $750\ \text{ml} = 0{,}75\ \text{l}$. Sposób działa zawsze tak samo: zamień przedrostek na liczbę i pomnóż!'
+idea: 'Przedrostek to skrót liczby: kilo znaczy $1000$, centy – $0{,}01$, mili – $0{,}001$. Zamieniamy przedrostek na tę liczbę i mnożymy – sama jednostka (metr, litr) zostaje bez zmian.'
+parts:
+  - label: 'a) Ile metrów to $2{,}5\ \text{km}$?'
+    task: '2{,}5\ \text{km} = \ ?\ \text{m}'
+    steps:
+      - eq: '2{,}5\ \text{km}'
+        op: 'Zamieniamy przedrostek kilo ($\text{k}$) na $1000$'
+        why: 'Przedrostek **kilo** znaczy „tysiąc razy więcej”: $1\ \text{km} = 1000\ \text{m}$. Droga $2{,}5\ \text{km}$ to więc $2{,}5$ razy po $1000\ \text{m}$.'
+      - eq: '2{,}5 \cdot 1000\ \text{m}'
+        op: 'Mnożymy'
+        why: 'Mnożenie przez $1000$ przesuwa przecinek o trzy miejsca w prawo. Liczba rośnie – i tak ma być: metr jest dużo mniejszy od kilometra, więc w tej samej drodze mieści się dużo metrów.'
+    final: '2{,}5\ \text{km} = 2500\ \text{m}'
+  - label: 'b) Ile litrów to $750\ \text{ml}$?'
+    task: '750\ \text{ml} = \ ?\ \text{l}'
+    steps:
+      - eq: '750\ \text{ml}'
+        op: 'Zamieniamy przedrostek mili ($\text{m}$) na $0{,}001$'
+        why: 'Przedrostek **mili** znaczy „tysiąc razy mniej”: mililitr to tysięczna część litra, czyli $1\ \text{ml} = 0{,}001\ \text{l}$.'
+      - eq: '750 \cdot 0{,}001\ \text{l}'
+        op: 'Mnożymy'
+        why: 'Mnożenie przez $0{,}001$ to to samo co dzielenie przez $1000$ – przecinek przesuwa się o trzy miejsca w lewo. Liczba maleje, bo litr jest dużą jednostką: ta sama ilość wody to mniej niż jeden litr.'
+    final: '750\ \text{ml} = 0{,}75\ \text{l}'
+result: 'Sposób działa zawsze tak samo: zamień przedrostek na liczbę i pomnóż. Przy zamianie na mniejszą jednostkę liczba rośnie, a przy zamianie na większą – maleje.'
 ```
 
 ```match

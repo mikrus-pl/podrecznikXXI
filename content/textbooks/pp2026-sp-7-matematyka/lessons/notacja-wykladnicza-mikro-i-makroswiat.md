@@ -105,16 +105,17 @@ parts:
 ### 1. Bardzo duże liczby (wykładnik dodatni k > 0)
 
 ```derivation
-title: 'Przykład 1 – Zapis liczby 480 000 w notacji wykładniczej'
-intro: 'Chcemy postawić przecinek tuż za czwórką, aby otrzymać czynnik $4{,}8$ spełniający warunek $1 \le a < 10$.'
+title: 'Przykład 1 – Duża liczba w notacji wykładniczej'
+task: '480\,000'
+idea: 'Szukamy postaci $a \cdot 10^k$, w której $1 \le a < 10$: przecinek stawiamy tuż za czwórką, czyli $a = 4{,}8$. Zasada wagi: ile razy zmniejszymy liczbę z przodu, tyle razy musimy ją z powrotem pomnożyć przez dziesiątki.'
 steps:
-  - label: 'Krok 1 – Liczba wyjściowa'
-    eq: '480\,000'
-    op: 'Przesuwamy przecinek z końca liczby o $5$ miejsc w lewo'
-    why: 'Liczba $480\,000$ maleje aż $100\,000$ razy (do $4{,}8$), więc dla zachowania równowagi mnożymy ją przez $100\,000 = 10^5$.'
-  - label: 'Krok 2 – Postać wykładnicza'
-    eq: '4{,}8 \cdot 10^5'
-result: 'Liczba $480\,000$ w notacji wykładniczej to **$4{,}8 \cdot 10^5$**.'
+  - eq: '480\,000'
+    op: 'Przesuwamy przecinek o $5$ miejsc w lewo: $4{,}8$'
+    why: 'Każde przesunięcie przecinka w lewo zmniejsza liczbę $10$ razy, a pięć przesunięć – $100\,000$ razy. Żeby wartość się nie zmieniła, mnożymy $4{,}8$ z powrotem przez $100\,000$.'
+  - eq: '480\,000 = 4{,}8 \cdot 100\,000'
+    op: 'Zapisujemy $100\,000$ jako potęgę dziesiątki'
+    why: '$100\,000$ to jedynka i pięć zer, czyli pięć dziesiątek pomnożonych przez siebie: $10^5$.'
+final: '480\,000 = 4{,}8 \cdot 10^5'
 ```
 
 Podobnie dla Słońca: $150\,000\,000\ \text{km} = 1{,}5 \cdot 10^8\ \text{km}$, a dla ludności Ziemi: $8\,200\,000\,000 = 8{,}2 \cdot 10^9$.
@@ -122,20 +123,18 @@ Podobnie dla Słońca: $150\,000\,000\ \text{km} = 1{,}5 \cdot 10^8\ \text{km}$,
 ### 2. Bardzo małe liczby (wykładnik ujemny k < 0)
 
 ```derivation
-title: 'Przykład 2 – Zapis małej liczby 0,00032 w notacji wykładniczej'
-intro: 'Weźmy średnicę małej komórki: **$0{,}00032\ \text{m}$**. Przecinek stawiamy tuż za trójką, aby dostać $3{,}2$.'
+title: 'Przykład 2 – Mała liczba w notacji wykładniczej'
+intro: 'Weźmy średnicę małej komórki: **$0{,}00032\ \text{m}$**.'
+task: '0{,}00032'
+idea: 'Przecinek stawiamy tuż za trójką, czyli $a = 3{,}2$. Tym razem liczba z przodu rośnie, więc dla równowagi trzeba ją podzielić – a dzielenie przez potęgę dziesiątki zapisujemy wykładnikiem ujemnym.'
 steps:
-  - label: 'Krok 1 – Liczba wyjściowa'
-    eq: '0{,}00032'
-    op: 'Przesuwamy przecinek o $4$ miejsca w prawo (mija trzy zera i trójkę)'
-    why: 'Liczba $0{,}00032$ rośnie $10\,000$ razy do $3{,}2$, więc dla równowagi mnożymy ją przez ułamkową potęgę $10^{-4}$.'
-  - label: 'Krok 2 – Postać wykładnicza'
-    eq: '3{,}2 \cdot 10^{-4}'
-    op: 'Sprawdzamy wynik w pamięci'
-    why: 'Ponieważ $10^{-4} = \frac{1}{10\,000}$, mnożenie przez $10^{-4}$ to dzielenie przez $10\,000$.'
-  - label: 'Krok 3 – Sprawdzenie'
-    eq: '3{,}2 : 10\,000 = 0{,}00032'
-result: 'Liczba $0{,}00032$ w notacji wykładniczej to **$3{,}2 \cdot 10^{-4}$**.'
+  - eq: '0{,}00032'
+    op: 'Przesuwamy przecinek o $4$ miejsca w prawo: $3{,}2$'
+    why: 'Każde przesunięcie w prawo powiększa liczbę $10$ razy, a cztery przesunięcia – $10\,000$ razy. Żeby wartość się nie zmieniła, $3{,}2$ trzeba z powrotem podzielić przez $10\,000$.'
+  - eq: '0{,}00032 = 3{,}2 : 10\,000 = 3{,}2 \cdot \frac{1}{10\,000}'
+    op: 'Zapisujemy $\frac{1}{10\,000}$ jako potęgę dziesiątki'
+    why: 'Wykładnik ujemny oznacza odwrotność: $\frac{1}{10\,000} = \frac{1}{10^4} = 10^{-4}$. Mnożenie przez $10^{-4}$ to więc dzielenie przez $10\,000$.'
+final: '0{,}00032 = 3{,}2 \cdot 10^{-4}'
 ```
 
 ### 3. Poprawianie „zepsutej” notacji
@@ -143,34 +142,39 @@ result: 'Liczba $0{,}00032$ w notacji wykładniczej to **$3{,}2 \cdot 10^{-4}$**
 Ta sama zasada równowagi błyskawicznie naprawia niepoprawne zapisy (takie często pojawiają się po mnożeniu lub dzieleniu!):
 
 ```derivation
-title: 'Przykład 3 – Jak naprawić 35 · 10⁴, 0,4 · 10⁻³ oraz 250 · 10⁻⁵?'
-intro: 'Gdy pierwsza liczba maleje, wykładnik rośnie – a gdy rośnie, wykładnik maleje!'
-steps:
-  - label: 'Przykład A – Czynnik za duży (35 ≥ 10)'
-    eq: '35 \cdot 10^4'
-    op: 'Zapisujemy $35$ jako $3{,}5 \cdot 10^1$ (przecinek o $1$ miejsce w lewo)'
-    why: 'Zmniejszamy czynnik $35$ dziesięciokrotnie, więc dokładamy jedno $10^1$.'
-  - eq: '3{,}5 \cdot 10^1 \cdot 10^4'
-    op: 'Dodajemy wykładniki przy podstawie $10$ ($1 + 4 = 5$)'
-    why: 'Jedna część zmalała o $1$ rząd wielkości, więc wykładnik wzrósł o $1$.'
-  - eq: '3{,}5 \cdot 10^5'
-  - label: 'Przykład B – Czynnik za mały (0,4 < 1)'
-    eq: '0{,}4 \cdot 10^{-3}'
-    op: 'Zapisujemy $0{,}4$ jako $4 \cdot 10^{-1}$ (przecinek o $1$ miejsce w prawo)'
-    why: 'Zwiększamy $0{,}4$ dziesięciokrotnie do $4$, więc dokładamy $10^{-1}$.'
-  - eq: '4 \cdot 10^{-1} \cdot 10^{-3}'
-    op: 'Dodajemy wykładniki ($-1 + (-3) = -4$) – uwaga na znak minus!'
-    why: 'Wykładnik $-3$ zmniejsza się o $1$, czyli spada do $-4$.'
-  - eq: '4 \cdot 10^{-4}'
-  - label: 'Przykład C – Dwa miejsca różnicy (250 ≥ 10)'
-    eq: '250 \cdot 10^{-5}'
-    op: 'Zapisujemy $250$ jako $2{,}5 \cdot 10^2$ (przecinek o $2$ miejsca w lewo)'
-    why: 'Zmniejszamy $250$ stukrotnie, więc rekompensujemy to czynnikiem $10^2$.'
-  - eq: '2{,}5 \cdot 10^2 \cdot 10^{-5}'
-    op: 'Dodajemy wykładniki ($2 + (-5) = -3$)'
-    why: 'Wykładnik $-5$ rośnie o $2$, więc otrzymujemy $-3$.'
-  - eq: '2{,}5 \cdot 10^{-3}'
-result: 'Poprawione zapisy: A) **$3{,}5 \cdot 10^5$**, B) **$4 \cdot 10^{-4}$**, C) **$2{,}5 \cdot 10^{-3}$**.'
+title: 'Przykład 3 – Naprawiamy zepsute zapisy'
+idea: 'Zasada wagi: gdy liczbę z przodu zmniejszamy (przecinek w lewo), wykładnik rośnie; gdy ją zwiększamy (przecinek w prawo), wykładnik maleje. Dodatkową potęgę dziesiątki dołączamy do tej, która już stoi, dodając wykładniki.'
+parts:
+  - label: 'A) Czynnik za duży ($35 \ge 10$)'
+    task: '35 \cdot 10^4'
+    steps:
+      - eq: '35 \cdot 10^4'
+        op: 'Zapisujemy $35$ jako $3{,}5 \cdot 10^1$'
+        why: 'Przecinek o jedno miejsce w lewo zmniejsza $35$ dziesięć razy, do $3{,}5$ – więc dopisujemy czynnik $10^1$, żeby wartość się nie zmieniła.'
+      - eq: '3{,}5 \cdot 10^1 \cdot 10^4'
+        op: 'Dodajemy wykładniki: $1 + 4 = 5$'
+        why: 'Mnożymy potęgi o tej samej podstawie $10$: jedna dziesiątka i jeszcze cztery to razem pięć dziesiątek.'
+    final: '35 \cdot 10^4 = 3{,}5 \cdot 10^5'
+  - label: 'B) Czynnik za mały ($0{,}4 < 1$)'
+    task: '0{,}4 \cdot 10^{-3}'
+    steps:
+      - eq: '0{,}4 \cdot 10^{-3}'
+        op: 'Zapisujemy $0{,}4$ jako $4 \cdot 10^{-1}$'
+        why: 'Przecinek o jedno miejsce w prawo zwiększa $0{,}4$ dziesięć razy, do $4$ – więc dopisujemy $10^{-1}$, czyli dzielenie przez $10$.'
+      - eq: '4 \cdot 10^{-1} \cdot 10^{-3}'
+        op: 'Dodajemy wykładniki: $-1 + (-3) = -4$ – uwaga na znak minus!'
+        why: 'Dodać $-3$ to odjąć $3$: od $-1$ idziemy na osi liczbowej trzy kroki w lewo i dochodzimy do $-4$.'
+    final: '0{,}4 \cdot 10^{-3} = 4 \cdot 10^{-4}'
+  - label: 'C) Dwa miejsca różnicy ($250 \ge 10$)'
+    task: '250 \cdot 10^{-5}'
+    steps:
+      - eq: '250 \cdot 10^{-5}'
+        op: 'Zapisujemy $250$ jako $2{,}5 \cdot 10^2$'
+        why: 'Przecinek o dwa miejsca w lewo zmniejsza $250$ sto razy, do $2{,}5$ – więc dopisujemy $10^2 = 100$.'
+      - eq: '2{,}5 \cdot 10^2 \cdot 10^{-5}'
+        op: 'Dodajemy wykładniki: $2 + (-5) = -3$'
+        why: 'Dodać $-5$ to odjąć $5$: od $2$ idziemy na osi liczbowej pięć kroków w lewo i dochodzimy do $-3$.'
+    final: '250 \cdot 10^{-5} = 2{,}5 \cdot 10^{-3}'
 ```
 
 ## Pewne porównywanie liczb w notacji wykładniczej
@@ -213,45 +217,45 @@ items:
 title: 'Zadanie 1: Zamiana na notację wykładniczą'
 prompt: 'Zapisz każdą z trzech liczb w poprawnej notacji wykładniczej: (a) $63\,700\,000$, (b) $0{,}000054$, (c) $0{,}07 \cdot 10^{-4}$.'
 hint: 'W każdym przykładzie postaw przecinek po pierwszej niezerowej cyfrze i zastosuj zasadę równowagi wagi.'
-steps:
-  - label: 'Podpunkt (a) – Duża liczba'
-    eq: '63\,700\,000'
-    op: 'Przesuwamy przecinek o $7$ miejsc w lewo, za cyfrę $6$'
-    why: 'Czynnik maleje $10^7$ razy (do $6{,}37$), więc mnożymy go przez $10^7$.'
-  - label: 'Podpunkt (a) – Wynik'
-    eq: '6{,}37 \cdot 10^7'
-  - label: 'Podpunkt (b) – Mały ułamek dziesiętny'
-    eq: '0{,}000054'
-    op: 'Przesuwamy przecinek o $5$ miejsc w prawo, za cyfrę $5$'
-    why: 'Czynnik rośnie $10^5$ razy (do $5{,}4$), więc mnożymy go przez $10^{-5}$.'
-  - label: 'Podpunkt (b) – Wynik'
-    eq: '5{,}4 \cdot 10^{-5}'
-  - label: 'Podpunkt (c) – Naprawa zapisu'
-    eq: '0{,}07 \cdot 10^{-4}'
-    op: 'Zapisujemy $0{,}07$ jako $7 \cdot 10^{-2}$ (przecinek o $2$ miejsca w prawo)'
-    why: 'Zwiększyliśmy $0{,}07$ stukrotnie do $7$, więc dokładamy potęgę $10^{-2}$.'
-  - eq: '7 \cdot 10^{-2} \cdot 10^{-4}'
-    op: 'Dodajemy wykładniki przy podstawie $10$ ($-2 + (-4) = -6$)'
-    why: 'Wykładnik $-4$ zmniejsza się o $2$ i wynosi $-6$.'
-  - label: 'Podpunkt (c) – Wynik'
-    eq: '7 \cdot 10^{-6}'
-result: 'Poprawne zapisy: (a) **$6{,}37 \cdot 10^7$**, (b) **$5{,}4 \cdot 10^{-5}$**, (c) **$7 \cdot 10^{-6}$**.'
+idea: 'W każdym przykładzie stawiamy przecinek tuż za pierwszą niezerową cyfrą i stosujemy zasadę wagi: ile razy liczba z przodu zmalała, tyle razy mnożymy przez $10$ (wykładnik dodatni); ile razy urosła – tyle razy dzielimy (wykładnik ujemny).'
+parts:
+  - label: '(a)'
+    task: '63\,700\,000'
+    steps:
+      - eq: '63\,700\,000'
+        op: 'Przesuwamy przecinek o $7$ miejsc w lewo, za cyfrę $6$'
+        why: 'Siedem przesunięć w lewo zmniejsza liczbę $10^7$ razy (do $6{,}37$), więc tyle samo razy musimy ją pomnożyć: dopisujemy $10^7$.'
+    final: '63\,700\,000 = 6{,}37 \cdot 10^7'
+  - label: '(b)'
+    task: '0{,}000054'
+    steps:
+      - eq: '0{,}000054'
+        op: 'Przesuwamy przecinek o $5$ miejsc w prawo, za cyfrę $5$'
+        why: 'Pięć przesunięć w prawo powiększa liczbę $10^5$ razy (do $5{,}4$), więc tyle samo razy musimy ją podzielić – a dzielenie przez $10^5$ to mnożenie przez $10^{-5}$.'
+    final: '0{,}000054 = 5{,}4 \cdot 10^{-5}'
+  - label: '(c)'
+    task: '0{,}07 \cdot 10^{-4}'
+    steps:
+      - eq: '0{,}07 \cdot 10^{-4}'
+        op: 'Zapisujemy $0{,}07$ jako $7 \cdot 10^{-2}$'
+        why: 'Przecinek o dwa miejsca w prawo zwiększa $0{,}07$ sto razy, do $7$ – więc dopisujemy $10^{-2}$, czyli dzielenie przez $100$.'
+      - eq: '7 \cdot 10^{-2} \cdot 10^{-4}'
+        op: 'Dodajemy wykładniki: $-2 + (-4) = -6$'
+        why: 'Mnożymy potęgi o tej samej podstawie $10$, więc wykładniki dodajemy. Od $-2$ idziemy na osi liczbowej cztery kroki w lewo i dochodzimy do $-6$.'
+    final: '0{,}07 \cdot 10^{-4} = 7 \cdot 10^{-6}'
 ```
 
 ```reveal
 title: 'Zadanie 2: Która mała liczba jest większa?'
 prompt: 'Wskaż większą z dwóch liczb: $8{,}9 \cdot 10^{-7}$ czy $1{,}1 \cdot 10^{-6}$. Wyjaśnij swój wybór jednym zdaniem.'
 hint: 'Nie patrz najpierw na $8{,}9$ i $1{,}1$ – porównaj wykładniki $-7$ i $-6$ na osi liczbowej!'
+idea: 'Najpierw porównujemy same wykładniki. Większy wykładnik oznacza większą liczbę, bo czynnik z przodu jest zawsze mniejszy od $10$ – nie nadrobi różnicy całego rzędu wielkości.'
 steps:
-  - label: 'Krok 1 – Porównanie samych wykładników'
-    text: 'Najpierw porównujemy wykładniki $-6$ i $-7$ na osi liczbowej:'
-    eq: '-6 > -7'
-    op: 'Wyciągamy wniosek dla obu liczb w notacji wykładniczej'
-    why: 'Liczba $-6$ leży bardziej na prawo na osi liczbowej niż $-7$, więc większy wykładnik od razu wygrywa.'
-  - label: 'Krok 2 – Porównanie liczb'
-    eq: '1{,}1 \cdot 10^{-6} > 8{,}9 \cdot 10^{-7}'
-    note: 'Sprawdzenie w zapisie dziesiętnym: $0{,}0000011 > 0{,}00000089$.'
-result: 'Większa jest liczba **$1{,}1 \cdot 10^{-6}$**, ponieważ wykładnik $-6$ jest większy od wykładnika $-7$.'
+  - eq: '-6 > -7'
+    op: 'Wyciągamy wniosek dla obu liczb'
+    why: 'Na osi liczbowej $-6$ leży na prawo od $-7$, więc jest większe. $10^{-6}$ to jedna milionowa, a $10^{-7}$ – dziesięć razy mniej. Czynnik $8{,}9$ jest mniejszy od $10$, więc tej dziesięciokrotnej różnicy nie nadrobi.'
+final: '1{,}1 \cdot 10^{-6} > 8{,}9 \cdot 10^{-7}'
+result: 'Większa jest liczba **$1{,}1 \cdot 10^{-6}$**, ponieważ wykładnik $-6$ jest większy od wykładnika $-7$. Sprawdzenie w zapisie dziesiętnym: $0{,}0000011 > 0{,}00000089$.'
 ```
 
 ## Sprawdź się

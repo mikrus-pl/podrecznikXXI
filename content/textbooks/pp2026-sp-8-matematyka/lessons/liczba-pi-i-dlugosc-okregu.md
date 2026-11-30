@@ -220,40 +220,46 @@ $$
 ### Przykład 1 – wynik z π (w pamięci!)
 
 ```derivation
-title: 'Przykład 1 – Wyznaczenie średnicy i promienia z dokładnej długości okręgu'
-intro: 'Długość okręgu wynosi $L = 18\pi\ \text{cm}$. Obliczmy jego średnicę $d$ i promień $r$.'
-steps:
-  - label: 'Krok 1 – Zapisanie równania ze wzoru $L = \pi d$'
-    eq: '\pi d = 18\pi'
-    op: 'Dzielimy obie strony przez $\pi$'
-    why: 'Czynnik $\pi$ stoi po obu stronach, więc skraca się od razu i zostaje sama średnica $d$.'
-  - label: 'Krok 2 – Średnica okręgu'
-    eq: 'd = 18\ \text{cm}'
-    op: 'Dzielimy średnicę przez $2$, aby wyznaczyć promień'
-    why: 'Promień jest zawsze dokładnie połową średnicy ($r = \frac{d}{2}$).'
-  - label: 'Krok 3 – Promień okręgu'
-    eq: 'r = 18 : 2 = 9\ \text{cm}'
-result: 'Średnica wynosi **$d = 18\ \text{cm}$**, a promień **$r = 9\ \text{cm}$**.'
+title: 'Przykład 1 – średnica i promień z dokładnej długości okręgu'
+intro: 'Długość okręgu wynosi $L = 18\pi\ \text{cm}$. Obliczamy jego średnicę $d$ i promień $r$.'
+parts:
+  - label: 'a) średnica'
+    task: '\pi d = L'
+    idea: 'Liczba $\pi$ mówi, ile razy okrąg jest dłuższy od swojej średnicy: $L = \pi d$. Wstawiamy $L = 18\pi$ i dostajemy równanie z niewiadomą $d$.'
+    steps:
+      - eq: '\pi d = 18\pi'
+        op: 'Dzielimy obie strony przez $\pi$'
+        why: 'Obie strony to „coś razy $\pi$”. Dzielenie obu stron przez tę samą liczbę różną od zera zachowuje równość – jak na wadze – i zostaje $d$ po lewej, a $18$ po prawej.'
+    final: 'd = 18\ \text{cm}'
+  - label: 'b) promień'
+    task: 'r = \frac{d}{2}'
+    idea: 'Średnica biegnie przez środek okręgu od brzegu do brzegu, więc składa się z dwóch promieni.'
+    steps:
+      - eq: 'r = 18 : 2'
+    final: 'r = 9\ \text{cm}'
 ```
 
 ### Przykład 2 – grubość pnia dębu (z kalkulatorem)
 
 ```derivation
-title: 'Przykład 2 – Średnica i promień pnia starego dębu'
-intro: 'Leśnik zmierzył taśmą obwód pnia starego dębu i otrzymał $L = 4{,}4\ \text{m}$. Obliczmy przybliżoną średnicę i promień pnia.'
-steps:
-  - label: 'Krok 1 – Zastosowanie wzoru $d = \frac{L}{\pi}$'
-    eq: 'd = \frac{4{,}4}{\pi}'
-    op: 'Dzielimy na kalkulatorze przez $\pi$ ($\pi \approx 3{,}1416$)'
-    why: 'W zadaniu praktycznym szukamy przybliżonej wartości w metrach, używając klawisza $\pi$ na kalkulatorze.'
-  - label: 'Krok 2 – Przybliżona średnica pnia'
-    eq: 'd \approx 1{,}40\ \text{m}'
-    op: 'Dzielimy średnicę przez $2$'
-    why: 'Promień pnia to dokładnie połowa jego średnicy.'
-  - label: 'Krok 3 – Przybliżony promień pnia'
-    eq: 'r \approx 1{,}40 : 2 = 0{,}70\ \text{m}'
-    note: 'W centymetrach to $70\ \text{cm}$.'
-result: 'Pień dębu ma średnicę około **$1{,}40\ \text{m}$** i promień około **$0{,}70\ \text{m}$** ($70\ \text{cm}$).'
+title: 'Przykład 2 – średnica i promień pnia starego dębu'
+intro: 'Leśnik zmierzył taśmą obwód pnia starego dębu i otrzymał $L = 4{,}4\ \text{m}$. Obliczamy przybliżoną średnicę i promień pnia.'
+parts:
+  - label: 'a) średnica'
+    task: 'd = \frac{L}{\pi}'
+    idea: 'Obwód jest $\pi$ razy dłuższy od średnicy ($L = \pi d$), więc średnica jest $\pi$ razy krótsza od obwodu. To zadanie z życia – liczymy przybliżenie z klawiszem $\pi$ na kalkulatorze.'
+    steps:
+      - eq: 'd = \frac{4{,}4}{\pi}'
+        op: 'Dzielimy na kalkulatorze ($\pi \approx 3{,}1416$)'
+        why: 'Rozwinięcie dziesiętne $\pi$ nigdy się nie kończy, więc wynik jest przybliżony – stąd znak $\approx$. Zaokrąglamy dopiero na końcu.'
+    final: 'd \approx 1{,}40\ \text{m}'
+  - label: 'b) promień'
+    task: 'r = \frac{d}{2}'
+    idea: 'Promień to połowa średnicy – od środka pnia do kory.'
+    steps:
+      - eq: 'r \approx 1{,}40 : 2'
+        note: 'W centymetrach to $70\ \text{cm}$.'
+    final: 'r \approx 0{,}70\ \text{m}'
 ```
 
 ## Poćwicz w praktyce
@@ -272,70 +278,83 @@ pairs:
 title: Zadanie 1 – dokładny wynik i dwa przybliżenia
 prompt: 'Okrąg ma średnicę $14\ \text{cm}$. Oblicz jego dokładną długość z liczbą $\pi$, a następnie policz dwa przybliżenia: przyjmując $\pi \approx 3{,}14$ oraz przyjmując ułamek Archimedesa $\pi \approx \frac{22}{7}$.'
 hint: 'Dla średnicy $d = 14\ \text{cm}$ bardzo wygodnie skraca się mianownik $7$!'
-steps:
-  - label: 'Krok 1 – Dokładna długość okręgu ($L = \pi d$)'
-    eq: 'L = 14\pi\ \text{cm}'
-    op: 'Podstawiamy przybliżenie dziesiętne $\pi \approx 3{,}14$'
-    why: 'Sprawdzamy pierwszą wartość przybliżoną, najczęściej używaną w zadaniach szkolnych.'
-  - label: 'Krok 2 – Przybliżenie dla $\pi \approx 3{,}14$'
-    eq: 'L \approx 14 \cdot 3{,}14 = 43{,}96\ \text{cm}'
-    op: 'Podstawiamy ułamek Archimedesa $\pi \approx \frac{22}{7}$'
-    why: 'Liczba $14$ dzieli się przez $7$, więc ułamek natychmiast się skróci ($14 : 7 = 2$).'
-  - label: 'Krok 3 – Przybliżenie dla $\pi \approx \frac{22}{7}$'
-    eq: 'L \approx 14 \cdot \frac{22}{7}'
-    op: 'Skracamy $14$ i $7$ przez $7$, a następnie mnożymy'
-    why: 'Zostaje proste mnożenie dwóch liczb całkowitych.'
-  - eq: 'L \approx 2 \cdot 22 = 44\ \text{cm}'
-    note: 'Na kalkulatorze z klawiszem $\pi$ wychodzi $43{,}98\ \text{cm}$ – oba przybliżenia są bardzo blisko!'
-result: 'Dokładna długość to **$14\pi\ \text{cm}$**; przy $\pi \approx 3{,}14$ otrzymujemy **$43{,}96\ \text{cm}$**, a przy $\pi \approx \frac{22}{7}$ równo **$44\ \text{cm}$**.'
+idea: 'Liczba $\pi$ mówi, ile razy okrąg jest dłuższy od średnicy, więc $L = \pi d$. Wynik dokładny zostawia literę $\pi$. Przybliżenia dostajemy, wstawiając za $\pi$ liczbę bliską $\pi$ – i wtedy piszemy $\approx$ zamiast $=$.'
+parts:
+  - label: 'a) wynik dokładny'
+    task: 'L = \pi d'
+    final: 'L = \pi \cdot 14 = 14\pi\ \text{cm}'
+  - label: 'b) $\pi \approx 3{,}14$'
+    task: 'L \approx 14 \cdot 3{,}14'
+    steps:
+      - eq: '14 \cdot 3{,}14 = 14 \cdot 3 + 14 \cdot 0{,}14'
+        op: 'Mnożymy każdą część osobno'
+        why: 'Rozdzielność mnożenia: $3{,}14 = 3 + 0{,}14$, więc $14$ razy całość to $14$ razy każda część, a potem suma.'
+      - eq: '42 + 1{,}96 = 43{,}96'
+    final: 'L \approx 43{,}96\ \text{cm}'
+  - label: 'c) $\pi \approx \frac{22}{7}$'
+    task: 'L \approx 14 \cdot \frac{22}{7}'
+    steps:
+      - eq: '14 \cdot \frac{22}{7} = \frac{14}{7} \cdot 22'
+        op: 'Skracamy: $14 : 7 = 2$'
+        why: 'Mnożenie przez ułamek to mnożenie przez licznik i dzielenie przez mianownik. Przez $7$ dzielimy od razu $14$, bo dzieli się bez reszty.'
+      - eq: '2 \cdot 22 = 44'
+    final: 'L \approx 44\ \text{cm}'
+result: 'Na kalkulatorze z klawiszem $\pi$ wychodzi $43{,}98\ \text{cm}$ – oba przybliżenia są bardzo blisko dokładnej długości $14\pi\ \text{cm}$.'
 ```
 
 ```reveal
 title: Zadanie 2 – łuk i obwód wycinka koła
 prompt: 'Z koła o promieniu $9\ \text{cm}$ wycięto kawałek (wycinek) o kącie środkowym $120^\circ$. Oblicz długość łuku tego wycinka oraz cały obwód wyciętego kawałka.'
 hint: 'Jaką częścią kąta pełnego ($360^\circ$) jest $120^\circ$? Pamiętaj, że obwód kawałka to łuk PLUS dwa promienie!'
-steps:
-  - label: 'Krok 1 – Jaką częścią całego okręgu jest kąt $120^\circ$?'
-    eq: '\frac{120^\circ}{360^\circ} = \frac{1}{3}'
-    op: 'Obliczamy długość całego okręgu o promieniu $r = 9\ \text{cm}$'
-    why: 'Gdy poznamy cały okrąg, weźmiemy jego jedną trzecią.'
-  - label: 'Krok 2 – Długość całego okręgu'
-    eq: 'L = 2\pi \cdot 9 = 18\pi\ \text{cm}'
-    op: 'Mnożymy przez $\frac{1}{3}$, aby otrzymać długość łuku'
-    why: 'Łuk oparty na kącie $120^\circ$ stanowi dokładnie $\frac{1}{3}$ całego okręgu.'
-  - label: 'Krok 3 – Długość łuku wycinka'
-    eq: 'l = \frac{1}{3} \cdot 18\pi = 6\pi\ \text{cm}'
-    op: 'Dodajemy dwa promienie zamykające wycinek ($2 \cdot 9 = 18\ \text{cm}$)'
-    why: 'Obwód kawałka koła to nie tylko wygięty łuk, lecz także dwa proste brzegi (ramiona kąta środkowego).'
-  - label: 'Krok 4 – Obwód całego wycinka'
-    eq: 'Ob = 6\pi + 2 \cdot 9 = (6\pi + 18)\ \text{cm}'
-result: 'Długość łuku wynosi **$6\pi\ \text{cm}$**, a cały obwód wycinka to **$(6\pi + 18)\ \text{cm}$**.'
+parts:
+  - label: 'a) długość łuku'
+    task: 'l = \frac{\alpha}{360^\circ} \cdot 2\pi r'
+    idea: 'Cały okrąg odpowiada kątowi pełnemu $360^\circ$. Łuk oparty na kącie $120^\circ$ jest taką częścią okręgu, jaką częścią kąta pełnego jest $120^\circ$.'
+    steps:
+      - eq: '\frac{120^\circ}{360^\circ} = \frac{1}{3}'
+        op: 'Długość całego okręgu o promieniu $9\ \text{cm}$'
+        why: 'Trzy kąty po $120^\circ$ wypełniają kąt pełny, więc trzy takie łuki składają się na cały okrąg.'
+      - eq: 'L = 2\pi \cdot 9 = 18\pi\ \text{cm}'
+        op: 'Bierzemy jedną trzecią'
+      - eq: 'l = \frac{1}{3} \cdot 18\pi'
+    final: 'l = 6\pi\ \text{cm}'
+  - label: 'b) obwód wycinka'
+    task: 'Ob = l + 2r'
+    idea: 'Brzeg wyciętego kawałka to nie tylko wygięty łuk, ale też dwa proste odcinki – promienie od środka koła do końców łuku.'
+    steps:
+      - eq: 'Ob = 6\pi + 2 \cdot 9'
+        op: 'Mnożymy: $2 \cdot 9 = 18$'
+        why: '$6\pi$ i $18$ to jak wyrazy niepodobne – liczby z $\pi$ nie łączymy ze zwykłą liczbą. Sumę bierzemy w nawias, żeby jednostka dotyczyła całości.'
+    final: 'Ob = (6\pi + 18)\ \text{cm}'
 ```
 
 ```reveal
 title: Zadanie 3 – zadania odwrotne
 prompt: 'a) Długość okręgu wynosi $25\pi\ \text{cm}$. Oblicz jego średnicę i promień. b) Okrągły klomb otoczono obrzeżem o długości $62{,}8\ \text{m}$. Oblicz przybliżony promień klombu (przyjmij $\pi \approx 3{,}14$).'
 hint: 'W podpunkcie a) porównaj $25\pi$ z $\pi d$; w podpunkcie b) podziel $62{,}8$ przez $2 \cdot 3{,}14 = 6{,}28$.'
-steps:
-  - label: 'Podpunkt a) – Wyznaczenie średnicy $d$'
-    eq: '\pi d = 25\pi'
-    op: 'Dzielimy obie strony przez $\pi$'
-    why: 'Czynnik $\pi$ po obu stronach się skraca i od razu dostajemy średnicę.'
-  - eq: 'd = 25\ \text{cm}'
-    op: 'Dzielimy średnicę przez $2$, aby wyznaczyć promień'
-    why: 'Promień stanowi połowę średnicy okręgu.'
-  - eq: 'r = 25 : 2 = 12{,}5\ \text{cm}'
-    op: 'W podpunkcie b) podstawiamy $\pi \approx 3{,}14$ i $L = 62{,}8\ \text{m}$ do wzoru $2\pi r = L$'
-    why: 'Szukamy promienia $r$, gdy znamy przybliżoną długość całego obrzeża.'
-  - label: 'Podpunkt b) – Równanie dla promienia klombu'
-    eq: '2 \cdot 3{,}14 \cdot r \approx 62{,}8'
-    op: 'Mnożymy $2 \cdot 3{,}14 = 6{,}28$'
-    why: 'Upraszczamy współczynnik stojący przy niewiadomej $r$.'
-  - eq: '6{,}28 \cdot r \approx 62{,}8'
-    op: 'Dzielimy obie strony przez $6{,}28$'
-    why: 'Przecinek przesuwa się dokładnie o jedno miejsce w prawo, więc wynik jest liczbą całkowitą.'
-  - eq: 'r \approx 10\ \text{m}'
-result: 'a) Średnica **$d = 25\ \text{cm}$**, promień **$r = 12{,}5\ \text{cm}$**; b) przybliżony promień klombu wynosi **$r \approx 10\ \text{m}$**.'
+parts:
+  - label: 'a) średnica i promień'
+    task: '\pi d = 25\pi'
+    idea: 'Ze wzoru $L = \pi d$: obie strony równania to „coś razy $\pi$”, więc po podzieleniu przez $\pi$ zostaje sama średnica. Promień to połowa średnicy.'
+    steps:
+      - eq: '\pi d = 25\pi'
+        op: 'Dzielimy obie strony przez $\pi$'
+        why: 'Dzielenie obu stron przez tę samą liczbę różną od zera zachowuje równość – jak na wadze, gdy obie szalki zmniejszamy tyle samo razy.'
+      - eq: 'd = 25\ \text{cm}'
+        op: 'Promień to połowa średnicy'
+      - eq: 'r = 25 : 2'
+    final: 'd = 25\ \text{cm},\ r = 12{,}5\ \text{cm}'
+  - label: 'b) promień klombu'
+    task: '2\pi r = L'
+    idea: 'Obrzeże to okrąg o długości $L = 2\pi r$. Wstawiamy $\pi \approx 3{,}14$ i $L = 62{,}8\ \text{m}$ – dostajemy równanie z niewiadomą $r$. Wynik będzie przybliżony, bo za $\pi$ wstawiliśmy przybliżenie.'
+    steps:
+      - eq: '2 \cdot 3{,}14 \cdot r \approx 62{,}8'
+        op: 'Mnożymy: $2 \cdot 3{,}14 = 6{,}28$'
+      - eq: '6{,}28 \cdot r \approx 62{,}8'
+        op: 'Dzielimy obie strony przez $6{,}28$'
+        why: '$62{,}8$ to dokładnie $10$ razy $6{,}28$ (przecinek przesunięty o jedno miejsce w prawo), więc dzielenie daje $10$.'
+      - eq: 'r \approx 62{,}8 : 6{,}28'
+    final: 'r \approx 10\ \text{m}'
 ```
 
 ## Sprawdź się

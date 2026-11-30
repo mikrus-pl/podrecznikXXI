@@ -245,20 +245,16 @@ Prześledźmy tę metodę krok po kroku na najtrudniejszym szkolnym przykładzie
 
 ```derivation
 title: 'Przykład – Kwas fosforowy(V) i wodorotlenek wapnia'
-intro: 'Najpierw ustalamy wzór soli na podstawie wartościowości (wapń: $\text{II}$, reszta $\text{PO}_4$: $\text{III}$), a następnie parujemy jony $\text{H}^+$ i $\text{OH}^-$.'
+task: '\text{kwas fosforowy(V)} + \text{wodorotlenek wapnia} \longrightarrow \text{fosforan(V) wapnia} + \text{woda}'
+idea: 'W zobojętnianiu każdy kation $\text{H}^+$ z kwasu łączy się z jednym anionem $\text{OH}^-$ z wodorotlenku w cząsteczkę wody, a pozostałe jony tworzą sól. Wzór soli bierzemy z wartościowości (wapń $\text{II}$, reszta $\text{PO}_4$ $\text{III}$, na krzyż: $\text{Ca}_3(\text{PO}_4)_2$), a potem wyrównujemy liczbę $\text{H}^+$ i $\text{OH}^-$ – ile par, tyle cząsteczek wody.'
 steps:
-  - label: 'Krok 1 – Wzory substratów i poprawny wzór soli'
-    text: 'Metodą na krzyż z wartościowości $\text{II}$ i $\text{III}$ otrzymujemy wzór soli $\text{Ca}_3(\text{PO}_4)_2$:'
-    eq: '\text{H}_3\text{PO}_4 + \text{Ca}(\text{OH})_2 \longrightarrow \text{Ca}_3(\text{PO}_4)_2 + \text{H}_2\text{O}'
-    op: 'Wyrównujemy liczbę wodorów kwasowych ($3$) i grup $\text{OH}$ ($2$) do wspólnej wielokrotności $6$'
-    why: 'Jedna cząsteczka $\text{H}_3\text{PO}_4$ daje $3$ wodory, a jedna jednostka $\text{Ca}(\text{OH})_2$ daje $2$ grupy $\text{OH}$. Najmniejsza wspólna wielokrotność liczb $3$ i $2$ to $6$, więc bierzemy $2\,\text{H}_3\text{PO}_4$ oraz $3\,\text{Ca}(\text{OH})_2$.'
-  - label: 'Krok 2 – Dobranie współczynników substratów'
-    eq: '2\,\text{H}_3\text{PO}_4 + 3\,\text{Ca}(\text{OH})_2 \longrightarrow \text{Ca}_3(\text{PO}_4)_2 + \text{H}_2\text{O}'
-    note: 'Po lewej mamy teraz $6$ jonów $\text{H}^+$ i $6$ jonów $\text{OH}^-$, a także dokładnie $3$ atomy $\text{Ca}$ i $2$ grupy $\text{PO}_4$ – idealnie tyle, ile w $\text{Ca}_3(\text{PO}_4)_2$.'
-    op: 'Z sześciu par $\text{H}^+$ i $\text{OH}^-$ wpisujemy $6$ przed $\text{H}_2\text{O}$'
-    why: 'Każda para jednego kationu $\text{H}^+$ i jednego anionu $\text{OH}^-$ tworzy dokładnie jedną cząsteczkę wody.'
-  - label: 'Krok 3 – Zbilansowane równanie reakcji'
-    eq: '2\,\text{H}_3\text{PO}_4 + 3\,\text{Ca}(\text{OH})_2 \longrightarrow \text{Ca}_3(\text{PO}_4)_2 + 6\,\text{H}_2\text{O}'
+  - eq: '\text{H}_3\text{PO}_4 + \text{Ca}(\text{OH})_2 \longrightarrow \text{Ca}_3(\text{PO}_4)_2 + \text{H}_2\text{O}'
+    op: 'Wyrównujemy liczbę $\text{H}^+$ i $\text{OH}^-$ do $6$'
+    why: 'Jedna cząsteczka $\text{H}_3\text{PO}_4$ daje $3$ kationy $\text{H}^+$, a jedna jednostka $\text{Ca}(\text{OH})_2$ – $2$ aniony $\text{OH}^-$. Najmniejsza liczba podzielna i przez $3$, i przez $2$ to $6$: bierzemy $2$ cząsteczki kwasu i $3$ jednostki wodorotlenku.'
+  - eq: '2\,\text{H}_3\text{PO}_4 + 3\,\text{Ca}(\text{OH})_2 \longrightarrow \text{Ca}_3(\text{PO}_4)_2 + \text{H}_2\text{O}'
+    op: 'Z $6$ par $\text{H}^+$ i $\text{OH}^-$ powstaje $6$ cząsteczek wody'
+    why: 'Każda para – jeden $\text{H}^+$ i jeden $\text{OH}^-$ – łączy się w jedną cząsteczkę $\text{H}_2\text{O}$. Reszta zgadza się sama: $3$ atomy wapnia i $2$ grupy $\text{PO}_4$ po lewej to dokładnie skład jednej drobiny $\text{Ca}_3(\text{PO}_4)_2$.'
+final: '2\,\text{H}_3\text{PO}_4 + 3\,\text{Ca}(\text{OH})_2 \longrightarrow \text{Ca}_3(\text{PO}_4)_2 + 6\,\text{H}_2\text{O}'
 result: 'Sprawdzenie bilansu: po obu stronach mamy $12\ \text{H}$, $2\ \text{P}$, $14\ \text{O}$ oraz $3\ \text{Ca}$.'
 ```
 
@@ -301,48 +297,45 @@ Spróbuj teraz samodzielnie zapisać i zbilansować poniższe równania w zeszyc
 title: Zadanie 1 – kwas azotowy(V) i wodorotlenek magnezu
 prompt: 'Zapisz i zbilansuj równanie cząsteczkowe reakcji zobojętniania kwasu azotowego(V) ($\text{HNO}_3$) za pomocą wodorotlenku magnezu ($\text{Mg}(\text{OH})_2$). Podaj nazwę powstałej soli.'
 hint: 'Jedna grupa $\text{Mg}(\text{OH})_2$ dostarcza aż 2 jony $\text{OH}^-$, a $\text{HNO}_3$ tylko 1 jon $\text{H}^+$. Ile cząsteczek kwasu i ile cząsteczek wody trzeba zapisać?'
+idea: 'Każdy $\text{H}^+$ z kwasu łączy się z jednym $\text{OH}^-$ w cząsteczkę wody. Wzór soli z wartościowości: magnez $\text{II}$, reszta $\text{NO}_3$ $\text{I}$, więc $\text{Mg}(\text{NO}_3)_2$.'
 steps:
-  - label: 'Krok 1 – Wzory substratów i soli'
-    text: 'Magnez ma wartościowość $\text{II}$, a reszta azotanowa(V) $\text{NO}_3$ wartościowość $\text{I}$, więc wzór soli to $\text{Mg}(\text{NO}_3)_2$:'
-    eq: '\text{HNO}_3 + \text{Mg}(\text{OH})_2 \longrightarrow \text{Mg}(\text{NO}_3)_2 + \text{H}_2\text{O}'
-    op: 'Dobieramy $2$ cząsteczki $\text{HNO}_3$ i wpisujemy $2$ przed $\text{H}_2\text{O}$'
-    why: 'Jedna jednostka $\text{Mg}(\text{OH})_2$ dostarcza $2$ aniony $\text{OH}^-$, więc potrzebuje $2$ kationów $\text{H}^+$ z kwasu i tworzy dokładnie $2$ cząsteczki wody.'
-  - label: 'Krok 2 – Zbilansowane równanie'
-    eq: '2\,\text{HNO}_3 + \text{Mg}(\text{OH})_2 \longrightarrow \text{Mg}(\text{NO}_3)_2 + 2\,\text{H}_2\text{O}'
-    note: 'Sprawdzenie bilansu: $4\ \text{H}$, $2\ \text{N}$, $8\ \text{O}$ i $1\ \text{Mg}$ po obu stronach.'
-result: 'Powstała sól to **azotan(V) magnezu** ($\text{Mg}(\text{NO}_3)_2$).'
+  - eq: '\text{HNO}_3 + \text{Mg}(\text{OH})_2 \longrightarrow \text{Mg}(\text{NO}_3)_2 + \text{H}_2\text{O}'
+    op: 'Dobieramy $2$ cząsteczki $\text{HNO}_3$'
+    why: 'Jedna jednostka $\text{Mg}(\text{OH})_2$ dostarcza $2$ aniony $\text{OH}^-$, a cząsteczka $\text{HNO}_3$ tylko $1$ kation $\text{H}^+$ – potrzeba dwóch cząsteczek kwasu. Dają one też $2$ reszty $\text{NO}_3$, tyle, ile ma sól.'
+  - eq: '2\,\text{HNO}_3 + \text{Mg}(\text{OH})_2 \longrightarrow \text{Mg}(\text{NO}_3)_2 + \text{H}_2\text{O}'
+    op: 'Z $2$ par $\text{H}^+$ i $\text{OH}^-$ powstają $2$ cząsteczki wody'
+final: '2\,\text{HNO}_3 + \text{Mg}(\text{OH})_2 \longrightarrow \text{Mg}(\text{NO}_3)_2 + 2\,\text{H}_2\text{O}'
+result: 'Powstała sól to **azotan(V) magnezu** ($\text{Mg}(\text{NO}_3)_2$). Sprawdzenie bilansu: $4\ \text{H}$, $2\ \text{N}$, $8\ \text{O}$ i $1\ \text{Mg}$ po obu stronach.'
 ```
 
 ```reveal
 title: Zadanie 2 – kwas fosforowy(V) i wodorotlenek sodu
 prompt: 'Zapisz i zbilansuj równanie cząsteczkowe reakcji kwasu fosforowego(V) ($\text{H}_3\text{PO}_4$) z wodorotlenkiem sodu ($\text{NaOH}$). Podaj nazwę powstałej soli.'
 hint: 'Kwas $\text{H}_3\text{PO}_4$ ma 3 wodory kwasowe, więc potrzebuje 3 grup $\text{OH}^-$ z zasady sodowej.'
+idea: 'Każdy $\text{H}^+$ z kwasu łączy się z jednym $\text{OH}^-$ w cząsteczkę wody. Wzór soli z wartościowości: sód $\text{I}$, reszta $\text{PO}_4$ $\text{III}$, więc $\text{Na}_3\text{PO}_4$.'
 steps:
-  - label: 'Krok 1 – Wzory substratów i soli'
-    text: 'Sód ma wartościowość $\text{I}$, a reszta fosforanowa(V) $\text{PO}_4$ wartościowość $\text{III}$, więc wzór soli to $\text{Na}_3\text{PO}_4$:'
-    eq: '\text{H}_3\text{PO}_4 + \text{NaOH} \longrightarrow \text{Na}_3\text{PO}_4 + \text{H}_2\text{O}'
-    op: 'Dobieramy $3$ porcje $\text{NaOH}$ i wpisujemy $3$ przed $\text{H}_2\text{O}$'
-    why: 'Jedna cząsteczka $\text{H}_3\text{PO}_4$ oddaje $3$ jony $\text{H}^+$, więc wiąże $3$ grupy $\text{OH}^-$ z $3\,\text{NaOH}$, tworząc $3$ cząsteczki wody.'
-  - label: 'Krok 2 – Zbilansowane równanie'
-    eq: '\text{H}_3\text{PO}_4 + 3\,\text{NaOH} \longrightarrow \text{Na}_3\text{PO}_4 + 3\,\text{H}_2\text{O}'
-    note: 'Sprawdzenie bilansu: $6\ \text{H}$, $1\ \text{P}$, $7\ \text{O}$ i $3\ \text{Na}$ po obu stronach.'
-result: 'Powstała sól to **fosforan(V) sodu** ($\text{Na}_3\text{PO}_4$).'
+  - eq: '\text{H}_3\text{PO}_4 + \text{NaOH} \longrightarrow \text{Na}_3\text{PO}_4 + \text{H}_2\text{O}'
+    op: 'Dobieramy $3$ jednostki $\text{NaOH}$'
+    why: 'Cząsteczka $\text{H}_3\text{PO}_4$ oddaje $3$ kationy $\text{H}^+$, a każda jednostka $\text{NaOH}$ – tylko $1$ anion $\text{OH}^-$. Trzy jednostki $\text{NaOH}$ dają też $3$ atomy sodu – tyle, ile ma $\text{Na}_3\text{PO}_4$.'
+  - eq: '\text{H}_3\text{PO}_4 + 3\,\text{NaOH} \longrightarrow \text{Na}_3\text{PO}_4 + \text{H}_2\text{O}'
+    op: 'Z $3$ par $\text{H}^+$ i $\text{OH}^-$ powstają $3$ cząsteczki wody'
+final: '\text{H}_3\text{PO}_4 + 3\,\text{NaOH} \longrightarrow \text{Na}_3\text{PO}_4 + 3\,\text{H}_2\text{O}'
+result: 'Powstała sól to **fosforan(V) sodu** ($\text{Na}_3\text{PO}_4$). Sprawdzenie bilansu: $6\ \text{H}$, $1\ \text{P}$, $7\ \text{O}$ i $3\ \text{Na}$ po obu stronach.'
 ```
 
 ```reveal
 title: Zadanie 3 – kwas octowy i wodorotlenek wapnia
 prompt: 'Zapisz i zbilansuj równanie reakcji kwasu octowego ($\text{CH}_3\text{COOH}$) z wodorotlenkiem wapnia ($\text{Ca}(\text{OH})_2$). Pamiętaj, ile wodorów kwasowych ma kwas octowy!'
 hint: 'Jedna cząsteczka $\text{CH}_3\text{COOH}$ oddaje tylko 1 jon $\text{H}^+$, a $\text{Ca}(\text{OH})_2$ ma 2 grupy $\text{OH}^-$.'
+idea: 'Każdy $\text{H}^+$ z kwasu łączy się z jednym $\text{OH}^-$ w cząsteczkę wody. Wzór soli z wartościowości: reszta octanowa $\text{CH}_3\text{COO}$ $\text{I}$, wapń $\text{II}$, więc $(\text{CH}_3\text{COO})_2\text{Ca}$.'
 steps:
-  - label: 'Krok 1 – Wzory substratów i soli'
-    text: 'Reszta octanowa $\text{CH}_3\text{COO}$ ma wartościowość $\text{I}$, a wapń $\text{II}$, więc wzór soli to $(\text{CH}_3\text{COO})_2\text{Ca}$:'
-    eq: '\text{CH}_3\text{COOH} + \text{Ca}(\text{OH})_2 \longrightarrow (\text{CH}_3\text{COO})_2\text{Ca} + \text{H}_2\text{O}'
-    op: 'Dobieramy $2$ cząsteczki kwasu octowego i wpisujemy $2$ przed $\text{H}_2\text{O}$'
-    why: 'Z każdej cząsteczki $\text{CH}_3\text{COOH}$ odrywa się tylko $1$ końcowy jon $\text{H}^+$, więc na $2$ grupy $\text{OH}^-$ z $\text{Ca}(\text{OH})_2$ potrzeba $2$ cząsteczek kwasu i powstają $2$ cząsteczki wody.'
-  - label: 'Krok 2 – Zbilansowane równanie'
-    eq: '2\,\text{CH}_3\text{COOH} + \text{Ca}(\text{OH})_2 \longrightarrow (\text{CH}_3\text{COO})_2\text{Ca} + 2\,\text{H}_2\text{O}'
-    note: 'Sprawdzenie bilansu: $4\ \text{C}$, $10\ \text{H}$, $6\ \text{O}$ i $1\ \text{Ca}$ po obu stronach.'
-result: 'Powstała sól to **octan wapnia** ($(\text{CH}_3\text{COO})_2\text{Ca}$).'
+  - eq: '\text{CH}_3\text{COOH} + \text{Ca}(\text{OH})_2 \longrightarrow (\text{CH}_3\text{COO})_2\text{Ca} + \text{H}_2\text{O}'
+    op: 'Dobieramy $2$ cząsteczki kwasu octowego'
+    why: 'Kwas octowy ma cztery atomy wodoru, ale jako $\text{H}^+$ odrywa się tylko jeden – ten z grupy $-\text{COOH}$. Na $2$ aniony $\text{OH}^-$ z $\text{Ca}(\text{OH})_2$ potrzeba więc $2$ cząsteczek kwasu.'
+  - eq: '2\,\text{CH}_3\text{COOH} + \text{Ca}(\text{OH})_2 \longrightarrow (\text{CH}_3\text{COO})_2\text{Ca} + \text{H}_2\text{O}'
+    op: 'Z $2$ par $\text{H}^+$ i $\text{OH}^-$ powstają $2$ cząsteczki wody'
+final: '2\,\text{CH}_3\text{COOH} + \text{Ca}(\text{OH})_2 \longrightarrow (\text{CH}_3\text{COO})_2\text{Ca} + 2\,\text{H}_2\text{O}'
+result: 'Powstała sól to **octan wapnia** ($(\text{CH}_3\text{COO})_2\text{Ca}$). Sprawdzenie bilansu: $4\ \text{C}$, $10\ \text{H}$, $6\ \text{O}$ i $1\ \text{Ca}$ po obu stronach.'
 ```
 
 ## Sprawdź się

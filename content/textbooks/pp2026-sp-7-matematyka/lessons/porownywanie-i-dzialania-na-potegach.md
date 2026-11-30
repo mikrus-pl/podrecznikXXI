@@ -105,26 +105,20 @@ Zobaczmy jeszcze jeden przykład z rodziną trójki:
 
 ```derivation
 title: 'Przykład – ułamek z rodziną trójki'
+task: '\frac{9^4 \cdot 27^{-1}}{3^3}'
+idea: 'Plan 4 kroków: $9 = 3 \cdot 3 = 3^2$ i $27 = 3 \cdot 3 \cdot 3 = 3^3$, więc wszystko zapisujemy potęgami trójki. Potem mnożymy wykładniki w nawiasach, dodajemy je w liczniku i odejmujemy przy dzieleniu.'
 steps:
-  - label: 'Krok 1 – Sprowadzamy wszystkie liczby do podstawy $3$'
-    text: 'Zamieniamy $9 = 3^2$ oraz $27 = 3^3$ i wstawiamy je w nawiasach.'
-    eq: '\frac{9^4 \cdot 27^{-1}}{3^3} = \frac{(3^2)^4 \cdot (3^3)^{-1}}{3^3}'
-    op: 'Stosujemy regułę potęgi potęgi – mnożymy wykładniki'
-    why: 'Mamy $2 \cdot 4 = 8$ oraz $3 \cdot (-1) = -3$, dzięki czemu znikają nawiasy.'
-  - label: 'Krok 2 – Pozbywamy się nawiasów'
-    eq: '\frac{3^8 \cdot 3^{-3}}{3^3}'
-    op: 'Upraszczamy licznik przez dodanie wykładników'
-    why: 'Przy mnożeniu potęg o tej samej podstawie dodajemy wykładniki: $8 + (-3) = 5$.'
-  - label: 'Krok 3 – Jedna potęga w liczniku i jedna w mianowniku'
-    eq: '\frac{3^5}{3^3}'
-    op: 'Dzielimy potęgi – odejmujemy wykładnik mianownika od wykładnika licznika'
-    why: 'Różnica wykładników wynosi $5 - 3 = 2$.'
-  - label: 'Krok 4 – Obliczamy wynik końcowy'
-    eq: '3^{5 - 3} = 3^2'
-    op: 'Obliczamy drugą potęgę trójki'
-    why: 'Mnożymy $3 \cdot 3$, aby podać wynik jako zwykłą liczbę.'
-  - eq: '3^2 = 9'
-result: 'Wartość całego ułamka wynosi dokładnie **$9$**.'
+  - eq: '\frac{9^4 \cdot 27^{-1}}{3^3} = \frac{(3^2)^4 \cdot (3^3)^{-1}}{3^3}'
+    op: 'Mnożymy wykładniki w nawiasach'
+    why: 'Potęga potęgi: $(3^2)^4$ to cztery paczki po dwie trójki, czyli $2 \cdot 4 = 8$ trójek. Tak samo $(3^3)^{-1} = 3^{3 \cdot (-1)} = 3^{-3}$.'
+  - eq: '\frac{3^8 \cdot 3^{-3}}{3^3}'
+    op: 'Dodajemy wykładniki w liczniku: $8 + (-3) = 5$'
+    why: 'W liczniku mnożymy potęgi o tej samej podstawie, więc wykładniki dodajemy. Dodać $-3$ to tyle, co odjąć $3$.'
+  - eq: '\frac{3^5}{3^3}'
+    op: 'Odejmujemy wykładnik mianownika od wykładnika licznika'
+    why: 'Trzy trójki z mianownika skracają się z trzema trójkami z licznika – zostają $5 - 3 = 2$ trójki.'
+  - eq: '3^{5 - 3} = 3^2 = 9'
+final: '\frac{9^4 \cdot 27^{-1}}{3^3} = 9'
 ```
 
 ## Umiejętność 2: Porównywanie gigantycznych potęg bez kalkulatora
@@ -134,24 +128,24 @@ Która liczba jest większa: **$2^{30}$** czy **$3^{20}$**? Obie mają po około
 ### Strategia A: Sprowadź do wspólnej podstawy
 
 ```derivation
-title: 'Przykład – porównanie $4^{15}$ oraz $8^{11}$ przez wspólną podstawę'
-intro: 'Liczby $4$ i $8$ należą do tej samej rodziny potęg dwójki ($4 = 2^2$, $8 = 2^3$).'
-steps:
-  - label: 'Krok 1 – Zamieniamy $4^{15}$ na potęgę dwójki'
-    eq: '4^{15} = (2^2)^{15}'
-    op: 'Mnożymy wykładniki ($2 \cdot 15 = 30$)'
-    why: 'Z reguły potęgi potęgi dostajemy jedną czystą potęgę dwójki.'
-  - eq: '2^{30}'
-  - label: 'Krok 2 – Zamieniamy $8^{11}$ na potęgę dwójki'
-    eq: '8^{11} = (2^3)^{11}'
-    op: 'Mnożymy wykładniki ($3 \cdot 11 = 33$)'
-    why: 'Obie liczby mają teraz tę samą podstawę $2$, więc łatwo je porównać.'
-  - eq: '2^{33}'
-    op: 'Porównujemy wykładniki przy tej samej podstawie $2 > 1$'
-    why: 'Dla podstawy większej od $1$ większy wykładnik daje większą liczbę ($30 < 33$).'
-  - label: 'Krok 3 – Porównanie potęg'
-    eq: '2^{30} < 2^{33}'
-result: 'Skoro $2^{30} < 2^{33}$, to **$4^{15} < 8^{11}$**.'
+title: 'Przykład – porównanie przez wspólną podstawę'
+idea: '$4$ i $8$ to potęgi dwójki: $4 = 2^2$, $8 = 2^3$. Zapisujemy obie liczby jako potęgi dwójki – wtedy wystarczy porównać wykładniki, czyli policzyć, ile dwójek mnożymy.'
+parts:
+  - label: 'Pierwsza liczba'
+    task: '4^{15}'
+    steps:
+      - eq: '4^{15} = (2^2)^{15}'
+        op: 'Mnożymy wykładniki: $2 \cdot 15 = 30$'
+        why: 'Potęga potęgi: $15$ paczek po dwie dwójki to $30$ dwójek pomnożonych przez siebie.'
+    final: '4^{15} = 2^{30}'
+  - label: 'Druga liczba'
+    task: '8^{11}'
+    steps:
+      - eq: '8^{11} = (2^3)^{11}'
+        op: 'Mnożymy wykładniki: $3 \cdot 11 = 33$'
+        why: 'Potęga potęgi: $11$ paczek po trzy dwójki to $33$ dwójki pomnożone przez siebie.'
+    final: '8^{11} = 2^{33}'
+result: 'Obie liczby to potęgi dwójki: $2^{30} < 2^{33}$, bo w drugiej mnożymy przez $2$ jeszcze trzy razy więcej – a każde mnożenie przez $2$ (podstawę większą od $1$) powiększa liczbę. Zatem **$4^{15} < 8^{11}$**.'
 ```
 
 ### Strategia B: Sprowadź do wspólnego wykładnika!
@@ -159,24 +153,24 @@ result: 'Skoro $2^{30} < 2^{33}$, to **$4^{15} < 8^{11}$**.'
 Wróćmy do zagadki **$2^{30}$ kontra $3^{20}$**. Liczb $2$ i $3$ NIE da się zapisać jako potęg jednej liczby naturalnej. Ale spójrz na ich wykładniki: **$30$ i $20$** mają wspólny dzielnik **$10$**! Wykorzystajmy regułę potęgi potęgi **w odwrotną stronę**:
 
 ```derivation
-title: 'Przykład – porównanie $2^{30}$ oraz $3^{20}$ przez wspólny wykładnik'
-intro: 'Rozbijamy wykładniki $30 = 3 \cdot 10$ oraz $20 = 2 \cdot 10$, aby wyciągnąć wspólny wykładnik $10$ na zewnątrz nawiasu.'
-steps:
-  - label: 'Krok 1 – Zapisujemy $2^{30}$ z wykładnikiem $10$'
-    eq: '2^{30} = (2^3)^{10}'
-    op: 'Obliczamy potęgę wewnątrz nawiasu ($2^3 = 8$)'
-    why: 'Dzięki temu mamy prostą podstawę przy wykładniku $10$.'
-  - eq: '8^{10}'
-  - label: 'Krok 2 – Zapisujemy $3^{20}$ z wykładnikiem $10$'
-    eq: '3^{20} = (3^2)^{10}'
-    op: 'Obliczamy potęgę wewnątrz nawiasu ($3^2 = 9$)'
-    why: 'Obie potęgi mają teraz ten sam wykładnik $10$, więc wystarczy porównać ich podstawy.'
-  - eq: '9^{10}'
-    op: 'Porównujemy podstawy $8$ i $9$'
-    why: 'Ponieważ $8 < 9$, przy tym samym dodatnim wykładniku $10$ mniejsza podstawa daje mniejszą liczbę.'
-  - label: 'Krok 3 – Porównanie potęg'
-    eq: '8^{10} < 9^{10}'
-result: 'Zatem **$2^{30} < 3^{20}$** – bez ani jednego użycia kalkulatora!'
+title: 'Przykład – porównanie przez wspólny wykładnik'
+idea: 'Liczb $2$ i $3$ nie zapiszemy jako potęg jednej podstawy, ale wykładniki $30 = 3 \cdot 10$ i $20 = 2 \cdot 10$ dzielą się przez $10$. Regułą potęgi potęgi czytaną w drugą stronę układamy obie liczby w $10$ jednakowych paczek – i porównujemy same paczki.'
+parts:
+  - label: 'Pierwsza liczba'
+    task: '2^{30}'
+    steps:
+      - eq: '2^{30} = (2^3)^{10}'
+        op: 'Liczymy jedną paczkę: $2^3 = 8$'
+        why: '$30 = 3 \cdot 10$, więc $30$ dwójek układamy w $10$ paczek po $3$ dwójki. Jedna paczka to $2^3$.'
+    final: '2^{30} = 8^{10}'
+  - label: 'Druga liczba'
+    task: '3^{20}'
+    steps:
+      - eq: '3^{20} = (3^2)^{10}'
+        op: 'Liczymy jedną paczkę: $3^2 = 9$'
+        why: '$20 = 2 \cdot 10$, więc $20$ trójek układamy w $10$ paczek po $2$ trójki. Jedna paczka to $3^2$.'
+    final: '3^{20} = 9^{10}'
+result: 'Obie liczby to $10$ paczek pomnożonych przez siebie: $8^{10} < 9^{10}$, bo każda paczka po lewej ($8$) jest mniejsza od paczki po prawej ($9$). Zatem **$2^{30} < 3^{20}$** – bez ani jednego użycia kalkulatora!'
 ```
 
 ```scene
@@ -225,20 +219,24 @@ parts:
 Sprawdźmy ten trik na kolejnej parze: **$5^{20}$ kontra $2^{50}$**.
 
 ```derivation
-title: 'Przykład – porównanie $5^{20}$ oraz $2^{50}$'
-intro: 'Wspólnym dzielnikiem wykładników $20$ i $50$ jest ponownie $10$.'
-steps:
-  - label: 'Krok 1 – Sprowadzamy $5^{20}$ do wykładnika $10$'
-    eq: '5^{20} = (5^2)^{10}'
-    op: 'Obliczamy $5^2 = 25$ wewnątrz nawiasu'
-    why: 'Otrzymujemy pierwszą liczbę zapisaną jako dziesiątą potęgę.'
-  - eq: '25^{10}'
-  - label: 'Krok 2 – Sprowadzamy $2^{50}$ do wykładnika $10$'
-    eq: '2^{50} = (2^5)^{10}'
-    op: 'Obliczamy $2^5 = 32$ wewnątrz nawiasu'
-    why: 'Teraz obie potęgi mają wykładnik $10$, więc porównujemy $25$ i $32$.'
-  - eq: '32^{10}'
-result: 'Ponieważ $32 > 25$, mamy $32^{10} > 25^{10}$, czyli **$2^{50} > 5^{20}$**!'
+title: 'Przykład – druga para, ten sam sposób'
+idea: 'Wykładniki $20$ i $50$ znów dzielą się przez $10$. Układamy obie liczby w $10$ jednakowych paczek i porównujemy paczki.'
+parts:
+  - label: 'Pierwsza liczba'
+    task: '5^{20}'
+    steps:
+      - eq: '5^{20} = (5^2)^{10}'
+        op: 'Liczymy jedną paczkę: $5^2 = 25$'
+        why: '$20 = 2 \cdot 10$, więc $20$ piątek układamy w $10$ paczek po dwie piątki.'
+    final: '5^{20} = 25^{10}'
+  - label: 'Druga liczba'
+    task: '2^{50}'
+    steps:
+      - eq: '2^{50} = (2^5)^{10}'
+        op: 'Liczymy jedną paczkę: $2^5 = 32$'
+        why: '$50 = 5 \cdot 10$, więc $50$ dwójek układamy w $10$ paczek po pięć dwójek.'
+    final: '2^{50} = 32^{10}'
+result: 'Ponieważ $32 > 25$, mamy $32^{10} > 25^{10}$ – każda z dziesięciu paczek po prawej jest większa. Czyli **$2^{50} > 5^{20}$**!'
 ```
 
 ```callout
@@ -255,18 +253,20 @@ Jak pomnożyć albo podzielić dwie liczby w notacji wykładniczej? Rozbij rachu
 
 ```derivation
 title: 'Mnożenie w notacji wykładniczej z poprawką wyniku'
+task: '(4 \cdot 10^5) \cdot (3 \cdot 10^4)'
+idea: 'Osobno mnożymy liczby z przodu, osobno potęgi dziesiątki – wolno, bo w iloczynie kolejność i grupowanie czynników nie zmieniają wyniku. Na końcu poprawiamy zapis, jeśli liczba z przodu wyjdzie poza przedział $1 \le a < 10$.'
 steps:
-  - label: 'Krok 1 – Grupujemy liczby z przodu i potęgi dziesiątki'
-    eq: '(4 \cdot 10^5) \cdot (3 \cdot 10^4) = (4 \cdot 3) \cdot (10^5 \cdot 10^4)'
-    op: 'Mnożymy $4 \cdot 3 = 12$ oraz dodajemy wykładniki dziesiątki ($5 + 4 = 9$)'
-    why: 'Dzięki przemienności i łączności mnożenia możemy policzyć oba kawałki osobno.'
-  - label: 'Krok 2 – Otrzymujemy wynik pośredni'
-    eq: '12 \cdot 10^9'
-    op: 'Przesuwamy przecinek o jedno miejsce w lewo ($12 \to 1{,}2$) i zwiększamy wykładnik o $1$'
-    why: 'Liczba $12$ jest za duża (w notacji musi być $1 \le a < 10$), więc dzielimy ją przez $10$ i rekompensujemy to mnożeniem potęgi przez $10$.'
-  - label: 'Krok 3 – Poprawna notacja wykładnicza'
-    eq: '1{,}2 \cdot 10^{10}'
-result: 'Iloczyn w poprawnej notacji wykładniczej wynosi **$1{,}2 \cdot 10^{10}$**.'
+  - eq: '(4 \cdot 10^5) \cdot (3 \cdot 10^4) = (4 \cdot 3) \cdot (10^5 \cdot 10^4)'
+    op: 'Mnożymy $4 \cdot 3 = 12$ i dodajemy wykładniki dziesiątki'
+    why: 'Przy mnożeniu potęg o tej samej podstawie dodajemy wykładniki: pięć dziesiątek i jeszcze cztery to razem $5 + 4 = 9$ dziesiątek.'
+  - eq: '12 \cdot 10^9'
+    op: 'Zamieniamy $12$ na $1{,}2 \cdot 10$'
+    why: 'W notacji wykładniczej liczba z przodu musi spełniać $1 \le a < 10$, a $12$ jest za duże. Ale $12 = 1{,}2 \cdot 10$ – tę jedną dziesiątkę dołączymy do potęgi.'
+  - eq: '1{,}2 \cdot 10 \cdot 10^9'
+    op: 'Dołączamy dziesiątkę do potęgi'
+    why: '$10 = 10^1$, więc $10^1 \cdot 10^9 = 10^{1 + 9} = 10^{10}$ – wykładnik rośnie o $1$.'
+  - eq: '1{,}2 \cdot 10^{10}'
+final: '(4 \cdot 10^5) \cdot (3 \cdot 10^4) = 1{,}2 \cdot 10^{10}'
 ```
 
 ```scene
@@ -326,17 +326,23 @@ Odległość Ziemi od Słońca wynosi około $1{,}5 \cdot 10^8\ \text{km}$, a ś
 
 ```derivation
 title: 'Czas lotu światła ze Słońca na Ziemię'
+task: 't = \frac{s}{v}'
+idea: 'Czas to droga podzielona przez prędkość. Osobno dzielimy liczby z przodu, osobno potęgi dziesiątki (odejmując wykładniki), a na końcu poprawiamy zapis.'
 steps:
-  - label: 'Krok 1 – Rozdzielamy liczby z przodu i potęgi dziesiątki'
-    eq: 't = \frac{1{,}5 \cdot 10^8}{3 \cdot 10^5} = \frac{1{,}5}{3} \cdot \frac{10^8}{10^5}'
-    op: 'Dzielimy $1{,}5 : 3 = 0{,}5$ oraz odejmujemy wykładniki dziesiątki ($8 - 5 = 3$)'
-    why: 'Każdą część ułamka liczymy oddzielnie, korzystając z prawa dzielenia potęg.'
-  - label: 'Krok 2 – Wynik pośredni'
-    eq: 't = 0{,}5 \cdot 10^3'
-    op: 'Powiększamy czynnik $10$ razy ($0{,}5 \to 5$) i zmniejszamy wykładnik o $1$'
-    why: 'Czynnik $0{,}5$ jest mniejszy od $1$, więc poprawiamy zapis do notacji wykładniczej.'
-  - label: 'Krok 3 – Poprawna notacja i wynik w sekundach'
-    eq: 't = 5 \cdot 10^2\ \text{s} = 500\ \text{s}'
+  - eq: 't = \frac{1{,}5 \cdot 10^8\ \text{km}}{3 \cdot 10^5\ \text{km/s}}'
+    op: 'Skracamy kilometry – zostają sekundy'
+    why: 'Prędkość $3 \cdot 10^5\ \text{km/s}$ mówi, ile kilometrów światło przebywa w każdej sekundzie. Dzieląc całą drogę przez tę liczbę, dowiadujemy się, ile takich sekund potrzeba.'
+  - eq: 't = \frac{1{,}5 \cdot 10^8}{3 \cdot 10^5}\ \text{s}'
+    op: 'Rozdzielamy na dwa ułamki'
+    why: 'Ułamek, w którym licznik i mianownik są iloczynami, można rozdzielić na dwa ułamki – tak jak $\frac{6 \cdot 10}{2 \cdot 5} = \frac{6}{2} \cdot \frac{10}{5}$.'
+  - eq: 't = \frac{1{,}5}{3} \cdot \frac{10^8}{10^5}\ \text{s}'
+    op: 'Dzielimy $1{,}5 : 3 = 0{,}5$ i odejmujemy wykładniki dziesiątki'
+    why: 'Przy dzieleniu potęg o tej samej podstawie odejmujemy wykładniki: z ośmiu dziesiątek pięć się skraca, zostają $8 - 5 = 3$.'
+  - eq: 't = 0{,}5 \cdot 10^3\ \text{s}'
+    op: 'Przesuwamy przecinek: $0{,}5 \to 5$, wykładnik $3 \to 2$'
+    why: 'Liczba z przodu musi spełniać $1 \le a < 10$, a $0{,}5$ jest mniejsze od $1$. Powiększamy ją $10$ razy, a potęgę dziesiątki $10$ razy zmniejszamy – iloczyn się nie zmienia.'
+  - eq: 't = 5 \cdot 10^2\ \text{s} = 500\ \text{s}'
+final: 't = 500\ \text{s}'
 result: 'Światło leci około **$500\ \text{s}$**, czyli **$8$ minut i $20$ sekund** – patrząc w stronę Słońca (oczywiście nigdy bezpośrednio!), widzimy je takim, jakie było ponad $8$ minut temu!'
 ```
 
@@ -346,17 +352,20 @@ Grubość włosa to ok. $8 \cdot 10^{-5}\ \text{m}$, a średnica wirusa grypy to
 
 ```derivation
 title: 'Ile wirusów mieści się na szerokości włosa?'
+task: '\frac{8 \cdot 10^{-5}\ \text{m}}{1 \cdot 10^{-7}\ \text{m}}'
+idea: 'Pytamy, ile razy średnica wirusa mieści się w grubości włosa – to dzielenie. Metry się skracają, więc wynik to sama liczba. Osobno dzielimy liczby z przodu, osobno potęgi dziesiątki.'
 steps:
-  - label: 'Krok 1 – Dzielimy osobno liczby z przodu i potęgi dziesiątki'
-    eq: '\frac{8 \cdot 10^{-5}}{1 \cdot 10^{-7}} = \frac{8}{1} \cdot 10^{-5 - (-7)}'
-    op: 'Zamieniamy odejmowanie liczby ujemnej na dodawanie'
-    why: 'Dwa minusy obok siebie dają plus: $-(-7) = +7$.'
-  - label: 'Krok 2 – Upraszczamy wykładnik'
-    eq: '8 \cdot 10^{-5 + 7}'
-    op: 'Dodajemy $-5 + 7 = 2$ i zapisujemy wynik jako zwykłą liczbę'
-    why: 'Wykładnik $2$ oznacza mnożenie przez $100$.'
-  - label: 'Krok 3 – Wynik końcowy'
-    eq: '8 \cdot 10^2 = 800'
+  - eq: '\frac{8 \cdot 10^{-5}}{1 \cdot 10^{-7}} = \frac{8}{1} \cdot \frac{10^{-5}}{10^{-7}}'
+    op: 'Odejmujemy wykładniki dziesiątki – z nawiasem'
+    why: 'Przy dzieleniu potęg o tej samej podstawie odejmujemy wykładnik mianownika – cały, razem z minusem, dlatego w nawiasie.'
+  - eq: '8 \cdot 10^{-5 - (-7)}'
+    op: 'Zamieniamy dwa minusy obok siebie na plus'
+    why: 'Odjęcie liczby ujemnej to dodanie liczby do niej przeciwnej: $-(-7) = +7$.'
+  - eq: '8 \cdot 10^{-5 + 7} = 8 \cdot 10^2'
+    op: 'Zapisujemy wynik jako zwykłą liczbę'
+    why: 'Wykładnik $2$ oznacza mnożenie przez $10 \cdot 10 = 100$.'
+  - eq: '8 \cdot 10^2 = 800'
+final: '\frac{8 \cdot 10^{-5}\ \text{m}}{1 \cdot 10^{-7}\ \text{m}} = 800'
 result: 'Na grubości jednego cienkiego włosa zmieści się obok siebie aż **$800$ wirusów**!'
 ```
 
@@ -366,46 +375,43 @@ result: 'Na grubości jednego cienkiego włosa zmieści się obok siebie aż **$
 title: 'Zadanie 1: Ułamek z rodziną piątki'
 prompt: 'Sprowadź wszystkie potęgi do podstawy $5$ i oblicz wartość ułamka $\frac{25^3 \cdot 5^{-4}}{125}$.'
 hint: 'Zamień $25$ na $5^2$ oraz $125$ na $5^3$. Potem zastosuj plan 4 kroków.'
+idea: 'Plan 4 kroków: $25 = 5^2$ i $125 = 5^3$, więc wszystko zapisujemy potęgami piątki. Potem mnożymy wykładniki w nawiasie, dodajemy je w liczniku i odejmujemy przy dzieleniu.'
 steps:
-  - label: 'Krok 1 – Zamieniamy wszystkie liczby na potęgi piątki'
-    text: 'Wiemy, że $25 = 5^2$ oraz $125 = 5^3$. Wstawiamy je w nawiasach.'
-    eq: '\frac{25^3 \cdot 5^{-4}}{125} = \frac{(5^2)^3 \cdot 5^{-4}}{5^3}'
-    op: 'Stosujemy regułę potęgi potęgi: $(5^2)^3 = 5^{2 \cdot 3} = 5^6$'
-    why: 'Po wymnożeniu wykładników wszystkie trzy potęgi mają już czystą podstawę $5$.'
-  - label: 'Krok 2 – Uproszczenie potęgi w liczniku'
-    eq: '\frac{5^6 \cdot 5^{-4}}{5^3}'
-    op: 'Dodajemy wykładniki w liczniku ($6 + (-4) = 2$)'
-    why: 'Mnożenie potęg o tej samej podstawie zastępujemy jedną potęgą.'
-  - label: 'Krok 3 – Ułamek z jedną potęgą na górze i na dole'
-    eq: '\frac{5^2}{5^3}'
-    op: 'Odejmujemy wykładnik mianownika od wykładnika licznika ($2 - 3 = -1$)'
-    why: 'Przy dzieleniu potęg o tej samej podstawie wykładniki odejmujemy.'
-  - label: 'Krok 4 – Wykładnik ujemny zamieniamy na ułamek'
-    eq: '5^{-1} = \frac{1}{5}'
+  - eq: '\frac{25^3 \cdot 5^{-4}}{125} = \frac{(5^2)^3 \cdot 5^{-4}}{5^3}'
+    op: 'Mnożymy wykładniki w nawiasie: $(5^2)^3 = 5^6$'
+    why: 'Potęga potęgi: trzy paczki po dwie piątki to $2 \cdot 3 = 6$ piątek.'
+  - eq: '\frac{5^6 \cdot 5^{-4}}{5^3}'
+    op: 'Dodajemy wykładniki w liczniku: $6 + (-4) = 2$'
+    why: 'W liczniku mnożymy potęgi o tej samej podstawie, więc wykładniki dodajemy. Dodać $-4$ to tyle, co odjąć $4$.'
+  - eq: '\frac{5^2}{5^3}'
+    op: 'Odejmujemy wykładniki: $2 - 3 = -1$'
+    why: 'Dwie piątki z licznika skracają się z dwiema z mianownika – w mianowniku zostaje jedna piątka, czyli $\frac{1}{5}$.'
+  - eq: '5^{2 - 3} = 5^{-1} = \frac{1}{5}'
     note: 'W postaci dziesiętnej $\frac{1}{5} = 0{,}2$.'
-result: 'Wartość ułamka wynosi **$\frac{1}{5}$** (czyli **$0{,}2$**).'
+final: '\frac{25^3 \cdot 5^{-4}}{125} = \frac{1}{5} = 0{,}2'
 ```
 
 ```reveal
 title: 'Zadanie 2: Pojedynek gigantów'
 prompt: 'Która liczba jest większa: $3^{40}$ czy $4^{30}$? Uzasadnij bez użycia kalkulatora.'
 hint: 'Podstawy $3$ i $4$ pochodzą z różnych rodzin, ale wykładniki $40$ i $30$ dzielą się przez $10$. Sprowadź obie liczby do wspólnego wykładnika $10$!'
-steps:
-  - label: 'Krok 1 – Zapisujemy $3^{40}$ z wykładnikiem $10$'
-    eq: '3^{40} = (3^4)^{10}'
-    op: 'Obliczamy $3^4 = 81$ wewnątrz nawiasu'
-    why: 'Rozbiliśmy wykładnik $40 = 4 \cdot 10$, aby uzyskać wspólną dziesiątą potęgę.'
-  - eq: '81^{10}'
-  - label: 'Krok 2 – Zapisujemy $4^{30}$ z wykładnikiem $10$'
-    eq: '4^{30} = (4^3)^{10}'
-    op: 'Obliczamy $4^3 = 64$ wewnątrz nawiasu'
-    why: 'Teraz obie potęgi mają ten sam wykładnik $10$, więc porównamy same podstawy.'
-  - eq: '64^{10}'
-    op: 'Porównujemy podstawy $81$ i $64$'
-    why: 'Ponieważ $81 > 64$, pierwsza potęga jest większa.'
-  - label: 'Krok 3 – Porównanie potęg'
-    eq: '81^{10} > 64^{10}'
-result: 'Większa jest liczba **$3^{40}$**, ponieważ $3^{40} > 4^{30}$.'
+idea: '$3$ i $4$ nie są potęgami jednej liczby, ale wykładniki $40$ i $30$ dzielą się przez $10$. Układamy obie liczby w $10$ jednakowych paczek i porównujemy paczki.'
+parts:
+  - label: 'Pierwsza liczba'
+    task: '3^{40}'
+    steps:
+      - eq: '3^{40} = (3^4)^{10}'
+        op: 'Liczymy jedną paczkę: $3^4 = 81$'
+        why: '$40 = 4 \cdot 10$, więc $40$ trójek układamy w $10$ paczek po cztery trójki.'
+    final: '3^{40} = 81^{10}'
+  - label: 'Druga liczba'
+    task: '4^{30}'
+    steps:
+      - eq: '4^{30} = (4^3)^{10}'
+        op: 'Liczymy jedną paczkę: $4^3 = 64$'
+        why: '$30 = 3 \cdot 10$, więc $30$ czwórek układamy w $10$ paczek po trzy czwórki.'
+    final: '4^{30} = 64^{10}'
+result: 'Obie liczby to $10$ paczek pomnożonych przez siebie, a paczka $81$ jest większa od $64$: $81^{10} > 64^{10}$. Większa jest liczba **$3^{40}$**, ponieważ $3^{40} > 4^{30}$.'
 ```
 
 ## Sprawdź się

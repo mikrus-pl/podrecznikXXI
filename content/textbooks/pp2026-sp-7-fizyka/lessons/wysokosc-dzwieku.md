@@ -291,19 +291,29 @@ answer: '**(1) Dmuchanie (drga powietrze):** od najniższego do najwyższego to 
 title: Zadanie 3 – czy człowiek to usłyszy?
 prompt: 'Źródło I wykonuje $50$ drgań w czasie $5\ \text{s}$. Źródło II (kamerton) wykonuje $220$ drgań w czasie $0{,}5\ \text{s}$. Oblicz częstotliwości obu źródeł i sprawdź, które z nich usłyszy człowiek.'
 hint: 'Oblicz częstotliwość ze wzoru $f = \frac{N}{t}$ i porównaj wynik z zakresem słyszalności człowieka ($20\text{–}20\ 000\ \text{Hz}$).'
-steps:
-  - label: 'Krok 1 – Wzór na częstotliwość drgań'
-    eq: 'f = \frac{N}{t}'
-    op: 'Podstawiamy dane dla Źródła I ($N_1 = 50$, $t_1 = 5\ \text{s}$)'
-    why: 'Częstotliwość mówi, ile pełnych drgań wykonuje źródło w ciągu jednej sekundy – dzięki niej sprawdzimy, czy dźwięk mieści się w zakresie słyszalności człowieka ($20\text{–}20\ 000\ \text{Hz}$).'
-  - label: 'Krok 2 – Częstotliwość Źródła I'
-    eq: 'f_1 = \frac{50}{5\ \text{s}} = 10\ \text{Hz}'
-    note: 'Ponieważ $10\ \text{Hz} < 20\ \text{Hz}$, to **infradźwięk** – człowiek go nie usłyszy.'
-    op: 'Podstawiamy dane dla Źródła II ($N_2 = 220$, $t_2 = 0{,}5\ \text{s}$)'
-    why: 'Skoro kamerton wykonuje $220$ drgań w pół sekundy, to dzielenie przez $0{,}5\ \text{s}$ (czyli pomnożenie przez $2$) da liczbę drgań w całej sekundzie.'
-  - label: 'Krok 3 – Częstotliwość Źródła II (kamertonu)'
-    eq: 'f_2 = \frac{220}{0{,}5\ \text{s}} = 440\ \text{Hz}'
-    note: 'Wynik mieści się w zakresie $20\text{–}20\ 000\ \text{Hz}$ – to wzorcowy, wyraźnie słyszalny dźwięk $a^1$.'
+intro: 'Dane: źródło I – $N_1 = 50$ drgań w czasie $t_1 = 5\ \text{s}$; źródło II (kamerton) – $N_2 = 220$ drgań w czasie $t_2 = 0{,}5\ \text{s}$; człowiek słyszy dźwięki od $20\ \text{Hz}$ do $20\ 000\ \text{Hz}$. Szukane: częstotliwości $f_1$ i $f_2$ oraz to, które źródło usłyszy człowiek.'
+idea: 'Częstotliwość mówi, ile pełnych drgań źródło wykonuje **w ciągu jednej sekundy**: liczbę drgań dzielimy przez czas, $f = \frac{N}{t}$. Wynik porównujemy z zakresem słyszalności człowieka.'
+parts:
+  - label: 'a) Źródło I'
+    task: 'f_1 = \frac{N_1}{t_1}'
+    steps:
+      - eq: 'f_1 = \frac{50}{5\ \text{s}}'
+        op: 'Dzielimy $50$ przez $5$'
+        why: '$50$ drgań rozłożonych równo na $5$ sekund to po $10$ drgań w każdej sekundzie. „Drgania na sekundę” to herce: $\frac{1}{\text{s}} = \text{Hz}$.'
+      - eq: 'f_1 = 10\ \text{Hz}'
+        op: 'Porównujemy z dolną granicą słyszalności'
+        why: 'Człowiek słyszy dopiero od $20\ \text{Hz}$. Wolniejsze drgania to **infradźwięki** – ucho ich nie odbiera.'
+    final: 'f_1 = 10\ \text{Hz} < 20\ \text{Hz}'
+  - label: 'b) Źródło II (kamerton)'
+    task: 'f_2 = \frac{N_2}{t_2}'
+    steps:
+      - eq: 'f_2 = \frac{220}{0{,}5\ \text{s}}'
+        op: 'Dzielimy przez $0{,}5$, czyli mnożymy przez $2$'
+        why: 'Pół sekundy to połowa sekundy. W całej sekundzie kamerton zdąży wykonać dwa razy tyle drgań co w pół sekundy: $2 \cdot 220 = 440$.'
+      - eq: 'f_2 = 440\ \text{Hz}'
+        op: 'Porównujemy z zakresem słyszalności'
+        why: '$440\ \text{Hz}$ leży między $20\ \text{Hz}$ a $20\ 000\ \text{Hz}$, więc ucho odbiera ten dźwięk – to wzorcowy, wyraźnie słyszalny dźwięk $a^1$.'
+    final: '20\ \text{Hz} < f_2 = 440\ \text{Hz} < 20\ 000\ \text{Hz}'
 result: 'Źródło I ma częstotliwość $f_1 = 10\ \text{Hz}$ (infradźwięk – człowiek go **nie usłyszy**). Źródło II ma częstotliwość $f_2 = 440\ \text{Hz}$, więc człowiek **usłyszy** wyraźny dźwięk (wzorcowe $a^1$).'
 ```
 

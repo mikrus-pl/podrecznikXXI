@@ -83,25 +83,21 @@ parts:
 
 ```derivation
 title: 'Przykład 1 (z nadmiarem substratu) – spalanie magnezu w tlenie'
-intro: 'W tlenku magnezu ($\text{MgO}$) stosunek masowy wynosi $m_{\text{Mg}} : m_{\text{O}} = 3 : 2$. Do reakcji użyto $12\ \text{g}$ magnezu i $10\ \text{g}$ tlenu. Obliczamy masę powstałego tlenku magnezu i sprawdzamy, czy któryś substrat pozostał w nadmiarze.'
+intro: 'Dane: w tlenku magnezu ($\text{MgO}$) $m_{\text{Mg}} : m_{\text{O}} = 3 : 2$; do reakcji użyto $12\ \text{g}$ magnezu i $10\ \text{g}$ tlenu. Szukane: masa tlenku magnezu i masa substratu, który został w nadmiarze.'
+idea: 'W tlenku magnezu na każdy atom magnezu ($24\ \text{u}$) przypada jeden atom tlenu ($16\ \text{u}$), a $24 : 16 = 3 : 2$ – dlatego magnez i tlen łączą się zawsze w tym samym stosunku mas, jak rama z dwoma kołami w rowerze. Najpierw liczymy, ile tlenu „zabierze” cały magnez; tlen ponad tę ilość nie ma z czym się połączyć i zostaje. Do masy produktu dodajemy tylko to, co przereagowało.'
 steps:
-  - label: 'Krok 1 – Ile porcji po $3\ \text{g}$ magnezu mamy w próbce?'
-    text: 'Według stosunku $3 : 2$ na każde $3\ \text{g}$ magnezu przypadają $2\ \text{g}$ tlenu. Dzielimy masę magnezu na porcje po $3\ \text{g}$:'
-    eq: '12\ \text{g} : 3\ \text{g} = 4'
-    op: 'Mnożymy liczbę porcji ($4$) przez $2\ \text{g}$ tlenu'
-    why: 'Każda z czterech porcji magnezu potrzebuje dokładnie $2\ \text{g}$ tlenu.'
-  - label: 'Krok 2 – Ile tlenu potrzebuje cały magnez?'
-    eq: 'm_{\text{O, potrzebne}} = 4 \cdot 2\ \text{g} = 8\ \text{g}'
-    op: 'Porównujemy zapotrzebowanie ($8\ \text{g}$) z dostępną masą tlenu ($10\ \text{g}$)'
-    why: 'W naczyniu jest więcej tlenu, niż potrzeba – tlen jest w nadmiarze. Odejmujemy, aby obliczyć, ile tlenu zostanie.'
-  - label: 'Krok 3 – Masa tlenu w nadmiarze'
-    eq: 'm_{\text{O, nadmiar}} = 10\ \text{g} - 8\ \text{g} = 2\ \text{g}'
-    op: 'Dodajemy wyłącznie przereagowane masy ($12\ \text{g}$ magnezu i $8\ \text{g}$ tlenu)'
-    why: 'Nieprzereagowana nadwyżka tlenu ($2\ \text{g}$) nie wchodzi w skład tlenku magnezu – zostaje obok niego.'
-  - label: 'Krok 4 – Masa powstałego tlenku magnezu'
-    eq: 'm_{\text{MgO}} = 12\ \text{g} + 8\ \text{g} = 20\ \text{g}'
-    note: 'Sprawdzenie prawa zachowania masy: przed reakcją $12\ \text{g} + 10\ \text{g} = 22\ \text{g}$; po reakcji $20\ \text{g} + 2\ \text{g} = 22\ \text{g}$.'
-result: 'Powstanie **$20\ \text{g}$ tlenku magnezu**, a **$2\ \text{g}$ tlenu** pozostaną w nadmiarze.'
+  - eq: '12\ \text{g} : 3\ \text{g} = 4'
+    op: 'Mnożymy liczbę porcji magnezu przez $2\ \text{g}$ tlenu'
+    why: 'Stosunek $3 : 2$ znaczy: na każde $3\ \text{g}$ magnezu przypadają $2\ \text{g}$ tlenu. W $12\ \text{g}$ magnezu są $4$ takie porcje i każda zwiąże $2\ \text{g}$ tlenu.'
+  - eq: 'm_{\text{O, potrzebne}} = 4 \cdot 2\ \text{g} = 8\ \text{g}'
+    op: 'Porównujemy z tlenem w naczyniu ($10\ \text{g}$)'
+    why: 'Tlenu jest więcej, niż magnez może związać – tlen jest w nadmiarze. Nadwyżka nie ma już z czym przereagować i zostaje w naczyniu.'
+  - eq: 'm_{\text{O, nadmiar}} = 10\ \text{g} - 8\ \text{g} = 2\ \text{g}'
+    op: 'Dodajemy tylko masy, które przereagowały'
+    why: 'Do tlenku magnezu weszło całe $12\ \text{g}$ magnezu, ale tylko $8\ \text{g}$ tlenu. Atomy nie znikają, więc produkt waży tyle, co przereagowane substraty razem.'
+  - eq: 'm_{\text{MgO}} = 12\ \text{g} + 8\ \text{g}'
+final: 'm_{\text{MgO}} = 20\ \text{g}'
+result: 'Powstanie **$20\ \text{g}$ tlenku magnezu**, a **$2\ \text{g}$ tlenu** zostanie w nadmiarze. Sprawdzenie prawa zachowania masy: przed reakcją $12\ \text{g} + 10\ \text{g} = 22\ \text{g}$, po reakcji $20\ \text{g} + 2\ \text{g} = 22\ \text{g}$.'
 ```
 
 ```callout
@@ -138,23 +134,18 @@ A jeśli w reakcji biorą udział dwa substraty i powstają dwa produkty? Zasada
 
 ```derivation
 title: 'Przykład 2 – Dwa substraty i dwa produkty'
-intro: 'Tlenek miedzi(II) reaguje z wodorem według równania $\text{CuO} + \text{H}_2 \xrightarrow{T} \text{Cu} + \text{H}_2\text{O}$. Z $40\ \text{g}$ tlenku miedzi(II) otrzymano $32\ \text{g}$ czystej miedzi i $9\ \text{g}$ pary wodnej. Obliczamy masę wodoru użytego w tej reakcji.'
+intro: 'Dane: $\text{CuO} + \text{H}_2 \xrightarrow{T} \text{Cu} + \text{H}_2\text{O}$; $m_{\text{CuO}} = 40\ \text{g}$, otrzymano $m_{\text{Cu}} = 32\ \text{g}$ i $m_{\text{H}_2\text{O}} = 9\ \text{g}$. Szukane: masa zużytego wodoru $m_{\text{H}_2}$.'
+task: 'm_{\text{CuO}} + m_{\text{H}_2} = m_{\text{Cu}} + m_{\text{H}_2\text{O}}'
+idea: 'Prawo zachowania masy: w reakcji atomy nie znikają i nie powstają z niczego – tylko zmieniają partnerów (tlen przechodzi od miedzi do wodoru). Dlatego substraty razem ważą tyle samo, co produkty razem. Podstawiamy znane masy i rozwiązujemy równanie z jedną niewiadomą.'
 steps:
-  - label: 'Krok 1 – Bilans mas z prawa zachowania masy'
-    eq: 'm_{\text{CuO}} + m_{\text{H}_2} = m_{\text{Cu}} + m_{\text{H}_2\text{O}}'
-    op: 'Podstawiamy znane masy z treści zadania'
-    why: 'Znamy masę $\text{CuO}$ ($40\ \text{g}$) oraz masy obu produktów ($32\ \text{g}$ i $9\ \text{g}$), a szukamy $m_{\text{H}_2}$.'
-  - label: 'Krok 2 – Podstawienie danych'
-    eq: '40\ \text{g} + m_{\text{H}_2} = 32\ \text{g} + 9\ \text{g}'
-    op: 'Dodajemy masy produktów po prawej stronie'
-    why: 'Wyznaczamy łączną masę produktów, która musi być równa łącznej masie substratów.'
-  - label: 'Krok 3 – Łączna masa produktów'
-    eq: '40\ \text{g} + m_{\text{H}_2} = 41\ \text{g}'
-    op: 'Odejmujemy $40\ \text{g}$ od obu stron równania'
-    why: 'Zostawiamy szukane $m_{\text{H}_2}$ samo po lewej stronie.'
-  - label: 'Krok 4 – Masa zużytego wodoru'
-    eq: 'm_{\text{H}_2} = 41\ \text{g} - 40\ \text{g} = 1\ \text{g}'
-result: 'W reakcji zużyto dokładnie **$1\ \text{g}$ wodoru** (obie strony równania ważą po $41\ \text{g}$).'
+  - eq: '40\ \text{g} + m_{\text{H}_2} = 32\ \text{g} + 9\ \text{g}'
+    op: 'Dodajemy masy produktów'
+  - eq: '40\ \text{g} + m_{\text{H}_2} = 41\ \text{g}'
+    op: 'Odejmujemy $40\ \text{g}$ od obu stron'
+    why: 'Jak na wadze szalkowej: zdjęcie $40\ \text{g}$ z obu szalek nie psuje równowagi, a po lewej zostaje samo $m_{\text{H}_2}$.'
+  - eq: 'm_{\text{H}_2} = 41\ \text{g} - 40\ \text{g}'
+final: 'm_{\text{H}_2} = 1\ \text{g}'
+result: 'W reakcji zużyto **$1\ \text{g}$ wodoru** – obie strony równania ważą po $41\ \text{g}$.'
 ```
 
 ## Typ 3 – Skład procentowy związku chemicznego
@@ -171,22 +162,25 @@ Skład procentowy można obliczyć na dwa sposoby – z **mas w próbce** albo z
 
 ```derivation
 title: 'Przykład – Skład procentowy tlenku miedzi(II) z mas w próbce'
-intro: 'W próbce tlenku miedzi(II) ($\text{CuO}$) o masie $20\ \text{g}$ znajduje się $16\ \text{g}$ miedzi i $4\ \text{g}$ tlenu.'
-steps:
-  - label: 'Krok 1 – Zawartość procentowa miedzi'
-    eq: '\%\,\text{Cu} = \frac{16\ \text{g}}{20\ \text{g}} \cdot 100\%'
-    op: 'Skracamy gramy i obliczamy wynik'
-    why: 'Po skróceniu przez $4$ ułamek daje $\frac{4}{5}$ (czyli $0{,}8$), a pomnożenie przez $100\%$ daje $80\%$.'
-  - eq: '\%\,\text{Cu} = 80\%'
-    op: 'Analogicznie obliczamy zawartość procentową tlenu'
-    why: 'Dzielimy masę tlenu ($4\ \text{g}$) przez masę całej próbki ($20\ \text{g}$) i mnożymy przez $100\%$.'
-  - label: 'Krok 2 – Zawartość procentowa tlenu'
-    eq: '\%\,\text{O} = \frac{4\ \text{g}}{20\ \text{g}} \cdot 100\%'
-    op: 'Skracamy gramy i obliczamy wynik'
-    why: 'Po skróceniu przez $4$ ułamek daje $\frac{1}{5}$ (czyli $0{,}2$), co po pomnożeniu przez $100\%$ daje $20\%$.'
-  - eq: '\%\,\text{O} = 20\%'
-    note: 'Sprawdzenie: $80\% + 20\% = 100\%$.'
-result: 'Tlenek miedzi(II) zawiera **$80\%$ miedzi** oraz **$20\%$ tlenu**.'
+intro: 'Dane: próbka $\text{CuO}$ o masie $20\ \text{g}$ zawiera $16\ \text{g}$ miedzi i $4\ \text{g}$ tlenu. Szukane: zawartość procentowa miedzi i tlenu.'
+idea: 'Skład procentowy mówi, ile gramów każdego pierwiastka jest w $100\ \text{g}$ związku – tak jak stężenie procentowe mówi o substancji w roztworze. Masę pierwiastka dzielimy przez masę całej próbki i mnożymy przez $100\%$.'
+parts:
+  - label: 'Miedź'
+    task: '\%\,\text{Cu} = \frac{m_{\text{Cu}}}{m_{\text{CuO}}} \cdot 100\%'
+    steps:
+      - eq: '\%\,\text{Cu} = \frac{16\ \text{g}}{20\ \text{g}} \cdot 100\%'
+        op: 'Skracamy gramy i ułamek przez $4$'
+        why: 'Gramy się skracają – skład procentowy nie jest masą, tylko częścią całości.'
+      - eq: '\%\,\text{Cu} = \frac{4}{5} \cdot 100\% = 0{,}8 \cdot 100\%'
+    final: '\%\,\text{Cu} = 80\%'
+  - label: 'Tlen'
+    task: '\%\,\text{O} = \frac{m_{\text{O}}}{m_{\text{CuO}}} \cdot 100\%'
+    steps:
+      - eq: '\%\,\text{O} = \frac{4\ \text{g}}{20\ \text{g}} \cdot 100\%'
+        op: 'Skracamy gramy i ułamek przez $4$'
+      - eq: '\%\,\text{O} = \frac{1}{5} \cdot 100\% = 0{,}2 \cdot 100\%'
+    final: '\%\,\text{O} = 20\%'
+result: 'Sprawdzenie: $80\% + 20\% = 100\%$ – związek składa się tylko z miedzi i tlenu. Skąd akurat $80\%$? Na każdy atom miedzi ($64\ \text{u}$) przypada jeden atom tlenu ($16\ \text{u}$): miedź waży $4$ razy więcej, więc to $4$ części z $5$.'
 ```
 
 ```scene
@@ -236,27 +230,22 @@ parts:
 
 ```derivation
 title: 'Przykład 3 – Skład procentowy wody ze stosunku masowego'
-intro: 'W wodzie ($\text{H}_2\text{O}$) stosunek masowy wodoru do tlenu wynosi $m_{\text{H}} : m_{\text{O}} = 1 : 8$. Obliczamy skład procentowy wody z dokładnością do $0{,}1\%$.'
-steps:
-  - label: 'Krok 1 – Łączna liczba części masowych'
-    text: 'Cała woda składa się z $1$ części wodoru i $8$ części tlenu:'
-    eq: '1 + 8 = 9\ \text{części}'
-    op: 'Wyznaczamy udział procentowy wodoru ($1$ część z $9$)'
-    why: 'Dzielimy liczbę części wodoru przez łączną liczbę części i mnożymy przez $100\%$.'
-  - label: 'Krok 2 – Zawartość procentowa wodoru'
-    eq: '\%\,\text{H} = \frac{1}{9} \cdot 100\%'
-    op: 'Dzielimy $100$ przez $9$ i zaokrąglamy do $0{,}1\%$'
-    why: 'Otrzymujemy $11{,}111\ldots\%$, czyli po zaokrągleniu około $11{,}1\%$.'
-  - eq: '\%\,\text{H} \approx 11{,}1\%'
-    op: 'Obliczamy zawartość procentową tlenu ($8$ części z $9$)'
-    why: 'Możemy policzyć $\frac{8}{9} \cdot 100\%$ albo po prostu odjąć wynik wodoru od $100\%$.'
-  - label: 'Krok 3 – Zawartość procentowa tlenu'
-    eq: '\%\,\text{O} = \frac{8}{9} \cdot 100\%'
-    op: 'Dzielimy $800$ przez $9$ i zaokrąglamy do $0{,}1\%$'
-    why: 'Otrzymujemy $88{,}888\ldots\%$, czyli po zaokrągleniu $88{,}9\%$.'
-  - eq: '\%\,\text{O} \approx 88{,}9\%'
-    note: 'Sprawdzenie: $11{,}1\% + 88{,}9\% = 100\%$.'
-result: 'Woda to w **$88{,}9\%$ tlen** i tylko w **$11{,}1\%$ wodór**!'
+intro: 'Dane: w wodzie $m_{\text{H}} : m_{\text{O}} = 1 : 8$. Szukane: skład procentowy wody z dokładnością do $0{,}1\%$.'
+idea: 'Stosunek $1 : 8$ znaczy, że masa wody składa się z $1 + 8 = 9$ równych części: $1$ część to wodór, $8$ części – tlen. Procent pierwiastka to jego część z $9$, zapisana w setnych.'
+parts:
+  - label: 'Wodór'
+    steps:
+      - eq: '\%\,\text{H} = \frac{1}{9} \cdot 100\% = \frac{100}{9}\%'
+        op: 'Dzielimy i zaokrąglamy do $0{,}1\%$'
+        why: '$100 : 9 = 11{,}11\ldots$ – na miejscu setnych stoi $1$, więc zaokrąglamy w dół.'
+    final: '\%\,\text{H} \approx 11{,}1\%'
+  - label: 'Tlen'
+    idea: 'Tlen to pozostałe $8$ części z $9$ (można też odjąć: $100\% - 11{,}1\%$).'
+    steps:
+      - eq: '\%\,\text{O} = \frac{8}{9} \cdot 100\% = \frac{800}{9}\%'
+        op: 'Dzielimy i zaokrąglamy do $0{,}1\%$'
+    final: '\%\,\text{O} \approx 88{,}9\%'
+result: 'Woda to w **$88{,}9\%$ tlen** i tylko w **$11{,}1\%$ wodór** ($11{,}1\% + 88{,}9\% = 100\%$) – choć atomów wodoru jest w cząsteczce dwa razy więcej. Jeden atom tlenu waży tyle, co $16$ atomów wodoru.'
 ```
 
 ```callout
@@ -273,43 +262,36 @@ Tu również działają dwa równie proste tory obliczeń – zależnie od tego,
 
 ```derivation
 title: 'Przykład 4A (ze składu procentowego) – ile żelaza jest w rudzie?'
-intro: 'Tlenek żelaza(III) ($\text{Fe}_2\text{O}_3$, główny składnik rudy hematytowej) zawiera $70\%$ żelaza i $30\%$ tlenu. Obliczamy, ile gramów żelaza znajduje się w $200\ \text{g}$ czystego tlenku żelaza(III).'
+intro: 'Dane: tlenek żelaza(III) ($\text{Fe}_2\text{O}_3$, główny składnik rudy hematytowej) zawiera $70\%$ żelaza; masa tlenku $200\ \text{g}$. Szukane: masa żelaza $m_{\text{Fe}}$.'
+idea: '$70\%$ żelaza znaczy: w każdych $100\ \text{g}$ tlenku jest $70\ \text{g}$ żelaza. Każda porcja tego związku ma ten sam skład (prawo stałości składu), więc żelazo stanowi $70\%$ także z $200\ \text{g}$.'
 steps:
-  - label: 'Krok 1 – Zapis masy żelaza jako procentu całej próbki'
-    eq: 'm_{\text{Fe}} = 70\% \cdot 200\ \text{g}'
-    op: 'Zamieniamy $70\%$ na ułamek dziesiętny $0{,}7$'
-    why: 'Zawartość $70\%$ oznacza $70\ \text{g}$ żelaza na każde $100\ \text{g}$ tlenku, czyli ułamek $\frac{70}{100} = 0{,}7$.'
-  - label: 'Krok 2 – Podstawienie ułamka dziesiętnego'
-    eq: 'm_{\text{Fe}} = 0{,}7 \cdot 200\ \text{g}'
-    op: 'Wykonujemy mnożenie'
-    why: 'Mnożymy $0{,}7 \cdot 200 = 140$ i zachowujemy jednostkę (gramy).'
-  - label: 'Krok 3 – Masa żelaza w próbce'
-    eq: 'm_{\text{Fe}} = 140\ \text{g}'
-    note: 'Pozostałe $200\ \text{g} - 140\ \text{g} = 60\ \text{g}$ to tlen.'
-result: 'Z $200\ \text{g}$ czystego tlenku żelaza(III) można maksymalnie odzyskać **$140\ \text{g}$ żelaza**.'
+  - eq: 'm_{\text{Fe}} = 70\% \cdot 200\ \text{g}'
+    op: 'Zamieniamy $70\%$ na ułamek dziesiętny'
+    why: 'Procent to setna część: $70\% = \frac{70}{100} = 0{,}7$.'
+  - eq: 'm_{\text{Fe}} = 0{,}7 \cdot 200\ \text{g}'
+final: 'm_{\text{Fe}} = 140\ \text{g}'
+result: 'Z $200\ \text{g}$ czystego tlenku żelaza(III) można odzyskać najwyżej **$140\ \text{g}$ żelaza**; pozostałe $200\ \text{g} - 140\ \text{g} = 60\ \text{g}$ to tlen.'
 ```
 
 ```derivation
 title: 'Przykład 4B (ze stosunku masowego) – ile węgla zawiera CO₂?'
-intro: 'W tlenku węgla(IV) ($\text{CO}_2$) stosunek masowy węgla do tlenu wynosi $m_{\text{C}} : m_{\text{O}} = 3 : 8$. Obliczamy masę węgla i masę tlenu zawarte w $55\ \text{g}$ tego gazu.'
-steps:
-  - label: 'Krok 1 – Łączna liczba części masowych'
-    text: 'Związek składa się z $3$ części węgla i $8$ części tlenu:'
-    eq: '3 + 8 = 11\ \text{części}'
-    op: 'Dzielimy masę całej próbki ($55\ \text{g}$) przez $11$ części'
-    why: 'Wyznaczamy masę pojedynczej części masowej – to niezawodny sposób na każde zadanie ze stosunkiem.'
-  - label: 'Krok 2 – Masa jednej części'
-    eq: '55\ \text{g} : 11 = 5\ \text{g}'
-    op: 'Mnożymy masę jednej części przez $3$ (tyle części przypada na węgiel)'
-    why: 'Pierwsza liczba w stosunku $m_{\text{C}} : m_{\text{O}} = 3 : 8$ należy do węgla.'
-  - label: 'Krok 3 – Masa węgla'
-    eq: 'm_{\text{C}} = 3 \cdot 5\ \text{g} = 15\ \text{g}'
-    op: 'Mnożymy masę jednej części przez $8$ (tyle części przypada na tlen)'
-    why: 'Druga liczba w stosunku ($8$) wskazuje liczbę części tlenu.'
-  - label: 'Krok 4 – Masa tlenu'
-    eq: 'm_{\text{O}} = 8 \cdot 5\ \text{g} = 40\ \text{g}'
-    note: 'Sprawdzenie: $15\ \text{g} + 40\ \text{g} = 55\ \text{g}$ – zgadza się z masą całej próbki!'
-result: 'W $55\ \text{g}$ tlenku węgla(IV) znajduje się **$15\ \text{g}$ węgla** oraz **$40\ \text{g}$ tlenu**.'
+intro: 'Dane: w tlenku węgla(IV) ($\text{CO}_2$) $m_{\text{C}} : m_{\text{O}} = 3 : 8$; masa próbki $55\ \text{g}$. Szukane: masa węgla i masa tlenu.'
+idea: 'Stosunek $3 : 8$ dzieli masę $\text{CO}_2$ na $3 + 8 = 11$ równych części: $3$ należą do węgla, $8$ do tlenu. Wystarczy policzyć, ile waży jedna część.'
+parts:
+  - label: 'a) Masa węgla'
+    steps:
+      - eq: '3 + 8 = 11\ \text{części}'
+        op: 'Dzielimy masę próbki na $11$ części'
+        why: 'Każda cząsteczka $\text{CO}_2$ to $1$ atom węgla ($12\ \text{u}$) i $2$ atomy tlenu ($2 \cdot 16\ \text{u} = 32\ \text{u}$), a $12 : 32 = 3 : 8$. Wszystkie cząsteczki są takie same, więc cała próbka dzieli się na te same $11$ równych części.'
+      - eq: '55\ \text{g} : 11 = 5\ \text{g}'
+        op: 'Węgiel to $3$ części'
+        why: 'Pierwsza liczba w stosunku $m_{\text{C}} : m_{\text{O}} = 3 : 8$ należy do węgla.'
+      - eq: 'm_{\text{C}} = 3 \cdot 5\ \text{g}'
+    final: 'm_{\text{C}} = 15\ \text{g}'
+  - label: 'b) Masa tlenu'
+    idea: 'Tlen to $8$ części po $5\ \text{g}$.'
+    final: 'm_{\text{O}} = 8 \cdot 5\ \text{g} = 40\ \text{g}'
+result: 'Sprawdzenie: $15\ \text{g} + 40\ \text{g} = 55\ \text{g}$ – tyle, ile waży cała próbka.'
 ```
 
 ### Cztery typy obliczeń – szybka ściągawka
@@ -332,65 +314,69 @@ prompt: |
   - a) Który substrat był w nadmiarze i ile gramów tego substratu nie przereagowało?
   - b) Ile gramów wody powstało?
 hint: 'Sprawdź, ile gramów wodoru potrzeba do całkowitego przereagowania $32\ \text{g}$ tlenu ($32 : 8 = ?$).'
-steps:
-  - label: 'a) Ile wodoru potrzeba do $32\ \text{g}$ tlenu?'
-    text: 'Ze stosunku $m_{\text{H}} : m_{\text{O}} = 1 : 8$ wynika, że na $8\ \text{g}$ tlenu przypada $1\ \text{g}$ wodoru:'
-    eq: 'm_{\text{H, potrzebne}} = 32\ \text{g} : 8 = 4\ \text{g}'
-    op: 'Porównujemy zapotrzebowanie ($4\ \text{g}$) z dostępną masą wodoru ($5\ \text{g}$)'
-    why: 'W naczyniu jest więcej wodoru, niż potrzeba, więc **wodór jest w nadmiarze** – odejmujemy, aby policzyć resztę.'
-  - label: 'a) Masa nieprzereagowanego wodoru'
-    eq: 'm_{\text{H, nadmiar}} = 5\ \text{g} - 4\ \text{g} = 1\ \text{g}'
-    op: 'Dodajemy wyłącznie przereagowane masy wodoru ($4\ \text{g}$) i tlenu ($32\ \text{g}$)'
-    why: 'Nadmiarowy $1\ \text{g}$ wodoru nie wchodzi do powstałej wody.'
-  - label: 'b) Masa powstałej wody'
-    eq: 'm_{\text{H}_2\text{O}} = 4\ \text{g} + 32\ \text{g} = 36\ \text{g}'
-result: 'a) W nadmiarze był **wodór** – nie przereagował **$1\ \text{g}$**. b) Powstało **$36\ \text{g}$ wody**.'
+intro: 'Dane: $m_{\text{H}} : m_{\text{O}} = 1 : 8$; $5\ \text{g}$ wodoru i $32\ \text{g}$ tlenu. Szukane: substrat w nadmiarze i jego reszta, masa wody.'
+idea: 'Każda cząsteczka wody to $2$ atomy wodoru ($2 \cdot 1\ \text{u}$) i $1$ atom tlenu ($16\ \text{u}$), a $2 : 16 = 1 : 8$ – dlatego wodór i tlen łączą się zawsze w tym stosunku mas. Sprawdzamy, ile wodoru potrzeba na cały tlen – reszta wodoru nie ma z czym się połączyć. Do masy wody liczymy tylko to, co przereagowało.'
+parts:
+  - label: 'a) Który substrat był w nadmiarze i ile go zostało?'
+    steps:
+      - eq: 'm_{\text{H}} : m_{\text{O}} = 1 : 8'
+        op: 'Liczymy wodór potrzebny na $32\ \text{g}$ tlenu'
+        why: 'Na każde $8\ \text{g}$ tlenu przypada $1\ \text{g}$ wodoru, a w $32\ \text{g}$ tlenu mieszczą się $4$ takie porcje.'
+      - eq: 'm_{\text{H, potrzebne}} = 32\ \text{g} : 8 = 4\ \text{g}'
+        op: 'Porównujemy z wodorem w naczyniu ($5\ \text{g}$)'
+        why: 'Tlen zwiąże tylko $4\ \text{g}$ wodoru, a jest go $5\ \text{g}$ – **wodór jest w nadmiarze**. Reszta nie ma z czym przereagować.'
+      - eq: 'm_{\text{H, nadmiar}} = 5\ \text{g} - 4\ \text{g}'
+    final: 'm_{\text{H, nadmiar}} = 1\ \text{g}'
+  - label: 'b) Ile gramów wody powstało?'
+    idea: 'Do wody weszły tylko przereagowane substraty: $4\ \text{g}$ wodoru i cały tlen. Atomy nie znikają, więc woda waży tyle, co one razem.'
+    final: 'm_{\text{H}_2\text{O}} = 4\ \text{g} + 32\ \text{g} = 36\ \text{g}'
+result: 'Sprawdzenie prawa zachowania masy: przed reakcją $5\ \text{g} + 32\ \text{g} = 37\ \text{g}$, po reakcji $36\ \text{g} + 1\ \text{g} = 37\ \text{g}$ (woda i nadmiar wodoru).'
 ```
 
 ```reveal
 title: Zadanie 2 – brakujący substrat podczas spalania węgla
 prompt: 'Podczas całkowitego spalania $9\ \text{g}$ czystego węgla powstały $33\ \text{g}$ tlenku węgla(IV) ($\text{CO}_2$). Oblicz, ile gramów tlenu zużyto w tej reakcji oraz w jakim najprostszym stosunku masowym połączył się węgiel z tlenem.'
 hint: 'Odejmij masę węgla od masy tlenku węgla(IV), a potem skróć stosunek przez największy wspólny dzielnik.'
-steps:
-  - label: 'Krok 1 – Masa zużytego tlenu z prawa zachowania masy'
-    eq: 'm_{\text{O}_2} = 33\ \text{g} - 9\ \text{g}'
-    op: 'Obliczamy różnicę'
-    why: 'Od masy powstałego $\text{CO}_2$ odejmujemy masę spalonego węgla.'
-  - eq: 'm_{\text{O}_2} = 24\ \text{g}'
-    op: 'Zapisujemy stosunek masowy węgla do tlenu'
-    why: 'Znamy obie masy biorące udział w reakcji: $9\ \text{g}$ węgla oraz $24\ \text{g}$ tlenu.'
-  - label: 'Krok 2 – Stosunek masowy przed skróceniem'
-    eq: 'm_{\text{C}} : m_{\text{O}} = 9 : 24'
-    op: 'Dzielimy obie liczby stosunku przez $3$'
-    why: 'Liczba $3$ to największy wspólny dzielnik $9$ i $24$ – dzięki temu dostajemy najprostszy stosunek w liczbach całkowitych.'
-  - label: 'Krok 3 – Najprostszy stosunek masowy'
-    eq: 'm_{\text{C}} : m_{\text{O}} = 3 : 8'
-result: 'Zużyto **$24\ \text{g}$ tlenu**, a najprostszy stosunek masowy wynosi **$m_{\text{C}} : m_{\text{O}} = 3 : 8$**.'
+intro: 'Dane: $m_{\text{C}} = 9\ \text{g}$, $m_{\text{CO}_2} = 33\ \text{g}$. Szukane: masa tlenu i najprostszy stosunek $m_{\text{C}} : m_{\text{O}}$.'
+parts:
+  - label: 'a) Ile tlenu zużyto?'
+    task: 'm_{\text{C}} + m_{\text{O}_2} = m_{\text{CO}_2}'
+    idea: 'Prawo zachowania masy: wszystkie atomy węgla i tlenu z substratów są teraz w $\text{CO}_2$, więc masa $\text{CO}_2$ to masa węgla i tlenu razem.'
+    steps:
+      - eq: '9\ \text{g} + m_{\text{O}_2} = 33\ \text{g}'
+        op: 'Odejmujemy $9\ \text{g}$ od obu stron'
+        why: 'To samo działanie po obu stronach nie psuje równości, a po lewej zostaje sama masa tlenu.'
+      - eq: 'm_{\text{O}_2} = 33\ \text{g} - 9\ \text{g}'
+    final: 'm_{\text{O}_2} = 24\ \text{g}'
+  - label: 'b) Najprostszy stosunek masowy'
+    idea: 'Cały węgiel ($9\ \text{g}$) i cały tlen ($24\ \text{g}$) weszły do $\text{CO}_2$. Stosunek zapisujemy w najmniejszych liczbach całkowitych – jak przy skracaniu ułamka.'
+    steps:
+      - eq: 'm_{\text{C}} : m_{\text{O}} = 9 : 24'
+        op: 'Dzielimy obie liczby przez $3$'
+        why: '$3$ to największy wspólny dzielnik liczb $9$ i $24$. Podzielenie obu liczb przez to samo nie zmienia stosunku – tak jak skracanie nie zmienia wartości ułamka.'
+    final: 'm_{\text{C}} : m_{\text{O}} = 3 : 8'
 ```
 
 ```reveal
 title: Zadanie 3 – skład procentowy tlenku magnezu
 prompt: 'W tlenku magnezu ($\text{MgO}$) stosunek masowy magnezu do tlenu wynosi $m_{\text{Mg}} : m_{\text{O}} = 3 : 2$. Oblicz skład procentowy tego związku.'
 hint: 'Policz najpierw sumę wszystkich części masowych ($3 + 2$).'
-steps:
-  - label: 'Krok 1 – Łączna liczba części masowych'
-    eq: '3 + 2 = 5\ \text{części}'
-    op: 'Obliczamy zawartość procentową magnezu ($3$ części z $5$)'
-    why: 'Dzielimy liczbę części magnezu przez wszystkie $5$ części i mnożymy przez $100\%$.'
-  - label: 'Krok 2 – Zawartość procentowa magnezu'
-    eq: '\%\,\text{Mg} = \frac{3}{5} \cdot 100\%'
-    op: 'Obliczamy wynik ($0{,}6 \cdot 100\%$)'
-    why: 'Trzy piąte to dokładnie $60\%$.'
-  - eq: '\%\,\text{Mg} = 60\%'
-    op: 'Obliczamy zawartość procentową tlenu ($2$ części z $5$)'
-    why: 'Dzielimy liczbę części tlenu przez $5$ i mnożymy przez $100\%$ (lub odejmujemy $60\%$ od $100\%$).'
-  - label: 'Krok 3 – Zawartość procentowa tlenu'
-    eq: '\%\,\text{O} = \frac{2}{5} \cdot 100\%'
-    op: 'Obliczamy wynik'
-    why: 'Dwie piąte to $40\%$.'
-  - eq: '\%\,\text{O} = 40\%'
-    note: 'Sprawdzenie: $60\% + 40\% = 100\%$.'
-result: 'Tlenek magnezu zawiera **$60\%$ magnezu** i **$40\%$ tlenu**.'
+intro: 'Dane: w $\text{MgO}$ $m_{\text{Mg}} : m_{\text{O}} = 3 : 2$. Szukane: zawartość procentowa magnezu i tlenu.'
+idea: 'Stosunek $3 : 2$ dzieli masę tlenku na $3 + 2 = 5$ równych części: $3$ to magnez, $2$ – tlen. Procent pierwiastka to jego część z $5$, zapisana w setnych.'
+parts:
+  - label: 'Magnez'
+    steps:
+      - eq: '\%\,\text{Mg} = \frac{3}{5} \cdot 100\%'
+        op: 'Zamieniamy ułamek na dziesiętny'
+        why: '$\frac{3}{5} = \frac{6}{10} = 0{,}6$ – trzy piąte całości to sześć dziesiątych.'
+      - eq: '\%\,\text{Mg} = 0{,}6 \cdot 100\%'
+    final: '\%\,\text{Mg} = 60\%'
+  - label: 'Tlen'
+    idea: 'Tlen to $2$ części z $5$ (albo: $100\% - 60\%$).'
+    steps:
+      - eq: '\%\,\text{O} = \frac{2}{5} \cdot 100\% = 0{,}4 \cdot 100\%'
+    final: '\%\,\text{O} = 40\%'
+result: 'Sprawdzenie: $60\% + 40\% = 100\%$.'
 ```
 
 ```reveal
@@ -399,26 +385,26 @@ prompt: |
   - a) Węglan wapnia ($\text{CaCO}_3$, główny składnik kredy) zawiera $40\%$ wapnia, $12\%$ węgla i $48\%$ tlenu. Ile gramów wapnia znajduje się w $150\ \text{g}$ czystego węglanu wapnia?
   - b) W siarczku żelaza(II) ($\text{FeS}$) stosunek masowy wynosi $m_{\text{Fe}} : m_{\text{S}} = 7 : 4$. Ile gramów żelaza i ile gramów siarki znajduje się w $44\ \text{g}$ tego związku?
 hint: 'W podpunkcie a) pomnóż $150\ \text{g}$ przez $0{,}4$. W podpunkcie b) podziel $44\ \text{g}$ przez sumę części ($7 + 4 = 11$).'
-steps:
-  - label: 'a) Masa wapnia w $150\ \text{g}$ węglanu wapnia'
-    eq: 'm_{\text{Ca}} = 40\% \cdot 150\ \text{g}'
-    op: 'Zamieniamy $40\%$ na ułamek $0{,}4$ i mnożymy'
-    why: 'Czterdzieści procent z danej masy to cztery dziesiąte tej masy.'
-  - eq: 'm_{\text{Ca}} = 0{,}4 \cdot 150\ \text{g} = 60\ \text{g}'
-    op: 'Przechodzimy do podpunktu b) – sumujemy części stosunku $7 : 4$'
-    why: 'Aby podzielić $44\ \text{g}$ siarczku żelaza(II), musimy znać łączną liczbę równych części.'
-  - label: 'b) Łączna liczba części w $\text{FeS}$'
-    eq: '7 + 4 = 11\ \text{części}'
-    op: 'Dzielimy masę próbki ($44\ \text{g}$) przez $11$ części'
-    why: 'Wyznaczamy w ten sposób masę jednej części masowej.'
-  - label: 'b) Masa jednej części'
-    eq: '44\ \text{g} : 11 = 4\ \text{g}'
-    op: 'Mnożymy masę jednej części przez $7$ (żelazo) i przez $4$ (siarka)'
-    why: 'W stosunku $m_{\text{Fe}} : m_{\text{S}} = 7 : 4$ żelazo zajmuje $7$ części, a siarka $4$ części.'
-  - label: 'b) Masy żelaza i siarki'
-    eq: '\begin{aligned} m_{\text{Fe}} &= 7 \cdot 4\ \text{g} = 28\ \text{g} \\ m_{\text{S}} &= 4 \cdot 4\ \text{g} = 16\ \text{g} \end{aligned}'
-    note: 'Sprawdzenie: $28\ \text{g} + 16\ \text{g} = 44\ \text{g}$.'
-result: 'a) W $150\ \text{g}$ węglanu wapnia jest **$60\ \text{g}$ wapnia**. b) W $44\ \text{g}$ siarczku żelaza(II) znajduje się **$28\ \text{g}$ żelaza** i **$16\ \text{g}$ siarki**.'
+parts:
+  - label: 'a) Wapń w $150\ \text{g}$ $\text{CaCO}_3$'
+    idea: '$40\%$ wapnia znaczy: $40\ \text{g}$ wapnia w każdych $100\ \text{g}$ węglanu wapnia – w każdej porcji czystego związku tyle samo.'
+    steps:
+      - eq: 'm_{\text{Ca}} = 40\% \cdot 150\ \text{g}'
+        op: 'Zamieniamy $40\%$ na ułamek dziesiętny'
+        why: 'Procent to setna część: $40\% = \frac{40}{100} = 0{,}4$.'
+      - eq: 'm_{\text{Ca}} = 0{,}4 \cdot 150\ \text{g}'
+    final: 'm_{\text{Ca}} = 60\ \text{g}'
+  - label: 'b) Żelazo i siarka w $44\ \text{g}$ $\text{FeS}$'
+    idea: 'Stosunek $7 : 4$ dzieli masę siarczku na $7 + 4 = 11$ równych części: $7$ to żelazo, $4$ – siarka.'
+    steps:
+      - eq: '7 + 4 = 11\ \text{części}'
+        op: 'Liczymy masę jednej części'
+        why: 'W $\text{FeS}$ na każdy atom żelaza ($56\ \text{u}$) przypada jeden atom siarki ($32\ \text{u}$), a $56 : 32 = 7 : 4$. Każda porcja ma więc ten sam skład i $44\ \text{g}$ dzieli się na te same $11$ równych części.'
+      - eq: '44\ \text{g} : 11 = 4\ \text{g}'
+        op: 'Mnożymy przez liczbę części każdego pierwiastka'
+      - eq: 'm_{\text{Fe}} = 7 \cdot 4\ \text{g}, \quad m_{\text{S}} = 4 \cdot 4\ \text{g}'
+    final: 'm_{\text{Fe}} = 28\ \text{g}, \quad m_{\text{S}} = 16\ \text{g}'
+result: 'Sprawdzenie b): $28\ \text{g} + 16\ \text{g} = 44\ \text{g}$.'
 ```
 
 ```match

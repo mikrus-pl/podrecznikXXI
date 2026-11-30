@@ -153,19 +153,19 @@ Zobacz, jak czytelnie wygląda taka tabela z kolumnami na powtórzenia, średni�
 | 100 | 20,2 | 20,0 | 20,1 | 20,1 | 2,01 |
 
 ```derivation
-title: 'Przykład – Jak obliczamy średnią i okres z jednego wiersza tabeli?'
-intro: 'Sprawdźmy krok po kroku rachunki dla wiersza z długością nici $l = 50\ \text{cm}$ (trzy próby: $14{,}3\ \text{s}$, $14{,}1\ \text{s}$, $14{,}2\ \text{s}$).'
+title: 'Przykład – średnia i okres z jednego wiersza tabeli'
+intro: 'Dane: długość nici $l = 50\ \text{cm}$; czas $10$ wahnięć zmierzony trzy razy: $14{,}3\ \text{s}$, $14{,}1\ \text{s}$, $14{,}2\ \text{s}$. Szukane: średni czas $10$ wahnięć $t_{\text{śr}}$ i okres $T$.'
+task: 'T = \frac{t_{\text{śr}}}{10}'
+idea: 'Najpierw łączymy trzy próby w jeden wynik – średnią. To czas **dziesięciu** wahnięć, a okres to czas **jednego** pełnego wahnięcia, więc na końcu dzielimy średnią przez $10$.'
 steps:
-  - label: 'Krok 1 – Dodanie wyników trzech prób'
-    eq: '14{,}3\ \text{s} + 14{,}1\ \text{s} + 14{,}2\ \text{s} = 42{,}6\ \text{s}'
-    op: 'Dzielimy sumę przez liczbę prób ($3$)'
-    why: 'Średnia arytmetyczna z trzech powtórzeń pozwala zmniejszyć wpływ drobnych niedokładności przy włączaniu i wyłączaniu stopera.'
-  - label: 'Krok 2 – Średni czas $10$ wahnięć'
-    eq: 't_{\text{śr}} = \frac{42{,}6\ \text{s}}{3} = 14{,}2\ \text{s}'
+  - eq: '14{,}3\ \text{s} + 14{,}1\ \text{s} + 14{,}2\ \text{s} = 42{,}6\ \text{s}'
+    op: 'Dzielimy sumę przez liczbę prób, czyli przez $3$'
+    why: 'Stoper włączamy i wyłączamy raz trochę za wcześnie, raz trochę za późno. W średniej z trzech prób te drobne pomyłki częściowo się znoszą – za duże wyniki równoważą się z za małymi.'
+  - eq: 't_{\text{śr}} = \frac{42{,}6\ \text{s}}{3} = 14{,}2\ \text{s}'
     op: 'Dzielimy średni czas $10$ wahnięć przez $10$'
-    why: 'Zespół mierzył czas $10$ pełnych wahnięć naraz, więc czas jednego pełnego wahnięcia (okres $T$) jest $10$ razy krótszy.'
-  - label: 'Krok 3 – Okres jednego wahnięcia $T$'
-    eq: 'T = \frac{14{,}2\ \text{s}}{10} = 1{,}42\ \text{s}'
+    why: 'Zespół mierzył czas $10$ pełnych wahnięć naraz. Kolejne wahnięcia trwają tyle samo, więc jedno – czyli okres $T$ – trwa dziesięć razy krócej.'
+  - eq: 'T = \frac{14{,}2\ \text{s}}{10}'
+final: 'T = 1{,}42\ \text{s}'
 result: 'Dla długości nici $50\ \text{cm}$ średni czas $10$ wahnięć wynosi $14{,}2\ \text{s}$, a okres wahadła $T = 1{,}42\ \text{s}$.'
 ```
 

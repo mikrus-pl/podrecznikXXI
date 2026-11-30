@@ -88,19 +88,18 @@ parts:
 
 ```derivation
 title: 'Sprawdzenie faktu z dnia 0: ile leci sygnał z Marsa?'
-intro: 'Przeliczmy krok po kroku czas lotu fali radiowej w dniu najbliższego zbliżenia Ziemi i Marsa ($s \approx 55\,700\,000\ \text{km}$).'
+intro: 'Dzień najbliższego zbliżenia Ziemi i Marsa. Dane: $s \approx 55\,700\,000\ \text{km}$, prędkość światła $c \approx 300\,000\ \text{km/s}$. Szukane: czas lotu sygnału $t$ w jedną stronę.'
+idea: 'Fale radiowe biegną w próżni ze stałą prędkością światła, więc czas liczymy jak w ruchu jednostajnym: $t = \frac{s}{c}$. Sprawdzamy, ile razy po $300\,000\ \text{km}$ – drogę przebytą w jednej sekundzie – mieści się w całej odległości.'
+task: 't = \frac{s}{c}'
 steps:
-  - label: 'Krok 1 – Wzór na czas lotu sygnału'
-    eq: 't = \frac{s}{c}'
-    op: 'Podstawiamy odległość $s \approx 55\,700\,000\ \text{km}$ i prędkość światła $c \approx 300\,000\ \text{km/s}$'
-    why: 'Fale radiowe biegną w próżni ze stałą prędkością światła, więc czas wyznaczamy jak w ruchu jednostajnym: dzielimy drogę przez prędkość.'
   - eq: 't = \frac{55\,700\,000\ \text{km}}{300\,000\ \text{km/s}}'
-    op: 'Skracamy pięć zer w liczniku i mianowniku i dzielimy $557 : 3$'
-    why: 'Podzielenie góry i dołu ułamka przez $100\,000$ upraszcza rachunek, a kilometry się skracają i zostają sekundy.'
-  - eq: 't \approx 186\ \text{s}'
-    op: 'Zamieniamy sekundy na minuty (dzielimy przez $60$)'
-    why: 'Jedna minuta to $60\ \text{s}$, więc wynik w minutach łatwiej porównać z całym wykresem opóźnień.'
+    op: 'Skracamy pięć zer w liczniku i mianowniku'
+    why: 'Podzielenie licznika i mianownika przez $100\,000$ nie zmienia ułamka, a upraszcza rachunek. Kilometry się skracają i zostają sekundy.'
+  - eq: 't = \frac{557}{3}\ \text{s} \approx 186\ \text{s}'
+    op: 'Zamieniamy sekundy na minuty: dzielimy przez $60$'
+    why: 'Jedna minuta ma $60\ \text{s}$, więc minut jest $60$ razy mniej niż sekund. W minutach łatwiej porównać wynik z całym wykresem opóźnień.'
   - eq: 't \approx \frac{186}{60}\ \text{min} = 3{,}1\ \text{min}'
+final: 't \approx 3{,}1\ \text{min}'
 result: 'W dniu największego zbliżenia sygnał z Marsa leci w jedną stronę około **$3{,}1\ \text{min}$** – to weryfikowalny fakt fizyczny, ale podany bez reszty zakresu (aż do $22\ \text{min}$) staje się wybiórczą daną.'
 ```
 

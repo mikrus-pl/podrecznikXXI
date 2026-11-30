@@ -123,28 +123,28 @@ Wróćmy do pięciu stoperów:
 
 ```derivation
 title: 'Przykład – średnia i niepewność z pięciu pomiarów'
-intro: 'Pięć osób zmierzyło okres tego samego wahadła: $1{,}93\ \text{s}$; $2{,}08\ \text{s}$; $2{,}01\ \text{s}$; $1{,}97\ \text{s}$; $2{,}11\ \text{s}$.'
-steps:
-  - label: 'Krok 1 – Suma wszystkich wyników'
-    eq: '1{,}93\ \text{s} + 2{,}08\ \text{s} + 2{,}01\ \text{s} + 1{,}97\ \text{s} + 2{,}11\ \text{s} = 10{,}10\ \text{s}'
-    op: 'Dzielimy sumę przez liczbę pomiarów ($5$)'
-    why: 'Średnia łączy wszystkie pięć pomiarów w jeden wynik – przypadkowe pomyłki w górę i w dół częściowo się znoszą.'
-  - label: 'Krok 2 – Średnia z serii pomiarów'
-    eq: 'T = 10{,}10\ \text{s} : 5 = 2{,}02\ \text{s}'
-    op: 'Obliczamy rozrzut (największy wynik minus najmniejszy)'
-    why: 'Rozrzut pokazuje, jak bardzo wyniki różnią się między sobą.'
-  - label: 'Krok 3 – Rozrzut wyników'
-    text: 'Największy wynik to $2{,}11\ \text{s}$, a najmniejszy to $1{,}93\ \text{s}$.'
-    eq: '2{,}11\ \text{s} - 1{,}93\ \text{s} = 0{,}18\ \text{s}'
-    op: 'Dzielimy rozrzut przez $2$'
-    why: 'Połowa rozrzutu mówi, o ile mniej więcej może się mylić nasza średnia – to **niepewność pomiaru**.'
-  - label: 'Krok 4 – Niepewność pomiaru'
-    eq: '0{,}18\ \text{s} : 2 = 0{,}09\ \text{s}'
-    op: 'Zapisujemy średnią razem z niepewnością'
-    why: 'W fizyce podajemy wynik wraz z przedziałem niepewności za pomocą znaku $\pm$.'
-  - label: 'Krok 5 – Zapis wyniku'
-    eq: 'T = (2{,}02 \pm 0{,}09)\ \text{s}'
-result: 'Czytamy: „dwie i dwie setne sekundy, plus minus dziewięć setnych”. Prawdziwy okres leży najpewniej między **$1{,}93\ \text{s}$** a **$2{,}11\ \text{s}$**.'
+intro: 'Dane: pięć osób zmierzyło okres tego samego wahadła: $1{,}93\ \text{s}$; $2{,}08\ \text{s}$; $2{,}01\ \text{s}$; $1{,}97\ \text{s}$; $2{,}11\ \text{s}$. Szukane: wynik pomiaru, czyli średnia razem z niepewnością.'
+parts:
+  - label: 'a) Średnia'
+    task: 'T = \frac{\text{suma wyników}}{\text{liczba pomiarów}}'
+    idea: 'Średnia zastępuje pięć różnych wyników jednym: dodajemy wszystkie wyniki i dzielimy sumę na tyle równych części, ile było pomiarów – tak, jakby każdy pomiar dał tyle samo.'
+    steps:
+      - eq: '1{,}93\ \text{s} + 2{,}08\ \text{s} + 2{,}01\ \text{s} + 1{,}97\ \text{s} + 2{,}11\ \text{s} = 10{,}10\ \text{s}'
+        op: 'Dzielimy sumę przez liczbę pomiarów, czyli przez $5$'
+        why: 'Palec na stoperze raz się spóźnia, a raz spieszy, więc część wyników wyszła za duża, a część za mała. W sumie takie pomyłki w górę i w dół częściowo się znoszą – dlatego średnia leży zwykle bliżej prawdziwego okresu niż pojedynczy pomiar.'
+      - eq: 'T = 10{,}10\ \text{s} : 5'
+    final: 'T = 2{,}02\ \text{s}'
+  - label: 'b) Niepewność'
+    task: '\text{niepewność} = \frac{\text{rozrzut}}{2}'
+    idea: '**Rozrzut** to odległość od najmniejszego do największego wyniku. Średnia leży mniej więcej w jego środku, więc może się mylić o około połowę rozrzutu – w górę albo w dół. Tę połowę nazywamy **niepewnością pomiaru**.'
+    steps:
+      - text: 'Największy wynik to $2{,}11\ \text{s}$, a najmniejszy to $1{,}93\ \text{s}$.'
+        eq: '\text{rozrzut} = 2{,}11\ \text{s} - 1{,}93\ \text{s} = 0{,}18\ \text{s}'
+        op: 'Dzielimy rozrzut przez $2$'
+        why: 'Niepewność odmierzamy od średniej w obie strony: tyle samo w górę i tyle samo w dół. Te dwie połówki razem dają cały rozrzut, więc jedna to rozrzut podzielony przez $2$.'
+      - eq: '\text{niepewność} = 0{,}18\ \text{s} : 2'
+    final: '\text{niepewność} = 0{,}09\ \text{s}'
+result: 'Wynik serii zapisujemy jako średnią razem z niepewnością: $T = (2{,}02 \pm 0{,}09)\ \text{s}$. Czytamy: „dwie i dwie setne sekundy, plus minus dziewięć setnych”. Prawdziwy okres leży najpewniej między **$1{,}93\ \text{s}$** a **$2{,}11\ \text{s}$**.'
 ```
 
 ```callout
@@ -167,15 +167,27 @@ text: 'Wynik serii pomiarów to **średnia**. Niepewność możesz oszacować ja
 title: Zadanie – kto zmierzył dokładniej?
 prompt: 'Ola zmierzyła czas 1 wahnięcia: 2,1 s. Kuba zmierzył czas 10 wahnięć: 20,3 s. Oboje mylą się palcem o mniej więcej 0,1 s. Jaki okres wyszedł Kubie i czyj wynik jest dokładniejszy?'
 hint: Kuba musi podzielić swój czas przez 10. Co dzieje się wtedy z pomyłką 0,1 s?
-steps:
-  - label: 'Krok 1 – Okres wahadła z pomiaru Kuby'
-    text: 'Kuba zmierzył czas $10$ wahnięć ($20{,}3\ \text{s}$), więc dzielimy ten czas przez $10$.'
-    eq: 'T = 20{,}3\ \text{s} : 10 = 2{,}03\ \text{s}'
-    op: 'Dzielimy przez $10$ także pomyłkę refleksu ($0{,}1\ \text{s}$)'
-    why: 'Kuba nacisnął stoper tylko na początku i końcu całej dziesiątki wahnięć, więc pomyłka palca rozkłada się równo na $10$ okresów.'
-  - label: 'Krok 2 – Niepewność jednego okresu u Kuby'
-    eq: '0{,}1\ \text{s} : 10 = 0{,}01\ \text{s}'
-    note: 'U Oli (pomiar jednego wahnięcia) niepewność to całe $0{,}1\ \text{s}$ – aż $10$ razy więcej.'
+intro: 'Dane: Ola – czas $1$ wahnięcia $2{,}1\ \text{s}$; Kuba – czas $10$ wahnięć $20{,}3\ \text{s}$; pomyłka palca u obojga ok. $0{,}1\ \text{s}$. Szukane: okres z pomiaru Kuby i to, czyj wynik jest dokładniejszy.'
+parts:
+  - label: 'a) Jaki okres wyszedł Kubie?'
+    task: 'T = \frac{\text{czas } 10 \text{ wahnięć}}{10}'
+    idea: '**Okres** to czas jednego pełnego wahnięcia. Kuba zmierzył dziesięć jednakowych wahnięć naraz, więc jedno trwało dziesięć razy krócej niż wszystkie razem.'
+    steps:
+      - eq: 'T = 20{,}3\ \text{s} : 10'
+        op: 'Dzielimy przez $10$'
+        why: 'Dzielenie przez $10$ przesuwa przecinek o jedno miejsce w lewo. Dzielimy samą liczbę sekund – $10$ to liczba wahnięć – więc wynik zostaje w sekundach.'
+    final: 'T = 2{,}03\ \text{s}'
+  - label: 'b) Czyj wynik jest dokładniejszy?'
+    task: '\text{niepewność okresu} = \frac{\text{pomyłka palca}}{\text{liczba zmierzonych wahnięć}}'
+    idea: 'Porównujemy, o ile każde z nich mogło się pomylić przy **jednym** okresie. Ola zmierzyła jedno wahnięcie, więc cała pomyłka palca, $0{,}1\ \text{s}$, spada na ten jeden okres.'
+    steps:
+      - eq: '\text{niepewność u Kuby} = 0{,}1\ \text{s} : 10'
+        op: 'Dzielimy pomyłkę przez $10$'
+        why: 'Kuba nacisnął stoper tylko na początku i na końcu całej dziesiątki wahnięć, więc ta sama pomyłka palca dotyczy całego czasu $20{,}3\ \text{s}$. Gdy ten czas dzielimy na $10$ okresów, dzielimy razem z nim pomyłkę: każdy okres dostaje tylko jej dziesiątą część.'
+      - eq: '\text{niepewność u Kuby} = 0{,}01\ \text{s}'
+        op: 'Porównujemy z Olą'
+        note: 'U Oli (pomiar jednego wahnięcia) niepewność to całe $0{,}1\ \text{s}$ – aż $10$ razy więcej.'
+    final: '0{,}01\ \text{s} < 0{,}1\ \text{s}'
 result: 'Kubie wyszedł okres **$T = 2{,}03\ \text{s}$** z niepewnością ok. **$0{,}01\ \text{s}$**. **Dokładniejszy jest wynik Kuby.**'
 ```
 

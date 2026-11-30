@@ -12,7 +12,8 @@
  *   `normalna` rysuje lokalne normalne, `lupa` wyróżnia jeden promień i mierzy jego α i β od jego normalnej,
  *   `woda` wypełnia zagłębienia wodą: odbicie od gładkiej tafli (pomijamy światło, które wnika w wodę).
  * - "odblask" – dwa lustra pod kątem 90° (odblask rowerowy). `alfa` = kąt padania α₁ na pierwsze lustro;
- *   α₂ = 90° − α₁, łączny skręt 2α₁ + 2α₂ = 180°. `odbicia` (1 | 2) – ile odbić narysować.
+ *   α₂ = 90° − α₁. Przy jednym odbiciu promień skręca o 180° − 2α (2α to kąt między promieniem padającym
+ *   a odbitym); po dwóch: (180° − 2α₁) + (180° − 2α₂) = 180°. `odbicia` (1 | 2) – ile odbić narysować.
  *
  * Elementy (`parts`): "lustro", "latarka", "promien-padajacy", "promien-odbity", "normalna", "katomierz",
  * "kat-padania", "kat-odbicia", "kat-do-lustra" (tryb lustro); "powierzchnia", "wiazka", "promienie-odbite",
@@ -573,12 +574,12 @@ function TrybOdblask({ W, alfa, normalna, odbicia }: { W: number; alfa: number; 
             <>
               <Label x={16} y={50} anchor="start" color={F.accent}>{`α₂ = 90° − ${A1}° = ${A2}°`}</Label>
               <Label x={16} y={74} anchor="start" color={F.light} size={15}>
-                {`skręt: ${2 * A1}° + ${2 * A2}° = 180°`}
+                {`skręt: ${180 - 2 * A1}° + ${180 - 2 * A2}° = 180°`}
               </Label>
             </>
           ) : (
             <Label x={16} y={50} anchor="start" color={F.muted} size={15} weight={500}>
-              {`skręt po 1. odbiciu: 2 · ${A1}° = ${2 * A1}°`}
+              {`skręt po 1. odbiciu: 180° − 2 · ${A1}° = ${180 - 2 * A1}°`}
             </Label>
           )}
         </>

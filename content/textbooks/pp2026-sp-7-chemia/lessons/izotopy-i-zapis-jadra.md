@@ -109,30 +109,29 @@ parts:
 Przećwiczmy odczyt zapisu jądra krok po kroku na przykładzie najpowszechniejszego jądra węgla: ${}^{12}_{6}\text{C}$.
 
 ```derivation
-title: 'Jak odczytać zapis jądra ¹²₆C?'
-intro: 'Rozkładamy zapis najpowszechniejszego jądra węgla (${}^{12}_{6}\text{C}$) na liczbę protonów, neutronów i elektronów.'
-steps:
-  - label: 'Krok 1 – Czytamy dolną liczbę $Z$ (protony)'
-    text: 'Na dole po lewej stoi liczba atomowa – to liczba protonów, która decyduje, że mamy do czynienia z węglem ($\text{C}$):'
-    eq: 'Z = 6'
-    op: 'Odczytujemy teraz górną liczbę $A$ (liczba masowa)'
-    why: 'Aby policzyć same neutrony, musimy najpierw znać łączną liczbę ciężkich cząstek w jądrze.'
-  - label: 'Krok 2 – Czytamy górną liczbę $A$ (protony i neutrony razem)'
-    text: 'U góry po lewej stoi łączna liczba protonów i neutronów w jądrze:'
-    eq: 'A = 12'
-    op: 'Korzystamy ze wzoru na liczbę neutronów $N = A - Z$'
-    why: 'Skoro $A$ obejmuje wszystkie protony i neutrony, po odjęciu samych protonów ($Z$) zostają wyłącznie neutrony.'
-  - label: 'Krok 3 – Podstawiamy dane i obliczamy neutrony'
-    eq: 'N = 12 - 6'
-    op: 'Wykonujemy odejmowanie'
-    why: 'Otrzymujemy dokładną liczbę obojętnych neutronów siedzących w jądrze węgla.'
-  - label: 'Krok 4 – Liczba neutronów w jądrze'
-    eq: 'N = 6'
-    op: 'Sprawdzamy liczbę elektronów w chmurze obojętnego atomu'
-    why: 'Zapis ${}^{12}_{6}\text{C}$ nie ma znaku ładunku po prawej stronie, więc atom jest elektrycznie obojętny i ma tyle samo elektronów co protonów.'
-  - label: 'Krok 5 – Elektrony w obojętnym atomie'
-    text: 'Liczba elektronów jest równa liczbie protonów ($Z$):'
-    eq: 'e^- = 6'
+title: Jak odczytać zapis jądra węgla?
+intro: 'Dane: zapis ${}^{12}_{6}\text{C}$, bez znaku ładunku. Szukane: liczba protonów, neutronów i elektronów.'
+idea: 'W zapisie ${}^{A}_{Z}\text{E}$ dolna liczba $Z$ to liczba protonów, a górna $A$ – liczba wszystkich cząstek jądra, czyli protonów i neutronów razem. Neutrony to więc „wszystko minus protony”: $N = A - Z$. Elektrony są poza jądrem – ich liczbę wyznacza ładunek atomu.'
+parts:
+  - label: 'Protony'
+    steps:
+      - eq: '{}^{12}_{6}\text{C}'
+        op: 'Czytamy dolną liczbę'
+        why: 'Dolna liczba to liczba atomowa $Z$, czyli liczba protonów. To ona decyduje o pierwiastku: każde jądro z $6$ protonami to węgiel.'
+    final: 'Z = 6'
+  - label: 'Neutrony'
+    steps:
+      - eq: 'N = A - Z'
+        op: 'Podstawiamy $A = 12$ i $Z = 6$'
+        why: 'Górna liczba $A = 12$ liczy razem wszystkie protony i neutrony. Gdy zabierzemy z niej $6$ protonów, zostaną same neutrony.'
+      - eq: 'N = 12 - 6'
+    final: 'N = 6'
+  - label: 'Elektrony'
+    steps:
+      - eq: '{}^{12}_{6}\text{C}'
+        op: 'Brak znaku ładunku – atom jest obojętny'
+        why: 'W obojętnym atomie ujemne elektrony równoważą dodatnie protony, a do tego potrzeba ich dokładnie tyle samo: elektronów jest tyle, ile wynosi $Z$.'
+    final: 'e^- = 6'
 result: 'Obojętny atom ${}^{12}_{6}\text{C}$ zawiera **$6$ protonów**, **$6$ neutronów** oraz **$6$ elektronów**.'
 ```
 
@@ -198,17 +197,24 @@ parts:
 Teraz porównajmy dwa jądra węgla: ${}^{12}_{6}\text{C}$ i ${}^{14}_{6}\text{C}$.
 
 ```derivation
-title: 'Porównanie dwóch jąder węgla: ¹²₆C i ¹⁴₆C'
-intro: 'Dla obu jąder odczytujemy liczbę protonów $Z$ i obliczamy liczbę neutronów ze wzoru $N = A - Z$.'
-steps:
-  - label: 'Jądro ${}^{12}_{6}\text{C}$ – liczba protonów i neutronów'
-    text: 'Dolna liczba daje $Z = 6$ protonów, a górna to $A = 12$. Liczba neutronów:'
-    eq: '12 - 6 = 6'
-    op: 'Wykonujemy ten sam rachunek dla jądra ${}^{14}_{6}\text{C}$'
-    why: 'Porównanie liczby protonów i neutronów w obu jądrach pokaże, co je łączy, a co różni.'
-  - label: 'Jądro ${}^{14}_{6}\text{C}$ – liczba protonów i neutronów'
-    text: 'Dolna liczba nadal wynosi $Z = 6$ protonów, ale górna liczba masowa wzrosła do $A = 14$. Liczba neutronów:'
-    eq: '14 - 6 = 8'
+title: Porównanie dwóch jąder węgla
+intro: 'Dane: jądra ${}^{12}_{6}\text{C}$ i ${}^{14}_{6}\text{C}$. Szukane: liczba protonów i neutronów w każdym z nich.'
+idea: 'Dla obu jąder robimy to samo: dolna liczba $Z$ to protony, a neutrony to górna liczba bez protonów, $N = A - Z$.'
+parts:
+  - label: '${}^{12}_{6}\text{C}$'
+    task: 'N = A - Z'
+    steps:
+      - eq: 'N = 12 - 6'
+        op: 'Odejmujemy'
+        why: 'Z $12$ cząstek jądra $6$ to protony (dolna liczba), więc reszta to neutrony.'
+    final: 'Z = 6,\ N = 6'
+  - label: '${}^{14}_{6}\text{C}$'
+    task: 'N = A - Z'
+    steps:
+      - eq: 'N = 14 - 6'
+        op: 'Odejmujemy'
+        why: 'Dolna liczba się nie zmieniła – nadal $6$ protonów, więc to nadal węgiel. Większa liczba masowa $A = 14$ oznacza dwa neutrony więcej: jądro jest cięższe, ale pierwiastek ten sam.'
+    final: 'Z = 6,\ N = 8'
 result: 'Oba jądra mają po **$6$ protonów** ($Z = 6$), ale różnią się liczbą neutronów ($6$ oraz $8$).'
 ```
 
@@ -288,88 +294,97 @@ items:
 title: Zadanie 1 – Rozkładamy jądra na czynniki pierwsze
 prompt: 'Podaj liczbę protonów, liczbę neutronów oraz liczbę elektronów w obojętnych atomach opisanych zapisami: a) ${}^{19}_{9}\text{F}$, b) ${}^{31}_{15}\text{P}$, c) ${}^{56}_{26}\text{Fe}$.'
 hint: 'Liczba protonów $= Z$ (dolna), liczba elektronów w obojętnym atomie $= Z$, liczba neutronów $= A - Z$ (górna minus dolna).'
-steps:
-  - label: 'Podpunkt a) – Fluor (${}^{19}_{9}\text{F}$)'
-    text: 'Z dolnej liczby odczytujemy $Z = 9$ (tyle samo protonów i elektronów w obojętnym atomie), a neutrony liczymy odejmowaniem $A - Z$:'
-    eq: |
-      \begin{aligned}
-      p^+ &: \; 9 \\
-      n^0 &: \; 19 - 9 = 10 \\
-      e^- &: \; 9
-      \end{aligned}
-    op: 'Stosujemy ten sam schemat dla atomu fosforu (${}^{31}_{15}\text{P}$)'
-    why: 'Dla każdego obojętnego atomu dolna liczba daje protony i elektrony, a różnica górnej i dolnej – neutrony.'
-  - label: 'Podpunkt b) – Fosfor (${}^{31}_{15}\text{P}$)'
-    eq: |
-      \begin{aligned}
-      p^+ &: \; 15 \\
-      n^0 &: \; 31 - 15 = 16 \\
-      e^- &: \; 15
-      \end{aligned}
-    op: 'Wyznaczamy skład obojętnego atomu żelaza (${}^{56}_{26}\text{Fe}$)'
-    why: 'Powtarzamy dokładnie te same trzy kroki dla większych liczb z jądra żelaza.'
-  - label: 'Podpunkt c) – Żelazo (${}^{56}_{26}\text{Fe}$)'
-    eq: |
-      \begin{aligned}
-      p^+ &: \; 26 \\
-      n^0 &: \; 56 - 26 = 30 \\
-      e^- &: \; 26
-      \end{aligned}
-result: 'a) fluor: $9\ \text{p}^+, 10\ \text{n}^0, 9\ \text{e}^-$; b) fosfor: $15\ \text{p}^+, 16\ \text{n}^0, 15\ \text{e}^-$; c) żelazo: $26\ \text{p}^+, 30\ \text{n}^0, 26\ \text{e}^-$.'
+idea: 'Dolna liczba $Z$ to protony. W obojętnym atomie elektronów jest tyle samo co protonów – inaczej plusy i minusy by się nie zniosły. Górna liczba $A$ to protony i neutrony razem, więc neutronów jest $A - Z$.'
+parts:
+  - label: 'a) fluor'
+    task: '{}^{19}_{9}\text{F}'
+    steps:
+      - eq: 'Z = 9,\quad A = 19'
+        op: 'Liczymy protony, neutrony i elektrony'
+        why: 'Protonów jest tyle, ile wynosi $Z$, i tyle samo elektronów. Neutrony to te cząstki z $A$, które nie są protonami: $19 - 9$.'
+      - eq: |
+          \begin{aligned}
+          p^+ &: \; 9 \\
+          n^0 &: \; 19 - 9 = 10 \\
+          e^- &: \; 9
+          \end{aligned}
+    final: '9\ \text{p}^+,\ 10\ \text{n}^0,\ 9\ \text{e}^-'
+  - label: 'b) fosfor'
+    task: '{}^{31}_{15}\text{P}'
+    steps:
+      - eq: |
+          \begin{aligned}
+          p^+ &: \; 15 \\
+          n^0 &: \; 31 - 15 = 16 \\
+          e^- &: \; 15
+          \end{aligned}
+    final: '15\ \text{p}^+,\ 16\ \text{n}^0,\ 15\ \text{e}^-'
+  - label: 'c) żelazo'
+    task: '{}^{56}_{26}\text{Fe}'
+    steps:
+      - eq: |
+          \begin{aligned}
+          p^+ &: \; 26 \\
+          n^0 &: \; 56 - 26 = 30 \\
+          e^- &: \; 26
+          \end{aligned}
+    final: '26\ \text{p}^+,\ 30\ \text{n}^0,\ 26\ \text{e}^-'
 ```
 
 ```reveal
 title: Zadanie 2 – Zapisz jądro na podstawie opisu
 prompt: 'Zapisz w postaci ${}^{A}_{Z}\text{E}$ dwa jądra: a) jądro tlenu ($\text{O}$), które zawiera $8$ protonów i $10$ neutronów, b) jądro potasu ($\text{K}$), które zawiera $19$ protonów i $21$ neutronów.'
 hint: 'Najpierw policz górną liczbę masową $A = Z + N$!'
-steps:
-  - label: 'Podpunkt a) – Liczba masowa jądra tlenu'
-    text: 'Mamy $Z = 8$ protonów i $N = 10$ neutronów. Dodajemy je ze wzoru $A = Z + N$:'
-    eq: '8 + 10 = 18'
-    op: 'Wpisujemy $A = 18$ u góry i $Z = 8$ na dole po lewej stronie symbolu $\text{O}$'
-    why: 'W zapisie jądra większa liczba masowa $A$ stoi zawsze u góry, a liczba atomowa $Z$ na dole.'
-  - label: 'Podpunkt a) – Zapis jądra tlenu'
-    eq: '{}^{18}_{8}\text{O}'
-    op: 'Obliczamy liczbę masową $A$ dla jądra potasu ($Z = 19$, $N = 21$)'
-    why: 'Podobnie jak dla tlenu, najpierw sumujemy wszystkie ciężkie cząstki w jądrze.'
-  - label: 'Podpunkt b) – Liczba masowa jądra potasu'
-    eq: '19 + 21 = 40'
-    op: 'Zapisujemy kompletny symbol jądra potasu'
-    why: 'Umieszczamy $A = 40$ u góry oraz $Z = 19$ na dole po lewej stronie symbolu $\text{K}$.'
-  - label: 'Podpunkt b) – Zapis jądra potasu'
-    eq: '{}^{40}_{19}\text{K}'
-result: 'Poprawne zapisy jąder to: a) **${}^{18}_{8}\text{O}$**, b) **${}^{40}_{19}\text{K}$**.'
+idea: 'Liczba masowa $A$ liczy wszystkie cząstki jądra – protony i neutrony razem: $A = Z + N$. W zapisie jądra $A$ stoi u góry, a liczba protonów $Z$ na dole, obie po lewej stronie symbolu.'
+parts:
+  - label: 'a) tlen: $8$ protonów, $10$ neutronów'
+    task: 'A = Z + N'
+    steps:
+      - eq: 'A = 8 + 10 = 18'
+        op: 'Wpisujemy $A$ u góry, $Z$ na dole'
+        why: 'Górne miejsce zajmuje liczba wszystkich cząstek jądra, dolne – liczba protonów, która mówi, jaki to pierwiastek. Tlen ma zawsze $8$ protonów.'
+    final: '{}^{18}_{8}\text{O}'
+  - label: 'b) potas: $19$ protonów, $21$ neutronów'
+    task: 'A = Z + N'
+    steps:
+      - eq: 'A = 19 + 21 = 40'
+        op: 'Wpisujemy $A$ u góry, $Z$ na dole'
+    final: '{}^{40}_{19}\text{K}'
 ```
 
 ```reveal
 title: Zadanie 3 – Cztery tajemnicze jądra z notatki
 prompt: 'Badacz zapisał skład czterech jąder bez podawania symboli pierwiastków: jądro P ($17\ \text{p}^+, 18\ \text{n}^0$), jądro Q ($18\ \text{p}^+, 22\ \text{n}^0$), jądro R ($17\ \text{p}^+, 20\ \text{n}^0$), jądro S ($20\ \text{p}^+, 20\ \text{n}^0$). a) Które dwa jądra są izotopami tego samego pierwiastka? b) Które dwa jądra mają taką samą liczbę masową $A$, mimo że należą do różnych pierwiastków? c) Które dwa jądra mają taką samą liczbę neutronów, ale są różnymi pierwiastkami?'
-steps:
-  - label: 'Krok 1 – Liczby masowe $A = Z + N$ dla czterech jąder'
-    text: 'Najpierw dla każdego jądra dodajemy liczbę protonów i liczbę neutronów:'
-    eq: |
-      \begin{aligned}
-      \text{P}: &\; 17 + 18 = 35 \\
-      \text{Q}: &\; 18 + 22 = 40 \\
-      \text{R}: &\; 17 + 20 = 37 \\
-      \text{S}: &\; 20 + 20 = 40
-      \end{aligned}
-    op: 'Szukamy jąder o identycznej liczbie protonów $Z$ (podpunkt a)'
-    why: 'Izotopy należą do tego samego pierwiastka, więc muszą mieć jednakowe $Z$ i różną liczbę neutronów.'
-  - label: 'Podpunkt a) – Para izotopów'
-    text: 'Jądra **P** i **R** mają po $Z = 17$ protonów (to chlor) i różną liczbę neutronów ($18$ oraz $20$):'
-    eq: '{}^{35}_{17}\text{Cl} \quad \text{oraz} \quad {}^{37}_{17}\text{Cl}'
-    op: 'Porównujemy policzone liczby masowe $A$ (podpunkt b)'
-    why: 'Szukamy dwóch jąder o tej samej górnej liczbie $A$, lecz różnych liczbach protonów $Z$.'
-  - label: 'Podpunkt b) – Ta sama liczba masowa, różne pierwiastki'
-    text: 'Jądra **Q** ($Z = 18$, argon) i **S** ($Z = 20$, wapń) mają identyczną liczbę masową $A = 40$, ale różne $Z$:'
-    eq: '18 \neq 20'
-    op: 'Porównujemy liczby neutronów z treści zadania (podpunkt c)'
-    why: 'Równa liczba neutronów nie oznacza izotopów – o pierwiastku decyduje wyłącznie liczba protonów $Z$.'
-  - label: 'Podpunkt c) – Ta sama liczba neutronów, różne pierwiastki'
-    text: 'Jądra **R** ($Z = 17$) i **S** ($Z = 20$) mają po $20$ neutronów, ale różne liczby protonów:'
-    eq: '17 \neq 20'
-result: 'a) **P i R** (izotopy chloru); b) **Q i S** ($A = 40$, argon i wapń); c) **R i S** (po $20$ neutronów, chlor i wapń).'
+idea: 'O tym, jaki to pierwiastek, decyduje tylko liczba protonów $Z$ – neutrony mogą być różne. Liczba masowa to wszystkie cząstki jądra razem: $A = Z + N$.'
+parts:
+  - label: 'a) Izotopy tego samego pierwiastka'
+    steps:
+      - eq: 'Z_{\text{P}} = Z_{\text{R}} = 17'
+        op: 'Sprawdzamy neutrony: $18$ i $20$ – różne'
+        why: 'Izotopy to atomy tego samego pierwiastka, więc muszą mieć tyle samo protonów, a różnić się tylko liczbą neutronów. Jądra P i R spełniają oba warunki; $17$ protonów ma każdy atom chloru.'
+    final: '\text{P i R – izotopy chloru}'
+  - label: 'b) Ta sama liczba masowa, różne pierwiastki'
+    task: 'A = Z + N'
+    steps:
+      - eq: |
+          \begin{aligned}
+          \text{P}: &\; 17 + 18 = 35 \\
+          \text{Q}: &\; 18 + 22 = 40 \\
+          \text{R}: &\; 17 + 20 = 37 \\
+          \text{S}: &\; 20 + 20 = 40
+          \end{aligned}
+        op: 'Takie samo $A$ mają Q i S – porównujemy ich protony'
+        why: 'Ta sama liczba masowa znaczy tylko, że w obu jądrach jest razem tyle samo cząstek. O pierwiastku decyduje liczba protonów – jeśli jest różna, to dwa różne pierwiastki.'
+      - eq: 'Z_{\text{Q}} = 18 \neq Z_{\text{S}} = 20'
+    final: '\text{Q i S (argon i wapń)},\ A = 40'
+  - label: 'c) Ta sama liczba neutronów, różne pierwiastki'
+    steps:
+      - eq: 'N_{\text{R}} = N_{\text{S}} = 20'
+        op: 'Porównujemy liczby protonów'
+        why: 'Równa liczba neutronów nie robi z jąder izotopów – pierwiastek wyznacza wyłącznie liczba protonów.'
+      - eq: 'Z_{\text{R}} = 17 \neq Z_{\text{S}} = 20'
+    final: '\text{R i S (chlor i wapń)}'
+result: 'Izotopy chloru z podpunktu a) zapiszesz jako ${}^{35}_{17}\text{Cl}$ i ${}^{37}_{17}\text{Cl}$ – liczby masowe wyszły w podpunkcie b).'
 ```
 
 ## Sprawdź się

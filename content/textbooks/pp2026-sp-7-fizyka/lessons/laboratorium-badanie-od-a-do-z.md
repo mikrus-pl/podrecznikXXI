@@ -161,32 +161,42 @@ prompt: |
   3. Sprawdź, czy ryzykowna hipoteza „dwa razy wyżej = dwa razy dalej” potwierdziła się w granicach niepewności (porównaj 5 cm z 10 cm oraz 10 cm z 20 cm).
   4. Podaj dwa realne źródła niedokładności w tym doświadczeniu.
 hint: 'Dla 15 cm dodaj trzy wyniki i podziel przez 3. Dla 20 cm odejmij najmniejszy wynik (180 cm) od największego (188 cm) i podziel tę różnicę przez 2.'
-steps:
-  - label: 'Krok 1 – Suma trzech prób dla $h = 15\ \text{cm}$'
-    text: 'Dodajemy trzy zmierzone drogi dla wysokości startu $15\ \text{cm}$.'
-    eq: '135\ \text{cm} + 141\ \text{cm} + 138\ \text{cm} = 414\ \text{cm}'
-    op: 'Dzielimy sumę przez liczbę prób ($3$)'
-    why: 'Średnia arytmetyczna to suma wszystkich wyników podzielona przez liczbę powtórzeń.'
-  - label: 'Krok 2 – Średnia droga dla $h = 15\ \text{cm}$'
-    eq: 's = \frac{414\ \text{cm}}{3} = 138\ \text{cm}'
-    op: 'Przechodzimy do punktu 2 i obliczamy rozrzut dla $h = 20\ \text{cm}$'
-    why: 'Rozrzut to różnica między największym ($188\ \text{cm}$) a najmniejszym ($180\ \text{cm}$) wynikiem z trzech prób.'
-  - label: 'Krok 3 – Rozrzut wyników dla $h = 20\ \text{cm}$'
-    eq: '188\ \text{cm} - 180\ \text{cm} = 8\ \text{cm}'
-    op: 'Dzielimy rozrzut przez $2$, aby oszacować niepewność'
-    why: 'Niepewność pomiaru szacujemy jako połowę rozrzutu całej serii.'
-  - label: 'Krok 4 – Niepewność pomiaru dla $h = 20\ \text{cm}$'
-    eq: '8\ \text{cm} : 2 = 4\ \text{cm}'
-    note: 'Zapis wyniku ze średnią ($184\ \text{cm}$) i niepewnością: $s = (184 \pm 4)\ \text{cm}$.'
-    op: 'Sprawdzamy hipotezę „dwa razy wyżej = dwa razy dalej” (punkt 3)'
-    why: 'Porównujemy średnie drogi przy podwojeniu wysokości startu: $5\ \text{cm} \to 10\ \text{cm}$ oraz $10\ \text{cm} \to 20\ \text{cm}$.'
-  - label: 'Krok 5 – Weryfikacja hipotezy'
-    eq: |
-      \begin{aligned}
-      \frac{92\ \text{cm}}{46\ \text{cm}} &= 2 \\
-      \frac{184\ \text{cm}}{92\ \text{cm}} &= 2
-      \end{aligned}
-    note: 'Na wykresie $s(h)$ punkty układają się wzdłuż prostej wychodzącej z zera (przyrost ok. $9{,}2\ \text{cm}$ drogi na każdy $1\ \text{cm}$ wysokości). **Hipoteza się potwierdziła!**'
+intro: 'Dane: drogi kulki z tabeli Oli i Tymka (trzy próby dla każdej wysokości startu). Szukane: średnia droga dla $h = 15\ \text{cm}$, wynik z niepewnością dla $h = 20\ \text{cm}$ i ocena hipotezy.'
+parts:
+  - label: '1. Średnia droga dla $h = 15\ \text{cm}$'
+    task: 's = \frac{\text{suma trzech prób}}{3}'
+    idea: 'Średnia zastępuje trzy trochę różne wyniki jednym: dodajemy je i dzielimy sumę na trzy równe części – tak, jakby każda próba dała tyle samo.'
+    steps:
+      - eq: '135\ \text{cm} + 141\ \text{cm} + 138\ \text{cm} = 414\ \text{cm}'
+        op: 'Dzielimy sumę przez liczbę prób, czyli przez $3$'
+        why: 'Kulka za każdym razem toczy się trochę inaczej – raz dalej, raz bliżej. W średniej te przypadkowe różnice w górę i w dół częściowo się znoszą.'
+      - eq: 's = \frac{414\ \text{cm}}{3}'
+    final: 's = 138\ \text{cm}'
+  - label: '2. Wynik z niepewnością dla $h = 20\ \text{cm}$'
+    task: '\text{niepewność} = \frac{\text{rozrzut}}{2}'
+    idea: '**Rozrzut** to odległość od najmniejszego do największego wyniku. Średnia ($184\ \text{cm}$) leży mniej więcej w jego środku, więc może się mylić o około połowę rozrzutu – w górę albo w dół.'
+    steps:
+      - text: 'Największy wynik to $188\ \text{cm}$, a najmniejszy $180\ \text{cm}$:'
+        eq: '\text{rozrzut} = 188\ \text{cm} - 180\ \text{cm} = 8\ \text{cm}'
+        op: 'Dzielimy rozrzut przez $2$'
+        why: 'Niepewność odmierzamy od średniej w obie strony – tyle samo w górę i tyle samo w dół. Dwie takie połówki składają się na cały rozrzut.'
+      - eq: '\text{niepewność} = 8\ \text{cm} : 2 = 4\ \text{cm}'
+        op: 'Zapisujemy średnią razem z niepewnością'
+        why: 'Zapis ze znakiem $\pm$ mówi, że prawdziwa droga leży najpewniej między $184\ \text{cm} - 4\ \text{cm} = 180\ \text{cm}$ a $184\ \text{cm} + 4\ \text{cm} = 188\ \text{cm}$.'
+    final: 's = (184 \pm 4)\ \text{cm}'
+  - label: '3. Czy „dwa razy wyżej = dwa razy dalej”?'
+    idea: 'Hipoteza mówi: gdy wysokość startu rośnie dwa razy, droga też rośnie dwa razy. „Ile razy dalej” sprawdzamy dzieleniem – drogę przy podwojonej wysokości dzielimy przez drogę przy wysokości wyjściowej.'
+    steps:
+      - text: 'Średnie drogi: $46\ \text{cm}$ (start z $5\ \text{cm}$), $92\ \text{cm}$ (z $10\ \text{cm}$), $184\ \text{cm}$ (z $20\ \text{cm}$):'
+        eq: |
+          \begin{aligned}
+          \frac{92\ \text{cm}}{46\ \text{cm}} &= 2 \\
+          \frac{184\ \text{cm}}{92\ \text{cm}} &= 2
+          \end{aligned}
+        note: 'Na wykresie $s(h)$ punkty układają się wzdłuż prostej wychodzącej z zera (przyrost ok. $9{,}2\ \text{cm}$ drogi na każdy $1\ \text{cm}$ wysokości).'
+        op: 'Porównujemy z hipotezą'
+        why: 'Centymetry dzielone przez centymetry się skracają i zostaje sama liczba – mówi, ile razy dalej potoczyła się kulka. Przy obu podwojeniach wysokości wyszło dokładnie $2$, tak jak przewidywała hipoteza.'
+    final: '\text{dwa razy wyżej} \;\to\; \text{dwa razy dalej}'
 result: |
   1. Brakująca średnia dla $h = 15\ \text{cm}$ wynosi **$138\ \text{cm}$**.
   2. Wynik dla $h = 20\ \text{cm}$ z niepewnością: **$s = (184 \pm 4)\ \text{cm}$**.
@@ -202,15 +212,23 @@ W prawdziwej nauce po pomiarach zawsze następuje rozmowa o wynikach. Nawet jeś
 title: Zagadka dyskusyjna – dwie grupy, różne liczby
 prompt: 'Dwie grupy badały Temat 1 (wypływ wody z butelki z otworem przy dnie). Grupa A zmierzyła dla wysokości 20 cm czas wypływu 200 ml wody równy 8,2 s, a dla 5 cm – 16,5 s. Grupa B użyła butelki z węższym otworem i dostała odpowiednio 15,0 s oraz 30,2 s. Czy któraś z grup popełniła błąd? Co wspólnego pokazują oba zestawy danych?'
 hint: 'Porównaj stosunek czasu przy 5 cm do czasu przy 20 cm w grupie A oraz w grupie B.'
-steps:
-  - label: 'Krok 1 – Stosunek czasów w grupie A'
-    text: 'Dzielimy czas wypływu dla $h = 5\ \text{cm}$ ($16{,}5\ \text{s}$) przez czas dla $h = 20\ \text{cm}$ ($8{,}2\ \text{s}$).'
-    eq: '\frac{16{,}5\ \text{s}}{8{,}2\ \text{s}} \approx 2{,}0'
-    op: 'Sprawdzamy ten sam stosunek czasów w grupie B'
-    why: 'Grupa B użyła węższego otworu (inny warunek stały), więc same czasy są dłuższe – sprawdzamy, czy zależność od wysokości słupa wody jest taka sama.'
-  - label: 'Krok 2 – Stosunek czasów w grupie B'
-    text: 'Dzielimy czas wypływu dla $h = 5\ \text{cm}$ ($30{,}2\ \text{s}$) przez czas dla $h = 20\ \text{cm}$ ($15{,}0\ \text{s}$).'
-    eq: '\frac{30{,}2\ \text{s}}{15{,}0\ \text{s}} \approx 2{,}0'
+intro: 'Dane: grupa A – $8{,}2\ \text{s}$ przy $20\ \text{cm}$ i $16{,}5\ \text{s}$ przy $5\ \text{cm}$; grupa B (węższy otwór) – $15{,}0\ \text{s}$ przy $20\ \text{cm}$ i $30{,}2\ \text{s}$ przy $5\ \text{cm}$. Szukane: czy któraś grupa się pomyliła i co wspólnego pokazują oba zestawy danych.'
+idea: 'Grupa B miała węższy otwór – inny warunek stały – więc wszystkie jej czasy są dłuższe i samych liczb nie da się porównać wprost. Porównujemy więc, **ile razy** dłużej wypływa woda przy $5\ \text{cm}$ niż przy $20\ \text{cm}$ – czyli iloraz czasów w każdej grupie.'
+parts:
+  - label: 'a) Grupa A'
+    task: '\frac{\text{czas przy } 5\ \text{cm}}{\text{czas przy } 20\ \text{cm}}'
+    steps:
+      - eq: '\frac{16{,}5\ \text{s}}{8{,}2\ \text{s}}'
+        op: 'Dzielimy – sekundy się skracają'
+        why: 'Sekundy dzielone przez sekundy znikają i zostaje sama liczba. Mówi ona, ile razy dłużej wypływała woda przy niższym słupie.'
+    final: '\frac{16{,}5\ \text{s}}{8{,}2\ \text{s}} \approx 2{,}0'
+  - label: 'b) Grupa B'
+    task: '\frac{\text{czas przy } 5\ \text{cm}}{\text{czas przy } 20\ \text{cm}}'
+    steps:
+      - eq: '\frac{30{,}2\ \text{s}}{15{,}0\ \text{s}}'
+        op: 'Dzielimy – sekundy się skracają'
+        why: 'Czasy grupy B są dłuższe niż w grupie A, ale iloraz liczymy tak samo. To on pozwala porównać obie grupy mimo różnych otworów.'
+    final: '\frac{30{,}2\ \text{s}}{15{,}0\ \text{s}} \approx 2{,}0'
 result: 'Żadna z grup nie popełniła błędu – różne liczby wynikają z innej wielkości otworu. Obie grupy odkryły jednak **tę samą regułę fizyczną**: przy czterokrotnie mniejszej wysokości słupa wody (z $20\ \text{cm}$ na $5\ \text{cm}$) woda wypływa mniej więcej **dwa razy wolniej**. Gdy niezależne zespoły dochodzą do tej samej zależności, wynik jest dużo bardziej wiarygodny!'
 ```
 

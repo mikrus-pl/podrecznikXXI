@@ -89,14 +89,20 @@ answer: '**Pytanie:** czy wysokość odbicia piłki zależy od rodzaju podłoża
 ```reveal
 title: Zadanie 2 – działka elementarna
 prompt: 'Na siłomierzu między liczbami 1 N i 2 N jest 10 odstępów. Ile wynosi działka elementarna? Zakres siłomierza to 5 N. Czy można nim zmierzyć siłę 8 N?'
-steps:
-  - label: 'Krok 1 – Różnica między sąsiednimi opisanymi kreskami'
-    eq: '2\ \text{N} - 1\ \text{N} = 1\ \text{N}'
-    op: 'Dzielimy tę różnicę przez liczbę odstępów ($10$)'
-    why: 'Między kreskami $1\ \text{N}$ i $2\ \text{N}$ znajduje się $10$ jednakowych odstępów – każdy z nich to jedna działka elementarna.'
-  - label: 'Krok 2 – Wartość działki elementarnej'
-    eq: '1\ \text{N} : 10 = 0{,}1\ \text{N}'
-    note: 'Porównanie z zakresem: siła $8\ \text{N}$ przekracza zakres siłomierza ($5\ \text{N}$), więc można by uszkodzić jego sprężynę.'
+intro: 'Dane: między liczbami $1\ \text{N}$ i $2\ \text{N}$ jest $10$ odstępów, zakres siłomierza to $5\ \text{N}$. Szukane: działka elementarna i to, czy da się zmierzyć siłę $8\ \text{N}$.'
+parts:
+  - label: 'a) Działka elementarna'
+    task: '\text{działka} = \frac{\text{różnica dwóch liczb na podziałce}}{\text{liczba odstępów między nimi}}'
+    idea: 'Działka mówi, ile niutonów przypada na jeden odstęp między sąsiednimi kreskami. Odcinek od $1\ \text{N}$ do $2\ \text{N}$ dzielimy na tyle równych kawałków, ile jest w nim odstępów.'
+    steps:
+      - eq: '2\ \text{N} - 1\ \text{N} = 1\ \text{N}'
+        op: 'Dzielimy tę różnicę przez liczbę odstępów, czyli przez $10$'
+        why: 'Odstępy są jednakowe, więc każdy dostaje dziesiątą część z $1\ \text{N}$. Dzielimy samą liczbę – $10$ to liczba odstępów – więc wynik zostaje w niutonach.'
+      - eq: '\text{działka} = 1\ \text{N} : 10'
+    final: '\text{działka} = 0{,}1\ \text{N}'
+  - label: 'b) Czy zmierzymy siłę $8\ \text{N}$?'
+    idea: '**Zakres** to największa siła, jaką siłomierz może zmierzyć – tu $5\ \text{N}$. Większa siła rozciągnęłaby sprężynę poza skalę i mogłaby ją uszkodzić.'
+    final: '8\ \text{N} > 5\ \text{N}'
 result: 'Działka elementarna wynosi **$0{,}1\ \text{N}$**. Siły **$8\ \text{N}$** zmierzyć tym siłomierzem nie można, bo przekracza jego zakres ($5\ \text{N}$).'
 ```
 
@@ -104,28 +110,33 @@ result: 'Działka elementarna wynosi **$0{,}1\ \text{N}$**. Siły **$8\ \text{N}
 title: Zadanie 3 – seria pomiarów
 prompt: 'Czas 10 wahnięć wahadła zmierzono 4 razy: 14,1 s; 14,4 s; 14,2 s; 14,3 s. Oblicz średni czas 10 wahnięć i okres wahadła. Oszacuj niepewność czasu 10 wahnięć.'
 hint: Najpierw średnia z czterech wyników, potem podziel ją przez 10.
-steps:
-  - label: 'Krok 1 – Suma czterech pomiarów czasu $10$ wahnięć'
-    eq: '14{,}1\ \text{s} + 14{,}4\ \text{s} + 14{,}2\ \text{s} + 14{,}3\ \text{s} = 57{,}0\ \text{s}'
-    op: 'Dzielimy sumę przez liczbę pomiarów ($4$)'
-    why: 'Średnia arytmetyczna z serii czterech pomiarów zmniejsza wpływ przypadkowych pomyłek stopera.'
-  - label: 'Krok 2 – Średni czas $10$ wahnięć'
-    eq: 't = 57{,}0\ \text{s} : 4 = 14{,}25\ \text{s}'
-    op: 'Dzielimy średni czas przez $10$, aby uzyskać okres jednego wahnięcia'
-    why: 'Zmierzyliśmy czas $10$ pełnych wahnięć naraz, więc jedno wahnięcie trwa dziesięć razy krócej.'
-  - label: 'Krok 3 – Okres wahadła'
-    eq: 'T = 14{,}25\ \text{s} : 10 \approx 1{,}43\ \text{s}'
-    note: 'Dokładny iloraz wynosi $1{,}425\ \text{s}$, po zaokrągleniu do setnych sekundy to $1{,}43\ \text{s}$.'
-    op: 'Obliczamy rozrzut wyników czasu $10$ wahnięć'
-    why: 'Odejmujemy najmniejszy wynik ($14{,}1\ \text{s}$) od największego ($14{,}4\ \text{s}$), żeby oszacować niepewność.'
-  - label: 'Krok 4 – Rozrzut wyników'
-    eq: '14{,}4\ \text{s} - 14{,}1\ \text{s} = 0{,}3\ \text{s}'
-    op: 'Dzielimy rozrzut przez $2$'
-    why: 'Niepewność pomiaru szacujemy jako połowę rozrzutu całej serii.'
-  - label: 'Krok 5 – Niepewność czasu $10$ wahnięć'
-    eq: '0{,}3\ \text{s} : 2 = 0{,}15\ \text{s}'
-    note: 'Niepewność okresu jest dziesięć razy mniejsza: $0{,}15\ \text{s} : 10 = 0{,}015\ \text{s}$ (czyli ok. $0{,}02\ \text{s}$).'
-result: 'Średni czas $10$ wahnięć wynosi **$14{,}25\ \text{s}$** z niepewnością **$0{,}15\ \text{s}$**, a okres wahadła to ok. **$1{,}43\ \text{s}$** (niepewność ok. **$0{,}02\ \text{s}$**).'
+intro: 'Dane: czas $10$ wahnięć zmierzony cztery razy: $14{,}1\ \text{s}$; $14{,}4\ \text{s}$; $14{,}2\ \text{s}$; $14{,}3\ \text{s}$. Szukane: średni czas $10$ wahnięć, okres $T$ i niepewność czasu $10$ wahnięć.'
+parts:
+  - label: 'a) Średni czas $10$ wahnięć i okres'
+    task: 'T = \frac{t}{10}'
+    idea: 'Najpierw łączymy cztery pomiary w jeden wynik – średnią $t$. To czas **dziesięciu** wahnięć, a okres to czas **jednego** pełnego wahnięcia, więc średnią dzielimy jeszcze przez $10$.'
+    steps:
+      - eq: '14{,}1\ \text{s} + 14{,}4\ \text{s} + 14{,}2\ \text{s} + 14{,}3\ \text{s} = 57{,}0\ \text{s}'
+        op: 'Dzielimy sumę przez liczbę pomiarów, czyli przez $4$'
+        why: 'Pomyłki palca na stoperze są raz w górę, raz w dół. W średniej z czterech pomiarów częściowo się znoszą, więc leży ona bliżej prawdziwego czasu niż pojedynczy wynik.'
+      - eq: 't = 57{,}0\ \text{s} : 4 = 14{,}25\ \text{s}'
+        op: 'Dzielimy średni czas przez $10$'
+        why: 'Zmierzyliśmy czas $10$ pełnych wahnięć naraz. Kolejne wahnięcia trwają tyle samo, więc jedno trwa dziesięć razy krócej.'
+      - eq: 'T = 14{,}25\ \text{s} : 10 = 1{,}425\ \text{s}'
+        op: 'Zaokrąglamy do setnych części sekundy'
+        why: 'Cyfra tysięcznych to $5$, więc cyfrę setnych zaokrąglamy w górę: z $1{,}425$ robi się $1{,}43$.'
+    final: 'T \approx 1{,}43\ \text{s}'
+  - label: 'b) Niepewność czasu $10$ wahnięć'
+    task: '\text{niepewność} = \frac{\text{rozrzut}}{2}'
+    idea: '**Rozrzut** to odległość od najmniejszego do największego wyniku. Średnia leży mniej więcej w jego środku, więc może się mylić o około połowę rozrzutu – w górę albo w dół.'
+    steps:
+      - text: 'Największy wynik to $14{,}4\ \text{s}$, a najmniejszy $14{,}1\ \text{s}$:'
+        eq: '\text{rozrzut} = 14{,}4\ \text{s} - 14{,}1\ \text{s} = 0{,}3\ \text{s}'
+        op: 'Dzielimy rozrzut przez $2$'
+        why: 'Niepewność odmierzamy od średniej w obie strony – tyle samo w górę i tyle samo w dół. Dwie takie połówki składają się na cały rozrzut.'
+      - eq: '\text{niepewność} = 0{,}3\ \text{s} : 2'
+    final: '\text{niepewność} = 0{,}15\ \text{s}'
+result: 'Średni czas $10$ wahnięć wynosi **$14{,}25\ \text{s}$** z niepewnością **$0{,}15\ \text{s}$**, a okres wahadła to ok. **$1{,}43\ \text{s}$** (niepewność ok. **$0{,}02\ \text{s}$**). Niepewność okresu jest dziesięć razy mniejsza: okres to dziesiąta część zmierzonego czasu, więc pomyłka też dzieli się na $10$ – $0{,}15\ \text{s} : 10 = 0{,}015\ \text{s}$.'
 ```
 
 ```reveal

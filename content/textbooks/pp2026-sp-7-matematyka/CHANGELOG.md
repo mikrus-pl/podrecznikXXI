@@ -6,6 +6,17 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.3.1] – 2026-11-30
+
+### Zmieniono
+- Rozwiązania krok po kroku w 47 lekcjach w układzie zatwierdzonym w klasach IV–V: na górze zadanie, „Sposób”, wiersze rachunku z krótkim opisem, co robimy, i „Wynik”; osobne podpunkty i przypadki we własnych kartach, bez strzałek między nimi. W starszych klasach z większym „krokiem wstecz”: „Sposób” przypomina regułę, z której korzystamy, i mówi prostymi słowami, co ona znaczy, „Dlaczego tak?” zostaje przy każdym kroku, który ją stosuje, a duże przeskoki są rozbite na pojedyncze przekształcenia. Usunięte nagłówki kroków („Krok 2 – …”) i objaśnienia-wypełniacze (955 → 738). Rachunki i wyniki bez zmian (przeliczone automatycznie).
+
+### Poprawiono
+- Sprawdziany: punktacja zapisana raz – suma punktów w krokach zgadza się z punktacją zadania (wcześniej np. zadanie za 3 pkt miało w krokach 6 × „1 pkt”).
+- „Sprawdzian – statystyka”, zadanie 10: „dwóch rowerzystek” (w treści Maja i Pola).
+- „Szacowanie pierwiastków”, zadanie 2: tytuł zgodny z treścią – „bok pokoju i listwy przypodłogowe” (było: „wykładzina”).
+- Zadanie o suszeniu jabłek: „masa” zamiast „ciężar”.
+
 ## [0.3.0] – 2026-11-30
 
 ### Zmieniono

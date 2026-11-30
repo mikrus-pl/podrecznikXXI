@@ -419,21 +419,36 @@ prompt: |
   - c) $\text{CH}_3\text{COOH} \xrightarrow{\text{H}_2\text{O}} 4\,\text{H}^+ + \text{C}_2\text{O}_2^{4-}$
   - d) $\text{Cu(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Cu}^{2+} + 2\,\text{OH}^-$
 hint: 'Sprawdź osobno: czy dwa jony $\text{H}^+$ pływają osobno czy razem, jak zapisuje się dwa aniony $\text{OH}^-$, ile wodorów odrywa się z kwasu octowego oraz czy $\text{Cu(OH)}_2$ rozpuszcza się w wodzie.'
-steps:
-  - label: 'Podpunkt a) – kwas węglowy'
-    text: 'Błąd: dwa kationy wodoru pływają osobno jako $2\,\text{H}^+$ (nie $\text{H}_2^+$), a reszta węglanowa ma ładunek $2-$. Poprawny zapis:'
-    eq: '\text{H}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} 2\,\text{H}^+ + \text{CO}_3^{2-}'
-    note: 'Bilans ładunków: $2 \cdot (+1) + (-2) = 0$.'
-  - label: 'Podpunkt b) – zasada barowa'
-    text: 'Błąd: dwójka musi stać **przed** anionem wodorotlenkowym jako współczynnik, a nie jako indeks dolny. Poprawny zapis:'
-    eq: '\text{Ba(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Ba}^{2+} + 2\,\text{OH}^-'
-    note: 'Bilans ładunków: $+2 + 2 \cdot (-1) = 0$.'
-  - label: 'Podpunkt c) – kwas octowy'
-    text: 'Błąd: z cząsteczki kwasu octowego odrywa się tylko **jeden** kation wodoru (z grupy $-\text{COOH}$). Poprawny zapis:'
-    eq: '\text{CH}_3\text{COOH} \xrightarrow{\text{H}_2\text{O}} \text{CH}_3\text{COO}^- + \text{H}^+'
-    note: 'Bilans ładunków: $-1 + (+1) = 0$.'
-  - label: 'Podpunkt d) – wodorotlenek miedzi(II)'
-    text: 'Błąd: wodorotlenek miedzi(II) ($\text{Cu(OH)}_2$) jest praktycznie **nierozpuszczalny w wodzie**, więc nie tworzy zasady i **nie piszemy** dla niego równania dysocjacji elektrolitycznej.'
+idea: 'Przy dysocjacji obojętna drobina rozpada się w wodzie na jony. Atomy zostają te same, a ładunki dodatnie i ujemne powstają razem – więc po prawej stronie suma ładunków musi wynosić $0$. Każdy jon pływa osobno, dlatego liczbę jonów zapisujemy współczynnikiem **przed** jonem.'
+parts:
+  - label: 'a) kwas węglowy'
+    task: '\text{H}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}_2^+ + \text{CO}_3^-'
+    idea: 'Każdy atom wodoru odrywa się od kwasu **osobno** jako $\text{H}^+$ – dwa kationy to $2\,\text{H}^+$, nie $\text{H}_2^+$. Reszta kwasowa zabiera tyle ładunków ujemnych, ile wodorów oddał kwas: $\text{CO}_3^{2-}$.'
+    steps:
+      - eq: '2 \cdot (+1) + (-2) = 0'
+        op: 'Zapisujemy poprawne równanie'
+        why: 'Dwa plusy dwóch kationów $\text{H}^+$ i dwa minusy reszty $\text{CO}_3^{2-}$ dają razem zero – tak jak cząsteczka kwasu przed rozpadem.'
+    final: '\text{H}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} 2\,\text{H}^+ + \text{CO}_3^{2-}'
+  - label: 'b) zasada barowa'
+    task: '\text{Ba(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Ba}^{2+} + \text{OH}_2^-'
+    idea: 'Wodorotlenek oddaje dwa osobne aniony $\text{OH}^-$, więc dwójka stoi **przed** jonem jako współczynnik. Indeks w „$\text{OH}_2^-$” zmieniałby budowę jonu – oznaczałby jeden jon z dwoma atomami wodoru.'
+    steps:
+      - eq: '(+2) + 2 \cdot (-1) = 0'
+        op: 'Zapisujemy poprawne równanie'
+        why: 'Kation baru ma ładunek $2+$, więc do równowagi potrzeba dwóch anionów o ładunku $1-$.'
+    final: '\text{Ba(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Ba}^{2+} + 2\,\text{OH}^-'
+  - label: 'c) kwas octowy'
+    task: '\text{CH}_3\text{COOH} \xrightarrow{\text{H}_2\text{O}} 4\,\text{H}^+ + \text{C}_2\text{O}_2^{4-}'
+    idea: 'Kwas octowy ma cztery atomy wodoru, ale w wodzie odrywa się tylko **jeden** – ten z grupy $-\text{COOH}$. Trzy wodory grupy $\text{CH}_3$ zostają w anionie octanowym.'
+    steps:
+      - eq: '-1 + (+1) = 0'
+        op: 'Zapisujemy poprawne równanie'
+        why: 'Z obojętnej cząsteczki odchodzi jeden $\text{H}^+$, więc reszta zostaje z jednym ładunkiem ujemnym: $\text{CH}_3\text{COO}^-$.'
+    final: '\text{CH}_3\text{COOH} \xrightarrow{\text{H}_2\text{O}} \text{CH}_3\text{COO}^- + \text{H}^+'
+  - label: 'd) wodorotlenek miedzi(II)'
+    task: '\text{Cu(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Cu}^{2+} + 2\,\text{OH}^-'
+    idea: 'Atomy i ładunki się tu zgadzają – błąd jest chemiczny. Na jony rozpada się tylko substancja, która rozpuściła się w wodzie. Wodorotlenek miedzi(II) jest praktycznie **nierozpuszczalny**: zostaje osadem, jego jony nie przechodzą do roztworu, więc nie tworzy zasady.'
+    final: '\text{Cu(OH)}_2\text{: nie zapisujemy równania dysocjacji}'
 result: 'Pamiętaj o trzech zasadach: współczynnik stoi przed jonem (nigdy jako indeks), z kwasu octowego odrywa się tylko jeden jon $\text{H}^+$, a dla wodorotlenków nierozpuszczalnych nie zapisujemy dysocjacji.'
 ```
 

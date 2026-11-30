@@ -2,6 +2,14 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.5.1] – 2026-11-30
+
+### Zmieniono
+- Rozwiązania krok po kroku w 23 lekcjach w układzie zatwierdzonym w klasach IV–V: na górze zadanie, „Sposób”, wiersze rachunku z krótkim opisem, co robimy, i „Wynik”; osobne podpunkty i przypadki we własnych kartach, bez strzałek między nimi. W starszych klasach z większym „krokiem wstecz”: „Sposób” przypomina regułę lub prawo, z której korzystamy, i mówi prostymi słowami, co ona znaczy, „Dlaczego tak?” zostaje przy każdym kroku, który ją stosuje, a duże przeskoki są rozbite na pojedyncze przekształcenia; dane i szukane na początku zadania, jednostki w każdym wierszu. Usunięte nagłówki kroków („Krok 2 – …”) i objaśnienia-wypełniacze (220 → 136). Rachunki i wyniki bez zmian (przeliczone automatycznie).
+
+### Poprawiono
+- Literówka „huśtawki wagowej” w zadaniu o dźwigni; dane $g = 10$ N/kg dopisane tam, gdzie zadanie ich wymaga.
+
 ## [0.5.0] – 2026-11-30
 
 ### Zmieniono

@@ -87,19 +87,21 @@ Pewnie pamiętasz z klasy piątej cechy podzielności przez $2$, $3$, $4$, $5$, 
 | **$9$** | **Suma cyfr** dzieli się przez $9$ | Ten sam powód: $9, 99, 999\ldots$ dzielą się przez $9$, więc o reszcie decyduje suma cyfr. | $243$, bo $2+4+3=9$ |
 
 ```derivation
-title: 'Dlaczego suma cyfr decyduje o podzielności przez 9 (przykład 243)'
+title: 'Dlaczego suma cyfr decyduje o podzielności przez 9?'
 intro: 'Rozpiszmy liczbę $243$ na setki, dziesiątki i jedności, aby zobaczyć, skąd bierze się cecha podzielności przez $3$ i $9$.'
+task: '243 = (\text{wielokrotność } 9) + (2 + 4 + 3)'
+idea: 'Każda setka to $99 + 1$, a każda dziesiątka to $9 + 1$. Liczby $99$ i $9$ dzielą się przez $9$, a z pozostałych jedynek zbiera się dokładnie suma cyfr.'
 steps:
-  - label: 'Krok 1 – Zapis dziesiętny liczby 243'
-    eq: '243 = 2 \cdot 100 + 4 \cdot 10 + 3'
-    op: 'Zapisujemy $100$ jako $99 + 1$ oraz $10$ jako $9 + 1$'
-    why: 'Chcemy oddzielić liczby podzielne przez $9$ (czyli $99$ i $9$) od pojedynczych jedynek, które tworzą cyfry liczby.'
-  - label: 'Krok 2 – Wydzielenie dziewiątek'
-    eq: '243 = 2 \cdot (99 + 1) + 4 \cdot (9 + 1) + 3'
-    op: 'Grupujemy składniki z dziewiątkami w pierwszym nawiasie, a same cyfry w drugim'
-    why: 'Pierwszy nawias zawsze dzieli się przez $9$ (i przez $3$), bez względu na to, jakie są cyfry liczby.'
-  - label: 'Krok 3 – Podział na część podzielną przez 9 i sumę cyfr'
-    eq: '243 = (2 \cdot 99 + 4 \cdot 9) + (2 + 4 + 3)'
+  - eq: '243 = 2 \cdot 100 + 4 \cdot 10 + 3'
+    op: 'Zapisujemy $100$ jako $99 + 1$, a $10$ jako $9 + 1$'
+    why: 'Chcemy oddzielić liczby podzielne przez $9$ (czyli $99$ i $9$) od pojedynczych jedynek.'
+  - eq: '243 = 2 \cdot (99 + 1) + 4 \cdot (9 + 1) + 3'
+    op: 'Mnożymy cyfry przez nawiasy'
+    why: 'Mnożenie jest rozdzielne względem dodawania: $2 \cdot (99 + 1) = 2 \cdot 99 + 2 \cdot 1$. Dwie setki to dwie „dziewięćdziesiątki dziewiątki” i jeszcze dwie jedynki.'
+  - eq: '243 = 2 \cdot 99 + 2 + 4 \cdot 9 + 4 + 3'
+    op: 'Zbieramy razem składniki z dziewiątkami, a osobno same cyfry'
+    why: 'Składniki sumy można przestawiać i grupować dowolnie – suma się nie zmienia.'
+final: '243 = (2 \cdot 99 + 4 \cdot 9) + (2 + 4 + 3)'
 result: 'Pierwszy nawias zawsze dzieli się przez $9$ i przez $3$. Dlatego całą resztę z dzielenia przez $9$ przechowuje sama **suma cyfr**: $2 + 4 + 3 = 9$!'
 ```
 
@@ -195,28 +197,28 @@ parts:
 ```
 
 ```derivation
-title: 'Przykład – Rozkład liczb 72 i 84 na czynniki pierwsze'
+title: 'Przykład – rozkład dwóch liczb na czynniki pierwsze'
 intro: 'Rozłóżmy $72$ metodą kolejnych dzieleń („z kreseczką”), a $84$ metodą drzewka.'
-steps:
-  - label: 'Krok 1 – Liczba 72: dzielenie przez 2'
-    eq: '72 : 2 = 36, \qquad 36 : 2 = 18, \qquad 18 : 2 = 9'
-    op: 'Liczba $9$ nie dzieli się przez $2$, więc przechodzimy do kolejnej liczby pierwszej – $3$'
-    why: 'Dzielimy przez najmniejszą pasującą liczbę pierwszą aż do otrzymania $1$.'
-  - label: 'Krok 2 – Dokończenie rozkładu liczby 72'
-    eq: '9 : 3 = 3, \qquad 3 : 3 = 1'
-    op: 'Zapisujemy iloczyn wszystkich dzielników pierwszych (trzy dwójki i dwie trójki)'
-    why: 'Powtarzające się czynniki możemy zapisać krócej za pomocą potęg.'
-  - label: 'Krok 3 – Wynik rozkładu dla 72'
-    eq: '72 = 2 \cdot 2 \cdot 2 \cdot 3 \cdot 3 = 2^3 \cdot 3^2'
-    op: 'Rozkładamy liczbę $84$ metodą drzewka od pary $4 \cdot 21$'
-    why: 'Można zacząć od dowolnego rozbicia liczby złożonej na mniejsze czynniki.'
-  - label: 'Krok 4 – Liczba 84: pierwsze rozbicie'
-    eq: '84 = 4 \cdot 21'
-    op: 'Rozkładamy obie gałęzie na liczby pierwsze ($4 = 2 \cdot 2$, $21 = 3 \cdot 7$)'
-    why: 'Zatrzymujemy się dopiero wtedy, gdy wszystkie czynniki są liczbami pierwszymi.'
-  - label: 'Krok 5 – Wynik rozkładu dla 84'
-    eq: '84 = 2 \cdot 2 \cdot 3 \cdot 7 = 2^2 \cdot 3 \cdot 7'
-result: 'Mamy **$72 = 2^3 \cdot 3^2$** oraz **$84 = 2^2 \cdot 3 \cdot 7$**. Niezależnie od kolejności dzielenia zawsze dostaniesz ten sam zestaw klocków pierwszych!'
+idea: 'Rozkład na czynniki pierwsze to zapis liczby jako iloczynu samych liczb pierwszych. Dzielimy albo rozbijamy na iloczyn tak długo, aż zostaną same liczby pierwsze; powtarzające się czynniki zapisujemy potęgą.'
+parts:
+  - label: '$72$ – kolejne dzielenia'
+    idea: 'Dzielimy przez najmniejszą liczbę pierwszą, przez którą się da: przez $2$, dopóki się dzieli, potem przez $3$ – aż dojdziemy do $1$.'
+    steps:
+      - eq: '72 : 2 = 36, \qquad 36 : 2 = 18, \qquad 18 : 2 = 9'
+        op: 'Dzielimy przez kolejną liczbę pierwszą, $3$'
+        why: '$9$ jest nieparzyste, więc przez $2$ już się nie dzieli.'
+      - eq: '9 : 3 = 3, \qquad 3 : 3 = 1'
+        op: 'Zapisujemy iloczyn wszystkich dzielników'
+        why: 'Dzieliliśmy trzy razy przez $2$ i dwa razy przez $3$, więc $72$ jest iloczynem właśnie tych liczb. Powtarzający się czynnik zapisujemy potęgą: $2 \cdot 2 \cdot 2 = 2^3$.'
+    final: '72 = 2 \cdot 2 \cdot 2 \cdot 3 \cdot 3 = 2^3 \cdot 3^2'
+  - label: '$84$ – drzewko'
+    idea: 'Rozbijamy liczbę na dowolny iloczyn dwóch mniejszych liczb, a potem każdą gałąź dalej – aż na końcach zostaną same liczby pierwsze.'
+    steps:
+      - eq: '84 = 4 \cdot 21'
+        op: 'Rozkładamy obie gałęzie: $4 = 2 \cdot 2$, $21 = 3 \cdot 7$'
+        why: 'Zatrzymujemy się dopiero wtedy, gdy wszystkie czynniki są liczbami pierwszymi – $2$, $3$ i $7$ już się nie rozkładają.'
+    final: '84 = 2 \cdot 2 \cdot 3 \cdot 7 = 2^2 \cdot 3 \cdot 7'
+result: 'Niezależnie od kolejności dzielenia zawsze dostaniesz ten sam zestaw klocków pierwszych!'
 ```
 
 ## Dzielenie z resztą i własności reszt
@@ -306,20 +308,23 @@ parts:
 Na klasowe mikołajki przygotowano **48 czekoladek** i **36 mandarynek**. Chcemy spakować wszystko bez reszty w jak największą liczbę jednakowych paczek. Ile paczek powstanie i co znajdzie się w każdej z nich?
 
 ```derivation
-title: 'Obliczanie NWD(48, 36) i zawartości paczek'
-steps:
-  - label: 'Krok 1 – Rozkład obu liczb na czynniki pierwsze'
-    text: 'Pogrubiamy wspólne czynniki występujące w obu rozkładach:'
-    eq: '\begin{aligned} 48 &= \mathbf{2} \cdot \mathbf{2} \cdot 2 \cdot 2 \cdot \mathbf{3} \\ 36 &= \mathbf{2} \cdot \mathbf{2} \cdot \mathbf{3} \cdot 3 \end{aligned}'
-    op: 'Mnożymy tylko wspólne czynniki (dwie dwójki i jedną trójkę)'
-    why: 'Iloczyn wspólnych czynników daje największą liczbę identycznych paczek bez reszty.'
-  - label: 'Krok 2 – Największy wspólny dzielnik'
-    eq: '\text{NWD}(48, 36) = 2 \cdot 2 \cdot 3 = 12'
-    op: 'Dzielimy liczbę czekoladek i mandarynek przez $12$ paczek'
-    why: 'Sprawdzamy, po ile sztuk każdego przysmaku trafi do jednej paczki.'
-  - label: 'Krok 3 – Zawartość jednej paczki'
-    eq: '48 : 12 = 4, \qquad 36 : 12 = 3'
-result: 'Powstanie maksymalnie **$12$ jednakowych paczek**, a w każdej znajdą się **$4$ czekoladki** oraz **$3$ mandarynki**.'
+title: 'Obliczanie NWD i zawartości paczek'
+idea: 'Paczek ma być jak najwięcej, a ich liczba musi dzielić bez reszty i $48$, i $36$ – szukamy więc największego wspólnego dzielnika (NWD).'
+parts:
+  - label: 'a) Ile paczek powstanie?'
+    task: '\text{NWD}(48, 36)'
+    idea: 'Rozkładamy obie liczby na czynniki pierwsze. NWD to iloczyn czynników wspólnych dla obu rozkładów.'
+    steps:
+      - text: 'Pogrubiamy wspólne czynniki występujące w obu rozkładach:'
+        eq: '\begin{aligned} 48 &= \mathbf{2} \cdot \mathbf{2} \cdot 2 \cdot 2 \cdot \mathbf{3} \\ 36 &= \mathbf{2} \cdot \mathbf{2} \cdot \mathbf{3} \cdot 3 \end{aligned}'
+        op: 'Mnożymy tylko wspólne czynniki: dwie dwójki i jedną trójkę'
+        why: 'Liczba zbudowana ze wspólnych klocków mieści się bez reszty w obu liczbach. Gdy weźmiemy wszystkie wspólne klocki, dostaniemy największą taką liczbę.'
+    final: '\text{NWD}(48, 36) = 2 \cdot 2 \cdot 3 = 12'
+  - label: 'b) Co będzie w jednej paczce?'
+    idea: 'Każda z $12$ paczek dostaje tyle samo, więc liczbę czekoladek i liczbę mandarynek dzielimy przez $12$.'
+    steps:
+      - eq: '48 : 12 = 4, \qquad 36 : 12 = 3'
+    final: '\text{w paczce: } 4 \text{ czekoladki i } 3 \text{ mandarynki}'
 ```
 
 ### Przykład 2 – spotkanie autobusów (NWW)
@@ -327,15 +332,17 @@ result: 'Powstanie maksymalnie **$12$ jednakowych paczek**, a w każdej znajdą 
 Z pętli o godzinie **8:00** jednocześnie odjechały autobusy linii 14 i linii 25. Autobus linii 14 rusza co **12 minut**, a autobus linii 25 co **18 minut**. O której godzinie znów wyruszą razem?
 
 ```derivation
-title: 'Obliczanie NWW(12, 18) i godziny ponownego spotkania'
+title: 'Obliczanie NWW i godziny ponownego spotkania'
+task: '\text{NWW}(12, 18)'
+idea: 'Autobusy wyruszą razem po czasie, który jest wielokrotnością i $12$, i $18$ minut – szukamy najmniejszej wspólnej wielokrotności (NWW). Musi ona zawierać cały rozkład każdej z liczb: bierzemy rozkład jednej i dopisujemy czynniki, których brakuje do drugiej.'
 steps:
-  - label: 'Krok 1 – Rozkład obu czasów na czynniki pierwsze'
-    eq: '\begin{aligned} 12 &= 2 \cdot 2 \cdot 3 \\ 18 &= 2 \cdot 3 \cdot 3 \end{aligned}'
+  - eq: '\begin{aligned} 12 &= 2 \cdot 2 \cdot 3 \\ 18 &= 2 \cdot 3 \cdot 3 \end{aligned}'
     op: 'Bierzemy cały rozkład liczby $12$ i dopisujemy brakującą drugą trójkę z $18$'
-    why: 'W $12 = 2 \cdot 2 \cdot 3$ mamy już jedną dwójkę i jedną trójkę, więc do zbudowania też liczby $18$ brakuje tylko jeszcze jednej trójki.'
-  - label: 'Krok 2 – Najmniejsza wspólna wielokrotność'
-    eq: '\text{NWW}(12, 18) = 2 \cdot 2 \cdot 3 \cdot 3 = 36'
+    why: 'W $12 = 2 \cdot 2 \cdot 3$ jest już jedna dwójka i jedna trójka. Do zbudowania $18 = 2 \cdot 3 \cdot 3$ brakuje tylko drugiej trójki.'
+  - eq: '\text{NWW}(12, 18) = 2 \cdot 2 \cdot 3 \cdot 3 = 36'
     note: 'Sprawdzenie wielokrotnościami: linia 14 jedzie po $12, 24, \mathbf{36}$ minutach, a linia 25 po $18, \mathbf{36}$ minutach.'
+    op: 'Doliczamy $36$ minut do godziny $8{:}00$'
+final: '8{:}00 + 36\text{ min} = 8{:}36'
 result: 'Oba autobusy spotkają się znowu po **$36$ minutach**, czyli o godzinie **8:36**.'
 ```
 
@@ -365,37 +372,32 @@ Spróbuj rozwiązać poniższe zadania samodzielnie na kartce, a potem odkryj od
 title: 'Zadanie 1 – ukryta cyfra i podzielność przez 9'
 prompt: 'Jaką cyfrę można wpisać w miejsce gwiazdki w liczbie czterocyfrowej $4\star 32$, aby otrzymana liczba była podzielna przez $9$? Znajdź **wszystkie** możliwe rozwiązania.'
 hint: 'Dodaj trzy znane cyfry i zastanów się, ile brakuje do wielokrotności liczby 9 (czyli 9 albo 18).'
+idea: 'Liczba dzieli się przez $9$, gdy suma jej cyfr dzieli się przez $9$ – bo $10 = 9 + 1$, $100 = 99 + 1$ itd. Liczymy sumę znanych cyfr i szukamy cyfr od $0$ do $9$, które dopełnią ją do wielokrotności $9$.'
 steps:
-  - label: 'Krok 1 – Suma znanych cyfr'
-    eq: '4 + 3 + 2 = 9'
-    op: 'Szukamy cyfry od $0$ do $9$, która po dodaniu do $9$ da wielokrotność liczby $9$'
-    why: 'Liczba dzieli się przez $9$ wtedy i tylko wtedy, gdy suma wszystkich jej cyfr dzieli się przez $9$ (możliwe sumy to $9$ lub $18$).'
-  - label: 'Krok 2 – Pierwsze rozwiązanie (suma cyfr równa 9)'
-    eq: '9 + 0 = 9'
+  - eq: '4 + 3 + 2 = 9'
+    op: 'Szukamy cyfry, która po dodaniu do $9$ da wielokrotność $9$'
+    why: 'Suma z ukrytą cyfrą wynosi od $9 + 0 = 9$ do $9 + 9 = 18$. W tym przedziale wielokrotności $9$ to tylko $9$ i $18$.'
+  - eq: '9 + 0 = 9'
     note: 'Wpisujemy **$0$** i otrzymujemy liczbę **$4032$** ($4032 : 9 = 448$).'
-    op: 'Sprawdzamy kolejną wielokrotność dziewiątki – sumę równą $18$'
-    why: 'Największa możliwa cyfra to $9$, więc dodajemy ją do $9$.'
-  - label: 'Krok 3 – Drugie rozwiązanie (suma cyfr równa 18)'
-    eq: '9 + 9 = 18'
+    op: 'Teraz suma $18$'
+  - eq: '9 + 9 = 18'
     note: 'Wpisujemy **$9$** i otrzymujemy liczbę **$4932$** ($4932 : 9 = 548$).'
-result: 'W miejsce gwiazdki można wpisać cyfrę **$0$** albo **$9$**.'
+final: '\star = 0 \quad \text{albo} \quad \star = 9'
 ```
 
 ```reveal
 title: 'Zadanie 2 – dzień tygodnia za 50 dni'
 prompt: 'Dziś jest **sobota**. Jaki dzień tygodnia będzie dokładnie za **50 dni**?'
 hint: 'Podziel 50 przez 7 z resztą. Ile pełnych tygodni minie i ile dni zostanie?'
+idea: 'Co $7$ dni wraca ten sam dzień tygodnia, więc pełne tygodnie można pominąć. O dniu tygodnia decyduje tylko reszta z dzielenia liczby dni przez $7$.'
 steps:
-  - label: 'Krok 1 – Dzielenie 50 przez 7 z resztą'
-    eq: '50 : 7 = 7\text{ reszty }1'
-    op: 'Sprawdzamy dzielenie mnożeniem i dodaniem reszty'
-    why: 'Siedem pełnych tygodni to $7 \cdot 7 = 49$ dni, po których wracamy dokładnie do soboty.'
-  - label: 'Krok 2 – Sprawdzenie'
-    eq: '7 \cdot 7 + 1 = 50'
-    op: 'Przesuwamy się o resztę ($1$ dzień) od soboty'
-    why: 'Pełne tygodnie niczego nie zmieniają – o dniu tygodnia decyduje wyłącznie reszta $1$.'
-  - label: 'Krok 3 – Wyznaczenie dnia tygodnia'
-    text: 'Sobota plus $1$ dzień daje **niedzielę**.'
+  - eq: '50 : 7 = 7\text{ reszty }1'
+    op: 'Sprawdzamy: iloraz razy dzielnik plus reszta'
+    why: 'Mnożenie odwraca dzielenie: jeśli $7$ tygodni po $7$ dni i jeszcze $1$ dzień dają razem $50$, dzielenie jest dobre.'
+  - eq: '7 \cdot 7 + 1 = 50'
+    op: 'Od soboty przesuwamy się o resztę: $1$ dzień'
+    why: 'Po $7 \cdot 7 = 49$ dniach, czyli $7$ pełnych tygodniach, znów jest sobota. Zostaje jeszcze $1$ dzień.'
+final: '\text{sobota} + 1\text{ dzień} = \text{niedziela}'
 result: 'Za $50$ dni będzie dokładnie **niedziela**.'
 ```
 
@@ -403,23 +405,20 @@ result: 'Za $50$ dni będzie dokładnie **niedziela**.'
 title: 'Zadanie 3 – warsztat stolarski (NWD w akcji)'
 prompt: 'Stolarz ma dwie drewniane listwy o długościach **$60\ \text{cm}$** i **$45\ \text{cm}$**. Chce je pociąć na jednakowe, możliwie najdłuższe odcinki, tak aby nic nie zostało. Jaką długość będzie miał jeden odcinek i ile łącznie odcinków otrzyma?'
 hint: 'Skoro tniemy listwy na równe kawałki bez odpadu, szukamy największego wspólnego dzielnika liczb 60 i 45.'
-steps:
-  - label: 'Krok 1 – Rozkład obu długości na czynniki pierwsze'
-    eq: '\begin{aligned} 60 &= 2 \cdot 2 \cdot \mathbf{3} \cdot \mathbf{5} \\ 45 &= 3 \cdot \mathbf{3} \cdot \mathbf{5} \end{aligned}'
-    op: 'Mnożymy wspólne czynniki pierwsze ($3$ i $5$)'
-    why: 'Ponieważ tniemy listwy na równe, najdłuższe możliwe kawałki bez odpadu, potrzebujemy $\text{NWD}(60, 45)$.'
-  - label: 'Krok 2 – Długość jednego odcinka'
-    eq: '\text{NWD}(60, 45) = 3 \cdot 5 = 15'
-    note: 'Każdy odcinek ma długość **$15\ \text{cm}$**.'
-    op: 'Obliczamy, ile odcinków powstanie z każdej listwy'
-    why: 'Dzielimy długość każdej listwy przez długość jednego kawałka ($15\ \text{cm}$).'
-  - label: 'Krok 3 – Liczba odcinków z obu listew'
-    eq: '60 : 15 = 4, \qquad 45 : 15 = 3'
-    op: 'Dodajemy liczbę odcinków z pierwszej i drugiej listwy'
-    why: 'Pytanie dotyczy łącznej liczby wszystkich kawałków.'
-  - label: 'Krok 4 – Łączna liczba odcinków'
-    eq: '4 + 3 = 7'
-result: 'Odcinki będą miały po **$15\ \text{cm}$** i powstanie ich razem **$7$**.'
+parts:
+  - label: 'a) Jak długi będzie jeden odcinek?'
+    idea: 'Długość odcinka musi mieścić się bez reszty i w $60\ \text{cm}$, i w $45\ \text{cm}$, a odcinek ma być jak najdłuższy – szukamy NWD. To iloczyn czynników pierwszych wspólnych dla obu rozkładów.'
+    steps:
+      - eq: '\begin{aligned} 60 &= 2 \cdot 2 \cdot \mathbf{3} \cdot \mathbf{5} \\ 45 &= 3 \cdot \mathbf{3} \cdot \mathbf{5} \end{aligned}'
+        op: 'Mnożymy wspólne czynniki pierwsze: $3$ i $5$'
+      - eq: '\text{NWD}(60, 45) = 3 \cdot 5 = 15'
+    final: '\text{jeden odcinek: } 15\ \text{cm}'
+  - label: 'b) Ile odcinków powstanie?'
+    idea: 'Z każdej listwy powstanie tyle odcinków, ile razy $15\ \text{cm}$ mieści się w jej długości. Potem dodajemy odcinki z obu listew.'
+    steps:
+      - eq: '60 : 15 = 4, \qquad 45 : 15 = 3'
+        op: 'Dodajemy odcinki z obu listew'
+    final: '4 + 3 = 7\text{ odcinków}'
 ```
 
 ## Sprawdź się

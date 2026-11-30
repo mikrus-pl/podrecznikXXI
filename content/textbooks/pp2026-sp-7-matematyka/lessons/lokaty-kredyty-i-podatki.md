@@ -91,24 +91,21 @@ parts:
 ```
 
 ```derivation
-title: 'Przykład – Lokata 5000 zł na 6% w skali roku krok po kroku'
+title: 'Przykład – Lokata roczna krok po kroku'
+idea: 'Procent to setna część, więc $6\%$ kapitału to $0{,}06$ razy kapitał – to odsetki. Podatek Belki zabiera $19\%$ samych odsetek, a kapitał zostaje nietknięty. Na koniec dodajemy do kapitału odsetki po podatku.'
 steps:
-  - label: 'Krok 1 – Odsetki brutto (przed podatkiem)'
-    text: 'Liczymy $6\%$ z wpłaconego kapitału ($5000\ \text{zł}$):'
+  - text: 'Odsetki brutto to $6\%$ wpłaconego kapitału ($5000\ \text{zł}$):'
     eq: '0{,}06 \cdot 5000\ \text{zł} = 300\ \text{zł}'
     op: 'Obliczamy podatek Belki ($19\%$) od samych odsetek'
-    why: 'Bank przekazuje do urzędu skarbowego $19\%$ zarobionych odsetek – kapitał pozostaje nietknięty.'
-  - label: 'Krok 2 – Podatek Belki'
-    eq: '0{,}19 \cdot 300\ \text{zł} = 57\ \text{zł}'
+    why: 'Podatek dotyczy zysku, a nie naszych własnych pieniędzy: bank przekazuje do urzędu skarbowego $19\%$ zarobionych odsetek, a kapitał pozostaje nietknięty.'
+  - eq: '0{,}19 \cdot 300\ \text{zł} = 57\ \text{zł}'
     op: 'Odejmujemy podatek od odsetek brutto'
-    why: 'Poznajemy realny zysk na rękę, czyli odsetki netto.'
-  - label: 'Krok 3 – Odsetki netto (zysk na rękę)'
-    eq: '300\ \text{zł} - 57\ \text{zł} = 243\ \text{zł}'
+    why: 'Zostaje realny zysk na rękę, czyli odsetki netto.'
+  - eq: '300\ \text{zł} - 57\ \text{zł} = 243\ \text{zł}'
     note: 'Szybciej jednym mnożeniem: $300 \cdot 0{,}81 = 243\ \text{zł}$, bo po odjęciu $19\%$ zostaje $81\%$ odsetek.'
     op: 'Dodajemy odsetki netto do wpłaconego kapitału'
-    why: 'Po roku bank oddaje cały kapitał wraz z zyskiem po opodatkowaniu.'
-  - label: 'Krok 4 – Łączna kwota do wypłaty po roku'
-    eq: '5000\ \text{zł} + 243\ \text{zł} = 5243\ \text{zł}'
+    why: 'Po roku bank oddaje cały kapitał i dokłada do niego zysk po opodatkowaniu.'
+final: '5000\ \text{zł} + 243\ \text{zł} = 5243\ \text{zł}'
 result: 'Na koncie pojawia się **$5243\ \text{zł}$**, czyli realny zysk to **$243\ \text{zł}$**.'
 ```
 
@@ -187,41 +184,43 @@ Sprawdźmy dwie bardzo częste sytuacje z życia:
 ```derivation
 title: 'Przykład 1 – Zakup smartfona na raty w sklepie'
 intro: 'Smartfon kosztuje $2400\ \text{zł}$ przy płatności od razu. Sklep proponuje $12$ równych rat po $225\ \text{zł}$.'
-steps:
-  - label: 'Krok 1 – Suma wszystkich rat'
-    eq: '12 \cdot 225\ \text{zł} = 2700\ \text{zł}'
-    op: 'Odejmujemy cenę gotówkową ($2400\ \text{zł}$)'
-    why: 'Nadwyżka ponad cenę gotówkową to właśnie całkowity koszt kredytu.'
-  - label: 'Krok 2 – Całkowity koszt kredytu'
-    eq: '2700\ \text{zł} - 2400\ \text{zł} = 300\ \text{zł}'
-    op: 'Sprawdzamy, jaki to procent ceny smartfona'
-    why: 'Dzielimy koszt kredytu przez cenę początkową i mnożymy przez $100\%$.'
-  - label: 'Krok 3 – Koszt kredytu w procentach'
-    eq: '\frac{300}{2400} \cdot 100\%'
-    op: 'Skracamy ułamek $\frac{300}{2400} = \frac{1}{8}$ i mnożymy przez $100\%$'
-    why: 'Jedna ósma ze $100\%$ to dokładnie $12{,}5\%$.'
-  - eq: '\frac{1}{8} \cdot 100\% = 12{,}5\%'
+idea: 'Sumujemy wszystkie raty i porównujemy z ceną gotówkową – nadwyżka to całkowity koszt kredytu. Żeby wyrazić go w procentach, sprawdzamy, jaką częścią ceny jest ta nadwyżka.'
+parts:
+  - label: 'Całkowity koszt kredytu'
+    steps:
+      - text: 'Suma wszystkich rat:'
+        eq: '12 \cdot 225\ \text{zł} = 2700\ \text{zł}'
+        op: 'Odejmujemy cenę gotówkową ($2400\ \text{zł}$)'
+        why: 'Całkowity koszt kredytu to wszystko, co oddajemy ponad cenę, jaką zapłacilibyśmy od razu.'
+    final: '2700\ \text{zł} - 2400\ \text{zł} = 300\ \text{zł}'
+  - label: 'Koszt kredytu w procentach ceny'
+    steps:
+      - eq: '\frac{300}{2400} \cdot 100\%'
+        op: 'Skracamy ułamek $\frac{300}{2400} = \frac{1}{8}$ i mnożymy przez $100\%$'
+        why: 'Ułamek $\frac{300}{2400}$ mówi, jaką częścią ceny jest koszt kredytu; licznik i mianownik dzielimy przez $300$. Mnożenie przez $100\%$ zamienia ułamek na procenty – jedna ósma ze $100\%$ to $12{,}5\%$.'
+    final: '\frac{1}{8} \cdot 100\% = 12{,}5\%'
 result: 'Całkowity koszt kredytu wynosi **$300\ \text{zł}$**, czyli **$12{,}5\%$** ceny telefonu.'
 ```
 
 ```derivation
 title: 'Przykład 2 – Pożyczka z prowizją'
 intro: 'Bank pożycza $4000\ \text{zł}$ na rok. Prowizja wynosi $5\%$ pożyczonej kwoty, a łączne odsetki to $320\ \text{zł}$.'
-steps:
-  - label: 'Krok 1 – Wysokość prowizji'
-    eq: '0{,}05 \cdot 4000\ \text{zł} = 200\ \text{zł}'
-    op: 'Dodajemy prowizję i odsetki'
-    why: 'Wszystkie opłaty ponad pożyczoną kwotę składają się na całkowity koszt kredytu.'
-  - label: 'Krok 2 – Całkowity koszt kredytu'
-    eq: '200\ \text{zł} + 320\ \text{zł} = 520\ \text{zł}'
-    op: 'Dodajemy koszt kredytu do pożyczonego kapitału ($4000\ \text{zł}$)'
-    why: 'Poznajemy łączną sumę pieniędzy do oddania bankowi.'
-  - label: 'Krok 3 – Łączna kwota do spłaty'
-    eq: '4000\ \text{zł} + 520\ \text{zł} = 4520\ \text{zł}'
-    op: 'Dzielimy całą kwotę na $12$ równych rat miesięcznych'
-    why: 'Sprawdzamy, ile wyniesie jedna miesięczna rata.'
-  - label: 'Krok 4 – Jedna rata miesięczna'
-    eq: '4520\ \text{zł} : 12 \approx 376{,}67\ \text{zł}'
+idea: 'Całkowity koszt kredytu to suma wszystkich opłat ponad pożyczoną kwotę: prowizji ($5\%$ pożyczki) i odsetek. Bankowi oddajemy pożyczkę razem z tym kosztem, rozłożoną na $12$ równych rat.'
+parts:
+  - label: 'Całkowity koszt kredytu'
+    steps:
+      - text: 'Prowizja to $5\%$ pożyczonej kwoty:'
+        eq: '0{,}05 \cdot 4000\ \text{zł} = 200\ \text{zł}'
+        op: 'Dodajemy prowizję i odsetki'
+        why: 'Wszystkie opłaty ponad pożyczoną kwotę – i prowizja, i odsetki – składają się na całkowity koszt kredytu.'
+    final: '200\ \text{zł} + 320\ \text{zł} = 520\ \text{zł}'
+  - label: 'Jedna rata miesięczna'
+    steps:
+      - text: 'Do oddania jest pożyczka razem z kosztem kredytu:'
+        eq: '4000\ \text{zł} + 520\ \text{zł} = 4520\ \text{zł}'
+        op: 'Dzielimy całą kwotę na $12$ równych rat miesięcznych'
+        why: 'Pożyczka jest na rok, czyli na $12$ miesięcy – co miesiąc oddajemy jedną dwunastą całej kwoty.'
+    final: '4520\ \text{zł} : 12 \approx 376{,}67\ \text{zł}'
 result: 'Całkowity koszt pożyczki to **$520\ \text{zł}$**, a przy $12$ równych ratach jedna rata wynosi około **$376{,}67\ \text{zł}$**.'
 ```
 
@@ -295,19 +294,22 @@ Najważniejsza zasada: **ceną bazową ($100\%$) jest ZAWSZE cena netto!**
 
 ```derivation
 title: 'Przykład – Obliczanie ceny netto głośnika (VAT 23%)'
-intro: 'Cena brutto ($369\ \text{zł}$) stanowi $123\% = 1{,}23$ ceny netto, więc wracamy do ceny netto przez dzielenie:'
-steps:
-  - label: 'Krok 1 – Cena netto głośnika'
-    eq: '369\ \text{zł} : 1{,}23 = 300\ \text{zł}'
-    op: 'Odejmujemy cenę netto od ceny brutto'
-    why: 'Różnica pokazuje, ile wynosi sam podatek VAT.'
-  - label: 'Krok 2 – Kwota podatku VAT'
-    eq: '369\ \text{zł} - 300\ \text{zł} = 69\ \text{zł}'
-    op: 'Sprawdzamy wynik w przód przez pomnożenie ceny netto przez $1{,}23$'
-    why: 'Szybkie mnożenie daje $100\%$ pewności, że podzieliliśmy przez właściwą liczbę.'
-  - label: 'Krok 3 – Sprawdzenie'
-    eq: '300\ \text{zł} \cdot 1{,}23 = 369\ \text{zł}'
-result: 'Cena netto głośnika to **$300\ \text{zł}$**, a podatek VAT wynosi **$69\ \text{zł}$**.'
+idea: 'Bazą ($100\%$) jest cena netto, a VAT $23\%$ dokłada się do niej: cena brutto ($369\ \text{zł}$) to $123\% = 1{,}23$ ceny netto. Skoro do ceny brutto doszło się mnożeniem przez $1{,}23$, wracamy dzieleniem przez $1{,}23$ – a nie odejmowaniem $23\%$ od $369\ \text{zł}$.'
+parts:
+  - label: 'Cena netto'
+    task: '\text{cena netto} = \text{cena brutto} : 1{,}23'
+    steps:
+      - eq: '369 : 1{,}23'
+        op: 'Przesuwamy przecinek o dwa miejsca w prawo w obu liczbach'
+        why: 'Iloraz się nie zmienia, gdy obie liczby pomnożymy przez to samo – tak jak $6 : 2 = 60 : 20$. Mnożąc przez $100$, pozbywamy się przecinka w dzielniku.'
+      - eq: '36\,900 : 123 = 300'
+    final: '369\ \text{zł} : 1{,}23 = 300\ \text{zł}'
+  - label: 'Kwota podatku VAT'
+    idea: 'Cena brutto to cena netto plus podatek, więc sam VAT to różnica tych cen.'
+    steps:
+      - eq: '369\ \text{zł} - 300\ \text{zł} = 69\ \text{zł}'
+        note: 'Sprawdzenie w przód: $300\ \text{zł} \cdot 1{,}23 = 369\ \text{zł}$ – podzieliliśmy przez właściwą liczbę.'
+    final: '\text{VAT} = 69\ \text{zł}'
 ```
 
 Podobnie dla książki za $42\ \text{zł}$ brutto (VAT $5\%$): cena netto to $42 : 1{,}05 = 40\ \text{zł}$, a podatek VAT wynosi $2\ \text{zł}$.
@@ -371,14 +373,13 @@ parts:
 ```derivation
 title: 'Przykład – Podatek PIT pani Marty (z pomocą kalkulatora)'
 intro: 'Pani Marta osiągnęła w roku dochód do opodatkowania w wysokości $75\,000\ \text{zł}$. Ile wyniesie jej podatek PIT?'
+idea: 'Od pierwszych $30\,000\ \text{zł}$ (kwota wolna) podatku nie płaci się wcale. Stawka $12\%$ dotyczy tylko nadwyżki ponad tę kwotę: najpierw liczymy nadwyżkę, potem bierzemy z niej $12\%$, czyli mnożymy ją przez $0{,}12$.'
 steps:
-  - label: 'Krok 1 – Nadwyżka ponad kwotę wolną'
-    text: 'Odejmujemy kwotę wolną ($30\,000\ \text{zł}$), bo tylko pozostała część jest opodatkowana:'
+  - text: 'Odejmujemy kwotę wolną ($30\,000\ \text{zł}$), bo tylko pozostała część jest opodatkowana:'
     eq: '75\,000\ \text{zł} - 30\,000\ \text{zł} = 45\,000\ \text{zł}'
     op: 'Obliczamy $12\%$ z tej nadwyżki'
-    why: 'W pierwszym progu podatkowym stawka $12\%$ dotyczy wyłącznie nadwyżki ponad $30\,000\ \text{zł}$.'
-  - label: 'Krok 2 – Kwota podatku PIT'
-    eq: '0{,}12 \cdot 45\,000\ \text{zł} = 5400\ \text{zł}'
+    why: '$12\% = \frac{12}{100} = 0{,}12$, więc $12\%$ liczby to ta liczba razy $0{,}12$. W pierwszym progu podatkowym stawka dotyczy wyłącznie nadwyżki ponad $30\,000\ \text{zł}$.'
+final: '0{,}12 \cdot 45\,000\ \text{zł} = 5400\ \text{zł}'
 result: 'Roczny podatek PIT pani Marty wyniesie **$5400\ \text{zł}$**.'
 ```
 
@@ -404,42 +405,42 @@ pairs:
 title: 'Zadanie 1: Roczna lokata oszczędnościowa'
 prompt: 'Wpłacasz $2000\ \text{zł}$ na roczną lokatę z oprocentowaniem $5\%$ w skali roku. Oblicz odsetki brutto, podatek Belki ($19\%$) oraz kwotę, którą odbierzesz z banku po roku.'
 hint: 'Najpierw policz $5\%$ z $2000\ \text{zł}$, a potem pomnóż otrzymane odsetki przez $0{,}19$ (podatek) i odejmij go od odsetek brutto.'
-steps:
-  - label: 'Krok 1 – Odsetki brutto'
-    eq: '0{,}05 \cdot 2000\ \text{zł} = 100\ \text{zł}'
-    op: 'Obliczamy $19\%$ podatku Belki od samych odsetek'
-    why: 'Podatek od zysków kapitałowych jest pobierany wyłącznie od zarobionych odsetek ($100\ \text{zł}$).'
-  - label: 'Krok 2 – Podatek Belki'
-    eq: '0{,}19 \cdot 100\ \text{zł} = 19\ \text{zł}'
-    op: 'Odejmujemy podatek od odsetek brutto'
-    why: 'Wyznaczamy zysk, który realnie zostaje na naszym koncie.'
-  - label: 'Krok 3 – Odsetki netto'
-    eq: '100\ \text{zł} - 19\ \text{zł} = 81\ \text{zł}'
-    op: 'Dodajemy odsetki netto do wpłaconego kapitału ($2000\ \text{zł}$)'
-    why: 'Po roku bank wypłaca cały kapitał wraz z odsetkami netto.'
-  - label: 'Krok 4 – Kwota do wypłaty po roku'
-    eq: '2000\ \text{zł} + 81\ \text{zł} = 2081\ \text{zł}'
-result: 'Odsetki brutto wynoszą **$100\ \text{zł}$**, podatek Belki **$19\ \text{zł}$**, odsetki netto **$81\ \text{zł}$**, a łączna kwota po roku to **$2081\ \text{zł}$**.'
+idea: 'Odsetki to $5\%$ kapitału, czyli $0{,}05$ razy kapitał. Podatek Belki to $19\%$ samych odsetek – wpłaconego kapitału nie dotyczy. Po roku odbieramy kapitał i odsetki po podatku.'
+parts:
+  - label: 'a) Odsetki brutto'
+    idea: 'Procent to setna część: $5\% = \frac{5}{100} = 0{,}05$.'
+    final: '0{,}05 \cdot 2000\ \text{zł} = 100\ \text{zł}'
+  - label: 'b) Podatek Belki'
+    idea: 'Podatek od zysków kapitałowych jest pobierany wyłącznie od zarobionych odsetek ($100\ \text{zł}$), a nie od wpłaconego kapitału.'
+    final: '0{,}19 \cdot 100\ \text{zł} = 19\ \text{zł}'
+  - label: 'c) Kwota do wypłaty po roku'
+    steps:
+      - text: 'Odsetki netto – to, co zostaje z odsetek po podatku:'
+        eq: '100\ \text{zł} - 19\ \text{zł} = 81\ \text{zł}'
+        op: 'Dodajemy odsetki netto do wpłaconego kapitału ($2000\ \text{zł}$)'
+        why: 'Po roku bank oddaje cały kapitał i dokłada do niego zysk po opodatkowaniu.'
+    final: '2000\ \text{zł} + 81\ \text{zł} = 2081\ \text{zł}'
+result: 'Na rękę zostaje **$81\ \text{zł}$** odsetek (odsetki netto), a z banku odbierasz **$2081\ \text{zł}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Faktura za remont z VAT 8%'
 prompt: 'Usługa malowania mieszkania kosztowała $1620\ \text{zł}$ brutto, przy stawce podatku VAT równej $8\%$. Ile wyniosła cena netto tej usługi, a ile sam podatek VAT?'
 hint: 'Cena brutto to $108\% = 1{,}08$ ceny netto. Użyj kalkulatora i podziel $1620$ przez $1{,}08$.'
-steps:
-  - label: 'Krok 1 – Cena netto usługi'
-    text: 'Cena brutto stanowi $108\% = 1{,}08$ ceny netto, więc dzielimy przez $1{,}08$:'
-    eq: '1620\ \text{zł} : 1{,}08 = 1500\ \text{zł}'
-    op: 'Odejmujemy cenę netto od ceny brutto'
-    why: 'Różnica pokazuje kwotę samego podatku VAT.'
-  - label: 'Krok 2 – Podatek VAT'
-    eq: '1620\ \text{zł} - 1500\ \text{zł} = 120\ \text{zł}'
-    op: 'Sprawdzamy wynik przez obliczenie $8\%$ z ceny netto'
-    why: 'Upewniamy się, że $8\%$ od $1500\ \text{zł}$ daje dokładnie $120\ \text{zł}$.'
-  - label: 'Krok 3 – Sprawdzenie'
-    eq: '1500\ \text{zł} \cdot 0{,}08 = 120\ \text{zł}'
-    note: 'Razem $1500\ \text{zł} + 120\ \text{zł} = 1620\ \text{zł}$ – wszystko się zgadza!'
-result: 'Cena netto usługi wyniosła **$1500\ \text{zł}$**, a podatek VAT **$120\ \text{zł}$**.'
+idea: 'Bazą ($100\%$) jest cena netto, a VAT $8\%$ dokłada się do niej, więc cena brutto to $108\% = 1{,}08$ ceny netto. Do ceny netto wracamy działaniem odwrotnym – dzieleniem przez $1{,}08$.'
+parts:
+  - label: 'a) Cena netto'
+    steps:
+      - eq: '1620\ \text{zł} : 1{,}08'
+        op: 'Dzielimy (z kalkulatorem)'
+        why: 'Do ceny brutto doszło się mnożeniem przez $1{,}08$, więc cofamy je dzieleniem. Odjęcie $8\%$ od $1620\ \text{zł}$ dałoby zły wynik, bo $8\%$ liczono od ceny netto, a nie od brutto.'
+    final: '1620\ \text{zł} : 1{,}08 = 1500\ \text{zł}'
+  - label: 'b) Podatek VAT'
+    idea: 'Cena brutto to cena netto plus podatek, więc sam VAT to różnica tych cen.'
+    steps:
+      - eq: '1620\ \text{zł} - 1500\ \text{zł} = 120\ \text{zł}'
+        note: 'Sprawdzenie: $8\%$ ceny netto to $1500\ \text{zł} \cdot 0{,}08 = 120\ \text{zł}$, a razem $1500\ \text{zł} + 120\ \text{zł} = 1620\ \text{zł}$ – wszystko się zgadza!'
+    final: '\text{VAT} = 120\ \text{zł}'
 ```
 
 ## Sprawdź się

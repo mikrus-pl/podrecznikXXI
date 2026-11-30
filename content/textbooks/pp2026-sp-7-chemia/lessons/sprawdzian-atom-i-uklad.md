@@ -66,28 +66,29 @@ Rozwiąż każde z ośmiu zadań w zeszycie, a następnie porównaj swoją odpow
 title: Zadanie 1 – Wnętrze atomu i jego ładunek
 prompt: 'Pewien obojętny atom ma w jądrze $7$ protonów i $8$ neutronów. a) Jak nazywa się ten pierwiastek i jaki ma symbol? b) Ile elektronów znajduje się w jego chmurze elektronowej? c) Jaki jest ładunek samego jądra tego atomu, a jaki jest łączny ładunek całego atomu? d) W której części atomu (w jądrze czy w chmurze elektronowej) skupia się niemal cała jego masa, a która część decyduje o jego rozmiarze?'
 hint: 'Skorzystaj z tabeli układu okresowego powyżej, aby odczytać pierwiastek o $Z = 7$.'
-steps:
-  - label: 'Podpunkt a) – Nazwa i symbol pierwiastka'
-    text: 'Z podręcznej tabeli układu okresowego odczytujemy pierwiastek o liczbie atomowej $Z = 7$ – to **azot ($\text{N}$)**:'
-    eq: 'Z = 7'
-    op: 'Wyznaczamy liczbę elektronów w obojętnym atomie (podpunkt b)'
-    why: 'W każdym elektrycznie obojętnym atomie liczba ujemnych elektronów jest równa liczbie dodatnich protonów.'
-  - label: 'Podpunkt b) – Liczba elektronów w chmurze'
-    eq: 'e^- = 7'
-    op: 'Obliczamy ładunek samego jądra i całego atomu (podpunkt c)'
-    why: 'Neutrony mają ładunek $0$, więc ładunek jądra pochodzi wyłącznie od protonów, a ładunek całości to suma ładunków jądra i chmury.'
-  - label: 'Podpunkt c) – Bilans ładunków'
-    eq: |
-      \begin{aligned}
-      7 \cdot (+1) + 8 \cdot 0 &= +7 \\
-      (+7) + (-7) &= 0
-      \end{aligned}
-    note: 'Ładunek samego jądra wynosi **$+7$**, a łączny ładunek całego atomu wynosi **$0$**.'
-    op: 'Wskazujemy, co odpowiada za masę, a co za rozmiar atomu (podpunkt d)'
-    why: 'Protony i neutrony są prawie $1840$ razy cięższe od elektronów, ale chmura elektronowa zajmuje niemal całą objętość atomu.'
-  - label: 'Podpunkt d) – Masa i rozmiar atomu'
-    text: 'Niemal cała **masa** atomu skupia się w **jądrze atomowym**, natomiast o **rozmiarze** (objętości) atomu decyduje **chmura elektronowa**.'
-result: 'a) **azot ($\text{N}$)**; b) **$7$ elektronów**; c) ładunek jądra **$+7$**, całego atomu **$0$**; d) masa w **jądrze**, rozmiar to **chmura elektronowa**.'
+intro: 'Dane: $7$ protonów, $8$ neutronów, atom obojętny.'
+idea: 'O pierwiastku decyduje liczba protonów $Z$ – to numer kratki w układzie okresowym. Ładunki liczymy jak zawsze: proton $+1$, neutron $0$, elektron $-1$; w obojętnym atomie plusów i minusów jest tyle samo.'
+parts:
+  - label: 'a) Nazwa i symbol'
+    steps:
+      - eq: 'Z = 7'
+        op: 'Szukamy kratki nr $7$ w układzie okresowym'
+        why: 'Liczba protonów to liczba atomowa, czyli numer kratki pierwiastka. Każdy atom z $7$ protonami w jądrze to azot.'
+    final: '\text{azot (N)}'
+  - label: 'b) Liczba elektronów'
+    steps:
+      - eq: 'e^- = p^+'
+        op: 'Podstawiamy $p^+ = 7$'
+        why: 'Atom jest obojętny: ujemne elektrony muszą zrównoważyć dodatnie protony, a do tego potrzeba ich dokładnie tyle samo.'
+    final: 'e^- = 7'
+  - label: 'c) Ładunek jądra i całego atomu'
+    steps:
+      - eq: '7 \cdot (+1) + 8 \cdot 0 = +7'
+        op: 'Dodajemy ładunek $7$ elektronów'
+        why: 'Neutrony mają ładunek $0$, więc ładunek jądra dają same protony. Ładunek całego atomu to ładunek jądra razem z ładunkiem chmury elektronowej.'
+      - eq: '(+7) + (-7) = 0'
+    final: '\text{ładunek jądra} = +7,\quad \text{ładunek atomu} = 0'
+result: 'd) Niemal cała **masa** atomu skupia się w **jądrze atomowym** – protony i neutrony są prawie $1840$ razy cięższe od elektronów. O **rozmiarze** atomu decyduje **chmura elektronowa** – to ona zajmuje niemal całą jego objętość, a jądro jest w środku maleńkie.'
 ```
 
 ```reveal
@@ -99,65 +100,85 @@ answer: '**Atomy:** $\text{He}$, $\text{Na}$, $\text{Al}$. **Cząsteczki:** $\te
 ```reveal
 title: Zadanie 3 – Powstawanie kationu i anionu
 prompt: 'Z obojętnych atomów wapnia ($\text{Ca}$, $Z = 20$) i siarki ($\text{S}$, $Z = 16$) powstają jony $\text{Ca}^{2+}$ oraz $\text{S}^{2-}$. a) Opisz słowami, co stało się z elektronami w każdym z tych dwóch przypadków. b) Podaj liczbę protonów i liczbę elektronów w jonie $\text{Ca}^{2+}$ oraz w jonie $\text{S}^{2-}$. c) Wyjaśnij, dlaczego kation wapnia $\text{Ca}^{2+}$ nie powstaje przez przyjęcie dwóch protonów.'
-steps:
-  - label: 'Podpunkt a) – Co stało się z elektronami?'
-    text: 'Atom wapnia ($\text{Ca}$) **oddał $2$ elektrony**, tworząc kation $\text{Ca}^{2+}$. Atom siarki ($\text{S}$) **przyjął $2$ elektrony**, tworząc anion $\text{S}^{2-}$.'
-    op: 'Obliczamy liczbę protonów i elektronów w jonie wapnia $\text{Ca}^{2+}$ (podpunkt b)'
-    why: 'Liczba protonów w jądrze ($Z$) się nie zmienia – zmieniamy wyłącznie liczbę elektronów zgodnie z ładunkiem.'
-  - label: 'Podpunkt b) – Kation wapnia $\text{Ca}^{2+}$ ($Z = 20$)'
-    text: 'Kation o ładunku $2+$ oddał $2$ elektrony:'
-    eq: |
-      \begin{aligned}
-      p^+ &: \; 20 \\
-      e^- &: \; 20 - 2 = 18
-      \end{aligned}
-    op: 'Analogicznie liczymy cząstki w anionie siarczkowym $\text{S}^{2-}$ ($Z = 16$)'
-    why: 'Anion o ładunku $2-$ przyjął $2$ elektrony, więc do liczby atomowej $Z = 16$ dodajemy $2$.'
-  - label: 'Podpunkt b) – Anion siarczkowy $\text{S}^{2-}$ ($Z = 16$)'
-    eq: |
-      \begin{aligned}
-      p^+ &: \; 16 \\
-      e^- &: \; 16 + 2 = 18
-      \end{aligned}
-    op: 'Wyjaśniamy, dlaczego kation $\text{Ca}^{2+}$ nie powstaje przez przyjęcie protonów (podpunkt c)'
-    why: 'Liczba protonów jest „dowodem tożsamości” pierwiastka – każda jej zmiana daje inny pierwiastek.'
-  - label: 'Podpunkt c) – Dlaczego nie przez przyjęcie $2$ protonów?'
-    text: 'Protony znajdują się w jądrze atomowym i nie biorą udziału w reakcjach chemicznych. Gdyby atom wapnia przyjął $2$ protony ($20 + 2 = 22$, czyli $Z = 22$), przestałby być wapniem i zamienił się w inny pierwiastek – tytan!'
-result: 'a) $\text{Ca}$ oddał $2\ \text{e}^-$, $\text{S}$ przyjął $2\ \text{e}^-$; b) $\text{Ca}^{2+}$: $20\ \text{p}^+, 18\ \text{e}^-$ oraz $\text{S}^{2-}$: $16\ \text{p}^+, 18\ \text{e}^-$; c) przyjęcie $2$ protonów zmieniłoby wapń w tytan.'
+idea: 'Jony powstają, gdy atom oddaje albo przyjmuje **elektrony** – jądro się przy tym nie zmienia. Kation (ładunek $+$) elektrony oddał, anion (ładunek $-$) je przyjął; liczba przy znaku mówi, ile.'
+parts:
+  - label: 'a) Co stało się z elektronami?'
+    steps:
+      - eq: '\text{Ca}^{2+},\quad \text{S}^{2-}'
+        op: 'Czytamy znak ładunku'
+        why: 'Elektron to minus. Gdy atom traci $2$ minusy, przeważają plusy i ładunek wynosi $2+$. Gdy zyskuje $2$ minusy, przeważają minusy – ładunek $2-$.'
+    final: '\text{Ca oddał } 2\ \text{e}^-,\quad \text{S przyjął } 2\ \text{e}^-'
+  - label: 'b) kation $\text{Ca}^{2+}$'
+    steps:
+      - eq: 'Z = 20'
+        op: 'Protonów tyle co w atomie, elektronów o $2$ mniej'
+        why: 'Jądro się nie zmieniło, więc protonów nadal jest $20$. Kation oddał $2$ elektrony.'
+      - eq: |
+          \begin{aligned}
+          p^+ &: \; 20 \\
+          e^- &: \; 20 - 2 = 18
+          \end{aligned}
+    final: '20\ \text{p}^+,\ 18\ \text{e}^-'
+  - label: 'b) anion $\text{S}^{2-}$'
+    steps:
+      - eq: 'Z = 16'
+        op: 'Protonów tyle co w atomie, elektronów o $2$ więcej'
+        why: 'Anion przyjął $2$ elektrony, więc tym razem je dodajemy.'
+      - eq: |
+          \begin{aligned}
+          p^+ &: \; 16 \\
+          e^- &: \; 16 + 2 = 18
+          \end{aligned}
+    final: '16\ \text{p}^+,\ 18\ \text{e}^-'
+  - label: 'c) Dlaczego nie przez przyjęcie protonów?'
+    steps:
+      - eq: 'Z = 20 + 2 = 22'
+        op: 'Inna liczba protonów – inny pierwiastek'
+        why: 'Liczba protonów jest „dowodem tożsamości” pierwiastka: każda jej zmiana daje inny pierwiastek, a $22$ protony ma tytan. Poza tym protony siedzą w jądrze i nie biorą udziału w reakcjach chemicznych – atom może zmieniać tylko liczbę elektronów.'
+    final: '\text{z } 22 \text{ protonami powstałby tytan, a nie wapń}'
 ```
 
 ```reveal
 title: Zadanie 4 – Liczymy protony, neutrony i elektrony z zapisu jądra
 prompt: 'Wyznacz liczbę protonów ($p^+$), neutronów ($n^0$) oraz elektronów ($e^-$) w trzech drobinach: a) ${}^{24}_{12}\text{Mg}$, b) ${}^{27}_{13}\text{Al}^{3+}$, c) ${}^{19}_{9}\text{F}^-$.'
 hint: 'Pamiętaj: $p^+ = Z$, $n^0 = A - Z$, a liczbę elektronów $e^-$ dopasowujesz do ładunku drobiny!'
-steps:
-  - label: 'Podpunkt a) – Obojętny atom magnezu (${}^{24}_{12}\text{Mg}$)'
-    text: 'Brak ładunku po prawej stronie oznacza, że liczba elektronów równa się liczbie protonów ($Z = 12$):'
-    eq: |
-      \begin{aligned}
-      p^+ &: \; 12 \\
-      n^0 &: \; 24 - 12 = 12 \\
-      e^- &: \; 12
-      \end{aligned}
-    op: 'Przechodzimy do kationu glinu ${}^{27}_{13}\text{Al}^{3+}$'
-    why: 'Kation o ładunku $3+$ oddał $3$ elektrony, więc od $Z = 13$ odejmujemy $3$; protony i neutrony liczymy tak samo.'
-  - label: 'Podpunkt b) – Kation glinu (${}^{27}_{13}\text{Al}^{3+}$)'
-    eq: |
-      \begin{aligned}
-      p^+ &: \; 13 \\
-      n^0 &: \; 27 - 13 = 14 \\
-      e^- &: \; 13 - 3 = 10
-      \end{aligned}
-    op: 'Przechodzimy do anionu fluorkowego ${}^{19}_{9}\text{F}^-$'
-    why: 'Anion o ładunku $1-$ przyjął $1$ elektron, więc do liczby atomowej $Z = 9$ dodajemy $1$.'
-  - label: 'Podpunkt c) – Anion fluorkowy (${}^{19}_{9}\text{F}^-$)'
-    eq: |
-      \begin{aligned}
-      p^+ &: \; 9 \\
-      n^0 &: \; 19 - 9 = 10 \\
-      e^- &: \; 9 + 1 = 10
-      \end{aligned}
-result: 'a) $12\ \text{p}^+, 12\ \text{n}^0, 12\ \text{e}^-$; b) $13\ \text{p}^+, 14\ \text{n}^0, 10\ \text{e}^-$; c) $9\ \text{p}^+, 10\ \text{n}^0, 10\ \text{e}^-$.'
+idea: 'Jądro jonu jest takie samo jak jądro atomu: protony to $Z$, neutrony to $A - Z$. Zmienia się tylko liczba elektronów: bez znaku ładunku jest ich tyle co protonów, kation oddał tyle elektronów, ile pokazuje ładunek, a anion tyle przyjął.'
+parts:
+  - label: 'a) atom magnezu'
+    steps:
+      - eq: '{}^{24}_{12}\text{Mg}'
+        op: 'Brak znaku ładunku – elektronów tyle co protonów'
+      - eq: |
+          \begin{aligned}
+          p^+ &: \; 12 \\
+          n^0 &: \; 24 - 12 = 12 \\
+          e^- &: \; 12
+          \end{aligned}
+    final: '12\ \text{p}^+,\ 12\ \text{n}^0,\ 12\ \text{e}^-'
+  - label: 'b) kation glinu'
+    steps:
+      - eq: '{}^{27}_{13}\text{Al}^{3+}'
+        op: 'Ładunek $3+$: oddał $3$ elektrony'
+        why: 'Po oddaniu trzech minusów trzy protony zostają bez pary – stąd ładunek $3+$. Elektronów jest o $3$ mniej niż protonów.'
+      - eq: |
+          \begin{aligned}
+          p^+ &: \; 13 \\
+          n^0 &: \; 27 - 13 = 14 \\
+          e^- &: \; 13 - 3 = 10
+          \end{aligned}
+    final: '13\ \text{p}^+,\ 14\ \text{n}^0,\ 10\ \text{e}^-'
+  - label: 'c) anion fluorkowy'
+    steps:
+      - eq: '{}^{19}_{9}\text{F}^-'
+        op: 'Ładunek $1-$: przyjął $1$ elektron'
+        why: 'Jeden minus więcej niż plusów daje ładunek $1-$, więc do liczby protonów dodajemy $1$.'
+      - eq: |
+          \begin{aligned}
+          p^+ &: \; 9 \\
+          n^0 &: \; 19 - 9 = 10 \\
+          e^- &: \; 9 + 1 = 10
+          \end{aligned}
+    final: '9\ \text{p}^+,\ 10\ \text{n}^0,\ 10\ \text{e}^-'
 ```
 
 ```reveal
@@ -182,28 +203,28 @@ answer: 'a) Pierwiastki są uporządkowane ściśle według **wzrastającej licz
 title: 'Zadanie 8 – Zadanie przekrojowe: rozszyfruj drobinę X!'
 prompt: 'Pewna jednoatomowa drobina **X** ma w jądrze **$16$ neutronów**, a w chmurze elektronowej **$18$ elektronów**. Wiadomo też, że pierwiastek tworzący tę drobinę leży w **okresie 3** i w **grupie 16** układu okresowego. a) Odczytaj nazwę, symbol i liczbę atomową $Z$ tego pierwiastka. b) Oblicz liczbę masową $A$ tej drobiny. c) Określ, czy drobina X jest atomem, kationem czy anionem, oblicz jej ładunek i zapisz ją w pełnej postaci ${}^{A}_{Z}\text{E}$ ze znakiem ładunku.'
 hint: 'Zacznij od adresu w układzie okresowym (okres 3, grupa 16), aby odczytać $Z$. Potem dodaj $N$ do $Z$ (dostaniesz $A$) i porównaj $Z$ z liczbą elektronów ($18$).'
-steps:
-  - label: 'Podpunkt a) – Pierwiastek z okresu 3 i grupy 16'
-    text: 'Z podręcznej tabeli układu okresowego odczytujemy pierwiastek na skrzyżowaniu okresu 3 i grupy 16 – to **siarka ($\text{S}$)**:'
-    eq: 'Z = 16'
-    op: 'Obliczamy liczbę masową ze wzoru $A = Z + N$ (podpunkt b)'
-    why: 'Liczba masowa to suma protonów ($Z = 16$) oraz podanych w treści neutronów ($N = 16$).'
-  - label: 'Podpunkt b) – Podstawienie do wzoru na $A$'
-    eq: 'A = 16 + 16'
-    op: 'Wykonujemy dodawanie'
-    why: 'Otrzymujemy górną liczbę masową potrzebną do pełnego zapisu jądra.'
-  - label: 'Wynik liczby masowej'
-    eq: 'A = 32'
-    op: 'Liczymy bilans ładunków protonów i elektronów (podpunkt c)'
-    why: 'Mamy $16$ dodatnich protonów i $18$ ujemnych elektronów – ich suma określi znak i wartość ładunku drobiny.'
-  - label: 'Podpunkt c) – Bilans ładunków'
-    eq: '(+16) + (-18) = -2'
-    note: 'Ładunek jest ujemny, więc drobina X jest **anionem**.'
-    op: 'Składamy pełny zapis drobiny ${}^{A}_{Z}\text{E}$ ze znakiem ładunku'
-    why: 'Wpisujemy $A = 32$ u góry po lewej, $Z = 16$ na dole po lewej oraz ładunek $2-$ w prawym górnym rogu symbolu $\text{S}$.'
-  - label: 'Pełny zapis drobiny X'
-    eq: '{}^{32}_{16}\text{S}^{2-}'
-result: 'a) **siarka ($\text{S}$)**, $Z = 16$; b) **$A = 32$**; c) **anion** o ładunku $-2$, pełny zapis: **${}^{32}_{16}\text{S}^{2-}$**.'
+intro: 'Dane: $N = 16$, $18$ elektronów, okres 3, grupa 16. Szukane: pierwiastek i $Z$, liczba masowa $A$, rodzaj drobiny, jej ładunek i pełny zapis.'
+idea: 'Okres i grupa to „adres” jednej kratki układu okresowego, a numer kratki to liczba protonów $Z$. Dalej: $A = Z + N$, a ładunek to plusy protonów razem z minusami elektronów.'
+parts:
+  - label: 'a) Pierwiastek i liczba atomowa'
+    steps:
+      - eq: '\text{okres 3, grupa 16}'
+        op: 'Odczytujemy kratkę z układu okresowego'
+        why: 'Okres to wiersz tabeli, grupa – kolumna. Na ich skrzyżowaniu stoi siarka ($\text{S}$), pierwiastek nr $16$.'
+    final: '\text{siarka (S)},\ Z = 16'
+  - label: 'b) Liczba masowa'
+    task: 'A = Z + N'
+    steps:
+      - eq: 'A = 16 + 16'
+        op: 'Dodajemy'
+        why: 'Liczba masowa liczy wszystkie cząstki jądra: $16$ protonów i $16$ neutronów.'
+    final: 'A = 32'
+  - label: 'c) Rodzaj drobiny, ładunek i pełny zapis'
+    steps:
+      - eq: '(+16) + (-18) = -2'
+        op: 'Minusów więcej – to anion; składamy pełny zapis'
+        why: 'Elektronów jest o $2$ więcej niż protonów: atom siarki przyjął $2$ elektrony, więc przeważają minusy i drobina jest **anionem**. W zapisie $A = 32$ stoi u góry po lewej, $Z = 16$ na dole po lewej, a ładunek $2-$ w prawym górnym rogu.'
+    final: '\text{anion},\ {}^{32}_{16}\text{S}^{2-}'
 ```
 
 ## Część III – Test wyboru (Sprawdź się)

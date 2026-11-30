@@ -154,54 +154,38 @@ answer: 'a) To **mikroplastik**. Trafia do organizmu człowieka m.in. przez sie�
 title: Zadanie 5 – Obliczanie śladu węglowego i wodnego (zadanie rachunkowe)
 prompt: 'Korzystając z podanych przeliczników, oblicz tygodniową oszczędność śladu węglowego i śladu wodnego ucznia, który w ramach wyzwania klasowego wprowadził trzy zmiany w jednym tygodniu: 1) Zamiast jechać samochodem $30\ \text{km}$ ($1{,}8\ \text{kg CO}_2\text{e}$ na każde $10\ \text{km}$), pojechał autobusem ($0{,}5\ \text{kg CO}_2\text{e}$ na każde $10\ \text{km}$). 2) Zamiast $2$ porcji wołowiny ($6{,}0\ \text{kg CO}_2\text{e}$ i $3000\ \text{l}$ wody za porcję), zjadł $2$ porcje dań z soczewicy ($0{,}3\ \text{kg CO}_2\text{e}$ i $400\ \text{l}$ wody za porcję). 3) Zamiast $4$ kąpieli w wannie ($0{,}9\ \text{kg CO}_2\text{e}$ i $160\ \text{l}$ wody za kąpiel), wziął $4$ krótkie prysznice ($0{,}3\ \text{kg CO}_2\text{e}$ i $50\ \text{l}$ wody za prysznic). Policz łączną oszczędność w $\text{kg CO}_2\text{e}$ oraz w litrach wody (i przelicz wodę na metry sześcienne).'
 hint: 'Policz osobno oszczędność dla każdego z trzech punktów, a potem zsumuj. Pamiętaj, że $1\ \text{m}^3 = 1000\ \text{l}$.'
-intro: 'Obliczamy osobno oszczędność śladu węglowego i śladu wodnego dla każdej z trzech zmian, a na końcu sumujemy wyniki.'
-steps:
-  - label: 'Krok 1 – Transport: autobus zamiast samochodu ($30\ \text{km}$)'
-    text: 'Trasa $30\ \text{km}$ to $3$ odcinki po $10\ \text{km}$. Najpierw sprawdzamy oszczędność na jednym odcinku i mnożymy przez $3$:'
-    eq: '3 \cdot (1{,}8 - 0{,}5)\ \text{kg CO}_2\text{e}'
-    op: 'Odejmujemy w nawiasie ($1{,}8 - 0{,}5 = 1{,}3$) i mnożymy przez $3$'
-    why: 'Każde $10\ \text{km}$ autobusem zamiast samochodem oszczędza $1{,}3\ \text{kg CO}_2\text{e}$, więc dla $30\ \text{km}$ wynik jest trzy razy większy.'
-  - eq: '3 \cdot 1{,}3\ \text{kg CO}_2\text{e} = 3{,}9\ \text{kg CO}_2\text{e}'
-    op: 'Przechodzimy do posiłków – najpierw liczymy oszczędność śladu węglowego'
-    why: 'Zastępujemy $2$ porcje wołowiny $2$ porcjami dań z soczewicy.'
-  - label: 'Krok 2 – Posiłki: soczewica zamiast wołowiny ($2$ porcje) – ślad węglowy'
-    eq: '2 \cdot (6{,}0 - 0{,}3)\ \text{kg CO}_2\text{e}'
-    op: 'Odejmujemy w nawiasie ($6{,}0 - 0{,}3 = 5{,}7$) i mnożymy przez $2$'
-    why: 'Jedna zamiana porcji oszczędza $5{,}7\ \text{kg CO}_2\text{e}$, więc dwie porcje dają dwa razy większą oszczędność.'
-  - eq: '2 \cdot 5{,}7\ \text{kg CO}_2\text{e} = 11{,}4\ \text{kg CO}_2\text{e}'
-    op: 'Dla tych samych $2$ porcji obliczamy teraz oszczędność wody'
-    why: 'Produkcja wołowiny wymaga aż $3000\ \text{l}$ wody na porcję, a soczewicy – tylko $400\ \text{l}$.'
-  - label: 'Krok 3 – Posiłki: soczewica zamiast wołowiny ($2$ porcje) – ślad wodny'
-    eq: '2 \cdot (3000 - 400)\ \text{l}'
-    op: 'Odejmujemy w nawiasie ($3000 - 400 = 2600$) i mnożymy przez $2$'
-    why: 'Każda zastąpiona porcja wołowiny oszczędza $2600\ \text{l}$ wody ukrytej.'
-  - eq: '2 \cdot 2600\ \text{l} = 5200\ \text{l}'
-    op: 'Przechodzimy do trzeciej zmiany: $4$ prysznice zamiast $4$ kąpieli w wannie'
-    why: 'Podobnie jak przy posiłkach policzymy osobno oszczędność węglową i wodną.'
-  - label: 'Krok 4 – Prysznic zamiast wanny ($4$ razy) – ślad węglowy'
-    eq: '4 \cdot (0{,}9 - 0{,}3)\ \text{kg CO}_2\text{e}'
-    op: 'Odejmujemy w nawiasie ($0{,}9 - 0{,}3 = 0{,}6$) i mnożymy przez $4$'
-    why: 'Podgrzanie mniejszej ilości wody do prysznica wymaga mniej energii i oszczędza $0{,}6\ \text{kg CO}_2\text{e}$ za każdym razem.'
-  - eq: '4 \cdot 0{,}6\ \text{kg CO}_2\text{e} = 2{,}4\ \text{kg CO}_2\text{e}'
-    op: 'Liczymy oszczędność wody dla tych $4$ pryszniców'
-    why: 'Krótki prysznic zużywa $50\ \text{l}$ wody zamiast $160\ \text{l}$ w wannie.'
-  - label: 'Krok 5 – Prysznic zamiast wanny ($4$ razy) – ślad wodny'
-    eq: '4 \cdot (160 - 50)\ \text{l}'
-    op: 'Odejmujemy w nawiasie ($160 - 50 = 110$) i mnożymy przez $4$'
-    why: 'Każda zamiana wanny na prysznic oszczędza $110\ \text{l}$ wody.'
-  - eq: '4 \cdot 110\ \text{l} = 440\ \text{l}'
-    op: 'Sumujemy wszystkie oszczędności śladu węglowego'
-    why: 'Łączymy oszczędność z transportu ($3{,}9$), posiłków ($11{,}4$) i pryszniców ($2{,}4$).'
-  - label: 'Krok 6 – Łączna oszczędność śladu węglowego'
-    eq: '3{,}9 + 11{,}4 + 2{,}4 = 17{,}7\ \text{kg CO}_2\text{e}'
-    op: 'Sumujemy oszczędności śladu wodnego'
-    why: 'Dodajemy wodę zaoszczędzoną na posiłkach ($5200\ \text{l}$) oraz na prysznicach ($440\ \text{l}$).'
-  - label: 'Krok 7 – Łączna oszczędność śladu wodnego i przeliczenie na metry sześcienne'
-    eq: '5200\ \text{l} + 440\ \text{l} = 5640\ \text{l}'
-    op: 'Dzielimy wynik w litrach przez $1000$, aby przejść na metry sześcienne'
-    why: 'Jeden metr sześcienny to dokładnie tysiąc litrów ($1\ \text{m}^3 = 1000\ \text{l}$).'
-  - eq: '\frac{5640}{1000}\ \text{m}^3 = 5{,}64\ \text{m}^3'
-result: 'Łączna oszczędność w jednym tygodniu wynosi **$17{,}7\ \text{kg CO}_2\text{e}$** śladu węglowego oraz **$5640\ \text{l}$**, czyli **$5{,}64\ \text{m}^3$** wody!'
+intro: 'Dane: przeliczniki z treści (na $10\ \text{km}$, na porcję, na kąpiel lub prysznic); trasa $30\ \text{km}$, $2$ porcje, $4$ kąpiele. Szukane: łączna tygodniowa oszczędność w $\text{kg CO}_2\text{e}$ i w litrach wody (także w $\text{m}^3$).'
+idea: 'Oszczędność z jednej zamiany to różnica: ślad starej czynności minus ślad nowej. Liczymy ją dla jednej sztuki (jednego odcinka $10\ \text{km}$, jednej porcji, jednej kąpieli) i mnożymy przez liczbę powtórzeń. Wszystkie zmiany zaszły w tym samym tygodniu, więc na końcu oszczędności dodajemy.'
+parts:
+  - label: 'Ślad węglowy'
+    idea: 'Trasa $30\ \text{km}$ to $3$ odcinki po $10\ \text{km}$. Prysznic zużywa mniej ciepłej wody niż wanna, a podgrzanie mniejszej ilości wody wymaga mniej energii – stąd mniejsza emisja.'
+    steps:
+      - eq: |
+          \begin{aligned}
+          \text{transport}: &\; 3 \cdot (1{,}8 - 0{,}5)\ \text{kg} = 3{,}9\ \text{kg} \\
+          \text{posiłki}: &\; 2 \cdot (6{,}0 - 0{,}3)\ \text{kg} = 11{,}4\ \text{kg} \\
+          \text{kąpiele}: &\; 4 \cdot (0{,}9 - 0{,}3)\ \text{kg} = 2{,}4\ \text{kg}
+          \end{aligned}
+        op: 'Dodajemy oszczędności z trzech zmian'
+        why: 'W każdym wierszu najpierw nawias – oszczędność na jednej sztuce ($1{,}3$, $5{,}7$ i $0{,}6\ \text{kg}$) – a potem mnożenie przez liczbę powtórzeń.'
+      - eq: '3{,}9 + 11{,}4 + 2{,}4 = 17{,}7\ \text{kg CO}_2\text{e}'
+    final: '\text{oszczędność} = 17{,}7\ \text{kg CO}_2\text{e}'
+  - label: 'Ślad wodny'
+    idea: 'Ślad wodny podano dla posiłków i kąpieli. Wołowina ma ogromny ślad wodny – na porcję potrzeba $3000\ \text{l}$ wody, a na porcję soczewicy tylko $400\ \text{l}$.'
+    steps:
+      - eq: |
+          \begin{aligned}
+          \text{posiłki}: &\; 2 \cdot (3000 - 400)\ \text{l} = 5200\ \text{l} \\
+          \text{kąpiele}: &\; 4 \cdot (160 - 50)\ \text{l} = 440\ \text{l}
+          \end{aligned}
+        op: 'Dodajemy oszczędności z obu zmian'
+        why: 'Jedna porcja soczewicy zamiast wołowiny oszczędza $2600\ \text{l}$ wody, jeden prysznic zamiast kąpieli – $110\ \text{l}$; potem mnożymy przez liczbę powtórzeń.'
+      - eq: '5200\ \text{l} + 440\ \text{l} = 5640\ \text{l}'
+        op: 'Zamieniamy na metry sześcienne – dzielimy przez $1000$'
+        why: 'W sześcianie o krawędzi $1\ \text{m}$ mieści się dokładnie $1000\ \text{l}$ wody ($1\ \text{m}^3 = 1000\ \text{l}$). Metr sześcienny to większa jednostka, więc liczba wychodzi $1000$ razy mniejsza.'
+      - eq: '\frac{5640}{1000}\ \text{m}^3 = 5{,}64\ \text{m}^3'
+    final: '\text{oszczędność} = 5640\ \text{l} = 5{,}64\ \text{m}^3'
+result: 'W jednym tygodniu trzy proste zmiany oszczędzają **$17{,}7\ \text{kg CO}_2\text{e}$** i **$5{,}64\ \text{m}^3$** wody. Najwięcej dała zamiana wołowiny na soczewicę – zarówno w śladzie węglowym, jak i wodnym.'
 ```
 
 ```reveal

@@ -6,6 +6,14 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.9.1] – 2026-11-30
+
+### Zmieniono
+- Rozwiązania krok po kroku w 17 lekcjach w układzie zatwierdzonym w klasach IV–V: na górze zadanie, „Sposób”, wiersze rachunku z krótkim opisem, co robimy, i „Wynik”; osobne podpunkty i przypadki we własnych kartach, bez strzałek między nimi. W starszych klasach z większym „krokiem wstecz”: „Sposób” przypomina regułę lub prawo, z której korzystamy, i mówi prostymi słowami, co ona znaczy, „Dlaczego tak?” zostaje przy każdym kroku, który ją stosuje, a duże przeskoki są rozbite na pojedyncze przekształcenia; dane i szukane na początku zadania, jednostki w każdym wierszu. Usunięte nagłówki kroków („Krok 2 – …”) i objaśnienia-wypełniacze (119 → 124). Rachunki i wyniki bez zmian (przeliczone automatycznie).
+
+### Poprawiono
+- „Prawo odbicia”: przy jednym odbiciu promień skręca o $180^\circ - 2\alpha$, a $2\alpha$ to kąt między promieniem padającym i odbitym (wcześniej $2\alpha$ nazywano „skrętem”) – w rozwiązaniach, krokach sceny odblasku (pierwsze odbicie skręca o $120^\circ$, drugie o $60^\circ$), opisie peryskopu, wyjaśnieniu quizu i napisach sceny `prawo-odbicia`.
+
 ## [0.9.0] – 2026-11-30
 
 ### Zmieniono

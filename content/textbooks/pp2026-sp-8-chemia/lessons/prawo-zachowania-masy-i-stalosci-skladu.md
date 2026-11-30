@@ -201,33 +201,38 @@ events:
 title: 'Zadanie 1 – Sprawdzenie prawa zachowania masy'
 prompt: 'W zamkniętym naczyniu zmieszano roztwór zawierający $10{,}6\ \text{g}$ węglanu sodu z roztworem zawierającym $11{,}1\ \text{g}$ chlorku wapnia. Wytrącił się biały osad węglanu wapnia o masie $10{,}0\ \text{g}$ oraz powstał rozpuszczony w wodzie chlorek sodu. Jaka była masa powstałego chlorku sodu?'
 hint: 'Zastosuj równanie $m_{\text{substratów}} = m_{\text{produktów}}$. Najpierw zsumuj masy obu substratów!'
+intro: 'Dane: węglan sodu $10{,}6\ \text{g}$, chlorek wapnia $11{,}1\ \text{g}$, osad węglanu wapnia $10{,}0\ \text{g}$. Szukane: masa chlorku sodu $m_{\text{NaCl}}$.'
+task: 'm_{\text{substratów}} = m_{\text{produktów}}'
+idea: 'W reakcji atomy nie znikają i nie powstają – tylko łączą się w nowe substancje. Dlatego w zamkniętym naczyniu produkty ważą razem dokładnie tyle, ile substraty. Chlorek sodu to ta część masy produktów, której nie stanowi osad.'
 steps:
-  - label: 'Krok 1 – Łączna masa substratów'
-    eq: 'm_{\text{substratów}} = 10{,}6\ \text{g} + 11{,}1\ \text{g} = 21{,}7\ \text{g}'
-    op: 'Korzystamy z prawa zachowania masy i odejmujemy masę osadu $\text{CaCO}_3$'
-    why: 'W zamkniętym naczyniu łączna masa produktów równa się łącznej masie substratów ($21{,}7\ \text{g}$), więc masa chlorku sodu to reszta po odjęciu $10{,}0\ \text{g}$.'
-  - label: 'Krok 2 – Masa powstałego chlorku sodu'
-    eq: 'm_{\text{NaCl}} = 21{,}7\ \text{g} - 10{,}0\ \text{g} = 11{,}7\ \text{g}'
-result: 'Masa powstałego chlorku sodu wynosi **$11{,}7\ \text{g}$**.'
+  - eq: 'm_{\text{substratów}} = 10{,}6\ \text{g} + 11{,}1\ \text{g} = 21{,}7\ \text{g}'
+    op: 'Odejmujemy masę osadu $\text{CaCO}_3$'
+    why: 'Osad węglanu wapnia i rozpuszczony chlorek sodu są zbudowane z tych samych atomów co substraty, a z zamkniętego naczynia nic nie uciekło. Razem ważą więc $21{,}7\ \text{g}$.'
+  - eq: 'm_{\text{NaCl}} = 21{,}7\ \text{g} - 10{,}0\ \text{g}'
+final: 'm_{\text{NaCl}} = 11{,}7\ \text{g}'
 ```
 
 ```reveal
 title: 'Zadanie 2 – Nadmiar jednego ze składników'
 prompt: 'W tlenku miedzi(II) ($\text{CuO}$) stosunek masowy miedzi do tlenu wynosi $m_{\text{Cu}} : m_{\text{O}} = 4 : 1$. Do ogrzewanej kolby wprowadzono $8\ \text{g}$ miedzi i $5\ \text{g}$ tlenu. Ile gramów tlenku miedzi(II) powstanie i który substrat pozostanie w nadmiarze (w jakiej ilości)?'
 hint: 'Skoro na każde $4\ \text{g}$ miedzi przypada dokładnie $1\ \text{g}$ tlenu, oblicz, ile tlenu potrzebuje $8\ \text{g}$ miedzi.'
-steps:
-  - label: 'Krok 1 – Masa tlenu potrzebna dla $8\ \text{g}$ miedzi'
-    text: 'Na każde $4\ \text{g}$ miedzi przypada $1\ \text{g}$ tlenu, a $8\ \text{g}$ miedzi to dwie takie porcje ($8 : 4 = 2$):'
-    eq: 'm_{\text{O, zużyty}} = 2 \cdot 1\ \text{g} = 2\ \text{g}'
-    op: 'Sumujemy masy przereagowanej miedzi i tlenu'
-    why: 'Do produktu wchodzi wyłącznie ta część substratów, która rzeczywiście ze sobą przereagowała.'
-  - label: 'Krok 2 – Masa powstałego tlenku miedzi(II)'
-    eq: 'm_{\text{CuO}} = 8\ \text{g} + 2\ \text{g} = 10\ \text{g}'
-    op: 'Odejmujemy zużyty tlen od ilości tlenu wprowadzonej do kolby ($5\ \text{g}$)'
-    why: 'Tlenu było więcej niż potrzeba ($5\ \text{g} > 2\ \text{g}$), więc różnica pozostanie w kolbie jako nieprzereagowany nadmiar.'
-  - label: 'Krok 3 – Masa nieprzereagowanego tlenu'
-    eq: 'm_{\text{O, nadmiar}} = 5\ \text{g} - 2\ \text{g} = 3\ \text{g}'
-result: 'Powstanie **$10\ \text{g}$ tlenku miedzi(II)**, a w nadmiarze pozostanie **$3\ \text{g}$ tlenu**.'
+intro: 'Dane: w $\text{CuO}$ $m_{\text{Cu}} : m_{\text{O}} = 4 : 1$; do kolby wprowadzono $8\ \text{g}$ miedzi i $5\ \text{g}$ tlenu. Szukane: masa $\text{CuO}$ oraz substrat w nadmiarze i jego masa.'
+idea: 'Prawo stałości składu: w $\text{CuO}$ na jeden atom miedzi ($64\ \text{u}$) przypada jeden atom tlenu ($16\ \text{u}$), więc na każde $4\ \text{g}$ miedzi zawsze przypada $1\ \text{g}$ tlenu. Substraty łączą się tylko w tym stosunku – czego jest za dużo, to zostaje.'
+parts:
+  - label: 'a) Ile powstanie tlenku miedzi(II)?'
+    steps:
+      - eq: '8\ \text{g} : 4\ \text{g} = 2'
+        op: 'Każda porcja miedzi wiąże $1\ \text{g}$ tlenu'
+        why: '$8\ \text{g}$ miedzi to dwie porcje po $4\ \text{g}$. Każda z nich potrzebuje do połączenia $1\ \text{g}$ tlenu.'
+      - eq: 'm_{\text{O, zużyty}} = 2 \cdot 1\ \text{g} = 2\ \text{g}'
+        op: 'Dodajemy masy miedzi i tlenu, które przereagowały'
+        why: 'Do produktu wchodzi tylko to, co się rzeczywiście połączyło: cała miedź i $2\ \text{g}$ tlenu. Tlenek waży tyle, ile atomy, z których jest zbudowany.'
+      - eq: 'm_{\text{CuO}} = 8\ \text{g} + 2\ \text{g}'
+    final: 'm_{\text{CuO}} = 10\ \text{g}'
+  - label: 'b) Który substrat zostanie i ile?'
+    idea: 'Miedź związała tylko $2\ \text{g}$ z wprowadzonych $5\ \text{g}$ tlenu. Gdy miedź się skończy, reszta tlenu nie ma już z czym reagować – zostaje w nadmiarze.'
+    final: 'm_{\text{O, nadmiar}} = 5\ \text{g} - 2\ \text{g} = 3\ \text{g}'
+result: 'Powstanie **$10\ \text{g}$ tlenku miedzi(II)**, a w nadmiarze zostanie **tlen ($3\ \text{g}$)**. Masa się zgadza: $8\ \text{g} + 5\ \text{g} = 10\ \text{g} + 3\ \text{g} = 13\ \text{g}$.'
 ```
 
 ```reveal

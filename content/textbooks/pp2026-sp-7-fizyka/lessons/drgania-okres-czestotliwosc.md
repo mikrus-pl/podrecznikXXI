@@ -234,17 +234,25 @@ Zauważ, jak naturalne są oba wzory:
 
 ```derivation
 title: 'Przykład – okres i częstotliwość huśtawki'
-intro: 'Ktoś na huśtawce wykonał $N = 20$ pełnych wahnięć w czasie $t = 40\ \text{s}$. Obliczamy okres drgań $T$ oraz częstotliwość $f$.'
-steps:
-  - label: 'Krok 1 – Obliczenie okresu drgań ($T = \frac{t}{N}$)'
-    text: 'Dzielimy łączny czas $t = 40\ \text{s}$ przez liczbę pełnych wahnięć $N = 20$.'
-    eq: 'T = \frac{40\ \text{s}}{20} = 2\ \text{s}'
-    op: 'Obliczamy częstotliwość jako odwrotność okresu ($f = \frac{1}{T}$)'
-    why: 'Skoro jedno pełne wahnięcie trwa $2\ \text{s}$, to w jednej sekundzie mieści się tylko połowa cyklu.'
-  - label: 'Krok 2 – Obliczenie częstotliwości'
-    eq: 'f = \frac{1}{2\ \text{s}} = 0{,}5\ \text{Hz}'
-    note: 'Sprawdzenie wzorem $f = \frac{N}{t}$: dzieląc $20$ przez $40\ \text{s}$, otrzymujemy dokładnie taki sam wynik ($0{,}5\ \text{Hz}$).'
-result: 'Okres drgań huśtawki wynosi **$T = 2\ \text{s}$** (jedno pełne wahnięcie trwa $2\ \text{s}$), a częstotliwość to **$f = 0{,}5\ \text{Hz}$**.'
+intro: 'Dane: na huśtawce wykonano $N = 20$ pełnych wahnięć w czasie $t = 40\ \text{s}$. Szukane: okres drgań $T$ i częstotliwość $f$.'
+parts:
+  - label: 'a) Okres drgań'
+    task: 'T = \frac{t}{N}'
+    idea: '**Okres** to czas jednego pełnego wahnięcia – tam i z powrotem. Kolejne wahnięcia trwają tyle samo, więc łączny czas $40\ \text{s}$ dzielimy po równo na $20$ wahnięć.'
+    steps:
+      - eq: 'T = \frac{40\ \text{s}}{20}'
+        op: 'Dzielimy $40$ przez $20$'
+        why: '$20$ to liczba wahnięć – nie ma jednostki – więc wynik zostaje w sekundach. Tak ma być: okres to czas.'
+    final: 'T = 2\ \text{s}'
+  - label: 'b) Częstotliwość'
+    task: 'f = \frac{1}{T}'
+    idea: '**Częstotliwość** mówi, ile pełnych wahnięć mieści się w jednej sekundzie. Skoro jedno wahnięcie trwa $2\ \text{s}$, to w ciągu $1\ \text{s}$ huśtawka zdąży wykonać tylko połowę wahnięcia.'
+    steps:
+      - eq: 'f = \frac{1}{2\ \text{s}}'
+        op: 'Dzielimy $1$ przez $2$'
+        why: '$1 : 2 = 0{,}5$ – pół wahnięcia na sekundę. Jednostka „na sekundę”, $\frac{1}{\text{s}}$, ma własną nazwę: herc, $1\ \text{Hz} = \frac{1}{\text{s}}$.'
+    final: 'f = 0{,}5\ \text{Hz}'
+result: 'Okres drgań huśtawki wynosi **$T = 2\ \text{s}$** (jedno pełne wahnięcie trwa $2\ \text{s}$), a częstotliwość to **$f = 0{,}5\ \text{Hz}$**. Sprawdzenie wzorem $f = \frac{N}{t}$: dzieląc $20$ przez $40\ \text{s}$, otrzymujemy dokładnie taki sam wynik ($0{,}5\ \text{Hz}$).'
 ```
 
 ```callout
@@ -269,22 +277,29 @@ pairs:
 title: Zadanie 1 – pomiar wahadła
 prompt: 'Podczas doświadczenia wahadło wykonało $25$ pełnych drgań w czasie $50\ \text{s}$. Oblicz jego okres drgań $T$ oraz częstotliwość $f$.'
 hint: 'Skorzystaj ze wzorów $T = \frac{t}{N}$ oraz $f = \frac{1}{T}$ (lub $f = \frac{N}{t}$).'
-steps:
-  - label: 'Krok 1 – Wypisanie danych i wzoru na okres'
-    text: 'Liczba pełnych drgań wynosi $N = 25$, a łączny czas to $t = 50\ \text{s}$.'
-    eq: 'T = \frac{t}{N}'
-    op: 'Podstawiamy czas $t = 50\ \text{s}$ oraz liczbę drgań $N = 25$'
-    why: 'Aby otrzymać czas jednego pełnego drgania, dzielimy cały zmierzony czas przez liczbę drgań.'
-  - label: 'Krok 2 – Obliczenie okresu drgań'
-    eq: 'T = \frac{50\ \text{s}}{25} = 2\ \text{s}'
-    op: 'Obliczamy częstotliwość jako odwrotność okresu ($f = \frac{1}{T}$)'
-    why: 'Okres i częstotliwość są swoimi odwrotnościami – dzieląc $1$ przez czas jednego cyklu, dostajemy liczbę drgań na sekundę.'
-  - label: 'Krok 3 – Obliczenie częstotliwości'
-    eq: 'f = \frac{1}{2\ \text{s}} = 0{,}5\ \text{Hz}'
-    op: 'Sprawdzamy wynik bezpośrednio ze wzoru $f = \frac{N}{t}$'
-    why: 'Drugi wzór pozwala szybko skontrolować, czy nie pomyliliśmy kolejności dzielenia.'
-  - label: 'Krok 4 – Sprawdzenie'
-    eq: 'f = \frac{25}{50\ \text{s}} = 0{,}5\ \text{Hz}'
+intro: 'Dane: $N = 25$ pełnych drgań w czasie $t = 50\ \text{s}$. Szukane: okres drgań $T$ i częstotliwość $f$.'
+parts:
+  - label: 'a) Okres drgań'
+    task: 'T = \frac{t}{N}'
+    idea: 'Okres to czas jednego pełnego drgania. Wahadło wykonało $25$ jednakowych drgań, więc łączny czas $50\ \text{s}$ dzielimy po równo na $25$ części.'
+    steps:
+      - eq: 'T = \frac{50\ \text{s}}{25}'
+        op: 'Dzielimy $50$ przez $25$'
+        why: '$25$ to liczba drgań – nie ma jednostki – więc wynik zostaje w sekundach, jak przystało na czas.'
+    final: 'T = 2\ \text{s}'
+  - label: 'b) Częstotliwość'
+    task: 'f = \frac{1}{T}'
+    idea: 'Częstotliwość mówi, ile pełnych drgań mieści się w jednej sekundzie – to odwrotność okresu. Jedno drganie trwa $2\ \text{s}$, więc w ciągu sekundy wahadło wykonuje tylko jego połowę.'
+    steps:
+      - eq: 'f = \frac{1}{2\ \text{s}}'
+        op: 'Dzielimy $1$ przez $2$'
+        why: '$1 : 2 = 0{,}5$, czyli pół drgania na sekundę. „Na sekundę” to herc: $1\ \text{Hz} = \frac{1}{\text{s}}$.'
+      - eq: 'f = 0{,}5\ \text{Hz}'
+        op: 'Sprawdzamy drugim wzorem: $f = \frac{N}{t}$'
+        why: 'Częstotliwość można też policzyć od razu: $25$ drgań rozkładamy po równo na $50$ sekund. Gdy oba sposoby dają ten sam wynik, wiemy, że nie pomyliliśmy kolejności dzielenia.'
+      - label: 'Sprawdzenie'
+        eq: 'f = \frac{25}{50\ \text{s}} = 0{,}5\ \text{Hz}'
+    final: 'f = 0{,}5\ \text{Hz}'
 result: 'Okres drgań wahadła wynosi **$T = 2\ \text{s}$**, a częstotliwość to **$f = 0{,}5\ \text{Hz}$**.'
 ```
 
@@ -292,14 +307,17 @@ result: 'Okres drgań wahadła wynosi **$T = 2\ \text{s}$**, a częstotliwość 
 title: Zadanie 2 – skrzydełka kolibra
 prompt: 'Skrzydełka kolibra w zawisie drgają z częstotliwością $f = 50\ \text{Hz}$. Ile czasu trwa jedno pełne uderzenie skrzydeł (jaki jest okres drgań $T$)?'
 hint: 'Jeśli w $1\ \text{s}$ mieści się $50$ cykli, to jaki ułamek sekundy przypada na jeden cykl?'
+intro: 'Dane: $f = 50\ \text{Hz}$. Szukane: okres drgań $T$.'
+task: 'T = \frac{1}{f}'
+idea: '$50\ \text{Hz}$ oznacza $50$ pełnych uderzeń skrzydeł w każdej sekundzie. Jedna sekunda dzieli się więc na $50$ równych kawałków – jeden kawałek to czas jednego uderzenia.'
 steps:
-  - label: 'Krok 1 – Wzór na okres z częstotliwości'
-    text: 'Znamy częstotliwość uderzeń skrzydeł: $f = 50\ \text{Hz}$.'
-    eq: 'T = \frac{1}{f}'
-    op: 'Podstawiamy $f = 50\ \text{Hz}$ i zamieniamy ułamek na dziesiętny'
-    why: 'Skoro w jednej sekundzie mieści się $50$ pełnych cykli, to jeden cykl trwa jedną pięćdziesiątą sekundy ($\frac{1}{50} = \frac{2}{100}$).'
-  - label: 'Krok 2 – Obliczenie okresu drgań'
-    eq: 'T = \frac{1}{50\ \text{Hz}} = 0{,}02\ \text{s}'
+  - eq: 'T = \frac{1}{50\ \text{Hz}}'
+    op: 'Herc zamieniamy na „na sekundę”'
+    why: '$1\ \text{Hz} = \frac{1}{\text{s}}$, czyli „jedno drganie na sekundę”. Gdy dzielimy przez „$50$ na sekundę”, dostajemy ułamek sekundy – wynik jest czasem, tak jak okres powinien.'
+  - eq: 'T = \frac{1}{50}\ \text{s}'
+    op: 'Zamieniamy ułamek na dziesiętny'
+    why: 'Rozszerzamy ułamek przez $2$: $\frac{1}{50} = \frac{2}{100}$, czyli dwie setne.'
+final: 'T = 0{,}02\ \text{s}'
 result: 'Okres drgań wynosi **$T = 0{,}02\ \text{s}$** – jedno pełne uderzenie skrzydeł kolibra trwa zaledwie dwie setne sekundy!'
 ```
 
@@ -307,19 +325,35 @@ result: 'Okres drgań wynosi **$T = 0{,}02\ \text{s}$** – jedno pełne uderzen
 title: Zadanie 3 – uwaga na pułapkę z amplitudą i okresem!
 prompt: 'Siedzisko huśtawki porusza się od skrajnego lewego punktu do skrajnego prawego punktu na odległość $80\ \text{cm}$. Przelot z lewej strony na prawą trwa $1\ \text{s}$. Wyznacz: (a) amplitudę $A$, (b) okres drgań $T$, (c) częstotliwość $f$.'
 hint: 'Czy odległość od skraju do skraju to amplituda? Czy przelot z lewej na prawą to już pełne drganie?'
-steps:
-  - label: 'Podpunkt (a) – Wyznaczenie amplitudy'
-    text: 'Amplituda to wychylenie od **środka** (położenia równowagi) do jednego skraju, czyli połowa odległości $80\ \text{cm}$.'
-    eq: 'A = 80\ \text{cm} : 2 = 40\ \text{cm}'
-    note: 'Po zamianie na metry: $A = 0{,}4\ \text{m}$.'
-    op: 'Obliczamy czas pełnego drgania w podpunkcie (b)'
-    why: 'Przelot z lewej strony na prawą to dopiero **połowa** drgania (bez powrotu!), więc cały okres jest dwa razy dłuższy.'
-  - label: 'Podpunkt (b) – Obliczenie okresu drgań'
-    eq: 'T = 2 \cdot 1\ \text{s} = 2\ \text{s}'
-    op: 'Obliczamy częstotliwość jako odwrotność okresu ($f = \frac{1}{T}$)'
-    why: 'Dzielimy $1$ przez obliczony okres $T = 2\ \text{s}$, aby sprawdzić, jaka część drgania przypada na jedną sekundę.'
-  - label: 'Podpunkt (c) – Obliczenie częstotliwości'
-    eq: 'f = \frac{1}{2\ \text{s}} = 0{,}5\ \text{Hz}'
+intro: 'Dane: odległość od skraju do skraju $80\ \text{cm}$, przelot z lewej strony na prawą trwa $1\ \text{s}$. Szukane: amplituda $A$, okres $T$ i częstotliwość $f$.'
+parts:
+  - label: '(a) Amplituda'
+    task: 'A = \frac{\text{odległość od skraju do skraju}}{2}'
+    idea: '**Amplituda** to największe wychylenie liczone od **środka** (położenia równowagi) do jednego skraju – a nie od skraju do skraju.'
+    steps:
+      - eq: 'A = 80\ \text{cm} : 2'
+        op: 'Dzielimy przez $2$'
+        why: 'Położenie równowagi leży dokładnie w połowie drogi między skrajami, więc od środka do skraju jest połowa z $80\ \text{cm}$.'
+      - eq: 'A = 40\ \text{cm}'
+        op: 'Zamieniamy na metry'
+        why: '$1\ \text{m} = 100\ \text{cm}$, więc $40\ \text{cm}$ to $40$ setnych metra, czyli $0{,}4\ \text{m}$.'
+    final: 'A = 40\ \text{cm} = 0{,}4\ \text{m}'
+  - label: '(b) Okres drgań'
+    task: 'T = 2 \cdot t_{\text{przelotu}}'
+    idea: '**Okres** to czas **pełnego** drgania: z lewej na prawą **i z powrotem**. Przelot z lewej strony na prawą to dopiero połowa drgania.'
+    steps:
+      - eq: 'T = 2 \cdot 1\ \text{s}'
+        op: 'Mnożymy'
+        why: 'Powrót z prawej strony na lewą trwa tyle samo co przelot w drugą stronę, więc pełne drganie trwa dwa razy dłużej niż jeden przelot.'
+    final: 'T = 2\ \text{s}'
+  - label: '(c) Częstotliwość'
+    task: 'f = \frac{1}{T}'
+    idea: 'Częstotliwość mówi, ile pełnych drgań mieści się w jednej sekundzie. Jedno drganie trwa $2\ \text{s}$, więc w ciągu sekundy huśtawka wykonuje tylko jego połowę.'
+    steps:
+      - eq: 'f = \frac{1}{2\ \text{s}}'
+        op: 'Dzielimy $1$ przez $2$'
+        why: 'Pół drgania na sekundę to $0{,}5\ \text{Hz}$ – herc oznacza właśnie „jedno drganie na sekundę”, $1\ \text{Hz} = \frac{1}{\text{s}}$.'
+    final: 'f = 0{,}5\ \text{Hz}'
 result: '**(a)** Amplituda wynosi **$40\ \text{cm}$** ($0{,}4\ \text{m}$), **(b)** okres drgań to **$2\ \text{s}$**, a **(c)** częstotliwość wynosi **$0{,}5\ \text{Hz}$**.'
 ```
 

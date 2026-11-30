@@ -34,21 +34,19 @@ done: Dalej
 ```
 
 ```derivation
-title: 'Przykład – jak obliczyć działkę elementarną menzurki?'
-intro: 'Na podziałce menzurki widzimy sąsiednie liczby **$10\ \text{ml}$** i **$20\ \text{ml}$**, a między nimi jest **$5$ równych odstępów**.'
+title: 'Przykład – działka elementarna menzurki'
+intro: 'Dane: sąsiednie liczby na podziałce menzurki to $10\ \text{ml}$ i $20\ \text{ml}$, a między nimi jest $5$ równych odstępów. Szukane: działka elementarna, czyli wartość jednego odstępu.'
+task: '\text{działka} = \frac{\text{różnica dwóch liczb na podziałce}}{\text{liczba odstępów między nimi}}'
+idea: 'Działka elementarna mówi, ile mililitrów przypada na jeden odstęp między sąsiednimi kreskami. Kreski stoją w równych odstępach, więc bierzemy cały odcinek od $10\ \text{ml}$ do $20\ \text{ml}$ i dzielimy go na tyle równych kawałków, ile jest odstępów.'
 steps:
-  - label: 'Krok 1 – Zapisanie ilorazu'
-    text: 'Dzielimy różnicę dwóch kolejnych liczb z podziałki przez liczbę odstępów między nimi:'
-    eq: '\text{działka} = \frac{20\ \text{ml} - 10\ \text{ml}}{5}'
-    op: 'Odejmujemy liczby w liczniku: $20 - 10 = 10$'
-    why: 'Sprawdzamy, jaką łączną objętość obejmuje cały odcinek między kreską $10\ \text{ml}$ a kreską $20\ \text{ml}$.'
-  - label: 'Krok 2 – Obliczenie różnicy w liczniku'
-    eq: '\text{działka} = \frac{10\ \text{ml}}{5}'
-    op: 'Dzielimy $10\ \text{ml}$ przez $5$ odstępów'
-    why: 'Wszystkie $5$ odstępów ma jednakową wartość, więc podzielenie przez $5$ daje wartość jednego najmniejszego odstępu.'
-  - label: 'Krok 3 – Odczytanie wyniku'
-    eq: '\text{działka} = 2\ \text{ml}'
-result: 'Działka elementarna tej menzurki wynosi **$2\ \text{ml}$** – tyle dzieli dwie sąsiednie kreski na podziałce.'
+  - eq: '\text{działka} = \frac{20\ \text{ml} - 10\ \text{ml}}{5}'
+    op: 'Odejmujemy liczby w liczniku'
+    why: 'Różnica mówi, ile wody trzeba dolać, żeby poziom podniósł się od kreski $10\ \text{ml}$ do kreski $20\ \text{ml}$ – tyle mieści cały odcinek.'
+  - eq: '\text{działka} = \frac{10\ \text{ml}}{5}'
+    op: 'Dzielimy $10\ \text{ml}$ na $5$ odstępów'
+    why: 'Odstępy są jednakowe, więc każdy dostaje taką samą część z $10\ \text{ml}$. Dzielimy przez $5$ samą liczbę – $5$ to liczba odstępów, a nie mililitry – więc jednostka $\text{ml}$ zostaje.'
+final: '\text{działka} = 2\ \text{ml}'
+result: 'Działka elementarna tej menzurki wynosi **$2\ \text{ml}$** – tyle dzieli dwie sąsiednie kreski na podziałce. Dokładniej niż co $2\ \text{ml}$ tą menzurką nie zmierzysz.'
 ```
 
 ```callout
@@ -142,24 +140,17 @@ text: Menzurka w modelu jest szersza niż prawdziwa, a oko jest bardzo blisko ni
 
 ```derivation
 title: 'Przykład – objętość kamienia metodą zanurzania'
-intro: 'Przed wrzuceniem kamienia w menzurce było **$V_1 = 50\ \text{ml}$** wody, a po zanurzeniu poziom podniósł się do **$V_2 = 56\ \text{ml}$**.'
+intro: 'Dane: przed wrzuceniem kamienia w menzurce było $V_1 = 50\ \text{ml}$ wody, a po zanurzeniu poziom podniósł się do $V_2 = 56\ \text{ml}$. Szukane: objętość kamienia $V$.'
+task: 'V = V_2 - V_1'
+idea: 'Kamień i woda nie mogą zajmować tego samego miejsca. Zanurzony kamień rozpycha wodę, a ta podnosi się dokładnie o tyle, ile miejsca zajmuje kamień – wystarczy sprawdzić, o ile wzrósł odczyt.'
 steps:
-  - label: 'Krok 1 – Zapisanie różnicy objętości'
-    text: 'Objętość kamienia równa się objętości wypchniętej przez niego wody:'
-    eq: 'V = V_2 - V_1'
-    op: 'Podstawiamy odczyty z menzurki: $V_2 = 56\ \text{ml}$ i $V_1 = 50\ \text{ml}$'
-    why: 'Zawsze odejmujemy poziom początkowy od końcowego, żeby sprawdzić, o ile woda się podniosła.'
-  - label: 'Krok 2 – Podstawienie danych'
-    eq: 'V = 56\ \text{ml} - 50\ \text{ml}'
-    op: 'Wykonujemy odejmowanie $56 - 50$'
-    why: 'Różnica daje nam objętość kamienia w mililitrach.'
-  - label: 'Krok 3 – Wynik w mililitrach'
-    eq: 'V = 6\ \text{ml}'
-    op: 'Korzystamy z zależności $1\ \text{ml} = 1\ \text{cm}^3$'
-    why: 'Objętość ciał stałych (takich jak kamień) zapisujemy zwykle w centymetrach sześciennych.'
-  - label: 'Krok 4 – Zapis w centymetrach sześciennych'
-    eq: 'V = 6\ \text{cm}^3'
-result: 'Objętość kamienia wynosi **$6\ \text{ml}$**, czyli **$6\ \text{cm}^3$**.'
+  - eq: 'V = 56\ \text{ml} - 50\ \text{ml}'
+    op: 'Odejmujemy odczyty'
+    why: 'Do kreski $50\ \text{ml}$ sięga sama woda. Wszystko, co przybyło ponad nią, to miejsce zajęte przez kamień – dlatego od odczytu końcowego odejmujemy początkowy.'
+  - eq: 'V = 6\ \text{ml}'
+    op: 'Zamieniamy mililitry na centymetry sześcienne'
+    why: '$1\ \text{ml}$ to dokładnie tyle samo co $1\ \text{cm}^3$ – sześcian o krawędzi $1\ \text{cm}$. Objętość ciał stałych, takich jak kamień, zwykle podajemy w $\text{cm}^3$.'
+final: 'V = 6\ \text{ml} = 6\ \text{cm}^3'
 ```
 
 ## Twoja kolej: odczytaj samodzielnie

@@ -236,26 +236,23 @@ Gdy metal ma **stałą wartościowość** (1. grupa, 2. grupa lub glin $\text{Al
 Gdy metal ma **zmienną wartościowość** (np. żelazo $\text{Fe}$, miedź $\text{Cu}$), musimy ją **obliczyć ze wzoru** za pomocą prostego bilansu ładunków! Zobacz dwa przykłady:
 
 ```derivation
-title: 'Przykłady – Wyznaczanie wartościowości metalu z bilansu ładunków'
-intro: 'W każdej soli suma ładunków dodatnich kationów i ujemnych anionów wynosi dokładnie zero.'
-steps:
-  - label: 'Przykład 1 – $\text{Fe(NO}_3)_3$: ładunek trzech anionów $\text{NO}_3^-$'
-    text: 'Reszta $\text{NO}_3^-$ ma ładunek $1-$, a we wzorze są trzy takie grupy:'
-    eq: '3 \cdot (-1) = -3'
-    op: 'Dobieramy ładunek jednego kationu żelaza tak, aby suma wyniosła $0$'
-    why: 'Jeden kation żelaza musi w całości zrównoważyć ładunek $-3$ trzech reszt azotanowych(V).'
-  - label: 'Bilans ładunków w $\text{Fe(NO}_3)_3$'
-    eq: '(+3) + (-3) = 0'
-    note: 'Kation ma ładunek $3+$ ($\text{Fe}^{3+}$), czyli żelazo ma wartościowość **III**. Nazwa soli: **azotan(V) żelaza(III)**.'
-  - label: 'Przykład 2 – $\text{CuSO}_4$: ładunek jednego anionu $\text{SO}_4^{2-}$'
-    text: 'Reszta $\text{SO}_4^{2-}$ ma ładunek $2-$, a we wzorze jest tylko jedna taka grupa:'
-    eq: '1 \cdot (-2) = -2'
-    op: 'Dobieramy ładunek jednego kationu miedzi tak, aby suma wyniosła $0$'
-    why: 'We wzorze jest jeden atom miedzi na jedną dwuwartościową resztę (indeksy $2$ i $2$ zostały skrócone).'
-  - label: 'Bilans ładunków w $\text{CuSO}_4$'
-    eq: '(+2) + (-2) = 0'
-    note: 'Kation ma ładunek $2+$ ($\text{Cu}^{2+}$), czyli miedź ma wartościowość **II**. Nazwa soli: **siarczan(VI) miedzi(II)**.'
-result: 'Z bilansu ładunków: $\text{Fe(NO}_3)_3$ to **azotan(V) żelaza(III)**, a $\text{CuSO}_4$ to **siarczan(VI) miedzi(II)**.'
+title: 'Wartościowość metalu z bilansu ładunków'
+idea: 'Sól jako całość nie ma ładunku: ile ładunków ujemnych wnoszą aniony reszt kwasowych, tyle dodatnich muszą wnieść kationy metalu. Ładunek reszty znamy, więc ładunek kationu – a to jest wartościowość metalu – wynika z prostego rachunku.'
+parts:
+  - label: 'a) $\text{Fe(NO}_3)_3$'
+    steps:
+      - eq: '3 \cdot (-1) = -3'
+        op: 'Dobieramy ładunek jednego kationu żelaza tak, by suma wyniosła $0$'
+        why: 'Reszta $\text{NO}_3^-$ ma ładunek $1-$, a we wzorze są trzy takie reszty na jeden atom żelaza. Ten jeden kation musi sam zrównoważyć wszystkie trzy minusy – inaczej sól miałaby ładunek.'
+      - eq: '(+3) + (-3) = 0'
+    final: '\text{Fe}^{3+} \;\Rightarrow\; \text{azotan(V) żelaza(III)}'
+  - label: 'b) $\text{CuSO}_4$'
+    steps:
+      - eq: '1 \cdot (-2) = -2'
+        op: 'Dobieramy ładunek jednego kationu miedzi tak, by suma wyniosła $0$'
+        why: 'Reszta $\text{SO}_4^{2-}$ ma ładunek $2-$. Brak cyfr we wzorze nie znaczy wartościowości I: indeksy $2$ i $2$ zostały skrócone, więc na jeden atom miedzi przypada jedna dwuwartościowa reszta – i ten atom musi mieć ładunek $2+$.'
+      - eq: '(+2) + (-2) = 0'
+    final: '\text{Cu}^{2+} \;\Rightarrow\; \text{siarczan(VI) miedzi(II)}'
 ```
 
 ```callout

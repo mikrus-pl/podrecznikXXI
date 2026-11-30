@@ -81,20 +81,27 @@ Możemy też policzyć konkretne liczby do wniosku:
 
 ```derivation
 title: 'Przykład – dobowa rozpiętość i tempo ocieplania'
-intro: 'Korzystamy z tabeli dobowego przebiegu temperatury w pogodny majowy dzień.'
-steps:
-  - label: 'Krok 1 – Dobowa rozpiętość (amplituda) temperatury'
-    text: 'Odejmujemy najniższą temperaturę w ciągu doby (o 6:00 było $8\ \text{°C}$) od najwyższej (o 15:00 było $23\ \text{°C}$).'
-    eq: '\Delta T = 23\ \text{°C} - 8\ \text{°C} = 15\ \text{°C}'
-    op: 'Przechodzimy do obliczenia tempa ocieplania między 6:00 a 12:00'
-    why: 'Sama zmiana temperatury nie mówi jeszcze, jak szybko się ocieplało – musimy sprawdzić przyrost temperatury w konkretnym przedziale czasu.'
-  - label: 'Krok 2 – Zmiana temperatury od 6:00 do 12:00'
-    text: 'O 6:00 było $8\ \text{°C}$, a o 12:00 już $20\ \text{°C}$. Między 6:00 a 12:00 upłynęło $6\ \text{h}$.'
-    eq: '\Delta T = 20\ \text{°C} - 8\ \text{°C} = 12\ \text{°C}'
-    op: 'Dzielimy zmianę temperatury przez upływ czasu ($6\ \text{h}$)'
-    why: 'Tempo ocieplania mówi, o ile stopni rosła temperatura średnio w ciągu jednej godziny.'
-  - label: 'Krok 3 – Średnie tempo ocieplania'
-    eq: '\frac{12\ \text{°C}}{6\ \text{h}} = 2\ \text{°C/h}'
+intro: 'Dane (z tabeli dobowego przebiegu temperatury w pogodny majowy dzień): o 6:00 – $8\ \text{°C}$ (najzimniej), o 12:00 – $20\ \text{°C}$, o 15:00 – $23\ \text{°C}$ (najcieplej). Szukane: dobowa rozpiętość temperatury i średnie tempo ocieplania od 6:00 do 12:00.'
+parts:
+  - label: 'a) Dobowa rozpiętość (amplituda) temperatury'
+    task: '\Delta T = T_{\text{najwyższa}} - T_{\text{najniższa}}'
+    idea: 'Rozpiętość mówi, jak daleko od siebie leżą najzimniejsza i najcieplejsza chwila doby – to różnica najwyższej i najniższej temperatury.'
+    steps:
+      - text: 'Najniżej było o 6:00 ($8\ \text{°C}$), a najwyżej o 15:00 ($23\ \text{°C}$):'
+        eq: '\Delta T = 23\ \text{°C} - 8\ \text{°C}'
+        op: 'Odejmujemy najniższą temperaturę od najwyższej'
+    final: '\Delta T = 15\ \text{°C}'
+  - label: 'b) Tempo ocieplania od 6:00 do 12:00'
+    task: '\text{tempo} = \frac{\Delta T}{\Delta t}'
+    idea: 'Sama zmiana temperatury nie mówi, jak szybko się ocieplało. Tempo mówi, o ile stopni temperatura rosła średnio **w ciągu jednej godziny** – zmianę dzielimy więc przez liczbę godzin.'
+    steps:
+      - text: 'O 6:00 było $8\ \text{°C}$, a o 12:00 już $20\ \text{°C}$:'
+        eq: '\Delta T = 20\ \text{°C} - 8\ \text{°C} = 12\ \text{°C}'
+        note: 'Między 6:00 a 12:00 upłynęło $\Delta t = 6\ \text{h}$.'
+        op: 'Dzielimy zmianę temperatury przez upływ czasu'
+        why: 'Przyrost $12\ \text{°C}$ rozkładamy po równo na $6$ godzin – tak, jakby w każdej godzinie przybywało tyle samo stopni. Stopnie dzielone przez godziny dają jednostkę tempa $\text{°C/h}$ – stopnie **na** godzinę.'
+      - eq: '\text{tempo} = \frac{12\ \text{°C}}{6\ \text{h}}'
+    final: '\text{tempo} = 2\ \text{°C/h}'
 result: 'Dobowa rozpiętość temperatury wyniosła **$15\ \text{°C}$**, a między 6:00 a 12:00 powietrze ocieplało się średnio w tempie **$2\ \text{°C/h}$**.'
 ```
 
@@ -150,25 +157,39 @@ prompt: |
   2. Oblicz czas każdego z czterech okrążeń i wskaż, które okrążenie Maja pobiegła najwolniej, a które najszybciej.
   3. Oblicz jej prędkość na pierwszym okrążeniu w m/s.
 hint: 'Czas kolejnego okrążenia to różnica sąsiednich międzyczasów, np. drugie okrążenie: $105\ \text{s} - 50\ \text{s}$. Prędkość to droga ($250\ \text{m}$) podzielona przez czas okrążenia.'
-steps:
-  - label: 'Krok 1 – Czas całego biegu w minutach i sekundach'
-    text: 'Z ostatniej kolumny tabeli odczytujemy czas po $1000\ \text{m}$: $t = 215\ \text{s}$. Ponieważ $3\ \text{min} = 180\ \text{s}$, zostaje jeszcze $215\ \text{s} - 180\ \text{s} = 35\ \text{s}$.'
-    eq: 't = 215\ \text{s} = 3\ \text{min}\ 35\ \text{s}'
-    op: 'Obliczamy czas każdego z czterech okrążeń jako różnicę sąsiednich międzyczasów'
-    why: 'Tabela podaje czas mierzony od startu, więc aby poznać czas pojedynczego okrążenia, odejmujemy poprzedni odczyt od następnego.'
-  - label: 'Krok 2 – Czasy kolejnych okrążeń po $250\ \text{m}$'
-    eq: |
-      \begin{aligned}
-      \Delta t_1 &= 50\ \text{s} - 0\ \text{s} = 50\ \text{s} \\
-      \Delta t_2 &= 105\ \text{s} - 50\ \text{s} = 55\ \text{s} \\
-      \Delta t_3 &= 165\ \text{s} - 105\ \text{s} = 60\ \text{s} \\
-      \Delta t_4 &= 215\ \text{s} - 165\ \text{s} = 50\ \text{s}
-      \end{aligned}
-    note: 'Najwolniejsze było 3. okrążenie ($60\ \text{s}$), a najszybsze – 1. oraz 4. okrążenie (po $50\ \text{s}$, mocny finisz!).'
-    op: 'Obliczamy prędkość na pierwszym okrążeniu ze wzoru $v = \frac{s}{\Delta t}$'
-    why: 'Znamy długość jednego okrążenia ($s = 250\ \text{m}$) i jego czas ($\Delta t_1 = 50\ \text{s}$).'
-  - label: 'Krok 3 – Prędkość na pierwszym okrążeniu'
-    eq: 'v_1 = \frac{250\ \text{m}}{50\ \text{s}} = 5{,}0\ \text{m/s}'
+intro: 'Dane: międzyczasy z tabeli (droga i czas liczone od startu); jedno okrążenie to $250\ \text{m}$. Szukane: czas całego biegu, czasy kolejnych okrążeń i prędkość na pierwszym okrążeniu.'
+parts:
+  - label: '1. Czas całego biegu'
+    task: 't = 215\ \text{s} = \ ?\ \text{min}\ ?\ \text{s}'
+    idea: 'Ostatnia kolumna tabeli podaje czas po $1000\ \text{m}$: $215\ \text{s}$. Minuta ma $60\ \text{s}$, więc sprawdzamy, ile pełnych minut mieści się w $215\ \text{s}$ i ile sekund zostaje ponad nie.'
+    steps:
+      - eq: '3\ \text{min} = 3 \cdot 60\ \text{s} = 180\ \text{s}'
+        op: 'Odejmujemy pełne minuty od całego czasu'
+        why: 'Cztery minuty to już $240\ \text{s}$, czyli więcej niż $215\ \text{s}$ – mieszczą się tylko trzy pełne minuty. To, co zostaje ponad nie, to sekundy.'
+      - eq: '215\ \text{s} - 180\ \text{s} = 35\ \text{s}'
+    final: 't = 215\ \text{s} = 3\ \text{min}\ 35\ \text{s}'
+  - label: '2. Czasy okrążeń'
+    task: '\Delta t = t_{\text{koniec okrążenia}} - t_{\text{początek okrążenia}}'
+    idea: 'Tabela podaje czas mierzony **od startu**, a nie czas każdego okrążenia osobno. Czas jednego okrążenia to różnica sąsiednich międzyczasów: odczyt na końcu okrążenia minus odczyt na jego początku.'
+    steps:
+      - eq: |
+          \begin{aligned}
+          \Delta t_1 &= 50\ \text{s} - 0\ \text{s} = 50\ \text{s} \\
+          \Delta t_2 &= 105\ \text{s} - 50\ \text{s} = 55\ \text{s} \\
+          \Delta t_3 &= 165\ \text{s} - 105\ \text{s} = 60\ \text{s} \\
+          \Delta t_4 &= 215\ \text{s} - 165\ \text{s} = 50\ \text{s}
+          \end{aligned}
+        op: 'Porównujemy czasy okrążeń'
+        why: 'Każde okrążenie ma tę samą długość, $250\ \text{m}$. Kto biegnie wolniej, potrzebuje na tę samą drogę więcej czasu – najdłuższy czas oznacza najwolniejsze okrążenie, a najkrótszy najszybsze.'
+    final: '\Delta t_3 = 60\ \text{s}\ \text{(najwolniej)}, \quad \Delta t_1 = \Delta t_4 = 50\ \text{s}\ \text{(najszybciej)}'
+  - label: '3. Prędkość na pierwszym okrążeniu'
+    task: 'v = \frac{s}{\Delta t}'
+    idea: 'Prędkość mówi, ile metrów Maja przebiegała **w ciągu jednej sekundy**. Długość okrążenia ($s = 250\ \text{m}$) dzielimy więc przez jego czas ($\Delta t_1 = 50\ \text{s}$).'
+    steps:
+      - eq: 'v_1 = \frac{250\ \text{m}}{50\ \text{s}}'
+        op: 'Dzielimy $250$ przez $50$'
+        why: '$250\ \text{m}$ rozłożone po równo na $50$ sekund to po $5\ \text{m}$ na każdą sekundę. Metry dzielone przez sekundy dają jednostkę prędkości $\text{m/s}$ – metry **na** sekundę.'
+    final: 'v_1 = 5{,}0\ \text{m/s}'
 result: |
   1. Cały bieg trwał **$3\ \text{min}\ 35\ \text{s}$** ($215\ \text{s}$).
   2. Najwolniejsze było **3. okrążenie** ($60\ \text{s}$), a najszybsze – **1. i 4. okrążenie** (po $50\ \text{s}$).
@@ -256,15 +277,20 @@ done: Potrafię krytycznie ocenić wykres
 title: Zadanie 2 – zdemaskuj reklamę smartfonów
 prompt: 'Na plakacie reklamowym porównano czas pracy dwóch telefonów: model „Alfa” – 14,5 h, model „Beta” – 15,0 h. Słupek telefonu „Beta” jest jednak dwa razy wyższy od słupka „Alfa”. Od jakiej godziny zaczęto oś pionową na tym wykresie i dlaczego ten rysunek wprowadza w błąd?'
 hint: 'Skoro słupek „Beta” (15,0 h) jest dwa razy wyższy niż słupek „Alfa” (14,5 h), to wysokość „Beta” ponad początkiem osi musi być dwa razy większa niż wysokość „Alfa” ponad tym początkiem.'
+intro: 'Dane: „Alfa” – $14{,}5\ \text{h}$, „Beta” – $15{,}0\ \text{h}$; słupek „Beta” jest dwa razy wyższy od słupka „Alfa”. Szukane: wartość, od której zaczyna się oś pionowa.'
+idea: 'Na wykresie z uciętą osią wysokość słupka nie pokazuje całego czasu pracy, tylko to, o ile wartość **wystaje ponad początek osi**. Słupek dwa razy wyższy wystaje ponad ten początek dwa razy tyle.'
 steps:
-  - label: 'Krok 1 – Prawdziwa różnica czasu pracy'
-    text: 'Sprawdzamy, o ile godzin dłużej naprawdę działa telefon „Beta” niż telefon „Alfa”.'
+  - text: 'O tyle naprawdę różnią się czasy pracy obu telefonów:'
     eq: '15{,}0\ \text{h} - 14{,}5\ \text{h} = 0{,}5\ \text{h}'
-    op: 'Wyznaczamy początek uciętej osi pionowej'
-    why: 'Skoro słupek „Beta” jest dokładnie dwa razy wyższy niż słupek „Alfa”, to różnica $0{,}5\ \text{h}$ musi być równa wysokości słupka „Alfa” ponad początkiem osi.'
-  - label: 'Krok 2 – Wartość, od której zaczęto oś'
-    eq: '14{,}5\ \text{h} - 0{,}5\ \text{h} = 14{,}0\ \text{h}'
+    op: 'Tyle samo wystaje ponad oś słupek „Alfa”'
+    why: 'Słupek „Beta” jest dwa razy wyższy – to jakby dwa słupki „Alfa” postawione jeden na drugim. Część „Bety” stercząca ponad wierzch „Alfy” odpowiada różnicy $0{,}5\ \text{h}$ i jest tak wysoka jak cały słupek „Alfa”.'
+  - text: 'Wysokość słupka „Alfa” ponad początkiem osi:'
+    eq: '0{,}5\ \text{h}'
+    op: 'Odejmujemy tę wysokość od czasu pracy „Alfy”'
+    why: 'Wierzch słupka „Alfa” leży przy $14{,}5\ \text{h}$, a sam słupek ma tylko $0{,}5\ \text{h}$ wysokości. Jego dół – czyli początek osi – leży więc o $0{,}5\ \text{h}$ niżej.'
+  - eq: '14{,}5\ \text{h} - 0{,}5\ \text{h} = 14{,}0\ \text{h}'
     note: 'Sprawdzenie: ponad osią $14{,}0\ \text{h}$ słupek „Alfa” wystaje na $0{,}5\ \text{h}$, a słupek „Beta” na $1{,}0\ \text{h}$ – dokładnie dwa razy więcej.'
+final: '\text{początek osi} = 14{,}0\ \text{h}'
 result: 'Oś pionową ucięto przy wartości **$14{,}0\ \text{h}$**. Rysunek wprowadza w błąd, bo sugeruje dwukrotnie dłuższy czas pracy, podczas gdy w rzeczywistości różnica wynosi tylko pół godziny (ok. $3{,}4\%$).'
 ```
 

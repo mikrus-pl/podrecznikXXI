@@ -160,20 +160,22 @@ prompt: |
   (a) Ile liczb dwucyfrowych można utworzyć z cyfr $\{0, 3, 4, 8\}$, jeśli cyfry **mogą się powtarzać**, a ile, jeśli **nie mogą się powtarzać**?
   (b) Ile wszystkich liczb dwucyfrowych (z cyfr od $0$ do $9$) jest **większych od $50$** i ma **nieparzystą** cyfrę jedności?
 hint: 'W (b) sprawdź, od jakiej cyfry dziesiątek zaczynają się liczby większe od 50, skoro cyfra jedności musi być nieparzysta (najmniejsza taka liczba to 51!).'
-steps:
-  - label: 'Podpunkt (a) – Z powtarzaniem cyfr'
-    text: 'Na początku liczby nie może stać zero, więc cyfrę dziesiątek wybieramy z $\{3, 4, 8\}$ ($3$ sposoby), a cyfrę jedności z całego zestawu $\{0, 3, 4, 8\}$ ($4$ sposoby):'
-    eq: '3 \cdot 4 = 12'
-    op: 'Przechodzimy do wariantu bez powtarzania cyfr'
-    why: 'Gdy cyfry muszą być różne, wykorzystana cyfra dziesiątek nie może się powtórzyć na miejscu jedności.'
-  - label: 'Podpunkt (a) – Bez powtarzania cyfr'
-    text: 'Cyfrę dziesiątek wybieramy z $\{3, 4, 8\}$ ($3$ sposoby), a cyfrę jedności z pozostałych $3$ cyfr (tym razem łącznie z $0$):'
-    eq: '3 \cdot 3 = 9'
-    op: 'Przechodzimy do podpunktu (b) – ustalamy oba miejsca liczby'
-    why: 'Sprawdzamy osobno, ile cyfr pasuje na miejsce jedności, a ile na miejsce dziesiątek.'
-  - label: 'Podpunkt (b) – Liczby większe od $50$ z nieparzystą cyfrą jedności'
-    text: 'Cyfra jedności należy do $\{1, 3, 5, 7, 9\}$ ($5$ sposobów). Każda liczba zaczynająca się od $5$ z nieparzystą cyfrą jedności ($51, 53, 55, 57, 59$) jest większa od $50$, więc cyfra dziesiątek należy do $\{5, 6, 7, 8, 9\}$ ($5$ sposobów):'
-    eq: '5 \cdot 5 = 25'
+idea: 'Reguła mnożenia: liczbę możliwości na miejsce dziesiątek mnożymy przez liczbę możliwości na miejsce jedności – każdą cyfrę dziesiątek można połączyć z każdą cyfrą jedności. Zero nie może stać na początku liczby dwucyfrowej.'
+parts:
+  - label: '(a) z powtarzaniem cyfr'
+    idea: 'Na dziesiątki: $3$, $4$ albo $8$ – $3$ sposoby (bez zera). Na jedności: dowolna z $4$ cyfr zestawu, także zero i ta sama co na dziesiątkach.'
+    final: '3 \cdot 4 = 12'
+  - label: '(a) bez powtarzania cyfr'
+    idea: 'Na dziesiątki nadal $3$ sposoby. Na jedności zostają $3$ cyfry: cały zestaw bez cyfry użytej na dziesiątkach – tym razem razem z zerem.'
+    final: '3 \cdot 3 = 9'
+  - label: '(b) większe od $50$, nieparzysta cyfra jedności'
+    steps:
+      - text: 'Cyfra jedności: $1$, $3$, $5$, $7$ albo $9$ – $5$ sposobów.'
+        op: 'Sprawdzamy, które cyfry dziesiątek pasują'
+        why: 'Z dziesiątkami $5$ i nieparzystą jednością powstają $51$, $53$, …, $59$ – wszystkie większe od $50$. Dziesiątki $5$, $6$, $7$, $8$, $9$ pasują więc zawsze, a mniejsze – nigdy.'
+      - text: 'Cyfra dziesiątek: $5$, $6$, $7$, $8$ albo $9$ – $5$ sposobów.'
+        op: 'Mnożymy możliwości obu pozycji'
+    final: '5 \cdot 5 = 25'
 result: '(a) Z powtarzaniem powstaje **$12$** liczb, a bez powtarzania **$9$** liczb. (b) Liczb większych od $50$ z nieparzystą cyfrą jedności jest **$25$**.'
 ```
 
@@ -185,31 +187,24 @@ prompt: |
   (b) suma oczek jest mniejsza od $5$,
   (c) iloczyn oczek jest **większy od $24$**.
 hint: 'W podpunkcie (c) uważaj na słowo „większy” – iloczyn $4 \cdot 6 = 24$ NIE jest większy od $24$!'
-steps:
-  - label: 'Krok 1 – Liczba wszystkich wyników'
-    text: 'Przy dwóch rzutach kostką sześcienną wszystkie uporządkowane pary są równie prawdopodobne:'
-    eq: 'n = 6 \cdot 6 = 36'
-    op: 'Wypisujemy pary o sumie oczek równej $8$'
-    why: 'W podpunkcie (a) zliczamy wszystkie pary z tabelki $6 \times 6$, które sumują się do $8$.'
-  - label: 'Podpunkt (a) – Suma oczek równa $8$'
-    text: 'Pasuje $5$ par: $(2, 6)$, $(3, 5)$, $(4, 4)$, $(5, 3)$, $(6, 2)$:'
-    eq: 'P(A) = \frac{5}{36}'
-    op: 'Zliczamy pary o sumie mniejszej od $5$ (czyli $2$, $3$ lub $4$)'
-    why: 'Słowo „mniejsza” wyklucza sumę równą dokładnie $5$.'
-  - label: 'Podpunkt (b) – Suma oczek mniejsza od $5$'
-    text: 'Pasuje $6$ par: $(1, 1)$, $(1, 2)$, $(2, 1)$, $(1, 3)$, $(2, 2)$, $(3, 1)$:'
-    eq: 'P(B) = \frac{6}{36}'
-    op: 'Skracamy ułamek przez $6$'
-    why: 'Wynik prawdopodobieństwa zawsze zapisujemy jako ułamek nieskracalny.'
-  - eq: 'P(B) = \frac{1}{6}'
-    op: 'Sprawdzamy pary o iloczynie ostro większym od $24$'
-    why: 'Pary $(4, 6)$ i $(6, 4)$ dają iloczyn $24$, więc odpadają – pasują tylko pary złożone z piątek i szóstek.'
-  - label: 'Podpunkt (c) – Iloczyn oczek większy od $24$'
-    text: 'Pasują dokładnie $4$ pary: $(5, 5)$ (iloczyn $25$), $(5, 6)$ ($30$), $(6, 5)$ ($30$) oraz $(6, 6)$ ($36$):'
-    eq: 'P(C) = \frac{4}{36}'
-    op: 'Skracamy ułamek przez $4$'
-    why: 'Otrzymujemy najprostszą postać ułamka zwykłego.'
-  - eq: 'P(C) = \frac{1}{9}'
+idea: 'Wszystkie pary wyników są jednakowo możliwe, więc $P = \frac{\text{liczba par sprzyjających}}{\text{liczba wszystkich par}}$. Wszystkich par jest $n = 6 \cdot 6 = 36$ (reguła mnożenia). Pary są uporządkowane: $(2, 6)$ i $(6, 2)$ to dwa różne wyniki.'
+parts:
+  - label: '(a) suma równa $8$'
+    idea: 'Pasuje $5$ par: $(2, 6)$, $(3, 5)$, $(4, 4)$, $(5, 3)$, $(6, 2)$.'
+    final: 'P(A) = \frac{5}{36}'
+  - label: '(b) suma mniejsza od $5$'
+    idea: '„Mniejsza od $5$” to suma $2$, $3$ albo $4$ – suma równa $5$ już nie pasuje. Pary: $(1, 1)$, $(1, 2)$, $(2, 1)$, $(1, 3)$, $(2, 2)$, $(3, 1)$ – razem $6$.'
+    steps:
+      - eq: 'P(B) = \frac{6}{36}'
+        op: 'Skracamy przez $6$'
+        why: 'Dzielimy licznik i mianownik przez tę samą liczbę – wartość ułamka się nie zmienia, a zapis jest najprostszy (nieskracalny).'
+    final: 'P(B) = \frac{1}{6}'
+  - label: '(c) iloczyn większy od $24$'
+    idea: '„Większy od $24$” wyklucza samo $24$, więc pary $(4, 6)$ i $(6, 4)$ odpadają. Pasują tylko pary z piątek i szóstek: $(5, 5)$ – iloczyn $25$, $(5, 6)$ i $(6, 5)$ – po $30$, $(6, 6)$ – $36$.'
+    steps:
+      - eq: 'P(C) = \frac{4}{36}'
+        op: 'Skracamy przez $4$'
+    final: 'P(C) = \frac{1}{9}'
 result: 'Szukane prawdopodobieństwa wynoszą: **(a) $\frac{5}{36}$**, **(b) $\frac{1}{6}$** oraz **(c) $\frac{1}{9}$**.'
 ```
 
@@ -221,30 +216,30 @@ prompt: |
   (b) dwóch kul zielonych **bez zwracania**,
   (c) dwóch kul **różnych kolorów** w wariancie **bez zwracania**.
 hint: 'W wariancie ze zwracaniem wszystkich par jest $6 \cdot 6 = 36$, a bez zwracania $6 \cdot 5 = 30$. W podpunkcie (c) pamiętaj o dwóch kolejnościach: zielona-żółta i żółta-zielona!'
-steps:
-  - label: 'Podpunkt (a) – Dwie zielone ze zwracaniem'
-    text: 'Kula wraca do pudełka, więc wszystkich par jest $n = 6 \cdot 6 = 36$, a par z dwiema zielonymi $2 \cdot 2 = 4$:'
-    eq: 'P(A) = \frac{4}{36}'
-    op: 'Skracamy ułamek przez $4$'
-    why: 'Zapisujemy wynik w postaci nieskracalnej.'
-  - eq: 'P(A) = \frac{1}{9}'
-    op: 'Przechodzimy do podpunktu (b) – bez zwracania'
-    why: 'Bez zwracania po pierwszym losowaniu ubywa jedna kula – zmniejsza się zarówno liczba wszystkich kul, jak i liczba kul zielonych.'
-  - label: 'Podpunkt (b) – Dwie zielone bez zwracania'
-    text: 'Wszystkich par jest $n = 6 \cdot 5 = 30$, a par z dwiema zielonymi $2 \cdot 1 = 2$:'
-    eq: 'P(B) = \frac{2}{30}'
-    op: 'Skracamy ułamek przez $2$'
-    why: 'Szansa jest wyraźnie mniejsza niż przy losowaniu ze zwracaniem ($\frac{1}{15} < \frac{1}{9}$).'
-  - eq: 'P(B) = \frac{1}{15}'
-    op: 'Przechodzimy do podpunktu (c) – różne kolory bez zwracania'
-    why: 'Różne kolory mogą pojawić się w dwóch kolejnościach: najpierw zielona, potem żółta albo odwrotnie.'
-  - label: 'Podpunkt (c) – Kule różnych kolorów bez zwracania'
-    text: 'Wszystkich par jest nadal $n = 30$. Kolejność (zielona, żółta) daje $2 \cdot 4 = 8$ par, a (żółta, zielona) daje $4 \cdot 2 = 8$ par – razem $8 + 8 = 16$ par:'
-    eq: 'P(C) = \frac{16}{30}'
-    op: 'Skracamy ułamek przez $2$'
-    why: 'Otrzymujemy ułamek nieskracalny.'
-  - eq: 'P(C) = \frac{8}{15}'
-result: 'Szukane prawdopodobieństwa wynoszą: **(a) $\frac{1}{9}$**, **(b) $\frac{1}{15}$** oraz **(c) $\frac{8}{15}$**.'
+idea: 'Losujemy kolejno, więc wynikiem jest uporządkowana para kul, a liczbę par daje reguła mnożenia. Ze zwracaniem kula wraca – w drugim losowaniu znów jest $6$ kul. Bez zwracania zostaje o jedną kulę mniej, a z wylosowanego koloru – też o jedną mniej.'
+parts:
+  - label: '(a) dwie zielone ze zwracaniem'
+    steps:
+      - text: 'Wszystkich par: $6 \cdot 6 = 36$. Dwie zielone: $2 \cdot 2 = 4$ pary.'
+        eq: 'P(A) = \frac{4}{36}'
+        op: 'Skracamy przez $4$'
+    final: 'P(A) = \frac{1}{9}'
+  - label: '(b) dwie zielone bez zwracania'
+    steps:
+      - text: 'Wszystkich par: $6 \cdot 5 = 30$. Dwie zielone: $2 \cdot 1 = 2$ pary – po wylosowaniu pierwszej zielonej zostaje tylko jedna.'
+        eq: 'P(B) = \frac{2}{30}'
+        op: 'Skracamy przez $2$'
+    final: 'P(B) = \frac{1}{15}'
+  - label: '(c) różne kolory bez zwracania'
+    steps:
+      - text: 'Wszystkich par nadal $30$. Kolejność (zielona, żółta) daje $2 \cdot 4$ par, a (żółta, zielona) – $4 \cdot 2$ pary:'
+        eq: '2 \cdot 4 + 4 \cdot 2 = 8 + 8 = 16'
+        op: 'Dzielimy przez liczbę wszystkich par'
+        why: 'Para (zielona, żółta) i para (żółta, zielona) to różne wyniki losowania kolejno. Każda para należy do jednej **albo** do drugiej grupy, więc liczby par dodajemy.'
+      - eq: 'P(C) = \frac{16}{30}'
+        op: 'Skracamy przez $2$'
+    final: 'P(C) = \frac{8}{15}'
+result: 'Szukane prawdopodobieństwa wynoszą: **(a) $\frac{1}{9}$**, **(b) $\frac{1}{15}$** oraz **(c) $\frac{8}{15}$**. Bez zwracania szansa na dwie zielone jest wyraźnie mniejsza ($\frac{1}{15} < \frac{1}{9}$).'
 ```
 
 ```match

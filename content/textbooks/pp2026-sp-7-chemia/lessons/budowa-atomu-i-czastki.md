@@ -145,22 +145,18 @@ Prześledźmy to krok po kroku na przykładzie atomu węgla, który ma w jądrze
 
 ```derivation
 title: Bilans ładunku w atomie węgla
-intro: 'Sprawdźmy krok po kroku, dlaczego atom węgla ($6$ protonów, $6$ neutronów i $6$ elektronów) jest elektrycznie obojętny.'
+intro: 'Dane: atom węgla ma $6$ protonów, $6$ neutronów i $6$ elektronów. Szukane: łączny ładunek atomu.'
+task: '\text{ładunek atomu} = \text{ładunek jądra} + \text{ładunek elektronów}'
+idea: 'Ładunek atomu to suma ładunków wszystkich jego cząstek: każdy proton daje $+1$, każdy elektron $-1$, a neutron $0$. Liczymy osobno plusy w jądrze i minusy w chmurze elektronowej, a potem je dodajemy.'
 steps:
-  - label: 'Krok 1 – Ładunek jądra atomowego'
-    text: 'W jądrze węgla jest $6$ protonów (każdy o ładunku $+1$) oraz $6$ neutronów (każdy o ładunku $0$).'
-    eq: '6 \cdot (+1) + 6 \cdot 0 = +6'
-    note: 'Jądro atomowe zawsze ma ładunek **dodatni** – neutrony nie zmieniają bilansu.'
-    op: 'Obliczamy teraz ładunek chmury elektronowej'
-    why: 'Znamy już ładunek samego jądra. Aby poznać ładunek całego atomu, musimy policzyć jeszcze ujemne elektrony wokół jądra.'
-  - label: 'Krok 2 – Ładunek chmury elektronowej'
-    text: 'W chmurze elektronowej wokół tego jądra znajduje się dokładnie $6$ elektronów, każdy o ładunku $-1$.'
-    eq: '6 \cdot (-1) = -6'
-    op: 'Dodajemy ładunek jądra i ładunek chmury elektronowej'
-    why: 'Łączny ładunek całego atomu otrzymamy, sumując wszystkie ładunki dodatnie i ujemne.'
-  - label: 'Krok 3 – Łączny ładunek całego atomu'
-    eq: '(+6) + (-6) = 0'
-    note: 'Plusy i minusy dokładnie się znoszą!'
+  - eq: '6 \cdot (+1) + 6 \cdot 0 = +6'
+    op: 'Teraz ładunek chmury elektronowej'
+    why: 'Neutrony nic nie dodają, bo nie mają ładunku. Cały ładunek jądra pochodzi od protonów – dlatego jądro jest zawsze dodatnie.'
+  - eq: '6 \cdot (-1) = -6'
+    op: 'Dodajemy ładunek jądra i ładunek elektronów'
+    why: 'Elektron ma ładunek tej samej wielkości co proton, tylko ujemny. Każdy elektron znosi więc jeden proton – sześć minusów znosi sześć plusów.'
+  - eq: '(+6) + (-6) = 0'
+final: '\text{ładunek atomu węgla} = 0'
 result: 'W każdym obojętnym atomie **liczba protonów jest dokładnie równa liczbie elektronów**. Neutrony nie wpływają na ładunek, ponieważ same mają ładunek równy zero.'
 ```
 
@@ -227,39 +223,48 @@ pairs:
 title: Zadanie 1 – Tajemniczy atom z balonu
 prompt: 'Pewien elektrycznie obojętny atom (gazu używanego do napełniania balonów unoszących się pod sufitem) ma w jądrze $2$ protony i $2$ neutrony. a) Jaki jest łączny ładunek samego jądra tego atomu? b) Ile elektronów znajduje się w chmurze elektronowej tego atomu? c) Jaki jest łączny ładunek całego atomu?'
 hint: 'Neutrony mają ładunek $0$, więc o ładunku jądra decydują wyłącznie protony. W obojętnym atomie liczba elektronów równa się liczbie protonów.'
-steps:
-  - label: 'Podpunkt a) – Ładunek samego jądra'
-    text: 'W jądrze są $2$ protony (każdy o ładunku $+1$) i $2$ neutrony (każdy o ładunku $0$):'
-    eq: '2 \cdot (+1) + 2 \cdot 0 = +2'
-    op: 'Dobieramy liczbę elektronów tak, aby cały atom był elektrycznie obojętny'
-    why: 'W obojętnym atomie ujemne elektrony muszą dokładnie zrównoważyć dodatni ładunek protonów z jądra.'
-  - label: 'Podpunkt b) – Liczba elektronów w chmurze'
-    text: 'Aby zrównoważyć $+2$, w chmurze elektronowej muszą być dokładnie $2$ elektrony:'
-    eq: '2 \cdot (-1) = -2'
-    op: 'Sumujemy ładunek jądra i ładunek chmury elektronowej'
-    why: 'Dodając oba wyniki, sprawdzamy łączny ładunek całego atomu z podpunktu c).'
-  - label: 'Podpunkt c) – Łączny ładunek całego atomu'
-    eq: '(+2) + (-2) = 0'
-result: 'a) Ładunek samego jądra wynosi **$+2$**; b) w chmurze elektronowej znajdują się **$2$ elektrony**; c) łączny ładunek całego atomu wynosi **$0$** (to atom helu!).'
+intro: 'Dane: $2$ protony, $2$ neutrony, atom obojętny. Szukane: ładunek jądra, liczba elektronów, ładunek atomu.'
+idea: 'Liczymy jak w atomie węgla: proton to $+1$, neutron $0$, elektron $-1$. Atom jest obojętny, gdy plusów w jądrze i minusów w chmurze jest tyle samo.'
+parts:
+  - label: 'a) Ładunek jądra'
+    steps:
+      - eq: '2 \cdot (+1) + 2 \cdot 0 = +2'
+        op: 'Odczytujemy ładunek jądra'
+        why: 'Neutrony nie mają ładunku, więc cały ładunek jądra dają dwa protony.'
+    final: '\text{ładunek jądra} = +2'
+  - label: 'b) Liczba elektronów'
+    task: '\text{ładunek jądra} + \text{ładunek elektronów} = 0'
+    steps:
+      - eq: '(+2) + \text{ładunek elektronów} = 0'
+        op: 'Elektrony muszą dać razem $-2$'
+        why: 'Atom jest obojętny, więc minusy w chmurze muszą dokładnie zrównoważyć dwa plusy w jądrze. Każdy elektron to $-1$, więc potrzeba dwóch elektronów.'
+      - eq: '2 \cdot (-1) = -2'
+    final: '\text{liczba elektronów} = 2'
+  - label: 'c) Ładunek całego atomu'
+    steps:
+      - eq: '(+2) + (-2) = 0'
+        op: 'Plusy i minusy się znoszą'
+        why: 'Dwa protony w jądrze i dwa elektrony w chmurze mają ładunki tej samej wielkości, ale przeciwnych znaków – razem dają zero.'
+    final: '\text{ładunek atomu} = 0'
+result: 'Atom o $2$ protonach w jądrze to atom **helu**.'
 ```
 
 ```reveal
 title: Zadanie 2 – Skala atomu w klasie
 prompt: 'Średnica atomu jest około $100\,000$ razy większa niż średnica jego jądra. Wyobraź sobie, że budujesz w szkole model atomu, w którym rolę jądra gra szklana kulka o średnicy $1\ \text{cm}$. Jaką średnicę musiałaby mieć chmura elektronowa w tym modelu? Czy zmieściłaby się w klasie lekcyjnej?'
 hint: 'Pomnóż $1\ \text{cm}$ przez $100\,000$, a potem zamień centymetry na metry ($100\ \text{cm} = 1\ \text{m}$).'
+intro: 'Dane: jądro w modelu ma średnicę $1\ \text{cm}$, atom jest $100\,000$ razy większy od jądra. Szukane: średnica chmury elektronowej w modelu.'
+idea: 'Model powiększa wszystko tyle samo razy, więc chmura elektronowa musi być $100\,000$ razy większa od kulki. Wynik w centymetrach to ogromna liczba – zamieniamy go na metry i kilometry, żeby porównać go z klasą.'
 steps:
-  - label: 'Krok 1 – Średnica chmury w centymetrach'
-    text: 'Mnożymy średnicę szklanej kulki ($1\ \text{cm}$) przez $100\,000$:'
-    eq: '1\ \text{cm} \cdot 100\,000 = 100\,000\ \text{cm}'
-    op: 'Zamieniamy centymetry na metry (dzielimy przez $100$)'
-    why: 'Skoro $1\ \text{m} = 100\ \text{cm}$, przeliczenie na metry ułatwi porównanie wyniku z rozmiarami klasy i szkoły.'
-  - label: 'Krok 2 – Przeliczenie na metry'
-    eq: '100\,000\ \text{cm} = 1000\ \text{m}'
-    op: 'Zamieniamy metry na kilometry (dzielimy przez $1000$)'
-    why: 'Tysiąc metrów to dokładnie jeden kilometr – w tej jednostce od razu widać ogromną skalę chmury elektronowej.'
-  - label: 'Krok 3 – Przeliczenie na kilometry'
-    eq: '1000\ \text{m} = 1\ \text{km}'
-result: 'Średnica chmury elektronowej wynosiłaby **$1\ \text{km}$**! Taki model nie zmieściłby się nie tylko w klasie, ale nawet w całej szkole ani na boisku – objąłby sporą część dzielnicy lub wsi.'
+  - eq: '1\ \text{cm} \cdot 100\,000 = 100\,000\ \text{cm}'
+    op: 'Zamieniamy na metry – dzielimy przez $100$'
+    why: '$1\ \text{m} = 100\ \text{cm}$, więc metrów jest $100$ razy mniej niż centymetrów. Większa jednostka – mniejsza liczba, ale ta sama długość.'
+  - eq: '100\,000\ \text{cm} = 1000\ \text{m}'
+    op: 'Zamieniamy na kilometry – dzielimy przez $1000$'
+    why: 'W jednym kilometrze mieści się $1000$ metrów – nasz wynik to dokładnie jeden taki kilometr.'
+  - eq: '1000\ \text{m} = 1\ \text{km}'
+final: '\text{średnica chmury elektronowej} = 1\ \text{km}'
+result: 'Taki model nie zmieściłby się nie tylko w klasie, ale nawet w całej szkole ani na boisku – objąłby sporą część dzielnicy lub wsi.'
 ```
 
 ```reveal

@@ -249,23 +249,35 @@ items:
 title: Zadanie 1 – jak daleko uderzył piorun?
 prompt: 'Podczas burzy między błyskiem pioruna a usłyszeniem grzmotu upłynęło $9\ \text{s}$. Przyjmij, że prędkość dźwięku w powietrzu wynosi $340\ \text{m/s}$. Oblicz dokładną odległość miejsca uderzenia pioruna (w metrach) i porównaj ją z szybkim oszacowaniem z reguły 3 sekund.'
 hint: 'Droga to prędkość razy czas: $s = v \cdot t$. W regule 3 sekund podziel czas przez $3$.'
-steps:
-  - label: 'Krok 1 – Wzór na drogę dźwięku'
-    text: 'Znamy prędkość dźwięku w powietrzu $v = 340\ \text{m/s}$ i czas opóźnienia grzmotu $t = 9\ \text{s}$.'
-    eq: 's = v \cdot t'
-    op: 'Podstawiamy $v = 340\ \text{m/s}$ i $t = 9\ \text{s}$'
-    why: 'Dźwięk porusza się w powietrzu ze stałą prędkością, więc przebytą drogę otrzymujemy przez pomnożenie prędkości przez czas.'
-  - label: 'Krok 2 – Dokładna odległość pioruna'
-    eq: 's = 340\ \text{m/s} \cdot 9\ \text{s} = 3060\ \text{m}'
-    note: 'Po zamianie na kilometry: $3060\ \text{m} = 3{,}06\ \text{km}$.'
-    op: 'Obliczamy szybkie oszacowanie z reguły $3$ sekund'
-    why: 'Dźwięk pokonuje ok. $1\ \text{km}$ w $3\ \text{s}$, więc dzieląc czas opóźnienia przez $3$, szybko szacujemy odległość burzy w kilometrach.'
-  - label: 'Krok 3 – Oszacowanie z reguły 3 sekund'
-    eq: '9 : 3 = 3\ \text{km}'
-    op: 'Porównujemy wynik dokładny z oszacowaniem'
-    why: 'Odejmujemy $3000\ \text{m}$ od $3060\ \text{m}$, aby zobaczyć, jak mała jest różnica.'
-  - label: 'Krok 4 – Różnica między wynikami'
-    eq: '3060\ \text{m} - 3000\ \text{m} = 60\ \text{m}'
+intro: 'Dane: czas między błyskiem a grzmotem $t = 9\ \text{s}$, prędkość dźwięku w powietrzu $v = 340\ \text{m/s}$. Szukane: dokładna odległość $s$, oszacowanie z reguły 3 sekund i różnica między nimi.'
+parts:
+  - label: 'a) Dokładna odległość'
+    task: 's = v \cdot t'
+    idea: 'Błysk widzimy niemal natychmiast, a grzmot, który powstał w tej samej chwili, biegnie do nas $9\ \text{s}$. Dźwięk przebiega w każdej sekundzie po $340\ \text{m}$, więc drogę dostajemy, mnożąc prędkość przez czas.'
+    steps:
+      - eq: 's = 340\ \text{m/s} \cdot 9\ \text{s}'
+        op: 'Mnożymy $340$ przez $9$'
+        why: 'Dźwięk biegnie ze stałą prędkością: w każdej z $9$ sekund przebywa tyle samo, $340\ \text{m}$. Sekundy się skracają – metry na sekundę razy sekundy dają metry.'
+      - eq: 's = 3060\ \text{m}'
+        op: 'Zamieniamy na kilometry'
+        why: '$1\ \text{km} = 1000\ \text{m}$, więc dzielimy przez $1000$ – przecinek przesuwa się o trzy miejsca w lewo.'
+    final: 's = 3060\ \text{m} = 3{,}06\ \text{km}'
+  - label: 'b) Oszacowanie z reguły 3 sekund'
+    task: '\text{odległość w km} \approx \frac{\text{czas w sekundach}}{3}'
+    idea: 'Dźwięk pokonuje ok. $1\ \text{km}$ w $3\ \text{s}$ (bo $3 \cdot 340\ \text{m} = 1020\ \text{m}$). Każde $3$ sekundy opóźnienia to więc mniej więcej kilometr – wystarczy policzyć, ile razy $3\ \text{s}$ mieści się w $9\ \text{s}$.'
+    steps:
+      - eq: '9\ \text{s} : 3\ \text{s} = 3'
+        op: 'Każde $3\ \text{s}$ to ok. $1\ \text{km}$'
+        why: 'W $9\ \text{s}$ mieszczą się trzy odcinki po $3\ \text{s}$, a w każdym z nich dźwięk przebiega około kilometra – razem około trzech kilometrów.'
+    final: 's \approx 3\ \text{km}'
+  - label: 'c) Różnica między wynikami'
+    task: '\text{różnica} = \text{wynik dokładny} - \text{oszacowanie}'
+    steps:
+      - eq: '\text{różnica} = 3060\ \text{m} - 3\ \text{km}'
+        op: 'Zamieniamy kilometry na metry'
+        why: 'Odejmować można tylko odległości zapisane w tych samych jednostkach: $3\ \text{km} = 3 \cdot 1000\ \text{m} = 3000\ \text{m}$.'
+      - eq: '\text{różnica} = 3060\ \text{m} - 3000\ \text{m}'
+    final: '\text{różnica} = 60\ \text{m}'
 result: 'Dokładna odległość uderzenia pioruna wynosi **$3060\ \text{m}$** (czyli **$3{,}06\ \text{km}$**). Reguła 3 sekund daje **$3\ \text{km}$** – różnica to zaledwie **$60\ \text{m}$**, więc jak na rachunek w pamięci to znakomity wynik!'
 ```
 
@@ -273,14 +285,23 @@ result: 'Dokładna odległość uderzenia pioruna wynosi **$3060\ \text{m}$** (c
 title: Zadanie 2 – wyścig dźwięku w jeziorze i nad jeziorem
 prompt: 'Nurek stuka dwoma kamieniami pod wodą w odległości $150\ \text{m}$ od pomostu. Ile czasu potrzebuje dźwięk, żeby pokonać te $150\ \text{m}$ w wodzie ($v = 1500\ \text{m/s}$), a ile w powietrzu ($v = 340\ \text{m/s}$)?'
 hint: 'Czas obliczysz ze wzoru $t = \frac{s}{v}$.'
-steps:
-  - label: 'Krok 1 – Czas biegu dźwięku w wodzie ($t = \frac{s}{v}$)'
-    text: 'Dzielimy odległość $s = 150\ \text{m}$ przez prędkość dźwięku w wodzie ($v = 1500\ \text{m/s}$).'
-    eq: 't_{\text{woda}} = \frac{150\ \text{m}}{1500\ \text{m/s}} = 0{,}1\ \text{s}'
-    op: 'Obliczamy czas potrzebny na pokonanie tej samej drogi w powietrzu'
-    why: 'W powietrzu dźwięk biegnie znacznie wolniej ($v = 340\ \text{m/s}$), więc dzielimy $150\ \text{m}$ przez mniejszą prędkość.'
-  - label: 'Krok 2 – Czas biegu dźwięku w powietrzu'
-    eq: 't_{\text{powietrze}} = \frac{150\ \text{m}}{340\ \text{m/s}} \approx 0{,}44\ \text{s}'
+intro: 'Dane: droga $s = 150\ \text{m}$; prędkość dźwięku w wodzie $1500\ \text{m/s}$, w powietrzu $340\ \text{m/s}$. Szukane: czas biegu dźwięku w wodzie i w powietrzu.'
+idea: 'Prędkość mówi, ile metrów dźwięk przebiega w każdej sekundzie. Czas to liczba sekund potrzebnych, żeby „uzbierać” całe $150\ \text{m}$ – drogę dzielimy przez prędkość: $t = \frac{s}{v}$.'
+parts:
+  - label: 'a) W wodzie'
+    task: 't_{\text{woda}} = \frac{s}{v_{\text{woda}}}'
+    steps:
+      - eq: 't_{\text{woda}} = \frac{150\ \text{m}}{1500\ \text{m/s}}'
+        op: 'Dzielimy $150$ przez $1500$'
+        why: '$150\ \text{m}$ to dziesiąta część drogi, którą dźwięk przebiega w wodzie w ciągu sekundy – potrzebuje więc dziesiątej części sekundy. Metry się skracają, a dzielenie przez „metry na sekundę” daje sekundy.'
+    final: 't_{\text{woda}} = 0{,}1\ \text{s}'
+  - label: 'b) W powietrzu'
+    task: 't_{\text{powietrze}} = \frac{s}{v_{\text{powietrze}}}'
+    steps:
+      - eq: 't_{\text{powietrze}} = \frac{150\ \text{m}}{340\ \text{m/s}}'
+        op: 'Dzielimy i zaokrąglamy do setnych'
+        why: 'Droga jest ta sama, ale w powietrzu dźwięk biegnie znacznie wolniej – dzielimy przez mniejszą prędkość, więc czas wychodzi dłuższy.'
+    final: 't_{\text{powietrze}} \approx 0{,}44\ \text{s}'
 result: 'W wodzie dźwięk pokonuje $150\ \text{m}$ w **$0{,}1\ \text{s}$**, a w powietrzu w ok. **$0{,}44\ \text{s}$** – pod wodą dociera do celu ponad cztery razy szybciej!'
 ```
 
@@ -288,15 +309,23 @@ result: 'W wodzie dźwięk pokonuje $150\ \text{m}$ w **$0{,}1\ \text{s}$**, a w
 title: Zadanie 3 – długa metalowa poręcz
 prompt: 'Na długim szkolnym korytarzu biegnie metalowa poręcz o długości $100\ \text{m}$. Jedna osoba stuka kluczem w początek poręczy, a druga – stojąc na jej końcu – przykłada ucho do metalu. Czy usłyszy jeden stukot, czy dwa – jeden tuż po drugim? Wyjaśnij dlaczego!'
 hint: 'Pomyśl, iloma różnymi ośrodkami fala dźwiękowa biegnie od klucza do słuchacza i jakie ma w nich prędkości.'
-steps:
-  - label: 'Krok 1 – Czas biegu dźwięku przez stalową poręcz'
-    text: 'W stali dźwięk biegnie z prędkością ok. $5000\ \text{m/s}$. Obliczamy czas na drodze $s = 100\ \text{m}$ ze wzoru $t = \frac{s}{v}$:'
-    eq: 't_{\text{stal}} = \frac{100\ \text{m}}{5000\ \text{m/s}} = 0{,}02\ \text{s}'
-    op: 'Obliczamy czas biegu tego samego dźwięku przez powietrze'
-    why: 'Uderzenie kluczem wysyła falę jednocześnie w głąb metalu i w otaczające powietrze – porównujemy czasy dotarcia obu fal.'
-  - label: 'Krok 2 – Czas biegu dźwięku przez powietrze'
-    text: 'W powietrzu dźwięk biegnie znacznie wolniej (ok. $340\ \text{m/s}$):'
-    eq: 't_{\text{powietrze}} = \frac{100\ \text{m}}{340\ \text{m/s}} \approx 0{,}29\ \text{s}'
+intro: 'Dane: długość poręczy $s = 100\ \text{m}$; prędkość dźwięku w stali ok. $5000\ \text{m/s}$, w powietrzu ok. $340\ \text{m/s}$. Szukane: czas dotarcia stukotu przez stal i przez powietrze.'
+idea: 'Uderzenie kluczem wysyła falę dźwiękową jednocześnie w głąb metalu i w otaczające powietrze. Obie fale mają do przebycia te same $100\ \text{m}$, ale biegną z różnymi prędkościami – liczymy czas każdej ze wzoru $t = \frac{s}{v}$ i porównujemy.'
+parts:
+  - label: 'a) Przez stalową poręcz'
+    task: 't_{\text{stal}} = \frac{s}{v_{\text{stal}}}'
+    steps:
+      - eq: 't_{\text{stal}} = \frac{100\ \text{m}}{5000\ \text{m/s}}'
+        op: 'Dzielimy $100$ przez $5000$'
+        why: '$100\ \text{m}$ to pięćdziesiąta część drogi, którą dźwięk przebiega w stali w ciągu sekundy, więc potrzebuje na nią $\frac{1}{50}$ sekundy, czyli $0{,}02\ \text{s}$.'
+    final: 't_{\text{stal}} = 0{,}02\ \text{s}'
+  - label: 'b) Przez powietrze'
+    task: 't_{\text{powietrze}} = \frac{s}{v_{\text{powietrze}}}'
+    steps:
+      - eq: 't_{\text{powietrze}} = \frac{100\ \text{m}}{340\ \text{m/s}}'
+        op: 'Dzielimy i zaokrąglamy do setnych'
+        why: 'W powietrzu cząsteczki są dużo dalej od siebie niż w stali i wolniej przekazują sobie pchnięcie, więc dźwięk biegnie wolniej – ta sama droga zajmuje mu więcej czasu.'
+    final: 't_{\text{powietrze}} \approx 0{,}29\ \text{s}'
 result: 'Usłyszy **dwa stukoty**! Pierwszy dotrze błyskawicznie przez stalową poręcz (już po **$0{,}02\ \text{s}$**), a ułamek sekundy później (po ok. **$0{,}29\ \text{s}$**) dotrze drugi – ten sam dźwięk, który wędrował wolniej przez powietrze.'
 ```
 

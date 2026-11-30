@@ -111,23 +111,23 @@ Prześledź pięć najważniejszych wariantów układanki ładunków w tabeli po
 Przyjrzyj się uważnie dwóm ostatnim wierszom – kryją najważniejsze wskazówki. Najpierw zobacz krok po kroku, jak dobrać liczby jonów dla $\text{Al}^{3+}$ i $\text{O}^{2-}$:
 
 ```derivation
-title: 'Układanie wzoru z jonów Al³⁺ i O²⁻'
-intro: 'Kation glinu wnosi ładunek $+3$, a anion tlenkowy $-2$. Szukamy najmniejszej liczby ładunków, przy której plusy i minusy dadzą remis.'
+title: 'Wzór z jonów glinu i tlenu'
+intro: 'Dane: kation $\text{Al}^{3+}$ (ładunek $+3$) i anion $\text{O}^{2-}$ (ładunek $-2$). Szukane: wzór związku jonowego.'
+idea: 'Związek jonowy jako całość jest obojętny: elektrony, które oddały atomy glinu, przyjęły atomy tlenu – żaden nie zginął, więc plusów i minusów jest razem tyle samo. Każdy żeton $+$ ma swój żeton $-$ do pary. Szukamy najmniejszej liczby, którą da się złożyć i z trójek (kationy), i z dwójek (aniony).'
 steps:
-  - label: 'Krok 1 – Wspólna wielokrotność wartości ładunków'
-    eq: '\text{NWW}(3, 2) = 6'
-    op: 'Dobieramy liczbę kationów $\text{Al}^{3+}$ na $+6$'
-    why: 'Aby uzbierać łączny ładunek $+6$ z kationów po $+3$, dzielimy $6 : 3 = 2$.'
-  - label: 'Krok 2 – Ładunek kationów i anionów'
-    eq: '2 \cdot (+3) = +6'
-    op: 'Dobieramy liczbę anionów $\text{O}^{2-}$ na $-6$'
-    why: 'Aby zrównoważyć $+6$ anionami po $-2$, potrzebujemy $6 : 2 = 3$ anionów.'
-  - eq: '3 \cdot (-2) = -6'
+  - eq: '\text{NWW}(3, 2) = 6'
+    op: 'Dobieramy liczbę kationów i anionów'
+    why: 'Kationów po $+3$ potrzeba $6 : 3 = 2$, a anionów po $-2$ potrzeba $6 : 2 = 3$.'
+  - eq: |
+      \begin{aligned}
+      2 \cdot (+3) &= +6 \\
+      3 \cdot (-2) &= -6
+      \end{aligned}
     op: 'Sprawdzamy bilans całego związku'
-    why: 'Suma ładunków kationów i anionów w związku jonowym musi wynosić dokładnie $0$.'
-  - label: 'Krok 3 – Bilans ładunków'
-    eq: '(+6) + (-6) = 0'
-result: 'Potrzebujemy $2$ kationów $\text{Al}^{3+}$ i $3$ anionów $\text{O}^{2-}$ – otrzymujemy wzór **$\text{Al}_2\text{O}_3$**.'
+    why: 'Sześć plusów i sześć minusów – każdy żeton ma parę, więc suma wynosi zero.'
+  - eq: '(+6) + (-6) = 0'
+final: '\text{Al}_2\text{O}_3'
+result: 'Potrzebujemy $2$ kationów $\text{Al}^{3+}$ i $3$ anionów $\text{O}^{2-}$. W gotowym wzorze nie piszemy już ładunków – cały związek jest obojętny.'
 ```
 
 A w przypadku **$\text{Ca}^{2+}$ i $\text{S}^{2-}$** jeden kation ($+2$) i jeden anion ($-2$) zerują się od razu! Dlatego **nie piszemy $\text{Ca}_2\text{S}_2$**, lecz skracamy do najprostszego stosunku $1 : 1$ i otrzymujemy **$\text{CaS}$**. Tak samo z $\text{Mg}^{2+}$ i $\text{O}^{2-}$ powstaje **$\text{MgO}$**, a z $\text{Al}^{3+}$ i $\text{N}^{3-}$ powstaje **$\text{AlN}$**.
@@ -220,53 +220,48 @@ Zobacz cztery przykłady krok po kroku – zacznijmy od najprostszego:
 Gdy we wzorze pojawiają się indeksy większe od $1$ albo metal tworzący różne kationy, wygodnie zapisać obliczenie ładunku kationu $q$ w kolejnych liniach:
 
 ```derivation
-title: 'Odczytywanie jonów z CaCl₂ (chlorek wapnia)'
-intro: 'Chlor leży w grupie 17, więc zawsze tworzy anion $\text{Cl}^-$. Wyznaczamy ładunek $q$ jednego kationu wapnia.'
+title: 'Jony w chlorku wapnia'
+intro: 'Dane: wzór $\text{CaCl}_2$; chlor (grupa 17) tworzy zawsze anion $\text{Cl}^-$. Szukane: ładunek $q$ kationu wapnia.'
+idea: 'Suma ładunków wszystkich jonów we wzorze wynosi zero. Ładunek anionów znamy, więc ładunek kationu musi go dokładnie zrównoważyć – zapisujemy to jako równanie z niewiadomą $q$.'
 steps:
-  - label: 'Krok 1 – Łączny ładunek anionów'
-    text: 'We wzorze $\text{CaCl}_2$ są $2$ aniony $\text{Cl}^-$:'
-    eq: '2 \cdot (-1) = -2'
-    op: 'Zapisujemy warunek elektrycznej obojętności dla całego wzoru'
-    why: 'Jeden kation wapnia musi w całości zrównoważyć ładunek $-2$ wniesiony przez aniony.'
-  - label: 'Krok 2 – Wyznaczenie ładunku kationu wapnia'
-    eq: 'q + (-2) = 0'
-    op: 'Dodajemy $2$ do obu stron równania'
-    why: 'Dzięki temu zostawiamy sam szukany ładunek $q$ po lewej stronie.'
+  - eq: '2 \cdot (-1) = -2'
+    op: 'Zapisujemy warunek obojętności'
+    why: 'We wzorze są $2$ aniony $\text{Cl}^-$ i jeden kation wapnia. Jego ładunek $q$ razem z ładunkiem anionów musi dać zero.'
+  - eq: 'q + (-2) = 0'
+    op: 'Dodajemy $2$ do obu stron'
+    why: 'Jak na wadze szalkowej: dokładamy po obu stronach to samo, więc równość zostaje, a po lewej zostaje samo $q$.'
   - eq: 'q = +2'
-result: 'Chlorek wapnia $\text{CaCl}_2$ budują jony **$\text{Ca}^{2+}$** i **$\text{Cl}^-$**.'
+final: '\text{Ca}^{2+} \text{ i } \text{Cl}^-'
 ```
 
 ```derivation
-title: 'Odczytywanie jonów z Al₂S₃ (siarczek glinu)'
-intro: 'Siarka w siarczkach tworzy anion $\text{S}^{2-}$. We wzorze $\text{Al}_2\text{S}_3$ mamy $2$ kationy glinu o ładunku $q$ oraz $3$ aniony siarczkowe.'
+title: 'Jony w siarczku glinu'
+intro: 'Dane: wzór $\text{Al}_2\text{S}_3$; siarka w siarczkach tworzy anion $\text{S}^{2-}$. Szukane: ładunek $q$ kationu glinu.'
+idea: 'Suma ładunków wszystkich jonów wynosi zero. Liczymy ładunek wszystkich anionów; dwa kationy glinu muszą go razem zrównoważyć – po równo, bo są jednakowe.'
 steps:
-  - label: 'Krok 1 – Łączny ładunek anionów'
-    text: 'Trzy aniony $\text{S}^{2-}$ wnoszą łącznie ładunek:'
-    eq: '3 \cdot (-2) = -6'
-    op: 'Wyznaczamy łączny ładunek dodatni potrzebny dla $2$ kationów glinu'
-    why: 'Aby suma wyniosła $0$, dwa kationy glinu muszą razem wnieść ładunek $+6$.'
-  - label: 'Krok 2 – Łączny ładunek dwóch kationów'
-    eq: '2 \cdot q = +6'
+  - eq: '3 \cdot (-2) = -6'
+    op: 'Dwa kationy glinu muszą razem dać $+6$'
+    why: 'Plusy i minusy muszą się znieść: naprzeciw $-6$ musi stanąć $+6$.'
+  - eq: '2 \cdot q = +6'
     op: 'Dzielimy obie strony przez $2$'
-    why: 'Ładunek $+6$ rozkłada się równo na oba kationy glinu.'
+    why: 'Oba kationy glinu są jednakowe, więc każdy wnosi połowę ładunku $+6$.'
   - eq: 'q = +3'
-result: 'Siarczek glinu $\text{Al}_2\text{S}_3$ budują jony **$\text{Al}^{3+}$** i **$\text{S}^{2-}$**.'
+final: '\text{Al}^{3+} \text{ i } \text{S}^{2-}'
 ```
 
 ```derivation
-title: 'Odczytywanie jonów z FeCl₃ (chlorek żelaza(III))'
-intro: 'Żelazo potrafi tworzyć różne kationy ($\text{Fe}^{2+}$ albo $\text{Fe}^{3+}$), więc zaczynamy od pewnego anionu $\text{Cl}^-$.'
+title: 'Jony w chlorku żelaza(III)'
+intro: 'Dane: wzór $\text{FeCl}_3$; chlor tworzy anion $\text{Cl}^-$. Szukane: ładunek $q$ kationu żelaza.'
+idea: 'Żelazo potrafi tworzyć różne kationy ($\text{Fe}^{2+}$ albo $\text{Fe}^{3+}$), więc jego ładunku nie odczytamy z układu okresowego. Zaczynamy od pewnego anionu $\text{Cl}^-$ i korzystamy z tego, że suma ładunków wynosi zero.'
 steps:
-  - label: 'Krok 1 – Łączny ładunek trzech anionów chlorkowych'
-    eq: '3 \cdot (-1) = -3'
-    op: 'Zapisujemy bilans z jednym kationem żelaza o ładunku $q$'
-    why: 'Jedyny kation żelaza we wzorze musi zrównoważyć cały ładunek $-3$.'
-  - label: 'Krok 2 – Wyznaczenie ładunku kationu żelaza'
-    eq: 'q + (-3) = 0'
-    op: 'Dodajemy $3$ do obu stron równania'
-    why: 'Wyznaczamy dokładnie, który kation żelaza znajduje się w tym związku.'
+  - eq: '3 \cdot (-1) = -3'
+    op: 'Zapisujemy warunek obojętności'
+    why: 'Jeden kation żelaza musi zrównoważyć cały ładunek trzech anionów.'
+  - eq: 'q + (-3) = 0'
+    op: 'Dodajemy $3$ do obu stron'
+    why: 'Dokładamy po obu stronach to samo – równość zostaje, a po lewej zostaje samo $q$.'
   - eq: 'q = +3'
-result: 'Chlorek żelaza(III) $\text{FeCl}_3$ budują jony **$\text{Fe}^{3+}$** i **$\text{Cl}^-$**.'
+final: '\text{Fe}^{3+} \text{ i } \text{Cl}^-'
 ```
 
 ```callout
@@ -302,87 +297,90 @@ items:
 title: 'Zadanie 1 – ułóż wzory z podanych jonów'
 prompt: 'Zapisz wzory sumaryczne związków jonowych utworzonych z następujących par jonów: (a) $\text{Li}^+$ i $\text{O}^{2-}$, (b) $\text{Ba}^{2+}$ i $\text{F}^-$, (c) $\text{Fe}^{3+}$ i $\text{S}^{2-}$, (d) $\text{Cu}^{2+}$ i $\text{O}^{2-}$.'
 hint: 'W każdym przykładzie sprawdź, czy suma plusów równa się sumie minusów. W podpunkcie (d) pamiętaj o skróceniu!'
-steps:
-  - label: '(a) Kation $\text{Li}^+$ i anion $\text{O}^{2-}$'
-    text: 'Jeden anion $\text{O}^{2-}$ ($-2$) równoważą dwa kationy $\text{Li}^+$:'
-    eq: '2 \cdot (+1) + 1 \cdot (-2) = 0'
-    note: 'Otrzymujemy wzór **$\text{Li}_2\text{O}$**.'
-    op: 'Przechodzimy do pary $\text{Ba}^{2+}$ i $\text{F}^-$'
-    why: 'Tym razem kation ma ładunek $+2$, więc potrzebujemy dwóch anionów po $-1$.'
-  - label: '(b) Kation $\text{Ba}^{2+}$ i anion $\text{F}^-$'
-    text: 'Jeden kation $\text{Ba}^{2+}$ ($+2$) równoważą dwa aniony $\text{F}^-$:'
-    eq: '1 \cdot (+2) + 2 \cdot (-1) = 0'
-    note: 'Otrzymujemy wzór **$\text{BaF}_2$**.'
-    op: 'Dla pary $\text{Fe}^{3+}$ i $\text{S}^{2-}$ szukamy wspólnej wielokrotności $3$ i $2$'
-    why: 'Ładunki $+3$ i $-2$ nie dzielą się przez siebie, więc najprostszy remis daje wspólna wielokrotność $6$.'
-  - label: '(c) Kation $\text{Fe}^{3+}$ i anion $\text{S}^{2-}$ – wspólna wielokrotność'
-    eq: '\text{NWW}(3, 2) = 6'
-    op: 'Dobieramy $2$ kationy ($+6$) i $3$ aniony ($-6$)'
-    why: 'Dwa kationy $\text{Fe}^{3+}$ dają razem $+6$, a trzy aniony $\text{S}^{2-}$ dają $-6$.'
-  - eq: '2 \cdot (+3) + 3 \cdot (-2) = 0'
-    note: 'Otrzymujemy wzór **$\text{Fe}_2\text{S}_3$**.'
-    op: 'Sprawdzamy parę $\text{Cu}^{2+}$ i $\text{O}^{2-}$ (pamiętaj o skracaniu!)'
-    why: 'Ładunki $+2$ i $-2$ mają tę samą wartość bezwzględną, więc zerują się już w stosunku $1 : 1$.'
-  - label: '(d) Kation $\text{Cu}^{2+}$ i anion $\text{O}^{2-}$'
-    eq: '1 \cdot (+2) + 1 \cdot (-2) = 0'
-    note: 'Zapisujemy najprostszy stosunek jonów: **$\text{CuO}$** (nie $\text{Cu}_2\text{O}_2$!).'
-result: '**(a)** $\text{Li}_2\text{O}$, **(b)** $\text{BaF}_2$, **(c)** $\text{Fe}_2\text{S}_3$, **(d)** $\text{CuO}$.'
+idea: 'Związek jonowy jest obojętny: każdy plus musi mieć swój minus do pary, więc suma ładunków wynosi zero. Dobieramy najmniejsze liczby kationów i anionów, przy których plusów i minusów jest tyle samo – te liczby stają się indeksami.'
+parts:
+  - label: '(a) $\text{Li}^+$ i $\text{O}^{2-}$'
+    steps:
+      - eq: '2 \cdot (+1) + 1 \cdot (-2) = 0'
+        op: 'Liczby jonów stają się indeksami'
+        why: 'Anion $\text{O}^{2-}$ ma dwa minusy, a kation $\text{Li}^+$ tylko jeden plus – na jeden anion potrzeba dwóch kationów.'
+    final: '\text{Li}_2\text{O}'
+  - label: '(b) $\text{Ba}^{2+}$ i $\text{F}^-$'
+    steps:
+      - eq: '1 \cdot (+2) + 2 \cdot (-1) = 0'
+        op: 'Liczby jonów stają się indeksami'
+        why: 'Tym razem to kation ma dwa plusy, a anion jeden minus – na jeden kation potrzeba dwóch anionów.'
+    final: '\text{BaF}_2'
+  - label: '(c) $\text{Fe}^{3+}$ i $\text{S}^{2-}$'
+    steps:
+      - eq: '\text{NWW}(3, 2) = 6'
+        op: 'Dobieramy $2$ kationy ($+6$) i $3$ aniony ($-6$)'
+        why: 'Ładunki $+3$ i $-2$ nie dzielą się przez siebie. Najmniejsza liczba, którą złożymy i z trójek, i z dwójek, to $6$: dwa kationy po $+3$ i trzy aniony po $-2$.'
+      - eq: '2 \cdot (+3) + 3 \cdot (-2) = 0'
+    final: '\text{Fe}_2\text{S}_3'
+  - label: '(d) $\text{Cu}^{2+}$ i $\text{O}^{2-}$'
+    steps:
+      - eq: '1 \cdot (+2) + 1 \cdot (-2) = 0'
+        op: 'Najprostszy stosunek jonów $1 : 1$'
+        why: 'Ładunki mają tę samą wielkość, więc jeden kation i jeden anion już się znoszą. Wzór podaje najprostszy stosunek jonów – dlatego nie $\text{Cu}_2\text{O}_2$.'
+    final: '\text{CuO}'
 ```
 
 ```reveal
 title: 'Zadanie 2 – jakie jony kryją się we wzorach?'
 prompt: 'Wymień wzory kationów i anionów budujących związki jonowe o wzorach: (a) $\text{Na}_2\text{S}$, (b) $\text{MgBr}_2$, (c) $\text{AlF}_3$, (d) $\text{CaO}$.'
 hint: 'Ustal znany ładunek jednego jonu z układu okresowego i sprawdź, czy bilans w całym wzorze daje zero.'
-steps:
+idea: 'Ładunek jednego jonu odczytujemy z układu okresowego (np. metal grupy 1 tworzy kation $1+$, niemetal grupy 17 – anion $1-$). Drugi ładunek dobieramy tak, żeby suma ładunków wszystkich jonów we wzorze wyszła zero.'
+parts:
   - label: '(a) $\text{Na}_2\text{S}$'
-    text: 'Sód (grupa 1) tworzy kation $\text{Na}^+$. Dwa takie kationy wnoszą $+2$, więc jeden anion siarczkowy musi mieć ładunek $-2$:'
-    eq: '2 \cdot (+1) + 1 \cdot (-2) = 0'
-    note: 'Jony: **$\text{Na}^+$** i **$\text{S}^{2-}$**.'
-    op: 'Sprawdzamy podpunkt (b) $\text{MgBr}_2$'
-    why: 'Brom (grupa 17) tworzy anion $\text{Br}^-$, a we wzorze są dwa takie aniony.'
+    steps:
+      - eq: '2 \cdot (+1) + 1 \cdot (-2) = 0'
+        op: 'Odczytujemy jony'
+        why: 'Sód (grupa 1) tworzy kation $\text{Na}^+$. Dwa takie kationy wnoszą $+2$, więc jeden anion siarki musi mieć $-2$.'
+    final: '\text{Na}^+ \text{ i } \text{S}^{2-}'
   - label: '(b) $\text{MgBr}_2$'
-    text: 'Dwa aniony $\text{Br}^-$ wnoszą łącznie $-2$, więc jeden kation magnezu ma ładunek $+2$:'
-    eq: '1 \cdot (+2) + 2 \cdot (-1) = 0'
-    note: 'Jony: **$\text{Mg}^{2+}$** i **$\text{Br}^-$**.'
-    op: 'Sprawdzamy podpunkt (c) $\text{AlF}_3$'
-    why: 'Fluor (grupa 17) tworzy anion $\text{F}^-$; trzy takie aniony dają łącznie $-3$.'
+    steps:
+      - eq: '1 \cdot (+2) + 2 \cdot (-1) = 0'
+        op: 'Odczytujemy jony'
+        why: 'Brom (grupa 17) tworzy anion $\text{Br}^-$. Dwa takie aniony to $-2$, więc jeden kation magnezu ma $+2$.'
+    final: '\text{Mg}^{2+} \text{ i } \text{Br}^-'
   - label: '(c) $\text{AlF}_3$'
-    text: 'Trzy aniony $\text{F}^-$ wnoszą $-3$, więc jeden kation glinu ma ładunek $+3$:'
-    eq: '1 \cdot (+3) + 3 \cdot (-1) = 0'
-    note: 'Jony: **$\text{Al}^{3+}$** i **$\text{F}^-$**.'
-    op: 'Sprawdzamy skrócony wzór (d) $\text{CaO}$'
-    why: 'Oba indeksy to $1$, ale tlen zawsze tworzy anion $\text{O}^{2-}$ (nigdy $\text{O}^-$!).'
+    steps:
+      - eq: '1 \cdot (+3) + 3 \cdot (-1) = 0'
+        op: 'Odczytujemy jony'
+        why: 'Fluor (grupa 17) tworzy anion $\text{F}^-$. Trzy takie aniony to $-3$, więc jeden kation glinu ma $+3$.'
+    final: '\text{Al}^{3+} \text{ i } \text{F}^-'
   - label: '(d) $\text{CaO}$'
-    text: 'Jeden anion $\text{O}^{2-}$ wnosi $-2$, więc jeden kation wapnia musi mieć ładunek $+2$:'
-    eq: '1 \cdot (+2) + 1 \cdot (-2) = 0'
-    note: 'Jony: **$\text{Ca}^{2+}$** i **$\text{O}^{2-}$** (uwaga na skrócony wzór!).'
-result: '**(a)** $\text{Na}^+$ i $\text{S}^{2-}$, **(b)** $\text{Mg}^{2+}$ i $\text{Br}^-$, **(c)** $\text{Al}^{3+}$ i $\text{F}^-$, **(d)** $\text{Ca}^{2+}$ i $\text{O}^{2-}$.'
+    steps:
+      - eq: '1 \cdot (+2) + 1 \cdot (-2) = 0'
+        op: 'Odczytujemy jony – uwaga na skrócony wzór'
+        why: 'Oba indeksy to $1$, ale to nie znaczy ładunków $+1$ i $-1$: tlen tworzy zawsze anion $\text{O}^{2-}$ (nigdy $\text{O}^-$). Jeden $\text{O}^{2-}$ równoważy jeden kation wapnia o ładunku $+2$.'
+    final: '\text{Ca}^{2+} \text{ i } \text{O}^{2-}'
 ```
 
 ```reveal
 title: 'Zadanie 3 – dwa różne tlenki miedzi'
 prompt: 'Miedź tworzy z tlenem dwa różne związki jonowe: czarny proszek o wzorze $\text{CuO}$ oraz ceglastoczerwony proszek o wzorze $\text{Cu}_2\text{O}$. Jakie jony budują pierwszy związek, a jakie drugi?'
 hint: 'W obu tlenkach anionem jest ten sam jon tlenkowy $\text{O}^{2-}$.'
-steps:
-  - label: 'Związek 1 – czarny tlenek $\text{CuO}$'
-    text: 'Jeden anion tlenkowy $\text{O}^{2-}$ ($-2$) równoważy jeden kation miedzi o nieznanym ładunku $q$:'
-    eq: '1 \cdot q + 1 \cdot (-2) = 0'
-    op: 'Dodajemy $2$ do obu stron równania'
-    why: 'Wyznaczamy ładunek jednego kationu miedzi w czarnym tlenku.'
-  - eq: 'q = +2'
-    note: 'Związek $\text{CuO}$ budują jony **$\text{Cu}^{2+}$** i **$\text{O}^{2-}$**.'
-    op: 'Układamy bilans dla ceglastoczerwonego tlenku $\text{Cu}_2\text{O}$'
-    why: 'Anion to nadal $\text{O}^{2-}$ ($-2$), ale równoważą go dwa jednakowe kationy miedzi.'
-  - label: 'Związek 2 – ceglastoczerwony tlenek $\text{Cu}_2\text{O}$'
-    eq: '2 \cdot q + 1 \cdot (-2) = 0'
-    op: 'Dodajemy $2$ do obu stron równania'
-    why: 'Dwa kationy miedzi muszą łącznie wnieść ładunek $+2$.'
-  - eq: '2 \cdot q = +2'
-    op: 'Dzielimy obie strony przez $2$'
-    why: 'Ładunek $+2$ dzieli się po równo na dwa kationy miedzi.'
-  - eq: 'q = +1'
-    note: 'Związek $\text{Cu}_2\text{O}$ budują jony **$\text{Cu}^+$** i **$\text{O}^{2-}$**.'
-result: 'Czarny tlenek $\text{CuO}$ budują jony **$\text{Cu}^{2+}$ i $\text{O}^{2-}$**, a ceglastoczerwony $\text{Cu}_2\text{O}$ budują jony **$\text{Cu}^+$ i $\text{O}^{2-}$**.'
+idea: 'Miedź może tworzyć różne kationy, więc ich ładunku nie odczytamy z układu okresowego. W obu tlenkach anionem jest $\text{O}^{2-}$, a ładunek kationu $q$ wyznaczamy z warunku, że suma ładunków wynosi zero.'
+parts:
+  - label: 'czarny tlenek $\text{CuO}$'
+    steps:
+      - eq: '1 \cdot q + 1 \cdot (-2) = 0'
+        op: 'Dodajemy $2$ do obu stron'
+        why: 'Dokładamy po obu stronach to samo – równość zostaje, a po lewej zostaje samo $q$.'
+      - eq: 'q = +2'
+    final: '\text{Cu}^{2+} \text{ i } \text{O}^{2-}'
+  - label: 'ceglastoczerwony tlenek $\text{Cu}_2\text{O}$'
+    steps:
+      - eq: '2 \cdot q + 1 \cdot (-2) = 0'
+        op: 'Dodajemy $2$ do obu stron'
+      - eq: '2 \cdot q = +2'
+        op: 'Dzielimy obie strony przez $2$'
+        why: 'Dwa jednakowe kationy miedzi dzielą ładunek $+2$ po równo.'
+      - eq: 'q = +1'
+    final: '\text{Cu}^{+} \text{ i } \text{O}^{2-}'
+result: 'Ta sama miedź tworzy dwa różne kationy: $\text{Cu}^{2+}$ w czarnym $\text{CuO}$ i $\text{Cu}^+$ w ceglastoczerwonym $\text{Cu}_2\text{O}$.'
 ```
 
 ## Sprawdź się
