@@ -139,10 +139,10 @@ prompt: 'Kąt $\alpha$ jest rozwarty ($90^\circ < \alpha < 180^\circ$) i spełni
 hint: 'Użyj jedynki trygonometrycznej $\sin^2\alpha + \cos^2\alpha = 1$, wybierz ujemny znak dla cosinusa w II ćwiartce, a następnie oblicz $\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$.'
 answer: |
   **Krok 1 – Obliczenie $\cos^2\alpha$ z jedynki trygonometrycznej:**
-  $\sin^2\alpha + \cos^2\alpha = 1$
-  $\left(\frac{5}{13}\right)^2 + \cos^2\alpha = 1$
-  $\frac{25}{169} + \cos^2\alpha = 1$
-  $\cos^2\alpha = 1 - \frac{25}{169} = \frac{144}{169}$.
+  - $\sin^2\alpha + \cos^2\alpha = 1$
+  - $\left(\frac{5}{13}\right)^2 + \cos^2\alpha = 1$
+  - $\frac{25}{169} + \cos^2\alpha = 1$
+  - $\cos^2\alpha = 1 - \frac{25}{169} = \frac{144}{169}$.
 
   **Krok 2 – Dobór znaku cosinusa (II ćwiartka):**
   Ponieważ $90^\circ < \alpha < 180^\circ$, kąt leży w II ćwiartce, w której $\cos\alpha < 0$. Zatem:

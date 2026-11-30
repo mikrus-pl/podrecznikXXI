@@ -190,11 +190,11 @@ answer: |
   $(3x - 6)(x + 1) = 2x(x - 1)$
 
   **3. Rozwiązanie równania kwadratowego:**
-  $3x^2 + 3x - 6x - 6 = 2x^2 - 2x$
-  $3x^2 - 3x - 6 = 2x^2 - 2x$
-  $x^2 - x - 6 = 0$
-  $\Delta = (-1)^2 - 4 \cdot 1 \cdot (-6) = 1 + 24 = 25$, $\sqrt{\Delta} = 5$.
-  $x_1 = \frac{1 - 5}{2} = -2$, $\quad x_2 = \frac{1 + 5}{2} = 3$.
+  - $3x^2 + 3x - 6x - 6 = 2x^2 - 2x$
+  - $3x^2 - 3x - 6 = 2x^2 - 2x$
+  - $x^2 - x - 6 = 0$
+  - $\Delta = (-1)^2 - 4 \cdot 1 \cdot (-6) = 1 + 24 = 25$, $\sqrt{\Delta} = 5$.
+  - $x_1 = \frac{1 - 5}{2} = -2$, $\quad x_2 = \frac{1 + 5}{2} = 3$.
 
   **4. Konfrontacja z dziedziną:** zarówno $-2 \in D$, jak i $3 \in D$.
 
@@ -212,11 +212,11 @@ answer: |
   $(x - 1)(3x + 6) = (2x + 2)(x + 2)$
 
   **3. Rozwiązanie:**
-  $3x^2 + 6x - 3x - 6 = 2x^2 + 4x + 2x + 4$
-  $3x^2 + 3x - 6 = 2x^2 + 6x + 4$
-  $x^2 - 3x - 10 = 0$
-  $\Delta = (-3)^2 - 4 \cdot 1 \cdot (-10) = 9 + 40 = 49$, $\sqrt{\Delta} = 7$.
-  $x_1 = \frac{3 - 7}{2} = -2$, $\quad x_2 = \frac{3 + 7}{2} = 5$.
+  - $3x^2 + 6x - 3x - 6 = 2x^2 + 4x + 2x + 4$
+  - $3x^2 + 3x - 6 = 2x^2 + 6x + 4$
+  - $x^2 - 3x - 10 = 0$
+  - $\Delta = (-3)^2 - 4 \cdot 1 \cdot (-10) = 9 + 40 = 49$, $\sqrt{\Delta} = 7$.
+  - $x_1 = \frac{3 - 7}{2} = -2$, $\quad x_2 = \frac{3 + 7}{2} = 5$.
 
   **4. Konfrontacja z dziedziną ($D = \mathbb{R} \setminus \{-2\}$):**
   - $x_1 = -2 \notin D$ – **pierwiastek obcy, odrzucamy!**

@@ -205,8 +205,7 @@ answer: |
   $\Delta = b^2 - 4ac = 5^2 - 4 \cdot (-2) \cdot 3 = 25 + 24 = 49$, więc $\sqrt{\Delta} = 7$.
 
   **Krok 2 – Miejsca zerowe:**
-  $x_1 = \frac{-5 - 7}{2 \cdot (-2)} = \frac{-12}{-4} = 3$
-  $x_2 = \frac{-5 + 7}{2 \cdot (-2)} = \frac{2}{-4} = -\frac{1}{2}$
+  $x_1 = \frac{-5 - 7}{2 \cdot (-2)} = \frac{-12}{-4} = 3$ oraz $x_2 = \frac{-5 + 7}{2 \cdot (-2)} = \frac{2}{-4} = -\frac{1}{2}$.
 
   **Krok 3 – Szkic paraboli i odczytanie przedziału:**
   Współczynnik $a = -2$ jest ujemny, zatem parabola ma ramiona skierowane **w dół** ($\cap$). Wartości większe lub równe zeru (wykres nad osią $OX$ oraz na samej osi) występują **pomiędzy** miejscami zerowymi (włącznie z nimi, bo znak to $\ge$):
@@ -227,8 +226,7 @@ answer: |
   **Krok 1 – Postać kanoniczna funkcji $f$:**
   Dla $f(x) = x^2 - 6x + 5$ mamy $a = 1$, $b = -6$, $c = 5$.
   Współrzędne wierzchołka $W_f = (p_f, q_f)$:
-  $p_f = \frac{-b}{2a} = \frac{6}{2} = 3$
-  $q_f = f(3) = 3^2 - 6 \cdot 3 + 5 = 9 - 18 + 5 = -4$.
+  $p_f = \frac{-b}{2a} = \frac{6}{2} = 3$ oraz $q_f = f(3) = 3^2 - 6 \cdot 3 + 5 = 9 - 18 + 5 = -4$.
   Stąd $f(x) = (x - 3)^2 - 4$ oraz $W_f = (3, -4)$.
 
   **Krok 2 – Przesunięcie o $2$ w prawo i $3$ w górę:**

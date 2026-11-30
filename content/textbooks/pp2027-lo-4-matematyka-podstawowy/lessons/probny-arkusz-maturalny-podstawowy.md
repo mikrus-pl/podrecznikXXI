@@ -148,17 +148,16 @@ answer: |
 
   **Krok 2 – Usunięcie mianowników:**
   Mnożymy obie strony równania przez $(x - 3)(x + 3)$ (w dziedzinie $D$ jest to liczba różna od zera):
-  $2x(x + 3) + 6(x - 3) = 36$
-  $2x^2 + 6x + 6x - 18 = 36$
-  $2x^2 + 12x - 54 = 0$
+  - $2x(x + 3) + 6(x - 3) = 36$
+  - $2x^2 + 6x + 6x - 18 = 36$
+  - $2x^2 + 12x - 54 = 0$
 
   Dzielimy obie strony przez $2$:
   $x^2 + 6x - 27 = 0$.
 
   **Krok 3 – Rozwiązanie równania kwadratowego:**
   $\Delta = 6^2 - 4 \cdot 1 \cdot (-27) = 36 + 108 = 144$, więc $\sqrt{\Delta} = 12$.
-  $x_1 = \frac{-6 - 12}{2} = -9$
-  $x_2 = \frac{-6 + 12}{2} = 3$.
+  Stąd $x_1 = \frac{-6 - 12}{2} = -9$ oraz $x_2 = \frac{-6 + 12}{2} = 3$.
 
   **Krok 4 – Sprawdzenie z dziedziną:**
   - $x_2 = 3 \notin D$ – odrzucamy, bo zeruje mianownik!
@@ -208,14 +207,14 @@ answer: |
 
   **Krok 1 – Ułożenie równania z własności ciągu geometrycznego:**
   Dla trzech kolejnych wyrazów ciągu geometrycznego $(a_1, a_2, a_3)$ zachodzi $a_2^2 = a_1 \cdot a_3$:
-  $(2x - 1)^2 = (x + 1)(3x + 1)$
-  $4x^2 - 4x + 1 = 3x^2 + x + 3x + 1$
-  $4x^2 - 4x + 1 = 3x^2 + 4x + 1$.
+  - $(2x - 1)^2 = (x + 1)(3x + 1)$
+  - $4x^2 - 4x + 1 = 3x^2 + x + 3x + 1$
+  - $4x^2 - 4x + 1 = 3x^2 + 4x + 1$.
 
   **Krok 2 – Rozwiązanie równania bez dzielenia przez $x$:**
   Przenosimy wszystkie wyrazy na lewą stronę:
-  $x^2 - 8x = 0$
-  $x(x - 8) = 0 \implies x = 0 \text{ lub } x = 8$.
+  - $x^2 - 8x = 0$
+  - $x(x - 8) = 0 \implies x = 0 \text{ lub } x = 8$.
 
   **Krok 3 – Sprawdzenie warunku „ciąg rosnący”:**
   - Dla $x = 0$: wyrazy ciągu to $(1,\; -1,\; 1)$, iloraz $q = -1$. Ciąg jest naprzemienny (nie jest rosnący) – **odrzucamy $x = 0$**.
@@ -254,8 +253,8 @@ answer: |
 
   **Krok 4 – Pole trójkąta prostokątnego $ABC$:**
   Ponieważ punkt $C$ leży na prostej $k$ prostopadłej do $AB$ w punkcie $A$, miara kąta $\lvert \sphericalangle BAC \rvert = 90^\circ$, więc odcinki $AB$ i $AC$ są przyprostokątnymi trójkąta $ABC$. Obliczamy ich długości:
-  $\lvert AB \rvert = \sqrt{(8 - 2)^2 + (7 - 3)^2} = \sqrt{6^2 + 4^2} = \sqrt{36 + 16} = \sqrt{52} = 2\sqrt{13}$
-  $\lvert AC \rvert = \sqrt{(4 - 2)^2 + (0 - 3)^2} = \sqrt{2^2 + (-3)^2} = \sqrt{4 + 9} = \sqrt{13}$.
+  - $\lvert AB \rvert = \sqrt{(8 - 2)^2 + (7 - 3)^2} = \sqrt{6^2 + 4^2} = \sqrt{36 + 16} = \sqrt{52} = 2\sqrt{13}$
+  - $\lvert AC \rvert = \sqrt{(4 - 2)^2 + (0 - 3)^2} = \sqrt{2^2 + (-3)^2} = \sqrt{4 + 9} = \sqrt{13}$.
 
   Pole trójkąta:
   $P_{\triangle ABC} = \frac{1}{2} \cdot \lvert AB \rvert \cdot \lvert AC \rvert = \frac{1}{2} \cdot 2\sqrt{13} \cdot \sqrt{13} = 13$.
@@ -295,9 +294,9 @@ answer: |
   Sprawdzamy przynależność do dziedziny: $10 \in (0,\, 20)$ – warunek spełniony!
 
   **Krok 4 – Wymiary i maksymalne pole:**
-  $x = 10\text{ m}$
-  $y = 60 - 3 \cdot 10 = 30\text{ m}$
-  $P_{\max} = P(10) = 10 \cdot 30 = 300\text{ m}^2$.
+  - $x = 10\text{ m}$
+  - $y = 60 - 3 \cdot 10 = 30\text{ m}$
+  - $P_{\max} = P(10) = 10 \cdot 30 = 300\text{ m}^2$.
   *(Kontrola długości siatki: $3 \cdot 10 + 30 = 60\text{ m}$ – dokładnie tyle, ile miał ogrodnik.)*
 
   **Odpowiedź:** Warzywnik powinien mieć wymiary $10\text{ m} \times 30\text{ m}$, a jego największe możliwe pole wynosi $300\text{ m}^2$.
