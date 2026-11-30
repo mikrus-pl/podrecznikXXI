@@ -95,7 +95,13 @@ npm run dev                         # film nagrywa się ze strony /film serwera 
 npm run film                        # filmy/podrecznik-xxi-poziom.mp4 (1920×1080) i …-pion.mp4 (1080×1920)
 npm run film -- pion                # tylko jeden format
 npm run film -- --klatki=3,7.5,14   # zamiast filmu kadry PNG z podanych sekund – szybki podgląd po zmianie
+npm run film -- --tylko-social      # bez nagrywania: same wersje do serwisów z gotowych plików
 ```
+
+Każdy format powstaje w dwóch plikach: `podrecznik-xxi-<format>.mp4` to pełna jakość (60 kl./s, ok. 30 Mb/s, bez
+dźwięku – do montażu i archiwum), a `…-social.mp4` to wersja do wrzucenia na Facebooka, X i LinkedIna (30 kl./s,
+ok. 8 Mb/s, czyli kilkanaście MB, z cichą ścieżką dźwięku). Pełna jakość bywa dla serwisów za ciężka: LinkedIn
+przyjmuje strumień do 25–30 Mb/s, a Facebook zaleca 30 kl./s.
 
 - `HeroFilm.tsx` – strona `/film` (tylko tryb deweloperski, do builda nie trafia) i **przebieg filmu** w stałej
   `FILM`: długość, rysunki, chwile przemian, obrót, gesty. Otwarta w przeglądarce odtwarza film w pętli; kadr

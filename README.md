@@ -101,7 +101,7 @@ docs/           ARCHITECTURE.md, CONTENT_GUIDE.md, ROADMAP.md, FEEDBACK.md, dzie
 | `npm run content:validate` | sprawdza całą treść: schematy, kody wymagań w lekcjach, YAML widżetów |
 | `npm run content:new-textbook -- pp2026 sp 4 matematyka` | zakłada podręcznik ze szkieletem z podstawy |
 | `npm run typecheck` / `npm test` / `npm run build` | jakość i build |
-| `npm run film` | nagrywa scenę otwarcia jako film (poziomy 1920×1080 i pionowy 1080×1920) do `filmy/`; opis: `apps/web/src/hero/README.md` |
+| `npm run film` | nagrywa scenę otwarcia jako film (poziomy 1920×1080 i pionowy 1080×1920) do `filmy/` – pełna jakość i lżejsza wersja `-social` do serwisów; opis: `apps/web/src/hero/README.md` |
 
 ## Wersjonowanie
 

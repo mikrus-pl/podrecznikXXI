@@ -6,6 +6,13 @@
  *   npm run film                        # oba formaty → filmy/podrecznik-xxi-poziom.mp4 i …-pion.mp4
  *   npm run film -- pion                # tylko pionowy
  *   npm run film -- --klatki=3,7.5,14   # zamiast filmu: kadry PNG z podanych sekund (szybki podgląd)
+ *   npm run film -- --tylko-social      # bez nagrywania: same wersje do serwisów z gotowych plików
+ *
+ * Każdy format powstaje w dwóch plikach:
+ *   podrecznik-xxi-<format>.mp4         – pełna jakość (60 kl./s, bez dźwięku): do montażu i archiwum
+ *   podrecznik-xxi-<format>-social.mp4  – do wrzucenia na Facebooka, X, LinkedIna: 30 kl./s, ok. 8 Mb/s
+ *                                         (kilkanaście MB) i cicha ścieżka dźwięku – takie ustawienia mieszczą się
+ *                                         w wymaganiach wszystkich trzech serwisów
  *
  * Opcje: --url=http://localhost:5273  --out=filmy  --crf=15 (mniej = lepsza jakość i większy plik)
  *        --rysunki=dna,neuron,atom (inne rysunki nad książką niż ustawione w filmie – do prób)
@@ -50,6 +57,54 @@ const fail = (text, code = 1) => {
   console.error(text);
   process.exit(code);
 };
+const megabytes = (file) => `${(statSync(file).size / 1e6).toFixed(1)} MB`;
+
+/**
+ * Wersja do serwisów społecznościowych z gotowego pliku w pełnej jakości. Pełna jakość ma 60 kl./s i ok. 30 Mb/s –
+ * to więcej, niż serwisy przyjmują bez kłopotów (LinkedIn: do 25–30 Mb/s, Facebook zaleca 30 kl./s). Tu zostaje co
+ * druga klatka (30 kl./s), strumień jest ograniczony do ok. 8 Mb/s, a do obrazu dochodzi cicha ścieżka AAC,
+ * bo część narzędzi do publikacji odrzuca pliki bez dźwięku.
+ */
+function social(master) {
+  const file = master.replace(/\.mp4$/, "-social.mp4");
+  execFileSync(
+    "ffmpeg",
+    [
+      "-y", "-loglevel", "error",
+      "-i", master,
+      "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000",
+      "-map", "0:v:0", "-map", "1:a:0", "-shortest",
+      "-vf", "fps=30",
+      "-c:v", "libx264", "-preset", "slow", "-crf", "21", "-maxrate", "8M", "-bufsize", "16M",
+      "-profile:v", "high", "-level:v", "4.1", "-pix_fmt", "yuv420p", "-g", "60",
+      "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv",
+      "-c:a", "aac", "-b:a", "128k", "-ar", "48000",
+      "-movflags", "+faststart", file,
+    ],
+    { stdio: ["ignore", "inherit", "inherit"] },
+  );
+  console.log(`  do serwisów: ${file} · ${megabytes(file)}`);
+}
+
+const needFfmpeg = () => {
+  try {
+    execFileSync("ffmpeg", ["-version"], { stdio: "ignore" });
+  } catch {
+    fail("Do złożenia filmu potrzebny jest ffmpeg (np. `brew install ffmpeg`).");
+  }
+};
+
+// same wersje do serwisów, z plików nagranych wcześniej – bez przeglądarki i bez serwera
+if (args.includes("--tylko-social")) {
+  needFfmpeg();
+  for (const format of formats) {
+    const master = join(outDir, `podrecznik-xxi-${format}.mp4`);
+    if (!existsSync(master)) fail(`Nie ma pliku ${master} – najpierw nagraj film: npm run film -- ${format}`);
+    console.log(`${format}:`);
+    social(master);
+  }
+  process.exit(0);
+}
 
 /* ───────────── zanim ruszymy: serwer, Chrome, ffmpeg ───────────── */
 
@@ -60,13 +115,7 @@ try {
   fail(`Nie widzę portalu pod ${base}. Uruchom najpierw \`npm run dev\` (albo podaj --url=…).`);
 }
 if (!existsSync(CHROME)) fail(`Nie znalazłem Chrome: ${CHROME}. Podaj ścieżkę w zmiennej CHROME.`);
-if (!stills.length) {
-  try {
-    execFileSync("ffmpeg", ["-version"], { stdio: "ignore" });
-  } catch {
-    fail("Do złożenia filmu potrzebny jest ffmpeg (np. `brew install ffmpeg`).");
-  }
-}
+if (!stills.length) needFfmpeg();
 
 /* ───────────── Chrome bez okna, na karcie graficznej ───────────── */
 
@@ -231,7 +280,8 @@ for (const format of formats) {
   const [code] = await once(encoder, "exit");
   ffmpeg = null;
   if (code !== 0) fail(`ffmpeg zakończył się błędem (${code}).`, 5);
-  console.log(`  gotowe: ${(statSync(file).size / 1e6).toFixed(1)} MB${repeats ? ` · powtórzonych zrzutów: ${repeats}` : ""}`);
+  console.log(`  pełna jakość: ${megabytes(file)}${repeats ? ` · powtórzonych zrzutów: ${repeats}` : ""}`);
+  social(file);
 }
 
 clearTimeout(hard);
