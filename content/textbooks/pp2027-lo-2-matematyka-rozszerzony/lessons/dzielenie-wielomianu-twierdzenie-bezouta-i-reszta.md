@@ -60,30 +60,23 @@ Dzielenie wielomianu $W(x)$ przez dwumian $(x - a)$ działa według tej samej za
 Zanim rozpoczniesz dzielenie, uporządkuj składniki wielomianu $W(x)$ od najwyższej potęgi do wyrazu wolnego i **wpisz zero przy każdej brakującej potędze**. Na przykład wielomian $W(x) = 2x^3 - 5x^2 + 7$ nie ma wyrazu z pierwszą potęgą $x$, więc zapisujemy ten wielomian jako $2x^3 - 5x^2 + 0x + 7$. Pominięcie zera w zapisie wielomianu byłoby takim samym błędem jak pominięcie cyfry $0$ w liczbie $207$.
 
 ```derivation
-title: Przykład 1 – Dzielenie wielomianu 2x³ − 5x² + 7 przez (x − 2) krok po kroku
-intro: 'Wyznaczymy iloraz $Q(x)$ oraz resztę $R$ z dzielenia wielomianu $W(x) = 2x^3 - 5x^2 + 0x + 7$ przez dwumian $(x - 2)$, kasując po kolei najwyższe potęgi zmiennej $x$.'
+title: 'Przykład 1: Dzielenie pisemne przez (x − 2)'
+task: '(2x^3 - 5x^2 + 7) : (x - 2)'
+idea: 'Dzielimy jak pisemnie liczby: wyraz o najwyższej potędze dzielimy przez $x$ – to kolejny wyraz ilorazu – i odejmujemy jego iloczyn z dzielnikiem. Każde odjęcie kasuje najwyższą potęgę, więc stopień maleje, aż zostanie sama liczba: reszta. Brakującą potęgę wpisujemy jako $0x$, jak zero w liczbie $207$.'
 steps:
-  - label: Krok 1 – Uporządkowanie dzielnej z brakującą potęgą
-    text: 'Wypisujemy pełną postać dzielnej $W(x)$ z wyrazem $0x$.'
-    eq: 'W(x) = 2x^3 - 5x^2 + 0x + 7'
-    op: 'Dzielimy wyraz wiodący $2x^3$ przez $x$, dostając pierwszy wyraz ilorazu $2x^2$, i odejmujemy iloczyn $2x^2(x - 2)$'
-    why: 'Iloczyn $2x^2(x - 2) = 2x^3 - 4x^2$ ma dokładnie taki sam wyraz najwyższego stopnia jak dzielna, więc po odjęciu tego iloczynu od dzielnej zniknie składnik z $x^3$.'
-  - label: Krok 2 – Pierwsza reszta cząstkowa (po skasowaniu $x^3$)
-    eq: '(2x^3 - 5x^2 + 0x + 7) - (2x^3 - 4x^2) = -x^2 + 0x + 7'
-    op: 'Dzielimy wyraz wiodący $-x^2$ przez $x$, dostając drugi wyraz ilorazu $(-x)$, i odejmujemy iloczyn $(-x)(x - 2)$'
-    why: 'Iloczyn $(-x)(x - 2) = -x^2 + 2x$ likwiduje potęgę $x^2$. Pamiętamy o zmianie obu znaków przy odejmowaniu: $0x - 2x = -2x$.'
-  - label: Krok 3 – Druga reszta cząstkowa (po skasowaniu $x^2$)
-    eq: '(-x^2 + 0x + 7) - (-x^2 + 2x) = -2x + 7'
-    op: 'Dzielimy wyraz wiodący $-2x$ przez $x$, dostając trzeci wyraz ilorazu $(-2)$, i odejmujemy iloczyn $(-2)(x - 2)$'
-    why: 'Iloczyn $(-2)(x - 2) = -2x + 4$ usuwa ostatnią potęgę zmiennej $x$, pozostawiając stałą resztę liczbową.'
-  - label: Krok 4 – Końcowa reszta z dzielenia
-    eq: '(-2x + 7) - (-2x + 4) = 3'
-    op: 'Zbieramy wszystkie trzy wyrazy ilorazu $Q(x) = 2x^2 - x - 2$ oraz końcową resztę $R = 3$'
-    why: 'Każde odjęcie odpowiadało wydzieleniu kolejnego składnika wielomianu $Q(x)$, a końcowa liczba $3$ nie zawiera już zmiennej $x$, więc kończymy dzielenie.'
-  - label: Krok 5 – Zapis równości dzielenia z resztą
-    eq: '2x^3 - 5x^2 + 7 = (x - 2)(2x^2 - x - 2) + 3'
-    note: 'Zatrzymaj się na chwilę i oblicz wartość $W(2)$: $2 \cdot 2^3 - 5 \cdot 2^2 + 7$ wynosi $16 - 20 + 7$, czyli dokładnie $3$ – tyle samo, ile wyniosła reszta $R$!'
-result: 'Ilorazem dzielenia jest wielomian $Q(x) = 2x^2 - x - 2$, a reszta wynosi $R = 3$.'
+  - eq: 'W(x) = 2x^3 - 5x^2 + 0x + 7'
+    op: 'Pierwszy wyraz ilorazu: $2x^3 : x = 2x^2$. Odejmujemy $2x^2(x - 2) = 2x^3 - 4x^2$'
+    why: 'Szukamy wyrazu, który pomnożony przez $x$ z dzielnika da dokładnie $2x^3$ – to $2x^2$. Iloczyn $2x^2(x - 2)$ ma ten sam wyraz najwyższego stopnia co dzielna, więc po odjęciu $x^3$ znika.'
+  - eq: '(2x^3 - 5x^2 + 0x + 7) - (2x^3 - 4x^2) = -x^2 + 0x + 7'
+    op: 'Drugi wyraz ilorazu: $-x^2 : x = -x$. Odejmujemy $(-x)(x - 2) = -x^2 + 2x$'
+    why: 'Odejmując nawias, zmieniamy znaki obu jego wyrazów: $0x - 2x = -2x$. Tu przydaje się wpisane $0x$ – jest od czego odjąć.'
+  - eq: '(-x^2 + 0x + 7) - (-x^2 + 2x) = -2x + 7'
+    op: 'Trzeci wyraz ilorazu: $-2x : x = -2$. Odejmujemy $(-2)(x - 2) = -2x + 4$'
+  - eq: '(-2x + 7) - (-2x + 4) = 3'
+    op: 'Zbieramy wyrazy ilorazu $2x^2$, $-x$, $-2$ i resztę $3$'
+    why: 'Zostało $3$ – wyrażenie stopnia $0$, niższego niż stopień dzielnika $x - 2$, więc dalej dzielić się nie da. Tak samo przy liczbach kończymy, gdy reszta jest mniejsza od dzielnika.'
+final: '2x^3 - 5x^2 + 7 = (x - 2)(2x^2 - x - 2) + 3'
+result: 'Iloraz to $Q(x) = 2x^2 - x - 2$, a reszta $R = 3$. Policz teraz $W(2) = 2 \cdot 2^3 - 5 \cdot 2^2 + 7 = 16 - 20 + 7 = 3$ – tyle samo, ile wyniosła reszta!'
 ```
 
 ### Schemat Hornera – błyskawiczna tabela dla dzielenia przez dwumian liniowy
@@ -172,22 +165,18 @@ Sprawdźmy ten związek ogólnym dowodem, który zajmuje zaledwie trzy wiersze.
 ```derivation
 title: Dowód twierdzenia o reszcie oraz twierdzenia Bézouta
 intro: 'Pokażemy, że dla każdego wielomianu $W(x)$ i każdej liczby rzeczywistej $a$ reszta z dzielenia przez $(x - a)$ jest równa wartości $W(a)$.'
+idea: 'Zapisujemy dzielenie z resztą tak jak przy liczbach ($17 = 5 \cdot 3 + 2$): $W(x) = (x - a) \cdot Q(x) + R$. Ta równość zachodzi dla każdego $x$, więc wstawiamy taki $x$, który wyzeruje czynnik $(x - a)$ – wtedy nieznany iloraz znika i zostaje sama reszta.'
 steps:
-  - label: Krok 1 – Zapis dzielenia z resztą
-    text: 'Każdy wielomian $W(x)$ można zapisać jako iloczyn dzielnika $(x - a)$ przez iloraz $Q(x)$ powiększony o stałą resztę $R \in \mathbb{R}$.'
-    eq: 'W(x) = (x - a) \cdot Q(x) + R'
-    op: 'Podstawiamy liczbę $x = a$ w miejsce zmiennej $x$ po obu stronach tożsamości'
-    why: 'Równość zachodzi dla każdej liczby rzeczywistej $x$, więc możemy wybrać dokładnie taką wartość zmiennej, która wyzeruje czynnik $(x - a)$ i usunie nieznany iloraz $Q(x)$.'
-  - label: Krok 2 – Podstawienie $x = a$
-    eq: 'W(a) = (a - a) \cdot Q(a) + R'
-    op: 'Wykorzystujemy fakt, że $a - a = 0$ oraz $0 \cdot Q(a) = 0$'
-    why: 'Niezależnie od tego, jak skomplikowany był wielomian ilorazu $Q(x)$, iloczyn $0 \cdot Q(a)$ zawsze znika.'
-  - label: Krok 3 – Twierdzenie o reszcie
-    eq: 'W(a) = R'
-    op: 'Analizujemy szczególny przypadek podzielności bez reszty, czyli warunek $R = 0$'
-    why: 'Wielomian $W(x)$ jest podzielny przez dwumian $(x - a)$ dokładnie wtedy, gdy reszta $R$ wynosi zero.'
-  - label: Krok 4 – Twierdzenie Bézouta
-    eq: 'R = 0 \iff W(a) = 0'
+  - eq: 'W(x) = (x - a) \cdot Q(x) + R'
+    op: 'Podstawiamy $x = a$ po obu stronach'
+    why: 'To tożsamość – prawdziwa dla każdej liczby $x$, więc także dla $x = a$. Reszta $R$ jest liczbą, bo musi mieć stopień niższy niż dzielnik $(x - a)$ stopnia $1$.'
+  - eq: 'W(a) = (a - a) \cdot Q(a) + R'
+    op: '$a - a = 0$, a $0 \cdot Q(a) = 0$'
+    why: 'Nie musimy znać ilorazu: jakakolwiek byłaby liczba $Q(a)$, pomnożona przez zero daje zero.'
+  - eq: 'W(a) = R'
+    op: 'Dzielenie bez reszty to $R = 0$'
+    why: 'Wielomian dzieli się przez $(x - a)$ dokładnie wtedy, gdy reszta jest zerem. Skoro $R = W(a)$, warunek $R = 0$ znaczy to samo co $W(a) = 0$ – że $a$ jest pierwiastkiem.'
+final: 'R = 0 \iff W(a) = 0'
 result: 'Reszta z dzielenia wielomianu $W(x)$ przez dwumian $(x - a)$ jest zawsze równa $W(a)$. W konsekwencji wielomian $W(x)$ jest podzielny przez $(x - a)$ wtedy i tylko wtedy, gdy liczba $a$ jest pierwiastkiem wielomianu $W(x)$.'
 ```
 
@@ -204,34 +193,24 @@ text: |
 Zauważ, jak ogromną oszczędność pracy dają oba twierdzenia: jeśli zadanie pyta wyłącznie o **resztę** z dzielenia albo o **wartość parametru**, w ogóle nie musisz wykonywać długiego dzielenia wielomianów!
 
 ```derivation
-title: Przykład 2 – Wyznaczanie parametru z twierdzenia o reszcie
-intro: 'Wyznaczymy wartość parametru $m$, dla której reszta z dzielenia wielomianu $W(x) = x^3 - 2x^2 + mx - 5$ przez dwumian $(x + 1)$ jest równa $4$.'
+title: 'Przykład 2: Parametr z twierdzenia o reszcie'
+intro: 'Wyznaczamy wartość parametru $m$, dla której reszta z dzielenia wielomianu $W(x) = x^3 - 2x^2 + mx - 5$ przez dwumian $(x + 1)$ jest równa $4$.'
+idea: 'Twierdzenie o reszcie: reszta z dzielenia przez $(x - a)$ to $W(a)$, bo w $W(x) = (x - a)Q(x) + R$ dla $x = a$ pierwszy składnik znika. Dzielnik $(x + 1)$ to $(x - (-1))$, więc $a = -1$, a warunek „reszta $4$” to równanie $W(-1) = 4$ – bez żadnego dzielenia.'
 steps:
-  - label: Krok 1 – Odczytanie liczby $a$ z dzielnika
-    text: 'Zapisujemy dzielnik $(x + 1)$ w postaci $(x - (-1))$, więc w twierdzeniu o reszcie przyjmujemy $a = -1$.'
-    eq: 'W(-1) = 4'
-    op: 'Podstawiamy $x = -1$ do wzoru wielomianu $W(x) = x^3 - 2x^2 + mx - 5$'
-    why: 'Zgodnie z twierdzeniem o reszcie wartość $W(-1)$ jest równa szukanej reszcie $4$, co natychmiast daje równanie z jedną niewiadomą $m$.'
-  - label: Krok 2 – Zapis równania z parametrem $m$
-    eq: '(-1)^3 - 2 \cdot (-1)^2 + m \cdot (-1) - 5 = 4'
-    op: 'Obliczamy potęgi liczby $(-1)$: $(-1)^3 = -1$ oraz $(-1)^2 = 1$'
-    why: 'Uważnie wyznaczamy znaki przy parzystej i nieparzystej potędze liczby ujemnej.'
-  - label: Krok 3 – Uproszczenie lewej strony
-    eq: '-1 - 2 - m - 5 = 4'
-    op: 'Dodajemy liczby po lewej stronie: $-1 - 2 - 5 = -8$'
-    why: 'Redukujemy wyrazy liczbowe, aby wyznaczyć parametr $m$.'
-  - label: Krok 4 – Równanie liniowe względem $m$
-    eq: '-m - 8 = 4'
-    op: 'Dodajemy $8$ do obu stron równania'
-    why: 'Przenosimy wyraz liczbowy $-8$ na prawą stronę, aby wyizolować wyraz $-m$ z niewiadomym parametrem.'
-  - label: Krok 5 – Wyznaczenie $-m$
-    eq: '-m = 12'
-    op: 'Mnożymy obie strony równania przez $(-1)$'
-    why: 'Zmieniamy znak po obu stronach równania, aby wyznaczyć dokładną wartość parametru $m$.'
-  - label: Krok 6 – Wartość parametru
-    eq: 'm = -12'
-    note: 'Sprawdzenie dla $m = -12$: $W(-1) = -1 - 2 + (-12)\cdot(-1) - 5$, czyli $-3 + 12 - 5 = 4$.'
-result: 'Reszta z dzielenia wielomianu $W(x)$ przez dwumian $(x + 1)$ wynosi $4$ wyłącznie dla parametru $m = -12$.'
+  - eq: 'W(-1) = 4'
+    op: 'Podstawiamy $x = -1$ do wzoru $W(x)$'
+  - eq: '(-1)^3 - 2 \cdot (-1)^2 + m \cdot (-1) - 5 = 4'
+    op: 'Liczymy potęgi: $(-1)^3 = -1$, $(-1)^2 = 1$'
+    why: 'Minus jeden do potęgi nieparzystej daje $-1$, do parzystej – $1$: minusy łączą się w pary, a każda para daje plus.'
+  - eq: '-1 - 2 - m - 5 = 4'
+    op: 'Łączymy liczby: $-1 - 2 - 5 = -8$'
+  - eq: '-m - 8 = 4'
+    op: 'Dodajemy $8$ do obu stron'
+  - eq: '-m = 12'
+    op: 'Mnożymy obie strony przez $-1$'
+    why: '$-m$ to liczba przeciwna do $m$. Zmiana znaku po obu stronach zachowuje równość: skoro przeciwna do $m$ to $12$, samo $m$ to $-12$.'
+final: 'm = -12'
+result: 'Sprawdzenie: dla $m = -12$ mamy $W(-1) = -1 - 2 + (-12) \cdot (-1) - 5 = -3 + 12 - 5 = 4$. Reszta z dzielenia przez $(x + 1)$ wynosi $4$ wyłącznie dla $m = -12$.'
 ```
 
 ## Skąd wziąć pierwszy pierwiastek? Pierwiastki całkowite wielomianu
@@ -320,28 +299,22 @@ parts:
 Połączmy teraz wszystkie trzy narzędzia z dzisiejszej lekcji w jednym pełnym przykładzie rozkładu wielomianu trzeciego stopnia.
 
 ```derivation
-title: Przykład 3 – Wyznaczenie pierwiastków całkowitych i rozkład wielomianu
-intro: 'Wyznaczymy wszystkie pierwiastki wielomianu $W(x) = x^3 - 2x^2 - 5x + 6$ oraz zapiszemy ten wielomian w postaci iloczynowej.'
+title: 'Przykład 3: Pierwiastki całkowite i rozkład'
+task: 'W(x) = x^3 - 2x^2 - 5x + 6'
+idea: 'Pierwiastek całkowity musi dzielić wyraz wolny: z $W(c) = 0$ wynika $c(c^2 - 2c - 5) = -6$, a w nawiasie stoi liczba całkowita. Sprawdzamy więc tylko dzielniki liczby $6$. Gdy któryś zeruje wielomian, twierdzenie Bézouta pozwala podzielić przez $(x - c)$ i obniżyć stopień do trójmianu kwadratowego.'
 steps:
-  - label: Krok 1 – Lista kandydatów na pierwiastki całkowite
-    text: 'Wszystkie współczynniki wielomianu $W(x)$ są całkowite, a wyraz wolny wynosi $a_0 = 6$. Wypisujemy wszystkie całkowite dzielniki liczby $6$.'
+  - text: 'Współczynniki są całkowite, wyraz wolny to $6$. Kandydaci na pierwiastki całkowite to jego dzielniki:'
     eq: 'c \in \{-6, -3, -2, -1, 1, 2, 3, 6\}'
-    op: 'Zaczynamy sprawdzanie od najprostszych kandydatów: najpierw obliczamy $W(1)$'
-    why: 'Testowanie od liczb $1$ oraz $-1$ jest najszybsze, ponieważ pierwsze i wyższe potęgi jedynki liczy się w pamięci.'
-  - label: Krok 2 – Znalezienie pierwszego pierwiastka
-    text: 'Podstawiamy $x = 1$: suma $1^3 - 2 \cdot 1^2 - 5 \cdot 1 + 6$ daje $1 - 2 - 5 + 6$, czyli zero.'
-    eq: 'W(1) = 0'
-    op: 'Na mocy twierdzenia Bézouta dzielimy wielomian $W(x)$ przez dwumian $(x - 1)$'
-    why: 'Skoro $W(1) = 0$, to wielomian $W(x)$ dzieli się przez $(x - 1)$ bez reszty, a iloraz $Q(x)$ będzie już trójmianem kwadratowym.'
-  - label: Krok 3 – Rozkład po podzieleniu przez $(x - 1)$
-    text: 'Ze schematu Hornera dla $a = 1$ oraz współczynników $1, -2, -5, 6$ otrzymujemy kolejne współczynniki ilorazu: $1$, $1 \cdot 1 - 2 = -1$, $1 \cdot (-1) - 5 = -6$ oraz resztę $1 \cdot (-6) + 6 = 0$.'
-    eq: 'W(x) = (x - 1)(x^2 - x - 6)'
-    op: 'Rozkładamy trójmian kwadratowy $x^2 - x - 6$ na czynniki liniowe'
-    why: 'Dla równania $x^2 - x - 6 = 0$ wyróżnik wynosi $\Delta = (-1)^2 - 4 \cdot 1 \cdot (-6) = 25$, skąd $\sqrt{\Delta} = 5$. Ze wzorów na pierwiastki otrzymujemy $x_2 = \frac{1 - 5}{2} = -2$ oraz $x_3 = \frac{1 + 5}{2} = 3$.'
-  - label: Krok 4 – Pełna postać iloczynowa
-    eq: 'W(x) = (x - 1)(x + 2)(x - 3)'
-    note: 'Zauważ, że wszystkie trzy pierwiastki ($-2$, $1$, $3$) należą do wypisanej w kroku 1 listy dzielników liczby $6$.'
-result: 'Pierwiastkami całkowitymi wielomianu $W(x)$ są liczby $-2$, $1$ oraz $3$, a jego postać iloczynowa to $W(x) = (x - 1)(x + 2)(x - 3)$.'
+    op: 'Sprawdzamy najprostszego kandydata, $c = 1$'
+    why: 'Każda potęga jedynki to $1$, więc $W(1)$ to po prostu suma współczynników.'
+  - eq: 'W(1) = 1 - 2 - 5 + 6 = 0'
+    op: 'Dzielimy $W(x)$ przez $(x - 1)$ schematem Hornera'
+    why: 'Twierdzenie Bézouta: skoro $W(1) = 0$, to $(x - 1)$ dzieli $W(x)$ bez reszty. Schemat Hornera dla $a = 1$ i współczynników $1, -2, -5, 6$ daje $1$, $1 \cdot 1 - 2 = -1$, $1 \cdot (-1) - 5 = -6$ i resztę $1 \cdot (-6) + 6 = 0$.'
+  - eq: 'W(x) = (x - 1)(x^2 - x - 6)'
+    op: 'Rozkładamy trójmian $x^2 - x - 6$ na czynniki'
+    why: '$\Delta = (-1)^2 - 4 \cdot 1 \cdot (-6) = 25$, $\sqrt{\Delta} = 5$, więc pierwiastki to $\frac{1 - 5}{2} = -2$ i $\frac{1 + 5}{2} = 3$. Trójmian $ax^2 + bx + c$ o pierwiastkach $x_1$, $x_2$ to $a(x - x_1)(x - x_2)$, a tu $a = 1$.'
+final: 'W(x) = (x - 1)(x + 2)(x - 3)'
+result: 'Pierwiastkami wielomianu są liczby $-2$, $1$ oraz $3$ – wszystkie trzy są na liście dzielników liczby $6$.'
 ```
 
 ```steps
@@ -368,107 +341,95 @@ done: Strategia opanowana!
 title: Zadanie 1 – Dzielenie wielomianu z brakującą potęgą i sprawdzenie reszty
 prompt: 'Podziel wielomian $W(x) = 3x^3 - 4x + 5$ przez dwumian $(x + 2)$, zapisz równość $W(x) = (x + 2)Q(x) + R$, a następnie sprawdź otrzymaną resztę za pomocą twierdzenia o reszcie.'
 hint: 'Wpisz brakujący wyraz $0x^2$ do dzielnej i pamiętaj, że w dwumianie $(x + 2)$ liczba $a$ wynosi $-2$.'
-steps:
-  - label: Krok 1 – Uzupełnienie brakującej potęgi w dzielnej
-    eq: 'W(x) = 3x^3 + 0x^2 - 4x + 5'
-    op: 'Dzielimy $3x^3$ przez $x$ (pierwszy wyraz ilorazu to $3x^2$) i odejmujemy $3x^2(x + 2) = 3x^3 + 6x^2$'
-    why: 'Eliminujemy składnik trzeciego stopnia $3x^3$. Uzupełnienie wyrazu $0x^2$ pozwala bezpiecznie obliczyć różnicę $0x^2 - 6x^2 = -6x^2$.'
-  - label: Krok 2 – Pierwsza reszta cząstkowa
-    eq: '(3x^3 + 0x^2 - 4x + 5) - (3x^3 + 6x^2) = -6x^2 - 4x + 5'
-    op: 'Dzielimy $-6x^2$ przez $x$ (drugi wyraz ilorazu to $-6x$) i odejmujemy $(-6x)(x + 2) = -6x^2 - 12x$'
-    why: 'Kasujemy składnik drugiego stopnia. Zwracamy uwagę na znaki przy odejmowaniu: $-4x - (-12x) = 8x$.'
-  - label: Krok 3 – Druga reszta cząstkowa
-    eq: '(-6x^2 - 4x + 5) - (-6x^2 - 12x) = 8x + 5'
-    op: 'Dzielimy $8x$ przez $x$ (trzeci wyraz ilorazu to $8$) i odejmujemy $8(x + 2) = 8x + 16$'
-    why: 'Usuwamy składnik liniowy i wyznaczamy stałą resztę $5 - 16 = -11$.'
-  - label: Krok 4 – Zapis dzielenia z resztą
-    eq: '3x^3 - 4x + 5 = (x + 2)(3x^2 - 6x + 8) - 11'
-    op: 'Sprawdzamy resztę $R = -11$ twierdzeniem o reszcie dla $a = -2$'
-    why: 'Skoro dzielnik to $x + 2 = x - (-2)$, wartość $W(-2)$ musi być równa otrzymanej reszcie.'
-  - label: Krok 5 – Podstawienie $x = -2$ do dzielnej
-    eq: 'W(-2) = 3 \cdot (-2)^3 - 4 \cdot (-2) + 5'
-    op: 'Obliczamy potęgę $(-2)^3 = -8$ oraz wykonujemy mnożenia $3 \cdot (-8)$ i $-4 \cdot (-2)$'
-    why: 'Zastępujemy iloczyny konkretnymi liczbami, uważając na znaki przy podnoszeniu do potęgi trzeciej i mnożeniu dwóch liczb ujemnych.'
-  - label: Krok 6 – Suma składników liczbowych
-    eq: 'W(-2) = -24 + 8 + 5'
-    op: 'Dodajemy liczby po prawej stronie'
-    why: 'Otrzymana liczba musi dokładnie pokryć się z resztą $R = -11$ wyznaczoną podczas dzielenia.'
-  - label: Krok 7 – Weryfikacja reszty
-    eq: 'W(-2) = -11'
-result: 'Iloraz wynosi $Q(x) = 3x^2 - 6x + 8$, reszta wynosi $R = -11$, a twierdzenie o reszcie potwierdza poprawność wyniku ($W(-2) = -11$).'
+idea: 'Dzielimy pisemnie, kasując kolejno najwyższe potęgi; brakujące $x^2$ wpisujemy jako $0x^2$. Dzielnik $(x + 2)$ to $(x - (-2))$, więc w twierdzeniu o reszcie $a = -2$: reszta musi być równa $W(-2)$.'
+parts:
+  - label: 'Dzielenie'
+    task: '(3x^3 - 4x + 5) : (x + 2)'
+    steps:
+      - eq: 'W(x) = 3x^3 + 0x^2 - 4x + 5'
+        op: 'Pierwszy wyraz ilorazu: $3x^3 : x = 3x^2$. Odejmujemy $3x^2(x + 2) = 3x^3 + 6x^2$'
+        why: 'Iloczyn ma ten sam wyraz $3x^3$ co dzielna, więc odjęcie go kasuje trzecią potęgę. Wpisane $0x^2$ pozwala bezpiecznie policzyć $0x^2 - 6x^2 = -6x^2$.'
+      - eq: '(3x^3 + 0x^2 - 4x + 5) - (3x^3 + 6x^2) = -6x^2 - 4x + 5'
+        op: 'Drugi wyraz ilorazu: $-6x^2 : x = -6x$. Odejmujemy $(-6x)(x + 2) = -6x^2 - 12x$'
+        why: 'Odejmując nawias, zmieniamy znaki obu wyrazów: $-4x - (-12x) = -4x + 12x = 8x$.'
+      - eq: '(-6x^2 - 4x + 5) - (-6x^2 - 12x) = 8x + 5'
+        op: 'Trzeci wyraz ilorazu: $8x : x = 8$. Odejmujemy $8(x + 2) = 8x + 16$'
+      - eq: '(8x + 5) - (8x + 16) = -11'
+        op: 'Zbieramy iloraz $3x^2 - 6x + 8$ i resztę $-11$'
+    final: '3x^3 - 4x + 5 = (x + 2)(3x^2 - 6x + 8) - 11'
+  - label: 'Sprawdzenie reszty'
+    task: 'W(-2)'
+    steps:
+      - eq: 'W(-2) = 3 \cdot (-2)^3 - 4 \cdot (-2) + 5'
+        op: 'Liczymy: $(-2)^3 = -8$, $3 \cdot (-8) = -24$, $-4 \cdot (-2) = 8$'
+        why: 'Nieparzysta potęga liczby ujemnej jest ujemna, a iloczyn dwóch liczb ujemnych – dodatni.'
+      - eq: 'W(-2) = -24 + 8 + 5'
+        op: 'Dodajemy'
+    final: 'W(-2) = -11'
+result: 'Iloraz to $Q(x) = 3x^2 - 6x + 8$, a reszta $R = -11$. Twierdzenie o reszcie potwierdza wynik: $W(-2) = -11 = R$.'
 ```
 
 ```reveal
 title: Zadanie 2 – Wyznaczanie dwóch parametrów z twierdzenia Bézouta i twierdzenia o reszcie
 prompt: 'Wielomian $W(x) = x^3 + px^2 + qx - 6$ jest podzielny przez dwumian $(x - 2)$, a przy dzieleniu przez dwumian $(x + 1)$ daje resztę równą $-12$. Wyznacz wartości parametrów $p$ i $q$.'
 hint: 'Zapisz oba warunki jako równania na wartości wielomianu: $W(2) = 0$ oraz $W(-1) = -12$, a następnie rozwiąż układ dwóch równań liniowych.'
+idea: 'Oba warunki zamieniamy na wartości wielomianu. Podzielność przez $(x - 2)$ to z twierdzenia Bézouta $W(2) = 0$, a reszta $-12$ z dzielenia przez $(x + 1) = (x - (-1))$ to z twierdzenia o reszcie $W(-1) = -12$. Dostajemy układ dwóch równań liniowych z $p$ i $q$.'
 steps:
-  - label: Krok 1 – Przełożenie warunków na wartości wielomianu
+  - label: 'Warunki'
     eq: 'W(2) = 0 \quad \text{oraz} \quad W(-1) = -12'
-    op: 'Podstawiamy $x = 2$ oraz $x = -1$ do wzoru wielomianu $W(x) = x^3 + px^2 + qx - 6$'
-    why: 'Twierdzenie Bézouta daje warunek $W(2) = 0$, a twierdzenie o reszcie dla dzielnika $x + 1 = x - (-1)$ daje warunek $W(-1) = -12$.'
-  - label: Krok 2 – Zapis układu równań z parametrami $p$ i $q$
-    eq: '\begin{cases} 2^3 + p \cdot 2^2 + q \cdot 2 - 6 = 0 \\ (-1)^3 + p \cdot (-1)^2 + q \cdot (-1) - 6 = -12 \end{cases}'
-    op: 'Obliczamy potęgi i redukujemy wyrazy liczbowe w obu równaniach'
-    why: 'W pierwszym równaniu otrzymujemy $8 + 4p + 2q - 6 = 0$, czyli $4p + 2q + 2 = 0$. W drugim równaniu mamy $-1 + p - q - 6 = -12$, czyli $p - q - 7 = -12$.'
-  - label: Krok 3 – Uporządkowanie obu równań
-    eq: '\begin{cases} 4p + 2q + 2 = 0 \\ p - q - 7 = -12 \end{cases}'
-    op: 'Dzielimy pierwsze równanie przez $2$ i przenosimy wyrazy wolne na prawe strony obu równań'
-    why: 'Po podzieleniu pierwszego równania przez $2$ otrzymujemy $2p + q + 1 = 0$, czyli $2p + q = -1$. W drugim równaniu po dodaniu $7$ do obu stron mamy $p - q = -5$.'
-  - label: Krok 4 – Uproszczony układ równań
+    op: 'Podstawiamy $x = 2$ i $x = -1$ do wzoru $W(x) = x^3 + px^2 + qx - 6$'
+  - eq: '\begin{cases} 2^3 + p \cdot 2^2 + q \cdot 2 - 6 = 0 \\ (-1)^3 + p \cdot (-1)^2 + q \cdot (-1) - 6 = -12 \end{cases}'
+    op: 'Liczymy potęgi i iloczyny'
+    why: '$2^3 = 8$ i $2^2 = 4$, a $(-1)^3 = -1$ i $(-1)^2 = 1$ – nieparzysta potęga minus jedynki zostawia minus, parzysta go usuwa.'
+  - eq: '\begin{cases} 8 + 4p + 2q - 6 = 0 \\ -1 + p - q - 6 = -12 \end{cases}'
+    op: 'Łączymy liczby: $8 - 6 = 2$ oraz $-1 - 6 = -7$'
+  - eq: '\begin{cases} 4p + 2q + 2 = 0 \\ p - q - 7 = -12 \end{cases}'
+    op: 'Pierwsze równanie dzielimy przez $2$, do drugiego dodajemy $7$'
+    why: 'Podzielenie obu stron przez tę samą liczbę i dodanie tej samej liczby do obu stron nie zmienia rozwiązań – jak na wadze.'
+  - eq: '\begin{cases} 2p + q + 1 = 0 \\ p - q = -5 \end{cases}'
+    op: 'W pierwszym równaniu odejmujemy $1$ od obu stron'
+  - label: 'Rozwiązanie układu'
     eq: '\begin{cases} 2p + q = -1 \\ p - q = -5 \end{cases}'
-    op: 'Dodajemy oba równania stronami'
-    why: 'Współczynniki przy parametrze $q$ wynoszą $+1$ oraz $-1$, więc dodanie równań stronami natychmiast eliminuje zmienną $q$.'
-  - label: Krok 5 – Równanie z jedną niewiadomą $p$
-    eq: '3p = -6'
-    op: 'Dzielimy obie strony równania przez $3$'
-    why: 'Wyznaczamy dokładną wartość pierwszego parametru $p$.'
-  - label: Krok 6 – Wartość parametru $p$
-    eq: 'p = -2'
-    op: 'Podstawiamy $p = -2$ do drugiego równania $p - q = -5$'
-    why: 'Mając znaną wartość parametru $p$, zamieniamy drugie równanie na równanie z jedną niewiadomą $q$.'
-  - label: Krok 7 – Równanie dla parametru $q$
-    eq: '-2 - q = -5'
-    op: 'Dodajemy $2$ do obu stron, a następnie mnożymy obie strony przez $(-1)$'
-    why: 'Otrzymujemy najpierw $-q = -3$, skąd po zmianie znaków po obu stronach wynika wartość $q$.'
-  - label: Krok 8 – Wartość parametru $q$
-    eq: 'q = 3'
-    note: 'Sprawdzenie dla $W(x) = x^3 - 2x^2 + 3x - 6$: suma $8 - 8 + 6 - 6$ daje $W(2) = 0$, a suma $-1 - 2 - 3 - 6$ daje $W(-1) = -12$.'
-result: 'Szukane wartości parametrów to $p = -2$ oraz $q = 3$.'
+    op: 'Dodajemy równania stronami'
+    why: 'Przy $q$ stoją $+1$ i $-1$, więc po dodaniu $q$ znika. Dodajemy równe do równych, więc wynik też jest równością: $(2p + q) + (p - q) = -1 + (-5)$.'
+  - eq: '3p = -6'
+    op: 'Dzielimy obie strony przez $3$'
+  - eq: 'p = -2'
+    op: 'Podstawiamy $p = -2$ do równania $p - q = -5$'
+    why: 'Znając $p$, dostajemy równanie z jedną niewiadomą $q$.'
+  - eq: '-2 - q = -5'
+    op: 'Dodajemy $2$ do obu stron'
+  - eq: '-q = -3'
+    op: 'Mnożymy obie strony przez $-1$'
+final: 'p = -2, \quad q = 3'
+result: 'Sprawdzenie dla $W(x) = x^3 - 2x^2 + 3x - 6$: $W(2) = 8 - 8 + 6 - 6 = 0$ oraz $W(-1) = -1 - 2 - 3 - 6 = -12$.'
 ```
 
 ```reveal
 title: Zadanie 3 – Wszystkie pierwiastki całkowite i pełny rozkład wielomianu
 prompt: 'Wyznacz wszystkie pierwiastki całkowite wielomianu $W(x) = 2x^3 - 3x^2 - 8x - 3$, a następnie rozłóż wielomian $W(x)$ na czynniki liniowe.'
 hint: 'Sprawdź dzielniki wyrazu wolnego $-3$. Po znalezieniu jednego pierwiastka podziel wielomian przez odpowiedni dwumian liniowy i rozwiąż powstałe równanie kwadratowe.'
+idea: 'Pierwiastek całkowity musi dzielić wyraz wolny $-3$, więc kandydatami są $\pm 1$ i $\pm 3$. Po znalezieniu jednego pierwiastka $c$ dzielimy przez $(x - c)$ (twierdzenie Bézouta) i rozkładamy otrzymany trójmian. Przy $x^3$ stoi $2$, więc trójmian może mieć też pierwiastek ułamkowy – a taki nie jest całkowity.'
 steps:
-  - label: Krok 1 – Wypisanie kandydatów na pierwiastki całkowite
-    text: 'Wyraz wolny wielomianu o współczynnikach całkowitych wynosi $a_0 = -3$. Kandydatami na pierwiastki całkowite są dzielniki liczby $-3$.'
+  - text: 'Kandydaci – dzielniki wyrazu wolnego $-3$:'
     eq: 'c \in \{-3, -1, 1, 3\}'
-    op: 'Sprawdzamy po kolei wartości $W(1)$ oraz $W(-1)$'
-    why: 'Dla $x = 1$ wartość $W(1)$ wynosi $2 - 3 - 8 - 3$, czyli $-12$, więc liczba $1$ nie jest pierwiastkiem. Sprawdzamy kolejnego kandydata $c = -1$.'
-  - label: Krok 2 – Znalezienie pierwiastka całkowitego $c = -1$
-    text: 'Podstawiamy $x = -1$ do wzoru wielomianu: wyrażenie $2 \cdot (-1)^3 - 3 \cdot (-1)^2 - 8 \cdot (-1) - 3$ daje sumę $-2 - 3 + 8 - 3$, czyli dokładnie $0$.'
-    eq: 'W(-1) = 0'
-    op: 'Na mocy twierdzenia Bézouta dzielimy wielomian $W(x)$ przez dwumian $(x + 1)$'
-    why: 'Liczba $-1$ jest pierwiastkiem wielomianu $W(x)$, więc wielomian dzieli się przez $x - (-1) = x + 1$ bez reszty. Schemat Hornera dla $a = -1$ i współczynników $2, -3, -8, -3$ daje liczby $2, -5, -3$ oraz resztę $0$.'
-  - label: Krok 3 – Postać po podzieleniu przez $(x + 1)$
-    eq: 'W(x) = (x + 1)(2x^2 - 5x - 3)'
-    op: 'Wyznaczamy pierwiastki trójmianu kwadratowego $2x^2 - 5x - 3$'
-    why: 'Dla trójmianu $2x^2 - 5x - 3$ wyróżnik wynosi $\Delta = (-5)^2 - 4 \cdot 2 \cdot (-3) = 25 + 24 = 49$, skąd $\sqrt{\Delta} = 7$.'
-  - label: Krok 4 – Pierwiastki czynnika kwadratowego
-    text: 'Ze wzorów na pierwiastki trójmianu kwadratowego obliczamy $\frac{5 - 7}{4}$ oraz $\frac{5 + 7}{4}$.'
-    eq: 'x_2 = -\frac{1}{2}, \qquad x_3 = 3'
-    op: 'Zapisujemy czynnik kwadratowy w postaci iloczynowej $2\left(x + \frac{1}{2}\right)(x - 3)$'
-    why: 'Pamiętamy o przepisaniu pierwszego czynnika $(x + 1)$ oraz współczynnika wiodącego $2$ stojącego przy $x^2$.'
-  - label: Krok 5 – Wstępna postać iloczynowa wielomianu
-    eq: 'W(x) = (x + 1) \cdot 2\left(x + \frac{1}{2}\right)(x - 3)'
-    op: 'Włączamy czynnik $2$ do nawiasu z ułamkiem $\left(x + \frac{1}{2}\right)$'
-    why: 'Wymnożenie $2\left(x + \frac{1}{2}\right) = 2x + 1$ usuwa ułamek i daje czytelny rozkład o współczynnikach całkowitych.'
-  - label: Krok 6 – Pełny rozkład na czynniki liniowe
-    eq: 'W(x) = (x + 1)(2x + 1)(x - 3)'
-    note: 'Spośród trzech pierwiastków rzeczywistych ($-1$, $-\frac{1}{2}$, $3$) pierwiastkami **całkowitymi** są wyłącznie liczby $-1$ oraz $3$.'
-result: 'Pierwiastkami całkowitymi wielomianu $W(x)$ są liczby $-1$ oraz $3$, a jego rozkład na czynniki liniowe ma postać $W(x) = (x + 1)(2x + 1)(x - 3)$.'
+    op: 'Sprawdzamy $c = 1$'
+  - eq: 'W(1) = 2 - 3 - 8 - 3 = -12'
+    op: 'To nie zero – sprawdzamy $c = -1$'
+  - eq: 'W(-1) = 2 \cdot (-1)^3 - 3 \cdot (-1)^2 - 8 \cdot (-1) - 3 = -2 - 3 + 8 - 3 = 0'
+    op: 'Dzielimy $W(x)$ przez $(x + 1)$ schematem Hornera'
+    why: 'Twierdzenie Bézouta: $W(-1) = 0$, więc $x - (-1) = x + 1$ dzieli $W(x)$ bez reszty. Schemat Hornera dla $a = -1$ i współczynników $2, -3, -8, -3$ daje $2$, $-1 \cdot 2 - 3 = -5$, $-1 \cdot (-5) - 8 = -3$ i resztę $-1 \cdot (-3) - 3 = 0$.'
+  - eq: 'W(x) = (x + 1)(2x^2 - 5x - 3)'
+    op: 'Szukamy pierwiastków trójmianu $2x^2 - 5x - 3$'
+    why: '$\Delta = (-5)^2 - 4 \cdot 2 \cdot (-3) = 25 + 24 = 49$, $\sqrt{\Delta} = 7$, więc pierwiastki to $\frac{5 - 7}{4}$ i $\frac{5 + 7}{4}$.'
+  - eq: 'x_2 = -\frac{1}{2}, \qquad x_3 = 3'
+    op: 'Trójmian zapisujemy w postaci iloczynowej'
+    why: 'Trójmian o pierwiastkach $x_2$, $x_3$ to $a(x - x_2)(x - x_3)$, gdzie $a = 2$ to współczynnik przy $x^2$ – bez tej dwójki iloczyn miałby przy $x^2$ jedynkę.'
+  - eq: 'W(x) = (x + 1) \cdot 2\left(x + \frac{1}{2}\right)(x - 3)'
+    op: 'Włączamy $2$ do nawiasu z ułamkiem'
+    why: 'Z rozdzielności mnożenia $2\left(x + \frac{1}{2}\right) = 2x + 1$ – ułamek znika.'
+final: 'W(x) = (x + 1)(2x + 1)(x - 3)'
+result: 'Pierwiastkami wielomianu są $-1$, $-\frac{1}{2}$ i $3$, ale **całkowite** są tylko liczby $-1$ oraz $3$.'
 ```
 
 ## Sprawdź się

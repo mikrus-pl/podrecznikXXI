@@ -191,20 +191,28 @@ prompt: |
 
   Sprawdź, czy należą do niego liczby $-3$, $0$, $4$ oraz $7$.
 hint: 'Znak $\cup$ oznacza „albo” (wystarczy należeć do jednego z dwóch przedziałów). Zwróć uwagę na rodzaj nawiasów przy $0$, $4$ i $7$.'
-steps:
-  - label: 'Krok 1 – Tłumaczenie zapisu na język polski'
-    eq: 'x < 0 \quad \text{lub} \quad 4 \le x \le 7'
-    note: 'Zapis oznacza: „liczba $x$ jest ostro mniejsza od zera **albo** leży między $4$ a $7$ włącznie z obiema granicami”.'
-    op: 'Sprawdzamy po kolei liczby $-3$, $0$, $4$ oraz $7$'
-    why: 'Znak sumy zbiorów $\cup$ oznacza „albo” – wystarczy, że liczba spełnia jeden z dwóch warunków.'
-  - label: 'Krok 2 – Sprawdzenie $-3$ oraz $0$'
-    eq: '-3 \in (-\infty; 0), \qquad 0 \notin (-\infty; 0)'
-    note: 'Liczba $-3$ **należy** (jest mniejsza od $0$), natomiast $0$ **nie należy**, bo przy zerze stoi nawias okrągły.'
-    op: 'Sprawdzamy krańce przedziału domkniętego $\langle 4; 7\rangle$'
-    why: 'Nawiasy ostre $\langle$ i $\rangle$ oznaczają, że obie granice należą do przedziału.'
-  - label: 'Krok 3 – Sprawdzenie $4$ oraz $7$'
-    eq: '4 \in \langle 4; 7\rangle, \qquad 7 \in \langle 4; 7\rangle'
-    note: 'Zarówno $4$, jak i $7$ **należą** do zbioru, ponieważ przy obu liczbach stoją nawiasy ostre.'
+idea: 'Znak $\cup$ (suma zbiorów) czytamy „albo”: liczba należy do zbioru, jeśli leży w **którymkolwiek** z dwóch przedziałów. Nawias okrągły przy liczbie ją wyklucza, nawias ostry – włącza.'
+parts:
+  - label: 'a) tłumaczenie'
+    task: 'x \in (-\infty; 0) \cup \langle 4; 7\rangle'
+    steps:
+      - eq: 'x \in (-\infty; 0) \cup \langle 4; 7\rangle'
+        op: 'Każdy przedział zapisujemy nierównością'
+        why: '$(-\infty; 0)$ to wszystkie liczby na lewo od zera, a okrągły nawias wyklucza samo zero – stąd $x < 0$. Przedział $\langle 4; 7\rangle$ ma ostre nawiasy z obu stron, więc obie granice wchodzą: $4 \le x \le 7$.'
+        note: 'Po polsku: „liczba $x$ jest ostro mniejsza od zera **albo** leży między $4$ a $7$, razem z obiema granicami”.'
+    final: 'x < 0 \quad \text{lub} \quad 4 \le x \le 7'
+  - label: 'b) liczby $-3$ i $0$'
+    steps:
+      - eq: '-3 < 0, \qquad 0 \nless 0'
+        op: 'Odczytujemy, czy należą do $(-\infty; 0)$'
+        why: '$-3$ leży na lewo od zera, więc spełnia warunek $x < 0$. Zero nie jest mniejsze od samego siebie – dlatego przy zerze stoi nawias okrągły. Do drugiego przedziału zero też nie trafia, bo $0 < 4$.'
+    final: '-3 \in (-\infty; 0), \qquad 0 \notin (-\infty; 0)'
+  - label: 'c) liczby $4$ i $7$'
+    steps:
+      - eq: '4 \le 4 \le 7, \qquad 4 \le 7 \le 7'
+        op: 'Odczytujemy, czy należą do $\langle 4; 7\rangle$'
+        why: 'Znak $\le$ znaczy „mniejsze **lub równe**” – równość też się liczy. Właśnie to mówią nawiasy ostre: granice $4$ i $7$ należą do przedziału.'
+    final: '4 \in \langle 4; 7\rangle, \qquad 7 \in \langle 4; 7\rangle'
 result: 'Do podanego zbioru należą liczby $-3$, $4$ oraz $7$, natomiast liczba $0$ do niego nie należy.'
 ```
 

@@ -87,16 +87,17 @@ text: '**Opór elektryczny** odbiornika definiujemy jako iloraz napięcia na jeg
 Zobacz, jak prosto działa to w praktyce:
 
 ```derivation
-title: 'Przykład – Obliczenie oporu świecącej żaróweczki'
-intro: 'Żaróweczka zasilana z baterii o napięciu $U = 4{,}5\ \text{V}$ pobiera prąd o natężeniu $I = 0{,}3\ \text{A}$.'
+title: 'Przykład – opór świecącej żaróweczki'
+intro: 'Dane: żaróweczka zasilana z baterii o napięciu $U = 4{,}5\ \text{V}$ pobiera prąd o natężeniu $I = 0{,}3\ \text{A}$. Szukane: opór elektryczny $R$.'
+idea: 'Opór mówi, jak bardzo odbiornik utrudnia przepływ prądu: ile woltów napięcia trzeba na każdy amper płynącego prądu. Dlatego liczymy go jako iloraz napięcia i natężenia.'
+task: 'R = \frac{U}{I}'
 steps:
-  - eq: 'R = \frac{U}{I}'
-    op: 'Podstawiamy napięcie $U$ i natężenie prądu $I$ z jednostkami'
-    why: 'Opór elektryczny $R$ (od ang. *resistance*) definiujemy jako iloraz napięcia $U$ na zaciskach odbiornika i natężenia płynącego przez niego prądu $I$ (od ang. *intensity*).'
   - eq: 'R = \frac{4{,}5\ \text{V}}{0{,}3\ \text{A}}'
-    op: 'Wykonujemy dzielenie'
-    why: 'Przesuwając przecinek w liczniku i mianowniku o jedno miejsce, dostajemy prosty rachunek $45 : 3 = 15$. Jednostka $\frac{\text{V}}{\text{A}}$ to om ($\Omega$).'
-  - eq: 'R = 15\ \Omega'
+    op: 'Mnożymy licznik i mianownik przez $10$'
+    why: 'Ułamek się nie zmienia, gdy licznik i mianownik pomnożymy przez tę samą liczbę – a dzielić przez liczbę całkowitą jest łatwiej. Wolt na amper to om: $1\ \Omega = 1\ \frac{\text{V}}{\text{A}}$.'
+  - eq: 'R = \frac{45}{3}\ \Omega'
+    op: 'Dzielimy'
+final: 'R = 15\ \Omega'
 result: 'Opór elektryczny tej żaróweczki podczas świecenia wynosi $15\ \Omega$.'
 ```
 
@@ -347,28 +348,31 @@ pairs:
 title: 'Zadanie 1: Dwie żarówki w połączeniu równoległym'
 prompt: 'Do akumulatora o napięciu $12\ \text{V}$ podłączono równolegle dwie różne żarówki. Przez pierwszą płynie prąd o natężeniu $I_1 = 0{,}5\ \text{A}$, a przez drugą $I_2 = 1{,}5\ \text{A}$. Oblicz natężenie prądu wypływającego z akumulatora oraz opór elektryczny każdej z żarówek podczas świecenia.'
 hint: 'W połączeniu równoległym napięcie na każdej gałęzi wynosi $12\ \text{V}$, a prądy w gałęziach sumują się.'
-steps:
-  - label: 'Krok 1 – Natężenie prądu wypływającego z akumulatora'
-    eq: 'I = I_1 + I_2'
-    op: 'Dodajemy natężenia prądu w obu gałęziach'
-    why: 'W połączeniu równoległym prąd wypływający ze źródła rozdziela się w węźle na niezależne gałęzie, więc całkowite natężenie $I$ (od ang. *intensity*) jest ich sumą.'
-  - eq: 'I = 0{,}5\ \text{A} + 1{,}5\ \text{A} = 2{,}0\ \text{A}'
-    op: 'Obliczamy opór pierwszej żarówki ze wzoru $R_1 = \frac{U}{I_1}$'
-    why: 'Każda gałąź równoległa jest podłączona bezpośrednio do akumulatora, więc na obu żarówkach panuje pełne napięcie $U = 12\ \text{V}$. Opór $R$ (od ang. *resistance*) to iloraz napięcia i natężenia.'
-  - label: 'Krok 2 – Opór pierwszej żarówki'
-    eq: 'R_1 = \frac{12\ \text{V}}{0{,}5\ \text{A}}'
-    op: 'Wykonujemy dzielenie'
-    why: 'Dzielenie przez $0{,}5$ daje taki sam wynik jak mnożenie przez $2$, a jednostka $\frac{\text{V}}{\text{A}}$ to om ($\Omega$).'
-  - eq: 'R_1 = 24\ \Omega'
-    op: 'Obliczamy opór drugiej żarówki ze wzoru $R_2 = \frac{U}{I_2}$'
-    why: 'Na drugiej gałęzi również panuje napięcie $U = 12\ \text{V}$, lecz płynie trzykrotnie większy prąd $I_2 = 1{,}5\ \text{A}$, więc jej opór musi być trzykrotnie mniejszy.'
-  - label: 'Krok 3 – Opór drugiej żarówki'
-    eq: 'R_2 = \frac{12\ \text{V}}{1{,}5\ \text{A}}'
-    op: 'Wykonujemy dzielenie'
-    why: 'Liczba $1{,}5$ mieści się w $12$ dokładnie $8$ razy.'
-  - eq: 'R_2 = 8\ \Omega'
-    note: 'Dla sprawdzenia opór zastępczy całego układu to $R_z = \frac{12\ \text{V}}{2{,}0\ \text{A}}$, czyli $6\ \Omega$ – mniej niż opór każdej z żarówek z osobna!'
-result: 'Z akumulatora wypływa prąd $I = 2{,}0\ \text{A}$, a opory żarówek wynoszą $R_1 = 24\ \Omega$ oraz $R_2 = 8\ \Omega$ (przez żarówkę o mniejszym oporze płynie większy prąd).'
+intro: 'Dane: $U = 12\ \text{V}$, połączenie równoległe, $I_1 = 0{,}5\ \text{A}$, $I_2 = 1{,}5\ \text{A}$. Szukane: prąd z akumulatora $I$ oraz opory $R_1$ i $R_2$.'
+idea: 'W połączeniu równoległym każda żarówka jest podłączona wprost do akumulatora, więc na każdej jest pełne napięcie $12\ \text{V}$. Prąd z akumulatora rozdziela się w węźle na dwie gałęzie jak woda w rozwidleniu rury – nic nie ginie, więc prądy gałęzi się sumują.'
+parts:
+  - label: 'Prąd wypływający z akumulatora'
+    task: 'I = I_1 + I_2'
+    steps:
+      - eq: 'I = 0{,}5\ \text{A} + 1{,}5\ \text{A}'
+        op: 'Dodajemy'
+        why: 'Ładunek nie gromadzi się w węźle ani z niego nie znika: ile wpływa z akumulatora, tyle wypływa obiema gałęziami razem.'
+    final: 'I = 2{,}0\ \text{A}'
+  - label: 'Opór pierwszej żarówki'
+    task: 'R_1 = \frac{U}{I_1}'
+    steps:
+      - eq: 'R_1 = \frac{12\ \text{V}}{0{,}5\ \text{A}}'
+        op: 'Dzielimy'
+        why: 'Dzielenie przez $0{,}5$ to pytanie, ile połówek mieści się w $12$ – dwa razy więcej niż całości, czyli $12 \cdot 2 = 24$. Wolt na amper to om.'
+    final: 'R_1 = 24\ \Omega'
+  - label: 'Opór drugiej żarówki'
+    task: 'R_2 = \frac{U}{I_2}'
+    steps:
+      - eq: 'R_2 = \frac{12\ \text{V}}{1{,}5\ \text{A}}'
+        op: 'Dzielimy'
+        why: 'Napięcie jest takie samo jak na pierwszej żarówce, a prąd trzy razy większy – więc opór musi być trzy razy mniejszy: $24\ \Omega : 3 = 8\ \Omega$. Sprawdzenie: $1{,}5 \cdot 8 = 12$.'
+    final: 'R_2 = 8\ \Omega'
+result: 'Z akumulatora wypływa prąd $I = 2{,}0\ \text{A}$, a opory żarówek wynoszą $R_1 = 24\ \Omega$ oraz $R_2 = 8\ \Omega$ (przez żarówkę o mniejszym oporze płynie większy prąd). Opór zastępczy całego układu to $R_z = \frac{12\ \text{V}}{2{,}0\ \text{A}} = 6\ \Omega$ – mniej niż opór każdej z żarówek z osobna!'
 ```
 
 ```reveal

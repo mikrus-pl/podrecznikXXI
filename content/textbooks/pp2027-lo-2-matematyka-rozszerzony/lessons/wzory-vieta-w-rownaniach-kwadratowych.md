@@ -61,32 +61,27 @@ tabs:
 Sprawdźmy, czy odkryta przed chwilą własność działa dla każdego równania kwadratowego $ax^2 + bx + c = 0$ ($a \neq 0$), także wtedy, gdy współczynnik $a$ przy $x^2$ jest różny od jedynki.
 
 ```derivation
-title: Wyprowadzenie wzorów Viète'a z postaci iloczynowej
-intro: 'Zakładamy, że równanie $ax^2 + bx + c = 0$ ($a \neq 0$) ma pierwiastki rzeczywiste $x_1$ oraz $x_2$ (czyli $\Delta \ge 0$; w przypadku $\Delta = 0$ oba pierwiastki są równe $x_0$).'
+title: Wyprowadzenie wzorów Viète'a
+intro: 'Założenie: równanie $ax^2 + bx + c = 0$ ($a \neq 0$) ma pierwiastki rzeczywiste $x_1$ oraz $x_2$ (czyli $\Delta \ge 0$; w przypadku $\Delta = 0$ oba pierwiastki są równe $x_0$).'
+task: 'x_1 + x_2 = -\frac{b}{a}, \qquad x_1 \cdot x_2 = \frac{c}{a}'
+idea: 'Skoro pierwiastki istnieją, ten sam trójmian da się zapisać na dwa sposoby: w postaci ogólnej $ax^2 + bx + c$ i w postaci iloczynowej $a(x - x_1)(x - x_2)$. Wymnażamy postać iloczynową i porównujemy ją z ogólną – dwa zapisy tego samego wielomianu muszą mieć te same współczynniki, a w jednym z nich stoją właśnie suma i iloczyn pierwiastków.'
 steps:
-  - label: Krok 1 – Zrównanie postaci ogólnej i iloczynowej
-    text: 'Ten sam trójmian kwadratowy zapisujemy na dwa sposoby – po lewej w postaci ogólnej, a po prawej w postaci iloczynowej.'
-    eq: 'ax^2 + bx + c = a(x - x_1)(x - x_2)'
-    op: 'Wymnażamy oba nawiasy $(x - x_1)$ i $(x - x_2)$ po prawej stronie'
-    why: 'Chcemy doprowadzić prawą stronę do uporządkowanej postaci wielomianu drugiego stopnia, aby porównać współczynniki przy tych samych potęgach zmiennej $x$.'
-  - label: Krok 2 – Rozwinięcie iloczynu nawiasów
-    eq: 'ax^2 + bx + c = a\bigl(x^2 - x_2 x - x_1 x + x_1 x_2\bigr)'
-    op: 'Wyłączamy czynnik $-x$ z dwóch środkowych składników w nawiasie'
-    why: 'Dzięki wyłączeniu $-x$ w nawiasie jawnie pojawia się suma pierwiastków $(x_1 + x_2)$ jako współczynnik przy zmiennej $x$.'
-  - label: Krok 3 – Pogrupowanie wyrazów przy zmiennej x
-    eq: 'ax^2 + bx + c = a\bigl(x^2 - (x_1 + x_2)x + x_1 x_2\bigr)'
-    op: 'Mnożymy każdy składnik w nawiasie przez liczbę $a$'
-    why: 'Otrzymujemy po prawej stronie pełny trójmian w postaci ogólnej, gotowy do bezpośredniego porównania z lewą stroną.'
-  - label: Krok 4 – Porównanie współczynników obu wielomianów
-    eq: 'ax^2 + bx + c = ax^2 - a(x_1 + x_2)x + a x_1 x_2'
-    op: 'Przyrównujemy współczynniki przy pierwszej potędze $x$ oraz wyrazy wolne'
-    why: 'Dwa wielomiany przyjmują równe wartości dla każdego $x \in \mathbb{R}$ wtedy i tylko wtedy, gdy mają identyczne współczynniki przy odpowiednich potęgach zmiennej $x$.'
-  - label: Krok 5 – Związki między współczynnikami a pierwiastkami
-    eq: '\begin{aligned} b &= -a(x_1 + x_2) \\ c &= a x_1 x_2 \end{aligned}'
-    op: 'Dzielimy pierwsze równanie przez $-a$, a drugie przez $a$'
-    why: 'Z założenia równania kwadratowego wiemy, że $a \neq 0$, więc dzielenie przez $a$ oraz przez $-a$ jest zawsze wykonalne.'
-  - label: Krok 6 – Gotowe wzory Viète'a
-    eq: '\begin{aligned} x_1 + x_2 &= -\frac{b}{a} \\ x_1 \cdot x_2 &= \frac{c}{a} \end{aligned}'
+  - eq: 'ax^2 + bx + c = a(x - x_1)(x - x_2)'
+    op: 'Mnożymy nawias przez nawias'
+    why: 'Każdy wyraz pierwszego nawiasu mnożymy przez każdy wyraz drugiego (rozdzielność mnożenia względem dodawania): $x \cdot x$, $x \cdot (-x_2)$, $(-x_1) \cdot x$ i $(-x_1)(-x_2)$. Iloczyn dwóch liczb ujemnych jest dodatni, stąd $+x_1 x_2$.'
+  - eq: 'ax^2 + bx + c = a\bigl(x^2 - x_2 x - x_1 x + x_1 x_2\bigr)'
+    op: 'Wyłączamy $-x$ z dwóch środkowych wyrazów'
+    why: 'Oba środkowe wyrazy zawierają $x$ ze znakiem minus, więc $-x_2 x - x_1 x = -(x_1 + x_2)x$ – to ta sama rozdzielność, czytana od drugiej strony. Suma pierwiastków staje się współczynnikiem przy $x$.'
+  - eq: 'ax^2 + bx + c = a\bigl(x^2 - (x_1 + x_2)x + x_1 x_2\bigr)'
+    op: 'Mnożymy każdy wyraz nawiasu przez $a$'
+    why: 'Czynnik $a$ przed nawiasem mnoży każdy składnik osobno. Po prawej stronie dostajemy trójmian uporządkowany tak samo jak po lewej: wyraz z $x^2$, wyraz z $x$, wyraz wolny.'
+  - eq: 'ax^2 + bx + c = ax^2 - a(x_1 + x_2)x + a x_1 x_2'
+    op: 'Porównujemy współczynniki przy $x$ i wyrazy wolne'
+    why: 'Obie strony to ten sam trójmian, więc są równe dla każdej liczby $x$. Dwa wielomiany mają równe wartości dla każdego $x$ tylko wtedy, gdy mają te same współczynniki przy tych samych potęgach $x$. Przy $x^2$ po obu stronach stoi $a$ – ta równość nic nowego nie mówi.'
+  - eq: '\begin{aligned} b &= -a(x_1 + x_2) \\ c &= a x_1 x_2 \end{aligned}'
+    op: 'Dzielimy pierwszą równość przez $-a$, a drugą przez $a$'
+    why: 'Wolno, bo $a \neq 0$ – inaczej równanie nie byłoby kwadratowe. Podzielenie obu stron równości przez tę samą liczbę różną od zera nie psuje równości, tak jak zabranie z obu szalek wagi tej samej części.'
+final: 'x_1 + x_2 = -\frac{b}{a}, \qquad x_1 \cdot x_2 = \frac{c}{a}'
 result: 'Dla każdego równania kwadratowego $ax^2 + bx + c = 0$ ($a \neq 0$) spełniającego warunek $\Delta \ge 0$ zachodzą wzory $x_1 + x_2 = -\frac{b}{a}$ oraz $x_1 \cdot x_2 = \frac{c}{a}$.'
 ```
 
@@ -137,37 +132,36 @@ Wyrażenie zależne od pierwiastków $x_1$ i $x_2$ nazywamy **symetrycznym**, je
 Przetestuj te przekształcenia na równaniu ze współczynnikiem wiodącym $a = 2$ (pamiętaj o dzieleniu przez $a$!).
 
 ```derivation
-title: Obliczanie wyrażeń symetrycznych bez wyznaczania pierwiastków
+title: Wyrażenia symetryczne bez wyznaczania pierwiastków
 intro: 'Dane jest równanie $2x^2 - 6x + 3 = 0$ o pierwiastkach $x_1$ i $x_2$. Oblicz wartości wyrażeń $x_1^2 + x_2^2$ oraz $\frac{x_1}{x_2} + \frac{x_2}{x_1}$.'
-steps:
-  - label: Krok 1 – Sprawdzenie istnienia pierwiastków rzeczywistych
-    text: 'Odczytujemy współczynniki: $a = 2$, $b = -6$ oraz $c = 3$. Podstawiamy te współczynniki do wzoru na wyróżnik $\Delta$.'
-    eq: '\Delta = (-6)^2 - 4 \cdot 2 \cdot 3'
-    op: 'Obliczamy wartość wyróżnika $\Delta$'
-    why: 'Znak wyróżnika rozstrzyga, czy równanie ma pierwiastki rzeczywiste i czy wolno zastosować wzory Viète''a.'
-  - label: Krok 2 – Suma i iloczyn pierwiastków
-    text: 'Otrzymujemy $\Delta = 36 - 24 = 12 > 0$, więc istnieją dwa różne pierwiastki rzeczywiste. Ponadto $c = 3 \neq 0$, więc żaden z pierwiastków nie jest zerem.'
-    eq: '\begin{aligned} x_1 + x_2 &= -\frac{-6}{2} = 3 \\ x_1 \cdot x_2 &= \frac{3}{2} \end{aligned}'
-    op: 'Zapisujemy sumę kwadratów $x_1^2 + x_2^2$ przez sumę i iloczyn pierwiastków'
-    why: 'Tożsamość $(x_1 + x_2)^2 - 2x_1 x_2$ pozwala podstawić znane liczby $3$ i $\frac{3}{2}$ bez wyliczania samych pierwiastków.'
-  - label: Krok 3 – Podstawienie do wzoru na sumę kwadratów
-    eq: 'x_1^2 + x_2^2 = 3^2 - 2 \cdot \frac{3}{2}'
-    op: 'Wykonujemy potęgowanie i mnożenie, dostając $9 - 3$'
-    why: 'Dwójka przed ułamkiem skraca się z mianownikiem ułamka $\frac{3}{2}$, co daje prostą różnicę liczb całkowitych.'
-  - label: Krok 4 – Wartość sumy kwadratów
-    eq: 'x_1^2 + x_2^2 = 6'
-    op: 'Sprowadzamy drugie wyrażenie $\frac{x_1}{x_2} + \frac{x_2}{x_1}$ do wspólnego mianownika $x_1 x_2$'
-    why: 'Wspólny mianownik pozwala wykorzystać obliczoną przed chwilą sumę kwadratów $x_1^2 + x_2^2 = 6$ oraz iloczyn $x_1 x_2 = \frac{3}{2}$.'
-  - label: Krok 5 – Przekształcenie drugiego wyrażenia
-    eq: '\frac{x_1}{x_2} + \frac{x_2}{x_1} = \frac{x_1^2 + x_2^2}{x_1 x_2}'
-    op: 'Podstawiamy obliczoną sumę kwadratów $6$ do licznika oraz iloczyn $\frac{3}{2}$ do mianownika'
-    why: 'Dzielenie przez ułamek $\frac{3}{2}$ zastępujemy mnożeniem przez jego odwrotność $\frac{2}{3}$.'
-  - label: Krok 6 – Podstawienie wartości do ułamka
-    eq: '\frac{x_1}{x_2} + \frac{x_2}{x_1} = 6 \cdot \frac{2}{3}'
-    op: 'Skracamy $6$ z mianownikiem $3$ i mnożymy wynik przez $2$'
-    why: 'Otrzymujemy ostateczną wartość drugiego wyrażenia symetrycznego.'
-  - label: Krok 7 – Wartość drugiego wyrażenia
-    eq: '\frac{x_1}{x_2} + \frac{x_2}{x_1} = 4'
+idea: 'Wzory Viète''a dają od razu sumę i iloczyn pierwiastków – ale tylko wtedy, gdy pierwiastki istnieją, więc najpierw sprawdzamy $\Delta$. Potem każde wyrażenie przerabiamy tak, by występowały w nim wyłącznie $x_1 + x_2$ i $x_1 x_2$, i podstawiamy liczby. Uwaga: tu $a = 2$, więc trzeba dzielić przez $a$.'
+parts:
+  - label: 'Suma i iloczyn pierwiastków'
+    task: '2x^2 - 6x + 3 = 0'
+    steps:
+      - eq: '\Delta = (-6)^2 - 4 \cdot 2 \cdot 3 = 36 - 24 = 12 > 0'
+        op: 'Stosujemy wzory Viète''a dla $a = 2$, $b = -6$, $c = 3$'
+        why: '$\Delta > 0$, więc równanie ma dwa różne pierwiastki rzeczywiste – suma i iloczyn mówią o prawdziwych liczbach. Przy $\Delta < 0$ wzory dałyby liczby, które niczego nie opisują.'
+    final: 'x_1 + x_2 = -\frac{-6}{2} = 3, \qquad x_1 \cdot x_2 = \frac{3}{2}'
+  - label: 'a)'
+    task: 'x_1^2 + x_2^2'
+    steps:
+      - eq: 'x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2'
+        op: 'Podstawiamy $x_1 + x_2 = 3$ i $x_1 x_2 = \frac{3}{2}$'
+        why: 'Kwadrat sumy $(x_1 + x_2)^2 = x_1^2 + 2x_1 x_2 + x_2^2$ zawiera szukane kwadraty i jeszcze $2x_1 x_2$. Gdy to $2x_1 x_2$ odejmiemy, zostanie dokładnie $x_1^2 + x_2^2$.'
+      - eq: 'x_1^2 + x_2^2 = 3^2 - 2 \cdot \frac{3}{2}'
+        op: 'Liczymy: $3^2 = 9$, a $2 \cdot \frac{3}{2} = 3$'
+    final: 'x_1^2 + x_2^2 = 9 - 3 = 6'
+  - label: 'b)'
+    task: '\frac{x_1}{x_2} + \frac{x_2}{x_1}'
+    steps:
+      - eq: '\frac{x_1}{x_2} + \frac{x_2}{x_1} = \frac{x_1^2 + x_2^2}{x_1 x_2}'
+        op: 'Podstawiamy wynik z a) i iloczyn $\frac{3}{2}$'
+        why: 'Sprowadzamy ułamki do wspólnego mianownika $x_1 x_2$: pierwszy rozszerzamy przez $x_1$, drugi przez $x_2$. Mianownik nie jest zerem, bo $x_1 x_2 = \frac{3}{2} \neq 0$ – żaden pierwiastek nie jest zerem.'
+      - eq: '\frac{x_1}{x_2} + \frac{x_2}{x_1} = \frac{6}{\frac{3}{2}}'
+        op: 'Dzielenie przez $\frac{3}{2}$ zamieniamy na mnożenie przez $\frac{2}{3}$'
+        why: 'Dzielenie przez ułamek to mnożenie przez jego odwrotność: sprawdzamy, ile razy $\frac{3}{2}$ mieści się w $6$, a to tyle samo co $6 \cdot \frac{2}{3}$.'
+    final: '\frac{x_1}{x_2} + \frac{x_2}{x_1} = 6 \cdot \frac{2}{3} = 4'
 result: 'Mimo że oba pierwiastki równania $2x^2 - 6x + 3 = 0$ są niewymierne ($x_{1,2} = \frac{3 \pm \sqrt{3}}{2}$), otrzymaliśmy dokładne wartości całkowite: $x_1^2 + x_2^2 = 6$ oraz $\frac{x_1}{x_2} + \frac{x_2}{x_1} = 4$.'
 ```
 
@@ -253,39 +247,53 @@ Zwróć uwagę na ważną własność przy pierwiastkach przeciwnych znaków: wa
 Jeżeli w treści zadania napisano „dwa pierwiastki” bez słowa „różne” (czyli dopuszczamy jeden pierwiastek podwójny $x_1 = x_2 \neq 0$), warunek na wyróżnik łagodnieje do $\Delta \ge 0$.
 
 ```derivation
-title: Wyznaczanie parametru z warunku dwóch różnych pierwiastków dodatnich
-intro: 'Wyznacz wszystkie wartości parametru $m$, dla których równanie $x^2 - (m + 2)x + m + 5 = 0$ ma dwa różne pierwiastki dodatnie.'
-steps:
-  - label: Krok 1 – Ustalenie układu warunków
-    text: 'Współczynnik przy $x^2$ wynosi $a = 1 \neq 0$, więc równanie jest kwadratowe dla każdego $m \in \mathbb{R}$. Pozostałe współczynniki to $b = -(m + 2)$ oraz $c = m + 5$. Zapisujemy trzy wymagane warunki.'
-    eq: '\Delta > 0 \quad \text{oraz} \quad x_1 \cdot x_2 > 0 \quad \text{oraz} \quad x_1 + x_2 > 0'
-    op: 'Obliczamy wyróżnik $\Delta$ tego równania'
-    why: 'Bez warunku $\Delta > 0$ z samych znaków sumy i iloczynu moglibyśmy dopuścić równanie niemające żadnych pierwiastków rzeczywistych.'
-  - label: Krok 2 – Podstawienie do wzoru na deltę
-    eq: '\Delta = \bigl(-(m + 2)\bigr)^2 - 4 \cdot 1 \cdot (m + 5)'
-    op: 'Podnosimy $(m + 2)$ do kwadratu i wymnażamy $-4(m + 5)$'
-    why: 'Kwadrat liczby przeciwnej daje $(m + 2)^2 = m^2 + 4m + 4$, a wymnożenie drugiego składnika daje $-4m - 20$.'
-  - label: Krok 3 – Rozwinięcie wyróżnika
-    eq: '\Delta = m^2 + 4m + 4 - 4m - 20'
-    op: 'Redukujemy wyrazy podobne ($+4m - 4m = 0$) i zapisujemy warunek $\Delta > 0$'
-    why: 'Po redukcji zostaje różnica kwadratów $m^2 - 16$, której miejsca zerowe odczytamy bez dalszych rachunków.'
-  - label: Krok 4 – Rozwiązanie warunku na wyróżnik
-    eq: 'm^2 - 16 > 0'
-    note: 'Rozkład $(m - 4)(m + 4) > 0$ daje zbiór $m \in (-\infty;\; -4) \cup (4;\; +\infty)$.'
-    op: 'Zapisujemy drugi warunek: dodatni iloczyn pierwiastków $\frac{c}{a} > 0$'
-    why: 'Dodatni iloczyn pierwiastków wymusza, aby oba pierwiastki miały identyczny znak.'
-  - label: Krok 5 – Warunek na iloczyn pierwiastków
-    eq: 'm + 5 > 0'
-    note: 'Z nierówności dostajemy przedział $m \in (-5;\; +\infty)$.'
-    op: 'Zapisujemy trzeci warunek: dodatnia suma pierwiastków $-\frac{b}{a} > 0$'
-    why: 'Dodatnia suma pierwiastków rozstrzyga, że wspólnym znakiem obu pierwiastków jest plus.'
-  - label: Krok 6 – Warunek na sumę pierwiastków
-    eq: 'm + 2 > 0'
-    note: 'Z nierówności dostajemy przedział $m \in (-2;\; +\infty)$.'
-    op: 'Wyznaczamy część wspólną wszystkich trzech otrzymanych zbiorów'
-    why: 'Wszystkie trzy warunki muszą zachodzić jednocześnie (spójnik „oraz”), więc szukamy iloczynu zbiorów na osi liczbowej.'
-  - label: Krok 7 – Część wspólna warunków
-    eq: '\bigl((-\infty;\; -4) \cup (4;\; +\infty)\bigr) \cap (-5;\; +\infty) \cap (-2;\; +\infty) = (4;\; +\infty)'
+title: Parametr – dwa różne pierwiastki dodatnie
+intro: 'Wyznacz wszystkie wartości parametru $m$, dla których równanie $x^2 - (m + 2)x + m + 5 = 0$ ma dwa różne pierwiastki dodatnie. Współczynniki: $a = 1$, $b = -(m + 2)$, $c = m + 5$ – równanie jest kwadratowe dla każdego $m$.'
+idea: 'Żądanie rozkładamy na trzy warunki, które muszą zajść naraz: $\Delta > 0$ (są dwa różne pierwiastki), $x_1 x_2 > 0$ (oba mają ten sam znak) i $x_1 + x_2 > 0$ (tym znakiem jest plus). Sumę i iloczyn bierzemy ze wzorów Viète''a, każdy warunek rozwiązujemy osobno, a na końcu bierzemy część wspólną.'
+parts:
+  - label: 'Warunek 1'
+    task: '\Delta > 0'
+    steps:
+      - eq: '\Delta = \bigl(-(m + 2)\bigr)^2 - 4 \cdot 1 \cdot (m + 5)'
+        op: 'Podnosimy do kwadratu i wymnażamy nawias'
+        why: 'Liczba przeciwna ma ten sam kwadrat co sama liczba, więc $\bigl(-(m + 2)\bigr)^2 = (m + 2)^2 = m^2 + 4m + 4$ (kwadrat sumy). Drugi składnik: $-4(m + 5) = -4m - 20$.'
+      - eq: '\Delta = m^2 + 4m + 4 - 4m - 20 = m^2 - 16'
+        op: 'Żądamy $\Delta > 0$'
+        why: 'Bez tego warunku same znaki sumy i iloczynu nic by nie gwarantowały – wzory Viète''a dałyby liczby także dla równania bez pierwiastków.'
+      - eq: 'm^2 - 16 > 0'
+        op: 'Rozkładamy na czynniki'
+        why: 'To różnica kwadratów: $m^2 - 16 = m^2 - 4^2 = (m - 4)(m + 4)$.'
+      - eq: '(m - 4)(m + 4) > 0'
+        op: 'Odczytujemy znak z wykresu paraboli'
+        why: 'Parabola $y = (m - 4)(m + 4)$ ma ramiona w górę i miejsca zerowe $-4$ oraz $4$. Nad osią leży na zewnątrz przedziału między miejscami zerowymi.'
+    final: 'm \in (-\infty;\; -4) \cup (4;\; +\infty)'
+  - label: 'Warunek 2'
+    task: 'x_1 \cdot x_2 > 0'
+    steps:
+      - eq: 'x_1 \cdot x_2 = \frac{c}{a} = m + 5'
+        op: 'Iloczyn ma być dodatni'
+        why: 'Iloczyn dwóch liczb jest dodatni dokładnie wtedy, gdy obie mają ten sam znak („plus razy plus” albo „minus razy minus”).'
+      - eq: 'm + 5 > 0'
+        op: 'Odejmujemy $5$ od obu stron'
+      - eq: 'm > -5'
+    final: 'm \in (-5;\; +\infty)'
+  - label: 'Warunek 3'
+    task: 'x_1 + x_2 > 0'
+    steps:
+      - eq: 'x_1 + x_2 = -\frac{b}{a} = m + 2'
+        op: 'Suma ma być dodatnia'
+        why: 'We wzorze stoi minus, a $b = -(m + 2)$: dwa minusy dają plus. Skoro oba pierwiastki mają ten sam znak, dodatnia suma przesądza, że oba są dodatnie – suma dwóch liczb ujemnych byłaby ujemna.'
+      - eq: 'm + 2 > 0'
+        op: 'Odejmujemy $2$ od obu stron'
+      - eq: 'm > -2'
+    final: 'm \in (-2;\; +\infty)'
+  - label: 'Wszystkie warunki naraz'
+    task: '\Delta > 0 \quad \text{oraz} \quad x_1 \cdot x_2 > 0 \quad \text{oraz} \quad x_1 + x_2 > 0'
+    steps:
+      - eq: '\bigl((-\infty;\; -4) \cup (4;\; +\infty)\bigr) \cap (-5;\; +\infty) \cap (-2;\; +\infty)'
+        op: 'Zaznaczamy trzy zbiory na jednej osi i bierzemy część wspólną'
+        why: '„Oraz” znaczy, że liczba $m$ musi należeć do każdego z trzech zbiorów. Warunek $m > -2$ odcina cały przedział $(-\infty;\; -4)$, a liczby większe od $4$ spełniają wszystkie trzy warunki.'
+    final: 'm \in (4;\; +\infty)'
 result: 'Równanie ma dwa różne pierwiastki dodatnie dokładnie wtedy, gdy $m \in (4;\; +\infty)$. Przedział $(-5;\; -4)$ odpadł przez trzeci warunek, ponieważ dla takich wartości $m$ oba pierwiastki są ujemne.'
 ```
 
@@ -327,61 +335,82 @@ pairs:
 title: Zadanie 1 – Kwadrat różnicy i suma sześcianów pierwiastków
 prompt: 'Dane jest równanie kwadratowe $x^2 - 4x + 1 = 0$ o pierwiastkach $x_1$ i $x_2$. Bez obliczania pierwiastków wyznacz wartości wyrażeń $(x_1 - x_2)^2$ oraz $x_1^3 + x_2^3$.'
 hint: 'Sprawdź najpierw, czy $\Delta \ge 0$, odczytaj $x_1 + x_2$ oraz $x_1 \cdot x_2$, a następnie zastosuj przekształcenia z tabeli wyrażeń symetrycznych.'
-steps:
-  - label: Krok 1 – Kontrola istnienia pierwiastków rzeczywistych
-    text: 'Dla równania $x^2 - 4x + 1 = 0$ mamy $a = 1$, $b = -4$ oraz $c = 1$. Obliczamy wyróżnik $\Delta$.'
-    eq: '\Delta = (-4)^2 - 4 \cdot 1 \cdot 1'
-    op: 'Wyznaczamy wartość wyróżnika oraz sumę i iloczyn pierwiastków'
-    why: 'Wyróżnik wynosi $\Delta = 12 > 0$, co potwierdza istnienie dwóch różnych pierwiastków rzeczywistych.'
-  - label: Krok 2 – Wartości ze wzorów Viète'a
-    eq: '\begin{aligned} x_1 + x_2 &= 4 \\ x_1 \cdot x_2 &= 1 \end{aligned}'
-    op: 'Przekształcamy $(x_1 - x_2)^2$ do postaci $(x_1 + x_2)^2 - 4x_1 x_2$ i podstawiamy wartości'
-    why: 'Rozwinięcie kwadratu różnicy różni się od rozwinięcia kwadratu sumy dokładnie o $-4x_1 x_2$.'
-  - label: Krok 3 – Obliczenie kwadratu różnicy
-    eq: '(x_1 - x_2)^2 = 4^2 - 4 \cdot 1'
-    note: 'Po wykonaniu odejmowania $16 - 4$ otrzymujemy $(x_1 - x_2)^2 = 12$.'
-    op: 'Przekształcamy sumę sześcianów $x_1^3 + x_2^3$ za pomocą wzoru $(x_1 + x_2)^3 - 3x_1 x_2(x_1 + x_2)$'
-    why: 'Z sześcianu sumy $(x_1 + x_2)^3$ odejmujemy środkowe składniki $3x_1 x_2(x_1 + x_2)$, aby została sama suma sześcianów.'
-  - label: Krok 4 – Obliczenie sumy sześcianów
-    eq: 'x_1^3 + x_2^3 = 4^3 - 3 \cdot 1 \cdot 4'
-    note: 'Po obliczeniu różnicy $64 - 12$ otrzymujemy $x_1^3 + x_2^3 = 52$.'
-result: 'Szukane wartości wynoszą $(x_1 - x_2)^2 = 12$ oraz $x_1^3 + x_2^3 = 52$.'
+idea: 'Najpierw upewniamy się, że pierwiastki istnieją ($\Delta > 0$), i odczytujemy ze wzorów Viète''a ich sumę i iloczyn. Potem każde wyrażenie zapisujemy wyłącznie przez $x_1 + x_2$ i $x_1 x_2$ – pomagają w tym wzory skróconego mnożenia.'
+parts:
+  - label: 'Suma i iloczyn pierwiastków'
+    task: 'x^2 - 4x + 1 = 0'
+    steps:
+      - eq: '\Delta = (-4)^2 - 4 \cdot 1 \cdot 1 = 16 - 4 = 12 > 0'
+        op: 'Stosujemy wzory Viète''a dla $a = 1$, $b = -4$, $c = 1$'
+        why: '$\Delta > 0$, więc istnieją dwa różne pierwiastki rzeczywiste i wolno mówić o ich sumie i iloczynie.'
+    final: 'x_1 + x_2 = -\frac{-4}{1} = 4, \qquad x_1 \cdot x_2 = \frac{1}{1} = 1'
+  - label: 'a)'
+    task: '(x_1 - x_2)^2'
+    steps:
+      - eq: '(x_1 - x_2)^2 = (x_1 + x_2)^2 - 4x_1 x_2'
+        op: 'Podstawiamy $x_1 + x_2 = 4$ i $x_1 x_2 = 1$'
+        why: 'Kwadrat różnicy $x_1^2 - 2x_1 x_2 + x_2^2$ i kwadrat sumy $x_1^2 + 2x_1 x_2 + x_2^2$ różnią się tylko środkowym wyrazem. Żeby z $+2x_1 x_2$ zejść do $-2x_1 x_2$, trzeba odjąć $4x_1 x_2$.'
+      - eq: '(x_1 - x_2)^2 = 4^2 - 4 \cdot 1'
+    final: '(x_1 - x_2)^2 = 16 - 4 = 12'
+  - label: 'b)'
+    task: 'x_1^3 + x_2^3'
+    steps:
+      - eq: 'x_1^3 + x_2^3 = (x_1 + x_2)^3 - 3x_1 x_2(x_1 + x_2)'
+        op: 'Podstawiamy $x_1 + x_2 = 4$ i $x_1 x_2 = 1$'
+        why: 'Sześcian sumy to $x_1^3 + 3x_1^2 x_2 + 3x_1 x_2^2 + x_2^3$. Dwa środkowe wyrazy mają wspólny czynnik $3x_1 x_2$ i razem dają $3x_1 x_2(x_1 + x_2)$. Po ich odjęciu zostają same sześciany.'
+      - eq: 'x_1^3 + x_2^3 = 4^3 - 3 \cdot 1 \cdot 4'
+    final: 'x_1^3 + x_2^3 = 64 - 12 = 52'
 ```
 
 ```reveal
 title: Zadanie 2 – Parametr z warunkiem na sumę kwadratów (uwaga na deltę!)
 prompt: 'Wyznacz wszystkie wartości parametru $m$, dla których równanie $x^2 - (m + 1)x + m + 4 = 0$ ma dwa różne pierwiastki rzeczywiste $x_1$ i $x_2$ spełniające warunek $x_1^2 + x_2^2 = 9$.'
 hint: 'Zacznij od nierówności $\Delta > 0$, aby wyznaczyć zbiór dopuszczalnych wartości parametru $m$. Dopiero potem rozwiąż równanie z warunku $x_1^2 + x_2^2 = 9$ i sprawdź, które wyniki spełniają $\Delta > 0$!'
-steps:
-  - label: Krok 1 – Obliczenie wyróżnika delta
-    text: 'Współczynniki równania wynoszą $a = 1$, $b = -(m + 1)$ oraz $c = m + 4$.'
-    eq: '\Delta = \bigl(-(m + 1)\bigr)^2 - 4 \cdot 1 \cdot (m + 4)'
-    op: 'Rozwijamy kwadrat $(m + 1)^2$ i wymnażamy $-4(m + 4)$'
-    why: 'Otrzymujemy wyrażenie $m^2 + 2m + 1 - 4m - 16$, w którym następnie zredukujemy wyrazy podobne.'
-  - label: Krok 2 – Rozwinięcie wyróżnika
-    eq: '\Delta = m^2 + 2m + 1 - 4m - 16'
-    op: 'Redukujemy wyrazy podobne i stawiamy warunek $\Delta > 0$'
-    why: 'Zadanie wymaga istnienia dwóch różnych pierwiastków rzeczywistych, więc wyróżnik musi być ściśle dodatni.'
-  - label: Krok 3 – Warunek na dopuszczalne wartości parametru
-    eq: 'm^2 - 2m - 15 > 0'
-    note: 'Rozkład $(m - 5)(m + 3) > 0$ daje dopuszczalny zbiór $m \in (-\infty;\; -3) \cup (5;\; +\infty)$.'
-    op: 'Wyrażamy warunek $x_1^2 + x_2^2 = 9$ przez wzory Viète''a: $x_1 + x_2 = m + 1$ oraz $x_1 \cdot x_2 = m + 4$'
-    why: 'Zastępujemy sumę kwadratów tożsamością $(x_1 + x_2)^2 - 2x_1 x_2 = 9$.'
-  - label: Krok 4 – Równanie wynikające z warunku na sumę kwadratów
-    eq: '(m + 1)^2 - 2(m + 4) = 9'
-    op: 'Wymnażamy nawiasy, redukujemy wyrazy podobne ($+2m - 2m = 0$) i przenosimy $-7$ na prawą stronę'
-    why: 'Z równania $m^2 + 2m + 1 - 2m - 8 = 9$ zostaje $m^2 - 7 = 9$, czyli równanie z samym kwadratem parametru $m$.'
-  - label: Krok 5 – Równanie z kwadratem parametru m
-    eq: 'm^2 = 16'
-    op: 'Wyciągamy pierwiastek kwadratowy, pamiętając o dwóch rozwiązaniach ($-4$ oraz $4$)'
-    why: 'Równanie $m^2 = 16$ spełniają dwie liczby przeciwne: zarówno $m = -4$, jak i $m = 4$.'
-  - label: Krok 6 – Kandydaci na wartość parametru m
-    eq: 'm = -4 \quad \text{lub} \quad m = 4'
-    op: 'Konfrontujemy obu kandydatów z warunkiem $\Delta > 0$'
-    why: 'Rozwiązania równania na sumę kwadratów mają sens tylko wtedy, gdy dla danego $m$ równanie wyjściowe w ogóle posiada dwa różne pierwiastki rzeczywiste.'
-  - label: Krok 7 – Weryfikacja warunku delta większe od zera
-    text: 'Liczba $m = -4$ należy do zbioru $(-\infty;\; -3)$ (daje $\Delta = 9 > 0$). Liczba $m = 4$ odpada, ponieważ dla $m = 4$ wyróżnik wynosi $\Delta = -7 < 0$ i równanie $x^2 - 5x + 8 = 0$ nie ma żadnych pierwiastków rzeczywistych.'
-    eq: 'm = -4'
+idea: 'Wzory Viète''a opisują pierwiastki tylko wtedy, gdy pierwiastki istnieją – dlatego najpierw warunek $\Delta > 0$. Potem zapisujemy $x_1^2 + x_2^2$ przez sumę i iloczyn, dostajemy równanie z niewiadomą $m$, a z jego rozwiązań zostawiamy tylko te, które spełniają $\Delta > 0$. Współczynniki: $a = 1$, $b = -(m + 1)$, $c = m + 4$.'
+parts:
+  - label: 'Warunek 1'
+    task: '\Delta > 0'
+    steps:
+      - eq: '\Delta = \bigl(-(m + 1)\bigr)^2 - 4 \cdot 1 \cdot (m + 4)'
+        op: 'Podnosimy do kwadratu i wymnażamy nawias'
+        why: 'Liczba przeciwna ma ten sam kwadrat co sama liczba: $\bigl(-(m + 1)\bigr)^2 = (m + 1)^2 = m^2 + 2m + 1$. Drugi składnik: $-4(m + 4) = -4m - 16$.'
+      - eq: '\Delta = m^2 + 2m + 1 - 4m - 16 = m^2 - 2m - 15'
+        op: 'Żądamy $\Delta > 0$'
+        why: 'Zadanie wymaga dwóch różnych pierwiastków rzeczywistych: przy $\Delta = 0$ byłby jeden pierwiastek podwójny, a przy $\Delta < 0$ – żadnego.'
+      - eq: 'm^2 - 2m - 15 > 0'
+        op: 'Rozkładamy trójmian na czynniki'
+        why: 'Szukamy pierwiastków trójmianu, czyli dwóch liczb o sumie $2$ i iloczynie $-15$ (znów wzory Viète''a). To $5$ i $-3$, więc $m^2 - 2m - 15 = (m - 5)(m + 3)$.'
+      - eq: '(m - 5)(m + 3) > 0'
+        op: 'Odczytujemy znak z wykresu paraboli'
+        why: 'Ramiona paraboli idą w górę, miejsca zerowe to $-3$ i $5$ – wartości dodatnie są na zewnątrz przedziału między nimi.'
+    final: 'm \in (-\infty;\; -3) \cup (5;\; +\infty)'
+  - label: 'Warunek 2'
+    task: 'x_1^2 + x_2^2 = 9'
+    steps:
+      - eq: '(x_1 + x_2)^2 - 2x_1 x_2 = 9'
+        op: 'Podstawiamy $x_1 + x_2 = m + 1$ i $x_1 \cdot x_2 = m + 4$'
+        why: 'Suma kwadratów to kwadrat sumy bez podwojonego iloczynu, bo $(x_1 + x_2)^2 = x_1^2 + 2x_1 x_2 + x_2^2$. Ze wzorów Viète''a: $x_1 + x_2 = -\frac{b}{a} = m + 1$, $x_1 x_2 = \frac{c}{a} = m + 4$.'
+      - eq: '(m + 1)^2 - 2(m + 4) = 9'
+        op: 'Rozwijamy kwadrat sumy i wymnażamy nawias'
+        why: '$(m + 1)^2 = m^2 + 2m + 1$ ze wzoru na kwadrat sumy. Minus przed $2(m + 4)$ zmienia znaki obu składników: $-2m - 8$.'
+      - eq: 'm^2 + 2m + 1 - 2m - 8 = 9'
+        op: 'Redukujemy wyrazy podobne: $2m - 2m = 0$, $1 - 8 = -7$'
+      - eq: 'm^2 - 7 = 9'
+        op: 'Dodajemy $7$ do obu stron'
+      - eq: 'm^2 = 16'
+        op: 'Szukamy liczb, których kwadrat to $16$'
+        why: 'Są dwie takie liczby: $4$ i $-4$, bo $(-4)^2 = 16$ też. Pierwiastkując, nie wolno zgubić rozwiązania ujemnego.'
+    final: 'm = -4 \quad \text{lub} \quad m = 4'
+  - label: 'Oba warunki naraz'
+    task: 'm \in \{-4;\ 4\} \quad \text{oraz} \quad \Delta = m^2 - 2m - 15 > 0'
+    steps:
+      - eq: 'm = -4 \;\Rightarrow\; \Delta = (-4)^2 - 2 \cdot (-4) - 15 = 16 + 8 - 15 = 9 > 0'
+        op: 'Teraz $m = 4$'
+        why: 'Dla $m = -4$ równanie wyjściowe ma dwa różne pierwiastki, więc warunek $x_1^2 + x_2^2 = 9$ dotyczy prawdziwych liczb – ten kandydat zostaje.'
+      - eq: 'm = 4 \;\Rightarrow\; \Delta = 4^2 - 2 \cdot 4 - 15 = 16 - 8 - 15 = -7 < 0'
+        op: 'Odrzucamy $m = 4$'
+        why: 'Dla $m = 4$ równanie $x^2 - 5x + 8 = 0$ nie ma żadnych pierwiastków rzeczywistych. Rachunek na współczynnikach dał „sumę kwadratów” $9$, ale nie ma liczb, których by ona dotyczyła.'
+    final: 'm = -4'
 result: 'Jedyną wartością parametru spełniającą wszystkie warunki zadania jest $m = -4$.'
 ```
 
@@ -389,36 +418,53 @@ result: 'Jedyną wartością parametru spełniającą wszystkie warunki zadania 
 title: Zadanie 3 – Dwa różne pierwiastki ujemne
 prompt: 'Wyznacz wszystkie wartości parametru $m$, dla których równanie $x^2 + (m - 1)x + m + 2 = 0$ ma dwa różne pierwiastki ujemne.'
 hint: 'Zapisz jednocześnie trzy warunki: $\Delta > 0$, $x_1 \cdot x_2 > 0$ (oba pierwiastki tego samego znaku) oraz $x_1 + x_2 < 0$ (oba ujemne), a następnie weź część wspólną otrzymanych przedziałów.'
-steps:
-  - label: Krok 1 – Obliczenie wyróżnika delta
-    text: 'Współczynniki równania wynoszą $a = 1$, $b = m - 1$ oraz $c = m + 2$.'
-    eq: '\Delta = (m - 1)^2 - 4(m + 2)'
-    op: 'Rozwijamy $(m - 1)^2 = m^2 - 2m + 1$ oraz $-4(m + 2) = -4m - 8$ i redukujemy wyrazy podobne'
-    why: 'Po redukcji wyrazów podobnych dostajemy trójmian kwadratowy $m^2 - 6m - 7$.'
-  - label: Krok 2 – Uproszczony wzór na deltę
-    eq: '\Delta = m^2 - 6m - 7'
-    op: 'Rozkładamy trójmian $m^2 - 6m - 7$ na czynniki liniowe i zapisujemy nierówność $\Delta > 0$'
-    why: 'Dla trójmianu $m^2 - 6m - 7$ szukamy dwóch liczb o sumie $6$ i iloczynie $-7$, czyli $7$ oraz $-1$, skąd otrzymujemy postać $(m - 7)(m + 1)$.'
-  - label: Krok 3 – Wynik z warunku na deltę
-    eq: '(m - 7)(m + 1) > 0'
-    note: 'Z wykresu paraboli o ramionach skierowanych w górę odczytujemy $m \in (-\infty;\; -1) \cup (7;\; +\infty)$.'
-    op: 'Zapisujemy warunek na dodatni iloczyn pierwiastków ($x_1 \cdot x_2 > 0$)'
-    why: 'Iloczyn dwóch liczb ujemnych jest zawsze dodatni.'
-  - label: Krok 4 – Warunek na iloczyn pierwiastków
-    eq: 'm + 2 > 0'
-    note: 'Otrzymujemy przedział $m \in (-2;\; +\infty)$.'
-    op: 'Zapisujemy warunek na ujemną sumę pierwiastków ($x_1 + x_2 < 0$)'
-    why: 'Pamiętamy o znaku minus we wzorze na sumę: $x_1 + x_2 = -(m - 1)$.'
-  - label: Krok 5 – Warunek na sumę pierwiastków
-    eq: '-(m - 1) < 0'
-    op: 'Mnożymy obie strony nierówności przez $(-1)$ (ze zmianą znaku) i dodajemy $1$'
-    why: 'Po zmianie znaku dostajemy $m - 1 > 0$, czyli warunek $m > 1$ (przedział $m \in (1;\; +\infty)$).'
-  - label: Krok 6 – Rozwiązanie warunku na sumę
-    eq: 'm > 1'
-    op: 'Wyznaczamy część wspólną wszystkich trzech przedziałów'
-    why: 'Wszystkie trzy warunki muszą zachodzić jednocześnie, aby istniały dwa różne pierwiastki i oba były ujemne.'
-  - label: Krok 7 – Część wspólna warunków
-    eq: '\bigl((-\infty;\; -1) \cup (7;\; +\infty)\bigr) \cap (-2;\; +\infty) \cap (1;\; +\infty) = (7;\; +\infty)'
+idea: 'Trzy warunki naraz: $\Delta > 0$ (dwa różne pierwiastki), $x_1 x_2 > 0$ (ten sam znak) i $x_1 + x_2 < 0$ (tym znakiem jest minus). Sumę i iloczyn bierzemy ze wzorów Viète''a dla $a = 1$, $b = m - 1$, $c = m + 2$, każdy warunek rozwiązujemy osobno, a na końcu bierzemy część wspólną.'
+parts:
+  - label: 'Warunek 1'
+    task: '\Delta > 0'
+    steps:
+      - eq: '\Delta = (m - 1)^2 - 4(m + 2)'
+        op: 'Rozwijamy kwadrat różnicy i wymnażamy nawias'
+        why: 'Kwadrat różnicy: $(m - 1)^2 = m^2 - 2m + 1$. Minus przed $4(m + 2)$ zmienia znaki obu składników: $-4m - 8$.'
+      - eq: '\Delta = m^2 - 2m + 1 - 4m - 8 = m^2 - 6m - 7'
+        op: 'Żądamy $\Delta > 0$'
+      - eq: 'm^2 - 6m - 7 > 0'
+        op: 'Rozkładamy trójmian na czynniki'
+        why: 'Szukamy pierwiastków trójmianu – dwóch liczb o sumie $6$ i iloczynie $-7$ (wzory Viète''a). To $7$ i $-1$, więc $m^2 - 6m - 7 = (m - 7)(m + 1)$.'
+      - eq: '(m - 7)(m + 1) > 0'
+        op: 'Odczytujemy znak z wykresu paraboli'
+        why: 'Ramiona paraboli idą w górę, miejsca zerowe to $-1$ i $7$ – wartości dodatnie są na zewnątrz przedziału między nimi.'
+    final: 'm \in (-\infty;\; -1) \cup (7;\; +\infty)'
+  - label: 'Warunek 2'
+    task: 'x_1 \cdot x_2 > 0'
+    steps:
+      - eq: 'x_1 \cdot x_2 = \frac{c}{a} = m + 2'
+        op: 'Iloczyn ma być dodatni'
+        why: 'Iloczyn dwóch liczb ujemnych jest dodatni. Odwrotnie: dodatni iloczyn oznacza, że oba pierwiastki mają ten sam znak.'
+      - eq: 'm + 2 > 0'
+        op: 'Odejmujemy $2$ od obu stron'
+      - eq: 'm > -2'
+    final: 'm \in (-2;\; +\infty)'
+  - label: 'Warunek 3'
+    task: 'x_1 + x_2 < 0'
+    steps:
+      - eq: 'x_1 + x_2 = -\frac{b}{a} = -(m - 1)'
+        op: 'Suma ma być ujemna'
+        why: 'Suma dwóch liczb ujemnych jest ujemna. Uwaga na minus we wzorze Viète''a: $b = m - 1$, więc suma to $-(m - 1)$, a nie $m - 1$.'
+      - eq: '-(m - 1) < 0'
+        op: 'Mnożymy obie strony przez $-1$ i zmieniamy zwrot nierówności'
+        why: 'Mnożenie przez liczbę ujemną odbija liczby na osi względem zera, więc ich kolejność się odwraca: z $-5 < 0$ robi się $5 > 0$. Dlatego znak $<$ zmienia się na $>$.'
+      - eq: 'm - 1 > 0'
+        op: 'Dodajemy $1$ do obu stron'
+      - eq: 'm > 1'
+    final: 'm \in (1;\; +\infty)'
+  - label: 'Wszystkie warunki naraz'
+    task: '\Delta > 0 \quad \text{oraz} \quad x_1 \cdot x_2 > 0 \quad \text{oraz} \quad x_1 + x_2 < 0'
+    steps:
+      - eq: '\bigl((-\infty;\; -1) \cup (7;\; +\infty)\bigr) \cap (-2;\; +\infty) \cap (1;\; +\infty)'
+        op: 'Zaznaczamy trzy zbiory na jednej osi i bierzemy część wspólną'
+        why: 'Wszystkie trzy warunki muszą zachodzić jednocześnie. Warunek $m > 1$ odcina cały przedział $(-\infty;\; -1)$, a liczby większe od $7$ spełniają wszystkie trzy warunki.'
+    final: 'm \in (7;\; +\infty)'
 result: 'Równanie ma dwa różne pierwiastki ujemne dla każdego $m \in (7;\; +\infty)$.'
 ```
 

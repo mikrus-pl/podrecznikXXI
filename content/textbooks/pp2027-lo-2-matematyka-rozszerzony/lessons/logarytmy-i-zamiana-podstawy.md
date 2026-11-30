@@ -72,36 +72,35 @@ text: |
 Zobacz, jak tożsamość $a^{\log_a b} = b$ w połączeniu z prawami działań pozwala obliczyć wartość wyrażenia z różnicą logarytmów w wykładniku.
 
 ```derivation
-title: Zastosowanie związku logarytmowania z potęgowaniem
-intro: 'Obliczamy dokładną wartość wyrażenia $9^{\log_3 5 - \frac{1}{2}\log_3 4}$ bez użycia kalkulatora.'
+title: Potęga z logarytmem w wykładniku
+task: '9^{\log_3 5 - \frac{1}{2}\log_3 4}'
+idea: 'Najpierw prawami działań na logarytmach zwijamy wykładnik do jednego logarytmu. Potem korzystamy z tożsamości $a^{\log_a b} = b$: podnosząc $a$ do wykładnika, który zamienia $a$ w $b$, dostajemy $b$. Działa to tylko przy tej samej podstawie potęgi i logarytmu, więc dziewiątkę zapisujemy jako $3^2$.'
 steps:
-  - label: Krok 1 – Wciągnięcie współczynnika 1/2 do liczby logarytmowanej
-    text: 'Upraszczamy najpierw sam wykładnik. Z prawa logarytmu potęgi przesuwamy czynnik $\frac{1}{2}$ w miejsce wykładnika przy czwórce:'
-    eq: '\log_3 5 - \frac{1}{2}\log_3 4 = \log_3 5 - \log_3\left(4^{\frac{1}{2}}\right)'
-    op: 'Obliczamy potęgę $4^{\frac{1}{2}}$, czyli pierwiastek $\sqrt{4}$ równy $2$'
-    why: 'Zanim użyjemy wzoru na różnicę logarytmów, musimy usunąć współczynnik sprzed drugiego logarytmu i obliczyć uproszczoną liczbę logarytmowaną.'
-  - label: Krok 2 – Obliczenie potęgi w liczbie logarytmowanej
-    eq: '\log_3 5 - \log_3 2'
-    op: 'Stosujemy prawo logarytmu ilorazu $\log_3 x - \log_3 y = \log_3 \frac{x}{y}$'
-    why: 'Oba logarytmy mają już tę samą podstawę $3$ oraz współczynnik $1$, więc różnicę można zwinąć do jednego logarytmu.'
-  - label: Krok 3 – Zastosowanie wzoru na logarytm ilorazu
-    eq: '\log_3 \frac{5}{2}'
-    op: 'Wracamy do całej potęgi o podstawie $9$ i zapisujemy podstawę $9$ jako $3^2$'
-    why: 'Tożsamość $a^{\log_a b} = b$ wymaga, aby podstawa potęgi i podstawa logarytmu w wykładniku były identyczne. Zamiana $9 = 3^2$ wyrównuje obie podstawy do liczby $3$.'
-  - label: Krok 4 – Sprowadzenie podstawy potęgi do liczby 3
-    eq: '9^{\log_3 \frac{5}{2}} = \left(3^2\right)^{\log_3 \frac{5}{2}}'
-    op: 'Zamieniamy kolejność wykładników na mocy prawa $(a^m)^n = (a^n)^m$'
-    why: 'Umieszczenie wykładnika $\log_3 \frac{5}{2}$ bezpośrednio przy podstawie $3$ pozwoli zastosować tożsamość zasadniczą.'
-  - label: Krok 5 – Zmiana kolejności wykładników
-    eq: '\left(3^{\log_3 \frac{5}{2}}\right)^2'
-    op: 'Stosujemy tożsamość zasadniczą $3^{\log_3 \frac{5}{2}} = \frac{5}{2}$'
-    why: 'Z definicji logarytmu podniesienie podstawy $3$ do wykładnika $\log_3 \frac{5}{2}$ daje dokładnie liczbę $\frac{5}{2}$.'
-  - label: Krok 6 – Zastosowanie tożsamości zasadniczej
-    eq: '\left(\frac{5}{2}\right)^2'
-    op: 'Podnosimy ułamek $\frac{5}{2}$ do kwadratu'
-    why: 'Wykonujemy ostatnie działanie arytmetyczne, aby zapisać wynik jako ułamek nieskracalny.'
-  - label: Krok 7 – Wynik końcowy
-    eq: '\frac{25}{4}'
+  - label: 'Wykładnik'
+    eq: '\log_3 5 - \frac{1}{2}\log_3 4'
+    op: 'Czynnik $\frac{1}{2}$ przenosimy do wykładnika liczby logarytmowanej'
+    why: 'Logarytm to wykładnik. Podniesienie liczby do potęgi $m$ mnoży jej wykładnik przez $m$, stąd $m\log_a b = \log_a(b^m)$ – czytamy ten wzór od lewej do prawej.'
+  - eq: '\log_3 5 - \log_3\left(4^{\frac{1}{2}}\right)'
+    op: 'Liczymy $4^{\frac{1}{2}} = \sqrt{4} = 2$'
+    why: 'Wykładnik $\frac{1}{2}$ oznacza pierwiastek kwadratowy, bo $\left(4^{\frac{1}{2}}\right)^2 = 4^1$.'
+  - eq: '\log_3 5 - \log_3 2'
+    op: 'Różnicę logarytmów zwijamy w logarytm ilorazu'
+    why: 'Prawo ilorazu $\log_a x - \log_a y = \log_a \frac{x}{y}$: przy dzieleniu potęg o tej samej podstawie wykładniki się odejmują, a logarytmy to właśnie wykładniki.'
+  - eq: '\log_3 \frac{5}{2}'
+    op: 'Wstawiamy uproszczony wykładnik do potęgi'
+  - label: 'Potęga'
+    eq: '9^{\log_3 5 - \frac{1}{2}\log_3 4} = 9^{\log_3 \frac{5}{2}}'
+    op: 'Zapisujemy $9 = 3^2$'
+    why: 'Tożsamość $a^{\log_a b} = b$ wymaga, by podstawa potęgi była taka sama jak podstawa logarytmu w wykładniku – tu obie mają być trójką.'
+  - eq: '9^{\log_3 \frac{5}{2}} = \left(3^2\right)^{\log_3 \frac{5}{2}}'
+    op: 'Zamieniamy kolejność wykładników'
+    why: '$(a^m)^n = a^{m \cdot n} = (a^n)^m$, bo mnożenie wykładników jest przemienne. Dzięki temu $\log_3 \frac{5}{2}$ staje tuż przy trójce.'
+  - eq: '\left(3^2\right)^{\log_3 \frac{5}{2}} = \left(3^{\log_3 \frac{5}{2}}\right)^2'
+    op: 'Stosujemy tożsamość $3^{\log_3 \frac{5}{2}} = \frac{5}{2}$'
+    why: '$\log_3 \frac{5}{2}$ to z definicji ten wykładnik, do którego trzeba podnieść $3$, żeby dostać $\frac{5}{2}$ – więc podniesienie trójki do niego daje dokładnie $\frac{5}{2}$.'
+  - eq: '\left(\frac{5}{2}\right)^2'
+    op: 'Podnosimy do kwadratu licznik i mianownik'
+final: '9^{\log_3 5 - \frac{1}{2}\log_3 4} = \frac{25}{4}'
 result: 'Wartość wyrażenia $9^{\log_3 5 - \frac{1}{2}\log_3 4}$ wynosi $\frac{25}{4}$ (czyli $6{,}25$).'
 ```
 
@@ -184,23 +183,23 @@ Ile kroków „razy $4$” mieści się w trzech krokach „razy $2$”? Dokład
 
 ```derivation
 title: Wyprowadzenie wzoru na zamianę podstawy logarytmu
-intro: 'Załóżmy, że $a > 0$, $a \neq 1$, $b > 0$ oraz wybrana nowa podstawa spełnia warunki $c > 0$, $c \neq 1$. Oznaczmy szukany logarytm jedną literą $x = \log_a b$.'
+intro: 'Załóżmy, że $a > 0$, $a \neq 1$, $b > 0$ oraz wybrana nowa podstawa spełnia warunki $c > 0$, $c \neq 1$.'
+task: '\log_a b = \frac{\log_c b}{\log_c a}'
+idea: 'Szukany logarytm oznaczamy $x$ i zamieniamy na potęgę $a^x = b$. Logarytmujemy obie strony przy nowej podstawie $c$ – prawo potęgi wyciąga $x$ z wykładnika – i zostaje zwykłe równanie liniowe. Sens wzoru: $\log_c$ liczy „skoki razy $c$”. Do $b$ trzeba $\log_c b$ takich skoków, a jeden skok „razy $a$” to $\log_c a$ skoków „razy $c$” – skoków „razy $a$” mieści się więc tam $\frac{\log_c b}{\log_c a}$.'
 steps:
-  - label: Krok 1 – Przejście z logarytmu do postaci potęgowej
-    text: 'Z definicji logarytmu równość $x = \log_a b$ jest równoważna równaniu:'
+  - text: 'Oznaczamy $x = \log_a b$. Z definicji logarytmu:'
     eq: 'a^x = b'
-    op: 'Obliczamy logarytm o nowej podstawie $c$ z obu stron równania'
-    why: 'Obie strony równania są liczbami ściśle dodatnimi ($a^x > 0$ oraz $b > 0$), więc logarytmy o podstawie $c$ z obu stron istnieją i są sobie równe. W ten sposób wprowadzamy do równania pożądaną podstawę $c$.'
-  - label: Krok 2 – Zlogarytmowanie obu stron przy podstawie c
-    eq: '\log_c(a^x) = \log_c b'
-    op: 'Wyciągamy wykładnik $x$ przed znak logarytmu ze wzoru $\log_c(a^x) = x \cdot \log_c a$'
-    why: 'Dotąd szukana liczba $x$ była uwięziona w wykładniku potęgi. Prawo logarytmu potęgi zamienia potęgowanie w zwykłe mnożenie przez $x$.'
-  - label: Krok 3 – Wyłączenie wykładnika x przed logarytm
-    eq: 'x \cdot \log_c a = \log_c b'
-    op: 'Dzielimy obie strony równania przez $\log_c a$ i podstawiamy z powrotem $x = \log_a b$'
-    why: 'Możemy bezpiecznie podzielić przez $\log_c a$, ponieważ z założenia $a \neq 1$, co gwarantuje, że $\log_c a \neq 0$ (gdyż $c^0 = 1 \neq a$).'
-  - label: Krok 4 – Wyznaczenie x i powrót do oznaczenia pierwotnego
-    eq: '\log_a b = \frac{\log_c b}{\log_c a}'
+    op: 'Logarytmujemy obie strony przy podstawie $c$'
+    why: 'Obie strony to ta sama liczba dodatnia ($a^x > 0$ i $b > 0$), więc ich logarytmy o podstawie $c$ istnieją i są równe. Tak do równania wchodzi nowa podstawa.'
+  - eq: '\log_c(a^x) = \log_c b'
+    op: 'Wyciągamy wykładnik $x$ przed logarytm'
+    why: 'Prawo logarytmu potęgi $\log_c(a^x) = x \cdot \log_c a$: podniesienie $a$ do potęgi $x$ to $x$ razy powtórzony skok „razy $a$”, a każdy taki skok to $\log_c a$ skoków „razy $c$”. Niewiadoma $x$ przestaje być wykładnikiem.'
+  - eq: 'x \cdot \log_c a = \log_c b'
+    op: 'Dzielimy obie strony przez $\log_c a$'
+    why: 'Wolno, bo $\log_c a \neq 0$: logarytm jest zerem tylko dla liczby $1$ (bo $c^0 = 1$), a z założenia $a \neq 1$.'
+  - eq: 'x = \frac{\log_c b}{\log_c a}'
+    op: 'Wracamy do oznaczenia $x = \log_a b$'
+final: '\log_a b = \frac{\log_c b}{\log_c a}'
 result: 'Dla dowolnych liczb $a > 0$ ($a \neq 1$), $b > 0$ oraz $c > 0$ ($c \neq 1$) zachodzi wzór na zamianę podstawy: $\log_a b = \frac{\log_c b}{\log_c a}$.'
 ```
 
@@ -241,49 +240,56 @@ Ze wzoru na zamianę podstawy wynikają bezpośrednio dwa skróty rachunkowe, kt
 ```derivation
 title: Dwa ważne wnioski ze wzoru na zamianę podstawy
 intro: 'Wyprowadzamy wzór na zamianę podstawy z liczbą logarytmowaną oraz wzór na wyciąganie wykładnika z podstawy logarytmu.'
-steps:
-  - label: Wniosek 1 – Zamiana miejscami podstawy a i argumentu b (dla b ≠ 1)
-    text: 'We wzorze $\log_a b = \frac{\log_c b}{\log_c a}$ przyjmujemy jako nową podstawę liczbę $c = b$ (jest to dozwolone, ponieważ $b > 0$ oraz zakładamy $b \neq 1$):'
-    eq: '\log_a b = \frac{\log_b b}{\log_b a}'
-    op: 'Korzystamy z faktu, że $\log_b b = 1$'
-    why: 'Dla każdej dozwolonej podstawy $b$ zachodzi $b^1 = b$, więc cały licznik upraszcza się do jedynki.'
-  - label: Postać końcowa Wniosku 1
-    eq: '\log_a b = \frac{1}{\log_b a}'
-    note: 'Zamiana podstawy i liczby logarytmowanej miejscami daje odwrotność logarytmu: na przykład $\log_8 2$ to odwrotność $\log_2 8$, czyli $\frac{1}{3}$.'
-    op: 'Przechodzimy do Wniosku 2 – badamy logarytm o podstawie będącej potęgą $a^k$ (dla $k \neq 0$)'
-    why: 'W zadaniach często pojawiają się podstawy takie jak $4 = 2^2$, $8 = 2^3$, $\frac{1}{2} = 2^{-1}$ albo $\sqrt{3} = 3^{\frac{1}{2}}$. Wyprowadzimy regułę sprowadzającą takie podstawy do $a$.'
-  - label: Wniosek 2 – Wykładnik w podstawie logarytmu
-    text: 'We wzorze na zamianę podstawy dla $\log_{a^k} b$ wybieramy nową podstawę równą $a$:'
-    eq: '\log_{a^k} b = \frac{\log_a b}{\log_a(a^k)}'
-    op: 'Upraszczamy mianownik ze wzoru $\log_a(a^k) = k$'
-    why: 'Ponieważ $\log_a a = 1$, prawo logarytmu potęgi redukuje mianownik dokładnie do liczby $k \neq 0$.'
-  - label: Postać końcowa Wniosku 2
-    eq: '\log_{a^k} b = \frac{1}{k}\log_a b'
-result: 'Zapamiętaj oba wnioski: $\log_a b = \frac{1}{\log_b a}$ (dla $a, b > 0$, $a \neq 1$, $b \neq 1$) oraz $\log_{a^k} b = \frac{1}{k}\log_a b$ (dla $a > 0$, $a \neq 1$, $b > 0$, $k \neq 0$). Intuicja dla drugiego wzoru jest prosta: na miarce logarytmicznej skok „razy $a^k$” jest $k$ razy dłuższy niż skok „razy $a$” (dla $k < 0$ prowadzi w przeciwną stronę), więc liczba skoków potrzebnych, by dojść od $1$ do $b$, dzieli się przez $k$.'
+idea: 'Oba wnioski dostajemy ze wzoru $\log_a b = \frac{\log_c b}{\log_c a}$, dobierając nową podstawę $c$ tak, żeby jeden z logarytmów dało się policzyć w pamięci.'
+parts:
+  - label: 'Wniosek 1 ($b \neq 1$)'
+    task: '\log_a b = \frac{1}{\log_b a}'
+    idea: 'Za nową podstawę bierzemy $c = b$ – wolno, bo $b > 0$ i $b \neq 1$.'
+    steps:
+      - eq: '\log_a b = \frac{\log_b b}{\log_b a}'
+        op: 'W liczniku $\log_b b = 1$'
+        why: '$b^1 = b$ – żeby z $b$ dostać $b$, wystarczy wykładnik $1$.'
+    final: '\log_a b = \frac{1}{\log_b a}'
+  - label: 'Wniosek 2 ($k \neq 0$)'
+    task: '\log_{a^k} b = \frac{1}{k}\log_a b'
+    idea: 'Podstawy typu $4 = 2^2$, $8 = 2^3$, $\frac{1}{2} = 2^{-1}$ czy $\sqrt{3} = 3^{\frac{1}{2}}$ to potęgi prostszej liczby $a$. Za nową podstawę bierzemy właśnie $c = a$.'
+    steps:
+      - eq: '\log_{a^k} b = \frac{\log_a b}{\log_a(a^k)}'
+        op: 'W mianowniku $\log_a(a^k) = k$'
+        why: 'Pytamy, do jakiej potęgi podnieść $a$, żeby dostać $a^k$ – oczywiście do $k$. Mianownik nie jest zerem, bo $k \neq 0$.'
+    final: '\log_{a^k} b = \frac{1}{k}\log_a b'
+result: 'Zapamiętaj oba wnioski: $\log_a b = \frac{1}{\log_b a}$ (dla $a, b > 0$, $a \neq 1$, $b \neq 1$) – na przykład $\log_8 2$ to odwrotność $\log_2 8$, czyli $\frac{1}{3}$ – oraz $\log_{a^k} b = \frac{1}{k}\log_a b$ (dla $a > 0$, $a \neq 1$, $b > 0$, $k \neq 0$). Intuicja dla drugiego wzoru jest prosta: na miarce logarytmicznej skok „razy $a^k$” jest $k$ razy dłuższy niż skok „razy $a$” (dla $k < 0$ prowadzi w przeciwną stronę), więc liczba skoków potrzebnych, by dojść od $1$ do $b$, dzieli się przez $k$.'
 ```
 
 Sprawdźmy oba wnioski w działaniu na wyrażeniu łączącym trzy różne podstawy: $4$, $3$ oraz $\frac{1}{2}$.
 
 ```derivation
-title: Obliczanie wyrażenia z trzema różnymi podstawami
-intro: 'Obliczamy dokładną wartość wyrażenia $\log_4 9 \cdot \log_3 8 - \log_{\frac{1}{2}} 16$.'
+title: Wyrażenie z trzema różnymi podstawami
+task: '\log_4 9 \cdot \log_3 8 - \log_{\frac{1}{2}} 16'
+idea: 'Liczby $4$, $8$, $16$ i $\frac{1}{2}$ to potęgi dwójki, więc wszystko przeliczamy na podstawę $2$. Wtedy $\log_2 3$ pojawi się i w liczniku, i w mianowniku – i się skróci.'
 steps:
-  - label: Krok 1 – Wybór wspólnej podstawy
-    text: 'Liczby $4$, $8$, $\frac{1}{2}$ oraz $16$ są potęgami dwójki. Przeliczymy wszystkie składniki na podstawę $2$.'
+  - label: 'Iloczyn'
     eq: '\log_4 9 \cdot \log_3 8 - \log_{\frac{1}{2}} 16'
-    op: 'Stosujemy wzór na zamianę podstawy w pierwszych dwóch logarytmach, a w trzecim zapisujemy podstawę i argument jako potęgi dwójki'
-    why: 'Wprowadzenie wspólnej podstawy $2$ sprawi, że czynnik $\log_2 3$ pojawi się jednocześnie w liczniku i w mianowniku, co umożliwi jego skrócenie.'
-  - label: Krok 2 – Sprowadzenie wszystkich logarytmów do podstawy 2
-    eq: '\frac{\log_2 9}{\log_2 4} \cdot \frac{\log_2 8}{\log_2 3} - \log_{2^{-1}} (2^4)'
-    op: 'Zapisujemy $9 = 3^2$, wyciągamy wykładnik $2$ przed logarytm, obliczamy $\log_2 4 = 2$ i $\log_2 8 = 3$ oraz przekształcamy trzeci składnik wzorem na wykładnik w podstawie'
-    why: 'Z prawa logarytmu potęgi mamy $\log_2(3^2) = 2\log_2 3$, a z drugiego wniosku $\log_{2^{-1}}(2^4) = \frac{1}{-1}\log_2(2^4) = \frac{4}{-1}\log_2 2 = -4$.'
-  - label: Krok 3 – Uproszczenie ułamków i odjemnika
-    eq: '\frac{2\log_2 3}{2} \cdot \frac{3}{\log_2 3} - (-4)'
-    op: 'Skracamy dwójki w pierwszym ułamku, niezerowy czynnik $\log_2 3$ między licznikiem a mianownikiem oraz zamieniamy odejmowanie liczby $-4$ na dodawanie $+4$'
-    why: 'Ponieważ $3 \neq 1$, mamy $\log_2 3 \neq 0$, więc skrócenie przez $\log_2 3$ jest w pełni poprawne. Z kolei odejmowanie liczby ujemnej $-4$ daje $+4$.'
-  - label: Krok 4 – Obliczenie końcowe
-    eq: '3 + 4 = 7'
-result: 'Wartość wyrażenia $\log_4 9 \cdot \log_3 8 - \log_{\frac{1}{2}} 16$ wynosi dokładnie $7$.'
+    op: 'Dwa pierwsze logarytmy przeliczamy na podstawę $2$'
+    why: 'Wzór na zamianę podstawy: $\log_a b = \frac{\log_2 b}{\log_2 a}$. Wybieramy $2$, bo $4$ i $8$ są jej potęgami – ich logarytmy policzymy w pamięci.'
+  - eq: '\frac{\log_2 9}{\log_2 4} \cdot \frac{\log_2 8}{\log_2 3} - \log_{\frac{1}{2}} 16'
+    op: 'Liczymy $\log_2 4 = 2$ i $\log_2 8 = 3$, a $9$ zapisujemy jako $3^2$'
+    why: '$2^2 = 4$ i $2^3 = 8$. Dziewiątkę zapisujemy jako potęgę trójki, żeby w liczniku też pojawił się $\log_2 3$.'
+  - eq: '\frac{\log_2(3^2)}{2} \cdot \frac{3}{\log_2 3} - \log_{\frac{1}{2}} 16'
+    op: 'Wyciągamy wykładnik: $\log_2(3^2) = 2\log_2 3$'
+    why: 'Prawo logarytmu potęgi – podniesienie liczby do kwadratu podwaja jej wykładnik.'
+  - eq: '\frac{2\log_2 3}{2} \cdot \frac{3}{\log_2 3} - \log_{\frac{1}{2}} 16'
+    op: 'Skracamy $2$ oraz $\log_2 3$'
+    why: 'Wolno, bo $\log_2 3 \neq 0$ – logarytm jest zerem tylko dla liczby $1$. Z iloczynu zostaje $3$.'
+  - label: 'Ostatni składnik'
+    eq: '3 - \log_{\frac{1}{2}} 16'
+    op: 'Zapisujemy $\frac{1}{2} = 2^{-1}$ oraz $16 = 2^4$'
+  - eq: '3 - \log_{2^{-1}}(2^4)'
+    op: 'Wykładnik liczby logarytmowanej idzie do licznika, wykładnik podstawy – do mianownika'
+    why: 'Z obu praw razem: $\log_{a^k}(b^m) = \frac{m}{k}\log_a b$, więc tutaj wychodzi $\frac{4}{-1}\log_2 2 = -4$. Sprawdzenie: $\left(\frac{1}{2}\right)^{-4} = 2^4 = 16$.'
+  - eq: '3 - (-4) = 3 + 4'
+    op: 'Odjęcie liczby ujemnej to dodanie liczby przeciwnej'
+final: '\log_4 9 \cdot \log_3 8 - \log_{\frac{1}{2}} 16 = 7'
 ```
 
 ```callout
@@ -313,72 +319,76 @@ Rozwiąż trzy poniższe zadania na kartce, a potem porównaj każdy krok z peł
 title: Zadanie 1 – Podstawy ułamkowe i tożsamość potęgowa
 prompt: 'Oblicz dokładną wartość wyrażenia $\log_{\frac{1}{3}} 27 + \log_9 81 + 4^{\log_2 5}$.'
 hint: 'Oblicz każdy z trzech składników osobno: pierwszy sprowadź do potęg trójki, drugi odczytaj z definicji, a w trzecim zapisz $4 = 2^2$ i użyj tożsamości $2^{\log_2 5} = 5$.'
-steps:
-  - label: Krok 1 – Pierwszy składnik w postaci potęg liczby 3
-    text: 'Zapisujemy podstawę $\frac{1}{3}$ jako $3^{-1}$ oraz liczbę $27$ jako $3^3$:'
-    eq: '\log_{\frac{1}{3}} 27 = \log_{3^{-1}}(3^3)'
-    op: 'Wyciągamy wykładnik $3$ do licznika i wykładnik $-1$ do mianownika'
-    why: 'Łączymy oba prawa: najpierw wniosek o podstawie daje $\frac{1}{-1}\log_3(3^3)$, a potem logarytm potęgi wyciąga trójkę do licznika: $\frac{3}{-1}\log_3 3 = -3$. Sprawdzenie: $\left(\frac{1}{3}\right)^{-3}$ daje $3^3$, czyli $27$.'
-  - label: Krok 2 – Wartość pierwszego i drugiego składnika
-    eq: '\log_{\frac{1}{3}} 27 = -3 \qquad \text{oraz} \qquad \log_9 81 = 2'
-    note: 'Drugi składnik wynika wprost z równości $9^2 = 81$.'
-    op: 'Przekształcamy trzeci składnik $4^{\log_2 5}$, zapisując podstawę $4$ jako $2^2$'
-    why: 'Dopasowanie podstawy potęgi do podstawy logarytmu w wykładniku umożliwi zastosowanie tożsamości $2^{\log_2 5} = 5$.'
-  - label: Krok 3 – Zmiana podstawy potęgi w trzecim składniku
-    eq: '4^{\log_2 5} = \left(2^2\right)^{\log_2 5}'
-    op: 'Zamieniamy kolejność potęgowania i stosujemy tożsamość $2^{\log_2 5} = 5$'
-    why: 'Wyrażenie $\left(2^{\log_2 5}\right)^2$ redukuje się bezpośrednio do $5^2$.'
-  - label: Krok 4 – Wartość trzeciego składnika
-    eq: '\left(2^{\log_2 5}\right)^2 = 25'
-    op: 'Dodajemy wszystkie trzy wyznaczone liczby całkowite'
-    why: 'Każdy składnik sumy został już wyznaczony jako dokładna liczba całkowita.'
-  - label: Krok 5 – Zsumowanie wyników
-    eq: '-3 + 2 + 25 = 24'
-result: 'Wartość całego wyrażenia wynosi $24$.'
+idea: 'Każdy składnik liczymy osobno, a na końcu dodajemy. W logarytmach sprowadzamy podstawę i liczbę logarytmowaną do potęg tej samej liczby. W trzecim składniku dopasowujemy podstawę potęgi do podstawy logarytmu i używamy tożsamości $a^{\log_a b} = b$.'
+parts:
+  - label: 'Pierwszy składnik'
+    task: '\log_{\frac{1}{3}} 27'
+    steps:
+      - eq: '\log_{\frac{1}{3}} 27 = \log_{3^{-1}}(3^3)'
+        op: 'Wykładnik liczby logarytmowanej do licznika, wykładnik podstawy do mianownika'
+        why: 'Ze wzoru $\log_{a^k}(b^m) = \frac{m}{k}\log_a b$. Sprawdzenie: $\left(\frac{1}{3}\right)^{-3} = 3^3 = 27$, więc wykładnik $-3$ się zgadza.'
+      - eq: '\log_{\frac{1}{3}} 27 = \frac{3}{-1}\log_3 3'
+        op: '$\log_3 3 = 1$'
+    final: '\log_{\frac{1}{3}} 27 = -3'
+  - label: 'Drugi składnik'
+    task: '\log_9 81'
+    steps:
+      - eq: '9^2 = 81'
+        op: 'Wykładnik, który zamienia $9$ w $81$, to $2$'
+    final: '\log_9 81 = 2'
+  - label: 'Trzeci składnik'
+    task: '4^{\log_2 5}'
+    steps:
+      - eq: '4^{\log_2 5} = \left(2^2\right)^{\log_2 5}'
+        op: 'Zamieniamy kolejność wykładników'
+        why: 'Tożsamość $a^{\log_a b} = b$ wymaga tej samej podstawy potęgi i logarytmu – stąd $4 = 2^2$. A $(a^m)^n = (a^n)^m$, bo oba to $a^{mn}$.'
+      - eq: '\left(2^2\right)^{\log_2 5} = \left(2^{\log_2 5}\right)^2'
+        op: 'Tożsamość: $2^{\log_2 5} = 5$'
+        why: '$\log_2 5$ to wykładnik, który zamienia $2$ w $5$ – podniesienie dwójki do niego daje $5$.'
+      - eq: '\left(2^{\log_2 5}\right)^2 = 5^2'
+    final: '4^{\log_2 5} = 25'
+result: 'Dodajemy składniki: $-3 + 2 + 25 = 24$. Wartość całego wyrażenia wynosi $24$.'
 ```
 
 ```reveal
 title: Zadanie 2 – Wyrażanie jednego logarytmu za pomocą drugiego
 prompt: 'Wiedząc, że $\log_2 3 = a$, wyraź liczbę $\log_{12} 18$ za pomocą parametru $a$.'
 hint: 'Skoro dana liczba $a$ ma podstawę $2$, zamień podstawę w wyrażeniu $\log_{12} 18$ właśnie na $2$. Następnie rozłóż liczby $18$ i $12$ na czynniki pierwsze.'
+idea: 'Dana liczba $a$ to logarytm o podstawie $2$, więc $\log_{12} 18$ przeliczamy wzorem na zamianę podstawy właśnie na podstawę $2$. Liczby $18$ i $12$ rozkładamy na czynniki pierwsze – są w nich tylko dwójki i trójki, a $\log_2 2 = 1$ i $\log_2 3 = a$.'
 steps:
-  - label: Krok 1 – Zamiana podstawy na podstawę 2 z treści zadania
-    eq: '\log_{12} 18 = \frac{\log_2 18}{\log_2 12}'
-    op: 'Rozkładamy liczby $18$ oraz $12$ na czynniki pierwsze'
-    why: 'Rozkład na czynniki pierwsze ujawnia wyłącznie dwójki i trójki, dzięki czemu każdy logarytm sprowadzimy do $\log_2 2 = 1$ lub do $\log_2 3 = a$.'
-  - label: Krok 2 – Rozkład liczb logarytmowanych na czynniki pierwsze
-    eq: '\frac{\log_2 18}{\log_2 12} = \frac{\log_2(2 \cdot 3^2)}{\log_2(2^2 \cdot 3)}'
-    op: 'Stosujemy wzór na logarytm iloczynu w liczniku i w mianowniku'
-    why: 'Rozbicie iloczynów na sumy oddziela potęgi dwójki od potęg trójki.'
-  - label: Krok 3 – Rozbicie na sumy logarytmów
-    eq: '\frac{\log_2 2 + \log_2(3^2)}{\log_2(2^2) + \log_2 3}'
-    op: 'Wyciągamy wykładniki przed znak logarytmu i podstawiamy $\log_2 2 = 1$ oraz $\log_2 3 = a$'
-    why: 'Prawo logarytmu potęgi redukuje wyrażenie $\log_2(3^2)$ do $2a$ oraz wyrażenie $\log_2(2^2)$ do $2$.'
-  - label: Krok 4 – Podstawienie parametru a
-    eq: '\frac{1 + 2a}{2 + a}'
-result: 'Szukane wyrażenie ma postać $\log_{12} 18 = \frac{1 + 2a}{2 + a}$.'
+  - eq: '\log_{12} 18 = \frac{\log_2 18}{\log_2 12}'
+    op: 'Rozkładamy $18 = 2 \cdot 3^2$ i $12 = 2^2 \cdot 3$'
+  - eq: '\log_{12} 18 = \frac{\log_2(2 \cdot 3^2)}{\log_2(2^2 \cdot 3)}'
+    op: 'Logarytm iloczynu zamieniamy na sumę logarytmów'
+    why: '$\log_2(xy) = \log_2 x + \log_2 y$: przy mnożeniu potęg dwójki wykładniki się dodają, a logarytmy to wykładniki.'
+  - eq: '\log_{12} 18 = \frac{\log_2 2 + \log_2(3^2)}{\log_2(2^2) + \log_2 3}'
+    op: 'Wyciągamy wykładniki przed logarytmy'
+    why: 'Prawo logarytmu potęgi: $\log_2(3^2) = 2\log_2 3$ oraz $\log_2(2^2) = 2\log_2 2$.'
+  - eq: '\log_{12} 18 = \frac{\log_2 2 + 2\log_2 3}{2\log_2 2 + \log_2 3}'
+    op: 'Podstawiamy $\log_2 2 = 1$ oraz $\log_2 3 = a$'
+final: '\log_{12} 18 = \frac{1 + 2a}{2 + a}'
 ```
 
 ```reveal
 title: Zadanie 3 – Łańcuchowe skracanie iloczynu logarytmów
 prompt: 'Oblicz dokładną wartość iloczynu $\log_2 5 \cdot \log_5 9 \cdot \log_3 4$.'
 hint: 'Zamień wszystkie czynniki na jedną wspólną podstawę, na przykład na podstawę $2$, i poszukaj par identycznych logarytmów w liczniku i mianowniku.'
+idea: 'Wszystkie czynniki przeliczamy na jedną podstawę, np. $2$. W takim łańcuchu licznik jednego czynnika skraca się z mianownikiem następnego – jak w $\frac{a}{b} \cdot \frac{b}{c} = \frac{a}{c}$.'
 steps:
-  - label: Krok 1 – Przeliczenie drugiego i trzeciego czynnika na podstawę 2
-    eq: '\log_2 5 \cdot \log_5 9 \cdot \log_3 4 = \log_2 5 \cdot \frac{\log_2 9}{\log_2 5} \cdot \frac{\log_2 4}{\log_2 3}'
-    op: 'Skracamy niezerowy czynnik $\log_2 5$ oraz zapisujemy $9 = 3^2$ i $\log_2 4 = 2$'
-    why: 'Ponieważ $5 \neq 1$, mamy $\log_2 5 \neq 0$, więc skrócenie jest uprawnione. Zapisanie $9$ jako potęgi trójki przygotuje kolejne skrócenie przez $\log_2 3$.'
-  - label: Krok 2 – Postać po pierwszym skróceniu
-    eq: '\frac{\log_2(3^2) \cdot 2}{\log_2 3}'
-    op: 'Wyciągamy wykładnik $2$ z wyrażenia $\log_2(3^2)$ przed logarytm'
-    why: 'Ujawnimy w liczniku czynnik $\log_2 3$ identyczny z mianownikiem.'
-  - label: Krok 3 – Wyłączenie wykładnika w liczniku
-    eq: '\frac{2\log_2 3 \cdot 2}{\log_2 3}'
-    op: 'Skracamy niezerowy czynnik $\log_2 3$ i mnożymy $2 \cdot 2$'
-    why: 'Ponieważ $3 \neq 1$, zachodzi $\log_2 3 \neq 0$, więc ułamek upraszcza się do liczby całkowitej.'
-  - label: Krok 4 – Wynik końcowy
-    eq: '2 \cdot 2 = 4'
-result: 'Iloczyn $\log_2 5 \cdot \log_5 9 \cdot \log_3 4$ jest równy $4$.'
+  - eq: '\log_2 5 \cdot \log_5 9 \cdot \log_3 4 = \log_2 5 \cdot \frac{\log_2 9}{\log_2 5} \cdot \frac{\log_2 4}{\log_2 3}'
+    op: 'Skracamy $\log_2 5$'
+    why: 'Wolno, bo $\log_2 5 \neq 0$ – logarytm jest zerem tylko dla liczby $1$.'
+  - eq: '\frac{\log_2 9 \cdot \log_2 4}{\log_2 3}'
+    op: 'Zapisujemy $9 = 3^2$ i liczymy $\log_2 4 = 2$'
+  - eq: '\frac{\log_2(3^2) \cdot 2}{\log_2 3}'
+    op: 'Wyciągamy wykładnik: $\log_2(3^2) = 2\log_2 3$'
+    why: 'Prawo logarytmu potęgi – teraz w liczniku jest ten sam czynnik $\log_2 3$ co w mianowniku.'
+  - eq: '\frac{2\log_2 3 \cdot 2}{\log_2 3}'
+    op: 'Skracamy $\log_2 3$'
+    why: 'Wolno, bo $\log_2 3 \neq 0$.'
+  - eq: '2 \cdot 2'
+    op: 'Mnożymy'
+final: '\log_2 5 \cdot \log_5 9 \cdot \log_3 4 = 4'
 ```
 
 ## Sprawdź się

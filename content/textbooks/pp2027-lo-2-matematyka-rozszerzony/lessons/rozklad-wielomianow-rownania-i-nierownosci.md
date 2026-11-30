@@ -90,31 +90,27 @@ text: |
 Zobacz, jak w praktyce łączymy twierdzenie o pierwiastkach całkowitych z twierdzeniem Bézouta, aby rozłożyć wielomian $W(x) = x^3 - 2x^2 - 5x + 6$.
 
 ```derivation
-title: Wyznaczanie pierwiastków całkowitych i rozkład wielomianu trzeciego stopnia
-intro: 'Rozłóż wielomian $W(x) = x^3 - 2x^2 - 5x + 6$ na czynniki liniowe i wyznacz wszystkie jego pierwiastki.'
+title: Pierwiastki całkowite i rozkład wielomianu trzeciego stopnia
+intro: 'Rozłóż wielomian na czynniki liniowe i wyznacz wszystkie jego pierwiastki.'
+task: 'W(x) = x^3 - 2x^2 - 5x + 6'
+idea: 'Pierwiastka całkowitego szukamy tylko wśród dzielników wyrazu wolnego $6$ (twierdzenie o pierwiastkach całkowitych). Gdy znajdziemy liczbę $r$, dla której $W(r) = 0$, twierdzenie Bézouta mówi, że $W(x)$ dzieli się przez $(x - r)$. Po podzieleniu zostaje trójmian kwadratowy, który rozkładamy za pomocą delty.'
 steps:
-  - label: Krok 1 – Lista kandydatów na pierwiastki całkowite
-    text: 'Wszystkie współczynniki wielomianu $W(x)$ są całkowite, a wyraz wolny wynosi $a_0 = 6$. Wypisujemy wszystkie całkowite dzielniki liczby $6$.'
-    eq: 'D_6 = \{-6,\; -3,\; -2,\; -1,\; 1,\; 2,\; 3,\; 6\}'
-    op: 'Sprawdzamy wartość wielomianu dla najprostszego kandydata $x = 1$'
-    why: 'Zaczynamy od $x = 1$ oraz $x = -1$, ponieważ dla tych liczb potęgi oblicza się najszybciej – dla $x = 1$ wystarczy zsumować same współczynniki wielomianu.'
-  - label: Krok 2 – Podstawienie pierwszego kandydata
-    eq: 'W(1) = 1^3 - 2 \cdot 1^2 - 5 \cdot 1 + 6'
-    op: 'Obliczamy sumę liczb po prawej stronie'
-    why: 'Sprawdzamy, czy wartość $W(1)$ jest równa zero, co potwierdziłoby, że liczba $1$ jest pierwiastkiem.'
-  - label: Krok 3 – Potwierdzenie pierwiastka
-    eq: 'W(1) = 0'
-    op: 'Dzielimy wielomian $W(x)$ przez dwumian $(x - 1)$'
-    why: 'Na mocy twierdzenia Bézouta równość $W(1) = 0$ oznacza, że wielomian $W(x)$ jest podzielny bez reszty przez dwumian $(x - 1)$. Dzielenie obniży stopień pozostałego czynnika z trzeciego do drugiego.'
-  - label: Krok 4 – Zapis po dzieleniu przez dwumian
-    text: 'Ze schematu Hornera dla $a = 1$ i współczynników $1, -2, -5, 6$ otrzymujemy współczynniki ilorazu $1, -1, -6$ oraz resztę $0$.'
-    eq: 'W(x) = (x - 1)(x^2 - x - 6)'
-    note: 'Poprawność dzielenia potwierdza wymnożenie czynników $(x - 1)$ i $(x^2 - x - 6)$.'
-    op: 'Obliczamy wyróżnik $\Delta$ trójmianu kwadratowego $x^2 - x - 6$'
-    why: 'Czynnik $x^2 - x - 6$ ma stopień drugi, więc rozłożymy go na czynniki liniowe za pomocą wyróżnika $\Delta$.'
-  - label: Krok 5 – Pierwiastki trójmianu kwadratowego
-    text: 'Dla trójmianu $x^2 - x - 6$ otrzymujemy $\Delta = (-1)^2 - 4 \cdot 1 \cdot (-6) = 25$ (czyli $\sqrt{\Delta} = 5$), skąd wyznaczamy pierwiastki $x_2 = \frac{1 - 5}{2} = -2$ oraz $x_3 = \frac{1 + 5}{2} = 3$.'
-    eq: 'W(x) = (x - 1)(x + 2)(x - 3)'
+  - eq: 'D_6 = \{-6,\; -3,\; -2,\; -1,\; 1,\; 2,\; 3,\; 6\}'
+    op: 'Sprawdzamy najprostszego kandydata $x = 1$'
+    why: 'Współczynniki są całkowite, więc każdy pierwiastek całkowity dzieli wyraz wolny $6$ – szansę ma tylko tych osiem liczb. Zaczynamy od $1$, bo każda potęga jedynki to $1$: $W(1)$ to po prostu suma współczynników.'
+  - eq: 'W(1) = 1^3 - 2 \cdot 1^2 - 5 \cdot 1 + 6 = 1 - 2 - 5 + 6 = 0'
+    op: 'Dzielimy $W(x)$ przez dwumian $(x - 1)$'
+    why: 'Twierdzenie Bézouta: reszta z dzielenia $W(x)$ przez $(x - r)$ jest równa $W(r)$. Skoro $W(1) = 0$, reszta jest zerowa, więc $W(x) = (x - 1) \cdot Q(x)$, a iloraz $Q(x)$ ma stopień o jeden niższy.'
+  - eq: 'W(x) = (x - 1)(x^2 - x - 6)'
+    note: 'Ze schematu Hornera dla $x = 1$ i współczynników $1, -2, -5, 6$ otrzymujemy współczynniki ilorazu $1, -1, -6$ oraz resztę $0$.'
+    op: 'Liczymy pierwiastki trójmianu $x^2 - x - 6$'
+    why: 'Czynnik kwadratowy rozłożymy, gdy znajdziemy jego pierwiastki – wzorem z deltą.'
+  - eq: '\Delta = (-1)^2 - 4 \cdot 1 \cdot (-6) = 1 + 24 = 25, \quad \sqrt{\Delta} = 5'
+    op: 'Podstawiamy do wzorów na pierwiastki'
+  - eq: 'x_2 = \frac{1 - 5}{2} = -2, \qquad x_3 = \frac{1 + 5}{2} = 3'
+    op: 'Zapisujemy trójmian w postaci iloczynowej'
+    why: 'Trójmian o współczynniku $a = 1$ i pierwiastkach $x_2$, $x_3$ to $(x - x_2)(x - x_3)$, czyli tu $(x + 2)(x - 3)$.'
+final: 'W(x) = (x - 1)(x + 2)(x - 3)'
 result: 'Wielomian $W(x)$ ma trzy pierwiastki całkowite: $-2$, $1$ oraz $3$. Wszystkie trzy należą do zbioru dzielników wyrazu wolnego $6$.'
 ```
 
@@ -135,32 +131,27 @@ $$
 Połączenie wyłączania wspólnego jednomianu z grupowaniem wyrazów pozwala sprawnie rozwiązywać równania czwartego stopnia.
 
 ```derivation
-title: Rozwiązanie równania czwartego stopnia przez wyłączanie czynnika i grupowanie
-intro: 'Rozwiąż równanie wielomianowe $x^4 - 2x^3 - 9x^2 + 18x = 0$.'
+title: Równanie czwartego stopnia – wyłączanie czynnika i grupowanie
+task: 'x^4 - 2x^3 - 9x^2 + 18x = 0'
+idea: 'Iloczyn jest równy zero tylko wtedy, gdy któryś z czynników jest zerem – dlatego lewą stronę zamieniamy na iloczyn. Najpierw wyłączamy $x$, potem grupujemy wyrazy w nawiasie parami tak, żeby z obu par wyszedł ten sam dwumian.'
 steps:
-  - label: Krok 1 – Równanie wyjściowe
-    eq: 'x^4 - 2x^3 - 9x^2 + 18x = 0'
-    op: 'Wyłączamy wspólny jednomian $x$ przed nawias'
-    why: 'Każdy składnik lewej strony dzieli się przez $x$. Wyłączenie zmiennej $x$ zamiast dzielenia równania przez $x$ chroni nas przed zgubieniem pierwiastka $x = 0$ i obniża stopień wyrażenia w nawiasie do trzeciego.'
-  - label: Krok 2 – Wyłączenie jednomianu
-    eq: 'x(x^3 - 2x^2 - 9x + 18) = 0'
-    op: 'Grupujemy wyrazy w nawiasie parami: z pierwszej pary wyłączamy $x^2$, a z drugiej $-9$'
-    why: 'W obu parach drugi współczynnik jest równy pierwszemu pomnożonemu przez $-2$. Wyłączenie liczby $-9$ (ze znakiem minus) sprawi, że w drugim nawiasie również powstanie dwumian $(x - 2)$.'
-  - label: Krok 3 – Wyłonienie wspólnego dwumianu
-    eq: 'x\bigl(x^2(x - 2) - 9(x - 2)\bigr) = 0'
+  - eq: 'x^4 - 2x^3 - 9x^2 + 18x = 0'
+    op: 'Wyłączamy wspólny czynnik $x$ przed nawias'
+    why: 'Każdy wyraz zawiera $x$. Wyłączamy go zamiast dzielić równanie przez $x$: dzielenie przez $x$ jest niedozwolone, gdy $x = 0$, i zgubiłoby pierwiastek $0$.'
+  - eq: 'x(x^3 - 2x^2 - 9x + 18) = 0'
+    op: 'W nawiasie z pierwszej pary wyłączamy $x^2$, a z drugiej $-9$'
+    why: 'W obu parach drugi współczynnik to pierwszy razy $-2$: $x^3 - 2x^2 = x^2(x - 2)$ i $-9x + 18 = -9(x - 2)$. Wyłączamy $-9$ razem z minusem, żeby w obu nawiasach stał ten sam dwumian $(x - 2)$.'
+  - eq: 'x\bigl(x^2(x - 2) - 9(x - 2)\bigr) = 0'
     op: 'Wyłączamy wspólny dwumian $(x - 2)$ przed nawias'
-    why: 'Dwumian $(x - 2)$ mnoży oba składniki w dużym nawiasie, dzięki czemu różnica przekształca się w czysty iloczyn.'
-  - label: Krok 4 – Iloczyn z czynnikiem kwadratowym
-    eq: 'x(x - 2)(x^2 - 9) = 0'
-    op: 'Rozkładamy czynnik $x^2 - 9$ ze wzoru na różnicę kwadratów'
-    why: 'Zapisanie $x^2 - 3^2$ jako $(x - 3)(x + 3)$ daje pełną postać iloczynową z samymi czynnikami liniowymi.'
-  - label: Krok 5 – Pełna postać iloczynowa
-    eq: 'x(x - 2)(x - 3)(x + 3) = 0'
-    op: 'Stosujemy własność zerowego iloczynu do każdego z czterech czynników'
-    why: 'Iloczyn czterech czynników jest równy zero wtedy i tylko wtedy, gdy co najmniej jeden z tych czynników jest równy zero.'
-  - label: Krok 6 – Zbiór rozwiązań równania
-    eq: 'x \in \{-3,\; 0,\; 2,\; 3\}'
-result: 'Równanie czwartego stopnia ma cztery rozwiązania rzeczywiste: $-3$, $0$, $2$ oraz $3$.'
+    why: 'Dwumian $(x - 2)$ jest czynnikiem obu składników, więc wyłączamy go jak zwykłą liczbę: $x^2 \cdot B - 9 \cdot B = (x^2 - 9) \cdot B$ (rozdzielność mnożenia).'
+  - eq: 'x(x - 2)(x^2 - 9) = 0'
+    op: 'Rozkładamy $x^2 - 9$ ze wzoru na różnicę kwadratów'
+    why: '$x^2 - 9 = x^2 - 3^2 = (x - 3)(x + 3)$ – zostają same czynniki liniowe.'
+  - eq: 'x(x - 2)(x - 3)(x + 3) = 0'
+    op: 'Przyrównujemy każdy czynnik do zera'
+    why: 'Iloczyn liczb jest równy zero wtedy i tylko wtedy, gdy co najmniej jeden czynnik jest zerem – liczby różne od zera pomnożone przez siebie nigdy nie dadzą zera.'
+  - eq: 'x = 0 \quad \text{lub} \quad x = 2 \quad \text{lub} \quad x = 3 \quad \text{lub} \quad x = -3'
+final: 'x \in \{-3,\; 0,\; 2,\; 3\}'
 ```
 
 ```callout
@@ -274,30 +265,30 @@ Ponieważ parzysta potęga zamienia minus w plus, przejście zmiennej $x$ przez 
 Dla bardzo dużej liczby dodatniej (na przykład $x = 1000$), większej od wszystkich pierwiastków wielomianu rozłożonego na czynniki liniowe $W(x) = a_n (x - r_1)^{k_1} \dots (x - r_m)^{k_m}$, każda różnica $(x - r_i)$ jest dodatnia. O znaku całego wielomianu $W(x)$ na prawo od największego pierwiastka decyduje więc wyłącznie znak współczynnika wiodącego $a_n$: startujemy **nad osią $OX$**, gdy $a_n > 0$, oraz **pod osią $OX$**, gdy $a_n < 0$.
 
 ```derivation
-title: Nierówność wielomianowa czwartego stopnia z pierwiastkiem podwójnym
-intro: 'Rozwiąż nierówność $x^4 - 3x^2 + 2x \le 0$.'
+title: Nierówność wielomianowa z pierwiastkiem podwójnym
+task: 'x^4 - 3x^2 + 2x \le 0'
+idea: 'Znak iloczynu łatwo odczytać, gdy znamy wszystkie czynniki. Dlatego lewą stronę rozkładamy na czynniki liniowe (wyłączenie $x$, pierwiastek całkowity i dzielenie, delta), a potem rysujemy wykres znaków: w pierwiastku krotności nieparzystej znak się zmienia, w pierwiastku krotności parzystej – nie.'
 steps:
-  - label: Krok 1 – Wyłączenie wspólnego czynnika
-    eq: 'x^4 - 3x^2 + 2x \le 0'
-    op: 'Wyłączamy zmienną $x$ przed nawias'
-    why: 'Każdy składnik lewej strony zawiera czynnik $x$. Po prawej stronie jest już zero, więc od razu budujemy postać iloczynową.'
-  - label: Krok 2 – Poszukiwanie pierwiastka całkowitego
-    eq: 'x(x^3 - 3x + 2) \le 0'
-    op: 'Szukamy pierwiastka całkowitego wielomianu $P(x) = x^3 - 3x + 2$ wśród dzielników liczby $2$'
-    why: 'Dzielnikami wyrazu wolnego $2$ są liczby $-2, -1, 1, 2$. Podstawiając $x = 1$, sprawdzamy, że $1^3 - 3 \cdot 1 + 2$ daje dokładnie $0$, więc $(x - 1)$ dzieli wielomian $P(x)$ bez reszty.'
-  - label: Krok 3 – Rozkład czynnika sześciennego
-    eq: 'x(x - 1)(x^2 + x - 2) \le 0'
-    note: 'Iloraz $x^2 + x - 2$ pochodzi z dzielenia wielomianu $x^3 - 3x + 2$ przez dwumian $(x - 1)$ (ze schematu Hornera dla $a = 1$ i współczynników $1, 0, -3, 2$ dostajemy $1, 1, -2$ oraz resztę $0$).'
-    op: 'Rozkładamy trójmian kwadratowy $x^2 + x - 2$ na czynniki liniowe'
-    why: 'Wyróżnik trójmianu $x^2 + x - 2$ wynosi $\Delta = 1^2 - 4 \cdot 1 \cdot (-2) = 9$ (czyli $\sqrt{\Delta} = 3$), więc jego pierwiastkami są $x = \frac{-1 - 3}{2} = -2$ oraz $x = \frac{-1 + 3}{2} = 1$. Po rozłożeniu trójmianu $x^2 + x - 2$ na $(x - 1)(x + 2)$ czynnik $(x - 1)$ pojawia się dwukrotnie.'
-  - label: Krok 4 – Pełna postać iloczynowa z krotnościami
-    eq: 'x(x - 1)^2(x + 2) \le 0'
-    op: 'Szkicujemy wykres znaków od prawej strony nad osią $OX$'
-    why: 'Współczynnik wiodący wynosi $a_4 = 1 > 0$. Pierwiastek $x = 1$ ma krotność parzystą $2$ (odbicie od osi $OX$), a pierwiastki $x = 0$ i $x = -2$ mają krotność nieparzystą $1$ (przebicie osi $OX$).'
-  - label: Krok 5 – Odczytanie zbioru rozwiązań
-    text: 'Krzywa leży pod osią $OX$ na przedziale $(-2;\; 0)$ oraz dotyka osi w punktach $-2$, $0$ i $1$. Ponieważ znak nierówności jest nieostry ($\le 0$), wszystkie trzy punkty zerowe należą do odpowiedzi.'
-    eq: 'x \in [-2;\; 0] \cup \{1\}'
-result: 'Rozwiązaniem nierówności $x^4 - 3x^2 + 2x \le 0$ jest zbiór $x \in [-2;\; 0] \cup \{1\}$.'
+  - eq: 'x^4 - 3x^2 + 2x \le 0'
+    op: 'Wyłączamy $x$ przed nawias'
+    why: 'Każdy wyraz lewej strony zawiera $x$, a po prawej stronie jest już zero – zostaje zamienić lewą stronę na iloczyn.'
+  - eq: 'x(x^3 - 3x + 2) \le 0'
+    op: 'Dzielimy $P(x) = x^3 - 3x + 2$ przez $(x - 1)$'
+    why: 'Pierwiastka całkowitego szukamy wśród dzielników wyrazu wolnego $2$: $-2, -1, 1, 2$. Już $P(1) = 1^3 - 3 \cdot 1 + 2 = 0$, więc z twierdzenia Bézouta $P(x)$ dzieli się bez reszty przez $(x - 1)$.'
+  - eq: 'x(x - 1)(x^2 + x - 2) \le 0'
+    note: 'Iloraz $x^2 + x - 2$ pochodzi z dzielenia wielomianu $x^3 - 3x + 2$ przez dwumian $(x - 1)$ (ze schematu Hornera dla $x = 1$ i współczynników $1, 0, -3, 2$ dostajemy $1, 1, -2$ oraz resztę $0$).'
+    op: 'Rozkładamy trójmian $x^2 + x - 2$ na czynniki'
+    why: 'Trójmian o współczynniku $a = 1$ i pierwiastkach $x_1$, $x_2$ to $(x - x_1)(x - x_2)$. Tu $\Delta = 1^2 - 4 \cdot 1 \cdot (-2) = 9$, $\sqrt{\Delta} = 3$, więc pierwiastki to $\frac{-1 - 3}{2} = -2$ i $\frac{-1 + 3}{2} = 1$.'
+  - eq: 'x(x - 1)(x - 1)(x + 2) \le 0'
+    op: 'Dwa jednakowe czynniki zapisujemy jako kwadrat'
+    why: 'Czynnik $(x - 1)$ występuje dwa razy, więc $x = 1$ jest pierwiastkiem dwukrotnym. Ta krotność zdecyduje o wykresie znaków w punkcie $1$.'
+  - eq: 'x(x - 1)^2(x + 2) \le 0'
+    op: 'Rysujemy wykres znaków od prawej strony, zaczynając nad osią $OX$'
+    why: 'Daleko na prawo każdy czynnik jest dodatni, więc o znaku decyduje współczynnik przy $x^4$, czyli $1 > 0$. W $x = 0$ i $x = -2$ (krotność $1$) wykres przecina oś, a w $x = 1$ (krotność $2$) tylko jej dotyka i odbija – kwadrat po obu stronach jedynki jest dodatni.'
+  - eq: 'x(x - 1)^2(x + 2) < 0 \iff x \in (-2;\; 0)'
+    op: 'Dołączamy miejsca zerowe $-2$, $0$ i $1$'
+    why: 'Nierówność jest nieostra ($\le 0$), więc liczby, dla których iloczyn jest równy $0$, też ją spełniają – także odosobniony punkt $x = 1$, choć po obu jego stronach wykres jest nad osią.'
+final: 'x \in [-2;\; 0] \cup \{1\}'
 ```
 
 ```text
@@ -402,37 +393,35 @@ text: |
 ```
 
 ```derivation
-title: Rozwiązanie nierówności wymiernej z przeniesieniem liczby na lewą stronę
-intro: 'Rozwiąż nierówność wymierną $\frac{x^2 + 4x}{x + 1} \ge 4$.'
+title: Nierówność wymierna – najpierw zero po prawej stronie
+task: '\frac{x^2 + 4x}{x + 1} \ge 4'
+idea: 'Nie mnożymy przez mianownik $x + 1$ – nie znamy jego znaku, a mnożenie przez liczbę ujemną odwraca nierówność. Zamiast tego przenosimy $4$ na lewą stronę, sprowadzamy wszystko do jednego ułamka i badamy jego znak: iloraz ma zawsze ten sam znak co iloczyn licznika i mianownika.'
 steps:
-  - label: Krok 1 – Wyznaczenie dziedziny
-    text: 'Mianownik ułamka musi być różny od zera, więc stawiamy warunek $x + 1 \neq 0$.'
-    eq: 'D = \mathbb{R} \setminus \{-1\}'
-    op: 'Przenosimy liczbę $4$ na lewą stronę nierówności'
-    why: 'Nie wolno mnożyć obu stron przez $x + 1$, ponieważ znak wyrażenia $x + 1$ zależy od niewiadomej $x$. Najpierw musimy uzyskać zero po prawej stronie.'
-  - label: Krok 2 – Wyzerowanie prawej strony
+  - label: Dziedzina
+    eq: 'x + 1 \neq 0 \quad \Rightarrow \quad D = \mathbb{R} \setminus \{-1\}'
+    op: 'Odejmujemy $4$ od obu stron nierówności'
+    why: 'Mnożyć przez $x + 1$ nie wolno: dla $x > -1$ mianownik jest dodatni, dla $x < -1$ ujemny. Odejmowanie od obu stron tej samej liczby nigdy nie zmienia zwrotu, a daje zero po prawej stronie.'
+  - label: Jeden ułamek
     eq: '\frac{x^2 + 4x}{x + 1} - 4 \ge 0'
-    op: 'Sprowadzamy oba składniki do wspólnego mianownika $x + 1$'
-    why: 'Zamiana ilorazu na iloczyn wymaga jednego ułamka po lewej stronie i zera po prawej stronie.'
-  - label: Krok 3 – Wspólny mianownik
-    eq: '\frac{x^2 + 4x - 4(x + 1)}{x + 1} \ge 0'
-    op: 'Wymnażamy nawias w liczniku i redukujemy wyrazy podobne'
-    why: 'Wyrazy $+4x$ oraz $-4x$ znoszą się wzajemnie, upraszczając licznik do różnicy kwadratów.'
-  - label: Krok 4 – Uproszczenie licznika
-    eq: '\frac{x^2 - 4}{x + 1} \ge 0'
-    op: 'Rozkładamy licznik $x^2 - 4$ na czynniki liniowe'
-    why: 'Ze wzoru na różnicę kwadratów dostajemy gotowe miejsca zerowe licznika: $-2$ oraz $2$.'
-  - label: Krok 5 – Postać iloczynowa licznika
+    op: 'Sprowadzamy do wspólnego mianownika $x + 1$'
+    why: 'Liczbę $4$ zapisujemy jako $\frac{4(x + 1)}{x + 1}$ (wolno, bo na dziedzinie $x + 1 \neq 0$). Ułamki o równych mianownikach odejmujemy, odejmując liczniki.'
+  - eq: '\frac{x^2 + 4x - 4(x + 1)}{x + 1} \ge 0'
+    op: 'Wymnażamy: $-4(x + 1) = -4x - 4$; wyrazy $4x$ i $-4x$ się znoszą'
+  - eq: '\frac{x^2 - 4}{x + 1} \ge 0'
+    op: 'Rozkładamy licznik ze wzoru na różnicę kwadratów'
+    why: '$x^2 - 4 = x^2 - 2^2 = (x - 2)(x + 2)$ – od razu widać miejsca zerowe licznika: $2$ i $-2$.'
+  - label: Znak ilorazu
     eq: '\frac{(x - 2)(x + 2)}{x + 1} \ge 0'
-    op: 'Zamieniamy nierówność wymierną na równoważną nierówność wielomianową na dziedzinie $D$'
-    why: 'Mnożymy obie strony przez $(x + 1)^2 > 0$, zachowując zwrot nierówności i pamiętając o wykluczeniu $x = -1$ z dziedziny.'
-  - label: Krok 6 – Równoważna nierówność wielomianowa
-    eq: '(x - 2)(x + 2)(x + 1) \ge 0 \quad \text{oraz} \quad x \neq -1'
-    op: 'Szkicujemy wykres znaków od prawej strony nad osią $OX$ dla pierwiastków $-2$, $-1$ oraz $2$'
-    why: 'Współczynnik wiodący wynosi $1 > 0$, a wszystkie trzy pierwiastki są jednokrotne. Punkty $-2$ i $2$ zerują licznik (nawias domknięty), ale punkt $-1$ zeruje mianownik (nawias otwarty!).'
-  - label: Krok 7 – Zbiór rozwiązań
-    eq: 'x \in [-2;\; -1) \cup [2;\; +\infty)'
-result: 'Rozwiązaniem nierówności $\frac{x^2 + 4x}{x + 1} \ge 4$ jest zbiór $x \in [-2;\; -1) \cup [2;\; +\infty)$.'
+    op: 'Mnożymy obie strony przez $(x + 1)^2$'
+    why: 'Na dziedzinie $(x + 1)^2 > 0$, a mnożenie przez liczbę dodatnią nie zmienia zwrotu nierówności. Jeden czynnik $(x + 1)$ skraca się z mianownikiem, drugi zostaje – ułamek zamienia się w iloczyn.'
+  - eq: '(x - 2)(x + 2)(x + 1) \ge 0 \quad \text{oraz} \quad x \neq -1'
+    op: 'Rysujemy wykres znaków od prawej strony, zaczynając nad osią $OX$'
+    why: 'Współczynnik przy najwyższej potędze to $1 > 0$, więc na prawo od wszystkich pierwiastków iloczyn jest dodatni. Pierwiastki $-2$, $-1$ i $2$ są jednokrotne – w każdym z nich znak się zmienia.'
+  - label: Odpowiedź
+    eq: '(x - 2)(x + 2)(x + 1) > 0 \iff x \in (-2;\; -1) \cup (2;\; +\infty)'
+    op: 'Dołączamy $-2$ i $2$, ale nie $-1$'
+    why: 'Nierówność jest nieostra, więc liczby zerujące licznik (ułamek równy $0$) ją spełniają – nawias domknięty. Liczba $-1$ zeruje mianownik i leży poza dziedziną – nawias otwarty.'
+final: 'x \in [-2;\; -1) \cup [2;\; +\infty)'
 ```
 
 W **równaniu wymiernym** postaci $\frac{P(x)}{Q(x)} = 0$ zasada dziedziny jest taka sama: najpierw zapisujesz warunek $Q(x) \neq 0$, potem przyrównujesz licznik do zera ($P(x) = 0$), a na końcu odrzucasz każdy pierwiastek licznika, który wypadł poza dziedzinę.
@@ -443,85 +432,80 @@ W **równaniu wymiernym** postaci $\frac{P(x)}{Q(x)} = 0$ zasada dziedziny jest 
 title: Zadanie 1 – Pierwiastki całkowite i pełny rozkład wielomianu
 prompt: 'Wyznacz wszystkie pierwiastki wielomianu $W(x) = x^3 + 2x^2 - 5x - 6$ oraz zapisz ten wielomian w postaci iloczynowej.'
 hint: 'Wypisz dzielniki wyrazu wolnego $-6$, sprawdź wartości wielomianu dla $x = 1$ oraz $x = -1$, a po znalezieniu pierwszego pierwiastka podziel $W(x)$ przez odpowiedni dwumian liniowy.'
+idea: 'Pierwiastka całkowitego szukamy wśród dzielników wyrazu wolnego $-6$. Po znalezieniu pierwiastka $r$ dzielimy $W(x)$ przez $(x - r)$ – pozwala na to twierdzenie Bézouta – a pozostały trójmian kwadratowy rozkładamy za pomocą delty.'
 steps:
-  - label: Krok 1 – Kandydaci na pierwiastki całkowite
-    text: 'Wyraz wolny wielomianu $W(x)$ wynosi $-6$, więc szukamy pierwiastków całkowitych wśród dzielników liczby $6$.'
-    eq: 'D_{-6} = \{-6,\; -3,\; -2,\; -1,\; 1,\; 2,\; 3,\; 6\}'
-    op: 'Sprawdzamy wartość wielomianu dla $x = 1$, a potem dla $x = -1$'
-    why: 'Dla $x = 1$ suma współczynników daje $W(1) = -8 \neq 0$, więc przechodzimy do kolejnego najprostszego dzielnika $x = -1$.'
-  - label: Krok 2 – Podstawienie liczby minus jeden
-    eq: 'W(-1) = (-1)^3 + 2 \cdot (-1)^2 - 5 \cdot (-1) - 6'
-    op: 'Obliczamy wartość wyrażenia po prawej stronie'
-    why: 'Otrzymujemy kolejno składniki $-1$, $+2$, $+5$ oraz $-6$, których suma daje dokładnie zero.'
-  - label: Krok 3 – Potwierdzenie pierwiastka
-    eq: 'W(-1) = 0'
-    op: 'Dzielimy wielomian $W(x)$ przez dwumian $(x + 1)$'
-    why: 'Z twierdzenia Bézouta równość $W(-1) = 0$ gwarantuje podzielność wielomianu $W(x)$ przez dwumian $x - (-1)$, czyli $(x + 1)$.'
-  - label: Krok 4 – Wyłączenie dwumianu
-    text: 'Ze schematu Hornera dla $a = -1$ i współczynników $1, 2, -5, -6$ otrzymujemy współczynniki ilorazu $1, 1, -6$ oraz resztę $0$.'
-    eq: 'W(x) = (x + 1)(x^2 + x - 6)'
-    op: 'Rozkładamy trójmian kwadratowy $x^2 + x - 6$ na czynniki liniowe'
-    why: 'Dla trójmianu $x^2 + x - 6$ wyróżnik wynosi $\Delta = 1^2 - 4 \cdot 1 \cdot (-6) = 25$ (czyli $\sqrt{\Delta} = 5$), skąd wyznaczamy pozostałe pierwiastki: $x_2 = \frac{-1 - 5}{2} = -3$ oraz $x_3 = \frac{-1 + 5}{2} = 2$.'
-  - label: Krok 5 – Postać iloczynowa
-    eq: 'W(x) = (x + 1)(x + 3)(x - 2)'
-result: 'Pierwiastkami wielomianu $W(x)$ są liczby $-3$, $-1$ oraz $2$, a jego postać iloczynowa to $W(x) = (x + 1)(x + 3)(x - 2)$.'
+  - eq: 'D_{-6} = \{-6,\; -3,\; -2,\; -1,\; 1,\; 2,\; 3,\; 6\}'
+    op: 'Sprawdzamy $x = 1$'
+    why: 'Współczynniki są całkowite, więc pierwiastek całkowity musi dzielić wyraz wolny $-6$. Zaczynamy od $1$ i $-1$, bo ich potęgi liczy się najłatwiej.'
+  - eq: 'W(1) = 1 + 2 - 5 - 6 = -8 \neq 0'
+    op: 'Liczba $1$ nie jest pierwiastkiem – sprawdzamy $x = -1$'
+  - eq: 'W(-1) = (-1)^3 + 2 \cdot (-1)^2 - 5 \cdot (-1) - 6'
+    op: 'Liczymy potęgi liczby $-1$'
+    why: 'Nieparzysta potęga $-1$ daje $-1$, parzysta daje $1$: $(-1)^3 = -1$, $(-1)^2 = 1$. Do tego $-5 \cdot (-1) = 5$.'
+  - eq: 'W(-1) = -1 + 2 + 5 - 6 = 0'
+    op: 'Dzielimy $W(x)$ przez dwumian $(x + 1)$'
+    why: 'Twierdzenie Bézouta: skoro $W(-1) = 0$, to $W(x)$ dzieli się bez reszty przez $x - (-1)$, czyli przez $(x + 1)$.'
+  - eq: 'W(x) = (x + 1)(x^2 + x - 6)'
+    note: 'Ze schematu Hornera dla $x = -1$ i współczynników $1, 2, -5, -6$ otrzymujemy współczynniki ilorazu $1, 1, -6$ oraz resztę $0$.'
+    op: 'Liczymy pierwiastki trójmianu $x^2 + x - 6$'
+  - eq: '\Delta = 1^2 - 4 \cdot 1 \cdot (-6) = 25, \quad x_2 = \frac{-1 - 5}{2} = -3, \quad x_3 = \frac{-1 + 5}{2} = 2'
+    op: 'Zapisujemy trójmian w postaci iloczynowej'
+    why: 'Trójmian o współczynniku $a = 1$ i pierwiastkach $-3$ oraz $2$ to $(x + 3)(x - 2)$.'
+final: 'W(x) = (x + 1)(x + 3)(x - 2)'
+result: 'Pierwiastkami wielomianu $W(x)$ są liczby $-3$, $-1$ oraz $2$.'
 ```
 
 ```reveal
 title: Zadanie 2 – Równanie wymierne z grupowaniem wyrazów i kontrolą dziedziny
 prompt: 'Rozwiąż równanie wymierne $\frac{x^3 - 3x^2 - 4x + 12}{x^2 - 4} = 0$.'
 hint: 'Zacznij od wyznaczenia dziedziny z warunku $x^2 - 4 \neq 0$. Następnie przyrównaj licznik do zera i pogrupuj jego wyrazy parami.'
+idea: 'Ułamek jest równy zero dokładnie wtedy, gdy jego licznik jest zerem, a mianownik nie. Wyznaczamy więc dziedzinę, rozkładamy licznik na czynniki przez grupowanie wyrazów i z jego pierwiastków zostawiamy tylko te, które należą do dziedziny.'
 steps:
-  - label: Krok 1 – Wyznaczenie dziedziny
-    text: 'Mianownik nie może być równy zero, więc rozwiązujemy warunek $(x - 2)(x + 2) \neq 0$.'
-    eq: 'D = \mathbb{R} \setminus \{-2,\; 2\}'
-    op: 'Przyrównujemy licznik ułamka do zera'
-    why: 'Na dziedzinie $D$ ułamek jest równy zero wtedy i tylko wtedy, gdy jego licznik jest równy zero.'
-  - label: Krok 2 – Równanie z licznika
-    eq: 'x^3 - 3x^2 - 4x + 12 = 0'
-    op: 'Grupujemy wyrazy parami: wyłączamy $x^2$ z pierwszej pary oraz $-4$ z drugiej pary'
-    why: 'W obu parach drugi współczynnik jest równy pierwszemu pomnożonemu przez $-3$, więc z obu par wyłoni się wspólny dwumian $(x - 3)$.'
-  - label: Krok 3 – Wyłączenie wspólnego dwumianu
-    eq: 'x^2(x - 3) - 4(x - 3) = 0'
-    op: 'Wyłączamy dwumian $(x - 3)$ przed nawias, a następnie rozkładamy różnicę kwadratów $x^2 - 4$'
-    why: 'Otrzymamy pełną postać iloczynową licznika, z której od razu odczytamy wszystkie pierwiastki.'
-  - label: Krok 4 – Pełna postać iloczynowa licznika
-    eq: '(x - 3)(x - 2)(x + 2) = 0'
-    op: 'Stosujemy własność zerowego iloczynu i wyznaczamy pierwiastki licznika'
-    why: 'Iloczyn trzech czynników jest równy zero wtedy i tylko wtedy, gdy co najmniej jeden z tych czynników jest równy zero.'
-  - label: Krok 5 – Pierwiastki licznika
-    eq: 'x = 3 \quad \text{lub} \quad x = 2 \quad \text{lub} \quad x = -2'
-    op: 'Sprawdzamy przynależność otrzymanych liczb do dziedziny $D = \mathbb{R} \setminus \{-2,\; 2\}$'
-    why: 'Liczby $-2$ oraz $2$ zerują mianownik i wypadają poza dziedzinę $D$, więc pozostaje tylko jedno rozwiązanie.'
-  - label: Krok 6 – Konfrontacja z dziedziną
-    eq: 'x = 3'
-result: 'Jedynym rozwiązaniem równania jest $x = 3$.'
+  - label: Dziedzina
+    eq: 'x^2 - 4 = (x - 2)(x + 2) \neq 0 \quad \Rightarrow \quad D = \mathbb{R} \setminus \{-2,\; 2\}'
+    op: 'Przyrównujemy licznik do zera'
+    why: 'Zero podzielone przez liczbę różną od zera daje zero, a niezerowy licznik daje niezerowy wynik. Dlatego na dziedzinie ułamek jest zerem dokładnie wtedy, gdy licznik jest zerem.'
+  - eq: 'x^3 - 3x^2 - 4x + 12 = 0'
+    op: 'Z pierwszej pary wyłączamy $x^2$, a z drugiej $-4$'
+    why: 'W obu parach drugi współczynnik to pierwszy razy $-3$: $x^3 - 3x^2 = x^2(x - 3)$ i $-4x + 12 = -4(x - 3)$. W obu nawiasach stoi ten sam dwumian.'
+  - eq: 'x^2(x - 3) - 4(x - 3) = 0'
+    op: 'Wyłączamy wspólny dwumian $(x - 3)$ przed nawias'
+    why: 'Rozdzielność mnożenia: $x^2 \cdot B - 4 \cdot B = (x^2 - 4) \cdot B$.'
+  - eq: '(x - 3)(x^2 - 4) = 0'
+    op: 'Rozkładamy $x^2 - 4$ ze wzoru na różnicę kwadratów'
+  - eq: '(x - 3)(x - 2)(x + 2) = 0'
+    op: 'Przyrównujemy każdy czynnik do zera'
+    why: 'Iloczyn jest równy zero wtedy i tylko wtedy, gdy co najmniej jeden czynnik jest zerem.'
+  - eq: 'x = 3 \quad \text{lub} \quad x = 2 \quad \text{lub} \quad x = -2'
+    op: 'Sprawdzamy, które liczby należą do dziedziny $D$'
+    why: 'Liczby $2$ i $-2$ zerują mianownik – dla nich ułamek w ogóle nie istnieje, więc nie mogą być rozwiązaniami.'
+final: 'x = 3'
 ```
 
 ```reveal
 title: Zadanie 3 – Nierówność czwartego stopnia ze zmianą znaku i punktem izolowanym
 prompt: 'Rozwiąż nierówność $-x^4 + 5x^3 - 4x^2 \ge 0$.'
 hint: 'Pomnóż całą nierówność przez $-1$ (odwracając znak nierówności!), wyłącz $x^2$ przed nawias i zwróć szczególną uwagę na krotność pierwiastka $x = 0$.'
+idea: 'Najpierw mnożymy przez $-1$, żeby współczynnik przy $x^4$ był dodatni – to zmienia zwrot nierówności. Potem rozkładamy lewą stronę na czynniki i rysujemy wykres znaków z uwzględnieniem krotności pierwiastków, zwłaszcza $x = 0$.'
 steps:
-  - label: Krok 1 – Uporządkowanie znaku przy najwyższej potędze
-    eq: '-x^4 + 5x^3 - 4x^2 \ge 0'
-    op: 'Mnożymy obie strony nierówności przez $-1$ i odwracamy znak nierówności'
-    why: 'Dodatni współczynnik wiodący ułatwia rozkład trójmianu i pozwala zawsze zaczynać wykres znaków nad osią $OX$.'
-  - label: Krok 2 – Nierówność po zmianie znaków
-    eq: 'x^4 - 5x^3 + 4x^2 \le 0'
-    op: 'Wyłączamy największą wspólną potęgę $x^2$ przed nawias'
-    why: 'Każdy składnik dzieli się przez $x^2$, dzięki czemu wielomian czwartego stopnia zamienia się w iloczyn $x^2$ i trójmianu kwadratowego.'
-  - label: Krok 3 – Wyłączenie jednomianu
-    eq: 'x^2(x^2 - 5x + 4) \le 0'
-    op: 'Rozkładamy trójmian $x^2 - 5x + 4$ na czynniki liniowe'
-    why: 'Wyróżnik trójmianu $x^2 - 5x + 4$ wynosi $\Delta = (-5)^2 - 4 \cdot 1 \cdot 4 = 9$ (czyli $\sqrt{\Delta} = 3$), więc jego pierwiastkami są $x_1 = \frac{5 - 3}{2} = 1$ oraz $x_2 = \frac{5 + 3}{2} = 4$.'
-  - label: Krok 4 – Pełna postać iloczynowa
-    eq: 'x^2(x - 1)(x - 4) \le 0'
-    op: 'Rysujemy wykres znaków od prawej strony nad osią $OX$ z uwzględnieniem krotności pierwiastków'
-    why: 'Pierwiastki $x = 4$ oraz $x = 1$ mają krotność nieparzystą $1$ (przebicie osi), a pierwiastek $x = 0$ ma krotność parzystą $2$ (odbicie od osi po stronie dodatniej). Znak $\le 0$ każe włączyć punkt $x = 0$ do odpowiedzi.'
-  - label: Krok 5 – Zbiór rozwiązań
-    eq: 'x \in \{0\} \cup [1;\; 4]'
-result: 'Rozwiązaniem nierówności $-x^4 + 5x^3 - 4x^2 \ge 0$ jest zbiór $x \in \{0\} \cup [1;\; 4]$.'
+  - eq: '-x^4 + 5x^3 - 4x^2 \ge 0'
+    op: 'Mnożymy obie strony przez $-1$ i zmieniamy zwrot nierówności'
+    why: 'Mnożenie przez liczbę ujemną odwraca porządek liczb (np. $2 > 1$, ale $-2 < -1$), więc $\ge$ zmienia się w $\le$. Dodatni współczynnik przy $x^4$ pozwala zacząć wykres znaków nad osią $OX$.'
+  - eq: 'x^4 - 5x^3 + 4x^2 \le 0'
+    op: 'Wyłączamy $x^2$ przed nawias'
+    why: 'Każdy wyraz zawiera co najmniej $x^2$. Po wyłączeniu największej wspólnej potęgi w nawiasie zostaje trójmian kwadratowy.'
+  - eq: 'x^2(x^2 - 5x + 4) \le 0'
+    op: 'Liczymy pierwiastki trójmianu $x^2 - 5x + 4$'
+  - eq: '\Delta = (-5)^2 - 4 \cdot 1 \cdot 4 = 9, \quad x_1 = \frac{5 - 3}{2} = 1, \quad x_2 = \frac{5 + 3}{2} = 4'
+    op: 'Zapisujemy trójmian w postaci iloczynowej'
+    why: 'Trójmian o współczynniku $a = 1$ i pierwiastkach $1$ oraz $4$ to $(x - 1)(x - 4)$.'
+  - eq: 'x^2(x - 1)(x - 4) \le 0'
+    op: 'Rysujemy wykres znaków od prawej strony, zaczynając nad osią $OX$'
+    why: 'W $x = 4$ i $x = 1$ (krotność $1$) wykres przecina oś. W $x = 0$ (krotność $2$) tylko dotyka osi i odbija, bo $x^2$ jest dodatnie po obu stronach zera.'
+  - eq: 'x^2(x - 1)(x - 4) < 0 \iff x \in (1;\; 4)'
+    op: 'Dołączamy miejsca zerowe $0$, $1$ i $4$'
+    why: 'Nierówność jest nieostra ($\le 0$), więc liczby, dla których iloczyn jest równy $0$, też ją spełniają. Punkt $x = 0$ trzeba dopisać osobno – po obu jego stronach wykres jest nad osią.'
+final: 'x \in \{0\} \cup [1;\; 4]'
 ```
 
 ## Sprawdź się

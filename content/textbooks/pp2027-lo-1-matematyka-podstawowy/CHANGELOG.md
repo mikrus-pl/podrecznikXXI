@@ -2,6 +2,15 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.7.1] – 2026-11-30
+
+### Zmieniono
+- Rozwiązania krok po kroku w 14 lekcjach w układzie zatwierdzonym w klasach IV–V: na górze zadanie, „Sposób”, wiersze rachunku z krótkim opisem, co robimy, i „Wynik”; osobne podpunkty i przypadki we własnych kartach, bez strzałek między nimi. W starszych klasach z większym „krokiem wstecz”: „Sposób” przypomina regułę, z której korzystamy, i mówi prostymi słowami, co ona znaczy, „Dlaczego tak?” zostaje przy każdym kroku, który ją stosuje, a duże przeskoki są rozbite na pojedyncze przekształcenia. Usunięte nagłówki kroków („Krok 2 – …”) i objaśnienia-wypełniacze (249 → 219). Rachunki i wyniki bez zmian (przeliczone automatycznie).
+
+### Poprawiono
+- Zadanie o zjeżdżalni nachylonej pod kątem $30^\circ$: tytuł zgodny z treścią (był „…i nachylenie dachu”).
+- Fałszywe zdania zapisane jako wzór („$10 < 9$ (fałsz)”) zastąpione prawdziwymi nierównościami ($L = 10 > 9 = P$).
+
 ## [0.7.0] – 2026-11-30
 
 ### Zmieniono

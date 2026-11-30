@@ -1,5 +1,10 @@
 # Historia zmian – Matematyka LO klasa III (poziom rozszerzony, pp2027)
 
+## 0.2.1 – 2026-11-30
+
+### Zmieniono
+- Rozwiązania krok po kroku w 15 lekcjach w układzie zatwierdzonym w klasach IV–V: na górze zadanie, „Sposób”, wiersze rachunku z krótkim opisem, co robimy, i „Wynik”; osobne podpunkty i przypadki we własnych kartach, bez strzałek między nimi. W starszych klasach z większym „krokiem wstecz”: „Sposób” przypomina regułę, z której korzystamy, i mówi prostymi słowami, co ona znaczy, „Dlaczego tak?” zostaje przy każdym kroku, który ją stosuje, a duże przeskoki są rozbite na pojedyncze przekształcenia. Usunięte nagłówki kroków („Krok 2 – …”) i objaśnienia-wypełniacze (514 → 424). Rachunki i wyniki bez zmian (przeliczone automatycznie).
+
 ## 0.2.0 – 2026-11-30
 
 ### Dodano

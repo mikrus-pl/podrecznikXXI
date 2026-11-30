@@ -94,24 +94,27 @@ $$
 Skład dowolnego jądra zapisujemy skrótowo w postaci symbolu ${}^A_Z\text{X}$, gdzie $\text{X}$ to symbol chemiczny pierwiastka.
 
 ```derivation
-title: 'Przykład – Odczytywanie składu jądra z symbolu izotopu'
-intro: 'Sprawdźmy na przykładzie węgla-12 (${}^{12}_{\ 6}\text{C}$) oraz uranu-235 (${}^{235}_{\ 92}\text{U}$), jak odczytać liczbę protonów i obliczyć liczbę neutronów.'
-steps:
-  - label: 'Przykład 1 – Jądro węgla-12'
-    eq: '{}^{12}_{\ 6}\text{C}'
-    op: 'Odczytujemy liczbę atomową $Z = 6$ i liczbę masową $A = 12$, a następnie obliczamy liczbę neutronów ze wzoru $N = A - Z$'
-    why: 'Dolny indeks to liczba atomowa $Z$ (z niem. *Zahl* – liczba), czyli liczba protonów określająca pierwiastek. Górny indeks $A$ oznacza łączną liczbę nukleonów (protonów i neutronów).'
-  - eq: 'N = 12 - 6 = 6'
-    note: 'Jądro węgla-12 zawiera $6$ protonów i $6$ neutronów.'
-    op: 'Powtarzamy ten sam schemat dla ciężkiego jądra uranu-235'
-    why: 'W ciężkich pierwiastkach liczba neutronów jest wyraźnie większa niż liczba protonów, ponieważ dodatkowe neutrony wzmacniają oddziaływanie jądrowe silne i stabilizują jądro.'
-  - label: 'Przykład 2 – Jądro uranu-235'
-    eq: '{}^{235}_{\ 92}\text{U}'
-    op: 'Odczytujemy $Z = 92$ oraz $A = 235$ i obliczamy $N = A - Z$'
-    why: 'Odejmowanie dolnego indeksu od górnego daje natychmiast liczbę neutronów $N$ dla każdego izotopu w układzie okresowym.'
-  - eq: 'N = 235 - 92 = 143'
-    note: 'Jądro uranu-235 zawiera $92$ protony i $143$ neutrony.'
-result: 'Symbol ${}^A_Z\text{X}$ podaje pełny skład jądra: $Z$ oznacza liczbę protonów, a różnica $A - Z$ – liczbę neutronów.'
+title: 'Przykład – skład jądra z symbolu izotopu'
+intro: 'Dane: symbole węgla-12 (${}^{12}_{\ 6}\text{C}$) i uranu-235 (${}^{235}_{\ 92}\text{U}$). Szukane: liczba protonów $Z$ i liczba neutronów $N$ w każdym z tych jąder.'
+idea: 'W symbolu ${}^A_Z\text{X}$ u dołu stoi liczba atomowa $Z$ – liczba protonów, a u góry liczba masowa $A$ – liczba wszystkich nukleonów. Nukleony to protony i neutrony, więc $A = Z + N$, a neutronów jest $N = A - Z$.'
+parts:
+  - label: 'a) węgiel-12'
+    task: '{}^{12}_{\ 6}\text{C}'
+    steps:
+      - eq: 'Z = 6, \qquad A = 12'
+        op: 'Od wszystkich nukleonów odejmujemy protony'
+        why: 'Dolny indeks to liczba protonów – to ona decyduje, że jest to węgiel. Górny to wszystkie nukleony razem. Gdy z całości zabierzemy protony, zostaną same neutrony.'
+      - eq: 'N = A - Z = 12 - 6'
+    final: 'N = 6'
+  - label: 'b) uran-235'
+    task: '{}^{235}_{\ 92}\text{U}'
+    steps:
+      - eq: 'Z = 92, \qquad A = 235'
+        op: 'Odejmujemy tak samo'
+        why: 'W ciężkim jądrze neutronów jest wyraźnie więcej niż protonów. Neutrony nie mają ładunku, więc nie odpychają się elektrycznie, a dokładają przyciągające oddziaływanie silne, które trzyma razem odpychające się protony.'
+      - eq: 'N = A - Z = 235 - 92'
+    final: 'N = 143'
+result: 'Jądro węgla-12 zawiera $6$ protonów i $6$ neutronów, a jądro uranu-235 – $92$ protony i $143$ neutrony. Symbol ${}^A_Z\text{X}$ podaje pełny skład jądra: $Z$ oznacza liczbę protonów, a różnica $A - Z$ – liczbę neutronów.'
 ```
 
 Często zdarza się, że jądra tego samego pierwiastka (mające dokładnie tyle samo protonów $Z$) różnią się liczbą neutronów $N$, a więc i liczbą masową $A$. Takie odmiany nazywamy **izotopami**.
@@ -274,19 +277,23 @@ $$
 $$
 
 ```derivation
-title: 'Przykład – Rozpad alfa radu-226 w radon-222'
-intro: 'Zapisujemy rozpad jądra radu-226 (${}^{226}_{\ 88}\text{Ra}$) i weryfikujemy obie zasady zachowania.'
-steps:
-  - label: 'Krok 1 – Równanie rozpadu alfa'
-    eq: '{}^{226}_{\ 88}\text{Ra} \longrightarrow {}^{222}_{\ 86}\text{Rn} + {}^4_2\text{He}'
-    op: 'Sprawdzamy zasadę zachowania liczby nukleonów (górne indeksy $A$)'
-    why: 'Cząstka $\alpha$ to jądro helu ${}^4_2\text{He}$ złożone z $4$ nukleonów. Łączna liczba masowa $A$ po lewej i prawej stronie równania musi być identyczna.'
-  - label: 'Krok 2 – Bilans liczby masowej $A$'
-    eq: '226 = 222 + 4'
-    op: 'Sprawdzamy zasadę zachowania ładunku elektrycznego (dolne indeksy $Z$)'
-    why: 'Cząstka $\alpha$ unosi $2$ protony (ładunek $+2e$), więc liczba atomowa $Z$ maleje z $88$ do $86$ – powstaje gaz szlachetny radon ($\text{Rn}$).'
-  - label: 'Krok 3 – Bilans liczby atomowej $Z$'
-    eq: '88 = 86 + 2'
+title: 'Przykład – rozpad alfa radu-226 w radon-222'
+intro: 'Zapisujemy rozpad jądra radu-226 (${}^{226}_{\ 88}\text{Ra}$) i sprawdzamy obie zasady zachowania.'
+task: '{}^{226}_{\ 88}\text{Ra} \longrightarrow {}^{222}_{\ 86}\text{Rn} + {}^4_2\text{He}'
+idea: 'W rozpadzie nukleony nie znikają i nie biorą się z niczego – tylko się przegrupowują – a ładunek elektryczny się nie zmienia. Dlatego suma górnych indeksów (nukleony) i suma dolnych (ładunek) muszą być takie same po obu stronach strzałki.'
+parts:
+  - label: 'a) liczba nukleonów – górne indeksy'
+    steps:
+      - eq: '222 + 4 = 226'
+        op: 'Porównujemy z liczbą nukleonów radu'
+        why: 'Cząstka $\alpha$ to jądro helu: $2$ protony i $2$ neutrony, razem $4$ nukleony. Rad traci te $4$ nukleony, więc radon ma ich o $4$ mniej – razem nadal tyle, ile było.'
+    final: '226 = 222 + 4'
+  - label: 'b) ładunek – dolne indeksy'
+    steps:
+      - eq: '86 + 2 = 88'
+        op: 'Porównujemy z liczbą protonów radu'
+        why: 'Cząstka $\alpha$ unosi $2$ protony, czyli ładunek $+2e$. W jądrze zostaje $86$ protonów – a jądro z $86$ protonami to już inny pierwiastek, gaz szlachetny radon.'
+    final: '88 = 86 + 2'
 result: 'Obie sumy indeksów po lewej i prawej stronie są równe – równanie rozpadu $\alpha$ jest w pełni poprawne.'
 ```
 
@@ -299,19 +306,23 @@ $$
 $$
 
 ```derivation
-title: 'Przykład – Rozpad beta minus węgla-14 w azot-14'
+title: 'Przykład – rozpad beta minus węgla-14 w azot-14'
 intro: 'Zapisujemy przemianę wykorzystywaną w datowaniu archeologicznym i sprawdzamy bilans nukleonów oraz ładunku.'
-steps:
-  - label: 'Krok 1 – Równanie rozpadu beta minus'
-    eq: '{}^{14}_{\ 6}\text{C} \longrightarrow {}^{14}_{\ 7}\text{N} + {}^{\ 0}_{-1}\text{e}'
-    op: 'Sprawdzamy zasadę zachowania liczby nukleonów (górne indeksy $A$)'
-    why: 'W rozpadzie $\beta^-$ neutron zamienia się w proton, więc liczba masowa $A$ pozostaje bez zmian, a elektron ${}^{\ 0}_{-1}\text{e}$ ma górny indeks równy $0$.'
-  - label: 'Krok 2 – Bilans liczby masowej $A$'
-    eq: '14 = 14 + 0'
-    op: 'Sprawdzamy zasadę zachowania ładunku elektrycznego (dolne indeksy $Z$)'
-    why: 'Elektron ma ładunek $-e$ (dolny indeks $-1$). Aby łączny ładunek pozostał równy $+6e$, liczba protonów rośnie z $6$ do $7$ – powstaje jądro azotu ($\text{N}$).'
-  - label: 'Krok 3 – Bilans liczby atomowej $Z$'
-    eq: '6 = 7 + (-1)'
+task: '{}^{14}_{\ 6}\text{C} \longrightarrow {}^{14}_{\ 7}\text{N} + {}^{\ 0}_{-1}\text{e}'
+idea: 'Te same dwie zasady zachowania: suma górnych indeksów i suma dolnych muszą się zgadzać po obu stronach strzałki. W rozpadzie $\beta^-$ jeden neutron w jądrze zamienia się w proton, a z jądra wylatuje elektron.'
+parts:
+  - label: 'a) liczba nukleonów – górne indeksy'
+    steps:
+      - eq: '14 + 0 = 14'
+        op: 'Porównujemy z liczbą nukleonów węgla'
+        why: 'Elektron nie jest nukleonem, więc ma górny indeks $0$. Neutron zamienił się w proton, ale nukleonów jest tyle samo – dlatego liczba masowa się nie zmienia.'
+    final: '14 = 14 + 0'
+  - label: 'b) ładunek – dolne indeksy'
+    steps:
+      - eq: '7 + (-1) = 6'
+        op: 'Porównujemy z liczbą protonów węgla'
+        why: 'Elektron ma ładunek $-e$, stąd dolny indeks $-1$. Jądro zyskało proton ($6 \to 7$), a elektron wyniósł ładunek ujemny – razem ładunek się nie zmienił. Jądro z $7$ protonami to azot.'
+    final: '6 = 7 + (-1)'
 result: 'Rachunek obu indeksów jest zgodny – jądro węgla-14 przekształca się w jądro azotu-14 z emisją elektronu.'
 ```
 
@@ -426,28 +437,30 @@ prompt: |
 
   Wyznacz liczby $A$ i $Z$ powstałego jądra toru oraz określ, ile ma ono neutronów.
 hint: 'Zastosuj zasadę zachowania liczby nukleonów (górne indeksy) i ładunku (dolne indeksy), a potem policz $N = A - Z$.'
-steps:
-  - label: 'Krok 1 – Wyznaczenie liczby masowej $A$'
-    text: 'Z zasady zachowania liczby nukleonów porównujemy sumę górnych indeksów po obu stronach strzałki:'
-    eq: '238 = A + 4'
-    op: 'Odejmujemy $4$ od obu stron równania'
-    why: 'Cząstka $\alpha$ (${}^4_2\text{He}$) zabiera $4$ nukleony ($2$ protony i $2$ neutrony), więc liczba masowa $A$ jądra pochodnego musi być o $4$ mniejsza od $238$.'
-  - eq: 'A = 238 - 4 = 234'
-    op: 'Zapisujemy zasadę zachowania ładunku elektrycznego dla dolnych indeksów'
-    why: 'Łączny ładunek elektryczny pozostaje stały, więc suma dolnych indeksów (liczb atomowych $Z$) przed rozpadem i po nim jest taka sama.'
-  - label: 'Krok 2 – Wyznaczenie liczby atomowej $Z$'
-    eq: '92 = Z + 2'
-    op: 'Odejmujemy $2$ od obu stron równania'
-    why: 'Jądro helu ${}^4_2\text{He}$ unosi $2$ protony (ładunek $+2e$). Liczba atomowa $Z$ (z niem. *Zahl*) maleje z $92$ (uran) do $90$ (tor, $\text{Th}$).'
-  - eq: 'Z = 92 - 2 = 90'
-    op: 'Wstawiamy wyznaczone liczby $A = 234$ i $Z = 90$ do równania rozpadu'
-    why: 'Zapisanie pełnego równania pozwala od razu zweryfikować poprawność obu bilansów.'
-  - label: 'Krok 3 – Pełne równanie rozpadu i liczba neutronów'
-    eq: '{}^{238}_{\ 92}\text{U} \longrightarrow {}^{234}_{\ 90}\text{Th} + {}^4_2\text{He}'
-    op: 'Obliczamy liczbę neutronów $N$ w jądrze toru-234 ze wzoru $N = A - Z$'
-    why: 'Liczba masowa $A$ to suma protonów ($Z$) i neutronów ($N$), dlatego od liczby wszystkich nukleonów odejmujemy liczbę protonów.'
-  - eq: 'N = 234 - 90 = 144'
-result: 'Powstaje jądro toru-234 (${}^{234}_{\ 90}\text{Th}$) o liczbie masowej $A = 234$, liczbie atomowej $Z = 90$ oraz $N = 144$ neutronach.'
+idea: 'Nukleony i ładunek się zachowują: suma górnych indeksów po obu stronach strzałki jest taka sama, i tak samo suma dolnych. Każda z tych równości to proste równanie z jedną niewiadomą.'
+parts:
+  - label: 'a) liczba masowa $A$'
+    steps:
+      - eq: '238 = A + 4'
+        op: 'Odejmujemy $4$ od obu stron'
+        why: 'Jak na wadze szalkowej: zdejmujemy po $4$ z obu stron i równowaga zostaje. Sens: cząstka $\alpha$ zabrała $4$ nukleony ($2$ protony i $2$ neutrony), więc tor ma ich o $4$ mniej niż uran.'
+      - eq: 'A = 238 - 4'
+    final: 'A = 234'
+  - label: 'b) liczba atomowa $Z$'
+    steps:
+      - eq: '92 = Z + 2'
+        op: 'Odejmujemy $2$ od obu stron'
+        why: 'Ładunek się zachowuje, a cząstka $\alpha$ unosi $2$ protony – w jądrze zostaje ich o $2$ mniej. $Z = 90$ to tor, co zgadza się z symbolem $\text{Th}$.'
+      - eq: 'Z = 92 - 2'
+    final: 'Z = 90'
+  - label: 'c) liczba neutronów toru'
+    task: 'N = A - Z'
+    steps:
+      - eq: 'N = 234 - 90'
+        op: 'Odejmujemy'
+        why: 'Liczba masowa to protony i neutrony razem; po odjęciu protonów zostają neutrony.'
+    final: 'N = 144'
+result: 'Pełne równanie: ${}^{238}_{\ 92}\text{U} \longrightarrow {}^{234}_{\ 90}\text{Th} + {}^4_2\text{He}$. Powstaje jądro toru-234 o liczbie masowej $A = 234$, liczbie atomowej $Z = 90$ oraz $N = 144$ neutronach.'
 ```
 
 ```reveal
@@ -461,25 +474,25 @@ prompt: |
 
   Wyznacz liczby $A$ i $Z$ powstałego jądra ksenonu.
 hint: 'Pamiętaj o znaku minus przy dolnym indeksie elektronu: $53 = Z + (-1)$.'
-steps:
-  - label: 'Krok 1 – Wyznaczenie liczby masowej $A$'
-    text: 'Z zasady zachowania liczby nukleonów porównujemy górne indeksy po obu stronach równania:'
-    eq: '131 = A + 0'
-    op: 'Wyznaczamy $A$'
-    why: 'Elektron ${}^{\ 0}_{-1}\text{e}$ nie jest nukleonem (ma górny indeks $0$). W rozpadzie $\beta^-$ neutron zamienia się w proton, więc łączna liczba nukleonów $A$ nie ulega zmianie.'
-  - eq: 'A = 131'
-    op: 'Zapisujemy zasadę zachowania ładunku elektrycznego dla dolnych indeksów'
-    why: 'Dolny indeks wyraża ładunek w jednostkach ładunku elementarnego $e$. Ponieważ elektron ma ładunek $-e$, jego dolny indeks wynosi $-1$.'
-  - label: 'Krok 2 – Wyznaczenie liczby atomowej $Z$'
-    eq: '53 = Z + (-1)'
-    op: 'Dodajemy $1$ do obu stron równania'
-    why: 'Uwaga na pułapkę ze znakiem minus: zapis $Z + (-1)$ to inaczej $Z - 1$. Aby wyznaczyć $Z$, przenosimy $-1$ na drugą stronę jako $+1$ – w jądrze przybywa jeden proton.'
-  - eq: 'Z = 53 + 1 = 54'
-    op: 'Wpisujemy wyznaczone liczby $A = 131$ i $Z = 54$ do równania przemiany'
-    why: 'Liczba atomowa $Z = 54$ odpowiada ksenonowi ($\text{Xe}$), który leży o jedno miejsce w prawo od jodu ($Z = 53$) w układzie okresowym.'
-  - label: 'Krok 3 – Pełne równanie rozpadu beta minus'
-    eq: '{}^{131}_{\ 53}\text{I} \longrightarrow {}^{131}_{\ 54}\text{Xe} + {}^{\ 0}_{-1}\text{e}'
-result: 'Powstałe jądro ksenonu-131 (${}^{131}_{\ 54}\text{Xe}$) ma liczbę masową $A = 131$ oraz liczbę atomową $Z = 54$.'
+idea: 'Suma górnych indeksów (nukleony) i suma dolnych (ładunek) muszą być takie same po obu stronach strzałki. W rozpadzie $\beta^-$ neutron w jądrze zamienia się w proton, a z jądra wylatuje elektron.'
+parts:
+  - label: 'a) liczba masowa $A$'
+    steps:
+      - eq: '131 = A + 0'
+        op: 'Dodanie zera niczego nie zmienia'
+        why: 'Elektron nie jest nukleonem – ma górny indeks $0$. Neutron zamienił się w proton, więc nukleonów jest tyle samo co przed rozpadem.'
+    final: 'A = 131'
+  - label: 'b) liczba atomowa $Z$'
+    steps:
+      - eq: '53 = Z + (-1)'
+        op: 'Zapisujemy prawą stronę jako $Z - 1$'
+        why: 'Dodać liczbę ujemną to tyle samo, co odjąć jej wartość: $Z + (-1) = Z - 1$. Elektron ma ładunek $-e$, stąd jego dolny indeks $-1$.'
+      - eq: '53 = Z - 1'
+        op: 'Dodajemy $1$ do obu stron'
+        why: 'Dodanie $1$ po obu stronach znosi odejmowanie $1$ przy $Z$ i nie psuje równości. Sens: w jądrze przybył jeden proton.'
+      - eq: 'Z = 53 + 1'
+    final: 'Z = 54'
+result: 'Powstałe jądro ksenonu-131 (${}^{131}_{\ 54}\text{Xe}$) ma liczbę masową $A = 131$ oraz liczbę atomową $Z = 54$ – ksenon leży w układzie okresowym o jedno miejsce za jodem. Pełne równanie: ${}^{131}_{\ 53}\text{I} \longrightarrow {}^{131}_{\ 54}\text{Xe} + {}^{\ 0}_{-1}\text{e}$.'
 ```
 
 ## Sprawdź się

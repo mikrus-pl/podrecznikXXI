@@ -205,41 +205,37 @@ text: |
 Zapiszmy teraz formalne badanie granic jednostronnych funkcji z wartością bezwzględną krok po kroku.
 
 ```derivation
-title: 'Przykład 1: Granice jednostronne funkcji z wartością bezwzględną'
+title: 'Przykład 1: Granice jednostronne z wartością bezwzględną'
 intro: 'Zbadamy granice jednostronne funkcji $g(x) = \frac{\lvert x - 3 \rvert}{x - 3} + 2x$ w punkcie $x_0 = 3$ i sprawdzimy, czy istnieje granica obustronna w tym punkcie.'
-steps:
-  - label: Krok 1 – Granica lewostronna (argumenty mniejsze od 3)
-    text: 'Dla granicy lewostronnej rozważamy wyłącznie argumenty $x < 3$, więc wyrażenie $x - 3$ pod wartością bezwzględną jest ujemne.'
-    eq: '\lim_{x \to 3^-} \left(\frac{\lvert x - 3 \rvert}{x - 3} + 2x\right)'
-    op: 'Opuszczamy wartość bezwzględną ze zmianą znaku: $\lvert x - 3 \rvert = -(x - 3)$ dla $x < 3$'
-    why: 'Z definicji wartości bezwzględnej dla każdej liczby ujemnej $u < 0$ zachodzi $\lvert u \rvert = -u$.'
-  - eq: '\lim_{x \to 3^-} \left(\frac{-(x - 3)}{x - 3} + 2x\right)'
-    op: 'Skracamy czynnik $x - 3$ w liczniku i mianowniku'
-    why: 'W granicy przy $x \to 3^-$ argument $x$ jest ściśle mniejszy od $3$, więc różnica $x - 3$ jest różna od zera i dzielenie przez $x - 3$ jest całkowicie legalne.'
-  - eq: '\lim_{x \to 3^-} (-1 + 2x)'
-    op: 'Podstawiamy $x = 3$ do uproszczonego wyrażenia liniowego $-1 + 2x$'
-    why: 'Wyrażenie $-1 + 2x$ jest wielomianem bez żadnych punktów wykluczonych, więc jego granicę wyznaczamy przez podstawienie.'
-  - eq: '-1 + 2 \cdot 3 = 5'
-    op: 'Przechodzimy do obliczenia granicy prawostronnej, czyli dla argumentów $x > 3$'
-    why: 'Aby rozstrzygnąć istnienie granicy obustronnej, musimy znać granicę z obu stron punktu $x_0 = 3$.'
-  - label: Krok 2 – Granica prawostronna (argumenty większe od 3)
-    text: 'Dla argumentów $x > 3$ wyrażenie $x - 3$ jest dodatnie, więc opuszczamy wartość bezwzględną bez zmiany znaku.'
-    eq: '\lim_{x \to 3^+} \left(\frac{\lvert x - 3 \rvert}{x - 3} + 2x\right)'
-    op: 'Opuszczamy wartość bezwzględną bez zmiany znaku: $\lvert x - 3 \rvert = x - 3$ dla $x > 3$'
-    why: 'Dla każdej liczby dodatniej $u > 0$ zachodzi $\lvert u \rvert = u$.'
-  - eq: '\lim_{x \to 3^+} \left(\frac{x - 3}{x - 3} + 2x\right)'
-    op: 'Skracamy niezerowy czynnik $x - 3$ w liczniku i mianowniku'
-    why: 'Dla $x > 3$ mamy $x - 3 \neq 0$, więc dzielenie licznika i mianownika przez $x - 3$ jest całkowicie legalne.'
-  - eq: '\lim_{x \to 3^+} (1 + 2x)'
-    op: 'Podstawiamy $x = 3$ do uproszczonego wyrażenia liniowego $1 + 2x$'
-    why: 'Po skróceniu wyrażenie $1 + 2x$ jest wielomianem bez żadnych punktów wykluczonych.'
-  - eq: '1 + 2 \cdot 3 = 7'
-    op: 'Porównujemy otrzymaną granicę lewostronną i granicę prawostronną'
-    why: 'Granica obustronna istnieje wyłącznie wtedy, gdy wartości obu granic jednostronnych są równe.'
-  - label: Krok 3 – Wniosek o granicy obustronnej
-    eq: '\lim_{x \to 3^-} g(x) = 5 \neq 7 = \lim_{x \to 3^+} g(x)'
-    note: 'W punkcie $x_0 = 3$ wykres funkcji $g$ wykonuje skok o $2$ jednostki w górę.'
-result: 'Granica lewostronna wynosi $5$, granica prawostronna wynosi $7$, więc granica obustronna $\lim_{x \to 3} g(x)$ nie istnieje.'
+idea: 'Wartość bezwzględna działa inaczej po obu stronach punktu $3$: $\lvert u \rvert = u$ dla $u \ge 0$, a $\lvert u \rvert = -u$ dla $u < 0$ – bo odległość od zera nie może być ujemna. Dlatego liczymy osobno granicę z lewej i z prawej. Granica obustronna istnieje tylko wtedy, gdy obie wyjdą równe.'
+parts:
+  - label: 'a) z lewej: $x \to 3^-$'
+    task: '\lim_{x \to 3^-} \left(\frac{\lvert x - 3 \rvert}{x - 3} + 2x\right)'
+    steps:
+      - eq: '\lim_{x \to 3^-} \left(\frac{\lvert x - 3 \rvert}{x - 3} + 2x\right)'
+        op: 'Opuszczamy wartość bezwzględną ze zmianą znaku'
+        why: 'Dla $x < 3$ liczba $x - 3$ jest ujemna, a wartość bezwzględna liczby ujemnej to liczba do niej przeciwna: $\lvert x - 3 \rvert = -(x - 3)$. Na przykład dla $x = 2{,}9$: $\lvert -0{,}1 \rvert = 0{,}1 = -(-0{,}1)$.'
+      - eq: '\lim_{x \to 3^-} \left(\frac{-(x - 3)}{x - 3} + 2x\right)'
+        op: 'Skracamy $x - 3$'
+        why: 'Granica opisuje zachowanie funkcji **blisko** punktu $3$, nie w nim samym – bierzemy tylko $x < 3$, więc $x - 3 \neq 0$ i wolno przez nie skracać. Ułamek $\frac{-(x - 3)}{x - 3}$ to po prostu $-1$.'
+      - eq: '\lim_{x \to 3^-} (-1 + 2x)'
+        op: 'Podstawiamy $x = 3$'
+        why: '$-1 + 2x$ to funkcja liniowa – jej wykres nie ma dziur ani skoków, więc gdy $x$ zbliża się do $3$, wartości zbliżają się do wartości w samym punkcie $3$.'
+    final: '\lim_{x \to 3^-} g(x) = -1 + 2 \cdot 3 = 5'
+  - label: 'b) z prawej: $x \to 3^+$'
+    task: '\lim_{x \to 3^+} \left(\frac{\lvert x - 3 \rvert}{x - 3} + 2x\right)'
+    steps:
+      - eq: '\lim_{x \to 3^+} \left(\frac{\lvert x - 3 \rvert}{x - 3} + 2x\right)'
+        op: 'Opuszczamy wartość bezwzględną bez zmiany znaku'
+        why: 'Dla $x > 3$ liczba $x - 3$ jest dodatnia, a liczba dodatnia jest swoją własną wartością bezwzględną: $\lvert x - 3 \rvert = x - 3$.'
+      - eq: '\lim_{x \to 3^+} \left(\frac{x - 3}{x - 3} + 2x\right)'
+        op: 'Skracamy $x - 3$'
+        why: 'Dla $x > 3$ mamy $x - 3 \neq 0$, więc ułamek $\frac{x - 3}{x - 3}$ to po prostu $1$.'
+      - eq: '\lim_{x \to 3^+} (1 + 2x)'
+        op: 'Podstawiamy $x = 3$'
+        why: 'Znów funkcja liniowa bez skoków – granica to wartość w punkcie.'
+    final: '\lim_{x \to 3^+} g(x) = 1 + 2 \cdot 3 = 7'
+result: 'Granice jednostronne są różne: $\lim_{x \to 3^-} g(x) = 5 \neq 7 = \lim_{x \to 3^+} g(x)$, więc granica obustronna $\lim_{x \to 3} g(x)$ nie istnieje. W punkcie $x_0 = 3$ wykres funkcji $g$ wykonuje skok o $2$ jednostki w górę.'
 ```
 
 ## Granice niewłaściwe oraz granice w plus i minus nieskończoności
@@ -317,26 +313,25 @@ Porównaj teraz funkcję $h(x) = \frac{1}{x - 2}$ z funkcją $k(x) = \frac{1}{(x
 ```derivation
 title: 'Przykład 2: Granice jednostronne niewłaściwe funkcji wymiernej'
 intro: 'Obliczymy granice jednostronne funkcji $f(x) = \frac{x + 1}{x - 2}$ w punkcie $x_0 = 2$ oraz sprawdzimy, czy istnieje granica obustronna.'
-steps:
-  - label: Krok 1 – Ustalenie granic licznika i mianownika w punkcie 2
-    text: 'Sprawdzamy, do jakich liczb dążą osobno licznik $x + 1$ oraz mianownik $x - 2$, gdy $x \to 2$.'
-    eq: '\lim_{x \to 2} (x + 1) = 3, \qquad \lim_{x \to 2} (x - 2) = 0'
-    op: 'Rozdzielamy badanie na granicę lewostronną ($x \to 2^-$) i prawostronną ($x \to 2^+$)'
-    why: 'Licznik dąży do niezerowej liczby $3$, a mianownik dąży do zera – znak mianownika zmienia się przy przejściu przez liczbę $2$, więc granice z obu stron mogą mieć różne znaki.'
-  - label: Krok 2 – Granica lewostronna (x mniejsze od 2)
-    text: 'Gdy $x < 2$, różnica $x - 2$ jest ujemna i zbliża się do zera od dołu, czyli $x - 2 \to 0^-$. Licznik dąży do dodatniej liczby $3$.'
-    eq: '\lim_{x \to 2^-} \frac{x + 1}{x - 2} = \left[\frac{3}{0^-}\right] = -\infty'
-    op: 'Powtarzamy analizę znaku mianownika dla argumentów większych od $2$ ($x \to 2^+$)'
-    why: 'Potrzebujemy granicy prawostronnej, aby porównać zachowanie obu gałęzi wykresu przy pionowej asymptocie $x = 2$.'
-  - label: Krok 3 – Granica prawostronna (x większe od 2)
-    text: 'Gdy $x > 2$, różnica $x - 2$ jest dodatnia i zbliża się do zera od góry, czyli $x - 2 \to 0^+$.'
-    eq: '\lim_{x \to 2^+} \frac{x + 1}{x - 2} = \left[\frac{3}{0^+}\right] = +\infty'
-    op: 'Zestawiamy obie granice jednostronne'
-    why: 'Aby istniała granica obustronna (nawet niewłaściwa), obie granice jednostronne muszą być takie same.'
-  - label: Krok 4 – Wniosek
-    eq: '\lim_{x \to 2^-} f(x) = -\infty \neq +\infty = \lim_{x \to 2^+} f(x)'
-    note: 'Z lewej strony prostej $x = 2$ wykres ucieka w dół do $-\infty$, a z prawej strony ucieka w górę do $+\infty$.'
-result: 'Zachodzą równości $\lim_{x \to 2^-} f(x) = -\infty$ oraz $\lim_{x \to 2^+} f(x) = +\infty$, dlatego granica obustronna funkcji $f$ w punkcie $x_0 = 2$ nie istnieje.'
+idea: 'Licznik $x + 1$ dąży do $3$, a mianownik $x - 2$ do $0$. Dzielenie przez coraz mniejszą liczbę daje coraz większy wynik ($\frac{3}{0{,}01} = 300$, $\frac{3}{0{,}001} = 3\,000$), więc wartości uciekają do nieskończoności. O kierunku decyduje znak mianownika, a ten po obu stronach liczby $2$ jest inny – dlatego liczymy osobno z lewej i z prawej.'
+parts:
+  - label: 'a) z lewej: $x \to 2^-$'
+    task: '\lim_{x \to 2^-} \frac{x + 1}{x - 2}'
+    steps:
+      - text: 'Dla $x < 2$ mianownik jest ujemny i zbliża się do zera: $x - 2 \to 0^-$.'
+        eq: '\lim_{x \to 2^-} \frac{x + 1}{x - 2} = \left[\frac{3}{0^-}\right]'
+        op: 'Liczba dodatnia przez bardzo małą ujemną'
+        why: 'Plus przez minus daje minus, a im mniejszy mianownik, tym większa wartość bezwzględna ilorazu. Na przykład dla $x = 1{,}99$: $\frac{2{,}99}{-0{,}01} = -299$.'
+    final: '\lim_{x \to 2^-} f(x) = -\infty'
+  - label: 'b) z prawej: $x \to 2^+$'
+    task: '\lim_{x \to 2^+} \frac{x + 1}{x - 2}'
+    steps:
+      - text: 'Dla $x > 2$ mianownik jest dodatni i zbliża się do zera: $x - 2 \to 0^+$.'
+        eq: '\lim_{x \to 2^+} \frac{x + 1}{x - 2} = \left[\frac{3}{0^+}\right]'
+        op: 'Liczba dodatnia przez bardzo małą dodatnią'
+        why: 'Iloraz jest dodatni i rośnie bez ograniczeń. Na przykład dla $x = 2{,}01$: $\frac{3{,}01}{0{,}01} = 301$.'
+    final: '\lim_{x \to 2^+} f(x) = +\infty'
+result: 'Granice jednostronne są różne: $\lim_{x \to 2^-} f(x) = -\infty \neq +\infty = \lim_{x \to 2^+} f(x)$, dlatego granica obustronna funkcji $f$ w punkcie $x_0 = 2$ nie istnieje. Z lewej strony prostej $x = 2$ wykres ucieka w dół, a z prawej – w górę.'
 ```
 
 Podobnie jak dla ciągów, dla funkcji badamy również **granice w nieskończoności** – tyle że dla funkcji mamy aż dwa „końce” osi liczbowej: $x \to +\infty$ (bardzo duże liczby dodatnie) oraz $x \to -\infty$ (liczby ujemne o bardzo dużej wartości bezwzględnej). Dla każdej stałej $c \in \mathbb{R}$ i wykładnika naturalnego $k \ge 1$ ułamek $\frac{c}{x^k}$ dąży do $0$ zarówno przy $x \to +\infty$, jak i przy $x \to -\infty$ (dla dowolnego wykładnika rzeczywistego $k > 0$ zachodzi $\lim_{x \to +\infty} \frac{c}{x^k} = 0$, natomiast przy $x \to -\infty$ ograniczamy się do wykładników naturalnych, bo dla $x < 0$ potęga $x^k$ o wykładniku niecałkowitym może nie istnieć).
@@ -355,28 +350,28 @@ text: |
 Gdy przy $x \to +\infty$ lub $x \to -\infty$ zarówno licznik, jak i mianownik uciekają do nieskończoności (symbol nieoznaczony $\left[\frac{\infty}{\infty}\right]$), wyłączamy przed nawias najwyższą potęgę zmiennej $x$ w liczniku i w mianowniku (pod pierwiastkiem odpowiednią parzystą potęgę, np. $x^2$), skracamy wspólny czynnik potęgowy i wykorzystujemy fakt, że ułamki postaci $\frac{c}{x^k}$ dążą do zera.
 
 ```derivation
-title: 'Przykład 3: Granica funkcji w minus nieskończoności z pierwiastkiem w liczniku'
-intro: 'Obliczymy granicę funkcji $\lim_{x \to -\infty} \frac{\sqrt{9x^2 + 4}}{3x - 1}$.'
+title: 'Przykład 3: Granica w minus nieskończoności z pierwiastkiem w liczniku'
+task: '\lim_{x \to -\infty} \frac{\sqrt{9x^2 + 4}}{3x - 1}'
+idea: 'Przy $x \to -\infty$ licznik rośnie do $+\infty$, a mianownik maleje do $-\infty$ – symbol $\left[\frac{\infty}{\infty}\right]$ nic nie mówi o wyniku. Wyłączamy najwyższą potęgę $x$ (pod pierwiastkiem $x^2$, w mianowniku $x$), skracamy, a ułamki typu $\frac{4}{x^2}$ dążą do zera. Pułapka: $\sqrt{x^2} = \lvert x \rvert$, a dla ujemnych $x$ to $-x$.'
 steps:
-  - label: Krok 1 – Rozpoznanie symbolu nieoznaczonego i wyłączenie czynnika dominującego
-    text: 'Gdy $x \to -\infty$, licznik $\sqrt{9x^2 + 4}$ dąży do $+\infty$, a mianownik $3x - 1$ dąży do $-\infty$ (mamy symbol nieoznaczony typu $\left[\frac{\infty}{\infty}\right]$). Wyłączamy $x^2$ przed nawias pod pierwiastkiem w liczniku oraz $x$ przed nawias w mianowniku.'
-    eq: '\lim_{x \to -\infty} \frac{\sqrt{x^2\left(9 + \frac{4}{x^2}\right)}}{x\left(3 - \frac{1}{x}\right)}'
-    op: 'Wyciągamy czynnik $\sqrt{x^2} = \lvert x \rvert$ przed pierwiastek w liczniku'
-    why: 'Dla każdej liczby rzeczywistej $x$ pierwiastek arytmetyczny z kwadratu wynosi $\sqrt{x^2} = \lvert x \rvert$, co chroni przed utratą znaku.'
-  - label: Krok 2 – Zastosowanie znaku wartości bezwzględnej dla ujemnych argumentów
-    eq: '\lim_{x \to -\infty} \frac{\lvert x \rvert \sqrt{9 + \frac{4}{x^2}}}{x\left(3 - \frac{1}{x}\right)}'
-    op: 'Ponieważ $x \to -\infty$ (więc $x < 0$), zastępujemy $\lvert x \rvert$ wyrażeniem $-x$'
-    why: 'Dla ujemnego $x$ liczba $-x$ jest dodatnia, zgodnie z wymogiem nieujemności pierwiastka arytmetycznego.'
+  - eq: '\lim_{x \to -\infty} \frac{\sqrt{9x^2 + 4}}{3x - 1}'
+    op: 'Wyłączamy $x^2$ pod pierwiastkiem i $x$ w mianowniku'
+    why: 'To rozdzielność mnożenia czytana od tyłu: $x^2\left(9 + \frac{4}{x^2}\right) = 9x^2 + 4$. Robimy to, żeby zobaczyć, co rządzi przy ogromnych $\lvert x \rvert$ – składniki $4$ i $-1$ tracą wtedy znaczenie.'
+  - eq: '\lim_{x \to -\infty} \frac{\sqrt{x^2\left(9 + \frac{4}{x^2}\right)}}{x\left(3 - \frac{1}{x}\right)}'
+    op: 'Wyciągamy $\sqrt{x^2} = \lvert x \rvert$ przed pierwiastek'
+    why: 'Pierwiastek iloczynu to iloczyn pierwiastków. Pierwiastek arytmetyczny jest zawsze nieujemny, więc $\sqrt{x^2}$ to nie $x$, lecz $\lvert x \rvert$: na przykład $\sqrt{(-5)^2} = \sqrt{25} = 5$, a nie $-5$.'
+  - eq: '\lim_{x \to -\infty} \frac{\lvert x \rvert \sqrt{9 + \frac{4}{x^2}}}{x\left(3 - \frac{1}{x}\right)}'
+    op: 'Zastępujemy $\lvert x \rvert$ przez $-x$'
+    why: 'Przy $x \to -\infty$ liczby $x$ są ujemne, a wartość bezwzględna liczby ujemnej to liczba przeciwna: $\lvert x \rvert = -x$ (np. $\lvert -5 \rvert = 5 = -(-5)$).'
   - eq: '\lim_{x \to -\infty} \frac{-x\sqrt{9 + \frac{4}{x^2}}}{x\left(3 - \frac{1}{x}\right)}'
-    op: 'Skracamy niezerowy czynnik $x$ w liczniku i mianowniku'
-    why: 'Przy $x \to -\infty$ rozważamy argumenty ujemne ($x \neq 0$), więc skrócenie przez $x$ jest uprawnione, a przed pierwiastkiem pozostaje znak minus.'
-  - label: Krok 3 – Przejście do granicy
-    eq: '\lim_{x \to -\infty} \frac{-\sqrt{9 + \frac{4}{x^2}}}{3 - \frac{1}{x}}'
-    op: 'Korzystamy z granic $\lim_{x \to -\infty} \frac{4}{x^2} = 0$ oraz $\lim_{x \to -\infty} \frac{1}{x} = 0$ i stosujemy arytmetykę granic'
-    why: 'Licznik dąży do $-\sqrt{9} = -3$, a mianownik do $3 \neq 0$, więc nie ma już symbolu nieoznaczonego.'
-  - eq: '\frac{-\sqrt{9 + 0}}{3 - 0} = \frac{-3}{3} = -1'
-    note: 'Szybka kontrola znaku: dla ujemnego $x = -1000$ pierwiastek w liczniku jest dodatni ($\approx 3000$), a mianownik $3x - 1$ ujemny ($-3001$), więc wynik musi być ujemny ($\approx -1$).'
-result: 'Granica funkcji w minus nieskończoności wynosi $\lim_{x \to -\infty} \frac{\sqrt{9x^2 + 4}}{3x - 1} = -1$.'
+    op: 'Skracamy $x$'
+    why: 'Bierzemy tylko bardzo duże ujemne $x$, więc $x \neq 0$ i wolno przez nie skracać. Minus zostaje w liczniku – to on da ujemny wynik.'
+  - eq: '\lim_{x \to -\infty} \frac{-\sqrt{9 + \frac{4}{x^2}}}{3 - \frac{1}{x}}'
+    op: 'Przechodzimy do granicy: $\frac{4}{x^2} \to 0$ i $\frac{1}{x} \to 0$'
+    why: 'Stała podzielona przez liczbę o coraz większej wartości bezwzględnej maleje do zera, np. $\frac{1}{-1\,000} = -0{,}001$. Mianownik dąży do $3 \neq 0$, więc granica ilorazu to iloraz granic.'
+  - eq: '\frac{-\sqrt{9 + 0}}{3 - 0} = \frac{-3}{3}'
+final: '\lim_{x \to -\infty} \frac{\sqrt{9x^2 + 4}}{3x - 1} = -1'
+result: 'Szybka kontrola znaku: dla ujemnego $x = -1\,000$ pierwiastek w liczniku jest dodatni ($\approx 3\,000$), a mianownik $3x - 1$ ujemny ($-3\,001$), więc wynik musi być ujemny ($\approx -1$).'
 ```
 
 ## Usuwanie symboli nieoznaczonych w granicach funkcji
@@ -410,51 +405,43 @@ tabs:
 Prześledźmy obie techniki na konkretnych przykładach.
 
 ```derivation
-title: 'Przykład 4: Symbol nieoznaczony zero przez zero – rozkład na czynniki'
-intro: 'Obliczymy granicę funkcji wymiernej $\lim_{x \to 3} \frac{x^2 - x - 6}{x^2 - 9}$.'
+title: 'Przykład 4: Zero przez zero – rozkład na czynniki'
+task: '\lim_{x \to 3} \frac{x^2 - x - 6}{x^2 - 9}'
+idea: 'Po podstawieniu $x = 3$ licznik i mianownik dają zero: $3^2 - 3 - 6 = 0$ oraz $3^2 - 9 = 0$ – symbol $\left[\frac{0}{0}\right]$. Skoro oba wielomiany zerują się w $3$, oba mają czynnik $(x - 3)$. Rozkładamy je na czynniki, skracamy $(x - 3)$ i dopiero wtedy podstawiamy.'
 steps:
-  - label: Krok 1 – Sprawdzenie wartości licznika i mianownika w punkcie 3
-    text: 'Podstawiamy próbnie $x = 3$ do licznika i mianownika: $3^2 - 3 - 6 = 0$ oraz $3^2 - 9 = 0$. Otrzymujemy symbol nieoznaczony $\left[\frac{0}{0}\right]$.'
-    eq: '\lim_{x \to 3} \frac{x^2 - x - 6}{x^2 - 9}'
-    op: 'Rozkładamy na czynniki trójmian $x^2 - x - 6$ w liczniku oraz różnicę kwadratów $x^2 - 9$ w mianowniku'
-    why: 'Skoro oba wielomiany zerują się dla $x = 3$, to oba mają wspólny czynnik $(x - 3)$, który po wyodrębnieniu będziemy mogli skrócić.'
-  - label: Krok 2 – Postać iloczynowa licznika i mianownika
-    text: 'Dla trójmianu $x^2 - x - 6$ wyróżnik wynosi $\Delta = (-1)^2 - 4 \cdot 1 \cdot (-6) = 25$, więc pierwiastkami są $x_1 = \frac{1 - 5}{2} = -2$ oraz $x_2 = \frac{1 + 5}{2} = 3$.'
-    eq: '\lim_{x \to 3} \frac{(x - 3)(x + 2)}{(x - 3)(x + 3)}'
-    op: 'Skracamy wspólny czynnik $(x - 3)$ w liczniku i mianowniku'
-    why: 'Przy obliczaniu granicy dla $x \to 3$ rozważamy wyłącznie argumenty $x \neq 3$, dlatego czynnik $x - 3$ jest zawsze niezerowy i skrócenie jest w pełni uprawnione.'
-  - label: Krok 3 – Przejście do granicy po usunięciu symbolu nieoznaczonego
-    eq: '\lim_{x \to 3} \frac{x + 2}{x + 3}'
-    op: 'Podstawiamy $x = 3$ do uproszczonego ułamka, korzystając z arytmetyki granic'
-    why: 'Nowy mianownik $x + 3$ dąży do $6 \neq 0$, więc symbol nieoznaczony zniknął i możemy zastosować twierdzenie o granicy ilorazu.'
-  - eq: '\frac{3 + 2}{3 + 3} = \frac{5}{6}'
-    note: 'Skrócenie $(x - 3)$ zmieniło jedynie wzór funkcji w punkcie $x = 3$, który i tak nie wpływa na granicę.'
-result: 'Granica badanej funkcji wynosi $\lim_{x \to 3} \frac{x^2 - x - 6}{x^2 - 9} = \frac{5}{6}$.'
+  - eq: '\lim_{x \to 3} \frac{x^2 - x - 6}{x^2 - 9}'
+    op: 'Rozkładamy licznik i mianownik na czynniki'
+    why: 'Licznik: $\Delta = (-1)^2 - 4 \cdot 1 \cdot (-6) = 25$, pierwiastki $x_1 = \frac{1 - 5}{2} = -2$ i $x_2 = \frac{1 + 5}{2} = 3$, więc $x^2 - x - 6 = (x - 3)(x + 2)$. Mianownik to różnica kwadratów: $x^2 - 9 = (x - 3)(x + 3)$.'
+  - eq: '\lim_{x \to 3} \frac{(x - 3)(x + 2)}{(x - 3)(x + 3)}'
+    op: 'Skracamy $(x - 3)$'
+    why: 'Granica w punkcie $3$ zależy tylko od wartości dla $x$ bliskich $3$, ale różnych od $3$ – a dla nich $x - 3 \neq 0$, więc skracać wolno. Nowy wzór różni się od starego tylko w samym punkcie $3$, który na granicę nie wpływa.'
+  - eq: '\lim_{x \to 3} \frac{x + 2}{x + 3}'
+    op: 'Podstawiamy $x = 3$'
+    why: 'Mianownik dąży do $6 \neq 0$, więc symbol nieoznaczony zniknął: granica ilorazu to iloraz granic, a te liczymy przez podstawienie.'
+  - eq: '\frac{3 + 2}{3 + 3}'
+final: '\lim_{x \to 3} \frac{x^2 - x - 6}{x^2 - 9} = \frac{5}{6}'
 ```
 
 ```derivation
-title: 'Przykład 5: Symbol nieoznaczony zero przez zero z pierwiastkiem – sprzężenie'
-intro: 'Obliczymy granicę funkcji $\lim_{x \to 4} \frac{\sqrt{x} - 2}{x - 4}$ dla $x \ge 0$.'
+title: 'Przykład 5: Zero przez zero z pierwiastkiem – sprzężenie'
+task: '\lim_{x \to 4} \frac{\sqrt{x} - 2}{x - 4}'
+idea: 'Funkcja jest określona dla $x \ge 0$, $x \neq 4$. Dla $x = 4$ licznik daje $\sqrt{4} - 2 = 0$, a mianownik $4 - 4 = 0$ – symbol $\left[\frac{0}{0}\right]$. Mnożymy licznik i mianownik przez wyrażenie sprzężone $\sqrt{x} + 2$: ze wzoru $(A - B)(A + B) = A^2 - B^2$ pierwiastek w liczniku zniknie i pojawi się czynnik $x - 4$ do skrócenia.'
 steps:
-  - label: Krok 1 – Rozpoznanie symbolu nieoznaczonego
-    text: 'Dla $x = 4$ licznik daje $\sqrt{4} - 2 = 0$, a mianownik daje $4 - 4 = 0$. Mamy więc symbol nieoznaczony $\left[\frac{0}{0}\right]$.'
-    eq: '\lim_{x \to 4} \frac{\sqrt{x} - 2}{x - 4}'
-    op: 'Mnożymy licznik i mianownik przez wyrażenie sprzężone do licznika, czyli przez $\sqrt{x} + 2$'
-    why: 'Dla każdego argumentu $x \ge 0$ suma $\sqrt{x} + 2$ wynosi co najmniej $2$ (jest więc niezerowa), dzięki czemu rozszerzenie ułamka nie zmienia jego wartości, a w liczniku pozwoli zastosować wzór $(A - B)(A + B) = A^2 - B^2$.'
-  - label: Krok 2 – Rozszerzenie ułamka i zastosowanie wzoru skróconego mnożenia
-    eq: '\lim_{x \to 4} \frac{(\sqrt{x} - 2)(\sqrt{x} + 2)}{(x - 4)(\sqrt{x} + 2)}'
-    op: 'Wymnażamy nawiasy w liczniku ze wzoru $(A - B)(A + B) = A^2 - B^2$, natomiast mianownik zostawiamy w postaci iloczynowej'
-    why: 'Nie wymnażamy mianownika, ponieważ chcemy zachować widoczny czynnik $(x - 4)$, który zaraz skróci się z licznikiem!'
+  - eq: '\lim_{x \to 4} \frac{\sqrt{x} - 2}{x - 4}'
+    op: 'Mnożymy licznik i mianownik przez $\sqrt{x} + 2$'
+    why: 'To mnożenie ułamka przez $1 = \frac{\sqrt{x} + 2}{\sqrt{x} + 2}$, więc jego wartość się nie zmienia. Wolno, bo $\sqrt{x} + 2 \ge 2$, czyli nigdy nie jest zerem.'
+  - eq: '\lim_{x \to 4} \frac{(\sqrt{x} - 2)(\sqrt{x} + 2)}{(x - 4)(\sqrt{x} + 2)}'
+    op: 'Wymnażamy tylko licznik'
+    why: '$(\sqrt{x} - 2)(\sqrt{x} + 2) = (\sqrt{x})^2 - 2^2 = x - 4$. Mianownika celowo nie wymnażamy – chcemy widzieć w nim czynnik $x - 4$, który zaraz się skróci.'
   - eq: '\lim_{x \to 4} \frac{x - 4}{(x - 4)(\sqrt{x} + 2)}'
-    op: 'Skracamy wspólny czynnik $(x - 4)$ w liczniku i mianowniku'
-    why: 'W granicy przy $x \to 4$ argument $x$ jest różny od $4$, więc czynnik $x - 4$ jest niezerowy.'
-  - label: Krok 3 – Obliczenie granicy końcowej
-    eq: '\lim_{x \to 4} \frac{1}{\sqrt{x} + 2}'
-    op: 'Korzystamy z arytmetyki granic, podstawiając $x = 4$'
-    why: 'Mianownik $\sqrt{x} + 2$ dąży do $2 + 2 = 4 \neq 0$, więc ułamek nie jest już symbolem nieoznaczonym.'
-  - eq: '\frac{1}{\sqrt{4} + 2} = \frac{1}{4}'
-    note: 'Warto zapamiętać tę technikę – w następnej lekcji dokładnie tym sposobem wyznaczymy pochodną funkcji $f(x) = \sqrt{x}$ w punkcie!'
-result: 'Granica badanej funkcji wynosi $\lim_{x \to 4} \frac{\sqrt{x} - 2}{x - 4} = \frac{1}{4}$.'
+    op: 'Skracamy $(x - 4)$'
+    why: 'Przy $x \to 4$ bierzemy tylko $x \neq 4$, więc $x - 4 \neq 0$.'
+  - eq: '\lim_{x \to 4} \frac{1}{\sqrt{x} + 2}'
+    op: 'Podstawiamy $x = 4$'
+    why: 'Mianownik dąży do $\sqrt{4} + 2 = 4 \neq 0$ – symbol nieoznaczony zniknął.'
+  - eq: '\frac{1}{\sqrt{4} + 2}'
+final: '\lim_{x \to 4} \frac{\sqrt{x} - 2}{x - 4} = \frac{1}{4}'
+result: 'Warto zapamiętać tę technikę – w następnej lekcji dokładnie tym sposobem wyznaczymy pochodną funkcji $f(x) = \sqrt{x}$ w punkcie.'
 ```
 
 ```callout
@@ -471,76 +458,73 @@ text: |
 ## Zadania do samodzielnego rozwiązania
 
 ```reveal
-title: 'Zadanie 1: Granica funkcji wymiernej z symbolem zero przez zero'
+title: 'Zadanie 1: Funkcja wymierna z symbolem zero przez zero'
 prompt: 'Oblicz granicę funkcji $\lim_{x \to 2} \frac{x^2 - 5x + 6}{x^2 - 4}$.'
 hint: 'Sprawdź, czy dla $x = 2$ zerują się zarówno licznik, jak i mianownik. Następnie rozłóż licznik i mianownik na czynniki, aby wyodrębnić i skrócić wspólny czynnik $(x - 2)$.'
+idea: 'Dla $x = 2$ licznik daje $2^2 - 5 \cdot 2 + 6 = 0$, a mianownik $2^2 - 4 = 0$ – symbol $\left[\frac{0}{0}\right]$. Oba wielomiany zerują się w $2$, więc oba mają czynnik $(x - 2)$: rozkładamy, skracamy i dopiero wtedy podstawiamy.'
 steps:
-  - label: Krok 1 – Rozpoznanie symbolu nieoznaczonego
-    text: 'Po podstawieniu $x = 2$ licznik wynosi $2^2 - 5 \cdot 2 + 6 = 0$, a mianownik wynosi $2^2 - 4 = 0$. Mamy więc symbol nieoznaczony $\left[\frac{0}{0}\right]$.'
-    eq: '\lim_{x \to 2} \frac{x^2 - 5x + 6}{x^2 - 4}'
-    op: 'Rozkładamy na czynniki trójmian $x^2 - 5x + 6$ w liczniku oraz różnicę kwadratów $x^2 - 4$ w mianowniku'
-    why: 'Wyróżnik licznika wynosi $\Delta = (-5)^2 - 4 \cdot 1 \cdot 6 = 1$, więc pierwiastkami licznika są $x_1 = 2$ oraz $x_2 = 3$. Wyodrębnienie czynnika $(x - 2)$ pozwoli usunąć zerowanie się mianownika.'
-  - label: Krok 2 – Skrócenie wspólnego czynnika
-    eq: '\lim_{x \to 2} \frac{(x - 2)(x - 3)}{(x - 2)(x + 2)}'
-    op: 'Skracamy czynnik $(x - 2)$ w liczniku i mianowniku'
-    why: 'W definicji granicy przy $x \to 2$ przyjmujemy $x \neq 2$, więc czynnik $x - 2$ jest niezerowy.'
+  - eq: '\lim_{x \to 2} \frac{x^2 - 5x + 6}{x^2 - 4}'
+    op: 'Rozkładamy licznik i mianownik na czynniki'
+    why: 'Licznik: $\Delta = (-5)^2 - 4 \cdot 1 \cdot 6 = 1$, pierwiastki $x_1 = 2$ i $x_2 = 3$, więc $x^2 - 5x + 6 = (x - 2)(x - 3)$. Mianownik to różnica kwadratów: $x^2 - 4 = (x - 2)(x + 2)$.'
+  - eq: '\lim_{x \to 2} \frac{(x - 2)(x - 3)}{(x - 2)(x + 2)}'
+    op: 'Skracamy $(x - 2)$'
+    why: 'Przy $x \to 2$ bierzemy tylko $x \neq 2$, więc $x - 2 \neq 0$ i wolno przez nie dzielić.'
   - eq: '\lim_{x \to 2} \frac{x - 3}{x + 2}'
-    op: 'Podstawiamy $x = 2$ do uproszczonego ułamka na mocy arytmetyki granic'
-    why: 'Nowy mianownik dąży do $2 + 2 = 4 \neq 0$, więc ułamek ma już jednoznaczną granicę skończoną.'
-  - label: Krok 3 – Wyznaczenie wyniku
-    eq: '\frac{2 - 3}{2 + 2} = -\frac{1}{4}'
-result: 'Granica funkcji wynosi $\lim_{x \to 2} \frac{x^2 - 5x + 6}{x^2 - 4} = -\frac{1}{4}$.'
+    op: 'Podstawiamy $x = 2$'
+    why: 'Mianownik dąży do $2 + 2 = 4 \neq 0$, więc granica ilorazu to iloraz granic.'
+  - eq: '\frac{2 - 3}{2 + 2}'
+final: '\lim_{x \to 2} \frac{x^2 - 5x + 6}{x^2 - 4} = -\frac{1}{4}'
 ```
 
 ```reveal
-title: 'Zadanie 2: Granice jednostronne funkcji z ujemnym licznikiem w punkcie'
+title: 'Zadanie 2: Granice jednostronne przy ujemnym liczniku'
 prompt: 'Wyznacz granice jednostronne funkcji $f(x) = \frac{2x - 5}{x - 1}$ w punkcie $x_0 = 1$ oraz ustal, czy istnieje granica obustronna $\lim_{x \to 1} f(x)$.'
 hint: 'Najpierw oblicz granicę licznika $2x - 5$ przy $x \to 1$. Zwróć szczególną uwagę na znak tego licznika – jest on ujemny, co odwraca znaki granic jednostronnych!'
-steps:
-  - label: Krok 1 – Granice licznika i mianownika w punkcie 1
-    text: 'Sprawdzamy osobno, do jakich wartości dążą licznik $2x - 5$ oraz mianownik $x - 1$ przy $x \to 1$.'
-    eq: '\lim_{x \to 1} (2x - 5) = -3, \qquad \lim_{x \to 1} (x - 1) = 0'
-    op: 'Analizujemy osobno znak mianownika dla $x \to 1^-$ oraz dla $x \to 1^+$'
-    why: 'Licznik dąży do ujemnej liczby $-3$, a mianownik dąży do zera i zmienia znak w punkcie $x_0 = 1$, więc obie granice będą niewłaściwe o przeciwnych znakach.'
-  - label: Krok 2 – Granica lewostronna (x mniejsze od 1)
-    text: 'Dla argumentów $x < 1$ różnica $x - 1$ jest ujemna ($x - 1 \to 0^-$). Iloraz liczby ujemnej $-3$ i bardzo małej liczby ujemnej daje wielką liczbę dodatnią.'
-    eq: '\lim_{x \to 1^-} \frac{2x - 5}{x - 1} = \left[\frac{-3}{0^-}\right] = +\infty'
-    op: 'Wyznaczamy granicę prawostronną dla argumentów $x > 1$'
-    why: 'Musimy sprawdzić zachowanie funkcji również z prawej strony punktu $x_0 = 1$, aby ocenić istnienie granicy obustronnej.'
-  - label: Krok 3 – Granica prawostronna (x większe od 1)
-    text: 'Dla argumentów $x > 1$ różnica $x - 1$ jest dodatnia ($x - 1 \to 0^+$). Iloraz liczby ujemnej $-3$ i bardzo małej liczby dodatniej daje liczbę ujemną o ogromnej wartości bezwzględnej.'
-    eq: '\lim_{x \to 1^+} \frac{2x - 5}{x - 1} = \left[\frac{-3}{0^+}\right] = -\infty'
-    op: 'Porównujemy obie granice jednostronne'
-    why: 'Granica obustronna istnieje tylko wtedy, gdy obie granice jednostronne są identyczne.'
-  - label: Krok 4 – Wniosek
-    eq: '\lim_{x \to 1^-} f(x) = +\infty \neq -\infty = \lim_{x \to 1^+} f(x)'
-result: 'Granica lewostronna wynosi $+\infty$, granica prawostronna wynosi $-\infty$, dlatego granica obustronna w punkcie $x_0 = 1$ nie istnieje.'
+idea: 'Licznik $2x - 5$ dąży do $-3$, a mianownik $x - 1$ do $0$, więc wartości uciekają do nieskończoności. Znak ilorazu ustalamy jak przy mnożeniu: licznik jest ujemny, więc wynik ma znak przeciwny do znaku mianownika – a ten po obu stronach liczby $1$ jest inny.'
+parts:
+  - label: 'a) z lewej: $x \to 1^-$'
+    task: '\lim_{x \to 1^-} \frac{2x - 5}{x - 1}'
+    steps:
+      - text: 'Dla $x < 1$ mianownik jest ujemny i zbliża się do zera: $x - 1 \to 0^-$.'
+        eq: '\lim_{x \to 1^-} \frac{2x - 5}{x - 1} = \left[\frac{-3}{0^-}\right]'
+        op: 'Liczba ujemna przez bardzo małą ujemną'
+        why: 'Minus przez minus daje plus, a dzielenie przez coraz mniejszą liczbę daje coraz większy wynik. Na przykład dla $x = 0{,}99$: $\frac{-3{,}02}{-0{,}01} = 302$.'
+    final: '\lim_{x \to 1^-} f(x) = +\infty'
+  - label: 'b) z prawej: $x \to 1^+$'
+    task: '\lim_{x \to 1^+} \frac{2x - 5}{x - 1}'
+    steps:
+      - text: 'Dla $x > 1$ mianownik jest dodatni i zbliża się do zera: $x - 1 \to 0^+$.'
+        eq: '\lim_{x \to 1^+} \frac{2x - 5}{x - 1} = \left[\frac{-3}{0^+}\right]'
+        op: 'Liczba ujemna przez bardzo małą dodatnią'
+        why: 'Minus przez plus daje minus, a wartość bezwzględna rośnie bez ograniczeń. Na przykład dla $x = 1{,}01$: $\frac{-2{,}98}{0{,}01} = -298$.'
+    final: '\lim_{x \to 1^+} f(x) = -\infty'
+result: 'Granice jednostronne są różne: $\lim_{x \to 1^-} f(x) = +\infty \neq -\infty = \lim_{x \to 1^+} f(x)$, dlatego granica obustronna w punkcie $x_0 = 1$ nie istnieje.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Granica w minus nieskończoności z pierwiastkiem w mianowniku'
 prompt: 'Oblicz granicę funkcji $\lim_{x \to -\infty} \frac{6x + 5}{\sqrt{4x^2 + 1}}$.'
 hint: 'Wyłącz $x^2$ przed nawias pod pierwiastkiem, ale pamiętaj: skoro $x \to -\infty$, to argument $x$ jest ujemny, więc $\sqrt{x^2} = \lvert x \rvert = -x$!'
+idea: 'Przy $x \to -\infty$ licznik dąży do $-\infty$, a mianownik do $+\infty$ – symbol $\left[\frac{\infty}{\infty}\right]$. Wyłączamy najwyższe potęgi $x$, skracamy i korzystamy z tego, że ułamki typu $\frac{5}{x}$ dążą do zera. Pułapka: $\sqrt{x^2} = \lvert x \rvert = -x$ dla ujemnych $x$.'
 steps:
-  - label: Krok 1 – Wyłączenie czynnika dominującego w liczniku i pod pierwiastkiem
-    text: 'Gdy $x \to -\infty$, licznik dąży do $-\infty$, a mianownik do $+\infty$. Wyłączamy $x$ przed nawias w liczniku oraz $x^2$ przed nawias pod pierwiastkiem w mianowniku.'
-    eq: '\lim_{x \to -\infty} \frac{x\left(6 + \frac{5}{x}\right)}{\sqrt{x^2\left(4 + \frac{1}{x^2}\right)}}'
-    op: 'Wyciągamy $\sqrt{x^2} = \lvert x \rvert$ przed znak pierwiastka w mianowniku'
-    why: 'Pierwiastek arytmetyczny z kwadratu dowolnej liczby rzeczywistej $x$ wynosi $\sqrt{x^2} = \lvert x \rvert$.'
-  - label: Krok 2 – Zamiana wartości bezwzględnej na minus x
-    eq: '\lim_{x \to -\infty} \frac{x\left(6 + \frac{5}{x}\right)}{\lvert x \rvert\sqrt{4 + \frac{1}{x^2}}}'
-    op: 'Korzystamy z warunku $x < 0$ (ponieważ $x \to -\infty$) i zastępujemy $\lvert x \rvert$ wyrażeniem $-x$'
-    why: 'Dla każdej liczby ujemnej $x < 0$ jej wartość bezwzględna wynosi $\lvert x \rvert = -x$ (minus razy liczba ujemna daje liczbę dodatnią, jakiej wymaga pierwiastek arytmetyczny).'
+  - eq: '\lim_{x \to -\infty} \frac{6x + 5}{\sqrt{4x^2 + 1}}'
+    op: 'Wyłączamy $x$ w liczniku i $x^2$ pod pierwiastkiem'
+    why: 'To rozdzielność czytana od tyłu: $x\left(6 + \frac{5}{x}\right) = 6x + 5$. Przy ogromnych $\lvert x \rvert$ liczą się tylko najwyższe potęgi – składniki $5$ i $1$ tracą znaczenie.'
+  - eq: '\lim_{x \to -\infty} \frac{x\left(6 + \frac{5}{x}\right)}{\sqrt{x^2\left(4 + \frac{1}{x^2}\right)}}'
+    op: 'Wyciągamy $\sqrt{x^2} = \lvert x \rvert$ przed pierwiastek'
+    why: 'Pierwiastek iloczynu to iloczyn pierwiastków, a pierwiastek arytmetyczny jest nieujemny – dlatego $\sqrt{x^2} = \lvert x \rvert$, a nie $x$.'
+  - eq: '\lim_{x \to -\infty} \frac{x\left(6 + \frac{5}{x}\right)}{\lvert x \rvert\sqrt{4 + \frac{1}{x^2}}}'
+    op: 'Zastępujemy $\lvert x \rvert$ przez $-x$'
+    why: 'Dla $x < 0$ wartość bezwzględna to liczba przeciwna: $\lvert x \rvert = -x$, np. $\lvert -5 \rvert = 5 = -(-5)$.'
   - eq: '\lim_{x \to -\infty} \frac{x\left(6 + \frac{5}{x}\right)}{-x\sqrt{4 + \frac{1}{x^2}}}'
-    op: 'Skracamy czynnik $x$ w liczniku i mianowniku'
-    why: 'Przy $x \to -\infty$ rozważamy liczby $x < 0$, więc $x \neq 0$ i skrócenie jest całkowicie legalne; znak minus pozostaje w mianowniku.'
+    op: 'Skracamy $x$'
+    why: 'Bierzemy tylko $x < 0$, więc $x \neq 0$ i wolno przez nie skracać. Minus zostaje w mianowniku – to on da ujemny wynik.'
   - eq: '\lim_{x \to -\infty} \frac{6 + \frac{5}{x}}{-\sqrt{4 + \frac{1}{x^2}}}'
-    op: 'Przechodzimy do granicy, wykorzystując znane granice $\lim_{x \to -\infty} \frac{5}{x} = 0$ oraz $\lim_{x \to -\infty} \frac{1}{x^2} = 0$'
-    why: 'Licznik dąży do $6$, a mianownik dąży do $-\sqrt{4} = -2 \neq 0$, więc działają twierdzenia o arytmetyce granic.'
-  - label: Krok 3 – Wyznaczenie końcowej wartości granicy
-    eq: '\frac{6 + 0}{-\sqrt{4 + 0}} = \frac{6}{-2} = -3'
-    note: 'Szybka kontrola znaku: dla ujemnego $x = -1000$ licznik $6x + 5$ jest ujemny ($-5995$), a pierwiastek w mianowniku jest dodatni ($\approx 2000$), więc ułamek musi być ujemny ($\approx -3$).'
-result: 'Granica funkcji w minus nieskończoności wynosi $\lim_{x \to -\infty} \frac{6x + 5}{\sqrt{4x^2 + 1}} = -3$.'
+    op: 'Przechodzimy do granicy: $\frac{5}{x} \to 0$ i $\frac{1}{x^2} \to 0$'
+    why: 'Mianownik dąży do $-\sqrt{4} = -2 \neq 0$, więc granica ilorazu to iloraz granic.'
+  - eq: '\frac{6 + 0}{-\sqrt{4 + 0}} = \frac{6}{-2}'
+final: '\lim_{x \to -\infty} \frac{6x + 5}{\sqrt{4x^2 + 1}} = -3'
+result: 'Szybka kontrola znaku: dla ujemnego $x = -1\,000$ licznik $6x + 5$ jest ujemny ($-5\,995$), a pierwiastek w mianowniku jest dodatni ($\approx 2\,000$), więc ułamek musi być ujemny ($\approx -3$).'
 ```
 
 ## Sprawdź się

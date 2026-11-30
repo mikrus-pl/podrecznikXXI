@@ -170,20 +170,18 @@ Skoro gniazdko daje $230\text{ V AC}$, a smartfon potrzebuje np. $5\text{ V DC}$
 W Polsce i całej Europie częstotliwość prądu w sieci wynosi dokładnie $f = 50\text{ Hz}$ (w USA, Kanadzie czy części Japonii przyjęto $f = 60\text{ Hz}$). Policzmy czas jednego pełnego cyklu (okres $T$):
 
 ```derivation
-title: 'Obliczenie okresu prądu sieciowego (f = 50 Hz)'
-intro: 'Wyznaczmy czas trwania jednego pełnego cyklu sinusoidalnego prądu przemiennego w polskiej sieci energetycznej.'
+title: 'Okres prądu w polskiej sieci'
+intro: 'Dane: częstotliwość prądu w sieci $f = 50\text{ Hz}$. Szukane: okres $T$, czyli czas jednego pełnego cyklu prądu przemiennego.'
+task: 'T = \frac{1}{f}'
+idea: 'Częstotliwość mówi, ile pełnych cykli – w prądnicy: pełnych obrotów ramki – przypada na jedną sekundę. Skoro w sekundzie mieści się $50$ cykli, jeden cykl trwa pięćdziesiątą część sekundy.'
 steps:
-  - label: 'Krok 1 – Zależność okresu od częstotliwości'
-    eq: 'T = \frac{1}{f}'
-    op: 'Podstawiamy częstotliwość sieciową $f = 50\text{ Hz}$'
-    why: 'Okres $T$ (od *time*) jest odwrotnością częstotliwości $f$ (*frequency*), a herc to odwrotność sekundy ($1\text{ Hz} = 1\text{ s}^{-1}$).'
-  - label: 'Krok 2 – Wynik w sekundach'
-    eq: 'T = \frac{1}{50\text{ Hz}} = 0{,}02\text{ s}'
-    op: 'Przeliczamy sekundy na milisekundy ($1\text{ s} = 1000\text{ ms}$)'
-    why: 'Krótkie czasy wygodniej porównywać w milisekundach – mnożymy $0{,}02$ przez $1000$.'
-  - label: 'Krok 3 – Wynik w milisekundach'
-    eq: 'T = 20\text{ ms}'
-result: 'Jeden pełny cykl prądu o częstotliwości $50\text{ Hz}$ trwa $T = 0{,}02\text{ s}$, czyli $20\text{ ms}$.'
+  - eq: 'T = \frac{1}{50\text{ Hz}}'
+    op: 'Dzielimy; herc to „razy na sekundę”'
+    why: '$1\text{ Hz} = 1\text{ s}^{-1}$, czyli „jeden raz na sekundę”. Dzieląc $1$ przez $50$ razy na sekundę, dostajemy czas w sekundach: $\frac{1}{50}\text{ s}$.'
+  - eq: 'T = 0{,}02\text{ s}'
+    op: 'Zamieniamy na milisekundy: mnożymy przez $1000$'
+    why: 'Mili to tysięczna część: $1\text{ s} = 1000\text{ ms}$, więc milisekund jest $1000$ razy więcej niż sekund.'
+final: 'T = 20\text{ ms}'
 ```
 
 Przyjrzyj się wykresowi sinusoidy z poprzedniej sekcji:
@@ -264,27 +262,29 @@ I teraz zadajemy genialnie praktyczne pytanie „na chłopski rozum”: **jakie 
 Porównajmy moc prądu stałego o napięciu $U_{\text{sk}}$ ze średnią mocą prądu przemiennego i obliczmy od razu szczytową amplitudę w domowym gniazdku:
 
 ```derivation
-title: 'Wyprowadzenie wzoru na napięcie skuteczne i amplituda w gniazdku'
-intro: 'Przyrównujemy moc prądu stałego o napięciu $U_{\text{sk}}$ do średniej mocy prądu przemiennego na tym samym oporniku $R$, a następnie wyznaczamy $U_{\max}$ dla $U_{\text{sk}} = 230\text{ V}$.'
-steps:
-  - label: 'Krok 1 – Porównanie mocy średnich na oporniku $R$'
-    eq: '\frac{U_{\text{sk}}^2}{R} = \frac{U_{\max}^2}{2R}'
-    op: 'Mnożymy obie strony równania przez opór $R$'
-    why: 'Opór grzałki $R > 0$ (*resistance*) stoi w mianowniku obu stron, więc się skraca – związek między $U_{\text{sk}}$ i $U_{\max}$ nie zależy od rodzaju podłączonego opornika.'
-  - eq: 'U_{\text{sk}}^2 = \frac{U_{\max}^2}{2}'
-    op: 'Wyciągamy pierwiastek kwadratowy z obu stron'
-    why: 'Zarówno napięcie skuteczne $U_{\text{sk}}$ (*RMS voltage*), jak i amplituda $U_{\max}$ (*peak voltage*) są wielkościami dodatnimi wyrażanymi w woltach ($\text{V}$).'
-  - label: 'Krok 2 – Wzór na napięcie skuteczne'
-    eq: 'U_{\text{sk}} = \frac{U_{\max}}{\sqrt{2}}'
-    note: 'Dokładnie taka sama zależność obowiązuje dla natężenia prądu: $I_{\text{sk}} = \frac{I_{\max}}{\sqrt{2}}$.'
-    op: 'Mnożymy obie strony przez $\sqrt{2}$, aby wyznaczyć amplitudę $U_{\max}$'
-    why: 'Na tabliczce znamionowej podane jest napięcie skuteczne $U_{\text{sk}} = 230\text{ V}$, a chcemy poznać maksymalną wartość chwilową w szczycie sinusoidy.'
-  - label: 'Krok 3 – Amplituda napięcia w polskim gniazdku'
-    eq: 'U_{\max} = U_{\text{sk}} \cdot \sqrt{2}'
-    op: 'Podstawiamy $U_{\text{sk}} = 230\text{ V}$ oraz przybliżenie $\sqrt{2} \approx 1{,}414$'
-    why: 'Iloczyn napięcia skutecznego i $\sqrt{2}$ daje rzeczywistą wysokość grzbietu fali sinusoidalnej w sieci.'
-  - eq: 'U_{\max} \approx 230\text{ V} \cdot 1{,}414 \approx 325\text{ V}'
-result: 'Dla sinusoidalnego prądu przemiennego $U_{\text{sk}} = \frac{U_{\max}}{\sqrt{2}}$ (oraz $I_{\text{sk}} = \frac{I_{\max}}{\sqrt{2}}$), a w europejskim gniazdku $230\text{ V}$ napięcie szczytowe osiąga ok. $U_{\max} \approx 325\text{ V}$.'
+title: 'Wyprowadzenie: napięcie skuteczne i amplituda w gniazdku'
+intro: 'Szukamy stałego napięcia $U_{\text{sk}}$, które grzałoby ten sam opornik $R$ z taką samą mocą jak prąd przemienny o amplitudzie $U_{\max}$. Potem liczymy amplitudę w gniazdku o napięciu skutecznym $U_{\text{sk}} = 230\text{ V}$.'
+idea: 'Grzałka nie rozróżnia kierunku prądu – liczy się moc, a moc zależy od kwadratu napięcia: $P = \frac{U^2}{R}$. Średnia moc prądu przemiennego to połowa mocy szczytowej, $\frac{U_{\max}^2}{2R}$. Napięcie skuteczne to takie stałe napięcie, które daje tę samą moc.'
+parts:
+  - label: 'a) Wzór na napięcie skuteczne'
+    task: 'U_{\text{sk}} = \frac{U_{\max}}{\sqrt{2}}'
+    steps:
+      - eq: '\frac{U_{\text{sk}}^2}{R} = \frac{U_{\max}^2}{2R}'
+        op: 'Mnożymy obie strony przez $R$'
+        why: 'Po lewej jest moc prądu stałego o napięciu $U_{\text{sk}}$, po prawej – średnia moc prądu przemiennego: ten sam opornik ma grzać tak samo. Opór $R$ stoi w mianowniku po obu stronach, więc po pomnożeniu znika – związek nie zależy od tego, jaki opornik podłączymy.'
+      - eq: 'U_{\text{sk}}^2 = \frac{U_{\max}^2}{2}'
+        op: 'Pierwiastkujemy obie strony'
+        why: 'Oba napięcia są dodatnie, więc bierzemy dodatnie pierwiastki. Pierwiastek z ilorazu to iloraz pierwiastków: w liczniku $\sqrt{U_{\max}^2} = U_{\max}$, w mianowniku $\sqrt{2}$.'
+    final: 'U_{\text{sk}} = \frac{U_{\max}}{\sqrt{2}}'
+  - label: 'b) Amplituda napięcia w gniazdku'
+    task: 'U_{\max} = U_{\text{sk}} \cdot \sqrt{2}'
+    idea: 'W opisie sieci podaje się napięcie skuteczne $230\text{ V}$. Żeby poznać wysokość szczytu sinusoidy, odwracamy wzór z a) – mnożymy obie strony przez $\sqrt{2}$.'
+    steps:
+      - eq: 'U_{\max} \approx 230\text{ V} \cdot 1{,}414'
+        op: 'Mnożymy, $\sqrt{2} \approx 1{,}414$'
+        why: 'Szczyt musi być wyższy od napięcia skutecznego: przez większą część okresu napięcie jest niższe od szczytowego, więc żeby grzać tak samo jak stałe $230\text{ V}$, w szczycie musi sięgać wyżej.'
+    final: 'U_{\max} \approx 325\text{ V}'
+result: 'Dla prądu sinusoidalnego $U_{\text{sk}} = \frac{U_{\max}}{\sqrt{2}}$ – i tak samo $I_{\text{sk}} = \frac{I_{\max}}{\sqrt{2}}$. W gniazdku $230\text{ V}$ napięcie w szczycie fali sięga ok. $325\text{ V}$.'
 ```
 
 ```callout
@@ -310,33 +310,40 @@ text: 'Izolacja przewodów w ścianach oraz elementy elektroniczne w zasilaczach
 ## Przykład rozwiązany krok po kroku
 
 ```derivation
-title: 'Przykład – Parametry elektryczne czajnika (230 V, 50 Hz, 2300 W)'
-intro: |
-  Czajnik elektryczny podłączony do domowego gniazdka ($U_{\text{sk}} = 230\text{ V}$, $f = 50\text{ Hz}$) ma moc średnią $P = 2300\text{ W}$. Oblicz:
-  a) natężenie skuteczne prądu $I_{\text{sk}}$ płynącego przez grzałkę,
-  b) amplitudę (wartość maksymalną) natężenia prądu $I_{\max}$,
-  c) opór elektryczny grzałki $R$,
-  d) ile razy prąd zmienia kierunek podczas gotowania wody trwającego $2\text{ min}$.
-steps:
-  - label: 'Krok 1 – Natężenie skuteczne prądu (a)'
-    text: 'Dla wartości skutecznych działa zwykły wzór na moc $P = U_{\text{sk}} \cdot I_{\text{sk}}$, z którego wyznaczamy $I_{\text{sk}}$.'
-    eq: 'I_{\text{sk}} = \frac{P}{U_{\text{sk}}}'
-    op: 'Podstawiamy moc $P = 2300\text{ W}$ oraz napięcie $U_{\text{sk}} = 230\text{ V}$'
-    why: 'Dzielenie mocy $P$ (*power*, w watach $\text{W}$) przez napięcie $U$ (*voltage*, w woltach $\text{V}$) daje natężenie prądu $I$ (*intensity*) w amperach ($\text{A}$).'
-  - eq: 'I_{\text{sk}} = \frac{2300\text{ W}}{230\text{ V}} = 10\text{ A}'
-    op: 'Obliczamy amplitudę natężenia $I_{\max}$ ze wzoru $I_{\max} = I_{\text{sk}} \cdot \sqrt{2}$ (b)'
-    why: 'Wartość maksymalna (szczytowa) prądu sinusoidalnego jest $\sqrt{2} \approx 1{,}414$ razy większa od wartości skutecznej.'
-  - label: 'Krok 2 – Amplituda natężenia prądu (b)'
-    eq: 'I_{\max} = 10\text{ A} \cdot \sqrt{2} \approx 14{,}1\text{ A}'
-    op: 'Wyznaczamy opór grzałki z prawa Ohma $R = \frac{U_{\text{sk}}}{I_{\text{sk}}}$ (c)'
-    why: 'Dla opornika grzejnego prawo Ohma wiąże bezpośrednio wartości skuteczne; wolt dzielony przez amper daje om ($\Omega$).'
-  - label: 'Krok 3 – Opór elektryczny grzałki (c)'
-    eq: 'R = \frac{230\text{ V}}{10\text{ A}} = 23\,\Omega'
-    op: 'Obliczamy liczbę zmian kierunku prądu w czasie $t = 2\text{ min}$ ($120\text{ s}$) (d)'
-    why: 'Przy częstotliwości $f = 50\text{ Hz}$ w każdej sekundzie zachodzi $50$ pełnych cykli, a w każdym cyklu prąd odwraca kierunek dwukrotnie – czyli $2 \cdot 50 = 100$ razy na sekundę.'
-  - label: 'Krok 4 – Liczba zmian kierunku prądu (d)'
-    eq: 'N_{\text{zmian}} = 120\text{ s} \cdot 100\text{ s}^{-1} = 12\,000'
-result: 'a) $I_{\text{sk}} = 10\text{ A}$; b) $I_{\max} \approx 14{,}1\text{ A}$; c) $R = 23\,\Omega$; d) podczas dwuminutowego gotowania prąd zmienia kierunek aż $12\,000$ razy!'
+title: 'Przykład: Czajnik elektryczny w gniazdku'
+intro: 'Czajnik jest podłączony do domowego gniazdka. Dane: $U_{\text{sk}} = 230\text{ V}$, $f = 50\text{ Hz}$, moc średnia $P = 2300\text{ W}$, czas gotowania $t = 2\text{ min}$. Szukane: a) natężenie skuteczne $I_{\text{sk}}$, b) amplituda natężenia $I_{\max}$, c) opór grzałki $R$, d) ile razy prąd zmienia kierunek podczas gotowania.'
+idea: 'Wartości skuteczne wprowadzono po to, żeby dla prądu przemiennego działały zwykłe wzory z prądu stałego: $P = U \cdot I$ i prawo Ohma $R = \frac{U}{I}$. Amplitudę dostajemy, mnożąc wartość skuteczną przez $\sqrt{2}$.'
+parts:
+  - label: 'a) Natężenie skuteczne'
+    task: 'I_{\text{sk}} = \frac{P}{U_{\text{sk}}}'
+    steps:
+      - eq: 'I_{\text{sk}} = \frac{2300\text{ W}}{230\text{ V}}'
+        op: 'Dzielimy: $2300 : 230 = 10$; wat przez wolt to amper'
+        why: 'Wzór wynika z $P = U_{\text{sk}} \cdot I_{\text{sk}}$ po podzieleniu obu stron przez $U_{\text{sk}}$. Moc to energia na sekundę: napięcie mówi, ile energii niesie każdy kulomb, a natężenie – ile kulombów przepływa w sekundzie.'
+    final: 'I_{\text{sk}} = 10\text{ A}'
+  - label: 'b) Amplituda natężenia'
+    task: 'I_{\max} = I_{\text{sk}} \cdot \sqrt{2}'
+    steps:
+      - eq: 'I_{\max} = 10\text{ A} \cdot \sqrt{2} \approx 10\text{ A} \cdot 1{,}414'
+        op: 'Mnożymy'
+        why: 'Prąd w grzałce zmienia się w takt napięcia, więc wartość szczytową i skuteczną łączy ten sam związek co dla napięcia: $I_{\text{sk}} = \frac{I_{\max}}{\sqrt{2}}$.'
+    final: 'I_{\max} \approx 14{,}1\text{ A}'
+  - label: 'c) Opór grzałki'
+    task: 'R = \frac{U_{\text{sk}}}{I_{\text{sk}}}'
+    steps:
+      - eq: 'R = \frac{230\text{ V}}{10\text{ A}}'
+        op: 'Dzielimy: wolt przez amper to om'
+        why: 'Grzałka to zwykły opornik: w każdej chwili prąd jest proporcjonalny do napięcia, więc prawo Ohma działa także dla wartości skutecznych.'
+    final: 'R = 23\,\Omega'
+  - label: 'd) Liczba zmian kierunku prądu'
+    task: 'N_{\text{zmian}} = t \cdot 2f'
+    steps:
+      - eq: '2f = 2 \cdot 50\text{ s}^{-1} = 100\text{ s}^{-1}'
+        op: 'Mnożymy przez czas gotowania w sekundach: $2\text{ min} = 120\text{ s}$'
+        why: 'W każdym cyklu – jednym obrocie ramki prądnicy – prąd płynie raz w jedną, raz w drugą stronę, czyli zmienia kierunek dwa razy. Przy $50$ cyklach na sekundę to $100$ zmian na sekundę.'
+      - eq: 'N_{\text{zmian}} = 120\text{ s} \cdot 100\text{ s}^{-1}'
+    final: 'N_{\text{zmian}} = 12\,000'
+result: 'Podczas dwuminutowego gotowania prąd zmienia kierunek aż $12\,000$ razy – a woda grzeje się równo, bo grzałce kierunek prądu jest obojętny.'
 ```
 
 ## Zadania do samodzielnego sprawdzenia
@@ -345,41 +352,51 @@ result: 'a) $I_{\text{sk}} = 10\text{ A}$; b) $I_{\max} \approx 14{,}1\text{ A}$
 title: 'Zadanie 1: Amerykańskie gniazdko elektryczne'
 prompt: 'W Stanach Zjednoczonych gniazdka sieciowe mają napięcie skuteczne $U_{\text{sk}} = 120\text{ V}$ i częstotliwość $f = 60\text{ Hz}$. Oblicz okres $T$ (w milisekundach) oraz maksymalną wartość (amplitudę) napięcia $U_{\max}$ w amerykańskiej sieci.'
 hint: 'Skorzystaj ze wzorów $T = \frac{1}{f}$ oraz $U_{\max} = U_{\text{sk}} \cdot \sqrt{2}$ (przyjmij $\sqrt{2} \approx 1{,}414$). Pamiętaj, że $1\text{ s} = 1000\text{ ms}$.'
-steps:
-  - label: 'Krok 1 – Obliczenie okresu $T$ w sekundach'
-    eq: 'T = \frac{1}{f}'
-    op: 'Podstawiamy częstotliwość amerykańskiej sieci $f = 60\text{ Hz}$'
-    why: 'Okres $T$ (*time*) to czas jednego pełnego cyklu, odwrotny do częstotliwości $f$ (*frequency*, $1\text{ Hz} = 1\text{ s}^{-1}$).'
-  - eq: 'T = \frac{1}{60\text{ Hz}} \approx 0{,}0167\text{ s}'
-    op: 'Przeliczamy sekundy na milisekundy (mnożymy przez $1000$)'
-    why: 'Ponieważ $1\text{ s} = 1000\text{ ms}$, przesuwamy przecinek o trzy miejsca w prawo.'
-  - eq: 'T \approx 16{,}7\text{ ms}'
-    note: 'Przy $60$ pełnych cyklach na sekundę prąd w amerykańskiej sieci zmienia kierunek $120$ razy w każdej sekundzie.'
-    op: 'Obliczamy amplitudę napięcia ze wzoru $U_{\max} = U_{\text{sk}} \cdot \sqrt{2}$'
-    why: 'Dla przebiegu sinusoidalnego wartość szczytowa (*peak voltage*) jest $\sqrt{2}$ razy większa od napięcia skutecznego (*RMS voltage*).'
-  - label: 'Krok 2 – Amplituda napięcia $U_{\max}$'
-    eq: 'U_{\max} = U_{\text{sk}} \cdot \sqrt{2}'
-    op: 'Podstawiamy $U_{\text{sk}} = 120\text{ V}$ oraz $\sqrt{2} \approx 1{,}414$'
-    why: 'Mnożenie daje najwyższe chwilowe napięcie w amerykańskim gniazdku w woltach ($\text{V}$).'
-  - eq: 'U_{\max} \approx 120\text{ V} \cdot 1{,}414 \approx 170\text{ V}'
-    note: 'Z dokładnością do jednego miejsca po przecinku wynosi ono $169{,}7\text{ V}$.'
-result: 'Okres w amerykańskiej sieci wynosi $T \approx 16{,}7\text{ ms}$, a amplituda napięcia sięga $U_{\max} \approx 170\text{ V}$ (dokładniej $169{,}7\text{ V}$).'
+intro: 'Dane: $U_{\text{sk}} = 120\text{ V}$, $f = 60\text{ Hz}$. Szukane: okres $T$ w milisekundach i amplituda napięcia $U_{\max}$.'
+parts:
+  - label: 'a) Okres'
+    task: 'T = \frac{1}{f}'
+    idea: '$60\text{ Hz}$ to $60$ pełnych cykli w każdej sekundzie, więc jeden cykl trwa sześćdziesiątą część sekundy.'
+    steps:
+      - eq: 'T = \frac{1}{60\text{ Hz}} \approx 0{,}0167\text{ s}'
+        op: 'Zamieniamy na milisekundy: mnożymy przez $1000$'
+        why: '$1\text{ s} = 1000\text{ ms}$, więc przecinek przesuwamy o trzy miejsca w prawo.'
+    final: 'T \approx 16{,}7\text{ ms}'
+  - label: 'b) Amplituda napięcia'
+    task: 'U_{\max} = U_{\text{sk}} \cdot \sqrt{2}'
+    idea: 'Napięcie skuteczne to stałe napięcie, które grzeje tak samo jak prąd przemienny. Szczyt sinusoidy jest od niego $\sqrt{2}$ razy wyższy – przez większą część okresu napięcie jest niższe od szczytowego, więc w szczycie musi sięgać wyżej.'
+    steps:
+      - eq: 'U_{\max} \approx 120\text{ V} \cdot 1{,}414'
+        op: 'Mnożymy: $120 \cdot 1{,}414 = 169{,}68 \approx 169{,}7$'
+    final: 'U_{\max} \approx 170\text{ V}'
+result: 'W sieci amerykańskiej jeden cykl trwa ok. $16{,}7\text{ ms}$, a napięcie w szczycie sięga ok. $170\text{ V}$ (dokładniej $169{,}7\text{ V}$). Przy $60$ cyklach na sekundę prąd zmienia tam kierunek $120$ razy w każdej sekundzie.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Szybsza jazda z rowerową prądnicą (dynamem)'
 prompt: 'Klasyczne dynamo rowerowe to miniaturowa prądnica prądu przemiennego napędzana obrotem koła. Wyobraź sobie, że przyspieszasz na rowerze dokładnie dwukrotnie (z $10\text{ km/h}$ do $20\text{ km/h}$). Co dzieje się z: a) częstotliwością $f$ wytwarzanego prądu, b) amplitudą napięcia $U_{\max}$?'
 hint: 'Pomyśl nie tylko o liczbie obrotów na sekundę, ale także o prawie Faradaya $\lvert U_{\text{ind}} \rvert = N \cdot \frac{\lvert \Delta \Phi \rvert}{\Delta t}$ – w jakim czasie zmienia się teraz strumień?'
-steps:
-  - label: 'Krok 1 – Wpływ prędkości jazdy na częstotliwość $f$ (a)'
-    text: 'Gdy jedziesz dwa razy szybciej, wirnik prądnicy wykonuje dwa razy więcej obrotów na sekundę, więc okres jednego obrotu skraca się o połowę ($T'' = \frac{T}{2}$).'
-    eq: 'f'' = \frac{1}{T''} = 2 f'
-    op: 'Sprawdzamy wpływ krótszego czasu $\Delta t$ na napięcie z prawa Faradaya (b)'
-    why: 'Wartość indukowanego napięcia $U_{\text{ind}}$ zależy od szybkości zmiany strumienia magnetycznego $\Phi$ w czasie $\Delta t$.'
-  - label: 'Krok 2 – Wpływ na amplitudę napięcia $U_{\max}$ (b)'
-    text: 'Podczas każdego obrotu strumień zmienia się o tę samą wartość $\Delta \Phi$, lecz teraz odbywa się to w dwa razy krótszym czasie ($\Delta t'' = \frac{\Delta t}{2}$).'
-    eq: '\lvert U_{\text{ind}} \rvert = N \cdot \frac{\lvert \Delta \Phi \rvert}{\Delta t}'
-    note: 'Dzielenie przez dwukrotnie mniejszy czas $\Delta t$ podwaja szybkość zmiany strumienia, więc amplituda również rośnie dwukrotnie ($U''_{\max} = 2 U_{\max}$).'
+intro: 'Dane: prędkość jazdy rośnie dwukrotnie, więc wirnik dynama obraca się dwa razy szybciej. Szukane: jak zmieni się a) częstotliwość $f$, b) amplituda napięcia $U_{\max}$.'
+idea: 'Dynamo to prądnica: jeden obrót wirnika to jeden pełny cykl prądu. Dwa razy szybsza jazda to dwa razy więcej obrotów na sekundę – a więc każdy obrót trwa dwa razy krócej.'
+parts:
+  - label: 'a) Częstotliwość'
+    task: 'f'' = \frac{1}{T''}, \qquad T'' = \frac{T}{2}'
+    steps:
+      - eq: 'f'' = \frac{1}{\frac{T}{2}}'
+        op: 'Dzielenie przez ułamek to mnożenie przez jego odwrotność'
+      - eq: 'f'' = \frac{2}{T} = 2 \cdot \frac{1}{T}'
+        op: '$\frac{1}{T}$ to dawna częstotliwość $f$'
+    final: 'f'' = 2f'
+  - label: 'b) Amplituda napięcia'
+    task: '\lvert U_{\text{ind}} \rvert = N \cdot \frac{\lvert \Delta \Phi \rvert}{\Delta t}'
+    idea: 'Prawo Faradaya: napięcie zależy od tego, jak szybko zmienia się strumień. W każdym obrocie strumień zmienia się o tyle samo, $\Delta \Phi$, ale teraz w dwa razy krótszym czasie: $\Delta t'' = \frac{\Delta t}{2}$.'
+    steps:
+      - eq: '\lvert U''_{\text{ind}} \rvert = N \cdot \frac{\lvert \Delta \Phi \rvert}{\frac{\Delta t}{2}}'
+        op: 'Dzielenie przez $\frac{\Delta t}{2}$ to mnożenie przez $\frac{2}{\Delta t}$'
+        why: 'Ta sama zmiana strumienia w połowie czasu to dwa razy szybsza zmiana – tak jak ta sama droga przebyta w połowie czasu oznacza dwa razy większą prędkość.'
+      - eq: '\lvert U''_{\text{ind}} \rvert = 2 \cdot N \cdot \frac{\lvert \Delta \Phi \rvert}{\Delta t} = 2 \cdot \lvert U_{\text{ind}} \rvert'
+        op: 'Napięcie w każdej chwili obrotu jest dwa razy większe – także w szczycie'
+    final: 'U''_{\max} = 2 U_{\max}'
 result: 'Zarówno **częstotliwość $f$**, jak i **amplituda napięcia $U_{\max}$ rosną dwukrotnie** – dlatego w dawnych rowerach bez elektronicznego stabilizatora lampka świeciła znacznie jaśniej przy szybkim zjeździe z górki.'
 ```
 

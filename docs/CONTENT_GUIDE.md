@@ -319,7 +319,8 @@ final: '7{,}85\text{ zł} + 4{,}40\text{ zł} = 12{,}25\text{ zł}'
 
 Pola: `task` – zadanie do policzenia (czysty LaTeX, na górze karty); `idea` – sposób jednym zdaniem (wyświetla się
 z etykietą „Sposób”); `steps` – wiersze rachunku; `final` – pełna równość z wynikiem (czysty LaTeX, etykieta „Wynik”);
-`parts` – lista osobnych podpunktów, każdy z własnymi `label`, `task`, `idea`, `steps`, `final`. W `reveal` zadaniem
+`parts` – lista osobnych podpunktów, każdy z własnymi `label`, `task`, `idea`, `steps`, `final` (wspólne dla wszystkich
+podpunktów `task` i `idea` na najwyższym poziomie bloku wyświetlają się nad kartami). W `reveal` zadaniem
 jest `prompt`, więc dla jednego zadania wystarczą `idea`, `steps` i `final`.
 
 1. **Najpierw zadanie z liczbami** (`task` albo `prompt`), nie hasło. Nagłówki kroków typu „Krok 1 – Dodajemy złote”

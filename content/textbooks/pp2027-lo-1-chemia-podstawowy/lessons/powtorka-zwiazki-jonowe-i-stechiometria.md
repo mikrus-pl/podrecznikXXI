@@ -207,34 +207,48 @@ pairs:
 Rozwiąż poniższe trzy zadania w zeszycie, a dopiero potem odsłoń rozwiązania i porównaj zapis krok po kroku. Masy atomowe: $\text{Ag} = 108\ \text{u}$, $\text{N} = 14\ \text{u}$, $\text{O} = 16\ \text{u}$, $\text{Cl} = 35{,}5\ \text{u}$, $\text{Ca} = 40\ \text{u}$, $\text{C} = 12\ \text{u}$.
 
 ```reveal
-title: 'Zadanie 1 – Dysocjacja, barwy i równanie jonowe skrócone (FeCl₃ + NaOH)'
+title: 'Zadanie 1 – dysocjacja, barwy i równanie jonowe skrócone'
 prompt: 'Zmieszano wodny roztwór chlorku żelaza(III) $\text{FeCl}_3$ z wodnym roztworem wodorotlenku sodu $\text{NaOH}$. a) Podaj barwę roztworu $\text{FeCl}_3$ przed reakcją oraz barwę i wygląd powstającego osadu. b) Napisz równania dysocjacji obu substratów. c) Zapisz równanie reakcji strąceniowej w formie cząsteczkowej oraz jonowej skróconej i wskaż jony widzowie.'
 hint: 'Sprawdź w tabeli rozpuszczalności, co powstaje z kationów $\text{Fe}^{3+}$ i anionów $\text{OH}^-$, i pamiętaj o współczynniku $3$ przy $\text{NaOH}$ oraz $\text{NaCl}$.'
-steps:
-  - label: 'Podpunkt a) – Barwa roztworu i wygląd osadu'
-    text: 'Roztwór $\text{FeCl}_3$ ma barwę **żółtą / żółtobrązową** (od kationów $\text{Fe}^{3+}$). Po zmieszaniu z $\text{NaOH}$ wytrąca się **czerwonobrunatny (rdzawy), galaretowaty osad** $\text{Fe(OH)}_3$.'
-    op: 'Zapisujemy równania dysocjacji obu dobrze rozpuszczalnych substratów'
-    why: 'Zarówno chlorek żelaza(III), jak i wodorotlenek sodu są dobrze rozpuszczalne w wodzie (R), więc w roztworze dysocjują na swobodne jony.'
-  - label: 'Podpunkt b) – Dysocjacja chlorku żelaza(III)'
-    eq: '\text{FeCl}_3 \xrightarrow{\text{H}_2\text{O}} \text{Fe}^{3+} + 3\text{Cl}^-'
-    note: 'Bilans ładunków: $(+3) + 3 \cdot (-1) = 0$.'
-    op: 'Zapisujemy dysocjację wodorotlenku sodu'
-    why: 'To dysocjacja $\text{NaOH}$ dostarcza anionów wodorotlenkowych $\text{OH}^-$ niezbędnych do strącenia osadu.'
-  - label: 'Podpunkt b) – Dysocjacja wodorotlenku sodu'
-    eq: '\text{NaOH} \xrightarrow{\text{H}_2\text{O}} \text{Na}^+ + \text{OH}^-'
-    op: 'Zapisujemy uzgodnione równanie cząsteczkowe reakcji strąceniowej'
-    why: 'Jeden kation $\text{Fe}^{3+}$ łączy się z trzema anionami $\text{OH}^-$ w obojętny osad $\text{Fe(OH)}_3$, stąd współczynnik $3$ przed $\text{NaOH}$ i $\text{NaCl}$.'
-  - label: 'Podpunkt c) – Równanie cząsteczkowe'
-    eq: '\text{FeCl}_3 + 3\text{NaOH} \to \text{Fe(OH)}_3\downarrow + 3\text{NaCl}'
-    op: 'Wykreślamy jony widzowie ($\text{Na}^+$ i $\text{Cl}^-$), aby uzyskać zapis jonowy skrócony'
-    why: 'Substancje rozpuszczalne ($\text{FeCl}_3$, $\text{NaOH}$, $\text{NaCl}$) rozpisujemy na jony, a osad $\text{Fe(OH)}_3$ zostawiamy w postaci cząsteczkowej. Jony $\text{Na}^+$ i $\text{Cl}^-$ nie zmieniają się w reakcji, więc ulegają skróceniu.'
-  - label: 'Podpunkt c) – Równanie jonowe skrócone'
-    eq: '\text{Fe}^{3+} + 3\text{OH}^- \to \text{Fe(OH)}_3\downarrow'
-result: 'Powstaje **czerwonobrunatny (rdzawy), galaretowaty osad $\text{Fe(OH)}_3$**, a jonami widzami są **$\text{Na}^+$ oraz $\text{Cl}^-$**.'
+idea: 'Obie sole są dobrze rozpuszczalne (R w tabeli rozpuszczalności), więc w wodzie istnieją jako swobodne jony. Reakcja zachodzi, gdy dwa z tych jonów mogą się połączyć w substancję trudno rozpuszczalną – ona wypada z roztworu jako osad.'
+parts:
+  - label: 'a) barwy przed reakcją i po niej'
+    steps:
+      - text: 'Roztwór $\text{FeCl}_3$ jest **żółty do żółtobrązowego** – barwę nadają mu kationy $\text{Fe}^{3+}$.'
+        op: 'Dolewamy $\text{NaOH}$'
+        why: 'Kationy $\text{Fe}^{3+}$ spotykają aniony $\text{OH}^-$ i łączą się w trudno rozpuszczalny wodorotlenek żelaza(III) – jony „wypadają” z roztworu jako osad.'
+    final: '\text{Fe(OH)}_3\text{ – czerwonobrunatny (rdzawy), galaretowaty osad}'
+  - label: 'b) dysocjacja chlorku żelaza(III)'
+    task: '\text{FeCl}_3'
+    steps:
+      - eq: '\text{FeCl}_3 \xrightarrow{\text{H}_2\text{O}} \text{Fe}^{3+} + 3\ \text{Cl}^-'
+        op: 'Sprawdzamy bilans ładunku'
+        why: 'Indeks $3$ przy chlorze staje się współczynnikiem: na jeden kation $\text{Fe}^{3+}$ przypadają trzy aniony $\text{Cl}^-$. Sól była obojętna, więc ładunki jonów muszą się znosić.'
+      - eq: '(+3) + 3 \cdot (-1) = 0'
+    final: '\text{FeCl}_3 \xrightarrow{\text{H}_2\text{O}} \text{Fe}^{3+} + 3\ \text{Cl}^-'
+  - label: 'b) dysocjacja wodorotlenku sodu'
+    task: '\text{NaOH}'
+    steps:
+      - eq: '\text{NaOH} \xrightarrow{\text{H}_2\text{O}} \text{Na}^+ + \text{OH}^-'
+        op: 'Sprawdzamy bilans ładunku'
+        why: 'Grupa $\text{OH}$ nie rozpada się dalej – tlen i wodór łączy wiązanie kowalencyjne, więc do roztworu przechodzi cały anion $\text{OH}^-$. To on posłuży do strącenia osadu.'
+      - eq: '(+1) + (-1) = 0'
+    final: '\text{NaOH} \xrightarrow{\text{H}_2\text{O}} \text{Na}^+ + \text{OH}^-'
+  - label: 'c) równanie cząsteczkowe i jonowe skrócone'
+    steps:
+      - text: 'Jeden kation $\text{Fe}^{3+}$ wiąże trzy aniony $\text{OH}^-$, więc przed $\text{NaOH}$ stoi $3$ – a przed $\text{NaCl}$ też $3$, żeby zgadzały się atomy sodu i chloru:'
+        eq: '\text{FeCl}_3 + 3\ \text{NaOH} \to \text{Fe(OH)}_3\downarrow + 3\ \text{NaCl}'
+        op: 'Rozpisujemy substancje rozpuszczalne na jony'
+        why: '$\text{FeCl}_3$, $\text{NaOH}$ i $\text{NaCl}$ są w roztworze w postaci jonów, więc tak je zapisujemy. Osad $\text{Fe(OH)}_3$ nie rozpada się na jony – zostaje jednym wzorem.'
+      - eq: '\text{Fe}^{3+} + 3\ \text{Cl}^- + 3\ \text{Na}^+ + 3\ \text{OH}^- \to \text{Fe(OH)}_3\downarrow + 3\ \text{Na}^+ + 3\ \text{Cl}^-'
+        op: 'Skreślamy jony widzów: $3\ \text{Na}^+$ i $3\ \text{Cl}^-$'
+        why: 'Jony $\text{Na}^+$ i $\text{Cl}^-$ są po obu stronach w tej samej postaci – przed reakcją i po niej pływają swobodnie w roztworze. Naprawdę zmieniają się tylko $\text{Fe}^{3+}$ i $\text{OH}^-$.'
+    final: '\text{Fe}^{3+} + 3\ \text{OH}^- \to \text{Fe(OH)}_3\downarrow'
+result: 'Jonami widzami są **$\text{Na}^+$ oraz $\text{Cl}^-$**. Zapis jonowy skrócony pokazuje tylko to, co naprawdę zachodzi: powstawanie rdzawego osadu $\text{Fe(OH)}_3$.'
 ```
 
 ```reveal
-title: 'Zadanie 2 – Stechiometria i stężenie procentowe (strącanie AgCl)'
+title: 'Zadanie 2 – stechiometria i stężenie procentowe (strącanie AgCl)'
 prompt: |
   Oblicz, ile gramów $10\%$ roztworu azotanu(V) srebra(I) $\text{AgNO}_3$ potrzeba do strącenia dokładnie $2{,}87\ \text{g}$ białego osadu chlorku srebra(I) $\text{AgCl}$ w reakcji z nadmiarem roztworu $\text{NaCl}$:
 
@@ -242,32 +256,30 @@ prompt: |
   \text{AgNO}_3 + \text{NaCl} \to \text{AgCl}\downarrow + \text{NaNO}_3
   $$
 hint: 'Najpierw policz $M(\text{AgNO}_3)$ i $M(\text{AgCl})$, z proporcji znajdź masę czystego $\text{AgNO}_3$ ($m_s$), a potem przelicz ją na masę $10\%$ roztworu ($m_r$).'
+idea: 'Najpierw stechiometria: współczynniki są równe $1$, więc masy $\text{AgNO}_3$ i $\text{AgCl}$ w gramach są w takim stosunku jak masy wzorów. Potem stężenie procentowe: $10\%$ to $10\ \text{g}$ substancji w każdych $100\ \text{g}$ roztworu – roztworu trzeba więc $10$ razy więcej niż czystej soli.'
 steps:
-  - label: 'Krok 1 – Masy cząsteczkowe reagentów'
-    text: 'Współczynniki w równaniu są równe $1$. Obliczamy masę wzoru $\text{AgNO}_3$:'
-    eq: 'M(\text{AgNO}_3) = 108\ \text{u} + 14\ \text{u} + 3 \cdot 16\ \text{u} = 170\ \text{u}'
-    op: 'Obliczamy masę wzoru osadu $\text{AgCl}$'
-    why: 'Dla chloru przyjmujemy $35{,}5\ \text{u}$, aby zachować dokładność obliczeń.'
+  - eq: 'M(\text{AgNO}_3) = 108\ \text{u} + 14\ \text{u} + 3 \cdot 16\ \text{u} = 170\ \text{u}'
+    op: 'Liczymy masę wzoru osadu'
   - eq: 'M(\text{AgCl}) = 108\ \text{u} + 35{,}5\ \text{u} = 143{,}5\ \text{u}'
-    op: 'Układamy proporcję masową dla czystego $\text{AgNO}_3$ ($m_s$)'
-    why: 'Skoro z $170\ \text{u}$ $\text{AgNO}_3$ powstaje $143{,}5\ \text{u}$ $\text{AgCl}$, to ten sam stosunek mas w gramach wyznacza masę czystej soli potrzebną na $2{,}87\ \text{g}$ osadu.'
-  - label: 'Krok 2 – Masa czystego azotanu(V) srebra(I)'
-    eq: '\frac{m_s}{2{,}87\ \text{g}} = \frac{170\ \text{g}}{143{,}5\ \text{g}}'
-    op: 'Wyznaczamy $m_s$ i skracamy ułamek $\frac{2{,}87}{143{,}5} = 0{,}0200$'
-    why: 'Liczba $2{,}87$ stanowi dokładnie dwie setne liczby $143{,}5$, co pozwala uniknąć błędów zaokrągleń.'
+    op: 'Układamy proporcję dla czystego $\text{AgNO}_3$ ($m_s$)'
+    why: 'Każdy jon $\text{Ag}^+$ z azotanu trafia do jednej jednostki $\text{AgCl}$: z $170\ \text{u}$ $\text{AgNO}_3$ powstaje $143{,}5\ \text{u}$ osadu. Ten sam stosunek mas obowiązuje w gramach.'
+  - eq: '\frac{m_s}{2{,}87\ \text{g}} = \frac{170\ \text{g}}{143{,}5\ \text{g}}'
+    op: 'Mnożymy obie strony przez $2{,}87\ \text{g}$, a $\frac{2{,}87}{143{,}5} = 0{,}0200$'
+    why: '$2{,}87$ to dokładnie dwie setne z $143{,}5$, więc zamiast dzielić długie liczby mnożymy przez $0{,}0200$ – bez błędów zaokrągleń.'
   - eq: 'm_s = 170\ \text{g} \cdot 0{,}0200 = 3{,}40\ \text{g}'
-    op: 'Przeliczamy masę czystego $\text{AgNO}_3$ na masę $10\%$ roztworu'
-    why: 'Z definicji stężenia procentowego $c_p = \frac{m_s}{m_r} \cdot 100\%$ po przekształceniu względem $m_r$ otrzymujemy $m_r = \frac{m_s \cdot 100\%}{c_p}$.'
-  - label: 'Krok 3 – Przeliczenie na masę 10% roztworu'
-    eq: 'm_r = \frac{m_s \cdot 100\%}{c_p}'
-    op: 'Podstawiamy $m_s = 3{,}40\ \text{g}$ oraz $c_p = 10\%$'
-    why: 'Procenty w liczniku i mianowniku skracają się, dając bezpośrednio masę całego roztworu w gramach.'
-  - eq: 'm_r = \frac{3{,}40\ \text{g} \cdot 100\%}{10\%} = 34{,}0\ \text{g}'
-result: 'Należy użyć **$34{,}0\ \text{g}$ roztworu $10\%$ $\text{AgNO}_3$**.'
+    op: 'Przeliczamy czystą sól na roztwór – wzór na stężenie'
+  - eq: 'c_p = \frac{m_s}{m_r} \cdot 100\%'
+    op: 'Wyznaczamy $m_r$'
+    why: 'Mnożymy obie strony przez $m_r$ i dzielimy przez $c_p$ – jak na wadze szalkowej: to samo działanie po obu stronach nie psuje równości.'
+  - eq: 'm_r = \frac{m_s \cdot 100\%}{c_p}'
+    op: 'Podstawiamy $m_s = 3{,}40\ \text{g}$ i $c_p = 10\%$'
+    why: 'Procenty się skracają i zostają gramy: $\frac{100\%}{10\%} = 10$, czyli roztworu jest $10$ razy więcej niż rozpuszczonej w nim soli.'
+  - eq: 'm_r = \frac{3{,}40\ \text{g} \cdot 100\%}{10\%}'
+final: 'm_r = 34{,}0\ \text{g}'
 ```
 
 ```reveal
-title: 'Zadanie 3 – Wydajność syntezy węglanu wapnia CaCO₃'
+title: 'Zadanie 3 – wydajność syntezy węglanu wapnia'
 prompt: |
   Roztwór zawierający $5{,}55\ \text{g}$ bezwodnego chlorku wapnia $\text{CaCl}_2$ ($M = 111\ \text{u}$) zmieszano z nadmiarem roztworu węglanu sodu $\text{Na}_2\text{CO}_3$:
 
@@ -277,21 +289,19 @@ prompt: |
 
   Po odsączeniu, przemyciu i wysuszeniu do stałej masy otrzymano $4{,}30\ \text{g}$ białego $\text{CaCO}_3$ ($M = 100\ \text{u}$). Oblicz masę teoretyczną produktu oraz wydajność procesu $W$.
 hint: 'Substratem ograniczającym jest $\text{CaCl}_2$ – z jego masy wyznacz $m_{\text{teor}}(\text{CaCO}_3)$, a następnie podziel $m_{\text{rzecz}}$ przez $m_{\text{teor}}$ i pomnóż przez $100\%$.'
+idea: 'Masa teoretyczna to tyle produktu, ile powstałoby, gdyby cały $\text{CaCl}_2$ przereagował; współczynniki są równe $1$, więc $111\ \text{g}$ $\text{CaCl}_2$ daje $100\ \text{g}$ $\text{CaCO}_3$. Wydajność to część tej masy, którą naprawdę zebrano, wyrażona w procentach.'
 steps:
-  - label: 'Krok 1 – Wyznaczenie masy teoretycznej CaCO₃'
-    text: 'Substratem ograniczającym jest $\text{CaCl}_2$. Z $111\ \text{u}$ $\text{CaCl}_2$ powstaje $100\ \text{u}$ $\text{CaCO}_3$, więc dla $5{,}55\ \text{g}$ chlorku wapnia układamy proporcję:'
-    eq: '\frac{m_{\text{teor}}}{5{,}55\ \text{g}} = \frac{100\ \text{g}}{111\ \text{g}}'
-    op: 'Wyznaczamy $m_{\text{teor}}$ i skracamy ułamek $\frac{5{,}55}{111} = 0{,}0500$'
-    why: 'Masa $5{,}55\ \text{g}$ to dokładnie pięć setnych masy $111\ \text{g}$, co pozwala obliczyć masę teoretyczną z trzema cyframi znaczącymi.'
+  - eq: '\frac{m_{\text{teor}}}{5{,}55\ \text{g}} = \frac{100\ \text{g}}{111\ \text{g}}'
+    op: 'Mnożymy obie strony przez $5{,}55\ \text{g}$, a $\frac{5{,}55}{111} = 0{,}0500$'
+    why: 'Węglanu sodu jest nadmiar, więc $\text{CaCl}_2$ jest substratem ograniczającym: gdy skończą się jego jony $\text{Ca}^{2+}$, osad przestaje powstawać. $5{,}55$ to dokładnie pięć setnych z $111$.'
   - eq: 'm_{\text{teor}} = 100\ \text{g} \cdot 0{,}0500 = 5{,}00\ \text{g}'
-    op: 'Zapisujemy wzór na wydajność procesu $W$'
-    why: 'Wydajność porównuje masę rzeczywiście wyizolowanego, suchego osadu ($4{,}30\ \text{g}$) z maksymalną masą wynikającą ze stechiometrii ($5{,}00\ \text{g}$).'
-  - label: 'Krok 2 – Obliczenie wydajności syntezy'
-    eq: 'W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\%'
-    op: 'Podstawiamy $m_{\text{rzecz}} = 4{,}30\ \text{g}$ oraz $m_{\text{teor}} = 5{,}00\ \text{g}$'
-    why: 'Jednostki gramów skracają się w ułamku, a wynik zapisujemy z trzema cyframi znaczącymi.'
-  - eq: 'W = \frac{4{,}30\ \text{g}}{5{,}00\ \text{g}} \cdot 100\% = 86{,}0\%'
-result: 'Masa teoretyczna produktu wynosi **$5{,}00\ \text{g}$**, a wydajność syntezy **$W = 86{,}0\%$**.'
+    op: 'Wstawiamy do wzoru na wydajność'
+    why: 'Wydajność porównuje masę suchego osadu, który naprawdę zebrano ($4{,}30\ \text{g}$), z masą możliwą według równania ($5{,}00\ \text{g}$). Część produktu zawsze się traci – zostaje na ściankach naczyń i na sączku.'
+  - eq: 'W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\%'
+    op: 'Podstawiamy masy – gramy się skracają'
+  - eq: 'W = \frac{4{,}30\ \text{g}}{5{,}00\ \text{g}} \cdot 100\% = 0{,}86 \cdot 100\%'
+final: 'W = 86{,}0\%'
+result: 'Masa teoretyczna wynosi **$5{,}00\ \text{g}$**, a wydajność **$W = 86{,}0\%$**: zebrano $86\%$ osadu, który mógł powstać.'
 ```
 
 ## Sprawdź się

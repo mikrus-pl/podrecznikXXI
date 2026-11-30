@@ -190,19 +190,20 @@ parts:
 Która z nich wykonała większą **pracę mechaniczną** przeciwko grawitacji? **Obie wykonały dokładnie taką samą pracę!** Podniosły tę samą masę na tę samą wysokość:
 
 ```derivation
-title: 'Przykład – Praca wykonana podczas wchodzenia na czwarte piętro'
-intro: 'Obie osoby mają masę $m = 60\ \text{kg}$ i pokonują różnicę wysokości $h = 12\ \text{m}$ (przyjmujemy $g = 10\ \text{m/s}^2$).'
+title: 'Przykład – praca przy wchodzeniu na czwarte piętro'
+intro: 'Dane: każda z dwóch osób ma masę $m = 60\ \text{kg}$ i pokonuje różnicę wysokości $h = 12\ \text{m}$; $g = 10\ \text{m/s}^2$. Szukane: praca $W$ wykonana przeciwko grawitacji.'
+idea: 'Praca to energia przekazana ciału za pomocą siły. Wchodząc po schodach, przekazujemy energię samym sobie – rośnie nasza energia potencjalna grawitacji. Wykonana praca jest więc równa temu przyrostowi.'
 steps:
   - eq: 'W = \Delta E_p'
-    op: 'Wyrażamy przyrost energii potencjalnej wzorem $mgh$'
-    why: 'Praca mechaniczna $W$ (od ang. *work*) wykonana przeciwko grawitacji zamienia się w przyrost energii potencjalnej grawitacji $\Delta E_p$.'
+    op: 'Przyrost energii potencjalnej zapisujemy jako $m g h$'
+    why: 'Na dole i na górze osoba porusza się tak samo wolno, więc jej energia ruchu się nie zmieniła – cała praca poszła na wzrost energii potencjalnej. A ta rośnie o $m g h$, gdy ciało o masie $m$ wznosi się o $h$.'
   - eq: 'W = m g h'
-    op: 'Podstawiamy dane liczbowe z jednostkami układu SI'
-    why: 'Masa $m = 60\ \text{kg}$, przyspieszenie ziemskie $g = 10\ \text{m/s}^2$, wysokość $h = 12\ \text{m}$.'
+    op: 'Podstawiamy dane'
+    why: 'To samo daje definicja pracy $W = F \cdot s$: żeby wejść wyżej, trzeba działać siłą równą ciężarowi $m g$ na drodze $h$.'
   - eq: 'W = 60\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 12\ \text{m}'
-    op: 'Obliczamy iloczyn'
-    why: 'Jednostka $\text{kg} \cdot \frac{\text{m}}{\text{s}^2} \cdot \text{m}$ daje bezpośrednio dżule ($\text{J}$).'
-  - eq: 'W = 7200\ \text{J}'
+    op: 'Mnożymy'
+    why: '$60\ \text{kg} \cdot 10\ \text{m/s}^2 = 600\ \text{N}$ to ciężar osoby, a niuton razy metr to dżul: $600\ \text{N} \cdot 12\ \text{m} = 7200\ \text{J}$.'
+final: 'W = 7200\ \text{J}'
 result: 'Obie osoby wykonały dokładnie taką samą pracę mechaniczną: $7200\ \text{J}$ ($7{,}2\ \text{kJ}$).'
 ```
 
@@ -234,22 +235,24 @@ text: |
 ```
 
 ```derivation
-title: 'Przykład – Porównanie mocy obu osób na schodach'
-intro: 'Obie osoby wykonały tę samą pracę $W = 7200\ \text{J}$, ale pierwsza w czasie $t_1 = 30\ \text{s}$, a druga w czasie $t_2 = 6\ \text{s}$.'
-steps:
-  - label: 'Spokojne wejście ($t_1 = 30\ \text{s}$)'
-    eq: 'P_1 = \frac{7200\ \text{J}}{30\ \text{s}}'
-    op: 'Obliczamy iloraz pracy i czasu'
-    why: 'Moc $P$ (od ang. *power*) mówi, ile dżuli pracy przypada na każdą sekundę. Dżul dzielony przez sekundę daje wat ($1\ \text{W} = 1\ \text{J/s}$).'
-  - eq: 'P_1 = 240\ \text{W}'
-    op: 'Obliczamy moc przy sprincie po schodach ($t_2 = 6\ \text{s}$)'
-    why: 'Podstawiamy tę samą pracę $W = 7200\ \text{J}$, ale pięciokrotnie krótszy czas.'
-  - label: 'Sprint po schodach ($t_2 = 6\ \text{s}$)'
-    eq: 'P_2 = \frac{7200\ \text{J}}{6\ \text{s}}'
-    op: 'Obliczamy moc w watach i przeliczamy na kilowaty'
-    why: 'Ponieważ $1\ \text{kW} = 1000\ \text{W}$, wynik w watach dzielimy przez $1000$.'
-  - eq: 'P_2 = 1200\ \text{W}'
-    note: 'W kilowatach to $P_2 = 1{,}2\ \text{kW}$.'
+title: 'Przykład – porównanie mocy obu osób na schodach'
+intro: 'Dane: obie osoby wykonały tę samą pracę $W = 7200\ \text{J}$ – pierwsza w czasie $t_1 = 30\ \text{s}$, druga w czasie $t_2 = 6\ \text{s}$. Szukane: moce $P_1$ i $P_2$.'
+idea: 'Moc mówi, ile dżuli pracy przypada na jedną sekundę – to tempo przekazywania energii, $P = \frac{W}{t}$. Tę samą pracę dzielimy raz przez dłuższy, raz przez krótszy czas.'
+parts:
+  - label: 'a) spokojne wejście ($t_1 = 30\ \text{s}$)'
+    task: 'P_1 = \frac{W}{t_1}'
+    steps:
+      - eq: 'P_1 = \frac{7200\ \text{J}}{30\ \text{s}}'
+        op: 'Dzielimy'
+        why: 'Dżul na sekundę to wat: $1\ \text{W} = 1\ \text{J/s}$. Wynik mówi, ile dżuli energii osoba zyskiwała w każdej sekundzie wchodzenia.'
+    final: 'P_1 = 240\ \text{W}'
+  - label: 'b) sprint po schodach ($t_2 = 6\ \text{s}$)'
+    task: 'P_2 = \frac{W}{t_2}'
+    steps:
+      - eq: 'P_2 = \frac{7200\ \text{J}}{6\ \text{s}}'
+        op: 'Dzielimy i zamieniamy na kilowaty'
+        why: 'Ta sama praca w czasie $5$ razy krótszym: w każdej sekundzie trzeba przekazać $5$ razy więcej energii. Kilo to tysiąc: $1\ \text{kW} = 1000\ \text{W}$.'
+    final: 'P_2 = 1200\ \text{W} = 1{,}2\ \text{kW}'
 result: 'Biegnąca osoba osiągnęła moc $1200\ \text{W}$ ($1{,}2\ \text{kW}$), czyli **pięciokrotnie większą** niż osoba wchodząca spokojnie ($240\ \text{W}$).'
 ```
 
@@ -278,19 +281,23 @@ text: 'Nazwa „koń mechaniczny” została wprowadzona przez Jamesa Watta w XV
 title: 'Zadanie 1: Praca przy przesuwaniu skrzyni'
 prompt: 'Przesuwając ciężką skrzynię po poziomej podłodze na odległość $s = 6\ \text{m}$, działasz stałą poziomą siłą $F = 150\ \text{N}$ zgodnie z kierunkiem ruchu. Oblicz wykonaną pracę mechaniczną. Jeśli cała operacja trwała $12\ \text{s}$, jaka była średnia moc?'
 hint: 'Najpierw policz pracę ze wzoru $W = F \cdot s$, a potem moc ze wzoru $P = \frac{W}{t}$.'
-steps:
-  - label: 'Krok 1 – Praca mechaniczna'
-    eq: 'W = F \cdot s'
-    op: 'Podstawiamy wartość siły i przebytej drogi'
-    why: 'Siła $F$ (od ang. *force*) jest stała i działa zgodnie z kierunkiem ruchu na drodze $s$, więc praca $W$ (od ang. *work*) jest ich iloczynem.'
-  - eq: 'W = 150\ \text{N} \cdot 6\ \text{m} = 900\ \text{J}'
-    op: 'Obliczamy średnią moc ze wzoru $P = \frac{W}{t}$'
-    why: 'Jednostka $\text{N} \cdot \text{m}$ to dżul ($\text{J}$). Moc $P$ (od ang. *power*) określa tempo wykonywania pracy w czasie $t$.'
-  - label: 'Krok 2 – Średnia moc'
-    eq: 'P = \frac{900\ \text{J}}{12\ \text{s}}'
-    op: 'Wykonujemy dzielenie'
-    why: 'Dżul podzielony przez sekundę daje bezpośrednio waty ($1\ \text{W} = 1\ \text{J/s}$).'
-  - eq: 'P = 75\ \text{W}'
+intro: 'Dane: siła $F = 150\ \text{N}$ działa zgodnie z kierunkiem ruchu na drodze $s = 6\ \text{m}$, czas $t = 12\ \text{s}$. Szukane: praca $W$ i średnia moc $P$.'
+idea: 'Praca to energia przekazana siłą: siła działająca wzdłuż drogi razy ta droga. Moc to tempo tego przekazywania – praca podzielona przez czas.'
+parts:
+  - label: 'a) praca'
+    task: 'W = F \cdot s'
+    steps:
+      - eq: 'W = 150\ \text{N} \cdot 6\ \text{m}'
+        op: 'Mnożymy; niuton razy metr to dżul'
+        why: 'Siła jest stała i działa dokładnie w kierunku ruchu, więc „pracuje” na całej drodze. Jednostka: $1\ \text{N} \cdot 1\ \text{m} = 1\ \text{J}$.'
+    final: 'W = 900\ \text{J}'
+  - label: 'b) średnia moc'
+    task: 'P = \frac{W}{t}'
+    steps:
+      - eq: 'P = \frac{900\ \text{J}}{12\ \text{s}}'
+        op: 'Dzielimy'
+        why: 'Dżul na sekundę to wat: $1\ \text{W} = 1\ \text{J/s}$. To moc średnia – w niektórych chwilach mogła być większa, w innych mniejsza.'
+    final: 'P = 75\ \text{W}'
 result: 'Wykonana praca mechaniczna wynosi $900\ \text{J}$, a średnia moc to $75\ \text{W}$.'
 ```
 
@@ -298,27 +305,29 @@ result: 'Wykonana praca mechaniczna wynosi $900\ \text{J}$, a średnia moc to $7
 title: 'Zadanie 2: Dźwig na placu budowy'
 prompt: 'Dźwig podnosi paletę cegieł o masie $m = 400\ \text{kg}$ ze stałą prędkością na wysokość $h = 15\ \text{m}$ (przyjmij $g = 10\ \text{m/s}^2$). a) Jaką pracę mechaniczną wykonuje dźwig? b) Ile czasu zajmie to podnoszenie, jeśli moc użyteczna silnika dźwigu wynosi $P = 6\ \text{kW}$?'
 hint: 'Zamień $6\ \text{kW}$ na waty ($6000\ \text{W}$). Ze wzoru $P = \frac{W}{t}$ wyznacz czas $t = \frac{W}{P}$.'
-steps:
-  - label: 'Część a) – Praca mechaniczna dźwigu'
-    text: 'Przy podnoszeniu ze stałą prędkością cała praca zamienia się w przyrost energii potencjalnej palety ($W = \Delta E_p$):'
-    eq: 'W = m g h'
-    op: 'Podstawiamy dane liczbowe z jednostkami'
-    why: 'Ponieważ prędkość palety jest stała, energia kinetyczna się nie zmienia, a praca $W$ (od ang. *work*) równa się przyrostowi energii potencjalnej $E_p = mgh$.'
-  - eq: 'W = 400\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 15\ \text{m}'
-    op: 'Obliczamy iloczyn'
-    why: 'Jednostka $\text{kg} \cdot \frac{\text{m}}{\text{s}^2} \cdot \text{m}$ daje bezpośrednio dżule ($\text{J}$).'
-  - eq: 'W = 60\,000\ \text{J}'
-    note: 'W kilodżulach to $W = 60\ \text{kJ}$.'
-    op: 'W części b) zamieniamy moc na waty ($6\ \text{kW} = 6000\ \text{W}$) i wyznaczamy czas z $P = \frac{W}{t}$'
-    why: 'Aby jednostki się skróciły ($\text{J}$ z $\text{W} = \text{J/s}$), moc $P$ (od ang. *power*) wyrażamy w watach.'
-  - label: 'Część b) – Czas podnoszenia'
-    eq: 'P = \frac{W}{t}'
-    op: 'Mnożymy obie strony przez $t$ i dzielimy przez $P$'
-    why: 'Szukany czas $t$ (od ang. *time*) znajduje się w mianowniku, więc przekształcamy wzór, aby go wyizolować.'
-  - eq: 't = \frac{W}{P}'
-    op: 'Podstawiamy pracę $W = 60\,000\ \text{J}$ oraz moc $P = 6000\ \text{W}$'
-    why: 'Dżule w liczniku skracają się z dżulami w jednostce wata ($\text{J/s}$), dając wynik w sekundach ($\text{s}$).'
-  - eq: 't = \frac{60\,000\ \text{J}}{6000\ \text{W}} = 10\ \text{s}'
+intro: 'Dane: $m = 400\ \text{kg}$, $h = 15\ \text{m}$, $g = 10\ \text{m/s}^2$, moc użyteczna $P = 6\ \text{kW} = 6000\ \text{W}$. Szukane: a) praca $W$, b) czas podnoszenia $t$.'
+idea: 'Paleta jedzie w górę ze stałą prędkością, więc jej energia ruchu się nie zmienia – cała praca dźwigu idzie na wzrost energii potencjalnej. Moc mówi, ile dżuli dźwig przekazuje w każdej sekundzie, więc czas to praca podzielona przez moc.'
+parts:
+  - label: 'a) praca dźwigu'
+    task: 'W = \Delta E_p = m g h'
+    steps:
+      - eq: 'W = 400\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 15\ \text{m}'
+        op: 'Mnożymy'
+        why: '$400\ \text{kg} \cdot 10\ \text{m/s}^2 = 4000\ \text{N}$ to ciężar palety – taką siłą musi ciągnąć dźwig, żeby paleta jechała równo, bez przyspieszania. Niuton razy metr to dżul.'
+    final: 'W = 60\,000\ \text{J} = 60\ \text{kJ}'
+  - label: 'b) czas podnoszenia'
+    steps:
+      - eq: 'P = \frac{W}{t}'
+        op: 'Mnożymy obie strony przez $t$'
+        why: 'Szukany czas stoi w mianowniku. Mnożenie obu stron przez $t$ wyciąga go stamtąd – równość zostaje zachowana, jak na wadze, gdy obie szalki zmienimy tak samo.'
+      - eq: 'P \cdot t = W'
+        op: 'Dzielimy obie strony przez $P$'
+        why: 'Sens: dźwig daje $P$ dżuli w każdej sekundzie, więc $W$ dżuli zbierze po $W : P$ sekundach.'
+      - eq: 't = \frac{W}{P}'
+        op: 'Podstawiamy pracę i moc w watach'
+        why: 'Wat to dżul na sekundę, więc $\frac{\text{J}}{\text{J/s}} = \text{s}$ – dżule się skracają i zostają sekundy. Dlatego kilowaty zamieniamy na waty.'
+      - eq: 't = \frac{60\,000\ \text{J}}{6000\ \text{W}}'
+    final: 't = 10\ \text{s}'
 result: 'a) Dźwig wykonuje pracę $60\ \text{kJ}$ ($60\,000\ \text{J}$). b) Podnoszenie palety zajmie $10\ \text{s}$.'
 ```
 

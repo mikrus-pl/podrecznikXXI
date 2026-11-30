@@ -213,30 +213,23 @@ text: 'Obecność wyraźnej polarnej główki i długiego niepolarnego ogona (tz
 ### Przykład rozwiązany krok po kroku
 
 ```derivation
-title: 'Przykład – Analiza kwasu mlekowego i kwasu oleinowego'
-intro: 'Przeanalizujmy budowę **kwasu mlekowego** ($\text{CH}_3-\text{CH}(\text{OH})-\text{COOH}$) oraz **kwasu oleinowego** ($\text{CH}_3-(\text{CH}_2)_7-\text{CH}=\text{CH}-(\text{CH}_2)_7-\text{COOH}$). Wskażemy w obu cząsteczkach fragmenty polarne i niepolarne oraz ocenimy, który związek rozpuści się lepiej w wodzie, a który w oleju roślinnym.'
-steps:
-  - label: 'Krok 1 – Kwas mlekowy: podział na strefy'
-    text: 'Rozdzielamy wzór półstrukturalny kwasu mlekowego na fragment niepolarny oraz grupy polarne:'
-    eq: '\underbrace{\text{CH}_3-\text{CH}}_{\text{niepolarny }(2\,\text{C})}(\underbrace{\text{OH}}_{\text{polarny}})-\underbrace{\text{COOH}}_{\text{polarny}}'
-    note: 'W cząsteczce obecne są dwie silne grupy polarne ($-\text{OH}$ i $-\text{COOH}$) oraz krótki, $2$-węglowy szkielet niepolarny poza grupą karboksylową.'
-    op: 'Wyznaczamy stosunek grup polarnych do liczby atomów węgla w kwasie mlekowym'
-    why: 'O zachowaniu cząsteczki wobec wody decyduje równowaga między liczbą polarnych biegunów a rozmiarem niepolarnego szkieletu węglowodorowego.'
-  - label: 'Krok 2 – Bilans polarności kwasu mlekowego'
-    eq: '\text{kwas mlekowy: } \frac{2\text{ grupy polarne}}{3\text{ atomy C}}'
-    note: 'Aż $2$ grupy polarne na zaledwie $3$ atomy węgla zapewniają silny charakter hydrofilowy – kwas mlekowy świetnie rozpuszcza się w wodzie (występuje m.in. w jogurcie, maślance i kiszonkach).'
-    op: 'Przechodzimy do analizy kwasu oleinowego'
-    why: 'Stosujemy dokładnie ten sam schemat podziału: oddzielamy część węglowodorową od grupy funkcyjnej z atomami tlenu.'
-  - label: 'Krok 3 – Kwas oleinowy: podział na strefy'
-    text: 'Wyróżniamy długi łańcuch węglowodorowy oraz końcową grupę karboksylową:'
-    eq: '\underbrace{\text{CH}_3-(\text{CH}_2)_7-\text{CH}=\text{CH}-(\text{CH}_2)_7}_{\text{niepolarny }(17\,\text{C})}-\underbrace{\text{COOH}}_{\text{polarny}}'
-    note: 'Wiązanie podwójne $\text{C}=\text{C}$ łączy dwa identyczne atomy węgla ($\Delta E = 0{,}00$), więc należy w całości do fragmentu niepolarnego.'
-    op: 'Wyznaczamy stosunek grup polarnych do liczby atomów węgla w kwasie oleinowym'
-    why: 'Porównujemy jedną grupę $-\text{COOH}$ z masywnym, $17$-węglowym ogonem hydrofobowym (łącznie $18$ atomów węgla w całej cząsteczce).'
-  - label: 'Krok 4 – Bilans polarności kwasu oleinowego'
-    eq: '\text{kwas oleinowy: } \frac{1\text{ grupa polarna}}{18\text{ atomów C}}'
-    note: 'Olbrzymi łańcuch węglowodorowy całkowicie dominuje nad pojedynczą grupą $-\text{COOH}$ – kwas oleinowy jest głównym składnikiem oliwy z oliwek i świetnie rozpuszcza się w tłuszczach.'
-result: '**Kwas mlekowy** ma wyraźny charakter **polarny** i dobrze rozpuszcza się w **wodzie**, natomiast **kwas oleinowy** ma charakter **niepolarny** i dobrze rozpuszcza się w **oleju roślinnym**.'
+title: 'Przykład – kwas mlekowy i kwas oleinowy'
+intro: 'Dane: kwas mlekowy $\text{CH}_3-\text{CH}(\text{OH})-\text{COOH}$ i kwas oleinowy $\text{CH}_3-(\text{CH}_2)_7-\text{CH}=\text{CH}-(\text{CH}_2)_7-\text{COOH}$. Szukane: fragmenty polarne i niepolarne obu cząsteczek oraz to, który związek rozpuści się lepiej w wodzie, a który w oleju roślinnym.'
+idea: 'Woda to dipol – „chwyta się” tylko tych miejsc cząsteczki, które też mają bieguny. Takie bieguny są w grupach $-\text{OH}$ i $-\text{COOH}$: tlen, „elektronowy odkurzacz”, ściąga elektrony od wodoru i węgla. Łańcuch z wiązań $\text{C}-\text{C}$ i $\text{C}-\text{H}$ biegunów nie ma. Dzielimy więc wzór na strefy i porównujemy liczbę grup polarnych z liczbą atomów węgla.'
+parts:
+  - label: 'a) kwas mlekowy'
+    steps:
+      - eq: '\underbrace{\text{CH}_3-\text{CH}}_{\text{niepolarny }(2\,\text{C})}(\underbrace{\text{OH}}_{\text{polarny}})-\underbrace{\text{COOH}}_{\text{polarny}}'
+        op: 'Porównujemy liczbę grup polarnych z liczbą atomów węgla'
+        why: 'O zachowaniu cząsteczki w wodzie decyduje przewaga: ile „zaczepów” dla dipoli wody przypada na niepolarny szkielet. Liczymy wszystkie atomy węgla – także ten w grupie $-\text{COOH}$, razem $3$.'
+    final: '\text{kwas mlekowy: } \frac{2\text{ grupy polarne}}{3\text{ atomy C}}'
+  - label: 'b) kwas oleinowy'
+    steps:
+      - eq: '\underbrace{\text{CH}_3-(\text{CH}_2)_7-\text{CH}=\text{CH}-(\text{CH}_2)_7}_{\text{niepolarny }(17\,\text{C})}-\underbrace{\text{COOH}}_{\text{polarny}}'
+        op: 'Porównujemy liczbę grup polarnych z liczbą atomów węgla'
+        why: 'Wiązanie podwójne $\text{C}=\text{C}$ łączy dwa jednakowe atomy węgla ($\Delta E = 0{,}00$), więc nie tworzy biegunów i należy do części niepolarnej. Jedyną grupą polarną jest $-\text{COOH}$ na końcu; razem z jej węglem cząsteczka ma $18$ atomów $\text{C}$.'
+    final: '\text{kwas oleinowy: } \frac{1\text{ grupa polarna}}{18\text{ atomów C}}'
+result: '**Kwas mlekowy** – $2$ grupy polarne na zaledwie $3$ atomy węgla – ma charakter **polarny** i świetnie rozpuszcza się w **wodzie** (jest m.in. w jogurcie, maślance i kiszonkach). W **kwasie oleinowym** jedna grupa $-\text{COOH}$ ginie przy $17$-węglowym łańcuchu – związek ma charakter **niepolarny** i dobrze rozpuszcza się w **oleju roślinnym** (jest głównym składnikiem oliwy z oliwek).'
 ```
 
 ```callout
@@ -251,40 +244,45 @@ text: 'Częsty błąd w zadaniach polega na uznaniu, że wiązanie podwójne $\t
 title: 'Zadanie 1: Dlaczego glukoza wygrywa z heksan-1-olem?'
 prompt: 'Heksan-1-ol ($\text{C}_6\text{H}_{13}\text{OH}$) i glukoza ($\text{C}_6\text{H}_{12}\text{O}_6$) mają dokładnie tyle samo atomów węgla w cząsteczce ($6$). Mimo to $100\text{ g}$ wody w $20^\circ\text{C}$ rozpuszcza zaledwie ok. $0{,}59\text{ g}$ heksan-1-olu, ale aż ok. $91\text{ g}$ glukozy – ponad $150$ razy więcej! Wyjaśnij tę różnicę na poziomie fragmentów polarnych i niepolarnych.'
 hint: 'Policz, ile grup hydroksylowych ($-\text{OH}$) przypada w każdej z tych cząsteczek na $6$ atomów węgla.'
-steps:
-  - label: 'Krok 1 – Bilans polarności heksan-1-olu'
-    text: 'Zestawiamy liczbę grup hydroksylowych z długością szkieletu węglowego heksan-1-olu:'
-    eq: '\text{heksan-1-ol } (\text{C}_6\text{H}_{13}\text{OH}): \quad \frac{1\text{ grupa } (-\text{OH})}{6\text{ atomów C}}'
-    note: 'Na $6$-węglowy łańcuch hydrofobowy przypada tylko jedna grupa polarna $-\text{OH}$, więc przeważa charakter niepolarny.'
-    op: 'Porównujemy z budową glukozy o tej samej liczbie atomów węgla'
-    why: 'Taka sama liczba atomów węgla ($6$) pozwala bezpośrednio porównać wpływ liczby grup polarnych na rozpuszczalność w wodzie.'
-  - label: 'Krok 2 – Bilans polarności glukozy'
-    text: 'W cząsteczce glukozy niemal przy każdym atomie węgla znajduje się grupa hydroksylowa (oraz dodatkowy atom tlenu w pierścieniu):'
-    eq: '\text{glukoza } (\text{C}_6\text{H}_{12}\text{O}_6): \quad \frac{5\text{ grup } (-\text{OH})}{6\text{ atomów C}}'
-    note: 'Pięć grup $-\text{OH}$ tworzy gęstą „otoczkę” polarnych biegunów $\delta^+$ i $\delta^-$, która bez trudu przeważa nad szkieletem węglowym.'
-    op: 'Porównujemy iloraz rozpuszczalności obu substancji w $100\text{ g}$ wody'
-    why: 'Zestawienie danych doświadczalnych potwierdza, jak gwałtownie rośnie hydrofilowość po dodaniu kolejnych grup $-\text{OH}$.'
-  - label: 'Krok 3 – Skala różnicy rozpuszczalności'
-    eq: '\frac{91\text{ g}}{0{,}59\text{ g}} \approx 154'
-result: 'Mimo identycznej liczby atomów węgla ($6$), **heksan-1-ol** ma tylko **jedną** grupę $-\text{OH}$ (dominuje charakter hydrofobowy), natomiast **glukoza** ma aż **$5$ grup hydroksylowych ($-\text{OH}$)** i dodatkowy atom tlenu w pierścieniu, co nadaje jej silny charakter hydrofilowy i ponad $150$-krotnie większą rozpuszczalność w wodzie.'
+idea: 'Obie cząsteczki mają po $6$ atomów węgla, więc różnicę robi liczba grup polarnych. Każda grupa $-\text{OH}$ to „zaczep”, którego chwytają się dipole wody: im więcej zaczepów na ten sam szkielet, tym łatwiej woda otacza cząsteczkę i odciąga ją od sąsiadek.'
+parts:
+  - label: 'a) heksan-1-ol'
+    steps:
+      - eq: '\text{C}_6\text{H}_{13}\text{OH}'
+        op: 'Liczymy „zaczepy” dla wody'
+        why: 'Jedyną grupą polarną jest $-\text{OH}$ na końcu łańcucha. Woda chwyta się tylko tego końca, a długi łańcuch nie ma jej czym przyciągnąć – przeważa charakter hydrofobowy.'
+    final: '\frac{1\text{ grupa } (-\text{OH})}{6\text{ atomów C}}'
+  - label: 'b) glukoza'
+    steps:
+      - eq: '\text{C}_6\text{H}_{12}\text{O}_6'
+        op: 'Liczymy „zaczepy” dla wody'
+        why: 'Niemal przy każdym atomie węgla jest grupa $-\text{OH}$ – jest ich pięć, a szósty atom tlenu tkwi w pierścieniu. Bieguny $\delta^+$ i $\delta^-$ okrywają cząsteczkę ze wszystkich stron, więc woda bez trudu ją oblepia.'
+    final: '\frac{5\text{ grup } (-\text{OH})}{6\text{ atomów C}}'
+  - label: 'c) ile razy lepiej rozpuszcza się glukoza'
+    task: '\frac{m_{\text{glukozy}}}{m_{\text{heksan-1-olu}}}'
+    final: '\frac{91\text{ g}}{0{,}59\text{ g}} \approx 154'
+result: 'Przy tej samej liczbie atomów węgla ($6$) o rozpuszczalności decyduje liczba grup polarnych: **heksan-1-ol** ma tylko **jedną** grupę $-\text{OH}$ i przeważa w nim charakter hydrofobowy, a **glukoza** – aż **$5$ grup $-\text{OH}$** i tlen w pierścieniu, więc jest silnie hydrofilowa i rozpuszcza się w wodzie ponad $150$ razy lepiej.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Płyn chłodniczy kontra wosk świeczki'
 prompt: 'Porównaj dwie substancje: **etano-1,2-diol** ($\text{HO}-\text{CH}_2-\text{CH}_2-\text{OH}$, składnik płynów do chłodnic samochodowych) oraz **kwas palmitynowy** ($\text{C}_{15}\text{H}_{31}\text{COOH}$). Wskaż w obu cząsteczkach fragmenty polarne i niepolarne oraz wyjaśnij, dlaczego płyn chłodniczy na bazie etano-1,2-diolu miesza się z wodą w każdym stosunku, a kwas palmitynowy nie.'
 hint: 'Porównaj stosunek liczby atomów węgla w szkielecie niepolarnym do liczby grup polarnych w obu związkach.'
-steps:
-  - label: 'Krok 1 – Fragmenty polarne i niepolarne etano-1,2-diolu'
-    text: 'Rozdzielamy cząsteczkę etano-1,2-diolu na krótki szkielet węglowy i dwie końcowe grupy hydroksylowe:'
-    eq: '\underbrace{\text{HO}}_{\text{polarny}}-\underbrace{\text{CH}_2-\text{CH}_2}_{\text{niepolarny }(2\,\text{C})}-\underbrace{\text{OH}}_{\text{polarny}}'
-    note: 'Na zaledwie $2$ atomy węgla przypadają aż $2$ polarne grupy $-\text{OH}$ (po jednej na każdy atom $\text{C}$).'
-    op: 'Przechodzimy do podziału cząsteczki kwasu palmitynowego'
-    why: 'W etano-1,2-diolu polarne bieguny całkowicie dominują, co tłumaczy jego nieograniczoną mieszalność z wodą; sprawdzamy, jak wypada ten bilans w kwasie palmitynowym.'
-  - label: 'Krok 2 – Fragmenty polarne i niepolarne kwasu palmitynowego'
-    text: 'Wskazujemy długi łańcuch węglowodorowy oraz końcową grupę karboksylową:'
-    eq: '\underbrace{\text{C}_{15}\text{H}_{31}}_{\text{niepolarny }(15\,\text{C})}-\underbrace{\text{COOH}}_{\text{polarny}}'
-    note: 'Silnie polarna grupa $-\text{COOH}$ przegrywa z potężnym, $15$-węglowym ogonem hydrofobowym ($16$ atomów $\text{C}$ łącznie).'
-result: 'W **etano-1,2-diolu** dwie polarne grupy $-\text{OH}$ z łatwością dominują nad $2$-węglowym fragmentem niepolarnym ($-\text{CH}_2-\text{CH}_2-$), więc ciecz ma silny charakter **hydrofilowy** i miesza się z wodą w każdym stosunku. W **kwasie palmitynowym** $15$-węglowy łańcuch niepolarny ($-\text{C}_{15}\text{H}_{31}$) przytłacza jedną grupę $-\text{COOH}$, nadając cząsteczce charakter **hydrofobowy** (nierozpuszczalny w wodzie).'
+idea: 'Liczymy, ile grup polarnych przypada na niepolarny szkielet węglowy. Grupy $-\text{OH}$ i $-\text{COOH}$ mają bieguny, których chwytają się dipole wody; łańcuch z wiązań $\text{C}-\text{C}$ i $\text{C}-\text{H}$ ich nie ma.'
+parts:
+  - label: 'a) etano-1,2-diol'
+    steps:
+      - eq: '\underbrace{\text{HO}}_{\text{polarny}}-\underbrace{\text{CH}_2-\text{CH}_2}_{\text{niepolarny }(2\,\text{C})}-\underbrace{\text{OH}}_{\text{polarny}}'
+        op: 'Porównujemy: $2$ grupy polarne na $2$ atomy węgla'
+        why: 'Na każdy atom węgla przypada jedna grupa $-\text{OH}$. Woda chwyta cząsteczkę z obu końców, a krótki mostek $-\text{CH}_2-\text{CH}_2-$ nie ma jak jej przeszkodzić – stąd mieszanie się z wodą w każdym stosunku.'
+    final: '\text{charakter hydrofilowy}'
+  - label: 'b) kwas palmitynowy'
+    steps:
+      - eq: '\underbrace{\text{C}_{15}\text{H}_{31}}_{\text{niepolarny }(15\,\text{C})}-\underbrace{\text{COOH}}_{\text{polarny}}'
+        op: 'Porównujemy: $1$ grupa polarna na $16$ atomów węgla'
+        why: 'Grupa $-\text{COOH}$ jest silnie polarna, ale to tylko jeden „zaczep” na końcu $15$-węglowego ogona. Na całej długości łańcucha woda nie ma się czego chwycić, więc nie wciąga cząsteczki między swoje.'
+    final: '\text{charakter hydrofobowy (nierozpuszczalny w wodzie)}'
+result: 'W **etano-1,2-diolu** dwie polarne grupy $-\text{OH}$ z łatwością dominują nad $2$-węglowym fragmentem niepolarnym, więc ciecz miesza się z wodą w każdym stosunku. W **kwasie palmitynowym** $15$-węglowy łańcuch niepolarny przytłacza jedną grupę $-\text{COOH}$ – cząsteczka jest hydrofobowa.'
 ```
 
 ```match

@@ -482,6 +482,13 @@ export function DerivationSteps({
       {intro && hasWhy && !expandedAll && (
         <p className="deriv-tip-sub">{TIP}</p>
       )}
+      {partList && Array.isArray(parts) && task && (
+        <div className="deriv-part-head is-shared">
+          <span className="deriv-part-task">
+            <MiniMarkdown text={`$${normalizeEquation(task)}$`} inline glossary={false} />
+          </span>
+        </div>
+      )}
       {partList && Array.isArray(parts) && idea && (
         <div className="deriv-part-idea is-shared">
           <span className="deriv-part-idea-tag">Sposób</span>

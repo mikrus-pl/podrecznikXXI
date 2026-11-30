@@ -67,31 +67,38 @@ W **nierówności liniowej** $A(m) \cdot x > B(m)$ dochodzi jeszcze jeden obowi�
 ```derivation
 title: Pełna dyskusja rozwiązań równania liniowego z parametrem
 intro: 'Wyznacz liczbę rozwiązań oraz rozwiązania równania $(m^2 - 4)x = m - 2$ w zależności od wartości parametru $m \in \mathbb{R}$.'
-steps:
-  - label: Krok 1 – Wyznaczenie miejsc zerowych współczynnika przy x
-    text: 'Równanie ma postać $A(m) \cdot x = B(m)$, gdzie $A(m) = m^2 - 4$ oraz $B(m) = m - 2$. Sprawdzamy, kiedy $A(m) = 0$.'
-    eq: '(m - 2)(m + 2) = 0'
-    note: 'Współczynnik przy niewiadomej $x$ zeruje się dla $m = -2$ oraz $m = 2$.'
-    op: 'Rozważamy Przypadek 1: $m \in \mathbb{R} \setminus \{-2,\; 2\}$ (wtedy $m^2 - 4 \neq 0$)'
-    why: 'Dla każdej wartości parametru różnej od $-2$ i $2$ współczynnik przy $x$ jest niezerowy, więc wolno bezpiecznie podzielić obie strony równania przez $(m^2 - 4)$.'
-  - label: Krok 2 – Przypadek 1 (równanie oznaczone)
-    eq: 'x = \frac{m - 2}{(m - 2)(m + 2)}'
-    op: 'Skracamy licznik i mianownik przez wspólny czynnik $(m - 2)$'
-    why: 'W Przypadku 1 obowiązuje założenie $m \neq 2$, więc czynnik $(m - 2)$ jest różny od zera i wolno przez niego skrócić ułamek.'
-  - label: Krok 3 – Uproszczone rozwiązanie w Przypadku 1
-    eq: 'x = \frac{1}{m + 2}'
-    op: 'Sprawdzamy Przypadek 2: podstawiamy $m = 2$ do wyjściowego równania'
-    why: 'Dla $m = 2$ współczynnik przy $x$ zeruje się, więc nie wolno korzystać ze wzoru z Przypadku 1 – badamy równanie bezpośrednio.'
-  - label: Krok 4 – Przypadek 2 (m = 2)
-    text: 'Po podstawieniu $m = 2$ do równania $(m^2 - 4)x = m - 2$ obie strony zerują się jednocześnie.'
-    eq: '0 \cdot x = 0'
-    note: 'Równanie jest tożsamościowe: jego rozwiązaniem jest każda liczba rzeczywista ($x \in \mathbb{R}$).'
-    op: 'Sprawdzamy Przypadek 3: podstawiamy $m = -2$ do wyjściowego równania'
-    why: 'Dla $m = -2$ współczynnik przy $x$ także się zeruje, więc ta wartość parametru również wymaga osobnego sprawdzenia.'
-  - label: Krok 5 – Przypadek 3 (m = -2)
-    text: 'Po podstawieniu $m = -2$ lewa strona daje $0 \cdot x$, a prawa strona wynosi $-2 - 2 = -4$.'
-    eq: '0 \cdot x = -4'
-    note: 'Równanie jest sprzeczne: nie ma żadnego rozwiązania ($x \in \emptyset$).'
+idea: 'Równanie $A(m) \cdot x = B(m)$ rozwiązujemy dzieleniem przez $A(m)$ – ale przez zero dzielić nie wolno. Najpierw szukamy więc $m$, dla których $A(m) = m^2 - 4 = (m - 2)(m + 2)$ jest zerem: to $m = 2$ i $m = -2$. Te dwie wartości sprawdzamy osobno, podstawiając je do równania, a dla pozostałych dzielimy.'
+parts:
+  - label: 'Przypadek 1: $m \neq \pm 2$'
+    task: '(m^2 - 4)x = m - 2'
+    steps:
+      - eq: '(m^2 - 4)x = m - 2'
+        op: 'Dzielimy obie strony przez $m^2 - 4$'
+        why: 'Dla $m \neq \pm 2$ współczynnik $m^2 - 4$ nie jest zerem, więc dzielenie obu stron przez niego zachowuje równość.'
+      - eq: 'x = \frac{m - 2}{m^2 - 4}'
+        op: 'Rozkładamy mianownik: $m^2 - 4 = (m - 2)(m + 2)$'
+      - eq: 'x = \frac{m - 2}{(m - 2)(m + 2)}'
+        op: 'Skracamy czynnik $(m - 2)$'
+        why: 'W tym przypadku $m \neq 2$, więc $(m - 2) \neq 0$ i wolno przez ten czynnik podzielić licznik i mianownik.'
+    final: 'x = \frac{1}{m + 2}'
+  - label: 'Przypadek 2: $m = 2$'
+    task: '(2^2 - 4)x = 2 - 2'
+    steps:
+      - eq: '(2^2 - 4)x = 2 - 2'
+        op: 'Liczymy obie strony'
+      - eq: '0 \cdot x = 0'
+        op: 'Równość prawdziwa dla każdego $x$'
+        why: 'Zero razy dowolna liczba to zero, więc każda liczba rzeczywista spełnia równanie – jest ono tożsamościowe.'
+    final: 'x \in \mathbb{R}'
+  - label: 'Przypadek 3: $m = -2$'
+    task: '((-2)^2 - 4)x = -2 - 2'
+    steps:
+      - eq: '((-2)^2 - 4)x = -2 - 2'
+        op: 'Liczymy obie strony'
+      - eq: '0 \cdot x = -4'
+        op: 'Równość fałszywa dla każdego $x$'
+        why: 'Lewa strona jest zerem dla każdego $x$, a prawa wynosi $-4$. Żadna liczba nie spełnia równania – jest ono sprzeczne.'
+    final: 'x \in \emptyset'
 result: 'Dla $m \in \mathbb{R} \setminus \{-2,\; 2\}$ równanie ma dokładnie jedno rozwiązanie $x = \frac{1}{m + 2}$; dla $m = 2$ ma nieskończenie wiele rozwiązań ($x \in \mathbb{R}$); dla $m = -2$ nie ma rozwiązań ($x \in \emptyset$).'
 ```
 
@@ -187,30 +194,32 @@ Zobacz pełną analizę liczby rozwiązań równania, w którym wartość zeruj�
 ```derivation
 title: Liczba rozwiązań równania w zależności od parametru
 intro: 'Wyznacz liczbę rozwiązań rzeczywistych równania $(m - 1)x^2 + 2x + m - 1 = 0$ w zależności od wartości parametru $m \in \mathbb{R}$.'
-steps:
-  - label: Krok 1 – Przypadek liniowy (m = 1)
-    text: 'Współczynniki równania wynoszą $a = m - 1$, $b = 2$ oraz $c = m - 1$. Najpierw sprawdzamy $a = 0$, czyli podstawiamy $m = 1$.'
-    eq: '2x = 0'
-    note: 'Otrzymujemy dokładnie jedno rozwiązanie $x = 0$, więc dla $m = 1$ równanie ma $1$ rozwiązanie.'
-    op: 'Przechodzimy do Przypadku 2 (równanie kwadratowe): $m \neq 1$ i zapisujemy wyróżnik $\Delta$'
-    why: 'Dla każdego $m \neq 1$ współczynnik przy $x^2$ jest niezerowy, więc o liczbie rozwiązań rozstrzyga znak wyróżnika $\Delta$.'
-  - label: Krok 2 – Wyróżnik dla m różnego od 1
-    eq: '\Delta = 4 - 4(m - 1)^2'
-    op: 'Wyłączamy $4$ przed nawias i stosujemy wzór na różnicę kwadratów do $1 - (m - 1)^2$'
-    why: 'Zapis $4\bigl(1 - (m - 1)^2\bigr)$ ze wzorem $A^2 - B^2 = (A - B)(A + B)$ rozkłada wyróżnik bezpośrednio na czynniki liniowe bez ryzyka pomyłki przy wymnażaniu.'
-  - label: Krok 3 – Zastosowanie różnicy kwadratów
-    eq: '\Delta = 4\bigl(1 - (m - 1)\bigr)\bigl(1 + (m - 1)\bigr)'
-    op: 'Opuszczamy wewnętrzne nawiasy i upraszczamy oba czynniki'
-    why: 'W pierwszym nawiasie mamy $1 - m + 1 = 2 - m$, a w drugim $1 + m - 1 = m$.'
-  - label: Krok 4 – Postać iloczynowa wyróżnika
-    eq: '\Delta = 4m(2 - m)'
-    op: 'Szkicujemy parabolę funkcji $\Delta(m) = -4m^2 + 8m$ o ramionach skierowanych w dół'
-    why: 'Miejscami zerowymi wyróżnika są $m = 0$ oraz $m = 2$, a współczynnik przy $m^2$ jest ujemny ($-4 < 0$). Znak delty odczytamy z jednego szkicu, pamiętając o wyłączeniu $m = 1$ z przypadku kwadratowego.'
-  - label: Krok 5 – Podział przypadku kwadratowego (z wyłączeniem m = 1)
-    eq: '\begin{aligned} \Delta > 0 &\iff m \in (0;\; 1) \cup (1;\; 2) \quad \text{(dwa rozwiązania)} \\ \Delta = 0 &\iff m = 0 \;\text{ lub }\; m = 2 \quad \text{(jedno rozwiązanie)} \\ \Delta < 0 &\iff m \in (-\infty;\; 0) \cup (2;\; +\infty) \quad \text{(brak rozwiązań)} \end{aligned}'
-    op: 'Łączymy (sumujemy) wyniki z Przypadku 1 ($m = 1$) oraz z Przypadku 2 ($m \neq 1$)'
-    why: 'Każda liczba rzeczywista $m$ należy do dokładnie jednego z dwóch rozważanych przypadków, więc zbieramy razem wszystkie wartości $m$ dające tę samą liczbę rozwiązań.'
-result: 'Równanie ma $0$ rozwiązań dla $m \in (-\infty;\; 0) \cup (2;\; +\infty)$, dokładnie $1$ rozwiązanie dla $m \in \{0,\; 1,\; 2\}$ oraz $2$ rozwiązania dla $m \in (0;\; 1) \cup (1;\; 2)$.'
+idea: 'Wzory z $\Delta$ działają tylko dla równania kwadratowego, czyli gdy przy $x^2$ stoi liczba różna od zera. Dlatego osobno sprawdzamy $m = 1$ (wtedy $x^2$ znika), a dla $m \neq 1$ o liczbie rozwiązań decyduje znak $\Delta$: dwa rozwiązania przy $\Delta > 0$, jedno przy $\Delta = 0$, żadnego przy $\Delta < 0$. Na końcu zbieramy razem wartości $m$ z tą samą liczbą rozwiązań.'
+parts:
+  - label: 'Przypadek liniowy: $m = 1$'
+    task: '(1 - 1)x^2 + 2x + 1 - 1 = 0'
+    steps:
+      - eq: '(1 - 1)x^2 + 2x + 1 - 1 = 0'
+        op: 'Wyrazy z $m - 1$ znikają'
+      - eq: '2x = 0'
+        op: 'Dzielimy obie strony przez $2$'
+    final: 'x = 0'
+  - label: 'Przypadek kwadratowy: $m \neq 1$'
+    task: '\Delta = 2^2 - 4(m - 1)(m - 1)'
+    steps:
+      - eq: '\Delta = 4 - 4(m - 1)^2'
+        op: 'Wyłączamy $4$ przed nawias'
+        why: 'Współczynniki to $a = m - 1$, $b = 2$, $c = m - 1$, więc $\Delta = b^2 - 4ac = 4 - 4(m - 1)^2$. Wyłączenie czwórki odsłania różnicę kwadratów $1 - (m - 1)^2$.'
+      - eq: '\Delta = 4\bigl(1 - (m - 1)^2\bigr)'
+        op: 'Stosujemy wzór $A^2 - B^2 = (A - B)(A + B)$ dla $A = 1$, $B = m - 1$'
+        why: 'Tak rozkładamy wyróżnik od razu na czynniki – bez wymnażania nawiasów i szukania miejsc zerowych od nowa.'
+      - eq: '\Delta = 4\bigl(1 - (m - 1)\bigr)\bigl(1 + (m - 1)\bigr)'
+        op: 'Upraszczamy nawiasy: $1 - m + 1 = 2 - m$ oraz $1 + m - 1 = m$'
+      - eq: '\Delta = 4m(2 - m)'
+        op: 'Odczytujemy znak $\Delta$ ze szkicu paraboli'
+        why: 'Miejsca zerowe to $m = 0$ i $m = 2$. Po wymnożeniu $\Delta = -4m^2 + 8m$ – przy $m^2$ stoi $-4 < 0$, więc ramiona idą w dół: $\Delta$ jest dodatnia między miejscami zerowymi, a ujemna na zewnątrz. Liczbę $m = 1$ wyłączamy, bo należy do przypadku liniowego.'
+    final: '\begin{aligned} \Delta > 0 &\iff m \in (0;\; 1) \cup (1;\; 2) \quad \text{(dwa rozwiązania)} \\ \Delta = 0 &\iff m = 0 \;\text{ lub }\; m = 2 \quad \text{(jedno rozwiązanie)} \\ \Delta < 0 &\iff m \in (-\infty;\; 0) \cup (2;\; +\infty) \quad \text{(brak rozwiązań)} \end{aligned}'
+result: 'Łączymy oba przypadki ($m = 1$ daje jedno rozwiązanie $x = 0$). Równanie ma $0$ rozwiązań dla $m \in (-\infty;\; 0) \cup (2;\; +\infty)$, dokładnie $1$ rozwiązanie dla $m \in \{0,\; 1,\; 2\}$ oraz $2$ rozwiązania dla $m \in (0;\; 1) \cup (1;\; 2)$.'
 ```
 
 ## Nierówności z parametrem spełnione dla każdego x rzeczywistego
@@ -284,29 +293,33 @@ Zobacz na konkretnym przykładzie, jak przypadek liniowy $a(m) = 0$ domyka przed
 ```derivation
 title: Nierówność z parametrem spełniona dla każdej liczby rzeczywistej
 intro: 'Wyznacz wszystkie wartości parametru $m$, dla których nierówność $mx^2 - 2mx + 4 > 0$ jest spełniona dla każdego $x \in \mathbb{R}$.'
-steps:
-  - label: Krok 1 – Przypadek liniowy (m = 0)
-    text: 'Sprawdzamy najpierw wartość parametru zerującą współczynnik przy $x^2$, czyli podstawiamy $m = 0$ do nierówności.'
-    eq: '4 > 0'
-    note: 'Nierówność $4 > 0$ jest prawdziwa dla każdego $x \in \mathbb{R}$, więc liczba $m = 0$ spełnia warunki zadania!'
-    op: 'Rozważamy Przypadek 2 (nierówność kwadratowa): $m \neq 0$'
-    why: 'Dla $m \neq 0$ lewa strona jest funkcją kwadratową. Aby jej wykres leżał w całości ściśle nad osią $OX$, ramiona paraboli muszą iść w górę ($a > 0$), a wyróżnik musi być ujemny ($\Delta < 0$).'
-  - label: Krok 2 – Warunki w przypadku kwadratowym
-    eq: 'm > 0 \quad \text{oraz} \quad \Delta < 0'
-    op: 'Obliczamy wyróżnik $\Delta$ dla współczynników $a = m$, $b = -2m$, $c = 4$'
-    why: 'Podstawienie do wzoru $\Delta = (-2m)^2 - 4 \cdot m \cdot 4$ pozwala sprowadzić warunek na wyróżnik do nierówności kwadratowej względem $m$.'
-  - label: Krok 3 – Wyrażenie na wyróżnik
-    eq: '\Delta = 4m^2 - 16m'
-    op: 'Wyłączamy $4m$ przed nawias i zapisujemy warunek $\Delta < 0$'
-    why: 'Postać iloczynowa ujawnia miejsca zerowe $m = 0$ i $m = 4$.'
-  - label: Krok 4 – Rozwiązanie nierówności dla wyróżnika
-    eq: '4m(m - 4) < 0'
-    note: 'Parabola o ramionach w górę leży pod osią pomiędzy swoimi miejscami zerowymi, więc $m \in (0;\; 4)$.'
-    op: 'Bierzemy część wspólną warunków $m > 0$ oraz $m \in (0;\; 4)$, a potem sumujemy z Przypadkiem 1 ($m = 0$)'
-    why: 'Warunki wewnątrz Przypadku 2 łączymy częścią wspólną ($\cap$), a Przypadek 1 i Przypadek 2 łączymy sumą ($\cup$).'
-  - label: Krok 5 – Ostateczna odpowiedź
-    eq: 'm \in \{0\} \cup (0;\; 4) = [0;\; 4)'
-result: 'Nierówność $mx^2 - 2mx + 4 > 0$ jest prawdziwa dla każdego $x \in \mathbb{R}$ wtedy i tylko wtedy, gdy $m \in [0;\; 4)$.'
+idea: 'Nierówność ma zachodzić dla każdego $x$, czyli cały wykres lewej strony ma leżeć ściśle nad osią $OX$. Dla $m = 0$ znika $x^2$ – ten przypadek sprawdzamy osobno. Dla $m \neq 0$ wykres to parabola, która leży cała nad osią tylko wtedy, gdy ramiona idą w górę ($a > 0$) i nie ma miejsc zerowych ($\Delta < 0$). Warunki w jednym przypadku łączymy częścią wspólną, a przypadki – sumą.'
+parts:
+  - label: 'Przypadek liniowy: $m = 0$'
+    task: '0 \cdot x^2 - 0 \cdot x + 4 > 0'
+    steps:
+      - eq: '0 \cdot x^2 - 0 \cdot x + 4 > 0'
+        op: 'Zostaje sama liczba'
+      - eq: '4 > 0'
+        op: 'Nierówność prawdziwa dla każdego $x$'
+        why: 'Nie zależy od $x$ i jest prawdziwa, więc zachodzi dla każdego $x \in \mathbb{R}$ – wartość $m = 0$ należy do odpowiedzi.'
+    final: 'm = 0'
+  - label: 'Przypadek kwadratowy: $m \neq 0$'
+    task: 'm > 0 \quad \text{oraz} \quad \Delta < 0'
+    steps:
+      - eq: '\Delta = (-2m)^2 - 4 \cdot m \cdot 4'
+        op: 'Liczymy: $(-2m)^2 = 4m^2$'
+        why: 'Współczynniki to $a = m$, $b = -2m$, $c = 4$. Kwadrat liczby przeciwnej jest taki sam jak kwadrat samej liczby.'
+      - eq: '\Delta = 4m^2 - 16m'
+        op: 'Wyłączamy $4m$ przed nawias i zapisujemy warunek $\Delta < 0$'
+      - eq: '4m(m - 4) < 0'
+        op: 'Odczytujemy znak ze szkicu paraboli'
+        why: 'Parabola $y = 4m(m - 4)$ ma ramiona w górę i miejsca zerowe $0$ i $4$, więc jest ujemna między nimi.'
+      - eq: 'm \in (0;\; 4)'
+        op: 'Bierzemy część wspólną z warunkiem $m > 0$'
+        why: 'Oba warunki muszą zachodzić naraz (spójnik „i”): $(0;\; +\infty) \cap (0;\; 4)$.'
+    final: 'm \in (0;\; 4)'
+result: 'Przypadki łączymy sumą (spójnik „lub”): $m \in \{0\} \cup (0;\; 4) = [0;\; 4)$. Nierówność $mx^2 - 2mx + 4 > 0$ jest prawdziwa dla każdego $x \in \mathbb{R}$ wtedy i tylko wtedy, gdy $m \in [0;\; 4)$.'
 ```
 
 ## Warunki narzucone na rozwiązania – logika spójników „i” oraz „lub”
@@ -338,42 +351,52 @@ Prześledź przykład, w którym spotykają się wszystkie umiejętności z cał
 ```derivation
 title: Parametr z warunkiem na sumę odwrotności pierwiastków
 intro: 'Wyznacz wszystkie wartości parametru $m$, dla których równanie $x^2 - 2mx + m + 2 = 0$ ma dwa różne pierwiastki rzeczywiste $x_1$ i $x_2$ (różne od zera) spełniające nierówność $\frac{1}{x_1} + \frac{1}{x_2} < 1$.'
-steps:
-  - label: Krok 1 – Wypisanie kompletu warunków
-    text: 'Współczynnik przy $x^2$ wynosi $a = 1 \neq 0$, więc równanie jest zawsze kwadratowe. Pozostałe współczynniki to $b = -2m$ i $c = m + 2$. Wymagamy trzech warunków naraz.'
-    eq: '\Delta > 0 \quad \text{oraz} \quad x_1 \cdot x_2 \neq 0 \quad \text{oraz} \quad \frac{1}{x_1} + \frac{1}{x_2} < 1'
-    op: 'Obliczamy wyróżnik $\Delta = (-2m)^2 - 4(m + 2)$ i zapisujemy warunek $\Delta > 0$'
-    why: 'Wyróżnik musi być ściśle dodatni, aby istniały dwa różne pierwiastki rzeczywiste.'
-  - label: Krok 2 – Rozwinięcie warunku na wyróżnik delta
-    eq: '4m^2 - 4m - 8 > 0'
-    op: 'Wyłączamy $4$ przed nawias i rozkładamy trójmian $m^2 - m - 2$ na czynniki liniowe'
-    why: 'Dla trójmianu $m^2 - m - 2$ wyróżnik wynosi $1 + 8 = 9$, więc pierwiastkami są $-1$ oraz $2$.'
-  - label: Krok 3 – Postać iloczynowa warunku na wyróżnik
-    eq: '4(m - 2)(m + 1) > 0'
-    note: 'Z wykresu paraboli o ramionach skierowanych w górę otrzymujemy pierwszy warunek: $m \in (-\infty;\; -1) \cup (2;\; +\infty)$.'
-    op: 'Sprawdzamy drugi warunek: żaden z pierwiastków nie może być zerem ($x_1 \cdot x_2 \neq 0$)'
-    why: 'Liczby $x_1$ i $x_2$ stoją w mianownikach ułamków $\frac{1}{x_1}$ oraz $\frac{1}{x_2}$, więc ich iloczyn $x_1 \cdot x_2 = m + 2$ musi być niezerowy.'
-  - label: Krok 4 – Dziedzina warunku z odwrotnościami
-    eq: 'm \neq -2'
-    op: 'Sprowadzamy trzeci warunek do wspólnego mianownika i podstawiamy wzory Viète''a ($x_1 + x_2 = 2m$, $x_1 \cdot x_2 = m + 2$)'
-    why: 'Dzięki temu nierówność $\frac{x_1 + x_2}{x_1 \cdot x_2} < 1$ zależy wyłącznie od parametru $m$.'
-  - label: Krok 5 – Nierówność wymierna względem parametru m
-    eq: '\frac{2m}{m + 2} < 1'
-    op: 'Przenosimy $1$ na lewą stronę i sprowadzamy do wspólnego mianownika $m + 2$'
-    why: 'Nie wolno mnożyć obu stron przez $m + 2$, bo znak wyrażenia $m + 2$ zależy od parametru $m$.'
-  - label: Krok 6 – Jeden ułamek po lewej stronie
-    eq: '\frac{m - 2}{m + 2} < 0'
-    note: 'Licznik powstał z uproszczenia różnicy $2m - (m + 2)$.'
-    op: 'Zamieniamy nierówność wymierną na równoważną nierówność wielomianową (dla $m \neq -2$)'
-    why: 'Mnożymy obie strony przez $(m + 2)^2 > 0$, ponieważ znak ilorazu jest identyczny ze znakiem iloczynu.'
-  - label: Krok 7 – Równoważna nierówność iloczynowa
-    eq: '(m - 2)(m + 2) < 0'
-    note: 'Parabola o ramionach w górę leży pod osią pomiędzy miejscami zerowymi $-2$ oraz $2$, więc trzeci warunek daje przedział $m \in (-2;\; 2)$.'
-    op: 'Wyznaczamy część wspólną wszystkich trzech warunków'
-    why: 'Wszystkie trzy warunki muszą być spełnione jednocześnie (spójnik „oraz”).'
-  - label: Krok 8 – Część wspólna wszystkich trzech warunków
-    eq: '\bigl((-\infty;\; -1) \cup (2;\; +\infty)\bigr) \cap (\mathbb{R} \setminus \{-2\}) \cap (-2;\; 2) = (-2;\; -1)'
-result: 'Wszystkie warunki zadania są spełnione dokładnie wtedy, gdy $m \in (-2;\; -1)$.'
+idea: 'Przy $x^2$ stoi $1 \neq 0$, więc równanie jest kwadratowe dla każdego $m$. Wymagamy trzech rzeczy naraz: dwóch różnych pierwiastków ($\Delta > 0$), pierwiastków różnych od zera (stoją w mianownikach) i nierówności z treści. Każdy warunek zamieniamy na warunek dla $m$ – dwa ostatnie za pomocą wzorów Viète''a – a na końcu bierzemy część wspólną (spójnik „i”).'
+parts:
+  - label: 'Warunek $\Delta > 0$'
+    task: '(-2m)^2 - 4(m + 2) > 0'
+    steps:
+      - eq: '(-2m)^2 - 4(m + 2) > 0'
+        op: 'Liczymy $(-2m)^2 = 4m^2$ i wymnażamy nawias'
+        why: 'Dwa różne pierwiastki rzeczywiste istnieją tylko przy dodatnim wyróżniku: $\Delta = b^2 - 4ac$ dla $a = 1$, $b = -2m$, $c = m + 2$.'
+      - eq: '4m^2 - 4m - 8 > 0'
+        op: 'Wyłączamy $4$ i rozkładamy trójmian $m^2 - m - 2$'
+        why: 'Dla $m^2 - m - 2$ wyróżnik to $1 + 8 = 9$, a pierwiastki to $\frac{1 - 3}{2} = -1$ i $\frac{1 + 3}{2} = 2$, więc $m^2 - m - 2 = (m - 2)(m + 1)$.'
+      - eq: '4(m - 2)(m + 1) > 0'
+        op: 'Odczytujemy znak ze szkicu paraboli'
+        why: 'Parabola o ramionach w górę jest dodatnia na zewnątrz przedziału między miejscami zerowymi $-1$ i $2$.'
+    final: 'm \in (-\infty;\; -1) \cup (2;\; +\infty)'
+  - label: 'Warunek $x_1 x_2 \neq 0$'
+    task: 'x_1 \cdot x_2 \neq 0'
+    steps:
+      - eq: 'x_1 \cdot x_2 = m + 2'
+        op: 'Iloczyn ma być różny od zera'
+        why: 'Ze wzorów Viète''a $x_1 x_2 = \frac{c}{a} = m + 2$. Pierwiastki stoją w mianownikach ułamków $\frac{1}{x_1}$ i $\frac{1}{x_2}$, więc żaden nie może być zerem – a iloczyn jest zerem dokładnie wtedy, gdy któryś czynnik jest zerem.'
+    final: 'm \neq -2'
+  - label: 'Warunek z odwrotnościami'
+    task: '\frac{1}{x_1} + \frac{1}{x_2} < 1'
+    steps:
+      - eq: '\frac{1}{x_1} + \frac{1}{x_2} < 1'
+        op: 'Sprowadzamy ułamki do wspólnego mianownika'
+        why: '$\frac{1}{x_1} + \frac{1}{x_2} = \frac{x_2 + x_1}{x_1 x_2}$ – tak pojawiają się suma i iloczyn pierwiastków, które znamy ze wzorów Viète''a.'
+      - eq: '\frac{x_1 + x_2}{x_1 \cdot x_2} < 1'
+        op: 'Podstawiamy $x_1 + x_2 = 2m$ oraz $x_1 \cdot x_2 = m + 2$'
+        why: 'Wzory Viète''a: $x_1 + x_2 = -\frac{b}{a} = 2m$ oraz $x_1 x_2 = \frac{c}{a} = m + 2$.'
+      - eq: '\frac{2m}{m + 2} < 1'
+        op: 'Przenosimy $1$ na lewą stronę – nie mnożymy przez $m + 2$'
+        why: 'Znak $m + 2$ zależy od $m$. Mnożąc przez liczbę ujemną, musielibyśmy odwrócić zwrot, a nie wiemy, czy ją mamy. Odejmowanie jest bezpieczne – nie zmienia zwrotu nigdy.'
+      - eq: '\frac{2m}{m + 2} - 1 < 0'
+        op: 'Zapisujemy $1 = \frac{m + 2}{m + 2}$ i odejmujemy ułamki'
+      - eq: '\frac{2m - (m + 2)}{m + 2} < 0'
+        op: 'Upraszczamy licznik: $2m - m - 2 = m - 2$'
+      - eq: '\frac{m - 2}{m + 2} < 0'
+        op: 'Mnożymy obie strony przez $(m + 2)^2$'
+        why: 'Kwadrat $(m + 2)^2$ jest dodatni dla $m \neq -2$, więc zwrot się nie zmienia. Iloraz $\frac{m - 2}{m + 2}$ i iloczyn $(m - 2)(m + 2)$ mają zawsze ten sam znak.'
+      - eq: '(m - 2)(m + 2) < 0'
+        op: 'Odczytujemy znak ze szkicu paraboli'
+        why: 'Parabola o ramionach w górę jest ujemna między miejscami zerowymi $-2$ i $2$.'
+    final: 'm \in (-2;\; 2)'
+result: 'Wszystkie trzy warunki muszą zachodzić naraz, więc bierzemy część wspólną: $\bigl((-\infty;\; -1) \cup (2;\; +\infty)\bigr) \cap (\mathbb{R} \setminus \{-2\}) \cap (-2;\; 2) = (-2;\; -1)$. Warunki zadania są spełnione dokładnie wtedy, gdy $m \in (-2;\; -1)$.'
 ```
 
 ## Zadania do samodzielnego rozwiązania
@@ -382,24 +405,31 @@ result: 'Wszystkie warunki zadania są spełnione dokładnie wtedy, gdy $m \in (
 title: Zadanie 1 – Nierówność liniowa z parametrem (wszystkie trzy przypadki)
 prompt: 'Rozwiąż nierówność $(m - 3)x \ge m^2 - 9$ w zależności od wartości parametru $m \in \mathbb{R}$.'
 hint: 'Rozłóż prawą stronę jako $(m - 3)(m + 3)$ i podziel oś parametru $m$ na trzy rozłączne przypadki: $m > 3$, $m < 3$ (pamiętaj o zmianie znaku nierówności!) oraz $m = 3$.'
-steps:
-  - label: Krok 1 – Rozkład prawej strony
-    eq: '(m - 3)x \ge (m - 3)(m + 3)'
-    op: 'Rozważamy Przypadek 1: współczynnik przy $x$ jest dodatni ($m - 3 > 0$, czyli $m > 3$)'
-    why: 'Dzielenie nierówności przez liczbę dodatnią $(m - 3)$ nie zmienia zwrotu nierówności i pozwala skrócić czynnik $(m - 3)$ po prawej stronie.'
-  - label: Krok 2 – Przypadek 1 (m > 3)
-    eq: 'x \ge m + 3'
-    note: 'Zbiór rozwiązań w Przypadku 1 to $x \in [m + 3;\; +\infty)$.'
-    op: 'Rozważamy Przypadek 2: współczynnik przy $x$ jest ujemny ($m - 3 < 0$, czyli $m < 3$)'
-    why: 'Dzielenie nierówności przez liczbę ujemną $(m - 3)$ wymaga odwrócenia znaku $\ge$ na $\le$.'
-  - label: Krok 3 – Przypadek 2 (m < 3)
-    eq: 'x \le m + 3'
-    note: 'Zbiór rozwiązań w Przypadku 2 to $x \in (-\infty;\; m + 3]$.'
-    op: 'Rozważamy Przypadek 3: współczynnik przy $x$ jest równy zero ($m = 3$)'
-    why: 'Dla $m = 3$ nie wolno dzielić przez $(m - 3)$, więc podstawiamy $m = 3$ bezpośrednio do nierówności.'
-  - label: Krok 4 – Przypadek 3 (m = 3)
-    eq: '0 \cdot x \ge 0'
-    note: 'Nierówność jest prawdziwa dla każdej liczby rzeczywistej, więc $x \in \mathbb{R}$.'
+idea: 'Prawą stronę rozkładamy: $m^2 - 9 = (m - 3)(m + 3)$. Dzielimy przez współczynnik $m - 3$, a o zwrocie decyduje jego znak: dzielenie przez liczbę dodatnią zachowuje zwrot, przez ujemną – odwraca, a przez zero dzielić nie wolno. Stąd trzy przypadki.'
+parts:
+  - label: 'Przypadek $m > 3$'
+    task: '(m - 3)x \ge (m - 3)(m + 3)'
+    steps:
+      - eq: '(m - 3)x \ge (m - 3)(m + 3)'
+        op: 'Dzielimy obie strony przez $m - 3 > 0$'
+        why: 'Dzielenie przez liczbę dodatnią zachowuje kolejność liczb, więc zwrot $\ge$ zostaje.'
+    final: 'x \ge m + 3'
+  - label: 'Przypadek $m < 3$'
+    task: '(m - 3)x \ge (m - 3)(m + 3)'
+    steps:
+      - eq: '(m - 3)x \ge (m - 3)(m + 3)'
+        op: 'Dzielimy obie strony przez $m - 3 < 0$ i odwracamy zwrot'
+        why: 'Dzielenie przez liczbę ujemną zamienia liczby na przeciwne, a to odwraca ich kolejność na osi – dlatego $\ge$ zmienia się w $\le$.'
+    final: 'x \le m + 3'
+  - label: 'Przypadek $m = 3$'
+    task: '(3 - 3)x \ge 3^2 - 9'
+    steps:
+      - eq: '(3 - 3)x \ge 3^2 - 9'
+        op: 'Liczymy obie strony'
+      - eq: '0 \cdot x \ge 0'
+        op: 'Nierówność prawdziwa dla każdego $x$'
+        why: 'Zero razy dowolna liczba to $0$, a $0 \ge 0$ jest prawdą.'
+    final: 'x \in \mathbb{R}'
 result: 'Dla $m > 3$ rozwiązaniem jest $x \in [m + 3;\; +\infty)$; dla $m < 3$ rozwiązaniem jest $x \in (-\infty;\; m + 3]$; dla $m = 3$ rozwiązaniem jest każda liczba rzeczywista ($x \in \mathbb{R}$).'
 ```
 
@@ -407,66 +437,65 @@ result: 'Dla $m > 3$ rozwiązaniem jest $x \in [m + 3;\; +\infty)$; dla $m < 3$ 
 title: Zadanie 2 – Kiedy równanie ma dokładnie jedno rozwiązanie?
 prompt: 'Wyznacz wszystkie wartości parametru $m$, dla których równanie $(m - 2)x^2 + 2x - 1 = 0$ ma dokładnie jedno rozwiązanie rzeczywiste.'
 hint: 'W poleceniu nie ma słowa „kwadratowe”! Zbadaj osobno przypadek liniowy $m = 2$, a dopiero potem przypadek kwadratowy $m \neq 2$ z warunkiem $\Delta = 0$.'
-steps:
-  - label: Krok 1 – Przypadek liniowy (m = 2)
-    text: 'Podstawiamy wartość $m = 2$, która zeruje współczynnik przy $x^2$.'
-    eq: '2x - 1 = 0'
-    note: 'Równanie liniowe daje dokładnie jedno rozwiązanie $x = \frac{1}{2}$, więc $m = 2$ należy do odpowiedzi.'
-    op: 'Rozważamy Przypadek 2 (równanie kwadratowe): $m \neq 2$ i obliczamy wyróżnik $\Delta$'
-    why: 'Równanie kwadratowe ma dokładnie jedno rozwiązanie rzeczywiste wtedy i tylko wtedy, gdy jego wyróżnik wynosi zero.'
-  - label: Krok 2 – Wyróżnik dla m różnego od 2
-    eq: '\Delta = 4 + 4(m - 2)'
-    op: 'Wymnażamy $4(m - 2) = 4m - 8$ i upraszczamy wyrazy liczbowe'
-    why: 'Po wykonaniu działania $4 + 4m - 8$ otrzymujemy prostą funkcję liniową parametru $m$.'
-  - label: Krok 3 – Uproszczony wzór na wyróżnik
-    eq: '\Delta = 4m - 4'
-    op: 'Przyrównujemy wyróżnik do zera'
-    why: 'Szukamy wartości parametru dającej pierwiastek podwójny w przypadku kwadratowym.'
-  - label: Krok 4 – Warunek delta równe zero
-    eq: '4m - 4 = 0'
-    op: 'Dodajemy $4$ do obu stron i dzielimy przez $4$'
-    why: 'Wyznaczamy wartość $m$ spełniającą warunek $\Delta = 0$ w Przypadku 2.'
-  - label: Krok 5 – Rozwiązanie w przypadku kwadratowym
-    eq: 'm = 1'
-    note: 'Liczba $m = 1$ spełnia założenie przypadku kwadratowego ($1 \neq 2$).'
-    op: 'Łączymy wynik z Przypadku 1 ($m = 2$) oraz z Przypadku 2 ($m = 1$)'
-    why: 'Oba rozłączne przypadki łączymy sumą zbiorów.'
-  - label: Krok 6 – Zbiór wszystkich szukanych wartości parametru
-    eq: 'm \in \{1,\; 2\}'
-result: 'Równanie $(m - 2)x^2 + 2x - 1 = 0$ ma dokładnie jedno rozwiązanie dla $m = 1$ lub $m = 2$.'
+idea: 'W treści nie ma słowa „kwadratowe”, więc osobno sprawdzamy $m = 2$ – wtedy $x^2$ znika i zostaje równanie liniowe. Dla $m \neq 2$ równanie kwadratowe ma dokładnie jedno rozwiązanie, gdy $\Delta = 0$: oba pierwiastki $\frac{-b \pm \sqrt{\Delta}}{2a}$ zlewają się wtedy w jeden. Przypadki łączymy sumą.'
+parts:
+  - label: 'Przypadek liniowy: $m = 2$'
+    task: '(2 - 2)x^2 + 2x - 1 = 0'
+    steps:
+      - eq: '2x - 1 = 0'
+        op: 'Dodajemy $1$ do obu stron'
+      - eq: '2x = 1'
+        op: 'Dzielimy obie strony przez $2$'
+    final: 'x = \frac{1}{2}'
+  - label: 'Przypadek kwadratowy: $m \neq 2$'
+    task: '\Delta = 0'
+    steps:
+      - eq: '\Delta = 2^2 - 4(m - 2)(-1)'
+        op: 'Liczymy: $-4(m - 2)(-1) = 4(m - 2)$'
+        why: 'Współczynniki to $a = m - 2$, $b = 2$, $c = -1$. Minus razy minus daje plus.'
+      - eq: '\Delta = 4 + 4(m - 2)'
+        op: 'Wymnażamy: $4(m - 2) = 4m - 8$'
+      - eq: '\Delta = 4 + 4m - 8'
+        op: 'Łączymy liczby: $4 - 8 = -4$'
+      - eq: '\Delta = 4m - 4'
+        op: 'Przyrównujemy wyróżnik do zera'
+      - eq: '4m - 4 = 0'
+        op: 'Dodajemy $4$ do obu stron'
+      - eq: '4m = 4'
+        op: 'Dzielimy obie strony przez $4$'
+    final: 'm = 1'
+result: 'Przypadek liniowy daje jedno rozwiązanie $x = \frac{1}{2}$, więc $m = 2$ należy do odpowiedzi. Wartość $m = 1$ spełnia założenie przypadku kwadratowego ($1 \neq 2$). Przypadki łączymy sumą: $m \in \{1,\; 2\}$ – równanie $(m - 2)x^2 + 2x - 1 = 0$ ma dokładnie jedno rozwiązanie dla $m = 1$ lub $m = 2$.'
 ```
 
 ```reveal
 title: Zadanie 3 – Nierówność nieostra z ujemnymi ramionami dla każdego x
 prompt: 'Wyznacz wszystkie wartości parametru $m$, dla których nierówność $(m - 1)x^2 + 2(m - 1)x - 3 \le 0$ jest spełniona dla każdej liczby rzeczywistej $x$.'
 hint: 'Zbadaj osobno przypadek $m = 1$. Następnie dla $m \neq 1$ zapisz warunki zapewniające, że parabola leży w całości na osi $OX$ lub pod osią $OX$: ramiona w dół ($a < 0$) oraz $\Delta \le 0$.'
-steps:
-  - label: Krok 1 – Przypadek liniowy (m = 1)
-    text: 'Podstawiamy $m = 1$ (miejsce zerowe współczynnika $a = m - 1$) do wyjściowej nierówności.'
-    eq: '-3 \le 0'
-    note: 'Nierówność $-3 \le 0$ jest prawdziwa dla każdego $x \in \mathbb{R}$, zatem $m = 1$ spełnia warunki zadania.'
-    op: 'Przechodzimy do Przypadku 2 (nierówność kwadratowa): $m \neq 1$'
-    why: 'Aby parabola nie wystawała ponad oś $OX$, jej ramiona muszą być skierowane w dół ($a < 0$), a wyróżnik musi być niedodatni ($\Delta \le 0$, bo znak $\le$ pozwala na dotknięcie osi $OX$).'
-  - label: Krok 2 – Warunek na kierunek ramion
-    eq: 'm - 1 < 0'
-    note: 'Otrzymujemy warunek $m < 1$.'
-    op: 'Obliczamy wyróżnik $\Delta$ dla $a = m - 1$, $b = 2(m - 1)$ oraz $c = -3$'
-    why: 'Podstawiamy współczynniki do wzoru $\Delta = \bigl(2(m - 1)\bigr)^2 - 4(m - 1)(-3)$.'
-  - label: Krok 3 – Zapis wyróżnika
-    eq: '\Delta = 4(m - 1)^2 + 12(m - 1)'
-    op: 'Wyłączamy wspólny czynnik $4(m - 1)$ przed nawias'
-    why: 'W drugim nawiasie zostaje $(m - 1) + 3$, czyli $m + 2$, dzięki czemu nie trzeba rozwijać nawiasów i ponownie szukać miejsc zerowych.'
-  - label: Krok 4 – Wyróżnik w postaci iloczynowej
-    eq: '\Delta = 4(m - 1)(m + 2)'
-    op: 'Rozwiązujemy nierówność $\Delta \le 0$, czyli $4(m - 1)(m + 2) \le 0$'
-    why: 'Parabola względem zmiennej $m$ ma ramiona skierowane w górę i miejsca zerowe $-2$ oraz $1$, więc wartości niedodatnie przyjmuje na przedziale $[-2;\; 1]$.'
-  - label: Krok 5 – Część wspólna w Przypadku 2
-    eq: 'm \in (-\infty;\; 1) \cap [-2;\; 1] = [-2;\; 1)'
-    op: 'Sumujemy wynik z Przypadku 1 ($m = 1$) oraz z Przypadku 2 ($m \in [-2;\; 1)$)'
-    why: 'Osobne przypadki łączymy operacją sumy zbiorów.'
-  - label: Krok 6 – Ostateczny zbiór wartości parametru
-    eq: 'm \in \{1\} \cup [-2;\; 1) = [-2;\; 1]'
-result: 'Nierówność jest spełniona dla każdego $x \in \mathbb{R}$ dokładnie wtedy, gdy $m \in [-2;\; 1]$.'
+idea: 'Nierówność ma zachodzić dla każdego $x$, czyli wykres lewej strony nie może wystawać ponad oś $OX$. Dla $m = 1$ znika $x^2$ – sprawdzamy to osobno. Dla $m \neq 1$ parabola leży cała na osi lub pod nią tylko wtedy, gdy ramiona idą w dół ($a < 0$) i ma z osią co najwyżej jeden punkt wspólny ($\Delta \le 0$ – znak $\le$ pozwala osi dotknąć).'
+parts:
+  - label: 'Przypadek liniowy: $m = 1$'
+    task: '0 \cdot x^2 + 0 \cdot x - 3 \le 0'
+    steps:
+      - eq: '-3 \le 0'
+        op: 'Nierówność prawdziwa dla każdego $x$'
+        why: 'Nie zależy od $x$ i jest prawdziwa, więc wartość $m = 1$ spełnia warunki zadania.'
+    final: 'm = 1'
+  - label: 'Przypadek kwadratowy: $m \neq 1$'
+    task: 'm - 1 < 0 \quad \text{oraz} \quad \Delta \le 0'
+    steps:
+      - eq: '\Delta = \bigl(2(m - 1)\bigr)^2 - 4(m - 1)(-3)'
+        op: 'Liczymy: $\bigl(2(m - 1)\bigr)^2 = 4(m - 1)^2$ oraz $-4(m - 1)(-3) = 12(m - 1)$'
+      - eq: '\Delta = 4(m - 1)^2 + 12(m - 1)'
+        op: 'Wyłączamy $4(m - 1)$ przed nawias'
+        why: 'W nawiasie zostaje $(m - 1) + 3 = m + 2$ – od razu mamy postać iloczynową, bez wymnażania i szukania miejsc zerowych.'
+      - eq: '\Delta = 4(m - 1)(m + 2)'
+        op: 'Rozwiązujemy $\Delta \le 0$'
+        why: 'Względem $m$ to parabola o ramionach w górę i miejscach zerowych $-2$ oraz $1$, więc jest niedodatnia na przedziale $[-2;\; 1]$.'
+      - eq: 'm \in [-2;\; 1]'
+        op: 'Bierzemy część wspólną z warunkiem $m - 1 < 0$, czyli $m < 1$'
+        why: 'Oba warunki muszą zachodzić naraz (spójnik „i”).'
+    final: 'm \in (-\infty;\; 1) \cap [-2;\; 1] = [-2;\; 1)'
+result: 'Przypadki łączymy sumą: $m \in \{1\} \cup [-2;\; 1) = [-2;\; 1]$. Nierówność jest spełniona dla każdego $x \in \mathbb{R}$ dokładnie wtedy, gdy $m \in [-2;\; 1]$.'
 ```
 
 ## Sprawdź się

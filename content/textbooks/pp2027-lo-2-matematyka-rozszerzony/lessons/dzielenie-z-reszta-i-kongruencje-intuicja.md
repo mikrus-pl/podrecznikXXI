@@ -190,32 +190,23 @@ text: 'W językach C++, Java i JavaScript zapis `-17 % 5` zwraca wynik `-2`, pon
 Prześledź krok po kroku wyznaczanie ilorazu całkowitego i reszty dla ujemnej dzielnej $-53$ oraz dzielnika $7$.
 
 ```derivation
-title: Dzielenie z resztą liczby ujemnej −53 przez 7
-intro: 'Szukamy liczb całkowitych $q$ oraz $r$ takich, że $-53 = 7 \cdot q + r$ oraz $0 \le r < 7$.'
+title: Dzielenie z resztą liczby ujemnej
+task: '-53 = 7 \cdot q + r, \quad 0 \le r < 7'
+idea: 'Wielokrotności siódemki to przystanki na osi liczbowej. Od $-53$ cofamy się w lewo do najbliższego przystanku mniejszego lub równego $-53$ – to $7q$. Reszta to nieujemny krok w prawo od tego przystanku, krótszy niż $7$.'
 steps:
-  - label: Krok 1 – Sąsiednie wielokrotności dzielnika 7
-    text: 'Wskazujemy dwie kolejne wielokrotności liczby $7$ otaczające liczbę $-53$ na osi liczbowej:'
+  - text: 'Dwie kolejne wielokrotności liczby $7$ otaczające $-53$:'
     eq: '-56 < -53 < -49'
-    op: 'Wybieramy mniejszą z tych wielokrotności, czyli $-56$'
-    why: 'Aby reszta była nieujemna, szukamy wielokrotności dzielnika $7$ leżącej na osi liczbowej na lewo od $-53$ (mniejszej lub równej $-53$). Wybór większej wielokrotności $-49$ dałby ujemną różnicę $-53 - (-49) = -4$.'
-  - label: Krok 2 – Zapisanie wielokrotności −56 jako iloczynu z dzielnikiem 7
-    eq: '-56 = 7 \cdot (-8)'
-    op: 'Wyznaczamy iloraz całkowity $q = -8$ i obliczamy resztę ze wzoru $r = a - 7q$'
-    why: 'Z równości $a = 7q + r$ po odjęciu $7q$ od obu stron otrzymujemy $r = a - 7q$. Podstawiamy $a = -53$ oraz $7q = -56$.'
-  - label: Krok 3 – Podstawienie do wzoru na resztę
-    eq: 'r = -53 - (-56)'
-    op: 'Zamieniamy odejmowanie liczby ujemnej $-56$ na dodawanie liczby $56$'
-    why: 'Odjęcie liczby ujemnej jest równoważne dodaniu liczby do niej przeciwnej.'
-  - label: Krok 4 – Zamiana odejmowania na dodawanie
-    eq: 'r = -53 + 56'
-    op: 'Obliczamy sumę $-53 + 56$'
-    why: 'Dodanie liczb o przeciwnych znakach daje bezpośrednio nieujemną odległość od przystanku $-56$ do liczby $-53$.'
-  - label: Krok 5 – Obliczenie wartości reszty
-    eq: 'r = 3'
-    op: 'Zapisujemy pełne przedstawienie dzielnej $-53$ i sprawdzamy warunek na resztę'
-    why: 'Weryfikujemy jednocześnie poprawność równości oraz nierówność $0 \le r < 7$.'
-  - label: Krok 6 – Weryfikacja końcowa
-    eq: '-53 = 7 \cdot (-8) + 3 \quad \text{oraz} \quad 0 \le 3 < 7'
+    op: 'Bierzemy przystanek z lewej, czyli $-56$'
+    why: 'Reszta ma być nieujemna, więc przystanek musi leżeć na lewo od $-53$. Prawy przystanek $-49$ dałby różnicę $-53 - (-49) = -4$ – ujemną, a więc niebędącą resztą.'
+  - eq: '-56 = 7 \cdot (-8)'
+    op: 'Stąd $q = -8$; resztę liczymy ze wzoru $r = -53 - 7q$'
+    why: 'Od obu stron równości $-53 = 7q + r$ odejmujemy $7q$ i zostaje $r = -53 - 7q$ – odległość od przystanku do liczby $-53$.'
+  - eq: 'r = -53 - (-56)'
+    op: 'Odjęcie liczby ujemnej zamieniamy na dodanie liczby przeciwnej'
+    why: 'Odjąć $-56$ to tyle, co dodać $56$ – minus razy minus daje plus.'
+  - eq: 'r = -53 + 56 = 3'
+    op: 'Zapisujemy dzielenie z resztą i sprawdzamy warunek $0 \le r < 7$'
+final: '-53 = 7 \cdot (-8) + 3 \quad \text{oraz} \quad 0 \le 3 < 7'
 result: 'Iloraz całkowity z dzielenia liczby $-53$ przez $7$ wynosi $q = -8$, a reszta wynosi $r = 3$.'
 ```
 
@@ -294,30 +285,36 @@ Teraz wykonajmy te same działania na samych resztach $2$ i $4$:
 Udowodnijmy tę własność w pełnej ogólności dla dowolnego dodatniego dzielnika $d$.
 
 ```derivation
-title: Dowód zasad dodawania i mnożenia reszt przy dzieleniu przez d
-intro: 'Niech $d \in \mathbb{Z}_+$ będzie ustalonym dzielnikiem, a $a, b \in \mathbb{Z}$ liczbami dającymi przy dzieleniu przez $d$ odpowiednio reszty $r_1$ oraz $r_2$.'
-steps:
-  - label: Krok 1 – Zapis liczb a i b z twierdzenia o dzieleniu z resztą
-    text: 'Istnieją liczby całkowite $q_1, q_2 \in \mathbb{Z}$ takie, że $0 \le r_1 < d$, $0 \le r_2 < d$ oraz:'
-    eq: 'a = d q_1 + r_1 \qquad \text{oraz} \qquad b = d q_2 + r_2'
-    op: 'Dodajemy obie równości stronami, aby zbadać sumę $a + b$'
-    why: 'Chcemy oddzielić składniki podzielne przez $d$ od składników zależnych wyłącznie od reszt $r_1$ i $r_2$.'
-  - label: Krok 2 – Suma a + b i wyłączenie dzielnika d przed nawias
-    eq: 'a + b = d(q_1 + q_2) + (r_1 + r_2)'
-    note: 'Liczba $q_1 + q_2$ jest całkowita, więc składnik $d(q_1 + q_2)$ dzieli się przez $d$. Jeśli zapiszemy $r_1 + r_2 = d q_3 + r$ ($0 \le r < d$), to $a + b = d(q_1 + q_2 + q_3) + r$, więc z jednoznaczności dzielenia z resztą suma $a + b$ ma dokładnie tę samą resztę $r$ co suma $r_1 + r_2$.'
-    op: 'Zakończyliśmy dowód dla sumy. Przechodzimy do iloczynu $a \cdot b$, podstawiając $a = d q_1 + r_1$ oraz $b = d q_2 + r_2$'
-    why: 'Sprawdzamy, czy po wymnożeniu nawiasów wszystkie składniki zawierające $q_1$ lub $q_2$ również utworzą wielokrotność dzielnika $d$.'
-  - label: Krok 3 – Iloczyn w postaci nawiasowej
-    eq: 'a \cdot b = (d q_1 + r_1)(d q_2 + r_2)'
-    op: 'Wymnażamy oba nawiasy każdy składnik przez każdy'
-    why: 'Otrzymamy cztery składniki, z których trzy zawierają jawny czynnik $d$.'
-  - label: Krok 4 – Rozwinięcie iloczynu na cztery składniki
-    eq: 'a \cdot b = d^2 q_1 q_2 + d q_1 r_2 + d q_2 r_1 + r_1 r_2'
-    op: 'Wyłączamy dzielnik $d$ przed nawias z pierwszych trzech składników'
-    why: 'Wyrażenie w nawiasie jest sumą iloczynów liczb całkowitych, czyli liczbą całkowitą, więc pierwszy składnik nie wpływa na resztę z dzielenia przez $d$.'
-  - label: Krok 5 – Postać końcowa iloczynu
-    eq: 'a \cdot b = d(d q_1 q_2 + q_1 r_2 + q_2 r_1) + r_1 r_2'
-    note: 'Wyrażenie $d q_1 q_2 + q_1 r_2 + q_2 r_1$ jest całkowite. Jeśli zapiszemy $r_1 r_2 = d q_3 + r$ ($0 \le r < d$), to $a \cdot b = d(d q_1 q_2 + q_1 r_2 + q_2 r_1 + q_3) + r$, więc iloczyn $a \cdot b$ ma tę samą resztę $r$ co iloczyn $r_1 r_2$.'
+title: Dowód zasad dodawania i mnożenia reszt
+intro: 'Niech $d \in \mathbb{Z}_+$ będzie ustalonym dzielnikiem, a $a, b \in \mathbb{Z}$ liczbami dającymi przy dzieleniu przez $d$ odpowiednio reszty $r_1$ oraz $r_2$. Istnieją więc liczby całkowite $q_1, q_2$, dla których $a = d q_1 + r_1$ i $b = d q_2 + r_2$, gdzie $0 \le r_1 < d$ i $0 \le r_2 < d$.'
+idea: 'Każdą liczbę rozbijamy na pełne paczki po $d$ i resztę. Paczki po $d$ nie zmieniają reszty z dzielenia przez $d$. Pokażemy, że po dodaniu i po pomnożeniu wszystko, co zawiera $q_1$ lub $q_2$, układa się w pełne paczki – a resztę wyznacza to, co powstało z samych $r_1$ i $r_2$.'
+parts:
+  - label: 'Suma'
+    task: 'a + b = (d q_1 + r_1) + (d q_2 + r_2)'
+    steps:
+      - eq: 'a + b = (d q_1 + r_1) + (d q_2 + r_2)'
+        op: 'Zbieramy razem wyrazy z $d$ i wyłączamy $d$ przed nawias'
+        why: 'Składniki sumy wolno przestawiać, więc łączymy $dq_1$ z $dq_2$, a $r_1$ z $r_2$. Z rozdzielności mnożenia $dq_1 + dq_2 = d(q_1 + q_2)$.'
+      - eq: 'a + b = d(q_1 + q_2) + (r_1 + r_2)'
+        op: 'Dzielimy $r_1 + r_2$ z resztą przez $d$: $r_1 + r_2 = d q_3 + r$, gdzie $0 \le r < d$'
+        why: 'Suma reszt może przekroczyć $d$ (np. $2 + 4 = 6$ przy $d = 5$), więc i z niej wydzielamy pełne paczki po $d$.'
+      - eq: 'a + b = d(q_1 + q_2) + d q_3 + r'
+        op: 'Wyłączamy $d$ przed nawias'
+        why: 'Liczba $q_1 + q_2 + q_3$ jest całkowita, a $0 \le r < d$ – to dokładnie postać z twierdzenia o dzieleniu z resztą. Dzielenie z resztą jest jednoznaczne, więc $r$ jest resztą z $a + b$ – tą samą co reszta z $r_1 + r_2$.'
+    final: 'a + b = d(q_1 + q_2 + q_3) + r'
+  - label: 'Iloczyn'
+    task: 'a \cdot b = (d q_1 + r_1)(d q_2 + r_2)'
+    steps:
+      - eq: 'a \cdot b = (d q_1 + r_1)(d q_2 + r_2)'
+        op: 'Mnożymy każdy wyraz przez każdy'
+        why: 'Rozdzielność mnożenia: $(x + y)(z + t) = xz + xt + yz + yt$. Wyjdą cztery składniki, z których trzy mają czynnik $d$.'
+      - eq: 'a \cdot b = d^2 q_1 q_2 + d q_1 r_2 + d q_2 r_1 + r_1 r_2'
+        op: 'Z trzech pierwszych składników wyłączamy $d$ przed nawias'
+        why: 'W nawiasie zostaje suma iloczynów liczb całkowitych, czyli liczba całkowita. Te trzy składniki to pełne paczki po $d$ – nie wpływają na resztę.'
+      - eq: 'a \cdot b = d(d q_1 q_2 + q_1 r_2 + q_2 r_1) + r_1 r_2'
+        op: 'Dzielimy $r_1 r_2$ z resztą przez $d$: $r_1 r_2 = d q_3 + r$, gdzie $0 \le r < d$'
+        why: 'Jak przy sumie: iloczyn reszt może przekroczyć $d$ (np. $2 \cdot 4 = 8$ przy $d = 5$). Po wydzieleniu z niego pełnych paczek i wyłączeniu $d$ przed nawias resztą $a \cdot b$ okazuje się reszta $r$ z iloczynu $r_1 r_2$.'
+    final: 'a \cdot b = d(d q_1 q_2 + q_1 r_2 + q_2 r_1 + q_3) + r'
 result: 'Przy dzieleniu przez $d$ suma $a + b$ ma taką samą resztę jak suma reszt $r_1 + r_2$, a iloczyn $a \cdot b$ ma taką samą resztę jak iloczyn reszt $r_1 \cdot r_2$. Analogicznie działa odejmowanie ($r_1 - r_2$) oraz wielokrotne mnożenie, czyli potęgowanie o wykładniku naturalnym dodatnim ($a^n$ dla $n \ge 1$ daje tę samą resztę co $r_1^n$).'
 ```
 
@@ -381,30 +378,22 @@ parts:
 Zobacz, jak arytmetyka reszt pozwala bez kalkulatora wyznaczyć resztę z dzielenia potęgi $3^{100}$ przez $8$. Zamiast wyliczać liczbę mającą $48$ cyfr, szukamy małej potęgi trójki dającej resztę $1$.
 
 ```derivation
-title: Wyznaczanie reszty z dzielenia liczby 3^100 przez 8
-intro: 'Szukamy małej potęgi liczby $3$, która daje przy dzieleniu przez $8$ resztę równą $1$, ponieważ każda potęga jedynki jest równa $1$.'
+title: Reszta z dzielenia potęgi przez 8
+task: '3^{100} \pmod{8}'
+idea: 'Szukamy małej potęgi trójki, która daje resztę $1$ – bo każda potęga jedynki to znowu $1$. Taka jest $3^2 = 9$. Potem zapisujemy $3^{100}$ jako potęgę dziewiątki i zastępujemy $9$ jej resztą: wolno, bo potęgowanie to wielokrotne mnożenie, a mnożyć można same reszty.'
 steps:
-  - label: Krok 1 – Zbadanie drugiej potęgi liczby 3
-    text: 'Liczba $3^2$ wynosi $9$. Dzielimy $9$ z resztą przez $8$:'
+  - text: 'Liczba $3^2$ wynosi $9$. Dzielimy $9$ z resztą przez $8$:'
     eq: '9 = 1 \cdot 8 + 1'
     note: 'Zatem $3^2 \equiv 1 \pmod{8}$.'
-    op: 'Rozpisujemy wykładnik $100$ jako iloczyn $2 \cdot 50$ i stosujemy prawo potęgowania potęgi'
-    why: 'Przedstawienie liczby $3^{100}$ jako potęgi liczby $3^2$ pozwoli natychmiast zastąpić podstawę $3^2 = 9$ jej resztą $1$.'
-  - label: Krok 2 – Zapisanie 3^100 jako potęgi liczby 9
-    eq: '3^{100} = (3^2)^{50}'
-    op: 'Podstawiamy $3^2 = 9$ w nawiasie'
-    why: 'Uwidaczniamy podstawę $9$, dla której znamy już przystawanie $9 \equiv 1 \pmod{8}$.'
-  - label: Krok 3 – Podstawienie wartości 9
-    eq: '(3^2)^{50} = 9^{50}'
-    op: 'Zastępujemy podstawę $9$ jej resztą $1$ w rachunku modulo $8$'
-    why: 'Z zasady potęgowania reszt liczba $9^{50}$ daje przy dzieleniu przez $8$ dokładnie taką samą resztę jak liczba $1^{50}$.'
-  - label: Krok 4 – Zastosowanie zasady potęgowania reszt
-    eq: '9^{50} \equiv 1^{50} \pmod{8}'
-    op: 'Obliczamy $1^{50} = 1$'
-    why: 'Liczba $1$ spełnia warunek $0 \le 1 < 8$, więc jest gotową resztą końcową.'
-  - label: Krok 5 – Końcowe przystawanie
-    eq: '3^{100} \equiv 1 \pmod{8}'
-result: 'Reszta z dzielenia liczby $3^{100}$ przez $8$ wynosi dokładnie $1$.'
+    op: 'Rozpisujemy wykładnik: $100 = 2 \cdot 50$'
+    why: 'Potęga potęgi: $(a^m)^n = a^{m \cdot n}$, bo $n$ razy mnożymy po $m$ czynników. Dlatego $3^{100} = (3^2)^{50}$ – pięćdziesiąt dziewiątek pomnożonych przez siebie.'
+  - eq: '3^{100} = (3^2)^{50} = 9^{50}'
+    op: 'Zastępujemy każdą dziewiątkę jej resztą $1$'
+    why: 'Iloczyn daje taką resztę jak iloczyn reszt. Każda z pięćdziesięciu dziewiątek daje resztę $1$, więc cały iloczyn daje taką resztę jak $1^{50}$.'
+  - eq: '9^{50} \equiv 1^{50} \pmod{8}'
+    op: '$1^{50} = 1$, a $0 \le 1 < 8$ – to gotowa reszta'
+final: '3^{100} \equiv 1 \pmod{8}'
+result: 'Reszta z dzielenia liczby $3^{100}$ przez $8$ wynosi $1$ – bez liczenia liczby mającej $48$ cyfr.'
 ```
 
 ## Podział liczb całkowitych na klasy reszt – supermoc w dowodach podzielności
@@ -467,43 +456,50 @@ parts:
 Z twierdzenia o dzieleniu z resztą każda liczba całkowita $n \in \mathbb{Z}$ należy do dokładnie jednej z trzech klas reszt modulo $3$: $n = 3k$, $n = 3k + 1$ albo $n = 3k + 2$ (gdzie $k \in \mathbb{Z}$). Udowodnijmy tezę, sprawdzając wszystkie trzy klasy krok po kroku.
 
 ```derivation
-title: Dowód podzielności liczby n(n² + 2) przez 3 dla każdego n ∈ Z
+title: Dowód podzielności n(n² + 2) przez 3
 intro: 'Wykazujemy, że dla dowolnej liczby całkowitej $n$ wyrażenie $n(n^2 + 2)$ daje się zapisać jako iloczyn liczby $3$ i pewnej liczby całkowitej.'
-steps:
-  - label: 'Przypadek 1 – Reszta 0: n = 3k (k ∈ Z)'
-    text: 'Podstawiamy $n = 3k$ do wyrażenia $n(n^2 + 2)$:'
-    eq: 'n(n^2 + 2) = 3k\bigl((3k)^2 + 2\bigr)'
-    op: 'Obliczamy $(3k)^2 = 9k^2$ i zapisujemy iloczyn z liczbą $3$ na początku'
-    why: 'Wystarczy wskazać, że drugi czynnik $k(9k^2 + 2)$ jest liczbą całkowitą – wtedy cały iloczyn dzieli się przez $3$.'
-  - label: Przypadek 1 – Postać z czynnikiem 3
-    eq: 'n(n^2 + 2) = 3 \cdot \bigl(k(9k^2 + 2)\bigr)'
-    note: 'Ponieważ $k \in \mathbb{Z}$, liczba $k(9k^2 + 2)$ jest całkowita. Przypadek 1 jest udowodniony.'
-    op: 'Przechodzimy do przypadku 2, czyli liczb o reszcie $1$: $n = 3k + 1$ ($k \in \mathbb{Z}$)'
-    why: 'Pierwszy przypadek dotyczył wyłącznie wielokrotności trójki. Teraz badamy drugi czynnik $n^2 + 2$ dla liczb postaci $3k + 1$.'
-  - label: 'Przypadek 2 – Podstawienie n = 3k + 1 do czynnika n² + 2'
-    eq: 'n^2 + 2 = (3k + 1)^2 + 2'
-    op: 'Rozwijamy kwadrat sumy $(3k + 1)^2 = 9k^2 + 6k + 1$ i dodajemy wyrazy wolne $1 + 2 = 3$'
-    why: 'Rozwinięcie kwadratu ujawni sumę wyrazów wolnych $1 + 2$, która jest podzielna przez $3$.'
-  - label: Przypadek 2 – Rozwinięcie kwadratu i redukcja wyrazów wolnych
-    eq: 'n^2 + 2 = 9k^2 + 6k + 3'
-    op: 'Wyłączamy wspólny czynnik $3$ przed nawias'
-    why: 'Jeśli czynnik $n^2 + 2$ jest wielokrotnością trójki, to po pomnożeniu przez liczbę całkowitą $n$ cały iloczyn $n(n^2 + 2)$ również dzieli się przez $3$.'
-  - label: Przypadek 2 – Wyłączenie liczby 3 przed nawias
-    eq: 'n^2 + 2 = 3(3k^2 + 2k + 1)'
-    note: 'Stąd $n(n^2 + 2) = 3 \cdot (3k + 1)(3k^2 + 2k + 1)$, gdzie czynnik $(3k + 1)(3k^2 + 2k + 1)$ jest całkowity, ponieważ $k \in \mathbb{Z}$. Przypadek 2 jest udowodniony.'
-    op: 'Przechodzimy do ostatniego przypadku 3: $n = 3k + 2$ ($k \in \mathbb{Z}$)'
-    why: 'Do wyczerpania całego zbioru $\mathbb{Z}$ pozostała już tylko klasa liczb dających resztę $2$ przy dzieleniu przez $3$.'
-  - label: 'Przypadek 3 – Podstawienie n = 3k + 2 do czynnika n² + 2'
-    eq: 'n^2 + 2 = (3k + 2)^2 + 2'
-    op: 'Rozwijamy kwadrat sumy $(3k + 2)^2 = 9k^2 + 12k + 4$ i dodajemy wyrazy wolne $4 + 2 = 6$'
-    why: 'Współczynniki $9$, $12$ oraz $6$ dzielą się przez $3$, co umożliwi wyłączenie trójki przed nawias.'
-  - label: Przypadek 3 – Postać rozwinięta
-    eq: 'n^2 + 2 = 9k^2 + 12k + 6'
-    op: 'Wyłączamy czynnik $3$ przed nawias'
-    why: 'Zamykamy ostatni przypadek jawnym przedstawieniem czynnika $n^2 + 2$ jako wielokrotności liczby $3$.'
-  - label: Przypadek 3 – Wyłączenie liczby 3 przed nawias
-    eq: 'n^2 + 2 = 3(3k^2 + 4k + 2)'
-    note: 'Stąd $n(n^2 + 2) = 3 \cdot (3k + 2)(3k^2 + 4k + 2)$, a czynnik $(3k + 2)(3k^2 + 4k + 2)$ jest liczbą całkowitą, ponieważ $k \in \mathbb{Z}$.'
+idea: 'Każda liczba całkowita daje przy dzieleniu przez $3$ resztę $0$, $1$ albo $2$, czyli ma postać $3k$, $3k + 1$ albo $3k + 2$ ($k \in \mathbb{Z}$). W każdej postaci wskazujemy czynnik $3$ – w $n$ albo w nawiasie $n^2 + 2$ – pomnożony przez liczbę całkowitą. Trzy przypadki obejmują wszystkie liczby całkowite, więc to wystarczy.'
+parts:
+  - label: 'Reszta $0$'
+    task: 'n = 3k'
+    steps:
+      - eq: 'n(n^2 + 2) = 3k\bigl((3k)^2 + 2\bigr)'
+        op: 'Liczymy $(3k)^2 = 9k^2$'
+        why: 'Kwadrat iloczynu to iloczyn kwadratów: $(3k)^2 = 3^2 \cdot k^2$.'
+      - eq: 'n(n^2 + 2) = 3k(9k^2 + 2)'
+        op: 'Trójkę zapisujemy na początku iloczynu'
+        why: 'Czynniki iloczynu wolno grupować. Obok trójki zostaje $k(9k^2 + 2)$ – liczba całkowita, bo powstaje z liczb całkowitych przez mnożenie i dodawanie.'
+    final: 'n(n^2 + 2) = 3 \cdot \bigl(k(9k^2 + 2)\bigr)'
+  - label: 'Reszta $1$'
+    task: 'n = 3k + 1'
+    idea: 'Tym razem $n$ nie dzieli się przez $3$, więc trójki szukamy w drugim czynniku, $n^2 + 2$.'
+    steps:
+      - eq: 'n^2 + 2 = (3k + 1)^2 + 2'
+        op: 'Rozwijamy kwadrat sumy'
+        why: '$(a + b)^2 = a^2 + 2ab + b^2$, więc $(3k + 1)^2 = 9k^2 + 6k + 1$.'
+      - eq: 'n^2 + 2 = 9k^2 + 6k + 1 + 2'
+        op: 'Dodajemy wyrazy wolne: $1 + 2 = 3$'
+      - eq: 'n^2 + 2 = 9k^2 + 6k + 3'
+        op: 'Wyłączamy $3$ przed nawias'
+        why: 'Wszystkie trzy współczynniki, $9$, $6$ i $3$, dzielą się przez $3$.'
+      - eq: 'n^2 + 2 = 3(3k^2 + 2k + 1)'
+        op: 'Mnożymy przez $n = 3k + 1$'
+        why: 'Skoro czynnik $n^2 + 2$ jest wielokrotnością trójki, to po pomnożeniu przez liczbę całkowitą $n$ cały iloczyn też nią jest.'
+    final: 'n(n^2 + 2) = 3 \cdot (3k + 1)(3k^2 + 2k + 1)'
+  - label: 'Reszta $2$'
+    task: 'n = 3k + 2'
+    idea: 'Znów trójki szukamy w czynniku $n^2 + 2$.'
+    steps:
+      - eq: 'n^2 + 2 = (3k + 2)^2 + 2'
+        op: 'Rozwijamy kwadrat sumy: $(3k + 2)^2 = 9k^2 + 12k + 4$'
+      - eq: 'n^2 + 2 = 9k^2 + 12k + 4 + 2'
+        op: 'Dodajemy wyrazy wolne: $4 + 2 = 6$'
+      - eq: 'n^2 + 2 = 9k^2 + 12k + 6'
+        op: 'Wyłączamy $3$ przed nawias'
+        why: 'Współczynniki $9$, $12$ i $6$ dzielą się przez $3$.'
+      - eq: 'n^2 + 2 = 3(3k^2 + 4k + 2)'
+        op: 'Mnożymy przez $n = 3k + 2$'
+    final: 'n(n^2 + 2) = 3 \cdot (3k + 2)(3k^2 + 4k + 2)'
 result: 'Wszystkie trzy rozłączne klasy reszt modulo $3$ wyczerpują zbiór $\mathbb{Z}$, a w każdej z nich liczba $n(n^2 + 2)$ jest całkowitą wielokrotnością liczby $3$. To kończy dowód.'
 ```
 
@@ -536,59 +532,56 @@ Rozwiąż poniższe zadania samodzielnie na kartce, a potem odsłoń rozwiązani
 title: Zadanie 1 – Reszta z dzielenia wyrażenia algebraicznego
 prompt: 'Liczba całkowita $a$ przy dzieleniu przez $5$ daje resztę $3$, a liczba całkowita $b$ przy dzieleniu przez $5$ daje resztę $4$. Wyznacz resztę z dzielenia liczby $a^2 + 3b$ przez $5$, uzasadniając wynik algebraicznie.'
 hint: 'Zapisz $a = 5k + 3$ oraz $b = 5m + 4$ dla pewnych liczb całkowitych $k, m \in \mathbb{Z}$. Użyj dwóch różnych liter $k$ i $m$, ponieważ ilorazy całkowite liczb $a$ i $b$ nie muszą być równe.'
+idea: 'Zapisujemy $a$ i $b$ jako pełne paczki po $5$ plus reszta – dwiema różnymi literami, bo ilorazy $a$ i $b$ nie muszą być równe. Po podstawieniu wszystko, co zawiera $k$ lub $m$, okaże się wielokrotnością $5$, a resztę wyznaczą same wyrazy wolne.'
 steps:
-  - label: Krok 1 – Zapis ogólny liczb a oraz b
-    text: 'Z treści zadania istnieją liczby całkowite $k, m \in \mathbb{Z}$ takie, że:'
+  - text: 'Z treści zadania istnieją liczby całkowite $k, m \in \mathbb{Z}$ takie, że:'
     eq: 'a = 5k + 3 \qquad \text{oraz} \qquad b = 5m + 4'
-    op: 'Podstawiamy wyrażenia za $a$ i $b$ do badanego wyrażenia $a^2 + 3b$'
-    why: 'Zastąpienie liter $a$ i $b$ ich postaciami z dzielenia przez $5$ pozwala jawnie oddzielić wielokrotności piątki od wyrazów wolnych.'
-  - label: Krok 2 – Podstawienie do wyrażenia
-    eq: 'a^2 + 3b = (5k + 3)^2 + 3(5m + 4)'
-    op: 'Rozwijamy kwadrat sumy $(5k + 3)^2$ oraz wymnażamy nawias $3(5m + 4)$'
-    why: 'Opuszczenie nawiasów pozwala zsumować wyrazy wolne i wyłączyć piątkę ze wszystkich pozostałych składników.'
-  - label: Krok 3 – Opuszczenie nawiasów
-    eq: 'a^2 + 3b = 25k^2 + 30k + 9 + 15m + 12'
-    op: 'Dodajemy wyrazy wolne $9 + 12 = 21$ i rozbijamy $21$ na $20 + 1$'
-    why: 'Liczba $21$ przekracza dzielnik $5$, więc należy wydzielić z niej największą wielokrotność piątki ($20$) oraz właściwą resztę ($1$).'
-  - label: Krok 4 – Wyodrębnienie wielokrotności piątki w wyrazie wolnym
-    eq: 'a^2 + 3b = 25k^2 + 30k + 15m + 20 + 1'
-    op: 'Wyłączamy czynnik $5$ przed nawias z pięciu pierwszych składników'
-    why: 'Otrzymujemy postać z twierdzenia o dzieleniu z resztą, w której reszta $1$ spełnia warunek $0 \le 1 < 5$.'
-  - label: Krok 5 – Postać końcowa
-    eq: 'a^2 + 3b = 5(5k^2 + 6k + 3m + 4) + 1'
-    note: 'Wyrażenie $5k^2 + 6k + 3m + 4$ jest liczbą całkowitą, ponieważ $k, m \in \mathbb{Z}$.'
-result: 'Liczba $a^2 + 3b$ przy dzieleniu przez $5$ zawsze daje resztę $1$.'
+    op: 'Podstawiamy do wyrażenia $a^2 + 3b$'
+  - eq: 'a^2 + 3b = (5k + 3)^2 + 3(5m + 4)'
+    op: 'Rozwijamy kwadrat sumy i wymnażamy nawias'
+    why: '$(5k + 3)^2 = 25k^2 + 30k + 9$ ze wzoru $(x + y)^2 = x^2 + 2xy + y^2$, a $3(5m + 4) = 15m + 12$ z rozdzielności mnożenia.'
+  - eq: 'a^2 + 3b = 25k^2 + 30k + 9 + 15m + 12'
+    op: 'Dodajemy wyrazy wolne: $9 + 12 = 21$'
+  - eq: 'a^2 + 3b = 25k^2 + 30k + 15m + 21'
+    op: 'Rozbijamy $21 = 20 + 1$'
+    why: 'Reszta musi być mniejsza od $5$, a $21$ jest większe. Wydzielamy z niego największą wielokrotność piątki, $20$ – zostaje $1$.'
+  - eq: 'a^2 + 3b = 25k^2 + 30k + 15m + 20 + 1'
+    op: 'Z czterech pierwszych składników wyłączamy $5$ przed nawias'
+    why: '$25$, $30$, $15$ i $20$ dzielą się przez $5$, a w nawiasie zostaje liczba całkowita, bo $k, m \in \mathbb{Z}$.'
+final: 'a^2 + 3b = 5(5k^2 + 6k + 3m + 4) + 1'
+result: 'Ponieważ $0 \le 1 < 5$, jest to dzielenie z resztą: liczba $a^2 + 3b$ przy dzieleniu przez $5$ zawsze daje resztę $1$.'
 ```
 
 ```reveal
 title: Zadanie 2 – Jakie reszty daje kwadrat liczby całkowitej przy dzieleniu przez 4?
 prompt: 'Udowodnij, że kwadrat żadnej liczby całkowitej $n \in \mathbb{Z}$ przy dzieleniu przez $4$ nie daje reszty $2$ ani reszty $3$. Następnie rozstrzygnij, czy liczba $2027$ może być kwadratem pewnej liczby całkowitej.'
 hint: 'Podziel zbiór liczb całkowitych na dwie klasy: liczby parzyste ($n = 2k$) oraz nieparzyste ($n = 2k + 1$). Po podniesieniu do kwadratu czynnik $2$ zamieni się w czynnik $4$.'
-steps:
-  - label: 'Krok 1 – Przypadek 1: liczba parzysta n = 2k (k ∈ Z)'
-    text: 'Podnosimy liczbę parzystą $n = 2k$ do kwadratu:'
-    eq: 'n^2 = (2k)^2'
-    op: 'Obliczamy kwadrat iloczynu $2k$'
-    why: 'Podniesienie dwójki do kwadratu daje bezpośrednio czynnik $4$, ujawniając resztę równą $0$.'
-  - label: Krok 2 – Wynik dla liczby parzystej
-    eq: 'n^2 = 4k^2 + 0'
-    note: 'Ponieważ $k^2 \in \mathbb{Z}$, kwadrat każdej liczby parzystej daje przy dzieleniu przez $4$ resztę $0$.'
-    op: 'Przechodzimy do przypadku 2: liczba nieparzysta $n = 2k + 1$ ($k \in \mathbb{Z}$)'
-    why: 'Liczby parzyste i nieparzyste wyczerpują cały zbiór $\mathbb{Z}$.'
-  - label: 'Krok 3 – Przypadek 2: kwadrat liczby nieparzystej'
-    eq: 'n^2 = (2k + 1)^2'
-    op: 'Rozwijamy kwadrat sumy wzorem $(a + b)^2 = a^2 + 2ab + b^2$'
-    why: 'Pierwsze dwa składniki rozwiną się do $4k^2 + 4k$, co pozwoli wyłączyć $4$ przed nawias.'
-  - label: Krok 4 – Rozwinięcie kwadratu
-    eq: 'n^2 = 4k^2 + 4k + 1'
-    op: 'Wyłączamy czynnik $4$ przed nawias z dwóch pierwszych składników'
-    why: 'Wyrażenie $k^2 + k$ jest całkowite, więc otrzymana postać jednoznacznie wskazuje resztę $1$.'
-  - label: Krok 5 – Postać z dzieleniem przez 4 dla liczby nieparzystej
-    eq: 'n^2 = 4(k^2 + k) + 1'
-    op: 'Dzielimy liczbę $2027$ z resztą przez $4$, aby porównać jej resztę z dozwolonymi resztami $0$ i $1$'
-    why: 'Jeśli reszta liczby $2027$ przy dzieleniu przez $4$ nie należy do zbioru $\{0, 1\}$, to $2027$ nie może być kwadratem żadnej liczby całkowitej.'
-  - label: Krok 6 – Dzielenie liczby 2027 przez 4
-    eq: '2027 = 4 \cdot 506 + 3'
+idea: 'Każda liczba całkowita jest parzysta ($n = 2k$) albo nieparzysta ($n = 2k + 1$), $k \in \mathbb{Z}$. Po podniesieniu do kwadratu dwójka daje czynnik $4$, więc w obu przypadkach wyłączamy $4$ przed nawias i odczytujemy resztę. Liczba, która daje inną resztę, nie może być kwadratem.'
+parts:
+  - label: 'Liczba parzysta'
+    task: 'n = 2k'
+    steps:
+      - eq: 'n^2 = (2k)^2'
+        op: 'Podnosimy do kwadratu oba czynniki: $2^2 = 4$'
+        why: 'Kwadrat iloczynu to iloczyn kwadratów. Czynnik $4$ pojawia się od razu, a $k^2$ jest liczbą całkowitą – reszta wynosi $0$.'
+    final: 'n^2 = 4k^2 + 0'
+  - label: 'Liczba nieparzysta'
+    task: 'n = 2k + 1'
+    steps:
+      - eq: 'n^2 = (2k + 1)^2'
+        op: 'Rozwijamy kwadrat sumy'
+        why: '$(a + b)^2 = a^2 + 2ab + b^2$: $(2k)^2 = 4k^2$, $2 \cdot 2k \cdot 1 = 4k$ oraz $1^2 = 1$.'
+      - eq: 'n^2 = 4k^2 + 4k + 1'
+        op: 'Z dwóch pierwszych składników wyłączamy $4$ przed nawias'
+        why: 'W nawiasie zostaje liczba całkowita $k^2 + k$, a $0 \le 1 < 4$ – to dzielenie z resztą, reszta wynosi $1$.'
+    final: 'n^2 = 4(k^2 + k) + 1'
+  - label: 'Czy $2027$ jest kwadratem?'
+    task: '2027 : 4'
+    idea: 'Kwadrat liczby całkowitej daje przy dzieleniu przez $4$ tylko resztę $0$ albo $1$. Jeśli $2027$ daje inną resztę, nie jest kwadratem.'
+    steps:
+      - eq: '4 \cdot 506 = 2024'
+        op: 'Do $2027$ brakuje $3$'
+    final: '2027 = 4 \cdot 506 + 3'
 result: 'Kwadrat każdej liczby całkowitej przy dzieleniu przez $4$ daje wyłącznie resztę $0$ albo $1$, nigdy $2$ ani $3$. Ponieważ $2027$ daje przy dzieleniu przez $4$ resztę $3$, liczba $2027$ nie jest kwadratem żadnej liczby całkowitej.'
 ```
 
@@ -596,33 +589,37 @@ result: 'Kwadrat każdej liczby całkowitej przy dzieleniu przez $4$ daje wyłą
 title: Zadanie 3 – Podzielność przez 8 dla liczb nieparzystych
 prompt: 'Udowodnij, że dla każdej liczby całkowitej nieparzystej $n$ liczba $n^2 - 1$ jest podzielna przez $8$.'
 hint: 'Zapisz $n = 2k + 1$ ($k \in \mathbb{Z}$), uprość $n^2 - 1$ do postaci $4k(k + 1)$, a następnie rozważ parzystość liczby $k$ (przypadki $k = 2m$ oraz $k = 2m + 1$ dla $m \in \mathbb{Z}$).'
-steps:
-  - label: Krok 1 – Zapis dowolnej liczby nieparzystej
-    text: 'Niech $n = 2k + 1$ dla pewnej liczby całkowitej $k \in \mathbb{Z}$. Podstawiamy tę postać do $n^2 - 1$:'
-    eq: 'n^2 - 1 = (2k + 1)^2 - 1'
-    op: 'Rozwijamy kwadrat sumy $(2k + 1)^2$ i redukujemy wyrazy wolne $1 - 1$'
-    why: 'Zredukowanie jedynek pozwoli wyłączyć czynnik $4k$ przed nawias.'
-  - label: Krok 2 – Postać po redukcji wyrazów wolnych
-    eq: 'n^2 - 1 = 4k^2 + 4k'
-    op: 'Wyłączamy wspólny czynnik $4k$ przed nawias'
-    why: 'Mamy już czynnik $4$. Do podzielności przez $8 = 4 \cdot 2$ wystarczy pokazać, że iloczyn dwóch kolejnych liczb całkowitych $k(k + 1)$ jest zawsze parzysty.'
-  - label: Krok 3 – Postać iloczynowa
-    eq: 'n^2 - 1 = 4k(k + 1)'
-    op: 'Badamy przypadek A: przyjmujemy $k = 2m$ ($m \in \mathbb{Z}$) i podstawiamy do iloczynu $4k(k + 1)$, dostając $4 \cdot 2m(2m + 1)$'
-    why: 'Rozbijamy dowolną liczbę całkowitą $k$ na dwie klasy reszt modulo $2$ – zaczynamy od liczb parzystych.'
-  - label: 'Krok 4 – Przypadek A: podstawienie k = 2m'
-    eq: '4k(k + 1) = 8m(2m + 1)'
-    note: 'Liczba $m(2m + 1)$ jest całkowita, więc w przypadku A liczba $n^2 - 1$ dzieli się przez $8$.'
-    op: 'Badamy przypadek B: liczba $k$ jest nieparzysta, czyli $k = 2m + 1$ ($m \in \mathbb{Z}$)'
-    why: 'Sprawdzenie drugiego przypadku wyczerpuje wszystkie możliwe wartości całkowite liczby $k$.'
-  - label: 'Krok 5 – Przypadek B: podstawienie k = 2m + 1'
-    eq: '4k(k + 1) = 4(2m + 1)(2m + 2)'
-    op: 'Wyłączamy czynnik $2$ z drugiego nawiasu $(2m + 2) = 2(m + 1)$ i mnożymy wyłączoną dwójkę przez $4$'
-    why: 'Iloczyn $4 \cdot 2$ daje szukany dzielnik $8$ przed wyrażeniem całkowitym.'
-  - label: 'Krok 6 – Postać końcowa w przypadku B'
-    eq: '4k(k + 1) = 8(2m + 1)(m + 1)'
-    note: 'Liczba $(2m + 1)(m + 1)$ jest całkowita, więc również w przypadku B liczba $n^2 - 1$ dzieli się przez $8$.'
-result: 'W obu wyczerpujących przypadkach wykazaliśmy, że $n^2 - 1$ jest całkowitą wielokrotnością liczby $8$. Zatem dla każdej nieparzystej liczby całkowitej $n$ liczba $n^2 - 1$ jest podzielna przez $8$.'
+idea: 'Liczba nieparzysta to $n = 2k + 1$. Po uproszczeniu $n^2 - 1 = 4k(k + 1)$ – czwórkę już mamy, a do ósemki ($8 = 4 \cdot 2$) brakuje dwójki. Daje ją iloczyn dwóch kolejnych liczb $k(k + 1)$, bo jedna z nich jest zawsze parzysta. Pokazujemy to, rozważając osobno $k$ parzyste i nieparzyste ($m \in \mathbb{Z}$).'
+parts:
+  - label: 'Uproszczenie'
+    task: 'n = 2k + 1'
+    steps:
+      - eq: 'n^2 - 1 = (2k + 1)^2 - 1'
+        op: 'Rozwijamy kwadrat sumy'
+        why: '$(2k + 1)^2 = 4k^2 + 4k + 1$ – ze wzoru $(a + b)^2 = a^2 + 2ab + b^2$.'
+      - eq: 'n^2 - 1 = 4k^2 + 4k + 1 - 1'
+        op: 'Jedynki się znoszą'
+      - eq: 'n^2 - 1 = 4k^2 + 4k'
+        op: 'Wyłączamy $4k$ przed nawias'
+    final: 'n^2 - 1 = 4k(k + 1)'
+  - label: 'A: $k$ parzyste'
+    task: 'k = 2m'
+    idea: 'Dwójkę daje sam czynnik $k = 2m$.'
+    steps:
+      - eq: '4k(k + 1) = 4 \cdot 2m(2m + 1)'
+        op: 'Mnożymy $4 \cdot 2 = 8$'
+    final: '4k(k + 1) = 8m(2m + 1)'
+  - label: 'B: $k$ nieparzyste'
+    task: 'k = 2m + 1'
+    idea: 'Teraz parzysty jest drugi czynnik: $k + 1 = 2m + 2$.'
+    steps:
+      - eq: '4k(k + 1) = 4(2m + 1)(2m + 2)'
+        op: 'Z nawiasu $(2m + 2)$ wyłączamy $2$'
+        why: 'Z rozdzielności mnożenia $2m + 2 = 2(m + 1)$.'
+      - eq: '4k(k + 1) = 4(2m + 1) \cdot 2(m + 1)'
+        op: 'Mnożymy $4 \cdot 2 = 8$'
+    final: '4k(k + 1) = 8(2m + 1)(m + 1)'
+result: 'Liczby $m(2m + 1)$ oraz $(2m + 1)(m + 1)$ są całkowite, bo $m \in \mathbb{Z}$. W obu przypadkach, które razem obejmują wszystkie liczby całkowite $k$, liczba $n^2 - 1$ jest wielokrotnością $8$. Zatem dla każdej nieparzystej liczby całkowitej $n$ liczba $n^2 - 1$ jest podzielna przez $8$.'
 ```
 
 ## Sprawdź się

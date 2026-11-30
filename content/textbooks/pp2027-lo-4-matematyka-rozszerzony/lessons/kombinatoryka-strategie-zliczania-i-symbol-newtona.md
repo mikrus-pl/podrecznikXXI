@@ -131,28 +131,30 @@ text: |
 W zadaniach z ustawianiem w szeregu często pojawiają się ograniczenia sąsiedztwa: „te osoby muszą stać obok siebie” albo „żadne dwie osoby z tej grupy nie mogą stać obok siebie”. Zobacz dwie niezwykle skuteczne strategie: **metodę jednego bloku** oraz **metodę przerw (luk)**.
 
 ```derivation
-title: 'Przykład 1: Strategia bloku i strategia przerw przy ustawianiu w szeregu'
+title: 'Przykład 1: Strategia bloku i strategia przerw'
 intro: 'W szeregu do zdjęcia ustawia się $4$ chłopców i $3$ dziewczęta (wszystkie $7$ osób jest rozróżnialnych). Obliczymy liczbę ustawień, w których: a) wszystkie trzy dziewczęta stoją obok siebie, b) żadne dwie dziewczęta nie stoją obok siebie.'
-steps:
-  - label: Część a) – Związanie grupy w jeden blok
-    text: 'Skoro trzy dziewczęta mają stać razem, traktujemy całą trójkę jak jeden duży blok. Wraz z $4$ chłopcami mamy łącznie $4 + 1 = 5$ obiektów do ustawienia w szeregu.'
-    eq: 'n_{\text{obiektów}} = 5! = 120'
-    op: 'Uwzględniamy kolejność dziewcząt wewnątrz bloku (mnożymy przez $3!$)'
-    why: 'Dla każdego z $120$ ustawień pięciu obiektów trzy dziewczęta mogą zamienić się miejscami wewnątrz swojego bloku na $3! = 6$ sposobów (reguła mnożenia).'
-  - eq: 'n_a = 5! \cdot 3! = 120 \cdot 6 = 720'
-    op: 'Przechodzimy do części b) – najpierw ustawiamy $4$ chłopców, którzy utworzą przegródki'
-    why: 'Gdy żadne dwie dziewczęta nie mogą stać obok siebie, najwygodniej najpierw rozmieścić grupę bez ograniczeń ($4$ chłopców), a dopiero potem wstawić dziewczęta w wolne przerwy między nimi.'
-  - label: Część b) – Metoda przerw (luk między chłopcami)
-    text: 'Czterech chłopców ustawiamy na $4!$ sposobów. Między czterema chłopcami oraz po obu ich końcach powstaje dokładnie $5$ oddzielnych miejsc: $\_\; \text{Ch}\; \_\; \text{Ch}\; \_\; \text{Ch}\; \_\; \text{Ch}\; \_$.'
-    eq: 'n_{\text{chłopców}} = 4! = 24'
-    op: 'Rozmieszczamy kolejno $3$ rozróżnialne dziewczęta w $5$ dostępnych przerwach (najwyżej jedna dziewczyna w każdej przerwie)'
-    why: 'Pierwsza dziewczyna może zająć jedną z $5$ przerw, druga jedną z $4$ pozostałych, a trzecia jedną z $3$ wolnych przerw – to dokładnie wariacja bez powtórzeń $V_5^3 = 5 \cdot 4 \cdot 3$.'
-  - eq: 'n_{\text{miejsc}} = 5 \cdot 4 \cdot 3 = 60'
-    op: 'Łączymy oba etapy regułą mnożenia'
-    why: 'Każde ustawienie chłopców można połączyć z każdym przypisaniem dziewcząt do przerw.'
-  - eq: 'n_b = 24 \cdot 60 = 1\,440'
-    note: 'Uwaga na częsty błąd: wszystkich ustawień siedmiu osób jest $7! = 5\,040$. Zauważ, że $n_a + n_b = 720 + 1\,440 = 2\,160 \neq 5\,040$, ponieważ zdarzenia „wszystkie trzy razem” i „żadne dwie obok siebie” NIE są przeciwne! W pozostałych $2\,880$ ustawieniach dokładnie dwie dziewczęta stoją obok siebie, a trzecia stoi osobno.'
-result: 'Wszystkie trzy dziewczęta stoją obok siebie w $720$ ustawieniach, a żadne dwie dziewczęta nie sąsiadują ze sobą w $1\,440$ ustawieniach.'
+idea: 'Oba warunki mówią, kto stoi **obok** kogo, więc nie przeglądamy wszystkich $7!$ ustawień, tylko budujemy właściwe ustawienia etapami. Pomaga reguła mnożenia: gdy każdy wybór w jednym etapie da się połączyć z każdym wyborem w następnym, liczby możliwości mnożymy.'
+parts:
+  - label: 'a) wszystkie trzy dziewczęta razem'
+    idea: 'Strategia bloku: sklejamy trzy dziewczęta w jeden „blok” – wtedy na pewno stoją razem. Ustawiamy blok razem z chłopcami, a potem dziewczęta wewnątrz bloku.'
+    steps:
+      - text: 'Blok i $4$ chłopców to $4 + 1 = 5$ obiektów. Na pierwsze miejsce mamy $5$ kandydatów, na drugie $4$ itd.:'
+        eq: 'n_{\text{obiektów}} = 5! = 120'
+        op: 'Mnożymy przez $3!$ – kolejność dziewcząt w bloku'
+        why: 'Każde z $120$ ustawień bloku i chłopców daje $3! = 6$ różnych zdjęć, bo dziewczęta mogą się zamieniać miejscami wewnątrz bloku. Każde ustawienie łączy się z każdą zamianą – reguła mnożenia.'
+    final: 'n_a = 5! \cdot 3! = 120 \cdot 6 = 720'
+  - label: 'b) żadne dwie dziewczęta obok siebie'
+    idea: 'Strategia przerw: najpierw ustawiamy chłopców, którzy nie mają ograniczeń, a dziewczęta wstawiamy w przerwy między nimi i na końcach – najwyżej jedną w każdą przerwę. Wtedy żadne dwie nie staną obok siebie.'
+    steps:
+      - text: 'Czterech chłopców ustawiamy na $4!$ sposobów; między nimi i na obu końcach powstaje $5$ przerw: $\_\; \text{Ch}\; \_\; \text{Ch}\; \_\; \text{Ch}\; \_\; \text{Ch}\; \_$.'
+        eq: 'n_{\text{chłopców}} = 4! = 24'
+        op: 'Wstawiamy $3$ dziewczęta w $5$ przerw'
+        why: 'Pierwsza dziewczyna wybiera jedną z $5$ przerw, druga jedną z $4$ pozostałych, trzecia jedną z $3$ – po jednej w przerwie, bo dwie w tej samej przerwie stałyby obok siebie. Dziewczęta są rozróżnialne, więc kolejność wyboru ma znaczenie: to wariacja bez powtórzeń $V_5^3$.'
+      - eq: 'n_{\text{miejsc}} = 5 \cdot 4 \cdot 3 = 60'
+        op: 'Łączymy oba etapy regułą mnożenia'
+        why: 'Każde ustawienie chłopców da się połączyć z każdym rozmieszczeniem dziewcząt w przerwach.'
+    final: 'n_b = 24 \cdot 60 = 1\,440'
+result: 'Wszystkie trzy dziewczęta stoją obok siebie w $720$ ustawieniach, a żadne dwie nie sąsiadują ze sobą w $1\,440$ ustawieniach. Uwaga na częsty błąd: wszystkich ustawień jest $7! = 5\,040$, a $720 + 1\,440 = 2\,160 \neq 5\,040$, bo zdarzenia „wszystkie trzy razem” i „żadne dwie obok siebie” **nie są przeciwne**. W pozostałych $2\,880$ ustawieniach dokładnie dwie dziewczęta stoją obok siebie, a trzecia osobno.'
 ```
 
 ## Gdy kolejność nie ma znaczenia: kombinacje i symbol Newtona
@@ -160,28 +162,33 @@ result: 'Wszystkie trzy dziewczęta stoją obok siebie w $720$ ustawieniach, a �
 Wróćmy teraz do wyboru podzbioru bez uwzględniania kolejności. Liczbę wszystkich $k$-elementowych podzbiorów wybranego zbioru $n$-elementowego oznaczamy **symbolem Newtona** $\binom{n}{k}$ (czytamy: „$n$ po $k$”). Zobacz formalne wyprowadzenie jego wzoru z tej samej idei dzielenia przez zbędne przestawienia, którą odkryliśmy na początku lekcji.
 
 ```derivation
-title: 'Przykład 2: Wyprowadzenie wzoru na symbol Newtona i szybkie skracanie'
+title: 'Przykład 2: Wzór na symbol Newtona i szybkie skracanie'
 intro: 'Wyprowadzimy ogólny wzór na liczbę $k$-elementowych kombinacji bez powtórzeń ze zbioru $n$-elementowego ($0 \le k \le n$), a następnie sprawnie obliczymy wartość $\binom{10}{3}$.'
-steps:
-  - label: Krok 1 – Zliczenie wyborów z tymczasowo rozróżnianą kolejnością
-    text: 'Wybór uporządkowanego ciągu $k$ różnych elementów spośród $n$ możemy wykonać na dwa równoważne sposoby. Pierwszy sposób daje bezpośrednio liczbę wariacji bez powtórzeń $V_n^k$.'
-    eq: 'V_n^k = \frac{n!}{(n - k)!}'
-    op: 'Zapisujemy tę samą liczbę $V_n^k$ jako dwuetapowy proces: najpierw wybieramy podzbiór ($\binom{n}{k}$), a potem ustawiamy jego elementy w kolejności ($k!$)'
-    why: 'Każdy $k$-elementowy podzbiór można uporządkować na dokładnie $k!$ sposobów. Z reguły mnożenia iloczyn $\binom{n}{k} \cdot k!$ musi być równy liczbie wszystkich uporządkowanych wyborów $V_n^k$.'
-  - label: Krok 2 – Równość łącząca kombinacje i wariacje
-    eq: '\binom{n}{k} \cdot k! = \frac{n!}{(n - k)!}'
-    op: 'Dzielimy obie strony równości przez $k!$ (jest to liczba dodatnia dla każdego $k \ge 0$, bo $0! = 1$)'
-    why: 'Dzielenie przez $k!$ usuwa dokładnie te powtórzenia, które wynikają z różnego uszeregowania tej samej wybranej grupy $k$ elementów.'
-  - label: Krok 3 – Ogólny wzór na symbol Newtona
-    eq: '\binom{n}{k} = \frac{n!}{k!\,(n - k)!}'
-    op: 'Stosujemy wzór do obliczenia $\binom{10}{3}$ bez wymnażania całego $10!$'
-    why: 'Rozpisujemy licznik $10! = 10 \cdot 9 \cdot 8 \cdot 7!$, aby natychmiast skrócić czynnik $7!$ z mianownikiem.'
-  - label: Krok 4 – Praktyczne obliczanie na przykładzie 10 po 3
-    eq: '\binom{10}{3} = \frac{10!}{3!\,7!} = \frac{10 \cdot 9 \cdot 8 \cdot 7!}{3 \cdot 2 \cdot 1 \cdot 7!}'
-    op: 'Skracamy $7!$, następnie skracamy $9$ przez $3$ oraz $8$ przez $2$'
-    why: 'Skracanie przed mnożeniem chroni przed dużymi liczbami i błędami rachunkowymi.'
-  - eq: '\binom{10}{3} = 10 \cdot 3 \cdot 4 = 120'
-result: 'Symbol Newtona wyraża się wzorem $\binom{n}{k} = \frac{n!}{k!\,(n - k)!}$ dla $0 \le k \le n$, a wartość $\binom{10}{3}$ wynosi $120$.'
+parts:
+  - label: 'a) wzór ogólny'
+    task: '\binom{n}{k}, \quad 0 \le k \le n'
+    idea: 'Symbol Newtona $\binom{n}{k}$ to liczba wyborów $k$ elementów spośród $n$, **gdy kolejność się nie liczy** – wybieramy grupę, a nie kolejkę. Plan: policzyć uporządkowane wybory $k$ elementów na dwa sposoby i przyrównać wyniki.'
+    steps:
+      - text: 'Sposób pierwszy – od razu ustawiamy $k$ różnych elementów w kolejce (na pierwsze miejsce $n$ kandydatów, na drugie $n - 1$ itd.):'
+        eq: 'V_n^k = \frac{n!}{(n - k)!}'
+        op: 'Sposób drugi: najpierw grupa, potem jej kolejność'
+        why: 'Tę samą kolejkę można zbudować w dwóch etapach: wybrać grupę $k$ elementów ($\binom{n}{k}$ sposobów), a potem ustawić ją w kolejce ($k!$ sposobów). Z reguły mnożenia wychodzi $\binom{n}{k} \cdot k!$ – a to te same uporządkowane wybory, więc ta sama liczba.'
+      - eq: '\binom{n}{k} \cdot k! = \frac{n!}{(n - k)!}'
+        op: 'Dzielimy obie strony przez $k!$'
+        why: 'Wolno, bo $k! \ge 1$ (także $0! = 1$). Każda grupa była policzona $k!$ razy – raz dla każdej kolejności – więc dzielenie przez $k!$ zostawia każdą grupę dokładnie raz.'
+    final: '\binom{n}{k} = \frac{n!}{k!\,(n - k)!}'
+  - label: 'b) $\binom{10}{3}$'
+    task: '\binom{10}{3} = \frac{10!}{3!\,7!}'
+    idea: 'Nie wymnażamy całego $10!$: rozpisujemy go tylko do $7!$, który skraca się z mianownikiem, a resztę skracamy przed mnożeniem.'
+    steps:
+      - eq: '\binom{10}{3} = \frac{10 \cdot 9 \cdot 8 \cdot 7!}{3 \cdot 2 \cdot 1 \cdot 7!}'
+        op: 'Skracamy $7!$'
+        why: '$10! = 10 \cdot 9 \cdot 8 \cdot 7!$, bo $7!$ to iloczyn liczb od $1$ do $7$ – w $10!$ dochodzą tylko $8$, $9$ i $10$. Ten sam czynnik w liczniku i mianowniku daje $1$.'
+      - eq: '\binom{10}{3} = \frac{10 \cdot 9 \cdot 8}{3 \cdot 2 \cdot 1}'
+        op: 'Skracamy $9$ przez $3$ oraz $8$ przez $2$'
+        why: 'Skracanie to dzielenie licznika i mianownika przez tę samą liczbę – wartość się nie zmienia, a liczby są mniejsze i trudniej o pomyłkę.'
+      - eq: '\binom{10}{3} = 10 \cdot 3 \cdot 4'
+    final: '\binom{10}{3} = 120'
 ```
 
 ```scene
@@ -277,26 +284,32 @@ text: |
 Najciekawsze zadania maturalne łączą **symbol Newtona** (wybór pozycji dla powtarzających się znaków) z **regułą mnożenia** oraz **rozbiciem na przypadki rozłączne** (np. ze względu na cyfrę $0$ na początku liczby wielocyfrowej). Zobacz, jak czysto działa to połączenie.
 
 ```derivation
-title: 'Przykład 3: Liczby pięciocyfrowe z dokładnie dwiema siódemkami i cyframi parzystymi'
+title: 'Przykład 3: Liczby pięciocyfrowe z dwiema siódemkami'
 intro: 'Obliczymy, ile istnieje liczb pięciocyfrowych, w których zapisie dziesiętnym cyfra $7$ występuje dokładnie dwa razy, a pozostałe trzy cyfry są parzyste (mogą się powtarzać).'
-steps:
-  - label: Krok 1 – Identyfikacja ograniczenia na pierwszej pozycji
-    text: 'Zbiór cyfr parzystych to $\{0, 2, 4, 6, 8\}$ ($5$ cyfr), ale na pierwszym miejscu liczby pięciocyfrowej nie może stać cyfra $0$. Ponieważ pierwsza cyfra może być siódemką albo niezerową cyfrą parzystą, rozbijamy zliczanie na dwa rozłączne przypadki.'
-    eq: '\text{Przypadek I: pierwsza cyfra to } 7 \qquad \text{albo} \qquad \text{Przypadek II: pierwsza cyfra należy do } \{2, 4, 6, 8\}'
-    op: 'Obliczamy liczbę możliwości w Przypadku I (pierwsza cyfra to $7$)'
-    why: 'Gdy na pierwszym miejscu stoi już jedna siódemka, z pozostałych $4$ pozycji wybieramy $1$ miejsce dla drugiej siódemki, a pozostałe $3$ miejsca zapełniamy dowolnymi cyframi parzystymi z zerem włącznie.'
-  - label: Krok 2 – Przypadek I (liczba zaczyna się od 7)
-    eq: 'n_1 = 1 \cdot \binom{4}{1} \cdot 5^3 = 4 \cdot 125 = 500'
-    op: 'Przechodzimy do Przypadku II (na początku stoi jedna z $4$ niezerowych cyfr parzystych)'
-    why: 'W Przypadku II pierwszą cyfrę wybieramy na $4$ sposoby, następnie spośród $4$ pozostałych pozycji wybieramy $2$ miejsca dla obu siódemek ($\binom{4}{2}$), a ostatnie $2$ wolne miejsca zapełniamy dowolną z $5$ cyfr parzystych ($5^2$).'
-  - label: Krok 3 – Przypadek II (liczba zaczyna się od 2, 4, 6 lub 8)
-    eq: 'n_2 = 4 \cdot \binom{4}{2} \cdot 5^2 = 4 \cdot 6 \cdot 25 = 600'
-    op: 'Łączymy oba rozłączne przypadki regułą dodawania'
-    why: 'Żadna liczba nie zaczyna się jednocześnie od $7$ i od cyfry parzystej, więc przypadki nie mają części wspólnej.'
-  - label: Krok 4 – Łączna liczba możliwości i weryfikacja przez dopełnienie
-    eq: 'n = 500 + 600 = 1\,100'
-    note: 'Szybka weryfikacja metodą dopełnienia: wszystkich pięcioznakowych ciągów (z zerem dozwolonym na początku) jest $\binom{5}{2} \cdot 5^3 = 10 \cdot 125 = 1\,250$. Odejmujemy ciągi zaczynające się od zera, których jest $\binom{4}{2} \cdot 5^2 = 6 \cdot 25 = 150$. Różnica wynosi $1\,250 - 150 = 1\,100$ – dokładnie tyle samo!'
-result: 'Istnieje $1\,100$ takich liczb pięciocyfrowych.'
+idea: 'Pierwsza cyfra liczby pięciocyfrowej nie może być zerem, a zero jest cyfrą parzystą – to psuje proste mnożenie. Dlatego dzielimy liczby na dwa rozłączne przypadki według pierwszej cyfry: siódemka albo niezerowa cyfra parzysta. Siódemki są jednakowe, więc dla nich wybieramy tylko zbiór miejsc (symbol Newtona), a każde z pozostałych miejsc zapełniamy jedną z $5$ cyfr parzystych $\{0, 2, 4, 6, 8\}$.'
+parts:
+  - label: 'Przypadek I: pierwsza cyfra to $7$'
+    idea: 'Pierwsza cyfra – jeden sposób. Druga siódemka staje na jednym z $4$ pozostałych miejsc. Na $3$ wolne miejsca dowolne cyfry parzyste, zero też wolno: po $5$ możliwości na miejsce, cyfry mogą się powtarzać, więc $5 \cdot 5 \cdot 5 = 5^3$.'
+    steps:
+      - eq: 'n_1 = 1 \cdot \binom{4}{1} \cdot 5^3'
+        op: 'Mnożymy'
+        why: 'Reguła mnożenia: każde miejsce drugiej siódemki łączy się z każdym wypełnieniem wolnych miejsc.'
+    final: 'n_1 = 4 \cdot 125 = 500'
+  - label: 'Przypadek II: pierwsza cyfra z $\{2, 4, 6, 8\}$'
+    idea: 'Pierwszą cyfrę wybieramy na $4$ sposoby (parzysta, ale nie zero). Obie siódemki stają na $2$ z $4$ pozostałych miejsc – są jednakowe, więc liczy się tylko zbiór miejsc: $\binom{4}{2}$. Na $2$ ostatnie miejsca dowolne cyfry parzyste: $5^2$.'
+    steps:
+      - eq: 'n_2 = 4 \cdot \binom{4}{2} \cdot 5^2'
+        op: 'Mnożymy'
+        why: '$\binom{4}{2} = \frac{4 \cdot 3}{2} = 6$: uporządkowanych par miejsc jest $4 \cdot 3$, ale każdą parę liczymy wtedy dwa razy, w dwóch kolejnościach – a jednakowe siódemki tych kolejności nie odróżniają.'
+    final: 'n_2 = 4 \cdot 6 \cdot 25 = 600'
+  - label: 'Razem'
+    task: 'n = n_1 + n_2'
+    steps:
+      - eq: 'n = 500 + 600'
+        op: 'Dodajemy'
+        why: 'Reguła dodawania: żadna liczba nie zaczyna się jednocześnie od $7$ i od cyfry parzystej, więc przypadki się nie nakładają i nic nie liczymy dwa razy.'
+    final: 'n = 1\,100'
+result: 'Istnieje $1\,100$ takich liczb pięciocyfrowych. Kontrola metodą dopełnienia: wszystkich pięcioznakowych ciągów (z zerem dozwolonym na początku) jest $\binom{5}{2} \cdot 5^3 = 10 \cdot 125 = 1\,250$, a ciągów zaczynających się od zera – $\binom{4}{2} \cdot 5^2 = 6 \cdot 25 = 150$. Różnica $1\,250 - 150 = 1\,100$ – dokładnie tyle samo.'
 ```
 
 ```match
@@ -315,72 +328,81 @@ pairs:
 title: 'Zadanie 1: Wybór samorządu z warunkiem „co najmniej dwóch”'
 prompt: 'Wśród kandydatów do $4$-osobowego samorządu szkolnego (bez podziału na funkcje) jest $7$ uczniów klas trzecich i $5$ uczniów klas czwartych. Na ile sposobów można wybrać ten samorząd tak, aby w jego składzie znalazło się **co najmniej dwóch** uczniów klas czwartych?'
 hint: 'Możesz rozbić zadanie na trzy rozłączne przypadki ($2$, $3$ albo $4$ uczniów z klas czwartych) albo zastosować metodę dopełnienia: od wszystkich $\binom{12}{4}$ wyborów odejmij składy z $0$ lub $1$ uczniem z klas czwartych.'
-steps:
-  - label: Krok 1 – Rozbicie na trzy rozłączne przypadki
-    text: 'Warunek „co najmniej dwóch uczniów z klas czwartych” oznacza dokładnie $2$, $3$ albo $4$ czwartoklasistów. W każdym przypadku osobno dobieramy czwartoklasistów i brakujących trzecioklasistów (reguła mnożenia).'
-    eq: 'n_2 = \binom{5}{2} \cdot \binom{7}{2} = 10 \cdot 21 = 210'
-    op: 'Obliczamy drugi przypadek: dokładnie $3$ uczniów klas czwartych i $1$ uczeń klasy trzeciej'
-    why: 'Kolejność w samorządzie nie ma znaczenia, więc w obu podgrupach stosujemy kombinacje.'
-  - label: Krok 2 – Przypadek z trzema oraz czterema czwartoklasistami
-    eq: 'n_3 = \binom{5}{3} \cdot \binom{7}{1} = 10 \cdot 7 = 70'
-    op: 'Obliczamy trzeci przypadek: wszyscy $4$ członkowie samorządu pochodzą z klas czwartych'
-    why: 'Z klasy trzeciej wybieramy wtedy $0$ osób ($\binom{7}{0} = 1$), a z klas czwartych $4$ osoby ($\binom{5}{4} = \binom{5}{1} = 5$).'
-  - eq: 'n_4 = \binom{5}{4} \cdot \binom{7}{0} = 5 \cdot 1 = 5'
-    op: 'Dodajemy wyniki z trzech rozłącznych przypadków (reguła dodawania)'
-    why: 'Żaden wybrany skład nie ma jednocześnie różnej liczby uczniów klas czwartych.'
-  - label: Krok 3 – Suma wyników i kontrola metodą dopełnienia
-    eq: 'n = 210 + 70 + 5 = 285'
-    note: 'Kontrola przez dopełnienie: wszystkich składów jest $\binom{12}{4} = 495$. Składów z $0$ czwartoklasistów jest $\binom{7}{4} = 35$, a z $1$ czwartoklasistą $\binom{5}{1}\binom{7}{3} = 5 \cdot 35 = 175$. Otrzymujemy $495 - (35 + 175) = 285$ – pełna zgodność!'
-result: 'Samorząd można wybrać na $285$ różnych sposobów.'
+idea: '„Co najmniej dwóch” to dokładnie $2$, $3$ albo $4$ czwartoklasistów – trzy rozłączne przypadki. W każdym wybieramy czwartoklasistów i brakujących trzecioklasistów; funkcji nie ma, więc kolejność się nie liczy – symbol Newtona. Obie grupy łączymy regułą mnożenia, a przypadki – regułą dodawania.'
+parts:
+  - label: '$2$ czwartoklasistów i $2$ trzecioklasistów'
+    steps:
+      - eq: 'n_2 = \binom{5}{2} \cdot \binom{7}{2}'
+        op: 'Mnożymy'
+        why: '$\binom{5}{2} = \frac{5 \cdot 4}{2} = 10$ i $\binom{7}{2} = \frac{7 \cdot 6}{2} = 21$. Każdą parę czwartoklasistów można połączyć z każdą parą trzecioklasistów – reguła mnożenia.'
+    final: 'n_2 = 10 \cdot 21 = 210'
+  - label: '$3$ czwartoklasistów i $1$ trzecioklasista'
+    steps:
+      - eq: 'n_3 = \binom{5}{3} \cdot \binom{7}{1}'
+        op: 'Mnożymy'
+        why: '$\binom{5}{3} = \binom{5}{2} = 10$: wybrać $3$ osoby do samorządu to to samo, co wybrać $2$, które do niego nie wejdą.'
+    final: 'n_3 = 10 \cdot 7 = 70'
+  - label: '$4$ czwartoklasistów'
+    steps:
+      - eq: 'n_4 = \binom{5}{4} \cdot \binom{7}{0}'
+        op: 'Mnożymy'
+        why: '$\binom{7}{0} = 1$ – jest dokładnie jeden sposób, żeby nie wybrać nikogo. $\binom{5}{4} = \binom{5}{1} = 5$ – wskazujemy jedną osobę, która zostaje poza samorządem.'
+    final: 'n_4 = 5 \cdot 1 = 5'
+  - label: 'Razem'
+    task: 'n = n_2 + n_3 + n_4'
+    steps:
+      - eq: 'n = 210 + 70 + 5'
+        op: 'Dodajemy'
+        why: 'Reguła dodawania: każdy skład ma jedną, określoną liczbę czwartoklasistów, więc przypadki się nie nakładają.'
+    final: 'n = 285'
+result: 'Samorząd można wybrać na $285$ sposobów. Kontrola przez dopełnienie: wszystkich składów jest $\binom{12}{4} = 495$, składów bez czwartoklasistów – $\binom{7}{4} = 35$, a z jednym czwartoklasistą – $\binom{5}{1}\binom{7}{3} = 5 \cdot 35 = 175$. Otrzymujemy $495 - (35 + 175) = 285$ – pełna zgodność.'
 ```
 
 ```reveal
-title: 'Zadanie 2: Zliczanie anagramów przez wybór pozycji (bez wkuwania nowego wzoru)'
+title: 'Zadanie 2: Anagramy przez wybór pozycji'
 prompt: 'Ile różnych $6$-literowych napisów (niekoniecznie mających sens w języku polskim) można utworzyć, wykorzystując wszystkie litery słowa `BANANA` (czyli trzy identyczne litery `A`, dwie identyczne litery `N` oraz jedną literę `B`)?'
 hint: 'Zamiast szukać osobnego wzoru na permutacje z powtórzeniami, narysuj $6$ pustych miejsc i kolejno wybieraj, które pozycje zajmą trzy litery `A`, potem które z pozostałych zajmą dwie litery `N`, a na końcu wstaw `B`.'
+idea: 'Litery `A` są jednakowe, więc liczy się tylko **zbiór** ich pozycji, a nie kolejność – to wybór bez kolejności, czyli symbol Newtona. Wypełniamy $6$ miejsc etapami: najpierw miejsca dla `A`, potem z pozostałych dla `N`, na końcu `B` – i mnożymy liczby możliwości.'
 steps:
-  - label: Krok 1 – Wybór pozycji dla trzech identycznych liter A
-    text: 'Ponieważ trzy litery `A` są nierozróżnialne, liczy się wyłącznie zbiór $3$ pozycji spośród $6$, na których te litery staną (ich wewnętrzna kolejność nie zmienia napisu).'
+  - text: 'Trzy jednakowe litery `A` zajmują $3$ z $6$ miejsc:'
     eq: 'k_{\text{A}} = \binom{6}{3} = \frac{6 \cdot 5 \cdot 4}{3 \cdot 2 \cdot 1} = 20'
-    op: 'Spośród pozostałych $3$ wolnych miejsc wybieramy $2$ pozycje dla dwóch identycznych liter N'
-    why: 'Dwie litery `N` także są nierozróżnialne, więc znów używamy symbolu Newtona.'
-  - label: Krok 2 – Wybór pozycji dla liter N oraz B
-    eq: 'k_{\text{N}} = \binom{3}{2} = 3'
-    op: 'Na jedyne pozostałe wolne miejsce wstawiamy literę B ($1$ sposób) i mnożymy liczby możliwości z kolejnych etapów'
-    why: 'Wypełniamy kolejne zbiory pozycji po sobie (spójnik „i”), więc stosujemy regułę mnożenia.'
-  - label: Krok 3 – Łączna liczba różnych napisów
-    eq: 'n = \binom{6}{3} \cdot \binom{3}{2} \cdot \binom{1}{1} = 20 \cdot 3 \cdot 1 = 60'
-    note: 'Zauważ, że po skróceniu czynników $3!$ oraz $1!$ iloczyn $\binom{6}{3} \cdot \binom{3}{2} \cdot \binom{1}{1}$ daje dokładnie znany wzór na permutacje z powtórzeniami $\frac{6!}{3!\,2!\,1!}$, czyli $\frac{720}{12} = 60$.'
-result: 'Z liter słowa `BANANA` można utworzyć $60$ różnych napisów.'
+    op: 'Z $3$ wolnych miejsc wybieramy $2$ dla liter `N`'
+    why: 'Po rozstawieniu liter `A` zostały $3$ miejsca. Litery `N` też są jednakowe, więc znów liczy się tylko zbiór pozycji.'
+  - eq: 'k_{\text{N}} = \binom{3}{2} = 3'
+    op: '`B` na ostatnie miejsce i mnożymy etapy'
+    why: 'Dla `B` zostaje jedno miejsce – $\binom{1}{1} = 1$ sposób. Każdy wybór pozycji `A` łączy się z każdym wyborem pozycji `N` – reguła mnożenia.'
+  - eq: 'n = \binom{6}{3} \cdot \binom{3}{2} \cdot \binom{1}{1} = 20 \cdot 3 \cdot 1'
+final: 'n = 60'
+result: 'Z liter słowa `BANANA` można utworzyć $60$ różnych napisów. Po rozpisaniu silni iloczyn $\binom{6}{3} \cdot \binom{3}{2} \cdot \binom{1}{1}$ daje dokładnie znany wzór na permutacje z powtórzeniami: $\frac{6!}{3!\,2!\,1!} = \frac{720}{12} = 60$.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Równanie z symbolem Newtona'
 prompt: 'Wyznacz wszystkie liczby naturalne $n \ge 2$ spełniające równanie $\binom{n}{2} + \binom{n + 1}{2} = 49$.'
 hint: 'Zapisz oba symbole Newtona w postaci ułamków, skracając silnie: $\binom{n}{2} = \frac{n(n - 1)}{2}$ oraz $\binom{n + 1}{2} = \frac{(n + 1)n}{2}$. Następnie dodaj oba ułamki o wspólnym mianowniku $2$.'
+idea: 'Symbol Newtona to liczba, więc mamy zwykłe równanie z niewiadomą $n$. Rozpisujemy oba symbole wzorem $\binom{n}{k} = \frac{n!}{k!\,(n - k)!}$, skracając silnie, i rozwiązujemy równanie. Dziedzina: dolny indeks nie może być większy od górnego, więc $n \ge 2$ – to odsieje fałszywe rozwiązania.'
 steps:
-  - label: Krok 1 – Ustalenie dziedziny i rozpisanie obu symboli Newtona
-    text: 'Z definicji symbolu Newtona dolny indeks nie może przekraczać górnego, więc musi zachodzić $n \in \mathbb{N}$ oraz $n \ge 2$. Rozpisujemy oba składniki po lewej stronie równania.'
+  - text: 'Silnia $n!$ zawiera w sobie $(n - 2)!$, bo $n! = n(n - 1) \cdot (n - 2)!$; po skróceniu:'
     eq: '\binom{n}{2} = \frac{n!}{2!\,(n - 2)!} = \frac{n(n - 1)}{2}'
-    op: 'Analogicznie rozpisujemy drugi składnik $\binom{n + 1}{2}$'
-    why: 'Zapisujemy $(n + 1)! = (n + 1) \cdot n \cdot (n - 1)!$, dzięki czemu czynnik $(n - 1)!$ skraca się z mianownikiem.'
+    op: 'Tak samo rozpisujemy drugi symbol'
+    why: 'Teraz $(n + 1)! = (n + 1) \cdot n \cdot (n - 1)!$, więc skraca się $(n - 1)!$, a $2! = 2$.'
   - eq: '\binom{n + 1}{2} = \frac{(n + 1)!}{2!\,(n - 1)!} = \frac{(n + 1)n}{2}'
-    op: 'Wstawiamy oba uproszczone wyrażenia do wyjściowego równania'
-    why: 'Oba ułamki mają wspólny mianownik $2$, więc łatwo dodamy ich liczniki.'
-  - label: Krok 2 – Uproszczenie lewej strony równania
-    eq: '\frac{n(n - 1)}{2} + \frac{n(n + 1)}{2} = 49'
-    op: 'Łączymy ułamki na jednej kresce ułamkowej i wyłączamy wspólny czynnik $n$ w liczniku'
-    why: 'W nawiasie składniki $-1$ oraz $+1$ natychmiast się zredukują.'
+    op: 'Wstawiamy oba wyrażenia do równania'
+  - eq: '\frac{n(n - 1)}{2} + \frac{n(n + 1)}{2} = 49'
+    op: 'Dodajemy ułamki'
+    why: 'Ułamki o wspólnym mianowniku dodajemy, dodając liczniki.'
+  - eq: '\frac{n(n - 1) + n(n + 1)}{2} = 49'
+    op: 'Wyłączamy $n$ przed nawias'
+    why: 'Rozdzielność czytana od tyłu: $n \cdot a + n \cdot b = n(a + b)$. W nawiasie $-1$ i $+1$ się zniosą.'
   - eq: '\frac{n\bigl((n - 1) + (n + 1)\bigr)}{2} = 49'
-    op: 'Upraszczamy nawias do $2n$ i skracamy dwójkę w liczniku z dwójką w mianowniku'
-    why: 'Otrzymujemy niezwykle proste równanie kwadratowe dla niewiadomej $n$.'
-  - label: Krok 3 – Rozwiązanie równania i sprawdzenie dziedziny
-    eq: 'n^2 = 49'
-    op: 'Wyznaczamy pierwiastki równania $n^2 = 49$ i konfrontujemy je z dziedziną $n \ge 2$'
-    why: 'Liczba $-7$ spełnia równanie algebraiczne $n^2 = 49$, ale nie należy do dziedziny symbolu Newtona.'
-  - eq: 'n = 7 \qquad \text{(odrzucamy } n = -7\text{, ponieważ } n \ge 2\text{)}'
-    note: 'Sprawdzenie dla $n = 7$: $\binom{7}{2} + \binom{8}{2} = 21 + 28 = 49$.'
-result: 'Jedynym rozwiązaniem równania jest liczba naturalna $n = 7$.'
+    op: 'Upraszczamy nawias do $2n$'
+  - eq: '\frac{n \cdot 2n}{2} = 49'
+    op: 'Skracamy $2$'
+  - eq: 'n^2 = 49'
+    op: 'Pierwiastkujemy i sprawdzamy dziedzinę'
+    why: 'Kwadrat równy $49$ mają dwie liczby: $7$ i $-7$. Liczba $-7$ spełnia samo równanie $n^2 = 49$, ale nie dziedzinę symbolu Newtona ($n \ge 2$) – odrzucamy ją.'
+final: 'n = 7'
+result: 'Sprawdzenie: $\binom{7}{2} + \binom{8}{2} = 21 + 28 = 49$. Jedynym rozwiązaniem równania jest liczba naturalna $n = 7$.'
 ```
 
 ## Sprawdź się

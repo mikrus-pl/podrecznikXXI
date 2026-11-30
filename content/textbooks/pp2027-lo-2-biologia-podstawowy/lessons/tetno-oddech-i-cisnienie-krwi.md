@@ -135,21 +135,24 @@ $$
 
 ```derivation
 title: 'Sprawdźmy to na liczbach – skąd niższe tętno u sportowca?'
-intro: 'W spoczynku serce dorosłego człowieka musi przepompować ok. $Q = 5\,000\text{ ml/min}$ ($5\text{ l/min}$). Porównajmy wymagane tętno u osoby niewytrenowanej (objętość wyrzutowa ok. $70\text{ ml}$) i u wytrenowanego sportowca (objętość wyrzutowa ok. $100\text{ ml}$).'
-steps:
-  - label: 'Krok 1 – Przekształcenie wzoru względem tętna'
-    eq: 'Q = \text{tętno} \cdot \text{objętość wyrzutowa}'
-    op: 'Dzielimy obie strony przez objętość wyrzutową'
-    why: 'Chcemy wyznaczyć częstość skurczów (tętno) potrzebną do utrzymania stałego przepływu spoczynkowego $Q = 5\,000\text{ ml/min}$.'
-  - eq: '\text{tętno} = \frac{Q}{\text{objętość wyrzutowa}}'
-    op: 'Podstawiamy dane dla osoby niewytrenowanej ($70\text{ ml}$ na skurcz)'
-    why: 'Jednostki objętości ($\text{ml}$) skracają się w ułamku i otrzymujemy wynik w uderzeniach na minutę.'
-  - label: 'Krok 2 – Osoba niewytrenowana (70 ml na skurcz)'
-    eq: '\text{tętno}_1 = \frac{5\,000\text{ ml/min}}{70\text{ ml}} \approx 71\text{ uderzeń/min}'
-    op: 'Podstawiamy większą objętość wyrzutową sportowca ($100\text{ ml}$ na skurcz)'
-    why: 'Regularny trening wytrzymałościowy powiększa i wzmacnia serce, więc pojedynczy skurcz tłoczy znacznie większą porcję krwi.'
-  - label: 'Krok 3 – Wytrenowany sportowiec (100 ml na skurcz)'
-    eq: '\text{tętno}_2 = \frac{5\,000\text{ ml/min}}{100\text{ ml}} = 50\text{ uderzeń/min}'
+intro: 'Dane: w spoczynku serce przepompowuje ok. $Q = 5\,000\text{ ml/min}$ ($5\text{ l/min}$); objętość wyrzutowa osoby niewytrenowanej ok. $70\text{ ml}$, wytrenowanego sportowca ok. $100\text{ ml}$. Szukane: tętno potrzebne w obu przypadkach.'
+idea: 'Pojemność minutowa serca $Q$ to ilość krwi przepompowana w minutę: liczba skurczów na minutę (tętno) razy porcja krwi z jednego skurczu (objętość wyrzutowa). Przy tym samym $Q$ większa porcja oznacza, że wystarczy mniej skurczów.'
+parts:
+  - label: 'a) osoba niewytrenowana, $70\text{ ml}$ na skurcz'
+    steps:
+      - eq: 'Q = \text{tętno} \cdot \text{objętość wyrzutowa}'
+        op: 'Dzielimy obie strony przez objętość wyrzutową'
+        why: 'Jak na wadze szalkowej – to samo działanie po obu stronach zachowuje równość, a po jednej stronie zostaje samo tętno. Pytamy: ile skurczów na minutę potrzeba, by przepompować $5\,000\text{ ml}$.'
+      - eq: '\text{tętno} = \frac{Q}{\text{objętość wyrzutowa}}'
+        op: 'Podstawiamy $Q = 5\,000\text{ ml/min}$ i $70\text{ ml}$'
+        why: 'Mililitry skracają się i zostaje „na minutę” – wynik to liczba uderzeń na minutę.'
+    final: '\text{tętno}_1 = \frac{5\,000\text{ ml/min}}{70\text{ ml}} \approx 71\text{ uderzeń/min}'
+  - label: 'b) wytrenowany sportowiec, $100\text{ ml}$ na skurcz'
+    steps:
+      - eq: '\text{tętno} = \frac{Q}{\text{objętość wyrzutowa}}'
+        op: 'Podstawiamy $Q = 5\,000\text{ ml/min}$ i $100\text{ ml}$'
+        why: 'Regularny trening wytrzymałościowy powiększa i wzmacnia mięsień sercowy, więc jeden skurcz tłoczy większą porcję krwi. Tę samą ilość krwi na minutę serce przepompuje mniejszą liczbą skurczów.'
+    final: '\text{tętno}_2 = \frac{5\,000\text{ ml/min}}{100\text{ ml}} = 50\text{ uderzeń/min}'
 result: 'Do przepompowania tych samych $5\,000\text{ ml/min}$ wytrenowanemu sercu wystarcza zaledwie **$50\text{ uderzeń/min}$** zamiast ok. **$71\text{ uderzeń/min}$**! Silniejsze serce mniej się męczy w spoczynku i ma potężną rezerwę podczas biegu.'
 ```
 
@@ -253,25 +256,26 @@ pairs:
 title: 'Zadanie 1: Ile litrów krwi pompuje serce w spoczynku i w biegu?'
 prompt: 'W spoczynku serce dorosłego człowieka bije z częstością $65\text{ uderzeń/min}$ i wyrzuca $75\text{ ml}$ krwi na jeden skurcz. Podczas szybkiego biegu tętno wzrasta do $160\text{ uderzeń/min}$, a objętość wyrzutowa do $110\text{ ml}$. Oblicz pojemność minutową serca (w litrach na minutę) w obu stanach oraz sprawdź, ile razy wzrósł przepływ krwi podczas biegu.'
 hint: 'Skorzystaj ze wzoru $Q = \text{tętno} \cdot \text{objętość wyrzutowa}$, a potem zamień mililitry na litry ($1\,000\text{ ml} = 1\text{ l}$).'
-steps:
-  - label: 'Krok 1 – Pojemność minutowa w spoczynku'
-    text: 'Podstawiamy dane spoczynkowe ($65\text{ min}^{-1}$ i $75\text{ ml}$) do wzoru $Q = \text{tętno} \cdot \text{objętość wyrzutowa}$:'
-    eq: 'Q_1 = 65\text{ min}^{-1} \cdot 75\text{ ml} = 4\,875\text{ ml/min}'
-    op: 'Zamieniamy mililitry na litry (dzielimy przez $1\,000$)'
-    why: 'W poleceniu pytamy o pojemność minutową w litrach na minutę, a $1\text{ l} = 1\,000\text{ ml}$.'
-  - eq: 'Q_1 = 4{,}875\text{ l/min}'
-    note: 'W zaokrągleniu to ok. $4{,}9\text{ l/min}$.'
-    op: 'Obliczamy pojemność minutową podczas biegu ($160\text{ min}^{-1}$ i $110\text{ ml}$)'
-    why: 'W trakcie wysiłku wzrastają jednocześnie częstość skurczów serca oraz objętość wyrzutowa pojedynczego skurczu.'
-  - label: 'Krok 2 – Pojemność minutowa podczas biegu'
-    eq: 'Q_2 = 160\text{ min}^{-1} \cdot 110\text{ ml} = 17\,600\text{ ml/min}'
-    op: 'Zamieniamy wynik na litry na minutę'
-    why: 'Dzielimy przez $1\,000$, aby obie wartości ($Q_1$ i $Q_2$) były wyrażone w tej samej jednostce ($\text{l/min}$).'
-  - eq: 'Q_2 = 17{,}6\text{ l/min}'
-    op: 'Obliczamy iloraz $\frac{Q_2}{Q_1}$'
-    why: 'Podzielenie przepływu podczas biegu przez przepływ spoczynkowy pokazuje dokładnie, ile razy wzrosła ilość pompowanej krwi.'
-  - label: 'Krok 3 – Krotność wzrostu przepływu krwi'
-    eq: '\frac{Q_2}{Q_1} = \frac{17{,}6\text{ l/min}}{4{,}875\text{ l/min}} \approx 3{,}61'
+idea: 'Pojemność minutowa to ilość krwi, którą serce przepompuje w minutę: liczba skurczów na minutę razy porcja krwi z jednego skurczu, $Q = \text{tętno} \cdot \text{objętość wyrzutowa}$.'
+parts:
+  - label: 'a) w spoczynku'
+    steps:
+      - eq: 'Q_1 = 65\text{ min}^{-1} \cdot 75\text{ ml} = 4\,875\text{ ml/min}'
+        op: 'Zamieniamy na litry: dzielimy przez $1\,000$'
+        why: 'Pytanie dotyczy litrów na minutę, a $1\text{ l} = 1\,000\text{ ml}$ – litrów jest tysiąc razy mniej niż mililitrów.'
+    final: 'Q_1 = 4{,}875\text{ l/min} \approx 4{,}9\text{ l/min}'
+  - label: 'b) podczas biegu'
+    steps:
+      - eq: 'Q_2 = 160\text{ min}^{-1} \cdot 110\text{ ml} = 17\,600\text{ ml/min}'
+        op: 'Zamieniamy na litry: dzielimy przez $1\,000$'
+        why: 'Podczas wysiłku rosną jednocześnie oba czynniki: serce bije szybciej i każdy skurcz wyrzuca więcej krwi.'
+    final: 'Q_2 = 17{,}6\text{ l/min}'
+  - label: 'c) ile razy wzrósł przepływ'
+    steps:
+      - eq: '\frac{Q_2}{Q_1} = \frac{17{,}6\text{ l/min}}{4{,}875\text{ l/min}}'
+        op: 'Dzielimy – jednostki się skracają'
+        why: 'Iloraz dwóch wielkości w tych samych jednostkach to sama liczba: krotność. Wzrost bierze się z obu czynników naraz – tętno wzrosło ok. $2{,}5$ raza ($160 : 65$), a objętość wyrzutowa ok. $1{,}5$ raza ($110 : 75$).'
+    final: '\frac{Q_2}{Q_1} \approx 3{,}61'
 result: 'Pojemność minutowa wzrosła z **$4{,}875\text{ l/min}$** (ok. $4{,}9\text{ l/min}$) do **$17{,}6\text{ l/min}$**, czyli około **$3{,}61$ razy**. Dzięki jednoczesnemu wzrostowi tętna i objętości wyrzutowej serce potrafi zwiększyć dostawę tlenu i paliwa do pracujących mięśni ponad trzy i pół raza!'
 ```
 

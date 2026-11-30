@@ -89,27 +89,34 @@ Zanim zapiszemy ogólne wzory, przetestuj trzy proste na konkretnych liczbach. W
 Wyprowadźmy oba warunki w pełnej ogólności.
 
 ```derivation
-title: Wyprowadzenie warunków równoległości i prostopadłości w postaci ogólnej
+title: Warunki równoległości i prostopadłości w postaci ogólnej
 intro: 'Rozważamy dwie proste $k_1: A_1 x + B_1 y + C_1 = 0$ oraz $k_2: A_2 x + B_2 y + C_2 = 0$. Najpierw przyjmujemy $B_1 \neq 0$ oraz $B_2 \neq 0$, aby móc skorzystać ze współczynników kierunkowych $a_1 = -\frac{A_1}{B_1}$ oraz $a_2 = -\frac{A_2}{B_2}$.'
-steps:
-  - label: Krok 1 – Warunek równoległości w postaci kierunkowej
-    text: 'Dwie proste nierównoległe do osi $OY$ są równoległe dokładnie wtedy, gdy ich współczynniki kierunkowe są równe.'
-    eq: '-\frac{A_1}{B_1} = -\frac{A_2}{B_2}'
-    op: 'Mnożymy obie strony równości przez $-B_1 B_2$ i przenosimy wszystko na lewą stronę'
-    why: 'Z założenia $B_1 \neq 0$ oraz $B_2 \neq 0$, więc mnożenie przez $-B_1 B_2$ jest równoważne i usuwa ułamki.'
-  - label: Krok 2 – Warunek równoległości w postaci ogólnej
-    eq: 'A_1 B_2 - A_2 B_1 = 0'
-    note: 'Sprawdzenie dla prostych pionowych ($B_1 = 0$): wtedy $A_1 \neq 0$, więc $A_1 B_2 = 0$ daje dokładnie $B_2 = 0$, czyli druga prosta też jest pionowa (równoległa do pierwszej)!'
-    op: 'Zapisujemy teraz warunek prostopadłości $a_1 \cdot a_2 = -1$ dla prostych ukośnych'
-    why: 'Przekształcimy znany warunek iloczynu współczynników kierunkowych do postaci bez dzielenia przez $B_1$ i $B_2$.'
-  - label: Krok 3 – Warunek prostopadłości w postaci kierunkowej
-    eq: '\left(-\frac{A_1}{B_1}\right) \cdot \left(-\frac{A_2}{B_2}\right) = -1'
-    op: 'Mnożymy ułamki po lewej stronie (dwa minusy dają plus), mnożymy obie strony przez $B_1 B_2$ i przenosimy wyraz $-B_1 B_2$ na lewą stronę'
-    why: 'Po usunięciu mianownika $B_1 B_2 \neq 0$ otrzymujemy równość $A_1 A_2 = -B_1 B_2$, a po przeniesieniu wyrazu $-B_1 B_2$ na lewą stronę dostajemy warunek bez ułamków.'
-  - label: Krok 4 – Warunek prostopadłości w postaci ogólnej
-    eq: 'A_1 A_2 + B_1 B_2 = 0'
-    note: 'Sprawdzenie dla prostej pionowej ($B_1 = 0, A_1 \neq 0$): równanie $A_1 A_2 + 0 \cdot B_2 = 0$ daje $A_2 = 0$, czyli drugą prostą poziomą – dokładnie prostopadłą do pionowej!'
-result: 'Dla dowolnych dwóch prostych na płaszczyźnie (łącznie z pionowymi i poziomymi): proste są równoległe dokładnie wtedy, gdy $A_1 B_2 - A_2 B_1 = 0$, oraz prostopadłe dokładnie wtedy, gdy $A_1 A_2 + B_1 B_2 = 0$.'
+idea: 'Z postaci ogólnej przy $B \neq 0$ wyznaczamy $y = -\frac{A}{B}x - \frac{C}{B}$, więc współczynnik kierunkowy to $a = -\frac{A}{B}$. Znane warunki dla współczynników kierunkowych (równe – proste równoległe, iloczyn $-1$ – prostopadłe) przepisujemy na $A$ i $B$, mnożąc tak, żeby zniknęły ułamki. Warunek bez ułamków nie wymaga już $B \neq 0$ – na końcu sprawdzamy, że działa też dla prostych pionowych.'
+parts:
+  - label: 'Równoległość'
+    task: 'a_1 = a_2'
+    steps:
+      - text: 'Proste nierównoległe do osi $OY$ są równoległe dokładnie wtedy, gdy mają równe współczynniki kierunkowe:'
+        eq: '-\frac{A_1}{B_1} = -\frac{A_2}{B_2}'
+        op: 'Mnożymy obie strony przez $-B_1 B_2$'
+        why: 'Z założenia $B_1 \neq 0$ i $B_2 \neq 0$, więc $-B_1 B_2 \neq 0$ – mnożenie obu stron przez liczbę różną od zera daje równość równoważną. Po lewej skraca się $B_1$, po prawej $B_2$, a minusy dają plus.'
+      - eq: 'A_1 B_2 = A_2 B_1'
+        op: 'Odejmujemy $A_2 B_1$ od obu stron'
+    final: 'A_1 B_2 - A_2 B_1 = 0'
+  - label: 'Prostopadłość'
+    task: 'a_1 \cdot a_2 = -1'
+    steps:
+      - text: 'Proste ukośne są prostopadłe dokładnie wtedy, gdy iloczyn ich współczynników kierunkowych wynosi $-1$:'
+        eq: '\left(-\frac{A_1}{B_1}\right) \cdot \left(-\frac{A_2}{B_2}\right) = -1'
+        op: 'Mnożymy ułamki'
+        why: 'Minus razy minus daje plus. Ułamki mnożymy, mnożąc licznik przez licznik i mianownik przez mianownik.'
+      - eq: '\frac{A_1 A_2}{B_1 B_2} = -1'
+        op: 'Mnożymy obie strony przez $B_1 B_2$'
+        why: '$B_1 B_2 \neq 0$, więc mnożenie daje równość równoważną i usuwa mianownik.'
+      - eq: 'A_1 A_2 = -B_1 B_2'
+        op: 'Dodajemy $B_1 B_2$ do obu stron'
+    final: 'A_1 A_2 + B_1 B_2 = 0'
+result: 'Oba warunki działają dla dowolnych prostych, także pionowych i poziomych. Dla prostej pionowej ($B_1 = 0$, więc $A_1 \neq 0$) warunek $A_1 B_2 - A_2 B_1 = 0$ daje $A_1 B_2 = 0$, czyli $B_2 = 0$ – druga prosta też jest pionowa. Warunek $A_1 A_2 + 0 \cdot B_2 = 0$ daje $A_2 = 0$ – druga prosta jest pozioma, czyli prostopadła do pionowej.'
 ```
 
 ```callout
@@ -185,30 +192,32 @@ parts:
 Przetestuj ten błyskawiczny przepis na konkretnym przykładzie.
 
 ```derivation
-title: 'Przykład 1: Prosta równoległa i prosta prostopadła przez zadany punkt'
+title: 'Przykład 1: Prosta równoległa i prostopadła przez punkt'
 intro: 'Dana jest prosta $k: 3x - 4y + 7 = 0$ oraz punkt $P = (2;\; -1)$. Wyznacz równanie ogólne prostej $l$ równoległej do $k$ oraz prostej $m$ prostopadłej do $k$, jeśli obie przechodzą przez punkt $P$.'
-steps:
-  - label: Krok 1 – Szablon prostej równoległej l
-    text: 'Przepisujemy współczynniki $A = 3$ oraz $B = -4$ bez zmian i wprowadzamy nieznany wyraz wolny $C_1$.'
-    eq: 'l:\quad 3x - 4y + C_1 = 0'
-    op: 'Podstawiamy współrzędne punktu $P = (2;\; -1)$ w miejsce $x$ oraz $y$'
-    why: 'Punkt $P$ należy do prostej $l$ wtedy i tylko wtedy, gdy jego współrzędne spełniają równanie tej prostej.'
-  - label: Krok 2 – Wyznaczenie wyrazu wolnego prostej l
-    eq: '3 \cdot 2 - 4 \cdot (-1) + C_1 = 0'
-    op: 'Obliczamy sumę $6 + 4$ i przenosimy wynik na prawą stronę'
-    why: 'Otrzymujemy $10 + C_1 = 0$, skąd natychmiast wyznaczamy $C_1 = -10$.'
-  - label: Krok 3 – Gotowe równanie prostej równoległej l
-    eq: 'l:\quad 3x - 4y - 10 = 0'
-    op: 'Budujemy szablon prostej prostopadłej $m$: zamieniamy miejscami współczynniki $(3, -4)$ i zmieniamy znak przy $-4$, otrzymując $(4, 3)$'
-    why: 'Iloczyn $3 \cdot 4$ wynosi $12$, a iloczyn $(-4) \cdot 3$ wynosi $-12$, więc warunek prostopadłości $A_1 A_2 + B_1 B_2 = 0$ jest spełniony dla każdej prostej postaci $4x + 3y + C_2 = 0$.'
-  - label: Krok 4 – Szablon prostej prostopadłej m i podstawienie punktu P
-    eq: '4 \cdot 2 + 3 \cdot (-1) + C_2 = 0'
-    op: 'Obliczamy różnicę $8 - 3$ i przenosimy ją na prawą stronę'
-    why: 'Równanie $5 + C_2 = 0$ daje jedyną wartość $C_2 = -5$.'
-  - label: Krok 5 – Gotowe równanie prostej prostopadłej m
-    eq: 'm:\quad 4x + 3y - 5 = 0'
-    note: 'Sprawdzenie dla punktu $P = (2;\; -1)$: w prostej $l$ dostajemy $6 + 4 - 10 = 0$, a w prostej $m$ dostajemy $8 - 3 - 5 = 0$.'
-result: 'Szukana prosta równoległa ma równanie $l: 3x - 4y - 10 = 0$, a prosta prostopadła ma równanie $m: 4x + 3y - 5 = 0$.'
+idea: 'W postaci ogólnej para $(A, B)$ wyznacza kierunek prostej, a wyraz wolny $C$ tylko ją przesuwa. Prosta równoległa ma te same $A$ i $B$, prostopadła – takie, że $A_1 A_2 + B_1 B_2 = 0$. Brakujący wyraz wolny wyznaczamy z tego, że punkt $P$ leży na prostej.'
+parts:
+  - label: 'Prosta równoległa $l$'
+    task: '3x - 4y + C_1 = 0'
+    steps:
+      - eq: '3 \cdot 2 - 4 \cdot (-1) + C_1 = 0'
+        op: 'Liczymy $6 + 4 = 10$'
+        why: 'Podstawiliśmy $P = (2;\; -1)$. Punkt leży na prostej wtedy i tylko wtedy, gdy jego współrzędne spełniają jej równanie – stąd równanie z jedną niewiadomą $C_1$.'
+      - eq: '10 + C_1 = 0'
+        op: 'Odejmujemy $10$ od obu stron'
+      - eq: 'C_1 = -10'
+    final: '3x - 4y - 10 = 0'
+  - label: 'Prosta prostopadła $m$'
+    task: '4x + 3y + C_2 = 0'
+    idea: 'Z pary $(3, -4)$ robimy $(4, 3)$: zamieniamy liczby miejscami i zmieniamy znak przy $-4$. Wtedy $A_1 A_2 + B_1 B_2 = 3 \cdot 4 + (-4) \cdot 3 = 12 - 12 = 0$, więc każda prosta $4x + 3y + C_2 = 0$ jest prostopadła do $k$.'
+    steps:
+      - eq: '4 \cdot 2 + 3 \cdot (-1) + C_2 = 0'
+        op: 'Liczymy $8 - 3 = 5$'
+        why: 'Znowu podstawiamy współrzędne $P$ – punkt ma leżeć na prostej $m$.'
+      - eq: '5 + C_2 = 0'
+        op: 'Odejmujemy $5$ od obu stron'
+      - eq: 'C_2 = -5'
+    final: '4x + 3y - 5 = 0'
+result: 'Sprawdzenie dla $P = (2;\; -1)$: w prostej $l$ mamy $6 + 4 - 10 = 0$, a w prostej $m$ mamy $8 - 3 - 5 = 0$ – punkt leży na obu prostych.'
 ```
 
 ```match
@@ -276,35 +285,46 @@ parts:
 Bez osobnego wzoru wyznaczenie odległości punktu $P$ od prostej $k$ wymagałoby trzech żmudnych etapów: wyznaczenia równania prostej prostopadłej przechodzącej przez $P$, rozwiązania układu dwóch równań w celu znalezienia punktu $P'$, a wreszcie obliczenia długości odcinka $\lvert PP' \rvert$. Zobacz, jak elegancko możemy skrócić te trzy etapy do jednego wzoru, wykorzystując zwykły trójkąt prostokątny o przyprostokątnych równoległych do osi układu współrzędnych!
 
 ```derivation
-title: Wyprowadzenie wzoru na odległość punktu od prostej (metoda pola trójkąta)
+title: Wzór na odległość punktu od prostej (metoda pola trójkąta)
 intro: 'Dany jest punkt $P = (x_0;\; y_0)$ nieleżący na prostej ukośnej $k: Ax + By + C = 0$ (zakładamy najpierw $A \neq 0$ oraz $B \neq 0$). Przez punkt $P$ prowadzimy prostą poziomą $y = y_0$ przecinającą $k$ w punkcie $M = (x_M;\; y_0)$ oraz prostą pionową $x = x_0$ przecinającą $k$ w punkcie $N = (x_0;\; y_N)$. Trójkąt $\triangle PMN$ jest prostokątny przy wierzchołku $P$, a szukana odległość $d = d(P, k)$ jest wysokością tego trójkąta opuszczoną na przeciwprostokątną $MN$.'
+task: 'd(P, k) = \frac{\lvert A x_0 + B y_0 + C \rvert}{\sqrt{A^2 + B^2}}'
+idea: 'Odległość punktu od prostej to długość najkrótszego odcinka – prostopadłego do prostej. Zamiast szukać spodka tej prostopadłej, budujemy trójkąt prostokątny $PMN$ z odcinka poziomego i pionowego: szukane $d$ jest jego wysokością opuszczoną na przeciwprostokątną. Pole tego trójkąta liczymy na dwa sposoby i z równości wyznaczamy $d$.'
 steps:
-  - label: Krok 1 – Wyznaczenie długości przyprostokątnej poziomej PM
-    text: 'Punkt $M = (x_M;\; y_0)$ leży na prostej $k$, więc $A x_M + B y_0 + C = 0$, skąd $x_M = -\frac{B y_0 + C}{A}$. Podstawiamy tę wartość do długości $\lvert PM \rvert = \lvert x_0 - x_M \rvert$ i sprowadzamy wyrażenie $x_0 + \frac{B y_0 + C}{A}$ do wspólnego mianownika $A$.'
-    eq: '\lvert PM \rvert = \frac{\lvert A x_0 + B y_0 + C \rvert}{\lvert A \rvert}'
-    op: 'Analogicznie wyznaczamy długość przyprostokątnej pionowej $\lvert PN \rvert = \lvert y_0 - y_N \rvert$'
-    why: 'Punkt $N = (x_0;\; y_N)$ leży na prostej $k$, więc $A x_0 + B y_N + C = 0$, czyli $y_N = -\frac{A x_0 + C}{B}$. Po sprowadzeniu do wspólnego mianownika $B$ w liczniku pojawia się dokładnie ta sama liczba $L = \lvert A x_0 + B y_0 + C \rvert$!'
-  - label: Krok 2 – Długość przyprostokątnej pionowej PN
-    text: 'Ponieważ punkt $P$ nie leży na prostej $k$, liczba $L = \lvert A x_0 + B y_0 + C \rvert$ jest ściśle dodatnia ($L > 0$, więc w dalszych krokach możemy przez nią dzielić). Wtedy $\lvert PM \rvert = \frac{L}{\lvert A \rvert}$, a druga przyprostokątna ma długość:'
+  - label: 'Przyprostokątna pozioma'
+    text: 'Punkt $M = (x_M;\; y_0)$ leży na prostej $k$, więc $A x_M + B y_0 + C = 0$, skąd:'
+    eq: 'x_M = -\frac{B y_0 + C}{A}'
+    op: 'Liczymy $\lvert PM \rvert = \lvert x_0 - x_M \rvert$ i sprowadzamy do mianownika $A$'
+    why: 'Odcinek poziomy ma długość równą różnicy pierwszych współrzędnych – w wartości bezwzględnej, bo długość nie jest ujemna. $x_0 + \frac{B y_0 + C}{A} = \frac{A x_0 + B y_0 + C}{A}$, a wartość bezwzględna ilorazu to iloraz wartości bezwzględnych.'
+  - eq: '\lvert PM \rvert = \frac{\lvert A x_0 + B y_0 + C \rvert}{\lvert A \rvert} = \frac{L}{\lvert A \rvert}'
+    op: 'Tak samo liczymy $\lvert PN \rvert = \lvert y_0 - y_N \rvert$'
+    why: 'Punkt $N = (x_0;\; y_N)$ leży na $k$, więc $y_N = -\frac{A x_0 + C}{B}$. Po sprowadzeniu do mianownika $B$ w liczniku wychodzi ta sama liczba $L = \lvert A x_0 + B y_0 + C \rvert$. Punkt $P$ nie leży na $k$, więc $L > 0$ – później wolno przez nią dzielić.'
+  - label: 'Przyprostokątna pionowa'
     eq: '\lvert PN \rvert = \frac{L}{\lvert B \rvert}'
-    op: 'Obliczamy długość przeciwprostokątnej $\lvert MN \rvert$ z twierdzenia Pitagorasa dla trójkąta $\triangle PMN$'
-    why: 'Aby wyznaczyć wysokość $d$ opuszczoną na przeciwprostokątną $MN$, musimy znać długości obu przyprostokątnych oraz samej przeciwprostokątnej.'
-  - label: Krok 3 – Długość przeciwprostokątnej MN
+    op: 'Przeciwprostokątną liczymy z twierdzenia Pitagorasa'
+    why: 'Odcinek poziomy $PM$ i pionowy $PN$ tworzą kąt prosty, więc $\lvert MN \rvert^2 = \lvert PM \rvert^2 + \lvert PN \rvert^2$.'
+  - label: 'Przeciwprostokątna'
     eq: '\lvert MN \rvert = \sqrt{\frac{L^2}{A^2} + \frac{L^2}{B^2}}'
-    op: 'Sprowadzamy ułamki pod pierwiastkiem do wspólnego mianownika $A^2 B^2$ i wyłączamy dodatni czynnik $\frac{L}{\lvert A \rvert \cdot \lvert B \rvert}$ przed pierwiastek'
-    why: 'Wyrażenie $L^2$ występuje w obu składnikach, a pierwiastki $\sqrt{L^2} = L$ oraz $\sqrt{A^2 B^2} = \lvert A \rvert \cdot \lvert B \rvert$ upraszczają zapis.'
-  - label: Krok 4 – Uproszczona postać przeciwprostokątnej
-    eq: '\lvert MN \rvert = \frac{L \sqrt{A^2 + B^2}}{\lvert A \rvert \cdot \lvert B \rvert}'
-    op: 'Porównujemy dwa sposoby obliczenia podwojonego pola trójkąta prostokątnego $\triangle PMN$: $\lvert MN \rvert \cdot d = \lvert PM \rvert \cdot \lvert PN \rvert$'
-    why: 'Pole trójkąta prostokątnego można policzyć jako połowę iloczynu przyprostokątnych albo jako połowę iloczynu przeciwprostokątnej i opuszczonej na nią wysokości $d$.'
-  - label: Krok 5 – Wyznaczenie wysokości d ze wzoru na pole
-    eq: 'd = \frac{\frac{L}{\lvert A \rvert} \cdot \frac{L}{\lvert B \rvert}}{\frac{L \sqrt{A^2 + B^2}}{\lvert A \rvert \cdot \lvert B \rvert}}'
-    op: 'Skracamy wspólne dodatnie czynniki $L$ oraz $\frac{1}{\lvert A \rvert \cdot \lvert B \rvert}$ w liczniku i mianowniku, a potem wracamy do zapisu $L = \lvert A x_0 + B y_0 + C \rvert$'
-    why: 'Zarówno $\lvert A \rvert \cdot \lvert B \rvert$, jak i jedno $L$ skracają się całkowicie, pozostawiając niezwykle zwięzły wzór końcowy.'
-  - label: Krok 6 – Gotowy wzór na odległość punktu od prostej
-    eq: 'd(P, k) = \frac{\lvert A x_0 + B y_0 + C \rvert}{\sqrt{A^2 + B^2}}'
-    note: 'Gdy $P \in k$, licznik daje $0$, więc $d = 0$. Dla prostej pionowej ($B = 0$) wzór redukuje się do $\lvert x_0 - (-\frac{C}{A}) \rvert$, a dla poziomej ($A = 0$) do $\lvert y_0 - (-\frac{C}{B}) \rvert$ – wzór działa więc w absolutnie każdym przypadku!'
-result: 'Odległość dowolnego punktu $P = (x_0;\; y_0)$ od dowolnej prostej $k: Ax + By + C = 0$ wyraża się wzorem $d(P, k) = \frac{\lvert A x_0 + B y_0 + C \rvert}{\sqrt{A^2 + B^2}}$.'
+    op: 'Sprowadzamy ułamki do wspólnego mianownika $A^2 B^2$'
+    why: '$\frac{L^2}{A^2} = \frac{L^2 B^2}{A^2 B^2}$ i $\frac{L^2}{B^2} = \frac{L^2 A^2}{A^2 B^2}$; w sumie liczników wyłączamy wspólne $L^2$.'
+  - eq: '\lvert MN \rvert = \sqrt{\frac{L^2 (A^2 + B^2)}{A^2 B^2}}'
+    op: 'Wyciągamy spod pierwiastka $\sqrt{L^2} = L$ i $\sqrt{A^2 B^2} = \lvert A \rvert \cdot \lvert B \rvert$'
+    why: 'Pierwiastek z iloczynu i ilorazu liczymy czynnik po czynniku. Pierwiastek z kwadratu to wartość bezwzględna ($\sqrt{A^2} = \lvert A \rvert$), bo pierwiastek nie bywa ujemny; a $L > 0$, więc $\sqrt{L^2} = L$.'
+  - eq: '\lvert MN \rvert = \frac{L \sqrt{A^2 + B^2}}{\lvert A \rvert \cdot \lvert B \rvert}'
+    op: 'Pole trójkąta $PMN$ zapisujemy na dwa sposoby'
+    why: 'Pole trójkąta prostokątnego to połowa iloczynu przyprostokątnych – albo połowa iloczynu przeciwprostokątnej i wysokości $d$ opuszczonej na nią. To samo pole, więc po pomnożeniu przez $2$ iloczyny są równe.'
+  - label: 'Pole na dwa sposoby'
+    eq: '\lvert MN \rvert \cdot d = \lvert PM \rvert \cdot \lvert PN \rvert'
+    op: 'Dzielimy obie strony przez $\lvert MN \rvert$'
+    why: '$\lvert MN \rvert > 0$ (to długość odcinka), więc dzielić wolno.'
+  - eq: 'd = \frac{\lvert PM \rvert \cdot \lvert PN \rvert}{\lvert MN \rvert}'
+    op: 'Podstawiamy obliczone długości'
+  - eq: 'd = \frac{\frac{L}{\lvert A \rvert} \cdot \frac{L}{\lvert B \rvert}}{\frac{L \sqrt{A^2 + B^2}}{\lvert A \rvert \cdot \lvert B \rvert}}'
+    op: 'Skracamy $\lvert A \rvert \cdot \lvert B \rvert$ i jedno $L$'
+    why: 'Licznik to $\frac{L^2}{\lvert A \rvert \cdot \lvert B \rvert}$ – ma ten sam mianownik co ułamek pod kreską. Dzieląc ułamki o równych mianownikach, dzielimy same liczniki: $\frac{L^2}{L\sqrt{A^2 + B^2}}$. Jedno $L$ skracamy, bo $L > 0$.'
+  - eq: 'd = \frac{L}{\sqrt{A^2 + B^2}}'
+    op: 'Wracamy do zapisu $L = \lvert A x_0 + B y_0 + C \rvert$'
+final: 'd(P, k) = \frac{\lvert A x_0 + B y_0 + C \rvert}{\sqrt{A^2 + B^2}}'
+result: 'Gdy $P \in k$, licznik daje $0$, więc $d = 0$. Dla prostej pionowej ($B = 0$) wzór daje $\lvert x_0 - (-\frac{C}{A}) \rvert$, a dla poziomej ($A = 0$) – $\lvert y_0 - (-\frac{C}{B}) \rvert$. Wzór działa więc w każdym przypadku.'
 ```
 
 ```callout
@@ -347,89 +367,140 @@ text: |
 title: Zadanie 1 – Wysokość i pole trójkąta w układzie współrzędnych
 prompt: 'Dane są wierzchołki trójkąta: $A = (-1;\; 2)$, $B = (3;\; 5)$ oraz $C = (5;\; 0)$. Wyznacz równanie ogólne prostej $AB$, oblicz długość wysokości trójkąta $\triangle ABC$ opuszczonej z wierzchołka $C$, a następnie oblicz pole tego trójkąta.'
 hint: 'Najpierw znajdź współczynnik kierunkowy prostej $AB$ i przekształć jej równanie do postaci $Ax + By + C = 0$ bez ułamków. Wysokość $h_C$ to dokładnie odległość punktu $C$ od prostej $AB$.'
-steps:
-  - label: Krok 1 – Wyznaczenie równania ogólnego prostej AB
-    text: 'Obliczamy współczynnik kierunkowy prostej przechodzącej przez $A = (-1;\; 2)$ oraz $B = (3;\; 5)$: iloraz $\frac{5 - 2}{3 - (-1)}$ daje $a = \frac{3}{4}$. Zapisujemy równanie prostej przechodzącej przez punkt $A$.'
-    eq: 'y - 2 = \frac{3}{4}(x + 1)'
-    op: 'Mnożymy obie strony przez $4$ i przenosimy wszystkie wyrazy na prawą stronę'
-    why: 'Pozbywamy się ułamka i doprowadzamy równanie do postaci ogólnej $Ax + By + C = 0$, wymaganej przez wzór na odległość.'
-  - label: Krok 2 – Postać ogólna prostej AB
-    eq: '3x - 4y + 11 = 0'
-    note: 'Sprawdzenie: dla $A = (-1;\; 2)$ mamy $-3 - 8 + 11 = 0$, a dla $B = (3;\; 5)$ mamy $9 - 20 + 11 = 0$.'
-    op: 'Obliczamy wysokość $h_C$ jako odległość punktu $C = (5;\; 0)$ od prostej $3x - 4y + 11 = 0$'
-    why: 'Wysokość trójkąta opuszczona z wierzchołka $C$ na prostą $AB$ jest najkrótszym odcinkiem łączącym punkt $C$ z prostą $AB$.'
-  - label: Krok 3 – Obliczenie wysokości h_C
-    eq: 'h_C = \frac{\lvert 3 \cdot 5 - 4 \cdot 0 + 11 \rvert}{\sqrt{3^2 + (-4)^2}}'
-    op: 'Obliczamy wartość w liczniku ($\lvert 26 \rvert = 26$) i pierwiastek w mianowniku ($\sqrt{9 + 16} = 5$)'
-    why: 'Otrzymujemy dokładną długość wysokości opuszczonej na bok $AB$.'
-  - label: Krok 4 – Długość wysokości i długość podstawy AB
-    text: 'Wysokość wynosi $h_C = \frac{26}{5}$. Obliczamy teraz długość podstawy $\lvert AB \rvert$ ze wzoru na odległość dwóch punktów.'
-    eq: '\lvert AB \rvert = \sqrt{\bigl(3 - (-1)\bigr)^2 + (5 - 2)^2}'
-    note: 'Pod pierwiastkiem otrzymujemy $16 + 9$, czyli $\sqrt{25}$, skąd $\lvert AB \rvert = 5$.'
-    op: 'Podstawiamy długość podstawy $\lvert AB \rvert = 5$ oraz wysokość $h_C = \frac{26}{5}$ do wzoru na pole trójkąta'
-    why: 'Czynnik $5$ skróci się od razu z mianownikiem wysokości.'
-  - label: Krok 5 – Obliczenie pola trójkąta
-    eq: 'P_{\triangle ABC} = \frac{1}{2} \cdot 5 \cdot \frac{26}{5}'
-    note: 'Po skróceniu piątek i podzieleniu $26$ przez $2$ otrzymujemy $P_{\triangle ABC} = 13$.'
-result: 'Prosta $AB$ ma równanie ogólne $3x - 4y + 11 = 0$, wysokość opuszczona z wierzchołka $C$ wynosi $h_C = \frac{26}{5}$ (czyli $5{,}2$), a pole trójkąta $\triangle ABC$ wynosi $13$.'
+idea: 'Wysokość z wierzchołka $C$ to najkrótszy odcinek od $C$ do prostej $AB$ – prostopadły do niej – czyli odległość punktu $C$ od prostej $AB$. Do wzoru na tę odległość potrzebujemy równania $AB$ w postaci ogólnej. Pole to połowa iloczynu podstawy $\lvert AB \rvert$ i tej wysokości.'
+parts:
+  - label: 'Prosta $AB$'
+    task: 'y - y_A = a(x - x_A)'
+    steps:
+      - eq: 'a = \frac{5 - 2}{3 - (-1)} = \frac{3}{4}'
+        op: 'Zapisujemy prostą o tym nachyleniu przez punkt $A = (-1;\; 2)$'
+        why: 'Współczynnik kierunkowy mówi, o ile rośnie $y$, gdy $x$ rośnie o $1$. Od $A$ do $B$ wartość $y$ wzrasta o $3$, a $x$ o $4$.'
+      - eq: 'y - 2 = \frac{3}{4}(x + 1)'
+        op: 'Mnożymy obie strony przez $4$'
+        why: 'Pozbywamy się ułamka; mnożenie obu stron przez $4 \neq 0$ zachowuje równość.'
+      - eq: '4y - 8 = 3x + 3'
+        op: 'Przenosimy $4y - 8$ na prawą stronę'
+        why: 'Odejmujemy $4y$ i dodajemy $8$ po obu stronach, żeby po lewej zostało $0$ – wzór na odległość wymaga postaci $Ax + By + C = 0$. Po prawej: $3 + 8 = 11$.'
+    final: '3x - 4y + 11 = 0'
+  - label: 'Wysokość $h_C$'
+    task: 'h_C = \frac{\lvert 3 x_C - 4 y_C + 11 \rvert}{\sqrt{3^2 + (-4)^2}}'
+    steps:
+      - eq: 'h_C = \frac{\lvert 3 \cdot 5 - 4 \cdot 0 + 11 \rvert}{\sqrt{3^2 + (-4)^2}}'
+        op: 'Licznik: $\lvert 15 + 11 \rvert = 26$; mianownik: $\sqrt{9 + 16} = \sqrt{25} = 5$'
+        why: 'Podstawiliśmy $C = (5;\; 0)$ do wzoru na odległość punktu od prostej. Wartość bezwzględna pilnuje, żeby odległość nie wyszła ujemna.'
+    final: 'h_C = \frac{26}{5} = 5{,}2'
+  - label: 'Pole trójkąta'
+    task: 'P = \frac{1}{2} \cdot \lvert AB \rvert \cdot h_C'
+    steps:
+      - eq: '\lvert AB \rvert = \sqrt{\bigl(3 - (-1)\bigr)^2 + (5 - 2)^2} = \sqrt{16 + 9} = \sqrt{25} = 5'
+        op: 'Podstawiamy podstawę i wysokość do wzoru na pole'
+        why: 'Długość odcinka to twierdzenie Pitagorasa: różnice współrzędnych są przyprostokątnymi. Wysokość $h_C$ jest opuszczona właśnie na bok $AB$, więc ten bok jest podstawą.'
+      - eq: 'P_{\triangle ABC} = \frac{1}{2} \cdot 5 \cdot \frac{26}{5}'
+        op: 'Skracamy $5$ i dzielimy $26$ przez $2$'
+    final: 'P_{\triangle ABC} = 13'
+result: 'Sprawdzenie równania prostej $AB$: dla $A = (-1;\; 2)$ mamy $-3 - 8 + 11 = 0$, a dla $B = (3;\; 5)$ mamy $9 - 20 + 11 = 0$.'
 ```
 
 ```reveal
 title: Zadanie 2 – Wzajemne położenie prostych z parametrem
 prompt: 'Dane są dwie proste o równaniach ogólnych $k: (m - 1)x + 2y - 4 = 0$ oraz $l: 3x + (m + 4)y + 2 = 0$. Wyznacz wszystkie wartości parametru $m$, dla których proste $k$ i $l$ są: a) prostopadłe, b) równoległe (rozstrzygnij w każdym przypadku, czy proste są rozłączne, czy się pokrywają).'
 hint: 'Odczytaj $A_1 = m - 1$, $B_1 = 2$, $A_2 = 3$, $B_2 = m + 4$. W podpunkcie a) rozwiąż $A_1 A_2 + B_1 B_2 = 0$, a w podpunkcie b) rozwiąż $A_1 B_2 - A_2 B_1 = 0$ i podstaw każde znalezione $m$ z powrotem do obu równań.'
-steps:
-  - label: Krok 1 – Kontrola poprawności równań i warunek prostopadłości
-    text: 'W prostej $k$ współczynnik przy $y$ wynosi $2 \neq 0$, a w prostej $l$ współczynnik przy $x$ wynosi $3 \neq 0$, więc dla każdego $m \in \mathbb{R}$ oba równania opisują poprawne proste. Zapisujemy warunek prostopadłości $A_1 A_2 + B_1 B_2 = 0$.'
-    eq: '(m - 1) \cdot 3 + 2 \cdot (m + 4) = 0'
-    op: 'Wymnażamy nawiasy, redukujemy wyrazy podobne i wyznaczamy $m$'
-    why: 'Otrzymujemy równanie liniowe $3m - 3 + 2m + 8 = 0$, czyli $5m + 5 = 0$.'
-  - label: Krok 2 – Rozwiązanie podpunktu a)
-    eq: 'm = -1'
-    note: 'Dla $m = -1$ mamy $k: -2x + 2y - 4 = 0$ (współczynnik kierunkowy $1$) oraz $l: 3x + 3y + 2 = 0$ (współczynnik kierunkowy $-1$): proste są prostopadłe.'
-    op: 'Przechodzimy do podpunktu b) i zapisujemy warunek równoległości $A_1 B_2 - A_2 B_1 = 0$'
-    why: 'Równość $A_1 B_2 - A_2 B_1 = 0$ wyłapuje wszystkie wartości parametru $m$, dla których proste są równoległe (zarówno rozłączne, jak i pokrywające się).'
-  - label: Krok 3 – Warunek równoległości
-    eq: '(m - 1)(m + 4) - 3 \cdot 2 = 0'
-    op: 'Wymnażamy nawiasy i redukujemy wyrazy wolne'
-    why: 'Otrzymujemy równanie kwadratowe $m^2 + 3m - 4 - 6 = 0$, które łatwo rozłożymy na czynniki.'
-  - label: Krok 4 – Rozkład trójmianu kwadratowego
-    eq: '(m + 5)(m - 2) = 0'
-    note: 'Dostajemy dwa rozwiązania: $m = -5$ oraz $m = 2$.'
-    op: 'Podstawiamy kolejno $m = -5$ oraz $m = 2$ do obu równań, aby odróżnić proste pokrywające się od rozłącznych'
-    why: 'Sam warunek $A_1 B_2 - A_2 B_1 = 0$ nie używa wyrazów wolnych $C_1$ i $C_2$, więc dopiero porównanie pełnych równań rozstrzyga o liczbie punktów wspólnych.'
-  - label: Krok 5 – Weryfikacja dla m = -5 oraz m = 2
-    text: 'Dla $m = -5$: prosta $k$ ma równanie $-6x + 2y - 4 = 0$ (po podzieleniu przez $-2$ daje $3x - y + 2 = 0$), a prosta $l$ ma identyczne równanie $3x - y + 2 = 0$ – proste się **pokrywają**. Dla $m = 2$: prosta $k$ ma równanie $x + 2y - 4 = 0$ (po pomnożeniu przez $3$ daje $3x + 6y - 12 = 0$), natomiast prosta $l$ ma równanie $3x + 6y + 2 = 0$ – wyrazy wolne się różnią ($-12 \neq 2$), więc proste są **równoległe i rozłączne**.'
-    eq: '\begin{gathered} m = -5 \text{ (proste się pokrywają)} \\ m = 2 \text{ (proste są równoległe i rozłączne)} \end{gathered}'
-result: 'Proste $k$ i $l$ są prostopadłe dla $m = -1$, pokrywają się dla $m = -5$, a są równoległe i rozłączne dla $m = 2$.'
+idea: 'Odczytujemy $A_1 = m - 1$, $B_1 = 2$, $A_2 = 3$, $B_2 = m + 4$ i wstawiamy do warunków: prostopadłość $A_1 A_2 + B_1 B_2 = 0$, równoległość $A_1 B_2 - A_2 B_1 = 0$. Oba równania opisują proste dla każdego $m$, bo $B_1 = 2 \neq 0$ i $A_2 = 3 \neq 0$. Warunek równoległości nie patrzy na wyrazy wolne – czy proste się pokrywają, rozstrzygamy, porównując całe równania.'
+parts:
+  - label: 'a) prostopadłe'
+    task: 'A_1 A_2 + B_1 B_2 = 0'
+    steps:
+      - eq: '(m - 1) \cdot 3 + 2 \cdot (m + 4) = 0'
+        op: 'Wymnażamy nawiasy'
+        why: 'Rozdzielność mnożenia: każdy składnik nawiasu mnożymy przez czynnik stojący przy nawiasie.'
+      - eq: '3m - 3 + 2m + 8 = 0'
+        op: 'Redukujemy wyrazy podobne'
+      - eq: '5m + 5 = 0'
+        op: 'Odejmujemy $5$ od obu stron'
+      - eq: '5m = -5'
+        op: 'Dzielimy obie strony przez $5$'
+    final: 'm = -1'
+  - label: 'b) równoległe'
+    task: 'A_1 B_2 - A_2 B_1 = 0'
+    steps:
+      - eq: '(m - 1)(m + 4) - 3 \cdot 2 = 0'
+        op: 'Wymnażamy nawiasy'
+        why: 'Każdy wyraz pierwszego nawiasu mnożymy przez każdy wyraz drugiego: $m^2 + 4m - m - 4 = m^2 + 3m - 4$.'
+      - eq: 'm^2 + 3m - 4 - 6 = 0'
+        op: 'Redukujemy wyrazy wolne'
+      - eq: 'm^2 + 3m - 10 = 0'
+        op: 'Rozkładamy na czynniki'
+        why: 'Szukamy dwóch liczb o iloczynie $-10$ i sumie $3$ – to $5$ i $-2$. Sprawdzenie: $(m + 5)(m - 2) = m^2 - 2m + 5m - 10$.'
+      - eq: '(m + 5)(m - 2) = 0'
+        op: 'Każdy czynnik przyrównujemy do zera'
+        why: 'Iloczyn jest zerem wtedy i tylko wtedy, gdy któryś czynnik jest zerem.'
+    final: 'm = -5 \qquad \text{lub} \qquad m = 2'
+  - label: 'b) przypadek $m = -5$'
+    task: '-6x + 2y - 4 = 0 \quad \text{i} \quad 3x - y + 2 = 0'
+    steps:
+      - eq: '-6x + 2y - 4 = 0'
+        op: 'Dzielimy równanie prostej $k$ przez $-2$'
+        why: 'Podzielenie całego równania przez liczbę różną od zera daje tę samą prostą – spełniają je te same punkty. Dzielimy przez $-2$, żeby przy $x$ stało $3$, jak w prostej $l$.'
+      - eq: '3x - y + 2 = 0'
+        op: 'Porównujemy z prostą $l$: $3x - y + 2 = 0$'
+        why: 'Równania są identyczne, łącznie z wyrazem wolnym – opisują ten sam zbiór punktów.'
+    final: '\text{proste się pokrywają}'
+  - label: 'b) przypadek $m = 2$'
+    task: 'x + 2y - 4 = 0 \quad \text{i} \quad 3x + 6y + 2 = 0'
+    steps:
+      - eq: 'x + 2y - 4 = 0'
+        op: 'Mnożymy równanie prostej $k$ przez $3$'
+        why: 'Pomnożenie całego równania przez $3 \neq 0$ daje tę samą prostą, a współczynniki przy $x$ i $y$ zrównują się z prostą $l$.'
+      - eq: '3x + 6y - 12 = 0'
+        op: 'Porównujemy z prostą $l$: $3x + 6y + 2 = 0$'
+        why: 'Te same $A$ i $B$, ale różne wyrazy wolne ($-12 \neq 2$). Wspólny punkt musiałby spełniać jednocześnie $3x + 6y = 12$ i $3x + 6y = -2$ – to niemożliwe.'
+    final: '\text{proste równoległe i rozłączne}'
+result: 'Sprawdzenie a): dla $m = -1$ prosta $k: -2x + 2y - 4 = 0$ ma współczynnik kierunkowy $1$, a prosta $l: 3x + 3y + 2 = 0$ – współczynnik $-1$. Iloczyn $1 \cdot (-1) = -1$, więc proste są prostopadłe.'
 ```
 
 ```reveal
-title: Zadanie 3 – Odległość między prostymi równoległymi i szukanie prostej w zadanej odległości
+title: Zadanie 3 – Odległość prostych równoległych i prosta w zadanej odległości
 prompt: 'Dane są dwie proste równoległe $k_1: 5x - 12y + 7 = 0$ oraz $k_2: 10x - 24y - 12 = 0$. Oblicz odległość między prostymi $k_1$ i $k_2$, a następnie wyznacz równania obu prostych równoległych do prostej $k_1$ i oddalonych od niej o $2$.'
 hint: 'Zanim użyjesz wzoru na odległość dwóch prostych równoległych, podziel równanie prostej $k_2$ przez $2$, aby współczynniki przy $x$ i $y$ w obu prostych były identyczne. W drugiej części pamiętaj, że równanie z wartością bezwzględną $\lvert C - 7 \rvert = 26$ daje dwa rozwiązania (po jednej prostej z każdej strony prostej $k_1$).'
-steps:
-  - label: Krok 1 – Wyrównanie współczynników A i B obu prostych
-    text: 'Dzielimy obie strony równania prostej $k_2: 10x - 24y - 12 = 0$ przez $2$, aby uzyskać te same współczynniki $A = 5$ i $B = -12$, co w prostej $k_1$.'
-    eq: 'k_2:\quad 5x - 12y - 6 = 0'
-    op: 'Podstawiamy $A = 5$, $B = -12$, $C_1 = 7$ oraz $C_2 = -6$ do wzoru na odległość dwóch prostych równoległych'
-    why: 'Dopiero po wyrównaniu pary $(A, B)$ różnica wyrazów wolnych $\lvert C_1 - C_2 \rvert$ odpowiada rzeczywistej odległości przeskalowanej przez $\sqrt{A^2 + B^2}$.'
-  - label: Krok 2 – Obliczenie odległości między prostymi
-    eq: 'd(k_1, k_2) = \frac{\lvert 7 - (-6) \rvert}{\sqrt{5^2 + (-12)^2}}'
-    op: 'Obliczamy licznik ($\lvert 13 \rvert = 13$) oraz mianownik ($\sqrt{25 + 144}$, czyli $\sqrt{169}$, co daje $13$)'
-    why: 'Trójka pitagorejska $(5, 12, 13)$ daje natychmiast dokładną wartość całkowitą $d(k_1, k_2) = 1$.'
-  - label: Krok 3 – Ułożenie warunku na proste oddalone od k_1 o 2
-    text: 'Odległość między prostymi $k_1$ i $k_2$ wynosi $1$. Każda prosta $m$ równoległa do $k_1$ ma postać $5x - 12y + C = 0$. Z warunku $d(m, k_1) = 2$ zapisujemy równanie z wartością bezwzględną.'
-    eq: '\frac{\lvert C - 7 \rvert}{13} = 2'
-    op: 'Mnożymy obie strony równania przez $13$'
-    why: 'Izolujemy wyrażenie pod wartością bezwzględną po lewej stronie.'
-  - label: Krok 4 – Rozwiązanie równania z wartością bezwzględną
-    eq: '\lvert C - 7 \rvert = 26'
-    op: 'Rozbijamy równanie na dwa przypadki: $C - 7 = 26$ oraz $C - 7 = -26$'
-    why: 'Na płaszczyźnie istnieją dokładnie dwie proste równoległe do $k_1$ i leżące w odległości $2$ – po jednej z każdej strony prostej $k_1$.'
-  - label: Krok 5 – Wyznaczenie obu wartości C
-    eq: 'C = 33 \qquad \text{lub} \qquad C = -19'
-result: 'Odległość między prostymi $k_1$ i $k_2$ wynosi $1$. Proste równoległe do $k_1$ w odległości $2$ mają równania $5x - 12y + 33 = 0$ oraz $5x - 12y - 19 = 0$.'
+idea: 'Odległość dwóch prostych równoległych to odległość dowolnego punktu jednej z nich od drugiej. Gdy obie proste mają te same $A$ i $B$, wzór na odległość punktu od prostej upraszcza się do $\frac{\lvert C_1 - C_2 \rvert}{\sqrt{A^2 + B^2}}$ – dlatego najpierw trzeba wyrównać $A$ i $B$.'
+parts:
+  - label: 'Odległość prostych $k_1$ i $k_2$'
+    task: 'd(k_1, k_2) = \frac{\lvert C_1 - C_2 \rvert}{\sqrt{A^2 + B^2}}'
+    steps:
+      - eq: '10x - 24y - 12 = 0'
+        op: 'Dzielimy równanie $k_2$ przez $2$'
+        why: 'Podzielenie całego równania przez $2$ nie zmienia prostej, a daje te same współczynniki $A = 5$, $B = -12$ co w $k_1$. Bez tego różnica wyrazów wolnych nic by nie mówiła – wyrazy wolne byłyby „w różnej skali”.'
+      - eq: '5x - 12y - 6 = 0'
+        op: 'Podstawiamy $C_1 = 7$, $C_2 = -6$, $A = 5$, $B = -12$'
+      - eq: 'd(k_1, k_2) = \frac{\lvert 7 - (-6) \rvert}{\sqrt{5^2 + (-12)^2}}'
+        op: 'Licznik: $\lvert 13 \rvert = 13$; mianownik: $\sqrt{25 + 144} = \sqrt{169} = 13$'
+        why: '$(5, 12, 13)$ to trójka pitagorejska: $5^2 + 12^2 = 13^2$.'
+    final: 'd(k_1, k_2) = 1'
+  - label: 'Warunek na prostą w odległości $2$ od $k_1$'
+    task: '5x - 12y + C = 0'
+    steps:
+      - text: 'Każda prosta równoległa do $k_1$ ma te same $A = 5$, $B = -12$ i jakiś wyraz wolny $C$. Jej odległość od $k_1$ ma wynosić $2$:'
+        eq: '\frac{\lvert C - 7 \rvert}{13} = 2'
+        op: 'Mnożymy obie strony przez $13$'
+        why: 'Mianownik $\sqrt{5^2 + (-12)^2} = 13$ już znamy. Mnożenie obu stron przez $13$ zachowuje równość.'
+      - eq: '\lvert C - 7 \rvert = 26'
+        op: 'Rozbijamy wartość bezwzględną na dwa przypadki'
+        why: 'Wartość bezwzględna to odległość na osi liczbowej: liczba $C$ jest oddalona od $7$ o $26$ – w prawo albo w lewo. Na płaszczyźnie odpowiadają temu dwie proste, po jednej z każdej strony $k_1$.'
+    final: 'C - 7 = 26 \qquad \text{lub} \qquad C - 7 = -26'
+  - label: 'Przypadek $C - 7 = 26$'
+    task: 'C - 7 = 26'
+    steps:
+      - eq: 'C - 7 = 26'
+        op: 'Dodajemy $7$ do obu stron'
+      - eq: 'C = 33'
+    final: '5x - 12y + 33 = 0'
+  - label: 'Przypadek $C - 7 = -26$'
+    task: 'C - 7 = -26'
+    steps:
+      - eq: 'C - 7 = -26'
+        op: 'Dodajemy $7$ do obu stron'
+      - eq: 'C = -19'
+    final: '5x - 12y - 19 = 0'
 ```
 
 ## Sprawdź się

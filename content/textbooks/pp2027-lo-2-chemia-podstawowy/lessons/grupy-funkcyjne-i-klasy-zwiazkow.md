@@ -317,17 +317,21 @@ prompt: |
   1. **Mentol** – sześcioczłonowy pierścień z samymi pojedynczymi wiązaniami $\text{C}-\text{C}$ (bez kółka w środku!), do którego przyłączone są dwie grupy węglowodorowe oraz jedna grupa $-\text{OH}$.
   2. **Kwas oleinowy** – długi, $18$-węglowy łańcuch: $\text{CH}_3-(\text{CH}_2)_7-\text{CH}=\text{CH}-(\text{CH}_2)_7-\text{COOH}$.
 hint: 'W mentolu sprawdź dokładnie, czy w pierścieniu jest zdelokalizowana chmura elektronów (kółko), zanim nazwiesz go pierścieniem benzenowym! W kwasie oleinowym przejrzyj cały łańcuch od lewej do prawej.'
-steps:
-  - label: 'Krok 1 – Analiza mentolu (olejek miętowy)'
-    text: 'Sprawdzamy rodzaj sześcioczłonowego pierścienia oraz obecną grupę funkcyjną:'
-    eq: '\text{pierścień cykloheksanowy (tylko } \text{C}-\text{C}) \quad + \quad -\text{OH}'
-    note: 'Brak kółka (wiązania wyłącznie pojedyncze) oznacza pierścień cykloalkanowy, a **nie** pierścień benzenowy.'
-    op: 'Przechodzimy do analizy kwasu oleinowego'
-    why: 'Grupa $-\text{OH}$ przyłączona do nasyconego atomu węgla jednoznacznie klasyfikuje mentol jako alkohol.'
-  - label: 'Krok 2 – Analiza kwasu oleinowego (oliwa z oliwek)'
-    text: 'Skanujemy $18$-węglowy łańcuch od lewej do prawej w poszukiwaniu wiązań wielokrotnych i grup tlenowych:'
-    eq: '\text{CH}_3-(\text{CH}_2)_7-\underbrace{\text{CH}=\text{CH}}_{\text{wiązanie }\text{C}=\text{C}}-(\text{CH}_2)_7-\underbrace{\text{COOH}}_{\text{grupa karboksylowa}}'
-    note: 'W środku łańcucha (między $\text{C}9$ a $\text{C}10$) znajduje się wiązanie podwójne $\text{C}=\text{C}$ (kwas nienasycony), a na końcu grupa karboksylowa $-\text{COOH}$.'
+idea: 'Grupa funkcyjna to fragment, który decyduje o klasie i właściwościach cząsteczki: $-\text{OH}$ przy nasyconym atomie węgla robi z niej alkohol, a $-\text{COOH}$ – kwas karboksylowy. Pierścień benzenowy rozpoznajemy po kółku (zdelokalizowanej chmurze elektronów), a nie po samym sześciokącie.'
+parts:
+  - label: '1. mentol'
+    steps:
+      - eq: '\text{pierścień cykloheksanowy (tylko } \text{C}-\text{C}) \quad + \quad -\text{OH}'
+        op: 'Ustalamy klasę związku'
+        why: 'Brak kółka znaczy, że w pierścieniu są same wiązania pojedyncze – to pierścień nasycony (cykloalkanowy), a **nie** benzenowy. Grupa $-\text{OH}$ przy takim nasyconym atomie węgla to grupa hydroksylowa alkoholu.'
+    final: '\text{mentol – alkohol}'
+  - label: '2. kwas oleinowy'
+    steps:
+      - text: 'Przeglądamy łańcuch od lewej do prawej:'
+        eq: '\text{CH}_3-(\text{CH}_2)_7-\underbrace{\text{CH}=\text{CH}}_{\text{wiązanie }\text{C}=\text{C}}-(\text{CH}_2)_7-\underbrace{\text{COOH}}_{\text{grupa karboksylowa}}'
+        op: 'Ustalamy klasę związku'
+        why: 'W środku łańcucha (między $\text{C}9$ a $\text{C}10$) jest wiązanie podwójne $\text{C}=\text{C}$ – kwas jest nienasycony. Na końcu jest grupa karboksylowa $-\text{COOH}$ i to ona wyznacza klasę.'
+    final: '\text{kwas oleinowy – nienasycony kwas karboksylowy}'
 result: '**Mentol** zawiera nasycony pierścień cykloalkanowy (nie benzenowy!) oraz **grupę hydroksylową ($-\text{OH}$)** – należy do **alkoholi**. **Kwas oleinowy** zawiera **wiązanie podwójne $\text{C}=\text{C}$** oraz **grupę karboksylową ($-\text{COOH}$)** – należy do **kwasów karboksylowych**.'
 ```
 
@@ -340,26 +344,32 @@ prompt: |
   - C: $\text{CH}_3-\text{CH}(\text{Br})-\text{CH}_2-\text{CH}_3$
   - D: $\text{H}-\text{COOH}$
 hint: 'W związku A zwróć uwagę na atom po prawej stronie od $-\text{COO}-$ (to węgiel, nie wodór!). W związku D z lewej strony grupy $-\text{COOH}$ stoi sam atom wodoru – czy to nadal kwas karboksylowy?'
-steps:
-  - label: 'Związek A'
-    eq: '\text{CH}_3-\text{CH}_2-\underbrace{\text{COO}}_{\text{grupa estrowa}}-\text{CH}_3'
-    note: 'Klasa: **ester** – decyduje grupa estrowa $-\text{COO}-$ połączona z obu stron z atomami węgla.'
-    op: 'Sprawdzamy związek B'
-    why: 'Za drugim atomem tlenu znajduje się atom węgla (grupa $-\text{CH}_3$), a nie wodór – to kluczowa cecha odróżniająca ester od kwasu karboksylowego.'
-  - label: 'Związek B'
-    eq: '\text{CH}_3-\underbrace{\text{C}\equiv\text{C}}_{\text{wiązanie potrójne}}-\text{CH}_3'
-    note: 'Klasa: **alkin** – decyduje wiązanie potrójne $\text{C}\equiv\text{C}$ i brak heteroatomów.'
-    op: 'Sprawdzamy związek C'
-    why: 'Cząsteczka jest węglowodorem (tylko $\text{C}$ i $\text{H}$), a obecność wiązania potrójnego kwalifikuje ją do alkinów.'
-  - label: 'Związek C'
-    eq: '\text{CH}_3-\text{CH}(\underbrace{\text{Br}}_{\text{podstawnik halogenowy}})-\text{CH}_2-\text{CH}_3'
-    note: 'Klasa: **pochodna halogenowa** (halogenek alkilowy) – decyduje podstawnik $-\text{Br}$.'
-    op: 'Sprawdzamy związek D'
-    why: 'Atom bromu (pierwiastek $17.$ grupy układu okresowego) zastąpił jeden atom wodoru przy łańcuchu węglowodorowym.'
-  - label: 'Związek D'
-    eq: '\text{H}-\underbrace{\text{COOH}}_{\text{grupa karboksylowa}}'
-    note: 'Klasa: **kwas karboksylowy** (najprostszy z nich – kwas mrówkowy) – decyduje obecność grupy $-\text{COOH}$ zakończonej atomem wodoru.'
-result: '**A** – ester, **B** – alkin, **C** – pochodna halogenowa, **D** – kwas karboksylowy.'
+idea: 'Klasę wyznacza fragment, który odróżnia cząsteczkę od zwykłego alkanu: wiązanie wielokrotne (alken, alkin), atom halogenu na miejscu wodoru (pochodna halogenowa) albo grupa z tlenem ($-\text{OH}$, $-\text{COOH}$, $-\text{COO}-$).'
+parts:
+  - label: 'A'
+    steps:
+      - eq: '\text{CH}_3-\text{CH}_2-\underbrace{\text{COO}}_{\text{grupa estrowa}}-\text{CH}_3'
+        op: 'Patrzymy, co stoi za drugim atomem tlenu'
+        why: 'Za grupą $-\text{COO}-$ stoi atom węgla (grupa $-\text{CH}_3$), a nie wodór. Gdyby był tam wodór, mielibyśmy grupę $-\text{COOH}$ kwasu; węgiel po obu stronach grupy $-\text{COO}-$ oznacza ester.'
+    final: '\text{A – ester}'
+  - label: 'B'
+    steps:
+      - eq: '\text{CH}_3-\underbrace{\text{C}\equiv\text{C}}_{\text{wiązanie potrójne}}-\text{CH}_3'
+        op: 'Sprawdzamy, z czego zbudowana jest cząsteczka'
+        why: 'Są tu tylko atomy $\text{C}$ i $\text{H}$, więc to węglowodór. Wiązanie potrójne $\text{C}\equiv\text{C}$ to cecha alkinów.'
+    final: '\text{B – alkin}'
+  - label: 'C'
+    steps:
+      - eq: '\text{CH}_3-\text{CH}(\underbrace{\text{Br}}_{\text{podstawnik halogenowy}})-\text{CH}_2-\text{CH}_3'
+        op: 'Sprawdzamy, co zajęło miejsce wodoru'
+        why: 'Atom bromu – halogen z $17.$ grupy – zastąpił jeden atom wodoru w łańcuchu. Tak jak wodór tworzy jedno wiązanie, więc szkielet się nie zmienia.'
+    final: '\text{C – pochodna halogenowa}'
+  - label: 'D'
+    steps:
+      - eq: '\text{H}-\underbrace{\text{COOH}}_{\text{grupa karboksylowa}}'
+        op: 'Sprawdzamy, czym kończy się grupa z tlenem'
+        why: 'Grupa kończy się atomem wodoru przy tlenie – to $-\text{COOH}$, grupa kwasowa. Że z drugiej strony stoi sam atom $\text{H}$ zamiast łańcucha, nie zmienia klasy: to najprostszy kwas karboksylowy, kwas mrówkowy.'
+    final: '\text{D – kwas karboksylowy (kwas mrówkowy)}'
 ```
 
 ## Sprawdź się

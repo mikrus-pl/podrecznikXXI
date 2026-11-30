@@ -133,59 +133,50 @@ parts:
 
 ```derivation
 title: 'Przykład 1: Równanie dwukwadratowe z ujemnym pierwiastkiem pomocniczym'
-intro: 'Rozwiążemy równanie dwukwadratowe $x^4 - 7x^2 - 18 = 0$.'
+task: 'x^4 - 7x^2 - 18 = 0'
+idea: 'Równanie zawiera tylko $x^4 = (x^2)^2$ i $x^2$, więc oznaczamy $t = x^2$ i dostajemy zwykłe równanie kwadratowe. Kwadrat liczby rzeczywistej nigdy nie jest ujemny – dlatego od razu zapisujemy warunek $t \ge 0$, a ujemne $t$ odrzucamy. Na końcu wracamy od $t$ do $x$.'
 steps:
-  - label: Krok 1 – Wprowadzenie zmiennej pomocniczej
-    text: 'Zauważamy, że $x^4 = (x^2)^2$. Wprowadzamy podstawienie $t = x^2$ z warunkiem $t \ge 0$.'
-    eq: 't^2 - 7t - 18 = 0 \qquad (t \ge 0)'
-    op: 'Obliczamy wyróżnik $\Delta$ równania kwadratowego ze zmienną $t$'
-    why: 'Otrzymaliśmy standardowe równanie kwadratowe o współczynnikach $a = 1$, $b = -7$, $c = -18$.'
-  - label: Krok 2 – Wyznaczenie pierwiastków pomocniczych
-    eq: '\Delta = (-7)^2 - 4 \cdot 1 \cdot (-18) = 49 + 72 = 121'
-    op: 'Obliczamy $\sqrt{\Delta} = 11$ i wyznaczamy $t_1$ oraz $t_2$'
-    why: 'Wyróżnik $\Delta = 121$ jest dodatni, więc równanie pomocnicze ma dwa różne pierwiastki rzeczywiste.'
+  - eq: 'x^4 - 7x^2 - 18 = 0'
+    op: 'Podstawiamy $t = x^2$, gdzie $t \ge 0$'
+    why: '$x^4 = x^2 \cdot x^2 = (x^2)^2 = t^2$. Warunek $t \ge 0$ zapisujemy od razu, bo $t$ jest kwadratem liczby rzeczywistej.'
+  - eq: 't^2 - 7t - 18 = 0 \qquad (t \ge 0)'
+    op: 'Liczymy wyróżnik dla $a = 1$, $b = -7$, $c = -18$'
+  - eq: '\Delta = (-7)^2 - 4 \cdot 1 \cdot (-18) = 49 + 72 = 121'
+    op: 'Liczymy pierwiastki, $\sqrt{\Delta} = 11$'
+    why: 'Ze wzoru $t = \frac{-b \pm \sqrt{\Delta}}{2a}$: skoro $\Delta > 0$, są dwa różne pierwiastki – jeden z odjętym, drugi z dodanym $\sqrt{\Delta}$.'
   - eq: 't_1 = \frac{7 - 11}{2} = -2 \qquad \text{oraz} \qquad t_2 = \frac{7 + 11}{2} = 9'
-    note: 'Wartość $t_1 = -2$ odrzucamy, ponieważ nie spełnia warunku $t \ge 0$ (kwadrat żadnej liczby rzeczywistej nie jest równy $-2$). Wartość $t_2 = 9$ spełnia warunek $t \ge 0$.'
-    op: 'Wracamy do pierwotnej niewiadomej $x$ przez podstawienie $x^2 = 9$'
-    why: 'Z zaakceptowanej wartości zmiennej pomocniczej $t_2 = 9$ wyznaczamy wszystkie odpowiadające jej wartości $x$.'
-  - label: Krok 3 – Powrót do niewiadomej x
-    eq: x^2 = 9
-    op: 'Rozwiązujemy równanie kwadratowe $x^2 = 9$'
-    why: 'Istnieją dokładnie dwie liczby rzeczywiste, których kwadrat wynosi $9$: liczba ujemna $-3$ oraz liczba dodatnia $3$.'
-  - eq: 'x = -3 \qquad \text{lub} \qquad x = 3'
-    note: 'Sprawdzenie dla $x = -3$: $(-3)^4 - 7 \cdot (-3)^2 - 18 = 81 - 63 - 18 = 0$. Dla $x = 3$ rachunek jest identyczny.'
-result: 'Równanie $x^4 - 7x^2 - 18 = 0$ ma dwa rozwiązania rzeczywiste: $x \in \{-3,\, 3\}$.'
+    op: 'Odrzucamy $t_1 = -2$ i wracamy do $x$ przez $x^2 = 9$'
+    why: '$t_1 = -2$ nie spełnia warunku $t \ge 0$ – kwadrat żadnej liczby rzeczywistej nie jest równy $-2$. Zostaje $t_2 = 9$.'
+  - eq: 'x^2 = 9'
+    op: 'Szukamy liczb, których kwadrat wynosi $9$'
+    why: 'Są dwie: $3$ i $-3$, bo $(-3)^2 = 3^2 = 9$ – minus razy minus daje plus.'
+final: 'x = -3 \qquad \text{lub} \qquad x = 3'
+result: 'Sprawdzenie dla $x = -3$: $(-3)^4 - 7 \cdot (-3)^2 - 18 = 81 - 63 - 18 = 0$; dla $x = 3$ rachunek jest identyczny. Równanie ma dwa rozwiązania rzeczywiste: $x \in \{-3,\, 3\}$.'
 ```
 
 W równaniach z pierwiastkiem warunek $t \ge 0$ jest jeszcze bardziej podstępny. Jeśli ktoś zapomni zapisać warunek $t \ge 0$ i bezmyślnie podniesie równość $\sqrt{x} = -3$ obustronnie do kwadratu, otrzyma fałszywy wynik $x = 9$! Zobacz w kolejnym przykładzie, dlaczego kontrola warunku $t \ge 0$ chroni przed fałszywym pierwiastkiem.
 
 ```derivation
 title: 'Przykład 2: Równanie z pierwiastkiem i ochrona przed fałszywym rozwiązaniem'
-intro: 'Rozwiążemy równanie $x - 2\sqrt{x} - 15 = 0$.'
+task: 'x - 2\sqrt{x} - 15 = 0'
+idea: 'Pierwiastek istnieje tylko dla $x \ge 0$, a wtedy $x = (\sqrt{x})^2$. Oznaczamy $t = \sqrt{x}$ i dostajemy równanie kwadratowe. Pierwiastek kwadratowy nigdy nie jest ujemny, więc obowiązuje $t \ge 0$ – ujemne $t$ odrzucamy, zanim wrócimy do $x$.'
 steps:
-  - label: Krok 1 – Dziedzina i podstawienie
-    text: 'Wyrażenie pod pierwiastkiem $\sqrt{x}$ musi być nieujemne, więc dziedzina równania to $D = [0;\, +\infty)$. Dla każdego $x \ge 0$ możemy zapisać $x = (\sqrt{x})^2$.'
-    eq: 't = \sqrt{x}, \qquad t \ge 0'
-    op: 'Podstawiamy $t$ za $\sqrt{x}$ oraz $t^2$ za $x$'
-    why: 'Dzięki równości $x = (\sqrt{x})^2$ równanie z pierwiastkiem staje się równaniem kwadratowym ze zmienną $t$.'
-  - label: Krok 2 – Rozwiązanie równania pomocniczego
-    eq: 't^2 - 2t - 15 = 0 \qquad (t \ge 0)'
-    op: 'Obliczamy wyróżnik $\Delta$ dla współczynników $a = 1$, $b = -2$, $c = -15$'
-    why: 'Wyróżnik pozwoli szybko wyznaczyć wszystkie pierwiastki równania ze zmienną $t$.'
+  - text: 'Dziedzina: $x \ge 0$, czyli $D = [0;\, +\infty)$.'
+    eq: 'x - 2\sqrt{x} - 15 = 0'
+    op: 'Podstawiamy $t = \sqrt{x}$, gdzie $t \ge 0$, oraz $x = t^2$'
+    why: '$\sqrt{x}$ to liczba nieujemna, której kwadrat daje $x$ – stąd $x = (\sqrt{x})^2 = t^2$.'
+  - eq: 't^2 - 2t - 15 = 0 \qquad (t \ge 0)'
+    op: 'Liczymy wyróżnik dla $a = 1$, $b = -2$, $c = -15$'
   - eq: '\Delta = (-2)^2 - 4 \cdot 1 \cdot (-15) = 4 + 60 = 64'
-    op: 'Obliczamy $\sqrt{\Delta} = 8$ oraz pierwiastki $t_1$ i $t_2$'
-    why: 'Wyróżnik $\Delta = 64$ jest dodatni, więc istnieją dwa pierwiastki równania pomocniczego.'
+    op: 'Liczymy pierwiastki, $\sqrt{\Delta} = 8$'
   - eq: 't_1 = \frac{2 - 8}{2} = -3 \qquad \text{oraz} \qquad t_2 = \frac{2 + 8}{2} = 5'
-    note: 'Wartość $t_1 = -3$ natychmiast odrzucamy, bo $\sqrt{x} \ge 0$. Gdybyśmy podnieśli $\sqrt{x} = -3$ do kwadratu, otrzymalibyśmy fałszywy wynik $x = 9$, który NIE spełnia równania: $9 - 2\sqrt{9} - 15 = 9 - 6 - 15 = -12 \neq 0$.'
-    op: 'Wracamy do niewiadomej $x$ wyłącznie dla $t_2 = 5$'
-    why: 'Tylko liczba $t_2 = 5$ spełnia warunek $t \ge 0$.'
-  - label: Krok 3 – Wyznaczenie niewiadomej x
-    eq: '\sqrt{x} = 5'
-    op: Podnosimy obie strony równości do kwadratu
-    why: 'Obie strony równania $\sqrt{x} = 5$ są nieujemne, więc podniesienie do kwadratu jest przekształceniem równoważnym.'
-  - eq: x = 25
-    note: 'Liczba $25$ należy do dziedziny $D = [0;\, +\infty)$. Sprawdzenie: $25 - 2\sqrt{25} - 15 = 25 - 10 - 15 = 0$.'
-result: 'Jedynym rozwiązaniem równania $x - 2\sqrt{x} - 15 = 0$ jest liczba $x = 25$.'
+    op: 'Odrzucamy $t_1 = -3$ i wracamy do $x$ przez $\sqrt{x} = 5$'
+    why: 'Równość $\sqrt{x} = -3$ jest niemożliwa, bo pierwiastek nie bywa ujemny. Gdyby ją podnieść do kwadratu, wyszłoby fałszywe $x = 9$, które NIE spełnia równania: $9 - 2\sqrt{9} - 15 = 9 - 6 - 15 = -12 \neq 0$.'
+  - eq: '\sqrt{x} = 5'
+    op: 'Podnosimy obie strony do kwadratu'
+    why: 'Obie strony są nieujemne, a dla liczb nieujemnych $a = b$ wtedy i tylko wtedy, gdy $a^2 = b^2$. Fałszywe rozwiązania pojawiają się dopiero wtedy, gdy jedna strona może być ujemna – bo $(-3)^2 = 3^2$.'
+final: 'x = 25'
+result: 'Liczba $25$ należy do dziedziny $D = [0;\, +\infty)$. Sprawdzenie: $25 - 2\sqrt{25} - 15 = 25 - 10 - 15 = 0$. Jedynym rozwiązaniem równania jest $x = 25$.'
 ```
 
 ## Podwójne równanie kwadratowe: powtarzający się blok algebraiczny
@@ -253,35 +244,35 @@ text: 'Nie! Wyrażenie $x^2 - 3x$ może przyjmować także wartości ujemne (na 
 
 ```derivation
 title: 'Przykład 3: Równanie z powtarzającym się wyrażeniem kwadratowym'
-intro: 'Rozwiążemy równanie $(x^2 - 3x)^2 - 2(x^2 - 3x) - 8 = 0$ za pomocą podstawienia $t = x^2 - 3x$.'
-steps:
-  - label: Krok 1 – Podstawienie bloku x² − 3x
-    text: 'Oznaczamy $t = x^2 - 3x$ (tutaj nie nakładamy warunku $t \ge 0$, ponieważ wyrażenie $x^2 - 3x$ przyjmuje zarówno wartości dodatnie, jak i ujemne, np. $-2$ dla $x = 1$).'
-    eq: t^2 - 2t - 8 = 0
-    op: 'Obliczamy wyróżnik $\Delta_t$ oraz pierwiastki $t_1$ i $t_2$'
-    why: 'Współczynniki równania pomocniczego wynoszą $a = 1$, $b = -2$, $c = -8$.'
-  - eq: '\Delta_t = (-2)^2 - 4 \cdot 1 \cdot (-8) = 4 + 32 = 36'
-    op: 'Obliczamy $\sqrt{\Delta_t} = 6$ i wyznaczamy oba pierwiastki pomocnicze'
-    why: 'Wyróżnik $\Delta_t = 36$ jest dodatni, więc równanie pomocnicze ma dwa pierwiastki rzeczywiste.'
-  - eq: 't_1 = \frac{2 - 6}{2} = -2 \qquad \text{oraz} \qquad t_2 = \frac{2 + 6}{2} = 4'
-    op: 'Wracamy do zmiennej $x$, rozbijając zadanie na dwa osobne równania kwadratowe'
-    why: 'Oba pierwiastki $t_1 = -2$ oraz $t_2 = 4$ podstawiamy dalej: otrzymujemy dwa proste równania kwadratowe $x^2 - 3x = -2$ oraz $x^2 - 3x = 4$.'
-  - label: 'Krok 2 – Pierwsza gałąź: x² − 3x = −2'
-    text: 'Przenosimy $-2$ z równania $x^2 - 3x = -2$ na lewą stronę, aby otrzymać postać ogólną.'
-    eq: x^2 - 3x + 2 = 0
-    op: 'Liczymy $\Delta_1 = (-3)^2 - 4 \cdot 1 \cdot 2 = 1$ i wyznaczamy pierwiastki'
-    why: 'Wyróżnik $\Delta_1 = 1$ jest dodatni ($\sqrt{\Delta_1} = 1$), więc pierwsza gałąź daje dwa różne pierwiastki rzeczywiste.'
-  - eq: 'x_1 = \frac{3 - 1}{2} = 1 \qquad \text{oraz} \qquad x_2 = \frac{3 + 1}{2} = 2'
-    op: 'Przechodzimy do drugiej gałęzi: $x^2 - 3x = 4$'
-    why: 'Wyznaczyliśmy oba rozwiązania z pierwszej wartości $t_1 = -2$; teraz musimy zbadać drugą wartość $t_2 = 4$.'
-  - label: 'Krok 3 – Druga gałąź: x² − 3x = 4'
-    text: 'Przenosimy $4$ z równania $x^2 - 3x = 4$ na lewą stronę, aby otrzymać postać ogólną.'
-    eq: x^2 - 3x - 4 = 0
-    op: 'Liczymy $\Delta_2 = (-3)^2 - 4 \cdot 1 \cdot (-4) = 25$ i wyznaczamy pierwiastki'
-    why: 'Ponieważ $\sqrt{\Delta_2} = 5$, otrzymujemy kolejne dwa pierwiastki rzeczywiste.'
-  - eq: 'x_3 = \frac{3 - 5}{2} = -1 \qquad \text{oraz} \qquad x_4 = \frac{3 + 5}{2} = 4'
-    note: 'Sprawdzenie dla $x = -1$: $\bigl((-1)^2 - 3(-1)\bigr)^2 - 2\bigl((-1)^2 - 3(-1)\bigr) - 8 = 4^2 - 2 \cdot 4 - 8 = 0$. Pozostałe trzy liczby także zerują lewą stronę.'
-result: 'Równanie $(x^2 - 3x)^2 - 2(x^2 - 3x) - 8 = 0$ ma cztery rozwiązania: $x \in \{-1,\, 1,\, 2,\, 4\}$.'
+intro: 'Rozwiązujemy równanie $(x^2 - 3x)^2 - 2(x^2 - 3x) - 8 = 0$.'
+idea: 'Cały nawias $x^2 - 3x$ powtarza się, więc oznaczamy go jedną literą: $t = x^2 - 3x$. Tym razem bez warunku $t \ge 0$ – to wyrażenie bywa ujemne (np. $-2$ dla $x = 1$). Najpierw rozwiązujemy równanie dla $t$, potem każdą wartość $t$ zamieniamy w osobne równanie $x^2 - 3x = t$.'
+parts:
+  - label: 'Równanie dla $t$'
+    task: 't^2 - 2t - 8 = 0'
+    steps:
+      - eq: 't^2 - 2t - 8 = 0'
+        op: 'Liczymy wyróżnik dla $a = 1$, $b = -2$, $c = -8$'
+      - eq: '\Delta_t = (-2)^2 - 4 \cdot 1 \cdot (-8) = 4 + 32 = 36'
+        op: 'Liczymy pierwiastki, $\sqrt{\Delta_t} = 6$'
+    final: 't_1 = \frac{2 - 6}{2} = -2 \qquad \text{oraz} \qquad t_2 = \frac{2 + 6}{2} = 4'
+  - label: 'Gałąź $t = -2$'
+    task: 'x^2 - 3x = -2'
+    steps:
+      - eq: 'x^2 - 3x = -2'
+        op: 'Dodajemy $2$ do obu stron'
+      - eq: 'x^2 - 3x + 2 = 0'
+        op: 'Liczymy $\Delta_1 = (-3)^2 - 4 \cdot 1 \cdot 2 = 1$, więc $\sqrt{\Delta_1} = 1$'
+        why: 'Gałąź mogłaby nie dać rozwiązań: gdyby $\Delta_1 < 0$, wyrażenie $x^2 - 3x$ nigdy nie przyjmowałoby wartości $-2$. Tu $\Delta_1 > 0$, więc są dwa pierwiastki.'
+    final: 'x_1 = \frac{3 - 1}{2} = 1 \qquad \text{oraz} \qquad x_2 = \frac{3 + 1}{2} = 2'
+  - label: 'Gałąź $t = 4$'
+    task: 'x^2 - 3x = 4'
+    steps:
+      - eq: 'x^2 - 3x = 4'
+        op: 'Odejmujemy $4$ od obu stron'
+      - eq: 'x^2 - 3x - 4 = 0'
+        op: 'Liczymy $\Delta_2 = (-3)^2 - 4 \cdot 1 \cdot (-4) = 25$, więc $\sqrt{\Delta_2} = 5$'
+    final: 'x_3 = \frac{3 - 5}{2} = -1 \qquad \text{oraz} \qquad x_4 = \frac{3 + 5}{2} = 4'
+result: 'Sprawdzenie dla $x = -1$: $\bigl((-1)^2 - 3(-1)\bigr)^2 - 2\bigl((-1)^2 - 3(-1)\bigr) - 8 = 4^2 - 2 \cdot 4 - 8 = 0$; pozostałe trzy liczby także zerują lewą stronę. Równanie $(x^2 - 3x)^2 - 2(x^2 - 3x) - 8 = 0$ ma cztery rozwiązania: $x \in \{-1,\, 1,\, 2,\, 4\}$.'
 ```
 
 ## Układy równań prowadzące do równania kwadratowego
@@ -367,33 +358,34 @@ parts:
 
 ```derivation
 title: 'Przykład 4: Układ równania liniowego i równania drugiego stopnia'
-intro: 'Rozwiążemy układ równań $\begin{cases} y - x = 1 \\ x^2 + y^2 = 25 \end{cases}$.'
+intro: 'Rozwiązujemy układ równań $\begin{cases} y - x = 1 \\ x^2 + y^2 = 25 \end{cases}$.'
+idea: 'Metoda podstawiania: z równania liniowego wyznaczamy $y$ (stoi przy nim $1$, więc bez ułamków) i wstawiamy do drugiego równania – zostaje równanie kwadratowe z samym $x$. Każde jego rozwiązanie to punkt wspólny prostej i okręgu; drugą współrzędną liczymy ze wzoru na $y$, osobno dla każdego $x$.'
 steps:
-  - label: Krok 1 – Wyznaczenie jednej niewiadomej z równania liniowego
-    text: 'Z pierwszego równania $y - x = 1$ wyznaczamy niewiadomą $y$, ponieważ ma ona współczynnik $1$.'
-    eq: y = x + 1
-    op: 'Podstawiamy wyrażenie $x + 1$ za $y$ do drugiego równania układu'
-    why: 'Eliminujemy zmienną $y$ i otrzymujemy równanie zawierające wyłącznie niewiadomą $x$.'
-  - label: Krok 2 – Sprowadzenie do równania kwadratowego
-    eq: x^2 + (x + 1)^2 = 25
-    op: 'Korzystamy ze wzoru skróconego mnożenia $(x + 1)^2 = x^2 + 2x + 1$'
-    why: 'Uwaga na częsty błąd: kwadrat sumy $(x + 1)^2$ posiada środkowy wyraz $+2x$, więc nie wolno go zastępować sumą $x^2 + 1$.'
-  - eq: x^2 + x^2 + 2x + 1 = 25
-    op: 'Redukujemy wyrazy podobne i przenosimy $25$ na lewą stronę'
-    why: 'Sprowadzamy równanie kwadratowe do postaci ogólnej z zerem po prawej stronie.'
-  - eq: 2x^2 + 2x - 24 = 0
-    op: 'Dzielimy obie strony równania przez $2$'
-    why: 'Wszystkie współczynniki są parzyste; podzielenie przez $2$ zmniejsza liczby w obliczeniach wyróżnika $\Delta$.'
-  - eq: x^2 + x - 12 = 0
-    op: 'Obliczamy wyróżnik $\Delta$ oraz pierwiastki $x_1$ i $x_2$'
-    why: 'Dla współczynników $a = 1$, $b = 1$, $c = -12$ otrzymujemy $\Delta = 1^2 - 4 \cdot 1 \cdot (-12) = 49$, czyli $\sqrt{\Delta} = 7$.'
+  - label: 'Podstawienie'
+    eq: 'y - x = 1'
+    op: 'Dodajemy $x$ do obu stron'
+  - eq: 'y = x + 1'
+    op: 'Wstawiamy $x + 1$ w miejsce $y$ do równania $x^2 + y^2 = 25$'
+    why: 'Oba równania układu mówią o tych samych liczbach $x$ i $y$, więc $y$ możemy zastąpić równym mu wyrażeniem. Znika druga niewiadoma.'
+  - label: 'Równanie kwadratowe'
+    eq: 'x^2 + (x + 1)^2 = 25'
+    op: 'Rozwijamy $(x + 1)^2 = x^2 + 2x + 1$'
+    why: 'Kwadrat sumy ma środkowy wyraz: $(x + 1)(x + 1) = x^2 + x + x + 1$. Częsty błąd to zapisanie samego $x^2 + 1$.'
+  - eq: 'x^2 + x^2 + 2x + 1 = 25'
+    op: 'Łączymy wyrazy podobne i odejmujemy $25$ od obu stron'
+    why: 'Wzór na pierwiastki stosujemy do postaci $ax^2 + bx + c = 0$ – z zerem po prawej stronie.'
+  - eq: '2x^2 + 2x - 24 = 0'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Wszystkie współczynniki są parzyste. Podzielenie obu stron przez $2$ nie zmienia rozwiązań, a zmniejsza liczby w rachunku wyróżnika.'
+  - eq: 'x^2 + x - 12 = 0'
+    op: 'Liczymy $\Delta = 1^2 - 4 \cdot 1 \cdot (-12) = 49$, więc $\sqrt{\Delta} = 7$'
   - eq: 'x_1 = \frac{-1 - 7}{2} = -4 \qquad \text{oraz} \qquad x_2 = \frac{-1 + 7}{2} = 3'
-    op: 'Obliczamy odpowiadające wartości $y_1$ i $y_2$ ze wzoru $y = x + 1$'
-    why: 'Każdemu $x$ odpowiada dokładnie jedna wartość $y$; obliczamy każdą parę osobno, aby ich nie pomieszać.'
-  - label: Krok 3 – Wyznaczenie par rozwiązań
+    op: 'Każdemu $x$ dobieramy $y$ ze wzoru $y = x + 1$'
+    why: 'Rozwiązaniem układu jest para $(x, y)$ – punkt wspólny prostej i okręgu. Drugą współrzędną liczymy osobno dla każdego $x$, żeby nie pomieszać par.'
+  - label: 'Pary rozwiązań'
     eq: '\begin{cases} x_1 = -4 \\ y_1 = -4 + 1 = -3 \end{cases} \qquad \text{lub} \qquad \begin{cases} x_2 = 3 \\ y_2 = 3 + 1 = 4 \end{cases}'
     note: 'Sprawdzenie obu par w równaniu $x^2 + y^2 = 25$: dla $(-4,\, -3)$ mamy $(-4)^2 + (-3)^2 = 16 + 9 = 25$; dla $(3,\, 4)$ mamy $3^2 + 4^2 = 9 + 16 = 25$.'
-result: 'Układ ma dwa rozwiązania będące parami liczb: $(x,\, y) = (-4,\, -3)$ oraz $(x,\, y) = (3,\, 4)$.'
+final: '(x,\, y) = (-4,\, -3) \quad \text{lub} \quad (x,\, y) = (3,\, 4)'
 ```
 
 ```callout
@@ -408,89 +400,75 @@ text: 'Rozwiązaniem układu z dwiema niewiadomymi są **uporządkowane pary** $
 title: 'Zadanie 1: Równanie z wartością bezwzględną sprowadzalne podstawieniem'
 prompt: 'Rozwiąż równanie $x^2 - 2\lvert x \rvert - 8 = 0$.'
 hint: 'Wykorzystaj własność $x^2 = \lvert x \rvert^2$, prawdziwą dla każdej liczby rzeczywistej $x$. Wprowadź zmienną pomocniczą $t = \lvert x \rvert$ z warunkiem $t \ge 0$.'
+idea: 'Dla każdej liczby $x^2 = \lvert x \rvert^2$, więc równanie zawiera tylko $\lvert x \rvert$ i jego kwadrat. Podstawiamy $t = \lvert x \rvert$ z warunkiem $t \ge 0$, bo moduł – odległość od zera – nie bywa ujemny. Na końcu wracamy od $t$ do $x$.'
 steps:
-  - label: Krok 1 – Zapisanie równania za pomocą wartości bezwzględnej
-    text: 'Ponieważ dla każdej liczby rzeczywistej $x$ zachodzi równość $x^2 = \lvert x \rvert^2$, możemy ujednolicić zmienną w równaniu.'
-    eq: '\lvert x \rvert^2 - 2\lvert x \rvert - 8 = 0'
-    op: 'Wprowadzamy podstawienie $t = \lvert x \rvert$ z warunkiem $t \ge 0$'
-    why: 'Wartość bezwzględna nigdy nie jest ujemna, więc szukamy wyłącznie nieujemnych rozwiązań $t$.'
-  - label: Krok 2 – Rozwiązanie równania kwadratowego ze zmienną t
-    eq: 't^2 - 2t - 8 = 0 \qquad (t \ge 0)'
-    op: 'Obliczamy wyróżnik $\Delta$ dla współczynników $a = 1$, $b = -2$, $c = -8$'
-    why: 'Wyróżnik pozwala wyznaczyć oba pierwiastki równania pomocniczego.'
+  - eq: 'x^2 - 2\lvert x \rvert - 8 = 0'
+    op: 'Zapisujemy $x^2$ jako $\lvert x \rvert^2$'
+    why: 'Liczba i jej moduł różnią się co najwyżej znakiem, a podniesienie do kwadratu znak usuwa: np. $(-4)^2 = 16 = \lvert -4 \rvert^2$.'
+  - eq: '\lvert x \rvert^2 - 2\lvert x \rvert - 8 = 0'
+    op: 'Podstawiamy $t = \lvert x \rvert$, gdzie $t \ge 0$'
+  - eq: 't^2 - 2t - 8 = 0 \qquad (t \ge 0)'
+    op: 'Liczymy wyróżnik dla $a = 1$, $b = -2$, $c = -8$'
   - eq: '\Delta = (-2)^2 - 4 \cdot 1 \cdot (-8) = 4 + 32 = 36'
-    op: 'Wyznaczamy $t_1$ i $t_2$, korzystając z $\sqrt{\Delta} = 6$'
-    why: 'Wyróżnik $\Delta = 36$ jest dodatni, więc istnieją dwa rozwiązania dla $t$.'
+    op: 'Liczymy pierwiastki, $\sqrt{\Delta} = 6$'
   - eq: 't_1 = \frac{2 - 6}{2} = -2 \qquad \text{oraz} \qquad t_2 = \frac{2 + 6}{2} = 4'
-    note: 'Odrzucamy $t_1 = -2$, ponieważ nie spełnia warunku $t \ge 0$. Akceptujemy $t_2 = 4$.'
-    op: 'Wracamy do pierwotnej niewiadomej $x$ przez równanie $\lvert x \rvert = 4$'
-    why: 'Z definicji wartości bezwzględnej dwie liczby mają odległość $4$ od zera.'
-  - label: Krok 3 – Powrót do niewiadomej x
-    eq: '\lvert x \rvert = 4'
-    op: Odczytujemy oba rozwiązania równania z wartością bezwzględną
-    why: 'Odległość od zera równa $4$ odpowiada liczbom $-4$ oraz $4$.'
-  - eq: 'x = -4 \qquad \text{lub} \qquad x = 4'
-    note: 'Sprawdzenie dla $x = -4$: $(-4)^2 - 2\lvert -4 \rvert - 8 = 16 - 8 - 8 = 0$. Dla $x = 4$ wynik również wynosi $0$.'
-result: 'Równanie $x^2 - 2\lvert x \rvert - 8 = 0$ ma dwa rozwiązania: $x \in \{-4,\, 4\}$.'
+    op: 'Odrzucamy $t_1 = -2$ i wracamy do $x$ przez $\lvert x \rvert = 4$'
+    why: '$t_1 = -2$ nie spełnia warunku $t \ge 0$ – odległość od zera nie może być ujemna.'
+  - eq: '\lvert x \rvert = 4'
+    op: 'Odczytujemy obie liczby leżące w odległości $4$ od zera'
+    why: 'Moduł to odległość od zera na osi, a w odległości $4$ od zera leżą dwie liczby: $-4$ i $4$.'
+final: 'x = -4 \qquad \text{lub} \qquad x = 4'
+result: 'Sprawdzenie dla $x = -4$: $(-4)^2 - 2\lvert -4 \rvert - 8 = 16 - 8 - 8 = 0$; dla $x = 4$ wynik też wynosi $0$. Równanie ma dwa rozwiązania: $x \in \{-4,\, 4\}$.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Równanie wymierne sprowadzalne podstawieniem'
 prompt: 'Rozwiąż równanie $\frac{1}{x^2} - \frac{5}{x} + 6 = 0$.'
 hint: 'Zacznij od dziedziny równania ($x \neq 0$). Zauważ, że $\frac{1}{x^2} = \left(\frac{1}{x}\right)^2$, i wprowadź podstawienie $t = \frac{1}{x}$.'
+idea: 'Niewiadoma stoi w mianowniku, więc $x \neq 0$, czyli $D = \mathbb{R} \setminus \{0\}$. Skoro $\frac{1}{x^2} = \left(\frac{1}{x}\right)^2$, podstawiamy $t = \frac{1}{x}$ – wtedy $t \neq 0$, bo ułamek z licznikiem $1$ nigdy nie jest zerem. Po znalezieniu $t$ wracamy do $x$ przez odwrotność.'
 steps:
-  - label: Krok 1 – Dziedzina i podstawienie
-    text: 'Niewiadoma $x$ występuje w mianowniku, więc dziedziną równania jest zbiór $D = \mathbb{R} \setminus \{0\}$. Wprowadzamy podstawienie $t = \frac{1}{x}$ (wówczas $t \neq 0$, ponieważ ułamek o liczniku $1$ nigdy nie jest równy zeru).'
-    eq: '\left(\frac{1}{x}\right)^2 - 5 \cdot \frac{1}{x} + 6 = 0'
-    op: 'Podstawiamy $t = \frac{1}{x}$'
-    why: 'Równanie wymierne natychmiast przyjmuje postać prostego równania kwadratowego ze zmienną $t$.'
-  - label: Krok 2 – Rozwiązanie równania kwadratowego
-    eq: 't^2 - 5t + 6 = 0 \qquad (t \neq 0)'
-    op: 'Obliczamy wyróżnik $\Delta = (-5)^2 - 4 \cdot 1 \cdot 6 = 1$'
-    why: 'Wyróżnik $\Delta = 1$ jest dodatni ($\sqrt{\Delta} = 1$), więc równanie ma dwa pierwiastki.'
+  - eq: '\frac{1}{x^2} - \frac{5}{x} + 6 = 0'
+    op: 'Zapisujemy $\frac{1}{x^2} = \left(\frac{1}{x}\right)^2$ oraz $\frac{5}{x} = 5 \cdot \frac{1}{x}$'
+    why: 'Kwadrat ułamka to kwadrat licznika przez kwadrat mianownika: $\left(\frac{1}{x}\right)^2 = \frac{1^2}{x^2} = \frac{1}{x^2}$.'
+  - eq: '\left(\frac{1}{x}\right)^2 - 5 \cdot \frac{1}{x} + 6 = 0'
+    op: 'Podstawiamy $t = \frac{1}{x}$, gdzie $t \neq 0$'
+  - eq: 't^2 - 5t + 6 = 0 \qquad (t \neq 0)'
+    op: 'Liczymy $\Delta = (-5)^2 - 4 \cdot 1 \cdot 6 = 1$, więc $\sqrt{\Delta} = 1$'
   - eq: 't_1 = \frac{5 - 1}{2} = 2 \qquad \text{oraz} \qquad t_2 = \frac{5 + 1}{2} = 3'
-    note: 'Obie liczby $t_1 = 2$ oraz $t_2 = 3$ są różne od zera, więc obie są dopuszczalne.'
-    op: 'Wracamy do pierwotnej niewiadomej $x$, rozwiązując dwa równania $\frac{1}{x} = 2$ oraz $\frac{1}{x} = 3$'
-    why: 'Skoro $t = \frac{1}{x}$, to $x$ jest odwrotnością liczby $t$.'
-  - label: Krok 3 – Wyznaczenie niewiadomej x
-    eq: '\frac{1}{x} = 2 \quad \text{lub} \quad \frac{1}{x} = 3'
-    op: Wyznaczamy odwrotności po obu stronach
-    why: 'Dla $x \neq 0$ równanie $\frac{1}{x} = t$ jest równoważne równości $x = \frac{1}{t}$.'
-  - eq: 'x = \frac{1}{2} \qquad \text{lub} \qquad x = \frac{1}{3}'
-    note: 'Obie liczby należą do dziedziny $D = \mathbb{R} \setminus \{0\}$. Sprawdzenie dla $x = \frac{1}{3}$: $\frac{1}{1/9} - \frac{5}{1/3} + 6 = 9 - 15 + 6 = 0$.'
-result: 'Równanie $\frac{1}{x^2} - \frac{5}{x} + 6 = 0$ ma dwa rozwiązania: $x \in \left\{\frac{1}{3},\, \frac{1}{2}\right\}$.'
+    op: 'Obie wartości są różne od zera – wracamy do $x$'
+  - eq: '\frac{1}{x} = 2 \quad \text{lub} \quad \frac{1}{x} = 3'
+    op: 'Odwracamy obie strony'
+    why: 'Dla $x \neq 0$ i $t \neq 0$ równość $\frac{1}{x} = t$ oznacza $x = \frac{1}{t}$ – liczby wzajemnie odwrotne dają w iloczynie $1$.'
+final: 'x = \frac{1}{2} \qquad \text{lub} \qquad x = \frac{1}{3}'
+result: 'Obie liczby należą do dziedziny. Sprawdzenie dla $x = \frac{1}{3}$: $\frac{1}{1/9} - \frac{5}{1/3} + 6 = 9 - 15 + 6 = 0$. Równanie ma dwa rozwiązania: $x \in \left\{\frac{1}{3},\, \frac{1}{2}\right\}$.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Układ równania liniowego z równaniem iloczynowym'
 prompt: 'Rozwiąż układ równań $\begin{cases} 2x + y = 7 \\ xy = 6 \end{cases}$.'
 hint: 'Z pierwszego równania wyznacz niewiadomą $y$ (ma współczynnik $1$, więc unikniesz ułamków) i podstaw otrzymane wyrażenie do równania $xy = 6$. Pamiętaj o wyznaczeniu obu par $(x,\, y)$.'
+idea: 'Z równania liniowego wyznaczamy $y$ (stoi przy nim $1$, więc bez ułamków) i wstawiamy do $xy = 6$ – zostaje równanie kwadratowe z samym $x$. Dla każdego $x$ osobno liczymy $y$, żeby nie pomieszać par.'
 steps:
-  - label: Krok 1 – Wyznaczenie zmiennej y z równania liniowego
-    text: 'Z równania $2x + y = 7$ wyznaczamy $y$, przenosząc składnik $2x$ na prawą stronę.'
-    eq: y = 7 - 2x
-    op: 'Podstawiamy wyrażenie $7 - 2x$ za $y$ do drugiego równania $xy = 6$'
-    why: 'Eliminujemy niewiadomą $y$, aby otrzymać równanie z jedną zmienną $x$.'
-  - label: Krok 2 – Sprowadzenie do równania kwadratowego
-    eq: x(7 - 2x) = 6
-    op: Wymnażamy nawias po lewej stronie równania
-    why: 'Rozpisujemy iloczyn $x(7 - 2x)$, zanim uporządkujemy wyrazy równania.'
-  - eq: 7x - 2x^2 = 6
-    op: Przenosimy wszystkie wyrazy na prawą stronę równania
-    why: 'Przeniesienie wyrazów na prawą stronę daje dodatni współczynnik przy $x^2$, co ułatwia dalsze obliczenia.'
-  - eq: 2x^2 - 7x + 6 = 0
-    op: 'Obliczamy wyróżnik $\Delta$ dla współczynników $a = 2$, $b = -7$, $c = 6$'
-    why: 'Wyznaczamy pierwiastki równania kwadratowego ze zmienną $x$.'
+  - eq: '2x + y = 7'
+    op: 'Odejmujemy $2x$ od obu stron'
+  - eq: 'y = 7 - 2x'
+    op: 'Wstawiamy $7 - 2x$ w miejsce $y$ do równania $xy = 6$'
+    why: 'Oba równania dotyczą tych samych liczb $x$ i $y$, więc $y$ zastępujemy równym mu wyrażeniem – znika druga niewiadoma.'
+  - eq: 'x(7 - 2x) = 6'
+    op: 'Wymnażamy nawias'
+  - eq: '7x - 2x^2 = 6'
+    op: 'Przenosimy wszystkie wyrazy na prawą stronę'
+    why: 'Odejmujemy $7x$ i dodajemy $2x^2$ po obu stronach. Przy $x^2$ wychodzi wtedy dodatni współczynnik, co ułatwia rachunki.'
+  - eq: '2x^2 - 7x + 6 = 0'
+    op: 'Liczymy wyróżnik dla $a = 2$, $b = -7$, $c = 6$'
   - eq: '\Delta = (-7)^2 - 4 \cdot 2 \cdot 6 = 49 - 48 = 1'
-    op: 'Wyznaczamy $x_1$ oraz $x_2$, korzystając z $\sqrt{\Delta} = 1$'
-    why: 'Mianownik we wzorze na pierwiastki to $2a = 4$.'
+    op: 'Liczymy pierwiastki, $\sqrt{\Delta} = 1$'
+    why: 'We wzorze $\frac{-b \pm \sqrt{\Delta}}{2a}$ mianownik to $2a = 4$, a nie $2$.'
   - eq: 'x_1 = \frac{7 - 1}{4} = \frac{3}{2} \qquad \text{oraz} \qquad x_2 = \frac{7 + 1}{4} = 2'
-    op: 'Podstawiamy osobno $x_1$ i $x_2$ do wzoru $y = 7 - 2x$'
-    why: 'Każdej wartości $x$ odpowiada dokładnie jedna wartość $y$, tworząca z nią uporządkowaną parę.'
-  - label: Krok 3 – Wyznaczenie par (x, y)
-    eq: '\begin{cases} x_1 = \frac{3}{2} \\ y_1 = 7 - 2 \cdot \frac{3}{2} = 4 \end{cases} \qquad \text{lub} \qquad \begin{cases} x_2 = 2 \\ y_2 = 7 - 2 \cdot 2 = 3 \end{cases}'
+    op: 'Każdemu $x$ dobieramy $y$ ze wzoru $y = 7 - 2x$'
+  - eq: '\begin{cases} x_1 = \frac{3}{2} \\ y_1 = 7 - 2 \cdot \frac{3}{2} = 4 \end{cases} \qquad \text{lub} \qquad \begin{cases} x_2 = 2 \\ y_2 = 7 - 2 \cdot 2 = 3 \end{cases}'
     note: 'Sprawdzenie obu par: $2 \cdot \frac{3}{2} + 4 = 7$ oraz $\frac{3}{2} \cdot 4 = 6$; dla drugiej pary $2 \cdot 2 + 3 = 7$ oraz $2 \cdot 3 = 6$.'
-result: 'Układ ma dwa rozwiązania: $(x,\, y) = \left(\frac{3}{2},\, 4\right)$ oraz $(x,\, y) = (2,\, 3)$.'
+final: '(x,\, y) = \left(\frac{3}{2},\, 4\right) \quad \text{lub} \quad (x,\, y) = (2,\, 3)'
 ```
 
 ## Sprawdź się

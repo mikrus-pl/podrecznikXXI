@@ -248,24 +248,35 @@ pairs:
 ```
 
 ```reveal
-title: 'Zadanie 1: Zapisz równania dysocjacji i sprawdź bilans ładunku'
+title: 'Zadanie 1: Równania dysocjacji i bilans ładunku'
 prompt: 'Zapisz równania dysocjacji elektrolitycznej w wodzie dla: a) chlorku magnezu ($\text{MgCl}_2$), b) fosforanu(V) potasu ($\text{K}_3\text{PO}_4$), c) siarczanu(VI) żelaza(III) ($\text{Fe}_2(\text{SO}_4)_3$).'
 hint: 'Pamiętaj, że aniony wieloatomowe ($\text{PO}_4^{3-}$, $\text{SO}_4^{2-}$) przechodzą do roztworu w całości, a suma ładunków po prawej stronie musi wynosić zero.'
-steps:
-  - label: 'Podpunkt (a) – Chlorek magnezu (MgCl₂)'
-    eq: '\text{MgCl}_2 \xrightarrow{\text{H}_2\text{O}} \text{Mg}^{2+} + 2\ \text{Cl}^-'
-    note: 'Bilans ładunku: $(+2) + 2 \cdot (-1) = 0$.'
-    op: 'Zapisujemy dysocjację fosforanu(V) potasu ($\text{K}_3\text{PO}_4$)'
-    why: 'Indeks $3$ przy potasie zamieniamy we współczynnik przed $\text{K}^+$, a wieloatomowy anion $\text{PO}_4^{3-}$ przechodzi do roztworu w całości.'
-  - label: 'Podpunkt (b) – Fosforan(V) potasu (K₃PO₄)'
-    eq: '\text{K}_3\text{PO}_4 \xrightarrow{\text{H}_2\text{O}} 3\ \text{K}^+ + \text{PO}_4^{3-}'
-    note: 'Bilans ładunku: $3 \cdot (+1) + (-3) = 0$.'
-    op: 'Zapisujemy dysocjację siarczanu(VI) żelaza(III) ($\text{Fe}_2(\text{SO}_4)_3$)'
-    why: 'Trzy aniony $\text{SO}_4^{2-}$ wnoszą ładunek $-6$, więc dwa kationy żelaza muszą mieć ładunek $+3$ każdy ($\text{Fe}^{3+}$), aby całość była elektrycznie obojętna.'
-  - label: 'Podpunkt (c) – Siarczan(VI) żelaza(III) (Fe₂(SO₄)₃)'
-    eq: '\text{Fe}_2(\text{SO}_4)_3 \xrightarrow{\text{H}_2\text{O}} 2\ \text{Fe}^{3+} + 3\ \text{SO}_4^{2-}'
-    note: 'Bilans ładunku: $2 \cdot (+3) + 3 \cdot (-2) = 0$.'
-result: 'Wszystkie trzy równania spełniają zarówno bilans atomów, jak i bilans ładunku (suma ładunków wynosi $0$).'
+idea: 'Kryształ soli to uporządkowane jony. W wodzie dipole $\text{H}_2\text{O}$ otaczają każdy jon i odciągają go od sąsiadów – kryształ rozpada się na swobodne jony. Indeks przy jonie we wzorze soli staje się współczynnikiem przed tym jonem, a jon wieloatomowy przechodzi do roztworu w całości. Na koniec sprawdzamy, czy ładunki się znoszą: sól była obojętna, a podczas rozpuszczania żaden elektron nie znika ani nie przybywa.'
+parts:
+  - label: 'a) chlorek magnezu'
+    task: '\text{MgCl}_2'
+    steps:
+      - eq: '\text{MgCl}_2 \xrightarrow{\text{H}_2\text{O}} \text{Mg}^{2+} + 2\ \text{Cl}^-'
+        op: 'Sprawdzamy bilans ładunku'
+        why: 'Magnez z grupy 2 występuje w soli jako $\text{Mg}^{2+}$, a każdy chlor jako $\text{Cl}^-$. Indeks $2$ przy chlorze mówi, że na jeden kation przypadają dwa aniony – stąd współczynnik $2$.'
+      - eq: '(+2) + 2 \cdot (-1) = 0'
+    final: '\text{MgCl}_2 \xrightarrow{\text{H}_2\text{O}} \text{Mg}^{2+} + 2\ \text{Cl}^-'
+  - label: 'b) fosforan(V) potasu'
+    task: '\text{K}_3\text{PO}_4'
+    steps:
+      - eq: '\text{K}_3\text{PO}_4 \xrightarrow{\text{H}_2\text{O}} 3\ \text{K}^+ + \text{PO}_4^{3-}'
+        op: 'Sprawdzamy bilans ładunku'
+        why: 'Indeks $3$ przy potasie staje się współczynnikiem przed $\text{K}^+$. Grupa $\text{PO}_4$ nie rozpada się na atomy – fosfor i tlen są w niej związane wiązaniami kowalencyjnymi, więc do roztworu przechodzi cały jon $\text{PO}_4^{3-}$.'
+      - eq: '3 \cdot (+1) + (-3) = 0'
+    final: '\text{K}_3\text{PO}_4 \xrightarrow{\text{H}_2\text{O}} 3\ \text{K}^+ + \text{PO}_4^{3-}'
+  - label: 'c) siarczan(VI) żelaza(III)'
+    task: '\text{Fe}_2(\text{SO}_4)_3'
+    steps:
+      - eq: '\text{Fe}_2(\text{SO}_4)_3 \xrightarrow{\text{H}_2\text{O}} 2\ \text{Fe}^{3+} + 3\ \text{SO}_4^{2-}'
+        op: 'Sprawdzamy bilans ładunku'
+        why: 'Trzy aniony $\text{SO}_4^{2-}$ niosą razem ładunek $-6$. Sól jest obojętna, więc dwa kationy żelaza muszą razem mieć $+6$ – każdy $+3$. Zgadza się to z nazwą: żelazo(III).'
+      - eq: '2 \cdot (+3) + 3 \cdot (-2) = 0'
+    final: '\text{Fe}_2(\text{SO}_4)_3 \xrightarrow{\text{H}_2\text{O}} 2\ \text{Fe}^{3+} + 3\ \text{SO}_4^{2-}'
 ```
 
 ```reveal

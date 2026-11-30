@@ -149,29 +149,31 @@ text: 'Rozważ wyrażenie $\frac{x^2 - 4}{x - 2}$. Po rozłożeniu licznika na $
 Prześledźmy skracanie wyrażenia, w którym przydaje się znany już z poprzedniej lekcji wzór na różnicę sześcianów.
 
 ```derivation
-title: Przykład 1 – Wyznaczenie dziedziny i skrócenie ułamka algebraicznego
-intro: 'Wyznaczymy dziedzinę i uprościmy wyrażenie $\frac{x^3 - 8}{x^2 - 4}$.'
-steps:
-  - label: Krok 1 – Warunek dziedziny z wyjściowego mianownika
-    eq: 'x^2 - 4 \neq 0'
-    op: 'Rozkładamy mianownik ze wzoru na różnicę kwadratów $a^2 - b^2 = (a - b)(a + b)$'
-    why: 'Postać iloczynowa pozwala natychmiast odczytać wszystkie liczby rzeczywiste, które zerują mianownik.'
-  - label: Krok 2 – Wyznaczenie zakazanych wartości zmiennej
-    eq: '(x - 2)(x + 2) \neq 0'
-    op: 'Zapisujemy zbiór dziedziny $D$, wykluczając liczby $2$ oraz $-2$'
-    why: 'Iloczyn dwóch liczb jest różny od zera wtedy i tylko wtedy, gdy każdy z czynników jest różny od zera: $x - 2 \neq 0$ oraz $x + 2 \neq 0$.'
-  - label: Krok 3 – Dziedzina wyrażenia
-    eq: 'D = \mathbb{R} \setminus \{-2, 2\}'
-    op: 'Rozkładamy licznik $x^3 - 8$ ze wzoru na różnicę sześcianów i przepisujemy ułamek w postaci iloczynowej'
-    why: 'Aby skrócić ułamek, musimy mieć iloczyn zarówno w liczniku, jak i w mianowniku. Wyrażenie $x^3 - 8$ ma postać $x^3 - 2^3$.'
-  - label: Krok 4 – Postać iloczynowa licznika i mianownika
-    eq: '\frac{x^3 - 8}{x^2 - 4} = \frac{(x - 2)(x^2 + 2x + 4)}{(x - 2)(x + 2)}'
-    op: 'Skracamy wspólny czynnik $(x - 2)$ w liczniku i mianowniku'
-    why: 'W dziedzinie $D$ zachodzi warunek $x \neq 2$, więc czynnik $(x - 2)$ jest zawsze różny od zera i możemy podzielić przez czynnik $(x - 2)$ zarówno licznik, jak i mianownik.'
-  - label: Krok 5 – Uproszczony ułamek
-    eq: '\frac{x^2 + 2x + 4}{x + 2} \qquad \text{dla } x \in \mathbb{R} \setminus \{-2, 2\}'
-    note: 'Szybki test dla $x = 3$: wyjściowe wyrażenie daje $\frac{27 - 8}{9 - 4} = \frac{19}{5}$, a postać uproszczona daje $\frac{9 + 6 + 4}{3 + 2} = \frac{19}{5}$.'
-result: 'Dla każdego $x \in \mathbb{R} \setminus \{-2, 2\}$ wyrażenie upraszcza się do $\frac{x^2 + 2x + 4}{x + 2}$.'
+title: 'Przykład 1: Dziedzina i skracanie'
+intro: 'Wyznaczamy dziedzinę i upraszczamy wyrażenie $\frac{x^3 - 8}{x^2 - 4}$.'
+idea: 'Skracać wolno tylko wspólny **czynnik** licznika i mianownika, bo $\frac{A \cdot C}{B \cdot C} = \frac{A}{B} \cdot \frac{C}{C}$, a $\frac{C}{C} = 1$ tylko dla $C \neq 0$. Dlatego rozkładamy oba wielomiany na czynniki, a z wyjściowego mianownika wyznaczamy dziedzinę – ona gwarantuje, że skracany czynnik nie jest zerem.'
+parts:
+  - label: 'Dziedzina'
+    task: 'x^2 - 4 \neq 0'
+    steps:
+      - eq: 'x^2 - 4 \neq 0'
+        op: 'Rozkładamy ze wzoru $a^2 - b^2 = (a - b)(a + b)$'
+        why: 'Z postaci iloczynowej od razu widać, kiedy mianownik jest zerem.'
+      - eq: '(x - 2)(x + 2) \neq 0'
+        op: 'Żaden czynnik nie może być zerem'
+        why: 'Iloczyn jest równy zeru dokładnie wtedy, gdy zeruje się któryś czynnik. Musi więc być $x - 2 \neq 0$ oraz $x + 2 \neq 0$, czyli $x \neq 2$ i $x \neq -2$.'
+    final: 'D = \mathbb{R} \setminus \{-2, 2\}'
+  - label: 'Uproszczenie'
+    task: '\frac{x^3 - 8}{x^2 - 4}'
+    steps:
+      - eq: '\frac{x^3 - 8}{x^2 - 4}'
+        op: 'Licznik rozkładamy ze wzoru na różnicę sześcianów, mianownik – na różnicę kwadratów'
+        why: '$x^3 - 8 = x^3 - 2^3$, a $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$, więc $x^3 - 8 = (x - 2)(x^2 + 2x + 4)$. Dopiero iloczyny na górze i na dole pozwalają cokolwiek skrócić.'
+      - eq: '\frac{(x - 2)(x^2 + 2x + 4)}{(x - 2)(x + 2)}'
+        op: 'Skracamy wspólny czynnik $(x - 2)$'
+        why: 'W dziedzinie $x \neq 2$, więc $(x - 2) \neq 0$ i $\frac{x - 2}{x - 2} = 1$. Dzielimy licznik i mianownik przez ten sam niezerowy czynnik – wartość ułamka się nie zmienia.'
+    final: '\frac{x^3 - 8}{x^2 - 4} = \frac{x^2 + 2x + 4}{x + 2}'
+result: 'Równość zachodzi dla $x \in \mathbb{R} \setminus \{-2, 2\}$ – mimo skrócenia $(x - 2)$ liczba $2$ nadal jest wykluczona, bo dziedzinę bierzemy z wyjściowego zapisu. Test dla $x = 3$: wyjściowe wyrażenie daje $\frac{27 - 8}{9 - 4} = \frac{19}{5}$, a postać uproszczona $\frac{9 + 6 + 4}{3 + 2} = \frac{19}{5}$.'
 ```
 
 ## Mnożenie i dzielenie wyrażeń wymiernych – pułapka licznika dzielnika
@@ -253,27 +255,34 @@ parts:
 Zobaczmy całą procedurę na przykładzie ilorazu dwóch ułamków z wielomianami kwadratowymi.
 
 ```derivation
-title: Przykład 2 – Dzielenie wyrażeń wymiernych z pełną kontrolą dziedziny
-intro: 'Wyznaczymy dziedzinę i uprościmy iloraz $\frac{x^2 - 9}{x^2 + 2x} : \frac{x^2 - 6x + 9}{x^2 - 4}$.'
-steps:
-  - label: Krok 1 – Rozkład wszystkich czterech wielomianów na czynniki
-    text: 'Zanim wyznaczymy dziedzinę i odwrócimy drugi ułamek, zamieniamy każdy wielomian na iloczyn.'
-    eq: '\frac{(x - 3)(x + 3)}{x(x + 2)} : \frac{(x - 3)^2}{(x - 2)(x + 2)}'
-    op: 'Zapisujemy wszystkie trzy warunki dziedziny dzielenia: oba mianowniki i licznik dzielnika różne od zera'
-    why: 'Mianownik pierwszego ułamka $x(x + 2)$ i mianownik drugiego ułamka $(x - 2)(x + 2)$ nie mogą być zerem, a licznik dzielnika $(x - 3)^2$ nie może być zerem, ponieważ nie wolno dzielić przez zero.'
-  - label: Krok 2 – Wyznaczenie dziedziny ilorazu
-    eq: 'x(x + 2) \neq 0, \quad (x - 2)(x + 2) \neq 0, \quad (x - 3)^2 \neq 0'
-    op: 'Odczytujemy wykluczone liczby i zapisujemy zbiór dziedziny $D$'
-    why: 'Z pierwszego warunku odrzucamy $0$ i $-2$, z drugiego $2$ i $-2$, a z trzeciego liczbę $3$. Wszystkie cztery liczby tworzą zbiór wykluczeń.'
-  - label: Krok 3 – Zapis dziedziny i zamiana dzielenia na mnożenie
-    text: 'Dziedziną wyrażenia jest zbiór $D = \mathbb{R} \setminus \{-2, 0, 2, 3\}$. W tej dziedzinie zamieniamy dzielenie na mnożenie przez odwrotność drugiego ułamka.'
-    eq: '\frac{(x - 3)(x + 3)}{x(x + 2)} \cdot \frac{(x - 2)(x + 2)}{(x - 3)^2}'
-    op: 'Skracamy wspólne czynniki $(x + 2)$ oraz jeden czynnik $(x - 3)$ między licznikami a mianownikami'
-    why: 'W dziedzinie $D$ mamy $x \neq -2$ oraz $x \neq 3$, więc oba skracane czynniki są niezerowe. Z potęgi $(x - 3)^2$ w mianowniku pozostaje pojedynczy czynnik $(x - 3)$.'
-  - label: Krok 4 – Zapis wyniku na jednej kresce ułamkowej
-    eq: '\frac{(x + 3)(x - 2)}{x(x - 3)} \qquad \text{dla } x \in \mathbb{R} \setminus \{-2, 0, 2, 3\}'
-    note: 'Test dla $x = 5$: wyjściowo mamy $\frac{16}{35} : \frac{4}{21}$, co daje $\frac{16}{35} \cdot \frac{21}{4} = \frac{12}{5}$. Uproszczony wzór daje $\frac{8 \cdot 3}{5 \cdot 2} = \frac{12}{5}$.'
-result: 'Dla $x \in \mathbb{R} \setminus \{-2, 0, 2, 3\}$ iloraz jest równy $\frac{(x + 3)(x - 2)}{x(x - 3)}$.'
+title: 'Przykład 2: Dzielenie z pełną kontrolą dziedziny'
+intro: 'Wyznaczamy dziedzinę i upraszczamy iloraz $\frac{x^2 - 9}{x^2 + 2x} : \frac{x^2 - 6x + 9}{x^2 - 4}$.'
+idea: 'Dzielenie przez ułamek to mnożenie przez jego odwrotność – jak $\frac{1}{2} : \frac{3}{4} = \frac{1}{2} \cdot \frac{4}{3}$. Po odwróceniu licznik dzielnika trafia do mianownika, więc w dziedzinie różne od zera muszą być oba mianowniki **i** licznik dzielnika. Wszystkie cztery wielomiany rozkładamy na czynniki – posłużą i do dziedziny, i do skracania.'
+parts:
+  - label: 'Dziedzina'
+    task: 'x^2 + 2x \neq 0,\ \ x^2 - 4 \neq 0,\ \ x^2 - 6x + 9 \neq 0'
+    steps:
+      - eq: 'x^2 + 2x \neq 0, \quad x^2 - 4 \neq 0, \quad x^2 - 6x + 9 \neq 0'
+        op: 'Rozkładamy każdy wielomian na czynniki'
+        why: 'Z $x^2 + 2x$ wyłączamy $x$ przed nawias, $x^2 - 4$ to różnica kwadratów, a $x^2 - 6x + 9$ to kwadrat różnicy $(x - 3)^2$.'
+      - eq: 'x(x + 2) \neq 0, \quad (x - 2)(x + 2) \neq 0, \quad (x - 3)^2 \neq 0'
+        op: 'Wykluczamy zera wszystkich czynników'
+        why: 'Iloczyn jest zerem, gdy zeruje się któryś czynnik. Z pierwszego warunku odpadają $0$ i $-2$, z drugiego $2$ i $-2$, z trzeciego $3$.'
+    final: 'D = \mathbb{R} \setminus \{-2, 0, 2, 3\}'
+  - label: 'Uproszczenie'
+    task: '\frac{x^2 - 9}{x^2 + 2x} : \frac{x^2 - 6x + 9}{x^2 - 4}'
+    steps:
+      - eq: '\frac{x^2 - 9}{x^2 + 2x} : \frac{x^2 - 6x + 9}{x^2 - 4}'
+        op: 'Rozkładamy wszystkie cztery wielomiany na czynniki'
+        why: '$x^2 - 9 = (x - 3)(x + 3)$ to różnica kwadratów; pozostałe rozkłady mamy z wyznaczania dziedziny.'
+      - eq: '\frac{(x - 3)(x + 3)}{x(x + 2)} : \frac{(x - 3)^2}{(x - 2)(x + 2)}'
+        op: 'Zamieniamy dzielenie na mnożenie przez odwrotność'
+        why: 'W dziedzinie dzielnik nie jest zerem, więc ma odwrotność: licznik i mianownik zamieniają się miejscami.'
+      - eq: '\frac{(x - 3)(x + 3)}{x(x + 2)} \cdot \frac{(x - 2)(x + 2)}{(x - 3)^2}'
+        op: 'Skracamy $(x + 2)$ oraz jeden czynnik $(x - 3)$'
+        why: 'W dziedzinie $x \neq -2$ i $x \neq 3$, więc oba czynniki są niezerowe. $(x - 3)^2 = (x - 3)(x - 3)$ – skracamy jeden z nich, drugi zostaje w mianowniku.'
+    final: '\frac{x^2 - 9}{x^2 + 2x} : \frac{x^2 - 6x + 9}{x^2 - 4} = \frac{(x + 3)(x - 2)}{x(x - 3)}'
+result: 'Równość zachodzi dla $x \in \mathbb{R} \setminus \{-2, 0, 2, 3\}$. Test dla $x = 5$: wyjściowo $\frac{16}{35} : \frac{4}{21} = \frac{16}{35} \cdot \frac{21}{4} = \frac{12}{5}$, a uproszczony wzór daje $\frac{8 \cdot 3}{5 \cdot 2} = \frac{12}{5}$.'
 ```
 
 ## Dodawanie i odejmowanie – najmniejszy wspólny mianownik i pułapka minusa
@@ -309,38 +318,43 @@ Wyłączenie znaku minus przed ułamek natychmiast ujednolica oba mianowniki bez
 Prześledź pełny przykład odejmowania ułamków o różnych mianownikach, w którym na końcu następuje niespodziewane skrócenie.
 
 ```derivation
-title: Przykład 3 – Odejmowanie ułamków z rozkładem mianowników i końcowym skróceniem
-intro: 'Wyznaczymy dziedzinę i wykonamy odejmowanie $\frac{x + 3}{x^2 - 1} - \frac{2}{x^2 - x}$.'
-steps:
-  - label: Krok 1 – Rozkład obu mianowników na czynniki
-    eq: '\frac{x + 3}{(x - 1)(x + 1)} - \frac{2}{x(x - 1)}'
-    op: 'Wyznaczamy dziedzinę wyrażenia z obu rozłożonych mianowników i rozszerzamy ułamki do wspólnego mianownika $x(x - 1)(x + 1)$'
-    why: 'Mianowniki zerują się dla $x = 1$, $x = -1$ oraz $x = 0$. Zapisujemy zbiór $D$ przed rozszerzaniem ułamków.'
-  - label: Krok 2 – Wyznaczenie dziedziny i budowa wspólnego mianownika
-    text: 'Dziedziną jest zbiór $D = \mathbb{R} \setminus \{-1, 0, 1\}$. Najmniejszy wspólny mianownik zawiera czynniki $x$, $(x - 1)$ oraz $(x + 1)$ – każdy w pierwszej potędze.'
-    eq: '\frac{x(x + 3)}{x(x - 1)(x + 1)} - \frac{2(x + 1)}{x(x - 1)(x + 1)}'
-    op: 'Zapisujemy różnicę na jednej kresce ułamkowej, biorąc drugi licznik w nawias'
-    why: 'Znak minus stojący między ułamkami dotyczy całego iloczynu $2(x + 1)$, więc nawias chroni przed błędnym zapisaniem $-2x + 2$ zamiast $-2x - 2$.'
-  - label: Krok 3 – Połączenie liczników na jednej kresce
-    eq: '\frac{x(x + 3) - 2(x + 1)}{x(x - 1)(x + 1)}'
-    op: 'Wymnażamy nawiasy w liczniku i redukujemy wyrazy podobne'
-    why: 'Mianownik pozostawiamy w postaci iloczynowej (nie wymnażamy mianownika!), natomiast licznik musimy uprościć, aby sprawdzić, czy da się rozłożyć na czynniki.'
-  - label: Krok 4 – Uproszczenie licznika
-    eq: '\frac{x^2 + 3x - 2x - 2}{x(x - 1)(x + 1)}'
-    op: 'Redukujemy wyrazy $3x - 2x$ w liczniku'
-    why: 'Otrzymujemy uporządkowany trójmian kwadratowy $x^2 + x - 2$.'
-  - label: Krok 5 – Trójmian w liczniku
-    eq: '\frac{x^2 + x - 2}{x(x - 1)(x + 1)}'
-    op: 'Rozkładamy trójmian $x^2 + x - 2$ na postać iloczynową $(x - 1)(x + 2)$'
-    why: 'Dla trójmianu $x^2 + x - 2$ wyróżnik wynosi $\Delta = 1 + 8$, czyli $\Delta = 9$, więc pierwiastkami są liczby $x_1 = -2$ oraz $x_2 = 1$. Ten rozkład odsłania wspólny czynnik $(x - 1)$ obecny w mianowniku.'
-  - label: Krok 6 – Skrócenie wspólnego czynnika $(x - 1)$
-    eq: '\frac{(x - 1)(x + 2)}{x(x - 1)(x + 1)}'
-    op: 'Dzielimy licznik i mianownik przez niezerowy czynnik $(x - 1)$'
-    why: 'Ponieważ $1 \notin D$, wyrażenie $(x - 1)$ nigdy nie przyjmuje wartości zero w dziedzinie $D$.'
-  - label: Krok 7 – Najprostsza postać wyniku
-    eq: '\frac{x + 2}{x(x + 1)} \qquad \text{dla } x \in \mathbb{R} \setminus \{-1, 0, 1\}'
-    note: 'Test dla $x = 2$: wyjściowo mamy $\frac{5}{3} - \frac{2}{2}$, czyli $\frac{5}{3} - 1 = \frac{2}{3}$. Uproszczony wynik daje $\frac{4}{6} = \frac{2}{3}$.'
-result: 'Dla $x \in \mathbb{R} \setminus \{-1, 0, 1\}$ różnica upraszcza się do $\frac{x + 2}{x(x + 1)}$.'
+title: 'Przykład 3: Odejmowanie ze skróceniem na końcu'
+intro: 'Wyznaczamy dziedzinę i wykonujemy odejmowanie $\frac{x + 3}{x^2 - 1} - \frac{2}{x^2 - x}$.'
+idea: 'Ułamki odejmujemy po sprowadzeniu do wspólnego mianownika – jak przy $\frac{1}{12} + \frac{1}{18}$: rozkładamy mianowniki na czynniki i każdy czynnik bierzemy raz, w najwyższej potędze. Mianownik zostawiamy w postaci iloczynu, a na końcu rozkładamy licznik – może odsłonić czynnik do skrócenia.'
+parts:
+  - label: 'Dziedzina'
+    task: 'x^2 - 1 \neq 0,\ \ x^2 - x \neq 0'
+    steps:
+      - eq: 'x^2 - 1 \neq 0, \quad x^2 - x \neq 0'
+        op: 'Rozkładamy oba mianowniki na czynniki'
+        why: '$x^2 - 1$ to różnica kwadratów, a z $x^2 - x$ wyłączamy $x$ przed nawias.'
+      - eq: '(x - 1)(x + 1) \neq 0, \quad x(x - 1) \neq 0'
+        op: 'Wykluczamy zera czynników: $1$, $-1$ i $0$'
+    final: 'D = \mathbb{R} \setminus \{-1, 0, 1\}'
+  - label: 'Odejmowanie'
+    task: '\frac{x + 3}{x^2 - 1} - \frac{2}{x^2 - x}'
+    steps:
+      - eq: '\frac{x + 3}{x^2 - 1} - \frac{2}{x^2 - x}'
+        op: 'Rozkładamy mianowniki na czynniki'
+      - eq: '\frac{x + 3}{(x - 1)(x + 1)} - \frac{2}{x(x - 1)}'
+        op: 'Rozszerzamy oba ułamki do wspólnego mianownika $x(x - 1)(x + 1)$'
+        why: 'Czynnik $(x - 1)$ jest w obu mianownikach, więc we wspólnym bierzemy go raz. Pierwszemu ułamkowi brakuje czynnika $x$, drugiemu – $(x + 1)$. Mnożymy przez nie licznik i mianownik, czyli mnożymy ułamek przez $1$.'
+      - eq: '\frac{x(x + 3)}{x(x - 1)(x + 1)} - \frac{2(x + 1)}{x(x - 1)(x + 1)}'
+        op: 'Zapisujemy różnicę na jednej kresce, drugi licznik w nawiasie'
+        why: 'Kreska ułamkowa działa jak nawias wokół całego licznika. Minus odejmuje cały iloczyn $2(x + 1)$ – bez nawiasu łatwo napisać $-2x + 2$ zamiast $-2x - 2$.'
+      - eq: '\frac{x(x + 3) - 2(x + 1)}{x(x - 1)(x + 1)}'
+        op: 'Wymnażamy nawiasy w liczniku'
+        why: 'Wymnażamy tylko licznik. Mianownik zostaje w postaci iloczynu, żeby było widać, co da się później skrócić.'
+      - eq: '\frac{x^2 + 3x - 2x - 2}{x(x - 1)(x + 1)}'
+        op: 'Łączymy wyrazy podobne: $3x - 2x = x$'
+      - eq: '\frac{x^2 + x - 2}{x(x - 1)(x + 1)}'
+        op: 'Rozkładamy licznik na czynniki'
+        why: 'Dla $x^2 + x - 2$ mamy $\Delta = 1 + 8 = 9$, więc pierwiastki to $\frac{-1 - 3}{2} = -2$ i $\frac{-1 + 3}{2} = 1$, czyli $x^2 + x - 2 = (x - 1)(x + 2)$. Rozkład odsłania czynnik $(x - 1)$, który jest też w mianowniku.'
+      - eq: '\frac{(x - 1)(x + 2)}{x(x - 1)(x + 1)}'
+        op: 'Skracamy czynnik $(x - 1)$'
+        why: 'Liczba $1$ nie należy do dziedziny, więc $(x - 1) \neq 0$ i wolno przez ten czynnik podzielić licznik i mianownik.'
+    final: '\frac{x + 3}{x^2 - 1} - \frac{2}{x^2 - x} = \frac{x + 2}{x(x + 1)}'
+result: 'Równość zachodzi dla $x \in \mathbb{R} \setminus \{-1, 0, 1\}$. Test dla $x = 2$: wyjściowo $\frac{5}{3} - \frac{2}{2} = \frac{5}{3} - 1 = \frac{2}{3}$, a uproszczony wynik daje $\frac{4}{6} = \frac{2}{3}$.'
 ```
 
 ```steps
@@ -370,72 +384,96 @@ done: Schemat gotowy do użycia!
 title: Zadanie 1 – Dzielenie wyrażeń wymiernych
 prompt: 'Wyznacz dziedzinę i doprowadź wyrażenie $\frac{x^2 - 2x}{x^2 - 1} : \frac{x^2 - 4x + 4}{x + 1}$ do najprostszej postaci.'
 hint: 'Rozłóż wszystkie trzy wielomiany kwadratowe na czynniki i pamiętaj o trzecim warunku dziedziny: licznik dzielnika musi być różny od zera.'
-steps:
-  - label: Krok 1 – Rozkład liczników i mianowników na czynniki
-    eq: '\frac{x(x - 2)}{(x - 1)(x + 1)} : \frac{(x - 2)^2}{x + 1}'
-    op: 'Zapisujemy wszystkie warunki dziedziny dzielenia'
-    why: 'Wykluczamy zera mianownika $(x - 1)(x + 1)$, mianownika $(x + 1)$ oraz licznika dzielnika $(x - 2)^2$.'
-  - label: Krok 2 – Wyznaczenie dziedziny
-    eq: 'D = \mathbb{R} \setminus \{-1, 1, 2\}'
-    op: 'Zamieniamy dzielenie na mnożenie przez odwrotność drugiego ułamka'
-    why: 'W dziedzinie $D$ drugi ułamek jest dobrze określony i niezerowy, więc istnieje jego odwrotność.'
-  - label: Krok 3 – Zamiana na mnożenie
-    eq: '\frac{x(x - 2)}{(x - 1)(x + 1)} \cdot \frac{x + 1}{(x - 2)^2}'
-    op: 'Skracamy wspólne czynniki $(x + 1)$ oraz $(x - 2)$'
-    why: 'W dziedzinie $D$ zachodzi $x \neq -1$ oraz $x \neq 2$, więc oba skracane wyrażenia są różne od zera.'
-  - label: Krok 4 – Postać uproszczona
-    eq: '\frac{x}{(x - 1)(x - 2)}'
-result: 'Dziedziną wyrażenia jest $D = \mathbb{R} \setminus \{-1, 1, 2\}$, a najprostsza postać wynosi $\frac{x}{(x - 1)(x - 2)}$.'
+idea: 'Dzielenie zamieniamy na mnożenie przez odwrotność, więc w dziedzinie wykluczamy zera obu mianowników i licznika dzielnika – po odwróceniu trafi on do mianownika. Wszystkie wielomiany rozkładamy na czynniki i skracamy dopiero w postaci iloczynowej.'
+parts:
+  - label: 'Dziedzina'
+    task: 'x^2 - 1 \neq 0,\ \ x + 1 \neq 0,\ \ x^2 - 4x + 4 \neq 0'
+    steps:
+      - eq: 'x^2 - 1 \neq 0, \quad x + 1 \neq 0, \quad x^2 - 4x + 4 \neq 0'
+        op: 'Rozkładamy na czynniki'
+        why: '$x^2 - 1$ to różnica kwadratów, a $x^2 - 4x + 4$ to kwadrat różnicy $(x - 2)^2$.'
+      - eq: '(x - 1)(x + 1) \neq 0, \quad x + 1 \neq 0, \quad (x - 2)^2 \neq 0'
+        op: 'Wykluczamy zera czynników: $1$, $-1$ i $2$'
+    final: 'D = \mathbb{R} \setminus \{-1, 1, 2\}'
+  - label: 'Uproszczenie'
+    task: '\frac{x^2 - 2x}{x^2 - 1} : \frac{x^2 - 4x + 4}{x + 1}'
+    steps:
+      - eq: '\frac{x^2 - 2x}{x^2 - 1} : \frac{x^2 - 4x + 4}{x + 1}'
+        op: 'Rozkładamy wielomiany na czynniki'
+        why: 'Z $x^2 - 2x$ wyłączamy $x$ przed nawias: $x(x - 2)$. Pozostałe rozkłady mamy z dziedziny.'
+      - eq: '\frac{x(x - 2)}{(x - 1)(x + 1)} : \frac{(x - 2)^2}{x + 1}'
+        op: 'Zamieniamy dzielenie na mnożenie przez odwrotność'
+        why: 'W dziedzinie drugi ułamek jest określony i różny od zera, więc ma odwrotność.'
+      - eq: '\frac{x(x - 2)}{(x - 1)(x + 1)} \cdot \frac{x + 1}{(x - 2)^2}'
+        op: 'Skracamy $(x + 1)$ oraz jeden czynnik $(x - 2)$'
+        why: 'W dziedzinie $x \neq -1$ i $x \neq 2$, więc oba czynniki są niezerowe. Z $(x - 2)^2$ w mianowniku zostaje jedno $(x - 2)$.'
+    final: '\frac{x^2 - 2x}{x^2 - 1} : \frac{x^2 - 4x + 4}{x + 1} = \frac{x}{(x - 1)(x - 2)}'
 ```
 
 ```reveal
 title: Zadanie 2 – Przeciwne znaki w mianownikach i wspólny mianownik
 prompt: 'Wyznacz dziedzinę i wykonaj działania: $\frac{3}{x - 2} + \frac{1}{2 - x} - \frac{4}{x^2 - 4}$.'
 hint: 'Zauważ, że mianownik $2 - x$ to liczba przeciwna do $x - 2$. Po zamianie znaku pierwsze dwa ułamki połączysz od razu bez rozszerzania.'
-steps:
-  - label: Krok 1 – Rozkład mianowników i wyznaczenie dziedziny
-    text: 'Mianowniki to $x - 2$, $-(x - 2)$ oraz $(x - 2)(x + 2)$, więc z dziedziny wykluczamy liczby $2$ oraz $-2$.'
-    eq: 'D = \mathbb{R} \setminus \{-2, 2\}'
-    op: 'Zastępujemy składnik $\frac{1}{2 - x}$ przez $-\frac{1}{x - 2}$ oraz zapisujemy $x^2 - 4$ jako $(x - 2)(x + 2)$'
-    why: 'Wyłączenie znaku minus z mianownika $2 - x$ daje identyczny mianownik $(x - 2)$ jak w pierwszym ułamku.'
-  - label: Krok 2 – Ujednolicenie znaków w mianownikach
-    eq: '\frac{3}{x - 2} - \frac{1}{x - 2} - \frac{4}{(x - 2)(x + 2)}'
-    op: 'Odejmujemy pierwsze dwa ułamki o tym samym mianowniku $(x - 2)$'
-    why: 'Połączenie dwóch ułamków z jednakowym mianownikiem natychmiast upraszcza całe wyrażenie przed szukaniem wspólnego mianownika.'
-  - label: Krok 3 – Połączenie pierwszych dwóch ułamków
-    eq: '\frac{2}{x - 2} - \frac{4}{(x - 2)(x + 2)}'
-    op: 'Rozszerzamy pierwszy ułamek przez czynnik $(x + 2)$ do wspólnego mianownika $(x - 2)(x + 2)$'
-    why: 'Wspólny mianownik $(x - 2)(x + 2)$ zawiera już czynnik $(x - 2)$, więc drugi ułamek pozostaje bez zmian.'
-  - label: Krok 4 – Sprowadzenie do wspólnego mianownika
-    eq: '\frac{2(x + 2) - 4}{(x - 2)(x + 2)}'
-    op: 'Wymnażamy $2(x + 2)$ i redukujemy wyrazy stałe $4 - 4$ w liczniku'
-    why: 'Upraszczamy licznik, aby otrzymać ostateczną postać ułamka.'
-  - label: Krok 5 – Postać końcowa
-    eq: '\frac{2x}{(x - 2)(x + 2)}'
-result: 'Dla $x \in \mathbb{R} \setminus \{-2, 2\}$ wyrażenie jest równe $\frac{2x}{(x - 2)(x + 2)}$ (równoważnie $\frac{2x}{x^2 - 4}$).'
+idea: 'Mianownik $2 - x$ to liczba przeciwna do $x - 2$, bo $2 - x = -(x - 2)$. Minus wyłączamy przed ułamek – wtedy dwa pierwsze ułamki mają ten sam mianownik. Wspólnym mianownikiem wszystkich trzech jest $(x - 2)(x + 2)$, czyli rozłożone $x^2 - 4$.'
+parts:
+  - label: 'Dziedzina'
+    task: 'x - 2 \neq 0,\ \ 2 - x \neq 0,\ \ x^2 - 4 \neq 0'
+    steps:
+      - eq: 'x - 2 \neq 0, \quad 2 - x \neq 0, \quad x^2 - 4 \neq 0'
+        op: 'Rozkładamy $x^2 - 4$ na czynniki'
+        why: 'Różnica kwadratów: $x^2 - 4 = (x - 2)(x + 2)$. Iloczyn jest zerem, gdy zeruje się któryś czynnik.'
+      - eq: 'x - 2 \neq 0, \quad 2 - x \neq 0, \quad (x - 2)(x + 2) \neq 0'
+        op: 'Odczytujemy wykluczone liczby: $2$ i $-2$'
+        why: 'Dwa pierwsze warunki to ten sam warunek $x \neq 2$, bo $2 - x = -(x - 2)$.'
+    final: 'D = \mathbb{R} \setminus \{-2, 2\}'
+  - label: 'Działania'
+    task: '\frac{3}{x - 2} + \frac{1}{2 - x} - \frac{4}{x^2 - 4}'
+    steps:
+      - eq: '\frac{3}{x - 2} + \frac{1}{2 - x} - \frac{4}{x^2 - 4}'
+        op: 'Zamieniamy $\frac{1}{2 - x}$ na $-\frac{1}{x - 2}$ i rozkładamy $x^2 - 4$'
+        why: 'Skoro $2 - x = -(x - 2)$, to $\frac{1}{2 - x} = \frac{1}{-(x - 2)} = -\frac{1}{x - 2}$: podzielić przez $-1$ to to samo, co pomnożyć przez $-1$, więc minus z mianownika przechodzi przed ułamek.'
+      - eq: '\frac{3}{x - 2} - \frac{1}{x - 2} - \frac{4}{(x - 2)(x + 2)}'
+        op: 'Odejmujemy dwa pierwsze ułamki'
+        why: 'Mają ten sam mianownik, więc odejmujemy same liczniki: $3 - 1 = 2$.'
+      - eq: '\frac{2}{x - 2} - \frac{4}{(x - 2)(x + 2)}'
+        op: 'Rozszerzamy pierwszy ułamek przez $(x + 2)$'
+        why: 'Wspólny mianownik to $(x - 2)(x + 2)$ – pierwszemu ułamkowi brakuje tylko czynnika $(x + 2)$. Mnożymy przez niego licznik i mianownik, czyli mnożymy ułamek przez $1$; drugi ułamek zostaje bez zmian.'
+      - eq: '\frac{2(x + 2) - 4}{(x - 2)(x + 2)}'
+        op: 'Wymnażamy $2(x + 2) = 2x + 4$'
+      - eq: '\frac{2x + 4 - 4}{(x - 2)(x + 2)}'
+        op: 'Redukujemy $4 - 4 = 0$'
+    final: '\frac{3}{x - 2} + \frac{1}{2 - x} - \frac{4}{x^2 - 4} = \frac{2x}{(x - 2)(x + 2)}'
+result: 'Wynik dla $x \in \mathbb{R} \setminus \{-2, 2\}$ można też zapisać jako $\frac{2x}{x^2 - 4}$.'
 ```
 
 ```reveal
 title: Zadanie 3 – Wyrażenie złożone łączące odejmowanie, mnożenie i różnicę sześcianów
 prompt: 'Wyznacz dziedzinę i uprość wyrażenie $\left(\frac{1}{x - 1} - \frac{1}{x + 1}\right) \cdot \frac{x^3 - 1}{2x}$.'
 hint: 'Wykonaj najpierw odejmowanie w nawiasie, a w drugim ułamku rozłóż licznik $x^3 - 1$ ze wzoru na różnicę sześcianów.'
-steps:
-  - label: Krok 1 – Wyznaczenie dziedziny ze wszystkich mianowników
-    text: 'Występują trzy mianowniki: $x - 1$, $x + 1$ oraz $2x$. Żaden z nich nie może być zerem.'
-    eq: 'D = \mathbb{R} \setminus \{-1, 0, 1\}'
-    op: 'Sprowadzamy ułamki wewnątrz nawiasu do wspólnego mianownika $(x - 1)(x + 1)$ i zapisujemy różnicę na jednej kresce ułamkowej'
-    why: 'Zgodnie z kolejnością działań najpierw wykonujemy odejmowanie w nawiasie.'
-  - label: Krok 2 – Odejmowanie ułamków w nawiasie
-    eq: '\frac{(x + 1) - (x - 1)}{(x - 1)(x + 1)} \cdot \frac{x^3 - 1}{2x}'
-    op: 'Opuszczamy nawiasy w pierwszym liczniku, pamiętając o zmianie znaku w $-(x - 1)$, oraz rozkładamy $x^3 - 1$'
-    why: 'W pierwszym liczniku uzyskamy prostą liczbę stałą, a rozkład $x^3 - 1 = (x - 1)(x^2 + x + 1)$ odsłoni wspólny czynnik $(x - 1)$.'
-  - label: Krok 3 – Uproszczenie liczników
-    eq: '\frac{2}{(x - 1)(x + 1)} \cdot \frac{(x - 1)(x^2 + x + 1)}{2x}'
-    op: 'Skracamy wspólne czynniki $2$ oraz $(x - 1)$'
-    why: 'Ponieważ $2 \neq 0$, a w dziedzinie $D$ zachodzi $x \neq 1$, skrócenie czynników $2$ oraz $(x - 1)$ jest całkowicie uprawnione.'
-  - label: Krok 4 – Wynik po skróceniu
-    eq: '\frac{x^2 + x + 1}{x(x + 1)}'
-result: 'Dla $x \in \mathbb{R} \setminus \{-1, 0, 1\}$ wyrażenie upraszcza się do $\frac{x^2 + x + 1}{x(x + 1)}$.'
+idea: 'Kolejność działań jak w liczbach: najpierw odejmowanie w nawiasie (wspólny mianownik), potem mnożenie. Licznik $x^3 - 1$ rozkładamy ze wzoru na różnicę sześcianów – odsłoni czynnik $(x - 1)$ do skrócenia.'
+parts:
+  - label: 'Dziedzina'
+    task: 'x - 1 \neq 0,\ \ x + 1 \neq 0,\ \ 2x \neq 0'
+    steps:
+      - eq: 'x - 1 \neq 0, \quad x + 1 \neq 0, \quad 2x \neq 0'
+        op: 'Wykluczamy zera trzech mianowników: $1$, $-1$ i $0$'
+    final: 'D = \mathbb{R} \setminus \{-1, 0, 1\}'
+  - label: 'Uproszczenie'
+    task: '\left(\frac{1}{x - 1} - \frac{1}{x + 1}\right) \cdot \frac{x^3 - 1}{2x}'
+    steps:
+      - eq: '\left(\frac{1}{x - 1} - \frac{1}{x + 1}\right) \cdot \frac{x^3 - 1}{2x}'
+        op: 'Sprowadzamy ułamki w nawiasie do wspólnego mianownika $(x - 1)(x + 1)$'
+        why: 'Pierwszy ułamek rozszerzamy przez $(x + 1)$, drugi przez $(x - 1)$. Różnicę zapisujemy na jednej kresce, każdy licznik w nawiasie – kreska działa jak nawias.'
+      - eq: '\frac{(x + 1) - (x - 1)}{(x - 1)(x + 1)} \cdot \frac{x^3 - 1}{2x}'
+        op: 'Opuszczamy nawiasy w pierwszym liczniku'
+        why: 'Minus przed $(x - 1)$ zmienia znaki obu wyrazów: $x + 1 - x + 1 = 2$.'
+      - eq: '\frac{2}{(x - 1)(x + 1)} \cdot \frac{x^3 - 1}{2x}'
+        op: 'Rozkładamy $x^3 - 1$ ze wzoru na różnicę sześcianów'
+        why: '$a^3 - b^3 = (a - b)(a^2 + ab + b^2)$, więc $x^3 - 1 = (x - 1)(x^2 + x + 1)$. Rozkład odsłania czynnik $(x - 1)$, który jest też w mianowniku.'
+      - eq: '\frac{2}{(x - 1)(x + 1)} \cdot \frac{(x - 1)(x^2 + x + 1)}{2x}'
+        op: 'Skracamy czynniki $2$ oraz $(x - 1)$'
+        why: 'Iloczyn dwóch ułamków to jeden ułamek z iloczynem liczników i iloczynem mianowników, więc licznik jednego wolno skracać z mianownikiem drugiego. Czynnik $2$ jest niezerowy, a $(x - 1) \neq 0$, bo $1 \notin D$.'
+    final: '\left(\frac{1}{x - 1} - \frac{1}{x + 1}\right) \cdot \frac{x^3 - 1}{2x} = \frac{x^2 + x + 1}{x(x + 1)}'
 ```
 
 ## Sprawdź się

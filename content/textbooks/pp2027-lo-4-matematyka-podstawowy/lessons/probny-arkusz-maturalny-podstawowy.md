@@ -254,51 +254,50 @@ prompt: |
   \frac{2x}{x - 3} + \frac{6}{x + 3} = \frac{36}{x^2 - 9}
   $$
 hint: 'Zacznij od wyznaczenia dziedziny. Zauważ, że $x^2 - 9 = (x - 3)(x + 3)$ to wspólny mianownik dla wszystkich ułamków w równaniu.'
+idea: 'Ułamek ma sens tylko wtedy, gdy jego mianownik nie jest zerem – dlatego najpierw dziedzina. Wszystkie mianowniki są czynnikami $x^2 - 9 = (x - 3)(x + 3)$ (różnica kwadratów), więc mnożąc obie strony przez to wyrażenie, usuwamy ułamki naraz. Dostajemy równanie kwadratowe, a jego pierwiastki konfrontujemy z dziedziną.'
 steps:
-  - label: 'Krok 1 – Dziedzina równania'
-    text: 'W równaniu wymiernym żaden mianownik nie może przyjąć wartości zero. Sprawdzamy więc, dla jakich liczb mianowniki są niezerowe:'
-    eq: x - 3 \neq 0 \quad \text{oraz} \quad x + 3 \neq 0
-    op: 'Wyznaczamy wartości wykluczone z dziedziny'
-    why: 'Z warunku $x - 3 \neq 0$ otrzymujemy $x \neq 3$, a z warunku $x + 3 \neq 0$ dostajemy $x \neq -3$. Trzeci mianownik rozkłada się ze wzoru skróconego mnożenia jako $x^2 - 9 = (x - 3)(x + 3)$, więc zeruje się dokładnie dla tych samych dwóch liczb.'
-  - eq: D = \mathbb{R} \setminus \{-3,\, 3\}
+  - label: 'Dziedzina'
+    text: 'Żaden mianownik nie może być zerem. Trzeci mianownik to $x^2 - 9 = (x - 3)(x + 3)$, więc zeruje się dla tych samych liczb co dwa pierwsze:'
+    eq: 'x - 3 \neq 0 \quad \text{oraz} \quad x + 3 \neq 0'
+    op: 'Wykluczamy $x = 3$ i $x = -3$'
+  - eq: 'D = \mathbb{R} \setminus \{-3,\, 3\}'
     op: 'Mnożymy obie strony równania przez $(x - 3)(x + 3)$'
-    why: 'Wyrażenie $(x - 3)(x + 3) = x^2 - 9$ jest wspólnym mianownikiem wszystkich trzech ułamków. Ponieważ w dziedzinie $D$ ma ono wartość różną od zera, pomnożenie obu stron usuwa wszystkie ułamki w jednym kroku bez wprowadzania nielegalnego mnożenia przez zero.'
-  - label: 'Krok 2 – Usunięcie mianowników'
-    eq: 2x(x + 3) + 6(x - 3) = 36
+    why: 'To wspólny mianownik wszystkich trzech ułamków. W dziedzinie jest różny od zera, a mnożenie obu stron przez liczbę różną od zera nie zmienia rozwiązań – nie wprowadzamy „nielegalnego” mnożenia przez zero.'
+  - label: 'Równanie bez ułamków'
+    eq: '2x(x + 3) + 6(x - 3) = 36'
     note: 'W pierwszym ułamku skrócił się czynnik $(x - 3)$, w drugim czynnik $(x + 3)$, a po prawej stronie cały mianownik $(x - 3)(x + 3)$.'
     op: 'Wymnażamy nawiasy po lewej stronie'
-    why: 'Aby połączyć składniki zawierające $x^2$, $x$ oraz liczby stałe, musimy opuścić nawiasy: $2x(x + 3) = 2x^2 + 6x$ oraz $6(x - 3) = 6x - 18$.'
-  - eq: 2x^2 + 6x + 6x - 18 = 36
-    op: 'Redukujemy wyrazy podobne i przenosimy $36$ na lewą stronę'
-    why: 'Dodajemy $6x + 6x = 12x$ oraz odejmujemy $36$ od obu stron ($-18 - 36 = -54$). Zbieramy wszystko po lewej stronie, aby otrzymać równanie kwadratowe w postaci ogólnej $ax^2 + bx + c = 0$.'
-  - eq: 2x^2 + 12x - 54 = 0
-    op: 'Dzielimy obie strony równania przez $2$'
-    why: 'Wszystkie trzy współczynniki ($2$, $12$ i $-54$) są parzyste. Podzielenie przez niezerową liczbę $2$ nie zmienia rozwiązań równania, a wyraźnie upraszcza liczby przed liczeniem wyróżnika $\Delta$.'
-  - eq: x^2 + 6x - 27 = 0
-    op: 'Obliczamy wyróżnik $\Delta = b^2 - 4ac$'
-    why: 'Współczynniki równania wynoszą $a = 1$, $b = 6$ oraz $c = -27$. Wyróżnik pozwala sprawdzić, ile pierwiastków ma równanie kwadratowe, i wyznaczyć je z gotowego wzoru.'
-  - label: 'Krok 3 – Rozwiązanie równania kwadratowego'
-    eq: \Delta = 6^2 - 4 \cdot 1 \cdot (-27)
-    op: 'Wykonujemy potęgowanie i mnożenie z uwzględnieniem znaków'
-    why: 'Mamy $6^2 = 36$ oraz $-4 \cdot (-27) = +108$ (iloczyn dwóch liczb ujemnych jest dodatni).'
-  - eq: \Delta = 36 + 108 = 144
+    why: 'Rozdzielność mnożenia względem dodawania: $2x(x + 3) = 2x^2 + 6x$ oraz $6(x - 3) = 6x - 18$.'
+  - eq: '2x^2 + 6x + 6x - 18 = 36'
+    op: 'Redukujemy wyrazy podobne: $6x + 6x = 12x$'
+  - eq: '2x^2 + 12x - 18 = 36'
+    op: 'Odejmujemy $36$ od obu stron'
+    why: 'Zbieramy wszystko po lewej, żeby po prawej było zero – dopiero wtedy działa wzór na pierwiastki równania kwadratowego. $-18 - 36 = -54$.'
+  - eq: '2x^2 + 12x - 54 = 0'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Wszystkie trzy współczynniki ($2$, $12$ i $-54$) są parzyste. Dzielenie obu stron przez liczbę różną od zera nie zmienia rozwiązań, a zmniejsza liczby przed liczeniem $\Delta$.'
+  - label: 'Równanie kwadratowe'
+    eq: 'x^2 + 6x - 27 = 0'
+    op: 'Wyróżnik $\Delta = b^2 - 4ac$ dla $a = 1$, $b = 6$, $c = -27$'
+    why: 'Wyróżnik mówi, ile pierwiastków ma równanie kwadratowe: $\Delta > 0$ – dwa, $\Delta = 0$ – jeden, $\Delta < 0$ – żadnego.'
+  - eq: '\Delta = 6^2 - 4 \cdot 1 \cdot (-27)'
+    op: 'Liczymy z uwzględnieniem znaków'
+    why: 'Iloczyn dwóch liczb ujemnych jest dodatni: $-4 \cdot (-27) = +108$.'
+  - eq: '\Delta = 36 + 108 = 144'
     note: 'Ponieważ $\Delta > 0$, obliczamy pierwiastek: $\sqrt{\Delta} = \sqrt{144} = 12$.'
-    op: 'Wyznaczamy oba pierwiastki ze wzorów $x_{1,2} = \frac{-b \pm \sqrt{\Delta}}{2a}$'
-    why: 'Podstawiamy $b = 6$, $a = 1$ oraz $\sqrt{\Delta} = 12$, aby uzyskać dwie kandydatki na rozwiązania.'
-  - eq: x_1 = \frac{-6 - 12}{2} = -9
-    op: 'Obliczamy drugi pierwiastek ze znakiem plus'
-    why: 'Sprawdzamy drugą wartość z tego samego wzoru na pierwiastki równania kwadratowego.'
-  - eq: x_2 = \frac{-6 + 12}{2} = 3
-    op: 'Porównujemy obie otrzymane liczby z dziedziną $D$'
-    why: 'Każde rozwiązanie równania wymiernego musi należeć do dziedziny wyznaczonej w Kroku 1. Jeśli pierwiastek zeruje którykolwiek mianownik, musimy go odrzucić.'
-  - label: 'Krok 4 – Weryfikacja z dziedziną'
-    text: |
-      - Liczba $x_2 = 3$ **nie należy do dziedziny** $D = \mathbb{R} \setminus \{-3,\, 3\}$, ponieważ zeruje mianowniki $x - 3$ oraz $x^2 - 9$ – dlatego ją odrzucamy.
-      - Liczba $x_1 = -9$ **należy do dziedziny** $D$. Możemy ją dodatkowo sprawdzić podstawieniem do równania wyjściowego:
-    eq: L = \frac{2 \cdot (-9)}{-9 - 3} + \frac{6}{-9 + 3} = \frac{-18}{-12} + \frac{6}{-6} = \frac{3}{2} - 1 = \frac{1}{2}
-    op: 'Porównujemy lewą stronę $L$ z prawą stroną $P$'
-    why: 'Podstawienie do obu stron daje natychmiastową pewność, że w rachunkach nie pojawił się błąd znaku.'
-  - eq: P = \frac{36}{(-9)^2 - 9} = \frac{36}{72} = \frac{1}{2}
+    op: 'Pierwiastki ze wzoru $x_{1,2} = \frac{-b \pm \sqrt{\Delta}}{2a}$ – najpierw ze znakiem minus'
+  - eq: 'x_1 = \frac{-6 - 12}{2} = -9'
+    op: 'Drugi pierwiastek – ze znakiem plus'
+  - eq: 'x_2 = \frac{-6 + 12}{2} = 3'
+    op: 'Porównujemy oba pierwiastki z dziedziną $D$'
+    why: 'Liczba $x_2 = 3$ zeruje mianowniki $x - 3$ oraz $x^2 - 9$, więc nie należy do $D$ – odrzucamy ją. Liczba $x_1 = -9$ należy do $D$.'
+  - label: 'Sprawdzenie'
+    text: 'Wstawiamy $x = -9$ do lewej strony równania wyjściowego:'
+    eq: 'L = \frac{2 \cdot (-9)}{-9 - 3} + \frac{6}{-9 + 3} = \frac{-18}{-12} + \frac{6}{-6} = \frac{3}{2} - 1 = \frac{1}{2}'
+    op: 'I do prawej strony'
+    why: 'Podstawienie do obu stron daje pewność, że w rachunkach nie pojawił się błąd znaku.'
+  - eq: 'P = \frac{36}{(-9)^2 - 9} = \frac{36}{72} = \frac{1}{2}'
+final: 'x = -9'
 result: 'Ponieważ $L = P$ oraz $-9 \in D$, jedynym rozwiązaniem równania jest $x = -9$.'
 answer: |
   **Schemat punktowania (0–3 pkt):**
@@ -311,28 +310,26 @@ answer: |
 title: 'Zadanie 10 (2 pkt) – Dowód podzielności'
 prompt: 'Wykaż, że dla każdej liczby całkowitej nieparzystej $n$ liczba $n^2 - 1$ jest podzielna przez $8$.'
 hint: 'Zapisz dowolną liczbę nieparzystą $n$ w postaci algebraicznej $n = 2k + 1$ (gdzie $k \in \mathbb{Z}$), wstaw ją do wyrażenia $n^2 - 1$ i wyłącz wspólny czynnik przed nawias.'
+task: 'n^2 - 1 = 8m \quad (m \in \mathbb{Z})'
+idea: 'Przykłady ($n = 3$, $n = 5$) nie wystarczą – twierdzenie dotyczy nieskończenie wielu liczb, więc dowolną liczbę nieparzystą zapisujemy wzorem $n = 2k + 1$. Plan: przekształcić $n^2 - 1$ do iloczynu $4 \cdot k(k + 1)$, a potem pokazać, że $k(k + 1)$ jest parzyste – razem da to czynnik $4 \cdot 2 = 8$.'
 steps:
-  - label: 'Krok 1 – Ogólny zapis liczby nieparzystej'
-    text: 'Nie wolno sprawdzać pojedynczych przykładów ($n = 3$, $n = 5$), bo dowód musi objąć nieskończenie wiele liczb. Każdą liczbę całkowitą nieparzystą zapisujemy więc ogólnie za pomocą parametru $k \in \mathbb{Z}$:'
-    eq: n = 2k + 1
-    op: 'Podstawiamy $n = 2k + 1$ do badanego wyrażenia $n^2 - 1$'
-    why: 'Zastępując symbol $n$ jawnym wzorem liczby nieparzystej, możemy przekształcić całe wyrażenie algebraicznie i wydobyć z niego czynnik $8$.'
-  - label: 'Krok 2 – Przekształcenie algebraiczne'
-    eq: n^2 - 1 = (2k + 1)^2 - 1
-    op: 'Podnosimy dwumian $(2k + 1)$ do kwadratu ze wzoru $(a + b)^2 = a^2 + 2ab + b^2$'
-    why: 'Rozwinięcie kwadratu ujawnia składnik $+1$, który natychmiast zniesie się z końcowym $-1$.'
-  - eq: n^2 - 1 = 4k^2 + 4k + 1 - 1
+  - text: 'Każda liczba nieparzysta to liczba parzysta $2k$ powiększona o $1$:'
+    eq: 'n = 2k + 1, \quad k \in \mathbb{Z}'
+    op: 'Wstawiamy $n = 2k + 1$ do wyrażenia $n^2 - 1$'
+    why: 'Zastępując $n$ jawnym wzorem, przekształcamy wyrażenie algebraicznie – a to, co wyjdzie dla dowolnego $k$, jest prawdziwe dla wszystkich liczb nieparzystych naraz.'
+  - eq: 'n^2 - 1 = (2k + 1)^2 - 1'
+    op: 'Rozwijamy kwadrat sumy: $(a + b)^2 = a^2 + 2ab + b^2$'
+    why: 'Tu $(2k)^2 = 4k^2$, $2 \cdot 2k \cdot 1 = 4k$ oraz $1^2 = 1$. Składnik $+1$ za chwilę zniesie się z końcowym $-1$.'
+  - eq: 'n^2 - 1 = 4k^2 + 4k + 1 - 1'
     op: 'Redukujemy $+1 - 1 = 0$'
-    why: 'Po uproszczeniu zostają wyłącznie wyrazy podzielne przez $4$.'
-  - eq: n^2 - 1 = 4k^2 + 4k
+  - eq: 'n^2 - 1 = 4k^2 + 4k'
     op: 'Wyłączamy wspólny czynnik $4k$ przed nawias'
-    why: 'Rozkład na iloczyn jest kluczowy w dowodach podzielności, ponieważ pozwala badać dzielniki każdego czynnika osobno.'
-  - eq: n^2 - 1 = 4k(k + 1)
-    op: 'Analizujemy parzystość iloczynu dwóch kolejnych liczb całkowitych $k$ oraz $k + 1$'
-    why: 'Mamy już czynnik $4$. Aby uzyskać podzielność przez $8 = 4 \cdot 2$, wystarczy uzasadnić, że iloczyn $k(k + 1)$ jest zawsze parzysty.'
-  - label: 'Krok 3 – Uzasadnienie czynnika $2$ i zakończenie dowodu'
-    text: 'Liczby $k$ oraz $k + 1$ to dwie kolejne liczby całkowite, więc dokładnie jedna z nich jest parzysta. Ich iloczyn jest zatem parzysty i można go zapisać jako $k(k + 1) = 2m$ dla pewnej liczby całkowitej $m \in \mathbb{Z}$:'
-    eq: n^2 - 1 = 4 \cdot 2m = 8m
+    why: 'Iloczyn łatwiej zbadać niż sumę: podzielność iloczynu wynika z podzielności jego czynników. Czynnik $4$ już mamy – do $8 = 4 \cdot 2$ brakuje jeszcze dwójki.'
+  - eq: 'n^2 - 1 = 4k(k + 1)'
+    op: 'Iloczyn dwóch kolejnych liczb całkowitych jest parzysty: $k(k + 1) = 2m$'
+    why: 'Z dwóch kolejnych liczb całkowitych $k$ i $k + 1$ dokładnie jedna jest parzysta, a iloczyn z parzystym czynnikiem sam jest parzysty – czyli równy $2m$ dla pewnej liczby całkowitej $m$.'
+  - eq: 'n^2 - 1 = 4 \cdot 2m'
+final: 'n^2 - 1 = 8m \quad (m \in \mathbb{Z})'
 result: 'Ponieważ $m \in \mathbb{Z}$, wyrażenie $8m$ jest wielokrotnością $8$. Liczba $n^2 - 1$ jest więc podzielna przez $8$ dla każdej liczby całkowitej nieparzystej $n$, co kończy dowód.'
 answer: |
   *(Uwaga: podstawienie kilku przykładów, np. $n = 3$ lub $n = 5$, NIE jest dowodem i daje $0$ punktów!)*
@@ -346,35 +343,44 @@ answer: |
 title: 'Zadanie 11 (3 pkt) – Ciąg geometryczny z parametrem'
 prompt: 'Liczby $(x + 1,\; 2x - 1,\; 3x + 1)$ w podanej kolejności są trzema początkowymi wyrazami **rosnącego** ciągu geometrycznego. Wyznacz wartość $x$, trzy początkowe wyrazy tego ciągu oraz jego iloraz $q$.'
 hint: 'Zastosuj zależność między trzema kolejnymi wyrazami ciągu geometrycznego ($a_2^2 = a_1 \cdot a_3$). Otrzymasz dwie wartości $x$ – nie dziel równania przez $x$ i sprawdź, dla której z nich ciąg jest naprawdę rosnący!'
-steps:
-  - label: 'Krok 1 – Ułożenie równania z własności ciągu geometrycznego'
-    text: 'Dla trzech kolejnych wyrazów ciągu geometrycznego $(a_1, a_2, a_3)$ kwadrat wyrazu środkowego równa się iloczynowi skrajnych: $a_2^2 = a_1 \cdot a_3$. Podstawiamy dane wyrażenia:'
-    eq: (2x - 1)^2 = (x + 1)(3x + 1)
-    op: 'Podnosimy lewą stronę do kwadratu i wymnażamy nawiasy po prawej'
-    why: 'Z lewej strony stosujemy wzór $(a - b)^2 = a^2 - 2ab + b^2$, a po prawej mnożymy każdy składnik pierwszego nawiasu przez każdy składnik drugiego.'
-  - eq: 4x^2 - 4x + 1 = 3x^2 + x + 3x + 1
-    op: 'Redukujemy wyrazy podobne po prawej stronie'
-    why: 'Łączymy $x + 3x = 4x$, aby porównać obie strony równania.'
-  - eq: 4x^2 - 4x + 1 = 3x^2 + 4x + 1
-    op: 'Przenosimy wszystkie wyrazy na lewą stronę równania'
-    why: 'Odejmujemy $3x^2 + 4x + 1$ od obu stron. Wyrazy $+1$ po obu stronach znoszą się, a po prawej zostaje zero.'
-  - label: 'Krok 2 – Rozwiązanie bez dzielenia przez $x$'
-    eq: x^2 - 8x = 0
-    op: 'Wyłączamy $x$ przed nawias (nie dzielimy przez $x$!)'
-    why: 'Dzielenie równania przez niewiadomą $x$ bez zbadania przypadku $x = 0$ grozi utratą rozwiązania. Rozkład na iloczyn zachowuje wszystkie pierwiastki.'
-  - eq: x(x - 8) = 0
-    op: 'Przyrównujemy każdy czynnik do zera'
-    why: 'Iloczyn dwóch liczb jest równy zero wtedy i tylko wtedy, gdy co najmniej jeden z czynników wynosi zero.'
-  - eq: x = 0 \quad \text{lub} \quad x = 8
-    op: 'Sprawdzamy warunek z treści zadania: ciąg musi być rosnący'
-    why: 'Oba rozwiązania spełniają równość $a_2^2 = a_1 \cdot a_3$, ale treść wymaga dodatkowo, aby ciąg był ściśle rosnący.'
-  - label: 'Krok 3 – Weryfikacja obu kandydatów i obliczenie ilorazu $q$'
-    text: |
-      - Dla $x = 0$ wyrazy wynoszą $(1,\; -1,\; 1)$, a iloraz $q = -1$. Ciąg jest naprzemienny (nie jest rosnący), więc **odrzucamy $x = 0$**.
-      - Dla $x = 8$ wyrazy wynoszą $(8 + 1,\; 16 - 1,\; 24 + 1) = (9,\; 15,\; 25)$. Obliczamy iloraz $q$:
-    eq: q = \frac{a_2}{a_1} = \frac{15}{9} = \frac{5}{3}
-    note: 'Kontrola trzeciego wyrazu: $15 \cdot \frac{5}{3} = 25$. Ponieważ $a_1 = 9 > 0$ oraz $q = \frac{5}{3} > 1$, ciąg jest rosnący.'
-result: 'Szukana wartość to $x = 8$, trzy początkowe wyrazy ciągu to $(9,\; 15,\; 25)$, a iloraz wynosi $q = \frac{5}{3}$.'
+idea: 'W ciągu geometrycznym każdy wyraz to poprzedni razy iloraz $q$: $a_2 = a_1 q$, $a_3 = a_2 q$. Stąd $a_2^2 = a_1 q \cdot a_2 = a_1 \cdot a_3$. Z tej równości wyznaczamy kandydatów na $x$ – bez dzielenia przez $x$ – a potem sprawdzamy warunek „rosnący”.'
+parts:
+  - label: 'a) równanie z własności $a_2^2 = a_1 \cdot a_3$'
+    task: '(2x - 1)^2 = (x + 1)(3x + 1)'
+    steps:
+      - eq: '(2x - 1)^2 = (x + 1)(3x + 1)'
+        op: 'Rozwijamy kwadrat różnicy po lewej'
+        why: 'Wzór $(a - b)^2 = a^2 - 2ab + b^2$: tu $(2x)^2 = 4x^2$, $2 \cdot 2x \cdot 1 = 4x$ oraz $1^2 = 1$.'
+      - eq: '4x^2 - 4x + 1 = (x + 1)(3x + 1)'
+        op: 'Wymnażamy nawiasy po prawej – każdy wyraz przez każdy'
+      - eq: '4x^2 - 4x + 1 = 3x^2 + x + 3x + 1'
+        op: 'Redukujemy wyrazy podobne: $x + 3x = 4x$'
+      - eq: '4x^2 - 4x + 1 = 3x^2 + 4x + 1'
+        op: 'Odejmujemy $3x^2 + 4x + 1$ od obu stron'
+        why: 'Jak na wadze: zdejmujemy z obu stron to samo. Jedynki się znoszą, a po prawej zostaje zero – takie równanie rozwiążemy rozkładem na czynniki.'
+      - eq: 'x^2 - 8x = 0'
+        op: 'Wyłączamy $x$ przed nawias (nie dzielimy przez $x$!)'
+        why: 'Dzielić przez $x$ wolno tylko wtedy, gdy $x \neq 0$ – a tego nie wiemy. Po podzieleniu zgubilibyśmy rozwiązanie $x = 0$; rozkład na iloczyn zachowuje wszystkie pierwiastki.'
+      - eq: 'x(x - 8) = 0'
+        op: 'Przyrównujemy każdy czynnik do zera'
+        why: 'Iloczyn dwóch liczb jest równy zero wtedy i tylko wtedy, gdy co najmniej jeden z czynników wynosi zero.'
+    final: 'x = 0 \quad \text{lub} \quad x = 8'
+  - label: 'b) kandydat $x = 0$'
+    task: '(x + 1,\; 2x - 1,\; 3x + 1) = (1,\; -1,\; 1)'
+    idea: 'Oba kandydaty spełniają równość $a_2^2 = a_1 \cdot a_3$, ale treść wymaga ciągu rosnącego – podstawiamy i patrzymy na wyrazy.'
+    steps:
+      - eq: 'q = \frac{-1}{1} = -1'
+        op: 'Sprawdzamy, czy ciąg rośnie'
+        why: 'Przy ujemnym ilorazie znaki kolejnych wyrazów się przeplatają – ciąg skacze w dół i w górę, więc nie jest rosnący.'
+    final: '\text{odrzucamy } x = 0'
+  - label: 'c) kandydat $x = 8$: wyrazy i iloraz'
+    task: '(x + 1,\; 2x - 1,\; 3x + 1) = (9,\; 15,\; 25)'
+    steps:
+      - text: 'Dla $x = 8$: $(8 + 1,\; 16 - 1,\; 24 + 1) = (9,\; 15,\; 25)$. Iloraz to drugi wyraz podzielony przez pierwszy:'
+        eq: 'q = \frac{a_2}{a_1} = \frac{15}{9}'
+        op: 'Skracamy przez $3$'
+    final: 'q = \frac{5}{3}'
+result: 'Szukana wartość to $x = 8$, trzy początkowe wyrazy ciągu to $(9,\; 15,\; 25)$, a iloraz wynosi $q = \frac{5}{3}$. Kontrola trzeciego wyrazu: $15 \cdot \frac{5}{3} = 25$. Ponieważ $a_1 = 9 > 0$ oraz $q = \frac{5}{3} > 1$, każdy wyraz jest większy od poprzedniego – ciąg jest rosnący.'
 answer: |
   **Schemat punktowania (0–3 pkt):**
   - **1 pkt** – zapisanie równania $(2x - 1)^2 = (x + 1)(3x + 1)$ i sprowadzenie go do postaci $x^2 - 8x = 0$,
@@ -386,41 +392,53 @@ answer: |
 title: 'Zadanie 12 (4 pkt) – Geometria analityczna: prosta prostopadła i pole trójkąta'
 prompt: 'Dane są punkty $A = (2, 3)$ oraz $B = (8, 7)$. Wyznacz równanie prostej $k$ przechodzącej przez punkt $A$ i prostopadłej do prostej $AB$. Następnie wyznacz współrzędne punktu $C$ przecięcia prostej $k$ z osią $OX$ oraz oblicz pole trójkąta $ABC$.'
 hint: 'Oblicz współczynnik kierunkowy prostej $AB$ ze wzoru $a_{AB} = \frac{y_B - y_A}{x_B - x_A}$. Zauważ też, że skoro prosta $k$ jest prostopadła do $AB$ i przechodzi przez $A$, to trójkąt $ABC$ jest **prostokątny** przy wierzchołku $A$!'
-steps:
-  - label: 'Krok 1 – Współczynnik kierunkowy prostej $AB$'
-    eq: a_{AB} = \frac{y_B - y_A}{x_B - x_A} = \frac{7 - 3}{8 - 2} = \frac{4}{6} = \frac{2}{3}
-    op: 'Wyznaczamy współczynnik kierunkowy $a_k$ z warunku prostopadłości'
-    why: 'Dwie proste nierównoległe do osi układu są prostopadłe wtedy i tylko wtedy, gdy iloczyn ich współczynników kierunkowych wynosi $-1$.'
-  - label: 'Krok 2 – Równanie prostej $k$ prostopadłej do $AB$'
-    eq: \frac{2}{3} \cdot a_k = -1
-    op: 'Mnożymy obie strony przez odwrotność $\frac{3}{2}$'
-    why: 'Izolujemy nieznany współczynnik $a_k$ po lewej stronie równania.'
-  - eq: a_k = -\frac{3}{2}
-    op: 'Podstawiamy punkt $A = (2, 3)$ do równania kierunkowego $y = -\frac{3}{2}x + b$'
-    why: 'Prosta $k$ ma przechodzić przez punkt $A$, więc jego współrzędne muszą spełniać jej równanie. Dzięki temu wyznaczymy wyraz wolny $b$.'
-  - eq: 3 = -\frac{3}{2} \cdot 2 + b
-    op: 'Skracamy dwójkę i dodajemy $3$ do obu stron'
-    why: 'Po prawej stronie dostajemy $-3 + b$, więc dodanie $3$ od razu daje wartość $b$.'
-  - eq: b = 6
-    note: 'Równanie szukanej prostej to $k\colon y = -\frac{3}{2}x + 6$.'
-    op: 'Wstawiamy $y = 0$, aby znaleźć punkt przecięcia $C$ z osią $OX$'
-    why: 'Każdy punkt leżący na osi poziomej $OX$ ma drugą współrzędną równą zero.'
-  - label: 'Krok 3 – Wyznaczenie punktu $C$'
-    eq: 0 = -\frac{3}{2}x + 6
-    op: 'Przenosimy $-\frac{3}{2}x$ na lewą stronę i mnożymy przez $\frac{2}{3}$'
-    why: 'Otrzymujemy $\frac{3}{2}x = 6$, a po pomnożeniu przez $\frac{2}{3}$ wyznaczamy odciętą punktu $C$.'
-  - eq: x = 4
-    note: 'Współrzędne punktu przecięcia wynoszą $C = (4, 0)$.'
-    op: 'Obliczamy długości przyprostokątnych $AB$ oraz $AC$'
-    why: 'Ponieważ punkt $C$ leży na prostej $k$ prostopadłej do $AB$ w punkcie $A$, kąt $\sphericalangle BAC$ jest prosty. Pole trójkąta prostokątnego policzymy najprościej jako połowę iloczynu przyprostokątnych.'
-  - label: 'Krok 4 – Długości boków i pole trójkąta $ABC$'
-    eq: \lvert AB \rvert = \sqrt{(8 - 2)^2 + (7 - 3)^2} = \sqrt{36 + 16} = \sqrt{52} = 2\sqrt{13}
-    op: 'Tym samym wzorem na odległość liczymy długość odcinka $AC$'
-    why: 'Podstawiamy współrzędne punktów $A = (2, 3)$ oraz $C = (4, 0)$.'
-  - eq: \lvert AC \rvert = \sqrt{(4 - 2)^2 + (0 - 3)^2} = \sqrt{4 + 9} = \sqrt{13}
-    op: 'Obliczamy pole trójkąta prostokątnego ze wzoru $P = \frac{1}{2} \lvert AB \rvert \cdot \lvert AC \rvert$'
-    why: 'Iloczyn $\sqrt{13} \cdot \sqrt{13} = 13$ usuwa pierwiastki i daje dokładną liczbę całkowitą.'
-  - eq: P_{\triangle ABC} = \frac{1}{2} \cdot 2\sqrt{13} \cdot \sqrt{13} = 13
+idea: 'Współczynnik kierunkowy prostej mówi, o ile wzrośnie $y$, gdy $x$ wzrośnie o $1$. Dwie proste nierównoległe do osi układu są prostopadłe wtedy i tylko wtedy, gdy iloczyn ich współczynników wynosi $-1$. Prosta $k$ jest prostopadła do $AB$ w punkcie $A$, więc trójkąt $ABC$ ma kąt prosty przy $A$ – jego pole to połowa iloczynu przyprostokątnych.'
+parts:
+  - label: 'a) współczynnik kierunkowy prostej $AB$'
+    task: 'a_{AB} = \frac{y_B - y_A}{x_B - x_A}'
+    idea: 'Od $A$ do $B$ idziemy $8 - 2 = 6$ w prawo i $7 - 3 = 4$ w górę – nachylenie to wzrost $y$ przypadający na jednostkę $x$.'
+    steps:
+      - eq: 'a_{AB} = \frac{7 - 3}{8 - 2} = \frac{4}{6}'
+        op: 'Skracamy przez $2$'
+    final: 'a_{AB} = \frac{2}{3}'
+  - label: 'b) równanie prostej $k$'
+    task: 'y = a_k x + b'
+    idea: 'Najpierw $a_k$ z warunku prostopadłości $a_{AB} \cdot a_k = -1$, potem $b$ – punkt $A = (2, 3)$ leży na prostej $k$, więc jego współrzędne spełniają jej równanie.'
+    steps:
+      - eq: '\frac{2}{3} \cdot a_k = -1'
+        op: 'Mnożymy obie strony przez odwrotność $\frac{3}{2}$'
+        why: 'Liczba pomnożona przez swoją odwrotność daje $1$: $\frac{3}{2} \cdot \frac{2}{3} = 1$, więc po lewej zostaje samo $a_k$.'
+      - eq: 'a_k = -\frac{3}{2}'
+        op: 'Wstawiamy $A = (2, 3)$ do równania $y = -\frac{3}{2}x + b$'
+      - eq: '3 = -\frac{3}{2} \cdot 2 + b'
+        op: 'Liczymy $-\frac{3}{2} \cdot 2 = -3$'
+      - eq: '3 = -3 + b'
+        op: 'Dodajemy $3$ do obu stron'
+      - eq: 'b = 6'
+    final: 'k\colon y = -\frac{3}{2}x + 6'
+  - label: 'c) punkt $C$ przecięcia z osią $OX$'
+    task: '-\frac{3}{2}x + 6 = 0'
+    idea: 'Każdy punkt osi $OX$ ma drugą współrzędną równą zero – wstawiamy $y = 0$ do równania prostej $k$.'
+    steps:
+      - eq: '0 = -\frac{3}{2}x + 6'
+        op: 'Dodajemy $\frac{3}{2}x$ do obu stron'
+      - eq: '\frac{3}{2}x = 6'
+        op: 'Mnożymy obie strony przez $\frac{2}{3}$'
+        why: 'Odwrotność $\frac{3}{2}$ zostawia po lewej samo $x$, a po prawej $6 \cdot \frac{2}{3} = 4$.'
+      - eq: 'x = 4'
+    final: 'C = (4, 0)'
+  - label: 'd) pole trójkąta $ABC$'
+    task: 'P_{\triangle ABC} = \frac{1}{2} \lvert AB \rvert \cdot \lvert AC \rvert'
+    idea: 'Kąt $\sphericalangle BAC$ jest prosty, bo $C$ leży na prostej $k$ prostopadłej do $AB$ w punkcie $A$. Długości przyprostokątnych liczymy ze wzoru na odległość punktów – to twierdzenie Pitagorasa dla różnic współrzędnych.'
+    steps:
+      - eq: '\lvert AB \rvert = \sqrt{(8 - 2)^2 + (7 - 3)^2} = \sqrt{36 + 16} = \sqrt{52} = 2\sqrt{13}'
+        note: '$\sqrt{52} = \sqrt{4 \cdot 13} = \sqrt{4} \cdot \sqrt{13} = 2\sqrt{13}$.'
+        op: 'Tym samym wzorem $\lvert AC \rvert$ dla $A = (2, 3)$ i $C = (4, 0)$'
+      - eq: '\lvert AC \rvert = \sqrt{(4 - 2)^2 + (0 - 3)^2} = \sqrt{4 + 9} = \sqrt{13}'
+        op: 'Bierzemy połowę iloczynu przyprostokątnych'
+        why: 'Trójkąt prostokątny to połowa prostokąta o bokach równych przyprostokątnym. A $\sqrt{13} \cdot \sqrt{13} = 13$, więc pierwiastki znikają.'
+      - eq: 'P_{\triangle ABC} = \frac{1}{2} \cdot 2\sqrt{13} \cdot \sqrt{13}'
+    final: 'P_{\triangle ABC} = 13'
 result: 'Prosta $k$ ma równanie $y = -\frac{3}{2}x + 6$, punkt przecięcia z osią $OX$ to $C = (4, 0)$, a pole trójkąta $ABC$ wynosi $13$.'
 answer: |
   **Schemat punktowania (0–4 pkt):**
@@ -434,35 +452,39 @@ answer: |
 title: 'Zadanie 13 (4 pkt) – Optymalizacja z funkcją kwadratową'
 prompt: 'Ogrodnik dysponuje $60\text{ m}$ siatki i zamierza ogrodzić prostokątny warzywnik przylegający jednym bokiem do długiego muru (od strony muru siatka nie jest potrzebna). Dodatkowo chce podzielić warzywnik w środku jedną przegrodą z tej samej siatki, równoległą do boków prostopadłych do muru (na dwie grządki). Oblicz wymiary całego warzywnika tak, aby jego pole powierzchni było **największe możliwe**, i podaj to maksymalne pole.'
 hint: 'Narysuj widok z góry: mur u góry, trzy odcinki prostopadłe do muru o długości $x$ każdy (dwa boki zewnętrzne i jedna przegroda) oraz jeden długi bok $y$ równoległy do muru. Zapisz związek $3x + y = 60$ i pamiętaj o dziedzinie $x$!'
-steps:
-  - label: 'Krok 1 – Związek między wymiarami i dziedzina'
-    text: 'Niech $x$ oznacza długość każdego z trzech odcinków prostopadłych do muru (dwa boki i jedna przegroda), a $y$ długość boku równoległego do muru. Suma długości całej siatki wynosi $60\text{ m}$:'
-    eq: 3x + y = 60
-    op: 'Wyznaczamy $y$ w zależności od $x$'
-    why: 'Aby zapisać pole prostokąta jako funkcję **jednej** zmiennej $x$, musimy wyeliminować drugą zmienną $y$.'
-  - eq: y = 60 - 3x
-    op: 'Wyznaczamy dziedzinę: oba wymiary muszą być ściśle dodatnie'
-    why: 'Długość boku nie może być zerowa ani ujemna, więc narzucamy jednocześnie warunki $x > 0$ oraz $y > 0$.'
-  - eq: 60 - 3x > 0
-    op: 'Rozwiązujemy nierówność liniową względem $x$'
-    why: 'Przenosimy $3x$ na prawą stronę ($60 > 3x$) i dzielimy obie strony przez $3$, otrzymując górne ograniczenie na $x$.'
-  - eq: x \in (0,\, 20)
-    op: 'Zapisujemy pole prostokąta $P = x \cdot y$ jako funkcję zmiennej $x$'
-    why: 'Podstawiamy $y = 60 - 3x$, aby otrzymać jawną funkcję kwadratową pola.'
-  - label: 'Krok 2 – Funkcja pola i jej maksimum'
-    eq: P(x) = x(60 - 3x) = -3x^2 + 60x
-    note: 'Współczynniki funkcji kwadratowej wynoszą $a = -3$, $b = 60$, $c = 0$. Ponieważ $a < 0$, parabola ma ramiona skierowane w dół i osiąga największą wartość w wierzchołku.'
-    op: 'Obliczamy pierwszą współrzędną wierzchołka $p = \frac{-b}{2a}$'
-    why: 'Dla paraboli zwróconej ramionami w dół wierzchołek wskazuje dokładnie ten wymiar $x$, dla którego pole jest maksymalne.'
-  - eq: p = \frac{-60}{2 \cdot (-3)} = \frac{-60}{-6} = 10
-    note: 'Sprawdzamy dziedzinę: $10 \in (0,\, 20)$, więc znaleziony wymiar jest całkowicie poprawny.'
-    op: 'Wyznaczamy drugi bok $y$ oraz maksymalne pole $P_{\max}$'
-    why: 'Podstawiamy $x = 10$ do zależności $y = 60 - 3x$ i obliczamy iloczyn $x \cdot y$.'
-  - label: 'Krok 3 – Wymiary i największe pole'
-    eq: y = 60 - 3 \cdot 10 = 30\text{ m}
-    op: 'Obliczamy pole prostokąta o bokach $10\text{ m}$ i $30\text{ m}$'
-    why: 'Kontrola zużytej siatki: $3 \cdot 10 + 30 = 60\text{ m}$ – zgadza się idealnie.'
-  - eq: P_{\max} = 10 \cdot 30 = 300\text{ m}^2
+idea: 'Pole $x \cdot y$ zależy od dwóch wymiarów, ale długość siatki wiąże je równaniem $3x + y = 60$. Wyznaczamy z niego $y$ i dostajemy pole jako funkcję jednej zmiennej $x$ – funkcję kwadratową z $a < 0$, która największą wartość przyjmuje w wierzchołku paraboli.'
+parts:
+  - label: 'a) pole jako funkcja $x$ i dziedzina'
+    task: '3x + y = 60'
+    steps:
+      - text: 'Niech $x$ oznacza długość każdego z trzech odcinków prostopadłych do muru (dwa boki i przegroda), a $y$ – długość boku równoległego do muru:'
+        eq: '3x + y = 60'
+        op: 'Odejmujemy $3x$ od obu stron'
+        why: 'Wyznaczamy $y$ przez $x$, żeby pole zależało od jednej zmiennej.'
+      - eq: 'y = 60 - 3x'
+        op: 'Dziedzina: oba boki muszą być dodatnie, $x > 0$ i $y > 0$'
+        why: 'Długość boku nie może być zerowa ani ujemna.'
+      - eq: '60 - 3x > 0'
+        op: 'Dodajemy $3x$ do obu stron'
+      - eq: '60 > 3x'
+        op: 'Dzielimy obie strony przez $3$'
+        why: 'Dzielimy przez liczbę dodatnią, więc znak nierówności się nie zmienia – zmieniłby się dopiero przy dzieleniu przez liczbę ujemną.'
+      - eq: 'x < 20'
+        op: 'Łączymy z warunkiem $x > 0$'
+      - eq: 'x \in (0,\, 20)'
+        op: 'Pole prostokąta $P = x \cdot y$; wstawiamy $y = 60 - 3x$'
+    final: 'P(x) = x(60 - 3x) = -3x^2 + 60x'
+  - label: 'b) wymiary i największe pole'
+    task: 'P(x) = -3x^2 + 60x'
+    idea: 'Współczynnik $a = -3 < 0$, więc parabola ma ramiona w dół, a najwyżej leży jej wierzchołek. Jego odcięta $p = \frac{-b}{2a}$ to szukany wymiar $x$ – o ile należy do dziedziny.'
+    steps:
+      - eq: 'p = \frac{-60}{2 \cdot (-3)} = \frac{-60}{-6} = 10'
+        note: 'Sprawdzamy dziedzinę: $10 \in (0,\, 20)$. Inaczej: $P(x) = -3x(x - 20)$ ma miejsca zerowe $0$ i $20$, a wierzchołek paraboli leży dokładnie w połowie między nimi.'
+        op: 'Drugi bok: wstawiamy $x = 10$ do $y = 60 - 3x$'
+      - eq: 'y = 60 - 3 \cdot 10 = 30\text{ m}'
+        op: 'Pole prostokąta o bokach $10\text{ m}$ i $30\text{ m}$'
+        why: 'Kontrola zużytej siatki: $3 \cdot 10 + 30 = 60\text{ m}$ – zgadza się.'
+    final: 'P_{\max} = 10 \cdot 30 = 300\text{ m}^2'
 result: 'Warzywnik powinien mieć wymiary $10\text{ m} \times 30\text{ m}$, a jego największe możliwe pole wynosi $300\text{ m}^2$.'
 answer: |
   **Schemat punktowania (0–4 pkt):**
@@ -476,50 +498,66 @@ answer: |
 title: 'Zadanie 14 (6 pkt) – Finał arkusza: stereometria z trygonometrią (A) oraz prawdopodobieństwo klasyczne (B)'
 prompt: '**Część A (4 pkt):** Tworząca stożka ma długość $l = 13\text{ cm}$ i jest nachylona do płaszczyzny podstawy pod kątem $\alpha$ takim, że $\cos\alpha = \frac{5}{13}$. Oblicz objętość $V$ oraz pole powierzchni całkowitej $P_c$ tego stożka. **Część B (2 pkt):** Ze zbioru liczb $\{1, 2, 3, 4, 5, 6, 7\}$ losujemy kolejno **bez zwracania** dwie liczby i tworzymy z nich liczbę dwucyfrową (pierwsza wylosowana liczba to cyfra dziesiątek, druga – cyfra jedności). Oblicz prawdopodobieństwo zdarzenia $A$ polegającego na tym, że otrzymana liczba jest **podzielna przez $5$ lub większa od $65$**.'
 hint: 'W części A wyjmij trójkąt prostokątny z promieniem $r$, wysokością $H$ i tworzącą $l = 13$ ($\cos\alpha = \frac{r}{l}$). W części B pamiętaj o losowaniu **bez zwracania** (odpadają $66$ i $77$) oraz o tym, aby liczby $75$ nie policzyć dwa razy!'
-steps:
-  - label: 'Część A – Krok 1: Promień podstawy $r$'
-    text: 'W trójkącie prostokątnym utworzonym przez wysokość stożka $H$, promień podstawy $r$ i tworzącą $l = 13\text{ cm}$ kąt $\alpha$ leży między promieniem a tworzącą. Z definicji cosinusa:'
-    eq: \cos\alpha = \frac{r}{l}
-    op: 'Podstawiamy dane $\cos\alpha = \frac{5}{13}$ oraz $l = 13\text{ cm}$'
-    why: 'Oba ułamki mają ten sam mianownik $13$, więc od razu odczytujemy promień $r$.'
-  - eq: \frac{5}{13} = \frac{r}{13}
-    op: 'Mnożymy obie strony przez $13$'
-    why: 'Otrzymujemy dokładną długość promienia podstawy stożka.'
-  - eq: r = 5\text{ cm}
-    op: 'Wyznaczamy wysokość stożka $H$ z twierdzenia Pitagorasa'
-    why: 'Znamy już przyprostokątną $r = 5\text{ cm}$ oraz przeciwprostokątną $l = 13\text{ cm}$, więc brakującą wysokość $H$ obliczymy z równości $r^2 + H^2 = l^2$.'
-  - label: 'Część A – Krok 2: Wysokość stożka $H$'
-    eq: 5^2 + H^2 = 13^2
-    op: 'Podnosimy liczby do kwadratu i odejmujemy $25$ od obu stron'
-    why: 'Mamy $25 + H^2 = 169$, więc $H^2 = 169 - 25 = 144$.'
-  - eq: H^2 = 144
-    op: 'Wyciągamy pierwiastek dodatni (wysokość jest długością)'
-    why: 'Ponieważ $H > 0$, odrzucamy wartość ujemną i otrzymujemy $H = 12\text{ cm}$.'
-  - eq: H = 12\text{ cm}
-    op: 'Wstawiamy $r = 5\text{ cm}$ i $H = 12\text{ cm}$ do wzoru na objętość stożka'
-    why: 'Mamy już wszystkie potrzebne wymiary, aby policzyć objętość $V = \frac{1}{3}\pi r^2 H$.'
-  - label: 'Część A – Krok 3: Objętość $V$ i pole całkowite $P_c$'
-    eq: V = \frac{1}{3} \pi \cdot 5^2 \cdot 12 = 100\pi\text{ cm}^3
-    op: 'Obliczamy pole powierzchni całkowitej $P_c = \pi r^2 + \pi r l$'
-    why: 'Pole całkowite stożka to suma pola koła w podstawie ($\pi r^2$) oraz pola powierzchni bocznej ($\pi r l$).'
-  - eq: P_c = \pi \cdot 5^2 + \pi \cdot 5 \cdot 13 = 25\pi + 65\pi = 90\pi\text{ cm}^2
-    op: 'Przechodzimy do części B: wyznaczamy moc przestrzeni $\Omega$'
-    why: 'Najpierw zliczamy wszystkie możliwe liczby dwucyfrowe bez powtórzeń, żeby znać mianownik prawdopodobieństwa.'
-  - label: 'Część B – Krok 1: Liczba wszystkich wyników $\lvert \Omega \rvert$'
-    text: 'Losujemy kolejno dwie cyfry **bez zwracania** ze zbioru $7$-elementowego $\{1, 2, 3, 4, 5, 6, 7\}$. Na cyfrę dziesiątek mamy $7$ możliwości, a na cyfrę jedności zostaje $6$:'
-    eq: \lvert \Omega \rvert = 7 \cdot 6 = 42
-    op: 'Wypisujemy wszystkie liczby sprzyjające zdarzeniu $A$ bez powtórzeń'
-    why: 'Słowo **lub** oznacza sumę dwóch warunków: podzielne przez $5$ (kończące się na $5$, bez $55$) albo większe od $65$ (bez $66$ i $77$). Liczbę $75$, która spełnia oba warunki naraz, wpisujemy do zbioru tylko raz.'
-  - label: 'Część B – Krok 2: Zbiór sprzyjający $A$ i prawdopodobieństwo'
-    text: |
-      - Podzielne przez $5$: $\{15,\; 25,\; 35,\; 45,\; 65,\; 75\}$ ($6$ liczb).
-      - Większe od $65$: $\{67,\; 71,\; 72,\; 73,\; 74,\; 75,\; 76\}$ ($7$ liczb).
-      - Suma obu zbiorów (z jednokrotnym ujęciem liczby $75$):
-    eq: A = \{15,\; 25,\; 35,\; 45,\; 65,\; 67,\; 71,\; 72,\; 73,\; 74,\; 75,\; 76\}
-    note: 'Moc zbioru sprzyjającego wynosi $\lvert A \rvert = 12$.'
-    op: 'Dzielimy liczbę wyników sprzyjających przez moc $\Omega$ i skracamy ułamek przez $6$'
-    why: 'Wszystkie pary losowane są z jednakowym prawdopodobieństwem, więc stosujemy definicję klasyczną $P(A) = \frac{\lvert A \rvert}{\lvert \Omega \rvert}$.'
-  - eq: P(A) = \frac{12}{42} = \frac{2}{7}
+idea: 'Dwie niezależne części. W A wszystkie wymiary stożka dają się odczytać z jednego trójkąta prostokątnego z przekroju osiowego: promień $r$, wysokość $H$ i tworząca $l$. W B liczymy prawdopodobieństwo klasyczne: wyniki sprzyjające przez wszystkie.'
+parts:
+  - label: 'A1) promień podstawy $r$'
+    task: '\cos\alpha = \frac{r}{l}'
+    idea: 'W trójkącie $(r, H, l)$ kąt $\alpha$ leży między promieniem a tworzącą. Cosinus to przyprostokątna przy kącie ($r$) podzielona przez przeciwprostokątną ($l$).'
+    steps:
+      - eq: '\cos\alpha = \frac{r}{l}'
+        op: 'Podstawiamy $\cos\alpha = \frac{5}{13}$ oraz $l = 13\text{ cm}$'
+      - eq: '\frac{5}{13} = \frac{r}{13}'
+        op: 'Mnożymy obie strony przez $13$'
+        why: 'Oba ułamki mają ten sam mianownik $13$, więc równe muszą być też liczniki – mnożenie przez $13$ to właśnie pokazuje.'
+    final: 'r = 5\text{ cm}'
+  - label: 'A2) wysokość stożka $H$'
+    task: 'r^2 + H^2 = l^2'
+    idea: 'Kąt prosty jest przy środku podstawy, więc przeciwprostokątną jest tworząca $l$. Szukamy przyprostokątnej $H$: od kwadratu przeciwprostokątnej odejmujemy kwadrat drugiej przyprostokątnej.'
+    steps:
+      - eq: '5^2 + H^2 = 13^2'
+        op: 'Liczymy kwadraty'
+      - eq: '25 + H^2 = 169'
+        op: 'Odejmujemy $25$ od obu stron'
+        why: 'Zdejmujemy z obu stron to samo – zostaje samo $H^2$.'
+      - eq: 'H^2 = 144'
+        op: 'Wyciągamy pierwiastek dodatni'
+        why: '$12 \cdot 12 = 144$. Ujemny pierwiastek odrzucamy, bo wysokość jest długością.'
+    final: 'H = 12\text{ cm}'
+  - label: 'A3) objętość $V$'
+    task: 'V = \frac{1}{3}\pi r^2 H'
+    idea: 'Objętość stożka to $\frac{1}{3}$ objętości walca o tej samej podstawie i wysokości – tak jak ostrosłup to $\frac{1}{3}$ graniastosłupa.'
+    steps:
+      - eq: 'V = \frac{1}{3} \pi \cdot 5^2 \cdot 12'
+        op: 'Najpierw $\frac{1}{3} \cdot 12 = 4$'
+        why: 'Mnożenie przez $\frac{1}{3}$ to dzielenie przez $3$ – dzielimy ten czynnik, który dzieli się bez reszty.'
+      - eq: 'V = \pi \cdot 25 \cdot 4'
+    final: 'V = 100\pi\text{ cm}^3'
+  - label: 'A4) pole powierzchni całkowitej $P_c$'
+    task: 'P_c = \pi r^2 + \pi r l'
+    idea: 'Siatka stożka to koło podstawy ($\pi r^2$) i wycinek koła – powierzchnia boczna o polu $\pi r l$.'
+    steps:
+      - eq: 'P_c = \pi \cdot 5^2 + \pi \cdot 5 \cdot 13 = 25\pi + 65\pi'
+        op: 'Dodajemy wyrazy podobne'
+        why: '$\pi$ jest wspólnym czynnikiem: $25\pi + 65\pi = (25 + 65)\pi$.'
+    final: 'P_c = 90\pi\text{ cm}^2'
+  - label: 'B) prawdopodobieństwo $P(A)$'
+    task: 'P(A) = \frac{\lvert A \rvert}{\lvert \Omega \rvert}'
+    idea: 'Każda uporządkowana para (dziesiątki, jedności) jest jednakowo prawdopodobna, więc działa definicja klasyczna. Słowo „lub” oznacza sumę dwóch warunków – liczbę spełniającą oba naraz (tu $75$) liczymy tylko raz.'
+    steps:
+      - text: 'Losujemy kolejno **bez zwracania** z $7$ liczb: na cyfrę dziesiątek mamy $7$ możliwości, a na cyfrę jedności zostaje $6$ (reguła mnożenia):'
+        eq: '\lvert \Omega \rvert = 7 \cdot 6 = 42'
+        op: 'Wypisujemy liczby sprzyjające $A$ bez powtórzeń'
+        why: 'Podzielne przez $5$ to liczby zakończone cyfrą $5$ – bez $55$, bo losujemy bez zwracania. Większe od $65$ to $67$ i siedemdziesiątki – bez $66$ i $77$.'
+      - text: |
+          - Podzielne przez $5$: $\{15,\; 25,\; 35,\; 45,\; 65,\; 75\}$ ($6$ liczb).
+          - Większe od $65$: $\{67,\; 71,\; 72,\; 73,\; 74,\; 75,\; 76\}$ ($7$ liczb).
+          - Suma obu zbiorów (z jednokrotnym ujęciem liczby $75$):
+        eq: 'A = \{15,\; 25,\; 35,\; 45,\; 65,\; 67,\; 71,\; 72,\; 73,\; 74,\; 75,\; 76\}'
+        note: 'Moc zbioru sprzyjającego: $\lvert A \rvert = 6 + 7 - 1 = 12$.'
+        op: 'Dzielimy liczbę wyników sprzyjających przez $\lvert \Omega \rvert$'
+      - eq: 'P(A) = \frac{12}{42}'
+        op: 'Skracamy przez $6$'
+    final: 'P(A) = \frac{2}{7}'
 result: 'Część A: $V = 100\pi\text{ cm}^3$ oraz $P_c = 90\pi\text{ cm}^2$. Część B: $P(A) = \frac{2}{7}$.'
 answer: |
   **Schemat punktowania (0–6 pkt):**

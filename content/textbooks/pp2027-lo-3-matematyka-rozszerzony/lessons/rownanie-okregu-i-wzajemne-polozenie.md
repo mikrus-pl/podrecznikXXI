@@ -74,25 +74,24 @@ text: |
 Często w zadaniach równanie okręgu jest zapisane w **postaci rozwiniętej**, na przykład $x^2 + y^2 - 6x + 4y - 3 = 0$, z której nie widać od razu ani środka, ani promienia. Aby wrócić do postaci kanonicznej, grupujemy wyrazy z $x$ i wyrazy z $y$, a następnie **uzupełniamy oba wyrażenia do pełnych kwadratów** (dodając kwadrat połowy współczynnika stojącego przy $x$ oraz przy $y$).
 
 ```derivation
-title: Sprowadzanie równania rozwiniętego do postaci kanonicznej okręgu
+title: Od postaci rozwiniętej do postaci kanonicznej okręgu
 intro: 'Wyznacz środek $S$ oraz promień $r$ okręgu opisanego równaniem $x^2 + y^2 - 6x + 4y - 3 = 0$.'
+task: 'x^2 + y^2 - 6x + 4y - 3 = 0'
+idea: 'Równanie okręgu o środku $S = (a;\; b)$ i promieniu $r$ to $(x - a)^2 + (y - b)^2 = r^2$ – twierdzenie Pitagorasa dla odległości punktu $(x;\; y)$ od środka. Żeby je odzyskać, uzupełniamy wyrazy z $x$ i z $y$ do pełnych kwadratów: $x^2 - 6x$ to początek $(x - 3)^2 = x^2 - 6x + 9$ – brakuje tylko $9$.'
 steps:
-  - label: Krok 1 – Pogrupowanie wyrazów i przeniesienie wyrazu wolnego
-    text: 'Oddzielamy wyrazy zawierające $x$ od wyrazów zawierających $y$, a liczbę $-3$ przenosimy na prawą stronę równania.'
-    eq: '(x^2 - 6x) + (y^2 + 4y) = 3'
-    op: 'Uzupełniamy oba nawiasy do pełnych kwadratów: dodajemy $\left(\frac{-6}{2}\right)^2 = 9$ oraz $\left(\frac{4}{2}\right)^2 = 4$ do obu stron równania'
-    why: 'Aby zachować równoważność równania, dokładnie te same liczby ($9$ i $4$), które dopisujemy po lewej stronie, musimy dopisać także po prawej stronie.'
-  - label: Krok 2 – Dopisanie brakujących kwadratów po obu stronach
-    eq: '(x^2 - 6x + 9) + (y^2 + 4y + 4) = 3 + 9 + 4'
-    op: 'Zwijamy oba trójmiany po lewej stronie ze wzorów skróconego mnożenia i dodajemy liczby po prawej stronie'
-    why: 'Trójmian $x^2 - 6x + 9$ jest kwadratem różnicy $(x - 3)^2$, a trójmian $y^2 + 4y + 4$ jest kwadratem sumy $(y + 2)^2$.'
-  - label: Krok 3 – Postać kanoniczna okręgu
-    eq: '(x - 3)^2 + (y + 2)^2 = 16'
-    op: 'Odczytujemy środek $S = (a;\; b)$ ze zmienionymi znakami z nawiasów oraz promień $r = \sqrt{16}$'
-    why: 'Zapis $(y + 2)^2$ oznacza $\bigl(y - (-2)\bigr)^2$, a prawa strona $16$ jest równa $r^2$ przy $r > 0$.'
-  - label: Krok 4 – Odczytanie środka i promienia
-    eq: 'S = (3;\; -2), \qquad r = 4'
-result: 'Równanie $x^2 + y^2 - 6x + 4y - 3 = 0$ opisuje okrąg o środku $S = (3;\; -2)$ i promieniu $r = 4$.'
+  - eq: 'x^2 + y^2 - 6x + 4y - 3 = 0'
+    op: 'Grupujemy wyrazy z $x$ i z $y$, a $3$ dodajemy do obu stron'
+    why: 'Kolejność dodawania można zmieniać, więc zbieramy razem to, co dotyczy $x$, i to, co dotyczy $y$. Dodanie $3$ do obu stron zachowuje równość.'
+  - eq: '(x^2 - 6x) + (y^2 + 4y) = 3'
+    op: 'Dodajemy do obu stron $\left(\frac{-6}{2}\right)^2 = 9$ oraz $\left(\frac{4}{2}\right)^2 = 4$'
+    why: 'Kwadrat różnicy to $(x - p)^2 = x^2 - 2px + p^2$. Wyraz $-6x$ mówi, że $2p = 6$, czyli $p = 3$ – do pełnego kwadratu brakuje $p^2 = 9$. Przy $y$ tak samo brakuje $2^2 = 4$. Dopisujemy te liczby po obu stronach, żeby równanie się nie zmieniło.'
+  - eq: '(x^2 - 6x + 9) + (y^2 + 4y + 4) = 3 + 9 + 4'
+    op: 'Zwijamy nawiasy do kwadratów i dodajemy liczby po prawej'
+    why: '$x^2 - 6x + 9 = (x - 3)^2$ oraz $y^2 + 4y + 4 = (y + 2)^2$ – wzory skróconego mnożenia czytane od tyłu.'
+  - eq: '(x - 3)^2 + (y + 2)^2 = 16'
+    op: 'Odczytujemy środek i promień'
+    why: '$(y + 2)^2$ to $\bigl(y - (-2)\bigr)^2$, więc druga współrzędna środka to $-2$. Prawa strona to $r^2 = 16$, a promień jest dodatni, więc $r = 4$.'
+final: 'S = (3;\; -2), \qquad r = 4'
 ```
 
 ```callout
@@ -176,36 +175,54 @@ Prosta $k$ i okrąg $o(S, r)$ na płaszczyźnie mogą mieć zero, jeden albo dwa
 Zobacz na przykładzie, jak obie metody współpracują ze sobą krok po kroku.
 
 ```derivation
-title: 'Przykład 1: Wzajemne położenie prostej i okręgu oraz ich punkty wspólne'
+title: 'Przykład 1: Prosta i okrąg – położenie i punkty wspólne'
 intro: 'Ustal wzajemne położenie okręgu $o: (x - 1)^2 + (y + 2)^2 = 25$ oraz prostej $k: x - y - 4 = 0$, a jeśli mają punkty wspólne, wyznacz ich współrzędne.'
-steps:
-  - label: Krok 1 – Sprawdzenie położenia metodą geometryczną
-    text: 'Z postaci kanonicznej okręgu odczytujemy środek $S = (1;\; -2)$ i promień $r = 5$ (ponieważ $\sqrt{25}$ wynosi $5$). Dla prostej $k: 1 \cdot x - 1 \cdot y - 4 = 0$ obliczamy odległość $d(S, k)$.'
-    eq: 'd(S, k) = \frac{\lvert 1 \cdot 1 - 1 \cdot (-2) - 4 \rvert}{\sqrt{1^2 + (-1)^2}}'
-    note: 'W liczniku otrzymujemy $\lvert -1 \rvert = 1$, a w mianowniku $\sqrt{2}$, więc po usunięciu niewymierności z mianownika dostajemy $d(S, k) = \frac{\sqrt{2}}{2}$.'
-    op: 'Porównujemy otrzymaną odległość $\frac{\sqrt{2}}{2} \approx 0{,}71$ z promieniem $r = 5$'
-    why: 'Ponieważ $\frac{\sqrt{2}}{2} < 5$, od razu wiemy, że prosta $k$ jest sieczną okręgu $o$ i przetnie okrąg $o$ w dokładnie dwóch punktach – warto więc rozwiązać układ równań.'
-  - label: Krok 2 – Wyznaczenie zmiennej y z równania prostej
-    eq: 'y = x - 4'
-    op: 'Podstawiamy wyrażenie $x - 4$ w miejsce $y$ do równania okręgu $(x - 1)^2 + (y + 2)^2 = 25$'
-    why: 'Eliminujemy zmienną $y$ i sprowadzamy układ dwóch równań do jednego równania kwadratowego z jedną niewiadomą $x$.'
-  - label: Krok 3 – Podstawienie do równania okręgu
-    eq: '(x - 1)^2 + \bigl((x - 4) + 2\bigr)^2 = 25'
-    op: 'Upraszczamy drugi nawias do $(x - 2)^2$, rozwijamy oba kwadraty i przenosimy $25$ na lewą stronę'
-    why: 'Rozwinięcie daje $(x^2 - 2x + 1) + (x^2 - 4x + 4) - 25 = 0$, co po redukcji wyrazów podobnych daje prosty trójmian.'
-  - label: Krok 4 – Uproszczenie równania kwadratowego
-    eq: '2x^2 - 6x - 20 = 0'
-    op: 'Dzielimy obie strony równania przez $2$ i rozkładamy trójmian $x^2 - 3x - 10$ na czynniki'
-    why: 'Dzielenie przez $2$ upraszcza współczynniki, a para liczb $-5$ i $2$ ma sumę $-3$ i iloczyn $-10$.'
-  - label: Krok 5 – Wyznaczenie pierwszych współrzędnych punktów przecięcia
-    eq: '(x - 5)(x + 2) = 0'
-    note: 'Otrzymujemy $x_1 = 5$ oraz $x_2 = -2$.'
-    op: 'Dla każdego z obu wyników obliczamy drugą współrzędną ze wzoru prostej $y = x - 4$'
-    why: 'Punkt wspólny musi leżeć na prostej $k$, więc wzór $y = x - 4$ jednoznacznie przypisuje każdemu $x$ odpowiadającą wartość $y$.'
-  - label: Krok 6 – Współrzędne punktów wspólnych
-    eq: 'P_1 = (5;\; 1), \qquad P_2 = (-2;\; -6)'
-    note: 'Sprawdzenie w równaniu okręgu: dla $P_1 = (5;\; 1)$ mamy $4^2 + 3^2 = 25$, a dla $P_2 = (-2;\; -6)$ mamy $(-3)^2 + (-4)^2 = 25$.'
-result: 'Prosta $k$ jest sieczną okręgu $o$ i przecina okrąg $o$ w dwóch punktach: $P_1 = (5;\; 1)$ oraz $P_2 = (-2;\; -6)$.'
+idea: 'Okrąg to wszystkie punkty odległe od środka o $r$. Położenie prostej rozstrzyga więc jej odległość $d$ od środka: $d < r$ – sieczna, $d = r$ – styczna, $d > r$ – brak punktów wspólnych. Same punkty wspólne spełniają jednocześnie równanie prostej i okręgu – rozwiązujemy układ, wstawiając $y$ z prostej do okręgu.'
+parts:
+  - label: 'Położenie: odległość środka od prostej'
+    task: 'd(S, k) = \frac{\lvert A x_S + B y_S + C \rvert}{\sqrt{A^2 + B^2}}'
+    steps:
+      - text: 'Z postaci kanonicznej: $S = (1;\; -2)$, $r = \sqrt{25} = 5$. Prosta $k: 1 \cdot x - 1 \cdot y - 4 = 0$:'
+        eq: 'd(S, k) = \frac{\lvert 1 \cdot 1 - 1 \cdot (-2) - 4 \rvert}{\sqrt{1^2 + (-1)^2}}'
+        op: 'Licznik: $\lvert 1 + 2 - 4 \rvert = \lvert -1 \rvert = 1$; mianownik: $\sqrt{2}$'
+      - eq: 'd(S, k) = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2} \approx 0{,}71'
+        op: 'Porównujemy z promieniem $r = 5$'
+        why: 'Prosta przechodzi bliżej środka niż brzeg okręgu, więc wchodzi do wnętrza koła – musi przeciąć okrąg dwa razy: przy wejściu i przy wyjściu.'
+    final: 'd(S, k) < r, \quad \text{prosta } k \text{ jest sieczną}'
+  - label: 'Punkty wspólne: układ równań'
+    task: '(x - 1)^2 + (y + 2)^2 = 25, \quad x - y - 4 = 0'
+    steps:
+      - label: 'Podstawienie'
+        text: 'Z równania prostej (dodajemy $y$ do obu stron):'
+        eq: 'y = x - 4'
+        op: 'Wstawiamy $x - 4$ w miejsce $y$ do równania okręgu'
+        why: 'Punkt wspólny leży na obu liniach, więc jego $y$ równa się $x - 4$ i jednocześnie spełnia równanie okręgu. Po podstawieniu zostaje jedna niewiadoma $x$.'
+      - eq: '(x - 1)^2 + \bigl((x - 4) + 2\bigr)^2 = 25'
+        op: 'Upraszczamy drugi nawias: $(x - 4) + 2 = x - 2$'
+      - eq: '(x - 1)^2 + (x - 2)^2 = 25'
+        op: 'Rozwijamy kwadraty'
+        why: 'Kwadrat różnicy: $(x - p)^2 = x^2 - 2px + p^2$.'
+      - eq: 'x^2 - 2x + 1 + x^2 - 4x + 4 = 25'
+        op: 'Redukujemy wyrazy podobne'
+      - label: 'Równanie kwadratowe'
+        eq: '2x^2 - 6x + 5 = 25'
+        op: 'Odejmujemy $25$ od obu stron'
+      - eq: '2x^2 - 6x - 20 = 0'
+        op: 'Dzielimy obie strony przez $2$'
+        why: 'Zero podzielone przez $2$ zostaje zerem, a współczynniki robią się mniejsze.'
+      - eq: 'x^2 - 3x - 10 = 0'
+        op: 'Rozkładamy na czynniki'
+        why: 'Szukamy dwóch liczb o sumie $-3$ i iloczynie $-10$: to $-5$ i $2$.'
+      - eq: '(x - 5)(x + 2) = 0'
+        op: 'Każdy czynnik przyrównujemy do zera'
+        why: 'Iloczyn jest zerem wtedy i tylko wtedy, gdy któryś czynnik jest zerem.'
+      - label: 'Druga współrzędna'
+        eq: 'x_1 = 5 \qquad \text{lub} \qquad x_2 = -2'
+        op: 'Drugą współrzędną liczymy z $y = x - 4$'
+        why: 'Punkt wspólny leży na prostej, więc jego $y$ wynika z równania prostej – nie trzeba wracać do okręgu.'
+      - eq: 'y_1 = 5 - 4 = 1, \qquad y_2 = -2 - 4 = -6'
+    final: 'P_1 = (5;\; 1), \qquad P_2 = (-2;\; -6)'
+result: 'Sprawdzenie w równaniu okręgu: dla $P_1 = (5;\; 1)$ mamy $4^2 + 3^2 = 25$, a dla $P_2 = (-2;\; -6)$ mamy $(-3)^2 + (-4)^2 = 25$.'
 ```
 
 ```recap
@@ -303,36 +320,56 @@ Wyobraź sobie dwie monety na stole: większą o promieniu $r_1 = 5\text{ cm}$ i
 A jak algebraicznie znaleźć współrzędne punktów wspólnych dwóch przecinających się (lub stycznych) okręgów? Obie postacie rozwinięte zaczynają się od tej samej sumy **$x^2 + y^2$**! Gdy oba okręgi mają **różne środki** ($S_1 \neq S_2$) i **odejmiesz oba równania stronami**, wyrazy $x^2$ i $y^2$ znoszą się i zostaje **równanie liniowe** prostej przechodzącej przez wszystkie ewentualne punkty wspólne obu okręgów. Wystarczy potem rozwiązać układ tej jednej prostej z prostszym okręgiem!
 
 ```derivation
-title: 'Przykład 2: Położenie dwóch okręgów i wyznaczenie ich punktów wspólnych'
+title: 'Przykład 2: Dwa okręgi – położenie i punkty wspólne'
 intro: 'Ustal wzajemne położenie okręgów $o_1: (x - 1)^2 + (y - 2)^2 = 25$ oraz $o_2: (x - 6)^2 + (y - 7)^2 = 25$, a następnie znajdź współrzędne ich punktów wspólnych.'
-steps:
-  - label: Krok 1 – Odczytanie środków, promieni i obliczenie odległości środków
-    text: 'Z równań kanonicznych odczytujemy $S_1 = (1;\; 2)$, $r_1 = 5$ oraz $S_2 = (6;\; 7)$, $r_2 = 5$. Obliczamy odległość środków $d = \lvert S_1 S_2 \rvert$.'
-    eq: 'd = \sqrt{(6 - 1)^2 + (7 - 2)^2}'
-    note: 'Pod pierwiastkiem otrzymujemy sumę $25 + 25$, czyli $\sqrt{50}$, co upraszcza się do $d = 5\sqrt{2}$.'
-    op: 'Porównujemy $d = 5\sqrt{2}$ z różnicą $\lvert r_1 - r_2 \rvert = 0$ oraz sumą $r_1 + r_2 = 10$'
-    why: 'Ponieważ $5\sqrt{2} = \sqrt{50}$, a $10 = \sqrt{100}$, zachodzi nierówność $0 < 5\sqrt{2} < 10$, więc okręgi przecinają się w dwóch punktach.'
-  - label: Krok 2 – Rozwinięcie równań obu okręgów
-    text: 'Podnosimy nawiasy do kwadratu i przenosimy wyrazy wolne na lewą stronę w obu równaniach.'
-    eq: '\begin{aligned} o_1:\; x^2 + y^2 - 2x - 4y - 20 &= 0 \\ o_2:\; x^2 + y^2 - 12x - 14y + 60 &= 0 \end{aligned}'
-    op: 'Odejmujemy drugie równanie stronami od pierwszego ($o_1 - o_2$)'
-    why: 'Składniki $x^2 + y^2$ znikają całkowicie i otrzymujemy równanie prostej łączącej oba punkty przecięcia okręgów.'
-  - label: Krok 3 – Wyznaczenie prostej przechodzącej przez punkty wspólne
-    eq: '10x + 10y - 80 = 0'
-    op: 'Dzielimy obie strony przez $10$ i wyznaczamy zmienną $y$'
-    why: 'Prosta zależność $y = 8 - x$ pozwoli sprowadzić układ do równania kwadratowego z jedną niewiadomą $x$.'
-  - label: Krok 4 – Podstawienie zależności liniowej do równania okręgu o_1
-    eq: '(x - 1)^2 + \bigl((8 - x) - 2\bigr)^2 = 25'
-    op: 'Upraszczamy drugi nawias do $(6 - x)^2$, rozwijamy oba kwadraty i redukujemy wyrazy podobne'
-    why: 'Otrzymujemy równanie $(x^2 - 2x + 1) + (36 - 12x + x^2) = 25$, czyli $2x^2 - 14x + 12 = 0$.'
-  - label: Krok 5 – Rozwiązanie równania kwadratowego
-    eq: 'x^2 - 7x + 6 = 0'
-    op: 'Rozkładamy trójmian na czynniki $(x - 1)(x - 6) = 0$ i wyznaczamy $y = 8 - x$ dla obu pierwiastków'
-    why: 'Otrzymujemy dwie wartości $x_1 = 1$ oraz $x_2 = 6$, z których od razu odczytujemy pełne współrzędne punktów wspólnych.'
-  - label: Krok 6 – Współrzędne punktów przecięcia okręgów
-    eq: 'P_1 = (1;\; 7), \qquad P_2 = (6;\; 2)'
-    note: 'Sprawdzenie w obu okręgach: dla $P_1 = (1;\; 7)$ mamy $0^2 + 5^2 = 25$ oraz $(-5)^2 + 0^2 = 25$; dla $P_2 = (6;\; 2)$ mamy $5^2 + 0^2 = 25$ oraz $0^2 + (-5)^2 = 25$.'
-result: 'Okręgi $o_1$ i $o_2$ przecinają się w dwóch punktach: $P_1 = (1;\; 7)$ oraz $P_2 = (6;\; 2)$.'
+idea: 'Położenie dwóch okręgów rozstrzyga odległość środków $d$ porównana z $\lvert r_1 - r_2 \rvert$ i $r_1 + r_2$. Punkty wspólne spełniają oba równania naraz. Po rozwinięciu oba zaczynają się od $x^2 + y^2$, więc ich różnica jest równaniem prostej przechodzącej przez oba punkty wspólne – tę prostą przecinamy z jednym z okręgów.'
+parts:
+  - label: 'Położenie okręgów'
+    task: 'd = \lvert S_1 S_2 \rvert'
+    steps:
+      - text: 'Z równań: $S_1 = (1;\; 2)$, $r_1 = 5$ oraz $S_2 = (6;\; 7)$, $r_2 = 5$.'
+        eq: 'd = \sqrt{(6 - 1)^2 + (7 - 2)^2} = \sqrt{25 + 25} = \sqrt{50} = 5\sqrt{2}'
+        op: 'Porównujemy z $\lvert r_1 - r_2 \rvert = 0$ i z $r_1 + r_2 = 10$'
+        why: 'Okręgi przecinają się, gdy środki są bliżej niż suma promieni (koła na siebie zachodzą), ale dalej niż różnica promieni (mniejszy okrąg nie mieści się w całości w większym). A $5\sqrt{2} = \sqrt{50}$, $10 = \sqrt{100}$.'
+    final: '0 < 5\sqrt{2} < 10, \quad \text{dwa punkty wspólne}'
+  - label: 'Prosta przez punkty wspólne'
+    task: '(x - 1)^2 + (y - 2)^2 = 25, \quad (x - 6)^2 + (y - 7)^2 = 25'
+    steps:
+      - text: 'Rozwijamy kwadraty w obu równaniach i przenosimy wyrazy wolne na lewą stronę:'
+        eq: '\begin{aligned} x^2 + y^2 - 2x - 4y - 20 &= 0 \\ x^2 + y^2 - 12x - 14y + 60 &= 0 \end{aligned}'
+        op: 'Odejmujemy drugie równanie od pierwszego'
+        why: 'Punkt wspólny spełnia oba równania, więc spełnia też ich różnicę – od równych liczb odejmujemy równe liczby. Składniki $x^2 + y^2$ się znoszą i zostaje równanie liniowe: prosta przez oba punkty wspólne.'
+      - eq: '10x + 10y - 80 = 0'
+        op: 'Dzielimy obie strony przez $10$'
+      - eq: 'x + y - 8 = 0'
+        op: 'Wyznaczamy $y$'
+    final: 'y = 8 - x'
+  - label: 'Punkty wspólne'
+    task: '(x - 1)^2 + (y - 2)^2 = 25, \quad y = 8 - x'
+    steps:
+      - eq: '(x - 1)^2 + \bigl((8 - x) - 2\bigr)^2 = 25'
+        op: 'Upraszczamy drugi nawias: $(8 - x) - 2 = 6 - x$'
+        why: 'Wstawiliśmy $8 - x$ w miejsce $y$ do równania $o_1$: punkt wspólny leży i na prostej, i na okręgu.'
+      - eq: '(x - 1)^2 + (6 - x)^2 = 25'
+        op: 'Rozwijamy kwadraty'
+      - eq: 'x^2 - 2x + 1 + 36 - 12x + x^2 = 25'
+        op: 'Redukujemy wyrazy podobne'
+      - label: 'Równanie kwadratowe'
+        eq: '2x^2 - 14x + 37 = 25'
+        op: 'Odejmujemy $25$ od obu stron'
+      - eq: '2x^2 - 14x + 12 = 0'
+        op: 'Dzielimy obie strony przez $2$'
+      - eq: 'x^2 - 7x + 6 = 0'
+        op: 'Rozkładamy na czynniki'
+        why: 'Szukamy dwóch liczb o sumie $-7$ i iloczynie $6$: to $-1$ i $-6$.'
+      - eq: '(x - 1)(x - 6) = 0'
+        op: 'Każdy czynnik przyrównujemy do zera'
+      - label: 'Druga współrzędna'
+        eq: 'x_1 = 1 \qquad \text{lub} \qquad x_2 = 6'
+        op: 'Drugą współrzędną liczymy z $y = 8 - x$'
+      - eq: 'y_1 = 8 - 1 = 7, \qquad y_2 = 8 - 6 = 2'
+    final: 'P_1 = (1;\; 7), \qquad P_2 = (6;\; 2)'
+result: 'Sprawdzenie w obu okręgach: dla $P_1 = (1;\; 7)$ mamy $0^2 + 5^2 = 25$ oraz $(-5)^2 + 0^2 = 25$; dla $P_2 = (6;\; 2)$ mamy $5^2 + 0^2 = 25$ oraz $0^2 + (-5)^2 = 25$.'
 ```
 
 ```match
@@ -347,91 +384,152 @@ pairs:
 ## Zadania do samodzielnego rozwiązania
 
 ```reveal
-title: Zadanie 1 – Od postaci rozwiniętej do sprawdzenia styczności i punktu styczności
+title: Zadanie 1 – Okrąg z postaci rozwiniętej i punkt styczności
 prompt: 'Dane jest równanie $x^2 + y^2 + 4x - 8y - 5 = 0$. Wykaż, że równanie to opisuje okrąg, wyznacz jego środek $S$ i promień $r$, a następnie sprawdź, czy prosta $k: 3x + 4y - 35 = 0$ jest styczna do tego okręgu. Jeśli tak, wyznacz współrzędne punktu styczności $T$.'
 hint: 'Zwiń równanie okręgu do postaci kanonicznej, oblicz odległość $d(S, k)$ i porównaj ją z promieniem $r$. Punkt styczności $T$ znajdziesz najszybciej jako przecięcie stycznej $k$ z prostą prostopadłą do $k$ przechodzącą przez środek $S$!'
-steps:
-  - label: Krok 1 – Sprowadzenie równania do postaci kanonicznej
-    text: 'Grupujemy wyrazy i przenosimy $-5$ na prawą stronę: $(x^2 + 4x) + (y^2 - 8y) = 5$. Dodajemy do obu stron liczby $\left(\frac{4}{2}\right)^2 = 4$ oraz $\left(\frac{-8}{2}\right)^2 = 16$.'
-    eq: '(x + 2)^2 + (y - 4)^2 = 25'
-    op: 'Odczytujemy środek $S$ i promień $r$ okręgu'
-    why: 'Prawa strona wynosi $25 > 0$, więc równanie istotnie opisuje okrąg o środku $S = (-2;\; 4)$ i promieniu $r = 5$ (jako pierwiastek z $25$).'
-  - label: Krok 2 – Sprawdzenie styczności prostej k
-    text: 'Obliczamy odległość środka $S = (-2;\; 4)$ od prostej $k: 3x + 4y - 35 = 0$.'
-    eq: 'd(S, k) = \frac{\lvert 3 \cdot (-2) + 4 \cdot 4 - 35 \rvert}{\sqrt{3^2 + 4^2}}'
-    note: 'W liczniku otrzymujemy $\lvert -25 \rvert$, czyli $25$, a w mianowniku $\sqrt{25}$, czyli $5$, skąd $d(S, k) = 5$.'
-    op: 'Porównujemy $d(S, k) = 5$ z promieniem $r = 5$ i wyznaczamy prostą $m$ prostopadłą do $k$ przechodzącą przez $S$'
-    why: 'Ponieważ $d(S, k) = r$, prosta $k$ jest styczna do okręgu. Z własności stycznej promień $ST$ jest prostopadły do $k$, więc punkt styczności $T$ leży na prostej prostopadłej do $k$ przechodzącej przez środek $S$.'
-  - label: Krok 3 – Wyznaczenie prostej prostopadłej m przez środek S
-    text: 'Prosta prostopadła do $3x + 4y - 35 = 0$ ma postać $4x - 3y + C = 0$. Podstawiamy punkt $S = (-2;\; 4)$, otrzymując $4(-2) - 3(4) + C = 0$, czyli $-8 - 12 + C = 0$, skąd $C = 20$.'
-    eq: 'm:\quad 4x - 3y + 20 = 0'
-    op: 'Rozwiązujemy układ równań prostych $k$ i $m$ metodą przeciwnych współczynników'
-    why: 'Jedyny punkt przecięcia prostej stycznej $k$ z prostą zawierającą promień $ST$ jest dokładnie punktem styczności $T$.'
-  - label: Krok 4 – Rozwiązanie układu równań prostych k i m
-    text: 'Mnożymy równanie $3x + 4y = 35$ przez $3$, a równanie $4x - 3y = -20$ przez $4$.'
-    eq: '\begin{aligned} 9x + 12y &= 105 \\ 16x - 12y &= -80 \end{aligned}'
-    op: 'Dodajemy oba równania stronami, aby wyeliminować zmienną $y$'
-    why: 'Wyrazy $+12y$ oraz $-12y$ znoszą się, dając proste równanie $25x = 25$.'
-  - label: Krok 5 – Wyznaczenie współrzędnych punktu styczności T
-    text: 'Z równania $25x = 25$ otrzymujemy $x = 1$. Podstawiając $x = 1$ do równania $3x + 4y = 35$, dostajemy $4y = 32$, czyli $y = 8$.'
-    eq: 'T = (1;\; 8)'
-    note: 'Sprawdzenie: w okręgu wyrażenie $(1 + 2)^2 + (8 - 4)^2$ daje sumę $9 + 16$, czyli $25$, a w prostej $k$ mamy $3 \cdot 1 + 4 \cdot 8 - 35 = 0$.'
-result: 'Równanie opisuje okrąg o środku $S = (-2;\; 4)$ i promieniu $r = 5$. Prosta $k$ jest styczna do tego okręgu w punkcie $T = (1;\; 8)$.'
+idea: 'Postać $(x - a)^2 + (y - b)^2 = r^2$ opisuje okrąg tylko wtedy, gdy prawa strona jest dodatnia. Prosta jest styczna, gdy jej odległość od środka równa się promieniowi – wtedy dotyka okręgu w jednym punkcie. Promień poprowadzony do punktu styczności jest prostopadły do stycznej, więc $T$ leży na prostej prostopadłej do $k$ przechodzącej przez $S$.'
+parts:
+  - label: 'Środek i promień'
+    task: 'x^2 + y^2 + 4x - 8y - 5 = 0'
+    steps:
+      - text: 'Grupujemy wyrazy i przenosimy $-5$ na prawą stronę:'
+        eq: '(x^2 + 4x) + (y^2 - 8y) = 5'
+        op: 'Dodajemy do obu stron $\left(\frac{4}{2}\right)^2 = 4$ oraz $\left(\frac{-8}{2}\right)^2 = 16$'
+        why: 'Te liczby uzupełniają nawiasy do pełnych kwadratów: $x^2 + 4x + 4 = (x + 2)^2$ i $y^2 - 8y + 16 = (y - 4)^2$. Dodajemy je po obu stronach, więc równanie się nie zmienia.'
+      - eq: '(x + 2)^2 + (y - 4)^2 = 5 + 4 + 16 = 25'
+        op: 'Odczytujemy środek i promień'
+        why: 'Prawa strona $25 > 0$, więc to równanie okręgu i $r^2 = 25$. Zapis $(x + 2)^2$ to $\bigl(x - (-2)\bigr)^2$, więc pierwsza współrzędna środka to $-2$.'
+    final: 'S = (-2;\; 4), \qquad r = 5'
+  - label: 'Styczność prostej $k$'
+    task: 'd(S, k) = \frac{\lvert 3 x_S + 4 y_S - 35 \rvert}{\sqrt{3^2 + 4^2}}'
+    steps:
+      - eq: 'd(S, k) = \frac{\lvert 3 \cdot (-2) + 4 \cdot 4 - 35 \rvert}{\sqrt{3^2 + 4^2}}'
+        op: 'Licznik: $\lvert -6 + 16 - 35 \rvert = \lvert -25 \rvert = 25$; mianownik: $\sqrt{25} = 5$'
+      - eq: 'd(S, k) = \frac{25}{5} = 5'
+        op: 'Porównujemy z promieniem $r = 5$'
+        why: 'Prosta odległa od środka dokładnie o promień dotyka okręgu w jednym punkcie. Gdyby była bliżej, przecięłaby go; gdyby dalej – minęłaby.'
+    final: 'd(S, k) = r, \quad \text{prosta } k \text{ jest styczna}'
+  - label: 'Prosta $m$ przez $S$, prostopadła do $k$'
+    task: '4x - 3y + C = 0'
+    idea: 'Prosta prostopadła do $3x + 4y - 35 = 0$ ma współczynniki zamienione miejscami i jeden znak zmieniony: $4x - 3y + C = 0$, bo $3 \cdot 4 + 4 \cdot (-3) = 0$.'
+    steps:
+      - eq: '4 \cdot (-2) - 3 \cdot 4 + C = 0'
+        op: 'Liczymy $-8 - 12 = -20$'
+        why: 'Podstawiliśmy $S = (-2;\; 4)$ – prosta $m$ ma przechodzić przez środek, bo zawiera promień $ST$.'
+      - eq: '-20 + C = 0'
+        op: 'Dodajemy $20$ do obu stron'
+      - eq: 'C = 20'
+    final: '4x - 3y + 20 = 0'
+  - label: 'Punkt styczności $T$'
+    task: '\begin{aligned} 3x + 4y &= 35 \\ 4x - 3y &= -20 \end{aligned}'
+    steps:
+      - eq: '\begin{aligned} 3x + 4y &= 35 \\ 4x - 3y &= -20 \end{aligned}'
+        op: 'Mnożymy pierwsze równanie przez $3$, a drugie przez $4$'
+        why: 'Punkt $T$ leży na obu prostych, więc spełnia oba równania. Mnożymy tak, żeby przy $y$ stały liczby przeciwne. Pomnożenie obu stron równania przez liczbę różną od zera nie zmienia jego rozwiązań.'
+      - eq: '\begin{aligned} 9x + 12y &= 105 \\ 16x - 12y &= -80 \end{aligned}'
+        op: 'Dodajemy równania stronami'
+        why: 'Równe dodane do równych dają równe, a $+12y$ i $-12y$ się znoszą.'
+      - eq: '25x = 25'
+        op: 'Dzielimy obie strony przez $25$'
+      - eq: 'x = 1'
+        op: 'Podstawiamy do $3x + 4y = 35$'
+      - eq: '3 + 4y = 35'
+        op: 'Odejmujemy $3$ od obu stron'
+      - eq: '4y = 32'
+        op: 'Dzielimy obie strony przez $4$'
+      - eq: 'y = 8'
+    final: 'T = (1;\; 8)'
+result: 'Sprawdzenie: $(1 + 2)^2 + (8 - 4)^2 = 9 + 16 = 25$, więc $T$ leży na okręgu, a $3 \cdot 1 + 4 \cdot 8 - 35 = 0$, więc leży na prostej $k$.'
 ```
 
 ```reveal
-title: Zadanie 2 – Wyznaczanie parametru z warunku styczności prostej do okręgu
+title: Zadanie 2 – Parametr z warunku styczności
 prompt: 'Wyznacz wszystkie wartości parametru $m$, dla których prosta $k: y = 2x + m$ jest styczna do okręgu o równaniu $(x - 1)^2 + (y + 3)^2 = 20$.'
 hint: 'Zapisz prostą $k$ w postaci ogólnej $2x - y + m = 0$ i skorzystaj z warunku geometrycznego $d(S, k) = r$ – jest znacznie szybszy niż liczenie delty z równania z parametrem!'
-steps:
-  - label: Krok 1 – Odczytanie danych okręgu i postaci ogólnej prostej
-    text: 'Okrąg ma środek $S = (1;\; -3)$ oraz promień $r = 2\sqrt{5}$ (ponieważ $\sqrt{20}$ upraszcza się do $2\sqrt{5}$). Prostą $y = 2x + m$ przepisujemy w postaci ogólnej $2x - y + m = 0$, skąd $A = 2$, $B = -1$, $C = m$.'
-    eq: 'd(S, k) = r'
-    op: 'Podstawiamy współrzędne punktu $S = (1;\; -3)$, współczynniki prostej oraz $r = 2\sqrt{5}$ do wzoru na odległość'
-    why: 'Prosta jest styczna do okręgu dokładnie wtedy, gdy odległość środka okręgu od tej prostej jest równa promieniowi okręgu.'
-  - label: Krok 2 – Równanie z warunkiem styczności
-    eq: '\frac{\lvert 2 \cdot 1 - (-3) + m \rvert}{\sqrt{2^2 + (-1)^2}} = 2\sqrt{5}'
-    op: 'Upraszczamy wyrażenie pod wartością bezwzględną ($2 + 3 + m = m + 5$) oraz mianownik ($\sqrt{5}$)'
-    why: 'Otrzymamy proste równanie z jedną wartością bezwzględną i liczbą $\sqrt{5}$ w mianowniku.'
-  - label: Krok 3 – Usunięcie mianownika
-    eq: '\frac{\lvert m + 5 \rvert}{\sqrt{5}} = 2\sqrt{5}'
-    op: 'Mnożymy obie strony równania przez $\sqrt{5}$'
-    why: 'Po prawej stronie iloczyn $2\sqrt{5} \cdot \sqrt{5}$ daje dokładną liczbę całkowitą $2 \cdot 5 = 10$.'
-  - label: Krok 4 – Rozwiązanie równania z wartością bezwzględną
-    eq: '\lvert m + 5 \rvert = 10'
-    op: 'Rozbijamy równanie na dwa przypadki: $m + 5 = 10$ lub $m + 5 = -10$'
-    why: 'Geometrycznie istnieją dwie równoległe styczne do okręgu o nachyleniu $a = 2$ – po jednej z każdej strony okręgu.'
-  - label: Krok 5 – Wartości parametru m
-    eq: 'm = 5 \qquad \text{lub} \qquad m = -15'
-result: 'Prosta $k$ jest styczna do okręgu dla $m = 5$ lub $m = -15$.'
+idea: 'Prosta jest styczna do okręgu dokładnie wtedy, gdy odległość środka od prostej równa się promieniowi. Środek to $S = (1;\; -3)$, promień $r = \sqrt{20} = 2\sqrt{5}$. Prostą $y = 2x + m$ zapisujemy w postaci ogólnej $2x - y + m = 0$ ($A = 2$, $B = -1$, $C = m$), bo tego wymaga wzór na odległość.'
+parts:
+  - label: 'Warunek styczności'
+    task: 'd(S, k) = r'
+    steps:
+      - eq: '\frac{\lvert 2 \cdot 1 - (-3) + m \rvert}{\sqrt{2^2 + (-1)^2}} = 2\sqrt{5}'
+        op: 'Upraszczamy: $2 + 3 + m = m + 5$ oraz $\sqrt{4 + 1} = \sqrt{5}$'
+      - eq: '\frac{\lvert m + 5 \rvert}{\sqrt{5}} = 2\sqrt{5}'
+        op: 'Mnożymy obie strony przez $\sqrt{5}$'
+        why: 'Mnożenie obu stron przez liczbę różną od zera zachowuje równość. Po prawej $2\sqrt{5} \cdot \sqrt{5} = 2 \cdot 5 = 10$, bo pierwiastek z $5$ pomnożony przez siebie daje $5$.'
+      - eq: '\lvert m + 5 \rvert = 10'
+        op: 'Rozbijamy wartość bezwzględną na dwa przypadki'
+        why: 'Liczba $m + 5$ jest oddalona od zera o $10$ – w prawo albo w lewo. Geometrycznie: są dwie styczne o nachyleniu $2$, po jednej z każdej strony okręgu.'
+    final: 'm + 5 = 10 \qquad \text{lub} \qquad m + 5 = -10'
+  - label: 'Przypadek $m + 5 = 10$'
+    task: 'm + 5 = 10'
+    steps:
+      - eq: 'm + 5 = 10'
+        op: 'Odejmujemy $5$ od obu stron'
+    final: 'm = 5'
+  - label: 'Przypadek $m + 5 = -10$'
+    task: 'm + 5 = -10'
+    steps:
+      - eq: 'm + 5 = -10'
+        op: 'Odejmujemy $5$ od obu stron'
+    final: 'm = -15'
 ```
 
 ```reveal
-title: Zadanie 3 – Dwa okręgi styczne zewnętrznie i ich punkt styczności
+title: Zadanie 3 – Okręgi styczne zewnętrznie i ich punkt styczności
 prompt: 'Dane są dwa okręgi $o_1: (x + 1)^2 + (y - 2)^2 = 25$ oraz $o_2: (x - 8)^2 + (y - 14)^2 = 100$. Ustal wzajemne położenie okręgów $o_1$ i $o_2$, a następnie wyznacz współrzędne ich punktu wspólnego.'
 hint: 'Oblicz odległość środków $d = \lvert S_1 S_2 \rvert$ i porównaj ją z sumą promieni $r_1 + r_2$. Współrzędne punktu styczności wyznaczysz, odejmując rozwinięte równania okręgów (dostaniesz wspólną styczną) i przecinając ją z prostą przechodzącą przez oba środki $S_1$ i $S_2$.'
-steps:
-  - label: Krok 1 – Ustalenie wzajemnego położenia okręgów
-    text: 'Odczytujemy $S_1 = (-1;\; 2)$, $r_1 = 5$ oraz $S_2 = (8;\; 14)$, $r_2 = 10$. Obliczamy odległość środków.'
-    eq: 'd = \sqrt{\bigl(8 - (-1)\bigr)^2 + (14 - 2)^2}'
-    note: 'Pod pierwiastkiem otrzymujemy $81 + 144$, czyli $\sqrt{225}$, skąd $d = 15$.'
-    op: 'Porównujemy $d = 15$ z sumą promieni $r_1 + r_2$, która wynosi $5 + 10$ (czyli $15$)'
-    why: 'Równość $d = r_1 + r_2$ dowodzi, że okręgi są styczne zewnętrznie i mają dokładnie jeden punkt wspólny $P$, leżący na odcinku łączącym środki $S_1$ i $S_2$.'
-  - label: Krok 2 – Rozwinięcie równań okręgów i wyznaczenie wspólnej stycznej
-    text: 'Po rozwinięciu otrzymujemy $o_1: x^2 + y^2 + 2x - 4y - 20 = 0$ oraz $o_2: x^2 + y^2 - 16x - 28y + 160 = 0$. Odejmujemy drugie równanie od pierwszego ($o_1 - o_2$).'
-    eq: '18x + 24y - 180 = 0'
-    op: 'Dzielimy obie strony przez $6$, otrzymując równanie wspólnej stycznej $3x + 4y = 30$'
-    why: 'Punkt styczności $P$ musi spełniać równanie wspólnej stycznej obu okręgów oraz leżeć na prostej łączącej ich środki $S_1$ i $S_2$.'
-  - label: Krok 3 – Wyznaczenie równania prostej przechodzącej przez środki S_1 i S_2
-    text: 'Iloraz $\frac{14 - 2}{8 - (-1)}$ wynosi $\frac{12}{9}$, co po skróceniu daje współczynnik kierunkowy prostej $S_1 S_2$ równy $a = \frac{4}{3}$. Równanie tej prostej przechodzącej przez $S_1 = (-1;\; 2)$ ma postać $y - 2 = \frac{4}{3}(x + 1)$, co po pomnożeniu obu stron przez $3$ daje $3y - 6 = 4x + 4$, czyli $4x - 3y = -10$.'
-    eq: '\begin{aligned} 3x + 4y &= 30 \\ 4x - 3y &= -10 \end{aligned}'
-    op: 'Mnożymy pierwsze równanie przez $3$, drugie przez $4$ i dodajemy je stronami'
-    why: 'W układzie $9x + 12y = 90$ oraz $16x - 12y = -40$ zmienna $y$ redukuje się w jednym kroku, dając równanie $25x = 50$.'
-  - label: Krok 4 – Wyznaczenie współrzędnych punktu styczności P
-    text: 'Z równania $25x = 50$ otrzymujemy $x = 2$, a po podstawieniu do $3x + 4y = 30$ mamy $6 + 4y = 30$, czyli $y = 6$.'
-    eq: 'P = (2;\; 6)'
-    note: 'Sprawdzenie: w okręgu $o_1$ wyrażenie $(2 + 1)^2 + (6 - 2)^2$ daje sumę $9 + 16$, czyli $25$, a w okręgu $o_2$ wyrażenie $(2 - 8)^2 + (6 - 14)^2$ daje sumę $36 + 64$, czyli $100$.'
-result: 'Okręgi $o_1$ i $o_2$ są styczne zewnętrznie, a ich jedynym punktem wspólnym jest punkt $P = (2;\; 6)$.'
+idea: 'Okręgi są styczne zewnętrznie, gdy odległość środków równa się sumie promieni – stykają się wtedy w jednym punkcie leżącym na odcinku $S_1 S_2$. Ten punkt spełnia też różnicę rozwiniętych równań okręgów, czyli równanie ich wspólnej stycznej. Przecinamy więc wspólną styczną z prostą przez środki.'
+parts:
+  - label: 'Położenie okręgów'
+    task: 'd = \lvert S_1 S_2 \rvert'
+    steps:
+      - text: 'Odczytujemy $S_1 = (-1;\; 2)$, $r_1 = 5$ oraz $S_2 = (8;\; 14)$, $r_2 = 10$.'
+        eq: 'd = \sqrt{\bigl(8 - (-1)\bigr)^2 + (14 - 2)^2} = \sqrt{81 + 144} = \sqrt{225} = 15'
+        op: 'Porównujemy z sumą promieni $r_1 + r_2 = 5 + 10 = 15$'
+        why: 'Idąc od $S_1$ w stronę $S_2$, po drodze $r_1$ dochodzimy do brzegu pierwszego okręgu. Skoro $d = r_1 + r_2$, zostaje dokładnie $r_2$ do $S_2$ – jesteśmy też na brzegu drugiego. Okręgi tylko się dotykają z zewnątrz.'
+    final: 'd = r_1 + r_2, \quad \text{okręgi styczne zewnętrznie}'
+  - label: 'Wspólna styczna'
+    task: '(x + 1)^2 + (y - 2)^2 = 25, \quad (x - 8)^2 + (y - 14)^2 = 100'
+    steps:
+      - text: 'Rozwijamy kwadraty i przenosimy wyrazy wolne na lewą stronę:'
+        eq: '\begin{aligned} x^2 + y^2 + 2x - 4y - 20 &= 0 \\ x^2 + y^2 - 16x - 28y + 160 &= 0 \end{aligned}'
+        op: 'Odejmujemy drugie równanie od pierwszego'
+        why: 'Punkt wspólny spełnia oba równania, więc spełnia też ich różnicę. Składniki $x^2 + y^2$ się znoszą – zostaje równanie prostej.'
+      - eq: '18x + 24y - 180 = 0'
+        op: 'Dzielimy obie strony przez $6$'
+    final: '3x + 4y - 30 = 0'
+  - label: 'Prosta przez środki $S_1$ i $S_2$'
+    task: 'y - y_{S_1} = a(x - x_{S_1})'
+    steps:
+      - eq: 'a = \frac{14 - 2}{8 - (-1)} = \frac{12}{9} = \frac{4}{3}'
+        op: 'Zapisujemy prostą o tym nachyleniu przez $S_1 = (-1;\; 2)$'
+        why: 'Promienie obu okręgów poprowadzone do punktu styczności leżą na jednej prostej – tej, która łączy środki.'
+      - eq: 'y - 2 = \frac{4}{3}(x + 1)'
+        op: 'Mnożymy obie strony przez $3$'
+      - eq: '3y - 6 = 4x + 4'
+        op: 'Odejmujemy $3y$ i $4$ od obu stron'
+        why: 'Zapisujemy prostą w postaci $Ax + By = C$, jak wspólną styczną – wtedy układ łatwo rozwiązać przez dodawanie równań.'
+    final: '4x - 3y = -10'
+  - label: 'Punkt styczności $P$'
+    task: '\begin{aligned} 3x + 4y &= 30 \\ 4x - 3y &= -10 \end{aligned}'
+    steps:
+      - eq: '\begin{aligned} 3x + 4y &= 30 \\ 4x - 3y &= -10 \end{aligned}'
+        op: 'Mnożymy pierwsze równanie przez $3$, a drugie przez $4$'
+        why: 'Przy $y$ dostaniemy liczby przeciwne $12y$ i $-12y$. Pomnożenie obu stron równania przez liczbę różną od zera nie zmienia jego rozwiązań.'
+      - eq: '\begin{aligned} 9x + 12y &= 90 \\ 16x - 12y &= -40 \end{aligned}'
+        op: 'Dodajemy równania stronami'
+        why: 'Równe dodane do równych dają równe, a $12y$ i $-12y$ się znoszą.'
+      - eq: '25x = 50'
+        op: 'Dzielimy obie strony przez $25$'
+      - eq: 'x = 2'
+        op: 'Podstawiamy do $3x + 4y = 30$'
+      - eq: '6 + 4y = 30'
+        op: 'Odejmujemy $6$ od obu stron'
+      - eq: '4y = 24'
+        op: 'Dzielimy obie strony przez $4$'
+      - eq: 'y = 6'
+    final: 'P = (2;\; 6)'
+result: 'Sprawdzenie: w $o_1$ mamy $(2 + 1)^2 + (6 - 2)^2 = 9 + 16 = 25$, a w $o_2$ mamy $(2 - 8)^2 + (6 - 14)^2 = 36 + 64 = 100$ – punkt leży na obu okręgach.'
 ```
 
 ## Sprawdź się

@@ -181,51 +181,63 @@ parts:
 Sprawdźmy tę asymetrię oraz obliczanie prawdopodobieństwa warunkowego w konkretnym doświadczeniu z dwiema kostkami.
 
 ```derivation
-title: 'Przykład 1: Dwie kostki – porównanie P(A | B) oraz P(B | A)'
-intro: 'Rzucamy dwiema symetrycznymi sześciennymi kostkami (białą i czarną). Niech $A$ oznacza zdarzenie „suma wyrzuconych oczek wynosi $8$”, a $B$ oznacza zdarzenie „na co najmniej jednej kostce wypadła szóstka”. Obliczymy $P(A \mid B)$ oraz $P(B \mid A)$.'
-steps:
-  - label: Krok 1 – Wyznaczenie przestrzeni zdarzeń i liczności zdarzenia A
-    text: 'Przestrzeń $\Omega$ składa się ze wszystkich uporządkowanych par wyników $(x, y)$, z których każda jest jednakowo prawdopodobna. Wypisujemy wszystkie pary o sumie równej $8$.'
-    eq: '\lvert \Omega \rvert = 6 \cdot 6 = 36, \qquad A = \{(2, 6), (3, 5), (4, 4), (5, 3), (6, 2)\}'
-    op: 'Zapisujemy prawdopodobieństwo $P(A)$ oraz wyznaczamy liczność zdarzenia $B$ przez zdarzenie przeciwne $B''$'
-    why: 'Zamiast ręcznie wypisywać pary z co najmniej jedną szóstką (i ryzykować podwójne policzenie pary $(6, 6)$), szybciej policzyć pary bez żadnej szóstki ($5 \cdot 5 = 25$) i odjąć je od $36$.'
-  - label: Krok 2 – Prawdopodobieństwa P(A), P(B) oraz części wspólnej P(A ∩ B)
-    eq: 'P(A) = \frac{5}{36}, \qquad \lvert B \rvert = 36 - 25 = 11'
-    op: 'Dzielimy $\lvert B \rvert = 11$ przez $\lvert \Omega \rvert = 36$ i wskazujemy część wspólną $A \cap B$'
-    why: 'Ze zbioru $A = \{(2, 6), (3, 5), (4, 4), (5, 3), (6, 2)\}$ warunek $B$ (co najmniej jedna szóstka) spełniają dokładnie dwie pary: $(2, 6)$ oraz $(6, 2)$.'
-  - eq: 'P(B) = \frac{11}{36}, \qquad P(A \cap B) = \frac{2}{36}'
-    op: 'Obliczamy prawdopodobieństwo warunkowe $P(A \mid B)$ z definicji $\frac{P(A \cap B)}{P(B)}$'
-    why: 'Warunek $B$ stoi po prawej stronie kreski, więc w mianowniku dzielimy przez $P(B) = \frac{11}{36} > 0$.'
-  - label: Krok 3 – Obliczenie P(A | B) oraz P(B | A)
-    eq: 'P(A \mid B) = \frac{\frac{2}{36}}{\frac{11}{36}} = \frac{2}{11} \approx 0{,}182'
-    op: 'Teraz zamieniamy role zdarzeń i obliczamy $P(B \mid A) = \frac{P(A \cap B)}{P(A)}$'
-    why: 'Tym razem warunkiem jest zdarzenie $A$ („suma wynosi $8$”), więc dzielimy przez $P(A) = \frac{5}{36} > 0$.'
-  - eq: 'P(B \mid A) = \frac{\frac{2}{36}}{\frac{5}{36}} = \frac{2}{5} = 0{,}4'
-    note: 'Porównanie: informacja o szóstce podnosi szansę na sumę $8$ z $\frac{5}{36} \approx 13{,}9\%$ do $\frac{2}{11} \approx 18{,}2\%$, natomiast informacja o sumie $8$ podnosi szansę na szóstkę z $\frac{11}{36} \approx 30{,}6\%$ aż do $\frac{2}{5} = 40\%$.'
-result: 'Szukane prawdopodobieństwa wynoszą $P(A \mid B) = \frac{2}{11}$ oraz $P(B \mid A) = \frac{2}{5}$ – są to dwie wyraźnie różne liczby.'
+title: 'Przykład 1: Dwie kostki – P(A | B) a P(B | A)'
+intro: 'Rzucamy dwiema symetrycznymi sześciennymi kostkami (białą i czarną). Niech $A$ oznacza zdarzenie „suma wyrzuconych oczek wynosi $8$”, a $B$ oznacza zdarzenie „na co najmniej jednej kostce wypadła szóstka”.'
+idea: 'Prawdopodobieństwo warunkowe to **zawężenie świata**: $P(A \mid B)$ – zostajemy tylko w parach z $B$ i pytamy, jaką ich część zajmuje $A$; $P(B \mid A)$ – odwrotnie. Licznik w obu wzorach jest ten sam ($A \cap B$), ale mianowniki są różne – dlatego wyniki też będą różne.'
+parts:
+  - label: 'a) Wiemy, że wypadła szóstka'
+    task: 'P(A \mid B)'
+    steps:
+      - text: 'Wszystkie uporządkowane pary wyników $(x, y)$ są jednakowo prawdopodobne:'
+        eq: '\lvert \Omega \rvert = 6 \cdot 6 = 36'
+        op: 'Liczymy pary z szóstką przez zdarzenie przeciwne $B''$'
+        why: 'Pary bez żadnej szóstki to $5 \cdot 5 = 25$ (na każdej kostce jedna z pięciu ścianek $1$–$5$). Wypisując ręcznie pary z szóstką, łatwo policzyć $(6, 6)$ dwa razy – odejmowanie od całości tego ryzyka nie ma.'
+      - eq: '\lvert B \rvert = 36 - 25 = 11'
+        op: 'Wybieramy z $B$ pary o sumie $8$'
+        why: 'Sumę $8$ dają pary $(2, 6), (3, 5), (4, 4), (5, 3), (6, 2)$. Szóstkę mają tylko $(2, 6)$ i $(6, 2)$ – to cała część wspólna $A \cap B$.'
+      - eq: '\lvert A \cap B \rvert = 2'
+        op: 'Dzielimy przez $\lvert \Omega \rvert = 36$'
+        why: 'Prawdopodobieństwo klasyczne: liczba par sprzyjających przez liczbę wszystkich par.'
+      - eq: 'P(B) = \frac{11}{36}, \qquad P(A \cap B) = \frac{2}{36}'
+        op: 'Stosujemy definicję $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$'
+        why: 'Warunek $B$ stoi za kreską, więc to on jest nowym, zawężonym światem – dzielimy przez $P(B) = \frac{11}{36}$ (wolno, bo jest dodatnie).'
+      - eq: 'P(A \mid B) = \frac{\frac{2}{36}}{\frac{11}{36}}'
+        op: 'Skracamy $36$'
+        why: 'Ułamki o wspólnym mianowniku dzielimy, dzieląc liczniki. To to samo co liczenie kratek: $2$ pary sprzyjające wśród $11$ par świata $B$.'
+    final: 'P(A \mid B) = \frac{2}{11} \approx 0{,}182'
+  - label: 'b) Wiemy, że suma wynosi $8$'
+    task: 'P(B \mid A)'
+    steps:
+      - eq: 'A = \{(2, 6), (3, 5), (4, 4), (5, 3), (6, 2)\}'
+        op: 'Dzielimy przez $\lvert \Omega \rvert = 36$'
+      - eq: 'P(A) = \frac{5}{36}'
+        op: 'Teraz warunkiem jest $A$'
+        why: 'Zamieniamy role: za kreską stoi $A$, więc tę samą część wspólną $P(A \cap B) = \frac{2}{36}$ dzielimy przez $P(A) = \frac{5}{36} > 0$.'
+      - eq: 'P(B \mid A) = \frac{\frac{2}{36}}{\frac{5}{36}}'
+        op: 'Skracamy $36$'
+        why: 'Wśród $5$ par o sumie $8$ szóstkę mają $2$ pary.'
+    final: 'P(B \mid A) = \frac{2}{5} = 0{,}4'
+result: 'Szukane prawdopodobieństwa wynoszą $P(A \mid B) = \frac{2}{11}$ oraz $P(B \mid A) = \frac{2}{5}$ – są to dwie wyraźnie różne liczby. Informacja o szóstce podnosi szansę na sumę $8$ z $\frac{5}{36} \approx 13{,}9\%$ do $\frac{2}{11} \approx 18{,}2\%$, natomiast informacja o sumie $8$ podnosi szansę na szóstkę z $\frac{11}{36} \approx 30{,}6\%$ aż do $\frac{2}{5} = 40\%$.'
 ```
 
 Zobacz teraz, jak wzór na iloczyn zdarzeń $P(A \cap B) = P(A \mid B) \cdot P(B)$ tłumaczy losowanie **bez zwracania**, które wcześniej zapisywaliśmy wyłącznie na gałęziach drzewka.
 
 ```derivation
 title: 'Przykład 2: Losowanie bez zwracania a wzór na iloczyn zdarzeń'
-intro: 'W urnie znajduje się $5$ kul białych i $3$ kule czarne (razem $8$ kul). Losujemy kolejno bez zwracania dwie kule. Obliczymy prawdopodobieństwo zdarzenia $C$, że obie wylosowane kule są białe.'
+intro: 'W urnie znajduje się $5$ kul białych i $3$ kule czarne (razem $8$ kul). Losujemy kolejno bez zwracania dwie kule. Niech $A_1$ oznacza zdarzenie „pierwsza wylosowana kula jest biała”, a $A_2$ – „druga wylosowana kula jest biała”. Szukamy prawdopodobieństwa zdarzenia $C = A_1 \cap A_2$ – obie kule są białe.'
+task: 'P(C) = P(A_1 \cap A_2)'
+idea: 'Wzór na iloczyn zdarzeń $P(A_1 \cap A_2) = P(A_1) \cdot P(A_2 \mid A_1)$ to mnożenie wzdłuż gałęzi drzewka: szansa pierwszego etapu razy szansa drugiego etapu **w świecie, który zostawił pierwszy**. Losujemy bez zwracania, więc drugi etap liczymy w urnie bez jednej białej kuli.'
 steps:
-  - label: Krok 1 – Rozbicie zdarzenia C na iloczyn dwóch etapów
-    text: 'Niech $A_1$ oznacza zdarzenie „pierwsza wylosowana kula jest biała”, a $A_2$ – „druga wylosowana kula jest biała”. Zdarzenie $C$ to ich iloczyn: $C = A_1 \cap A_2$.'
-    eq: 'P(A_1) = \frac{5}{8}'
-    op: 'Wyznaczamy prawdopodobieństwo warunkowe $P(A_2 \mid A_1)$ (szansa na białą w drugim losowaniu, gdy pierwsza była biała)'
-    why: 'Ponieważ losujemy bez zwracania, po wyjęciu jednej kuli białej w urnie zostaje $7$ kul, w tym $4$ białe i $3$ czarne.'
-  - label: Krok 2 – Zastosowanie wzoru na iloczyn zdarzeń
-    eq: 'P(A_2 \mid A_1) = \frac{4}{7}'
-    op: 'Mnożymy $P(A_1)$ przez $P(A_2 \mid A_1)$ zgodnie ze wzorem $P(A_1 \cap A_2) = P(A_1) \cdot P(A_2 \mid A_1)$'
-    why: 'Wzdłuż gałęzi drzewka „biała w 1. losowaniu i biała w 2. losowaniu” mnożymy prawdopodobieństwo pierwszego etapu przez prawdopodobieństwo warunkowe drugiego etapu.'
+  - eq: 'P(A_1) = \frac{5}{8}'
+    op: 'Liczymy szansę białej w drugim losowaniu, gdy pierwsza była biała'
+    why: 'Po wyjęciu białej kuli w urnie zostaje $7$ kul, w tym $4$ białe i $3$ czarne. Warunek $A_1$ zmienia skład urny – na tym polega zawężenie świata.'
+  - eq: 'P(A_2 \mid A_1) = \frac{4}{7}'
+    op: 'Mnożymy wzdłuż gałęzi'
+    why: 'Wśród $\frac{5}{8}$ wszystkich losowań (biała na początku) bierzemy jeszcze $\frac{4}{7}$ (biała potem). Część z części to iloczyn – stąd wzór $P(A_1 \cap A_2) = P(A_1) \cdot P(A_2 \mid A_1)$.'
   - eq: 'P(C) = \frac{5}{8} \cdot \frac{4}{7} = \frac{20}{56}'
-    op: 'Skracamy ułamek przez największy wspólny dzielnik licznika i mianownika, czyli przez $4$'
-    why: 'Zapisujemy wynik w postaci ułamka nieskracalnego.'
-  - eq: 'P(C) = \frac{5}{14}'
-    note: 'Weryfikacja kombinatoryczna (jednorazowe wyciągnięcie pary kul): $\lvert \Omega \rvert = \binom{8}{2} = 28$ oraz $\lvert C \rvert = \binom{5}{2} = 10$, skąd $P(C) = \frac{10}{28} = \frac{5}{14}$. Wyniki są identyczne!'
-result: 'Prawdopodobieństwo wylosowania dwóch kul białych wynosi $\frac{5}{14}$.'
+    op: 'Skracamy przez $4$'
+final: 'P(C) = \frac{5}{14}'
+result: 'Prawdopodobieństwo wylosowania dwóch kul białych wynosi $\frac{5}{14}$. Weryfikacja kombinatoryczna (jednorazowe wyciągnięcie pary kul): $\lvert \Omega \rvert = \binom{8}{2} = 28$ oraz $\lvert C \rvert = \binom{5}{2} = 10$, skąd $P(C) = \frac{10}{28} = \frac{5}{14}$. Wyniki są identyczne!'
 ```
 
 ## Kiedy nowa wiedza niczego nie zmienia? Niezależność zdarzeń
@@ -387,25 +399,35 @@ parts:
 ```
 
 ```derivation
-title: 'Przykład 3: Badanie i interpretacja zależności na podstawie tabeli danych'
+title: 'Przykład 3: Czy sport i sen są niezależne?'
 intro: 'Na podstawie powyższej tabeli z wynikami ankiety wśród $200$ licealistów ustalimy dla losowo wybranej osoby, czy zdarzenia $S$ i $W$ są niezależne, a następnie zinterpretujemy kierunek zależności.'
-steps:
-  - label: Krok 1 – Zsumowanie wierszy i kolumn oraz obliczenie prawdopodobieństw brzegowych
-    text: 'Liczba uczniów uprawiających sport wynosi $\lvert S \rvert = 72 + 48 = 120$, a liczba uczniów śpiących co najmniej $7$ godzin wynosi $\lvert W \rvert = 72 + 38 = 110$ (z łącznej liczby $200$ badanych).'
-    eq: 'P(S) = \frac{120}{200} = 0{,}6 \qquad \text{oraz} \qquad P(W) = \frac{110}{200} = 0{,}55'
-    op: 'Odczytujemy prawdopodobieństwo części wspólnej $P(S \cap W)$ z komórki tabeli'
-    why: 'Dokładnie $72$ osoby spośród $200$ jednocześnie uprawiają sport i śpią co najmniej $7$ godzin.'
-  - label: Krok 2 – Test niezależności P(S ∩ W) kontra P(S) · P(W)
-    eq: 'P(S \cap W) = \frac{72}{200} = 0{,}36'
-    op: 'Obliczamy iloczyn $P(S) \cdot P(W)$ i porównujemy go z $P(S \cap W)$'
-    why: 'Zdarzenia $S$ i $W$ są niezależne wtedy i tylko wtedy, gdy obie te liczby są sobie dokładnie równe.'
-  - eq: 'P(S) \cdot P(W) = 0{,}6 \cdot 0{,}55 = 0{,}33'
-    op: 'Porównujemy $0{,}36$ z $0{,}33$ i obliczamy prawdopodobieństwa warunkowe $P(W \mid S)$ oraz $P(W \mid S'')$'
-    why: 'Ponieważ $0{,}36 \neq 0{,}33$, zdarzenia $S$ i $W$ są **zależne**. Porównanie $P(W \mid S)$ z $P(W)$ pokaże nam kierunek i siłę tej zależności.'
-  - label: Krok 3 – Interpretacja kierunku zależności przez prawdopodobieństwo warunkowe
-    eq: 'P(W \mid S) = \frac{72}{120} = 0{,}60 \qquad \text{oraz} \qquad P(W \mid S'') = \frac{38}{80} = 0{,}475'
-    note: 'Wśród uczniów uprawiających sport odsetek wysypiających się wynosi $60\%$, a wśród nieuprawiających sportu tylko $47{,}5\%$ (przy średniej ogólnej $55\%$). Uwaga: sama zależność statystyczna w tabeli nie przesądza jeszcze o kierunku przyczyny i skutku – na oba nawyki może wpływać np. dobra organizacja czasu.'
-result: 'Zdarzenia $S$ i $W$ są **dodatnio zależne** ($0{,}36 > 0{,}33$ oraz $P(W \mid S) = 60\% > 55\% = P(W)$): w badanej grupie uprawianie sportu współwystępuje z większą szansą na odpowiednią długość snu.'
+idea: 'Niezależność znaczy: informacja o $S$ nie zmienia szans $W$. Sprawdzamy to wzorem $P(S \cap W) = P(S) \cdot P(W)$ – albo, równoważnie, porównując $P(W \mid S)$ (świat zawężony do sportowców) z $P(W)$ (cała grupa).'
+parts:
+  - label: 'a) Czy $S$ i $W$ są niezależne?'
+    task: 'P(S \cap W) \overset{?}{=} P(S) \cdot P(W)'
+    steps:
+      - text: 'Sport uprawia $\lvert S \rvert = 72 + 48 = 120$ osób, a co najmniej $7$ godzin śpi $\lvert W \rvert = 72 + 38 = 110$ osób (z łącznej liczby $200$ badanych):'
+        eq: 'P(S) = \frac{120}{200} = 0{,}6 \qquad \text{oraz} \qquad P(W) = \frac{110}{200} = 0{,}55'
+        op: 'Odczytujemy część wspólną z komórki tabeli'
+        why: 'Dokładnie $72$ osoby spośród $200$ jednocześnie uprawiają sport i śpią co najmniej $7$ godzin.'
+      - eq: 'P(S \cap W) = \frac{72}{200} = 0{,}36'
+        op: 'Liczymy, ile wynosiłaby część wspólna przy niezależności'
+        why: 'Gdyby sport nie miał związku ze snem, wśród $60\%$ sportowców wysypiałoby się tyle samo, co w całej grupie, czyli $55\%$. A $55\%$ z $60\%$ to iloczyn $0{,}6 \cdot 0{,}55$ – stąd warunek niezależności $P(S \cap W) = P(S) \cdot P(W)$.'
+      - eq: 'P(S) \cdot P(W) = 0{,}6 \cdot 0{,}55 = 0{,}33'
+        op: 'Porównujemy z $P(S \cap W)$'
+        why: 'Zdarzenia są niezależne wtedy i tylko wtedy, gdy obie liczby są równe. Tu się różnią, więc $S$ i $W$ są **zależne**.'
+    final: 'P(S \cap W) = 0{,}36 \neq 0{,}33 = P(S) \cdot P(W)'
+  - label: 'b) W którą stronę idzie zależność?'
+    task: 'P(W \mid S) \quad \text{oraz} \quad P(W \mid S'')'
+    idea: 'Warunek zawęża świat: $P(W \mid S)$ liczymy tylko wśród $120$ sportowców, $P(W \mid S'')$ – tylko wśród $200 - 120 = 80$ osób bez sportu. Oba wyniki porównujemy z odsetkiem w całej grupie, $P(W) = 0{,}55$.'
+    steps:
+      - eq: 'P(W \mid S) = \frac{72}{120} = 0{,}60'
+        op: 'Teraz świat osób bez sportu'
+        why: 'Wysypia się z nich $110 - 72 = 38$ osób: wszyscy wysypiający się minus wysypiający się sportowcy.'
+      - eq: 'P(W \mid S'') = \frac{38}{80} = 0{,}475'
+        op: 'Porównujemy z $P(W) = 0{,}55$'
+    final: 'P(W \mid S) = 0{,}60 > P(W) = 0{,}55 > P(W \mid S'') = 0{,}475'
+result: 'Zdarzenia $S$ i $W$ są **dodatnio zależne** ($0{,}36 > 0{,}33$ oraz $P(W \mid S) = 60\% > 55\% = P(W)$): w badanej grupie uprawianie sportu współwystępuje z większą szansą na odpowiednią długość snu – wysypia się $60\%$ sportowców, a tylko $47{,}5\%$ osób bez sportu. Uwaga: sama zależność statystyczna w tabeli nie przesądza jeszcze o kierunku przyczyny i skutku – na oba nawyki może wpływać np. dobra organizacja czasu.'
 ```
 
 ## Zadania do samodzielnego rozwiązania
@@ -414,76 +436,95 @@ result: 'Zdarzenia $S$ i $W$ są **dodatnio zależne** ($0{,}36 > 0{,}33$ oraz $
 title: 'Zadanie 1: Badanie niezależności z prawdopodobieństwa sumy zdarzeń'
 prompt: 'Dla zdarzeń $A$ i $B$ z jednej przestrzeni probabilistycznej wiadomo, że $P(A) = 0{,}5$, $P(B) = 0{,}4$ oraz $P(A \cup B) = 0{,}7$. Oblicz $P(A \cap B)$ i $P(A \mid B)$, a następnie rozstrzygnij, czy zdarzenia $A$ i $B$ są niezależne.'
 hint: 'Wykorzystaj wzór $P(A \cup B) = P(A) + P(B) - P(A \cap B)$, aby najpierw wyznaczyć $P(A \cap B)$. Następnie oblicz $P(A \mid B)$ i sprawdź warunek $P(A \cap B) = P(A) \cdot P(B)$.'
-steps:
-  - label: Krok 1 – Wyznaczenie prawdopodobieństwa części wspólnej P(A ∩ B)
-    text: 'Zapisujemy wzór na prawdopodobieństwo sumy dwóch zdarzeń i podstawiamy znane wartości $P(A) = 0{,}5$, $P(B) = 0{,}4$ oraz $P(A \cup B) = 0{,}7$.'
-    eq: '0{,}7 = 0{,}5 + 0{,}4 - P(A \cap B)'
-    op: 'Przenosimy $P(A \cap B)$ na lewą stronę, a liczbę $0{,}7$ na prawą stronę równania'
-    why: 'Izolujemy szukaną wartość prawdopodobieństwa iloczynu zdarzeń.'
-  - eq: 'P(A \cap B) = 0{,}9 - 0{,}7 = 0{,}2'
-    op: 'Obliczamy prawdopodobieństwo warunkowe $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$'
-    why: 'Ponieważ $P(B) = 0{,}4 > 0$, wzór na prawdopodobieństwo warunkowe jest dobrze określony.'
-  - label: Krok 2 – Obliczenie P(A | B)
-    eq: 'P(A \mid B) = \frac{0{,}2}{0{,}4} = 0{,}5'
-    op: 'Sprawdzamy warunek niezależności $P(A \cap B) = P(A) \cdot P(B)$'
-    why: 'Aby formalnie rozstrzygnąć niezależność, porównujemy wyznaczone $P(A \cap B) = 0{,}2$ z iloczynem $P(A) \cdot P(B)$.'
-  - label: Krok 3 – Weryfikacja niezależności
-    eq: 'P(A) \cdot P(B) = 0{,}5 \cdot 0{,}4 = 0{,}2 = P(A \cap B)'
-    note: 'Zauważ, że potwierdza to także równość $P(A \mid B) = 0{,}5 = P(A)$: informacja o zajściu zdarzenia $B$ nie zmieniła szans zdarzenia $A$.'
-result: 'Mamy $P(A \cap B) = 0{,}2$ oraz $P(A \mid B) = 0{,}5$. Ponieważ $P(A \cap B) = P(A) \cdot P(B)$, zdarzenia $A$ i $B$ są **niezależne**.'
+parts:
+  - label: 'a) Część wspólna'
+    task: 'P(A \cap B)'
+    idea: 'Wzór na sumę zdarzeń $P(A \cup B) = P(A) + P(B) - P(A \cap B)$: dodając $P(A)$ i $P(B)$, część wspólną liczymy dwa razy, więc raz ją odejmujemy. Znamy wszystko poza $P(A \cap B)$ – to równanie z jedną niewiadomą.'
+    steps:
+      - eq: '0{,}7 = 0{,}5 + 0{,}4 - P(A \cap B)'
+        op: 'Dodajemy $P(A \cap B)$ do obu stron'
+        why: 'Jak na wadze: ta sama operacja po obu stronach zachowuje równość. Niewiadoma przestaje być odejmowana i staje się zwykłym składnikiem.'
+      - eq: '0{,}7 + P(A \cap B) = 0{,}5 + 0{,}4 = 0{,}9'
+        op: 'Odejmujemy $0{,}7$ od obu stron'
+    final: 'P(A \cap B) = 0{,}9 - 0{,}7 = 0{,}2'
+  - label: 'b) Prawdopodobieństwo warunkowe'
+    task: 'P(A \mid B)'
+    idea: 'Warunek $B$ zawęża świat do $B$; pytamy, jaką część tego świata zajmuje $A$ – czyli dzielimy część wspólną przez $P(B)$.'
+    steps:
+      - eq: 'P(A \mid B) = \frac{P(A \cap B)}{P(B)}'
+        op: 'Podstawiamy $P(A \cap B) = 0{,}2$ z a) i $P(B) = 0{,}4$'
+        why: 'Dzielenie jest dozwolone, bo $P(B) = 0{,}4 > 0$ – zawężony świat nie jest pusty.'
+    final: 'P(A \mid B) = \frac{0{,}2}{0{,}4} = 0{,}5'
+  - label: 'c) Czy $A$ i $B$ są niezależne?'
+    task: 'P(A \cap B) \overset{?}{=} P(A) \cdot P(B)'
+    idea: 'Z definicji: zdarzenia są niezależne, gdy część wspólna jest równa iloczynowi prawdopodobieństw. Liczymy iloczyn i porównujemy go z $P(A \cap B) = 0{,}2$ z a).'
+    steps:
+      - eq: 'P(A) \cdot P(B) = 0{,}5 \cdot 0{,}4'
+        op: 'Mnożymy i porównujemy'
+        why: 'Równość iloczynu i części wspólnej oznacza, że $A$ zajmuje w świecie $B$ tę samą część, co w całym $\Omega$ – i rzeczywiście $P(A \mid B) = 0{,}5 = P(A)$.'
+    final: 'P(A) \cdot P(B) = 0{,}2 = P(A \cap B)'
+result: 'Mamy $P(A \cap B) = 0{,}2$ oraz $P(A \mid B) = 0{,}5$. Ponieważ $P(A \cap B) = P(A) \cdot P(B)$, zdarzenia $A$ i $B$ są **niezależne**: informacja o zajściu zdarzenia $B$ nie zmieniła szans zdarzenia $A$.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Suma 7 kontra suma 8 – dlaczego jedna jest niezależna od pierwszego rzutu, a druga nie?'
 prompt: 'Rzucamy dwukrotnie symetryczną sześcienną kostką do gry. Rozważmy trzy zdarzenia: $A$ – w pierwszym rzucie wypadła liczba oczek mniejsza od $4$, $B$ – suma oczek w obu rzutach wynosi $7$, $C$ – suma oczek w obu rzutach wynosi $8$. Ustal, czy niezależne są zdarzenia $A$ i $B$, a następnie ustal, czy niezależne są zdarzenia $A$ i $C$. Zinterpretuj otrzymaną różnicę.'
 hint: 'W przestrzeni $\Omega$ mamy $36$ jednakowo prawdopodobnych par $(x, y)$. Dla każdej pary zdarzeń wypisz zbiór $A \cap B$ oraz $A \cap C$ i porównaj $P(A \cap B)$ z $P(A) \cdot P(B)$ oraz $P(A \cap C)$ z $P(A) \cdot P(C)$.'
-steps:
-  - label: Krok 1 – Prawdopodobieństwa zdarzeń A, B oraz C
-    text: 'Wszystkich par wyników jest $\lvert \Omega \rvert = 36$. Zdarzenie $A$ obejmuje $3$ możliwe wyniki w pierwszym rzucie ($1, 2$ lub $3$) i dowolny z $6$ wyników w drugim rzucie, czyli $\lvert A \rvert = 3 \cdot 6 = 18$.'
-    eq: 'P(A) = \frac{18}{36} = \frac{1}{2}'
-    op: 'Zliczamy pary dające sumę $7$ (zdarzenie $B$) oraz pary dające sumę $8$ (zdarzenie $C$)'
-    why: 'Dla sumy $7$ mamy $6$ par: $(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)$, a dla sumy $8$ dokładnie $5$ par: $(2, 6), (3, 5), (4, 4), (5, 3), (6, 2)$.'
-  - eq: 'P(B) = \frac{6}{36} = \frac{1}{6} \qquad \text{oraz} \qquad P(C) = \frac{5}{36}'
-    op: 'Sprawdzamy niezależność zdarzeń $A$ i $B$, wyznaczając najpierw $A \cap B$'
-    why: 'Z sześciu par dających sumę $7$ dokładnie trzy zaczynają się od liczby mniejszej od $4$: $(1, 6), (2, 5), (3, 4)$.'
-  - label: Krok 2 – Test niezależności dla pary A i B
-    eq: 'P(A \cap B) = \frac{3}{36} = \frac{1}{12}'
-    op: 'Porównujemy $P(A \cap B)$ z iloczynem $P(A) \cdot P(B)$'
-    why: 'Sprawdzamy warunek definicyjny niezależności.'
-  - eq: 'P(A) \cdot P(B) = \frac{1}{2} \cdot \frac{1}{6} = \frac{1}{12} = P(A \cap B)'
-    op: 'Sprawdzamy teraz niezależność zdarzeń $A$ i $C$, wyznaczając $A \cap C$'
-    why: 'Spośród pięciu par o sumie $8$ tylko dwie zaczynają się od liczby mniejszej od $4$: $(2, 6)$ oraz $(3, 5)$ (dla jedynki na pierwszej kostce suma $8$ jest nieosiągalna!).'
-  - label: Krok 3 – Test niezależności dla pary A i C
-    eq: 'P(A \cap C) = \frac{2}{36} = \frac{1}{18} = \frac{4}{72}'
-    op: 'Obliczamy iloczyn $P(A) \cdot P(C)$ i porównujemy go z $P(A \cap C)$'
-    why: 'Sprowadzenie obu ułamków do wspólnego mianownika $72$ pozwala jednoznacznie rozstrzygnąć równość lub jej brak.'
-  - eq: 'P(A) \cdot P(C) = \frac{1}{2} \cdot \frac{5}{36} = \frac{5}{72} \neq \frac{4}{72} = P(A \cap C)'
-    note: 'Interpretacja: dla sumy $7$ każda ścianka pierwszej kostki ($1$–$6$) ma dokładnie jedną parę na drugiej kostce, więc informacja o niskim pierwszym rzucie nic nie zmienia. Dla sumy $8$ niski pierwszy rzut może być jedynką, która całkowicie uniemożliwia uzyskanie sumy $8$ – dlatego prawdopodobieństwo warunkowe wynosi $P(C \mid A) = \frac{2}{18} = \frac{1}{9}$, czyli $\frac{4}{36}$, co jest mniejsze niż $P(C) = \frac{5}{36}$ (zależność ujemna).'
-result: 'Zdarzenia $A$ i $B$ są **niezależne**, natomiast zdarzenia $A$ i $C$ są **ujemnie zależne**.'
+idea: 'Niezależność sprawdzamy z definicji – część wspólna ma być równa iloczynowi prawdopodobieństw. Wszystko liczymy klasycznie: liczba par sprzyjających przez $36$. Wspólne dla obu podpunktów: $A$ to $3$ wyniki pierwszego rzutu ($1, 2, 3$) i dowolny z $6$ wyników drugiego, więc $\lvert A \rvert = 3 \cdot 6 = 18$ i $P(A) = \frac{18}{36} = \frac{1}{2}$.'
+parts:
+  - label: 'a) $A$ i $B$ (suma $7$)'
+    task: 'P(A \cap B) \overset{?}{=} P(A) \cdot P(B)'
+    steps:
+      - text: 'Sumę $7$ daje $6$ par: $(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)$.'
+        eq: 'P(B) = \frac{6}{36} = \frac{1}{6}'
+        op: 'Wybieramy pary, które zaczynają się od liczby mniejszej od $4$'
+        why: 'Część wspólna $A \cap B$ to pary spełniające oba warunki naraz: suma $7$ **i** pierwszy rzut $1$, $2$ lub $3$. Są dokładnie trzy: $(1, 6), (2, 5), (3, 4)$.'
+      - eq: 'P(A \cap B) = \frac{3}{36} = \frac{1}{12}'
+        op: 'Porównujemy z iloczynem $P(A) \cdot P(B)$'
+        why: 'Przy niezależności $B$ zajmowałoby wśród par z $A$ tę samą część co w całym $\Omega$, czyli część wspólna byłaby „$\frac{1}{6}$ z $\frac{1}{2}$” – iloczynem.'
+    final: 'P(A) \cdot P(B) = \frac{1}{2} \cdot \frac{1}{6} = \frac{1}{12} = P(A \cap B)'
+  - label: 'b) $A$ i $C$ (suma $8$)'
+    task: 'P(A \cap C) \overset{?}{=} P(A) \cdot P(C)'
+    steps:
+      - text: 'Sumę $8$ daje dokładnie $5$ par: $(2, 6), (3, 5), (4, 4), (5, 3), (6, 2)$.'
+        eq: 'P(C) = \frac{5}{36}'
+        op: 'Wybieramy pary, które zaczynają się od liczby mniejszej od $4$'
+        why: 'Tylko $(2, 6)$ i $(3, 5)$. Dla jedynki na pierwszej kostce suma $8$ jest nieosiągalna – druga kostka dałaby najwyżej $1 + 6 = 7$.'
+      - eq: 'P(A \cap C) = \frac{2}{36} = \frac{1}{18} = \frac{4}{72}'
+        op: 'Liczymy iloczyn $P(A) \cdot P(C)$ i porównujemy'
+        why: 'Iloczyn wyjdzie z mianownikiem $2 \cdot 36 = 72$, dlatego $P(A \cap C)$ też zapisujemy w siedemdziesiątych drugich: przy wspólnym mianowniku od razu widać, czy liczniki są równe.'
+    final: 'P(A) \cdot P(C) = \frac{1}{2} \cdot \frac{5}{36} = \frac{5}{72} \neq \frac{4}{72} = P(A \cap C)'
+result: 'Zdarzenia $A$ i $B$ są **niezależne**, natomiast zdarzenia $A$ i $C$ są **ujemnie zależne**. Interpretacja: dla sumy $7$ każda ścianka pierwszej kostki ($1$–$6$) ma dokładnie jedną parę na drugiej kostce, więc informacja o niskim pierwszym rzucie nic nie zmienia. Dla sumy $8$ niski pierwszy rzut może być jedynką, która całkowicie uniemożliwia uzyskanie sumy $8$ – dlatego prawdopodobieństwo warunkowe wynosi $P(C \mid A) = \frac{2}{18} = \frac{1}{9}$, czyli $\frac{4}{36}$, co jest mniejsze niż $P(C) = \frac{5}{36}$ (zależność ujemna).'
 ```
 
 ```reveal
 title: 'Zadanie 3: Prawdopodobieństwo warunkowe przy warunku na sumę zdarzeń niezależnych'
 prompt: 'Zdarzenia $A$ i $B$ są niezależne, przy czym $P(A) = 0{,}6$ oraz $P(B) = 0{,}25$. Oblicz: a) prawdopodobieństwo $P(A \cup B)$, że zajdzie co najmniej jedno z tych zdarzeń, b) prawdopodobieństwo warunkowe $P(A \mid A \cup B)$.'
 hint: 'W punkcie a) najpierw oblicz $P(A \cap B)$ z warunku niezależności, a potem użyj wzoru na sumę zdarzeń. W punkcie b) zastanów się, jakim zbiorem jest część wspólna $A \cap (A \cup B)$.'
-steps:
-  - label: Krok 1 – Obliczenie P(A ∩ B) z niezależności zdarzeń
-    text: 'Ponieważ zdarzenia $A$ i $B$ są niezależne, prawdopodobieństwo ich iloczynu jest równe iloczynowi ich prawdopodobieństw.'
-    eq: 'P(A \cap B) = P(A) \cdot P(B) = 0{,}6 \cdot 0{,}25 = 0{,}15'
-    op: 'Stosujemy wzór na prawdopodobieństwo sumy zdarzeń $P(A \cup B) = P(A) + P(B) - P(A \cap B)$'
-    why: 'Zdarzenia $A$ i $B$ nie są rozłączne ($P(A \cap B) = 0{,}15 > 0$), więc od sumy $P(A) + P(B)$ musimy odjąć część wspólną.'
-  - label: Krok 2 – Obliczenie P(A ∪ B)
-    eq: 'P(A \cup B) = 0{,}6 + 0{,}25 - 0{,}15 = 0{,}7'
-    op: 'Zapisujemy definicję prawdopodobieństwa warunkowego $P(A \mid A \cup B)$'
-    why: 'Warunkiem jest zdarzenie $A \cup B$ o dodatnim prawdopodobieństwie $0{,}7 > 0$.'
-  - label: Krok 3 – Uproszczenie licznika A ∩ (A ∪ B) i obliczenie P(A | A ∪ B)
-    text: 'Każdy element zbioru $A$ należy automatycznie do większego zbioru $A \cup B$ (czyli $A \subseteq A \cup B$), więc częścią wspólną tych dwóch zbiorów jest po prostu zbiór $A$.'
-    eq: 'A \cap (A \cup B) = A'
-    op: 'Podstawiamy $P(A) = 0{,}6$ oraz $P(A \cup B) = 0{,}7$ do wzoru na prawdopodobieństwo warunkowe'
-    why: 'Dzielimy prawdopodobieństwo zdarzenia $A$ przez prawdopodobieństwo zawężonej przestrzeni $A \cup B$.'
-  - eq: 'P(A \mid A \cup B) = \frac{P(A)}{P(A \cup B)} = \frac{0{,}6}{0{,}7} = \frac{6}{7}'
-    note: 'Sens wyniku: wiedza, że zaszło co najmniej jedno ze zdarzeń $A$ lub $B$, podniosła szanse zajścia zdarzenia $A$ z $0{,}6$ (czyli $60\%$) aż do $\frac{6}{7} \approx 85{,}7\%$.'
-result: 'Szukane prawdopodobieństwa wynoszą $P(A \cup B) = 0{,}7$ oraz $P(A \mid A \cup B) = \frac{6}{7}$.'
+parts:
+  - label: 'a)'
+    task: 'P(A \cup B)'
+    idea: 'Dla zdarzeń niezależnych część wspólna to iloczyn prawdopodobieństw. Potem wzór na sumę: dodając $P(A)$ i $P(B)$, część wspólną liczymy dwa razy, więc raz ją odejmujemy.'
+    steps:
+      - eq: 'P(A \cap B) = P(A) \cdot P(B) = 0{,}6 \cdot 0{,}25 = 0{,}15'
+        op: 'Stosujemy wzór na sumę zdarzeń'
+        why: 'Zdarzenia $A$ i $B$ nie są rozłączne ($P(A \cap B) = 0{,}15 > 0$), więc w sumie $P(A) + P(B)$ część wspólna siedzi dwa razy – raz ją odejmujemy.'
+      - eq: 'P(A \cup B) = P(A) + P(B) - P(A \cap B)'
+        op: 'Podstawiamy'
+    final: 'P(A \cup B) = 0{,}6 + 0{,}25 - 0{,}15 = 0{,}7'
+  - label: 'b)'
+    task: 'P(A \mid A \cup B)'
+    idea: 'Warunek zawęża świat do $A \cup B$ („zaszło co najmniej jedno ze zdarzeń”). Pytamy, jaką część tego świata zajmuje $A$ – a $A$ leży w nim w całości.'
+    steps:
+      - eq: 'P(A \mid A \cup B) = \frac{P(A \cap (A \cup B))}{P(A \cup B)}'
+        op: 'Upraszczamy licznik'
+        why: 'Każdy element zbioru $A$ należy do większego zbioru $A \cup B$ ($A \subseteq A \cup B$), więc ich część wspólna to po prostu $A$: $A \cap (A \cup B) = A$. Mianownik $0{,}7$ z a) jest dodatni, więc definicja ma sens.'
+      - eq: 'P(A \mid A \cup B) = \frac{P(A)}{P(A \cup B)}'
+        op: 'Podstawiamy $P(A) = 0{,}6$ i $P(A \cup B) = 0{,}7$ z a)'
+      - eq: 'P(A \mid A \cup B) = \frac{0{,}6}{0{,}7}'
+        op: 'Mnożymy licznik i mianownik przez $10$'
+    final: 'P(A \mid A \cup B) = \frac{6}{7}'
+result: 'Szukane prawdopodobieństwa wynoszą $P(A \cup B) = 0{,}7$ oraz $P(A \mid A \cup B) = \frac{6}{7}$. Sens wyniku: wiedza, że zaszło co najmniej jedno ze zdarzeń $A$ lub $B$, podniosła szanse zajścia zdarzenia $A$ z $0{,}6$ (czyli $60\%$) aż do $\frac{6}{7} \approx 85{,}7\%$.'
 ```
 
 ## Sprawdź się

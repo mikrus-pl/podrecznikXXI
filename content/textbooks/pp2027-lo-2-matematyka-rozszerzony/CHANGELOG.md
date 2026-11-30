@@ -1,5 +1,14 @@
 # Historia zmian – Matematyka LO klasa II (poziom rozszerzony, pp2027)
 
+## 0.2.1 – 2026-11-30
+
+### Zmieniono
+- Rozwiązania krok po kroku w 15 lekcjach w układzie zatwierdzonym w klasach IV–V: na górze zadanie, „Sposób”, wiersze rachunku z krótkim opisem, co robimy, i „Wynik”; osobne podpunkty i przypadki we własnych kartach, bez strzałek między nimi. W starszych klasach z większym „krokiem wstecz”: „Sposób” przypomina regułę, z której korzystamy, i mówi prostymi słowami, co ona znaczy, „Dlaczego tak?” zostaje przy każdym kroku, który ją stosuje, a duże przeskoki są rozbite na pojedyncze przekształcenia. Usunięte nagłówki kroków („Krok 2 – …”) i objaśnienia-wypełniacze (509 → 386). Rachunki i wyniki bez zmian (przeliczone automatycznie).
+
+### Poprawiono
+- „Dzielenie z resztą i kongruencje”, zadanie 1: czynnik $5$ wyłączamy z czterech (nie pięciu) pierwszych składników.
+- Schemat Hornera: „dla $x = 1$” zamiast „dla $a = 1$” (litera $a$ myliła się ze współczynnikiem); dopisane brakujące rachunki Hornera w powtórce i w lekcji o twierdzeniu Bézouta.
+
 ## 0.2.0 – 2026-11-30
 
 ### Dodano

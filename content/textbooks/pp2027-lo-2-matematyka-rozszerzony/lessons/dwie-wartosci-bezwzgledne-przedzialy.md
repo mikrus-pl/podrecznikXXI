@@ -184,54 +184,57 @@ done: Ten sam pięciokrokowy schemat rozwiązuje każde równanie i każdą nier
 Zastosujmy nasz pięciokrokowy algorytm najpierw do równania o paczkomacie ze wstępu, aby zobaczyć, jak metoda przedziałów odtwarza wynik bez żadnego zgadywania.
 
 ```derivation
-title: 'Przykład 1: Równanie z sumą dwóch wartości bezwzględnych'
-intro: 'Rozwiążemy równanie $\lvert x + 1 \rvert + \lvert x - 3 \rvert = 6$ metodą przedziałów.'
-steps:
-  - label: Krok 1 – Miejsca zerowe wyrażeń pod modułem
-    text: 'Wyznaczamy punkty, w których wyrażenia $x + 1$ oraz $x - 3$ zmieniają znak.'
-    eq: 'x + 1 = 0 \implies x = -1 \qquad \text{oraz} \qquad x - 3 = 0 \implies x = 3'
-    op: Dzielimy oś liczbową na trzy przedziały
-    why: 'Dwa różne miejsca zerowe $-1$ i $3$ dzielą zbiór $\mathbb{R}$ na trzy rozłączne przedziały: I: $(-\infty;\, -1)$, II: $[-1;\, 3)$ oraz III: $[3;\, +\infty)$. Wewnątrz każdego przedziału oba wyrażenia zachowują stały znak.'
-  - label: 'Krok 2 – Przypadek I: $x \in (-\infty;\, -1)$'
-    text: 'Dla $x < -1$ oba wyrażenia $x + 1$ oraz $x - 3$ są ujemne (np. dla $x = -2$ mamy $-1 < 0$ i $-5 < 0$). Przed każdym z obu wyrażeń stawiamy znak minus.'
-    eq: -(x + 1) - (x - 3) = 6
-    op: Opuszczamy nawiasy i redukujemy wyrazy podobne
-    why: 'Znak minus przed nawiasem zmienia znaki wszystkich składników wewnątrz nawiasu: $-(x + 1) = -x - 1$ oraz $-(x - 3) = -x + 3$.'
-  - eq: -2x + 2 = 6
-    op: 'Odejmujemy $2$ od obu stron równania'
-    why: 'Przenosimy wyraz wolny na prawą stronę, aby wyizolować składnik z niewiadomą $x$.'
-  - eq: -2x = 4
-    op: 'Dzielimy obie strony przez $-2$ i sprawdzamy przynależność do przedziału I'
-    why: 'Dzielenie przez współczynnik $-2$ wyznacza kandydata na rozwiązanie. Następnie musimy sprawdzić, czy ten kandydat spełnia warunek przedziału I ($x < -1$).'
-  - eq: x = -2
-    note: 'Sprawdzenie założenia przedziału I: liczba $-2$ należy do przedziału $(-\infty;\, -1)$, więc $x_1 = -2$ jest rozwiązaniem równania.'
-    op: 'Przechodzimy do przedziału II: $x \in [-1;\, 3)$'
-    why: 'Zbadaliśmy wszystkie liczby mniejsze od $-1$. Teraz sprawdzamy przedział środkowy $[-1;\, 3)$.'
-  - label: 'Krok 3 – Przypadek II: $x \in [-1;\, 3)$'
-    text: 'Dla $x \in [-1;\, 3)$ wyrażenie $x + 1$ jest nieujemne, natomiast wyrażenie $x - 3$ pozostaje ujemne (np. dla $x = 0$ mamy $1 \ge 0$ oraz $-3 < 0$).'
-    eq: (x + 1) - (x - 3) = 6
-    op: Opuszczamy nawiasy i redukujemy wyrazy podobne
-    why: 'Wyrazy $x$ oraz $-x$ redukują się nawzajem, pozostawiając porównanie samych liczb.'
-  - eq: 4 = 6
-    note: 'Otrzymaliśmy równość sprzeczną, co oznacza, że żadna liczba z przedziału $[-1;\, 3)$ nie spełnia równania ($S_{\text{II}} = \emptyset$).'
-    op: 'Przechodzimy do przedziału III: $x \in [3;\, +\infty)$'
-    why: 'Pozostał ostatni obszar osi liczbowej: liczby większe lub równe $3$.'
-  - label: 'Krok 4 – Przypadek III: $x \in [3;\, +\infty)$'
-    text: 'Dla $x \ge 3$ oba wyrażenia $x + 1$ oraz $x - 3$ są nieujemne, więc opuszczamy znaki wartości bezwzględnej bez zmiany znaków.'
-    eq: (x + 1) + (x - 3) = 6
-    op: Redukujemy wyrazy podobne po lewej stronie
-    why: 'Łączymy składniki z niewiadomą $x$ oraz wyrazy wolne $1 - 3 = -2$.'
-  - eq: 2x - 2 = 6
-    op: 'Dodajemy $2$ do obu stron równania'
-    why: 'Przenosimy wyraz wolny na prawą stronę, aby wyizolować wyraz $2x$.'
-  - eq: 2x = 8
-    op: 'Dzielimy obie strony przez $2$'
-    why: 'Wyznaczamy jedyną wartość $x$ spełniającą równanie liniowe w tym przedziale.'
-  - eq: x = 4
-    note: 'Sprawdzenie założenia przedziału III: liczba $4$ należy do przedziału $[3;\, +\infty)$, więc $x_2 = 4$ jest drugim rozwiązaniem.'
-    op: Sumujemy zbiory rozwiązań z przedziałów I, II oraz III
-    why: 'Rozwiązaniem wyjściowego równania jest każda liczba spełniająca równanie w co najmniej jednym z rozłącznych przedziałów: $\{-2\} \cup \emptyset \cup \{4\}$.'
-result: 'Równanie $\lvert x + 1 \rvert + \lvert x - 3 \rvert = 6$ ma dokładnie dwa rozwiązania: $x \in \{-2,\, 4\}$.'
+title: 'Przykład 1: Suma dwóch modułów'
+intro: 'Rozwiązujemy równanie z paczkomatem: $\lvert x + 1 \rvert + \lvert x - 3 \rvert = 6$.'
+idea: 'Moduł zdejmujemy z definicji: $\lvert W \rvert = W$, gdy $W \ge 0$, oraz $\lvert W \rvert = -W$, gdy $W < 0$ – moduł liczby ujemnej to liczba do niej przeciwna. Wyrażenia $x + 1$ i $x - 3$ zmieniają znak w $-1$ i w $3$, więc te punkty dzielą oś na trzy przedziały, w których oba znaki są stałe. W każdym przedziale rozwiązujemy zwykłe równanie liniowe i zostawiamy tylko kandydatów z tego przedziału.'
+parts:
+  - label: 'I: $x \in (-\infty;\, -1)$'
+    task: '-(x + 1) - (x - 3) = 6'
+    idea: 'Dla $x < -1$ oba wyrażenia są ujemne (np. $x = -2$ daje $-1$ i $-5$), więc oba moduły zdejmujemy z minusem.'
+    steps:
+      - eq: '-(x + 1) - (x - 3) = 6'
+        op: 'Opuszczamy nawiasy'
+        why: 'Minus przed nawiasem to mnożenie nawiasu przez $-1$ – zmienia znak każdego wyrazu w środku: $-(x + 1) = -x - 1$ oraz $-(x - 3) = -x + 3$.'
+      - eq: '-x - 1 - x + 3 = 6'
+        op: 'Łączymy wyrazy podobne: $-x - x = -2x$ oraz $-1 + 3 = 2$'
+      - eq: '-2x + 2 = 6'
+        op: 'Odejmujemy $2$ od obu stron'
+        why: 'Jak na wadze: zdjęcie tego samego z obu szalek nie psuje równowagi, a po lewej zostaje sam wyraz z $x$.'
+      - eq: '-2x = 4'
+        op: 'Dzielimy obie strony przez $-2$'
+        why: 'Podzielenie obu stron równania przez tę samą liczbę różną od zera zachowuje równość. Ujemny dzielnik niczego tu nie odwraca – zmiana zwrotu dotyczy tylko nierówności.'
+      - eq: 'x = -2'
+        op: 'Sprawdzamy, czy $-2$ leży w przedziale I'
+        why: 'Równanie bez modułów zgadza się z wyjściowym tylko dla $x < -1$. Kandydat spoza przedziału spełniałby wersję „z minusami”, ale nie wyjściowe równanie. Tu $-2 < -1$, więc liczba zostaje.'
+    final: 'S_{\text{I}} = \{-2\}'
+  - label: 'II: $x \in [-1;\, 3)$'
+    task: '(x + 1) - (x - 3) = 6'
+    idea: 'Tu $x + 1 \ge 0$, a $x - 3 < 0$ (np. $x = 0$ daje $1$ i $-3$): pierwszy moduł zdejmujemy bez zmian, drugi z minusem.'
+    steps:
+      - eq: '(x + 1) - (x - 3) = 6'
+        op: 'Opuszczamy nawiasy'
+        why: 'Minus stoi tylko przed drugim nawiasem, więc tylko tam zmieniamy znaki: $-(x - 3) = -x + 3$.'
+      - eq: 'x + 1 - x + 3 = 6'
+        op: 'Łączymy wyrazy podobne – $x$ i $-x$ się znoszą'
+      - eq: '4 = 6'
+        op: 'Równość fałszywa dla każdego $x$ z przedziału II'
+        why: 'Niewiadoma zniknęła, a $4 \ne 6$. W całym przedziale II lewa strona ma stałą wartość $4$ – to odległość między punktami $-1$ i $3$. Paczkomat postawiony między blokami ma do nich łącznie zawsze $4$, nigdy $6$.'
+    final: 'S_{\text{II}} = \emptyset'
+  - label: 'III: $x \in [3;\, +\infty)$'
+    task: '(x + 1) + (x - 3) = 6'
+    idea: 'Dla $x \ge 3$ oba wyrażenia są nieujemne, więc oba moduły zdejmujemy bez zmiany znaków.'
+    steps:
+      - eq: '(x + 1) + (x - 3) = 6'
+        op: 'Łączymy wyrazy podobne: $x + x = 2x$ oraz $1 - 3 = -2$'
+      - eq: '2x - 2 = 6'
+        op: 'Dodajemy $2$ do obu stron'
+      - eq: '2x = 8'
+        op: 'Dzielimy obie strony przez $2$'
+      - eq: 'x = 4'
+        op: 'Sprawdzamy przedział: $4 \ge 3$'
+        why: 'Kandydat leży w przedziale III, czyli tam, gdzie wolno było tak zdjąć moduły – jest rozwiązaniem.'
+    final: 'S_{\text{III}} = \{4\}'
+result: 'Rozwiązania z przedziałów sumujemy: $\{-2\} \cup \emptyset \cup \{4\}$. Równanie $\lvert x + 1 \rvert + \lvert x - 3 \rvert = 6$ ma dokładnie dwa rozwiązania: $x \in \{-2,\, 4\}$.'
 ```
 
 W pierwszym przykładzie w przedziale środkowym niewiadoma $x$ zniknęła i otrzymaliśmy sprzeczność $4 = 6$. Co jednak się dzieje, gdy niewiadoma $x$ zniknie, ale otrzymamy **równość prawdziwą**, na przykład $6 = 6$? Sprawdźmy to na równaniu z różnicą dwóch modułów.
@@ -294,57 +297,58 @@ parts:
 ```
 
 ```derivation
-title: 'Przykład 2: Równanie z nieskończenie wieloma rozwiązaniami w jednym z przedziałów'
-intro: 'Rozwiążemy równanie $\lvert x + 2 \rvert - \lvert x - 4 \rvert = 6$.'
-steps:
-  - label: Krok 1 – Miejsca zerowe i podział osi
-    text: 'Wyrażenie $x + 2$ zeruje się dla $x = -2$, a wyrażenie $x - 4$ zeruje się dla $x = 4$.'
-    eq: '\text{I: } (-\infty;\, -2), \qquad \text{II: } [-2;\, 4), \qquad \text{III: } [4;\, +\infty)'
-    op: 'Rozpatrujemy przypadek I: $x \in (-\infty;\, -2)$'
-    why: 'W przedziale $(-\infty;\, -2)$ oba wyrażenia $x + 2$ oraz $x - 4$ są ujemne. Przy odejmowaniu drugiego modułu uważnie zapisujemy podwójny nawias.'
-  - label: 'Krok 2 – Przypadek I: $x \in (-\infty;\, -2)$'
-    text: 'Podstawiamy $\lvert x + 2 \rvert = -(x + 2)$ oraz $\lvert x - 4 \rvert = -(x - 4)$.'
-    eq: '-(x + 2) - \bigl(-(x - 4)\bigr) = 6'
-    op: Zamieniamy podwójny minus na plus i opuszczamy nawiasy
-    why: 'Odejmowanie wyrażenia przeciwnego daje dodawanie: $-\bigl(-(x - 4)\bigr) = +(x - 4)$.'
-  - eq: -x - 2 + x - 4 = 6
-    op: Redukujemy wyrazy podobne
-    why: 'Składniki $-x$ oraz $+x$ redukują się do zera, a liczby $-2 - 4$ dają $-6$.'
-  - eq: -6 = 6
-    note: 'Równość jest sprzeczna, więc w przedziale I nie ma rozwiązań: $S_{\text{I}} = \emptyset$.'
-    op: 'Rozpatrujemy przypadek II: $x \in [-2;\, 4)$'
-    why: 'W przedziale $[-2;\, 4)$ wyrażenie $x + 2$ jest już nieujemne, a wyrażenie $x - 4$ jest nadal ujemne.'
-  - label: 'Krok 3 – Przypadek II: $x \in [-2;\, 4)$'
-    text: 'Zapisujemy $\lvert x + 2 \rvert = x + 2$ oraz $\lvert x - 4 \rvert = -(x - 4)$.'
-    eq: '(x + 2) - \bigl(-(x - 4)\bigr) = 6'
-    op: Zamieniamy podwójny minus na plus i opuszczamy nawiasy
-    why: 'Podwójny minus daje plus: $-\bigl(-(x - 4)\bigr) = +(x - 4)$.'
-  - eq: x + 2 + x - 4 = 6
-    op: Redukujemy wyrazy podobne po lewej stronie
-    why: 'Łączymy składniki z niewiadomą ($x + x = 2x$) oraz wyrazy wolne ($2 - 4 = -2$).'
-  - eq: 2x - 2 = 6
-    op: 'Dodajemy $2$ do obu stron równania'
-    why: 'Przenosimy wyraz wolny na prawą stronę, aby wyizolować wyraz $2x$.'
-  - eq: 2x = 8
-    op: 'Dzielimy obie strony przez $2$'
-    why: 'Wyznaczamy kandydata na rozwiązanie w przedziale II.'
-  - eq: x = 4
-    note: 'Uwaga na filtr przedziału: liczba $4$ NIE należy do przedziału $[-2;\, 4)$, ponieważ prawy koniec tego przedziału jest otwarty! Odrzucamy kandydata $x = 4$ w przedziale II ($S_{\text{II}} = \emptyset$).'
-    op: 'Rozpatrujemy przypadek III: $x \in [4;\, +\infty)$'
-    why: 'Liczba $4$ należy do przedziału III, więc sprawdzimy, czy tam spełni równanie.'
-  - label: 'Krok 4 – Przypadek III: $x \in [4;\, +\infty)$'
-    text: 'Dla $x \ge 4$ oba wyrażenia $x + 2$ oraz $x - 4$ są nieujemne.'
-    eq: (x + 2) - (x - 4) = 6
-    op: Opuszczamy nawiasy, pamiętając o zmianie znaków w drugim nawiasie
-    why: 'Znak minus przed nawiasem $(x - 4)$ daje $-x + 4$.'
-  - eq: x + 2 - x + 4 = 6
-    op: Redukujemy wyrazy podobne
-    why: 'Składniki $x$ i $-x$ znoszą się, a $2 + 4$ daje $6$.'
-  - eq: 6 = 6
-    note: 'Otrzymaliśmy równość tożsamościowo prawdziwą! Oznacza to, że KAŻDA liczba z rozważanego przedziału III spełnia równanie, więc $S_{\text{III}} = [4;\, +\infty)$.'
-    op: Bierzemy sumę rozwiązań z trzech przedziałów
-    why: 'Łączymy zbiory $\emptyset \cup \emptyset \cup [4;\, +\infty)$. Zauważ, że liczba $4$, odrzucona w przedziale II, została automatycznie uwzględniona w przedziale III.'
-result: 'Zbiorem rozwiązań równania $\lvert x + 2 \rvert - \lvert x - 4 \rvert = 6$ jest cały przedział $x \in [4;\, +\infty)$.'
+title: 'Przykład 2: Cały przedział rozwiązań'
+intro: 'Rozwiązujemy równanie $\lvert x + 2 \rvert - \lvert x - 4 \rvert = 6$.'
+idea: 'Wyrażenia $x + 2$ i $x - 4$ zerują się w $-2$ i w $4$, więc oś dzielimy na przedziały $(-\infty;\, -2)$, $[-2;\, 4)$ i $[4;\, +\infty)$. Uwaga na odejmowany moduł: zastępujemy go całym nawiasem, a minus przed modułem zostaje – stąd czasem podwójny minus $-\bigl(-(x - 4)\bigr)$.'
+parts:
+  - label: 'I: $x \in (-\infty;\, -2)$'
+    task: '-(x + 2) - \bigl(-(x - 4)\bigr) = 6'
+    idea: 'Dla $x < -2$ oba wyrażenia są ujemne, więc $\lvert x + 2 \rvert = -(x + 2)$ i $\lvert x - 4 \rvert = -(x - 4)$. Drugi moduł jest odejmowany – stąd podwójny minus.'
+    steps:
+      - eq: '-(x + 2) - \bigl(-(x - 4)\bigr) = 6'
+        op: 'Podwójny minus zamieniamy na plus'
+        why: 'Odjąć liczbę przeciwną to tyle, co dodać samą liczbę (np. $5 - (-3) = 5 + 3$). Dlatego $-\bigl(-(x - 4)\bigr) = +(x - 4)$.'
+      - eq: '-(x + 2) + (x - 4) = 6'
+        op: 'Opuszczamy nawiasy'
+        why: 'Minus przed pierwszym nawiasem zmienia znaki: $-x - 2$. Plus przed drugim niczego nie zmienia.'
+      - eq: '-x - 2 + x - 4 = 6'
+        op: 'Łączymy wyrazy podobne – $-x$ i $x$ się znoszą'
+      - eq: '-6 = 6'
+        op: 'Równość fałszywa – w przedziale I brak rozwiązań'
+        why: 'Niewiadoma zniknęła i została sprzeczność. Lewa strona ma w całym przedziale I stałą wartość $-6$, więc nigdy nie jest równa $6$.'
+    final: 'S_{\text{I}} = \emptyset'
+  - label: 'II: $x \in [-2;\, 4)$'
+    task: '(x + 2) - \bigl(-(x - 4)\bigr) = 6'
+    idea: 'Tu $x + 2 \ge 0$, a $x - 4 < 0$: pierwszy moduł zdejmujemy bez zmian, drugi z minusem – i znów wychodzi podwójny minus.'
+    steps:
+      - eq: '(x + 2) - \bigl(-(x - 4)\bigr) = 6'
+        op: 'Podwójny minus zamieniamy na plus'
+      - eq: '(x + 2) + (x - 4) = 6'
+        op: 'Opuszczamy nawiasy'
+      - eq: 'x + 2 + x - 4 = 6'
+        op: 'Łączymy wyrazy podobne: $x + x = 2x$ oraz $2 - 4 = -2$'
+      - eq: '2x - 2 = 6'
+        op: 'Dodajemy $2$ do obu stron'
+      - eq: '2x = 8'
+        op: 'Dzielimy obie strony przez $2$'
+      - eq: 'x = 4'
+        op: 'Sprawdzamy przedział: czy $4 \in [-2;\, 4)$?'
+        why: 'Nie – przedział II jest z prawej otwarty, więc $4$ do niego nie należy. Dla $x = 4$ wyrażenie $x - 4$ nie jest ujemne, więc wzór $-(x - 4)$ tej liczby nie dotyczy. Kandydata odrzucamy tutaj, a liczbę $4$ sprawdzimy w przedziale III.'
+    final: 'S_{\text{II}} = \emptyset'
+  - label: 'III: $x \in [4;\, +\infty)$'
+    task: '(x + 2) - (x - 4) = 6'
+    idea: 'Dla $x \ge 4$ oba wyrażenia są nieujemne, więc moduły zdejmujemy bez zmiany znaków. Minus przed drugim modułem zostaje.'
+    steps:
+      - eq: '(x + 2) - (x - 4) = 6'
+        op: 'Opuszczamy nawiasy'
+        why: 'Minus przed nawiasem $(x - 4)$ zmienia znaki obu wyrazów: $-x + 4$.'
+      - eq: 'x + 2 - x + 4 = 6'
+        op: 'Łączymy wyrazy podobne – $x$ i $-x$ się znoszą'
+      - eq: '6 = 6'
+        op: 'Równość prawdziwa dla każdego $x$ z przedziału III'
+        why: 'Niewiadoma zniknęła, a została prawda – równanie spełnia każda liczba $x \ge 4$. Ale tylko z tego przedziału, bo tylko tu wolno było tak zdjąć moduły. Rozwiązaniem nie jest więc całe $\mathbb{R}$.'
+    final: 'S_{\text{III}} = [4;\, +\infty)'
+result: 'Sumujemy: $\emptyset \cup \emptyset \cup [4;\, +\infty)$. Zbiorem rozwiązań równania $\lvert x + 2 \rvert - \lvert x - 4 \rvert = 6$ jest cały przedział $x \in [4;\, +\infty)$. Liczba $4$, odrzucona w przedziale II, i tak do niego weszła – przez przedział III.'
 ```
 
 ```callout
@@ -363,66 +367,62 @@ Rozwiązywanie nierówności z dwiema wartościami bezwzględnymi przebiega wed�
 Prześledźmy pełne rozwiązanie nierówności, w której pojawiają się jednocześnie współczynnik przy $x$, odejmowanie modułów, dzielenie przez liczbę ujemną oraz sklejanie sąsiednich przedziałów.
 
 ```derivation
-title: 'Przykład 3: Nierówność z różnicą dwóch wartości bezwzględnych'
-intro: 'Rozwiążemy nierówność $\lvert 2x - 4 \rvert - \lvert x + 1 \rvert \le 3$.'
-steps:
-  - label: Krok 1 – Miejsca zerowe i przedziały
-    text: 'Wyznaczamy miejsca zerowe wyrażeń $2x - 4$ oraz $x + 1$.'
-    eq: '2x - 4 = 0 \implies x = 2 \qquad \text{oraz} \qquad x + 1 = 0 \implies x = -1'
-    op: Porządkujemy miejsca zerowe rosnąco i dzielimy oś
-    why: 'Ponieważ $-1 < 2$, oś liczbową dzielimy na przedziały: I: $(-\infty;\, -1)$, II: $[-1;\, 2)$ oraz III: $[2;\, +\infty)$.'
-  - label: 'Krok 2 – Przypadek I: $x \in (-\infty;\, -1)$'
-    text: 'Dla $x < -1$ wyrażenie $2x - 4$ jest ujemne oraz wyrażenie $x + 1$ jest ujemne (dla $x = -2$ mamy $-8 < 0$ i $-1 < 0$).'
-    eq: '-(2x - 4) - \bigl(-(x + 1)\bigr) \le 3'
-    op: Opuszczamy nawiasy, uważając na podwójny minus przy drugim składniku
-    why: 'Pierwszy składnik daje $-2x + 4$, a podwójny minus w $-\bigl(-(x + 1)\bigr)$ zamienia się w $+x + 1$.'
-  - eq: '-2x + 4 + x + 1 \le 3'
-    op: 'Redukujemy wyrazy podobne po lewej stronie'
-    why: 'Łączymy składniki z niewiadomą ($-2x + x = -x$) oraz wyrazy wolne ($4 + 1 = 5$).'
-  - eq: '-x + 5 \le 3'
-    op: 'Odejmujemy $5$ od obu stron nierówności'
-    why: 'Przenosimy wyraz wolny na prawą stronę, dostając $3 - 5 = -2$.'
-  - eq: '-x \le -2'
-    op: 'Mnożymy obie strony nierówności przez $-1$ i odwracamy znak nierówności'
-    why: 'Mnożenie nierówności przez liczbę ujemną odwraca jej zwrot z $\le$ na $\ge$.'
-  - eq: 'x \ge 2'
-    note: 'Część wspólna z założeniem przedziału I: $[2;\, +\infty) \cap (-\infty;\, -1) = \emptyset$. Żadna liczba nie jest jednocześnie mniejsza od $-1$ i co najmniej równa $2$.'
-    op: 'Przechodzimy do przedziału II: $x \in [-1;\, 2)$'
-    why: 'W przedziale $[-1;\, 2)$ wyrażenie $2x - 4$ jest nadal ujemne, lecz wyrażenie $x + 1$ jest już nieujemne (dla $x = 0$ mamy $-4 < 0$ oraz $1 \ge 0$).'
-  - label: 'Krok 3 – Przypadek II: $x \in [-1;\, 2)$'
-    text: 'Zapisujemy $\lvert 2x - 4 \rvert = -(2x - 4)$ oraz $\lvert x + 1 \rvert = x + 1$.'
-    eq: '-(2x - 4) - (x + 1) \le 3'
-    op: Opuszczamy oba nawiasy, pamiętając o zmianie wszystkich znaków
-    why: 'Znak minus stoi przed oboma nawiasami: otrzymujemy $-2x + 4$ oraz $-x - 1$.'
-  - eq: '-2x + 4 - x - 1 \le 3'
-    op: Redukujemy wyrazy podobne po lewej stronie
-    why: 'Łączymy $-2x - x = -3x$ oraz $4 - 1 = 3$.'
-  - eq: '-3x + 3 \le 3'
-    op: 'Odejmujemy $3$ od obu stron nierówności'
-    why: 'Po obu stronach stoi liczba $3$, więc po odjęciu $3$ prawa strona zeruje się.'
-  - eq: '-3x \le 0'
-    op: 'Dzielimy obie strony przez $-3$ i odwracamy znak nierówności'
-    why: 'Dzielenie przez ujemną liczbę $-3$ zmienia znak z $\le$ na $\ge$, a $0$ podzielone przez $-3$ nadal daje $0$.'
-  - eq: 'x \ge 0'
-    note: 'Część wspólna z założeniem przedziału II: $[0;\, +\infty) \cap [-1;\, 2) = [0;\, 2)$.'
-    op: 'Przechodzimy do przedziału III: $x \in [2;\, +\infty)$'
-    why: 'Dla $x \ge 2$ oba wyrażenia $2x - 4$ oraz $x + 1$ są nieujemne.'
-  - label: 'Krok 4 – Przypadek III: $x \in [2;\, +\infty)$'
-    text: 'Opuszczamy znaki wartości bezwzględnej bez zmiany znaków samych wyrażeń.'
-    eq: '(2x - 4) - (x + 1) \le 3'
-    op: Opuszczamy nawiasy, pamiętając o minusie przed drugim nawiasem
-    why: 'Pierwszy nawias przepisujemy bez zmian, a w drugim zmieniamy znaki obu składników na przeciwne: $-(x + 1) = -x - 1$.'
-  - eq: '2x - 4 - x - 1 \le 3'
-    op: Redukujemy wyrazy podobne po lewej stronie
-    why: 'Łączymy $2x - x = x$ oraz $-4 - 1 = -5$.'
-  - eq: 'x - 5 \le 3'
-    op: 'Dodajemy $5$ do obu stron nierówności'
-    why: 'Wyznaczamy warunek dla $x$ w przedziale III bez dzielenia przez liczbę ujemną.'
-  - eq: 'x \le 8'
-    note: 'Część wspólna z założeniem przedziału III: $(-\infty;\, 8] \cap [2;\, +\infty) = [2;\, 8]$.'
-    op: Wyznaczamy sumę zbiorów rozwiązań z trzech przedziałów
-    why: 'Łączymy $\emptyset \cup [0;\, 2) \cup [2;\, 8]$. Ponieważ przedział $[0;\, 2)$ kończy się otwarcie w punkcie $2$, a przedział $[2;\, 8]$ zaczyna się domknięcie dokładnie w punkcie $2$, oba przedziały sklejają się bez przerwy w jeden przedział $[0;\, 8]$.'
-result: 'Zbiorem rozwiązań nierówności $\lvert 2x - 4 \rvert - \lvert x + 1 \rvert \le 3$ jest przedział $x \in [0;\, 8]$.'
+title: 'Przykład 3: Nierówność z różnicą modułów'
+intro: 'Rozwiązujemy nierówność $\lvert 2x - 4 \rvert - \lvert x + 1 \rvert \le 3$.'
+idea: 'Wyrażenia $2x - 4$ i $x + 1$ zerują się w $2$ i w $-1$, więc oś dzielimy na przedziały $(-\infty;\, -1)$, $[-1;\, 2)$ i $[2;\, +\infty)$. W nierówności pilnujemy dwóch rzeczy: mnożąc lub dzieląc przez liczbę ujemną, odwracamy znak, a wynik z każdego przedziału przecinamy ($\cap$) z tym przedziałem. Na końcu kawałki sumujemy ($\cup$).'
+parts:
+  - label: 'I: $x \in (-\infty;\, -1)$'
+    task: '-(2x - 4) - \bigl(-(x + 1)\bigr) \le 3'
+    idea: 'Dla $x < -1$ oba wyrażenia są ujemne (np. $x = -2$ daje $-8$ i $-1$): oba moduły zdejmujemy z minusem, a przy odejmowanym module powstaje podwójny minus.'
+    steps:
+      - eq: '-(2x - 4) - \bigl(-(x + 1)\bigr) \le 3'
+        op: 'Opuszczamy nawiasy'
+        why: 'Pierwszy nawias z minusem daje $-2x + 4$. W drugim minus razy minus daje plus: $-\bigl(-(x + 1)\bigr) = x + 1$.'
+      - eq: '-2x + 4 + x + 1 \le 3'
+        op: 'Łączymy wyrazy podobne: $-2x + x = -x$ oraz $4 + 1 = 5$'
+      - eq: '-x + 5 \le 3'
+        op: 'Odejmujemy $5$ od obu stron'
+        why: 'Odjęcie tej samej liczby od obu stron przesuwa obie strony o tyle samo w lewo na osi – ich kolejność się nie zmienia, więc znak zostaje.'
+      - eq: '-x \le -2'
+        op: 'Mnożymy obie strony przez $-1$ i odwracamy znak'
+        why: 'Mnożenie przez $-1$ zamienia liczby na przeciwne, czyli odbija je na osi względem zera – mniejsza staje się większą (np. $2 < 3$, ale $-2 > -3$). Dlatego $\le$ zmienia się w $\ge$.'
+      - eq: 'x \ge 2'
+        op: 'Bierzemy część wspólną z przedziałem I'
+        why: 'Ten wynik obowiązuje tylko tam, gdzie tak zdjęliśmy moduły, czyli dla $x < -1$. Żadna liczba nie jest jednocześnie $\ge 2$ i $< -1$.'
+    final: 'S_{\text{I}} = [2;\, +\infty) \cap (-\infty;\, -1) = \emptyset'
+  - label: 'II: $x \in [-1;\, 2)$'
+    task: '-(2x - 4) - (x + 1) \le 3'
+    idea: 'Tu $2x - 4 < 0$, a $x + 1 \ge 0$ (np. $x = 0$ daje $-4$ i $1$): pierwszy moduł zdejmujemy z minusem, drugi bez zmian – minus przed nim zostaje.'
+    steps:
+      - eq: '-(2x - 4) - (x + 1) \le 3'
+        op: 'Opuszczamy nawiasy'
+        why: 'Minus stoi przed oboma nawiasami, więc zmieniamy znaki w obu: $-2x + 4$ oraz $-x - 1$.'
+      - eq: '-2x + 4 - x - 1 \le 3'
+        op: 'Łączymy wyrazy podobne: $-2x - x = -3x$ oraz $4 - 1 = 3$'
+      - eq: '-3x + 3 \le 3'
+        op: 'Odejmujemy $3$ od obu stron'
+      - eq: '-3x \le 0'
+        op: 'Dzielimy obie strony przez $-3$ i odwracamy znak'
+        why: 'Dzielenie przez liczbę ujemną odwraca kolejność liczb tak samo jak mnożenie przez nią, więc $\le$ zmienia się w $\ge$. Zero podzielone przez $-3$ to nadal $0$.'
+      - eq: 'x \ge 0'
+        op: 'Bierzemy część wspólną z przedziałem II'
+        why: 'Zostają liczby, które są $\ge 0$ i jednocześnie leżą w $[-1;\, 2)$ – od $0$ włącznie do $2$ bez dwójki.'
+    final: 'S_{\text{II}} = [0;\, +\infty) \cap [-1;\, 2) = [0;\, 2)'
+  - label: 'III: $x \in [2;\, +\infty)$'
+    task: '(2x - 4) - (x + 1) \le 3'
+    idea: 'Dla $x \ge 2$ oba wyrażenia są nieujemne, więc moduły zdejmujemy bez zmiany znaków.'
+    steps:
+      - eq: '(2x - 4) - (x + 1) \le 3'
+        op: 'Opuszczamy nawiasy'
+        why: 'Pierwszy nawias przepisujemy bez zmian, a w drugim minus zmienia znaki: $-(x + 1) = -x - 1$.'
+      - eq: '2x - 4 - x - 1 \le 3'
+        op: 'Łączymy wyrazy podobne: $2x - x = x$ oraz $-4 - 1 = -5$'
+      - eq: 'x - 5 \le 3'
+        op: 'Dodajemy $5$ do obu stron'
+      - eq: 'x \le 8'
+        op: 'Bierzemy część wspólną z przedziałem III'
+    final: 'S_{\text{III}} = (-\infty;\, 8] \cap [2;\, +\infty) = [2;\, 8]'
+result: 'Sumujemy: $\emptyset \cup [0;\, 2) \cup [2;\, 8]$. Przedział $[0;\, 2)$ kończy się tuż przed $2$, a $[2;\, 8]$ zaczyna się od $2$ włącznie – nie ma między nimi dziury, więc sklejają się w jeden. Zbiorem rozwiązań nierówności $\lvert 2x - 4 \rvert - \lvert x + 1 \rvert \le 3$ jest przedział $x \in [0;\, 8]$.'
 ```
 
 ```callout
@@ -501,25 +501,24 @@ parts:
 ```
 
 ```derivation
-title: 'Przykład 4: Równanie z zagnieżdżoną wartością bezwzględną'
-intro: 'Rozwiążemy równanie $\lvert \lvert x - 2 \rvert - 3 \rvert = 1$ metodą zdejmowania warstw od zewnątrz.'
+title: 'Przykład 4: Moduł w module'
+task: '\lvert \lvert x - 2 \rvert - 3 \rvert = 1'
+idea: 'Moduł to odległość od zera: $\lvert u \rvert = 1$ znaczy, że $u$ leży o $1$ od zera, czyli $u = 1$ lub $u = -1$. Zdejmujemy więc warstwy jak z cebuli – najpierw zewnętrzny moduł (dwie gałęzie), potem w każdej gałęzi wewnętrzny.'
 steps:
-  - label: Krok 1 – Zdjęcie zewnętrznej wartości bezwzględnej
-    text: 'Zewnętrzna wartość bezwzględna z wyrażenia $\lvert x - 2 \rvert - 3$ wynosi $1$. Liczba $1$ jest dodatnia, więc wnętrze zewnętrznego modułu może być równe $1$ albo $-1$.'
-    eq: '\lvert x - 2 \rvert - 3 = 1 \qquad \text{lub} \qquad \lvert x - 2 \rvert - 3 = -1'
-    op: 'Przenosimy liczbę $-3$ na prawą stronę w obu równaniach'
-    why: 'Chcemy wyizolować wewnętrzną wartość bezwzględną $\lvert x - 2 \rvert$, zanim zdejmiemy drugą warstwę.'
-  - label: Krok 2 – Izolacja wewnętrznego modułu
-    eq: '\lvert x - 2 \rvert = 4 \qquad \text{lub} \qquad \lvert x - 2 \rvert = 2'
-    op: Sprawdzamy znaki prawych stron i zdejmujemy wewnętrzną wartość bezwzględną
-    why: 'Obie liczby po prawej stronie ($4$ oraz $2$) są dodatnie, więc każde z tych dwóch równań ma dokładnie dwa rozwiązania (gdyby któreś równanie dało liczbę ujemną, odrzucilibyśmy tę gałąź, a gdyby dało $0$, miałoby jedno rozwiązanie).'
-  - label: Krok 3 – Wyznaczenie wszystkich czterech rozwiązań
-    eq: 'x - 2 = -4 \quad \text{lub} \quad x - 2 = 4 \quad \text{lub} \quad x - 2 = -2 \quad \text{lub} \quad x - 2 = 2'
-    op: 'Dodajemy $2$ do obu stron każdego z czterech równań'
-    why: 'Wyznaczamy ostateczne wartości niewiadomej $x$ ze wszystkich gałęzi.'
+  - eq: '\lvert \lvert x - 2 \rvert - 3 \rvert = 1'
+    op: 'Zdejmujemy zewnętrzny moduł: wnętrze to $1$ albo $-1$'
+    why: 'Całe wnętrze $\lvert x - 2 \rvert - 3$ traktujemy jak jedną liczbę $u$. Równanie $\lvert u \rvert = 1$ ma dwa rozwiązania, $u = 1$ i $u = -1$, bo prawa strona jest dodatnia.'
+  - eq: '\lvert x - 2 \rvert - 3 = 1 \qquad \text{lub} \qquad \lvert x - 2 \rvert - 3 = -1'
+    op: 'Dodajemy $3$ do obu stron w obu równaniach'
+    why: 'Chcemy mieć sam moduł $\lvert x - 2 \rvert$ po lewej stronie – dopiero wtedy da się zdjąć drugą warstwę tą samą regułą.'
+  - eq: '\lvert x - 2 \rvert = 4 \qquad \text{lub} \qquad \lvert x - 2 \rvert = 2'
+    op: 'Zdejmujemy wewnętrzny moduł w każdej gałęzi'
+    why: 'Obie prawe strony, $4$ i $2$, są dodatnie, więc każde równanie daje dwie możliwości: $x - 2 = \pm 4$ oraz $x - 2 = \pm 2$. Gdyby po prawej wyszła liczba ujemna, gałąź nie miałaby rozwiązań (moduł nie bywa ujemny), a przy $0$ – miałaby jedno.'
+  - eq: 'x - 2 = -4 \quad \text{lub} \quad x - 2 = 4 \quad \text{lub} \quad x - 2 = -2 \quad \text{lub} \quad x - 2 = 2'
+    op: 'Dodajemy $2$ do obu stron każdego równania'
   - eq: 'x = -2 \quad \text{lub} \quad x = 6 \quad \text{lub} \quad x = 0 \quad \text{lub} \quad x = 4'
-    note: 'Szybka kontrola dla $x = 0$: najpierw $\lvert 0 - 2 \rvert = 2$, a następnie $\lvert 2 - 3 \rvert = \lvert -1 \rvert = 1$. Wszystkie cztery liczby spełniają równanie.'
-result: 'Równanie $\lvert \lvert x - 2 \rvert - 3 \rvert = 1$ ma cztery rozwiązania: $x \in \{-2,\, 0,\, 4,\, 6\}$.'
+    note: 'Sprawdzenie dla $x = 0$: najpierw $\lvert 0 - 2 \rvert = 2$, potem $\lvert 2 - 3 \rvert = \lvert -1 \rvert = 1$. Pozostałe trzy liczby też dają $1$.'
+final: 'x \in \{-2,\, 0,\, 4,\, 6\}'
 ```
 
 ```match
@@ -537,136 +536,129 @@ pairs:
 title: 'Zadanie 1: Równanie z odrzuceniem kandydata spoza przedziału'
 prompt: 'Rozwiąż równanie $\lvert x - 1 \rvert + \lvert 2x + 4 \rvert = 9$.'
 hint: 'Wyznacz miejsca zerowe wyrażeń $x - 1$ oraz $2x + 4$, podziel oś na trzy przedziały i w każdym przedziale dokładnie sprawdź, czy otrzymany kandydat należy do rozważanego przedziału.'
-steps:
-  - label: Krok 1 – Miejsca zerowe i podział osi
-    text: 'Przyrównujemy oba wyrażenia pod wartościami bezwzględnymi do zera.'
-    eq: 'x - 1 = 0 \implies x = 1 \qquad \text{oraz} \qquad 2x + 4 = 0 \implies x = -2'
-    op: Dzielimy oś na trzy przedziały
-    why: 'Ponieważ $-2 < 1$, otrzymujemy przedziały: I: $(-\infty;\, -2)$, II: $[-2;\, 1)$ oraz III: $[1;\, +\infty)$.'
-  - label: 'Krok 2 – Przypadek I: $x \in (-\infty;\, -2)$'
-    text: 'W przedziale $(-\infty;\, -2)$ wyrażenie $x - 1$ jest ujemne i wyrażenie $2x + 4$ jest ujemne.'
-    eq: -(x - 1) - (2x + 4) = 9
-    op: Opuszczamy nawiasy, pamiętając o minusie przed każdym z nich
-    why: 'Znak minus zmienia znaki wszystkich wyrazów wewnątrz obu nawiasów: $-x + 1$ oraz $-2x - 4$.'
-  - eq: -x + 1 - 2x - 4 = 9
-    op: Redukujemy wyrazy podobne po lewej stronie
-    why: 'Łączymy $-x - 2x = -3x$ oraz $1 - 4 = -3$.'
-  - eq: -3x - 3 = 9
-    op: 'Dodajemy $3$ do obu stron równania'
-    why: 'Przenosimy wyraz wolny na prawą stronę, otrzymując $9 + 3 = 12$.'
-  - eq: -3x = 12
-    op: 'Dzielimy obie strony przez $-3$ i sprawdzamy warunek przedziału I'
-    why: 'Dzielenie przez $-3$ wyznacza kandydata na rozwiązanie; następnie weryfikujemy, czy należy on do $(-\infty;\, -2)$.'
-  - eq: x = -4
-    note: 'Liczba $-4$ należy do przedziału $(-\infty;\, -2)$, więc $x_1 = -4$ jest rozwiązaniem.'
-    op: 'Przechodzimy do przedziału II: $x \in [-2;\, 1)$'
-    why: 'W przedziale $[-2;\, 1)$ wyrażenie $x - 1$ pozostaje ujemne, ale wyrażenie $2x + 4$ jest już nieujemne.'
-  - label: 'Krok 3 – Przypadek II: $x \in [-2;\, 1)$'
-    eq: -(x - 1) + (2x + 4) = 9
-    op: Opuszczamy nawiasy, uważając na minus przed pierwszym nawiasem
-    why: 'Pierwszy nawias daje $-x + 1$, a drugi przepisujemy bez zmian jako $+2x + 4$.'
-  - eq: -x + 1 + 2x + 4 = 9
-    op: Redukujemy wyrazy podobne po lewej stronie
-    why: 'Łączymy $-x + 2x = x$ oraz $1 + 4 = 5$.'
-  - eq: x + 5 = 9
-    op: 'Odejmujemy $5$ od obu stron równania'
-    why: 'Otrzymujemy kandydata $x = 4$, którego musimy porównać z przedziałem $[-2;\, 1)$.'
-  - eq: x = 4
-    note: 'Liczba $4$ NIE należy do przedziału $[-2;\, 1)$, dlatego w przedziale II odrzucamy kandydata $x = 4$ ($S_{\text{II}} = \emptyset$).'
-    op: 'Przechodzimy do przedziału III: $x \in [1;\, +\infty)$'
-    why: 'Dla $x \ge 1$ oba wyrażenia pod wartościami bezwzględnymi są nieujemne.'
-  - label: 'Krok 4 – Przypadek III: $x \in [1;\, +\infty)$'
-    eq: (x - 1) + (2x + 4) = 9
-    op: Redukujemy wyrazy podobne
-    why: 'Łączymy $x + 2x = 3x$ oraz $-1 + 4 = 3$.'
-  - eq: 3x + 3 = 9
-    op: 'Odejmujemy $3$ od obu stron równania'
-    why: 'Przenosimy wyraz wolny na prawą stronę, otrzymując $9 - 3 = 6$.'
-  - eq: 3x = 6
-    op: 'Dzielimy obie strony przez $3$'
-    why: 'Wyznaczamy kandydata w przedziale III i sprawdzamy jego przynależność do $[1;\, +\infty)$.'
-  - eq: x = 2
-    note: 'Liczba $2$ należy do przedziału $[1;\, +\infty)$, więc $x_2 = 2$ jest drugim rozwiązaniem.'
-    op: Łączymy wyniki ze wszystkich trzech przedziałów
-    why: 'Suma zbiorów $\{-4\} \cup \emptyset \cup \{2\}$ daje pełny zbiór rozwiązań równania.'
-result: 'Równanie $\lvert x - 1 \rvert + \lvert 2x + 4 \rvert = 9$ ma dwa rozwiązania: $x \in \{-4,\, 2\}$.'
+idea: 'Wyrażenia $x - 1$ i $2x + 4$ zerują się w $1$ i w $-2$, więc oś dzielimy na przedziały $(-\infty;\, -2)$, $[-2;\, 1)$ i $[1;\, +\infty)$. W każdym zdejmujemy moduły według znaków (moduł liczby ujemnej to liczba przeciwna), rozwiązujemy równanie liniowe i sprawdzamy, czy kandydat leży w tym przedziale.'
+parts:
+  - label: 'I: $x \in (-\infty;\, -2)$'
+    task: '-(x - 1) - (2x + 4) = 9'
+    idea: 'Oba wyrażenia są tu ujemne (np. $x = -3$ daje $-4$ i $-2$), więc oba moduły zdejmujemy z minusem.'
+    steps:
+      - eq: '-(x - 1) - (2x + 4) = 9'
+        op: 'Opuszczamy nawiasy'
+        why: 'Minus przed nawiasem zmienia znak każdego wyrazu w środku: $-x + 1$ oraz $-2x - 4$.'
+      - eq: '-x + 1 - 2x - 4 = 9'
+        op: 'Łączymy wyrazy podobne: $-x - 2x = -3x$ oraz $1 - 4 = -3$'
+      - eq: '-3x - 3 = 9'
+        op: 'Dodajemy $3$ do obu stron'
+      - eq: '-3x = 12'
+        op: 'Dzielimy obie strony przez $-3$'
+      - eq: 'x = -4'
+        op: 'Sprawdzamy przedział: $-4 < -2$'
+        why: 'Kandydat leży w przedziale I, czyli tam, gdzie wolno było tak zdjąć moduły – jest rozwiązaniem.'
+    final: 'S_{\text{I}} = \{-4\}'
+  - label: 'II: $x \in [-2;\, 1)$'
+    task: '-(x - 1) + (2x + 4) = 9'
+    idea: 'Tu $x - 1 < 0$, ale $2x + 4 \ge 0$ (np. $x = 0$ daje $-1$ i $4$): pierwszy moduł zdejmujemy z minusem, drugi bez zmian.'
+    steps:
+      - eq: '-(x - 1) + (2x + 4) = 9'
+        op: 'Opuszczamy nawiasy'
+        why: 'Minus stoi tylko przed pierwszym nawiasem: $-x + 1$. Drugi nawias przepisujemy bez zmian.'
+      - eq: '-x + 1 + 2x + 4 = 9'
+        op: 'Łączymy wyrazy podobne: $-x + 2x = x$ oraz $1 + 4 = 5$'
+      - eq: 'x + 5 = 9'
+        op: 'Odejmujemy $5$ od obu stron'
+      - eq: 'x = 4'
+        op: 'Sprawdzamy przedział: czy $4 \in [-2;\, 1)$?'
+        why: 'Nie – $4$ leży na prawo od $1$. Dla $x = 4$ wyrażenie $x - 1$ jest dodatnie, więc wzór $-(x - 1)$ wcale tej liczby nie opisuje. Kandydata odrzucamy.'
+    final: 'S_{\text{II}} = \emptyset'
+  - label: 'III: $x \in [1;\, +\infty)$'
+    task: '(x - 1) + (2x + 4) = 9'
+    idea: 'Dla $x \ge 1$ oba wyrażenia są nieujemne, więc moduły zdejmujemy bez zmiany znaków.'
+    steps:
+      - eq: '(x - 1) + (2x + 4) = 9'
+        op: 'Łączymy wyrazy podobne: $x + 2x = 3x$ oraz $-1 + 4 = 3$'
+      - eq: '3x + 3 = 9'
+        op: 'Odejmujemy $3$ od obu stron'
+      - eq: '3x = 6'
+        op: 'Dzielimy obie strony przez $3$'
+      - eq: 'x = 2'
+        op: 'Sprawdzamy przedział: $2 \ge 1$ – kandydat zostaje'
+    final: 'S_{\text{III}} = \{2\}'
+result: 'Sumujemy: $\{-4\} \cup \emptyset \cup \{2\}$. Równanie $\lvert x - 1 \rvert + \lvert 2x + 4 \rvert = 9$ ma dwa rozwiązania: $x \in \{-4,\, 2\}$.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Nierówność z tożsamością w środkowym przedziale'
 prompt: 'Rozwiąż nierówność $\lvert x + 3 \rvert + \lvert x - 1 \rvert < 6$.'
 hint: 'Miejscami zerowymi są $-3$ oraz $1$. Zwróć uwagę na przedział środkowy $[-3;\, 1)$, w którym niewiadoma $x$ zniknie, oraz na sklejanie sąsiednich przedziałów w kroku końcowym.'
-steps:
-  - label: Krok 1 – Podział osi liczbowej
-    text: 'Miejsca zerowe wyrażeń $x + 3$ oraz $x - 1$ wynoszą odpowiednio $-3$ oraz $1$.'
-    eq: '\text{I: } (-\infty;\, -3), \qquad \text{II: } [-3;\, 1), \qquad \text{III: } [1;\, +\infty)'
-    op: 'Rozwiązujemy nierówność w przedziale I: $x \in (-\infty;\, -3)$'
-    why: 'W przedziale $(-\infty;\, -3)$ oba wyrażenia $x + 3$ oraz $x - 1$ są ujemne.'
-  - label: 'Krok 2 – Przypadek I: $x \in (-\infty;\, -3)$'
-    eq: -(x + 3) - (x - 1) < 6
-    op: Opuszczamy nawiasy, pamiętając o minusie przed każdym z nich
-    why: 'Znak minus przed pierwszym nawiasem daje $-x - 3$, a przed drugim daje $-x + 1$.'
-  - eq: -x - 3 - x + 1 < 6
-    op: Redukujemy wyrazy podobne po lewej stronie
-    why: 'Łączymy $-x - x = -2x$ oraz $-3 + 1 = -2$.'
-  - eq: -2x - 2 < 6
-    op: 'Dodajemy $2$ do obu stron nierówności'
-    why: 'Przenosimy wyraz wolny na prawą stronę, dostając $6 + 2 = 8$.'
-  - eq: -2x < 8
-    op: 'Dzielimy obie strony przez $-2$ i odwracamy znak nierówności'
-    why: 'Dzielenie nierówności przez ujemną liczbę $-2$ zmienia znak z $<$ na $>$.'
-  - eq: x > -4
-    note: 'Część wspólna z założeniem przedziału I: $(-4;\, +\infty) \cap (-\infty;\, -3) = (-4;\, -3)$.'
-    op: 'Rozwiązujemy nierówność w przedziale II: $x \in [-3;\, 1)$'
-    why: 'Dla $x \in [-3;\, 1)$ wyrażenie $x + 3$ jest nieujemne, a wyrażenie $x - 1$ jest ujemne.'
-  - label: 'Krok 3 – Przypadek II: $x \in [-3;\, 1)$'
-    eq: (x + 3) - (x - 1) < 6
-    op: Opuszczamy nawiasy, zmieniając znaki w drugim nawiasie
-    why: 'Znak minus przed nawiasem $(x - 1)$ daje $-x + 1$.'
-  - eq: x + 3 - x + 1 < 6
-    op: Redukujemy wyrazy podobne
-    why: 'Wyrazy $x$ i $-x$ znoszą się wzajemnie, a $3 + 1 = 4$.'
-  - eq: 4 < 6
-    note: 'Nierówność $4 < 6$ jest zawsze prawdziwa, więc cały przedział II należy do zbioru rozwiązań: $S_{\text{II}} = [-3;\, 1)$.'
-    op: 'Rozwiązujemy nierówność w przedziale III: $x \in [1;\, +\infty)$'
-    why: 'Dla $x \ge 1$ oba wyrażenia pod wartościami bezwzględnymi są nieujemne.'
-  - label: 'Krok 4 – Przypadek III: $x \in [1;\, +\infty)$'
-    eq: (x + 3) + (x - 1) < 6
-    op: Opuszczamy nawiasy i redukujemy wyrazy podobne
-    why: 'Łączymy $x + x = 2x$ oraz $3 - 1 = 2$.'
-  - eq: 2x + 2 < 6
-    op: 'Odejmujemy $2$ od obu stron nierówności'
-    why: 'Przenosimy wyraz wolny na prawą stronę, otrzymując $6 - 2 = 4$.'
-  - eq: 2x < 4
-    op: 'Dzielimy obie strony przez dodatnią liczbę $2$'
-    why: 'Dzielenie przez liczbę dodatnią zachowuje zwrot znaku nierówności $<$.'
-  - eq: x < 2
-    note: 'Część wspólna z założeniem przedziału III: $(-\infty;\, 2) \cap [1;\, +\infty) = [1;\, 2)$.'
-    op: Wyznaczamy sumę zbiorów rozwiązań ze wszystkich trzech przedziałów
-    why: 'Przedziały $(-4;\, -3)$, $[-3;\, 1)$ oraz $[1;\, 2)$ stykają się dokładnie w punktach $-3$ oraz $1$ (oba punkty są domknięte po prawej stronie styku), więc sklejają się w jeden otwarty przedział.'
-result: 'Zbiorem rozwiązań nierówności $\lvert x + 3 \rvert + \lvert x - 1 \rvert < 6$ jest przedział $x \in (-4;\, 2)$.'
+idea: 'Miejsca zerowe $-3$ i $1$ dzielą oś na przedziały $(-\infty;\, -3)$, $[-3;\, 1)$ i $[1;\, +\infty)$. W każdym zdejmujemy moduły według znaków, rozwiązujemy nierówność liniową (dzieląc przez liczbę ujemną, odwracamy znak) i bierzemy część wspólną z przedziałem. Na końcu kawałki sumujemy.'
+parts:
+  - label: 'I: $x \in (-\infty;\, -3)$'
+    task: '-(x + 3) - (x - 1) < 6'
+    idea: 'Oba wyrażenia są tu ujemne (np. $x = -4$ daje $-1$ i $-5$), więc oba moduły zdejmujemy z minusem.'
+    steps:
+      - eq: '-(x + 3) - (x - 1) < 6'
+        op: 'Opuszczamy nawiasy'
+        why: 'Minus przed każdym nawiasem zmienia znaki w środku: $-x - 3$ oraz $-x + 1$.'
+      - eq: '-x - 3 - x + 1 < 6'
+        op: 'Łączymy wyrazy podobne: $-x - x = -2x$ oraz $-3 + 1 = -2$'
+      - eq: '-2x - 2 < 6'
+        op: 'Dodajemy $2$ do obu stron'
+      - eq: '-2x < 8'
+        op: 'Dzielimy obie strony przez $-2$ i odwracamy znak'
+        why: 'Dzielenie przez liczbę ujemną zamienia liczby na przeciwne, a to odwraca ich kolejność na osi (np. $2 < 4$, ale $-1 > -2$). Dlatego $<$ zmienia się w $>$.'
+      - eq: 'x > -4'
+        op: 'Bierzemy część wspólną z przedziałem I'
+        why: 'Wynik obowiązuje tylko dla $x < -3$, więc zostają liczby większe od $-4$ i jednocześnie mniejsze od $-3$.'
+    final: 'S_{\text{I}} = (-4;\, +\infty) \cap (-\infty;\, -3) = (-4;\, -3)'
+  - label: 'II: $x \in [-3;\, 1)$'
+    task: '(x + 3) - (x - 1) < 6'
+    idea: 'Tu $x + 3 \ge 0$, a $x - 1 < 0$: pierwszy moduł zdejmujemy bez zmian, drugi z minusem.'
+    steps:
+      - eq: '(x + 3) - (x - 1) < 6'
+        op: 'Opuszczamy nawiasy'
+        why: 'Minus przed nawiasem $(x - 1)$ zmienia znaki obu wyrazów: $-x + 1$.'
+      - eq: 'x + 3 - x + 1 < 6'
+        op: 'Łączymy wyrazy podobne – $x$ i $-x$ się znoszą'
+      - eq: '4 < 6'
+        op: 'Nierówność prawdziwa dla każdego $x$ z przedziału II'
+        why: 'Niewiadoma zniknęła, a $4 < 6$ to prawda. Spełnia ją więc każda liczba z przedziału II – i tylko z niego, bo tylko tu tak zdejmowaliśmy moduły. Między $-3$ a $1$ suma odległości od tych punktów to stale $4$.'
+    final: 'S_{\text{II}} = [-3;\, 1)'
+  - label: 'III: $x \in [1;\, +\infty)$'
+    task: '(x + 3) + (x - 1) < 6'
+    idea: 'Dla $x \ge 1$ oba wyrażenia są nieujemne, więc moduły zdejmujemy bez zmiany znaków.'
+    steps:
+      - eq: '(x + 3) + (x - 1) < 6'
+        op: 'Łączymy wyrazy podobne: $x + x = 2x$ oraz $3 - 1 = 2$'
+      - eq: '2x + 2 < 6'
+        op: 'Odejmujemy $2$ od obu stron'
+      - eq: '2x < 4'
+        op: 'Dzielimy obie strony przez $2$ – znak zostaje'
+        why: 'Dzielenie przez liczbę dodatnią zachowuje kolejność liczb, więc zwrot $<$ się nie zmienia.'
+      - eq: 'x < 2'
+        op: 'Bierzemy część wspólną z przedziałem III'
+    final: 'S_{\text{III}} = (-\infty;\, 2) \cap [1;\, +\infty) = [1;\, 2)'
+result: 'Sumujemy: $(-4;\, -3) \cup [-3;\, 1) \cup [1;\, 2)$. Kawałki stykają się w $-3$ i w $1$, a każdy punkt styku należy do kawałka po prawej – nie ma dziur, więc sklejają się w jeden przedział. Zbiorem rozwiązań nierówności $\lvert x + 3 \rvert + \lvert x - 1 \rvert < 6$ jest przedział $x \in (-4;\, 2)$.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Równanie z zagnieżdżoną wartością bezwzględną'
 prompt: 'Rozwiąż równanie $\lvert \lvert x + 1 \rvert - 4 \rvert = 2$.'
 hint: 'Zdejmij najpierw zewnętrzną wartość bezwzględną: wyrażenie $\lvert x + 1 \rvert - 4$ musi być równe $2$ albo $-2$. Następnie wyizoluj $\lvert x + 1 \rvert$ w obu gałęziach.'
+idea: 'Zdejmujemy moduły od zewnątrz: $\lvert u \rvert = 2$ znaczy $u = 2$ lub $u = -2$, bo obie te liczby leżą o $2$ od zera. Potem w każdej gałęzi zostawiamy po lewej sam $\lvert x + 1 \rvert$ i zdejmujemy go tak samo.'
 steps:
-  - label: Krok 1 – Zdjęcie zewnętrznej wartości bezwzględnej
-    eq: '\lvert x + 1 \rvert - 4 = 2 \qquad \text{lub} \qquad \lvert x + 1 \rvert - 4 = -2'
-    op: 'Dodajemy $4$ do obu stron w każdym z dwóch równań'
-    why: 'Izolujemy wewnętrzną wartość bezwzględną $\lvert x + 1 \rvert$, aby móc zastosować definicję po raz drugi.'
-  - label: Krok 2 – Izolacja wewnętrznej wartości bezwzględnej
-    eq: '\lvert x + 1 \rvert = 6 \qquad \text{lub} \qquad \lvert x + 1 \rvert = 2'
-    op: Zdejmujemy wewnętrzną wartość bezwzględną w obu gałęziach
-    why: 'Ponieważ obie liczby po prawej stronie ($6$ oraz $2$) są dodatnie, każde równanie rozgałęzia się na dwie możliwości.'
-  - label: Krok 3 – Cztery równania liniowe
-    eq: 'x + 1 = -6 \quad \text{lub} \quad x + 1 = 6 \quad \text{lub} \quad x + 1 = -2 \quad \text{lub} \quad x + 1 = 2'
-    op: 'Odejmujemy $1$ od obu stron w każdym z czterech równań'
-    why: 'Wyznaczamy wszystkie cztery wartości niewiadomej $x$.'
+  - eq: '\lvert \lvert x + 1 \rvert - 4 \rvert = 2'
+    op: 'Zdejmujemy zewnętrzny moduł'
+    why: 'Wnętrze $\lvert x + 1 \rvert - 4$ to jedna liczba, której moduł wynosi $2$ – może więc być równa $2$ albo $-2$.'
+  - eq: '\lvert x + 1 \rvert - 4 = 2 \qquad \text{lub} \qquad \lvert x + 1 \rvert - 4 = -2'
+    op: 'Dodajemy $4$ do obu stron w każdym równaniu'
+  - eq: '\lvert x + 1 \rvert = 6 \qquad \text{lub} \qquad \lvert x + 1 \rvert = 2'
+    op: 'Zdejmujemy wewnętrzny moduł w obu gałęziach'
+    why: 'Obie prawe strony, $6$ i $2$, są dodatnie, więc każde równanie rozgałęzia się na dwa: $x + 1 = \pm 6$ oraz $x + 1 = \pm 2$.'
+  - eq: 'x + 1 = -6 \quad \text{lub} \quad x + 1 = 6 \quad \text{lub} \quad x + 1 = -2 \quad \text{lub} \quad x + 1 = 2'
+    op: 'Odejmujemy $1$ od obu stron każdego równania'
   - eq: 'x = -7 \quad \text{lub} \quad x = 5 \quad \text{lub} \quad x = -3 \quad \text{lub} \quad x = 1'
-    note: 'Sprawdzenie dla $x = -3$: najpierw $\lvert -3 + 1 \rvert = 2$, a następnie $\lvert 2 - 4 \rvert = 2$. Pozostałe trzy wartości również dają $2$.'
-result: 'Równanie $\lvert \lvert x + 1 \rvert - 4 \rvert = 2$ ma cztery rozwiązania: $x \in \{-7,\, -3,\, 1,\, 5\}$.'
+    note: 'Sprawdzenie dla $x = -3$: najpierw $\lvert -3 + 1 \rvert = 2$, potem $\lvert 2 - 4 \rvert = 2$. Pozostałe trzy liczby też dają $2$.'
+final: 'x \in \{-7,\, -3,\, 1,\, 5\}'
 ```
 
 ## Sprawdź się

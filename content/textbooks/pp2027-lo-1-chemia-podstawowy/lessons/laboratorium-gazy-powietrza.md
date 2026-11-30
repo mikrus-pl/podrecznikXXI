@@ -94,28 +94,39 @@ M_{\text{pow}} \approx 29\ \text{u}
 $$
 
 ```derivation
-title: 'Porównanie mas cząsteczkowych H₂, O₂ i CO₂ z powietrzem'
-intro: 'Zestawiamy masy cząsteczkowe trzech gazów ze średnią masą powietrza ($M_{\text{pow}} \approx 29\ \text{u}$), aby dobrać właściwy sposób ich zbierania.'
-steps:
-  - label: 'Wodór ($\text{H}_2$)'
-    text: 'Obliczamy masę cząsteczkową wodoru ($m_{\text{H}} = 1\ \text{u}$):'
-    eq: 'M_{\text{H}_2} = 2 \cdot 1\ \text{u} = 2\ \text{u}'
-    note: 'Stosunek $\frac{29\ \text{u}}{2\ \text{u}} = 14{,}5$ oznacza, że wodór jest około **$14{,}5$ razy lżejszy od powietrza**.'
-    op: 'Dobieramy metodę zbierania wodoru i przechodzimy do tlenu'
-    why: 'Gaz znacznie lżejszy od powietrza gwałtownie unosi się w górę, dlatego zbieramy go w probówce odwróconej **dnem do góry** (lub nad wodą, bo praktycznie się w niej nie rozpuszcza).'
-  - label: 'Tlen ($\text{O}_2$)'
-    text: 'Obliczamy masę cząsteczkową tlenu ($m_{\text{O}} = 16\ \text{u}$):'
-    eq: 'M_{\text{O}_2} = 2 \cdot 16\ \text{u} = 32\ \text{u}'
-    note: 'Stosunek $\frac{32\ \text{u}}{29\ \text{u}} \approx 1{,}1$ oznacza, że tlen jest nieznacznie cięższy od powietrza (ok. **$1{,}1$ raza**).'
-    op: 'Dobieramy metodę zbierania tlenu i przechodzimy do $\text{CO}_2$'
-    why: 'Tlen zbieramy **dnem do dołu**, a jeszcze dokładniej metodą **wypierania wody**, ponieważ słabo rozpuszcza się w wodzie, a różnica gęstości wobec powietrza jest mała.'
-  - label: 'Dwutlenek węgla ($\text{CO}_2$)'
-    text: 'Obliczamy masę cząsteczkową dwutlenku węgla ($m_{\text{C}} = 12\ \text{u}$, $m_{\text{O}} = 16\ \text{u}$):'
-    eq: 'M_{\text{CO}_2} = 12\ \text{u} + 2 \cdot 16\ \text{u} = 44\ \text{u}'
-    note: 'Stosunek $\frac{44\ \text{u}}{29\ \text{u}} \approx 1{,}5$ oznacza, że $\text{CO}_2$ jest wyraźnie cięższy od powietrza (ok. **$1{,}5$ raza**).'
-    op: 'Dobieramy metodę zbierania dwutlenku węgla'
-    why: 'Ciężki dwutlenek węgla opada na dno naczynia jak niewidzialna woda, więc zbieramy go **dnem do dołu** (nie nad wodą, ponieważ $\text{CO}_2$ dość dobrze rozpuszcza się w wodzie).'
-result: 'Wodór ($\text{H}_2$, $2\ \text{u}$) zbieramy **dnem do góry** (lub nad wodą), tlen ($\text{O}_2$, $32\ \text{u}$) **dnem do dołu** lub metodą **wypierania wody**, a dwutlenek węgla ($\text{CO}_2$, $44\ \text{u}$) **dnem do dołu**.'
+title: 'Masy cząsteczkowe H₂, O₂ i CO₂ a powietrze'
+intro: 'Dane: $m_{\text{H}} = 1\ \text{u}$, $m_{\text{C}} = 12\ \text{u}$, $m_{\text{O}} = 16\ \text{u}$, średnia masa cząsteczkowa powietrza $M_{\text{pow}} \approx 29\ \text{u}$. Szukane: masy cząsteczkowe $\text{H}_2$, $\text{O}_2$ i $\text{CO}_2$ oraz sposób zbierania każdego gazu.'
+idea: 'Masa cząsteczki to suma mas jej atomów – indeks mówi, ile atomów danego pierwiastka jest w cząsteczce. W tej samej temperaturze i pod tym samym ciśnieniem gęstość gazu rośnie razem z jego masą cząsteczkową, więc porównanie z $29\ \text{u}$ mówi, czy gaz w probówce uniesie się nad powietrze, czy opadnie pod nie.'
+parts:
+  - label: 'a) wodór $\text{H}_2$'
+    task: 'M_{\text{H}_2} = 2 \cdot m_{\text{H}}'
+    steps:
+      - eq: 'M_{\text{H}_2} = 2 \cdot 1\ \text{u} = 2\ \text{u}'
+        op: 'Sprawdzamy, ile razy wodór jest lżejszy od powietrza'
+        why: 'Gęstość gazu rośnie razem z masą cząsteczek, więc iloraz mas mówi wprost, ile razy gaz jest lżejszy albo cięższy od powietrza.'
+      - eq: '\frac{29\ \text{u}}{2\ \text{u}} = 14{,}5'
+        op: 'Wodór jest ok. $14{,}5$ razy lżejszy – probówka dnem do góry'
+        why: 'Bardzo lekki gaz unosi się nad powietrzem: zbiera się pod dnem odwróconej probówki i wypycha powietrze w dół. Można go też zbierać nad wodą, bo praktycznie się w niej nie rozpuszcza.'
+    final: '\text{H}_2\text{: probówka dnem do góry (lub nad wodą)}'
+  - label: 'b) tlen $\text{O}_2$'
+    task: 'M_{\text{O}_2} = 2 \cdot m_{\text{O}}'
+    steps:
+      - eq: 'M_{\text{O}_2} = 2 \cdot 16\ \text{u} = 32\ \text{u}'
+        op: 'Sprawdzamy, ile razy tlen jest cięższy od powietrza'
+      - eq: '\frac{32\ \text{u}}{29\ \text{u}} \approx 1{,}1'
+        op: 'Tlen jest tylko trochę cięższy – najlepiej wypieranie wody'
+        why: 'Tlen opada w probówce ustawionej dnem do dołu, ale różnica gęstości jest mała i łatwo miesza się z powietrzem. Pewniej jest zbierać go metodą wypierania wody, bo słabo się w niej rozpuszcza.'
+    final: '\text{O}_2\text{: probówka dnem do dołu lub wypieranie wody}'
+  - label: 'c) dwutlenek węgla $\text{CO}_2$'
+    task: 'M_{\text{CO}_2} = m_{\text{C}} + 2 \cdot m_{\text{O}}'
+    steps:
+      - eq: 'M_{\text{CO}_2} = 12\ \text{u} + 2 \cdot 16\ \text{u} = 44\ \text{u}'
+        op: 'Sprawdzamy, ile razy $\text{CO}_2$ jest cięższy od powietrza'
+      - eq: '\frac{44\ \text{u}}{29\ \text{u}} \approx 1{,}5'
+        op: '$\text{CO}_2$ jest wyraźnie cięższy – probówka dnem do dołu'
+        why: 'Ciężki gaz opada na dno naczynia jak niewidzialna ciecz i wypycha powietrze ku górze. Nad wodą go nie zbieramy, bo $\text{CO}_2$ dość dobrze się w niej rozpuszcza.'
+    final: '\text{CO}_2\text{: probówka dnem do dołu}'
+result: 'Im mniejsza masa cząsteczkowa w porównaniu z $29\ \text{u}$, tym wyżej gaz się układa: wodór ($2\ \text{u}$) zbieramy **dnem do góry** (lub nad wodą), tlen ($32\ \text{u}$) **dnem do dołu** albo metodą **wypierania wody**, a dwutlenek węgla ($44\ \text{u}$) **dnem do dołu**.'
 ```
 
 ```text

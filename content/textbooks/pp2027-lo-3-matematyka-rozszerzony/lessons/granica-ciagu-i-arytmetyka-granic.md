@@ -155,22 +155,17 @@ text: |
 Sprawdźmy najpierw, jak czysto i szybko działa arytmetyka granic wtedy, gdy wszystkie składniki są zbieżne, a granica mianownika jest różna od zera.
 
 ```derivation
-title: 'Przykład 1: Zastosowanie arytmetyki granic wprost dla ciągów zbieżnych'
-intro: 'Obliczymy granicę ciągu $a_n = \frac{4\sqrt[n]{7} - \frac{6}{n}}{2 + \frac{5}{n^2}}$.'
+title: 'Przykład 1: Arytmetyka granic wprost dla ciągów zbieżnych'
+task: 'a_n = \frac{4\sqrt[n]{7} - \frac{6}{n}}{2 + \frac{5}{n^2}}'
+idea: 'Granica to liczba, przy której wyrazy ciągu w końcu zostają – w dowolnie wąskim pasie wokół niej. Gdy każdy „klocek” wzoru ma skończoną granicę, a mianownik nie dąży do zera, granicę całości liczymy z granic klocków: granica sumy, różnicy, iloczynu i ilorazu to suma, różnica, iloczyn i iloraz granic (arytmetyka granic).'
 steps:
-  - label: Krok 1 – Weryfikacja zbieżności pojedynczych składników
-    text: 'Zanim rozbijemy granicę ilorazu na iloraz granic, sprawdzamy granicę każdego elementarnego klocka z osobna.'
-    eq: '\lim_{n \to \infty} \sqrt[n]{7} = 1, \qquad \lim_{n \to \infty} \frac{6}{n} = 0, \qquad \lim_{n \to \infty} \frac{5}{n^2} = 0'
-    op: 'Sprawdzamy granicę mianownika $2 + \frac{5}{n^2}$, aby upewnić się, że nie jest równa $0$'
-    why: 'Twierdzenie o granicy ilorazu wolno zastosować wyłącznie wtedy, gdy zarówno licznik, jak i mianownik są zbieżne, a granica mianownika jest różna od zera.'
-  - label: Krok 2 – Rozpisanie granicy za pomocą twierdzeń o ilorazie, sumie, różnicy i iloczynie
-    eq: '\lim_{n \to \infty} \frac{4\sqrt[n]{7} - \frac{6}{n}}{2 + \frac{5}{n^2}} = \frac{4 \cdot \lim_{n \to \infty} \sqrt[n]{7} - \lim_{n \to \infty} \frac{6}{n}}{\lim_{n \to \infty} 2 + \lim_{n \to \infty} \frac{5}{n^2}}'
-    op: Podstawiamy wyznaczone w pierwszym kroku granice skończone
-    why: 'Mianownik $2 + \frac{5}{n^2}$ jest większy od $2$ dla każdego $n \in \mathbb{N}_+$ (więc nigdy nie jest zerem) i dąży do $2 + 0 = 2 \neq 0$, zatem wszystkie założenia twierdzenia o arytmetyce granic są spełnione.'
-  - eq: '\frac{4 \cdot 1 - 0}{2 + 0} = \frac{4}{2}'
-    op: Wykonujemy końcowe dzielenie
-    why: 'Otrzymujemy dokładną granicę właściwą całego ciągu.'
-  - eq: '\lim_{n \to \infty} \frac{4\sqrt[n]{7} - \frac{6}{n}}{2 + \frac{5}{n^2}} = 2'
+  - eq: '\lim_{n \to \infty} \sqrt[n]{7} = 1, \qquad \lim_{n \to \infty} \frac{6}{n} = 0, \qquad \lim_{n \to \infty} \frac{5}{n^2} = 0'
+    note: 'Granice elementarne: $\sqrt[n]{a} \to 1$ dla stałej $a > 0$, a stała dzielona przez coraz większą potęgę $n$ dąży do $0$.'
+    op: 'Rozbijamy granicę ilorazu na iloraz granic'
+    why: 'Twierdzenie o granicy ilorazu wolno stosować tylko wtedy, gdy licznik i mianownik są zbieżne, a granica mianownika jest różna od zera. Tu mianownik $2 + \frac{5}{n^2}$ jest zawsze większy od $2$ (więc nigdy nie jest zerem) i dąży do $2 + 0 = 2 \neq 0$.'
+  - eq: '\lim_{n \to \infty} \frac{4\sqrt[n]{7} - \frac{6}{n}}{2 + \frac{5}{n^2}} = \frac{4 \cdot \lim_{n \to \infty} \sqrt[n]{7} - \lim_{n \to \infty} \frac{6}{n}}{\lim_{n \to \infty} 2 + \lim_{n \to \infty} \frac{5}{n^2}}'
+    op: 'Podstawiamy granice klocków z pierwszego wiersza'
+final: '\lim_{n \to \infty} a_n = \frac{4 \cdot 1 - 0}{2 + 0} = \frac{4}{2} = 2'
 result: 'Ciąg $(a_n)$ jest zbieżny i jego granica wynosi $2$.'
 ```
 
@@ -208,25 +203,21 @@ tabs:
 ```
 
 ```derivation
-title: 'Przykład 2: Obliczanie granicy ilorazu wielomianów (symbol nieoznaczony)'
-intro: 'Obliczymy granicę ciągu $u_n = \frac{6n^3 - 5n + 4}{2n^3 + 9n^2 - 1}$ przy $n \to \infty$.'
+title: 'Przykład 2: Granica ilorazu wielomianów (symbol nieoznaczony)'
+task: 'u_n = \frac{6n^3 - 5n + 4}{2n^3 + 9n^2 - 1}'
+idea: 'Licznik i mianownik uciekają do $+\infty$ – to symbol nieoznaczony $\left[\frac{\infty}{\infty}\right]$, więc arytmetyki granic nie wolno użyć od razu. O zachowaniu ułamka decyduje najwyższa potęga $n$: wyłączamy $n^3$ w liczniku i w mianowniku, skracamy, a słabsze składniki zamieniają się w ułamki $\frac{c}{n^k}$, które dążą do zera.'
 steps:
-  - label: Krok 1 – Rozpoznanie symbolu nieoznaczonego i wybór czynnika dominującego
-    text: 'Zarówno licznik, jak i mianownik dążą do $+\infty$, więc mamy symbol nieoznaczony $\left[\frac{\infty}{\infty}\right]$ i nie możemy zastosować wprost twierdzenia o granicy ilorazu. Najwyższą potęgą zmiennej $n$ w mianowniku jest $n^3$.'
-    eq: '\lim_{n \to \infty} \frac{6n^3 - 5n + 4}{2n^3 + 9n^2 - 1}'
-    op: 'Wyłączamy czynnik $n^3$ przed nawias w liczniku oraz w mianowniku'
-    why: 'Każdy składnik dzielimy przez $n^3$, dzięki czemu słabsze potęgi trafią do mianowników i utworzą ciągi zbieżne do zera.'
-  - label: Krok 2 – Wyłączenie i skrócenie najwyższej potęgi
-    eq: '\lim_{n \to \infty} \frac{n^3 \left(6 - \frac{5}{n^2} + \frac{4}{n^3}\right)}{n^3 \left(2 + \frac{9}{n} - \frac{1}{n^3}\right)}'
-    op: 'Skracamy wspólny czynnik $n^3$ w liczniku i mianowniku'
-    why: 'Dla każdego $n \in \mathbb{N}_+$ zachodzi $n \ge 1$, więc $n^3 \neq 0$ – skrócenie jest całkowicie legalne i usuwa przyczynę rozbieżności.'
+  - eq: '\lim_{n \to \infty} \frac{6n^3 - 5n + 4}{2n^3 + 9n^2 - 1}'
+    op: 'Wyłączamy $n^3$ przed nawias w liczniku i w mianowniku'
+    why: 'Każdy składnik zapisujemy jako $n^3$ razy coś, np. $-5n = n^3 \cdot \left(-\frac{5}{n^2}\right)$. Słabsze potęgi lądują w mianownikach ułamków, które dążą do zera.'
+  - eq: '\lim_{n \to \infty} \frac{n^3 \left(6 - \frac{5}{n^2} + \frac{4}{n^3}\right)}{n^3 \left(2 + \frac{9}{n} - \frac{1}{n^3}\right)}'
+    op: 'Skracamy $n^3$ w liczniku i mianowniku'
+    why: 'Dla $n \ge 1$ mamy $n^3 \neq 0$, więc licznik i mianownik możemy przez $n^3$ podzielić. To usuwa przyczynę ucieczki do nieskończoności.'
   - eq: '\lim_{n \to \infty} \frac{6 - \frac{5}{n^2} + \frac{4}{n^3}}{2 + \frac{9}{n} - \frac{1}{n^3}}'
-    op: 'Korzystamy ze znanych granic ułamków $\frac{c}{n^k} \to 0$ oraz z twierdzeń o arytmetyce granic ciągów zbieżnych'
-    why: 'Teraz licznik dąży do skończonej liczby $6 - 0 + 0 = 6$, a mianownik dąży do skończonej i niezerowej liczby $2 + 0 - 0 = 2$.'
-  - label: Krok 3 – Przejście do granicy
-    eq: '\frac{6 - 0 + 0}{2 + 0 - 0} = \frac{6}{2} = 3'
-    note: 'Gdyby stopień wielomianu w liczniku był mniejszy niż w mianowniku (np. $n^2$ przez $n^3$), licznik po wyłączeniu $n^3$ dążyłby do $0$, więc cała granica wynosiłaby $0$. Gdyby stopień licznika był większy, ciąg byłby rozbieżny do $+\infty$ lub $-\infty$.'
-result: 'Granica badanego ciągu wynosi $\lim_{n \to \infty} \frac{6n^3 - 5n + 4}{2n^3 + 9n^2 - 1} = 3$.'
+    op: 'Przechodzimy do granicy, korzystając z $\frac{c}{n^k} \to 0$'
+    why: 'Teraz licznik dąży do skończonej liczby $6 - 0 + 0 = 6$, a mianownik do $2 + 0 - 0 = 2 \neq 0$ – oba są zbieżne, więc arytmetyka granic działa.'
+final: '\lim_{n \to \infty} u_n = \frac{6 - 0 + 0}{2 + 0 - 0} = \frac{6}{2} = 3'
+result: 'Gdyby stopień wielomianu w liczniku był mniejszy niż w mianowniku (np. $n^2$ przez $n^3$), licznik po wyłączeniu $n^3$ dążyłby do $0$, więc cała granica wynosiłaby $0$. Gdyby stopień licznika był większy, ciąg byłby rozbieżny do $+\infty$ lub $-\infty$.'
 ```
 
 ## Symbol nieoznaczony nieskończoność minus nieskończoność: sprzężenie z pierwiastkami
@@ -247,31 +238,29 @@ Aby obliczyć tę granicę formalnie i dokładnie dla dowolnych współczynnikó
 
 ```derivation
 title: 'Przykład 3: Granica różnicy z pierwiastkiem – metoda sprzężenia'
-intro: 'Obliczymy granicę ciągu $w_n = \sqrt{n^2 + 6n} - n$ przy $n \to \infty$.'
+task: 'w_n = \sqrt{n^2 + 6n} - n'
+idea: 'Oba składniki dążą do $+\infty$ – symbol nieoznaczony $\left[\infty - \infty\right]$. Mnożymy i dzielimy przez sumę $\sqrt{n^2 + 6n} + n$ (czyli mnożymy przez $1$): wzór $(A - B)(A + B) = A^2 - B^2$ zdejmie pierwiastek z licznika. Powstanie symbol $\left[\frac{\infty}{\infty}\right]$, który rozbrajamy jak w przykładzie 2 – wyłączając $n$.'
 steps:
-  - label: Krok 1 – Rozpoznanie symbolu nieoznaczonego i mnożenie przez sprzężenie
-    text: 'Oba składniki $\sqrt{n^2 + 6n}$ oraz $n$ dążą do $+\infty$, więc mamy symbol nieoznaczony $\left[\infty - \infty\right]$. Traktujemy wyrażenie jak ułamek o mianowniku $1$ i rozszerzamy ten ułamek przez wyrażenie sprzężone $\sqrt{n^2 + 6n} + n$ (dodatnie dla każdego $n \in \mathbb{N}_+$).'
+  - label: 'Sprzężenie'
     eq: '\lim_{n \to \infty} \left(\sqrt{n^2 + 6n} - n\right) = \lim_{n \to \infty} \frac{\left(\sqrt{n^2 + 6n} - n\right)\left(\sqrt{n^2 + 6n} + n\right)}{\sqrt{n^2 + 6n} + n}'
-    op: 'Stosujemy w liczniku wzór skróconego mnożenia $(A - B)(A + B) = A^2 - B^2$'
-    why: 'Podniesienie pierwiastka $\sqrt{n^2 + 6n}$ do kwadratu usuwa znak pierwiastka i pozwala odjąć $n^2$.'
-  - label: Krok 2 – Uproszczenie licznika
-    eq: '\lim_{n \to \infty} \frac{(n^2 + 6n) - n^2}{\sqrt{n^2 + 6n} + n} = \lim_{n \to \infty} \frac{6n}{\sqrt{n^2 + 6n} + n}'
-    op: 'W wyrażeniu pod pierwiastkiem w mianowniku wyłączamy $n^2$ przed nawias'
-    why: 'Otrzymaliśmy symbol $\left[\frac{\infty}{\infty}\right]$, więc teraz wyłączymy przed nawias czynnik $n$ z licznika i z mianownika.'
-  - label: Krok 3 – Wyłączenie czynnika n z mianownika i skrócenie
+    note: 'Wyrażenie traktujemy jak ułamek o mianowniku $1$ i rozszerzamy przez dodatnie wyrażenie $\sqrt{n^2 + 6n} + n$ – wartość się nie zmienia.'
+    op: 'W liczniku stosujemy wzór $(A - B)(A + B) = A^2 - B^2$'
+    why: 'Kwadrat pierwiastka to liczba spod pierwiastka: $\left(\sqrt{n^2 + 6n}\right)^2 = n^2 + 6n$. Pierwiastek znika z licznika, a $n^2$ się odejmie.'
+  - eq: '\lim_{n \to \infty} \frac{(n^2 + 6n) - n^2}{\sqrt{n^2 + 6n} + n} = \lim_{n \to \infty} \frac{6n}{\sqrt{n^2 + 6n} + n}'
+    op: 'Pod pierwiastkiem w mianowniku wyłączamy $n^2$'
+    why: 'Powstał symbol $\left[\frac{\infty}{\infty}\right]$, więc wyłączamy najwyższą potęgę – tu $n$. Pod pierwiastkiem odpowiada jej $n^2$.'
+  - label: 'Wyłączenie $n$'
     eq: '\lim_{n \to \infty} \frac{6n}{\sqrt{n^2\left(1 + \frac{6}{n}\right)} + n}'
-    op: 'Korzystamy z tego, że dla każdego $n > 0$ zachodzi $\sqrt{n^2} = n$, i wyłączamy $n$ przed cały mianownik'
-    why: 'W ogólności $\sqrt{n^2} = \lvert n \rvert$, ale indeks $n$ jest zawsze liczbą dodatnią, więc wartość bezwzględna $\lvert n \rvert$ upraszcza się po prostu do $n$.'
+    op: 'Wyciągamy $\sqrt{n^2} = n$ i wyłączamy $n$ przed cały mianownik'
+    why: 'Pierwiastek z iloczynu to iloczyn pierwiastków. W ogólności $\sqrt{n^2} = \lvert n \rvert$, ale numer wyrazu $n$ jest zawsze dodatni, więc $\lvert n \rvert = n$.'
   - eq: '\lim_{n \to \infty} \frac{6n}{n\left(\sqrt{1 + \frac{6}{n}} + 1\right)}'
-    op: 'Skracamy czynnik $n$ w liczniku i mianowniku (wolno to zrobić, bo $n \ge 1 > 0$)'
-    why: 'Po skróceniu w liczniku zostaje stała $6$, a w mianowniku wyrażenie zbieżne do niezerowej granicy.'
-  - eq: '\lim_{n \to \infty} \frac{6}{\sqrt{1 + \frac{6}{n}} + 1}'
-    op: 'Stosujemy arytmetykę granic, korzystając z $\lim_{n \to \infty} \frac{6}{n} = 0$'
-    why: 'Wyrażenie pod pierwiastkiem dąży do $1 + 0 = 1$, więc pierwiastek $\sqrt{1 + \frac{6}{n}}$ dąży do $\sqrt{1} = 1$, a cały mianownik dąży do $1 + 1 = 2 \neq 0$.'
-  - label: Krok 4 – Obliczenie granicy końcowej
-    eq: '\frac{6}{\sqrt{1 + 0} + 1} = \frac{6}{2} = 3'
-    note: 'Wynik $3$ dokładnie zgadza się z naszym wcześniejszym testem liczbowym dla $n = 1000$ ($2{,}996$).'
-result: 'Granica ciągu wynosi $\lim_{n \to \infty} \left(\sqrt{n^2 + 6n} - n\right) = 3$.'
+    op: 'Skracamy $n$ w liczniku i mianowniku (wolno, bo $n \ge 1 > 0$)'
+  - label: 'Granica'
+    eq: '\lim_{n \to \infty} \frac{6}{\sqrt{1 + \frac{6}{n}} + 1}'
+    op: 'Przechodzimy do granicy, korzystając z $\lim_{n \to \infty} \frac{6}{n} = 0$'
+    why: 'Pod pierwiastkiem $1 + \frac{6}{n} \to 1$, więc $\sqrt{1 + \frac{6}{n}} \to \sqrt{1} = 1$, a cały mianownik dąży do $1 + 1 = 2 \neq 0$.'
+final: '\lim_{n \to \infty} w_n = \frac{6}{\sqrt{1 + 0} + 1} = \frac{6}{2} = 3'
+result: 'Wynik $3$ dokładnie zgadza się z naszym wcześniejszym testem liczbowym dla $n = 1000$ ($2{,}996$).'
 ```
 
 ```callout
@@ -290,64 +279,59 @@ text: |
 title: 'Zadanie 1: Arytmetyka granic z pierwiastkiem n-tego stopnia i ułamkami 1/n'
 prompt: 'Oblicz granicę ciągu $a_n = \frac{5\sqrt[n]{12} + \frac{8}{n}}{3 - \frac{4}{n^2}} + \frac{1}{n}$.'
 hint: 'Sprawdź osobno granice ciągów elementarnych $\sqrt[n]{12}$, $\frac{8}{n}$, $\frac{4}{n^2}$ oraz $\frac{1}{n}$. Upewnij się, że granica mianownika jest różna od zera, i zastosuj arytmetykę granic.'
+idea: 'Każdy „klocek” wzoru ma skończoną granicę, a mianownik nie dąży do zera – wolno więc policzyć granicę całości z granic klocków (twierdzenia o granicy sumy, różnicy, iloczynu i ilorazu).'
 steps:
-  - label: Krok 1 – Ustalenie granic ciągów elementarnych
-    text: 'Ponieważ liczba $12$ jest stałą dodatnią, mamy $\lim_{n \to \infty} \sqrt[n]{12} = 1$. Wszystkie ułamki z potęgami $n$ w mianowniku dążą do zera.'
-    eq: '\lim_{n \to \infty} \sqrt[n]{12} = 1, \quad \lim_{n \to \infty} \frac{8}{n} = 0, \quad \lim_{n \to \infty} \frac{4}{n^2} = 0, \quad \lim_{n \to \infty} \frac{1}{n} = 0'
-    op: 'Sprawdzamy granicę mianownika $3 - \frac{4}{n^2}$ i stosujemy twierdzenia o granicy sumy, różnicy, iloczynu i ilorazu'
-    why: 'Granica mianownika wynosi $3 - 0 = 3 \neq 0$, a każdy składnik jest ciągiem zbieżnym, więc wszystkie założenia arytmetyki granic są spełnione.'
-  - label: Krok 2 – Podstawienie granic do wyrażenia
-    eq: '\lim_{n \to \infty} a_n = \frac{5 \cdot 1 + 0}{3 - 0} + 0'
-    op: Upraszczamy otrzymany wynik arytmetyczny
-    why: 'Licznik wynosi $5$, mianownik wynosi $3$, a dodanie zera nie zmienia wyniku.'
-  - eq: '\lim_{n \to \infty} a_n = \frac{5}{3}'
-result: 'Granica ciągu $(a_n)$ wynosi $\frac{5}{3}$.'
+  - eq: '\lim_{n \to \infty} \sqrt[n]{12} = 1, \quad \lim_{n \to \infty} \frac{8}{n} = 0, \quad \lim_{n \to \infty} \frac{4}{n^2} = 0, \quad \lim_{n \to \infty} \frac{1}{n} = 0'
+    note: '$\sqrt[n]{a} \to 1$ dla stałej $a > 0$, a stała dzielona przez coraz większą potęgę $n$ dąży do zera.'
+    op: 'Podstawiamy granice do wzoru'
+    why: 'Granica mianownika wynosi $3 - 0 = 3 \neq 0$, a każdy składnik jest ciągiem zbieżnym – wszystkie założenia arytmetyki granic są spełnione.'
+  - eq: '\lim_{n \to \infty} a_n = \frac{5 \cdot 1 + 0}{3 - 0} + 0'
+    op: 'Upraszczamy: licznik to $5$, mianownik $3$, a dodanie zera nic nie zmienia'
+final: '\lim_{n \to \infty} a_n = \frac{5}{3}'
 ```
 
 ```reveal
 title: 'Zadanie 2: Granica ilorazu z iloczynem dwumianów w liczniku'
 prompt: 'Oblicz granicę ciągu $b_n = \frac{(2n + 3)(3n - 1)}{4n^2 + 5n - 7}$.'
 hint: 'Wymnóż nawiasy w liczniku (albo wyłącz $n$ z każdego z dwóch nawiasów osobno!), aby otrzymać czynnik $n^2$, a następnie skróć $n^2$ z mianownikiem.'
+idea: 'Licznik po wymnożeniu jest wielomianem drugiego stopnia – takim samym jak mianownik – więc mamy symbol nieoznaczony $\left[\frac{\infty}{\infty}\right]$. Wyłączamy najwyższą potęgę $n^2$ w liczniku i w mianowniku, skracamy i dopiero wtedy stosujemy arytmetykę granic.'
 steps:
-  - label: Krok 1 – Uporządkowanie licznika
-    text: 'Licznik jest iloczynem dwóch wyrażeń liniowych, więc po wymnożeniu będzie wielomianem drugiego stopnia – takim samym jak mianownik. Mamy symbol nieoznaczony $\left[\frac{\infty}{\infty}\right]$.'
-    eq: '(2n + 3)(3n - 1) = 6n^2 - 2n + 9n - 3 = 6n^2 + 7n - 3'
-    op: 'Wyłączamy najwyższą potęgę $n^2$ przed nawias zarówno w liczniku, jak i w mianowniku'
-    why: 'Dzięki wyłączeniu $n^2$ zamienimy iloraz dwóch ciągów rozbieżnych na iloraz dwóch ciągów zbieżnych.'
-  - label: 'Krok 2 – Wyłączenie i skrócenie najwyższej potęgi $n^2$'
-    eq: '\lim_{n \to \infty} \frac{6n^2 + 7n - 3}{4n^2 + 5n - 7} = \lim_{n \to \infty} \frac{n^2 \left(6 + \frac{7}{n} - \frac{3}{n^2}\right)}{n^2 \left(4 + \frac{5}{n} - \frac{7}{n^2}\right)}'
-    op: 'Skracamy $n^2$ w liczniku i mianowniku (ponieważ $n \ge 1$, więc $n^2 \neq 0$)'
-    why: 'Pozbywamy się czynnika odpowiedzialnego za rozbieżność do nieskończoności.'
+  - eq: '(2n + 3)(3n - 1) = 6n^2 - 2n + 9n - 3 = 6n^2 + 7n - 3'
+    op: 'Wyłączamy $n^2$ przed nawias w liczniku i w mianowniku'
+    why: 'Każdy składnik zapisujemy jako $n^2$ razy coś – słabsze potęgi lądują w mianownikach ułamków, które dążą do zera.'
+  - eq: '\lim_{n \to \infty} \frac{6n^2 + 7n - 3}{4n^2 + 5n - 7} = \lim_{n \to \infty} \frac{n^2 \left(6 + \frac{7}{n} - \frac{3}{n^2}\right)}{n^2 \left(4 + \frac{5}{n} - \frac{7}{n^2}\right)}'
+    op: 'Skracamy $n^2$ w liczniku i mianowniku'
+    why: 'Ponieważ $n \ge 1$, więc $n^2 \neq 0$ – skracamy czynnik odpowiedzialny za ucieczkę do nieskończoności.'
   - eq: '\lim_{n \to \infty} \frac{6 + \frac{7}{n} - \frac{3}{n^2}}{4 + \frac{5}{n} - \frac{7}{n^2}}'
-    op: 'Stosujemy twierdzenia o arytmetyce granic ciągów zbieżnych, podstawiając $0$ za ułamki postaci $\frac{c}{n^k}$'
-    why: 'Licznik dąży do $6$, a mianownik dąży do $4 \neq 0$.'
-  - label: Krok 3 – Wyznaczenie i skrócenie wyniku
-    eq: '\frac{6 + 0 - 0}{4 + 0 - 0} = \frac{6}{4} = \frac{3}{2}'
-    note: 'Szybka metoda bez wymnażania całych nawiasów: z pierwszego nawiasu wyłączasz $n$ ($n(2 + \frac{3}{n})$), a z drugiego też $n$ ($n(3 - \frac{1}{n})$), co od razu daje $n^2(2 + \frac{3}{n})(3 - \frac{1}{n})$.'
-result: 'Granica ciągu $(b_n)$ jest równa $\frac{3}{2}$.'
+    op: 'Przechodzimy do granicy, podstawiając $0$ za ułamki postaci $\frac{c}{n^k}$'
+    why: 'Licznik dąży do $6$, a mianownik do $4 \neq 0$ – oba są zbieżne, więc arytmetyka granic działa.'
+final: '\lim_{n \to \infty} b_n = \frac{6 + 0 - 0}{4 + 0 - 0} = \frac{6}{4} = \frac{3}{2}'
+result: 'Szybka metoda bez wymnażania całych nawiasów: z pierwszego nawiasu wyłączasz $n$ ($n(2 + \frac{3}{n})$), a z drugiego też $n$ ($n(3 - \frac{1}{n})$), co od razu daje $n^2(2 + \frac{3}{n})(3 - \frac{1}{n})$.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Granica z pierwiastkiem i współczynnikiem przy n kwadrat'
 prompt: 'Oblicz granicę ciągu $c_n = \sqrt{4n^2 + 12n + 5} - 2n$.'
 hint: 'Pomnóż i podziel wyrażenie przez sprzężenie $\sqrt{4n^2 + 12n + 5} + 2n$. Podczas wyłączania $n^2$ spod pierwiastka pamiętaj, że pod pierwiastkiem pozostaje liczba $4$, a $\sqrt{4} = 2$!'
+idea: 'Symbol $\left[\infty - \infty\right]$ rozbrajamy sprzężeniem: mnożymy i dzielimy przez dodatnią sumę $\sqrt{4n^2 + 12n + 5} + 2n$, a wzór $(A - B)(A + B) = A^2 - B^2$ zdejmuje pierwiastek z licznika. Potem wyłączamy $n$ jak przy symbolu $\left[\frac{\infty}{\infty}\right]$ – uwaga: spod pierwiastka wychodzi $n$, ale zostaje w nim liczba $4$.'
 steps:
-  - label: Krok 1 – Rozszerzenie przez wyrażenie sprzężone
-    text: 'Mamy symbol nieoznaczony $\left[\infty - \infty\right]$. Mnożymy i dzielimy przez dodatnie wyrażenie sprzężone $\sqrt{4n^2 + 12n + 5} + 2n$.'
-    eq: '\lim_{n \to \infty} \left(\sqrt{4n^2 + 12n + 5} - 2n\right) = \lim_{n \to \infty} \frac{\left(\sqrt{4n^2 + 12n + 5} - 2n\right)\left(\sqrt{4n^2 + 12n + 5} + 2n\right)}{\sqrt{4n^2 + 12n + 5} + 2n}'
-    op: 'Stosujemy w liczniku wzór $(A - B)(A + B) = A^2 - B^2$, pamiętając że $(2n)^2 = 4n^2$'
-    why: 'Usunięcie pierwiastka w liczniku redukuje składnik $4n^2$ i zamienia symbol na $\left[\frac{\infty}{\infty}\right]$.'
-  - label: 'Krok 2 – Redukcja w liczniku i wyłączenie $n^2$ pod pierwiastkiem'
-    eq: '\lim_{n \to \infty} \frac{(4n^2 + 12n + 5) - 4n^2}{\sqrt{4n^2 + 12n + 5} + 2n} = \lim_{n \to \infty} \frac{12n + 5}{\sqrt{n^2\left(4 + \frac{12}{n} + \frac{5}{n^2}\right)} + 2n}'
-    op: 'Wyłączamy $n$ przed nawias w liczniku oraz wyciągamy $\sqrt{n^2} = n$ (bo $n > 0$) przed cały mianownik'
-    why: 'Zwróć uwagę, że pod pierwiastkiem zostaje liczba $4$, więc po wyłączeniu $n$ w mianowniku powstaje suma $\sqrt{4 + \frac{12}{n} + \frac{5}{n^2}} + 2$.'
-  - label: Krok 3 – Skrócenie czynnika n i obliczenie granicy
-    eq: '\lim_{n \to \infty} \frac{n\left(12 + \frac{5}{n}\right)}{n\left(\sqrt{4 + \frac{12}{n} + \frac{5}{n^2}} + 2\right)}'
-    op: 'Skracamy $n$ (ponieważ $n \ge 1$) i przechodzimy do granicy, korzystając z arytmetyki granic'
-    why: 'Wszystkie ułamki $\frac{5}{n}$, $\frac{12}{n}$ oraz $\frac{5}{n^2}$ dążą do zera, a $\sqrt{4} = 2$, więc mianownik dąży do sumy $2 + 2 = 4 \neq 0$.'
-  - eq: '\frac{12 + 0}{\sqrt{4 + 0 + 0} + 2} = \frac{12}{2 + 2} = 3'
-    note: 'Szybka intuicyjna kontrola: pod pierwiastkiem stoi $4n^2 + 12n + 5$, co jest bardzo bliskie $(2n + 3)^2 = 4n^2 + 12n + 9$, więc różnica $(2n + 3) - 2n$ rzeczywiście dąży do $3$.'
-result: 'Granica ciągu $(c_n)$ wynosi $3$.'
+  - eq: '\lim_{n \to \infty} \left(\sqrt{4n^2 + 12n + 5} - 2n\right) = \lim_{n \to \infty} \frac{\left(\sqrt{4n^2 + 12n + 5} - 2n\right)\left(\sqrt{4n^2 + 12n + 5} + 2n\right)}{\sqrt{4n^2 + 12n + 5} + 2n}'
+    note: 'Rozszerzamy przez dodatnie wyrażenie sprzężone – wartość się nie zmienia.'
+    op: 'W liczniku stosujemy wzór $(A - B)(A + B) = A^2 - B^2$'
+    why: 'Kwadrat pierwiastka to liczba spod pierwiastka, a kwadrat iloczynu to iloczyn kwadratów: $(2n)^2 = 4n^2$. Składniki $4n^2$ się zredukują.'
+  - eq: '\lim_{n \to \infty} \frac{(4n^2 + 12n + 5) - 4n^2}{\sqrt{4n^2 + 12n + 5} + 2n} = \lim_{n \to \infty} \frac{12n + 5}{\sqrt{4n^2 + 12n + 5} + 2n}'
+    op: 'Pod pierwiastkiem wyłączamy $n^2$'
+    why: 'Powstał symbol $\left[\frac{\infty}{\infty}\right]$, więc wyłączamy najwyższą potęgę – $n$. Pod pierwiastkiem odpowiada jej $n^2$.'
+  - eq: '\lim_{n \to \infty} \frac{12n + 5}{\sqrt{n^2\left(4 + \frac{12}{n} + \frac{5}{n^2}\right)} + 2n}'
+    op: 'Wyłączamy $n$ w liczniku, a w mianowniku wyciągamy $\sqrt{n^2} = n$ przed całość'
+    why: '$\sqrt{n^2} = n$, bo $n > 0$. Pod pierwiastkiem zostaje $4 + \frac{12}{n} + \frac{5}{n^2}$, więc mianownik to $n\left(\sqrt{4 + \frac{12}{n} + \frac{5}{n^2}} + 2\right)$.'
+  - eq: '\lim_{n \to \infty} \frac{n\left(12 + \frac{5}{n}\right)}{n\left(\sqrt{4 + \frac{12}{n} + \frac{5}{n^2}} + 2\right)}'
+    op: 'Skracamy $n$ (ponieważ $n \ge 1$)'
+  - eq: '\lim_{n \to \infty} \frac{12 + \frac{5}{n}}{\sqrt{4 + \frac{12}{n} + \frac{5}{n^2}} + 2}'
+    op: 'Przechodzimy do granicy, korzystając z arytmetyki granic'
+    why: 'Ułamki $\frac{5}{n}$, $\frac{12}{n}$ oraz $\frac{5}{n^2}$ dążą do zera, a $\sqrt{4} = 2$, więc mianownik dąży do $2 + 2 = 4 \neq 0$.'
+final: '\lim_{n \to \infty} c_n = \frac{12 + 0}{\sqrt{4 + 0 + 0} + 2} = \frac{12}{2 + 2} = 3'
+result: 'Szybka intuicyjna kontrola: pod pierwiastkiem stoi $4n^2 + 12n + 5$, co jest bardzo bliskie $(2n + 3)^2 = 4n^2 + 12n + 9$, więc różnica $(2n + 3) - 2n$ rzeczywiście dąży do $3$.'
 ```
 
 ## Sprawdź się

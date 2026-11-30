@@ -77,25 +77,23 @@ text: |
 Zobaczmy, jak błyskawicznie te reguły radzą sobie z funkcją zawierającą jednocześnie wielomian, ułamek, pierwiastek i potęgę o wykładniku niewymiernym.
 
 ```derivation
-title: 'Przykład 1: Pochodna kombinacji funkcji potęgowych o różnych wykładnikach rzeczywistych'
-intro: 'Obliczymy pochodną funkcji $f(x) = 4x^3 - \frac{6}{x^2} + 8\sqrt[4]{x^3} + x^{\sqrt{2}} - 9$ dla $x > 0$.'
+title: 'Przykład 1: Pochodna sumy potęg o różnych wykładnikach'
+task: '\left(4x^3 - \frac{6}{x^2} + 8\sqrt[4]{x^3} + x^{\sqrt{2}} - 9\right)'''
+idea: 'Wzór $(x^\alpha)'' = \alpha x^{\alpha - 1}$ działa dla każdego wykładnika rzeczywistego – wystarczy najpierw zapisać ułamek i pierwiastek jako potęgi $x$. Pochodna sumy to suma pochodnych (tempa zmian się dodają), a stały czynnik zostaje przed pochodną. Rozważamy $x > 0$, żeby wszystkie potęgi miały sens.'
 steps:
-  - label: Krok 1 – Zamiana wszystkich składników na potęgi zmiennej x
-    text: 'Zanim zaczniemy różniczkować, przekształcamy ułamek $\frac{6}{x^2}$ i pierwiastek $8\sqrt[4]{x^3}$ na zapis potęgowy $c \cdot x^\alpha$.'
-    eq: 'f(x) = 4x^3 - 6x^{-2} + 8x^{\frac{3}{4}} + x^{\sqrt{2}} - 9'
-    op: 'Stosujemy reguły pochodnej sumy, różnicy, stałej i iloczynu przez stałą'
-    why: 'Każdy z pięciu składników jest różniczkowalny dla $x > 0$, więc możemy policzyć pochodną każdego składnika z osobna.'
-  - label: Krok 2 – Zastosowanie wzoru potęgowego do każdego składnika
-    eq: 'f''(x) = 4 \cdot 3x^{3 - 1} - 6 \cdot (-2)x^{-2 - 1} + 8 \cdot \frac{3}{4}x^{\frac{3}{4} - 1} + \sqrt{2} \cdot x^{\sqrt{2} - 1} - 0'
-    op: 'Wykonujemy mnożenie współczynników oraz odejmowanie jedynki w wykładnikach'
-    why: 'Zwróć szczególną uwagę na dwa miejsca: $-6 \cdot (-2) = +12$ oraz nowy wykładnik $-2 - 1 = -3$ (a nie $-1$!).'
+  - eq: 'f(x) = 4x^3 - \frac{6}{x^2} + 8\sqrt[4]{x^3} + x^{\sqrt{2}} - 9'
+    op: 'Zamieniamy ułamek i pierwiastek na potęgi $x$'
+    why: 'Dzielenie przez $x^2$ to mnożenie przez $x^{-2}$ – ujemny wykładnik oznacza odwrotność. Pierwiastek czwartego stopnia z $x^3$ to potęga o wykładniku ułamkowym: $\sqrt[n]{x^m} = x^{\frac{m}{n}}$.'
+  - eq: 'f(x) = 4x^3 - 6x^{-2} + 8x^{\frac{3}{4}} + x^{\sqrt{2}} - 9'
+    op: 'Różniczkujemy wyraz po wyrazie: $(x^\alpha)'' = \alpha x^{\alpha - 1}$, $(c)'' = 0$'
+    why: 'Pochodna sumy i różnicy to suma i różnica pochodnych, a stały czynnik (np. $4$ w $4x^3$) zostaje przed pochodną – wykres rozciągnięty $4$ razy w pionie ma $4$ razy bardziej strome styczne. Stała $-9$ się nie zmienia, więc jej pochodna to $0$.'
+  - eq: 'f''(x) = 4 \cdot 3x^{3 - 1} - 6 \cdot (-2)x^{-2 - 1} + 8 \cdot \frac{3}{4}x^{\frac{3}{4} - 1} + \sqrt{2} \cdot x^{\sqrt{2} - 1} - 0'
+    op: 'Mnożymy współczynniki i odejmujemy jedynki w wykładnikach'
+    why: 'Uwaga na dwa miejsca: $-6 \cdot (-2) = +12$ oraz $-2 - 1 = -3$, a nie $-1$ – od wykładnika ujemnego odejmujemy, więc oddalamy się od zera. Dalej $8 \cdot \frac{3}{4} = 6$ i $\frac{3}{4} - 1 = -\frac{1}{4}$.'
   - eq: 'f''(x) = 12x^2 + 12x^{-3} + 6x^{-\frac{1}{4}} + \sqrt{2}\, x^{\sqrt{2} - 1}'
-    op: 'Zapisujemy potęgi o wykładnikach ujemnych i ułamkowych z powrotem jako ułamki i pierwiastki'
-    why: 'Postać bez ujemnych wykładników ułatwia późniejsze podstawianie konkretnych argumentów i badanie znaku pochodnej.'
-  - label: Krok 3 – Uporządkowana postać pochodnej
-    eq: 'f''(x) = 12x^2 + \frac{12}{x^3} + \frac{6}{\sqrt[4]{x}} + \sqrt{2}\, x^{\sqrt{2} - 1}'
-    note: 'Wykładnik $\sqrt{2} - 1$ jest dodatni ($\approx 0{,}414$), dlatego wyraz $\sqrt{2}\, x^{\sqrt{2} - 1}$ pozostawiamy w tej najprostszej, dokładnej postaci.'
-result: 'Pochodną funkcji $f$ dla $x > 0$ jest $f''(x) = 12x^2 + \frac{12}{x^3} + \frac{6}{\sqrt[4]{x}} + \sqrt{2}\, x^{\sqrt{2} - 1}$.'
+    op: 'Zapisujemy ujemne potęgi z powrotem jako ułamki i pierwiastki'
+    why: '$x^{-3} = \frac{1}{x^3}$ oraz $x^{-\frac{1}{4}} = \frac{1}{\sqrt[4]{x}}$. Postać bez ujemnych wykładników łatwiej podstawiać i łatwiej z niej odczytać znak pochodnej. Wykładnik $\sqrt{2} - 1 \approx 0{,}414$ jest dodatni, więc ostatni wyraz zostawiamy bez zmian.'
+final: 'f''(x) = 12x^2 + \frac{12}{x^3} + \frac{6}{\sqrt[4]{x}} + \sqrt{2}\, x^{\sqrt{2} - 1}'
 ```
 
 ## Pochodna iloczynu i pochodna ilorazu
@@ -214,49 +212,45 @@ tabs:
 Przećwiczmy obie reguły w przejrzystych wyprowadzeniach.
 
 ```derivation
-title: 'Przykład 2: Zastosowanie wzoru na pochodną iloczynu'
-intro: 'Obliczymy pochodną funkcji $f(x) = (x^2 + 3x)\sqrt{x}$ dla $x > 0$, korzystając z twierdzenia o pochodnej iloczynu.'
+title: 'Przykład 2: Pochodna iloczynu'
+task: '\big((x^2 + 3x)\sqrt{x}\big)'''
+idea: 'Pochodna iloczynu: $(u \cdot v)'' = u'' \cdot v + u \cdot v''$. Tak rośnie pole prostokąta o rosnących bokach – przybywa dwóch pasków: jeden bok rośnie przy drugim stałym i na odwrót. Rozważamy $x > 0$.'
 steps:
-  - label: Krok 1 – Oznaczenie obu czynników i obliczenie ich pochodnych
-    text: 'Oznaczamy pierwszy czynnik jako $u(x) = x^2 + 3x$, a drugi jako $v(x) = \sqrt{x} = x^{\frac{1}{2}}$. Wyznaczamy osobno ich pochodne.'
+  - text: 'Oznaczamy czynniki: $u(x) = x^2 + 3x$ oraz $v(x) = \sqrt{x} = x^{\frac{1}{2}}$. Ich pochodne liczymy osobno:'
     eq: 'u''(x) = 2x + 3, \qquad v''(x) = \frac{1}{2\sqrt{x}}'
-    op: 'Podstawiamy $u(x)$, $u''(x)$, $v(x)$ oraz $v''(x)$ do wzoru $(u \cdot v)'' = u'' \cdot v + u \cdot v''$'
-    why: 'Osobne wypisanie pochodnych obu czynników zapobiega pominięciu jednego ze składników sumy.'
-  - label: Krok 2 – Zastosowanie reguły iloczynu
-    eq: 'f''(x) = (2x + 3)\sqrt{x} + (x^2 + 3x) \cdot \frac{1}{2\sqrt{x}}'
+    op: 'Podstawiamy do wzoru na pochodną iloczynu'
+    why: 'Osobne wypisanie obu pochodnych chroni przed zgubieniem jednego z dwóch „pasków”, czyli składników sumy.'
+  - eq: 'f''(x) = (2x + 3)\sqrt{x} + (x^2 + 3x) \cdot \frac{1}{2\sqrt{x}}'
     op: 'Sprowadzamy oba składniki do wspólnego mianownika $2\sqrt{x}$'
-    why: 'Mnożenie pierwszego składnika przez $\frac{2\sqrt{x}}{2\sqrt{x}}$ usuwa pierwiastek z licznika (bo $\sqrt{x} \cdot \sqrt{x} = x$) i pozwala połączyć wyrazy podobne.'
-  - label: Krok 3 – Sprowadzenie do wspólnego mianownika i redukcja
-    eq: 'f''(x) = \frac{2x(2x + 3) + (x^2 + 3x)}{2\sqrt{x}}'
-    op: 'Wymnażamy nawias $2x(2x + 3) = 4x^2 + 6x$ w liczniku'
-    why: 'Usunięcie nawiasów pozwala połączyć wyrazy podobne z $x^2$ i z $x$.'
+    why: 'Pierwszy składnik mnożymy przez $\frac{2\sqrt{x}}{2\sqrt{x}} = 1$, co nie zmienia jego wartości. W liczniku $\sqrt{x} \cdot 2\sqrt{x} = 2x$, bo pierwiastek razy pierwiastek daje liczbę spod pierwiastka.'
+  - eq: 'f''(x) = \frac{2x(2x + 3) + (x^2 + 3x)}{2\sqrt{x}}'
+    op: 'Wymnażamy nawias $2x(2x + 3)$'
+    why: 'Rozdzielność mnożenia: $2x$ mnożymy przez każdy składnik nawiasu – $2x \cdot 2x = 4x^2$ oraz $2x \cdot 3 = 6x$.'
   - eq: 'f''(x) = \frac{4x^2 + 6x + x^2 + 3x}{2\sqrt{x}}'
-    op: 'Redukujemy wyrazy podobne w liczniku ($4x^2 + x^2 = 5x^2$ oraz $6x + 3x = 9x$)'
-    why: 'Otrzymujemy najzwięźlejszą postać jednego ułamka, z której od razu widać miejsca zerowe i znak pochodnej.'
-  - eq: 'f''(x) = \frac{5x^2 + 9x}{2\sqrt{x}}'
-    note: 'Szybka weryfikacja inną metodą: wymnażając na starcie $(x^2 + 3x)x^{\frac{1}{2}} = x^{\frac{5}{2}} + 3x^{\frac{3}{2}}$, dostajemy pochodną $\frac{5}{2}x^{\frac{3}{2}} + \frac{9}{2}x^{\frac{1}{2}} = \frac{5x^2 + 9x}{2\sqrt{x}}$ – identyczny wynik!'
-result: 'Pochodna funkcji $f(x) = (x^2 + 3x)\sqrt{x}$ dla $x > 0$ wynosi $f''(x) = \frac{5x^2 + 9x}{2\sqrt{x}}$.'
+    op: 'Redukujemy wyrazy podobne: $4x^2 + x^2 = 5x^2$ oraz $6x + 3x = 9x$'
+final: 'f''(x) = \frac{5x^2 + 9x}{2\sqrt{x}}'
+result: 'Szybka weryfikacja inną metodą: wymnażając na starcie $(x^2 + 3x)x^{\frac{1}{2}} = x^{\frac{5}{2}} + 3x^{\frac{3}{2}}$, dostajemy pochodną $\frac{5}{2}x^{\frac{3}{2}} + \frac{9}{2}x^{\frac{1}{2}} = \frac{5x^2 + 9x}{2\sqrt{x}}$ – identyczny wynik!'
 ```
 
 ```derivation
-title: 'Przykład 3: Zastosowanie wzoru na pochodną ilorazu'
-intro: 'Obliczymy pochodną funkcji wymiernej $g(x) = \frac{2x - 5}{x^2 + 1}$ dla $x \in \mathbb{R}$.'
+title: 'Przykład 3: Pochodna ilorazu'
+task: '\left(\frac{2x - 5}{x^2 + 1}\right)'''
+idea: 'Pochodna ilorazu: $\left(\frac{u}{v}\right)'' = \frac{u'' \cdot v - u \cdot v''}{v^2}$. W liczniku stoi minus, więc kolejność składników ma znaczenie. Mianownik $x^2 + 1 \ge 1$ nigdy się nie zeruje, więc wzór działa dla każdego $x \in \mathbb{R}$.'
 steps:
-  - label: Krok 1 – Sprawdzenie dziedziny oraz wyznaczenie pochodnych licznika i mianownika
-    text: 'Dla każdego $x \in \mathbb{R}$ mianownik $v(x) = x^2 + 1$ jest co najmniej równy $1$, więc nigdy się nie zeruje. Oznaczamy licznik $u(x) = 2x - 5$ oraz mianownik $v(x) = x^2 + 1$.'
+  - text: 'Licznik $u(x) = 2x - 5$, mianownik $v(x) = x^2 + 1$:'
     eq: 'u''(x) = 2, \qquad v''(x) = 2x'
-    op: 'Podstawiamy wyrażenia do wzoru na pochodną ilorazu $\left(\frac{u}{v}\right)'' = \frac{u'' \cdot v - u \cdot v''}{v^2}$'
-    why: 'Zachowujemy ścisłą kolejność: najpierw pochodna licznika razy mianownik, potem minus i licznik razy pochodna mianownika.'
-  - label: Krok 2 – Podstawienie do wzoru na pochodną ilorazu
-    eq: 'g''(x) = \frac{2(x^2 + 1) - (2x - 5) \cdot 2x}{(x^2 + 1)^2}'
-    op: 'Wymnażamy wyrażenia w liczniku, pozostawiając drugi iloczyn w nawiasie przed zmianą znaków'
-    why: 'Znak minus stoi przed całym iloczynem $(2x - 5) \cdot 2x = 4x^2 - 10x$, więc brak nawiasu spowodowałby błąd znaku przy wyrazie $10x$.'
-  - label: Krok 3 – Uproszczenie licznika
-    eq: 'g''(x) = \frac{2x^2 + 2 - (4x^2 - 10x)}{(x^2 + 1)^2}'
-    op: 'Opuszczamy nawias ze zmianą znaków i redukujemy wyrazy podobne; mianownik zostawiamy w postaci kwadratu $(x^2 + 1)^2$'
-    why: 'Nie opłaca się rozwijać mianownika $(x^2 + 1)^2$, ponieważ w postaci kwadratu od razu widać, że mianownik jest stale dodatni.'
-  - eq: 'g''(x) = \frac{-2x^2 + 10x + 2}{(x^2 + 1)^2}'
-result: 'Pochodną funkcji $g$ dla każdego $x \in \mathbb{R}$ jest funkcja $g''(x) = \frac{-2x^2 + 10x + 2}{(x^2 + 1)^2}$.'
+    op: 'Podstawiamy do wzoru na pochodną ilorazu'
+    why: 'Najpierw pochodna licznika razy mianownik, potem minus i licznik razy pochodna mianownika. Zamiana kolejności zmieniłaby znak całego wyniku.'
+  - eq: 'g''(x) = \frac{2(x^2 + 1) - (2x - 5) \cdot 2x}{(x^2 + 1)^2}'
+    op: 'Wymnażamy, drugi iloczyn zostawiając w nawiasie'
+    why: 'Minus stoi przed **całym** iloczynem $(2x - 5) \cdot 2x = 4x^2 - 10x$. Bez nawiasu zmienilibyśmy znak tylko przy $4x^2$ i pomylili znak przy $10x$.'
+  - eq: 'g''(x) = \frac{2x^2 + 2 - (4x^2 - 10x)}{(x^2 + 1)^2}'
+    op: 'Opuszczamy nawias ze zmianą znaków'
+    why: 'Minus przed nawiasem to mnożenie przez $-1$: zmienia znak każdego składnika w środku, więc $-(4x^2 - 10x) = -4x^2 + 10x$.'
+  - eq: 'g''(x) = \frac{2x^2 + 2 - 4x^2 + 10x}{(x^2 + 1)^2}'
+    op: 'Redukujemy wyrazy podobne; mianownik zostawiamy w postaci kwadratu'
+    why: 'Rozwijanie $(x^2 + 1)^2$ nic nie daje – w postaci kwadratu od razu widać, że mianownik jest stale dodatni, więc o znaku pochodnej decyduje tylko licznik.'
+final: 'g''(x) = \frac{-2x^2 + 10x + 2}{(x^2 + 1)^2}'
 ```
 
 ## Pochodna funkcji złożonej (reguła łańcuchowa)
@@ -351,24 +345,25 @@ text: |
 Prześledźmy dokładnie regułę łańcuchową na funkcji z pierwiastkiem z trójmianu kwadratowego.
 
 ```derivation
-title: 'Przykład 4: Pochodna funkcji złożonej z pierwiastkiem kwadratowym'
-intro: 'Obliczymy pochodną funkcji $h(x) = \sqrt{x^2 - 4x + 9}$ dla $x \in \mathbb{R}$.'
+title: 'Przykład 4: Reguła łańcuchowa z pierwiastkiem'
+task: '\left(\sqrt{x^2 - 4x + 9}\right)'''
+idea: 'Reguła łańcuchowa: $h(x) = f(g(x))$ ma dwie warstwy – pierwiastek (funkcja zewnętrzna) z trójmianu (funkcja wewnętrzna). **Zmiany się mnożą**: gdy $x$ drgnie, wnętrze zmienia się w tempie $g''(x)$, a pierwiastek reaguje na zmianę wnętrza w tempie $f''(g(x))$ – razem $f''(g(x)) \cdot g''(x)$.'
 steps:
-  - label: Krok 1 – Sprawdzenie dziedziny oraz rozbicie na funkcję zewnętrzną i wewnętrzną
-    text: 'Wyrażenie podpierwiastkowe zapisujemy jako $x^2 - 4x + 9 = (x - 2)^2 + 5 \ge 5 > 0$, więc jest ściśle dodatnie dla każdego $x \in \mathbb{R}$. Rozpoznajemy dwie warstwy funkcji $h(x) = f(g(x))$:'
+  - text: 'Wnętrze jest zawsze dodatnie: $x^2 - 4x + 9 = (x - 2)^2 + 5 \ge 5 > 0$, więc pierwiastek i jego pochodna istnieją dla każdego $x \in \mathbb{R}$. Rozpoznajemy warstwy:'
     eq: 'f(u) = \sqrt{u} = u^{\frac{1}{2}}, \qquad g(x) = x^2 - 4x + 9'
-    op: 'Wyznaczamy pochodną funkcji zewnętrznej $f''(u) = \frac{1}{2\sqrt{u}}$ oraz pochodną funkcji wewnętrznej $g''(x)$'
-    why: 'W regule łańcuchowej musimy najpierw zróżniczkować zewnętrzny pierwiastek bez ruszania jego wnętrza, a potem pomnożyć przez pochodną tego wnętrza.'
-  - label: Krok 2 – Zastosowanie reguły łańcuchowej
-    eq: 'h''(x) = \frac{1}{2\sqrt{x^2 - 4x + 9}} \cdot (x^2 - 4x + 9)'''
-    op: 'Obliczamy pochodną wielomianu wewnętrznego $(x^2 - 4x + 9)'' = 2x - 4$'
-    why: 'Wyrażenie $2x - 4$ jest czynnikiem wynikającym z szybkości zmian wnętrza pierwiastka.'
+    op: 'Różniczkujemy pierwiastek, nie ruszając wnętrza, i mnożymy przez pochodną wnętrza'
+    why: 'Pochodną zewnętrzną $f''(u) = \frac{1}{2\sqrt{u}}$ liczymy w punkcie $u = g(x)$ – w miejsce $u$ wstawiamy cały trójmian. Tempo zmian wnętrza dochodzi jako osobny czynnik.'
+  - eq: 'h''(x) = \frac{1}{2\sqrt{x^2 - 4x + 9}} \cdot (x^2 - 4x + 9)'''
+    op: 'Liczymy pochodną wnętrza: $(x^2 - 4x + 9)'' = 2x - 4$'
+    why: 'Wzór potęgowy wyraz po wyrazie: pochodna $x^2$ to $2x$, pochodna $-4x$ to $-4$, a pochodna stałej $9$ to $0$.'
   - eq: 'h''(x) = \frac{2x - 4}{2\sqrt{x^2 - 4x + 9}}'
-    op: 'Wyłączamy liczbę $2$ przed nawias w liczniku i skracamy z dwójką w mianowniku'
-    why: 'Skrócenie wspólnego czynnika $2$ daje najczystszą postać pochodnej (widać z niej na przykład, że $h''(2) = 0$!).'
-  - label: Krok 3 – Uproszczenie końcowe
-    eq: 'h''(x) = \frac{x - 2}{\sqrt{x^2 - 4x + 9}}'
-result: 'Pochodną funkcji $h(x) = \sqrt{x^2 - 4x + 9}$ dla każdego $x \in \mathbb{R}$ jest funkcja $h''(x) = \frac{x - 2}{\sqrt{x^2 - 4x + 9}}$.'
+    op: 'Wyłączamy $2$ przed nawias w liczniku'
+    why: 'Rozdzielność mnożenia czytana od końca: $2x - 4 = 2(x - 2)$.'
+  - eq: 'h''(x) = \frac{2(x - 2)}{2\sqrt{x^2 - 4x + 9}}'
+    op: 'Skracamy wspólny czynnik $2$'
+    why: 'Skracanie to dzielenie licznika i mianownika przez tę samą liczbę – wartość ułamka się nie zmienia.'
+final: 'h''(x) = \frac{x - 2}{\sqrt{x^2 - 4x + 9}}'
+result: 'Z uproszczonej postaci od razu widać na przykład, że $h''(2) = 0$ – licznik zeruje się dla $x = 2$, a mianownik jest zawsze dodatni.'
 ```
 
 Zanim przejdziesz do samodzielnych zadań, poćwicz „zmysł struktury” – czyli umiejętność rozpoznania na pierwszy rzut oka, którą regułę różniczkowania wybrać dla danego wzoru.
@@ -388,72 +383,73 @@ pairs:
 title: 'Zadanie 1: Pochodna sumy z ułamkiem i pierwiastkiem sześciennym'
 prompt: 'Oblicz pochodną funkcji $f(x) = 2x^4 - \frac{3}{x} + 6\sqrt[3]{x^2} + 5$ dla $x > 0$.'
 hint: 'Zamień najpierw $\frac{3}{x}$ na $3x^{-1}$ oraz $\sqrt[3]{x^2}$ na $x^{\frac{2}{3}}$, a potem zastosuj wzór na pochodną funkcji potęgowej do każdego składnika.'
+idea: 'Najpierw wszystkie składniki zapisujemy jako potęgi $x$ – ułamek to ujemny wykładnik, pierwiastek to wykładnik ułamkowy – a potem różniczkujemy wyraz po wyrazie wzorem $(x^\alpha)'' = \alpha x^{\alpha - 1}$. Pochodna sumy to suma pochodnych, a pochodna stałej to $0$.'
 steps:
-  - label: Krok 1 – Zapis potęgowy wszystkich składników
-    text: 'Dla $x > 0$ zapisujemy każdy człon funkcji $f$ w postaci $c \cdot x^\alpha$.'
-    eq: 'f(x) = 2x^4 - 3x^{-1} + 6x^{\frac{2}{3}} + 5'
-    op: 'Różniczkujemy wyraz po wyrazie, korzystając ze wzoru $(x^\alpha)'' = \alpha x^{\alpha - 1}$ oraz $(5)'' = 0$'
-    why: 'Pochodna sumy i różnicy jest równa sumie i różnicy pochodnych poszczególnych składników.'
-  - label: Krok 2 – Obliczenie pochodnej każdego składnika
-    eq: 'f''(x) = 2 \cdot 4x^{4 - 1} - 3 \cdot (-1)x^{-1 - 1} + 6 \cdot \frac{2}{3}x^{\frac{2}{3} - 1} + 0'
-    op: 'Upraszczamy współczynniki oraz wykładniki (pamiętając, że $\frac{2}{3} - 1 = -\frac{1}{3}$)'
-    why: 'Uważamy na znak przy drugim składniku: minus razy minus daje plus ($+3x^{-2}$).'
+  - eq: 'f(x) = 2x^4 - \frac{3}{x} + 6\sqrt[3]{x^2} + 5'
+    op: 'Zapisujemy składniki jako potęgi $x$'
+    why: '$\frac{3}{x} = 3x^{-1}$, bo ujemny wykładnik oznacza odwrotność, a $\sqrt[3]{x^2} = x^{\frac{2}{3}}$, bo $\sqrt[n]{x^m} = x^{\frac{m}{n}}$.'
+  - eq: 'f(x) = 2x^4 - 3x^{-1} + 6x^{\frac{2}{3}} + 5'
+    op: 'Różniczkujemy wyraz po wyrazie'
+    why: 'Pochodna sumy i różnicy to suma i różnica pochodnych, stały czynnik zostaje przed pochodną, a stała $5$ się nie zmienia – jej pochodna to $0$.'
+  - eq: 'f''(x) = 2 \cdot 4x^{4 - 1} - 3 \cdot (-1)x^{-1 - 1} + 6 \cdot \frac{2}{3}x^{\frac{2}{3} - 1} + 0'
+    op: 'Upraszczamy współczynniki i wykładniki'
+    why: 'Minus razy minus daje plus: $-3 \cdot (-1) = +3$. Wykładniki: $-1 - 1 = -2$ oraz $\frac{2}{3} - 1 = -\frac{1}{3}$.'
   - eq: 'f''(x) = 8x^3 + 3x^{-2} + 4x^{-\frac{1}{3}}'
-    op: 'Wracamy od potęg o wykładnikach ujemnych do zapisu ułamkowego i pierwiastkowego'
-    why: 'Zapis $x^{-2} = \frac{1}{x^2}$ oraz $x^{-\frac{1}{3}} = \frac{1}{\sqrt[3]{x}}$ jest bardziej czytelny i gotowy do podstawiania liczb.'
-  - label: Krok 3 – Końcowa postać pochodnej
-    eq: 'f''(x) = 8x^3 + \frac{3}{x^2} + \frac{4}{\sqrt[3]{x}}'
-result: 'Pochodną funkcji $f$ dla $x > 0$ jest $f''(x) = 8x^3 + \frac{3}{x^2} + \frac{4}{\sqrt[3]{x}}$.'
+    op: 'Wracamy do ułamków i pierwiastków'
+    why: '$x^{-2} = \frac{1}{x^2}$ oraz $x^{-\frac{1}{3}} = \frac{1}{\sqrt[3]{x}}$ – ta postać jest czytelniejsza i gotowa do podstawiania liczb.'
+final: 'f''(x) = 8x^3 + \frac{3}{x^2} + \frac{4}{\sqrt[3]{x}}'
 ```
 
 ```reveal
 title: 'Zadanie 2: Pochodna ilorazu i jej wartość w punkcie'
 prompt: 'Wyznacz pochodną funkcji $g(x) = \frac{x^2 + 3}{x - 2}$ dla $x \neq 2$, a następnie oblicz wartość $g''(3)$.'
 hint: 'Zastosuj wzór na pochodną ilorazu dla $u(x) = x^2 + 3$ oraz $v(x) = x - 2$. Pamiętaj o nawiasie wokół $(x^2 + 3)$ po znaku minus w liczniku!'
-steps:
-  - label: Krok 1 – Pochodne licznika i mianownika
-    text: 'Dla $x \neq 2$ mianownik $v(x) = x - 2$ jest niezerowy. Wyznaczamy osobno pochodne licznika $u(x) = x^2 + 3$ oraz mianownika $v(x) = x - 2$.'
-    eq: 'u''(x) = 2x, \qquad v''(x) = 1'
-    op: 'Podstawiamy $u$, $u''$, $v$ oraz $v''$ do wzoru $\left(\frac{u}{v}\right)'' = \frac{u'' \cdot v - u \cdot v''}{v^2}$'
-    why: 'Wzór na pochodną ilorazu daje bezpośrednio wzór na pochodną funkcji wymiernej dla każdego $x \neq 2$.'
-  - label: Krok 2 – Podstawienie i uproszczenie licznika
-    eq: 'g''(x) = \frac{2x(x - 2) - (x^2 + 3) \cdot 1}{(x - 2)^2}'
-    op: 'Wymnażamy $2x(x - 2) = 2x^2 - 4x$ i opuszczamy nawias przed $(x^2 + 3)$ ze zmianą obu znaków'
-    why: 'Osobne rozpisanie licznika bez nawiasów chroni przed błędem znaku przy wyrazie $3$.'
-  - eq: 'g''(x) = \frac{2x^2 - 4x - x^2 - 3}{(x - 2)^2}'
-    op: 'Redukujemy wyrazy podobne w liczniku ($2x^2 - x^2 = x^2$)'
-    why: 'Uproszczenie licznika do trójmianu kwadratowego znacznie ułatwia obliczenie wartości pochodnej w punkcie $x = 3$.'
-  - eq: 'g''(x) = \frac{x^2 - 4x - 3}{(x - 2)^2}'
-    op: 'Podstawiamy $x = 3$ do otrzymanego wzoru na $g''(x)$'
-    why: 'Liczba $3$ należy do dziedziny funkcji $g$ ($3 \neq 2$), więc wystarczy wstawić $x = 3$ do wzoru pochodnej.'
-  - label: Krok 3 – Obliczenie wartości pochodnej w punkcie 3
-    eq: 'g''(3) = \frac{3^2 - 4 \cdot 3 - 3}{(3 - 2)^2}'
-    op: 'Obliczamy wartość licznika ($9 - 12 - 3 = -6$) oraz mianownika ($1^2 = 1$)'
-    why: 'Otrzymujemy dokładną wartość pochodnej funkcji $g$ w punkcie $x = 3$.'
-  - eq: 'g''(3) = \frac{-6}{1} = -6'
-result: 'Pochodna wynosi $g''(x) = \frac{x^2 - 4x - 3}{(x - 2)^2}$ dla $x \neq 2$, a jej wartość w punkcie $x = 3$ wynosi $g''(3) = -6$.'
+parts:
+  - label: 'a)'
+    task: 'g''(x)'
+    idea: 'Pochodna ilorazu $\left(\frac{u}{v}\right)'' = \frac{u'' \cdot v - u \cdot v''}{v^2}$ dla $x \neq 2$, gdzie mianownik się nie zeruje. Kolejność w liczniku jest ważna – stoi tam minus.'
+    steps:
+      - text: 'Licznik $u(x) = x^2 + 3$, mianownik $v(x) = x - 2$:'
+        eq: 'u''(x) = 2x, \qquad v''(x) = 1'
+        op: 'Podstawiamy do wzoru na pochodną ilorazu'
+      - eq: 'g''(x) = \frac{2x(x - 2) - (x^2 + 3) \cdot 1}{(x - 2)^2}'
+        op: 'Wymnażamy $2x(x - 2) = 2x^2 - 4x$'
+        why: 'Rozdzielność mnożenia: $2x$ mnożymy przez każdy składnik nawiasu.'
+      - eq: 'g''(x) = \frac{2x^2 - 4x - (x^2 + 3)}{(x - 2)^2}'
+        op: 'Opuszczamy nawias ze zmianą obu znaków'
+        why: 'Minus przed nawiasem zmienia znak każdego składnika w środku: $-(x^2 + 3) = -x^2 - 3$. Bez nawiasu łatwo zgubić minus przy $3$.'
+      - eq: 'g''(x) = \frac{2x^2 - 4x - x^2 - 3}{(x - 2)^2}'
+        op: 'Redukujemy wyrazy podobne: $2x^2 - x^2 = x^2$'
+    final: 'g''(x) = \frac{x^2 - 4x - 3}{(x - 2)^2}'
+  - label: 'b)'
+    task: 'g''(3)'
+    idea: 'Liczba $3$ należy do dziedziny ($3 \neq 2$), więc wystarczy wstawić $x = 3$ do wzoru pochodnej z a).'
+    steps:
+      - eq: 'g''(3) = \frac{3^2 - 4 \cdot 3 - 3}{(3 - 2)^2}'
+        op: 'Liczymy licznik $9 - 12 - 3 = -6$ i mianownik $1^2 = 1$'
+    final: 'g''(3) = \frac{-6}{1} = -6'
 ```
 
 ```reveal
 title: 'Zadanie 3: Sprytne użycie reguły łańcuchowej dla ułamka z potęgą w mianowniku'
 prompt: 'Oblicz pochodną funkcji $h(x) = \frac{1}{(2x^2 + 1)^3}$ dla $x \in \mathbb{R}$.'
 hint: 'Zamiast rozpisywać wzór na pochodną ilorazu, zapisz funkcję jako potęgę o ujemnym wykładniku: $h(x) = (2x^2 + 1)^{-3}$, i zastosuj regułę łańcuchową!'
+idea: 'Zamiast wzoru na iloraz zapisujemy ułamek jako potęgę o ujemnym wykładniku i stosujemy regułę łańcuchową $\big((g(x))^\alpha\big)'' = \alpha (g(x))^{\alpha - 1} \cdot g''(x)$: pochodna zewnętrznej potęgi (z nietkniętym wnętrzem) razy tempo zmian wnętrza. Wnętrze $2x^2 + 1 \ge 1$ nigdy się nie zeruje, więc funkcja jest określona dla każdego $x$.'
 steps:
-  - label: Krok 1 – Zapisanie funkcji jako potęgi funkcji wewnętrznej
-    text: 'Wyrażenie $2x^2 + 1$ jest zawsze dodatnie (co najmniej $1$), więc funkcja $h$ jest określona dla wszystkich $x \in \mathbb{R}$. Zamieniamy ułamek na ujemną potęgę.'
-    eq: 'h(x) = (2x^2 + 1)^{-3}'
-    op: 'Rozpoznajemy funkcję zewnętrzną $f(u) = u^{-3}$ i wewnętrzną $g(x) = 2x^2 + 1$, a następnie stosujemy regułę łańcuchową'
-    why: 'Zapis $(2x^2 + 1)^{-3}$ pozwala uniknąć wzoru na iloraz i od razu skorzystać ze wzoru $\big((g(x))^\alpha\big)'' = \alpha (g(x))^{\alpha - 1} \cdot g''(x)$.'
-  - label: Krok 2 – Zastosowanie reguły łańcuchowej
-    eq: 'h''(x) = -3(2x^2 + 1)^{-3 - 1} \cdot (2x^2 + 1)'''
-    op: 'Obliczamy nowy wykładnik $-3 - 1 = -4$ oraz pochodną wnętrza $(2x^2 + 1)'' = 4x$'
-    why: 'Pamiętaj, że przy odejmowaniu jedynki od liczby ujemnej $-3$ otrzymujemy $-4$, a nie $-2$.'
+  - eq: 'h(x) = \frac{1}{(2x^2 + 1)^3}'
+    op: 'Zapisujemy ułamek jako potęgę o ujemnym wykładniku'
+    why: '$\frac{1}{a^3} = a^{-3}$ – ujemny wykładnik oznacza odwrotność.'
+  - eq: 'h(x) = (2x^2 + 1)^{-3}'
+    op: 'Stosujemy regułę łańcuchową: zewnętrzna $u^{-3}$, wewnętrzna $2x^2 + 1$'
+    why: 'Zmiany się mnożą: potęga reaguje na zmianę wnętrza w tempie $-3u^{-4}$ (wzór potęgowy), a wnętrze zmienia się w tempie $(2x^2 + 1)''$.'
+  - eq: 'h''(x) = -3(2x^2 + 1)^{-3 - 1} \cdot (2x^2 + 1)'''
+    op: 'Liczymy nowy wykładnik i pochodną wnętrza'
+    why: '$-3 - 1 = -4$, a nie $-2$ – od liczby ujemnej odejmujemy, więc oddalamy się od zera. Pochodna wnętrza: $(2x^2 + 1)'' = 4x$.'
   - eq: 'h''(x) = -3(2x^2 + 1)^{-4} \cdot 4x'
-    op: 'Mnożymy czynniki $-3$ oraz $4x$ i wracamy do zapisu z dodatnią potęgą w mianowniku'
-    why: 'Otrzymujemy zwięzłą, czytelną postać ułamkową pochodnej.'
-  - label: Krok 3 – Końcowa postać pochodnej
-    eq: 'h''(x) = \frac{-12x}{(2x^2 + 1)^4}'
-result: 'Pochodną funkcji $h$ dla każdego $x \in \mathbb{R}$ jest $h''(x) = \frac{-12x}{(2x^2 + 1)^4}$.'
+    op: 'Mnożymy czynniki liczbowe: $-3 \cdot 4x = -12x$'
+  - eq: 'h''(x) = -12x(2x^2 + 1)^{-4}'
+    op: 'Ujemną potęgę zapisujemy z powrotem jako ułamek'
+final: 'h''(x) = \frac{-12x}{(2x^2 + 1)^4}'
 ```
 
 ## Sprawdź się

@@ -310,29 +310,26 @@ answer: 'Cząsteczka $\text{CH}_4$ jest **niepolarna** ($\Delta E = 0{,}3$ i sym
 ```
 
 ```reveal
-title: 'Zadanie 2: Sprawdź polarność chlorowodoru (HCl) i fluorowodoru (HF)'
+title: 'Zadanie 2: Polarność chlorowodoru i fluorowodoru'
 prompt: 'Korzystając z tabeli Paulinga ($\text{H} = 2{,}2$, $\text{Cl} = 3{,}2$, $\text{F} = 4{,}0$), oblicz $\Delta E$ dla wiązań $\text{H}-\text{Cl}$ i $\text{H}-\text{F}$. Które z tych dwóch wiązań jest silniej spolaryzowane? Gdzie w każdej cząsteczce znajduje się biegun ujemny $\delta^-$?'
 hint: 'Im większa różnica $\Delta E$, tym silniejsza polaryzacja wiązania; $\delta^-$ zawsze leży po stronie pierwiastka o wyższej elektroujemności.'
-steps:
-  - label: 'Krok 1 – Wzór na różnicę elektroujemności'
-    text: 'Odczytujemy elektroujemności w skali Paulinga: $E_{\text{H}} = 2{,}2$, $E_{\text{Cl}} = 3{,}2$ oraz $E_{\text{F}} = 4{,}0$.'
-    eq: '\Delta E = \lvert E_1 - E_2 \rvert'
-    op: 'Podstawiamy wartości dla wiązania $\text{H}-\text{Cl}$'
-    why: 'Wartość bezwzględna gwarantuje, że różnica elektroujemności jest zawsze nieujemna, niezależnie od kolejności zapisania atomów.'
-  - label: 'Krok 2 – Polaryzacja wiązania H–Cl'
-    eq: '\Delta E_{\text{H}-\text{Cl}} = \lvert 3{,}2 - 2{,}2 \rvert = 1{,}0'
-    note: 'Chlor ma wyższą elektroujemność niż wodór ($3{,}2 > 2{,}2$), więc biegun $\delta^-$ leży przy **chlorze**: $\text{H}^{\delta+}-\text{Cl}^{\delta-}$.'
-    op: 'Analogicznie obliczamy $\Delta E$ dla wiązania $\text{H}-\text{F}$'
-    why: 'Wyznaczenie obu różnic w tej samej skali Paulinga pozwala bezpośrednio porównać stopień przesunięcia wspólnej pary elektronowej.'
-  - label: 'Krok 3 – Polaryzacja wiązania H–F'
-    eq: '\Delta E_{\text{H}-\text{F}} = \lvert 4{,}0 - 2{,}2 \rvert = 1{,}8'
-    note: 'Fluor jest bardziej elektroujemny od wodoru ($4{,}0 > 2{,}2$), więc biegun $\delta^-$ leży przy **fluorze**: $\text{H}^{\delta+}-\text{F}^{\delta-}$.'
-    op: 'Porównujemy obliczone różnice elektroujemności'
-    why: 'Im większa wartość $\Delta E$, tym silniej wspólna para elektronowa przesuwa się ku atomowi bardziej elektroujemnemu.'
-  - label: 'Krok 4 – Porównanie obu wiązań'
-    eq: '\Delta E_{\text{H}-\text{F}} > \Delta E_{\text{H}-\text{Cl}}'
-    note: 'Ponieważ $1{,}8 > 1{,}0$, silniej spolaryzowane jest wiązanie $\text{H}-\text{F}$ (mimo $\Delta E = 1{,}8$, gazowy fluorowodór tworzy cząsteczki kowalencyjne bardzo silnie spolaryzowane).'
-result: 'Dla $\text{H}-\text{Cl}$ mamy $\Delta E = 1{,}0$ ($\delta^-$ przy chlorze), a dla $\text{H}-\text{F}$ mamy $\Delta E = 1{,}8$ ($\delta^-$ przy fluorze). Silniej spolaryzowane jest wiązanie **$\text{H}-\text{F}$**.'
+idea: 'Elektroujemność to „siła”, z jaką atom przyciąga wspólną parę elektronów. Odejmujemy elektroujemności obu atomów: im większa różnica $\Delta E$, tym mocniej para jest przesunięta do silniejszego atomu – i tam powstaje biegun $\delta^-$. Wartość bezwzględna (kreski $\lvert\ \rvert$) sprawia, że kolejność odejmowania nie ma znaczenia.'
+parts:
+  - label: 'a) wiązanie $\text{H}-\text{Cl}$'
+    task: '\Delta E_{\text{H}-\text{Cl}} = \lvert E_{\text{Cl}} - E_{\text{H}} \rvert'
+    steps:
+      - eq: '\Delta E_{\text{H}-\text{Cl}} = \lvert 3{,}2 - 2{,}2 \rvert = 1{,}0'
+        op: 'Szukamy atomu, który mocniej przyciąga parę'
+        why: 'Chlor ma większą elektroujemność ($3{,}2 > 2{,}2$), więc wspólna para elektronów przebywa częściej bliżej niego. Elektrony mają ładunek ujemny – przy chlorze robi się ich nadmiar ($\delta^-$), a przy wodorze, od którego się odsunęły, niedobór ($\delta^+$).'
+    final: '\Delta E_{\text{H}-\text{Cl}} = 1{,}0,\quad \text{H}^{\delta+}-\text{Cl}^{\delta-}'
+  - label: 'b) wiązanie $\text{H}-\text{F}$'
+    task: '\Delta E_{\text{H}-\text{F}} = \lvert E_{\text{F}} - E_{\text{H}} \rvert'
+    steps:
+      - eq: '\Delta E_{\text{H}-\text{F}} = \lvert 4{,}0 - 2{,}2 \rvert = 1{,}8'
+        op: 'Szukamy atomu, który mocniej przyciąga parę'
+        why: 'Fluor ma największą elektroujemność w całej skali Paulinga ($4{,}0 > 2{,}2$). Ściąga wspólną parę ku sobie jeszcze mocniej niż chlor – biegun $\delta^-$ leży przy fluorze.'
+    final: '\Delta E_{\text{H}-\text{F}} = 1{,}8,\quad \text{H}^{\delta+}-\text{F}^{\delta-}'
+result: 'Ponieważ $1{,}8 > 1{,}0$, silniej spolaryzowane jest wiązanie **$\text{H}-\text{F}$**: fluor odciąga wspólną parę od wodoru mocniej niż chlor. Choć $\Delta E = 1{,}8$ przekracza próg $1{,}7$, fluorowodór tworzy cząsteczki kowalencyjne (bardzo silnie spolaryzowane), a nie jony – próg to wskazówka, nie ostra granica.'
 ```
 
 ## Sprawdź się

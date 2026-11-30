@@ -204,29 +204,25 @@ Sprawdźmy najpierw na konkretnych liczbach, jak zachowuje się ciąg sum częś
 Te pięć prób ujawnia pełną zasadę: dla $a_1 \neq 0$ zbieżność szeregu rozstrzyga się przez zachowanie ciągu $(q^n)$ we wzorze na sumę częściową. Gdy $\lvert q \rvert < 1$, ciąg $(q^n)$ dąży do zera, co gwarantuje skończoną granicę sum częściowych. Natomiast dla $\lvert q \rvert \ge 1$ (i $a_1 \neq 0$) szereg jest zawsze rozbieżny: przy $q = 1$ sumy $S_n = n \cdot a_1$ dążą do $+\infty$ lub $-\infty$, a przy $q > 1$ lub $q \le -1$ ciąg $(q^n)$ nie ma granicy skończonej, więc $(S_n)$ także nie zbiega do żadnej liczby. Przeprowadźmy teraz formalne wyprowadzenie wzoru na sumę szeregu geometrycznego.
 
 ```derivation
-title: Wyprowadzenie wzoru na sumę zbieżnego szeregu geometrycznego
+title: Wzór na sumę zbieżnego szeregu geometrycznego
 intro: 'Rozważamy szereg geometryczny o niezerowym pierwszym wyrazie $a_1 \neq 0$ i ilorazie $q$ spełniającym warunek zbieżności $\lvert q \rvert < 1$ (w szczególności $q \neq 1$). Wyznaczymy granicę ciągu sum częściowych $(S_n)$.'
+task: 'S = \lim_{n \to \infty} S_n'
+idea: 'Suma szeregu to nie „dodanie nieskończenie wielu liczb”, tylko granica sum częściowych $S_n$ – liczba, do której zbliżają się sumy coraz dłuższych początków szeregu. Wzór na $S_n$ znamy; jedyną częścią zależną od $n$ jest w nim $q^n$, a przy $\lvert q \rvert < 1$ potęgi $q^n$ maleją do zera, bo każde mnożenie przez $q$ zmniejsza wartość bezwzględną.'
 steps:
-  - label: Krok 1 – Wzór na n-tą sumę częściową
-    text: 'Ponieważ iloraz $q$ spełnia warunek $\lvert q \rvert < 1$, zachodzi $q \neq 1$, więc możemy zapisać wzór na sumę pierwszych $n$ wyrazów ciągu geometrycznego.'
+  - text: 'Z $\lvert q \rvert < 1$ wynika $q \neq 1$, więc wolno użyć wzoru na sumę $n$ pierwszych wyrazów:'
     eq: 'S_n = a_1 \cdot \frac{1 - q^n}{1 - q}'
-    op: 'Przechodzimy z obu stron równości do granicy przy $n \to \infty$'
-    why: 'Z definicji suma szeregu geometrycznego $S$ jest granicą właściwą ciągu sum częściowych $(S_n)$, gdy $n$ dąży do nieskończoności.'
-  - label: Krok 2 – Przejście do granicy
-    eq: 'S = \lim_{n \to \infty} \left( a_1 \cdot \frac{1 - q^n}{1 - q} \right)'
-    op: 'Wyłączamy przed znak granicy stały czynnik $\frac{a_1}{1 - q}$, który nie zależy od numeru $n$'
-    why: 'Liczby $a_1$ oraz $1 - q$ są stałe (nie zależą od $n$), a mianownik $1 - q$ jest różny od zera, więc twierdzenie o granicy iloczynu stałej i ciągu pozwala wyłączyć ten ułamek przed granicę.'
-  - label: Krok 3 – Wyodrębnienie granicy potęgi
-    eq: 'S = \frac{a_1}{1 - q} \cdot \lim_{n \to \infty} (1 - q^n)'
-    op: 'Stosujemy twierdzenie o granicy różnicy ciągów zbieżnych oraz fakt, że $\lim_{n \to \infty} q^n = 0$ dla $\lvert q \rvert < 1$'
-    why: 'Gdy wartość bezwzględna ilorazu $q$ jest mniejsza od $1$, kolejne potęgi $q^n$ zbliżają się dowolnie blisko do zera, więc granica różnicy $1 - q^n$ wynosi $1 - 0$.'
-  - label: Krok 4 – Podstawienie granicy
-    eq: 'S = \frac{a_1}{1 - q} \cdot (1 - 0)'
-    op: 'Upraszczamy iloczyn przez $1$'
-    why: 'Otrzymujemy ostateczny, zwarty wzór zależny wyłącznie od pierwszego wyrazu $a_1$ oraz ilorazu $q$.'
-  - label: Krok 5 – Wzór na sumę szeregu geometrycznego
-    eq: 'S = \frac{a_1}{1 - q}'
-result: 'Dla każdego szeregu geometrycznego spełniającego warunek $\lvert q \rvert < 1$ ciąg sum częściowych jest zbieżny, a suma szeregu wynosi $S = \frac{a_1}{1 - q}$.'
+    op: 'Przechodzimy do granicy przy $n \to \infty$'
+    why: 'Z definicji suma szeregu $S$ to granica ciągu sum częściowych $(S_n)$ – to, do czego zbliżają się sumy coraz większej liczby wyrazów.'
+  - eq: 'S = \lim_{n \to \infty} \left( a_1 \cdot \frac{1 - q^n}{1 - q} \right)'
+    op: 'Wyłączamy przed granicę czynnik $\frac{a_1}{1 - q}$'
+    why: '$a_1$ i $1 - q$ nie zależą od $n$, a $1 - q \neq 0$. Gdy każdy wyraz ciągu pomnożymy przez tę samą liczbę, granica też się przez nią mnoży – to twierdzenie o granicy iloczynu stałej i ciągu.'
+  - eq: 'S = \frac{a_1}{1 - q} \cdot \lim_{n \to \infty} (1 - q^n)'
+    op: 'Korzystamy z $\lim_{n \to \infty} q^n = 0$ dla $\lvert q \rvert < 1$'
+    why: 'Każde kolejne mnożenie przez $q$ zmniejsza wartość bezwzględną: dla $q = \frac{1}{2}$ mamy $\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \dots$ – potęgi zbliżają się do zera dowolnie blisko. Granica różnicy to różnica granic: $1 - 0$.'
+  - eq: 'S = \frac{a_1}{1 - q} \cdot (1 - 0)'
+    op: 'Mnożymy przez $1$'
+final: 'S = \frac{a_1}{1 - q}'
+result: 'Dla każdego szeregu geometrycznego z $\lvert q \rvert < 1$ ciąg sum częściowych jest zbieżny, a suma szeregu wynosi $S = \frac{a_1}{1 - q}$. We wzorze zostaje tylko pierwszy wyraz i iloraz – $n$ zniknęło razem z $q^n$.'
 ```
 
 ```callout
@@ -277,37 +273,35 @@ Wzór na sumę zbieżnego szeregu geometrycznego otwiera drzwi do rozwiązywania
 Zobacz najpierw, jak zapisać ułamek okresowy $0{,}2(7)$ jako ułamek zwykły bez zgadywania regułek pamięciowych.
 
 ```derivation
-title: 'Przykład 1: Zamiana ułamka okresowego na ułamek zwykły za pomocą szeregu'
+title: 'Przykład 1: Ułamek okresowy jako szereg'
 intro: 'Zapisz ułamek dziesiętny okresowy $0{,}2(7)$ w postaci nieskracalnego ułamka zwykłego.'
-steps:
-  - label: Krok 1 – Rozpisanie ułamka na część nieokresową i nieskończoną sumę
-    text: 'Zapis $0{,}2(7)$ oznacza liczbę $0{,}27777\dots$. Oddzielamy pierwszą cyfrę po przecinku ($0{,}2$) od powtarzających się siódemek.'
-    eq: '0{,}2(7) = 0{,}2 + 0{,}07 + 0{,}007 + 0{,}0007 + \dots'
-    op: 'Wyznaczamy pierwszy wyraz $a_1$ i iloraz $q$ nieskończonego szeregu zaczynającego się od $0{,}07$'
-    why: 'Część $0{,}2$ nie należy do ciągu geometrycznego (iloraz $\frac{0{,}07}{0{,}2}$ różni się od ilorazu $\frac{0{,}007}{0{,}07}$), dlatego szereg geometryczny tworzą dopiero składniki od $0{,}07$ wzwyż.'
-  - label: Krok 2 – Identyfikacja parametrów szeregu i kontrola zbieżności
-    text: 'Dla szeregu $0{,}07 + 0{,}007 + 0{,}0007 + \dots$ pierwszy wyraz wynosi $a_1 = \frac{7}{100}$ (ponieważ $0{,}07$ to siedem setnych), a iloraz dwóch kolejnych wyrazów $\frac{0{,}007}{0{,}07}$ jest równy $q = \frac{1}{10}$. Ponieważ $\left\lvert \frac{1}{10} \right\rvert < 1$, szereg jest zbieżny.'
-    eq: 'S = \frac{\frac{7}{100}}{1 - \frac{1}{10}}'
-    op: 'Obliczamy różnicę w mianowniku ($1 - \frac{1}{10} = \frac{9}{10}$)'
-    why: 'Zapisanie mianownika jako jednego ułamka przygotowuje wyrażenie do zamiany dzielenia na mnożenie przez odwrotność.'
-  - eq: 'S = \frac{\frac{7}{100}}{\frac{9}{10}}'
-    op: 'Dzielenie przez ułamek $\frac{9}{10}$ zastępujemy mnożeniem przez jego odwrotność $\frac{10}{9}$'
-    why: 'Ułamek piętrowy zamieniamy na zwykły iloczyn ułamków.'
-  - label: Krok 3 – Wyznaczenie sumy części okresowej
-    eq: 'S = \frac{7}{100} \cdot \frac{10}{9} = \frac{7}{90}'
-    op: 'Dodajemy oddzieloną na początku część nieokresową $0{,}2 = \frac{2}{10}$ do sumy $S = \frac{7}{90}$'
-    why: 'Cała liczba $0{,}2(7)$ jest sumą składnika $0{,}2$ oraz obliczonej sumy nieskończonego szeregu $S$.'
-  - label: Krok 4 – Sprowadzenie ułamków do wspólnego mianownika
-    eq: '0{,}2(7) = \frac{2}{10} + \frac{7}{90}'
-    op: 'Rozszerzamy ułamek $\frac{2}{10}$ przez $9$ do wspólnego mianownika $90$'
-    why: 'Wspólny mianownik $90$ pozwala dodać oba ułamki zwykłe.'
-  - eq: '0{,}2(7) = \frac{18}{90} + \frac{7}{90}'
-    op: 'Dodajemy liczniki i skracamy otrzymany ułamek $\frac{25}{90}$ przez $5$'
-    why: 'Zadanie wymaga przedstawienia wyniku w postaci ułamka nieskracalnego.'
-  - label: Krok 5 – Postać nieskracalna
-    eq: '0{,}2(7) = \frac{5}{18}'
-    note: 'Sprawdzenie pisemne: dzieląc $5$ przez $18$, dostajemy kolejno $0{,}2$, resztę $14$, potem $140 : 18 = 7$ z powtarzającą się resztą $14$, czyli dokładnie $0{,}2(7)$.'
-result: 'Ułamek dziesiętny okresowy $0{,}2(7)$ jest równy ułamkowi zwykłemu $\frac{5}{18}$.'
+idea: '$0{,}2(7) = 0{,}27777\dots$ to $0{,}2$ i jeszcze nieskończenie wiele siódemek: $0{,}07 + 0{,}007 + \dots$ Każdy kolejny składnik jest dziesięć razy mniejszy od poprzedniego – to szereg geometryczny, którego sumę umiemy policzyć. Początkowe $0{,}2$ do niego nie pasuje, więc dodajemy je osobno.'
+parts:
+  - label: 'Suma siódemek'
+    task: '0{,}2(7) = 0{,}2 + 0{,}07 + 0{,}007 + 0{,}0007 + \dots'
+    steps:
+      - eq: 'a_1 = 0{,}07 = \frac{7}{100}, \qquad q = \frac{0{,}007}{0{,}07} = \frac{1}{10}'
+        op: 'Podstawiamy do wzoru $S = \frac{a_1}{1 - q}$'
+        why: 'Iloraz to liczba, przez którą mnożymy wyraz, żeby dostać następny: przesunięcie przecinka o jedno miejsce w lewo to mnożenie przez $\frac{1}{10}$. $\left\lvert \frac{1}{10} \right\rvert < 1$, więc szereg jest zbieżny. Składnik $0{,}2$ nie pasuje do tego ciągu ($\frac{0{,}07}{0{,}2} \neq \frac{1}{10}$) – dlatego go oddzieliliśmy.'
+      - eq: 'S = \frac{\frac{7}{100}}{1 - \frac{1}{10}}'
+        op: 'Liczymy mianownik: $1 - \frac{1}{10} = \frac{9}{10}$'
+      - eq: 'S = \frac{\frac{7}{100}}{\frac{9}{10}}'
+        op: 'Dzielenie przez $\frac{9}{10}$ zamieniamy na mnożenie przez $\frac{10}{9}$'
+        why: 'Dzielenie przez ułamek to mnożenie przez jego odwrotność – bo $\frac{9}{10} \cdot \frac{10}{9} = 1$.'
+      - eq: 'S = \frac{7}{100} \cdot \frac{10}{9}'
+        op: 'Skracamy $10$ ze $100$'
+    final: 'S = \frac{7}{90}'
+  - label: 'Cała liczba'
+    task: '0{,}2(7) = 0{,}2 + S'
+    steps:
+      - eq: '0{,}2(7) = \frac{2}{10} + \frac{7}{90}'
+        op: 'Rozszerzamy $\frac{2}{10}$ przez $9$'
+        why: 'Ułamki dodajemy przy wspólnym mianowniku, a $90 = 10 \cdot 9$. Rozszerzenie, czyli pomnożenie licznika i mianownika przez $9$, nie zmienia wartości ułamka.'
+      - eq: '0{,}2(7) = \frac{18}{90} + \frac{7}{90} = \frac{25}{90}'
+        op: 'Skracamy przez $5$'
+        why: 'Wynik ma być ułamkiem nieskracalnym: $25 = 5 \cdot 5$ i $90 = 5 \cdot 18$.'
+    final: '0{,}2(7) = \frac{5}{18}'
+result: 'Sprawdzenie dzieleniem pisemnym: $5 : 18$ daje $0{,}2$ i resztę $14$, potem $140 : 18 = 7$ znowu z resztą $14$ – siódemki powtarzają się bez końca, czyli wychodzi dokładnie $0{,}2(7)$.'
 ```
 
 Drugi niezwykle ważny typ zadań to **równania z nieskończonym szeregiem geometrycznym**, w których niewiadoma $x$ występuje w ilorazie $q$. Pamiętaj: tutaj warunek zbieżności $\lvert q(x) \rvert < 1$ pełni funkcję **dziedziny równania**! Jeśli po rozwiązaniu równania algebraicznego któryś z kandydatów nie spełnia warunku $\lvert q(x) \rvert < 1$, musisz bezwzględnie odrzucić tego kandydata.
@@ -333,146 +327,171 @@ Prześledź poniższy przykład, w którym jedno z dwóch rozwiązań równania 
 ```derivation
 title: 'Przykład 2: Równanie z nieskończonym szeregiem geometrycznym'
 intro: 'Rozwiąż równanie $x + x^3 + x^5 + x^7 + \dots = \frac{2}{3}$, w którym lewa strona jest sumą nieskończonego szeregu geometrycznego.'
-steps:
-  - label: Krok 1 – Odczytanie pierwszego wyrazu, ilorazu i warunku zbieżności
-    text: 'Pierwszy wyraz szeregu to $a_1 = x$. Dla $x = 0$ lewa strona jest równa $0$, co nie spełnia równania ($0 \neq \frac{2}{3}$), więc $x \neq 0$. Iloraz dwóch kolejnych wyrazów wynosi $q = \frac{x^3}{x}$, czyli $q = x^2$. Zapisujemy warunek zbieżności szeregu.'
-    eq: '\lvert x^2 \rvert < 1'
-    op: 'Rozwiązujemy nierówność $x^2 < 1$, korzystając z faktu, że $x^2 \ge 0$'
-    why: 'Kwadrat liczby rzeczywistej jest nieujemny, więc $\lvert x^2 \rvert = x^2$. Nierówność $x^2 - 1 < 0$ wyznaczy zbiór dopuszczalnych wartości $x$, dla których lewa strona równania w ogóle istnieje.'
-  - label: Krok 2 – Dziedzina zbieżności równania
-    eq: 'x \in (-1;\; 1)'
-    note: 'Dla każdego $x \in (-1;\; 1)$ zachodzi $q = x^2 < 1$, więc możemy zastąpić szereg wzorem $S = \frac{a_1}{1 - q}$.'
-    op: 'Podstawiamy $a_1 = x$ oraz $q = x^2$ do wzoru na sumę szeregu i przyrównujemy do $\frac{2}{3}$'
-    why: 'Wewnątrz dziedziny $(-1;\; 1)$ nieskończona suma po lewej stronie przyjmuje dokładną wartość ułamka $\frac{x}{1 - x^2}$.'
-  - label: Krok 3 – Ułożenie równania algebraicznego
-    eq: '\frac{x}{1 - x^2} = \frac{2}{3}'
-    op: 'Mnożymy obie strony równania przez $3(1 - x^2)$'
-    why: 'Ponieważ w dziedzinie $x \in (-1;\; 1)$ wyrażenie $1 - x^2$ jest ściśle dodatnie, mnożenie przez $3(1 - x^2)$ jest przekształceniem równoważnym, które usuwa mianowniki.'
-  - label: Krok 4 – Sprowadzenie do równania kwadratowego
-    eq: '3x = 2(1 - x^2)'
-    op: 'Wymnażamy nawias po prawej stronie i przenosimy wszystkie wyrazy na lewą stronę'
-    why: 'Otrzymamy uporządkowaną postać ogólną trójmianu kwadratowego, gotową do obliczenia wyróżnika $\Delta$.'
-  - label: Krok 5 – Postać ogólna równania kwadratowego
-    eq: '2x^2 + 3x - 2 = 0'
-    op: 'Obliczamy wyróżnik $\Delta = 3^2 - 4 \cdot 2 \cdot (-2)$ oraz pierwiastki równania'
-    why: 'Po dodaniu $9 + 16$ otrzymujemy wyróżnik $\Delta = 25$, więc $\sqrt{\Delta} = 5$ i równanie ma dwa wymierne rozwiązania.'
-  - label: Krok 6 – Wyznaczenie kandydatów na rozwiązania
-    eq: 'x_1 = -2 \qquad \text{lub} \qquad x_2 = \frac{1}{2}'
-    note: 'Otrzymujemy $x_1 = \frac{-3 - 5}{4}$ oraz $x_2 = \frac{-3 + 5}{4}$.'
-    op: 'Konfrontujemy obu kandydatów z dziedziną zbieżności $x \in (-1;\; 1)$'
-    why: 'Równanie kwadratowe może generować pierwiastki, dla których pierwotny szereg jest rozbieżny i nie ma skończonej sumy.'
-  - label: Krok 7 – Weryfikacja warunku zbieżności
-    text: 'Liczba $x_1 = -2$ nie należy do przedziału $(-1;\; 1)$ – dla $x = -2$ iloraz wynosi $q = 4$ (ponieważ $(-2)^2$ daje $4$), więc szereg $-2 - 8 - 32 - \dots$ jest rozbieżny i kandydata $x_1 = -2$ odrzucamy. Liczba $x_2 = \frac{1}{2}$ należy do przedziału $(-1;\; 1)$ (daje $q = \frac{1}{4}$).'
-    eq: 'x = \frac{1}{2}'
-    note: 'Sprawdzenie dla $x = \frac{1}{2}$: pierwszy wyraz wynosi $a_1 = \frac{1}{2}$, iloraz wynosi $q = \frac{1}{4}$, a mianownik $1 - \frac{1}{4}$ jest równy $\frac{3}{4}$. Podzielenie $\frac{1}{2}$ przez $\frac{3}{4}$ daje dokładnie $\frac{2}{3}$.'
-result: 'Jedynym rozwiązaniem równania $x + x^3 + x^5 + \dots = \frac{2}{3}$ jest liczba $x = \frac{1}{2}$.'
+idea: 'Lewa strona to szereg geometryczny o $a_1 = x$ i ilorazie $q = \frac{x^3}{x} = x^2$ – każdy wyraz to poprzedni razy $x^2$. Ma on sumę tylko wtedy, gdy $\lvert q \rvert < 1$ – to dziedzina równania. W dziedzinie zastępujemy szereg wzorem $\frac{a_1}{1 - q}$, rozwiązujemy zwykłe równanie, a każdy wynik sprawdzamy z dziedziną.'
+parts:
+  - label: 'Dziedzina: warunek zbieżności'
+    task: '\lvert q \rvert < 1, \quad q = x^2'
+    steps:
+      - text: 'Dla $x = 0$ lewa strona to $0 \neq \frac{2}{3}$, więc $x \neq 0$ i iloraz $\frac{x^3}{x}$ ma sens.'
+        eq: '\lvert x^2 \rvert < 1'
+        op: 'Opuszczamy wartość bezwzględną'
+        why: 'Kwadrat liczby rzeczywistej nie jest ujemny, więc $\lvert x^2 \rvert = x^2$.'
+      - eq: 'x^2 < 1'
+        op: 'Odczytujemy, dla jakich $x$ kwadrat jest mniejszy od $1$'
+        why: 'Kwadrat jest mniejszy od $1$, gdy sama liczba leży bliżej zera niż $1$, czyli $\lvert x \rvert < 1$. Na przykład $0{,}9^2 = 0{,}81 < 1$, ale $1{,}1^2 = 1{,}21 > 1$.'
+    final: 'x \in (-1;\; 1)'
+  - label: 'Równanie w dziedzinie'
+    task: '\frac{a_1}{1 - q} = \frac{2}{3}'
+    steps:
+      - eq: '\frac{x}{1 - x^2} = \frac{2}{3}'
+        op: 'Mnożymy obie strony przez $3(1 - x^2)$'
+        why: 'Podstawiliśmy $a_1 = x$, $q = x^2$. W dziedzinie $x^2 < 1$, więc $1 - x^2 > 0$ – mnożymy przez liczbę różną od zera i dostajemy równanie równoważne, bez ułamków.'
+      - eq: '3x = 2(1 - x^2)'
+        op: 'Wymnażamy nawias'
+      - eq: '3x = 2 - 2x^2'
+        op: 'Dodajemy $2x^2$ i odejmujemy $2$ po obu stronach'
+        why: 'Przenosimy wszystko na lewą stronę, żeby dostać postać $ax^2 + bx + c = 0$, z której liczy się wyróżnik.'
+      - eq: '2x^2 + 3x - 2 = 0'
+        op: 'Liczymy wyróżnik dla $a = 2$, $b = 3$, $c = -2$'
+      - eq: '\Delta = 3^2 - 4 \cdot 2 \cdot (-2) = 9 + 16 = 25, \quad \sqrt{\Delta} = 5'
+        op: 'Wstawiamy do wzoru $x = \frac{-b \pm \sqrt{\Delta}}{2a}$: $x_1 = \frac{-3 - 5}{4}$, $x_2 = \frac{-3 + 5}{4}$'
+        why: '$\Delta > 0$, więc pierwiastki są dwa; mianownik to $2a = 4$.'
+    final: 'x_1 = -2 \qquad \text{lub} \qquad x_2 = \frac{1}{2}'
+  - label: 'Przypadek $x_1 = -2$'
+    task: 'q = (-2)^2'
+    steps:
+      - eq: 'q = (-2)^2 = 4'
+        op: 'Sprawdzamy warunek zbieżności'
+        why: 'Iloraz $4 > 1$: każdy wyraz jest cztery razy większy od poprzedniego ($-2 - 8 - 32 - \dots$), więc sumy częściowe uciekają w nieskończoność. Szereg nie ma sumy – liczba $-2$ spełnia równanie kwadratowe, ale nie wyjściowe.'
+    final: '-2 \notin (-1;\; 1), \quad \text{odrzucamy}'
+  - label: 'Przypadek $x_2 = \frac{1}{2}$'
+    task: 'q = \left(\frac{1}{2}\right)^2'
+    steps:
+      - eq: 'q = \left(\frac{1}{2}\right)^2 = \frac{1}{4}'
+        op: 'Sprawdzamy sumę szeregu wprost'
+        why: '$\frac{1}{4} < 1$, więc $\frac{1}{2}$ leży w dziedzinie. Dla pewności liczymy sumę: $a_1 = \frac{1}{2}$, a $1 - q = \frac{3}{4}$.'
+      - eq: 'S = \frac{\frac{1}{2}}{\frac{3}{4}} = \frac{1}{2} \cdot \frac{4}{3} = \frac{2}{3}'
+    final: 'x = \frac{1}{2}'
+result: 'Jedynym rozwiązaniem równania jest $x = \frac{1}{2}$. Drugi pierwiastek równania kwadratowego odpadł, bo dla niego szereg jest rozbieżny i nie ma sumy.'
 ```
 
 ## Zadania do samodzielnego rozwiązania
 
 ```reveal
-title: Zadanie 1 – Szereg naprzemienny w zapisie sigma od indeksu zero
+title: Zadanie 1 – Szereg naprzemienny od indeksu zero
 prompt: 'Zbadaj zbieżność szeregu geometrycznego $\sum_{n=0}^{\infty} 6 \cdot \left(-\frac{1}{2}\right)^n$, a jeśli jest zbieżny, oblicz jego sumę.'
 hint: 'Wypisz jawnie składniki dla $n = 0$, $n = 1$ oraz $n = 2$, aby poprawnie odczytać pierwszy wyraz $a_1$ i iloraz $q$. Uważaj na znak minus w mianowniku $1 - q$!'
+idea: 'Wypisujemy pierwsze wyrazy, żeby nie pomylić się co do $a_1$: przy starcie od $n = 0$ pierwszy wyraz to $6 \cdot \left(-\frac{1}{2}\right)^0$. Iloraz to liczba, przez którą mnożymy każdy wyraz, żeby dostać następny. Gdy $\lvert q \rvert < 1$, szereg ma sumę $S = \frac{a_1}{1 - q}$.'
 steps:
-  - label: Krok 1 – Wypisanie pierwszych wyrazów szeregu
-    text: 'Indeks sumowania startuje od $n = 0$. Podstawiamy kolejno $n = 0$, $n = 1$ oraz $n = 2$ do wzoru ogólnego składnika.'
-    eq: '6 - 3 + \frac{3}{2} - \frac{3}{4} + \dots'
-    op: 'Odczytujemy pierwszy wyraz $a_1$ i iloraz $q$, a następnie sprawdzamy warunek zbieżności $\lvert q \rvert < 1$'
-    why: 'Dla $n = 0$ potęga $\left(-\frac{1}{2}\right)^0$ wynosi $1$, więc pierwszy wyraz to $a_1 = 6$, a iloraz $\frac{-3}{6}$ skraca się do $q = -\frac{1}{2}$.'
-  - label: Krok 2 – Weryfikacja zbieżności
-    eq: '\left\lvert -\frac{1}{2} \right\rvert = \frac{1}{2} < 1'
-    op: 'Podstawiamy $a_1 = 6$ oraz $q = -\frac{1}{2}$ do wzoru na sumę szeregu zbieżnego $S = \frac{a_1}{1 - q}$'
-    why: 'Warunek zbieżności jest spełniony, więc szereg ma skończoną sumę wyznaczaną wzorem $S = \frac{a_1}{1 - q}$.'
-  - label: Krok 3 – Podstawienie do wzoru na sumę
-    eq: 'S = \frac{6}{1 - \left(-\frac{1}{2}\right)}'
-    op: 'Zamieniamy odejmowanie liczby ujemnej w mianowniku na dodawanie ($1 + \frac{1}{2} = \frac{3}{2}$)'
-    why: 'Podwójny minus daje plus, co jest najczęstszym miejscem błędu rachunkowego przy szeregach naprzemiennych.'
+  - eq: '6 - 3 + \frac{3}{2} - \frac{3}{4} + \dots'
+    op: 'Odczytujemy $a_1 = 6$ oraz $q = \frac{-3}{6} = -\frac{1}{2}$'
+    why: 'Dla $n = 0$ potęga $\left(-\frac{1}{2}\right)^0 = 1$ (każda liczba różna od zera w potędze zerowej daje $1$), więc $a_1 = 6$. Ujemny iloraz sprawia, że znaki wyrazów się przeplatają.'
+  - eq: '\left\lvert -\frac{1}{2} \right\rvert = \frac{1}{2} < 1'
+    op: 'Podstawiamy do wzoru $S = \frac{a_1}{1 - q}$'
+    why: 'Warunek zbieżności jest spełniony, więc szereg ma skończoną sumę i wzór wolno stosować.'
+  - eq: 'S = \frac{6}{1 - \left(-\frac{1}{2}\right)}'
+    op: 'Odejmowanie liczby ujemnej to dodawanie: $1 + \frac{1}{2} = \frac{3}{2}$'
+    why: 'Minus przed nawiasem zmienia znak liczby w nawiasie. To najczęstsze miejsce błędu przy szeregach naprzemiennych.'
   - eq: 'S = \frac{6}{\frac{3}{2}}'
-    op: 'Zastępujemy dzielenie przez ułamek $\frac{3}{2}$ mnożeniem przez jego odwrotność $\frac{2}{3}$'
-    why: 'Dzielenie liczby całkowitej przez ułamek zwykły jest równoważne pomnożeniu jej przez odwrócony ułamek.'
-  - label: Krok 4 – Obliczenie ilorazu
-    eq: 'S = 6 \cdot \frac{2}{3}'
-    op: 'Skracamy $6$ przez $3$ i mnożymy przez $2$'
-    why: 'Dzielenie przez ułamek $\frac{3}{2}$ zastąpiliśmy mnożeniem przez jego odwrotność $\frac{2}{3}$.'
-  - label: Krok 5 – Wartość sumy szeregu
-    eq: 'S = 4'
-result: 'Szereg jest zbieżny (ponieważ $q = -\frac{1}{2}$ spełnia $\lvert q \rvert < 1$), a jego suma wynosi $S = 4$.'
+    op: 'Dzielenie przez $\frac{3}{2}$ zamieniamy na mnożenie przez $\frac{2}{3}$'
+    why: 'Dzielenie przez ułamek to mnożenie przez jego odwrotność.'
+  - eq: 'S = 6 \cdot \frac{2}{3}'
+    op: 'Skracamy $6$ z $3$'
+final: 'S = 4'
+result: 'Szereg jest zbieżny ($\lvert q \rvert = \frac{1}{2} < 1$), a jego suma wynosi $4$. Sumy częściowe skaczą wokół tej liczby: $6$, $3$, $4{,}5$, $3{,}75$, … – coraz bliżej $4$.'
 ```
 
 ```reveal
 title: Zadanie 2 – Nieskończony ciąg wpisanych kwadratów
 prompt: 'Dany jest kwadrat $K_1$ o boku długości $8\text{ cm}$. Środki boków kwadratu $K_1$ są wierzchołkami kwadratu $K_2$, środki boków kwadratu $K_2$ są wierzchołkami kwadratu $K_3$ i tak dalej w nieskończoność. Oblicz sumę pól wszystkich kwadratów $K_1, K_2, K_3, \dots$ oraz sumę ich obwodów.'
 hint: 'Wyznacz bok $a_2$ kwadratu $K_2$ z twierdzenia Pitagorasa dla narożnego trójkąta prostokątnego o przyprostokątnych długości połowy boku $a_1$. Następnie sprawdź osobno iloraz ciągu pól oraz iloraz ciągu obwodów.'
-steps:
-  - label: Krok 1 – Długość boku, pole i obwód pierwszego i drugiego kwadratu
-    text: 'Kwadrat $K_1$ ma bok $a_1 = 8\text{ cm}$, więc jego pole wynosi $P_1 = 64\text{ cm}^2$, a obwód wynosi $L_1 = 32\text{ cm}$. Środki dwóch sąsiednich boków kwadratu $K_1$ odcinają w każdym narożniku przystający trójkąt prostokątny równoramienny o przyprostokątnych równych $4\text{ cm}$ i $4\text{ cm}$ oraz kątach ostrych po $45^\circ$ (dlatego $K_2$ ma wszystkie cztery boki równe i kąty wewnętrzne po $180^\circ - 45^\circ - 45^\circ = 90^\circ$, czyli jest kwadratem). Bok $a_2$ kwadratu $K_2$ jest przeciwprostokątną narożnego trójkąta.'
-    eq: 'a_2 = \sqrt{4^2 + 4^2}'
-    note: 'Po obliczeniu sumy pod pierwiastkiem otrzymujemy $a_2 = \sqrt{32}\text{ cm}$, czyli $a_2 = 4\sqrt{2}\text{ cm}$.'
-    op: 'Obliczamy pole $P_2$ i obwód $L_2$ kwadratu $K_2$ oraz wyznaczamy ilorazy obu ciągów geometrycznych'
-    why: 'Każdy kolejny kwadrat powstaje w identyczny sposób (w tej samej skali podobieństwa $k = \frac{a_2}{a_1}$), więc zarówno obwody, jak i pola tworzą ciągi geometryczne.'
-  - label: Krok 2 – Iloraz ciągu pól i suma wszystkich pól
-    text: 'Pole kwadratu $K_2$ wynosi $P_2 = 32\text{ cm}^2$ (ponieważ $(4\sqrt{2})^2$ daje $32$). Iloraz ciągu pól $\frac{32}{64}$ skraca się do $q_P = \frac{1}{2}$. Ponieważ $\left\lvert \frac{1}{2} \right\rvert < 1$, szereg pól jest zbieżny.'
-    eq: 'S_P = \frac{64}{1 - \frac{1}{2}}'
-    op: 'Obliczamy różnicę w mianowniku ($1 - \frac{1}{2} = \frac{1}{2}$) i dzielimy $64$ przez $\frac{1}{2}$'
-    why: 'Dzielenie przez $\frac{1}{2}$ jest równoważne pomnożeniu przez $2$.'
-  - eq: 'S_P = 128\text{ cm}^2'
-    op: 'Wyznaczamy iloraz ciągu obwodów $q_L$ i sprawdzamy warunek zbieżności'
-    why: 'Obwód skaluje się liniowo z bokiem, więc iloraz ciągu obwodów jest równy skali podobieństwa boków $q_L = \frac{a_2}{a_1}$.'
-  - label: Krok 3 – Zbieżność i wzór na sumę obwodów
-    text: 'Obwód kwadratu $K_2$ wynosi $L_2 = 16\sqrt{2}\text{ cm}$, więc iloraz ciągu obwodów $\frac{16\sqrt{2}}{32}$ skraca się do $q_L = \frac{\sqrt{2}}{2}$. Ponieważ $\sqrt{2} < 2$, mamy $0 < \frac{\sqrt{2}}{2} < 1$, więc szereg obwodów również jest zbieżny.'
-    eq: 'S_L = \frac{32}{1 - \frac{\sqrt{2}}{2}}'
-    op: 'Sprowadzamy mianownik do wspólnego mianownika $2$ i zamieniamy ułamek piętrowy na zwykły'
-    why: 'Zapis $1 - \frac{\sqrt{2}}{2} = \frac{2 - \sqrt{2}}{2}$ pozwala pomnożyć $32$ przez odwrotność $\frac{2}{2 - \sqrt{2}}$.'
-  - eq: 'S_L = \frac{64}{2 - \sqrt{2}}'
-    op: 'Mnożymy licznik i mianownik przez wyrażenie sprzężone $2 + \sqrt{2}$'
-    why: 'Rozszerzenie ułamka przez $2 + \sqrt{2}$ usuwa pierwiastek z mianownika dzięki wzorowi $(A - B)(A + B) = A^2 - B^2$.'
-  - label: Krok 4 – Usunięcie niewymierności z mianownika
-    eq: 'S_L = \frac{64}{2 - \sqrt{2}} \cdot \frac{2 + \sqrt{2}}{2 + \sqrt{2}}'
-    op: 'Stosujemy w mianowniku wzór na różnicę kwadratów $(2 - \sqrt{2})(2 + \sqrt{2}) = 4 - 2 = 2$ i skracamy $64$ przez $2$'
-    why: 'Po skróceniu $64$ przez $2$ znika cały ułamek i zostaje proste wyrażenie z nawiasem.'
-  - eq: 'S_L = 32(2 + \sqrt{2})\text{ cm}'
-    op: 'Wymnażamy nawias w celu zapisania sumy w rozwiniętej postaci'
-    why: 'Oba zapisy są równoważne, a rozwinięta postać $(64 + 32\sqrt{2})\text{ cm}$ ułatwia bezpośrednie szacowanie liczbowe.'
-  - label: Krok 5 – Ostateczna suma obwodów
-    eq: 'S_L = (64 + 32\sqrt{2})\text{ cm}'
-result: 'Suma pól wszystkich kwadratów wynosi $S_P = 128\text{ cm}^2$, a suma ich obwodów wynosi $S_L = (64 + 32\sqrt{2})\text{ cm}$.'
+idea: 'Każdy kolejny kwadrat powstaje z poprzedniego tak samo – jest jego pomniejszoną kopią w tej samej skali $k = \frac{a_2}{a_1}$. Obwody, jak wszystkie długości, mnożą się przez $k$, a pola – przez $k^2$. Pola i obwody tworzą więc ciągi geometryczne; jeśli ich ilorazy są mniejsze od $1$, sumy liczymy ze wzoru $S = \frac{a_1}{1 - q}$.'
+parts:
+  - label: 'Bok kwadratu $K_2$'
+    task: 'a_2^2 = 4^2 + 4^2'
+    steps:
+      - text: 'Środki boków kwadratu $K_1$ ($a_1 = 8\text{ cm}$) odcinają w każdym narożniku trójkąt prostokątny równoramienny o przyprostokątnych $4\text{ cm}$ i kątach ostrych po $45^\circ$. Kąty $K_2$ mają więc po $180^\circ - 45^\circ - 45^\circ = 90^\circ$, a jego boki są równe – to kwadrat. Jego bok to przeciwprostokątna narożnego trójkąta:'
+        eq: 'a_2 = \sqrt{4^2 + 4^2} = \sqrt{32}'
+        op: 'Wyłączamy $\sqrt{16} = 4$ przed pierwiastek'
+        why: '$32 = 16 \cdot 2$, a pierwiastek z iloczynu to iloczyn pierwiastków.'
+    final: 'a_2 = 4\sqrt{2}\text{ cm}'
+  - label: 'Suma pól'
+    task: 'S_P = \frac{P_1}{1 - q_P}'
+    steps:
+      - eq: 'P_1 = 8^2 = 64\text{ cm}^2, \qquad P_2 = \left(4\sqrt{2}\right)^2 = 32\text{ cm}^2'
+        op: 'Iloraz: $q_P = \frac{32}{64} = \frac{1}{2}$'
+        why: 'Pole kwadratu to bok razy bok, a $\left(4\sqrt{2}\right)^2 = 16 \cdot 2 = 32$. Każdy kwadrat ma połowę pola poprzedniego, a $\frac{1}{2} < 1$ – szereg pól jest zbieżny.'
+      - eq: 'S_P = \frac{64}{1 - \frac{1}{2}} = \frac{64}{\frac{1}{2}}'
+        op: 'Dzielenie przez $\frac{1}{2}$ to mnożenie przez $2$'
+    final: 'S_P = 128\text{ cm}^2'
+  - label: 'Suma obwodów'
+    task: 'S_L = \frac{L_1}{1 - q_L}'
+    steps:
+      - eq: 'L_1 = 4 \cdot 8 = 32\text{ cm}, \qquad L_2 = 4 \cdot 4\sqrt{2} = 16\sqrt{2}\text{ cm}'
+        op: 'Iloraz: $q_L = \frac{16\sqrt{2}}{32} = \frac{\sqrt{2}}{2}$'
+        why: 'Obwód to cztery boki, więc zmienia się w tej samej skali co bok: $q_L = \frac{a_2}{a_1}$. Ponieważ $\sqrt{2} < 2$, mamy $0 < \frac{\sqrt{2}}{2} < 1$ – szereg obwodów też jest zbieżny.'
+      - eq: 'S_L = \frac{32}{1 - \frac{\sqrt{2}}{2}}'
+        op: 'Zapisujemy mianownik jako jeden ułamek: $1 = \frac{2}{2}$'
+      - eq: 'S_L = \frac{32}{\frac{2 - \sqrt{2}}{2}}'
+        op: 'Mnożymy przez odwrotność $\frac{2}{2 - \sqrt{2}}$'
+        why: 'Dzielenie przez ułamek to mnożenie przez jego odwrotność: $32 \cdot \frac{2}{2 - \sqrt{2}}$.'
+      - eq: 'S_L = \frac{64}{2 - \sqrt{2}}'
+        op: 'Mnożymy licznik i mianownik przez $2 + \sqrt{2}$'
+        why: 'To mnożenie przez $1$, więc wartość się nie zmienia. Wybieramy $2 + \sqrt{2}$, bo w mianowniku powstanie różnica kwadratów $(A - B)(A + B) = A^2 - B^2$, a w niej pierwiastek podniesiony do kwadratu przestaje być pierwiastkiem.'
+      - eq: 'S_L = \frac{64}{2 - \sqrt{2}} \cdot \frac{2 + \sqrt{2}}{2 + \sqrt{2}}'
+        op: 'W mianowniku: $(2 - \sqrt{2})(2 + \sqrt{2}) = 4 - 2 = 2$'
+      - eq: 'S_L = \frac{64(2 + \sqrt{2})}{2}'
+        op: 'Skracamy $64$ przez $2$'
+      - eq: 'S_L = 32(2 + \sqrt{2})\text{ cm}'
+        op: 'Wymnażamy nawias'
+        why: 'Rozdzielność mnożenia: $32 \cdot 2 + 32 \cdot \sqrt{2}$. Rozwinięta postać łatwiej daje się oszacować.'
+    final: 'S_L = (64 + 32\sqrt{2})\text{ cm}'
+result: 'Pola sumują się do $128\text{ cm}^2$ – dokładnie dwa razy więcej niż pole pierwszego kwadratu, bo każdy kolejny ma połowę pola poprzedniego.'
 ```
 
 ```reveal
-title: Zadanie 3 – Zbieżność szeregu z parametrem i wyznaczenie jego wartości
+title: Zadanie 3 – Szereg z parametrem
 prompt: 'Wyznacz wszystkie wartości parametru $m$, dla których szereg geometryczny $\sum_{n=1}^{\infty} 4 \cdot \left(\frac{2m - 1}{3}\right)^{n-1}$ jest zbieżny, a następnie wyznacz taką wartość parametru $m$, dla której suma tego szeregu wynosi $6$.'
 hint: 'Odczytaj pierwszy wyraz $a_1 = 4$ oraz iloraz $q = \frac{2m - 1}{3}$. Zapisz podwójną nierówność $-1 < q < 1$, a po rozwiązaniu równania na sumę sprawdź, czy otrzymane $m$ mieści się w wyznaczonym przedziale.'
-steps:
-  - label: Krok 1 – Warunek zbieżności szeregu
-    text: 'Dla $n = 1$ otrzymujemy pierwszy wyraz $a_1 = 4$ (ponieważ wykładnik $n - 1$ wynosi $0$), a każdy kolejny wyraz mnożymy przez $q = \frac{2m - 1}{3}$. Ponieważ $a_1 \neq 0$, szereg jest zbieżny wtedy i tylko wtedy, gdy $\lvert q \rvert < 1$.'
-    eq: '\left\lvert \frac{2m - 1}{3} \right\rvert < 1'
-    op: 'Zastępujemy nierówność z wartością bezwzględną podwójną nierównością'
-    why: 'Wartość bezwzględna liczby jest mniejsza od $1$ dokładnie wtedy, gdy liczba ta leży między $-1$ a $1$.'
-  - label: Krok 2 – Wyznaczenie przedziału zbieżności
-    eq: '-1 < \frac{2m - 1}{3} < 1'
-    op: 'Mnożymy wszystkie trzy strony przez $3$, dodajemy $1$, a następnie dzielimy przez $2$'
-    why: 'Wszystkie operacje wykonujemy przez liczby dodatnie, więc zwroty obu nierówności pozostają bez zmian: najpierw $-3 < 2m - 1 < 3$, potem $-2 < 2m < 4$.'
-  - label: Krok 3 – Zbiór parametrów dających szereg zbieżny
-    eq: '-1 < m < 2'
-    note: 'Szereg jest zbieżny dla każdego $m \in (-1;\; 2)$.'
-    op: 'Dla $m \in (-1;\; 2)$ układamy równanie z warunku $S = 6$'
-    why: 'Wewnątrz przedziału $(-1;\; 2)$ wolno zastosować wzór $S = \frac{a_1}{1 - q}$.'
-  - label: Krok 4 – Równanie na sumę równą 6
-    eq: '\frac{4}{1 - \frac{2m - 1}{3}} = 6'
-    op: 'Sprowadzamy mianownik po lewej stronie do wspólnego mianownika $3$'
-    why: 'Po zapisaniu jedynki jako $\frac{3}{3}$ otrzymujemy ułamek $\frac{3 - (2m - 1)}{3}$, czyli $\frac{4 - 2m}{3}$; pamiętamy o zmianie znaku przy odejmowaniu całego wyrażenia $(2m - 1)$.'
-  - label: Krok 5 – Uproszczenie ułamka piętrowego
-    eq: '\frac{12}{4 - 2m} = 6'
-    op: 'Mnożymy obie strony równania przez $4 - 2m$ i dzielimy przez $6$'
-    why: 'Dla $m \in (-1;\; 2)$ wyrażenie $4 - 2m$ jest ściśle dodatnie (ponieważ $2m < 4$), więc dzielenie i mnożenie jest w pełni bezpieczne i przekształca równanie do postaci liniowej $2 = 4 - 2m$.'
-  - eq: '2 = 4 - 2m'
-    op: 'Przenosimy $-2m$ na lewą stronę i $2$ na prawą stronę, a następnie dzielimy przez $2$'
-    why: 'Po uporządkowaniu otrzymujemy $2m = 2$, skąd łatwo wyznaczamy $m$.'
-  - label: Krok 6 – Wyznaczenie wartości m i kontrola dziedziny
-    eq: 'm = 1'
-    note: 'Liczba $m = 1$ należy do przedziału zbieżności $(-1;\; 2)$. Sprawdzenie: dla $m = 1$ iloraz wynosi $q = \frac{1}{3}$, a podzielenie $4$ przez $\frac{2}{3}$ daje dokładnie sumę $S = 6$.'
-result: 'Szereg jest zbieżny dla $m \in (-1;\; 2)$, a jego suma wynosi $6$ dla $m = 1$.'
+idea: 'Szereg zaczyna się od $a_1 = 4$ (dla $n = 1$ wykładnik $n - 1 = 0$), a każdy kolejny wyraz to poprzedni razy $q = \frac{2m - 1}{3}$. Szereg ma sumę tylko dla $\lvert q \rvert < 1$ – to warunek na $m$. Równanie na sumę rozwiązujemy tylko w tym przedziale i wynik z nim porównujemy.'
+parts:
+  - label: 'Warunek zbieżności'
+    task: '\left\lvert \frac{2m - 1}{3} \right\rvert < 1'
+    steps:
+      - eq: '\left\lvert \frac{2m - 1}{3} \right\rvert < 1'
+        op: 'Zamieniamy na podwójną nierówność'
+        why: 'Wartość bezwzględna to odległość od zera na osi liczbowej. Odległość mniejsza niż $1$ oznacza, że liczba leży między $-1$ a $1$.'
+      - eq: '-1 < \frac{2m - 1}{3} < 1'
+        op: 'Mnożymy wszystkie trzy części przez $3$'
+        why: 'Mnożenie przez liczbę dodatnią nie zmienia kierunku nierówności – zmieniłoby go dopiero mnożenie przez liczbę ujemną.'
+      - eq: '-3 < 2m - 1 < 3'
+        op: 'Dodajemy $1$ do wszystkich części'
+      - eq: '-2 < 2m < 4'
+        op: 'Dzielimy wszystkie części przez $2$'
+        why: 'Dzielimy przez liczbę dodatnią, więc znaki nierówności zostają.'
+    final: '-1 < m < 2'
+  - label: 'Suma równa $6$'
+    task: '\frac{a_1}{1 - q} = 6'
+    steps:
+      - eq: '\frac{4}{1 - \frac{2m - 1}{3}} = 6'
+        op: 'Mianownik zapisujemy jako jeden ułamek: $1 = \frac{3}{3}$'
+        why: 'Dla $m \in (-1;\; 2)$ szereg jest zbieżny, więc wolno użyć wzoru na sumę. Odejmujemy cały licznik $2m - 1$, więc zmieniają się znaki obu jego składników: $3 - (2m - 1) = 3 - 2m + 1 = 4 - 2m$.'
+      - eq: '\frac{4}{\frac{4 - 2m}{3}} = 6'
+        op: 'Dzielenie przez ułamek zamieniamy na mnożenie przez odwrotność'
+        why: '$4 \cdot \frac{3}{4 - 2m} = \frac{12}{4 - 2m}$.'
+      - eq: '\frac{12}{4 - 2m} = 6'
+        op: 'Mnożymy obie strony przez $4 - 2m$'
+        why: 'Dla $m < 2$ mamy $2m < 4$, więc $4 - 2m > 0$ – mnożymy przez liczbę różną od zera, a to zachowuje równoważność.'
+      - eq: '12 = 6(4 - 2m)'
+        op: 'Dzielimy obie strony przez $6$'
+      - eq: '2 = 4 - 2m'
+        op: 'Dodajemy $2m$ do obu stron'
+      - eq: '2 + 2m = 4'
+        op: 'Odejmujemy $2$ od obu stron'
+      - eq: '2m = 2'
+        op: 'Dzielimy obie strony przez $2$'
+    final: 'm = 1'
+result: 'Liczba $m = 1$ należy do przedziału zbieżności $(-1;\; 2)$, więc ją przyjmujemy. Sprawdzenie: dla $m = 1$ iloraz $q = \frac{1}{3}$, a $\frac{4}{1 - \frac{1}{3}} = \frac{4}{\frac{2}{3}} = 6$.'
 ```
 
 ## Sprawdź się

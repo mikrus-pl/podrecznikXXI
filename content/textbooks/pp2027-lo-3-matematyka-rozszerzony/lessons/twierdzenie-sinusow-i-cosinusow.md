@@ -130,60 +130,49 @@ text: |
 Skąd bierze się człon poprawkowy $-2ab\cos\gamma$? Wyprowadźmy twierdzenie cosinusów w trójkącie ostrokątnym, korzystając wyłącznie z twierdzenia Pitagorasa i definicji cosinusa.
 
 ```derivation
-title: 'Dowód: Wyprowadzenie twierdzenia cosinusów w trójkącie ostrokątnym'
+title: 'Dowód: twierdzenie cosinusów w trójkącie ostrokątnym'
 intro: 'W trójkącie ostrokątnym $\triangle ABC$ o bokach $a = \lvert BC \rvert$, $b = \lvert AC \rvert$, $c = \lvert AB \rvert$ i kącie $\gamma = \angle ACB$ opuszczamy wysokość $h = \lvert BD \rvert$ na bok $AC$. Spodek wysokości $D$ dzieli bok $AC$ na odcinki $x = \lvert CD \rvert$ oraz $b - x = \lvert DA \rvert$.'
+task: 'c^2 = a^2 + b^2 - 2ab\cos\gamma'
+idea: 'Wysokość $h$ dzieli trójkąt na dwa trójkąty prostokątne. W obu zapisujemy twierdzenie Pitagorasa i usuwamy wspólną, nieznaną wysokość $h$. Pomocniczy odcinek $x$ wyrażamy na końcu przez cosinus kąta $\gamma$ – i stąd we wzorze bierze się „poprawka” $-2ab\cos\gamma$ do twierdzenia Pitagorasa.'
 steps:
-  - label: Krok 1 – Zastosowanie twierdzenia Pitagorasa w trójkącie prostokątnym △ABD
-    text: 'Bok $c$ jest przeciwprostokątną trójkąta prostokątnego $\triangle ABD$ o przyprostokątnych $h$ oraz $b - x$.'
+  - text: 'Bok $c$ jest przeciwprostokątną trójkąta prostokątnego $\triangle ABD$ o przyprostokątnych $h$ oraz $b - x$:'
     eq: 'c^2 = h^2 + (b - x)^2'
-    op: 'Rozwijamy kwadrat różnicy $(b - x)^2$ ze wzoru skróconego mnożenia'
-    why: 'Chcemy wyodrębnić wyrażenie $h^2 + x^2$, które pojawia się w drugim trójkącie prostokątnym $\triangle CBD$.'
-  - label: Krok 2 – Rozwinięcie nawiasu
-    eq: 'c^2 = h^2 + b^2 - 2bx + x^2'
-    op: 'Zastępujemy sumę $h^2 + x^2$ kwadratem przeciwprostokątnej $a^2$'
-    why: 'W trójkącie prostokątnym $\triangle CBD$ przyprostokątne mają długości $h$ i $x$, a przeciwprostokątna ma długość $a$, więc z twierdzenia Pitagorasa $h^2 + x^2 = a^2$.'
-  - label: Krok 3 – Usunięcie wysokości h z równania
-    eq: 'c^2 = a^2 + b^2 - 2bx'
-    op: 'Wyrażamy odcinek $x$ przez bok $a$ oraz $\cos\gamma$, podstawiając $x = a\cos\gamma$'
-    why: 'W trójkącie prostokątnym $\triangle CBD$ zachodzi $\cos\gamma = \frac{x}{a}$, czyli $x = a\cos\gamma$. Dzięki temu pozbywamy się pomocniczego odcinka $x$.'
-  - label: Krok 4 – Ostateczna postać twierdzenia cosinusów
-    eq: 'c^2 = a^2 + b^2 - 2ab\cos\gamma'
-    note: 'Gdy kąt $\gamma$ jest rozwarty, spodek wysokości $D$ leży na przedłużeniu boku $AC$ poza wierzchołkiem $C$ w odległości $x = a\cos(180^\circ - \gamma) = -a\cos\gamma$. Wówczas przyprostokątna $\lvert DA \rvert$ w trójkącie $\triangle ABD$ ma długość $b + x$, więc $c^2 = h^2 + (b + x)^2 = (h^2 + x^2) + b^2 + 2bx = a^2 + b^2 - 2ab\cos\gamma$. Z kolei dla kąta prostego $\gamma = 90^\circ$ zachodzi $\cos 90^\circ = 0$, więc wzór sprowadza się wprost do twierdzenia Pitagorasa $c^2 = a^2 + b^2$ (a gdyby kąt przy wierzchołku $A$ był rozwarty przy ostrym kącie $\gamma$, mielibyśmy $\lvert DA \rvert = x - b$, ale $(x - b)^2 = (b - x)^2$). Wzór obowiązuje więc w każdym trójkącie.'
-result: 'Udowodniliśmy twierdzenie cosinusów: w każdym trójkącie zachodzi równość $c^2 = a^2 + b^2 - 2ab\cos\gamma$.'
+    op: 'Rozwijamy $(b - x)^2$ ze wzoru skróconego mnożenia'
+    why: '$(b - x)^2 = (b - x)(b - x) = b^2 - 2bx + x^2$ – mnożymy wyraz po wyrazie. Rozwijamy nawias, żeby wydobyć z niego $x^2$, które razem z $h^2$ da się zastąpić przez $a^2$.'
+  - eq: 'c^2 = h^2 + b^2 - 2bx + x^2'
+    op: 'Zastępujemy $h^2 + x^2$ przez $a^2$'
+    why: 'W drugim trójkącie prostokątnym $\triangle CBD$ przyprostokątne to $h$ i $x$, a przeciwprostokątna to $a$. Z twierdzenia Pitagorasa $h^2 + x^2 = a^2$ – tak znika wysokość $h$, której nie znamy.'
+  - eq: 'c^2 = a^2 + b^2 - 2bx'
+    op: 'Podstawiamy $x = a\cos\gamma$'
+    why: 'W trójkącie $\triangle CBD$ odcinek $x$ to przyprostokątna przyległa do kąta $\gamma$, a $a$ – przeciwprostokątna. Z definicji cosinusa $\cos\gamma = \frac{x}{a}$, więc $x = a\cos\gamma$: pomocniczy odcinek wyrażamy przez boki i kąt trójkąta.'
+final: 'c^2 = a^2 + b^2 - 2ab\cos\gamma'
+result: 'Wzór obowiązuje w każdym trójkącie. Gdy kąt $\gamma$ jest rozwarty, spodek wysokości $D$ leży na przedłużeniu boku $AC$ poza wierzchołkiem $C$ w odległości $x = a\cos(180^\circ - \gamma) = -a\cos\gamma$. Wtedy $\lvert DA \rvert = b + x$, więc $c^2 = h^2 + (b + x)^2 = (h^2 + x^2) + b^2 + 2bx = a^2 + b^2 - 2ab\cos\gamma$. Dla kąta prostego $\cos 90^\circ = 0$ i wzór staje się twierdzeniem Pitagorasa $c^2 = a^2 + b^2$. Gdyby rozwarty był kąt przy wierzchołku $A$ (przy ostrym $\gamma$), mielibyśmy $\lvert DA \rvert = x - b$, ale $(x - b)^2 = (b - x)^2$.'
 ```
 
 Zobacz teraz, jak twierdzenie cosinusów pozwala wyznaczyć dokładną miarę kąta, gdy znasz wyłącznie długości wszystkich trzech boków trójkąta.
 
 ```derivation
-title: 'Przykład 1: Wyznaczenie kąta w trójkącie o znanych trzech bokach'
+title: 'Przykład 1: Kąt w trójkącie o znanych trzech bokach'
 intro: 'W trójkącie $\triangle ABC$ długości boków wynoszą $a = 5\text{ cm}$, $b = 7\text{ cm}$ oraz $c = 8\text{ cm}$. Wyznaczymy miarę kąta $\beta$ leżącego naprzeciw boku $b$.'
+task: 'b^2 = a^2 + c^2 - 2ac\cos\beta'
+idea: 'Twierdzenie cosinusów wiąże trzy boki z jednym kątem: po lewej stoi kwadrat boku leżącego naprzeciw szukanego kąta, czyli $b^2$. Znamy wszystkie boki, więc jedyną niewiadomą jest $\cos\beta$ – rozwiązujemy proste równanie, a potem odczytujemy kąt.'
 steps:
-  - label: Krok 1 – Zapisanie twierdzenia cosinusów dla boku b
-    text: 'Ponieważ szukamy kąta $\beta$, po lewej stronie równości stawiamy kwadrat boku leżącego naprzeciw tego kąta, czyli $b^2$.'
-    eq: 'b^2 = a^2 + c^2 - 2ac\cos\beta'
-    op: 'Podstawiamy długości $a = 5$, $b = 7$ oraz $c = 8$'
-    why: 'Wstawiamy dane liczbowe, aby otrzymać równanie liniowe względem niewiadomej $\cos\beta$.'
-  - label: Krok 2 – Obliczenie potęg i iloczynu
-    eq: '7^2 = 5^2 + 8^2 - 2 \cdot 5 \cdot 8 \cdot \cos\beta'
-    op: 'Wykonujemy potęgowania oraz mnożenie $2 \cdot 5 \cdot 8 = 80$'
-    why: 'Upraszczamy liczby po obu stronach równania.'
+  - eq: '7^2 = 5^2 + 8^2 - 2 \cdot 5 \cdot 8 \cdot \cos\beta'
+    op: 'Liczymy potęgi i iloczyn $2 \cdot 5 \cdot 8 = 80$'
   - eq: '49 = 25 + 64 - 80\cos\beta'
-    op: 'Dodajemy $25 + 64 = 89$, przenosimy $-80\cos\beta$ na lewą stronę, a $49$ na prawą'
-    why: 'Porządkujemy równanie tak, aby wyraz z niewiadomą $\cos\beta$ miał znak dodatni.'
-  - eq: '80\cos\beta = 89 - 49'
-    op: 'Obliczamy różnicę $89 - 49 = 40$ i dzielimy obie strony przez $80$'
-    why: 'Wyznaczamy dokładną wartość $\cos\beta$.'
-  - label: Krok 3 – Wyznaczenie wartości cos β
-    eq: '\cos\beta = \frac{40}{80}'
-    op: 'Skracamy ułamek przez $40$'
-    why: 'Sprowadzamy wartość cosinusa do najprostszego ułamka zwykłego.'
-  - eq: '\cos\beta = \frac{1}{2}'
-    op: 'Odczytujemy jedyny kąt z przedziału $(0^\circ;\, 180^\circ)$, którego cosinus wynosi $\frac{1}{2}$'
-    why: 'Funkcja cosinus jest ściśle malejąca na przedziale $(0^\circ;\, 180^\circ)$, więc każdej wartości $\cos\beta \in (-1;\, 1)$ odpowiada dokładnie jedna miara kąta trójkąta.'
-  - label: Krok 4 – Odczytanie miary kąta β
-    eq: '\beta = 60^\circ'
-    note: 'Zauważ ogromną zaletę twierdzenia cosinusów: funkcja cosinus jednoznacznie odróżnia kąt ostry ($\cos\beta > 0$) od kąta rozwartego ($\cos\beta < 0$), więc nie ma tu żadnej dwuznaczności.'
-result: 'Kąt $\beta$ leżący naprzeciw boku długości $7\text{ cm}$ ma miarę dokładnie $60^\circ$.'
+    op: 'Dodajemy $25 + 64 = 89$'
+  - eq: '49 = 89 - 80\cos\beta'
+    op: 'Dodajemy $80\cos\beta$ do obu stron'
+    why: 'Wyraz z niewiadomą przenosimy tam, gdzie będzie miał znak plus. Dodanie tego samego do obu stron zachowuje równość – jak dołożenie tego samego odważnika na obie szalki.'
+  - eq: '49 + 80\cos\beta = 89'
+    op: 'Odejmujemy $49$ od obu stron'
+  - eq: '80\cos\beta = 89 - 49 = 40'
+    op: 'Dzielimy obie strony przez $80$'
+  - eq: '\cos\beta = \frac{40}{80} = \frac{1}{2}'
+    op: 'Odczytujemy kąt z przedziału $(0^\circ;\, 180^\circ)$'
+    why: 'Na tym przedziale cosinus tylko maleje – punkt na okręgu przesuwa się z prawej strony na lewą – więc każdą wartość przyjmuje dokładnie raz. Cosinus równy $\frac{1}{2}$ ma kąt $60^\circ$ i tylko on.'
+final: '\beta = 60^\circ'
+result: 'Kąt $\beta$ naprzeciw boku $7\text{ cm}$ ma dokładnie $60^\circ$. Twierdzenie cosinusów nie zostawia wątpliwości: znak cosinusa odróżnia kąt ostry ($\cos\beta > 0$) od rozwartego ($\cos\beta < 0$).'
 ```
 
 ## Twierdzenie odwrotne do twierdzenia Pitagorasa i rozpoznawanie rodzaju trójkąta
@@ -193,28 +182,26 @@ Starożytni egipscy mierniczowie potrafili wytyczyć idealny kąt prosty na polu
 Dzięki twierdzeniu cosinusów nie tylko udowodnimy twierdzenie odwrotne w czterech przejrzystych krokach, lecz jednocześnie zyskamy pełny test pozwalający sklasyfikować **każdy** trójkąt jako ostrokątny, prostokątny lub rozwartokątny wyłącznie na podstawie długości jego boków.
 
 ```derivation
-title: 'Dowód: Twierdzenie odwrotne do twierdzenia Pitagorasa z twierdzenia cosinusów'
+title: 'Dowód: twierdzenie odwrotne do twierdzenia Pitagorasa'
 intro: 'Zakładamy, że boki trójkąta $\triangle ABC$ o długościach $a, b, c$ spełniają równość $a^2 + b^2 = c^2$. Udowodnimy, że kąt $\gamma = \angle ACB$ leżący naprzeciw boku $c$ jest kątem prostym.'
+task: 'a^2 + b^2 = c^2 \implies \gamma = 90^\circ'
+idea: 'Twierdzenie cosinusów działa w każdym trójkącie. Zestawiamy je z założeniem $a^2 + b^2 = c^2$: „poprawka” $-2ab\cos\gamma$ musi wtedy być zerem, a to wymusza $\cos\gamma = 0$.'
 steps:
-  - label: Krok 1 – Zapisanie twierdzenia cosinusów dla boku c
-    text: 'Twierdzenie cosinusów zachodzi w każdym trójkącie, niezależnie od tego, jakie miary mają jego kąty.'
+  - text: 'Twierdzenie cosinusów zachodzi w każdym trójkącie, niezależnie od miar jego kątów:'
     eq: 'c^2 = a^2 + b^2 - 2ab\cos\gamma'
-    op: 'Korzystamy z założenia i podstawiamy $a^2 + b^2$ za $c^2$ po lewej stronie'
-    why: 'Chcemy powiązać założenie $a^2 + b^2 = c^2$ z wartością $\cos\gamma$.'
-  - label: Krok 2 – Podstawienie założenia
-    eq: 'a^2 + b^2 = a^2 + b^2 - 2ab\cos\gamma'
-    op: 'Odejmujemy sumę $a^2 + b^2$ od obu stron równości'
-    why: 'Po odjęciu tych samych dodatnich składników po lewej stronie zostaje zero.'
+    op: 'Z założenia podstawiamy $a^2 + b^2$ w miejsce $c^2$'
+    why: 'Założenie mówi, że $c^2$ i $a^2 + b^2$ to ta sama liczba, więc jedną możemy zastąpić drugą.'
+  - eq: 'a^2 + b^2 = a^2 + b^2 - 2ab\cos\gamma'
+    op: 'Odejmujemy $a^2 + b^2$ od obu stron'
+    why: 'Odjęcie tego samego od obu stron zachowuje równość; po lewej zostaje $0$.'
   - eq: '0 = -2ab\cos\gamma'
-    op: 'Dzielimy obie strony równania przez $-2ab$'
-    why: 'Długości boków trójkąta spełniają warunki $a > 0$ oraz $b > 0$, więc iloczyn $-2ab$ jest różny od zera i dzielenie jest w pełni uprawnione.'
-  - label: Krok 3 – Wyznaczenie cosinusa i miary kąta γ
-    eq: '\cos\gamma = 0'
-    op: 'Wyznaczamy jedyny kąt trójkąta z przedziału $(0^\circ;\, 180^\circ)$ spełniający $\cos\gamma = 0$'
-    why: 'Wśród kątów o miarach między $0^\circ$ a $180^\circ$ cosinus zeruje się wyłącznie dla kąta prostego.'
-  - eq: '\gamma = 90^\circ'
-    note: 'Warto wiedzieć, że w czystej geometrii syntetycznej to samo twierdzenie dowodzi się również bez trygonometrii, budując pomocniczy trójkąt prostokątny o przyprostokątnych $a, b$ i powołując się na cechę przystawania BBB.'
-result: 'Jeżeli w trójkącie zachodzi równość $a^2 + b^2 = c^2$, to kąt leżący naprzeciw boku $c$ ma miarę $90^\circ$, więc trójkąt jest prostokątny.'
+    op: 'Dzielimy obie strony przez $-2ab$'
+    why: 'Wolno, bo $a > 0$ i $b > 0$ (to długości boków), więc $-2ab \neq 0$. Zero podzielone przez liczbę różną od zera daje zero.'
+  - eq: '\cos\gamma = 0'
+    op: 'Szukamy kąta trójkąta o cosinusie $0$'
+    why: 'Kąt trójkąta leży między $0^\circ$ a $180^\circ$. Cosinus to pierwsza współrzędna punktu na okręgu jednostkowym – na tym przedziale jest zerem tylko na osi $OY$, czyli dla kąta $90^\circ$.'
+final: '\gamma = 90^\circ'
+result: 'Jeżeli w trójkącie $a^2 + b^2 = c^2$, to kąt naprzeciw boku $c$ jest prosty, więc trójkąt jest prostokątny. To samo twierdzenie da się udowodnić bez trygonometrii: buduje się pomocniczy trójkąt prostokątny o przyprostokątnych $a, b$ i korzysta z cechy przystawania BBB.'
 ```
 
 ```callout
@@ -315,40 +302,32 @@ text: |
 ```
 
 ```derivation
-title: 'Przykład 2: Wyznaczenie boku i promienia okręgu opisanego z twierdzenia sinusów'
+title: 'Przykład 2: Promień okręgu opisanego i bok z twierdzenia sinusów'
 intro: 'W trójkącie $\triangle ABC$ bok $a = \lvert BC \rvert$ ma długość $6\sqrt{2}\text{ cm}$, kąt $\alpha = \angle BAC$ wynosi $45^\circ$, a kąt $\beta = \angle ABC$ wynosi $60^\circ$. Obliczymy promień $R$ okręgu opisanego na tym trójkącie oraz długość boku $b = \lvert AC \rvert$.'
-steps:
-  - label: Krok 1 – Zapisanie pary (bok, kąt naprzeciw) z twierdzenia sinusów
-    text: 'Znamy parę tworzoną przez bok $a = 6\sqrt{2}$ oraz kąt naprzeciw tego boku $\alpha = 45^\circ$. Pozwala to w jednym kroku wyznaczyć średnicę $2R$.'
-    eq: '\frac{a}{\sin\alpha} = 2R'
-    op: 'Podstawiamy $a = 6\sqrt{2}$ oraz $\sin 45^\circ = \frac{\sqrt{2}}{2}$'
-    why: 'Zamiast dzielić przez ułamek, zobaczymy, jak pierwiastki $\sqrt{2}$ skracają się ze sobą.'
-  - label: Krok 2 – Podstawienie wartości liczbowych
-    eq: '\frac{6\sqrt{2}}{\frac{\sqrt{2}}{2}} = 2R'
-    op: 'Zamieniamy dzielenie przez $\frac{\sqrt{2}}{2}$ na mnożenie przez odwrotność $\frac{2}{\sqrt{2}}$'
-    why: 'W ten sposób bezpiecznie upraszczamy ułamek piętrowy.'
-  - eq: '6\sqrt{2} \cdot \frac{2}{\sqrt{2}} = 2R'
-    op: 'Skracamy $\sqrt{2}$ i mnożymy $6 \cdot 2$'
-    why: 'Otrzymujemy dokładną długość średnicy $2R$.'
-  - label: Krok 3 – Wyznaczenie średnicy 2R
-    eq: '2R = 12'
-    op: 'Dzielimy obie strony przez $2$'
-    why: 'Promień okręgu opisanego stanowi połowę średnicy $2R = 12$.'
-  - label: Krok 4 – Wartość promienia R
-    eq: 'R = 6\text{ cm}'
-    op: 'Korzystamy z drugiej części twierdzenia sinusów: $\frac{b}{\sin\beta} = 2R$'
-    why: 'Skoro znamy już wartość $2R = 12$ oraz kąt $\beta = 60^\circ$, w jednym kroku wyznaczymy długość boku $b$.'
-  - label: Krok 5 – Zapisanie równania na długość boku b
-    eq: '\frac{b}{\sin 60^\circ} = 12'
-    op: 'Mnożymy obie strony przez $\sin 60^\circ = \frac{\sqrt{3}}{2}$'
-    why: 'Izolujemy szukaną długość boku $b$ po lewej stronie równości.'
-  - eq: 'b = 12 \cdot \frac{\sqrt{3}}{2}'
-    op: 'Dzielimy $12$ przez $2$'
-    why: 'Upraszczamy iloczyn do najprostszej postaci z pierwiastkiem.'
-  - label: Krok 6 – Długość boku b
-    eq: 'b = 6\sqrt{3}\text{ cm}'
-    note: 'Szybka kontrola geometrii: skoro $\beta = 60^\circ > 45^\circ = \alpha$, bok $b = 6\sqrt{3} \approx 10{,}39\text{ cm}$ musi być dłuższy od boku $a = 6\sqrt{2} \approx 8{,}49\text{ cm}$ – wynik zgadza się z własnością trójkąta.'
-result: 'Promień okręgu opisanego wynosi $R = 6\text{ cm}$, a bok $b$ ma długość $6\sqrt{3}\text{ cm}$.'
+idea: 'Twierdzenie sinusów: w każdym trójkącie stosunek boku do sinusa kąta leżącego naprzeciw jest taki sam i równy średnicy okręgu opisanego, $\frac{a}{\sin\alpha} = \frac{b}{\sin\beta} = 2R$. Znamy pełną parę „bok – kąt naprzeciw” ($a$ i $\alpha$), więc od razu mamy $2R$. Ta sama średnica daje potem bok $b$.'
+parts:
+  - label: 'Promień $R$'
+    task: '\frac{a}{\sin\alpha} = 2R'
+    steps:
+      - eq: '\frac{6\sqrt{2}}{\frac{\sqrt{2}}{2}} = 2R'
+        op: 'Dzielenie przez $\frac{\sqrt{2}}{2}$ zamieniamy na mnożenie przez $\frac{2}{\sqrt{2}}$'
+        why: 'Podstawiliśmy $a = 6\sqrt{2}$ i $\sin 45^\circ = \frac{\sqrt{2}}{2}$. Dzielenie przez ułamek to mnożenie przez jego odwrotność – iloczyn $\frac{\sqrt{2}}{2} \cdot \frac{2}{\sqrt{2}}$ daje $1$.'
+      - eq: '6\sqrt{2} \cdot \frac{2}{\sqrt{2}} = 2R'
+        op: 'Skracamy $\sqrt{2}$ i mnożymy $6 \cdot 2$'
+      - eq: '2R = 12'
+        op: 'Dzielimy obie strony przez $2$'
+        why: 'Promień to połowa średnicy.'
+    final: 'R = 6\text{ cm}'
+  - label: 'Bok $b$'
+    task: '\frac{b}{\sin\beta} = 2R'
+    steps:
+      - eq: '\frac{b}{\sin 60^\circ} = 12'
+        op: 'Mnożymy obie strony przez $\sin 60^\circ = \frac{\sqrt{3}}{2}$'
+        why: 'Ta sama średnica $2R = 12$ obowiązuje dla każdej pary „bok – kąt naprzeciw”. Mnożenie obu stron przez liczbę różną od zera zachowuje równość i zostawia po lewej samo $b$.'
+      - eq: 'b = 12 \cdot \frac{\sqrt{3}}{2}'
+        op: 'Dzielimy $12$ przez $2$'
+    final: 'b = 6\sqrt{3}\text{ cm}'
+result: 'Kontrola: $\beta = 60^\circ > 45^\circ = \alpha$, więc bok $b = 6\sqrt{3} \approx 10{,}39\text{ cm}$ musi być dłuższy od boku $a = 6\sqrt{2} \approx 8{,}49\text{ cm}$ – i jest. W trójkącie naprzeciw większego kąta leży dłuższy bok.'
 ```
 
 ```callout
@@ -377,119 +356,106 @@ pairs:
 ## Zadania do samodzielnego rozwiązania
 
 ```reveal
-title: 'Zadanie 1: Połączenie twierdzenia cosinusów i twierdzenia sinusów'
+title: 'Zadanie 1: Twierdzenie cosinusów, a potem sinusów'
 prompt: 'W trójkącie $\triangle ABC$ boki mają długości $\lvert BC \rvert = 8\text{ cm}$ oraz $\lvert AC \rvert = 7\text{ cm}$, a kąt między tymi bokami wynosi $\angle ACB = 120^\circ$. Oblicz długość trzeciego boku $\lvert AB \rvert$ oraz promień $R$ okręgu opisanego na trójkącie $\triangle ABC$.'
 hint: 'Najpierw użyj twierdzenia cosinusów dla kąta $120^\circ$ (pamiętaj, że $\cos 120^\circ = -\frac{1}{2}$), aby obliczyć bok $c = \lvert AB \rvert$. Gdy będziesz znać bok $c$ i leżący naprzeciw kąt $120^\circ$, zastosuj twierdzenie sinusów do wyznaczenia $R$.'
-steps:
-  - label: Krok 1 – Zapisanie twierdzenia cosinusów dla boku c = |AB|
-    text: 'Oznaczamy $a = 8$, $b = 7$, $\gamma = 120^\circ$ oraz $c = \lvert AB \rvert$.'
-    eq: 'c^2 = a^2 + b^2 - 2ab\cos\gamma'
-    op: 'Podstawiamy $a = 8$, $b = 7$ oraz $\cos 120^\circ = -\frac{1}{2}$'
-    why: 'Znamy dwa boki i kąt zawarty między nimi, więc twierdzenie cosinusów od razu wyznacza kwadrat trzeciego boku.'
-  - label: Krok 2 – Podstawienie danych liczbowych
-    eq: 'c^2 = 8^2 + 7^2 - 2 \cdot 8 \cdot 7 \cdot \left(-\frac{1}{2}\right)'
-    op: 'Wykonujemy potęgowania ($8^2 = 64$, $7^2 = 49$) oraz mnożenie $-2 \cdot \left(-\frac{1}{2}\right) = +1$'
-    why: 'Iloczyn dwóch liczb ujemnych daje znak plus – bok naprzeciw kąta rozwartego musi być dłuższy niż w trójkącie prostokątnym.'
-  - eq: 'c^2 = 64 + 49 + 56'
-    op: 'Dodajemy trzy otrzymane liczby'
-    why: 'Suma $64 + 49 + 56$ jest dokładnym kwadratem liczby całkowitej.'
-  - eq: 'c^2 = 169'
-    op: 'Wyciągamy pierwiastek kwadratowy, pamiętając, że długość boku $c$ jest dodatnia'
-    why: 'Liczba $169$ równa się $13^2$, więc dodatnie rozwiązanie to $13$.'
-  - eq: 'c = 13\text{ cm}'
-    op: 'Stosujemy twierdzenie sinusów dla pary $(c,\, \gamma)$, aby obliczyć promień $R$'
-    why: 'Znamy już bok $c = 13$ oraz kąt naprzeciw tego boku $\gamma = 120^\circ$.'
-  - label: Krok 3 – Wyznaczenie promienia okręgu opisanego R
-    eq: '2R = \frac{c}{\sin 120^\circ}'
-    op: 'Podstawiamy $c = 13$ oraz $\sin 120^\circ = \frac{\sqrt{3}}{2}$'
-    why: 'Sinus kąta rozwartego $120^\circ$ jest dodatni i równy $\sin 60^\circ$.'
-  - eq: '2R = \frac{13}{\frac{\sqrt{3}}{2}}'
-    op: 'Zamieniamy dzielenie przez $\frac{\sqrt{3}}{2}$ na mnożenie przez odwrotność $\frac{2}{\sqrt{3}}$'
-    why: 'Pozbywamy się ułamka piętrowego po prawej stronie.'
-  - eq: '2R = \frac{26}{\sqrt{3}}'
-    op: 'Dzielimy obie strony przez $2$'
-    why: 'Wyznaczamy promień $R$ z równania na średnicę $2R$.'
-  - eq: 'R = \frac{13}{\sqrt{3}}'
-    op: 'Usuwamy niewymierność z mianownika, mnożąc licznik i mianownik przez $\sqrt{3}$'
-    why: 'Zapisujemy promień w standardowej postaci z wymiernym mianownikiem.'
-  - label: Krok 4 – Ostateczna wartość promienia R
-    eq: 'R = \frac{13\sqrt{3}}{3}\text{ cm}'
-    note: 'Wartość przybliżona promienia wynosi $R \approx 7{,}51\text{ cm}$, a średnica (z dokładnej postaci $\frac{26\sqrt{3}}{3}$) wynosi $2R \approx 15{,}01\text{ cm}$, więc jest większa od najdłuższego boku $13\text{ cm}$ – warunek geometryczny jest spełniony.'
-result: 'Bok $\lvert AB \rvert$ ma długość $13\text{ cm}$, a promień okręgu opisanego wynosi $R = \frac{13\sqrt{3}}{3}\text{ cm}$.'
+idea: 'Znamy dwa boki i kąt między nimi – twierdzenie cosinusów od razu daje trzeci bok. Wtedy mamy pełną parę „bok $c$ – kąt naprzeciw $\gamma$”, a twierdzenie sinusów $\frac{c}{\sin\gamma} = 2R$ daje średnicę okręgu opisanego. Oznaczamy $a = 8$, $b = 7$, $\gamma = 120^\circ$, $c = \lvert AB \rvert$.'
+parts:
+  - label: 'Bok $c = \lvert AB \rvert$'
+    task: 'c^2 = a^2 + b^2 - 2ab\cos\gamma'
+    steps:
+      - eq: 'c^2 = 8^2 + 7^2 - 2 \cdot 8 \cdot 7 \cdot \left(-\frac{1}{2}\right)'
+        op: 'Liczymy: $8^2 = 64$, $7^2 = 49$, $-2 \cdot 8 \cdot 7 \cdot \left(-\frac{1}{2}\right) = +56$'
+        why: 'Podstawiliśmy $\cos 120^\circ = -\frac{1}{2}$. Kąt rozwarty ma cosinus ujemny, więc „poprawka” $-2ab\cos\gamma$ jest dodatnia: bok naprzeciw kąta rozwartego jest dłuższy niż przeciwprostokątna przy kącie prostym ($\sqrt{64 + 49}$).'
+      - eq: 'c^2 = 64 + 49 + 56 = 169'
+        op: 'Pierwiastkujemy'
+        why: 'Długość boku jest dodatnia, a $13 \cdot 13 = 169$.'
+    final: 'c = 13\text{ cm}'
+  - label: 'Promień $R$'
+    task: '2R = \frac{c}{\sin\gamma}'
+    steps:
+      - eq: '2R = \frac{13}{\frac{\sqrt{3}}{2}}'
+        op: 'Dzielenie przez $\frac{\sqrt{3}}{2}$ zamieniamy na mnożenie przez $\frac{2}{\sqrt{3}}$'
+        why: 'Podstawiliśmy $\sin 120^\circ = \frac{\sqrt{3}}{2}$. Kąty $120^\circ$ i $60^\circ$ dopełniają się do $180^\circ$; ich punkty na okręgu są symetryczne względem osi $OY$, leżą na tej samej wysokości – więc mają ten sam sinus.'
+      - eq: '2R = \frac{26}{\sqrt{3}}'
+        op: 'Dzielimy obie strony przez $2$'
+      - eq: 'R = \frac{13}{\sqrt{3}}'
+        op: 'Mnożymy licznik i mianownik przez $\sqrt{3}$'
+        why: 'To mnożenie przez $1$ – wartość się nie zmienia, a $\sqrt{3} \cdot \sqrt{3} = 3$ usuwa pierwiastek z mianownika.'
+    final: 'R = \frac{13\sqrt{3}}{3}\text{ cm}'
+result: 'Kontrola: $R \approx 7{,}51\text{ cm}$, więc średnica $2R = \frac{26\sqrt{3}}{3} \approx 15{,}01\text{ cm}$ jest dłuższa od najdłuższego boku $13\text{ cm}$. Tak musi być: każdy bok to cięciwa okręgu opisanego, a żadna cięciwa nie jest dłuższa od średnicy.'
 ```
 
 ```reveal
-title: 'Zadanie 2: Twierdzenie odwrotne do Pitagorasa i własności trójkąta'
+title: 'Zadanie 2: Rodzaj trójkąta z długości boków'
 prompt: 'Dane są długości trzech boków trójkąta: $a = 8\text{ cm}$, $b = 15\text{ cm}$ oraz $c = 17\text{ cm}$. Rozstrzygnij, czy ten trójkąt jest ostrokątny, prostokątny czy rozwartokątny, a następnie oblicz jego pole oraz promień okręgu opisanego na tym trójkącie.'
 hint: 'Sprawdź najpierw nierówność trójkąta, a potem porównaj sumę kwadratów dwóch krótszych boków $a^2 + b^2$ z kwadratem najdłuższego boku $c^2$. Jeśli okaże się, że trójkąt jest prostokątny, pole i promień okręgu opisanego obliczysz w jednym kroku.'
-steps:
-  - label: Krok 1 – Sprawdzenie nierówności trójkąta i sumy kwadratów krótszych boków
-    text: 'Najdłuższym bokiem jest $c = 17\text{ cm}$. Ponieważ suma dwóch krótszych boków $8 + 15 = 23$ jest większa od $17$, taki trójkąt istnieje. Porównujemy teraz $a^2 + b^2$ oraz $c^2$.'
-    eq: 'a^2 + b^2 = 8^2 + 15^2'
-    op: 'Obliczamy kwadraty $8^2 = 64$ i $15^2 = 225$, a następnie je dodajemy'
-    why: 'Wyznaczamy dokładną wartość sumy kwadratów dwóch krótszych boków.'
-  - eq: 'a^2 + b^2 = 289'
-    op: 'Obliczamy kwadrat najdłuższego boku $c = 17$'
-    why: 'Chcemy porównać sumę $a^2 + b^2$ z wartością $c^2$.'
-  - eq: 'c^2 = 17^2'
-    op: 'Obliczamy $17 \cdot 17 = 289$'
-    why: 'Oba wyrażenia można teraz bezpośrednio porównać.'
-  - eq: 'c^2 = 289'
-    op: 'Zestawiamy oba wyniki ($a^2 + b^2 = 289 = c^2$) i powołujemy się na twierdzenie odwrotne do twierdzenia Pitagorasa'
-    why: 'Ponieważ zachodzi ścisła równość $a^2 + b^2 = c^2$, kąt leżący naprzeciw boku $c = 17\text{ cm}$ ma miarę $90^\circ$.'
-  - label: Krok 2 – Wniosek o rodzaju trójkąta i wzór na pole
-    text: 'Trójkąt jest prostokątny o przyprostokątnych $a = 8\text{ cm}$ i $b = 15\text{ cm}$ oraz przeciwprostokątnej $c = 17\text{ cm}$.'
-    eq: 'P = \frac{1}{2} \cdot 8 \cdot 15'
-    op: 'Wykonujemy mnożenie $\frac{1}{2} \cdot 8 = 4$ oraz $4 \cdot 15$'
-    why: 'W trójkącie prostokątnym dwie przyprostokątne tworzą parę podstawy i wysokości.'
-  - eq: 'P = 60\text{ cm}^2'
-    op: 'Wyznaczamy promień okręgu opisanego z własności przeciwprostokątnej (lub z twierdzenia sinusów)'
-    why: 'W trójkącie prostokątnym przeciwprostokątna jest średnicą okręgu opisanego, co potwierdza także twierdzenie sinusów: $2R = \frac{17}{\sin 90^\circ} = 17$.'
-  - label: Krok 3 – Wyznaczenie promienia okręgu opisanego R
-    eq: 'R = \frac{17}{2}'
-    op: 'Zapisujemy ułamek w postaci dziesiętnej'
-    why: 'Dzielenie $17$ przez $2$ daje dokładną liczbę $8{,}5$.'
-  - eq: 'R = 8{,}5\text{ cm}'
-    note: 'Zauważ, jak twierdzenie odwrotne do Pitagorasa znacząco uprościło zarówno obliczenie pola, jak i wyznaczenie promienia $R$.'
-result: 'Trójkąt jest prostokątny (kąt prosty leży naprzeciw boku $17\text{ cm}$), jego pole wynosi $60\text{ cm}^2$, a promień okręgu opisanego jest równy $8{,}5\text{ cm}$.'
+idea: 'Rodzaj trójkąta rozpoznajemy po bokach: porównujemy sumę kwadratów dwóch krótszych boków z kwadratem najdłuższego. Równość oznacza kąt prosty (twierdzenie odwrotne do twierdzenia Pitagorasa) – a wtedy pole i promień liczy się najprościej.'
+parts:
+  - label: 'Rodzaj trójkąta'
+    task: 'a^2 + b^2 \quad \text{i} \quad c^2'
+    steps:
+      - text: 'Najdłuższy bok to $c = 17\text{ cm}$, a $8 + 15 = 23 > 17$, więc taki trójkąt istnieje.'
+        eq: 'a^2 + b^2 = 8^2 + 15^2 = 64 + 225 = 289'
+        op: 'Teraz kwadrat najdłuższego boku'
+      - eq: 'c^2 = 17^2 = 289'
+        op: 'Porównujemy: $a^2 + b^2 = c^2$'
+        why: 'Z twierdzenia cosinusów $c^2 = a^2 + b^2 - 2ab\cos\gamma$. Skoro $c^2 = a^2 + b^2$, „poprawka” $-2ab\cos\gamma$ jest zerem, więc $\cos\gamma = 0$ i $\gamma = 90^\circ$. Gdyby $c^2$ było większe od $a^2 + b^2$, kąt byłby rozwarty, a gdyby mniejsze – ostry.'
+    final: '\gamma = 90^\circ, \quad \text{trójkąt prostokątny}'
+  - label: 'Pole'
+    task: 'P = \frac{1}{2} \cdot a \cdot b'
+    steps:
+      - eq: 'P = \frac{1}{2} \cdot 8 \cdot 15'
+        op: 'Mnożymy: $\frac{1}{2} \cdot 8 = 4$, $4 \cdot 15 = 60$'
+        why: 'Przyprostokątne są do siebie prostopadłe, więc jedna jest wysokością opuszczoną na drugą. Trójkąt prostokątny to połowa prostokąta $8 \times 15$.'
+    final: 'P = 60\text{ cm}^2'
+  - label: 'Promień $R$'
+    task: '2R = \frac{c}{\sin\gamma}'
+    steps:
+      - eq: '2R = \frac{17}{\sin 90^\circ} = \frac{17}{1} = 17'
+        op: 'Dzielimy przez $2$'
+        why: 'Twierdzenie sinusów dla pary „przeciwprostokątna – kąt prosty”. Ponieważ $\sin 90^\circ = 1$, średnicą okręgu opisanego jest sama przeciwprostokątna – kąt prosty jest wpisany w półokrąg.'
+      - eq: 'R = \frac{17}{2}'
+    final: 'R = 8{,}5\text{ cm}'
+result: 'Twierdzenie odwrotne do twierdzenia Pitagorasa uprościło oba rachunki: przyprostokątne od razu dały pole, a przeciwprostokątna – średnicę okręgu opisanego.'
 ```
 
 ```reveal
-title: 'Zadanie 3: Przypadek dwóch możliwych kątów w twierdzeniu sinusów'
+title: 'Zadanie 3: Dwa możliwe kąty w twierdzeniu sinusów'
 prompt: 'W trójkącie $\triangle ABC$ dane są długości boków $\lvert AB \rvert = 6\sqrt{3}$ oraz $\lvert BC \rvert = 6$, a także miara kąta $\angle BAC = 30^\circ$. Wyznacz wszystkie możliwe miary kąta $\angle ACB$.'
 hint: 'Oznacz $\gamma = \angle ACB$ (ten kąt leży naprzeciw boku $\lvert AB \rvert = 6\sqrt{3}$). Wyznacz $\sin\gamma$ z twierdzenia sinusów, a potem koniecznie sprawdź oba kąty z przedziału $(0^\circ;\, 180^\circ)$ – ostry i rozwarty – czy z kątem $30^\circ$ tworzą poprawny trójkąt.'
-steps:
-  - label: Krok 1 – Ułożenie proporcji z twierdzenia sinusów
-    text: 'Oznaczamy $c = \lvert AB \rvert = 6\sqrt{3}$, $a = \lvert BC \rvert = 6$, $\alpha = \angle BAC = 30^\circ$ oraz szukany kąt $\gamma = \angle ACB$.'
-    eq: '\frac{c}{\sin\gamma} = \frac{a}{\sin\alpha}'
-    op: 'Podstawiamy $c = 6\sqrt{3}$, $a = 6$ oraz $\sin 30^\circ = \frac{1}{2}$'
-    why: 'Otrzymujemy równanie z jedną niewiadomą $\sin\gamma$.'
-  - label: Krok 2 – Podstawienie danych do proporcji
-    eq: '\frac{6\sqrt{3}}{\sin\gamma} = \frac{6}{\frac{1}{2}}'
-    op: 'Obliczamy prawą stronę ($\frac{6}{1/2} = 6 \cdot 2 = 12$)'
-    why: 'Dzielenie przez $\frac{1}{2}$ to mnożenie przez $2$.'
-  - eq: '\frac{6\sqrt{3}}{\sin\gamma} = 12'
-    op: 'Mnożymy obie strony przez $\sin\gamma$ i dzielimy przez $12$'
-    why: 'Izolujemy $\sin\gamma$ po lewej stronie równania.'
-  - eq: '\sin\gamma = \frac{6\sqrt{3}}{12}'
-    op: 'Skracamy ułamek przez $6$'
-    why: 'Otrzymujemy standardową wartość tablicową $\frac{\sqrt{3}}{2}$.'
-  - label: Krok 3 – Wyznaczenie wartości sin γ
-    eq: '\sin\gamma = \frac{\sqrt{3}}{2}'
-    op: 'Wypisujemy WSZYSTKIE kąty z przedziału $(0^\circ;\, 180^\circ)$ spełniające równanie $\sin\gamma = \frac{\sqrt{3}}{2}$'
-    why: 'W przedziale kątów trójkąta sinus przyjmuje wartość $\frac{\sqrt{3}}{2}$ dwukrotnie: dla kąta ostrego $60^\circ$ oraz dla kąta rozwartego $180^\circ - 60^\circ = 120^\circ$.'
-  - label: Krok 4 – Weryfikacja obu kandydatów na kąt trójkąta
-    eq: '\gamma_1 = 60^\circ \qquad \text{lub} \qquad \gamma_2 = 120^\circ'
-    op: 'Sprawdzamy trzeci kąt $\beta = 180^\circ - \alpha - \gamma$ w obu przypadkach'
-    why: 'Kandydat na kąt trójkąta jest dopuszczalny wtedy i tylko wtedy, gdy trzeci kąt $\beta$ pozostaje dodatni.'
-  - label: Krok 5 – Obliczenie trzeciego kąta dla obu wariantów
-    eq: '\beta_1 = 180^\circ - 30^\circ - 60^\circ \qquad \text{oraz} \qquad \beta_2 = 180^\circ - 30^\circ - 120^\circ'
-    op: 'Wykonujemy odejmowania'
-    why: 'Sprawdzamy, czy obie różnice są ściśle dodatnie.'
-  - label: Krok 6 – Sprawdzenie poprawności obu trójkątów
-    eq: '\beta_1 = 90^\circ > 0^\circ \qquad \text{oraz} \qquad \beta_2 = 30^\circ > 0^\circ'
-    note: 'W pierwszym wariancie powstaje trójkąt prostokątny o kątach $30^\circ, 60^\circ, 90^\circ$ i przeciwprostokątnej $\lvert AC \rvert = \frac{6}{\sin 30^\circ} = 12$. W drugim wariancie powstaje trójkąt równoramienny o kątach $30^\circ, 30^\circ, 120^\circ$ i trzecim boku $\lvert AC \rvert = 6$. Oba trójkąty spełniają wszystkie warunki zadania!'
-result: 'Kąt $\angle ACB$ może mieć miarę $60^\circ$ albo $120^\circ$ – oba przypadki są geometrycznie możliwe.'
+idea: 'Twierdzenie sinusów daje tylko $\sin\gamma$. A sinus to wysokość punktu na okręgu: prosta pozioma na tej wysokości tnie górny półokrąg w dwóch punktach, więc kąt ostry i kąt rozwarty mogą mieć ten sam sinus. Każdego kandydata sprawdzamy osobno – trzeci kąt trójkąta musi wyjść dodatni. Oznaczamy $c = \lvert AB \rvert = 6\sqrt{3}$, $a = \lvert BC \rvert = 6$, $\alpha = 30^\circ$, $\gamma = \angle ACB$ (leży naprzeciw $c$).'
+parts:
+  - label: 'Kandydaci na kąt $\gamma$'
+    task: '\frac{c}{\sin\gamma} = \frac{a}{\sin\alpha}'
+    steps:
+      - eq: '\frac{6\sqrt{3}}{\sin\gamma} = \frac{6}{\frac{1}{2}}'
+        op: 'Po prawej: dzielenie przez $\frac{1}{2}$ to mnożenie przez $2$'
+        why: 'Podstawiliśmy $\sin 30^\circ = \frac{1}{2}$. Połówka mieści się w szóstce dwanaście razy.'
+      - eq: '\frac{6\sqrt{3}}{\sin\gamma} = 12'
+        op: 'Mnożymy obie strony przez $\sin\gamma$'
+        why: 'Wolno, bo kąt trójkąta leży między $0^\circ$ a $180^\circ$, a tam $\sin\gamma > 0$. Niewiadoma przechodzi z mianownika na drugą stronę.'
+      - eq: '6\sqrt{3} = 12\sin\gamma'
+        op: 'Dzielimy obie strony przez $12$'
+      - eq: '\sin\gamma = \frac{6\sqrt{3}}{12} = \frac{\sqrt{3}}{2}'
+        op: 'Szukamy wszystkich kątów z przedziału $(0^\circ;\, 180^\circ)$ o tym sinusie'
+        why: 'W trójkącie sinus przyjmuje wartość $\frac{\sqrt{3}}{2}$ dwa razy: dla kąta ostrego $60^\circ$ i dla jego odbicia względem osi $OY$, czyli $180^\circ - 60^\circ = 120^\circ$. Oba punkty na okręgu leżą na tej samej wysokości.'
+    final: '\gamma_1 = 60^\circ \qquad \text{lub} \qquad \gamma_2 = 120^\circ'
+  - label: 'Przypadek $\gamma_1 = 60^\circ$'
+    task: '\beta_1 = 180^\circ - \alpha - \gamma_1'
+    steps:
+      - eq: '\beta_1 = 180^\circ - 30^\circ - 60^\circ'
+        op: 'Odejmujemy'
+        why: 'Suma kątów trójkąta to $180^\circ$, więc trzeci kąt to reszta. Trójkąt istnieje, jeśli ta reszta jest dodatnia.'
+    final: '\beta_1 = 90^\circ > 0^\circ'
+  - label: 'Przypadek $\gamma_2 = 120^\circ$'
+    task: '\beta_2 = 180^\circ - \alpha - \gamma_2'
+    steps:
+      - eq: '\beta_2 = 180^\circ - 30^\circ - 120^\circ'
+        op: 'Odejmujemy'
+        why: 'Kąt rozwarty zabiera więcej miejsca – trzeba sprawdzić, czy zostaje coś na trzeci kąt.'
+    final: '\beta_2 = 30^\circ > 0^\circ'
+result: 'Oba przypadki są możliwe, więc $\angle ACB$ może mieć **$60^\circ$ albo $120^\circ$**. W pierwszym powstaje trójkąt prostokątny o kątach $30^\circ, 60^\circ, 90^\circ$ i przeciwprostokątnej $\lvert AC \rvert = \frac{6}{\sin 30^\circ} = 12$. W drugim – trójkąt równoramienny o kątach $30^\circ, 30^\circ, 120^\circ$ i trzecim boku $\lvert AC \rvert = 6$.'
 ```
 
 ## Sprawdź się

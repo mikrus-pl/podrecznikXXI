@@ -60,20 +60,17 @@ Odpowiedź kryje się w chemii i fizyce wody:
 
 ```derivation
 title: 'Sprawdźmy to na liczbach – masa zapasu tłuszczu a masa glikogenu'
-intro: 'Policzmy, co to oznacza dla dorosłego szczupłego człowieka ważącego ok. $70\text{ kg}$ i mającego $12\text{ kg}$ ($12\,000\text{ g}$) zapasowego tłuszczu.'
+intro: 'Dane: szczupły dorosły ok. $70\text{ kg}$ z $12\text{ kg}$ ($12\,000\text{ g}$) tłuszczu zapasowego; tłuszcz daje $38\text{ kJ/g}$, suchy glikogen $17\text{ kJ/g}$; $1\text{ g}$ glikogenu wiąże ok. $3\text{ g}$ wody. Szukane: masa uwodnionego glikogenu o tej samej energii.'
+idea: 'Energia zapasu to masa razy wartość energetyczna – liczba kilodżuli z każdego grama. Tę samą energię dzielimy przez wartość energetyczną glikogenu i dostajemy jego masę. Na koniec doliczamy wodę: glikogen ma mnóstwo grup $-\text{OH}$, które przyciągają wodę, a hydrofobowy tłuszcz magazynuje się niemal bezwodnie.'
 steps:
-  - label: 'Krok 1 – Energia zmagazynowana w 12 kg tłuszczu'
-    text: 'Mnożymy masę tłuszczu przez jego wartość energetyczną ($38\text{ kJ/g}$):'
-    eq: 'E = 12\,000\text{ g} \cdot 38\text{ kJ/g} = 456\,000\text{ kJ}'
-    op: 'Dzielimy energię $E$ przez wartość energetyczną glikogenu ($17\text{ kJ/g}$)'
-    why: 'Sprawdzamy, jaką masę suchego glikogenu trzeba by zgromadzić, aby zmagazynować tę samą ilość energii ($456\,000\text{ kJ}$).'
-  - label: 'Krok 2 – Masa suchego glikogenu o tej samej energii'
-    eq: 'm_{\text{suchy}} = \frac{456\,000\text{ kJ}}{17\text{ kJ/g}} \approx 26\,824\text{ g}'
-    note: 'Po przeliczeniu gramów na kilogramy otrzymujemy $m_{\text{suchy}} \approx 26{,}8\text{ kg}$.'
-    op: 'Uwzględniamy wodę wiązaną przez glikogen (mnożymy masę przez $4$)'
-    why: 'Każdy $1\text{ g}$ glikogenu wiąże w komórkach ok. $3\text{ g}$ wody, więc $1\text{ g}$ suchego paliwa daje łącznie $1\text{ g} + 3\text{ g} = 4\text{ g}$ uwodnionego zapasu.'
-  - label: 'Krok 3 – Masa uwodnionego magazynu glikogenu'
-    eq: 'm_{\text{uwodniony}} = 26{,}8\text{ kg} \cdot 4 \approx 107\text{ kg}'
+  - eq: 'E = 12\,000\text{ g} \cdot 38\text{ kJ/g} = 456\,000\text{ kJ}'
+    op: 'Dzielimy przez wartość energetyczną glikogenu: $17\text{ kJ/g}$'
+    why: 'Gram glikogenu daje mniej niż połowę energii grama tłuszczu ($17 < 38\text{ kJ}$) – tłuszcz ma więcej bogatych w energię wiązań $\text{C}-\text{H}$. Tę samą energię musi więc nieść dużo większa masa glikogenu.'
+  - eq: 'm_{\text{suchy}} = \frac{456\,000\text{ kJ}}{17\text{ kJ/g}} \approx 26\,824\text{ g}'
+    note: 'To ok. $26{,}8\text{ kg}$.'
+    op: 'Mnożymy przez $4$ – doliczamy wodę'
+    why: 'Każdy $1\text{ g}$ glikogenu wiąże w komórkach ok. $3\text{ g}$ wody, więc jeden gram suchego paliwa to razem $1\text{ g} + 3\text{ g} = 4\text{ g}$ zapasu.'
+final: 'm_{\text{uwodniony}} = 26{,}8\text{ kg} \cdot 4 \approx 107\text{ kg}'
 result: 'Gdyby całą energię z $12\text{ kg}$ tłuszczu zapisać w uwodnionym glikogenie, magazyn ważyłby aż ok. **$107\text{ kg}$**! Zamiast sprawnego biegacza człowiek ledwo podniósłby się z ziemi.'
 ```
 
@@ -189,16 +186,14 @@ text: 'Glikogen wątrobowy ($80\text{–}100\text{ g}$) jest „bankiem publiczn
 ## Przykład rachunkowy krok po kroku
 
 ```derivation
-title: 'Przykład – Na jak długo wystarczy zapas glikogenu?'
-intro: 'Załóżmy, że dorosły biegacz ma w mięśniach i wątrobie zapas $450\text{ g}$ glikogenu. Podczas bardzo szybkiego biegu jego organizm zużywa energię w tempie ok. $3\,800\text{ kJ}$ na godzinę. Na jak długo wystarczyłaby energia z tego glikogenu, gdyby był jedynym paliwem?'
+title: 'Przykład – na jak długo wystarczy zapas glikogenu?'
+intro: 'Dane: zapas glikogenu w mięśniach i wątrobie $450\text{ g}$, wartość energetyczna węglowodanów $17\text{ kJ/g}$, tempo zużycia energii podczas bardzo szybkiego biegu ok. $3\,800\text{ kJ}$ na godzinę. Szukane: czas, na jaki wystarczyłby glikogen jako jedyne paliwo.'
+idea: 'Najpierw cała energia zapasu: masa razy wartość energetyczna. Czas to energia podzielona przez tempo, w jakim organizm ją zużywa – tak jak czas jazdy to paliwo w baku podzielone przez spalanie na godzinę.'
 steps:
-  - label: 'Krok 1 – Całkowita energia zmagazynowana w glikogenie'
-    text: 'Mnożymy masę glikogenu przez wartość energetyczną węglowodanów ($17\text{ kJ/g}$):'
-    eq: 'E = 450\text{ g} \cdot 17\text{ kJ/g} = 7\,650\text{ kJ}'
-    op: 'Dzielimy energię $E$ przez godzinowe tempo jej zużycia ($3\,800\text{ kJ/h}$)'
-    why: 'Iloraz dostępnej energii i tempa jej wydatkowania daje czas w godzinach – kilodżule ($\text{kJ}$) skracają się w ułamku i zostają godziny ($\text{h}$).'
-  - label: 'Krok 2 – Czas, na jaki wystarczy zapas energii'
-    eq: 't = \frac{7\,650\text{ kJ}}{3\,800\text{ kJ/h}} \approx 2{,}01\text{ h}'
+  - eq: 'E = 450\text{ g} \cdot 17\text{ kJ/g} = 7\,650\text{ kJ}'
+    op: 'Dzielimy przez tempo zużycia: $3\,800\text{ kJ/h}$'
+    why: 'Każda godzina biegu „zabiera” z zapasu $3\,800\text{ kJ}$. Pytamy, ile takich godzinnych porcji mieści się w $7\,650\text{ kJ}$ – kilodżule się skracają i zostają godziny.'
+final: 't = \frac{7\,650\text{ kJ}}{3\,800\text{ kJ/h}} \approx 2{,}01\text{ h}'
 result: 'Nawet gdyby biegacz spalił cały zapas glikogenu, energii wystarczyłoby zaledwie na około **$2$ godziny** intensywnego biegu! Właśnie dlatego maratończycy muszą umieć efektywnie spalać tłuszcze, a w trakcie biegu uzupełniają węglowodany (np. żele energetyczne lub napoje izotoniczne).'
 ```
 
@@ -217,21 +212,18 @@ pairs:
 title: 'Zadanie 1: Ile ważyłby „glikogenowy zamiennik” 1 kg tłuszczu?'
 prompt: 'Oblicz, jaką energię dostarcza $1\text{ kg}$ ($1\,000\text{ g}$) tłuszczu zapasowego ($38\text{ kJ/g}$). Następnie policz, ile ważyłby magazyn **uwodnionego glikogenu** o dokładnie takiej samej wartości energetycznej (przyjmij $17\text{ kJ/g}$ suchego glikogenu oraz $3\text{ g}$ wody wiązanej przez każdy $1\text{ g}$ glikogenu).'
 hint: 'Najpierw oblicz energię $1\,000\text{ g}$ tłuszczu, potem podziel ją przez $17\text{ kJ/g}$, a otrzymaną masę suchego glikogenu pomnóż przez $4$ ($1\text{ g}$ glikogenu $+ 3\text{ g}$ wody).'
+idea: 'Energia to masa razy wartość energetyczna. Tę samą energię dzielimy przez wartość energetyczną suchego glikogenu, a potem doliczamy wodę, którą glikogen wiąże dzięki swoim grupom $-\text{OH}$.'
 steps:
-  - label: 'Krok 1 – Energia z 1 kg tłuszczu'
-    text: 'Zamieniamy $1\text{ kg}$ na $1\,000\text{ g}$ i mnożymy przez gęstość energetyczną tłuszczu ($38\text{ kJ/g}$):'
+  - text: '$1\text{ kg} = 1\,000\text{ g}$ tłuszczu:'
     eq: 'E = 1\,000\text{ g} \cdot 38\text{ kJ/g} = 38\,000\text{ kJ}'
-    op: 'Dzielimy energię $E$ przez wartość energetyczną suchego glikogenu ($17\text{ kJ/g}$)'
-    why: 'Wyznaczamy masę samego suchego glikogenu potrzebną do przechowania dokładnie $38\,000\text{ kJ}$ energii.'
-  - label: 'Krok 2 – Masa suchego glikogenu'
-    eq: 'm_{\text{suchy}} = \frac{38\,000\text{ kJ}}{17\text{ kJ/g}} \approx 2\,235{,}3\text{ g}'
-    note: 'Po zamianie gramów na kilogramy to ok. $2{,}24\text{ kg}$.'
-    op: 'Mnożymy masę suchego glikogenu przez $4$, aby uwzględnić związaną wodę'
-    why: 'Każdy $1\text{ g}$ glikogenu wiąże $3\text{ g}$ wody, więc $1\text{ g}$ suchego polimeru odpowiada $4\text{ g}$ uwodnionego zapasu ($1\text{ g} + 3\text{ g} = 4\text{ g}$).'
-  - label: 'Krok 3 – Masa uwodnionego magazynu glikogenu'
-    eq: 'm_{\text{uwodniony}} = 2\,235{,}3\text{ g} \cdot 4 \approx 8\,941\text{ g}'
-    note: 'Po przeliczeniu na kilogramy otrzymujemy $m_{\text{uwodniony}} \approx 8{,}94\text{ kg}$.'
-result: 'Do zmagazynowania tej samej porcji energii, którą tłuszcz mieści w **$1\text{ kg}$**, uwodniony glikogen wymaga ok. **$8{,}94\text{ kg}$** – czyli niemal **$9\text{ kg}$** masy ciała!'
+    op: 'Dzielimy przez wartość energetyczną suchego glikogenu: $17\text{ kJ/g}$'
+    why: 'Szukamy masy glikogenu, która niesie te same $38\,000\text{ kJ}$. Jeden gram glikogenu daje tylko $17\text{ kJ}$, więc gramów potrzeba ponad dwa razy więcej.'
+  - eq: 'm_{\text{suchy}} = \frac{38\,000\text{ kJ}}{17\text{ kJ/g}} \approx 2\,235{,}3\text{ g}'
+    note: 'To ok. $2{,}24\text{ kg}$.'
+    op: 'Mnożymy przez $4$ – doliczamy wodę'
+    why: 'Każdy $1\text{ g}$ glikogenu wiąże $3\text{ g}$ wody, więc jeden gram suchego polimeru to $1\text{ g} + 3\text{ g} = 4\text{ g}$ uwodnionego zapasu.'
+final: 'm_{\text{uwodniony}} = 2\,235{,}3\text{ g} \cdot 4 \approx 8\,941\text{ g}'
+result: 'To ok. $8{,}94\text{ kg}$: do zmagazynowania energii, którą tłuszcz mieści w **$1\text{ kg}$**, uwodniony glikogen wymaga niemal **$9\text{ kg}$** masy ciała!'
 ```
 
 ```reveal

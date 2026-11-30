@@ -97,28 +97,24 @@ Sprawdźmy najpierw konkretny obraz: narysuj okrąg o środku $O$ i zaznacz na n
 
 ```derivation
 title: 'Dowód: Suma przeciwległych kątów czworokąta wpisanego w okrąg'
-intro: 'Niech czworokąt wypukły $ABCD$ będzie wpisany w okrąg o środku $O$. Oznaczmy miary jego kątów wewnętrznych przy wierzchołkach $A, B, C, D$ odpowiednio przez $\alpha, \beta, \gamma, \delta$. Udowodnimy, że $\alpha + \gamma = 180^\circ$ oraz $\beta + \delta = 180^\circ$.'
+intro: 'Założenie: czworokąt wypukły $ABCD$ jest wpisany w okrąg o środku $O$. Miary jego kątów wewnętrznych przy wierzchołkach $A, B, C, D$ oznaczamy odpowiednio przez $\alpha, \beta, \gamma, \delta$.'
+task: '\alpha + \gamma = 180^\circ, \qquad \beta + \delta = 180^\circ'
+idea: 'Kąt wpisany jest dwa razy mniejszy od kąta środkowego opartego na tym samym łuku. Przeciwległe kąty $\alpha$ i $\gamma$ opierają się na dwóch łukach, które razem dają cały okrąg – ich kąty środkowe wypełniają więc kąt pełny $360^\circ$, a same $\alpha$ i $\gamma$ dają połowę tego.'
 steps:
-  - label: Krok 1 – Powiązanie kąta wpisanego α z kątem środkowym φ₁
-    text: 'Kąt wpisany $\alpha = \angle DAB$ opiera się na łuku $BCD$ (niezawierającym punktu $A$). Odpowiadający temu łukowi kąt środkowy $\varphi_1$ jest dwukrotnie większy od kąta wpisanego $\alpha$ (jeśli łuk $BCD$ jest większy niż półokrąg, to $\varphi_1$ jest kątem wklęsłym większym od $180^\circ$).'
-    eq: '\varphi_1 = 2\alpha'
-    op: 'Zapisujemy analogiczną zależność dla przeciwległego kąta $\gamma = \angle BCD$'
-    why: 'Kąt wpisany $\gamma$ opiera się na dopełniającym łuku $BAD$, tworzącym z łukiem $BCD$ pełny okrąg.'
-  - label: Krok 2 – Powiązanie kąta wpisanego γ z kątem środkowym φ₂
-    eq: '\varphi_2 = 2\gamma'
-    op: 'Dodajemy stronami obie równości'
-    why: 'Oba kąty środkowe $\varphi_1$ oraz $\varphi_2$ dopełniają się razem do kąta pełnego wokół środka okręgu $O$.'
-  - label: Krok 3 – Wykorzystanie kąta pełnego wokół środka O
-    eq: '2\alpha + 2\gamma = \varphi_1 + \varphi_2 = 360^\circ'
-    op: 'Dzielimy obie strony równości $2\alpha + 2\gamma = 360^\circ$ przez $2$'
-    why: 'Wyznaczamy szukaną sumę przeciwległych kątów $\alpha$ i $\gamma$.'
+  - eq: '\varphi_1 = 2\alpha'
+    note: 'Kąt wpisany $\alpha = \angle DAB$ opiera się na łuku $BCD$ (niezawierającym punktu $A$), a $\varphi_1$ to kąt środkowy oparty na tym łuku. Jeśli łuk $BCD$ jest większy niż półokrąg, $\varphi_1$ jest kątem wklęsłym, większym od $180^\circ$.'
+    op: 'Tak samo dla przeciwległego kąta $\gamma = \angle BCD$'
+    why: 'Kąt $\gamma$ opiera się na drugim łuku $BAD$ – tym, którego łukowi $BCD$ brakuje do pełnego okręgu.'
+  - eq: '\varphi_2 = 2\gamma'
+    op: 'Dodajemy obie równości stronami'
+    why: 'Łuki $BCD$ i $BAD$ razem tworzą cały okrąg, więc kąty środkowe $\varphi_1$ i $\varphi_2$ razem wypełniają kąt pełny wokół środka $O$.'
+  - eq: '2\alpha + 2\gamma = \varphi_1 + \varphi_2 = 360^\circ'
+    op: 'Dzielimy obie strony przez $2$'
   - eq: '\alpha + \gamma = 180^\circ'
-    op: 'Wyznaczamy sumę drugiej pary przeciwległych kątów $\beta + \delta$ z sumy kątów czworokąta'
-    why: 'W każdym czworokącie wypukłym suma wszystkich czterech kątów wewnętrznych wynosi $360^\circ$.'
-  - label: Krok 4 – Wniosek dla drugiej pary kątów
-    eq: '\beta + \delta = 360^\circ - (\alpha + \gamma) = 360^\circ - 180^\circ = 180^\circ'
-    note: 'Z równości $\alpha + \gamma = 180^\circ$ wynika też przydatna własność kąta zewnętrznego: kąt przyległy do kąta $\gamma$ ma miarę $180^\circ - \gamma$, czyli jest dokładnie równy kątowi wewnętrznemu przy przeciwległym wierzchołku $A$ (równemu $\alpha$)!'
-result: 'W każdym czworokącie wypukłym wpisanym w okrąg sumy miar przeciwległych kątów są równe i wynoszą po $180^\circ$.'
+    op: 'Drugą parę kątów wyznaczamy z sumy kątów czworokąta'
+    why: 'Suma kątów wewnętrznych czworokąta wypukłego wynosi $360^\circ$ – przekątna dzieli go na dwa trójkąty po $180^\circ$.'
+final: '\beta + \delta = 360^\circ - (\alpha + \gamma) = 360^\circ - 180^\circ = 180^\circ'
+result: 'W każdym czworokącie wypukłym wpisanym w okrąg sumy miar przeciwległych kątów są równe i wynoszą po $180^\circ$. Stąd przydatna własność kąta zewnętrznego: kąt przyległy do kąta $\gamma$ ma miarę $180^\circ - \gamma$, czyli jest dokładnie równy kątowi wewnętrznemu $\alpha$ przy przeciwległym wierzchołku $A$.'
 ```
 
 Co szczególnie cenne w dowodach geometrycznych, to twierdzenie działa **w obie strony**: jeśli w czworokącie wypukłym $ABCD$ zdołasz wykazać, że $\alpha + \gamma = 180^\circ$ (wystarczy jedna para przeciwległych kątów, gdyż suma drugiej pary wynosi wtedy automatycznie $360^\circ - 180^\circ = 180^\circ$), to masz pełną gwarancję, że przez wszystkie cztery wierzchołki $A, B, C, D$ przechodzi jeden okrąg.
@@ -139,41 +135,41 @@ text: |
 Zobacz, jak warunek $\beta + \delta = 180^\circ$ w niesamowity sposób współpracuje z twierdzeniem cosinusów z poprzedniej lekcji! Ponieważ $\delta = 180^\circ - \beta$, zachodzi $\cos\delta = -\cos\beta$. Jeśli poprowadzimy przekątną $AC$, możemy zapisać jej kwadrat na dwa sposoby – w trójkącie $\triangle ABC$ oraz w trójkącie $\triangle ADC$ – i wyznaczyć zarówno kąty czworokąta, jak i długość jego przekątnej!
 
 ```derivation
-title: 'Przykład 1: Wyznaczenie kątów i przekątnej czworokąta wpisanego w okrąg'
+title: 'Przykład 1: Kąty i przekątna czworokąta wpisanego w okrąg'
 intro: 'Czworokąt wypukły $ABCD$ o bokach $\lvert AB \rvert = 5$, $\lvert BC \rvert = 3$, $\lvert CD \rvert = 8$ oraz $\lvert DA \rvert = 5$ jest wpisany w okrąg. Wyznaczymy miary kątów $\beta = \angle ABC$ oraz $\delta = \angle ADC$, a także długość przekątnej $\lvert AC \rvert$.'
-steps:
-  - label: Krok 1 – Zależność między cosinusami przeciwległych kątów
-    text: 'Ponieważ czworokąt $ABCD$ jest wpisany w okrąg, jego przeciwległe kąty spełniają warunek $\delta = 180^\circ - \beta$. Ze wzoru redukcyjnego wynika zależność między ich cosinusami.'
-    eq: '\cos\delta = \cos(180^\circ - \beta) = -\cos\beta'
-    op: 'Zapisujemy twierdzenie cosinusów dla przekątnej $AC$ w trójkącie $\triangle ABC$'
-    why: 'Przekątna $AC$ jest wspólnym bokiem trójkątów $\triangle ABC$ i $\triangle ADC$, więc jej kwadrat połączy dane z obu części czworokąta.'
-  - label: Krok 2 – Twierdzenie cosinusów w obu trójkątach
-    eq: '\lvert AC \rvert^2 = 5^2 + 3^2 - 2 \cdot 5 \cdot 3 \cdot \cos\beta = 34 - 30\cos\beta'
-    op: 'Zapisujemy twierdzenie cosinusów dla tej samej przekątnej $AC$ w trójkącie $\triangle ADC$ i podstawiamy $\cos\delta = -\cos\beta$'
-    why: 'Wyrażenie obu równań przez jedną niewiadomą $\cos\beta$ pozwoli nam ułożyć proste równanie liniowe.'
-  - eq: '\lvert AC \rvert^2 = 8^2 + 5^2 - 2 \cdot 8 \cdot 5 \cdot (-\cos\beta) = 89 + 80\cos\beta'
-    op: 'Przyrównujemy oba wyrażenia na $\lvert AC \rvert^2$'
-    why: 'Oba wzory opisują kwadrat długości tej samej przekątnej $AC$.'
-  - label: Krok 3 – Wyznaczenie cos β oraz miar kątów β i δ
-    eq: '34 - 30\cos\beta = 89 + 80\cos\beta'
-    op: 'Przenosimy $-30\cos\beta$ na prawą stronę, a $89$ na lewą stronę'
-    why: 'Porządkujemy równanie, aby zebrać wyrazy z niewiadomą $\cos\beta$ po jednej stronie, a liczby po drugiej ($34 - 89 = -55$ oraz $80\cos\beta + 30\cos\beta = 110\cos\beta$).'
-  - eq: '-55 = 110\cos\beta'
-    op: 'Dzielimy obie strony przez $110$'
-    why: 'Otrzymujemy ułamek $-\frac{55}{110}$, który skraca się do $-\frac{1}{2}$.'
-  - eq: '\cos\beta = -\frac{1}{2}'
-    op: 'Odczytujemy kąt $\beta \in (0^\circ;\, 180^\circ)$ oraz obliczamy kąt przeciwległy $\delta = 180^\circ - \beta$'
-    why: 'Dla cosinusa ujemnego $-\frac{1}{2}$ jedynym kątem w przedziale $(0^\circ;\, 180^\circ)$ jest kąt rozwarty $120^\circ$.'
-  - eq: '\beta = 120^\circ \qquad \text{oraz} \qquad \delta = 180^\circ - 120^\circ = 60^\circ'
-    op: 'Podstawiamy $\cos\beta = -\frac{1}{2}$ z powrotem do wzoru $\lvert AC \rvert^2 = 34 - 30\cos\beta$'
-    why: 'Wyznaczamy długość przekątnej $\lvert AC \rvert$.'
-  - label: Krok 4 – Obliczenie długości przekątnej AC
-    eq: '\lvert AC \rvert^2 = 34 - 30 \cdot \left(-\frac{1}{2}\right) = 34 + 15 = 49'
-    op: 'Wyciągamy pierwiastek kwadratowy (ponieważ $\lvert AC \rvert > 0$)'
-    why: 'Otrzymujemy dokładną długość przekątnej.'
-  - eq: '\lvert AC \rvert = 7'
-    note: 'Sprawdzenie w drugim trójkącie $\triangle ADC$: po podstawieniu $\cos\beta = -\frac{1}{2}$ wyrażenie $89 + 80\cos\beta$ daje $89 - 40$, czyli $49$, skąd również $\lvert AC \rvert = 7$.'
-result: 'Kąty wynoszą $\angle ABC = 120^\circ$ oraz $\angle ADC = 60^\circ$, a przekątna $\lvert AC \rvert$ ma długość $7$.'
+idea: 'Przekątna $AC$ jest wspólnym bokiem trójkątów $ABC$ i $ADC$, więc jej kwadrat zapisujemy dwa razy z twierdzenia cosinusów i przyrównujemy. W czworokącie wpisanym $\delta = 180^\circ - \beta$, a ze wzoru redukcyjnego $\cos(180^\circ - \beta) = -\cos\beta$ – zostaje jedna niewiadoma $\cos\beta$.'
+parts:
+  - label: 'Cosinus kąta $\beta$'
+    task: '\cos\delta = \cos(180^\circ - \beta) = -\cos\beta'
+    idea: 'Zaczynamy od twierdzenia cosinusów w trójkącie $ABC$: kąt $\beta$ leży między bokami $AB = 5$ i $BC = 3$.'
+    steps:
+      - eq: '\lvert AC \rvert^2 = 5^2 + 3^2 - 2 \cdot 5 \cdot 3 \cdot \cos\beta = 34 - 30\cos\beta'
+        op: 'Twierdzenie cosinusów w trójkącie $ADC$, z $\cos\delta = -\cos\beta$'
+        why: 'Kąt $\delta$ leży między bokami $CD = 8$ i $DA = 5$. Zastępujemy $\cos\delta$ przez $-\cos\beta$, żeby oba wzory zawierały tę samą niewiadomą.'
+      - eq: '\lvert AC \rvert^2 = 8^2 + 5^2 - 2 \cdot 8 \cdot 5 \cdot (-\cos\beta) = 89 + 80\cos\beta'
+        op: 'Przyrównujemy oba wyrażenia na $\lvert AC \rvert^2$'
+        why: 'Oba wzory opisują kwadrat długości tej samej przekątnej $AC$.'
+      - eq: '34 - 30\cos\beta = 89 + 80\cos\beta'
+        op: 'Odejmujemy $89$ i dodajemy $30\cos\beta$ do obu stron'
+        why: 'Wyrazy z niewiadomą $\cos\beta$ zbieramy po jednej stronie, liczby po drugiej: $34 - 89 = -55$ oraz $80\cos\beta + 30\cos\beta = 110\cos\beta$. Te same działania po obu stronach zachowują równość.'
+      - eq: '-55 = 110\cos\beta'
+        op: 'Dzielimy obie strony przez $110$'
+    final: '\cos\beta = -\frac{55}{110} = -\frac{1}{2}'
+  - label: 'a) kąty $\beta$ i $\delta$'
+    task: '\beta = \angle ABC, \qquad \delta = \angle ADC'
+    steps:
+      - eq: '\cos\beta = -\frac{1}{2}, \qquad \beta \in (0^\circ;\, 180^\circ)'
+        op: 'Odczytujemy $\beta$ i liczymy $\delta = 180^\circ - \beta$'
+        why: 'Kąt czworokąta leży między $0^\circ$ a $180^\circ$, a tam każda wartość cosinusa odpowiada dokładnie jednemu kątowi. Ujemny cosinus oznacza kąt rozwarty: $\cos 60^\circ = \frac{1}{2}$, więc $\cos 120^\circ = -\frac{1}{2}$.'
+    final: '\beta = 120^\circ, \qquad \delta = 180^\circ - 120^\circ = 60^\circ'
+  - label: 'b) przekątna'
+    task: '\lvert AC \rvert'
+    steps:
+      - eq: '\lvert AC \rvert^2 = 34 - 30 \cdot \left(-\frac{1}{2}\right) = 34 + 15 = 49'
+        op: 'Bierzemy pierwiastek dodatni'
+        why: 'Kwadrat równy $49$ mają liczby $7$ i $-7$, ale długość przekątnej jest dodatnia.'
+    final: '\lvert AC \rvert = 7'
+result: 'Sprawdzenie w drugim trójkącie $\triangle ADC$: po podstawieniu $\cos\beta = -\frac{1}{2}$ wyrażenie $89 + 80\cos\beta$ daje $89 - 40$, czyli $49$, skąd również $\lvert AC \rvert = 7$.'
 ```
 
 ## Czworokąt opisany na okręgu: warunek równości sum przeciwległych boków
@@ -243,33 +239,35 @@ Dlaczego obie sumy wyszły równe? Ponieważ każda z nich zbiera dokładnie po 
 ```derivation
 title: 'Dowód: Warunek bokowy i wzór na pole czworokąta opisanego na okręgu'
 intro: 'W czworokącie wypukłym $ABCD$ opisanym na okręgu o środku $O$ i promieniu $r$ oznaczamy długości kolejnych boków literami $a = \lvert AB \rvert$, $b = \lvert BC \rvert$, $c = \lvert CD \rvert$, $d = \lvert DA \rvert$, a długości par równych odcinków stycznych przy wierzchołkach $A, B, C, D$ odpowiednio przez $x, y, z, t$.'
-steps:
-  - label: Krok 1 – Zapisanie długości boków za pomocą odcinków stycznych
-    text: 'Każdy bok czworokąta jest sumą dwóch przyległych odcinków stycznych oddzielonych punktem styczności.'
-    eq: 'a = x + y, \qquad b = y + z, \qquad c = z + t, \qquad d = t + x'
-    op: 'Obliczamy sumę pierwszej pary przeciwległych boków $a + c$'
-    why: 'Chcemy sprawdzić, które odcinki stycznych wchodzą w skład sumy boków $a$ i $c$.'
-  - label: Krok 2 – Porównanie sum przeciwległych boków
-    eq: 'a + c = (x + y) + (z + t) = x + y + z + t'
-    op: 'Obliczamy sumę drugiej pary przeciwległych boków $b + d$'
-    why: 'Dzięki przemienności dodawania otrzymujemy dokładnie tę samą sumę czterech odcinków stycznych.'
-  - eq: 'b + d = (y + z) + (t + x) = x + y + z + t'
-    op: 'Zestawiamy obie sumy o identycznej wartości $x + y + z + t$'
-    why: 'Skoro oba wyrażenia są równe tej samej sumie $x + y + z + t$, to są równe sobie nawzajem.'
-  - eq: 'a + c = b + d'
-    op: 'Łączymy środek okręgu $O$ ze wszystkimi czterema wierzchołkami czworokąta'
-    why: 'Połączenie środka $O$ z wierzchołkami dzieli czworokąt na cztery trójkąty o wspólnej wysokości $r$, ponieważ promień poprowadzony do punktu styczności jest prostopadły do boku.'
-  - label: Krok 3 – Wyprowadzenie wzoru na pole P = p · r
-    eq: 'P = P_{\triangle OAB} + P_{\triangle OBC} + P_{\triangle OCD} + P_{\triangle ODA}'
-    op: 'Zapisujemy pole każdego z czterech trójkątów ze wzoru $\frac{1}{2} \cdot \text{bok} \cdot r$ i wyłączamy czynnik $\frac{1}{2}r$ przed nawias'
-    why: 'W każdym z czterech trójkątów wysokością opuszczoną ze środka $O$ na bok czworokąta jest promień okręgu wpisanego $r$.'
-  - eq: 'P = \frac{1}{2}ar + \frac{1}{2}br + \frac{1}{2}cr + \frac{1}{2}dr = \frac{a + b + c + d}{2} \cdot r'
-    op: 'Wprowadzamy połowę obwodu $p = \frac{a + b + c + d}{2}$ i korzystamy z równości $a + c = b + d$'
-    why: 'Ponieważ $a + c = b + d$, połowa obwodu $p = \frac{(a + c) + (b + d)}{2} = \frac{2(a + c)}{2}$ jest równa sumie jednej pary przeciwległych boków: $p = a + c = b + d$.'
-  - label: Krok 4 – Końcowa postać wzoru na pole
-    eq: 'P = p \cdot r = (a + c) \cdot r'
-    note: 'Dzięki tej własności możesz obliczyć pole czworokąta opisanego na okręgu, znając wyłącznie promień $r$ oraz dwa przeciwległe boki $a$ i $c$!'
-result: 'W każdym czworokącie opisanym na okręgu zachodzi równość $a + c = b + d$, a jego pole wynosi $P = p \cdot r$, gdzie $p = \frac{a + b + c + d}{2} = a + c$.'
+idea: 'Kluczowy fakt: dwa odcinki styczne poprowadzone z jednego punktu do okręgu są równe. Dlatego każdy bok jest sumą dwóch takich odcinków, a każdy odcinek należy do dwóch sąsiednich boków. Pole liczymy, dzieląc czworokąt na cztery trójkąty o wspólnym wierzchołku $O$.'
+parts:
+  - label: 'a) warunek bokowy'
+    task: 'a + c = b + d'
+    steps:
+      - eq: 'a = x + y, \qquad b = y + z, \qquad c = z + t, \qquad d = t + x'
+        note: 'Punkt styczności dzieli każdy bok na dwa odcinki styczne – po jednym od każdego końca boku.'
+        op: 'Dodajemy przeciwległe boki $a$ i $c$'
+      - eq: 'a + c = (x + y) + (z + t) = x + y + z + t'
+        op: 'Tak samo dodajemy przeciwległe boki $b$ i $d$'
+        why: 'Boki $a$ i $c$ razem dotykają wszystkich czterech wierzchołków ($A, B$ oraz $C, D$), więc w ich sumie każdy z odcinków $x, y, z, t$ występuje dokładnie raz.'
+      - eq: 'b + d = (y + z) + (t + x) = x + y + z + t'
+        op: 'Porównujemy obie sumy'
+        why: 'Kolejność dodawania nie ma znaczenia, więc obie sumy są równe tej samej liczbie $x + y + z + t$ – a dwie wielkości równe trzeciej są równe sobie.'
+    final: 'a + c = b + d'
+  - label: 'b) pole'
+    task: 'P = p \cdot r'
+    idea: 'Łączymy środek $O$ z wierzchołkami – czworokąt rozpada się na cztery trójkąty. Promień poprowadzony do punktu styczności jest prostopadły do boku, więc w każdym z tych trójkątów wysokością opuszczoną na bok czworokąta jest $r$.'
+    steps:
+      - eq: 'P = P_{\triangle OAB} + P_{\triangle OBC} + P_{\triangle OCD} + P_{\triangle ODA}'
+        op: 'Pole każdego trójkąta zapisujemy jako $\frac{1}{2} \cdot \text{bok} \cdot r$'
+      - eq: 'P = \frac{1}{2}ar + \frac{1}{2}br + \frac{1}{2}cr + \frac{1}{2}dr'
+        op: 'Wyłączamy $\frac{1}{2}r$ przed nawias'
+        why: 'Wszystkie cztery składniki mają wspólny czynnik $\frac{1}{2}r$ – to rozdzielność mnożenia czytana od drugiej strony.'
+      - eq: 'P = \frac{a + b + c + d}{2} \cdot r'
+        op: 'Oznaczamy połowę obwodu $p = \frac{a + b + c + d}{2}$ i korzystamy z a)'
+        why: 'Ponieważ $a + c = b + d$, połowa obwodu $p = \frac{(a + c) + (b + d)}{2} = \frac{2(a + c)}{2}$ jest równa sumie jednej pary przeciwległych boków: $p = a + c = b + d$.'
+    final: 'P = p \cdot r = (a + c) \cdot r'
+result: 'W każdym czworokącie opisanym na okręgu zachodzi równość $a + c = b + d$, a jego pole wynosi $P = p \cdot r$, gdzie $p = \frac{a + b + c + d}{2} = a + c$. Pole można więc obliczyć, znając tylko promień $r$ oraz dwa przeciwległe boki $a$ i $c$.'
 ```
 
 ```callout
@@ -308,36 +306,35 @@ Zobacz w klasycznym przykładzie maturalnym, jak te trzy fakty błyskawicznie ro
 ```derivation
 title: 'Przykład 2: Trapez równoramienny opisany na okręgu'
 intro: 'W trapez równoramienny $ABCD$ o podstawach $\lvert AB \rvert = 16\text{ cm}$ oraz $\lvert CD \rvert = 4\text{ cm}$ wpisano okrąg. Wyznaczymy długość ramienia, wysokość trapezu, promień $r$ okręgu wpisanego oraz pole tego trapezu.'
-steps:
-  - label: Krok 1 – Wyznaczenie długości ramienia b z warunku bokowego
-    text: 'Oznaczamy podstawy przez $a = 16\text{ cm}$ i $c = 4\text{ cm}$, a oba równe ramiona przez $b$. Ponieważ w trapez wpisano okrąg, suma długości podstaw równa się sumie długości ramion.'
-    eq: 'a + c = b + b'
-    op: 'Podstawiamy $a = 16$ oraz $c = 4$ i dodajemy liczby po lewej stronie'
-    why: 'Otrzymujemy proste równanie liniowe z jedną niewiadomą $b$.'
-  - eq: '20 = 2b'
-    op: 'Dzielimy obie strony równania przez $2$'
-    why: 'Wyznaczamy długość jednego ramienia trapezu.'
-  - eq: 'b = 10\text{ cm}'
-    op: 'Opuszczamy wysokości z wierzchołków $C$ i $D$ na dłuższą podstawę $AB$, aby utworzyć trójkąt prostokątny przy ramieniu'
-    why: 'W trapezie równoramiennym dwa skrajne odcinki odcięte przez wysokości na dłuższej podstawie mają równe długości $x = \frac{a - c}{2}$.'
-  - label: Krok 2 – Obliczenie wysokości h z twierdzenia Pitagorasa
-    text: 'Krótka przyprostokątna wynosi $x = \frac{16 - 4}{2} = 6\text{ cm}$, a przeciwprostokątna to ramię $b = 10\text{ cm}$.'
-    eq: 'h^2 + 6^2 = 10^2'
-    op: 'Obliczamy kwadraty ($36$ i $100$) i odejmujemy $36$ od obu stron'
-    why: 'Wyznaczamy kwadrat wysokości $h^2$.'
-  - eq: 'h^2 = 64'
-    op: 'Wyciągamy dodatni pierwiastek kwadratowy z obu stron'
-    why: 'Wysokość trapezu $h$ jest długością odcinka, więc musi być dodatnia.'
-  - eq: 'h = 8\text{ cm}'
-    op: 'Wyznaczamy promień okręgu wpisanego ze związku $h = 2r$'
-    why: 'Okrąg wpisany w trapez jest styczny do obu równoległych podstaw $AB$ i $CD$. Promienie poprowadzone do obu punktów styczności są prostopadłe do podstaw i leżą na jednej prostej, więc odległość między podstawami (wysokość $h$) jest równa średnicy $2r$.'
-  - label: Krok 3 – Wyznaczenie promienia r i pola trapezu P
-    eq: 'r = \frac{8}{2} = 4\text{ cm}'
-    op: 'Obliczamy pole trapezu ze wzoru $P = \frac{a + c}{2} \cdot h$'
-    why: 'Znamy już obie podstawy i wysokość; wynik dodatkowo skontrolujemy wzorem $P = p \cdot r$.'
-  - eq: 'P = \frac{16 + 4}{2} \cdot 8 = 80\text{ cm}^2'
-    note: 'Kontrola wzorem $P = (a + c) \cdot r$: iloczyn $(16 + 4) \cdot 4$ daje $20 \cdot 4$, czyli $80\text{ cm}^2$. Zwróć też uwagę na piękną własność trapezu równoramiennego opisanego na okręgu: jego wysokość jest średnią geometryczną podstaw, czyli $h = \sqrt{a \cdot c}$, co tutaj daje $\sqrt{16 \cdot 4} = 8\text{ cm}$!'
-result: 'Ramię trapezu ma długość $10\text{ cm}$, wysokość wynosi $8\text{ cm}$, promień okręgu wpisanego wynosi $r = 4\text{ cm}$, a pole trapezu jest równe $80\text{ cm}^2$.'
+idea: 'W czworokąt da się wpisać okrąg, gdy sumy przeciwległych boków są równe – w trapezie: suma podstaw równa się sumie ramion. Wysokość dostaniemy z twierdzenia Pitagorasa, a promień z tego, że okrąg dotyka obu podstaw.'
+parts:
+  - label: 'a) ramię'
+    task: 'a + c = b + b'
+    idea: 'Podstawy to $a = 16\text{ cm}$ i $c = 4\text{ cm}$, a oba ramiona mają tę samą długość $b$.'
+    steps:
+      - eq: '16 + 4 = 2b'
+        op: 'Dodajemy i dzielimy obie strony przez $2$'
+    final: 'b = \frac{20}{2} = 10\text{ cm}'
+  - label: 'b) wysokość'
+    task: 'h'
+    idea: 'Wysokości z wierzchołków $C$ i $D$ odcinają na dłuższej podstawie dwa równe odcinki (trapez jest równoramienny), razem $a - c$. Taki odcinek, wysokość i ramię tworzą trójkąt prostokątny.'
+    steps:
+      - eq: 'x = \frac{16 - 4}{2} = 6\text{ cm}'
+        op: 'Twierdzenie Pitagorasa – ramię $b = 10\text{ cm}$ jest przeciwprostokątną'
+      - eq: 'h^2 + 6^2 = 10^2'
+        op: 'Odejmujemy $6^2 = 36$ od obu stron'
+      - eq: 'h^2 = 100 - 36 = 64'
+        op: 'Bierzemy pierwiastek dodatni'
+        why: 'Wysokość to długość odcinka, więc z liczb $8$ i $-8$ bierzemy $8$.'
+    final: 'h = 8\text{ cm}'
+  - label: 'c) promień'
+    task: 'h = 2r'
+    idea: 'Okrąg wpisany jest styczny do obu równoległych podstaw. Promienie do obu punktów styczności są prostopadłe do podstaw i leżą na jednej prostej, więc odległość między podstawami – wysokość $h$ – to średnica $2r$.'
+    final: 'r = \frac{8}{2} = 4\text{ cm}'
+  - label: 'd) pole'
+    task: 'P = \frac{a + c}{2} \cdot h'
+    final: 'P = \frac{16 + 4}{2} \cdot 8 = 80\text{ cm}^2'
+result: 'Kontrola wzorem $P = (a + c) \cdot r$: iloczyn $(16 + 4) \cdot 4$ daje $20 \cdot 4$, czyli $80\text{ cm}^2$. Zwróć też uwagę na piękną własność trapezu równoramiennego opisanego na okręgu: jego wysokość jest średnią geometryczną podstaw, czyli $h = \sqrt{a \cdot c}$, co tutaj daje $\sqrt{16 \cdot 4} = 8\text{ cm}$.'
 ```
 
 ## Które znane czworokąty da się wpisać w okrąg, a które opisać na okręgu?
@@ -380,79 +377,87 @@ pairs:
 title: 'Zadanie 1: Kąty czworokąta wpisanego w okrąg w zadanym stosunku'
 prompt: 'Czworokąt wypukły $ABCD$ jest wpisany w okrąg. Miary trzech kolejnych kątów wewnętrznych tego czworokąta pozostają w stosunku $\angle A : \angle B : \angle C = 2 : 3 : 4$. Oblicz miary wszystkich czterech kątów tego czworokąta oraz wskaż, która z jego przekątnych jest średnicą opisanego okręgu.'
 hint: 'Oznacz $\angle A = 2x$, $\angle B = 3x$ oraz $\angle C = 4x$. Ponieważ $A$ i $C$ są przeciwległymi wierzchołkami czworokąta wpisanego w okrąg, ich suma wynosi dokładnie $180^\circ$.'
-steps:
-  - label: Krok 1 – Zapisanie kątów z użyciem współczynnika proporcjonalności x
-    text: 'Przyjmujemy $\angle A = 2x$, $\angle B = 3x$ oraz $\angle C = 4x$ (dla $x > 0$). W czworokącie $ABCD$ wierzchołki $A$ i $C$ leżą naprzeciw siebie.'
-    eq: '\angle A + \angle C = 180^\circ'
-    op: 'Podstawiamy wyrażenia $2x$ oraz $4x$ i rozwiązujemy równanie ze zmienną $x$'
-    why: 'Z warunku dla czworokąta wpisanego w okrąg suma przeciwległych kątów $\angle A$ i $\angle C$ wynosi $180^\circ$.'
-  - label: Krok 2 – Wyznaczenie x oraz kątów A, B, C
-    eq: '2x + 4x = 180^\circ'
-    op: 'Dodajemy wyrazy po lewej stronie ($6x = 180^\circ$) i dzielimy obie strony przez $6$'
-    why: 'Wyznaczamy jednostkę proporcji $x$.'
-  - eq: 'x = 30^\circ'
-    op: 'Obliczamy kolejno miary kątów $\angle A$, $\angle B$ i $\angle C$'
-    why: 'Mnożymy $x = 30^\circ$ przez odpowiednie liczby ze stosunku $2 : 3 : 4$.'
-  - eq: '\angle A = 60^\circ, \qquad \angle B = 90^\circ, \qquad \angle C = 120^\circ'
-    op: 'Wyznaczamy czwarty kąt $\angle D$ z warunku $\angle B + \angle D = 180^\circ$'
-    why: 'Wierzchołki $B$ i $D$ są przeciwległe w czworokącie wpisanym w okrąg.'
-  - label: Krok 3 – Obliczenie kąta D i wskazanie średnicy
-    eq: '\angle D = 180^\circ - 90^\circ = 90^\circ'
-    note: 'Sprawdzenie: $60^\circ + 90^\circ + 120^\circ + 90^\circ = 360^\circ$, a stosunek $60 : 90 : 120$ skraca się do $2 : 3 : 4$. Ponieważ kąt wpisany $\angle ABC = 90^\circ$ (oraz $\angle ADC = 90^\circ$) jest kątem prostym, musi opierać się na średnicy okręgu.'
-result: 'Miary kątów czworokąta wynoszą $\angle A = 60^\circ$, $\angle B = 90^\circ$, $\angle C = 120^\circ$ oraz $\angle D = 90^\circ$. Średnicą okręgu opisanego na tym czworokącie jest przekątna $AC$.'
+idea: 'Stosunek $2 : 3 : 4$ znaczy, że kąty to $2$, $3$ i $4$ jednakowe „porcje” $x$: $\angle A = 2x$, $\angle B = 3x$, $\angle C = 4x$. W czworokącie wpisanym w okrąg przeciwległe kąty sumują się do $180^\circ$ – z pary $A$, $C$ wyznaczymy $x$, z pary $B$, $D$ kąt $D$.'
+parts:
+  - label: 'a) kąty'
+    task: '\angle A + \angle C = 180^\circ'
+    steps:
+      - eq: '2x + 4x = 180^\circ'
+        op: 'Dodajemy wyrazy podobne'
+      - eq: '6x = 180^\circ'
+        op: 'Dzielimy obie strony przez $6$'
+      - eq: 'x = 30^\circ'
+        op: 'Mnożymy $x$ przez liczby ze stosunku $2 : 3 : 4$'
+      - eq: '\angle A = 60^\circ, \qquad \angle B = 90^\circ, \qquad \angle C = 120^\circ'
+        op: 'Kąt $D$ wyznaczamy z warunku $\angle B + \angle D = 180^\circ$'
+        why: 'Wierzchołki $B$ i $D$ to druga para przeciwległych wierzchołków czworokąta wpisanego w okrąg.'
+      - eq: '\angle D = 180^\circ - 90^\circ = 90^\circ'
+    final: '\angle A = 60^\circ, \quad \angle B = 90^\circ, \quad \angle C = 120^\circ, \quad \angle D = 90^\circ'
+  - label: 'b) średnica'
+    steps:
+      - eq: '\angle ABC = 90^\circ'
+        op: 'Kąt wpisany prosty opiera się na średnicy'
+        why: 'Kąt wpisany to połowa kąta środkowego opartego na tym samym łuku. Kąt wpisany $90^\circ$ odpowiada kątowi środkowemu $180^\circ$, czyli półokręgowi – końce jego łuku, $A$ i $C$, są końcami średnicy. Tak samo $\angle ADC = 90^\circ$.'
+    final: '\text{przekątna } AC \text{ jest średnicą okręgu}'
+result: 'Sprawdzenie: $60^\circ + 90^\circ + 120^\circ + 90^\circ = 360^\circ$, a stosunek $60 : 90 : 120$ skraca się do $2 : 3 : 4$.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Trapez prostokątny opisany na okręgu'
 prompt: 'W trapez prostokątny $ABCD$ (w którym $\angle DAB = \angle CDA = 90^\circ$) o podstawach $\lvert AB \rvert = 12\text{ cm}$ i $\lvert CD \rvert = 6\text{ cm}$ wpisano okrąg. Oblicz wysokość trapezu $\lvert AD \rvert$, promień $r$ okręgu wpisanego, długość pochyłego ramienia $\lvert BC \rvert$ oraz pole tego trapezu.'
 hint: 'Oznacz wysokość trapezu (prostopadłe ramię) literą $h = \lvert AD \rvert$, a pochyłe ramię literą $b = \lvert BC \rvert$. Z warunku czworokąta opisanego wyraź $b$ przez $h$, a następnie ułóż twierdzenie Pitagorasa w trójkącie prostokątnym odciętym przez wysokość opuszczoną z wierzchołka $C$.'
-steps:
-  - label: Krok 1 – Zastosowanie warunku czworokąta opisanego na okręgu
-    text: 'Oznaczamy $h = \lvert AD \rvert$ oraz $b = \lvert BC \rvert$ ($h > 0$, $b > 0$). Suma długości podstaw jest równa sumie długości ramion.'
-    eq: '12 + 6 = h + b'
-    op: 'Wyznaczamy długość pochyłego ramienia $b$ w zależności od $h$'
-    why: 'Wyrażenie jednej niewiadomej przez drugą pozwoli zapisać twierdzenie Pitagorasa z jedną zmienną $h$.'
-  - eq: 'b = 18 - h'
-    op: 'Opuszczamy wysokość $CE$ z wierzchołka $C$ na podstawę $AB$ i zapisujemy twierdzenie Pitagorasa w trójkącie $\triangle EBC$'
-    why: 'W prostokącie $AECD$ bok $\lvert AE \rvert = 6\text{ cm}$, więc odcinek $\lvert EB \rvert = 12 - 6 = 6\text{ cm}$, a wysokość $\lvert CE \rvert = h$.'
-  - label: Krok 2 – Równanie z twierdzenia Pitagorasa
-    eq: 'h^2 + 6^2 = (18 - h)^2'
-    op: 'Rozwijamy kwadrat różnicy $(18 - h)^2 = 324 - 36h + h^2$'
-    why: 'Składniki $h^2$ po obu stronach równania zniosą się i powstanie proste równanie liniowe.'
-  - eq: 'h^2 + 36 = 324 - 36h + h^2'
-    op: 'Odejmujemy $h^2$ od obu stron, przenosimy $-36h$ na lewą stronę, a $36$ na prawą'
-    why: 'Izolujemy niewiadomą $h$ po lewej stronie równania.'
-  - eq: '36h = 288'
-    op: 'Dzielimy obie strony przez $36$'
-    why: 'Wyznaczamy dokładną wartość wysokości $h$, a następnie promienia $r = \frac{h}{2}$ oraz ramienia $b = 18 - h$.'
-  - label: Krok 3 – Wyznaczenie h, r, b oraz pola trapezu
-    eq: 'h = 8\text{ cm}, \qquad r = \frac{8}{2} = 4\text{ cm}, \qquad b = 18 - 8 = 10\text{ cm}'
-    op: 'Obliczamy pole trapezu ze wzoru $P = \frac{a + c}{2} \cdot h$'
-    why: 'Znamy obie podstawy i wysokość; możemy też natychmiast sprawdzić wynik wzorem $P = (a + c) \cdot r$.'
-  - eq: 'P = \frac{12 + 6}{2} \cdot 8 = 72\text{ cm}^2'
-    note: 'Kontrola: warunek bokowy daje $12 + 6 = 8 + 10 = 18\text{ cm}$, więc połowa obwodu wynosi $p = 12 + 6 = 18\text{ cm}$, a wzór $P = p \cdot r$ daje $18 \cdot 4 = 72\text{ cm}^2$.'
-result: 'Wysokość trapezu wynosi $\lvert AD \rvert = 8\text{ cm}$, promień okręgu wpisanego wynosi $r = 4\text{ cm}$, pochyłe ramię ma długość $\lvert BC \rvert = 10\text{ cm}$, a pole trapezu jest równe $72\text{ cm}^2$.'
+idea: 'Warunek okręgu wpisanego (suma podstaw równa sumie ramion) wiąże pochyłe ramię $b$ z wysokością $h$. Drugie równanie daje twierdzenie Pitagorasa w trójkącie odciętym wysokością z wierzchołka $C$. Okrąg dotyka obu podstaw, więc wysokość jest jego średnicą: $h = 2r$.'
+parts:
+  - label: 'a) wysokość $h = \lvert AD \rvert$'
+    task: '12 + 6 = h + b'
+    steps:
+      - eq: 'b = 18 - h'
+        op: 'Twierdzenie Pitagorasa w trójkącie $EBC$'
+        why: 'Wysokość $CE$ odcina prostokąt $AECD$, więc $\lvert AE \rvert = 6\text{ cm}$ i $\lvert EB \rvert = 12 - 6 = 6\text{ cm}$. W trójkącie prostokątnym $EBC$ przyprostokątne to $h$ i $6$, a przeciwprostokątna to ramię $b = 18 - h$.'
+      - eq: 'h^2 + 6^2 = (18 - h)^2'
+        op: 'Rozwijamy kwadrat różnicy'
+        why: '$(18 - h)^2 = 18^2 - 2 \cdot 18 \cdot h + h^2 = 324 - 36h + h^2$.'
+      - eq: 'h^2 + 36 = 324 - 36h + h^2'
+        op: 'Odejmujemy $h^2$ od obu stron'
+        why: 'Kwadraty $h^2$ stoją po obu stronach, więc się znoszą – zostaje równanie liniowe.'
+      - eq: '36 = 324 - 36h'
+        op: 'Przenosimy $-36h$ na lewą stronę, a $36$ na prawą'
+        why: 'Przeniesienie wyrazu na drugą stronę ze zmianą znaku to skrót dodania (albo odjęcia) tej samej liczby po obu stronach.'
+      - eq: '36h = 288'
+        op: 'Dzielimy obie strony przez $36$'
+    final: 'h = 8\text{ cm}'
+  - label: 'b) promień i ramię'
+    task: 'r = \frac{h}{2}, \qquad b = 18 - h'
+    final: 'r = \frac{8}{2} = 4\text{ cm}, \qquad b = 18 - 8 = 10\text{ cm}'
+  - label: 'c) pole'
+    task: 'P = \frac{a + c}{2} \cdot h'
+    final: 'P = \frac{12 + 6}{2} \cdot 8 = 72\text{ cm}^2'
+result: 'Kontrola: warunek bokowy daje $12 + 6 = 8 + 10 = 18\text{ cm}$, więc połowa obwodu wynosi $p = 12 + 6 = 18\text{ cm}$, a wzór $P = p \cdot r$ daje $18 \cdot 4 = 72\text{ cm}^2$.'
 ```
 
 ```reveal
 title: 'Zadanie 3 (dowód): Wysokości trójkąta i czworokąt wpisany w okrąg'
 prompt: 'W trójkącie ostrokątnym $\triangle ABC$ poprowadzono dwie wysokości $AD$ i $BE$ (przy czym $D \in BC$ oraz $E \in AC$), które przecinają się w punkcie $H$. Udowodnij, że na czworokącie $CDHE$ można opisać okrąg, oraz wskaż średnicę tego okręgu.'
 hint: 'Wyznacz miary kątów wewnętrznych czworokąta $CDHE$ przy wierzchołkach $D$ oraz $E$. Skorzystaj z warunku dostatecznego wpisywalności czworokąta w okrąg oraz z twierdzenia o kącie wpisanym prostym.'
-steps:
-  - label: Krok 1 – Ustalenie wypukłości czworokąta i miar kątów przy D i E
-    text: 'Ponieważ trójkąt $\triangle ABC$ jest ostrokątny, spodki wysokości $D$ i $E$ leżą wewnątrz boków $BC$ i $AC$, a ortocentrum $H$ leży wewnątrz trójkąta $\triangle ABC$. Czworokąt $CDHE$ jest więc wypukły. Z definicji wysokości $AD \perp BC$ oraz $BE \perp AC$.'
-    eq: '\angle HDC = 90^\circ \qquad \text{oraz} \qquad \angle HEC = 90^\circ'
-    op: 'Obliczamy sumę miar przeciwległych kątów wewnętrznych przy wierzchołkach $D$ i $E$'
-    why: 'W czworokącie $CDHE$ wierzchołki $D$ i $E$ są naprzeciwległe – sprawdzenie sumy ich kątów rozstrzyga o istnieniu okręgu opisanego.'
-  - label: Krok 2 – Sprawdzenie warunku kątowego
-    eq: '\angle HDC + \angle HEC = 90^\circ + 90^\circ = 180^\circ'
-    op: 'Powołujemy się na warunek dostateczny twierdzenia o czworokącie wpisanym w okrąg'
-    why: 'Skoro suma miar jednej pary przeciwległych kątów czworokąta wypukłego wynosi $180^\circ$, to na tym czworokącie można opisać okrąg.'
-  - label: Krok 3 – Wyznaczenie średnicy opisanego okręgu
-    text: 'W okręgu opisanym na czworokącie $CDHE$ kąt $\angle HDC$ (oraz $\angle HEC$) jest kątem wpisanym o mierze $90^\circ$, opartym na cięciwie $CH$.'
-    eq: '\angle HDC = 90^\circ \implies \text{odcinek } CH \text{ jest średnicą tego okręgu}'
-    note: 'Zauważ, jak prosty i elegancki jest ten dowód: ta sama metoda pozwala natychmiast wykazać, że na czworokątach $AEHF$ i $BDHF$ (dla trzeciej wysokości $CF$) również można opisać okręgi!'
-result: 'Na mocy warunku sumy przeciwległych kątów na czworokącie $CDHE$ można opisać okrąg, a jego średnicą jest odcinek $CH$.'
+idea: 'Warunek dostateczny: jeśli w czworokącie wypukłym jedna para przeciwległych kątów sumuje się do $180^\circ$, to można na nim opisać okrąg. Kąty przy $D$ i $E$ są proste z definicji wysokości. Kąt wpisany prosty opiera się na średnicy.'
+parts:
+  - label: 'a) okrąg opisany'
+    steps:
+      - eq: '\angle HDC = 90^\circ \qquad \text{oraz} \qquad \angle HEC = 90^\circ'
+        note: 'Trójkąt jest ostrokątny, więc spodki $D$ i $E$ leżą wewnątrz boków, a $H$ wewnątrz trójkąta – czworokąt $CDHE$ jest wypukły. Z definicji wysokości $AD \perp BC$ oraz $BE \perp AC$.'
+        op: 'Dodajemy kąty przy wierzchołkach $D$ i $E$'
+        why: 'W czworokącie $CDHE$ (wierzchołki kolejno $C, D, H, E$) wierzchołki $D$ i $E$ leżą naprzeciw siebie.'
+      - eq: '\angle HDC + \angle HEC = 90^\circ + 90^\circ = 180^\circ'
+        op: 'Stosujemy warunek dostateczny wpisywalności czworokąta w okrąg'
+        why: 'Czworokąt jest wypukły, a jedna para jego przeciwległych kątów sumuje się do $180^\circ$ – to wystarcza, by przez wszystkie cztery wierzchołki przechodził jeden okrąg.'
+    final: '\text{na czworokącie } CDHE \text{ można opisać okrąg}'
+  - label: 'b) średnica'
+    steps:
+      - eq: '\angle HDC = 90^\circ'
+        op: 'Kąt wpisany prosty opiera się na średnicy'
+        why: 'W okręgu opisanym na $CDHE$ kąt $\angle HDC$ jest kątem wpisanym opartym na cięciwie $CH$. Kąt wpisany to połowa kąta środkowego, więc kąt prosty odpowiada kątowi środkowemu $180^\circ$ – cięciwa $CH$ przechodzi przez środek okręgu.'
+    final: '\text{odcinek } CH \text{ jest średnicą tego okręgu}'
+result: 'Na mocy warunku sumy przeciwległych kątów na czworokącie $CDHE$ można opisać okrąg, a jego średnicą jest odcinek $CH$. Ta sama metoda pozwala od razu wykazać, że na czworokątach $AEHF$ i $BDHF$ (dla trzeciej wysokości $CF$) również można opisać okręgi.'
 ```
 
 ## Sprawdź się

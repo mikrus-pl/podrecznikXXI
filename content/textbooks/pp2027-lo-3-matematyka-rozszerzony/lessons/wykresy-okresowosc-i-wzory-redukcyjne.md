@@ -336,92 +336,78 @@ text: 'Rozważ wyrażenie $\cos\left(\frac{\pi}{2} + \alpha\right)$. Dla pomocni
 Zobacz ten algorytm w działaniu na dwóch przykładach – liczbowym oraz algebraicznym.
 
 ```derivation
-title: Przykład 1 – Obliczanie wartości wyrażenia z dużymi i ujemnymi kątami
+title: Przykład 1 – Duże i ujemne kąty
 intro: 'Oblicz dokładną wartość wyrażenia $W = \sin\frac{13\pi}{3} + \cos(-750^\circ) - \operatorname{tg}\frac{7\pi}{4}$.'
-steps:
-  - label: Krok 1 – Wyłączenie pełnych okresów dla sin(13π/3)
-    text: 'Wyłączamy z ułamka $\frac{13\pi}{3}$ największą parzystą wielokrotność liczby $\pi$ (czyli $4\pi = \frac{12\pi}{3}$):'
-    eq: '\sin\frac{13\pi}{3} = \sin\left(4\pi + \frac{\pi}{3}\right)'
-    op: 'Pomijamy dwa pełne okresy $4\pi = 2 \cdot 2\pi$'
-    why: 'Funkcja sinus ma okres podstawowy $2\pi$, więc dodanie $4\pi$ nie zmienia jej wartości.'
-  - label: Krok 2 – Redukcja do kąta ostrego
-    eq: '\sin\frac{13\pi}{3} = \sin\frac{\pi}{3}'
-    op: 'Odczytujemy dokładną wartość $\sin\frac{\pi}{3}$'
-    why: 'Kąt $\frac{\pi}{3}$ odpowiada kątowi $60^\circ$, którego sinus wynosi $\frac{\sqrt{3}}{2}$.'
-  - label: Krok 3 – Wartość pierwszego składnika
-    eq: '\sin\frac{13\pi}{3} = \frac{\sqrt{3}}{2}'
-    op: 'Przechodzimy do drugiego składnika $\cos(-750^\circ)$ i korzystamy z parzystości cosinusa'
-    why: 'Ponieważ cosinus jest funkcją parzystą ($\cos(-x) = \cos x$), znak minus przed argumentem znika.'
-  - label: Krok 4 – Usunięcie znaku minus z argumentu cosinusa
-    text: 'Obliczamy teraz drugi składnik $\cos(-750^\circ)$:'
-    eq: '\cos(-750^\circ) = \cos 750^\circ'
-    op: 'Wyłączamy z kąta $750^\circ$ dwa pełne obroty $2 \cdot 360^\circ = 720^\circ$'
-    why: 'Zapis $750^\circ = 2 \cdot 360^\circ + 30^\circ$ pozwala bezpośrednio usunąć pełne okresy cosinusa.'
-  - label: Krok 5 – Rozbicie kąta 750° na pełne obroty i kąt ostry
-    eq: '\cos(-750^\circ) = \cos\left(2 \cdot 360^\circ + 30^\circ\right)'
-    op: 'Pomijamy dwa pełne obroty $720^\circ$'
-    why: 'Funkcja cosinus ma okres $360^\circ$, więc $\cos(2 \cdot 360^\circ + 30^\circ) = \cos 30^\circ$.'
-  - label: Krok 6 – Redukcja cosinusa do kąta ostrego
-    eq: '\cos(-750^\circ) = \cos 30^\circ'
-    op: 'Odczytujemy dokładną wartość $\cos 30^\circ$'
-    why: 'W I ćwiartce $\cos 30^\circ$ wynosi dokładnie $\frac{\sqrt{3}}{2}$.'
-  - label: Krok 7 – Wartość drugiego składnika
-    eq: '\cos(-750^\circ) = \frac{\sqrt{3}}{2}'
-    op: 'Przechodzimy do trzeciego składnika $\operatorname{tg}\frac{7\pi}{4}$ i zapisujemy kąt względem osi poziomej $2\pi$'
-    why: 'Zapis $2\pi - \frac{\pi}{4}$ wykorzystuje oś poziomą $OX$, więc nazwa funkcji tangens nie ulegnie zmianie.'
-  - label: Krok 8 – Zapisanie kąta 7π/4 względem osi poziomej
-    text: 'Obliczamy trzeci składnik $\operatorname{tg}\frac{7\pi}{4}$:'
-    eq: '\operatorname{tg}\frac{7\pi}{4} = \operatorname{tg}\left(2\pi - \frac{\pi}{4}\right)'
-    op: 'Stosujemy regułę znaków i osi dla IV ćwiartki'
-    why: 'Kąt $2\pi - \frac{\pi}{4}$ leży w IV ćwiartce, gdzie tangens jest ujemny, a oś $OX$ zachowuje nazwę funkcji.'
-  - label: Krok 9 – Redukcja tangensa do kąta ostrego
-    eq: '\operatorname{tg}\frac{7\pi}{4} = -\operatorname{tg}\frac{\pi}{4}'
-    op: 'Podstawiamy wartość $\operatorname{tg}\frac{\pi}{4} = 1$'
-    why: 'Otrzymujemy dokładną ujemną wartość trzeciego składnika.'
-  - label: Krok 10 – Wartość trzeciego składnika
-    eq: '\operatorname{tg}\frac{7\pi}{4} = -1'
-    op: 'Podstawiamy wszystkie trzy obliczone wartości do wyrażenia $W$'
-    why: 'Zwracamy szczególną uwagę na podwójny minus w wyrazie $-\operatorname{tg}\frac{7\pi}{4} = -(-1)$.'
-  - label: Krok 11 – Obliczenie wyrażenia W
-    eq: 'W = \frac{\sqrt{3}}{2} + \frac{\sqrt{3}}{2} - (-1)'
-    op: 'Dodajemy dwie połówki pierwiastka z trzech i zamieniamy $-(-1)$ na $+1$'
-    why: 'Suma $\frac{\sqrt{3}}{2} + \frac{\sqrt{3}}{2}$ wynosi dokładnie $\sqrt{3}$.'
-  - label: Krok 12 – Wynik końcowy
-    eq: 'W = \sqrt{3} + 1'
-result: 'Dokładna wartość wyrażenia wynosi $W = \sqrt{3} + 1$.'
+idea: 'Każdy składnik liczymy osobno algorytmem z ramki: najpierw usuwamy pełne obroty i minus sprzed kąta, potem sprowadzamy kąt do ostrego. Pełny obrót ($2\pi$, czyli $360^\circ$) przenosi ramię kąta z powrotem w to samo miejsce okręgu jednostkowego – dlatego sinus i cosinus się nie zmieniają.'
+parts:
+  - label: 'a) pierwszy składnik'
+    task: '\sin\frac{13\pi}{3}'
+    steps:
+      - eq: '\sin\frac{13\pi}{3} = \sin\left(\frac{12\pi}{3} + \frac{\pi}{3}\right) = \sin\left(4\pi + \frac{\pi}{3}\right)'
+        op: 'Pomijamy dwa pełne obroty $4\pi = 2 \cdot 2\pi$'
+        why: 'Z $\frac{13\pi}{3}$ wyłączamy największą wielokrotność $2\pi$, jaka się w nim mieści: $\frac{12\pi}{3} = 4\pi$. Po dwóch pełnych obrotach punkt na okręgu wraca dokładnie na swoje miejsce, więc jego wysokość – sinus – jest taka sama jak dla samego $\frac{\pi}{3}$.'
+      - eq: '\sin\frac{13\pi}{3} = \sin\frac{\pi}{3}'
+        op: 'Wartość dla kąta $60^\circ$'
+    final: '\sin\frac{13\pi}{3} = \frac{\sqrt{3}}{2}'
+  - label: 'b) drugi składnik'
+    task: '\cos(-750^\circ)'
+    steps:
+      - eq: '\cos(-750^\circ)'
+        op: 'Usuwamy minus sprzed kąta'
+        why: 'Kąt ujemny to obrót w drugą stronę – zgodnie z ruchem wskazówek zegara. Jego punkt na okręgu jest odbiciem punktu kąta $750^\circ$ w osi $OX$, a takie odbicie nie zmienia pierwszej współrzędnej, czyli cosinusa. Stąd $\cos(-x) = \cos x$ (cosinus jest parzysty).'
+      - eq: '\cos(-750^\circ) = \cos 750^\circ = \cos\left(2 \cdot 360^\circ + 30^\circ\right)'
+        op: 'Pomijamy dwa pełne obroty $720^\circ$'
+        why: 'Cosinus powtarza się co $360^\circ$: dwa pełne obroty wracają punkt na to samo miejsce okręgu.'
+      - eq: '\cos(-750^\circ) = \cos 30^\circ'
+        op: 'Wartość dla $30^\circ$'
+    final: '\cos(-750^\circ) = \frac{\sqrt{3}}{2}'
+  - label: 'c) trzeci składnik'
+    task: '\operatorname{tg}\frac{7\pi}{4}'
+    steps:
+      - eq: '\operatorname{tg}\frac{7\pi}{4} = \operatorname{tg}\left(2\pi - \frac{\pi}{4}\right)'
+        op: 'Stosujemy wzór redukcyjny'
+        why: 'Kąt $2\pi - \frac{\pi}{4}$ leży w IV ćwiartce: punkt na okręgu ma $x > 0$ i $y < 0$, więc tangens, czyli $\frac{y}{x}$, jest ujemny – stąd minus. Kąt odmierzamy od osi poziomej ($2\pi$), więc nazwa funkcji zostaje.'
+      - eq: '\operatorname{tg}\frac{7\pi}{4} = -\operatorname{tg}\frac{\pi}{4}'
+        op: 'Wstawiamy $\operatorname{tg}\frac{\pi}{4} = 1$'
+        why: 'Dla kąta $45^\circ$ trójkąt prostokątny jest równoramienny – przyprostokątne są równe, więc ich iloraz wynosi $1$.'
+    final: '\operatorname{tg}\frac{7\pi}{4} = -1'
+  - label: 'd) wartość $W$'
+    task: 'W = \sin\frac{13\pi}{3} + \cos(-750^\circ) - \operatorname{tg}\frac{7\pi}{4}'
+    steps:
+      - eq: 'W = \frac{\sqrt{3}}{2} + \frac{\sqrt{3}}{2} - (-1)'
+        op: 'Dodajemy połówki i zamieniamy $-(-1)$ na $+1$'
+        why: 'Dwie połowy $\sqrt{3}$ dają cały $\sqrt{3}$. Odjęcie liczby ujemnej to dodanie liczby przeciwnej – łatwo tu zgubić minus.'
+    final: 'W = \sqrt{3} + 1'
 ```
 
 ```derivation
-title: Przykład 2 – Upraszczanie ilorazu za pomocą wzorów redukcyjnych
-intro: 'Uprość wyrażenie $U(\alpha) = \frac{\sin(\pi + \alpha) \cdot \cos\left(\frac{3\pi}{2} - \alpha\right)}{\cos(2\pi - \alpha) \cdot \sin\left(\frac{\pi}{2} + \alpha\right)}$ przy założeniu $\cos\alpha \neq 0$.'
+title: Przykład 2 – Upraszczanie ilorazu wzorami redukcyjnymi
+intro: 'Uprość wyrażenie $U(\alpha)$ przy założeniu $\cos\alpha \neq 0$.'
+task: 'U(\alpha) = \frac{\sin(\pi + \alpha) \cdot \cos\left(\frac{3\pi}{2} - \alpha\right)}{\cos(2\pi - \alpha) \cdot \sin\left(\frac{\pi}{2} + \alpha\right)}'
+idea: 'Redukujemy po jednym czynniku algorytmem z ramki: znak bierzemy z ćwiartki, w której leży kąt (dla roboczo ostrego $\alpha$), i patrzymy na znak funkcji **wyjściowej**; nazwa zostaje przy osi poziomej ($\pi$, $2\pi$), a zmienia się przy osi pionowej ($\frac{\pi}{2}$, $\frac{3\pi}{2}$). Na końcu korzystamy z definicji $\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$.'
 steps:
-  - label: Krok 1 – Redukcja pierwszego czynnika w liczniku
-    text: 'Kąt $\pi + \alpha$ leży w III ćwiartce (sinus ujemny) i jest odkładany od osi poziomej $OX$ (nazwa zostaje):'
-    eq: '\sin(\pi + \alpha) = -\sin\alpha'
-    op: 'Redukujemy drugi czynnik licznika: $\cos\left(\frac{3\pi}{2} - \alpha\right)$'
-    why: 'Kąt $\frac{3\pi}{2} - \alpha$ leży w III ćwiartce (wyjściowy cosinus jest ujemny) i jest odkładany od osi pionowej $OY$ (nazwa zmienia się na sinus).'
-  - label: Krok 2 – Redukcja drugiego czynnika w liczniku
-    eq: '\cos\left(\frac{3\pi}{2} - \alpha\right) = -\sin\alpha'
-    op: 'Redukujemy pierwszy czynnik mianownika: $\cos(2\pi - \alpha)$'
-    why: 'Kąt $2\pi - \alpha$ leży w IV ćwiartce (cosinus jest dodatni) i jest odkładany od osi poziomej $OX$ (nazwa zostaje).'
-  - label: Krok 3 – Redukcja pierwszego czynnika w mianowniku
-    eq: '\cos(2\pi - \alpha) = \cos\alpha'
-    op: 'Redukujemy drugi czynnik mianownika: $\sin\left(\frac{\pi}{2} + \alpha\right)$'
-    why: 'Kąt $\frac{\pi}{2} + \alpha$ leży w II ćwiartce (wyjściowy sinus jest dodatni) i jest odkładany od osi pionowej $OY$ (nazwa zmienia się na cosinus).'
-  - label: Krok 4 – Redukcja drugiego czynnika w mianowniku
-    eq: '\sin\left(\frac{\pi}{2} + \alpha\right) = \cos\alpha'
-    op: 'Podstawiamy wszystkie cztery uproszczone czynniki do ułamka $U(\alpha)$'
-    why: 'Każdy czynnik został sprowadzony do pojedynczej funkcji kąta $\alpha$.'
-  - label: Krok 5 – Podstawienie do wyrażenia U(α)
-    eq: 'U(\alpha) = \frac{(-\sin\alpha) \cdot (-\sin\alpha)}{\cos\alpha \cdot \cos\alpha}'
-    op: 'Mnożymy czynniki w liczniku i mianowniku (iloczyn dwóch wyrażeń z minusem jest dodatni)'
-    why: 'Otrzymujemy iloraz kwadratów funkcji sinus i cosinus.'
-  - label: Krok 6 – Uproszczenie licznika i mianownika
-    eq: 'U(\alpha) = \frac{\sin^2\alpha}{\cos^2\alpha}'
-    op: 'Zastępujemy iloraz $\frac{\sin\alpha}{\cos\alpha}$ tangensem (przy założeniu $\cos\alpha \neq 0$)'
-    why: 'Ponieważ $\cos\alpha \neq 0$, otrzymujemy kwadrat tangensa kąta $\alpha$.'
-  - label: Krok 7 – Zapis końcowy
-    eq: 'U(\alpha) = \operatorname{tg}^2\alpha'
+  - eq: 'U(\alpha) = \frac{\sin(\pi + \alpha) \cdot \cos\left(\frac{3\pi}{2} - \alpha\right)}{\cos(2\pi - \alpha) \cdot \sin\left(\frac{\pi}{2} + \alpha\right)}'
+    op: 'Redukujemy $\sin(\pi + \alpha) = -\sin\alpha$'
+    why: 'Kąt $\pi + \alpha$ leży w III ćwiartce, gdzie sinus (wysokość punktu) jest ujemny – stąd minus. Odmierzamy go od osi poziomej, więc nazwa zostaje: pół obrotu tylko zmienia znaki obu współrzędnych punktu.'
+  - eq: 'U(\alpha) = \frac{(-\sin\alpha) \cdot \cos\left(\frac{3\pi}{2} - \alpha\right)}{\cos(2\pi - \alpha) \cdot \sin\left(\frac{\pi}{2} + \alpha\right)}'
+    op: 'Redukujemy $\cos\left(\frac{3\pi}{2} - \alpha\right) = -\sin\alpha$'
+    why: 'Kąt $\frac{3\pi}{2} - \alpha$ leży w III ćwiartce, gdzie wyjściowy cosinus jest ujemny – stąd minus. Odmierzamy go od osi pionowej: obrót o $90^\circ$ zamienia miejscami przyprostokątne trójkąta, więc cosinus przechodzi w sinus.'
+  - eq: 'U(\alpha) = \frac{(-\sin\alpha) \cdot (-\sin\alpha)}{\cos(2\pi - \alpha) \cdot \sin\left(\frac{\pi}{2} + \alpha\right)}'
+    op: 'Redukujemy $\cos(2\pi - \alpha) = \cos\alpha$'
+    why: 'Kąt $2\pi - \alpha$ leży w IV ćwiartce, gdzie cosinus jest dodatni; oś pozioma – nazwa zostaje. To ten sam punkt co dla kąta $-\alpha$, a odbicie w osi $OX$ nie zmienia współrzędnej $x$.'
+  - eq: 'U(\alpha) = \frac{(-\sin\alpha) \cdot (-\sin\alpha)}{\cos\alpha \cdot \sin\left(\frac{\pi}{2} + \alpha\right)}'
+    op: 'Redukujemy $\sin\left(\frac{\pi}{2} + \alpha\right) = \cos\alpha$'
+    why: 'Kąt $\frac{\pi}{2} + \alpha$ leży w II ćwiartce, gdzie wyjściowy sinus jest dodatni; oś pionowa – sinus przechodzi w cosinus.'
+  - eq: 'U(\alpha) = \frac{(-\sin\alpha) \cdot (-\sin\alpha)}{\cos\alpha \cdot \cos\alpha}'
+    op: 'Mnożymy w liczniku i w mianowniku'
+    why: 'Minus razy minus daje plus, więc w liczniku zostaje $\sin^2\alpha$. Mianownik $\cos^2\alpha$ nie jest zerem dzięki założeniu $\cos\alpha \neq 0$.'
+  - eq: 'U(\alpha) = \frac{\sin^2\alpha}{\cos^2\alpha}'
+    op: 'Zapisujemy jako kwadrat ilorazu'
+    why: 'Iloraz kwadratów to kwadrat ilorazu: $\frac{a \cdot a}{b \cdot b} = \frac{a}{b} \cdot \frac{a}{b}$.'
+  - eq: 'U(\alpha) = \left(\frac{\sin\alpha}{\cos\alpha}\right)^2'
+    op: 'Iloraz sinusa przez cosinus to tangens'
+    why: 'Tak definiujemy tangens: $\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$ – i właśnie dlatego potrzebne było założenie $\cos\alpha \neq 0$.'
+final: 'U(\alpha) = \operatorname{tg}^2\alpha'
 result: 'Dla każdego kąta $\alpha$ spełniającego warunek $\cos\alpha \neq 0$ zachodzi tożsamość $U(\alpha) = \operatorname{tg}^2\alpha$.'
 ```
 
@@ -497,25 +483,27 @@ parts:
 Połączmy teraz obraz graficzny z dokładnym rachunkiem w prostym równaniu trygonometrycznym – to bezpośredni pomost do pełnych metod rozwiązywania równań w jednej z najbliższych lekcji.
 
 ```derivation
-title: Przykład 3 – Rozwiązywanie równania cos x = −√2/2 z pomocą wykresu i okresowości
+title: Przykład 3 – Równanie z cosinusem z wykresu i okresowości
 intro: 'Wyznacz wszystkie rozwiązania równania $\cos x = -\frac{\sqrt{2}}{2}$ w przedziale $[0, 2\pi]$, a następnie zapisz wszystkie rozwiązania w zbiorze $\mathbb{R}$.'
-steps:
-  - label: Krok 1 – Ustalenie przedziałów, w których cosinus jest ujemny
-    text: 'Z wykresu funkcji $y = \cos x$ na przedziale $[0, 2\pi]$ widzimy, że prosta pozioma $y = -\frac{\sqrt{2}}{2}$ przecina cosinusoidę w dwóch punktach – w przedziale $\left(\frac{\pi}{2}, \pi\right)$ (II ćwiartka) oraz w przedziale $\left(\pi, \frac{3\pi}{2}\right)$ (III ćwiartka). Najpierw odczytujemy kąt ostry $\alpha_0$ o tym samym module cosinusa:'
-    eq: '\cos\frac{\pi}{4} = \frac{\sqrt{2}}{2}'
-    op: 'Wyznaczamy dwa rozwiązania bazowe $x_1$ (w II ćwiartce) i $x_2$ (w III ćwiartce) za pomocą wzorów redukcyjnych $\cos(\pi \mp \alpha_0) = -\cos\alpha_0$'
-    why: 'W II ćwiartce kąt jest mniejszy od $\pi$ o kąt pomocniczy $\frac{\pi}{4}$, a w III ćwiartce jest większy od $\pi$ o $\frac{\pi}{4}$; dla obu kątów cosinus ma znak przeciwny do $\cos\frac{\pi}{4}$.'
-  - label: Krok 2 – Rozwiązania w II i III ćwiartce
-    eq: 'x_1 = \pi - \frac{\pi}{4} \qquad \text{lub} \qquad x_2 = \pi + \frac{\pi}{4}'
-    op: 'Zapisujemy $\pi$ jako $\frac{4\pi}{4}$ i wykonujemy odejmowanie oraz dodawanie ułamków'
-    why: 'Otrzymujemy oba dokładne rozwiązania należące do przedziału $[0, 2\pi]$.'
-  - label: Krok 3 – Rozwiązania w przedziale od 0 do 2π
-    eq: 'x_1 = \frac{3\pi}{4} \qquad \text{lub} \qquad x_2 = \frac{5\pi}{4}'
-    op: 'Dodajemy dowolną całkowitą wielokrotność okresu podstawowego $2\pi$ do każdego z dwóch rozwiązań bazowych'
-    why: 'Ponieważ funkcja cosinus powtarza swoje wartości dokładnie co $2\pi$, przesunięcie każdego punktu przecięcia o $2k\pi$ ($k \in \mathbb{Z}$) daje nieskończoną serię wszystkich rozwiązań rzeczywistych.'
-  - label: Krok 4 – Wszystkie rozwiązania w zbiorze liczb rzeczywistych
-    eq: 'x = \frac{3\pi}{4} + 2k\pi \qquad \text{lub} \qquad x = \frac{5\pi}{4} + 2k\pi \qquad (k \in \mathbb{Z})'
-result: 'W przedziale $[0, 2\pi]$ równanie ma dwa rozwiązania: $x = \frac{3\pi}{4}$ oraz $x = \frac{5\pi}{4}$. W całym zbiorze $\mathbb{R}$ rozwiązaniami są liczby postaci $x = \frac{3\pi}{4} + 2k\pi$ oraz $x = \frac{5\pi}{4} + 2k\pi$, gdzie $k \in \mathbb{Z}$.'
+idea: 'Cosinus to pierwsza współrzędna punktu na okręgu jednostkowym. Wartość $\frac{\sqrt{2}}{2}$ ma kąt ostry $\frac{\pi}{4}$, a minus mówi, że punkt leży na lewo od osi $OY$ – w II albo III ćwiartce. Na wykresie widać to samo: prosta $y = -\frac{\sqrt{2}}{2}$ przecina cosinusoidę na $[0, 2\pi]$ dwa razy. Okresowość dopisuje potem wszystkie pełne obroty.'
+parts:
+  - label: 'a) w przedziale $[0, 2\pi]$'
+    task: '\cos x = -\frac{\sqrt{2}}{2}, \quad x \in [0, 2\pi]'
+    steps:
+      - text: 'Kąt pomocniczy – ostry kąt o tej samej wartości bez znaku:'
+        eq: '\cos\frac{\pi}{4} = \frac{\sqrt{2}}{2}'
+        op: 'Odkładamy $\frac{\pi}{4}$ od $\pi$ w obie strony'
+        why: 'Cosinus jest ujemny w II i III ćwiartce. Kąty $\pi - \frac{\pi}{4}$ i $\pi + \frac{\pi}{4}$ odmierzamy od osi poziomej, więc nazwa zostaje, a wzór redukcyjny daje $\cos\left(\pi \mp \frac{\pi}{4}\right) = -\cos\frac{\pi}{4}$ – dokładnie potrzebny minus. Na okręgu to dwa punkty symetryczne względem osi $OX$.'
+      - eq: 'x_1 = \pi - \frac{\pi}{4} \qquad \text{lub} \qquad x_2 = \pi + \frac{\pi}{4}'
+        op: 'Zapisujemy $\pi = \frac{4\pi}{4}$ i liczymy'
+    final: 'x_1 = \frac{3\pi}{4} \qquad \text{lub} \qquad x_2 = \frac{5\pi}{4}'
+  - label: 'b) w zbiorze $\mathbb{R}$'
+    task: '\cos x = -\frac{\sqrt{2}}{2}, \quad x \in \mathbb{R}'
+    steps:
+      - eq: 'x_1 = \frac{3\pi}{4} \qquad \text{lub} \qquad x_2 = \frac{5\pi}{4}'
+        op: 'Dodajemy do każdego rozwiązania dowolną liczbę pełnych obrotów $2k\pi$'
+        why: 'Po pełnym obrocie ramię kąta wraca w to samo miejsce okręgu, więc cosinus się powtarza: każde rozwiązanie przesunięte o $2k\pi$ ($k$ całkowite, także ujemne) jest znowu rozwiązaniem. Innych nie ma, bo w jednym okresie są tylko te dwa.'
+    final: 'x = \frac{3\pi}{4} + 2k\pi \qquad \text{lub} \qquad x = \frac{5\pi}{4} + 2k\pi, \quad k \in \mathbb{Z}'
 ```
 
 ## Zadania do samodzielnego rozwiązania
@@ -523,121 +511,113 @@ result: 'W przedziale $[0, 2\pi]$ równanie ma dwa rozwiązania: $x = \frac{3\pi
 Rozwiąż zadania na kartce, zanim porównasz swoje kroki ze wskazówkami i rozwiązaniami.
 
 ```reveal
-title: Zadanie 1 – Obliczanie wartości wyrażenia za pomocą parzystości i wzorów redukcyjnych
+title: Zadanie 1 – Wartość wyrażenia z wzorów redukcyjnych
 prompt: 'Oblicz dokładną wartość wyrażenia $A = \cos\frac{11\pi}{6} - \sin\left(-\frac{7\pi}{6}\right) + \operatorname{tg}\frac{5\pi}{4}$.'
 hint: 'Kąt $\frac{11\pi}{6}$ zapisz jako $2\pi - \frac{\pi}{6}$, przy sinusie kąta ujemnego wyciągnij znak minus przed sinus (nieparzystość), a kąt $\frac{5\pi}{4}$ rozbij jako $\pi + \frac{\pi}{4}$.'
-steps:
-  - label: Krok 1 – Redukcja pierwszego składnika cos(11π/6)
-    text: 'Kąt $\frac{11\pi}{6} = 2\pi - \frac{\pi}{6}$ leży w IV ćwiartce, gdzie cosinus jest dodatni, a odniesienie do osi $OX$ zachowuje nazwę funkcji:'
-    eq: '\cos\frac{11\pi}{6} = \cos\frac{\pi}{6}'
-    op: 'Odczytujemy dokładną wartość cosinusa kąta $\frac{\pi}{6}$'
-    why: 'Kąt $\frac{\pi}{6}$ to $30^\circ$, a $\cos 30^\circ = \frac{\sqrt{3}}{2}$.'
-  - label: Krok 2 – Wartość pierwszego składnika
-    eq: '\cos\frac{11\pi}{6} = \frac{\sqrt{3}}{2}'
-    op: 'Przechodzimy do drugiego składnika $-\sin\left(-\frac{7\pi}{6}\right)$ i stosujemy nieparzystość sinusa'
-    why: 'Z nieparzystości sinusa zachodzi $\sin\left(-\frac{7\pi}{6}\right) = -\sin\frac{7\pi}{6}$, więc dwa minusy przed sinusem znoszą się.'
-  - label: Krok 3 – Wyciągnięcie minusa przed sinus
-    text: 'Obliczamy teraz drugi składnik $-\sin\left(-\frac{7\pi}{6}\right)$:'
-    eq: '-\sin\left(-\frac{7\pi}{6}\right) = \sin\frac{7\pi}{6}'
-    op: 'Zapisujemy kąt $\frac{7\pi}{6}$ jako $\pi + \frac{\pi}{6}$ względem osi poziomej'
-    why: 'Odniesienie do osi poziomej $\pi$ zachowa nazwę funkcji sinus.'
-  - label: Krok 4 – Rozbicie kąta 7π/6
-    eq: '-\sin\left(-\frac{7\pi}{6}\right) = \sin\left(\pi + \frac{\pi}{6}\right)'
-    op: 'Stosujemy wzór redukcyjny dla III ćwiartki'
-    why: 'Kąt $\pi + \frac{\pi}{6}$ leży w III ćwiartce, gdzie sinus jest ujemny, a oś pozioma zachowuje nazwę funkcji.'
-  - label: Krok 5 – Redukcja drugiego składnika do kąta ostrego
-    eq: '-\sin\left(-\frac{7\pi}{6}\right) = -\sin\frac{\pi}{6}'
-    op: 'Wstawiamy dokładną wartość $\sin\frac{\pi}{6} = \frac{1}{2}$'
-    why: 'Otrzymujemy dokładną wartość drugiego składnika.'
-  - label: Krok 6 – Wartość drugiego składnika
-    eq: '-\sin\left(-\frac{7\pi}{6}\right) = -\frac{1}{2}'
-    op: 'Przechodzimy do trzeciego składnika $\operatorname{tg}\frac{5\pi}{4}$ i zapisujemy $\frac{5\pi}{4}$ jako $\pi + \frac{\pi}{4}$'
-    why: 'Okres podstawowy funkcji tangens wynosi dokładnie $\pi$, więc dodanie $\pi$ nie zmienia wartości funkcji.'
-  - label: Krok 7 – Wykorzystanie okresowości tangensa
-    text: 'Obliczamy trzeci składnik $\operatorname{tg}\frac{5\pi}{4}$:'
-    eq: '\operatorname{tg}\frac{5\pi}{4} = \operatorname{tg}\left(\pi + \frac{\pi}{4}\right)'
-    op: 'Pomijamy okres $\pi$'
-    why: 'Funkcja tangens jest okresowa z okresem podstawowym $\pi$.'
-  - label: Krok 8 – Redukcja trzeciego składnika do kąta ostrego
-    eq: '\operatorname{tg}\frac{5\pi}{4} = \operatorname{tg}\frac{\pi}{4}'
-    op: 'Odczytujemy wartość $\operatorname{tg}\frac{\pi}{4}$'
-    why: 'Tangens kąta $45^\circ$ wynosi $1$.'
-  - label: Krok 9 – Wartość trzeciego składnika
-    eq: '\operatorname{tg}\frac{5\pi}{4} = 1'
-    op: 'Podstawiamy wszystkie trzy wartości do wyrażenia $A$'
-    why: 'Łączymy otrzymane liczby dokładne w jeden ułamek.'
-  - label: Krok 10 – Obliczenie sumy
-    eq: 'A = \frac{\sqrt{3}}{2} - \frac{1}{2} + 1'
-    op: 'Dodajemy $-\frac{1}{2} + 1 = +\frac{1}{2}$ i zapisujemy wynik na wspólnej kresce ułamkowej'
-    why: 'Oba składniki mają wspólny mianownik $2$, co daje zwięzłą postać końcową.'
-  - label: Krok 11 – Wynik końcowy
-    eq: 'A = \frac{\sqrt{3} + 1}{2}'
-result: 'Dokładna wartość wyrażenia wynosi $A = \frac{\sqrt{3} + 1}{2}$.'
+idea: 'Każdy składnik liczymy osobno: kąt zapisujemy jako oś układu ($\pi$, $2\pi$) plus albo minus kąt ostry i stosujemy algorytm z ramki – znak z ćwiartki, przy osi poziomej nazwa zostaje. Minus sprzed kąta usuwamy z nieparzystości sinusa, a tangens skracamy o jego okres $\pi$.'
+parts:
+  - label: 'a) pierwszy składnik'
+    task: '\cos\frac{11\pi}{6}'
+    steps:
+      - eq: '\cos\frac{11\pi}{6} = \cos\left(2\pi - \frac{\pi}{6}\right)'
+        op: 'Stosujemy wzór redukcyjny'
+        why: 'Kąt $2\pi - \frac{\pi}{6}$ leży w IV ćwiartce, gdzie cosinus (współrzędna $x$ punktu) jest dodatni. Odmierzamy go od osi poziomej, więc nazwa zostaje.'
+      - eq: '\cos\frac{11\pi}{6} = \cos\frac{\pi}{6}'
+        op: 'Wartość dla kąta $30^\circ$'
+    final: '\cos\frac{11\pi}{6} = \frac{\sqrt{3}}{2}'
+  - label: 'b) drugi składnik'
+    task: '-\sin\left(-\frac{7\pi}{6}\right)'
+    steps:
+      - eq: '-\sin\left(-\frac{7\pi}{6}\right)'
+        op: 'Wyciągamy minus sprzed kąta'
+        why: 'Kąt ujemny to obrót w drugą stronę – punkt odbija się w osi $OX$, więc jego wysokość zmienia znak: $\sin(-x) = -\sin x$ (sinus jest nieparzysty).'
+      - eq: '-\sin\left(-\frac{7\pi}{6}\right) = -\left(-\sin\frac{7\pi}{6}\right) = \sin\frac{7\pi}{6}'
+        op: 'Rozkładamy kąt: $\frac{7\pi}{6} = \pi + \frac{\pi}{6}$'
+        why: 'Dwa minusy się znoszą. Teraz kąt zapisujemy względem osi poziomej $\pi$.'
+      - eq: '-\sin\left(-\frac{7\pi}{6}\right) = \sin\left(\pi + \frac{\pi}{6}\right)'
+        op: 'Stosujemy wzór redukcyjny dla III ćwiartki'
+        why: 'Kąt $\pi + \frac{\pi}{6}$ leży w III ćwiartce, gdzie sinus (wysokość punktu) jest ujemny; oś pozioma – nazwa zostaje.'
+      - eq: '-\sin\left(-\frac{7\pi}{6}\right) = -\sin\frac{\pi}{6}'
+        op: 'Wstawiamy $\sin\frac{\pi}{6} = \frac{1}{2}$'
+    final: '-\sin\left(-\frac{7\pi}{6}\right) = -\frac{1}{2}'
+  - label: 'c) trzeci składnik'
+    task: '\operatorname{tg}\frac{5\pi}{4}'
+    steps:
+      - eq: '\operatorname{tg}\frac{5\pi}{4} = \operatorname{tg}\left(\pi + \frac{\pi}{4}\right)'
+        op: 'Pomijamy okres $\pi$'
+        why: 'Tangens powtarza się już co $\pi$, a nie co $2\pi$: pół obrotu zmienia znak obu współrzędnych punktu, a ich iloraz $\frac{y}{x}$ zostaje taki sam.'
+      - eq: '\operatorname{tg}\frac{5\pi}{4} = \operatorname{tg}\frac{\pi}{4}'
+        op: 'Wartość dla $45^\circ$'
+    final: '\operatorname{tg}\frac{5\pi}{4} = 1'
+  - label: 'd) wartość $A$'
+    task: 'A = \cos\frac{11\pi}{6} - \sin\left(-\frac{7\pi}{6}\right) + \operatorname{tg}\frac{5\pi}{4}'
+    steps:
+      - eq: 'A = \frac{\sqrt{3}}{2} - \frac{1}{2} + 1'
+        op: 'Liczymy $-\frac{1}{2} + 1 = \frac{1}{2}$'
+      - eq: 'A = \frac{\sqrt{3}}{2} + \frac{1}{2}'
+        op: 'Zapisujemy na wspólnej kresce ułamkowej'
+        why: 'Ułamki o tym samym mianowniku dodajemy, dodając liczniki.'
+    final: 'A = \frac{\sqrt{3} + 1}{2}'
 ```
 
 ```reveal
-title: Zadanie 2 – Dowód tożsamości z użyciem wzorów redukcyjnych
+title: Zadanie 2 – Dowód tożsamości wzorami redukcyjnymi
 prompt: 'Wykaż, że dla każdej liczby rzeczywistej $\alpha$ zachodzi równość $\sin(\pi - \alpha) \cdot \cos\left(\frac{3\pi}{2} + \alpha\right) - \cos(\pi + \alpha) \cdot \sin\left(\frac{\pi}{2} + \alpha\right) = 1$.'
 hint: 'Zredukuj kolejno każdy z czterech czynników lewej strony metodą trzech kroków. Zwróć szczególną uwagę na zmianę nazwy funkcji w wyrazach z $\frac{3\pi}{2}$ i $\frac{\pi}{2}$ oraz na znak funkcji wyjściowej!'
+idea: 'Przekształcamy tylko lewą stronę $L$, aż dostaniemy $1$. Każdy z czterech czynników sprowadzamy algorytmem z ramki do $\sin\alpha$ albo $\cos\alpha$ – znak z ćwiartki funkcji wyjściowej, nazwa z osi – a na końcu korzystamy z jedynki trygonometrycznej.'
 steps:
-  - label: Krok 1 – Redukcja czynników pierwszego iloczynu
-    text: 'Kąt $\pi - \alpha$ leży w II ćwiartce (sinus dodatni, oś $OX$), natomiast kąt $\frac{3\pi}{2} + \alpha$ leży w IV ćwiartce (wyjściowy cosinus dodatni, oś $OY$ zmienia nazwę na sinus):'
-    eq: '\sin(\pi - \alpha) = \sin\alpha'
-    op: 'Zapisujemy drugi czynnik pierwszego iloczynu po redukcji'
-    why: 'W IV ćwiartce cosinus jest dodatni, a kąt $\frac{3\pi}{2}$ leży na osi pionowej $OY$, więc cosinus przechodzi w $+\sin\alpha$.'
-  - label: Krok 2 – Redukcja drugiego czynnika pierwszego iloczynu
-    eq: '\cos\left(\frac{3\pi}{2} + \alpha\right) = \sin\alpha'
-    op: 'Redukujemy czynniki drugiego iloczynu: $\cos(\pi + \alpha)$ oraz $\sin\left(\frac{\pi}{2} + \alpha\right)$'
-    why: 'Kąt $\pi + \alpha$ leży w III ćwiartce (cosinus ujemny, oś $OX$ zachowuje nazwę), a kąt $\frac{\pi}{2} + \alpha$ leży w II ćwiartce (wyjściowy sinus dodatni, oś $OY$ zmienia nazwę na cosinus).'
-  - label: Krok 3 – Redukcja trzeciego czynnika
-    eq: '\cos(\pi + \alpha) = -\cos\alpha'
-    op: 'Zapisujemy czwarty czynnik po redukcji'
-    why: 'Zgodnie z analizą dla II ćwiartki i osi pionowej dostajemy $+\cos\alpha$.'
-  - label: Krok 4 – Redukcja czwartego czynnika
-    eq: '\sin\left(\frac{\pi}{2} + \alpha\right) = \cos\alpha'
-    op: 'Oznaczamy lewą stronę dowodzonej równości przez $L$ i podstawiamy wszystkie cztery zredukowane czynniki'
-    why: 'Sprowadzamy całą lewą stronę do wyrażenia zależnego wyłącznie od $\sin\alpha$ i $\cos\alpha$.'
-  - label: Krok 5 – Podstawienie do lewej strony
-    text: 'Oznaczmy lewą stronę równości przez $L$ i podstawmy obliczone wyrażenia:'
-    eq: 'L = \sin\alpha \cdot \sin\alpha - (-\cos\alpha) \cdot \cos\alpha'
-    op: 'Wykonujemy mnożenia i zmieniamy znak odjęcia wyrażenia ujemnego na dodawanie'
-    why: 'Otrzymujemy dokładnie sumę kwadratów sinusa i cosinusa tego samego kąta $\alpha$.'
-  - label: Krok 6 – Zastosowanie jedynki trygonometrycznej
-    eq: 'L = \sin^2\alpha + \cos^2\alpha'
-    op: 'Korzystamy z jedynki trygonometrycznej prawdziwej dla każdego $\alpha \in \mathbb{R}$'
-    why: 'Jedynka trygonometryczna daje bezpośrednio wartość $1$, czyli prawą stronę równości.'
-  - label: Krok 7 – Zakończenie dowodu
-    eq: 'L = 1'
+  - eq: 'L = \sin(\pi - \alpha) \cdot \cos\left(\frac{3\pi}{2} + \alpha\right) - \cos(\pi + \alpha) \cdot \sin\left(\frac{\pi}{2} + \alpha\right)'
+    op: 'Redukujemy $\sin(\pi - \alpha) = \sin\alpha$'
+    why: 'Kąt $\pi - \alpha$ leży w II ćwiartce, gdzie sinus jest dodatni; oś pozioma – nazwa zostaje. Na okręgu punkt kąta $\pi - \alpha$ to odbicie punktu kąta $\alpha$ w osi $OY$ – wysokość się nie zmienia.'
+  - eq: 'L = \sin\alpha \cdot \cos\left(\frac{3\pi}{2} + \alpha\right) - \cos(\pi + \alpha) \cdot \sin\left(\frac{\pi}{2} + \alpha\right)'
+    op: 'Redukujemy $\cos\left(\frac{3\pi}{2} + \alpha\right) = \sin\alpha$'
+    why: 'Kąt $\frac{3\pi}{2} + \alpha$ leży w IV ćwiartce, gdzie wyjściowy cosinus jest dodatni. Odmierzamy go od osi pionowej, więc cosinus przechodzi w sinus.'
+  - eq: 'L = \sin\alpha \cdot \sin\alpha - \cos(\pi + \alpha) \cdot \sin\left(\frac{\pi}{2} + \alpha\right)'
+    op: 'Redukujemy $\cos(\pi + \alpha) = -\cos\alpha$'
+    why: 'Kąt $\pi + \alpha$ leży w III ćwiartce, gdzie cosinus jest ujemny; oś pozioma – nazwa zostaje.'
+  - eq: 'L = \sin\alpha \cdot \sin\alpha - (-\cos\alpha) \cdot \sin\left(\frac{\pi}{2} + \alpha\right)'
+    op: 'Redukujemy $\sin\left(\frac{\pi}{2} + \alpha\right) = \cos\alpha$'
+    why: 'Kąt $\frac{\pi}{2} + \alpha$ leży w II ćwiartce, gdzie wyjściowy sinus jest dodatni; oś pionowa – sinus przechodzi w cosinus.'
+  - eq: 'L = \sin\alpha \cdot \sin\alpha - (-\cos\alpha) \cdot \cos\alpha'
+    op: 'Mnożymy i zamieniamy odejmowanie liczby ujemnej na dodawanie'
+    why: 'Odjąć $(-\cos^2\alpha)$ to dodać $\cos^2\alpha$ – minus razy minus daje plus.'
+  - eq: 'L = \sin^2\alpha + \cos^2\alpha'
+    op: 'Stosujemy jedynkę trygonometryczną'
+    why: 'Punkt $(\cos\alpha, \sin\alpha)$ leży na okręgu o promieniu $1$, więc z twierdzenia Pitagorasa $\cos^2\alpha + \sin^2\alpha = 1^2$ – dla każdego kąta $\alpha$.'
+final: 'L = 1 = P'
 result: 'Lewa strona redukuje się do $\sin^2\alpha + \cos^2\alpha = 1$, co kończy dowód równości dla każdej liczby rzeczywistej $\alpha$.'
 ```
 
 ```reveal
-title: Zadanie 3 – Zbiór wartości przekształconego sinusa oraz równanie w przedziale od 0 do 2π
+title: Zadanie 3 – Zbiór wartości i równanie z sinusem
 prompt: '(a) Wyznacz zbiór wartości funkcji $g(x) = 2\sin x - 3$. (b) Wykorzystując wykres funkcji $y = \sin x$ oraz wzory redukcyjne, znajdź wszystkie rozwiązania równania $\sin x = -\frac{1}{2}$ należące do przedziału $[0, 2\pi]$.'
 hint: 'W podpunkcie (a) zacznij od podwójnej nierówności $-1 \le \sin x \le 1$ i wykonaj po kolei mnożenie przez $2$ oraz odejmowanie $3$. W podpunkcie (b) sprawdź, w których dwóch ćwiartkach sinus jest ujemny.'
-steps:
-  - label: 'Podpunkt (a) – Zbiór wartości bazowej funkcji sinus'
-    text: 'Zaczynamy od znanego zbioru wartości funkcji $y = \sin x$:'
-    eq: '-1 \le \sin x \le 1'
-    op: 'Mnożymy wszystkie trzy części podwójnej nierówności przez dodatnią liczbę $2$'
-    why: 'Mnożenie przez liczbę dodatnią zachowuje zwroty nierówności i daje zakres wartości wyrażenia $2\sin x$.'
-  - label: 'Podpunkt (a) – Przeskalowanie wartości przez 2'
-    eq: '-2 \le 2\sin x \le 2'
-    op: 'Odejmujemy liczbę $3$ od wszystkich trzech części nierówności'
-    why: 'Przesunięcie wykresu o $3$ jednostki w dół przesuwa zbiór wartości o $-3$.'
-  - label: 'Podpunkt (a) – Zbiór wartości funkcji g'
-    eq: '-5 \le 2\sin x - 3 \le -1'
-    note: 'Ponieważ funkcja $\sin x$ przyjmuje wszystkie wartości z przedziału $[-1, 1]$, a przekształcenie $y \mapsto 2y - 3$ jest ciągłe i rosnące, funkcja $g$ osiąga każdą liczbę z przedziału $[-5, -1]$. Zatem $ZW_g = [-5, -1]$.'
-    op: 'Przechodzimy do podpunktu (b) i szukamy kąta ostrego pomocniczego $\alpha_0$, dla którego $\sin\alpha_0 = \frac{1}{2}$'
-    why: 'Znamy wartość $\sin\frac{\pi}{6} = \frac{1}{2}$; teraz przeniesiemy ją do ćwiartek, w których sinus jest ujemny (III i IV).'
-  - label: 'Podpunkt (b) – Wyznaczenie obu rozwiązań z III i IV ćwiartki'
-    text: 'W przedziale $[0, 2\pi]$ sinus jest ujemny w III ćwiartce ($\sin(\pi + \alpha_0) = -\sin\alpha_0$) oraz w IV ćwiartce ($\sin(2\pi - \alpha_0) = -\sin\alpha_0$):'
-    eq: 'x_1 = \pi + \frac{\pi}{6} \qquad \text{lub} \qquad x_2 = 2\pi - \frac{\pi}{6}'
-    op: 'Sprowadzamy oba wyrażenia do wspólnego mianownika $6$'
-    why: 'Zapisujemy $\pi = \frac{6\pi}{6}$ oraz $2\pi = \frac{12\pi}{6}$, aby wyznaczyć oba rozwiązania z przedziału $[0, 2\pi]$.'
-  - label: 'Podpunkt (b) – Zestawienie rozwiązań'
-    eq: 'x_1 = \frac{7\pi}{6} \qquad \text{lub} \qquad x_2 = \frac{11\pi}{6}'
-result: '(a) Zbiorem wartości funkcji $g(x) = 2\sin x - 3$ jest przedział $[-5, -1]$. (b) Równanie $\sin x = -\frac{1}{2}$ w przedziale $[0, 2\pi]$ ma dokładnie dwa rozwiązania: $x = \frac{7\pi}{6}$ oraz $x = \frac{11\pi}{6}$.'
+parts:
+  - label: '(a) zbiór wartości $g$'
+    task: 'g(x) = 2\sin x - 3'
+    idea: 'Wykres sinusa mieści się w pasie od $-1$ do $1$. Mnożenie przez $2$ rozciąga ten pas dwa razy w pionie, a odjęcie $3$ przesuwa go o $3$ w dół – tak samo przekształcamy podwójną nierówność.'
+    steps:
+      - eq: '-1 \le \sin x \le 1'
+        op: 'Mnożymy wszystkie trzy części przez $2$'
+        why: 'Mnożenie przez liczbę dodatnią zachowuje kierunek nierówności – co było większe, dalej jest większe. Przy liczbie ujemnej znaki trzeba by odwrócić.'
+      - eq: '-2 \le 2\sin x \le 2'
+        op: 'Odejmujemy $3$ od wszystkich trzech części'
+        why: 'Odjęcie tej samej liczby wszędzie przesuwa cały pas wartości w dół i nie zmienia nierówności.'
+      - eq: '-5 \le 2\sin x - 3 \le -1'
+        op: 'Sprawdzamy, że każda z tych wartości jest osiągana'
+        why: 'Sinus przyjmuje **każdą** wartość z $[-1, 1]$, a przekształcenie $y \mapsto 2y - 3$ jest rosnące i ciągłe – przeprowadza $[-1, 1]$ dokładnie na $[-5, -1]$. Funkcja $g$ nie tylko mieści się w tym przedziale, ale go całkowicie wypełnia.'
+    final: 'ZW_g = [-5, -1]'
+  - label: '(b) równanie $\sin x = -\frac{1}{2}$'
+    task: '\sin x = -\frac{1}{2}, \quad x \in [0, 2\pi]'
+    idea: 'Kąt ostry o sinusie $\frac{1}{2}$ to $\frac{\pi}{6}$, a minus mówi, że punkt na okręgu leży pod osią $OX$ – w III albo IV ćwiartce.'
+    steps:
+      - text: 'Kąt pomocniczy:'
+        eq: '\sin\frac{\pi}{6} = \frac{1}{2}'
+        op: 'Odkładamy $\frac{\pi}{6}$ za $\pi$ i przed $2\pi$'
+        why: 'Sinus (wysokość punktu) jest ujemny w III i IV ćwiartce. Wzory redukcyjne $\sin(\pi + \alpha) = -\sin\alpha$ i $\sin(2\pi - \alpha) = -\sin\alpha$ (oś pozioma – nazwa zostaje) dają dokładnie $-\frac{1}{2}$.'
+      - eq: 'x_1 = \pi + \frac{\pi}{6} \qquad \text{lub} \qquad x_2 = 2\pi - \frac{\pi}{6}'
+        op: 'Wspólny mianownik: $\pi = \frac{6\pi}{6}$, $2\pi = \frac{12\pi}{6}$'
+    final: 'x_1 = \frac{7\pi}{6} \qquad \text{lub} \qquad x_2 = \frac{11\pi}{6}'
 ```
 
 ## Sprawdź się

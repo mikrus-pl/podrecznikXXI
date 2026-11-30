@@ -190,29 +190,22 @@ parts:
 Jak szybko zapisać **powłokową konfigurację elektronową** dowolnego z ośmiu pierwiastków powietrza, mając przed sobą jedynie układ okresowy? Przejdź przez cztery proste kroki na przykładzie atomu siarki ($\text{S}$).
 
 ```derivation
-title: 'Przykład – Konfiguracja powłokowa z układu okresowego na przykładzie siarki (S)'
-intro: 'Wyznaczamy powłokową konfigurację elektronową atomu siarki ($\text{S}$), korzystając wyłącznie z jego położenia w układzie okresowym.'
+title: 'Przykład – konfiguracja powłokowa siarki z układu okresowego'
+intro: 'Dane: siarka $\text{S}$ – liczba atomowa $Z = 16$, $3$. okres, $16$. grupa. Szukane: powłokowa konfiguracja elektronowa.'
+idea: 'Liczba atomowa $Z$ to liczba protonów w jądrze, a w obojętnym atomie także liczba elektronów. Rozmieszczamy je na powłokach od najbliższej jądra: powłoka o numerze $n$ mieści najwyżej $2n^2$ elektronów ($\text{K}$: $2$, $\text{L}$: $8$). Numer okresu mówi, ile powłok jest zajętych – siarka ma trzy: $\text{K}$, $\text{L}$, $\text{M}$.'
 steps:
-  - label: 'Krok 1 – Liczba atomowa i numer okresu'
-    text: 'Odczytujemy z układu okresowego liczbę atomową siarki oraz jej okres ($3$. okres oznacza dokładnie $3$ zajęte powłoki elektronowe: $\text{K}$, $\text{L}$ i $\text{M}$).'
-    eq: 'Z = 16'
-    note: 'Obojętny atom siarki posiada dokładnie $16$ elektronów do rozmieszczenia.'
-    op: 'Zapełniamy pierwszą powłokę $\text{K}$ ($n = 1$)'
-    why: 'Zawsze zaczynamy od powłoki położonej najbliżej jądra. Jej maksymalna pojemność wynosi $2 \cdot 1^2 = 2$ elektrony.'
-  - label: 'Krok 2 – Zapełnienie powłoki K'
-    eq: '16 - 2 = 14'
-    note: 'Na powłoce $\text{K}$ umieszczamy $2$ elektrony ($\text{K}^2$); do rozmieszczenia pozostaje $14$ elektronów.'
-    op: 'Zapełniamy drugą powłokę $\text{L}$ ($n = 2$)'
-    why: 'Druga powłoka mieści maksymalnie $2 \cdot 2^2 = 8$ elektronów. Ponieważ pozostało $14$ elektronów, powłoka $\text{L}$ zapełnia się całkowicie.'
-  - label: 'Krok 3 – Zapełnienie powłok L i M'
-    eq: '14 - 8 = 6'
-    note: 'Na powłoce $\text{L}$ umieszczamy $8$ elektronów ($\text{L}^8$), a pozostałe $6$ elektronów trafia na ostatnią powłokę $\text{M}$ ($\text{M}^6$).'
-    op: 'Zapisujemy pełną konfigurację powłokową i wykonujemy kontrolę'
-    why: 'Suma wykładników musi równać się liczbie atomowej $Z = 16$, a liczba elektronów walencyjnych powinna zgadzać się z numerem grupy $16$ ($16 - 10 = 6$).'
-  - label: 'Krok 4 – Zapis konfiguracji i sprawdzenie sumy'
-    eq: '\text{S}:\ \text{K}^2\text{L}^8\text{M}^6'
-    note: 'Kontrola sumy elektronów: $2 + 8 + 6 = 16$, zgodnie z $Z = 16$.'
-result: 'Atom siarki ma konfigurację $\text{K}^2\text{L}^8\text{M}^6$ – trzy powłoki ($3$. okres) i $6$ elektronów walencyjnych ($16$. grupa).'
+  - eq: 'Z = 16'
+    op: 'Na powłokę $\text{K}$ trafiają $2$ elektrony'
+    why: 'Elektrony zajmują najpierw miejsca najbliżej jądra – tam najsilniej przyciągają je dodatnie protony. Powłoka $\text{K}$ ($n = 1$) mieści $2 \cdot 1^2 = 2$ elektrony.'
+  - eq: '16 - 2 = 14'
+    op: 'Na powłokę $\text{L}$ trafia $8$ elektronów'
+    why: 'Powłoka $\text{L}$ ($n = 2$) mieści $2 \cdot 2^2 = 8$ elektronów. Do rozmieszczenia zostało $14$, więc $\text{L}$ zapełnia się całkowicie.'
+  - eq: '14 - 8 = 6'
+    op: 'Pozostałe $6$ elektronów trafia na powłokę $\text{M}$ – sprawdzamy sumę'
+    why: '$\text{M}$ to trzecia, ostatnia powłoka siarki. Jej $6$ elektronów to elektrony walencyjne – zgadza się z numerem grupy: $16 - 10 = 6$.'
+  - eq: '2 + 8 + 6 = 16'
+final: '\text{S}:\ \text{K}^2\text{L}^8\text{M}^6'
+result: 'Atom siarki ma trzy powłoki ($3$. okres) i $6$ elektronów walencyjnych ($16$. grupa).'
 ```
 
 Poniżej znajduje się kompletne zestawienie konfiguracji powłokowych **wszystkich ośmiu pierwiastków wchodzących w skład powietrza**. Przyjrzyj się, jak idealnie numer okresu zgadza się z liczbą liter ($\text{K}, \text{L}, \text{M}$):
@@ -269,53 +262,38 @@ pairs:
 title: 'Ćwiczenie 1: Rozpoznaj pierwiastek bez zaglądania do nazwy'
 prompt: 'Pewien pierwiastek leży w 3. okresie i 17. grupie układu okresowego. Podaj liczbę jego powłok elektronowych, liczbę elektronów walencyjnych, zapisz jego konfigurację powłokową i sprawdź w układzie okresowym, jaki to pierwiastek.'
 hint: 'Numer okresu to liczba powłok ($\text{K, L, M}$), a dla grupy 17 odejmujesz $10$ od numeru grupy, aby uzyskać liczbę elektronów na ostatniej powłoce.'
+idea: 'Położenie w układzie okresowym zdradza budowę atomu: numer okresu to liczba zajętych powłok, a w grupach 13–17 liczba elektronów na ostatniej powłoce to numer grupy minus $10$ (numeracja liczy też dziesięć grup 3–12 z metalami przejściowymi, których w 2. i 3. okresie nie ma).'
 steps:
-  - label: 'Krok 1 – Liczba powłok elektronowych'
-    text: 'Pierwiastek leży w **3. okresie**, więc ma dokładnie **$3$ zajęte powłoki elektronowe**: $\text{K}$, $\text{L}$ oraz $\text{M}$.'
-    op: 'Wyznaczamy liczbę elektronów walencyjnych z numeru grupy'
-    why: 'Dla pierwiastków głównych z grup 13–17 liczbę elektronów na ostatniej powłoce obliczamy, odejmując $10$ od numeru grupy.'
-  - label: 'Krok 2 – Elektrony walencyjne (grupa 17)'
+  - text: 'Pierwiastek leży w $3$. okresie, więc ma trzy powłoki: $\text{K}$, $\text{L}$ i $\text{M}$. Elektrony walencyjne (na powłoce $\text{M}$) z numeru grupy:'
     eq: '17 - 10 = 7'
-    note: 'Na zewnętrznej powłoce $\text{M}$ znajduje się $7$ elektronów walencyjnych.'
-    op: 'Zapisujemy pełną konfigurację powłokową'
-    why: 'Skoro elektrony trafiają już na trzecią powłokę $\text{M}$, dwie wewnętrzne powłoki muszą być całkowicie zapełnione: $\text{K}^2$ ($2$ elektrony) oraz $\text{L}^8$ ($8$ elektronów).'
-  - label: 'Krok 3 – Konfiguracja powłokowa'
-    eq: '\text{K}^2\text{L}^8\text{M}^7'
-    op: 'Sumujemy wszystkie elektrony, aby wyznaczyć liczbę atomową $Z$'
-    why: 'W elektrycznie obojętnym atomie suma wszystkich elektronów jest równa liczbie protonów w jądrze ($Z$), która jednoznacznie wskazuje pierwiastek w układzie okresowym.'
-  - label: 'Krok 4 – Liczba atomowa i identyfikacja'
-    eq: 'Z = 2 + 8 + 7 = 17'
-result: 'Pierwiastek ma $3$ powłoki, $7$ elektronów walencyjnych, konfigurację $\text{K}^2\text{L}^8\text{M}^7$ oraz $Z = 17$ – jest to **chlor ($\text{Cl}$)**.'
+    op: 'Wewnętrzne powłoki są pełne: $\text{K}^2$ i $\text{L}^8$'
+    why: 'Elektrony zajmują najpierw powłoki najbliżej jądra. Skoro są już elektrony na trzeciej powłoce $\text{M}$, to $\text{K}$ (mieści $2$) i $\text{L}$ (mieści $8$) muszą być zapełnione.'
+  - eq: '\text{K}^2\text{L}^8\text{M}^7'
+    op: 'Sumujemy elektrony'
+    why: 'W obojętnym atomie elektronów jest tyle, ile protonów w jądrze – czyli $Z$. A liczba atomowa jednoznacznie wskazuje pierwiastek w układzie okresowym.'
+  - eq: 'Z = 2 + 8 + 7 = 17'
+final: '\text{Cl}:\ \text{K}^2\text{L}^8\text{M}^7'
+result: 'Pierwiastek ma $3$ powłoki, $7$ elektronów walencyjnych i $Z = 17$ – to **chlor ($\text{Cl}$)**.'
 ```
 
 ```reveal
 title: 'Ćwiczenie 2: Odczyt ekspresowy dla grup 1, 2 i 13–17'
 prompt: 'Podaj liczbę elektronów walencyjnych dla atomów: magnezu ($\text{Mg}$, grupa 2), glinu ($\text{Al}$, grupa 13), fosforu ($\text{P}$, grupa 15) oraz fluoru ($\text{F}$, grupa 17). Który z tych pierwiastków ma tyle samo elektronów walencyjnych co azot?'
 hint: 'Dla grup 1 i 2 liczba elektronów walencyjnych równa się numerowi grupy; dla grup 13–17 to numer grupy pomniejszony o 10.'
+idea: 'W grupach 1 i 2 liczba elektronów walencyjnych to numer grupy, a w grupach 13–17 – numer grupy minus $10$ (cyfra jedności). Odejmujemy $10$, bo numeracja liczy też grupy 3–12 z metalami przejściowymi, których w 2. i 3. okresie nie ma.'
 steps:
-  - label: 'Krok 1 – Magnez (Mg, grupa 2)'
-    text: 'Dla grup 1 i 2 liczba elektronów walencyjnych równa się wprost numerowi grupy – atom magnezu ma więc **$2$ elektrony walencyjne**.'
-    op: 'Stosujemy regułę odejmowania $10$ dla pierwiastków z grup 13–17'
-    why: 'W grupach 13–17 cyfra jedności numeru grupy (numer grupy minus $10$) wskazuje liczbę elektronów na powłoce walencyjnej.'
-  - label: 'Krok 2 – Glin (Al, grupa 13)'
-    eq: '13 - 10 = 3'
-    note: 'Atom glinu ($\text{Al}$) ma $3$ elektrony walencyjne.'
-    op: 'Obliczamy dla fosforu (grupa 15)'
-    why: 'Postępujemy identycznie, odejmując $10$ od numeru grupy.'
-  - label: 'Krok 3 – Fosfor (P, grupa 15)'
-    eq: '15 - 10 = 5'
-    note: 'Atom fosforu ($\text{P}$) ma $5$ elektronów walencyjnych.'
-    op: 'Obliczamy dla fluoru (grupa 17)'
-    why: 'Fluor należy do 17. grupy, więc również odejmujemy $10$.'
-  - label: 'Krok 4 – Fluor (F, grupa 17)'
-    eq: '17 - 10 = 7'
-    note: 'Atom fluoru ($\text{F}$) ma $7$ elektronów walencyjnych.'
-    op: 'Porównujemy wynik z atomem azotu ($\text{N}$, grupa 15)'
-    why: 'Pierwiastki z tej samej grupy głównej mają jednakową liczbę elektronów walencyjnych.'
-  - label: 'Krok 5 – Porównanie z azotem (N, grupa 15)'
-    eq: '15 - 10 = 5'
-    note: 'Azot ma $5$ elektronów walencyjnych – tyle samo co fosfor.'
-result: 'Liczba elektronów walencyjnych wynosi kolejno: $\text{Mg}$ – **$2$**, $\text{Al}$ – **$3$**, $\text{P}$ – **$5$**, $\text{F}$ – **$7$**. Tyle samo elektronów walencyjnych co azot ($5$) ma **fosfor ($\text{P}$)**.'
+  - eq: |
+      \begin{aligned}
+      \text{Mg (grupa 2)}&\text{: } 2 \\
+      \text{Al (grupa 13)}&\text{: } 13 - 10 = 3 \\
+      \text{P (grupa 15)}&\text{: } 15 - 10 = 5 \\
+      \text{F (grupa 17)}&\text{: } 17 - 10 = 7
+      \end{aligned}
+    op: 'Porównujemy z azotem (grupa 15)'
+    why: 'Pierwiastki jednej grupy mają tyle samo elektronów walencyjnych – i dlatego podobnie reagują. Azot leży w tej samej grupie co fosfor.'
+  - eq: '\text{N (grupa 15)}\text{: } 15 - 10 = 5'
+final: '\text{P i N – po } 5 \text{ elektronów walencyjnych}'
+result: 'Elektrony walencyjne: $\text{Mg}$ – **$2$**, $\text{Al}$ – **$3$**, $\text{P}$ – **$5$**, $\text{F}$ – **$7$**. Tyle samo co azot ($5$) ma **fosfor ($\text{P}$)**.'
 ```
 
 ## Sprawdź się

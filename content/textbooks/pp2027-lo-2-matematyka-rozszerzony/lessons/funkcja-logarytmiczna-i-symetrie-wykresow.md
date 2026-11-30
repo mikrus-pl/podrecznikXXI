@@ -163,33 +163,36 @@ Monotoniczność pozwala rozwiązywać nierówności logarytmiczne bez zgadywani
 Prześledź tę zasadę krok po kroku dla podstawy ułamkowej $\frac{1}{3}$.
 
 ```derivation
-title: Rozwiązywanie nierówności logarytmicznej z wykorzystaniem monotoniczności
+title: Nierówność logarytmiczna z podstawą mniejszą od 1
 intro: 'Rozwiązujemy nierówność $\log_{\frac{1}{3}}(2x - 5) > -2$.'
-steps:
-  - label: Krok 1 – Warunek dziedziny nierówności
-    text: 'Liczba logarytmowana $2x - 5$ musi być ściśle dodatnia:'
-    eq: '2x - 5 > 0'
-    op: 'Przenosimy $-5$ na prawą stronę i dzielimy obie strony przez $2$'
-    why: 'Wyznaczamy zbiór wszystkich argumentów $x$, dla których lewa strona nierówności ma w ogóle sens liczbowy.'
-  - label: Krok 2 – Dziedzina nierówności
-    eq: 'x > \frac{5}{2}'
-    note: 'Dziedziną nierówności jest przedział $D = \left(\frac{5}{2},\; +\infty\right)$.'
-    op: 'Zapisujemy prawą stronę $-2$ w postaci logarytmu o tej samej podstawie $\frac{1}{3}$'
-    why: 'Ponieważ $\left(\frac{1}{3}\right)^{-2} = 9$, liczba $-2$ jest równa $\log_{\frac{1}{3}} 9$. Taka zamiana pozwoli porównać dwa logarytmy o tej samej podstawie $\frac{1}{3}$.'
-  - label: Krok 3 – Porównanie dwóch logarytmów o podstawie 1/3
-    eq: '\log_{\frac{1}{3}}(2x - 5) > \log_{\frac{1}{3}} 9'
-    op: 'Opuszczamy znaki logarytmu i ZMIENIAMY zwrot nierówności z $>$ na $<$'
-    why: 'Podstawa $a = \frac{1}{3}$ leży w przedziale $(0, 1)$, więc funkcja $t \mapsto \log_{\frac{1}{3}} t$ jest ściśle malejąca. Większa wartość funkcji odpowiada zatem mniejszemu argumentowi.'
-  - label: Krok 4 – Nierówność liniowa po opuszczeniu logarytmów
-    eq: '2x - 5 < 9'
-    op: 'Dodajemy $5$ do obu stron, a następnie dzielimy obie strony przez $2$'
-    why: 'Wyznaczamy ograniczenie górne na zmienną $x$.'
-  - label: Krok 5 – Rozwiązanie nierówności liniowej
-    eq: 'x < 7'
-    op: 'Wyznaczamy część wspólną warunku $x < 7$ oraz dziedziny $x > \frac{5}{2}$'
-    why: 'Rozwiązaniem nierówności mogą być wyłącznie liczby należące do dziedziny. Bez części wspólnej przyjęto by np. $x = 0$, dla którego wyrażenie $\log_{\frac{1}{3}}(-5)$ nie istnieje.'
-  - label: Krok 6 – Część wspólna z dziedziną
-    eq: 'x \in \left(\frac{5}{2},\; 7\right)'
+idea: 'Logarytm istnieje tylko dla liczby dodatniej – stąd dziedzina. Potem obie strony zapisujemy jako logarytmy o tej samej podstawie i porównujemy liczby pod logarytmami. Podstawa $\frac{1}{3}$ jest mniejsza od $1$, więc funkcja $\log_{\frac{1}{3}}$ maleje: większy logarytm ma **mniejsza** liczba, czyli przy opuszczaniu logarytmów zwrot nierówności się odwraca.'
+parts:
+  - label: 'Dziedzina'
+    task: '2x - 5 > 0'
+    steps:
+      - eq: '2x - 5 > 0'
+        op: 'Dodajemy $5$ do obu stron'
+        why: 'Liczba logarytmowana musi być dodatnia: logarytm pyta, do jakiej potęgi podnieść $\frac{1}{3}$, a potęga liczby dodatniej nigdy nie jest zerem ani liczbą ujemną.'
+      - eq: '2x > 5'
+        op: 'Dzielimy obie strony przez $2$'
+    final: 'x > \frac{5}{2}'
+  - label: 'Nierówność'
+    task: '\log_{\frac{1}{3}}(2x - 5) > -2'
+    steps:
+      - eq: '\log_{\frac{1}{3}}(2x - 5) > -2'
+        op: 'Zapisujemy $-2$ jako logarytm o podstawie $\frac{1}{3}$'
+        why: '$\left(\frac{1}{3}\right)^{-2} = 3^2 = 9$, więc $-2 = \log_{\frac{1}{3}} 9$. Dopiero dwa logarytmy o tej samej podstawie można porównać przez liczby pod nimi.'
+      - eq: '\log_{\frac{1}{3}}(2x - 5) > \log_{\frac{1}{3}} 9'
+        op: 'Opuszczamy logarytmy i odwracamy zwrot: $>$ zmienia się w $<$'
+        why: 'Funkcja $t \mapsto \log_{\frac{1}{3}} t$ jest malejąca: im większa liczba, tym mniejszy jej logarytm (np. $\log_{\frac{1}{3}} 3 = -1$, a $\log_{\frac{1}{3}} 9 = -2$). Większy logarytm ma więc mniejsza liczba pod nim.'
+      - eq: '2x - 5 < 9'
+        op: 'Dodajemy $5$ do obu stron'
+      - eq: '2x < 14'
+        op: 'Dzielimy obie strony przez $2$'
+      - eq: 'x < 7'
+        op: 'Bierzemy część wspólną z dziedziną $x > \frac{5}{2}$'
+        why: 'Rozwiązaniem może być tylko liczba, dla której logarytm istnieje. Bez dziedziny przyjęlibyśmy np. $x = 0$, a $\log_{\frac{1}{3}}(-5)$ nie istnieje.'
+    final: 'x \in \left(\frac{5}{2},\; 7\right)'
 result: 'Zbiorem rozwiązań nierówności $\log_{\frac{1}{3}}(2x - 5) > -2$ jest przedział otwarty $\left(\frac{5}{2},\; 7\right)$.'
 ```
 
@@ -292,18 +295,15 @@ Wzór na wykładnik w podstawie z poprzedniej lekcji wyjaśnia natychmiast, dlac
 
 ```derivation
 title: Dlaczego wykres y = log₁/₂(x) jest odbiciem y = log₂(x) względem osi OX?
-intro: 'Łączymy wzór $\log_{a^k} x = \frac{1}{k}\log_a x$ z symetrią wykresów względem osi $OX$.'
+task: '\log_{\frac{1}{2}} x = -\log_2 x'
+idea: 'Podstawę $\frac{1}{2}$ zapisujemy jako potęgę dwójki: $\frac{1}{2} = 2^{-1}$. Z poprzedniej lekcji $\log_{a^k} x = \frac{1}{k}\log_a x$ – gdy podstawę podnosimy do potęgi $k$, do tej samej liczby dochodzimy $k$ razy mniejszym wykładnikiem. Wyjdzie wzór $-f(x)$ dla $f(x) = \log_2 x$, a to odbicie wykresu względem osi $OX$.'
 steps:
-  - label: Krok 1 – Zapisanie podstawy 1/2 jako potęgi dwójki
-    eq: '\log_{\frac{1}{2}} x = \log_{2^{-1}} x'
-    op: 'Wyciągamy wykładnik $-1$ z podstawy do mianownika ułamka przed logarytmem'
-    why: 'Stosujemy wniosek $\log_{a^k} x = \frac{1}{k}\log_a x$ dla $a = 2$ i $k = -1$.'
-  - label: Krok 2 – Wyłączenie współczynnika −1 przed logarytm
-    eq: '\log_{2^{-1}} x = \frac{1}{-1}\log_2 x'
-    op: 'Upraszczamy ułamek $\frac{1}{-1} = -1$'
-    why: 'Otrzymujemy wprost postać $-f(x)$ dla funkcji bazowej $f(x) = \log_2 x$.'
-  - label: Krok 3 – Postać końcowa
-    eq: '\log_{\frac{1}{2}} x = -\log_2 x'
+  - eq: '\log_{\frac{1}{2}} x = \log_{2^{-1}} x'
+    op: 'Stosujemy $\log_{a^k} x = \frac{1}{k}\log_a x$ dla $a = 2$ i $k = -1$'
+    why: 'Jeśli $(2^{-1})^y = x$, to $2^{-y} = x$ – wykładnik przy samej dwójce to $-y$. Logarytm o podstawie $2^{-1}$ jest więc liczbą przeciwną do logarytmu o podstawie $2$; to właśnie czynnik $\frac{1}{-1}$.'
+  - eq: '\log_{2^{-1}} x = \frac{1}{-1}\log_2 x'
+    op: 'Upraszczamy $\frac{1}{-1} = -1$'
+final: '\log_{\frac{1}{2}} x = -\log_2 x'
 result: 'Dla każdego $x > 0$ zachodzi $\log_{\frac{1}{2}} x = -\log_2 x$. Wykres funkcji $y = \log_{\frac{1}{2}} x$ powstaje zatem dokładnie przez odbicie wykresu $y = \log_2 x$ względem osi $OX$.'
 ```
 
@@ -314,28 +314,35 @@ Szczególną ostrożność zachowaj przy łączeniu symetrii względem osi $OY$ 
 ```derivation
 title: Kolejność przekształceń dla funkcji g(x) = log₂(−x + 3)
 intro: 'Wyznaczamy dziedzinę, asymptotę pionową, miejsce zerowe oraz kolejność przekształceń od wykresu $f(x) = \log_2 x$ do wykresu $g(x) = \log_2(-x + 3)$.'
-steps:
-  - label: Krok 1 – Warunek dziedziny ze wzoru
-    text: 'Liczba logarytmowana $-x + 3$ musi być dodatnia:'
-    eq: '-x + 3 > 0'
-    op: 'Przenosimy $-x$ na prawą stronę nierówności'
-    why: 'Otrzymujemy jawny warunek na argumenty należące do dziedziny oraz równanie asymptoty pionowej.'
-  - label: Krok 2 – Dziedzina i asymptota pionowa
-    eq: 'x < 3'
-    note: 'Dziedziną funkcji $g$ jest przedział $(-\infty, 3)$, a jej asymptotą pionową jest prosta $x = 3$.'
-    op: 'Wyłączamy minus przed nawias wewnątrz argumentu logarytmu'
-    why: 'Zapisanie $-x + 3$ jako $-(x - 3)$ ujawnia kierunek przesunięcia poziomego po wykonaniu symetrii względem osi $OY$.'
-  - label: Krok 3 – Wyłączenie minusa przed nawias w argumencie
-    eq: 'g(x) = \log_2\bigl(-(x - 3)\bigr)'
-    note: 'Zapis $g(x) = \log_2\bigl(-(x - 3)\bigr)$ pokazuje dwa przekształcenia wykresu $y = \log_2 x$: najpierw odbicie względem osi $OY$ daje $y = \log_2(-x)$, a następnie zastąpienie $x$ wyrażeniem $(x - 3)$ przesuwa wykres o $3$ jednostki w prawo (punkt $(-1, 0)$ przechodzi w $(2, 0)$, a asymptota $x = 0$ w $x = 3$).'
-    op: 'Sprawdzamy nowy punkt przecięcia z osią $OX$, podstawiając $x = 2$ do wzoru funkcji $g$'
-    why: 'Bezpośrednie podstawienie kontrolne $x = 2$ do wzoru $g(x) = \log_2(-x + 3)$ potwierdza, czy kierunek przesunięcia poziomego został wyznaczony poprawnie.'
-  - label: Krok 4 – Weryfikacja punktu przecięcia z osią OX
-    eq: 'g(2) = \log_2(-2 + 3)'
-    op: 'Obliczamy $\log_2 1 = 0$'
-    why: 'Bezpośrednie podstawienie kontrolne $x = 2$ potwierdza, że kierunek przesunięcia został wyznaczony bezbłędnie.'
-  - label: Krok 5 – Potwierdzenie miejsca zerowego
-    eq: 'g(2) = 0'
+idea: 'Dziedzinę daje warunek „liczba logarytmowana dodatnia”. Kolejność przekształceń odczytamy, wyłączając minus przed nawias: $-x + 3 = -(x - 3)$ – wtedy widać odbicie względem osi $OY$ i przesunięcie. Na koniec sprawdzamy jeden punkt przez podstawienie.'
+parts:
+  - label: 'Dziedzina i asymptota'
+    task: '-x + 3 > 0'
+    steps:
+      - eq: '-x + 3 > 0'
+        op: 'Dodajemy $x$ do obu stron'
+        why: 'Liczba logarytmowana musi być dodatnia. Dodając $x$, unikamy dzielenia przez $-1$ i odwracania znaku.'
+      - eq: '3 > x'
+        op: 'Brzeg dziedziny wyznacza asymptotę pionową'
+        why: 'Gdy $x$ zbliża się do $3$, liczba $-x + 3$ zbliża się do $0$, a jej logarytm spada do $-\infty$ – wykres przylega do prostej $x = 3$.'
+    final: 'D_g = (-\infty,\; 3), \quad \text{asymptota: } x = 3'
+  - label: 'Przekształcenia'
+    task: 'g(x) = \log_2(-x + 3)'
+    steps:
+      - eq: 'g(x) = \log_2(-x + 3)'
+        op: 'Wyłączamy minus przed nawias w argumencie'
+        why: 'Zamiana $x$ na $-x$ to odbicie względem osi $OY$, a zamiana $x$ na $x - 3$ – przesunięcie o $3$ w prawo. Postać $-(x - 3)$ pokazuje, w jakiej kolejności je wykonać.'
+      - eq: 'g(x) = \log_2\bigl(-(x - 3)\bigr)'
+        op: 'Odczytujemy dwa przekształcenia wykresu $y = \log_2 x$'
+        why: 'Najpierw odbicie względem osi $OY$ daje $y = \log_2(-x)$. Potem w miejsce $x$ wstawiamy $x - 3$ i dostajemy $\log_2\bigl(-(x - 3)\bigr)$ – to przesunięcie o $3$ w prawo. Punkt $(-1, 0)$ przechodzi w $(2, 0)$, a asymptota $x = 0$ w $x = 3$.'
+    final: '\log_2 x \ \xrightarrow{\ OY\ }\ \log_2(-x) \ \xrightarrow{\ [3,\, 0]\ }\ \log_2\bigl(-(x - 3)\bigr)'
+  - label: 'Sprawdzenie miejsca zerowego'
+    task: 'g(2)'
+    steps:
+      - eq: 'g(2) = \log_2(-2 + 3) = \log_2 1'
+        op: '$\log_2 1 = 0$, bo $2^0 = 1$'
+        why: 'Wyszło zero – punkt $(2, 0)$ rzeczywiście leży na wykresie, więc kierunek przesunięcia jest dobry.'
+    final: 'g(2) = 0'
 result: 'Funkcja $g(x) = \log_2(-x + 3)$ ma dziedzinę $(-\infty, 3)$, zbiór wartości $\mathbb{R}$, asymptotę pionową $x = 3$ oraz miejsce zerowe $x_0 = 2$. Jej wykres powstaje z wykresu $y = \log_2 x$ przez odbicie względem osi $OY$, a następnie przesunięcie o $3$ jednostki w prawo.'
 ```
 
@@ -381,36 +388,45 @@ Rozwiąż poniższe trzy zadania na kartce, a następnie porównaj swoje kroki z
 title: Zadanie 1 – Analiza własności przekształconej funkcji logarytmicznej
 prompt: 'Dana jest funkcja $g(x) = -\log_3(x + 2) + 1$. Wyznacz jej dziedzinę, zbiór wartości, równanie asymptoty pionowej i miejsce zerowe oraz opisz kolejność przekształceń prowadzących od wykresu $f(x) = \log_3 x$ do wykresu $g$.'
 hint: 'Dziedzinę odczytasz z warunku $x + 2 > 0$. Aby znaleźć miejsce zerowe, rozwiąż równanie $-\log_3(x + 2) + 1 = 0$ i sprawdź, czy otrzymana liczba należy do dziedziny.'
-steps:
-  - label: Krok 1 – Dziedzina i asymptota pionowa
-    text: 'Liczba logarytmowana $x + 2$ musi być dodatnia:'
-    eq: 'x + 2 > 0'
-    op: 'Odejmujemy $2$ od obu stron nierówności'
-    why: 'Otrzymujemy dziedzinę $D_g = (-2, +\infty)$ oraz równanie asymptoty pionowej $x = -2$. Zbiór wartości pozostaje równy $\mathbb{R}$, ponieważ symetria i przesunięcie pionowe przekształcają całą prostą $\mathbb{R}$ na $\mathbb{R}$.'
-  - label: Krok 2 – Dziedzina i zbiór wartości
-    eq: 'D_g = (-2, +\infty) \qquad \text{oraz} \qquad ZW_g = \mathbb{R}'
-    op: 'Układamy równanie na miejsce zerowe $g(x) = 0$'
-    why: 'Miejsce zerowe to argument $x \in D_g$, dla którego wartość funkcji wynosi $0$.'
-  - label: Krok 3 – Równanie na miejsce zerowe
-    eq: '-\log_3(x + 2) + 1 = 0'
-    op: 'Dodajemy $\log_3(x + 2)$ do obu stron równania'
-    why: 'Izolujemy pojedynczy logarytm po jednej stronie równania, aby użyć definicji logarytmu.'
-  - label: Krok 4 – Izolacja logarytmu
-    eq: '\log_3(x + 2) = 1'
-    op: 'Przechodzimy z logarytmu do postaci potęgowej ($3^1 = 3$)'
-    why: 'Z definicji logarytmu równość $\log_3(x + 2) = 1$ oznacza $x + 2 = 3$.'
-  - label: Krok 5 – Przejście na postać wykładniczą
-    eq: 'x + 2 = 3'
-    op: 'Odejmujemy $2$ od obu stron równania'
-    why: 'Wyznaczamy wartość niewiadomej $x$, a następnie sprawdzimy, czy należy ona do dziedziny $(-2, +\infty)$.'
-  - label: Krok 6 – Wyznaczenie i weryfikacja miejsca zerowego
-    eq: 'x = 1'
-    note: 'Liczba $1$ należy do dziedziny $(-2, +\infty)$, więc jest jedynym miejscem zerowym funkcji $g$.'
-    op: 'Określamy kolejność przekształceń prowadzących od wykresu $y = \log_3 x$ do wykresu $g$'
-    why: 'Czytamy wzór $g(x) = -\log_3(x + 2) + 1$ od wnętrza argumentu na zewnątrz: najpierw przesunięcie poziome, potem odbicie względem osi $OX$, a na końcu przesunięcie pionowe.'
-  - label: Krok 7 – Kolejność przekształceń z y = log₃(x)
-    text: 'Z wykresu $y = \log_3 x$ przechodzimy kolejno: przesunięcie o wektor $[-2, 0]$ daje $\log_3(x + 2)$, odbicie względem osi $OX$ daje $-\log_3(x + 2)$, a przesunięcie o wektor $[0, 1]$ daje wzór końcowy:'
-    eq: 'g(x) = -\log_3(x + 2) + 1'
+idea: 'Dziedzinę i asymptotę daje warunek $x + 2 > 0$. Zbiór wartości: logarytm przyjmuje każdą wartość rzeczywistą, a odbicie i przesunięcie w pionie przekształcają całą prostą $\mathbb{R}$ na nią samą. Miejsce zerowe to rozwiązanie równania $g(x) = 0$. Kolejność przekształceń czytamy od wnętrza argumentu na zewnątrz.'
+parts:
+  - label: 'Dziedzina i zbiór wartości'
+    task: 'x + 2 > 0'
+    steps:
+      - eq: 'x + 2 > 0'
+        op: 'Odejmujemy $2$ od obu stron'
+        why: 'Liczba logarytmowana musi być dodatnia.'
+      - eq: 'x > -2'
+        op: 'Brzeg dziedziny to asymptota pionowa $x = -2$'
+        why: 'Gdy $x$ zbliża się do $-2$, liczba $x + 2$ zbliża się do zera, a $\log_3(x + 2)$ ucieka do $-\infty$ – wykres przylega do prostej $x = -2$.'
+    final: 'D_g = (-2, +\infty), \quad ZW_g = \mathbb{R}'
+  - label: 'Miejsce zerowe'
+    task: '-\log_3(x + 2) + 1 = 0'
+    steps:
+      - eq: '-\log_3(x + 2) + 1 = 0'
+        op: 'Dodajemy $\log_3(x + 2)$ do obu stron'
+        why: 'Chcemy mieć sam logarytm po jednej stronie – wtedy da się użyć definicji logarytmu.'
+      - eq: '\log_3(x + 2) = 1'
+        op: 'Z definicji logarytmu przechodzimy do potęgi'
+        why: '$\log_3 b = 1$ znaczy: $3$ do potęgi $1$ daje $b$. Zatem $x + 2 = 3^1 = 3$.'
+      - eq: 'x + 2 = 3'
+        op: 'Odejmujemy $2$ od obu stron'
+      - eq: 'x = 1'
+        op: 'Sprawdzamy dziedzinę: $1 > -2$'
+        why: 'Liczba $1$ należy do dziedziny $(-2, +\infty)$, więc jest jedynym miejscem zerowym funkcji $g$.'
+    final: 'x_0 = 1'
+  - label: 'Przekształcenia'
+    steps:
+      - eq: 'y = \log_3 x'
+        op: 'Przesuwamy o wektor $[-2, 0]$'
+        why: 'Wstawienie $x + 2$ w miejsce $x$ przesuwa wykres o $2$ w lewo: wartość, którą $\log_3$ miał w punkcie $x$, nowa funkcja przyjmuje o $2$ wcześniej.'
+      - eq: 'y = \log_3(x + 2)'
+        op: 'Odbijamy względem osi $OX$'
+        why: 'Minus przed całym wzorem zmienia znak każdej wartości: punkt $(x, y)$ przechodzi w $(x, -y)$.'
+      - eq: 'y = -\log_3(x + 2)'
+        op: 'Przesuwamy o wektor $[0, 1]$'
+        why: 'Dodanie $1$ do każdej wartości podnosi każdy punkt wykresu o $1$ w górę.'
+    final: 'g(x) = -\log_3(x + 2) + 1'
 result: 'Funkcja $g$ ma dziedzinę $(-2, +\infty)$, zbiór wartości $\mathbb{R}$, asymptotę pionową $x = -2$ oraz jedyne miejsce zerowe $x_0 = 1$. Jej wykres powstaje z wykresu $y = \log_3 x$ przez przesunięcie o $2$ jednostki w lewo, odbicie względem osi $OX$ i przesunięcie o $1$ jednostkę w górę.'
 ```
 
@@ -418,26 +434,26 @@ result: 'Funkcja $g$ ma dziedzinę $(-2, +\infty)$, zbiór wartości $\mathbb{R}
 title: Zadanie 2 – Wpływ symetrii y = −f(x) i y = f(−x) na własności funkcji
 prompt: 'Funkcja $f$ ma dziedzinę $D_f = \langle -2,\; 6 \rangle$, zbiór wartości $ZW_f = \langle -1,\; 4 \rangle$ oraz jedyne miejsce zerowe $x_0 = 3$. Wyznacz dziedzinę, zbiór wartości i miejsce zerowe funkcji $g(x) = -f(x)$ oraz funkcji $h(x) = f(-x)$.'
 hint: 'W funkcji $g(x) = -f(x)$ (odbicie względem osi $OX$) zmieniają się wyłącznie drugie współrzędne punktów. W funkcji $h(x) = f(-x)$ (odbicie względem osi $OY$) zmieniają się wyłącznie pierwsze współrzędne punktów.'
-steps:
-  - label: Krok 1 – Dziedzina i miejsce zerowe funkcji g(x) = −f(x)
-    text: 'Odbicie względem osi $OX$ nie zmienia argumentów punktów wykresu ani punktów leżących na osi $OX$:'
-    eq: 'D_g = \langle -2,\; 6 \rangle \qquad \text{oraz} \qquad x_0 = 3'
-    op: 'Wyznaczamy zbiór wartości funkcji $g(x) = -f(x)$, mnożąc nierówność $-1 \le f(x) \le 4$ przez $-1$'
-    why: 'Mnożenie nierówności przez liczbę ujemną $-1$ odwraca jej zwroty: otrzymujemy $-4 \le -f(x) \le 1$.'
-  - label: Krok 2 – Zbiór wartości funkcji g(x) = −f(x)
-    eq: 'ZW_g = \langle -4,\; 1 \rangle'
-    op: 'Przechodzimy do funkcji $h(x) = f(-x)$ i zapisujemy warunek na jej dziedzinę $-x \in D_f$'
-    why: 'Aby wyrażenie $f(-x)$ istniało, argument stojący w nawiasie (czyli $-x$) musi należeć do przedziału $\langle -2,\; 6 \rangle$.'
-  - label: Krok 3 – Warunek na dziedzinę funkcji h(x) = f(−x)
-    eq: '-2 \le -x \le 6'
-    op: 'Mnożymy podwójną nierówność przez $-1$, zmieniając zwroty obu znaków $\le$ na $\ge$'
-    why: 'Uwalniamy samą zmienną $x$ w środku nierówności, dostając $-6 \le x \le 2$.'
-  - label: Krok 4 – Dziedzina funkcji h(x) = f(−x)
-    eq: 'D_h = \langle -6,\; 2 \rangle'
-    op: 'Odczytujemy zbiór wartości oraz miejsce zerowe funkcji $h(x) = f(-x)$'
-    why: 'Odbicie względem osi $OY$ zachowuje drugie współrzędne (więc $ZW_h = ZW_f$) oraz zmienia znak miejsca zerowego (z warunku $-x = 3$ wynika $x = -3$).'
-  - label: Krok 5 – Zbiór wartości i miejsce zerowe funkcji h(x) = f(−x)
-    eq: 'ZW_h = \langle -1,\; 4 \rangle \qquad \text{oraz} \qquad x_0 = -3'
+idea: 'Odbicie względem osi $OX$ (funkcja $g$) zmienia tylko drugie współrzędne punktów wykresu: $(x_0, y_0) \mapsto (x_0, -y_0)$. Odbicie względem osi $OY$ (funkcja $h$) zmienia tylko pierwsze: $(x_0, y_0) \mapsto (-x_0, y_0)$. Wystarczy zastosować te reguły do przedziałów i do miejsca zerowego.'
+parts:
+  - label: '$g(x) = -f(x)$'
+    idea: 'Argumenty się nie zmieniają, więc $D_g = D_f = \langle -2,\; 6 \rangle$. Punkt $(3, 0)$ leży na osi $OX$ i odbija się sam na siebie – miejsce zerowe zostaje: $x_0 = 3$. Zmienia się tylko zbiór wartości.'
+    steps:
+      - eq: '-1 \le f(x) \le 4'
+        op: 'Mnożymy przez $-1$ i odwracamy oba znaki'
+        why: 'Mnożenie przez liczbę ujemną odwraca kolejność liczb (np. $-1 < 4$, ale $1 > -4$), więc oba zwroty się zmieniają.'
+      - eq: '1 \ge -f(x) \ge -4'
+        op: 'Zapisujemy od najmniejszej liczby'
+    final: 'ZW_g = \langle -4,\; 1 \rangle'
+  - label: '$h(x) = f(-x)$'
+    idea: 'Wartości się nie zmieniają, więc $ZW_h = ZW_f = \langle -1,\; 4 \rangle$. Miejsce zerowe zmienia znak: $f(-x) = 0$ tylko dla $-x = 3$, czyli $x_0 = -3$. Dziedzinę wyznaczamy z warunku, że argument w nawiasie, $-x$, należy do $D_f$.'
+    steps:
+      - eq: '-2 \le -x \le 6'
+        op: 'Mnożymy przez $-1$ i odwracamy oba znaki'
+        why: 'Tak jak przy $g$: mnożenie przez liczbę ujemną odwraca kierunek nierówności.'
+      - eq: '2 \ge x \ge -6'
+        op: 'Zapisujemy od najmniejszej liczby'
+    final: 'D_h = \langle -6,\; 2 \rangle'
 result: 'Dla $g(x) = -f(x)$: $D_g = \langle -2,\; 6 \rangle$, $ZW_g = \langle -4,\; 1 \rangle$, $x_0 = 3$. Dla $h(x) = f(-x)$: $D_h = \langle -6,\; 2 \rangle$, $ZW_h = \langle -1,\; 4 \rangle$, $x_0 = -3$.'
 ```
 
@@ -445,34 +461,50 @@ result: 'Dla $g(x) = -f(x)$: $D_g = \langle -2,\; 6 \rangle$, $ZW_g = \langle -4
 title: Zadanie 3 – Dwie nierówności o wzajemnie odwrotnych podstawach
 prompt: 'Rozwiąż obie nierówności logarytmiczne i porównaj ich zbiory rozwiązań: (a) $\log_2(3x - 6) \le 3$ oraz (b) $\log_{\frac{1}{2}}(3x - 6) \le 3$.'
 hint: 'Obie nierówności mają tę samą dziedzinę $3x - 6 > 0$. W podpunkcie (a) podstawa wynosi $2 > 1$ (funkcja rosnąca), a w podpunkcie (b) podstawa wynosi $\frac{1}{2} \in (0, 1)$ (funkcja malejąca).'
-steps:
-  - label: Krok 1 – Wspólna dziedzina obu nierówności
-    eq: '3x - 6 > 0 \iff x > 2'
-    note: 'Dziedziną obu nierówności jest przedział $D = (2, +\infty)$.'
-    op: 'Rozwiązujemy podpunkt (a), zastępując liczbę $3$ logarytmem $\log_2 8$'
-    why: 'Ponieważ $2^3 = 8$, zapisanie prawej strony jako $\log_2 8$ pozwoli porównać dwa logarytmy o tej samej podstawie $2$.'
-  - label: 'Krok 2 – Podpunkt (a): porównanie logarytmów o podstawie 2'
-    eq: '\log_2(3x - 6) \le \log_2 8'
-    op: 'Opuszczamy znaki logarytmu, zachowując zwrot nierówności $\le$'
-    why: 'Podstawa $2$ jest większa od $1$, więc funkcja $t \mapsto \log_2 t$ jest ściśle rosnąca i zachowuje kierunek nierówności.'
-  - label: 'Krok 3 – Podpunkt (a): nierówność liniowa'
-    eq: '3x - 6 \le 8'
-    op: 'Dodajemy $6$ do obu stron, dzielimy przez $3$ i wyznaczamy część wspólną z dziedziną $x > 2$'
-    why: 'Dostajemy $3x \le 14$, czyli $x \le \frac{14}{3}$, co w połączeniu z warunkiem dziedziny $x > 2$ daje przedział $\left(2,\; \frac{14}{3}\right\rangle$.'
-  - label: 'Krok 4 – Podpunkt (a): wynik końcowy'
-    eq: 'x \in \left(2,\; \frac{14}{3}\right\rangle'
-    op: 'Przechodzimy do podpunktu (b) i zapisujemy $3$ jako $\log_{\frac{1}{2}} \frac{1}{8}$'
-    why: 'Ponieważ $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$, możemy porównać logarytmy o wspólnej podstawie $\frac{1}{2}$.'
-  - label: 'Krok 5 – Podpunkt (b): porównanie logarytmów o podstawie 1/2'
-    eq: '\log_{\frac{1}{2}}(3x - 6) \le \log_{\frac{1}{2}} \frac{1}{8}'
-    op: 'Opuszczamy logarytmy i ZMIENIAMY zwrot nierówności z $\le$ na $\ge$'
-    why: 'Podstawa $\frac{1}{2}$ należy do przedziału $(0, 1)$, więc funkcja logarytmiczna jest malejąca i odwraca zwrot nierówności.'
-  - label: 'Krok 6 – Podpunkt (b): nierówność liniowa'
-    eq: '3x - 6 \ge \frac{1}{8}'
-    op: 'Dodajemy $6 = \frac{48}{8}$ do obu stron, a następnie dzielimy obie strony przez $3$'
-    why: 'Otrzymujemy $3x \ge \frac{49}{8}$, skąd $x \ge \frac{49}{24}$. Ponieważ $\frac{49}{24} = 2\frac{1}{24} > 2$, cały otrzymany przedział mieści się w dziedzinie $(2, +\infty)$.'
-  - label: 'Krok 7 – Podpunkt (b): wynik końcowy'
-    eq: 'x \in \left\langle \frac{49}{24},\; +\infty \right)'
+idea: 'Obie nierówności mają tę samą dziedzinę – liczba logarytmowana $3x - 6$ musi być dodatnia. Prawą stronę $3$ zapisujemy jako logarytm o tej samej podstawie i porównujemy liczby pod logarytmami. Różnica jest w podstawie: $\log_2$ rośnie (zwrot zostaje), a $\log_{\frac{1}{2}}$ maleje (zwrot się odwraca).'
+parts:
+  - label: 'Dziedzina'
+    task: '3x - 6 > 0'
+    steps:
+      - eq: '3x - 6 > 0'
+        op: 'Dodajemy $6$ do obu stron'
+      - eq: '3x > 6'
+        op: 'Dzielimy obie strony przez $3$'
+    final: 'x > 2'
+  - label: '(a)'
+    task: '\log_2(3x - 6) \le 3'
+    steps:
+      - eq: '\log_2(3x - 6) \le 3'
+        op: 'Zapisujemy $3$ jako $\log_2 8$'
+        why: '$2^3 = 8$, więc $\log_2 8 = 3$ – teraz porównujemy dwa logarytmy o tej samej podstawie.'
+      - eq: '\log_2(3x - 6) \le \log_2 8'
+        op: 'Opuszczamy logarytmy – zwrot zostaje'
+        why: 'Podstawa $2$ jest większa od $1$, więc $\log_2$ rośnie: mniejszy logarytm ma mniejsza liczba.'
+      - eq: '3x - 6 \le 8'
+        op: 'Dodajemy $6$ do obu stron'
+      - eq: '3x \le 14'
+        op: 'Dzielimy obie strony przez $3$'
+      - eq: 'x \le \frac{14}{3}'
+        op: 'Bierzemy część wspólną z dziedziną $x > 2$'
+    final: 'x \in \left(2,\; \frac{14}{3}\right\rangle'
+  - label: '(b)'
+    task: '\log_{\frac{1}{2}}(3x - 6) \le 3'
+    steps:
+      - eq: '\log_{\frac{1}{2}}(3x - 6) \le 3'
+        op: 'Zapisujemy $3$ jako $\log_{\frac{1}{2}} \frac{1}{8}$'
+        why: '$\left(\frac{1}{2}\right)^3 = \frac{1}{8}$, więc $\log_{\frac{1}{2}} \frac{1}{8} = 3$.'
+      - eq: '\log_{\frac{1}{2}}(3x - 6) \le \log_{\frac{1}{2}} \frac{1}{8}'
+        op: 'Opuszczamy logarytmy i odwracamy zwrot: $\le$ zmienia się w $\ge$'
+        why: 'Podstawa $\frac{1}{2}$ leży w przedziale $(0, 1)$, więc $\log_{\frac{1}{2}}$ maleje: mniejszy logarytm ma większa liczba (np. $\log_{\frac{1}{2}} 8 = -3$ jest mniejsze od $\log_{\frac{1}{2}} 2 = -1$, choć $8 > 2$).'
+      - eq: '3x - 6 \ge \frac{1}{8}'
+        op: 'Dodajemy $6 = \frac{48}{8}$ do obu stron'
+      - eq: '3x \ge \frac{49}{8}'
+        op: 'Dzielimy obie strony przez $3$'
+        why: 'Podzielić ułamek przez $3$ to pomnożyć jego mianownik przez $3$: $\frac{49}{8 \cdot 3} = \frac{49}{24}$.'
+      - eq: 'x \ge \frac{49}{24}'
+        op: 'Bierzemy część wspólną z dziedziną $x > 2$'
+        why: '$\frac{49}{24} = 2\frac{1}{24} > 2$, więc cały przedział $\left\langle \frac{49}{24},\; +\infty \right)$ leży w dziedzinie.'
+    final: 'x \in \left\langle \frac{49}{24},\; +\infty \right)'
 result: 'Rozwiązaniem nierówności (a) jest przedział $\left(2,\; \frac{14}{3}\right\rangle$, natomiast rozwiązaniem nierówności (b) jest przedział $\left\langle \frac{49}{24},\; +\infty \right)$. Zamiana podstawy z $2$ na $\frac{1}{2}$ odwróciła kierunek nierówności i całkowicie zmieniła postać zbioru rozwiązań.'
 ```
 
