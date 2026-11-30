@@ -173,6 +173,64 @@ result: 'Mimo że oba pierwiastki równania $2x^2 - 6x + 3 = 0$ są niewymierne 
 
 ## Jak rozpoznać znaki pierwiastków, zanim je w ogóle zobaczysz?
 
+```scene
+model: matematyka/parabola-z-parametrem-viete
+title: Suma i iloczyn pierwiastków widać na wykresie
+caption: 'Przesuwaj parametr $m$ suwakiem albo wprost po osi $m$ pod wykresem. Pierwiastki leżą symetrycznie wokół osi paraboli, a parabola przecina oś $y$ na wysokości $c$ – z tych dwóch faktów odczytasz znaki pierwiastków, zanim je obliczysz.'
+height: 480
+params: { rownanie: 'x2-(m+2)x+m+5', viete: true, pasek: warunek, warunek: dodatnie, od: -8, do: 8, xmax: 9, ymax: 12 }
+controls:
+  - { id: m, label: Parametr m, type: slider, min: -8, max: 8, step: 0.5, value: 5 }
+steps:
+  - title: Suma to dwa razy środek
+    text: 'Dla $m = 5$ równanie ma postać $x^2 - 7x + 10 = 0$, a jego pierwiastki to $2$ i $5$. Leżą w tej samej odległości od osi paraboli $x = p = 3{,}5$, więc ich suma to $2p = 7$ – dokładnie $-\frac{b}{a}$.'
+    focus: os-symetrii
+    state: { m: 5 }
+  - title: Iloczyn to wysokość c (gdy a = 1)
+    text: 'Przy $a = 1$ trójmian to $(x - x_1)(x - x_2)$. Wstaw $x = 0$: wychodzi $f(0) = x_1 \cdot x_2$. Parabola przecina oś $y$ na wysokości $c = 10 = 2 \cdot 5$.'
+    focus: wyraz-wolny
+    state: { m: 5 }
+  - title: 'Iloczyn ujemny: zero leży między pierwiastkami'
+    text: 'Dla $m = -6$: $x^2 + 4x - 1 = 0$. Teraz $f(0) = -1 < 0$ – ramiona idą w górę, a w punkcie $x = 0$ parabola jest pod osią. Zero leży więc w pasie **między** pierwiastkami: jeden jest ujemny, drugi dodatni.'
+    state: { m: -6 }
+  - title: 'Iloczyn dodatni, suma ujemna'
+    text: 'Dla $m = -4{,}5$: $x^2 + 2{,}5x + 0{,}5 = 0$. Iloczyn $0{,}5 > 0$, więc zero leży poza pasem – oba pierwiastki mają ten sam znak. Suma $-2{,}5 < 0$: oś paraboli stoi na lewo od zera, więc oba są ujemne.'
+    state: { m: -4.5 }
+  - title: Najpierw delta
+    text: 'Dla $m = 2$: $x^2 - 4x + 7 = 0$. Ze współczynników wychodzi „suma” $4$ i „iloczyn” $7$, ale $\Delta = -12$ – parabola nie dotyka osi $x$. Pierwiastków nie ma, więc wzory Viète''a nie mają o czym mówić.'
+    focus: werdykt
+    state: { m: 2 }
+  - title: Oś parametru m
+    text: 'Pod wykresem świeci zbiór tych $m$, dla których są **dwa różne pierwiastki dodatnie**. Przeprowadź $m$ przez $-5$, $-4$ i $4$ i zobacz, który warunek wtedy się zmienia – zaraz to samo wyliczysz z trzech nierówności.'
+    focus: os-parametru
+    state: { m: 6 }
+parts:
+  - id: wykres
+    name: Parabola dla wybranego m
+    text: 'Wykres $y = x^2 - (m + 2)x + m + 5$. Każda wartość $m$ daje inne równanie kwadratowe.'
+  - id: pierwiastki
+    name: Pierwiastki
+    text: 'Miejsca zerowe $x_1$ i $x_2$, czyli rozwiązania równania.'
+  - id: os-symetrii
+    name: Oś paraboli
+    text: 'Prosta $x = p$. Pierwiastki leżą w równych odległościach od niej, więc $x_1 + x_2 = 2p = -\frac{b}{a}$.'
+  - id: wyraz-wolny
+    name: Punkt (0, c)
+    text: 'Wysokość, na której parabola przecina oś $y$. Ogólnie $c = a \cdot x_1 x_2$, więc dla $a = 1$ to sam iloczyn pierwiastków.'
+  - id: delta
+    name: Wyróżnik
+    text: 'Delta z podstawionymi współczynnikami. Przy $\Delta < 0$ pierwiastków rzeczywistych nie ma.'
+  - id: viete
+    name: Suma i iloczyn
+    text: 'Wartości $-\frac{b}{a}$ i $\frac{c}{a}$. Gdy $\Delta < 0$, są przekreślone – nie opisują żadnych liczb rzeczywistych.'
+  - id: werdykt
+    name: Znaki pierwiastków
+    text: 'Wniosek z iloczynu (ten sam czy przeciwny znak) i z sumy (plus czy minus).'
+  - id: os-parametru
+    name: Oś parametru m
+    text: 'Każdy punkt tej osi to inne równanie. Świecą te $m$, dla których są dwa różne pierwiastki dodatnie.'
+```
+
 Jednym z najważniejszych zastosowań wzorów Viète'a jest badanie znaków pierwiastków równania kwadratowego – na przykład ustalenie, kiedy oba pierwiastki są dodatnie, oba ujemne albo przeciwnych znaków. Wszystko wynika ze zwykłej arytmetyki znaków:
 
 1. **Iloczyn decyduje, czy znaki obu pierwiastków są takie same, czy różne:**

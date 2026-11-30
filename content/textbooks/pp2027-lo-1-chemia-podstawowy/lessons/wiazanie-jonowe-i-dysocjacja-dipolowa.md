@@ -215,7 +215,7 @@ Przeanalizuj dokładnie poniższe zestawienie najważniejszych rozpuszczalnych s
 | Chlorek żelaza(III) | $\text{FeCl}_3 \xrightarrow{\text{H}_2\text{O}} \text{Fe}^{3+} + 3\ \text{Cl}^-$ | $(+3) + 3 \cdot (-1) = 0$ |
 | Węglan sodu | $\text{Na}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} 2\ \text{Na}^+ + \text{CO}_3^{2-}$ | $2 \cdot (+1) + (-2) = 0$ |
 | Azotan(V) wapnia | $\text{Ca(NO}_3)_2 \xrightarrow{\text{H}_2\text{O}} \text{Ca}^{2+} + 2\ \text{NO}_3^-$ | $(+2) + 2 \cdot (-1) = 0$ |
-| Siarczan(VI) glinu | $\text{Al}_2(\text{SO}_4)_3 \xrightarrow{\text{H}_2\text{O}} 2\ \text{Al}^{3+} + 3\ \text{SO}_4^{2-}$ | $2 \cdot (+3) + 3 \cdot (-2) = 0$ |
+| Siarczan(VI) glinu | $\text{Al}_2(\text{SO}_4)_3 \xrightarrow{\text{H}_2\text{O}} 2\ \text{Al}^{3+} + 3\ \text{SO}_4^{2-}$ | $2 \cdot (+3) + 3 \cdot (-2) = +6 - 6 = 0$ |
 | Wodorotlenek sodu | $\text{NaOH} \xrightarrow{\text{H}_2\text{O}} \text{Na}^+ + \text{OH}^-$ | $(+1) + (-1) = 0$ |
 | Wodorotlenek baru | $\text{Ba(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Ba}^{2+} + 2\ \text{OH}^-$ | $(+2) + 2 \cdot (-1) = 0$ |
 

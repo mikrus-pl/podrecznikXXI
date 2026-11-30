@@ -15,6 +15,60 @@ keywords: [trygonometria w planimetrii, pole trójkąta z sinusem, pole czworok�
 
 Wyobraź sobie, że projektujesz trójkątny żagiel przeciwsłoneczny nad tarasem. Znasz długości dwóch krawędzi mocujących: pierwszy bok ma długość $a = 10\text{ m}$, drugi bok ma długość $b = 12\text{ m}$, a kąt rozwarty między tymi krawędziami wynosi $\gamma = 150^\circ$. Chcesz kupić odpowiednią ilość tkaniny, więc musisz obliczyć pole trójkąta.
 
+```scene
+model: matematyka/trygonometria-polokregu-0-180
+title: Żagiel – wysokość, która spada poza bok
+caption: 'Przeciągnij wierzchołek B po łuku albo przesuń suwak kąta γ. Fioletowa wysokość ma zawsze długość b · sin γ – także wtedy, gdy jej spodek leży na przedłużeniu boku a.'
+height: 470
+params: { tryb: pole, a: 10, b: 12, jednostka: m }
+controls:
+  - { id: alfa, label: 'Kąt γ', type: slider, min: 1, max: 179, step: 1, value: 150, unit: '°' }
+steps:
+  - title: Żagiel z kątem rozwartym
+    text: 'Krawędzie $a = 10\text{ m}$ i $b = 12\text{ m}$ tworzą kąt $\gamma = 150^\circ$. Wysokość opuszczona z wierzchołka $B$ nie trafia w bok $a$.'
+    state: { alfa: 150 }
+  - title: Spodek na przedłużeniu
+    text: 'Przedłużamy bok $a$ poza wierzchołek $C$. Na zewnątrz trójkąta powstaje trójkąt prostokątny o przeciwprostokątnej $b = 12\text{ m}$.'
+    focus: przedluzenie
+    state: { alfa: 150 }
+  - title: Kąt przyległy 30°
+    text: 'Kąt ostry tego trójkąta to $180^\circ - 150^\circ = 30^\circ$, więc $h = 12 \cdot \sin 30^\circ = 6\text{ m}$.'
+    focus: kat-przylegly
+    state: { alfa: 150 }
+  - title: Pole żagla
+    text: 'Podstawa $10\text{ m}$, wysokość $6\text{ m}$: $P = \frac{1}{2} \cdot 10 \cdot 6 = 30\text{ m}^2$.'
+    focus: pole
+    state: { alfa: 150 }
+  - title: Ten sam sinus – to samo pole
+    text: 'Dla $\gamma = 30^\circ$ wysokość leży już w trójkącie, ale ma tę samą długość: $\sin 150^\circ = \sin 30^\circ$. Wzór $P = \frac{1}{2}ab\sin\gamma$ nie musi wiedzieć, czy kąt jest ostry, czy rozwarty.'
+    state: { alfa: 30 }
+  - title: Największe pole
+    text: 'Przesuń suwak: wysokość jest najdłuższa dla $\gamma = 90^\circ$ (wtedy $h = b$) i pole wynosi $60\text{ m}^2$. Każdy inny kąt daje mniej.'
+    state: { alfa: 90 }
+parts:
+  - id: podstawa
+    name: Bok a
+    text: 'Podstawa trójkąta, $10\text{ m}$.'
+  - id: bok-b
+    name: Bok b
+    text: 'Druga krawędź żagla, $12\text{ m}$ – przeciwprostokątna trójkąta z wysokością.'
+  - id: kat
+    name: Kąt γ
+    text: 'Kąt między bokami $a$ i $b$.'
+  - id: wysokosc
+    name: Wysokość h
+    text: '$h = b\sin\gamma$ – dla kąta ostrego, prostego i rozwartego.'
+  - id: przedluzenie
+    name: Przedłużenie boku a
+    text: 'Pojawia się, gdy kąt $\gamma$ jest rozwarty.'
+  - id: kat-przylegly
+    name: Kąt przyległy
+    text: '$180^\circ - \gamma$; ma ten sam sinus co $\gamma$.'
+  - id: pole
+    name: Pole
+    text: '$P = \frac{1}{2} \cdot a \cdot h = \frac{1}{2}ab\sin\gamma$.'
+```
+
 Klasyczny wzór ze szkoły podstawowej $P = \frac{1}{2} \cdot a \cdot h$ na pierwszy rzut oka utyka w martwym punkcie, ponieważ nie znasz długości wysokości $h$, a na dodatek w trójkącie rozwartokątnym wysokość opuszczona na bok o długości $a = 10\text{ m}$ spada poza ten bok, na jego przedłużenie. Jeśli jednak narysujesz tę wysokość $h$ opuszczoną z drugiego końca boku $b = 12\text{ m}$ na przedłużenie boku $a$, to na zewnątrz trójkąta powstanie trójkąt prostokątny o przeciwprostokątnej $b = 12\text{ m}$ i kącie ostrym równym kątowi przyległemu do $150^\circ$, czyli $180^\circ - 150^\circ = 30^\circ$. W tym trójkącie prostokątnym zachodzi równość $\sin 30^\circ = \frac{h}{12}$, więc wysokość $h$ wynosi $12 \cdot \frac{1}{2}$, czyli $6\text{ m}$. Pole żagla wynosi zatem $\frac{1}{2} \cdot 10 \cdot 6$, czyli $30\text{ m}^2$.
 
 Zauważ, że dla kąta rozwartego zachodzi wzór redukcyjny $\sin(180^\circ - \gamma) = \sin\gamma$, więc wartość $\sin 30^\circ$ jest dokładnie równa wartości $\sin 150^\circ$. Oznacza to, że trygonometria znosi dawne ograniczenie kątów prostych: ten sam wzór $P = \frac{1}{2}ab\sin\gamma$ działa dla każdego trójkąta – ostrokątnego, prostokątnego i rozwartokątnego. W tej lekcji połączymy ten mechanizm z twierdzeniami sinusów i cosinusów, z kalkulatorem naukowym oraz z geometrią przestrzenną brył.
@@ -92,6 +146,56 @@ text: |
   $$
   P = \frac{1}{2} d_1 d_2 \sin\varphi
   $$
+```
+
+Zanim policzymy, zobacz w obrazie trójkąt o bokach $7$, $8$ i $13$ z poniższego przykładu.
+
+```scene
+model: matematyka/trojkat-sinusow-i-cosinusow
+title: Boki 7, 8 i 13 – jaki kąt leży naprzeciw najdłuższego?
+caption: 'W scenie dwa krótsze boki spotykają się w wierzchołku C pod kątem γ – w przykładzie poniżej ten sam kąt nazywa się α i leży przy wierzchołku A. Przeciągnij wierzchołek B.'
+height: 480
+params: { tryb: zawias, a: 7, b: 8, jedn: cm }
+controls:
+  - { id: gamma, label: Kąt między bokami 7 i 8, type: slider, min: 5, max: 175, step: 5, value: 90, unit: '°' }
+  - { id: wysokosc, label: 'Wysokość h i odcinek x', type: toggle, value: false }
+steps:
+  - title: Gdyby kąt był prosty
+    text: 'Boki $7$ i $8$ pod kątem prostym dałyby trzeci bok $\sqrt{49 + 64} = \sqrt{113} \approx 10{,}63$. W zadaniu trzeci bok ma $13$ – jest dłuższy.'
+    state: { gamma: 90, wysokosc: false }
+  - title: Trzeba rozchylić boki
+    text: 'Żeby trzeci bok urósł do $13$, kąt musi być rozwarty: $7^2 + 8^2 = 113 < 169 = 13^2$. Poprawka do twierdzenia Pitagorasa musi wynieść $169 - 113 = +56$.'
+    focus: poprawka
+    state: { gamma: 105, wysokosc: false }
+  - title: Dokładnie 120°
+    text: 'Z równania $-2 \cdot 7 \cdot 8 \cdot \cos\gamma = 56$ wychodzi $\cos\gamma = -\frac{1}{2}$, czyli $\gamma = 120^\circ$. Wtedy $c = 13$.'
+    state: { gamma: 120, wysokosc: false }
+  - title: Wysokość do pola
+    text: 'Wysokość opuszczona z $B$ ma długość $7 \cdot \sin 120^\circ = 7 \cdot \sin 60^\circ$ i spada na przedłużenie boku. Pole to połowa iloczynu boków $7$ i $8$ razy $\sin 120^\circ$.'
+    focus: wysokosc
+    state: { gamma: 120, wysokosc: true }
+parts:
+  - id: bok-a
+    name: Bok 7 cm
+    text: 'W przykładzie: bok $AB$.'
+  - id: bok-b
+    name: Bok 8 cm
+    text: 'W przykładzie: bok $AC$.'
+  - id: bok-c
+    name: Trzeci bok
+    text: 'W przykładzie: bok $BC = 13\text{ cm}$, naprzeciw największego kąta.'
+  - id: kat
+    name: Kąt między bokami
+    text: 'Największy kąt trójkąta – leży naprzeciw najdłuższego boku.'
+  - id: pitagoras
+    name: Trójkąt prostokątny
+    text: 'Punkt odniesienia: przy kącie $90^\circ$ trzeci bok miałby $\sqrt{113}$.'
+  - id: poprawka
+    name: Poprawka −2ab·cos γ
+    text: 'Dodatnia, gdy kąt jest rozwarty: wtedy $a^2 + b^2 < c^2$.'
+  - id: wysokosc
+    name: Wysokość h
+    text: 'Dla kąta rozwartego spada na przedłużenie boku; $h = a\sin\gamma$.'
 ```
 
 Zobaczmy w pełnym przykładzie rachunkowym, jak w jednym zadaniu współpracują twierdzenie cosinusów, rozpoznawanie rodzaju trójkąta, jedynka trygonometryczna, pole trójkąta i twierdzenie sinusów.

@@ -32,7 +32,7 @@ W pierwszym problemie pacjent przyjmuje regularnie dawkę $100\ \text{mg}$ leku 
 - po trzeciej dawce zostaje połowa poprzedniej ilości ($75\ \text{mg}$) plus $100\ \text{mg}$, co daje $175\ \text{mg}$;
 - po czwartej dawce mamy $87{,}5\ \text{mg} + 100\ \text{mg} = 187{,}5\ \text{mg}$.
 
-Przyrosty z każdą dawką maleją o połowę ($+50$, $+25$, $+12{,}5\ \text{mg}$...) i ilość leku nigdy nie przekroczy bezpiecznej granicy $200\ \text{mg}$! Prosty model rekurencyjny (i zbieżny szereg geometryczny) natychmiast wyjaśnia, dlaczego regularne dawkowanie prowadzi do stabilnego stężenia terapeutycznego.
+Przyrosty z każdą dawką maleją o połowę ($+50$, $+25$, $+12{,}5\ \text{mg}$...) i ilość leku nigdy nie przekroczy $200\ \text{mg}$ – granicy wyznaczonej przez model. Prosty model rekurencyjny (i zbieżny szereg geometryczny) natychmiast wyjaśnia, dlaczego przy regularnym dawkowaniu ilość leku w organizmie ustala się na stałym poziomie.
 
 Teraz spójrz na drugi problem. W laboratorium startuje kolonia $1000$ bakterii, która podwaja swoją liczebność co godzinę: $N_n = 1000 \cdot 2^n$. Dla pierwszych kilku godzin wzór zgadza się z pomiarem co do sztuki. Jeśli jednak bezkrytycznie podstawisz do tego samego wzoru czas $n = 48$ godzin (zaledwie dwie doby), otrzymasz $1000 \cdot 2^{48} \approx 2{,}8 \cdot 10^{17}$ bakterii – przy masie jednej komórki bakteryjnej rzędu $10^{-12}\ \text{g}$ daje to blisko $280\ \text{kg}$ biomasy w jednej małej szalce laboratoryjnej! W rachunkach nie ma żadnego błędu arytmetycznego; zawiódł **model**, ponieważ wzór wykładniczy zakładał nieograniczony dostęp do pożywki i miejsca w szalce.
 
@@ -118,6 +118,59 @@ W arkuszu tworzymy kolumnę numeru dawki $n$ oraz kolumnę masy leku $a_n$ bezpo
 
 Arkusz sugeruje mocną hipotezę: ciąg $(a_n)$ rośnie coraz wolniej i zbliża się do granicy $200\ \text{mg}$. Sprawdźmy tę hipotezę analitycznie za pomocą szeregu geometrycznego oraz równania granicznego!
 
+```scene
+model: matematyka/ciag-rekurencyjny-pajeczyna
+title: 'Model dawkowania jako schodki'
+caption: 'Niebieska prosta to przepis aₙ₊₁ = 0,6aₙ + 80, przerywana – przekątna y = x. Przycisk „Następny wyraz” (albo suwak dawek) dokłada kolejną dawkę, biały punkt (pierwsza dawka) przeciągasz po osi. Pod wykresem masy leku na jednej osi.'
+height: 480
+markers: false
+params: { p: 0.6, d: 80, jednostka: mg, xmin: 0, xmax: 250, krokA1: 10 }
+controls:
+  - { id: a1, label: 'Pierwsza dawka a₁ (mg)', type: slider, min: 0, max: 250, step: 10, value: 80 }
+  - { id: krok, label: 'Ile kolejnych dawek', type: slider, min: 0, max: 10, step: 1, value: 0 }
+steps:
+  - title: Przepis arkusza jako prosta
+    text: 'Formuła z arkusza „$= 0{,}6 \cdot$ poprzednia $+ 80$” to prosta $y = 0{,}6x + 80$. Po pierwszej dawce w organizmie jest $a_1 = 80\ \text{mg}$.'
+    focus: wykres-f
+    state: { a1: 80, krok: 0 }
+  - title: Te same liczby co w tabeli
+    text: 'Schodki dają $a_2 = 128$, $a_3 = 156{,}8$, $a_4 = 174{,}08$ – dokładnie kolumnę arkusza. Każdy schodek jest niższy od poprzedniego.'
+    focus: schodki
+    state: { a1: 80, krok: 3 }
+  - title: Róg przy przekątnej
+    text: 'Schodki wpadają w róg, gdzie prosta przecina przekątną. Tam $g = 0{,}6g + 80$, czyli $g = 200$ – to granica z arkusza.'
+    focus: punkt-staly
+    state: { a1: 80, krok: 9 }
+  - title: Dlaczego nigdy nie przekroczy 200 mg
+    text: 'Z przepisu $a_{n+1} - 200 = 0{,}6 \cdot (a_n - 200)$: brak do $200$ mg maleje z każdą dawką o $40\%$ – ze $120$ do $72$, potem do $43{,}2$… Ujemna liczba pomnożona przez $0{,}6$ zostaje ujemna, więc masa leku pozostaje poniżej $200$ mg.'
+    state: { a1: 80, krok: 4 }
+  - title: Start powyżej granicy
+    text: 'Gdyby w organizmie było na start $240$ mg, schodki schodziłyby w dół – także do $200$ mg. Przy $p = 0{,}6 < 1$ punkt stały przyciąga z obu stron.'
+    state: { a1: 240, krok: 5 }
+  - title: Twoja kolej
+    text: 'Przeciągnij pierwszą dawkę i klikaj „Następny wyraz”. Czy granica $200$ mg zależy od pierwszej dawki?'
+    state: { a1: 0, krok: 0 }
+parts:
+  - id: wykres-f
+    name: 'Przepis y = 0,6x + 80'
+    text: 'Z masy leku po jednej dawce liczy masę po następnej.'
+  - id: przekatna
+    name: Przekątna y = x
+    text: 'Przenosi wynik z powrotem na oś poziomą.'
+  - id: schodki
+    name: Schodki
+    text: 'Każdy narożnik na przekątnej to kolejny wyraz $a_n$.'
+  - id: punkt-staly
+    name: Punkt stały g = 200
+    text: 'Masa, przy której dawka dokładnie równoważy usuwanie leku: $0{,}4 \cdot 200 = 80$.'
+  - id: os
+    name: Masy na osi
+    text: 'Te same wyrazy na jednej osi – skoki w prawo coraz krótsze.'
+  - id: przycisk
+    name: Następna dawka
+    text: 'Dokłada jeden krok przepisu.'
+```
+
 ```derivation
 title: 'Analityczna weryfikacja granicznego stężenia leku z modelu cyfrowego'
 intro: 'Rozważamy ciąg rekurencyjny $a_1 = 80$ oraz $a_{n+1} = 0{,}6 a_n + 80$ (w miligramach). Wyznaczamy dokładną wartość graniczną masy leku w organizmie dla $n \to \infty$.'
@@ -161,6 +214,56 @@ K_{n + 1} = 1{,}01 \cdot K_n - R
 $$
 
 Sprawdźmy w modelu, jak zmienia się dług w pierwszych dwóch miesiącach i przy jakiej racie kredyt przestałby w ogóle maleć!
+
+```scene
+model: matematyka/ciag-rekurencyjny-pajeczyna
+title: 'Kredyt: kiedy dług stoi w miejscu?'
+caption: 'Przepis Kₙ₊₁ = 1,01Kₙ − R na wykresie pajęczynowym (widać tylko fragment osi od 6000 do 12 000 zł). Suwak R zmienia ratę, przycisk „Następny wyraz” (albo suwak miesięcy) dokłada kolejny miesiąc.'
+height: 480
+markers: false
+params: { p: 1.01, a1: 10000, litera: K, od: 0, dokl: 2, xmin: 6000, xmax: 12000, krokA1: 500 }
+controls:
+  - { id: R, label: 'Rata R (zł)', type: slider, min: 0, max: 700, step: 50, value: 500 }
+  - { id: krok, label: 'Ile miesięcy', type: slider, min: 0, max: 10, step: 1, value: 0 }
+steps:
+  - title: Prosta pod przekątną
+    text: 'Dla raty $R = 500$ zł prosta $y = 1{,}01x - 500$ leży w tym fragmencie pod przekątną: każdy miesiąc kończy się mniejszym długiem niż się zaczął.'
+    focus: wykres-f
+    state: { R: 500, krok: 0, a1: 10000 }
+  - title: Schodki w lewo
+    text: 'Z $K_0 = 10\,000$ zł dostajemy $K_1 = 9600$, $K_2 = 9196$ – schodki idą w lewo i są coraz dłuższe, bo odsetki maleją razem z długiem.'
+    focus: schodki
+    state: { R: 500, krok: 4, a1: 10000 }
+  - title: Rata równa odsetkom
+    text: 'Dla $R = 100$ zł prosta przecina przekątną dokładnie w $10\,000$: $g = 1{,}01g - 100$ daje $g = 10\,000$. Rata pokrywa same odsetki – dług stoi w miejscu.'
+    focus: punkt-staly
+    state: { R: 100, krok: 4, a1: 10000 }
+  - title: Rata za mała
+    text: 'Dla $R = 50$ zł punkt stały $g = 5000$ leży poniżej długu, a odległość od niego rośnie $1{,}01$ razy na miesiąc – dług rośnie.'
+    state: { R: 50, krok: 6, a1: 10000 }
+  - title: Twoja kolej
+    text: 'Zmieniaj ratę i obserwuj, po której stronie przekątnej leży prosta w punkcie $10\,000$. Jak to się ma do warunku $R > 100$?'
+    state: { R: 300, krok: 0, a1: 10000 }
+parts:
+  - id: wykres-f
+    name: 'Przepis y = 1,01x − R'
+    text: 'Odsetki $1\%$ i odjęcie raty – z długu na początku miesiąca liczy dług na końcu.'
+  - id: przekatna
+    name: Przekątna y = x
+    text: 'Prosta pod nią – dług maleje, nad nią – rośnie.'
+  - id: schodki
+    name: Schodki
+    text: 'Kolejne miesiące spłaty.'
+  - id: punkt-staly
+    name: Punkt stały g = 100R
+    text: 'Dług, przy którym rata równa się odsetkom ($0{,}01g = R$). Start poniżej $g$ – dług maleje, powyżej – rośnie.'
+  - id: os
+    name: Dług na osi
+    text: 'Kolejne wartości długu: skoki w lewo – spłata postępuje.'
+  - id: przycisk
+    name: Następny miesiąc
+    text: 'Dokłada jeden miesiąc modelu.'
+```
 
 ```derivation
 title: 'Model spłaty kredytu i wyznaczenie minimalnej sensownej raty'

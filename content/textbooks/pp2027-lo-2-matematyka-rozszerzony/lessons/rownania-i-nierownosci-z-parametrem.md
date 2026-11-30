@@ -105,6 +105,63 @@ $$
 
 Gdyby polecenie brzmiało: „Wyznacz wszystkie wartości parametru $m$, dla których to równanie ma **dokładnie jedno** rozwiązanie”, wielu uczniów policzyłoby od razu wyróżnik $\Delta = 8 - 4m$ (z wyrażenia $2^2 - 4(m - 1)$) i z warunku $\Delta = 0$ podało wyłącznie odpowiedź $m = 2$.
 
+```scene
+model: matematyka/parabola-z-parametrem-viete
+title: Parabola, która prostuje się w prostą
+caption: 'Przesuwaj $m$ suwakiem albo po osi $m$ pod wykresem i patrz na współczynnik przy $x^2$. Na osi $m$ kolor mówi, ile rozwiązań ma równanie dla danego $m$; przerywane kółko to $m$, dla którego znika $x^2$.'
+height: 480
+params: { rownanie: '(m-1)x2+2x+1', pasek: liczba, od: -3, do: 4, krok: 0.25, xmax: 8, ymax: 6 }
+controls:
+  - id: rownanie
+    label: Równanie
+    type: choice
+    value: '(m-1)x2+2x+1'
+    options: [{ value: '(m-1)x2+2x+1', label: '(m − 1)x² + 2x + 1 = 0' }, { value: '(m-1)x2+2x+m-1', label: '(m − 1)x² + 2x + m − 1 = 0' }]
+  - { id: m, label: Parametr m, type: slider, min: -3, max: 4, step: 0.25, value: 3 }
+steps:
+  - title: 'm = 3: brak rozwiązań'
+    text: 'Równanie $2x^2 + 2x + 1 = 0$ ma $\Delta = 4 - 8 = -4$. Parabola wisi nad osią $x$ i nigdzie jej nie dotyka.'
+    state: { rownanie: '(m-1)x2+2x+1', m: 3 }
+  - title: 'm = 2: jedno rozwiązanie z delty'
+    text: 'Teraz $x^2 + 2x + 1 = (x + 1)^2$ i $\Delta = 0$ – wierzchołek dotyka osi w $x = -1$. To odpowiedź, którą daje warunek $\Delta = 0$.'
+    focus: pierwiastki
+    state: { rownanie: '(m-1)x2+2x+1', m: 2 }
+  - title: 'm bliżej 1: parabola się spłaszcza'
+    text: 'Dla $m = 1{,}25$ przy $x^2$ stoi już tylko $0{,}25$. Parabola jest bardzo płaska, a jej lewe ramię ucieka daleko w lewo – drugi pierwiastek to aż około $-7{,}5$.'
+    state: { rownanie: '(m-1)x2+2x+1', m: 1.25 }
+  - title: 'm = 1: parabola prostuje się w prostą'
+    text: 'Współczynnik $m - 1$ jest równy zeru – zostaje prosta $y = 2x + 1$. Przecina oś $x$ dokładnie raz, w $x = -\frac{1}{2}$. Delty tu nie ma, bo to nie jest równanie kwadratowe.'
+    focus: wykres
+    state: { rownanie: '(m-1)x2+2x+1', m: 1 }
+  - title: Po drugiej stronie ramiona się odwracają
+    text: 'Dla $m = 0{,}5$ przy $x^2$ stoi $-0{,}5$ – ramiona idą w dół i znów są dwa rozwiązania. Moment $m = 1$ to granica między dwiema rodzinami parabol.'
+    state: { rownanie: '(m-1)x2+2x+1', m: 0.5 }
+  - title: Oś parametru zbiera wszystko
+    text: 'Fioletowe punkty to $m$ z jednym rozwiązaniem: $m = 2$ (z delty) i $m = 1$ (przypadek liniowy). Kto zaczął od delty, zgubił $m = 1$.'
+    focus: os-parametru
+    state: { rownanie: '(m-1)x2+2x+1', m: 1 }
+  - title: Przykład z wyprowadzenia
+    text: 'Przełącz na $(m - 1)x^2 + 2x + m - 1 = 0$. Odczytaj z osi $m$: zero rozwiązań na zewnątrz $[0; 2]$, jedno dla $m \in \{0, 1, 2\}$, dwa – w pozostałych miejscach. Sprawdź to rachunkiem poniżej.'
+    focus: os-parametru
+    state: { rownanie: '(m-1)x2+2x+m-1', m: 0.5 }
+parts:
+  - id: wykres
+    name: Wykres dla wybranego m
+    text: 'Parabola, gdy współczynnik przy $x^2$ jest różny od zera, i prosta, gdy jest równy zeru.'
+  - id: pierwiastki
+    name: Rozwiązania
+    text: 'Punkty, w których wykres przecina oś $x$ albo jej dotyka.'
+  - id: delta
+    name: Wyróżnik
+    text: 'Liczony tylko wtedy, gdy przy $x^2$ stoi liczba różna od zera.'
+  - id: werdykt
+    name: Liczba rozwiązań
+    text: 'Dwa, jedno albo zero – także w przypadku liniowym.'
+  - id: os-parametru
+    name: Oś parametru m
+    text: 'Kolor punktu osi to liczba rozwiązań dla tego $m$: zielony – dwa, fioletowy – jedno, różowy – zero.'
+```
+
 Sprawdź jednak, co się dzieje, gdy pokrętło $m$ ustawisz na $m = 1$! Wyrażenie przy $x^2$ znika i zostaje równanie liniowe:
 
 $$
@@ -159,6 +216,55 @@ result: 'Równanie ma $0$ rozwiązań dla $m \in (-\infty;\; 0) \cup (2;\; +\inf
 ## Nierówności z parametrem spełnione dla każdego x rzeczywistego
 
 Bardzo częstym zadaniem jest pytanie: „Dla jakich wartości parametru $m$ dana nierówność jest spełniona przez **każdą** liczbę rzeczywistą $x \in \mathbb{R}$?”. Zamiast zgadywać, wyobraź sobie wykres lewej strony nierówności względem osi $OX$.
+
+```scene
+model: matematyka/parabola-z-parametrem-viete
+title: Czy cały wykres leży nad osią?
+caption: 'Wykres lewej strony nierówności $mx^2 - 2mx + 4 > 0$. Różowe kawałki to te $x$, dla których nierówność NIE zachodzi. Przesuwaj $m$ – suwakiem albo po osi $m$ pod wykresem.'
+height: 480
+params: { rownanie: 'mx2-2mx+4', znak: '>', pasek: warunek, warunek: kazde-x, od: -3, do: 7, xmax: 5, ymax: 8 }
+controls:
+  - { id: m, label: Parametr m, type: slider, min: -3, max: 7, step: 0.5, value: 1 }
+steps:
+  - title: 'm = 1: parabola wisi nad osią'
+    text: 'Nierówność $x^2 - 2x + 4 > 0$. Ramiona w górę, $\Delta = 4 - 16 < 0$ – parabola nigdzie nie schodzi do osi $x$. Nierówność zachodzi dla każdego $x$.'
+    focus: wykres
+    state: { m: 1 }
+  - title: Wierzchołek opada
+    text: 'Wierzchołek każdej z tych parabol leży w $x = 1$, na wysokości $4 - m$. Dla $m = 3$ to już tylko $1$ nad osią – ale wciąż nad nią.'
+    state: { m: 3 }
+  - title: 'm = 4: dotyka – i to wystarczy, żeby przegrać'
+    text: 'Dla $m = 4$: $4x^2 - 8x + 4 = 4(x - 1)^2$. W $x = 1$ wartość wynosi $0$, a nierówność jest ostra ($> 0$). Jeden punkt psuje „każde $x$”, więc $\Delta = 0$ odpada.'
+    focus: werdykt
+    state: { m: 4 }
+  - title: 'm = 5: przecina oś'
+    text: 'Przy $\Delta > 0$ cały kawałek paraboli między miejscami zerowymi leży pod osią.'
+    state: { m: 5 }
+  - title: 'm = −1: ramiona w dół'
+    text: 'Parabola z ramionami w dół zawsze w końcu spada pod oś – niezależnie od delty. Dlatego potrzebne jest $a > 0$.'
+    state: { m: -1 }
+  - title: 'm = 0: prosta y = 4'
+    text: 'Znika $x^2$ i znika $x$ – zostaje $4 > 0$, prawda dla każdego $x$. Ten przypadek trzeba sprawdzić osobno, bo warunek $a > 0$ go nie obejmuje.'
+    focus: wykres
+    state: { m: 0 }
+  - title: Odpowiedź na osi m
+    text: 'Świeci zbiór $[0; 4)$: przypadek liniowy $m = 0$ i przedział $(0; 4)$ z warunków $a > 0$ oraz $\Delta < 0$. Zaraz to samo policzysz krok po kroku.'
+    focus: os-parametru
+    state: { m: 2 }
+parts:
+  - id: wykres
+    name: Lewa strona nierówności
+    text: 'Wykres $y = mx^2 - 2mx + 4$. Nierówność zachodzi dla każdego $x$, gdy cały wykres leży ściśle nad osią $x$ – wtedy świeci na zielono.'
+  - id: delta
+    name: Wyróżnik
+    text: 'Gdy $\Delta < 0$ i ramiona idą w górę, parabola nie dotyka osi.'
+  - id: werdykt
+    name: Czy dla każdego x?
+    text: 'TAK albo NIE – z powodem: kierunek ramion, punkt wspólny z osią albo przypadek liniowy.'
+  - id: os-parametru
+    name: Oś parametru m
+    text: 'Świecą te $m$, dla których nierówność zachodzi dla każdego $x$.'
+```
 
 Jeśli $a(m) \neq 0$, lewa strona opisuje parabolę. Aby wykres tej paraboli w całości znajdował się **ściśle nad** osią $OX$ (dla nierówności $> 0$), muszą być spełnione jednocześnie dwa warunki geometryczne:
 1. Ramiona paraboli muszą być skierowane **w górę** ($a(m) > 0$) – parabola z ramionami skierowanymi w dół zawsze spada poniżej osi $OX$.

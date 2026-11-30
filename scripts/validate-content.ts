@@ -53,6 +53,16 @@ const WIDGETS = [
 ];
 const SCENES_DIR = join(root, "apps/web/src/scenes");
 
+/** Niezamknięty wzór: nieparzysta liczba znaków $ (poza \$) – KaTeX pokaże wtedy surowy tekst z dolarami. */
+function unclosedMath(value: unknown): boolean {
+  if (typeof value !== "string") return false;
+  return (value.replace(/\\\$/g, "").match(/\$/g)?.length ?? 0) % 2 === 1;
+}
+
+function checkMathFields(obj: Record<string, unknown>, fields: readonly string[], prefix: string): string[] {
+  return fields.filter((f) => unclosedMath(obj[f])).map((f) => `${prefix}.${f}: niezamknięty wzór (nieparzysta liczba znaków $)`);
+}
+
 function checkDerivationSteps(rawSteps: unknown, prefix: string): string[] {
   const errs: string[] = [];
   if (!Array.isArray(rawSteps) || rawSteps.length === 0) {
@@ -72,6 +82,12 @@ function checkDerivationSteps(rawSteps: unknown, prefix: string): string[] {
     }
     if (!obj.eq && !obj.text && !obj.label) {
       errs.push(`${prefix}[${i}]: krok musi zawierać co najmniej eq, text albo label`);
+    }
+    errs.push(...checkMathFields(obj, ["label", "text", "note", "op", "why"], `${prefix}[${i}]`));
+    // eq to czysty LaTeX (widżet sam dokłada $$ … $$) – dolar w środku rozbija blok wzoru
+    if (typeof obj.eq === "string") {
+      const inner = obj.eq.trim().replace(/^\$\$?/, "").replace(/\$\$?$/, "");
+      if (/(^|[^\\])\$/.test(inner)) errs.push(`${prefix}[${i}].eq: pole eq to czysty LaTeX – bez znaków $ w środku`);
     }
   });
   return errs;
@@ -127,6 +143,7 @@ function checkWidget(name: string, spec: Record<string, unknown>): string[] {
   }
   if (name === "derivation") {
     errs.push(...checkDerivationSteps(spec.steps, "steps"));
+    errs.push(...checkMathFields(spec, ["title", "intro", "result"], "derivation"));
   }
   if (name === "reveal") {
     if (typeof spec.prompt !== "string" || !spec.prompt.trim()) {
@@ -140,8 +157,10 @@ function checkWidget(name: string, spec: Record<string, unknown>): string[] {
     if (spec.steps !== undefined) {
       errs.push(...checkDerivationSteps(spec.steps, "reveal.steps"));
     }
+    errs.push(...checkMathFields(spec, ["title", "prompt", "hint", "intro", "result", "answer"], "reveal"));
   }
   if (name === "recap") {
+    errs.push(...checkMathFields(spec, ["title", "prompt"], "recap"));
     if (!Array.isArray(spec.tabs) || spec.tabs.length === 0) {
       errs.push("recap: oczekiwano niepustej listy zakładek (tabs)");
     } else {
@@ -152,6 +171,9 @@ function checkWidget(name: string, spec: Record<string, unknown>): string[] {
         }
         if (typeof t.label !== "string" || !t.label.trim()) errs.push(`recap.tabs[${i}]: brak label`);
         if (typeof t.text !== "string" || !t.text.trim()) errs.push(`recap.tabs[${i}]: brak text`);
+        errs.push(...checkMathFields(t, ["label", "text"], `recap.tabs[${i}]`));
+        if (t.link !== undefined && (typeof t.link !== "string" || !/^(\/|https?:\/\/)/.test(t.link)))
+          errs.push(`recap.tabs[${i}]: link musi zaczynać się od / (lekcja portalu) albo od http(s)://`);
         if (typeof t.link === "string" && t.link.startsWith("/lekcja/")) {
           const m = /^\/lekcja\/([^/#]+)\/([^/#]+)(?:#.*)?$/.exec(t.link);
           if (!m) {

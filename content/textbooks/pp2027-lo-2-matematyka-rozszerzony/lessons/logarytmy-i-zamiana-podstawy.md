@@ -107,6 +107,72 @@ result: 'Wartość wyrażenia $9^{\log_3 5 - \frac{1}{2}\log_3 4}$ wynosi $\frac
 
 ## Wzór na zamianę podstawy logarytmu – skąd się bierze?
 
+```scene
+model: matematyka/skala-logarytmiczna
+title: Miarka logarytmiczna – skoki ×2 i skoki ×4
+caption: 'Na tej osi położenie liczby to jej logarytm, więc każde mnożenie przez tę samą liczbę to krok tej samej długości. Logarytm to liczba skoków od $1$ do $b$. Ostatni, niepełny skok jest przerywany.'
+height: 440
+params: { tryb: zamiana, stara: 4, liczba: 8, nowa: 2 }
+controls:
+  - id: stara
+    label: 'Podstawa a (skoki ×a)'
+    type: choice
+    value: 4
+    options: [{ value: 2, label: '2' }, { value: 3, label: '3' }, { value: 4, label: '4' }, { value: 8, label: '8' }, { value: 9, label: '9' }, { value: 0.5, label: '1/2' }]
+  - id: liczba
+    label: 'Liczba b'
+    type: choice
+    value: 8
+    options: [{ value: 8, label: '8' }, { value: 9, label: '9' }, { value: 16, label: '16' }, { value: 27, label: '27' }, { value: 1000, label: '1000' }, { value: 0.5, label: '1/2' }]
+  - id: nowa
+    label: 'Nowa podstawa c (miarka)'
+    type: choice
+    value: 2
+    options: [{ value: 2, label: '2' }, { value: 3, label: '3' }, { value: 10, label: '10 (log)' }, { value: e, label: 'e (ln)' }]
+steps:
+  - title: Skoki ×2
+    text: 'Od $1$ do $8$ prowadzą trzy skoki „razy $2$”: $1 \to 2 \to 4 \to 8$. Zatem $\log_2 8 = 3$.'
+    focus: tor-c
+    state: { stara: 4, liczba: 8, nowa: 2 }
+  - title: Skoki ×4
+    text: 'Skok „razy $4$” jest dłuższy. Pierwszy prowadzi z $1$ do $4$, a do $8$ zostaje tylko **pół** skoku. Zatem $\log_4 8 = \frac{3}{2}$.'
+    focus: tor-a
+    state: { stara: 4, liczba: 8, nowa: 2 }
+  - title: Jeden skok ×4 = dwa skoki ×2
+    text: 'Pod osią widać, że skok „razy $4$” mieści dokładnie dwa skoki „razy $2$”: $\log_2 4 = 2$.'
+    focus: skok-a
+    state: { stara: 4, liczba: 8, nowa: 2 }
+  - title: Iloraz długości
+    text: 'Ile skoków „razy $4$” mieści się w trzech skokach „razy $2$”? Dzielimy długości: $\log_4 8 = \frac{\log_2 8}{\log_2 4} = \frac{3}{2}$.'
+    focus: wzor-zamiany
+    state: { stara: 4, liczba: 8, nowa: 2 }
+  - title: Inna miarka, ten sam iloraz
+    text: 'Zmierzmy to samo skokami „razy $10$”. Oba logarytmy są teraz mniejsze ($\log 8 \approx 0{,}903$, $\log 4 \approx 0{,}602$), ale ich iloraz znowu wynosi $1{,}5$. Miarka $c$ jest jak waluta – nie zmienia wartości.'
+    state: { stara: 4, liczba: 8, nowa: 10 }
+  - title: Ile bitów na tysiąc stanów?
+    text: 'Na kalkulatorze jest tylko $\log$: $\log_2 1000 = \frac{\log 1000}{\log 2} \approx \frac{3}{0{,}301} \approx 9{,}97$. Prawie dziesięć skoków „razy $2$”, bo $2^{10} = 1024$.'
+    state: { stara: 2, liczba: 1000, nowa: 10 }
+  - title: Podstawa ułamkowa
+    text: 'Skok „razy $\frac{1}{2}$” prowadzi w **lewo**. Do $8$ trzeba trzech skoków w przeciwną stronę, stąd $\log_{\frac{1}{2}} 8 = -3$.'
+    state: { stara: 0.5, liczba: 8, nowa: 2 }
+parts:
+  - id: tor-c
+    name: Skoki nowej podstawy c
+    text: 'Ile skoków „razy $c$” prowadzi od $1$ do $b$ – to $\log_c b$ (licznik wzoru).'
+  - id: tor-a
+    name: Skoki starej podstawy a
+    text: 'Ile skoków „razy $a$” prowadzi od $1$ do $b$ – to szukany $\log_a b$.'
+  - id: skok-a
+    name: Jeden skok ×a w skokach ×c
+    text: 'Długość jednego skoku „razy $a$” zmierzona skokami „razy $c$” – to $\log_c a$ (mianownik wzoru).'
+  - id: os-log
+    name: Oś logarytmiczna
+    text: 'Nad osią liczby, pod osią ich położenie mierzone w skokach „razy $c$”.'
+  - id: wzor-zamiany
+    name: Wzór na zamianę podstawy
+    text: 'Iloraz dwóch długości zmierzonych tą samą miarką $c$.'
+```
+
 Sprawdźmy najpierw intuicję na konkretnym przykładzie liczbowym. Ile wynosi $\log_4 8$? Szukamy wykładnika $x$, dla którego $4^x = 8$. Zapisując obie strony jako potęgi dwójki, otrzymujemy $(2^2)^x = 2^3$, czyli $2x = 3$, skąd $x = \frac{3}{2}$.
 
 Teraz policz oddzielnie dwa logarytmy przy podstawie $2$:
@@ -193,7 +259,7 @@ steps:
     why: 'Ponieważ $\log_a a = 1$, prawo logarytmu potęgi redukuje mianownik dokładnie do liczby $k \neq 0$.'
   - label: Postać końcowa Wniosku 2
     eq: '\log_{a^k} b = \frac{1}{k}\log_a b'
-result: 'Zapamiętaj oba wnioski: $\log_a b = \frac{1}{\log_b a}$ (dla $a, b > 0$, $a \neq 1$, $b \neq 1$) oraz $\log_{a^k} b = \frac{1}{k}\log_a b$ (dla $a > 0$, $a \neq 1$, $b > 0$, $k \neq 0$). Intuicja dla drugiego wzoru jest prosta: gdy podstawa rośnie $k$-krotnie szybciej ($a^k$ zamiast $a$), potrzebujesz $k$-krotnie mniejszego wykładnika, by osiągnąć liczbę $b$.'
+result: 'Zapamiętaj oba wnioski: $\log_a b = \frac{1}{\log_b a}$ (dla $a, b > 0$, $a \neq 1$, $b \neq 1$) oraz $\log_{a^k} b = \frac{1}{k}\log_a b$ (dla $a > 0$, $a \neq 1$, $b > 0$, $k \neq 0$). Intuicja dla drugiego wzoru jest prosta: na miarce logarytmicznej skok „razy $a^k$” jest $k$ razy dłuższy niż skok „razy $a$” (dla $k < 0$ prowadzi w przeciwną stronę), więc liczba skoków potrzebnych, by dojść od $1$ do $b$, dzieli się przez $k$.'
 ```
 
 Sprawdźmy oba wnioski w działaniu na wyrażeniu łączącym trzy różne podstawy: $4$, $3$ oraz $\frac{1}{2}$.

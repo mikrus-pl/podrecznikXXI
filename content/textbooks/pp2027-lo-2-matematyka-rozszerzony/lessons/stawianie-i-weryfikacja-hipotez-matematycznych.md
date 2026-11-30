@@ -82,6 +82,46 @@ steps:
 done: 'Znasz już cały warsztat badacza – pora sprawdzić go na dwóch pełnych studiach przypadków!'
 ```
 
+```scene
+model: matematyka/tales-ramiona-kata
+title: 'Eksperyment jak w GeoGebrze: środki boków czworokąta'
+caption: 'Przeciągaj wierzchołki $A$, $B$, $C$, $D$. Zielony czworokąt łączy środki boków; długości są mierzone z rysunku i zaokrąglone do części dziesiątych – jak w programie do geometrii.'
+height: 440
+markers: false
+params: { tryb: srodki, figura: czworokat, przekatna: false }
+controls:
+  - id: figura
+    label: Figura
+    type: choice
+    value: czworokat
+    options: [{ value: czworokat, label: czworokąt }, { value: trojkat, label: 'trójkąt (przypomnienie)' }]
+steps:
+  - title: 'Etap 1: zbieraj dane'
+    text: 'Połącz środki kolejnych boków. Odczytaj pary długości w panelu: przeciwległe boki zielonego czworokąta wychodzą równe, a znak $\parallel$ mówi, że są równoległe.'
+    focus: odcinek-srodkow
+    state: { figura: czworokat }
+  - title: 'Etap 3: spróbuj zepsuć'
+    text: 'Przeciągnij wierzchołki w skrajne położenia: bardzo wąski czworokąt, prawie trójkąt, „latawiec”. Jeśli zielona figura choć raz przestanie być równoległobokiem – masz kontrprzykład.'
+    state: { figura: czworokat }
+  - title: Pomiar to jeszcze nie dowód
+    text: 'Ekran pokazuje długości z dokładnością do $0{,}1$ i sprawdza tylko ten jeden kształt, który widzisz. Hipotezę „$KLMN$ jest zawsze równoległobokiem” dowodzi się dopiero w zadaniu 3 – twierdzeniem o odcinku łączącym środki boków trójkąta (przełącz na trójkąt, żeby je sobie przypomnieć).'
+    focus: proporcje
+    state: { figura: czworokat }
+parts:
+  - id: figura
+    name: Czworokąt ABCD
+    text: 'Dowolny czworokąt – wierzchołki można przeciągać.'
+  - id: srodki
+    name: Środki boków
+    text: '$K$, $L$, $M$, $N$ – środki boków $AB$, $BC$, $CD$, $DA$.'
+  - id: odcinek-srodkow
+    name: Czworokąt KLMN
+    text: 'Odcinki łączące środki kolejnych boków. Takie same kreski – równe długości.'
+  - id: proporcje
+    name: Pomiary
+    text: 'Długości przeciwległych boków $KLMN$ i informacja o równoległości.'
+```
+
 ```callout
 kind: uwaga
 title: 'Co narzędzie cyfrowe potrafi, a czego NIE potrafi?'

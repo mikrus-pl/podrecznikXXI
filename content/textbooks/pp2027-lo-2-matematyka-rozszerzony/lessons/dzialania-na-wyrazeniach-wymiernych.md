@@ -86,6 +86,60 @@ $$
 
 Widzisz warunek konieczny: wyrażenie $C$ musi być **wspólnym czynnikiem** (czyli mnożyć cały licznik i cały mianownik), a nie składnikiem sumy lub różnicy! Jeśli w liczniku lub mianowniku widzisz dodawanie albo odejmowanie, musisz najpierw rozłożyć oba wielomiany na iloczyn czynników.
 
+```scene
+model: matematyka/fala-wielomianu-krotnosc
+title: Skrócony ułamek ma dziurkę
+caption: 'Wykres wyrażenia po skróceniu. Liczby wyrzucone z dziedziny wyrażenia wyjściowego zostają na wykresie jako puste kółka (dziurki) albo pionowe asymptoty.'
+height: 460
+params: { tryb: wymierne, przyklad: dziurka, porownaj: false }
+controls:
+  - id: przyklad
+    label: Wyrażenie
+    type: choice
+    value: dziurka
+    options: [{ value: dziurka, label: '(x² − 4)/(x − 2)' }, { value: szesciany, label: '(x³ − 8)/(x² − 4)' }]
+  - { id: porownaj, label: 'Pokaż wyrażenie skrócone bez dziurek', type: toggle, value: false }
+steps:
+  - title: Prosta z dziurką
+    text: 'Po skróceniu $\frac{x^2 - 4}{x - 2} = \frac{(x - 2)(x + 2)}{x - 2}$ zostaje $x + 2$ – prosta. Ale dla $x = 2$ wyjściowy ułamek daje $\frac{0}{0}$, więc w punkcie $(2, 4)$ jest dziurka.'
+    focus: dziurki
+    state: { przyklad: dziurka, porownaj: false }
+  - title: Dwie różne funkcje
+    text: 'Fioletowe tło to sama prosta $y = x + 2$ – ona dziurki nie ma. Równość $\frac{x^2 - 4}{x - 2} = x + 2$ zachodzi tylko w dziedzinie $D = \mathbb{R} \setminus \{2\}$.'
+    focus: porownanie
+    state: { przyklad: dziurka, porownaj: true }
+  - title: Dziurka i asymptota
+    text: '$\frac{x^3 - 8}{x^2 - 4}$ ma w mianowniku zera $2$ i $-2$. Czynnik $(x - 2)$ się skraca – w $x = 2$ zostaje dziurka. Czynnik $(x + 2)$ zostaje w mianowniku – w $x = -2$ wykres ucieka do nieskończoności.'
+    focus: asymptota
+    state: { przyklad: szesciany, porownaj: false }
+  - title: Dziedzina zostaje do końca
+    text: 'Skrócony wzór $\frac{x^2 + 2x + 4}{x + 2}$ dla $x = 2$ dałby $3$, ale wyjściowe wyrażenie w tym miejscu nie istnieje. Dlatego wynik zapisujemy razem z dziedziną $D = \mathbb{R} \setminus \{-2, 2\}$.'
+    focus: dziedzina
+    state: { przyklad: szesciany, porownaj: false }
+parts:
+  - id: wzor
+    name: Wyrażenie i postać skrócona
+    text: 'U góry wyrażenie wyjściowe, obok (w akcencie) – po skróceniu.'
+  - id: wykres
+    name: Wykres
+    text: 'Wykres wyrażenia skróconego, z którego wycięto liczby spoza dziedziny.'
+  - id: dziurki
+    name: Dziurki
+    text: 'Puste kółko: skrócony czynnik zerował się w mianowniku – tej liczby nie ma w dziedzinie.'
+  - id: asymptota
+    name: Asymptota pionowa
+    text: 'Zero mianownika, które się nie skróciło – wartości rosną bez ograniczenia.'
+  - id: dziedzina
+    name: Dziedzina
+    text: 'Liczby wykluczone z wyrażenia wyjściowego.'
+  - id: porownanie
+    name: Wyrażenie skrócone
+    text: 'Ten sam wzór, ale bez dziurek – inna funkcja.'
+  - id: os
+    name: Układ współrzędnych
+    text: 'Prawdziwa skala na obu osiach.'
+```
+
 ```callout
 kind: uwaga
 title: Dziedzina z początkowego zapisu obowiązuje także po skróceniu
@@ -146,6 +200,54 @@ Właśnie w tym miejscu kryje się najczęstsza pułapka maturalna. Jakie wielom
 kind: zapamietaj
 title: Trzy warunki dziedziny przy dzieleniu wyrażeń wymiernych
 text: 'Wyznaczając dziedzinę ilorazu $\frac{A(x)}{B(x)} : \frac{C(x)}{D(x)}$, zapisz zawsze **trzy** założenia: $B(x) \neq 0$, $D(x) \neq 0$ oraz $C(x) \neq 0$. Jedynie licznik $A(x)$ pierwszego ułamka może przyjmować wartość zero.'
+```
+
+```scene
+model: matematyka/fala-wielomianu-krotnosc
+title: Skąd biorą się dziurki w dzieleniu
+caption: 'Wykres wyniku z przykładu 2 i przykładu 3 po skróceniu. Pod wykresem dziedzina i źródło każdej wykluczonej liczby; na różowo – licznik dzielnika.'
+height: 480
+params: { tryb: wymierne, przyklad: dzielenie, porownaj: false }
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    value: dzielenie
+    options: [{ value: dzielenie, label: 'przykład 2 (dzielenie)' }, { value: odejmowanie, label: 'przykład 3 (odejmowanie)' }]
+  - { id: porownaj, label: 'Pokaż wyrażenie skrócone bez dziurek', type: toggle, value: false }
+steps:
+  - title: Cztery wykluczone liczby
+    text: 'Mianowniki $x(x + 2)$ i $(x - 2)(x + 2)$ wyrzucają $0$, $-2$ i $2$. Licznik dzielnika $(x - 3)^2$ wyrzuca $3$ – po odwróceniu dzielnika trafia do mianownika.'
+    focus: dziedzina
+    state: { przyklad: dzielenie, porownaj: false }
+  - title: Asymptoty w 0 i 3
+    text: 'Po skróceniu zostaje $\frac{(x + 3)(x - 2)}{x(x - 3)}$. Zera mianownika $0$ i $3$ to asymptoty pionowe.'
+    focus: asymptota
+    state: { przyklad: dzielenie, porownaj: false }
+  - title: Fałszywe miejsce zerowe
+    text: 'Skrócony wzór zeruje się dla $x = 2$, ale $2$ nie należy do dziedziny – na osi $OX$ jest dziurka, nie miejsce zerowe. Druga dziurka: $x = -2$.'
+    focus: dziurki
+    state: { przyklad: dzielenie, porownaj: false }
+  - title: Przykład 3
+    text: 'Różnica $\frac{x + 3}{x^2 - 1} - \frac{2}{x^2 - x}$ upraszcza się do $\frac{x + 2}{x(x + 1)}$. Skrócony czynnik $(x - 1)$ zostawia dziurkę w $x = 1$.'
+    focus: dziurki
+    state: { przyklad: odejmowanie, porownaj: false }
+parts:
+  - id: wzor
+    name: Wyrażenie i postać skrócona
+    text: 'U góry wyrażenie wyjściowe, obok (w akcencie) – wynik po skróceniu.'
+  - id: dziedzina
+    name: Dziedzina i jej źródła
+    text: 'Każda wykluczona liczba z podpisem, skąd pochodzi.'
+  - id: asymptota
+    name: Asymptoty pionowe
+    text: 'Zera mianownika wyniku.'
+  - id: dziurki
+    name: Dziurki
+    text: 'Wykluczone liczby, w których skrócony wzór ma wartość.'
+  - id: wykres
+    name: Wykres
+    text: 'Wykres wyniku po skróceniu, w prawdziwej skali.'
 ```
 
 Zobaczmy całą procedurę na przykładzie ilorazu dwóch ułamków z wielomianami kwadratowymi.

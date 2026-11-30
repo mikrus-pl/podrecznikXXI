@@ -22,19 +22,68 @@ keywords:
 
 Wyobraź sobie, że wycinasz z jednakowo grubego kartonu dowolny trójkąt $ABC$ i chcesz utrzymać kartonową płytkę idealnie poziomo na jednym punkcie podparcia – na przykład na czubku pionowego ołówka. Gdzie dokładnie musisz przyłożyć czubek ołówka, aby trójkąt nie przechylił się na żadną ze stron?
 
-Zacznijmy od prostszego pytania: wzdłuż jakiej prostej linii trzeba oprzeć kartonowy trójkąt na krawędzi linijki, aby lewa i prawa część miały tę samą masę? Skoro karton ma jednakową grubość, dwie części trójkąta mają równą masę wtedy, gdy mają **równe pola**. Połącz wierzchołek $C$ ze środkiem $D$ przeciwległego boku $AB$. Odcinek $CD$ dzieli trójkąt $ABC$ na dwa mniejsze trójkąty: $\triangle ADC$ oraz $\triangle BDC$.
+Zacznijmy od prostszego pytania: wzdłuż jakiej prostej linii trzeba oprzeć kartonowy trójkąt na krawędzi linijki, aby lewa i prawa część miały tę samą masę? Skoro karton ma jednakową grubość, dwie części trójkąta mają równą masę wtedy, gdy mają **równe pola**. Połącz wierzchołek $C$ ze środkiem $F$ przeciwległego boku $AB$. Odcinek $CF$ dzieli trójkąt $ABC$ na dwa mniejsze trójkąty: $\triangle AFC$ oraz $\triangle BFC$.
 
-Sprawdź pola obu tych trójkątów: podstawy $AD$ i $BD$ mają równą długość (bo punkt $D$ jest środkiem boku $AB$), a wysokość $h_C$ opuszczona z wierzchołka $C$ na prostą $AB$ jest dokładnie ta sama dla obu trójkątów. Stąd ich pola są równe:
-
-$$
-P_{\triangle ADC} = \frac{1}{2} \lvert AD \rvert \cdot h_C
-$$
+Sprawdź pola obu tych trójkątów: podstawy $AF$ i $BF$ mają równą długość (bo punkt $F$ jest środkiem boku $AB$), a wysokość $h_C$ opuszczona z wierzchołka $C$ na prostą $AB$ jest dokładnie ta sama dla obu trójkątów. Stąd ich pola są równe:
 
 $$
-P_{\triangle BDC} = \frac{1}{2} \lvert BD \rvert \cdot h_C
+P_{\triangle AFC} = \frac{1}{2} \lvert AF \rvert \cdot h_C
 $$
 
-Punkt równowagi całego trójkąta musi więc leżeć na odcinku $CD$. Dokładnie to samo rozumowanie dla boków $BC$ i $AC$ pokazuje, że punkt równowagi musi leżeć jednocześnie na wszystkich trzech odcinkach łączących wierzchołki ze środkami przeciwległych boków. Skoro fizyczna płyta ma jeden środek masy, wszystkie trzy takie odcinki muszą przecinać się w jednym wspólnym punkcie!
+$$
+P_{\triangle BFC} = \frac{1}{2} \lvert BF \rvert \cdot h_C
+$$
+
+Punkt równowagi całego trójkąta musi więc leżeć na odcinku $CF$. Dokładnie to samo rozumowanie dla boków $BC$ i $AC$ pokazuje, że punkt równowagi musi leżeć jednocześnie na wszystkich trzech odcinkach łączących wierzchołki ze środkami przeciwległych boków. Skoro fizyczna płyta ma jeden środek masy, wszystkie trzy takie odcinki muszą przecinać się w jednym wspólnym punkcie!
+
+```scene
+model: matematyka/srodkowe-i-dwusieczna-trojkata
+title: Trójkątna płytka i jej środek ciężkości
+caption: 'Przeciągaj wierzchołki $A$, $B$, $C$ – pola i długości liczą się na nowo (w umownych jednostkach). Suwak prowadzi od jednej środkowej do dowodu podziału $2 : 1$.'
+height: 440
+params: { tryb: srodkowe, trojkat: dowolny, etap: 1 }
+controls:
+  - { id: etap, label: 'Etap: 1 środkowa → 3 → 2 : 1 → pola → dowód', type: slider, min: 1, max: 5, step: 1, value: 1 }
+steps:
+  - title: Jedna środkowa, dwie równe połowy
+    text: 'Środkowa $CF$ dzieli trójkąt na dwa trójkąty o równych podstawach $AF = FB$ i tej samej wysokości z wierzchołka $C$ – ich pola są równe. Przeciągnij wierzchołek i sprawdź.'
+    focus: pola
+    state: { etap: 1 }
+  - title: Trzy środkowe, jeden punkt
+    text: 'Każda środkowa dzieli płytkę na pół, więc punkt podparcia leży na każdej z nich. Wszystkie trzy przecinają się w jednym punkcie $S$ – środku ciężkości.'
+    focus: srodek-ciezkosci
+    state: { etap: 2 }
+  - title: 'Podział 2 : 1'
+    text: 'Kropki dzielą każdą środkową na trzy równe kawałki. Punkt $S$ leży zawsze na drugiej kropce od wierzchołka: dwa kawałki od wierzchołka, jeden od boku.'
+    focus: podzial
+    state: { etap: 3 }
+  - title: 'Dlaczego akurat 2 : 1?'
+    text: 'Odcinek $ED$ łączy środki boków, więc $ED \parallel AB$ i $|ED| = \frac{1}{2}|AB|$. Trójkąty $SAB$ i $SDE$ są podobne (kąty naprzemianległe) w skali $2$ – stąd $|SA| = 2|SD|$.'
+    focus: dowod
+    state: { etap: 5 }
+parts:
+  - id: trojkat
+    name: Trójkąt ABC
+    text: 'Płytka o jednakowej grubości – wierzchołki można przeciągać.'
+  - id: srodkowe
+    name: Środkowe
+    text: 'Odcinki od wierzchołka do środka przeciwległego boku. Kreski oznaczają równe połówki boków.'
+  - id: srodek-ciezkosci
+    name: Środek ciężkości S
+    text: 'Wspólny punkt trzech środkowych.'
+  - id: podzial
+    name: 'Podział 2 : 1'
+    text: 'Każda środkowa pocięta na trzy równe części.'
+  - id: pola
+    name: Pola
+    text: 'Pola trójkątów, na które dzielą płytkę środkowe.'
+  - id: dowod
+    name: ED ∥ AB
+    text: 'Odcinek łączący środki boków i dwa trójkąty podobne w skali $2$.'
+  - id: obliczenia
+    name: Obliczenia
+    text: 'Długości i pola liczone z bieżącego rysunku.'
+```
 
 A teraz zmieńmy eksperyment. Wyobraź sobie trójkątny plac $ABC$, którego dwa boki przy narożniku $C$ mają długości $\lvert AC \rvert = 60\ \text{m}$ oraz $\lvert BC \rvert = 90\ \text{m}$, a naprzeciwległy bok ma długość $\lvert AB \rvert = 100\ \text{m}$. Z narożnika $C$ wytyczasz prostą ścieżkę $CD$, która dzieli kąt $\sphericalangle ACB$ dokładnie na pół. Czy ścieżka $CD$ trafi w środek boku $AB$ (czyli po $50\ \text{m}$ od obu narożników)? Nie! Ponieważ bok $BC$ jest dłuższy niż bok $AC$, ścieżka trafia bliżej narożnika $A$ niż narożnika $B$: wyznacza odcinki $\lvert AD \rvert = 40\ \text{m}$ oraz $\lvert BD \rvert = 60\ \text{m}$. Zwróć uwagę na ich stosunek: $40 : 60 = 2 : 3$ – dokładnie taki sam jak stosunek sąsiednich boków $60 : 90 = 2 : 3$. W tej lekcji udowodnimy obie te zadziwiające własności dla każdego trójkąta.
 
@@ -134,6 +183,47 @@ text: |
 
 Zobaczmy, jak twierdzenie o środkowych i podział pola współpracują w zadaniu typowym dla poziomu rozszerzonego.
 
+```scene
+model: matematyka/srodkowe-i-dwusieczna-trojkata
+title: Sześć trójkątów o równych polach
+caption: 'Trójkąt z przykładu 1: środkowe $AD = 9$ cm i $BE = 12$ cm przecinają się pod kątem prostym. Suwakiem przełączasz widok: podział $2 : 1$ albo sześć małych trójkątów. Wierzchołki można przeciągać – wtedy kąt przestaje być prosty, ale równe pola zostają.'
+height: 440
+params: { tryb: srodkowe, trojkat: prostopadle, etap: 3 }
+controls:
+  - { id: etap, label: 'Widok: 3 – podział 2 : 1, 4 – sześć pól', type: slider, min: 3, max: 4, step: 1, value: 3 }
+steps:
+  - title: Kawałki środkowych przy wierzchołkach
+    text: '$S$ odcina od wierzchołków po dwie trzecie środkowych: $|AS| = \frac{2}{3} \cdot 9 = 6$ cm, a $|BS| = \frac{2}{3} \cdot 12 = 8$ cm. Trójkąt $ASB$ jest prostokątny, więc $|AB| = 10$ cm.'
+    focus: podzial
+    state: { etap: 3 }
+  - title: Sześć równych kawałków
+    text: 'Trzy środkowe tną trójkąt na sześć trójkątów o tym samym polu. Trójkąt $ASB$ to dwa z nich, czyli $\frac{1}{3}$ całości – stąd pole $ABC$ to $3 \cdot 24 = 72$ cm².'
+    focus: pola
+    state: { etap: 4 }
+  - title: Twoja kolej
+    text: 'Przeciągnij dowolny wierzchołek. Pola małych trójkątów zmieniają się, ale zawsze wszystkie sześć jest równych.'
+    state: { etap: 4 }
+parts:
+  - id: trojkat
+    name: Trójkąt ABC
+    text: 'Trójkąt, w którym środkowe z $A$ i $B$ są prostopadłe.'
+  - id: srodkowe
+    name: Środkowe
+    text: 'Trzy środkowe przecinające się w $S$.'
+  - id: srodek-ciezkosci
+    name: Środek ciężkości S
+    text: 'Dzieli każdą środkową w stosunku $2 : 1$ od wierzchołka.'
+  - id: podzial
+    name: 'Podział 2 : 1'
+    text: 'Dwa kawałki od wierzchołka, jeden od boku.'
+  - id: pola
+    name: Sześć pól
+    text: 'Każdy mały trójkąt ma pole $\frac{1}{6}$ pola trójkąta $ABC$.'
+  - id: obliczenia
+    name: Obliczenia
+    text: 'Długości i pola liczone z rysunku.'
+```
+
 ```derivation
 title: 'Przykład 1: Środkowe przecinające się pod kątem prostym'
 intro: 'W trójkącie $ABC$ środkowe $AD$ i $BE$ przecinają się w punkcie $S$ pod kątem prostym. Długości tych środkowych wynoszą $\lvert AD \rvert = 9\ \text{cm}$ oraz $\lvert BE \rvert = 12\ \text{cm}$. Oblicz długość boku $AB$ oraz pole trójkąta $ABC$.'
@@ -173,6 +263,61 @@ Zwróć uwagę na niezależne sprawdzenie wyniku dla pola: w trójkącie $\trian
 ## Twierdzenie o dwusiecznej kąta wewnętrznego w trójkącie
 
 Środkowa pomaga wtedy, gdy w zadaniu mamy środek boku. Często jednak warunek w zadaniu nie dotyczy równego podziału boku, lecz równego podziału **kąta** – pojawia się **dwusieczna kąta wewnętrznego**. Bez specjalnego twierdzenia musielibyśmy znać miarę tego kąta w stopniach i sięgać po trygonometrię. Twierdzenie o dwusiecznej usuwa to ograniczenie: zamienia warunek równości kątów bezpośrednio na czystą proporcję długości boków.
+
+```scene
+model: matematyka/srodkowe-i-dwusieczna-trojkata
+title: Gdzie dwusieczna trafia w bok?
+caption: 'Plac $ABC$ ze wstępu: $AB = 100$ m. Suwakami zmieniasz boki przy narożniku $C$. Zielone łuki to dwa równe kąty, kółko $M$ – środek boku $AB$.'
+height: 440
+params: { tryb: dwusieczna, ac: 60, bc: 90, ab: 100, jedn: m, srodek: true, dowod: 0 }
+controls:
+  - { id: ac, label: 'Bok AC', type: slider, min: 30, max: 120, step: 5, value: 60 }
+  - { id: bc, label: 'Bok BC', type: slider, min: 30, max: 120, step: 5, value: 90 }
+  - { id: dowod, label: 'Dowód: krok', type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: Ścieżka nie trafia w środek
+    text: 'Dwusieczna kąta $C$ trafia w bok $AB$ w punkcie $D$: $AD = 40$ m, $BD = 60$ m – o $10$ m od środka $M$, bliżej krótszego boku $AC$.'
+    focus: odcinki
+    state: { ac: 60, bc: 90, dowod: 0, srodek: true }
+  - title: Stosunek kawałków = stosunek boków
+    text: '$40 : 60 = 2 : 3$ i $60 : 90 = 2 : 3$. Dłuższy kawałek przylega do dłuższego boku. Zmień suwakami $AC$ i $BC$ – proporcja $AD : BD = AC : BC$ zostaje.'
+    focus: obliczenia
+    state: { ac: 60, bc: 90, dowod: 0, srodek: true }
+  - title: 'Dowód, krok 1: prosta równoległa'
+    text: 'Przez $B$ prowadzimy prostą równoległą do $CD$. Przecina przedłużenie boku $AC$ w punkcie $E$.'
+    focus: dowod
+    state: { ac: 60, bc: 90, dowod: 1, srodek: false }
+  - title: 'Krok 2: trójkąt równoramienny'
+    text: 'Kąt przy $E$ jest odpowiadający, a kąt przy $B$ – naprzemianległy do połówki kąta $C$. Oba mają miarę $\alpha$, więc trójkąt $CBE$ jest równoramienny: $|CE| = |BC| = 90$ m.'
+    focus: dowod
+    state: { ac: 60, bc: 90, dowod: 2, srodek: false }
+  - title: 'Krok 3: Tales w kącie A'
+    text: 'Proste $CD \parallel BE$ tną ramiona kąta $A$, więc $AD : DB = AC : CE = AC : BC$.'
+    focus: obliczenia
+    state: { ac: 60, bc: 90, dowod: 3, srodek: false }
+parts:
+  - id: trojkat
+    name: Boki przy wierzchołku C
+    text: 'Boki $AC$ i $BC$, między którymi leży dzielony kąt.'
+  - id: dwusieczna
+    name: Dwusieczna CD
+    text: 'Dzieli kąt $C$ na dwa równe kąty.'
+  - id: katy
+    name: Dwa równe kąty
+    text: 'Połówki kąta $ACB$.'
+  - id: odcinki
+    name: Odcinki AD i BD
+    text: 'Kawałki boku $AB$ – w tym samym stosunku co boki $AC$ i $BC$.'
+  - id: srodek
+    name: Środek M boku AB
+    text: 'Środek boku – dla porównania z punktem $D$.'
+  - id: dowod
+    name: Konstrukcja z dowodu
+    text: 'Prosta przez $B$ równoległa do $CD$ i trójkąt równoramienny $CBE$.'
+  - id: obliczenia
+    name: Proporcja
+    text: 'Stosunek kawałków boku $AB$ i długości liczone z boków trójkąta.'
+```
 
 ```callout
 kind: definicja

@@ -39,6 +39,58 @@ tabs:
 
 ## Miara łukowa kąta: ile promieni mieści się na łuku?
 
+```scene
+model: matematyka/okrag-jednostkowy-i-sinusoida
+title: Radian – sznurek długości promienia nawinięty na okrąg
+caption: 'Suwak ustala, ile promieni mieści się na łuku. Przy zmianie promienia koło rośnie tylko umownie (nie w skali) – liczy się to, że kąt zostaje ten sam.'
+height: 470
+params: { tryb: radian, jedn: cm }
+controls:
+  - { id: luk, label: 'Długość łuku (w promieniach)', type: slider, min: 0, max: 6.5, step: 0.05, value: 1 }
+  - { id: r, label: Promień r, type: slider, min: 5, max: 20, step: 5, value: 5, unit: cm }
+  - { id: cieciwa, label: 'Porównaj z cięciwą długości r (60°)', type: toggle, value: false }
+steps:
+  - title: Sznurek długości promienia
+    text: 'Okrąg ma promień $r = 5\text{ cm}$. Odcinamy sznurek tej samej długości i przykładamy go do okręgu w punkcie, w którym kończy się promień – na razie nic nie jest nawinięte.'
+    state: { luk: 0, r: 5, cieciwa: false }
+  - title: Jeden radian
+    text: 'Sznurek kładzie się na okręgu: łuk ma długość $l = 5\text{ cm}$, czyli dokładnie jeden promień. Kąt środkowy oparty na takim łuku to **1 radian**.'
+    focus: luk
+    state: { luk: 1, r: 5, cieciwa: false }
+  - title: Dwa promienie na łuku
+    text: 'Łuk długości $10\text{ cm}$ to dwa promienie, więc kąt ma $\frac{10}{5} = 2$ radiany. Kreski na łuku odliczają kolejne promienie.'
+    state: { luk: 2, r: 5, cieciwa: false }
+  - title: Większy okrąg, ten sam kąt
+    text: 'Teraz $r = 20\text{ cm}$. Łuk długości promienia ma $20\text{ cm}$, ale iloraz $\frac{l}{r} = \frac{20}{20}$ to nadal $1$ – wycinki o tym samym kącie są podobne, więc łuk rośnie razem z promieniem.'
+    state: { luk: 1, r: 20, cieciwa: false }
+  - title: Trochę mniej niż 60°
+    text: 'Cięciwa długości $r$ tworzy z dwoma promieniami trójkąt równoboczny – kąt $60^\circ$. Łuk tej samej długości jest wygięty, więc kończy się odrobinę wcześniej: $1\text{ rad} \approx 57{,}3^\circ$.'
+    focus: cieciwa
+    state: { luk: 1, r: 5, cieciwa: true }
+  - title: Pół okręgu to π promieni
+    text: 'Na połowie okręgu mieszczą się trzy promienie i jeszcze kawałek: dokładnie $\pi \approx 3{,}14$ promienia. Stąd kluczowa równość $180^\circ = \pi\text{ rad}$.'
+    state: { luk: 3.1416, r: 5, cieciwa: false }
+  - title: Cały okrąg – 2π
+    text: 'Pełny obrót to $2\pi \approx 6{,}28$ promienia, czyli $360^\circ = 2\pi\text{ rad}$. Twoja kolej: ustaw suwakiem $1{,}5$ promienia i odczytaj kąt w stopniach.'
+    state: { luk: 6.2832, r: 5, cieciwa: false }
+parts:
+  - id: promien
+    name: Promień r
+    text: 'Jednostka, którą mierzymy łuk. Zmiana $r$ zmienia długości w centymetrach, ale nie kąt.'
+  - id: luk
+    name: Łuk l
+    text: 'Sznurek nawinięty na okrąg. Kreski dzielą go na odcinki długości promienia.'
+  - id: kat
+    name: Kąt α = l / r
+    text: 'Miara łukowa: ile promieni mieści się na łuku. To liczba bez jednostki – „rad” dopisujemy dla porządku.'
+  - id: cieciwa
+    name: Cięciwa długości r
+    text: 'Wyznacza kąt $60^\circ$ (trójkąt równoboczny). Łuk długości $r$ jest od niej „krótszy w linii prostej”, więc $1\text{ rad} < 60^\circ$.'
+  - id: okrag
+    name: Okrąg
+    text: 'Cały obwód to $2\pi r$, czyli $2\pi$ promieni – niezależnie od wielkości okręgu.'
+```
+
 Zacznijmy od konkretnego doświadczenia myślowego. Narysuj na kartce okrąg o promieniu $r = 5\text{ cm}$, a następnie odetnij kawałek sznurka o długości dokładnie jednego promienia, czyli $5\text{ cm}$. Przyłóż ten sznurek ściśle wzdłuż brzegu okręgu, tworząc łuk o długości $l = 5\text{ cm}$, i połącz oba końce łuku ze środkiem okręgu. Kąt środkowy wyznaczony przez taki łuk ma miarę równą dokładnie **$1$ radianowi** ($1\text{ rad}$).
 
 Co się stanie, gdy na tym samym okręgu o promieniu $r = 5\text{ cm}$ odłożysz dwa takie odcinki sznurka, czyli łuk o długości $l = 10\text{ cm}$? Otrzymasz kąt o mierze $\frac{10\text{ cm}}{5\text{ cm}} = 2\text{ rad}$. A jeśli powtórzysz doświadczenie na znacznie większym okręgu o promieniu $r = 20\text{ cm}$ i odłożysz przy tej samej rozwartości kąta łuk równy jego promieniowi, czyli $l = 20\text{ cm}$? Ponieważ wszystkie wycinki kołowe o tym samym kącie środkowym są do siebie figurami podobnymi, czterokrotne zwiększenie promienia przy niezmienionym kącie zwiększa długość łuku również dokładnie czterokrotnie. Stosunek długości łuku $l$ do promienia $r$ wynosi nadal $\frac{20\text{ cm}}{20\text{ cm}} = 1$. Oznacza to, że miara łukowa zależy **wyłącznie od rozwartości kąta**, a nie od wielkości wybranego okręgu.
@@ -121,6 +173,62 @@ text: 'Jeśli przy argumencie funkcji trygonometrycznej **nie ma symbolu stopnia
 ```
 
 ## Kąt skierowany i funkcje trygonometryczne dowolnego kąta
+
+```scene
+model: matematyka/okrag-jednostkowy-i-sinusoida
+title: Kąt skierowany na okręgu jednostkowym
+caption: 'Przeciągnij punkt P po okręgu – także poza pełny obrót albo w stronę ujemną (zgodnie z ruchem wskazówek zegara). Błękitny odcinek to cos α, fioletowy to sin α.'
+height: 470
+params: { tryb: kat }
+controls:
+  - { id: alfa, label: Kąt α, type: slider, min: -360, max: 720, step: 15, value: 60, unit: '°' }
+  - { id: znaki, label: Znaki w ćwiartkach, type: toggle, value: false }
+steps:
+  - title: Gondola rusza
+    text: 'Gondola startuje z punktu $(1, 0)$ i jedzie przeciwnie do ruchu wskazówek zegara. Po obrocie o $60^\circ$ jest w punkcie $P$: jego pierwsza współrzędna to $\cos\alpha$, druga to $\sin\alpha$.'
+    state: { alfa: 60, znaki: false }
+  - title: Dalej niż kąt półpełny
+    text: 'Dla $\alpha = 210^\circ$ punkt $P$ leży pod osią $OX$ i na lewo od osi $OY$. Obie współrzędne są ujemne, więc $\sin\alpha < 0$ i $\cos\alpha < 0$ – definicja działa bez żadnej zmiany.'
+    state: { alfa: 210, znaki: false }
+  - title: Więcej niż pełny obrót
+    text: 'Kąt $450^\circ$ to pełny obrót i jeszcze $90^\circ$. Ramię staje dokładnie tam, gdzie dla $90^\circ$: $P = (0, 1)$. Tangens nie istnieje, bo $x = 0$.'
+    state: { alfa: 450, znaki: false }
+  - title: Kąt ujemny
+    text: 'Obrót zgodny z ruchem wskazówek zegara zapisujemy ze znakiem minus. Dla $-45^\circ$ punkt jest w IV ćwiartce: $x > 0$, $y < 0$.'
+    state: { alfa: -45, znaki: false }
+  - title: Różne kąty, to samo ramię
+    text: 'Kąty $\frac{\pi}{4}$, $\frac{9\pi}{4}$ i $-\frac{7\pi}{4}$ różnią się o pełne obroty $2\pi$, więc wskazują ten sam punkt $P$ i mają te same wartości funkcji. Przesuń suwak na $45^\circ$ i $-315^\circ$ – punkt nie drgnie.'
+    state: { alfa: 405, znaki: false }
+  - title: Znaki w ćwiartkach
+    text: 'Znak sinusa to znak $y$, znak cosinusa to znak $x$, a tangens jest dodatni, gdy oba znaki są takie same. Dla $150^\circ$ (II ćwiartka): $y > 0$, $x < 0$ – dodatni tylko sinus.'
+    focus: cwiartki
+    state: { alfa: 150, znaki: true }
+  - title: Kąty osiowe
+    text: 'Dla $\frac{3\pi}{2}$ ramię leży na ujemnej półosi $OY$: $P = (0, -1)$. Współrzędne czytamy wprost: $\sin\frac{3\pi}{2} = -1$, $\cos\frac{3\pi}{2} = 0$, a tangens nie istnieje.'
+    state: { alfa: 270, znaki: true }
+parts:
+  - id: okrag
+    name: Okrąg jednostkowy
+    text: 'Promień $1$, środek w $(0, 0)$. Dzięki $r = 1$ ilorazy $\frac{y}{r}$ i $\frac{x}{r}$ to po prostu współrzędne punktu.'
+  - id: kat
+    name: Kąt skierowany α
+    text: 'Odmierzany od dodatniej półosi $OX$: przeciwnie do ruchu wskazówek zegara – dodatni, zgodnie – ujemny. Może mieć więcej niż pełny obrót.'
+  - id: ramie
+    name: Ramię końcowe
+    text: 'Promień $OP$. Dodanie $2k\pi$ nie zmienia jego położenia.'
+  - id: cosinus
+    name: cos α = x
+    text: 'Pierwsza współrzędna punktu $P$. Ujemna na lewo od osi $OY$ (II i III ćwiartka).'
+  - id: sinus
+    name: sin α = y
+    text: 'Druga współrzędna punktu $P$. Ujemna pod osią $OX$ (III i IV ćwiartka).'
+  - id: tangens
+    name: tg α = y / x
+    text: 'Iloraz współrzędnych. Nie istnieje, gdy $x = 0$, czyli gdy ramię leży na osi $OY$.'
+  - id: cwiartki
+    name: Ćwiartki
+    text: 'W I wszystkie funkcje są dodatnie, w II tylko sinus, w III tylko tangens, w IV tylko cosinus – to wynika wprost ze znaków $x$ i $y$.'
+```
 
 Wróćmy do gondoli na diabelskim młynie z początku lekcji. Aby opisać obrót w dowolnym kierunku i przez dowolną liczbę pełnych kół, wprowadzamy pojęcie **kąta skierowanego** w układzie współrzędnych:
 

@@ -61,6 +61,54 @@ Zanim zapiszemy wzory z literami, sprawdźmy konkretny przykład liczbowy. Rozwa
   l:  B-----------B'                                   A-----------A'    prosta k (k || l)
 ```
 
+```scene
+model: matematyka/tales-ramiona-kata
+title: Proste równoległe tną ramiona kąta
+caption: 'Przeciągnij punkt $A$ po ramieniu (albo użyj suwaka) – prosta $k$ jedzie równolegle do $l$. Niebieskie są kawałki ramion przy wierzchołku $O$, fioletowe – dolne kawałki. Wybierz pod rysunkiem, które stosunki porównać.'
+height: 440
+params: { tryb: kat, ob: 10, obp: 15, bbp: 20, oa: 4, pokaz: ramiona }
+controls:
+  - { id: oa, label: 'Długość OA', type: slider, min: 0.5, max: 9.5, step: 0.5, value: 4 }
+  - id: pokaz
+    label: Porównaj
+    type: choice
+    value: ramiona
+    options: [{ value: ramiona, label: odcinki na ramionach }, { value: rownolegle, label: odcinki równoległe }, { value: trojkaty, label: trójkąty podobne }]
+steps:
+  - title: Dwie proste równoległe, cztery kawałki ramion
+    text: 'Proste $k \parallel l$ wycinają na ramionach odcinki $4$ i $6$ (ramię $OB$) oraz $6$ i $9$ (ramię $OB''$). Na prostych równoległych leżą odcinki $8$ i $20$.'
+    focus: ramiona
+    state: { oa: 4, pokaz: ramiona }
+  - title: Ten sam stosunek na obu ramionach
+    text: '$OA : AB = 4 : 6 = \frac{2}{3}$ i $OA'' : A''B'' = 6 : 9 = \frac{2}{3}$. Liczone od wierzchołka do całego ramienia też wychodzi to samo: $\frac{2}{5}$.'
+    focus: proporcje
+    state: { oa: 4, pokaz: ramiona }
+  - title: Przesuń prostą k
+    text: 'Dla $OA = 7$ kawałki są inne ($7$ i $3$ oraz $10{,}5$ i $4{,}5$), ale oba stosunki znów są równe: $\frac{7}{3}$. Dopóki $k \parallel l$, ramiona dzielą się w tej samej proporcji.'
+    state: { oa: 7, pokaz: ramiona }
+  - title: Odcinki równoległe – tylko z całym ramieniem
+    text: '$AA'' : BB'' = 8 : 20 = \frac{2}{5}$ – tyle samo co $OA : OB$, a NIE $OA : AB = \frac{2}{3}$. Odcinek $AB$ nie jest bokiem żadnego z trójkątów, w których leżą $AA''$ i $BB''$.'
+    focus: proporcje
+    state: { oa: 4, pokaz: rownolegle }
+  - title: Skąd to wiadomo – trójkąty podobne
+    text: 'Trójkąty $OAA''$ i $OBB''$ mają wspólny kąt przy $O$ i równe kąty odpowiadające przy prostych równoległych – są podobne w skali $OA : OB = \frac{2}{5}$. Każdy bok małego trójkąta to $\frac{2}{5}$ boku dużego.'
+    focus: trojkaty
+    state: { oa: 4, pokaz: trojkaty }
+parts:
+  - id: ramiona
+    name: Ramiona kąta
+    text: 'Kawałki od wierzchołka $O$ (niebieskie) i dolne kawałki (fioletowe) z długościami.'
+  - id: rownolegle
+    name: Proste k i l
+    text: 'Proste równoległe i odcinki $AA''$, $BB''$ wycięte na nich przez ramiona.'
+  - id: trojkaty
+    name: Trójkąty OAA′ i OBB′
+    text: 'Widoczne po wybraniu „trójkąty podobne”. Mały trójkąt to pomniejszony duży.'
+  - id: proporcje
+    name: Stosunki
+    text: 'Stosunki liczone z długości na rysunku – równe świecą na zielono, pułapka na różowo.'
+```
+
 Przyjmijmy w układzie kątowym następujące długości odcinków:
 - na pierwszym ramieniu: $\lvert OA \rvert = 4$ oraz $\lvert AB \rvert = 6$, skąd długość całego ramienia $\lvert OB \rvert$ wynosi $10$;
 - na drugim ramieniu: $\lvert OA' \rvert = 6$ oraz $\lvert A'B' \rvert = 9$, skąd długość całego ramienia $\lvert OB' \rvert$ wynosi $15$;
@@ -172,6 +220,45 @@ steps:
 result: 'Niewiadoma wynosi $x = 4$, natomiast długość boku $\lvert BC \rvert$ jest równa $20$.'
 ```
 
+```scene
+model: matematyka/tales-ramiona-kata
+title: Układ klepsydry w trapezie
+caption: 'Przekątne trapezu przecinają się w punkcie $S$ między podstawami. Suwakiem zmienisz krótszą podstawę $CD$ – długość przekątnej $AC = 16$ zostaje ta sama.'
+height: 440
+params: { tryb: klepsydra, ab: 15, cd: 9, ac: 16, h: 8, katy: false, wynik: true }
+controls:
+  - { id: cd, label: 'Podstawa CD', type: slider, min: 3, max: 14, step: 1, value: 9 }
+steps:
+  - title: Gdzie S dzieli przekątną?
+    text: 'Podstawy $AB = 15$ i $CD = 9$ są równoległe, przekątna $AC$ ma długość $16$. Na jakie kawałki dzieli ją punkt $S$?'
+    focus: przekatne
+    state: { cd: 9, katy: false, wynik: false }
+  - title: Dwa trójkąty jak w klepsydrze
+    text: 'Przy $S$ są kąty wierzchołkowe (równe), a przy $C$ i $A$ – kąty naprzemianległe przy prostych równoległych (też równe). Trójkąty $CSD$ i $ASB$ są więc podobne.'
+    focus: trojkaty
+    state: { cd: 9, katy: true, wynik: false }
+  - title: Stosunek podstaw dzieli przekątną
+    text: 'Z podobieństwa $CS : AS = CD : AB = 9 : 15 = \frac{3}{5}$. Przekątną $16$ dzielimy na $3 + 5 = 8$ części po $2$: $CS = 6$, $AS = 10$.'
+    focus: proporcje
+    state: { cd: 9, katy: true, wynik: true }
+  - title: Twoja kolej
+    text: 'Zmień suwakiem podstawę $CD$. Im krótsza górna podstawa, tym bliżej niej leży punkt $S$ – stosunek $CS : AS$ zawsze równa się $CD : AB$.'
+    state: { cd: 5, katy: false, wynik: true }
+parts:
+  - id: podstawy
+    name: Podstawy AB ∥ CD
+    text: 'Dwie proste równoległe – po przeciwnych stronach punktu $S$.'
+  - id: przekatne
+    name: Przekątne
+    text: 'Przekątna $AC$ z kawałkami $AS$ i $CS$; przerywana – druga przekątna $BD$.'
+  - id: trojkaty
+    name: Trójkąty CSD i ASB
+    text: 'Trójkąty podobne – ich odpowiednie boki są w stosunku $CD : AB$.'
+  - id: proporcje
+    name: Stosunki
+    text: 'Proporcja z podobieństwa i długości kawałków przekątnej.'
+```
+
 ```derivation
 title: 'Przykład 2: Przekątne trapezu – układ klepsydry'
 intro: 'W trapezie $ABCD$ podstawy $AB$ i $CD$ są równoległe i mają długości $\lvert AB \rvert = 15\text{ cm}$ oraz $\lvert CD \rvert = 9\text{ cm}$. Przekątne $AC$ i $BD$ przecinają się w punkcie $S$, a cała przekątna $AC$ ma długość $16\text{ cm}$. Obliczymy długości odcinków $\lvert CS \rvert$ i $\lvert AS \rvert$.'
@@ -221,6 +308,47 @@ text: |
 
 Zwróć szczególną uwagę na to, **które odcinki** występują w założeniu twierdzenia odwrotnego: są to wyłącznie odcinki leżące na **ramionach kąta**! Dlaczego w twierdzeniu odwrotnym **nie wolno** korzystać z proporcji odcinków poprzecznych $\frac{\lvert AA' \rvert}{\lvert BB' \rvert}$?
 
+```scene
+model: matematyka/tales-ramiona-kata
+title: Twierdzenie odwrotne i jego pułapka
+caption: 'Trójkąt $OBB''$ ma boki $OB = 12$, $OB'' = 10$, $BB'' = 8$, a $A$ jest środkiem $OB$. Przeciągaj punkt $A''$ po ramieniu $OB''$: prosta $AA''$ świeci na zielono tylko wtedy, gdy jest równoległa do $BB''$.'
+height: 440
+params: { tryb: odwrotne, ob: 12, obp: 10, bbp: 8, oa: 6, oap: 5, kontr: false }
+controls:
+  - { id: oap, label: 'Długość OA′', type: slider, min: 0.5, max: 9.5, step: 0.5, value: 5 }
+  - { id: kontr, label: 'Cyrkiel z A (promień 4)', type: toggle, value: false }
+steps:
+  - title: Równe stosunki na ramionach
+    text: '$OA : OB = 6 : 12 = \frac{1}{2}$ i $OA'' : OB'' = 5 : 10 = \frac{1}{2}$. Stosunki na obu ramionach są równe – z twierdzenia odwrotnego $AA'' \parallel BB''$.'
+    focus: proporcje
+    state: { oap: 5, kontr: false }
+  - title: Inny punkt A′
+    text: 'Dla $OA'' = 4$ stosunek na drugim ramieniu to $\frac{2}{5}$, a nie $\frac{1}{2}$ – prosta $AA''$ odchyla się od kierunku $BB''$.'
+    focus: prosta-aa
+    state: { oap: 4, kontr: false }
+  - title: Pułapka – odcinek poprzeczny
+    text: 'Cyrkiel z $A$ o promieniu $4$ tnie ramię $OB''$ w dwóch punktach. Dla $OA'' = 4$ odcinek $AA''$ też ma długość $4$, więc $AA'' : BB'' = \frac{1}{2} = OA : OB$ – a mimo to proste nie są równoległe.'
+    focus: cyrkiel
+    state: { oap: 4, kontr: true }
+  - title: Tylko drugi punkt daje równoległość
+    text: 'Dla $OA'' = 5$ odcinek $AA''$ także ma długość $4$, ale teraz zgadzają się też stosunki na ramionach. Wniosek: twierdzenie odwrotne wymaga porównania odcinków na **obu ramionach**.'
+    focus: proporcje
+    state: { oap: 5, kontr: true }
+parts:
+  - id: ramiona
+    name: Ramiona kąta i odcinek BB′
+    text: 'Kawałki od wierzchołka $O$ (niebieskie) i dolne kawałki (fioletowe).'
+  - id: prosta-aa
+    name: Prosta AA′
+    text: 'Zielona, gdy jest równoległa do $BB''$; różowa, gdy nie jest.'
+  - id: cyrkiel
+    name: Okrąg o środku A
+    text: 'Promień $4 = \frac{1}{2} \cdot BB''$. Oba punkty przecięcia z ramieniem dają ten sam stosunek $AA'' : BB''$.'
+  - id: proporcje
+    name: Stosunki i wniosek
+    text: 'Porównanie stosunków na ramionach i odpowiedź, czy $AA'' \parallel BB''$.'
+```
+
 Sprawdźmy to na konkretnym kontrprzykładzie. Ustal trójkąt $\triangle OBB'$ o bokach $\lvert OB \rvert = 12$, $\lvert OB' \rvert = 10$ oraz podstawie $\lvert BB' \rvert = 8$ (spełniają one nierówność trójkąta, bo $8 + 10 > 12$). Z twierdzenia cosinusów dla kąta $\angle BOB'$ mamy $\cos\angle BOB' = \frac{12^2 + 10^2 - 8^2}{2 \cdot 12 \cdot 10} = \frac{180}{240} = \frac{3}{4}$. Na boku $OB$ wybierz środek $A$, czyli $\lvert OA \rvert = 6$, skąd iloraz $\frac{\lvert OA \rvert}{\lvert OB \rvert}$ wynosi $\frac{6}{12} = \frac{1}{2}$. Wyobraź sobie teraz, że wbijasz igłę cyrkla w punkt $A$ i zakreślasz okrąg o promieniu $4$ (tak aby stosunek $\frac{\lvert AA' \rvert}{\lvert BB' \rvert}$ wynosił $\frac{4}{8}$, czyli również $\frac{1}{2}$). Taki okrąg przecina ramię $OB'$ w **dwóch różnych punktach** leżących między $O$ i $B'$: w punkcie $A'_1$ ($\lvert OA'_1 \rvert = 5$, bo $6^2 + 5^2 - 2 \cdot 6 \cdot 5 \cdot \frac{3}{4} = 16 = 4^2$) oraz w punkcie $A'_2$ ($\lvert OA'_2 \rvert = 4$, bo $6^2 + 4^2 - 2 \cdot 6 \cdot 4 \cdot \frac{3}{4} = 16 = 4^2$). Tylko pierwszy z tych punktów ($A'_1$) tworzy prostą $AA'_1$ równoległą do $BB'$; dla drugiego punktu ($A'_2$) iloraz $\frac{\lvert OA'_2 \rvert}{\lvert OB' \rvert}$ wynosi $\frac{4}{10} = \frac{2}{5} \neq \frac{1}{2}$, więc prosta $AA'_2$ **nie jest równoległa** do $BB'$, mimo że oba stosunki $\frac{\lvert OA \rvert}{\lvert OB \rvert}$ i $\frac{\lvert AA'_2 \rvert}{\lvert BB' \rvert}$ są równe $\frac{1}{2}$!
 
 ```callout
@@ -231,6 +359,46 @@ text: |
 ```
 
 Zobaczmy, jak elegancko twierdzenie odwrotne pozwala udowodnić słynną własność odcinka łączącego środki dwóch boków trójkąta (tzw. linii środkowej trójkąta).
+
+```scene
+model: matematyka/tales-ramiona-kata
+title: Odcinek łączący środki dwóch boków
+caption: 'Przeciągaj wierzchołki $P$, $Q$, $R$. Kreski na bokach oznaczają równe połówki. Długości liczone z rysunku (zaokrąglone do części dziesiątych).'
+height: 440
+markers: false
+params: { tryb: srodki, figura: trojkat }
+controls:
+  - id: figura
+    label: Figura
+    type: choice
+    value: trojkat
+    options: [{ value: trojkat, label: trójkąt }, { value: czworokat, label: czworokąt }]
+steps:
+  - title: Środki dwóch boków
+    text: '$M$ jest środkiem $PQ$, $N$ – środkiem $PR$. Na obu ramionach kąta $P$ stosunek wynosi $\frac{1}{2}$, więc z twierdzenia odwrotnego $MN \parallel QR$.'
+    focus: odcinek-srodkow
+    state: { figura: trojkat }
+  - title: Połowa trzeciego boku
+    text: 'Skoro $MN \parallel QR$, trójkąt $PMN$ jest pomniejszonym trójkątem $PQR$ w skali $\frac{1}{2}$ – stąd $|MN| = \frac{1}{2}|QR|$.'
+    focus: proporcje
+    state: { figura: trojkat }
+  - title: Twoja kolej
+    text: 'Przeciągaj wierzchołki – trójkąt ostrokątny, rozwartokątny, bardzo wąski. Równoległość i stosunek $\frac{1}{2}$ zostają. Potem przełącz na czworokąt: co tworzą środki jego czterech boków?'
+    state: { figura: trojkat }
+parts:
+  - id: figura
+    name: Trójkąt PQR
+    text: 'Dowolny trójkąt – wierzchołki można przeciągać.'
+  - id: srodki
+    name: Środki M i N
+    text: 'Środki boków $PQ$ i $PR$.'
+  - id: odcinek-srodkow
+    name: Odcinek MN
+    text: 'Równoległy do $QR$ i dwa razy od niego krótszy.'
+  - id: proporcje
+    name: Pomiary
+    text: 'Długości $|MN|$ i $|QR|$ oraz ich stosunek.'
+```
 
 ```derivation
 title: 'Przykład 3 (dowód): Odcinek łączący środki dwóch boków trójkąta'

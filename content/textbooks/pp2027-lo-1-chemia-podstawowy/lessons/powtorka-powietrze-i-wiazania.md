@@ -334,7 +334,7 @@ questions:
       - text: '$\text{H}_2\text{O}$ i $\text{CO}_2$'
         correct: true
       - text: '$\text{H}_2\text{O}$ i $\text{CH}_4$'
-        feedback: 'W metanie ($\text{CH}_4$) różnica elektroujemności wynosi zaledwie $\Delta E = 0{,}3$ (wiązania praktycznie niespolaryzowane).'
+        feedback: 'W metanie ($\text{CH}_4$) różnica elektroujemności wynosi zaledwie $\Delta E = 2{,}5 - 2{,}2 = 0{,}3$ (wiązania praktycznie niespolaryzowane).'
       - text: '$\text{CO}_2$ i $\text{O}_2$'
         feedback: 'W $\text{O}_2$ oba atomy są identyczne, więc $\Delta E = 0$ (wiązanie niespolaryzowane).'
   - question: 'Który gaz z listy jest niepalny, nie podtrzymuje spalania i jest ok. 1,5 razy cięższy od powietrza?'

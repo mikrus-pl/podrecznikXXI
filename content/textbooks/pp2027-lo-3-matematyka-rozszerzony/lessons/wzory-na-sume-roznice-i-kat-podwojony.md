@@ -15,6 +15,50 @@ keywords: [sinus sumy, cosinus sumy, tangens sumy, różnica kątów, kąt podwo
 
 Załóżmy, że potrzebujesz dokładnej wartości liczby $\sin 75^\circ$ bez użycia kalkulatora. Znasz już wartości funkcji dla kątów $45^\circ$ oraz $30^\circ$, a ich suma daje dokładnie $75^\circ$. Pierwszy, bardzo kuszący pomysł brzmi: czy można rozbić $\sin(45^\circ + 30^\circ)$ na sumę $\sin 45^\circ + \sin 30^\circ$?
 
+```scene
+model: matematyka/wzory-sumy-katow
+title: Czy sinus sumy to suma sinusów?
+caption: 'Słupki po prawej mają tę samą skalę co okrąg: 1 to długość promienia. Przeciągnij punkty kątów α i β (od 0° do 90°).'
+height: 470
+params: { tryb: suma }
+controls:
+  - { id: alfa, label: Kąt α, type: slider, min: 0, max: 90, step: 5, value: 30, unit: '°' }
+  - { id: beta, label: Kąt β, type: slider, min: 0, max: 90, step: 5, value: 60, unit: '°' }
+steps:
+  - title: Dwa kąty i ich suma
+    text: 'Na okręgu jednostkowym sinus to wysokość punktu. Fioletowa wysokość to $\sin 30^\circ$, błękitna to $\sin 60^\circ$, a zielona to $\sin(30^\circ + 60^\circ)$.'
+    state: { alfa: 30, beta: 60 }
+  - title: Ustawiamy wysokości jedna na drugiej
+    text: 'Lewy słupek to $\sin 30^\circ + \sin 60^\circ \approx 0{,}5 + 0{,}866$. Wystaje ponad poziom $1$ – a żaden punkt okręgu nie leży wyżej niż $1$. Taka liczba nie może być sinusem.'
+    focus: slupki
+    state: { alfa: 30, beta: 60 }
+  - title: Kąt z pytania – 75°
+    text: 'Dla $45^\circ + 30^\circ$ suma sinusów to około $1{,}207$, a wysokość punktu kąta $75^\circ$ to około $0{,}966$. Znowu dwie różne liczby.'
+    state: { alfa: 45, beta: 30 }
+  - title: Twoja kolej
+    text: 'Poszukaj takich kątów, żeby oba słupki były równe. Uda się tylko wtedy, gdy jeden z kątów ma $0^\circ$ – czyli gdy niczego nie dodajemy.'
+    state: { alfa: 0, beta: 60 }
+parts:
+  - id: sinus-alfa
+    name: sin α
+    text: 'Wysokość punktu kąta $\alpha$.'
+  - id: sinus-beta
+    name: sin β
+    text: 'Wysokość punktu kąta $\beta$.'
+  - id: sinus-sumy
+    name: sin(α + β)
+    text: 'Wysokość punktu kąta $\alpha + \beta$ – zawsze najwyżej $1$.'
+  - id: slupki
+    name: Porównanie
+    text: 'Lewy słupek: obie wysokości jedna na drugiej. Prawy: wysokość punktu kąta $\alpha + \beta$.'
+  - id: poziom-1
+    name: Poziom 1
+    text: 'Najwyższy punkt okręgu jednostkowego. Sinus żadnego kąta go nie przekracza.'
+  - id: okrag
+    name: Okrąg jednostkowy
+    text: 'Punkt kąta $\alpha$ ma współrzędne $(\cos\alpha, \sin\alpha)$.'
+```
+
 Zanim zaufasz tej intuicji, sprawdź ją na jeszcze prostszym przykładzie liczbowym: weź $\alpha = 30^\circ$ oraz $\beta = 60^\circ$.
 - Lewa strona równości wynosi $\sin(30^\circ + 60^\circ) = \sin 90^\circ$, czyli dokładnie $1$.
 - Prawa strona równości wynosi $\sin 30^\circ + \sin 60^\circ = \frac{1}{2} + \frac{\sqrt{3}}{2}$, czyli w przybliżeniu $0{,}5 + 0{,}866 = 1{,}366$.
@@ -44,6 +88,62 @@ tabs:
 ## Skąd bierze się wzór na cosinus różnicy i cała rodzina wzorów na sumę i różnicę?
 
 Zamiast podawać gotowe wzory do zapamiętania, zobacz, skąd naprawdę pochodzi pierwszy, najważniejszy z nich: wzór na $\cos(\alpha - \beta)$.
+
+```scene
+model: matematyka/wzory-sumy-katow
+title: Cięciwa AB obrócona o kąt −β
+caption: 'Przeciągnij punkty A i B po okręgu, a suwakiem obróć cięciwę. Długość cięciwy liczona jest ze współrzędnych – przed obrotem i po nim.'
+height: 480
+params: { tryb: cieciwa }
+controls:
+  - { id: alfa, label: Kąt α (punkt A), type: slider, min: 0, max: 360, step: 5, value: 110, unit: '°' }
+  - { id: beta, label: Kąt β (punkt B), type: slider, min: 0, max: 360, step: 5, value: 40, unit: '°' }
+  - { id: obrot, label: Obrót o −β, type: slider, min: 0, max: 1, step: 0.05, value: 0 }
+steps:
+  - title: Dwa punkty na okręgu
+    text: 'Punkt $A$ odpowiada kątowi $\alpha$, punkt $B$ kątowi $\beta$: $A = (\cos\alpha, \sin\alpha)$, $B = (\cos\beta, \sin\beta)$. Fioletowy odcinek to cięciwa $AB$.'
+    state: { alfa: 110, beta: 40, obrot: 0 }
+  - title: Kąt między ramionami
+    text: 'Od ramienia $OB$ do ramienia $OA$ jest dokładnie $\alpha - \beta$ – tutaj $110^\circ - 40^\circ = 70^\circ$.'
+    focus: kat-roznicy
+    state: { alfa: 110, beta: 40, obrot: 0 }
+  - title: Obracamy o −β
+    text: 'Cały rysunek obraca się o kąt $\beta$ zgodnie z ruchem wskazówek zegara. Punkt $B$ ląduje w $B'' = (1, 0)$, a $A$ w punkcie $A''$ kąta $\alpha - \beta$.'
+    state: { alfa: 110, beta: 40, obrot: 1 }
+  - title: Ta sama długość, dwa rachunki
+    text: 'Obrót nie rozciąga odcinków, więc $|A''B''| = |AB|$. Ze współrzędnych $A$ i $B$ wychodzi $|AB|^2 = 2 - 2(\cos\alpha\cos\beta + \sin\alpha\sin\beta)$, a z $A''$ i $B'' = (1, 0)$: $|A''B''|^2 = 2 - 2\cos(\alpha - \beta)$.'
+    focus: obrocona
+    state: { alfa: 110, beta: 40, obrot: 1 }
+  - title: Wzór na cosinus różnicy
+    text: 'Skoro oba wyrażenia opisują tę samą liczbę, to $\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta$. W ramce obie strony policzone osobno dają ten sam wynik.'
+    focus: rachunek
+    state: { alfa: 110, beta: 40, obrot: 1 }
+  - title: Sprawdź na innych kątach
+    text: 'Dla $\alpha = 150^\circ$ i $\beta = 30^\circ$ różnica to $120^\circ$: $\cos 120^\circ = -\frac{1}{2}$. Przeciągnij punkty gdziekolwiek – równość w ramce nie przestaje działać, także gdy $\alpha < \beta$.'
+    state: { alfa: 150, beta: 30, obrot: 1 }
+parts:
+  - id: punkt-a
+    name: Punkt A
+    text: '$A = (\cos\alpha, \sin\alpha)$.'
+  - id: punkt-b
+    name: Punkt B
+    text: '$B = (\cos\beta, \sin\beta)$.'
+  - id: cieciwa
+    name: Cięciwa AB
+    text: 'Jej kwadrat długości liczymy ze wzoru na odległość punktów.'
+  - id: kat-roznicy
+    name: Kąt α − β
+    text: 'Kąt między ramionami $OB$ i $OA$. Obrót go nie zmienia.'
+  - id: obrocona
+    name: Cięciwa A′B′
+    text: 'Ta sama cięciwa po obrocie o $-\beta$: $B'' = (1, 0)$, $A'' = (\cos(\alpha - \beta), \sin(\alpha - \beta))$.'
+  - id: rachunek
+    name: Dwie strony wzoru
+    text: 'Lewa strona liczona z kąta $\alpha - \beta$, prawa z funkcji kątów $\alpha$ i $\beta$.'
+  - id: okrag
+    name: Okrąg jednostkowy
+    text: 'Promień $1$, więc $\cos^2 + \sin^2 = 1$ dla każdego z punktów – stąd dwójki w obu wzorach.'
+```
 
 Zaznaczmy na okręgu jednostkowym (o środku $O = (0, 0)$ i promieniu $1$) dwa punkty odpowiadające dowolnym kątom skierowanym $\alpha$ oraz $\beta$: punkt $A = (\cos\alpha, \sin\alpha)$ oraz punkt $B = (\cos\beta, \sin\beta)$. Kąt skierowany od ramienia $OB$ do ramienia $OA$ ma miarę równą dokładnie $\alpha - \beta$.
 

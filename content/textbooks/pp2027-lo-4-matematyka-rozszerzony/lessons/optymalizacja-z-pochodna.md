@@ -15,6 +15,61 @@ keywords: [optymalizacja, funkcja celu, zmienna decyzyjna, dziedzina modelu, eks
 
 Wyobraź sobie, że pracujesz w dziale projektowym firmy produkującej opakowania. Masz do dyspozycji kwadratowy arkusz sztywnej tektury o wymiarach $12\text{ dm} \times 12\text{ dm}$. Chcesz wyciąć z każdego z czterech narożników identyczny kwadrat o boku $x$, a następnie zagiąć cztery pozostałe paski w górę, tworząc otwarte pudełko (bez wieczka). Jaką długość boku $x$ należy wyciąć, aby pudełko miało **największą możliwą objętość**?
 
+```scene
+model: matematyka/optymalizacja-puszka-i-pole
+title: Pudełko z arkusza – płytka tacka czy wąski kubek?
+caption: 'Suwak x zmienia bok wyciętych narożników. Arkusz i złożone pudełko rysują się w skali, a punkt (x, V(x)) wędruje po wykresie objętości. Punkt na wykresie też można przeciągać.'
+height: 460
+params: { model: pudelko, bok: 12 }
+controls:
+  - { id: x, label: 'x – bok wyciętego kwadratu', type: slider, min: 0.1, max: 5.9, step: 0.1, value: 1, unit: dm }
+  - { id: pochodna, label: Pokaż wartość pochodnej, type: toggle, value: false }
+  - { id: optimum, label: Zaznacz największą objętość, type: toggle, value: false }
+steps:
+  - title: Płytka tacka
+    text: 'Wycinamy narożniki $1 \times 1$. Dno ma $10 \times 10$ dm, ale ścianki tylko $1$ dm: objętość $100\text{ dm}^3$.'
+    focus: bryla
+    state: { x: 1, pochodna: false, optimum: false }
+  - title: Wysokie ścianki, małe dno
+    text: 'Narożniki $4 \times 4$: ścianki wysokie, ale dno skurczyło się do $4 \times 4$. Objętość spadła do $64\text{ dm}^3$.'
+    focus: bryla
+    state: { x: 4, pochodna: false, optimum: false }
+  - title: Gdzieś pomiędzy
+    text: 'Dla $x = 2$: $2 \cdot 8^2 = 128\text{ dm}^3$. Punkt na wykresie jest wyżej niż dla $1$ i $4$. Ale czy to dokładnie szczyt, a nie na przykład $x = 1{,}9$?'
+    state: { x: 2, pochodna: false, optimum: false }
+  - title: Pochodna mówi, w którą stronę iść
+    text: 'Kawałek stycznej jest limonkowy, gdy objętość rośnie. Dla $x = 1{,}5$: $V''(1{,}5) = 27 > 0$ – opłaca się ciąć głębiej.'
+    state: { x: 1.5, pochodna: true, optimum: false }
+  - title: Za głęboko
+    text: 'Dla $x = 2{,}5$: $V''(2{,}5) = -21 < 0$. Objętość już maleje.'
+    state: { x: 2.5, pochodna: true, optimum: false }
+  - title: Zmiana znaku w jednym miejscu
+    text: 'Pochodna zmienia znak z plusa na minus dokładnie w $x = 2$, gdzie $V''(2) = 0$. W całej dziedzinie $(0, 6)$ funkcja najpierw rośnie, potem maleje – więc $128\text{ dm}^3$ to największa możliwa objętość.'
+    state: { x: 2, pochodna: true, optimum: true }
+parts:
+  - id: arkusz
+    name: Arkusz tektury
+    text: 'Kwadrat $12 \times 12$ dm. Niebieski środek to przyszłe dno, fioletowe paski – ścianki, puste narożniki są wycięte.'
+  - id: bryla
+    name: Złożone pudełko
+    text: 'Dno $(12 - 2x) \times (12 - 2x)$ i wysokość $x$, narysowane w skali.'
+  - id: wykres-celu
+    name: 'Wykres $V(x)$'
+    text: 'Funkcja celu: objętość w zależności od boku wyciętego kwadratu.'
+  - id: punkt-celu
+    name: 'Punkt $(x, V(x))$'
+    text: 'Bieżący projekt. Kolor kawałka stycznej to znak pochodnej.'
+  - id: dziedzina
+    name: 'Dziedzina modelu $(0, 6)$'
+    text: 'Oba wymiary muszą być dodatnie: $x > 0$ i $12 - 2x > 0$. Krańce nie należą do dziedziny.'
+  - id: optimum
+    name: Największa objętość
+    text: 'Punkt, w którym pochodna zmienia znak z plusa na minus.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Wymiary pudełka, objętość i – po włączeniu – wartość pochodnej.'
+```
+
 Zanim użyjemy pochodnej, sprawdźmy kilka konkretnych cięć liczbowo! Jeśli wycinamy po $x\text{ dm}$ z obu końców każdego boku arkusza, to dno pudełka jest kwadratem o boku $(12 - 2x)\text{ dm}$, a wysokość ścianek wynosi $x\text{ dm}$. Objętość pudełka wyraża się więc wzorem $V(x) = x(12 - 2x)^2$.
 
 | Długość cięcia $x$ | Bok dna $12 - 2x$ | Objętość pudełka $V(x)$ |
@@ -127,6 +182,61 @@ result: 'Pudełko ma największą objętość dla cięcia o boku $x = 2\text{ dm
 
 W wielu problemach technicznych objętość jest z góry narzucona, a naszym celem jest **minimalizacja zużycia materiału** (czyli pola powierzchni). Rozważ otwarty zbiornik na deszczówkę (bez pokrywy) w kształcie graniastosłupa prawidłowego czworokątnego o boku podstawy $a$ i wysokości $h$. Zbiornik musi pomieścić dokładnie $V = 32\text{ m}^3$ wody.
 
+```scene
+model: matematyka/optymalizacja-puszka-i-pole
+title: Zbiornik 32 m³ – szerokie dno czy wysokie ściany?
+caption: 'Suwak a zmienia bok kwadratowego dna; wysokość dopasowuje się tak, żeby objętość została równa 32 m³. Punkt na wykresie pokazuje pole blachy P(a).'
+height: 460
+params: { model: zbiornik, objetosc: 32 }
+controls:
+  - { id: x, label: 'a – bok dna', type: slider, min: 1.5, max: 8, step: 0.1, value: 8, unit: m }
+  - { id: pochodna, label: Pokaż wartość pochodnej, type: toggle, value: false }
+  - { id: optimum, label: Zaznacz najmniejsze pole, type: toggle, value: false }
+steps:
+  - title: Szerokie dno
+    text: 'Dno $8 \times 8$ m, wysokość tylko $0{,}5$ m. Samo dno to $64\text{ m}^2$ blachy, ściany $16\text{ m}^2$ – razem $80\text{ m}^2$.'
+    focus: bryla
+    state: { x: 8, pochodna: false, optimum: false }
+  - title: Wąski i wysoki
+    text: 'Zbiornik $2 \times 2$ m musi mieć $8$ m wysokości. Dno to tylko $4\text{ m}^2$, za to ściany aż $64\text{ m}^2$ – razem $68\text{ m}^2$.'
+    focus: bryla
+    state: { x: 2, pochodna: false, optimum: false }
+  - title: Zwężać czy poszerzać?
+    text: 'Dla $a = 5$ pochodna jest dodatnia ($P''(5) = 4{,}88$): większe dno to więcej blachy, więc opłaca się zwężać.'
+    state: { x: 5, pochodna: true, optimum: false }
+  - title: Z drugiej strony
+    text: 'Dla $a = 3$ pochodna jest ujemna: tutaj opłaca się poszerzać.'
+    state: { x: 3, pochodna: true, optimum: false }
+  - title: Minimum
+    text: 'Dla $a = 4$ styczna jest pozioma: $P''(4) = 8 - 8 = 0$. Na lewo funkcja maleje, na prawo rośnie – najmniejsze pole to $48\text{ m}^2$ przy wymiarach $4 \times 4 \times 2$ m.'
+    state: { x: 4, pochodna: true, optimum: true }
+  - title: Taras ogranicza dziedzinę
+    text: 'Niech bok dna musi spełniać $a \in \langle 2, 3 \rangle$. Punkt $a = 4$ wypadł z dziedziny. Gdzie teraz szukać najmniejszego pola?'
+    state: { x: 4, pochodna: true, optimum: false, amin: 2, amax: 3 }
+  - title: Najlepiej na krańcu
+    text: 'W całym przedziale pochodna jest ujemna, więc pole maleje od $P(2) = 68$ do $P(3) \approx 51{,}67$. Najlepszy dopuszczalny projekt leży na krańcu $a = 3$, chociaż pochodna nie jest tam zerem.'
+    state: { x: 3, pochodna: true, optimum: false, amin: 2, amax: 3, kandydaci: true }
+parts:
+  - id: bryla
+    name: Zbiornik
+    text: 'Niebieskie dno $a \times a$ i cztery fioletowe ściany $a \times h$, gdzie $h = \frac{32}{a^2}$. Bez pokrywy.'
+  - id: wykres-celu
+    name: 'Wykres $P(a)$'
+    text: 'Pole blachy: $a^2$ na dno i $\frac{128}{a}$ na ściany.'
+  - id: punkt-celu
+    name: 'Punkt $(a, P(a))$'
+    text: 'Bieżący projekt z kawałkiem stycznej.'
+  - id: dziedzina
+    name: Dziedzina modelu
+    text: 'Bez dodatkowych ograniczeń $a > 0$. Ograniczenie z tarasu zawęża ją do przedziału domkniętego.'
+  - id: optimum
+    name: Najmniejsze pole
+    text: 'Punkt stacjonarny, w którym pochodna zmienia znak z minusa na plus.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Wymiary, pole dna, pole ścian i ich suma.'
+```
+
 Zauważmy najpierw fizyczny sens kompromisu na dwóch skrajnych projektach:
 - Gdy zrobimy bardzo szerokie dno ($a = 8\text{ m}$), wysokość wyniesie zaledwie $h = \frac{32}{64} = 0{,}5\text{ m}$, ale samo dno pochłonie $64\text{ m}^2$ blachy, a cztery ściany boczne kolejne $16\text{ m}^2$ – łącznie $80\text{ m}^2$.
 - Gdy zrobimy wąski komin ($a = 1\text{ m}$), wysokość wzrośnie aż do $h = 32\text{ m}$, więc cztery ściany boczne pochłoną aż $128\text{ m}^2$ blachy – łącznie z dnem aż $129\text{ m}^2$!
@@ -209,6 +319,51 @@ tabs:
     linkLabel: Wróć do własności funkcji kwadratowej
   - label: Jak to się łączy z oceną modelu?
     text: 'W praktyce często spotykasz ograniczenia technologiczne (np. maksymalna lub minimalna szerokość elementu). Taki warunek zamienia dziedzinę otwartą na domkniętą i zmusza do weryfikacji obu krańców.'
+```
+
+```scene
+model: matematyka/optymalizacja-puszka-i-pole
+title: Prostokąt pod parabolą – kandydaci na przedziale domkniętym
+caption: 'Połowa szerokości prostokąta to x z przedziału od 1 do 3. Po lewej prostokąt pod parabolą, po prawej (albo niżej) wykres jego pola P(x).'
+height: 460
+params: { model: prostokat, amin: 1, amax: 3, pochodna: true }
+controls:
+  - { id: x, label: 'x – połowa szerokości prostokąta', type: slider, min: 1, max: 3, step: 0.05, value: 1 }
+  - { id: kandydaci, label: Pokaż kandydatów, type: toggle, value: false }
+steps:
+  - title: Lewy kraniec
+    text: 'Dla $x = 1$ prostokąt ma wymiary $2 \times 11$ i pole $22$. Wąski i wysoki.'
+    focus: bryla
+    state: { x: 1, kandydaci: false }
+  - title: Prawy kraniec
+    text: 'Dla $x = 3$ prostokąt ma wymiary $6 \times 3$ i pole $18$. Szeroki, ale niski.'
+    focus: bryla
+    state: { x: 3, kandydaci: false }
+  - title: Punkt stacjonarny
+    text: 'Pochodna $P''(x) = 24 - 6x^2$ zeruje się dla $x = 2$: prostokąt $4 \times 8$, pole $32$.'
+    state: { x: 2, kandydaci: false }
+  - title: Trzech kandydatów
+    text: 'Na przedziale domkniętym porównujemy wartości na obu krańcach i w punkcie stacjonarnym. Największe pole to $32$ (w środku), najmniejsze $18$ – na krańcu $x = 3$, gdzie pochodna wcale nie jest zerem.'
+    state: { x: 2, kandydaci: true }
+parts:
+  - id: bryla
+    name: Prostokąt pod parabolą
+    text: 'Podstawa na osi $Ox$, górne wierzchołki na paraboli $y = 12 - x^2$. Szerokość $2x$, wysokość $12 - x^2$.'
+  - id: wykres-celu
+    name: 'Wykres pola $P(x)$'
+    text: 'Funkcja celu $P(x) = 24x - 2x^3$.'
+  - id: punkt-celu
+    name: 'Punkt $(x, P(x))$'
+    text: 'Bieżący prostokąt na wykresie pola.'
+  - id: dziedzina
+    name: 'Przedział $\langle 1, 3 \rangle$'
+    text: 'Dziedzina modelu – domknięta, więc krańce też są kandydatami.'
+  - id: optimum
+    name: Kandydaci
+    text: 'Wartości pola na krańcach i w punkcie stacjonarnym.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Wymiary prostokąta, pole i wartość pochodnej.'
 ```
 
 Zobaczmy, jak w jednym zadaniu maksimum wypada w punkcie stacjonarnym wewnątrz przedziału, natomiast minimum pojawia się na jego krańcu!

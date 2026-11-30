@@ -13,6 +13,52 @@ keywords: [równania trygonometryczne, serie rozwiązań, okresowość funkcji t
 
 ## Dlaczego równanie trygonometryczne ma nieskończenie wiele rozwiązań?
 
+```scene
+model: matematyka/okrag-jednostkowy-i-sinusoida
+title: 'sin x = ½: dwa punkty na okręgu, nieskończenie wiele na wykresie'
+caption: 'Okrąg jednostkowy z prostą y = ½ i wykres sinusa w przedziale od −2π do 4π (pod okręgiem, a na szerokim ekranie obok). Suwak k przesuwa wyróżnione rozwiązania o pełne obroty.'
+height: 520
+params: { tryb: rownanie, funkcja: sin, c: 0.5 }
+controls:
+  - { id: k, label: Liczba k, type: slider, min: -1, max: 1, step: 1, value: 0 }
+steps:
+  - title: Połowa wysokości – pierwszy raz
+    text: 'Wysokość wagonika to $\sin x$. Prosta $y = \frac{1}{2}$ zbiera wszystkie punkty na tej wysokości. Podczas wznoszenia wagonik mija ją dla $x = \frac{\pi}{6}$.'
+    state: { pokaz: 1, k: 0 }
+  - title: Drugi raz – przy opadaniu
+    text: 'Prosta pozioma przecina okrąg w dwóch punktach symetrycznych względem osi $OY$. Drugi kąt to $\pi - \frac{\pi}{6} = \frac{5\pi}{6}$.'
+    focus: seria-2
+    state: { pokaz: 2, k: 0 }
+  - title: Koło kręci się dalej
+    text: 'Na wykresie widać kolejne obroty: ta sama prosta przecina falę co $2\pi$ w dwóch miejscach. Zielone punkty to pierwsza seria, różowe – druga.'
+    state: { pokaz: 3, k: 0 }
+  - title: Następny obrót
+    text: 'Dla $k = 1$ dostajemy $\frac{\pi}{6} + 2\pi = \frac{13\pi}{6}$ oraz $\frac{5\pi}{6} + 2\pi = \frac{17\pi}{6}$. Na okręgu to wciąż te same dwa punkty.'
+    state: { pokaz: 3, k: 1 }
+  - title: Obrót wstecz
+    text: 'Dla $k = -1$: $\frac{\pi}{6} - 2\pi = -\frac{11\pi}{6}$ oraz $\frac{5\pi}{6} - 2\pi = -\frac{7\pi}{6}$. Litera $k$ przebiega wszystkie liczby całkowite, dlatego rozwiązań jest nieskończenie wiele – ale serie są tylko dwie.'
+    state: { pokaz: 3, k: -1 }
+parts:
+  - id: prosta
+    name: Prosta y = ½
+    text: 'Punkty o drugiej współrzędnej $\frac{1}{2}$. Przecięcia z okręgiem to kąty, których sinus wynosi $\frac{1}{2}$.'
+  - id: seria-1
+    name: 'Seria x = π/6 + 2kπ'
+    text: 'Punkt w I ćwiartce i wszystkie jego pełne obroty.'
+  - id: seria-2
+    name: 'Seria x = 5π/6 + 2kπ'
+    text: 'Punkt w II ćwiartce – odbicie pierwszego w osi $OY$. To tę serię najłatwiej zgubić.'
+  - id: okres
+    name: Dopisek + 2kπ
+    text: 'Pełny obrót nie zmienia punktu na okręgu, więc nie zmienia wartości sinusa.'
+  - id: wykres
+    name: Wykres sinusa
+    text: 'Każde przecięcie fali z prostą $y = \frac{1}{2}$ to jedno rozwiązanie.'
+  - id: okrag
+    name: Okrąg jednostkowy
+    text: 'W jednym obrocie każdą wysokość z przedziału $(-1, 1)$ punkt osiąga dokładnie dwa razy.'
+```
+
 Wyobraź sobie wagonik diabelskiego młyna, który kręci się ruchem jednostajnym wokół osi położonej na wysokości $0$. Wyobraź sobie także, że promień koła tego młyna wynosi $1$, a pozycję wagonika mierzymy kątem obrotu $x$ w radianach od poziomu osi w prawo. Wówczas położenie pionowe wagonika względem poziomu osi (dodatnie powyżej osi, ujemne poniżej osi) jest równe dokładnie $\sin x$.
 
 Zadaj sobie proste pytanie: **dla jakich kątów obrotu $x$ wagonik znajduje się na połowie maksymalnej wysokości nad osią**, czyli spełnia równanie $\sin x = \frac{1}{2}$?
@@ -56,6 +102,60 @@ Każde z trzech równań elementarnych – $\sin x = a$, $\cos x = a$ oraz $\ope
 Sprawdź najpierw **zbiór wartości** każdej funkcji:
 - Funkcje $\sin x$ i $\cos x$ przyjmują wyłącznie wartości z przedziału domkniętego $[-1;\, 1]$. Dlatego równanie $\sin x = \frac{3}{2}$ oraz równanie $\cos x = -1{,}2$ są **sprzeczne** – nie mają żadnych rozwiązań rzeczywistych.
 - Funkcja $\operatorname{tg} x$ przyjmuje **każdą** wartość rzeczywistą ($a \in \mathbb{R}$), ale ma ograniczoną dziedzinę: tangens nie istnieje dla kątów, dla których $\cos x = 0$, czyli dla $x = \frac{\pi}{2} + k\pi$ ($k \in \mathbb{Z}$).
+
+```scene
+model: matematyka/okrag-jednostkowy-i-sinusoida
+title: Równania elementarne sin x = a i cos x = a
+caption: 'Sinus to współrzędna y (prosta pozioma), cosinus to współrzędna x (prosta pionowa). Suwak a ma krok 0,05, więc poza krokami przewodnika kąty są podane w przybliżeniu.'
+height: 520
+params: { tryb: rownanie }
+controls:
+  - id: funkcja
+    label: Funkcja
+    type: choice
+    value: sin
+    options: [{ value: sin, label: sin x = a }, { value: cos, label: cos x = a }]
+  - { id: c, label: Liczba a, type: slider, min: -1.5, max: 1.5, step: 0.05, value: -0.7071 }
+  - { id: k, label: Liczba k, type: slider, min: -1, max: 1, step: 1, value: 0 }
+steps:
+  - title: Sinus – prosta pozioma
+    text: 'Równanie $\sin x = -\frac{\sqrt{2}}{2}$: prosta $y = a$ przecina okrąg w dwóch punktach symetrycznych względem osi $OY$. Pierwszy kąt to $x_0 = -\frac{\pi}{4}$, drugi to $\pi - x_0 = \frac{5\pi}{4}$.'
+    state: { funkcja: sin, c: -0.7071, pokaz: 3, k: 0 }
+  - title: Ten sam punkt, inny zapis
+    text: 'Dla $k = 1$ pierwsza seria daje $-\frac{\pi}{4} + 2\pi = \frac{7\pi}{4}$. Zapisy $-\frac{\pi}{4} + 2k\pi$ i $\frac{7\pi}{4} + 2k\pi$ opisują ten sam zbiór – na okręgu to jeden punkt w IV ćwiartce.'
+    state: { funkcja: sin, c: -0.7071, pokaz: 3, k: 1 }
+  - title: Cosinus – prosta pionowa
+    text: 'Równanie $\cos x = \frac{\sqrt{2}}{2}$: prosta $x = a$ przecina okrąg w punktach symetrycznych względem osi $OX$. Jeśli jeden kąt to $x_0 = \frac{\pi}{4}$, drugi to $-x_0$.'
+    state: { funkcja: cos, c: 0.7071, pokaz: 3, k: 0 }
+  - title: Liczba spoza przedziału
+    text: 'Równanie $\sin x = \frac{3}{2}$: prosta leży ponad okręgiem i nie ma z nim punktów wspólnych. Zbiór wartości sinusa to $[-1, 1]$, więc równanie jest sprzeczne.'
+    state: { funkcja: sin, c: 1.5, pokaz: 3, k: 0 }
+  - title: Prosta styczna – jedna seria
+    text: 'Dla $\sin x = 1$ oba punkty zlewają się w jeden, na samej górze okręgu. Zostaje jedna seria: $x = \frac{\pi}{2} + 2k\pi$.'
+    state: { funkcja: sin, c: 1, pokaz: 3, k: 0 }
+  - title: Dwie serie w jednym zapisie
+    text: 'Dla $\sin x = 0$ punkty przecięcia to $0$ i $\pi$ – leżą naprzeciwko siebie, więc obie serie $2k\pi$ oraz $\pi + 2k\pi$ można zapisać razem jako $x = k\pi$.'
+    state: { funkcja: sin, c: 0, pokaz: 3, k: 0 }
+parts:
+  - id: prosta
+    name: Prosta
+    text: 'Dla sinusa pozioma $y = a$, dla cosinusa pionowa $x = a$. Na wykresie zawsze pozioma $y = a$.'
+  - id: seria-1
+    name: Pierwsza seria
+    text: 'Kąt $x_0$ i jego pełne obroty: $x_0 + 2k\pi$.'
+  - id: seria-2
+    name: Druga seria
+    text: 'Dla sinusa $\pi - x_0 + 2k\pi$ (odbicie w osi $OY$), dla cosinusa $-x_0 + 2k\pi$ (odbicie w osi $OX$).'
+  - id: okres
+    name: Okres 2π
+    text: 'Odstęp między sąsiednimi rozwiązaniami tej samej serii.'
+  - id: wykres
+    name: Wykres
+    text: 'Przecięcia fali z prostą $y = a$ – ile ich jest w wybranym przedziale, tyle rozwiązań.'
+  - id: okrag
+    name: Okrąg jednostkowy
+    text: 'Dwa punkty przecięcia to dwie serie; punkt styczności – jedna; prosta poza okręgiem – brak rozwiązań.'
+```
 
 Teraz spójrz, ile serii rozwiązań powstaje w jednym okresie głównym dla każdej funkcji:
 

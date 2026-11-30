@@ -78,7 +78,58 @@ text: |
   2. **Wyznaczenie wartości $t$ to dopiero połowa rozwiązania.** Odpowiedzią do zadania są zawsze wartości pierwotnej niewiadomej $x$, a nie zmiennej pomocniczej $t$.
 ```
 
-Prześledźmy dwa przykłady, w których jedno z rozwiązań równania pomocniczego $t$ trzeba świadomie odrzucić.
+Prześledźmy dwa przykłady, w których jedno z rozwiązań równania pomocniczego $t$ trzeba świadomie odrzucić. Najpierw zobacz, skąd się bierze to odrzucanie.
+
+```scene
+model: matematyka/uklad-paraboli-i-prostej
+title: Powrót od t do x – ile razy prosta trafia w wykres?
+caption: 'Oś pozioma to $x$, pionowa to $t$ – wartość bloku. Poziome proste to pierwiastki równania pomocniczego: każda trafia w wykres bloku tyle razy, ile rozwiązań ma równanie „blok $= t$”. Różowy pas to wartości $t$, których blok nigdy nie przyjmuje.'
+height: 460
+params: { tryb: podstawienie, blok: x2, ta: 1, tb: -5, tc: 4, etap: 2, sonda: true, t: 4 }
+controls:
+  - { id: etap, label: 'Etap: równanie → proste t → rozwiązania x', type: slider, min: 0, max: 2, step: 1, value: 0 }
+  - { id: t, label: Prosta próbna t, type: slider, min: -4, max: 12, step: 0.5, value: 4 }
+steps:
+  - title: Blok x² jako wykres
+    text: 'Równanie $x^4 - 5x^2 + 4 = 0$, podstawienie $t = x^2$. Na osi pionowej odkładamy $t$, więc wykres $t = x^2$ to zwykła parabola. Leży w całości nad osią $x$ (albo na niej) – kwadrat nigdy nie jest ujemny.'
+    focus: wykres-t
+    state: { blok: x2, ta: 1, tb: -5, tc: 4, etap: 0, sonda: false }
+  - title: Ile x daje jedno t?
+    text: 'Prosta próbna $t = 4$ trafia w parabolę dwa razy: w $x = -2$ i w $x = 2$. Przeciągnij ją za kółko: nad osią zawsze dwa punkty, na osi jeden, w różowym pasie – żadnego.'
+    focus: sonda
+    state: { blok: x2, ta: 1, tb: -5, tc: 4, etap: 0, sonda: true, t: 4 }
+  - title: Dwa t, cztery x
+    text: '$t^2 - 5t + 4 = 0$ daje $t_1 = 1$ i $t_2 = 4$. Obie proste leżą nad osią i każda trafia w parabolę dwa razy, więc $x \in \{-2, -1, 1, 2\}$.'
+    focus: rozwiazania-x
+    state: { blok: x2, ta: 1, tb: -5, tc: 4, etap: 2, sonda: false }
+  - title: 'Przykład 1: t₁ = −2 leży w różowym pasie'
+    text: 'Dla $x^4 - 7x^2 - 18 = 0$ wychodzi $t_1 = -2$ i $t_2 = 9$. Prosta $t = -2$ biegnie przez pas, do którego parabola nie sięga – nie trafia w nic, dlatego ją odrzucamy. Zostaje $x^2 = 9$, czyli $x = -3$ lub $x = 3$.'
+    focus: proste-t
+    state: { blok: x2, ta: 1, tb: -7, tc: -18, etap: 2, sonda: false }
+  - title: 'Przykład 2: blok √x'
+    text: 'Dla $x - 2\sqrt{x} - 15 = 0$ blokiem jest $t = \sqrt{x}$ – wykres zaczyna się w $(0, 0)$ i też nie schodzi pod oś. Prosta $t = -3$ nie trafia w nic, a $t = 5$ trafia raz, w $x = 25$.'
+    focus: proste-t
+    state: { blok: pierwiastek, ta: 1, tb: -2, tc: -15, etap: 2, sonda: false }
+parts:
+  - id: wykres-t
+    name: Wykres bloku
+    text: 'Wszystkie wartości, jakie może przyjąć blok ($x^2$ albo $\sqrt{x}$).'
+  - id: zakazane
+    name: Różowy pas
+    text: 'Wartości $t$, których blok nie przyjmuje dla żadnego $x$. Stąd warunek $t \ge 0$.'
+  - id: proste-t
+    name: Proste t = t₁ i t = t₂
+    text: 'Pierwiastki równania pomocniczego. Zielona trafia w wykres, różowa przerywana – nie.'
+  - id: rozwiazania-x
+    name: Rozwiązania x
+    text: 'Punkty wspólne prostych z wykresem rzutowane na oś $x$.'
+  - id: sonda
+    name: Prosta próbna
+    text: 'Dowolne $t$ i liczba odpowiadających mu $x$.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Podstawienie z warunkiem, równanie pomocnicze, wartości $t$ i powrót do $x$.'
+```
 
 ```derivation
 title: 'Przykład 1: Równanie dwukwadratowe z ujemnym pierwiastkiem pomocniczym'
@@ -146,6 +197,53 @@ $$
 $$
 
 Gdyby spróbować najpierw podnieść nawias $(x^2 - 3x)^2$ do kwadratu, powstałoby równanie czwartego stopnia $x^4 - 6x^3 + 7x^2 + 6x - 8 = 0$ z wyrazami trzeciego i pierwszego stopnia, którego nie da się rozwiązać podstawieniem $t = x^2$. Zamiast rozbijać gotową strukturę, oznaczamy cały powtarzający się nawias jedną literą $t = x^2 - 3x$.
+
+```scene
+model: matematyka/uklad-paraboli-i-prostej
+title: Blok x² − 3x schodzi pod oś
+caption: 'Wykres $t = x^2 - 3x$ i prosta próbna $t$ (suwak albo kółko na lewym końcu). Różowy pas zaczyna się dopiero poniżej najniższego punktu paraboli.'
+height: 460
+params: { tryb: podstawienie, blok: 'x2-3x', ta: 1, tb: -2, tc: -8, etap: 2, sonda: true, t: -2 }
+controls:
+  - { id: t, label: Prosta próbna t, type: slider, min: -4, max: 8, step: 0.25, value: -2 }
+  - { id: etap, label: 'Etap: równanie → proste t → rozwiązania x', type: slider, min: 0, max: 2, step: 1, value: 0 }
+steps:
+  - title: Ten blok bywa ujemny
+    text: 'Parabola $t = x^2 - 3x$ ma wierzchołek w $x = \frac{3}{2}$, na wysokości $-\frac{9}{4}$. Między $0$ a $3$ leży pod osią $x$ – tu warunek $t \ge 0$ byłby błędem.'
+    focus: wykres-t
+    state: { t: -2, etap: 0, sonda: false }
+  - title: 't = −2 trafia dwa razy'
+    text: 'Prosta $t = -2$ przecina parabolę w $x = 1$ i $x = 2$: rzeczywiście $1 - 3 = -2$ oraz $4 - 6 = -2$.'
+    focus: sonda
+    state: { t: -2, etap: 0, sonda: true }
+  - title: 'Najniżej: t = −9/4'
+    text: 'Opuść prostą do $t = -\frac{9}{4}$ – dotyka wierzchołka, jest jedno $x = \frac{3}{2}$. Niżej prosta już nic nie trafia: to jest prawdziwa granica dla $t$.'
+    focus: zakazane
+    state: { t: -2.25, etap: 0, sonda: true }
+  - title: Obie wartości t są dobre
+    text: '$t^2 - 2t - 8 = 0$ daje $t_1 = -2$ i $t_2 = 4$. Obie proste trafiają w parabolę po dwa razy: $x \in \{-1, 1, 2, 4\}$.'
+    focus: rozwiazania-x
+    state: { t: -2, etap: 2, sonda: false }
+parts:
+  - id: wykres-t
+    name: Wykres t = x² − 3x
+    text: 'Parabola z wierzchołkiem $\left(\frac{3}{2}, -\frac{9}{4}\right)$.'
+  - id: zakazane
+    name: Różowy pas
+    text: 'Wartości $t < -\frac{9}{4}$, których blok nie przyjmuje.'
+  - id: sonda
+    name: Prosta próbna
+    text: 'Dla każdego $t$ widać, ile $x$ spełnia równanie $x^2 - 3x = t$.'
+  - id: proste-t
+    name: Proste t = t₁ i t = t₂
+    text: 'Pierwiastki równania $t^2 - 2t - 8 = 0$.'
+  - id: rozwiazania-x
+    name: Rozwiązania x
+    text: 'Cztery punkty wspólne rzutowane na oś $x$.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Podstawienie, równanie pomocnicze i powrót do $x$.'
+```
 
 ```callout
 kind: uwaga
@@ -220,6 +318,52 @@ Jak wybrać najlepszą drogę w układzie równań prowadzącym do równania kwa
 - **Zasada parowania wyników:** dla każdego otrzymanego $x_1$ i $x_2$ osobno oblicz przypisaną mu wartość $y_1$ i $y_2$ ze wzoru z pierwszego kroku.
 
 Zobaczmy pełne rozwiązanie układu opisującego przecięcie prostej z okręgiem o promieniu $5$.
+
+```scene
+model: matematyka/uklad-paraboli-i-prostej
+title: Ile par (x, y)? Policz punkty wspólne
+caption: 'Przesuwaj prostą suwakiem albo za kółko na jej końcu – zostaje równoległa. Pod rysunkiem równanie po podstawieniu $y$ z prostej; znak jego $\Delta$ mówi, ile jest punktów wspólnych.'
+height: 460
+params: { tryb: uklad, krzywa: okrag, r: 5, ma: 1, n: 1, xmin: -6.5, xmax: 6.5, ymin: -6.5, ymax: 6.5 }
+controls:
+  - { id: n, label: Przesunięcie prostej n, type: slider, min: -10, max: 12, step: 0.5, value: 1 }
+steps:
+  - title: 'Okrąg i prosta y = x + 1'
+    text: 'Prosta przecina okrąg $x^2 + y^2 = 25$ w dwóch punktach: $(-4, -3)$ i $(3, 4)$. To są dwie pary rozwiązań układu.'
+    focus: punkty
+    state: { krzywa: okrag, r: 5, ma: 1, n: 1, xmin: -6.5, xmax: 6.5, ymin: -6.5, ymax: 6.5 }
+  - title: Rachunek kryje się w rysunku
+    text: 'Po podstawieniu $y = x + 1$ wychodzi $2x^2 + 2x - 24 = 0$, czyli po skróceniu $x^2 + x - 12 = 0$. $\Delta = 49 > 0$ – dwa pierwiastki $x$, dwa punkty.'
+    focus: rachunek
+    state: { krzywa: okrag, r: 5, ma: 1, n: 1, xmin: -6.5, xmax: 6.5, ymin: -6.5, ymax: 6.5 }
+  - title: Prosta wyżej – punkty się zbliżają
+    text: 'Dla $y = x + 7$: $x^2 + 7x + 12 = 0$, $\Delta = 1$. Punkty $(-4, 3)$ i $(-3, 4)$ leżą już blisko siebie.'
+    state: { krzywa: okrag, r: 5, ma: 1, n: 7, xmin: -6.5, xmax: 6.5, ymin: -6.5, ymax: 6.5 }
+  - title: Styczna – jeden punkt
+    text: 'Dla $n = 5\sqrt{2} \approx 7{,}07$ oba punkty zlewają się w jeden: $\Delta = 0$, prosta jest styczna do okręgu. Układ ma jedną parę.'
+    focus: punkty
+    state: { krzywa: okrag, r: 5, ma: 1, n: 7.0710678118654755, xmin: -6.5, xmax: 6.5, ymin: -6.5, ymax: 6.5 }
+  - title: Prosta mija okrąg
+    text: 'Dla $y = x + 8$ wychodzi $\Delta < 0$ – równanie po podstawieniu nie ma pierwiastków, a układ nie ma rozwiązań.'
+    state: { krzywa: okrag, r: 5, ma: 1, n: 8, xmin: -6.5, xmax: 6.5, ymin: -6.5, ymax: 6.5 }
+  - title: Ogród ze wstępu
+    text: 'Układ $x + y = 11$, $xy = 28$ to prosta $y = -x + 11$ i hiperbola $xy = 28$. Po podstawieniu: $x^2 - 11x + 28 = 0$, czyli punkty $(4, 7)$ i $(7, 4)$ – ogród ma boki $4$ m i $7$ m.'
+    focus: punkty
+    state: { krzywa: hiperbola, k: 28, ma: -1, n: 11, xmin: -1, xmax: 13, ymin: -1, ymax: 13 }
+parts:
+  - id: krzywa
+    name: Krzywa z równania drugiego stopnia
+    text: 'Okrąg $x^2 + y^2 = 25$ albo hiperbola $xy = 28$ – wszystkie punkty spełniające to równanie.'
+  - id: prosta
+    name: Prosta z równania liniowego
+    text: 'Przesuwana równolegle: zmienia się tylko wyraz wolny $n$.'
+  - id: punkty
+    name: Punkty wspólne
+    text: 'Każdy punkt wspólny to jedna uporządkowana para $(x, y)$ spełniająca oba równania.'
+  - id: rachunek
+    name: Równanie po podstawieniu
+    text: 'Równanie kwadratowe z jedną niewiadomą $x$. Liczba jego pierwiastków to liczba par.'
+```
 
 ```derivation
 title: 'Przykład 4: Układ równania liniowego i równania drugiego stopnia'

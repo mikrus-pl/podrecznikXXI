@@ -51,10 +51,90 @@ Przy większych dzielnikach złożonych (takich jak $6 = 2 \cdot 3$ albo $12 = 3
 - **Etap 2:** wykazujemy podzielność tego samego wyrażenia przez $4$ (wystarczą dwie klasy reszt modulo $2$),
 - **Etap 3:** łączymy oba etapy dzięki temu, że liczby $3$ i $4$ są **względnie pierwsze** ($\operatorname{NWD}(3, 4) = 1$).
 
+Zobacz ten warunek na skokach po osi liczbowej: liczba podzielna przez $a$ i przez $b$ to miejsce, w którym lądują obie żabki.
+
+```scene
+model: matematyka/prostokaty-dzielnikow
+title: 'Przypomnij sobie w obrazie: wspólne wielokrotności'
+caption: 'Jedna żabka skacze co $a$, druga co $b$, obie od zera. Wspólne lądowania to liczby podzielne jednocześnie przez $a$ i przez $b$.'
+height: 420
+params: { widok: skoki, a: 3, b: 4, zakres: 36 }
+controls:
+  - { id: a, label: Skok pierwszej żabki, type: slider, min: 1, max: 12, step: 1, value: 3 }
+  - { id: b, label: Skok drugiej żabki, type: slider, min: 0, max: 12, step: 1, value: 4 }
+steps:
+  - title: Podzielne przez 3
+    text: 'Pierwsza żabka ląduje na wielokrotnościach $3$: $3, 6, 9, \dots$ – to klasy reszt $0$ modulo $3$.'
+    focus: skoki-a
+    state: { a: 3, b: 0, zakres: 36 }
+  - title: Przez 3 i przez 4
+    text: 'Druga skacze co $4$. Wspólne lądowania: $12, 24, 36$ – każde jest wielokrotnością $12 = 3 \cdot 4$.'
+    focus: wspolne
+    state: { a: 3, b: 4, zakres: 36 }
+  - title: Pułapka – 2 i 6
+    text: 'Skoki co $2$ i co $6$ spotykają się już w $6$. Liczba $6$ dzieli się przez $2$ i przez $6$, ale nie przez $2 \cdot 6 = 12$ – bo $\operatorname{NWD}(2, 6) = 2 \neq 1$.'
+    focus: wspolne
+    state: { a: 2, b: 6, zakres: 36 }
+  - title: Twoja kolej
+    text: 'Ustaw skoki $4$ i $6$. Gdzie jest pierwsze wspólne lądowanie? Czy dzielność przez $4$ i przez $6$ daje dzielność przez $24$?'
+    state: { a: 4, b: 6, zakres: 36 }
+parts:
+  - id: skoki-a
+    name: Skoki co a
+    text: 'Lądowania na wielokrotnościach $a$.'
+  - id: skoki-b
+    name: Skoki co b
+    text: 'Lądowania na wielokrotnościach $b$.'
+  - id: wspolne
+    name: Wspólne lądowania
+    text: 'Wspólne wielokrotności $a$ i $b$ – wielokrotności $\operatorname{NWW}(a, b)$, które jest równe $a \cdot b$ tylko wtedy, gdy $\operatorname{NWD}(a, b) = 1$.'
+```
+
 ```callout
 kind: uwaga
 title: 'Dlaczego warunek względnej pierwszości dzielników jest obowiązkowy?'
 text: 'Jeśli liczba całkowita $M$ dzieli się przez $a$ oraz dzieli się przez $b$, to wniosek o podzielności liczby $M$ przez iloczyn $a \cdot b$ jest prawdziwy **tylko wtedy, gdy $\operatorname{NWD}(a, b) = 1$**. Przykładem ostrzegawczym jest liczba $M = 6$: liczba $6$ dzieli się przez $2$ i dzieli się przez $6$, lecz nie dzieli się przez $2 \cdot 6 = 12$, ponieważ $\operatorname{NWD}(2, 6) = 2 \neq 1$. Natomiast dla $a = 3$ i $b = 4$ mamy $\operatorname{NWD}(3, 4) = 1$, więc podzielność przez $3$ i przez $4$ gwarantuje podzielność przez $12$.'
+```
+
+```scene
+model: matematyka/reszty-zegar-modularny
+title: 'Przypomnij sobie w obrazie: trzy klasy reszt modulo 3'
+caption: 'Każda godzina zegara zbiera całą klasę liczb całkowitych – na osi pod spodem mają one kolor swojej godziny. Kliknij godzinę albo wiersz, żeby wyróżnić jej klasę. Przyciskami zmienisz dzielnik: $3$ dla Etapu 1 dowodu, $2$ dla Etapu 2.'
+height: 460
+params: { tryb: klasy, d: 3, obraz: false, klasa: -1 }
+controls:
+  - id: d
+    label: 'Dzielnik d'
+    type: choice
+    value: 3
+    options: [{ value: 3, label: '3' }, { value: 2, label: '2' }]
+steps:
+  - title: Trzy godziny – trzy przypadki
+    text: 'Każda liczba całkowita stoi na dokładnie jednej z trzech godzin: $n = 3k$, $n = 3k + 1$ albo $n = 3k + 2$. Dlatego Etap 1 dowodu ma tylko trzy przypadki, a nie nieskończenie wiele.'
+    focus: klasy
+    state: { d: 3, klasa: -1 }
+  - title: 'Godzina 0: n = 3k'
+    text: 'Sam czynnik $n$ stoi na godzinie $0$, więc dzieli się przez $3$. Na przykład dla $n = 6$: $M = 36 \cdot 35 = 1260 = 3 \cdot 420$.'
+    state: { d: 3, klasa: 0 }
+  - title: 'Godzina 1: n = 3k + 1'
+    text: 'Liczba $n - 1$ stoi o godzinę wstecz – na godzinie $0$. Na przykład dla $n = 4$: $n - 1 = 3$, a $M = 16 \cdot 15 = 240$.'
+    state: { d: 3, klasa: 1 }
+  - title: 'Godzina 2: n = 3k + 2'
+    text: 'Liczba $n + 1$ stoi o godzinę dalej – po pełnym obrocie wraca na godzinę $0$. Na przykład dla $n = 5$: $n + 1 = 6$, a $M = 25 \cdot 24 = 600$.'
+    state: { d: 3, klasa: 2 }
+  - title: Trzy kolejne liczby – trzy różne godziny
+    text: 'Na osi kolory powtarzają się co trzy. Liczby $n - 1$, $n$, $n + 1$ zajmują zawsze trzy różne godziny, więc jedna z nich stoi na godzinie $0$. To cały mechanizm Etapu 1.'
+    state: { d: 3, klasa: -1 }
+  - title: 'Etap 2: zegar o dwóch godzinach'
+    text: 'Modulo $2$ są tylko dwie klasy: liczby parzyste $2m$ i nieparzyste $2m + 1$. Dlatego w Etapie 2 wystarczą dwa przypadki.'
+    state: { d: 2, klasa: -1 }
+parts:
+  - id: zegar
+    name: Zegar reszt
+    text: 'Godziny to możliwe reszty z dzielenia przez $d$.'
+  - id: klasy
+    name: Klasy reszt
+    text: 'Każdy wiersz to jedna klasa: wszystkie liczby postaci $dk + r$ dla $k \in \mathbb{Z}$.'
 ```
 
 Prześledź pełny, wieloetapowy dowód wprost dla wyrażenia $n^2(n^2 - 1)$.
@@ -339,7 +419,7 @@ questions:
       - text: 'Ponieważ znak $\implies$ jest zarezerwowany wyłącznie dla geometrii, a w algebrze używa się tylko znaku $\iff$.'
         feedback: 'Oba znaki logiczne ($\implies$ oraz $\iff$) stosuje się w każdym dziale matematyki – kluczowa jest ich wartość logiczna, a nie dział.'
       - text: 'Ponieważ przekształcenia jednostronne zawsze zmieniają zwrot nierówności na przeciwny.'
-        feedback: 'Jednostronne przejście nie musi zmieniać zwrotu (np. $-2 < 1 \implies (-2)^2 = 4 > 1$ psuje nierówność, a z fałszywego $-1 = 1$ podniesienie do kwadratu daje prawdziwe $1 = 1$).'
+        feedback: 'Jednostronne przejście nie musi zmieniać zwrotu: z $1 < 2$ po podniesieniu do kwadratu dostajemy $1 < 4$ – zwrot zostaje, a z $-2 < 1$ dostajemy $4 > 1$ – zwrot się zmienia. Kłopot jest inny: z fałszywego $-1 = 1$ podniesienie do kwadratu daje prawdziwe $1 = 1$.'
       - text: 'Ponieważ ze zdania fałszywego można jednostronnym wynikaniem ($\implies$) dojść do zdania prawdziwego, natomiast łańcuch równoważności ($\iff$) gwarantuje, że prawdziwość ostatniego zdania pociąga prawdziwość tezy wyjściowej.'
         correct: true
       - text: 'Ponieważ w dowodzie równoważnym nie trzeba sprawdzać założeń o znakach wyrażeń.'

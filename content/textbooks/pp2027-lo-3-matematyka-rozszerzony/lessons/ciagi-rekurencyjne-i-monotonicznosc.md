@@ -45,6 +45,43 @@ tabs:
 
 ## Ciąg jako funkcja o dziedzinie naturalnej
 
+```scene
+model: matematyka/wykladnicza-hiperbola-i-ciagi
+title: 'Ciąg aₙ = 2n − 3 i funkcja f(x) = 2x − 3'
+caption: 'Każdy wyraz to osobny punkt nad numerem n = 1, 2, 3, … Kliknij punkt albo przesuń suwak n, żeby zobaczyć rachunek. Przełącznik dorysowuje funkcję o tym samym wzorze.'
+height: 440
+params: { tryb: ciagi, rodzaj: wzor, wzor: liniowy, ile: 6 }
+controls:
+  - { id: n, label: 'Numer wyrazu n', type: slider, min: 1, max: 6, step: 1, value: 1 }
+  - { id: funkcja, label: 'Pokaż funkcję f(x) = 2x − 3', type: toggle, value: false }
+steps:
+  - title: Ten sam wzór, osobne punkty
+    text: 'Ciąg $a_n = 2n - 3$ to punkty $(1, -1)$, $(2, 1)$, $(3, 3)$, … – każdy stoi nad swoim numerem $n$, a między nimi nie ma nic.'
+    focus: wyrazy
+    state: { n: 0, funkcja: false }
+  - title: Wyraz to wartość funkcji
+    text: 'Wyraz $a_4$ liczymy jak wartość funkcji dla argumentu $4$: $a_4 = 2 \cdot 4 - 3 = 5$. Indeks $n$ gra rolę argumentu.'
+    focus: wyraz
+    state: { n: 4, funkcja: false }
+  - title: Funkcja ma pełną prostą
+    text: 'Przerywana prosta to $f(x) = 2x - 3$ dla wszystkich $x \in \mathbb{R}$ – ma też wartość $f(1{,}5) = 0$. Ciąg bierze z niej tylko punkty nad $n = 1, 2, 3, \dots$, więc wyrazu $a_{1{,}5}$ nie ma.'
+    focus: funkcja
+    state: { n: 0, funkcja: true }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak $n$ i sprawdzaj rachunek u góry. Gdzie na przerywanej prostej leżą punkty, których ciąg nie zawiera?'
+    state: { n: 6, funkcja: true }
+parts:
+  - id: wyrazy
+    name: Wyrazy ciągu
+    text: 'Odosobnione punkty $(n, a_n)$ – dziedziną ciągu jest $\mathbb{N}_+$.'
+  - id: wyraz
+    name: Wybrany wyraz
+    text: 'Kliknij punkt albo przesuń suwak $n$ – u góry pojawi się rachunek ze wzoru.'
+  - id: funkcja
+    name: 'Funkcja f(x) = 2x − 3'
+    text: 'Ten sam wzór, ale dziedziną są wszystkie liczby rzeczywiste, więc wykres jest ciągłą prostą.'
+```
+
 Porównaj dwa z pozoru identyczne wzory:
 1. funkcja liniowa $f(x) = 2x - 3$ określona dla każdej liczby rzeczywistej $x \in \mathbb{R}$,
 2. ciąg liczbowy $a_n = 2n - 3$ określony dla każdej liczby naturalnej dodatniej $n \in \mathbb{N}_+$ (gdzie $\mathbb{N}_+ = \{1, 2, 3, 4, \dots\}$).
@@ -77,6 +114,61 @@ text: |
 ## Ciągi określone rekurencyjnie: warunek początkowy i przepis przejścia
 
 Wróćmy do rekurencji. Słowo *rekurencja* pochodzi od łacińskiego *recurrere* („cofać się”): aby obliczyć nowy wyraz ciągu, cofamy się do jednego lub kilku wyrazów już obliczonych wcześniej.
+
+Przepis $a_{n+1} = f(a_n)$ można zobaczyć na wykresie: prosta $y = f(x)$ zamienia wyraz w następny, a przekątna $y = x$ odkłada wynik z powrotem na oś.
+
+```scene
+model: matematyka/ciag-rekurencyjny-pajeczyna
+title: 'Schodki przepisu aₙ₊₁ = 2aₙ + 1'
+caption: 'Wykres pajęczynowy: od a₁ w górę do prostej, w bok do przekątnej, znów w górę… Przycisk „Następny wyraz” (albo suwak kroków) dokłada kolejny wyraz, biały punkt a₁ można przeciągać po osi x. Pod wykresem te same wyrazy na osi liczbowej.'
+height: 470
+markers: false
+params: { p: 2, d: 1, xmin: -6, xmax: 8 }
+controls:
+  - { id: a1, label: 'Wyraz początkowy a₁', type: slider, min: -5, max: 6, step: 1, value: 0 }
+  - { id: krok, label: 'Ile kroków przepisu', type: slider, min: 0, max: 8, step: 1, value: 0 }
+steps:
+  - title: Przepis jako wykres
+    text: 'Niebieska prosta to $y = 2x + 1$: dla dowolnego wyrazu podaje następny. Przerywana przekątna $y = x$ przenosi wynik z powrotem na oś poziomą.'
+    focus: wykres-f
+    state: { a1: 0, krok: 0 }
+  - title: Pierwszy schodek
+    text: 'Z $a_1 = 0$ idziemy w górę do prostej: $a_2 = 2 \cdot 0 + 1 = 1$. W bok do przekątnej – i $a_2$ ląduje na osi jako nowy punkt startu.'
+    state: { a1: 0, krok: 1 }
+  - title: Schodki w górę
+    text: 'Dalej $a_3 = 3$, $a_4 = 7$ – każdy schodek jest dwa razy wyższy od poprzedniego. Na osi pod wykresem wyrazy skaczą w prawo: ciąg rośnie.'
+    focus: schodki
+    state: { a1: 0, krok: 3 }
+  - title: Ten sam przepis, inny start
+    text: 'Dla $a_1 = -1$ schodki stoją w miejscu, bo $2 \cdot (-1) + 1 = -1$. To przecięcie prostej z przekątną – **punkt stały** $g = -1$.'
+    focus: punkt-staly
+    state: { a1: -1, krok: 3 }
+  - title: Start poniżej punktu stałego
+    text: 'Dla $a_1 = -2$ dostajemy $-3$, $-5$, $-9$ – schodki uciekają w dół. Odległość od $g = -1$ podwaja się w każdym kroku, bo $a_{n+1} + 1 = 2(a_n + 1)$.'
+    state: { a1: -2, krok: 3 }
+  - title: Twoja kolej
+    text: 'Przeciągnij $a_1$ albo ustaw suwak i klikaj „Następny wyraz”. Przewidź, w którą stronę pójdą schodki dla $a_1 = 2$, a w którą dla $a_1 = -4$.'
+    state: { a1: 2, krok: 0 }
+parts:
+  - id: wykres-f
+    name: 'Przepis y = 2x + 1'
+    text: 'Zamienia wyraz $a_n$ (na osi poziomej) w następny wyraz $a_{n+1}$ (wysokość punktu).'
+  - id: przekatna
+    name: Przekątna y = x
+    text: 'Przenosi wysokość $a_{n+1}$ z powrotem na oś poziomą, żeby przepis mógł zadziałać znowu.'
+  - id: schodki
+    name: Schodki
+    text: 'Pionowo – liczymy następny wyraz, poziomo – odkładamy go na oś. Kolejne narożniki na przekątnej to $a_2, a_3, \dots$'
+  - id: punkt-staly
+    name: Punkt stały g
+    text: 'Tu $f(g) = g$: start w $g$ daje ciąg stały. Dla tego przepisu $g = 2g + 1$, czyli $g = -1$.'
+  - id: os
+    name: Wyrazy na osi
+    text: 'Te same wyrazy na jednej osi: skoki w prawo – ciąg rośnie, w lewo – maleje.'
+  - id: przycisk
+    name: Następny wyraz
+    text: 'Dokłada jeden krok przepisu; na końcu zaczyna od nowa.'
+```
 
 Sprawdźmy na prostym eksperymencie, dlaczego sam wzór przejścia **nie wystarcza**, aby jednoznacznie określić ciąg. Rozważ samą regułę $a_{n+1} = 2a_n + 1$ bez podanej wartości początkowej $a_1$:
 - jeśli wystartujesz od $a_1 = 0$, otrzymasz ciąg: $0,\; 1,\; 3,\; 7,\; 15,\; \dots$ (wyrazy szybko rosną);
@@ -141,6 +233,41 @@ text: |
 ## Badanie monotoniczności ciągu: dlaczego pierwsze trzy wyrazy potrafią oszukać?
 
 Przejdźmy do drugiego wielkiego pytania tej lekcji: jak rozstrzygnąć z absolutną pewnością, czy dany ciąg rośnie, czy maleje? Sprawdź, dlaczego samo wypisanie kilku pierwszych wyrazów jest zawodną metodą.
+
+```scene
+model: matematyka/wykladnicza-hiperbola-i-ciagi
+title: 'Trzy wyrazy to za mało: cₙ = n² − 7n + 15'
+caption: 'Liczby nad odcinkami to różnice sąsiadów cₙ₊₁ − cₙ. Suwak „Ile wyrazów” wydłuża listę, suwak n pokazuje rachunek dla wybranego wyrazu.'
+height: 440
+params: { tryb: ciagi, rodzaj: wzor, wzor: kwadratowy-c, roznice: true }
+controls:
+  - { id: ile, label: 'Ile wyrazów', type: slider, min: 3, max: 9, step: 1, value: 3 }
+  - { id: n, label: 'Numer wyrazu n', type: slider, min: 1, max: 9, step: 1, value: 1 }
+steps:
+  - title: Wygląda na malejący…
+    text: 'Pierwsze trzy wyrazy to $9, 5, 3$, a różnice $-4$ i $-2$ są ujemne. Kusi, żeby powiedzieć „ciąg malejący”.'
+    state: { ile: 3, n: 0 }
+  - title: …a jednak zawraca
+    text: 'Dalej $c_4 = 3$, $c_5 = 5$, $c_6 = 9$. Różnice $-4, -2, 0, 2, 4$ zmieniają znak – ciąg jest **niemonotoniczny**.'
+    focus: roznice
+    state: { ile: 6, n: 0 }
+  - title: Skąd ten zwrot?
+    text: 'Różnica ogólna $c_{n+1} - c_n = 2n - 6$ jest ujemna dla $n < 3$, zerowa dla $n = 3$ i dodatnia od $n = 4$. Jeden rachunek z literą $n$ rozstrzyga sprawę dla wszystkich wyrazów naraz.'
+    state: { ile: 8, n: 4 }
+  - title: Twoja kolej
+    text: 'Wydłużaj listę suwakiem i przewiduj kolejną różnicę, zanim się pojawi.'
+    state: { ile: 9, n: 0 }
+parts:
+  - id: wyrazy
+    name: Wyrazy ciągu
+    text: 'Punkty $(n, c_n)$ – tylko nad liczbami naturalnymi.'
+  - id: roznice
+    name: Różnice sąsiadów
+    text: 'Liczby $c_{n+1} - c_n$: ujemna – w dół, zero – poziomo, dodatnia – w górę.'
+  - id: wyraz
+    name: Wybrany wyraz
+    text: 'Suwak $n$ albo klik w punkt – rachunek ze wzoru pojawia się u góry.'
+```
 
 Rozważ ciąg dany wzorem ogólnym $c_n = n^2 - 7n + 15$ dla $n \ge 1$. Obliczmy jego trzy początkowe wyrazy:
 

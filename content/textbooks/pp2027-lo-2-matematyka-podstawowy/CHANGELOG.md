@@ -1,5 +1,13 @@
 # Historia zmian – Matematyka, klasa II LO (zakres podstawowy, PP 2027)
 
+## 1.2.0 – 2026-11-30
+
+### Zmieniono
+- Rachunki i rozwiązania zadań w 14 lekcjach zapisane jako wyprowadzenia krok po kroku (widżet `derivation`, rozwiązania `reveal` z krokami): każde przekształcenie w osobnym wierszu, a między wierszami opis operacji z wyjaśnieniem „Dlaczego tak?”, rozwijanym kliknięciem lub dotknięciem. Przeróbka: Neon (Gemini); audyt porównał liczby, wzory i bloki widżetów z wersją poprzednią i przeliczył rachunki – bez ubytków treści.
+
+### Poprawiono
+- „Przesuwanie wykresu funkcji”: w tabeli przywrócone ogniwo pośrednie, np. $(1 - 3)^2 = (-2)^2 = 4$ – pokazuje, że g(1) = f(−2).
+
 ## 1.1.0 – 2026-11-30
 
 ### Dodano

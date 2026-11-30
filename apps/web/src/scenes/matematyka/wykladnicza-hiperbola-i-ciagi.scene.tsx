@@ -39,7 +39,8 @@
  *   hiperbola:   a, x, prostokat (true), cwiartki (true), pulapka, dodatnie, xmax (6), ymax (6), krokX (0,5),
  *                nazwy ("x;y"), jednostki (";");
  *   ciagi:       rodzaj, a1 (3), r (3), q (2), ile (6), n (wybrany wyraz), z (start przeskoku), suma, wzor ("nieparzyste" | "kwadratowy" |
- *                "ulamek" | "fibonacci" | "naprzemienny" | "kwadraty" | "malejacy"), funkcja, roznice, od (1),
+ *                "ulamek" | "fibonacci" | "naprzemienny" | "kwadraty" | "malejacy" | "liniowy" (aₙ = 2n − 3) |
+ *                "kwadratowy-c" (cₙ = n² − 7n + 15) – dwa ostatnie dodał zespół R3b), funkcja, roznice, od (1),
  *                litera ("a"), nazwy ("A;B"), jednostka (""), dokl (2), ymin, ymax, okres (podpis numeru w trybie
  *                „oba”, domyślnie "n =", np. "rok"), prog (pozioma linia na tej wysokości, np. 600) i progOpis (jej podpis).
  */
@@ -559,6 +560,21 @@ const WZORY: Record<string, Wzor> = {
     f: (n) => 10 - 2 * n,
     ciagla: (x) => 10 - 2 * x,
     opis: (n) => `a${indeks(n)} = 10 − 2 · ${n} = ${liczba(10 - 2 * n)}`,
+  },
+  // zespół R3b (LO3 rozszerzony, „Ciągi rekurencyjne i monotoniczność”): te same wzory i litery co w lekcji
+  liniowy: {
+    litera: "a",
+    tekst: "aₙ = 2n − 3",
+    f: (n) => 2 * n - 3,
+    ciagla: (x) => 2 * x - 3,
+    opis: (n) => `a${indeks(n)} = 2 · ${n} − 3 = ${liczba(2 * n - 3)}`,
+  },
+  "kwadratowy-c": {
+    litera: "c",
+    tekst: "cₙ = n² − 7n + 15",
+    f: (n) => n * n - 7 * n + 15,
+    ciagla: (x) => x * x - 7 * x + 15,
+    opis: (n) => `c${indeks(n)} = ${n}² − 7 · ${n} + 15 = ${liczba(n * n - 7 * n + 15)}`,
   },
 };
 

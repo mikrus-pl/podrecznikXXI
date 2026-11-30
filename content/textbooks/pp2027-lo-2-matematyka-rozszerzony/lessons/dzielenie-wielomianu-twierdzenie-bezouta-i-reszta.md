@@ -110,6 +110,61 @@ text: |
 
 ## Twierdzenie o reszcie i twierdzenie Bézouta
 
+```scene
+model: matematyka/fala-wielomianu-krotnosc
+title: Reszta to wysokość wykresu nad punktem a
+caption: 'Wykres $W(x) = 2x^3 - 5x^2 + 7$ w prawdziwej skali. Suwakiem przesuwasz liczbę $a$ z dzielnika $(x - a)$; obok schemat Hornera dla tego $a$ i reszta $R$.'
+height: 480
+params: { tryb: bezout, przyklad: przyklad1, a: 2, obniz: false, kandydaci: false }
+controls:
+  - { id: a, label: 'a w dzielniku (x − a)', type: slider, min: -2, max: 3.5, step: 0.5, value: 2 }
+  - { id: obniz, label: 'Pokaż wykres W(x) − R', type: toggle, value: false }
+steps:
+  - title: Reszta 3 i punkt (2, 3)
+    text: 'Dzieląc $W(x)$ przez $(x - 2)$, dostaliśmy resztę $3$. Na wykresie nad $x = 2$ wisi punkt $(2, 3)$ – odcinek od osi do wykresu ma długość dokładnie $3$.'
+    focus: reszta
+    state: { przyklad: przyklad1, a: 2, obniz: false }
+  - title: Ten sam rachunek w tabelce
+    text: 'Schemat Hornera dla $a = 2$: dolny wiersz $2, -1, -2$ to współczynniki ilorazu $Q(x) = 2x^2 - x - 2$, ostatnia liczba $3$ to reszta.'
+    focus: horner
+    state: { przyklad: przyklad1, a: 2, obniz: false }
+  - title: Dlaczego reszta to W(a)
+    text: 'Przesuńmy wykres o $R = 3$ w dół. Wykres $W(x) - 3 = (x - 2) \cdot Q(x)$ przechodzi przez $(2, 0)$, bo czynnik $(x - 2)$ zeruje się w $x = 2$. Zatem $W(2) - 3 = 0$.'
+    focus: obnizony
+    state: { przyklad: przyklad1, a: 2, obniz: true }
+  - title: Inne a – inna reszta
+    text: 'Dla $a = 1$ wykres jest na wysokości $W(1) = 4$: reszta z dzielenia przez $(x - 1)$ wynosi $4$ – bez żadnego dzielenia.'
+    state: { przyklad: przyklad1, a: 1, obniz: false }
+  - title: Reszta zero
+    text: 'Dla $a = -1$ wykres przecina oś: $W(-1) = 0$. Reszta wynosi $0$, więc $(x + 1)$ dzieli $W(x)$ bez reszty – to twierdzenie Bézouta.'
+    state: { przyklad: przyklad1, a: -1, obniz: false }
+  - title: Parametr z twierdzenia o reszcie
+    text: 'Przykład 2: dla $m = -12$ wykres $x^3 - 2x^2 + mx - 5$ przechodzi nad $x = -1$ na wysokości $4$, czyli reszta z dzielenia przez $(x + 1)$ wynosi $4$.'
+    state: { przyklad: parametr, m: -12, a: -1, obniz: false }
+parts:
+  - id: wykres
+    name: Wykres W(x)
+    text: 'Prawdziwy wykres wielomianu.'
+  - id: punkt
+    name: Punkt (a, W(a))
+    text: 'Punkt wykresu nad liczbą $a$ z dzielnika $(x - a)$.'
+  - id: reszta
+    name: Reszta R = W(a)
+    text: 'Odcinek od osi $OX$ do wykresu – jego długość ze znakiem to reszta.'
+  - id: horner
+    name: Schemat Hornera
+    text: 'Współczynniki ilorazu i reszta dla bieżącego $a$.'
+  - id: obnizony
+    name: Wykres W(x) − R
+    text: 'Wykres obniżony o resztę przechodzi przez $(a, 0)$, więc dzieli się przez $(x - a)$.'
+  - id: wzor
+    name: Zapis dzielenia
+    text: '$W(x) = (x - a) \cdot Q(x) + R$ dla bieżącego $a$.'
+  - id: os
+    name: Układ współrzędnych
+    text: 'Te same jednostki na wykresie i w tabelce.'
+```
+
 W przykładzie 1 wydarzyła się zadziwiająca zbieżność: dzieląc wielomian $W(x) = 2x^3 - 5x^2 + 7$ przez $(x - 2)$, dostaliśmy resztę $R = 3$, a podstawiając liczbę $x = 2$ do wielomianu $W(x)$, również dostaliśmy $W(2) = 3$. Czy to był szczęśliwy przypadek, czy uniwersalne prawo?
 
 Sprawdźmy ten związek ogólnym dowodem, który zajmuje zaledwie trzy wiersze.
@@ -218,6 +273,48 @@ text: |
 kind: uwaga
 title: Dzielnik wyrazu wolnego to tylko kandydat, nie gwarancja!
 text: 'Twierdzenie zawęża listę podejrzanych liczb do dzielników wyrazu wolnego, ale nie oznacza, że każdy dzielnik jest pierwiastkiem. Każdą liczbę kandydującą trzeba sprawdzić przez podstawienie do wzoru $W(c)$. Jeśli żaden z dzielników wyrazu wolnego nie zeruje wielomianu, oznacza to jedynie, że wielomian nie ma pierwiastków całkowitych (nadal może mieć pierwiastki ułamkowe lub niewymierne).'
+```
+
+```scene
+model: matematyka/fala-wielomianu-krotnosc
+title: Polowanie na pierwiastek wśród dzielników
+caption: 'Romby na osi to dzielniki wyrazu wolnego $6$ – jedyni kandydaci na pierwiastki całkowite. Przesuwaj $a$ po kandydatach: pierwiastek to ten, nad którym reszta wynosi $0$.'
+height: 480
+params: { tryb: bezout, przyklad: kandydaci, a: 2, obniz: false, kandydaci: true }
+controls:
+  - { id: a, label: 'Kandydat a', type: slider, min: -6, max: 6, step: 1, value: 2 }
+steps:
+  - title: Osiem kandydatów
+    text: 'Wyraz wolny $W(x) = x^3 - 2x^2 - 5x + 6$ to $6$. Pierwiastek całkowity musi go dzielić: $\pm 1, \pm 2, \pm 3, \pm 6$.'
+    focus: kandydaci
+    state: { a: 2 }
+  - title: Nietrafiony kandydat
+    text: 'Dla $a = 2$: $W(2) = -4$. Wykres nie dotyka osi – $2$ nie jest pierwiastkiem.'
+    focus: reszta
+    state: { a: 2 }
+  - title: Trafienie
+    text: 'Dla $a = 1$: $W(1) = 0$. Reszta $0$, więc $W(x) = (x - 1)(x^2 - x - 6)$ – iloraz odczytasz z dolnego wiersza tabelki.'
+    focus: horner
+    state: { a: 1 }
+  - title: Pozostałe pierwiastki
+    text: 'Przesuń $a$ na $-2$ i na $3$ – tam też reszta wynosi $0$. To pierwiastki trójmianu $x^2 - x - 6$, który zostaje po dzieleniu.'
+    state: { a: 3 }
+parts:
+  - id: kandydaci
+    name: Kandydaci
+    text: 'Dzielniki wyrazu wolnego; pierwiastki wśród nich – w akcencie.'
+  - id: reszta
+    name: Reszta W(a)
+    text: 'Wysokość wykresu nad kandydatem.'
+  - id: horner
+    name: Schemat Hornera
+    text: 'Iloraz i reszta dla bieżącego kandydata.'
+  - id: wykres
+    name: Wykres W(x)
+    text: 'Wykres w prawdziwej skali (wartości poza kadrem oznacza strzałka ↕).'
+  - id: punkt
+    name: Punkt (a, W(a))
+    text: 'Punkt wykresu nad kandydatem.'
 ```
 
 Połączmy teraz wszystkie trzy narzędzia z dzisiejszej lekcji w jednym pełnym przykładzie rozkładu wielomianu trzeciego stopnia.

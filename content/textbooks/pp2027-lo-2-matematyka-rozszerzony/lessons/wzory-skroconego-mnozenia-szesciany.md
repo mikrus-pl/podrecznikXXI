@@ -17,6 +17,61 @@ Wyobraź sobie drewniany sześcian o krawędzi długości $a = 3\ \text{cm}$. Ob
 
 Objętość dużego sześcianu wynosi $5^3\ \text{cm}^3$, czyli $125\ \text{cm}^3$. Tymczasem gdyby zsumować objętości jedynie dwóch oddzielnych sześcianów o krawędziach $3\ \text{cm}$ oraz $2\ \text{cm}$, wynik wyniósłby zaledwie $27 + 8 = 35\ \text{cm}^3$. Różnica między prawdziwą objętością $125\ \text{cm}^3$ a sumą dwóch sześcianów $35\ \text{cm}^3$ to aż $90\ \text{cm}^3$. Skąd bierze się ta brakująca objętość?
 
+```scene
+model: matematyka/szescian-sumy-klocki
+title: Sześcian sumy z ośmiu klocków
+caption: 'Sześcian o krawędzi $a + b$ przecięty wzdłuż ścian kostki $a \times a \times a$. Kratka na ścianach to sześciany jednostkowe – objętość każdego klocka możesz policzyć. Model obracasz, przeciągając go.'
+height: 460
+params: { tryb: suma, a: 3, b: 2, etap: 0 }
+controls:
+  - { id: a, label: 'a', type: slider, min: 1, max: 5, step: 1, value: 3 }
+  - { id: b, label: 'b', type: slider, min: 1, max: 4, step: 1, value: 2 }
+  - id: etap
+    label: Kostka
+    type: choice
+    value: 0
+    options: [{ value: 0, label: złożona }, { value: 1, label: rozsunięta }]
+steps:
+  - title: Krawędź 3 + 2
+    text: 'Duży sześcian ma krawędź $a + b = 3 + 2 = 5$, więc objętość $125$. Dwa osobne sześciany o krawędziach $3$ i $2$ to tylko $27 + 8 = 35$.'
+    state: { a: 3, b: 2, etap: 0 }
+  - title: Osiem klocków
+    text: 'Trzy cięcia wzdłuż ścian kostki $3 \times 3 \times 3$ dzielą sześcian na osiem prostopadłościanów.'
+    state: { a: 3, b: 2, etap: 1 }
+  - title: Sześcian a³
+    text: 'Kostka $a \times a \times a$: $a^3 = 27$.'
+    focus: szescian-a
+    state: { a: 3, b: 2, etap: 1 }
+  - title: Trzy płyty a²b
+    text: 'Trzy płyty $a \times a \times b$ przylegają do trzech ścian kostki: $3 \cdot a^2 b = 3 \cdot 18 = 54$.'
+    focus: plyty
+    state: { a: 3, b: 2, etap: 1 }
+  - title: Trzy belki ab²
+    text: 'Trzy belki $a \times b \times b$ leżą wzdłuż trzech krawędzi: $3 \cdot ab^2 = 3 \cdot 12 = 36$. Płyty i belki to brakujące $54 + 36 = 90$.'
+    focus: belki
+    state: { a: 3, b: 2, etap: 1 }
+  - title: Mały sześcian b³
+    text: 'W przeciwległym narożniku $b^3 = 8$. Razem $27 + 54 + 36 + 8 = 125 = 5^3$.'
+    focus: szescian-b
+    state: { a: 3, b: 2, etap: 1 }
+  - title: Twoja kolej
+    text: 'Zmień $a$ i $b$. Klocków jest zawsze osiem: jeden $a^3$, trzy $a^2 b$, trzy $ab^2$ i jeden $b^3$ – stąd współczynniki $1, 3, 3, 1$.'
+    state: { a: 4, b: 1, etap: 1 }
+parts:
+  - id: szescian-a
+    name: Sześcian a³
+    text: 'Kostka $a \times a \times a$ – stary sześcian.'
+  - id: plyty
+    name: Trzy płyty a²b
+    text: 'Każda ma wymiary $a \times a \times b$.'
+  - id: belki
+    name: Trzy belki ab²
+    text: 'Każda ma wymiary $a \times b \times b$.'
+  - id: szescian-b
+    name: Sześcian b³
+    text: 'Mała kostka $b \times b \times b$ w narożniku.'
+```
+
 Przetnijmy duży sześcian o krawędzi $a + b$ trzema płaszczyznami poprowadzonymi wzdłuż ścian wyjściowej kostki o krawędzi $a$. W przestrzeni trójwymiarowej trzy prostopadłe cięcia dzielą bryłę na **osiem prostopadłościanów**:
 
 - **1 duży sześcian** o wymiarach $a \times a \times a$ i objętości $a^3$ (w naszym przykładzie $3^3 = 27\ \text{cm}^3$),
@@ -130,6 +185,57 @@ result: 'Po rozwinięciu otrzymujemy wielomian $8x^3 - 36x^2 + 54x - 27$.'
 Przypomnij sobie sytuację z wyrażeń drugiego stopnia: różnicę kwadratów $a^2 - b^2$ rozkładamy jako $(a - b)(a + b)$, ale **sumy kwadratów** $a^2 + b^2$ nie da się rozłożyć na czynniki stopnia pierwszego w zbiorze liczb rzeczywistych. Dlaczego? Ponieważ dla każdych niezerowych liczb rzeczywistych $a$ i $b$ suma $a^2 + b^2$ jest ściśle dodatnia i nigdy się nie zeruje.
 
 W trzeciej potędze sytuacja zmienia się fundamentalnie, ponieważ wykładnik $3$ jest liczbą **nieparzystą**. Jeśli wstawisz $a = b$ do różnicy $a^3 - b^3$, otrzymasz $b^3 - b^3 = 0$. Natomiast jeśli wstawisz $a = -b$ do sumy $a^3 + b^3$, otrzymasz $(-b)^3 + b^3$, co daje $-b^3 + b^3$, czyli $0$! Skoro zarówno różnica $a^3 - b^3$, jak i suma $a^3 + b^3$ potrafią przyjąć wartość zero, to **obie** dają się rozłożyć na iloczyn dwumianu i trójmianu kwadratowego.
+
+```scene
+model: matematyka/szescian-sumy-klocki
+title: Różnica sześcianów jako płyta
+caption: 'Z kostki $a \times a \times a$ wyjmujemy narożnik $b \times b \times b$. Reszta rozpada się na trzy bloki, a każdy ma jeden wymiar równy $a - b$. Etap zmieniasz przyciskami pod sceną, model obracasz, przeciągając go.'
+height: 460
+params: { tryb: roznica, a: 5, b: 2, etap: 0 }
+controls:
+  - id: etap
+    label: Etap
+    type: choice
+    value: 0
+    options: [{ value: 0, label: 'kostka a³' }, { value: 1, label: 'bez b³' }, { value: 2, label: 'płyta' }]
+  - { id: a, label: 'a', type: slider, min: 2, max: 5, step: 1, value: 5 }
+  - { id: b, label: 'b (mniejsze od a)', type: slider, min: 1, max: 4, step: 1, value: 2 }
+steps:
+  - title: Kostka i narożnik
+    text: 'Kostka o krawędzi $a = 5$ ma objętość $125$. W narożniku siedzi mała kostka $b^3 = 2^3 = 8$.'
+    focus: szescian-b
+    state: { a: 5, b: 2, etap: 0 }
+  - title: Wyjmujemy b³
+    text: 'Zostaje $125 - 8 = 117$ – i trzy bloki. Każdy ma jedną krawędź $a - b = 3$.'
+    state: { a: 5, b: 2, etap: 1 }
+  - title: Blok (a − b)·a²
+    text: 'Największy blok: $3 \cdot 5 \cdot 5 = 75$.'
+    focus: blok-a2
+    state: { a: 5, b: 2, etap: 1 }
+  - title: Bloki (a − b)·ab i (a − b)·b²
+    text: 'Pozostałe dwa: $3 \cdot 5 \cdot 2 = 30$ oraz $3 \cdot 2 \cdot 2 = 12$. Razem $75 + 30 + 12 = 117$.'
+    state: { a: 5, b: 2, etap: 1 }
+  - title: Jedna płyta
+    text: 'Obracamy bloki tak, by krawędź $a - b$ stała pionowo, i ustawiamy obok siebie. Powstaje płyta grubości $3$ o podstawie $25 + 10 + 4 = 39$: $5^3 - 2^3 = 3 \cdot 39 = 117$, czyli $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$.'
+    state: { a: 5, b: 2, etap: 2 }
+  - title: Bez dwójki przy ab
+    text: 'W podstawie płyty jest jeden prostokąt $ab$, a nie dwa. Dlatego w nawiasie stoi $a^2 + ab + b^2$, a nie $a^2 + 2ab + b^2$. Zmień $a$ i $b$ i sprawdź.'
+    focus: blok-ab
+    state: { a: 4, b: 1, etap: 2 }
+parts:
+  - id: szescian-b
+    name: Narożnik b³
+    text: 'Mała kostka, którą odejmujemy.'
+  - id: blok-a2
+    name: Blok (a − b)·a²
+    text: 'Wymiary $(a - b) \times a \times a$.'
+  - id: blok-ab
+    name: Blok (a − b)·ab
+    text: 'Wymiary $(a - b) \times a \times b$.'
+  - id: blok-b2
+    name: Blok (a − b)·b²
+    text: 'Wymiary $(a - b) \times b \times b$.'
+```
 
 Sprawdźmy ten mechanizm na konkretnych liczbach $a = 5$ oraz $b = 2$, zanim zapiszemy ogólny dowód:
 

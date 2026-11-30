@@ -13,6 +13,62 @@ keywords: [sinusoida, cosinusoida, tangensoida, okresowość, okres podstawowy, 
 
 ## Jak ruch po okręgu zamienia się w falę na wykresie?
 
+```scene
+model: matematyka/okrag-jednostkowy-i-sinusoida
+title: Z okręgu na wykres – sinusoida rysowana obrotem
+caption: 'Naciśnij „Odtwarzaj” (ten sam przycisk zatrzymuje ruch) albo przeciągnij punkt P po okręgu. Wykres ma tę samą skalę co okrąg: wysokość punktu na wykresie to wysokość punktu P.'
+height: 500
+params: { tryb: wykres, od: 0, do: 360 }
+controls:
+  - id: funkcja
+    label: Funkcja
+    type: choice
+    value: sin
+    options: [{ value: sin, label: sinus }, { value: cos, label: cosinus }, { value: obie, label: obie }]
+  - { id: alfa, label: Kąt x, type: slider, min: 0, max: 360, step: 15, value: 0, unit: '°' }
+  - { id: calosc, label: Pokaż cały wykres, type: toggle, value: false }
+steps:
+  - title: Lampka na obręczy
+    text: 'Punkt $P$ to lampka na kole o promieniu $1$. Naciśnij **Odtwarzaj**: koło się obraca, a na wykresie zapisuje się wysokość lampki w zależności od kąta $x$ (w radianach).'
+    state: { funkcja: sin, alfa: 0, calosc: false }
+  - title: Wysokość to sin x
+    text: 'Dla $x = \frac{\pi}{2}$ lampka jest na samej górze: $\sin\frac{\pi}{2} = 1$. Fioletowy odcinek przy okręgu i fioletowy słupek na wykresie mają tę samą długość.'
+    focus: sinus
+    state: { funkcja: sin, alfa: 90, calosc: false }
+  - title: Pod osią
+    text: 'Po przekroczeniu $\pi$ lampka schodzi pod poziom środka koła – sinus jest ujemny, a wykres schodzi pod oś $OX$. Najniżej jest dla $\frac{3\pi}{2}$.'
+    state: { funkcja: sin, alfa: 270, calosc: false }
+  - title: Jeden obrót – jedna fala
+    text: 'Po pełnym obrocie $2\pi$ lampka wraca na start, a wykres zamyka jedną pełną falę: od $0$ przez $1$, $0$, $-1$ z powrotem do $0$.'
+    state: { funkcja: sin, alfa: 360, calosc: false }
+  - title: Cosinus – wychylenie w bok
+    text: 'Zamiast wysokości zapisujemy teraz poziome wychylenie lampki, czyli błękitny odcinek o długości $\cos x$. Wykres startuje z $1$, bo lampka zaczyna najdalej w prawo.'
+    focus: cosinus
+    state: { funkcja: cos, alfa: 60, calosc: true }
+  - title: Ta sama fala, przesunięta
+    text: 'Obie krzywe mają ten sam kształt: cosinusoida to sinusoida przesunięta o $\frac{\pi}{2}$ w lewo. Przeciągnij punkt i porównaj: gdy jedna funkcja osiąga $\pm 1$, druga ma wartość $0$.'
+    state: { funkcja: obie, alfa: 90, calosc: true }
+parts:
+  - id: okrag
+    name: Okrąg jednostkowy
+    text: 'Punkt $P = (\cos x, \sin x)$ obiega go raz na $2\pi$.'
+  - id: kat
+    name: Kąt x
+    text: 'Argument funkcji – miara łukowa kąta obrotu. Na wykresie odkładamy go na osi poziomej.'
+  - id: sinus
+    name: sin x – wysokość
+    text: 'Druga współrzędna punktu $P$ i zarazem wysokość punktu na wykresie sinusa.'
+  - id: cosinus
+    name: cos x – wychylenie w bok
+    text: 'Pierwsza współrzędna punktu $P$; na wykresie cosinusa odkładamy ją pionowo.'
+  - id: wykres
+    name: Wykres
+    text: 'Gruba linia to część narysowana do bieżącego kąta $x$. Zbiór wartości sinusa i cosinusa to $[-1, 1]$ – punkt nie może wyjść poza okrąg.'
+  - id: lacznik
+    name: Ta sama wysokość
+    text: 'Na szerokim ekranie (na przykład w trybie pełnoekranowym) okrąg i wykres stoją obok siebie, a przerywana linia łączy punkt $P$ z punktem wykresu sinusa: obie wysokości są równe $\sin x$.'
+```
+
 Wyobraź sobie małą lampkę przyczepioną do obręczy diabelskiego młyna o promieniu $1$. Koło obraca się ze stałą prędkością przeciwnie do ruchu wskazówek zegara, a za nim przesuwa się jednostajnie w lewo długa taśma papieru światłoczułego. Jeśli na tej taśmie zapisujemy pionową wysokość $y = \sin x$ lampki w zależności od kąta obrotu $x$ (wyrażonego w radianach), na papierze pojawia się płynna, nieskończenie powtarzająca się fala – **sinusoida**. Gdy zamiast wysokości zapisujemy poziome wychylenie lampki od środka koła, otrzymujemy **cosinusoidę**.
 
 Dotychczas funkcje trygonometryczne służyły przede wszystkim do obliczania pojedynczych liczb dla pojedynczych kątów. Przeniesienie miary kąta w radianach na oś liczbową $OX$ otwiera zupełnie nowe możliwości: możemy opisywać zjawiska cykliczne (prąd przemienny, drgania struny, długość dnia w ciągu roku), a przede wszystkim widzimy jednym spojrzeniem **wszystkie** rozwiązania równań typu $\sin x = \frac{1}{2}$ naraz.
@@ -66,6 +122,66 @@ Gdy zaznaczymy te punkty w układzie współrzędnych i dołożymy wartości po�
      |   :   / 0   :   / pi  :   / 2pi
   -1 |   : *       : *       : *
        -pi/2     pi/2     3pi/2
+```
+
+```scene
+model: matematyka/okrag-jednostkowy-i-sinusoida
+title: Okresowość i parzystość – co widać na okręgu
+caption: 'Wykres w przedziale od −2π do 4π. Przeciągnij punkt na wykresie albo punkt P na okręgu. Wykres tangensa ma inną skalę pionową niż okrąg; różowe przerywane linie to asymptoty.'
+height: 500
+params: { tryb: wykres, od: -360, do: 720 }
+controls:
+  - id: funkcja
+    label: Funkcja
+    type: choice
+    value: sin
+    options: [{ value: sin, label: sinus }, { value: cos, label: cosinus }, { value: tg, label: tangens }, { value: obie, label: sin i cos }]
+  - { id: alfa, label: Kąt x, type: slider, min: -360, max: 720, step: 15, value: 30, unit: '°' }
+  - { id: okres, label: 'Pokaż x + kT', type: toggle, value: true }
+  - { id: przeciwny, label: 'Pokaż kąt −x', type: toggle, value: false }
+steps:
+  - title: Po pełnym obrocie – ten sam punkt
+    text: 'Dla $x = \frac{\pi}{6}$ punkt $P$ ma wysokość $\frac{1}{2}$. Dodanie $2\pi$ to pełny obrót: punkt wraca w to samo miejsce, więc wysokość się powtarza. Kółka na wykresie to $x - 2\pi$, $x + 2\pi$: $\sin(x + 2\pi) = \sin x$.'
+    state: { funkcja: sin, alfa: 30, okres: true, przeciwny: false }
+  - title: Krótszy obrót nie wystarczy
+    text: 'Przeciągnij punkt o pół obrotu, do $\frac{7\pi}{6}$: $P$ jest po przeciwnej stronie okręgu, więc sinus zmienia znak. Dlatego **okresem podstawowym** sinusa i cosinusa jest dopiero $2\pi$.'
+    state: { funkcja: sin, alfa: 210, okres: true, przeciwny: false }
+  - title: Tangens powtarza się co π
+    text: 'Tangens to iloraz $\frac{y}{x}$. Punkt naprzeciwko ma współrzędne $(-x, -y)$, a $\frac{-y}{-x} = \frac{y}{x}$ – oba punkty leżą na tej samej prostej przez środek. Dlatego $\operatorname{tg}(x + \pi) = \operatorname{tg} x$.'
+    focus: okres
+    state: { funkcja: tg, alfa: 45, okres: true, przeciwny: false }
+  - title: Asymptoty tangensa
+    text: 'Gdy $x$ zbliża się do $\frac{\pi}{2}$, punkt $P$ podchodzi pod oś $OY$: błękitny odcinek $x$ maleje do zera, więc iloraz $\frac{y}{x}$ rośnie bez ograniczeń. W samym $\frac{\pi}{2}$ tangens nie istnieje.'
+    state: { funkcja: tg, alfa: 75, okres: false, przeciwny: false }
+  - title: Rosnący, ale tylko na jednej gałęzi
+    text: 'Porównaj $\operatorname{tg}\frac{\pi}{4} = 1$ z $\operatorname{tg}\frac{3\pi}{4} = -1$: argument większy, wartość mniejsza. Po drodze wykres przeskoczył asymptotę – tangens rośnie w każdym przedziale z osobna, a nie w całej dziedzinie.'
+    state: { funkcja: tg, alfa: 135, okres: false, przeciwny: false }
+  - title: Kąt przeciwny – odbicie w osi OX
+    text: 'Punkt dla $-\frac{\pi}{6}$ to lustrzane odbicie punktu dla $\frac{\pi}{6}$ względem osi $OX$: to samo $x = \frac{\sqrt{3}}{2}$, przeciwne $y$. Stąd $\cos(-x) = \cos x$ (funkcja parzysta) i $\sin(-x) = -\sin x$ (nieparzysta).'
+    focus: przeciwny
+    state: { funkcja: obie, alfa: 30, okres: false, przeciwny: true }
+parts:
+  - id: okrag
+    name: Okrąg jednostkowy
+    text: 'Każda własność wykresu ma tu swoją przyczynę: pełny obrót, punkt naprzeciwko, odbicie w osi.'
+  - id: kat
+    name: Kąt x
+    text: 'Argument funkcji. Na wykresie odkładany na osi poziomej.'
+  - id: wykres
+    name: Wykres
+    text: 'Sinus i cosinus mają dziedzinę $\mathbb{R}$ i zbiór wartości $[-1, 1]$; tangens nie istnieje dla $x = \frac{\pi}{2} + k\pi$ i przyjmuje każdą wartość rzeczywistą.'
+  - id: okres
+    name: Okres T
+    text: 'Najmniejsze przesunięcie, po którym wartości się powtarzają: $2\pi$ dla sinusa i cosinusa, $\pi$ dla tangensa.'
+  - id: przeciwny
+    name: Kąt −x
+    text: 'Odbicie punktu $P$ w osi $OX$. Cosinus (współrzędna $x$) zostaje, sinus (współrzędna $y$) zmienia znak.'
+  - id: sinus
+    name: sin x
+    text: 'Wysokość punktu $P$.'
+  - id: cosinus
+    name: cos x
+    text: 'Wychylenie punktu $P$ w bok.'
 ```
 
 Zauważ dwie głębokie regularności wynikające wprost z geometrii okręgu jednostkowego:
@@ -122,6 +238,72 @@ tabs:
     linkLabel: Wróć do symetrii w układzie współrzędnych
   - label: Jak to się łączy ze wzorami redukcyjnymi?
     text: 'Gdy odbijasz punkt $(\cos\alpha, \sin\alpha)$ względem osi $OX$, $OY$ albo środka $(0, 0)$ (kąty $\pi \pm \alpha$, $2\pi - \alpha$), pierwsza współrzędna nadal pozostaje cosinusem, a druga sinusem – zmieniają się najwyżej znaki. Gdy natomiast obracasz ramię o $90^\circ$ lub $270^\circ$ (kąty $\frac{\pi}{2} \pm \alpha$, $\frac{3\pi}{2} \pm \alpha$), boki trójkąta prostokątnego zamieniają się miejscami (poziomy z pionowym), więc współrzędna $x$ przechodzi w $y$, czyli **cosinus zamienia się w sinus**, a **sinus w cosinus**.'
+```
+
+```scene
+model: matematyka/okrag-jednostkowy-i-sinusoida
+title: Wzory redukcyjne jako odbicia i obroty punktu P
+caption: 'Wybierz kąt i przeciągnij punkt P. Błękit to długość |cos α|, fiolet to długość |sin α| – sprawdź, na której osi lądują w trójkącie punktu P′.'
+height: 480
+params: { tryb: redukcja }
+controls:
+  - id: wzor
+    label: Kąt
+    type: choice
+    value: pi-a
+    options:
+      - { value: pi-a, label: π − α }
+      - { value: -a, label: −α }
+      - { value: pi+a, label: π + α }
+      - { value: 2pi-a, label: 2π − α }
+      - { value: pol+a, label: π/2 + α }
+      - { value: pol-a, label: π/2 − α }
+  - { id: alfa, label: Kąt α, type: slider, min: 0, max: 360, step: 5, value: 30, unit: '°' }
+steps:
+  - title: Znany wzór – kąt π − α
+    text: 'Punkt $P''$ dla kąta $\pi - \alpha$ to odbicie punktu $P$ w osi $OY$. Wysokość zostaje, a współrzędna $x$ zmienia znak: $\sin(\pi - \alpha) = \sin\alpha$, $\cos(\pi - \alpha) = -\cos\alpha$.'
+    state: { wzor: pi-a, alfa: 30 }
+  - title: Odbicie w osi OX
+    text: 'Kąt $-\alpha$ (to samo ramię co $2\pi - \alpha$) daje odbicie w osi $OX$: $x$ zostaje, $y$ zmienia znak. Stąd $\cos(-\alpha) = \cos\alpha$ i $\sin(-\alpha) = -\sin\alpha$.'
+    state: { wzor: -a, alfa: 30 }
+  - title: Pół obrotu
+    text: 'Kąt $\pi + \alpha$ przenosi punkt na drugą stronę środka: obie współrzędne zmieniają znak. Przy osi poziomej nazwa funkcji zawsze zostaje – błękit leży nadal poziomo, fiolet pionowo.'
+    state: { wzor: pi+a, alfa: 30 }
+  - title: Obrót o 90° – przyprostokątne zamieniają się miejscami
+    text: 'Dla $\alpha = 30^\circ$ mamy $P = \left(\frac{\sqrt{3}}{2}, \frac{1}{2}\right)$. Po obrocie o $90^\circ$ dłuższy, błękitny odcinek stoi **pionowo**, a krótszy, fioletowy leży **poziomo**: $P'' = \left(-\frac{1}{2}, \frac{\sqrt{3}}{2}\right)$.'
+    focus: obraz
+    state: { wzor: pol+a, alfa: 30 }
+  - title: Dlatego zmienia się nazwa funkcji
+    text: 'Nowa wysokość to stara szerokość: $\sin\left(\frac{\pi}{2} + \alpha\right) = \cos\alpha$. Nowa szerokość to stara wysokość, ale po lewej stronie osi $OY$: $\cos\left(\frac{\pi}{2} + \alpha\right) = -\sin\alpha$. Znak bierze się z ćwiartki, w której leży $P''$.'
+    state: { wzor: pol+a, alfa: 30 }
+  - title: Kąt dopełniający π/2 − α
+    text: 'Odbicie w prostej $y = x$ zamienia współrzędne miejscami bez zmiany znaków: $\sin\left(\frac{\pi}{2} - \alpha\right) = \cos\alpha$ i $\cos\left(\frac{\pi}{2} - \alpha\right) = \sin\alpha$.'
+    state: { wzor: pol-a, alfa: 30 }
+  - title: Wzór działa dla każdego α
+    text: 'Przeciągnij $P$ do innej ćwiartki, na przykład na $200^\circ$. Kąt pomocniczy przestał być ostry, ale równości w ramce nadal się zgadzają – to tożsamości, a kąt ostry służy tylko do ustalenia znaku.'
+    state: { wzor: pol+a, alfa: 200 }
+parts:
+  - id: punkt
+    name: Punkt P
+    text: 'Współrzędne $(\cos\alpha, \sin\alpha)$: błękitna przyprostokątna pozioma, fioletowa pionowa.'
+  - id: obraz
+    name: Punkt P′
+    text: 'Punkt kąta po redukcji. Jego trójkąt jest przystający do trójkąta punktu $P$ – kolory pokazują, która długość trafiła na którą oś.'
+  - id: przeksztalcenie
+    name: Odbicie albo obrót
+    text: 'Przy kątach $\pi \pm \alpha$, $2\pi - \alpha$ – odbicie (oś pozioma, nazwa funkcji zostaje). Przy $\frac{\pi}{2} \pm \alpha$ współrzędne zamieniają się miejscami (oś pionowa, funkcja zmienia się na kofunkcję).'
+  - id: wzor-sin
+    name: Wzór dla sinusa
+    text: 'Druga współrzędna punktu $P''$ wyrażona przez funkcje kąta $\alpha$.'
+  - id: wzor-cos
+    name: Wzór dla cosinusa
+    text: 'Pierwsza współrzędna punktu $P''$ wyrażona przez funkcje kąta $\alpha$.'
+  - id: kat
+    name: Kąty
+    text: 'Mały łuk to $\alpha$, większy (szary) to kąt po redukcji.'
+  - id: okrag
+    name: Okrąg jednostkowy
+    text: 'Odbicia i obroty o wielokrotność $90^\circ$ przeprowadzają go na siebie.'
 ```
 
 Sprawdź tę zamianę osi na konkretnym przykładzie liczbowym: weź kąt $\alpha = 30^\circ$ ($\frac{\pi}{6}$), któremu na okręgu jednostkowym odpowiada punkt $P = \left(\frac{\sqrt{3}}{2},\; \frac{1}{2}\right)$. Obróć ramię kąta o $90^\circ$ przeciwnie do ruchu wskazówek zegara, otrzymując kąt $90^\circ + 30^\circ = 120^\circ$ ($\frac{\pi}{2} + \frac{\pi}{6}$). W nowym położeniu dłuższy odcinek $\frac{\sqrt{3}}{2}$ stoi pionowo w górę, a krótszy odcinek $\frac{1}{2}$ kieruje się poziomo w lewo: nowy punkt to $P' = \left(-\frac{1}{2},\; \frac{\sqrt{3}}{2}\right)$. Odczytujemy stąd wprost:
@@ -263,6 +445,53 @@ steps:
     title: 'Odczytywanie liczby rozwiązań równania z wykresu'
     text: 'Narysuj wykres $y = \sin x$ na przedziale $[0, 2\pi]$ oraz poziomą prostą $y = m$ z suwakiem $m \in [-2, 2]$. Przesuwaj prostą w górę i w dół, licząc punkty przecięcia. Przekonasz się, że równanie $\sin x = m$ w przedziale $[0, 2\pi]$ ma $0$ rozwiązań dla $\lvert m \rvert > 1$, $1$ rozwiązanie dla $m = 1$ lub $m = -1$, $2$ rozwiązania dla $m \in (-1, 0) \cup (0, 1)$ oraz aż $3$ rozwiązania ($0, \pi, 2\pi$) dla $m = 0$.'
 done: Eksperyment zakończony – wykres pokazuje strukturę problemu, a wzory redukcyjne i okresowość pozwalają wyznaczyć dokładne rozwiązania!
+```
+
+```scene
+model: matematyka/okrag-jednostkowy-i-sinusoida
+title: 'Równanie cos x = −√2/2: prosta, okrąg i wykres'
+caption: 'Cosinus to współrzędna x punktu na okręgu, więc szukamy punktów okręgu leżących na pionowej prostej x = c. Suwak k przesuwa wyróżnione rozwiązania o pełne okresy.'
+height: 500
+params: { tryb: rownanie, funkcja: cos }
+controls:
+  - { id: c, label: Prawa strona c, type: slider, min: -1.5, max: 1.5, step: 0.05, value: -0.7071 }
+  - { id: k, label: Liczba k, type: slider, min: -1, max: 1, step: 1, value: 0 }
+steps:
+  - title: Pierwszy punkt
+    text: 'Prosta $x = -\frac{\sqrt{2}}{2}$ przecina okrąg w II ćwiartce w punkcie kąta $\pi - \frac{\pi}{4} = \frac{3\pi}{4}$.'
+    state: { c: -0.7071, pokaz: 1, k: 0 }
+  - title: Drugi punkt – odbicie w osi OX
+    text: 'Prosta pionowa przecina okrąg jeszcze raz, symetrycznie pod osią $OX$: w punkcie kąta $-\frac{3\pi}{4}$. To samo miejsce wskazuje kąt $\frac{5\pi}{4}$ (III ćwiartka).'
+    focus: seria-2
+    state: { c: -0.7071, pokaz: 2, k: 0 }
+  - title: Te same punkty na wykresie
+    text: 'Na wykresie cosinusa prosta $y = -\frac{\sqrt{2}}{2}$ przecina falę w nieskończenie wielu miejscach. Zielone punkty to obroty pierwszego rozwiązania o $2\pi$, różowe – drugiego.'
+    state: { c: -0.7071, pokaz: 3, k: 0 }
+  - title: Rozwiązania z przedziału od 0 do 2π
+    text: 'Dla $k = 1$ druga seria daje $-\frac{3\pi}{4} + 2\pi = \frac{5\pi}{4}$. W przedziale $[0, 2\pi]$ leżą więc dokładnie dwa rozwiązania: $\frac{3\pi}{4}$ i $\frac{5\pi}{4}$.'
+    state: { c: -0.7071, pokaz: 3, k: 1 }
+  - title: Kiedy rozwiązań nie ma
+    text: 'Przesuń suwak $c$ poza $1$ albo $-1$: prosta mija okrąg, bo żaden jego punkt nie ma współrzędnej większej od $1$. Równanie jest sprzeczne.'
+    state: { c: 1.2, pokaz: 3, k: 0 }
+parts:
+  - id: prosta
+    name: Prosta x = c
+    text: 'Wszystkie punkty o pierwszej współrzędnej $c$. Na wykresie odpowiada jej pozioma prosta $y = c$.'
+  - id: seria-1
+    name: Pierwsza seria
+    text: 'Punkt przecięcia nad osią $OX$ i wszystkie jego obroty o $2k\pi$.'
+  - id: seria-2
+    name: Druga seria
+    text: 'Punkt symetryczny względem osi $OX$ – łatwo o nim zapomnieć.'
+  - id: okres
+    name: Okres 2π
+    text: 'Pełny obrót wraca do tego samego punktu okręgu, więc do każdego rozwiązania wolno dodać $2k\pi$.'
+  - id: wykres
+    name: Wykres cosinusa
+    text: 'Każde przecięcie z prostą $y = c$ to jedno rozwiązanie równania.'
+  - id: okrag
+    name: Okrąg jednostkowy
+    text: 'Punkt kąta $x$ ma współrzędne $(\cos x, \sin x)$.'
 ```
 
 Połączmy teraz obraz graficzny z dokładnym rachunkiem w prostym równaniu trygonometrycznym – to bezpośredni pomost do pełnych metod rozwiązywania równań w jednej z najbliższych lekcji.

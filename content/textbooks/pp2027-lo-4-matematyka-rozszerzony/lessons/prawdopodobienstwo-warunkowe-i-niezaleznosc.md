@@ -17,6 +17,49 @@ Wyobraź sobie, że ktoś rzuca uczciwą sześcienną kostką do gry pod nieprze
 
 Teraz znajoma osoba zagląda pod kubek i podaje Ci jedną prawdziwą informację – zaszło zdarzenie $B$: „wypadła liczba parzysta”, czyli $B = \{2, 4, 6\}$. Jak ta nowa wiedza zmienia szanse na to, że pod kubkiem leży szóstka?
 
+```scene
+model: matematyka/bayes-siatka-1000-pacjentow
+title: Wskazówka zawęża świat
+caption: 'Sześć kratek to sześć wyników rzutu kostką. Kolor – zdarzenie $A$ (szóstka), pełna kratka – wynik zgodny ze wskazówką. Przycisk w scenie wykreśla wyniki, które wskazówka wyklucza.'
+height: 400
+markers: false
+params: { tryb: kostki, zdarzenieA: szostka, zdarzenieB: parzysta }
+controls:
+  - id: warunek
+    label: Co wiemy
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: nic – cała Ω }
+      - { value: B, label: wskazówka zaszła }
+steps:
+  - title: Kubek zakryty
+    text: 'Sześć równie prawdopodobnych wyników. Szóstka – zdarzenie $A$ – to jedna kratka z sześciu: $P(A) = \frac{1}{6}$.'
+    state: { pokaz: A, warunek: brak, zdarzenieB: parzysta, nazwaB: B }
+  - title: Wskazówka B
+    text: '„Wypadła liczba parzysta” – pełne zostają tylko kratki $2$, $4$ i $6$. To zdarzenie $B$.'
+    state: { pokaz: 'A,B', warunek: brak, zdarzenieB: parzysta, nazwaB: B }
+  - title: Nowy, mniejszy świat
+    text: 'Wiemy, że zaszło $B$, więc $1$, $3$ i $5$ są wykreślone. Szóstka to teraz jedna kratka z trzech: $P(A \mid B) = \frac{1}{3}$ – dwa razy więcej niż przed wskazówką.'
+    state: { pokaz: 'A,B', warunek: B, zdarzenieB: parzysta, nazwaB: B }
+  - title: Inna wskazówka
+    text: '„Wypadła liczba nieparzysta” (zdarzenie $C$): w świecie $\{1, 3, 5\}$ nie ma szóstki, więc $P(A \mid C) = 0$.'
+    state: { pokaz: 'A,B', warunek: B, zdarzenieB: nieparzysta, nazwaB: C }
+parts:
+  - id: a-i-b
+    name: Szóstka
+    text: 'Wynik sprzyjający zdarzeniu $A$.'
+  - id: b-bez-a
+    name: Wskazówka
+    text: 'Wyniki zgodne ze wskazówką, ale bez szóstki.'
+  - id: wynik
+    name: Prawdopodobieństwo
+    text: 'Liczba kolorowych kratek przez liczbę kratek w bieżącym świecie.'
+  - id: przycisk
+    name: Wskazówka zaszła
+    text: 'Przełącza między całą przestrzenią $\Omega$ a światem zawężonym do wskazówki.'
+```
+
 1. Wyniki nieparzyste $1, 3, 5$ przestały być możliwe – zostały całkowicie **wykreślone** z gry.
 2. Naszym nowym, zawężonym światem możliwości stał się zbiór $B = \{2, 4, 6\}$, liczący już tylko $3$ jednakowo prawdopodobne wyniki.
 3. Wewnątrz tego nowego świata $B$ zdarzeniu $A$ sprzyjają wyłącznie te wyniki, które należą jednocześnie do $A$ **oraz** do $B$, czyli część wspólna $A \cap B = \{6\}$ (jeden wynik).
@@ -91,6 +134,50 @@ text: |
   Prawdopodobieństwo $P(A \mid B)$ (że kierowca autobusu ma prawo jazdy) wynosi niemal $100\%$, podczas gdy prawdopodobieństwo $P(B \mid A)$ (że posiadacz prawa jazdy jest kierowcą autobusu) stanowi zaledwie ułamek procenta! Te dwie liczby opisują zupełnie różne pytania.
 ```
 
+```scene
+model: matematyka/bayes-siatka-1000-pacjentow
+title: Dwie kostki – warunek w mianowniku
+caption: 'Tabelka $36$ par: wiersz – biała kostka, kolumna – czarna. Kolor – $A$ (suma oczek $8$), pełna kratka – $B$ (co najmniej jedna szóstka). Wybierz, które zdarzenie jest warunkiem.'
+height: 430
+markers: false
+params: { tryb: kostki, zdarzenieA: suma-8, zdarzenieB: szostka-min-1 }
+controls:
+  - id: warunek
+    label: Warunek
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: brak – cała Ω }
+      - { value: B, label: "wiemy, że zaszło B" }
+      - { value: A, label: "wiemy, że zaszło A" }
+steps:
+  - title: Pięć par o sumie 8
+    text: 'Kolorowe kratki leżą na jednej ukośnej: $(2, 6), (3, 5), (4, 4), (5, 3), (6, 2)$. Stąd $P(A) = \frac{5}{36}$.'
+    state: { pokaz: A, warunek: brak }
+  - title: Jedenaście par z szóstką
+    text: 'Pełne kratki to ostatni wiersz i ostatnia kolumna – razem $6 + 6 - 1 = 11$, bo para $(6, 6)$ leży w obu. Część wspólna $A \cap B$ to tylko $(2, 6)$ i $(6, 2)$.'
+    state: { pokaz: 'A,B', warunek: brak }
+  - title: Warunek B
+    text: 'Zostaje świat $11$ pełnych kratek. Kolorowe są w nim dwie: $P(A \mid B) = \frac{2}{11}$.'
+    state: { pokaz: 'A,B', warunek: B }
+  - title: Zamiana ról
+    text: 'Teraz warunkiem jest $A$: zostaje świat $5$ kratek na ukośnej, a pełne są w nim dwie. $P(B \mid A) = \frac{2}{5}$ – zupełnie inna liczba niż $\frac{2}{11}$, bo zmienił się mianownik.'
+    state: { pokaz: 'A,B', warunek: A }
+parts:
+  - id: a-i-b
+    name: Część wspólna A ∩ B
+    text: 'Pary o sumie $8$ z co najmniej jedną szóstką: $(2, 6)$ i $(6, 2)$.'
+  - id: a-bez-b
+    name: A bez B
+    text: 'Suma $8$ bez szóstki: $(3, 5), (4, 4), (5, 3)$.'
+  - id: b-bez-a
+    name: B bez A
+    text: 'Pary z szóstką, których suma nie wynosi $8$.'
+  - id: wynik
+    name: Prawdopodobieństwo warunkowe
+    text: 'Licznik – część wspólna, mianownik – liczba kratek zdarzenia, które jest warunkiem.'
+```
+
 Sprawdźmy tę asymetrię oraz obliczanie prawdopodobieństwa warunkowego w konkretnym doświadczeniu z dwiema kostkami.
 
 ```derivation
@@ -154,6 +241,49 @@ $$
 P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{\frac{1}{6}}{\frac{1}{2}} = \frac{1}{3} = P(A)
 $$
 
+```scene
+model: matematyka/bayes-siatka-1000-pacjentow
+title: Kiedy wskazówka niczego nie zmienia
+caption: 'Jedna kostka. Kolor – zdarzenie $A$, pełna kratka – $B$ (liczba parzysta). Porównaj udział kolorowych kratek w całej $\Omega$ i w świecie $B$.'
+height: 400
+markers: false
+params: { tryb: kostki, zdarzenieA: wieksza-4, zdarzenieB: parzysta, niezaleznosc: true }
+controls:
+  - id: warunek
+    label: Co wiemy
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: nic – cała Ω }
+      - { value: B, label: zaszło B }
+steps:
+  - title: Więcej niż 4 oczka
+    text: '$A = \{5, 6\}$ to dwie kratki z sześciu: $P(A) = \frac{1}{3}$.'
+    state: { pokaz: A, warunek: brak, zdarzenieA: wieksza-4, zdarzenieB: parzysta }
+  - title: Świat liczb parzystych
+    text: 'Po wskazówce „parzysta” zostają $2$, $4$, $6$, a kolorowa jest jedna z nich: $P(A \mid B) = \frac{1}{3}$. Proporcja się nie zmieniła – zdarzenia są niezależne.'
+    state: { pokaz: 'A,B', warunek: B, zdarzenieA: wieksza-4, zdarzenieB: parzysta }
+  - title: Rozłączne to nie niezależne
+    text: '$A$ – „jedynka”, $B$ – „szóstka”. Zdarzenia nie mają wspólnych wyników, a po wskazówce $B$ jedynka znika całkiem: $P(A \mid B) = 0 < \frac{1}{6} = P(A)$. Wykluczanie się to skrajna zależność.'
+    state: { pokaz: 'A,B', warunek: B, zdarzenieA: jedynka, zdarzenieB: szostka }
+  - title: Twoja kolej
+    text: '$A$ – „szóstka”, $B$ – „liczba parzysta”. Czy te zdarzenia są niezależne? Przewiduj, a potem włącz warunek przyciskiem w scenie i porównaj $P(A \mid B)$ z $P(A)$.'
+    state: { pokaz: 'A,B', warunek: brak, zdarzenieA: szostka, zdarzenieB: parzysta }
+parts:
+  - id: a-i-b
+    name: A i B
+    text: 'Wyniki sprzyjające obu zdarzeniom naraz.'
+  - id: b-bez-a
+    name: B bez A
+    text: 'Wyniki ze świata $B$, które nie sprzyjają $A$.'
+  - id: wynik
+    name: Prawdopodobieństwo
+    text: 'Udział kolorowych kratek w bieżącym świecie.'
+  - id: niezaleznosc
+    name: Porównanie z P(A)
+    text: 'Czy wskazówka zmieniła szansę: równość oznacza niezależność, nierówność – zależność dodatnią albo ujemną.'
+```
+
 Zdarzyło się coś niezwykłego: informacja, że wynik jest parzysty, **w ogóle nie zmieniła** prawdopodobieństwa tego, że wynik jest większy od $4$! Dlaczego? Ponieważ wśród wszystkich sześciu liczb dokładnie jedna trzecia ($2$ z $6$) jest większa od $4$, i wśród trzech liczb parzystych $\{2, 4, 6\}$ **również** dokładnie jedna trzecia ($1$ z $3$, mianowicie $6$) jest większa od $4$. Proporcja pozostała nienaruszona!
 
 Jeżeli równość $P(A \mid B) = P(A)$ pomnożymy obustronnie przez $P(B)$, otrzymamy elegancką, w pełni symetryczną równość, która nie wymaga nawet dzielenia przez $P(B)$ i dlatego stanowi oficjalną definicję niezależności zdarzeń:
@@ -198,6 +328,63 @@ Zobacz teraz, jak test niezależności i interpretacja zależności działają w
 | **Uprawia sport ($S$)** | $72$ | $48$ | $120$ |
 | **Nie uprawia sportu ($S'$)** | $38$ | $42$ | $80$ |
 | **Razem** | $110$ | $90$ | $200$ |
+
+```scene
+model: matematyka/bayes-siatka-1000-pacjentow
+title: 200 uczniów w kratkach
+caption: 'Każda kratka to jeden uczeń z ankiety. Kolor – uprawia sport ($S$), pełna kratka – śpi co najmniej $7$ godzin ($W$). Suwak zmienia liczbę osób w $S \cap W$ przy tych samych sumach w wierszach i kolumnach tabeli.'
+height: 440
+markers: false
+params: { tryb: tabela, n: 200, na: 120, nb: 110 }
+controls:
+  - { id: ab, label: Uczniowie w S i W, type: slider, min: 30, max: 110, step: 1, value: 72 }
+  - id: warunek
+    label: Kogo liczymy
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: wszystkich }
+      - { value: A, label: tylko S }
+      - { value: nieA, label: tylko S′ }
+steps:
+  - title: Cała ankieta
+    text: 'Pełnych kratek jest $110$ z $200$, więc $P(W) = 55\%$. Kolorowych (sport) – $120$.'
+    state: { ab: 72, warunek: brak, niezaleznosc: false }
+  - title: Tylko sportowcy
+    text: 'Zawężamy świat do $S$: wśród $120$ kolorowych kratek pełnych jest $72$. $P(W \mid S) = 60\% > 55\%$.'
+    state: { ab: 72, warunek: A, niezaleznosc: true }
+  - title: Bez sportu
+    text: 'W świecie $S''$ pełnych kratek jest $38$ z $80$: $P(W \mid S'') = 47{,}5\%$. Wśród niesportowców wysypia się mniejsza część.'
+    state: { ab: 72, warunek: nieA, niezaleznosc: true }
+  - title: Test iloczynu
+    text: 'Bez warunku: $P(S \cap W) = 0{,}36$, a $P(S) \cdot P(W) = 0{,}33$. Część wspólna jest większa, niż dawałby przypadek – zależność dodatnia.'
+    state: { ab: 72, warunek: brak, niezaleznosc: true }
+  - title: Gdyby sport nie miał związku
+    text: 'Przy $66$ osobach w $S \cap W$ mamy $\frac{66}{120} = 55\% = P(W)$ – sportowcy wysypialiby się tak samo jak wszyscy. To niezależność: $0{,}33 = 0{,}6 \cdot 0{,}55$.'
+    state: { ab: 66, warunek: A, niezaleznosc: true }
+  - title: Twoja kolej
+    text: 'Przesuń suwak tak, żeby sport „utrudniał” sen. Od jakiej liczby osób w $S \cap W$ zaczyna się zależność ujemna?'
+    state: { ab: 72, warunek: A, niezaleznosc: true }
+parts:
+  - id: a-i-b
+    name: S i W
+    text: 'Uprawiają sport i śpią co najmniej $7$ godzin.'
+  - id: a-bez-b
+    name: S bez W
+    text: 'Uprawiają sport, ale śpią krócej.'
+  - id: b-bez-a
+    name: W bez S
+    text: 'Nie uprawiają sportu, ale się wysypiają.'
+  - id: reszta
+    name: Ani S, ani W
+    text: 'Bez sportu i z krótkim snem.'
+  - id: wynik
+    name: Prawdopodobieństwo w bieżącym świecie
+    text: 'Udział pełnych kratek w świecie, do którego zawęża warunek.'
+  - id: niezaleznosc
+    name: Porównanie
+    text: 'Z warunkiem – porównanie z $P(W)$; bez warunku – $P(S \cap W)$ wobec $P(S) \cdot P(W)$.'
+```
 
 ```derivation
 title: 'Przykład 3: Badanie i interpretacja zależności na podstawie tabeli danych'

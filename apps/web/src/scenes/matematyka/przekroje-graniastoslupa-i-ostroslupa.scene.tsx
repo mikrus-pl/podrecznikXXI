@@ -31,6 +31,27 @@
  *      `kat: trojkat` – łuk kąta dobiera się do podświetlonego trójkąta (1 → kąt ściany, 2 → kąt krawędzi).
  * Wszystkie liczby liczone z modelu; długości zapisywane dokładnie (5√2, 4√3) z przybliżeniem.
  *
+ * TRYB PRZEKROJU PŁASZCZYZNĄ (`widok: przekroj`, dodatek zespołu R4b – LO kl. IV rozszerzony; dawne widoki bez zmian):
+ *   bryła prawidłowa (`bryla`: "graniastoslup" domyślnie | "ostroslup", `n` 3 | 4 | 6, `a`, `H` – liczba albo napis
+ *   „6√3”) z literami jak w liceum: A, B, C… w podstawie, A′, B′… u góry (graniastosłup) albo S (wierzchołek
+ *   ostrosłupa), O – środek podstawy (O′ – środek górnej). Płaszczyzna tnie bryłę, a wielokąt przekroju scena liczy
+ *   sama (część wspólna płaszczyzny z krawędziami) – reguła równoległych śladów domyka się więc „z rachunku”.
+ *   `punkty` – dodatkowe punkty: „M=B'C'” (środek), „P=SN:0.25” (część odcinka od S), „P=SN:przekroj” (przecięcie
+ *     odcinka SN z płaszczyzną przekroju);
+ *   `przekroj` – „B,D,M” (płaszczyzna przez trzy punkty) | „A,B” + `nachylenie` (stopnie: płaszczyzna przez AB
+ *     pochylona do podstawy w stronę bryły) | „poziomo” + `wys` (równoległa do podstawy na wysokości `wys`);
+ *   `nazwy` – litery nowych wierzchołków przekroju wg krawędzi: „K=SC, L=SD”;
+ *   `etap` – 0: tylko dane punkty, 1: + boki łączące dane punkty na jednej ścianie, 2: cały obrys (nowe boki
+ *     przerywane), 3: wypełniony przekrój (domyślnie);
+ *   `pomocniczy` – trójkąt pomocniczy „C',C,B” (fiolet; kąt prosty zaznacza się sam), `kat` – wierzchołek łuku kąta
+ *     (domyślnie trzeci punkt trójkąta, „brak” – bez łuku); `odcinki` – przerywane odcinki pomocnicze „SO, OM”;
+ *   `wyjmij` – "trojkat" (domyślnie, gdy jest `pomocniczy`) | "przekroj" (przekrój w prawdziwym kształcie: boki,
+ *     kąty proste, wysokość trapezu/trójkąta, przekątne rombu) | "brak";
+ *   `licz` – lista po przecinku: typ (rodzaj figury), pole, kat (kąt płaszczyzny z podstawą), rzut (P · cos φ),
+ *     trojkat (boki trójkąta pomocniczego); `nazwa` – podpis przekroju („BMND”); `wynik: false` – „?” zamiast liczb;
+ *   `rzut: true` – rzut prostokątny przekroju na podstawę; `obrot`, `pochyl`, `litery`, `jedn` jak w widoku bryły.
+ *   Elementy (id): "bryla", "przekroj", "trojkat", "kat", "odcinki", "rzut", "wyjety" (płaski przekrój), "obliczenia".
+ *
  * Elementy (id → YAML `parts`): "wysokosc", "wysokosc-sciany", "krawedz-boczna", "polowa-boku" (OM),
  *   "polowa-przekatnej" (OA), "polowa-krawedzi" (MA), "podstawa", "sciany-boczne", "trojkat", "kat", "obliczenia",
  *   "ostroslupy", "graniastoslup", "piasek", "przekatna-sciany", "przekatna-podstawy", "przekatna-bryly";
@@ -89,6 +110,7 @@ import {
   type Kawalek,
   type P2,
   type V3,
+  wektorowy,
 } from "./przekroje-graniastoslupa-i-ostroslupa-wspolne";
 
 const C_H = P.accent;
@@ -285,6 +307,11 @@ function Odcinek({
 }
 
 export default function PrzekrojeGraniastoslupaIOstroslupa() {
+  const widok = String(useSceneValue<unknown>("widok", "bryla"));
+  return widok === "przekroj" ? <WidokPrzekroju /> : <WidokBryly />;
+}
+
+function WidokBryly() {
   const scene = useScene();
   const widok = String(useSceneValue<unknown>("widok", "bryla"));
   const pryzma = String(useSceneValue<unknown>("bryla", "ostroslup")) === "graniastoslup";
@@ -1061,6 +1088,723 @@ export default function PrzekrojeGraniastoslupaIOstroslupa() {
           label={porcjeT < 3 ? "Przesyp ostrosłup" : "Od nowa"}
           onClick={() => scene.setValue("porcje", porcjeT < 3 ? porcjeT + 1 : 0)}
         />
+      )}
+    </SvgStage>
+  );
+}
+
+/* ═════════════════════════ TRYB PRZEKROJU PŁASZCZYZNĄ (zespół R4b, `widok: przekroj`) ═════════════════════════ */
+
+/** Liczba z YAML-u: 6, 10,5, „6√3”, „4√3”. */
+function liczbaZPierw(v: unknown, d: number): number {
+  if (typeof v === "number" && Number.isFinite(v)) return v;
+  if (typeof v === "string") {
+    const s = v.replace(/,/g, ".").replace(/\s/g, "");
+    const m = s.match(/^(\d*\.?\d*)√(\d+(?:\.\d+)?)$/);
+    if (m) return (m[1] ? Number(m[1]) : 1) * Math.sqrt(Number(m[2]));
+    const x = Number(s);
+    if (s && Number.isFinite(x)) return x;
+  }
+  return d;
+}
+/** Nazwy punktów w napisie: „B'C'” → ["B'", "C'"]; prim może być ' albo ′. */
+const tokeny = (s: string) => (s.match(/[A-Z](?:'|′)?/g) ?? []).map((t) => t.replace("′", "'"));
+/** Litera z primem do wyświetlenia. */
+const nazwaWysw = (s: string) => s.replace("'", "′");
+
+interface Plaszczyzna {
+  p0: V3;
+  n: V3;
+}
+
+/** Część wspólna płaszczyzny i bryły wypukłej: wierzchołki wielokąta przekroju w kolejności obiegu. */
+function przekrojBryly(kraw: [V3, V3][], pl: Plaszczyzna, skala: number): V3[] {
+  const eps = 1e-7 * skala;
+  const out: V3[] = [];
+  const dodajPkt = (p: V3) => {
+    if (!out.some((q) => dlugosc(odejmij(p, q)) < 1e-5 * skala)) out.push(p);
+  };
+  for (const [u, v] of kraw) {
+    const du = skalarny(pl.n, odejmij(u, pl.p0));
+    const dv = skalarny(pl.n, odejmij(v, pl.p0));
+    if (Math.abs(du) < eps) dodajPkt(u);
+    if (Math.abs(dv) < eps) dodajPkt(v);
+    if ((du > eps && dv < -eps) || (du < -eps && dv > eps)) dodajPkt(dodaj(u, razy(odejmij(v, u), du / (du - dv))));
+  }
+  if (out.length < 3) return out;
+  const c = srednia(out);
+  const e1 = jednostkowy(odejmij(out[0]!, c));
+  const e2 = jednostkowy(wektorowy(pl.n, e1));
+  return out
+    .map((p) => ({ p, a: Math.atan2(skalarny(odejmij(p, c), e2), skalarny(odejmij(p, c), e1)) }))
+    .sort((x, y) => x.a - y.a)
+    .map((x) => x.p);
+}
+
+/** Pole wielokąta płaskiego w przestrzeni. */
+function poleWielokata(pts: V3[]): number {
+  let s: V3 = [0, 0, 0];
+  pts.forEach((p, i) => {
+    s = dodaj(s, wektorowy(p, pts[(i + 1) % pts.length]!));
+  });
+  return dlugosc(s) / 2;
+}
+
+/** Rodzaj wielokąta przekroju (z długości boków i równoległości). */
+function rodzaj(pts: V3[]): string {
+  const n = pts.length;
+  const bok = (i: number) => odejmij(pts[(i + 1) % n]!, pts[i]!);
+  const L = pts.map((_, i) => dlugosc(bok(i)));
+  const rowne = (a: number, b: number) => Math.abs(a - b) < 1e-6 * Math.max(a, b, 1);
+  const rownolegle = (i: number, j: number) => dlugosc(wektorowy(jednostkowy(bok(i)), jednostkowy(bok(j)))) < 1e-6;
+  const prosty = (i: number) => Math.abs(skalarny(jednostkowy(bok(i)), jednostkowy(bok((i + 1) % n)))) < 1e-6;
+  if (n === 3) {
+    const [a, b, c] = L as [number, number, number];
+    const ktoryProsty = [0, 1, 2].some(prosty);
+    if (rowne(a, b) && rowne(b, c)) return "trójkąt równoboczny";
+    const rr = rowne(a, b) || rowne(b, c) || rowne(a, c);
+    if (ktoryProsty) return rr ? "trójkąt prostokątny równoramienny" : "trójkąt prostokątny";
+    return rr ? "trójkąt równoramienny" : "trójkąt";
+  }
+  if (n === 4) {
+    const p1 = rownolegle(0, 2);
+    const p2 = rownolegle(1, 3);
+    const wszystkieRowne = L.every((x) => rowne(x, L[0]!));
+    if (p1 && p2) {
+      if (prosty(0)) return wszystkieRowne ? "kwadrat" : "prostokąt";
+      return wszystkieRowne ? "romb" : "równoległobok";
+    }
+    if (p1 || p2) {
+      const [r1, r2] = p1 ? [1, 3] : [0, 2];
+      if ([0, 1, 2, 3].some(prosty)) return "trapez prostokątny";
+      return rowne(L[r1]!, L[r2]!) ? "trapez równoramienny" : "trapez";
+    }
+    return "czworokąt";
+  }
+  if (n === 5) return "pięciokąt";
+  if (n === 6) return L.every((x) => rowne(x, L[0]!)) ? "sześciokąt (boki równe)" : "sześciokąt";
+  return "wielokąt";
+}
+
+/** Rzut wielokąta płaskiego na jego własną płaszczyznę: współrzędne 2D (u, v). */
+function plaskie(pts: V3[], dolA: number, dolB: number): P2[] {
+  // oś u wzdłuż boku dolA → dolB, oś v prostopadła w płaszczyźnie, w stronę reszty wielokąta
+  const a = pts[dolA]!;
+  const u = jednostkowy(odejmij(pts[dolB]!, a));
+  const nrm = jednostkowy(wektorowy(odejmij(pts[dolB]!, a), odejmij(srednia(pts), a)));
+  const v = jednostkowy(wektorowy(nrm, u));
+  return pts.map((p) => [skalarny(odejmij(p, a), u), skalarny(odejmij(p, a), v)] as P2);
+}
+
+const katPrzy = (A: V3, V: V3, B: V3) => Math.acos(clamp(skalarny(jednostkowy(odejmij(A, V)), jednostkowy(odejmij(B, V))), -1, 1)) / RAD;
+
+function WidokPrzekroju() {
+  const scene = useScene();
+  const pryzma = String(useSceneValue<unknown>("bryla", "graniastoslup")) !== "ostroslup";
+  const nRaw = Math.round(num(useSceneValue<unknown>("n", 4), 4));
+  const n = nRaw === 3 || nRaw === 6 ? nRaw : 4;
+  const a = clamp(liczbaZPierw(useSceneValue<unknown>("a", 6), 6), 0.5, 1000);
+  const H = clamp(liczbaZPierw(useSceneValue<unknown>("H", a), a), 0.2, 1000);
+  const punktyTxt = String(useSceneValue<unknown>("punkty", ""));
+  const przekrojTxt = String(useSceneValue<unknown>("przekroj", ""));
+  const nachylenie = num(useSceneValue<unknown>("nachylenie", NaN), NaN);
+  const wys = liczbaZPierw(useSceneValue<unknown>("wys", H / 2), H / 2);
+  const nazwyTxt = String(useSceneValue<unknown>("nazwy", ""));
+  const etap = Math.round(clamp(num(useSceneValue<unknown>("etap", 3), 3), 0, 3));
+  const pomocTxt = String(useSceneValue<unknown>("pomocniczy", ""));
+  const katTxt = String(useSceneValue<unknown>("kat", ""));
+  const odcinkiTxt = String(useSceneValue<unknown>("odcinki", ""));
+  const wyjmijRaw = String(useSceneValue<unknown>("wyjmij", "auto"));
+  const licz = String(useSceneValue<unknown>("licz", ""));
+  const rzutOn = bool(useSceneValue<unknown>("rzut", false), false);
+  const nazwaTxt = String(useSceneValue<unknown>("nazwa", ""));
+  const wynik = bool(useSceneValue<unknown>("wynik", true), true);
+  const obrot = num(useSceneValue<unknown>("obrot", 30), 30);
+  const pochyl = clamp(num(useSceneValue<unknown>("pochyl", 22), 22), 0, 90);
+  const litery = bool(useSceneValue<unknown>("litery", true), true);
+  const jedn = String(useSceneValue<unknown>("jedn", "cm"));
+
+  /* ── obrót przeciągnięciem (jak w widoku bryły) ── */
+  const [dAz, setDAz] = useState(0);
+  const drag = useRef<{ x: number; az: number } | null>(null);
+  const przeciagnieto = useRef(false);
+  useEffect(() => {
+    setDAz(0);
+  }, [scene.step, obrot]);
+  const onDown = (e: PointerEvent<SVGSVGElement>) => {
+    drag.current = { x: e.clientX, az: dAz };
+    przeciagnieto.current = false;
+  };
+  const onMove = (e: PointerEvent<SVGSVGElement>) => {
+    const g = drag.current;
+    if (!g || (e.pointerType === "mouse" && !(e.buttons & 1))) return;
+    const dx = e.clientX - g.x;
+    if (Math.abs(dx) > 4) {
+      przeciagnieto.current = true;
+      setDAz(g.az + dx * 0.6);
+    }
+  };
+  const onUp = () => {
+    drag.current = null;
+  };
+
+  const [svgRef, size] = useElementSize<SVGSVGElement>();
+  const VH = size.w && size.w < 440 ? 380 : 440;
+  const W = viewWidth(size, VH, 330, 900);
+  const side = W >= 700;
+  const narrow = W < 460;
+  const fs = narrow ? 14 : 15;
+  const tw = useTween([obrot + dAz, pochyl], 7, scene.motion > 0);
+  const cam: Kamera = { az: tw[0]! * RAD, el: tw[1]! * RAD };
+  const d = kierunekWidza(cam);
+
+  /* ── bryła i nazwane punkty ── */
+  const base = podstawa(n, a, 0);
+  const pts = new Map<string, V3>();
+  const kraw: [V3, V3][] = [];
+  base.forEach((p, i) => pts.set(LITERY[i]!, p));
+  pts.set("O", [0, 0, 0]);
+  let kaw: Kawalek;
+  if (pryzma) {
+    const top = podstawa(n, a, H);
+    top.forEach((p, i) => pts.set(`${LITERY[i]!}'`, p));
+    pts.set("O'", [0, H, 0]);
+    kaw = graniastoslupK(base, top);
+    base.forEach((p, i) => kraw.push([p, base[(i + 1) % n]!], [top[i]!, top[(i + 1) % n]!], [p, top[i]!]));
+  } else {
+    const S: V3 = [0, H, 0];
+    pts.set("S", S);
+    kaw = ostroslupK(base, S);
+    base.forEach((p, i) => kraw.push([p, base[(i + 1) % n]!], [p, S]));
+  }
+  const wierzcholki = new Set(pts.keys());
+  const dodatkowe: string[] = [];
+  /** punkty „P=SN:przekroj” – przecięcie odcinka SN z płaszczyzną przekroju (liczone po wyznaczeniu płaszczyzny) */
+  const odlozone: { nazwa: string; X: string; Y: string }[] = [];
+  for (const def of punktyTxt.split(",")) {
+    const [lewa, prawa] = def.split("=");
+    if (!lewa || !prawa) continue;
+    const nazwa = tokeny(lewa)[0];
+    const [odc, tStr] = prawa.split(":");
+    const tk = tokeny(odc ?? "");
+    if (!nazwa || tk.length < 2) continue;
+    if (tStr && /przekr/.test(tStr)) {
+      odlozone.push({ nazwa, X: tk[0]!, Y: tk[1]! });
+      continue;
+    }
+    const P1 = pts.get(tk[0]!);
+    const P2 = pts.get(tk[1]!);
+    if (!P1 || !P2) continue;
+    const t = tStr !== undefined ? num(tStr.replace(",", "."), 0.5) : 0.5;
+    pts.set(nazwa, dodaj(P1, razy(odejmij(P2, P1), t)));
+    dodatkowe.push(nazwa);
+  }
+  const skala = Math.max(a, H);
+  const pt = (s: string) => pts.get(s);
+
+  /* ── płaszczyzna przekroju ── */
+  let pl: Plaszczyzna | null = null;
+  let dane: string[] = [];
+  const tkP = tokeny(przekrojTxt);
+  if (/poziom/.test(przekrojTxt)) pl = { p0: [0, wys, 0], n: [0, 1, 0] };
+  else if (tkP.length >= 3) {
+    const [A, B, C] = tkP.slice(0, 3).map(pt);
+    if (A && B && C) {
+      const nn = wektorowy(odejmij(B, A), odejmij(C, A));
+      if (dlugosc(nn) > 1e-9 * skala * skala) pl = { p0: A, n: jednostkowy(nn) };
+    }
+    dane = tkP;
+  } else if (tkP.length === 2 && Number.isFinite(nachylenie)) {
+    const [A, B] = tkP.map(pt);
+    if (A && B) {
+      const k = jednostkowy(odejmij(B, A));
+      const mid = srodek(A, B);
+      let u = jednostkowy(wektorowy(k, [0, 1, 0]));
+      if (skalarny(u, odejmij([0, mid[1], 0], mid)) < 0) u = razy(u, -1);
+      const phi = clamp(nachylenie, 0.5, 89.5) * RAD;
+      const w = dodaj(razy(u, Math.cos(phi)), [0, Math.sin(phi), 0]);
+      pl = { p0: A, n: jednostkowy(wektorowy(k, w)) };
+    }
+    dane = tkP;
+  }
+  for (const o of odlozone) {
+    const X = pts.get(o.X);
+    const Y = pts.get(o.Y);
+    if (!pl || !X || !Y) continue;
+    const dx = skalarny(pl.n, odejmij(X, pl.p0));
+    const dy = skalarny(pl.n, odejmij(Y, pl.p0));
+    if (Math.abs(dx - dy) < 1e-12 || dx * dy > 0) continue;
+    pts.set(o.nazwa, dodaj(X, razy(odejmij(Y, X), dx / (dx - dy))));
+    dodatkowe.push(o.nazwa);
+  }
+  const wiel0 = pl ? przekrojBryly(kraw, pl, skala) : [];
+  const jestPrzekroj = wiel0.length >= 3;
+
+  /* nazwy wierzchołków przekroju: nazwany punkt albo `nazwy` („K=SC, L=SD” – punkt na krawędzi SC to K) */
+  const mapaNazw: { nazwa: string; P: V3; Q: V3 }[] = [];
+  for (const def of nazwyTxt.split(",")) {
+    const [lewa, prawa] = def.split("=");
+    const nazwa = tokeny(lewa ?? "")[0];
+    const tk = tokeny(prawa ?? "");
+    const P1 = tk[0] ? pt(tk[0]) : undefined;
+    const P2 = tk[1] ? pt(tk[1]) : undefined;
+    if (nazwa && P1 && P2) mapaNazw.push({ nazwa, P: P1, Q: P2 });
+  }
+  const nazwij = (p: V3): string | null => {
+    for (const [k, q] of pts) if (dlugosc(odejmij(p, q)) < 1e-5 * skala) return k;
+    for (const m of mapaNazw) {
+      const dv = odejmij(m.Q, m.P);
+      const t = skalarny(odejmij(p, m.P), dv) / skalarny(dv, dv);
+      if (t > 1e-6 && t < 1 - 1e-6 && dlugosc(odejmij(p, dodaj(m.P, razy(dv, t)))) < 1e-5 * skala) return m.nazwa;
+    }
+    return null;
+  };
+  /* kolejność obiegu jak w lekcji: od pierwszego danego punktu, w stronę najwcześniej podanego sąsiada */
+  let wiel = wiel0;
+  {
+    const nz = wiel0.map(nazwij);
+    const m = wiel0.length;
+    const st = dane.length ? nz.indexOf(dane[0]!) : -1;
+    if (st >= 0 && m >= 3) {
+      const ranga = (x: string | null) => (x && dane.includes(x) ? dane.indexOf(x) : 99);
+      const naprzod = ranga(nz[(st + 1) % m]!) <= ranga(nz[(st + m - 1) % m]!);
+      wiel = Array.from({ length: m }, (_, i) => wiel0[(st + (naprzod ? i : m - i)) % m]!);
+    }
+  }
+  const nazwyWiel = wiel.map(nazwij);
+  const dany = (i: number) => {
+    const nz = nazwyWiel[i];
+    return !!nz && dane.includes(nz);
+  };
+
+  /* ── trójkąt pomocniczy i odcinki ── */
+  const tkT = tokeny(pomocTxt);
+  const troj = tkT.length >= 3 && tkT.slice(0, 3).every((s) => pts.has(s)) ? (tkT.slice(0, 3) as [string, string, string]) : null;
+  const katV = /brak/.test(katTxt) ? null : (tokeny(katTxt)[0] ?? (troj ? troj[2] : null));
+  const odcinki = odcinkiTxt
+    .split(",")
+    .map((s) => tokeny(s))
+    .filter((t) => t.length >= 2 && pts.has(t[0]!) && pts.has(t[1]!)) as [string, string][];
+  const wyjmij = wyjmijRaw === "auto" ? (troj ? "trojkat" : "brak") : wyjmijRaw;
+
+  /* ── wartości do panelu ── */
+  const pole = jestPrzekroj ? poleWielokata(wiel) : 0;
+  const cosPhi = pl ? Math.abs(pl.n[1]) : 1;
+  const phiDeg = Math.acos(clamp(cosPhi, 0, 1)) / RAD;
+  const typ = jestPrzekroj ? rodzaj(wiel) : "";
+  const nazwaPrzekroju = nazwaTxt
+    ? tokeny(nazwaTxt).map(nazwaWysw).join("")
+    : nazwyWiel.every(Boolean)
+      ? nazwyWiel.map((s) => nazwaWysw(s!)).join("")
+      : "";
+  const j1 = jedn ? ` ${jedn}` : "";
+  const j2 = jedn ? ` ${jedn}²` : "";
+  const pozycje = new Set(licz.split(",").map((s) => s.trim()));
+  const linie: string[] = [];
+  if (jestPrzekroj && etap >= 2) {
+    if (pozycje.has("typ")) linie.push(`${typ}${nazwaPrzekroju ? ` ${typ.startsWith("trójkąt") ? "△" : ""}${nazwaPrzekroju}` : ""}`);
+    if (pozycje.has("pole")) linie.push(`P = ${wynik ? dokladnie(pole).txt.replace("≈ ", "≈ ") : "?"}${j2}`);
+    if (pozycje.has("kat") && pl) linie.push(`kąt z podstawą: ${wynik ? `${liczba(phiDeg, 1)}°` : "?"}`);
+    if (pozycje.has("rzut") && pl && wynik)
+      linie.push(`P · cos ${liczba(phiDeg, 1)}° = ${dokladnie(pole * cosPhi).txt}${j2}`);
+  }
+  if (troj && pozycje.has("trojkat") && wynik) {
+    const [T, Q, B] = troj.map((s) => pts.get(s)!) as [V3, V3, V3];
+    const bok = (x: V3, y: V3) => dokladnie(dlugosc(odejmij(x, y))).txt;
+    linie.push(`△${troj.map(nazwaWysw).join("")}: ${bok(T, Q)}, ${bok(Q, B)}, ${bok(T, B)}`);
+  }
+
+  /* ── układ ── */
+  const flat = (wyjmij === "trojkat" && !!troj) || (wyjmij === "przekroj" && jestPrzekroj && etap >= 2);
+  const lineH = side ? 26 : 22;
+  const lfs = side ? 16 : fs;
+  const bottomH = side ? 0 : flat ? Math.max(140, linie.length * lineH + 20) : linie.length ? linie.length * lineH + 14 : 0;
+  const reg: Region = side ? { x: 6, y: 6, w: (flat || linie.length ? W * 0.56 : W) - 12, h: VH - 12 } : { x: 4, y: 4, w: W - 8, h: VH - bottomH - 8 };
+  const flatBox: Region = side ? { x: W * 0.58, y: 24, w: W * 0.4, h: linie.length ? 230 : VH - 48 } : { x: 6, y: VH - bottomH + 4, w: (linie.length ? W * 0.5 : W) - 12, h: bottomH - 10 };
+  const panelX = side ? W * 0.58 : flat ? W * 0.52 : 14;
+  const panelW = side ? W * 0.4 : flat ? W * 0.48 - 12 : W - 28;
+  const linesY = side ? (flat ? 290 : VH / 2 - (linie.length * lineH) / 2) : VH - bottomH + 18;
+
+  const rz = dopasuj([...pts.values()].filter((p) => p[1] >= -1e-9), cam, reg, narrow ? 30 : 40, narrow ? 24 : 30);
+  const kr = krawedzie(kaw, rz, d, "p");
+  const warstwy: ReactNode[] = [];
+  const napisy: ReactNode[] = [];
+
+  /* podstawa i niewidoczne krawędzie bryły */
+  const kotwicaBryly = rz(pryzma ? pts.get("A'")! : srodek(pts.get("S")!, pts.get("A")!));
+  warstwy.push(
+    <SvgPart key="kt" id="bryla" anchor={[kotwicaBryly[0] - 22, kotwicaBryly[1]]}>
+      <polygon points={pts2(base.map(rz))} fill={C_BASE} fillOpacity={0.1} stroke="none" />
+      {kr.tyl}
+    </SvgPart>,
+  );
+
+  /* rzut przekroju na podstawę */
+  if (rzutOn && jestPrzekroj && etap >= 2) {
+    const cien2 = wiel.map((p) => [p[0], 0, p[2]] as V3);
+    warstwy.push(
+      <SvgPart key="rzut" id="rzut" anchor={rz(srednia(cien2))}>
+        <polygon points={pts2(cien2.map(rz))} fill={C_BASE} fillOpacity={0.3} stroke={C_BASE} strokeWidth={1.6} strokeDasharray="5 4" />
+        {wiel.map((p, i) => {
+          const A = rz(p);
+          const B = rz([p[0], 0, p[2]]);
+          return Math.abs(p[1]) > 1e-6 * skala ? <line key={i} x1={A[0]} y1={A[1]} x2={B[0]} y2={B[1]} stroke={C_BASE} strokeOpacity={0.6} strokeDasharray="3 4" /> : null;
+        })}
+      </SvgPart>,
+    );
+  }
+
+  /* przekrój */
+  if (jestPrzekroj && etap >= 1) {
+    const w2 = wiel.map(rz);
+    const boki = wiel.map((_, i) => {
+      const j = (i + 1) % wiel.length;
+      const znany = dany(i) && dany(j);
+      if (!znany && etap < 2) return null;
+      const P1 = w2[i]!;
+      const Q1 = w2[j]!;
+      return (
+        <line
+          key={i}
+          x1={P1[0]}
+          y1={P1[1]}
+          x2={Q1[0]}
+          y2={Q1[1]}
+          stroke={P.accent}
+          strokeWidth={3}
+          strokeLinecap="round"
+          strokeDasharray={!znany && etap === 2 ? "7 5" : undefined}
+        />
+      );
+    });
+    warstwy.push(
+      <SvgPart key="przekroj" id="przekroj" anchor={rz(srednia(wiel))}>
+        {etap >= 3 && <polygon points={pts2(w2)} fill={P.accent} fillOpacity={0.2} stroke="none" />}
+        {boki}
+      </SvgPart>,
+    );
+  }
+
+  /* odcinki pomocnicze */
+  if (odcinki.length)
+    warstwy.push(
+      <SvgPart key="odc" id="odcinki" anchor={rz(srodek(pts.get(odcinki[0]![0])!, pts.get(odcinki[0]![1])!))}>
+        {odcinki.map(([x, y], i) => {
+          const A = rz(pts.get(x)!);
+          const B = rz(pts.get(y)!);
+          return <line key={i} x1={A[0]} y1={A[1]} x2={B[0]} y2={B[1]} stroke={C_BASE} strokeWidth={2.2} strokeDasharray="6 4" strokeLinecap="round" />;
+        })}
+      </SvgPart>,
+    );
+
+  /* trójkąt pomocniczy w bryle */
+  const prostyPrzy = (tri: [V3, V3, V3]) => [0, 1, 2].filter((i) => Math.abs(katPrzy(tri[(i + 2) % 3]!, tri[i]!, tri[(i + 1) % 3]!) - 90) < 0.05);
+  if (troj) {
+    const tri = troj.map((s) => pts.get(s)!) as [V3, V3, V3];
+    const t2 = tri.map(rz);
+    const znacznik = prostyPrzy(tri).map((i) => {
+      const V = tri[i]!;
+      const e = 0.07 * skala;
+      const u = razy(jednostkowy(odejmij(tri[(i + 1) % 3]!, V)), e);
+      const v = razy(jednostkowy(odejmij(tri[(i + 2) % 3]!, V)), e);
+      return <polyline key={i} points={pts2([dodaj(V, u), dodaj(dodaj(V, u), v), dodaj(V, v)].map(rz))} fill="none" stroke={P.text} strokeWidth={1.4} />;
+    });
+    warstwy.push(
+      <SvgPart key="troj" id="trojkat" anchor={rz(srednia(tri))}>
+        <polygon points={pts2(t2)} fill={C_HB} fillOpacity={0.22} stroke={C_HB} strokeWidth={2.6} strokeLinejoin="round" />
+        {znacznik}
+      </SvgPart>,
+    );
+    if (katV && troj.includes(katV)) {
+      const i = troj.indexOf(katV);
+      const V = tri[i]!;
+      const A1 = tri[(i + 1) % 3]!;
+      const B1 = tri[(i + 2) % 3]!;
+      const e1 = jednostkowy(odejmij(A1, V));
+      const ang = katPrzy(A1, V, B1) * RAD;
+      const e2 = jednostkowy(odejmij(odejmij(B1, V), razy(e1, skalarny(odejmij(B1, V), e1))));
+      const rad = 0.13 * Math.min(dlugosc(odejmij(A1, V)), dlugosc(odejmij(B1, V))) + 0.05 * skala;
+      const pkt = (t: number, k: number): V3 => dodaj(V, dodaj(razy(e1, rad * k * Math.cos(t)), razy(e2, rad * k * Math.sin(t))));
+      const luk = Array.from({ length: 13 }, (_, j) => pkt((ang * j) / 12, 1));
+      const lp = rz(pkt(ang / 2, 1.9));
+      warstwy.push(
+        <SvgPart key="kat" id="kat" anchor={[lp[0], lp[1] - 24]}>
+          <polyline points={pts2(luk.map(rz))} fill="none" stroke={P.warn} strokeWidth={2.4} strokeLinecap="round" />
+          {wynik && (
+            <Tekst x={lp[0]} y={lp[1]} size={fs} fill={P.warn} weight={700}>{`${liczba(ang / RAD, 1)}°`}</Tekst>
+          )}
+        </SvgPart>,
+      );
+    }
+  }
+  warstwy.push(
+    <SvgPart key="kp" id="bryla">
+      {kr.przod}
+    </SvgPart>,
+  );
+
+  /* punkty: dane (od początku), nowe wierzchołki przekroju (od etapu 2), nazwane punkty pomocnicze */
+  const c2 = rz([0, H / 2, 0]);
+  const pokazane = new Set<string>();
+  const kropka = (p: V3, nazwa: string | null, kolor: string, key: string, r = 4.5) => {
+    const q = rz(p);
+    warstwy.push(<circle key={`k${key}`} cx={q[0]} cy={q[1]} r={r} fill={kolor} stroke="#0d0b22" strokeWidth={1.5} pointerEvents="none" />);
+    if (nazwa && litery && !pokazane.has(nazwa)) {
+      pokazane.add(nazwa);
+      const vx = q[0] - c2[0];
+      const vy = q[1] - c2[1];
+      const l = Math.hypot(vx, vy) || 1;
+      napisy.push(
+        <Tekst key={`n${key}`} x={q[0] + (vx / l) * 14} y={q[1] + (vy / l) * 14} size={14} fill={kolor === P.accent ? P.accent : P.text} weight={700}>
+          {nazwaWysw(nazwa)}
+        </Tekst>,
+      );
+    }
+  };
+  if (jestPrzekroj) {
+    wiel.forEach((p, i) => {
+      if (dany(i) || etap >= 2) kropka(p, nazwyWiel[i] ?? null, P.accent, `w${i}`);
+    });
+  } else dane.forEach((s, i) => pts.has(s) && kropka(pts.get(s)!, s, P.accent, `d${i}`));
+  const uzyte = new Set<string>([...(troj ?? []), ...odcinki.flat(), ...dane]);
+  dodatkowe.forEach((s, i) => {
+    if (uzyte.has(s) && !pokazane.has(s)) kropka(pts.get(s)!, s, P.text, `x${i}`, 3.5);
+  });
+  if (!pryzma && litery && (uzyte.has("O") || odcinki.length)) {
+    if (!pokazane.has("O")) kropka(pts.get("O")!, "O", P.text, "O", 3);
+  }
+  /* litery wierzchołków bryły */
+  if (litery) {
+    for (const s of wierzcholki) {
+      if (s === "O" || s === "O'" || pokazane.has(s)) continue;
+      const q = rz(pts.get(s)!);
+      const vx = q[0] - c2[0];
+      const vy = q[1] - c2[1];
+      const l = Math.hypot(vx, vy) || 1;
+      napisy.push(
+        <Tekst key={`v${s}`} x={q[0] + (vx / l) * 13} y={q[1] + (vy / l) * 13} size={13} fill={P.muted} weight={600}>
+          {nazwaWysw(s)}
+        </Tekst>,
+      );
+    }
+  }
+
+  /* ── płaski rysunek: trójkąt pomocniczy albo przekrój ── */
+  let plaski: ReactNode = null;
+  if (flat) {
+    let wsp: P2[] = [];
+    let etyk: string[] = [];
+    let kolor: string = C_HB;
+    let id = "trojkat";
+    let wysokosci: { od: number; do: [number, number] }[] = [];
+    let przekatne = false;
+    if (wyjmij === "trojkat" && troj) {
+      const tri = troj.map((s) => pts.get(s)!) as V3[];
+      // podstawa rysunku: bok Q–B (drugi i trzeci punkt), wierzchołek T u góry
+      wsp = plaskie([tri[1]!, tri[2]!, tri[0]!], 0, 1);
+      wsp = [wsp[2]!, wsp[0]!, wsp[1]!];
+      etyk = troj;
+    } else {
+      kolor = P.accent;
+      id = "wyjety";
+      // dolny bok: leżący w podstawie bryły, a jeśli nie ma – najdłuższy
+      const m = wiel.length;
+      let dol = wiel.findIndex((p, i) => Math.abs(p[1]) < 1e-6 * skala && Math.abs(wiel[(i + 1) % m]![1]) < 1e-6 * skala);
+      if (dol < 0) {
+        let best = 0;
+        wiel.forEach((p, i) => {
+          if (dlugosc(odejmij(wiel[(i + 1) % m]!, p)) > dlugosc(odejmij(wiel[(best + 1) % m]!, wiel[best]!)) + 1e-9) best = i;
+        });
+        dol = best;
+      }
+      const kol = Array.from({ length: m }, (_, i) => wiel[(dol + i) % m]!);
+      wsp = plaskie(kol, 0, 1);
+      etyk = Array.from({ length: m }, (_, i) => nazwyWiel[(dol + i) % m] ?? "");
+      if (typ.startsWith("trapez") || typ.startsWith("trójkąt")) {
+        // wysokość opuszczona na dolny bok (u trapezu z obu końców krótszej podstawy)
+        const odIdx = typ.startsWith("trójkąt") ? [2] : [m - 1, 2].filter((i) => i < m);
+        wysokosci = odIdx.map((i) => ({ od: i, do: [wsp[i]![0], 0] as [number, number] }));
+        if (typ.startsWith("trójkąt prostokątny") && (Math.abs(wsp[2]![0]) < 1e-6 || Math.abs(wsp[2]![0] - wsp[1]![0]) < 1e-6)) wysokosci = [];
+        if (typ === "trapez prostokątny") wysokosci = wysokosci.filter((h) => Math.abs(h.do[0]) > 1e-6 && Math.abs(h.do[0] - wsp[1]![0]) > 1e-6);
+      }
+      przekatne = typ === "romb";
+    }
+    // dopasowanie do pola
+    const xs = wsp.map((p) => p[0]);
+    const ys = wsp.map((p) => p[1]);
+    const minX = Math.min(...xs, 0);
+    const maxX = Math.max(...xs);
+    const maxY = Math.max(...ys);
+    const padL = 34;
+    const padR = 34;
+    const padT = 22;
+    const padB = 26;
+    const sc = Math.min((flatBox.w - padL - padR) / Math.max(1e-6, maxX - minX), (flatBox.h - padT - padB) / Math.max(1e-6, maxY));
+    const ox = flatBox.x + padL + (flatBox.w - padL - padR - (maxX - minX) * sc) / 2 - minX * sc;
+    const oy = flatBox.y + padT + (flatBox.h - padT - padB + maxY * sc) / 2;
+    const S2 = (p: P2): P2 => [ox + p[0] * sc, oy - p[1] * sc];
+    const s2 = wsp.map(S2);
+    const sc2: P2 = [s2.reduce((s, p) => s + p[0], 0) / s2.length, s2.reduce((s, p) => s + p[1], 0) / s2.length];
+    const m = s2.length;
+    const dlug3 = (i: number, j: number) => Math.hypot(wsp[i]![0] - wsp[j]![0], wsp[i]![1] - wsp[j]![1]);
+    const elementy: ReactNode[] = [];
+    elementy.push(<polygon key="f" points={pts2(s2)} fill={kolor} fillOpacity={0.14} stroke={kolor} strokeWidth={2.6} strokeLinejoin="round" />);
+    const sz = narrow ? 13 : 14;
+    for (let i = 0; i < m; i++) {
+      const j = (i + 1) % m;
+      const A = s2[i]!;
+      const B = s2[j]!;
+      const mx = (A[0] + B[0]) / 2;
+      const my = (A[1] + B[1]) / 2;
+      let nx = -(B[1] - A[1]);
+      let ny = B[0] - A[0];
+      const nl = Math.hypot(nx, ny) || 1;
+      nx /= nl;
+      ny /= nl;
+      if (nx * (mx - sc2[0]) + ny * (my - sc2[1]) < 0) {
+        nx = -nx;
+        ny = -ny;
+      }
+      const txt = wynik ? dokladnie(dlug3(i, j)).txt.replace("≈ ", "≈") : "";
+      if (txt)
+        elementy.push(
+          <Tekst key={`b${i}`} x={mx + nx * (10 + Math.abs(nx) * szer(txt, sz) * 0.5)} y={my + ny * 12} size={sz} fill={P.text} weight={600}>
+            {txt}
+          </Tekst>,
+        );
+    }
+    // kąty proste
+    for (let i = 0; i < m; i++) {
+      const V = wsp[i]!;
+      const A = wsp[(i + m - 1) % m]!;
+      const B = wsp[(i + 1) % m]!;
+      const u: P2 = [A[0] - V[0], A[1] - V[1]];
+      const v: P2 = [B[0] - V[0], B[1] - V[1]];
+      const cosk = (u[0] * v[0] + u[1] * v[1]) / (Math.hypot(...u) * Math.hypot(...v) || 1);
+      if (Math.abs(cosk) < 1e-4) {
+        const e = 9 / sc;
+        const ul = Math.hypot(...u);
+        const vl = Math.hypot(...v);
+        const p1: P2 = [V[0] + (u[0] / ul) * e, V[1] + (u[1] / ul) * e];
+        const p3: P2 = [V[0] + (v[0] / vl) * e, V[1] + (v[1] / vl) * e];
+        const p2: P2 = [p1[0] + (v[0] / vl) * e, p1[1] + (v[1] / vl) * e];
+        elementy.push(<polyline key={`r${i}`} points={pts2([p1, p2, p3].map(S2))} fill="none" stroke={P.text} strokeWidth={1.3} />);
+      }
+    }
+    // wysokości (przerywane) z podpisem h
+    wysokosci.forEach((h, k) => {
+      const A = S2(wsp[h.od]!);
+      const B = S2(h.do);
+      const dlug = wsp[h.od]![1];
+      elementy.push(<line key={`h${k}`} x1={A[0]} y1={A[1]} x2={B[0]} y2={B[1]} stroke={P.text} strokeWidth={1.6} strokeDasharray="5 4" />);
+      // przedłużenie podstawy, gdy spodek wypada poza bok
+      if (h.do[0] < -1e-6 || h.do[0] > wsp[1]![0] + 1e-6) {
+        const E = S2([h.do[0] < 0 ? 0 : wsp[1]![0], 0]);
+        elementy.push(<line key={`e${k}`} x1={E[0]} y1={E[1]} x2={B[0]} y2={B[1]} stroke={P.text} strokeOpacity={0.5} strokeWidth={1.2} strokeDasharray="3 4" />);
+      }
+      if (k === 0 && wynik)
+        elementy.push(
+          <Tekst key={`ht${k}`} x={A[0] + 8} y={(A[1] + B[1]) / 2} size={sz} anchor="start" fill={P.text} weight={600}>
+            {`h = ${dokladnie(dlug).txt}`}
+          </Tekst>,
+        );
+    });
+    if (przekatne && m === 4) {
+      [
+        [0, 2],
+        [1, 3],
+      ].forEach(([i, j], k) => {
+        const A = s2[i!]!;
+        const B = s2[j!]!;
+        elementy.push(<line key={`d${k}`} x1={A[0]} y1={A[1]} x2={B[0]} y2={B[1]} stroke={P.text} strokeWidth={1.4} strokeDasharray="5 4" />);
+        if (wynik) {
+          const t = 0.3 + 0.4 * k;
+          elementy.push(
+            <Tekst key={`dt${k}`} x={A[0] + (B[0] - A[0]) * t} y={A[1] + (B[1] - A[1]) * t - 10} size={sz} fill={P.text} weight={600}>
+              {dokladnie(dlug3(i!, j!)).txt}
+            </Tekst>,
+          );
+        }
+      });
+    }
+    // kąt w trójkącie pomocniczym
+    if (wyjmij === "trojkat" && troj && katV && troj.includes(katV)) {
+      const i = troj.indexOf(katV);
+      const V = s2[i]!;
+      const A = s2[(i + 1) % 3]!;
+      const B = s2[(i + 2) % 3]!;
+      const a1 = Math.atan2(A[1] - V[1], A[0] - V[0]);
+      let a2 = Math.atan2(B[1] - V[1], B[0] - V[0]);
+      if (a2 - a1 > Math.PI) a2 -= 2 * Math.PI;
+      if (a1 - a2 > Math.PI) a2 += 2 * Math.PI;
+      const r = 22;
+      const luk = Array.from({ length: 13 }, (_, j) => {
+        const t = a1 + ((a2 - a1) * j) / 12;
+        return [V[0] + r * Math.cos(t), V[1] + r * Math.sin(t)] as P2;
+      });
+      elementy.push(<polyline key="kat" points={pts2(luk)} fill="none" stroke={P.warn} strokeWidth={2.2} />);
+    }
+    // litery
+    s2.forEach((p, i) => {
+      const nz = etyk[i];
+      if (!nz) return;
+      const vx = p[0] - sc2[0];
+      const vy = p[1] - sc2[1];
+      const l = Math.hypot(vx, vy) || 1;
+      elementy.push(
+        <Tekst key={`l${i}`} x={p[0] + (vx / l) * 13} y={p[1] + (vy / l) * 13} size={12} fill={P.muted}>
+          {nazwaWysw(nz)}
+        </Tekst>,
+      );
+    });
+    plaski = (
+      <SvgPart id={id} anchor={[flatBox.x + flatBox.w - 18, flatBox.y + 14]}>
+        {elementy}
+      </SvgPart>
+    );
+  }
+
+  const opis = `${pryzma ? "Graniastosłup" : "Ostrosłup"} prawidłowy, n = ${n}${jestPrzekroj ? `, przekrój: ${typ}` : ""}`;
+
+  return (
+    <SvgStage
+      ref={svgRef}
+      viewBox={`0 0 ${W} ${VH}`}
+      role="img"
+      aria-label={opis}
+      style={{ touchAction: "pan-y", cursor: "grab" }}
+      onClickCapture={(e) => {
+        if (przeciagnieto.current) {
+          przeciagnieto.current = false;
+          e.stopPropagation();
+        }
+      }}
+      onPointerDown={onDown}
+      onPointerMove={onMove}
+      onPointerUp={onUp}
+      onPointerLeave={onUp}
+      onPointerCancel={onUp}
+    >
+      {warstwy}
+      <g pointerEvents="none">{napisy}</g>
+      {plaski}
+      {linie.length > 0 && (
+        <SvgPart id="obliczenia" anchor={[Math.min(W - 24, panelX + Math.max(...linie.map((l) => szer(l, lfs))) + 26), linesY + ((linie.length - 1) * lineH) / 2]}>
+          {linie.map((s, i) => (
+            <Tekst
+              key={i}
+              x={panelX}
+              y={linesY + i * lineH}
+              size={Math.min(lfs, (lfs * panelW) / Math.max(1, szer(s, lfs)))}
+              anchor="start"
+              fill={i === 0 ? P.accent : P.text}
+              weight={i === 0 ? 700 : 500}
+              halo={false}
+            >
+              {s}
+            </Tekst>
+          ))}
+        </SvgPart>
       )}
     </SvgStage>
   );

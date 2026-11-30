@@ -6,6 +6,14 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.3.0] – 2026-11-30
+
+### Zmieniono
+- Rachunki i rozwiązania zadań w 45 lekcjach zapisane jako wyprowadzenia krok po kroku (widżet `derivation`, rozwiązania `reveal` z krokami): każde przekształcenie w osobnym wierszu, a między wierszami opis operacji z wyjaśnieniem „Dlaczego tak?”, rozwijanym kliknięciem lub dotknięciem. Przeróbka: Neon (Gemini); audyt porównał liczby, wzory i bloki widżetów z wersją poprzednią i przeliczył rachunki – bez ubytków treści.
+
+### Poprawiono
+- Powtórka całej klasy 6: przywrócone sumy par $32 + 32 + 16 = 80$ w podpowiedzi.
+
 ## [0.2.1] – 2026-11-29
 
 ### Poprawiono

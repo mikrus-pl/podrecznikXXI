@@ -7,7 +7,7 @@
   "level": "rozszerzony",
   "variant": null,
   "title": "Matematyka – poziom rozszerzony",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-11-30",
   "authors": [
@@ -243,6 +243,7 @@
             "III.6",
             "III.10",
             "IV.3",
+            "IV.6",
             "IV.7",
             "IV.9",
             "V.2",

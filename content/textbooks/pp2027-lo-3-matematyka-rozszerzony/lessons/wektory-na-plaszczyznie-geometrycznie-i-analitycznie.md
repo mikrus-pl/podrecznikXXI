@@ -56,6 +56,49 @@ W geometrii **wektor** $\overrightarrow{AB}$ to uporządkowana para punktów $(A
 2. **Zwrot** – określa, w którą z dwóch możliwych stron wzdłuż wybranego kierunku wskazuje grot strzałki (od $A$ do $B$ albo od $B$ do $A$).
 3. **Długość** (zwana też modułem wektora) – jest równa długości odcinka $AB$ i zapisujemy ją jako $\lvert \overrightarrow{AB} \rvert$.
 
+```scene
+model: matematyka/wektory-dodawanie
+title: 'Koniec minus początek'
+caption: 'Wektor AB rozłożony na krok poziomy (niebieski) i pionowy (fioletowy). Punkty A, B i C przeciągasz po kratkach. Przełącznik „Kopia w C” zaczepia ten sam wektor w innym punkcie.'
+height: 470
+params: { tryb: wspolrzedne, cx: -2, cy: 0, xmin: -4, xmax: 10, ymin: -5, ymax: 8 }
+controls:
+  - { id: kopia, label: 'Kopia w C', type: toggle, value: false }
+  - { id: ax, label: 'A: pierwsza współrzędna', type: slider, min: -4, max: 10, step: 1, value: 1 }
+  - { id: ay, label: 'A: druga współrzędna', type: slider, min: -5, max: 8, step: 1, value: 2 }
+  - { id: bx, label: 'B: pierwsza współrzędna', type: slider, min: -4, max: 10, step: 1, value: 5 }
+  - { id: by, label: 'B: druga współrzędna', type: slider, min: -5, max: 8, step: 1, value: 5 }
+steps:
+  - title: Przemieszczenie drona
+    text: 'Z $A(1, 2)$ do $B(5, 5)$: $4$ kratki w prawo i $3$ w górę. Te dwie liczby to współrzędne wektora: $\overrightarrow{AB} = [4, 3]$.'
+    focus: skladowe
+    state: { ax: 1, ay: 2, bx: 5, by: 5, kopia: false }
+  - title: Długość z Pitagorasa
+    text: 'Kroki $4$ i $3$ są przyprostokątnymi, a wektor – przeciwprostokątną: $\lvert \overrightarrow{AB} \rvert = \sqrt{4^2 + 3^2} = 5$.'
+    focus: punkty
+    state: { ax: 1, ay: 2, bx: 5, by: 5, kopia: false }
+  - title: Ten sam wektor w innym miejscu
+    text: 'Z $C(-2, 0)$ te same kroki prowadzą do $D(2, 3)$. Strzałki mają ten sam kierunek, zwrot i długość, więc $\overrightarrow{CD} = \overrightarrow{AB}$.'
+    focus: kopia
+    state: { ax: 1, ay: 2, bx: 5, by: 5, kopia: true, cx: -2, cy: 0 }
+  - title: Odwrotna kolejność
+    text: 'Zamień końce: z $B$ do $A$ idziemy $4$ w lewo i $3$ w dół, więc $\overrightarrow{BA} = [-4, -3] = -\overrightarrow{AB}$. Dlatego zawsze „koniec minus początek”.'
+    state: { ax: 5, ay: 5, bx: 1, by: 2, kopia: false }
+  - title: Twoja kolej
+    text: 'Ustaw $A(-3, 2)$ i $B(5, -4)$ i odczytaj $\overrightarrow{AB}$. Potem włącz kopię i przeciągnij $C$ do $(1, 7)$ – gdzie wypadnie $D$?'
+    state: { ax: -3, ay: 2, bx: 5, by: -4, kopia: false, cx: -2, cy: 0 }
+parts:
+  - id: punkty
+    name: Wektor AB
+    text: 'Strzałka od początku $A$ do końca $B$; nad nią jej współrzędne.'
+  - id: skladowe
+    name: Kroki poziomy i pionowy
+    text: '$x_B - x_A$ (niebieski) i $y_B - y_A$ (fioletowy) – współrzędne wektora.'
+  - id: kopia
+    name: Ten sam wektor zaczepiony w C
+    text: 'Wektory równe: te same współrzędne, inny punkt zaczepienia. Koniec $D = C + \overrightarrow{AB}$.'
+```
+
 Sprawdź teraz kluczową ideę rachunku wektorowego na konkretnym przykładzie liczbowym. Rozważ dwa przemieszczenia na mapie:
 
 - pierwsze prowadzi z punktu $A(1, 2)$ do punktu $B(5, 5)$ – zmiana pierwszej współrzędnej wynosi $5 - 1 = 4$, a zmiana drugiej współrzędnej wynosi $5 - 2 = 3$;
@@ -130,6 +173,64 @@ result: 'Wektor $\overrightarrow{AB}$ ma współrzędne $[8, -6]$ i długość $
 
 ## Dodawanie i odejmowanie wektorów: geometrycznie i analitycznie
 
+```scene
+model: matematyka/wektory-dodawanie
+title: 'Dodawanie i odejmowanie wektorów'
+caption: 'Niebieski wektor u, fioletowy v, wynik w kolorze akcentu. Końce u i v przeciągasz po kratkach (albo ustawiasz suwakami); przyciski zmieniają sposób rysowania.'
+height: 470
+params: { tryb: suma, xmin: -4, xmax: 8, ymin: -4, ymax: 7 }
+controls:
+  - id: regula
+    label: Sposób
+    type: choice
+    value: trojkat
+    options:
+      - { value: trojkat, label: 'reguła trójkąta' }
+      - { value: rownoleglobok, label: 'reguła równoległoboku' }
+  - { id: ux, label: 'u: pierwsza współrzędna', type: slider, min: -4, max: 6, step: 1, value: 3 }
+  - { id: uy, label: 'u: druga współrzędna', type: slider, min: -4, max: 6, step: 1, value: 1 }
+  - { id: vx, label: 'v: pierwsza współrzędna', type: slider, min: -4, max: 6, step: 1, value: 1 }
+  - { id: vy, label: 'v: druga współrzędna', type: slider, min: -4, max: 6, step: 1, value: 4 }
+steps:
+  - title: Dwa etapy lotu
+    text: 'Dron leci o $\vec{u} = [3, 1]$, a potem o $\vec{v} = [1, 4]$. Doczepiamy $\vec{v}$ do końca $\vec{u}$ – strzałka od początku $\vec{u}$ do końca $\vec{v}$ to $\vec{u} + \vec{v} = [4, 5]$.'
+    focus: suma
+    state: { tryb: suma, regula: trojkat, ux: 3, uy: 1, vx: 1, vy: 4 }
+  - title: Wspólny początek
+    text: 'Te same wektory zaczepione w $O$ wyznaczają równoległobok. Jego przekątna z $O$ to znów $[4, 5]$ – obie reguły dają ten sam wynik.'
+    focus: rownoleglobok
+    state: { tryb: suma, regula: rownoleglobok, ux: 3, uy: 1, vx: 1, vy: 4 }
+  - title: Długości się nie dodają
+    text: 'Dla $[3, 0] + [0, 4] = [3, 4]$ długość sumy to $5$, a suma długości to $3 + 4 = 7$. Droga na skos jest krótsza niż dookoła.'
+    state: { tryb: suma, regula: trojkat, ux: 3, uy: 0, vx: 0, vy: 4 }
+  - title: Odejmowanie
+    text: 'Różnica $\vec{u} - \vec{v}$ to $\vec{u} + (-\vec{v})$: odwracamy $\vec{v}$ i doczepiamy do końca $\vec{u}$. Ta sama strzałka prowadzi od końca $\vec{v}$ do końca $\vec{u}$ (przerywana).'
+    focus: roznica
+    state: { tryb: roznica, regula: trojkat, ux: 3, uy: 1, vx: 1, vy: 4 }
+  - title: Twoja kolej
+    text: 'Przeciągaj końce $\vec{u}$ i $\vec{v}$. Kiedy $\lvert \vec{u} + \vec{v} \rvert$ równa się $\lvert \vec{u} \rvert + \lvert \vec{v} \rvert$? Sprawdź też, że kolejność dodawania nie zmienia wyniku.'
+    state: { tryb: suma, regula: trojkat, ux: 2, uy: 3, vx: 4, vy: -1 }
+parts:
+  - id: wektor-u
+    name: Wektor u
+    text: 'Pierwszy etap przemieszczenia; jego koniec przeciągasz.'
+  - id: wektor-v
+    name: Wektor v
+    text: 'Drugi etap: w regule trójkąta doczepiony do końca $\vec{u}$, w regule równoległoboku – zaczepiony w $O$.'
+  - id: suma
+    name: Suma u + v
+    text: 'Dodajemy osobno pierwsze i osobno drugie współrzędne: $[u_x + v_x,\; u_y + v_y]$.'
+  - id: rownoleglobok
+    name: Równoległobok
+    text: 'Boki to $\vec{u}$ i $\vec{v}$, przerywane boki – ich kopie; suma to przekątna z $O$.'
+  - id: przeciwny
+    name: Wektor przeciwny −v
+    text: 'Ta sama długość i kierunek co $\vec{v}$, przeciwny zwrot.'
+  - id: roznica
+    name: Różnica u − v
+    text: 'Od $O$ do końca $\vec{u} + (-\vec{v})$, a także od końca $\vec{v}$ do końca $\vec{u}$.'
+```
+
 Wróćmy do lotu drona. Załóżmy, że dron startuje z punktu $A(0, 0)$, w pierwszym etapie przemieszcza się o wektor $\vec{u} = [3, 1]$ do punktu $B(3, 1)$, a w drugim etapie przemieszcza się z punktu $B(3, 1)$ o wektor $\vec{v} = [1, 4]$ do punktu $C(4, 5)$. Jakie jest łączne przemieszczenie drona z punktu $A$ do punktu $C$?
 
 - Wzdłuż osi $Ox$ dron przesunął się najpierw o $3$, a potem o $1$, czyli łącznie o $3 + 1 = 4$.
@@ -179,6 +280,40 @@ text: |
 ```
 
 ## Mnożenie wektora przez liczbę i warunek równoległości
+
+```scene
+model: matematyka/wektory-dodawanie
+title: 'Mnożenie wektora przez liczbę'
+caption: 'Niebieski wektor u = [2, −1], gruby wektor w kolorze akcentu to k·u. Przerywana prosta pokazuje wspólny kierunek. Suwak k zmienia mnożnik.'
+height: 450
+params: { tryb: skalar, ux: 2, uy: -1, xmin: -6, xmax: 8, ymin: -5, ymax: 4 }
+controls:
+  - { id: k, label: 'Mnożnik k', type: slider, min: -3, max: 3, step: 0.5, value: 3 }
+steps:
+  - title: Trzy razy ten sam ruch
+    text: '$3\vec{u} = \vec{u} + \vec{u} + \vec{u} = [6, -3]$: ten sam kierunek i zwrot, długość trzy razy większa.'
+    focus: wektor-ku
+    state: { k: 3, ux: 2, uy: -1 }
+  - title: Połowa drogi
+    text: '$\frac{1}{2}\vec{u} = [1, -0{,}5]$ – strzałka leży na tej samej prostej, ale jest dwa razy krótsza.'
+    state: { k: 0.5, ux: 2, uy: -1 }
+  - title: Liczba ujemna odwraca zwrot
+    text: '$-2\vec{u} = [-4, 2]$: kierunek ten sam, długość dwa razy większa, ale strzałka wskazuje w przeciwną stronę. Długość mnożymy przez $\lvert -2 \rvert = 2$, nie przez $-2$.'
+    state: { k: -2, ux: 2, uy: -1 }
+  - title: Zero
+    text: '$0 \cdot \vec{u} = [0, 0]$ – wektor zerowy, bez kierunku i zwrotu.'
+    state: { k: 0, ux: 2, uy: -1 }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak $k$. Wszystkie wektory $k\vec{u}$ leżą na jednej prostej – to właśnie znaczy, że są równoległe do $\vec{u}$.'
+    state: { k: 1.5, ux: 2, uy: -1 }
+parts:
+  - id: wektor-u
+    name: Wektor u
+    text: '$\vec{u} = [2, -1]$, długość $\sqrt{5}$. Jego koniec możesz przeciągnąć.'
+  - id: wektor-ku
+    name: Wektor k·u
+    text: 'Współrzędne mnożymy przez $k$: $[k u_x,\; k u_y]$; długość to $\lvert k \rvert \cdot \lvert \vec{u} \rvert$.'
+```
 
 Wyobraź sobie teraz, że dron porusza się wzdłuż wektora bazowego $\vec{u} = [2, -1]$ (o długości $\sqrt{5}$). Co otrzymasz, jeśli wydłużysz lub skrócisz ten ruch określoną liczbę razy?
 

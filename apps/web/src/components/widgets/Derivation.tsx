@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { MiniMarkdown } from "../MiniMarkdown";
 
@@ -26,8 +26,8 @@ export interface DerivationSpec {
   showAll?: boolean;
 }
 
-function normalizeEquation(raw: string): string {
-  const trimmed = raw.trim();
+function normalizeEquation(raw: unknown): string {
+  const trimmed = String(raw ?? "").trim();
   if (trimmed.startsWith("$$") && trimmed.endsWith("$$") && trimmed.length > 4) {
     return trimmed.slice(2, -2).trim();
   }
@@ -37,6 +37,47 @@ function normalizeEquation(raw: string): string {
   return trimmed;
 }
 
+/**
+ * Tytuł lub etykieta to jedna linijka: „1. Dodawanie…” czy „- …” nie może zamienić się
+ * w listę ani nagłówek Markdownu (lista w przycisku albo etykiecie rozbija układ).
+ */
+export function inlineText(text: unknown): string {
+  return String(text ?? "")
+    .replace(/^(\s*)(\d+)([.)])(\s)/, "$1$2\\$3$4")
+    .replace(/^(\s*)([-+*#>])(\s)/, "$1\\$2$3");
+}
+
+/** Tytuł widżetu w etykiecie: wzory ($…$) przez KaTeX, a nie surowe dolary. */
+export function WidgetTitle({ text }: { text: string }) {
+  return (
+    <span className="widget-label-text">
+      <MiniMarkdown text={inlineText(text)} inline glossary={false} />
+    </span>
+  );
+}
+
+const TIP = "Kliknij lub dotknij opis między wierszami, aby zobaczyć, dlaczego robimy ten krok.";
+
+/** Dymek dokujemy obok całego widżetu – tylko wtedy nie zasłania żadnego wzoru. */
+const DOCK_GAP = 16;
+const DOCK_MIN_W = 220;
+const DOCK_MAX_W = 360;
+
+function dockSlot(trigger: HTMLElement): { left: number; width: number } | null {
+  const host = trigger.closest<HTMLElement>(".widget") ?? trigger.closest<HTMLElement>(".deriv-flow");
+  if (!host) return null;
+  const viewportW = document.documentElement.clientWidth || window.innerWidth;
+  const left = host.getBoundingClientRect().right + DOCK_GAP;
+  const width = Math.min(DOCK_MAX_W, viewportW - left - DOCK_GAP);
+  return width >= DOCK_MIN_W ? { left, width } : null;
+}
+
+/**
+ * Łącznik między wierszami. Opis przejścia (`why`):
+ * – gdy obok widżetu jest wolne miejsce (szeroki ekran) – dymek z boku: po najechaniu, fokusie lub kliknięciu;
+ * – w przeciwnym razie (telefon, tablet, typowy laptop) – kliknięcie / dotknięcie / Enter rozwija opis
+ *   pod łącznikiem. Nic się wtedy nie nakłada na wzory, które opis objaśnia.
+ */
 function TransitionPill({
   op,
   why,
@@ -47,13 +88,17 @@ function TransitionPill({
   expandedAll: boolean;
 }) {
   const [open, setOpen] = useState(false);
-  const [coords, setCoords] = useState<{ top: number; left: number; maxH: number; accent: string } | null>(null);
+  const [inlineOpen, setInlineOpen] = useState(false);
+  const [coords, setCoords] = useState<{ top: number; left: number; width: number; maxH: number; accent: string } | null>(
+    null,
+  );
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
   const openTimer = useRef<number | null>(null);
   const closeTimer = useRef<number | null>(null);
   const pinnedRef = useRef(false);
   const popoverId = useId();
+  const inlineId = useId();
 
   const clearTimers = () => {
     if (openTimer.current !== null) {
@@ -66,11 +111,24 @@ function TransitionPill({
     }
   };
 
+  const closeNow = useCallback(() => {
+    clearTimers();
+    pinnedRef.current = false;
+    setOpen(false);
+  }, []);
+
+  const canDock = () => Boolean(triggerRef.current && dockSlot(triggerRef.current));
+
   const place = useCallback(() => {
     const el = triggerRef.current;
     if (!el) return;
+    const slot = dockSlot(el);
+    // po zwężeniu okna nie ma już miejsca obok widżetu – zamykamy, zamiast zasłaniać wzory
+    if (!slot) {
+      closeNow();
+      return;
+    }
     const rect = el.getBoundingClientRect();
-    const popW = Math.min(360, window.innerWidth - 24);
     const popH = popoverRef.current?.scrollHeight ?? 200;
     const bars = [".topbar", ".lesson-bar"]
       .map((sel) => document.querySelector(sel)?.getBoundingClientRect())
@@ -80,38 +138,15 @@ function TransitionPill({
     const nav = document.querySelector(".mobile-nav")?.getBoundingClientRect();
     const maxBottom = (nav && nav.height > 0 ? nav.top : window.innerHeight) - 8;
     const accent = getComputedStyle(el).getPropertyValue("--w").trim();
-
-    // Na szerokim ekranie dokujemy dymek z prawej strony pigułki, żeby nie zasłaniał równania powyżej ani poniżej
-    const spaceRight = window.innerWidth - rect.right - 12;
-    if (window.innerWidth >= 1024 && spaceRight >= 280) {
-      const maxH = Math.max(160, maxBottom - minTop);
-      const h = Math.min(popH, maxH);
-      const left = Math.min(rect.right + 12, window.innerWidth - popW - 12);
-      const idealTop = rect.top + rect.height / 2 - h / 2;
-      const top = Math.max(minTop, Math.min(maxBottom - h, idealTop));
-      setCoords({ top, left, maxH, accent });
-      return;
-    }
-
-    const spaceAbove = rect.top - 10 - minTop;
-    const spaceBelow = maxBottom - (rect.bottom + 10);
-    const below = spaceBelow >= popH || spaceBelow >= spaceAbove;
-    const maxH = Math.max(130, below ? spaceBelow : spaceAbove);
+    const maxH = Math.max(160, maxBottom - minTop);
     const h = Math.min(popH, maxH);
-    const top = below ? rect.bottom + 10 : Math.max(minTop, rect.top - 10 - h);
-    const idealLeft = rect.left + rect.width / 2 - popW / 2;
-    const left = Math.max(12, Math.min(window.innerWidth - popW - 12, idealLeft));
-    setCoords({ top, left, maxH, accent });
-  }, []);
-
-  const closeNow = useCallback(() => {
-    clearTimers();
-    pinnedRef.current = false;
-    setOpen(false);
-  }, []);
+    const idealTop = rect.top + rect.height / 2 - h / 2;
+    const top = Math.max(minTop, Math.min(maxBottom - h, idealTop));
+    setCoords({ top, left: slot.left, width: slot.width, maxH, accent });
+  }, [closeNow]);
 
   const scheduleOpen = () => {
-    if (expandedAll || !why) return;
+    if (expandedAll || inlineOpen || !why || !canDock()) return;
     if (closeTimer.current !== null) {
       window.clearTimeout(closeTimer.current);
       closeTimer.current = null;
@@ -129,11 +164,15 @@ function TransitionPill({
     closeTimer.current = window.setTimeout(() => setOpen(false), delay);
   };
 
+  // „Rozwiń wszystkie” przejmuje sterowanie: zamykamy dymek i pojedyncze rozwinięcia
   useEffect(() => {
-    if (expandedAll && open) closeNow();
-  }, [expandedAll, open, closeNow]);
+    if (!expandedAll) return;
+    closeNow();
+    setInlineOpen(false);
+  }, [expandedAll, closeNow]);
 
-  useEffect(() => {
+  // pozycję liczymy przed malowaniem – bez mignięcia dymku w starym miejscu
+  useLayoutEffect(() => {
     if (!open) return;
     place();
     const raf = window.requestAnimationFrame(place);
@@ -162,7 +201,8 @@ function TransitionPill({
 
   useEffect(() => () => clearTimers(), []);
 
-  const label = op?.trim() || "Dlaczego ten krok?";
+  const label = String(op ?? "").trim() || "Dlaczego ten krok?";
+  const showInline = Boolean(why) && (expandedAll || inlineOpen);
 
   return (
     <div className="deriv-transition">
@@ -174,16 +214,16 @@ function TransitionPill({
           <button
             ref={triggerRef}
             type="button"
-            className={`deriv-op-pill${open ? " is-open" : ""}`}
-            aria-expanded={expandedAll || open}
+            className={`deriv-op-pill${open || inlineOpen ? " is-open" : ""}`}
+            aria-expanded={showInline || open}
+            aria-controls={showInline ? inlineId : undefined}
             aria-describedby={open ? popoverId : undefined}
             onMouseEnter={scheduleOpen}
             onMouseLeave={() => scheduleClose(170)}
             onFocus={() => {
-              if (!expandedAll) {
-                clearTimers();
-                setOpen(true);
-              }
+              if (expandedAll || inlineOpen || !canDock()) return;
+              clearTimers();
+              setOpen(true);
             }}
             onBlur={(e) => {
               if (popoverRef.current?.contains(e.relatedTarget as Node)) return;
@@ -193,37 +233,42 @@ function TransitionPill({
               e.stopPropagation();
               if (expandedAll) return;
               clearTimers();
-              if (open && pinnedRef.current) {
-                pinnedRef.current = false;
-                setOpen(false);
-              } else {
-                pinnedRef.current = true;
-                setOpen(true);
+              if (!inlineOpen && canDock()) {
+                if (open && pinnedRef.current) {
+                  pinnedRef.current = false;
+                  setOpen(false);
+                } else {
+                  pinnedRef.current = true;
+                  setOpen(true);
+                }
+                return;
               }
+              closeNow();
+              setInlineOpen((v) => !v);
             }}
           >
             <span className="deriv-op-text">
-              <MiniMarkdown text={label} inline glossary={false} />
+              <MiniMarkdown text={inlineText(label)} inline glossary={false} />
             </span>
-            <span className="deriv-op-badge" aria-hidden="true" title="Najedź lub kliknij, aby zobaczyć logikę przejścia">
+            <span className="deriv-op-badge" aria-hidden="true">
               ?
             </span>
           </button>
         ) : (
           <span className="deriv-op-static">
-            <MiniMarkdown text={label} inline glossary={false} />
+            <MiniMarkdown text={inlineText(label)} inline glossary={false} />
           </span>
         )}
       </div>
-      {why && expandedAll && (
-        <div className="deriv-why-inline">
-          <span className="deriv-why-eyebrow">Logika przejścia</span>
+      {why && showInline && (
+        <div className="deriv-why-inline" id={inlineId}>
+          <span className="deriv-why-eyebrow">Dlaczego tak?</span>
           <div className="deriv-why-body">
             <MiniMarkdown text={why} />
           </div>
         </div>
       )}
-      {why && open && !expandedAll &&
+      {why && open && !showInline &&
         createPortal(
           <div
             ref={popoverRef}
@@ -234,6 +279,7 @@ function TransitionPill({
               {
                 top: coords ? `${coords.top}px` : "-9999px",
                 left: coords ? `${coords.left}px` : "-9999px",
+                width: coords ? `${coords.width}px` : undefined,
                 visibility: coords ? "visible" : "hidden",
                 maxHeight: coords ? `${coords.maxH}px` : undefined,
                 overflowY: "auto",
@@ -249,8 +295,7 @@ function TransitionPill({
             onMouseLeave={() => scheduleClose(150)}
           >
             <div className="deriv-popover-head">
-              <span className="deriv-popover-eyebrow">Logika przejścia</span>
-              <span className="deriv-popover-hint">hover / klik</span>
+              <span className="deriv-popover-eyebrow">Dlaczego tak?</span>
             </div>
             {op && (
               <div className="deriv-popover-op">
@@ -286,7 +331,10 @@ export function DerivationSteps({
   embedded?: boolean;
 }) {
   const [expandedAll, setExpandedAll] = useState(showAll);
-  const safeSteps = Array.isArray(steps) ? steps : [];
+  // pusty element listy w YAML („- ”) daje null – pomijamy go, zamiast wywracać całą lekcję
+  const safeSteps = (Array.isArray(steps) ? steps : []).filter(
+    (s): s is DerivationStep => Boolean(s) && typeof s === "object",
+  );
   const hasWhy = safeSteps.some((s) => Boolean(s?.why));
 
   return (
@@ -298,7 +346,7 @@ export function DerivationSteps({
               <MiniMarkdown text={intro} />
             </div>
           ) : (
-            <span className="deriv-tip">Najedź na strzałkę między wierszami, aby sprawdzić logikę przekształcenia.</span>
+            <span className="deriv-tip">{expandedAll ? "" : TIP}</span>
           )}
           {hasWhy && (
             <button
@@ -313,7 +361,7 @@ export function DerivationSteps({
         </div>
       )}
       {intro && hasWhy && !expandedAll && (
-        <p className="deriv-tip-sub">Najedź na strzałkę między wierszami (lub kliknij ją), aby poznać logikę wyboru operacji.</p>
+        <p className="deriv-tip-sub">{TIP}</p>
       )}
       <ol className="deriv-list">
         {safeSteps.map((step, idx) => {
@@ -325,7 +373,7 @@ export function DerivationSteps({
               <div className="deriv-step-card">
                 {step.label && (
                   <div className="deriv-step-label">
-                    <MiniMarkdown text={step.label} inline />
+                    <MiniMarkdown text={inlineText(step.label)} inline />
                   </div>
                 )}
                 {step.text && (
@@ -367,7 +415,7 @@ export function Derivation({ spec }: { spec: DerivationSpec }) {
   return (
     <div className="widget derivation">
       <div className="widget-label">
-        <span>⇄</span> {spec.title ?? "Przekształcenie krok po kroku"}
+        <span aria-hidden="true">⇄</span> <WidgetTitle text={spec.title ?? "Przekształcenie krok po kroku"} />
       </div>
       <DerivationSteps
         intro={spec.intro}

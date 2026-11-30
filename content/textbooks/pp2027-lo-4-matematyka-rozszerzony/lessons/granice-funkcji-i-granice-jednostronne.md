@@ -21,6 +21,60 @@ $$
 
 Dziedziną tej funkcji jest zbiór $D = \mathbb{R} \setminus \{2\}$, ponieważ dla argumentu $x = 2$ mianownik $x - 2$ przyjmuje wartość zero. Gdy spróbujesz podstawić liczbę $x = 2$ do wzoru funkcji $f$, otrzymasz wyrażenie $\frac{0}{0}$, które nie jest liczbą rzeczywistą. Zwykła algebra zatrzymuje się w tym miejscu i mówi jedynie: „w punkcie $x = 2$ wykres ma dziurę”.
 
+```scene
+model: matematyka/sieczna-do-stycznej-pochodna
+title: Dziura w wykresie – dokąd zmierzają wartości?
+caption: 'Przesuń suwak albo przeciągnij limonkowy punkt po wykresie: zbliżaj się do 2 z lewej i z prawej. Patrz na fioletowy rzut na oś y.'
+height: 460
+markers: false
+params: { tryb: granica, f: dziura }
+controls:
+  - { id: h, label: 'x − 2 (ujemne = z lewej)', type: slider, min: -1, max: 1, step: 0.01, value: -0.5 }
+  - { id: poziomy, label: Pokaż granice jednostronne, type: toggle, value: false }
+steps:
+  - title: Wzór zawodzi w jednym punkcie
+    text: 'Dla $x = 2$ wzór daje $\frac{0}{0}$ – na wykresie jest w tym miejscu puste kółko. Wszędzie indziej wykres wygląda jak zwykła prosta.'
+    state: { h: 0, poziomy: false }
+  - title: Podchodzimy z lewej
+    text: 'Dla $x = 1{,}5$ wartość to $3{,}5$. Niebieski rzut pokazuje argument, fioletowy – wysokość punktu.'
+    focus: punkt-ruchomy
+    state: { h: -0.5, poziomy: false }
+  - title: Coraz bliżej
+    text: 'Dla $x = 1{,}9$ mamy $3{,}9$. Punkt wspina się w stronę pustego kółka, ale go nie dotyka.'
+    state: { h: -0.1, poziomy: false }
+  - title: Teraz z prawej
+    text: 'Dla $x = 2{,}1$ wartość to $4{,}1$ – trochę nad kółkiem.'
+    state: { h: 0.1, poziomy: false }
+  - title: Tuż obok
+    text: 'Dla $x = 2{,}01$ już tylko $4{,}01$. Z prawej wartości schodzą do tej samej wysokości, do której z lewej się wspinały.'
+    state: { h: 0.01, poziomy: false }
+  - title: Wspólny cel
+    text: 'Z lewej i z prawej wartości zmierzają do $4$ – obie przerywane kreski leżą na jednej wysokości. To jest granica funkcji w punkcie $2$, chociaż $f(2)$ nie istnieje.'
+    state: { h: -0.01, poziomy: true }
+  - title: A gdyby wartość dopisać?
+    text: 'Dopisujemy sztucznie $f(2) = 1$ (pełna kropka). Punkty obok dalej zmierzają do $4$: granica nie patrzy na sam punkt $2$, tylko na jego sąsiedztwo.'
+    state: { h: 0, poziomy: true, wPunkcie: 1 }
+parts:
+  - id: wykres
+    name: Wykres funkcji
+    text: 'Dla każdego $x \neq 2$ wartość to $x + 2$. Puste kółko oznacza punkt, którego na wykresie nie ma.'
+  - id: punkt-graniczny
+    name: 'Punkt $x_0 = 2$'
+    text: 'Argument wykluczony z dziedziny. Zbliżamy się do niego, ale nigdy go nie podstawiamy.'
+  - id: punkt-ruchomy
+    name: 'Punkt $(x, f(x))$'
+    text: 'Jego rzuty na osie pokazują argument i wartość. Można go przeciągać.'
+  - id: granica-lewa
+    name: Granica lewostronna
+    text: 'Wysokość, do której zmierzają wartości dla $x < 2$ (włącz przełącznik pod sceną).'
+  - id: granica-prawa
+    name: Granica prawostronna
+    text: 'Wysokość, do której zmierzają wartości dla $x > 2$.'
+  - id: odczyt
+    name: Odczyt
+    text: 'Bieżący argument, wartość funkcji i – po włączeniu – obie granice jednostronne.'
+```
+
 Sprawdźmy jednak, co dzieje się z wartościami funkcji $f(x)$ dla argumentów $x$ leżących **tuż obok** liczby $2$ – zarówno po jej lewej stronie ($x < 2$), jak i po jej prawej stronie ($x > 2$). Obliczmy kilka konkretnych wartości i zestawmy je w tabeli:
 
 | Argument $x$ po lewej stronie ($x < 2$) | Wartość $f(x)$ | Argument $x$ po prawej stronie ($x > 2$) | Wartość $f(x)$ |
@@ -65,6 +119,61 @@ Dlaczego rozróżnienie lewej i prawej strony jest tak ważne? Rozważ funkcję 
 $$
 g(x) = \frac{\lvert x - 3 \rvert}{x - 3}
 $$
+
+```scene
+model: matematyka/sieczna-do-stycznej-pochodna
+title: Skok – z lewej inaczej niż z prawej
+caption: 'Przesuwaj punkt przez x = 3 i patrz, co się dzieje z wysokością. Druga funkcja to ta z Przykładu 1.'
+height: 460
+markers: false
+params: { tryb: granica, f: znak }
+controls:
+  - { id: h, label: 'x − 3 (ujemne = z lewej)', type: slider, min: -2, max: 2, step: 0.01, value: -1 }
+  - id: f
+    label: Funkcja
+    type: choice
+    value: znak
+    options: [{ value: znak, label: '|x − 3| / (x − 3)' }, { value: skok, label: '|x − 3| / (x − 3) + 2x' }]
+  - { id: poziomy, label: Pokaż granice jednostronne, type: toggle, value: false }
+steps:
+  - title: Na lewo od trójki
+    text: 'Dla $x < 3$ licznik $\lvert x - 3 \rvert$ i mianownik $x - 3$ mają przeciwne znaki, więc ułamek jest równy $-1$. Wykres to pozioma półprosta.'
+    state: { f: znak, h: -1, poziomy: false }
+  - title: Tuż przed trójką
+    text: 'Nawet dla $x = 2{,}95$ wartość to wciąż $-1$.'
+    state: { f: znak, h: -0.05, poziomy: false }
+  - title: Tuż za trójką
+    text: 'Dla $x = 3{,}05$ wartość to już $1$. Wykres przeskoczył o $2$ w górę, a w samym punkcie $3$ funkcja nie istnieje.'
+    state: { f: znak, h: 0.05, poziomy: false }
+  - title: Dwa różne cele
+    text: 'Z lewej wartości zmierzają do $-1$, z prawej do $1$. Nie ma jednej liczby, do której zbliżają się z obu stron – granica obustronna nie istnieje.'
+    state: { f: znak, h: 0.05, poziomy: true }
+  - title: Ten sam skok na pochyłej
+    text: 'Dodajemy $2x$. Obie półproste są teraz nachylone, ale skok został. Do jakiej wysokości zmierza wykres z lewej strony trójki, a do jakiej z prawej?'
+    state: { f: skok, h: -0.5, poziomy: false }
+  - title: Odczytaj obie granice
+    text: 'Z lewej: $-1 + 2 \cdot 3 = 5$, z prawej: $1 + 2 \cdot 3 = 7$. Dwa puste kółka na wysokościach $5$ i $7$ – granice jednostronne istnieją, ale są różne.'
+    state: { f: skok, h: 0.5, poziomy: true }
+parts:
+  - id: wykres
+    name: Wykres funkcji
+    text: 'Dwie półproste. Puste kółka na końcach: punkt $x = 3$ nie należy do dziedziny.'
+  - id: punkt-graniczny
+    name: 'Punkt $x_0 = 3$'
+    text: 'Tu zmienia się znak wyrażenia $x - 3$, więc zmienia się wzór bez wartości bezwzględnej.'
+  - id: punkt-ruchomy
+    name: Punkt na wykresie
+    text: 'Przeciągnij go przez $x = 3$: wysokość zmienia się skokiem.'
+  - id: granica-lewa
+    name: Granica lewostronna
+    text: 'Poziom, do którego zmierzają wartości dla $x \to 3^-$.'
+  - id: granica-prawa
+    name: Granica prawostronna
+    text: 'Poziom, do którego zmierzają wartości dla $x \to 3^+$.'
+  - id: odczyt
+    name: Odczyt
+    text: 'Argument, wartość i obie granice jednostronne. Gdy są różne, granica obustronna nie istnieje.'
+```
 
 Sprawdźmy wartości funkcji $g(x)$ tuż obok punktu $x_0 = 3$:
 - dla argumentów mniejszych od $3$ (na przykład $x = 2{,}9$ lub $x = 2{,}999$) różnica $x - 3$ jest ujemna, więc wartość bezwzględna $\lvert x - 3 \rvert$ jest równa $-(x - 3)$, skąd cały ułamek $g(x)$ wynosi stale $-1$,
@@ -135,6 +244,66 @@ result: 'Granica lewostronna wynosi $5$, granica prawostronna wynosi $7$, więc 
 
 ## Granice niewłaściwe oraz granice w plus i minus nieskończoności
 
+Najpierw zobacz na wykresie, co dzieje się z wartościami, gdy mianownik zbliża się do zera, a licznik nie.
+
+```scene
+model: matematyka/sieczna-do-stycznej-pochodna
+title: Asymptota pionowa – wartości uciekają
+caption: 'Zbliżaj punkt do prostej x = 2. Gdy wyleci poza kadr, strzałka pokazuje, w którą stronę uciekł, a wartość czytasz obok.'
+height: 460
+markers: false
+params: { tryb: granica, f: asymptota }
+controls:
+  - { id: h, label: 'x − 2 (ujemne = z lewej)', type: slider, min: -2, max: 2, step: 0.01, value: 0.5 }
+  - id: f
+    label: Funkcja
+    type: choice
+    value: asymptota
+    options: [{ value: asymptota, label: '1 / (x − 2)' }, { value: asymptota2, label: '1 / (x − 2)²' }, { value: wymierna, label: '(x + 1) / (x − 2)' }]
+  - { id: poziomy, label: Pokaż granice jednostronne, type: toggle, value: false }
+steps:
+  - title: Licznik stoi, mianownik maleje
+    text: 'Funkcja $\frac{1}{x - 2}$. Dla $x = 2{,}5$ mianownik to $0{,}5$, więc wartość wynosi $2$.'
+    state: { f: asymptota, h: 0.5, poziomy: false }
+  - title: Dziesięć razy bliżej
+    text: 'Dla $x = 2{,}1$ mianownik to $0{,}1$ i wartość skacze do $10$ – punkt wyleciał poza kadr. Dzielenie jedynki przez coraz mniejszą liczbę dodatnią daje coraz większy wynik.'
+    state: { f: asymptota, h: 0.1, poziomy: false }
+  - title: Bez ograniczeń
+    text: 'Dla $x = 2{,}01$ wartość to już $100$. Nie ma liczby, której wartości by nie przekroczyły: funkcja dąży do $+\infty$.'
+    state: { f: asymptota, h: 0.01, poziomy: false }
+  - title: Z lewej – w dół
+    text: 'Dla $x = 1{,}99$ mianownik jest ujemny ($-0{,}01$), więc wartość to $-100$. Z tej strony wykres ucieka do $-\infty$.'
+    state: { f: asymptota, h: -0.01, poziomy: false }
+  - title: Dwie różne granice niewłaściwe
+    text: 'Strzałki przy prostej $x = 2$ pokazują granice jednostronne: $-\infty$ z lewej i $+\infty$ z prawej. Są różne, więc granica obustronna nie istnieje.'
+    state: { f: asymptota, h: -0.5, poziomy: true }
+  - title: A gdy mianownik jest kwadratem?
+    text: 'Teraz $\frac{1}{(x - 2)^2}$. Jaki znak ma mianownik z lewej strony dwójki, a jaki z prawej? Dokąd uciekną obie gałęzie?'
+    state: { f: asymptota2, h: -0.5, poziomy: false }
+  - title: Obie gałęzie w górę
+    text: 'Kwadrat jest dodatni po obu stronach, więc obie granice jednostronne to $+\infty$. Tym razem granica obustronna (niewłaściwa) istnieje.'
+    state: { f: asymptota2, h: 0.1, poziomy: true }
+parts:
+  - id: wykres
+    name: Wykres funkcji
+    text: 'Dwie gałęzie rozdzielone prostą $x = 2$. Linia wykresu nigdy jej nie przecina.'
+  - id: punkt-graniczny
+    name: 'Asymptota pionowa $x = 2$'
+    text: 'Miejsce zerowe mianownika, w którym licznik jest różny od zera.'
+  - id: punkt-ruchomy
+    name: Punkt na wykresie
+    text: 'Blisko asymptoty wylatuje poza kadr – wtedy strzałka przy krawędzi pokazuje kierunek.'
+  - id: granica-lewa
+    name: Granica lewostronna
+    text: 'Znak nieskończoności zależy od znaku licznika i znaku mianownika dla $x < 2$.'
+  - id: granica-prawa
+    name: Granica prawostronna
+    text: 'To samo dla $x > 2$.'
+  - id: odczyt
+    name: Odczyt
+    text: 'Argument, wartość funkcji i granice jednostronne.'
+```
+
 Dotychczas wartości funkcji dążyły do konkretnych, skończonych liczb. Sprawdźmy teraz, co dzieje się z funkcją $h(x) = \frac{1}{x - 2}$ w pobliżu punktu $x_0 = 2$. Tutaj licznik jest stały i wynosi $1$ (jest różny od zera!), podczas gdy mianownik $x - 2$ zbliża się do zera. Zobaczmy wartości liczbowe:
 - dla $x = 2{,}01$ ($x > 2$) mianownik wynosi $0{,}01$, więc wartość $h(2{,}01)$ jest równa $100$, a dla $x = 2{,}0001$ otrzymujemy $h(2{,}0001) = 10\,000$ – wartości funkcji $h$ rosną nieograniczenie ku $+\infty$,
 - dla $x = 1{,}99$ ($x < 2$) mianownik wynosi $-0{,}01$, więc wartość $h(1{,}99)$ jest równa $-100$, a dla $x = 1{,}9999$ otrzymujemy $h(1{,}9999) = -10\,000$ – wartości funkcji $h$ maleją nieograniczenie ku $-\infty$.
@@ -170,7 +339,7 @@ steps:
 result: 'Zachodzą równości $\lim_{x \to 2^-} f(x) = -\infty$ oraz $\lim_{x \to 2^+} f(x) = +\infty$, dlatego granica obustronna funkcji $f$ w punkcie $x_0 = 2$ nie istnieje.'
 ```
 
-Podobnie jak dla ciągów, dla funkcji badamy również **granice w nieskończoności** – tyle że dla funkcji mamy aż dwa „końce” osi liczbowej: $x \to +\infty$ (bardzo duże liczby dodatnie) oraz $x \to -\infty$ (liczby ujemne o bardzo dużej wartości bezwzględnej). Dla każdej stałej $c \in \mathbb{R}$ i wykładnika naturalnego $k \ge 1$ ułamek $\frac{c}{x^k}$ dąży do $0$ zarówno przy $x \to +\infty$, jak i przy $x \to -\infty$ (natomiast dla dowolnego wykładnika rzeczywistego $k > 0$ zachodzi $\lim_{x \to +\infty} \frac{c}{x^k} = 0$, ponieważ dla $x \to -\infty$ potęga $x^k$ o wykładniku niecałkowitym może nie istnieć).
+Podobnie jak dla ciągów, dla funkcji badamy również **granice w nieskończoności** – tyle że dla funkcji mamy aż dwa „końce” osi liczbowej: $x \to +\infty$ (bardzo duże liczby dodatnie) oraz $x \to -\infty$ (liczby ujemne o bardzo dużej wartości bezwzględnej). Dla każdej stałej $c \in \mathbb{R}$ i wykładnika naturalnego $k \ge 1$ ułamek $\frac{c}{x^k}$ dąży do $0$ zarówno przy $x \to +\infty$, jak i przy $x \to -\infty$ (dla dowolnego wykładnika rzeczywistego $k > 0$ zachodzi $\lim_{x \to +\infty} \frac{c}{x^k} = 0$, natomiast przy $x \to -\infty$ ograniczamy się do wykładników naturalnych, bo dla $x < 0$ potęga $x^k$ o wykładniku niecałkowitym może nie istnieć).
 
 ```callout
 kind: zapamietaj

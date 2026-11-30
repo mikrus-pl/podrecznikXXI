@@ -20,6 +20,50 @@ Wyobraź sobie pięcioro finalistów szkolnego konkursu programistycznego: Anię
 2. **Decyzja druga – wybór trzyosobowej delegacji bez podziału na role:** na ile sposobów można wybrać trzyosobowy zespół spośród tych samych pięciorga finalistów, jeżeli wszyscy członkowie delegacji jadą na obóz na dokładnie takich samych prawach?
    Tym razem trójki `(Ania, Bartek, Celina)` oraz `(Celina, Ania, Bartek)` oznaczają **tę samą delegację**! Każda wybrana trzyosobowa grupa mogła ustawić się na podium na $3 \cdot 2 \cdot 1 = 6$ różnych sposobów. Zatem w liczbie $60$ każdą delegację policzyliśmy sześciokrotnie – prawdziwa liczba różnych delegacji wynosi $\frac{60}{6} = 10$.
 
+```scene
+model: matematyka/trojkat-pascala-i-wybory
+title: Podium czy delegacja?
+caption: 'Pięcioro finalistów: A – Ania, B – Bartek, C – Celina, D – Dawid, E – Ewa. W wierszu skład trójki, obok wszystkie jej ustawienia na podium. Kliknij wiersz, żeby zobaczyć jego ustawienia.'
+height: 440
+markers: false
+params: { widok: wybory, n: 5, k: 3 }
+controls:
+  - { id: kolejnosc, label: Kolejność ma znaczenie (podium), type: toggle, value: true }
+  - { id: ania, label: Podziel na składy z Anią i bez niej, type: toggle, value: false }
+steps:
+  - title: Sześćdziesiąt podiów
+    text: 'Każda jasna kratka po prawej to inne podium. Wierszy jest $10$, w każdym $6$ ustawień: razem $5 \cdot 4 \cdot 3 = 60$.'
+    state: { kolejnosc: true, ania: false }
+  - title: Jedna trójka, sześć podiów
+    text: 'Ania, Bartek i Celina mogą stanąć na podium na $3! = 6$ sposobów – to jeden wiersz. Dla delegacji wszystkie sześć to ta sama trójka.'
+    state: { kolejnosc: true, ania: false }
+  - title: Liczy się tylko skład
+    text: 'Gdy kolejność nie gra roli, z każdego wiersza liczymy jedną delegację: $60 : 6 = 10 = \binom{5}{3}$.'
+    state: { kolejnosc: false, ania: false }
+  - title: Ania jest albo jej nie ma
+    text: 'Delegacji z Anią jest $6$ (dobieramy $2$ osoby z $4$), bez Ani – $4$ (wybieramy $3$ z $4$). Razem $\binom{4}{2} + \binom{4}{3} = 10$. To już tożsamość Pascala.'
+    state: { kolejnosc: false, ania: true }
+  - title: Twoja kolej
+    text: 'Zostaw podział na Anię i włącz z powrotem kolejność. Na ilu podiach stoi Ania, a na ilu jej nie ma? Czy razem daje to $60$?'
+    state: { kolejnosc: false, ania: true }
+parts:
+  - id: delegacje
+    name: Składy trójek
+    text: 'Każdy wiersz to jeden zbiór $3$ osób – jedna delegacja.'
+  - id: ustawienia
+    name: Ustawienia na podium
+    text: 'Wszystkie kolejności tej samej trójki – $3! = 6$ różnych podiów.'
+  - id: licznik
+    name: Licznik
+    text: 'Liczba podiów (wariacje) albo delegacji (kombinacje).'
+  - id: z-ania
+    name: Składy z Anią
+    text: 'Ania jest już wybrana – dobieramy $k - 1$ osób z pozostałych $n - 1$.'
+  - id: bez-ani
+    name: Składy bez Ani
+    text: 'Wszystkie $k$ osób wybieramy spośród $n - 1$ pozostałych.'
+```
+
 Po co kombinatoryka wprowadza pojęcia permutacji, wariacji i kombinacji? Nie po to, aby uczyć się na pamięć czterech oderwanych etykietek, lecz po to, aby nazwać **powtarzające się schematy zliczania**, które wyrastają wprost z reguły mnożenia i z usuwania powtórzonych kolejności. Zanim wpiszesz jakikolwiek wzór, zawsze zadaj sobie dwa pytania kontrolne:
 
 1. **Czy kolejność (albo przypisanie różnych ról) zmienia wynik?**
@@ -138,6 +182,63 @@ steps:
     why: 'Skracanie przed mnożeniem chroni przed dużymi liczbami i błędami rachunkowymi.'
   - eq: '\binom{10}{3} = 10 \cdot 3 \cdot 4 = 120'
 result: 'Symbol Newtona wyraża się wzorem $\binom{n}{k} = \frac{n!}{k!\,(n - k)!}$ dla $0 \le k \le n$, a wartość $\binom{10}{3}$ wynosi $120$.'
+```
+
+```scene
+model: matematyka/trojkat-pascala-i-wybory
+title: Trójkąt Pascala
+caption: 'Wiersz $n$, miejsce $k$ (liczone od zera) to $\binom{n}{k}$. Kliknij dowolne pole – zobaczysz dwa pola nad nim, z których powstaje.'
+height: 460
+markers: false
+params: { widok: trojkat, wiersze: 6 }
+controls:
+  - { id: n, label: Wiersz n, type: slider, min: 0, max: 10, step: 1, value: 5 }
+  - { id: k, label: Miejsce k, type: slider, min: 0, max: 10, step: 1, value: 3 }
+  - { id: drogi, label: Pokaż drogę, type: toggle, value: false }
+steps:
+  - title: Nasze delegacje
+    text: 'Pole w wierszu $5$, na miejscu $3$ to $\binom{5}{3} = 10$ – liczba trzyosobowych delegacji z pięciorga finalistów.'
+    state: { wiersze: 6, n: 5, k: 3, rodzice: false, symetria: false, drogi: false, ania: false }
+  - title: Z Anią albo bez Ani
+    text: 'Fioletowe pole $\binom{4}{2} = 6$ to delegacje z Anią, niebieskie $\binom{4}{3} = 4$ – bez niej. Każde pole trójkąta jest sumą dwóch pól nad nim.'
+    state: { wiersze: 6, n: 5, k: 3, rodzice: true, symetria: false, drogi: false, ania: true }
+  - title: Symetria
+    text: 'Wybrać $3$ osoby, które jadą, to to samo co wskazać $2$, które zostają: $\binom{5}{3} = \binom{5}{2}$. Dlatego każdy wiersz czyta się tak samo z obu stron.'
+    state: { wiersze: 6, n: 5, k: 3, rodzice: false, symetria: true, drogi: false, ania: false }
+  - title: Liczba dróg
+    text: 'Z wierzchołka schodzimy $5$ razy: w lewo (L) albo w prawo (P). Droga do pola $\binom{5}{3}$ to wybór, które $3$ z $5$ kroków idą w prawo – dlatego dróg jest dokładnie $10$. Klikaj „następna droga”.'
+    state: { wiersze: 6, n: 5, k: 3, rodzice: false, symetria: false, drogi: true, ania: false }
+  - title: Wybór pozycji
+    text: 'Ten sam pomysł liczy miejsca dla dwóch siódemek na $4$ wolnych pozycjach: $\binom{4}{2} = 6$ dróg z dwoma krokami w prawo.'
+    state: { wiersze: 6, n: 4, k: 2, rodzice: false, symetria: false, drogi: true, ania: false }
+  - title: Dziesięć po trzy
+    text: 'Dalsze wiersze powstają tak samo: $\binom{10}{3} = \binom{9}{2} + \binom{9}{3} = 36 + 84 = 120$ – tyle samo, ile w Przykładzie 2.'
+    state: { wiersze: 10, n: 10, k: 3, rodzice: true, symetria: false, drogi: false, ania: false }
+  - title: Twoja kolej
+    text: 'Pole $\binom{6}{2}$ powstaje z dwóch pól nad nim – z których? Potem odszukaj $\binom{6}{4}$: gdzie stoi i dlaczego ma tę samą wartość? Możesz klikać dowolne pola.'
+    state: { wiersze: 7, n: 6, k: 2, rodzice: true, symetria: false, drogi: false, ania: false }
+parts:
+  - id: trojkat
+    name: Trójkąt Pascala
+    text: 'Wiersz $n$ zawiera liczby $\binom{n}{0}, \binom{n}{1}, \dots, \binom{n}{n}$. Na brzegach stoją jedynki.'
+  - id: pole
+    name: Wybrane pole
+    text: 'Liczba $\binom{n}{k}$ – sposoby wyboru $k$ elementów z $n$.'
+  - id: rodzice
+    name: Dwa pola nad nim
+    text: '$\binom{n - 1}{k - 1}$ (z wyróżnioną osobą) i $\binom{n - 1}{k}$ (bez niej). Ich suma daje wybrane pole.'
+  - id: lustro
+    name: Pole lustrzane
+    text: '$\binom{n}{n - k}$ – ta sama liczba po drugiej stronie wiersza.'
+  - id: droga
+    name: Droga
+    text: 'Ciąg kroków L i P z wierzchołka do pola. Każda droga to wybór, które $k$ z $n$ kroków idą w prawo.'
+  - id: wzor
+    name: Wzór
+    text: 'Tożsamość Pascala na liczbach wybranego pola.'
+  - id: przycisk
+    name: Następna droga
+    text: 'Pokazuje kolejną z $\binom{n}{k}$ dróg.'
 ```
 
 Symbol Newtona ma dwie niezwykłe własności, które nie wymagają żadnej magii algebraicznej – każda z nich ma prostą historię kombinatoryczną:

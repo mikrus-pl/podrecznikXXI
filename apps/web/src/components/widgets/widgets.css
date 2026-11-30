@@ -116,12 +116,23 @@
   padding: 6px 0;
   margin: 0.7em 0;
 }
-/* Krótkie wzory w tekście nie mogą łamać się w połowie wyrażenia (np. po „=” czy „≠”). */
 .prose .katex,
 .deriv-popover .katex,
 .term-popover .katex {
   font-size: 1.08em;
-  white-space: nowrap;
+}
+/* Krótkie wzory w tekście nie łamią się w połowie wyrażenia (np. po „=” czy „≠”) – ale tylko przy szerokiej
+   kolumnie. Na telefonie (i w wąskich dymkach) długi wzór w zdaniu musi móc przejść do nowej linii po „=”/„+”,
+   inaczej wystaje poza ekran i jest ucięty. */
+@media (min-width: 800px) {
+  .prose .katex {
+    white-space: nowrap;
+  }
+}
+/* wzór w tytule widżetu: etykieta jest pisana wersalikami z rozstrzeleniem liter, a wzór zostaje w swojej postaci (x ≠ X) */
+.widget-label .katex {
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 /* ───── widżety – wspólne ───── */
@@ -920,8 +931,8 @@
   font-size: 13.5px;
   line-height: 1.35;
   text-align: left;
-  cursor: help;
-  transition: border-color 0.16s, background-color 0.16s, transform 0.16s;
+  cursor: pointer;
+  transition: border-color 0.16s, background-color 0.16s;
 }
 
 .deriv-op-pill:hover,
@@ -1025,14 +1036,6 @@
   font-weight: 600;
 }
 
-.deriv-popover-hint {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
-
 .deriv-popover-op {
   font-weight: 650;
   color: var(--text);
@@ -1111,6 +1114,10 @@
 .recap-toggle:hover {
   background: color-mix(in srgb, var(--w, var(--lime)) 11%, transparent);
 }
+/* widżet ma overflow: hidden – obrys fokusu rysujemy do środka, inaczej byłby ucięty */
+.recap-toggle:focus-visible {
+  outline-offset: -3px;
+}
 
 .recap-toggle-left {
   display: flex;
@@ -1127,7 +1134,9 @@
   display: grid;
   place-items: center;
   background: color-mix(in srgb, var(--w, var(--lime)) 16%, transparent);
-  font-size: 16px;
+  color: var(--w, var(--lime));
+  font-size: 17px;
+  font-weight: 700;
 }
 
 .recap-heading {

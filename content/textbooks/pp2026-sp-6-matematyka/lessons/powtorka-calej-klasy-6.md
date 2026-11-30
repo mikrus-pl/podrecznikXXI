@@ -409,7 +409,7 @@ questions:
       - text: '$16$'
         correct: true
       - text: '$15$'
-        feedback: 'Dodaj liczby w parach: $(8 + 24) + (12 + 20) + 16 = 80$, a potem podziel $80$ przez $5$!'
+        feedback: 'Dodaj liczby w parach: $(8 + 24) + (12 + 20) + 16 = 32 + 32 + 16 = 80$, a potem podziel $80$ przez $5$!'
       - text: '$20$'
       - text: '$80$'
         feedback: '$80$ to suma pięciu liczb – podziel przez $5$!'

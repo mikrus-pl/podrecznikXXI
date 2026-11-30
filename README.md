@@ -12,8 +12,8 @@ na polskich podstawach programowych **2024–2027** i wersjonowane w Git jak opr
 
 ## Stan (2026-11-30)
 
-**24 podręczniki, 744 lekcje, 698 z nich ze sceną interaktywną** (331 scen w `apps/web/src/scenes/`). Bez sceny są
-celowo tylko sprawdziany, próbny egzamin ósmoklasisty i próbny arkusz maturalny:
+**27 podręczników, 789 lekcji, 742 z nich ze sceną interaktywną** (351 scen w `apps/web/src/scenes/`). Bez sceny są
+celowo tylko sprawdziany, próbny egzamin ósmoklasisty i próbne arkusze maturalne:
 
 | podręcznik | lekcje | ze sceną |
 |---|---|---|
@@ -41,11 +41,15 @@ celowo tylko sprawdziany, próbny egzamin ósmoklasisty i próbny arkusz matural
 | Biologia, LO kl. 3, podstawa (PP 2027, projekt) | 14 – komplet | 14 |
 | Chemia, LO kl. 2, podstawa (PP 2027, projekt) | 11 – komplet | 11 |
 | Chemia, LO kl. 3, podstawa (PP 2027, projekt) | 14 – komplet | 14 |
+| Matematyka, LO kl. 2, rozszerzenie (PP 2027, projekt) | 15 – komplet | 15 |
+| Matematyka, LO kl. 3, rozszerzenie (PP 2027, projekt) | 15 – komplet | 15 |
+| Matematyka, LO kl. 4, rozszerzenie (PP 2027, projekt) | 15 – komplet | 14 |
 
 Wszystkie lekcje mają na razie status `szkic` – czekają na recenzję merytoryczną i dydaktyczną z nauczycielem.
 Runda jakości (2026-11-29): wszystkie lekcje przeszły automatyczny przegląd w przeglądarce przy 375 i 1280 px bez uwag.
-Podręczniki LO kl. 2–4 (zakres podstawowy) napisał Neon (Gemini); sceny i recenzja merytoryczna – 2026-11-30.
-Słownik pojęć ma 122 hasła.
+Podręczniki LO kl. 2–4 (zakres podstawowy i matematyka rozszerzona) napisał Neon (Gemini); sceny i recenzja
+merytoryczna – 2026-11-30. Rachunki i rozwiązania zadań są zapisane jako wyprowadzenia krok po kroku (widżet `derivation`).
+Słownik pojęć ma 130 haseł.
 
 Pozostałe przedmioty i klasy mają na razie szkic spisu tematów wygenerowany z podstawy. Aktualny stan na żywo: strona
 `/mapa` w portalu; plan i „co dalej” dla każdego podręcznika: [docs/ROADMAP.md](docs/ROADMAP.md).

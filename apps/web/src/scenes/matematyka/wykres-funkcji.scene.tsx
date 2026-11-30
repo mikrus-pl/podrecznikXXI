@@ -14,10 +14,23 @@
  * monotonicznosc, znak, ekstrema, wyraz-wolny, schodek.
  * Stan: funkcja ("doba" | "liniowa"), pokaz ("odczyt" | "dziedzina" | "zbior" | "zera" | "monotonicznosc" | "znak" |
  * "ekstrema" | "nic"), x (argument do odczytu), a, b (funkcja liniowa).
+ *
+ * Dodatkowa wartość `funkcja: "logarytm"` (zespół R2a, LO 2 rozsz. „funkcja-logarytmiczna-i-symetrie-wykresow”;
+ * pozostałe wartości działają bez zmian): wykres f(x) = log_a x (biały) z suwakiem podstawy `podstawa`
+ * (także a < 1; a = 1 – ostrzeżenie), stałe punkty (1, 0) i (a, 1), asymptota x = 0. Obraz (akcent):
+ * g(x) = sy · f(sx · (x − p)) – `odbicie` ("brak" | "ox" → −f(x) | "oy" → f(−x) | "oba" → −f(−x)) i przesunięcie
+ * poziome `p` (np. log₂(−x + 3) = log₂(−(x − 3)): odbicie względem OY, potem 3 w prawo). Przejście jest animowane:
+ * każdy punkt (x, y) wykresu jedzie do (p + sx·x, sy·y), więc widać, która współrzędna zmienia znak.
+ * `px` – punkt P = (px, f(px)) i jego obraz P′ ze strzałką (punkt P można też przeciągać po wykresie).
+ * `porownaj` – druga funkcja log_b x o podstawie `porownaj` (fiolet), np. 10 – kontrprzykład z laboratorium.
+ * `srodek` – x środka kadru (domyślnie 3; przy odbiciach względem OY np. 0,5).
+ * Elementy: "wykres", "obraz", "asymptota", "punkt-1-0", "punkt-a-1", "punkt", "dziedzina", "drugi", "os-x", "os-y".
  */
 import { useMemo, useRef, type PointerEvent } from "react";
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
 import { FONT, FONT_DISPLAY, P, liczba, svgPoint, useElementSize, viewWidth } from "./plansza";
+import { useTween } from "./wspolne-2d";
+import { useStepLocal } from "./zegar-skoki-wspolne";
 
 const H = 540;
 
@@ -70,7 +83,7 @@ function formulaLiniowa(a: number, b: number) {
 
 type Pokaz = "odczyt" | "dziedzina" | "zbior" | "zera" | "monotonicznosc" | "znak" | "ekstrema" | "nic";
 
-export default function WykresFunkcji() {
+function WykresDobaLiniowa() {
   const scene = useScene();
   const funkcja = String(useSceneValue("funkcja", "doba")) === "liniowa" ? "liniowa" : "doba";
   const pokaz = String(useSceneValue("pokaz", "odczyt")) as Pokaz;
@@ -526,4 +539,331 @@ export default function WykresFunkcji() {
       )}
     </SvgStage>
   );
+}
+
+/* ═════════════════════════ funkcja logarytmiczna i odbicia wykresu ═════════════════════════ */
+
+const LH = 480;
+/** (4, 2) dla liczb całkowitych (jak w lekcji), (0,5; −1) dla ułamków dziesiętnych */
+const punktTxt = (q: [number, number]) => {
+  const t = q.map((v) => liczba(v));
+  return q.every((v) => Math.abs(v - Math.round(v)) < 1e-9) ? `(${t[0]}, ${t[1]})` : `(${t[0]}; ${t[1]})`;
+};
+/** zapis podstawy: 1/2, 1/3, 10, 2, 0,8 … */
+function podst(a: number): string {
+  for (const d of [2, 3, 4, 5, 10]) if (Math.abs(a * d - 1) < 1e-6) return `1/${d}`;
+  return liczba(a, 2);
+}
+function LogTxt({ a, inner, fs, minus = false }: { a: number; inner: string; fs: number; minus?: boolean }) {
+  const paren = inner !== "x";
+  return (
+    <>
+      {minus ? "−" : ""}log
+      <tspan baselineShift="sub" fontSize={fs * 0.66}>
+        {podst(a)}
+      </tspan>
+      {paren ? `(${inner})` : ` ${inner}`}
+    </>
+  );
+}
+
+function WykresLogarytmu() {
+  const scene = useScene();
+  const aRaw = Number(useSceneValue("podstawa", 2));
+  const odb = String(useSceneValue("odbicie", "brak"));
+  const pIn = Number(useSceneValue("p", 0)) || 0;
+  const pxIn = Number(useSceneValue("px", 0)) || 0;
+  const por = Number(useSceneValue("porownaj", 0)) || 0;
+  const xcIn = Number(useSceneValue("srodek", 3));
+  const [pxLoc, setPxLoc] = useStepLocal<number | null>(null, `${odb}|${pIn}|${pxIn}`);
+  const [svgRef, size] = useElementSize<SVGSVGElement>();
+  const W = viewWidth(size, LH, 360, 960);
+  const narrow = W < 640;
+  const a = Math.max(0.1, Math.min(10, aRaw || 2));
+  const zlaPodstawa = Math.abs(a - 1) < 0.02;
+  const sxT = odb === "oy" || odb === "oba" ? -1 : 1;
+  const syT = odb === "ox" || odb === "oba" ? -1 : 1;
+  const tw = useTween([sxT, syT, pIn], 3.2, scene.motion !== 0);
+  const sx = tw[0] ?? sxT;
+  const sy = tw[1] ?? syT;
+  const p = tw[2] ?? pIn;
+  const jestObraz = sxT !== 1 || syT !== 1 || Math.abs(pIn) > 1e-9 || Math.abs(sx - 1) > 1e-3 || Math.abs(sy - 1) > 1e-3 || Math.abs(p) > 1e-3;
+  const f = (x: number) => Math.log(x) / Math.log(a);
+
+  /* ── układ: te same jednostki na obu osiach ── */
+  const L = 16;
+  const R = W - 16;
+  const T = narrow ? 92 : 78;
+  const B = LH - (narrow ? 70 : 56);
+  const pw = R - L;
+  const ph = B - T;
+  const unit = Math.min(pw / 15, ph / 9);
+  const xc = Number.isFinite(xcIn) ? xcIn : 3; // środek kadru (stały w całym osadzeniu – osie nie skaczą)
+  const xr: [number, number] = [xc - pw / unit / 2, xc + pw / unit / 2];
+  const yr: [number, number] = [-ph / unit / 2, ph / unit / 2];
+  const X = (v: number) => L + ((v - xr[0]) / (xr[1] - xr[0])) * pw;
+  const Y = (v: number) => B - ((v - yr[0]) / (yr[1] - yr[0])) * ph;
+  const x0 = X(0);
+  const y0 = Y(0);
+  const clampY = (v: number) => Math.max(yr[0] - 2, Math.min(yr[1] + 2, v));
+
+  // próbki wykresu f: gęsto przy zerze (asymptota)
+  const probki: [number, number][] = [];
+  const xMax = Math.max(Math.abs(xr[0]), Math.abs(xr[1])) + Math.abs(pIn) + 1;
+  const n = 260;
+  for (let i = 0; i <= n; i++) {
+    const x = Math.exp(Math.log(1e-4) + (Math.log(xMax) - Math.log(1e-4)) * (i / n));
+    probki.push([x, f(x)]);
+  }
+  const sciezka = (map: (q: [number, number]) => [number, number]) =>
+    zlaPodstawa ? "" : probki.map((q, i) => {
+      const [u, v] = map(q);
+      return `${i ? "L" : "M"}${X(u).toFixed(1)},${Y(clampY(v)).toFixed(1)}`;
+    }).join("");
+  const dF = sciezka((q) => q);
+  const dG = sciezka(([x, y]) => [p + sx * x, sy * y]);
+  const dPor = por > 0 && Math.abs(por - 1) > 0.02 ? probki.map(([x], i) => `${i ? "L" : "M"}${X(x).toFixed(1)},${Y(clampY(Math.log(x) / Math.log(por))).toFixed(1)}`).join("") : "";
+
+  // punkt P i jego obraz
+  const pxDom = pxLoc ?? pxIn;
+  const pokazP = pxDom > 0;
+  const Pf: [number, number] = [pxDom, pokazP ? f(pxDom) : 0];
+  const Pg: [number, number] = [p + sx * Pf[0], sy * Pf[1]];
+  const dragging = useRef(false);
+  const ustawP = (cx: number, cy: number) => {
+    const q = svgPoint(svgRef.current, cx, cy);
+    if (!q) return;
+    const v = xr[0] + ((q.x - L) / pw) * (xr[1] - xr[0]);
+    const r = Math.round(Math.max(0.25, Math.min(xr[1] - 0.5, v)) * 4) / 4;
+    if (r !== pxDom) setPxLoc(r);
+  };
+
+  /* ── siatka ── */
+  const xt: number[] = [];
+  for (let v = Math.ceil(xr[0]); v <= xr[1]; v++) if (v !== 0) xt.push(v);
+  const yt: number[] = [];
+  for (let v = Math.ceil(yr[0]); v <= yr[1]; v++) if (v !== 0) yt.push(v);
+  const labelEvery = unit < 26 ? 2 : 1;
+
+  /* ── opis obrazu ── */
+  const sxs = sxT === -1;
+  const inner = sxs ? (pIn ? `−x + ${liczba(pIn)}` : "−x") : pIn ? `x ${pIn > 0 ? "−" : "+"} ${liczba(Math.abs(pIn))}` : "x";
+  const dziedz = sxs ? `(−∞; ${liczba(pIn)})` : `(${liczba(pIn)}; +∞)`;
+  const zero = pIn + sxT;
+  const fsF = narrow ? 18 : 21;
+  const fsI = narrow ? 14 : 16;
+
+  return (
+    <SvgStage
+      ref={svgRef}
+      viewBox={`0 0 ${W} ${LH}`}
+      role="img"
+      aria-label={`Wykres funkcji logarytmicznej o podstawie ${podst(a)}${jestObraz ? " i jego obraz" : ""}`}
+      style={{ touchAction: "none" }}
+    >
+      <defs>
+        <clipPath id="wf-log-plot">
+          <rect x={L} y={T} width={pw} height={ph} />
+        </clipPath>
+        <marker id="wf-log-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 Z" fill={P.accent} />
+        </marker>
+      </defs>
+
+      {/* wzory */}
+      <text x={narrow ? W / 2 : 20} y={34} textAnchor={narrow ? "middle" : "start"} fontSize={fsF} fontWeight={700} fill={P.text} fontFamily={FONT} pointerEvents="none">
+        f(x) = <LogTxt a={a} inner="x" fs={fsF} />
+        {!narrow && jestObraz && (
+          <tspan fill={P.accent} dx={28}>
+            g(x) = <LogTxt a={a} inner={inner} fs={fsF} minus={syT === -1} />
+          </tspan>
+        )}
+      </text>
+      {narrow && jestObraz && (
+        <text x={W / 2} y={62} textAnchor="middle" fontSize={fsF} fontWeight={700} fill={P.accent} fontFamily={FONT} pointerEvents="none">
+          g(x) = <LogTxt a={a} inner={inner} fs={fsF} minus={syT === -1} />
+        </text>
+      )}
+      {!narrow && (
+        <text x={20} y={60} fontSize={14} fill={zlaPodstawa ? P.warn : P.muted} fontFamily={FONT} pointerEvents="none">
+          {zlaPodstawa ? "a = 1: każda potęga jedynki to 1 – logarytm nie istnieje" : `a = ${podst(a)} ${a > 1 ? "> 1: f rośnie" : "< 1: f maleje"}`}
+        </text>
+      )}
+
+      {/* tło – przeciąganie punktu P */}
+      <rect
+        x={L}
+        y={T}
+        width={pw}
+        height={ph}
+        fill="transparent"
+        style={{ cursor: pokazP ? "ew-resize" : "default" }}
+        onPointerDown={(e) => {
+          if (!pokazP) return;
+          e.stopPropagation();
+          dragging.current = true;
+          (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
+          ustawP(e.clientX, e.clientY);
+        }}
+        onPointerMove={(e) => {
+          if (dragging.current) ustawP(e.clientX, e.clientY);
+        }}
+        onPointerUp={() => {
+          dragging.current = false;
+        }}
+        onPointerCancel={() => {
+          dragging.current = false;
+        }}
+      />
+
+      {/* siatka */}
+      <g clipPath="url(#wf-log-plot)" pointerEvents="none">
+        {xt.map((v) => (
+          <line key={`gx${v}`} x1={X(v)} x2={X(v)} y1={T} y2={B} stroke={P.grid} />
+        ))}
+        {yt.map((v) => (
+          <line key={`gy${v}`} x1={L} x2={R} y1={Y(v)} y2={Y(v)} stroke={P.grid} />
+        ))}
+      </g>
+
+      {/* dziedzina obrazu na osi x */}
+      {jestObraz && (
+        <SvgPart id="dziedzina" anchor={[sxs ? X(p) - 40 : X(p) + 40, y0 + 34]}>
+          <line x1={sxs ? L : X(p)} x2={sxs ? X(p) : R} y1={y0} y2={y0} stroke={P.accent} strokeWidth={7} opacity={0.35} pointerEvents="none" />
+        </SvgPart>
+      )}
+
+      {/* osie */}
+      <SvgPart id="os-x" anchor={[R - 16, y0 - 30]}>
+        <g pointerEvents="none">
+          <line x1={L} x2={R} y1={y0} y2={y0} stroke={P.line} strokeWidth={2} />
+          {xt.map((v, i) =>
+            i % labelEvery === 0 || v === 1 ? (
+              <g key={v}>
+                <line x1={X(v)} x2={X(v)} y1={y0 - 4} y2={y0 + 4} stroke={P.line} />
+                <text x={X(v)} y={y0 + 20} textAnchor="middle" fontSize={13} fill={P.muted} fontFamily={FONT}>
+                  {liczba(v)}
+                </text>
+              </g>
+            ) : null,
+          )}
+        </g>
+      </SvgPart>
+      <SvgPart id="os-y" anchor={[x0 + 26, T + 12]}>
+        <g pointerEvents="none">
+          <line x1={x0} x2={x0} y1={T} y2={B} stroke={P.line} strokeWidth={2} />
+          {yt.map((v) => (
+            <text key={v} x={x0 - 6} y={Y(v) + 5} textAnchor="end" fontSize={13} fill={P.dim} fontFamily={FONT}>
+              {liczba(v)}
+            </text>
+          ))}
+        </g>
+      </SvgPart>
+
+      {/* asymptoty: x = 0 dla f, x = p dla obrazu */}
+      <SvgPart id="asymptota" anchor={[x0 + 22, B - 18]}>
+        <g pointerEvents="none">
+          <line x1={x0} x2={x0} y1={T} y2={B} stroke={P.warn} strokeWidth={2} strokeDasharray="7 6" opacity={0.75} />
+          {jestObraz && Math.abs(p) > 1e-3 && <line x1={X(p)} x2={X(p)} y1={T} y2={B} stroke={P.warn} strokeWidth={2} strokeDasharray="7 6" />}
+        </g>
+      </SvgPart>
+
+      {/* druga podstawa do porównania */}
+      {dPor && (
+        <SvgPart id="drugi" anchor={[X(Math.min(xr[1] - 1, 7)), Y(clampY(Math.log(Math.min(xr[1] - 1, 7)) / Math.log(por))) + 26]}>
+          <g clipPath="url(#wf-log-plot)">
+            <path d={dPor} fill="none" stroke={P.y} strokeWidth={3} strokeLinejoin="round" />
+          </g>
+          <text x={X(Math.min(xr[1] - 1.2, 7))} y={Y(clampY(Math.log(Math.min(xr[1] - 1.2, 7)) / Math.log(por))) + 24} textAnchor="middle" fontSize={15} fontWeight={700} fill={P.y} fontFamily={FONT} pointerEvents="none">
+            <LogTxt a={por} inner="x" fs={15} />
+          </text>
+        </SvgPart>
+      )}
+
+      {/* wykres f */}
+      <SvgPart id="wykres" anchor={[X(Math.min(xr[1] - 1, 6)), Y(clampY(f(Math.min(xr[1] - 1, 6)))) - 28]}>
+        <g clipPath="url(#wf-log-plot)">
+          <path d={dF} fill="none" stroke={P.text} strokeWidth={3.5} strokeLinejoin="round" opacity={jestObraz ? 0.75 : 1} />
+          <path d={dF} fill="none" stroke="transparent" strokeWidth={20} />
+        </g>
+      </SvgPart>
+
+      {/* obraz g */}
+      {jestObraz && (
+        <SvgPart id="obraz" anchor={[X(p + sx * 6), Y(clampY(sy * f(6))) + (sy * f(6) > 0 ? -28 : 28)]}>
+          <g clipPath="url(#wf-log-plot)">
+            <path d={dG} fill="none" stroke={P.accent} strokeWidth={3.5} strokeLinejoin="round" />
+            <path d={dG} fill="none" stroke="transparent" strokeWidth={20} />
+          </g>
+        </SvgPart>
+      )}
+
+      {/* stałe punkty f: (1, 0) i (a, 1) */}
+      {!zlaPodstawa && (
+        <>
+          <SvgPart id="punkt-1-0" anchor={[X(1) + 24, y0 + 36]}>
+            <g pointerEvents="none">
+              <circle cx={X(1)} cy={y0} r={7} fill={P.text} stroke="#0b0a17" strokeWidth={2} />
+              {jestObraz && <circle cx={X(p + sx)} cy={y0} r={7} fill={P.accent} stroke="#0b0a17" strokeWidth={2} />}
+            </g>
+          </SvgPart>
+          <SvgPart id="punkt-a-1" anchor={[X(a) + 22, Y(1) - 22]}>
+            <g pointerEvents="none">
+              {a <= xr[1] && (
+                <>
+                  <line x1={X(a)} x2={X(a)} y1={y0} y2={Y(1)} stroke={P.x} strokeWidth={1.5} strokeDasharray="4 5" />
+                  <circle cx={X(a)} cy={Y(1)} r={6} fill={P.x} />
+                  <text x={X(a) + 9} y={Y(1) - 9} fontSize={14} fontWeight={700} fill={P.x} fontFamily={FONT} stroke="#0b0a17" strokeWidth={3} paintOrder="stroke">
+                    {`(${podst(a)}, 1)`}
+                  </text>
+                </>
+              )}
+            </g>
+          </SvgPart>
+        </>
+      )}
+
+      {/* punkt P i obraz P′ */}
+      {pokazP && !zlaPodstawa && (
+        <SvgPart id="punkt" anchor={[X(Pf[0]) + 26, Y(clampY(Pf[1])) - 30]}>
+          <g pointerEvents="none">
+            {jestObraz && (
+              <line x1={X(Pf[0])} y1={Y(clampY(Pf[1]))} x2={X(Pg[0])} y2={Y(clampY(Pg[1]))} stroke={P.accent} strokeWidth={2} strokeDasharray="6 5" markerEnd="url(#wf-log-arr)" />
+            )}
+            <circle cx={X(Pf[0])} cy={Y(clampY(Pf[1]))} r={9} fill={P.text} stroke="#0b0a17" strokeWidth={2.5} />
+            <text x={X(Pf[0]) + 12} y={Y(clampY(Pf[1])) + (Pf[1] >= 0 ? -12 : 24)} fontSize={15} fontWeight={700} fill={P.text} fontFamily={FONT} stroke="#0b0a17" strokeWidth={3} paintOrder="stroke">
+              {`P${punktTxt(Pf)}`}
+            </text>
+            {jestObraz && (
+              <>
+                <circle cx={X(Pg[0])} cy={Y(clampY(Pg[1]))} r={9} fill={P.accent} stroke="#0b0a17" strokeWidth={2.5} />
+                <text x={X(Pg[0]) + (Pg[0] < xc ? -12 : 12)} y={Y(clampY(Pg[1])) + (Pg[1] >= 0 ? -12 : 24)} textAnchor={Pg[0] < xc ? "end" : "start"} fontSize={15} fontWeight={700} fill={P.accent} fontFamily={FONT} stroke="#0b0a17" strokeWidth={3} paintOrder="stroke">
+                  {`P′${punktTxt(Pg)}`}
+                </text>
+              </>
+            )}
+          </g>
+        </SvgPart>
+      )}
+
+      {/* opis pod wykresem */}
+      <text x={W / 2} y={LH - (narrow ? 38 : 22)} textAnchor="middle" fontSize={fsI} fontWeight={600} fill={jestObraz ? P.accent : P.muted} fontFamily={FONT} pointerEvents="none">
+        {zlaPodstawa
+          ? "a = 1 – logarytm nie istnieje"
+          : jestObraz
+            ? `D = ${dziedz} · asymptota x = ${liczba(pIn)} · miejsce zerowe ${liczba(zero)}`
+            : "D = (0; +∞) · asymptota x = 0 · miejsce zerowe 1"}
+      </text>
+      {narrow && (
+        <text x={W / 2} y={LH - 14} textAnchor="middle" fontSize={13} fill={zlaPodstawa ? P.warn : P.muted} fontFamily={FONT} pointerEvents="none">
+          {zlaPodstawa ? "każda potęga jedynki to 1" : `a = ${podst(a)} ${a > 1 ? "> 1: f rośnie" : "< 1: f maleje"}`}
+        </text>
+      )}
+    </SvgStage>
+  );
+}
+
+export default function WykresFunkcji() {
+  const funkcja = String(useSceneValue("funkcja", "doba"));
+  return funkcja === "logarytm" ? <WykresLogarytmu /> : <WykresDobaLiniowa />;
 }

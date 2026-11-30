@@ -135,6 +135,53 @@ text: |
   - każda prosta **prostopadła** do prostej $k$ ma postać **$Bx - Ay + C_2 = 0$** (zamieniasz miejscami współczynniki $A$ i $B$ oraz zmieniasz znak przy jednym z nich – warunek $A \cdot B + B \cdot (-A) = 0$ jest wtedy spełniony automatycznie!).
 ```
 
+```scene
+model: matematyka/prosta-i-okrag-stycznosc
+title: 'Prosta równoległa i prostopadła przez punkt P'
+caption: 'Prosta k: 3x − 4y + 7 = 0 i punkt P (przeciągnij go po kratkach). Przełączniki dorysowują prostą l ∥ k i m ⟂ k przez P; ich równania liczy scena.'
+height: 470
+params: { tryb: punkt, A: 3, B: -4, C: 7, xmin: -5, xmax: 7, ymin: -5, ymax: 6 }
+controls:
+  - { id: px, label: 'P: pierwsza współrzędna', type: slider, min: -5, max: 7, step: 1, value: 2 }
+  - { id: py, label: 'P: druga współrzędna', type: slider, min: -5, max: 6, step: 1, value: -1 }
+  - { id: rownolegla, label: 'Prosta równoległa l', type: toggle, value: false }
+  - { id: prostopadla, label: 'Prosta prostopadła m', type: toggle, value: false }
+steps:
+  - title: Prosta k i punkt P
+    text: 'Niebieska prosta to $k: 3x - 4y + 7 = 0$, a $P = (2, -1)$ leży poza nią. Szukamy prostych przez $P$: równoległej i prostopadłej do $k$.'
+    state: { px: 2, py: -1, rownolegla: false, prostopadla: false }
+  - title: Równoległa – te same A i B
+    text: 'Prosta $l$ ma te same współczynniki $A = 3$, $B = -4$, zmienia się tylko $C$. Punkt $P$ daje $3 \cdot 2 - 4 \cdot (-1) + C = 0$, czyli $C = -10$.'
+    focus: rownolegla
+    state: { px: 2, py: -1, rownolegla: true, prostopadla: false }
+  - title: Prostopadła – zamiana i zmiana znaku
+    text: 'Prosta $m$ ma współczynniki $(4, 3)$: zamieniamy $A$ z $B$ i zmieniamy jeden znak. Wtedy $A_1 A_2 + B_1 B_2 = 3 \cdot 4 + (-4) \cdot 3 = 0$. Przez $P$: $m: 4x + 3y - 5 = 0$.'
+    focus: prostopadla
+    state: { px: 2, py: -1, rownolegla: false, prostopadla: true }
+  - title: Twoja kolej
+    text: 'Przeciągnij $P$ w inne miejsce. Współczynniki $A$ i $B$ prostych $l$ i $m$ się nie zmieniają – zmienia się tylko wyraz wolny.'
+    state: { px: -2, py: 3, rownolegla: true, prostopadla: true }
+parts:
+  - id: prosta
+    name: 'Prosta k: 3x − 4y + 7 = 0'
+    text: 'Każda prosta, także pionowa, ma równanie $Ax + By + C = 0$ z $A^2 + B^2 > 0$.'
+  - id: punkt
+    name: Punkt P
+    text: 'Przeciągnij go – równania prostych $l$ i $m$ liczą się na nowo.'
+  - id: rownolegla
+    name: Prosta równoległa l
+    text: 'Te same $A$ i $B$ co w $k$: $A_1 B_2 - A_2 B_1 = 0$.'
+  - id: prostopadla
+    name: Prosta prostopadła m
+    text: 'Współczynniki $(B, -A)$: $A_1 A_2 + B_1 B_2 = 0$. Przecina $k$ w rzucie punktu $P$.'
+  - id: odleglosc
+    name: Odcinek PP′
+    text: 'Leży na prostej prostopadłej $m$ – to najkrótsza droga z $P$ do $k$.'
+  - id: rzut
+    name: Rzut P′
+    text: 'Punkt prostej $k$ najbliższy punktowi $P$.'
+```
+
 Przetestuj ten błyskawiczny przepis na konkretnym przykładzie.
 
 ```derivation
@@ -176,6 +223,55 @@ pairs:
 ## Odległość punktu od prostej – skąd bierze się słynny wzór?
 
 Odległością punktu $P = (x_0;\; y_0)$ od prostej $k$ nazywamy długość **najkrótszego** odcinka łączącego punkt $P$ z prostą $k$, czyli długość odcinka $PP'$ prostopadłego do prostej $k$ (gdzie $P'$ jest rzutem prostokątnym punktu $P$ na prostą $k$).
+
+```scene
+model: matematyka/prosta-i-okrag-stycznosc
+title: 'Odległość punktu od prostej'
+caption: 'Odcinek PP′ jest prostopadły do k. Przełącznik „Trójkąt PMN” pokazuje trójkąt z wyprowadzenia: PM poziomo, PN pionowo do prostej k. Punkt P przeciągasz po kratkach.'
+height: 480
+params: { tryb: punkt, xmin: -5, xmax: 7, ymin: -5, ymax: 6 }
+controls:
+  - { id: px, label: 'P: pierwsza współrzędna', type: slider, min: -5, max: 7, step: 1, value: 2 }
+  - { id: py, label: 'P: druga współrzędna', type: slider, min: -5, max: 6, step: 1, value: -1 }
+  - { id: trojkat, label: 'Trójkąt PMN', type: toggle, value: false }
+steps:
+  - title: Najkrótsza droga do prostej
+    text: 'Z $P = (2, -1)$ do prostej $k: 3x - 4y + 7 = 0$ prowadzi wiele odcinków. Najkrótszy jest prostopadły – $PP^{\prime}$. Jego długość to odległość $d(P, k)$.'
+    focus: odleglosc
+    state: { A: 3, B: -4, C: 7, px: 2, py: -1, trojkat: false }
+  - title: Trójkąt z kratki
+    text: 'Z $P$ idziemy poziomo do $k$ (punkt $M$) i pionowo do $k$ (punkt $N$). Obie przyprostokątne mają w liczniku tę samą liczbę $L = \lvert 3 \cdot 2 - 4 \cdot (-1) + 7 \rvert = 17$: $\lvert PM \rvert = \frac{17}{3}$, $\lvert PN \rvert = \frac{17}{4}$.'
+    focus: trojkat
+    state: { A: 3, B: -4, C: 7, px: 2, py: -1, trojkat: true }
+  - title: Pole liczone dwa razy
+    text: '$\lvert PM \rvert \cdot \lvert PN \rvert = \lvert MN \rvert \cdot d$, a $\lvert MN \rvert = \frac{85}{12}$. Stąd $d = \frac{17}{5}$ – dokładnie $\frac{L}{\sqrt{A^2 + B^2}} = \frac{17}{\sqrt{25}}$.'
+    state: { A: 3, B: -4, C: 7, px: 2, py: -1, trojkat: true }
+  - title: Punkt na prostej
+    text: 'Dla $P = (-1, 1)$ licznik daje $\lvert -3 - 4 + 7 \rvert = 0$, więc $d = 0$ – punkt leży na prostej $k$.'
+    state: { A: 3, B: -4, C: 7, px: -1, py: 1, trojkat: false }
+  - title: Prosta pionowa
+    text: 'Dla $k: x - 3 = 0$ ($A = 1$, $B = 0$) i $P = (-1, 2)$ wzór daje $\frac{\lvert -1 - 3 \rvert}{\sqrt{1}} = 4$ – zwykłą odległość w poziomie. Punktu $N$ tu nie ma, bo pionowa droga z $P$ nigdy nie trafi w $k$.'
+    state: { A: 1, B: 0, C: -3, px: -1, py: 2, trojkat: true }
+  - title: Twoja kolej
+    text: 'Wróć do $k: 3x - 4y + 7 = 0$ i przeciągaj $P$. Policz w pamięci $d$ dla $P = (5, -2)$, zanim go tam postawisz.'
+    state: { A: 3, B: -4, C: 7, px: 2, py: -1, trojkat: false }
+parts:
+  - id: prosta
+    name: Prosta k
+    text: 'Zapisana w postaci ogólnej $Ax + By + C = 0$ – tylko wtedy wolno użyć wzoru na odległość.'
+  - id: punkt
+    name: Punkt P
+    text: 'Przeciągnij go po kratkach – $d$ liczy się na nowo.'
+  - id: odleglosc
+    name: Odległość d(P, k)
+    text: 'Długość odcinka $PP^{\prime}$ prostopadłego do $k$: $\frac{\lvert A x_0 + B y_0 + C \rvert}{\sqrt{A^2 + B^2}}$.'
+  - id: rzut
+    name: Rzut P′
+    text: 'Punkt prostej $k$ najbliższy $P$ – stopa prostopadłej.'
+  - id: trojkat
+    name: Trójkąt PMN
+    text: 'Przyprostokątne $\frac{L}{\lvert A \rvert}$ i $\frac{L}{\lvert B \rvert}$, przeciwprostokątna $MN$ leży na $k$, a $d$ to wysokość na $MN$.'
+```
 
 Bez osobnego wzoru wyznaczenie odległości punktu $P$ od prostej $k$ wymagałoby trzech żmudnych etapów: wyznaczenia równania prostej prostopadłej przechodzącej przez $P$, rozwiązania układu dwóch równań w celu znalezienia punktu $P'$, a wreszcie obliczenia długości odcinka $\lvert PP' \rvert$. Zobacz, jak elegancko możemy skrócić te trzy etapy do jednego wzoru, wykorzystując zwykły trójkąt prostokątny o przyprostokątnych równoległych do osi układu współrzędnych!
 

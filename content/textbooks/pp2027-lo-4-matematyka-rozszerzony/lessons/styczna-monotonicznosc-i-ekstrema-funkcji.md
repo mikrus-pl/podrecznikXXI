@@ -41,6 +41,51 @@ tabs:
 
 ## Równanie stycznej do wykresu funkcji w punkcie
 
+```scene
+model: matematyka/sieczna-do-stycznej-pochodna
+title: Styczna do paraboli – punkt i nachylenie
+caption: 'Parabola f(x) = x² i styczna w punkcie P. Suwak x₀ przesuwa punkt styczności, suwak h ustawia punkt kontrolny Q, w którym porównujemy wykres ze styczną.'
+height: 460
+markers: false
+params: { tryb: sieczna, f: x2, styczna: true, rownanie: true, przyblizenie: true, sieczna: false }
+controls:
+  - { id: x0, label: 'x₀ – odcięta punktu styczności', type: slider, min: -2, max: 3, step: 0.5, value: 2 }
+  - { id: h, label: 'h – odległość punktu kontrolnego od x₀', type: slider, min: -1, max: 1, step: 0.05, value: 0 }
+steps:
+  - title: Punkt i nachylenie
+    text: 'Styczna w punkcie $P = (2, 4)$ przechodzi przez $P$ i ma nachylenie równe pochodnej: $f''(2) = 2 \cdot 2 = 4$.'
+    focus: styczna
+    state: { x0: 2, h: 0 }
+  - title: Równanie prostej
+    text: 'Prosta o nachyleniu $4$ przez punkt $(2, 4)$: $y - 4 = 4(x - 2)$, czyli $y = 4x - 4$.'
+    state: { x0: 2, h: 0 }
+  - title: Tuż obok punktu styczności
+    text: 'Dla $x = 2{,}1$ na paraboli jest $4{,}41$, a na stycznej $4{,}40$. Różnica to tylko $0{,}01$ – blisko $P$ styczna prawie nie odstaje od wykresu.'
+    state: { x0: 2, h: 0.1 }
+  - title: Dalej jest gorzej
+    text: 'Dla $x = 3$ parabola daje $9$, styczna $8$. Styczna dobrze przybliża wykres tylko w pobliżu punktu styczności.'
+    state: { x0: 2, h: 1 }
+  - title: Inny punkt – inna styczna
+    text: 'Dla $x_0 = -1$: $f(-1) = 1$ i $f''(-1) = -2$, więc $y = -2(x + 1) + 1 = -2x - 1$. Przesuwaj suwak $x_0$ i sprawdzaj równanie własnym rachunkiem.'
+    state: { x0: -1, h: 0 }
+parts:
+  - id: wykres
+    name: 'Parabola $f(x) = x^2$'
+    text: 'Jej pochodna to $f''(x) = 2x$.'
+  - id: punkt-p
+    name: 'Punkt styczności $P$'
+    text: 'Leży jednocześnie na wykresie i na stycznej: $P = (x_0, f(x_0))$.'
+  - id: styczna
+    name: Styczna
+    text: 'Prosta przez $P$ o współczynniku kierunkowym $f''(x_0)$.'
+  - id: punkt-q
+    name: Punkt kontrolny
+    text: 'Punkt wykresu w odległości $h$ od $x_0$; mała kropka pod nim albo nad nim leży na stycznej.'
+  - id: odczyt
+    name: Rachunek
+    text: 'Nachylenie, równanie stycznej i porównanie wartości na wykresie i na stycznej.'
+```
+
 Zacznijmy od konkretnego, namacalnego przykładu. Rozważ parabolę opisaną wzorem $f(x) = x^2$ i wybierz na niej punkt $P = (2, 4)$. Szukamy prostej stycznej do wykresu funkcji $f$ w punkcie $P$. Z interpretacji geometrycznej pochodnej wiemy już dwie kluczowe informacje o tej prostej:
 - styczna przechodzi przez punkt styczności $P = (2, 4)$,
 - współczynnik kierunkowy stycznej jest równy pochodnej funkcji $f$ w punkcie $x_0 = 2$; ponieważ $f'(x) = 2x$, otrzymujemy nachylenie $a = f'(2) = 4$.
@@ -77,6 +122,43 @@ text: |
   Zawsze dokładnie sprawdź, czy treść zadania podaje **punkt styczności**!
   - **Scenariusz A (znamy $x_0$):** treść mówi wprost „w punkcie o odciętej $x_0$” albo „w punkcie $P = (x_0, y_0)$ należącym do wykresu”. Wtedy kolejno liczysz $f(x_0)$, $f'(x)$ oraz $f'(x_0)$ i podstawiasz te trzy liczby do wzoru na styczną.
   - **Scenariusz B (nie znamy $x_0$):** treść mówi np. „styczna równoległa do prostej $y = 8x - 5$” albo „styczna prostopadła do danej prostej”. Wtedy odcięta $x_0$ jest **niewiadomą** – najpierw rozwiązujesz równanie na współczynnik kierunkowy ($f'(x_0) = a_{\text{prostej}}$ dla równoległości lub $f'(x_0) \cdot a_{\text{prostej}} = -1$ dla prostopadłości), aby wyznaczyć wszystkie możliwe wartości $x_0$.
+```
+
+```scene
+model: matematyka/sieczna-do-stycznej-pochodna
+title: Dwie styczne o tym samym nachyleniu
+caption: 'Funkcja z Przykładu 1. Przerywana prosta to y = 8x − 5. Przesuwaj punkt styczności i szukaj miejsc, w których styczna jest do niej równoległa.'
+height: 460
+markers: false
+params: { tryb: sieczna, f: szescian, styczna: true, rownanie: true, sieczna: false, h: 0, pa: 8, pb: -5 }
+controls:
+  - { id: x0, label: 'x₀ – odcięta punktu styczności', type: slider, min: -3, max: 3, step: 0.25, value: 2 }
+steps:
+  - title: Znany punkt styczności
+    text: 'W punkcie $x_0 = 2$ nachylenie stycznej to $f''(2) = 3 \cdot 4 - 4 = 8$. Styczna jest równoległa do przerywanej prostej $y = 8x - 5$.'
+    state: { x0: 2 }
+  - title: W innym miejscu inne nachylenie
+    text: 'Dla $x_0 = 0$ nachylenie to $f''(0) = -4$ – styczna opada.'
+    state: { x0: 0 }
+  - title: Gdzie jeszcze nachylenie wynosi 8?
+    text: 'Warunek równoległości to $3x_0^2 - 4 = 8$. Równanie kwadratowe ma dwa rozwiązania – jedno już znamy. Gdzie leży drugie?'
+    state: { x0: -1 }
+  - title: Drugi punkt styczności
+    text: 'Dla $x_0 = -2$ znów $f''(-2) = 8$. Druga styczna równoległa: $y = 8(x + 2) + 1 = 8x + 17$.'
+    state: { x0: -2 }
+parts:
+  - id: wykres
+    name: 'Wykres $f(x) = x^3 - 4x + 1$'
+    text: 'Pochodna $f''(x) = 3x^2 - 4$ przyjmuje tę samą wartość dla $x_0$ i $-x_0$.'
+  - id: punkt-p
+    name: Punkt styczności
+    text: 'Gdy zadanie go nie podaje, jego odcięta jest niewiadomą.'
+  - id: styczna
+    name: Styczna
+    text: 'Jej nachylenie to $f''(x_0)$. Równoległość oznacza równe współczynniki kierunkowe.'
+  - id: odczyt
+    name: Rachunek
+    text: 'Nachylenie i równanie stycznej w wybranym punkcie.'
 ```
 
 Prześledźmy oba scenariusze na jednym czytelnym przykładzie dla wielomianu trzeciego stopnia.
@@ -128,6 +210,64 @@ result: 'Styczna w punkcie $P = (2, 1)$ ma równanie $y = 8x - 15$. Drugą stycz
 
 ## Znak pochodnej a monotoniczność funkcji
 
+```scene
+model: matematyka/sieczna-do-stycznej-pochodna
+title: Kierunek stycznej a wzrost i spadek funkcji
+caption: 'Przesuwaj punkt po wykresie. Kawałek stycznej jest limonkowy, gdy pochodna jest dodatnia, i różowy, gdy ujemna. Pasek pod wykresem zbiera znak pochodnej.'
+height: 460
+markers: false
+params: { tryb: znak, f: parabola-h }
+controls:
+  - { id: x, label: 'x – położenie punktu', type: slider, min: -4, max: 7, step: 0.05, value: 0 }
+  - id: f
+    label: Funkcja
+    type: choice
+    value: parabola-h
+    options: [{ value: parabola-h, label: 'x² − 6x + 5' }, { value: odwrotnosc, label: '1/x' }]
+steps:
+  - title: Styczna pochylona w dół
+    text: 'Idziesz po wykresie od lewej do prawej. W punkcie $x = 0$ styczna opada: $h''(0) = -6 < 0$. Funkcja maleje.'
+    state: { f: parabola-h, x: 0, pasek: false }
+  - title: Spadek łagodnieje
+    text: 'Bliżej wierzchołka $h''(2) = -2$. Wciąż liczba ujemna – wciąż w dół, tylko wolniej.'
+    state: { f: parabola-h, x: 2, pasek: false }
+  - title: Styczna pozioma
+    text: 'W wierzchołku $h''(3) = 0$. Trasa na chwilę się wypłaszcza.'
+    state: { f: parabola-h, x: 3, pasek: false }
+  - title: Styczna pochylona w górę
+    text: 'Za wierzchołkiem $h''(5) = 4 > 0$. Funkcja rośnie.'
+    state: { f: parabola-h, x: 5, pasek: false }
+  - title: Pasek znaku pochodnej
+    text: 'Pasek pod wykresem zbiera to w całość: na lewo od $3$ pochodna jest ujemna, na prawo dodatnia. Z samego paska odczytasz, gdzie funkcja maleje, a gdzie rośnie.'
+    focus: pasek-znaku
+    state: { f: parabola-h, x: 5, pasek: true }
+  - title: Dwie gałęzie, obie w dół
+    text: 'Funkcja $k(x) = \frac{1}{x}$ ma pochodną $-\frac{1}{x^2}$, ujemną po obu stronach zera. Każda gałąź z osobna opada. W punkcie $x = -1$ wartość to $-1$.'
+    state: { f: odwrotnosc, x: -1, pasek: true }
+  - title: Dlaczego nie łączymy przedziałów
+    text: 'Przeskocz na drugą gałąź: w punkcie $x = 1$ wartość to $1$, czyli więcej niż $-1$. Argument wzrósł i wartość wzrosła – na sumie obu przedziałów funkcja nie jest malejąca.'
+    state: { f: odwrotnosc, x: 1, pasek: true }
+parts:
+  - id: wykres
+    name: Wykres funkcji
+    text: 'Profil trasy, po której idziesz od lewej do prawej.'
+  - id: punkt
+    name: Punkt na wykresie
+    text: 'Można go przeciągać. Kolor mówi, czy w tym miejscu funkcja rośnie, czy maleje.'
+  - id: styczna
+    name: Kawałek stycznej
+    text: 'Pokazuje chwilowy kierunek wykresu. Jego nachylenie to wartość pochodnej.'
+  - id: pasek-znaku
+    name: Pasek znaku pochodnej
+    text: 'Plus – funkcja rośnie, minus – maleje. Różowa przerywana kreska oznacza punkt spoza dziedziny.'
+  - id: punkty-stacjonarne
+    name: Miejsca zerowe pochodnej
+    text: 'Punkty, w których styczna jest pozioma.'
+  - id: odczyt
+    name: Odczyt
+    text: 'Argument, wartość funkcji i wartość pochodnej ze znakiem.'
+```
+
 Pomyśl o wykresie funkcji $f$ jak o profilu trasy górskiej, po której idziesz zawsze od lewej do prawej (wraz ze wzrostem argumentu $x$). W każdym punkcie wykresu styczna wskazuje chwilowy kierunek trasy:
 - gdy styczna jest pochylona **w górę**, jej współczynnik kierunkowy $f'(x)$ jest **dodatni** – trasa wspina się pod górę, czyli funkcja $f$ rośnie,
 - gdy styczna jest pochylona **w dół**, jej współczynnik kierunkowy $f'(x)$ jest **ujemny** – trasa opada w dół, czyli funkcja $f$ maleje,
@@ -166,6 +306,61 @@ text: |
 Wyobraź sobie pasmo górskie. Szczyt Kasprowego Wierchu jest najwyższym punktem w swoim najbliższym otoczeniu – z każdej strony wokół wierzchołka teren opada – mimo że nieco dalej stoją wyższe Rysy. Dokładnie taki sens ma przymiotnik **lokalne** w matematyce:
 - funkcja $f$ ma w punkcie $x_0$ **maksimum lokalne**, gdy dla wszystkich argumentów $x$ z pewnego małego otoczenia punktu $x_0$ zachodzi nierówność $f(x) \le f(x_0)$,
 - funkcja $f$ ma w punkcie $x_0$ **minimum lokalne**, gdy dla wszystkich argumentów $x$ z pewnego małego otoczenia punktu $x_0$ zachodzi nierówność $f(x) \ge f(x_0)$.
+
+```scene
+model: matematyka/sieczna-do-stycznej-pochodna
+title: Szczyt, dolina i półka na stoku
+caption: 'Tor kolejki górskiej ze wstępu i funkcja p(x) = x³. Przesuwaj punkt i sprawdzaj, co dzieje się ze znakiem pochodnej po obu stronach miejsc, w których styczna jest pozioma.'
+height: 460
+markers: false
+params: { tryb: znak, f: kolejka }
+controls:
+  - { id: x, label: 'x – położenie punktu', type: slider, min: -3, max: 4, step: 0.05, value: -2 }
+  - id: f
+    label: Funkcja
+    type: choice
+    value: kolejka
+    options: [{ value: kolejka, label: tor kolejki }, { value: x3, label: 'x³' }]
+  - { id: ekstrema, label: Podpisz ekstrema, type: toggle, value: false }
+steps:
+  - title: Na podjeździe nie ma szczytu
+    text: 'Tor $f(x) = 2x^3 - 3x^2 - 12x + 5$. W punkcie $x = -2$ styczna się wznosi, więc tuż obok po prawej jest wyżej. To nie może być szczyt.'
+    state: { f: kolejka, x: -2, ekstrema: false, pasek: false }
+  - title: Na szczycie styczna jest pozioma
+    text: 'W punkcie $x = -1$ pochodna jest równa zeru. Z lewej tor się wznosi, z prawej opada.'
+    state: { f: kolejka, x: -1, ekstrema: false, pasek: false }
+  - title: Zjazd
+    text: 'Między $-1$ a $2$ pochodna jest ujemna, na przykład $f''(0{,}5) = -13{,}5$.'
+    state: { f: kolejka, x: 0.5, ekstrema: false, pasek: false }
+  - title: Zmiana znaku rozstrzyga
+    text: 'W dolinie znów $f''(2) = 0$. Pasek znaku: plus, minus, plus. Zmiana z plusa na minus daje maksimum lokalne $12$, z minusa na plus – minimum lokalne $-15$.'
+    state: { f: kolejka, x: 2, ekstrema: true, pasek: true }
+  - title: Pozioma styczna bez szczytu?
+    text: 'Funkcja $p(x) = x^3$ też ma w zerze poziomą styczną: $p''(0) = 0$. Czy to szczyt albo dolina? Sprawdź suwakiem znak pochodnej po obu stronach zera.'
+    state: { f: x3, x: 0, ekstrema: false, pasek: false }
+  - title: Półka na stoku
+    text: 'Z lewej plus i z prawej plus – znak się nie zmienia. Wykres wypłaszcza się i wspina dalej, więc ekstremum nie ma. Samo $p''(x_0) = 0$ nie wystarcza.'
+    state: { f: x3, x: 0, ekstrema: true, pasek: true }
+parts:
+  - id: wykres
+    name: Wykres funkcji
+    text: 'Szczyty i doliny to ekstrema lokalne.'
+  - id: punkt
+    name: Punkt na wykresie
+    text: 'Przeciągnij go przez miejsce, w którym styczna jest pozioma, i obserwuj kolor.'
+  - id: styczna
+    name: Kawałek stycznej
+    text: 'Limonkowy – funkcja rośnie, różowy – maleje, biały – styczna pozioma.'
+  - id: pasek-znaku
+    name: Pasek znaku pochodnej
+    text: 'Ekstremum jest tam, gdzie sąsiednie odcinki paska mają różne znaki.'
+  - id: punkty-stacjonarne
+    name: Punkty stacjonarne
+    text: 'Miejsca zerowe pochodnej – kandydaci na ekstrema. O tym, czy kandydat jest ekstremum, decyduje zmiana znaku.'
+  - id: odczyt
+    name: Odczyt
+    text: 'Wartość pochodnej w punkcie, a po włączeniu podpisów – rodzaj każdego punktu stacjonarnego.'
+```
 
 Kiedy w gładkim punkcie $x_0$ (w którym istnieje pochodna $f'(x_0)$) może wystąpić ekstremum lokalne? Gdyby pochodna $f'(x_0)$ była dodatnia, wykres tuż na prawo od $x_0$ poszedłby wyżej, a tuż na lewo niżej – punkt $x_0$ nie byłby więc ani szczytem, ani doliną. Analogicznie dla $f'(x_0) < 0$ wykres tuż na lewo od $x_0$ znajdowałby się wyżej, a tuż na prawo niżej, więc punkt $x_0$ również nie byłby ekstremum. Stąd wynika słynny **warunek konieczny** (twierdzenie Fermata): jeśli funkcja różniczkowalna $f$ ma w punkcie $x_0$ ekstremum lokalne, to w tym punkcie styczna musi być pozioma, czyli $f'(x_0) = 0$.
 
@@ -257,6 +452,54 @@ tabs:
     linkLabel: Wróć do równań w postaci iloczynowej
   - label: Jak to się łączy z dzisiejszym tematem?
     text: 'Kwadrat mianownika w pochodnej funkcji wymiernej jest zawsze dodatni w dziedzinie, więc nie zmienia znaku pochodnej – o znaku decyduje licznik. Z kolei parzysta potęga czynnika $(x - r)^2$ w pochodnej od razu ostrzega, że w punkcie $r$ pochodna nie zmieni znaku i nie powstanie tam ekstremum lokalne.'
+```
+
+```scene
+model: matematyka/sieczna-do-stycznej-pochodna
+title: Funkcja wymierna – dwie gałęzie i punkt spoza dziedziny
+caption: 'Funkcja z Przykładu 3. Różowa przerywana prosta to x = 0 – punkt spoza dziedziny. Przesuwaj punkt po obu gałęziach.'
+height: 460
+markers: false
+params: { tryb: znak, f: wymierna-g }
+controls:
+  - { id: x, label: 'x – położenie punktu', type: slider, min: -9, max: 9, step: 0.05, value: -5 }
+  - { id: ekstrema, label: Podpisz ekstrema, type: toggle, value: false }
+steps:
+  - title: Lewa gałąź się wznosi
+    text: 'Funkcja $g(x) = \frac{x^2 + 9}{x}$ nie istnieje dla $x = 0$, więc wykres ma dwie osobne gałęzie. W punkcie $x = -5$ styczna się wznosi: $g''(-5) = 0{,}64$.'
+    state: { x: -5, ekstrema: false, pasek: false }
+  - title: Najwyższy punkt lewej gałęzi
+    text: 'W punkcie $x = -3$ styczna jest pozioma, a wartość wynosi $-6$.'
+    state: { x: -3, ekstrema: false, pasek: false }
+  - title: W stronę zera – w dół
+    text: 'Dalej gałąź opada coraz stromiej: $g''(-1) = -8$.'
+    state: { x: -1, ekstrema: false, pasek: false }
+  - title: Po drugiej stronie zera
+    text: 'Tu też $g''(1) = -8$. Ale to osobna gałąź: między $-1$ a $1$ leży punkt spoza dziedziny, więc tych dwóch przedziałów nie łączymy.'
+    state: { x: 1, ekstrema: false, pasek: false }
+  - title: Pasek z przerwą
+    text: 'Pasek znaku ma cztery odcinki: plus, minus, przerwa w zerze, minus, plus. W punkcie $x = 3$ styczna znów jest pozioma, a wartość wynosi $6$.'
+    focus: pasek-znaku
+    state: { x: 3, ekstrema: false, pasek: true }
+  - title: Maksimum mniejsze od minimum
+    text: 'Maksimum lokalne $-6$ jest mniejsze od minimum lokalnego $6$. To nie sprzeczność: każde ekstremum opisuje tylko swoje najbliższe otoczenie, a te dwa leżą na różnych gałęziach.'
+    state: { x: 3, ekstrema: true, pasek: true }
+parts:
+  - id: wykres
+    name: Wykres funkcji
+    text: 'Dwie gałęzie: lewa leży pod osią $Ox$, prawa nad nią.'
+  - id: punkt
+    name: Punkt na wykresie
+    text: 'Przeciągany punkt z kawałkiem stycznej.'
+  - id: pasek-znaku
+    name: Pasek znaku pochodnej
+    text: 'O znaku decyduje licznik $(x + 3)(x - 3)$, bo mianownik $x^2$ jest dodatni. Zero nie należy do dziedziny.'
+  - id: punkty-stacjonarne
+    name: Punkty stacjonarne
+    text: 'Miejsca zerowe pochodnej: $-3$ i $3$.'
+  - id: odczyt
+    name: Odczyt
+    text: 'Wartość funkcji i pochodnej w wybranym punkcie.'
 ```
 
 Przeanalizujmy teraz pełne badanie funkcji wymiernej $g(x) = \frac{x^2 + 9}{x}$, które dodatkowo odsłania zaskakującą własność ekstremów lokalnych.

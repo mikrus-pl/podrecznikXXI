@@ -1,6 +1,6 @@
 ---
 title: 'Próbny arkusz maturalny z matematyki (poziom rozszerzony) z pełnymi omówieniami'
-requirements: ["I.2", "I.4", "II.4", "II.7", "III.2", "III.6", "III.10", "IV.3", "IV.7", "IV.9", "V.2", "VI.1", "VI.2"]
+requirements: ["I.2", "I.4", "II.4", "II.7", "III.2", "III.6", "III.10", "IV.3", "IV.6", "IV.7", "IV.9", "V.2", "VI.1", "VI.2"]
 minutes: 90
 status: szkic
 goals:

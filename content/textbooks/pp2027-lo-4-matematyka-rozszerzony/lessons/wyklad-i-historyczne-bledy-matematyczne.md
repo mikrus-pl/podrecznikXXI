@@ -151,6 +151,53 @@ Pierwszy pochodzi z XVIII wieku: słynny francuski matematyk i współautor *Wie
 
 po czym uznał te trzy scenariusze za **jednakowo prawdopodobne** i ogłosił wynik $\frac{2}{3}$. Prześledźmy, na czym dokładnie polegał ten błąd!
 
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: 'Przypomnij sobie w obrazie: dwa rzuty monetą'
+caption: 'Tabelka wszystkich par dwóch rzutów: wiersz – pierwszy rzut, kolumna – drugi (O – orzeł, R – reszka). Przyciski w scenie dokładają serie rzutów.'
+height: 470
+params: { widok: symulator, doswiadczenie: dwie-monety }
+controls:
+  - id: zdarzenie
+    label: Zdarzenie A
+    type: choice
+    value: co-najmniej-orzel
+    options:
+      - { value: co-najmniej-orzel, label: co najmniej jeden orzeł }
+      - { value: dwie-reszki, label: dwie reszki }
+steps:
+  - title: Cztery równe pola
+    text: 'Dwa pełne rzuty dają $4$ jednakowo prawdopodobne pary. Co najmniej jeden orzeł – $3$ pola z $4$, czyli $\frac{3}{4}$.'
+    state: { zdarzenie: co-najmniej-orzel, proby: 0 }
+  - title: Gdzie jest „od razu orzeł”?
+    text: 'Zakończenie gry „O” z listy d''Alemberta to dwa pola naraz: $(\text{O}, \text{O})$ i $(\text{O}, \text{R})$. Dlatego ma wagę $\frac{1}{2}$, a nie $\frac{1}{3}$.'
+    focus: wyniki
+    state: { zdarzenie: co-najmniej-orzel, proby: 0 }
+  - title: Doświadczenie rozstrzyga
+    text: 'Po $1000$ seriach częstość leży blisko $0{,}75$, a nie $0{,}67$. Model d''Alemberta przegrywa z doświadczeniem.'
+    focus: wykres
+    state: { zdarzenie: co-najmniej-orzel, proby: 1000 }
+  - title: Twoja kolej
+    text: 'Wybierz „dwie reszki”. Jaką szansę przypisał im d''Alembert, a jaką pokazuje tabelka i seria rzutów?'
+    state: { zdarzenie: dwie-reszki, proby: 0 }
+parts:
+  - id: wyniki
+    name: Tabelka par
+    text: 'Wszystkie $4$ równie prawdopodobne wyniki dwóch rzutów.'
+  - id: zdarzenie
+    name: Zdarzenie A
+    text: 'Opis zdarzenia i liczba wszystkich par.'
+  - id: prawdopodobienstwo
+    name: Prawdopodobieństwo
+    text: 'Liczba pól sprzyjających przez $4$.'
+  - id: wykres
+    name: Częstość
+    text: 'Częstość po kolejnych rzutach zbliża się do przerywanej linii $P(A)$.'
+  - id: losowanie
+    name: Przyciski losowania
+    text: 'Pojedynczy rzut albo serie $10$, $100$, $1000$ rzutów.'
+```
+
 ```derivation
 title: 'Anatomia historycznego błędu d''Alemberta – nierównoprawne scenariusze'
 intro: 'Badamy doświadczenie: rzucamy symetryczną monetą aż do pierwszego orła, lecz nie więcej niż dwa razy. Wyznaczamy poprawne prawdopodobieństwo zdarzenia $A$ („wypadł co najmniej jeden orzeł”) i wskazujemy lukę w rozumowaniu d''Alemberta.'
@@ -320,7 +367,7 @@ questions:
       - text: 'D''Alembert zapomniał uwzględnić scenariusz, w którym wypadają dwa orły z rzędu.'
         feedback: 'W regułach gry przerywano rzucanie po pierwszym orle, więc wynik $\text{O}$ sam w sobie obejmuje oba dalsze przypadki $(\text{O}, \text{O})$ i $(\text{O}, \text{R})$ – błędem było przypisanie mu wagi $\frac{1}{3}$ zamiast $\frac{1}{2}$.'
     explanation: |
-      Klasyczna definicja Laplace''a wymaga jednakowego prawdopodobieństwa wszystkich zdarzeń elementarnych. Ponieważ w omawianym doświadczeniu wagi wynoszą $P(\text{O}) = \frac{1}{2}$, $P(\text{R}, \text{O}) = \frac{1}{4}$ oraz $P(\text{R}, \text{R}) = \frac{1}{4}$, poprawne prawdopodobieństwo wynosi:
+      Klasyczna definicja Laplace'a wymaga jednakowego prawdopodobieństwa wszystkich zdarzeń elementarnych. Ponieważ w omawianym doświadczeniu wagi wynoszą $P(\text{O}) = \frac{1}{2}$, $P(\text{R}, \text{O}) = \frac{1}{4}$ oraz $P(\text{R}, \text{R}) = \frac{1}{4}$, poprawne prawdopodobieństwo wynosi:
 
       $$
       P(A) = \frac{1}{2} + \frac{1}{4} = \frac{3}{4}

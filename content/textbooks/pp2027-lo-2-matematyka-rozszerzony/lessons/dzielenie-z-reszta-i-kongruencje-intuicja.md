@@ -19,6 +19,48 @@ $$
 100 = 14 \cdot 7 + 2
 $$
 
+```scene
+model: matematyka/kolo-tygodnia
+title: Sto dni na kole tygodnia
+caption: 'Kropka okrąża tarczę dni tygodnia: każde pełne okrążenie (7 dni) wraca na środę. Suwakiem zmienisz liczbę dni, kliknięciem w tarczę – dzień startu.'
+height: 420
+params: { cykl: tydzien, start: 2, dni: 100, etap: 2 }
+controls:
+  - { id: dni, label: Liczba dni, type: slider, min: 0, max: 100, step: 1, value: 100 }
+steps:
+  - title: Dziś środa
+    text: 'Start na **środzie**. Pytamy o dzień tygodnia za $100$ dni.'
+    focus: start
+    state: { start: 2, dni: 100, etap: 0 }
+  - title: Czternaście okrążeń
+    text: '$14$ pełnych tygodni to $14 \cdot 7 = 98$ dni. Każde okrążenie kończy się znowu na środzie – pełne tygodnie niczego nie zmieniają.'
+    focus: tygodnie
+    state: { start: 2, dni: 100, etap: 1 }
+  - title: Decyduje reszta
+    text: 'Zostają $2$ dni: czwartek, **piątek**. Zapis $100 = 14 \cdot 7 + 2$ mówi wszystko: iloraz $14$ to okrążenia, reszta $2$ to dni ponad nie.'
+    focus: reszta
+    state: { start: 2, dni: 100, etap: 2 }
+  - title: Twoja kolej
+    text: 'Przesuń suwak. Za $98$ dni wypada środa (reszta $0$), za $99$ – czwartek (reszta $1$). Reszta z dzielenia przez $7$ zawsze należy do zbioru $\{0, 1, \dots, 6\}$.'
+    state: { start: 2, dni: 98, etap: 2 }
+parts:
+  - id: tarcza
+    name: Koło tygodnia
+    text: 'Siedem dni ułożonych w koło – po niedzieli znowu jest poniedziałek.'
+  - id: start
+    name: Dzień startu
+    text: 'Środa – od niej liczymy.'
+  - id: tygodnie
+    name: Pełne tygodnie
+    text: 'Każde pełne okrążenie to $7$ dni i powrót na ten sam dzień. Ich liczba to iloraz.'
+  - id: reszta
+    name: Reszta
+    text: 'Dni ponad pełne tygodnie – o wyniku decyduje tylko ona.'
+  - id: wynik
+    name: Wynik
+    text: 'Dzień, na którym kończy się droga.'
+```
+
 Czternaście pełnych tygodni prowadzi dokładnie z powrotem do środy, więc o dniu tygodnia decyduje wyłącznie **reszta $2$**. Dwa dni po środzie wypada piątek.
 
 W szkole podstawowej dzielenie z resztą kojarzyło się głównie z „niedokończonym dzieleniem” liczb dodatnich. W matematyce rozszerzonej to samo pojęcie rozwiązuje znacznie głębszy problem, przed którym zwykłe sprawdzanie przykładów jest bezradne. Jeśli masz udowodnić, że dla **każdej** liczby całkowitej $n$ wyrażenie $n(n^2 + 2)$ dzieli się przez $3$, nie możesz przetestować nieskończenie wielu liczb po kolei. Dzielenie z resztą przez $3$ porządkuje **nieskończony** zbiór liczb całkowitych $\mathbb{Z}$ w zaledwie **trzy** rozłączne klasy reszt ($0$, $1$ oraz $2$). Wystarczy zbadać trzy wzory ogólne, aby udowodnić twierdzenie dla wszystkich liczb całkowitych naraz.
@@ -50,6 +92,69 @@ Sprawdźmy najpierw trzy konkretne przykłady dzielenia przez liczbę $5$:
 - Dla liczby dodatniej $23$ największą wielokrotnością piątki nieprzekraczającą $23$ jest $20$, czyli $4 \cdot 5$. Zostaje reszta $3$, więc $23 = 4 \cdot 5 + 3$.
 - Dla liczby $0$ wielokrotnością nieprzekraczającą zera jest samo $0$, czyli $0 \cdot 5$. Zostaje reszta $0$, więc $0 = 0 \cdot 5 + 0$.
 - A jaka jest reszta z dzielenia liczby **ujemnej** $-17$ przez $5$?
+
+Zanim przeczytasz odpowiedź, zobacz wszystkie trzy przykłady na zegarze reszt.
+
+```scene
+model: matematyka/reszty-zegar-modularny
+title: Zegar reszt – dzielenie z resztą liczb całkowitych
+caption: 'Oś liczbowa jest nawinięta na zegar o $d$ godzinach: jeden obrót to $d$ jednostek. Pełne obroty to iloraz $q$, godzina, na której staje wskazówka, to reszta $r$. Liczbę $a$ zmieniasz suwakiem albo przyciskami $-1$ i $+1$ przy osi.'
+height: 460
+params: { tryb: dzielenie, d: 5, a: 23, pulapka: false }
+controls:
+  - { id: a, label: 'Liczba a', type: slider, min: -60, max: 60, step: 1, value: 23 }
+  - id: d
+    label: 'Dzielnik d'
+    type: choice
+    value: 5
+    options: [{ value: 3, label: '3' }, { value: 4, label: '4' }, { value: 5, label: '5' }, { value: 7, label: '7' }, { value: 8, label: '8' }]
+  - { id: pulapka, label: 'Pokaż pułapkę (ujemną „resztę”)', type: toggle, value: false }
+steps:
+  - title: Zegar o pięciu godzinach
+    text: 'Liczba $23$ to $4$ pełne obroty ($20$) i jeszcze $3$ kroki. Wskazówka staje na godzinie $3$: $23 = 5 \cdot 4 + 3$.'
+    state: { d: 5, a: 23, pulapka: false }
+  - title: Zero
+    text: 'Dla $a = 0$ wskazówka się nie rusza: $0 = 5 \cdot 0 + 0$. Reszta $0$ oznacza, że liczba dzieli się przez $5$.'
+    state: { d: 5, a: 0, pulapka: false }
+  - title: Liczba ujemna – pułapka
+    text: 'Przystanek $-15$ leży na **prawo** od $-17$. Krok z $-15$ do $-17$ wynosi $-2$: równość $-17 = 5 \cdot (-3) + (-2)$ jest prawdziwa, ale zegar nie ma godziny $-2$.'
+    focus: pulapka
+    state: { d: 5, a: -17, pulapka: true }
+  - title: Przystanek na lewo
+    text: 'Cofamy się do przystanku $-20 = 5 \cdot (-4)$, mniejszego od $-17$, i robimy krok $3$ w prawo. Wskazówka obróciła się $4$ razy wstecz i stanęła na godzinie $3$: $q = -4$, $r = 3$.'
+    state: { d: 5, a: -17, pulapka: false }
+  - title: Dzielnik 7
+    text: 'Dla $-53$ i $d = 7$ przystanki obok to $-56$ i $-49$. Bierzemy mniejszy: $-53 = 7 \cdot (-8) + 3$.'
+    state: { d: 7, a: -53, pulapka: false }
+  - title: Twoja kolej
+    text: 'Zmieniaj $a$ i $d$. Wskazówka zawsze staje na jednej z godzin $0, 1, \dots, d - 1$ – dlatego reszta spełnia $0 \le r < d$, także dla ujemnego $a$.'
+    state: { d: 5, a: -8, pulapka: false }
+parts:
+  - id: zegar
+    name: Zegar reszt
+    text: 'Godziny $0, 1, \dots, d - 1$ – wszystkie możliwe reszty z dzielenia przez $d$. Łuk w akcencie to krok $r$ od godziny $0$.'
+  - id: wskazowka
+    name: Wskazówka
+    text: 'Obraca się razem z liczbą $a$ na osi: $d$ jednostek na osi to jeden pełny obrót.'
+  - id: os
+    name: Oś z przystankami
+    text: 'Duże kreski to wielokrotności $d$ – przystanki.'
+  - id: przystanek
+    name: Przystanek d · q
+    text: 'Największa wielokrotność $d$, która nie przekracza $a$.'
+  - id: reszta
+    name: Reszta r
+    text: 'Krok w prawo od przystanku do $a$ – zawsze od $0$ do $d - 1$.'
+  - id: pulapka
+    name: Pułapka
+    text: 'Przystanek na prawo od $a$ daje ujemny krok – to nie jest reszta.'
+  - id: wzor
+    name: Zapis a = d · q + r
+    text: 'Dzielenie z resztą jedną równością i warunek $0 \le r < d$.'
+  - id: przyciski
+    name: Przyciski −1 i +1
+    text: 'Przesuwają liczbę $a$ o jeden – obserwuj, jak wskazówka przeskakuje o godzinę.'
+```
 
 Tu kryje się najczęstsza pułapka. Intuicja podpowiada równość $-17 = (-3) \cdot 5 + (-2)$. Równość ta jest arytmetycznie prawdziwa, ale **nie jest** dzieleniem z resztą, ponieważ liczba $-2$ jest ujemna.
 
@@ -116,6 +221,64 @@ result: 'Iloraz całkowity z dzielenia liczby $-53$ przez $7$ wynosi $q = -8$, a
 
 ## Arytmetyka reszt: dlaczego wystarczy liczyć na samych resztach?
 
+```scene
+model: matematyka/reszty-zegar-modularny
+title: Liczenie na zegarze reszt
+caption: 'Dwie liczby i ich godziny na zegarze modulo $d$. Dodawanie to kroki naprzód, mnożenie – skoki po kilka godzin od zera. Wynik na samych resztach trafia w tę samą godzinę co wynik na liczbach.'
+height: 460
+params: { tryb: dzialania, d: 5, a: 17, b: 24, dzialanie: '+', etap: 2 }
+controls:
+  - { id: a, label: 'Liczba a', type: slider, min: 0, max: 60, step: 1, value: 17 }
+  - { id: b, label: 'Liczba b', type: slider, min: 0, max: 60, step: 1, value: 24 }
+  - id: dzialanie
+    label: Działanie
+    type: choice
+    value: '+'
+    options: [{ value: '+', label: 'a + b' }, { value: '−', label: 'a − b' }, { value: '·', label: 'a · b' }, { value: '≡', label: 'a ≡ b?' }]
+  - id: d
+    label: 'Dzielnik d'
+    type: choice
+    value: 5
+    options: [{ value: 3, label: '3' }, { value: 4, label: '4' }, { value: 5, label: '5' }, { value: 7, label: '7' }, { value: 8, label: '8' }]
+steps:
+  - title: Godzina liczby 17
+    text: '$17 = 5 \cdot 3 + 2$: trzy pełne obroty i wskazówka na godzinie $2$.'
+    focus: liczba-a
+    state: { d: 5, a: 17, b: 24, dzialanie: '+', etap: 0 }
+  - title: Godzina liczby 24
+    text: '$24 = 5 \cdot 4 + 4$: godzina $4$.'
+    focus: liczba-b
+    state: { d: 5, a: 17, b: 24, dzialanie: '+', etap: 1 }
+  - title: Suma – kroki naprzód
+    text: 'Od godziny $2$ robimy $4$ kroki naprzód i lądujemy na godzinie $1$. Tyle samo daje suma liczb: $41 = 5 \cdot 8 + 1$. Pełne obroty z $17$ i $24$ niczego nie zmieniają.'
+    state: { d: 5, a: 17, b: 24, dzialanie: '+', etap: 2 }
+  - title: Iloczyn – skoki po 2
+    text: '$2 \cdot 4$ to cztery skoki po $2$ godziny od zera: $2, 4, 1, 3$. Iloczyn liczb $408 = 5 \cdot 81 + 3$ też ląduje na godzinie $3$.'
+    state: { d: 5, a: 17, b: 24, dzialanie: '·', etap: 2 }
+  - title: Ta sama godzina
+    text: '$17$ i $2$ stoją na tej samej godzinie, bo ich różnica $15$ to trzy pełne obroty. Zapisujemy $17 \equiv 2 \pmod{5}$.'
+    state: { d: 5, a: 17, b: 2, dzialanie: '≡', etap: 2 }
+  - title: Twoja kolej
+    text: 'Wybierz liczby i działanie. Zanim spojrzysz na wynik, policz go na samych resztach w pamięci.'
+    state: { d: 5, a: 23, b: 14, dzialanie: '−', etap: 2 }
+parts:
+  - id: zegar
+    name: Zegar modulo d
+    text: 'Godziny to możliwe reszty z dzielenia przez $d$.'
+  - id: liczba-a
+    name: Liczba a
+    text: 'Wskazówka liczby $a$ stoi na godzinie równej jej reszcie.'
+  - id: liczba-b
+    name: Liczba b
+    text: 'Druga liczba i jej godzina.'
+  - id: wynik
+    name: Wynik na resztach
+    text: 'Kroki albo skoki po tarczy – działanie wykonane na samych resztach.'
+  - id: wzor
+    name: Rachunek
+    text: 'Ten sam wynik policzony na liczbach i na resztach.'
+```
+
 Sprawdźmy dwie konkretne liczby przy dzieleniu przez $5$: liczbę $a = 17$ (daje resztę $2$, bo $17 = 3 \cdot 5 + 2$) oraz liczbę $b = 24$ (daje resztę $4$, bo $24 = 4 \cdot 5 + 4$).
 
 Policzmy bezpośrednio sumę i iloczyn liczb $17$ i $24$:
@@ -179,6 +342,42 @@ text: |
   **Uwaga:** zasada ta **nie działa automatycznie przy dzieleniu**! Na przykład $12 \equiv 6 \pmod{6}$, ale po podzieleniu obu stron przez $2$ liczby $6$ i $3$ dają już różne reszty z dzielenia przez $6$ (odpowiednio $0$ oraz $3$).
 ```
 
+```scene
+model: matematyka/reszty-zegar-modularny
+title: Potęgi trójki na zegarze modulo 8
+caption: 'Każdy skok to mnożenie przez $3$. Reszty potęg $3^1, 3^2, 3^3, \dots$ krążą w kółko – wystarczy znaleźć, co ile wracają. Wykładnik zmieniasz suwakiem.'
+height: 460
+params: { tryb: potegi, g: 3, d: 8, n: 1 }
+controls:
+  - { id: n, label: 'Wykładnik n', type: slider, min: 1, max: 100, step: 1, value: 1 }
+steps:
+  - title: Pierwsza potęga
+    text: '$3^1 = 3$ – godzina $3$ na zegarze o $8$ godzinach.'
+    focus: zegar
+    state: { n: 1 }
+  - title: Kwadrat daje jedynkę
+    text: '$3^2 = 9 = 8 \cdot 1 + 1$. Po jednym skoku „razy $3$” wskazówka trafia na godzinę $1$.'
+    focus: cykl
+    state: { n: 2 }
+  - title: I od nowa
+    text: 'Z godziny $1$ mnożenie przez $3$ prowadzi z powrotem na $3$, potem znowu na $1$. Reszty powtarzają się co dwa kroki: $3, 1, 3, 1, \dots$'
+    state: { n: 4 }
+  - title: Sto skoków
+    text: 'Wykładnik $100$ jest parzysty, więc $3^{100} = (3^2)^{50}$ kończy na godzinie $1$ – bez liczenia liczby o $48$ cyfrach.'
+    focus: wzor
+    state: { n: 100 }
+parts:
+  - id: zegar
+    name: Zegar modulo 8
+    text: 'Godziny $0, 1, \dots, 7$ – reszty z dzielenia przez $8$.'
+  - id: cykl
+    name: Cykl reszt
+    text: 'Strzałki „razy $3$” między resztami kolejnych potęg.'
+  - id: wzor
+    name: Rachunek
+    text: 'Każda kolejna reszta to poprzednia reszta razy $3$, sprowadzona na tarczę.'
+```
+
 Zobacz, jak arytmetyka reszt pozwala bez kalkulatora wyznaczyć resztę z dzielenia potęgi $3^{100}$ przez $8$. Zamiast wyliczać liczbę mającą $48$ cyfr, szukamy małej potęgi trójki dającej resztę $1$.
 
 ```derivation
@@ -222,6 +421,48 @@ Rozważmy twierdzenie: *„Dla każdej liczby całkowitej $n$ liczba $n(n^2 + 2)
 | $4$ | $1$ | $4 \cdot 18 = 72$ | $3 \cdot 24$ |
 
 Tabela zdradza piękny podział ról: gdy $n$ dzieli się przez $3$, czynnik $3$ siedzi w pierwszym czynniku $n$. Gdy $n$ daje resztę $1$ lub $2$, czynnik $3$ pojawia się w drugim nawiasie $n^2 + 2$ ($3$, $6$, $18$).
+
+```scene
+model: matematyka/reszty-zegar-modularny
+title: Trzy godziny – trzy klasy reszt
+caption: 'Każda godzina zegara zbiera nieskończenie wiele liczb całkowitych – całą klasę. Kliknij godzinę albo wiersz, żeby wyróżnić jej klasę na osi.'
+height: 460
+params: { tryb: klasy, d: 3, obraz: false, klasa: -1 }
+controls:
+  - id: d
+    label: 'Dzielnik d'
+    type: choice
+    value: 3
+    options: [{ value: 2, label: '2' }, { value: 3, label: '3' }, { value: 4, label: '4' }, { value: 5, label: '5' }]
+  - { id: obraz, label: 'Pokaż resztę z n(n² + 2)', type: toggle, value: false }
+steps:
+  - title: Godzina 0
+    text: 'Na godzinie $0$ stoją $\dots, -3, 0, 3, 6, \dots$ – liczby postaci $3k$.'
+    state: { d: 3, obraz: false, klasa: 0 }
+  - title: Godzina 1
+    text: 'Na godzinie $1$: $\dots, -2, 1, 4, 7, \dots$ – liczby postaci $3k + 1$.'
+    state: { d: 3, obraz: false, klasa: 1 }
+  - title: Godzina 2
+    text: 'Na godzinie $2$: $\dots, -1, 2, 5, 8, \dots$ – liczby postaci $3k + 2$. Każda liczba całkowita stoi na dokładnie jednej godzinie.'
+    state: { d: 3, obraz: false, klasa: 2 }
+  - title: Trzy przypadki zamiast nieskończenie wielu
+    text: 'Reszta z $n(n^2 + 2)$ zależy tylko od godziny liczby $n$. Z godziny $1$: $1 \cdot 3 = 3$, z godziny $2$: $2 \cdot 6 = 12$ – obie strzałki trafiają w $0$, a godzina $0$ zostaje na $0$.'
+    focus: obraz
+    state: { d: 3, obraz: true, klasa: -1 }
+  - title: Wszystkie w zerze
+    text: 'Wszystkie trzy godziny prowadzą do reszty $0$ – zatem $n(n^2 + 2)$ dzieli się przez $3$ dla każdej liczby całkowitej $n$. Dowód poniżej robi to samo na wzorach $3k$, $3k + 1$ i $3k + 2$.'
+    state: { d: 3, obraz: true, klasa: -1 }
+parts:
+  - id: zegar
+    name: Zegar modulo 3
+    text: 'Trzy godziny – trzy klasy reszt.'
+  - id: klasy
+    name: Klasy reszt
+    text: 'Każdy wiersz to jedna klasa: wszystkie liczby postaci $dk + r$ dla $k \in \mathbb{Z}$.'
+  - id: obraz
+    name: Reszta z n(n² + 2)
+    text: 'Strzałka z godziny $r$ prowadzi do reszty liczby $r(r^2 + 2)$.'
+```
 
 Z twierdzenia o dzieleniu z resztą każda liczba całkowita $n \in \mathbb{Z}$ należy do dokładnie jednej z trzech klas reszt modulo $3$: $n = 3k$, $n = 3k + 1$ albo $n = 3k + 2$ (gdzie $k \in \mathbb{Z}$). Udowodnijmy tezę, sprawdzając wszystkie trzy klasy krok po kroku.
 

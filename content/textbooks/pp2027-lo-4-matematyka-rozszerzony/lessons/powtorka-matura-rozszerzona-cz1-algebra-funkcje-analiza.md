@@ -88,6 +88,53 @@ text: |
   - **Zamiana podstawy logarytmu:** dla $a, b, c > 0$ oraz $a \neq 1$, $c \neq 1$ zachodzi $\log_a b = \frac{\log_c b}{\log_c a}$.
 ```
 
+```scene
+model: matematyka/reszty-zegar-modularny
+title: 'Przypomnij i sprawdź: sześciany liczb 3k + 2 na zegarze 9'
+caption: 'Zegar o $9$ godzinach – możliwe reszty z dzielenia przez $9$. Każdy skok to mnożenie przez $n$, więc kolejne godziny to reszty z $n$, $n^2$ i $n^3$. Liczbę $n$ postaci $3k + 2$ wybierasz przyciskami, wykładnik – suwakiem.'
+height: 460
+params: { tryb: potegi, d: 9, g: 2, n: 1 }
+controls:
+  - id: g
+    label: 'Liczba n = 3k + 2'
+    type: choice
+    value: 2
+    options: [{ value: 2, label: '2' }, { value: 5, label: '5' }, { value: 8, label: '8' }]
+  - { id: n, label: 'Wykładnik', type: slider, min: 1, max: 3, step: 1, value: 1 }
+steps:
+  - title: 'Przypomnij: n = 3k + 2'
+    text: 'Liczby $2, 5, 8, 11, 14, \dots$ dają przy dzieleniu przez $3$ resztę $2$. Na zegarze o $9$ godzinach każda z nich stoi na godzinie $2$, $5$ albo $8$ (np. $14 = 9 + 5$).'
+    focus: zegar
+    state: { g: 2, n: 1 }
+  - title: Sześcian dwójki
+    text: 'Skoki „razy $2$”: $2 \to 4 \to 8$, więc $2^3$ stoi na godzinie $8$. Jedna godzina dalej jest $0$: $2^3 + 1 = 9$ dzieli się przez $9$.'
+    focus: cykl
+    state: { g: 2, n: 3 }
+  - title: 'Sprawdź: n = 5'
+    text: '$5^2 = 25 = 9 \cdot 2 + 7$ stoi na godzinie $7$. Gdzie stanie $5^3$ i czy $5^3 + 1$ dzieli się przez $9$? Policz, zanim przejdziesz dalej.'
+    state: { g: 5, n: 2 }
+  - title: 'Odpowiedź: godzina 8'
+    text: '$7 \cdot 5 = 35 = 9 \cdot 3 + 8$ – znowu godzina $8$, więc $5^3 + 1 = 126 = 9 \cdot 14$.'
+    focus: wzor
+    state: { g: 5, n: 3 }
+  - title: 'Sprawdź: n = 8'
+    text: '$8^2 = 64 = 9 \cdot 7 + 1$ stoi na godzinie $1$. Gdzie stanie $8^3$?'
+    state: { g: 8, n: 2 }
+  - title: 'Odpowiedź: trzy godziny, jeden wynik'
+    text: '$1 \cdot 8 = 8$ – godzina $8$, a $8^3 + 1 = 513 = 9 \cdot 57$. Sześciany z wszystkich trzech godzin trafiają na $8$, więc $n^3 + 1$ trafia na $0$. Dowód dla każdego $k$ – w krokach 4–6 przykładu 1.'
+    state: { g: 8, n: 3 }
+parts:
+  - id: zegar
+    name: Zegar modulo 9
+    text: 'Godziny $0, 1, \dots, 8$ – reszty z dzielenia przez $9$.'
+  - id: cykl
+    name: Skoki „razy n”
+    text: 'Strzałki między resztami kolejnych potęg.'
+  - id: wzor
+    name: Rachunek
+    text: 'Każda kolejna reszta to poprzednia reszta razy $n$, sprowadzona na tarczę.'
+```
+
 ```derivation
 title: 'Przykład 1: Zamiana podstawy logarytmu oraz reszta z dzielenia sześcianu'
 intro: 'Oblicz dokładną wartość liczby $a = \log_8 27 \cdot \log_3 4 + \log_5 50 - \log_5 2$, a następnie uzasadnij, że jeśli liczba całkowita $n$ daje przy dzieleniu przez $3$ resztę $2$, to liczba $n^3 + 1$ jest podzielna przez $9$.'
@@ -135,6 +182,62 @@ text: |
   3. **Nierówność wymierna:** przenoś wszystko na jedną stronę, sprowadź do wspólnego mianownika (np. $\frac{P(x)}{Q(x)} \le 0$ albo $\frac{P(x)}{Q(x)} > 0$), a w odpowiedzi bezwzględnie wyklucz miejsca zerowe mianownika $Q(x)$.
 ```
 
+```scene
+model: matematyka/parabola-z-parametrem-viete
+title: 'Przypomnij i sprawdź: parametr przesuwa parabolę'
+caption: 'Rodzina parabol $y = x^2 - 2mx + m + 2$ z przykładu 2. Przesuwaj $m$ suwakiem albo po osi $m$ pod wykresem i patrz na wyróżnik, wzory Viète''a i liczbę miejsc zerowych. W krokach „Sprawdź” odpowiedz, zanim przejdziesz dalej.'
+height: 480
+params: { rownanie: 'x2-2mx+m+2', viete: true, pasek: liczba, od: -3, do: 4, xmax: 8, ymax: 12, odpowiedz: true }
+controls:
+  - { id: m, label: Parametr m, type: slider, min: -3, max: 4, step: 0.5, value: 3 }
+steps:
+  - title: 'm = 3: dwa pierwiastki, ale nie te'
+    text: 'Dla $m = 3$: $y = x^2 - 6x + 5$, $\Delta = 16 > 0$, pierwiastki $1$ i $5$. Suma $6$, iloczyn $5$, więc $x_1^2 + x_2^2 = 36 - 10 = 26$, a miało być $8$.'
+    focus: viete
+    state: { m: 3, odpowiedz: true }
+  - title: 'm = 0: wzory bez pierwiastków'
+    text: 'Dla $m = 0$: $y = x^2 + 2$. Wzory Viète''a dałyby sumę $0$ i iloczyn $2$, ale parabola wisi nad osią: $\Delta = -8 < 0$, pierwiastków rzeczywistych nie ma. Dlatego najpierw warunek $\Delta > 0$.'
+    focus: delta
+    state: { m: 0, odpowiedz: true }
+  - title: 'Sprawdź: kiedy dwa różne pierwiastki?'
+    text: 'Oś $m$ pod wykresem jest teraz pusta. Przesuwaj $m$ i patrz, kiedy parabola przecina oś $x$ dwa razy. Odpowiedz, zanim przejdziesz dalej.'
+    state: { m: 0, odpowiedz: false }
+  - title: Odpowiedź
+    text: '$\Delta = 4m^2 - 4m - 8 = 4(m + 1)(m - 2) > 0$, czyli $m \in (-\infty;\; -1) \cup (2;\; +\infty)$. W $m = -1$ i $m = 2$ parabola tylko dotyka osi.'
+    focus: os-parametru
+    state: { m: 3, odpowiedz: true }
+  - title: 'Sprawdź: kandydaci −3/2 i 2'
+    text: 'Z warunku $x_1^2 + x_2^2 = 8$ wychodzą kandydaci $m = -\frac{3}{2}$ i $m = 2$. Który odpada i dlaczego? Odpowiedz, zanim przejdziesz dalej.'
+    state: { m: 0, odpowiedz: false }
+  - title: 'Odpowiedź: m = 2 odpada'
+    text: 'Dla $m = 2$: $y = x^2 - 4x + 4 = (x - 2)^2$ tylko dotyka osi, bo $\Delta = 0$ – jeden pierwiastek podwójny, a zadanie wymaga dwóch różnych.'
+    focus: werdykt
+    state: { m: 2, odpowiedz: true }
+  - title: 'm = −3/2 spełnia wszystko'
+    text: 'Dla $m = -\frac{3}{2}$: $y = x^2 + 3x + \frac{1}{2}$, $\Delta = 7 > 0$. Suma $-3$, iloczyn $\frac{1}{2}$, więc $x_1^2 + x_2^2 = 9 - 1 = 8$.'
+    focus: viete
+    state: { m: -1.5, odpowiedz: true }
+parts:
+  - id: wykres
+    name: Parabola dla wybranego m
+    text: 'Wykres lewej strony równania $x^2 - 2mx + m + 2 = 0$.'
+  - id: pierwiastki
+    name: Pierwiastki
+    text: 'Miejsca zerowe – rozwiązania równania.'
+  - id: delta
+    name: Wyróżnik
+    text: 'Jego znak mówi, czy wzory Viète''a opisują prawdziwe pierwiastki rzeczywiste.'
+  - id: viete
+    name: Suma i iloczyn
+    text: '$-\frac{b}{a}$ i $\frac{c}{a}$; przekreślone, gdy $\Delta < 0$.'
+  - id: werdykt
+    name: Wniosek
+    text: 'Liczba i znaki pierwiastków.'
+  - id: os-parametru
+    name: Oś parametru m
+    text: 'Kolor punktu osi to liczba rozwiązań dla danego $m$.'
+```
+
 ```derivation
 title: 'Przykład 2: Równanie z parametrem i wzory Viète''a z pułapką brzegową'
 intro: 'Wyznacz wszystkie wartości parametru $m \in \mathbb{R}$, dla których równanie $x^2 - 2mx + m + 2 = 0$ ma dwa różne pierwiastki rzeczywiste $x_1, x_2$ spełniające warunek $x_1^2 + x_2^2 = 8$.'
@@ -174,11 +277,99 @@ result: 'Jedyną wartością parametru spełniającą wszystkie warunki zadania 
 
 Przejdźmy do procesów nieskończonych. W analizie ciągów pamiętaj o dwóch podstawowych granicach, które budują niemal wszystkie zadania maturalne: $\lim_{n \to \infty} \frac{1}{n} = 0$ oraz $\lim_{n \to \infty} \sqrt[n]{a} = 1$ dla każdej stałej dodatniej $a > 0$. Dlaczego $\sqrt[n]{5}$ dąży do $1$, a nie do $0$? Sprawdź liczbowo: $\sqrt[10]{5} \approx 1{,}17$, $\sqrt[100]{5} \approx 1{,}016$, a dla coraz większego stopnia pierwiastka liczba ta zbiega od góry do jedynki, nigdy nie spadając poniżej $1$.
 
+```scene
+model: matematyka/szereg-geometryczny-kwadrat
+title: 'Przypomnij i sprawdź: marsz ku ścianie'
+caption: 'Sumy częściowe szeregu $1 + q + q^2 + \dots$: fioletowe punkty to droga przebyta po kolejnych krokach, niebieskie strzałki – same kroki. Przerywana linia to suma $S = \frac{1}{1 - q}$, rysowana tylko dla $\lvert q \rvert < 1$. Pod spodem oś ilorazu $q$. Strzałka przy brzegu – suma poza rysunkiem.'
+height: 470
+params: { tryb: szereg, a1: 1, ile: 12, ymin: -0.6, ymax: 2.6 }
+controls:
+  - { id: q, label: 'Iloraz q', type: slider, min: -2, max: 2, step: 0.05, value: 0.5 }
+steps:
+  - title: 'Przypomnij: krok 1 m, potem połowa'
+    text: 'Kroki $1$, $\frac{1}{2}$, $\frac{1}{4}$, … m: przebyta droga $1$; $1{,}5$; $1{,}75$; … zbliża się do ściany w odległości $S = \frac{1}{1 - \frac{1}{2}} = 2$ m, ale nigdy jej nie mija.'
+    focus: sumy
+    state: { q: 0.5 }
+  - title: 'Sprawdź: q = −1/2'
+    text: 'Krok do przodu, pół kroku w tył, ćwierć kroku do przodu… Czy ten szereg jest zbieżny, a jeśli tak – ile wynosi jego suma? Policz, zanim przejdziesz dalej.'
+    state: { q: 0.5 }
+  - title: 'Odpowiedź: 2/3'
+    text: '$\lvert -\frac{1}{2} \rvert < 1$, więc $S = \frac{1}{1 + \frac{1}{2}} = \frac{2}{3}$. Sumy skaczą raz nad, raz pod linią $S$ i zbliżają się do niej z obu stron.'
+    focus: skladniki
+    state: { q: -0.5 }
+  - title: 'Sprawdź: 1 + 2 + 4 + 8 + …'
+    text: 'Co da wzór $\frac{a_1}{1 - q}$ dla $q = 2$ i czy wolno go tu użyć?'
+    state: { q: -0.5 }
+  - title: 'Odpowiedź: rozbieżny'
+    text: '$\lvert q \rvert = 2 \ge 1$ – kroki rosną, sumy uciekają poza rysunek. Wzór dałby $\frac{1}{1 - 2} = -1$, czyli ujemną „sumę” samych liczb dodatnich. Warunek $\lvert q \rvert < 1$ jest częścią rozwiązania.'
+    focus: przedzial
+    state: { q: 2 }
+  - title: Twoja kolej
+    text: 'Przesuwaj $q$. Przy każdym położeniu najpierw sprawdź na osi ilorazu, czy $q$ leży w przedziale $(-1;\; 1)$, a dopiero potem odczytaj sumę.'
+    state: { q: 0.25 }
+parts:
+  - id: sumy
+    name: Sumy częściowe
+    text: 'Punkt nad numerem $n$ to droga po $n$ krokach – suma pierwszych $n$ składników.'
+  - id: skladniki
+    name: Kroki (składniki)
+    text: 'Strzałka od $S_{n-1}$ do $S_n$; przy ujemnym $q$ zmienia kierunek.'
+  - id: granica
+    name: Suma szeregu
+    text: 'Linia $S = \frac{a_1}{1 - q}$ – tylko dla $\lvert q \rvert < 1$.'
+  - id: przedzial
+    name: Oś ilorazu
+    text: 'Przedział zbieżności $(-1;\; 1)$; trójkąt pokazuje bieżące $q$.'
+```
+
 Przy **szeregu geometrycznym** $\sum_{n=1}^{\infty} a_1 q^{n-1}$ wyobraź sobie marsz ku ścianie oddalonej o $2\ \text{m}$: najpierw robisz krok długości $1\ \text{m}$, potem $\frac{1}{2}\ \text{m}$, potem $\frac{1}{4}\ \text{m}$ – suma nieskończenie wielu dodatnich kroków jest skończona i równa $2\ \text{m}$, bo iloraz $q = \frac{1}{2}$ spełnia $\lvert q \rvert < 1$. Jeśli jednak ktoś użyje wzoru $S = \frac{a_1}{1 - q}$ dla szeregu $1 + 2 + 4 + 8 + \dots$ ($q = 2$), otrzyma absurdalny wynik $\frac{1}{1 - 2} = -1$ dla sumy samych liczb dodatnich! Stąd żelazna zasada: **dla $a_1 \neq 0$ warunek $\lvert q \rvert < 1$ jest częścią rozwiązania, nie ozdobą** (natomiast dla $a_1 = 0$ wszystkie wyrazy są równe zero i suma wynosi $0$).
 
 W **granicach funkcji** kluczowe jest rozróżnienie dwóch zachowań w punkcie wyrzuconym z dziedziny:
 - symbol nieoznaczony $\left[\frac{0}{0}\right]$ oznacza wspólny czynnik $(x - x_0)$ w liczniku i mianowniku, który po rozkładzie na czynniki skraca się w sąsiedztwie punktu $x_0$ i daje skończoną granicę;
 - symbol $\left[\frac{c}{0}\right]$ dla $c \neq 0$ wymaga obliczenia **granic jednostronnych** ($x \to x_0^-$ oraz $x \to x_0^+$), aby ustalić, czy mianownik dąży do zera przez wartości ujemne ($0^-$), czy dodatnie ($0^+$).
+
+```scene
+model: matematyka/sieczna-do-stycznej-pochodna
+title: 'Przypomnij sobie w obrazie: dziura czy asymptota?'
+caption: 'Dwie funkcje z Przykładu 3. Zbliżaj punkt do miejsca zerowego mianownika z obu stron i sprawdź, co robi wykres.'
+height: 460
+markers: false
+params: { tryb: granica, f: powt-dziura }
+controls:
+  - { id: h, label: 'x − x₀ (ujemne = z lewej)', type: slider, min: -1, max: 1, step: 0.01, value: -0.5 }
+  - id: f
+    label: Funkcja
+    type: choice
+    value: powt-dziura
+    options: [{ value: powt-dziura, label: '(x³ − 8) / (x² − 4)' }, { value: powt-asymptota, label: '(x + 1) / (x − 3)' }]
+  - { id: poziomy, label: Pokaż granice jednostronne, type: toggle, value: false }
+steps:
+  - title: 'Symbol 0/0 w punkcie 2'
+    text: 'Dla $x = 2$ licznik i mianownik są równe zeru – na wykresie jest puste kółko. Do jakiej wysokości zmierzają punkty z obu stron? Przesuń suwak, zanim przejdziesz dalej.'
+    state: { f: powt-dziura, h: -0.5, poziomy: false }
+  - title: Granica skończona
+    text: 'Do $3$: po skróceniu czynnika $(x - 2)$ zostaje $\frac{x^2 + 2x + 4}{x + 2}$, a to dla $x = 2$ daje $\frac{12}{4}$. Symbol $\frac{0}{0}$ oznaczał tu dziurę, nie asymptotę.'
+    state: { f: powt-dziura, h: 0.01, poziomy: true }
+  - title: 'Liczba różna od zera przez zero'
+    text: 'W funkcji $\frac{x + 1}{x - 3}$ przy $x \to 3$ licznik zmierza do $4$, a mianownik do $0$. Jaki znak ma mianownik z lewej strony trójki? Dokąd ucieknie wykres?'
+    state: { f: powt-asymptota, h: -0.5, poziomy: false }
+  - title: Dwie granice jednostronne
+    text: 'Z lewej $x - 3 < 0$, więc $\left[\frac{4}{0^-}\right] = -\infty$; z prawej $+\infty$. Granice jednostronne są różne, więc granica obustronna nie istnieje.'
+    state: { f: powt-asymptota, h: -0.05, poziomy: true }
+parts:
+  - id: wykres
+    name: Wykres funkcji
+    text: 'Puste kółko oznacza dziurę; gałęzie uciekające w górę i w dół – asymptotę pionową.'
+  - id: punkt-graniczny
+    name: Miejsce zerowe mianownika
+    text: 'Punkt spoza dziedziny, w którym badamy granicę.'
+  - id: punkt-ruchomy
+    name: Punkt na wykresie
+    text: 'Można go przeciągać w stronę punktu spoza dziedziny.'
+  - id: odczyt
+    name: Odczyt
+    text: 'Argument, wartość i granice jednostronne.'
+```
 
 ```derivation
 title: 'Przykład 3: Granica funkcji z symbolem [0/0] oraz granice jednostronne'
@@ -222,6 +413,48 @@ oraz sens badania monotoniczności: tam, gdzie styczna wznosi się w górę ($f'
 3. **Iloczyn:** $(f \cdot g)' = f' \cdot g + f \cdot g'$.
 4. **Iloraz:** $\left(\frac{f}{g}\right)' = \frac{f' \cdot g - f \cdot g'}{g^2}$ dla $g(x) \neq 0$.
 5. **Funkcja złożona:** $(f(g(x)))' = f'(g(x)) \cdot g'(x)$ – nigdy nie zapominaj o pomnożeniu przez pochodną wnętrza $g'(x)$!
+
+```scene
+model: matematyka/sieczna-do-stycznej-pochodna
+title: 'Przypomnij sobie w obrazie: styczna, znak pochodnej, minimum'
+caption: 'Funkcja z Przykładu 4, określona dla x > 0. Przesuwaj punkt po wykresie; kolor kawałka stycznej to znak pochodnej.'
+height: 460
+markers: false
+params: { tryb: znak, f: powt }
+controls:
+  - { id: x, label: 'x – położenie punktu', type: slider, min: 0.5, max: 8, step: 0.05, value: 1 }
+  - { id: rownanie, label: Pokaż całą styczną i jej równanie, type: toggle, value: false }
+  - { id: ekstrema, label: Podpisz ekstremum, type: toggle, value: false }
+steps:
+  - title: Styczna w punkcie 1
+    text: 'W punkcie $x_0 = 1$ wykres opada. Jakie nachylenie i jakie równanie ma styczna? Policz $f(1)$ oraz $f''(1)$, a potem przejdź dalej.'
+    state: { x: 1, rownanie: false, ekstrema: false, pasek: false }
+  - title: Sprawdź równanie
+    text: '$f(1) = 5$ i $f''(1) = \frac{1 - 4}{1} = -3$, więc $y = -3(x - 1) + 5 = -3x + 8$.'
+    state: { x: 1, rownanie: true, ekstrema: false, pasek: false }
+  - title: Gdzie zmienia się kierunek?
+    text: 'Dalej wykres się wznosi: $f''(4) = \frac{16 - 4}{16} = 0{,}75 > 0$. W którym miejscu pochodna zmienia znak i co to mówi o najmniejszej wartości?'
+    state: { x: 4, rownanie: false, ekstrema: false, pasek: false }
+  - title: Minimum w całej dziedzinie
+    text: 'Dla $x = 2$ jest $f''(2) = 0$, a znak zmienia się z minusa na plus. Funkcja maleje w $(0, 2]$ i rośnie w $[2, +\infty)$, więc $f(2) = 4$ to jej najmniejsza wartość.'
+    state: { x: 2, rownanie: false, ekstrema: true, pasek: true }
+parts:
+  - id: wykres
+    name: Wykres funkcji
+    text: 'Jedna gałąź dla $x > 0$.'
+  - id: punkt
+    name: Punkt na wykresie
+    text: 'Przeciągany punkt z kawałkiem stycznej.'
+  - id: styczna
+    name: Styczna
+    text: 'Jej nachylenie to wartość pochodnej w punkcie styczności.'
+  - id: pasek-znaku
+    name: Pasek znaku pochodnej
+    text: 'Minus na lewo od $2$, plus na prawo.'
+  - id: odczyt
+    name: Odczyt
+    text: 'Wartość funkcji i pochodnej, a po włączeniu – równanie stycznej.'
+```
 
 ```derivation
 title: 'Przykład 4: Reguła ilorazu, równanie stycznej, monotoniczność i minimum globalne'
@@ -271,6 +504,57 @@ pairs:
 ## Zadania do samodzielnego rozwiązania
 
 Rozwiąż poniższe trzy zadania na kartce z pełnym zapisem założeń i wniosków (przeznacz ok. 20 minut łącznie), a następnie sprawdź każdy krok i schemat punktowania.
+
+Zanim zaczniesz zadanie 1, przypomnij sobie na wężyku, jak mianownik zmienia rozwiązanie nierówności wymiernej.
+
+```scene
+model: matematyka/fala-wielomianu-krotnosc
+title: 'Przypomnij i sprawdź: nierówność wymierna na wężyku'
+caption: 'Wężyk ilorazu $\frac{(x - 2)(x + 2)}{x + 1}$ (przykład z klasy II). Dla $x \neq -1$ iloraz ma ten sam znak co iloczyn licznika i mianownika, więc zmienia znak w zerach licznika i w zerze mianownika. Zero mianownika (przerywana linia) ma zawsze puste kółko. Wysokości łuków nie są w skali.'
+height: 460
+params: { tryb: znaki, przyklad: wymierna, nierownosc: brak, znak: '+' }
+controls:
+  - id: nierownosc
+    label: Znak nierówności
+    type: choice
+    value: brak
+    options: [{ value: brak, label: 'brak' }, { value: '≥', label: '≥ 0' }, { value: '>', label: '> 0' }, { value: '≤', label: '≤ 0' }, { value: '<', label: '< 0' }]
+steps:
+  - title: 'Przypomnij: iloraz ma znak iloczynu'
+    text: 'Dla $x \neq -1$ iloraz $\frac{(x - 2)(x + 2)}{x + 1}$ ma ten sam znak co iloczyn $(x - 2)(x + 2)(x + 1)$. Wężyk przechodzi na drugą stronę osi w $-2$, w $-1$ i w $2$.'
+    focus: wykres
+    state: { nierownosc: brak }
+  - title: 'Sprawdź: rozwiąż ≥ 0'
+    text: 'Zapisz zbiór rozwiązań nierówności $\frac{(x - 2)(x + 2)}{x + 1} \ge 0$. Które końce przedziałów są domknięte? Odpowiedz, zanim przejdziesz dalej.'
+    state: { nierownosc: brak }
+  - title: Odpowiedź
+    text: 'Nad osią: $(-2;\; -1)$ i $(2;\; +\infty)$. Zera licznika $-2$ i $2$ dołączamy (pełne kółka), a $-1$ – nie, bo tam ułamek nie istnieje: $x \in [-2;\; -1) \cup [2;\; +\infty)$.'
+    focus: rozwiazanie
+    state: { nierownosc: '≥' }
+  - title: 'Sprawdź: a ≤ 0?'
+    text: 'Ten sam ułamek, przeciwny znak nierówności. Zapisz zbiór rozwiązań, zanim przejdziesz dalej.'
+    state: { nierownosc: '≥' }
+  - title: Odpowiedź
+    text: 'Pod osią: $(-\infty;\; -2)$ i $(-1;\; 2)$, do tego zera licznika: $x \in (-\infty;\; -2] \cup (-1;\; 2]$. Przy $-1$ kółko zostaje puste zawsze – niezależnie od znaku nierówności.'
+    focus: rozwiazanie
+    state: { nierownosc: '≤' }
+parts:
+  - id: wzor
+    name: Nierówność wymierna
+    text: 'Licznik i mianownik w postaci iloczynowej.'
+  - id: wykres
+    name: Wężyk ilorazu
+    text: 'Schematyczny wykres: znaki i miejsca zerowe jak w ilorazie.'
+  - id: asymptota
+    name: Zero mianownika
+    text: 'Tu iloraz nie istnieje – przerywana linia i puste kółko.'
+  - id: pierwiastki
+    name: Punkty krytyczne
+    text: 'Zera licznika i mianownika.'
+  - id: rozwiazanie
+    name: Zbiór rozwiązań
+    text: 'Odcinki na osi i zapis zbioru.'
+```
 
 ```reveal
 title: 'Zadanie otwarte 1 (4 pkt): Twierdzenie Bézouta, dzielenie wielomianu i nierówność wymierna'

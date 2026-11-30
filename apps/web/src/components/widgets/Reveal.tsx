@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { MiniMarkdown } from "../MiniMarkdown";
-import { DerivationSteps, type DerivationStep } from "./Derivation";
+import { DerivationSteps, WidgetTitle, type DerivationStep } from "./Derivation";
 
 export interface RevealSpec {
   title?: string;
@@ -24,7 +24,7 @@ export function Reveal({ spec }: { spec: RevealSpec }) {
   return (
     <div className="widget reveal">
       <div className="widget-label">
-        <span>✎</span> {spec.title ?? "Zadanie"}
+        <span aria-hidden="true">✎</span> <WidgetTitle text={spec.title ?? "Zadanie"} />
       </div>
       <MiniMarkdown text={spec.prompt} />
       <div className="row wrap">

@@ -1,10 +1,10 @@
 # Plan prac — kolejna faza: zespoły przedmiotowe
 
 Stan na 2026-11-30: portal, API, format treści i baza wiedzy są gotowe. Baza wiedzy zawiera 188 zestawów wymagań
-(15 058 wymagań) dla SP i LO w wersjach pp2024–pp2027. Są **24 podręczniki** i **744 lekcje**, z czego **698**
-ma scenę interaktywną (widżet `scene`); w `apps/web/src/scenes/` jest 331 scen (matematyka 134, fizyka 77,
+(15 058 wymagań) dla SP i LO w wersjach pp2024–pp2027. Jest **27 podręczników** i **789 lekcji**, z czego **742**
+ma scenę interaktywną (widżet `scene`); w `apps/web/src/scenes/` jest 351 scen (matematyka 154, fizyka 77,
 biologia 81, chemia 39). Wszystkie podręczniki mają komplet lekcji z rozkładu tematów; bez sceny zostały celowo tylko
-sprawdziany, próbny egzamin ósmoklasisty i próbny arkusz maturalny. Wszystkie lekcje mają status `szkic`. Na żywo ten sam stan pokazuje strona
+sprawdziany, próbny egzamin ósmoklasisty i próbne arkusze maturalne. Wszystkie lekcje mają status `szkic`. Na żywo ten sam stan pokazuje strona
 `/mapa` w portalu.
 
 **Runda jakości (2026-11-29) zakończona.** Automatyczny przegląd wszystkich 609 lekcji w przeglądarce (375 i 1280 px:
@@ -20,32 +20,46 @@ parametry i osadziło sceny w 134 lekcjach (244 osadzenia); przy okazji zrecenzo
 merytorycznych opisanych w `CHANGELOG.md` podręczników (wersja 1.1.0). Przegląd w przeglądarce (1280 px przed
 scenami, 375 px po) bez uwag. Sporne uwagi recenzentów, których nie zmieniano, są w sekcji „Odłożone” niżej.
 
+**Matematyka rozszerzona LO kl. 2–4 i wyprowadzenia (2026-11-30).** Neon dopisał 3 podręczniki matematyki rozszerzonej
+(45 lekcji) i zamienił rachunki w 458 lekcjach SP i liceum na wyprowadzenia krok po kroku (nowe widżety `derivation` i
+`recap`, `reveal` z krokami). Sześć zespołów scen dodało 20 nowych scen (m.in. okrąg jednostkowy sprzężony z wykresem,
+sieczna obracająca się w styczną, siatka 1000 osób do reguły Bayesa, zegar reszt, „wężyk znaków” wielomianu) i osadziło
+sceny w 44 lekcjach (116 osadzeń; bez sceny celowo tylko próbny arkusz). Recenzja widżetów poprawiła m.in. wzory w
+tytułach, obsługę dotyku i klawiatury (opis przejścia rozwija się kliknięciem; dymek obok widżetu dopiero od ok. 1410 px)
+i ucinanie długich wzorów w tekście na telefonie. Audyt przeróbki porównał liczby, wzory i bloki widżetów z wersją
+poprzednią i przeliczył ok. 47 tys. wyrażeń – bez ubytków treści (5 przywróconych ogniw rachunków). Przegląd w
+przeglądarce (458 przerobionych lekcji przy 375 px, 45 lekcji rozszerzonych ze wszystkimi scenami przy 375 i
+1280 px: błędy konsoli i widżetów, montaż scen, kroki i „Odkrywaj”, szerokość strony, ucięte wzory) – bez uwag.
+
 | podręcznik | wersja | lekcje (z tematów) | ze sceną | co dalej |
 |---|---|---|---|---|
-| `pp2026-sp-4-matematyka` | 0.5.1 | 106 / 106 | 98 | przegląd dydaktyczny z nauczycielem, test przeciągania w scenach na telefonie |
-| `pp2026-sp-5-matematyka` | 0.3.1 | 56 / 56 | 56 | przegląd dydaktyczny z nauczycielem; lupa na osi liczbowej dla zakresu ujemnego (`lupa-na-osi`) |
-| `pp2026-sp-6-matematyka` | 0.2.1 | 46 / 46 | 40 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen (drobne napisy na telefonie, własne dane z lekcji w starszych scenach klas IV–V) |
-| `pp2026-sp-7-matematyka` | 0.2.1 | 48 / 48 | 41 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen; scena wykresu droga–czas |
-| `pp2026-sp-8-matematyka` | 0.2.1 | 36 / 36 | 30 | recenzja nowych lekcji z nauczycielem; litery wierzchołków prostopadłościanu w tekście (A–H) zgodne ze sceną przekrojów |
-| `pp2026-sp-7-fizyka` | 0.6.0 | 37 / 37 | 35 | recenzja 22 nowych lekcji z nauczycielem, test dotyku w scenach na telefonie, odsłuch dźwięku w `dzwonek-pod-kloszem` i `wysokosc-i-glosnosc` |
-| `pp2026-sp-8-fizyka` | 0.3.1 | 40 / 40 | 40 | recenzja 37 nowych lekcji z nauczycielem; drobne napisy w `rachunek-za-prad` i `rozdzielnica-domowa` |
-| `pp2026-sp-7-biologia` | 0.4.0 | 62 / 62 | 56 | recenzja 54 nowych lekcji z nauczycielem (rozmnażanie, zdrowie, substancje), test dotyku na telefonie |
-| `pp2026-sp-8-biologia` | 0.3.0 | 33 / 33 | 32 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen (napisy ok. 11 px na telefonie, podpisy w `siec-pokarmowa`) |
-| `pp2026-sp-7-chemia` | 0.3.0 | 28 / 28 | 25 | recenzja nowych lekcji z nauczycielem; przeniesienie powtarzających się rysunków (jony, cząsteczki, probówki) do `chemia/svg-wspolne.tsx` |
-| `pp2026-sp-8-chemia` | 0.2.1 | 42 / 42 | 39 | recenzja nowych lekcji z nauczycielem |
-| `pp2027-lo-1-matematyka-podstawowy` | 0.6.1 | 14 / 14 | 14 | recenzja z nauczycielem; długie przekształcenia (t-i-11, t-ii-4, t-ii-5, t-iv-2) rozbić na `aligned`; po wydaniu rozporządzenia porównanie z projektem IBE |
-| `pp2027-lo-1-fizyka-podstawowy` | 0.5.1 | 18 / 18 | 18 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
-| `pp2027-lo-1-biologia-podstawowy` | 0.6.1 | 15 / 15 | 15 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
-| `pp2027-lo-1-chemia-podstawowy` | 0.2.1 | 28 / 28 | 25 | recenzja z nauczycielem (długie zdania wg raportu przeglądu); po wydaniu rozporządzenia porównanie z projektem IBE |
-| `pp2027-lo-2-matematyka-podstawowy` | 1.1.0 | 14 / 14 | 14 | recenzja z nauczycielem; zapis przedziałów domkniętych – kl. 1 ma ⟨ ⟩, kl. 2 ma [ ] (do ujednolicenia); po wydaniu rozporządzenia porównanie z projektem IBE |
-| `pp2027-lo-3-matematyka-podstawowy` | 1.1.0 | 14 / 14 | 14 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
-| `pp2027-lo-4-matematyka-podstawowy` | 1.1.0 | 13 / 13 | 12 | recenzja z nauczycielem; oznaczenie krawędzi bocznej (k / b) w powtórce geometrii; powtórka algebry deklaruje III.4 bez omówienia; po wydaniu rozporządzenia porównanie z projektem IBE |
-| `pp2027-lo-2-fizyka-podstawowy` | 1.1.0 | 19 / 19 | 19 | recenzja z nauczycielem; scena składania sił pod kątem (VIII.1), pole pod v(t) w `ruch-wykresy`; po wydaniu rozporządzenia porównanie z projektem IBE |
-| `pp2027-lo-3-fizyka-podstawowy` | 1.1.0 | 19 / 19 | 19 | recenzja z nauczycielem; obrazy klatki Faradaya, domen magnetycznych, zwojnicy, poziomów energetycznych i siatki dyfrakcyjnej; po wydaniu rozporządzenia porównanie z projektem IBE |
-| `pp2027-lo-2-biologia-podstawowy` | 1.1.0 | 17 / 17 | 17 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
-| `pp2027-lo-3-biologia-podstawowy` | 1.1.0 | 14 / 14 | 14 | recenzja z nauczycielem; scena aldosteronu (dziś obraz tylko dla ADH); po wydaniu rozporządzenia porównanie z projektem IBE |
-| `pp2027-lo-2-chemia-podstawowy` | 1.1.0 | 11 / 11 | 11 | recenzja z nauczycielem; związki pierścieniowe i nienasycone w scenie wzorów (cykloheksan, chlorek allilu); po wydaniu rozporządzenia porównanie z projektem IBE |
-| `pp2027-lo-3-chemia-podstawowy` | 1.1.0 | 14 / 14 | 14 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2026-sp-4-matematyka` | 0.6.0 | 106 / 106 | 98 | przegląd dydaktyczny z nauczycielem, test przeciągania w scenach na telefonie |
+| `pp2026-sp-5-matematyka` | 0.4.0 | 56 / 56 | 56 | przegląd dydaktyczny z nauczycielem; lupa na osi liczbowej dla zakresu ujemnego (`lupa-na-osi`) |
+| `pp2026-sp-6-matematyka` | 0.3.0 | 46 / 46 | 40 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen (drobne napisy na telefonie, własne dane z lekcji w starszych scenach klas IV–V) |
+| `pp2026-sp-7-matematyka` | 0.3.0 | 48 / 48 | 41 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen; scena wykresu droga–czas |
+| `pp2026-sp-8-matematyka` | 0.3.0 | 36 / 36 | 30 | recenzja nowych lekcji z nauczycielem; litery wierzchołków prostopadłościanu w tekście (A–H) zgodne ze sceną przekrojów |
+| `pp2026-sp-7-fizyka` | 0.9.0 | 37 / 37 | 35 | recenzja 22 nowych lekcji z nauczycielem, test dotyku w scenach na telefonie, odsłuch dźwięku w `dzwonek-pod-kloszem` i `wysokosc-i-glosnosc` |
+| `pp2026-sp-8-fizyka` | 0.5.0 | 40 / 40 | 40 | recenzja 37 nowych lekcji z nauczycielem; drobne napisy w `rachunek-za-prad` i `rozdzielnica-domowa` |
+| `pp2026-sp-7-biologia` | 0.5.0 | 62 / 62 | 56 | recenzja 54 nowych lekcji z nauczycielem (rozmnażanie, zdrowie, substancje), test dotyku na telefonie |
+| `pp2026-sp-8-biologia` | 0.5.0 | 33 / 33 | 32 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen (napisy ok. 11 px na telefonie, podpisy w `siec-pokarmowa`) |
+| `pp2026-sp-7-chemia` | 0.4.0 | 28 / 28 | 25 | recenzja nowych lekcji z nauczycielem; przeniesienie powtarzających się rysunków (jony, cząsteczki, probówki) do `chemia/svg-wspolne.tsx` |
+| `pp2026-sp-8-chemia` | 0.3.0 | 42 / 42 | 39 | recenzja nowych lekcji z nauczycielem |
+| `pp2027-lo-1-matematyka-podstawowy` | 0.7.0 | 14 / 14 | 14 | recenzja z nauczycielem; długie przekształcenia (t-i-11, t-ii-4, t-ii-5, t-iv-2) rozbić na `aligned`; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-1-fizyka-podstawowy` | 0.6.0 | 18 / 18 | 18 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-1-biologia-podstawowy` | 0.7.0 | 15 / 15 | 15 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-1-chemia-podstawowy` | 0.3.0 | 28 / 28 | 25 | recenzja z nauczycielem (długie zdania wg raportu przeglądu); po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-2-matematyka-podstawowy` | 1.2.0 | 14 / 14 | 14 | recenzja z nauczycielem; zapis przedziałów domkniętych – kl. 1 ma ⟨ ⟩, kl. 2 ma [ ] (do ujednolicenia); po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-3-matematyka-podstawowy` | 1.2.0 | 14 / 14 | 14 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-4-matematyka-podstawowy` | 1.2.0 | 13 / 13 | 12 | recenzja z nauczycielem; oznaczenie krawędzi bocznej (k / b) w powtórce geometrii; powtórka algebry deklaruje III.4 bez omówienia; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-2-fizyka-podstawowy` | 1.2.0 | 19 / 19 | 19 | recenzja z nauczycielem; scena składania sił pod kątem (VIII.1), pole pod v(t) w `ruch-wykresy`; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-3-fizyka-podstawowy` | 1.2.0 | 19 / 19 | 19 | recenzja z nauczycielem; obrazy klatki Faradaya, domen magnetycznych, zwojnicy, poziomów energetycznych i siatki dyfrakcyjnej; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-2-biologia-podstawowy` | 1.2.0 | 17 / 17 | 17 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-3-biologia-podstawowy` | 1.2.0 | 14 / 14 | 14 | recenzja z nauczycielem; scena aldosteronu (dziś obraz tylko dla ADH); po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-2-chemia-podstawowy` | 1.2.0 | 11 / 11 | 11 | recenzja z nauczycielem; związki pierścieniowe i nienasycone w scenie wzorów (cykloheksan, chlorek allilu); po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-3-chemia-podstawowy` | 1.2.0 | 14 / 14 | 14 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-2-matematyka-rozszerzony` | 0.2.0 | 15 / 15 | 15 | recenzja z nauczycielem; zapis przedziałów ⟨ ⟩ / [ ] różny w lekcjach; rysunki ASCII w lekcjach o logarytmach i wielomianach dublują sceny; obraz „logarytm = odbicie aˣ względem y = x”; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-3-matematyka-rozszerzony` | 0.2.0 | 15 / 15 | 15 | recenzja z nauczycielem; scena czworokąta wpisanego i opisanego (dziś przypomnienia na `kat-wpisany`); równania z tangensem bez obrazu; rysunki ASCII ćwiartek i wykresów dublują scenę; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-4-matematyka-rozszerzony` | 0.2.0 | 15 / 15 | 14 | recenzja z nauczycielem; zapis przedziałów (lekcje 4–5 vs powtórka); drzewko z prawdopodobieństwami na gałęziach (Bayes, trzy linie produkcyjne); powtórka kl. II nie powtarza układów (II.9, II.10); po wydaniu rozporządzenia porównanie z projektem IBE |
 
 W przygotowaniu (na mapie jako szkic spisu tematów z podstawy): wszystkie pozostałe przedmioty i klasy, w tym
 edukacje wczesnoszkolne kl. I–III oraz język polski i przyroda kl. IV z priorytetu 1. Podręczniki LO pp2027 powstają
@@ -91,6 +105,28 @@ Rzeczy, które działają, ale można je dopracować przy recenzji z nauczyciele
   `dzialania-na-przedzialach` – zdanie „Zatem $B \setminus A$…” przyklejone do listy; nagłówki „na chłopski rozum”
   w fizyce kl. 3; `rozpoznawanie-grup-w-lekach…` – porada o aspirynie na pusty żołądek; `uprawy-wertykalne…` –
   transpiracja jako „marnowanie” wody; `ai-w-biotechnologii…` – 96% → 64% w zadaniu, 10/10 → 6/10 w scenie.
+- Matematyka rozszerzona (2026-11-30), sceny: zespoły obejrzały nowe sceny po razie (część trybów tylko przy jednej
+  szerokości); nie oglądano układu szerokiego (pełny ekran – tylko tam linia łącząca punkt na okręgu z sinusoidą),
+  trybu „Odkrywaj”, przeciągania myszą i palcem, 320 px. Do dopieszczenia: napisy ok. 11,5 px w trybach `cieciwa` i
+  `okrag`; podpis „min −15” na stycznej; prostokąt pod parabolą i zbiornik małe na telefonie; w scenie pajęczynowej na
+  telefonie brak przycisku „Następny wyraz” (jest suwak). Znaki ∥ i ∼ nie wyświetlają się w czcionkach SVG portalu
+  (zespoły piszą „||” i „~”).
+- Zestaw scen – nowe braki: `PartMaterial` nie przebudowuje shadera przy zmianie `opacity` z 1 na mniejszą po zamontowaniu
+  (obejście: `key`); brak wspólnego komponentu osi i wykresu funkcji dla scen SVG (kopie w `*-wspolne`); `useKadr`
+  i odtwarzacz `usePlay` żyją w plikach fizyki i biologii (sceny matematyki importują je między przedmiotami);
+  kontrolka `choice` ustawia jeden klucz.
+- Wyprowadzenia (`derivation`), uwagi z audytu do recenzji z nauczycielem: w kl. 4–5 bardzo dużo komentarzy (mediana
+  89 słów na blok, dymek nawet przy „7 zł + 4 zł = 11 zł”); 234 przejścia łączą strzałką osobne podpunkty zadania,
+  jakby wynikały z siebie (np. SP4 `mnozenie-i-dzielenie`, zadanie 1); w wyjaśnieniach quizów i tabelach część ogniw
+  pośrednich znikła (np. `\sqrt{125}` w SP8 `graniastoslupy-proste-i-prawidlowe`); w 15 lekcjach SP Neon zmienił teksty
+  kroków scen (rozbite łańcuchy równości, rachunek przeniesiony pod scenę – zostawione); angielskie nazwy wielkości
+  w nawiasach w fizyce liceum. Wygląd: zmiana Neona zmniejszyła wzory także w innych widżetach; przy 320 px wzór w
+  zadaniu z krokami ma ok. 200 px szerokości (przewija się w bloku).
+- Matematyka rozszerzona, sporne uwagi z recenzji (bez zmian w tekście): `wzory-vieta…` – pytanie 2 quizu prawie
+  powtarza przykład z ramki; `rownania-i-nierownosci-z-parametrem` – zadanie 3 mówi o „ujemnych ramionach”, a odpowiedź
+  obejmuje m = 1 (brak paraboli); `twierdzenie-sinusow…` – „Wiesz z podstawówki” o środku okręgu opisanego na trójkącie
+  prostokątnym; `ciagi-rekurencyjne…` – mętne zdanie o aₙ „po 36 miesiącach”; `dzielenie-z-reszta…` – różna kolejność
+  czynników (4·5 + 3 i 7·(−8) + 3); `trygonometria-w-zadaniach…` – stereometria bez sceny (przykład ma nieregularną podstawę).
 
 ## Co obowiązuje kiedy (macierz wdrażania)
 

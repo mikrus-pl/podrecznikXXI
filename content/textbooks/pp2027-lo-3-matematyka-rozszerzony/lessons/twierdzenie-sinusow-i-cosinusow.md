@@ -41,6 +41,62 @@ tabs:
 
 ## Twierdzenie cosinusów: uogólniony Pitagoras dla każdego trójkąta
 
+```scene
+model: matematyka/trojkat-sinusow-i-cosinusow
+title: Zawias – trzeci bok trójkąta a kąt między dwoma danymi
+caption: 'Przeciągnij wierzchołek B albo przesuń suwak kąta γ. Przerywany trójkąt to ustawienie pod kątem prostym. Pasek pokazuje c² na tle a² + b².'
+height: 480
+params: { tryb: zawias, a: 3, b: 5 }
+controls:
+  - { id: gamma, label: Kąt γ, type: slider, min: 5, max: 175, step: 5, value: 90, unit: '°' }
+  - { id: wysokosc, label: 'Wysokość h i odcinek x = a·cos γ', type: toggle, value: false }
+steps:
+  - title: Kąt prosty – Pitagoras
+    text: 'Patyki $a = 3$ i $b = 5$ pod kątem $90^\circ$: $c^2 = 9 + 25 = 34$. Poprawka wynosi zero, bo $\cos 90^\circ = 0$.'
+    state: { gamma: 90, wysokosc: false }
+  - title: Domykasz zawias
+    text: 'Przy $\gamma = 60^\circ$ koniec $B$ zbliża się do $A$ – bok $c$ jest krótszy niż w przerywanym trójkącie prostokątnym. Poprawka $-2 \cdot 3 \cdot 5 \cdot \cos 60^\circ = -15$, więc $c^2 = 19$.'
+    focus: poprawka
+    state: { gamma: 60, wysokosc: false }
+  - title: Rozchylasz zawias
+    text: 'Przy $\gamma = 120^\circ$ koniec $B$ oddala się od $A$. Cosinus kąta rozwartego jest ujemny, więc poprawka zmienia znak: $+15$ i $c^2 = 49$, czyli $c = 7$.'
+    focus: poprawka
+    state: { gamma: 120, wysokosc: false }
+  - title: Skąd bierze się poprawka
+    text: 'Wysokość $h$ z wierzchołka $B$ odcina na boku $b$ odcinek $x = a\cos\gamma$. Z dwóch trójkątów prostokątnych: $c^2 = h^2 + (b - x)^2 = a^2 + b^2 - 2bx$ – a $2bx$ to właśnie $2ab\cos\gamma$.'
+    focus: wysokosc
+    state: { gamma: 60, wysokosc: true }
+  - title: Kąt rozwarty – spodek poza bokiem
+    text: 'Teraz wysokość spada na przedłużenie boku $CA$, a $x = a\cos\gamma$ jest ujemne. Przyprostokątna ma długość $b + |x|$, więc $c^2$ rośnie – ten sam wzór, sam zmienia znak poprawki.'
+    focus: wysokosc
+    state: { gamma: 120, wysokosc: true }
+  - title: Jezioro geodety
+    text: 'Trójkąt $3$, $5$, $7$ w skali $1 : 100\text{ m}$ to pomiar z początku lekcji: $300\text{ m}$, $500\text{ m}$ i kąt $120^\circ$ dają $700\text{ m}$ między przystaniami.'
+    state: { gamma: 120, wysokosc: false }
+parts:
+  - id: bok-a
+    name: Bok a
+    text: 'Ramię zawiasu o stałej długości – obraca się wokół $C$.'
+  - id: bok-b
+    name: Bok b
+    text: 'Drugie ramię zawiasu, nieruchome.'
+  - id: bok-c
+    name: Bok c
+    text: 'Zamyka trójkąt. Jego kwadrat to $a^2 + b^2 - 2ab\cos\gamma$.'
+  - id: kat
+    name: Kąt γ
+    text: 'Kąt **między** bokami $a$ i $b$ – leży naprzeciw boku $c$.'
+  - id: pitagoras
+    name: Trójkąt prostokątny
+    text: 'Punkt odniesienia: dla $\gamma = 90^\circ$ mamy $c^2 = a^2 + b^2$.'
+  - id: wysokosc
+    name: Wysokość h i odcinek x
+    text: 'Wysokość dzieli trójkąt na dwa prostokątne. Odcinek $x = a\cos\gamma$ jest dodatni dla kąta ostrego, ujemny dla rozwartego.'
+  - id: poprawka
+    name: Poprawka −2ab·cos γ
+    text: 'O tyle $c^2$ różni się od $a^2 + b^2$. Jej znak mówi, czy kąt $\gamma$ jest ostry, prosty czy rozwarty.'
+```
+
 Wyobraź sobie dwa sztywne patyki o długościach $a = 3$ oraz $b = 5$, połączone zawiasem w wierzchołku $C$ pod zmiennym kątem $\gamma$. Trzeci bok $c$ zamyka trójkąt między końcami patyków. Sprawdź, jak zmienia się kwadrat trzeciego boku $c^2$, gdy obracasz zawias:
 - Gdy zawias jest ustawiony pod **kątem prostym** ($\gamma = 90^\circ$), działa klasyczne twierdzenie Pitagorasa: $c^2 = 3^2 + 5^2$, czyli $c^2 = 34$. Zauważ, że $\cos 90^\circ = 0$.
 - Gdy **domykasz zawias** do kąta ostrego $\gamma = 60^\circ$, końce patyków zbliżają się do siebie, więc $c^2$ musi być **mniejsze** od $34$. Dokładna poprawka wynosi $-2 \cdot 3 \cdot 5 \cdot \cos 60^\circ = -15$, skąd $c^2 = 34 - 15$, czyli $c^2 = 19$ ($c = \sqrt{19} \approx 4{,}36$).
@@ -189,6 +245,61 @@ Zanim podamy ogólny wzór, wykonaj prosty eksperyment liczbowy na trójkącie p
 - dla przeciwprostokątnej $c = 10$: $\sin 90^\circ = 1$, więc iloraz $\frac{c}{\sin 90^\circ}$ wynosi $\frac{10}{1}$, czyli również $10$!
 
 Wszystkie trzy ilorazy są równe średnicy okręgu opisanego $2R = 10$. Najbardziej zdumiewający fakt planimetrii mówi, że **identyczna równość zachodzi w absolutnie każdym trójkącie** – również ostrokątnym i rozwartokątnym!
+
+```scene
+model: matematyka/trojkat-sinusow-i-cosinusow
+title: Trójkąt w okręgu – bok, kąt naprzeciw i średnica
+caption: 'Przeciągnij wierzchołek A po okręgu o promieniu 5. Długości i kąty są liczone ze współrzędnych (stąd znak ≈ przy wartościach zaokrąglonych).'
+height: 480
+params: { tryb: okrag, R: 5 }
+controls:
+  - { id: alfa, label: Kąt α, type: slider, min: 15, max: 165, step: 5, value: 36.87, unit: '°' }
+  - { id: srednica, label: Średnica BD, type: toggle, value: false }
+steps:
+  - title: Trójkąt 6, 8, 10
+    text: 'To trójkąt prostokątny z eksperymentu: $a = 6$, $b = 8$, $c = 10$, a przeciwprostokątna jest średnicą okręgu. Wszystkie trzy ilorazy „bok : sinus kąta naprzeciw” dają $10$.'
+    state: { alfa: 36.87, pa: 53.13, srednica: false }
+  - title: Przesuń wierzchołek A
+    text: 'Trójkąt przestaje być prostokątny, zmieniają się $b$, $c$, $\beta$ i $\gamma$. Kąt $\alpha$ zostaje – to kąt wpisany oparty wciąż na tym samym łuku $BC$. Ilorazy nadal wynoszą $10 = 2R$.'
+    focus: ilorazy
+    state: { alfa: 36.87, pa: 110, srednica: false }
+  - title: Średnica BD
+    text: 'Prowadzimy średnicę $BD$. Kąt przy $D$ jest oparty na tym samym łuku $BC$ co kąt przy $A$, więc też ma miarę $\alpha$. Kąt przy $C$ jest oparty na średnicy – jest prosty.'
+    focus: kat-prosty
+    state: { alfa: 36.87, pa: 110, srednica: true }
+  - title: Sinus z trójkąta prostokątnego
+    text: 'W trójkącie prostokątnym $BCD$: $\sin\alpha = \frac{|BC|}{|BD|} = \frac{a}{2R}$. Stąd $\frac{a}{\sin\alpha} = 2R$ – dla każdego położenia wierzchołka $A$.'
+    focus: srednica
+    state: { alfa: 36.87, pa: 110, srednica: true }
+  - title: Kąt rozwarty
+    text: 'Dla $\alpha = 120^\circ$ punkt $D$ leży po tej samej stronie cięciwy $BC$ co środek okręgu, a kąt przy $D$ ma $180^\circ - \alpha = 60^\circ$. Sinus jest ten sam, więc iloraz znowu wynosi $2R$.'
+    state: { alfa: 120, pa: 90, srednica: true }
+  - title: Kąt prosty
+    text: 'Dla $\alpha = 90^\circ$ bok $a$ sam jest średnicą: $a = 2R$, a $\sin 90^\circ = 1$.'
+    state: { alfa: 90, pa: 60, srednica: true }
+parts:
+  - id: okrag
+    name: Okrąg opisany
+    text: 'Przechodzi przez wszystkie trzy wierzchołki; jego promień to $R$.'
+  - id: bok-a
+    name: Bok a
+    text: 'Cięciwa $BC$ – leży naprzeciw kąta $\alpha$. Jej długość to $2R\sin\alpha$.'
+  - id: kat-alfa
+    name: Kąt α
+    text: 'Kąt wpisany oparty na łuku $BC$. Nie zmienia się, gdy $A$ wędruje po okręgu.'
+  - id: wierzcholek-a
+    name: Wierzchołek A
+    text: 'Przeciągnij go po łuku – powstają różne trójkąty o tym samym boku $a$ i tym samym kącie $\alpha$.'
+  - id: srednica
+    name: Średnica BD
+    text: 'Ma długość $2R$ i jest przeciwprostokątną trójkąta $BCD$.'
+  - id: kat-prosty
+    name: Trójkąt prostokątny BCD
+    text: 'Kąt przy $C$ jest oparty na średnicy, więc ma $90^\circ$. Kąt przy $D$ to $\alpha$ (albo $180^\circ - \alpha$, gdy $\alpha$ jest rozwarty).'
+  - id: ilorazy
+    name: Trzy równe ilorazy
+    text: '$\frac{a}{\sin\alpha} = \frac{b}{\sin\beta} = \frac{c}{\sin\gamma} = 2R$.'
+```
 
 Skąd bierze się związek ze średnicą $2R$ w dowolnym trójkącie $\triangle ABC$? Opisz okrąg o promieniu $R$ na trójkącie $\triangle ABC$ i poprowadź średnicę $BD$ o długości $2R$. Jeśli kąt $\alpha = \angle BAC$ jest ostry, to kąt wpisany $\angle BDC$ jest oparty na tym samym łuku $BC$, więc także ma miarę $\alpha$. Ponieważ kąt $\angle BCD$ jest oparty na średnicy $BD$, trójkąt $\triangle BCD$ jest **prostokątny** przy wierzchołku $C$. W tym trójkącie prostokątnym $\sin\alpha = \frac{\lvert BC \rvert}{\lvert BD \rvert}$, czyli $\sin\alpha = \frac{a}{2R}$, skąd po przekształceniu dostajemy $\frac{a}{\sin\alpha} = 2R$. Gdy kąt $\alpha$ jest prosty ($\alpha = 90^\circ$), sam bok $BC$ jest średnicą okręgu o długości $a = 2R$, a ponieważ $\sin 90^\circ = 1$, równość $\frac{a}{\sin 90^\circ} = 2R$ również zachodzi. Gdy kąt $\alpha$ jest rozwarty, punkt $D$ leży po przeciwnej stronie cięciwy $BC$, a kąt $\angle BDC$ wynosi $180^\circ - \alpha$; ponieważ $\sin(180^\circ - \alpha) = \sin\alpha$, wynik pozostaje dokładnie ten sam!
 

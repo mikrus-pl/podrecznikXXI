@@ -82,7 +82,114 @@ pairs:
     right: 'Romb o przekątnych $a\sqrt{3}$ oraz $a\sqrt{2}$'
 ```
 
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: Cztery cięcia jednego sześcianu
+caption: 'Sprawdź swoje dopasowania. Wybierz płaszczyznę – scena sama wyznacza część wspólną płaszczyzny z sześcianem o krawędzi $a = 4$, a obok rysuje przekrój w prawdziwym kształcie. Przeciągnij bryłę w bok, żeby ją obrócić.'
+height: 460
+markers: false
+params: { widok: przekroj, bryla: graniastoslup, n: 4, a: 4, H: 4, punkty: "M=B'C', N=C'D', P=BB', Q=DD'", wyjmij: przekroj, licz: typ, jedn: '' }
+controls:
+  - id: przekroj
+    label: Płaszczyzna przez
+    type: choice
+    value: "A,C,C'"
+    options:
+      - { value: "A,C,C'", label: "AA′ i CC′" }
+      - { value: "A,C,D'", label: "A, C, D′" }
+      - { value: "B,D,M", label: "BD i środki" }
+      - { value: "A,C',P", label: "A, C′ i środki" }
+  - { id: obrot, label: Obrót, type: slider, min: -180, max: 180, step: 5, value: 30 }
+steps:
+  - title: Dwie przeciwległe krawędzie boczne
+    text: 'Płaszczyzna zawiera krawędzie $AA''$ i $CC''$. Na podstawach ślady są przekątnymi $AC$ i $A''C''$, więc przekrój to prostokąt $a \times a\sqrt{2}$.'
+    state: { przekroj: "A,C,C'", etap: 3, obrot: 30 }
+  - title: Trzy przekątne ścian
+    text: 'Boki $AC$, $CD''$ i $D''A$ leżą na trzech ścianach i każdy jest przekątną kwadratu: $a\sqrt{2}$. Trójkąt równoboczny.'
+    state: { przekroj: "A,C,D'", etap: 3, obrot: 30 }
+  - title: Ślady na podstawach są równoległe
+    text: 'Z danych punktów $B$, $D$, $M$ od razu łączymy $BD$ i $BM$. Na górnej podstawie ślad musi być równoległy do $BD$ – trafia w środek $N$ krawędzi $C''D''$.'
+    state: { przekroj: "B,D,M", etap: 2, obrot: 30 }
+  - title: Trapez równoramienny
+    text: 'Podstawy trapezu: $BD = a\sqrt{2}$ i $MN = \frac{a\sqrt{2}}{2}$ – połowa przekątnej, bo $MN$ łączy środki boków trójkąta $B''C''D''$.'
+    state: { przekroj: "B,D,M", etap: 3, obrot: 30 }
+  - title: Romb przez przekątną sześcianu
+    text: 'Płaszczyzna przez $A$, $C''$ i środek $P$ krawędzi $BB''$ trafia też w środek $Q$ krawędzi $DD''$. Cztery boki są równe, przekątne mają długości $a\sqrt{3}$ i $a\sqrt{2}$.'
+    state: { przekroj: "A,C',P", etap: 3, obrot: 60 }
+  - title: Twoja kolej
+    text: 'Obracaj sześcian przy każdym przekroju i wskaż ścianę, na której leży każdy bok. Ile ścian przecina płaszczyzna trójkąta, a ile – rombu?'
+    state: { przekroj: "A,C',P", etap: 3, obrot: 60 }
+parts:
+  - id: bryla
+    name: Sześcian
+    text: 'Krawędzie niewidoczne są przerywane. Podstawa $ABCD$ na dole, $A''B''C''D''$ dokładnie nad nią.'
+  - id: przekroj
+    name: Przekrój
+    text: 'Część wspólna płaszczyzny i sześcianu. Każdy bok to ślad płaszczyzny na jednej ścianie.'
+  - id: wyjety
+    name: Prawdziwy kształt
+    text: 'Przekrój przeniesiony na płaszczyznę rysunku – bez skrótów perspektywy. Długości boków dla $a = 4$.'
+  - id: obliczenia
+    name: Rodzaj figury
+    text: 'Scena rozpoznaje figurę z długości boków i równoległości.'
+```
+
 ## Przekroje prostokątne – uzasadnianie kąta prostego i rola kąta dwuściennego
+
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: Przekrój ABC′D′ i kąt nachylenia
+caption: 'Graniastosłup prawidłowy czworokątny z Przykładu 1: $a = 6$ cm, $H = 6\sqrt{3}$ cm. Przeciągnij bryłę w bok, żeby ją obrócić. Suwak $H$ zmienia wysokość bryły.'
+height: 460
+markers: false
+params: { widok: przekroj, bryla: graniastoslup, n: 4, a: 6, H: 10.392304845413264, przekroj: "A,B,C',D'" }
+controls:
+  - { id: H, label: Wysokość H, type: slider, min: 2, max: 14, step: 0.5, value: 10.392304845413264, unit: cm }
+  - { id: obrot, label: Obrót, type: slider, min: -180, max: 180, step: 5, value: 35 }
+steps:
+  - title: Dwie równoległe krawędzie
+    text: 'Płaszczyzna przechodzi przez krawędź $AB$ dolnej podstawy i $C''D''$ górnej. Obie mają długość $6$ i są równoległe, więc $ABC''D''$ jest równoległobokiem.'
+    state: { H: 10.392304845413264, etap: 1, pomocniczy: '', odcinki: '', wyjmij: brak, licz: '', obrot: 35 }
+  - title: Kąt prosty przy B
+    text: 'Niebieskie odcinki: $AB \perp BC$ (kwadrat) i $AB \perp BB''$ (bryła prosta). Krawędź $AB$ jest więc prostopadła do całej ściany $BCC''B''$, także do $BC''$ – przekrój to prostokąt.'
+    focus: odcinki
+    state: { H: 10.392304845413264, etap: 3, pomocniczy: '', odcinki: "BC, BB'", wyjmij: brak, licz: typ, obrot: 35 }
+  - title: Kąt nachylenia do podstawy
+    text: 'Z punktu $B$ na wspólnej krawędzi $AB$ wychodzą dwa ramiona prostopadłe do $AB$: $BC$ w podstawie i $BC''$ w przekroju. Kąt $C''BC$ leży w trójkącie prostokątnym $BCC''$.'
+    focus: trojkat
+    state: { H: 10.392304845413264, etap: 3, pomocniczy: "C',C,B", kat: B, odcinki: '', wyjmij: trojkat, licz: typ, obrot: 35 }
+  - title: Bok z cosinusa
+    text: '$\cos 60^\circ = \frac{6}{|BC''|}$, więc $|BC''| = 12$. Wyjęty trójkąt ma boki $6$, $6\sqrt{3}$ i $12$.'
+    state: { H: 10.392304845413264, etap: 3, pomocniczy: "C',C,B", kat: B, odcinki: '', wyjmij: trojkat, licz: typ, obrot: 35 }
+  - title: Pole prostokąta
+    text: 'Prostokąt $6 \times 12$ ma pole $72\ \text{cm}^2$.'
+    state: { H: 10.392304845413264, etap: 3, pomocniczy: '', odcinki: '', wyjmij: przekroj, licz: 'typ,pole', obrot: 35 }
+  - title: Twoja kolej
+    text: 'Zmień suwakiem wysokość $H$. Przy jakiej wysokości kąt nachylenia przekroju wynosi $45^\circ$ i co wtedy wiesz o trójkącie $BCC''$?'
+    state: { H: 10.392304845413264, etap: 3, pomocniczy: "C',C,B", kat: B, odcinki: '', wyjmij: trojkat, licz: '', obrot: 35 }
+parts:
+  - id: bryla
+    name: Graniastosłup
+    text: 'Podstawy $ABCD$ i $A''B''C''D''$ to kwadraty o boku $6$ cm.'
+  - id: przekroj
+    name: Przekrój ABC′D′
+    text: 'Prostokąt – jego bok $AB$ jest prostopadły do ściany $BCC''B''$.'
+  - id: odcinki
+    name: Dwie prostopadłe
+    text: '$BC$ i $BB''$ – obie prostopadłe do $AB$ i leżą na jednej ścianie.'
+  - id: trojkat
+    name: Trójkąt BCC′
+    text: 'Kąt prosty przy $C$. Przyprostokątne: $|BC| = 6$ i $H$, przeciwprostokątna to bok przekroju $BC''$.'
+  - id: kat
+    name: Kąt nachylenia
+    text: 'Kąt $C''BC$ między przekrojem a podstawą – oba ramiona prostopadłe do krawędzi $AB$.'
+  - id: wyjety
+    name: Prostokąt w prawdziwym kształcie
+    text: 'Boki $6$ i $|BC''|$.'
+  - id: obliczenia
+    name: Rodzaj i pole
+    text: 'Pole liczone z modelu, zapisane dokładnie.'
+```
 
 Najczęstszy typ zadań z graniastosłupów czworokątnych polega na poprowadzeniu płaszczyzny przez krawędź dolnej podstawy (np. $AB$) i przeciwległą krawędź górnej podstawy ($C'D'$). Wielu uczniów pisze bez dowodu: „przekrój $ABC'D'$ jest prostokątem”. Dlaczego jest to naprawdę prostokąt, a nie tylko równoległobok?
 
@@ -118,6 +225,54 @@ result: 'Przekrój $ABC''D''$ jest prostokątem o bokach $6\text{ cm}$ oraz $12\
 ```
 
 ## Przekrój będący trapezem równoramiennym i obliczanie kąta z kalkulatorem
+
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: Domykanie przekroju BMND
+caption: 'Sześcian z Przykładu 2: $a = 8$ cm, $M$ – środek $B''C''$. Przerywane boki wynikają z reguły równoległych śladów. Przeciągnij bryłę w bok, żeby ją obrócić.'
+height: 460
+markers: false
+params: { widok: przekroj, bryla: graniastoslup, n: 4, a: 8, H: 8, punkty: "M=B'C', N=C'D'", przekroj: "B,D,M", nazwa: BMND }
+controls:
+  - { id: etap, label: Etap konstrukcji, type: slider, min: 0, max: 3, step: 1, value: 3 }
+  - { id: obrot, label: Obrót, type: slider, min: -180, max: 180, step: 5, value: 40 }
+steps:
+  - title: Trzy dane punkty
+    text: 'Płaszczyznę wyznaczają $B$, $D$ i $M$. Na razie znamy tylko te trzy punkty.'
+    state: { etap: 0, pomocniczy: '', wyjmij: brak, licz: '', obrot: 40 }
+  - title: Ślady z jednej ściany
+    text: '$B$ i $D$ leżą w podstawie – łączymy je. $B$ i $M$ leżą na ścianie $BCC''B''$ – też łączymy. $D$ z $M$ nie wolno: to dwie różne ściany.'
+    state: { etap: 1, pomocniczy: '', wyjmij: brak, licz: '', obrot: 40 }
+  - title: Równoległy ślad u góry
+    text: 'Górna podstawa jest równoległa do dolnej, więc ślad przez $M$ jest równoległy do $BD$. Odcinek ze środka $B''C''$ równoległy do $B''D''$ trafia w środek $N$ krawędzi $C''D''$.'
+    state: { etap: 2, pomocniczy: '', wyjmij: brak, licz: '', obrot: 40 }
+  - title: Ramię z trójkąta na ścianie
+    text: 'Ramię $BM$ to przeciwprostokątna trójkąta $BB''M$: $\sqrt{8^2 + 4^2} = 4\sqrt{5}$. Tak samo $DN$ – trapez jest równoramienny.'
+    focus: trojkat
+    state: { etap: 3, pomocniczy: "M,B',B", kat: brak, wyjmij: trojkat, licz: '', obrot: 40 }
+  - title: Trapez w prawdziwym kształcie
+    text: 'Podstawy $8\sqrt{2}$ i $4\sqrt{2}$, ramiona $4\sqrt{5}$, wysokość $6\sqrt{2}$. Pole $\frac{8\sqrt{2} + 4\sqrt{2}}{2} \cdot 6\sqrt{2} = 72\ \text{cm}^2$.'
+    state: { etap: 3, pomocniczy: '', wyjmij: przekroj, licz: 'typ,pole', obrot: 40 }
+  - title: Twoja kolej
+    text: 'Cofnij suwak etapu do $1$ i obróć sześcian. Dlaczego bez reguły równoległych śladów nie wiadomo, gdzie płaszczyzna przecina górną podstawę?'
+    state: { etap: 1, pomocniczy: '', wyjmij: brak, licz: '', obrot: 40 }
+parts:
+  - id: bryla
+    name: Sześcian
+    text: 'Krawędź $8$ cm; niewidoczne krawędzie są przerywane.'
+  - id: przekroj
+    name: Przekrój BMND
+    text: 'Boki z danych punktów rysujemy od razu, pozostałe wynikają z równoległości śladów.'
+  - id: trojkat
+    name: Trójkąt BB′M
+    text: 'Kąt prosty przy $B''$; przyprostokątne $8$ i $4$.'
+  - id: wyjety
+    name: Trapez w prawdziwym kształcie
+    text: 'Przerywane odcinki to wysokości trapezu.'
+  - id: obliczenia
+    name: Rodzaj i pole
+    text: 'Figura rozpoznana z modelu, pole zapisane dokładnie.'
+```
 
 Zobaczmy teraz, jak zasada równoległości śladów automatycznie domyka przekrój w sześcianie, gdy podano przekątną dolnej podstawy $BD$ oraz jeden punkt na górnej podstawie – środek $M$ krawędzi $B'C'$ (czyli trzy niewspółliniowe punkty $B$, $D$ i $M$).
 
@@ -183,6 +338,58 @@ tabs:
 ## Przekroje graniastosłupa prawidłowego trójkątnego
 
 Gdy podstawą graniastosłupa prostego nie jest kwadrat, lecz **trójkąt równoboczny**, równie łatwo wskazujemy kąt nachylenia przekroju do podstawy – kluczem jest **symetria** trójkąta równobocznego i trójkąta równoramiennego!
+
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: Przekrój ABC′ i jego rzut na podstawę
+caption: 'Graniastosłup prawidłowy trójkątny z Przykładu 3: $a = 10$ cm, $H = 5$ cm, $S$ – środek $AB$. Przeciągnij bryłę w bok, żeby ją obrócić. Suwak $H$ zmienia wysokość.'
+height: 460
+markers: false
+params: { widok: przekroj, bryla: graniastoslup, n: 3, a: 10, H: 5, punkty: "S=AB", przekroj: "A,B,C'" }
+controls:
+  - { id: H, label: Wysokość H, type: slider, min: 1, max: 15, step: 0.5, value: 5, unit: cm }
+  - { id: rzut, label: Rzut przekroju na podstawę, type: toggle, value: false }
+steps:
+  - title: Trójkąt równoramienny
+    text: 'Boki $AC''$ i $BC''$ to przeciwprostokątne przystających trójkątów $ACC''$ i $BCC''$ – są równe. Przekrój $ABC''$ jest równoramienny.'
+    state: { H: 5, rzut: false, pomocniczy: '', wyjmij: przekroj, licz: typ, obrot: 25 }
+  - title: Dwie wysokości z punktu S
+    text: '$CS$ – wysokość podstawy, $C''S$ – wysokość przekroju. Obie wychodzą ze środka $S$ i są prostopadłe do $AB$, więc kąt $C''SC$ to kąt nachylenia przekroju.'
+    focus: trojkat
+    state: { H: 5, rzut: false, pomocniczy: "C',C,S", kat: S, wyjmij: trojkat, licz: '', obrot: 25 }
+  - title: Pole przekroju
+    text: 'Z trójkąta $C''CS$: $|C''S| = 10$, a podstawa $|AB| = 10$. Pole przekroju to $\frac{1}{2} \cdot 10 \cdot 10 = 50\ \text{cm}^2$.'
+    state: { H: 5, rzut: false, pomocniczy: '', wyjmij: przekroj, licz: 'typ,pole', obrot: 25 }
+  - title: Cień przekroju
+    text: 'Rzut prostokątny przekroju na podstawę to cała podstawa $ABC$. Pole rzutu: $50 \cdot \cos 30^\circ = 25\sqrt{3}$ – dokładnie pole trójkąta równobocznego o boku $10$.'
+    focus: rzut
+    state: { H: 5, rzut: true, pomocniczy: '', wyjmij: brak, licz: 'pole,kat,rzut', obrot: 25 }
+  - title: Twoja kolej
+    text: 'Zmieniaj wysokość $H$ i obserwuj trzy liczby: pole przekroju, kąt i $P \cdot \cos\varphi$. Która z nich się nie zmienia – i dlaczego?'
+    state: { H: 5, rzut: true, pomocniczy: '', wyjmij: brak, licz: 'pole,kat,rzut', obrot: 25 }
+parts:
+  - id: bryla
+    name: Graniastosłup trójkątny
+    text: 'Podstawa – trójkąt równoboczny o boku $10$ cm.'
+  - id: przekroj
+    name: Przekrój ABC′
+    text: 'Trójkąt równoramienny o podstawie $AB$.'
+  - id: trojkat
+    name: Trójkąt C′CS
+    text: 'Kąt prosty przy $C$; przyprostokątne $|CS| = 5\sqrt{3}$ i $H$.'
+  - id: kat
+    name: Kąt nachylenia
+    text: 'Kąt $C''SC$ – oba ramiona prostopadłe do $AB$.'
+  - id: rzut
+    name: Rzut na podstawę
+    text: 'Cień przekroju rzucany pionowo w dół – tu cała podstawa $ABC$.'
+  - id: wyjety
+    name: Prawdziwy kształt
+    text: 'Przekrój bez skrótów perspektywy, z wysokością opuszczoną na $AB$.'
+  - id: obliczenia
+    name: Obliczenia
+    text: 'Pole przekroju, kąt nachylenia do podstawy i pole rzutu.'
+```
 
 Rozważ graniastosłup prawidłowy trójkątny $ABCA'B'C'$ o krawędzi podstawy $a = 10\text{ cm}$ i płaszczyznę przekroju przechodzącą przez krawędź dolnej podstawy $AB$ oraz górny wierzchołek $C'$. Jakim trójkątem jest przekrój $\triangle ABC'$? Ponieważ graniastosłup jest prosty, krawędź boczna $CC'$ jest prostopadła do podstawy $ABC$, więc kąty $\angle ACC'$ i $\angle BCC'$ są proste:
 - bok $AC'$ jest przeciwprostokątną w trójkącie prostokątnym $\triangle ACC'$, więc z twierdzenia Pitagorasa $\lvert AC' \rvert = \sqrt{a^2 + H^2}$,

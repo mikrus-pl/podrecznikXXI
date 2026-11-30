@@ -81,6 +81,57 @@ Na poziomie rozszerzonym funkcje sinus, cosinus i tangens przestają być ograni
 
 Dlaczego potrzebujemy specjalnych wzorów na $\sin(\alpha + \beta)$ i $\cos(\alpha + \beta)$ zamiast po prostu dodać wartości funkcji? Sprawdź na konkretnych kątach: $\sin(30^\circ + 60^\circ) = \sin 90^\circ = 1$, natomiast suma $\sin 30^\circ + \sin 60^\circ = \frac{1}{2} + \frac{\sqrt{3}}{2} \approx 1{,}37$, co przekracza $1$ i w ogóle nie może być sinusem żadnego kąta rzeczywistego! Wzory sumy ($\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$, $\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$, a w dziedzinie funkcji tangens $\operatorname{tg}(\alpha + \beta) = \frac{\operatorname{tg}\alpha + \operatorname{tg}\beta}{1 - \operatorname{tg}\alpha\operatorname{tg}\beta}$) rozwiązują ten problem i przy $\alpha = \beta$ natychmiast dają wzory kąta podwojonego.
 
+```scene
+model: matematyka/okrag-jednostkowy-i-sinusoida
+title: 'Przypomnij i sprawdź: sin x = ½ i sin x = −1'
+caption: 'Sinus to wysokość punktu na okręgu, więc równanie $\sin x = c$ to prosta pozioma $y = c$. Pod okręgiem (na szerokim ekranie obok) wykres sinusa od $-2\pi$ do $4\pi$. Suwak $c$ przesuwa prostą, suwak $k$ – wyróżnione rozwiązania o pełne obroty.'
+height: 520
+params: { tryb: rownanie, funkcja: sin }
+controls:
+  - { id: c, label: 'Prawa strona c', type: slider, min: -1.5, max: 1.5, step: 0.05, value: 0.5 }
+  - { id: k, label: 'Liczba k', type: slider, min: -1, max: 1, step: 1, value: 0 }
+steps:
+  - title: 'Przypomnij: dwa punkty na wysokości ½'
+    text: 'Prosta $y = \frac{1}{2}$ przecina okrąg w dwóch punktach symetrycznych względem osi $OY$: dla kątów $\frac{\pi}{6}$ i $\pi - \frac{\pi}{6} = \frac{5\pi}{6}$.'
+    focus: prosta
+    state: { c: 0.5, pokaz: 2, k: 0 }
+  - title: 'Przedział [0, 2π]'
+    text: 'Na wykresie każda seria powtarza się co $2\pi$. W przedziale $[0,\; 2\pi]$ leżą tylko rozwiązania dla $k = 0$: $\frac{\pi}{6}$ i $\frac{5\pi}{6}$. Dla $k = 1$ wypadają już za $2\pi$.'
+    state: { c: 0.5, pokaz: 3, k: 0 }
+  - title: 'Sprawdź: sin x = −1'
+    text: 'Ile punktów wspólnych z okręgiem ma prosta $y = -1$ i ile rozwiązań ma równanie $\sin x = -1$ w przedziale $[0,\; 2\pi]$? Odpowiedz, zanim przejdziesz dalej.'
+    state: { c: 0.5, pokaz: 3, k: 0 }
+  - title: 'Odpowiedź: jedna seria'
+    text: 'Prosta $y = -1$ dotyka okręgu tylko w najniższym punkcie – oba punkty zlały się w jeden. Zostaje jedna seria $x = \frac{3\pi}{2} + 2k\pi$, a w $[0,\; 2\pi]$ jedno rozwiązanie $\frac{3\pi}{2}$. Razem z poprzednimi: $\frac{\pi}{6}$, $\frac{5\pi}{6}$, $\frac{3\pi}{2}$.'
+    focus: okrag
+    state: { c: -1, pokaz: 3, k: 0 }
+  - title: 'Sprawdź: a gdyby t = −3/2?'
+    text: 'Gdyby równanie pomocnicze dało $t = \sin x = -\frac{3}{2}$, ile rozwiązań miałoby równanie $\sin x = -\frac{3}{2}$?'
+    state: { c: -1, pokaz: 3, k: 0 }
+  - title: 'Odpowiedź: żadnego'
+    text: 'Prosta $y = -\frac{3}{2}$ leży pod okręgiem i nie ma z nim punktów wspólnych. Dlatego przy podstawieniu $t = \sin x$ od razu zapisujemy warunek $t \in [-1,\; 1]$.'
+    state: { c: -1.5, pokaz: 3, k: 0 }
+parts:
+  - id: okrag
+    name: Okrąg jednostkowy
+    text: 'Dwa punkty przecięcia to dwie serie; punkt styczności – jedna; prosta obok okręgu – brak rozwiązań.'
+  - id: prosta
+    name: Prosta y = c
+    text: 'Punkty okręgu na wysokości $c$ – kąty, których sinus wynosi $c$.'
+  - id: seria-1
+    name: Pierwsza seria
+    text: 'Kąt $x_0$ i jego pełne obroty: $x_0 + 2k\pi$.'
+  - id: seria-2
+    name: Druga seria
+    text: 'Odbicie w osi $OY$: $\pi - x_0 + 2k\pi$.'
+  - id: wykres
+    name: Wykres sinusa
+    text: 'Każde przecięcie fali z prostą $y = c$ to jedno rozwiązanie.'
+  - id: okres
+    name: Okres 2π
+    text: 'Odstęp między sąsiednimi rozwiązaniami tej samej serii.'
+```
+
 ```derivation
 title: 'Przykład 1: Cosinus sumy kątów w radianach i równanie z kątem podwojonym'
 intro: 'Oblicz dokładną wartość $\cos\frac{5\pi}{12}$ (rozbijając kąt na sumę kątów tablicowych), a następnie rozwiąż w przedziale $x \in [0,\; 2\pi]$ równanie $\cos(2x) - \sin x = 0$.'
@@ -152,6 +203,61 @@ result: 'Bok ma długość $\lvert AB \rvert = 14$, dwusieczna dzieli go na odci
 
 W geometrii analitycznej **równanie ogólne prostej** $Ax + By + C = 0$ opisuje każdą prostą na płaszczyźnie (również pionową) i daje natychmiastowy wzór na odległość punktu $S(x_0, y_0)$ od prostej $l$: $d(S, l) = \frac{\lvert Ax_0 + By_0 + C \rvert}{\sqrt{A^2 + B^2}}$. Zestawienie tej odległości z promieniem $r$ okręgu $(x - a)^2 + (y - b)^2 = r^2$ rozstrzyga położenie prostej i okręgu w jednym kroku, a wektory ($\overrightarrow{AB} = [x_B - x_A,\; y_B - y_A]$, długość $\lvert \vec{u} \rvert = \sqrt{u_x^2 + u_y^2}$) pozwalają elegancko sprawdzać długości cięciw, równoległość ($\vec{v} = k\vec{u}$) i przesunięcia figur.
 
+```scene
+model: matematyka/prosta-i-okrag-stycznosc
+title: 'Przypomnij i sprawdź: d(S, l) kontra r'
+caption: 'Okrąg $(x - 1)^2 + (y + 2)^2 = 25$ z przykładu 3 i proste $x + y + C = 0$ – suwak $C$ (albo uchwyt na prostej) przesuwa prostą równolegle. Pod rysunkiem oś porównania odległości $d(S, l)$ z promieniem $r$. Pytanie pada w jednym kroku, odpowiedź – w następnym.'
+height: 480
+params: { tryb: okrag, a: 1, b: -2, A: 1, B: 1, xmin: -5, xmax: 9, ymin: -8, ymax: 6 }
+controls:
+  - { id: C, label: 'Wyraz wolny C', type: slider, min: -12, max: 10, step: 1, value: -4 }
+  - { id: r, label: 'Promień r', type: slider, min: 1, max: 7, step: 1, value: 5 }
+steps:
+  - title: 'Przypomnij: sieczna z przykładu 3'
+    text: 'Dla $l: x + y - 4 = 0$ odległość $d(S, l) = \frac{\lvert 1 - 2 - 4 \rvert}{\sqrt{2}} = \frac{5}{\sqrt{2}} \approx 3{,}54 < 5$ – prosta przecina okrąg w punktach $(1, 3)$ i $(6, -2)$.'
+    focus: punkty-wspolne
+    state: { C: -4, r: 5 }
+  - title: 'Sprawdź: x + y − 6 = 0'
+    text: 'Przesuwamy prostą dalej od środka. Ile punktów wspólnych z okręgiem ma prosta $x + y - 6 = 0$? Policz $d$ i porównaj z $r$, zanim przejdziesz dalej.'
+    state: { C: -4, r: 5 }
+  - title: 'Odpowiedź: wciąż dwa'
+    text: '$d = \frac{\lvert 1 - 2 - 6 \rvert}{\sqrt{2}} = \frac{7}{\sqrt{2}} \approx 4{,}95 < 5$ – to nadal sieczna, choć punkty wspólne są już blisko siebie.'
+    focus: porownanie
+    state: { C: -6, r: 5 }
+  - title: 'Sprawdź: x + y − 7 = 0'
+    text: 'Jeszcze jeden krok: ile punktów wspólnych ma prosta $x + y - 7 = 0$?'
+    state: { C: -6, r: 5 }
+  - title: 'Odpowiedź: żadnego'
+    text: '$d = \frac{8}{\sqrt{2}} = 4\sqrt{2} \approx 5{,}66 > 5$ – prosta jest rozłączna z okręgiem. Styczna leży między nimi: $\lvert C - 1 \rvert = 5\sqrt{2}$, czyli $C = 1 - 5\sqrt{2} \approx -6{,}07$. Na oko tego nie rozstrzygniesz – trzeba policzyć $d$.'
+    focus: porownanie
+    state: { C: -7, r: 5 }
+  - title: Twoja kolej
+    text: 'Wróć do prostej $x + y - 4 = 0$ i zmieniaj promień. Przy jakim największym całkowitym $r$ prosta nie ma z okręgiem punktów wspólnych?'
+    state: { C: -4, r: 5 }
+parts:
+  - id: okrag
+    name: Okrąg
+    text: 'Środek $S = (1, -2)$, promień $r$.'
+  - id: srodek
+    name: Środek S
+    text: 'Od niego mierzymy odległość do prostej.'
+  - id: prosta
+    name: Prosta l
+    text: 'Postać ogólna $x + y + C = 0$.'
+  - id: odleglosc
+    name: Odległość d(S, l)
+    text: '$\frac{\lvert 1 - 2 + C \rvert}{\sqrt{2}}$.'
+  - id: promien
+    name: Promień r
+    text: 'Rysowany obok $d$, w tę samą stronę.'
+  - id: punkty-wspolne
+    name: Punkty wspólne
+    text: 'Dwa, jeden albo żaden – zależnie od porównania $d$ z $r$.'
+  - id: porownanie
+    name: Oś porównania
+    text: 'Gdzie leży $d$ względem $r$: sieczna, styczna, rozłączna.'
+```
+
 ```derivation
 title: 'Przykład 3: Położenie prostej i okręgu, punkty wspólne oraz wektor cięciwy'
 intro: 'Dany jest okrąg $o\colon (x - 1)^2 + (y + 2)^2 = 25$ oraz prosta $l\colon x + y - 4 = 0$. Ustal wzajemne położenie prostej $l$ i okręgu $o$, wyznacz współrzędne ich punktów wspólnych $A$ i $B$, a następnie oblicz współrzędne i długość wektora $\overrightarrow{AB}$.'
@@ -186,6 +292,64 @@ result: 'Prosta $l$ jest sieczną okręgu $o$, przecina go w punktach $A(1,\; 3)
 ## Blok 3: Przekroje graniastosłupów prostych i ostrosłupów prawidłowych
 
 Kiedy płaszczyzna przecina bryłę w przestrzeni, nie musisz zgadywać kształtu przekroju „na oko”. Kieruj się jedną prostą zasadą geometryczną: **jeśli płaszczyzna przekroju przecina dwie ściany równoległe, to ślady cięcia na tych ścianach są odcinkami równoległymi**. Następnie wyjmij z bryły płaski **trójkąt prostokątny pomocniczy** (najczęściej zbudowany z wysokości bryły, odpowiedniego odcinka podstawy oraz wysokości przekroju) i przenieś obliczenia na płaszczyznę 2D.
+
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: 'Przypomnij i sprawdź: przekrój AB′C'
+caption: 'Graniastosłup z Przykładu 4: $a = 6$ cm, płaszczyzna przez przekątną $AC$ i wierzchołek $B''$ nachylona do podstawy pod kątem $60^\circ$ (stąd $H = 3\sqrt{6}$ cm). Pytanie jest w jednym kroku, odpowiedź – w następnym. Przeciągnij bryłę w bok, żeby ją obrócić.'
+height: 460
+markers: false
+params: { widok: przekroj, bryla: graniastoslup, n: 4, a: 6, H: 7.348469228349534, przekroj: "A,C,B'" }
+controls:
+  - { id: obrot, label: Obrót, type: slider, min: -180, max: 180, step: 5, value: 30 }
+  - id: wyjmij
+    label: Obok bryły
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: nic }
+      - { value: trojkat, label: trójkąt pomocniczy }
+      - { value: przekroj, label: przekrój }
+steps:
+  - title: Przypomnij – trzy punkty
+    text: 'Płaszczyznę wyznaczają $A$, $C$ i $B''$. Pierwsza reguła: łączymy tylko punkty leżące na jednej ścianie.'
+    state: { etap: 0, pomocniczy: '', wyjmij: brak, licz: '', obrot: 30 }
+  - title: Sprawdź – jaki to trójkąt?
+    text: 'Każda para punktów leży na jednej ścianie, więc przekrój to trójkąt $AB''C$. Jaki – i dlaczego? Odpowiedz, zanim przejdziesz dalej.'
+    state: { etap: 1, pomocniczy: '', wyjmij: brak, licz: '', obrot: 30 }
+  - title: Odpowiedź
+    text: 'Równoramienny: $AB''$ i $CB''$ to przekątne przystających ścian bocznych $ABB''A''$ i $CBB''C''$.'
+    state: { etap: 3, pomocniczy: '', wyjmij: brak, licz: typ, obrot: 30 }
+  - title: Sprawdź – gdzie jest kąt nachylenia?
+    text: 'Z którego punktu krawędzi $AC$ poprowadzisz oba ramiona kąta nachylenia – jedno w podstawie, drugie w przekroju?'
+    state: { etap: 3, pomocniczy: '', wyjmij: brak, licz: typ, obrot: 30 }
+  - title: Odpowiedź
+    text: 'Ze środka $O$ przekątnej $AC$: $OB \perp AC$ w podstawie i $OB'' \perp AC$ w przekroju. Trójkąt $B''BO$ ma kąt prosty przy $B$ i kąt $60^\circ$ przy $O$.'
+    focus: trojkat
+    state: { etap: 3, pomocniczy: "B',B,O", kat: O, wyjmij: trojkat, licz: '', obrot: 30 }
+  - title: Pole
+    text: 'Podstawa $6\sqrt{2}$, wysokość $|B''O| = 6\sqrt{2}$, więc pole $36\ \text{cm}^2$.'
+    state: { etap: 3, pomocniczy: '', wyjmij: przekroj, licz: 'typ,pole', obrot: 30 }
+parts:
+  - id: bryla
+    name: Graniastosłup
+    text: 'Prawidłowy czworokątny, krawędź podstawy $6$ cm.'
+  - id: przekroj
+    name: Przekrój AB′C
+    text: 'Trójkąt równoramienny o podstawie $AC$.'
+  - id: trojkat
+    name: Trójkąt B′BO
+    text: 'Kąt prosty przy $B$, przyprostokątne $|OB| = 3\sqrt{2}$ i $H$.'
+  - id: kat
+    name: Kąt nachylenia
+    text: 'Kąt $B''OB$ – oba ramiona prostopadłe do $AC$.'
+  - id: wyjety
+    name: Przekrój na płasko
+    text: 'Trójkąt $AB''C$ z wysokością $B''O$.'
+  - id: obliczenia
+    name: Rodzaj i pole
+    text: 'Liczone z modelu.'
+```
 
 ```derivation
 title: 'Przykład 4: Przekrój graniastosłupa prawidłowego czworokątnego z trygonometrią'
@@ -228,6 +392,55 @@ a **reguła Bayesa** (dla $P(A) > 0$) pozwala zapytać „wstecz” – skoro za
 $$
 P(H_i \mid A) = \frac{P(H_i) \cdot P(A \mid H_i)}{P(A)}
 $$
+
+```scene
+model: matematyka/bayes-siatka-1000-pacjentow
+title: 'Przypomnij i sprawdź: siatka 1000 osób'
+caption: 'Różowa kratka – osoba chora, szara – zdrowa; pełna – wynik testu dodatni, blada – ujemny. Pytanie jest w jednym kroku, odpowiedź – w następnym.'
+height: 460
+params: { tryb: bayes }
+controls:
+  - { id: czestosc, label: Częstość choroby, type: slider, min: 0.5, max: 30, step: 0.5, value: 1, unit: '%' }
+  - { id: czulosc, label: Czułość testu, type: slider, min: 50, max: 100, step: 0.5, value: 99, unit: '%' }
+  - { id: swoistosc, label: Swoistość testu, type: slider, min: 50, max: 100, step: 0.5, value: 99, unit: '%' }
+  - id: warunek
+    label: Kogo liczymy
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: wszystkich }
+      - { value: B, label: tylko wyniki + }
+      - { value: A, label: tylko chorych }
+steps:
+  - title: Przypomnij – fałszywe alarmy
+    text: 'Choroba u $1\%$ osób, test o czułości i swoistości $99\%$. Wśród wyników dodatnich chorych jest tylko połowa: $P(C \mid +) = 50\%$.'
+    state: { pokaz: 'A,B', warunek: B, czestosc: 1, czulosc: 99, swoistosc: 99 }
+  - title: Sprawdź – inna grupa badanych
+    text: 'Ten sam test, ale badamy osoby z objawami: choruje $20\%$. Czy $P(C \mid +)$ będzie większe, czy mniejsze niż $50\%$? Oszacuj z prawdopodobieństwa całkowitego.'
+    state: { pokaz: A, warunek: brak, czestosc: 20, czulosc: 99, swoistosc: 99 }
+  - title: Odpowiedź
+    text: 'Większe: chorych z wynikiem dodatnim jest $198$, zdrowych tylko $8$, więc $P(C \mid +) = \frac{198}{206} \approx 96{,}1\%$.'
+    state: { pokaz: 'A,B', warunek: B, czestosc: 20, czulosc: 99, swoistosc: 99 }
+  - title: Sprawdź – kierunek warunku
+    text: 'Czułość testu to $P(+ \mid C)$ czy $P(C \mid +)$? W którym świecie kratek ją odczytasz?'
+    state: { pokaz: 'A,B', warunek: brak, czestosc: 1, czulosc: 99, swoistosc: 99 }
+  - title: Odpowiedź
+    text: 'Czułość to $P(+ \mid C)$ – udział pełnych kratek w świecie chorych. Tu $99\%$, choć $P(C \mid +)$ wynosiło tylko $50\%$.'
+    state: { pokaz: 'A,B', warunek: A, czestosc: 1, czulosc: 99, swoistosc: 99 }
+parts:
+  - id: a-i-b
+    name: Chorzy z wynikiem dodatnim
+    text: 'Gałąź „chory i +” drzewka: $P(C) \cdot P(+ \mid C)$.'
+  - id: b-bez-a
+    name: Zdrowi z wynikiem dodatnim
+    text: 'Gałąź „zdrowy i +”: $P(C'') \cdot P(+ \mid C'')$ – fałszywe alarmy.'
+  - id: wynik
+    name: Prawdopodobieństwo w bieżącym świecie
+    text: 'Udział różowych kratek wśród pełnych to $P(C \mid +)$; udział pełnych wśród różowych – $P(+ \mid C)$.'
+  - id: przycisk
+    name: Tylko wyniki dodatnie
+    text: 'Zawęża świat do osób z wynikiem dodatnim.'
+```
 
 ```callout
 kind: uwaga

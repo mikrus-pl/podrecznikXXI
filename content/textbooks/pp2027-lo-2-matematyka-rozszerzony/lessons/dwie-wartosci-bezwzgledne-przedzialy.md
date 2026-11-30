@@ -21,6 +21,67 @@ $$
 \lvert x + 1 \rvert + \lvert x - 3 \rvert = 6
 $$
 
+```scene
+model: matematyka/dwa-moduly-lamana
+title: Paczkomat między dwoma blokami
+caption: 'Przesuwaj paczkomat $x$ (suwak albo trójkącik pod osią). Słupek nad $x$ składa się z dwóch odległości: od bloku A w $-1$ (niebieska) i od bloku B w $3$ (fioletowa) – jego wierzch rysuje wykres sumy. Zieloną prostą $y = c$ możesz przeciągać za kółko na jej prawym końcu.'
+height: 480
+params: { typ: suma, a: -1, b: 3, rel: '=', punkt: true, strefy: true, od: -5, do: 7, ymin: -1, ymax: 12 }
+controls:
+  - { id: x, label: Paczkomat x, type: slider, min: -5, max: 7, step: 0.5, value: 1 }
+  - { id: c, label: Suma odległości c, type: slider, min: 0, max: 10, step: 1, value: 6 }
+steps:
+  - title: Paczkomat w x = 1
+    text: 'Od bloku A dzielą go $2$ jednostki, od bloku B też $2$. Słupek ma wysokość $2 + 2 = 4$ – za mało, żeby dosięgnąć prostej $y = 6$.'
+    focus: punkt
+    state: { x: 1, c: 6, strefy: false }
+  - title: Między blokami suma stoi w miejscu
+    text: 'Przesuń paczkomat w $x = 2{,}5$: odległości to $3{,}5$ i $0{,}5$, razem znowu $4$. Ile zyskujesz od jednego bloku, tyle tracisz od drugiego – stąd **płaskie dno** wykresu na wysokości $|3 - (-1)| = 4$.'
+    focus: dno
+    state: { x: 2.5, c: 6, strefy: false }
+  - title: Za blokiem B suma rośnie
+    text: 'W $x = 4$ obie odległości rosną razem: $5 + 1 = 6$. Wierzch słupka trafia w prostą $y = 6$ – to rozwiązanie.'
+    focus: punkt
+    state: { x: 4, c: 6, strefy: false }
+  - title: Dwa rozwiązania
+    text: 'Prosta $y = 6$ przecina łamaną dwa razy: w $x = -2$ i w $x = 4$. Każdy punkt wspólny to jedno położenie paczkomatu.'
+    focus: rozwiazanie
+    state: { x: -2, c: 6, strefy: false }
+  - title: Prosta na wysokości dna
+    text: 'Dla $c = 4$ prosta leży na całym dnie: każdy $x \in [-1; 3]$ spełnia równanie – nieskończenie wiele rozwiązań.'
+    focus: rozwiazanie
+    state: { x: 1, c: 4, strefy: false }
+  - title: Poniżej dna
+    text: 'Dla $c = 3$ prosta przechodzi pod łamaną i nie ma z nią punktów wspólnych. Suma odległości od $-1$ i od $3$ nigdy nie jest mniejsza niż $4$.'
+    state: { x: 1, c: 3, strefy: false }
+  - title: Trzy strefy, trzy zwykłe funkcje
+    text: 'Miejsca zerowe $-1$ i $3$ dzielą oś na strefy I, II, III. Pod wykresem widać znaki wyrażeń $x + 1$ i $x - 3$, a w każdej strefie łamana to zwykła funkcja liniowa: $-2x + 2$, $4$ i $2x - 2$. Tak działa metoda przedziałów.'
+    focus: wzory
+    state: { x: 1, c: 6, strefy: true }
+parts:
+  - id: punkt
+    name: Paczkomat i jego słupek
+    text: 'Niebieski kawałek to $|x + 1|$ (odległość od $-1$), fioletowy – $|x - 3|$ (odległość od $3$). Razem dają wartość lewej strony.'
+  - id: wykres
+    name: Łamana y = |x + 1| + |x − 3|
+    text: 'Wierzchy wszystkich słupków. Załamania są dokładnie w $-1$ i w $3$ – tam zmienia się znak wyrażeń pod modułami.'
+  - id: dno
+    name: Płaskie dno
+    text: 'Między blokami suma odległości jest stała i równa odległości między blokami, $4$.'
+  - id: prosta
+    name: Prosta y = c
+    text: 'Prawa strona równania. Rozwiązania to punkty, w których łamana leży na tej prostej.'
+  - id: rozwiazanie
+    name: Rozwiązania
+    text: 'Punkty wspólne łamanej i prostej oraz ich rzut na oś $x$ z zapisem zbioru.'
+  - id: strefy
+    name: Strefy i znaki
+    text: 'Przedziały wyznaczone przez miejsca zerowe $-1$ i $3$ oraz znak każdego wyrażenia spod modułu w każdej strefie.'
+  - id: wzory
+    name: Wzory w strefach
+    text: 'Po zdjęciu modułów w każdej strefie zostaje funkcja liniowa.'
+```
+
 Zanim wprowadzimy ogólną metodę, sprawdźmy kilka konkretnych położeń paczkomatu na osi liczbowej:
 
 - Jeśli postawimy paczkomat w punkcie $x = 1$ (między blokami), to odległość od bloku A wynosi $\lvert 1 + 1 \rvert = 2$, a odległość od bloku B wynosi $\lvert 1 - 3 \rvert = 2$. Suma odległości jest równa $2 + 2 = 4$. Co ciekawe, dla każdego punktu między $-1$ a $3$ suma odległości od obu bloków zawsze wynosi dokładnie $4$, czyli tyle, ile wynosi odległość między samymi blokami. Żaden punkt między blokami nie da sumy $6$.
@@ -174,6 +235,63 @@ result: 'Równanie $\lvert x + 1 \rvert + \lvert x - 3 \rvert = 6$ ma dokładnie
 ```
 
 W pierwszym przykładzie w przedziale środkowym niewiadoma $x$ zniknęła i otrzymaliśmy sprzeczność $4 = 6$. Co jednak się dzieje, gdy niewiadoma $x$ zniknie, ale otrzymamy **równość prawdziwą**, na przykład $6 = 6$? Sprawdźmy to na równaniu z różnicą dwóch modułów.
+
+```scene
+model: matematyka/dwa-moduly-lamana
+title: Różnica modułów – półki i nierówność
+caption: 'Łamana to lewa strona, zielona prosta – prawa. Wybierz znak pod rysunkiem i przeciągaj prostą za kółko na jej końcu: rozwiązania świecą na wykresie i na osi $x$ (kółko pełne – kraniec należy, puste – nie należy).'
+height: 480
+params: { typ: roznica, a: -2, b: 4, k1: 1, k2: 1, c: 6, rel: '=', od: -6, do: 8 }
+controls:
+  - id: rel
+    label: Znak
+    type: choice
+    value: '='
+    options: [{ value: '=', label: '=' }, { value: '<=', label: '≤' }, { value: '>=', label: '≥' }, { value: '<', label: '<' }, { value: '>', label: '>' }]
+  - { id: c, label: Prawa strona c, type: slider, min: -8, max: 10, step: 1, value: 6 }
+steps:
+  - title: 'Przykład 2: dwie półki'
+    text: 'Łamana $|x + 2| - |x - 4|$ ma w strefach wzory $-6$, $2x - 2$ i $6$. W skrajnych strefach jest pozioma – to „półki” na wysokościach $-6$ i $6$.'
+    focus: wzory
+    state: { typ: roznica, a: -2, b: 4, k1: 1, k2: 1, rel: '=', c: 6, od: -6, do: 8 }
+  - title: Prosta leży na półce
+    text: 'Prosta $y = 6$ pokrywa się z całą prawą półką: każde $x \ge 4$ spełnia równanie. W strefie III wyszło $6 = 6$, więc rozwiązaniem jest cała strefa – a nie całe $\mathbb{R}$.'
+    focus: rozwiazanie
+    state: { typ: roznica, a: -2, b: 4, k1: 1, k2: 1, rel: '=', c: 6, od: -6, do: 8 }
+  - title: Kandydat na granicy
+    text: 'W strefie II wzór $2x - 2 = 6$ daje $x = 4$, ale $4 \notin [-2; 4)$. Nie ginie jednak: punkt $4$ należy do strefy III i tam jest rozwiązaniem.'
+    state: { typ: roznica, a: -2, b: 4, k1: 1, k2: 1, rel: '=', c: 6, od: -6, do: 8 }
+  - title: 'Przykład 3: |2x − 4| − |x + 1| ≤ 3'
+    text: 'Teraz miejsca zerowe to $-1$ i $2$, a we wzorach stoją różne współczynniki: $-x + 5$, $-3x + 3$ i $x - 5$. Nierówność $\le 3$ pyta, gdzie łamana leży **na prostej $y = 3$ albo pod nią**.'
+    focus: wzory
+    state: { typ: roznica, a: 2, k1: 2, b: -1, k2: 1, rel: '<=', c: 3, od: -3, do: 10 }
+  - title: 'Zbiór [0; 8]'
+    text: 'Łamana schodzi do prostej w $x = 0$ (strefa II) i wraca nad nią w $x = 8$ (strefa III). Kawałki $[0; 2)$ i $[2; 8]$ sklejają się w jeden przedział $[0; 8]$.'
+    focus: rozwiazanie
+    state: { typ: roznica, a: 2, k1: 2, b: -1, k2: 1, rel: '<=', c: 3, od: -3, do: 10 }
+  - title: Twoja kolej
+    text: 'Zmień znak na $\ge$ albo $<$ i przeciągnij prostą w górę i w dół. Zapis zbioru pod rysunkiem zmienia się razem z rysunkiem – sprawdź, czy umiesz go przewidzieć.'
+    state: { typ: roznica, a: 2, k1: 2, b: -1, k2: 1, rel: '>=', c: 3, od: -3, do: 10 }
+parts:
+  - id: wykres
+    name: Łamana – lewa strona
+    text: 'Różnica dwóch modułów. Załamuje się tylko w miejscach zerowych wyrażeń spod modułów.'
+  - id: prosta
+    name: Prosta y = c
+    text: 'Prawa strona. Rozwiązania równania to punkty wspólne, nierówności – kawałki łamanej nad prostą albo pod nią.'
+  - id: strefy
+    name: Strefy i znaki
+    text: 'Przedziały między miejscami zerowymi i znak każdego wyrażenia spod modułu.'
+  - id: wzory
+    name: Wzory w strefach
+    text: 'Funkcja liniowa w każdej strefie – po zdjęciu modułów z właściwymi znakami.'
+  - id: dno
+    name: Odcinki stałe
+    text: 'Strefa, w której wzór nie zawiera $x$. Tam prosta albo leży na łamanej na całej długości, albo jej nie dotyka.'
+  - id: rozwiazanie
+    name: Zbiór rozwiązań
+    text: 'Rzut rozwiązań na oś $x$ i zapis zbioru.'
+```
 
 ```derivation
 title: 'Przykład 2: Równanie z nieskończenie wieloma rozwiązaniami w jednym z przedziałów'
@@ -338,6 +456,49 @@ Nie trzeba wyznaczać przedziałów ani odrzucać żadnych kandydatów, poniewa�
 ### Przypadek B: Wartość bezwzględna wewnątrz drugiej wartości bezwzględnej
 
 Czasami jedna wartość bezwzględna jest schowana w środku drugiej, na przykład w równaniu $\lvert \lvert x - 2 \rvert - 3 \rvert = 1$. Takie równanie rozwiązujemy jak obieranie cebuli – **zdejmujemy wartości bezwzględne od zewnętrznej do wewnętrznej**.
+
+```scene
+model: matematyka/dwa-moduly-lamana
+title: Moduł w module – wykres w kształcie litery W
+caption: 'Przerywana linia to wnętrze $|x - 2| - 3$, biała – cały lewy bok $\lvert |x - 2| - 3 \rvert$. Przeciągaj zieloną prostą $y = c$ za kółko albo suwakiem; przerywana zielona to $y = -c$.'
+height: 460
+params: { typ: zagniezdzony, a: 2, d: 3, c: 1, rel: '=', od: -6, do: 10 }
+markers: false
+controls:
+  - { id: c, label: Prawa strona c, type: slider, min: 0, max: 5, step: 0.5, value: 1 }
+steps:
+  - title: Najpierw wnętrze
+    text: 'Wykres $y = |x - 2| - 3$ to „V” z wierzchołkiem w $(2, -3)$. Między $-1$ a $5$ leży pod osią $x$.'
+    focus: wnetrze
+    state: { c: 1 }
+  - title: Zewnętrzny moduł odbija w górę
+    text: 'Wartość bezwzględna zostawia to, co nad osią, a to, co pod nią, odbija w górę. Z litery V powstaje litera W.'
+    focus: wykres
+    state: { c: 1 }
+  - title: Jedna prosta, dwie prawe strony
+    text: '$|u| = 1$ znaczy $u = 1$ lub $u = -1$. Prosta $y = 1$ tnie W w czterech punktach – w tych samych $x$, w których wnętrze trafia w $y = 1$ i w $y = -1$: $-2$, $0$, $4$, $6$.'
+    focus: rozwiazanie
+    state: { c: 1 }
+  - title: 'c = 3: środek W na prostej'
+    text: 'Dla $c = 3$ gałąź $|x - 2| = 0$ daje tylko $x = 2$ – razem trzy rozwiązania: $-4$, $2$, $8$.'
+    state: { c: 3 }
+  - title: Twoja kolej
+    text: 'Przesuń prostą wyżej niż $3$ i niżej niż $3$. Kiedy rozwiązania są cztery, kiedy trzy, a kiedy dwa?'
+    state: { c: 4 }
+parts:
+  - id: wnetrze
+    name: Wnętrze |x − 2| − 3
+    text: 'Wewnętrzny moduł przesunięty o $3$ w dół. Jego punkty wspólne z prostymi $y = c$ i $y = -c$ to rozwiązania.'
+  - id: wykres
+    name: Cały lewy bok
+    text: 'Wnętrze z częścią spod osi odbitą w górę.'
+  - id: prosta
+    name: Prosta y = c
+    text: 'Prawa strona równania.'
+  - id: rozwiazanie
+    name: Rozwiązania
+    text: 'Punkty wspólne i ich rzut na oś $x$.'
+```
 
 ```derivation
 title: 'Przykład 4: Równanie z zagnieżdżoną wartością bezwzględną'

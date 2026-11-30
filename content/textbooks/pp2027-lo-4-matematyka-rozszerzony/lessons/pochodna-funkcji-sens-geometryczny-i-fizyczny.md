@@ -27,6 +27,63 @@ $$
 
 A teraz postawmy pytanie, które przez wieki wprawiało w zakłopotanie fizyków i matematyków: **jaką dokładnie prędkość pokazuje prędkościomierz w jednej, konkretnej chwili $t_0 = 1\text{ s}$?** Jeśli spróbujesz wstawić do wzoru na prędkość średnią zerowy odstęp czasu $\Delta t = 0$, to w czasie równym zero pociąg przebywa zerową drogę $\Delta s = 0$, więc dostajesz pozbawiony sensu zapis $\frac{0}{0}$! Zwykła arytmetyka potrafi mierzyć średnie tempo zmian na przedziale, ale nie radzi sobie z pojedynczą chwilą.
 
+```scene
+model: matematyka/sieczna-do-stycznej-pochodna
+title: Pociąg – średnia prędkość na coraz krótszym odcinku
+caption: 'Wykres drogi s(t) = 2t². Punkt P to chwila t = 1 s. Przesuwaj suwak h albo przeciągnij punkt Q: nachylenie prostej PQ to prędkość średnia między tymi chwilami.'
+height: 460
+markers: false
+params: { tryb: sieczna, f: pociag }
+controls:
+  - { id: h, label: 'h – długość przedziału czasu', type: slider, min: -0.9, max: 2, step: 0.01, value: 2, unit: s }
+  - { id: styczna, label: Pokaż położenie graniczne (styczną), type: toggle, value: false }
+steps:
+  - title: Średnia na dwóch sekundach
+    text: 'Punkt $P$ to chwila $t = 1$, punkt $Q$ – chwila $t = 3$. Droga wzrosła o $18 - 2 = 16$ m w ciągu $2$ s: średnio $8$ m/s. Tyle wynosi nachylenie prostej $PQ$.'
+    state: { h: 2, styczna: false }
+  - title: Krótszy przedział
+    text: 'Przedział $[1;\ 2]$: przyrost drogi $6$ m w $1$ s, czyli $6$ m/s. Prosta $PQ$ zrobiła się mniej stroma.'
+    state: { h: 1, styczna: false }
+  - title: Jedna dziesiąta sekundy
+    text: 'Przedział $[1;\ 1{,}1]$: $0{,}42$ m w $0{,}1$ s, czyli $4{,}2$ m/s. Trójkąt przyrostów prawie zniknął, ale iloraz to wciąż zwykła liczba.'
+    focus: trojkat
+    state: { h: 0.1, styczna: false }
+  - title: Jedna setna
+    text: 'Teraz $4{,}02$ m/s. Sieczna prawie przestała się obracać.'
+    state: { h: 0.01, styczna: false }
+  - title: Zero sekund
+    text: 'Dla $h = 0$ punkty się zlewają: $0$ m w $0$ s, czyli $\frac{0}{0}$. Ilorazu nie da się policzyć – można tylko zapytać, do czego zmierzał.'
+    state: { h: 0, styczna: false }
+  - title: Prędkość chwilowa
+    text: 'Średnie prędkości zmierzały do $4$ m/s. To prędkość chwilowa w chwili $t = 1$ – nachylenie prostej, do której zbliżała się sieczna.'
+    state: { h: 0, styczna: true }
+  - title: Z drugiej strony
+    text: 'Przedział przed chwilą $t = 1$, od $0{,}5$ s do $1$ s: średnio $3$ m/s. Z lewej strony średnie rosną do tych samych $4$ m/s.'
+    state: { h: -0.5, styczna: true }
+parts:
+  - id: wykres
+    name: 'Wykres drogi $s(t)$'
+    text: 'Każdy punkt to chwila i droga przebyta do tej chwili. Im bardziej stromy wykres, tym szybciej jedzie pociąg.'
+  - id: punkt-p
+    name: 'Punkt $P$'
+    text: 'Chwila $t_0 = 1$ s, w której pytamy o prędkość. Stoi w miejscu.'
+  - id: punkt-q
+    name: 'Punkt $Q$'
+    text: 'Chwila $1 + h$. Można go przeciągać po wykresie.'
+  - id: sieczna
+    name: 'Sieczna $PQ$'
+    text: 'Jej nachylenie to prędkość średnia na przedziale między $P$ i $Q$.'
+  - id: trojkat
+    name: Trójkąt przyrostów
+    text: 'Poziomo przyrost czasu $h$, pionowo przyrost drogi. Ich iloraz to prędkość średnia.'
+  - id: styczna
+    name: Położenie graniczne
+    text: 'Prosta, do której zbliża się sieczna, gdy $h \to 0$. Jej nachylenie to prędkość chwilowa.'
+  - id: odczyt
+    name: Rachunek
+    text: 'Współrzędne punktów i iloraz różnicowy liczony na bieżąco.'
+```
+
 Sprawdźmy jednak, co się dzieje, gdy będziemy mierzyć prędkość średnią na coraz krótszych odcinkach czasu zaczynających się w chwili $t_0 = 1\text{ s}$, czyli na przedziałach $[1;\; 1 + h]$ dla malejącego przyrostu czasu $h$:
 
 | Przedział czasu $[1;\; 1 + h]$ | Przyrost czasu $h$ | Przyrost drogi $s(1 + h) - s(1)$ | Średnia prędkość $\frac{s(1 + h) - s(1)}{h}$ |
@@ -111,6 +168,61 @@ result: 'Pochodna drogi w chwili $t_0 = 1\text{ s}$ wynosi $s''(1) = 4$, co ozna
 ```
 
 ## Interpretacja geometryczna: od siecznej do stycznej
+
+```scene
+model: matematyka/sieczna-do-stycznej-pochodna
+title: Sieczna obraca się w styczną
+caption: 'Parabola z Przykładu 2 i punkt P = (2, 3). Przeciągnij punkt Q do punktu P – z prawej albo z lewej strony. Jednostki na obu osiach są równe.'
+height: 460
+markers: false
+params: { tryb: sieczna, f: parabola }
+controls:
+  - { id: h, label: 'h – przyrost argumentu', type: slider, min: -2, max: 2, step: 0.01, value: 2 }
+  - { id: styczna, label: Pokaż styczną, type: toggle, value: false }
+  - { id: kat, label: Pokaż kąt nachylenia stycznej, type: toggle, value: false }
+steps:
+  - title: Dwa punkty wykresu
+    text: 'Punkt $P = (2, 3)$ stoi w miejscu, punkt $Q = (4, 7)$ leży o $h = 2$ dalej. Sieczna $PQ$ ma nachylenie $\frac{7 - 3}{2} = 2$ – to iloraz różnicowy.'
+    state: { h: 2, styczna: false, kat: false }
+  - title: Q zjeżdża po wykresie
+    text: 'Dla $h = 1$ punkt $Q$ to $(3;\ 4{,}5)$, a nachylenie siecznej spada do $1{,}5$. Sieczna obraca się wokół $P$.'
+    focus: sieczna
+    state: { h: 1, styczna: false, kat: false }
+  - title: Coraz bliżej
+    text: 'Dla $h = 0{,}2$ nachylenie to $1{,}1$. Po skróceniu $h$ iloraz ma tu postać $1 + \frac{1}{2}h$.'
+    state: { h: 0.2, styczna: false, kat: false }
+  - title: Z lewej strony
+    text: 'Dla $h = -1$ punkt $Q$ leży przed $P$, a nachylenie to $0{,}5$. Gdy $Q$ wraca do $P$, nachylenie rośnie.'
+    state: { h: -1, styczna: false, kat: false }
+  - title: Położenie graniczne
+    text: 'Gdy $h \to 0$, nachylenia z obu stron zmierzają do $1$. Prosta o tym nachyleniu przechodząca przez $P$ to styczna: $f''(2) = 1$.'
+    state: { h: 0, styczna: true, kat: false }
+  - title: Kąt nachylenia
+    text: 'Nachylenie stycznej to tangens kąta, jaki tworzy ona z osią $Ox$: $\operatorname{tg}\alpha = 1$, więc $\alpha = 45^\circ$.'
+    state: { h: 0, styczna: true, kat: true }
+parts:
+  - id: wykres
+    name: 'Wykres funkcji $f$'
+    text: 'Parabola $f(x) = \frac{1}{2}x^2 - x + 3$.'
+  - id: punkt-p
+    name: 'Punkt $P = (x_0, f(x_0))$'
+    text: 'Punkt, w którym liczymy pochodną. Nie rusza się.'
+  - id: punkt-q
+    name: 'Punkt $Q = (x_0 + h, f(x_0 + h))$'
+    text: 'Sąsiad punktu $P$. Przeciągnij go albo użyj suwaka $h$.'
+  - id: sieczna
+    name: Sieczna
+    text: 'Prosta przez $P$ i $Q$. Jej współczynnik kierunkowy to iloraz różnicowy.'
+  - id: trojkat
+    name: Trójkąt przyrostów
+    text: 'Poziomo $h$, pionowo $f(x_0 + h) - f(x_0)$.'
+  - id: styczna
+    name: Styczna
+    text: 'Położenie graniczne siecznej. Jej współczynnik kierunkowy to $f''(x_0) = \operatorname{tg}\alpha$.'
+  - id: odczyt
+    name: Rachunek
+    text: 'Iloraz różnicowy dla bieżącego $h$, a po włączeniu stycznej – wartość pochodnej i kąt.'
+```
 
 Spójrzmy teraz na dokładnie ten sam ułamek $\frac{f(x_0 + h) - f(x_0)}{h}$ oczami geometrii. Na wykresie funkcji $f$ zaznaczamy dwa punkty: nieruchomy punkt $P = (x_0,\; f(x_0))$ oraz sąsiedni punkt $Q = (x_0 + h,\; f(x_0 + h))$. Prosta przechodząca przez punkty $P$ i $Q$ przecina wykres funkcji w co najmniej dwóch punktach $P$ i $Q$ i nazywa się **sieczną**.
 
@@ -234,6 +346,47 @@ steps:
   - eq: 'f''(x) = -\frac{1}{x^2}'
     note: 'Zauważ zgodność z wykresem: dla każdego $x \neq 0$ liczba $-\frac{1}{x^2}$ jest ujemna, ponieważ obie gałęzie hiperboli $y = \frac{1}{x}$ stale opadają w dół!'
 result: 'Pochodną funkcji $f(x) = \frac{1}{x}$ dla każdego $x \neq 0$ jest funkcja $f''(x) = -\frac{1}{x^2}$.'
+```
+
+```scene
+model: matematyka/sieczna-do-stycznej-pochodna
+title: Ostre załamanie – sieczna przeskakuje
+caption: 'Wykres g(x) = |x| i punkt P = (0, 0). Przeciągnij punkt Q z prawego ramienia na lewe i obserwuj nachylenie siecznej.'
+height: 440
+markers: false
+params: { tryb: sieczna, f: modul }
+controls:
+  - { id: h, label: 'h – przyrost argumentu', type: slider, min: -2, max: 2, step: 0.01, value: 1.5 }
+  - { id: styczna, label: 'Sprawdź, czy istnieje styczna', type: toggle, value: false }
+steps:
+  - title: Wykres bez przerw
+    text: 'Wykres $g(x) = \lvert x \rvert$ jest nieprzerwany, ale w zerze ma ostry wierzchołek. Sieczna przez $P = (0, 0)$ i punkt $Q$ po prawej stronie ma nachylenie $1$.'
+    state: { h: 1.5, styczna: false }
+  - title: Zbliżamy Q z prawej
+    text: 'Nachylenie cały czas wynosi $1$ – sieczna leży na prawym ramieniu wykresu.'
+    state: { h: 0.1, styczna: false }
+  - title: Przeskok na lewą stronę
+    text: 'Dla $h = -0{,}1$ nachylenie to od razu $-1$. Sieczna nie obróciła się płynnie – przeskoczyła na drugie ramię.'
+    state: { h: -0.1, styczna: false }
+  - title: Dwa różne nachylenia
+    text: 'Z prawej iloraz różnicowy zmierza do $1$, z lewej do $-1$. Nie ma jednej prostej, do której zbliżałyby się sieczne z obu stron, więc pochodna w zerze nie istnieje.'
+    state: { h: 0, styczna: true }
+parts:
+  - id: wykres
+    name: 'Wykres $g(x) = \lvert x \rvert$'
+    text: 'Dwie półproste o nachyleniach $-1$ i $1$, spotykające się w zerze.'
+  - id: punkt-p
+    name: 'Punkt $P = (0, 0)$'
+    text: 'Wierzchołek – punkt, w którym badamy pochodną.'
+  - id: punkt-q
+    name: 'Punkt $Q$'
+    text: 'Leży na prawym ramieniu dla $h > 0$ i na lewym dla $h < 0$.'
+  - id: sieczna
+    name: Sieczna
+    text: 'Dla $h > 0$ pokrywa się z prawym ramieniem, dla $h < 0$ – z lewym.'
+  - id: odczyt
+    name: Rachunek
+    text: 'Iloraz różnicowy $\frac{\lvert h \rvert}{h}$: zawsze $1$ albo $-1$.'
 ```
 
 Czy każda funkcja o nieprzerwanym wykresie ma pochodną w każdym punkcie? **Nie!** Rozważ funkcję $g(x) = \lvert x \rvert$ w punkcie $x_0 = 0$. Jej wykres składa się z dwóch półprostych spotykających się w początku układu współrzędnych w ostrym wierzchołku (przypominającym literę V). Ponieważ $g(0 + h) - g(0) = \lvert h \rvert - 0 = \lvert h \rvert$, obliczmy osobno granice jednostronne ilorazu różnicowego $\frac{\lvert h \rvert}{h}$ w punkcie $x_0 = 0$:

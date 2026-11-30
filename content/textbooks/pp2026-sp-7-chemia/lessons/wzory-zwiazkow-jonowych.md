@@ -105,7 +105,7 @@ Prześledź pięć najważniejszych wariantów układanki ładunków w tabeli po
 | $\text{Na}^+$ i $\text{Cl}^-$ | $1 \cdot (+1) + 1 \cdot (-1) = 0$ | $1$ kation $\text{Na}^+$, $1$ anion $\text{Cl}^-$ | $\text{NaCl}$ |
 | $\text{Mg}^{2+}$ i $\text{Cl}^-$ | $1 \cdot (+2) + 2 \cdot (-1) = 0$ | $1$ kation $\text{Mg}^{2+}$, $2$ aniony $\text{Cl}^-$ | $\text{MgCl}_2$ |
 | $\text{Na}^+$ i $\text{O}^{2-}$ | $2 \cdot (+1) + 1 \cdot (-2) = 0$ | $2$ kationy $\text{Na}^+$, $1$ anion $\text{O}^{2-}$ | $\text{Na}_2\text{O}$ |
-| $\text{Al}^{3+}$ i $\text{O}^{2-}$ | $2 \cdot (+3) + 3 \cdot (-2) = 0$ | $2$ kationy $\text{Al}^{3+}$, $3$ aniony $\text{O}^{2-}$ | $\text{Al}_2\text{O}_3$ |
+| $\text{Al}^{3+}$ i $\text{O}^{2-}$ | $2 \cdot (+3) + 3 \cdot (-2) = +6 - 6 = 0$ | $2$ kationy $\text{Al}^{3+}$, $3$ aniony $\text{O}^{2-}$ | $\text{Al}_2\text{O}_3$ |
 | $\text{Ca}^{2+}$ i $\text{S}^{2-}$ | $1 \cdot (+2) + 1 \cdot (-2) = 0$ | $1$ kation $\text{Ca}^{2+}$, $1$ anion $\text{S}^{2-}$ | $\text{CaS}$ |
 
 Przyjrzyj się uważnie dwóm ostatnim wierszom – kryją najważniejsze wskazówki. Najpierw zobacz krok po kroku, jak dobrać liczby jonów dla $\text{Al}^{3+}$ i $\text{O}^{2-}$:

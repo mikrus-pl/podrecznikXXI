@@ -45,6 +45,54 @@ tabs:
 
 Czworokąt wypukły nazywamy **wpisanym w okrąg**, jeśli wszystkie cztery jego wierzchołki $A, B, C, D$ leżą na jednym okręgu (mówimy wtedy także, że okrąg jest opisany na tym czworokącie, a punkty $A, B, C, D$ są **współokręgowe**).
 
+Przypomnij sobie w obrazie, co dzieje się z kątem wpisanym, gdy jego wierzchołek przechodzi na drugą stronę cięciwy.
+
+```scene
+model: matematyka/kat-wpisany
+title: Dwa kąty wpisane po dwóch stronach tej samej cięciwy
+caption: 'W scenie końce cięciwy nazywają się A i B, a wierzchołek kąta wpisanego – C. W czworokącie wpisanym w okrąg cięciwa AB to przekątna, a punkt C raz jest jednym, raz drugim z pozostałych wierzchołków.'
+height: 460
+params: { tryb: katy }
+controls:
+  - { id: srodkowy, label: Pokaż kąt środkowy, type: toggle, value: true }
+steps:
+  - title: Wierzchołek na górnym łuku
+    text: 'Cięciwa $AB$ dzieli okrąg na dwa łuki. Gdy wierzchołek $C$ leży na górnym, kąt wpisany opiera się na dolnym łuku $AB$ o mierze $140^\circ$ i ma $70^\circ$.'
+    state: { a: 200, b: 340, c: 90, srodkowy: false }
+  - title: Kąt środkowy dwa razy większy
+    text: 'Kąt środkowy oparty na tym samym łuku ma $140^\circ = 2 \cdot 70^\circ$.'
+    focus: kat-srodkowy
+    state: { a: 200, b: 340, c: 90, srodkowy: true }
+  - title: Wierzchołek na dolnym łuku
+    text: 'Przenosimy $C$ na drugą stronę cięciwy. Teraz kąt wpisany opiera się na **górnym** łuku, który ma $360^\circ - 140^\circ = 220^\circ$, więc kąt wpisany ma $110^\circ$.'
+    state: { a: 200, b: 340, c: 270, srodkowy: true }
+  - title: Razem 180°
+    text: 'Oba łuki dają pełny okrąg, więc oba kąty środkowe razem mają $360^\circ$, a kąty wpisane – połowę tego: $70^\circ + 110^\circ = 180^\circ$. To są dwa przeciwległe kąty czworokąta wpisanego w okrąg.'
+    state: { a: 200, b: 340, c: 270, srodkowy: true }
+  - title: Sprawdź na innej cięciwie
+    text: 'Przeciągnij $A$ albo $B$, a potem przenoś $C$ z jednego łuku na drugi. Dwa odczyty kąta wpisanego zawsze dopełniają się do $180^\circ$.'
+    state: { a: 150, b: 20, c: 80, srodkowy: true }
+  - title: Dwa kąty proste
+    text: 'Gdy $AB$ jest średnicą, oba łuki są równe i po obu stronach kąt wpisany ma $90^\circ$ – jak w prostokącie wpisanym w okrąg.'
+    state: { a: 180, b: 0, c: 60, srodkowy: true }
+parts:
+  - id: okrag
+    name: Okrąg
+    text: 'Na nim leżą wszystkie wierzchołki czworokąta wpisanego.'
+  - id: luk
+    name: Łuk AB
+    text: 'Łuk, na którym **nie** leży wierzchołek $C$ – na nim opiera się kąt wpisany.'
+  - id: kat-wpisany
+    name: Kąt wpisany
+    text: 'Połowa kąta środkowego opartego na tym samym łuku.'
+  - id: kat-srodkowy
+    name: Kąt środkowy
+    text: 'Dwa kąty środkowe oparte na dopełniających się łukach dają razem $360^\circ$.'
+  - id: punkty
+    name: Punkty A, B, C
+    text: 'Każdy można przeciągnąć po okręgu.'
+```
+
 Sprawdźmy najpierw konkretny obraz: narysuj okrąg o środku $O$ i zaznacz na nim kolejno punkty $A, B, C, D$. Przekątna $BD$ dzieli cały okrąg na dwa dopełniające się łuki: łuk $BCD$ oraz łuk $BAD$. Kąt wewnętrzny $\alpha = \angle DAB$ jest kątem wpisanym opartym na łuku $BCD$, natomiast przeciwległy kąt $\gamma = \angle BCD$ jest kątem wpisanym opartym na drugim łuku $BAD$. Oba łuki razem tworzą pełny okrąg o mierze $360^\circ$! Przełóżmy tę obserwację na ścisły dowód.
 
 ```derivation
@@ -131,6 +179,48 @@ result: 'Kąty wynoszą $\angle ABC = 120^\circ$ oraz $\angle ADC = 60^\circ$, a
 ## Czworokąt opisany na okręgu: warunek równości sum przeciwległych boków
 
 Przejdźmy do drugiej sytuacji. Czworokąt wypukły $ABCD$ nazywamy **opisanym na okręgu** (lub mówimy, że okrąg jest wpisany w czworokąt), jeśli wszystkie cztery boki czworokąta są styczne do tego samego okręgu.
+
+Przypomnij sobie w obrazie, dlaczego dwa odcinki stycznych poprowadzone z jednego punktu są równe – każdy wierzchołek czworokąta opisanego na okręgu jest właśnie takim punktem.
+
+```scene
+model: matematyka/kat-wpisany
+title: Dwa odcinki stycznych z jednego punktu
+caption: 'Punkt P to jeden wierzchołek czworokąta opisanego na okręgu o promieniu 5, a odcinki PA i PB to kawałki dwóch jego boków – od wierzchołka do punktów styczności.'
+height: 440
+params: { tryb: styczna, p: true }
+controls:
+  - { id: d, label: 'Odległość |OP|', type: slider, min: 6, max: 15, step: 0.5, value: 13 }
+steps:
+  - title: Wierzchołek i dwa boki
+    text: 'Z punktu $P$ wychodzą dwie styczne do okręgu. W czworokącie opisanym na okręgu to dwa sąsiednie boki spotykające się w wierzchołku.'
+    state: { p: true, d: 13 }
+  - title: Dwa przystające trójkąty prostokątne
+    text: 'Promienie poprowadzone do punktów styczności są prostopadłe do stycznych. Trójkąty $OAP$ i $OBP$ mają wspólną przeciwprostokątną $OP$ i równe przyprostokątne (promienie), więc $|PA| = |PB|$ – tutaj $\sqrt{13^2 - 5^2} = 12$.'
+    focus: odcinki-stycznych
+    state: { p: true, d: 13 }
+  - title: Bliżej okręgu
+    text: 'Dla $|OP| = 8$ odcinki są krótsze, ale nadal równe: $\sqrt{64 - 25} = \sqrt{39} \approx 6{,}24$. Przy każdym wierzchołku czworokąta powstaje taka para – w lekcji oznaczamy je $x$, $y$, $z$, $t$.'
+    state: { p: true, d: 8 }
+  - title: Każdy bok to suma dwóch odcinków
+    text: 'Punkt styczności dzieli bok czworokąta na dwa odcinki należące do sąsiednich wierzchołków. Dlatego w obu sumach przeciwległych boków pojawia się każda z czterech długości dokładnie raz.'
+    state: { p: true, d: 10 }
+parts:
+  - id: punkt-p
+    name: Punkt P
+    text: 'Wierzchołek czworokąta opisanego – punkt poza okręgiem.'
+  - id: odcinki-stycznych
+    name: Odcinki stycznych
+    text: 'Od wierzchołka do punktów styczności; zawsze równe.'
+  - id: promien
+    name: Promień do punktu styczności
+    text: 'Prostopadły do boku czworokąta – jest wysokością trójkąta o podstawie na tym boku i wierzchołku w środku okręgu.'
+  - id: kat-prosty
+    name: Kąt prosty
+    text: 'Między promieniem a styczną.'
+  - id: styczna
+    name: Styczna
+    text: 'Prosta zawierająca bok czworokąta opisanego na okręgu.'
+```
 
 Oznaczmy punkty styczności okręgu z bokami $AB$, $BC$, $CD$ i $DA$ odpowiednio literami $K, L, M, N$. Z poziomu podstawowego wiesz, że dwa odcinki stycznych poprowadzone z jednego wierzchołka do okręgu mają **równe długości**. Oznaczmy te cztery pary równych odcinków literami:
 - przy wierzchołku $A$: $\lvert AK \rvert = \lvert AN \rvert = x$,

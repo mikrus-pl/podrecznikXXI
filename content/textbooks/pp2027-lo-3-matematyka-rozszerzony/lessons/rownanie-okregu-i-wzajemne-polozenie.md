@@ -107,6 +107,61 @@ text: |
 
 ## Wzajemne położenie prostej i okręgu oraz wyznaczanie punktów wspólnych
 
+```scene
+model: matematyka/prosta-i-okrag-stycznosc
+title: 'Odległość środka od prostej kontra promień'
+caption: 'Zielony odcinek to d(S, k), fioletowy przerywany – promień r w tę samą stronę. Pod rysunkiem oś porównania d z r. Romb na prostej (albo suwak C) przesuwa prostą równolegle.'
+height: 480
+params: { tryb: okrag, a: 1, b: -2, xmin: -7, xmax: 9, ymin: -8, ymax: 4 }
+controls:
+  - { id: C, label: 'Wyraz wolny C', type: slider, min: -35, max: 35, step: 1, value: -4 }
+  - { id: r, label: 'Promień r', type: slider, min: 1, max: 7, step: 1, value: 5 }
+steps:
+  - title: 'Przykład: sieczna'
+    text: 'Okrąg $(x - 1)^2 + (y + 2)^2 = 25$ i prosta $x - y - 4 = 0$. Odległość $d(S, k) = \frac{\sqrt{2}}{2} \approx 0{,}71$ jest dużo mniejsza od $r = 5$, więc prosta przecina okrąg w dwóch punktach: $(5, 1)$ i $(-2, -6)$.'
+    focus: odleglosc
+    state: { A: 1, B: -1, C: -4, r: 5 }
+  - title: Prosta przez środek
+    text: 'Teraz prosta $3x + 4y + 5 = 0$: przechodzi przez $S = (1, -2)$, bo $3 - 8 + 5 = 0$. Odległość $d = 0$, a punkty wspólne są końcami średnicy.'
+    state: { A: 3, B: 4, C: 5, r: 5 }
+  - title: Odsuwamy prostą
+    text: 'Dla $3x + 4y - 10 = 0$ mamy $d = \frac{\lvert 3 - 8 - 10 \rvert}{5} = 3 < 5$ – nadal sieczna, ale punkty wspólne zbliżyły się do siebie.'
+    state: { A: 3, B: 4, C: -10, r: 5 }
+  - title: Styczna – d = r
+    text: 'Dla $3x + 4y - 20 = 0$ odległość $d = \frac{25}{5} = 5 = r$. Punkt wspólny jest jeden: $T = (4, 2)$ – koniec promienia prostopadłego do prostej.'
+    focus: punkty-wspolne
+    state: { A: 3, B: 4, C: -20, r: 5 }
+  - title: Rozłączna – d > r
+    text: 'Dla $3x + 4y - 30 = 0$ odległość $d = 7 > 5$: zielony odcinek wystaje poza okrąg i prosta go omija.'
+    focus: porownanie
+    state: { A: 3, B: 4, C: -30, r: 5 }
+  - title: Twoja kolej
+    text: 'Przesuwaj prostą rombem albo suwakiem $C$ i zmieniaj promień. Znajdź drugą prostą postaci $3x + 4y + C = 0$ styczną do okręgu o promieniu $5$ – z drugiej strony środka.'
+    state: { A: 3, B: 4, C: 5, r: 5 }
+parts:
+  - id: okrag
+    name: Okrąg o(S, r)
+    text: 'Zbiór punktów odległych od $S$ dokładnie o $r$: $(x - a)^2 + (y - b)^2 = r^2$.'
+  - id: srodek
+    name: Środek S
+    text: 'Od niego mierzymy odległość do prostej.'
+  - id: prosta
+    name: Prosta k
+    text: 'W postaci ogólnej $Ax + By + C = 0$; zmiana $C$ przesuwa ją równolegle.'
+  - id: odleglosc
+    name: Odległość d(S, k)
+    text: 'Odcinek prostopadły do $k$: $d = \frac{\lvert A a + B b + C \rvert}{\sqrt{A^2 + B^2}}$.'
+  - id: promien
+    name: Promień r
+    text: 'Narysowany obok odcinka $d$, w tę samą stronę – widać od razu, który jest dłuższy.'
+  - id: punkty-wspolne
+    name: Punkty wspólne
+    text: 'Dwa dla $d < r$, jeden (punkt styczności) dla $d = r$, żadnego dla $d > r$.'
+  - id: porownanie
+    name: Oś porównania
+    text: 'Trójkąt to $d$, kółko to $r$: lewa strefa – sieczna, kółko – styczna, prawa strefa – rozłączna.'
+```
+
 Prosta $k$ i okrąg $o(S, r)$ na płaszczyźnie mogą mieć zero, jeden albo dwa punkty wspólne. Możesz to rozstrzygnąć na **dwa wzajemnie uzupełniające się sposoby**:
 
 1. **Metoda geometryczna (najszybsza do klasyfikacji i zadań z parametrem):** obliczasz odległość środka okręgu $S$ od prostej $k$, korzystając ze wzoru $d(S, k) = \frac{\lvert A x_S + B y_S + C \rvert}{\sqrt{A^2 + B^2}}$, i porównujesz ją z promieniem $r$.
@@ -170,6 +225,63 @@ tabs:
 ```
 
 ## Wzajemne położenie dwóch okręgów i wyznaczanie ich punktów wspólnych
+
+```scene
+model: matematyka/prosta-i-okrag-stycznosc
+title: 'Dwie monety: d kontra |r₁ − r₂| i r₁ + r₂'
+caption: 'Okrąg o₁ stoi, środek S₂ przeciągasz (albo ustawiasz suwakami). Pod rysunkiem oś odległości środków d z dwoma progami – podświetlona strefa to bieżące położenie.'
+height: 480
+params: { tryb: okregi, a1: 0, b1: 0, r1: 5 }
+controls:
+  - { id: a2, label: 'S₂: pierwsza współrzędna', type: slider, min: -3, max: 12, step: 1, value: 9 }
+  - { id: b2, label: 'S₂: druga współrzędna', type: slider, min: -6, max: 12, step: 1, value: 0 }
+  - { id: r2, label: 'Promień r₂', type: slider, min: 1, max: 7, step: 1, value: 2 }
+  - { id: cieciwa, label: 'Prosta o₁ − o₂', type: toggle, value: false }
+steps:
+  - title: Monety osobno
+    text: 'Duża moneta $r_1 = 5$, mała $r_2 = 2$, środki w odległości $d = 9$. Ponieważ $9 > 5 + 2$, okręgi są **rozłączne zewnętrznie**.'
+    focus: os-d
+    state: { a1: 0, b1: 0, r1: 5, a2: 9, b2: 0, r2: 2, cieciwa: false, xmin: -6, xmax: 12, ymin: -6, ymax: 6 }
+  - title: Dotknięcie z zewnątrz
+    text: 'Dla $d = 7 = r_1 + r_2$ brzegi stykają się w jednym punkcie – okręgi **styczne zewnętrznie**.'
+    focus: punkty-wspolne
+    state: { a1: 0, b1: 0, r1: 5, a2: 7, b2: 0, r2: 2, cieciwa: false, xmin: -6, xmax: 12, ymin: -6, ymax: 6 }
+  - title: Nachodzą na siebie
+    text: 'Dla $d = 5$ mamy $3 < 5 < 7$: okręgi **przecinają się** w dwóch punktach.'
+    state: { a1: 0, b1: 0, r1: 5, a2: 5, b2: 0, r2: 2, cieciwa: false, xmin: -6, xmax: 12, ymin: -6, ymax: 6 }
+  - title: Dotknięcie od środka
+    text: 'Dla $d = 3 = \lvert r_1 - r_2 \rvert$ mała moneta leży w dużej i dotyka jej brzegu – okręgi **styczne wewnętrznie**.'
+    state: { a1: 0, b1: 0, r1: 5, a2: 3, b2: 0, r2: 2, cieciwa: false, xmin: -6, xmax: 12, ymin: -6, ymax: 6 }
+  - title: Całkiem w środku
+    text: 'Dla $d = 1 < 3$ okręgi są **rozłączne wewnętrznie**, a dla $d = 0$ – współśrodkowe. Gdyby jeszcze $r_1 = r_2$, okręgi by się pokryły.'
+    state: { a1: 0, b1: 0, r1: 5, a2: 1, b2: 0, r2: 2, cieciwa: false, xmin: -6, xmax: 12, ymin: -6, ymax: 6 }
+  - title: 'Przykład 2: punkty wspólne'
+    text: 'Okręgi o środkach $(1, 2)$ i $(6, 7)$ i promieniach $5$: $d = 5\sqrt{2} \approx 7{,}07 < 10$. Odjęcie równań daje prostą $x + y - 8 = 0$ – przechodzi przez oba punkty wspólne $(1, 7)$ i $(6, 2)$.'
+    focus: cieciwa
+    state: { a1: 1, b1: 2, r1: 5, a2: 6, b2: 7, r2: 5, cieciwa: true, xmin: -5, xmax: 12, ymin: -4, ymax: 13 }
+  - title: Twoja kolej
+    text: 'Przeciągnij środek $S_2$ i zmieniaj $r_2$. Ustaw okręgi styczne wewnętrznie na dwa różne sposoby.'
+    state: { a1: 0, b1: 0, r1: 5, a2: 9, b2: 0, r2: 2, cieciwa: false, xmin: -6, xmax: 12, ymin: -6, ymax: 6 }
+parts:
+  - id: okrag-1
+    name: Okrąg o₁
+    text: 'Duża moneta: środek $S_1$, promień $r_1$.'
+  - id: okrag-2
+    name: Okrąg o₂
+    text: 'Mała moneta: środek $S_2$ (przeciągnij go), promień $r_2$.'
+  - id: odleglosc
+    name: Odległość środków d
+    text: '$d = \lvert S_1 S_2 \rvert = \sqrt{(a_2 - a_1)^2 + (b_2 - b_1)^2}$.'
+  - id: os-d
+    name: Oś d z progami
+    text: 'Progi $\lvert r_1 - r_2 \rvert$ i $r_1 + r_2$ dzielą oś na strefy położeń; w progach – styczność.'
+  - id: punkty-wspolne
+    name: Punkty wspólne
+    text: 'Liczone z równań: dwa, jeden albo żaden.'
+  - id: cieciwa
+    name: Prosta o₁ − o₂
+    text: 'Po odjęciu równań okręgów znikają $x^2$ i $y^2$ – zostaje prosta przez punkty wspólne.'
+```
 
 Wyobraź sobie dwie monety na stole: większą o promieniu $r_1 = 5\text{ cm}$ i mniejszą o promieniu $r_2 = 2\text{ cm}$. Przesuwaj powoli mniejszą monetę z daleka w stronę środka większej monety, obserwując odległość $d = \lvert S_1 S_2 \rvert$ między ich środkami:
 

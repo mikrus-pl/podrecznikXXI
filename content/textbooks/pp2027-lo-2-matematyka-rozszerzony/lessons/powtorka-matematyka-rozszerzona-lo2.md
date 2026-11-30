@@ -104,6 +104,59 @@ result: 'Szukana wartość wyrażenia $A$ jest dokładnie równa $5$.'
 
 Teraz połączmy twierdzenie Bézouta, dzielenie wielomianu przez dwumian oraz rozwiązywanie nierówności wielomianowej.
 
+```scene
+model: matematyka/fala-wielomianu-krotnosc
+title: 'Przypomnij i sprawdź: wężyk dla W(x) ≥ 0'
+caption: 'Wielomian z przykładu przekrojowego 2: $W(x) = (x - 1)(x + 2)(x - 3)$ – te same czynniki co w $(x + 2)(x - 1)(x - 3)$, tylko w innej kolejności. Wężyk ma te same miejsca zerowe i znaki co $W$, ale wysokości łuków nie są w skali. W kroku „Sprawdź” odpowiedz, zanim przejdziesz dalej.'
+height: 460
+params: { tryb: znaki, przyklad: zysk, nierownosc: brak, znak: '+', k1: 1, k2: 1, k3: 1 }
+controls:
+  - { id: k1, label: 'Krotność czynnika (x − 1)', type: slider, min: 1, max: 4, step: 1, value: 1 }
+  - id: nierownosc
+    label: Nierówność
+    type: choice
+    value: brak
+    options: [{ value: brak, label: 'brak' }, { value: '≥', label: '≥ 0' }, { value: '>', label: '> 0' }, { value: '≤', label: '≤ 0' }, { value: '<', label: '< 0' }]
+steps:
+  - title: 'Przypomnij: start z prawej nad osią'
+    text: 'Współczynnik przy $x^3$ to $+1$, więc dla dużych $x$ wielomian jest dodatni i wężyk startuje z prawej **nad** osią. Pierwiastki $-2$, $1$, $3$ są jednokrotne – przy każdym wężyk przebija oś. Naciśnij „Rysuj wężyk”.'
+    focus: wykres
+    state: { nierownosc: brak, k1: 1 }
+  - title: 'Odczytaj W(x) ≥ 0'
+    text: 'Nad osią leżą $(-2;\; 1)$ i $(3;\; +\infty)$. Nierówność nieostra dołącza pierwiastki (pełne kółka): $x \in [-2;\; 1] \cup [3;\; +\infty)$ – tak jak w kroku 5 przykładu.'
+    focus: rozwiazanie
+    state: { nierownosc: '≥', k1: 1 }
+  - title: 'Sprawdź: czynnik (x − 1) podwójny'
+    text: 'Jaki byłby zbiór rozwiązań nierówności $(x + 2)(x - 1)^2(x - 3) \ge 0$? Pomyśl, co dzieje się z wężykiem przy $x = 1$, zanim przejdziesz dalej.'
+    state: { nierownosc: brak, k1: 1 }
+  - title: Odpowiedź
+    text: 'Kwadrat nie zmienia znaku, więc przy $x = 1$ wężyk dotyka osi i się od niej odbija. Nad osią zostają $(-\infty;\; -2)$ i $(3;\; +\infty)$, a punkt $1$ dochodzi jako izolowany: $x \in (-\infty;\; -2] \cup \{1\} \cup [3;\; +\infty)$.'
+    focus: rozwiazanie
+    state: { nierownosc: '≥', k1: 2 }
+  - title: Twoja kolej
+    text: 'Zmieniaj krotność czynnika $(x - 1)$ i znak nierówności. Krotność nieparzysta – przebicie, parzysta – odbicie. Przy nierówności ostrej pierwiastki odpadają.'
+    state: { nierownosc: '>', k1: 3 }
+parts:
+  - id: wzor
+    name: Postać iloczynowa
+    text: 'Wielomian rozłożony na czynniki liniowe z krotnościami.'
+  - id: wykres
+    name: Wężyk
+    text: 'Schematyczny wykres: te same miejsca zerowe, znaki i krotności co $W$, wysokości łuków nie w skali.'
+  - id: pierwiastki
+    name: Pierwiastki
+    text: 'Pod każdym pierwiastkiem jego krotność. Pełne kółko – punkt należy do rozwiązania.'
+  - id: znaki
+    name: Znaki przedziałów
+    text: 'Znak wielomianu między kolejnymi pierwiastkami.'
+  - id: rozwiazanie
+    name: Zbiór rozwiązań
+    text: 'Grube odcinki na osi i zapis zbioru.'
+  - id: rysuj
+    name: Rysuj wężyk
+    text: 'Rysuje wężyk od prawej strony; w trakcie można go zatrzymać.'
+```
+
 ```derivation
 title: 'Przykład przekrojowy 2: Twierdzenie Bézouta, dzielenie i nierówność wielomianowa'
 intro: 'Wielomian $W(x) = x^3 - 2x^2 - 5x + m$ jest podzielny przez dwumian $(x - 1)$. Wyznacz wartość parametru $m$, rozłóż wielomian $W(x)$ na czynniki liniowe i rozwiąż nierówność $W(x) \ge 0$.'
@@ -135,6 +188,54 @@ result: 'Parametr wynosi $m = 6$, wielomian ma rozkład $W(x) = (x + 2)(x - 1)(x
 ```
 
 ## Blok 2: Wzory Viète'a, parametr i dwie wartości bezwzględne
+
+```scene
+model: matematyka/parabola-z-parametrem-viete
+title: 'Przypomnij i sprawdź: parametr, delta i Viète'
+caption: 'Rodzina parabol z przykładu przekrojowego 3. Przesuwaj $m$ suwakiem albo po osi $m$ pod wykresem. W krokach „Sprawdź” odpowiedz, zanim przejdziesz dalej.'
+height: 480
+params: { rownanie: 'x2-(m+2)x+m+5', viete: true, pasek: liczba, od: -8, do: 8, xmax: 9, ymax: 12, odpowiedz: true }
+controls:
+  - { id: m, label: Parametr m, type: slider, min: -8, max: 8, step: 0.5, value: -5 }
+steps:
+  - title: 'Przypomnij: m = −5'
+    text: 'Dla $m = -5$ równanie to $x^2 + 3x = 0$, pierwiastki $0$ i $-3$. Suma $-3 = -\frac{b}{a}$, iloczyn $0 = \frac{c}{a}$ – zero leży na brzegu pasa między pierwiastkami.'
+    focus: viete
+    state: { m: -5, pasek: liczba, odpowiedz: true }
+  - title: 'Sprawdź: dla jakich m są dwa różne pierwiastki?'
+    text: 'Oś $m$ pod wykresem jest teraz pusta. Przesuwaj $m$ i obserwuj parabolę: gdzie przecina oś $x$ dwa razy? Odpowiedz, zanim przejdziesz dalej.'
+    state: { m: 0, pasek: liczba, odpowiedz: false }
+  - title: Odpowiedź
+    text: '$\Delta = m^2 - 16 > 0$, czyli $m \in (-\infty; -4) \cup (4; +\infty)$ – zielone kawałki osi $m$. W $m = -4$ i $m = 4$ parabola tylko dotyka osi.'
+    focus: os-parametru
+    state: { m: 6, pasek: liczba, odpowiedz: true }
+  - title: 'Sprawdź: czy m = 3 przechodzi?'
+    text: 'Z warunku $x_1^2 + x_2^2 = 9$ wyszli kandydaci $m = -5$ i $m = 3$. Ustaw $m = 3$ i zdecyduj, czy wolno go przyjąć.'
+    state: { m: 0, pasek: liczba, odpowiedz: false }
+  - title: Odpowiedź
+    text: 'Dla $m = 3$: $x^2 - 5x + 8 = 0$, $\Delta = -7 < 0$. Parabola wisi nad osią – pierwiastków nie ma, więc wzory Viète''a nic tu nie mówią. Zostaje tylko $m = -5$.'
+    focus: werdykt
+    state: { m: 3, pasek: liczba, odpowiedz: true }
+parts:
+  - id: wykres
+    name: Parabola dla wybranego m
+    text: 'Wykres $y = x^2 - (m + 2)x + m + 5$.'
+  - id: pierwiastki
+    name: Pierwiastki
+    text: 'Miejsca zerowe – rozwiązania równania.'
+  - id: delta
+    name: Wyróżnik
+    text: 'Najpierw delta – dopiero potem wzory Viète''a.'
+  - id: viete
+    name: Suma i iloczyn
+    text: '$-\frac{b}{a}$ i $\frac{c}{a}$; przekreślone, gdy $\Delta < 0$.'
+  - id: werdykt
+    name: Wniosek
+    text: 'Liczba i znaki pierwiastków.'
+  - id: os-parametru
+    name: Oś parametru m
+    text: 'Kolor punktu osi to liczba rozwiązań dla danego $m$.'
+```
 
 W zadaniach z parametrem i wzorami Viète'a istnieje jedna żelazna zasada: **wzory Viète'a na sumę i iloczyn pierwiastków można zapisać zawsze z samych współczynników, ale mają sens w liczbach rzeczywistych dopiero wtedy, gdy wyróżnik $\Delta$ gwarantuje istnienie pierwiastków!** Zobacz, jak ten warunek odfiltrowuje fałszywego kandydata na parametr $m$.
 
@@ -187,7 +288,90 @@ text: |
   4. Na samym końcu utwórz **sumę zbiorów** ze wszystkich trzech przedziałów.
 ```
 
+```scene
+model: matematyka/dwa-moduly-lamana
+title: 'Przypomnij i sprawdź: łamana i prosta'
+caption: 'Łamana $y = |x + 1| + |x - 3|$ z lekcji o dwóch modułach i prosta $y = c$ – przeciągaj ją za kółko albo suwakiem. W krokach „Sprawdź” zbiór rozwiązań jest zakryty.'
+height: 480
+params: { typ: suma, a: -1, b: 3, rel: '=', strefy: true, punkt: false, od: -5, do: 7, ymin: -1, ymax: 12, odpowiedz: true }
+controls:
+  - { id: c, label: Prawa strona c, type: slider, min: 0, max: 10, step: 1, value: 6 }
+steps:
+  - title: 'Przypomnij: trzy strefy'
+    text: 'Miejsca zerowe $-1$ i $3$ dzielą oś na trzy strefy. W każdej łamana jest funkcją liniową: $-2x + 2$, $4$, $2x - 2$. Prosta $y = 6$ daje dwa rozwiązania: $-2$ i $4$.'
+    focus: wzory
+    state: { c: 6, odpowiedz: true }
+  - title: 'Sprawdź: c = 4 i c = 3'
+    text: 'Ile rozwiązań ma $|x + 1| + |x - 3| = 4$, a ile $|x + 1| + |x - 3| = 3$? Przesuń prostą i odpowiedz, zanim przejdziesz dalej.'
+    state: { c: 6, odpowiedz: false }
+  - title: Odpowiedź
+    text: 'Dla $c = 4$ prosta leży na płaskim dnie: każde $x \in [-1; 3]$ – nieskończenie wiele rozwiązań. Dla $c = 3$ prosta przechodzi pod dnem – brak rozwiązań.'
+    focus: dno
+    state: { c: 4, odpowiedz: true }
+parts:
+  - id: wykres
+    name: Łamana
+    text: 'Lewa strona: suma odległości od $-1$ i od $3$.'
+  - id: prosta
+    name: Prosta y = c
+    text: 'Prawa strona równania.'
+  - id: strefy
+    name: Strefy i znaki
+    text: 'Przedziały między miejscami zerowymi i znaki wyrażeń spod modułów.'
+  - id: wzory
+    name: Wzory w strefach
+    text: 'Po zdjęciu modułów – funkcja liniowa w każdej strefie.'
+  - id: dno
+    name: Płaskie dno
+    text: 'Między $-1$ a $3$ suma odległości wynosi stale $4$.'
+  - id: rozwiazanie
+    name: Rozwiązania
+    text: 'Punkty wspólne i zapis zbioru.'
+```
+
 ## Blok 3: Planimetria syntetyczna – Tales, środkowe i dwusieczna
+
+```scene
+model: matematyka/srodkowe-i-dwusieczna-trojkata
+title: 'Przypomnij i sprawdź: dwusieczna dzieli bok'
+caption: 'Trójkąt z przykładu przekrojowego 4: $AC = 6$ cm, $BC = 9$ cm, $AB = 10$ cm. W kroku „Sprawdź” policz, zanim przejdziesz dalej.'
+height: 440
+params: { tryb: dwusieczna, ac: 6, bc: 9, ab: 10, jedn: cm, srodek: false, dowod: 0, wynik: true }
+controls:
+  - { id: srodek, label: 'Pokaż środek M boku AB', type: toggle, value: false }
+steps:
+  - title: 'Przypomnij: zasada sąsiedztwa'
+    text: 'Dwusieczna kąta $C$ dzieli bok $AB$ w stosunku boków przy $C$: odcinek przy $A$ do odcinka przy $B$ jak $AC$ do $BC$.'
+    focus: dwusieczna
+    state: { srodek: false, wynik: false }
+  - title: 'Sprawdź: ile wynosi AD?'
+    text: '$AB = 10$ cm, $AC : BC = 6 : 9$. Policz $AD$ i $BD$, zanim przejdziesz dalej.'
+    focus: odcinki
+    state: { srodek: false, wynik: false }
+  - title: Odpowiedź
+    text: '$\frac{AD}{10 - AD} = \frac{2}{3}$, więc $AD = 4$ cm i $BD = 6$ cm. Dłuższy kawałek przylega do dłuższego boku $BC$.'
+    focus: odcinki
+    state: { srodek: true, wynik: true }
+parts:
+  - id: trojkat
+    name: Boki AC i BC
+    text: 'Boki przy dzielonym kącie.'
+  - id: dwusieczna
+    name: Dwusieczna CD
+    text: 'Dzieli kąt $C$ na pół.'
+  - id: katy
+    name: Równe kąty
+    text: 'Dwie połówki kąta $ACB$.'
+  - id: odcinki
+    name: AD i BD
+    text: 'Kawałki boku $AB$ w stosunku $AC : BC$.'
+  - id: srodek
+    name: Środek M
+    text: 'Środek boku $AB$ – dla porównania z $D$.'
+  - id: obliczenia
+    name: Proporcja
+    text: 'Stosunek i długości z rysunku.'
+```
 
 Na koniec przeglądu połączmy dwa główne narzędzia planimetrii klasy drugiej w jednym spójnym zadaniu: najpierw użyjemy twierdzenia o dwusiecznej, a następnie poprowadzimy prostą równoległą i uruchomimy twierdzenie Talesa.
 
@@ -302,6 +486,54 @@ answer: |
   - **1 pkt** – poprawne wyznaczenie miejsc zerowych ($-2$ i $3$) oraz poprawne zdjęcie wartości bezwzględnych we wszystkich trzech przedziałach;
   - **1 pkt** – bezbłędne rozwiązanie nierówności w każdym przedziale z wyznaczeniem części wspólnych: $[-3, -2)$, $[-2, 3)$ oraz $[3, 4]$;
   - **1 pkt** – zapisanie końcowej sumy zbiorów jako przedziału $[-3, 4]$.
+```
+
+Zanim zaczniesz zadanie 2, sprawdź na zegarze reszt, na której godzinie lądują sześciany liczb postaci $3k + 1$.
+
+```scene
+model: matematyka/reszty-zegar-modularny
+title: 'Przypomnij i sprawdź: sześciany liczb 3k + 1 na zegarze 9'
+caption: 'Zegar o $9$ godzinach – możliwe reszty z dzielenia przez $9$. Każdy skok to mnożenie przez $n$, więc kolejne godziny to reszty z $n$, $n^2$ i $n^3$. Liczbę $n$ postaci $3k + 1$ wybierasz przyciskami, wykładnik – suwakiem.'
+height: 460
+params: { tryb: potegi, d: 9, g: 4, n: 1 }
+controls:
+  - id: g
+    label: 'Liczba n = 3k + 1'
+    type: choice
+    value: 4
+    options: [{ value: 4, label: '4' }, { value: 7, label: '7' }, { value: 10, label: '10' }]
+  - { id: n, label: 'Wykładnik', type: slider, min: 1, max: 3, step: 1, value: 1 }
+steps:
+  - title: 'Przypomnij: n = 3k + 1'
+    text: 'Liczby $1, 4, 7, 10, \dots$ dają przy dzieleniu przez $3$ resztę $1$. Weźmy $n = 4$ – na zegarze o $9$ godzinach stoi na godzinie $4$.'
+    focus: zegar
+    state: { g: 4, n: 1 }
+  - title: Kwadrat
+    text: '$4^2 = 16 = 9 \cdot 1 + 7$: skok „razy $4$” z godziny $4$ prowadzi na godzinę $7$.'
+    state: { g: 4, n: 2 }
+  - title: 'Sprawdź: gdzie stanie 4³?'
+    text: 'Następny skok to $7 \cdot 4 = 28$. Na której godzinie stanie $4^3$ i co to mówi o liczbie $4^3 - 1$? Policz, zanim przejdziesz dalej.'
+    state: { g: 4, n: 2 }
+  - title: 'Odpowiedź: godzina 1'
+    text: '$28 = 9 \cdot 3 + 1$, więc $4^3$ staje na godzinie $1$. Liczba $4^3 - 1$ stoi o godzinę wcześniej, na godzinie $0$: $63 = 9 \cdot 7$.'
+    focus: wzor
+    state: { g: 4, n: 3 }
+  - title: 'Sprawdź: n = 7'
+    text: '$7^2 = 49$ stoi na godzinie $4$. Gdzie stanie $7^3$?'
+    state: { g: 7, n: 2 }
+  - title: 'Odpowiedź: znowu godzina 1'
+    text: '$4 \cdot 7 = 28$ – znowu godzina $1$, więc $7^3 - 1 = 342 = 9 \cdot 38$. Przykłady to jeszcze nie dowód: dla każdego $k$ rozstrzyga rachunek z $(3k + 1)^3$ w zadaniu 2.'
+    state: { g: 7, n: 3 }
+parts:
+  - id: zegar
+    name: Zegar modulo 9
+    text: 'Godziny $0, 1, \dots, 8$ – reszty z dzielenia przez $9$.'
+  - id: cykl
+    name: Skoki „razy n”
+    text: 'Strzałki między resztami kolejnych potęg.'
+  - id: wzor
+    name: Rachunek
+    text: 'Każda kolejna reszta to poprzednia reszta razy $n$, sprowadzona na tarczę.'
 ```
 
 ```reveal

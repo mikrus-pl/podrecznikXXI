@@ -192,6 +192,74 @@ tabs:
     text: 'Dla wielomianów trzeciego i czwartego stopnia zamiast paraboli szkicujemy uproszczony wykres znaków (tzw. metodę wężyka). O tym, czy linia przechodzi na drugą stronę osi $OX$, czy się od niej odbija, decyduje krotność pierwiastka.'
 ```
 
+```scene
+model: matematyka/fala-wielomianu-krotnosc
+title: Wężyk znaków i krotność pierwiastka
+caption: 'Wężyk ma te same miejsca zerowe i znaki co wielomian – tylko wysokości łuków nie są w skali. Przycisk „Rysuj wężyk” rysuje go od prawej strony. Suwakami zmienisz krotności kolejnych czynników.'
+height: 460
+params: { tryb: znaki, przyklad: zysk, nierownosc: brak, znak: '+', k1: 1, k2: 1, k3: 1 }
+controls:
+  - { id: k1, label: 'Krotność 1. czynnika', type: slider, min: 1, max: 4, step: 1, value: 1 }
+  - { id: k2, label: 'Krotność 2. czynnika', type: slider, min: 1, max: 4, step: 1, value: 1 }
+  - { id: k3, label: 'Krotność 3. czynnika', type: slider, min: 1, max: 4, step: 1, value: 1 }
+  - id: znak
+    label: Współczynnik wiodący
+    type: choice
+    value: '+'
+    options: [{ value: '+', label: 'dodatni' }, { value: '−', label: 'ujemny' }]
+  - id: nierownosc
+    label: Nierówność
+    type: choice
+    value: brak
+    options: [{ value: brak, label: 'brak' }, { value: '>', label: '> 0' }, { value: '≥', label: '≥ 0' }, { value: '<', label: '< 0' }, { value: '≤', label: '≤ 0' }]
+steps:
+  - title: Trzy pierwiastki jednokrotne
+    text: '$W(x) = (x - 1)(x + 2)(x - 3)$. Dla bardzo dużych $x$ wszystkie nawiasy są dodatnie, więc wężyk startuje z prawej **nad** osią i przy każdym pierwiastku przebija oś.'
+    focus: wykres
+    state: { przyklad: zysk, nierownosc: brak, znak: '+', k1: 1, k2: 1, k3: 1 }
+  - title: Gdzie W(x) > 0
+    text: 'Tam, gdzie wężyk jest nad osią: $W(x) > 0$ dla $x \in (-2;\; 1) \cup (3;\; +\infty)$.'
+    focus: rozwiazanie
+    state: { przyklad: zysk, nierownosc: '>', znak: '+', k1: 1, k2: 1, k3: 1 }
+  - title: Pierwiastek podwójny
+    text: 'W $x(x - 1)^2(x + 2)$ czynnik $(x - 1)$ występuje dwa razy. Kwadrat nie zmienia znaku, więc przy $x = 1$ wężyk dotyka osi i **odbija się**. Naciśnij „Rysuj wężyk”.'
+    focus: pierwiastki
+    state: { przyklad: krotnosc, nierownosc: brak, znak: '+', k1: 1, k2: 2, k3: 1 }
+  - title: 'x(x − 1)²(x + 2) ≤ 0'
+    text: 'Pod osią tylko $(-2;\; 0)$, a na osi trzy punkty zerowe. Nierówność nieostra zabiera je wszystkie: $[-2;\; 0] \cup \{1\}$.'
+    focus: rozwiazanie
+    state: { przyklad: krotnosc, nierownosc: '≤', znak: '+', k1: 1, k2: 2, k3: 1 }
+  - title: Nierówność ostra gubi punkt
+    text: 'Dla $< 0$ punkty zerowe odpadają – razem z izolowanym punktem $1$. Zostaje $(-2;\; 0)$.'
+    focus: rozwiazanie
+    state: { przyklad: krotnosc, nierownosc: '<', znak: '+', k1: 1, k2: 2, k3: 1 }
+  - title: Twoja kolej
+    text: 'Zmieniaj krotności i znak współczynnika wiodącego. Krotność nieparzysta – przebicie, parzysta – odbicie. Ujemny współczynnik – start z prawej pod osią.'
+    state: { przyklad: krotnosc, nierownosc: brak, znak: '−', k1: 3, k2: 2, k3: 1 }
+parts:
+  - id: wzor
+    name: Postać iloczynowa
+    text: 'Wielomian rozłożony na czynniki liniowe z krotnościami.'
+  - id: wykres
+    name: Wężyk
+    text: 'Schematyczny wykres: te same miejsca zerowe, znaki i krotności, wysokości łuków nie w skali.'
+  - id: pierwiastki
+    name: Pierwiastki i krotności
+    text: 'Pod każdym pierwiastkiem jego krotność $k$. Pełne kółko – punkt należy do rozwiązania.'
+  - id: znaki
+    name: Znaki przedziałów
+    text: 'Znak wielomianu między kolejnymi pierwiastkami.'
+  - id: rozwiazanie
+    name: Zbiór rozwiązań
+    text: 'Grube odcinki na osi i zapis zbioru.'
+  - id: rysuj
+    name: Rysuj wężyk
+    text: 'Rysuje wężyk od prawej strony; w trakcie można go zatrzymać.'
+  - id: os
+    name: Oś liczbowa
+    text: 'Oś $x$ – na niej czytamy rozwiązanie.'
+```
+
 ### Dlaczego przy parzystej krotności znak się NIE zmienia?
 
 Porównaj dwa czynniki w pobliżu ich miejsca zerowego $x = 2$: czynnik $(x - 2)^1$ (krotność nieparzysta, równa $1$) oraz czynnik $(x - 2)^2$ (krotność parzysta, równa $2$). Podstawmy dwie liczby leżące po przeciwnych stronach dwójki – najpierw $x = 2{,}1$, a potem $x = 1{,}9$:
@@ -261,6 +329,57 @@ $$
 $$
 
 Liczba $-2$ spełnia nierówność wyjściową, a zniknęła z odpowiedzi! Dlaczego? Ponieważ dla $x = -2$ mianownik $x + 1$ jest **ujemny** (wynosi $-1$), a mnożenie nierówności przez liczbę ujemną odwraca znak nierówności z $>$ na $<$. Skoro przed rozwiązaniem nierówności nie znamy znaku mianownika $x + 1$, mnożenie przez mianownik prowadzi do błędnego wyniku.
+
+```scene
+model: matematyka/fala-wielomianu-krotnosc
+title: Wężyk ilorazu
+caption: 'Iloraz zmienia znak w zerach licznika i w zerach mianownika – tak samo jak iloczyn $P(x) \cdot Q(x)$. Zera mianownika (przerywane linie) zawsze mają puste kółko.'
+height: 460
+params: { tryb: znaki, przyklad: mianownik, nierownosc: '>', znak: '+' }
+controls:
+  - id: przyklad
+    label: Nierówność
+    type: choice
+    value: mianownik
+    options: [{ value: mianownik, label: '(x − 3)/(x + 1)' }, { value: wymierna, label: '(x − 2)(x + 2)/(x + 1)' }]
+  - id: nierownosc
+    label: Znak
+    type: choice
+    value: '>'
+    options: [{ value: '>', label: '> 0' }, { value: '≥', label: '≥ 0' }, { value: '<', label: '< 0' }, { value: '≤', label: '≤ 0' }]
+steps:
+  - title: Znak zmienia się także w −1
+    text: 'Dla $\frac{x - 3}{x + 1}$ wężyk przechodzi na drugą stronę osi w $3$ (zero licznika) i w $-1$ (zero mianownika).'
+    focus: wykres
+    state: { przyklad: mianownik, nierownosc: brak }
+  - title: Zgubiona liczba −2 wraca
+    text: 'Rozwiązanie $\frac{x - 3}{x + 1} > 0$ to $(-\infty;\; -1) \cup (3;\; +\infty)$ – razem z liczbą $-2$, którą gubi mnożenie przez mianownik.'
+    focus: rozwiazanie
+    state: { przyklad: mianownik, nierownosc: '>' }
+  - title: Licznik domyka, mianownik nigdy
+    text: 'W $\frac{(x - 2)(x + 2)}{x + 1} \ge 0$ zera licznika $-2$ i $2$ należą do rozwiązania, a $-1$ – nie, bo tam ułamek nie istnieje: $[-2;\; -1) \cup [2;\; +\infty)$.'
+    focus: pierwiastki
+    state: { przyklad: wymierna, nierownosc: '≥' }
+  - title: Twoja kolej
+    text: 'Zmień znak nierówności i sprawdź, które kółka się wypełniają. Przy $-1$ kółko zostaje puste zawsze.'
+    state: { przyklad: wymierna, nierownosc: '<' }
+parts:
+  - id: wzor
+    name: Nierówność wymierna
+    text: 'Licznik i mianownik w postaci iloczynowej.'
+  - id: wykres
+    name: Wężyk ilorazu
+    text: 'Schematyczny wykres: znaki i miejsca zerowe jak w ilorazie.'
+  - id: asymptota
+    name: Zero mianownika
+    text: 'Tu iloraz nie istnieje – przerywana linia i puste kółko.'
+  - id: pierwiastki
+    name: Punkty krytyczne
+    text: 'Zera licznika i mianownika z krotnościami.'
+  - id: rozwiazanie
+    name: Zbiór rozwiązań
+    text: 'Odcinki na osi i zapis zbioru.'
+```
 
 ### Bezpieczna zamiana: mnożenie przez kwadrat mianownika
 

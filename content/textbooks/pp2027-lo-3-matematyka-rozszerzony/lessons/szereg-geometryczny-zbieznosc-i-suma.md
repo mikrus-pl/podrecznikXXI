@@ -15,6 +15,50 @@ keywords: [szereg geometryczny, znak sumy sigma, zbieżność szeregu, suma szer
 
 Wyobraź sobie prostą bieżnię o długości dokładnie $1\text{ m}$ oraz biegacza, który w pierwszym kroku pokonuje połowę trasy ($\frac{1}{2}\text{ m}$). W drugim kroku biegacz pokonuje połowę **pozostałego** odcinka, czyli $\frac{1}{4}\text{ m}$. W trzecim kroku pokonuje połowę tego, co jeszcze zostało, czyli $\frac{1}{8}\text{ m}$, w czwartym kroku $\frac{1}{16}\text{ m}$ i tak bez końca. Czy biegacz przekroczy kiedyś linię mety na pierwszym metrze?
 
+Zanim zaczniesz liczyć, zobacz kroki biegacza jako kawałki kwadratu o polu $1$.
+
+```scene
+model: matematyka/szereg-geometryczny-kwadrat
+title: 'Połowa, połowa reszty, połowa reszty…'
+caption: 'Kwadrat o polu 1: każdy nowy kawałek to połowa tego, co jeszcze zostało (przerywana ramka). Pod spodem bieżnia 1 m z sumą Sₙ. Przycisk w scenie dokłada kawałek.'
+height: 450
+params: { tryb: kwadrat }
+controls:
+  - { id: n, label: 'Liczba kawałków n', type: slider, min: 1, max: 12, step: 1, value: 1 }
+steps:
+  - title: Pierwszy krok – połowa
+    text: 'Pierwszy krok biegacza to połowa trasy, a w kwadracie – połowa pola: $S_1 = \frac{1}{2}$. Do mety brakuje drugiej połowy.'
+    focus: kawalki
+    state: { n: 1 }
+  - title: Połowa reszty
+    text: 'Drugi kawałek to połowa **reszty**, czyli $\frac{1}{4}$. Razem $\frac{3}{4}$, a brakuje $\frac{1}{4}$ – tyle samo, ile ma ostatni kawałek.'
+    focus: reszta
+    state: { n: 2 }
+  - title: Reszta zawsze równa ostatniemu kawałkowi
+    text: 'Po czterech krokach zamalowane jest $\frac{15}{16}$. Każdy krok dzieli resztę na dwie równe części: jedną zamalowujemy, druga zostaje. Dlatego $S_n = 1 - \frac{1}{2^n}$.'
+    state: { n: 4 }
+  - title: Coraz bliżej mety
+    text: 'Po ośmiu krokach brakuje $\frac{1}{256}$. Kawałki nigdy nie wyjdą poza kwadrat, więc suma nigdy nie przekroczy $1$, a brakujące $\frac{1}{2^n}$ dąży do zera.'
+    focus: bieznia
+    state: { n: 8 }
+  - title: Twoja kolej
+    text: 'Klikaj „Dodaj połowę reszty”. Ile kroków trzeba, żeby do mety brakowało mniej niż $\frac{1}{1000}$ trasy?'
+    state: { n: 3 }
+parts:
+  - id: kawalki
+    name: Kawałki 1/2, 1/4, 1/8, …
+    text: 'Kawałek numer $k$ ma pole $\frac{1}{2^k}$ – połowę poprzedniego.'
+  - id: reszta
+    name: Reszta
+    text: 'Niezamalowana część po $n$ krokach ma pole $\frac{1}{2^n}$ – dokładnie tyle co ostatni kawałek.'
+  - id: bieznia
+    name: Bieżnia 0–1
+    text: 'Ta sama suma na odcinku: biegacz po $n$ krokach stoi w punkcie $S_n = 1 - \frac{1}{2^n}$.'
+  - id: przycisk
+    name: Dodaj połowę reszty
+    text: 'Dokłada kolejny kawałek; po dwunastym zaczyna od nowa.'
+```
+
 Zsumuj kolejno przebyte odcinki po jednym, dwóch, trzech i czterech krokach:
 
 - po $1$ kroku łączna droga wynosi $S_1 = \frac{1}{2}\text{ m}$, więc do mety brakuje dokładnie $\frac{1}{2}\text{ m}$;
@@ -103,6 +147,51 @@ text: |
 ```
 
 ## Kiedy szereg geometryczny jest zbieżny? Wyprowadzenie wzoru na sumę
+
+```scene
+model: matematyka/szereg-geometryczny-kwadrat
+title: 'Sumy częściowe dla różnych ilorazów q'
+caption: 'Fioletowe punkty to sumy S₁, S₂, S₃, …, niebieskie strzałki – kolejne składniki. Przerywana linia to suma S = a₁/(1 − q), gdy |q| < 1. Pod spodem oś ilorazu q z przedziałem zbieżności (−1; 1). Strzałka przy brzegu – suma poza rysunkiem.'
+height: 470
+params: { tryb: szereg, a1: 1, ile: 12, ymin: -0.6, ymax: 2.6 }
+controls:
+  - { id: q, label: 'Iloraz q', type: slider, min: -1.2, max: 1.2, step: 0.05, value: 0.5 }
+steps:
+  - title: 'q = 1/2: sumy rosną do 2'
+    text: 'Składniki $1, \frac{1}{2}, \frac{1}{4}, \dots$ są coraz krótsze, a sumy zbliżają się do linii $S = \frac{1}{1 - \frac{1}{2}} = 2$ – jak biegacz do mety.'
+    focus: sumy
+    state: { q: 0.5 }
+  - title: 'q = −1/3: skoki w górę i w dół'
+    text: 'Składniki zmieniają znak, więc strzałki skaczą raz w górę, raz w dół. Każda jest jednak trzy razy krótsza od poprzedniej i sumy zbliżają się z obu stron do $\frac{3}{4}$.'
+    focus: skladniki
+    state: { q: -0.3333333333 }
+  - title: 'q = 1: suma rośnie bez końca'
+    text: 'Same jedynki: $S_n = n$. Strzałki się nie skracają, więc sumy uciekają w górę – szereg jest rozbieżny.'
+    state: { q: 1 }
+  - title: 'q = −1: wahadło'
+    text: 'Sumy skaczą $1, 0, 1, 0, \dots$ – nie zbliżają się do żadnej liczby. Szereg jest rozbieżny, choć sumy nie rosną.'
+    state: { q: -1 }
+  - title: 'q = 2: wzór kłamie'
+    text: 'Strzałki rosną, sumy wychodzą poza rysunek. Wzór $\frac{a_1}{1 - q}$ dałby tu $-1$ – sumę samych liczb dodatnich równą $-1$. Dla $\lvert q \rvert \ge 1$ wzoru nie wolno użyć.'
+    focus: przedzial
+    state: { q: 2 }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak $q$ i obserwuj trójkąt na osi ilorazu. Przy jakich $q$ sumy dochodzą do linii $S$ najszybciej, a przy jakich najwolniej?'
+    state: { q: 0.75 }
+parts:
+  - id: sumy
+    name: Sumy częściowe Sₙ
+    text: 'Punkt nad numerem $n$ to suma pierwszych $n$ składników.'
+  - id: skladniki
+    name: Składniki a₁qⁿ⁻¹
+    text: 'Strzałka od $S_{n-1}$ do $S_n$ ma długość $\lvert a_1 q^{n-1} \rvert$ – przy $\lvert q \rvert < 1$ coraz krótsza.'
+  - id: granica
+    name: 'Suma S = a₁/(1 − q)'
+    text: 'Granica sum częściowych – rysowana tylko wtedy, gdy istnieje ($\lvert q \rvert < 1$).'
+  - id: przedzial
+    name: Oś ilorazu q
+    text: 'Szereg o $a_1 \neq 0$ jest zbieżny dokładnie dla $q \in (-1;\; 1)$ – zaznaczony przedział; końce nie należą.'
+```
 
 Sprawdźmy najpierw na konkretnych liczbach, jak zachowuje się ciąg sum częściowych $(S_n)$ szeregu o pierwszym wyrazie $a_1 = 1$ dla różnych wartości ilorazu $q$:
 

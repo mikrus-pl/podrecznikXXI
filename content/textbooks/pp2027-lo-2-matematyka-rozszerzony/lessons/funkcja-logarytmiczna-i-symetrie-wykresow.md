@@ -54,6 +54,64 @@ Zamiast uczyć się własności funkcji logarytmicznej na pamięć, zbudujmy tab
 | $f(x) = \log_2 x$ | $-3$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ |
 | $g(x) = \log_{\frac{1}{2}} x$ | $3$ | $2$ | $1$ | $0$ | $-1$ | $-2$ | $-3$ |
 
+```scene
+model: matematyka/wykres-funkcji
+title: Wykres funkcji logarytmicznej
+caption: 'Biały wykres to $f(x) = \log_a x$. Zmieniaj podstawę $a$ suwakiem i patrz, co zostaje bez zmian: punkt $(1, 0)$, asymptota $x = 0$ i punkt $(a, 1)$.'
+height: 480
+params: { funkcja: logarytm, podstawa: 2, odbicie: brak, p: 0, px: 0, porownaj: 0, srodek: 3 }
+controls:
+  - { id: podstawa, label: 'Podstawa a', type: slider, min: 0.1, max: 5, step: 0.1, value: 2 }
+  - id: porownaj
+    label: 'Druga funkcja'
+    type: choice
+    value: 0
+    options: [{ value: 0, label: 'brak' }, { value: 10, label: 'log₁₀ x' }]
+steps:
+  - title: Punkty z tabeli
+    text: 'Wykres $\log_2 x$ przechodzi przez punkty z tabeli: $(\frac{1}{2}, -1)$, $(1, 0)$, $(2, 1)$, $(4, 2)$, $(8, 3)$. Leży w całości na prawo od osi $OY$.'
+    focus: wykres
+    state: { podstawa: 2, porownaj: 0 }
+  - title: Asymptota x = 0
+    text: 'Dla $x = \frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \dots$ wartości spadają bez końca. Krzywa przywiera do osi $OY$, ale jej nie przecina.'
+    focus: asymptota
+    state: { podstawa: 2, porownaj: 0 }
+  - title: Podstawa 1/2
+    text: 'Dla $a = \frac{1}{2}$ wykres maleje. Nadal przechodzi przez $(1, 0)$, a punkt $(a, 1)$ to teraz $(\frac{1}{2}, 1)$.'
+    focus: punkt-a-1
+    state: { podstawa: 0.5, porownaj: 0 }
+  - title: Wspólny punkt (1, 0)
+    text: 'Przesuwaj suwak podstawy. Każda krzywa przechodzi przez $(1, 0)$, bo $a^0 = 1$. Dla $a = 1$ wykres znika – logarytm o podstawie $1$ nie istnieje.'
+    focus: punkt-1-0
+    state: { podstawa: 3, porownaj: 0 }
+  - title: Większa podstawa – niżej?
+    text: 'Fioletowy wykres to $\log_{10} x$. Dla $x > 1$ leży niżej niż $\log_2 x$, ale dla $x < 1$ – wyżej: $\log_{10} 0{,}5 \approx -0{,}30 > -1 = \log_2 0{,}5$. Krzywe zamieniają się miejscami w $(1, 0)$.'
+    focus: drugi
+    state: { podstawa: 2, porownaj: 10 }
+parts:
+  - id: wykres
+    name: Wykres f(x) = logₐ x
+    text: 'Zbiór punktów $(x, \log_a x)$ dla $x > 0$.'
+  - id: asymptota
+    name: Asymptota x = 0
+    text: 'Oś $OY$ – wykres zbliża się do niej dowolnie blisko, ale jej nie przecina.'
+  - id: punkt-1-0
+    name: Punkt (1, 0)
+    text: 'Wspólny punkt wszystkich wykresów $\log_a x$, bo $\log_a 1 = 0$.'
+  - id: punkt-a-1
+    name: Punkt (a, 1)
+    text: 'Bo $\log_a a = 1$ – zdradza podstawę.'
+  - id: drugi
+    name: Druga funkcja
+    text: 'Wykres o innej podstawie do porównania.'
+  - id: os-x
+    name: Oś x
+    text: 'Dziedzina: tylko $x > 0$.'
+  - id: os-y
+    name: Oś y
+    text: 'Zbiór wartości: wszystkie liczby rzeczywiste.'
+```
+
 Z obu wierszy tabeli natychmiast wynikają cztery kluczowe własności:
 
 1. **Tylko dodatnie argumenty:** w tabeli nie ma zera ani liczb ujemnych, ponieważ logarytm istnieje wyłącznie dla $x > 0$. Cały wykres leży po prawej stronie osi $OY$.
@@ -136,6 +194,63 @@ result: 'Zbiorem rozwiązań nierówności $\log_{\frac{1}{3}}(2x - 5) > -2$ jes
 ```
 
 ## Symetrie wykresów względem osi OX i osi OY
+
+```scene
+model: matematyka/wykres-funkcji
+title: Dwa lustra – odbicie względem OX i względem OY
+caption: 'Biały wykres to $f(x) = \log_2 x$, wykres w akcencie to jego obraz $g$. Przy przejściu każdy punkt jedzie do swojego obrazu – widać, która współrzędna zmienia znak. Punkt $P$ możesz przeciągać po wykresie.'
+height: 480
+params: { funkcja: logarytm, podstawa: 2, odbicie: brak, p: 0, px: 4, porownaj: 0, srodek: 0.5 }
+controls:
+  - id: odbicie
+    label: Przekształcenie
+    type: choice
+    value: brak
+    options: [{ value: brak, label: 'f(x)' }, { value: ox, label: '−f(x)' }, { value: oy, label: 'f(−x)' }]
+  - { id: p, label: 'Przesunięcie poziome p', type: slider, min: -4, max: 4, step: 1, value: 0 }
+  - { id: px, label: 'Punkt P: x', type: slider, min: 0.25, max: 8, step: 0.25, value: 4 }
+steps:
+  - title: Jeden punkt
+    text: 'Śledzimy punkt $P = (4, 2)$ na wykresie $f(x) = \log_2 x$, bo $f(4) = 2$.'
+    focus: punkt
+    state: { odbicie: brak, p: 0, px: 4 }
+  - title: 'y = −f(x): lustro OX'
+    text: 'Ten sam argument, przeciwna wartość: $P = (4, 2)$ przechodzi w $(4, -2)$. Zmienia się tylko druga współrzędna – to symetria względem osi $OX$. Przy okazji: $-\log_2 x = \log_{\frac{1}{2}} x$.'
+    state: { odbicie: ox, p: 0, px: 4 }
+  - title: 'y = f(−x): lustro OY'
+    text: 'Żeby w nawiasie wyszło $4$, trzeba wstawić $x = -4$. $P$ przechodzi w $(-4, 2)$ – zmienia się tylko pierwsza współrzędna. Dziedzina przeskakuje na $x < 0$.'
+    state: { odbicie: oy, p: 0, px: 4 }
+  - title: 'log₂(−x + 3): najpierw lustro, potem przesunięcie'
+    text: 'Zapis $-x + 3 = -(x - 3)$ mówi: odbij względem $OY$, a potem przesuń o $3$ w prawo. Asymptota $x = 3$, miejsce zerowe $2$, a $P$ ląduje w $(-1, 2)$.'
+    focus: obraz
+    state: { odbicie: oy, p: 3, px: 4 }
+  - title: Pułapka kolejności
+    text: 'Gdyby najpierw przesunąć o $3$ w prawo, a dopiero potem odbić, powstałby wykres $\log_2(-x - 3)$: asymptota $x = -3$, a nie $x = 3$.'
+    focus: asymptota
+    state: { odbicie: oy, p: -3, px: 4 }
+  - title: Twoja kolej
+    text: 'Wybierz przekształcenie i przesunięcie, przeciągnij punkt $P$. Przewidź współrzędne $P''$, zanim pojawią się na rysunku.'
+    state: { odbicie: ox, p: 0, px: 2 }
+parts:
+  - id: wykres
+    name: Wykres f
+    text: '$f(x) = \log_2 x$ – punkt wyjścia.'
+  - id: obraz
+    name: Obraz g
+    text: 'Wykres po odbiciu (i ewentualnym przesunięciu).'
+  - id: punkt
+    name: Punkt P i jego obraz P′
+    text: 'Strzałka pokazuje, dokąd przechodzi jeden punkt wykresu.'
+  - id: asymptota
+    name: Asymptoty
+    text: '$x = 0$ dla $f$ i $x = p$ dla obrazu.'
+  - id: dziedzina
+    name: Dziedzina obrazu
+    text: 'Pas na osi $x$: odbicie względem $OY$ przenosi dziedzinę na drugą stronę.'
+  - id: punkt-1-0
+    name: Miejsce zerowe
+    text: 'Punkt $(1, 0)$ i jego obraz.'
+```
 
 Aby nigdy nie pomylić wzorów $y = -f(x)$ oraz $y = f(-x)$, prześledź los **jednego konkretnego punktu** $P = (4, 2)$ leżącego na wykresie funkcji $f(x) = \log_2 x$ (ponieważ $f(4) = 2$):
 

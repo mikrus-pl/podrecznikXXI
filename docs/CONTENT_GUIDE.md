@@ -237,7 +237,7 @@ cards:
 
 ### `reveal` — zadanie z podpowiedzią i rozwiązaniem
 
-Zadania rachunkowe i dowodowe zapisujemy z listą `steps`, tak aby **każde równanie stało w osobnej linii**, a przejścia między liniami miały przypis `op` + `why` (dymek na hover tłumaczący następną operację i logikę wyboru). Dla prostych odpowiedzi słownych można użyć samego `answer`.
+Zadania rachunkowe i dowodowe zapisujemy z listą `steps`, tak aby **każde równanie stało w osobnej linii**, a przejścia między liniami miały przypis `op` + `why` (opis rozwijany kliknięciem lub dotknięciem, na szerokim ekranie dymek obok widżetu – tłumaczy następną operację i powód jej wyboru). Dla prostych odpowiedzi słownych można użyć samego `answer`.
 
 ```yaml
 title: Zadanie 1
@@ -255,7 +255,7 @@ steps:
 result: 'Jedynym rozwiązaniem równania jest $x = 4$.'
 ```
 
-### `derivation` — przekształcenie równania krok po kroku (z przypisami przejść na hover)
+### `derivation` — przekształcenie równania krok po kroku (z przypisami przejść)
 
 Używaj zawsze w przykładach rozwiązanych i wyprowadzeniach wzorów (matematyka, fizyka, chemia), aby nigdy nie zbijać ciągu przekształceń w jedną linijkę tekstu.
 

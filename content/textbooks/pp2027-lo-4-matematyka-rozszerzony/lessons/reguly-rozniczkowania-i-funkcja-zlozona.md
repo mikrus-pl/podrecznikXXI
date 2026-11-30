@@ -47,7 +47,7 @@ tabs:
 
 Zacznijmy od funkcji stałej $f(x) = c$. Jej wykres jest prostą poziomą (nachylenie w każdym punkcie wynosi $0$), a fizycznie opisuje ciało stojące w miejscu (prędkość wynosi $0$). Dlatego pochodna dowolnej stałej jest równa zeru: $(c)' = 0$.
 
-Przyjrzyjmy się teraz wynikom, które znamy już dla kolejnych potęg zmiennej $x$ (w tym wyprowadzonym w poprzedniej lekcji dla $x^{-1} = \frac{1}{x}$ oraz $x^{\frac{1}{2}} = \sqrt{x}$):
+Przyjrzyjmy się teraz wynikom dla kolejnych potęg zmiennej $x$. Wzór dla $x^{-1} = \frac{1}{x}$ wyprowadziliśmy z definicji w poprzedniej lekcji, a dla $x^{\frac{1}{2}} = \sqrt{x}$ policzyliśmy tam tylko $f'(9) = \frac{1}{6} = \frac{1}{2\sqrt{9}}$; ten sam rachunek dla dowolnego $x > 0$ daje $\frac{1}{\sqrt{x} + \sqrt{x}} = \frac{1}{2\sqrt{x}}$:
 
 | Funkcja $f(x)$ | Zapis potęgowy $x^\alpha$ | Pochodna $f'(x)$ | Zapis potęgowy pochodnej |
 |---|---|---|---|
@@ -113,6 +113,50 @@ Tymczasem iloczyn osobnych pochodnych dałby wynik:
 $$
 f'(x) \cdot g'(x) = (2x) \cdot (3x^2) = 6x^3
 $$
+
+```scene
+model: matematyka/reguly-pochodnych-prostokat-i-lancuch
+title: Iloczyn jako pole prostokąta – dwa paski i narożnik
+caption: 'Szerokość prostokąta to f(x) = x², wysokość g(x) = x³, x = 1. Suwak h zwiększa x do 1 + h. Patrz, z jakich kawałków składa się przyrost pola.'
+height: 460
+params: { tryb: iloczyn, x: 1 }
+controls:
+  - { id: h, label: 'h – przyrost argumentu x', type: slider, min: 0, max: 0.5, step: 0.01, value: 0.5 }
+  - { id: granica, label: 'Pokaż, co zostaje, gdy h → 0', type: toggle, value: false }
+steps:
+  - title: Pole to iloczyn
+    text: 'Prostokąt ma szerokość $f(x) = x^2$ i wysokość $g(x) = x^3$. Dla $x = 1$ oba boki mają długość $1$, pole też wynosi $1$.'
+    state: { h: 0, granica: false }
+  - title: Oba boki rosną
+    text: 'Zwiększamy $x$ o $h = 0{,}5$. Szerokość rośnie o $\Delta f$, wysokość o $\Delta g$. Pole przyrasta o trzy kawałki: pionowy pasek, poziomy pasek i narożnik.'
+    state: { h: 0.5, granica: false }
+  - title: Narożnik maleje najszybciej
+    text: 'Dla $h = 0{,}1$ paski mają pola $0{,}21$ i $0{,}331$, a narożnik tylko $0{,}0695$. W paskach kurczy się jeden bok, w narożniku – oba naraz.'
+    focus: naroznik
+    state: { h: 0.1, granica: false }
+  - title: Dzielimy przez h
+    text: 'Iloraz różnicowy to przyrost pola podzielony przez $h$. Dla $h = 0{,}01$ paski dają $2{,}01$ i $3{,}0301$, a narożnik już tylko $0{,}0609$.'
+    state: { h: 0.01, granica: false }
+  - title: Co zostaje w granicy
+    text: 'Gdy $h \to 0$, pionowy pasek podzielony przez $h$ zmierza do $f''(x) \cdot g(x) = 2$, poziomy do $f(x) \cdot g''(x) = 3$, a narożnik do $0$. Razem $5$ – tyle samo, ile $(x^5)'' = 5x^4$ dla $x = 1$.'
+    state: { h: 0.01, granica: true }
+parts:
+  - id: prostokat
+    name: 'Prostokąt $f(x) \times g(x)$'
+    text: 'Jego pole to wartość iloczynu $f(x) \cdot g(x)$ przed zmianą argumentu.'
+  - id: pasek-pionowy
+    name: 'Pionowy pasek $\Delta f \cdot g$'
+    text: 'Przybywa, bo urosła szerokość. Po podzieleniu przez $h$ zmierza do $f''(x) \cdot g(x)$.'
+  - id: pasek-poziomy
+    name: 'Poziomy pasek $f \cdot \Delta g$'
+    text: 'Przybywa, bo urosła wysokość. Po podzieleniu przez $h$ zmierza do $f(x) \cdot g''(x)$.'
+  - id: naroznik
+    name: 'Narożnik $\Delta f \cdot \Delta g$'
+    text: 'Oba jego boki maleją razem z $h$, więc nawet po podzieleniu przez $h$ zmierza do zera.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Pola trzech kawałków i te same pola podzielone przez $h$.'
+```
 
 Liczba $6x^3$ nie jest równa $5x^4$ – prosta hipoteza upadła! Skąd więc bierze się prawdziwy wzór na pochodną iloczynu? Wyobraź sobie prostokąt, którego szerokość $f(x)$ oraz wysokość $g(x)$ rosną w czasie $x$. Pole tego prostokąta to $P(x) = f(x) \cdot g(x)$. Gdy w krótkim czasie $h$ szerokość urośnie o $\Delta f$, a wysokość o $\Delta g$, to pole powiększa się o **dwa paski** – pionowy o polu $\Delta f \cdot g(x)$ oraz poziomy o polu $f(x) \cdot \Delta g$ – plus mały prostokącik narożny o polu $\Delta f \cdot \Delta g$. Po podzieleniu całego przyrostu pola przez $h$ i przejściu do granicy przy $h \to 0$ składnik $\frac{\Delta f}{h} \cdot \Delta g$ dąży do $f'(x) \cdot 0 = 0$, więc całkowicie znika. Z dwóch pozostałych pasków rodzi się dokładny wzór: $(f \cdot g)' = f' \cdot g + f \cdot g'$. Sprawdźmy ten wzór na naszym przykładzie testowym:
 
@@ -222,6 +266,59 @@ Jak policzyć pochodną funkcji $h(x) = (3x + 2)^{10}$ albo $k(x) = \sqrt{x^2 - 
 2. Następnie **funkcja zewnętrzna** $f$ pobiera wynik pośredni $u$ i wykonuje na nim końcowe działanie $f(u)$ (na przykład podnosi $u$ do dziesiątej potęgi: $u^{10}$).
 
 Jak zachowuje się szybkość zmian w procesie dwuetapowym? Pomyśl o prostym przykładzie z życia: samochód zużywa paliwo w tempie $2\text{ litry}$ na godzinę, a każdy litr paliwa kosztuje $6\text{ zł}$. Jak szybko rosną koszty jazdy w czasie? W ciągu godziny przybywają $2$ litry, a każdy kosztuje $6\text{ zł}$, więc koszty rosną w tempie $6 \cdot 2 = 12\text{ zł/h}$! **Szybkość zmiany całości jest iloczynem szybkości zewnętrznej i szybkości wewnętrznej.**
+
+```scene
+model: matematyka/reguly-pochodnych-prostokat-i-lancuch
+title: Dwa kroki po kolei – rozciągnięcia się mnożą
+caption: 'Trzy paski są narysowane w jednej skali: przyrost na wejściu, przyrost wielkości pośredniej i przyrost wyniku. Zmniejszaj przyrost suwakiem i patrz na mnożniki po prawej.'
+height: 440
+params: { tryb: lancuch, f: paliwo, x: 0 }
+controls:
+  - { id: h, label: Przyrost na wejściu, type: slider, min: 0, max: 0.5, step: 0.01, value: 0.5 }
+  - id: f
+    label: Złożenie
+    type: choice
+    value: paliwo
+    options: [{ value: paliwo, label: paliwo i koszt }, { value: kwadrat, label: '(3x + 2)²' }]
+  - { id: granica, label: 'Pokaż, co zostaje w granicy', type: toggle, value: false }
+steps:
+  - title: 'Pierwszy krok: czas na litry'
+    text: 'Samochód spala $2$ litry na godzinę. W pół godziny przybywa $1$ litr – środkowy pasek jest $2$ razy dłuższy od górnego.'
+    focus: posrednia
+    state: { f: paliwo, h: 0.5, granica: false }
+  - title: 'Drugi krok: litry na złotówki'
+    text: 'Litr kosztuje $6$ zł, więc koszt rośnie o $6$ zł. Dolny pasek jest $6$ razy dłuższy od środkowego, czyli $6 \cdot 2 = 12$ razy dłuższy od górnego.'
+    focus: wyjscie
+    state: { f: paliwo, h: 0.5, granica: false }
+  - title: Tempo całości
+    text: 'Skróć przyrost czasu – proporcje pasków się nie zmieniają. Koszt rośnie w tempie $6 \cdot 2 = 12$ zł/h: szybkość zewnętrzna razy szybkość wewnętrzna.'
+    state: { f: paliwo, h: 0.1, granica: true }
+  - title: Teraz drugi krok nie jest liniowy
+    text: 'Funkcja $p(x) = (3x + 2)^2$: najpierw $u = 3x + 2$, potem $y = u^2$. Pierwszy krok rozciąga zawsze $3$ razy. Drugi – gdy $u$ rośnie od $2$ do $3{,}5$ – rozciąga $5{,}5$ razy.'
+    state: { f: kwadrat, h: 0.5, granica: false }
+  - title: Mniejszy przyrost
+    text: 'Dla $\Delta x = 0{,}1$ drugi krok rozciąga już tylko $4{,}3$ razy – coraz bliżej $2u = 4$. Razem: $4{,}3 \cdot 3 = 12{,}9$.'
+    state: { f: kwadrat, h: 0.1, granica: false }
+  - title: Reguła łańcuchowa
+    text: 'Gdy $\Delta x \to 0$, drugie rozciągnięcie zmierza do pochodnej funkcji zewnętrznej $2u$, a pierwsze jest pochodną wnętrza, czyli $3$. Iloczyn $2 \cdot 2 \cdot 3 = 12$ to $p''(0)$.'
+    state: { f: kwadrat, h: 0.01, granica: true }
+parts:
+  - id: wejscie
+    name: Wejście
+    text: 'Argument funkcji wewnętrznej (czas $t$ albo $x$) przed zmianą i po niej.'
+  - id: posrednia
+    name: 'Wielkość pośrednia $u$'
+    text: 'Wynik funkcji wewnętrznej, a zarazem argument funkcji zewnętrznej.'
+  - id: wyjscie
+    name: Wynik
+    text: 'Wartość funkcji złożonej.'
+  - id: rozciagniecia
+    name: Trzy przyrosty w jednej skali
+    text: 'Każdy pasek jest tyle razy dłuższy od poprzedniego, ile wynosi iloraz przyrostów. Mnożniki po prawej mnożą się przez siebie.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Ilorazy przyrostów na każdym kroku i ich iloczyn.'
+```
 
 Sprawdźmy ten mechanizm na małym, policzalnym przykładzie: $p(x) = (3x + 2)^2$.
 - Gdy najpierw rozwiniemy kwadrat sumy, otrzymamy $p(x) = 9x^2 + 12x + 4$, skąd prawdziwa pochodna wynosi $p'(x) = 18x + 12$. Po wyłączeniu czynnika $6$ przed nawias dostajemy $p'(x) = 6(3x + 2)$.

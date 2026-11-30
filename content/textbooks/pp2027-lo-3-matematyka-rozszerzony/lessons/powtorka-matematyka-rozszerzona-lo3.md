@@ -34,7 +34,7 @@ Dlatego najważniejszą umiejętnością powtórkową jest **błyskawiczne odczy
 | **Trygonometria rozszerzona** | Kąty w radianach, funkcje dowolnego kąta, $\sin 2x$, $\cos 2x$, równanie w przedziale | Zamiana $\pi\ \text{rad} = 180^\circ$, wzory redukcyjne, kąt podwojony, okresowość | Zgubienie drugiej serii rozwiązań albo dzielenie równania przez $\cos x$ lub $\sin x$ bez sprawdzenia zera |
 | **Planimetria z trygonometrią** | Dowolny trójkąt (boki i kąty), promień $R$, czworokąt wpisany lub opisany na okręgu | Twierdzenie sinusów, twierdzenie cosinusów, odwrotne do Pitagorasa, $\alpha + \gamma = 180^\circ$, $a + c = b + d$ | Zły znak cosinusa dla kąta rozwartego lub pomylenie warunku wpisania z warunkiem opisania |
 | **Ciągi, granice i szeregi** | Zapis $a_{n+1}$ przez $a_n$, monotoniczność, $\lim_{n \to \infty}$, znak sumy $\sum_{n=1}^{\infty}$ | Różnica $a_{n+1} - a_n$, dzielenie przez najwyższą potęgę $n$, granice $\frac{1}{n} \to 0$ i $\sqrt[n]{a} \to 1$ ($a > 0$), suma $\frac{a_1}{1 - q}$ | Stosowanie wzoru $S = \frac{a_1}{1 - q}$ bez kontroli warunku zbieżności $\lvert q \rvert < 1$ |
-| **Geometria analityczna i wektory** | Prosta $Ax + By + C = 0$, odległość $d(P, l)$, okrąg, styczność, wektory i równoległość | Wzór na $d(P, l)$, równanie $(x - a)^2 + (y - b)^2 = r^2$, porównanie $d$ z $r$, $\vec{v} = k\vec{u}$ | Pomylenie $r^2$ z promieniem $r$, brak modułu w $d(P, l)$ lub odejmowanie początku od końca w złej kolejności |
+| **Geometria analityczna i wektory** | Prosta $Ax + By + C = 0$, odległość $d(P, l)$, okrąg, styczność, wektory i równoległość | Wzór na $d(P, l)$, równanie $(x - a)^2 + (y - b)^2 = r^2$, porównanie $d$ z $r$, $\vec{v} = k\vec{u}$ | Pomylenie $r^2$ z promieniem $r$, brak modułu w $d(P, l)$ lub odejmowanie współrzędnych w złej kolejności (początek minus koniec zamiast koniec minus początek) |
 
 ```recap
 title: 'Przypomnienie 1: Fundamenty trygonometrii i ciągów z poziomu podstawowego'
@@ -71,6 +71,57 @@ tabs:
 ## Blok 1: Trygonometria rozszerzona – radiany, wzory redukcyjne i równania
 
 W równaniach trygonometrycznych celem pierwszych dwóch kroków jest zawsze **sprowadzenie wszystkich wyrazów do jednego argumentu i jednej funkcji trygonometrycznej**. Zobacz, jak łączą się w jednym zadaniu wzór redukcyjny, wzór na cosinus kąta podwojonego oraz pilnowanie dziedziny zmiennej pomocniczej $t = \cos x$.
+
+```scene
+model: matematyka/okrag-jednostkowy-i-sinusoida
+title: 'Przypomnij i sprawdź: cos x = ½ i cos x = −1'
+caption: 'Cosinus to pierwsza współrzędna punktu na okręgu, więc równanie $\cos x = c$ to prosta pionowa $x = c$. Pod okręgiem (na szerokim ekranie obok) wykres cosinusa od $-2\pi$ do $4\pi$ – tam ta sama liczba $c$ jest prostą poziomą. Suwak $k$ przesuwa wyróżnione rozwiązania o pełne obroty.'
+height: 520
+params: { tryb: rownanie, funkcja: cos }
+controls:
+  - { id: c, label: 'Prawa strona c', type: slider, min: -1.5, max: 1.5, step: 0.05, value: 0.5 }
+  - { id: k, label: 'Liczba k', type: slider, min: -1, max: 1, step: 1, value: 0 }
+steps:
+  - title: 'Przypomnij: prosta x = ½'
+    text: 'Prosta pionowa $x = \frac{1}{2}$ przecina okrąg w dwóch punktach symetrycznych względem osi $OX$: dla kątów $\frac{\pi}{3}$ i $-\frac{\pi}{3}$.'
+    focus: prosta
+    state: { c: 0.5, pokaz: 2, k: 0 }
+  - title: 'Serie i przedział [0, 2π]'
+    text: 'Dla $k = 0$ druga seria daje $-\frac{\pi}{3}$ – poza przedziałem $[0,\; 2\pi]$. Dla $k = 1$: $-\frac{\pi}{3} + 2\pi = \frac{5\pi}{3}$ leży w przedziale, a $\frac{\pi}{3} + 2\pi = \frac{7\pi}{3}$ – już nie.'
+    state: { c: 0.5, pokaz: 3, k: 1 }
+  - title: 'Sprawdź: cos x = −1'
+    text: 'Ile punktów wspólnych z okręgiem ma prosta $x = -1$ i ile rozwiązań ma równanie $\cos x = -1$ w przedziale $[0,\; 2\pi]$? Odpowiedz, zanim przejdziesz dalej.'
+    state: { c: 0.5, pokaz: 3, k: 1 }
+  - title: 'Odpowiedź: jedna seria'
+    text: 'Prosta $x = -1$ dotyka okręgu tylko w skrajnym lewym punkcie – oba punkty zlały się w jeden. Zostaje jedna seria $x = \pi + 2k\pi$, a w $[0,\; 2\pi]$ jedno rozwiązanie $\pi$. Razem z poprzednimi: $\frac{\pi}{3}$, $\pi$, $\frac{5\pi}{3}$.'
+    focus: okrag
+    state: { c: -1, pokaz: 3, k: 0 }
+  - title: 'Sprawdź: a gdyby t = 3/2?'
+    text: 'Gdyby równanie pomocnicze dało $t = \cos x = \frac{3}{2}$, ile rozwiązań miałoby równanie $\cos x = \frac{3}{2}$?'
+    state: { c: -1, pokaz: 3, k: 0 }
+  - title: 'Odpowiedź: żadnego'
+    text: 'Prosta $x = \frac{3}{2}$ leży na prawo od okręgu i nie ma z nim punktów wspólnych. Dlatego przy podstawieniu $t = \cos x$ od razu zapisujemy warunek $t \in [-1,\; 1]$.'
+    state: { c: 1.5, pokaz: 3, k: 0 }
+parts:
+  - id: okrag
+    name: Okrąg jednostkowy
+    text: 'Dwa punkty przecięcia to dwie serie; punkt styczności – jedna; prosta obok okręgu – brak rozwiązań.'
+  - id: prosta
+    name: Prosta x = c
+    text: 'Punkty okręgu o pierwszej współrzędnej $c$ – kąty, których cosinus wynosi $c$.'
+  - id: seria-1
+    name: Pierwsza seria
+    text: 'Kąt $x_0$ i jego pełne obroty: $x_0 + 2k\pi$.'
+  - id: seria-2
+    name: Druga seria
+    text: 'Odbicie w osi $OX$: $-x_0 + 2k\pi$.'
+  - id: wykres
+    name: Wykres cosinusa
+    text: 'Każde przecięcie fali z prostą $y = c$ to jedno rozwiązanie.'
+  - id: okres
+    name: Okres 2π
+    text: 'Odstęp między sąsiednimi rozwiązaniami tej samej serii.'
+```
 
 ```derivation
 title: 'Przykład przekrojowy 1: Równanie trygonometryczne w mierze łukowej'
@@ -182,6 +233,51 @@ steps:
 result: 'Granica ciągu wynosi $g = \frac{1}{2}$, badany szereg geometryczny jest zbieżny, a jego dokładna suma jest równa $24$.'
 ```
 
+```scene
+model: matematyka/szereg-geometryczny-kwadrat
+title: 'Przypomnij i sprawdź: kiedy wolno użyć S = a₁/(1 − q)?'
+caption: 'Sumy częściowe szeregu o pierwszym wyrazie a₁ = 12. Pytanie pada w jednym kroku, odpowiedź – w następnym. Policz, zanim przejdziesz dalej.'
+height: 470
+params: { tryb: szereg, a1: 12, ile: 12, ymin: -6, ymax: 30 }
+controls:
+  - { id: q, label: 'Iloraz q', type: slider, min: -1.2, max: 1.2, step: 0.05, value: 0.5 }
+steps:
+  - title: Przypomnij – warunek i wzór
+    text: 'Dla $a_1 = 12$ i $q = \frac{1}{2}$ sumy częściowe rosną do linii $S = \frac{12}{1 - \frac{1}{2}} = 24$. Wzór wolno zastosować, bo $\lvert q \rvert < 1$.'
+    focus: sumy
+    state: { q: 0.5 }
+  - title: 'Sprawdź: q = −1/2'
+    text: 'Ten sam pierwszy wyraz, ale iloraz $q = -\frac{1}{2}$. Czy szereg jest zbieżny, a jeśli tak – ile wynosi jego suma? Policz, zanim przejdziesz dalej.'
+    state: { q: 0.5 }
+  - title: 'Odpowiedź: 8'
+    text: '$\lvert -\frac{1}{2} \rvert < 1$, więc $S = \frac{12}{1 + \frac{1}{2}} = 8$. Sumy skaczą raz nad, raz pod linią $S$ i zbliżają się do niej z obu stron.'
+    focus: skladniki
+    state: { q: -0.5 }
+  - title: 'Sprawdź: q = 3/2'
+    text: 'A dla $q = \frac{3}{2}$? Najpierw warunek, potem ewentualny wzór.'
+    state: { q: -0.5 }
+  - title: 'Odpowiedź: rozbieżny'
+    text: '$\lvert q \rvert = \frac{3}{2} \ge 1$ – szereg jest rozbieżny, sumy uciekają poza rysunek. Wzór dałby $\frac{12}{1 - \frac{3}{2}} = -24$, czyli bzdurę.'
+    focus: przedzial
+    state: { q: 1.5 }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak $q$ i przy każdym położeniu najpierw sprawdź warunek na osi ilorazu, a dopiero potem odczytaj sumę.'
+    state: { q: 0.25 }
+parts:
+  - id: sumy
+    name: Sumy częściowe
+    text: 'Punkty $S_1, S_2, \dots$ – suma pierwszych $n$ składników.'
+  - id: skladniki
+    name: Składniki
+    text: 'Strzałki od $S_{n-1}$ do $S_n$; przy ujemnym $q$ zmieniają kierunek.'
+  - id: granica
+    name: Suma szeregu
+    text: 'Linia $S = \frac{a_1}{1 - q}$ – tylko dla $\lvert q \rvert < 1$.'
+  - id: przedzial
+    name: Oś ilorazu
+    text: 'Przedział zbieżności $(-1;\; 1)$; trójkąt pokazuje bieżące $q$.'
+```
+
 ## Blok 4: Geometria analityczna – prosta ogólna, okrąg i wektory
 
 Na koniec przeglądu połączmy równanie ogólne prostej, odległość punktu od prostej, równanie kanoniczne okręgu oraz wektor promienia w jednym eleganckim zadaniu!
@@ -215,6 +311,60 @@ steps:
   - label: 'Krok 6 – Współrzędne punktu styczności P'
     eq: 'P(5, 3)'
 result: 'Prosta $l$ jest **styczna** do okręgu w punkcie $P(5, 3)$. (Szybka kontrola wektorowa: wektor promienia $\overrightarrow{SP} = [5 - 2,\; 3 - (-1)] = [3, 4]$ ma długość $\sqrt{3^2 + 4^2} = 5 = r$, czyli punkt $P$ istotnie leży na okręgu!)'
+```
+
+```scene
+model: matematyka/prosta-i-okrag-stycznosc
+title: 'Przypomnij i sprawdź: d(S, l) kontra r'
+caption: 'Okrąg (x − 2)² + (y + 1)² = 25 i proste 3x + 4y + C = 0. Pytanie pada w jednym kroku, odpowiedź – w następnym; suwak C przesuwa prostą.'
+height: 480
+params: { tryb: okrag, a: 2, b: -1, A: 3, B: 4, xmin: -6, xmax: 10, ymin: -8, ymax: 6 }
+controls:
+  - { id: C, label: 'Wyraz wolny C', type: slider, min: -35, max: 35, step: 1, value: -27 }
+  - { id: r, label: 'Promień r', type: slider, min: 1, max: 7, step: 1, value: 5 }
+steps:
+  - title: Przypomnij – styczna
+    text: 'Dla $l: 3x + 4y - 27 = 0$ odległość $d(S, l) = \frac{\lvert 6 - 4 - 27 \rvert}{5} = 5 = r$ – prosta jest styczna w punkcie $(5, 3)$, jak w przykładzie 4.'
+    focus: punkty-wspolne
+    state: { C: -27, r: 5 }
+  - title: 'Sprawdź: 3x + 4y − 17 = 0'
+    text: 'Przesuwamy prostą: ile punktów wspólnych z okręgiem ma prosta $3x + 4y - 17 = 0$? Policz $d$ i porównaj z $r$, zanim przejdziesz dalej.'
+    state: { C: -27, r: 5 }
+  - title: 'Odpowiedź: dwa punkty'
+    text: '$d = \frac{\lvert 6 - 4 - 17 \rvert}{5} = 3 < 5$ – prosta jest sieczną.'
+    focus: porownanie
+    state: { C: -17, r: 5 }
+  - title: 'Sprawdź: druga styczna'
+    text: 'Istnieje druga prosta postaci $3x + 4y + C = 0$ styczna do tego okręgu. Wyznacz $C$ z warunku $\lvert 2 + C \rvert = 25$.'
+    state: { C: -17, r: 5 }
+  - title: 'Odpowiedź: C = 23'
+    text: '$2 + C = -25$ daje $C = -27$ (to już znamy), a $2 + C = 25$ daje $C = 23$. Punkt styczności $(-1, -5)$ leży po drugiej stronie środka.'
+    state: { C: 23, r: 5 }
+  - title: Twoja kolej
+    text: 'Zmieniaj promień i przesuwaj prostą. Przy $r = 3$: dla jakich $C$ prosta jest rozłączna z okręgiem?'
+    state: { C: -27, r: 3 }
+parts:
+  - id: okrag
+    name: Okrąg
+    text: 'Środek $S = (2, -1)$, promień $r$.'
+  - id: srodek
+    name: Środek S
+    text: 'Od niego mierzymy odległość do prostej.'
+  - id: prosta
+    name: Prosta l
+    text: 'Postać ogólna $3x + 4y + C = 0$.'
+  - id: odleglosc
+    name: Odległość d(S, l)
+    text: '$\frac{\lvert 3 \cdot 2 + 4 \cdot (-1) + C \rvert}{5}$.'
+  - id: promien
+    name: Promień r
+    text: 'Rysowany obok $d$, w tę samą stronę.'
+  - id: punkty-wspolne
+    name: Punkty wspólne
+    text: 'Dwa, jeden albo żaden – zależnie od porównania $d$ z $r$.'
+  - id: porownanie
+    name: Oś porównania
+    text: 'Gdzie leży $d$ względem $r$: sieczna, styczna, rozłączna.'
 ```
 
 ```match

@@ -20,6 +20,71 @@ Wyobraź sobie rzadką chorobę, na którą choruje dokładnie $1\%$ populacji (
 
 Losowo wybrana osoba bez żadnych objawów wykonuje badanie przesiewowe i otrzymuje wynik **dodatni**. Jakie jest prawdopodobieństwo, że ta osoba naprawdę jest chora?
 
+Zanim cokolwiek policzysz, zobacz $1000$ takich osób naraz.
+
+```scene
+model: matematyka/bayes-siatka-1000-pacjentow
+title: 1000 osób i jeden test
+caption: 'Każda kratka to jedna osoba: różowa – chora, szara – zdrowa; pełna – wynik testu dodatni, blada – ujemny. Liczby w panelu to średnie na $1000$ osób (np. $9{,}9$), siatka zaokrągla je do całych kratek. Procent liczy się dokładnie ze wzoru Bayesa z tych samych ustawień.'
+height: 460
+params: { tryb: bayes }
+controls:
+  - { id: czestosc, label: Częstość choroby, type: slider, min: 0.5, max: 30, step: 0.5, value: 1, unit: '%' }
+  - { id: czulosc, label: Czułość testu, type: slider, min: 50, max: 100, step: 0.5, value: 99, unit: '%' }
+  - { id: swoistosc, label: Swoistość testu, type: slider, min: 50, max: 100, step: 0.5, value: 99, unit: '%' }
+  - id: warunek
+    label: Kogo liczymy
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: wszystkich }
+      - { value: B, label: tylko wyniki + }
+      - { value: A, label: tylko chorych }
+steps:
+  - title: 1000 osób, 1% chorych
+    text: 'Na razie nikt nie zrobił testu. Choruje $1\%$ z $1000$ osób, czyli $10$ – to różowy pasek w lewym górnym rogu. Pozostałe $990$ kratek to osoby zdrowe.'
+    state: { pokaz: A, warunek: brak, czestosc: 1, czulosc: 99, swoistosc: 99 }
+  - title: Test u chorych
+    text: 'Czułość $99\%$: z $10$ chorych test wykrywa średnio $9{,}9$ – w siatce to $10$ pełnych różowych kratek. Blade kratki to wyniki ujemne.'
+    focus: a-i-b
+    state: { pokaz: 'A,B', warunek: brak, czestosc: 1, czulosc: 99, swoistosc: 99 }
+  - title: Fałszywe alarmy
+    text: 'Swoistość $99\%$ znaczy, że $1\%$ zdrowych dostaje wynik dodatni. $1\%$ z $990$ to znowu $9{,}9$ osoby – pełne szare kratki. Mały odsetek, ale z ogromnej grupy.'
+    focus: b-bez-a
+    state: { pokaz: 'A,B', warunek: brak, czestosc: 1, czulosc: 99, swoistosc: 99 }
+  - title: Tylko wyniki dodatnie
+    text: 'Wiemy, że wynik jest dodatni – zostają tylko pełne kratki, powiększone. Chorych jest wśród nich $9{,}9$ z $19{,}8$, czyli połowa: $P(C \mid +) = 50\%$, a nie $99\%$.'
+    state: { pokaz: 'A,B', warunek: B, czestosc: 1, czulosc: 99, swoistosc: 99 }
+  - title: Słabsza swoistość
+    text: 'Przy swoistości $95\%$ fałszywych alarmów jest $5\%$ z $990$, czyli $49{,}5$. Prawdziwych nadal $9{,}9$, więc chora jest tylko co szósta osoba z wynikiem dodatnim: $P(C \mid +) \approx 16{,}7\%$.'
+    state: { pokaz: 'A,B', warunek: B, czestosc: 1, czulosc: 99, swoistosc: 95 }
+  - title: Kto przychodzi na badanie?
+    text: 'Ten sam test ($99\%$ i $99\%$), ale badamy osoby z objawami, wśród których choruje $20\%$. Chorych z wynikiem dodatnim jest $198$, zdrowych tylko $8$: $P(C \mid +) \approx 96{,}1\%$. Decyduje częstość bazowa.'
+    state: { pokaz: 'A,B', warunek: B, czestosc: 20, czulosc: 99, swoistosc: 99 }
+  - title: Twoja kolej
+    text: 'Wróć do $1\%$ chorych i porównaj: co bardziej podnosi $P(C \mid +)$ – poprawa czułości z $95\%$ do $100\%$ czy poprawa swoistości z $95\%$ do $100\%$? Wyjaśnij to liczbą szarych pełnych kratek.'
+    state: { pokaz: 'A,B', warunek: B, czestosc: 1, czulosc: 95, swoistosc: 95 }
+parts:
+  - id: a-i-b
+    name: Chorzy z wynikiem dodatnim
+    text: 'Prawdziwe alarmy. Ich średnia liczba to $1000 \cdot P(C) \cdot P(+ \mid C)$.'
+  - id: b-bez-a
+    name: Zdrowi z wynikiem dodatnim
+    text: 'Fałszywe alarmy: $1000 \cdot P(C'') \cdot P(+ \mid C'')$. Przy rzadkiej chorobie to ich jest najwięcej wśród wyników dodatnich.'
+  - id: a-bez-b
+    name: Chorzy z wynikiem ujemnym
+    text: 'Choroba przeoczona przez test (wynik fałszywie ujemny). Przy czułości $99\%$ to średnio $0{,}1$ osoby na $1000$.'
+  - id: reszta
+    name: Zdrowi z wynikiem ujemnym
+    text: 'Prawdziwie ujemne wyniki – zdecydowana większość badanych.'
+  - id: wynik
+    name: Prawdopodobieństwo w bieżącym świecie
+    text: 'Przy warunku „wynik dodatni” liczymy udział różowych wśród pełnych kratek – to $P(C \mid +)$ z reguły Bayesa.'
+  - id: przycisk
+    name: Tylko wyniki dodatnie
+    text: 'Przełącza między całą populacją a światem osób z wynikiem dodatnim.'
+```
+
 Pierwsza myśl niemal każdego człowieka brzmi: *„Skoro test ma skuteczność $99\%$, to szansa choroby wynosi około $99\%$!”*. Zamiast zgadywać, sprawdźmy dokładnie, co wydarzy się w próbce **$10\,000$ losowych osób**:
 
 | Grupa badanych osób | Liczba osób w grupie | Wynik dodatni ($+$) | Wynik ujemny ($-$) |

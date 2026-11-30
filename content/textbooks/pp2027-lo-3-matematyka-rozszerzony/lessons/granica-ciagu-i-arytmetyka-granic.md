@@ -44,6 +44,63 @@ tabs:
 
 ## Co znaczy, że ciąg ma granicę? Granice ciągów elementarnych
 
+```scene
+model: matematyka/szereg-geometryczny-kwadrat
+title: 'Pas tolerancji wokół granicy'
+caption: 'Punkty (n, aₙ) i pas (g − ε; g + ε). Scena sama znajduje n₀ – numer, od którego wszystkie dalsze wyrazy leżą w pasie (sprawdza tysiące wyrazów, także poza rysunkiem). Z prawej te same wyrazy na jednej osi.'
+height: 460
+params: { tryb: granica }
+controls:
+  - id: ciag
+    label: Ciąg
+    type: choice
+    value: '1/n'
+    options:
+      - { value: '1/n', label: '1/n' }
+      - { value: sprzezenie, label: '√(n² + 6n) − n' }
+      - { value: pierwiastek, label: 'ⁿ√0,001' }
+      - { value: naprzemienny, label: '(−1)ⁿ' }
+  - { id: eps, label: 'Tolerancja ε', type: slider, min: 0.05, max: 1, step: 0.05, value: 0.2 }
+steps:
+  - title: Szklanki coraz mniej pełne
+    text: 'Wyrazy $a_n = \frac{1}{n}$ opadają ku zeru, ale żaden punkt nie leży na osi: $\frac{1}{n} > 0$ dla każdego $n$.'
+    focus: wyrazy
+    state: { ciag: '1/n', eps: 0.2 }
+  - title: Pas o promieniu ε
+    text: 'Wokół $g = 0$ rysujemy pas o promieniu $\varepsilon = 0{,}2$. Wyraz $a_5 = 0{,}2$ jeszcze w nim nie jest (nierówność jest ostra), ale od $n_0 = 6$ wszystkie są w środku, bo $\frac{1}{n} < 0{,}2 \iff n > 5$.'
+    focus: pas
+    state: { ciag: '1/n', eps: 0.2 }
+  - title: Węższy pas – dalsze n₀
+    text: 'Dla $\varepsilon = 0{,}05$ trzeba dojść do $n_0 = 21$, bo $n > \frac{1}{0{,}05} = 20$. Pas można zwęzić dowolnie – zawsze znajdzie się $n_0$. To właśnie znaczy $\lim_{n \to \infty} \frac{1}{n} = 0$.'
+    focus: n0
+    state: { ciag: '1/n', eps: 0.05 }
+  - title: Granica to nie zawsze zero
+    text: 'Wyrazy $w_n = \sqrt{n^2 + 6n} - n$ rosną ku $3$, a nie ku $0$. Dla $\varepsilon = 0{,}5$ wszystkie są w pasie od $n_0 = 7$, dla $\varepsilon = 0{,}2$ – dopiero od $n_0 = 20$.'
+    state: { ciag: sprzezenie, eps: 0.5 }
+  - title: Ciąg bez granicy
+    text: 'Wyrazy $(-1)^n$ skaczą między $-1$ a $1$. Pas o promieniu $0{,}5$ wokół $g = 1$ łapie tylko wyrazy parzyste. Przeciągnij uchwyt na prawym końcu linii $g$ – żadne położenie nie pomieści naraz $-1$ i $1$.'
+    state: { ciag: naprzemienny, eps: 0.5, g: 1 }
+  - title: Twoja kolej
+    text: 'Wyrazy $\sqrt[n]{0{,}001}$ zbliżają się do $1$ bardzo powoli: dla $\varepsilon = 0{,}1$ potrzeba aż $n_0 = 66$. Zmieniaj $\varepsilon$ i przewiduj, czy $n_0$ wzrośnie, czy zmaleje.'
+    state: { ciag: pierwiastek, eps: 0.1 }
+parts:
+  - id: wyrazy
+    name: Wyrazy ciągu
+    text: 'Punkty $(n, a_n)$. Od $n_0$ są zielone – leżą w pasie i już z niego nie wychodzą.'
+  - id: pas
+    name: 'Pas (g − ε; g + ε)'
+    text: 'Zbiór liczb odległych od $g$ o mniej niż $\varepsilon$: $\lvert a_n - g \rvert < \varepsilon$.'
+  - id: granica
+    name: Granica g
+    text: 'Liczba, wokół której gromadzą się wyrazy. Wyrazy nie muszą jej nigdy osiągnąć.'
+  - id: n0
+    name: Numer n₀
+    text: 'Od tego numeru wszystkie wyrazy leżą w pasie. Im mniejsze $\varepsilon$, tym dalej trzeba sięgnąć.'
+  - id: os
+    name: Wyrazy na jednej osi
+    text: 'Rzut wszystkich wyrazów na oś wartości: kreski gęstnieją przy granicy.'
+```
+
 Ujmijmy intuicję ze szklankami precyzyjnie. Mówimy, że liczba rzeczywista $g$ jest **granicą ciągu** $(a_n)$ przy $n$ dążącym do nieskończoności – i zapisujemy $\lim_{n \to \infty} a_n = g$ – jeżeli dla **każdej** dowolnie małej dodatniej tolerancji $\varepsilon > 0$ istnieje taki numer początkowy $n_0 \in \mathbb{N}_+$, że wszystkie wyrazy ciągu o indeksach $n \ge n_0$ leżą w odległości mniejszej niż $\varepsilon$ od liczby $g$, czyli spełniają nierówność $\lvert a_n - g \rvert < \varepsilon$.
 
 Sprawdźmy to najpierw dla $a_n = \frac{1}{n}$ oraz $g = 0$. Odległość wyrazu $a_n$ od zera wynosi $\left\lvert \frac{1}{n} - 0 \right\rvert = \frac{1}{n}$. Kiedy zachodzi nierówność $\frac{1}{n} < \varepsilon$? Po pomnożeniu przez dodatnie liczby $n$ oraz $\frac{1}{\varepsilon}$ otrzymujemy równoważny warunek $n > \frac{1}{\varepsilon}$. Niezależnie od tego, jak mikroskopijną liczbę $\varepsilon > 0$ wybierze druga osoba (np. $\varepsilon = 0{,}00001$), wystarczy wskazać dowolny indeks $n > \frac{1}{\varepsilon}$ (tu $n > 100\,000$), a **każdy** wyraz o większym numerze będzie bliżej zera niż $\varepsilon$. Stąd bezdyskusyjnie wynika równość $\lim_{n \to \infty} \frac{1}{n} = 0$.
