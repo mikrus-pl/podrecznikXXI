@@ -39,6 +39,57 @@ $$
 
 Teraz nie wkuwaj żadnych wzorów – sprawdź, co dzieje się z wykładnikami $m$ i $n$, gdy na liczbach $x$ i $y$ wykonujesz mnożenie, dzielenie albo potęgowanie!
 
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: Logarytm liczy klocki
+caption: 'Potęga to rząd jednakowych czynników, a logarytm o podstawie 2 mówi, ile dwójek jest w rzędzie. Suwak „Etap” prowadzi od rozpisania do wyniku.'
+height: 440
+params: { tryb: dzialanie, wyr: "2^3 * 2^4", etap: 0 }
+controls:
+  - { id: etap, label: 'Etap (rozpisz, sklej, skróć, wynik)', type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: Ile dwójek?
+    text: '$8 = 2^3$ – trzy dwójki, więc $\log_2 8 = 3$. $16 = 2^4$ – cztery dwójki, więc $\log_2 16 = 4$.'
+    focus: licznik
+    state: { tryb: dzialanie, wyr: "2^3 * 2^4", etap: 0 }
+  - title: Mnożenie skleja rzędy
+    text: '$8 \cdot 16$ to jeden rząd $3 + 4 = 7$ dwójek. Liczby się mnożą, a liczba dwójek – czyli logarytm – się **dodaje**.'
+    focus: licznik
+    state: { tryb: dzialanie, wyr: "2^3 * 2^4", etap: 1 }
+  - title: Logarytm iloczynu
+    text: '$8 \cdot 16 = 2^7 = 128$, więc $\log_2(8 \cdot 16) = 7 = \log_2 8 + \log_2 16$.'
+    focus: wynik
+    state: { tryb: dzialanie, wyr: "2^3 * 2^4", etap: 3 }
+  - title: Dzielenie skraca pary
+    text: 'W $\frac{64}{4} = \frac{2^6}{2^2}$ każda dwójka pod kreską skraca się z jedną nad kreską. Ubywa dwóch klocków: logarytmy się **odejmują**.'
+    focus: pary
+    state: { tryb: dzialanie, wyr: "2^6 / 2^2", etap: 2 }
+  - title: Logarytm ilorazu
+    text: 'Zostają $6 - 2 = 4$ dwójki: $\log_2 \frac{64}{4} = \log_2 16 = 4 = \log_2 64 - \log_2 4$.'
+    focus: wynik
+    state: { tryb: dzialanie, wyr: "2^6 / 2^2", etap: 3 }
+  - title: Potęga to kilka jednakowych paczek
+    text: '$8^2 = (2^3)^2$ – dwie paczki po trzy dwójki, razem $2 \cdot 3 = 6$. Dlatego $\log_2(8^2) = 2 \cdot \log_2 8$.'
+    focus: prostokat
+    state: { tryb: potega-potegi, a: 2, m: 3, n: 2, etap: 2 }
+parts:
+  - id: zapis
+    name: Zapis działania
+    text: 'Działanie na potęgach o tej samej podstawie $2$.'
+  - id: licznik
+    name: Rząd dwójek
+    text: 'Każdy klocek to jeden czynnik $2$. Liczba klocków to wykładnik – czyli logarytm o podstawie $2$.'
+  - id: pary
+    name: Pary do skrócenia
+    text: 'Dwójka nad kreską i pod kreską daje $2 : 2 = 1$ – przy dzieleniu wykładniki się odejmują.'
+  - id: prostokat
+    name: Paczki
+    text: 'Kilka jednakowych paczek po $m$ klocków: wykładniki się mnożą.'
+  - id: wynik
+    name: Wynik
+    text: 'Wykładnik wyniku – suma, różnica albo iloczyn wykładników.'
+```
+
 ```derivation
 title: 'Wyprowadzenie trzech praw działań na logarytmach z praw potęgowania'
 intro: 'Przyjmujemy $a > 0$, $a \neq 1$, $x > 0$, $y > 0$ oraz $x = a^m$, $y = a^n$, czyli $m = \log_a x$ i $n = \log_a y$.'
@@ -287,6 +338,49 @@ result: 'Przybliżona wartość wynosi $\log_{10} 5 \approx 0{,}699$.'
 ```
 
 ## Gdzie te prawa działają w przyrodzie i technice?
+
+```scene
+model: matematyka/skala-logarytmiczna
+title: Mnożenie natężenia to krok po skali
+caption: 'Na skali logarytmicznej każda działka to ×10. Przesuwaj liczbę b: pomnożenie natężenia o tyle samo razy to zawsze ten sam krok w prawo.'
+height: 440
+params: { skala: logarytmiczna, b: true, w: 6 }
+controls:
+  - { id: w, label: 'Położenie b (log b)', type: slider, min: 0, max: 12, step: 0.1, value: 6 }
+steps:
+  - title: Rozmowa
+    text: 'Natężenie rozmowy to $10^6$ (w jednostkach progu słyszalności): $\log 10^6 = 6$, czyli $L = 10 \cdot 6 = 60\text{ dB}$.'
+    focus: liczba-b
+    state: { skala: logarytmiczna, b: true, w: 6 }
+  - title: Sto razy głośniej
+    text: '$100 = 10^2$, więc stukrotne natężenie to dwie działki w prawo: $\log(100 \cdot 10^6) = 2 + 6 = 8$. W decybelach $+20\text{ dB}$ – tyle co ruchliwa ulica.'
+    focus: liczba-b
+    state: { skala: logarytmiczna, b: true, w: 8 }
+  - title: Dwa głośniki
+    text: 'Podwojenie natężenia to krok o $\log 2 \approx 0{,}3$ działki, czyli około $+3\text{ dB}$ – bez względu na to, od jakiego dźwięku zaczynasz.'
+    focus: liczba-b
+    state: { skala: logarytmiczna, b: true, w: 6.3 }
+  - title: Równe kroki zamiast mnożenia
+    text: 'Od szeptu ($10^2$) do odrzutowca ($10^{12}$) jest $10$ działek: natężenie rośnie $10^{10}$ razy, a poziom – o $100\text{ dB}$.'
+    focus: dzialka
+    state: { skala: logarytmiczna, b: false }
+parts:
+  - id: os
+    name: Oś logarytmiczna
+    text: 'Położenie liczby na tej osi to jej logarytm dziesiętny.'
+  - id: dzialka
+    name: Działka ×10
+    text: 'Każda działka mnoży natężenie przez $10$, czyli dodaje $10\text{ dB}$.'
+  - id: liczba-b
+    name: Liczba b
+    text: 'Przesuwaj ją suwakiem: pod osią jej logarytm.'
+  - id: szept
+    name: Szept
+    text: 'Natężenie $10^2$ – poziom $20\text{ dB}$.'
+  - id: odrzutowiec
+    name: Odrzutowiec
+    text: 'Natężenie $10^{12}$ – poziom $120\text{ dB}$.'
+```
 
 Prawa działań na logarytmach wyjaśniają zachowanie trzech słynnych skal naukowych:
 

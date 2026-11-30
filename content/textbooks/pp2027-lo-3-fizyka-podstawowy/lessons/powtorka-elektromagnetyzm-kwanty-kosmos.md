@@ -18,7 +18,7 @@ Wyobraź sobie, że robisz wieczorem zdjęcie rozgwieżdżonego nieba smartfonem
 - światło odległej gwiazdy – powstałej z obłoku gazu i rozgrzewanej **syntezą termojądrową** – biegło przez zakrzywioną **czasoprzestrzeń**, ugięło się lekko w obiektywie przez **dyfrakcję**, a w krzemowej matrycy aparatu uwolniło elektrony dzięki **efektowi fotoelektrycznemu** (wewnętrznemu, pokrewnemu zjawisku fotoelektrycznemu zewnętrznemu);
 - wreszcie sam telefon zapisał dokładne współrzędne zdjęcia dzięki satelitom **GPS**, których zegary wymagają poprawek ze **szczególnej i ogólnej teorii względności**.
 
-To dowód, że elektromagnetyzm, fizyka kwantowa i kosmologia nie są osobnymi szufladkami – to cztery rozdziały jednej opowieści o oddziaływaniach, polach i energii.
+To dowód, że elektrostatyka i magnetyzm, indukcja elektromagnetyczna, fizyka kwantowa i kosmologia nie są osobnymi szufladkami – to cztery rozdziały jednej opowieści o oddziaływaniach, polach i energii.
 
 ## Mapa wielkich połączeń
 
@@ -71,6 +71,209 @@ steps:
     title: 'Filar 4: Gwiazdy, teorie Einsteina i otwarte zagadki kosmosu'
     text: 'Gwiazdy trwają dzięki równowadze hydrostatycznej, a ich los zależy od masy (białe karły vs wybuchy supernowych, gwiazdy neutronowe i czarne dziury; supernowe oraz zderzenia gwiazd neutronowych wykuwają ciężkie pierwiastki). Stałość prędkości światła $c$ wymusza **dylatację czasu** ($\Delta t = \gamma \Delta t_0$) i **skrócenie długości**, a **ogólna teoria względności** tłumaczy grawitację zakrzywieniem czasoprzestrzeni (potwierdzonym każdego dnia przez GPS). Około $95\%$ Wszechświata wciąż kryją przed nami ciemna materia i ciemna energia.'
 done: Mam przed oczami całą mapę fizyki klasy III
+```
+
+Trzy pierwsze filary sprawdź teraz w obrazie: w każdej scenie krok z pytaniem poprzedza krok z odpowiedzią – najpierw odpowiedz po swojemu, dopiero potem przejdź dalej.
+
+```scene
+model: fizyka/pole-ladunku
+title: 'Przypomnij → sprawdź: ładunek i jego pole'
+caption: 'Mały dodatni ładunek próbny można przeciągać po stole. Odległość jest w kratkach stołu, a siła w jednostkach umownych: 1 to siła w odległości jednej kratki od pojedynczego ładunku. Długości strzałek są złagodzone, liczby w etykiecie – dokładne.'
+height: 500
+controls:
+  - id: zrodlo
+    label: Ładunek
+    type: choice
+    value: plus
+    options:
+      - { value: plus, label: dodatni }
+      - { value: minus, label: ujemny }
+  - id: drugi
+    label: Drugi ładunek
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: brak }
+      - { value: plus, label: dodatni }
+      - { value: minus, label: ujemny }
+  - { id: probnik, label: Ładunek próbny, type: toggle, value: true }
+  - { id: pole, label: Mapa pola, type: toggle, value: false }
+  - { id: linie, label: Linie pola, type: toggle, value: false }
+steps:
+  - title: 'Przypomnij: siła na ładunek próbny'
+    text: 'Duży ładunek dodatni zmienia przestrzeń wokół siebie. Mały ładunek próbny to ujawnia: żółta strzałka pokazuje siłę, a etykieta – odległość i wartość siły. Dwa plusy się odpychają.'
+    state: { zrodlo: plus, drugi: brak, probnik: true, pole: false, linie: false, przestrzen: false }
+  - title: 'Pytanie 1: dwa i trzy razy dalej'
+    text: 'Przeciągnij ładunek próbny na odległość 1 kratki i odczytaj siłę. Zanim przesuniesz go dalej, zapisz przewidywanie: jaka będzie siła w odległości 2 kratek, a jaka w odległości 3 kratek?'
+    state: { zrodlo: plus, drugi: brak, probnik: true, pole: false, linie: false, przestrzen: false }
+  - title: 'Sprawdź 1: kwadrat odległości'
+    text: 'Siła maleje do $\frac{1}{4}$ i do $\frac{1}{9}$ – sprawdź to próbnikiem. Linie pola pokazują powód: ta sama liczba linii przebija sferę o promieniu $2r$, która ma $4$ razy większą powierzchnię, więc pole jest tam $4$ razy rzadsze. Stąd $r^2$ w mianowniku prawa Coulomba – i prawa grawitacji.'
+    state: { zrodlo: plus, drugi: brak, probnik: true, pole: false, linie: true, przestrzen: false }
+  - title: 'Pytanie 2: zmiana znaku'
+    text: 'Ładunek próbny zostaje na miejscu, a duży ładunek zamieniamy na ujemny o tej samej wartości. Co stanie się ze strzałką siły: zmieni długość, zwrot, czy jedno i drugie?'
+    state: { zrodlo: plus, drugi: brak, probnik: true, pole: false, linie: false, przestrzen: false }
+  - title: 'Sprawdź 2: tylko zwrot'
+    text: 'Strzałka odwróciła się ku ładunkowi – plus i minus się przyciągają – ale liczba w etykiecie jest ta sama. We wzorze $F_e = k \frac{\lvert q_1 q_2 \rvert}{r^2}$ stoi wartość bezwzględna: znaki ładunków decydują o zwrocie, nie o wartości siły. Grawitacja takiej zamiany nie zna, bo masa ma jeden znak.'
+    state: { zrodlo: minus, drugi: brak, probnik: true, pole: false, linie: false, przestrzen: false }
+  - title: 'Pytanie 3: między plusem a minusem'
+    text: 'Na stole stoją teraz dwa ładunki: dodatni i ujemny. Wyobraź sobie dodatni ładunek próbny dokładnie w połowie odległości między nimi. Czy siły od obu ładunków się tam znoszą, czy dodają?'
+    state: { zrodlo: plus, drugi: minus, probnik: false, pole: false, linie: false, przestrzen: false }
+  - title: 'Sprawdź 3: siły się dodają'
+    text: 'Plus odpycha próbnik, minus go przyciąga – oba pchnięcia mają ten sam zwrot, więc się **dodają**. Przeciągnij próbnik na środek i sprawdź liczbę. Pola pochodzące od kilku ładunków sumują się jak wektory w każdym punkcie.'
+    state: { zrodlo: plus, drugi: minus, probnik: true, pole: true, linie: false, przestrzen: false }
+  - title: 'Twoja kolej: dwa plusy'
+    text: 'Zamień drugi ładunek na dodatni. Znajdź próbnikiem miejsce, w którym siła spada do zera, i wyjaśnij, dlaczego leży ono właśnie tam.'
+    state: { zrodlo: plus, drugi: plus, probnik: true, pole: false, linie: false, przestrzen: false }
+parts:
+  - id: zrodlo
+    name: Ładunek źródłowy
+    text: 'Źródło pola elektrycznego. Dodatni jest różowy, ujemny – niebieski.'
+  - id: drugi
+    name: Drugi ładunek
+    text: 'Ma tę samą wartość co pierwszy. Pola obu ładunków dodają się wektorowo.'
+  - id: probnik
+    name: Ładunek próbny
+    text: 'Mały ładunek dodatni $q$, którym „pytamy” pole o siłę w danym punkcie: $E = \frac{F_e}{q}$.'
+  - id: sila
+    name: Siła elektryczna
+    text: 'Żółta strzałka: kierunek, zwrot i wartość siły działającej na ładunek próbny.'
+  - id: pole
+    name: Mapa pola
+    text: 'Strzałki pokazują, dokąd pole pchnęłoby dodatni ładunek w każdym punkcie stołu.'
+  - id: linie
+    name: Linie pola
+    text: 'Wychodzą z plusa i wchodzą do minusa. Im gęściej biegną, tym silniejsze pole.'
+```
+
+```scene
+model: fizyka/magnes-i-cewka
+title: 'Przypomnij → sprawdź: indukcja elektromagnetyczna'
+caption: 'Cewka jest połączona z żaróweczką i wskaźnikiem prądu, bez baterii. Napięcie jest liczone ze zmiany strumienia pola magnesu przez zwoje. Uproszczenia: brak oporu i samoindukcji, elektrony są ogromne i szybkie. Magnes można przeciągać.'
+height: 430
+controls:
+  - { id: ruch, label: Magnes sam się rusza, type: toggle, value: false }
+  - { id: tempo, label: Tempo, type: slider, min: 0.2, max: 2, step: 0.1, value: 1 }
+  - id: biegun
+    label: Biegun zwrócony do cewki
+    type: choice
+    value: n
+    options:
+      - { value: n, label: N }
+      - { value: s, label: S }
+  - { id: pokaz-pole, label: Pole elektryczne, type: toggle, value: false }
+steps:
+  - title: 'Przypomnij: obwód bez baterii'
+    text: 'Cewka, żaróweczka i wskaźnik prądu tworzą zamknięty obwód, w którym nie ma żadnego źródła napięcia. Magnes leży daleko. Wskazówka stoi na zerze.'
+    state: { scenka: daleko, ruch: false, pokaz-pole: false }
+  - title: 'Pytanie 1: magnes w środku cewki'
+    text: 'Magnes leży tuż przy cewce i jego pole już przenika zwoje – a prądu nie ma. Za chwilę wsuniemy go do środka, gdzie pole jest najsilniejsze, i tam zostawimy. Czy żaróweczka zaświeci na stałe?'
+    state: { scenka: obok, ruch: false, pokaz-pole: false }
+  - title: 'Sprawdź 1: tylko błysk'
+    text: 'Żaróweczka błysnęła wyłącznie **w czasie ruchu**. Gdy magnes stanął, wskazówka wróciła na zero, choć strumień pola przez cewkę jest teraz największy. Napięcie indukuje nie sam strumień, lecz jego **zmiana w czasie**.'
+    state: { scenka: wsun, ruch: false, pokaz-pole: false }
+  - title: 'Pytanie 2: wysuwamy magnes'
+    text: 'Magnes spoczywa w cewce. Teraz go wysuniemy. W którą stronę wychyli się wskazówka – tak samo jak przy wsuwaniu czy przeciwnie? Spróbuj uzasadnić odpowiedź regułą Lenza.'
+    state: { scenka: w-srodku, ruch: false, pokaz-pole: false }
+  - title: 'Sprawdź 2: przeciwny kierunek prądu'
+    text: 'Przy wsuwaniu strumień rósł, przy wysuwaniu maleje – prąd płynie w drugą stronę. Za każdym razem cewka staje się elektromagnesem, który **przeszkadza** ruchowi: odpycha nadjeżdżający biegun i przyciąga odjeżdżający. Trzeba więc wykonać pracę, i to ona zamienia się w energię elektryczną.'
+    state: { scenka: wysun, ruch: false, pokaz-pole: false }
+  - title: 'Pytanie 3: dwa razy szybciej'
+    text: 'Magnes jeździ teraz powoli tam i z powrotem, a żaróweczka ledwie się żarzy. Podwoimy tempo ruchu. Czy żaróweczka zaświeci dwa razy jaśniej, czy zmiana będzie większa?'
+    state: { scenka: tam-i-z-powrotem, ruch: false, tempo: 0.6, pokaz-pole: false }
+  - title: 'Sprawdź 3: szybciej znaczy mocniej'
+    text: 'Ta sama zmiana strumienia zachodzi w dwa razy krótszym czasie, więc napięcie jest dwa razy większe. Moc wydzielana w żaróweczce rośnie z kwadratem napięcia – około czterokrotnie. Zauważ też, że wskazówka wychyla się na przemian w obie strony: tak powstaje prąd przemienny w prądnicy.'
+    state: { scenka: tam-i-z-powrotem, ruch: false, tempo: 1.2, pokaz-pole: false }
+  - title: 'Twoja kolej: odwróć magnes'
+    text: 'Złap magnes i poruszaj nim samodzielnie. Potem przełącz biegun zwrócony do cewki na S. Zanim ruszysz magnesem, przewidź, co zmieni się we wskazaniach.'
+    state: { scenka: swobodnie, ruch: false, pokaz-pole: false }
+parts:
+  - id: cewka
+    name: Cewka
+    text: 'Kilkanaście zwojów miedzianego drutu. Napięcia indukowane w zwojach się dodają – dlatego o napięciu transformatora decyduje liczba zwojów.'
+  - id: magnes
+    name: Magnes
+    text: 'Magnes sztabkowy z biegunami N i S. Fioletowe linie to jego pole; liczba linii przechodzących przez zwoje obrazuje strumień.'
+  - id: zarowka
+    name: Żaróweczka
+    text: 'Świeci tym jaśniej, im większe napięcie indukuje się w cewce. Jedynym źródłem energii jest praca wykonana przy poruszaniu magnesu.'
+  - id: wskaznik
+    name: Wskaźnik prądu
+    text: 'Miernik z zerem pośrodku. Strona wychylenia pokazuje kierunek prądu indukcyjnego.'
+  - id: elektrony
+    name: Elektrony
+    text: 'Ruszają tylko wtedy, gdy strumień pola przez cewkę się zmienia – i wszystkie naraz, w całym obwodzie.'
+  - id: pole-e
+    name: Wirowe pole elektryczne
+    text: 'Powstaje wokół zmieniającego się pola magnetycznego i popycha elektrony wzdłuż drutu. Włącz przełącznik „Pole elektryczne”, żeby je zobaczyć.'
+```
+
+```scene
+model: fizyka/foton-i-elektron
+title: 'Przypomnij → sprawdź: foton i elektron'
+caption: 'Płytka w modelu jest z cezu ($W \approx 2{,}1\text{ eV}$). Słupek pokazuje energię jednego fotonu w porównaniu z fotonem czerwonym (1 ×), biały pierścień – pracę wyjścia. Fotony i elektrony są ogromnie powiększone.'
+height: 460
+controls:
+  - id: barwa
+    label: Światło
+    type: choice
+    value: zielone
+    options:
+      - { value: podczerwien, label: podczerwień }
+      - { value: czerwone, label: czerwone }
+      - { value: zielone, label: zielone }
+      - { value: niebieskie, label: niebieskie }
+      - { value: nadfiolet, label: nadfiolet }
+  - { id: jasnosc, label: Jasność lampy, type: slider, min: 0, max: 100, step: 1, value: 45, unit: "%" }
+  - { id: ksiegowosc, label: Księgowość energii, type: toggle, value: false }
+steps:
+  - title: 'Przypomnij: jeden foton, jeden elektron'
+    text: 'Zielone światło ($530\text{ nm}$) pada na cez. Każdy foton niesie $E = \frac{h c}{\lambda} \approx 2{,}3\text{ eV}$ i oddaje wszystko jednemu elektronowi. To odrobinę więcej niż praca wyjścia $W \approx 2{,}1\text{ eV}$, więc elektrony wylatują – powoli.'
+    state: { barwa: zielone, jasnosc: 45, ksiegowosc: false }
+  - title: 'Pytanie 1: zmieniamy barwę'
+    text: 'Za chwilę zielone światło zastąpimy niebieskim ($460\text{ nm}$) o tej samej jasności. Co się zmieni: liczba wybijanych elektronów, ich prędkość, czy jedno i drugie? Oszacuj też $E_{k,\text{maks}}$.'
+    state: { barwa: zielone, jasnosc: 45, ksiegowosc: false }
+  - title: 'Sprawdź 1: rośnie energia elektronów'
+    text: 'Foton niebieski ma ok. $2{,}7\text{ eV}$. Na wyjście z metalu nadal idzie $2{,}1\text{ eV}$, więc na ruch zostaje $E_{k,\text{maks}} \approx 0{,}6\text{ eV}$ zamiast $0{,}2\text{ eV}$ – elektrony wylatują szybciej. Fotonów na sekundę jest tyle samo, więc elektronów też.'
+    focus: energia
+    state: { barwa: niebieskie, jasnosc: 45, ksiegowosc: true }
+  - title: 'Pytanie 2: przyciemniamy lampę'
+    text: 'Niebieska lampa świeci teraz kilkakrotnie słabiej. Czy elektrony będą wylatywać wolniej? Czy przy bardzo słabym świetle trzeba poczekać, aż elektron „uzbiera” energię?'
+    state: { barwa: niebieskie, jasnosc: 45, ksiegowosc: false }
+  - title: 'Sprawdź 2: rzadziej, ale tak samo szybko'
+    text: 'Elektronów jest mniej, bo mniej jest fotonów. Każdy trafiony elektron wylatuje jednak od razu i z tą samą energią, bo porcja $h f$ się nie zmieniła. Jasność decyduje o **liczbie** elektronów, częstotliwość – o ich **energii**.'
+    state: { barwa: niebieskie, jasnosc: 8, ksiegowosc: false }
+  - title: 'Pytanie 3: nadfiolet'
+    text: 'Foton nadfioletu o długości fali $300\text{ nm}$ niesie ok. $4{,}1\text{ eV}$. Ile wyniesie $E_{k,\text{maks}}$ elektronów wybitych z cezu? Ile razy to więcej niż dla światła niebieskiego?'
+    state: { barwa: niebieskie, jasnosc: 45, ksiegowosc: false }
+  - title: 'Sprawdź 3: równanie Einsteina'
+    text: '$E_{k,\text{maks}} = h f - W \approx 4{,}1\text{ eV} - 2{,}1\text{ eV} = 2{,}0\text{ eV}$ – ponad trzy razy więcej niż dla światła niebieskiego, choć energia fotonu wzrosła tylko półtora raza. Praca wyjścia jest stałą „opłatą”, więc cała nadwyżka trafia do energii kinetycznej.'
+    focus: energia
+    state: { barwa: nadfiolet, jasnosc: 45, ksiegowosc: true }
+  - title: Twoja kolej
+    text: 'Sprawdź pozostałe barwy przy różnych jasnościach i ułóż własne pytanie typu „co się stanie, gdy…” dla osoby z ławki. Odpowiedź uzasadnij równaniem $h f = W + E_{k,\text{maks}}$.'
+    state: { barwa: zielone, jasnosc: 60, ksiegowosc: false }
+parts:
+  - id: lampa
+    name: Lampa
+    text: 'Jasność zmienia liczbę fotonów na sekundę, barwa – energię każdego z nich.'
+  - id: foton
+    name: Foton
+    text: 'Kwant światła o energii $E = h f = \frac{h c}{\lambda}$. Oddaje ją w całości jednemu elektronowi.'
+  - id: metal
+    name: Płytka z cezu
+    text: 'Metal o małej pracy wyjścia, $W \approx 2{,}1\text{ eV}$. Każdy metal ma własną wartość $W$.'
+  - id: elektrony
+    name: Elektrony
+    text: 'Elektrony przy powierzchni metalu. Trafiony elektron albo od razu wylatuje, albo oddaje energię sieci metalu jako ciepło.'
+  - id: zbieracz
+    name: Zbieracz
+    text: 'Elektroda zbierająca wybite elektrony. Ich liczba na sekundę to natężenie prądu fotoelektrycznego.'
+  - id: energia
+    name: Energia jednego fotonu
+    text: 'Z włączoną „księgowością” słupek dzieli się na część „na wyjście” ($W$) i część „na ruch” ($E_{k,\text{maks}}$).'
+  - id: prog
+    name: Próg – praca wyjścia
+    text: 'Poziom, który musi przekroczyć energia pojedynczego fotonu, żeby elektron opuścił metal.'
 ```
 
 ## Wielki słowniczek polsko-angielski i fiszki symboli

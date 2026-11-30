@@ -75,6 +75,51 @@ Wybierz z zespołem (albo wylosuj!) jedną z poniższych tez. Zauważ, że w ka�
 
 ## Jak oceniać źródła i dokumentować bibliografię?
 
+```scene
+model: chemia/metoda-naukowa
+title: 'Przypomnij sobie w obrazie: te same dane, dwa wrażenia'
+caption: 'Przykład z lekcji o błędach poznawczych (zgłoszenia alergii, dane przykładowe). W debacie obie strony pokażą wykresy – sprawdzaj oś i zakres danych.'
+height: 460
+params: { widok: wykres }
+controls:
+  - id: os
+    label: Oś pionowa
+    type: choice
+    value: ucieta
+    options: [{ value: ucieta, label: od 970 }, { value: zero, label: od zera }]
+  - id: lata
+    label: Dane
+    type: choice
+    value: wybrane
+    options: [{ value: wybrane, label: trzy wybrane lata }, { value: wszystkie, label: 2016–2024 }]
+steps:
+  - title: Wykres, który „krzyczy”
+    text: 'Trzy słupki i wyraźny wzrost. Czy taki wykres wystarczy jako **dane** w argumencie T–D–M–W?'
+    state: { os: ucieta, lata: wybrane, kontekst: false }
+  - title: Sprawdź oś
+    text: 'Oś pionowa zaczyna się od 970, a nie od zera. Po jej poprawieniu różnica między słupkami prawie znika.'
+    state: { os: zero, lata: wybrane, kontekst: false }
+    focus: os-pionowa
+  - title: Sprawdź zakres danych
+    text: 'Pełna seria pokazuje wahania w górę i w dół. Trzy lata wybrano tak, żeby pasowały do tezy.'
+    state: { os: zero, lata: wszystkie, kontekst: false }
+    focus: slupki
+  - title: Pytania do każdego wykresu w debacie
+    text: 'Od czego zaczyna się oś? Jaki okres i jakie jednostki pokazano? Kto zebrał dane? Te same pytania zadaj wykresom swojego zespołu.'
+    state: { os: zero, lata: wszystkie, kontekst: false }
+    focus: porownanie
+parts:
+  - id: os-pionowa
+    name: Oś pionowa
+    text: 'Ucięta oś powiększa małe różnice.'
+  - id: slupki
+    name: Słupki
+    text: 'Wybrane lata albo pełna seria.'
+  - id: porownanie
+    name: Porównanie
+    text: 'Rzeczywista zmiana w procentach i stosunek wysokości słupków.'
+```
+
 Nawet najlepiej brzmiący argument runie w sekundę, jeśli przeciwnik zapyta: *„Skąd macie tę liczbę?”*, a odpowiedzią będzie *„Z filmiku na TikToku”*. Korzystaj ze sprawdzonej hierarchii wiarygodności:
 
 | Poziom wiarygodności | Przykłady źródeł | Jak traktować takie źródło w debacie? |

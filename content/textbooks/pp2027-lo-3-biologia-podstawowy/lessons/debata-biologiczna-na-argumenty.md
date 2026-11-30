@@ -122,6 +122,47 @@ text: 'Jeśli w klasie wylosujecie, kto broni tezy, a kto jej się sprzeciwia, w
 
 Poniżej znajdziesz pięć gotowych tematów do klasowej debaty – po jednym z każdego kluczowego działu biologii. Każda karta podpowiada, jakie mechanizmy biologiczne mogą zbadać obie strony.
 
+Zanim wybierzesz kartę, przypomnij sobie w obrazie mechanizm z pierwszej z nich – dobór naturalny bakterii pod presją antybiotyku.
+
+```scene
+model: biologia/lekoopornosc
+title: 'Przypomnij sobie w obrazie: antybiotyk wybiera oporne bakterie'
+caption: 'Model zakażenia u jednej osoby – ten sam mechanizm doboru działa w fermie, gdzie zwierzęta dostają antybiotyk. Każda pałeczka to ogromna liczba bakterii; liczby i tempo są umowne.'
+height: 480
+start: steps
+params: { dzien: 0, kuracja: 7, odtwarzaj: false }
+steps:
+  - title: Zmienność jest od początku
+    text: 'Prawie wszystkie bakterie są **wrażliwe** na antybiotyk (niebieskie). Kilka jest **opornych** (bursztynowe) – przypadkowa mutacja pojawiła się, zanim ktokolwiek sięgnął po lek.'
+    state: { dzien: 0, kuracja: 7, odtwarzaj: false }
+  - title: Lek usuwa wrażliwe
+    text: 'Fioletowe kropki to cząsteczki leku. Wrażliwe bakterie giną masowo, oporne – dużo wolniej. Lek nie tworzy oporności, tylko **wybiera** te, które już ją mają.'
+    state: { dzien: 2.5, kuracja: 7, odtwarzaj: false }
+  - title: Zostają oporne
+    text: 'Gdy lek działa za krótko albo za słabo, ocalałe oporne bakterie mają środowisko dla siebie i odbudowują populację – teraz prawie całą oporną.'
+    state: { kuracja: 3, dzien: 10, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Zbuduj z tego ogniwo „mechanizm” dla Propozycji w karcie o antybiotykach w hodowli zwierząt. Jaki kontrargument może podnieść Opozycja i jak na niego odpowiesz?'
+    state: { dzien: 0, kuracja: 7, odtwarzaj: false }
+parts:
+  - id: wrazliwe
+    name: Bakterie wrażliwe
+    text: 'Antybiotyk szybko je zabija. Na początku stanowią prawie całą populację.'
+  - id: oporne
+    name: Bakterie oporne
+    text: 'Mają mutację (albo gen przejęty od innej bakterii), przez którą lek działa na nie słabiej. Ich potomstwo dziedziczy tę cechę.'
+  - id: antybiotyk
+    name: Antybiotyk
+    text: 'Fioletowe kropki pokazują stężenie leku w kolejnych dniach.'
+  - id: wykres
+    name: Liczba bakterii
+    text: 'Niebieskie pole – bakterie wrażliwe, bursztynowe – oporne.'
+controls:
+  - { id: kuracja, label: Dni z antybiotykiem, type: slider, min: 0, max: 7, step: 1, value: 7 }
+  - { id: dzien, label: Dzień, type: slider, min: 0, max: 10, step: 0.1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
+
 | Obszar | Przykładowa teza debaty | Trop dla Propozycji (ZA) | Trop dla Opozycji (PRZECIW) |
 | :--- | :--- | :--- | :--- |
 | **Ewolucja** | *Antybiotyki w hodowli zwierząt powinny podlegać ścisłym limitom i zakazowi profilaktycznego podawania zdrowym stadom.* | Mechanizm doboru naturalnego w populacjach bakterii: stała ekspozycja na niskie dawki selekcjonuje szczepy wielolekooporne, które przez żywność i środowisko trafiają do ludzi. | Ryzyko wyższej śmiertelności zwierząt przy nagłych epidemiach w dużych fermach, wzrost kosztów produkcji mięsa i konieczność wcześniejszej przebudowy warunków chowu. |

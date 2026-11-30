@@ -58,6 +58,66 @@ steps:
 done: Rola AI w medycynie – od modelu po aptekę!
 ```
 
+```scene
+model: biologia/bioinformatyka
+title: Fałszywy skrót – czego naprawdę nauczył się model?
+caption: 'Schemat zdjęć RTG: dwa płuca, zmiana to jasna plamka. Trafność liczona z 10 zdjęć testowych widocznych w scenie – to inny, mniejszy przykład niż w zadaniu niżej.'
+height: 460
+start: steps
+params: { widok: ai, dane: A, trening: false, test: brak }
+steps:
+  - title: Dane treningowe
+    text: 'Lekarze ze szpitala A opisali zdjęcia: „zmiana” albo „zdrowe”. Na każdym zdjęciu ze zmianą jest w rogu litera **P** – znak przenośnego aparatu, którego używa się u najciężej chorych.'
+    focus: dane-treningowe
+    state: { dane: A, trening: false, test: brak }
+  - title: Model szuka najprostszego wzoru
+    text: 'Sieć neuronowa nie wie, czym jest płuco. Szuka cechy, która najlepiej odróżnia opisane zdjęcia – a litera P zawsze stoi przy zmianie.'
+    focus: uwaga-modelu
+    state: { dane: A, trening: true, test: brak }
+  - title: Test w tym samym szpitalu
+    text: 'Nowe zdjęcia ze szpitala A – też z literą P. Model trafia 10 z 10 i wygląda na genialny.'
+    focus: trafnosc
+    state: { dane: A, trening: true, test: A }
+  - title: Test w innym szpitalu
+    text: 'W szpitalu B nikt nie oznacza zdjęć literą P. Trafność spada do 6 z 10: model nauczył się **fałszywego skrótu**, a nie wyglądu zmiany w płucu.'
+    focus: test
+    state: { dane: A, trening: true, test: B }
+  - title: Dane z wielu ośrodków
+    text: 'Trening na zdjęciach z wielu szpitali i aparatów, bez nieistotnych oznaczeń: model patrzy na plamkę w płucu i w szpitalu B trafia 9 z 10.'
+    focus: uwaga-modelu
+    state: { dane: rozne, trening: true, test: B }
+  - title: Decyduje lekarz
+    text: 'Jedną słabą zmianę model przeoczył. Dlatego AI jest „drugą parą oczu”, a diagnozę stawia lekarz, który zna całą historię pacjenta.'
+    focus: trafnosc
+    state: { dane: rozne, trening: true, test: B }
+  - title: Twoja kolej
+    text: 'Ustaw dane treningowe i szpital testowy. Dlaczego medyczny model AI trzeba sprawdzać w wielu niezależnych ośrodkach?'
+    state: { dane: A, trening: true, test: brak }
+parts:
+  - id: dane-treningowe
+    name: Dane treningowe
+    text: 'Opisane przez lekarzy zdjęcia, na których model się uczy – razem ze wszystkimi przypadkowymi wzorami.'
+  - id: uwaga-modelu
+    name: Na co patrzy model
+    text: 'Cecha, którą model uznał za najważniejszą. Jeśli w danych jest skrót (np. litera w rogu), model może nauczyć się właśnie jego.'
+  - id: test
+    name: Test na nowych zdjęciach
+    text: 'Ramka = model widzi zmianę. ✓ – zgodnie z opisem lekarza, ✕ – pomyłka.'
+  - id: trafnosc
+    name: Trafność
+    text: 'Ile zdjęć testowych model ocenił tak jak lekarz. Liczy się test na danych, których model wcześniej nie widział.'
+controls:
+  - id: dane
+    label: Dane treningowe
+    type: choice
+    options: [{ value: A, label: szpital A (z literą P) }, { value: rozne, label: wiele szpitali }]
+  - { id: trening, label: Model wytrenowany, type: toggle, value: false }
+  - id: test
+    label: Test
+    type: choice
+    options: [{ value: brak, label: bez testu }, { value: A, label: szpital A }, { value: B, label: szpital B }]
+```
+
 ```callout
 kind: uwaga
 title: Czego AI w medycynie NIE potrafi i dlaczego lekarz jest niezastąpiony?
@@ -80,6 +140,56 @@ text: '**Biomimetyka** (z gr. *bios* – życie, *mimesis* – naśladowanie), n
 ```
 
 Przyjrzyjmy się pięciu najsłynniejszym rozwiązaniom, w których **mikroskopowy szczegół z przyrody** rozwiązał bardzo konkretny problem techniczny.
+
+```scene
+model: biologia/biomimetyka-galeria
+title: Natura i technika – ta sama zasada
+caption: 'Rysunki schematyczne, bez zachowania skali. Przełącznik „Powiększenie” pokazuje zasadę działania – element, który ją niesie, ma ten sam kolor w naturze i w technice. Gekona w galerii nie ma – opisuje go punkt 5.'
+height: 460
+start: steps
+params: { widok: galeria, para: lopian, lupa: false }
+steps:
+  - title: Łopian i rzep
+    text: 'Owoc łopianu czepia się sierści i ubrań. George de Mestral obejrzał go pod mikroskopem w 1941 roku – i wymyślił **rzepy**.'
+    state: { para: lopian, lupa: false }
+  - title: Haczyki i pętelki
+    text: 'W powiększeniu widać elastyczne **haczyki**, które zaczepiają się o **pętelki**. Taśma rzepu ma to samo: mikrohaczyki z jednej strony, pętelki z drugiej.'
+    focus: zasada
+    state: { para: lopian, lupa: true }
+  - title: Liść lotosu
+    text: 'Mikrowypustki pokryte woskiem więżą poduszkę powietrza: kropla dotyka liścia w niewielu punktach, zwija się w kulkę i stacza, zabierając brud. To **superhydrofobowość**.'
+    focus: natura
+    state: { para: lotos, lupa: true }
+  - title: Dziób zimorodka
+    text: 'Smukły klin rozsuwa ośrodek zamiast w niego uderzać. Przód pociągu Shinkansen o takim kształcie: koniec huku w tunelach, o 15% mniej prądu i o 10% większa prędkość.'
+    focus: korzysc
+    state: { para: zimorodek, lupa: true }
+  - title: Skóra rekina
+    text: 'Ząbki skórne z podłużnymi **mikrorowkami** porządkują przepływ przy powierzchni i zmniejszają opór tarcia. Folie *riblets* na kadłubach oszczędzają paliwo.'
+    state: { para: rekin, lupa: true }
+  - title: Twoja kolej
+    text: 'Przełączaj pary i powiększenie. Inżynier kopiuje kształt i zasadę – nie materiał organizmu. Pokaż to na jednym przykładzie.'
+    state: { para: lotos, lupa: false }
+parts:
+  - id: natura
+    name: Natura
+    text: 'Rozwiązanie, które organizmy wykształciły w toku ewolucji.'
+  - id: technika
+    name: Technika
+    text: 'Wynalazek, który kopiuje zasadę działania i kształt, a nie materiał organizmu.'
+  - id: zasada
+    name: Zasada działania
+    text: 'To, co inżynierowie podpatrzyli w przyrodzie. W powiększeniu wyróżnione tym samym kolorem po obu stronach.'
+  - id: korzysc
+    name: Korzyść
+    text: 'Mniej energii, paliwa, wody i surowców.'
+controls:
+  - id: para
+    label: Para
+    type: choice
+    options: [{ value: lopian, label: łopian → rzep }, { value: lotos, label: lotos → powłoka }, { value: zimorodek, label: zimorodek → Shinkansen }, { value: rekin, label: rekin → folia }]
+  - { id: lupa, label: Powiększenie (zasada), type: toggle, value: false }
+```
 
 ### 1. Owoce łopianu → rzepy (Velcro)
 

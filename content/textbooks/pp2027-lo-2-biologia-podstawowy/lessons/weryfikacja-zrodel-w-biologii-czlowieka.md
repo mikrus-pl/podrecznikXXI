@@ -35,6 +35,57 @@ Zanim sprawdzisz jakiekolwiek źródło, warto zrozumieć cztery pułapki, w kt�
    - **Mit: „Cudowny preparat w tydzień podkręci Twoją odporność na 200%”.**
      *Co mówi biologia?* Układ odpornościowy nie jest silnikiem, który trzeba bez końca „podkręcać” – jego niekontrolowane, nadmierne pobudzenie wywołuje **alergie** (atak na nieszkodliwe pyłki lub pokarmy) i **choroby autoimmunologiczne** (niszczenie własnych tkanek)! Sprawną odporność wspiera równowaga: sen, szczepienia, ruch, różnorodna dieta z błonnikiem dla mikrobioty i unikanie używek.
 
+### Przypomnij sobie w obrazie: po co próba kontrolna?
+
+Zanim ocenisz cudze badania, przypomnij sobie na prostym doświadczeniu, co odróżnia dowód od anegdoty.
+
+```scene
+model: biologia/eksperyment-drozdze
+title: Dwie kolby – jedna różnica
+caption: 'Doświadczenie z klasy I: drożdże z cukrem (próba badawcza) i bez cukru (próba kontrolna) w tej samej kąpieli wodnej. Tempo jest umowne.'
+height: 480
+start: steps
+controls:
+  - { id: czas, label: Czas od początku, type: slider, min: 0, max: 30, step: 1, value: 0, unit: min }
+  - { id: temperatura, label: Temperatura wody, type: slider, min: 0, max: 70, step: 1, value: 30, unit: "°C" }
+  - { id: cukierB, label: Cukier także w kolbie B, type: toggle }
+steps:
+  - title: Anegdota
+    text: 'Ktoś mówi: „Dosypałem cukru i balonik urósł – cukier działa!”. Patrz tylko na kolbę A. Skąd wiesz, że balonik nie urósłby i bez cukru, na przykład od ciepłej wody?'
+    focus: proba-badawcza
+    state: { czas: 25, temperatura: 30, cukierB: false }
+  - title: Próba kontrolna
+    text: 'Kolba B różni się **jednym** czynnikiem: nie ma w niej cukru. Reszta jest taka sama – drożdże, woda, temperatura, czas. Dopiero porównanie obu kolb pozwala przypisać skutek cukrowi.'
+    focus: proba-kontrolna
+    state: { czas: 25, temperatura: 30, cukierB: false }
+  - title: Te same warunki
+    text: 'Obie kolby stoją w jednej kąpieli wodnej. Gdyby różniły się też temperaturą, nie dałoby się rozdzielić wpływu cukru i ciepła.'
+    focus: termometr
+    state: { czas: 25, temperatura: 30, cukierB: false }
+  - title: Zepsuta kontrola
+    text: 'Dosyp cukru także do kolby B. Obie zachowują się tak samo – i z takiego doświadczenia nic już nie wynika. Tak samo jest w badaniach leków: bez grupy kontrolnej (placebo) nie wiadomo, co naprawdę zadziałało.'
+    state: { czas: 25, temperatura: 30, cukierB: true }
+parts:
+  - id: proba-badawcza
+    name: Próba badawcza
+    text: 'Zawiera badany czynnik – tutaj cukier.'
+  - id: proba-kontrolna
+    name: Próba kontrolna
+    text: 'Taka sama jak badawcza, ale bez badanego czynnika. W badaniach klinicznych jej odpowiednikiem jest grupa otrzymująca placebo.'
+  - id: balony
+    name: Baloniki
+    text: 'Mierzalny wynik: objętość gazu wydzielonego przez drożdże.'
+  - id: pecherzyki
+    name: Pęcherzyki gazu
+    text: 'Dwutlenek węgla z fermentacji.'
+  - id: termometr
+    name: Termometr
+    text: 'Pilnuje, żeby obie próby miały tę samą temperaturę.'
+  - id: kapiel-wodna
+    name: Kąpiel wodna
+    text: 'Wspólne warunki dla obu prób.'
+```
+
 ## Piramida dowodów naukowych – nie wszystkie „badania” są równe!
 
 W internecie często padają magiczne słowa: *„Naukowcy udowodnili!”*. Ale jakie dokładnie badanie przeprowadzono? Jedno doświadczenie na komórkach w probówce waży zupełnie inaczej niż analiza kilkudziesięciu badań klinicznych na dziesiątkach tysięcy pacjentów. W **medycynie opartej na faktach (EBM**, ang. *evidence-based medicine*) porządkuje się dowody w tzw. **piramidę dowodów naukowych** – im wyższe piętro, tym silniejszy i mniej podatny na błędy wniosek:

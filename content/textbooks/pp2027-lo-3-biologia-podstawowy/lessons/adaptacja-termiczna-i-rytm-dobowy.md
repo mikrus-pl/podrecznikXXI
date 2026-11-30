@@ -25,16 +25,71 @@ Wiele osób sądzi, że zdrowy człowiek ma równo $36{,}6^\circ\text{C}$ o każ
 
 ```text
 Temp. rdzenia (st. C)
-37,2 |                                         ***
-37,0 |                                    *****   ***
-36,8 |                             *******           **
-36,6 |**                     ******                    ***
-36,4 |  ***            ******                             **
-36,2 |     ****  ******  <-- MINIMUM (ok. 4:00-5:00)
-36,0 +-----+-----+-----+-----+-----+-----+-----+-----+-----> Godzina
-         00:00 04:00 08:00 12:00 16:00 18:00 20:00 24:00
-                                       ^
-                                       MAKSIMUM (ok. 17:00-19:00)
+37,2 |                                    *
+37,0 |                            ******** ******
+36,8 |                        ****               ***
+36,6 |*                   ****                      ***
+36,4 | ****          *****
+36,2 |     **********
+36,0 |+-------+-------+-------+-------+-------+-------+> godzina
+    00:00   04:00   08:00   12:00   16:00   20:00   24:00
+               ^                          ^
+         MINIMUM (ok. 4:00-5:00)  MAKSIMUM (ok. 17:00-19:00)
+```
+
+```scene
+model: biologia/rytm-dobowy
+title: Doba od południa do południa – temperatura i melatonina
+caption: 'Schemat: krzywe pokazują typowy przebieg u osoby, która śpi w nocy i rano widzi światło dzienne; melatonina bez jednostek. Przeciągnij kursor po osi godzin albo naciśnij „Odtwórz dobę” (ten sam przycisk zatrzymuje).'
+height: 480
+start: steps
+params: { temperatura: true, ekranDo: 19, swiatloRano: true, godzina: 12 }
+steps:
+  - title: Południe
+    text: 'Pomarańczowa linia to **temperatura rdzenia** w ciągu doby, fioletowa – **melatonina** we krwi. W południe rdzeń ma ok. 36,7 °C i temperatura rośnie, a melatoniny prawie nie ma.'
+    state: { godzina: 12 }
+  - title: 'Szczyt ok. 18:00'
+    text: '**Maksimum dobowe** – ok. 37,1 °C. Mięśnie są najlepiej ukrwione, impulsy nerwowe biegną najszybciej – stąd wiele rekordów sportowych późnym popołudniem.'
+    state: { godzina: 18 }
+  - title: Zmrok i melatonina
+    text: 'Po zmroku zegar w podwzgórzu (**SCN**) przestaje hamować szyszynkę i melatonina rośnie. Rozszerza naczynia dłoni i stóp, ciepło ucieka, a temperatura rdzenia spada – to dla mózgu sygnał „można zasnąć”.'
+    focus: melatonina
+    state: { godzina: 22 }
+  - title: Minimum nad ranem
+    text: 'Ok. 4:30 temperatura spada do **minimum** – ok. 36,2 °C – a melatoniny jest najwięcej. Metabolizm jest najwolniejszy w ciągu doby: stąd chłód i senność o tej porze.'
+    state: { godzina: 4.5 }
+  - title: Światło rano
+    text: 'O 7:00 światło dzienne trafia do oka. Komórki siatkówki z melanopsyną, najczulsze na barwę niebieską, dają znać zegarowi: „dzień!”. Melatonina szybko spada, a temperatura rośnie już od świtu.'
+    focus: oko
+    state: { godzina: 7.5 }
+  - title: Fala, nie kreska
+    text: 'Różnica między szczytem a dołkiem wynosi tu ok. 0,9 °C – w zakresie 0,5–1,0 °C. Nastawa termostatu w podwzgórzu faluje każdej doby w rytmie zegara.'
+    focus: temperatura
+    state: { godzina: 13 }
+  - title: Twoja kolej
+    text: 'Naciśnij „Odtwórz dobę” i obserwuj obie krzywe. W których godzinach temperatura spada najszybciej i co robi wtedy melatonina?'
+    state: { godzina: 12 }
+parts:
+  - id: temperatura
+    name: Temperatura rdzenia
+    text: 'Temperatura mózgu i narządów wewnętrznych. Minimum ok. 4:00–5:00 (ok. 36,1–36,3 °C), maksimum ok. 17:00–19:00 (ok. 37,0–37,2 °C).'
+  - id: melatonina
+    name: Melatonina
+    text: 'Hormon szyszynki wydzielany po zmroku. Rozszerza naczynia dłoni i stóp, dzięki czemu rdzeń oddaje ciepło przed snem.'
+  - id: zegar
+    name: Zegar biologiczny (SCN)
+    text: 'Jądro nadskrzyżowaniowe w podwzgórzu – ok. 20 000 neuronów nad skrzyżowaniem nerwów wzrokowych. Steruje rytmem szyszynki i nastawą termostatu.'
+  - id: oko
+    name: Oko
+    text: 'Komórki zwojowe siatkówki z melanopsyną mierzą natężenie światła (najczulsze na niebieskie) i przekazują sygnał prosto do SCN.'
+  - id: szyszynka
+    name: Szyszynka
+    text: 'Wydziela melatoninę do krwi, gdy zegar przestaje ją hamować – po zmroku.'
+  - id: pasek-swiatla
+    name: Światło w ciągu doby
+    text: 'Jakie światło trafia do oczu o danej porze: dzień, ciepła lampka wieczorem, ciemność w czasie snu.'
+controls:
+  - { id: godzina, label: Godzina, type: slider, min: 0, max: 23.75, step: 0.25, value: 12, unit: h }
 ```
 
 Przyjrzyj się dwóm najważniejszym punktom na tej krzywej:

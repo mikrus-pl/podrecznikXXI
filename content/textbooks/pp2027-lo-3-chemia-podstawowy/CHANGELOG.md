@@ -1,5 +1,21 @@
 # Historia zmian – Chemia, klasa III LO (zakres podstawowy, PP 2027)
 
+## 1.1.0 – 2026-11-30
+
+### Dodano
+- Sceny interaktywne we wszystkich 14 lekcjach (19 osadzeń); teksty lekcji zostały – doszły bloki `scene` i zdania-pomosty.
+- Nowe sceny: `polimeryzacja-addycyjna` (otwieranie wiązań C=C i mer w nawiasie), `cis-tluszcze-i-micele-mydla` (upakowanie łańcuchów nasyconych i cis, micela, twarda woda), `estryfikacja-kwas-i-alkohol` (skąd pochodzi woda – oznaczenie ¹⁸O).
+- Istniejące sceny z nowymi krokami: `alkany-i-alkohole`, `dysocjacja`, `eksperyment-drozdze`, `skala-ph-i-zobojetnianie`, `wieza-destylacyjna-i-spalanie`, `metoda-naukowa`, `bilans-i-masa-reakcji`, `synapsa`.
+
+### Poprawiono
+- „Mydła…”: *Sodium Palmitate* (było: *Sodium Palmate*, przez co odpowiedź w zadaniu 2 była błędna).
+- „Leki…”: „sole metali” (było: „metale ciężkie”); aspiryna przeciwwskazana u dzieci poniżej 12. roku życia (było: „bezwzględny zakaz”).
+- „Kwasy karboksylowe…”: kwasy częściowo dysocjują; kwas mrówkowy – mrówki i pokrzywa (jad pszczeli to głównie białka).
+- „Polimery…”, quiz: „jak w etanie czy propanie” (metan nie ma wiązania C–C).
+- „Tłuszcze…”: udział nasyconych reszt osobno dla oleju kokosowego i masła kakaowego; obok trzech kwasów także linolowy.
+- „Używki…”: „w oddychaniu komórkowym”; głód nikotynowy odróżniony od tolerancji; neutralna forma w schemacie.
+- „Estry…”: octan etylu rozpuszcza się w wodzie słabo (ok. 8 g w 100 g); „Tworzywa…”: PCW ma polarne wiązania C–Cl, guma wulkanizowana to elastomer; „Wielcy chemicy…”: protokół montrealski – stopniowe wycofanie freonów.
+
 ## 1.0.0 – 2026-11-30
 - Pierwsze pełne wydanie podręcznika dla klasy III LO w zakresie podstawowym (4 rozdziały, 14 lekcji).
 - Pełne pokrycie działu Chemia organiczna w życiu człowieka wraz z projektami mydlarskim, debatą społeczną oraz analizą etyczną odkryć chemicznych.

@@ -31,6 +31,67 @@ I tu niemal każdemu nasuwa się naturalne pytanie: **dlaczego iloczyn? dlaczego
 
 ## Obrót trójkąta o 90° i pełny dowód warunku a₁ · a₂ = −1
 
+```scene
+model: matematyka/prostopadlosc-obrot-o-90
+title: Ćwierć obrotu schodka
+caption: 'Przycisk w scenie (albo suwak „Obrót”) obraca schodek prostej k wokół punktu O. Wierzchołek schodka możesz przeciągać po kratkach albo ustawić suwakami p i q.'
+height: 470
+controls:
+  - { id: obrot, label: Obrót, type: slider, min: 0, max: 90, step: 5, value: 0, unit: '°' }
+  - { id: p, label: 'p – kroki w prawo', type: slider, min: 1, max: 5, step: 1, value: 3 }
+  - { id: q, label: 'q – kroki w górę', type: slider, min: -4, max: 5, step: 1, value: 2 }
+steps:
+  - title: Schodek prostej k
+    text: 'Prosta $k$ przechodzi przez $(0, 0)$ i $(3, 2)$: $3$ kroki w prawo, $2$ w górę. Jej współczynnik kierunkowy to $a_1 = \frac{2}{3}$.'
+    focus: trojkat
+    state: { p: 3, q: 2, obrot: 0 }
+  - title: Obracamy cały schodek
+    text: 'Obracamy trójkąt wokół $O$ przeciwnie do ruchu wskazówek zegara. Obrót nie zmienia ani długości, ani kątów – zmienia tylko kierunki.'
+    state: { p: 3, q: 2, obrot: 45 }
+  - title: Ćwierć obrotu
+    text: 'Po $90^\circ$ krok „w prawo” stał się krokiem **w górę** ($+3$), a krok „w górę” – krokiem **w lewo** ($-2$). Nowa prosta $l$ ma więc $a_2 = \frac{3}{-2} = -\frac{3}{2}$.'
+    focus: obrocony
+    state: { p: 3, q: 2, obrot: 90 }
+  - title: Iloczyn równy −1
+    text: 'Prosta $l$ powstała z obrotu o $90^\circ$, więc jest prostopadła do $k$. A iloczyn nachyleń: $\frac{2}{3} \cdot \left(-\frac{3}{2}\right) = -1$ – odwrotność ze zmienionym znakiem.'
+    focus: kat-prosty
+    state: { p: 3, q: 2, obrot: 90 }
+  - title: Stroma prosta – łagodna prostopadła
+    text: 'Dla $a_1 = 4$ (krok $1$ w prawo, $4$ w górę) po obrocie dostajemy $4$ w lewo i $1$ w górę: $a_2 = -\frac{1}{4}$. Pion i poziom zamieniają się rolami.'
+    state: { p: 1, q: 4, obrot: 90 }
+  - title: Prosta pozioma
+    text: 'Dla $q = 0$ prosta $k$ jest pozioma ($a_1 = 0$), a po obrocie wychodzi prosta **pionowa** – bez współczynnika kierunkowego. Dlatego ten przypadek zawsze sprawdzamy osobno.'
+    state: { p: 3, q: 0, obrot: 90 }
+  - title: Twoja kolej
+    text: 'Prosta opadająca: $3$ w prawo i $2$ w dół, $a_1 = -\frac{2}{3}$. Przewidź $a_2$, zanim klikniesz „Obróć o 90°”. Potem przeciągnij wierzchołek i sprawdź inne proste.'
+    state: { p: 3, q: -2, obrot: 0 }
+parts:
+  - id: prosta-k
+    name: Prosta k
+    text: 'Przechodzi przez $O$ i wierzchołek schodka $(p, q)$: $a_1 = \frac{q}{p}$.'
+  - id: trojkat
+    name: Schodek prostej k
+    text: 'Błękitny krok poziomy $p$ i fioletowy krok pionowy $q$.'
+  - id: obrocony
+    name: Schodek po obrocie
+    text: 'Te same kolory po obrocie: krok $p$ wskazuje w górę, krok $q$ – w lewo.'
+  - id: prosta-l
+    name: Prosta l
+    text: 'Zawiera obróconą przeciwprostokątną. Po $90^\circ$: $a_2 = \frac{p}{-q} = -\frac{1}{a_1}$.'
+  - id: luk
+    name: Droga obrotu
+    text: 'Wierzchołek schodka przesuwa się po łuku okręgu o środku $O$.'
+  - id: kat-prosty
+    name: Kąt prosty
+    text: 'Między $k$ a $l$ – bo obróciliśmy o dokładnie $90^\circ$.'
+  - id: punkt
+    name: Wierzchołek (p, q)
+    text: 'Przeciągnij go po kratkach – zmienisz prostą $k$.'
+  - id: przycisk
+    name: Przycisk obrotu
+    text: 'Obraca schodek o $90^\circ$ albo cofa obrót.'
+```
+
 Rozważmy dwie proste pochyłe (niepionowe i niepoziome), które przecinają się pod kątem prostym. Przesunięcie równoległe obu prostych tak, aby ich punkt przecięcia znalazł się w początku układu $O = (0, 0)$, nie zmienia ani ich kątów, ani współczynników kierunkowych $a_1, a_2$ (zmieniają się tylko wyrazy wolne $b_1, b_2$). Wystarczy więc zbadać dwie proste przechodzące przez $(0, 0)$!
 
 Niech pierwsza prosta $k$ wznosi się w górę ($a_1 > 0$), a jej „schodek” ma szerokość **$p$ kroków w prawo** ($\Delta x = p > 0$) i wysokość **$q$ kroków w górę** ($\Delta y = q > 0$), np. $p = 3$ i $q = 2$. Współczynnik kierunkowy prostej $k$ wynosi:
@@ -151,6 +212,42 @@ done: Zauważ, jak pięknie wszystkie cztery sprowadzają się do tej samej idei
 ```
 
 ## Przykłady rozwiązane krok po kroku
+
+```scene
+model: matematyka/dwie-proste
+title: Równoległa i prostopadła przez P = (2, 1)
+caption: 'Prosta I to k: y = −2/3·x + 4 (czyli 2x + 3y = 12). Prostą II zmieniasz suwakami w zapisie a·x + b·y = c.'
+height: 480
+params: { tryb: uklad, a1: 2, b1: 3, c1: 12 }
+controls:
+  - { id: a2, label: 'II: współczynnik przy x', type: slider, min: -6, max: 6, step: 1, value: 2 }
+  - { id: b2, label: 'II: współczynnik przy y', type: slider, min: -6, max: 6, step: 1, value: 3 }
+  - { id: c2, label: 'II: prawa strona', type: slider, min: -12, max: 12, step: 1, value: 7 }
+steps:
+  - title: Równoległa – to samo nachylenie
+    text: 'Prosta $l\colon y = -\frac{2}{3}x + \frac{7}{3}$, czyli $2x + 3y = 7$, ma ten sam współczynnik kierunkowy co $k$ i przechodzi przez $P = (2, 1)$. Proste nie mają punktu wspólnego.'
+    focus: rachunek
+    state: { a2: 2, b2: 3, c2: 7 }
+  - title: Prostopadła – odwrócony ułamek ze zmienionym znakiem
+    text: 'Prosta $m\colon y = \frac{3}{2}x - 2$, czyli $3x - 2y = 4$, przechodzi przez $P$ i ma $a = \frac{3}{2}$. Iloczyn $-\frac{2}{3} \cdot \frac{3}{2} = -1$, więc $m$ przecina $k$ pod kątem prostym.'
+    state: { a2: 3, b2: -2, c2: 4 }
+  - title: Twoja kolej
+    text: 'Ustaw suwakami prostą równoległą do $k$ przechodzącą przez $(0, 0)$. Jaka musi być prawa strona $c$?'
+    state: { a2: 2, b2: 3, c2: 3 }
+parts:
+  - id: prosta-1
+    name: Prosta k
+    text: '$y = -\frac{2}{3}x + 4$, czyli $2x + 3y = 12$.'
+  - id: prosta-2
+    name: Prosta II
+    text: 'Zmieniasz ją suwakami. Proste równoległe mają w tym zapisie proporcjonalne współczynniki przy $x$ i $y$.'
+  - id: punkt-wspolny
+    name: Punkt wspólny
+    text: 'Gdy proste się przecinają – jedno rozwiązanie układu.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Rodzaj układu: jeden punkt wspólny, sprzeczny (proste równoległe) albo nieoznaczony.'
+```
 
 ```derivation
 title: 'Przykład 1: Prosta równoległa i prostopadła przez dany punkt'

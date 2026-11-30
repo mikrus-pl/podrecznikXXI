@@ -22,6 +22,52 @@ Spójrz obok siebie na cząsteczkę etanolu ($\text{CH}_3\text{CH}_2-\text{OH}$)
 
 Wszystko zmienia **drugi atom tlenu** połączony podwójnym wiązaniem z tym samym atomem węgla (grupa karbonylowa $\text{C}=\text{O}$)!
 
+Zanim przejdziesz do mechanizmu, przypomnij sobie, który atom wodoru odłącza się w wodzie.
+
+```scene
+model: chemia/dysocjacja
+title: 'Przypomnij sobie w obrazie: kwas octowy oddaje H⁺'
+caption: 'Model jednej cząsteczki – cząsteczek wody nie narysowano, wielkości drobin są umowne. W prawdziwym roztworze kwasu octowego na jony rozpada się tylko niewielka część cząsteczek (kwas słaby), a kwasu solnego – praktycznie wszystkie.'
+height: 440
+params: { jony: true, rownanie: true }
+controls:
+  - id: zwiazek
+    label: Kwas
+    type: choice
+    value: ch3cooh
+    options: [{ value: ch3cooh, label: 'CH₃COOH' }, { value: hcl, label: 'HCl' }]
+  - { id: rozpad, label: W wodzie, type: toggle, value: false }
+steps:
+  - title: Cząsteczka kwasu octowego
+    text: 'W cząsteczce są cztery atomy wodoru, ale tylko jeden jest połączony z atomem tlenu – ten z grupy $-\text{COOH}$. Który z nich odłączy się w wodzie?'
+    state: { zwiazek: ch3cooh, rozpad: false }
+  - title: W wodzie
+    text: 'Odłącza się wyłącznie atom wodoru z grupy $-\text{COOH}$, jako kation $\text{H}^+$. Trzy atomy wodoru przy węglu zostają na miejscu.'
+    state: { zwiazek: ch3cooh, rozpad: true }
+    focus: wodor
+  - title: Anion octanowy
+    text: 'Reszta kwasowa $\text{CH}_3\text{COO}^-$ zostaje z ładunkiem ujemnym. Za chwilę przeczytasz, dlaczego ten anion jest trwały: ładunek rozkłada się na **oba** atomy tlenu.'
+    state: { zwiazek: ch3cooh, rozpad: true }
+    focus: reszta
+  - title: Porównaj z kwasem solnym
+    text: 'Zapis wygląda podobnie, ale w równaniu kwasu octowego stawiamy strzałki w obie strony: w tej samej chwili większość jego cząsteczek pozostaje niezdysocjowana.'
+    state: { zwiazek: hcl, rozpad: true }
+    focus: rownanie
+parts:
+  - id: wodor
+    name: Wodór kwasowy
+    text: 'Atom wodoru połączony z tlenem w grupie $-\text{COOH}$. Tylko on odłącza się jako $\text{H}^+$.'
+  - id: reszta
+    name: Reszta kwasowa
+    text: 'To, co zostaje po odłączeniu wodoru: anion $\text{CH}_3\text{COO}^-$ albo $\text{Cl}^-$.'
+  - id: woda
+    name: Woda
+    text: 'Polarne cząsteczki wody odrywają kation wodoru i otaczają jony.'
+  - id: rownanie
+    name: Równanie dysocjacji
+    text: 'Zapis rozpadu na jony. Dla kwasów karboksylowych – ze strzałkami w obie strony.'
+```
+
 ```steps
 title: Dlaczego kwas karboksylowy oddaje kation H⁺ – mechanizm elektronowy
 steps:
@@ -68,10 +114,59 @@ Każda cząsteczka kwasu karboksylowego przypomina kijankę złożoną z dwóch 
 - **niepolarnego, hydrofobowego ogona węglowodorowego ($\text{R}-$)**, który odpycha wodę.
 
 Zobacz, co się dzieje, gdy wydłużamy ogon:
-- **Krótkie kwasy ($1\text{–}3$ atomy C: mrówkowy, octowy, propanowy):** polarna główka całkowicie wygrywa! Są lotnymi cieczami o bardzo ostrym, przenikliwym zapachu i **mieszają się z wodą w każdym stosunku** (oraz dobrze dysocjują na jony).
+- **Krótkie kwasy ($1\text{–}3$ atomy C: mrówkowy, octowy, propanowy):** polarna główka całkowicie wygrywa! Są lotnymi cieczami o bardzo ostrym, przenikliwym zapachu i **mieszają się z wodą w każdym stosunku** (i częściowo dysocjują na jony).
 - **Długie kwasy tłuszczowe ($16\text{–}18$ atomów C: palmitynowy, stearynowy, oleinowy):** gigantyczny, niepolarny ogon przytłacza małą główkę $-\text{COOH}$! Dlatego **nie rozpuszczają się w wodzie**, są praktycznie nielotne i **bezwonne**, a między ich długimi łańcuchami działają silne siły van der Waalsa.
 
 ### Zagadka 18 atomów węgla: dlaczego kwas stearynowy jest stały, a oleinowy ciekły?
+
+Najpierw porównaj oba kwasy na rysunku.
+
+```scene
+model: chemia/cis-tluszcze-i-micele-mydla
+title: 'Dwa kwasy po 18 atomów węgla'
+caption: 'Przesuwaj temperaturę. Model płaski i umowny: łańcuchy bez atomów wodoru, po pięć cząsteczek. Czerwona kropka to grupa –COOH, limonkowy odcinek – wiązanie podwójne, żółte kropki – atomy węgla, które mają tuż obok sąsiednią cząsteczkę.'
+height: 520
+markers: false
+params: { widok: upakowanie, przyklad: kwas }
+controls:
+  - { id: temperatura, label: Temperatura, type: slider, min: -20, max: 100, step: 1, value: 20, unit: "°C" }
+steps:
+  - title: Tyle samo atomów węgla
+    text: 'U góry kwas stearynowy, na dole oleinowy. Policz zygzak: w obu jest 18 atomów węgla. W $20^\circ\text{C}$ jeden jest ciałem stałym, drugi cieczą.'
+    state: { temperatura: 20, uwodornienie: false, liczby: false }
+  - title: Prosty jak zapałka
+    text: 'Łańcuch nasycony to równy zygzak. Pięć cząsteczek leży jedna przy drugiej na całej długości.'
+    state: { temperatura: 20, uwodornienie: false, liczby: false }
+    focus: lancuch-nasycony
+  - title: Zgięty łokieć
+    text: 'W kwasie oleinowym w połowie łańcucha jest wiązanie podwójne $\text{C}=\text{C}$ w konfiguracji *cis*. Łańcuch jest tu na stałe zgięty.'
+    state: { temperatura: 20, uwodornienie: false, liczby: false }
+    focus: kolanko
+  - title: Powierzchnia kontaktu
+    text: 'Schłodź oba kwasy, żeby zastygły, i porównaj liczbę styków. Zgięte cząsteczki dotykają się tylko w kilku miejscach – przyciągają się znacznie słabiej.'
+    state: { temperatura: 0, uwodornienie: false, liczby: true }
+    focus: styki
+  - title: Dwie temperatury topnienia
+    text: 'Słabsze przyciąganie łatwiej pokonać: kwas oleinowy topnieje już w $13\text{–}14^\circ\text{C}$, stearynowy dopiero w ok. $70^\circ\text{C}$. Przesuń suwak przez obie granice.'
+    state: { temperatura: 20, uwodornienie: false, liczby: true }
+    focus: termometr
+parts:
+  - id: lancuch-nasycony
+    name: Kwas stearynowy
+    text: '$\text{C}_{17}\text{H}_{35}\text{COOH}$ – same wiązania pojedyncze, prosty łańcuch.'
+  - id: lancuch-cis
+    name: Kwas oleinowy
+    text: '$\text{C}_{17}\text{H}_{33}\text{COOH}$ – jedno wiązanie podwójne *cis*, łańcuch zgięty.'
+  - id: kolanko
+    name: Wiązanie podwójne cis
+    text: 'Zabiera dwa atomy wodoru i blokuje obrót – zgięcie jest sztywne.'
+  - id: styki
+    name: Styki
+    text: 'Atomy węgla, które mają tuż obok sąsiednią cząsteczkę. Liczba liczona z rysunku.'
+  - id: termometr
+    name: Skala temperatury
+    text: 'Bieżąca temperatura i temperatury topnienia obu kwasów.'
+```
 
 Porównaj dwa kwasy tłuszczowe o tej samej liczbie **18 atomów węgla**:
 - **Kwas stearynowy** ($\text{C}_{17}\text{H}_{35}\text{COOH}$) – **nasycony**. Jego łańcuch jest prosty i równy jak zapałka. Łańcuchy układają się ciasno jeden przy drugim, tworząc maksymalną powierzchnię styku – dlatego kwas stearynowy jest woskowatym **ciałem stałym** (topnieje dopiero w $70^\circ\text{C}$!).
@@ -93,7 +188,7 @@ Porównaj dwa kwasy tłuszczowe o tej samej liczbie **18 atomów węgla**:
 ## Wielka siódemka kwasów w życiu codziennym
 
 ### 1. Kwas mrówkowy (kwas metanowy, HCOOH)
-Najprostszy kwas karboksylowy (tylko $1$ atom węgla – zamiast ogona węglowego ma sam atom wodoru!). Jest bezbarwną, lotną, **żrącą cieczą** o gryzącym zapachu i jest wyraźnie mocniejszy niż kwas octowy (grupa metylowa $-\text{CH}_3$ w kwasie octowym lekko „popycha” elektrony w stronę grupy $-\text{COOH}$, utrudniając oderwanie kationu $\text{H}^+$ w porównaniu z pojedynczym atomem wodoru w kwasie mrówkowym). W naturze stanowi broń chemiczną **mrówek** (stąd nazwa!), pszczół oraz parzących włosków **pokrzywy**. W praktyce stosuje się go w pszczelarstwie (do zwalczania groźnego pasożyta pszczół – roztocza *Varroa*), w garbarstwie, przemyśle włókienniczym oraz do zakwaszania kiszonek paszowych.
+Najprostszy kwas karboksylowy (tylko $1$ atom węgla – zamiast ogona węglowego ma sam atom wodoru!). Jest bezbarwną, lotną, **żrącą cieczą** o gryzącym zapachu i jest wyraźnie mocniejszy niż kwas octowy (grupa metylowa $-\text{CH}_3$ w kwasie octowym lekko „popycha” elektrony w stronę grupy $-\text{COOH}$, utrudniając oderwanie kationu $\text{H}^+$ w porównaniu z pojedynczym atomem wodoru w kwasie mrówkowym). W naturze stanowi broń chemiczną **mrówek** (stąd nazwa!) i występuje w parzących włoskach **pokrzywy** (jad pszczół to co innego – głównie białka, np. melityna). W praktyce stosuje się go w pszczelarstwie (do zwalczania groźnego pasożyta pszczół – roztocza *Varroa*), w garbarstwie, przemyśle włókienniczym oraz do zakwaszania kiszonek paszowych.
 
 ### 2. Kwas octowy (kwas etanowy, CH₃COOH)
 Główny składnik domowego **octu** (zwykle $6\text{–}10\%$ roztwór wodny). Bezbarwna ciecz o charakterystycznym, ostrym zapachu; uwaga – bezwodny ($100\%$) kwas octowy krzepnie już w chłodnym pokoju ($16{,}6^\circ\text{C}$), tworząc kryształy przypominające lód (stąd dawna nazwa **kwas octowy lodowaty**!). W kuchni służy do marynat i konserwacji warzyw (niskie pH hamuje psucie), a w domu świetnie **odkamienia czajniki**, zamieniając nierozpuszczalny osad węglanu wapnia w rozpuszczalną sól:

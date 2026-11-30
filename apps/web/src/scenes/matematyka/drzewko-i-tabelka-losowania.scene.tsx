@@ -8,8 +8,10 @@
  *   gałęzie 2. wyboru, 3 – obwodnice). Tabelka par ma te same numery co końcówki drzewka. Kliknięcie końcówki
  *   albo pola zaznacza parę (ścieżka w drzewku, pole w tabelce). Na szerokim płótnie oba rysunki obok siebie.
  *   `temat` "cyfry" – tabelka 10 × 10 par cyfr (00…99), `warunek`: "pin" (100), "pin-rozne" (90), "liczba"
- *   (zero na początku odpada: 90), "liczba-rozne" (81), "nieparzyste-rozne" (najpierw jedności: 5 · 8 = 40);
- *   pola, które odpadają, są przekreślone (kliknięcie pola mówi dlaczego).
+ *   (zero na początku odpada: 90), "liczba-rozne" (81), "nieparzyste-rozne" (najpierw jedności: 5 · 8 = 40),
+ *   "piatka-rozne" (podzielne przez 5, różne cyfry – dwa rozłączne przypadki: na końcu 0 → 9, na końcu 5 → 8,
+ *   razem 9 + 8 = 17); pola, które odpadają, są przekreślone (kliknięcie pola mówi dlaczego).
+ *   `temat` "stroj" – to samo drzewko co „obiad”, ale koszulki × spodnie (lekcja LO kl. IV: 3 · 4 = 12 strojów).
  * - "symulator" – doświadczenie losowe (`doswiadczenie`: moneta, kostka, dwie-monety, dwie-kostki, kula,
  *   dwie-kule ze zwracaniem albo bez) i zdarzenie A (`zdarzenie`, lista w pliku pomocniczym). Po lewej wszystkie
  *   wyniki elementarne (dla dwóch kostek tabelka 6 × 6 sum albo iloczynów, dla dwóch kul tabelka par kul
@@ -26,6 +28,9 @@
  * Stan / params: widok, temat, m (1–4), n (1–5), obwodnice (0–2), etap (0–3), zaznacz (numer pary), warunek,
  *   ukryj (bool – wynik „?” w krokach „sprawdź”), doswiadczenie, zdarzenie, czerwone / zielone / niebieskie
  *   (liczby kul), zwracanie (bool), dopelnienie (bool), proby (ile prób wykonanych na starcie kroku), ziarno.
+ * Dodatki zespołu M4 (domyślnie dawne działanie): `biale` / `czarne` – kule białe i czarne w urnie (domyślnie 0;
+ *   przy nich ustaw czerwone: 0 i niebieskie: 0), zdarzenia "dwie-biale", "dwie-czarne", "biala" (jedna kula)
+ *   "rozne-oczka" i "pierwsza-wieksza" (dwie kostki: a ≠ b, a > b); `temat: stroj`; `warunek: piatka-rozne`.
  */
 import { useMemo, type ReactNode } from "react";
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
@@ -105,6 +110,33 @@ export default function DrzewkoITabelkaLosowania() {
 const ZUPY = ["pomidorowa", "rosół", "żurek", "ogórkowa"];
 const DANIA = ["pierogi", "kotlet", "makaron", "ryba", "gulasz"];
 
+type Formy = readonly [string, string, string];
+/** Napisy drzewka „wybór 1 i wybór 2” (temat obiad – kl. VIII, temat stroj – LO kl. IV). */
+const SLOWNIK: Record<"obiad" | "stroj", { l1: string[]; l2: string[]; nag1: string; nag2: string; f1: Formy; f1z: Formy; f2: Formy; start: string; razem: Formy }> = {
+  obiad: {
+    l1: ZUPY,
+    l2: DANIA,
+    nag1: "zupa",
+    nag2: "drugie danie",
+    f1: ["zupa", "zupy", "zup"],
+    f1z: ["zupy", "zup", "zup"],
+    f2: ["drugie danie", "drugie dania", "drugich dań"],
+    start: "do każdej zupy dobierzemy drugie danie",
+    razem: ["zestaw", "zestawy", "zestawów"],
+  },
+  stroj: {
+    l1: ["biała", "czarna", "niebieska", "szara"],
+    l2: ["dżinsy", "dresy", "szorty", "chinosy", "sztruksy"],
+    nag1: "koszulka",
+    nag2: "spodnie",
+    f1: ["koszulka", "koszulki", "koszulek"],
+    f1z: ["koszulki", "koszulek", "koszulek"],
+    f2: ["para spodni", "pary spodni", "par spodni"],
+    start: "do każdej koszulki dobierzemy spodnie",
+    razem: ["strój", "stroje", "strojów"],
+  },
+};
+
 interface Lisc {
   idx: number;
   i?: number;
@@ -115,7 +147,9 @@ interface Lisc {
 
 function Drzewko({ W, tabelka }: { W: number; tabelka: boolean }) {
   const scene = useScene();
-  const trasy = String(useSceneValue("temat", "obiad")) === "trasy";
+  const tematRaw = String(useSceneValue("temat", "obiad"));
+  const trasy = tematRaw === "trasy";
+  const sl = SLOWNIK[tematRaw === "stroj" ? "stroj" : "obiad"];
   const m = calk(useSceneValue("m", 3), 1, 4, 3);
   const n = calk(useSceneValue("n", trasy ? 5 : 4), 1, 5, 4);
   const obwIn = calk(useSceneValue("obwodnice", 0), 0, 2, 0);
@@ -131,8 +165,8 @@ function Drzewko({ W, tabelka }: { W: number; tabelka: boolean }) {
   const pokazDrzewo = wide || !tabelka;
   const pokazTabele = wide || tabelka;
 
-  const l1 = (i: number) => (trasy ? `ścieżka ${i + 1}` : ZUPY[i]!);
-  const l2 = (j: number) => (trasy ? `droga ${j + 1}` : DANIA[j]!);
+  const l1 = (i: number) => (trasy ? `ścieżka ${i + 1}` : sl.l1[i]!);
+  const l2 = (j: number) => (trasy ? `droga ${j + 1}` : sl.l2[j]!);
   const lo = (o: number) => `obwodnica ${o + 1}`;
   const L = m * n + obw;
   const pokazane = etap >= 3 ? L : etap >= 2 ? m * n : 0;
@@ -153,8 +187,8 @@ function Drzewko({ W, tabelka }: { W: number; tabelka: boolean }) {
       const tot = etap >= 3 ? L : m * n;
       cz.push({ t: " = " }, { t: wynik(tot), fill: P.accent }, { t: ` ${ukryj ? "tras" : forma(tot, ["trasa", "trasy", "tras"])}` });
     }
-  } else if (etap <= 1) cz.push({ t: String(m), fill: P.x }, { t: ` ${forma(m, ["zupa", "zupy", "zup"])} do wyboru` });
-  else cz.push({ t: String(m), fill: P.x }, { t: " · " }, { t: String(n), fill: P.y }, { t: " = " }, { t: wynik(m * n), fill: P.accent }, { t: ` ${ukryj ? "zestawów" : forma(m * n, ["zestaw", "zestawy", "zestawów"])}` });
+  } else if (etap <= 1) cz.push({ t: String(m), fill: P.x }, { t: ` ${forma(m, sl.f1)} do wyboru` });
+  else cz.push({ t: String(m), fill: P.x }, { t: " · " }, { t: String(n), fill: P.y }, { t: " = " }, { t: wynik(m * n), fill: P.accent }, { t: ` ${ukryj ? sl.razem[2] : forma(m * n, sl.razem)}` });
   const fsWzor = Math.min(22, (W - 24) / (dlugosc(cz) * 0.58));
 
   let pod: { t: string; fill?: string }[];
@@ -164,10 +198,10 @@ function Drzewko({ W, tabelka }: { W: number; tabelka: boolean }) {
       pod = lf
         ? [{ t: `trasa ${wyb}: ` }, { t: l1(lf.i), fill: P.x }, { t: ", potem " }, { t: l2(lf.j), fill: P.y }]
         : [{ t: `trasa ${wyb}: ` }, { t: lo(wyb - m * n - 1) }, { t: " (prosto do C)" }];
-    else pod = [{ t: `zestaw ${wyb}: ` }, { t: l1(lf!.i), fill: P.x }, { t: " + " }, { t: l2(lf!.j), fill: P.y }];
+    else pod = [{ t: `${sl.razem[0]} ${wyb}: ` }, { t: l1(lf!.i), fill: P.x }, { t: " + " }, { t: l2(lf!.j), fill: P.y }];
   } else if (trasy) pod = [{ t: "A → B " }, { t: "i potem", fill: P.text }, { t: " B → C" }, ...(obw && etap >= 3 ? [{ t: " albo", fill: P.text }, { t: " prosto A → C" }] : [])];
-  else if (etap <= 1) pod = [{ t: "do każdej zupy dobierzemy drugie danie" }];
-  else pod = [{ t: "do " }, { t: "każdej", fill: P.text }, { t: ` z ${m} ${forma(m, ["zupy", "zup", "zup"])} – ${n} ${forma(n, ["drugie danie", "drugie dania", "drugich dań"])}` }];
+  else if (etap <= 1) pod = [{ t: sl.start }];
+  else pod = [{ t: "do " }, { t: "każdej", fill: P.text }, { t: ` z ${m} ${forma(m, sl.f1z)} – ${n} ${forma(n, sl.f2)}` }];
   const fsPod = dopasuj("x".repeat(dlugosc(pod)), 17, W - 24, 14);
 
   /* ── układ ── */
@@ -221,10 +255,10 @@ function Drzewko({ W, tabelka }: { W: number; tabelka: boolean }) {
           {trasy ? "" : "start"}
         </text>
         <text x={xNode} y={yTop - 22} fill={P.x} opacity={g1}>
-          {trasy ? "A → B" : "zupa"}
+          {trasy ? "A → B" : sl.nag1}
         </text>
         <text x={xLeaf + leafW / 2 + 6} y={yTop - 22} fill={P.y} opacity={g2}>
-          {trasy ? "B → C" : "drugie danie"}
+          {trasy ? "B → C" : sl.nag2}
         </text>
         <text x={xNum} y={yTop - 22} textAnchor="end" fill={P.accent} opacity={g2 * (ukryj ? 0 : 1)}>
           nr
@@ -428,13 +462,15 @@ function Cyfry({ W }: { W: number }) {
   const ukryj = !!useSceneValue("ukryj", false);
   const [wybor, setWybor] = useStanKroku<number>(`${war}|${scene.step}`, () => -1);
   const pin = war === "pin" || war === "pin-rozne";
-  const rozne = war === "pin-rozne" || war === "liczba-rozne" || war === "nieparzyste-rozne";
+  const piatka = war === "piatka-rozne";
+  const rozne = war === "pin-rozne" || war === "liczba-rozne" || war === "nieparzyste-rozne" || piatka;
   const niep = war === "nieparzyste-rozne";
   const powod = (d: number, j: number): string | null => {
     if (ukryj) return null;
     if (!pin && d === 0) return "zero na początku – to liczba jednocyfrowa";
     if (rozne && d === j) return "cyfra się powtarza";
     if (niep && j % 2 === 0) return "liczba parzysta";
+    if (piatka && j !== 0 && j !== 5) return "nie kończy się na 0 ani na 5";
     return null;
   };
   let zostaje = 0;
@@ -445,17 +481,27 @@ function Cyfry({ W }: { W: number }) {
   const k1 = niep ? P.y : P.x;
   const k2 = niep ? P.x : P.y;
   const rzecz = pin ? forma(zostaje, ["kod", "kody", "kodów"]) : forma(zostaje, ["liczba", "liczby", "liczb"]);
+  // „piatka-rozne”: dwa rozłączne przypadki (reguła dodawania) – na końcu 0 albo na końcu 5
+  let zKoncem0 = 0;
+  for (let d = 0; d < 10; d++) if (!powod(d, 0)) zKoncem0++;
   const cz = ukryj
-    ? [{ t: "? · ? = ?", fill: P.accent }]
-    : [{ t: String(f1), fill: k1 }, { t: " · " }, { t: String(f2), fill: k2 }, { t: " = " }, { t: String(zostaje), fill: P.accent }, { t: ` ${rzecz}` }];
+    ? [{ t: piatka ? "? + ? = ?" : "? · ? = ?", fill: P.accent }]
+    : piatka
+      ? [{ t: String(zKoncem0), fill: P.y }, { t: " + " }, { t: String(zostaje - zKoncem0), fill: P.y }, { t: " = " }, { t: String(zostaje), fill: P.accent }, { t: ` ${rzecz}` }]
+      : [{ t: String(f1), fill: k1 }, { t: " · " }, { t: String(f2), fill: k2 }, { t: " = " }, { t: String(zostaje), fill: P.accent }, { t: ` ${rzecz}` }];
   const opisy: Record<string, [string, string]> = {
     pin: ["1. cyfra: 10 możliwości (0 też)", "2. cyfra: 10 możliwości"],
     "pin-rozne": ["1. cyfra: 10 możliwości", "2. cyfra: 9 (inna niż pierwsza)"],
     liczba: ["dziesiątki: 9 (bez zera)", "jedności: 10 (z zerem)"],
     "liczba-rozne": ["dziesiątki: 9 (bez zera)", "jedności: 9 (inna niż dziesiątki)"],
     "nieparzyste-rozne": ["najpierw jedności: 5 (1, 3, 5, 7, 9)", "potem dziesiątki: 8 (bez 0 i tej cyfry)"],
+    "piatka-rozne": ["na końcu 0: dziesiątki 9 (1–9)", "na końcu 5: dziesiątki 8 (bez 0 i bez 5)"],
   };
-  const [o1, o2] = ukryj ? [pin ? "1. cyfra: ?" : "dziesiątki: ?", pin ? "2. cyfra: ?" : "jedności: ?"] : (opisy[war] ?? opisy.pin!);
+  const [o1, o2] = ukryj
+    ? piatka
+      ? ["na końcu 0: ?", "na końcu 5: ?"]
+      : [pin ? "1. cyfra: ?" : "dziesiątki: ?", pin ? "2. cyfra: ?" : "jedności: ?"]
+    : (opisy[war] ?? opisy.pin!);
   let linia1: { t: string; fill?: string }[] = [{ t: o1, fill: k1 }];
   const linia2 = [{ t: o2, fill: k2 }];
   if (wybor >= 0) {
@@ -560,15 +606,20 @@ function Symulator({ W }: { W: number }) {
   const czerwone = calk(useSceneValue("czerwone", 3), 0, 12, 3);
   const zielone = calk(useSceneValue("zielone", 0), 0, 12, 0);
   const niebieskie = calk(useSceneValue("niebieskie", 2), 0, 12, 2);
+  const biale = calk(useSceneValue("biale", 0), 0, 12, 0);
+  const czarne = calk(useSceneValue("czarne", 0), 0, 12, 0);
   const zwracanie = useSceneValue<unknown>("zwracanie", true) !== false;
   const dopelnienie = !!useSceneValue("dopelnienie", false);
   const ukryj = !!useSceneValue("ukryj", false);
   const ziarno = calk(useSceneValue("ziarno", 1), 0, 9999, 1);
   const probyStart = calk(useSceneValue("proby", 0), 0, MAX_PROB, 0);
 
-  const d = useMemo(() => zbudujDosw(doswId, { czerwone, zielone, niebieskie }, zwracanie), [doswId, czerwone, zielone, niebieskie, zwracanie]);
+  const d = useMemo(
+    () => zbudujDosw(doswId, { czerwone, zielone, niebieskie, biale, czarne }, zwracanie),
+    [doswId, czerwone, zielone, niebieskie, biale, czarne, zwracanie],
+  );
   const z = znajdzZdarzenie(d.id, zdId);
-  const ustKey = `${doswId}|${czerwone},${zielone},${niebieskie}|${zwracanie}|${ziarno}|${probyStart}|${scene.step}`;
+  const ustKey = `${doswId}|${czerwone},${zielone},${niebieskie},${biale},${czarne}|${zwracanie}|${ziarno}|${probyStart}|${scene.step}`;
   const [st, setSt] = useStanKroku<StanSym>(ustKey, () => ({ restart: 0, id: 0, base: probyStart, N: 0, btn: 0 }));
   const ciag = useMemo(() => losujCiag(d, ziarno * 101 + st.restart), [d, ziarno, st.restart]);
   const traf = useMemo(() => trafienia(ciag, d, z), [ciag, d, z]);
@@ -612,7 +663,15 @@ function Symulator({ W }: { W: number }) {
 
   /* ── nagłówek ── */
   const kolorow = (c: number, f: readonly [string, string, string]) => (c ? `${c} ${forma(c, f)}` : "");
-  const sklad = [kolorow(czerwone, KULA.czerwona.formy), kolorow(zielone, KULA.zielona.formy), kolorow(niebieskie, KULA.niebieska.formy)].filter(Boolean).join(", ");
+  const sklad = [
+    kolorow(czerwone, KULA.czerwona.formy),
+    kolorow(zielone, KULA.zielona.formy),
+    kolorow(niebieskie, KULA.niebieska.formy),
+    kolorow(biale, KULA.biala.formy),
+    kolorow(czarne, KULA.czarna.formy),
+  ]
+    .filter(Boolean)
+    .join(", ");
   const par = (v: number) => `${v} ${forma(v, ["para", "pary", "par"])}`;
   const opis: Record<DoswId, string> = {
     moneta: "rzut monetą · 2 wyniki: orzeł (O), reszka (R)",

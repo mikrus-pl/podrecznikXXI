@@ -45,6 +45,52 @@ Skoro światło ulega polaryzacji, stanowi to niezbity dowód doświadczalny na 
 
 W fali na sznurze drgają włókna sznura. A co drga w świetle, skoro biegnie ono przez kosmiczną próżnię? Jak już wiesz z podstaw fal elektromagnetycznych, drgają dwa prostopadłe do siebie pola: **pole elektryczne** $\vec{E}$ oraz **pole magnetyczne** $\vec{B}$, przy czym oba są prostopadłe do kierunku rozchodzenia się promienia.
 
+Przypomnij sobie w obrazie falę elektromagnetyczną wysyłaną przez antenę.
+
+```scene
+model: fizyka/fala-elektromagnetyczna
+title: 'Co drga w fali elektromagnetycznej?'
+caption: 'Żółte strzałki to pole elektryczne, fioletowe – magnetyczne. Długości strzałek obu pól są w umownej, wspólnej skali.'
+height: 460
+controls:
+  - { id: pokazE, label: Pole elektryczne, type: toggle, value: true }
+  - { id: pokazB, label: Pole magnetyczne, type: toggle, value: true }
+  - { id: zwolnij, label: Zwolnij ruch, type: toggle, value: false }
+steps:
+  - title: Źródło drga w jednym kierunku
+    text: 'Elektrony w pręcie anteny drgają tylko w górę i w dół. To ich ruch wyznacza kierunek drgań pola, które od anteny odjeżdża.'
+    camera: [-2.3, 0.7, 5.3]
+    target: [-3.5, -0.3, 0]
+    state: { pokazE: false, pokazB: false, nadajnik: true, czestotliwosc: 0.8, zwolnij: false }
+  - title: 'Pole E drga w poprzek biegu fali'
+    text: 'Pole elektryczne $\vec{E}$ (żółte) drga pionowo, a fala biegnie poziomo. Drgania są **prostopadłe** do kierunku biegu – to fala poprzeczna, jak fala na sznurze.'
+    focus: pole-e
+    state: { pokazE: true, pokazB: false, zwolnij: true }
+  - title: 'Pole B – prostopadle do obu'
+    text: 'Pole magnetyczne $\vec{B}$ (fioletowe) drga poziomo, prostopadle i do $\vec{E}$, i do kierunku biegu. Oba pola rosną i maleją w tym samym rytmie.'
+    camera: [8.2, 3.0, 5.2]
+    target: [0.4, -0.2, 0]
+    state: { pokazE: true, pokazB: true, zwolnij: true }
+  - title: Ta fala jest spolaryzowana
+    text: 'W tej fali pole $\vec{E}$ drga wciąż wzdłuż jednej prostej – pionowej. Taką falę nazywamy spolaryzowaną liniowo. Światło żarówki to mieszanina ogromnej liczby takich fal, z których każda ma inny, przypadkowy kierunek drgań $\vec{E}$.'
+    camera: [8.2, 3.0, 5.2]
+    target: [0.4, -0.2, 0]
+    state: { pokazE: true, pokazB: false, zwolnij: false }
+parts:
+  - id: nadajnik
+    name: Antena nadawcza
+    text: 'Pręt, w którym elektrony drgają w górę i w dół. Kierunek ich drgań wyznacza kierunek pola $\vec{E}$ w fali.'
+  - id: pole-e
+    name: 'Pole elektryczne E'
+    text: 'Drga prostopadle do kierunku biegu fali. To jego kierunek nazywamy kierunkiem polaryzacji.'
+  - id: pole-b
+    name: 'Pole magnetyczne B'
+    text: 'Drga prostopadle do pola $\vec{E}$ i do kierunku biegu fali.'
+  - id: kierunek
+    name: Kierunek biegu fali
+    text: 'Fala oddala się od anteny. Oba pola są do tego kierunku prostopadłe.'
+```
+
 W optyce kierunek polaryzacji definiujemy za pomocą wektora **pola elektrycznego $\vec{E}$**. Dlaczego właśnie $\vec{E}$, a nie $\vec{B}$? Ponieważ to pole elektryczne wywiera na elektrony w materii (w filtrze, w szkle czy w siatkówce oka) wielokrotnie większą siłę niż składowa magnetyczna fali świetlnej.
 
 Skąd więc bierze się różnica między światłem zwykłej żarówki a światłem z ekranu LCD? **Zejdźmy na poziom atomów.** W żarniku żarówki, w płomieniu świecy albo na powierzchni Słońca świecą biliony atomów jednocześnie. Każdy atom wysyła swój krótki impuls świetlny zupełnie niezależnie od sąsiadów, więc wektor $\vec{E}$ każdej takiej elementarnej fali drga w losowym kierunku (zawsze jednak prostopadłym do biegu promienia). Gdy wszystkie te fale dotrą do oka naraz, drgania pola elektrycznego występują równie intensywnie we wszystkich kierunkach w poprzek promienia. Takie światło nazywamy **niespolaryzowanym** (*unpolarized light*).
@@ -91,6 +137,61 @@ A co dzieje się z falą niespolaryzowaną, w której fale drgają pod najróżn
 ## Dwa filtry: od jasności do całkowitej czerni
 
 Jak przekonać się na własne oczy, że światło za pierwszym filtrem naprawdę ma już tylko jeden kierunek drgań? Potrzebny jest drugi filtr polaryzacyjny, pełniący rolę **analizatora** (*analyzer*). Prześledź tę klasyczną demonstrację krok po kroku.
+
+```scene
+model: fizyka/polaryzacja-i-interferencja
+title: 'Światło za jednym, dwoma i trzema filtrami'
+caption: 'Wiązka biegnie od lampy w prawo. Kółka nad wiązką pokazują kierunki drgań pola $\vec{E}$ widziane wzdłuż wiązki, zielona kreska na filtrze to jego oś transmisji. Procenty odnoszą się do światła lampy. Filtry są idealne.'
+height: 480
+markers: false
+params: { tryb: polaryzacja }
+controls:
+  - { id: kat, label: 'Kąt analizatora α', type: slider, min: 0, max: 180, step: 5, value: 0, unit: '°' }
+  - { id: trzeci, label: Filtr środkowy, type: toggle, value: false }
+  - { id: kat-srodkowy, label: 'Kąt filtru środkowego β', type: slider, min: 0, max: 180, step: 5, value: 45, unit: '°' }
+steps:
+  - title: Pierwszy filtr porządkuje drgania
+    text: 'Światło lampy drga we wszystkich kierunkach w poprzek wiązki. Polaryzator o pionowej osi przepuszcza z każdej fali tylko składową pionową. Za nim zostaje połowa natężenia ($I_1 = \frac{1}{2} I_{\text{pad}}$) i jeden kierunek drgań.'
+    focus: polaryzator
+    state: { kat: 0, trzeci: false }
+  - title: 'Osie równoległe: α = 0°'
+    text: 'Oś analizatora też jest pionowa. Pionowe drgania trafiają dokładnie w dozwolony kierunek, więc przechodzi całe $I_1$ – na ekran dociera $50\%$ światła lampy.'
+    state: { kat: 0, trzeci: false }
+  - title: 'Obrót o 45°'
+    text: 'Przez analizator przechodzi tylko rzut drgań na jego oś: amplituda maleje do $E \cos\alpha$, a natężenie – jak kwadrat amplitudy – do $I_1 \cos^2\alpha$. Dla $45^\circ$ to połowa $I_1$. Zauważ, że światło za analizatorem drga już wzdłuż **jego** osi.'
+    state: { kat: 45, trzeci: false }
+  - title: 'Filtry skrzyżowane: α = 90°'
+    text: 'Pionowe drgania nie mają żadnej składowej wzdłuż poziomej osi analizatora ($\cos 90^\circ = 0$). Ekran jest ciemny, choć każdy z filtrów osobno jest przezroczysty.'
+    state: { kat: 90, trzeci: false }
+  - title: Trzeci filtr równolegle do pierwszego
+    text: 'Między skrzyżowane filtry wsuwamy trzeci. Gdy jego oś jest pionowa ($\beta = 0^\circ$), niczego nie zmienia: światło za nim nadal drga pionowo i analizator je zatrzymuje.'
+    state: { kat: 90, trzeci: true, kat-srodkowy: 0 }
+  - title: 'Trzeci filtr pod kątem 45°'
+    text: 'Teraz filtr środkowy przepuszcza rzut pionowych drgań na swoją skośną oś: $I_2 = I_1 \cos^2 45^\circ = \frac{1}{2} I_1$, a światło za nim drga **skośnie**. Skośne drgania mają już składową poziomą, więc analizator przepuszcza $I_3 = I_2 \cos^2 45^\circ = \frac{1}{4} I_1$. Filtr nie dodał światła – zmienił kierunek drgań.'
+    state: { kat: 90, trzeci: true, kat-srodkowy: 45 }
+  - title: Twoja kolej
+    text: 'Zostaw filtry skrzyżowane i obracaj filtr środkowy. Przy jakim kącie $\beta$ na ekran dociera najwięcej światła? Przy jakich kątach ekran znów jest ciemny? Odczytaj to z wykresu.'
+    state: { kat: 90, trzeci: true, kat-srodkowy: 20 }
+parts:
+  - id: lampa
+    name: Lampa
+    text: 'Źródło światła niespolaryzowanego: pole $\vec{E}$ drga w przypadkowych kierunkach prostopadłych do wiązki.'
+  - id: polaryzator
+    name: Polaryzator
+    text: 'Pierwszy filtr o pionowej osi transmisji. Przepuszcza połowę natężenia światła niespolaryzowanego.'
+  - id: filtr-srodkowy
+    name: Filtr środkowy
+    text: 'Trzeci filtr wsuwany między dwa pozostałe. Przepuszcza rzut drgań na swoją oś i nadaje światłu nowy kierunek polaryzacji.'
+  - id: analizator
+    name: Analizator
+    text: 'Ostatni filtr. Przepuszcza natężenie $I \cos^2$ kąta między swoją osią a kierunkiem drgań padającego światła.'
+  - id: ekran
+    name: Ekran
+    text: 'Jego jasność pokazuje, ile światła przeszło przez wszystkie filtry.'
+  - id: malus
+    name: Wykres natężenia
+    text: 'Natężenie na ekranie w zależności od kąta, który zmieniasz. Dla dwóch filtrów to krzywa $\cos^2\alpha$.'
+```
 
 ```steps
 title: 'Co dzieje się ze światłem za dwoma polaryzatorami?'

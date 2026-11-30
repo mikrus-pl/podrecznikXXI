@@ -73,6 +73,72 @@ Spójrz na pierwszą linię schematu: **tętniczka doprowadzająca** krew do kł
 
 To właśnie wysokie ciśnienie krwi w splocie naczyń włosowatych (**kłębuszku nerkowym**) wypycha płyn przez trójwarstwową barierę filtracyjną prosto do otaczającej go **torebki Bowmana** (razem tworzą one **ciałko nerkowe**). Przez mikroskopijne pory filtra przechodzą woda i małe rozpuszczone cząsteczki, natomiast **krwinki i duże białka osocza** (np. albuminy) są za duże – zostają we krwi!
 
+```scene
+model: biologia/nefron
+title: Nefron – filtracja i resorpcja zwrotna
+caption: 'Schemat jednego nefronu: kanalik jest rozprostowany, nic nie jest w skali. Znaczki to cząsteczki – jest ich umownie mało: naprawdę do krwi wraca ponad 99% przefiltrowanej wody. Przycisk „Przepuść krew” odtwarza przebieg (i go zatrzymuje), a „Śledź” wyróżnia jeden rodzaj cząsteczek.'
+height: 480
+start: steps
+params: { od: 0, do: 1 }
+steps:
+  - title: Krew wpływa do kłębuszka
+    text: 'Szersza tętniczka doprowadzająca wprowadza krew do **kłębuszka** – splotu naczyń włosowatych w torebce Bowmana. Płyną w niej krwinki, białka osocza, glukoza, mocznik, jony i woda. Naciśnij „Przepuść krew”.'
+    state: { od: 0, do: 0.25, pokaz: wszystko, nawodnienie: norma }
+  - title: Filtracja kłębuszkowa
+    text: 'Wysokie ciśnienie krwi przeciska przez filtr wodę i **wszystkie drobne cząsteczki**: jony, glukozę, aminokwasy, mocznik. Tak powstaje mocz pierwotny – ok. 180 l na dobę.'
+    state: { od: 0.25, do: 0.45, pokaz: wszystko }
+  - title: Co zostaje we krwi?
+    text: '**Krwinki** i **duże białka osocza** (np. albuminy) nie mieszczą się w porach filtra i płyną dalej naczyniem. Białko albo krwinki w moczu to znak uszkodzonego kłębuszka.'
+    focus: klebuszek
+    state: { od: 0.25, do: 0.45, pokaz: krwinki }
+  - title: Glukoza wraca w 100%
+    text: 'Transportery w ścianie kanalika krętego I rzędu oddają do krwi **całą glukozę** i aminokwasy – o ile glukozy we krwi nie ma za dużo (próg nerkowy ok. 1,8 g/l).'
+    state: { od: 0.45, do: 0.75, pokaz: glukoza }
+  - title: Woda wraca prawie cała
+    text: 'Wraca też ponad **99% wody** i potrzebne jony – naczynie włosowate oplatające kanalik odbiera je z powrotem. To resorpcja zwrotna.'
+    focus: naczynie
+    state: { od: 0.45, do: 0.75, pokaz: woda }
+  - title: Mocz ostateczny
+    text: 'W kanaliku zostaje **mocznik**, nadmiar jonów i trochę wody: ok. 1,5 l moczu ostatecznego na dobę. Mocznik zagęszcza się ok. 65–70 razy.'
+    state: { od: 0.75, do: 1, pokaz: mocznik }
+  - title: Za mało wody
+    text: 'Gdy pijesz za mało, nerki odzyskują wodę maksymalnie: te same sole i mocznik płyną w małej ilości wody, mocz jest ciemny. W takim przesyconym roztworze łatwiej wytrącają się kryształy – zaczątki kamieni nerkowych.'
+    state: { od: 0.45, do: 1, pokaz: woda, nawodnienie: odwodnienie }
+  - title: Twoja kolej
+    text: 'Przestaw „Ile pijesz?” i przepuść krew jeszcze raz. Co zmienia się w moczu, a co we krwi płynącej do żyły zostaje takie samo?'
+    state: { od: 0, do: 1, pokaz: wszystko, nawodnienie: duzo }
+parts:
+  - id: tetniczka
+    name: Tętniczka doprowadzająca
+    text: 'Doprowadza krew do kłębuszka. Jest szersza niż tętniczka odprowadzająca – dlatego w kłębuszku panuje wysokie ciśnienie.'
+  - id: klebuszek
+    name: Kłębuszek nerkowy
+    text: 'Splot naczyń włosowatych w torebce Bowmana (razem: ciałko nerkowe). Tu zachodzi filtracja – krwinki i duże białka zostają w naczyniu.'
+  - id: kanalik
+    name: Kanalik nerkowy
+    text: 'Kanalik kręty I rzędu, pętla Henlego, kanalik kręty II rzędu i kanalik zbiorczy – tu z moczu pierwotnego odzyskiwane jest to, co cenne.'
+  - id: naczynie
+    name: Naczynia oplatające kanalik
+    text: 'Druga sieć naczyń włosowatych. Za węższą tętniczką odprowadzającą ciśnienie jest niskie, więc łatwo odbierają odzyskaną wodę, glukozę i jony.'
+  - id: mocz
+    name: Mocz ostateczny
+    text: 'Mocznik, nadmiar jonów i trochę wody – ok. 1,5 l na dobę. Mało wody = mocz ciemny i zagęszczony.'
+  - id: bilans
+    name: Bilans doby
+    text: 'Ok. 180 l moczu pierwotnego, ok. 1,5 l moczu ostatecznego – reszta wraca do krwi.'
+controls:
+  - id: nawodnienie
+    label: Ile pijesz?
+    type: choice
+    value: norma
+    options: [{ value: odwodnienie, label: za mało }, { value: norma, label: w sam raz }, { value: duzo, label: dużo }]
+  - id: pokaz
+    label: Śledź
+    type: choice
+    value: wszystko
+    options: [{ value: wszystko, label: wszystko }, { value: krwinki, label: krwinki i białka }, { value: glukoza, label: glukozę }, { value: mocznik, label: mocznik }, { value: woda, label: wodę i jony }]
+```
+
 ```steps
 title: Jak z 180 litrów filtratu powstaje 1,5 litra moczu?
 steps:

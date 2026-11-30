@@ -130,6 +130,51 @@ title: Zasada trzech pytań pogłębiających („Złote dopowiedzenia”)
 text: 'Najciekawsze historie w wywiadzie rzadko padają w pierwszym zdaniu odpowiedzi. Miej pod ręką trzy uniwersalne pytania pogłębiające, które otwierają najlepsze opowieści: **(1)** *„Czy może Pani/Pan podać jeden konkretny przykład takiej sytuacji z własnego laboratorium?”* **(2)** *„Jak wytłumaczyłaby Pani / wytłumaczyłby Pan to zjawisko osobie spoza chemii za pomocą prostej analogii?”* **(3)** *„Gdyby dziś zaczynała Pani / zaczynał Pan studia chemiczne od zera, co zrobiłaby Pani / zrobiłby Pan inaczej?”*'
 ```
 
+Zanim zaczniesz ćwiczyć pytania, przypomnij sobie w obrazie, dlaczego naukowcy tak pilnują jawności danych: te same liczby można pokazać uczciwie albo myląco.
+
+```scene
+model: chemia/metoda-naukowa
+title: 'Przypomnij sobie w obrazie: te same dane, dwa wykresy'
+caption: 'Przykładowy wykres zgłoszeń alergii po wprowadzeniu barwnika X (z lekcji o błędach poznawczych w klasie I). Część lat to wartości przykładowe z przedziału 960–1040.'
+height: 460
+params: { widok: wykres }
+controls:
+  - id: os
+    label: Oś pionowa
+    type: choice
+    value: ucieta
+    options: [{ value: ucieta, label: od 970 }, { value: zero, label: od zera }]
+  - id: lata
+    label: Dane
+    type: choice
+    value: wybrane
+    options: [{ value: wybrane, label: trzy wybrane lata }, { value: wszystkie, label: 2016–2024 }]
+  - { id: kontekst, label: 'Co jeszcze zmieniło się w 2020 r.', type: toggle, value: false }
+steps:
+  - title: Wygodny wycinek
+    text: 'Trzy wybrane lata i oś ucięta przy 970. Wygląda na gwałtowny wzrost.'
+    state: { os: ucieta, lata: wybrane, kontekst: false }
+  - title: Oś od zera
+    text: 'Te same trzy liczby na pełnej osi: słupki są prawie równe.'
+    state: { os: zero, lata: wybrane, kontekst: false }
+  - title: Pełne dane
+    text: 'Po dołożeniu pominiętych lat widać zwykłe wahania, nie trend. Dlatego rzetelna publikacja pokazuje **wszystkie** dane, a nie tylko wygodne.'
+    state: { os: zero, lata: wszystkie, kontekst: true }
+  - title: Pytanie do badacza
+    text: 'Jak zapytasz rozmówcę o to, kto w jego dziedzinie sprawdza, czy autorzy nie pominęli niewygodnych wyników?'
+    state: { os: ucieta, lata: wszystkie, kontekst: false }
+parts:
+  - id: os-pionowa
+    name: Oś pionowa
+    text: 'Gdy nie zaczyna się od zera, wysokości słupków przestają być proporcjonalne do liczb.'
+  - id: slupki
+    name: Słupki
+    text: 'Fioletowe to lata pokazane w „wygodnej” wersji, szare – lata pominięte.'
+  - id: porownanie
+    name: Porównanie w liczbach
+    text: 'Rzeczywista zmiana w procentach i to, ile razy wyższy jest słupek na rysunku.'
+```
+
 ## Warsztat reportera naukowego – poćwicz przed rozmową
 
 ```reveal

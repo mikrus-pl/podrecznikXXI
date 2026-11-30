@@ -17,6 +17,62 @@ Popchnij w supermarkecie pusty wózek – lekkie pchnięcie wystarcza, by natych
 
 W tej jednej, banalnej sytuacji z zakupów kryje się najważniejsze równanie całej fizyki klasycznej – **druga zasada dynamiki Newtona**. To ona jest „silnikiem” mechaniki: pozwala przewidzieć ruch wszystkiego, od hamującego roweru i ruszającej windy po lot rakiety na orbitę.
 
+Sprawdź to na modelu: najpierw wózek pusty, potem z ładunkiem.
+
+```scene
+model: fizyka/wozek-sily
+title: Wózek pusty i pełny – siła, masa, przyspieszenie
+caption: 'Pusty wózek ma w modelu masę 20 kg, a z 40 kg zgrzewek – 60 kg. Scena w każdej chwili liczy przyspieszenie z siły wypadkowej i masy (rachunek pod wózkiem). Fioletowa strzałka to Twoje pchanie $F$, pomarańczowa – opory ruchu, limonkowa – siła wypadkowa $F_w$. Kreski na torze są co 1 m; blada przerywana linia na wykresie to poprzedni przebieg.'
+height: 480
+params: { tryb: wozek, lewa: tarcie, rachunek: a, skala: 100, czas: 4, v0: 4, vmax: 6, n1: F, n2: opory, poprzedni: true }
+controls:
+  - { id: f1, label: Pchasz siłą F, type: slider, min: 0, max: 100, step: 10, value: 30, unit: N }
+  - { id: f2, label: Opory ruchu, type: slider, min: 0, max: 100, step: 10, value: 0, unit: N }
+  - { id: m, label: Masa wózka z zakupami, type: slider, min: 20, max: 100, step: 10, value: 20, unit: kg }
+  - { id: rozped, label: Rozpędź wcześniej wózek, type: toggle, value: false }
+steps:
+  - title: Pusty wózek
+    text: 'Pchasz pusty wózek (20 kg) siłą **30 N**, oporów na razie nie ma. W każdej sekundzie prędkość rośnie o 1,5 m/s – po 4 s wózek jedzie już 6 m/s. Wykres $v(t)$ to prosta wznosząca się w górę.'
+    state: { f1: 30, f2: 0, m: 20, rozped: false, graj: true }
+  - title: To samo pchnięcie, pełny wózek
+    text: 'Dokładamy 40 kg zgrzewek: masa rośnie **trzy razy**, do 60 kg. Pchasz tak samo – 30 N. Prędkość rośnie teraz tylko o 0,5 m/s w każdej sekundzie, czyli **trzy razy wolniej** (porównaj z bladą linią). Ta sama siła musi zmienić ruch trzy razy większej ilości materii.'
+    state: { f1: 30, f2: 0, m: 60, rozped: false, graj: true }
+  - title: Dwa razy większa siła
+    text: 'Pełny wózek pchasz teraz siłą **60 N**. Linia na wykresie jest dwa razy bardziej stroma niż poprzednia: prędkość rośnie o 1 m/s w każdej sekundzie. Dwa razy większa siła wypadkowa – dwa razy większe przyspieszenie.'
+    state: { f1: 60, f2: 0, m: 60, rozped: false, graj: true }
+  - title: Żeby ruszał jak pusty
+    text: 'Dopiero **90 N** – trzy razy więcej niż na początku – rozpędza pełny wózek tak jak 30 N pusty: 1,5 m/s w każdej sekundzie. Trzy razy większa masa wymaga trzy razy większej siły.'
+    state: { f1: 90, f2: 0, m: 60, rozped: false, graj: true }
+  - title: Liczy się siła wypadkowa
+    text: 'Kółka i powietrze stawiają opór **30 N**. Pchasz nadal siłą 90 N, ale na zmianę prędkości zostaje tylko nadwyżka: $F_w = 90\ \text{N} - 30\ \text{N} = 60\ \text{N}$. Przyspieszenie spada do 1 m/s² – takie, jakie dawało samo pchanie 60 N bez oporów.'
+    state: { f1: 90, f2: 30, m: 60, rozped: false, graj: true }
+  - title: Wypadkowa przeciwna do prędkości
+    text: 'Rozpędzony wózek (4 m/s) puszczasz. Zostają same opory: $F_w = 30\ \text{N}$ **w lewo**, a wózek wciąż jedzie w prawo. Przyspieszenie ma zwrot siły wypadkowej, nie prędkości – dlatego prędkość maleje o 0,5 m/s w każdej sekundzie.'
+    state: { f1: 0, f2: 30, m: 60, rozped: true, graj: true }
+  - title: Twoja kolej
+    text: 'Ustaw pchanie, opory i masę. Zanim naciśniesz start, policz siłę wypadkową i przewidź, o ile będzie się zmieniać prędkość w każdej sekundzie. Sprawdź na wykresie.'
+    state: { f1: 80, f2: 20, m: 40, rozped: false, graj: false }
+parts:
+  - id: wozek
+    name: Wózek
+    text: 'Napis na wózku to jego masa $m$ razem z ładunkiem. Im większa masa, tym większa bezwładność – tym trudniej zmienić prędkość wózka.'
+  - id: sila-ciagu
+    name: Pchanie F
+    text: 'Siła, którą pchasz wózek w prawo. Długość strzałki pokazuje jej wartość.'
+  - id: sila-oporu
+    name: Opory ruchu
+    text: 'Tarcie kółek i opór powietrza działają przeciwnie do ruchu. Stojącego wózka nie ruszą: gdy pchanie jest za słabe, opory dokładnie je równoważą.'
+  - id: sila-wypadkowa
+    name: Siła wypadkowa Fw
+    text: 'Jedna siła zastępująca wszystkie siły poziome. To od niej – a nie od samego pchania – zależy przyspieszenie, które zawsze ma jej kierunek i zwrot.'
+  - id: tor
+    name: Tor
+    text: 'Kreski co 1 m, liczby co 5 m. Kamera jedzie razem z wózkiem, więc to tor przesuwa się pod kołami.'
+  - id: wykres
+    name: Wykres v(t)
+    text: 'Prędkość od czasu. Przy stałej sile wypadkowej to prosta: im bardziej stroma, tym większe przyspieszenie. Opadająca linia oznacza hamowanie.'
+```
+
 Zanim ułożysz równanie, spójrz na zestawienie symboli i angielskich nazw, które za chwilę pojawią się we wzorach.
 
 | Pojęcie po polsku | Po angielsku | Symbol i źródło | Jednostka SI |
@@ -198,6 +254,84 @@ result: 'Lina ciągnie kabinę siłą $F_{\text{n}} = 5\,500\text{ N}$. **Intuic
 ```
 
 ## Głębokie „dlaczego?”: skoczek spadochronowy i prędkość graniczna
+
+Zacznij od doświadczenia w dwóch szklanych rurach – najpierw bez powietrza, potem z powietrzem.
+
+```scene
+model: fizyka/spadanie
+title: Spadanie w próżni i w powietrzu – skąd prędkość graniczna?
+caption: 'Zaczepy puszczają oba ciała z wysokości 2 m w tej samej chwili. Ruch jest zwolniony, ale stopery pokazują prawdziwy czas spadania. Żółte kropki („ślady”) zaznaczają położenie ciała co 0,1 s. „Zgnieciona” i „płaska” to ta sama kartka papieru (5 g). Model liczy opór powietrza rosnący z kwadratem prędkości.'
+height: 480
+controls:
+  - id: lewe
+    label: Lewa rura
+    type: choice
+    value: stal
+    options:
+      - { value: stal, label: stal }
+      - { value: jablko, label: jabłko }
+      - { value: pingpong, label: pingpong }
+      - { value: papier, label: zgnieciona }
+      - { value: kartka, label: płaska }
+      - { value: piorko, label: piórko }
+  - id: prawe
+    label: Prawa rura
+    type: choice
+    value: piorko
+    options:
+      - { value: stal, label: stal }
+      - { value: jablko, label: jabłko }
+      - { value: pingpong, label: pingpong }
+      - { value: papier, label: zgnieciona }
+      - { value: kartka, label: płaska }
+      - { value: piorko, label: piórko }
+  - { id: powietrze, label: Powietrze w rurach, type: toggle, value: false }
+  - { id: slady, label: 'Ślady co 0,1 s', type: toggle, value: false }
+steps:
+  - title: Próżnia – młotek i piórko w wersji szkolnej
+    text: 'Z rur wypompowano powietrze. Stalowa kulka (33 g) i piórko (0,2 g) lądują **razem**, po 0,64 s – jak młotek i piórko na Księżycu. Ziemia ciągnie kulkę ponad sto razy mocniej, ale kulka ma też ponad sto razy większą masę do rozpędzenia: $a = \frac{m \cdot g}{m} = g$.'
+    state: { lewe: stal, prawe: piorko, powietrze: false, slady: false, tempo: 0.25 }
+  - title: Ślady w próżni – stałe przyspieszenie
+    text: 'Włączamy ślady. Odstępy między kropkami **rosną**: w kolejnych dziesiątych częściach sekundy ciało przebywa ok. 5, 15, 25 i 34 cm. Działa stała siła wypadkowa (sam ciężar), więc prędkość rośnie cały czas w tym samym tempie – o ok. 1 m/s co 0,1 s.'
+    state: { lewe: stal, prawe: piorko, powietrze: false, slady: true, tempo: 0.25 }
+  - title: Wpuszczamy powietrze
+    text: 'Po lewej stalowa kulka, po prawej płaska kartka. Kulka spada prawie tak jak w próżni (0,64 s), kartka potrzebuje ok. 1,6 s. Na kartkę działa teraz druga siła – **opór powietrza** skierowany w górę, przeciwnie do ruchu.'
+    state: { lewe: stal, prawe: kartka, powietrze: true, slady: false, tempo: 0.25 }
+  - title: Ślady kartki – prędkość przestaje rosnąć
+    text: 'Popatrz na kropki kartki: pierwsze odstępy rosną (5, 10, 13 cm), a potem są już **jednakowe** – po ok. 13 cm co 0,1 s. Kartka spada ze stałą prędkością ok. 1,3 m/s. Dlaczego? Im szybciej leci, tym mocniej hamuje ją powietrze. Gdy opór dorówna ciężarowi (ok. 0,05 N), siła wypadkowa spada do zera i przyspieszenie znika. To jest **prędkość graniczna**.'
+    state: { lewe: stal, prawe: kartka, powietrze: true, slady: true, tempo: 0.25 }
+  - title: Ta sama masa, inny kształt
+    text: 'Po lewej ta sama kartka zgnieciona w kulkę, po prawej płaska. Ciężar jest identyczny, ale zgnieciona spada w 0,68 s, a płaska w 1,6 s. Mała kulka rozpycha mniej powietrza, więc opór dorównałby jej ciężarowi dopiero przy dużo większej prędkości – na 2 metrach nie zdąży jej osiągnąć.'
+    state: { lewe: papier, prawe: kartka, powietrze: true, slady: true, tempo: 0.25 }
+  - title: Piórko – prędkość graniczna prawie od razu
+    text: 'Piórko jest tak lekkie, że opór równoważy jego ciężar już przy 0,5 m/s. Kropki są równo rozstawione co 5 cm niemal od samej góry, a cały spadek trwa ok. 4 s. Skoczek ze spadochronem robi to samo co kartka po rozprostowaniu: zwiększa powierzchnię, więc opór równoważy jego ciężar przy znacznie mniejszej prędkości.'
+    state: { lewe: kartka, prawe: piorko, powietrze: true, slady: true, tempo: 0.5 }
+  - title: Twoja kolej
+    text: 'Wybierz dwa ciała, zdecyduj, czy w rurach ma być powietrze, i przewidź przed puszczeniem: które wyląduje pierwsze i jak będą rozstawione kropki? Sprawdź piłeczkę pingpongową i jabłko.'
+    state: { lewe: pingpong, prawe: jablko, powietrze: true, slady: true, tempo: 0.25 }
+parts:
+  - id: cialo-lewe
+    name: Ciało w lewej rurze
+    text: 'Wybierasz je pierwszym wyborem pod modelem. Masa jest podana nad rurą.'
+  - id: cialo-prawe
+    name: Ciało w prawej rurze
+    text: 'Wybierasz je drugim wyborem pod modelem. Porównuj ciała parami: ta sama masa i różny kształt albo ten sam kształt i różna masa.'
+  - id: rury
+    name: Szklane rury
+    text: 'Wysokie rury, w których można zostawić powietrze albo je wypompować. Dzięki nim oba ciała spadają w tych samych warunkach.'
+  - id: powietrze
+    name: Powietrze
+    text: 'Kropki to umowny obraz cząsteczek powietrza. Spadające ciało musi je rozpychać – im szybciej leci i im większą ma powierzchnię, tym większy opór.'
+  - id: pompa
+    name: Pompa próżniowa
+    text: 'Wypompowuje powietrze z rur. W próżni na spadające ciało działa tylko siła ciężkości.'
+  - id: miarka
+    name: Miarka
+    text: 'Wysokość w metrach. Żółta kreska to wysokość, z której puszczamy ciała (2 m).'
+  - id: zaczep
+    name: Zaczepy
+    text: 'Elektromagnesy puszczają oba ciała w tej samej chwili – ręką trudno to zrobić równo.'
+```
 
 Skoczek wyskakuje z samolotu na wysokości $4\,000\text{ m}$. Grawitacja ciągnie go w dół przez cały lot – nie słabnie ani na chwilę. Dlaczego więc po kilkunastu sekundach skoczek **przestaje przyspieszać** i spada dalej ze stałą prędkością około $200\text{ km/h}$ (tzw. **prędkością graniczną**, ang. *terminal velocity*)?
 

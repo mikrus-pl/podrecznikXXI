@@ -151,6 +151,67 @@ title: Zasada zachowania pędu
 text: 'W **układzie izolowanym** (gdy na układ nie działają siły zewnętrzne lub siły te się równoważą) suma wektorowa pędów wszystkich ciał pozostaje stała w czasie: $\vec{p}_{\text{przed}} = \vec{p}_{\text{po}}$. W zderzeniu dwóch ciał zapisujemy to wektorowo jako: $m_1\vec{v}_1 + m_2\vec{v}_2 = m_1\vec{v}_1'' + m_2\vec{v}_2''$.'
 ```
 
+Sprawdź tę zasadę na torze powietrznym – wózki suną po nim bez tarcia, więc tworzą układ izolowany:
+
+```scene
+model: fizyka/zderzenia-i-odrzut-rakiety
+title: 'Tor powietrzny: bilans pędu i energii w zderzeniu'
+caption: 'Prędkości mają znak: plus – w prawo, minus – w lewo. Słupki pędu rosną od osi zera w prawo albo w lewo. Wszystkie liczby są liczone na bieżąco z mas i prędkości wózków.'
+height: 450
+markers: false
+params: { tryb: zderzenie }
+controls:
+  - { id: ma, label: Masa wózka A, type: slider, min: 1, max: 5, step: 1, value: 2, unit: kg }
+  - { id: va, label: Prędkość wózka A, type: slider, min: 0, max: 6, step: 1, value: 4, unit: 'm/s' }
+  - { id: mb, label: Masa wózka B, type: slider, min: 1, max: 5, step: 1, value: 3, unit: kg }
+  - { id: vb, label: Prędkość wózka B, type: slider, min: -4, max: 2, step: 1, value: 0, unit: 'm/s' }
+  - id: rodzaj
+    label: Zderzenie
+    type: choice
+    value: niesprezyste
+    options: [{ value: niesprezyste, label: niesprężyste (sczepiają się) }, { value: sprezyste, label: sprężyste (odbijają się) }]
+steps:
+  - title: Jeden wózek jedzie, drugi stoi
+    text: 'Wózek A (2 kg) jedzie w prawo $4\ \text{m/s}$, wózek B (3 kg) stoi. Pęd układu to $2 \cdot 4 + 3 \cdot 0 = +8\ \text{kg·m/s}$. Po sczepieniu ten sam pęd niesie masa 5 kg, więc $v = \frac{8}{5} = 1{,}6\ \text{m/s}$. Słupek sumy pędów nawet nie drgnął.'
+    state: { ma: 2, va: 4, mb: 3, vb: 0, rodzaj: niesprezyste }
+  - title: Kto stracił, kto zyskał
+    text: 'Puść wózki jeszcze raz i patrz na dwa górne słupki. Pęd A spada z $+8$ do $+3{,}2$, pęd B rośnie z $0$ do $+4{,}8$. A stracił dokładnie tyle, ile zyskał B – bo w czasie zderzenia wózki działają na siebie siłami równymi i przeciwnymi przez ten sam czas.'
+    focus: ped
+    state: { ma: 2, va: 4, mb: 3, vb: 0, rodzaj: niesprezyste }
+  - title: Naprzeciw siebie – pędy ze znakiem
+    text: 'Teraz B jedzie w lewo: $v_2 = -1\ \text{m/s}$. Jego słupek rośnie w lewo od zera. Suma: $2 \cdot 4 + 3 \cdot (-1) = +5\ \text{kg·m/s}$. Po sczepieniu $v = \frac{+5}{5} = +1\ \text{m/s}$ – wynik dodatni, więc oba jadą w prawo.'
+    state: { ma: 2, va: 4, mb: 3, vb: -1, rodzaj: niesprezyste }
+  - title: A energia kinetyczna?
+    text: 'Przed zderzeniem wózki miały razem $\frac{1}{2} \cdot 2 \cdot 4^2 + \frac{1}{2} \cdot 3 \cdot 1^2 = 17{,}5\ \text{J}$, po sczepieniu zostaje $\frac{1}{2} \cdot 5 \cdot 1^2 = 2{,}5\ \text{J}$. Ubyło $15\ \text{J}$: poszło w odkształcenie zderzaków i ciepło. Pęd nie ma takiej „furtki” – jest wektorem i nie może zamienić się w ciepło.'
+    focus: energia
+    state: { ma: 2, va: 4, mb: 3, vb: -1, rodzaj: niesprezyste }
+  - title: Te same wózki, zderzenie sprężyste
+    text: 'Wózki ze sprężystymi zderzakami odbijają się: A wraca z prędkością $-2\ \text{m/s}$, B odjeżdża z $+3\ \text{m/s}$. Pęd: $2 \cdot (-2) + 3 \cdot 3 = +5$ – ten sam. Tym razem zachowana jest także energia kinetyczna: $17{,}5\ \text{J}$.'
+    state: { ma: 2, va: 4, mb: 3, vb: -1, rodzaj: sprezyste }
+  - title: Pędy, które się znoszą
+    text: 'Dwa wózki po 3 kg jadą naprzeciw siebie z prędkościami $+2$ i $-2\ \text{m/s}$. Suma pędów wynosi zero, choć energii kinetycznej jest $12\ \text{J}$. Po sczepieniu oba stają: pęd nadal 0, a cała energia kinetyczna zamieniła się w ciepło i odkształcenie.'
+    state: { ma: 3, va: 2, mb: 3, vb: -2, rodzaj: niesprezyste }
+  - title: Twoja kolej
+    text: 'Ustaw wózek A: 4 kg i $3\ \text{m/s}$, wózek B: 2 kg i $-3\ \text{m/s}$. Zanim puścisz wózki, policz sumę pędów i przewidź, w którą stronę pojadą po sczepieniu. Potem sprawdź to samo dla zderzenia sprężystego.'
+    state: { ma: 4, va: 3, mb: 2, vb: -3, rodzaj: niesprezyste }
+parts:
+  - id: wozek-a
+    name: Wózek A
+    text: 'Strzałka nad wózkiem to jego prędkość ze znakiem. Pęd wózka: $p = m \cdot v$.'
+  - id: wozek-b
+    name: Wózek B
+    text: 'Gdy jedzie w lewo, jego prędkość i pęd są ujemne.'
+  - id: tor-powietrzny
+    name: Tor powietrzny
+    text: 'Z otworków wydmuchiwane jest powietrze, wózki unoszą się na jego poduszce i suną prawie bez tarcia – siły zewnętrzne w poziomie są pomijalne.'
+  - id: ped
+    name: Bilans pędu
+    text: 'Pęd każdego wózka osobno i ich suma. Suma jest taka sama przed zderzeniem i po nim – w każdym rodzaju zderzenia.'
+  - id: energia
+    name: Energia kinetyczna
+    text: 'Łączna energia kinetyczna obu wózków. Zachowuje się tylko w zderzeniu sprężystym.'
+```
+
 ```steps
 title: Jak bezbłędnie liczyć zderzenia prostoliniowe?
 steps:
@@ -245,6 +306,54 @@ m_1 v_1 = m_2 v_2
 $$
 
 To zjawisko nazywamy **odrzutem** (*recoil*). Teraz w sekundę odpowiesz redakcji *The New York Times* z 1920 roku!
+
+Zanim odpowiesz, wyrzuć z rakiety kilka porcji gazu i obserwuj bilans pędu:
+
+```scene
+model: fizyka/zderzenia-i-odrzut-rakiety
+title: 'Rakieta w próżni: odrzut porcja po porcji'
+caption: 'Rakieta z paliwem ma 10 t i spoczywa. Każda porcja gazu ma 1 t i wylatuje z prędkością 3 km/s względem rakiety. Masy w tonach, prędkości w km/s; odległości i rozmiary są umowne. Kamera stoi tam, gdzie rakieta była na początku.'
+height: 450
+markers: false
+params: { tryb: rakieta, m0: 10, mg: 1 }
+controls:
+  - { id: porcje, label: Wyrzucone porcje gazu, type: slider, min: 0, max: 5, step: 1, value: 0 }
+  - { id: u, label: Prędkość gazów względem rakiety, type: slider, min: 2, max: 4, step: 0.5, value: 3, unit: 'km/s' }
+steps:
+  - title: Start – wszystko stoi
+    text: 'Rakieta wisi nieruchomo w próżni. Nie ma powietrza, ziemi ani niczego, od czego mogłaby się odepchnąć. Pęd całkowity układu: zero.'
+    state: { porcje: 0, u: 3 }
+  - title: Pierwsza porcja gazu
+    text: 'Silnik wyrzuca do tyłu 1 t gazu. Gaz dostaje pęd w lewo, więc rakieta (teraz 9 t) musi dostać taki sam pęd w prawo: jej prędkość rośnie o $\Delta v = \frac{1 \cdot 3}{10} = 0{,}30\ \text{km/s}$. Słupki: $+2{,}7$ i $-2{,}7\ \text{t·km/s}$, suma 0.'
+    state: { porcje: 1, u: 3 }
+  - title: Od czego odepchnęła się rakieta?
+    text: 'Od własnego gazu. W komorze spalania gaz i rakieta działają na siebie siłami równymi i przeciwnymi (III zasada dynamiki): rakieta pcha gaz do tyłu, gaz pcha rakietę do przodu. Otoczenie nie jest do tego potrzebne.'
+    focus: gazy
+    state: { porcje: 1, u: 3 }
+  - title: Druga porcja – większy przyrost
+    text: 'Przed drugim wyrzutem rakieta ma już tylko 9 t, więc ta sama porcja gazu rozpędza ją bardziej: $\Delta v = \frac{1 \cdot 3}{9} \approx 0{,}33\ \text{km/s}$, razem $0{,}63\ \text{km/s}$. Im lżejsza rakieta, tym więcej zyskuje na każdym wyrzucie.'
+    state: { porcje: 2, u: 3 }
+  - title: Pięć porcji
+    text: 'Po pięciu wyrzutach rakieta waży 5 t i leci $1{,}94\ \text{km/s}$. Suma pędów rakiety i wszystkich gazów nadal wynosi zero, a środek masy całego układu (linia przerywana) nie ruszył się z miejsca.'
+    focus: ped
+    state: { porcje: 5, u: 3 }
+  - title: Twoja kolej
+    text: 'Zwiększ prędkość gazów do $4\ \text{km/s}$ i wyrzuć porcje jeszcze raz. O ile szybciej leci rakieta po pięciu wyrzutach? Dlatego konstruktorzy silników walczą o jak najszybszy wypływ gazów z dyszy.'
+    state: { porcje: 0, u: 4 }
+parts:
+  - id: rakieta
+    name: Rakieta
+    text: 'Pomarańczowe kratki w kadłubie to zapas paliwa. Z każdą wyrzuconą porcją rakieta jest lżejsza i szybsza.'
+  - id: gazy
+    name: Porcje gazu
+    text: 'Każda wylatuje z dyszy z prędkością $u$ względem rakiety. Unosi pęd skierowany do tyłu.'
+  - id: srodek-masy
+    name: Środek masy układu
+    text: 'Na układ rakieta + gazy nie działają siły zewnętrzne, więc jego środek masy zostaje tam, gdzie był na początku.'
+  - id: ped
+    name: Bilans pędu
+    text: 'Pęd rakiety (w prawo), łączny pęd wszystkich gazów (w lewo) i ich suma – zawsze zero.'
+```
 
 **Jak rakieta przyspiesza w kosmicznej próżni?**
 

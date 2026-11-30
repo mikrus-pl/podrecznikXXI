@@ -63,6 +63,77 @@ text: '**Estry kwasów karboksylowych** to związki organiczne o wzorze ogólnym
 
 ## Reakcja estryfikacji: dlaczego jest odwracalna i po co dodajemy H₂SO₄?
 
+Zobacz na wzorach strukturalnych, które wiązania pękają, a które powstają.
+
+```scene
+model: chemia/estryfikacja-kwas-i-alkohol
+title: 'Skąd bierze się cząsteczka wody'
+caption: 'Wzory strukturalne w uproszczeniu: reszty węglowodorowe jako tabliczki, kąty między wiązaniami pominięte. Wybierz kwas i przechodź etapy.'
+height: 470
+params: { alkohol: etanol }
+controls:
+  - id: kwas
+    label: Kwas
+    type: choice
+    value: octowy
+    options: [{ value: mrowkowy, label: mrówkowy }, { value: octowy, label: octowy }, { value: propanowy, label: propanowy }]
+  - id: etap
+    label: Etap
+    type: choice
+    value: 0
+    options: [{ value: 0, label: substraty }, { value: 1, label: co odchodzi }, { value: 2, label: ester i woda }]
+  - { id: izotop, label: 'Oznacz tlen alkoholu (¹⁸O)', type: toggle, value: false }
+steps:
+  - title: Kwas octowy i etanol
+    text: 'Obie cząsteczki mają grupę $-\text{OH}$: kwas przy atomie węgla z podwójnie związanym tlenem, alkohol – przy zwykłym łańcuchu.'
+    state: { kwas: octowy, etap: 0, izotop: false, nazwa: true }
+  - title: Co odchodzi jako woda
+    text: 'Z **kwasu** odłącza się cała grupa $-\text{OH}$, z **alkoholu** – tylko atom wodoru. Razem dają $\text{H}_2\text{O}$.'
+    state: { kwas: octowy, etap: 1, izotop: false, nazwa: true }
+    focus: grupa-oh
+  - title: Reszty spinają się
+    text: 'Tlen alkoholu dołącza do atomu węgla kwasu. Powstaje **grupa estrowa** $-\text{COO}-$, a obok – cząsteczka wody. W estrze nie ma już ani jednego wiązania $\text{O}-\text{H}$.'
+    state: { kwas: octowy, etap: 2, izotop: false, nazwa: true }
+    focus: grupa-estrowa
+  - title: Dowód z izotopem
+    text: 'Skąd wiadomo, że to kwas oddaje $-\text{OH}$? Tlen alkoholu oznaczono cięższym izotopem $^{18}\text{O}$. Cofnij etap i przejdź reakcję jeszcze raz: oznaczony atom zostaje w estrze, nie w wodzie.'
+    state: { kwas: octowy, etap: 2, izotop: true, nazwa: true }
+    focus: reszta-alkoholu
+  - title: Nazwa i rachunek atomów węgla
+    text: 'Pierwszy wyraz nazwy pochodzi od kwasu (*octan*), drugi od alkoholu (*etylu*). Atom węgla z grupy $-\text{COO}-$ liczy się do części kwasowej: $2 + 2 = 4$.'
+    state: { kwas: octowy, etap: 2, izotop: false, nazwa: true }
+    focus: rownanie
+  - title: 'Twoja kolej: kwas propanowy'
+    text: 'Te same etapy z kwasem propanowym. Jak będzie się nazywał ester? Odpowiedz, zanim przejdziesz dalej.'
+    state: { kwas: propanowy, etap: 1, izotop: false, nazwa: false }
+  - title: Sprawdź
+    text: 'Propanian etylu, $3 + 2 = 5$ atomów węgla. Bilans atomów po obu stronach strzałki zgadza się co do jednego.'
+    state: { kwas: propanowy, etap: 2, izotop: false, nazwa: true }
+    focus: rownanie
+parts:
+  - id: reszta-kwasowa
+    name: Reszta kwasowa
+    text: 'Fragment $\text{R}_1-\text{CO}-$: zostaje w estrze w całości, razem z atomem węgla grupy karbonylowej.'
+  - id: grupa-oh
+    name: Grupa –OH kwasu
+    text: 'Odłącza się od kwasu i wchodzi do cząsteczki wody.'
+  - id: wodor-alkoholu
+    name: Wodór z grupy –OH alkoholu
+    text: 'Jedyny atom, który odłącza się od alkoholu.'
+  - id: reszta-alkoholu
+    name: Reszta alkoholu
+    text: 'Fragment $-\text{O}-\text{R}_2$: tlen alkoholu zostaje w estrze.'
+  - id: grupa-estrowa
+    name: Grupa estrowa
+    text: '$-\text{COO}-$: atom węgla połączony podwójnie z jednym atomem tlenu i pojedynczo z drugim. Widoczna po reakcji.'
+  - id: woda
+    name: Woda
+    text: 'Drugi produkt reakcji. Stężony $\text{H}_2\text{SO}_4$ wiąże ją i w ten sposób hamuje reakcję odwrotną.'
+  - id: rownanie
+    name: Równanie i nazwa
+    text: 'Zapis ze strzałką w obie strony, nazwa estru i bilans atomów.'
+```
+
 Przemianę kwasu karboksylowego i alkoholu w ester oraz wodę nazywamy **reakcją estryfikacji**. Jej ogólny zapis wygląda następująco:
 
 $$
@@ -170,7 +241,7 @@ Zestawmy najważniejsze estry zawierające od $2$ do $5$ atomów węgla. Zwróć
 
 Właściwości fizyczne krótkich estrów wynikają wprost z ich budowy:
 - **Gęstość mniejsza od wody:** typowe estry mają gęstość ok. $0{,}88\text{–}0{,}93\text{ g/cm}^3$ (dla octanu etylu $\rho \approx 0{,}90\text{ g/cm}^3$, podczas gdy woda ma $1{,}00\text{ g/cm}^3$).
-- **Słaba rozpuszczalność w wodzie (malejąca ze wzrostem łańcucha):** ponieważ estry nie mają grupy $-\text{OH}$ i zawierają dwa niepolarne fragmenty węglowodorowe, już od octanu etylu i dłuższych estrów praktycznie nie mieszają się z wodą – tworzą na jej powierzchni oddzielną, pachnącą, oleistą warstwę. Właśnie dlatego po doświadczeniu wylewa się mieszaninę poreakcyjną do zimnej wody: nieprzereagowany kwas, alkohol i $\text{H}_2\text{SO}_4$ rozpuszczają się w wodzie i toną w głębi zlewki, a lekki ester wypływa na wierzch, uwalniając czysty zapach!
+- **Słaba rozpuszczalność w wodzie (malejąca ze wzrostem łańcucha):** ponieważ estry nie mają grupy $-\text{OH}$ i zawierają dwa niepolarne fragmenty węglowodorowe, octan etylu rozpuszcza się w wodzie już tylko słabo (ok. 8 g w 100 g wody), a dłuższe estry jeszcze słabiej – nadmiar estru tworzy na jej powierzchni oddzielną, pachnącą, oleistą warstwę. Właśnie dlatego po doświadczeniu wylewa się mieszaninę poreakcyjną do zimnej wody: nieprzereagowany kwas, alkohol i $\text{H}_2\text{SO}_4$ rozpuszczają się w wodzie i toną w głębi zlewki, a lekki ester wypływa na wierzch, uwalniając czysty zapach!
 - **Znakomite rozpuszczalniki organiczne:** lekka polarność grupy $\text{C}=\text{O}$ połączona z niepolarnymi łańcuchami sprawia, że octan etylu znakomicie rozpuszcza żywice, lakiery do paznokci, tłuszcze, kleje, a nawet kofeinę (w przemyśle spożywczym używa się go do wypłukiwania kofeiny z ziaren kawy bezkofeinowej, bo po podgrzaniu łatwo i czysto odparowuje).
 
 ```callout

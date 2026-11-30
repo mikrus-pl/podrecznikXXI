@@ -132,6 +132,43 @@ Skąd wiadomo, czy historia z życia kryje w sobie ciąg arytmetyczny, czy geome
 | Wzrost populacji, podwyżki procentowe | „rośnie każdego roku o $12\%$” | **Ciąg geometryczny** o ilorazie $q = 1{,}12$ (czyli $1 + 0{,}12$). |
 | Spadek wartości samochodu, rozpad | „traci każdego roku $15\%$ wartości” | **Ciąg geometryczny** o ilorazie $q = 0{,}85$ (czyli $1 - 0{,}15$). |
 
+```scene
+model: matematyka/wykladnicza-hiperbola-i-ciagi
+title: Fotele w amfiteatrze i wartość auta
+caption: 'Kliknij słupek albo przesuń suwak, żeby zobaczyć rachunek dla wybranego wyrazu. Uważaj na numerację: przy aucie pierwszy słupek to rok 0 – chwila zakupu.'
+height: 460
+params: { tryb: ciagi, rodzaj: arytmetyczny, a1: 20, r: 4, ile: 15 }
+controls:
+  - { id: n, label: 'Numer rzędu albo roku', type: slider, min: 0, max: 15, step: 1, value: 15 }
+steps:
+  - title: 'Rzędy: o 4 fotele więcej'
+    text: 'Rząd po rzędzie przybywa $4$ fotele: ciąg arytmetyczny $a_1 = 20$, $r = 4$. Ostatni, piętnasty rząd: $a_{15} = 20 + 14 \cdot 4 = 76$.'
+    state: { rodzaj: arytmetyczny, a1: 20, r: 4, ile: 15, n: 15, od: 1, litera: a }
+  - title: Wszystkie miejsca – suma
+    text: 'Ten sam ciąg od końca na słupkach: każda kolumna ma $20 + 76 = 96$ foteli, a kolumn jest $15$. Zatem $S_{15} = \frac{20 + 76}{2} \cdot 15 = 720$.'
+    focus: suma
+    state: { rodzaj: arytmetyczny, a1: 20, r: 4, ile: 15, n: 0, suma: true, od: 1, litera: a }
+  - title: 'Auto: razy 0,85 co rok'
+    text: 'Strata $15\%$ to mnożenie przez $q = 0{,}85$. Pierwszy słupek to cena zakupu $V_0 = 80\,000\text{ zł}$, więc stan po $3$ latach to **czwarty** słupek: $V_3 = 80\,000 \cdot 0{,}85^3 = 49\,130\text{ zł}$.'
+    state: { rodzaj: geometryczny, a1: 80000, q: 0.85, ile: 4, n: 3, od: 0, litera: V, jednostka: zł }
+  - title: Trzy razy 15% to nie 45%
+    text: 'Słupki A: auto traciłoby co rok $15\%$ **ceny zakupu**, czyli $12\,000\text{ zł}$ – po $3$ latach zostałoby $44\,000\text{ zł}$. Słupki B: każde $15\%$ liczy się od coraz mniejszej kwoty, więc zostaje $49\,130\text{ zł}$.'
+    state: { rodzaj: oba, a1: 80000, r: -12000, q: 0.85, ile: 4, n: 3, od: 0, litera: V, jednostka: zł, nazwy: 'A;B', okres: rok }
+parts:
+  - id: wyrazy
+    name: Wyrazy ciągu
+    text: 'Rzędy foteli albo wartość auta w kolejnych latach.'
+  - id: krok
+    name: Krok między wyrazami
+    text: 'Stopień $+4$ (ciąg arytmetyczny) albo łuk $\cdot 0{,}85$ (ciąg geometryczny).'
+  - id: suma
+    name: Suma metodą Gaussa
+    text: 'Ten sam ciąg od końca: każda kolumna ma wysokość $a_1 + a_n$.'
+  - id: wyraz
+    name: Wybrany wyraz
+    text: 'Kliknij słupek – u góry rachunek. Przy aucie numer słupka to liczba lat od zakupu.'
+```
+
 ```derivation
 title: 'Przykład 1: Amfiteatr (ciąg arytmetyczny)'
 intro: 'W pierwszym rzędzie amfiteatru stoi $20$ foteli, a w każdym kolejnym rzędzie o $4$ fotele więcej niż w poprzednim. Łącznie jest $15$ rzędów. Ile miejsc mieści się w ostatnim rzędzie, a ile w całym amfiteatrze?'

@@ -1,6 +1,6 @@
 ---
 title: "Powtórka i sprawdzian: ruch, dynamika Newtona i grawitacja"
-requirements: ["VII.2", "VII.3", "VIII.4", "VIII.6", "IX.2", "IX.3"]
+requirements: ["VII.2", "VII.3", "VIII.2", "VIII.4", "VIII.6", "VIII.8", "IX.2", "IX.3"]
 minutes: 45
 status: szkic
 goals:
@@ -42,6 +42,116 @@ Każde zadanie z mechaniki i grawitacji możesz rozwiązać, odpowiadając na tr
         a gdy F_g = F_d  -->  v = sqrt(G * M / r)
 ```
 
+Przypomnij sobie dwa ogniwa tej mapy w ruchu. W każdej scenie najpierw pada pytanie – odpowiedz, zanim przejdziesz do następnego kroku.
+
+```scene
+model: fizyka/ruch-wykresy
+title: 'Przypomnij i sprawdź: wykresy v(t) i s(t)'
+caption: 'Pojazd co 1 s zostawia na drodze ślad. Pod drogą rysują się na żywo wykresy drogi $s(t)$ i prędkości $v(t)$ – kropki na wykresach to te same chwile co ślady. Osie mają stałą skalę we wszystkich krokach. Pojazd jest narysowany umownie.'
+height: 470
+params: { n1: pojazd, v2: 0, vp: 0, vh: 12, do: 0, smax: 36, vmax: 15 }
+controls:
+  - id: ruch
+    label: Rodzaj ruchu
+    type: choice
+    options: [{ value: jednostajny, label: jednostajny }, { value: przyspieszony, label: przyspieszony od zera }, { value: opozniony, label: hamowanie od 12 m/s }]
+    value: jednostajny
+  - { id: v, label: Prędkość w ruchu jednostajnym, type: slider, min: 1, max: 8, step: 0.5, value: 6, unit: m/s }
+  - { id: a, label: Przyspieszenie albo opóźnienie, type: slider, min: 1, max: 4, step: 0.5, value: 3, unit: 'm/s²' }
+steps:
+  - title: 'Pytanie 1: stała prędkość'
+    text: 'Pojazd pojedzie przez 5 s ze stałą prędkością $6\ \text{m/s}$. Zanim ruszy: jak będzie wyglądał wykres $v(t)$, a jak $s(t)$? Jaką drogę pojazd przebędzie?'
+    state: { ruch: jednostajny, v: 6, a: 3, czas: 5, odstepy: false, przyrost: brak, rachunek: brak, graj: false }
+  - title: 'Sprawdź: prostokąt pod v(t)'
+    text: 'Wykres $v(t)$ to pozioma linia, a $s(t)$ – prosta: każda sekunda dokłada te same **6 m**. Droga to pole prostokąta pod $v(t)$: $6\ \text{m/s} \cdot 5\ \text{s} = 30\ \text{m}$.'
+    state: { ruch: jednostajny, v: 6, a: 3, czas: 5, odstepy: true, przyrost: brak, rachunek: s, graj: true }
+  - title: 'Pytanie 2: rozpędzanie od zera'
+    text: 'Teraz pojazd rusza z miejsca z przyspieszeniem $3\ \text{m/s}^2$ i rozpędza się przez 4 s. Jaką prędkość osiągnie? Czy przejedzie $12 \cdot 4 = 48\ \text{m}$, czy mniej – i dlaczego?'
+    state: { ruch: przyspieszony, v: 6, a: 3, czas: 4, odstepy: false, przyrost: brak, rachunek: a, graj: false }
+  - title: 'Sprawdź: trójkąt pod v(t)'
+    text: 'Prędkość rośnie co sekundę o 3 m/s, do $12\ \text{m/s}$. Tak szybko pojazd jedzie jednak dopiero na końcu – wcześniej był wolniejszy, więc odstępy śladów rosną: 1,5 m, 4,5 m, 7,5 m i 10,5 m. Razem **24 m**, czyli pole trójkąta $\frac{1}{2} \cdot 12\ \text{m/s} \cdot 4\ \text{s}$. Wykres $s(t)$ jest krzywą coraz bardziej stromą.'
+    state: { ruch: przyspieszony, v: 6, a: 3, czas: 4, odstepy: true, przyrost: v, rachunek: a, graj: true }
+  - title: 'Pytanie 3: hamowanie'
+    text: 'Pojazd jedzie $12\ \text{m/s}$ i zaczyna hamować z opóźnieniem $3\ \text{m/s}^2$. Po ilu sekundach stanie? Jaką drogę przebędzie w tym czasie i jak będą się zmieniały odstępy śladów?'
+    state: { ruch: opozniony, v: 6, a: 3, czas: 5, odstepy: false, przyrost: brak, rachunek: a, graj: false }
+  - title: 'Sprawdź: lustrzane odbicie rozpędzania'
+    text: 'Prędkość maleje co sekundę o 3 m/s, więc pojazd staje po $12 : 3 = 4\ \text{s}$. Odstępy śladów maleją: 10,5 m, 7,5 m, 4,5 m i 1,5 m – razem znów **24 m**, pole takiego samego trójkąta pod $v(t)$. Wykres $s(t)$ wypłaszcza się, aż staje się poziomy: postój.'
+    state: { ruch: opozniony, v: 6, a: 3, czas: 5, odstepy: true, przyrost: brak, rachunek: a, graj: true }
+  - title: Twoja kolej
+    text: 'Hamowanie od tej samej prędkości, ale z opóźnieniem $2\ \text{m/s}^2$. Przewidź czas i drogę hamowania, a potem uruchom pojazd przyciskiem w scenie. Czy słabsze hamowanie wydłuża drogę tyle samo razy, ile razy wydłuża czas?'
+    state: { ruch: opozniony, v: 6, a: 2, czas: 5, odstepy: true, przyrost: brak, rachunek: a, graj: false }
+parts:
+  - id: pojazd
+    name: Pojazd
+    text: 'Porusza się po linii prostej. Opis nad drogą podaje jego chwilową prędkość.'
+  - id: slady
+    name: Ślady co sekundę
+    text: 'Odstęp między sąsiednimi śladami to droga przebyta w ciągu jednej sekundy. Równe odstępy – ruch jednostajny; rosnące – przyspieszanie; malejące – hamowanie.'
+  - id: wykres-s
+    name: Wykres s(t)
+    text: 'Droga od czasu. Nachylenie tej linii to prędkość: prosta – stała prędkość, krzywa coraz bardziej stroma – prędkość rośnie, linia pozioma – postój.'
+  - id: wykres-v
+    name: Wykres v(t)
+    text: 'Prędkość od czasu. Nachylenie tej linii to przyspieszenie $a = \frac{\Delta v}{\Delta t}$, a pole pod nią – przebyta droga.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Scena liczy go z bieżącego przebiegu: drogę $s = v \cdot t$ w ruchu jednostajnym albo przyspieszenie $a = \Delta v : t$ w ruchu zmiennym.'
+```
+
+```scene
+model: fizyka/wozek-sily
+title: 'Przypomnij i sprawdź: siła wypadkowa i przyspieszenie'
+caption: 'Wózek na torze. Fioletowa strzałka to pchanie $F_1$, pomarańczowa – opory ruchu $F_2$ (zawsze przeciwne do ruchu), limonkowa – siła wypadkowa $F_w$. Pod wózkiem scena liczy $F_w$ i $a = F_w : m$; ruch wynika z tych liczb, nie jest wpisany na sztywno. Kreski na torze są co 1 m.'
+height: 460
+params: { tryb: wozek, lewa: tarcie, rachunek: a, skala: 12, czas: 4, v0: 4, vmax: 10, poprzedni: false }
+controls:
+  - { id: f1, label: 'Pchanie F₁', type: slider, min: 0, max: 12, step: 1, value: 10, unit: N }
+  - { id: f2, label: 'Opory ruchu F₂', type: slider, min: 0, max: 12, step: 1, value: 6, unit: N }
+  - { id: m, label: Masa wózka, type: slider, min: 1, max: 4, step: 1, value: 2, unit: kg }
+  - { id: rozped, label: Wózek rozpędzony wcześniej do 4 m/s, type: toggle, value: false }
+steps:
+  - title: 'Pytanie 1: od siły do wykresu'
+    text: 'Wózek o masie 2 kg stoi. Pchanie 10 N, opory 6 N – scena policzyła już $F_w = 4\ \text{N}$ i $a = 2\ \text{m/s}^2$. Przewidź: jak będzie wyglądał wykres $v(t)$ i jaką prędkość pokaże licznik po 4 s?'
+    state: { f1: 10, f2: 6, m: 2, rozped: false, graj: false }
+  - title: 'Sprawdź: stała siła, stałe przyspieszenie'
+    text: 'Wykres $v(t)$ to prosta rosnąca od zera: co sekundę przybywa $2\ \text{m/s}$, więc po 4 s wózek jedzie $8\ \text{m/s}$. Dopóki działa niezrównoważona siła, prędkość **cały czas się zmienia** – to II zasada dynamiki.'
+    state: { f1: 10, f2: 6, m: 2, rozped: false, graj: true }
+  - title: 'Pytanie 2: siły się równoważą'
+    text: 'Wózek jedzie już $4\ \text{m/s}$, a pchanie zmalało do 6 N – tyle samo co opory. Scena podaje $a = 0\ \text{m/s}^2$. Czy to znaczy, że wózek zwolni i stanie?'
+    state: { f1: 6, f2: 6, m: 2, rozped: true, graj: false }
+  - title: 'Sprawdź: stała prędkość bez siły wypadkowej'
+    text: 'Wykres $v(t)$ jest poziomą linią na wysokości $4\ \text{m/s}$. Zerowe przyspieszenie oznacza, że prędkość się **nie zmienia** – a nie, że jest zerowa. Pchanie nie „podtrzymuje ruchu”, tylko równoważy opory, które by go hamowały (I zasada dynamiki).'
+    state: { f1: 6, f2: 6, m: 2, rozped: true, graj: true }
+  - title: 'Pytanie 3: dwa razy większa masa'
+    text: 'Wracamy do sił z pierwszego pytania (10 N i 6 N), ale wózek ma teraz masę 4 kg i rusza z miejsca. Jaką prędkość osiągnie po 4 s: taką samą jak poprzednio, większą czy mniejszą?'
+    state: { f1: 10, f2: 6, m: 4, rozped: false, graj: false }
+  - title: 'Sprawdź: masa to miara bezwładności'
+    text: 'Ta sama siła wypadkowa 4 N ma do rozpędzenia dwa razy większą masę, więc przyspieszenie jest dwa razy mniejsze: $a = 4\ \text{N} : 4\ \text{kg} = 1\ \text{m/s}^2$. Po 4 s wózek jedzie tylko $4\ \text{m/s}$.'
+    state: { f1: 10, f2: 6, m: 4, rozped: false, graj: true }
+  - title: Twoja kolej
+    text: 'Wózek o masie 2 kg jest rozpędzony do $4\ \text{m/s}$, pchanie 4 N, opory 6 N. Przewidź kształt wykresu $v(t)$ i chwilę, w której wózek stanie, a potem uruchom przebieg przyciskiem w scenie.'
+    state: { f1: 4, f2: 6, m: 2, rozped: true, graj: false }
+parts:
+  - id: wozek
+    name: Wózek
+    text: 'Ciało, którego ruch badamy. Im większa masa, tym trudniej zmienić jego prędkość – masa jest miarą bezwładności.'
+  - id: sila-ciagu
+    name: Pchanie F₁
+    text: 'Siła, którą ktoś działa na wózek w prawo.'
+  - id: sila-oporu
+    name: Opory ruchu F₂
+    text: 'Tarcie i opór powietrza. Działają zawsze przeciwnie do ruchu; stojącego wózka nie ruszą z miejsca.'
+  - id: sila-wypadkowa
+    name: Siła wypadkowa
+    text: 'Jedna siła zastępująca wszystkie pozostałe. To ona – a nie samo pchanie – decyduje o przyspieszeniu: $a = \frac{F_w}{m}$.'
+  - id: tor
+    name: Tor
+    text: 'Kreski co 1 m i słupki co 5 m przesuwają się pod kołami – kamera jedzie razem z wózkiem.'
+  - id: wykres
+    name: Wykres v(t)
+    text: 'Prędkość wózka w czasie. Linia pozioma – $F_w = 0$; linia nachylona – stała siła wypadkowa; im bardziej stroma, tym większe przyspieszenie.'
+```
+
 ### Głębokie „dlaczego?”: trzy spoiwa, które trzymają całą mechanikę razem
 
 Dlaczego wzory w tej mapie pasują do siebie jak elementy jednej układanki?
@@ -49,6 +159,53 @@ Dlaczego wzory w tej mapie pasują do siebie jak elementy jednej układanki?
 1. **Dlaczego pole pod wykresem v(t) ZAWSZE daje drogę?** W ruchu ze stałą prędkością droga $s = v \cdot t$ to po prostu pole prostokąta o wysokości $v$ i podstawie $t$. Gdy prędkość rośnie lub maleje, można podzielić czas na tysiące cieniutkich pasków, w których prędkość prawie się nie zmienia – suma pól tych prostokątów tworzy dokładnie pole trójkąta lub trapezu pod wykresem $v(t)$!
 2. **Dlaczego pęd jest zachowany nawet w zderzeniach niesprężystych?** Podczas zderzenia dwóch wózków energia kinetyczna częściowo zamienia się w ciepło i dźwięk, więc nie jest zachowana. Jednak zgodnie z **III zasadą Newtona** siły, jakimi wózki działają na siebie w każdej milisekundzie zderzenia, są równe co do wartości i przeciwnie skierowane ($\vec{F}_{12} = -\vec{F}_{21}$). Dlatego ile pędu traci jeden wózek, dokładnie tyle samo zyskuje drugi – całkowity wektor pędu $\vec{p} = m\vec{v}$ układu izolowanego nie zmienia się nigdy!
 3. **Dlaczego masa satelity m znika ze wzoru na prędkość orbitalną?** Spójrz w poniższym wyprowadzeniu na moment, w którym przyrównujesz grawitację do siły dośrodkowej. Masa $m$ pojawia się po obu stronach równania z dwóch różnych powodów – po lewej jako **masa grawitacyjna** (jak mocno planeta przyciąga satelitę), a po prawej jako **masa bezwładna** (jak trudno zakrzywić tor satelity). Ponieważ w przyrodzie te dwie masy są sobie dokładnie równe, $m$ skraca się – zarówno ciężka stacja kosmiczna, jak i zgubiona przez astronautę śrubka krążą na tej samej wysokości z dokładnie taką samą prędkością!
+
+Drugie spoiwo – zachowanie pędu – przypomnij sobie na torze powietrznym:
+
+```scene
+model: fizyka/zderzenia-i-odrzut-rakiety
+title: 'Przypomnij i sprawdź: pęd w zderzeniu'
+caption: 'Wózek A ma 3 kg, wózek B – 1 kg i jedzie w lewo 2 m/s. W krokach z pytaniem scena pokazuje tylko chwilę przed zderzeniem.'
+height: 450
+markers: false
+params: { tryb: zderzenie, ma: 3, mb: 1, vb: -2 }
+controls:
+  - { id: va, label: Prędkość wózka A, type: slider, min: 1, max: 5, step: 1, value: 2, unit: 'm/s' }
+  - id: rodzaj
+    label: Zderzenie
+    type: choice
+    value: niesprezyste
+    options: [{ value: niesprezyste, label: niesprężyste }, { value: sprezyste, label: sprężyste }]
+steps:
+  - title: 'Pytanie 1: wózki się sczepiają'
+    text: 'Wózek A (3 kg) jedzie w prawo $2\ \text{m/s}$, wózek B (1 kg) w lewo $2\ \text{m/s}$. Suma pędów jest już policzona na słupku. Z jaką prędkością i w którą stronę pojadą po sczepieniu? Ile energii kinetycznej ubędzie?'
+    state: { va: 2, rodzaj: niesprezyste, przed: true }
+  - title: 'Sprawdź: +1 m/s'
+    text: '$p = 3 \cdot 2 + 1 \cdot (-2) = +4\ \text{kg·m/s}$, wspólna masa 4 kg, więc $v = +1\ \text{m/s}$ – w prawo. Energia kinetyczna spadła z $8\ \text{J}$ do $2\ \text{J}$; suma pędów została ta sama.'
+    state: { va: 2, rodzaj: niesprezyste, przed: false }
+  - title: 'Pytanie 2: zderzenie sprężyste'
+    text: 'Te same wózki ze sprężystymi zderzakami. Czy suma pędów po zderzeniu będzie inna niż poprzednio? A energia kinetyczna?'
+    state: { va: 2, rodzaj: sprezyste, przed: true }
+  - title: 'Sprawdź: pęd ten sam, energia też'
+    text: 'Wózek A staje, a wózek B odjeżdża w prawo $4\ \text{m/s}$: $p = 3 \cdot 0 + 1 \cdot 4 = +4\ \text{kg·m/s}$. Suma pędów nie zależy od rodzaju zderzenia. Energia kinetyczna tym razem zostaje: $8\ \text{J}$.'
+    state: { va: 2, rodzaj: sprezyste, przed: false }
+  - title: Twoja kolej
+    text: 'Zmień prędkość wózka A. Przed każdym puszczeniem policz sumę pędów w pamięci i przewidź znak prędkości po sczepieniu.'
+    state: { va: 4, rodzaj: niesprezyste, przed: false }
+parts:
+  - id: wozek-a
+    name: Wózek A
+    text: 'Masa 3 kg. Pęd $p = m \cdot v$, dodatni przy ruchu w prawo.'
+  - id: wozek-b
+    name: Wózek B
+    text: 'Masa 1 kg, jedzie w lewo – pęd ujemny.'
+  - id: ped
+    name: Bilans pędu
+    text: 'Suma pędów jest taka sama przed zderzeniem i po nim.'
+  - id: energia
+    name: Energia kinetyczna
+    text: 'Zachowana tylko w zderzeniu sprężystym; w niesprężystym część zamienia się w ciepło i odkształcenie.'
+```
 
 ```derivation
 title: 'Jednym ciągiem myśli: od praw Newtona do satelity na orbicie'
@@ -73,6 +230,62 @@ steps:
   - label: 'Krok 4 – Prędkość orbitalna'
     eq: 'v = \sqrt{\frac{G M}{r}}'
 result: 'Wszystkie trzy działy zamknęły się w jednym wzorze: prędkość orbitalna nie zależy od masy satelity $m$, a im wyższa orbita (większe $r$), tym **wolniej** porusza się satelita!'
+```
+
+Sprawdź ten wzór w działaniu: zamiast satelity – kula wystrzelona poziomo z bardzo wysokiej góry.
+
+```scene
+model: fizyka/dzialo-newtona
+title: 'Przypomnij i sprawdź: od strzału z działa do orbity'
+caption: 'Kula wylatuje poziomo ze szczytu góry wystającej ponad atmosferę (w modelu ok. 320 km), więc nie hamuje jej opór powietrza. Tor jest liczony krok po kroku z prawa ciążenia; przyciąganie w modelu dobrano tak, by orbita kołowa wypadała przy podręcznikowych 7,9 km/s. Kula jest powiększona, a lot – przyspieszony.'
+height: 460
+controls:
+  - { id: v, label: Prędkość początkowa kuli, type: slider, min: 2, max: 12, step: 0.1, value: 5, unit: km/s }
+  - { id: wektory, label: Strzałki prędkości i siły, type: toggle, value: true }
+steps:
+  - title: 'Pytanie 1: skąd siła?'
+    text: 'Kula wylatuje poziomo z prędkością $5\ \text{km/s}$ i spada ok. 1700 km od góry. Po wystrzale działa na nią tylko jedna siła – grawitacja (fioletowa strzałka), stale skierowana do środka Ziemi. Co się zmieni, gdy strzelimy z prędkością $7{,}8\ \text{km/s}$?'
+    state: { v: 5, wektory: true }
+  - title: 'Sprawdź: Ziemia ucieka spod kuli'
+    text: 'Kula spada tak samo jak przedtem – ale leci tak szybko, że kulista powierzchnia Ziemi „opada” pod nią niemal w tym samym tempie. Przelatuje nad prawie połową planety (ok. 17 800 km) i spada dopiero po 38 minutach.'
+    state: { v: 7.8, wektory: true }
+  - title: 'Pytanie 2: jeszcze 0,1 km/s'
+    text: 'Dodajemy tylko $0{,}1\ \text{km/s}$. Czy kula spadnie po prostu trochę dalej? Zwróć uwagę, pod jakim kątem do prędkości (niebieska strzałka) ustawiona jest siła grawitacji.'
+    state: { v: 7.8, wektory: true }
+  - title: 'Sprawdź: orbita kołowa'
+    text: 'Przy $7{,}9\ \text{km/s}$ tor zakrzywia się dokładnie tak jak powierzchnia Ziemi: kula stale spada i nigdy nie trafia w ziemię. Grawitacja jest cały czas prostopadła do prędkości, więc zmienia tylko jej kierunek, a nie wartość – pełni rolę siły dośrodkowej. Z warunku $G\frac{Mm}{r^2} = \frac{mv^2}{r}$ wynika właśnie $v = \sqrt{\frac{GM}{r}}$.'
+    state: { v: 7.9, wektory: true }
+  - title: 'Pytanie 3: cięższa kula'
+    text: 'Ładujemy kulę o dwa razy większej masie. Czy trzeba ją wystrzelić szybciej, wolniej czy tak samo, żeby krążyła po tej samej orbicie? Scena nie ma suwaka masy – zastanów się dlaczego.'
+    state: { v: 7.9, wektory: true }
+  - title: 'Sprawdź: masa się skraca'
+    text: 'Tak samo. Dwa razy większą masę Ziemia przyciąga dwa razy mocniej, ale też dwa razy trudniej zakrzywić jej tor – oba efekty dokładnie się znoszą i $m$ znika z równania. Dlatego stacja kosmiczna i zgubiona śrubka krążą obok siebie z tą samą prędkością.'
+    state: { v: 7.9, wektory: true }
+  - title: Twoja kolej
+    text: 'Ustaw $10\ \text{km/s}$ – więcej niż trzeba do orbity kołowej. Przewidź kształt toru, potem strzelaj. Gdzie kula leci najwolniej i dlaczego? Sprawdź też, co dzieje się od $11{,}2\ \text{km/s}$.'
+    state: { v: 10, wektory: true }
+parts:
+  - id: ziemia
+    name: Ziemia
+    text: 'Źródło siły: przyciąga kulę ku swojemu środkowi. Promień ok. 6370 km; cienka obwódka to atmosfera.'
+  - id: gora
+    name: Góra z działem
+    text: 'Wymyślona góra wysoka na ok. 320 km. Jej szczyt wystaje ponad atmosferę, więc kuli nie hamuje opór powietrza. Lufa jest ustawiona poziomo.'
+  - id: kula
+    name: Kula
+    text: 'Po wystrzale działa na nią tylko grawitacja – nie ma silnika ani oporu powietrza. Tak samo porusza się satelita.'
+  - id: tor
+    name: Tor kuli
+    text: 'Liczony krok po kroku: grawitacja trochę zmienia prędkość, a prędkość – położenie. Wolna kula spada blisko, szybka dalej, a przy 7,9 km/s tor zamyka się w okrąg.'
+  - id: predkosc
+    name: Prędkość kuli
+    text: 'Niebieska strzałka – zawsze styczna do toru. Im dłuższa, tym szybciej leci kula.'
+  - id: grawitacja
+    name: Siła grawitacji
+    text: 'Fioletowa strzałka – zawsze skierowana do środka Ziemi. Na orbicie kołowej jest prostopadła do prędkości i pełni rolę siły dośrodkowej.'
+  - id: skala-predkosci
+    name: Skala prędkości
+    text: 'Kliknij albo przeciągnij, żeby zmienić prędkość. Znaczniki pokazują pierwszą prędkość kosmiczną (orbita kołowa) i drugą (ucieczka); pomiędzy nimi orbity są elipsami.'
 ```
 
 ```callout

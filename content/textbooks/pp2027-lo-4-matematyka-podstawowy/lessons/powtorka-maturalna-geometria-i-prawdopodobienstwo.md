@@ -93,6 +93,45 @@ Na chłopski rozum: aby uzyskać współczynnik prostej prostopadłej do prostej
 
 ### 3. Wybór właściwego trójkąta prostokątnego w ostrosłupie i stożku
 
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: 'Przypomnij i sprawdź: który trójkąt?'
+caption: 'Ostrosłup prawidłowy czworokątny o krawędzi podstawy $a = 8$. W krokach „Sprawdź” szukana długość jest zakryta – policz ją, zanim przejdziesz dalej.'
+height: 480
+params: { n: 4, a: 8, jedn: '', krawedz: b }
+controls:
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 50, unit: '°' }
+steps:
+  - title: 'Przypomnij: kąt ściany bocznej'
+    text: 'Kąt ściany bocznej z podstawą leży w trójkącie $SOM$: przy $M$, między $h_b$ a połową boku $\frac{a}{2}$.'
+    state: { dane: kat-sciany, alfa: 45, trojkat: 1, szukane: H, wynik: true, obrot: 50 }
+  - title: 'Sprawdź: a = 8, ściana pod kątem 45°'
+    text: 'Ile wynosi wysokość $H$ ostrosłupa? Wystarczy jedna funkcja trygonometryczna.'
+    state: { dane: kat-sciany, alfa: 45, trojkat: 1, szukane: H, wynik: false, obrot: 50 }
+  - title: Odpowiedź
+    text: '$\operatorname{tg} 45^\circ = \frac{H}{4} = 1$, więc $H = 4$ – trójkąt $SOM$ jest równoramienny.'
+    state: { dane: kat-sciany, alfa: 45, trojkat: 1, szukane: H, wynik: true, obrot: 50 }
+  - title: 'Sprawdź: krawędź boczna pod kątem 45°'
+    text: 'Teraz pod kątem $45^\circ$ jest nachylona **krawędź boczna**. Który odcinek leży w podstawie i ile wynosi $H$?'
+    state: { dane: kat-krawedzi, alfa: 45, trojkat: 2, szukane: H, wynik: false, obrot: -40 }
+  - title: Odpowiedź
+    text: 'W trójkącie $SOA$ w podstawie leży połowa przekątnej $\frac{a\sqrt{2}}{2} = 4\sqrt{2}$, więc $H = 4\sqrt{2}$ – wyższy ostrosłup niż poprzednio.'
+    state: { dane: kat-krawedzi, alfa: 45, trojkat: 2, szukane: H, wynik: true, obrot: -40 }
+parts:
+  - id: trojkat
+    name: Trójkąt prostokątny
+    text: 'Podświetlony w bryle i narysowany obok „na płasko”.'
+  - id: kat
+    name: Kąt nachylenia
+    text: 'Przy $M$ – kąt ściany, przy $A$ – kąt krawędzi bocznej.'
+  - id: wysokosc
+    name: Wysokość H
+    text: 'Pionowa przyprostokątna w obu trójkątach.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa; w krokach „Sprawdź” szukana długość jest zakryta.'
+```
+
 Najdroższy błąd w stereometrii polega na pomyleniu dwóch kątów w ostrosłupie prawidłowym czworokątnym (o podstawie kwadratu o boku $a$): kąta nachylenia **krawędzi bocznej** do podstawy z kątem nachylenia **ściany bocznej** do podstawy. Dlaczego przy kącie ściany bocznej pojawia się $\frac{a}{2}$ i wysokość ściany bocznej $h_b$? Bo kąt między dwiema płaszczyznami (kąt dwuścienny) mierzymy zawsze między dwoma odcinkami **prostopadłymi do wspólnej krawędzi podstawy** – w ścianie bocznej jest to jej wysokość $h_b$, a w podstawie odcinek od środka tej krawędzi do środka kwadratu, czyli $\frac{a}{2}$. Spójrz na przekrój i tabelę porównawczą – widać w nich dokładnie, który odcinek leży w podstawie:
 
 ```text
@@ -116,12 +155,78 @@ Najdroższy błąd w stereometrii polega na pomyleniu dwóch kątów w ostrosłu
 
 ### 4. Skala podobieństwa k, k² i k³
 
+```scene
+model: matematyka/skalowanie-bryl-podobnych
+title: 'Przypomnij i sprawdź: k, k², k³'
+caption: 'Najpierw sześcian w skali $k = 3$, potem ostrosłup przecięty równolegle do podstawy. W krokach „Sprawdź” wyniki są zakryte.'
+height: 440
+params: { tryb: kostki }
+controls:
+  - { id: rozsun, label: Rozsuń / podnieś, type: slider, min: 0, max: 100, step: 10, value: 40 }
+steps:
+  - title: 'Przypomnij: skala 3'
+    text: 'Krawędź $\times 3$, pole $\times 9$, objętość $\times 27$ – każdy wymiar dokłada jeden czynnik $k$.'
+    state: { tryb: kostki, k: 3, pokaz: kostki, rozsun: 40, wynik: true }
+  - title: 'Sprawdź: cięcie w połowie wysokości'
+    text: 'Ostrosłup przecięto w połowie wysokości. Jaką część objętości ma odcięty wierzchołek, a jaką pole przekroju w stosunku do podstawy?'
+    state: { tryb: przekroj, bryla: ostroslup, k: 0.5, rozsun: 40, wynik: false }
+  - title: Odpowiedź
+    text: 'Skala $k = \frac{1}{2}$: przekrój $\frac{1}{4}$ pola podstawy, wierzchołek $\frac{1}{8}$ objętości, reszta $\frac{7}{8}$.'
+    state: { tryb: przekroj, bryla: ostroslup, k: 0.5, rozsun: 40, wynik: true }
+  - title: 'Sprawdź: stożkowy kubek do połowy wysokości'
+    text: 'Stożek czubkiem w dół napełniono do połowy wysokości. Czy to połowa pojemności?'
+    state: { tryb: przekroj, bryla: kieliszek, k: 0.5, rozsun: 0, wynik: false }
+  - title: Odpowiedź
+    text: 'Napój tworzy stożek podobny w skali $\frac{1}{2}$, więc zajmuje tylko $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$ pojemności.'
+    state: { tryb: przekroj, bryla: kieliszek, k: 0.5, rozsun: 0, wynik: true }
+parts:
+  - id: powiekszenie
+    name: Sześcian w skali k
+    text: 'Dla $k = 3$: $27$ kostek i $54$ kwadraciki na ścianach.'
+  - id: maly
+    name: Odcięty wierzchołek
+    text: 'Podobny do całego ostrosłupa w skali $k$.'
+  - id: obliczenia
+    name: Mnożniki
+    text: 'Długość $\times k$, pole $\times k^2$, objętość $\times k^3$.'
+```
+
 **Głębokie dlaczego?** Jeśli powiększasz model samochodu albo stożka w skali $k = 3$, to rozciągasz go $3$ razy wzdłuż szerokości, $3$ razy wzdłuż głębokości i $3$ razy wzdłuż wysokości:
 - każda **długość** (krawędź, obwód, przekątna, promień) jest jednowymiarowa, więc mnoży się przez **$k$** ($3$ razy),
 - każde **pole** (pole podstawy, pole ściany, pole powierzchni całkowitej) jest dwuwymiarowe (długość $\times$ szerokość), więc mnoży się przez $k \cdot k = \mathbf{k^2}$ ($9$ razy),
 - każda **objętość** (pojemność, masa bryły z tego samego materiału) jest trójwymiarowa (długość $\times$ szerokość $\times$ wysokość), więc mnoży się przez $k \cdot k \cdot k = \mathbf{k^3}$ ($27$ razy).
 
 ### 5. Potęga zdarzenia przeciwnego w prawdopodobieństwie
+
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: 'Przypomnij i sprawdź: zdarzenie przeciwne'
+caption: 'Tabelka $6 \times 6$ dwóch rzutów kostką. W kroku „Sprawdź” wynik jest zakryty – policz go w myślach przez zdarzenie przeciwne.'
+height: 470
+params: { widok: symulator, doswiadczenie: dwie-kostki }
+controls:
+  - { id: dopelnienie, label: Pokaż zdarzenie przeciwne, type: toggle, value: false }
+steps:
+  - title: 'Przypomnij: te same oczka'
+    text: 'Dublety leżą na przekątnej tabelki: $6$ pól z $36$.'
+    state: { zdarzenie: dublet, dopelnienie: false, ukryj: false, proby: 0 }
+  - title: 'Sprawdź: różne liczby oczek'
+    text: 'Jakie jest prawdopodobieństwo, że na kostkach wypadną **różne** liczby oczek? Nie licz pól jedno po drugim.'
+    state: { zdarzenie: rozne-oczka, dopelnienie: false, ukryj: true, proby: 0 }
+  - title: Odpowiedź
+    text: 'Zdarzenie przeciwne to dublet ($6$ pól, fioletowe), więc $P = 1 - \frac{6}{36} = \frac{30}{36} = \frac{5}{6}$.'
+    state: { zdarzenie: rozne-oczka, dopelnienie: true, ukryj: false, proby: 0 }
+  - title: Twoja kolej
+    text: 'Wykonaj serię $1000$ rzutów przyciskiem w scenie. Czy częstość różnych oczek zbliża się do $\frac{5}{6} \approx 0{,}83$?'
+    state: { zdarzenie: rozne-oczka, dopelnienie: false, ukryj: false, proby: 0 }
+parts:
+  - id: wyniki
+    name: Tabelka 6 × 6
+    text: 'Wszystkie $36$ równoprawnych par.'
+  - id: prawdopodobienstwo
+    name: Prawdopodobieństwo
+    text: 'Z dopełnieniem: $P(A) = 1 - P(A'')$.'
+```
 
 ```callout
 kind: zapamietaj

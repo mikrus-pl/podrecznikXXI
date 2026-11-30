@@ -87,6 +87,119 @@ done: Z takim filtrem każde zadanie od razu trafia na właściwy tor!
 
 ## Rozgrzewka: dopasuj wzory i sprawdź fiszki
 
+Najpierw przypomnij sobie najważniejsze obrazy roku – w każdym kroku „Sprawdź” odpowiedz w myślach, zanim klikniesz „Dalej”.
+
+```scene
+model: matematyka/wykladnicza-hiperbola-i-ciagi
+title: 'Przypomnij i sprawdź: funkcje i ciągi'
+caption: 'Przyciski „Widok” przełączają funkcję wykładniczą, hiperbolę i ciągi. Punkt P możesz przeciągać, a słupek ciągu – kliknąć.'
+height: 460
+params: { tryb: wykladnicza }
+controls:
+  - id: tryb
+    label: Widok
+    type: choice
+    value: wykladnicza
+    options:
+      - { value: wykladnicza, label: 'aˣ' }
+      - { value: hiperbola, label: 'a/x' }
+      - { value: ciagi, label: ciągi }
+  - { id: x, label: 'Punkt P: x', type: slider, min: -3, max: 2, step: 0.5, value: 1 }
+  - { id: n, label: 'Wyraz n', type: slider, min: 1, max: 6, step: 1, value: 1 }
+steps:
+  - title: 'Przypomnij: razy a w każdym kroku'
+    text: 'Dla $f(x) = 2^x$ krok o $1$ w prawo **mnoży** wartość przez podstawę: $f(1) = 2$, $f(2) = 4$.'
+    focus: krok
+    state: { tryb: wykladnicza, a: 2, x: 1 }
+  - title: Sprawdź
+    text: 'Ile **razy** wzrośnie wartość $f(x) = 2^x$, gdy $x$ wzrośnie o $2$? A ile razy, gdy wzrośnie o $5$?'
+    state: { tryb: wykladnicza, a: 2, x: 0, krok: false }
+  - title: Odpowiedź
+    text: 'Dwa kroki to dwa mnożenia: $2 \cdot 2 = 4$ razy, a pięć kroków – $2^5 = 32$ razy. Przy $x = 0$ wartość $1$, przy $x = 2$ już $4$. Dlatego wzrost wykładniczy jest „lawinowy”.'
+    focus: krok
+    state: { tryb: wykladnicza, a: 2, x: 0 }
+  - title: 'Przypomnij: stały iloczyn'
+    text: 'Hiperbola $y = \frac{6}{x}$: dla $x = 2$ jest $y = 3$. Prostokąt od $(0, 0)$ do punktu $P$ ma pole $x \cdot y = 6$ – dla każdego punktu wykresu.'
+    focus: prostokat
+    state: { tryb: hiperbola, a: 6, x: 2 }
+  - title: Sprawdź
+    text: 'Ile wynosi $y$ na tej hiperboli dla $x = -1{,}5$? W której ćwiartce leży ten punkt?'
+    state: { tryb: hiperbola, a: 6, x: 2 }
+  - title: Odpowiedź
+    text: '$y = \frac{6}{-1{,}5} = -4$, a iloczyn znowu daje $(-1{,}5) \cdot (-4) = 6$. Obie współrzędne są ujemne – III ćwiartka.'
+    focus: punkt
+    state: { tryb: hiperbola, a: 6, x: -1.5 }
+  - title: 'Przypomnij i sprawdź: dodawanie czy mnożenie?'
+    text: 'Oba ciągi zaczynają się od $4, 8$. Niebieski (arytmetyczny) dodaje $4$, fioletowy (geometryczny) mnoży przez $2$. Który ma większy **szósty** wyraz – i o ile?'
+    state: { tryb: ciagi, rodzaj: oba, a1: 4, r: 4, q: 2, ile: 3, n: 0 }
+  - title: Odpowiedź
+    text: '$a_6 = 4 + 5 \cdot 4 = 24$, a $b_6 = 4 \cdot 2^5 = 128$ – geometryczny jest większy o $104$. Po kilku krokach mnożenie zawsze wyprzedza dodawanie.'
+    focus: wyraz
+    state: { tryb: ciagi, rodzaj: oba, a1: 4, r: 4, q: 2, ile: 6, n: 6 }
+parts:
+  - id: krok
+    name: Krok o 1 w prawo
+    text: 'W funkcji wykładniczej: $f(x + 1) = a \cdot f(x)$.'
+  - id: punkt
+    name: Punkt P
+    text: 'Przeciągnij go po wykresie.'
+  - id: prostokat
+    name: Prostokąt x · y
+    text: 'Na hiperboli $y = \frac{a}{x}$ iloczyn współrzędnych (pole ze znakiem) jest stały i równy $a$.'
+  - id: wyrazy
+    name: Wyrazy ciągu
+    text: 'Słupki nad numerami $n = 1, 2, 3, \dots$ Niebieskie – ciąg arytmetyczny, fioletowe – geometryczny.'
+  - id: wyraz
+    name: Wybrany wyraz
+    text: 'Kliknij słupek albo przesuń suwak $n$ – u góry pojawią się oba wyrazy o tym numerze.'
+```
+
+```scene
+model: matematyka/trygonometria-polokregu-0-180
+title: 'Przypomnij i sprawdź: kąty od 0° do 180°'
+caption: 'Punkt P (albo wierzchołek B) przeciągasz po łuku. Błękitne jest x, czyli cosinus, fioletowe – y, czyli sinus i wysokość.'
+height: 460
+params: { tryb: okrag }
+controls:
+  - { id: alfa, label: 'Kąt', type: slider, min: 0, max: 180, step: 1, value: 50, unit: '°' }
+steps:
+  - title: 'Przypomnij: znaki w I ćwiartce'
+    text: 'Dla $\alpha = 50^\circ$ punkt $P$ na półokręgu jednostkowym ma $x = \cos\alpha > 0$ i $y = \sin\alpha > 0$, więc także $\operatorname{tg}\alpha > 0$.'
+    state: { tryb: okrag, alfa: 50 }
+  - title: Sprawdź
+    text: 'Jakie znaki mają $\sin 140^\circ$, $\cos 140^\circ$ i $\operatorname{tg} 140^\circ$? Ile wynosi kąt, którego ramię jest odbiciem ramienia $140^\circ$ w osi $OY$?'
+    state: { tryb: okrag, alfa: 50 }
+  - title: Odpowiedź
+    text: 'Ramię $140^\circ$ leży w II ćwiartce: $x < 0$, $y > 0$. Zatem $\sin 140^\circ > 0$, a $\cos 140^\circ < 0$ i $\operatorname{tg} 140^\circ < 0$. Jego odbicie to $180^\circ - 140^\circ = 40^\circ$ – ta sama wysokość.'
+    state: { tryb: okrag, alfa: 140, symetria: true }
+  - title: 'Przypomnij: pole z sinusem'
+    text: 'Boki $a = 6$ i $b = 4$, kąt między nimi $30^\circ$. Wysokość $h = b \sin 30^\circ = 2$, pole $P = \frac{1}{2} \cdot 6 \cdot 4 \cdot \sin 30^\circ = 6$.'
+    focus: wysokosc
+    state: { tryb: pole, a: 6, b: 4, alfa: 30 }
+  - title: Sprawdź
+    text: 'Te same boki, ale kąt między nimi rośnie do $150^\circ$. Pole będzie większe, mniejsze czy takie samo?'
+    state: { tryb: pole, a: 6, b: 4, alfa: 30, wysokosc: false }
+  - title: Odpowiedź
+    text: 'Takie samo: wysokość spada teraz na przedłużenie boku $a$, ale nadal $h = 4 \sin 150^\circ = 4 \sin 30^\circ = 2$, więc $P = 6$. Kąty przyległe mają równe sinusy.'
+    state: { tryb: pole, a: 6, b: 4, alfa: 150 }
+parts:
+  - id: cosinus
+    name: cos α = x
+    text: 'Na lewo od osi $OY$ ujemny – stąd minus przy kątach rozwartych.'
+  - id: sinus
+    name: sin α = y
+    text: 'Wysokość punktu nad osią $OX$ – dla kątów od $0^\circ$ do $180^\circ$ nigdy nie jest ujemna.'
+  - id: symetria
+    name: Kąt 180° − α
+    text: 'Ramię odbite w osi $OY$: ten sam sinus, przeciwny cosinus.'
+  - id: wysokosc
+    name: Wysokość h = b · sin γ
+    text: 'Dla kąta rozwartego spada na przedłużenie boku $a$, a jej długość wciąż wynosi $b \sin\gamma$.'
+  - id: pole
+    name: Pole trójkąta
+    text: '$P = \frac{1}{2} \cdot a \cdot h = \frac{1}{2} a b \sin\gamma$ – liczone z rysunku.'
+```
+
 ```flashcards
 title: 'Błyskawiczna rozgrzewka pojęciowa przed zadaniami'
 cards:

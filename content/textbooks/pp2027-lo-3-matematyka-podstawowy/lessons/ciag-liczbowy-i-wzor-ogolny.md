@@ -37,6 +37,38 @@ W matematyce ciąg nie jest zupełnie nowym bytem – to po prostu **szczególny
 - W zwykłych funkcjach (np. $f(x) = 2x - 1$) argumentem $x$ może być dowolna liczba rzeczywista: $2{,}5$, $-3$, $\sqrt{2}$ albo $\pi$. Wykres jest ciągłą linią.
 - W **ciągu nieskończonym** argumentem $n$ (numerem kolejnego wyrazu) może być **wyłącznie dodatnia liczba naturalna**: $n \in \mathbb{N}_+ = \{1, 2, 3, 4, \dots\}$.
 
+```scene
+model: matematyka/wykladnicza-hiperbola-i-ciagi
+title: 'Ciąg aₙ = 2n − 1 jako punkty'
+caption: 'Każdy wyraz to osobny punkt nad numerem n = 1, 2, 3, … Kliknij punkt albo przesuń suwak n, żeby zobaczyć rachunek. Przełącznik dorysowuje funkcję o tym samym wzorze.'
+height: 440
+params: { tryb: ciagi, rodzaj: wzor, wzor: nieparzyste, ile: 6 }
+controls:
+  - { id: n, label: 'Numer wyrazu n', type: slider, min: 1, max: 6, step: 1, value: 1 }
+  - { id: funkcja, label: 'Pokaż funkcję f(x) = 2x − 1', type: toggle, value: false }
+steps:
+  - title: Ponumerowana lista
+    text: 'Dodatnie liczby nieparzyste: $a_1 = 1$, $a_2 = 3$, $a_3 = 5$… Na wykresie każdy wyraz to **osobny punkt** nad swoim numerem $n$.'
+    state: { n: 1, funkcja: false }
+  - title: Przepis zamiast listy
+    text: 'Wzór ogólny liczy wyraz prosto z numeru: $a_5 = 2 \cdot 5 - 1 = 9$. Tak samo $a_{1000} = 1999$ – bez wypisywania $999$ poprzednich.'
+    focus: wyraz
+    state: { n: 5, funkcja: false }
+  - title: Funkcja z dziurawą dziedziną
+    text: 'Przerywana prosta to funkcja $f(x) = 2x - 1$ dla wszystkich liczb $x$. Ciąg bierze z niej tylko punkty nad $n = 1, 2, 3, \dots$ – nie ma „wyrazu numer $2{,}5$”.'
+    state: { n: 0, funkcja: true }
+parts:
+  - id: wyrazy
+    name: Wyrazy ciągu
+    text: 'Oddzielne punkty $(n, a_n)$. Między nimi nic nie ma – numerem może być tylko dodatnia liczba naturalna.'
+  - id: wyraz
+    name: Wybrany wyraz
+    text: 'Kliknij punkt albo przesuń suwak $n$ – u góry pojawi się rachunek ze wzoru ogólnego.'
+  - id: funkcja
+    name: 'Funkcja f(x) = 2x − 1'
+    text: 'Ma ten sam wzór, ale jej dziedziną są wszystkie liczby rzeczywiste, więc wykres jest ciągłą linią.'
+```
+
 Dlaczego nie istnieje wyraz $a_{2{,}5}$ ani wyraz $a_{-3}$? Bo na ponumerowanej liście jest drugie miejsce i trzecie miejsce, ale nie istnieje „miejsce numer dwa i pół” ani „miejsce numer minus trzy”! Dlatego też wykres ciągu nigdy nie jest ciągłą linią – składa się z **oddzielnych punktów** położonych nad liczbami $1, 2, 3, 4, \dots$ na osi poziomej:
 
 ```text
@@ -89,6 +121,54 @@ Intuicyjnie ciąg jest **rosnący**, gdy idąc wzdłuż listy, w każdym kroku t
 | $a_{n+1} - a_n \ge 0$ | **niemalejący** | $1, 1, 2, 3, 5, 8, \dots$ (Fibonacci) |
 | $a_{n+1} - a_n \le 0$ | **nierosnący** | $8, 8, 5, 2, 2, 0, \dots$ |
 | różnica przyjmuje wartości zarówno dodatnie, jak i ujemne | **niemonotoniczny** | $a_n = (-1)^n$ ($-1, 1, -1, 1, \dots$) |
+
+```scene
+model: matematyka/wykladnicza-hiperbola-i-ciagi
+title: Trzy wyrazy to za mało
+caption: 'Liczby nad odcinkami to różnice sąsiadów aₙ₊₁ − aₙ. Przyciski „Ciąg” zmieniają przykład, suwak „Ile wyrazów” wydłuża listę.'
+height: 440
+params: { tryb: ciagi, rodzaj: wzor, roznice: true }
+controls:
+  - id: wzor
+    label: Ciąg
+    type: choice
+    value: kwadratowy
+    options:
+      - { value: kwadratowy, label: 'n² − 7n + 15' }
+      - { value: ulamek, label: '3n/(n + 2)' }
+      - { value: fibonacci, label: Fibonacci }
+      - { value: naprzemienny, label: '(−1)ⁿ' }
+  - { id: ile, label: 'Ile wyrazów', type: slider, min: 3, max: 9, step: 1, value: 3 }
+  - { id: n, label: 'Numer wyrazu n', type: slider, min: 1, max: 9, step: 1, value: 1 }
+steps:
+  - title: Wygląda na malejący…
+    text: 'Pierwsze trzy wyrazy ciągu $b_n = n^2 - 7n + 15$ to $9, 5, 3$. Różnice $-4$ i $-2$ są ujemne – kusi, żeby powiedzieć „malejący”.'
+    state: { wzor: kwadratowy, ile: 3, n: 0 }
+  - title: …a jednak zawraca
+    text: 'Dalsze wyrazy: $b_4 = 3$, $b_5 = 5$, $b_6 = 9$, $b_7 = 15$. Różnice $-4, -2, 0, 2, 4, 6$ zmieniają znak – ciąg jest **niemonotoniczny**.'
+    focus: roznice
+    state: { wzor: kwadratowy, ile: 7, n: 0 }
+  - title: Różnica ogólna mówi wszystko
+    text: 'Wzór $b_{n+1} - b_n = 2n - 6$ daje te same liczby: dla $n = 1$ wychodzi $-4$, dla $n = 3$ zero, a od $n = 4$ różnice są dodatnie.'
+    state: { wzor: kwadratowy, ile: 7, n: 4 }
+  - title: Zawsze w górę
+    text: 'Ciąg $a_n = \frac{3n}{n + 2}$ rośnie coraz wolniej, ale każda różnica jest dodatnia – zgodnie z rachunkiem $a_{n+1} - a_n = \frac{6}{(n + 3)(n + 2)} > 0$.'
+    focus: roznice
+    state: { wzor: ulamek, ile: 8, n: 0 }
+  - title: Ani w górę, ani w dół
+    text: 'W ciągu $a_n = (-1)^n$ różnice skaczą: $+2, -2, +2, \dots$ – to ciąg niemonotoniczny. Sprawdź przyciskiem ciąg Fibonacciego: jego różnice $0, 1, 1, 2, 3, \dots$ nigdy nie są ujemne, więc jest niemalejący.'
+    state: { wzor: naprzemienny, ile: 6, n: 0 }
+parts:
+  - id: wyrazy
+    name: Wyrazy ciągu
+    text: 'Punkty $(n, a_n)$ dla kolejnych numerów $n$.'
+  - id: roznice
+    name: 'Różnice aₙ₊₁ − aₙ'
+    text: 'Znak różnicy mówi, czy następny wyraz jest większy (plus), mniejszy (minus), czy taki sam (zero).'
+  - id: wyraz
+    name: Wybrany wyraz
+    text: 'Kliknij punkt albo przesuń suwak $n$ – u góry rachunek ze wzoru.'
+```
 
 **Dlaczego nie wolno oceniać monotoniczności tylko po kilku początkowych wyrazach?** Spójrz na ciąg dany wzorem $b_n = n^2 - 7n + 15$:
 

@@ -37,6 +37,70 @@ Inaczej jest z ruchem i siłami. Jeśli powiesz komuś na lekcji WF-u: „pchnij
        . . . . . . . . . . . . . . . . . . . . . . .  prosta = KIERUNEK
 ```
 
+Zobacz te cechy na prawdziwych strzałkach sił – zanim nazwiemy je po kolei.
+
+```scene
+model: fizyka/sily-wokol-nas
+title: 'Strzałka wektora: punkt przyłożenia, kierunek, zwrot, wartość'
+caption: 'Kliknij strzałkę siły: kropka pokaże punkt przyłożenia, przerywana prosta – kierunek, a karta u góry – zwrot i wartość. Długości strzałek są proporcjonalne do wartości sił, ale w każdej sytuacji skala jest inna (pasek w legendzie). Kolory strzałek są umowne; przyjmujemy $g = 10\ \text{N/kg}$.'
+height: 460
+params: { sytuacja: stol }
+controls:
+  - id: sytuacja
+    label: Sytuacja
+    type: choice
+    options:
+      - { value: stol, label: Książka }
+      - { value: sanki, label: Sanki }
+      - { value: spadochron, label: Spadochron }
+steps:
+  - title: Strzałka gdzieś się zaczyna
+    text: 'Książka o masie $1\ \text{kg}$ leży na stole. Ziemia przyciąga ją siłą ciężkości. Strzałka zaczyna się w środku książki – kropka to **punkt przyłożenia** siły.'
+    state: { sytuacja: stol }
+    focus: ciezkosc
+  - title: Kierunek to prosta, zwrot to grot
+    text: 'Przerywana linia przechodząca przez strzałkę to **kierunek** – tutaj pionowy. Grot pokazuje **zwrot**: w dół. Długość strzałki odpowiada **wartości** $10\ \text{N}$. Dopiero te informacje razem opisują wektor $\vec{F}$.'
+    state: { sytuacja: stol }
+    focus: ciezkosc
+  - title: Ta sama wartość, przeciwny zwrot
+    text: 'Blat wypycha książkę w górę siłą sprężystości podłoża: też $10\ \text{N}$ i też kierunek pionowy. Zmienił się tylko zwrot – i to już **inny wektor**. Sama liczba „$10\ \text{N}$” nie odróżniłaby tych dwóch sił.'
+    state: { sytuacja: stol }
+    focus: sprezystosc
+  - title: Dłuższa strzałka – większa wartość
+    text: 'Sanki z bagażem ($15\ \text{kg}$) ciągnie w prawo sznurek siłą $30\ \text{N}$. Kierunek: poziomy, zwrot: w prawo. Pionowe strzałki ($150\ \text{N}$) są pięć razy dłuższe, bo ich wartość jest pięć razy większa.'
+    state: { sytuacja: sanki }
+    focus: ciag
+  - title: Jedna prosta, dwa zwroty
+    text: 'Tarcie śniegu ma tę samą wartość co ciąg sznurka ($30\ \text{N}$) i ten sam kierunek poziomy, ale zwrot w lewo. To sytuacja jak z dwoma samochodami z początku lekcji: liczby jednakowe, wektory różne.'
+    state: { sytuacja: sanki }
+    focus: tarcie
+  - title: Twoja kolej
+    text: 'Skoczek ze spadochronem ma masę $80\ \text{kg}$ – to skalar, więc nie ma strzałki. Kliknij każdą z sił, które na niego działają, i odczytaj cztery cechy: punkt przyłożenia, kierunek, zwrot i wartość.'
+    state: { sytuacja: spadochron }
+parts:
+  - id: ciezkosc
+    name: Siła ciężkości
+    text: 'Punkt przyłożenia: środek ciała. Kierunek pionowy, zwrot w dół. Wartość: ok. $10\ \text{N}$ na każdy kilogram masy.'
+  - id: sprezystosc
+    name: Siła sprężystości podłoża
+    text: 'Podłoże wypycha ciało prostopadle do swojej powierzchni – tu pionowo w górę. Strzałka zaczyna się na powierzchni styku.'
+  - id: nacisk
+    name: Siła nacisku
+    text: 'Działa na stół, a nie na książkę – jej punkt przyłożenia leży na blacie. Ten sam kierunek i ta sama wartość co siła sprężystości, ale inne ciało i przeciwny zwrot.'
+  - id: ciag
+    name: Siła ciągu sznurka
+    text: 'Punkt przyłożenia tam, gdzie sznurek jest przywiązany do sanek. Kierunek poziomy, zwrot w prawo, wartość $30\ \text{N}$.'
+  - id: tarcie
+    name: Siła tarcia
+    text: 'Ten sam kierunek co ciąg, zwrot przeciwny do ruchu sanek (w lewo), wartość $30\ \text{N}$.'
+  - id: opor
+    name: Siła oporu powietrza
+    text: 'Działa na czaszę spadochronu pionowo w górę – przeciwnie do ruchu skoczka. Wartość $800\ \text{N}$.'
+  - id: legenda
+    name: Skala strzałek
+    text: 'Pasek „skala” mówi, ilu niutonom odpowiada dana długość strzałki. Bez skali z długości nie odczytasz wartości.'
+```
+
 W języku potocznym słowa „kierunek” i „zwrot” często mieszamy, ale w fizyce każde z nich znaczy co innego:
 
 - **Kierunek** to po prostu **prosta**, wzdłuż której leży wektor (na przykład kierunek poziomy albo kierunek wschód–zachód).
@@ -141,6 +205,57 @@ Fizyka opisuje zarówno wnętrze pojedynczej komórki, jak i odległości międz
 
 Dlatego Międzynarodowy Układ Jednostek Miar **SI** (fr. *Système International*) wprowadza **przedrostki** zastępujące kolejne potęgi dziesiątki. Zauważ, że główne przedrostki naukowe przeskakują regularnie **co trzy zera** (o czynnik $10^3 = 1000$).
 
+```scene
+model: fizyka/skala-kosmosu
+title: 'Giga, tera i dalej: przedrostki na kosmicznej linijce'
+caption: 'Odległości są w skali, kropki ciał – powiększone (scena podaje, ile razy). Wszystkie planety stoją umownie na jednej linii. Linijka na dole pokazuje okrągłą długość i tę samą długość w kilometrach. Liczby zaokrąglone: $1\ \text{j.a.} \approx 150\ \text{mln km}$.'
+height: 440
+params: { widok: ziemia, wspolna: false }
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    options:
+      - { value: ziemia, label: Ziemia i Słońce }
+      - { value: uklad, label: Układ Słoneczny }
+      - { value: sasiedzi, label: najbliższa gwiazda }
+steps:
+  - title: Ziemia–Słońce w metrach
+    text: 'Od Ziemi do Słońca jest ok. $150\ \text{mln km}$. Kilometr to $10^3\ \text{m}$, więc w metrach to $150\,000\,000\,000\ \text{m} = 150 \cdot 10^{9}\ \text{m}$. Dziewięć zer zastępuje przedrostek **giga**: $150\ \text{Gm}$.'
+    state: { widok: ziemia, wspolna: false }
+    focus: odleglosc
+  - title: Kamera odjeżdża – potrzeba tery
+    text: 'Neptun krąży $30$ razy dalej od Słońca niż Ziemia: $30 \cdot 150\ \text{Gm} = 4500\ \text{Gm}$. Tysiąc gigametrów to jeden terametr, więc to $4{,}5\ \text{Tm}$. Jowisz: $5{,}2 \cdot 150\ \text{Gm} = 780\ \text{Gm}$.'
+    state: { widok: uklad, wspolna: false }
+  - title: Do najbliższej gwiazdy
+    text: 'Proxima Centauri: ok. $40\ \text{bln km} = 40 \cdot 10^{12}\ \text{km} = 40 \cdot 10^{15}\ \text{m}$, czyli $40\,000\ \text{Tm}$. Nawet tera przestaje być wygodna – dlatego astronomowie biorą większą jednostkę: rok świetlny.'
+    state: { widok: sasiedzi, wspolna: false }
+    focus: proxima
+  - title: Twoja kolej
+    text: 'Wróć do widoku Układu Słonecznego i odczytaj z linijki długość w kilometrach. Zapisz ją w metrach jako potęgę dziesiątki, a potem z przedrostkiem giga albo tera.'
+    state: { widok: uklad, wspolna: false }
+    focus: linijka
+parts:
+  - id: slonce
+    name: Słońce
+    text: 'Punkt, od którego liczymy odległości planet.'
+  - id: odleglosc
+    name: Jednostka astronomiczna
+    text: 'Średnia odległość Ziemi od Słońca: $1\ \text{j.a.} \approx 150\ \text{mln km} = 150\ \text{Gm}$.'
+  - id: linijka
+    name: Linijka
+    text: 'Okrągła długość w bieżącym widoku: w j.a. albo latach świetlnych i w kilometrach. Zmienia się, gdy kamera odjeżdża.'
+  - id: planety-skaliste
+    name: Planety skaliste
+    text: 'Merkury, Wenus, Ziemia i Mars – wszystkie bliżej niż $230\ \text{Gm}$ od Słońca.'
+  - id: olbrzymy
+    name: Planety olbrzymy
+    text: 'Jowisz, Saturn, Uran i Neptun. Ich odległości od Słońca wygodnie zapisać w terametrach: od ok. $0{,}78\ \text{Tm}$ do $4{,}5\ \text{Tm}$.'
+  - id: proxima
+    name: Proxima Centauri
+    text: 'Najbliższa gwiazda poza Słońcem: $4{,}2$ roku świetlnego, czyli ok. $40\ \text{bln km}$.'
+```
+
 | Przedrostek | Symbol | Mnożnik | Potęga $10$ | Realny przykład ze świata i techniki |
 | --- | --- | --- | --- | --- |
 | **tera** | $\text{T}$ | $1\,000\,000\,000\,000$ | $10^{12}$ | dysk $2\text{ TB}$; odległość Saturna od Słońca ok. $1{,}4\text{ Tm}$ |
@@ -167,6 +282,53 @@ text: |
 ## Skąd naprawdę bierze się liczba 3,6 przy zamianie km/h i m/s?
 
 Wiele osób zapamiętuje na pamięć: „mnożyć albo dzielić przez $3{,}6$”, a na sprawdzianie gorączkowo zgaduje, w którą stronę podzielić, a w którą pomnożyć. Zrozumienie, **skąd** bierze się $3{,}6$, likwiduje ten problem raz na zawsze.
+
+```scene
+model: fizyka/ruch-wykresy
+title: 'Ta sama jazda w m/s i w km/h'
+caption: 'Auto jedzie ze stałą prędkością i co sekundę zostawia ślad. Nad drogą ta sama prędkość jest zapisana w $\text{m/s}$ i w $\text{km/h}$. Pojazd jest narysowany umownie. Przycisk w scenie uruchamia i zatrzymuje przejazd.'
+height: 460
+params: { ruch: jednostajny, v: 10, czas: 5, vmax: 30, odstepy: true, rachunek: brak }
+controls:
+  - { id: v, label: Prędkość, type: slider, min: 10, max: 30, step: 10, value: 10, unit: m/s }
+  - id: rachunek
+    label: Rachunek
+    type: choice
+    value: brak
+    options: [{ value: brak, label: ukryty }, { value: kmh, label: 'm/s na km/h' }]
+steps:
+  - title: Dziesięć metrów w każdej sekundzie
+    text: 'Auto jedzie z prędkością $10\ \text{m/s}$: co sekundę nowy ślad pojawia się $10\ \text{m}$ dalej. Po $5\ \text{s}$ ma za sobą $50\ \text{m}$.'
+    state: { v: 10, czas: 5, odstepy: true, rachunek: brak, graj: true }
+  - title: A po godzinie?
+    text: 'Godzina ma $3600\ \text{s}$, więc przy tej prędkości auto przejechałoby $3600 \cdot 10\ \text{m} = 36\,000\ \text{m} = 36\ \text{km}$. Stąd $10\ \text{m/s} = 36\ \text{km/h}$: liczba przy $\text{km/h}$ jest $3{,}6$ razy większa.'
+    state: { v: 10, czas: 5, odstepy: true, rachunek: kmh, graj: true }
+  - title: Gepard z przykładu
+    text: 'Przy $30\ \text{m/s}$ ślady leżą co $30\ \text{m}$, a rachunek daje $30 \cdot 3{,}6 = 108\ \text{km/h}$ – tyle co gepard w sprincie.'
+    state: { v: 30, czas: 5, odstepy: true, rachunek: kmh, graj: true }
+  - title: W drugą stronę
+    text: 'Scena pokazuje $20\ \text{m/s} = 72\ \text{km/h}$. Wracasz dzieleniem: $72 : 3{,}6 = 20$. Liczba przy $\text{m/s}$ musi wyjść mniejsza, bo w sekundę auto pokonuje mniej metrów niż kilometrów w godzinę.'
+    state: { v: 20, czas: 5, odstepy: true, rachunek: kmh, graj: true }
+  - title: Twoja kolej
+    text: 'Ustaw suwakiem inną prędkość i uruchom przejazd. Sprawdź na kalkulatorze, że iloraz liczby przy $\text{km/h}$ i liczby przy $\text{m/s}$ zawsze wynosi $3{,}6$.'
+    state: { v: 10, czas: 5, odstepy: true, rachunek: kmh, graj: false }
+parts:
+  - id: pojazd
+    name: Auto
+    text: 'Jedzie po prostej ze stałą prędkością. Napis nad drogą podaje ją w $\text{m/s}$ i w $\text{km/h}$.'
+  - id: slady
+    name: Ślady co sekundę
+    text: 'Odstęp między sąsiednimi śladami to droga przebyta w jednej sekundzie – liczba metrów równa liczbie przy $\text{m/s}$.'
+  - id: wykres-s
+    name: Wykres s(t)
+    text: 'Droga od czasu – przy stałej prędkości linia prosta.'
+  - id: wykres-v
+    name: Wykres v(t)
+    text: 'Prędkość od czasu – pozioma linia na wysokości odpowiadającej prędkości w $\text{m/s}$.'
+  - id: rachunek
+    name: Przeliczenie
+    text: 'Prędkość w $\text{m/s}$ pomnożona przez $3{,}6$ daje prędkość w $\text{km/h}$.'
+```
 
 ```derivation
 title: 'Wyprowadzenie przelicznika 3,6 bez zgadywania'

@@ -75,6 +75,59 @@ text: 'Wyrażenie $-x$ NIE musi być ujemne! Jeśli $x = -10$, to $-x = 10 > 0$.
 
 ## Najważniejsza intuicja: |x − a| to po prostu odległość na osi
 
+```scene
+model: matematyka/wartosc-bezwzgledna-odleglosc
+title: Wartość bezwzględna to odległość
+caption: 'Przeciągnij punkt x (biały) albo środek a (niebieski romb). Łuk to odległość $\lvert x - a \rvert$ – zawsze nieujemna, w którąkolwiek stronę liczysz.'
+height: 440
+params: { tryb: odleglosc, od: -8, do: 8 }
+controls:
+  - { id: a, label: 'Środek a', type: slider, min: -8, max: 8, step: 1, value: 0 }
+steps:
+  - title: Odległość od zera
+    text: 'Punkt $-5$ leży $5$ kratek od zera: $\lvert -5 \rvert = 5$. Przeciągnij $x$ na $5$ – łuk ma tę samą długość, bo $\lvert 5 \rvert = 5$.'
+    focus: odleglosc
+    state: { tryb: odleglosc, a: 0, x: -5 }
+  - title: Dwa punkty – 2 i 7
+    text: 'Odległość między $2$ a $7$ to $\lvert 7 - 2 \rvert = 5$. Na dole ta sama odległość w drugą stronę: $\lvert 2 - 7 \rvert = \lvert -5 \rvert = 5$. Kreski gubią tylko kierunek.'
+    focus: zapis
+    state: { tryb: odleglosc, a: 2, x: 7 }
+  - title: Termometr – od −4 do 7
+    text: 'Z $-4^\circ\text{C}$ do $7^\circ\text{C}$: $4$ stopnie do zera i $7$ powyżej. Razem $\lvert 7 - (-4) \rvert = 11$.'
+    focus: odleglosc
+    state: { tryb: odleglosc, a: -4, x: 7 }
+  - title: Plus w środku – |x + 3|
+    text: 'Zapis $\lvert x + 3 \rvert = \lvert x - (-3) \rvert$ mówi: środkiem jest $-3$, a nie $3$. Dla $x = 2$ odległość wynosi $5$.'
+    focus: srodek
+    state: { tryb: odleglosc, a: -3, x: 2 }
+  - title: Test zera
+    text: 'Gdzie $\lvert x + 3 \rvert = 0$? Tylko w samym środku: $x = -3$. Punkt od siebie samego jest oddalony o $0$.'
+    focus: punkt
+    state: { tryb: odleglosc, a: -3, x: -3 }
+  - title: 'Twoja kolej'
+    text: 'Ustaw środek suwakiem i przeciągaj $x$ na lewo od niego: różnica $x - a$ robi się ujemna, a odległość nadal jest dodatnia.'
+    state: { tryb: odleglosc, a: 4, x: 1 }
+parts:
+  - id: zapis
+    name: Rachunek
+    text: 'Różnica $x - a$ z podstawionymi liczbami i jej wartość bezwzględna. Pod spodem – odczytany środek: $\lvert x + c \rvert = \lvert x - (-c) \rvert$.'
+  - id: os
+    name: Oś liczbowa
+    text: 'Kliknij albo przeciągnij po osi – punkt $x$ przeskoczy w to miejsce.'
+  - id: srodek
+    name: Środek a
+    text: 'Punkt, od którego mierzymy. We wzorze $\lvert x - a \rvert$ stoi zawsze minus.'
+  - id: punkt
+    name: Liczba x
+    text: 'Przeciągnij ją – łuk i rachunek zmieniają się na bieżąco.'
+  - id: odleglosc
+    name: Odległość
+    text: 'Długość łuku to $\lvert x - a \rvert$. Odległość bywa równa zero albo dodatnia, nigdy ujemna.'
+  - id: sprawdzenie
+    name: W drugą stronę
+    text: '$\lvert a - x \rvert = \lvert x - a \rvert$ – droga z $a$ do $x$ jest tak samo długa jak z $x$ do $a$.'
+```
+
 Skoro $\lvert x \rvert$ to odległość liczby $x$ od zera, to co opisuje wyrażenie $\lvert x - a \rvert$?
 
 Wybierz dowolne dwa punkty na osi liczbowej, na przykład $2$ i $7$. Jaka jest odległość między nimi? Pięć jednostek. Możesz ją policzyć na dwa sposoby – odejmując mniejszą od większej albo większą od mniejszej, a potem biorąc wartość bezwzględną:

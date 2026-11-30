@@ -19,6 +19,87 @@ Tak wyglądają **farmy wertykalne** – jedna z najciekawszych gałęzi nowocze
 
 ## Dlaczego tradycyjne pole marnuje ponad 90% wody?
 
+```scene
+model: biologia/farma-wertykalna-i-bioreaktor
+title: 'Ta sama sałata: pole, hydroponika, aeroponika'
+caption: 'Przekrój – schemat, nie w skali. Liczby w wierszu „woda” pochodzą z tej lekcji (litry wody na 1 kg sałaty); pozostałe wiersze porównują systemy słowami, jak tabela niżej. Przełączaj system i włącz awarię prądu.'
+height: 470
+start: steps
+params: { tryb: uprawa, uprawa: pole, awaria: false }
+steps:
+  - title: 'Pole: dokąd ucieka woda?'
+    text: 'Podlewasz sałatę na otwartym polu. Śledź niebieskie strzałki: część wody **paruje** z nagrzanej gleby, część **wsiąka** poniżej korzeni, a część **spływa** po powierzchni razem z nawozami do rzeki.'
+    state: { uprawa: pole, awaria: false }
+  - title: Transpiracja
+    text: 'Woda, którą korzenie jednak pobiorą, prawie cała ulatuje z liści przez aparaty szparkowe, a parę porywa wiatr. Bilans: ok. **250 l wody na 1 kg sałaty**, choć sama sałata to głównie woda.'
+    focus: transpiracja
+    state: { uprawa: pole, awaria: false }
+  - title: Gleba to tylko pośrednik
+    text: 'Gleba podpiera roślinę, podaje wodę z jonami soli mineralnych, a w kieszeniach między grudkami trzyma **powietrze z tlenem** (białe kółka). Komórki korzeni nie mają chloroplastów – muszą oddychać tlenowo, żeby mieć ATP do pobierania soli.'
+    focus: gleba
+    state: { uprawa: pole, awaria: false }
+  - title: 'Hydroponika: te same usługi bez gleby'
+    text: 'Korzenie siedzą w **pożywce** – wodzie z solami mineralnymi. Kamień napowietrzający dodaje **tlen**, doniczka z perlitem podpiera roślinę. Hala jest szczelna, a powietrze wchodzi przez filtr – szkodniki zostają na zewnątrz.'
+    state: { uprawa: hydroponika, awaria: false }
+  - title: Obieg zamknięty
+    text: 'Niewykorzystana pożywka wraca przez pompę i filtr, a osuszacz zawraca nawet parę z liści. Zamiast ok. 250 l wystarcza **ok. 20 l na 1 kg** – o 90–95% mniej wody, a nawozy nie spływają do rzek.'
+    focus: woda
+    state: { uprawa: hydroponika, awaria: false }
+  - title: 'Aeroponika: korzenie w powietrzu'
+    text: 'Korzenie wiszą w ciemnej komorze i co kilka minut dostają **mgiełkę pożywki** z dysz. Wokół nich jest samo powietrze – najwięcej tlenu, a wody idzie jeszcze mniej: **ok. 5–10 l na 1 kg**.'
+    state: { uprawa: aeroponika, awaria: false }
+  - title: 'Cena: prąd'
+    text: 'Zanik prądu: dysze stają, a odsłonięte korzenie szybko **wysychają**. W hydroponice korzenie zostają w wodzie, choć bez napowietrzania tlenu ubywa. Pole nic nie zauważy – jego lampą jest Słońce.'
+    state: { uprawa: aeroponika, awaria: true }
+  - title: Twoja kolej
+    text: 'Przełączaj systemy i porównuj wiersze pod rysunkiem. W czym farma wertykalna wygrywa z polem, a za co płaci prądem? Sprawdź też awarię w hydroponice.'
+    state: { uprawa: pole, awaria: false }
+parts:
+  - id: parowanie
+    name: Parowanie z gleby
+    text: 'Woda z nagrzanej, odsłoniętej gleby paruje, zanim dotrze do korzeni.'
+  - id: wsiakanie
+    name: Wsiąkanie
+    text: 'Część wody przesiąka poniżej strefy korzeni – roślina już jej nie pobierze.'
+  - id: splyw
+    name: Spływ z nawozami
+    text: 'Woda spływająca po polu wypłukuje nawozy azotowe i fosforowe do rzek – to przyczyna eutrofizacji.'
+  - id: transpiracja
+    name: Transpiracja
+    text: 'Prawie cała woda pobrana przez korzenie ulatuje z liści przez aparaty szparkowe jako para wodna.'
+  - id: gleba
+    name: Gleba
+    text: 'Pośrednik, który daje trzy usługi: podparcie, wodę z solami mineralnymi i powietrze z tlenem dla korzeni.'
+  - id: korzenie
+    name: Korzenie
+    text: 'Nie prowadzą fotosyntezy – oddychają tlenowo i z ATP aktywnie pobierają jony soli. Bez tlenu duszą się i gniją.'
+  - id: pozywka
+    name: Pożywka (hydroponika)
+    text: 'Woda z rozpuszczonymi solami mineralnymi (azot, fosfor, potas, magnez, wapń, żelazo). Czujniki pilnują jej stężenia i pH.'
+  - id: napowietrzanie
+    name: Kamień napowietrzający
+    text: 'Wtłacza do pożywki pęcherzyki powietrza. Bez niego tlen rozpuszczony w wodzie szybko się kończy.'
+  - id: mgielka
+    name: Mgiełka (aeroponika)
+    text: 'Dysze wysokociśnieniowe co kilka minut spowijają wiszące korzenie kropelkami pożywki. Nadmiar spływa do obiegu.'
+  - id: obieg
+    name: Obieg zamknięty
+    text: 'Pompa i filtr zawracają niewykorzystaną pożywkę – woda i nawozy nie uciekają z hali.'
+  - id: woda
+    name: Woda na 1 kg sałaty
+    text: 'Pole: ok. 250 l. Hydroponika: ok. 20 l (o 90–95% mniej). Aeroponika: ok. 5–10 l (o 95–98% mniej).'
+  - id: awaria
+    name: Awaria prądu
+    text: 'Pole – bez znaczenia. Hydroponika – średnio groźna (korzenie w wodzie). Aeroponika – groźna: korzenie wysychają w kilka godzin.'
+controls:
+  - id: uprawa
+    label: System
+    type: choice
+    value: pole
+    options: [{ value: pole, label: pole }, { value: hydroponika, label: hydroponika }, { value: aeroponika, label: aeroponika }]
+  - { id: awaria, label: Awaria prądu, type: toggle, value: false }
+```
+
 Rolnictwo pochłania dziś około **$70\%$ światowego zużycia słodkiej wody**. Najbardziej zaskakujące jest jednak to, jak mała część tej wody naprawdę trafia do wnętrza rośliny. Kiedy rolnik podlewa otwarte pole:
 
 1. duża część wody błyskawicznie **wyparowuje** z nagrzanej przez słońce powierzchni gleby, zanim w ogóle dotrze do korzeni,
@@ -78,6 +159,73 @@ text: 'Szczególnie ekologicznym rozwinięciem hydroponiki jest **akwaponika**, 
 ## Zagadka fioletowo-różowego światła LED
 
 Dlaczego w nowoczesnych farmach wertykalnych nie wiszą zwykłe białe świetlówki, lecz panele emitujące kosmiczną, purpurową (fioletowo-różową) poświatę? Odpowiedź kryje się w budowie cząsteczek **chlorofilu *a* i chlorofilu *b*** – głównych barwników fotosyntetycznych.
+
+```scene
+model: biologia/farma-wertykalna-i-bioreaktor
+title: Jakie światło pochłania chlorofil?
+caption: 'Krzywe pochłaniania chlorofilu a i b (w roztworze) są schematyczne, bez skali liczbowej. Limonkowe pole to część światła lampy, którą chlorofil pochłania; barwa liścia to światło, które wraca do oka.'
+height: 470
+start: steps
+params: { tryb: swiatlo, led: biale }
+steps:
+  - title: Białe światło
+    text: 'Biała dioda świeci prawie wszystkimi barwami – to szare pole na wykresie. Miętowa linia to widmo pochłaniania **chlorofilu a**, przerywana – **chlorofilu b**.'
+    state: { led: biale }
+  - title: Co chlorofil bierze dla siebie?
+    text: 'Limonkowe pole pokazuje światło, które barwniki pochłaniają i mogą zużyć w fotosyntezie. Z białej lampy to tylko **część** – głównie niebieska i czerwona.'
+    focus: pochloniete
+    state: { led: biale }
+  - title: Dolina w zieleni
+    text: 'Między ok. 500 a 580 nm krzywe prawie leżą na osi: światło **zielone** chlorofil pochłania najsłabiej, a w dużej mierze je odbija i przepuszcza. To ono trafia do oka – dlatego liść widzisz jako zielony.'
+    focus: pasma
+    state: { led: biale }
+  - title: Zielona lampa
+    text: 'Zielona dioda świeci dokładnie tam, gdzie chlorofil prawie nic nie pochłania. Liść jest jasnozielony, ale do fotosyntezy trafia bardzo mało – prąd idzie na marne.'
+    state: { led: zielone }
+  - title: Niebieska i czerwona naraz
+    text: 'Te diody świecą w pasmach **niebieskim** (430–470 nm) i **czerwonym** (640–680 nm), tam, gdzie chlorofil pochłania najsilniej. Większość światła lampy zostaje pochłonięta. Zmieszane niebieskie z czerwonym dają fioletowo-różową barwę hali.'
+    state: { led: czerwono-niebieskie }
+  - title: Ciemny liść
+    text: 'Pod taką lampą liść nie ma prawie czego odbijać – widzisz go jako ciemny. Dlatego w części hal dodaje się trochę światła białego: pracownicy łatwiej zauważą objawy chorób.'
+    focus: lisc
+    state: { led: czerwono-niebieskie }
+  - title: Twoja kolej
+    text: 'Sprawdź osobno lampę niebieską i czerwoną. Którą część widma pochłania bardziej chlorofil a, a którą chlorofil b? Potem przeczytaj, do czego roślinie służy każde z tych pasm.'
+    state: { led: niebieskie }
+parts:
+  - id: lampa
+    name: Lampa LED
+    text: 'Dioda świeci wąskim pasmem barw (biała – szerokim). Barwa lampy na rysunku wynika z jej widma.'
+  - id: lisc
+    name: Liść
+    text: 'Widzisz go w barwie światła, którego chlorofil nie pochłonął – odbitego od liścia.'
+  - id: chlorofil-a
+    name: Chlorofil a
+    text: 'Główny barwnik fotosyntezy. Najsilniej pochłania światło niebieskie (ok. 430 nm) i czerwone (ok. 660 nm).'
+  - id: chlorofil-b
+    name: Chlorofil b
+    text: 'Barwnik pomocniczy. Jego maksima leżą nieco obok: ok. 455 nm i ok. 640 nm – razem z chlorofilem a obejmują szerzej pasmo niebieskie i czerwone.'
+  - id: widmo-lampy
+    name: Widmo lampy
+    text: 'Ile światła o danej długości fali wysyła lampa (szare pole).'
+  - id: pochloniete
+    name: Światło pochłonięte
+    text: 'Część światła lampy, którą chlorofil pochłania – tylko ona napędza fotosyntezę.'
+  - id: pasma
+    name: Pasma z lekcji
+    text: 'Niebieskie ok. 430–470 nm, zielone ok. 500–580 nm, czerwone ok. 640–680 nm.'
+controls:
+  - id: led
+    label: Lampa
+    type: choice
+    value: biale
+    options:
+      - { value: biale, label: biała }
+      - { value: zielone, label: zielona }
+      - { value: niebieskie, label: niebieska }
+      - { value: czerwone, label: czerwona }
+      - { value: czerwono-niebieskie, label: czerwono-niebieska }
+```
 
 Światło słoneczne (białe) jest mieszaniną wszystkich barw tęczy. Rośliny **nie wykorzystują ich jednak po równo**:
 

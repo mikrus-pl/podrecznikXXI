@@ -108,6 +108,60 @@ Zaprojektujmy rzetelne doświadczenie według metody naukowej!
       +-----+  +-----+     +----+   +-----+         +---------+            +-----+
 ```
 
+Zanim przeczytasz instrukcję, sprawdź na modelu, czego się spodziewać.
+
+```scene
+model: biologia/eksperyment-drozdze
+title: 'Przypomnij sobie w obrazie: drożdże, cukier i temperatura'
+caption: 'Scena pokazuje dwie kolby naraz: A z cukrem i B bez cukru (jak kolba K). Temperaturę zmieniasz suwakiem – tak sprawdzisz po kolei warunki kolb 1, 2 i 3. Tempo jest umowne. Uwaga: model nie pamięta przegrzania – w prawdziwej kolbie ogrzanej do 80 °C enzymy są zniszczone na stałe.'
+height: 500
+controls:
+  - { id: czas, label: Czas od początku, type: slider, min: 0, max: 30, step: 1, value: 0, unit: min }
+  - { id: temperatura, label: Temperatura wody, type: slider, min: 0, max: 90, step: 1, value: 35, unit: "°C" }
+steps:
+  - title: Próba badawcza i kontrolna
+    text: 'Kolba **A** to drożdże, woda i cukier. Kolba **B** – to samo, ale bez cukru: to odpowiednik kolby K. Obie stoją w tej samej kąpieli wodnej o temperaturze $35^\circ\text{C}$.'
+    state: { czas: 0, temperatura: 35, cukierB: false }
+  - title: 35 °C po 20 minutach
+    text: 'W kolbie A enzymy drożdży rozkładają cukier na etanol i $\text{CO}_2$ – gaz napełnia balonik. W kolbie B balonik się nie zmienia: bez substratu nie ma fermentacji.'
+    state: { czas: 20, temperatura: 35, cukierB: false }
+    focus: balony
+  - title: Co pokaże kolba w 4 °C?
+    text: 'Zapisz przewidywanie: czy po 20 minutach balonik na kolbie A będzie tak samo duży?'
+    state: { czas: 0, temperatura: 4, cukierB: false }
+    focus: termometr
+  - title: 4 °C po 20 minutach
+    text: 'Prawie nic. W chłodzie cząsteczki poruszają się wolno, enzymy pracują bardzo powoli – ale nie są zniszczone.'
+    state: { czas: 20, temperatura: 4, cukierB: false }
+    focus: balony
+  - title: 80 °C po 20 minutach
+    text: 'Też nic, ale z innego powodu: wysoka temperatura zniszczyła kształt białek enzymatycznych (denaturacja). Tej kolby nie „obudzi” już ostudzenie.'
+    state: { czas: 20, temperatura: 80, cukierB: false }
+    focus: balony
+  - title: Twoja kolej
+    text: 'Ustaw czas na 20 minut i przesuwaj temperaturę. W jakim przedziale balonik rośnie najszybciej?'
+    state: { czas: 20, temperatura: 35, cukierB: false }
+parts:
+  - id: proba-badawcza
+    name: Kolba A – próba badawcza
+    text: 'Drożdże, woda i cukier.'
+  - id: proba-kontrolna
+    name: Kolba B – próba kontrolna
+    text: 'Drożdże i woda, bez cukru. Pokazuje, że balonik nie rośnie od samego ciepła.'
+  - id: balony
+    name: Baloniki
+    text: 'Zbierają gaz. Ich wielkość to zmienna zależna.'
+  - id: pecherzyki
+    name: Pęcherzyki gazu
+    text: 'Dwutlenek węgla – produkt fermentacji alkoholowej.'
+  - id: termometr
+    name: Termometr
+    text: 'Temperatura kąpieli wodnej – zmienna niezależna w tym doświadczeniu.'
+  - id: kapiel-wodna
+    name: Kąpiel wodna
+    text: 'Utrzymuje w obu kolbach tę samą temperaturę.'
+```
+
 ```steps
 title: Przebieg doświadczenia krok po kroku
 steps:

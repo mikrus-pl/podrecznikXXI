@@ -25,6 +25,73 @@ Zanim wejdziemy do metalowego auta, rozwiążmy jeszcze głębszą zagadkę. Wyo
 
 **Jak ładunek B „wie”, że ładunek A w ogóle istnieje?**
 
+Pomoże porównanie z czymś, co znasz z własnego pokoju – z temperaturą.
+
+```scene
+model: fizyka/temperatura-a-pole
+title: 'Pole jak temperatura: wielkość określona w każdym punkcie'
+caption: 'Przeciągaj próbnik po podłodze. Model jest uproszczony: pokazuje tylko temperaturę powietrza (w próżni kaloryfer nadal grzałby termometr promieniowaniem), a siła jest podana w jednostkach umownych.'
+height: 470
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    value: pokoj
+    options:
+      - { value: pokoj, label: pokój z kaloryferem }
+      - { value: pole, label: ładunek Q }
+  - { id: powietrze, label: Powietrze w pokoju, type: toggle, value: true }
+steps:
+  - title: Temperatura jest wszędzie
+    text: 'Kaloryfer grzeje, okno chłodzi. Kolor podłogi pokazuje temperaturę powietrza **w każdym punkcie** pokoju – także tam, gdzie nie stoi żaden termometr. Taką wielkość, określoną w każdym punkcie przestrzeni, fizycy nazywają polem.'
+    focus: temperatura
+    state: { widok: pokoj, powietrze: true }
+  - title: Termometr czyta to, co jest w jego miejscu
+    text: 'Przeciągnij termometr. Odczyt zależy tylko od miejsca, w którym stoi. Termometr nie „rozmawia” z odległym kaloryferem – mierzy powietrze dokładnie tam, gdzie jest.'
+    focus: termometr
+    distance: 4.6
+    state: { widok: pokoj, powietrze: true }
+  - title: Ładunek Q zamiast kaloryfera
+    text: 'W miejscu kaloryfera stoi ładunek źródłowy $Q$. Żółte strzałki pokazują, że w każdym punkcie wokół niego czeka gotowe pchnięcie – ma wartość i kierunek. To jest **pole elektrostatyczne**: stan przestrzeni zmieniony przez ładunek.'
+    focus: ladunek
+    distance: 5.5
+    state: { widok: pole, powietrze: true }
+  - title: Ładunek B czuje pole u siebie
+    text: 'Próbnik jest teraz drugim ładunkiem – ładunkiem B z naszej zagadki. Przeciągnij go: siła zmienia się z miejscem. Ładunek B nie musi nic „wiedzieć” o odległym ładunku $Q$. Reaguje na pole **w punkcie, w którym sam stoi**.'
+    state: { widok: pole, powietrze: true }
+  - title: Wypompowujemy powietrze
+    text: 'Zagadka mówiła o idealnej próżni. Zabieramy więc powietrze z pokoju. Temperatura powietrza znika razem z nim – była ruchem jego cząsteczek, a cząsteczek już nie ma.'
+    state: { widok: pokoj, powietrze: false }
+  - title: Pole zostaje
+    text: 'Wokół ładunku też jest teraz próżnia, a strzałki i odczyt siły są takie same jak przedtem. Pole elektrostatyczne nie potrzebuje żadnego ośrodka – nie jest „zrobione” z powietrza. W tym miejscu porównanie z temperaturą się kończy.'
+    state: { widok: pole, powietrze: false }
+parts:
+  - id: kaloryfer
+    name: Kaloryfer
+    text: 'Źródło „pola temperatury”: najcieplej jest tuż przy nim, dalej coraz chłodniej.'
+  - id: okno
+    name: Okno
+    text: 'Zimna szyba chłodzi powietrze w pobliżu – drugie źródło, o przeciwnym działaniu.'
+  - id: temperatura
+    name: Mapa temperatury
+    text: 'Kolor podłogi podaje temperaturę powietrza w każdym punkcie. To przykład pola skalarnego: w punkcie jest sama liczba, bez kierunku.'
+  - id: powietrze
+    name: Cząsteczki powietrza
+    text: 'Temperatura powietrza to miara energii ruchu jego cząsteczek. Bez cząsteczek nie ma czego mierzyć.'
+  - id: termometr
+    name: Termometr
+    text: 'Odczytuje temperaturę w miejscu, w którym stoi. Możesz go przeciągać.'
+  - id: ladunek
+    name: 'Ładunek źródłowy Q'
+    text: 'Wytwarza wokół siebie pole elektrostatyczne – także w próżni.'
+  - id: pole
+    name: Pole elektrostatyczne
+    text: 'Żółte strzałki: w każdym punkcie pole ma wartość i kierunek (jest polem wektorowym). Bliżej ładunku $Q$ pole jest silniejsze.'
+  - id: probnik
+    name: Ładunek w polu
+    text: 'Mały ładunek dodatni. Siła, która na niego działa, zależy od pola w miejscu, w którym się znajduje. Możesz go przeciągać.'
+```
+
 W XIX wieku angielski samouk i genialny eksperymentator **Michael Faraday** zaproponował rewolucyjną odpowiedź, która zmieniła całą fizykę. Uznał, że ładunki nie działają na siebie „magicznie na odległość” (*action at a distance*). Zamiast tego **każdy ładunek zmienia stan samej przestrzeni wokół siebie** – wytwarza wokół siebie **pole elektrostatyczne** (ang. *electric field*).
 
 Pomyśl o tym tak:
@@ -33,6 +100,61 @@ Pomyśl o tym tak:
 - Pole jest zupełnie realnym bytem fizycznym: przenosi energię, a gdy nagle szarpniesz ładunek $Q$, zmiana pola nie dotrze do drugiego ładunku natychmiast, lecz pobiegnie przez przestrzeń z prędkością światła $c$ (jako fala elektromagnetyczna!).
 
 ## Natężenie pola elektrostatycznego – jak zmierzyć niewidzialne?
+
+Zmierz to pole w scenie – małym ładunkiem, punkt po punkcie.
+
+```scene
+model: fizyka/pole-ladunku
+title: 'Ładunek próbny: pomiar natężenia pola'
+caption: 'Złap mały ładunek próbny i przesuwaj go po stole. Jednostki są umowne: odległość w kratkach stołu, ładunek próbny równy 1, więc liczba „siła” w etykiecie jest zarazem wartością natężenia pola w tym punkcie.'
+height: 480
+controls:
+  - id: zrodlo
+    label: Ładunek źródłowy Q
+    type: choice
+    value: plus
+    options:
+      - { value: plus, label: dodatni }
+      - { value: minus, label: ujemny }
+  - { id: probnik, label: Ładunek próbny, type: toggle, value: true }
+  - { id: pole, label: Mapa natężenia, type: toggle, value: false }
+steps:
+  - title: Ładunek źródłowy Q
+    text: 'Na stole stoi sam ładunek źródłowy $Q$, dodatni. Wokół niego nic nie widać. Czy w punkcie obok jest pole? Żeby to sprawdzić, trzeba tam coś położyć.'
+    focus: zrodlo
+    distance: 6
+    state: { zrodlo: plus, drugi: brak, probnik: false, pole: false, probniki: false, linie: false, przestrzen: false }
+  - title: Kładziemy ładunek próbny
+    text: 'Mały dodatni **ładunek próbny** $q_0$ od razu dostaje siłę $\vec{F}$ – żółta strzałka. Natężenie pola w tym punkcie to siła przypadająca na jednostkę ładunku: $E = \frac{F}{q_0}$. Tutaj $q_0 = 1$ (w jednostkach sceny), więc odczyt „siła” to od razu wartość $E$.'
+    camera: [0.5, 4.2, 5.6]
+    target: [0.6, 0, 0.4]
+    state: { zrodlo: plus, drugi: brak, probnik: true, pole: false, probniki: false, linie: false, przestrzen: false }
+  - title: Natężenie zależy od miejsca
+    text: 'Przeciągaj ładunek próbny. W odległości 1,0 odczyt to 1,00, w odległości 2,0 – 0,25. Tak działa wzór $E = k \frac{\lvert Q \rvert}{r^2}$: dwa razy dalej od ładunku źródłowego pole jest cztery razy słabsze.'
+    state: { zrodlo: plus, drugi: brak, probnik: true, pole: false, probniki: false, linie: false, przestrzen: false }
+  - title: Pomiar w wielu punktach
+    text: 'Rozstawiamy ładunki próbne po całym stole. Każdy pokazuje wektor $\vec{E}$ w swoim punkcie: zwrot od ładunku $Q$, wartość tym większa, im bliżej. (Długości strzałek są złagodzone, żeby było widać także słabe pole z daleka.)'
+    state: { zrodlo: plus, drugi: brak, probnik: false, pole: true, probniki: true, linie: false, przestrzen: false }
+  - title: Zabieramy ładunki próbne
+    text: 'Ładunki próbne znikają, a strzałki zostają. Natężenie $\vec{E}$ opisuje **punkt przestrzeni**, a nie ładunek, którym je mierzymy – pole jest tam także wtedy, gdy nic go nie „czuje”.'
+    state: { zrodlo: plus, drugi: brak, probnik: false, pole: true, probniki: false, linie: false, przestrzen: false }
+  - title: Ujemny ładunek źródłowy
+    text: 'Zmieniamy znak $Q$ na ujemny. Wszystkie wektory $\vec{E}$ zwracają się teraz **do** ładunku, bo $\vec{E}$ pokazuje siłę działającą na dodatni ładunek próbny. Elektron postawiony w tym samym punkcie dostałby siłę o zwrocie przeciwnym do $\vec{E}$.'
+    state: { zrodlo: minus, drugi: brak, probnik: true, pole: true, probniki: false, linie: false, przestrzen: false }
+parts:
+  - id: zrodlo
+    name: 'Ładunek źródłowy Q'
+    text: 'Wytwarza pole elektrostatyczne. Dodatni jest różowy, ujemny – niebieski; znak zmienisz pod sceną.'
+  - id: probnik
+    name: 'Ładunek próbny q₀'
+    text: 'Mały ładunek dodatni, którym badamy pole – tak mały, żeby sam nie zmieniał tego, co mierzy. Możesz go przeciągać.'
+  - id: sila
+    name: 'Siła F'
+    text: 'Siła działająca na ładunek próbny. Po podzieleniu przez $q_0$ daje natężenie pola w tym punkcie: $E = \frac{F}{q_0}$.'
+  - id: pole
+    name: Mapa natężenia
+    text: 'Wektory $\vec{E}$ w wielu punktach stołu. Dłuższa i jaśniejsza strzałka oznacza silniejsze pole.'
+```
 
 Jak zmierzyć, czy pole w danym punkcie pokoju jest silne, czy słabe i w którą stronę pcha ładunki? Wprowadzamy mały dodatni **ładunek próbny** $q_0$ (ang. *test charge*) – na tyle niewielki, aby sam nie poprzestawiał ładunków, które badamy. Mierzymy siłę $\vec{F}$, jaka działa na niego w tym punkcie, i dzielimy tę siłę przez wartość ładunku próbnego:
 
@@ -81,6 +203,72 @@ A jeśli w znanym polu $\vec{E}$ umieścisz dowolny ładunek $q$, siłę na nieg
 ## Linie pola elektrostatycznego – mapa niewidzialnych sił
 
 Skoro pola nie widać gołym okiem, Faraday wymyślił genialny sposób jego rysowania: **linie pola elektrycznego** (ang. *electric field lines*). W szkolnym laboratorium możesz je nawet zobaczyć na własne oczy – wystarczy wsypać drobinki kaszy manny do płaskiego naczynia z olejem rycynowym i zanurzyć naelektryzowane elektrody. Drobinki kaszy polaryzują się i ustawiają w wyraźne łańcuszki dokładnie wzdłuż linii pola!
+
+Te same linie możesz narysować w scenie – dla jednego ładunku i dla dwóch.
+
+```scene
+model: fizyka/pole-ladunku
+title: Linie pola elektrostatycznego
+caption: 'Włączaj linie pola i zmieniaj ładunki. Stół pokazuje jeden płaski przekrój pola; ładunki mają jednakowe wartości. Pola jednorodnego (między dwiema płytami) ta scena nie pokazuje.'
+height: 500
+controls:
+  - id: zrodlo
+    label: Pierwszy ładunek
+    type: choice
+    value: plus
+    options:
+      - { value: plus, label: dodatni }
+      - { value: minus, label: ujemny }
+  - id: drugi
+    label: Drugi ładunek
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: brak }
+      - { value: plus, label: dodatni }
+      - { value: minus, label: ujemny }
+  - { id: probnik, label: Ładunek próbny, type: toggle, value: false }
+  - { id: pole, label: Wektory natężenia, type: toggle, value: true }
+  - { id: linie, label: Linie pola, type: toggle, value: false }
+steps:
+  - title: Od wektorów do linii
+    text: 'Znasz już mapę wektorów $\vec{E}$ wokół ładunku dodatniego. Teraz łączymy je w ciągłe ścieżki: idziemy zawsze w tę stronę, którą wskazuje wektor. Powstają **linie pola** – proste promienie wychodzące z ładunku $+$.'
+    state: { zrodlo: plus, drugi: brak, probnik: false, pole: true, probniki: false, linie: true, przestrzen: false }
+  - title: Gęsto znaczy silnie
+    text: 'Zostawiamy same linie. Przy ładunku biegną gęsto, dalej się rozchodzą. Przeciągnij ładunek próbny: tam, gdzie linie są gęste, odczyt siły jest duży, a tam, gdzie rzadkie – mały. Strzałka siły leży wzdłuż linii.'
+    state: { zrodlo: plus, drugi: brak, probnik: true, pole: false, probniki: false, linie: true, przestrzen: false }
+  - title: Ładunek ujemny
+    text: 'Zmieniamy znak ładunku. Kształt linii jest ten sam, ale zwrot przeciwny: linie **wchodzą** do ładunku ujemnego, bo dodatni ładunek próbny byłby do niego przyciągany.'
+    state: { zrodlo: minus, drugi: brak, probnik: true, pole: false, probniki: false, linie: true, przestrzen: false }
+  - title: 'Dipol: plus i minus'
+    text: 'Obok ładunku dodatniego stawiamy ujemny. W każdym punkcie oba pola dodają się wektorowo w jedno natężenie wypadkowe. Linie wychodzą z plusa i łukami wchodzą do minusa. Przeciągnij ładunek próbny po jednym z łuków – strzałka siły jest w każdym punkcie **styczna** do linii.'
+    state: { zrodlo: plus, drugi: minus, probnik: true, pole: false, probniki: false, linie: true, przestrzen: false }
+  - title: Dwa ładunki dodatnie
+    text: 'Zamieniamy minus na plus. Linie obu ładunków odginają się od siebie i nigdzie się nie spotykają. Postaw ładunek próbny dokładnie w połowie odległości między ładunkami: dwa jednakowe odpychania mają tam przeciwne zwroty. Co pokazuje odczyt siły?'
+    state: { zrodlo: plus, drugi: plus, probnik: true, pole: false, probniki: false, linie: true, przestrzen: false }
+  - title: Sprawdź jeszcze raz
+    text: 'W połowie drogi między jednakowymi ładunkami odczyt spada prawie do zera – dokładnie w środku natężenie wypadkowe wynosi zero. Włącz „Wektory natężenia” i porównaj oba rysunki tego samego pola: w każdym punkcie jest dokładnie jeden wektor $\vec{E}$ i przechodzi przez niego co najwyżej jedna linia.'
+    state: { zrodlo: plus, drugi: plus, probnik: true, pole: true, probniki: false, linie: true, przestrzen: false }
+parts:
+  - id: zrodlo
+    name: Pierwszy ładunek
+    text: 'Źródło pola. Z ładunku dodatniego linie wychodzą, do ujemnego wchodzą.'
+  - id: drugi
+    name: Drugi ładunek
+    text: 'Ma taką samą wartość jak pierwszy. Pola obu ładunków dodają się wektorowo w każdym punkcie.'
+  - id: probnik
+    name: Ładunek próbny
+    text: 'Mały ładunek dodatni. Siła, która na niego działa, jest styczna do linii pola przechodzącej przez jego położenie.'
+  - id: sila
+    name: Siła
+    text: 'Siła działająca na ładunek próbny: ma zwrot wektora $\vec{E}$ w tym punkcie.'
+  - id: pole
+    name: Wektory natężenia
+    text: 'Wektor $\vec{E}$ w wielu punktach stołu. W każdym punkcie jest dokładnie jeden.'
+  - id: linie
+    name: Linie pola
+    text: 'Ścieżki, do których wektory $\vec{E}$ są wszędzie styczne. Ich gęstość mówi o wartości natężenia: gęsto – pole silne, rzadko – słabe.'
+```
 
 Każdą mapę linii pola elektrostatycznego czytasz według czterech żelaznych reguł:
 
@@ -144,7 +332,7 @@ A co się dzieje, gdy w taką metalową obudowę uderzy piorun, dostarczając je
 ```callout
 kind: ciekawostka
 title: 'Klatki Faradaya wokół Ciebie – od samolotu po mikrofalówkę'
-text: 'Każdy samolot pasażerski dostaje trafienie piorunem średnio raz lub dwa razy w roku i leci spokojnie dalej, bo metalowy (lub pokryty przewodzącą siatką) kadłub działa jak latająca klatka Faradaya. Metalowa siatka w drzwiczkach kuchenki mikrofalowej też jest klatką Faradaya: jej oczka są znacznie mniejsze niż długość mikrofal ($12\text{ cm}$), więc nie wypuszcza mikrofal na zewnątrz, ale bez przeszkód przepuszcza tysiące razy krótsze fale światła widzialnego – dlatego widzisz grzejący się posiłek! Z kolei winda o metalowych ścianach osłabia zasięg telefonu komórkowego.'
+text: 'Każdy samolot pasażerski dostaje trafienie piorunem średnio raz lub dwa razy w roku i leci spokojnie dalej, bo metalowy (lub pokryty przewodzącą siatką) kadłub działa jak latająca klatka Faradaya. Metalowa siatka w drzwiczkach kuchenki mikrofalowej też jest klatką Faradaya: jej oczka są znacznie mniejsze niż długość mikrofal ($12\text{ cm}$), więc nie wypuszcza mikrofal na zewnątrz, ale bez przeszkód przepuszcza setki tysięcy razy krótsze fale światła widzialnego – dlatego widzisz grzejący się posiłek! Z kolei winda o metalowych ścianach osłabia zasięg telefonu komórkowego.'
 ```
 
 ## Bezpieczeństwo podczas burzy – fizyka, która ratuje życie

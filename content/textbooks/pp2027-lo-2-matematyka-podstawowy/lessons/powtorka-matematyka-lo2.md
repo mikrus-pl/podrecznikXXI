@@ -34,6 +34,59 @@ Zamiast wkuwać luźne wzory, spójrz na całą mapę od strony intuicji i najgr
 | **Przesuwanie wykresu** | $g(x) = f(x - a) + b$, wektor $\vec{u} = [a, b]$ | Poza nawiasem ($+b$) zgodnie ze znakiem (pion); w nawiasie ($x - a$) odwrotnie do znaku (poziom). | Mylenie kierunku przesunięcia poziomego oraz przesuwanie miejsc zerowych przy ruchu w pionie. |
 | **Funkcja kwadratowa** | Ogólna $ax^2 + bx + c$, kanoniczna $a(x - p)^2 + q$, iloczynowa $a(x - x_1)(x - x_2)$ | $p = -\frac{b}{2a}$ oraz $p = \frac{x_1 + x_2}{2}$, $q = f(p)$; nierówności czytaj zawsze ze szkicu paraboli. | Gubi się $a$ przed nawiasem; bierze się $q$ na przedziale $[\alpha; \beta]$, gdy $p \notin [\alpha; \beta]$; myli się $\Delta < 0$ z pustym zbiorem w nierówności! |
 
+```scene
+model: matematyka/wartosc-bezwzgledna-odleglosc
+title: 'Powtórka: |x − a| na osi'
+caption: 'Przypomnij sobie metodę środka i promienia, potem odpowiadaj w myślach na pytania. Zbiór rozwiązań odsłania się w następnym kroku.'
+height: 440
+params: { tryb: rownanie, od: -10, do: 10 }
+controls:
+  - { id: a, label: 'Środek a', type: slider, min: -8, max: 8, step: 1, value: 2 }
+  - { id: r, label: 'Prawa strona r', type: slider, min: -5, max: 8, step: 1, value: 4 }
+steps:
+  - title: Przypomnij – środek i promień
+    text: '$\lvert x - 2 \rvert = 4$: stajesz w $2$ i odmierzasz $4$ w obie strony – $x = -2$ lub $x = 6$.'
+    focus: promien
+    state: { a: 2, r: 4, znak: "=", ukryj: false, punkt: false }
+  - title: 'Sprawdź: |x + 2| ≥ 3'
+    text: 'Gdzie jest środek i czy bierzesz wnętrze, czy zewnętrze? Odpowiedz w myślach, potem przejdź dalej.'
+    focus: zapis
+    state: { a: -2, r: 3, znak: ">=", ukryj: true, punkt: false }
+  - title: Odpowiedź
+    text: 'Środek $-2$ (bo $x + 2 = x - (-2)$), zewnętrze z końcami: $(-\infty; -5] \cup [1; +\infty)$.'
+    focus: rozwiazanie
+    state: { a: -2, r: 3, znak: ">=", ukryj: false, punkt: false }
+  - title: 'Sprawdź: |x − 4| < 1'
+    text: 'Odcinek czy dwie półproste? Końce pełne czy puste?'
+    focus: zapis
+    state: { a: 4, r: 1, znak: "<", ukryj: true, punkt: false }
+  - title: Odpowiedź
+    text: 'Wnętrze bez końców – „bliżej niż $1$ od czwórki”: $(3; 5)$.'
+    focus: rozwiazanie
+    state: { a: 4, r: 1, znak: "<", ukryj: false, punkt: false }
+  - title: 'Sprawdź: |x − 1| ≤ −2'
+    text: 'Uwaga na prawą stronę! Ile liczb spełnia tę nierówność?'
+    focus: zapis
+    state: { a: 1, r: -2, znak: "<=", ukryj: true, punkt: false }
+  - title: Odpowiedź
+    text: 'Żadna – odległość nigdy nie jest ujemna, więc $x \in \emptyset$.'
+    focus: rozwiazanie
+    state: { a: 1, r: -2, znak: "<=", ukryj: false, punkt: false }
+parts:
+  - id: zapis
+    name: Nierówność
+    text: 'Najpierw odczytaj środek: przy $\lvert x + c \rvert$ jest nim $-c$.'
+  - id: znaki
+    name: Znak relacji
+    text: '$=$ – dwa punkty, $<$ i $\le$ – wnętrze, $>$ i $\ge$ – zewnętrze.'
+  - id: promien
+    name: Promień
+    text: 'Odległość odmierzana od środka w obie strony.'
+  - id: rozwiazanie
+    name: Zbiór rozwiązań
+    text: 'Kółko pełne – kraniec należy, puste – nie należy.'
+```
+
 ```callout
 kind: zapamietaj
 title: Pięć czerwonych lampek na sprawdzianie
@@ -65,6 +118,59 @@ done: Strategia sprawdzianowa opanowana!
 ```
 
 ## Rozgrzewka: trzy postacie paraboli i przesunięcia
+
+```scene
+model: matematyka/przesuniecia-wykresu-i-optymalizacja
+title: 'Powtórka: przesunięcie wykresu'
+caption: 'Przerywany wykres to f. Najpierw przypomnienie, potem pytanie „dokąd?” – wykres g pojawi się w następnym kroku.'
+height: 460
+params: { tryb: przesuniecie, f: x2, a: 3, b: 0 }
+controls:
+  - id: f
+    label: Funkcja f
+    type: choice
+    value: x2
+    options: [{ value: x2, label: "x²" }, { value: abs, label: "|x|" }]
+  - { id: a, label: 'a – w poziomie', type: slider, min: -6, max: 6, step: 1, value: 3 }
+  - { id: b, label: 'b – w pionie', type: slider, min: -5, max: 5, step: 1, value: 0 }
+steps:
+  - title: Przypomnij – minus w nawiasie
+    text: '$g(x) = (x - 3)^2$: żeby w nawiasie wyszło $0$, trzeba wziąć $x = 3$. Wierzchołek idzie o $3$ w prawo.'
+    focus: rachunek
+    state: { f: x2, a: 3, b: 0, ukryj: false, wlasnosci: false, x0: 0 }
+  - title: 'Sprawdź: g(x) = (x + 1)² + 3'
+    text: 'Gdzie wyląduje wierzchołek $(0, 0)$? Odczytaj wektor $[a, b]$ w myślach.'
+    focus: wykres-f
+    state: { f: x2, a: -1, b: 3, ukryj: true, wlasnosci: false, x0: 0 }
+  - title: Odpowiedź
+    text: '$x + 1 = x - (-1)$, więc $\vec{u} = [-1, 3]$: wierzchołek trafia do $(-1, 3)$.'
+    focus: punkt
+    state: { f: x2, a: -1, b: 3, ukryj: false, wlasnosci: false, x0: 0 }
+  - title: 'Sprawdź: g(x) = |x − 2| − 1'
+    text: 'Jaki jest zbiór wartości $g$ i ile ma miejsc zerowych?'
+    focus: wykres-f
+    state: { f: abs, a: 2, b: -1, ukryj: true, wlasnosci: false, x0: 0 }
+  - title: Odpowiedź
+    text: 'Ostrze w $(2, -1)$, więc $ZW = [-1; +\infty)$. Wykres zszedł pod oś, dlatego ma dwa miejsca zerowe: $1$ i $3$.'
+    focus: miejsca-zerowe
+    state: { f: abs, a: 2, b: -1, ukryj: false, wlasnosci: true, x0: 0 }
+parts:
+  - id: wykres-f
+    name: Wykres f
+    text: 'Wykres wyjściowy, z którego przesuwamy.'
+  - id: wykres-g
+    name: Wykres g
+    text: 'Ten sam kształt przesunięty o wektor $[a, b]$.'
+  - id: punkt
+    name: Punkt kontrolny
+    text: '$(x_0, y_0) \to (x_0 + a,\; y_0 + b)$.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Dlaczego $x - a$ przesuwa w prawo: w nawiasie ma wyjść $x_0$.'
+  - id: miejsca-zerowe
+    name: Miejsca zerowe
+    text: 'Po ruchu w pionie wyznaczamy je od nowa.'
+```
 
 ```match
 title: Połącz wzór z poprawnym opisem geometrycznym lub przekształceniem

@@ -13,7 +13,7 @@ keywords: [wykres x(t), wykres v(t), wykres a(t), nachylenie wykresu, współrz�
 
 ## Czarna skrzynka nie pisze opowiadań – rysuje wykresy
 
-Kiedy tramwaj jedzie przez miasto albo gdy podczas biegu nosisz w kieszeni smartfon z włączonym czujnikiem, urządzenie nie zapisuje opowieści w rodzaju: „najpierw start spod świateł, potem hamowanie przed pasami, chwila postoju i zawrócenie po upuszczony bilet”. Zapisuje wyłącznie kolumny liczb i trzy powiązane ze sobą wykresy (współrzędne oznaczamy indeksem $x$ od ang. *coordinate* wzdłuż wybranej osi):
+Kiedy tramwaj jedzie przez miasto albo gdy podczas biegu nosisz w kieszeni smartfon z włączonym czujnikiem, urządzenie nie zapisuje opowieści w rodzaju: „najpierw start spod świateł, potem hamowanie przed pasami, chwila postoju i zawrócenie po upuszczony bilet”. Zapisuje wyłącznie kolumny liczb i trzy powiązane ze sobą wykresy (indeks $x$ pochodzi od nazwy osi $x$: oznacza położenie, prędkość i przyspieszenie mierzone wzdłuż tej wybranej osi):
 
 - **położenia od czasu** $x(t)$ (ang. *position–time graph*),
 - **prędkości od czasu** $v_x(t)$ (ang. *velocity–time graph*),
@@ -30,6 +30,58 @@ I to słuszna intuicja wobec **szybkości** (*speed*) – szybkość nigdy nie j
 - **$x > 0$** znaczy: ciało jest na prawo od punktu zerowego; **$x < 0$** – na lewo od punktu zerowego.
 - **$v_x > 0$** znaczy: ciało porusza się **zgodnie ze zwrotem osi** (w prawo).
 - **$v_x < 0$** nie oznacza żadnej „ujemnej prędkości z kosmosu” – oznacza po prostu **ruch w stronę przeciwną** (zawrócenie, jazdę w lewo, „wstecz” względem osi $x$)!
+
+Zobacz to na wózku, który przez cały czas ma to samo przyspieszenie, a mimo to najpierw hamuje, a potem się rozpędza.
+
+```scene
+model: fizyka/wozek-sily
+title: 'Jedno przyspieszenie, dwa zachowania'
+caption: 'Oś $x$ jest zwrócona w prawo. Rozpędzony wózek ($2\ \text{kg}$) ciągnie w lewo lina stałą siłą $F_2 = 4\ \text{N}$, co daje stałe przyspieszenie o wartości $2\ \text{m/s}^2$ (dlaczego akurat tyle – wyjaśni druga zasada dynamiki w następnym rozdziale). Kamera jedzie z wózkiem: pod kołami przesuwa się tor z kreskami co $1\ \text{m}$. Na wykresie prędkość w lewo leży pod osią czasu. Przycisk w scenie uruchamia i zatrzymuje przebieg.'
+height: 470
+params: { tryb: wozek, lewa: lina, rozped: true, v0: 8, f1: 0, f2: 4, m: 2, czas: 8, vmax: 8, skala: 8, rachunek: a, poprzedni: false }
+controls:
+  - { id: v0, label: 'Prędkość początkowa (+ w prawo)', type: slider, min: -8, max: 8, step: 4, value: 8, unit: m/s }
+  - { id: f1, label: 'Siła F₁ (w prawo)', type: slider, min: 0, max: 6, step: 2, value: 0, unit: N }
+  - { id: f2, label: 'Siła F₂ (w lewo)', type: slider, min: 0, max: 6, step: 2, value: 4, unit: N }
+steps:
+  - title: Start
+    text: 'Wózek jedzie w prawo: $v_x = +8\ \text{m/s}$. Lina ciągnie go w lewo, więc $a_x = -2\ \text{m/s}^2$. Zanim naciśniesz start, przewidź, jak będzie wyglądał wykres $v_x(t)$.'
+    state: { v0: 8, f1: 0, f2: 4, czas: 8, graj: false }
+  - title: Pierwsze 4 sekundy – hamowanie
+    text: 'Co sekundę ubywa $2\ \text{m/s}$: $8$, $6$, $4$, $2$, $0$. Wózek wciąż jedzie w prawo, ale coraz wolniej, i po $4\ \text{s}$ staje $16\ \text{m}$ od startu. Tutaj $v_x > 0$ i $a_x < 0$ – znaki przeciwne.'
+    state: { v0: 8, f1: 0, f2: 4, czas: 4, graj: true }
+  - title: Ta sama lina działa dalej
+    text: 'Lina nie przestała ciągnąć, więc przyspieszenie się nie zmieniło. Linia na wykresie biegnie dalej tą samą prostą – pod oś czasu. Strzałka przy prędkości pokazuje teraz w lewo, a szybkość rośnie: $2$, $4$, $6$, $8\ \text{m/s}$. Tutaj $v_x < 0$ i $a_x < 0$ – znaki zgodne.'
+    state: { v0: 8, f1: 0, f2: 4, czas: 8, graj: true }
+  - title: Jedna prosta, dwa pola
+    text: 'Nachylenie linii $v_x(t)$ jest cały czas takie samo: $-2\ \text{m/s}^2$. Trójkąt nad osią to $+16\ \text{m}$, trójkąt pod osią to $-16\ \text{m}$: wózek wrócił na start (słupek „start” znów jest pod kołami). Przemieszczenie wynosi $0\ \text{m}$, a droga $32\ \text{m}$.'
+    state: { v0: 8, f1: 0, f2: 4, czas: 8, graj: true }
+  - title: Odwróć znaki
+    text: 'Teraz wózek jedzie w lewo ($v_x = -8\ \text{m/s}$), a siła $F_1 = 4\ \text{N}$ działa w prawo ($a_x = +2\ \text{m/s}^2$). Przyspieszenie jest dodatnie, a wózek… hamuje. Po $4\ \text{s}$ zawraca i dopiero wtedy zaczyna się rozpędzać.'
+    state: { v0: -8, f1: 4, f2: 0, czas: 8, graj: true }
+  - title: Twoja kolej
+    text: 'Bez sił przyspieszenie jest równe zeru i linia $v_x(t)$ jest pozioma. Dobierz suwakami prędkość początkową i siłę tak, żeby wózek od pierwszej chwili rozpędzał się w lewo. Jakie znaki mają wtedy $v_x$ i $a_x$?'
+    state: { v0: 8, f1: 0, f2: 0, czas: 8, graj: false }
+parts:
+  - id: wozek
+    name: Wózek
+    text: 'Ma masę $2\ \text{kg}$. Strzałka przy odczycie prędkości pokazuje, w którą stronę jedzie.'
+  - id: sila-ciagu
+    name: Siła F₁ (w prawo)
+    text: 'Zgodna ze zwrotem osi $x$ – daje dodatnie przyspieszenie $a_x$.'
+  - id: sila-oporu
+    name: Siła F₂ (w lewo)
+    text: 'Przeciwna do zwrotu osi $x$ – daje ujemne przyspieszenie $a_x$, niezależnie od tego, w którą stronę wózek akurat jedzie.'
+  - id: sila-wypadkowa
+    name: Siła wypadkowa
+    text: 'Jej zwrot to zwrot przyspieszenia. Przez cały przebieg pozostaje taka sama.'
+  - id: tor
+    name: Tor
+    text: 'Kreski co $1\ \text{m}$, słupki co $5\ \text{m}$. Po przesuwaniu się toru widać, w którą stronę jedzie wózek.'
+  - id: wykres
+    name: Wykres prędkości od czasu
+    text: 'Nad osią czasu – ruch w prawo, pod osią – ruch w lewo. Nachylenie linii to przyspieszenie $a_x$.'
+```
 
 ```callout
 kind: uwaga
@@ -62,6 +114,55 @@ Spójrz na tabelę zebranych danych co $2$ sekundy:
 | Przyspieszenie $a_x\text{ [m/s}^2\text{]}$ | $+2$ | $+2$ | $+2 / 0$ | $0$ | $0$ | $0 / -2$ | $-2$ | $-2 / 0$ | $0$ | $0 / -2$ | $-2$ | $-2$ |
 
 *(Zapis typu $+2 / 0$ w chwili przejścia oznacza nagłą zmianę przyspieszenia między sąsiednimi etapami naszego uproszczonego modelu).*
+
+Obejrzyj najpierw etapy I–IV po kolei, każdy jako osobny przejazd.
+
+```scene
+model: fizyka/ruch-wykresy
+title: 'Kurier na hulajnodze: etapy I–IV po kolei'
+caption: 'Każdy krok to jeden etap z tabeli. Scena liczy drogę $s$ od początku etapu, więc żeby dostać położenie $x$, dodaj położenie z początku etapu. W etapach I–IV kurier jedzie zgodnie ze zwrotem osi, więc $v$ na wykresie to $v_x$. Skala osi jest we wszystkich krokach ta sama. Pojazd jest narysowany umownie; zawracania (etap V) ta scena nie pokazuje.'
+height: 470
+params: { ruch: przyspieszony, a: 2, vp: 0, v: 8, vh: 8, czas: 4, n1: kurier, smax: 48, vmax: 8, rachunek: a }
+controls:
+  - id: przyrost
+    label: Schodki „co sekundę”
+    type: choice
+    value: v
+    options: [{ value: brak, label: ukryte }, { value: s, label: 'na s(t)' }, { value: v, label: 'na v(t)' }]
+  - { id: odstepy, label: Droga w każdej sekundzie, type: toggle, value: false }
+steps:
+  - title: 'Etap I: prędkość rośnie równo'
+    text: 'Start spod świateł z $a_x = +2\ \text{m/s}^2$. Na wykresie $v(t)$ co sekundę przybywa schodek $+2\ \text{m/s}$, aż do $8\ \text{m/s}$ po $4\ \text{s}$. Nachylenie tej prostej to przyspieszenie: $8\ \text{m/s} : 4\ \text{s} = 2\ \text{m/s}^2$.'
+    state: { ruch: przyspieszony, a: 2, vp: 0, czas: 4, przyrost: v, odstepy: false, rachunek: a, graj: true }
+  - title: 'Etap I: położenie rośnie coraz szybciej'
+    text: 'Schodki na wykresie $s(t)$ nie są równe: $+1$, $+3$, $+5$, $+7\ \text{m}$. Dlatego linia jest wygięta (fragment paraboli). Razem $16\ \text{m}$ – tyle, ile wynosi pole trójkąta pod $v(t)$: $\frac{1}{2} \cdot 4\ \text{s} \cdot 8\ \text{m/s}$. W tabeli: $x(4\ \text{s}) = 16\ \text{m}$.'
+    state: { ruch: przyspieszony, a: 2, vp: 0, czas: 4, przyrost: s, odstepy: false, rachunek: a, graj: true }
+  - title: 'Etap II: stała prędkość'
+    text: 'Przez $6\ \text{s}$ kurier jedzie $8\ \text{m/s}$. Linia $v(t)$ jest pozioma, a $s(t)$ – prosta: co sekundę równy schodek $+8\ \text{m}$. Nachylenie $48\ \text{m} : 6\ \text{s} = 8\ \text{m/s}$. Położenie rośnie z $16\ \text{m}$ do $16 + 48 = 64\ \text{m}$.'
+    state: { ruch: jednostajny, v: 8, czas: 6, przyrost: s, odstepy: false, rachunek: s, graj: true }
+  - title: 'Etapy III i IV: hamowanie i postój'
+    text: 'Linia $v(t)$ opada z $8\ \text{m/s}$ do zera w $4\ \text{s}$: nachylenie $-8\ \text{m/s} : 4\ \text{s} = -2\ \text{m/s}^2$. Linia $s(t)$ wypłaszcza się i po $16\ \text{m}$ staje się pozioma ($x$ rośnie z $64\ \text{m}$ do $80\ \text{m}$). W czasie postoju $v(t)$ leży na osi czasu, a ślady wypadają jeden na drugim.'
+    state: { ruch: opozniony, vh: 8, a: 2, czas: 8, przyrost: brak, odstepy: false, rachunek: a, graj: true }
+  - title: Trzy kształty do zapamiętania
+    text: 'Parabola wygięta w górę – przyspieszanie. Prosta skośna – stała prędkość. Krzywa, która się wypłaszcza, i odcinek poziomy – hamowanie i postój. Uruchom hamowanie jeszcze raz ze schodkami na $s(t)$ i sprawdź, o ile metrów rośnie droga w kolejnych sekundach.'
+    state: { ruch: opozniony, vh: 8, a: 2, czas: 8, przyrost: s, odstepy: false, rachunek: brak, graj: false }
+parts:
+  - id: pojazd
+    name: Kurier
+    text: 'Jedzie po prostej zgodnie ze zwrotem osi $x$. Napis nad drogą podaje jego bieżącą prędkość.'
+  - id: slady
+    name: Ślady co sekundę
+    text: 'Rozsuwają się przy przyspieszaniu, leżą równo przy stałej prędkości, zagęszczają się przy hamowaniu.'
+  - id: wykres-s
+    name: Wykres s(t)
+    text: 'Droga od początku etapu. Ma ten sam kształt co wykres $x(t)$ w danym etapie – jest tylko przesunięty w pionie.'
+  - id: wykres-v
+    name: Wykres v(t)
+    text: 'Prędkość od czasu. Nachylenie daje przyspieszenie, a pole pod linią – przyrost położenia.'
+  - id: rachunek
+    name: Rachunek
+    text: 'W etapach I i III przyspieszenie $a = \Delta v : t$, w etapie II droga $s = v \cdot t$.'
+```
 
 A teraz ustawmy wszystkie trzy wykresy dokładnie **jeden pod drugim** na tej samej osi czasu. Porównuj wzrokiem każdą pionową kolumnę etapów I–V!
 
@@ -244,6 +345,54 @@ steps:
   - label: 'Krok 4 – Końcowy zapis wyniku z niepewnością'
     eq: 'v = (4{,}0 \pm 0{,}1)\,\frac{\text{m}}{\text{s}}'
 result: 'Wynik doświadczenia zapisujemy jako $v = (4{,}0 \pm 0{,}1)\text{ m/s}$. Zapis w rodzaju $4{,}00000\text{ m/s}$ sugerowałby nieistniejącą precyzję!'
+```
+
+Zobacz na pomiarach z innego doświadczenia, jak poprowadzić linię przez punkty z rozrzutem – zasada jest ta sama dla wykresu $x(t)$.
+
+```scene
+model: fizyka/wykres-z-punktow
+title: 'Zygzak czy linia trendu?'
+caption: 'Dane z innego doświadczenia: wydłużenie sprężyny pod kolejnymi odważnikami (zależność liniowa, jak $x(t)$ w ruchu jednostajnym). Suwak rozrzutu udaje mniej staranny pomiar – zmienione liczby są w tabeli wyróżnione. Odcinków niepewności scena nie rysuje.'
+height: 460
+params: { dane: sprezyna, naniesione: 5, linia: brak, rozrzut: 0 }
+controls:
+  - id: linia
+    label: Linia przez punkty
+    type: choice
+    options: [{ value: brak, label: bez linii }, { value: lamana, label: łamana }, { value: gladka, label: prosta trendu }, { value: obie, label: obie }]
+  - { id: rozrzut, label: Rozrzut pomiarów, type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: Pięć pomiarów
+    text: 'Pięć wierszy tabeli to pięć krzyżyków na wykresie. Układają się prawie wzdłuż jednej prostej – prawie, bo każdy pomiar ma niepewność.'
+    state: { naniesione: 5, linia: brak, rozrzut: 0 }
+  - title: Od kropki do kropki
+    text: 'Łączymy sąsiednie punkty łamaną. Wychodzą drobne ząbki – jakby sprężyna raz była sztywniejsza, a raz bardziej miękka. To nie jest własność sprężyny, tylko ślad niepewności pomiarów.'
+    state: { naniesione: 5, linia: lamana, rozrzut: 0 }
+  - title: Mniej staranny pomiar
+    text: 'Zwiększamy rozrzut. Punkty przesuwają się w górę i w dół, a łamana skacze razem z nimi. Gdyby powtórzyć doświadczenie, zygzak wyglądałby za każdym razem inaczej.'
+    state: { naniesione: 5, linia: lamana, rozrzut: 2 }
+  - title: Jedna prosta przez wszystkie punkty
+    text: '**Linia trendu** biegnie możliwie blisko wszystkich punktów naraz: część leży trochę nad nią, część trochę pod nią. Korzysta z informacji z każdego pomiaru, więc przypadkowe odchylenia w dużej mierze się znoszą.'
+    state: { naniesione: 5, linia: obie, rozrzut: 2 }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak rozrzutu i patrz na obie linie. Która z nich prawie nie zmienia położenia? To ona opisuje prawidłowość, a nie przypadek.'
+    state: { naniesione: 5, linia: obie, rozrzut: 1 }
+parts:
+  - id: naglowek
+    name: Nagłówek tabeli
+    text: 'Nazwy wielkości z jednostkami – te same podpisy trafiają na osie wykresu.'
+  - id: os-pozioma
+    name: Oś pozioma
+    text: 'Zmienna niezależna – to, co ustala osoba prowadząca pomiar. W badaniu ruchu byłby to czas $t$.'
+  - id: os-pionowa
+    name: Oś pionowa
+    text: 'Zmienna zależna – to, co mierzymy. W badaniu ruchu byłoby to położenie $x$.'
+  - id: punkt
+    name: Punkty pomiarowe
+    text: 'Każdy krzyżyk to jeden wiersz tabeli. Kliknij krzyżyk, a w tabeli podświetli się jego wiersz.'
+  - id: linia
+    name: Linia przez punkty
+    text: 'Łamana łączy punkty po kolei i powtarza ich przypadkowe odchylenia. Prosta trendu biegnie jak najbliżej wszystkich punktów naraz.'
 ```
 
 ```callout

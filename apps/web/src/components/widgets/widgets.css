@@ -1271,3 +1271,13 @@
     display: none;
   }
 }
+/* długi wzór (np. pierwiastek z sumy kwadratów) nie zawija się – na telefonie przewija się w kafelku, zamiast poszerzać stronę */
+.match-item {
+  overflow-x: auto;
+}
+@media (max-width: 480px) {
+  .match-item .katex,
+  .order-item .katex {
+    font-size: 1.1em;
+  }
+}

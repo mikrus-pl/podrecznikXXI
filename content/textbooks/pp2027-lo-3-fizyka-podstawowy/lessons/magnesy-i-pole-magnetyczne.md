@@ -11,9 +11,9 @@ goals:
 keywords: [magnes, domeny magnetyczne, ferromagnetyk, paramagnetyk, diamagnetyk, indukcja magnetyczna, tesla, linie pola magnetycznego, pole magnetyczne Ziemi]
 ---
 
-## Puszka po napoju, miedziana moneta i stalowy spinacz
+## Puszka po napoju, miedziany drucik i stalowy spinacz
 
-Zbliż silny magnes neodymowy do trzech metalowych przedmiotów leżących na biurku: stalowego spinacza, aluminiowej puszki po napoju oraz miedzianego drucika. Stalowy spinacz błyskawicznie przeskakuje i z trzaskiem przykleja się do magnesu. A puszka z aluminium i drut z miedzi? Ani drgną!
+Zbliż powoli silny magnes neodymowy do trzech metalowych przedmiotów leżących na biurku: stalowego spinacza, aluminiowej puszki po napoju oraz miedzianego drucika. Stalowy spinacz błyskawicznie przeskakuje i z trzaskiem przykleja się do magnesu. A puszka z aluminium i drut z miedzi? Ani drgną! (Przy szybkim ruchu magnesu puszka może lekko drgnąć, ale to inne zjawisko – prądy wirowe, które poznasz przy indukcji.)
 
 Chwileczkę – przecież stal, aluminium i miedź to **metale**! Wszystkie trzy świetnie przewodzą prąd elektryczny i mają mnóstwo elektronów. Dlaczego więc magnes z taką mocą przyciąga żelazo i stal, a zupełnie ignoruje aluminium, miedź, złoto albo drewno? Żeby odpowiedzieć na to pytanie, trzeba zajrzeć głęboko do wnętrza atomu.
 
@@ -82,6 +82,56 @@ Każdy magnes ma dwa bieguny: **północny N** (ang. *North*) i **południowy S*
 
 W elektrostatyce możesz bez problemu rozdzielić ładunek $+$ i ładunek $-$ na dwie osobne kulki. Spróbuj jednak zrobić to samo z magnesem sztabkowym – przetnij go piłą dokładnie w połowie! Czy dostaniesz osobny kawałek z samym biegunem N i osobny z samym S?
 
+Zanim przeczytasz odpowiedź, przetnij magnes w scenie i zobacz, co pokażą kompasy.
+
+```scene
+model: fizyka/pole-magnesu
+title: Przecinamy magnes sztabkowy
+caption: 'Na stole leży magnes, wokół niego małe kompasy. Fioletowy koniec igły to jej biegun północny (N). Biegun N magnesu jest fioletowy, biegun S – szary; kolory są umowne. Duży kompas możesz przeciągać.'
+height: 480
+controls:
+  - id: rozciety
+    label: Magnes
+    type: choice
+    value: caly
+    options:
+      - { value: caly, label: cały }
+      - { value: przeciety, label: przecięty }
+  - { id: linie, label: Linie pola, type: toggle, value: false }
+steps:
+  - title: Cały magnes i kompasy
+    text: 'Igła kompasu to mały magnes, który może się obracać. Jej fioletowy koniec (biegun N) jest odpychany od bieguna **N** sztabki i przyciągany do bieguna **S** – jednoimienne się odpychają, różnoimienne przyciągają. Przy środku sztabki igły leżą równolegle do niej.'
+    state: { magnes: true, obrot: 0, rozciety: caly, linie: false, opilki: false, igly: true }
+  - title: Cięcie w połowie
+    text: 'Przecinamy sztabkę i rozsuwamy połówki. Popatrz na igły przy szczelinie: obróciły się tak, jakby po obu stronach cięcia były bieguny. I są – każda połówka ma od razu **własny biegun N i własny biegun S**.'
+    state: { magnes: true, obrot: 0, rozciety: przeciety, linie: false, opilki: false, igly: true }
+  - title: Dwa kompletne pola
+    text: 'Włączamy linie pola. Każda połówka ma swój komplet linii, biegnących na zewnątrz od jej bieguna N do jej bieguna S. Przeciągnij duży kompas do szczeliny: fioletowy koniec igły wskazuje tam od nowego bieguna N jednej połówki do nowego bieguna S drugiej.'
+    state: { magnes: true, obrot: 0, rozciety: przeciety, linie: true, opilki: false, igly: true }
+  - title: Składamy z powrotem
+    text: 'Zsuwamy połówki. Bieguny przy cięciu „znikają”, bo N jednej połówki styka się z S drugiej i na zewnątrz ich działania się znoszą. Wniosek: bieguny nie siedzą tylko na końcach sztabki. Cały magnes to rząd małych magnesików ustawionych N do S – gdziekolwiek go przetniesz, odsłonisz parę biegunów.'
+    state: { magnes: true, obrot: 0, rozciety: caly, linie: true, opilki: false, igly: true }
+parts:
+  - id: magnes
+    name: Magnes sztabkowy
+    text: 'Uporządkowane domeny magnetyczne w całej objętości sztabki. Pole na zewnątrz jest najsilniejsze przy końcach – biegunach.'
+  - id: biegun-n
+    name: Biegun północny (N)
+    text: 'Z tego końca linie pola wychodzą na zewnątrz. Po przecięciu magnesu każda połówka ma własny biegun N.'
+  - id: biegun-s
+    name: Biegun południowy (S)
+    text: 'Do tego końca linie pola wchodzą. Samego bieguna S, bez N, nie da się otrzymać żadnym cięciem.'
+  - id: kompas
+    name: Kompas
+    text: 'Próbnik pola magnetycznego: jego igła ustawia się wzdłuż pola w miejscu, w którym stoi. Przeciągnij go do szczeliny między połówkami.'
+  - id: igly
+    name: Małe kompasy
+    text: 'Każda igła pokazuje kierunek pola w swoim punkcie. Daleko od magnesu skręcają ku północy – tam przeważa pole Ziemi, które też jest w modelu.'
+  - id: linie
+    name: Linie pola
+    text: 'Biegną tak, jak ustawiają się igły; na zewnątrz magnesu od N do S. Po przecięciu każda połówka ma własny komplet.'
+```
+
 **Nigdy!** Zamiast izolowanych biegunów w miejscu cięcia natychmiast pojawią się nowe bieguny i otrzymasz **dwa mniejsze, kompletne magnesy N–S**. Przetnij każdy z nich znowu, i znowu, aż do pojedynczego atomu – zawsze dostaniesz parę N–S!
 
 ```text
@@ -112,7 +162,81 @@ Jednostka $1\text{ T}$ (jedna tesla) oznacza niezwykle silne pole! Dla porównan
 
 ### Jak rysować i czytać linie pola magnetycznego?
 
+Zacznij od próbnika pola – kompasu – i sprawdź, jak z jego wskazań powstaje rysunek linii.
+
+```scene
+model: fizyka/pole-magnesu
+title: 'Od igły kompasu do linii pola B'
+caption: 'Przeciągaj duży kompas po stole, rozsyp opiłki, włącz linie pola. Model pokazuje płaski przekrój pola na zewnątrz magnesu; słabe pole Ziemi (skierowane w głąb sceny) jest w nim przesadzone, żeby było je widać obok magnesu.'
+height: 500
+controls:
+  - { id: magnes, label: Magnes na stole, type: toggle, value: true }
+  - { id: obrot, label: Obrót magnesu, type: slider, min: 0, max: 360, step: 5, value: 0, unit: "°" }
+  - { id: opilki, label: Opiłki żelaza, type: toggle, value: false }
+  - { id: linie, label: Linie pola, type: toggle, value: false }
+steps:
+  - title: Jeden kompas jako próbnik
+    text: 'Przeciągaj kompas wokół magnesu. W każdym punkcie igła staje inaczej – wzdłuż wektora $\vec{B}$ w tym miejscu. Zwrot pola to strona, w którą patrzy **fioletowy** koniec igły (jej biegun N). Blisko biegunów igła ustawia się szybko i pewnie: tam pole jest silne.'
+    state: { magnes: true, obrot: 0, rozciety: caly, linie: false, opilki: false, igly: false }
+  - title: Wiele kompasów naraz
+    text: 'Siatka małych kompasów pokazuje kierunek $\vec{B}$ w wielu punktach jednocześnie. Idź wzrokiem od igły do igły, zawsze w stronę fioletowego końca: wychodzisz z bieguna N i łukiem dochodzisz do bieguna S.'
+    state: { magnes: true, obrot: 0, rozciety: caly, linie: false, opilki: false, igly: true }
+  - title: Opiłki żelaza
+    text: 'Zamiast kompasów rozsypujemy opiłki. Każdy opiłek namagnesowuje się w polu i ustawia jak maleńka igła. Kształt łuków widać świetnie, ale opiłek nie ma oznaczonych końców – **zwrotu** pola z opiłków nie odczytasz.'
+    state: { magnes: true, obrot: 0, rozciety: caly, linie: false, opilki: true, igly: false }
+  - title: Linie pola
+    text: 'Łączymy wskazania igieł w ciągłe linie ze strzałkami. Na zewnątrz magnesu biegną od N do S, a najgęściej leżą przy biegunach. Scena rysuje tylko to, co na zewnątrz sztabki – w jej wnętrzu każda linia biegnie dalej, od S do N, i zamyka się w pętlę.'
+    state: { magnes: true, obrot: 0, rozciety: caly, linie: true, opilki: false, igly: true }
+  - title: Obracamy magnes
+    text: 'Magnes obrócił się o ćwierć obrotu, a cały układ linii i igieł poszedł za nim. Pole należy do magnesu. Tylko dalekie igły nie nadążają w pełni – ciągnie je jeszcze coś innego.'
+    state: { magnes: true, obrot: 90, rozciety: caly, linie: true, opilki: false, igly: true }
+  - title: Zabieramy magnes
+    text: 'Magnesu nie ma, a igły nie stanęły byle jak: wszystkie fioletowe końce wskazują tę samą stronę. Ustawia je pole magnetyczne Ziemi – w Polsce około $50\text{ }\mu\text{T}$, tysiące razy słabsze niż przy biegunie magnesu neodymowego. Jaki biegun magnetyczny musi leżeć tam, dokąd celują fioletowe końce? Wrócimy do tego niżej.'
+    state: { magnes: false, obrot: 0, rozciety: caly, linie: false, opilki: false, igly: true }
+parts:
+  - id: magnes
+    name: Magnes sztabkowy
+    text: 'Źródło pola magnetycznego. Indukcja $B$ jest największa przy jego biegunach.'
+  - id: biegun-n
+    name: Biegun północny (N)
+    text: 'Na zewnątrz magnesu linie pola wychodzą z tego bieguna. Fioletowe końce igieł odwracają się od niego.'
+  - id: biegun-s
+    name: Biegun południowy (S)
+    text: 'Na zewnątrz magnesu linie pola wchodzą do tego bieguna. Fioletowe końce igieł zwracają się ku niemu.'
+  - id: kompas
+    name: Kompas
+    text: 'Igła magnetyczna na osi. Ustawia się stycznie do linii pola, a jej biegun N (fioletowy koniec) wskazuje zwrot wektora $\vec{B}$.'
+  - id: igly
+    name: Małe kompasy
+    text: 'Wskazują kierunek sumy pól magnesu i Ziemi. Blisko magnesu rządzi magnes, daleko – Ziemia.'
+  - id: linie
+    name: Linie pola
+    text: 'W każdym punkcie styczne do wektora $\vec{B}$. Gęściej oznacza silniejsze pole. Nigdzie się nie przecinają.'
+```
+
 Kształt linii pola magnetycznego najprościej zobaczyć, kładąc na magnesie kartkę papieru i posypując ją drobnymi **opiłkami żelaza** (ang. *iron filings*). Każdy opiłek namagnesowuje się jak tyci kompasik i ustawia wzdłuż linii pola. Natomiast **zwrot** (grot strzałki) linii pola sprawdzamy igłą kompasu: **grot linii pola $\vec{B}$ zawsze wskazuje tę stronę, w którą obraca się biegun północny (N) igły magnetycznej**.
+
+Stół z kompasami pokazał tylko jeden płaski przekrój. A jak wygląda to pole w przestrzeni?
+
+```scene
+model: fizyka/magnes-z-czastek
+title: Pole magnesu w przestrzeni
+caption: 'Rysunek z cząstek światła – do oglądania; możesz go złapać i obrócić. Biegun N jest tu żółtozielony, a światełka biegną po liniach pola od N do S. Rysunek pokazuje tylko pole na zewnątrz sztabki.'
+height: 420
+steps:
+  - title: Jedna warstwa
+    text: 'Jasne linie leżą w jednej płaszczyźnie – tyle pokazują kompasy i opiłki na kartce. Światełka płyną od bieguna **N** łukiem do bieguna **S**: to zwrot wektora $\vec{B}$ na zewnątrz magnesu.'
+    state: { ksztalt: magnes-stol }
+  - title: Pole wypełnia przestrzeń
+    text: 'Takie same łuki biegną nad sztabką, pod nią i po bokach. Pole magnetyczne nie jest płaskim rysunkiem – wektor $\vec{B}$ jest określony w każdym punkcie przestrzeni wokół magnesu.'
+    state: { ksztalt: magnes-przestrzen }
+  - title: Gdzie pole jest najsilniejsze?
+    text: 'Obróć rysunek i porównaj okolice biegunów ze środkiem sztabki. Przy biegunach linie zbiegają się najgęściej, więc indukcja $B$ jest tam największa – przy silnym magnesie neodymowym sięga $0{,}5\text{–}1\text{ T}$. Obok środka sztabki linie są rzadkie.'
+    state: { ksztalt: magnes-przestrzen }
+  - title: Czego tu nie widać
+    text: 'Wróć do jednej warstwy i prześledź dowolny łuk od N do S. Na rysunku urywa się on przy biegunie S, ale prawdziwa linia tam się nie kończy: biegnie dalej przez wnętrze sztabki, od S do N, i wraca do punktu wyjścia. Każda linia pola magnetycznego jest zamkniętą pętlą.'
+    state: { ksztalt: magnes-stol }
+```
 
 ```callout
 kind: definicja

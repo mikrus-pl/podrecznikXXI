@@ -115,6 +115,72 @@ result: 'Pamiętaj o dwóch zasadach: **zawsze bierz wielowyrazowe liczniki i mi
 
 ## Żelazny 4-krokowy rytuał
 
+```scene
+model: matematyka/iloczyn-rowny-zero-i-dziedzina
+title: Dziedzina to dziurki w osi
+caption: 'Liczby, które zerują mianownik, wypadają z osi. Kandydaci z mnożenia na krzyż spadają na oś – jeśli trafią w dziurkę, to pierwiastek obcy. Etapy zmieniasz przyciskami w scenie.'
+height: 440
+params: { tryb: dziedzina, rownanie: rowerzysta, etap: 0 }
+controls:
+  - id: rownanie
+    label: Równanie
+    type: choice
+    value: rowerzysta
+    options: [{ value: rowerzysta, label: rowerzysta }, { value: kwadratowe, label: przykład 2 }, { value: obcy, label: przykład 3 }, { value: zero-ok, label: "(2x − 6)/(x + 1) = 0" }, { value: zero-obcy, label: "(x − 3)/(2x − 6) = 0" }]
+  - id: etap
+    label: Krok rytuału
+    type: choice
+    value: 0
+    options: [{ value: 0, label: równanie }, { value: 1, label: dziedzina }, { value: 2, label: na krzyż }, { value: 3, label: kandydaci }, { value: 4, label: konfrontacja }]
+steps:
+  - title: 'Krok 1: dziedzina'
+    text: 'Mianowniki $v - 5$ i $v + 5$ zerują się dla $5$ i $-5$. Te dwie liczby wypadają z osi: $D = \mathbb{R} \setminus \{-5, 5\}$.'
+    focus: dziurki
+    state: { rownanie: rowerzysta, etap: 1 }
+  - title: 'Kroki 2–4: rowerzysta'
+    text: 'Na krzyż: $20(v + 5) = 30(v - 5)$, stąd $v = 25$. Kandydat ląduje poza dziurkami – $25\text{ km/h}$ to rozwiązanie.'
+    focus: rozwiazanie
+    state: { rownanie: rowerzysta, etap: 4 }
+  - title: 'Przykład 3: jedna dziurka'
+    text: 'Oba mianowniki, $x - 3$ i $2x - 6$, zerują się w tym samym miejscu. $D = \mathbb{R} \setminus \{3\}$.'
+    focus: dziurki
+    state: { rownanie: obcy, etap: 1 }
+  - title: Dwóch kandydatów
+    text: 'Po mnożeniu na krzyż wychodzi $x^2 - 9x + 18 = 0$, czyli $x = 3$ lub $x = 6$. Na razie to tylko kandydaci.'
+    focus: kandydaci
+    state: { rownanie: obcy, etap: 3 }
+  - title: Konfrontacja
+    text: '$3$ wpada w dziurkę – w oryginale wyszłoby $\frac{5}{0} = \frac{7}{0}$. To pierwiastek obcy. Zostaje $x = 6$.'
+    focus: obcy
+    state: { rownanie: obcy, etap: 4 }
+  - title: Ułamek równy zero
+    text: 'W $\frac{x - 3}{2x - 6} = 0$ licznik zeruje się dla $3$, ale właśnie $3$ wypada z dziedziny. Zbiór rozwiązań jest pusty.'
+    focus: rozwiazanie
+    state: { rownanie: zero-obcy, etap: 4 }
+parts:
+  - id: rownanie
+    name: Równanie
+    text: 'Równanie wymierne – niewiadoma stoi w mianowniku.'
+  - id: dziurki
+    name: Dziedzina
+    text: 'Miejsca zerowe mianowników to dziurki w osi – tych liczb nie wolno podstawić.'
+  - id: na-krzyz
+    name: Na krzyż
+    text: 'Mnożenie przez oba mianowniki – wolno tylko w dziedzinie, gdzie są różne od zera.'
+  - id: kandydaci
+    name: Kandydaci
+    text: 'Rozwiązania równania bez ułamków – jeszcze trzeba je sprawdzić.'
+  - id: obcy
+    name: Pierwiastek obcy
+    text: 'Kandydat spoza dziedziny – odrzucamy go.'
+  - id: rozwiazanie
+    name: Zbiór rozwiązań
+    text: 'Tylko kandydaci z dziedziny.'
+  - id: przyciski
+    name: Przyciski
+    text: '„Dalej” i „Wstecz” prowadzą przez cztery kroki rytuału.'
+```
+
 Aby nigdy nie stracić punktów na równaniu wymiernym, trzymaj się zawsze dokładnie tej samej kolejności działań:
 
 ```text

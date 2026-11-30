@@ -19,6 +19,41 @@ Gdyby położyć jedną samotną cząsteczkę wody obok jednej cząsteczki heksa
 
 Sekret nie tkwi w „nienawiści” wody do heksanu, lecz w **ogromnej „miłości” cząsteczek wody do samych siebie**!
 
+```scene
+model: chemia/krysztal-jonowy-vs-molekularny
+title: 'Przypomnij sobie w obrazie: cząsteczki wody trzymają się nawzajem'
+caption: 'Jedna warstwa cząsteczek wody w dużym powiększeniu – najpierw w lodzie, gdzie sieć oddziaływań widać najlepiej. Rysunek jest uproszczony: prawdziwa sieć jest przestrzenna.'
+height: 440
+params: { panel: molekularny, temperatura: -10 }
+controls:
+  - { id: temperatura, label: Temperatura, type: slider, min: -20, max: 120, step: 5, value: -10, unit: '°C' }
+steps:
+  - title: Sieć w lodzie
+    text: 'Każda cząsteczka wody jest połączona z sąsiadkami kropkowanymi liniami: wodór jednej cząsteczki przyciąga tlen drugiej. To wiązania wodorowe.'
+    state: { temperatura: -10 }
+    focus: oddzialywania
+  - title: Cząsteczki zostają całe
+    text: 'Grube kreski to wiązania kowalencyjne wewnątrz cząsteczki. Są dużo mocniejsze i nie biorą udziału w rozpuszczaniu.'
+    state: { temperatura: -10 }
+    focus: czasteczka-wody
+  - title: Ciekła woda
+    text: 'W $20^\circ\text{C}$ cząsteczki się przemieszczają, ale wciąż mocno przyciągają się nawzajem – stale zrywają i odtwarzają wiązania wodorowe z kolejnymi sąsiadkami.'
+    state: { temperatura: 20 }
+  - title: Intruz bez „rąk”
+    text: 'Wyobraź sobie między nimi cząsteczkę heksanu: nie ma ani tlenu, ani wodoru $\delta^+$. Żeby ją wpuścić, woda musiałaby zerwać część swoich wiązań i nic by w zamian nie dostała.'
+    state: { temperatura: 20 }
+parts:
+  - id: czasteczka-wody
+    name: Cząsteczka wody
+    text: 'Czerwony atom tlenu ($\delta^-$) i dwa atomy wodoru ($\delta^+$) połączone mocnymi wiązaniami kowalencyjnymi.'
+  - id: oddzialywania
+    name: Wiązania wodorowe między cząsteczkami
+    text: 'Kropkowane linie od wodoru jednej cząsteczki do tlenu sąsiedniej. Pojedyncze są słabe, ale jest ich bardzo dużo – razem spajają wodę.'
+  - id: termometr
+    name: Temperatura
+    text: 'Lód topi się w $0^\circ\text{C}$, woda wrze w $100^\circ\text{C}$ – w obu przemianach cząsteczki zostają całe.'
+```
+
 Cząsteczki wody ($\text{H}_2\text{O}$) są silnymi dipolami i tworzą między sobą gęstą, trójwymiarową sieć bardzo mocnych przyciągań zwanych **wiązaniami wodorowymi** (dodatni biegun $\delta^+$ wodoru jednej cząsteczki przyciąga ujemny biegun $\delta^-$ tlenu sąsiadki). Wyobraź sobie zatłoczoną salę balową, w której tancerze mocno trzymają się za ręce. Co się stanie, gdy na środek spróbuje wejść ktoś, kto nie ma rąk, za które można go złapać (niepolarna cząsteczka heksanu)?
 
 1. Żeby wpuścić heksan między cząsteczki wody, trzeba **rozerwać** silne wiązania wodorowe między cząsteczkami $\text{H}_2\text{O}$.
@@ -27,6 +62,42 @@ Cząsteczki wody ($\text{H}_2\text{O}$) są silnymi dipolami i tworzą między s
 4. Dlatego znacznie korzystniej energetycznie jest, gdy cząsteczki wody **chwytają się z powrotem za ręce ze sobą i wypychają niepolarne cząsteczki heksanu na zewnątrz** – poza swoją sieć!
 
 A co się dzieje w drugą stronę – dlaczego cukier (glukoza lub sacharoza) świetnie rozpuszcza się w wodzie, ale leży nietknięty na dnie probówki z benzyną ekstrakcyjną?
+
+```scene
+model: chemia/roztwor-i-rozpuszczalnosc
+title: 'Kryształ cukru w wodzie: model drobinowy'
+caption: 'Kremowe kwadraty to cząsteczki cukru, niebieskie kółka – cząsteczki wody. Model jest umowny: prawdziwych cząsteczek jest niewyobrażalnie więcej i mają inne kształty.'
+height: 440
+params: { widok: drobiny, substancja: cukier }
+controls:
+  - { id: mieszanie, label: Rozpuszczanie i mieszanie, type: slider, min: 0, max: 100, step: 5, value: 0, unit: '%' }
+steps:
+  - title: Kryształ na dnie
+    text: 'W krysztale cząsteczki cukru leżą ciasno, sczepione ze sobą wiązaniami wodorowymi swoich grup $-\text{OH}$.'
+    state: { substancja: cukier, mieszanie: 0, dolej: 0 }
+  - title: Woda wchodzi w grę
+    text: 'Cząsteczki wody też mają grupy $\text{O}-\text{H}$, więc potrafią utworzyć z cukrem równie silne wiązania. Odrywają cząsteczki z wierzchu kryształu jedną po drugiej.'
+    state: { substancja: cukier, mieszanie: 45, dolej: 0 }
+  - title: Roztwór
+    text: 'Kryształ zniknął, ale cukier nie: te same cząsteczki są rozłożone równomiernie między cząsteczkami wody. Policz kwadraty – ich liczba się nie zmieniła.'
+    state: { substancja: cukier, mieszanie: 100, dolej: 0 }
+  - title: A w benzynie?
+    text: 'Zamień w myślach wodę na niepolarne alkany. Nie mają czym „chwycić” cząsteczek cukru, więc obraz z pierwszego kroku by się nie zmienił: kryształ zostałby na dnie.'
+    state: { substancja: cukier, mieszanie: 0, dolej: 0 }
+parts:
+  - id: zlewka
+    name: Naczynie z cieczą
+    text: 'Niebieskie tło to woda widziana gołym okiem.'
+  - id: woda
+    name: Cząsteczki wody
+    text: 'Rozpuszczalnik polarny – każda cząsteczka może tworzyć wiązania wodorowe.'
+  - id: substancja
+    name: Cząsteczki cukru
+    text: 'Mają wiele grup $-\text{OH}$ (glukoza 5, sacharoza 8), więc łatwo „wymieniają” wiązania cukier–cukier na wiązania cukier–woda.'
+  - id: licznik
+    name: Liczniki drobin
+    text: 'Liczba cząsteczek cukru jest taka sama przed rozpuszczeniem i po nim.'
+```
 
 - **W wodzie:** cząsteczka glukozy ma aż pięć polarnych „rąk” ($-\text{OH}$). Gdy wchodzi między cząsteczki wody, wprawdzie rozrywa wiązania woda–woda, ale **natychmiast tworzy w ich miejsce równie silne wiązania wodorowe glukoza–woda**. Bilans się opłaca, więc kryształ rozpada się na pojedyncze cząsteczki i znika w roztworze!
 - **W benzynie ekstrakcyjnej (mieszaninie lekkich ciekłych alkanów):** cząsteczki rozpuszczalnika są niepolarne i trzymają się siebie tylko bardzo słabymi siłami. Kiedy wrzucisz do nich kryształ glukozy lub kwasu cytrynowego, słabe cząsteczki alkanów **nie mają dość siły**, aby oderwać od siebie cząsteczki glukozy, które w krysztale są mocno posklejane wiązaniami wodorowymi! Natomiast niepolarny heksan czy ksylen nie ma żadnych wiązań wodorowych, więc jego cząsteczki bez trudu wsuwają się między podobne do siebie cząsteczki benzyny.

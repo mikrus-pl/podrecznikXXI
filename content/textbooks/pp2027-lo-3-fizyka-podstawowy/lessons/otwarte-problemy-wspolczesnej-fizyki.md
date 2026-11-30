@@ -51,6 +51,37 @@ steps:
 result: 'Im dalej od środka (większe $r$ przy stałej masie $M$ wewnątrz orbity), tym **wolniej** krąży planeta. Merkury pędzi prawie $48\text{ km/s}$, Ziemia około $30\text{ km/s}$, a odległy Neptun zaledwie $5{,}4\text{ km/s}$.'
 ```
 
+Przypomnij sobie w obrazie, jak wygląda galaktyka spiralna i gdzie skupia się jej światło.
+
+```scene
+model: fizyka/galaktyki-z-czastek
+title: 'Galaktyka spiralna: gdzie jest światło, a gdzie masa?'
+caption: 'Rysunek z cząstek ma proporcje Drogi Mlecznej; możesz go złapać i obrócić. Jedna kropka to nie jedna gwiazda – w galaktyce są ich setki miliardów. Scena pokazuje tylko to, co świeci.'
+height: 440
+controls:
+  - id: ksztalt
+    label: Kształt galaktyki
+    type: choice
+    value: spiralna
+    options:
+      - { value: spiralna, label: spiralna }
+      - { value: eliptyczna, label: eliptyczna }
+      - { value: nieregularna, label: nieregularna }
+steps:
+  - title: Światło skupia się w środku
+    text: 'Najjaśniejsze jest centralne zgrubienie, a ku brzegom dysk rzednie. Jeśli masa leży tam, gdzie światło, to galaktyka przypomina Układ Słoneczny: prawie wszystko, co przyciąga, siedzi blisko środka.'
+    state: { ksztalt: spiralna }
+  - title: Słońce na orbicie
+    text: 'Żółtozielony znacznik to Słońce: ok. $26\,000$ lat świetlnych od centrum. Okrąża je z prędkością ok. $220\text{ km/s}$, a jedno okrążenie trwa ponad $200$ milionów lat. Z tej prędkości i promienia orbity da się obliczyć masę zawartą wewnątrz orbity: $M = \frac{v^2 r}{G}$.'
+    state: { ksztalt: spiralna }
+  - title: Czego się spodziewano na brzegu?
+    text: 'Gwiazdy i obłoki wodoru przy brzegu dysku mają wewnątrz swojej orbity niewiele więcej świecącej materii niż Słońce, a są dużo dalej od środka. Ze wzoru $v = \sqrt{\frac{G M}{r}}$ wynika, że powinny krążyć **wyraźnie wolniej** – jak Neptun w porównaniu z Merkurym.'
+    state: { ksztalt: spiralna }
+  - title: Czego na rysunku nie ma
+    text: 'Obróć galaktykę i spójrz na dysk z boku: jest bardzo cienki. Pomiary prędkości pokazały jednak, że grawitacja nie słabnie tak, jak rzednie światło. Brakującej masy na tym rysunku nie zobaczysz, bo nie świeci – według pomiarów otacza dysk jako rozległe, mniej więcej kuliste halo.'
+    state: { ksztalt: spiralna }
+```
+
 Astronomowie spodziewali się dokładnie tego samego w galaktykach spiralnych, ponieważ większość jasnych gwiazd i świecącego gazu skupia się w centralnej części galaktyki. Jednak w latach 70. XX wieku amerykańska astronomka **Vera Rubin** (wspólnie z Kentem Fordem) zmierzyła prędkości gwiazd i obłoków wodoru w dziesiątkach galaktyk spiralnych – i zobaczyła coś, co nie miało prawa się wydarzyć.
 
 ```text
@@ -79,6 +110,62 @@ text: 'Jak rozstrzygnąć, czy szybkie wirowanie galaktyk wywołuje niewidzialna
 ## Zagadka 2: Ciemna energia – kto wciska kosmiczny pedał gazu?
 
 Od 1929 roku (odkrycie Edwina Hubble’a) wiemy, że Wszechświat się rozszerza – odległe galaktyki oddalają się od siebie wraz z rozciągającą się przestrzenią. Na chłopski rozum: jeśli podrzucisz piłkę do góry, grawitacja Ziemi ją hamuje. Przez dekady kosmolodzy byli pewni, że grawitacja wszystkich galaktyk musi w ten sam sposób **spowalniać** rozszerzanie się Wszechświata.
+
+```scene
+model: fizyka/rozszerzanie-wszechswiata
+title: 'Rozszerzanie przestrzeni: co właściwie mierzyli astronomowie?'
+caption: 'Kratka to rozciągliwa guma balonu – sama przestrzeń, owale to naklejki-galaktyki. Odległości mierzymy po gumie, w centymetrach. Suwak ustawia, ile razy urosły odległości; model nie pokazuje, jak szybko to się działo – a właśnie o to tempo toczy się spór.'
+height: 440
+controls:
+  - { id: skala, label: 'Ile razy urosły odległości', type: slider, min: 0.5, max: 2, step: 0.05, value: 1, unit: '×' }
+  - id: obserwator
+    label: Obserwator w galaktyce
+    type: choice
+    value: A
+    options: [{ value: A, label: A }, { value: B, label: B }, { value: C, label: C }]
+steps:
+  - title: Odkrycie Hubble’a w modelu
+    text: 'Trzy galaktyki w jednej linii: **B** leży 3 cm od **A**, a **C** – 6 cm od **A**. Patrzymy z galaktyki A. Galaktyki nie biegną przez przestrzeń – rośnie guma między nimi.'
+    state: { skala: 1, obserwator: A }
+  - title: Dalsze uciekają szybciej
+    text: 'Guma rozciągnęła się dwukrotnie. Odległość A–B urosła o 3 cm, a A–C o 6 cm – w tym samym czasie. Dwa razy dalsza galaktyka oddala się **dwa razy szybciej**. Naklejki nie urosły: galaktyki trzyma w całości ich własna grawitacja.'
+    focus: przesuniecia
+    state: { skala: 2, obserwator: A }
+  - title: Nie ma środka
+    text: 'Z galaktyki C obraz jest taki sam: wszystkie pozostałe uciekają, dalsze szybciej. Rozszerzanie nie ma środka ani brzegu. Cokolwiek je napędza, musi więc wypełniać **całą przestrzeń równomiernie**.'
+    state: { skala: 2, obserwator: C }
+  - title: Światło z przeszłości
+    text: 'Cofamy film: odległości były o połowę mniejsze. Światło supernowej wysłane w takiej epoce biegnie do nas miliardy lat, a przestrzeń po drodze rośnie. Z rozciągnięcia fali światła odczytujemy, ile razy urosły odległości od chwili wybuchu, a z jasności świecy standardowej – jak daleko jest supernowa.'
+    state: { skala: 0.5, obserwator: A }
+  - title: 'Pytanie: hamuje czy przyspiesza?'
+    text: 'Te dwie liczby – „ile razy urosło” i „jak daleko” – zdradzają historię tempa rozszerzania. Grawitacja wszystkich galaktyk ciągnie je ku sobie, więc tempo powinno maleć. Zanim przeczytasz dalej, zastanów się: jeśli rozszerzanie jednak **przyspiesza**, to supernowe będą bliżej czy dalej, niż przewidywał model z hamowaniem?'
+    state: { skala: 1, obserwator: A }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak i zmieniaj obserwatora. Sprawdź, że przy każdym ustawieniu przyrost odległości jest proporcjonalny do odległości początkowej – z każdej galaktyki tak samo.'
+    state: { skala: 1.5, obserwator: B }
+parts:
+  - id: siatka
+    name: Guma balonu – przestrzeń
+    text: 'Rozciąga się sama przestrzeń. Ciemna energia – jeśli to ona przyspiesza rozszerzanie – jest własnością tej „gumy”, a nie galaktyk.'
+  - id: galaktyka-a
+    name: Galaktyka A
+    text: 'Stąd obserwujemy na początku. Możesz przenieść obserwatora do B albo C.'
+  - id: galaktyka-b
+    name: Galaktyka B
+    text: 'Na starcie 3 cm od A i 3 cm od C.'
+  - id: galaktyka-c
+    name: Galaktyka C
+    text: 'Na starcie 6 cm od A – dwa razy dalej niż B, więc oddala się od A dwa razy szybciej.'
+  - id: inne-galaktyki
+    name: Inne galaktyki
+    text: 'Sztywne naklejki: nie rosną, bo galaktykę spaja grawitacja jej gwiazd, gazu i ciemnej materii. Rosną tylko odstępy między galaktykami.'
+  - id: odleglosci
+    name: Odległości od obserwatora
+    text: 'Odległość na starcie, odległość teraz i przyrost. Przyrost jest proporcjonalny do odległości – to prawo Hubble’a.'
+  - id: przesuniecia
+    name: Przesunięcia galaktyk
+    text: 'Kółko to położenie na starcie, strzałka – przesunięcie. Strzałki rozchodzą się od obserwatora i są tym dłuższe, im dalej leży galaktyka.'
+```
 
 W 1998 roku dwa niezależne zespoły astronomów (uhonorowane Nagrodą Nobla z fizyki w 2011 roku) postanowiły dokładnie zmierzyć tempo tego hamowania. Użyli odległych wybuchów **supernowych typu Ia** (ang. *Type Ia supernovae*) jako „świec standardowych” (*standard candles*). Dlaczego mają one niemal zawsze taką samą moc promieniowania? Taki wybuch zachodzi wtedy, gdy biały karzeł ściąga materię z pobliskiej gwiazdy towarzyszącej aż do osiągnięcia dokładnie tej samej granicznej masy (ok. $1{,}4\,M_\odot$), po czym wybucha w reakcji termojądrowej – dlatego na podstawie jego pozornej jasności na niebie da się precyzyjnie wyznaczyć odległość.
 

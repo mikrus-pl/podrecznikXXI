@@ -96,6 +96,67 @@ Wyobraź sobie, że stajesz na wadze łazienkowej w szybkiej windzie w wysokim w
     FN = m(g + a) > mg          FN = m(g - a) < mg          FN = m(g - g) = 0
 ```
 
+Wsiądź do windy z wagą i sprawdź to na liczbach:
+
+```scene
+model: fizyka/prawa-keplera-orbita
+title: 'Waga w windzie: ciężar stały, nacisk się zmienia'
+caption: 'Osoba ma masę 60 kg. Szara strzałka to siła ciężkości (zawsze taka sama), różowa – siła, z jaką waga podpiera stopy; to ją pokazuje wyświetlacz. Długości strzałek są proporcjonalne do wartości sił. Kreski przy szybie znaczą piętra co 3 m.'
+height: 460
+markers: false
+params: { tryb: winda, m: 60 }
+controls:
+  - { id: a, label: 'Przyspieszenie windy (plus – w górę)', type: slider, min: -8, max: 6, step: 1, value: 0, unit: 'm/s²' }
+  - id: v0
+    label: Winda na początku
+    type: choice
+    value: 0
+    options: [{ value: 0, label: stoi }, { value: 3, label: jedzie w górę }, { value: -3, label: jedzie w dół }]
+  - { id: spadek, label: Swobodny spadek kabiny, type: toggle, value: false }
+steps:
+  - title: Winda stoi
+    text: 'Dwie siły się równoważą: ciężar $F_g = 60 \cdot 9{,}81 = 588{,}6\ \text{N}$ w dół i nacisk wagi $F_N$ w górę – też $588{,}6\ \text{N}$. Waga pokazuje 60 kg.'
+    state: { a: 0, v0: 0, spadek: false }
+  - title: Rusza w górę – przeciążenie
+    text: 'Przyspieszenie $2\ \text{m/s}^2$ w górę. Żeby rozpędzić ciało w górę, waga musi pchać **mocniej**, niż ciągnie grawitacja: $F_N = 60 \cdot (9{,}81 + 2) = 708{,}6\ \text{N}$. Wyświetlacz pokazuje 72,2 kg, choć ciężar (szara strzałka) się nie zmienił.'
+    focus: sila-nacisku
+    state: { a: 2, v0: 0, spadek: false }
+  - title: Jedzie w górę ze stałą prędkością
+    text: 'Winda mija piętra, ale $a = 0$. Siły znów się równoważą i waga wraca do 60 kg. Sam ruch niczego nie zmienia – liczy się przyspieszenie.'
+    state: { a: 0, v0: 3, spadek: false }
+  - title: Hamuje przed górnym piętrem – niedociążenie
+    text: 'Winda wciąż jedzie w górę, ale zwalnia: przyspieszenie celuje **w dół** ($2\ \text{m/s}^2$). Waga podpiera słabiej: $F_N = 60 \cdot (9{,}81 - 2) = 468{,}6\ \text{N}$, czyli 47,8 kg.'
+    state: { a: -2, v0: 3, spadek: false }
+  - title: Jedzie w dół i hamuje – znów przeciążenie
+    text: 'Podchwytliwe: ruch w dół, ale hamowanie, więc przyspieszenie celuje w górę. Liczby są takie same jak przy ruszaniu w górę: $708{,}6\ \text{N}$ i 72,2 kg. O wskazaniu wagi decyduje **zwrot przyspieszenia**, nie zwrot ruchu.'
+    state: { a: 2, v0: -3, spadek: false }
+  - title: Swobodny spadek – nieważkość
+    text: 'Kabina spada z $a = g$. Osoba i waga spadają w tym samym tempie, więc waga niczego nie podpiera: $F_N = 60 \cdot (9{,}81 - 9{,}81) = 0$. Szara strzałka ciężaru jest tak samo długa jak na początku – grawitacja nie zniknęła. Tak samo, tylko bez przerwy, spada stacja ISS razem z załogą.'
+    state: { a: 0, v0: 0, spadek: true }
+  - title: Twoja kolej
+    text: 'Znajdź suwakiem przyspieszenie, przy którym waga pokaże mniej więcej połowę zwykłego wskazania. W którą stronę musi być zwrócone i ile mniej więcej wynosi?'
+    state: { a: 0, v0: 0, spadek: false }
+parts:
+  - id: kabina
+    name: Kabina windy
+    text: 'Jej przyspieszenie (nie prędkość) decyduje o tym, co pokaże waga.'
+  - id: osoba
+    name: Osoba
+    text: 'Masa 60 kg. Odczuwa nie grawitację, lecz to, jak mocno podpiera ją podłoże.'
+  - id: waga
+    name: Waga łazienkowa
+    text: 'Mierzy siłę nacisku $F_N$ i przelicza ją na kilogramy, dzieląc przez $9{,}81\ \text{m/s}^2$.'
+  - id: sila-ciezkosci
+    name: Siła ciężkości
+    text: '$F_g = m \cdot g$ – taka sama w każdej fazie jazdy, także w swobodnym spadku.'
+  - id: sila-nacisku
+    name: Siła nacisku (reakcji wagi)
+    text: '$F_N = m(g + a)$ dla przyspieszenia w górę, $F_N = m(g - a)$ dla przyspieszenia w dół. To „ciężar pozorny”.'
+  - id: przyspieszenie
+    name: Przyspieszenie windy
+    text: 'W górę – przeciążenie, w dół – niedociążenie, równe $g$ w dół – nieważkość.'
+```
+
 Prześledźmy każdy etap jazdy windą krok po kroku – zwróć szczególną uwagę na to, że decyduje **kierunek przyspieszenia**, a NIE kierunek ruchu!
 
 ```steps

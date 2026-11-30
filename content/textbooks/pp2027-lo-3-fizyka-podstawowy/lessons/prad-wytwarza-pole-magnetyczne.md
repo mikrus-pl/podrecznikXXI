@@ -50,6 +50,66 @@ Sprawdźmy polsko-angielski słowniczek symboli i pojęć tej lekcji:
 
 ## Pole wokół prostoliniowego przewodnika i reguła prawej dłoni nr 1
 
+Powtórz najpierw doświadczenie Oersteda w scenie. Jego przewód leżał poziomo nad kompasem; tutaj stoi pionowo, żeby było widać pole dookoła całego drutu.
+
+```scene
+model: fizyka/prad-i-kompasy
+title: 'Doświadczenie Oersteda: pole wokół prostego przewodu'
+caption: 'Pionowy miedziany przewód przechodzi przez szklaną płytkę z kompasami. Włącz prąd, zmieniaj natężenie i kierunek. Strzałka przy przewodzie pokazuje umowny kierunek prądu; „północ” jest w głębi sceny. Model 3D – możesz go obrócić i spojrzeć z góry.'
+height: 500
+controls:
+  - { id: prad, label: Prąd płynie, type: toggle, value: false }
+  - { id: natezenie, label: Natężenie prądu I, type: slider, min: 0, max: 10, step: 0.5, value: 6, unit: A }
+  - id: kierunek
+    label: Umowny kierunek prądu
+    type: choice
+    value: gora
+    options:
+      - { value: gora, label: w górę }
+      - { value: dol, label: w dół }
+  - { id: linie, label: Linie pola, type: toggle, value: false }
+steps:
+  - title: Obwód otwarty
+    text: 'Prąd nie płynie. Miedź nie jest ferromagnetykiem, więc sam drut nic nie robi z igłami: wszystkie fioletowe końce (bieguny N igieł) wskazują północ, bo ustawia je pole magnetyczne Ziemi.'
+    state: { prad: false, natezenie: 8, kierunek: gora, linie: false }
+  - title: Zamykamy obwód
+    text: 'W przewodzie płynie prąd $I = 8\text{ A}$, umownie w górę. Igły natychmiast się obracają, choć nic ich nie dotknęło, a drut dalej jest zwykłą miedzią. Źródłem nowego pola magnetycznego są **ładunki w ruchu**.'
+    state: { prad: true, natezenie: 8, kierunek: gora, linie: false }
+  - title: Współśrodkowe okręgi
+    text: 'Fioletowe linie to linie pola $\vec{B}$ przewodu: okręgi w płaszczyźnie prostopadłej do drutu, ze środkiem na jego osi. Nie ma tu bieguna N ani S – linie po prostu zamykają się wokół prądu. Igły ustawiają się stycznie do okręgów.'
+    state: { prad: true, natezenie: 8, kierunek: gora, linie: true }
+  - title: Reguła prawej dłoni nr 1
+    text: 'Obejmij w wyobraźni przewód **prawą** dłonią, kciuk w górę – zgodnie z umownym kierunkiem prądu. Zgięte palce pokazują zwrot linii pola. Obróć model i spójrz na płytkę z góry: czy fioletowe końce igieł okrążają przewód tak, jak Twoje palce?'
+    state: { prad: true, natezenie: 8, kierunek: gora, linie: true }
+  - title: 'Mniejszy prąd, większa odległość'
+    text: 'Zmniejszamy natężenie do $2\text{ A}$ – cztery razy, więc i pole przewodu jest cztery razy słabsze ($B \propto \frac{I}{r}$). Staje się porównywalne z polem Ziemi i igły tylko częściowo odchylają się od północy. Najmniej odchylają się kompasy z zewnętrznego pierścienia: dalej od osi przewodu $B$ jest mniejsze.'
+    state: { prad: true, natezenie: 2, kierunek: gora, linie: true }
+  - title: Zamiana biegunów baterii
+    text: 'Prąd płynie teraz w dół. Wszystkie igły obróciły się na drugą stronę – tak jak u Oersteda po zamianie biegunów baterii. Sprawdź regułą prawej dłoni: skieruj kciuk w dół i porównaj zwrot palców z igłami.'
+    state: { prad: true, natezenie: 8, kierunek: dol, linie: true }
+  - title: Co naprawdę płynie w drucie?
+    text: 'Niebieskie kulki to elektrony. Suną **przeciwnie** do strzałki prądu, bo umowny kierunek prądu ustalono od $+$ do $-$, zanim odkryto elektrony. Reguła prawej dłoni dotyczy zawsze kierunku umownego – kciuk ustawiaj według strzałki, nie według elektronów.'
+    focus: elektrony
+    distance: 4.8
+    state: { prad: true, natezenie: 8, kierunek: dol, linie: false }
+parts:
+  - id: przewod
+    name: Przewód z prądem
+    text: 'Prosty miedziany drut. Gdy płynie w nim prąd, wytwarza wokół siebie pole magnetyczne; po wyłączeniu prądu pole przewodu znika.'
+  - id: elektrony
+    name: Elektrony
+    text: 'Ładunki ujemne poruszające się w metalu – przeciwnie do umownego kierunku prądu. Ich rozmiar i prędkość są w modelu umowne.'
+  - id: kompasy
+    name: Kompasy
+    text: 'Igły ustawiają się wzdłuż sumy dwóch pól: przewodu i Ziemi. Fioletowy koniec to biegun N igły – wskazuje zwrot pola.'
+  - id: linie
+    name: 'Linie pola B'
+    text: 'Współśrodkowe okręgi wokół przewodu, bez początku i końca. Bliżej przewodu pole jest silniejsze, dlatego linie są tam jaśniejsze.'
+  - id: plytka
+    name: Szklana płytka
+    text: 'Podtrzymuje kompasy w płaszczyźnie prostopadłej do przewodu. Szkło nie zmienia pola magnetycznego.'
+```
+
 Przepuść silny prąd przez prosty, pionowy drut przebijający poziomą tekturkę posypaną opiłkami żelaza. Zobaczysz idealnie **współśrodkowe okręgi** (ang. *concentric circles*) otaczające drut w płaszczyźnie do niego prostopadłej! Nie ma tu żadnego bieguna N ani S – linie pola magnetycznego, tak jak zawsze, są krzywymi zamkniętymi.
 
 Im bliżej przewodu, tym okręgi leżą gęściej (pole jest silniejsze). Wartość indukcji magnetycznej $B$ rośnie proporcjonalnie do natężenia prądu $I$ i maleje odwrotnie proporcjonalnie do odległości $r$ od osi przewodu:

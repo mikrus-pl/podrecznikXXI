@@ -46,6 +46,73 @@ text: '**Bioreaktor** (fermentor) to szczelny zbiornik przemysłowy wyposażony 
                          odbior produktu / pofermentu
 ```
 
+```scene
+model: biologia/farma-wertykalna-i-bioreaktor
+title: 'Bioreaktor: ten sam odpad, inne warunki'
+caption: 'Schemat, nie w skali; mikroorganizmy ogromnie powiększone. Tempo jest pokazane jakościowo – bez dni i procentów. Zmień warunki i naciśnij „Uruchom proces” (przycisk zatrzymuje też przebieg).'
+height: 470
+start: steps
+params: { tryb: bioreaktor, wsad: odpady, tlen: true, mieszanie: true, temperatura: optimum }
+steps:
+  - title: Hotel dla mikroorganizmów
+    text: 'W zbiorniku są bioodpady i mikroorganizmy. Silnik obraca **mieszadło**, od dołu wpływa **powietrze**, a **płaszcz** grzeje albo chłodzi tak, żeby trzymać temperaturę optymalną. Naciśnij „Uruchom proces”.'
+    state: { wsad: odpady, tlen: true, mieszanie: true, temperatura: optimum }
+  - title: 'Z tlenem: rozkład tlenowy'
+    text: 'Bakterie i grzyby tlenowe rozkładają odpady do **CO₂ i wody**, zostaje kompost. Oddychanie tlenowe uwalnia dużo energii, więc robi się gorąco – w pryzmie kompostu nawet 55–65 °C. Tu nadmiar ciepła odbiera płaszcz.'
+    focus: gaz
+    state: { wsad: odpady, tlen: true, mieszanie: true, temperatura: optimum }
+  - title: 'Bez tlenu: biogazownia'
+    text: 'Zamykamy dopływ powietrza. Teraz pracują bakterie i **archeony metanogenne**. Z tych samych odpadów powstaje **biogaz**: 55–70% metanu i 30–45% CO₂. Metan spala się w generatorze, a poferment wraca na pola jako nawóz.'
+    state: { wsad: odpady, tlen: false, mieszanie: true, temperatura: optimum }
+  - title: Za zimno
+    text: 'Płaszcz przestaje grzać. Cząsteczki poruszają się wolniej i rzadziej zderzają się z enzymami – tempo rozkładu wyraźnie spada.'
+    focus: tempo
+    state: { wsad: odpady, tlen: false, mieszanie: true, temperatura: zimno }
+  - title: Za gorąco
+    text: 'Teraz w drugą stronę. Drgania cieplne zrywają słabe wiązania utrzymujące kształt białek: enzymy ulegają **denaturacji**, mikroorganizmy giną i proces staje.'
+    state: { wsad: odpady, tlen: false, mieszanie: true, temperatura: goraco }
+  - title: Bez mieszania
+    text: 'Temperatura znów optymalna, ale mieszadło stoi. Pokarm i ciepło nie docierają równo do wszystkich komórek – praca zwalnia. Dlatego bioreaktor ma silnik.'
+    focus: mieszadlo
+    state: { wsad: odpady, tlen: false, mieszanie: false, temperatura: optimum }
+  - title: Twoja kolej
+    text: 'Ustaw warunki tak, żeby z odpadów jak najszybciej powstawał **biogaz**. Które przełączniki trzeba ustawić inaczej niż w kompostowni?'
+    state: { wsad: odpady, tlen: true, mieszanie: true, temperatura: optimum }
+parts:
+  - id: zbiornik
+    name: Zbiornik (fermentor)
+    text: 'Szczelny, stalowy zbiornik. Czujniki mierzą w nim temperaturę i pH, a sterownik ustawia warunki na optimum.'
+  - id: plaszcz
+    name: Płaszcz grzewczo-chłodzący
+    text: 'Woda krążąca w podwójnej ściance grzeje albo chłodzi wnętrze – temperatura zostaje stała.'
+  - id: mieszadlo
+    name: Mieszadło
+    text: 'Rozprowadza po zbiorniku pokarm, tlen i ciepło, żeby wszystkie komórki miały te same warunki.'
+  - id: napowietrzanie
+    name: Napowietrzanie
+    text: 'Pęcherzyki powietrza dają tlen do procesów tlenowych. W biogazowni dopływ powietrza jest celowo zamknięty.'
+  - id: mikroorganizmy
+    name: Mikroorganizmy
+    text: 'Z tlenem – bakterie i grzyby tlenowe; bez tlenu – konsorcja bakterii i archeonów metanogennych.'
+  - id: wsad
+    name: Odpady
+    text: 'Bioodpady kuchenne i ogrodowe, gnojowica, osady ściekowe. Z czasem zostaje z nich ciemna masa: kompost albo poferment.'
+  - id: gaz
+    name: Gaz
+    text: 'Z tlenem uchodzi CO₂. Bez tlenu – biogaz: ok. 55–70% palnego metanu (CH₄) i 30–45% CO₂.'
+  - id: tempo
+    name: Tempo rozkładu
+    text: 'Zależy od temperatury, mieszania i dostępu do tego, czego potrzebują mikroorganizmy. Scena pokazuje je tylko słowami.'
+controls:
+  - { id: tlen, label: Napowietrzanie, type: toggle, value: true }
+  - { id: mieszanie, label: Mieszanie, type: toggle, value: true }
+  - id: temperatura
+    label: Temperatura
+    type: choice
+    value: optimum
+    options: [{ value: zimno, label: za zimno }, { value: optimum, label: optimum }, { value: goraco, label: za gorąco }]
+```
+
 W zależności od tego, czy do bioreaktora wpuszczamy powietrze, czy szczelnie je odcinamy, uzyskujemy zupełnie inne, bezcenne efekty:
 
 1. **Produkcja leków i enzymów (procesy ściśle sterylne):** w stalowych bioreaktorach farmaceutycznych hoduje się genetycznie zmodyfikowane bakterie *Escherichia coli* lub drożdże, które wytwarzają **ludzką insulinę**, szczepionki, hormony wzrostu oraz enzymy do ekologicznych proszków do prania (działających już w chłodnej wodzie $30^\circ\text{C}$).
@@ -65,6 +132,52 @@ text: '**Bioremediacja** (z łac. *remediatio* – leczenie, uzdrawianie) to cel
 ### 1. Bakterie „zjadające” wycieki ropy naftowej
 
 Ropa naftowa jest mieszaniną związków organicznych – głównie węglowodorów – które powstały dawno temu ze szczątków morskich organizmów. Dlatego w oceanach naturalnie żyją wyspecjalizowane bakterie, takie jak ***Alcanivorax borkumensis*** czy gatunki z rodzaju ***Pseudomonas***. Ich enzymy potrafią rozcinać długie, trudne do rozkładu łańcuchy węglowodorowe i utleniać je w swoim metabolizmie aż do nieszkodliwego **$\text{CO}_2$ i wody**!
+
+```scene
+model: biologia/farma-wertykalna-i-bioreaktor
+title: 'Bioremediacja: ropa, bakterie i biostymulacja'
+caption: 'Schemat skażonej wody w zbiorniku; krople ropy i bakterie ogromnie powiększone, tempo – tylko słowami. Włącz albo wyłącz dodatek azotu i fosforu oraz napowietrzanie, a potem uruchom proces.'
+height: 470
+start: steps
+params: { tryb: bioreaktor, wsad: ropa, tlen: true, mieszanie: true, temperatura: optimum, biogeny: false }
+steps:
+  - title: Ropa w wodzie
+    text: 'Brązowe krople to ropa, miętowe pałeczki – bakterie *Alcanivorax*. Węgla mają pod dostatkiem, ale w ropie prawie nie ma azotu i fosforu. Uruchom proces: rozkład idzie **wolno**.'
+    state: { wsad: ropa, tlen: true, biogeny: false, mieszanie: true, temperatura: optimum }
+  - title: 'Biostymulacja: dodajemy N i P'
+    text: 'Sole azotu i fosforu dają bakteriom budulec DNA, białek i ATP. Bakterie dzielą się szybciej, a enzymy utleniają węglowodory aż do **CO₂ i wody**.'
+    focus: biogeny
+    state: { wsad: ropa, tlen: true, biogeny: true, mieszanie: true, temperatura: optimum }
+  - title: A bez tlenu?
+    text: '*Alcanivorax* utlenia węglowodory tlenem. Zamknij dopływ powietrza – rozkład staje. Dlatego biostymulacja to sole azotu i fosforu **oraz** napowietrzanie.'
+    focus: napowietrzanie
+    state: { wsad: ropa, tlen: false, biogeny: true, mieszanie: true, temperatura: optimum }
+  - title: Twoja kolej
+    text: 'Ustaw najszybszy rozkład ropy. Potem pomyśl: czy te same bakterie poradziłyby sobie z ołowiem z gleby po hucie? Sprawdź w akapicie o fitoremediacji.'
+    state: { wsad: ropa, tlen: false, biogeny: false, mieszanie: true, temperatura: optimum }
+parts:
+  - id: wsad
+    name: Ropa naftowa
+    text: 'Mieszanina węglowodorów – związków organicznych zbudowanych prawie wyłącznie z węgla i wodoru.'
+  - id: mikroorganizmy
+    name: Bakterie Alcanivorax
+    text: 'Morskie bakterie, których enzymy rozcinają długie łańcuchy węglowodorów i utleniają je do CO₂ i wody.'
+  - id: biogeny
+    name: Azot i fosfor
+    text: 'Bez nich bakterie nie zbudują DNA, białek ani ATP – dlatego dodaje się je przy biostymulacji.'
+  - id: napowietrzanie
+    name: Napowietrzanie
+    text: 'Dostarcza tlen potrzebny do utleniania węglowodorów.'
+  - id: gaz
+    name: Gaz
+    text: 'Rozkład ropy do końca daje CO₂ i wodę – nieszkodliwe produkty.'
+  - id: tempo
+    name: Tempo rozkładu
+    text: 'Najszybsze, gdy bakterie mają tlen, azot i fosfor oraz temperaturę bliską optimum.'
+controls:
+  - { id: biogeny, label: Dodaj azot i fosfor, type: toggle, value: false }
+  - { id: tlen, label: Napowietrzanie, type: toggle, value: true }
+```
 
 Po wielkich katastrofach tankowców i platform wiertniczych (jak słynny wyciek *Deepwater Horizon* w Zatoce Meksykańskiej) naukowcy przyspieszają naturalne sprzątanie na dwa sposoby:
 - **biostymulacja** – dodanie do skażonej wody lub gleby brakujących soli azotu i fosforu (oraz napowietrzanie), żeby miejscowe bakterie mogły dzielić się znacznie szybciej (sama ropa zawiera niemal wyłącznie węgiel i wodór, więc do budowy własnego DNA, białek i ATP bakterie potrzebują właśnie azotu i fosforu!),

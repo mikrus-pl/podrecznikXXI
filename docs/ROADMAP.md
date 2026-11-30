@@ -1,10 +1,10 @@
 # Plan prac — kolejna faza: zespoły przedmiotowe
 
-Stan na 2026-11-29: portal, API, format treści i baza wiedzy są gotowe. Baza wiedzy zawiera 188 zestawów wymagań
-(15 058 wymagań) dla SP i LO w wersjach pp2024–pp2027. Jest **15 podręczników** i **609 lekcji**, z czego **564**
-mają scenę interaktywną (widżet `scene`); w `apps/web/src/scenes/` jest 304 scen (matematyka 125, fizyka 69,
-biologia 76, chemia 34). Wszystkie podręczniki mają komplet lekcji z rozkładu tematów; bez sceny zostały celowo tylko
-sprawdziany i próbny egzamin ósmoklasisty. Wszystkie lekcje mają status `szkic`. Na żywo ten sam stan pokazuje strona
+Stan na 2026-11-30: portal, API, format treści i baza wiedzy są gotowe. Baza wiedzy zawiera 188 zestawów wymagań
+(15 058 wymagań) dla SP i LO w wersjach pp2024–pp2027. Są **24 podręczniki** i **744 lekcje**, z czego **698**
+ma scenę interaktywną (widżet `scene`); w `apps/web/src/scenes/` jest 331 scen (matematyka 134, fizyka 77,
+biologia 81, chemia 39). Wszystkie podręczniki mają komplet lekcji z rozkładu tematów; bez sceny zostały celowo tylko
+sprawdziany, próbny egzamin ósmoklasisty i próbny arkusz maturalny. Wszystkie lekcje mają status `szkic`. Na żywo ten sam stan pokazuje strona
 `/mapa` w portalu.
 
 **Runda jakości (2026-11-29) zakończona.** Automatyczny przegląd wszystkich 609 lekcji w przeglądarce (375 i 1280 px:
@@ -13,6 +13,12 @@ raportu `docs/REVIEW-KLAROWNOSC-TEKSTOW.md` (żargon podstawy, kody wymagań, in
 w chemii), słownik ma 100 haseł (dodano chemię i genetykę), liczby dziesiętne we wzorach mają przecinek bez odstępu
 (`0{,}25`), wzory wyróżnione stoją w osobnych liniach (`content:validate` pilnuje zapisu), a sceny wołają hooki bez
 warunku. Najbliższy krok: recenzja lekcji z nauczycielem; drobne rzeczy odłożone z rundy – sekcja niżej.
+
+**Liceum kl. 2–4, zakres podstawowy (2026-11-30).** Neon (Gemini) dopisał 9 podręczników (135 lekcji, PP 2027).
+Dziewięć zespołów scen (po jednym na podręcznik) dodało 28 nowych scen, rozszerzyło 6 istniejących o opcjonalne
+parametry i osadziło sceny w 134 lekcjach (244 osadzenia); przy okazji zrecenzowało lekcje – ok. 50 poprawek
+merytorycznych opisanych w `CHANGELOG.md` podręczników (wersja 1.1.0). Przegląd w przeglądarce (1280 px przed
+scenami, 375 px po) bez uwag. Sporne uwagi recenzentów, których nie zmieniano, są w sekcji „Odłożone” niżej.
 
 | podręcznik | wersja | lekcje (z tematów) | ze sceną | co dalej |
 |---|---|---|---|---|
@@ -31,6 +37,15 @@ warunku. Najbliższy krok: recenzja lekcji z nauczycielem; drobne rzeczy odłoż
 | `pp2027-lo-1-fizyka-podstawowy` | 0.5.1 | 18 / 18 | 18 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
 | `pp2027-lo-1-biologia-podstawowy` | 0.6.1 | 15 / 15 | 15 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
 | `pp2027-lo-1-chemia-podstawowy` | 0.2.1 | 28 / 28 | 25 | recenzja z nauczycielem (długie zdania wg raportu przeglądu); po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-2-matematyka-podstawowy` | 1.1.0 | 14 / 14 | 14 | recenzja z nauczycielem; zapis przedziałów domkniętych – kl. 1 ma ⟨ ⟩, kl. 2 ma [ ] (do ujednolicenia); po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-3-matematyka-podstawowy` | 1.1.0 | 14 / 14 | 14 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-4-matematyka-podstawowy` | 1.1.0 | 13 / 13 | 12 | recenzja z nauczycielem; oznaczenie krawędzi bocznej (k / b) w powtórce geometrii; powtórka algebry deklaruje III.4 bez omówienia; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-2-fizyka-podstawowy` | 1.1.0 | 19 / 19 | 19 | recenzja z nauczycielem; scena składania sił pod kątem (VIII.1), pole pod v(t) w `ruch-wykresy`; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-3-fizyka-podstawowy` | 1.1.0 | 19 / 19 | 19 | recenzja z nauczycielem; obrazy klatki Faradaya, domen magnetycznych, zwojnicy, poziomów energetycznych i siatki dyfrakcyjnej; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-2-biologia-podstawowy` | 1.1.0 | 17 / 17 | 17 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-3-biologia-podstawowy` | 1.1.0 | 14 / 14 | 14 | recenzja z nauczycielem; scena aldosteronu (dziś obraz tylko dla ADH); po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-2-chemia-podstawowy` | 1.1.0 | 11 / 11 | 11 | recenzja z nauczycielem; związki pierścieniowe i nienasycone w scenie wzorów (cykloheksan, chlorek allilu); po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-3-chemia-podstawowy` | 1.1.0 | 14 / 14 | 14 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
 
 W przygotowaniu (na mapie jako szkic spisu tematów z podstawy): wszystkie pozostałe przedmioty i klasy, w tym
 edukacje wczesnoszkolne kl. I–III oraz język polski i przyroda kl. IV z priorytetu 1. Podręczniki LO pp2027 powstają
@@ -59,6 +74,23 @@ Rzeczy, które działają, ale można je dopracować przy recenzji z nauczyciele
 - Słownik: hasło „pierwiastek chemiczny” (dziś „pierwiastek” to hasło matematyczne), „cząsteczka”; mechanizm wykluczeń
   (np. „ciepła” jako przymiotnik łapane przez hasło „ciepło”, „zmienna badawcza” w tabelach wartościowości).
 - Testy ręczne na telefonie: przeciąganie i dotyk w scenach, odsłuch dźwięku (`dzwonek-pod-kloszem`, `wysokosc-i-glosnosc`).
+- Liceum kl. 2–4 (2026-11-30), sceny: zespoły obejrzały każdą nową scenę raz przy 1280 i raz przy 375 px; nie oglądano
+  trybu „Odkrywaj”, ograniczenia ruchu i części stanów (m.in. erytrocyt w osmozie, etapy miceli, silnik przy 375 px,
+  tryby x² = a i x³ = b, suma Gaussa, silos i kula w walcu) – do przeglądu przycisków i stanów. Najmniejsze napisy
+  scen SVG na telefonie mają ok. 12 px. W spoczynku 250–290 ms/s procesora: `ruch-wykresy` (hulajnoga),
+  `silomierz-planety` i `zakret-i-sila-dosrodkowa` (ciężarek na lince) w fizyce LO kl. 2. Widżet `match` z długim wzorem
+  (`symetrie-odleglosc-i-srodek-odcinka`, wzór na odległość) przewija się na telefonie w kafelku – lepiej skrócić zapis.
+- Zestaw scen (`kit`) – braki zgłoszone przez zespoły LO: `setValue` dla klucza spoza `controls` przykleja się i
+  nadpisuje `state` kolejnych kroków; kliknięcie uchwytu przeciągania wewnątrz elementu przełącza przewodnik w
+  „Odkrywaj”; wspólny kadr SVG dla telefonu (`useKadr` skopiowany w trzech scenach fizyki), barwa z długości fali bez
+  three.js (`wavelengthToCss` jest w `em.tsx`), przejście po zmianie stanu dla scen SVG (`useTween` lokalnie w
+  biologii), indeksy dolne w napisach SVG.
+- Liceum kl. 2–4, sporne uwagi z recenzji (bez zmian w tekście): `obserwacje-nieba…` – schematy tekstowe bez polskich
+  znaków; `druga-zasada-newtona` – F_n raz jako naciąg, raz jako reakcja podłoża; `optymalizacja-z-funkcja-kwadratowa` –
+  ramka „najlepszy wynik ZAWSZE na krańcu” (prawda tylko dla ekstremum tego samego rodzaju co wierzchołek);
+  `dzialania-na-przedzialach` – zdanie „Zatem $B \setminus A$…” przyklejone do listy; nagłówki „na chłopski rozum”
+  w fizyce kl. 3; `rozpoznawanie-grup-w-lekach…` – porada o aspirynie na pusty żołądek; `uprawy-wertykalne…` –
+  transpiracja jako „marnowanie” wody; `ai-w-biotechnologii…` – 96% → 64% w zadaniu, 10/10 → 6/10 w scenie.
 
 ## Co obowiązuje kiedy (macierz wdrażania)
 

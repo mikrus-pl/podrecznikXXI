@@ -15,10 +15,17 @@
  *   lewyNieskonczony – przedział biegnie w lewo do −∞ (razem z `nieskonczonosc` = cała oś ℝ),
  *   nierownoscNajpierw – duży napis to nierówność, a pod nią „czyli x ∈ …” (zamiana kierunku tłumaczenia),
  *   calkowite – kropki na liczbach całkowitych należących do przedziału i ich lista z liczbą (zamiast punktu x).
+ * Dodatkowe (dopisał zespół M2; domyślnie wyłączone):
+ *   nawiasy ("ostre" | "kwadratowe") – zapis krańca domkniętego ⟨ ⟩ (domyślnie) albo [ ],
+ *   tryb "dzialania" – metoda dwóch pięter: zbiór A nad osią (niebieski), B pod osią (fioletowy), niżej wynik
+ *   działania (akcent) z zapisem. Stan: lewyA, prawyA, lewyADomkniety, prawyADomkniety, lewyANieskonczony,
+ *   prawyANieskonczony (i to samo z B), dzialanie ("suma" | "czesc" | "roznica" (A \ B) | "roznica-ba" (B \ A) | "brak").
+ *   Elementy: pietro-a, pietro-b, wynik.
  */
-import { useRef, type PointerEvent } from "react";
+import { useRef, type PointerEvent, type RefObject } from "react";
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
 import { FONT, P, liczba, svgPoint, useElementSize, viewWidth } from "./plansza";
+import { ZbiorNaOsi, zapisZbioru, zbiorZWarunku, type Zbior } from "./wartosc-bezwzgledna-odleglosc-wspolne";
 
 const H = 400;
 const MIN = -8;
@@ -34,7 +41,25 @@ interface Wiersz {
 export default function Przedzialy() {
   const scene = useScene();
   const trybRaw = String(useSceneValue("tryb", "przedzial"));
-  const tryb = trybRaw === "modul" ? "modul" : trybRaw === "porownanie" ? "porownanie" : "przedzial";
+  const tryb = trybRaw === "modul" ? "modul" : trybRaw === "porownanie" ? "porownanie" : trybRaw === "dzialania" ? "dzialania" : "przedzial";
+  const kwadr = String(useSceneValue("nawiasy", "ostre")) === "kwadratowe";
+  const LD = kwadr ? "[" : "⟨";
+  const PD = kwadr ? "]" : "⟩";
+  const dz = {
+    lA: Number(useSceneValue("lewyA", -3)),
+    pA: Number(useSceneValue("prawyA", 4)),
+    lAD: !!useSceneValue("lewyADomkniety", false),
+    pAD: !!useSceneValue("prawyADomkniety", true),
+    lAI: !!useSceneValue("lewyANieskonczony", false),
+    pAI: !!useSceneValue("prawyANieskonczony", false),
+    lB: Number(useSceneValue("lewyB", 1)),
+    pB: Number(useSceneValue("prawyB", 7)),
+    lBD: !!useSceneValue("lewyBDomkniety", true),
+    pBD: !!useSceneValue("prawyBDomkniety", false),
+    lBI: !!useSceneValue("lewyBNieskonczony", false),
+    pBI: !!useSceneValue("prawyBNieskonczony", false),
+    dzialanie: String(useSceneValue("dzialanie", "brak")),
+  };
   const lewy = Number(useSceneValue("lewy", -2));
   const prawyRaw = Number(useSceneValue("prawy", 5));
   const prawy = Math.max(prawyRaw, lewy);
@@ -49,6 +74,7 @@ export default function Przedzialy() {
   const W = viewWidth(size, H, 460, 920);
   const narrow = W < 640;
   const dragging = useRef(false);
+  if (tryb === "dzialania") return <Dzialania svgRef={svgRef} W={W} narrow={narrow} kwadr={kwadr} {...dz} />;
 
   const L = 40;
   const R = W - 40;
@@ -70,7 +96,7 @@ export default function Przedzialy() {
   const nalezyW = (w: Wiersz, v: number) =>
     (linf || (w.lD ? v >= lewy : v > lewy)) && (inf || (w.pD ? v <= prawy : v < prawy));
   const zapisW = (w: Wiersz) =>
-    `${linf ? "(−∞" : `${w.lD ? "⟨" : "("}${liczba(lewy)}`}; ${inf ? "+∞" : liczba(prawy)}${inf ? ")" : w.pD ? "⟩" : ")"}`;
+    `${linf ? "(−∞" : `${w.lD ? LD : "("}${liczba(lewy)}`}; ${inf ? "+∞" : liczba(prawy)}${inf ? ")" : w.pD ? PD : ")"}`;
   const nierW = (w: Wiersz) => {
     if (linf && inf) return "x – dowolna liczba rzeczywista";
     if (linf) return `x ${w.pD ? "≤" : "<"} ${liczba(prawy)}`;
@@ -169,7 +195,7 @@ export default function Przedzialy() {
                 <g key={w.y}>
                   <circle cx={X(lewy)} cy={w.y} r={10} fill={w.lD ? P.accent : TLO} stroke={P.accent} strokeWidth={3.5} />
                   <text x={X(lewy)} y={w.y - 22} textAnchor="middle" fontSize={26} fontWeight={700} fill={P.accent} fontFamily={FONT}>
-                    {w.lD ? "⟨" : "("}
+                    {w.lD ? LD : "("}
                   </text>
                 </g>
               ),
@@ -185,7 +211,7 @@ export default function Przedzialy() {
                 <g key={w.y}>
                   <circle cx={X(prawy)} cy={w.y} r={10} fill={w.pD ? P.accent : TLO} stroke={P.accent} strokeWidth={3.5} />
                   <text x={X(prawy)} y={w.y - 22} textAnchor="middle" fontSize={26} fontWeight={700} fill={P.accent} fontFamily={FONT}>
-                    {w.pD ? "⟩" : ")"}
+                    {w.pD ? PD : ")"}
                   </text>
                 </g>
               ),
@@ -277,6 +303,136 @@ export default function Przedzialy() {
             {isIn ? "  – należy" : "  – nie należy"}
           </tspan>
         </text>
+      )}
+    </SvgStage>
+  );
+}
+
+/* ───────────── tryb „dzialania” (metoda dwóch pięter) – dopisał zespół M2 ───────────── */
+
+function Dzialania({
+  svgRef,
+  W,
+  narrow,
+  kwadr,
+  lA,
+  pA,
+  lAD,
+  pAD,
+  lAI,
+  pAI,
+  lB,
+  pB,
+  lBD,
+  pBD,
+  lBI,
+  pBI,
+  dzialanie,
+}: {
+  svgRef: RefObject<SVGSVGElement | null>;
+  W: number;
+  narrow: boolean;
+  kwadr: boolean;
+  lA: number;
+  pA: number;
+  lAD: boolean;
+  pAD: boolean;
+  lAI: boolean;
+  pAI: boolean;
+  lB: number;
+  pB: number;
+  lBD: boolean;
+  pBD: boolean;
+  lBI: boolean;
+  pBI: boolean;
+  dzialanie: string;
+}) {
+  const L = 40;
+  const R = W - 40;
+  const X = (v: number) => L + ((v - MIN) / (MAX - MIN)) * (R - L);
+  const every = (R - L) / (MAX - MIN) < 30 ? 2 : 1;
+  const nalA = (v: number) => (lAI || (lAD ? v >= lA - 1e-9 : v > lA + 1e-9)) && (pAI || (pAD ? v <= pA + 1e-9 : v < pA - 1e-9));
+  const nalB = (v: number) => (lBI || (lBD ? v >= lB - 1e-9 : v > lB + 1e-9)) && (pBI || (pBD ? v <= pB + 1e-9 : v < pB - 1e-9));
+  const kryt = [...(lAI ? [] : [lA]), ...(pAI ? [] : [pA]), ...(lBI ? [] : [lB]), ...(pBI ? [] : [pB])];
+  const ZA = zbiorZWarunku(nalA, kryt);
+  const ZB = zbiorZWarunku(nalB, kryt);
+  const op =
+    dzialanie === "suma"
+      ? { s: "A ∪ B", f: (v: number) => nalA(v) || nalB(v), opis: "suma: tam, gdzie jest choć jedno piętro" }
+      : dzialanie === "czesc"
+        ? { s: "A ∩ B", f: (v: number) => nalA(v) && nalB(v), opis: "część wspólna: tam, gdzie są oba piętra naraz" }
+        : dzialanie === "roznica"
+          ? { s: "A \\ B", f: (v: number) => nalA(v) && !nalB(v), opis: "różnica: piętro A bez wszystkiego, co leży w B" }
+          : dzialanie === "roznica-ba"
+            ? { s: "B \\ A", f: (v: number) => nalB(v) && !nalA(v), opis: "różnica: piętro B bez wszystkiego, co leży w A" }
+            : null;
+  const ZW: Zbior = op ? zbiorZWarunku(op.f, kryt) : [];
+  const naw = kwadr ? "kwadratowe" : "ostre";
+  const zA = zapisZbioru(ZA, naw);
+  const zB = zapisZbioru(ZB, naw);
+  const zW = zapisZbioru(ZW, naw);
+  const yA = 122;
+  const Y0 = 186;
+  const yB = 250;
+  const yW = 322;
+  const granice = [...new Set(kryt)].filter((v) => v >= MIN && v <= MAX);
+
+  return (
+    <SvgStage ref={svgRef} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`A = ${zA}, B = ${zB}${op ? `, ${op.s} = ${zW}` : ""}`}>
+      <text x={W / 2} y={40} textAnchor="middle" fontSize={narrow ? 24 : 26} fontWeight={700} fontFamily={FONT} pointerEvents="none">
+        <tspan fill={P.x}>{`A = ${zA}`}</tspan>
+        <tspan dx={22} fill={P.y}>{`B = ${zB}`}</tspan>
+      </text>
+      <text x={W / 2} y={74} textAnchor="middle" fontSize={narrow ? 18 : 18} fill={P.muted} fontFamily={FONT} pointerEvents="none">
+        {op ? op.opis : "górne piętro – A, dolne piętro – B"}
+      </text>
+
+      {/* pionowe linie przez krańce – czytamy „w pionie” */}
+      <g pointerEvents="none">
+        {granice.map((v) => (
+          <line key={v} x1={X(v)} x2={X(v)} y1={yA - 18} y2={op ? yW + 16 : yB + 16} stroke={P.faint} strokeDasharray="3 5" />
+        ))}
+      </g>
+
+      {/* oś */}
+      <g pointerEvents="none">
+        <line x1={L - 16} x2={R + 18} y1={Y0} y2={Y0} stroke={P.line} strokeWidth={3} />
+        <path d={`M${R + 24},${Y0} l-14,-7 v14 Z`} fill={P.line} />
+        {Array.from({ length: MAX - MIN + 1 }, (_, i) => MIN + i).map((v) => (
+          <g key={v}>
+            <line x1={X(v)} x2={X(v)} y1={Y0 - (v === 0 ? 10 : 6)} y2={Y0 + (v === 0 ? 10 : 6)} stroke={P.line} strokeWidth={v === 0 ? 2.5 : 1.5} />
+            {(v % every === 0 || granice.includes(v)) && (
+              <text x={X(v)} y={Y0 + 30} textAnchor="middle" fontSize={narrow ? 17 : 15} fill={granice.includes(v) ? P.text : P.muted} fontWeight={granice.includes(v) ? 700 : 400} fontFamily={FONT}>
+                {liczba(v)}
+              </text>
+            )}
+          </g>
+        ))}
+      </g>
+
+      <SvgPart id="pietro-a" anchor={[L + 4, yA - 30]}>
+        <text x={L - 30} y={yA + 7} fontSize={20} fontWeight={700} fill={P.x} fontFamily={FONT} pointerEvents="none">
+          A
+        </text>
+        <ZbiorNaOsi Z={ZA} X={X} y={yA} od={MIN} do={MAX} kolor={P.x} tlo={TLO} />
+        <rect x={L} y={yA - 16} width={R - L} height={32} fill="transparent" />
+      </SvgPart>
+      <SvgPart id="pietro-b" anchor={[L + 4, yB + 32]}>
+        <text x={L - 30} y={yB + 7} fontSize={20} fontWeight={700} fill={P.y} fontFamily={FONT} pointerEvents="none">
+          B
+        </text>
+        <ZbiorNaOsi Z={ZB} X={X} y={yB} od={MIN} do={MAX} kolor={P.y} tlo={TLO} />
+        <rect x={L} y={yB - 16} width={R - L} height={32} fill="transparent" />
+      </SvgPart>
+      {op && (
+        <SvgPart id="wynik" anchor={[R - 10, yW - 28]}>
+          <line x1={L - 10} x2={R + 10} y1={yW} y2={yW} stroke={P.faint} strokeWidth={2} />
+          <ZbiorNaOsi Z={ZW} X={X} y={yW} od={MIN} do={MAX} kolor={P.accent} tlo={TLO} />
+          <rect x={L} y={yW - 16} width={R - L} height={32} fill="transparent" />
+          <text x={W / 2} y={H - 24} textAnchor="middle" fontSize={Math.min(narrow ? 26 : 26, (W - 20) / ((op.s.length + zW.length + 3) * 0.56))} fontWeight={700} fill={ZW.length ? P.accent : P.warn} fontFamily={FONT} pointerEvents="none">
+            {`${op.s} = ${zW}`}
+          </text>
+        </SvgPart>
       )}
     </SvgStage>
   );

@@ -21,6 +21,80 @@ Każdy z pięciu nieprzyjemnych objawów – zaczerwienienie, ciepło, obrzęk, 
 
 ## Co tu się naprawdę dzieje? Alarm i blokada pod mikroskopem
 
+Najpierw obejrzyj całą akcję w przekroju skóry – nazwy komórek i sygnałów poznasz krok po kroku.
+
+```scene
+model: biologia/stan-zapalny-i-mikrobiota
+title: Drzazga pod skórą – ostry stan zapalny krok po kroku
+caption: 'Schematyczny przekrój skóry z naczyniem krwionośnym, bez skali. Liczba komórek i cząsteczek jest umowna, a wydarzenia trwające minuty i godziny scena pokazuje w kilka sekund. Przełącznik „Odtwarzaj” przechodzi przez wszystkie etapy i sam się wyłącza.'
+height: 470
+start: steps
+markers: false
+params: { widok: zapalenie, etap: 0, odtwarzaj: false }
+controls:
+  - { id: etap, label: Etap, type: slider, min: 0, max: 6, step: 1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+steps:
+  - title: Drzazga i bakterie
+    text: 'Drzazga przebiła naskórek i wniosła do tkanki bakterie (różowe pałeczki). W tkance czuwają dwie komórki: **komórka tuczna** z żółtymi ziarnami i **makrofag**. Pod spodem płynie krew w drobnym naczyniu – jego ściana jest szczelna.'
+    state: { etap: 0, odtwarzaj: false }
+  - title: Alarm chemiczny
+    text: 'Komórka tuczna wyrzuca zawartość ziaren – **histaminę**. Żółte kropki rozchodzą się po tkance i docierają do ściany naczynia.'
+    focus: histamina
+    state: { etap: 1, odtwarzaj: false }
+  - title: Naczynie szersze i nieszczelne
+    text: 'Pod wpływem histaminy naczynie się **rozszerza** – płynie nim więcej ciepłej krwi, więc skóra czerwienieje i robi się cieplejsza. Komórki ściany **odsuwają się od siebie**. Przez szczeliny do tkanki przechodzi osocze i skóra się uwypukla: to **obrzęk**.'
+    state: { etap: 2, odtwarzaj: false }
+  - title: Neutrofile wychodzą z naczynia
+    text: 'Białe krwinki z płatowatym jądrem to **neutrofile**. Przeciskają się przez szczeliny w ścianie naczynia i idą tam, gdzie sygnałów alarmowych jest najwięcej – w stronę bakterii.'
+    focus: neutrofile
+    state: { etap: 3, odtwarzaj: false }
+  - title: Skąd ból?
+    text: 'Płyn, który zebrał się w tkance, uciska **zakończenie nerwowe**, a mediatory zapalne dodatkowo je uwrażliwiają. Nerw wysyła sygnał bólu – dzięki temu oszczędzasz zranione miejsce.'
+    focus: nerw
+    state: { etap: 4, odtwarzaj: false }
+  - title: Fagocytoza
+    text: 'Neutrofile i makrofag otaczają bakterie błoną, zamykają je w pęcherzykach i trawią. Policz: wszystkie bakterie są już we wnętrzu komórek żernych.'
+    state: { etap: 5, odtwarzaj: false }
+  - title: Wygaszenie
+    text: 'Bakterii już nie ma, drzazga została usunięta. Histamina znika, naczynie wraca do zwykłej średnicy i szczelności, a płyn odpływa z tkanki. Makrofag sprząta resztki i tkanka może się goić.'
+    state: { etap: 6, odtwarzaj: false }
+  - title: Cała akcja jeszcze raz
+    text: 'Włącz **„Odtwarzaj”**. Przy każdym objawie zatrzymaj się i nazwij jego przyczynę: co zmieniło się w naczyniu albo w tkance?'
+    state: { etap: 0, odtwarzaj: false }
+parts:
+  - id: skora
+    name: Naskórek
+    text: 'Bariera, którą przerwała drzazga. Przy rozszerzonych naczyniach skóra nad nimi czerwienieje i jest cieplejsza.'
+  - id: drzazga
+    name: Drzazga
+    text: 'Uszkadza komórki i wnosi bakterie z powierzchni drewna i skóry.'
+  - id: bakterie
+    name: Bakterie
+    text: 'Dostały się do tkanki razem z drzazgą. Komórki tkanki rozpoznają typowe składniki ich ścian.'
+  - id: komorka-tuczna
+    name: Komórka tuczna (mastocyt)
+    text: 'Komórka strażnicza tkanki. W ziarnach przechowuje gotową histaminę i uwalnia ją w chwili zagrożenia.'
+  - id: histamina
+    name: Histamina
+    text: 'Mediator zapalny. Rozszerza drobne naczynia i sprawia, że komórki ich ściany odsuwają się od siebie.'
+  - id: naczynie
+    name: Naczynie krwionośne
+    text: 'Jego ścianę tworzą komórki śródbłonka. W stanie zapalnym jest szersze i bardziej przepuszczalne.'
+  - id: osocze
+    name: Osocze w tkance
+    text: 'Płyn, który przeszedł przez szczeliny w ścianie naczynia. Niesie białka krzepnięcia i białka obronne; jego nadmiar to obrzęk.'
+  - id: neutrofile
+    name: Neutrofile
+    text: 'Białe krwinki, które jako pierwsze docierają na miejsce. Przeciskają się przez ścianę naczynia (diapedeza) i pochłaniają bakterie.'
+  - id: makrofag
+    name: Makrofag
+    text: 'Duża komórka żerna tkanki. Pochłania bakterie i resztki komórek, a na końcu pomaga wygasić zapalenie.'
+  - id: nerw
+    name: Zakończenie nerwowe
+    text: 'Receptor bólu. Pobudza go ucisk obrzękniętej tkanki, a prostaglandyny i bradykinina obniżają jego próg pobudzenia.'
+```
+
 Gdy drzazga przebija naskórek, niszczy dziesiątki komórek i wprowadza w głąb tkanki tysiące bakterii z powierzchni drewna oraz skóry. Zanim do gry wkroczy wyspecjalizowana odporność swoista (przeciwciała), trzeba natychmiast zatrzymać intruzów na miejscu.
 
 W tkance podskórnej bez przerwy pełnią wartę komórki strażnicze: **makrofagi tkankowe** oraz **komórki tuczne (mastocyty)**. Na swoich błonach mają one receptory rozpoznające zarówno fragmenty rozbitych własnych komórek, jak i typowe wzorce chemiczne ścian bakteryjnych. W chwili zagrożenia strażnicy naciskają chemiczny przycisk alarmowy – uwalniają **mediatory stanu zapalnego**, z których najważniejsze to:

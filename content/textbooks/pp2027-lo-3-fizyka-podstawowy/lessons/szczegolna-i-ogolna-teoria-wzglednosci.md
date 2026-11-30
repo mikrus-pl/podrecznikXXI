@@ -61,6 +61,61 @@ Aby zobaczyć, że spowolnienie czasu nie jest żadną magią, lecz nieuniknion�
 
 Zbudujmy zegar z dwóch luster: jedno leży na podłodze wagonu, a drugie wisi na suficie w odległości $h$. Między lustrami odbija się pojedynczy impuls światła. Jedno „tyknięcie” zegara to przelot błysku z dołu do góry.
 
+```scene
+model: fizyka/zegar-swietlny-einsteina
+title: 'Jedno tyknięcie zegara świetlnego w dwóch układach'
+caption: 'U góry to, co widzi pasażer, u dołu – osoba na peronie. Przyjmujemy wysokość zegara $3\text{ m}$, więc jedno tyknięcie trwa w wagonie $10\text{ ns}$. Z lewej stoi taki sam zegar na peronie. Rysunek zachowuje skalę, ruch jest zwolniony.'
+height: 480
+markers: false
+controls:
+  - { id: v, label: 'Prędkość wagonu v/c', type: slider, min: 0, max: 0.95, step: 0.01, value: 0.5 }
+  - { id: trojkat, label: Boki trójkąta, type: toggle, value: false }
+  - { id: dlugosc, label: Skrócenie długości, type: toggle, value: false }
+steps:
+  - title: Wagon stoi
+    text: 'Gdy wagon stoi na stacji, oba widoki są takie same: błysk biegnie pionowo od podłogi do sufitu. Droga wynosi $c \cdot \Delta t_0 = 3\text{ m}$, a zegar na peronie tyka w tym samym tempie.'
+    state: { v: 0, trojkat: false, dlugosc: false }
+  - title: Wagon jedzie z połową prędkości światła
+    text: 'Dla pasażera nic się nie zmienia. Z peronu widać, że w czasie lotu błysku górne lustro odjeżdża w prawo – światło musi je gonić po **skosie**. (Wagon jest też krótszy; wrócimy do tego niżej.)'
+    focus: tor-ukosny
+    state: { v: 0.5, trojkat: false, dlugosc: false }
+  - title: Dłuższa droga, ta sama prędkość
+    text: 'Skośna droga jest dłuższa niż $3\text{ m}$, a światło biegnie po niej z tą samą prędkością $c$. Musi więc lecieć dłużej: na zegarach peronu mija $\Delta t = 11{,}5\text{ ns}$, a nie $10\text{ ns}$. Zegar z lewej zdążył w tym czasie zacząć drugie tyknięcie.'
+    state: { v: 0.5, trojkat: false, dlugosc: false }
+  - title: Trójkąt prostokątny
+    text: 'Pionowy bok to wysokość zegara $c \cdot \Delta t_0$, poziomy – droga wagonu $v \cdot \Delta t$, a przeciwprostokątna – droga światła $c \cdot \Delta t$. Sprawdź liczby: $3{,}46^2 = 3{,}00^2 + 1{,}73^2$. Z tego równania wynika $\Delta t = \gamma \cdot \Delta t_0$.'
+    focus: trojkat
+    state: { v: 0.5, trojkat: true, dlugosc: false }
+  - title: 'Szybciej: 0,87 c'
+    text: 'Wagon ucieka teraz tak szybko, że skośna droga jest dwa razy dłuższa od wysokości zegara: $\gamma \approx 2$. Zegar na peronie tyka dwa razy, zanim zegar w wagonie tyknie raz.'
+    state: { v: 0.87, trojkat: true, dlugosc: false }
+  - title: 'Blisko prędkości światła: 0,95 c'
+    text: 'Czynnik Lorentza wynosi już $\gamma \approx 3{,}2$. Im bliżej $c$, tym bardziej trójkąt się kładzie i tym szybciej rośnie $\gamma$ – przy $v = c$ błysk nigdy nie dogoniłby lustra.'
+    state: { v: 0.95, trojkat: true, dlugosc: false }
+  - title: Twoja kolej
+    text: 'Ustaw $v = 0{,}1\,c$ – to $30\,000\text{ km/s}$, ponad sto razy szybciej niż najszybsza sonda kosmiczna. O ile różni się $\gamma$ od jedynki? Dlatego w codziennym życiu czas wydaje się wspólny dla wszystkich.'
+    state: { v: 0.1, trojkat: true, dlugosc: false }
+parts:
+  - id: zegar-wagon
+    name: Zegar świetlny w wagonie
+    text: 'Dwa lustra i błysk światła. Dla pasażera błysk biegnie pionowo, a tyknięcie trwa czas własny $\Delta t_0$.'
+  - id: zegar-peron
+    name: Zegar na peronie
+    text: 'Taki sam zegar, który stoi na peronie. Pokazuje, ile razy tyka zegar spoczywający, zanim zegar w wagonie tyknie raz.'
+  - id: tor-ukosny
+    name: Droga światła widziana z peronu
+    text: 'Lustro odjeżdża razem z wagonem, więc błysk biegnie po skosie. Ta droga ma długość $c \cdot \Delta t$.'
+  - id: trojkat
+    name: Trójkąt prostokątny
+    text: 'Przyprostokątne $c \cdot \Delta t_0$ i $v \cdot \Delta t$, przeciwprostokątna $c \cdot \Delta t$. Twierdzenie Pitagorasa daje wzór na dylatację czasu.'
+  - id: wagon
+    name: Wagon
+    text: 'Dla obserwatora na peronie jadący wagon jest krótszy wzdłuż kierunku ruchu: $L = \frac{L_0}{\gamma}$. Jego wysokość się nie zmienia.'
+  - id: gamma
+    name: Czynnik Lorentza
+    text: 'Liczba $\gamma = \frac{1}{\sqrt{1 - v^2/c^2}}$ mówi, ile razy dłużej trwa tyknięcie poruszającego się zegara.'
+```
+
 ```text
   WIDOK W WAGONIE (spoczynek)          WIDOK Z PERONU (wagon pedzi w prawo z predkoscia v)
 
@@ -153,6 +208,39 @@ steps:
   - label: 'Krok 3 – Gotowy wzór na skrócenie długości'
     eq: 'L = L_0 \sqrt{1 - \frac{v^2}{c^2}}'
 result: 'Każdy obiekt o długości spoczynkowej $L_0$, który porusza się względem obserwatora z prędkością $v$, ma wzdłuż kierunku ruchu krótszą długość $L = \frac{L_0}{\gamma}$.'
+```
+
+```scene
+model: fizyka/zegar-swietlny-einsteina
+title: 'Ten sam wagon widziany z peronu jest krótszy'
+caption: 'Przerywany obrys to wagon w spoczynku ($L_0 = 12\text{ m}$). Skraca się tylko wymiar wzdłuż kierunku ruchu.'
+height: 480
+markers: false
+controls:
+  - { id: v, label: 'Prędkość wagonu v/c', type: slider, min: 0, max: 0.95, step: 0.01, value: 0.5 }
+  - { id: dlugosc, label: Skrócenie długości, type: toggle, value: true }
+  - { id: trojkat, label: Boki trójkąta, type: toggle, value: false }
+steps:
+  - title: Wagon w spoczynku
+    text: 'Stojący wagon ma długość własną $L_0 = 12\text{ m}$ – pokrywa się z przerywanym obrysem.'
+    state: { v: 0, dlugosc: true, trojkat: false }
+  - title: 'Połowa prędkości światła'
+    text: 'Dla osoby na peronie jadący wagon ma długość $L = \frac{L_0}{\gamma} = \frac{12\text{ m}}{1{,}15} \approx 10{,}4\text{ m}$. Wysokość zegara się nie zmieniła: wymiary prostopadłe do ruchu zostają takie same.'
+    focus: wagon
+    state: { v: 0.5, dlugosc: true, trojkat: false }
+  - title: 'Dwa razy krótszy'
+    text: 'Przy $v = 0{,}87\,c$ czynnik $\gamma \approx 2$: zegar w wagonie tyka dwa razy wolniej, a wagon jest dwa razy krótszy. Oba efekty opisuje ta sama liczba $\gamma$.'
+    state: { v: 0.87, dlugosc: true, trojkat: false }
+  - title: Kto ma rację?
+    text: 'Pasażer zmierzy w swoim wagonie pełne $12\text{ m}$ – dla niego to peron jest skrócony. Każdy pomiar jest poprawny w swoim układzie odniesienia. Ustaw $v = 0{,}95\,c$ i odczytaj długość wagonu.'
+    state: { v: 0.95, dlugosc: true, trojkat: false }
+parts:
+  - id: wagon
+    name: Wagon
+    text: 'Długość mierzona z peronu: $L = \frac{L_0}{\gamma}$. Przerywany obrys pokazuje długość własną $L_0$.'
+  - id: gamma
+    name: Czynnik Lorentza
+    text: 'Ta sama liczba $\gamma$ wydłuża czas tyknięcia i skraca długość wagonu.'
 ```
 
 Czy dylatację czasu i skrócenie długości da się zobaczyć bezpośrednio w przyrodzie? Tak – i to nad naszą głową w każdej sekundzie! Około $15\text{ km}$ nad powierzchnią Ziemi cząstki promieniowania kosmicznego zderzają się z atmosferą i wytwarzają nietrwałe cząstki elementarne zwane **mionami**. Mion w spoczynku żyje średnio zaledwie $\Delta t_0 \approx 2{,}2 \cdot 10^{-6}\text{ s}$ (dwie milionowe części sekundy). Nawet gdyby leciał niemal z prędkością światła, bez teorii względności zdążyłby przebyć średnio tylko:

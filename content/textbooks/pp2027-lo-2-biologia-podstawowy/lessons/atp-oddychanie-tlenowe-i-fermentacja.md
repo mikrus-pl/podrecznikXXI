@@ -76,6 +76,69 @@ Skoro wiemy już, że $\text{ADP} \to \text{ATP}$ wymaga dostawy energii z rozk�
 
 ### 1. Oddychanie tlenowe – wysoka wydajność w mitochondriach
 
+```scene
+model: biologia/oddychanie-komorkowe
+title: Oddychanie tlenowe w komórce mięśniowej
+caption: 'Schemat bez skali: komórka mięśniowa przy naczyniu włosowatym. Żółty romb to glukoza, czerwone kropki – tlen, fioletowe – dwutlenek węgla, błękitne – woda. Liczba porcji energii (4) jest umowna: pokazuje tylko, że energia uwalnia się stopniowo. Naprawdę z jednej glukozy powstaje ok. 30–32 ATP.'
+height: 470
+start: steps
+params: { czas: 0, wysilek: spoczynek }
+controls:
+  - { id: czas, label: Chwila, type: slider, min: 0, max: 6, step: 0.1, value: 0, unit: s }
+  - id: wysilek
+    label: Wysiłek
+    type: choice
+    value: spoczynek
+    options:
+      - { value: spoczynek, label: spoczynek }
+      - { value: bieg, label: bieg }
+steps:
+  - title: Dwa substraty z krwi
+    text: 'Naczynie włosowate dowozi **glukozę** (w osoczu) i **tlen** (w krwinkach czerwonych). Policz cząsteczki tlenu przypadające na jedną glukozę.'
+    focus: naczynie-wlosowate
+    state: { czas: 0, wysilek: spoczynek }
+  - title: Do mitochondrium
+    text: 'Glukoza i tlen przechodzą przez błonę komórkową. Główna część rozkładu zachodzi w **mitochondrium**.'
+    focus: mitochondrium
+    state: { czas: 1.4, wysilek: spoczynek }
+  - title: Energia porcjami
+    text: 'Glukoza jest rozkładana etapami, a przy każdym uwalnia się porcja energii. Komórka od razu wykorzystuje ją do przyłączenia reszty fosforanowej do ADP – tak „ładuje się” ATP. Reszta energii rozprasza się jako ciepło.'
+    focus: energia
+    state: { czas: 3.4, wysilek: spoczynek }
+  - title: Rozkład całkowity
+    text: 'Na końcu zostają tylko proste cząsteczki ubogie w energię: 6 $\text{CO}_2$ i 6 $\text{H}_2\text{O}$. Dlatego oddychanie tlenowe daje aż ok. $30\text{–}32$ cząsteczek ATP z jednej glukozy.'
+    focus: rownanie
+    state: { czas: 5.4, wysilek: spoczynek }
+  - title: Bieg – i granica tej drogi
+    text: 'Przełącz na **bieg** i naciśnij przycisk w scenie. Rundy przyspieszają, ale tylko tak szybko, jak krew nadąża dowozić tlen. Gdy to za mało, mięsień dokłada drugą drogę – fermentację mleczanową, o której przeczytasz niżej.'
+    state: { czas: 0, wysilek: bieg }
+parts:
+  - id: naczynie-wlosowate
+    name: Naczynie włosowate
+    text: 'Dowozi glukozę i tlen, zabiera dwutlenek węgla.'
+  - id: blona
+    name: Błona komórkowa
+    text: 'Przez nią glukoza i tlen wchodzą do komórki, a dwutlenek węgla wychodzi.'
+  - id: mitochondrium
+    name: Mitochondrium
+    text: 'Miejsce głównej części oddychania tlenowego. Pierwszy etap rozkładu glukozy (glikoliza) zachodzi w cytozolu.'
+  - id: energia
+    name: Porcje energii
+    text: 'Energia uwalniana etapami z rozkładu glukozy. Część zostaje związana w ATP, reszta rozprasza się jako ciepło.'
+  - id: ruch
+    name: Włókienka kurczliwe
+    text: 'Zużywają ATP do skurczu: ATP rozpada się na ADP i resztę fosforanową.'
+  - id: cieplo
+    name: Ciepło
+    text: 'Część energii, która nie trafiła do ATP.'
+  - id: jadro
+    name: Jądro komórkowe
+    text: 'Nie bierze udziału w wytwarzaniu ATP.'
+  - id: rownanie
+    name: Zapis reakcji
+    text: 'glukoza + tlen → dwutlenek węgla + woda + energia. Świeci ta część zapisu, która właśnie się dzieje.'
+```
+
 Gdy komórka ma pod dostatkiem tlenu ($\text{O}_2$), rozkłada glukozę **całkowicie** – aż do ubogich w energię prostych cząsteczek dwutlenku węgla i wody. Pierwszy krótki etap (glikoliza) zachodzi w **cytozolu**, ale cała główna produkcja energii odbywa się w **mitochondriach**.
 
 $$

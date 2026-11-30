@@ -78,6 +78,100 @@ steps:
 done: Mam przed oczami całą syntezę materiału klasy III!
 ```
 
+```scene
+model: biologia/nefron
+title: 'Powtórka: nefron – przypomnij, potem sprawdź'
+caption: 'Schemat jednego nefronu, nic nie jest w skali; cząsteczek jest umownie mało. W krokach „Przypomnij” odpowiedz w myślach, zanim przejdziesz dalej.'
+height: 480
+start: steps
+params: { od: 0, do: 1 }
+steps:
+  - title: 'Przypomnij: co przejdzie przez filtr?'
+    text: 'Krew wpływa do kłębuszka. Które jej składniki przejdą do moczu pierwotnego, a które zostaną w naczyniu? Odpowiedz w myślach, potem przejdź dalej.'
+    state: { od: 0, do: 0.25, pokaz: wszystko, nawodnienie: norma }
+  - title: 'Sprawdź: filtracja'
+    text: 'Przez filtr przechodzą woda, jony, glukoza, aminokwasy i mocznik – ok. 180 l moczu pierwotnego na dobę. **Krwinki i duże białka** zostają we krwi.'
+    state: { od: 0.25, do: 0.45, pokaz: krwinki, nawodnienie: norma }
+  - title: 'Przypomnij: los glukozy'
+    text: 'Glukoza jest już w kanaliku. Jaka jej część wróci do krwi u zdrowej osoby i w którym odcinku nefronu?'
+    state: { od: 0.25, do: 0.45, pokaz: glukoza, nawodnienie: norma }
+  - title: 'Sprawdź: resorpcja zwrotna'
+    text: '**100%** glukozy wraca w kanaliku krętym I rzędu. Razem z nią wraca ponad 99% wody i potrzebne jony.'
+    state: { od: 0.45, do: 0.75, pokaz: glukoza, nawodnienie: norma }
+  - title: Twoja kolej
+    text: 'Śledź mocznik aż do końca. Dlaczego w moczu ostatecznym jest go kilkadziesiąt razy więcej niż w osoczu, choć nerka nie dokłada go aktywnie?'
+    state: { od: 0.45, do: 1, pokaz: mocznik, nawodnienie: norma }
+parts:
+  - id: klebuszek
+    name: Kłębuszek nerkowy
+    text: 'Miejsce filtracji kłębuszkowej – krwinki i duże białka zostają w naczyniu.'
+  - id: kanalik
+    name: Kanalik nerkowy
+    text: 'Tu zachodzi resorpcja zwrotna: wraca glukoza, aminokwasy, większość wody i jonów.'
+  - id: naczynie
+    name: Naczynia oplatające kanalik
+    text: 'Odbierają z powrotem do krwi to, co odzyskał kanalik.'
+  - id: mocz
+    name: Mocz ostateczny
+    text: 'Ok. 1,5 l na dobę: mocznik, nadmiar jonów i trochę wody.'
+controls:
+  - id: pokaz
+    label: Śledź
+    type: choice
+    value: wszystko
+    options: [{ value: wszystko, label: wszystko }, { value: krwinki, label: krwinki i białka }, { value: glukoza, label: glukozę }, { value: mocznik, label: mocznik }, { value: woda, label: wodę i jony }]
+```
+
+```scene
+model: biologia/farma-wertykalna-i-bioreaktor
+title: 'Powtórka: światło LED i chlorofil'
+caption: 'Krzywe pochłaniania chlorofilu a i b są schematyczne. Limonkowe pole to światło pochłonięte przez chlorofil. W krokach „Przypomnij” odpowiedz w myślach, zanim przejdziesz dalej.'
+height: 470
+start: steps
+params: { tryb: swiatlo, led: zielone, ukryj: false }
+steps:
+  - title: 'Przypomnij: zielona lampa'
+    text: 'Krzywe chlorofilu są ukryte. Gdyby halę oświetlić zieloną lampą, czy sałata rosłaby szybko? Odpowiedz w myślach, zanim przejdziesz dalej.'
+    state: { led: zielone, ukryj: true }
+  - title: 'Sprawdź: prawie nic nie zostaje pochłonięte'
+    text: 'Chlorofil pochłania zielone światło najsłabiej – to pasmo w dużej mierze odbija i przepuszcza. Liść wygląda pięknie, ale fotosynteza dostaje niewiele.'
+    focus: pochloniete
+    state: { led: zielone, ukryj: false }
+  - title: 'Przypomnij: barwa hali'
+    text: 'Jakie dwa pasma barw wybierze inżynier farmy wertykalnej i jaką barwę da ich mieszanina?'
+    state: { led: biale, ukryj: true }
+  - title: 'Sprawdź: niebieskie i czerwone'
+    text: 'Pasma niebieskie (430–470 nm) i czerwone (640–680 nm) pochłania chlorofil najsilniej. Zmieszane dają fioletowo-różową poświatę hal.'
+    state: { led: czerwono-niebieskie, ukryj: false }
+  - title: Twoja kolej
+    text: 'Przełączaj lampy. Dlaczego pod lampą czerwono-niebieską liść widzisz jako ciemny, choć wcale nie stracił chlorofilu?'
+    state: { led: czerwono-niebieskie, ukryj: false }
+parts:
+  - id: chlorofil-a
+    name: Chlorofil a
+    text: 'Maksima pochłaniania ok. 430 i 660 nm.'
+  - id: chlorofil-b
+    name: Chlorofil b
+    text: 'Maksima pochłaniania ok. 455 i 640 nm.'
+  - id: pochloniete
+    name: Światło pochłonięte
+    text: 'Tylko ta część światła lampy napędza fotosyntezę.'
+  - id: lisc
+    name: Liść
+    text: 'Widzisz go w barwie światła, którego chlorofil nie pochłonął.'
+controls:
+  - id: led
+    label: Lampa
+    type: choice
+    value: zielone
+    options:
+      - { value: biale, label: biała }
+      - { value: zielone, label: zielona }
+      - { value: niebieskie, label: niebieska }
+      - { value: czerwone, label: czerwona }
+      - { value: czerwono-niebieskie, label: czerwono-niebieska }
+```
+
 ## Dwie tabele szybkiego porównania
 
 ### Hormony regulujące gospodarkę wodno-elektrolitową

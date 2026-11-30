@@ -94,6 +94,58 @@ A co z **białkami** ($17\text{ kJ/g}$, czyli ok. $4\text{ kcal/g}$)? Organizm *
 
 Dobór paliwa nie jest przypadkowy – sterują nim hormony (m.in. insulina, glukagon, adrenalina) oraz dostępność tlenu w komórkach.
 
+```scene
+model: biologia/insulina-glukagon
+title: Glukoza i glikogen – szybkie paliwo pod kontrolą hormonów
+caption: 'Schemat bez skali: krew krąży przez jelito, wątrobę, mięśnie i trzustkę. Żółte romby to glukoza, sześciokąty – glikogen. Scena pokazuje tylko glukozę i glikogen; tłuszczów i białek nie rysuje. Krzywa jest modelem. Przyciski „Posiłek”, „Głód” i „Trening” uruchamiają i zatrzymują przebieg 4 godzin.'
+height: 480
+start: steps
+params: { zdarzenie: glod, od: 0, do: 0 }
+steps:
+  - title: Dwa magazyny glikogenu
+    text: 'Sześciokąty w **wątrobie** i w **mięśniach** to glikogen. Pamiętasz liczby? W wątrobie ok. $80\text{–}100\text{ g}$, w mięśniach ok. $300\text{–}400\text{ g}$.'
+    state: { tryb: zdrowa, zdarzenie: glod, od: 0, do: 0 }
+  - title: Kilka godzin bez jedzenia
+    text: 'Mózg i krwinki czerwone stale zużywają glukozę, więc jej stężenie we krwi powoli spada. Trzustka wydziela **glukagon**, a wątroba rozkłada glikogen i oddaje glukozę do krwi. Obserwuj, który magazyn się opróżnia.'
+    focus: watroba
+    state: { zdarzenie: glod, od: 0, do: 240 }
+  - title: Bank publiczny i bank prywatny
+    text: 'Glikogen mięśni prawie się nie zmienił. Mięśnie nie mają enzymu, który pozwala wypuścić glukozę do krwi – swój zapas zużyją tylko na własną pracę.'
+    focus: miesnie
+    state: { zdarzenie: glod, od: 240, do: 240 }
+  - title: Trening
+    text: 'Pracujące mięśnie sięgają po własny glikogen i pobierają glukozę z krwi. Wątroba dokłada glukozę ze swojego zapasu, żeby mózgowi jej nie zabrakło.'
+    state: { zdarzenie: trening, od: 0, do: 130 }
+  - title: Posiłek odbudowuje zapasy
+    text: 'Po posiłku glukozy we krwi przybywa. **Insulina** każe wątrobie i mięśniom łączyć ją z powrotem w glikogen – sześciokąty się zapełniają.'
+    state: { zdarzenie: posilek, od: 0, do: 150 }
+  - title: A tłuszcz?
+    text: 'Zapasu glikogenu wystarcza na godziny. Dlatego w spoczynku i w długim wysiłku mięśnie spalają głównie kwasy tłuszczowe i oszczędzają glikogen – tego ta scena już nie pokazuje.'
+    state: { zdarzenie: glod, od: 0, do: 0 }
+parts:
+  - id: jelito
+    name: Jelito cienkie
+    text: 'Po posiłku glukoza wchłania się tu do krwi. Krew z jelita płynie żyłą wrotną najpierw do wątroby.'
+  - id: watroba
+    name: Wątroba
+    text: 'Magazyn glikogenu dla całego organizmu (ok. 80–100 g). Nadmiar glukozy łączy w glikogen, a między posiłkami rozkłada go i oddaje glukozę do krwi.'
+  - id: miesnie
+    name: Mięśnie
+    text: 'Mają własny glikogen (ok. 300–400 g), ale zużywają go same – nie oddają z niego glukozy do krwi.'
+  - id: trzustka
+    name: Trzustka
+    text: 'Mierzy stężenie glukozy we krwi i wydziela insulinę (gdy glukozy przybywa) albo glukagon (gdy jej ubywa).'
+  - id: krew
+    name: Krew
+    text: 'Rozwozi glukozę (żółte romby) i hormony. Im więcej znaczków, tym większe stężenie.'
+  - id: hormony
+    name: Insulina i glukagon
+    text: 'Insulina każe magazynować glukozę, glukagon – uwalniać ją z glikogenu wątroby.'
+  - id: wykres
+    name: Wykres glukozy
+    text: 'Stężenie glukozy we krwi w ciągu 4 godzin. Pasmo to norma na czczo: 70–99 mg/dl. Krzywa jest modelem.' 
+```
+
 ```text
   UDZIAL GLOWNYCH PALIW W ROZNYCH STANACH ORGANIZMU (orientacyjnie):
 

@@ -45,6 +45,69 @@ Każda pełna nazwa systematyczna składa się jak klocki według jednego, stał
 
 ## Jak nazywać węglowodory i halogenki krok po kroku?
 
+Zobacz najpierw na rysunku, co w cząsteczce jest „ulicą” (łańcuch główny), a co „numerem domu” (lokant).
+
+```scene
+model: chemia/wzory-i-izomery-wegla
+title: 'Łańcuch główny i lokanty'
+caption: 'Limonkowe wiązania to łańcuch główny, limonkowe cyfry – numery jego atomów. Kliknij miniaturę, żeby zmienić związek.'
+height: 480
+params: { widok: izomery, wzor: C5H12, lancuch: true }
+controls:
+  - id: wzor
+    label: Wzór sumaryczny
+    type: choice
+    value: C5H12
+    options: [{ value: C5H12, label: 'C₅H₁₂ (alkany)' }, { value: C4H10O, label: 'C₄H₁₀O' }]
+  - id: zapis
+    label: Zapis
+    type: choice
+    value: polstrukturalny
+    options: [{ value: model, label: model 3D }, { value: strukturalny, label: strukturalny }, { value: polstrukturalny, label: półstrukturalny }, { value: szkieletowy, label: szkieletowy }]
+  - { id: lancuch, label: Łańcuch główny i numery, type: toggle, value: true }
+steps:
+  - title: Pięć atomów w łańcuchu
+    text: 'Najdłuższy łańcuch ma 5 atomów węgla – rdzeń `pent-`. Same wiązania pojedyncze: końcówka `-an`. Razem **pentan**.'
+    state: { wzor: C5H12, nr: 1, zapis: polstrukturalny, lancuch: true }
+  - title: Krótszy łańcuch i gałązka
+    text: 'Teraz najdłuższy łańcuch ma 4 atomy (`but-`), a piąty węgiel jest podstawnikiem `metylo-`. Numerujemy od końca bliższego gałązki: stoi przy C2. Nazwa: **2-metylobutan**.'
+    state: { wzor: C5H12, nr: 2, zapis: polstrukturalny, lancuch: true }
+  - title: Dwie takie same gałązki
+    text: 'Łańcuch 3 atomów (`prop-`) i dwie grupy metylowe przy tym samym C2. Lokant powtarzamy, a liczbę podstawników podaje `di-`: **2,2-dimetylopropan**.'
+    state: { wzor: C5H12, nr: 3, zapis: polstrukturalny, lancuch: true }
+  - title: To samo w zygzaku
+    text: 'We wzorze szkieletowym łańcuch główny czyta się jeszcze szybciej: policz wierzchołki wzdłuż limonkowej linii.'
+    state: { wzor: C5H12, nr: 2, zapis: szkieletowy, lancuch: true }
+  - title: 'Zapowiedź: grupa –OH rządzi numeracją'
+    text: 'W alkoholu numer 1 dostaje ten koniec łańcucha, który jest bliżej grupy $-\text{OH}$ – tutaj **prawy**. Stąd nazwa **butan-1-ol**.'
+    state: { wzor: C4H10O, nr: 1, zapis: polstrukturalny, lancuch: true }
+  - title: Grupa –OH w środku
+    text: 'Ten sam łańcuch, ale grupa $-\text{OH}$ przy drugim atomie węgla: **butan-2-ol**. Lokant stoi tuż przed końcówką `-ol`.'
+    state: { wzor: C4H10O, nr: 2, zapis: polstrukturalny, lancuch: true }
+  - title: Twoja kolej
+    text: 'Wyłącz numery, wybierz dowolną miniaturę i nazwij związek samodzielnie. Potem włącz numery i sprawdź.'
+    state: { wzor: C4H10O, nr: 3, zapis: polstrukturalny, lancuch: false }
+parts:
+  - id: lancuch-glowny
+    name: Łańcuch główny i lokanty
+    text: 'Najdłuższy ciągły łańcuch atomów węgla (limonkowe wiązania) i numery jego atomów – **lokanty**. Numerujemy od tego końca, który daje niższe numery.'
+  - id: atom-c
+    name: Atomy węgla
+    text: 'Węgiel tworzy zawsze **4 wiązania**. W modelu to grafitowe kulki, we wzorze szkieletowym – każdy koniec kreski i każde załamanie.'
+  - id: atom-o
+    name: Atom tlenu
+    text: 'Tlen tworzy **2 wiązania**. Jest heteroatomem, więc w każdym zapisie – także szkieletowym – wpisujemy go jawnie, razem z atomem H, jeśli jest z nim związany ($-\text{OH}$).'
+  - id: wzor-sumaryczny
+    name: Wzór sumaryczny
+    text: 'Podaje tylko, ile jest atomów każdego pierwiastka. Nie mówi nic o tym, jak są połączone – dlatego ten sam wzór sumaryczny może mieć kilka izomerów.'
+  - id: nazwa
+    name: Nazwa i klasa związku
+    text: 'Nazwa systematyczna jednoznacznie opisuje kolejność połączeń atomów. Dwa rysunki o tej samej nazwie to ta sama cząsteczka.'
+  - id: izomery
+    name: Pasek izomerów
+    text: 'Każda miniatura to inny izomer konstytucyjny – ten sam wzór sumaryczny, inna kolejność połączeń. Kliknij miniaturę, żeby obejrzeć izomer w dużym polu.'
+```
+
 ```steps
 title: Algorytm IUPAC w 4 krokach (węglowodory i pochodne halogenowe)
 steps:

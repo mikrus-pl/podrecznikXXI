@@ -68,6 +68,78 @@ text: '**Komórka prokariotyczna** (np. bakteryjna) nie ma wyodrębnionego jądr
 
 ## Cztery plany komórkowe pod lupą
 
+```scene
+model: biologia/cztery-komorki
+title: Cztery plany komórkowe obok siebie
+caption: 'Modele bez skali: komórka bakterii jest naprawdę ok. 10 razy mniejsza od pozostałych. Kolory są umowne. Kliknięcie struktury podświetla ją we wszystkich komórkach naraz – od razu widać, która komórka jej nie ma.'
+height: 520
+start: steps
+controls:
+  - { id: ruch, label: Ruch cytoplazmy, type: toggle, value: true }
+  - { id: etykiety, label: Podpisy komórek, type: toggle, value: true }
+steps:
+  - title: Cztery preparaty
+    text: 'U góry komórka **zwierzęca** i **roślinna**, na dole **grzybowa** (drożdże) i **bakteryjna**. Zanim przeczytasz opisy, poszukaj trzech cech, po których da się je odróżnić.'
+    camera: [0.55, 0.9, 8.7]
+    target: [0.15, -0.05, 0]
+  - title: 'Pierwsze pytanie: czy jest jądro?'
+    text: 'Trzy komórki mają **jądro** otoczone błoną. Bakteria go nie ma – to komórka **prokariotyczna**.'
+    focus: jadro
+    camera: [0.55, 0.9, 8.7]
+    target: [0.15, -0.05, 0]
+  - title: DNA bakterii
+    text: 'Materiał genetyczny bakterii leży wprost w cytoplazmie jako **nukleoid**. Nie ma tu też mitochondriów ani innych organelli z błon.'
+    focus: nukleoid
+    camera: [2.1, -1.0, 3.3]
+    target: [1.7, -1.35, 0]
+  - title: 'Drugie pytanie: czy jest ściana?'
+    text: 'Ścianę komórkową mają trzy komórki, ale każda z innego związku: bakteria z **mureiny**, roślina z **celulozy**, grzyb z **chityną**. Komórka zwierzęca ściany nie ma – stąd jej nieregularny kształt.'
+    focus: sciana
+    camera: [0.55, 0.9, 8.7]
+    target: [0.15, -0.05, 0]
+  - title: 'Trzecie pytanie: czy są chloroplasty?'
+    text: 'Zielone **chloroplasty** i jedna wielka **wakuola** to znaki rozpoznawcze komórki roślinnej. Uwaga: komórki korzenia czy bulwy chloroplastów nie mają, a dalej są roślinne – zdradza je ściana z celulozy i wakuola.'
+    focus: chloroplasty
+    camera: [2.15, 1.75, 4.4]
+    target: [1.75, 1.3, 0]
+  - title: Grzyb – ani roślina, ani zwierzę
+    text: 'Komórka drożdży ma ścianę i wakuolę jak roślina, ale nie ma chloroplastów. Z boku widać pączek – tak drożdże się rozmnażają.'
+    camera: [-1.45, -0.95, 3.6]
+    target: [-1.6, -1.3, 0]
+  - title: Twoja kolej
+    text: 'Przejdź do trybu „Odkrywaj” i klikaj struktury po kolei. Dla każdej powiedz, w których z czterech komórek występuje.'
+    camera: [0.55, 0.9, 8.7]
+    target: [0.15, -0.05, 0]
+parts:
+  - id: sciana
+    name: Ściana komórkowa
+    text: 'U **bakterii** z mureiny, u **roślin** z celulozy, u **grzybów** z chityną. Komórka zwierzęca jej nie ma.'
+  - id: jadro
+    name: Jądro komórkowe
+    text: 'Mają je komórki roślin, grzybów i zwierząt (eukariotyczne). Bakteria ma zamiast niego nukleoid.'
+  - id: nukleoid
+    name: Nukleoid i plazmidy
+    text: 'Kolisty chromosom bakterii leżący w cytoplazmie, bez otoczki. Plazmidy to małe, koliste cząsteczki DNA.'
+  - id: chloroplasty
+    name: Chloroplasty
+    text: 'Tylko w komórce roślinnej. Zielone, soczewkowate ziarna widoczne już w mikroskopie świetlnym.'
+  - id: wakuola
+    name: Wakuola
+    text: 'W komórce roślinnej jedna, duża, centralna. U grzybów jedna lub kilka mniejszych. W komórce zwierzęcej brak dużej wakuoli.'
+  - id: mitochondria
+    name: Mitochondria
+    text: 'W komórkach roślin, grzybów i zwierząt. Bakterie ich nie mają.'
+  - id: rybosomy
+    name: Rybosomy
+    text: 'We wszystkich czterech komórkach. U bakterii mniejsze (70S), w cytoplazmie eukariontów większe (80S).'
+  - id: blona
+    name: Błona komórkowa
+    text: 'Mają ją wszystkie komórki – oddziela wnętrze od otoczenia i kontroluje transport.'
+  - id: rzeska
+    name: Wić bakterii
+    text: 'Występuje u części bakterii; obraca się i napędza komórkę.' 
+```
+
 ### 1. Komórka bakteryjna – minimalistyczna maszyna wyścigowa
 
 - **Co widać pod mikroskopem świetlnym:** Nawet przy dużym powiększeniu ($400\times\text{–}1\,000\times$, często z olejkiem immersyjnym) bakterie wyglądają jak drobniutkie punkty (**ziarniaki**), krótkie pałeczki (**pałeczki, laseczki**) lub spiralne niteczki (**krętki, śrubowce**). **Nie zobaczysz** w nich jądra ani organelli.

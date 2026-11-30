@@ -23,6 +23,43 @@ Ta lekcja ma formę **dwuczęściowego projektu praktycznego**, który uczy dojr
 
 ## Część A: Kalkulator bez pułapek – 5 sytuacji krytycznych
 
+```scene
+model: matematyka/kolejnosc-dzialan
+title: 'Przypomnij sobie w obrazie: co liczy kalkulator naukowy?'
+caption: 'Każde działanie to pudełko – policzyć można tylko takie, w którym leżą same liczby. Suwak liczy kolejne działania; tak samo postępuje kalkulator naukowy.'
+height: 420
+params: { wyrazenie: podstawa }
+controls:
+  - { id: krok, label: Policzone działania, type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - { id: nawiasy, label: Pokaż ukryte nawiasy, type: toggle, value: false }
+steps:
+  - title: 2 + 3 · 4
+    text: 'Mnożenie leży w osobnym pudełku wewnątrz dodawania – trzeba je policzyć najpierw.'
+    state: { wyrazenie: podstawa, krok: 0, nawiasy: false }
+  - title: Najpierw 3 · 4
+    text: '$3 \cdot 4 = 12$, potem $2 + 12 = 14$. Kalkulator prosty liczy od lewej i pokazuje $20$.'
+    state: { wyrazenie: podstawa, krok: 2, nawiasy: false }
+  - title: (−2)² kontra −2²
+    text: 'Po lewej w pudełku potęgi leży cały nawias $(-2)$, po prawej tylko dwójka – minus czeka na zewnątrz. Dlatego `-2^2` daje $-4$.'
+    state: { wyrazenie: pulapka, krok: 0, nawiasy: false }
+  - title: Kreska ułamkowa to ukryty nawias
+    text: 'W $\frac{6 + 4}{2}$ kreska grupuje licznik jak nawias. Na kalkulatorze w jednej linii trzeba go dopisać: `(6 + 4) / 2`.'
+    state: { wyrazenie: ulamek, krok: 0, nawiasy: true }
+parts:
+  - id: paczka
+    name: Pudełko działania
+    text: 'W środku leżą składniki – liczby albo mniejsze pudełka.'
+  - id: nastepne
+    name: Następne działanie
+    text: 'Pudełko, w którym leżą już same liczby – to je liczymy teraz.'
+  - id: minus
+    name: Minus przed potęgą
+    text: 'W zapisie $-2^2$ minus działa dopiero na wynik potęgi.'
+  - id: kreska
+    name: Kreska ułamkowa
+    text: 'Grupuje licznik i mianownik – w zapisie liniowym zastępują ją nawiasy.'
+```
+
 ### 1. Test 3-sekundowy na kolejność działań (kalkulator prosty kontra naukowy)
 
 Wpisz na dowolnym kalkulatorze działanie `2 + 3 × 4 =` i spójrz na wynik:

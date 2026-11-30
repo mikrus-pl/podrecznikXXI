@@ -29,6 +29,55 @@ W tej lekcji przećwiczysz ten detektywistyczny skan na prawdziwych, słynnych c
 
 ## Jak skanować nieznany wzór krok po kroku?
 
+Zanim otworzysz akta dużych cząsteczek, przypomnij sobie w obrazie, jak czytać wzór szkieletowy – na małym alkoholu.
+
+```scene
+model: chemia/wzory-i-izomery-wegla
+title: 'Przypomnij sobie w obrazie: co kryje zygzak?'
+caption: 'Wzór szkieletowy małego alkoholu. Odpowiedz w myślach, zanim klikniesz „Dalej”.'
+height: 470
+params: { widok: wzory, czasteczka: butan-2-ol, zapis: szkieletowy, sumaryczny: false, nazwy: false }
+controls:
+  - id: zapis
+    label: Zapis
+    type: choice
+    value: szkieletowy
+    options: [{ value: model, label: model 3D }, { value: strukturalny, label: strukturalny }, { value: polstrukturalny, label: półstrukturalny }, { value: szkieletowy, label: szkieletowy }]
+  - { id: ukryte, label: Pokaż ukryte atomy, type: toggle, value: false }
+steps:
+  - title: Sam zygzak
+    text: 'Trzy odcinki i grupa $\text{OH}$. Ile atomów węgla ma ta cząsteczka? Ile atomów wodoru?'
+    state: { zapis: szkieletowy, ukryte: false, sumaryczny: false, nazwy: false }
+  - title: Kropki na końcach i załamaniach
+    text: 'Dwa końce i dwa załamania: **4 atomy węgla**. Kreska do $\text{OH}$ nie dodaje węgla. Przy każdym wierzchołku brakuje tylu wodorów, ile kresek brakuje do czterech.'
+    state: { zapis: szkieletowy, ukryte: true, sumaryczny: false, nazwy: false }
+  - title: Wzór sumaryczny
+    text: 'Wodory: $3 + 1 + 2 + 3 = 9$ przy węglach i 1 przy tlenie. Razem $\text{C}_4\text{H}_{10}\text{O}$.'
+    state: { zapis: szkieletowy, ukryte: true, sumaryczny: true, nazwy: false }
+  - title: Grupa funkcyjna
+    text: 'Jedyny heteroatom to tlen z wodorem, przy nasyconym węglu: grupa hydroksylowa. To alkohol – **butan-2-ol**.'
+    state: { zapis: polstrukturalny, ukryte: false, sumaryczny: true, nazwy: true }
+  - title: W przestrzeni
+    text: 'Ten sam związek jako model. Duże cząsteczki leków czyta się dokładnie tak samo – tylko fragment po fragmencie.'
+    state: { zapis: model, ukryte: false, sumaryczny: true, nazwy: true }
+parts:
+  - id: atom-c
+    name: Atomy węgla
+    text: 'Węgiel tworzy zawsze **4 wiązania**. W modelu to grafitowe kulki, we wzorze szkieletowym – każdy koniec kreski i każde załamanie.'
+  - id: atom-h
+    name: Atomy wodoru
+    text: 'Wodór tworzy **1 wiązanie**. We wzorze półstrukturalnym jest zwinięty w grupy $\text{CH}_3$, $\text{CH}_2$, $\text{CH}$, a we wzorze szkieletowym przy węglu nie rysuje się go wcale.'
+  - id: atom-o
+    name: Atom tlenu
+    text: 'Tlen tworzy **2 wiązania**. Jest heteroatomem, więc w każdym zapisie – także szkieletowym – wpisujemy go jawnie, razem z atomem H, jeśli jest z nim związany ($-\text{OH}$).'
+  - id: wzor-sumaryczny
+    name: Wzór sumaryczny
+    text: 'Podaje tylko, ile jest atomów każdego pierwiastka. Nie mówi nic o tym, jak są połączone – dlatego ten sam wzór sumaryczny może mieć kilka izomerów.'
+  - id: nazwa
+    name: Nazwa i klasa związku
+    text: 'Nazwa systematyczna jednoznacznie opisuje kolejność połączeń atomów. Dwa rysunki o tej samej nazwie to ta sama cząsteczka.'
+```
+
 ```steps
 title: Algorytm detektywa cząsteczek (5 kroków)
 steps:

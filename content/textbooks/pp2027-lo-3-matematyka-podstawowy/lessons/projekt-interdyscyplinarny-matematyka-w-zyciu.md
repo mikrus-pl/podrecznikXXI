@@ -136,6 +136,40 @@ result: 'Zamknięta pętla ma **$22\text{ km}$** i przekracza zasięg baterii ($
 
 ### Ścieżka B (Biologia i media społecznościowe): Wzrost wykładniczy a sufit rzeczywistości
 
+Przypomnij sobie w obrazie, jak rośnie ciąg geometryczny – i w którym miejscu zderza się z rzeczywistością.
+
+```scene
+model: matematyka/wykladnicza-hiperbola-i-ciagi
+title: 'Przypomnij sobie w obrazie: podwajanie i sufit'
+caption: 'Słupki to liczba osób znających wiadomość po kolejnych godzinach (model N = 5 · 2ⁿ), różowa linia – wszyscy uczniowie szkoły. Kliknij słupek albo przesuń suwak godzin.'
+height: 440
+params: { tryb: ciagi, rodzaj: geometryczny, a1: 5, q: 2, ile: 8, od: 0, litera: N, prog: 600, progOpis: '600 uczniów w szkole' }
+controls:
+  - { id: n, label: 'Godzina', type: slider, min: 0, max: 7, step: 1, value: 0 }
+steps:
+  - title: Ciąg geometryczny z życia
+    text: 'Na starcie wiadomość zna $5$ osób, a co godzinę ich liczba się podwaja: $5, 10, 20, 40, \dots$ – to ciąg geometryczny o ilorazie $q = 2$.'
+    state: { n: 0 }
+  - title: Po 6 godzinach – jeszcze się mieści
+    text: '$N_6 = 5 \cdot 2^6 = 320$ – ponad połowa szkoły, ale wciąż poniżej różowej linii.'
+    focus: wyraz
+    state: { n: 6 }
+  - title: Po 7 godzinach – model przebija sufit
+    text: '$N_7 = 5 \cdot 2^7 = 640 > 600$. Wzór „twierdzi”, że wiadomość zna więcej osób, niż jest uczniów. To właśnie granica modelu, którą badacie w projekcie.'
+    focus: prog
+    state: { n: 7 }
+parts:
+  - id: wyrazy
+    name: Liczba poinformowanych osób
+    text: 'Model wykładniczy: każdy słupek to poprzedni razy $2$.'
+  - id: prog
+    name: Sufit – 600 uczniów
+    text: 'Prawdziwa granica: więcej osób w szkole nie ma, więc wzrost musi zwolnić.'
+  - id: wyraz
+    name: Wybrana godzina
+    text: 'Kliknij słupek – u góry rachunek $N_n = 5 \cdot 2^n$.'
+```
+
 **Problem realny:** W szkole liczącej $600$ uczniów pojawia się ważna wiadomość (albo w laboratorium na szalce Petriego rozwijają się bakterie). Na starcie ($t = 0$) informację zna $N_0 = 5$ osób, a w idealnych warunkach co godzinę liczba poinformowanych osób **podwaja się**.
 
 **Narzędzia matematyczne:**

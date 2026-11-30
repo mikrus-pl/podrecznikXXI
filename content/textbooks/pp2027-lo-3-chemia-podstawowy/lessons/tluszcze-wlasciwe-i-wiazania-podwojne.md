@@ -38,7 +38,7 @@ text: '**Tłuszcze właściwe** to estry **glicerolu** (propano-1,2,3-triolu) i 
 
 ### Trzy najważniejsze kwasy tłuszczowe, które budują tłuszcze w naszej kuchni
 
-W naturze tłuszcze buduje kilkanaście kwasów tłuszczowych, ale w codziennym jedzeniu absolutnie dominują trzy – dwa **nasycone** (same wiązania pojedyncze $\text{C}-\text{C}$ w łańcuchu) oraz jeden **nienasycony** (z wiązaniem podwójnym $\text{C}=\text{C}$):
+W naturze tłuszcze buduje kilkanaście kwasów tłuszczowych. W codziennym jedzeniu bardzo często spotykamy trzy z nich (obok m.in. kwasu linolowego z olejów roślinnych) – dwa **nasycone** (same wiązania pojedyncze $\text{C}-\text{C}$ w łańcuchu) oraz jeden **nienasycony** (z wiązaniem podwójnym $\text{C}=\text{C}$):
 
 | Kwas tłuszczowy | Wzór półstrukturalny | Liczba atomów C | Charakter łańcucha | Gdzie występuje w dużych ilościach? |
 | :--- | :--- | :---: | :--- | :--- |
@@ -80,6 +80,58 @@ $$
 
 ## Głębokie „dlaczego?”: zapałki w pudełku kontra pogięte kolanka
 
+Najpierw porównaj oba rodzaje łańcuchów na rysunku.
+
+```scene
+model: chemia/cis-tluszcze-i-micele-mydla
+title: 'Proste łańcuchy i łańcuchy z kolankiem'
+caption: 'Przesuwaj temperaturę. Model płaski i umowny: same „ogony” reszt kwasowych (bez glicerolu i bez atomów wodoru), po pięć zamiast miliardów. Czerwona kropka to koniec łańcucha przy grupie estrowej, żółte kropki – atomy węgla, które mają tuż obok sąsiednią cząsteczkę.'
+height: 520
+markers: false
+params: { widok: upakowanie, przyklad: tluszcz }
+controls:
+  - { id: temperatura, label: Temperatura, type: slider, min: -20, max: 100, step: 1, value: 20, unit: "°C" }
+steps:
+  - title: Te same 18 atomów węgla
+    text: 'U góry łańcuchy reszt kwasu stearynowego, na dole – oleinowego. Jedne i drugie mają po 18 atomów węgla. Czym różni się ich **kształt**?'
+    state: { temperatura: 20, uwodornienie: false, liczby: false }
+  - title: Nasycony – prosty zygzak
+    text: 'Przy samych wiązaniach pojedynczych łańcuch układa się w równy zygzak. Pięć takich łańcuchów leży jeden przy drugim jak zapałki w pudełku.'
+    state: { temperatura: 20, uwodornienie: false, liczby: false }
+    focus: lancuch-nasycony
+  - title: Wiązanie cis – sztywne kolanko
+    text: 'Limonkowy odcinek to wiązanie podwójne $\text{C}=\text{C}$ między 9. a 10. atomem węgla. Oba dalsze kawałki łańcucha odchodzą po **tej samej stronie**, a obrót wokół tego wiązania jest zablokowany – łańcuch jest na stałe zgięty.'
+    state: { temperatura: 20, uwodornienie: false, liczby: false }
+    focus: kolanko
+  - title: Policz styki
+    text: 'Żółte kropki to atomy węgla, które mają sąsiednią cząsteczkę na wyciągnięcie „haczyka” van der Waalsa. U góry świecą prawie wszystkie, na dole – tylko nieliczne. Zgięte łańcuchy zostawiają między sobą luki.'
+    state: { temperatura: -20, uwodornienie: false, liczby: true }
+    focus: styki
+  - title: 'Dwadzieścia stopni: jedno stałe, drugie ciekłe'
+    text: 'Mało styków to słabe przyciąganie. Łańcuchom z kolankiem wystarcza energia ruchu cieplnego w $-5^\circ\text{C}$, żeby się rozsunąć. Proste trzymają się razem aż do $+72^\circ\text{C}$.'
+    state: { temperatura: 20, uwodornienie: false, liczby: true }
+    focus: termometr
+  - title: Twoja kolej
+    text: 'Przesuń suwak powyżej $72^\circ\text{C}$ i poniżej $-5^\circ\text{C}$. Kiedy oba tłuszcze są ciekłe? Kiedy oba stałe? Porównaj liczbę styków w każdym stanie.'
+    state: { temperatura: 80, uwodornienie: false, liczby: true }
+parts:
+  - id: lancuch-nasycony
+    name: Łańcuchy nasycone
+    text: 'Reszty kwasu stearynowego: same wiązania pojedyncze, prosty zygzak, ciasne ułożenie.'
+  - id: lancuch-cis
+    name: Łańcuchy nienasycone cis
+    text: 'Reszty kwasu oleinowego: jedno wiązanie podwójne w środku łańcucha i stałe zgięcie.'
+  - id: kolanko
+    name: Wiązanie podwójne cis
+    text: 'Między 9. a 10. atomem węgla. Nie pozwala na obrót, więc zgięcie się nie prostuje.'
+  - id: styki
+    name: Styki
+    text: 'Miejsca, w których sąsiednie łańcuchy są dość blisko, żeby przyciągać się siłami van der Waalsa. Liczba liczona z rysunku.'
+  - id: termometr
+    name: Skala temperatury
+    text: 'Zaznaczone temperatury topnienia: tristearynian glicerolu ok. $+72^\circ\text{C}$, trioleinian ok. $-5^\circ\text{C}$.'
+```
+
 Teraz możemy wrócić do zagadki z początku lekcji: **dlaczego trioleinian glicerolu topi się w $-5^\circ\text{C}$ (jest cieczą), a tristearynian dopiero w $+72^\circ\text{C}$ (jest ciałem stałym)?**
 
 Najpierw zapytajmy: **co w ogóle trzyma cząsteczki tłuszczu razem?** Długie łańcuchy węglowodorowe ($\text{C}-\text{H}$, różnica elektroujemności $\Delta E = 0{,}3$) są **niepolarne**, a trzy małe grupy estrowe są schowane po jednej stronie cząsteczki. Tłuszcze nie tworzą wiązań wodorowych między sobą. Przyciągają się za to słabymi, krótkodystansowymi **oddziaływaniami van der Waalsa** (wynikającymi z chwilowych drgań chmur elektronowych sąsiadujących atomów).
@@ -112,7 +164,7 @@ Jedno pojedyncze oddziaływanie van der Waalsa jest mikroskopijnie słabe – ja
 ```callout
 kind: ciekawostka
 title: 'Dlaczego olej kokosowy jest stały, a olej z ryb arktycznych ciekły?'
-text: 'Często słyszy się uproszczenie: „tłuszcze roślinne są ciekłe, a zwierzęce stałe”. Chemia zna świetne wyjątki, które bezbłędnie potwierdzają naszą regułę budowy! **Olej kokosowy** i **masło kakaowe** są w $100\%$ roślinne, a jednak w temperaturze pokojowej są **stałe** – bo zawierają aż ok. $85\text{–}90\%$ nasyconych reszt kwasowych (prostych łańcuchów). Z kolei **tran (olej rybi)** jest tłuszczem zwierzęcym, a mimo to pozostaje **ciekły** nawet w lodowatych wodach Arktyki – ponieważ ryby gromadzą kwasy wielonienasycone (np. omega-3) z kilkoma kolankami *cis* w jednym łańcuchu. Gdyby ich błony komórkowe i zapasy tłuszczu zbudowane były z prostych łańcuchów nasyconych, ryba w wodzie o temperaturze $2^\circ\text{C}$ zesztywniałaby jak masło w lodówce!'
+text: 'Często słyszy się uproszczenie: „tłuszcze roślinne są ciekłe, a zwierzęce stałe”. Chemia zna świetne wyjątki, które bezbłędnie potwierdzają naszą regułę budowy! **Olej kokosowy** i **masło kakaowe** są w $100\%$ roślinne, a jednak w temperaturze pokojowej są **stałe** – bo przeważają w nich nasycone reszty kwasowe, czyli proste łańcuchy (w oleju kokosowym to aż ok. $85\text{–}90\%$, w maśle kakaowym ok. $60\%$). Z kolei **tran (olej rybi)** jest tłuszczem zwierzęcym, a mimo to pozostaje **ciekły** nawet w lodowatych wodach Arktyki – ponieważ ryby gromadzą kwasy wielonienasycone (np. omega-3) z kilkoma kolankami *cis* w jednym łańcuchu. Gdyby ich błony komórkowe i zapasy tłuszczu zbudowane były z prostych łańcuchów nasyconych, ryba w wodzie o temperaturze $2^\circ\text{C}$ zesztywniałaby jak masło w lodówce!'
 ```
 
 ```steps
@@ -141,6 +193,47 @@ $$
 $$
 
 Co dzieje się na poziomie molekularnym? Sztywne kolanka *cis* znikają, łańcuchy się **prostują**, zaczynają ściśle przylegać do siebie i ciekły trioleinian zamienia się w stały tristearynian!
+
+Zobacz na rysunku, co uwodornienie robi z kształtem łańcuchów.
+
+```scene
+model: chemia/cis-tluszcze-i-micele-mydla
+title: 'Uwodornienie prostuje kolanka'
+caption: 'Włącz i wyłącz uwodornienie. Model płaski i umowny – same „ogony” reszt kwasowych, po pięć łańcuchów.'
+height: 520
+markers: false
+params: { widok: upakowanie, przyklad: tluszcz }
+controls:
+  - { id: uwodornienie, label: 'Uwodornienie (H₂, katalizator Ni)', type: toggle, value: false }
+  - { id: temperatura, label: Temperatura, type: slider, min: -20, max: 100, step: 1, value: 20, unit: "°C" }
+steps:
+  - title: Ciekły olej w 20 °C
+    text: 'Na dole trioleinian glicerolu: łańcuchy z kolankami *cis*, mało styków, ciecz.'
+    state: { temperatura: 20, uwodornienie: false, liczby: true }
+    focus: lancuch-cis
+  - title: Wodór przyłącza się do C=C
+    text: 'Każde wiązanie podwójne przyłącza cząsteczkę $\text{H}_2$ i staje się pojedynczym. Znika blokada obrotu – łańcuch się prostuje.'
+    state: { temperatura: 20, uwodornienie: true, liczby: true }
+    focus: lancuch-cis
+  - title: Ten sam tłuszcz co u góry
+    text: 'Proste łańcuchy układają się ciasno, styków przybywa. Z trioleinianu powstał tristearynian – w $20^\circ\text{C}$ ciało stałe.'
+    state: { temperatura: 20, uwodornienie: true, liczby: true }
+    focus: styki
+  - title: Sprawdź na termometrze
+    text: 'Po uwodornieniu oba tłuszcze topnieją w tej samej temperaturze. Przesuń suwak i znajdź ją.'
+    state: { temperatura: 60, uwodornienie: true, liczby: true }
+    focus: termometr
+parts:
+  - id: lancuch-cis
+    name: Łańcuchy oleju
+    text: 'Przed uwodornieniem zgięte w miejscu wiązania *cis*, po uwodornieniu proste.'
+  - id: styki
+    name: Styki
+    text: 'Atomy węgla, które mają tuż obok sąsiednią cząsteczkę.'
+  - id: termometr
+    name: Skala temperatury
+    text: 'Pokazuje bieżącą temperaturę i temperatury topnienia.'
+```
 
 ### Dlaczego tłuszcze trans są groźne dla zdrowia?
 

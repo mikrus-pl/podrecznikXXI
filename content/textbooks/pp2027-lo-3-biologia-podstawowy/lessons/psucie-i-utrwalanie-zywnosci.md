@@ -11,7 +11,7 @@ goals:
 keywords: [psucie żywności, aktywność wody, pasteryzacja, UHT, liofilizacja, przetrwalniki bakterii, atmosfera modyfikowana MAP, trwałość żywności]
 ---
 
-## Zagadka trzech kartonów i jednej maliny
+## Zagadka dwóch kartonów i jednej maliny
 
 Wchodzisz do sklepu i widzisz dwa produkty, które nie zawierają ani jednego chemicznego konserwantu: świeże mleko stojące w lodówce (ważne tylko $7$ dni) oraz mleko w kartonie z napisem **UHT** stojące w ciepłej alejce (ważne aż $6$ miesięcy). Obok na półce leżą liofilizowane maliny – lekkie jak styropian, intensywnie czerwone i chrupiące, które przetrwają w szafce nawet kilka lat bez utraty smaku.
 
@@ -34,6 +34,90 @@ text: 'Skropienie jabłka sokiem z cytryny atakuje mechanizm brązowienia z dwó
 ## Cztery nogi stołu: czego potrzebują bakterie i pleśnie?
 
 Aby bakteria podzieliła się co $20\text{–}30$ minut i w ciągu jednego dnia zamieniła świeżą kanapkę w źródło zatrucia, potrzebuje czterech rzeczy naraz. Wyobraź sobie stół stojący na czterech nogach – **każda metoda utrwalania żywności polega na podcięciu jednej lub kilku z tych nóg!**
+
+```scene
+model: biologia/utrwalanie-zywnosci
+title: Cztery nogi stołu – co podcina każda metoda?
+caption: 'Schemat: drobnoustroje pod lupą ogromnie powiększone, ich liczba umowna. Różowe cięcie = metoda blokuje ten warunek, przerywana bursztynowa noga = tylko go osłabia. Wartości, trwałość i wpływ na smak – z tej lekcji.'
+height: 470
+start: steps
+params: { metoda: blat }
+steps:
+  - title: Stół stoi pewnie
+    text: 'Świeży produkt na blacie: dużo wolnej wody ($a_w$ 0,98–0,99), 22 °C, odczyn bliski obojętnego i tlen. Wszystkie cztery nogi są całe – bakterie (różowe pałeczki) dzielą się co 20–30 minut.'
+    state: { metoda: blat }
+  - title: 'Lodówka: pauza, nie stop'
+    text: 'W 0–4 °C noga „temperatura” jest tylko **osłabiona**: cząsteczki zwalniają, bakterie dzielą się bardzo wolno, ale zimnolubne wciąż pracują. Stąd zaledwie kilka dni trwałości.'
+    focus: temperatura
+    state: { metoda: lodowka }
+  - title: Mrożenie
+    text: '−18 °C i woda zamieniona w lód – dwie nogi podcięte. Drobnoustroje **śpią** (szare), ale żyją: po rozmrożeniu się obudzą.'
+    state: { metoda: mrozenie }
+  - title: Pasteryzacja
+    text: '72 °C przez ok. 15 s zabija formy aktywne bakterii. **Przetrwalniki** (bursztynowe owale z grubą osłoną) przeżywają – dlatego mleko pasteryzowane musi stać w lodówce.'
+    focus: przetrwalniki
+    state: { metoda: pasteryzacja }
+  - title: UHT
+    text: '135–150 °C przez 2–4 s niszczy także przetrwalniki. W jałowym, szczelnym kartonie mleko wytrzyma 3–6 miesięcy bez lodówki i bez konserwantów.'
+    state: { metoda: uht }
+  - title: Liofilizacja
+    text: 'Zamrożony owoc w próżni: lód sublimuje, $a_w$ spada poniżej 0,20, a wysokiej temperatury nie ma. Zostaje kształt, aromat i 90–95% witamin.'
+    focus: woda
+    state: { metoda: liofilizacja }
+  - title: Kiszenie i MAP
+    text: 'Kiszenie podcina naraz pH (kwas mlekowy, pH 3,5–3,8) i tlen (zalewa) – a bakterie mlekowe (miętowe) pracują dalej. Przełącz na „próżnia / MAP”: tam podcięty jest sam tlen.'
+    state: { metoda: kiszenie }
+  - title: Twoja kolej
+    text: 'Porównaj suszenie i „cukier albo sól”. Którą nogę podcinają obie metody? Czym różnią się dla witaminy C – i co robi gęsty syrop z komórką bakterii?'
+    state: { metoda: suszenie }
+parts:
+  - id: blat
+    name: Rozwój mikroorganizmów
+    text: 'Blat stołu stoi na czterech warunkach naraz. Wystarczy podciąć jedną nogę, żeby rozwój się zatrzymał.'
+  - id: woda
+    name: Woda (aktywność wody)
+    text: 'Liczy się woda **wolna**, a nie cała. Większość bakterii przestaje się dzielić poniżej $a_w$ 0,90, najbardziej odporne pleśnie i drożdże – poniżej 0,60–0,65.'
+  - id: temperatura
+    name: Temperatura
+    text: 'Najszybszy rozwój w strefie ok. 5–60 °C. Chłód tylko spowalnia, wysoka temperatura zabija – UHT nawet przetrwalniki.'
+  - id: ph
+    name: pH
+    text: 'Bakterie gnilne potrzebują odczynu zbliżonego do obojętnego. Kiszenie i marynowanie obniżają pH poniżej 4,0.'
+  - id: tlen
+    name: Tlen
+    text: 'Niezbędny pleśniom i bakteriom tlenowym. Próżnia i MAP (azot z CO₂) go usuwają.'
+  - id: bakterie
+    name: Bakterie (formy aktywne)
+    text: 'Różowe pałeczki. Mogą się dzielić, zwolnić, zasnąć, zginąć, wyschnąć albo stracić wodę przez plazmolizę.'
+  - id: przetrwalniki
+    name: Przetrwalniki
+    text: 'Odwodnione formy bakterii w grubej osłonie. Przeżywają 70–80 °C; niszczy je dopiero UHT albo sterylizacja.'
+  - id: plesn
+    name: Pleśń
+    text: 'Strzępki grzybów pleśniowych – organizmów tlenowych. Na blacie rosną szybko, w chłodzie wolniej.'
+  - id: trwalosc
+    name: Trwałość
+    text: 'Przykładowa trwałość produktu utrwalonego daną metodą – z tabeli w lekcji.'
+  - id: smak
+    name: Smak i witaminy
+    text: 'Cena metody: im mniej ciepła i tlenu, tym lepiej zachowane witaminy i smak.'
+controls:
+  - id: metoda
+    label: Metoda
+    type: choice
+    value: blat
+    options:
+      - { value: blat, label: na blacie }
+      - { value: lodowka, label: chłodzenie }
+      - { value: mrozenie, label: mrożenie }
+      - { value: pasteryzacja, label: pasteryzacja }
+      - { value: uht, label: UHT }
+      - { value: suszenie, label: suszenie }
+      - { value: liofilizacja, label: liofilizacja }
+      - { value: kiszenie, label: kiszenie }
+      - { value: cukier-sol, label: cukier albo sól }
+      - { value: map, label: próżnia / MAP }
+```
 
 ```text
                 ROZWOJ MIKROORGANIZMOW (PSUCIE ZYWNOSCI)

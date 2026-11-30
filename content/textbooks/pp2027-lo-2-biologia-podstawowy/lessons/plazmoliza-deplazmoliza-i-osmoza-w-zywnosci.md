@@ -84,6 +84,63 @@ done: 'Czas udokumentować obserwacje i wyciągnąć wnioski!'
 
 ### Dokumentacja i interpretacja obrazu mikroskopowego
 
+To samo doświadczenie możesz najpierw prześledzić na modelu jednej komórki.
+
+```scene
+model: biologia/blona-plynna-mozaika-i-plazmoliza
+title: Komórka skórki czerwonej cebuli w trzech roztworach
+caption: 'Model jednej komórki. Żółte kropki to cząstki substancji rozpuszczonej (jony soli albo sacharoza), błękitne strzałki – woda przechodząca przez błonę w obie strony. Grubsza strzałka oznacza większy strumień. Liczby kropek są umowne.'
+height: 470
+start: steps
+params: { widok: osmoza, komorka: cebula, roztwor: hipo }
+controls:
+  - id: roztwor
+    label: Roztwór na zewnątrz
+    type: choice
+    value: hipo
+    options: [{ value: hipo, label: hipotoniczny }, { value: izo, label: izotoniczny }, { value: hiper, label: hipertoniczny }]
+steps:
+  - title: Preparat w wodzie
+    text: 'Skrawek leży w czystej wodzie. Fioletowy protoplast wypełnia całą komórkę i napiera na ścianę (limonkowe strzałki). To **turgor**. Woda nadal przechodzi przez błonę w obie strony, ale strumienie są równe: ściana nie pozwala komórce przyjąć więcej.'
+    state: { roztwor: hipo }
+  - title: Co jest czym?
+    text: 'Zielona ramka to **ściana komórkowa**, jasna linia tuż pod nią – **błona komórkowa**, a fioletowe wnętrze – **wakuola** z barwnikiem. Kliknij każdy element w trybie „Odkrywaj”.'
+    state: { roztwor: hipo }
+  - title: Dodajemy roztwór soli
+    text: 'Pod szkiełko napływa $10\%$ roztwór $\text{NaCl}$. Na zewnątrz jest teraz dużo więcej cząstek rozpuszczonych niż w wakuoli, więc mniej wolnych cząsteczek wody uderza w błonę od zewnątrz. Strumień wody **z komórki** przeważa. Protoplast najpierw odstaje w narożnikach, potem zwija się w kulkę.'
+    state: { roztwor: hiper }
+  - title: Co wypełnia szczelinę?
+    text: 'Spójrz między ścianę a skurczony protoplast. Są tam żółte kropki, czyli roztwór z zewnątrz. Ściana przepuszcza i wodę, i sól. Zatrzymuje je dopiero błona komórkowa.'
+    focus: roztwor
+    state: { roztwor: hiper }
+  - title: Dlaczego kurczenie ustało?
+    text: 'Policz kropki w wakuoli: jest ich tyle samo co na początku, ale mają mniej miejsca. Gdy są upakowane tak gęsto jak na zewnątrz, strumienie wody znów się wyrównują i objętość przestaje się zmieniać.'
+    focus: wakuola
+    state: { roztwor: hiper }
+  - title: Przemywamy wodą
+    text: 'Roztwór soli zostaje wypłukany. Teraz więcej wolnych cząsteczek wody jest na zewnątrz, więc przeważa strumień **do komórki**. Protoplast pęcznieje i wraca do ściany – to **deplazmoliza**.'
+    state: { roztwor: hipo }
+  - title: Roztwór izotoniczny
+    text: 'A gdyby stężenie na zewnątrz było dokładnie takie jak w komórce? Wody wpływa tyle, ile wypływa. Protoplast dotyka ściany, ale na nią nie napiera – komórka jest wiotka. Tak wyglądają komórki więdnącej sałaty.'
+    state: { roztwor: izo }
+parts:
+  - id: sciana
+    name: Ściana komórkowa
+    text: 'Sztywna i w pełni przepuszczalna – przechodzi przez nią i woda, i substancje rozpuszczone. Podczas plazmolizy zostaje na miejscu i zachowuje kształt.'
+  - id: protoplast
+    name: Protoplast i błona komórkowa
+    text: 'Żywe wnętrze komórki otoczone błoną komórkową. Błona przepuszcza wodę, a zatrzymuje jony soli, sacharozę i barwnik.'
+  - id: wakuola
+    name: Wakuola
+    text: 'Wypełniona sokiem komórkowym z fioletowymi antocyjanami. To z niej wypływa najwięcej wody podczas plazmolizy.'
+  - id: roztwor
+    name: Roztwór zewnętrzny
+    text: 'Im więcej kropek, tym większe stężenie substancji rozpuszczonej. Nazwa „hipotoniczny” albo „hipertoniczny” zawsze porównuje roztwór z wnętrzem komórki.'
+  - id: woda
+    name: Przepływ wody
+    text: 'Woda przechodzi przez błonę w obie strony naraz. Przepływ netto idzie do roztworu o większym stężeniu substancji rozpuszczonych.'
+```
+
 ```text
 1. TURGOR (woda - hipotoniczny)    2. PLAZMOLIZA WKLESLA          3. PLAZMOLIZA WYPUKLA
    +-----------------------+          +-----------------------+       +-----------------------+
@@ -117,10 +174,66 @@ text: 'To klasyczne pytanie sprawdzające głębokie zrozumienie! W przestrzeni 
 
 Komórka zwierzęca – na przykład czerwona krwinka (**erytrocyt**) – **nie ma ściany komórkowej**. Zobacz, jak dramatycznie różni się los komórki roślinnej i zwierzęcej w tych samych trzech roztworach:
 
+```scene
+model: biologia/blona-plynna-mozaika-i-plazmoliza
+title: Krwinka czerwona i komórka cebuli w tych samych roztworach
+caption: 'Model bez skali. Krwinka ma tylko błonę komórkową, komórka cebuli – błonę i ścianę komórkową. Po pęknięciu krwinki scena przy zmianie roztworu pokazuje nową krwinkę.'
+height: 470
+start: steps
+params: { widok: osmoza, komorka: erytrocyt, roztwor: izo }
+controls:
+  - id: komorka
+    label: Komórka
+    type: choice
+    value: erytrocyt
+    options: [{ value: erytrocyt, label: krwinka czerwona }, { value: cebula, label: komórka cebuli }]
+  - id: roztwor
+    label: Roztwór na zewnątrz
+    type: choice
+    value: izo
+    options: [{ value: hipo, label: hipotoniczny }, { value: izo, label: izotoniczny }, { value: hiper, label: hipertoniczny }]
+steps:
+  - title: Krwinka w równowadze
+    text: 'Krwinka czerwona pływa w roztworze izotonicznym, takim jak $0{,}9\%$ $\text{NaCl}$. Wody wpływa tyle, ile wypływa, więc krwinka ma swój zwykły kształt dysku z wgłębieniem.'
+    state: { komorka: erytrocyt, roztwor: izo }
+  - title: Czysta woda
+    text: 'Na zewnątrz nie ma cząstek rozpuszczonych, więc przeważa strumień wody **do krwinki**. Krwinka pęcznieje w kulę. Nic jej nie podtrzymuje od zewnątrz, więc cienka błona w końcu pęka.'
+    state: { komorka: erytrocyt, roztwor: hipo }
+  - title: Ta sama woda, komórka cebuli
+    text: 'Komórka cebuli też wciąga wodę, ale protoplast opiera się o ścianę komórkową. Ściana przejmuje nacisk – napływ ustaje, a komórka staje się jędrna zamiast pęknąć.'
+    focus: sciana
+    state: { komorka: cebula, roztwor: hipo }
+  - title: Roztwór hipertoniczny – krwinka
+    text: 'W stężonym roztworze soli przeważa strumień wody **z krwinki**. Cała komórka się kurczy, a jej błona marszczy się w ząbki.'
+    state: { komorka: erytrocyt, roztwor: hiper }
+  - title: Roztwór hipertoniczny – cebula
+    text: 'Komórka cebuli też traci wodę, ale kurczy się tylko protoplast. Ściana zostaje na miejscu i zachowuje kształt komórki.'
+    state: { komorka: cebula, roztwor: hiper }
+  - title: Twoja kolej
+    text: 'Przełączaj komórkę i roztwór. Za każdym razem najpierw przewidź kierunek przepływu wody netto, a potem sprawdź grubość strzałek.'
+    state: { komorka: erytrocyt, roztwor: izo }
+parts:
+  - id: krwinka
+    name: Krwinka czerwona (erytrocyt)
+    text: 'Komórka zwierzęca bez ściany komórkowej. Od otoczenia oddziela ją tylko cienka błona.'
+  - id: sciana
+    name: Ściana komórkowa
+    text: 'Ma ją komórka cebuli, a krwinka nie. W wodzie chroni komórkę przed pęknięciem, w roztworze stężonym zachowuje jej kształt.'
+  - id: protoplast
+    name: Protoplast
+    text: 'Żywe wnętrze komórki roślinnej otoczone błoną komórkową.'
+  - id: roztwor
+    name: Roztwór zewnętrzny
+    text: 'Żółte kropki to cząstki substancji rozpuszczonej. W czystej wodzie nie ma ich wcale.'
+  - id: woda
+    name: Przepływ wody
+    text: 'Woda przechodzi przez błonę w obie strony. Grubsza strzałka pokazuje, który strumień przeważa.'
+```
+
 | Rodzaj roztworu | Komórka roślinna (MA ścianę celulozową) | Komórka zwierzęca, np. erytrocyt (BRAK ściany) |
 |---|---|---|
 | **Hipotoniczny** (np. czysta woda) | Woda napływa, wakuola pęcznieje, ale **ściana zatrzymuje rozrywanie** $\to$ powstaje korzystny **turgor** (komórka jędrna, NIE pęka!). | Woda napływa bez oporu ściany $\to$ krwinka pęcznieje jak balon i **pęka** (**liza**, u erytrocytów zwana **hemolizą**!). |
-| **Izotoniczny** (np. $0{,}9\%$ $\text{NaCl}$ dla człowieka) | Woda wpływa i wypływa w tym samym tempie $\to$ komórka wiotka (ciśnienie turgorowe spada do zera). | Idealny stan równowagi – erytrocyt zachowuje prawidłowy, dwuwklęsły kształt dysku. |
+| **Izotoniczny** (stężenie jak wewnątrz komórki) | Dla cebuli: roztwór o stężeniu równym stężeniu soku komórkowego. Woda wpływa i wypływa w tym samym tempie $\to$ komórka wiotka (ciśnienie turgorowe spada do zera). | Dla człowieka: np. $0{,}9\%$ $\text{NaCl}$. Idealny stan równowagi – erytrocyt zachowuje prawidłowy, dwuwklęsły kształt dysku. |
 | **Hipertoniczny** (np. $10\%$ $\text{NaCl}$) | Woda wypływa $\to$ protoplast odkleja się od sztywnej ściany (**plazmoliza**), ale sama ściana zachowuje kształt. | Woda wypływa $\to$ cała komórka marszczy się i kurczy jak suszona śliwka (**krenacja**). |
 
 ```callout
@@ -211,7 +324,7 @@ questions:
 ## Podsumowanie
 
 - **Osmoza** to bierna dyfuzja wody przez błonę półprzepuszczalną z roztworu **hipotonicznego** (więcej wolnych cząsteczek wody) do **hipertonicznego** (mniej wolnych cząsteczek wody, bo woda oblepia rozpuszczone cząstki).
-- W roztworze hipertonicznym żywa komórka roślinna traci wodę i ulega **plazmolizie** (protoplast odkleja się od ściany: najpierw wklęsłej, potem wypukłej), a po przemyciu czystą wodą odzyskuje wodę i **turgor** w procesie **deplazmolizy**.
+- W roztworze hipertonicznym żywa komórka roślinna traci wodę i ulega **plazmolizie** (protoplast odkleja się od ściany: plazmoliza jest najpierw wklęsła, potem wypukła), a po przemyciu czystą wodą odzyskuje wodę i **turgor** w procesie **deplazmolizy**.
 - Przestrzeń między ścianą komórkową a skurczonym protoplastem wypełnia **roztwór hipertoniczny**, ponieważ ściana celulozowa jest w pełni przepuszczalna, a półprzepuszczalna jest dopiero błona komórkowa.
 - Komórka zwierzęca (bez ściany) w czystej wodzie ulega rozerwaniu (**liza / hemoliza**), dlatego płyny dożylne muszą być **izotoniczne** (np. $0{,}9\%$ $\text{NaCl}$).
 - **Solenie, peklowanie i konserwowanie dużą ilością cukru** wykorzystuje osmozę do tworzenia silnie hipertonicznego środowiska, które odwadnia i zatrzymuje rozwój bakterii oraz pleśni.

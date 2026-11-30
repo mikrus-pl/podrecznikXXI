@@ -33,6 +33,49 @@ Zanim pojawi się jakikolwiek wzór, przyjrzyj się, co tak naprawdę dzieje si�
 
 Załóżmy, że rano kompletujesz strój z **3 koszulek** (biała, czarna, niebieska) **i** **4 par spodni** (dżinsy, dresy, szorty, chinosy). Kompletny strój wymaga podjęcia **dwóch decyzji po kolei**: najpierw wybierasz koszulkę, **i** potem wybierasz spodnie.
 
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: Koszulki i spodnie – drzewko i tabelka
+caption: 'Suwak „Etap” rozgałęzia drzewko krok po kroku. Kliknij końcówkę gałęzi albo pole tabelki – zobaczysz, który to strój.'
+height: 470
+params: { temat: stroj, m: 3, n: 4 }
+controls:
+  - id: widok
+    label: Rysunek
+    type: choice
+    value: drzewko
+    options:
+      - { value: drzewko, label: drzewko }
+      - { value: tabelka, label: tabelka }
+  - { id: etap, label: Etap, type: slider, min: 0, max: 2, step: 1, value: 0 }
+steps:
+  - title: Pierwsza decyzja
+    text: 'Najpierw wybierasz koszulkę – trzy gałęzie.'
+    state: { widok: drzewko, etap: 1 }
+  - title: Druga decyzja – dla każdej koszulki
+    text: 'Z końca **każdej** gałęzi wychodzą $4$ gałęzie spodni. Zamiast $4 + 4 + 4$ liczysz $3 \cdot 4 = 12$.'
+    state: { widok: drzewko, etap: 2 }
+  - title: Ten sam wynik w tabelce
+    text: 'Wiersze to koszulki, kolumny to spodnie. Prostokąt $3 \times 4$ ma $12$ pól – tyle, ile końcówek drzewka.'
+    state: { widok: tabelka, etap: 2 }
+  - title: Jeden konkretny strój
+    text: 'Strój nr $7$: czarna koszulka i szorty – w drzewku jedna ścieżka, w tabelce jedno pole.'
+    state: { widok: drzewko, etap: 2, zaznacz: 7 }
+parts:
+  - id: wzor
+    name: Reguła mnożenia
+    text: 'Liczba możliwości na 1. etapie razy liczba możliwości na 2. etapie.'
+  - id: etap1
+    name: Koszulki
+    text: 'Pierwszy etap – $3$ możliwości.'
+  - id: etap2
+    name: Spodnie
+    text: 'Drugi etap – dla każdej koszulki te same $4$ możliwości.'
+  - id: licznik
+    name: Numery strojów
+    text: 'Każda końcówka drzewka to inny strój.'
+```
+
 Zobacz na schemacie, jak wygląda drzewo wszystkich możliwości:
 
 ```text
@@ -95,6 +138,55 @@ Wynik z pierwszego wiersza ($900$) warto natychmiast sprawdzić na chłopski roz
 Teraz zmierz się z klasycznym zadaniem, na którym potyka się zaskakująco wiele osób:
 
 > **Ile jest liczb 3-cyfrowych parzystych o różnych cyfrach?**
+
+Najpierw zobacz tę pułapkę na liczbach dwucyfrowych – w tabelce $10 \times 10$ widać je wszystkie naraz.
+
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: Tabelka liczb dwucyfrowych i pułapka z zerem
+caption: 'Wiersz – cyfra dziesiątek, kolumna – cyfra jedności. Przekreślone pola odpadają; kliknij pole, żeby zobaczyć dlaczego.'
+height: 470
+params: { widok: drzewko, temat: cyfry }
+controls:
+  - id: warunek
+    label: Jakie liczby?
+    type: choice
+    value: liczba
+    options:
+      - { value: liczba, label: wszystkie }
+      - { value: liczba-rozne, label: o różnych cyfrach }
+      - { value: piatka-rozne, label: 'podzielne przez 5, różne cyfry' }
+      - { value: nieparzyste-rozne, label: 'nieparzyste, różne cyfry' }
+steps:
+  - title: Zero na początku odpada
+    text: 'Wiersz „$0$” to liczby jednocyfrowe. Zostaje $9 \cdot 10 = 90$ liczb dwucyfrowych.'
+    state: { warunek: liczba, ukryj: false }
+  - title: Różne cyfry
+    text: 'Odpada jeszcze przekątna ($11, 22, \ldots$). Jedności: $10$ cyfr minus ta z dziesiątek – nadal $9$, bo zero wraca do gry: $9 \cdot 9 = 81$.'
+    state: { warunek: liczba-rozne, ukryj: false }
+  - title: Podzielne przez 5 – dwie kolumny
+    text: 'Zostają kolumny $0$ i $5$. W kolumnie $0$ pasuje $9$ liczb, w kolumnie $5$ tylko $8$ – odpada $05$ i $55$. Jedno mnożenie nie wpisze naraz $9$ i $8$, więc dodajemy przypadki: $9 + 8 = 17$.'
+    state: { warunek: piatka-rozne, ukryj: false }
+  - title: Nieparzyste – bez przypadków
+    text: 'Na końcu stoi $1, 3, 5, 7$ albo $9$ – nigdy zero. W każdej kolumnie odpada tyle samo pól: $5 \cdot 8 = 40$.'
+    state: { warunek: nieparzyste-rozne, ukryj: false }
+  - title: Twoja kolej
+    text: 'Najpierw policz w myślach: ile liczb dwucyfrowych o różnych cyfrach dzieli się przez $5$? Wyniki są zakryte – sprawdź, klikając pola.'
+    state: { warunek: piatka-rozne, ukryj: true }
+parts:
+  - id: wzor
+    name: Rachunek
+    text: 'Reguła mnożenia albo – gdy liczba możliwości zależy od innej cyfry – suma rozłącznych przypadków.'
+  - id: cyfry-pierwsze
+    name: Cyfra dziesiątek
+    text: 'Wiersze tabelki. Zero odpada.'
+  - id: cyfry-drugie
+    name: Cyfra jedności
+    text: 'Kolumny tabelki. Zero wolno.'
+  - id: pola
+    name: Pola tabelki
+    text: 'Każde pole to jedna liczba. Kliknij przekreślone – scena powie, dlaczego odpada.'
+```
 
 Spróbuj najpierw zobaczyć, **dlaczego naiwne jedno pudełko na końcu zawodzi**. Liczba jest parzysta, gdy jej ostatnia cyfra należy do zbioru $\{0, 2, 4, 6, 8\}$ (5 możliwości). W zadaniach z warunkami zaczynamy wypełniać pudełka od pozycji z najsilniejszym ograniczeniem. Gdy jednak wpiszesz $[5]$ w ostatnie pudełko (jedności) i przejdziesz do pierwszego pudełka (setki), trafiasz na zgrzyt:
 

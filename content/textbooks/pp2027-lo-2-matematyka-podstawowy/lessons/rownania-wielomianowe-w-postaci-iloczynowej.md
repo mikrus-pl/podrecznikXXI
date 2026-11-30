@@ -59,6 +59,61 @@ text: |
 
 ### Rozgrzewka: czynniki liniowe i stała przed nawiasami
 
+```scene
+model: matematyka/iloczyn-rowny-zero-i-dziedzina
+title: Każdy czynnik osobno, wszystkie razem na osi
+caption: 'Czynniki odsłaniasz po kolei (przycisk „Dalej” albo klik w wiersz). Rozwiązania każdego czynnika spadają na wspólną oś.'
+height: 440
+params: { tryb: czynniki, rownanie: liniowe, etap: 0 }
+controls:
+  - id: rownanie
+    label: Równanie
+    type: choice
+    value: liniowe
+    options: [{ value: liniowe, label: "−4(x − 3)(2x + 5)(7 − x)" }, { value: x4-9x2, label: "x⁴ − 9x²" }]
+  - { id: etap, label: Odsłonięte czynniki, type: slider, min: 0, max: 4, step: 1, value: 0 }
+steps:
+  - title: Iloczyn równy zero
+    text: 'Cztery czynniki: liczba $-4$ i trzy nawiasy. Iloczyn może być zerem tylko wtedy, gdy zerem jest któryś czynnik.'
+    focus: rownanie
+    state: { rownanie: liniowe, etap: 0 }
+  - title: Stała nic nie daje
+    text: '$-4$ nigdy nie jest zerem, więc nie dokłada żadnego rozwiązania.'
+    focus: czynniki
+    state: { rownanie: liniowe, etap: 1 }
+  - title: Trzy małe równania
+    text: 'Każdy nawias osobno: $x = 3$, $x = -\frac{5}{2}$, $x = 7$. Spójnik „lub” zbiera je na jednej osi.'
+    focus: pierwiastki
+    state: { rownanie: liniowe, etap: 4 }
+  - title: 'x⁴ − 9x² = 0 – najpierw wyłącz x²'
+    text: 'Po wyłączeniu $x^2$ pierwszy czynnik daje $x = 0$. Ten pierwiastek znika, gdy ktoś podzieli równanie przez $x^2$.'
+    focus: czynniki
+    state: { rownanie: x4-9x2, etap: 1 }
+  - title: Trzy rozwiązania, nie dwa
+    text: 'Drugi czynnik $x^2 - 9 = 0$ daje $-3$ i $3$. Razem z zerem: $x \in \{-3, 0, 3\}$.'
+    focus: rozwiazanie
+    state: { rownanie: x4-9x2, etap: 2 }
+parts:
+  - id: rownanie
+    name: Równanie
+    text: 'Po lewej czysty iloczyn, po prawej zero – tylko wtedy wolno rozbić równanie na czynniki.'
+  - id: czynniki
+    name: Czynniki
+    text: 'Każdy czynnik przyrównujemy do zera osobno. Kliknij wiersz, żeby go odsłonić.'
+  - id: os
+    name: Wspólna oś
+    text: 'Rozwiązania wszystkich czynników lądują na jednej osi – „lub” to suma zbiorów.'
+  - id: pierwiastki
+    name: Rozwiązania
+    text: 'Każda liczba, która zeruje choć jeden czynnik, zeruje cały iloczyn.'
+  - id: rozwiazanie
+    name: Zbiór rozwiązań
+    text: 'Wszystkie znalezione liczby razem, w kolejności rosnącej.'
+  - id: przyciski
+    name: Przyciski
+    text: '„Dalej” odsłania kolejny czynnik.'
+```
+
 Zobacz, jak błyskawicznie działa ta reguła dla czynników pierwszego stopnia (liniowych):
 
 ```derivation
@@ -141,6 +196,46 @@ result: 'Równanie ma dokładnie **trzy** rozwiązania: $x \in \{-3,\; 0,\; 3\}$
 
 ## Czynnik x² − a = 0: trzy oblicza kwadratu
 
+```scene
+model: matematyka/iloczyn-rowny-zero-i-dziedzina
+title: 'x² = a: ile razy prosta spotka parabolę?'
+caption: 'Rozwiązania równania x² = a to miejsca, w których pozioma prosta y = a przecina parabolę y = x². Przesuwaj suwak a.'
+height: 440
+params: { tryb: potega, stopien: 2, a: 9 }
+controls:
+  - { id: a, label: a, type: slider, min: -10, max: 27, step: 1, value: 9 }
+steps:
+  - title: a > 0 – dwa punkty
+    text: 'Prosta $y = 9$ przecina parabolę dwa razy: $x = -3$ i $x = 3$, bo $(-3)^2 = 3^2 = 9$.'
+    focus: przeciecia
+    state: { tryb: potega, stopien: 2, a: 9 }
+  - title: Liczba, która nie jest kwadratem
+    text: 'Dla $a = 5$ nadal dwa punkty: $x = -\sqrt{5}$ i $x = \sqrt{5} \approx 2{,}24$ – liczby niewymierne.'
+    focus: przeciecia
+    state: { tryb: potega, stopien: 2, a: 5 }
+  - title: a = 0 – jeden punkt
+    text: 'Prosta $y = 0$ dotyka paraboli tylko w wierzchołku: $x^2 = 0$ tylko dla $x = 0$.'
+    focus: przeciecia
+    state: { tryb: potega, stopien: 2, a: 0 }
+  - title: a < 0 – ani jednego
+    text: '$x^2 + 4 = 0$, czyli $x^2 = -4$: prosta biegnie pod parabolą, bo kwadrat nigdy nie jest ujemny.'
+    focus: prosta
+    state: { tryb: potega, stopien: 2, a: -4 }
+parts:
+  - id: wykres
+    name: Wykres potęgi
+    text: 'Lewa strona równania jako funkcja.'
+  - id: prosta
+    name: Prawa strona
+    text: 'Pozioma prosta na wysokości prawej strony.'
+  - id: przeciecia
+    name: Punkty przecięcia
+    text: 'Każde przecięcie to jedno rozwiązanie – pierwsza współrzędna punktu.'
+  - id: rozwiazanie
+    name: Rozwiązania
+    text: 'Zapis rozwiązań i ich liczba.'
+```
+
 W naszym równaniu pojawił się czynnik postaci $x^2 - a = 0$ (gdzie $a$ jest liczbą całkowitą, choć cała zasada działa dla dowolnej liczby rzeczywistej $a$). Przerzucając $a$ na prawą stronę, pytamy po prostu:
 
 $$
@@ -178,6 +273,42 @@ text: |
 ```
 
 ## Czynnik x³ − b = 0: dlaczego trzecia potęga ZAWSZE daje jedno rozwiązanie?
+
+```scene
+model: matematyka/iloczyn-rowny-zero-i-dziedzina
+title: 'x³ = b: zawsze dokładnie jeden punkt'
+caption: 'Wykres y = x³ rośnie od −∞ do +∞, więc każdą poziomą prostą y = b przecina dokładnie raz. Przesuwaj suwak b.'
+height: 440
+params: { tryb: potega, stopien: 3, a: 27 }
+controls:
+  - { id: a, label: b, type: slider, min: -27, max: 27, step: 1, value: 27 }
+steps:
+  - title: b = 27
+    text: 'Jedno przecięcie: $x = 3$. Liczba $-3$ nie pasuje, bo $(-3)^3 = -27$.'
+    focus: przeciecia
+    state: { tryb: potega, stopien: 3, a: 27 }
+  - title: b < 0 też ma rozwiązanie
+    text: '$x^3 + 8 = 0$, czyli $x^3 = -8$: prosta pod osią i tak przecina wykres – w $x = -2$. Trzeci minus zostaje.'
+    focus: przeciecia
+    state: { tryb: potega, stopien: 3, a: -8 }
+  - title: Liczba, która nie jest sześcianem
+    text: 'Dla $b = 5$ rozwiązaniem jest $\sqrt[3]{5} \approx 1{,}71$ – jedno, bez żadnego „$\pm$”.'
+    focus: rozwiazanie
+    state: { tryb: potega, stopien: 3, a: 5 }
+parts:
+  - id: wykres
+    name: Wykres potęgi
+    text: 'Lewa strona równania jako funkcja.'
+  - id: prosta
+    name: Prawa strona
+    text: 'Pozioma prosta na wysokości prawej strony.'
+  - id: przeciecia
+    name: Punkty przecięcia
+    text: 'Każde przecięcie to jedno rozwiązanie – pierwsza współrzędna punktu.'
+  - id: rozwiazanie
+    name: Rozwiązania
+    text: 'Zapis rozwiązań i ich liczba.'
+```
 
 Teraz podnieśmy stawkę do trzeciej potęgi: $x^3 - b = 0$, czyli:
 
@@ -232,6 +363,56 @@ Porównaj w jednym miejscu różnicę między potęgą parzystą a nieparzystą:
 ## Wszystko razem – pełny przykład krok po kroku
 
 Rozwiążmy równanie, które łączy wszystkie poznane elementy naraz:
+
+$$
+-2x^3(3x - 6)(x^2 - 7)(x^2 + 9)(x^3 + 27) = 0
+$$
+
+```scene
+model: matematyka/iloczyn-rowny-zero-i-dziedzina
+title: Sześć czynników, pięć rozwiązań
+caption: 'Odsłaniaj czynniki przyciskiem „Dalej” albo kliknięciem w wiersz. Czynnik bez rozwiązań nie kasuje pozostałych.'
+height: 440
+params: { tryb: czynniki, rownanie: wszystko, etap: 0 }
+controls:
+  - { id: etap, label: Odsłonięte czynniki, type: slider, min: 0, max: 6, step: 1, value: 0 }
+steps:
+  - title: Czysty iloczyn i zero
+    text: 'Stała, jednomian, czynnik liniowy, dwa kwadratowe i sześcienny – każdy sprawdzamy osobno.'
+    focus: rownanie
+    state: { etap: 0 }
+  - title: Stała, x³ i 3x − 6
+    text: '$-2$ nie daje nic, $x^3 = 0$ daje $0$, $3x - 6 = 0$ daje $2$.'
+    focus: czynniki
+    state: { etap: 3 }
+  - title: Dwa czynniki kwadratowe
+    text: '$x^2 = 7$ daje $\pm\sqrt{7}$, a $x^2 = -9$ – nic. Pusty czynnik po prostu nie dokłada liczb.'
+    focus: czynniki
+    state: { etap: 5 }
+  - title: Sześcian i zbiór rozwiązań
+    text: '$x^3 = -27$ daje $-3$. Razem pięć liczb: $\{-3, -\sqrt{7}, 0, 2, \sqrt{7}\}$.'
+    focus: rozwiazanie
+    state: { etap: 6 }
+parts:
+  - id: rownanie
+    name: Równanie
+    text: 'Po lewej czysty iloczyn, po prawej zero – tylko wtedy wolno rozbić równanie na czynniki.'
+  - id: czynniki
+    name: Czynniki
+    text: 'Każdy czynnik przyrównujemy do zera osobno. Kliknij wiersz, żeby go odsłonić.'
+  - id: os
+    name: Wspólna oś
+    text: 'Rozwiązania wszystkich czynników lądują na jednej osi – „lub” to suma zbiorów.'
+  - id: pierwiastki
+    name: Rozwiązania
+    text: 'Każda liczba, która zeruje choć jeden czynnik, zeruje cały iloczyn.'
+  - id: rozwiazanie
+    name: Zbiór rozwiązań
+    text: 'Wszystkie znalezione liczby razem, w kolejności rosnącej.'
+  - id: przyciski
+    name: Przyciski
+    text: '„Dalej” odsłania kolejny czynnik.'
+```
 
 ```derivation
 title: 'Przykład 3 – Równanie łączące wszystkie typy czynników'

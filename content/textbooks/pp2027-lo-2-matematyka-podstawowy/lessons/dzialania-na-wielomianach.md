@@ -138,6 +138,68 @@ $$
 
 Minus przed nawiasem **zmienia znak każdego wyrazu w środku**, a nie tylko pierwszego! Prześledź to krok po kroku na konkretnym przykładzie.
 
+```scene
+model: matematyka/tabelka-mnozenia-wielomianow
+title: Minus przed nawiasem odwraca każdy znak
+caption: 'Wyrazy ustawione w kolumnach tych samych potęg. Przyciski „Dalej” i „Wstecz” w scenie prowadzą przez opuszczanie nawiasu i redukcję; pod rysunkiem możesz zamienić odejmowanie na dodawanie.'
+height: 440
+params: { tryb: roznica, w: "2x^3-5x^2+x-4", q: "2x^3+3x^2-6x+2", dzialanie: "-", etap: 0 }
+controls:
+  - id: etap
+    label: Etap
+    type: choice
+    value: 0
+    options: [{ value: 0, label: zapis }, { value: 1, label: bez nawiasu }, { value: 2, label: kolumny }, { value: 3, label: wynik }]
+  - id: dzialanie
+    label: Działanie
+    type: choice
+    value: "-"
+    options: [{ value: "-", label: "W − Q" }, { value: "+", label: "W + Q" }]
+steps:
+  - title: Cały Q w nawiasie
+    text: 'Odejmujemy **cały** wielomian $Q(x)$, więc stoi w nawiasie, a przed nawiasem – minus.'
+    focus: wiersz-q
+    state: { etap: 0, dzialanie: "-" }
+  - title: Każdy znak na przeciwny
+    text: 'Minus przed nawiasem to mnożenie przez $(-1)$: wszystkie cztery wyrazy $Q$ zmieniają znak – $-2x^3 - 3x^2 + 6x - 2$. Zmienione znaki świecą na różowo.'
+    focus: znaki
+    state: { etap: 1, dzialanie: "-" }
+  - title: Redukcja w kolumnach
+    text: 'W każdej kolumnie ta sama potęga: $2x^3 - 2x^3 = 0$, $-5x^2 - 3x^2 = -8x^2$, $x + 6x = 7x$, $-4 - 2 = -6$.'
+    focus: kolumny
+    state: { etap: 2, dzialanie: "-" }
+  - title: Stopień spadł
+    text: 'Wynik $-8x^2 + 7x - 6$ ma stopień $2$, choć oba wielomiany miały stopień $3$ – wyrazy z $x^3$ zniosły się.'
+    focus: wynik
+    state: { etap: 3, dzialanie: "-" }
+  - title: A gdyby był plus?
+    text: 'Przy $W + Q$ nawias opuszczamy bez zmiany znaków: $4x^3 - 2x^2 - 5x - 2$, stopień zostaje $3$.'
+    focus: wynik
+    state: { etap: 3, dzialanie: "+" }
+parts:
+  - id: naglowek
+    name: Działanie
+    text: 'Oba wielomiany w nawiasach i podpowiedź, co robi znak przed nawiasem.'
+  - id: kolumny
+    name: Kolumny potęg
+    text: 'Wyrazy podobne stoją jeden pod drugim – łączymy tylko te z tej samej kolumny.'
+  - id: wiersz-w
+    name: Wielomian W
+    text: 'Pierwszy wielomian – jego znaki zostają bez zmian.'
+  - id: wiersz-q
+    name: Wielomian Q w nawiasie
+    text: 'Przed nawiasem minus: dotyczy każdego wyrazu w środku, nie tylko pierwszego.'
+  - id: znaki
+    name: Po opuszczeniu nawiasu
+    text: 'Każdy wyraz $Q$ z przeciwnym znakiem.'
+  - id: wynik
+    name: Wynik
+    text: 'Suma w kolumnach i stopień wyniku.'
+  - id: przyciski
+    name: Przyciski
+    text: '„Dalej” i „Wstecz” prowadzą przez kolejne etapy.'
+```
+
 ```derivation
 title: 'Przykład – Odejmowanie wielomianów bez błędów znakowych: W(x) - Q(x)'
 intro: 'Dane są wielomiany $W(x) = 2x^3 - 5x^2 + x - 4$ oraz $Q(x) = 2x^3 + 3x^2 - 6x + 2$. Obliczamy różnicę $W(x) - Q(x)$.'
@@ -172,6 +234,63 @@ Sprawdźmy ją od razu na wymagającym przykładzie wielomianu dwóch zmiennych:
 $$
 (2x - y)(x^2 + 3xy - y^2)
 $$
+
+```scene
+model: matematyka/tabelka-mnozenia-wielomianow
+title: Metoda prostokąta
+caption: 'Wyrazy pierwszego czynnika z lewej, drugiego u góry – każda kratka to jeden iloczyn. Przyciski w scenie (albo wybór etapu pod nią) prowadzą od pustej tabelki do testu liczbowego.'
+height: 440
+params: { tryb: iloczyn, lewy: "2x-y", gorny: "x^2+3xy-y^2", test: "2,3", etap: 0 }
+controls:
+  - id: etap
+    label: Etap
+    type: choice
+    value: 0
+    options: [{ value: 0, label: tabelka }, { value: 1, label: iloczyny }, { value: 2, label: skosy }, { value: 3, label: wynik }, { value: 4, label: test }]
+steps:
+  - title: Sześć kratek
+    text: 'Dwa wyrazy razy trzy wyrazy to $2 \cdot 3 = 6$ iloczynów – w tabelce każdy ma swoje miejsce, żaden nie ucieknie.'
+    focus: boki
+    state: { etap: 0 }
+  - title: Wiersz razy kolumna
+    text: 'Każda kratka to wyraz z lewej razy wyraz z góry, razem ze znakami: $2x \cdot 3xy = 6x^2y$, $(-y) \cdot (-y^2) = +y^3$.'
+    focus: kratki
+    state: { etap: 1 }
+  - title: Wyrazy podobne na skosach
+    text: '$6x^2y$ i $-x^2y$ mają tę samą część literową – leżą na jednym skosie. Tak samo $-2xy^2$ i $-3xy^2$.'
+    focus: skosy
+    state: { etap: 2 }
+  - title: Redukcja i stopień
+    text: 'Skosy dają $5x^2y$ i $-5xy^2$, rogi zostają bez zmian. Wynik $2x^3 + 5x^2y - 5xy^2 + y^3$ ma stopień $1 + 2 = 3$.'
+    focus: wynik
+    state: { etap: 3 }
+  - title: Test liczbowy
+    text: 'Dla $x = 2$, $y = 3$: przed wymnożeniem $1 \cdot 13 = 13$, po wymnożeniu też $13$. Piętnaście sekund i wiadomo, że znaki są dobre.'
+    focus: test
+    state: { etap: 4 }
+parts:
+  - id: naglowek
+    name: Iloczyn
+    text: 'Dwa czynniki, a po redukcji – wynik.'
+  - id: boki
+    name: Boki prostokąta
+    text: 'Wyrazy czynników razem ze znakami: z lewej pierwszy czynnik, u góry drugi.'
+  - id: kratki
+    name: Kratki
+    text: 'Pole każdej kratki to iloczyn jej boków – „każdy z każdym”.'
+  - id: skosy
+    name: Skosy
+    text: 'Ten sam kolor = ta sama część literowa = wyrazy podobne.'
+  - id: wynik
+    name: Redukcja
+    text: 'Sumy na skosach i stopień iloczynu.'
+  - id: test
+    name: Test liczbowy
+    text: 'Ta sama wartość przed i po wymnożeniu – znak, że nic nie zginęło.'
+  - id: przyciski
+    name: Przyciski
+    text: '„Dalej” i „Wstecz” prowadzą przez kolejne etapy.'
+```
 
 Pierwszy czynnik ma $2$ wyrazy, drugi ma $3$ wyrazy, więc rysujemy prostokąt $2 \times 3$ (łącznie dokładnie $6$ kratek – od razu widzisz, że nie możesz pominąć żadnego iloczynu!). Wyrazy pierwszego wielomianu wpisujemy z lewej strony (razem ze znakami!), a wyrazy drugiego na górze:
 

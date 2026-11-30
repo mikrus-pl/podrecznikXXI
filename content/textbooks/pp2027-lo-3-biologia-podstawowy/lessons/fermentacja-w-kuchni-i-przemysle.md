@@ -42,6 +42,45 @@ Ponieważ fermentacja daje ok. $15\text{–}16$ razy mniej energii z jednej czą
 
 ## Drożdże w piekarni: skąd dziury w chlebie i dokąd znika alkohol?
 
+```scene
+model: biologia/eksperyment-drozdze
+title: Skąd gaz w cieście?
+caption: 'Model 3D – obróć go palcem albo myszą. Obie kolby stoją w ciepłej wodzie (30 °C); tempo fermentacji jest umowne. Przesuwaj czas.'
+height: 440
+start: steps
+params: { czas: 0, temperatura: 30, cukierB: false, etykiety: true }
+steps:
+  - title: Dwie kolby, jedno pytanie
+    text: 'W obu kolbach są drożdże i ciepła woda, ale **cukier** tylko w kolbie A. Na szyjki założono baloniki. Kolba B to próba kontrolna.'
+    state: { czas: 0, temperatura: 30 }
+  - title: Gaz z fermentacji
+    text: 'Bez tlenu drożdże rozkładają glukozę na **etanol i CO₂**. W kolbie A pęcherzyki gazu uchodzą z roztworu i nadmuchują balonik – w cieście ten sam CO₂ rozpycha sieć glutenu.'
+    focus: balony
+    state: { czas: 20, temperatura: 30 }
+  - title: Bez cukru – prawie nic
+    text: 'W kolbie B drożdże nie mają czego fermentować i balonik zostaje wiotki. W cieście bez dosypanego cukru paliwo daje skrobia mąki – rozcinają ją amylazy.'
+    focus: proba-kontrolna
+    state: { czas: 20, temperatura: 30 }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak czasu i porównuj pęcherzyki w obu kolbach. Po co w doświadczeniu kolba B, skoro „wiadomo”, że bez cukru nic się nie stanie?'
+    state: { czas: 0, temperatura: 30 }
+parts:
+  - id: proba-badawcza
+    name: Kolba A – z cukrem
+    text: 'Drożdże, woda i cukier. Tu zachodzi fermentacja alkoholowa.'
+  - id: proba-kontrolna
+    name: Kolba B – bez cukru
+    text: 'Te same drożdże i woda, ale bez cukru – próba kontrolna, z którą porównujemy kolbę A.'
+  - id: pecherzyki
+    name: Pęcherzyki CO₂
+    text: 'Dwutlenek węgla z fermentacji. Im szybciej pracują drożdże, tym więcej pęcherzyków.'
+  - id: balony
+    name: Baloniki
+    text: 'Zbierają gaz – im więcej CO₂, tym bardziej się nadmuchują.'
+controls:
+  - { id: czas, label: Czas, type: slider, min: 0, max: 30, step: 1, value: 0, unit: min }
+```
+
 Głównym bohaterem piekarni są **drożdże piekarskie** (*Saccharomyces cerevisiae*) – jednokomórkowe grzyby. Kiedy trafią do ciepłego, wilgotnego ciasta pozbawionego tlenu, przeprowadzają **fermentację alkoholową**:
 
 $$
@@ -85,6 +124,58 @@ $$
 ### Tajemnica niepsującej się kiszonki
 
 Na skórce każdego świeżego ogórka i na liściach kapusty żyją obok siebie dwa wrogie obozy mikroorganizmów: pożyteczne **bakterie fermentacji mlekowej** oraz groźne **bakterie gnilne i pleśnie**. Kiedy robisz kiszonkę, nie zabijasz wszystkiego wrzątkiem – zamiast tego **ustawiasz reguły gry tak, by wygrał właściwy obóz**.
+
+```scene
+model: biologia/utrwalanie-zywnosci
+title: Ogórek na blacie i w solance
+caption: 'Schemat: drobnoustroje pod lupą ogromnie powiększone. Różowe pałeczki to bakterie gnilne, strzępki – pleśń, miętowe pary – bakterie mlekowe, bursztynowe owale – przetrwalniki.'
+height: 470
+start: steps
+params: { metoda: blat }
+steps:
+  - title: Ogórek na blacie
+    text: 'Na skórce ogórka żyją bakterie gnilne i pleśnie. Na blacie mają wodę, ciepło, odczyn bliski obojętnego i tlen – wszystkie cztery nogi stołu są całe, więc ogórek gnije.'
+    state: { metoda: blat }
+  - title: Ogórek w solance
+    text: 'Pod zalewą nie ma tlenu, a bakterie mlekowe (miętowe) zamieniają cukry z soku ogórka w **kwas mlekowy**: pH spada do 3,5–3,8. Dwie nogi podcięte – bakterie gnilne zahamowane.'
+    state: { metoda: kiszenie }
+  - title: Dlaczego kwas zatrzymuje gnicie?
+    text: 'Niezdysocjowany kwas mlekowy przenika do komórek obcych bakterii, zakwasza cytoplazmę i zmienia kształt ich enzymów. Bakterie mlekowe są do kwaśnego środowiska przystosowane – przejmują słoik.'
+    focus: ph
+    state: { metoda: kiszenie }
+  - title: Przetrwalniki zostają, ale śpią
+    text: 'Przetrwalniki laseczki jadu kiełbasianego mogą być w słoiku, ale poniżej pH 4,6 nie kiełkują i nie wytwarzają toksyny.'
+    focus: przetrwalniki
+    state: { metoda: kiszenie }
+  - title: Twoja kolej
+    text: 'Przełączaj blat i solankę. Które dwie nogi stołu podcina kiszenie, a które dwie zostawia całe?'
+    state: { metoda: blat }
+parts:
+  - id: blat
+    name: Rozwój mikroorganizmów
+    text: 'Stoi na czterech warunkach: woda, temperatura, pH i tlen. Podcięcie jednej nogi zatrzymuje rozwój.'
+  - id: ph
+    name: pH
+    text: 'Kwas mlekowy obniża pH zalewy poniżej 4,0 (zwykle 3,5–3,8).'
+  - id: tlen
+    name: Tlen
+    text: 'Ciasne ubicie pod powierzchnią zalewy odcina tlen pleśniom i bakteriom tlenowym.'
+  - id: bakterie
+    name: Bakterie gnilne
+    text: 'Rozkładają białka na cuchnące związki. W kwaśnej, beztlenowej zalewie nie mogą się dzielić.'
+  - id: bakterie-mlekowe
+    name: Bakterie mlekowe
+    text: 'Leuconostoc, Lactobacillus i inne – przeprowadzają fermentację mlekową i same dobrze znoszą niskie pH.'
+  - id: przetrwalniki
+    name: Przetrwalniki
+    text: 'Odporne formy bakterii. W kiszonce przeżywają, ale w niskim pH nie kiełkują.'
+controls:
+  - id: metoda
+    label: Ogórek
+    type: choice
+    value: blat
+    options: [{ value: blat, label: na blacie }, { value: kiszenie, label: w solance (kiszenie) }]
+```
 
 ```text
   SWIEZE WARZYWA (ogorki / poszatkowana kapusta)
@@ -142,7 +233,7 @@ Współczesny przemysł zamienił gliniane dzbany i drewniane beczki na wielkie,
 
 ```callout
 kind: ciekawostka
-title: Kwas cytrynowy w twojej kuchni prawdopodobnie nigdy nie widział cytryny
+title: Kwas cytrynowy w Twojej kuchni prawdopodobnie nigdy nie widział cytryny
 text: 'Jeszcze sto lat temu kwas cytrynowy (powszechny naturalny zakwaszacz oznaczany na etykietach jako E330) otrzymywano głównie przez pracochłonne wyciskanie owoców cytrusowych. Dziś ponad $95\%$ światowej produkcji – grubo ponad $2$ miliony ton rocznie – wytwarza mikroskopijny grzyb *Aspergillus niger* w wielkich zbiornikach fermentacyjnych. Z cukru buraczanego lub kukurydzianego produkuje ten sam chemicznie związek taniej, szybciej i bez zajmowania milionów hektarów sadów.'
 ```
 

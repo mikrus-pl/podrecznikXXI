@@ -19,6 +19,63 @@ W języku potocznym mówimy wtedy, że sweter, włosy albo balonik „naelektryz
 
 ## Głębokie „dlaczego?”: czemu wędrują tylko elektrony?
 
+Zacznij od obrazu: po czym w ogóle poznajemy ładunek cząstki i dlaczego cały atom jest obojętny?
+
+```scene
+model: fizyka/po-czym-poznac-ladunek
+title: 'Proton, elektron, neutron: kto ma jaki ładunek?'
+caption: 'Przesuwaj cząstki po stole i patrz na żółte strzałki sił. Siła jest podana w jednostkach umownych (1 = siła w odległości jednej kratki). Rozmiary są umowne: elektron narysowano mniejszy, bo jest 1836 razy lżejszy od protonu.'
+height: 460
+controls:
+  - id: zrodlo
+    label: Duży ładunek
+    type: choice
+    value: plus
+    options:
+      - { value: plus, label: dodatni }
+      - { value: minus, label: ujemny }
+  - { id: atom, label: Złóż atom, type: toggle, value: false }
+steps:
+  - title: 'Proton: ładunek +e'
+    text: 'Obok dużego ładunku dodatniego leży **proton**. Żółta strzałka pokazuje siłę: proton jest odpychany. Ładunku nie widać – poznajemy go po tym, jak cząstka reaguje na inne ładunki. Proton niesie porcję $+e$.'
+    focus: proton
+    state: { pokaz: 1, zrodlo: plus, atom: false, nazwy: znaki }
+  - title: 'Elektron: ładunek −e'
+    text: 'W tej samej odległości kładziemy **elektron**. Strzałka ma **tę samą długość**, ale przeciwny zwrot – elektron jest przyciągany. Jest 1836 razy lżejszy od protonu, a mimo to jego ładunek ma dokładnie tę samą wartość: $-e$.'
+    state: { pokaz: 2, zrodlo: plus, atom: false, nazwy: znaki }
+  - title: 'Neutron: ładunek zero'
+    text: 'Przy **neutronie** nie ma żadnej strzałki. Siła elektryczna jest proporcjonalna do ładunku cząstki, a ładunek neutronu to zero – więc siły nie ma, niezależnie od odległości.'
+    state: { pokaz: 3, zrodlo: plus, atom: false, nazwy: znaki }
+  - title: Atom jest obojętny
+    text: 'Elektron otacza proton chmurą – to atom wodoru. Odpychanie protonu i przyciąganie elektronu mają równe wartości i przeciwne zwroty, więc się znoszą: $(+e) + (-e) = 0$. Tak samo jest w każdym atomie, w którym liczba protonów równa się liczbie elektronów.'
+    state: { pokaz: 3, zrodlo: plus, atom: true, nazwy: znaki }
+  - title: Atom traci elektron
+    text: 'Rozdzielamy atom. Elektron odchodzi – jest lekki i leży na zewnątrz atomu. Zostaje proton z ładunkiem $+e$, na który znów działa siła. Nikt nie dołożył tu protonu: ładunek dodatni to po prostu **niedobór elektronów**.'
+    state: { pokaz: 3, zrodlo: plus, atom: false, nazwy: znaki }
+  - title: Ujemna linijka zamiast dużego ładunku
+    text: 'Zamieniamy duży ładunek na ujemny – tak działa potarta o sweter linijka. Zwroty obu sił się odwracają: teraz to elektron jest odpychany, a proton przyciągany. Na tym odpychaniu elektronów opierają się elektryzowanie przez indukcję i polaryzacja, które poznasz niżej.'
+    state: { pokaz: 3, zrodlo: minus, atom: false, nazwy: znaki }
+parts:
+  - id: zrodlo
+    name: Duży ładunek
+    text: 'Ciało naelektryzowane, obok którego badamy cząstki. Znak zmienisz pod sceną: dodatni (niedobór elektronów) albo ujemny (nadmiar elektronów).'
+  - id: proton
+    name: Proton
+    text: 'Cząstka z jądra atomu, ładunek $+e \approx +1{,}6 \cdot 10^{-19}\text{ C}$. W ciele stałym siedzi w jądrze uwięzionym w sieci krystalicznej, więc przy elektryzowaniu nie wędruje.'
+  - id: elektron
+    name: Elektron
+    text: 'Ładunek $-e$ – tej samej wartości co ładunek protonu, przeciwnego znaku. Jest 1836 razy lżejszy i leży na zewnątrz atomu, dlatego to on przechodzi z ciała na ciało.'
+  - id: neutron
+    name: Neutron
+    text: 'Druga cząstka z jądra. Ma ładunek zero, więc naelektryzowane ciało nie działa na niego siłą elektryczną.'
+  - id: sila
+    name: Siła elektryczna
+    text: 'Żółta strzałka: zwrot i wartość siły, jaką duży ładunek działa na cząstkę. Bliżej dużego ładunku strzałka rośnie, dalej maleje.'
+  - id: atom
+    name: Atom wodoru
+    text: 'Jeden proton i jeden elektron. Ładunki $+e$ i $-e$ dają razem zero, więc siły na atom jako całość się znoszą – atom jest elektrycznie obojętny.'
+```
+
 Każde ciało wokół Ciebie – kartka papieru, kubek, powietrze i Twój własny organizm – składa się z niewyobrażalnie wielkiej liczby atomów. W zwykłym, elektrycznie obojętnym atomie liczba dodatnich **protonów** w jądrze jest dokładnie równa liczbie ujemnych **elektronów** krążących wokół niego. Ich ładunki znoszą się do zera.
 
 Żeby ciało przestało być obojętne, czyli uzyskało wypadkowy **ładunek elektryczny** (ang. *electric charge*), trzeba tę równowagę naruszyć: albo dodać trochę ładunków jednego znaku, albo trochę zabrać. I tutaj pojawia się kluczowa zagadka: **dlaczego przy pocieraniu balonika o włosy wędrują wyłącznie elektrony, a nigdy protony?**
@@ -95,6 +152,58 @@ $$
 W szczególności, jeśli dwa początkowo obojętne ciała ($q_1 = 0$, $q_2 = 0$) potrą o siebie i jedno zyska ładunek $-4\text{ nC}$, to drugie musi mieć w tej samej chwili dokładnie $+4\text{ nC}$, bo $(-4\text{ nC}) + (+4\text{ nC}) = 0$.
 
 ## Przewodniki i izolatory – gdzie elektrony mogą spacerować?
+
+Zajrzyj najpierw do wnętrza miedzianego drutu – zobaczysz, co w metalu może się poruszać, a co nie.
+
+```scene
+model: fizyka/przewodnik-od-srodka
+title: 'Przewodnik od środka: sieć jonów i gaz elektronowy'
+caption: 'Odcinek miedzianego drutu w ogromnym powiększeniu (model 3D – możesz go obracać). Proporcje są umowne: prawdziwy dryf elektronów jest miliardy razy wolniejszy od ich ruchu chaotycznego.'
+height: 480
+controls:
+  - { id: napiecie, label: Pole elektryczne w metalu, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+  - { id: sledz, label: Śledź jeden elektron, type: toggle, value: false }
+steps:
+  - title: Co w metalu stoi w miejscu?
+    text: 'Dodatnie **jony** miedzi – jądra atomów z elektronami wewnętrznych powłok – tworzą sieć krystaliczną. Trzymają je sąsiedzi, więc tylko drgają wokół swoich miejsc. To w nich siedzą protony: żeby je przenieść, trzeba by wyrwać cały jon z sieci.'
+    focus: jony
+    state: { elektrony: false, obrecz: false, napiecie: 0, sledz: false, zmienny: false }
+  - title: Gaz elektronowy
+    text: 'Każdy atom miedzi oddał do wspólnej puli elektron z zewnętrznej powłoki. Te **swobodne elektrony** nie należą do żadnego atomu – wypełniają cały kawałek metalu jak gaz. Metal jako całość pozostaje obojętny: ładunek jonów równoważy ładunek elektronów.'
+    focus: elektrony
+    state: { elektrony: true, obrecz: false, napiecie: 0, sledz: false, zmienny: false }
+  - title: Jeden elektron wędruje po całym metalu
+    text: 'Śledzimy jeden elektron. Pędzi, odbija się od jonów, zmienia kierunek – i po chwili jest w zupełnie innym miejscu drutu. W izolatorze taki spacer jest niemożliwy: tam każdy elektron zostaje przy swoim atomie lub cząsteczce.'
+    state: { elektrony: true, obrecz: false, napiecie: 0, sledz: true, zmienny: false }
+  - title: Zbliżamy naelektryzowane ciało
+    text: 'W metalu pojawia się pole elektryczne (żółte strzałki). Elektrony są ujemne, więc siła pcha je **przeciwnie** do strzałek: cała chmura powoli odpływa w jedną stronę, a jony zostają na miejscach. Tak właśnie elektrony w walcu uciekają od ujemnej pałeczki przy elektryzowaniu przez indukcję.'
+    state: { elektrony: true, obrecz: true, napiecie: 60, sledz: true, zmienny: false }
+  - title: Czego ten model nie pokazuje
+    text: 'Scena pokazuje odcinek drutu w obwodzie: elektron, który wypłynie jednym końcem, wraca drugim. W odizolowanym walcu elektrony nie mają dokąd odpłynąć – gromadzą się na dalszym końcu, aż ich własne odpychanie zrównoważy pchnięcie z zewnątrz. Bliższy koniec zostaje wtedy z niedoborem elektronów, czyli dodatni.'
+    state: { elektrony: true, obrecz: true, napiecie: 60, sledz: false, zmienny: false }
+  - title: Twoja kolej
+    text: 'Zmieniaj suwak i obserwuj limonkową obręcz – średnie położenie chmury elektronów. Przy zerze stoi w miejscu, przy silniejszym polu pełznie szybciej. Jony ani drgną z miejsca.'
+    state: { elektrony: true, obrecz: true, napiecie: 30, sledz: false, zmienny: false }
+parts:
+  - id: przewod
+    name: Kawałek metalu
+    text: 'Odcinek miedzianego drutu. Jako całość jest obojętny – dodatni ładunek jonów równoważy ujemny ładunek swobodnych elektronów.'
+  - id: jony
+    name: Jony w sieci krystalicznej
+    text: 'Dodatnie jony miedzi w węzłach sieci. Zawierają jądra z protonami i nie przemieszczają się – dlatego podczas elektryzowania ciał stałych protony nie wędrują.'
+  - id: elektrony
+    name: Swobodne elektrony
+    text: 'Gaz elektronowy: elektrony z zewnętrznych powłok, wspólne dla całego kawałka metalu. To one przechodzą z ciała na ciało i przesuwają się wewnątrz przewodnika.'
+  - id: sledzony
+    name: Śledzony elektron
+    text: 'Zwykły elektron z gazu elektronowego. Włącz „Śledź jeden elektron”, żeby zobaczyć jego drogę przez metal.'
+  - id: pole
+    name: Pole elektryczne
+    text: 'Pchnięcie pochodzące od ładunków z zewnątrz, np. od zbliżonej naelektryzowanej pałeczki. Elektrony przesuwają się **przeciwnie** do strzałek, bo mają ładunek ujemny.'
+  - id: srednia
+    name: Średnie położenie elektronów
+    text: 'Bez pola stoi w miejscu, choć każdy elektron z osobna pędzi. W polu cała chmura przesuwa się w jedną stronę.'
+```
 
 Zanim omówimy sposoby elektryzowania, warto rozróżnić dwie wielkie grupy materiałów ze względu na swobodę ruchu elektronów:
 

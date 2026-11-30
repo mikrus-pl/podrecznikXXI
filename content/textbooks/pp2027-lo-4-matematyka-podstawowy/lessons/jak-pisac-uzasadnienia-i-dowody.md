@@ -104,6 +104,37 @@ text: |
   2. **Sposób równoważności ($\iff$):** Przekształcasz tezę wyłącznie **odwracalnymi** ruchami (przenoszenie wyrazów, mnożenie lub dzielenie obu stron przez **znaną liczbę dodatnią** – nigdy przez zero ani wyrażenie o nieznanym znaku!, grupowanie), stawiasz wyraźnie znak $\iff$ i na końcu dopisujesz komentarz: *„Ponieważ przekształcenia były równoważne, a ostatnia nierówność jest prawdziwa dla wszystkich $a, b \in \mathbb{R}$, prawdziwa jest również nierówność wyjściowa”*.
 ```
 
+```scene
+model: matematyka/kwadrat-wzorow
+title: 'Przypomnij sobie w obrazie: (a − 1)²'
+caption: 'Kwadrat $a^2$ z odciętym paskiem z prawej i z dołu. Każda kratka to $1$ – policz, ile zostaje. Przyciskiem albo suwakiem „Etap” przechodzisz dalej.'
+height: 440
+params: { tryb: roznica }
+controls:
+  - { id: a, label: 'Bok a', type: slider, min: 2, max: 8, step: 1, value: 5 }
+  - { id: etap, label: Etap, type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: Kwadrat a²
+    text: 'Zaczynamy od kwadratu $a^2$ dla $a = 5$, czyli $25$ kratek.'
+    state: { a: 5, b: 1, etap: 0 }
+  - title: Odcinamy dwa paski a · 1
+    text: 'Z prawej i z dołu odcinamy paski $a \cdot 1$ – razem $2a$. Narożną kratkę odcięliśmy przy tym dwa razy.'
+    state: { a: 5, b: 1, etap: 2 }
+  - title: Oddajemy jedną kratkę
+    text: 'Zostaje kwadrat $(a - 1)^2 = a^2 - 2a + 1$. Właśnie tak w dowodzie „zwijamy” $a^2 - 2a + 1$ w kwadrat, który na pewno jest $\ge 0$.'
+    state: { a: 5, b: 1, etap: 3 }
+  - title: Twoja kolej
+    text: 'Ustaw $a = 3$ i policz kratki: $9 - 2 \cdot 3 + 1 = 4 = (3 - 1)^2$. Sprawdź jeszcze jedno $a$ – za każdym razem zostaje kwadrat.'
+    state: { a: 3, b: 1, etap: 3 }
+parts:
+  - id: kwadrat-a
+    name: Kwadrat a²
+    text: 'Pole $a \cdot a$.'
+  - id: kwadrat-roznicy
+    name: Kwadrat (a − 1)²
+    text: 'To, co zostaje po odcięciu pasków i oddaniu narożnika.'
+```
+
 ### Przykład 1 (dowód nierówności): Sposób kuloodporny L − P
 
 **Teza:** Wykaż, że dla dowolnych liczb rzeczywistych $a, b$ zachodzi nierówność:
@@ -185,6 +216,40 @@ W dowodzie geometrycznym największy wróg to chaos. Zawsze zaczynaj od **czytel
 
 - Masz udowodnić **równość odcinków albo kątów**? Szukaj **trójkątów przystających** (cechy `BBB`, `BKB`, `KBK`) lub równych kątów (wierzchołkowych, naprzemianległych, wpisanych opartych na tym samym łuku).
 - Masz udowodnić **równość iloczynów odcinków** (np. $\lvert PA \rvert \cdot \lvert PB \rvert = \lvert PC \rvert \cdot \lvert PD \rvert$) albo **proporcję**? To prawie zawsze sygnał, by poszukać **trójkątów podobnych** z cechy **kąt–kąt (`KK`)**!
+
+```scene
+model: matematyka/kat-wpisany
+title: 'Przypomnij sobie w obrazie: kąty wpisane na tym samym łuku'
+caption: 'Przeciągaj punkt $C$ po okręgu (poza łukiem $AB$). Kąt wpisany $ACB$ się nie zmienia – na tym opiera się krok 2 dowodu o cięciwach.'
+height: 440
+params: { tryb: katy }
+controls:
+  - { id: srodkowy, label: Pokaż kąt środkowy, type: toggle, value: false }
+steps:
+  - title: Kąt wpisany oparty na łuku
+    text: 'Wierzchołek $C$ leży na okręgu, ramiona przechodzą przez $A$ i $B$. Kąt opiera się na łuku $AB$, na którym nie leży $C$.'
+    state: { a: 210, b: 330, c: 100, srodkowy: false }
+  - title: Inny wierzchołek – ten sam kąt
+    text: 'Przesuwamy $C$ w inne miejsce okręgu. Dopóki nie wejdzie na łuk $AB$, kąt ma tę samą miarę.'
+    state: { a: 210, b: 330, c: 150, srodkowy: false }
+  - title: Dlaczego?
+    text: 'Każdy taki kąt jest połową kąta środkowego $AOB$ opartego na tym samym łuku – a kąt środkowy jest tylko jeden.'
+    focus: kat-srodkowy
+    state: { a: 210, b: 330, c: 60, srodkowy: true }
+  - title: Twoja kolej
+    text: 'Przeciągnij $A$ albo $B$: zmienia się łuk, więc zmieniają się oba kąty – ale wszystkie kąty wpisane oparte na nowym łuku znów są równe.'
+    state: { a: 240, b: 340, c: 120, srodkowy: true }
+parts:
+  - id: kat-wpisany
+    name: Kąt wpisany ACB
+    text: 'Wierzchołek na okręgu, ramiona to cięciwy.'
+  - id: kat-srodkowy
+    name: Kąt środkowy AOB
+    text: 'Dwa razy większy od każdego kąta wpisanego opartego na tym samym łuku.'
+  - id: luk
+    name: Łuk AB
+    text: 'Łuk, na którym nie leży wierzchołek kąta wpisanego.'
+```
 
 ### Przykład 3 (dowód geometryczny): Twierdzenie o dwóch przecinających się cięciwach
 

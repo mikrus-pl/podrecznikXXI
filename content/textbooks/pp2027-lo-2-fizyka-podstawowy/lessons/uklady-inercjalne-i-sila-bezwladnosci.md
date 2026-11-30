@@ -51,6 +51,68 @@ text: 'Ściśle biorąc – nie! Ziemia wiruje wokół własnej osi i krąży po
 
 Najważniejsza umiejętność w tym temacie to zobaczenie **dokładnie tego samego hamowania** z dwóch kamer naraz: z kamery ustawionej na chodniku oraz z kamery przykręconej do sufitu autobusu.
 
+```scene
+model: fizyka/autobus-uklad-nieinercjalny
+title: 'Ten sam autobus z dwóch kamer'
+caption: 'Przełącz kamerę: z chodnika albo z wnętrza. Ładunek na kółkach stoi na gładkiej podłodze i nic go nie trzyma. Film jest zwolniony 1,5 raza; autobus i ładunek są narysowane wyżej, niż wynika ze skali drogi.'
+height: 440
+markers: false
+params: { pokaz: plecak, m: 10 }
+controls:
+  - id: widok
+    label: Kamera
+    type: choice
+    value: chodnik
+    options: [{ value: chodnik, label: z chodnika }, { value: wnetrze, label: z wnętrza autobusu }]
+  - { id: a, label: 'Przyspieszenie autobusu (minus – hamuje)', type: slider, min: -8, max: 4, step: 1, value: -8, unit: 'm/s²' }
+  - { id: sily, label: Pokaż siłę bezwładności, type: toggle, value: true }
+steps:
+  - title: Stała prędkość – nic się nie dzieje
+    text: 'Autobus i ładunek (10 kg) jadą razem $15\ \text{m/s}$. Kropki pod drogą to ślady ładunku w równych odstępach czasu – leżą co tyle samo metrów. Przełącz kamerę na „z wnętrza”: ładunek stoi. Taki autobus jest układem **inercjalnym**.'
+    state: { widok: chodnik, a: 0, m: 10 }
+  - title: Hamowanie widziane z chodnika
+    text: 'Kierowca hamuje: $a = -8\ \text{m/s}^2$. Asfalt ciągnie opony do tyłu, więc autobus w ciągu 1 s zwalnia z 15 do $7\ \text{m/s}$ – kreski (ślady przodu autobusu) gęstnieją. Ładunku nic poziomo nie ciągnie, więc jego kropki nadal są w równych odstępach: jedzie dalej $15\ \text{m/s}$ i dogania przednią ścianę.'
+    state: { widok: chodnik, a: -8, m: 10 }
+  - title: To samo hamowanie z wnętrza
+    text: 'Kamera jedzie teraz z autobusem. Podłoga „stoi”, a ładunek sam rusza do przodu, choć nikt go nie dotknął. Żeby II zasada dynamiki zgadzała się także tutaj, dopisujemy **siłę bezwładności** przeciwną do przyspieszenia autobusu: $F_{\text{b}} = m \cdot a = 10 \cdot 8 = 80\ \text{N}$, do przodu.'
+    focus: sila-bezwladnosci
+    state: { widok: wnetrze, a: -8, m: 10 }
+  - title: Ruszanie z przystanku – z wnętrza
+    text: 'Teraz na kółkach stoi pasażer na rolkach, $60\ \text{kg}$, a autobus rusza z $a = 2\ \text{m/s}^2$. Przyspieszenie celuje do przodu, więc siła bezwładności – **do tyłu**: $F_{\text{b}} = 60 \cdot 2 = 120\ \text{N}$.'
+    state: { widok: wnetrze, a: 2, m: 60 }
+  - title: Ruszanie z przystanku – z chodnika
+    text: 'Z chodnika widać, co się naprawdę dzieje: pasażer na rolkach **stoi w miejscu** względem ulicy ($v = 0$), bo nic go nie pcha. To autobus odjeżdża spod niego, aż dogoni go tylna ściana.'
+    state: { widok: chodnik, a: 2, m: 60 }
+  - title: Hamowanie awaryjne
+    text: 'Ten sam pasażer i hamowanie $8\ \text{m/s}^2$: $F_{\text{b}} = 60 \cdot 8 = 480\ \text{N}$ do przodu – cztery razy więcej niż przy ruszaniu, bo przyspieszenie jest cztery razy większe.'
+    state: { widok: wnetrze, a: -8, m: 60 }
+  - title: Twoja kolej
+    text: 'Ustaw hamowanie $-4\ \text{m/s}^2$. Zanim puścisz film, przewidź: ile wyniesie siła bezwładności i czy ładunek dotrze do ściany szybciej, czy wolniej niż przy $-8\ \text{m/s}^2$? Potem sprawdź z obu kamer.'
+    state: { widok: wnetrze, a: -4, m: 60 }
+parts:
+  - id: autobus
+    name: Autobus (przekrój)
+    text: 'Układ odniesienia „z wnętrza”. Gdy przyspiesza albo hamuje, jest układem **nieinercjalnym**.'
+  - id: plecak
+    name: Ładunek na kółkach
+    text: 'Stoi na gładkiej podłodze: żadna pozioma siła od autobusu na niego nie działa, więc względem chodnika zachowuje swoją prędkość.'
+  - id: przyspieszenie
+    name: Przyspieszenie autobusu
+    text: 'Przy hamowaniu celuje do tyłu, przy ruszaniu – do przodu. Nadaje je siła tarcia między oponami a asfaltem.'
+  - id: sila-bezwladnosci
+    name: Siła bezwładności
+    text: 'Pojawia się tylko w opisie „z wnętrza”: $\vec{F}_{\text{b}} = -m\vec{a}_{\text{ukł}}$. Nie pochodzi od żadnego ciała, więc nie ma pary z III zasady dynamiki.'
+  - id: predkosc
+    name: Prędkości
+    text: 'Z chodnika: prędkość autobusu maleje (albo rośnie), prędkość ładunku się nie zmienia. Z wnętrza: prędkość ładunku względem podłogi.'
+  - id: droga
+    name: Droga ze słupkami
+    text: 'Słupki stoją co 5 m. W widoku z wnętrza to one „jadą” do tyłu.'
+  - id: slady
+    name: Ślady
+    text: 'Kropki – położenia ładunku, kreski – położenia przodu autobusu, w równych odstępach czasu. Równe odstępy kropek oznaczają stałą prędkość.'
+```
+
 ```steps
 title: Dwa punkty widzenia na hamujący autobus
 steps:
@@ -153,6 +215,72 @@ Samochód gwałtownie **przyspiesza do przodu**!
 - **A w którą stronę odchyli się balonik z helem?!**
 
 Większość ludzi odruchowo odpowiada: „też do tyłu, jak wszystko inne w aucie!”. A tymczasem **balonik z helem pochyla się wyraźnie DO PRZODU**, w stronę przyspieszenia samochodu!
+
+Zobacz to w kabinie – najpierw przy stałej prędkości, potem przy ruszaniu:
+
+```scene
+model: fizyka/autobus-uklad-nieinercjalny
+title: 'Wahadełko i balonik z helem w przyspieszającej kabinie'
+caption: 'Zbliżenie kabiny; pasek na dole pokazuje, jak pojazd jedzie po drodze. Kąt odchylenia liczy się z $\text{tg}\,\alpha = a/g$. Kreski w kabinie to powierzchnie równego ciśnienia powietrza (umowne – prawdziwe różnice ciśnień są bardzo małe). Kołysanie po szarpnięciu jest pominięte.'
+height: 440
+markers: false
+params: { pokaz: balonik }
+controls:
+  - id: widok
+    label: Opis
+    type: choice
+    value: wnetrze
+    options: [{ value: chodnik, label: z chodnika }, { value: wnetrze, label: z wnętrza }]
+  - { id: a, label: 'Przyspieszenie pojazdu (minus – hamuje)', type: slider, min: -4, max: 4, step: 1, value: 0, unit: 'm/s²' }
+  - { id: sily, label: Pokaż siły, type: toggle, value: true }
+steps:
+  - title: Stała prędkość
+    text: 'Wahadełko wisi pionowo, balonik stoi pionowo nad miejscem zaczepienia. Kreski są poziome: ciśnienie powietrza rośnie tylko ku podłodze, tak jak w basenie rośnie z głębokością. Dlatego wypór celuje prosto w górę.'
+    state: { widok: wnetrze, a: 0 }
+  - title: Pojazd rusza – wahadełko
+    text: 'Przyspieszenie $3\ \text{m/s}^2$ do przodu. Wahadełko odchyla się **do tyłu** o kąt, dla którego $\text{tg}\,\alpha = \frac{a}{g} = \frac{3}{9{,}81}$, czyli $\alpha \approx 17^\circ$. W opisie z wnętrza równoważą się trzy siły: ciężar, naciąg nitki i siła bezwładności.'
+    focus: wahadlo
+    state: { widok: wnetrze, a: 3 }
+  - title: …a balonik?
+    text: 'Balonik odchyla się o **ten sam kąt, ale do przodu**. Jego nitka i nitka wahadełka są równoległe – obie ustawiają się wzdłuż „skutecznego pionu”, tylko balonik ciągnie nitkę w górę, a ciężarek w dół.'
+    focus: balonik
+    state: { widok: wnetrze, a: 3 }
+  - title: Mechanizm – co robi powietrze
+    text: 'Powietrze też ma masę ($1{,}2\ \text{kg/m}^3$). Gdy kabina przyspiesza, tylna ściana musi je pchać do przodu, więc powietrze **zagęszcza się z tyłu** i ciśnienie rośnie tam bardziej niż z przodu – kreski równego ciśnienia przechylają się. Wypór działa zawsze w stronę niższego ciśnienia, prostopadle do kresek: w górę i **do przodu**. Hel jest prawie 7 razy lżejszy od powietrza, więc wypór wygrywa z jego bezwładnością.'
+    focus: powietrze
+    state: { widok: wnetrze, a: 3 }
+  - title: To samo z chodnika
+    text: 'Z chodnika nie ma żadnej siły bezwładności. Naciąg nitki i ciężar wahadełka dają wypadkową $m \cdot a$ skierowaną do przodu – to ona rozpędza ciężarek razem z pojazdem. Balonik rozpędza gęstsze powietrze z tyłu: napiera na niego mocniej niż rzadsze powietrze z przodu.'
+    state: { widok: chodnik, a: 3 }
+  - title: Hamowanie
+    text: 'Przyspieszenie $-4\ \text{m/s}^2$ (do tyłu): wszystko się odwraca. Wahadełko leci do przodu, balonik – do tyłu, oba o $\alpha \approx 22^\circ$ ($\text{tg}\,\alpha = \frac{4}{9{,}81}$). Powietrze zbiera się teraz przy przedniej szybie.'
+    state: { widok: wnetrze, a: -4 }
+  - title: Twoja kolej
+    text: 'Zmieniaj przyspieszenie suwakiem i obserwuj kąt. Pomyśl: przy jakim przyspieszeniu nitki ustawiłyby się pod kątem $45^\circ$? (Podpowiedź: $\text{tg}\,45^\circ = 1$.)'
+    state: { widok: wnetrze, a: 2 }
+parts:
+  - id: autobus
+    name: Kabina
+    text: 'Szczelnie zamknięta, wypełniona powietrzem. Przód jest po prawej.'
+  - id: wahadlo
+    name: Wahadełko (zawieszka)
+    text: 'Gęstsze od powietrza. Przy ruszaniu odchyla się do tyłu – w stronę „skutecznego dołu”.'
+  - id: balonik
+    name: Balonik z helem
+    text: 'Lżejszy od powietrza, które wypiera. Wypór pcha go w stronę niższego ciśnienia – przy ruszaniu do przodu.'
+  - id: powietrze
+    name: Powietrze w kabinie
+    text: 'Kreski łączą miejsca o równym ciśnieniu. Przy ruszaniu ciśnienie jest wyższe z tyłu, przy hamowaniu – z przodu.'
+  - id: przyspieszenie
+    name: Przyspieszenie pojazdu
+    text: 'Dodatnie – do przodu (ruszanie), ujemne – do tyłu (hamowanie).'
+  - id: sila-bezwladnosci
+    name: Siła bezwładności
+    text: 'Tylko w opisie z wnętrza: $F_{\text{b}} = m \cdot a$, przeciwnie do przyspieszenia. W opisie z chodnika jej nie ma.'
+  - id: droga
+    name: Pasek drogi
+    text: 'Mały prostokąt to pojazd. Z chodnika widać, jak się rozpędza; z wnętrza – jak słupki uciekają do tyłu.'
+```
 
 **Głębokie „dlaczego?”: niewidzialny ocean powietrza w kabinie**
 

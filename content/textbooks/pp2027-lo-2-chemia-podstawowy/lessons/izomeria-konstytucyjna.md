@@ -29,12 +29,115 @@ Złóż te dziewięć klocków na dwa różne sposoby – oba w 100% zgodne z te
 
   Stan skupienia (20 °C): CIECZ             Stan skupienia (20 °C): GAZ
   Temperatura wrzenia: +78 °C               Temperatura wrzenia: -24 °C
-  Rozpuszczalnosc w wodzie: bez ograniczen  Rozpuszczalnosc w wodzie: bardzo slaba
+  Rozpuszczalnosc w wodzie: bez ograniczen  Rozpuszczalnosc w wodzie: ograniczona
+                                            (ok. 7 g w 100 g wody, 20 °C)
+```
+
+```scene
+model: chemia/wzory-i-izomery-wegla
+title: 'Dziewięć klocków, dwa związki'
+caption: 'Oba związki mają wzór $\text{C}_2\text{H}_6\text{O}$. Kliknij miniaturę pod rysunkiem, żeby przełączyć się między nimi. Czerwona kulka to tlen.'
+height: 480
+params: { widok: izomery, wzor: C2H6O }
+controls:
+  - id: zapis
+    label: Zapis
+    type: choice
+    value: strukturalny
+    options: [{ value: model, label: model 3D }, { value: strukturalny, label: strukturalny }, { value: polstrukturalny, label: półstrukturalny }, { value: szkieletowy, label: szkieletowy }]
+  - { id: obrot, label: Obróć model, type: slider, min: 0, max: 360, step: 15, value: 0, unit: '°' }
+steps:
+  - title: Pierwszy sposób
+    text: 'Tlen na końcu łańcucha: $\text{C}-\text{C}-\text{O}-\text{H}$. Policz kreski: przy każdym węglu 4, przy tlenie 2, przy każdym wodorze 1. To **etanol**.'
+    state: { nr: 1, zapis: strukturalny, obrot: 0 }
+  - title: Drugi sposób
+    text: 'Te same 9 atomów, ale tlen stoi **między** atomami węgla: $\text{C}-\text{O}-\text{C}$. Reguły wiązań też są spełnione. To **eter dimetylowy**.'
+    state: { nr: 2, zapis: strukturalny, obrot: 0 }
+  - title: Co się zmieniło?
+    text: 'W etanolu jeden atom wodoru jest związany z tlenem. W eterze wszystkie sześć atomów wodoru siedzi przy węglach. Sprawdź to na modelu.'
+    state: { nr: 2, zapis: model, obrot: 0 }
+  - title: Dwie różne substancje
+    text: 'Etanol wrze w $+78^\circ\text{C}$, eter dimetylowy w $-24^\circ\text{C}$. Ten sam spis atomów, inna kolejność połączeń – inne właściwości.'
+    state: { nr: 1, zapis: model, obrot: 0 }
+    focus: nazwa
+  - title: Twoja kolej
+    text: 'Przełączaj izomery i zapisy. W którym zapisie różnicę widać najszybciej?'
+    state: { nr: 1, zapis: polstrukturalny, obrot: 0 }
+parts:
+  - id: atom-c
+    name: Atomy węgla
+    text: 'Węgiel tworzy zawsze **4 wiązania**. W modelu to grafitowe kulki, we wzorze szkieletowym – każdy koniec kreski i każde załamanie.'
+  - id: atom-h
+    name: Atomy wodoru
+    text: 'Wodór tworzy **1 wiązanie**. We wzorze półstrukturalnym jest zwinięty w grupy $\text{CH}_3$, $\text{CH}_2$, $\text{CH}$, a we wzorze szkieletowym przy węglu nie rysuje się go wcale.'
+  - id: atom-o
+    name: Atom tlenu
+    text: 'Tlen tworzy **2 wiązania**. Jest heteroatomem, więc w każdym zapisie – także szkieletowym – wpisujemy go jawnie, razem z atomem H, jeśli jest z nim związany ($-\text{OH}$).'
+  - id: wzor-sumaryczny
+    name: Wzór sumaryczny
+    text: 'Podaje tylko, ile jest atomów każdego pierwiastka. Nie mówi nic o tym, jak są połączone – dlatego ten sam wzór sumaryczny może mieć kilka izomerów.'
+  - id: nazwa
+    name: Nazwa i klasa związku
+    text: 'Nazwa systematyczna jednoznacznie opisuje kolejność połączeń atomów. Dwa rysunki o tej samej nazwie to ta sama cząsteczka.'
+  - id: izomery
+    name: Pasek izomerów
+    text: 'Każda miniatura to inny izomer konstytucyjny – ten sam wzór sumaryczny, inna kolejność połączeń. Kliknij miniaturę, żeby obejrzeć izomer w dużym polu.'
 ```
 
 Oba związki mają **dokładnie taką samą masę cząsteczkową** ($46\text{ u}$) i **identyczny wzór sumaryczny $\text{C}_2\text{H}_6\text{O}$**. A jednak etanol jest w temperaturze pokojowej cieczą wrzącą dopiero w $+78^\circ\text{C}$, podczas gdy eter dimetylowy to lotny gaz wrzący w $-24^\circ\text{C}$ (stosowany m.in. jako gaz pędny w aerozolach). Różnica temperatur wrzenia wynosi ponad **$100^\circ\text{C}$**!
 
 ## Głębokie „dlaczego?”: jak kolejność połączeń decyduje o świecie?
+
+Zobacz najpierw, co dzieje się między cząsteczkami obu izomerów w tej samej temperaturze.
+
+```scene
+model: chemia/wiazania-wodorowe-i-wrzenie
+title: 'Etanol i eter dimetylowy w 20 °C'
+caption: 'Rysunek jest płaski i umowny: atomów wodoru przy węglu nie rysujemy, cząsteczek jest tylko kilka, a w gazie byłyby od siebie dużo dalej.'
+height: 460
+params: { substancja: etanol, temperatura: 20 }
+controls:
+  - id: substancja
+    label: Substancja
+    type: choice
+    value: etanol
+    options: [{ value: etanol, label: etanol }, { value: eter, label: eter dimetylowy }]
+  - { id: temperatura, label: Temperatura, type: slider, min: -100, max: 300, step: 2, value: 20, unit: '°C' }
+  - { id: ladunki, label: 'Pokaż δ⁺ i δ⁻', type: toggle, value: false }
+steps:
+  - title: Etanol w temperaturze pokojowej
+    text: 'Sześć cząsteczek etanolu leży ciasno – to ciecz. Między nimi biegną kropkowane linie: od wodoru grupy $-\text{OH}$ jednej cząsteczki do tlenu sąsiedniej.'
+    state: { substancja: etanol, temperatura: 20, ladunki: false }
+  - title: Skąd to przyciąganie?
+    text: 'W wiązaniu $\text{O}-\text{H}$ tlen ściąga elektrony: sam ma ładunek $\delta^-$, a wodór $\delta^+$. Plus jednej cząsteczki przyciąga minus drugiej.'
+    state: { substancja: etanol, temperatura: 20, ladunki: true }
+    focus: grupa-oh
+  - title: Eter w tej samej temperaturze
+    text: 'Eter dimetylowy też ma atom tlenu, ale żaden wodór nie jest z nim związany. Nie ma mostków – w $20^\circ\text{C}$ cząsteczki dawno się rozleciały: to gaz.'
+    state: { substancja: eter, temperatura: 20, ladunki: false }
+  - title: Eter trzeba mocno schłodzić
+    text: 'Dopiero poniżej $-24^\circ\text{C}$ słabe oddziaływania wystarczają, żeby utrzymać cząsteczki eteru razem. Mostków nadal nie ma.'
+    state: { substancja: eter, temperatura: -40, ladunki: false }
+  - title: Etanol trzeba mocno ogrzać
+    text: 'Żeby rozerwać mostki między cząsteczkami etanolu, potrzeba aż $+78^\circ\text{C}$. Zauważ: po odparowaniu każda cząsteczka jest nadal cała.'
+    state: { substancja: etanol, temperatura: 80, ladunki: false }
+parts:
+  - id: czasteczka
+    name: Cząsteczka
+    text: 'Szara kulka to atom węgla razem ze swoimi atomami wodoru (nie są narysowane), czerwona – tlen, mała jasna – atom wodoru związany z tlenem. Pełne kreski to wiązania kowalencyjne: nie zrywają się ani podczas parowania, ani wrzenia.'
+  - id: grupa-oh
+    name: Grupa O–H
+    text: 'Tlen mocno ściąga wspólną parę elektronów ($\Delta E = 1{,}24$): przy tlenie jest $\delta^-$, przy wodorze $\delta^+$. Tylko taki „odsłonięty” wodór może utworzyć mostek.'
+  - id: wiazanie-wodorowe
+    name: Wiązanie wodorowe
+    text: 'Kropkowana linia: przyciąganie między wodorem $\delta^+$ z grupy $\text{O}-\text{H}$ a wolną parą elektronową tlenu $\delta^-$ **sąsiedniej** cząsteczki. Dużo słabsze od wiązania kowalencyjnego, ale ok. 10 razy silniejsze od zwykłych oddziaływań między cząsteczkami niepolarnymi.'
+  - id: termometr
+    name: Temperatura i punkt wrzenia
+    text: 'Limonkowa kreska to temperatura wrzenia wybranej substancji. Im mocniej cząsteczki trzymają się nawzajem, tym dalej w prawo leży.'
+  - id: odczyty
+    name: Odczyty
+    text: 'Masa cząsteczkowa policzona z atomów, liczba wiązań $\text{O}-\text{H}$ w jednej cząsteczce i liczba mostków wodorowych widocznych na rysunku.'
+```
 
 Dlaczego przełożenie jednego atomu tlenu o jedno miejsce w lewo zmienia spokojną ciecz w gaz? Zajrzyj na poziom oddziaływań między sąsiednimi cząsteczkami:
 - W **etanolu** ($\text{CH}_3-\text{CH}_2-\text{OH}$) atom wodoru jest przyłączony bezpośrednio do silnie elektroujemnego atomu tlenu ($\text{O}^{\delta-}-\text{H}^{\delta+}$). Powstaje silny biegun dodatni na wodorze i ujemny na tlenie. Sąsiednie cząsteczki etanolu mocno „sczepiają się” ze sobą silnymi przyciąganiami elektrostatycznymi (wiązaniami wodorowymi) oraz chętnie przyciągają dipole wody. Aby oderwać cząsteczki etanolu od siebie i zamienić ciecz w parę, trzeba dostarczyć sporo energii cieplnej – stąd wysoka temperatura wrzenia ($+78^\circ\text{C}$).
@@ -112,6 +215,53 @@ Spójrz na cztery poniższe rysunki cząsteczki $\text{C}_5\text{H}_{12}$. Ile r
 ```
 
 Zaskoczenie? **Wszystkie cztery rysunki przedstawiają dokładnie TEN SAM związek: 2-metylobutan!**
+Sprawdź to na modelu: kliknij rysunek, a model ustawi się tak, jak go narysowano.
+
+```scene
+model: chemia/wzory-i-izomery-wegla
+title: 'Cztery rysunki, jeden model'
+caption: 'Model jest zawsze ten sam – zmienia się tylko to, z której strony na niego patrzysz, i ustawienie końca łańcucha. Suwakami możesz obracać go samodzielnie.'
+height: 480
+params: { widok: pulapka, rysunek: 1, obrot: 180 }
+controls:
+  - { id: obrot, label: Obrót wokół osi pionowej, type: slider, min: 0, max: 360, step: 15, value: 180, unit: '°' }
+  - { id: przewrot, label: Obrót wokół osi poziomej, type: slider, min: 0, max: 360, step: 15, value: 0, unit: '°' }
+  - { id: skret, label: Obrót końca wokół wiązania C2–C3, type: slider, min: 0, max: 360, step: 15, value: 0, unit: '°' }
+  - { id: lancuch, label: Ponumeruj najdłuższy łańcuch, type: toggle, value: false }
+steps:
+  - title: Rysunek (1)
+    text: 'Łańcuch czterech atomów węgla i grupa $-\text{CH}_3$ przy drugim od lewej. Model stoi tak samo jak rysunek.'
+    state: { rysunek: 1, obrot: 180, przewrot: 0, skret: 0, lancuch: false }
+  - title: 'Rysunek (2): druga strona'
+    text: 'Obchodzimy model dookoła – o $180^\circ$ wokół osi pionowej. Lewa strona staje się prawą, a gałązka jest teraz trzecia od lewej. Nic nie zostało rozerwane.'
+    state: { rysunek: 2, obrot: 0, przewrot: 0, skret: 0, lancuch: false }
+  - title: 'Rysunek (3): do góry nogami'
+    text: 'Wracamy do ustawienia (1) i przewracamy model wokół osi poziomej. Gałązka, która była na dole, jest u góry.'
+    state: { rysunek: 3, obrot: 180, przewrot: 180, skret: 0, lancuch: false }
+  - title: 'Rysunek (4): zgięty łańcuch'
+    text: 'Koniec łańcucha obraca się wokół pojedynczego wiązania C2–C3, jak koło na osi. Łańcuch wygląda na zgięty, ale kolejność połączeń jest ta sama.'
+    state: { rysunek: 4, obrot: 180, przewrot: 0, skret: 120, lancuch: false }
+  - title: Test nazwy
+    text: 'Ponumeruj najdłuższy łańcuch w każdym rysunku – może zakręcać! Wszędzie ma 4 atomy węgla, a grupa $-\text{CH}_3$ stoi przy C2. Cztery razy ta sama nazwa: **2-metylobutan**.'
+    state: { rysunek: 4, obrot: 180, przewrot: 0, skret: 120, lancuch: true }
+  - title: Twoja kolej
+    text: 'Obracaj model suwakami. Czy uda Ci się ustawić go tak, żeby zmieniła się kolejność połączeń atomów?'
+    state: { rysunek: 1, obrot: 180, przewrot: 0, skret: 0, lancuch: true }
+parts:
+  - id: rysunki
+    name: Cztery rysunki
+    text: 'Rysunki z lekcji. Różnią się ustawieniem na kartce, ale w każdym te same atomy są połączone z tymi samymi sąsiadami.'
+  - id: model-3d
+    name: Model przestrzenny
+    text: 'Jedna cząsteczka 2-metylobutanu. Możesz ją obracać w całości albo obrócić jej koniec wokół wiązania C2–C3 – wokół wiązań pojedynczych fragmenty obracają się swobodnie.'
+  - id: lancuch-glowny
+    name: Najdłuższy łańcuch
+    text: 'Limonkowe wiązania i numery 1–4. Numerujemy od końca bliższego gałęzi, więc grupa $-\text{CH}_3$ zawsze dostaje lokant 2.'
+  - id: opis-zapisu
+    name: Co zrobiono z modelem
+    text: 'Opis bieżącego ustawienia. Żeby powstał **inny** izomer, trzeba by rozerwać wiązanie i przyczepić atom w innym miejscu.'
+```
+
 Dlaczego tak łatwo dać się tu nabrać? Ponieważ na płaskiej kartce cząsteczki wyglądają na sztywno przyklejone do papieru. W rzeczywistości jednak **wokół pojedynczych wiązań $\text{C}-\text{C}$ fragmenty cząsteczki obracają się swobodnie** (jak koła na osi), a sama cząsteczka koziołkuje w przestrzeni 3D w każdą stronę – nie istnieje dla niej „lewa”, „prawa”, „góra” ani „dół”!
 - Rysunek (2) to po prostu rysunek (1) obrócony o $180^\circ$ (jakby zajrzeć z drugiej strony kartki).
 - Rysunek (3) ma tylko grupę $-\text{CH}_3$ obróconą w górę zamiast w dół.
@@ -126,6 +276,64 @@ text: 'Aby stworzyć nowy izomer konstytucyjny, musisz w myślach **rozerwać wi
 ## Jak systematycznie narysować WSZYSTKIE izomery bez pominięć i dubli?
 
 Liczba możliwych izomerów rośnie błyskawicznie wraz z liczbą atomów węgla: dla $\text{C}_4\text{H}_{10}$ są $2$, dla $\text{C}_5\text{H}_{12}$ są $3$, dla $\text{C}_6\text{H}_{14}$ jest $5$, dla $\text{C}_7\text{H}_{16}$ jest już $9$, a dla $\text{C}_8\text{H}_{18}$ aż **$18$**! Gdyby rysować je „na wyczucie”, łatwo coś przeoczyć albo narysować dwa razy to samo. Użyj sprawdzonej metody **skracania łańcucha o jeden atom węgla naraz**!
+
+Prześledź tę metodę najpierw na rysunku: kolejne izomery heksanu pojawiają się w pasku pod spodem.
+
+```scene
+model: chemia/wzory-i-izomery-wegla
+title: 'Polowanie na izomery heksanu'
+caption: 'Wzór sumaryczny każdego izomeru jest liczony z rysunku – zawsze wychodzi $\text{C}_6\text{H}_{14}$. Limonkowe wiązania i numery pokazują łańcuch główny.'
+height: 480
+params: { widok: izomery, wzor: C6H14, lancuch: true }
+controls:
+  - id: zapis
+    label: Zapis
+    type: choice
+    value: polstrukturalny
+    options: [{ value: model, label: model 3D }, { value: strukturalny, label: strukturalny }, { value: polstrukturalny, label: półstrukturalny }, { value: szkieletowy, label: szkieletowy }]
+  - { id: lancuch, label: Łańcuch główny i numery, type: toggle, value: true }
+steps:
+  - title: Najdłuższy łańcuch
+    text: 'Wszystkie 6 atomów węgla w jednym łańcuchu – **heksan**. To zawsze pierwszy izomer.'
+    state: { nr: 1, pokaz: 1, zapis: polstrukturalny, lancuch: true }
+  - title: Łańcuch o jeden krótszy
+    text: 'Zostaje 5 atomów w łańcuchu i jedna gałązka $-\text{CH}_3$. Na końcu łańcucha tylko by go wydłużyła, więc przyczepiamy ją do C2: **2-metylopentan**.'
+    state: { nr: 2, pokaz: 2, zapis: polstrukturalny, lancuch: true }
+  - title: Gałązka o jedno miejsce dalej
+    text: 'Przy C3 powstaje nowy związek: **3-metylopentan**. A przy C4? Licząc od drugiego końca, to znów C2 – ten izomer już mamy.'
+    state: { nr: 3, pokaz: 3, zapis: polstrukturalny, lancuch: true }
+  - title: Łańcuch o dwa krótszy
+    text: 'W łańcuchu 4 atomy węgla, na gałązki zostają 2. Obie przy C2: **2,2-dimetylobutan**.'
+    state: { nr: 4, pokaz: 4, zapis: polstrukturalny, lancuch: true }
+  - title: Po jednej na C2 i C3
+    text: '**2,3-dimetylobutan**. Pasek jest pełny: 5 izomerów, 5 różnych nazw.'
+    state: { nr: 5, pokaz: 5, zapis: polstrukturalny, lancuch: true }
+  - title: Te same izomery w zygzaku
+    text: 'We wzorach szkieletowych różnice widać od razu: liczy się to, ile odcinków ma łańcuch i gdzie odchodzi gałązka.'
+    state: { nr: 4, pokaz: 5, zapis: szkieletowy, lancuch: true }
+  - title: Twoja kolej
+    text: 'Klikaj miniatury i obejrzyj modele. Który izomer jest najbardziej „kulisty”? Zgodnie z tym, co wiesz o butanie i 2-metylopropanie, powinien wrzeć najniżej.'
+    state: { nr: 1, pokaz: 5, zapis: model, lancuch: false }
+parts:
+  - id: lancuch-glowny
+    name: Łańcuch główny i lokanty
+    text: 'Najdłuższy ciągły łańcuch atomów węgla (limonkowe wiązania) i numery jego atomów – **lokanty**. Numerujemy od tego końca, który daje niższe numery.'
+  - id: atom-c
+    name: Atomy węgla
+    text: 'Węgiel tworzy zawsze **4 wiązania**. W modelu to grafitowe kulki, we wzorze szkieletowym – każdy koniec kreski i każde załamanie.'
+  - id: atom-h
+    name: Atomy wodoru
+    text: 'Wodór tworzy **1 wiązanie**. We wzorze półstrukturalnym jest zwinięty w grupy $\text{CH}_3$, $\text{CH}_2$, $\text{CH}$, a we wzorze szkieletowym przy węglu nie rysuje się go wcale.'
+  - id: wzor-sumaryczny
+    name: Wzór sumaryczny
+    text: 'Podaje tylko, ile jest atomów każdego pierwiastka. Nie mówi nic o tym, jak są połączone – dlatego ten sam wzór sumaryczny może mieć kilka izomerów.'
+  - id: nazwa
+    name: Nazwa i klasa związku
+    text: 'Nazwa systematyczna jednoznacznie opisuje kolejność połączeń atomów. Dwa rysunki o tej samej nazwie to ta sama cząsteczka.'
+  - id: izomery
+    name: Pasek izomerów
+    text: 'Każda miniatura to inny izomer konstytucyjny – ten sam wzór sumaryczny, inna kolejność połączeń. Kliknij miniaturę, żeby obejrzeć izomer w dużym polu.'
+```
 
 ```steps
 title: Strategia szukania wszystkich izomerów (na przykładzie heksanu, C₆H₁₄)

@@ -25,6 +25,70 @@ Ale zaraz – **dlaczego** ten sam wzór działa zarówno dla kąta ostrego, pro
 
 ## Głębokie „dlaczego?”: wysokość trójkąta rozwartokątnego i wzory na pola
 
+```scene
+model: matematyka/trygonometria-polokregu-0-180
+title: Wysokość i pole działki
+caption: 'Przeciągnij wierzchołek B po łuku albo przesuń suwak kąta γ. Fioletowa wysokość ma zawsze długość b · sin γ – także wtedy, gdy spada poza trójkąt.'
+height: 470
+params: { tryb: pole, a: 40, b: 30, jednostka: m }
+controls:
+  - { id: alfa, label: 'Kąt γ', type: slider, min: 1, max: 179, step: 1, value: 60, unit: '°' }
+  - id: figura
+    label: Figura
+    type: choice
+    value: trojkat
+    options:
+      - { value: trojkat, label: trójkąt }
+      - { value: rownoleglobok, label: równoległobok }
+steps:
+  - title: Kąt ostry – wysokość w środku
+    text: 'Boki działki $a = 40\text{ m}$ i $b = 30\text{ m}$, kąt między nimi $\gamma = 60^\circ$. Wysokość opuszczona z $B$ leży w trójkącie: $h = b \sin\gamma = 30 \cdot \sin 60^\circ \approx 25{,}98\text{ m}$.'
+    focus: wysokosc
+    state: { alfa: 60, figura: trojkat }
+  - title: Kąt prosty – bok b jest wysokością
+    text: 'Dla $\gamma = 90^\circ$ wysokość to sam bok $b$. Wzór się zgadza: $\sin 90^\circ = 1$, więc $h = b$ i $P = \frac{1}{2} \cdot 40 \cdot 30 = 600\text{ m}^2$.'
+    state: { alfa: 90, figura: trojkat }
+  - title: Kąt rozwarty – wysokość wpada do rzeki
+    text: 'Dla $\gamma = 120^\circ$ spodek wysokości $D$ leży na **przedłużeniu** boku $a$, poza działką. W trójkącie prostokątnym $BDC$ kąt przy $C$ ma $180^\circ - 120^\circ = 60^\circ$.'
+    focus: przedluzenie
+    state: { alfa: 120, figura: trojkat }
+  - title: Ten sam sinus, ta sama wysokość
+    text: 'Z trójkąta $BDC$: $h = b \sin(180^\circ - \gamma) = 30 \sin 60^\circ$. A że $\sin(180^\circ - \gamma) = \sin\gamma$, to $h = b \sin\gamma \approx 25{,}98\text{ m}$ – dokładnie jak dla $60^\circ$.'
+    focus: wysokosc
+    state: { alfa: 120, figura: trojkat }
+  - title: Pole działki bez wchodzenia do rzeki
+    text: '$P = \frac{1}{2} a b \sin\gamma = \frac{1}{2} \cdot 40 \cdot 30 \cdot \sin 120^\circ = 300\sqrt{3} \approx 519{,}6\text{ m}^2$.'
+    state: { alfa: 120, figura: trojkat }
+  - title: Równoległobok – dwa takie trójkąty
+    text: 'Przekątna dzieli równoległobok o bokach $a$, $b$ i kącie $\gamma$ na dwa przystające trójkąty. Dlatego $P = a b \sin\gamma$ – dwa razy więcej niż pole trójkąta.'
+    state: { alfa: 120, figura: rownoleglobok }
+parts:
+  - id: podstawa
+    name: Bok a
+    text: 'Leży na osi – na tę prostą opuszczamy wysokość.'
+  - id: bok-b
+    name: Bok b
+    text: 'Drugi bok przy kącie $\gamma$. Wierzchołek $B$ chodzi po łuku o promieniu $b$.'
+  - id: kat
+    name: Kąt γ
+    text: 'Kąt między bokami $a$ i $b$ – może być ostry, prosty albo rozwarty.'
+  - id: wysokosc
+    name: Wysokość h
+    text: '$h = b \sin\gamma$. Dla kąta rozwartego spada na przedłużenie boku $a$.'
+  - id: przedluzenie
+    name: Przedłużenie boku a
+    text: 'Tu leży spodek $D$ wysokości, gdy kąt $\gamma$ jest rozwarty.'
+  - id: kat-przylegly
+    name: Kąt 180° − γ
+    text: 'Kąt przy $C$ w zewnętrznym trójkącie prostokątnym $BDC$. Ma ten sam sinus co $\gamma$.'
+  - id: pole
+    name: Pole
+    text: '$P = \frac{1}{2} \cdot a \cdot h = \frac{1}{2} a b \sin\gamma$.'
+  - id: punkt
+    name: Wierzchołek B
+    text: 'Przeciągnij go po łuku – zmieni się kąt $\gamma$, a długość $b$ zostanie.'
+```
+
 Każdy zna podstawowy wzór na pole trójkąta: $P = \frac{1}{2} a \cdot h$, gdzie $h$ to wysokość opuszczona na bok $a$ (lub na jego przedłużenie). Zobacz, jak wyraża się wysokość $h$ przez drugi bok $b$ i kąt $\gamma$ między bokami $a$ i $b$:
 
 - **Gdy kąt $\gamma$ jest ostry ($0^\circ < \gamma < 90^\circ$)**: wysokość $h$ leży wewnątrz trójkąta i z bokiem $b$ tworzy trójkąt prostokątny. Mamy $\frac{h}{b} = \sin\gamma$, czyli $h = b\sin\gamma$.
@@ -75,7 +139,7 @@ W szczególnym przypadku, gdy $a = b$ (czyli mamy **romb**), dostajemy $P_{\text
 ```callout
 kind: definicja
 title: Trygonometryczne wzory na pola figur
-text: 'Dla dowolnego kąta $\gamma \in (0^\circ; 180^\circ)$ między bokami o długościach $a$ i $b$: pole **trójkąta** wynosi $P = \frac{1}{2} a b \sin\gamma$, pole **równoległoboku** wynosi $P = a b \sin\alpha$, a pole **rombu** o boku $a$ i kącie wewnętrznym $\alpha$ wynosi $P = a^2 \sin\alpha$.'
+text: 'Dla dowolnego kąta $\gamma \in (0^\circ; 180^\circ)$ między bokami o długościach $a$ i $b$ pole **trójkąta** wynosi $P = \frac{1}{2} a b \sin\gamma$. Pole **równoległoboku** o bokach $a$, $b$ i kącie $\alpha$ między nimi wynosi $P = a b \sin\alpha$, a pole **rombu** o boku $a$ i kącie wewnętrznym $\alpha$ wynosi $P = a^2 \sin\alpha$.'
 ```
 
 ```derivation
@@ -99,6 +163,51 @@ result: 'Pole działki wynosi dokładnie **$300\sqrt{3}\text{ m}^2$** (około **
 ## Skąd się bierze jedynka trygonometryczna i gdzie czyha pułapka znaku?
 
 Często w zadaniu nie znasz miary kąta w stopniach, ale znasz wartość **jednej** funkcji trygonometrycznej (na przykład wiesz, że $\sin\alpha = \frac{5}{13}$), a potrzebujesz dwóch pozostałych ($\cos\alpha$ i $\operatorname{tg}\alpha$). Do gry wchodzą dwie podstawowe **tożsamości trygonometryczne** – sprawdźmy, dlaczego działają one również dla kątów rozwartych!
+
+```scene
+model: matematyka/trygonometria-polokregu-0-180
+title: Jeden sinus, dwa kąty
+caption: 'Suwak α obraca ramię. Przełączniki dorysowują kąt 180° − α i całą prostą przechodzącą przez O i P.'
+height: 460
+params: { tryb: okrag }
+controls:
+  - { id: alfa, label: 'Kąt α', type: slider, min: 0, max: 180, step: 1, value: 130, unit: '°' }
+  - { id: symetria, label: 'Pokaż kąt 180° − α', type: toggle, value: false }
+  - { id: prosta, label: 'Pokaż prostą OP', type: toggle, value: false }
+steps:
+  - title: Pitagoras także w II ćwiartce
+    text: 'Punkt na półokręgu jednostkowym spełnia $x^2 + y^2 = 1$. Dla $\alpha = 130^\circ$ jest $x < 0$, ale $x^2 > 0$ – więc nadal $\sin^2\alpha + \cos^2\alpha = 1$.'
+    state: { alfa: 130, symetria: false, prosta: false, r: 1 }
+  - title: 'sin α = 5/13 – dwa kandydaci'
+    text: 'Na wysokości $y = 5$ przy $r = 13$ leżą dwa punkty: $(12, 5)$ i $(-12, 5)$. Oba dają $\sin\alpha = \frac{5}{13}$, ale cosinusy mają przeciwne znaki: $\pm\frac{12}{13}$.'
+    state: { alfa: 22.6198649, symetria: true, prosta: false, r: 13 }
+  - title: Kąt rozwarty – wybierz minus
+    text: 'Gdy kąt jest rozwarty, punkt leży na lewo od osi $OY$: $\cos\alpha = -\frac{12}{13}$, a $\operatorname{tg}\alpha = \frac{5}{-12} = -\frac{5}{12}$.'
+    state: { alfa: 157.3801351, symetria: false, prosta: false, r: 13 }
+  - title: Kąt nachylenia prostej
+    text: 'Prosta przez $O$ i $P$ ma współczynnik kierunkowy $a = \frac{y}{x} = \operatorname{tg}\alpha$. Dla $\alpha = 120^\circ$: $a = -\sqrt{3} \approx -1{,}73$ – prosta opada, bo kąt jest rozwarty.'
+    focus: prosta
+    state: { alfa: 120, symetria: false, prosta: true, r: 1 }
+  - title: 'α = 90°: prosta pionowa'
+    text: 'Dla $90^\circ$ prosta jest pionowa, $x = 0$ i $\operatorname{tg} 90^\circ$ nie istnieje. Dlatego prostej pionowej nie zapiszesz wzorem $y = ax + b$.'
+    state: { alfa: 90, symetria: false, prosta: true, r: 1 }
+parts:
+  - id: sinus
+    name: sin α = y/r
+    text: 'Wysokość punktu podzielona przez $r$ – w II ćwiartce nadal dodatnia.'
+  - id: cosinus
+    name: cos α = x/r
+    text: 'Na lewo od osi $OY$ ujemny – to on decyduje o znaku przy pierwiastkowaniu.'
+  - id: symetria
+    name: Kąt 180° − α
+    text: 'Ta sama wysokość, przeciwne $x$: równe sinusy, przeciwne cosinusy.'
+  - id: prosta
+    name: Prosta OP
+    text: 'Jej współczynnik kierunkowy to $a = \operatorname{tg}\alpha$.'
+  - id: tangens
+    name: tg α = y/x
+    text: 'Znak tangensa to znak $x$ – ujemny dla kąta rozwartego.'
+```
 
 ```derivation
 title: 'Wyprowadzenie jedynki trygonometrycznej oraz wzoru na tangens dla α ∈ [0°; 180°]'

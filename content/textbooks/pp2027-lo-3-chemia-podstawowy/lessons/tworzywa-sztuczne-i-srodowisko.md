@@ -19,10 +19,60 @@ Na pierwszy rzut oka brzmi to dziwnie: przecież zarówno jabłko i papier (zbud
 
 ## Głębokie „dlaczego?”: chemiczna zbroja plastiku i narodziny mikroplastiku
 
+```scene
+model: chemia/polimeryzacja-addycyjna
+title: 'Przypomnij sobie w obrazie: z czego zrobiony jest łańcuch plastiku'
+caption: 'Cztery cząsteczki monomeru to wycinek łańcucha, który naprawdę ma ich tysiące. Zapis płaski, jak we wzorze strukturalnym.'
+height: 470
+controls:
+  - id: monomer
+    label: Monomer
+    type: choice
+    value: eten
+    options:
+      - { value: eten, label: 'eten → PE' }
+      - { value: propen, label: 'propen → PP' }
+      - { value: styren, label: 'styren → PS' }
+      - { value: chlorek-winylu, label: 'chlorek winylu → PCW' }
+  - { id: polimer, label: Gotowy łańcuch, type: toggle, value: true }
+steps:
+  - title: Polietylen z bliska
+    text: 'To fragment łańcucha polietylenu – butelki po płynie albo foliowej torby. Jakie wiązania w nim widzisz?'
+    state: { monomer: eten, polimer: true, mer: false }
+  - title: Tylko C–C i C–H
+    text: 'W łańcuchu głównym są same pojedyncze wiązania $\text{C}-\text{C}$, a z boku tylko atomy wodoru. Nie ma ani jednego atomu tlenu czy azotu – nie ma więc wiązania, które woda i enzymy umiałyby rozciąć.'
+    state: { monomer: eten, polimer: true, mer: false }
+    focus: lancuch
+  - title: Skąd się wziął ten łańcuch
+    text: 'Naciśnij **Polimeryzuj**: wiązania podwójne etenu otwierają się i cząsteczki łączą się w łańcuch. Zostają po nich wyłącznie trwałe wiązania pojedyncze.'
+    state: { monomer: eten, polimer: false, mer: false }
+  - title: Polipropylen i polistyren
+    text: 'Zmień monomer. Boczne grupy $-\text{CH}_3$ i pierścienie $\text{C}_6\text{H}_5$ też składają się tylko z węgla i wodoru – łańcuch nadal odpycha wodę.'
+    state: { monomer: propen, polimer: true, mer: true }
+    focus: podstawnik
+  - title: Jeden mer, tysiące powtórzeń
+    text: 'Nawias pokazuje mer. Ten sam fragment powtarza się tysiące razy, więc cały łańcuch jest jednakowo odporny – od początku do końca.'
+    state: { monomer: propen, polimer: true, mer: true }
+    focus: mer
+parts:
+  - id: lancuch
+    name: Łańcuch główny
+    text: 'Same pojedyncze wiązania $\text{C}-\text{C}$ – mocne i niepolarne.'
+  - id: podstawnik
+    name: Podstawniki
+    text: 'W PE, PP i PS to atomy wodoru i grupy węglowodorowe. W PCW co drugi atom węgla ma atom chloru.'
+  - id: mer
+    name: Mer
+    text: 'Powtarzający się fragment łańcucha.'
+  - id: licznik
+    name: Liczniki
+    text: 'Po reakcji nie zostaje ani jedno wiązanie podwójne.'
+```
+
 Rozkład materii organicznej przez bakterie i grzyby (**biodegradacja**) to precyzyjna robota **enzymów** – wyspecjalizowanych białek działających jak molekularne nożyczki. Aby enzym mógł przeciąć łańcuch polimerowy, musi mieć się czego „chwycić”.
 
 - **Polimery naturalne** (celuloza, skrobia, białka, tłuszcze) mają w swoich łańcuchach polarne wiązania zawierające atomy tlenu lub azotu (np. wiązania estrowe, peptydowe czy glikozydowe). Mikroorganizmy przez **miliardy lat ewolucji** udoskonaliły enzymy zdolne rozcinać te wiązania z udziałem wody (hydroliza).
-- **Typowe polimery addycyjne** (PE, PP, PS, PCW) to niezwykle długie, **niepolarne, nasycone łańcuchy** złożone z bardzo mocnych wiązań $-\text{C}-\text{C}-$ i $-\text{C}-\text{H}$. Odpychają wodę (są hydrofobowe), w której pracują enzymy, i nie mają polarnych „punktów zaczepienia”. Ludzkość produkuje je masowo zaledwie od połowy XX wieku (kilku dekad) – dla ewolucji to ułamek mrugnięcia okiem.
+- **Typowe polimery addycyjne** (PE, PP, PS, PCW) to niezwykle długie, **nasycone łańcuchy** złożone z bardzo mocnych wiązań $-\text{C}-\text{C}-$ i $-\text{C}-\text{H}$ – w PE, PP i PS całkowicie **niepolarne**, a w PCW dodatkowo z polarnymi wiązaniami $\text{C}-\text{Cl}$. Odpychają wodę (są hydrofobowe), w której pracują enzymy, i nie mają „punktów zaczepienia” – wiązań z tlenem lub azotem, które enzymy umieją rozcinać. Ludzkość produkuje je masowo zaledwie od połowy XX wieku (kilku dekad) – dla ewolucji to ułamek mrugnięcia okiem.
 
 Co więc dzieje się z porzuconym plastikiem w przyrodzie? Nie znika! Pod wpływem promieniowania ultrafioletowego (UV) ze słońca, tlenu z powietrza, zmian temperatury i tarcia o piasek czy skały tworzywo staje się kruche i rozpada się fizycznie na coraz drobniejsze okruchy – aż powstaje **mikroplastik**.
 
@@ -51,7 +101,7 @@ Gdy myślisz o recyklingu plastiku, pewnie wyobrażasz sobie przetopienie staryc
 ```
 
 - **Termoplasty** – ich długie łańcuchy leżą obok siebie jak nitki ugotowanego makaronu, trzymane jedynie słabymi siłami międzycząsteczkowymi. Po podgrzaniu nitki zaczynają się po sobie ślizgać: materiał mięknie, topi się i można go wielokrotnie formować na nowo. Należą tu wszystkie sześć polimerów addycyjnych z poprzedniej lekcji (PE, PP, PCW, PTFE*, PS, PMMA) oraz PET. *(Uwaga: PTFE jest termoplastem o tak wysokiej lepkości stopu, że formuje się go przez spiekanie proszku, a nie zwykłe wtryskiwanie).*
-- **Duroplasty (tworzywa termoutwardzalne)** – podczas utwardzania między sąsiednimi łańcuchami powstają trwałe, poprzeczne **wiązania kowalencyjne** (sieciowanie). Taka sztywna trójwymiarowa sieć **nie potrafi się roztopić** – ogrzewana zbyt mocno po prostu się rozkłada i zwęgla (np. uchwyty patelni z bakelitu, żywice epoksydowe, a także wulkanizowana guma w oponach).
+- **Duroplasty (tworzywa termoutwardzalne)** – podczas utwardzania między sąsiednimi łańcuchami powstają trwałe, poprzeczne **wiązania kowalencyjne** (sieciowanie). Taka sztywna trójwymiarowa sieć **nie potrafi się roztopić** – ogrzewana zbyt mocno po prostu się rozkłada i zwęgla (np. uchwyty patelni z bakelitu, żywice epoksydowe). Usieciowana jest też wulkanizowana guma w oponach, ale to nie duroplast, tylko **elastomer**: jej rzadka sieć pozwala się rozciągać i wracać do kształtu.
 
 ## Jak czytać kody na opakowaniach? Trójkąt z cyfrą w środku
 

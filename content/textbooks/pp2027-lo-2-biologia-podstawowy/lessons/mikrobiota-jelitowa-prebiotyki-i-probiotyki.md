@@ -31,6 +31,65 @@ Dlaczego przytłaczająca większość tych mikroorganizmów mieszka właśnie w
 
 Żeby zrozumieć, jak działa ten sojusz, zajrzyj pod powierzchnię ściany jelita grubego. Wnętrze jelita nie jest gołym murem. Komórki nabłonka (kolonocyty) pokrywa dwuwarstwowy **śluz**. Wewnętrzna warstwa śluzu jest gęsta i niemal wolna od bakterii – działa jak strefa buforowa, która nie pozwala drobnoustrojom dotykać wprost naszych komórek. Dopiero w luźniejszej, zewnętrznej warstwie śluzu tętni życie setek gatunków bakterii (np. z rodzajów *Bacteroides*, *Bifidobacterium*, *Faecalibacterium* czy *Lactobacillus*).
 
+```scene
+model: biologia/stan-zapalny-i-mikrobiota
+title: Ściana jelita grubego i jej lokatorzy
+caption: 'Schemat bez skali; liczby bakterii są umowne. W modelu skutki widać od razu i w całości się cofają – naprawdę odbudowa mikrobioty po antybiotyku trwa tygodnie, a czasem miesiące.'
+height: 470
+start: steps
+params: { widok: jelito, blonnik: true, antybiotyk: false }
+controls:
+  - { id: blonnik, label: Błonnik w diecie, type: toggle, value: true }
+  - { id: antybiotyk, label: Antybiotyk o szerokim spektrum, type: toggle, value: false }
+steps:
+  - title: Warstwy od światła jelita do tkanki
+    text: 'Od góry: światło jelita z resztkami pokarmu, luźna warstwa śluzu pełna bakterii, gęsta warstwa śluzu bez bakterii, jedna warstwa komórek nabłonka, a pod nią komórki odpornościowe.'
+    state: { blonnik: true, antybiotyk: false }
+  - title: Zajęty parking
+    text: 'Zielone i błękitne bakterie to **mikrobiota**. Zajmują niemal całą luźną warstwę śluzu. Różowe pałeczki – patogeny – krążą w świetle jelita, ale nie mają gdzie się osiedlić ani czym się żywić.'
+    focus: mikrobiota
+    state: { blonnik: true, antybiotyk: false }
+  - title: Strefa buforowa
+    text: 'Gęsty śluz przy samym nabłonku jest prawie wolny od bakterii. Dzięki niemu drobnoustroje nie dotykają komórek jelita, a komórki odpornościowe pozostają spokojne.'
+    focus: sluz
+    state: { blonnik: true, antybiotyk: false }
+  - title: Błonnik zamienia się w maślan
+    text: 'Zielone łańcuchy w świetle jelita to **błonnik**, którego Twoje enzymy nie trawią. Bakterie go fermentują i wytwarzają **maślan** (limonkowe kropki). Maślan odżywia komórki nabłonka i wzmacnia połączenia między nimi.'
+    focus: maslan
+    state: { blonnik: true, antybiotyk: false }
+  - title: Dieta bez błonnika
+    text: 'Bakterie nie mają czego fermentować, więc maślanu jest mało. Gęsty śluz cienieje, a szczeliny między komórkami nabłonka się poszerzają.'
+    state: { blonnik: false, antybiotyk: false }
+  - title: Antybiotyk
+    text: 'Lek nie odróżnia bakterii chorobotwórczych od pożytecznych. Większość mikrobioty ginie, a na zwolnionym miejscu namnażają się patogeny. To **dysbioza**.'
+    state: { blonnik: true, antybiotyk: true }
+  - title: Twoja kolej
+    text: 'Wyłącz antybiotyk i sprawdź obie diety. Kiedy patogeny mają najmniej miejsca? Kiedy nabłonek jest najszczelniejszy?'
+    state: { blonnik: true, antybiotyk: false }
+parts:
+  - id: blonnik
+    name: Błonnik
+    text: 'Składniki roślin, których ludzkie enzymy nie rozkładają (np. inulina, pektyny). Docierają do jelita grubego i są pokarmem mikrobioty – to prebiotyki.'
+  - id: mikrobiota
+    name: Mikrobiota
+    text: 'Setki gatunków bakterii w luźnej warstwie śluzu. Zajmują miejsce, zużywają składniki odżywcze i zakwaszają otoczenie, więc patogenom trudno się osiedlić.'
+  - id: patogeny
+    name: Patogeny
+    text: 'Bakterie chorobotwórcze, np. *Salmonella* albo *Clostridioides difficile*. Namnażają się wtedy, gdy mikrobiota zostawi im wolne miejsce.'
+  - id: sluz
+    name: Śluz
+    text: 'Dwie warstwy: luźna zewnętrzna, w której żyją bakterie, i gęsta wewnętrzna, która oddziela je od komórek jelita.'
+  - id: maslan
+    name: Maślan
+    text: 'Krótkołańcuchowy kwas tłuszczowy, produkt fermentacji błonnika. Główne paliwo komórek nabłonka jelita grubego.'
+  - id: nablonek
+    name: Nabłonek jelita (kolonocyty)
+    text: 'Jedna warstwa komórek ściśle ze sobą połączonych. Limonkowe znaczki między komórkami to szczelne połączenia.'
+  - id: galt
+    name: Tkanka limfatyczna jelita (GALT)
+    text: 'Komórki odpornościowe pod nabłonkiem. Przy spokojnej mikrobiocie uczą się tolerancji; różowieją, gdy bariera słabnie albo zbliżają się patogeny.'
+```
+
 ```text
   SWIATLO JELITA GRUBEGO (tresc pokarmowa + blonnik)
   ===================================================================

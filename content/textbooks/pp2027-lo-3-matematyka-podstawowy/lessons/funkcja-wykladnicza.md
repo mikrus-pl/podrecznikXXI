@@ -15,7 +15,7 @@ keywords: [funkcja wykładnicza, wzrost wykładniczy, zanik wykładniczy, asympt
 
 Stara indyjska legenda opowiada o wynalazcy szachów, którego władca chciał wynagrodzić za wspaniałą grę. Mędrzec poprosił o pozornie skromną zapłatę: na pierwsze pole szachownicy jedno ziarnko ryżu, na drugie – dwa, na trzecie – cztery, na czwarte – osiem, i tak dalej, podwajając liczbę ziarenek na każdym z $64$ pól.
 
-Władca roześmiał się, myśląc, że wystarczy worek zboża. Szybko okazało się jednak, że na samym ostatnim, $64.$ polu trzeba by położyć $2^{63}$ ziarenek, czyli ponad $9$ trylionów ($9{,}22 \cdot 10^{18}$), a na całej szachownicy niemal dwa razy tyle – więcej ryżu, niż cała ludzkość produkuje przez tysiąc lat!
+Władca roześmiał się, myśląc, że wystarczy worek zboża. Szybko okazało się jednak, że na samym ostatnim, $64.$ polu trzeba by położyć $2^{63}$ ziarenek, czyli ponad $9$ trylionów ($9{,}22 \cdot 10^{18}$), a na całej szachownicy niemal dwa razy tyle – tyle ryżu, ile cała ludzkość produkuje przez kilkaset lat!
 
 Podobny szok daje prosty eksperyment myślowy ze zwykłą kartką papieru o grubości $0{,}1\text{ mm}$ ($10^{-7}\text{ km}$). Gdyby dało się ją składać na pół dowolnie wiele razy, grubość pliku podwajałaby się przy każdym zgięciu:
 
@@ -75,6 +75,67 @@ Te dwa ograniczenia nie są arbitralną umową – każde z nich usuwa przypadek
 - **Dlaczego nie $a < 0$?** Gdyby $a = -2$, to dla wykładnika ułamkowego $x = \frac{1}{2}$ otrzymalibyśmy $(-2)^{\frac{1}{2}} = \sqrt{-2}$, a pierwiastek kwadratowy z liczby ujemnej nie istnieje w zbiorze liczb rzeczywistych. Wykres rozpadłby się na chaotyczny pył pojedynczych punktów.
 
 ## Dwa oblicza wykresu: wzrost lawinowy i łagodny zanik
+
+Zanim spojrzysz na tabelę, zobacz sam mechanizm „razy $a$” na wykresie:
+
+```scene
+model: matematyka/wykladnicza-hiperbola-i-ciagi
+title: 'Krok w prawo – razy a'
+caption: 'Przeciągnij punkt P albo przesuń suwak x. Łuk pokazuje, że krok o 1 w prawo mnoży wartość przez podstawę a. Suwak a przechodzi przez 1 – zobacz, co się wtedy dzieje.'
+height: 460
+params: { tryb: wykladnicza }
+controls:
+  - { id: a, label: 'Podstawa a', type: slider, min: 0.2, max: 4, step: 0.1, value: 2 }
+  - { id: x, label: 'Punkt P: x', type: slider, min: -3, max: 2, step: 0.5, value: 1 }
+  - { id: lustro, label: 'Pokaż wykres (1/a)ˣ', type: toggle, value: false }
+steps:
+  - title: Krok w prawo mnoży przez 2
+    text: 'Dla $f(x) = 2^x$ i $x = 1$ mamy $f(1) = 2$. Krok o $1$ w prawo daje $f(2) = 2 \cdot 2 = 4$. Każdy kolejny krok znowu **podwaja** wynik – im większy wynik, tym większy przyrost.'
+    focus: krok
+    state: { a: 2, x: 1, lustro: false }
+  - title: Krok w lewo dzieli przez 2
+    text: 'Cofamy się: z $f(0) = 1$ do $f(-1) = \frac{1}{2}$. Krok w lewo **dzieli** przez $a$. Dlatego w $x = 0$ zawsze wychodzi $\frac{a}{a} = 1$ – każdy wykres przechodzi przez punkt $(0, 1)$.'
+    focus: punkt-0-1
+    state: { a: 2, x: -1, lustro: false }
+  - title: Coraz bliżej zera, ale nigdy zero
+    text: 'Daleko w lewo: $2^{-3} = \frac{1}{8}$, $2^{-2} = \frac{1}{4}$. Dzielenie liczby dodatniej przez $2$ nigdy nie da zera ani liczby ujemnej. Wykres przylega do osi $OX$, ale jej nie dotyka – oś $OX$ jest **asymptotą**.'
+    focus: asymptota
+    state: { a: 2, x: -3, lustro: false }
+  - title: 'a = 1: nic się nie dzieje'
+    text: 'Przy $a = 1$ mnożenie przez $1$ niczego nie zmienia: $1^x = 1$ dla każdego $x$. Wykres jest płaską prostą – dlatego w definicji funkcji wykładniczej $a \neq 1$.'
+    focus: wykres
+    state: { a: 1, x: 1, lustro: false }
+  - title: '0 < a < 1: zanik'
+    text: 'Dla $a = 0{,}5$ każdy krok w prawo **zmniejsza** wynik o połowę: $f(1) = 0{,}5$, $f(2) = 0{,}25$. Funkcja maleje – to zanik wykładniczy, jak w rozpadzie promieniotwórczym.'
+    focus: krok
+    state: { a: 0.5, x: 1, lustro: false }
+  - title: Lustro w osi OY
+    text: 'Przerywany wykres to $\left(\frac{1}{2}\right)^x = 2^{-x}$. Wartość, którą $2^x$ ma w $x = 3$, funkcja $\left(\frac{1}{2}\right)^x$ ma w $x = -3$. Wykresy są swoimi odbiciami względem osi $OY$.'
+    focus: lustro
+    state: { a: 2, x: 1, lustro: true, krok: false }
+  - title: Twoja kolej
+    text: 'Ustaw suwakiem $a = 3$ i przesuwaj punkt $P$. Ile **razy** rośnie wartość przy każdym kroku o $1$? Czy jakimkolwiek ustawieniem da się sprowadzić wykres pod oś $OX$?'
+    state: { a: 2, x: 0, lustro: false }
+parts:
+  - id: wykres
+    name: 'Wykres f(x) = aˣ'
+    text: 'Ciągła krzywa – wykładnik może być dowolną liczbą rzeczywistą, także ułamkiem i liczbą ujemną. Dla $a > 1$ rośnie, dla $0 < a < 1$ maleje, a przy $a = 1$ jest płaską prostą.'
+  - id: punkt
+    name: Punkt P
+    text: 'Przeciągnij go w lewo i w prawo. Fioletowa kreska to wartość $f(x)$.'
+  - id: krok
+    name: Krok o 1 w prawo
+    text: 'Niebieski odcinek $+1$ na osi $x$ i łuk $\cdot\, a$: $f(x + 1) = a \cdot f(x)$. Przyrost zależy od tego, ile już jest – dlatego wzrost jest „lawinowy”.'
+  - id: punkt-0-1
+    name: 'Punkt (0, 1)'
+    text: '$a^0 = 1$ dla każdej podstawy $a > 0$ – wszystkie wykresy $y = a^x$ przechodzą przez ten punkt.'
+  - id: asymptota
+    name: Asymptota y = 0
+    text: 'Wykres zbliża się do osi $OX$ dowolnie blisko, ale jej nie przecina, bo $a^x > 0$ dla każdego $x$.'
+  - id: lustro
+    name: 'Wykres (1/a)ˣ'
+    text: 'Odbicie wykresu $a^x$ względem osi $OY$, bo $\left(\frac{1}{a}\right)^x = a^{-x}$.'
+```
 
 Kształt wykresu funkcji $f(x) = a^x$ zależy wyłącznie od tego, czy podstawa $a$ jest większa od $1$, czy leży między $0$ a $1$. Prześledźmy tabelę wartości dla pary „lustrzanych” funkcji: $f(x) = 2^x$ oraz $g(x) = \left(\frac{1}{2}\right)^x$.
 

@@ -77,6 +77,62 @@ Zobacz w tabeli, kto w różnych sytuacjach obejmuje etat siły dośrodkowej:
 | Pranie w wirującym bębnie pralki | **Siła reakcji (nacisku) ścianki bębna** do środka |
 | Kolarz na pochylonym łuku toru (welodromu) | **Składowa siły reakcji toru** wspomagana tarciem |
 
+Zobacz ten „etat” w działaniu – najpierw u ciężarka na lince:
+
+```scene
+model: fizyka/zakret-i-sila-dosrodkowa
+title: 'Siła dośrodkowa ciężarka na lince'
+caption: 'Widok z góry na gładki stół; ciężarek ma masę 0,5 kg. Różowa strzałka to naciąg linki – jedyna pozioma siła. Jej długość jest proporcjonalna do wartości siły. Film jest zwolniony 3 razy.'
+height: 460
+markers: false
+params: { obiekt: ciezarek, m: 0.5, pokaz: sily }
+controls:
+  - { id: v, label: Szybkość ciężarka, type: slider, min: 1, max: 6, step: 0.5, value: 4, unit: 'm/s' }
+  - { id: r, label: Długość linki, type: slider, min: 0.4, max: 1.2, step: 0.1, value: 0.8, unit: m }
+  - { id: przecieta, label: Przetnij linkę po 1¼ okrążenia, type: toggle, value: false }
+steps:
+  - title: Kto pełni rolę siły dośrodkowej?
+    text: 'Linka ciągnie ciężarek do kołka. To jej naciąg jest tu siłą dośrodkową: $F_{\text{d}} = \frac{m v^2}{r} = \frac{0{,}5 \cdot 4^2}{0{,}8} = 10\ \text{N}$.'
+    state: { v: 4, r: 0.8, przecieta: false }
+  - title: Zawsze do środka, zawsze w poprzek
+    text: 'Zatrzymaj film w dowolnej chwili: różowa strzałka siły celuje w środek, niebieska strzałka prędkości jest styczna – między nimi jest kąt prosty. Siła prostopadła do prędkości nie zmienia szybkości, tylko zagina tor.'
+    state: { v: 4, r: 0.8, przecieta: false }
+  - title: Dwa razy wolniej
+    text: 'Przy $2\ \text{m/s}$ wystarcza $F_{\text{d}} = \frac{0{,}5 \cdot 2^2}{0{,}8} = 2{,}5\ \text{N}$ – **cztery** razy mniej, nie dwa. Strzałka siły skróciła się czterokrotnie.'
+    state: { v: 2, r: 0.8, przecieta: false }
+  - title: Dwa razy krótsza linka
+    text: 'Wracamy do $4\ \text{m/s}$, ale linka ma $0{,}4\ \text{m}$. Ciaśniejszy okrąg wymaga ostrzejszego zaginania toru: $F_{\text{d}} = \frac{0{,}5 \cdot 16}{0{,}4} = 20\ \text{N}$ – dwa razy więcej.'
+    state: { v: 4, r: 0.4, przecieta: false }
+  - title: Linka pęka
+    text: 'Po przecięciu naciąg znika – siła dośrodkowa wynosi zero. Żadna siła nie wypycha ciężarka „na zewnątrz”: po prostu nic już nie zagina toru i ciężarek leci **po stycznej**, ze stałą prędkością (I zasada dynamiki).'
+    state: { v: 4, r: 0.8, przecieta: true }
+  - title: Twoja kolej
+    text: 'Ustaw taką szybkość i długość linki, żeby naciąg wynosił dokładnie $5\ \text{N}$. Czy jest tylko jeden sposób?'
+    state: { v: 4, r: 0.8, przecieta: false }
+parts:
+  - id: cialo
+    name: Ciężarek
+    text: 'Masa $0{,}5\ \text{kg}$. Ślizga się bez tarcia po stole.'
+  - id: predkosc
+    name: Wektor prędkości
+    text: 'Styczny do okręgu, prostopadły do siły dośrodkowej.'
+  - id: sila-dosrodkowa
+    name: Siła dośrodkowa
+    text: 'Tutaj: naciąg linki. Celuje w środek okręgu i ma wartość $\frac{m v^2}{r}$.'
+  - id: promien
+    name: Linka
+    text: 'Jej długość to promień okręgu $r$.'
+  - id: srodek
+    name: Kołek
+    text: 'Środek okręgu. Linka ciągnie ciężarek właśnie tutaj.'
+  - id: styczna
+    name: Styczna
+    text: 'Tor ciężarka po zniknięciu siły dośrodkowej.'
+  - id: bilans
+    name: Rachunek
+    text: 'Siła dośrodkowa policzona ze wzoru $F_{\text{d}} = \frac{m v^2}{r}$ dla ustawionych liczb.'
+```
+
 Popatrz na schemat kamienia na sznurku – zobaczysz dokładnie, jak ustawione są wektory i co dzieje się w sekundzie zerwania linki:
 
 ```text
@@ -111,6 +167,73 @@ steps:
 done: Rozumiem rolę masy, promienia i kwadratu prędkości
 ```
 
+A teraz zakręt, na którym etat siły dośrodkowej obejmuje tarcie. Sprawdź, kiedy mu podoła:
+
+```scene
+model: fizyka/zakret-i-sila-dosrodkowa
+title: 'Zakręt: ile tarcia potrzeba, a ile daje nawierzchnia?'
+caption: 'Widok z góry, samochód 1200 kg. Górny słupek – siła dośrodkowa potrzebna do jazdy po łuku; dolny – największe tarcie, jakie daje nawierzchnia ($\mu m g$ dla $\mu$ = 0,82; 0,40; 0,10). Gdy tarcia brakuje, samochód jedzie po najciaśniejszym łuku, na jaki tarcie pozwala. Uproszczenie: poślizg nie hamuje auta. Film przyspieszony 6 razy.'
+height: 470
+markers: false
+params: { obiekt: auto, m: 1200, pokaz: sily }
+controls:
+  - { id: v, label: Szybkość, type: slider, min: 5, max: 25, step: 1, value: 10, unit: 'm/s' }
+  - { id: r, label: Promień zakrętu, type: slider, min: 25, max: 75, step: 5, value: 50, unit: m }
+  - id: nawierzchnia
+    label: Nawierzchnia
+    type: choice
+    value: sucha
+    options: [{ value: sucha, label: suchy asfalt }, { value: mokra, label: mokry asfalt }, { value: lod, label: lód }]
+steps:
+  - title: '36 km/h, suchy asfalt'
+    text: 'Przy $10\ \text{m/s}$ na łuku o promieniu 50 m potrzeba $F_{\text{d}} = \frac{1200 \cdot 10^2}{50} = 2400\ \text{N}$. Suchy asfalt może dać ponad $9600\ \text{N}$ tarcia – jest duży zapas.'
+    state: { v: 10, r: 50, nawierzchnia: sucha }
+  - title: '72 km/h – cztery razy więcej'
+    text: 'Szybkość wzrosła 2 razy, potrzebna siła – 4 razy: $9600\ \text{N}$. Górny słupek prawie dogonił dolny. Samochód jeszcze trzyma łuk, ale jedzie na granicy przyczepności.'
+    focus: bilans
+    state: { v: 20, r: 50, nawierzchnia: sucha }
+  - title: Ta sama szybkość po deszczu
+    text: 'Mokry asfalt daje najwyżej ok. $4700\ \text{N}$, a potrzeba $9600\ \text{N}$. Tarcie robi, co może, ale zagina tor za słabo: samochód jedzie po szerszym łuku i opuszcza swój pas. Nic go nie „wypycha” – po prostu **za mało skręca**.'
+    state: { v: 20, r: 50, nawierzchnia: mokra }
+  - title: 'Lód przy 36 km/h'
+    text: 'Na lodzie tarcie nie przekracza ok. $1200\ \text{N}$ – mniej niż $2400\ \text{N}$ potrzebne nawet przy $10\ \text{m/s}$. Tor auta jest dwa razy mniej zakrzywiony niż zakręt i odchodzi od niego w stronę stycznej.'
+    state: { v: 10, r: 50, nawierzchnia: lod }
+  - title: 'Lód przy 72 km/h – prawie po stycznej'
+    text: 'Im mniej tarcia w stosunku do potrzeb, tym bardziej tor się prostuje. Tutaj tarcie daje ledwie ósmą część potrzebnej siły i samochód jedzie niemal dokładnie po prostej **stycznej** do łuku (linia przerywana). Gdyby tarcia nie było wcale, jechałby dokładnie po niej.'
+    state: { v: 20, r: 50, nawierzchnia: lod }
+  - title: Bezpiecznie po lodzie
+    text: 'Przy $5\ \text{m/s}$ ($18\ \text{km/h}$) potrzeba tylko $600\ \text{N}$ – połowę tego, co daje lód. Dwa razy wolniej niż w kroku z lodem przy 36 km/h, a potrzebna siła spadła czterokrotnie.'
+    state: { v: 5, r: 50, nawierzchnia: lod }
+  - title: Twoja kolej
+    text: 'Wybierz mokry asfalt i promień 50 m. Znajdź suwakiem największą szybkość, przy której samochód jeszcze trzyma łuk. Potem zwiększ promień zakrętu do 75 m – o ile można przyspieszyć?'
+    state: { v: 10, r: 50, nawierzchnia: mokra }
+parts:
+  - id: cialo
+    name: Samochód
+    text: 'Masa $1200\ \text{kg}$. Żeby jechał po łuku, coś musi go ciągnąć do środka zakrętu.'
+  - id: predkosc
+    name: Wektor prędkości
+    text: 'Styczny do toru. Gdyby siła zniknęła, samochód jechałby prosto w tę stronę.'
+  - id: sila-dosrodkowa
+    name: Tarcie – siła dośrodkowa
+    text: 'Tarcie opon o nawierzchnię, skierowane do środka łuku. Długość strzałki jest proporcjonalna do wartości siły.'
+  - id: tor
+    name: Jezdnia
+    text: 'Prosty dojazd i łuk o promieniu $r$.'
+  - id: srodek
+    name: Środek zakrętu
+    text: 'Punkt, wokół którego zakręca droga.'
+  - id: promien
+    name: Promień zakrętu
+    text: 'Im mniejszy, tym większa siła jest potrzebna przy tej samej szybkości.'
+  - id: styczna
+    name: Styczna
+    text: 'Prosta, po której samochód pojechałby zupełnie bez tarcia.'
+  - id: bilans
+    name: Bilans sił
+    text: 'Porównanie: siła potrzebna $\frac{m v^2}{r}$ i największe tarcie $\mu m g$. Gdy górny słupek jest dłuższy od dolnego, zaczyna się poślizg.'
+```
+
 ```derivation
 title: 'Przykład 1: Samochód wjeżdża w zakręt dwa razy szybciej'
 intro: 'Samochód o masie $m = 1\,200\text{ kg}$ pokonuje poziomy zakręt o promieniu $r = 50\text{ m}$. Obliczmy wartość siły tarcia (pełniącej rolę siły dośrodkowej) przy prędkości $v_1 = 10\text{ m/s}$ ($36\text{ km/h}$) oraz po podwojeniu prędkości do $v_2 = 20\text{ m/s}$ ($72\text{ km/h}$).'
@@ -139,7 +262,7 @@ steps:
 result: 'Prędkość wzrosła $2\times$, a wymagana przyczepność podskoczyła aż **$4\times$** – z **$2\,400\text{ N}$** do **$9\,600\text{ N}$**!'
 ```
 
-**Wnioski z życia:** Na idealnie suchym asfalcie opony takiego auta mogą wygenerować maksymalnie około $9\,500\text{–}10\,000\text{ N}$ tarcia – więc przy $72\text{ km/h}$ jedziesz na absolutnej granicy poślizgu. A gdy spadnie deszcz lub pojawi się lód, maksymalne tarcie spada nawet poniżej $1\,500\text{ N}$: wówczas nawet przy $36\text{ km/h}$ tarcie nie udźwignie etatu siły dośrodkowej i samochód wyleci z zakrętu po stycznej!
+**Wnioski z życia:** Na idealnie suchym asfalcie opony takiego auta mogą wygenerować maksymalnie około $9\,500\text{–}10\,000\text{ N}$ tarcia – więc przy $72\text{ km/h}$ jedziesz na absolutnej granicy poślizgu. Po deszczu maksymalne tarcie spada do ok. $4\,700\text{ N}$ – za mało już przy $72\text{ km/h}$. A na lodzie wynosi tylko ok. $1\,200\text{ N}$: wówczas nawet przy $36\text{ km/h}$ (potrzeba $2\,400\text{ N}$) tarcie nie udźwignie etatu siły dośrodkowej i samochód wyjedzie z zakrętu w stronę stycznej!
 
 ```derivation
 title: 'Przykład 2: Ciężarek wirujący na sznurku'

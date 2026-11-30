@@ -13,7 +13,7 @@ keywords: [wazopresyna, ADH, akwaporyny, osmoreceptory, przysadka mózgowa, aldo
 
 ## Skąd nerka wie, czy pijesz litr wody, czy zjadasz paczkę słonych chipsów?
 
-Znasz już niezwykły bilans pracy nerek: w ciągu doby w nefronach powstaje około $180\text{ l}$ moczu pierwotnego. Ponad $80\%$ tej objętości nerki odzyskują zawsze, niemal automatycznie w kanaliku I rzędu (to tzw. resorpcja obowiązkowa). Ale o tym, co stanie się z resztą płynu – czyli czy w najbliższych godzinach oddasz niewielką ilość ciemnego, zagęszczonego moczu, czy też co pół godziny będziesz szukać toalety z powodu obfitego, niemal bezbarwnego moczu – decyduje **bieżąca sytuacja Twojego organizmu**.
+Znasz już niezwykły bilans pracy nerek: w ciągu doby w nefronach powstaje około $180\text{ l}$ moczu pierwotnego. Ponad $80\%$ tej objętości nerki odzyskują zawsze, niemal automatycznie w kanaliku I rzędu i pętli Henlego (to tzw. resorpcja obowiązkowa). Ale o tym, co stanie się z resztą płynu – czyli czy w najbliższych godzinach oddasz niewielką ilość ciemnego, zagęszczonego moczu, czy też co pół godziny będziesz szukać toalety z powodu obfitego, niemal bezbarwnego moczu – decyduje **bieżąca sytuacja Twojego organizmu**.
 
 Nerki nie mają oczu ani kubków smakowych. Nie widzą, czy właśnie pijesz dużą butelkę wody, biegniesz w $32$-stopniowym upale, czy zjadasz paczkę bardzo słonych paluszków. Skąd więc komórki kanalików nerkowych dostają precyzyjne instrukcje?
 
@@ -26,6 +26,69 @@ Pełna nazwa tego hormonu kryje jego zadanie: **ADH** to skrót od angielskiego 
 Ważna precyzja anatomiczna: wazopresyna jest **wytwarzana przez neurony w podwzgórzu**, a następnie transportowana wzdłuż ich aksonów do **tylnego płata przysadki mózgowej**, skąd w razie potrzeby zostaje uwalniana bezpośrednio do krwi!
 
 ### Głębokie dlaczego: jak osmoreceptory i akwaporyny ratują każdą kroplę?
+
+```scene
+model: biologia/skora-termostat
+title: Bilans wody i wazopresyna (ADH)
+caption: 'Litry na dobę – typowe wartości (woda z pokarmu i z komórek się nie zmienia); grubość strzałki pokazuje ilość wody. Fioletowa linia z przysadki do nerek to wazopresyna: im grubsza, tym więcej hormonu. Zmieniaj ilość napojów i rodzaj dnia.'
+height: 480
+start: steps
+params: { tryb: woda }
+steps:
+  - title: Chłodny dzień
+    text: 'Ile wody wchodzi, tyle wychodzi – bilans wynosi zero. Ciśnienie osmotyczne krwi jest w normie, wazopresyny wydziela się umiarkowanie.'
+    focus: bilans
+    state: { picie: 1.5, dzien: chlodny }
+  - title: Upał bez dolewania
+    text: 'Pot zabiera dużo wody i trochę soli. Wody we krwi ubywa szybciej niż jonów – krew gęstnieje, rośnie jej **ciśnienie osmotyczne**.'
+    focus: pot
+    state: { picie: 1.5, dzien: upal }
+  - title: Alarm osmoreceptorów
+    text: 'Osmoreceptory w podwzgórzu tracą odrobinę wody i się kurczą. Podwzgórze włącza **pragnienie**, a z tylnego płata przysadki do krwi płynie **wazopresyna (ADH)**.'
+    focus: hormon
+    state: { picie: 1.5, dzien: upal }
+  - title: Akwaporyny w kanalikach
+    text: 'ADH wbudowuje kanały wodne (akwaporyny) w ścianę kanalików zbiorczych. Woda wraca osmotycznie do krwi: moczu jest mało, jest ciemny, a mikcja rzadsza.'
+    focus: mocz
+    state: { picie: 1.5, dzien: upal }
+  - title: Sprzężenie zwrotne
+    text: 'Po wypiciu ok. 3,5 l bilans wraca do zera, a ciśnienie osmotyczne krwi spada do normy – osmoreceptory się wyciszają i wydzielanie ADH maleje (sprzężenie zwrotne ujemne).'
+    focus: hormon
+    state: { picie: 3.5, dzien: upal }
+  - title: Nadmiar wody
+    text: 'Chłodny dzień i dużo picia: krew się rozcieńcza, ADH jest mało, akwaporyny wracają do wnętrza komórek. Nerki wydalają dużo jasnego moczu – mikcja jest częstsza.'
+    focus: mocz
+    state: { picie: 3.5, dzien: chlodny }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak picia w upale i w chłodny dzień. Kiedy wazopresyny jest najwięcej, a kiedy najmniej? Tę scenę zobacz jeszcze raz po przeczytaniu o aldosteronie: którego hormonu tu brakuje?'
+    state: { picie: 1.5, dzien: chlodny }
+parts:
+  - id: bilans
+    name: Bilans wodny
+    text: 'Różnica między wodą przyjętą a utraconą w ciągu doby. W równowadze wynosi zero.'
+  - id: pot
+    name: Pot
+    text: 'W upale i podczas wysiłku główna droga utraty wody – razem z jonami sodu i chlorkowymi.'
+  - id: pragnienie
+    name: Pragnienie
+    text: 'Ośrodek w podwzgórzu, pobudzany przez osmoreceptory, gdy krew jest zbyt stężona.'
+  - id: hormon
+    name: Wazopresyna (ADH)
+    text: 'Wytwarzana w podwzgórzu, uwalniana z tylnego płata przysadki. Wbudowuje akwaporyny w kanaliki zbiorcze nerki.'
+  - id: mocz
+    name: Mocz
+    text: 'Dużo ADH – mało ciemnego, zagęszczonego moczu. Mało ADH – dużo jasnego, rozcieńczonego moczu.'
+  - id: krew
+    name: Krew
+    text: 'Jej ciśnienie osmotyczne (ok. 290 mOsm/l) mierzą osmoreceptory w podwzgórzu.'
+controls:
+  - { id: picie, label: Wypite napoje, type: slider, min: 0, max: 4, step: 0.25, value: 1.5, unit: l }
+  - id: dzien
+    label: Dzień
+    type: choice
+    value: chlodny
+    options: [{ value: chlodny, label: chłodny }, { value: upal, label: 'upał lub trening' }]
+```
 
 Prześledź krok po kroku, co dzieje się na poziomie błon komórkowych, gdy krew staje się zbyt zagęszczona (np. w upale albo po słonym posiłku):
 

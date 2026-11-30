@@ -25,6 +25,73 @@ To nie jest przybliżenie ani zgadywanka. W każdej paraboli droga w górę i dr
 
 ## Głębokie dlaczego: dlaczego parabola ma idealną oś symetrii x = p?
 
+```scene
+model: matematyka/przesuniecia-wykresu-i-optymalizacja
+title: Oś symetrii, wierzchołek i wartości na przedziale
+caption: 'Parabola f(x) = a(x − p)² + q to y = ax² przesunięta o wektor [p, q]. Suwak d pokazuje dwa punkty po obu stronach osi symetrii; w dalszych krokach pojawia się przedział domknięty [α; β].'
+height: 460
+params: { tryb: parabola, a: -0.5, p: 3, q: 6, d: 2 }
+controls:
+  - id: a
+    label: Współczynnik a
+    type: choice
+    value: -0.5
+    options: [{ value: -2, label: "−2" }, { value: -1, label: "−1" }, { value: -0.5, label: "−0,5" }, { value: 0.5, label: "0,5" }, { value: 1, label: "1" }, { value: 2, label: "2" }]
+  - { id: p, label: 'p (oś symetrii)', type: slider, min: -4, max: 6, step: 0.5, value: 3 }
+  - { id: q, label: 'q (wierzchołek w pionie)', type: slider, min: -6, max: 8, step: 0.5, value: 6 }
+  - { id: d, label: 'd – odległość od osi', type: slider, min: 0, max: 4, step: 0.5, value: 2 }
+steps:
+  - title: Piłka na wysokości 4 m – dwa razy
+    text: 'Parabola przechodzi przez $(1, 4)$ i $(5, 4)$. Oba punkty leżą $d = 2$ od osi, więc szczyt wypada dokładnie pośrodku: $t = \frac{1 + 5}{2} = 3$.'
+    focus: symetria
+    state: { tryb: parabola, a: -0.5, p: 3, q: 6, d: 2, alfa: null, beta: null }
+  - title: Kwadrat zjada znak
+    text: 'Odsuń się o $d = 3$: $f(3 - 3) = f(3 + 3)$, bo $(-3)^2 = 3^2 = 9$. Przesuwaj suwak $d$ – kropki zawsze są na tej samej wysokości.'
+    focus: symetria
+    state: { tryb: parabola, a: -0.5, p: 3, q: 6, d: 3, alfa: null, beta: null }
+  - title: 'Przykład 1: szczyt'
+    text: '$f(x) = -2(x - 2)^2 + 2 = -2x^2 + 8x - 6$. Ramiona w dół, $W(2, 2)$ – najwyższy punkt. Zbiór wartości $(-\infty; 2]$, rośnie do $x = 2$, potem maleje.'
+    focus: wierzcholek
+    state: { tryb: parabola, a: -2, p: 2, q: 2, d: 0, alfa: null, beta: null }
+  - title: 'Dolina: a > 0'
+    text: '$f(x) = (x - 2)^2 - 3 = x^2 - 4x + 1$. Ramiona w górę, $q = -3$ to wartość najmniejsza. W zbiorze wartości jest tylko $q$, w monotoniczności tylko $p$.'
+    focus: opis
+    state: { tryb: parabola, a: 1, p: 2, q: -3, d: 0, alfa: null, beta: null }
+  - title: 'Przedział [0; 5] – wierzchołek w środku'
+    text: '$p = 2 \in [0; 5]$: kandydaci to $f(0) = 1$, $f(2) = -3$, $f(5) = 6$. Maksimum wypada na krańcu $5$ – dalej od osi niż $0$.'
+    focus: ekstrema
+    state: { tryb: parabola, a: 1, p: 2, q: -3, d: 0, alfa: 0, beta: 5 }
+  - title: 'Przedział [3; 6] – wierzchołek poza nim'
+    text: '$p = 2 \notin [3; 6]$: łuk nad przedziałem tylko rośnie. Liczymy same końce: $f(3) = -2$ (minimum) i $f(6) = 13$ (maksimum). Liczby $q$ tu nie bierzemy.'
+    focus: przedzial
+    state: { tryb: parabola, a: 1, p: 2, q: -3, d: 0, alfa: 3, beta: 6 }
+  - title: Twoja kolej
+    text: 'Zmień $a$ na ujemne i przesuń $p$: sprawdź, kiedy wierzchołek wchodzi do przedziału $[3; 6]$ i co się wtedy dzieje z maksimum.'
+    state: { tryb: parabola, a: -1, p: 1, q: 4, d: 0, alfa: 3, beta: 6 }
+parts:
+  - id: parabola
+    name: Parabola
+    text: 'Wykres $f(x) = a(x - p)^2 + q$ – parabola $y = ax^2$ przesunięta o wektor $[p, q]$.'
+  - id: wierzcholek
+    name: 'Wierzchołek W(p, q)'
+    text: 'Dla $a > 0$ najniższy punkt (minimum $q$), dla $a < 0$ najwyższy (maksimum $q$).'
+  - id: os-symetrii
+    name: Oś symetrii x = p
+    text: 'Pionowa prosta przez wierzchołek. Punkty $p - d$ i $p + d$ mają tę samą wartość.'
+  - id: symetria
+    name: Dwa punkty symetryczne
+    text: 'Ta sama odległość $d$ od osi – ta sama wysokość, bo $(-d)^2 = d^2$.'
+  - id: przedzial
+    name: 'Przedział [α; β]'
+    text: 'Łuk wykresu nad przedziałem domkniętym. Najpierw pytamy: czy $p$ do niego należy?'
+  - id: ekstrema
+    name: Kandydaci i ekstrema
+    text: 'Zawsze $f(\alpha)$ i $f(\beta)$, a $f(p)$ tylko wtedy, gdy $p \in [\alpha; \beta]$.'
+  - id: opis
+    name: Własności
+    text: 'Wzór w dwóch postaciach, wierzchołek, zbiór wartości (z $q$) i monotoniczność (z $p$).'
+```
+
 Odpowiedź kryje się pod maską postaci kanonicznej $f(x) = a(x - p)^2 + q$. Wybierz dowolną dodatnią odległość $d$ i odsuń się na osi $OX$ od liczby $p$ o tyle samo w prawo (argument $p + d$) oraz o tyle samo w lewo (argument $p - d$).
 
 ```derivation

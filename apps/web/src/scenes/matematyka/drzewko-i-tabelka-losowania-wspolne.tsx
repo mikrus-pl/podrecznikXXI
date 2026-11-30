@@ -40,13 +40,16 @@ export const dopasuj = (s: string, fs: number, maxW: number, min = 13) => Math.m
 
 /* ───────────────────────── kule w urnie ───────────────────────── */
 
-export type KolorKuli = "czerwona" | "zielona" | "niebieska";
+export type KolorKuli = "czerwona" | "zielona" | "niebieska" | "biala" | "czarna";
 
 /** Kolory kul – stonowane, odróżnialne od akcentu (limonkowego). */
 export const KULA: Record<KolorKuli, { kolor: string; skrot: string; formy: readonly [string, string, string] }> = {
   czerwona: { kolor: "#e8707a", skrot: "C", formy: ["czerwona", "czerwone", "czerwonych"] },
   zielona: { kolor: "#5fd3a3", skrot: "Z", formy: ["zielona", "zielone", "zielonych"] },
   niebieska: { kolor: "#7d93e0", skrot: "N", formy: ["niebieska", "niebieskie", "niebieskich"] },
+  // kule białe i czarne (lekcje liceum, zespół M4) – „czarna” jest ciemnoszara, żeby była widoczna na ciemnym tle
+  biala: { kolor: "#ecebf4", skrot: "B", formy: ["biała", "białe", "białych"] },
+  czarna: { kolor: "#77758f", skrot: "Cz", formy: ["czarna", "czarne", "czarnych"] },
 };
 
 /** Etykieta kuli o numerze `i` w urnie, np. „C2” (numerujemy kule każdego koloru osobno, jak w lekcji). */
@@ -77,11 +80,17 @@ export interface Dosw {
 /** Wynik etapu: moneta 0 = orzeł, 1 = reszka; kostka 1–6; urna – numer kuli 0…k−1. */
 export const odKtorej = (d: Dosw) => (d.id === "kostka" || d.id === "dwie-kostki" ? 1 : 0);
 
-export function zbudujDosw(id: DoswId, kule: { czerwone: number; zielone: number; niebieskie: number }, zwracanie: boolean): Dosw {
+export function zbudujDosw(
+  id: DoswId,
+  kule: { czerwone: number; zielone: number; niebieskie: number; biale?: number; czarne?: number },
+  zwracanie: boolean,
+): Dosw {
   const urna: KolorKuli[] = [
     ...Array<KolorKuli>(kule.czerwone).fill("czerwona"),
     ...Array<KolorKuli>(kule.zielone).fill("zielona"),
     ...Array<KolorKuli>(kule.niebieskie).fill("niebieska"),
+    ...Array<KolorKuli>(kule.biale ?? 0).fill("biala"),
+    ...Array<KolorKuli>(kule.czarne ?? 0).fill("czarna"),
   ];
   if (id === "moneta") return { id, etapy: 1, k: 2, bez: false, kule: urna };
   if (id === "kostka") return { id, etapy: 1, k: 6, bez: false, kule: urna };
@@ -150,16 +159,21 @@ export const ZDARZENIA: Zdarzenie[] = [
   { id: "obie-parzyste", dla: "dwie-kostki", nazwa: "obie liczby parzyste", test: (w) => w[0]! % 2 === 0 && w[1]! % 2 === 0, iloczyn: true },
   { id: "iloczyn-parzysty", dla: "dwie-kostki", nazwa: "iloczyn oczek parzysty", test: (w) => (w[0]! * w[1]!) % 2 === 0, iloczyn: true },
   { id: "szostka-min-1", dla: "dwie-kostki", nazwa: "co najmniej jedna 6", test: (w) => w[0] === 6 || w[1] === 6 },
+  { id: "rozne-oczka", dla: "dwie-kostki", nazwa: "różne liczby oczek", test: (w) => w[0] !== w[1] },
+  { id: "pierwsza-wieksza", dla: "dwie-kostki", nazwa: "na 1. kostce więcej oczek niż na 2.", test: (w) => w[0]! > w[1]! },
 
   { id: "czerwona", dla: "kula", nazwa: "kula czerwona", test: (w, d) => kolor(d, w[0]) === "czerwona" },
   { id: "zielona", dla: "kula", nazwa: "kula zielona", test: (w, d) => kolor(d, w[0]) === "zielona" },
   { id: "niebieska", dla: "kula", nazwa: "kula niebieska", test: (w, d) => kolor(d, w[0]) === "niebieska" },
   { id: "nie-zielona", dla: "kula", nazwa: "kula NIE zielona", test: (w, d) => kolor(d, w[0]) !== "zielona" },
   { id: "zolta", dla: "kula", nazwa: "kula żółta", test: () => false },
+  { id: "biala", dla: "kula", nazwa: "kula biała", test: (w, d) => kolor(d, w[0]) === "biala" },
 
   { id: "dwie-czerwone", dla: "dwie-kule", nazwa: "dwie czerwone", test: (w, d) => kolor(d, w[0]) === "czerwona" && kolor(d, w[1]) === "czerwona" },
   { id: "dwie-zielone", dla: "dwie-kule", nazwa: "dwie zielone", test: (w, d) => kolor(d, w[0]) === "zielona" && kolor(d, w[1]) === "zielona" },
   { id: "dwie-niebieskie", dla: "dwie-kule", nazwa: "dwie niebieskie", test: (w, d) => kolor(d, w[0]) === "niebieska" && kolor(d, w[1]) === "niebieska" },
+  { id: "dwie-biale", dla: "dwie-kule", nazwa: "dwie białe", test: (w, d) => kolor(d, w[0]) === "biala" && kolor(d, w[1]) === "biala" },
+  { id: "dwie-czarne", dla: "dwie-kule", nazwa: "dwie czarne", test: (w, d) => kolor(d, w[0]) === "czarna" && kolor(d, w[1]) === "czarna" },
   { id: "rozne-kolory", dla: "dwie-kule", nazwa: "kule różnych kolorów", test: (w, d) => kolor(d, w[0]) !== kolor(d, w[1]) },
   { id: "ten-sam-kolor", dla: "dwie-kule", nazwa: "kule tego samego koloru", test: (w, d) => kolor(d, w[0]) === kolor(d, w[1]) },
 ];

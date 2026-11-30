@@ -29,6 +29,61 @@ Ta sama masa ($46\text{ u}$), te same atomy, a różnica temperatury wrzenia wyn
 
 Najpierw pamiętaj o fundamentalnej zasadzie fizyki zmian stanu skupienia: **gdy ciecz paruje lub wrze, NIE rozrywamy wiązań kowalencyjnych wewnątrz cząsteczek!** Para nad wrzącym etanolem to wciąż całe cząsteczki $\text{C}_2\text{H}_5\text{OH}$, a nie chmura osobnych atomów węgla, wodoru i tlenu. Aby ciecz zamieniła się w gaz, musimy dostarczyć tyle energii cieplnej, by pokonać **oddziaływania międzycząsteczkowe** – czyli oderwać całe sąsiednie cząsteczki jedną od drugiej.
 
+```scene
+model: chemia/wiazania-wodorowe-i-wrzenie
+title: 'Co trzyma cząsteczki cieczy razem?'
+caption: 'Rysunek jest płaski i umowny: atomów wodoru przy węglu nie rysujemy, cząsteczek jest tylko kilka, a w gazie byłyby od siebie dużo dalej.'
+height: 470
+params: { substancja: etanol, temperatura: 20 }
+controls:
+  - id: substancja
+    label: Substancja
+    type: choice
+    value: etanol
+    options: [{ value: etan, label: etan }, { value: eter, label: eter dimetylowy }, { value: etanol, label: etanol }, { value: ester, label: mrówczan metylu }, { value: propanol, label: propan-1-ol }, { value: kwas, label: kwas octowy }, { value: glicerol, label: glicerol }]
+  - { id: temperatura, label: Temperatura, type: slider, min: -100, max: 300, step: 2, value: 20, unit: '°C' }
+  - { id: ladunki, label: 'Pokaż δ⁺ i δ⁻', type: toggle, value: false }
+steps:
+  - title: Etanol w 20 °C
+    text: 'Sześć cząsteczek etanolu leży ciasno – to ciecz. Kropkowane linie łączą wodór grupy $-\text{OH}$ jednej cząsteczki z tlenem sąsiedniej.'
+    state: { substancja: etanol, temperatura: 20, ladunki: false }
+  - title: Plus przyciąga minus
+    text: 'Tlen ściąga elektrony wiązania $\text{O}-\text{H}$: sam ma $\delta^-$, a „odsłonięty” wodór $\delta^+$. Ten wodór przyciąga wolną parę elektronową tlenu z sąsiedniej cząsteczki.'
+    state: { substancja: etanol, temperatura: 20, ladunki: true }
+    focus: grupa-oh
+  - title: Wrzenie
+    text: 'Powyżej $78^\circ\text{C}$ ruch cieplny zrywa mostki i cząsteczki się rozlatują. Policz atomy w dowolnej z nich: **żadna cząsteczka się nie rozpadła**.'
+    state: { substancja: etanol, temperatura: 90, ladunki: false }
+  - title: Ten sam skład, inny układ
+    text: 'Eter dimetylowy ma tę samą masę ($46\text{ u}$), ale żaden wodór nie jest związany z tlenem. Mostków nie ma – w $20^\circ\text{C}$ to gaz.'
+    state: { substancja: eter, temperatura: 20, ladunki: false }
+  - title: Dwa mostki naraz
+    text: 'Dwie cząsteczki kwasu octowego ustawiają się naprzeciw siebie: wodór każdej trafia na tlen $\text{C}=\text{O}$ drugiej. Taka para to **dimer**.'
+    state: { substancja: kwas, temperatura: 20, ladunki: false }
+  - title: Trzy grupy –OH
+    text: 'Każda cząsteczka glicerolu trzyma sąsiadki w trzech miejscach naraz. Policz mostki na rysunku i porównaj z etanolem.'
+    state: { substancja: glicerol, temperatura: 20, ladunki: false }
+  - title: Twoja kolej
+    text: 'Trzy substancje o masie $60\text{ u}$: mrówczan metylu, propan-1-ol i kwas octowy. Ustaw $50^\circ\text{C}$ i sprawdź, która jest już gazem. Dlaczego właśnie ta?'
+    state: { substancja: propanol, temperatura: 50, ladunki: false }
+parts:
+  - id: czasteczka
+    name: Cząsteczka
+    text: 'Szara kulka to atom węgla razem ze swoimi atomami wodoru (nie są narysowane), czerwona – tlen, mała jasna – atom wodoru związany z tlenem. Pełne kreski to wiązania kowalencyjne: nie zrywają się ani podczas parowania, ani wrzenia.'
+  - id: grupa-oh
+    name: Grupa O–H
+    text: 'Tlen mocno ściąga wspólną parę elektronów ($\Delta E = 1{,}24$): przy tlenie jest $\delta^-$, przy wodorze $\delta^+$. Tylko taki „odsłonięty” wodór może utworzyć mostek.'
+  - id: wiazanie-wodorowe
+    name: Wiązanie wodorowe
+    text: 'Kropkowana linia: przyciąganie między wodorem $\delta^+$ z grupy $\text{O}-\text{H}$ a wolną parą elektronową tlenu $\delta^-$ **sąsiedniej** cząsteczki. Dużo słabsze od wiązania kowalencyjnego, ale ok. 10 razy silniejsze od zwykłych oddziaływań między cząsteczkami niepolarnymi.'
+  - id: termometr
+    name: Temperatura i punkt wrzenia
+    text: 'Limonkowa kreska to temperatura wrzenia wybranej substancji. Im mocniej cząsteczki trzymają się nawzajem, tym dalej w prawo leży.'
+  - id: odczyty
+    name: Odczyty
+    text: 'Masa cząsteczkowa policzona z atomów, liczba wiązań $\text{O}-\text{H}$ w jednej cząsteczce i liczba mostków wodorowych widocznych na rysunku.'
+```
+
 W alkoholach i kwasach karboksylowych występuje wiązanie $\text{O}-\text{H}$. Ponieważ tlen ma bardzo wysoką elektroujemność ($3{,}44$), a wodór niską ($2{,}20$), chmura elektronowa w wiązaniu $\text{O}-\text{H}$ jest drastycznie przesunięta na stronę tlenu ($\Delta E = 1{,}24$). Co z tego wynika dla atomu wodoru?
 
 Atom wodoru ma w ogóle tylko jeden elektron – gdy tlen zabiera go niemal w całości ku sobie, maleńkie dodatnie jądro wodoru (pojedynczy proton!) zostaje mocno „odsłonięte” i niesie silny ładunek dodatni $\delta^+$. Ten skoncentrowany biegun $\delta^+$ z ogromną siłą przyciąga elektrostatycznie **wolną parę elektronową** na ujemnym atomie tlenu ($\delta^-$) z *sąsiedniej* cząsteczki!
@@ -117,6 +172,55 @@ steps:
 done: 'Siły van der Waalsa rosną wraz ze wzrostem masy cząsteczkowej (długości łańcucha) oraz powierzchni styku między cząsteczkami.'
 ```
 
+Obejrzyj izomery z ostatniego kroku jako modele – obracaj je i porównaj kształty.
+
+```scene
+model: chemia/wzory-i-izomery-wegla
+title: 'Trzy izomery pentanu: pręt, widełki i kulka'
+caption: 'Wszystkie trzy mają wzór $\text{C}_5\text{H}_{12}$ i tę samą masę. Kliknij miniaturę, żeby zmienić izomer. Wielkość kulek jest umowna.'
+height: 480
+params: { widok: izomery, wzor: C5H12 }
+controls:
+  - id: zapis
+    label: Zapis
+    type: choice
+    value: model
+    options: [{ value: model, label: model 3D }, { value: strukturalny, label: strukturalny }, { value: polstrukturalny, label: półstrukturalny }, { value: szkieletowy, label: szkieletowy }]
+  - { id: obrot, label: Obróć model, type: slider, min: 0, max: 360, step: 15, value: 0, unit: '°' }
+steps:
+  - title: Pentan
+    text: 'Długa, wyciągnięta cząsteczka. Dwie takie cząsteczki mogą przylegać do siebie na całej długości – dużo punktów styku, wrze w $+36^\circ\text{C}$.'
+    state: { nr: 1, zapis: model, obrot: 0 }
+  - title: 2-metylobutan
+    text: 'Jedna gałązka skraca cząsteczkę i odsuwa sąsiadki. Temperatura wrzenia spada do $+28^\circ\text{C}$.'
+    state: { nr: 2, zapis: model, obrot: 0 }
+  - title: 2,2-dimetylopropan
+    text: 'Środkowy węgiel i cztery grupy $-\text{CH}_3$ dookoła – prawie kulka. Dwie kulki stykają się w jednym miejscu: najsłabsze siły dyspersyjne, wrze już w $+9{,}5^\circ\text{C}$.'
+    state: { nr: 3, zapis: model, obrot: 0 }
+  - title: Obróć kulkę
+    text: 'Z każdej strony wygląda podobnie. Porównaj z pentanem, który z boku jest długi, a „od czoła” wąski.'
+    state: { nr: 3, zapis: model, obrot: 90 }
+  - title: Twoja kolej
+    text: 'Przełącz na wzory szkieletowe. Czy z samego kształtu zygzaka umiesz przewidzieć, który izomer wrze najniżej?'
+    state: { nr: 1, zapis: szkieletowy, obrot: 0 }
+parts:
+  - id: atom-c
+    name: Atomy węgla
+    text: 'Węgiel tworzy zawsze **4 wiązania**. W modelu to grafitowe kulki, we wzorze szkieletowym – każdy koniec kreski i każde załamanie.'
+  - id: atom-h
+    name: Atomy wodoru
+    text: 'Wodór tworzy **1 wiązanie**. We wzorze półstrukturalnym jest zwinięty w grupy $\text{CH}_3$, $\text{CH}_2$, $\text{CH}$, a we wzorze szkieletowym przy węglu nie rysuje się go wcale.'
+  - id: wzor-sumaryczny
+    name: Wzór sumaryczny
+    text: 'Podaje tylko, ile jest atomów każdego pierwiastka. Nie mówi nic o tym, jak są połączone – dlatego ten sam wzór sumaryczny może mieć kilka izomerów.'
+  - id: nazwa
+    name: Nazwa i klasa związku
+    text: 'Nazwa systematyczna jednoznacznie opisuje kolejność połączeń atomów. Dwa rysunki o tej samej nazwie to ta sama cząsteczka.'
+  - id: izomery
+    name: Pasek izomerów
+    text: 'Każda miniatura to inny izomer konstytucyjny – ten sam wzór sumaryczny, inna kolejność połączeń. Kliknij miniaturę, żeby obejrzeć izomer w dużym polu.'
+```
+
 ## Lepkość i zapach: makroskopowy portret sił międzycząsteczkowych
 
 Te same dwa mechanizmy – **wiązania wodorowe** i **siły van der Waalsa** – wyjaśniają dwie kolejne cechy, które wyczuwasz zmysłami każdego dnia: **lepkość** i **zapach**.
@@ -133,7 +237,7 @@ Te same dwa mechanizmy – **wiązania wodorowe** i **siły van der Waalsa** –
 
 Aby Twój nos wyczuł zapach jakiejkolwiek substancji, jej pojedyncze cząsteczki muszą **oderwać się od cieczy lub ciała stałego (wyparować)**, unieść się w powietrzu i dotrzeć do receptorów węchowych w jamie nosowej. Łatwość przechodzenia substancji w parę nazywamy **lotnością** – a lotność jest tym większa, im **słabsze** są siły międzycząsteczkowe i im **niższa** temperatura wrzenia.
 
-- **Benzyna** (mieszanina lekkich alkanów ok. $\text{C}_5-\text{C}_8$) oraz **małe estry** (np. octan etylu – zapach zmywacza do paznokci, $T_{\text{wrz}} = 77^\circ\text{C}$, czy octan izopentylu – aromat gruszek i bananów) **nie tworzą wiązań wodorowych** między własnymi cząsteczkami i mają umiarkowane masy. Ich cząsteczki bez trudu odrywają się od powierzchni cieczy i wypełniają powietrze – stąd natychmiastowy, intensywny zapach!
+- **Benzyna** (mieszanina lekkich alkanów ok. $\text{C}_5-\text{C}_8$) oraz **małe estry** (np. octan etylu – owocowy zapach, typowy dla zmywacza do paznokci, $T_{\text{wrz}} = 77^\circ\text{C}$, czy octan izopentylu – aromat gruszek i bananów) **nie tworzą wiązań wodorowych** między własnymi cząsteczkami i mają umiarkowane masy. Ich cząsteczki bez trudu odrywają się od powierzchni cieczy i wypełniają powietrze – stąd natychmiastowy, intensywny zapach!
 - **Stały wosk parafinowy** ($\text{C}_{20}-\text{C}_{30}$) albo **kwas stearynowy** ($\text{C}_{18}$) mają tak wielkie siły van der Waalsa, że w temperaturze pokojowej niemal żadna cząsteczka nie ma energii, by oderwać się w powietrze. Skoro cząsteczki nie dolatują do receptorów w nosie, stały wosk jest **praktycznie bezwonny** (dopiero po roztopieniu świeczki wysoka temperatura wyrywa część cząsteczek i pojawia się lekki zapach!).
 
 ```callout

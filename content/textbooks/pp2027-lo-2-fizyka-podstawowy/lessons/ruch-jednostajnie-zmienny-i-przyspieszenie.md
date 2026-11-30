@@ -38,6 +38,54 @@ Zamiast mówić mechanicznie „trzy metry na sekundę kwadrat”, czytaj ten za
 
 Zobacz, jak działa to sekunda po sekundzie dla hulajnogi ruszającej z miejsca ($v_0 = 0$) ze stałym przyspieszeniem $a = 3\text{ }\frac{\text{m/s}}{\text{s}}$:
 
+```scene
+model: fizyka/ruch-wykresy
+title: 'Hulajnoga rusza: co sekundę +3 m/s'
+caption: 'Hulajnoga rusza z miejsca ze stałym przyspieszeniem i co sekundę zostawia ślad. Pod drogą rysują się wykresy $s(t)$ i $v(t)$. Pojazd jest narysowany umownie. Przycisk w scenie uruchamia i zatrzymuje przejazd.'
+height: 470
+params: { ruch: przyspieszony, a: 3, vp: 0, czas: 4, n1: hulajnoga, rachunek: a }
+controls:
+  - { id: a, label: Przyspieszenie, type: slider, min: 1, max: 4, step: 0.5, value: 3, unit: m/s² }
+  - id: przyrost
+    label: Schodki na wykresie v(t)
+    type: choice
+    value: brak
+    options: [{ value: brak, label: ukryte }, { value: v, label: 'co sekundę +…' }]
+  - { id: odstepy, label: Droga w każdej sekundzie, type: toggle, value: false }
+steps:
+  - title: Pierwsza sekunda
+    text: 'Hulajnoga rusza z miejsca. Po pierwszej sekundzie jedzie już $3\ \text{m/s}$ – napis nad drogą pokazuje jej bieżącą prędkość.'
+    state: { a: 3, czas: 4, do: 1, przyrost: v, odstepy: false, rachunek: a, graj: true }
+  - title: Druga sekunda dokłada tyle samo
+    text: 'Po $2\ \text{s}$ prędkość wynosi $6\ \text{m/s}$. Na wykresie $v(t)$ pojawił się drugi schodek – tak samo wysoki jak pierwszy: $+3\ \text{m/s}$.'
+    state: { a: 3, czas: 4, do: 2, przyrost: v, odstepy: false, rachunek: a, graj: true }
+  - title: Równe schodki, prosta linia
+    text: 'Po $4\ \text{s}$: $0$, $3$, $6$, $9$, $12\ \text{m/s}$. Cztery równe schodki układają się w linię prostą. Jej nachylenie to przyspieszenie: $12\ \text{m/s} : 4\ \text{s} = 3\ \text{m/s}$ na każdą sekundę.'
+    state: { a: 3, czas: 4, do: 0, przyrost: v, odstepy: false, rachunek: a, graj: true }
+  - title: Ślady się rozsuwają
+    text: 'Spójrz na drogę: w kolejnych sekundach hulajnoga pokonuje $1{,}5\ \text{m}$, $4{,}5\ \text{m}$, $7{,}5\ \text{m}$ i $10{,}5\ \text{m}$. Prędkość rośnie, więc każda sekunda daje dłuższy odcinek, a wykres $s(t)$ wygina się w górę.'
+    state: { a: 3, czas: 4, do: 0, przyrost: brak, odstepy: true, rachunek: a, graj: true }
+  - title: Twoja kolej
+    text: 'Zmień przyspieszenie suwakiem i uruchom przejazd. Co dzieje się z wysokością schodków i ze stromością linii $v(t)$?'
+    state: { a: 2, czas: 4, do: 0, przyrost: v, odstepy: false, rachunek: a, graj: false }
+parts:
+  - id: pojazd
+    name: Hulajnoga
+    text: 'Rusza z miejsca i przyspiesza. Napis nad drogą podaje jej bieżącą prędkość.'
+  - id: slady
+    name: Ślady co sekundę
+    text: 'Odstępy między śladami rosną, bo w każdej kolejnej sekundzie hulajnoga jedzie szybciej.'
+  - id: wykres-s
+    name: Wykres s(t)
+    text: 'Droga od czasu – krzywa wyginająca się w górę (fragment paraboli).'
+  - id: wykres-v
+    name: Wykres v(t)
+    text: 'Prędkość od czasu – linia prosta. Jej nachylenie to przyspieszenie.'
+  - id: rachunek
+    name: Rachunek przyspieszenia
+    text: 'Zmiana prędkości podzielona przez czas, w którym zaszła: $a = \Delta v : t$.'
+```
+
 | Chwila czasu $t\text{ [s]}$ | $0$ | $1$ | $2$ | $3$ | $4$ |
 | --- | --- | --- | --- | --- | --- |
 | Prędkość $v\text{ [m/s]}$ | $0$ | $3$ | $6$ | $9$ | $12$ |
@@ -75,6 +123,46 @@ Jedna z najczęstszych pułapek w kinematyce wygląda tak: ktoś myśli „skoro
 Dlaczego? Ponieważ ciało **nie jechało** z prędkością końcową $v = a \cdot t$ przez cały czas! Na starcie miało $0\text{ m/s}$, w połowie czasu miało dopiero połowę prędkości końcowej, a pełną prędkość osiągnęło dopiero w ostatnim ułamku sekundy.
 
 A teraz przypomnij sobie najpotężniejsze narzędzie z poprzedniej lekcji: **droga jest równa polu figury pod wykresem $v(t)$**! Narysujmy wykres $v(t)$ i spójrzmy na kształt tej figury:
+
+```scene
+model: fizyka/ruch-wykresy
+title: 'Droga jako pole: trójkąt i trapez'
+caption: 'Ta sama hulajnoga ($a = 3\ \text{m/s}^2$, $4\ \text{s}$ jazdy). Licznik w prawym górnym rogu pokazuje drogę policzoną sekunda po sekundzie – porównaj go z polem figury pod wykresem $v(t)$. Figury scena nie zamalowuje: to obszar między linią $v(t)$ a osią czasu. Pojazd jest narysowany umownie.'
+height: 470
+params: { ruch: przyspieszony, a: 3, vp: 0, czas: 4, n1: hulajnoga, rachunek: brak, smax: 44, vmax: 17 }
+controls:
+  - { id: vp, label: Prędkość początkowa, type: slider, min: 0, max: 5, step: 2.5, value: 0, unit: m/s }
+  - { id: a, label: Przyspieszenie, type: slider, min: 1, max: 3, step: 0.5, value: 3, unit: m/s² }
+steps:
+  - title: Ile przejechała hulajnoga?
+    text: 'Po $4\ \text{s}$ hulajnoga jedzie $12\ \text{m/s}$, a licznik drogi pokazuje $24\ \text{m}$ – nie $12\ \text{m/s} \cdot 4\ \text{s} = 48\ \text{m}$. Z prędkością $12\ \text{m/s}$ jechała przecież tylko w ostatniej chwili.'
+    state: { vp: 0, a: 3, czas: 4, do: 0, rachunek: brak, graj: true }
+  - title: Trójkąt, czyli połowa prostokąta
+    text: 'Pod linią $v(t)$ leży trójkąt o podstawie $4\ \text{s}$ i wysokości $12\ \text{m/s}$. Jego pole: $\frac{1}{2} \cdot 4\ \text{s} \cdot 12\ \text{m/s} = 24\ \text{m}$. Trójkąt to dokładnie połowa prostokąta $48\ \text{m}$ – stąd bierze się $\frac{1}{2}$.'
+    state: { vp: 0, a: 3, czas: 4, do: 0, rachunek: brak, graj: true }
+  - title: Hulajnoga już jedzie
+    text: 'Teraz na starcie hulajnoga ma $5\ \text{m/s}$. Linia $v(t)$ zaczyna się wyżej i biegnie do $17\ \text{m/s}$ – figura pod nią to trapez. Licznik drogi pokazuje $44\ \text{m}$.'
+    state: { vp: 5, a: 3, czas: 4, do: 0, rachunek: brak, graj: true }
+  - title: Trapez = prostokąt + trójkąt
+    text: 'Dolny prostokąt: $5\ \text{m/s} \cdot 4\ \text{s} = 20\ \text{m}$ – droga bez przyspieszania. Górny trójkąt: te same $24\ \text{m}$ co przedtem. Razem $44\ \text{m}$. Sprawdzenie średnią prędkością: $\frac{5 + 17}{2}\ \text{m/s} \cdot 4\ \text{s} = 44\ \text{m}$.'
+    state: { vp: 5, a: 3, czas: 4, do: 0, rachunek: brak, graj: true }
+  - title: Twoja kolej
+    text: 'Ustaw suwakami inną prędkość początkową i inne przyspieszenie. Policz pole trapezu, a potem uruchom przejazd i porównaj wynik z licznikiem drogi.'
+    state: { vp: 2.5, a: 2, czas: 4, do: 0, rachunek: brak, graj: false }
+parts:
+  - id: pojazd
+    name: Hulajnoga
+    text: 'Napis nad drogą podaje jej bieżącą prędkość.'
+  - id: slady
+    name: Ślady co sekundę
+    text: 'Coraz rzadsze – każda sekunda daje dłuższy odcinek drogi.'
+  - id: wykres-s
+    name: Wykres s(t)
+    text: 'Droga od czasu. Ostatni punkt krzywej to droga przebyta w całym ruchu.'
+  - id: wykres-v
+    name: Wykres v(t)
+    text: 'Linia prosta od prędkości początkowej do końcowej. Pole figury między nią a osią czasu jest równe drodze.'
+```
 
 ```text
   Przypadek 1: start z miejsca (v0 = 0)      Przypadek 2: cialo juz jedzie (v0 > 0)
@@ -139,6 +227,49 @@ $$
 s = v_0 t - \frac{1}{2} a_{\text{op}} t^2
 $$
 
+```scene
+model: fizyka/ruch-wykresy
+title: 'Hamowanie: opadający trójkąt'
+caption: 'Auto hamuje ze stałym opóźnieniem aż do zatrzymania, a potem stoi. Skala drogi i osi wykresów jest w obu przejazdach ta sama, żeby dało się je porównać. Pojazd jest narysowany umownie. Przycisk w scenie uruchamia i zatrzymuje przejazd.'
+height: 470
+params: { ruch: opozniony, vh: 20, a: 5, czas: 5, smax: 40, vmax: 20, rachunek: a }
+controls:
+  - { id: vh, label: Prędkość przed hamowaniem, type: slider, min: 5, max: 20, step: 5, value: 20, unit: m/s }
+  - { id: odstepy, label: Droga w każdej sekundzie, type: toggle, value: false }
+steps:
+  - title: Co sekundę ubywa 5 m/s
+    text: 'Auto jedzie $20\ \text{m/s}$ ($72\ \text{km/h}$) i zaczyna hamować. Linia $v(t)$ opada równo: $20$, $15$, $10$, $5$, $0\ \text{m/s}$. Po $4\ \text{s}$ auto stoi. Zmiana prędkości jest ujemna: $-20\ \text{m/s} : 4\ \text{s} = -5\ \text{m/s}^2$.'
+    state: { vh: 20, a: 5, czas: 5, odstepy: false, rachunek: a, graj: true }
+  - title: Ślady się zagęszczają
+    text: 'W kolejnych sekundach auto pokonuje $17{,}5\ \text{m}$, $12{,}5\ \text{m}$, $7{,}5\ \text{m}$ i $2{,}5\ \text{m}$ – razem $40\ \text{m}$. Tyle samo wynosi pole trójkąta pod linią $v(t)$: $\frac{1}{2} \cdot 4\ \text{s} \cdot 20\ \text{m/s} = 40\ \text{m}$.'
+    state: { vh: 20, a: 5, czas: 5, odstepy: true, rachunek: a, graj: true }
+  - title: Dwa razy wolniej na starcie
+    text: 'Te same hamulce, ale prędkość początkowa $10\ \text{m/s}$ ($36\ \text{km/h}$). Trójkąt jest dwa razy niższy **i** dwa razy węższy: hamowanie trwa $2\ \text{s}$, a droga to $\frac{1}{2} \cdot 2\ \text{s} \cdot 10\ \text{m/s} = 10\ \text{m}$.'
+    state: { vh: 10, a: 5, czas: 5, odstepy: false, rachunek: a, graj: true }
+  - title: Cztery razy, nie dwa
+    text: 'Porównaj: $10\ \text{m}$ przy $36\ \text{km/h}$ i $40\ \text{m}$ przy $72\ \text{km/h}$. Dwa razy większa prędkość to dwa razy wyższy i dwa razy szerszy trójkąt – pole rośnie $2 \cdot 2 = 4$ razy.'
+    state: { vh: 20, a: 5, czas: 5, odstepy: false, rachunek: a, graj: true }
+  - title: Twoja kolej
+    text: 'Ustaw suwakiem $15\ \text{m/s}$. Zanim uruchomisz przejazd, policz czas hamowania i pole trójkąta, a potem porównaj wynik z licznikiem drogi.'
+    state: { vh: 15, a: 5, czas: 5, odstepy: false, rachunek: brak, graj: false }
+parts:
+  - id: pojazd
+    name: Auto
+    text: 'Hamuje ze stałym opóźnieniem $5\ \text{m/s}^2$. Napis nad drogą podaje jego bieżącą prędkość.'
+  - id: slady
+    name: Ślady co sekundę
+    text: 'Coraz gęstsze: w każdej kolejnej sekundzie auto jedzie wolniej i pokonuje krótszy odcinek.'
+  - id: wykres-s
+    name: Wykres s(t)
+    text: 'Droga rośnie coraz wolniej, aż linia staje się pozioma – auto stoi.'
+  - id: wykres-v
+    name: Wykres v(t)
+    text: 'Opadająca prosta. Trójkąt między nią a osią czasu ma pole równe drodze hamowania.'
+  - id: rachunek
+    name: Rachunek przyspieszenia
+    text: 'Zmiana prędkości (ujemna) podzielona przez czas hamowania.'
+```
+
 ```callout
 kind: zapamietaj
 title: 'Fizyka ratuje życie: 2 razy szybciej = 4 razy dłuższa droga hamowania!'
@@ -154,6 +285,66 @@ text: |
 ## Swobodny spadek i laboratorium Galileusza
 
 Jednym z najsłynniejszych ruchów jednostajnie przyspieszonych w przyrodzie jest **swobodny spadek** (ang. *free fall*) – czyli spadanie ciała wyłącznie pod wpływem grawitacji, gdy opór powietrza jest pomijalnie mały.
+
+```scene
+model: fizyka/spadanie
+title: 'Swobodny spadek: kulka i piórko'
+caption: 'Dwie szklane rury, zaczepy puszczają ciała w tej samej chwili. Pompa może wypompować powietrze. Ruch jest zwolniony 4 razy, ale stopery pokazują prawdziwy czas spadania.'
+height: 520
+controls:
+  - id: prawe
+    label: Prawa rura
+    type: choice
+    value: piorko
+    options:
+      - { value: piorko, label: piórko }
+      - { value: kartka, label: kartka }
+      - { value: jablko, label: jabłko }
+  - { id: powietrze, label: Powietrze w rurach, type: toggle, value: true }
+  - { id: slady, label: 'Ślady co 0,1 s', type: toggle, value: false }
+  - { id: wysokosc, label: Wysokość, type: slider, min: 0.5, max: 2, step: 0.5, value: 2, unit: m }
+steps:
+  - title: W powietrzu piórko przegrywa
+    text: 'Po lewej stalowa kulka, po prawej piórko. Zaczepy puszczają je jednocześnie z wysokości $2\ \text{m}$. Kulka jest na dole dużo wcześniej – piórko musi rozpychać powietrze, a ma dużą powierzchnię i bardzo małą masę.'
+    focus: cialo-prawe
+    state: { lewe: stal, prawe: piorko, powietrze: true, slady: false, wysokosc: 2 }
+  - title: Wypompujmy powietrze
+    text: 'Pompa usuwa powietrze z rur. Teraz na oba ciała działa wyłącznie grawitacja – to jest **swobodny spadek**. Kulka i piórko lądują w tej samej chwili, po ok. $0{,}64\ \text{s}$.'
+    focus: pompa
+    camera: [1.9, 1.5, 3.8]
+    target: [0.4, 0.95, 0]
+    state: { lewe: stal, prawe: piorko, powietrze: false, slady: false, wysokosc: 2 }
+  - title: Zdjęcie co 0,1 s
+    text: 'Żółte kropki pokazują położenie ciał co $0{,}1\ \text{s}$. Odstępy między kropkami rosną – w każdej kolejnej dziesiątej części sekundy ciało leci szybciej. To ruch przyspieszony, taki sam dla obu ciał.'
+    focus: miarka
+    state: { lewe: stal, prawe: piorko, powietrze: false, slady: true, wysokosc: 2 }
+  - title: Sprawdź rachunkiem
+    text: 'Start z miejsca i stałe przyspieszenie, więc droga to pole trójkąta pod $v(t)$: $h = \frac{1}{2} g t^2 = \frac{1}{2} \cdot 9{,}81\ \text{m/s}^2 \cdot (0{,}64\ \text{s})^2 \approx 2{,}0\ \text{m}$. Zgadza się z wysokością rury.'
+    focus: miarka
+    state: { lewe: stal, prawe: piorko, powietrze: false, slady: true, wysokosc: 2 }
+  - title: Twoja kolej
+    text: 'Zmniejsz wysokość suwakiem i przed puszczeniem ciał oszacuj czas spadania ze wzoru $t = \sqrt{2h : g}$. Potem włącz powietrze i sprawdź, które ciało odstaje najbardziej.'
+    state: { lewe: stal, prawe: piorko, powietrze: false, slady: false, wysokosc: 1 }
+parts:
+  - id: cialo-lewe
+    name: Stalowa kulka
+    text: 'Mała i ciężka (ok. 33 g) – opór powietrza prawie nie zmienia jej ruchu.'
+  - id: cialo-prawe
+    name: Ciało w prawej rurze
+    text: 'Wybierasz je pod modelem. Lekkie ciała o dużej powierzchni powietrze hamuje najmocniej.'
+  - id: powietrze
+    name: Powietrze
+    text: 'Drobiny powietrza są w modelu pokazane jako kropki. Spadające ciało musi je rozpychać – to opór powietrza.'
+  - id: pompa
+    name: Pompa próżniowa
+    text: 'Wypompowuje powietrze z rur. W próżni zostaje sama grawitacja.'
+  - id: miarka
+    name: Miarka
+    text: 'Wysokość w metrach. Żółta kreska to wysokość, z której puszczamy ciała.'
+  - id: zaczep
+    name: Zaczepy
+    text: 'Elektromagnesy puszczają oba ciała w tej samej chwili.'
+```
 
 W pobliżu powierzchni Ziemi każde swobodnie spadające ciało – niezależnie od tego, czy jest to ciężki kamień, czy metalowa kulka – porusza się w dół ze stałym **przyspieszeniem ziemskim** (ang. *gravitational acceleration*):
 

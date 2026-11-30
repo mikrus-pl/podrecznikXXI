@@ -7,8 +7,16 @@
  *   czas        (0)  – minuty od początku doświadczenia (0…30),
  *   temperatura (30) – °C wody w kąpieli; najszybciej ok. 30–40 °C, powyżej ok. 55 °C drożdże giną,
  *   cukierB  (false) – gdyby dosypać cukru także do kolby B (wtedy próba przestaje być kontrolna),
- *   etykiety  (true) – podpisy kolb.
- * Tempo jest umowne (kształt zależności – zgodny z biologią drożdży, liczby – przybliżone).
+ *   etykiety  (true) – podpisy kolb,
+ *   dane       ("")  – "tabela": tempo z tabel lekcji LO kl. III `eksperyment-fermentacji-drozdzy` (ml CO₂ na minutę;
+ *                      5% sacharozy, 3 g drożdży): 5 °C → 0,2 · 20 °C → 1,8 · 35 °C → 5,5 · 50 °C → 0,9 · 70 °C → 0,
+ *                      a przy 35 °C stężenie w kolbie A: 5% → 5,5 · 15% → 4,7 · 45% → 0,6; kolba B (0%) → 0,1.
+ *                      Między punktami tabeli – interpolacja liniowa (w lekcji wybieramy tylko punkty z tabeli),
+ *                      objętość gazu = średnie tempo × czas, balonik pełny przy 110 ml. Domyślnie (bez `dane`) –
+ *                      dawne, umowne tempo,
+ *   cukier      (5)  – stężenie sacharozy w kolbie A w % (tylko z `dane: tabela`; podpis kolby podaje stężenie),
+ *   pomiar  (false)  – podpis pod kolbami podaje zebraną objętość CO₂ w ml (tylko z `dane: tabela`).
+ * Tempo domyślne jest umowne (kształt zależności – zgodny z biologią drożdży, liczby – przybliżone).
  */
 import { useMemo, useRef, type ReactNode } from "react";
 import { useFrame } from "@react-three/fiber";
@@ -32,6 +40,31 @@ function yeastRate(t: number) {
   if (t <= 5) return 0.03;
   return 0.03 + 0.97 * smooth((t - 5) / 30);
 }
+
+/** Tabele z lekcji LO kl. III (ml CO₂ na minutę) – używane przy `dane: "tabela"`. */
+const TABELA_T: [number, number][] = [
+  [5, 0.2],
+  [20, 1.8],
+  [35, 5.5],
+  [50, 0.9],
+  [70, 0],
+];
+const TABELA_C: [number, number][] = [
+  [0, 0.1],
+  [5, 5.5],
+  [15, 4.7],
+  [45, 0.6],
+];
+function zTabeli(tab: [number, number][], x: number) {
+  if (x <= tab[0]![0]) return tab[0]![1];
+  for (let i = 1; i < tab.length; i++) {
+    const [x1, y1] = tab[i]!;
+    const [x0, y0] = tab[i - 1]!;
+    if (x <= x1) return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
+  }
+  return tab[tab.length - 1]![1];
+}
+const plN = (v: number) => String(Math.round(v)).replace(".", ",");
 
 /** Promień kolby stożkowej na wysokości y. */
 function flaskRadius(y: number) {
@@ -227,10 +260,19 @@ function Experiment() {
   const temperature = Number(useSceneValue<number>("temperatura", 30));
   const sugarB = useSceneValue("cukierB", false);
   const labels = useSceneValue("etykiety", true);
-  const rate = yeastRate(temperature);
+  const dane = useSceneValue<string>("dane", "");
+  const cukierIn = Number(useSceneValue<number>("cukier", 5));
+  const pomiar = useSceneValue<boolean>("pomiar", false) === true;
+  const tabela = dane === "tabela";
+  const cukier = Number.isFinite(cukierIn) ? Math.max(0, cukierIn) : 5;
+  // tempo w ml/min z tabel lekcji (kolba B = próba 0%, przy 35 °C 0,1 ml/min; temperatura skaluje ją jak kolbę A)
+  const mlA = zTabeli(TABELA_T, temperature) * (zTabeli(TABELA_C, cukier) / 5.5);
+  const mlB = sugarB ? mlA : zTabeli(TABELA_T, temperature) * (0.1 / 5.5);
+  const rate = tabela ? mlA / 5.5 : yeastRate(temperature);
+  const rateB = tabela ? mlB / 5.5 : (sugarB ? 1 : 0.06) * rate;
   // bez cukru drożdże prawie nie mają czego rozkładać – powstaje tylko odrobina gazu
-  const volA = Math.min(1, (rate * minutes) / 20);
-  const volB = Math.min(1, ((sugarB ? 1 : 0.04) * rate * minutes) / 20);
+  const volA = tabela ? Math.min(1, (mlA * minutes) / 110) : Math.min(1, (rate * minutes) / 20);
+  const volB = tabela ? Math.min(1, (mlB * minutes) / 110) : Math.min(1, ((sugarB ? 1 : 0.04) * rate * minutes) / 20);
   const running = minutes > 0 ? 1 : 0;
 
   return (
@@ -254,7 +296,7 @@ function Experiment() {
 
       <Part id="pecherzyki" anchor={[FLASK_A[0] + 0.12, FLASK_A[1] + 0.3, 0.3]}>
         <Bubbles position={FLASK_A} rate={running * rate} />
-        <Bubbles position={FLASK_B} rate={running * rate * (sugarB ? 1 : 0.06)} sparse />
+        <Bubbles position={FLASK_B} rate={running * rateB} sparse />
       </Part>
 
       <Part id="balony" anchor={[FLASK_A[0] + 0.3, FLASK_A[1] + NECK_Y + 0.6, 0.3]}>
@@ -269,10 +311,22 @@ function Experiment() {
       {labels && (
         <>
           <Label position={[FLASK_A[0], -1.85, 0.4]}>
-            <b>A</b> · drożdże + woda + <b style={{ color: "#ffcc33" }}>cukier</b>
+            <b>A</b> · drożdże + woda + <b style={{ color: "#ffcc33" }}>{tabela ? `cukier ${plN(cukier)}%` : "cukier"}</b>
+            {tabela && pomiar && (
+              <>
+                <br />
+                {plN(mlA * minutes)} ml CO₂
+              </>
+            )}
           </Label>
           <Label position={[FLASK_B[0], -1.85, 0.4]}>
-            <b>B</b> · drożdże + woda{sugarB ? " + cukier" : ""}
+            <b>B</b> · drożdże + woda{sugarB ? " + cukier" : tabela ? " (0%)" : ""}
+            {tabela && pomiar && (
+              <>
+                <br />
+                {plN(mlB * minutes)} ml CO₂
+              </>
+            )}
           </Label>
           <Label position={[0, 0.62, -0.55]}>
             {Math.round(temperature)} °C · {Math.round(minutes)} min

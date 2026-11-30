@@ -17,8 +17,8 @@ Pod koniec XIX wieku fizycy mieli powody do triumfu. Doświadczenie Younga, siat
 
 Aż nagle pewna niewielka obserwacja wywróciła ten obraz do góry nogami. Wyobraź sobie czystą płytkę z cynku zamocowaną na elektroskopie i naładowaną **ujemnie** (ma nadmiar swobodnych elektronów, więc listki elektroskopu są szeroko rozchylone).
 
-1. Kierujesz na płytkę oślepiająco jasny reflektor **czerwonego** światła. Grzejesz ją mocno, dostarczasz ogromnej ilości energii – i nie dzieje się zupełnie **nic**. Wskazówka elektroskopu ani drgnie. Z metalu nie wyskakuje ani jeden elektron!
-2. Gasisz potężny reflektor i włączasz w zamian słabiutką lampkę emitującą **nadfiolet (UV)** – o znacznie mniejszej mocy całkowitej. W ułamku sekundy wskazówka elektroskopu opada! Elektrony natychmiast uciekają z cynku w przestrzeń.
+1. Kierujesz na płytkę oślepiająco jasny reflektor **czerwonego** światła. Grzejesz ją mocno, dostarczasz ogromnej ilości energii – i nie dzieje się zupełnie **nic**. Listki elektroskopu ani drgną. Z metalu nie wyskakuje ani jeden elektron!
+2. Gasisz potężny reflektor i włączasz w zamian słabiutką lampkę emitującą **nadfiolet (UV)** – o znacznie mniejszej mocy całkowitej. W ułamku sekundy listki elektroskopu opadają! Elektrony natychmiast uciekają z cynku w przestrzeń.
 
 To zjawisko wybijania elektronów z powierzchni metalu przez padające promieniowanie nazywamy **zjawiskiem fotoelektrycznym zewnętrznym** (*photoelectric effect*). Dlaczego klasyczna teoria falowa poniosła na nim sromotną klęskę?
 
@@ -67,6 +67,77 @@ h \cdot f = W + E_{k\max}
 $$
 
 Dlaczego piszemy $E_{k\max}$ (energia maksymalna)? Ponieważ elektrony leżące tuż przy samej powierzchni metalu opuszczają go bez dodatkowych strat i unoszą całą nadwyżkę $h f - W$, natomiast elektrony z głębszych warstw tracą część energii po drodze w zderzeniach z atomami i wylatują z mniejszą prędkością.
+
+Zanim uporządkujesz to w czterech scenariuszach, sprawdź je na modelu – płytka w scenie jest z cezu, bo jego próg leży w świetle widzialnym.
+
+```scene
+model: fizyka/foton-i-elektron
+title: 'Cztery scenariusze na płytce z cezu'
+caption: 'Płytka w modelu jest z cezu ($W \approx 2{,}1\text{ eV}$). Słupek pokazuje energię jednego fotonu w porównaniu z fotonem czerwonym (1 ×), a biały pierścień – pracę wyjścia (1,10 ×). Fotony i elektrony są ogromnie powiększone, a lampa wysyła najwyżej kilkadziesiąt fotonów na sekundę.'
+height: 460
+controls:
+  - id: barwa
+    label: Światło
+    type: choice
+    value: czerwone
+    options:
+      - { value: podczerwien, label: podczerwień }
+      - { value: czerwone, label: czerwone }
+      - { value: zielone, label: zielone }
+      - { value: niebieskie, label: niebieskie }
+      - { value: nadfiolet, label: nadfiolet }
+  - { id: jasnosc, label: Jasność lampy, type: slider, min: 0, max: 100, step: 1, value: 40, unit: "%" }
+  - { id: ksiegowosc, label: Księgowość energii, type: toggle, value: false }
+steps:
+  - title: Studnia z elektronami
+    text: 'Niebieskie kulki to elektrony przy powierzchni cezu. Każdy siedzi w studni o głębokości $W \approx 2{,}1\text{ eV}$ – na wskaźniku energii to **biały pierścień**. Lampa świeci słabą czerwienią, więc fotony padają pojedynczo.'
+    focus: elektrony
+    state: { barwa: czerwone, jasnosc: 5, ksiegowosc: false }
+  - title: '1. Foton za słaby ($h \cdot f < W$)'
+    text: 'Czerwony foton ($650\text{ nm}$) niesie $E = \frac{h \cdot c}{\lambda} \approx 1{,}9\text{ eV}$ – mniej niż $2{,}1\text{ eV}$. Trafiony elektron podskakuje w studni i opada, a energia fotonu rozchodzi się w metalu jako ciepło. Słupek nie sięga pierścienia.'
+    state: { barwa: czerwone, jasnosc: 45, ksiegowosc: false }
+  - title: Milion piłeczek pingpongowych
+    text: 'Jasność na maksimum: fotonów leci wielokrotnie więcej, a **żaden** elektron nie wylatuje. Elektron pochłania jeden foton naraz, a zanim trafi w niego następny, zdąży oddać energię sąsiadom w zderzeniach – za małe porcje się nie sumują.'
+    state: { barwa: czerwone, jasnosc: 100, ksiegowosc: false }
+  - title: '2. i 3. Tuż nad progiem'
+    text: 'Zmieniamy **barwę**, nie jasność. Zielony foton ($530\text{ nm}$) ma ok. $2{,}3\text{ eV}$ – odrobinę więcej niż $W$. Elektrony wylatują, ale powoli: na ruch zostaje im tylko $E_{k\max} \approx 2{,}3\text{ eV} - 2{,}1\text{ eV} = 0{,}2\text{ eV}$. Próg cezu wypada w świetle żółtym, przy $\lambda_0 \approx 590\text{ nm}$.'
+    state: { barwa: zielone, jasnosc: 45, ksiegowosc: false }
+  - title: '3. Daleko nad progiem'
+    text: 'Foton nadfioletu ($300\text{ nm}$) niesie ok. $4{,}1\text{ eV}$. Wskaźnik rozpisuje równanie Einsteina: $2{,}1\text{ eV}$ idzie na wyjście ze studni, a reszta, ok. $2{,}0\text{ eV}$, staje się energią kinetyczną. Elektrony wylatują wyraźnie szybciej niż po świetle zielonym.'
+    focus: energia
+    state: { barwa: nadfiolet, jasnosc: 45, ksiegowosc: true }
+  - title: '4. Słaba lampa UV'
+    text: 'Przyciemniamy nadfiolet. Fotonów jest mało, więc elektrony wylatują rzadko – ale każdy trafiony ucieka **od razu** i tak samo szybko jak przedtem. Nie ma „rozgrzewki”, której wymagałby obraz falowy.'
+    state: { barwa: nadfiolet, jasnosc: 8, ksiegowosc: false }
+  - title: '4. Mocna lampa UV'
+    text: 'Ta sama barwa, pełna jasność. Więcej fotonów na sekundę to **więcej elektronów** na sekundę, czyli większy prąd fotoelektryczny. Prędkość pojedynczego elektronu się nie zmieniła, bo $h \cdot f$ i $W$ zostały te same.'
+    state: { barwa: nadfiolet, jasnosc: 100, ksiegowosc: false }
+  - title: 'Twoja kolej: a gdyby to był cynk?'
+    text: 'Cynk ma głębszą studnię: $W \approx 4{,}3\text{ eV}$. Porównaj ją z energiami fotonów pięciu lamp ze sceny: ok. $1{,}2$; $1{,}9$; $2{,}3$; $2{,}7$ i $4{,}1\text{ eV}$. Która z nich rozładowałaby płytkę cynkową? Swoją odpowiedź sprawdź w przykładzie rozwiązanym niżej.'
+    state: { barwa: niebieskie, jasnosc: 60, ksiegowosc: false }
+parts:
+  - id: lampa
+    name: Lampa
+    text: 'Wysyła fotony wybranej barwy. Suwak jasności zmienia tylko ich **liczbę** na sekundę, a nie energię pojedynczego fotonu.'
+  - id: foton
+    name: Foton
+    text: 'Niepodzielna porcja energii $E = h \cdot f$. Trafia w **jeden** elektron i oddaje mu wszystko naraz (oddziaływanie 1-do-1).'
+  - id: metal
+    name: Płytka z cezu
+    text: 'Cez ma wyjątkowo płytką studnię: $W \approx 2{,}1\text{ eV}$. Dla cynku ($4{,}3\text{ eV}$) i miedzi ($4{,}7\text{ eV}$) biały pierścień leżałby ponad dwa razy wyżej.'
+  - id: elektrony
+    name: Elektrony
+    text: 'Elektrony swobodne przy powierzchni metalu. Na miejsce wybitego po chwili dopływa następny – w prawdziwej fotokomórce zamyka to obwód prądu.'
+  - id: zbieracz
+    name: Zbieracz
+    text: 'Druga elektroda łapie wybite elektrony. Liczba elektronów docierających do niej w ciągu sekundy to natężenie prądu fotoelektrycznego.'
+  - id: energia
+    name: Energia jednego fotonu
+    text: 'Słupek rośnie z częstotliwością światła. Po włączeniu „księgowości” widać podział $h \cdot f = W + E_{k\max}$: część „na wyjście” i część „na ruch”.'
+  - id: prog
+    name: Próg – praca wyjścia
+    text: 'Poziom $W$. Odpowiada mu częstotliwość graniczna $f_0 = \frac{W}{h}$; dla cezu to ok. $5 \cdot 10^{14}\text{ Hz}$, czyli światło żółte.'
+```
 
 ```steps
 title: 'Cztery scenariusze oświetlania płytki metalowej'
@@ -187,6 +258,59 @@ result: 'Foton nadfioletu ma energię ok. **$7{,}96 \cdot 10^{-19}\text{ J}$** (
 
 Po tych dwóch lekcjach w Twojej głowie może brzmieć jedno zasadnicze pytanie: **„To w końcu światło jest falą czy strumieniem cząstek?”**
 
+```scene
+model: fizyka/fotony
+title: 'Gładki obraz z pojedynczych trafień'
+caption: 'Lampa oświetla ekran z czujników – jak matrycę aparatu. Każdy „pakiecik” to jeden foton; jego długość fali jest narysowana w proporcji do prawdziwej. Wskaźnik pokazuje energię fotonu w porównaniu z fotonem czerwonym.'
+height: 460
+controls:
+  - { id: jasnosc, label: Jasność lampy, type: slider, min: 0, max: 100, step: 1, value: 100, unit: "%" }
+  - id: barwa
+    label: Światło
+    type: choice
+    value: zielone
+    options:
+      - { value: podczerwien, label: podczerwień }
+      - { value: czerwone, label: czerwone }
+      - { value: zielone, label: zielone }
+      - { value: niebieskie, label: niebieskie }
+      - { value: nadfiolet, label: nadfiolet }
+  - { id: sumuj, label: Sumuj trafienia, type: toggle, value: false }
+steps:
+  - title: Jasna lampa – obraz jak z fali
+    text: 'Przy pełnej jasności ekran świeci gładko i równo. Tak wygląda światło, gdy patrzymy na nie jak na ciągłą falę: energia zdaje się docierać wszędzie naraz.'
+    state: { jasnosc: 100, barwa: zielone, sumuj: false }
+  - title: Przyciemniamy – pojawiają się ziarna
+    text: 'Gdyby światło było tylko falą, słabsza lampa dawałaby ten sam obraz, tylko ciemniejszy. Tymczasem rozbłyskują **pojedyncze czujniki** – raz tu, raz tam. Każdy rozbłysk to cała energia jednego fotonu oddana w jednym miejscu.'
+    state: { jasnosc: 22, barwa: zielone, sumuj: false }
+  - title: Porcja się nie zmniejszyła
+    text: 'Zielony foton ($530\text{ nm}$) niesie ok. $2{,}3\text{ eV}$ – przy pełnej jasności i przy prawie zgaszonej lampie tyle samo. Przyciemnienie zmienia liczbę fotonów na sekundę, nie wielkość porcji $E = h \cdot f$.'
+    focus: energia
+    state: { jasnosc: 5, barwa: zielone, sumuj: false }
+  - title: Gdzie trafi następny foton?
+    text: 'Tego nie da się przewidzieć. Wiadomo tylko, **z jakim prawdopodobieństwem** trafi w dane miejsce – i właśnie ten rozkład opisuje fala. Włączamy sumowanie: ekran zapamiętuje każde trafienie.'
+    state: { jasnosc: 22, barwa: zielone, sumuj: true }
+  - title: Z ziaren wyłania się obraz
+    text: 'Po tysiącach trafień znów widać gładki obraz. Tak samo w doświadczeniu Younga przy bardzo słabym świetle prążki interferencyjne składają się z pojedynczych punktów. Światło **rozchodzi się jak fala**, a **oddaje energię jak cząstka**.'
+    state: { jasnosc: 75, barwa: zielone, sumuj: true }
+  - title: Twoja kolej
+    text: 'Zmień barwę na niebieską, a potem na nadfiolet i obserwuj wskaźnik energii. Przy której barwie jeden foton niesie największą porcję? Jak zmienia się przy tym długość narysowanego pakiecika fali?'
+    state: { jasnosc: 22, barwa: niebieskie, sumuj: false }
+parts:
+  - id: lampa
+    name: Lampa
+    text: 'Wysyła fotony w przypadkowych chwilach. Jasność (natężenie światła) to liczba fotonów na sekundę.'
+  - id: foton
+    name: Foton
+    text: 'Kwant światła o energii $E = h \cdot f = \frac{h \cdot c}{\lambda}$. W drodze opisuje go fala, a przy pochłonięciu oddaje całą energię jednemu czujnikowi.'
+  - id: ekran
+    name: Ekran z czujników
+    text: 'Model matrycy CMOS/CCD: foton uwalnia ładunek w jednym pikselu. To korpuskularna strona światła z tabeli poniżej.'
+  - id: energia
+    name: Energia jednego fotonu
+    text: 'Zależy tylko od barwy, czyli od częstotliwości. Fotony światła widzialnego mają od ok. $1{,}7\text{ eV}$ (czerwień) do ok. $3{,}2\text{ eV}$ (fiolet).'
+```
+
 Odpowiedź współczesnej fizyki jest głęboka i zaskakująca: światło nie jest ani klasyczną falą na wodzie, ani zbiorem klasycznych kulek bilardowych. Jest obiektem kwantowym wykazującym **dualizm korpuskularno-falowy** (*wave-particle duality*):
 
 - Kiedy światło **rozchodzi się w przestrzeni** (przechodzi przez szczeliny, ugina się na przeszkodach, nakłada na ekranie, polaryzuje), ujawnia swoją **naturę falową**.
@@ -209,7 +333,7 @@ $$
 \lambda = \frac{h}{p} = \frac{h}{m \cdot v}
 $$
 
-Trzy lata później eksperymenty potwierdziły to z pełną mocą: **wiązka elektronów przepuszczona przez cienki kryształ lub dwie wąskie szczeliny tworzy dokładnie takie same jasne i ciemne prążki interferencyjne jak wiązka lasera!** Dualizm korpuskularno-falowy dotyczy więc nie tylko światła, lecz **całej materii**.
+Trzy lata później, w 1927 roku, eksperymenty potwierdziły to z pełną mocą: **wiązka elektronów ugina się na kryształach – odbita od kryształu niklu (Davisson i Germer) albo przepuszczona przez cienką metalową folię (G.P. Thomson) – i tworzy jasne i ciemne prążki dyfrakcyjne, zupełnie jak fala!** Doświadczenie z dwiema szczelinami udało się dla elektronów dopiero w 1961 roku (Claus Jönsson). Dualizm korpuskularno-falowy dotyczy więc nie tylko światła, lecz **całej materii**.
 
 Dlaczego więc na co dzień nie widzisz, by piłka do koszykówki albo idąca osoba ulegały dyfrakcji w drzwiach? Sprawdźmy to na liczbach dla piłki o masie $m = 0{,}5\text{ kg}$ lecącej z prędkością $v = 10\text{ m/s}$:
 

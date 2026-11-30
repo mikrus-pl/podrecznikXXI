@@ -19,6 +19,70 @@ Dzieje się tak dlatego, że światło biegnie przez próżnię ze skończoną p
 
 ## Kosmiczna hierarchia: mapa obiektów astronomicznych
 
+Zanim przeczytasz tabelę, przejdź tę drabinę skal na rysunku – od rozmiarów planet po sąsiednią galaktykę.
+
+```scene
+model: fizyka/skala-kosmosu
+title: Od planet do sąsiedniej galaktyki
+caption: 'Najpierw rozmiary Słońca i planet w jednej skali, potem coraz dalsze „odjazdy kamery”. Linijka na dole podaje długość w skali rysunku. Umowność: planety stoją na jednej linii, a Drogę Mleczną rysujemy „z góry” – to model, nikt jej tak nie sfotografował.'
+height: 440
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    options: [{ value: rozmiary, label: rozmiary }, { value: uklad, label: Układ Słoneczny }, { value: galaktyka, label: Droga Mleczna }, { value: andromeda, label: Andromeda }]
+    value: rozmiary
+  - { id: wspolna, label: Jedna skala dla wszystkiego, type: toggle, value: false }
+steps:
+  - title: Gwiazda i planety w jednej skali
+    text: 'Tu wszystkie ciała mają **prawdziwe proporcje rozmiarów**. Średnica Słońca to 109 średnic Ziemi, więc mieści się tylko jego brzeg. Jowisz ma średnicę ok. 11 Ziem, a i tak jest przy Słońcu drobiazgiem.'
+    state: { widok: rozmiary, wspolna: false }
+  - title: Dwie rodziny planet
+    text: 'Cztery małe planety **skaliste** i cztery **olbrzymy**: gazowe (Jowisz, Saturn) oraz lodowe (Uran, Neptun). Księżyce, planetoidy i jądra komet są jeszcze mniejsze – w tej skali nie byłoby ich widać.'
+    focus: olbrzymy
+    state: { widok: rozmiary, wspolna: false }
+  - title: Odległości w Układzie Słonecznym
+    text: 'Teraz w skali są **odległości** (kropki planet są powiększone). Planety skaliste tłoczą się do $1{,}5\ \text{j.a.}$ od Słońca, Jowisz krąży $5{,}2\ \text{j.a.}$, Neptun aż $30\ \text{j.a.}$ od niego. Między Marsem a Jowiszem leży Pas Główny planetoid, a za Neptunem – Pas Kuipera z Plutonem; na rysunku ich nie ma.'
+    state: { widok: uklad, wspolna: false }
+  - title: Galaktyka – miliardy gwiazd
+    text: 'Odjeżdżamy setki milionów razy dalej. Słońce jest jedną z setek miliardów gwiazd **Drogi Mlecznej** – spłaszczonego dysku z ramionami spiralnymi o średnicy ok. $100\,000$ lat świetlnych. Cały Układ Słoneczny jest tu o wiele mniejszy niż jedna kropka.'
+    focus: galaktyka
+    state: { widok: galaktyka, wspolna: false }
+  - title: Tu jesteśmy
+    text: 'Słońce nie leży w środku Galaktyki, tylko ok. $26\,000$ lat świetlnych od niego. Grawitacja całej Galaktyki trzyma je na orbicie wokół centrum – tak jak grawitacja Słońca trzyma planety.'
+    focus: tu-jestesmy
+    state: { widok: galaktyka, wspolna: false }
+  - title: Sąsiednia galaktyka
+    text: 'Galaktyka Andromedy leży ok. $2{,}5$ mln lat świetlnych od nas. Jej światło, które dziś wpada do teleskopu, wyruszyło $2{,}5$ mln lat temu – patrzysz w przeszłość. Obie galaktyki należą do tej samej grupy; większe skupiska to **gromady galaktyk**.'
+    focus: andromeda
+    state: { widok: andromeda, wspolna: false }
+  - title: Twoja kolej
+    text: 'Wróć do widoku rozmiarów i włącz **jedną skalę dla wszystkiego**. Sprawdź, ile szerokości rysunku dalej leżałaby Ziemia, a ile Neptun. Dlatego rozmiarów i odległości nie da się pokazać razem na jednym ekranie.'
+    state: { widok: rozmiary, wspolna: true }
+parts:
+  - id: slonce
+    name: Słońce
+    text: 'Gwiazda: kula plazmy świecąca dzięki reakcjom termojądrowym w jądrze. Średnica ok. $1{,}39$ mln km, czyli 109 średnic Ziemi.'
+  - id: planety-skaliste
+    name: Planety skaliste
+    text: 'Merkury, Wenus, Ziemia i Mars – małe planety o twardej powierzchni, krążące najbliżej Słońca (do ok. $1{,}5\ \text{j.a.}$).'
+  - id: olbrzymy
+    name: Olbrzymy
+    text: 'Gazowe olbrzymy Jowisz i Saturn oraz lodowe olbrzymy Uran i Neptun. Krążą daleko od Słońca – od $5{,}2$ do $30\ \text{j.a.}$'
+  - id: galaktyka
+    name: Droga Mleczna
+    text: 'Nasza Galaktyka: grawitacyjnie związany układ setek miliardów gwiazd, gazu, pyłu i ciemnej materii. Galaktyka spiralna o średnicy ok. $100\,000$ lat świetlnych.'
+  - id: tu-jestesmy
+    name: Tu jesteśmy
+    text: 'Słońce z całym Układem Słonecznym, ok. $26\,000$ lat świetlnych od środka Galaktyki. Kółko znacznika jest ogromnie powiększone.'
+  - id: andromeda
+    name: Galaktyka Andromedy
+    text: 'Najbliższa duża galaktyka spiralna, ok. $2{,}5$ mln lat świetlnych od nas. Widzimy ją z ukosa, dlatego wygląda jak spłaszczona elipsa.'
+  - id: linijka
+    name: Linijka
+    text: 'Okrągła długość w skali bieżącego widoku – w kilometrach, jednostkach astronomicznych albo latach świetlnych – i czas, w jakim przebiega ją światło.'
+```
+
 Przestrzeń kosmiczna nie jest chaotycznym zbiorem losowych skał i światełek – układa się w wyraźną hierarchię obiektów (*astronomical objects*) powiązanych grawitacją. Oto przegląd siedmiu podstawowych klas obiektów od najmniejszych do największych:
 
 | obiekt (PL / EN) | czym jest w istocie? | najważniejsze cechy i znane przykłady |
@@ -66,6 +130,66 @@ text: 'Po narodzinach Wszechświata istniały niemal wyłącznie najlżejsze pie
 ## Jak ewoluował Wszechświat? Wielki Wybuch bez „środka wybuchu”
 
 Przez stulecia nawet najwybitniejsi fizycy zakładali, że Wszechświat jako całość jest wieczny i niezmienny. Wszystko zmieniło się w XX wieku dzięki odkryciom, które pokazały, że kosmos ma swoją burzliwą historię i nieustannie się rozszerza!
+
+Najpierw zobacz samo rozszerzanie na modelu: galaktyki jako naklejki na rozciąganej gumie.
+
+```scene
+model: fizyka/rozszerzanie-wszechswiata
+title: Rozszerza się przestrzeń, nie galaktyki
+caption: 'Kratka to rozciągliwa guma – sama przestrzeń, owale to naklejki-galaktyki. Odległości mierzymy po gumie, w centymetrach. Rysunek pokazuje widok z wybranej galaktyki: ona stoi w miejscu, a pozostałe się od niej oddalają. Guma ciągnie się poza kadr we wszystkie strony – model nie ma brzegu ani środka.'
+height: 440
+controls:
+  - { id: skala, label: 'Czas: ile razy urosły odległości', type: slider, min: 0.5, max: 2, step: 0.05, value: 1, unit: '×' }
+  - id: obserwator
+    label: Obserwator w galaktyce
+    type: choice
+    options: [{ value: A, label: A }, { value: B, label: B }, { value: C, label: C }]
+steps:
+  - title: Trzy galaktyki na gumie
+    text: 'Trzy naklejki w jednej linii: **B** leży 3 cm od **A**, a **C** – 6 cm od **A**. Patrzymy z galaktyki A. Kratka to guma, czyli sama przestrzeń.'
+    state: { skala: 1, obserwator: A }
+  - title: Guma rozciąga się dwa razy
+    text: 'Każdy centymetr gumy stał się dwoma. Odległość A–B urosła z 3 do **6 cm** (przybyły 3 cm), a A–C z 6 do **12 cm** (przybyło 6 cm). Naklejki się nie powiększyły: galaktykę trzyma w całości jej własna grawitacja, rośnie tylko przestrzeń pomiędzy.'
+    state: { skala: 2, obserwator: A }
+  - title: 'Dalej – szybciej: prawo Hubble''a'
+    text: 'Kółka to położenia na starcie, strzałki – przesunięcia. Między A i C jest dwa razy więcej gumy niż między A i B, więc w tym samym czasie przybywa tam dwa razy więcej centymetrów. C oddala się **dwa razy szybciej** niż B – prędkość ucieczki jest proporcjonalna do odległości: $v = H_0 \cdot d$.'
+    focus: przesuniecia
+    state: { skala: 2, obserwator: A }
+  - title: Zamieszkaj w galaktyce B
+    text: 'Teraz patrzymy z B. Obie sąsiadki, A i C, oddaliły się od niej z 3 do **6 cm**. Strzałki rozchodzą się od B tak samo, jak przed chwilą od A.'
+    state: { skala: 2, obserwator: B }
+  - title: Gdzie jest środek?
+    text: 'Z galaktyki C obraz jest taki sam jak z A: bliższa B odsunęła się o 3 cm, dalsza A o 6 cm. Z **każdej** galaktyki widać ucieczkę pozostałych, więc żadna nie jest środkiem. Tak działa rozciąganie całej gumy naraz – inaczej niż wybuch w jednym punkcie.'
+    state: { skala: 2, obserwator: C }
+  - title: Cofamy film
+    text: 'Przesuwamy czas wstecz: odległości maleją do **połowy** wartości ze startu (A–B 1,5 cm, A–C 3 cm), a kratki gęstnieją. Dawniej galaktyki były ciaśniej upakowane – Wszechświat był gęstszy i gorętszy. Cofając film o ok. $13{,}8$ mld lat, dochodzimy do **Wielkiego Wybuchu**.'
+    state: { skala: 0.5, obserwator: A }
+  - title: Twoja kolej
+    text: 'Ustaw suwak na 1,5 i zmieniaj obserwatora. Sprawdź w podpisach odległości, że do dwa razy dalszej sąsiadki zawsze przybywa dwa razy więcej centymetrów. Niżej znajdziesz ten sam rachunek dla ciasta z rodzynkami.'
+    state: { skala: 1.5, obserwator: B }
+parts:
+  - id: siatka
+    name: Guma – przestrzeń
+    text: 'Kratka rozciąga się wraz z czasem. To sama przestrzeń rośnie i rozsuwa galaktyki; one nie biegną przez nią jak samochody po drodze. Razem z gumą rozciąga się też fala światła biegnąca między galaktykami – stąd przesunięcie ku czerwieni.'
+  - id: galaktyka-a
+    name: Galaktyka A
+    text: 'Gdy obserwator jest w A, wszystkie pozostałe galaktyki oddalają się od niej.'
+  - id: galaktyka-b
+    name: Galaktyka B
+    text: 'Na starcie 3 cm od A i 3 cm od C. Z B widać dokładnie to samo prawo co z A.'
+  - id: galaktyka-c
+    name: Galaktyka C
+    text: 'Na starcie 6 cm od A – dwa razy dalej niż B. Dlatego oddala się od A dwa razy szybciej.'
+  - id: inne-galaktyki
+    name: Inne galaktyki
+    text: 'Też są sztywnymi naklejkami: nie rosną, tylko oddalają się od siebie razem z rozciąganą gumą.'
+  - id: odleglosci
+    name: Odległości od obserwatora
+    text: 'Odległość na starcie, odległość teraz i w nawiasie – o ile się zmieniła. Przyrost jest proporcjonalny do odległości.'
+  - id: przesuniecia
+    name: Przesunięcia galaktyk
+    text: 'Kółko – miejsce galaktyki na starcie, strzałka – jej przesunięcie. Strzałki zawsze rozchodzą się od obserwatora i są tym dłuższe, im dalej leży galaktyka.'
+```
 
 ```steps
 title: Trzy filary teorii Wielkiego Wybuchu (*Big Bang*)
@@ -137,7 +261,7 @@ Współczesna astronomia otworzyła przed nami zupełnie nowe okna na kosmos –
 ```callout
 kind: wskazowka
 title: Dlaczego fale grawitacyjne to rewolucja na miarę lunety Galileusza?
-text: 'Wszystkie teleskopy – od radiowych po rentgenowskie – odbierają fale elektromagnetyczne (światło). Tymczasem zderzające się czarne dziury nie emitują żadnego światła! Detektory **LIGO** i **Virgo** mierzą za pomocą wiązek lasera w kilkukilometrowych tunelach próżniowych zmiany odległości tysiąc razy mniejsze niż średnica protonu! Dzięki temu po raz pierwszy w historii nie tylko „patrzymy” na Wszechświat, ale możemy też „usłyszeć” drgania samej czasoprzestrzeni.'
+text: 'Wszystkie teleskopy – od radiowych po rentgenowskie – odbierają fale elektromagnetyczne (światło). Tymczasem zderzające się czarne dziury nie emitują żadnego światła! Detektory **LIGO** i **Virgo** mierzą za pomocą wiązek lasera w kilkukilometrowych tunelach próżniowych zmiany odległości ok. 10 000 razy mniejsze niż średnica protonu! Dzięki temu po raz pierwszy w historii nie tylko „patrzymy” na Wszechświat, ale możemy też „usłyszeć” drgania samej czasoprzestrzeni.'
 ```
 
 ## Zadania z rozwiązaniem

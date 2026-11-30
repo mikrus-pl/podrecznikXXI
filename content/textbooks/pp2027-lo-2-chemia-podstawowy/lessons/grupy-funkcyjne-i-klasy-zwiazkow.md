@@ -18,6 +18,62 @@ Postawmy obok siebie dwie małe cząsteczki zbudowane z dwóch atomów węgla: *
 - **Etanol** jest cieczą (wrze w $+78^\circ\text{C}$ – aż o $167^\circ\text{C}$ wyżej!), miesza się z wodą w każdym stosunku i służy jako rozpuszczalnik oraz środek dezynfekujący.
 - Gdyby na końcu tego samego dwuwęglowego szkieletu zamienić atomy wodoru na układ $-\text{COOH}$, powstałby **kwas octowy** ($\text{CH}_3-\text{COOH}$) – ostra, kwaśna ciecz barwiąca papierek wskaźnikowy na czerwono!
 
+```scene
+model: chemia/alkany-i-alkohole
+title: 'Etan i etanol: zamiana jednego atomu'
+caption: 'Przełącznik zamienia skrajny atom wodoru na grupę –OH. Model pokazuje kształt cząsteczki; wielkość kulek jest umowna.'
+height: 460
+params: { n: 2 }
+controls:
+  - { id: oh, label: 'Zamień H na grupę –OH', type: toggle, value: false }
+  - id: widok
+    label: Zapis
+    type: choice
+    value: wzor
+    options: [{ value: wzor, label: wzór strukturalny }, { value: model, label: model kulkowo-pręcikowy }]
+steps:
+  - title: Etan
+    text: 'Dwa atomy węgla i sześć atomów wodoru. Same wiązania $\text{C}-\text{C}$ i $\text{C}-\text{H}$ – nigdzie nie ma wyraźnych biegunów.'
+    state: { oh: false, widok: wzor }
+  - title: Gaz
+    text: 'W $20^\circ\text{C}$ etan jest gazem: wrze już w ok. $-89^\circ\text{C}$.'
+    state: { oh: false, widok: wzor }
+    focus: wlasciwosci
+  - title: Jeden atom tlenu więcej
+    text: 'Między węgiel a skrajny wodór wchodzi atom tlenu. Powstaje grupa $-\text{OH}$ – i z etanu robi się etanol.'
+    state: { oh: true, widok: wzor }
+    focus: grupa-oh
+  - title: Ciecz
+    text: 'Etanol wrze dopiero w ok. $78^\circ\text{C}$ i miesza się z wodą w każdym stosunku. Szkielet węglowy jest ten sam – zmieniła się tylko „końcówka robocza”.'
+    state: { oh: true, widok: wzor }
+    focus: wlasciwosci
+  - title: W przestrzeni
+    text: 'Model etanolu: czerwona kulka to tlen. Reszta cząsteczki wygląda tak jak w etanie.'
+    state: { oh: true, widok: model }
+  - title: Twoja kolej
+    text: 'Przełączaj grupę $-\text{OH}$ i patrz na panel obok rysunku. Co jeszcze się zmienia oprócz temperatury wrzenia?'
+    state: { oh: false, widok: model }
+parts:
+  - id: atom-c
+    name: Atomy węgla
+    text: 'Szkielet cząsteczki – taki sam w etanie i etanolu. Każdy węgiel ma 4 wiązania.'
+  - id: atom-h
+    name: Atomy wodoru
+    text: 'Przy węglu tworzą prawie niespolaryzowane wiązania $\text{C}-\text{H}$ ($\Delta E = 0{,}35$).'
+  - id: grupa-oh
+    name: Grupa hydroksylowa
+    text: 'Grupa funkcyjna alkoholi. Tlen mocno ściąga elektrony, więc tu powstają bieguny $\delta^-$ (tlen) i $\delta^+$ (wodór).'
+  - id: wiazania
+    name: Wiązania
+    text: 'W etanie: 1 wiązanie $\text{C}-\text{C}$ i 6 wiązań $\text{C}-\text{H}$. W etanolu dochodzą wiązania $\text{C}-\text{O}$ i $\text{O}-\text{H}$.'
+  - id: wzor-sumaryczny
+    name: Wzór sumaryczny i nazwa
+    text: 'Etan $\text{C}_2\text{H}_6$ i etanol $\text{C}_2\text{H}_5\text{OH}$ różnią się jednym atomem tlenu.'
+  - id: wlasciwosci
+    name: Właściwości
+    text: 'Stan skupienia w $20^\circ\text{C}$ i temperatura wrzenia. Różnica między etanem a etanolem to aż $167^\circ\text{C}$.'
+```
+
 Jak to możliwe, że drobna grupka dwóch lub trzech atomów całkowicie zmienia zapach, temperaturę wrzenia, rozpuszczalność i reaktywność całej cząsteczki?
 
 ## Głębokie „dlaczego?”: leniwy szkielet i aktywna „końcówka robocza”
@@ -119,7 +175,53 @@ Porównaj teraz grupę karboksylową z **grupą estrową ($-\text{COO}-$)**! Ró
             O - R'
 ```
 
-Ta jedna zamiana wywołuje spektakularny efekt! Skoro nie ma już wiązania $\text{O}-\text{H}$, związek traci kwaśny odczyn i ostry, drażniący zapach kwasu, a cząsteczki słabiej się ze sobą sklejają i łatwiej parują. W rezultacie krótkie estry są **lotnymi, pięknie pachnącymi cieczami**, odpowiadającymi za naturalne aromaty owoców i kwiatów (np. octan etylu ma zapach gruszek i służy w zmywaczach, maślan etylu pachnie ananasem, a octan pentylu bananem). Długie estry glicerolu i kwasów tłuszczowych budują z kolei **tłuszcze** roślinne i zwierzęce!
+Zobacz, co ta jedna zamiana robi między cząsteczkami: porównaj kwas octowy i ester o tej samej masie cząsteczkowej (mrówczan metylu, $60\text{ u}$).
+
+```scene
+model: chemia/wiazania-wodorowe-i-wrzenie
+title: 'Kwas i ester o tej samej masie'
+caption: 'Rysunek jest płaski i umowny: atomów wodoru przy węglu nie rysujemy, cząsteczek jest tylko kilka, a w gazie byłyby od siebie dużo dalej.'
+height: 460
+params: { substancja: kwas, temperatura: 20 }
+controls:
+  - id: substancja
+    label: Substancja
+    type: choice
+    value: kwas
+    options: [{ value: kwas, label: kwas octowy }, { value: ester, label: mrówczan metylu (ester) }]
+  - { id: temperatura, label: Temperatura, type: slider, min: -100, max: 300, step: 2, value: 20, unit: '°C' }
+steps:
+  - title: Kwas octowy
+    text: 'W grupie $-\text{COOH}$ jest wodór związany z tlenem. Cząsteczki łączą się nim w pary – kropkowane linie to przyciąganie między wodorem jednej cząsteczki a tlenem drugiej.'
+    state: { substancja: kwas, temperatura: 20 }
+  - title: Ester
+    text: 'W grupie estrowej na miejscu wodoru stoi atom węgla. Są dwa atomy tlenu, ale żadnego wiązania $\text{O}-\text{H}$ – cząsteczki nie mają czym się „sczepić”.'
+    state: { substancja: ester, temperatura: 20 }
+  - title: Lekko ogrzewamy
+    text: 'Już w $+32^\circ\text{C}$ ester wrze: jego cząsteczki łatwo odrywają się od cieczy i docierają do nosa. Stąd lotność i zapach estrów.'
+    state: { substancja: ester, temperatura: 40 }
+  - title: Kwas w tej samej temperaturze
+    text: 'Kwas octowy w $40^\circ\text{C}$ nadal jest cieczą. Wrze dopiero w $+118^\circ\text{C}$, choć ma taką samą masę cząsteczkową.'
+    state: { substancja: kwas, temperatura: 40 }
+parts:
+  - id: czasteczka
+    name: Cząsteczka
+    text: 'Szara kulka to atom węgla razem ze swoimi atomami wodoru (nie są narysowane), czerwona – tlen, mała jasna – atom wodoru związany z tlenem. Pełne kreski to wiązania kowalencyjne: nie zrywają się ani podczas parowania, ani wrzenia.'
+  - id: grupa-oh
+    name: Grupa O–H
+    text: 'Tlen mocno ściąga wspólną parę elektronów ($\Delta E = 1{,}24$): przy tlenie jest $\delta^-$, przy wodorze $\delta^+$. Tylko taki „odsłonięty” wodór może utworzyć mostek.'
+  - id: wiazanie-wodorowe
+    name: Wiązanie wodorowe
+    text: 'Kropkowana linia: przyciąganie między wodorem $\delta^+$ z grupy $\text{O}-\text{H}$ a wolną parą elektronową tlenu $\delta^-$ **sąsiedniej** cząsteczki. Dużo słabsze od wiązania kowalencyjnego, ale ok. 10 razy silniejsze od zwykłych oddziaływań między cząsteczkami niepolarnymi.'
+  - id: termometr
+    name: Temperatura i punkt wrzenia
+    text: 'Limonkowa kreska to temperatura wrzenia wybranej substancji. Im mocniej cząsteczki trzymają się nawzajem, tym dalej w prawo leży.'
+  - id: odczyty
+    name: Odczyty
+    text: 'Masa cząsteczkowa policzona z atomów, liczba wiązań $\text{O}-\text{H}$ w jednej cząsteczce i liczba mostków wodorowych widocznych na rysunku.'
+```
+
+Ta jedna zamiana wywołuje spektakularny efekt! Skoro nie ma już wiązania $\text{O}-\text{H}$, związek traci kwaśny odczyn i ostry, drażniący zapach kwasu, a cząsteczki słabiej się ze sobą sklejają i łatwiej parują. W rezultacie krótkie estry są **lotnymi, pięknie pachnącymi cieczami**, odpowiadającymi za naturalne aromaty owoców i kwiatów (np. octan etylu ma owocowy zapach, typowy dla zmywacza do paznokci, maślan etylu pachnie ananasem, a octan pentylu – bananami i gruszkami). Długie estry glicerolu i kwasów tłuszczowych budują z kolei **tłuszcze** roślinne i zwierzęce!
 
 ```callout
 kind: uwaga

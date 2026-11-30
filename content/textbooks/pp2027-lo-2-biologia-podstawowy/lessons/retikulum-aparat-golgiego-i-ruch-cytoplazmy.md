@@ -88,6 +88,70 @@ Aparat Golgiego działa jednokierunkowo:
 - **Przejście przez kolejne cysterny:** enzymy aparatu Golgiego modyfikują białka i lipidy – doczepiają lub przycinają rozgałęzione łańcuchy cukrowe (powstają gotowe **glikoproteiny** i **glikolipidy**), dodają grupy fosforanowe albo kierują nieaktywne prekursory białek (np. proinsulinę) do końcowego przycięcia w pęcherzykach wydzielniczych.
 - **Biegun wysyłkowy (*trans*):** zwrócony ku błonie komórkowej – tutaj każda cząsteczka dostaje molekularny **„kod pocztowy”** (znacznik chemiczny), zostaje zapakowana w odpowiedni pęcherzyk i wysłana pod właściwy adres! (W komórkach roślinnych aparat Golgiego produkuje dodatkowo polisacharydy – pektyny i hemicelulozy – budujące ścianę komórkową).
 
+```scene
+model: biologia/szlak-bialka-er-golgi
+title: Droga białka – od rybosomu do wyjścia z komórki
+caption: 'Fragment komórki wydzielniczej, bez skali: organelle i cząsteczki są dużo większe niż naprawdę. Białko to łańcuch żółtych koralików, zielone kulki – dołączone reszty cukrowe. Przełącznik „Odtwarzaj” pokazuje całą drogę i sam się wyłącza na końcu.'
+height: 470
+start: steps
+markers: false
+params: { etap: 0, odtwarzaj: false }
+controls:
+  - { id: etap, label: Etap, type: slider, min: 0, max: 5, step: 1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+steps:
+  - title: Przepis dociera do rybosomu
+    text: 'Z jądra przez por wychodzi kopia przepisu na białko – mRNA (różowa, przerywana nić). Trafia do **rybosomu** przyczepionego do błony szorstkiego retikulum (RER).'
+    focus: rybosom
+    state: { etap: 0, odtwarzaj: false }
+  - title: Łańcuch rośnie do wnętrza RER
+    text: 'Rybosom dokłada aminokwas po aminokwasie i od razu wsuwa łańcuch **do wnętrza cysterny** RER. Tam łańcuch zwija się w swój kształt. Do cytozolu białko nie trafia ani na chwilę.'
+    state: { etap: 1, odtwarzaj: false }
+  - title: Pęcherzyk transportowy
+    text: 'Kawałek błony RER z białkiem w środku uwypukla się i odrywa. Powstaje **pęcherzyk transportowy**, który płynie do strony *cis* aparatu Golgiego.'
+    state: { etap: 2, odtwarzaj: false }
+  - title: Obróbka w aparacie Golgiego
+    text: 'Pęcherzyk zlewa się z pierwszą cysterną. Białko przechodzi przez kolejne cysterny, a enzymy **dołączają do niego reszty cukrowe** (zielone kulki). Po stronie *trans* jest już gotowe do wysyłki.'
+    state: { etap: 3, odtwarzaj: false }
+  - title: Pęcherzyk wydzielniczy
+    text: 'Po stronie *trans* białko zostaje zapakowane w **pęcherzyk wydzielniczy**. Pęcherzyk wędruje w stronę błony komórkowej.'
+    state: { etap: 4, odtwarzaj: false }
+  - title: Egzocytoza
+    text: 'Błona pęcherzyka **zlewa się z błoną komórkową**. Wnętrze pęcherzyka otwiera się na zewnątrz i białko opuszcza komórkę. Błona pęcherzyka staje się częścią błony komórkowej.'
+    state: { etap: 5, odtwarzaj: false }
+  - title: Cała droga bez przerwy
+    text: 'Włącz **„Odtwarzaj”** i prześledź całą drogę. Zwróć uwagę, że białko przez cały czas jest otoczone błoną: cysterna, pęcherzyk, cysterna, pęcherzyk.'
+    state: { etap: 0, odtwarzaj: false }
+parts:
+  - id: jadro
+    name: Jądro komórkowe
+    text: 'Tu z DNA przepisywana jest instrukcja budowy białka – mRNA. Wychodzi do cytoplazmy przez pory w otoczce jądrowej.'
+  - id: mrna
+    name: mRNA
+    text: 'Kopia przepisu na białko. Rybosom odczytuje ją i układa aminokwasy we właściwej kolejności.'
+  - id: rybosom
+    name: Rybosom na RER
+    text: 'Buduje łańcuch białka i wsuwa go do wnętrza cysterny. Rybosomy na powierzchni błon nadają retikulum „szorstki” wygląd.'
+  - id: rer
+    name: Retikulum szorstkie (RER)
+    text: 'Spłaszczone cysterny z błony, pokryte rybosomami. W ich wnętrzu nowe białka zwijają się w kształt 3D.'
+  - id: pecherzyk-transportowy
+    name: Pęcherzyk transportowy
+    text: 'Odrywa się od błony RER i przenosi białka do strony *cis* aparatu Golgiego.'
+  - id: golgi
+    name: Aparat Golgiego
+    text: 'Stos spłaszczonych cystern. Strona *cis* odbiera pęcherzyki z RER, w cysternach białka są modyfikowane (m.in. dołączane są cukry), strona *trans* sortuje je i pakuje.'
+  - id: pecherzyk-wydzielniczy
+    name: Pęcherzyk wydzielniczy
+    text: 'Odrywa się od strony *trans* aparatu Golgiego i dowozi gotowe białko do błony komórkowej.'
+  - id: blona
+    name: Błona komórkowa
+    text: 'Z nią zlewa się pęcherzyk wydzielniczy. Zawartość pęcherzyka trafia na zewnątrz – to egzocytoza.'
+  - id: bialko
+    name: Białko wydzielnicze
+    text: 'Na przykład insulina albo enzym trawienny. Od powstania do wyjścia z komórki pozostaje wewnątrz błon.'
+```
+
 ```steps
 title: Podróż jednej cząsteczki insuliny – od genu do krwiobiegu
 steps:
@@ -130,6 +194,68 @@ Nie wszystkie struktury opisane na lekcji zobaczysz w zwykłym szkolnym mikrosko
 Jeśli umieścisz pod mikroskopem świetlnym pojedynczy, świeży listek **moczarki kanadyjskiej** (*Elodea canadensis*) w kropli lekko ciepłej wody i poświecisz na niego przez minutę lampką mikroskopu, zobaczysz jeden z najbardziej fascynujących obrazów w szkolnej biologii.
 
 Zielone chloroplasty nie stoją w miejscu! Zaczynają płynąć spokojnym, nieprzerwanym korowodem wzdłuż ścian każdej prostokątnej komórki – wszystkie w **jednym, spójnym kierunku** dookoła wielkiej centralnej wakuoli! To **ruch cytoplazmy** (ruch okrężny, czyli rotacyjny, zwany **cyklozą**; w komórkach poprzecinanych pasmami cytoplazmy obserwuje się też ruch wielokierunkowy, tzw. **cyrkulacyjny**).
+
+```scene
+model: biologia/cztery-komorki
+title: Ruch cytoplazmy w komórce roślinnej
+caption: 'Model 3D bez skali. Przełącznik „Ruch cytoplazmy” włącza i zatrzymuje krążenie chloroplastów – w żywej komórce decyduje o tym dopływ ATP.'
+height: 480
+start: steps
+controls:
+  - { id: ruch, label: Ruch cytoplazmy, type: toggle, value: true }
+  - { id: etykiety, label: Podpisy komórek, type: toggle, value: true }
+steps:
+  - title: Korowód chloroplastów
+    text: 'Zielone chloroplasty krążą wzdłuż ściany wokół centralnej wakuoli, wszystkie w tę samą stronę. Same się nie poruszają – niesie je płynący cytozol.'
+    focus: chloroplasty
+    camera: [2.15, 1.75, 4.4]
+    target: [1.75, 1.3, 0]
+    state: { ruch: true }
+  - title: Co napędza ten nurt?
+    text: 'Przy błonie biegną włókna aktyny, a po nich kroczą białka motoryczne – miozyny – ciągnąc pęcherzyki i fragmenty retikulum. Każdy krok miozyny zużywa jedną cząsteczkę ATP. Tych białek model nie pokazuje – są za małe.'
+    camera: [2.15, 1.75, 4.4]
+    target: [1.75, 1.3, 0]
+    state: { ruch: true }
+  - title: Bez ATP ruch staje
+    text: 'Wyłączony ruch to komórka schłodzona lodem, pozbawiona tlenu albo martwa: mitochondria nie dostarczają ATP, miozyny stają i chloroplasty zatrzymują się w miejscu.'
+    focus: mitochondria
+    camera: [2.15, 1.75, 4.4]
+    target: [1.75, 1.3, 0]
+    state: { ruch: false }
+  - title: Porównaj z innymi komórkami
+    text: 'Włącz ruch i obejrzyj wszystkie cztery komórki. Które z opisanych w tej lekcji struktur widzisz w komórce zwierzęcej, a których brakuje bakterii?'
+    camera: [0.55, 0.9, 8.7]
+    target: [0.15, -0.05, 0]
+    state: { ruch: true }
+parts:
+  - id: sciana
+    name: Ściana komórkowa
+    text: 'U **bakterii** z mureiny, u **roślin** z celulozy, u **grzybów** z chityną. Komórka zwierzęca jej nie ma.'
+  - id: jadro
+    name: Jądro komórkowe
+    text: 'Mają je komórki roślin, grzybów i zwierząt (eukariotyczne). Bakteria ma zamiast niego nukleoid.'
+  - id: nukleoid
+    name: Nukleoid i plazmidy
+    text: 'Kolisty chromosom bakterii leżący w cytoplazmie, bez otoczki. Plazmidy to małe, koliste cząsteczki DNA.'
+  - id: chloroplasty
+    name: Chloroplasty
+    text: 'Tylko w komórce roślinnej. Zielone, soczewkowate ziarna widoczne już w mikroskopie świetlnym.'
+  - id: wakuola
+    name: Wakuola
+    text: 'W komórce roślinnej jedna, duża, centralna. U grzybów jedna lub kilka mniejszych. W komórce zwierzęcej brak dużej wakuoli.'
+  - id: mitochondria
+    name: Mitochondria
+    text: 'W komórkach roślin, grzybów i zwierząt. Bakterie ich nie mają.'
+  - id: rybosomy
+    name: Rybosomy
+    text: 'We wszystkich czterech komórkach. U bakterii mniejsze (70S), w cytoplazmie eukariontów większe (80S).'
+  - id: blona
+    name: Błona komórkowa
+    text: 'Mają ją wszystkie komórki – oddziela wnętrze od otoczenia i kontroluje transport.'
+  - id: rzeska
+    name: Wić bakterii
+    text: 'Występuje u części bakterii; obraca się i napędza komórkę.' 
+```
 
 ```text
    +-------------------------------------------+
