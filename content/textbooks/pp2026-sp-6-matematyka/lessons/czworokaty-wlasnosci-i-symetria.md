@@ -180,9 +180,31 @@ text: |-
 ```
 
 Sprawdź, jak łatwo liczy się kąty na trzech przykładach – to te same trapezy, które widać na rysunku powyżej:
-- **Trapez ogólny:** Przy jednym ramieniu znamy kąt $68^\circ$, a przy drugim $115^\circ$. Brakujące kąty to $180^\circ - 68^\circ = \mathbf{112^\circ}$ oraz $180^\circ - 115^\circ = \mathbf{65^\circ}$. Sprawdzenie sumy: $68^\circ + 112^\circ + 115^\circ + 65^\circ = 360^\circ$.
-- **Trapez równoramienny:** Kąt ostry przy dolnej podstawie ma $54^\circ$. Drugi kąt przy dolnej podstawie ma też **$54^\circ$**, a oba kąty przy górnej podstawie mają po $180^\circ - 54^\circ = \mathbf{126^\circ}$.
-- **Trapez prostokątny:** Kąt ostry ma $38^\circ$. Pozostałe kąty to **$90^\circ$**, **$90^\circ$** oraz $180^\circ - 38^\circ = \mathbf{142^\circ}$.
+
+```derivation
+title: 'Przykłady – Obliczanie brakujących kątów w trzech trapezach'
+intro: 'Korzystamy z tego, że przy każdym ramieniu trapezu dwa kąty dają razem $180^\circ$.'
+steps:
+  - label: 'Przykład 1 – Trapez ogólny (znamy 68° i 115° przy różnych ramionach)'
+    text: 'Odejmujemy każdy ze znanych kątów od $180^\circ$:'
+    eq: '180^\circ - 68^\circ = 112^\circ, \qquad 180^\circ - 115^\circ = 65^\circ'
+    op: 'Sprawdzamy sumę wszystkich czterech kątów trapezu'
+    why: 'Suma kątów w każdym czworokącie musi wynosić dokładnie $360^\circ$.'
+  - label: 'Kontrola sumy dla trapezu ogólnego'
+    eq: '68^\circ + 112^\circ + 115^\circ + 65^\circ = 360^\circ'
+    op: 'Przechodzimy do trapezu równoramiennego z kątem ostrym $54^\circ$'
+    why: 'W trapezie równoramiennym kąty przy tej samej podstawie są równe, więc drugi kąt dolny też ma $54^\circ$.'
+  - label: 'Przykład 2 – Trapez równoramienny (kąt ostry 54°)'
+    text: 'Kąty przy górnej podstawie dopełniają $54^\circ$ do $180^\circ$:'
+    eq: '180^\circ - 54^\circ = 126^\circ'
+    note: 'Cztery kąty tego trapezu to $54^\circ,\ 54^\circ,\ 126^\circ,\ 126^\circ$.'
+    op: 'Przechodzimy do trapezu prostokątnego z kątem ostrym $38^\circ$'
+    why: 'Przy prostopadłym ramieniu mamy dwa kąty po $90^\circ$, a przy drugim ramieniu suma nadal wynosi $180^\circ$.'
+  - label: 'Przykład 3 – Trapez prostokątny (kąt ostry 38°)'
+    eq: '180^\circ - 38^\circ = 142^\circ'
+    note: 'Cztery kąty tego trapezu to $90^\circ,\ 90^\circ,\ 38^\circ,\ 142^\circ$.'
+result: 'Znajomość sumy **$180^\circ$ przy każdym ramieniu** pozwala błyskawicznie uzupełnić kąty każdego trapezu!'
+```
 
 ## Osie symetrii czworokątów – uwaga na dwie słynne pułapki!
 
@@ -295,11 +317,28 @@ pairs:
 title: 'Zadanie 1 – kąty w czterech różnych czworokątach'
 prompt: 'Oblicz wszystkie brakujące kąty: a) w dowolnym czworokącie trzy kąty mają miary $85^\circ$, $110^\circ$ i $72^\circ$; b) w równoległoboku jeden kąt ma $64^\circ$; c) w trapezie równoramiennym kąt rozwarty ma $123^\circ$; d) w trapezie prostokątnym kąt rozwarty ma $137^\circ$.'
 hint: 'W a odejmij sumę trzech kątów od $360^\circ$. W b, c i d wykorzystaj sumę $180^\circ$ przy jednym boku lub ramieniu!'
-answer: |-
-  - a) $85^\circ + 110^\circ + 72^\circ = 267^\circ$, więc czwarty kąt to $360^\circ - 267^\circ = \mathbf{93^\circ}$.
-  - b) Przeciwległy kąt ma **$64^\circ$**, a dwa pozostałe po $180^\circ - 64^\circ = \mathbf{116^\circ}$. (Razem: $64^\circ, 116^\circ, 64^\circ, 116^\circ$).
-  - c) Drugi kąt przy górnej podstawie też ma **$123^\circ$**, a oba kąty ostre przy dolnej podstawie po $180^\circ - 123^\circ = \mathbf{57^\circ}$.
-  - d) Dwa kąty mają po **$90^\circ$**, a brakujący kąt ostry ma $180^\circ - 137^\circ = \mathbf{43^\circ}$.
+steps:
+  - label: 'Krok 1 (a) – Suma trzech znanych kątów czworokąta'
+    eq: '85^\circ + 110^\circ + 72^\circ = 267^\circ'
+    op: 'Odejmujemy tę sumę od $360^\circ$'
+    why: 'Suma wszystkich czterech kątów w każdym czworokącie wypukłym wynosi dokładnie $360^\circ$.'
+  - eq: '360^\circ - 267^\circ = 93^\circ'
+    op: 'Przechodzimy do podpunktu b) – równoległobok z kątem $64^\circ$'
+    why: 'W równoległoboku kąt przeciwległy jest równy ($64^\circ$), a dwa sąsiednie dopełniają go do $180^\circ$.'
+  - label: 'Krok 2 (b) – Sąsiednie kąty równoległoboku'
+    eq: '180^\circ - 64^\circ = 116^\circ'
+    note: 'Wszystkie kąty równoległoboku to $64^\circ,\ 116^\circ,\ 64^\circ,\ 116^\circ$.'
+    op: 'Przechodzimy do podpunktu c) – trapez równoramienny z kątem $123^\circ$'
+    why: 'Drugi kąt przy górnej podstawie również ma $123^\circ$, a oba kąty przy dolnej podstawie dopełniają go do $180^\circ$.'
+  - label: 'Krok 3 (c) – Kąty ostre trapezu równoramiennego'
+    eq: '180^\circ - 123^\circ = 57^\circ'
+    note: 'Kąty trapezu to $123^\circ,\ 123^\circ,\ 57^\circ,\ 57^\circ$.'
+    op: 'Przechodzimy do podpunktu d) – trapez prostokątny z kątem $137^\circ$'
+    why: 'Przy prostopadłym ramieniu leżą dwa kąty po $90^\circ$, a brakujący kąt ostry dopełnia $137^\circ$ do $180^\circ$.'
+  - label: 'Krok 4 (d) – Kąt ostry trapezu prostokątnego'
+    eq: '180^\circ - 137^\circ = 43^\circ'
+    note: 'Kąty trapezu to $90^\circ,\ 90^\circ,\ 137^\circ,\ 43^\circ$.'
+result: 'Brakujące kąty: a) **$93^\circ$**; b) **$64^\circ,\ 116^\circ,\ 116^\circ$**; c) **$123^\circ,\ 57^\circ,\ 57^\circ$**; d) **$90^\circ,\ 90^\circ,\ 43^\circ$**.'
 ```
 
 ```reveal
@@ -316,17 +355,25 @@ answer: |-
 title: 'Zadanie 3 – równanie w trapezie równoramiennym'
 prompt: 'W trapezie równoramiennym kąt rozwarty jest o $50^\circ$ większy od kąta ostrego. Oblicz miary wszystkich czterech kątów tego trapezu.'
 hint: 'Kąt ostry i kąt rozwarty leżą przy tym samym ramieniu trapezu, więc ich suma to $180^\circ$. Zapisz równanie $x + (x + 50^\circ) = 180^\circ$.'
-answer: |-
-  Oznaczmy kąt ostry przez $x$, a kąt rozwarty przez $x + 50^\circ$. Ponieważ leżą przy jednym ramieniu trapezu:
-  $$x + (x + 50^\circ) = 180^\circ$$
-  $$2x + 50^\circ = 180^\circ \quad \mid -50^\circ$$
-  $$2x = 130^\circ \quad \mid :2$$
-  $$x = 65^\circ$$
-  Kąt rozwarty ma $65^\circ + 50^\circ = 115^\circ$.
-
-  **Sprawdzenie:** $65^\circ + 65^\circ + 115^\circ + 115^\circ = 360^\circ$ oraz $115^\circ - 65^\circ = 50^\circ$.
-
-  **Odpowiedź:** Kąty trapezu wynoszą **$65^\circ$, $65^\circ$, $115^\circ$ i $115^\circ$**.
+intro: 'Oznaczamy kąt ostry przez $x$, a kąt rozwarty przez $x + 50^\circ$. Ponieważ leżą przy jednym ramieniu trapezu, ich suma wynosi $180^\circ$.'
+steps:
+  - label: 'Krok 1 – Ułożenie równania'
+    eq: 'x + (x + 50^\circ) = 180^\circ'
+    op: 'Łączymy oba $x$ po lewej stronie'
+    why: 'Dodajemy wyrazy podobne ($x + x = 2x$), aby uprościć równanie.'
+  - eq: '2x + 50^\circ = 180^\circ'
+    op: 'Odejmujemy $50^\circ$ od obu stron równania'
+    why: 'Chcemy, żeby po lewej stronie zostało samo $2x$.'
+  - eq: '2x = 130^\circ'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Wyznaczamy miarę pojedynczego kąta ostrego $x$.'
+  - eq: 'x = 65^\circ'
+    op: 'Obliczamy kąt rozwarty (o $50^\circ$ większy od ostrego)'
+    why: 'Kąt rozwarty zapisaliśmy jako $x + 50^\circ$, więc do $65^\circ$ dodajemy $50^\circ$.'
+  - label: 'Krok 2 – Miara kąta rozwartego'
+    eq: '65^\circ + 50^\circ = 115^\circ'
+    note: 'Sprawdzenie: $65^\circ + 65^\circ + 115^\circ + 115^\circ = 360^\circ$ oraz $115^\circ - 65^\circ = 50^\circ$.'
+result: 'Kąty trapezu wynoszą **$65^\circ$, $65^\circ$, $115^\circ$ i $115^\circ$**.'
 ```
 
 ## Sprawdź się
@@ -355,7 +402,16 @@ questions:
         feedback: 'Kąty przy tym samym ramieniu nie są równe (chyba że oba mają po $90^\circ$) – ich suma to $180^\circ$!'
       - text: '$\alpha = 52^\circ,\ \beta = 106^\circ$'
         feedback: 'Pomylono kolejność: $\alpha$ leży przy tym samym ramieniu co $74^\circ$, więc $\alpha = 180^\circ - 74^\circ = 106^\circ$.'
-    explanation: 'Kąty przy każdym ramieniu trapezu sumują się do $180^\circ$: $\alpha = 180^\circ - 74^\circ = 106^\circ$, $\beta = 180^\circ - 128^\circ = 52^\circ$.'
+    explanation: |
+      Kąty przy każdym ramieniu trapezu sumują się do $180^\circ$:
+
+      $$
+      \alpha = 180^\circ - 74^\circ = 106^\circ
+      $$
+
+      $$
+      \beta = 180^\circ - 128^\circ = 52^\circ
+      $$
   - question: 'Ile osi symetrii ma prostokąt o bokach $10\ \text{cm}$ i $4\ \text{cm}$?'
     options:
       - text: '$2$'

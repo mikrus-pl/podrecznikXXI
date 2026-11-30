@@ -22,7 +22,7 @@ steps:
   - icon: 🍕
     text: '**Ułamki zwykłe**: część całości, iloraz ($3 : 4 = \frac{3}{4}$), oś liczbowa, liczby mieszane ($1\frac{3}{4} = \frac{7}{4}$), ułamki równe, porównywanie oraz dodawanie i odejmowanie przy tym samym mianowniku.'
   - icon: ⚖️
-    text: '**Długość, masa i skala**: $1\text{ km} = 1000\text{ m}$, $1\text{ m} = 100\text{ cm}$, $1\text{ kg} = 100\text{ dag} = 1000\text{ g}$, $1\text{ t} = 1000\text{ kg}$. Skala $1:100$ oznacza, że $1\text{ cm}$ na planie to $100\text{ cm} = 1\text{ m}$ w terenie.'
+    text: '**Długość, masa i skala**: $1\text{ km} = 1000\text{ m}$, $1\text{ m} = 100\text{ cm}$, $1\text{ kg} = 100\text{ dag}$, $1\text{ kg} = 1000\text{ g}$, $1\text{ t} = 1000\text{ kg}$. Skala $1:100$ oznacza, że $1\text{ cm}$ na planie to $100\text{ cm} = 1\text{ m}$ w terenie.'
   - icon: 🔢
     text: '**Ułamki dziesiętne**: zapis z przecinkiem ($0{,}3 = \frac{3}{10}$; $0{,}07 = \frac{7}{100}$), wyrażenia dwumianowane ($2\text{ m }5\text{ cm} = 2{,}05\text{ m}$), porównywanie oraz dodawanie i odejmowanie (przecinek pod przecinkiem!).'
   - icon: 🟩
@@ -159,21 +159,38 @@ questions:
       - text: 'kąt o mierze $125^\circ$'
         correct: true
       - text: 'kąt o mierze $85^\circ$'
-        feedback: Kąt mniejszy od $90^\circ$ to kąt ostry.
+        feedback: 'Kąt mniejszy od $90^\circ$ to kąt ostry.'
       - text: 'kąt o mierze $90^\circ$'
-        feedback: Kąt $90^\circ$ to dokładnie kąt prosty.
+        feedback: 'Kąt $90^\circ$ to dokładnie kąt prosty.'
       - text: 'kąt o mierze $180^\circ$'
-        feedback: Kąt $180^\circ$ nazywamy kątem półpełnym.
+        feedback: 'Kąt $180^\circ$ nazywamy kątem półpełnym.'
   - question: 'Oblicz sumę: $2\frac{5}{7} + 1\frac{4}{7}$.'
     options:
       - text: '$4\frac{2}{7}$'
         correct: true
       - text: '$3\frac{9}{14}$'
-        feedback: Podczas dodawania ułamków mianownik zostaje bez zmian – nie dodajemy $7 + 7$!
+        feedback: 'Podczas dodawania ułamków mianownik zostaje bez zmian – nie dodajemy $7 + 7$!'
       - text: '$3\frac{2}{7}$'
         feedback: 'Z ułamka niewłaściwego $\frac{9}{7}$ wyciągamy jeszcze jedną całość: $3 + 1\frac{2}{7} = 4\frac{2}{7}$.'
       - text: '$4\frac{1}{7}$'
-    explanation: 'Dodajemy całości i liczniki: $3\frac{9}{7}$. Ponieważ $\frac{9}{7} = 1\frac{2}{7}$, razem otrzymujemy $4\frac{2}{7}$.'
+    explanation: |
+      Dodajemy osobno całości i osobno liczniki (mianownik zostaje bez zmian):
+
+      $$
+      2\frac{5}{7} + 1\frac{4}{7} = 3\frac{9}{7}
+      $$
+
+      Wyłączamy całość z ułamka niewłaściwego $\frac{9}{7}$:
+
+      $$
+      \frac{9}{7} = 1\frac{2}{7}
+      $$
+
+      Dodajemy tę całość do wcześniejszych $3$ całości:
+
+      $$
+      3 + 1\frac{2}{7} = 4\frac{2}{7}
+      $$
   - question: 'Która z liczb dziesiętnych jest największa?'
     options:
       - text: '$3{,}4$'
@@ -191,7 +208,18 @@ questions:
         feedback: 'Zapisz z dopisanym zerem: $5{,}20 - 1{,}45$. Musisz rozmienić dziesiąte i jedności!'
       - text: '$3{,}85$'
       - text: '$4{,}75$'
-    explanation: '$5{,}20 - 1{,}45 = 3{,}75$ (sprawdzenie: $3{,}75 + 1{,}45 = 5{,}20$).'
+    explanation: |
+      Dopisujemy zero na końcu pierwszej liczby i odejmujemy:
+
+      $$
+      5{,}20 - 1{,}45 = 3{,}75
+      $$
+
+      Sprawdzamy wynik dodawaniem:
+
+      $$
+      3{,}75 + 1{,}45 = 5{,}20
+      $$
   - question: 'Na planie w skali $1:200$ prostokątny ogród ma wymiary $4\text{ cm}$ na $3\text{ cm}$. Jakie wymiary ma ten ogród w rzeczywistości?'
     options:
       - text: '$8\text{ m}$ na $6\text{ m}$'
@@ -200,7 +228,22 @@ questions:
         feedback: 'W skali $1:200$ każdy $1\text{ cm}$ na planie to $200\text{ cm} = 2\text{ m}$ w terenie!'
       - text: '$2\text{ m}$ na $1{,}5\text{ m}$'
       - text: '$800\text{ m}$ na $600\text{ m}$'
-    explanation: '$4 \cdot 200\text{ cm} = 800\text{ cm} = 8\text{ m}$ oraz $3 \cdot 200\text{ cm} = 600\text{ cm} = 6\text{ m}$.'
+    explanation: |
+      Mnożymy oba wymiary z planu przez $200$:
+
+      $$
+      4\text{ cm} \cdot 200 = 800\text{ cm}
+      $$
+
+      $$
+      3\text{ cm} \cdot 200 = 600\text{ cm}
+      $$
+
+      Zamieniamy centymetry na metry ($100\text{ cm} = 1\text{ m}$):
+
+      $$
+      800\text{ cm} = 8\text{ m} \quad \text{oraz} \quad 600\text{ cm} = 6\text{ m}
+      $$
   - question: 'Worek mąki waży $2\text{ kg}$, a do ciasta zużyto $65\text{ dag}$. Ile mąki zostało w worku?'
     options:
       - text: '$1\text{ kg }35\text{ dag}$'
@@ -210,13 +253,30 @@ questions:
       - text: '$135\text{ g}$'
         feedback: '$1\text{ kg }35\text{ dag}$ to $1350\text{ g}$, a nie $135\text{ g}$.'
       - text: '$1\text{ kg }65\text{ dag}$'
-    explanation: '$2\text{ kg} = 200\text{ dag}$. Odejmujemy: $200 - 65 = 135\text{ dag} = 1\text{ kg }35\text{ dag}$.'
+    explanation: |
+      Zamieniamy kilogramy na dekagramy ($1\text{ kg} = 100\text{ dag}$):
+
+      $$
+      2\text{ kg} = 200\text{ dag}
+      $$
+
+      Odejmujemy zużytą mąkę:
+
+      $$
+      200\text{ dag} - 65\text{ dag} = 135\text{ dag}
+      $$
+
+      Zamieniamy wynik z powrotem na kilogramy i dekagramy:
+
+      $$
+      135\text{ dag} = 1\text{ kg }35\text{ dag}
+      $$
   - question: 'Ile wynosi suma długości wszystkich krawędzi sześcianu o krawędzi $5\text{ cm}$?'
     options:
       - text: '$60\text{ cm}$'
         correct: true
       - text: '$30\text{ cm}$'
-        feedback: Sześcian ma $6$ ścian, ale aż $12$ krawędzi!
+        feedback: 'Sześcian ma $6$ ścian, ale aż $12$ krawędzi!'
       - text: '$40\text{ cm}$'
         feedback: '$8$ to liczba wierzchołków, a krawędzi jest $12$.'
       - text: '$25\text{ cm}$'
@@ -239,30 +299,63 @@ questions:
 ```reveal
 title: Wyzwanie 1 – plan pokoju w skali i panele
 prompt: |
-  Na planie narysowanym w skali 1 : 100 prostokątny pokój Wiktorii ma wymiary 5 cm na 4 cm.  
+  Na planie narysowanym w skali $1 : 100$ prostokątny pokój Wiktorii ma wymiary $5\text{ cm}$ na $4\text{ cm}$.  
   a) Jakie są rzeczywiste wymiary pokoju w metrach?  
   b) Ile metrów kwadratowych paneli potrzeba na całą podłogę?  
   c) Ile metrów listwy przypodłogowej potrzeba dookoła pokoju (pomiń szerokość drzwi)?
-hint: W skali $1:100$ jeden centymetr na planie odpowiada $100\text{ cm}$, czyli dokładnie $1\text{ m}$ w rzeczywistości!
-answer: |
-  a) $5 \cdot 100\text{ cm} = 500\text{ cm} = \mathbf{5\text{ m}}$ oraz $4 \cdot 100\text{ cm} = 400\text{ cm} = \mathbf{4\text{ m}}$.  
-  b) Pole podłogi: $5\text{ m} \cdot 4\text{ m} = \mathbf{20\text{ m}^2}$.  
-  c) Obwód pokoju: $2 \cdot 5\text{ m} + 2 \cdot 4\text{ m} = 10 + 8 = \mathbf{18\text{ m}}$.
+hint: 'W skali $1:100$ jeden centymetr na planie odpowiada $100\text{ cm}$, czyli dokładnie $1\text{ m}$ w rzeczywistości!'
+steps:
+  - label: 'Krok 1 – Przeliczenie wymiarów na rzeczywistość (punkt a)'
+    text: 'Mnożymy długości boków z planu przez $100$, aby otrzymać rzeczywiste długości w centymetrach.'
+    eq: '5\text{ cm} \cdot 100 = 500\text{ cm} \quad \text{oraz} \quad 4\text{ cm} \cdot 100 = 400\text{ cm}'
+    op: 'Zamieniamy centymetry na metry (dzielimy przez $100$)'
+    why: 'Pytanie prosi o wymiary w metrach, a pole paneli i długość listwy też będziemy liczyć w metrach.'
+  - label: 'Krok 2 – Rzeczywiste wymiary w metrach'
+    eq: '500\text{ cm} = 5\text{ m} \quad \text{oraz} \quad 400\text{ cm} = 4\text{ m}'
+    op: 'Mnożymy rzeczywistą długość przez szerokość, aby wyznaczyć pole podłogi'
+    why: 'Panele przykrywają całą powierzchnię podłogi, więc liczymy pole prostokąta ze wzoru $P = a \cdot b$.'
+  - label: 'Krok 3 – Pole podłogi pod panele (punkt b)'
+    eq: 'P = 5\text{ m} \cdot 4\text{ m} = 20\text{ m}^2'
+    op: 'Zapisujemy obwód pokoju jako sumę czterech ścian'
+    why: 'Listwa przypodłogowa biegnie wzdłuż brzegu pokoju, więc jej długość to obwód prostokąta.'
+  - label: 'Krok 4 – Obwód pokoju pod listwy (punkt c)'
+    eq: 'O = 2 \cdot 5\text{ m} + 2 \cdot 4\text{ m}'
+    op: 'Najpierw wykonujemy oba mnożenia, potem dodajemy'
+    why: 'Dwie przeciwległe ściany mają razem $10\text{ m}$, a dwie pozostałe $8\text{ m}$.'
+  - eq: 'O = 10\text{ m} + 8\text{ m} = 18\text{ m}'
+result: 'a) Pokój ma wymiary **$5\text{ m}$ na $4\text{ m}$**. b) Na podłogę potrzeba **$20\text{ m}^2$** paneli. c) Dookoła pokoju potrzeba **$18\text{ m}$** listwy przypodłogowej.'
 ```
 
 ```reveal
 title: Wyzwanie 2 – piknik z ułamkami i wagą
-prompt: 'Na klasowy piknik kupiono 2,4 kg jabłek i 1,85 kg gruszek. Z wszystkich jabłek zjedzono dokładnie $\frac{3}{4}$ (trzy czwarte). Ile kilogramów owoców razem zostało na koniec pikniku?'
-hint: Zamień $2{,}4\text{ kg}$ jabłek na dekagramy lub gramy, aby łatwo policzyć ćwiartkę (czyli $\frac{1}{4}$, która została z jabłek!), a potem dodaj masę niezjedzonych gruszek.
-answer: |
-  Z jabłek zjedzono $\frac{3}{4}$, więc została dokładnie $\frac{1}{4}$ jabłek.  
-  Zamieniamy $2{,}4\text{ kg} = 2400\text{ g}$. Jedna czwarta z $2400\text{ g}$ to $2400 : 4 = 600\text{ g} = 0{,}6\text{ kg}$.  
-  Dodajemy gruszki (które zostały w całości): $0{,}6\text{ kg} + 1{,}85\text{ kg} = \mathbf{2{,}45\text{ kg}}$ owoców.
+prompt: 'Na klasowy piknik kupiono $2{,}4\text{ kg}$ jabłek i $1{,}85\text{ kg}$ gruszek. Z wszystkich jabłek zjedzono dokładnie $\frac{3}{4}$ (trzy czwarte). Ile kilogramów owoców razem zostało na koniec pikniku?'
+hint: 'Zamień $2{,}4\text{ kg}$ jabłek na dekagramy lub gramy, aby łatwo policzyć ćwiartkę (czyli $\frac{1}{4}$, która została z jabłek!), a potem dodaj masę niezjedzonych gruszek.'
+steps:
+  - label: 'Krok 1 – Jaka część jabłek została?'
+    text: 'Od całej porcji jabłek ($1 = \frac{4}{4}$) odejmujemy zjedzoną część.'
+    eq: '1 - \frac{3}{4} = \frac{1}{4}'
+    op: 'Zamieniamy masę jabłek ($2{,}4\text{ kg}$) na gramy'
+    why: 'Na pełnych gramach łatwiej podzielić liczbę przez $4$ bez przecinka.'
+  - label: 'Krok 2 – Masa jabłek w gramach'
+    eq: '2{,}4\text{ kg} = 2400\text{ g}'
+    op: 'Dzielimy przez $4$, aby obliczyć $\frac{1}{4}$ masy jabłek'
+    why: 'Jedna czwarta całości to dokładnie wynik dzielenia tej całości na $4$ równe części.'
+  - label: 'Krok 3 – Masa pozostałych jabłek'
+    eq: '2400\text{ g} : 4 = 600\text{ g}'
+    op: 'Zamieniamy gramy z powrotem na kilogramy'
+    why: 'Masę gruszek mamy podaną w kilogramach, a przed dodawaniem obie wielkości muszą mieć tę samą jednostkę.'
+  - label: 'Krok 4 – Pozostałe jabłka w kilogramach'
+    eq: '600\text{ g} = 0{,}6\text{ kg}'
+    op: 'Dodajemy masę gruszek ($1{,}85\text{ kg}$), dopisując zero dla wygody ($0{,}60\text{ kg}$)'
+    why: 'Gruszki zostały w całości, więc sumujemy je z pozostałymi jabłkami, pilnując przecinka pod przecinkiem.'
+  - label: 'Krok 5 – Łączna masa owoców na koniec pikniku'
+    eq: '0{,}60\text{ kg} + 1{,}85\text{ kg} = 2{,}45\text{ kg}'
+result: 'Na koniec pikniku zostało razem **$2{,}45\text{ kg}$** owoców.'
 ```
 
 ## Podsumowanie
 
 - Ułamki zwykłe i dziesiętne to **dwa języki do opisywania tych samych liczb** – np. $\frac{1}{2} = 0{,}5$, $\frac{1}{4} = 0{,}25$, $\frac{3}{4} = 0{,}75$.
-- Przy dodawaniu i odejmowaniu ułamków dziesiętnych zawsze ustawiaj **przecinek pod przecinkiem**, a przy porównywaniu pamiętaj, że $3{,}4 = 3{,}40 > 3{,}39$.
+- Przy dodawaniu i odejmowaniu ułamków dziesiętnych zawsze ustawiaj **przecinek pod przecinkiem**, a przy porównywaniu pamiętaj, że $3{,}4$ to $3{,}40$, więc $3{,}40 > 3{,}39$.
 - Skala $1:100$ oznacza $100$ razy większe długości w terenie – najpierw przelicz boki na rzeczywistość, a dopiero potem obliczaj pole!
 - Prostopadłościan i sześcian mają zawsze **$6$ ścian, $12$ krawędzi i $8$ wierzchołków**, a każdą siatkę można sprawdzić w wyobraźni, składając ściany do pudełka.

@@ -109,12 +109,31 @@ Odpowiedź: dokładnie na **$2$ sposoby**.
 
 Gdy nie od razu widzisz równanie, nie stój w miejscu! Zrób jedną rozsądną **próbę**, sprawdź, w którą stronę i o ile wynik „przestrzelił”, i wykonaj **świadomą poprawkę**.
 
-**Przykład 3 – zagadkowy parking:**
-*Na placu stoi $10$ pojazdów – dwukołowe rowery i trójkołowe hulajnogi – które mają łącznie $24$ koła. Ile jest rowerów, a ile hulajnóg?*
-
-- **Próba 1 (po połowie):** $5$ rowerów i $5$ hulajnóg $\longrightarrow$ $5 \cdot 2 + 5 \cdot 3 = 10 + 15 = 25$ kół. O **$1$ koło za dużo**!
-- **Myśl korygująca:** jeśli zamienię jedną hulajnogę ($3$ koła) na jeden rower ($2$ koła), liczba pojazdów nadal wyniesie $10$, ale liczba kół spadnie dokładnie o $1$!
-- **Próba 2 (poprawiona):** $6$ rowerów i $4$ hulajnogi $\longrightarrow$ $6 \cdot 2 + 4 \cdot 3 = 12 + 12 = 24$ koła! **Trafione za drugim razem!**
+```derivation
+title: 'Przykład 3 – Zagadkowy parking (próby i poprawki)'
+intro: 'Na placu stoi $10$ pojazdów – dwukołowe rowery i trójkołowe hulajnogi – które mają łącznie $24$ koła. Ile jest rowerów, a ile hulajnóg?'
+steps:
+  - label: 'Próba 1 – Po połowie ($5$ rowerów i $5$ hulajnóg)'
+    eq: '5 \cdot 2 + 5 \cdot 3'
+    op: 'Obliczamy oba iloczyny'
+    why: 'Każdy rower ma $2$ koła, a każda hulajnoga $3$ koła.'
+  - eq: '10 + 15'
+    op: 'Dodajemy liczbę kół'
+    why: 'Sprawdzamy, ile kół daje nasz pierwszy strzał.'
+  - eq: '25'
+    note: 'Wyszło o **$1$ koło za dużo** ($25$ zamiast $24$).'
+    op: 'Zamieniamy jedną hulajnogę na jeden rower'
+    why: 'Liczba pojazdów nadal wynosi $10$, ale zamiana $3$ kół na $2$ koła zmniejsza łączną liczbę kół dokładnie o $1$!'
+  - label: 'Próba 2 – Poprawiona ($6$ rowerów i $4$ hulajnogi)'
+    eq: '6 \cdot 2 + 4 \cdot 3'
+    op: 'Obliczamy oba iloczyny'
+    why: 'Sprawdzamy nowy podział pojazdów.'
+  - eq: '12 + 12'
+    op: 'Dodajemy liczbę kół'
+    why: 'Kontrolujemy, czy zgadza się z treścią zadania.'
+  - eq: '24'
+result: 'Trafione za drugim razem: na placu stoi **$6$ rowerów** i **$4$ hulajnogi**.'
+```
 
 ## Strategia 4: Rozumowanie proporcjonalne – skróty w rachunkach i zakupach
 
@@ -165,12 +184,67 @@ parts:
 ```
 
 - **W zakupach i przepisach:** jeśli $3$ zeszyty kosztują $14\ \text{zł}$, ile kosztuje $12$ takich zeszytów? Nie musisz wyliczać ułamkowej ceny jednego zeszytu ($14 : 3 = 4{,}666\dots$)! Zauważ, że $12$ zeszytów to dokładnie **$4$ razy więcej** niż $3$ zeszyty, więc zapłacisz **$4 \cdot 14 = 56\ \text{zł}$**!
-- **Sprytne mnożenie (jedną liczbę mnóż, drugą dziel przez tyle samo):**
-  $$35 \cdot 16 = (35 \cdot 2) \cdot (16 : 2) = 70 \cdot 8 = 560$$
-  $$25 \cdot 24 = (25 \cdot 4) \cdot (24 : 4) = 100 \cdot 6 = 600$$
-- **Sprytne dzielenie (obie liczby pomnóż lub podziel przez tę samą liczbę):**
-  $$180 : 15 = (180 \cdot 2) : (15 \cdot 2) = 360 : 30 = 36 : 3 = 12$$
-  $$450 : 25 = (450 \cdot 4) : (25 \cdot 4) = 1800 : 100 = 18$$
+
+```derivation
+title: 'Sprytne mnożenie (jedną liczbę mnóż, drugą dziel przez tyle samo)'
+intro: 'Gdy jedna z liczb kończy się na $5$, warto ją pomnożyć przez $2$ lub $4$, a drugą podzielić przez tyle samo – iloczyn pozostaje bez zmian!'
+steps:
+  - label: 'Przykład a) – Obliczamy $35 \cdot 16$'
+    eq: '35 \cdot 16'
+    op: 'Pierwszą liczbę mnożymy przez $2$, a drugą dzielimy przez $2$'
+    why: 'Z liczby $35$ dostaniemy okrągłą dziesiątkę ($70$), a $16$ dzieli się przez $2$ bez reszty.'
+  - eq: '(35 \cdot 2) \cdot (16 : 2)'
+    op: 'Obliczamy oba nawiasy'
+    why: 'Zamieniamy trudny rachunek na prostą tabliczkę mnożenia.'
+  - eq: '70 \cdot 8'
+    op: 'Mnożymy w pamięci'
+    why: 'Skoro $7 \cdot 8 = 56$, to $70 \cdot 8 = 560$.'
+  - eq: '560'
+  - label: 'Przykład b) – Obliczamy $25 \cdot 24$'
+    eq: '25 \cdot 24'
+    op: 'Pierwszą liczbę mnożymy przez $4$, a drugą dzielimy przez $4$'
+    why: 'Liczba $25 \cdot 4$ daje okrągłe $100$, a $24$ dzieli się dokładnie przez $4$.'
+  - eq: '(25 \cdot 4) \cdot (24 : 4)'
+    op: 'Obliczamy oba nawiasy'
+    why: 'Dostajemy mnożenie przez $100$.'
+  - eq: '100 \cdot 6'
+    op: 'Dopisujemy dwa zera'
+    why: 'Mnożenie przez $100$ wykonujemy natychmiast w pamięci.'
+  - eq: '600'
+result: 'Trik działa dla każdego iloczynu: $35 \cdot 16 = 560$ oraz $25 \cdot 24 = 600$.'
+```
+
+```derivation
+title: 'Sprytne dzielenie (obie liczby pomnóż lub podziel przez tę samą liczbę)'
+intro: 'W dzieleniu obie liczby zmieniamy w **tę samą stronę** – obie mnożymy albo obie dzielimy przez tę samą niezerową liczbę.'
+steps:
+  - label: 'Przykład a) – Obliczamy $180 : 15$'
+    eq: '180 : 15'
+    op: 'Obie liczby mnożymy przez $2$'
+    why: 'Z dzielnika $15$ powstaje okrągła liczba $30$, przez którą łatwiej dzielić.'
+  - eq: '(180 \cdot 2) : (15 \cdot 2)'
+    op: 'Obliczamy oba nawiasy'
+    why: 'Otrzymujemy równoważne dzielenie z okrągłymi liczbami.'
+  - eq: '360 : 30'
+    op: 'Dzielimy obie liczby przez $10$ (skreślamy po jednym zerze)'
+    why: 'Dzielenie obu liczb przez $10$ nie zmienia ilorazu.'
+  - eq: '36 : 3'
+    op: 'Wykonujemy dzielenie'
+    why: 'W pamięci: $36 : 3 = 12$.'
+  - eq: '12'
+  - label: 'Przykład b) – Obliczamy $450 : 25$'
+    eq: '450 : 25'
+    op: 'Obie liczby mnożymy przez $4$'
+    why: 'Dzielnik $25$ zamienia się wtedy w wygodne $100$.'
+  - eq: '(450 \cdot 4) : (25 \cdot 4)'
+    op: 'Obliczamy oba nawiasy'
+    why: 'Liczba $450 \cdot 4$ to $2 \cdot 900 = 1800$, a $25 \cdot 4 = 100$.'
+  - eq: '1800 : 100'
+    op: 'Dzielimy przez $100$ (skreślamy dwa zera)'
+    why: 'Dzielenie przez $100$ wykonujemy bez żadnego pisemnego rachunku.'
+  - eq: '18'
+result: 'Dzięki proporcjonalnemu skalowaniu obu liczb natychmiast dostajemy: $180 : 15 = 12$ oraz $450 : 25 = 18$.'
+```
 
 ```steps
 title: Zestaw narzędzi każdego matematyka – od czego zacząć trudne zadanie?
@@ -231,10 +305,36 @@ answer: |-
 title: Zadanie 3 – rozumowanie proporcjonalne w pamięci
 prompt: 'Oblicz w głowie (bez rachunku pisemnego), korzystając z proporcjonalności: a) $45 \cdot 18$, b) $350 : 25$, c) koszt $15$ bułek, jeśli $5$ bułek kosztuje $6{,}50\ \text{zł}$.'
 hint: 'W (a) pomnóż $45$ przez $2$ i podziel $18$ przez $2$. W (b) pomnóż obie liczby przez $4$. W (c) porównaj $15$ bułek z $5$ bułkami!'
-answer: |-
-  - a) $45 \cdot 18 = (45 \cdot 2) \cdot (18 : 2) = 90 \cdot 9 = 810$.
-  - b) $350 : 25 = (350 \cdot 4) : (25 \cdot 4) = 1400 : 100 = 14$.
-  - c) $15$ bułek to dokładnie **$3$ razy więcej** niż $5$ bułek, więc koszt wynosi $3 \cdot 6{,}50\ \text{zł} = 19{,}50\ \text{zł}$.
+steps:
+  - label: 'Podpunkt (a) – Sprytne mnożenie'
+    eq: '45 \cdot 18'
+    op: 'Pierwszą liczbę mnożymy przez $2$, a drugą dzielimy przez $2$'
+    why: 'Liczba $45 \cdot 2$ daje okrągłe $90$, a $18 : 2$ daje prostą jednocyfrową $9$.'
+  - eq: '(45 \cdot 2) \cdot (18 : 2)'
+    op: 'Obliczamy oba nawiasy'
+    why: 'Zamiast dwóch liczb dwucyfrowych mnożymy już tylko $90$ przez $9$.'
+  - eq: '90 \cdot 9'
+    op: 'Mnożymy w pamięci'
+    why: 'Skoro $9 \cdot 9 = 81$, to $90 \cdot 9 = 810$.'
+  - eq: '810'
+  - label: 'Podpunkt (b) – Sprytne dzielenie'
+    eq: '350 : 25'
+    op: 'Obie liczby mnożymy przez $4$'
+    why: 'Pomnożenie dzielnej i dzielnika przez $4$ nie zmienia wyniku, a z dzielnika $25$ powstaje $100$.'
+  - eq: '(350 \cdot 4) : (25 \cdot 4)'
+    op: 'Obliczamy oba nawiasy'
+    why: 'Dwukrotność $350$ to $700$, więc czterokrotność to $1400$.'
+  - eq: '1400 : 100'
+    op: 'Dzielimy przez $100$'
+    why: 'Skreślamy po dwa zera w obu liczbach.'
+  - eq: '14'
+  - label: 'Podpunkt (c) – Proporcja przy zakupach'
+    text: '$15$ bułek to dokładnie **$3$ razy więcej** niż $5$ bułek, więc cena będzie $3$ razy większa.'
+    eq: '3 \cdot 6{,}50\text{ zł}'
+    op: 'Rozbijamy mnożenie ($3 \cdot 6 + 3 \cdot 0{,}50$)'
+    why: 'Dostajemy $18\text{ zł} + 1{,}50\text{ zł} = 19{,}50\text{ zł}$.'
+  - eq: '19{,}50\text{ zł}'
+result: 'a) **$810$**, b) **$14$**, c) **$19{,}50\text{ zł}$**.'
 ```
 
 ## Sprawdź się
@@ -281,17 +381,43 @@ questions:
         feedback: 'Dodanie tej samej liczby do dzielnej i dzielnika zmienia wynik dzielenia!'
       - text: 'Pomnożenie obu liczb przez $2$, czyli $550 : 25 = 22$'
         feedback: 'Jeśli mnożysz przez $2$, pomnóż **obie** liczby: $550 : 50 = 11$.'
-    explanation: 'Pomnożenie dzielnej i dzielnika przez $4$ nie zmienia ilorazu: $275 : 25 = 1100 : 100 = 11$.'
+    explanation: |
+      Pomnożenie dzielnej i dzielnika przez $4$ nie zmienia ilorazu:
+
+      $$
+      275 : 25 = 1100 : 100
+      $$
+
+      Dzielimy przez $100$:
+
+      $$
+      1100 : 100 = 11
+      $$
   - question: 'W kasetce było $8$ banknotów – wyłącznie $10$-złotowe i $20$-złotowe – o łącznej wartości $130\ \text{zł}$. Ile było banknotów $20$-złotowych?'
     options:
       - text: '$5$'
         correct: true
       - text: '$4$'
-        feedback: 'Sprawdź próbę: $4 \cdot 20 + 4 \cdot 10 = 80 + 40 = 120\ \text{zł}$ – o $10\ \text{zł}$ za mało! Zamień jedną dziesiątkę na dwudziestkę.'
+        feedback: 'Sprawdź próbę: $4$ dwudziestki to $80\ \text{zł}$, a $4$ dziesiątki to $40\ \text{zł}$ – razem $120\ \text{zł}$, o $10\ \text{zł}$ za mało! Zamień jedną dziesiątkę na dwudziestkę.'
       - text: '$6$'
-        feedback: 'Sprawdź próbę: $6 \cdot 20 + 2 \cdot 10 = 120 + 20 = 140\ \text{zł}$ – o $10\ \text{zł}$ za dużo!'
+        feedback: 'Sprawdź próbę: $6$ dwudziestek to $120\ \text{zł}$, a $2$ dziesiątki to $20\ \text{zł}$ – razem $140\ \text{zł}$, o $10\ \text{zł}$ za dużo!'
       - text: '$3$'
-    explanation: 'Przy $5$ banknotach po $20\ \text{zł}$ ($100\ \text{zł}$) i $3$ banknotach po $10\ \text{zł}$ ($30\ \text{zł}$) mamy dokładnie $8$ banknotów i $130\ \text{zł}$.'
+    explanation: |
+      Sprawdzamy $5$ banknotów po $20\text{ zł}$ oraz $3$ banknoty po $10\text{ zł}$ (razem $8$ banknotów):
+
+      $$
+      5 \cdot 20\text{ zł} = 100\text{ zł}
+      $$
+
+      $$
+      3 \cdot 10\text{ zł} = 30\text{ zł}
+      $$
+
+      Dodajemy obie kwoty:
+
+      $$
+      100\text{ zł} + 30\text{ zł} = 130\text{ zł}
+      $$
 ```
 
 ## Podsumowanie

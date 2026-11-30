@@ -46,10 +46,10 @@ steps:
     text: 'Na kwadrat kładziemy jeszcze dwie takie warstwy. Są **3 warstwy po 9** kostek – jak kostka Rubika: $3 \cdot 3 \cdot 3 = 27$, krótko $3^3$, czyli „trzy do sześcianu”.'
     state: { n: 3, etap: szescian }
   - title: Inny bok
-    text: 'Kwadrat o boku 4 płytek: 4 rzędy po 4, czyli $4^2 = 4 \cdot 4 = 16$ płytek.'
+    text: 'Kwadrat o boku 4 płytek: 4 rzędy po 4, czyli $4 \cdot 4 = 16$ płytek (krótko $4^2 = 16$).'
     state: { n: 4, etap: kwadrat }
   - title: Mały sześcian
-    text: 'Sześcian z kostek $2 \times 2 \times 2$ to dwie warstwy po 4 kostki: $2^3 = 2 \cdot 2 \cdot 2 = 8$.'
+    text: 'Sześcian z kostek $2 \times 2 \times 2$ to dwie warstwy po 4 kostki: $2 \cdot 2 \cdot 2 = 8$, czyli $2^3 = 8$.'
     state: { n: 2, etap: szescian }
   - title: Wielki sześcian
     text: 'Krawędź ma 5 kostek. Dolna warstwa to $5^2 = 25$ kostek, a cały sześcian – 5 takich warstw, czyli $5^3 = 125$. Suwakiem sprawdź inne boki!'
@@ -73,7 +73,7 @@ steps:
     text: 'Gdy układasz płytki **3 na 3**, powstaje dokładnie **kwadrat**. Liczba płytek to $3 \cdot 3 = 9$, co zapisujemy krótko jako $3^2$ i czytamy **„trzy do kwadratu”** (albo „trzy do potęgi drugiej”).'
   - icon: 🎲
     text: 'Gdy ustawiasz **3 takie kwadratowe warstwy** jedną na drugiej, powstaje bryła – **sześcian** o wymiarach $3 \times 3 \times 3$. Liczba kosteczek to $3 \cdot 3 \cdot 3 = 27$, co zapisujemy jako $3^3$ i czytamy **„trzy do sześcianu”** (albo „trzy do potęgi trzeciej”).'
-  - text: 'To działa dla każdej liczby! Kwadrat o boku 4 płytek ma $4^2 = 4 \cdot 4 = 16$ płytek. Sześcian z kostek $2 \times 2 \times 2$ ma $2^3 = 2 \cdot 2 \cdot 2 = 8$ kostek.'
+  - text: 'To działa dla każdej liczby! Kwadrat o boku 4 płytek ma $4^2$ (czyli $4 \cdot 4 = 16$) płytek. Sześcian z kostek $2 \times 2 \times 2$ ma $2^3$ (czyli $2 \cdot 2 \cdot 2 = 8$) kostek.'
   - title: Wniosek
     text: 'Zapis $a^2$ oznacza **kwadrat liczby** ($a \cdot a$), a zapis $a^3$ oznacza **sześcian liczby** ($a \cdot a \cdot a$). Nazwy pochodzą wprost od figur geometrycznych!'
 done: Teraz wszystko się układa!
@@ -81,11 +81,24 @@ done: Teraz wszystko się układa!
 
 ## Podstawa i wykładnik – budowa potęgi
 
-Możemy mnożyć tę samą liczbę także 4, 5 albo więcej razy. Na przykład:
+Możemy mnożyć tę samą liczbę także 4, 5 albo więcej razy. Zobacz przykład dla czterech dwójek:
 
-$$
-2 \cdot 2 \cdot 2 \cdot 2 = 2^4 = 16
-$$
+```derivation
+title: 'Przykład – Czwarta potęga dwójki'
+intro: 'Rozpiszmy potęgę $2^4$ na iloczyn i obliczmy jej wartość.'
+steps:
+  - eq: '2^4'
+    op: 'Rozpisujemy potęgę jako iloczyn czterech dwójek'
+    why: 'Wykładnik $4$ mówi, ile razy podstawa $2$ występuje w mnożeniu.'
+  - eq: '2 \cdot 2 \cdot 2 \cdot 2'
+    op: 'Łączymy w dwie pary po $2 \cdot 2$'
+    why: 'Każda para daje $4$, więc łatwiej policzyć wynik bez pomyłki.'
+  - eq: '4 \cdot 4'
+    op: 'Obliczamy końcowy iloczyn'
+    why: 'Cztery razy cztery to $16$.'
+  - eq: '16'
+result: 'Czwarta potęga liczby $2$ wynosi $16$ (czyli $2^4 = 16$).'
+```
 
 W zapisie $2^4$:
 - duża liczba na dole (**2**) to **podstawa potęgi** – mówi, **jaką liczbę** mnożymy,
@@ -101,26 +114,26 @@ text: 'Potęga $a^n$ (dla $n \ge 2$) to skrócony zapis iloczynu $n$ jednakowych
 
 Uważaj! Mała cyferka u góry **nie oznacza**, że mnożymy podstawę przez wykładnik! Porównaj uważnie:
 
-- $3^2 = 3 \cdot 3 = 9$ (a NIE $3 \cdot 2 = 6$),
-- $5^2 = 5 \cdot 5 = 25$ (a NIE $5 \cdot 2 = 10$),
-- $2^3 = 2 \cdot 2 \cdot 2 = 8$ (a NIE $2 \cdot 3 = 6$).
+- $3^2$ oznacza $3 \cdot 3$, czyli **$9$** (a NIE $3 \cdot 2 = 6$),
+- $5^2$ oznacza $5 \cdot 5$, czyli **$25$** (a NIE $5 \cdot 2 = 10$),
+- $2^3$ oznacza $2 \cdot 2 \cdot 2$, czyli **$8$** (a NIE $2 \cdot 3 = 6$).
 
 ```callout
 kind: uwaga
 title: Sprawdź, czy potęgi są przemienne!
-text: 'W zwykłym mnożeniu $2 \cdot 3 = 3 \cdot 2 = 6$. W potęgowaniu **nie wolno zamieniać podstawy z wykładnikiem**! Sprawdź: $2^3 = 2 \cdot 2 \cdot 2 = 8$, natomiast $3^2 = 3 \cdot 3 = 9$. Wyniki są różne!'
+text: 'W zwykłym mnożeniu $2 \cdot 3$ oraz $3 \cdot 2$ dają ten sam wynik $6$. W potęgowaniu **nie wolno zamieniać podstawy z wykładnikiem**! Sprawdź: $2^3$ to $2 \cdot 2 \cdot 2$, czyli **$8$**, natomiast $3^2$ to $3 \cdot 3$, czyli **$9$**. Wyniki są różne!'
 ```
 
 ### Wyjątkowe liczby: 0, 1 i 10
 
 Trzy podstawy liczy się błyskawicznie:
-- **Potęgi jedynki**: $1^2 = 1 \cdot 1 = 1$, $1^3 = 1$, $1^5 = 1$, $1^{100} = 1$. Jedynka pomnożona przez siebie dowolną liczbę razy daje zawsze **1**.
-- **Potęgi zera** (o wykładniku co najmniej 1): $0^2 = 0 \cdot 0 = 0$, $0^3 = 0$, $0^5 = 0$. Zawsze **0**.
+- **Potęgi jedynki**: $1^2$ to $1 \cdot 1$, czyli $1$; podobnie $1^3 = 1$, $1^5 = 1$, $1^{100} = 1$. Jedynka pomnożona przez siebie dowolną liczbę razy daje zawsze **1**.
+- **Potęgi zera** (o wykładniku co najmniej 1): $0^2$ to $0 \cdot 0$, czyli $0$; podobnie $0^3 = 0$, $0^5 = 0$. Zawsze **0**.
 - **Potęgi dziesiątki**:
   - $10^1 = 10$ (1 zero)
-  - $10^2 = 10 \cdot 10 = 100$ (2 zera)
-  - $10^3 = 10 \cdot 10 \cdot 10 = 1000$ (3 zera)
-  - $10^4 = 10 \cdot 10 \cdot 10 \cdot 10 = 10\,000$ (4 zera)
+  - $10^2$ ($10 \cdot 10$) wynosi **$100$** (2 zera)
+  - $10^3$ ($10 \cdot 10 \cdot 10$) wynosi **$1000$** (3 zera)
+  - $10^4$ ($10 \cdot 10 \cdot 10 \cdot 10$) wynosi **$10\,000$** (4 zera)
 
 Wykładnik przy dziesiątce podpowiada dokładnie, **ile zer** stoi po jedynce!
 
@@ -180,11 +193,46 @@ items:
 title: Zadanie 1 – oblicz wartości potęg
 prompt: 'Oblicz: a) $9^2$, b) $4^3$, c) $2^5$, d) $10^3$.'
 hint: 'Zapisz każdą potęgę jako iloczyn jednakowych czynników, a potem pomnóż krok po kroku.'
-answer: |
-  a) $9^2 = 9 \cdot 9 = 81$  
-  b) $4^3 = 4 \cdot 4 \cdot 4 = 16 \cdot 4 = 64$  
-  c) $2^5 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32$  
-  d) $10^3 = 10 \cdot 10 \cdot 10 = 1000$
+steps:
+  - label: 'Podpunkt a) – $9^2$'
+    eq: '9^2'
+    op: 'Rozpisujemy kwadrat dziewiątki na iloczyn'
+    why: 'Wykładnik $2$ oznacza mnożenie dwóch dziewiątek.'
+  - eq: '9 \cdot 9'
+    op: 'Obliczamy iloczyn'
+    why: 'Z tabliczki mnożenia wiemy, że dziewięć razy dziewięć to $81$.'
+  - eq: '81'
+  - label: 'Podpunkt b) – $4^3$'
+    eq: '4^3'
+    op: 'Rozpisujemy sześcian czwórki na iloczyn trzech czwórek'
+    why: 'Wykładnik $3$ oznacza trzy takie same czynniki.'
+  - eq: '4 \cdot 4 \cdot 4'
+    op: 'Mnożymy pierwsze dwie czwórki'
+    why: 'Cztery razy cztery to $16$, więc zostaje nam $16 \cdot 4$.'
+  - eq: '16 \cdot 4'
+    op: 'Wykonujemy ostatnie mnożenie'
+    why: 'Liczymy $10 \cdot 4 = 40$ oraz $6 \cdot 4 = 24$, razem $64$.'
+  - eq: '64'
+  - label: 'Podpunkt c) – $2^5$'
+    eq: '2^5'
+    op: 'Rozpisujemy na iloczyn pięciu dwójek'
+    why: 'Mnożymy liczbę $2$ pięć razy przez siebie.'
+  - eq: '2 \cdot 2 \cdot 2 \cdot 2 \cdot 2'
+    op: 'Mnożymy pierwsze cztery dwójki ($16$)'
+    why: 'Wiemy już, że $2^4 = 16$, więc wystarczy jeszcze raz pomnożyć przez $2$.'
+  - eq: '16 \cdot 2'
+    op: 'Obliczamy iloczyn'
+    why: 'Dwa razy szesnaście to $32$.'
+  - eq: '32'
+  - label: 'Podpunkt d) – $10^3$'
+    eq: '10^3'
+    op: 'Rozpisujemy sześcian dziesiątki'
+    why: 'Wykładnik $3$ przy dziesiątce oznacza jedynkę i trzy zera.'
+  - eq: '10 \cdot 10 \cdot 10'
+    op: 'Obliczamy iloczyn'
+    why: 'Dziesięć razy dziesięć to $100$, a $100 \cdot 10$ to $1000$.'
+  - eq: '1000'
+result: 'Wyniki: a) **$81$**, b) **$64$**, c) **$32$**, d) **$1000$**.'
 ```
 
 ```reveal
@@ -205,10 +253,24 @@ answer: |
 title: Zadanie 3 – budowla z drewnianych kostek
 prompt: 'Antek buduje pełny sześcian z drewnianych kostek: krawędź ma długość 5 kostek. Ile kostek zużyje na samą dolną warstwę (kwadrat $5 \times 5$), a ile na cały sześcian?'
 hint: 'Jedna warstwa to kwadrat liczby 5, a cały sześcian składa się z 5 takich warstw.'
-answer: |
-  Dolna warstwa to kwadrat $5 \times 5$, czyli $5^2 = 5 \cdot 5 = 25$ kostek.
-
-  Cały sześcian ma 5 takich warstw, więc potrzeba $5^3 = 5 \cdot 5 \cdot 5 = 125$ kostek.
+steps:
+  - label: 'Krok 1 – Liczba kostek w dolnej warstwie'
+    text: 'Dolna warstwa to kwadrat $5 \times 5$, czyli kwadrat liczby $5$.'
+    eq: '5^2'
+    op: 'Rozpisujemy kwadrat piątki jako iloczyn'
+    why: 'W kwadracie jest $5$ rzędów po $5$ kostek.'
+  - eq: '5 \cdot 5'
+    op: 'Obliczamy liczbę kostek w jednej warstwie'
+    why: 'Pięć razy pięć daje $25$.'
+  - eq: '25'
+    op: 'Mnożymy liczbę kostek z jednej warstwy przez $5$ warstw'
+    why: 'Cały sześcian ma wysokość $5$ kostek, czyli składa się z $5$ jednakowych warstw po $25$ kostek ($5^3$).'
+  - label: 'Krok 2 – Liczba kostek w całym sześcianie'
+    eq: '25 \cdot 5'
+    op: 'Wykonujemy mnożenie'
+    why: 'Liczymy $20 \cdot 5 = 100$ oraz $5 \cdot 5 = 25$, razem $125$.'
+  - eq: '125'
+result: 'Na dolną warstwę potrzeba **$25$ kostek**, a na cały sześcian **$125$ kostek**.'
 ```
 
 ## Sprawdź się
@@ -265,7 +327,28 @@ questions:
         feedback: '$2^3 = 8$, natomiast $3^2 = 9$ – to różne liczby.'
       - text: '$4^2 = 2^4$'
         correct: true
-    explanation: 'Sprawdźmy ostatnią równość: $4^2 = 4 \cdot 4 = 16$ oraz $2^4 = 2 \cdot 2 \cdot 2 \cdot 2 = 16$ – obie strony są równe!'
+    explanation: |
+      Sprawdźmy ostatnią równość krok po kroku. Dla lewej strony:
+
+      $$
+      4^2 = 4 \cdot 4
+      $$
+
+      $$
+      4^2 = 16
+      $$
+
+      Dla prawej strony:
+
+      $$
+      2^4 = 2 \cdot 2 \cdot 2 \cdot 2
+      $$
+
+      $$
+      2^4 = 16
+      $$
+
+      Obie strony dają $16$, więc równość $4^2 = 2^4$ jest prawdziwa!
 ```
 
 ## Podsumowanie

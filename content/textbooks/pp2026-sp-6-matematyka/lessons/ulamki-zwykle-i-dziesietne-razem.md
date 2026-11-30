@@ -73,8 +73,38 @@ parts:
 ```
 
 - **Rozwinięcie dziesiętne skończone**:
-  $$\frac{3}{4} = \frac{75}{100} = 0{,}75, \qquad \frac{5}{8} = \frac{625}{1000} = 0{,}625, \qquad \frac{7}{20} = \frac{35}{100} = 0{,}35$$
-  Dlaczego te ułamki tak ładnie się kończą? Bo liczby $10 = 2 \cdot 5$, $100 = 2^2 \cdot 5^2$, $1000 = 2^3 \cdot 5^3$ składają się w rozkładzie na czynniki pierwsze **wyłącznie z dwójek i piątek**. Jeśli w mianowniku skróconego ułamka są tylko dwójki lub piątki (np. $2, 4, 5, 8, 10, 20, 25, 40, 50$), zawsze da się go rozszerzyć do $10, 100, 1000\ldots$!
+  Dlaczego niektóre ułamki tak ładnie się kończą? Bo liczby $10 = 2 \cdot 5$, $100 = 2^2 \cdot 5^2$, $1000 = 2^3 \cdot 5^3$ składają się w rozkładzie na czynniki pierwsze **wyłącznie z dwójek i piątek**. Jeśli w mianowniku skróconego ułamka są tylko dwójki lub piątki (np. $2, 4, 5, 8, 10, 20, 25, 40, 50$), zawsze da się go rozszerzyć do $10, 100, 1000\ldots$!
+
+```derivation
+title: 'Rozwinięcia dziesiętne skończone – rozszerzanie mianownika'
+intro: 'Rozszerzamy ułamek tak, aby w mianowniku pojawiło się $10$, $100$ lub $1000$.'
+steps:
+  - label: 'Przykład 1 – Ułamek $\frac{3}{4}$'
+    eq: '\frac{3}{4}'
+    op: 'Rozszerzamy ułamek przez $25$'
+    why: 'Ponieważ $4 \cdot 25 = 100$, dostaniemy mianownik $100$.'
+  - eq: '\frac{75}{100}'
+    op: 'Zapisujemy ułamek w postaci dziesiętnej'
+    why: 'Siedemdziesiąt pięć setnych to dokładnie $0{,}75$.'
+  - eq: '0{,}75'
+  - label: 'Przykład 2 – Ułamek $\frac{5}{8}$'
+    eq: '\frac{5}{8}'
+    op: 'Rozszerzamy ułamek przez $125$'
+    why: 'Ponieważ $8 \cdot 125 = 1000$, dostaniemy mianownik $1000$.'
+  - eq: '\frac{625}{1000}'
+    op: 'Zapisujemy ułamek w postaci dziesiętnej'
+    why: 'Sześćset dwadzieścia pięć tysięcznych to $0{,}625$.'
+  - eq: '0{,}625'
+  - label: 'Przykład 3 – Ułamek $\frac{7}{20}$'
+    eq: '\frac{7}{20}'
+    op: 'Rozszerzamy ułamek przez $5$'
+    why: 'Ponieważ $20 \cdot 5 = 100$, od razu dostajemy mianownik $100$.'
+  - eq: '\frac{35}{100}'
+    op: 'Zapisujemy ułamek w postaci dziesiętnej'
+    why: 'Trzydzieści pięć setnych to $0{,}35$.'
+  - eq: '0{,}35'
+result: 'Każdy ułamek o mianowniku złożonym wyłącznie z dwójek i piątek zamienia się w skończony ułamek dziesiętny.'
+```
 
 - **Rozwinięcie dziesiętne nieskończone okresowe**:
   Co się stanie, gdy podzielisz $1$ przez $3$ albo $1$ przez $6$?
@@ -87,9 +117,9 @@ kind: definicja
 title: Okres rozwinięcia dziesiętnego
 text: |
   Powtarzającą się bez końca cyfrę (lub grupę cyfr) w rozwinięciu dziesiętnym nazywamy **okresem** i zamykamy ją w nawiasie:
-  - $\frac{1}{3} = 0{,}333\ldots = 0{,}(3)$ (czytamy: *zero przecinek trzy w okresie*),
-  - $\frac{1}{6} = 0{,}1666\ldots = 0{,}1(6)$ (czytamy: *zero przecinek jeden i sześć w okresie*),
-  - $\frac{4}{11} = 0{,}3636\ldots = 0{,}(36)$ (czytamy: *zero przecinek trzydzieści sześć w okresie*).
+  - $\frac{1}{3}$ daje $0{,}333\ldots$, co zapisujemy krótko jako $0{,}(3)$ (czytamy: *zero przecinek trzy w okresie*),
+  - $\frac{1}{6}$ daje $0{,}1666\ldots$, co zapisujemy jako $0{,}1(6)$ (czytamy: *zero przecinek jeden i sześć w okresie*),
+  - $\frac{4}{11}$ daje $0{,}3636\ldots$, co zapisujemy jako $0{,}(36)$ (czytamy: *zero przecinek trzydzieści sześć w okresie*).
 ```
 
 ```callout
@@ -97,8 +127,16 @@ kind: uwaga
 title: Najpierw skróć ułamek, potem oceniaj mianownik!
 text: |
   Patrzysz na ułamek $\frac{6}{15}$ i widzisz $15 = 3 \cdot 5$ – czy to oznacza okres? **Nie!** Najpierw skróć ułamek przez $3$:
-  $$\frac{6}{15} = \frac{2}{5} = 0{,}4$$
-  Po skróceniu w mianowniku została sama piątka, więc rozwinięcie jest skończone.
+
+  $$
+  \frac{6}{15} = \frac{2}{5}
+  $$
+
+  Po skróceniu w mianowniku została sama piątka, więc rozwinięcie jest skończone:
+
+  $$
+  \frac{2}{5} = 0{,}4
+  $$
 ```
 
 Oto podręczna tabela najczęstszych zamian – im szybciej je rozpoznajesz, tym łatwiej liczy się w klasie VI:
@@ -128,19 +166,72 @@ steps:
     text: 'Gdy ułamek zwykły ma rozwinięcie **okresowe** (np. $\frac{1}{3}$ czy $\frac{1}{6}$), NIE wolno go w środku rachunku zaokrąglać do $0{,}33$ – wtedy wynik straci dokładność! Zamień ułamek dziesiętny na **ułamek zwykły**.'
   - icon: ⚡
     title: 'Krok 3: Przy mnożeniu i dzieleniu ułamki zwykłe często się skracają'
-    text: 'Nawet jeśli rozwinięcie jest skończone, zamiana na ułamki zwykłe przy mnożeniu potrafi dać wynik w pamięci, np. $0{,}75 \cdot \frac{4}{9} = \frac{3}{4} \cdot \frac{4}{9} = \frac{1}{3}$!'
+    text: 'Nawet jeśli rozwinięcie jest skończone, zamiana na ułamki zwykłe przy mnożeniu potrafi dać wynik w pamięci: w $0{,}75 \cdot \frac{4}{9}$ po zapisaniu $0{,}75$ jako $\frac{3}{4}$ od razu skrócisz czwórki i trójki, dostając $\frac{1}{3}$!'
 done: Zawsze wybierasz najwygodniejszą i w 100% dokładną drogę!
 ```
 
-Zobacz dwa przykłady obok siebie:
-1. **Wygodniej w dziesiętnych**:
-   $$\frac{3}{4} + 1{,}6 = 0{,}75 + 1{,}6 = 2{,}35$$
-   $$2\frac{1}{8} - 0{,}5 = 2{,}125 - 0{,}5 = 1{,}625$$
-2. **Koniecznie w zwykłych** (bo pojawia się $\frac{1}{3}$ lub świetne skracanie):
-   $$0{,}75 \cdot \frac{1}{3} = \frac{3}{4} \cdot \frac{1}{3} = \frac{1}{4} = 0{,}25$$
-   (Sprawdź: gdyby wstawić przybliżenie $0{,}33$, wyszłoby niedokładne $0{,}75 \cdot 0{,}33 = 0{,}2475$!)
-   $$1{,}2 + \frac{1}{3} = 1\frac{2}{10} + \frac{1}{3} = 1\frac{1}{5} + \frac{1}{3} = 1\frac{3}{15} + \frac{5}{15} = 1\frac{8}{15}$$
-   $$0{,}6 : \frac{2}{3} = \frac{3}{5} : \frac{2}{3} = \frac{3}{5} \cdot \frac{3}{2} = \frac{9}{10} = 0{,}9$$
+Zobacz przykłady obu strategii krok po kroku:
+
+```derivation
+title: 'Strategia 1 – Wygodniej w ułamkach dziesiętnych'
+intro: 'Ułamki $\frac{3}{4}$ i $\frac{1}{8}$ mają krótkie rozwinięcia skończone, więc dodawanie i odejmowanie najłatwiej policzyć w postaci dziesiętnej.'
+steps:
+  - label: 'Przykład a) – $\frac{3}{4} + 1{,}6$'
+    eq: '\frac{3}{4} + 1{,}6'
+    op: 'Zamieniamy $\frac{3}{4}$ na $0{,}75$'
+    why: 'Oba składniki będą wtedy w tej samej postaci dziesiętnej.'
+  - eq: '0{,}75 + 1{,}6'
+    op: 'Dodajemy ułamki dziesiętne ($0{,}75 + 1{,}60$)'
+    why: 'Wyrównujemy przecinki i dodajemy całości, dziesiąte oraz setne.'
+  - eq: '2{,}35'
+  - label: 'Przykład b) – $2\frac{1}{8} - 0{,}5$'
+    eq: '2\frac{1}{8} - 0{,}5'
+    op: 'Zamieniamy $2\frac{1}{8}$ na $2{,}125$'
+    why: 'Pamiętamy z tabeli, że $\frac{1}{8} = 0{,}125$.'
+  - eq: '2{,}125 - 0{,}5'
+    op: 'Odejmujemy ułamki dziesiętne ($2{,}125 - 0{,}500$)'
+    why: 'Unikamy sprowadzania do wspólnego mianownika $8$.'
+  - eq: '1{,}625'
+result: 'Gdy mianownik daje krótki ułamek dziesiętny, dodawanie i odejmowanie idzie błyskawicznie: $2{,}35$ oraz $1{,}625$.'
+```
+
+```derivation
+title: 'Strategia 2 – Koniecznie w ułamkach zwykłych'
+intro: 'Pojawia się okresowy ułamek $\frac{1}{3}$ albo $\frac{2}{3}$ – żeby nie stracić dokładności, zamieniamy ułamki dziesiętne na zwykłe!'
+steps:
+  - label: 'Przykład a) – $0{,}75 \cdot \frac{1}{3}$'
+    eq: '0{,}75 \cdot \frac{1}{3}'
+    op: 'Zamieniamy $0{,}75$ na $\frac{3}{4}$'
+    why: 'Trójki od razu się ze sobą skrócą! (Przybliżenie $0{,}75 \cdot 0{,}33 = 0{,}2475$ byłoby niedokładne).'
+  - eq: '\frac{3}{4} \cdot \frac{1}{3}'
+    op: 'Skracamy trójki w liczniku i mianowniku'
+    why: 'Zostaje prosty ułamek $\frac{1}{4}$.'
+  - eq: '\frac{1}{4}'
+    note: 'Na sam koniec możemy zapisać ten dokładny wynik także jako $0{,}25$.'
+  - label: 'Przykład b) – $1{,}2 + \frac{1}{3}$'
+    eq: '1{,}2 + \frac{1}{3}'
+    op: 'Zapisujemy $1{,}2$ jako $1\frac{2}{10}$ i skracamy część ułamkową przez $2$'
+    why: 'Skrócona postać $1\frac{1}{5}$ ma mniejszy mianownik.'
+  - eq: '1\frac{1}{5} + \frac{1}{3}'
+    op: 'Sprowadzamy oba ułamki do wspólnego mianownika $15$'
+    why: 'Najmniejsza wspólna wielokrotność $5$ i $3$ to $15$.'
+  - eq: '1\frac{3}{15} + \frac{5}{15}'
+    op: 'Dodajemy liczniki'
+    why: 'Całość zostaje bez zmian, a liczniki dają $3 + 5 = 8$.'
+  - eq: '1\frac{8}{15}'
+  - label: 'Przykład c) – $0{,}6 : \frac{2}{3}$'
+    eq: '0{,}6 : \frac{2}{3}'
+    op: 'Zamieniamy $0{,}6$ na skrócony ułamek $\frac{3}{5}$'
+    why: 'Zapis $\frac{6}{10}$ po skróceniu przez $2$ to $\frac{3}{5}$.'
+  - eq: '\frac{3}{5} : \frac{2}{3}'
+    op: 'Dzielenie przez ułamek zamieniamy na mnożenie przez jego odwrotność'
+    why: 'Odwrotnością ułamka $\frac{2}{3}$ jest $\frac{3}{2}$.'
+  - eq: '\frac{3}{5} \cdot \frac{3}{2}'
+    op: 'Mnożymy liczniki i mianowniki'
+    why: 'Otrzymujemy dokładny wynik $\frac{9}{10}$ (czyli $0{,}9$).'
+  - eq: '\frac{9}{10}'
+result: 'Przejście na ułamki zwykłe chroni przed błędem zaokrąglenia i daje dokładne wyniki: $\frac{1}{4}$, $1\frac{8}{15}$ oraz $\frac{9}{10}$.'
+```
 
 ## Porównywanie i zaokrąglanie ułamków dziesiętnych
 
@@ -163,18 +254,53 @@ Zobacz zaokrąglenia liczby $\frac{1}{6} = 0{,}16666\ldots$:
 
 Dzielenie przez liczbę z przecinkiem, np. $3{,}6 : 0{,}15$, wygląda groźnie tylko przez sekundę. Zapisz je jako kreskę ułamkową i przypomnij sobie **rozszerzanie ułamków**!
 
-$$
-3{,}6 : 0{,}15 = \frac{3{,}6}{0{,}15} = \frac{3{,}6 \cdot 100}{0{,}15 \cdot 100} = \frac{360}{15} = 360 : 15 = 24
-$$
+```derivation
+title: 'Dlaczego przesuwanie przecinka nie zmienia wyniku? ($3{,}6 : 0{,}15$)'
+intro: 'Przekształcamy dzielenie przez $0{,}15$ tak, aby dzielnik stał się liczbą naturalną.'
+steps:
+  - label: 'Krok 1 – Zapis w postaci ułamka'
+    eq: '3{,}6 : 0{,}15'
+    op: 'Zastępujemy znak dzielenia kreską ułamkową'
+    why: 'Każde dzielenie można zapisać jako ułamek, a ułamek wolno rozszerzać przez dowolną niezerową liczbę.'
+  - eq: '\frac{3{,}6}{0{,}15}'
+    op: 'Rozszerzamy ułamek przez $100$ (przesuwamy przecinek o $2$ miejsca w prawo)'
+    why: 'Dzielnik $0{,}15$ ma dwie cyfry po przecinku, więc mnożenie przez $100$ zamienia go w liczbę naturalną $15$. W dzielnej brakujące miejsce uzupełniamy zerem ($3{,}6 \to 360$).'
+  - eq: '\frac{3{,}6 \cdot 100}{0{,}15 \cdot 100}'
+    op: 'Obliczamy licznik i mianownik'
+    why: 'Wartość ułamka (ilorazu) w ogóle się nie zmieniła.'
+  - eq: '\frac{360}{15}'
+    op: 'Wracamy do zwykłego dzielenia liczb naturalnych'
+    why: 'Zamiast ułamków dziesiętnych dzielimy proste liczby całkowite.'
+  - eq: '360 : 15'
+    op: 'Wykonujemy dzielenie'
+    why: 'Sprawdźmy też mnożeniem: $24 \cdot 0{,}1 = 2{,}4$ oraz $24 \cdot 0{,}05 = 1{,}2$, a razem $2{,}4 + 1{,}2 = 3{,}6$!'
+  - eq: '24'
+result: 'Przesunięcie przecinka o tyle samo miejsc w prawo w obu liczbach odpowiada rozszerzeniu ułamka – iloraz pozostaje równy **$24$**.'
+```
 
-Pomnożenie obu liczb przez $100$ po prostu **przesuwa przecinek o 2 miejsca w prawo** w dzielniku (żeby stał się liczbą naturalną $15$) i dokładnie o tyle samo miejsc w dzielnej (brakujące miejsce uzupełniamy zerem: $3{,}6 \to 360$). Wartość ilorazu w ogóle się nie zmienia!
+Zobacz jeszcze trzy szybkie przykłady:
 
-Sprawdźmy mnożeniem: $24 \cdot 0{,}15 = 24 \cdot 0{,}1 + 24 \cdot 0{,}05 = 2{,}4 + 1{,}2 = 3{,}6$. Zgadza się!
-
-Inne szybkie przykłady:
-- $1{,}44 : 0{,}12 = 144 : 12 = 12$ (przesunięcie o 2 miejsca w obu liczbach),
-- $6 : 0{,}25 = 600 : 25 = 24$ (dopisujemy dwa zera w dzielnej),
-- $0{,}84 : 0{,}7 = 8{,}4 : 7 = 1{,}2$ (wystarczy przesunąć o 1 miejsce, żeby dzielnik był liczbą naturalną!).
+```derivation
+title: 'Trzy szybkie przykłady dzielenia ułamków dziesiętnych'
+intro: 'Przesuwamy przecinek o tyle miejsc, ile cyfr po przecinku ma **dzielnik**.'
+steps:
+  - label: 'Przykład 1 – Dwie cyfry po przecinku w dzielniku'
+    eq: '1{,}44 : 0{,}12'
+    op: 'Przesuwamy przecinek o $2$ miejsca w prawo w obu liczbach'
+    why: 'Dzielnik $0{,}12$ staje się liczbą naturalną $12$.'
+  - eq: '144 : 12 = 12'
+  - label: 'Przykład 2 – Dopisywanie zer w dzielnej'
+    eq: '6 : 0{,}25'
+    op: 'Przesuwamy przecinek o $2$ miejsca w prawo (dopisujemy dwa zera w $6$)'
+    why: 'Mnożymy obie liczby przez $100$, aby zamiast $0{,}25$ mieć $25$.'
+  - eq: '600 : 25 = 24'
+  - label: 'Przykład 3 – Wystarczy jedno miejsce!'
+    eq: '0{,}84 : 0{,}7'
+    op: 'Przesuwamy przecinek o $1$ miejsce w prawo w obu liczbach'
+    why: 'Nie musimy usuwać przecinka z dzielnej – wystarczy, że dzielnik $0{,}7$ zamieni się w $7$.'
+  - eq: '8{,}4 : 7 = 1{,}2'
+result: 'Celem przesuwania przecinka jest zawsze zamiana **dzielnika** na liczbę naturalną.'
+```
 
 ```callout
 kind: wskazowka
@@ -199,43 +325,67 @@ pairs:
 title: 'Zadanie 1 – wybierz mądrą postać i oblicz'
 prompt: 'Oblicz dokładnie oba wyrażenia, wybierając wygodniejszą postać ułamka: (a) $2{,}5 - \frac{3}{4}$, (b) $1{,}5 \cdot \frac{2}{3} + 0{,}2$.'
 hint: 'W (a) łatwo zamienić $\frac{3}{4}$ na ułamek dziesiętny. W (b) zamień $1{,}5$ na ułamek niewłaściwy i zobacz, co się skróci!'
-answer: |
-  - **(a)** $\frac{3}{4} = 0{,}75$, więc:
-    $$2{,}5 - 0{,}75 = 1{,}75 \quad \left(\text{czyli } 1\frac{3}{4}\right)$$
-  - **(b)** Zamieniamy $1{,}5 = \frac{3}{2}$, bo obok stoi ułamek $\frac{2}{3}$ (rozwinięcie okresowe!):
-    $$\frac{3}{2} \cdot \frac{2}{3} + 0{,}2 = 1 + 0{,}2 = 1{,}2$$
-
-  **Odpowiedź:** (a) **$1{,}75$**, (b) **$1{,}2$**.
+steps:
+  - label: 'Podpunkt (a) – Wygodniej w ułamkach dziesiętnych'
+    eq: '2{,}5 - \frac{3}{4}'
+    op: 'Zamieniamy $\frac{3}{4}$ na $0{,}75$'
+    why: 'Ułamek $\frac{3}{4}$ ma krótkie rozwinięcie skończone, więc odejmowanie będzie bardzo proste.'
+  - eq: '2{,}5 - 0{,}75'
+    op: 'Odejmujemy ułamki dziesiętne ($2{,}50 - 0{,}75$)'
+    why: 'Otrzymujemy dokładny wynik $1{,}75$ (czyli $1\frac{3}{4}$).'
+  - eq: '1{,}75'
+  - label: 'Podpunkt (b) – Najpierw mnożenie w ułamkach zwykłych'
+    eq: '1{,}5 \cdot \frac{2}{3} + 0{,}2'
+    op: 'Zamieniamy $1{,}5$ na ułamek niewłaściwy $\frac{3}{2}$'
+    why: 'Obok stoi ułamek okresowy $\frac{2}{3}$, a ułamki $\frac{3}{2}$ i $\frac{2}{3}$ są swoimi odwrotnościami!'
+  - eq: '\frac{3}{2} \cdot \frac{2}{3} + 0{,}2'
+    op: 'Obliczamy iloczyn odwrotności'
+    why: 'Trójki i dwójki skracają się do jedynki: $\frac{3}{2} \cdot \frac{2}{3} = 1$.'
+  - eq: '1 + 0{,}2'
+    op: 'Dodajemy $0{,}2$'
+    why: 'Zostało proste dodawanie na koniec.'
+  - eq: '1{,}2'
+result: '(a) **$1{,}75$** (czyli $1\frac{3}{4}$), (b) **$1{,}2$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – rozlewanie soku na przyjęciu'
 prompt: 'W dzbanku jest **$1{,}8\ \text{l}$** soku jabłkowego. Ile pełnych szklanek o pojemności **$0{,}15\ \text{l}$** można napełnić tym sokiem?'
 hint: 'Podziel $1{,}8$ przez $0{,}15$, przesuwając przecinek o 2 miejsca w prawo w obu liczbach.'
-answer: |
-  Obliczamy iloraz $1{,}8 : 0{,}15$. Ponieważ dzielnik $0{,}15$ ma dwie cyfry po przecinku, przesuwamy przecinek o 2 miejsca w prawo w obu liczbach:
-  $$1{,}8 : 0{,}15 = 180 : 15 = 12$$
-
-  Sprawdzenie: $12 \cdot 0{,}15 = 12 \cdot 0{,}1 + 12 \cdot 0{,}05 = 1{,}2 + 0{,}6 = 1{,}8\ \text{l}$.
-
-  **Odpowiedź:** Można napełnić dokładnie **$12$** pełnych szklanek.
+steps:
+  - label: 'Krok 1 – Zapisanie dzielenia'
+    text: 'Sprawdzamy, ile razy pojemność szklanki ($0{,}15\text{ l}$) mieści się w całym dzbanku ($1{,}8\text{ l}$).'
+    eq: '1{,}8 : 0{,}15'
+    op: 'Przesuwamy przecinek o $2$ miejsca w prawo w obu liczbach'
+    why: 'Dzielnik $0{,}15$ ma dwie cyfry po przecinku, więc mnożymy obie liczby przez $100$ (do $1{,}8$ dopisujemy zero).'
+  - eq: '180 : 15'
+    op: 'Wykonujemy dzielenie liczb naturalnych'
+    why: 'Ponieważ $15 \cdot 10 = 150$ i zostaje $30 = 15 \cdot 2$, razem dostajemy $12$.'
+  - eq: '12'
+    note: 'Sprawdzenie mnożeniem: $12 \cdot 0{,}1 = 1{,}2$ oraz $12 \cdot 0{,}05 = 0{,}6$, razem $1{,}2 + 0{,}6 = 1{,}8\text{ l}$.'
+result: 'Można napełnić dokładnie **$12$ pełnych szklanek**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – okres i zaokrąglanie'
 prompt: 'Zapisz ułamek $\frac{5}{6}$ w postaci rozwinięcia dziesiętnego okresowego, a następnie zaokrąglij tę liczbę do części dziesiątych i do części setnych.'
 hint: 'Podziel pisemnie $5 : 6$ i sprawdź, od którego miejsca powtarza się ta sama reszta.'
-answer: |
-  Dzielimy $5 : 6$:
-  - $5 : 6 = 0$, dopisujemy zero: $50 : 6 = 8$ reszty $2$,
-  - dopisujemy zero: $20 : 6 = 3$ reszty $2$,
-  - znów $20 : 6 = 3$ reszty $2$ – trójka powtarza się już bez końca!
-
-  Zatem: $\frac{5}{6} = 0{,}8333\ldots = \mathbf{0{,}8(3)}$.
-
-  Zaokrąglenia:
-  - do części dziesiątych: cyfra setnych to $3 < 5$, więc $\approx \mathbf{0{,}8}$,
-  - do części setnych: cyfra tysięcznych to $3 < 5$, więc $\approx \mathbf{0{,}83}$.
+steps:
+  - label: 'Krok 1 – Pierwsze kroki dzielenia $5 : 6$'
+    text: 'W całościach mamy $0$, dopisujemy zero do reszty $5$ i dzielimy $50 : 6 = 8$ (reszty $2$). Następnie znów dopisujemy zero: $20 : 6 = 3$ (reszty $2$). Reszta $2$ powtarza się bez końca!'
+    eq: '\frac{5}{6} = 0{,}8333\ldots'
+    op: 'Zamykamy powtarzającą się cyfrę $3$ w nawiasie (okres)'
+    why: 'Okres obejmuje tylko te cyfry, które powtarzają się w nieskończoność – ósemka stoi przed okresem.'
+  - eq: '\frac{5}{6} = 0{,}8(3)'
+    op: 'Zaokrąglamy do części dziesiątych'
+    why: 'Patrzymy na pierwszą odrzucaną cyfrę (części setne): to $3 < 5$, więc zaokrąglamy w dół.'
+  - label: 'Krok 2 – Zaokrąglenie do części dziesiątych'
+    eq: '0{,}8(3) \approx 0{,}8'
+    op: 'Zaokrąglamy do części setnych'
+    why: 'Patrzymy na cyfrę części tysięcznych: to również $3 < 5$, więc znów zaokrąglamy w dół.'
+  - label: 'Krok 3 – Zaokrąglenie do części setnych'
+    eq: '0{,}8(3) \approx 0{,}83'
+result: 'Rozwinięcie okresowe to **$0{,}8(3)$**; zaokrąglenie do części dziesiątych wynosi **$0{,}8$**, a do części setnych **$0{,}83$**.'
 ```
 
 ## Sprawdź się
@@ -248,56 +398,106 @@ questions:
       - text: '$\frac{5}{6}$'
         correct: true
       - text: '$\frac{3}{8}$'
-        feedback: 'Mianownik 8 = 2 · 2 · 2 składa się z samych dwójek: 3/8 = 0,375 (skończone).'
+        feedback: 'Mianownik $8 = 2 \cdot 2 \cdot 2$ składa się z samych dwójek: $\frac{3}{8} = 0{,}375$ (rozwinięcie skończone).'
       - text: '$\frac{9}{15}$'
-        feedback: 'Po skróceniu przez 3 dostajemy 3/5 = 0,6 – to rozwinięcie skończone!'
+        feedback: 'Po skróceniu przez $3$ dostajemy $\frac{3}{5}$, czyli $0{,}6$ – to rozwinięcie skończone!'
       - text: '$\frac{7}{25}$'
-        feedback: 'Rozszerzając przez 4 dostajemy 28/100 = 0,28 (skończone).'
-    explanation: 'Ułamek 5/6 jest nieskracalny, a w jego mianowniku występuje czynnik 3 (6 = 2 · 3), więc daje rozwinięcie okresowe 0,8(3).'
+        feedback: 'Rozszerzając przez $4$, dostajemy $\frac{28}{100}$, czyli $0{,}28$ (rozwinięcie skończone).'
+    explanation: 'Ułamek $\frac{5}{6}$ jest nieskracalny, a w jego mianowniku występuje czynnik $3$ ($6 = 2 \cdot 3$), więc daje rozwinięcie okresowe $0{,}8(3)$.'
   - question: 'Ile wynosi dokładny wynik dodawania $0{,}4 + \frac{1}{3}$?'
     options:
       - text: '$\frac{11}{15}$'
         correct: true
       - text: '$0{,}73$'
-        feedback: 'To tylko przybliżenie! Ułamek 1/3 nie jest równy 0,33, tylko 0,3333...'
+        feedback: 'To tylko przybliżenie! Ułamek $\frac{1}{3}$ nie jest równy $0{,}33$, tylko $0{,}3333\ldots$'
       - text: '$\frac{5}{13}$'
         feedback: 'Nie dodajemy osobno liczników i mianowników – trzeba sprowadzić ułamki do wspólnego mianownika.'
       - text: '$\frac{7}{15}$'
-        feedback: '0,4 to 2/5 = 6/15, a 1/3 = 5/15. Dodaj liczniki 6 + 5.'
-    explanation: 'Zamieniamy 0,4 na ułamek zwykły: 0,4 = 4/10 = 2/5. Następnie 2/5 + 1/3 = 6/15 + 5/15 = 11/15.'
+        feedback: 'Ułamek $0{,}4$ to $\frac{2}{5}$, czyli $\frac{6}{15}$, a $\frac{1}{3} = \frac{5}{15}$. Dodaj liczniki $6 + 5$.'
+    explanation: |
+      Zamieniamy $0{,}4$ na ułamek zwykły ($\frac{4}{10}$) i skracamy przez $2$:
+
+      $$
+      0{,}4 = \frac{2}{5}
+      $$
+
+      Sprowadzamy oba ułamki do wspólnego mianownika $15$:
+
+      $$
+      \frac{2}{5} + \frac{1}{3} = \frac{6}{15} + \frac{5}{15}
+      $$
+
+      Dodajemy liczniki:
+
+      $$
+      \frac{6}{15} + \frac{5}{15} = \frac{11}{15}
+      $$
   - question: 'Które porównanie ułamków jest prawdziwe?'
     options:
       - text: '$\frac{1}{3} > 0{,}33$'
         correct: true
       - text: '$\frac{1}{3} = 0{,}33$'
-        feedback: '1/3 = 0,3333..., a 0,33 = 0,3300... – różnią się od trzeciego miejsca po przecinku.'
+        feedback: '$\frac{1}{3} = 0{,}3333\ldots$, a $0{,}33 = 0{,}3300\ldots$ – różnią się od trzeciego miejsca po przecinku.'
       - text: '$\frac{5}{8} < 0{,}6$'
-        feedback: '5/8 = 0,625, a 0,625 jest większe od 0,600.'
+        feedback: '$\frac{5}{8} = 0{,}625$, a $0{,}625$ jest większe od $0{,}600$.'
       - text: '$0{,}1(6) > 0{,}2$'
-        feedback: 'Porównaj cyfry na miejscu części dziesiątych: 1 < 2, więc 0,1666... < 0,2.'
-    explanation: 'Ponieważ 1/3 = 0,3333..., a 0,33 = 0,3300, na miejscu części tysięcznych mamy 3 > 0, czyli 1/3 > 0,33.'
+        feedback: 'Porównaj cyfry na miejscu części dziesiątych: $1 < 2$, więc $0{,}1666\ldots < 0{,}2$.'
+    explanation: |
+      Wypisujemy kolejne cyfry obu liczb:
+
+      $$
+      \frac{1}{3} = 0{,}3333\ldots, \qquad 0{,}33 = 0{,}3300\ldots
+      $$
+
+      Na miejscu części tysięcznych mamy $3 > 0$, zatem:
+
+      $$
+      \frac{1}{3} > 0{,}33
+      $$
   - question: 'Oblicz iloraz $4{,}5 : 0{,}15$.'
     options:
       - text: '$30$'
         correct: true
       - text: '$3$'
-        feedback: 'Przesuń przecinek o dwa miejsca w obu liczbach: 4,5 zamienia się w 450, a nie 45.'
+        feedback: 'Przesuń przecinek o dwa miejsca w obu liczbach: $4{,}5$ zamienia się w $450$, a nie $45$.'
       - text: '$0{,}3$'
-        feedback: 'Dzielisz przez liczbę dużo mniejszą od 1, więc wynik musi być większy od 4,5!'
+        feedback: 'Dzielisz przez liczbę dużo mniejszą od $1$, więc wynik musi być większy od $4{,}5$!'
       - text: '$300$'
-        feedback: 'Sprawdź mnożeniem: 300 · 0,15 = 45, a nie 4,5.'
-    explanation: 'Przesuwamy przecinek o 2 miejsca w prawo w obu liczbach: 4,5 : 0,15 = 450 : 15 = 30.'
+        feedback: 'Sprawdź mnożeniem: $300 \cdot 0{,}15 = 45$, a nie $4{,}5$.'
+    explanation: |
+      Przesuwamy przecinek o $2$ miejsca w prawo w obu liczbach:
+
+      $$
+      4{,}5 : 0{,}15 = 450 : 15
+      $$
+
+      Wykonujemy dzielenie:
+
+      $$
+      450 : 15 = 30
+      $$
   - question: 'Liczbę $2{,}4(7)$ zaokrąglono do części setnych. Jaki wynik otrzymano?'
     options:
       - text: '$2{,}48$'
         correct: true
       - text: '$2{,}47$'
-        feedback: 'Wypisz kilka cyfr: 2,4(7) = 2,4777... Pierwsza odrzucana cyfra (tysięczne) to 7, więc zaokrąglamy w górę!'
+        feedback: 'Wypisz kilka cyfr: $2{,}4(7) = 2{,}4777\ldots$ Pierwsza odrzucana cyfra (tysięczne) to $7$, więc zaokrąglamy w górę!'
       - text: '$2{,}5$'
         feedback: 'To zaokrąglenie do części dziesiątych, a nie do setnych.'
       - text: '$2{,}478$'
         feedback: 'To zaokrąglenie do części tysięcznych.'
-    explanation: '2,4(7) = 2,4777... Na miejscu części setnych stoi 7, a kolejna cyfra to również 7 (≥ 5), więc zaokrąglamy w górę do 2,48.'
+    explanation: |
+      Rozwijamy zapis okresowy:
+
+      $$
+      2{,}4(7) = 2{,}4777\ldots
+      $$
+
+      Na miejscu części setnych stoi $7$, a pierwsza odrzucana cyfra (tysięczne) to również $7 \ge 5$, więc zaokrąglamy w górę:
+
+      $$
+      2{,}4(7) \approx 2{,}48
+      $$
 ```
 
 ## Podsumowanie

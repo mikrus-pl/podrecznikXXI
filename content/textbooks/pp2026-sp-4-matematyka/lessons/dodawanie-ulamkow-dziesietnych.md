@@ -21,7 +21,7 @@ Gdyby Staś zapisał te liczby z wyrównaniem do prawej krawędzi (tak jak przy 
 
 Zanim sięgniemy po słupek, poćwiczmy rachunki w pamięci. Najprostszy sposób to wyobrazić sobie **złotówki i grosze**:
 
-- **$1{,}3 + 2{,}5$**: $1\text{ zł }30\text{ gr} + 2\text{ zł }50\text{ gr} = 3\text{ zł }80\text{ gr} = \mathbf{3{,}8}$.
+- **$1{,}3 + 2{,}5$**: $1\text{ zł }30\text{ gr} + 2\text{ zł }50\text{ gr} = 3\text{ zł }80\text{ gr}$, czyli **$3{,}8$**.
 - **$0{,}7 + 0{,}5$**: siedem dziesiątych plus pięć dziesiątych to **dwanaście dziesiątych**! Dziesięć dziesiątych zamienia się w **1 całość**, więc $0{,}7 + 0{,}5 = \mathbf{1{,}2}$ (uwaga: NIE $0{,}12$!).
 - **$0{,}6 + 0{,}04$**: dopisz zero, żeby dodać setne do setnych! $0{,}60 + 0{,}04 = \mathbf{0{,}64}$ (uwaga: NIE $0{,}10$!).
 - **$1 - 0{,}3$**: jedna cała złotówka to $10$ dziesięciogroszówek ($1{,}0$). Gdy wydasz $3$ dziesięciogroszówki ($0{,}3$), zostanie $7$ dziesięciogroszówek: $1 - 0{,}3 = \mathbf{0{,}7}$.
@@ -252,10 +252,24 @@ prompt: |-
   b) $6 + 3{,}48$  
   c) $0{,}95 + 1{,}05$
 hint: 'Pamiętaj o ustawieniu przecinka pod przecinkiem i dopisaniu brakujących zer ($12{,}70$ oraz $6{,}00$).'
-answer: |-
-  a) $12{,}70 + 4{,}85$: setne $0+5=5$, dziesiąte $7+8=15$ (5 i 1 dalej), jedności $1+2+4=7$, dziesiątki $1$. Wynik: **$17{,}55$**.  
-  b) $6{,}00 + 3{,}48 = \mathbf{9{,}48}$ (tu można nawet w pamięci: dodajemy tylko całości!).  
-  c) $0{,}95 + 1{,}05$: setne $5+5=10$ (0 i 1 dalej), dziesiąte $1+9+0=10$ (0 i 1 dalej), jedności $1+0+1=2$. Wynik: $2{,}00 = \mathbf{2}$.
+steps:
+  - label: 'Podpunkt a) – Wyrównujemy miejsca po przecinku'
+    eq: '12{,}70 + 4{,}85'
+    op: 'Dodajemy kolumnami od prawej (setne, dziesiąte, jedności, dziesiątki)'
+    why: 'Setne: $0 + 5 = 5$; dziesiąte: $7 + 8 = 15$ (piszemy $5$ i przenosimy $1$); jedności: $1 + 2 + 4 = 7$; dziesiątki: $1$.'
+  - eq: '12{,}70 + 4{,}85 = 17{,}55'
+  - label: 'Podpunkt b) – Dopisujemy przecinek i dwa zera do liczby $6$'
+    eq: '6{,}00 + 3{,}48'
+    op: 'Dodajemy jedności i przepisujemy część ułamkową'
+    why: 'W części ułamkowej dodajemy zera, więc zmieniają się tylko całości ($6 + 3 = 9$).'
+  - eq: '6{,}00 + 3{,}48 = 9{,}48'
+  - label: 'Podpunkt c) – Dodajemy kolumnami od prawej'
+    eq: '0{,}95 + 1{,}05 = 2{,}00'
+    note: 'Setne: $5 + 5 = 10$ ($0$ i $1$ dalej); dziesiąte: $1 + 9 + 0 = 10$ ($0$ i $1$ dalej); jedności: $1 + 0 + 1 = 2$.'
+    op: 'Skreślamy zbędne zera na końcu po przecinku'
+    why: 'Dwie całości i zero setnych to po prostu liczba naturalna $2$.'
+  - eq: '2{,}00 = 2'
+result: 'Wyniki: a) **$17{,}55$**, b) **$9{,}48$**, c) **$2$**.'
 ```
 
 ```reveal
@@ -265,16 +279,42 @@ prompt: |-
   a) $8{,}3 - 2{,}74$  
   b) $10 - 3{,}65$
 hint: 'W przykładzie a) zapisz $8{,}3$ jako $8{,}30$. W przykładzie b) zapisz $10$ jako $10{,}00$.'
-answer: |-
-  a) $8{,}30 - 2{,}74$: pożyczamy z dziesiątych ($10 - 4 = 6$), potem z jedności ($12 - 7 = 5$), jedności $7 - 2 = 5$. Wynik: **$5{,}56$**. Sprawdzenie: $5{,}56 + 2{,}74 = 8{,}30$.  
-  b) $10{,}00 - 3{,}65$: rozmieniamy dziesiątkę kolejno aż do setnych ($9$ jedności, $9$ dziesiątych, $10$ setnych): $10 - 5 = 5$, $9 - 6 = 3$, $9 - 3 = 6$. Wynik: **$6{,}35$**. Sprawdzenie: $6{,}35 + 3{,}65 = 10{,}00$.
+steps:
+  - label: 'Podpunkt a) – Dopisujemy zero pomocnicze'
+    eq: '8{,}30 - 2{,}74'
+    op: 'Odejmujemy kolumnami z pożyczaniem od prawej'
+    why: 'Pożyczamy $1$ z dziesiątych ($10 - 4 = 6$), potem $1$ z jedności ($12 - 7 = 5$), a w jednościach zostaje $7 - 2 = 5$.'
+  - eq: '8{,}30 - 2{,}74 = 5{,}56'
+    op: 'Sprawdzamy wynik dodawaniem'
+    why: 'Suma różnicy i odjemnika musi wrócić dokładnie do liczby $8{,}30$.'
+  - eq: '5{,}56 + 2{,}74 = 8{,}30'
+  - label: 'Podpunkt b) – Zapisujemy $10$ z przecinkiem i dwoma zerami'
+    eq: '10{,}00 - 3{,}65'
+    op: 'Rozmieniamy dziesiątkę kolejno aż do setnych i odejmujemy'
+    why: 'Po rozmienieniu mamy $9$ jedności, $9$ dziesiątych i $10$ setnych: $10 - 5 = 5$, $9 - 6 = 3$ oraz $9 - 3 = 6$.'
+  - eq: '10{,}00 - 3{,}65 = 6{,}35'
+    op: 'Sprawdzamy wynik dodawaniem'
+    why: 'Dodając $6{,}35$ i $3{,}65$, powinniśmy otrzymać z powrotem $10{,}00$.'
+  - eq: '6{,}35 + 3{,}65 = 10{,}00'
+result: 'Wyniki: a) **$5{,}56$**, b) **$6{,}35$**. Oba sprawdzenia dodawaniem potwierdzają poprawność obliczeń!'
 ```
 
 ```reveal
 title: Zadanie 3 – znajdź błąd Stasia!
 prompt: 'Staś liczył w zeszycie $4{,}6 - 1{,}25$ i otrzymał wynik $3{,}45$. Bez liczenia słupka zgadnij, czy wynik jest za duży, czy za mały, a potem wskaż, gdzie Staś popełnił błąd.'
 hint: 'Sprawdź wynik Stasia dodawaniem: ile to $3{,}45 + 1{,}25$?'
-answer: 'Sprawdzamy: $3{,}45 + 1{,}25 = 4{,}70$, a powinno być $4{,}60$ – wynik Stasia jest więc **za duży o $0{,}10$**. Staś dopisał zero do $4{,}60$ i pożyczył $1$ z szóstki, żeby odjąć $10 - 5 = 5$, ale zapomniał zmniejszyć szóstkę na piątkę i odjął $6 - 2 = 4$ zamiast $5 - 2 = 3$! Poprawny wynik to **$3{,}35$**.'
+steps:
+  - label: 'Krok 1 – Sprawdzamy wynik Stasia dodawaniem'
+    eq: '3{,}45 + 1{,}25 = 4{,}70'
+    op: 'Porównujemy otrzymaną sumę z liczbą $4{,}60$'
+    why: 'Wyszło $4{,}70$ zamiast $4{,}60$, więc wynik Stasia jest za duży dokładnie o $0{,}10$.'
+  - label: 'Krok 2 – Wskazujemy błąd w słupku'
+    text: 'Staś dopisał zero do $4{,}60$ i pożyczył $1$ z szóstki, żeby odjąć $10 - 5 = 5$, ale **zapomniał zmniejszyć szóstkę na piątkę** i odjął $6 - 2 = 4$ zamiast $5 - 2 = 3$.'
+    op: 'Wykonujemy odejmowanie z uwzględnieniem pożyczki'
+    why: 'Gdy w kolumnie dziesiątych odejmiemy poprawnie $5 - 2 = 3$, dostaniemy właściwy wynik.'
+  - label: 'Krok 3 – Poprawny wynik'
+    eq: '4{,}60 - 1{,}25 = 3{,}35'
+result: 'Wynik Stasia jest **za duży o $0{,}10$**. Poprawny wynik tego odejmowania to **$3{,}35$**.'
 ```
 
 ## Sprawdź się
@@ -290,7 +330,26 @@ questions:
         feedback: 'Dziewięć dziesiątych plus cztery dziesiąte to trzynaście dziesiątych, czyli $1$ całość i $3$ dziesiąte!'
       - text: '$1{,}03$'
       - text: '$0{,}94$'
-    explanation: '$0{,}9 + 0{,}4 = \frac{9}{10} + \frac{4}{10} = \frac{13}{10} = 1\frac{3}{10} = 1{,}3$.'
+    explanation: |
+      Zamieniamy oba ułamki na dziesiąte części i dodajemy:
+
+      $$
+      0{,}9 + 0{,}4 = \frac{9}{10} + \frac{4}{10}
+      $$
+
+      $$
+      \frac{9}{10} + \frac{4}{10} = \frac{13}{10}
+      $$
+
+      Wyłączamy całość i zapisujemy z przecinkiem:
+
+      $$
+      \frac{13}{10} = 1\frac{3}{10}
+      $$
+
+      $$
+      1\frac{3}{10} = 1{,}3
+      $$
   - question: 'Ile to jest $2{,}5 + 0{,}34$?'
     options:
       - text: '$2{,}84$'
@@ -309,7 +368,18 @@ questions:
       - text: '$3{,}75$'
         feedback: 'Zapomniano zmniejszyć $4$ na $3$ po rozmienieniu jednej całości.'
       - text: '$2{,}85$'
-    explanation: 'Zapisujemy $4{,}00 - 1{,}25 = 2{,}75$. Sprawdzenie: $2{,}75 + 1{,}25 = 4{,}00$.'
+    explanation: |
+      Dopisujemy przecinek i dwa zera do czwórki, a potem odejmujemy:
+
+      $$
+      4{,}00 - 1{,}25 = 2{,}75
+      $$
+
+      Sprawdzenie dodawaniem:
+
+      $$
+      2{,}75 + 1{,}25 = 4{,}00
+      $$
   - question: 'Weronika miała $7{,}2\text{ m}$ wstążki. Odcięła kawałek o długości $1{,}65\text{ m}$. Ile wstążki jej zostało?'
     options:
       - text: '$5{,}55\text{ m}$'
@@ -318,7 +388,18 @@ questions:
         feedback: 'Pamiętaj o zmniejszeniu dwójki w częściach dziesiątych po pożyczeniu do setnych!'
       - text: '$6{,}45\text{ m}$'
       - text: '$5{,}45\text{ m}$'
-    explanation: '$7{,}20 - 1{,}65 = 5{,}55\text{ m}$. Sprawdzenie: $5{,}55 + 1{,}65 = 7{,}20$.'
+    explanation: |
+      Dopisujemy zero pomocnicze ($7{,}2 = 7{,}20$) i odejmujemy:
+
+      $$
+      7{,}20\text{ m} - 1{,}65\text{ m} = 5{,}55\text{ m}
+      $$
+
+      Sprawdzenie dodawaniem:
+
+      $$
+      5{,}55\text{ m} + 1{,}65\text{ m} = 7{,}20\text{ m}
+      $$
   - question: 'Zaznacz wszystkie działania, których wynik jest równy dokładnie $3$.'
     multiple: true
     options:

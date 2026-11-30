@@ -151,10 +151,21 @@ Zobacz, jak to działa na konkretnych przykładach:
 - **Woda ($\text{H}_2\text{O}$):** składa się z atomów **wodoru** i **tlenu**. W jednej cząsteczce są $2$ atomy wodoru i $1$ atom tlenu, więc stosunek liczbowy atomów wynosi $\text{H} : \text{O} = 2 : 1$.
 - **Amoniak ($\text{NH}_3$):** składa się z atomów **azotu** i **wodoru**. W jednej cząsteczce jest $1$ atom azotu i $3$ atomy wodoru, więc stosunek liczbowy atomów to $\text{N} : \text{H} = 1 : 3$.
 - **Kwas siarkowy(VI) ($\text{H}_2\text{SO}_4$):** składa się z **wodoru**, **siarki** i **tlenu**. Stosunek liczbowy atomów: $\text{H} : \text{S} : \text{O} = 2 : 1 : 4$ (nie da się już bardziej skrócić).
-- **Glukoza ($\text{C}_6\text{H}_{12}\text{O}_6$):** cukier prosty obecny w owocach i we krwi. Składa się z **węgla**, **wodoru** i **tlenu**. W jednej cząsteczce jest $6$ atomów węgla, $12$ atomów wodoru i $6$ atomów tlenu. Wszystkie trzy liczby dzielą się przez $6$, więc najprostszy stosunek liczbowy atomów wynosi:
-$$
-\text{C} : \text{H} : \text{O} = 6 : 12 : 6 = 1 : 2 : 1
-$$
+- **Glukoza ($\text{C}_6\text{H}_{12}\text{O}_6$):** cukier prosty obecny w owocach i we krwi. Składa się z **węgla**, **wodoru** i **tlenu**. W jednej cząsteczce jest $6$ atomów węgla, $12$ atomów wodoru i $6$ atomów tlenu – zobaczmy poniżej, jak skrócić ten stosunek do najprostszej postaci.
+
+```derivation
+title: Skracanie stosunku liczbowego atomów w glukozie
+intro: 'Wyznaczamy najprostszy stosunek liczbowy atomów w jednej cząsteczce glukozy ($\text{C}_6\text{H}_{12}\text{O}_6$).'
+steps:
+  - label: 'Krok 1 – Odczytujemy indeksy dolne ze wzoru'
+    text: 'Z zapisu $\text{C}_6\text{H}_{12}\text{O}_6$ odczytujemy liczby atomów w jednej cząsteczce:'
+    eq: '\text{C} : \text{H} : \text{O} = 6 : 12 : 6'
+    op: 'Dzielimy wszystkie trzy liczby przez ich wspólny dzielnik $6$'
+    why: 'Najprostszy stosunek liczbowy zapisujemy za pomocą najmniejszych możliwych liczb całkowitych – tak samo jak przy skracaniu ułamków.'
+  - label: 'Krok 2 – Najprostszy stosunek liczbowy'
+    eq: '\text{C} : \text{H} : \text{O} = 1 : 2 : 1'
+result: 'W glukozie najprostszy stosunek liczbowy atomów wynosi $\text{C} : \text{H} : \text{O} = 1 : 2 : 1$.'
+```
 
 ```callout
 kind: zapamietaj
@@ -162,12 +173,32 @@ title: Liczba atomów w cząsteczce a stosunek liczbowy
 text: 'Zapis $\text{C}_6\text{H}_{12}\text{O}_6$ mówi, że w **jednej cząsteczce** glukozy siedzi dokładnie $6$ atomów węgla, $12$ wodoru i $6$ tlenu (łącznie $24$ atomy). Natomiast **najprostszy stosunek liczbowy** tych atomów to $1 : 2 : 1$ – oznacza on, że na każdy $1$ atom węgla przypadają $2$ atomy wodoru i $1$ atom tlenu.'
 ```
 
-Czasem we wzorze ten sam pierwiastek pojawia się w dwóch miejscach, bo wzór podpowiada fragment budowy cząsteczki – na przykład w **kwasie octowym** ($\text{CH}_3\text{COOH}$). Wtedy przed policzeniem stosunku wystarczy **zsumować wszystkie atomy tego samego pierwiastka**:
-- węgiel ($\text{C}$): $1 + 1 = 2$ atomy,
-- wodór ($\text{H}$): $3 + 1 = 4$ atomy,
-- tlen ($\text{O}$): $1 + 1 = 2$ atomy.
+Czasem we wzorze ten sam pierwiastek pojawia się w dwóch miejscach, bo wzór podpowiada fragment budowy cząsteczki – na przykład w **kwasie octowym** ($\text{CH}_3\text{COOH}$). Wtedy przed policzeniem stosunku wystarczy **zsumować wszystkie atomy tego samego pierwiastka**.
 
-Stosunek liczbowy atomów w kwasie octowym to $\text{C} : \text{H} : \text{O} = 2 : 4 : 2 = 1 : 2 : 1$. Zauważ, jak ciekawy wniosek z tego płynie: glukoza i kwas octowy mają dokładnie taki sam najprostszy stosunek liczbowy atomów ($1 : 2 : 1$), ale zupełnie inną liczbę atomów w cząsteczce i inną budowę – jedna jest słodkim cukrem, a druga kwaśnym octem!
+```derivation
+title: Stosunek liczbowy atomów w kwasie octowym
+intro: 'Wzór $\text{CH}_3\text{COOH}$ zapisuje ten sam pierwiastek w kilku miejscach – najpierw sumujemy atomy każdego rodzaju, a potem skracamy stosunek.'
+steps:
+  - label: 'Krok 1 – Sumujemy atomy każdego pierwiastka'
+    text: 'Pamiętamy, że brak indeksu oznacza $1$ atom. Liczymy oddzielnie węgiel, wodór i tlen:'
+    eq: |
+      \begin{aligned}
+      \text{C}: &\; 1 + 1 = 2 \\
+      \text{H}: &\; 3 + 1 = 4 \\
+      \text{O}: &\; 1 + 1 = 2
+      \end{aligned}
+    op: 'Zapisujemy stosunek liczbowy atomów w jednej cząsteczce'
+    why: 'Zestawiamy policzone liczby w kolejności pierwiastków $\text{C} : \text{H} : \text{O}$.'
+  - label: 'Krok 2 – Stosunek przed skróceniem'
+    eq: '\text{C} : \text{H} : \text{O} = 2 : 4 : 2'
+    op: 'Dzielimy wszystkie trzy liczby przez wspólny dzielnik $2$'
+    why: 'Wszystkie trzy liczby są parzyste, więc po podzieleniu przez $2$ dostaniemy najprostszy stosunek liczbowy.'
+  - label: 'Krok 3 – Najprostszy stosunek liczbowy'
+    eq: '\text{C} : \text{H} : \text{O} = 1 : 2 : 1'
+result: 'W kwasie octowym najprostszy stosunek liczbowy atomów wynosi $\text{C} : \text{H} : \text{O} = 1 : 2 : 1$.'
+```
+
+Zauważ, jak ciekawy wniosek z tego płynie: glukoza i kwas octowy mają dokładnie taki sam najprostszy stosunek liczbowy atomów ($1 : 2 : 1$), ale zupełnie inną liczbę atomów w cząsteczce i inną budowę – jedna jest słodkim cukrem, a druga kwaśnym octem!
 
 ```steps
 title: Jak odczytać wzór sumaryczny krok po kroku
@@ -204,21 +235,77 @@ pairs:
 title: Zadanie 1 – rozszyfruj skład i stosunek
 prompt: 'Podaj nazwy pierwiastków budujących podane cząsteczki oraz wyznacz ich najprostszy stosunek liczbowy atomów: (a) metan $\text{CH}_4$, (b) tlenek siarki(VI) $\text{SO}_3$, (c) etan $\text{C}_2\text{H}_6$.'
 hint: 'W podpunkcie (c) zwróć uwagę, że obie liczby w stosunku są parzyste – można je skrócić!'
-answer: '**(a)** $\text{CH}_4$: węgiel i wodór; stosunek $\text{C} : \text{H} = 1 : 4$. **(b)** $\text{SO}_3$: siarka i tlen; stosunek $\text{S} : \text{O} = 1 : 3$. **(c)** $\text{C}_2\text{H}_6$: węgiel i wodór; w cząsteczce są $2$ atomy węgla i $6$ wodoru, więc po skróceniu przez $2$ stosunek wynosi $\text{C} : \text{H} = 2 : 6 = 1 : 3$.'
+steps:
+  - label: 'Podpunkt (a) – Metan ($\text{CH}_4$)'
+    text: 'Pierwiastki: **węgiel** i **wodór**. W cząsteczce jest $1$ atom węgla i $4$ atomy wodoru (nie da się już skrócić):'
+    eq: '\text{C} : \text{H} = 1 : 4'
+    op: 'Przechodzimy do podpunktu (b) i odczytujemy indeksy w $\text{SO}_3$'
+    why: 'Brak cyfry za symbolem siarki oznacza $1$ atom, a indeks $3$ przy tlenie oznacza $3$ atomy tlenu.'
+  - label: 'Podpunkt (b) – Tlenek siarki(VI) ($\text{SO}_3$)'
+    text: 'Pierwiastki: **siarka** i **tlen**. Liczby $1$ i $3$ nie mają wspólnego dzielnika większego od $1$:'
+    eq: '\text{S} : \text{O} = 1 : 3'
+    op: 'W podpunkcie (c) zapisujemy najpierw indeksy etanu ($\text{C}_2\text{H}_6$) bez skracania'
+    why: 'Zanim skrócimy stosunek, najbezpieczniej odczytać dokładne liczby atomów w jednej cząsteczce.'
+  - label: 'Podpunkt (c) – Etan ($\text{C}_2\text{H}_6$), stosunek przed skróceniem'
+    text: 'Pierwiastki: **węgiel** i **wodór**. W jednej cząsteczce są $2$ atomy węgla i $6$ atomów wodoru:'
+    eq: '\text{C} : \text{H} = 2 : 6'
+    op: 'Dzielimy obie liczby przez wspólny dzielnik $2$'
+    why: 'Obie liczby są parzyste, więc po podzieleniu przez $2$ otrzymujemy najprostszy stosunek liczbowy.'
+  - label: 'Podpunkt (c) – Najprostszy stosunek w etanie'
+    eq: '\text{C} : \text{H} = 1 : 3'
+result: '(a) węgiel i wodór, $\text{C} : \text{H} = 1 : 4$; (b) siarka i tlen, $\text{S} : \text{O} = 1 : 3$; (c) węgiel i wodór, $\text{C} : \text{H} = 1 : 3$.'
 ```
 
 ```reveal
 title: Zadanie 2 – liczenie atomów ze współczynnikiem
 prompt: 'Ile osobnych cząsteczek i ile łącznie atomów każdego pierwiastka opisują zapisy: (a) $4\ \text{NH}_3$, (b) $5\ \text{CO}_2$, (c) $2\ \text{H}_3\text{PO}_4$?'
 hint: 'Współczynnik z przodu mnoży każdy indeks dolny we wzorze (pamiętaj o niewidocznych jedynkach!).'
-answer: '**(a)** $4\ \text{NH}_3$: $4$ cząsteczki amoniaku; łącznie $4 \cdot 1 = 4$ atomy azotu i $4 \cdot 3 = 12$ atomów wodoru. **(b)** $5\ \text{CO}_2$: $5$ cząsteczek tlenku węgla(IV); łącznie $5 \cdot 1 = 5$ atomów węgla i $5 \cdot 2 = 10$ atomów tlenu. **(c)** $2\ \text{H}_3\text{PO}_4$: $2$ cząsteczki kwasu fosforowego(V); łącznie $2 \cdot 3 = 6$ atomów wodoru, $2 \cdot 1 = 2$ atomy fosforu i $2 \cdot 4 = 8$ atomów tlenu.'
+steps:
+  - label: 'Podpunkt (a) – $4\ \text{NH}_3$ ($4$ cząsteczki amoniaku)'
+    text: 'Mnożymy każdy indeks przez współczynnik $4$ (przy azocie stoi niewidoczna jedynka):'
+    eq: |
+      \begin{aligned}
+      \text{N}: &\; 4 \cdot 1 = 4 \\
+      \text{H}: &\; 4 \cdot 3 = 12
+      \end{aligned}
+    op: 'Przechodzimy do podpunktu (b) i mnożymy indeksy w $\text{CO}_2$ przez $5$'
+    why: 'Współczynnik $5$ oznacza pięć osobnych cząsteczek tlenku węgla(IV), więc każdą liczbę atomów w cząsteczce bierzemy $5$ razy.'
+  - label: 'Podpunkt (b) – $5\ \text{CO}_2$ ($5$ cząsteczek tlenku węgla(IV))'
+    eq: |
+      \begin{aligned}
+      \text{C}: &\; 5 \cdot 1 = 5 \\
+      \text{O}: &\; 5 \cdot 2 = 10
+      \end{aligned}
+    op: 'Przechodzimy do podpunktu (c) i mnożymy wszystkie trzy indeksy w $\text{H}_3\text{PO}_4$ przez $2$'
+    why: 'Współczynnik przed wzorem działa jak liczba przed nawiasem – mnoży indeks każdego pierwiastka w cząsteczce.'
+  - label: 'Podpunkt (c) – $2\ \text{H}_3\text{PO}_4$ ($2$ cząsteczki kwasu fosforowego(V))'
+    eq: |
+      \begin{aligned}
+      \text{H}: &\; 2 \cdot 3 = 6 \\
+      \text{P}: &\; 2 \cdot 1 = 2 \\
+      \text{O}: &\; 2 \cdot 4 = 8
+      \end{aligned}
+result: '(a) $4$ cząsteczki: $4\ \text{N}$ i $12\ \text{H}$; (b) $5$ cząsteczek: $5\ \text{C}$ i $10\ \text{O}$; (c) $2$ cząsteczki: $6\ \text{H}$, $2\ \text{P}$ i $8\ \text{O}$.'
 ```
 
 ```reveal
 title: Zadanie 3 – zagadkowy etanol
 prompt: 'Wzór etanolu (składnika m.in. płynów dezynfekujących) zapisuje się często jako $\text{C}_2\text{H}_5\text{OH}$. Z ilu pierwiastków i ilu łącznie atomów składa się jedna cząsteczka etanolu? Podaj stosunek liczbowy atomów $\text{C} : \text{H} : \text{O}$.'
 hint: 'Policz uważnie wszystkie atomy wodoru – pojawiają się w dwóch miejscach wzoru!'
-answer: 'Cząsteczka etanolu składa się z **3 pierwiastków**: węgla, wodoru i tlenu. Mamy $2$ atomy węgla, $5 + 1 = 6$ atomów wodoru i $1$ atom tlenu, czyli łącznie **$9$ atomów** w jednej cząsteczce. Stosunek liczbowy atomów wynosi $\text{C} : \text{H} : \text{O} = 2 : 6 : 1$ (nie da się go skrócić, bo tlenu jest $1$).'
+steps:
+  - label: 'Krok 1 – Pierwiastki i suma atomów wodoru'
+    text: 'We wzorze $\text{C}_2\text{H}_5\text{OH}$ występują **$3$ pierwiastki**: węgiel, wodór i tlen. Atomy wodoru zapisano w dwóch miejscach, więc najpierw je sumujemy:'
+    eq: '5 + 1 = 6'
+    op: 'Dodajemy liczby atomów wszystkich trzech pierwiastków'
+    why: 'Mamy $2$ atomy węgla, $6$ atomów wodoru i $1$ atom tlenu – ich suma da łączną liczbę atomów w jednej cząsteczce.'
+  - label: 'Krok 2 – Łączna liczba atomów w cząsteczce'
+    eq: '2 + 6 + 1 = 9'
+    op: 'Zestawiamy policzone liczby w stosunek $\text{C} : \text{H} : \text{O}$'
+    why: 'Sprawdzamy na koniec, czy liczby atomów mają wspólny dzielnik większy od $1$.'
+  - label: 'Krok 3 – Stosunek liczbowy atomów'
+    eq: '\text{C} : \text{H} : \text{O} = 2 : 6 : 1'
+    note: 'Stosunku nie da się skrócić, ponieważ atom tlenu jest tylko jeden.'
+result: 'Jedna cząsteczka etanolu składa się z **$3$ pierwiastków** i łącznie **$9$ atomów**, a stosunek liczbowy atomów to $\text{C} : \text{H} : \text{O} = 2 : 6 : 1$.'
 ```
 
 ## Sprawdź się
@@ -261,7 +348,18 @@ questions:
         feedback: 'Wszystkie trzy liczby (6, 12 i 6) dzielą się przez 6 – warto skrócić stosunek do najprostszych liczb całkowitych.'
       - text: '2 : 1 : 2'
         feedback: 'Sprawdź kolejność pierwiastków: wodoru jest dwa razy więcej niż węgla i tlenu, więc największa liczba stoi w środku.'
-    explanation: 'Dzielimy 6 : 12 : 6 przez wspólny dzielnik 6 i otrzymujemy najprostszy stosunek C : H : O = 1 : 2 : 1.'
+    explanation: |
+      Ze wzoru $\text{C}_6\text{H}_{12}\text{O}_6$ odczytujemy najpierw liczby atomów w jednej cząsteczce:
+
+      $$
+      \text{C} : \text{H} : \text{O} = 6 : 12 : 6
+      $$
+
+      Dzielimy wszystkie trzy liczby przez wspólny dzielnik $6$:
+
+      $$
+      \text{C} : \text{H} : \text{O} = 1 : 2 : 1
+      $$
   - question: 'Jakie pierwiastki tworzą cząsteczkę o wzorze CO oraz atom o symbolu Co?'
     options:
       - text: 'CO budują węgiel i tlen, a Co to pojedynczy atom kobaltu.'

@@ -102,10 +102,10 @@ Popatrz, jak w tabeli rzędów zapisujemy liczbę **$23{,}47$**:
 
 Co oznacza każda z cyfr liczby $23{,}47$?
 
-- **2** dziesiątki $= 20$,
-- **3** jedności $= 3$,
-- **4** części dziesiąte $= \frac{4}{10} = 0{,}4$ (cztery paski),
-- **7** części setnych $= \frac{7}{100} = 0{,}07$ (siedem małych kostek).
+- **2** dziesiątki – to $20$,
+- **3** jedności – to $3$,
+- **4** części dziesiąte – to $\frac{4}{10}$, czyli $0{,}4$ (cztery paski),
+- **7** części setnych – to $\frac{7}{100}$, czyli $0{,}07$ (siedem małych kostek).
 
 Razem mamy $23$ całości i $47$ małych kostek ze stu, czyli czytamy: **dwadzieścia trzy całe i czterdzieści siedem setnych** (albo krótko: dwadzieścia trzy i czterdzieści siedem setnych).
 
@@ -144,7 +144,7 @@ $$
 0{,}4 = 0{,}40
 $$
 
-Tak samo działa to z całościami: $3 = 3{,}0 = 3{,}00$. Gdy na cenie widnieje **4,50 zł**, oznacza to dokładnie tyle samo, co **4,5 zł** – czyli 4 złote i 50 groszy.
+Tak samo działa to z całościami: liczba $3$ ma dokładnie taką samą wartość jak $3{,}0$ oraz $3{,}00$. Gdy na cenie widnieje **4,50 zł**, oznacza to dokładnie tyle samo, co **4,5 zł** – czyli 4 złote i 50 groszy.
 
 ```callout
 kind: zapamietaj
@@ -175,14 +175,45 @@ pairs:
 title: Zadanie 1 – wartość cyfry
 prompt: 'Wypisz wartość każdej cyfry w liczbie $14{,}08$. Ile w niej jest dziesiątek, jedności, części dziesiątych i części setnych?'
 hint: 'Wpisz liczbę w myślach do tabeli: przed przecinkiem stoją dziesiątki i jedności, po przecinku części dziesiąte i setne.'
-answer: 'W liczbie $14{,}08$ mamy: **1** dziesiątkę ($10$), **4** jedności ($4$), **0** części dziesiątych ($0$) oraz **8** części setnych ($0{,}08$). Można zapisać rozkład: $14{,}08 = 10 + 4 + 0{,}08$.'
+steps:
+  - label: 'Krok 1 – Całości (przed przecinkiem)'
+    text: 'Przed przecinkiem stoi liczba $14$: mamy **1** dziesiątkę ($10$) oraz **4** jedności ($4$).'
+    eq: '10 + 4 = 14'
+    op: 'Odczytujemy cyfry po przecinku (części dziesiąte i setne)'
+    why: 'Pierwsza cyfra po przecinku oznacza części dziesiąte, a druga – części setne.'
+  - label: 'Krok 2 – Części ułamkowe (po przecinku)'
+    text: 'Mamy **0** części dziesiątych ($0$) oraz **8** części setnych ($\frac{8}{100}$, czyli $0{,}08$).'
+    eq: '0 + 0{,}08 = 0{,}08'
+    op: 'Zapisujemy pełny rozkład liczby $14{,}08$'
+    why: 'Łączymy wartości wszystkich rzędów w jedną sumę.'
+  - label: 'Krok 3 – Rozkład liczby'
+    eq: '14{,}08 = 10 + 4 + 0{,}08'
+result: 'Liczba $14{,}08$ ma **$1$ dziesiątkę**, **$4$ jedności**, **$0$ części dziesiątych** oraz **$8$ części setnych**.'
 ```
 
 ```reveal
 title: Zadanie 2 – zagadki z zerami
 prompt: 'Które zera w liczbach $0{,}50$, $3{,}05$, $20{,}40$, $0{,}08$ można skreślić bez zmiany wartości liczby? Zapisz każdą z tych liczb najkrócej, jak się da.'
 hint: 'Wolno skreślić wyłącznie zera stojące na samym końcu po przecinku.'
-answer: 'W $0{,}50$ skreślamy ostatnie zero i otrzymujemy **$0{,}5$**. W $3{,}05$ zero stoi przed piątką, więc **nie wolno** go skreślić (zostaje $3{,}05$). W $20{,}40$ skreślamy tylko zero za czwórką (zera w $20$ nie ruszamy!) i mamy **$20{,}4$**. W $0{,}08$ nie wolno skreślić żadnego zera (zostaje $0{,}08$).'
+steps:
+  - label: 'Liczba $0{,}50$'
+    eq: '0{,}50 = 0{,}5'
+    op: 'Sprawdzamy liczbę $3{,}05$'
+    why: 'W liczbie $0{,}50$ ostatnie zero stoi na samym końcu po przecinku, więc można je skreślić.'
+  - label: 'Liczba $3{,}05$'
+    text: 'Zero stoi **przed** piątką i pilnuje pustego miejsca części dziesiątych – nie wolno go skreślić.'
+    eq: '3{,}05'
+    op: 'Sprawdzamy liczbę $20{,}40$'
+    why: 'W liczbie $20{,}40$ występują dwa zera – sprawdzamy uważnie, gdzie stoi każde z nich.'
+  - label: 'Liczba $20{,}40$'
+    eq: '20{,}40 = 20{,}4'
+    note: 'Zera w liczbie całkowitej $20$ nie wolno ruszać! Skreślamy wyłącznie ostatnie zero po przecinku.'
+    op: 'Sprawdzamy liczbę $0{,}08$'
+    why: 'Patrzymy, czy w $0{,}08$ którekolwiek zero stoi na końcu po przecinku.'
+  - label: 'Liczba $0{,}08$'
+    text: 'Żadne zero nie stoi na samym końcu po przecinku – oba pilnują swoich rzędów, więc nie wolno ich skreślić.'
+    eq: '0{,}08'
+result: 'Najkrótsze zapisy tych liczb to kolejno: **$0{,}5$**, **$3{,}05$**, **$20{,}4$** oraz **$0{,}08$**.'
 ```
 
 ## Sprawdź się

@@ -42,7 +42,7 @@ controls:
     options: [{ value: zakres, label: cały wykres }, { value: min, label: tylko najlepszy dzień }, { value: max, label: tylko najgorszy dzień }]
 steps:
   - title: Fakt, który każdy może sprawdzić
-    text: 'Dzień 0: Ziemia i Mars są po tej samej stronie Słońca, ok. $56$ mln km od siebie. Fala radiowa leci z prędkością $c \approx 300\,000\ \text{km/s}$, więc $t = s : c = 55\,700\,000\ \text{km} : 300\,000\ \text{km/s} \approx 186\ \text{s} \approx 3{,}1\ \text{min}$. To **fakt** – każdy może go przeliczyć.'
+    text: 'Dzień 0: Ziemia i Mars są po tej samej stronie Słońca, w odległości $s \approx 55\,700\,000\ \text{km}$ (ok. $56$ mln km). Fala radiowa leci z prędkością $c \approx 300\,000\ \text{km/s}$, więc ze wzoru $t = s : c$ dostajemy ok. $186\ \text{s}$, czyli $3{,}1\ \text{min}$. To **fakt** – każdy może go przeliczyć.'
     state: { dzien: 0, wybor: zakres }
   - title: Planety się rozjeżdżają
     text: 'Ziemia okrąża Słońce prawie dwa razy szybciej niż Mars i wyprzedza go. Nieco ponad rok później Mars jest po drugiej stronie Słońca: ok. $400$ mln km od Ziemi, a sygnał leci ponad $22$ minuty.'
@@ -84,6 +84,24 @@ parts:
   - id: zakres
     name: Najkrótszy i najdłuższy czas
     text: 'Skrajne wartości z wykresu. Cytowanie tylko jednej z nich, bez reszty danych, to wybiórcze dane.'
+```
+
+```derivation
+title: 'Sprawdzenie faktu z dnia 0: ile leci sygnał z Marsa?'
+intro: 'Przeliczmy krok po kroku czas lotu fali radiowej w dniu najbliższego zbliżenia Ziemi i Marsa ($s \approx 55\,700\,000\ \text{km}$).'
+steps:
+  - label: 'Krok 1 – Wzór na czas lotu sygnału'
+    eq: 't = \frac{s}{c}'
+    op: 'Podstawiamy odległość $s \approx 55\,700\,000\ \text{km}$ i prędkość światła $c \approx 300\,000\ \text{km/s}$'
+    why: 'Fale radiowe biegną w próżni ze stałą prędkością światła, więc czas wyznaczamy jak w ruchu jednostajnym: dzielimy drogę przez prędkość.'
+  - eq: 't = \frac{55\,700\,000\ \text{km}}{300\,000\ \text{km/s}}'
+    op: 'Skracamy pięć zer w liczniku i mianowniku i dzielimy $557 : 3$'
+    why: 'Podzielenie góry i dołu ułamka przez $100\,000$ upraszcza rachunek, a kilometry się skracają i zostają sekundy.'
+  - eq: 't \approx 186\ \text{s}'
+    op: 'Zamieniamy sekundy na minuty (dzielimy przez $60$)'
+    why: 'Jedna minuta to $60\ \text{s}$, więc wynik w minutach łatwiej porównać z całym wykresem opóźnień.'
+  - eq: 't \approx \frac{186}{60}\ \text{min} = 3{,}1\ \text{min}'
+result: 'W dniu największego zbliżenia sygnał z Marsa leci w jedną stronę około **$3{,}1\ \text{min}$** – to weryfikowalny fakt fizyczny, ale podany bez reszty zakresu (aż do $22\ \text{min}$) staje się wybiórczą daną.'
 ```
 
 W debacie wolno – a nawet trzeba – bronić opinii, ale **dobra opinia stoi na twardych faktach**, a nie na manipulacjach i **błędach logicznych**. Poznaj pięć najczęstszych pułapek, które łatwo rozbroić w trakcie dyskusji:
@@ -186,7 +204,7 @@ title: Trening krytycznego czytania – rozłóż krótki wpis z sieci
 prompt: 'Przeczytaj wpis z mediów społecznościowych: *„Nowe centra danych AI zużywają miliony kilowatogodzin rocznie. To dowód, że sztuczna inteligencja jest największym zagrożeniem dla planety i trzeba ją całkowicie wyłączyć!”* Wskaż w tej wypowiedzi: (1) element faktu, (2) opinię, (3) błąd logiczny lub brakującą informację.'
 hint: 'Zastanów się, czy sama fraza „miliony kilowatogodzin” bez punktu odniesienia wystarcza do wyciągnięcia tak skrajnego wniosku.'
 answer: |
-  1. **Element faktu:** Duże centra danych rzeczywiście zużywają miliony kilowatogodzin energii elektrycznej rocznie (dla porównania: obiekt o stałej mocy $10\ \text{MW}$ w ciągu roku zużywa $10\,000\ \text{kW} \cdot 8760\ \text{h} = 87{,}6\ \text{mln kWh}$).
+  1. **Element faktu:** Duże centra danych rzeczywiście zużywają miliony kilowatogodzin energii elektrycznej rocznie (dla porównania: obiekt o stałej mocy $10\ \text{MW}$, czyli $10\,000\ \text{kW}$, w ciągu roku liczącego $8760\ \text{h}$ zużywa $10\,000\ \text{kW} \cdot 8760\ \text{h} = 87{,}6\ \text{mln kWh}$).
   2. **Opinia:** Stwierdzenie, że AI jest „największym zagrożeniem dla planety” i „trzeba ją całkowicie wyłączyć”.
   3. **Braki i błędy logiczne:**
      - **Brak skali porównawczej (wybiórcze dane):** „miliony kWh” brzmią groźnie, ale nie podano, jaki to procent światowego zużycia energii (wobec transportu, ogrzewania czy przemysłu) ani z jakich źródeł (węgiel czy OZE) pochodzi prąd.

@@ -220,16 +220,32 @@ pairs:
 
 ```reveal
 title: Zadanie 1 – cięcie prostokąta
-prompt: Maja wycięła z papieru prostokąt o bokach 9 cm i 3 cm. Chce go pociąć prostymi cięciami na jednakowe kwadraty o jak największym boku, tak aby nic nie zostało. Ile kwadratów otrzyma i jaki będzie bok każdego z nich?
-hint: Największy możliwy bok kwadratu nie może przekraczać krótszego boku prostokąta. Sprawdź, ile razy 3 cm mieści się w 9 cm.
-answer: 'Krótszy bok prostokąta ma **3 cm**, więc bok największego kwadratu również wyniesie **3 cm**. Dłuższy bok ma 9 cm, a $9 : 3 = 3$. Maja otrzyma dokładnie **3 jednakowe kwadraty** o boku **3 cm**.'
+prompt: 'Maja wycięła z papieru prostokąt o bokach $9\text{ cm}$ i $3\text{ cm}$. Chce go pociąć prostymi cięciami na jednakowe kwadraty o jak największym boku, tak aby nic nie zostało. Ile kwadratów otrzyma i jaki będzie bok każdego z nich?'
+hint: 'Największy możliwy bok kwadratu nie może przekraczać krótszego boku prostokąta. Sprawdź, ile razy 3 cm mieści się w 9 cm.'
+steps:
+  - label: 'Krok 1 – Wyznaczenie największego boku kwadratu'
+    text: 'Kwadrat musi zmieścić się w szerokości prostokąta, więc jego bok jest równy krótszemu bokowi prostokąta.'
+    eq: 'a = 3\text{ cm}'
+    op: 'Dzielimy dłuższy bok prostokąta ($9\text{ cm}$) przez bok kwadratu ($3\text{ cm}$)'
+    why: 'Dzielenie pokaże, ile jednakowych kwadratów zmieści się obok siebie wzdłuż dłuższego boku bez żadnych resztek.'
+  - label: 'Krok 2 – Liczba otrzymanych kwadratów'
+    eq: '9\text{ cm} : 3\text{ cm} = 3'
+result: 'Maja otrzyma dokładnie **$3$ jednakowe kwadraty** o boku **$3\text{ cm}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – zagadka z przekątnymi
-prompt: Przekątne prostokąta przecięły się w punkcie $S$. Odcinek od wierzchołka $A$ do punktu $S$ ma długość 4 cm. Jaką długość ma każda z dwóch przekątnych tego prostokąta?
-hint: Pamiętaj, że przekątne prostokąta są równe i dzielą się dokładnie na połowy!
-answer: 'Punkt $S$ dzieli przekątną na dwie równe części, więc cała pierwsza przekątna ma $2 \cdot 4\text{ cm} = 8\text{ cm}$. Ponieważ obie przekątne prostokąta mają tę samą długość, **każda przekątna ma 8 cm**.'
+prompt: 'Przekątne prostokąta przecięły się w punkcie $S$. Odcinek od wierzchołka $A$ do punktu $S$ ma długość $4\text{ cm}$. Jaką długość ma każda z dwóch przekątnych tego prostokąta?'
+hint: 'Pamiętaj, że przekątne prostokąta są równe i dzielą się dokładnie na połowy!'
+steps:
+  - label: 'Krok 1 – Długość pierwszej przekątnej'
+    text: 'Punkt $S$ dzieli przekątną $AC$ dokładnie na połowy, więc cała przekątna jest dwa razy dłuższa od odcinka $AS$.'
+    eq: 'AC = 2 \cdot 4\text{ cm} = 8\text{ cm}'
+    op: 'Korzystamy z własności równości przekątnych prostokąta'
+    why: 'W każdym prostokącie obie przekątne mają dokładnie tę samą długość.'
+  - label: 'Krok 2 – Długość drugiej przekątnej'
+    eq: 'BD = 8\text{ cm}'
+result: '**Każda z dwóch przekątnych ma długość $8\text{ cm}$.**'
 ```
 
 ```reveal
@@ -283,7 +299,7 @@ questions:
       - text: Prostokąt, ale już nie kwadrat.
         feedback: Obrót nie zmienia długości boków – wszystkie cztery nadal są równe!
       - text: Pięciokąt.
-  - question: Zaznacz wszystkie zdania prawdziwe o prostokącie $ABCD$.
+  - question: 'Zaznacz wszystkie zdania prawdziwe o prostokącie $ABCD$.'
     multiple: true
     options:
       - text: Boki przeciwległe są do siebie równoległe.

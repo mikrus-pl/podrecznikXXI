@@ -156,21 +156,56 @@ Spróbuj rozwiązać każde zadanie samodzielnie na kartce, zanim odsłonisz roz
 title: Zadanie 1 – jeden kąt zdradza pozostałe trzy
 prompt: 'Jeden z kątów równoległoboku ma miarę $64^\circ$. Oblicz miary pozostałych trzech kątów tego równoległoboku.'
 hint: 'Kąt naprzeciwko jest równy podanemu, a dwa kąty sąsiednie (przy jednym boku) dopełniają go do $180^\circ$.'
-answer: 'Kąt przeciwległy do podanego również ma **$64^\circ$**. Kąt sąsiedni przy tym samym boku ma miarę $180^\circ - 64^\circ = 116^\circ$, a naprzeciwko niego leży drugi kąt o mierze **$116^\circ$**. Cztery kąty tego równoległoboku to: **$64^\circ, 116^\circ, 64^\circ, 116^\circ$**.'
+steps:
+  - label: 'Krok 1 – Kąt przeciwległy'
+    text: 'W równoległoboku kąty leżące naprzeciwko siebie mają równe miary:'
+    eq: '\gamma = 64^\circ'
+    op: 'Obliczamy kąt sąsiedni (przy tym samym boku)'
+    why: 'Dwa sąsiednie kąty równoległoboku zawsze dają razem $180^\circ$.'
+  - label: 'Krok 2 – Kąt sąsiedni'
+    eq: '\beta = 180^\circ - 64^\circ = 116^\circ'
+    op: 'Wyznaczamy czwarty kąt (naprzeciwko kąta $\beta$)'
+    why: 'Kąt przeciwległy do kąta rozwartego $116^\circ$ również ma $116^\circ$.'
+  - label: 'Krok 3 – Drugi kąt rozwarty'
+    eq: '\delta = 116^\circ'
+result: '**Odpowiedź:** Cztery kąty tego równoległoboku mają miary **$64^\circ, 116^\circ, 64^\circ, 116^\circ$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – obwód równoległoboku i rombu
 prompt: 'Obwód równoległoboku wynosi 36 cm, a jeden z jego boków ma 11 cm. Oblicz długość sąsiedniego boku. Następnie sprawdź, jaką długość boku miałby romb o takim samym obwodzie 36 cm.'
 hint: 'W równoległoboku dwa sąsiednie boki dają dokładnie połowę obwodu! A w rombie wszystkie cztery boki są równe.'
-answer: 'Połowa obwodu równoległoboku to $36\text{ cm} : 2 = 18\text{ cm}$, czyli tyle wynosi suma dwóch sąsiednich boków. Drugi bok równoległoboku ma więc $18\text{ cm} - 11\text{ cm} = 7\text{ cm}$. W rombie o obwodzie 36 cm wszystkie cztery boki są jednakowe, więc jeden bok ma $36\text{ cm} : 4 = 9\text{ cm}$.'
+steps:
+  - label: 'Równoległobok – Połowa obwodu (suma dwóch sąsiednich boków)'
+    eq: 'a + b = 36\text{ cm} : 2 = 18\text{ cm}'
+    op: 'Odejmujemy znany bok $11\text{ cm}$ od połowy obwodu'
+    why: 'W równoległoboku są dwie pary równych boków, więc suma dwóch sąsiednich boków to dokładnie pół obwodu.'
+  - label: 'Równoległobok – Długość drugiego boku'
+    eq: 'b = 18\text{ cm} - 11\text{ cm} = 7\text{ cm}'
+  - label: 'Romb – Długość jednego boku'
+    text: 'Wszystkie cztery boki rombu są jednakowej długości, więc dzielimy obwód przez $4$:'
+    eq: 'a_{\text{rombu}} = 36\text{ cm} : 4 = 9\text{ cm}'
+result: '**Odpowiedź:** Sąsiedni bok równoległoboku ma **$7\text{ cm}$**, a bok rombu o tym samym obwodzie ma **$9\text{ cm}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – kąt między przekątną a bokiem rombu
 prompt: 'W rombie $ABCD$ kąt ostry przy wierzchołku $A$ wynosi $70^\circ$. Przekątne $AC$ i $BD$ przecinają się w punkcie $S$. Jakie miary mają kąty jednego z czterech małych trójkątów (np. trójkąta $ABS$)?'
 hint: 'Pamiętaj o dwóch supermocach przekątnych rombu: przecinają się pod kątem prostym ($90^\circ$) i dzielą kąty rombu na połowy!'
-answer: 'Przy punkcie $S$ przekątne rombu tworzą **kąt prosty $90^\circ$**. Przekątna $AC$ dzieli kąt przy wierzchołku $A$ ($70^\circ$) na pół, więc kąt $\angle BAS = 70^\circ : 2 = 35^\circ$. Trzeci kąt w trójkącie prostokątnym $ABS$ (kąt $\angle ABS$) ma $90^\circ - 35^\circ = 55^\circ$ (zauważ, że cały kąt rozwarty rombu przy wierzchołku $B$ ma $180^\circ - 70^\circ = 110^\circ$, a jego połowa to właśnie $55^\circ$!). Kąty trójkąta $ABS$ to **$90^\circ, 35^\circ, 55^\circ$**.'
+steps:
+  - label: 'Krok 1 – Kąt przy punkcie przecięcia przekątnych ($S$)'
+    text: 'Przekątne rombu przecinają się pod kątem prostym:'
+    eq: '\angle ASB = 90^\circ'
+    op: 'Dzielimy kąt rombu przy wierzchołku $A$ na połowy'
+    why: 'Przekątna $AC$ dzieli kąt wewnętrzny rombu ($70^\circ$) na dwie równe części.'
+  - label: 'Krok 2 – Kąt $\angle BAS$'
+    eq: '\angle BAS = 70^\circ : 2 = 35^\circ'
+    op: 'Obliczamy drugi kąt ostry trójkąta prostokątnego $ABS$'
+    why: 'W trójkącie prostokątnym dwa kąty ostre zawsze sumują się do $90^\circ$.'
+  - label: 'Krok 3 – Kąt $\angle ABS$'
+    eq: '\angle ABS = 90^\circ - 35^\circ = 55^\circ'
+    note: 'Inny sposób sprawdzenia: cały kąt rozwarty przy $B$ ma $180^\circ - 70^\circ = 110^\circ$, a jego połowa to również $55^\circ$!'
+result: '**Odpowiedź:** Kąty trójkąta $ABS$ mają miary **$90^\circ, 35^\circ, 55^\circ$**.'
 ```
 
 ## Sprawdź się
@@ -197,7 +232,16 @@ questions:
       - text: 'Dwa w odległości 10 cm i dwa w odległości 16 cm.'
         feedback: '10 cm i 16 cm to długości całych przekątnych – do środka jest połowa każdej z nich.'
       - text: 'Wszystkie w odległości 13 cm.'
-    explanation: 'Przekątne rombu dzielą się dokładnie na połowy: $10 : 2 = 5\text{ cm}$ oraz $16 : 2 = 8\text{ cm}$.'
+    explanation: |
+      Przekątne rombu dzielą się dokładnie na połowy, więc dzielimy obie długości przez $2$:
+
+      $$
+      10\text{ cm} : 2 = 5\text{ cm}
+      $$
+
+      $$
+      16\text{ cm} : 2 = 8\text{ cm}
+      $$
   - question: 'Która z poniższych własności jest prawdziwa dla KAŻDEGO rombu, ale NIE musi zachodzić w dowolnym prostokącie?'
     options:
       - text: 'Przekątne przecinają się pod kątem prostym.'

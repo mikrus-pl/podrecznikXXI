@@ -65,7 +65,7 @@ steps:
   - icon: 🍫
     text: 'Tak samo działa ułamek! Mianownik **8** to nazwa (wielkość) kawałka: **ósma część** tabliczki.'
   - text: 'Dodajemy **2 ósme** i **3 ósme**: razem dostajemy **5 ósmych**.'
-  - text: 'Zapisujemy to tak: $\frac{2}{8} + \frac{3}{8} = \frac{2 + 3}{8} = \frac{5}{8}$.'
+  - text: 'Dodajemy liczniki ($\frac{2}{8} + \frac{3}{8} = \frac{2 + 3}{8}$), więc otrzymujemy wynik $\frac{5}{8}$.'
   - title: Wniosek
     text: 'Gdy mianowniki są jednakowe, **dodajemy tylko liczniki**, a **mianownik przepisujemy bez zmian**!'
 done: To proste!
@@ -92,13 +92,23 @@ text: 'Pomyśl o dwóch połówkach jabłka: $\frac{1}{2} + \frac{1}{2}$ to oczy
 
 ## Odejmowanie ułamków i odejmowanie od jedności
 
-Odejmowanie działa dokładnie tak samo jak dodawanie: skoro 7 jabłek minus 4 jabłka to 3 jabłka, to **7 dziewiątych minus 4 dziewiąte** daje **3 dziewiąte**!
+Odejmowanie działa dokładnie tak samo jak dodawanie: skoro $7$ jabłek minus $4$ jabłka to $3$ jabłka, to **$7$ dziewiątych minus $4$ dziewiąte** daje **$3$ dziewiąte**!
 
-$$
-\frac{7}{9} - \frac{4}{9} = \frac{7 - 4}{9} = \frac{3}{9} = \frac{1}{3}
-$$
-
-Zauważ, że na końcu wynik **skróciliśmy** przez 3 – dzięki temu wygląda czysto i elegancko.
+```derivation
+title: 'Odejmowanie ułamków $\frac{7}{9} - \frac{4}{9}$ krok po kroku'
+steps:
+  - label: 'Krok 1 – Zapisujemy działanie'
+    eq: '\frac{7}{9} - \frac{4}{9}'
+    op: 'Odejmujemy liczniki, a mianownik $9$ przepisujemy bez zmian'
+    why: 'Mianownik określa wielkość części (dziewiąte), więc podczas odejmowania nie zmienia się.'
+  - label: 'Krok 2 – Odejmowanie w liczniku'
+    eq: '\frac{7 - 4}{9} = \frac{3}{9}'
+    op: 'Skracamy otrzymany ułamek przez $3$'
+    why: 'Zarówno $3$, jak i $9$ dzielą się przez $3$, dzięki czemu wynik będzie zapisany najprościej.'
+  - label: 'Krok 3 – Najprostsza postać'
+    eq: '\frac{3}{9} = \frac{1}{3}'
+result: 'Wynik odejmowania to **$\frac{1}{3}$** – po skróceniu wygląda czysto i elegancko!'
+```
 
 ```callout
 kind: zapamietaj
@@ -160,7 +170,7 @@ title: Jedność w przebraniu i wynik większy od 1
 steps:
   - icon: 🍕
     text: 'Mamy policzyć $1 - \frac{3}{7}$. Całą jedność zamieniamy na ułamek o tym samym mianowniku: $1 = \frac{7}{7}$.'
-  - text: 'Teraz mianowniki są jednakowe, więc odejmujemy liczniki: $1 - \frac{3}{7} = \frac{7}{7} - \frac{3}{7} = \frac{4}{7}$.'
+  - text: 'Teraz mianowniki są jednakowe, więc odejmujemy liczniki: $\frac{7}{7} - \frac{3}{7} = \frac{4}{7}$.'
   - icon: ✨
     text: 'A teraz dodawanie: $\frac{5}{6} + \frac{4}{6} = \frac{9}{6}$. Otrzymaliśmy ułamek niewłaściwy!'
   - text: 'Wyłączamy całości: $\frac{9}{6} = 1\frac{3}{6}$, a na koniec skracamy część ułamkową przez 3: $1\frac{3}{6} = 1\frac{1}{2}$.'
@@ -190,7 +200,7 @@ target: 1.2
 tolerance: 0.01
 ```
 
-Jeśli punkt zatrzymał się na $1\frac{1}{5}$ – brawo! Bo $\frac{2}{5} + \frac{4}{5} = \frac{6}{5} = 1\frac{1}{5}$.
+Jeśli punkt zatrzymał się na $1\frac{1}{5}$ – brawo! Dodanie liczników daje $\frac{2}{5} + \frac{4}{5} = \frac{6}{5}$, a po wyłączeniu całości otrzymujemy $1\frac{1}{5}$.
 
 ## Przykłady w skrócie
 
@@ -224,7 +234,24 @@ questions:
       - text: '$1\frac{3}{8}$'
         feedback: '$5 + 7 = 12$, a $12 - 8 = 4$, więc zostają $\frac{4}{8} = \frac{1}{2}$.'
       - text: '$2$'
-    explanation: '$\frac{5}{8} + \frac{7}{8} = \frac{12}{8} = 1\frac{4}{8} = 1\frac{1}{2}$.'
+    explanation: |
+      Dodajemy liczniki, a mianownik $8$ przepisujemy bez zmian:
+
+      $$
+      \frac{5}{8} + \frac{7}{8} = \frac{12}{8}
+      $$
+
+      Wyłączamy całość z ułamka niewłaściwego:
+
+      $$
+      \frac{12}{8} = 1\frac{4}{8}
+      $$
+
+      Na koniec skracamy część ułamkową przez $4$:
+
+      $$
+      1\frac{4}{8} = 1\frac{1}{2}
+      $$
   - question: 'Ile to jest $1 - \frac{4}{9}$?'
     options:
       - text: '$\frac{5}{9}$'
@@ -251,7 +278,18 @@ questions:
         feedback: '$\frac{7}{10}$ to część, którą Pola już przeczytała. Pytanie dotyczy tego, co zostało!'
       - text: '$\frac{1}{10}$'
       - text: '$\frac{7}{20}$'
-    explanation: 'Razem przeczytała $\frac{3}{10} + \frac{4}{10} = \frac{7}{10}$. Do końca zostało $1 - \frac{7}{10} = \frac{10}{10} - \frac{7}{10} = \frac{3}{10}$.'
+    explanation: |
+      Najpierw obliczamy, jaką część książki Pola przeczytała przez dwa dni:
+
+      $$
+      \frac{3}{10} + \frac{4}{10} = \frac{7}{10}
+      $$
+
+      Cała książka to $1 = \frac{10}{10}$, więc do końca zostało:
+
+      $$
+      \frac{10}{10} - \frac{7}{10} = \frac{3}{10}
+      $$
 ```
 
 ```reveal
@@ -263,25 +301,67 @@ prompt: |
   c) $\frac{11}{15} - \frac{6}{15}$  
   d) $1 - \frac{5}{12}$
 hint: 'Po wykonaniu działania zawsze zapytaj: czy licznik jest większy od mianownika? Czy licznik i mianownik mają wspólny dzielnik?'
-answer: |
-  a) $\frac{6}{9} = \frac{2}{3}$ (skrócono przez 3).  
-  b) $\frac{16}{10} = 1\frac{6}{10} = 1\frac{3}{5}$.  
-  c) $\frac{5}{15} = \frac{1}{3}$ (skrócono przez 5).  
-  d) $\frac{12}{12} - \frac{5}{12} = \frac{7}{12}$.
+steps:
+  - label: 'Podpunkt a) – Dodajemy liczniki'
+    eq: '\frac{4}{9} + \frac{2}{9} = \frac{6}{9}'
+    op: 'Skracamy ułamek przez $3$'
+    why: 'Zarówno $6$, jak i $9$ dzielą się przez $3$, więc upraszczamy wynik.'
+  - eq: '\frac{6}{9} = \frac{2}{3}'
+  - label: 'Podpunkt b) – Dodajemy liczniki'
+    eq: '\frac{7}{10} + \frac{9}{10} = \frac{16}{10}'
+    op: 'Wyłączamy $1$ całość z ułamka niewłaściwego'
+    why: 'W szesnastu dziesiątych mieści się jedna całość ($\frac{10}{10}$) i zostają $\frac{6}{10}$.'
+  - eq: '\frac{16}{10} = 1\frac{6}{10}'
+    op: 'Skracamy część ułamkową przez $2$'
+    why: 'Liczby $6$ i $10$ są parzyste, więc dzielimy licznik i mianownik przez $2$.'
+  - eq: '1\frac{6}{10} = 1\frac{3}{5}'
+  - label: 'Podpunkt c) – Odejmujemy liczniki'
+    eq: '\frac{11}{15} - \frac{6}{15} = \frac{5}{15}'
+    op: 'Skracamy ułamek przez $5$'
+    why: 'Zarówno $5$, jak i $15$ dzielą się przez $5$.'
+  - eq: '\frac{5}{15} = \frac{1}{3}'
+  - label: 'Podpunkt d) – Zamieniamy jedność na $\frac{12}{12}$'
+    eq: '1 = \frac{12}{12}'
+    op: 'Odejmujemy $\frac{5}{12}$ od $\frac{12}{12}$'
+    why: 'Mamy ten sam mianownik $12$, więc wystarczy odjąć liczniki ($12 - 5$).'
+  - eq: '\frac{12}{12} - \frac{5}{12} = \frac{7}{12}'
+result: 'Najprostsze wyniki: a) **$\frac{2}{3}$**, b) **$1\frac{3}{5}$**, c) **$\frac{1}{3}$**, d) **$\frac{7}{12}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – dzbanek lemoniady
 prompt: 'W dzbanku była pełna porcja lemoniady. Hania wlała do swojej szklanki $\frac{2}{9}$ dzbanka, Filip $\frac{3}{9}$, a Kacper $\frac{1}{9}$. Jaka część lemoniady została jeszcze w dzbanku? Zapisz wynik w postaci nieskracalnej.'
 hint: 'Najpierw dodaj części wypite przez całą trójkę, a potem odejmij tę sumę od $1 = \frac{9}{9}$.'
-answer: 'Razem wypili $\frac{2}{9} + \frac{3}{9} + \frac{1}{9} = \frac{6}{9}$ dzbanka. W dzbanku zostało $1 - \frac{6}{9} = \frac{9}{9} - \frac{6}{9} = \frac{3}{9} = \frac{1}{3}$ lemoniady.'
+steps:
+  - label: 'Krok 1 – Ile lemoniady wypili razem?'
+    eq: '\frac{2}{9} + \frac{3}{9} + \frac{1}{9} = \frac{6}{9}'
+    op: 'Zapisujemy cały dzbanek jako $\frac{9}{9}$ i odejmujemy wypitą część'
+    why: 'Pełny dzbanek to jedna całość, czyli dziewięć dziewiątych.'
+  - label: 'Krok 2 – Ile zostało w dzbanku?'
+    eq: '\frac{9}{9} - \frac{6}{9} = \frac{3}{9}'
+    op: 'Skracamy ułamek przez $3$'
+    why: 'Zadanie prosi o postać nieskracalną, a $3$ i $9$ dzielą się przez $3$.'
+  - label: 'Krok 3 – Postać nieskracalna'
+    eq: '\frac{3}{9} = \frac{1}{3}'
+result: 'W dzbanku została dokładnie **$\frac{1}{3}$** lemoniady.'
 ```
 
 ```reveal
 title: Zadanie 3 – znajdź błąd
 prompt: 'Antek obliczył $\frac{3}{5} + \frac{4}{5} = \frac{7}{10}$ i ucieszył się, że ułamek jest nieskracalny. Jak najprościej wyjaśnić Antkowi, że jego wynik na pewno nie może być poprawny?'
 hint: 'Porównaj oba składniki i wynik Antka z liczbą $\frac{1}{2}$ albo z $1$!'
-answer: 'Oba ułamki $\frac{3}{5}$ i $\frac{4}{5}$ są większe niż połowa, więc ich suma musi być **większa od 1**! Tymczasem $\frac{7}{10}$ jest mniejsze od 1. Antek popełnił błąd, dodając mianowniki. Poprawny wynik to $\frac{3 + 4}{5} = \frac{7}{5} = 1\frac{2}{5}$.'
+steps:
+  - label: 'Krok 1 – Szybkie oszacowanie pokazuje błąd'
+    text: 'Oba ułamki $\frac{3}{5}$ i $\frac{4}{5}$ są większe niż połowa ($\frac{1}{2}$), więc ich suma musi być **większa od $1$**! Tymczasem $\frac{7}{10}$ jest mniejsze od $1$, bo Antek błędnie dodał mianowniki.'
+    op: 'Liczymy poprawnie: dodajemy tylko liczniki, a mianownik $5$ przepisujemy'
+    why: 'Dodajemy piąte części do piątych części, więc nazwa kawałka (mianownik) się nie zmienia.'
+  - label: 'Krok 2 – Poprawne dodawanie'
+    eq: '\frac{3}{5} + \frac{4}{5} = \frac{7}{5}'
+    op: 'Wyłączamy całość z ułamka niewłaściwego'
+    why: 'Pięć piątych tworzy jedną całość ($\frac{5}{5} = 1$), a ponad całość zostają jeszcze $2$ piąte.'
+  - label: 'Krok 3 – Zapis w postaci liczby mieszanej'
+    eq: '\frac{7}{5} = 1\frac{2}{5}'
+result: 'Wynik Antka ($\frac{7}{10}$) jest mniejszy od $1$, choć suma dwóch ułamków większych od połowy musi przekraczać $1$. Poprawny wynik to **$1\frac{2}{5}$**.'
 ```
 
 ## Podsumowanie

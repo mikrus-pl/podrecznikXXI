@@ -108,13 +108,28 @@ text: 'Samo to, że obie wielkości rosną razem, **nie wystarcza** do proporcjo
 
 Ponieważ zużycie paliwa jest wprost proporcjonalne do przejechanej drogi, mamy dwa wygodne sposoby:
 
-1. **Przez wartość jednostkową ($1\ \text{km}$):**
-   Na $1\ \text{km}$ auto spala $6{,}5 : 100 = 0{,}065\ \text{l}$.
-   Na $240\ \text{km}$ spali $240 \cdot 0{,}065 = 15{,}6\ \text{l}$.
-2. **Z równości ilorazów (proporcja):**
-   $$\frac{x}{240} = \frac{6{,}5}{100}$$
-   Mnożymy obie strony przez $240$:
-   $$x = \frac{240 \cdot 6{,}5}{100} = \frac{1560}{100} = 15{,}6\ \text{l}$$
+```derivation
+title: 'Wyznaczanie spalania na 240 km – dwa sposoby'
+intro: 'Wiemy, że na $100\ \text{km}$ samochód zużywa $6{,}5\ \text{l}$ paliwa. Szukamy zużycia $x$ na $240\ \text{km}$.'
+steps:
+  - label: 'Sposób 1 – Przez wartość jednostkową ($1\ \text{km}$)'
+    eq: '6{,}5 : 100 = 0{,}065\ \text{l}'
+    op: 'Mnożymy spalanie na $1\ \text{km}$ przez $240\ \text{km}$'
+    why: 'Skoro znamy zużycie na jeden kilometr, wystarczy pomnożyć je przez całą długość trasy.'
+  - eq: '240 \cdot 0{,}065 = 15{,}6\ \text{l}'
+  - label: 'Sposób 2 – Z równości ilorazów (proporcja)'
+    eq: '\frac{x}{240} = \frac{6{,}5}{100}'
+    op: 'Mnożymy obie strony proporcji przez $240$'
+    why: 'Po lewej stronie mianownik $240$ się skróci i zostanie samo $x$.'
+  - eq: 'x = \frac{240 \cdot 6{,}5}{100}'
+    op: 'Mnożymy $240 \cdot 6{,}5$ w liczniku'
+    why: 'Najpierw obliczamy licznik ułamka, aby potem łatwo podzielić przez $100$.'
+  - eq: 'x = \frac{1560}{100}'
+    op: 'Dzielimy przez $100$ (przesuwamy przecinek o $2$ miejsca w lewo)'
+    why: 'Otrzymujemy szukane zużycie paliwa w litrach.'
+  - eq: 'x = 15{,}6\ \text{l}'
+result: 'Na trasie $240\ \text{km}$ samochód zużyje **$15{,}6\ \text{l}$** paliwa.'
+```
 
 ## Podział proporcjonalny: metoda „jednej porcji x”
 
@@ -144,26 +159,47 @@ done: Metoda jednej porcji działa dla dowolnej liczby części!
 
 *Przykład 2 (trzy części):* Aby przygotować mocny beton, murarz miesza cement, piasek i żwir w stosunku **$1 : 2 : 5$**. Ile kilogramów każdego składnika potrzeba na $400\ \text{kg}$ suchej mieszanki?
 
-- Zapisujemy części jako $1x$, $2x$ oraz $5x$.
-- Równanie: $1x + 2x + 5x = 400 \implies 8x = 400 \implies x = 50\ \text{kg}$.
-- Wynik:
-  - cement: $1 \cdot 50 = 50\ \text{kg}$,
-  - piasek: $2 \cdot 50 = 100\ \text{kg}$,
-  - żwir: $5 \cdot 50 = 250\ \text{kg}$.
-- Sprawdzenie: $50 + 100 + 250 = 400\ \text{kg}$.
+```derivation
+title: 'Podział 400 kg mieszanki w stosunku 1 : 2 : 5'
+intro: 'Oznaczamy masy składników jako $1x$ (cement), $2x$ (piasek) oraz $5x$ (żwir).'
+steps:
+  - label: 'Krok 1 – Ułożenie równania'
+    eq: '1x + 2x + 5x = 400'
+    op: 'Dodajemy wszystkie porcje po lewej stronie'
+    why: 'Łącznie mamy $1 + 2 + 5 = 8$ jednakowych porcji o masie $400\ \text{kg}$.'
+  - eq: '8x = 400'
+    op: 'Dzielimy obie strony przez $8$'
+    why: 'Wyznaczamy masę jednej porcji $x$.'
+  - eq: 'x = 50\ \text{kg}'
+    op: 'Mnożymy jedną porcję przez $1$, $2$ oraz $5$'
+    why: 'Obliczamy masy poszczególnych składników mieszanki.'
+  - label: 'Krok 2 – Masy poszczególnych składników'
+    eq: '\text{cement: } 50\ \text{kg}, \qquad \text{piasek: } 100\ \text{kg}, \qquad \text{żwir: } 250\ \text{kg}'
+    note: 'Sprawdzenie: $50 + 100 + 250 = 400\ \text{kg}$ – suma się zgadza!'
+result: 'Potrzeba **$50\ \text{kg}$ cementu**, **$100\ \text{kg}$ piasku** oraz **$250\ \text{kg}$ żwiru**.'
+```
 
-*Przykład 3 (geometria!):* Kąty w trójkącie pozostają w stosunku **$2 : 3 : 4$**. Jakie są miary tych kątów?
-Wiemy, że suma kątów każdego trójkąta to $180^\circ$. Zatem:
+*Przykład 3 (geometria!):* Kąty w trójkącie pozostają w stosunku **$2 : 3 : 4$**. Jakie są miary tych kątów? Wiemy, że suma kątów każdego trójkąta wynosi $180^\circ$.
 
-$$
-\begin{aligned}
-2x + 3x + 4x &= 180^\circ \\
-9x &= 180^\circ \\
-x &= 20^\circ
-\end{aligned}
-$$
-
-Kąty tego trójkąta mają miary: $40^\circ$, $60^\circ$ oraz $80^\circ$ (suma: $40^\circ + 60^\circ + 80^\circ = 180^\circ$).
+```derivation
+title: 'Kąty trójkąta w stosunku 2 : 3 : 4'
+intro: 'Oznaczamy miary kątów jako $2x$, $3x$ oraz $4x$. Ich suma wynosi $180^\circ$.'
+steps:
+  - label: 'Krok 1 – Równanie z sumy kątów trójkąta'
+    eq: '2x + 3x + 4x = 180^\circ'
+    op: 'Sumujemy wszystkie porcje po lewej stronie'
+    why: 'Mamy razem $2 + 3 + 4 = 9$ równych porcji.'
+  - eq: '9x = 180^\circ'
+    op: 'Dzielimy obie strony przez $9$'
+    why: 'Wyznaczamy miarę jednej porcji $x$.'
+  - eq: 'x = 20^\circ'
+    op: 'Mnożymy jedną porcję przez $2$, $3$ oraz $4$'
+    why: 'Wyznaczamy miary wszystkich trzech kątów trójkąta.'
+  - label: 'Krok 2 – Miary trzech kątów'
+    eq: '2 \cdot 20^\circ = 40^\circ, \qquad 3 \cdot 20^\circ = 60^\circ, \qquad 4 \cdot 20^\circ = 80^\circ'
+    note: 'Sprawdzenie: $40^\circ + 60^\circ + 80^\circ = 180^\circ$ – suma kątów się zgadza!'
+result: 'Kąty tego trójkąta mają miary **$40^\circ$**, **$60^\circ$** oraz **$80^\circ$**.'
+```
 
 ```callout
 kind: wskazowka
@@ -186,14 +222,39 @@ pairs:
 title: 'Zadanie 1: Podział nagrody dla trzech zespołów'
 prompt: 'Kwotę $360\ \text{zł}$ trzeba podzielić między trzy zespoły w stosunku $3 : 4 : 5$. Ile złotych otrzyma każdy zespół?'
 hint: 'Oznacz części jako $3x$, $4x$ i $5x$. Zsumuj wszystkie porcje i przyrównaj do $360$.'
-answer: '$3x + 4x + 5x = 360 \implies 12x = 360 \implies x = 30\ \text{zł}$. Poszczególne zespoły otrzymają: $3 \cdot 30 = 90\ \text{zł}$, $4 \cdot 30 = 120\ \text{zł}$ oraz $5 \cdot 30 = 150\ \text{zł}$. Sprawdzenie: $90 + 120 + 150 = 360\ \text{zł}$.'
+intro: 'Oznaczamy kwoty dla trzech zespołów jako $3x$, $4x$ oraz $5x$.'
+steps:
+  - label: 'Krok 1 – Ułożenie równania'
+    eq: '3x + 4x + 5x = 360'
+    op: 'Dodajemy wszystkie porcje po lewej stronie'
+    why: 'Łącznie mamy $3 + 4 + 5 = 12$ jednakowych porcji o sumie $360\ \text{zł}$.'
+  - eq: '12x = 360'
+    op: 'Dzielimy obie strony przez $12$'
+    why: 'Wyznaczamy wartość jednej porcji $x$.'
+  - eq: 'x = 30\ \text{zł}'
+    op: 'Mnożymy jedną porcję przez $3$, $4$ i $5$'
+    why: 'Obliczamy dokładną nagrodę dla każdego z trzech zespołów.'
+  - label: 'Krok 2 – Podział nagrody'
+    eq: '3 \cdot 30 = 90\ \text{zł}, \qquad 4 \cdot 30 = 120\ \text{zł}, \qquad 5 \cdot 30 = 150\ \text{zł}'
+    note: 'Sprawdzenie: $90 + 120 + 150 = 360\ \text{zł}$ – zgadza się!'
+result: '**Odpowiedź:** Zespoły otrzymają kolejno **$90\ \text{zł}$**, **$120\ \text{zł}$** oraz **$150\ \text{zł}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Sprawdź tabelę i uzupełnij brakującą liczbę'
 prompt: 'Dla trzech par liczb $(x, y)$ zmierzono: $(2, 7)$, $(4, 14)$, $(6, 21)$. Czy wielkości $x$ i $y$ są wprost proporcjonalne? Jeśli tak, wyznacz $y$ dla $x = 10$.'
 hint: 'Policz iloraz $\frac{y}{x}$ dla każdej z trzech par i sprawdź, czy za każdym razem wychodzi ta sama liczba.'
-answer: 'Sprawdzamy ilorazy: $\frac{7}{2} = 3{,}5$, $\frac{14}{4} = 3{,}5$, $\frac{21}{6} = 3{,}5$. Iloraz jest stały i wynosi $a = 3{,}5$, więc wielkości są wprost proporcjonalne ($y = 3{,}5 \cdot x$). Dla $x = 10$ otrzymujemy $y = 3{,}5 \cdot 10 = 35$.'
+steps:
+  - label: 'Krok 1 – Test stałego ilorazu $\frac{y}{x}$'
+    eq: '\frac{7}{2} = 3{,}5, \qquad \frac{14}{4} = 3{,}5, \qquad \frac{21}{6} = 3{,}5'
+    op: 'Zapisujemy wzór proporcjonalności prostej $y = a \cdot x$'
+    why: 'We wszystkich trzech parach iloraz jest identyczny ($a = 3{,}5$), więc wielkości są wprost proporcjonalne.'
+  - label: 'Krok 2 – Wzór i wyznaczenie $y$ dla $x = 10$'
+    eq: 'y = 3{,}5 \cdot x'
+    op: 'Podstawiamy $x = 10$ do wzoru'
+    why: 'Mnożenie przez $10$ przesuwa przecinek o jedno miejsce w prawo.'
+  - eq: 'y = 3{,}5 \cdot 10 = 35'
+result: '**Odpowiedź:** Tak, wielkości $x$ i $y$ są wprost proporcjonalne ($a = 3{,}5$), a dla $x = 10$ otrzymujemy **$y = 35$**.'
 ```
 
 ## Sprawdź się

@@ -206,22 +206,52 @@ Kiedy dwa punkty leżą dokładnie na tej samej linii poziomej lub pionowej, dł
 ### 1. Odcinek poziomy (ta sama druga współrzędna y)
 
 Rozważmy punkty $A = (-4, 3)$ i $B = (5, 3)$. Oba leżą na wysokości $y = 3$ (na trzecim piętrze), więc odcinek $AB$ jest **poziomy**. Jak daleko jest od $-4$ do $+5$?
-- Wyobraź sobie drogę przez zero: od $-4$ do $0$ idziemy **$4$ jednostki**, a od $0$ do $5$ jeszcze **$5$ jednostek** $\Rightarrow$ razem $4 + 5 = \mathbf{9}$ **jednostek**!
-- Zawsze działa też jeden wspólny wzór: **większa współrzędna minus mniejsza współrzędna**:
-  $$5 - (-4) = 5 + 4 = 9$$
+- Wyobraź sobie drogę przez zero: od $-4$ do $0$ idziemy **$4$ jednostki**, a od $0$ do $5$ jeszcze **$5$ jednostek**, czyli razem $4 + 5 = \mathbf{9}$ **jednostek**!
+- Zawsze działa też jeden wspólny wzór: **większa współrzędna minus mniejsza współrzędna**.
 
 ### 2. Odcinek pionowy (ta sama pierwsza współrzędna x)
 
-Rozważmy punkty $C = (2, 6)$ i $D = (2, -3)$. Oba mają $x = 2$ (ten sam pionowy szyb windy!), więc odcinek $CD$ jest **pionowy**.
-- Od $-3$ do $0$ są $3$ piętra, a od $0$ do $6$ jest $6$ pięter $\Rightarrow 3 + 6 = \mathbf{9}$ **jednostek** (albo wzorem: $6 - (-3) = 6 + 3 = 9$).
+Rozważmy punkty $C = (2, 6)$ i $D = (2, -3)$. Oba mają $x = 2$ (ten sam pionowy szyb windy!), więc odcinek $CD$ jest **pionowy**. Od $-3$ do $0$ są $3$ piętra, a od $0$ do $6$ jest $6$ pięter – razem $3 + 6 = \mathbf{9}$ **jednostek**.
 
 ### 3. Gdy oba końce leżą po tej samej stronie zera!
 
-A jaka jest odległość między $E = (-7, 2)$ i $F = (-2, 2)$? Tu nie przechodzimy przez zero – oba punkty leżą po lewej stronie osi $Y$! Od $-7$ do $-2$ idziemy dokładnie **$5$ kroków** w prawo. Nasz uniwersalny wzór (większa minus mniejsza) również daje bezbłędny wynik:
+A jaka jest odległość między $E = (-7, 2)$ i $F = (-2, 2)$? Tu nie przechodzimy przez zero – oba punkty leżą po lewej stronie osi $Y$! Od $-7$ do $-2$ idziemy dokładnie **$5$ kroków** w prawo.
 
-$$
-(-2) - (-7) = -2 + 7 = 5
-$$
+Zobacz, jak w każdym z tych trzech przypadków działa jeden uniwersalny wzór **większa współrzędna minus mniejsza współrzędna**:
+
+```derivation
+title: 'Obliczanie długości odcinków wzorem: większa minus mniejsza'
+intro: 'W każdym przykładzie od większej współrzędnej odejmujemy mniejszą i pilnujemy nawiasu przy liczbie ujemnej.'
+steps:
+  - label: '1. Odcinek poziomy $AB$: $A = (-4, 3)$ i $B = (5, 3)$'
+    text: 'Zmienia się pierwsza współrzędna (od $-4$ do $5$).'
+    eq: '5 - (-4)'
+    op: 'Zamieniamy odjęcie liczby ujemnej na dodawanie'
+    why: 'Dwa minusy obok siebie dają plus – odległości po obu stronach zera dodają się.'
+  - eq: '5 + 4'
+    op: 'Dodajemy obie liczby'
+    why: 'Otrzymujemy długość odcinka $AB$.'
+  - eq: '9'
+  - label: '2. Odcinek pionowy $CD$: $C = (2, 6)$ i $D = (2, -3)$'
+    text: 'Zmienia się druga współrzędna (od $-3$ do $6$).'
+    eq: '6 - (-3)'
+    op: 'Zamieniamy odjęcie liczby ujemnej na dodawanie'
+    why: 'Odległość od $-3$ do $0$ i od $0$ do $6$ łączą się w jedną sumę.'
+  - eq: '6 + 3'
+    op: 'Dodajemy obie liczby'
+    why: 'Otrzymujemy długość odcinka $CD$.'
+  - eq: '9'
+  - label: '3. Odcinek $EF$ po jednej stronie zera: $E = (-7, 2)$ i $F = (-2, 2)$'
+    text: 'Większą liczbą jest $-2$, a mniejszą $-7$ (bo $-2$ leży bliżej zera!).'
+    eq: '(-2) - (-7)'
+    op: 'Zamieniamy odjęcie $-7$ na dodanie $+7$'
+    why: 'W zapisie $-(-7)$ podwójny minus zmienia się w plus.'
+  - eq: '-2 + 7'
+    op: 'Obliczamy różnicę $7 - 2$'
+    why: 'Liczba dodatnia $7$ jest większa od $2$, więc wynik jest dodatni.'
+  - eq: '5'
+result: 'Jeden prosty wzór (większa minus mniejsza) daje bezbłędną długość każdego odcinka poziomego i pionowego: $|AB| = 9$, $|CD| = 9$, $|EF| = 5$.'
+```
 
 ```callout
 kind: wskazowka
@@ -279,7 +309,7 @@ steps:
     text: 'Bok poziomy $AB$ biegnie od $x = -3$ do $x = 4$, więc ma długość $4 - (-3) = \mathbf{7}$ jednostek. Bok pionowy $BC$ biegnie od $y = -2$ do $y = 3$, więc ma długość $3 - (-2) = \mathbf{5}$ jednostek.'
   - icon: '✅'
     title: '4. Oblicz obwód (i pole)'
-    text: 'Obwód prostokąta wynosi $2 \cdot (7 + 5) = 2 \cdot 12 = \mathbf{24}$ jednostki (a pole $7 \cdot 5 = 35$ jednostek kwadratowych).'
+    text: 'Suma dwóch boków to $7 + 5 = 12$, więc obwód prostokąta wynosi $2 \cdot 12 = \mathbf{24}$ jednostki (a pole $7 \cdot 5 = 35$ jednostek kwadratowych).'
 done: 'Prostokąt rozpięty przez wszystkie cztery ćwiartki pokonany!'
 ```
 
@@ -300,30 +330,69 @@ pairs:
 title: 'Zadanie 1 – długości odcinków w różnych miejscach układu'
 prompt: 'Oblicz długości odcinków (bez rysowania, ale sprawdź w wyobraźni położenie względem zera): a) $AB$ dla $A = (-6, 4)$, $B = (3, 4)$; b) $CD$ dla $C = (-2, -8)$, $D = (-2, -1)$; c) $EF$ dla $E = (0, 5)$, $F = (0, -7)$.'
 hint: 'W każdym punkcie znajdź współrzędną, która się zmienia, i odejmij mniejszą liczbę od większej (np. w a zmienia się $x$: od $-6$ do $3$).'
-answer: |-
-  - a) Odcinek poziomy ($y = 4$): przechodzi przez zero, więc $3 - (-6) = 3 + 6 = \mathbf{9}$ jednostek.
-  - b) Odcinek pionowy ($x = -2$): oba końce są poniżej zera, więc $(-1) - (-8) = -1 + 8 = \mathbf{7}$ jednostek.
-  - c) Odcinek pionowy (leży na osi $Y$, $x = 0$): przechodzi przez zero, więc $5 - (-7) = 5 + 7 = \mathbf{12}$ jednostek.
+steps:
+  - label: 'Podpunkt (a) – Odcinek poziomy $AB$ ($y = 4$)'
+    text: 'Odcinek przechodzi przez zero od $x = -6$ do $x = 3$.'
+    eq: '3 - (-6)'
+    op: 'Zamieniamy odjęcie liczby ujemnej na dodawanie'
+    why: 'Odległość do zera ($6$) i za zerem ($3$) dodajemy do siebie.'
+  - eq: '3 + 6 = 9'
+  - label: 'Podpunkt (b) – Odcinek pionowy $CD$ ($x = -2$)'
+    text: 'Oba końce są poniżej zera; większa współrzędna to $-1$, mniejsza to $-8$.'
+    eq: '(-1) - (-8)'
+    op: 'Zamieniamy podwójny minus na plus'
+    why: 'Odjęcie $-8$ to dodanie $+8$.'
+  - eq: '-1 + 8 = 7'
+  - label: 'Podpunkt (c) – Odcinek pionowy $EF$ na osi $Y$ ($x = 0$)'
+    text: 'Odcinek przechodzi przez zero od $y = -7$ do $y = 5$.'
+    eq: '5 - (-7)'
+    op: 'Zamieniamy odjęcie liczby ujemnej na dodawanie'
+    why: 'Dwa minusy obok siebie dają plus.'
+  - eq: '5 + 7 = 12'
+result: 'Długości odcinków wynoszą: a) **$9$ jednostek**, b) **$7$ jednostek**, c) **$12$ jednostek**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – ukryty kwadrat'
 prompt: 'Punkty $P = (-2, -1)$ i $Q = (4, -1)$ są dwoma sąsiednimi wierzchołkami kwadratu $PQRS$ leżącego nad odcinkiem $PQ$ (czyli dwa pozostałe wierzchołki $R$ i $S$ leżą wyżej niż $P$ i $Q$). a) Oblicz długość boku tego kwadratu. b) Podaj współrzędne wierzchołków $R$ i $S$. c) Oblicz obwód kwadratu.'
 hint: 'Najpierw oblicz długość poziomego boku $PQ$, a potem dodaj tę długość do drugich współrzędnych ($y = -1$), aby „pojechać windą w górę” do punktów $R$ i $S$.'
-answer: |-
-  - a) Długość boku $PQ$: $4 - (-2) = \mathbf{6}$ jednostek.
-  - b) Ponieważ kwadrat leży nad odcinkiem $PQ$, dodajemy $6$ do współrzędnej $y = -1$, dostając $y = -1 + 6 = 5$. Punkt $R$ leży nad $Q$, a punkt $S$ nad $P$, więc **$R = (4, 5)$** oraz **$S = (-2, 5)$**.
-  - c) Obwód kwadratu: $4 \cdot 6 = \mathbf{24}$ jednostki.
+steps:
+  - label: 'Podpunkt (a) – Długość poziomego boku $PQ$'
+    text: 'Oba punkty leżą na wysokości $y = -1$, więc odejmujemy współrzędne $x$ (większą minus mniejszą).'
+    eq: '4 - (-2)'
+    op: 'Zamieniamy odjęcie $-2$ na dodanie $+2$'
+    why: 'Odcinek przechodzi przez oś $Y$, więc zliczamy $2$ kroki do zera i $4$ kroki za zerem.'
+  - eq: '4 + 2 = 6'
+    op: 'Dodajemy długość boku $6$ do współrzędnej $y = -1$'
+    why: 'Kwadrat ma wszystkie boki równe i leży **nad** odcinkiem $PQ$, więc jedziemy windą o $6$ pięter w górę.'
+  - label: 'Podpunkt (b) – Współrzędna $y$ górnych wierzchołków $R$ i $S$'
+    eq: 'y = -1 + 6 = 5'
+    note: 'Punkt $R$ leży nad $Q$ (ma $x = 4$), a punkt $S$ nad $P$ (ma $x = -2$), więc **$R = (4, 5)$** i **$S = (-2, 5)$**.'
+    op: 'Mnożymy długość boku przez $4$'
+    why: 'Kwadrat ma cztery boki równej długości $6$.'
+  - label: 'Podpunkt (c) – Obwód kwadratu'
+    eq: '4 \cdot 6 = 24'
+result: 'a) Bok ma długość **$6$ jednostek**, b) **$R = (4, 5)$** i **$S = (-2, 5)$**, c) obwód wynosi **$24$ jednostki**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – odbicia lustrzane w osiach układu'
 prompt: 'Wyobraź sobie, że oś $X$ i oś $Y$ to dwa lustra! Punkt $M = (3, 4)$ leży w I ćwiartce. a) Jakie współrzędne ma punkt $M_1$, który jest symetryczny do $M$ względem osi $X$? b) Jakie współrzędne ma punkt $M_2$, symetryczny do $M$ względem osi $Y$? c) Jaka jest odległość między punktami $M$ i $M_1$?'
 hint: 'Odbicie względem osi $X$ przenosi punkt na dół (zmienia się znak piętra $y$), a odbicie względem osi $Y$ przenosi punkt na lewo (zmienia się znak $x$).'
-answer: |-
-  - a) Odbijając przez poziomą oś $X$, zostajemy w tej samej kolumnie ($x = 3$), ale zjeżdżamy $4$ piętra poniżej zera: **$M_1 = (3, -4)$** (IV ćwiartka).
-  - b) Odbijając przez pionową oś $Y$, zostajemy na tym samym piętrze ($y = 4$), ale przechodzimy $3$ kroki na lewo od zera: **$M_2 = (-3, 4)$** (II ćwiartka).
-  - c) Odległość między $M = (3, 4)$ a $M_1 = (3, -4)$ wynosi $4 - (-4) = \mathbf{8}$ jednostek (dwa razy tyle co odległość od osi $X$!).
+steps:
+  - label: 'Podpunkt (a) – Odbicie względem osi $X$'
+    text: 'Zostajemy w tej samej kolumnie ($x = 3$), ale zjeżdżamy $4$ piętra poniżej zera (IV ćwiartka).'
+    eq: 'M_1 = (3, -4)'
+  - label: 'Podpunkt (b) – Odbicie względem osi $Y$'
+    text: 'Zostajemy na tym samym piętrze ($y = 4$), ale przechodzimy $3$ kroki na lewo od zera (II ćwiartka).'
+    eq: 'M_2 = (-3, 4)'
+  - label: 'Podpunkt (c) – Odległość między $M = (3, 4)$ a $M_1 = (3, -4)$'
+    text: 'Oba punkty mają $x = 3$, więc odejmujemy drugą współrzędną (większą minus mniejszą).'
+    eq: '4 - (-4)'
+    op: 'Zamieniamy odjęcie liczby ujemnej na dodawanie'
+    why: 'Od punktu $M$ do lustra (osi $X$) są $4$ jednostki i tyle samo po drugiej stronie lustra.'
+  - eq: '4 + 4 = 8'
+result: 'a) **$M_1 = (3, -4)$**, b) **$M_2 = (-3, 4)$**, c) odległość między $M$ a $M_1$ wynosi **$8$ jednostek**.'
 ```
 
 ## Sprawdź się
@@ -363,7 +432,16 @@ questions:
         feedback: 'Długość odcinka jest zawsze liczbą dodatnią!'
       - text: '$7$'
         feedback: 'Sprawdź dodawanie: $5 + 4 = 9$.'
-    explanation: 'Odcinek jest poziomy ($y = 2$) i przecina zero. Jego długość to $4 - (-5) = 4 + 5 = 9$ jednostek.'
+    explanation: |
+      Odcinek jest poziomy ($y = 2$) i przecina zero. Odejmujemy mniejszą współrzędną od większej:
+
+      $$
+      4 - (-5) = 4 + 5
+      $$
+
+      $$
+      4 + 5 = 9
+      $$
   - question: 'Jaka jest długość pionowego odcinka o końcach $C = (3, -2)$ i $D = (3, -9)$?'
     options:
       - text: '$7$'
@@ -373,8 +451,17 @@ questions:
       - text: '$-7$'
         feedback: 'Długość odcinka nie może być ujemna.'
       - text: '$5$'
-        feedback: 'Policz jeszcze raz: $(-2) - (-9) = -2 + 9 = 7$.'
-    explanation: 'Oba punkty mają $x = 3$ i leżą poniżej osi $X$. Większa współrzędna minus mniejsza: $(-2) - (-9) = 7$.'
+        feedback: 'Pamiętaj, że odjęcie $-9$ to dodanie $+9$: oblicz $-2 + 9$.'
+    explanation: |
+      Oba punkty mają $x = 3$ i leżą poniżej osi $X$. Większa współrzędna minus mniejsza:
+
+      $$
+      (-2) - (-9) = -2 + 9
+      $$
+
+      $$
+      -2 + 9 = 7
+      $$
   - question: 'Punkty $A = (-2, 1)$, $B = (3, 1)$ i $C = (3, -4)$ są trzema wierzchołkami prostokąta $ABCD$. Jakie współrzędne ma wierzchołek $D$?'
     options:
       - text: '$(-2, -4)$'

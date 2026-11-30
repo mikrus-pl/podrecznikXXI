@@ -298,11 +298,26 @@ parts:
     text: 'Pole kartki minus pola rogów.'
 ```
 
-Z kwadratowej kartki o boku $10\ \text{cm}$ odcięto w czterech narożnikach jednakowe trójkąty prostokątne o przyprostokątnych $2\ \text{cm}$ i $2\ \text{cm}$, otrzymując ośmiokąt. Ile wynosi pole tego ośmiokąta?
-- Pole całego kwadratu: $10 \cdot 10 = 100\ \text{cm}^2$.
-- Pole jednego odciętego rogu: $\frac{2 \cdot 2}{2} = 2\ \text{cm}^2$.
-- Pole czterech rogów: $4 \cdot 2 = 8\ \text{cm}^2$.
-- Pole ośmiokąta: $100 - 8 = 92\ \text{cm}^2$!
+```derivation
+title: 'Przykład – pole ośmiokąta wyciętego z kwadratowej kartki'
+intro: 'Z kwadratowej kartki o boku $10\ \text{cm}$ odcięto w czterech narożnikach jednakowe trójkąty prostokątne o przyprostokątnych $2\ \text{cm}$ i $2\ \text{cm}$, otrzymując ośmiokąt. Obliczmy pole tego ośmiokąta.'
+steps:
+  - label: 'Krok 1 – Pole całego kwadratu'
+    eq: '10 \cdot 10 = 100\ \text{cm}^2'
+    op: 'Obliczamy pole jednego odciętego rogu'
+    why: 'Każdy narożnik to trójkąt prostokątny o przyprostokątnych $2\ \text{cm}$ i $2\ \text{cm}$.'
+  - label: 'Krok 2 – Pole jednego odciętego rogu'
+    eq: '\frac{2 \cdot 2}{2} = 2\ \text{cm}^2'
+    op: 'Mnożymy pole jednego rogu przez $4$'
+    why: 'Odcięto cztery jednakowe trójkąty w narożnikach kwadratu.'
+  - label: 'Krok 3 – Łączne pole czterech rogów'
+    eq: '4 \cdot 2\ \text{cm}^2 = 8\ \text{cm}^2'
+    op: 'Odejmujemy pole rogów od pola całego kwadratu'
+    why: 'Zostaje dokładnie powierzchnia szukanego ośmiokąta.'
+  - label: 'Krok 4 – Pole ośmiokąta'
+    eq: '100\ \text{cm}^2 - 8\ \text{cm}^2 = 92\ \text{cm}^2'
+result: 'Pole otrzymanego ośmiokąta wynosi **$92\ \text{cm}^2$**!'
+```
 
 ### Strategia 3 – porównywanie pól bez obliczania ich wartości
 
@@ -367,37 +382,76 @@ pairs:
 title: 'Zadanie 1 – kąt wewnętrzny dziewięciokąta foremnego'
 prompt: 'Oblicz sumę miar kątów wewnętrznych oraz miarę jednego kąta wewnętrznego dziewięciokąta foremnego ($n = 9$).'
 hint: 'Możesz użyć wzoru $(n - 2) \cdot 180^\circ$ lub jeszcze szybciej: $180^\circ - \frac{360^\circ}{9}$.'
-answer: |-
-  - Suma miar kątów wewnętrznych: $(9 - 2) \cdot 180^\circ = 7 \cdot 180^\circ = 1260^\circ$.
-  - Miara jednego kąta wewnętrznego: $1260^\circ : 9 = 140^\circ$.
-
-  Sprawdzenie drugim sposobem: kąt zewnętrzny to $360^\circ : 9 = 40^\circ$, więc kąt wewnętrzny to $180^\circ - 40^\circ = 140^\circ$!
+steps:
+  - label: 'Krok 1 – Suma miar kątów wewnętrznych ($n = 9$)'
+    eq: '(9 - 2) \cdot 180^\circ'
+    op: 'Obliczamy liczbę trójkątów podziału ($9 - 2 = 7$)'
+    why: 'Dziewięciokąt dzielimy z jednego wierzchołka na $7$ trójkątów.'
+  - eq: '7 \cdot 180^\circ'
+    op: 'Mnożymy $7 \cdot 180^\circ$'
+    why: 'Każdy z siedmiu trójkątów ma sumę kątów $180^\circ$.'
+  - eq: '1260^\circ'
+    op: 'Dzielimy sumę kątów przez $9$ jednakowych kątów'
+    why: 'W dziewięciokącie foremnym wszystkie $9$ kątów wewnętrznych ma równą miarę.'
+  - label: 'Krok 2 – Miara jednego kąta wewnętrznego'
+    eq: '1260^\circ : 9 = 140^\circ'
+    op: 'Sprawdzamy drugim, szybszym sposobem (przez kąt zewnętrzny)'
+    why: 'Pełny obrót $360^\circ$ dzielimy na $9$ równych skrętów w wierzchołkach.'
+  - label: 'Sprawdzenie przez kąt zewnętrzny'
+    eq: '360^\circ : 9 = 40^\circ'
+    op: 'Odejmujemy kąt zewnętrzny od kąta półpełnego $180^\circ$'
+    why: 'Kąt wewnętrzny i kąt zewnętrzny przy tym samym wierzchołku dają razem $180^\circ$.'
+  - eq: '180^\circ - 40^\circ = 140^\circ'
+result: 'Suma miar kątów dziewięciokąta wynosi **$1260^\circ$**, a miara jednego kąta wewnętrznego to **$140^\circ$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – odgadnij liczbę boków z miary kąta!'
 prompt: 'Kąt wewnętrzny pewnego wielokąta foremnego ma miarę $150^\circ$. Ile boków ma ten wielokąt?'
 hint: 'Oblicz najpierw kąt zewnętrzny ($180^\circ - 150^\circ$), a potem podziel pełny obrót $360^\circ$ przez ten kąt!'
-answer: |-
-  **Sposób szybki (przez kąt zewnętrzny):**
-  - Kąt zewnętrzny wynosi $180^\circ - 150^\circ = 30^\circ$.
-  - Ponieważ suma wszystkich kątów zewnętrznych to zawsze $360^\circ$, liczba boków wynosi $n = 360^\circ : 30^\circ = 12$.
-
-  **Sprawdzenie wzorem:** $\frac{(12 - 2) \cdot 180^\circ}{12} = \frac{1800^\circ}{12} = 150^\circ$.
-  **Odpowiedź:** Jest to **dwunastokąt foremny** ($12$ boków).
+steps:
+  - label: 'Krok 1 – Obliczenie kąta zewnętrznego (sposób szybki)'
+    eq: '180^\circ - 150^\circ = 30^\circ'
+    op: 'Dzielimy pełny obrót $360^\circ$ przez miarę jednego skrętu ($30^\circ$)'
+    why: 'Suma wszystkich kątów zewnętrznych to zawsze $360^\circ$, więc iloraz wskaże liczbę boków $n$.'
+  - label: 'Krok 2 – Wyznaczenie liczby boków $n$'
+    eq: 'n = 360^\circ : 30^\circ'
+    op: 'Wykonujemy dzielenie'
+    why: 'Sprawdzamy, ile jednakowych skrętów po $30^\circ$ składa się na pełny obrót.'
+  - eq: 'n = 12'
+    op: 'Sprawdzamy wynik wzorem na kąt wewnętrzny'
+    why: 'Podstawiamy $n = 12$ do wzoru $\frac{(n - 2) \cdot 180^\circ}{n}$, żeby potwierdzić miarę $150^\circ$.'
+  - label: 'Sprawdzenie wzorem'
+    eq: '\frac{(12 - 2) \cdot 180^\circ}{12}'
+    op: 'Obliczamy licznik ($10 \cdot 180^\circ = 1800^\circ$)'
+    why: 'Dwunastokąt dzieli się na $10$ trójkątów.'
+  - eq: '\frac{1800^\circ}{12}'
+    op: 'Dzielimy $1800^\circ$ przez $12$'
+    why: 'Wyznaczamy miarę jednego kąta wewnętrznego.'
+  - eq: '150^\circ'
+result: 'Jest to **dwunastokąt foremny** ($12$ boków).'
 ```
 
 ```reveal
 title: 'Zadanie 3 – pole figury po odcięciu narożników'
 prompt: 'Z kwadratowej płytki o boku $12\ \text{cm}$ odcięto w każdym z czterech rogów trójkąt prostokątny o przyprostokątnych $3\ \text{cm}$ i $3\ \text{cm}$. Oblicz pole otrzymanego ośmiokąta.'
 hint: 'Oblicz pole dużego kwadratu i odejmij od niego pole czterech jednakowych trójkątów prostokątnych.'
-answer: |-
-  - Pole całego kwadratu: $P_{\text{kw}} = 12 \cdot 12 = 144\ \text{cm}^2$.
-  - Pole jednego narożnego trójkąta: $P_1 = \frac{3 \cdot 3}{2} = 4{,}5\ \text{cm}^2$.
-  - Pole czterech odciętych trójkątów: $4 \cdot 4{,}5 = 18\ \text{cm}^2$.
-  - Pole ośmiokąta: $144 - 18 = 126\ \text{cm}^2$.
-
-  **Odpowiedź:** Pole otrzymanego ośmiokąta wynosi **$126\ \text{cm}^2$**.
+steps:
+  - label: 'Krok 1 – Pole całego kwadratu'
+    eq: '12 \cdot 12 = 144\ \text{cm}^2'
+    op: 'Obliczamy pole jednego narożnego trójkąta'
+    why: 'Każdy odcięty róg to trójkąt prostokątny o przyprostokątnych $3\ \text{cm}$ i $3\ \text{cm}$.'
+  - label: 'Krok 2 – Pole jednego odciętego trójkąta'
+    eq: '\frac{3 \cdot 3}{2} = 4{,}5\ \text{cm}^2'
+    op: 'Mnożymy pole jednego trójkąta przez $4$'
+    why: 'Odcięto cztery jednakowe trójkąty w narożnikach kwadratu.'
+  - label: 'Krok 3 – Pole czterech odciętych trójkątów'
+    eq: '4 \cdot 4{,}5\ \text{cm}^2 = 18\ \text{cm}^2'
+    op: 'Odejmujemy pole narożników od pola kwadratu'
+    why: 'Różnica daje dokładne pole otrzymanego ośmiokąta.'
+  - label: 'Krok 4 – Pole ośmiokąta'
+    eq: '144\ \text{cm}^2 - 18\ \text{cm}^2 = 126\ \text{cm}^2'
+result: 'Pole otrzymanego ośmiokąta wynosi **$126\ \text{cm}^2$**.'
 ```
 
 ## Sprawdź się
@@ -414,7 +468,18 @@ questions:
       - text: '$1080^\circ$'
         feedback: '$1080^\circ$ to suma kątów ośmiokąta ($6 \cdot 180^\circ$).'
       - text: '$1260^\circ$'
-    explanation: 'Siedmiokąt dzielimy z jednego wierzchołka na $7 - 2 = 5$ trójkątów, więc suma kątów wynosi $5 \cdot 180^\circ = 900^\circ$.'
+    explanation: |
+      Siedmiokąt dzielimy z jednego wierzchołka na $n - 2$ trójkątów:
+
+      $$
+      7 - 2 = 5
+      $$
+
+      Każdy trójkąt ma sumę kątów $180^\circ$, więc:
+
+      $$
+      5 \cdot 180^\circ = 900^\circ
+      $$
   - question: 'Jaką miarę ma kąt wewnętrzny pięciokąta foremnego?'
     options:
       - text: '$108^\circ$'
@@ -424,7 +489,18 @@ questions:
       - text: '$72^\circ$'
         feedback: '$72^\circ$ to kąt ZEWNĘTRZNY pięciokąta foremnego ($360^\circ : 5$). Kąt wewnętrzny to $180^\circ - 72^\circ = 108^\circ$!'
       - text: '$105^\circ$'
-    explanation: 'Suma kątów pięciokąta to $3 \cdot 180^\circ = 540^\circ$, a każdy z pięciu równych kątów ma $540^\circ : 5 = 108^\circ$.'
+    explanation: |
+      Suma kątów pięciokąta ($3$ trójkąty) wynosi:
+
+      $$
+      3 \cdot 180^\circ = 540^\circ
+      $$
+
+      Dzielimy ją po równo na $5$ kątów:
+
+      $$
+      540^\circ : 5 = 108^\circ
+      $$
   - question: 'Który z poniższych czworokątów jest ZAWSZE wielokątem foremnym?'
     options:
       - text: 'Kwadrat'
@@ -452,7 +528,24 @@ questions:
         feedback: 'Sprawdź wzór na pole trójkąta $ABP$: podstawa to zawsze bok $AB$, a wysokość to zawsze bok $BC$ prostokąta!'
       - text: '$10\ \text{cm}^2$'
       - text: '$30\ \text{cm}^2$'
-    explanation: 'Podstawą trójkąta $ABP$ jest bok $a = |AB|$, a jego wysokością bok $b = |BC|$. Zatem $P_{\triangle ABP} = \frac{a \cdot b}{2} = \frac{40}{2} = 20\ \text{cm}^2$, niezależnie od położenia punktu $P$!'
+    explanation: |
+      Podstawą trójkąta $ABP$ jest bok $a = |AB|$, a jego wysokością bok $b = |BC|$ (ponieważ boki prostokąta są prostopadłe). Pole prostokąta wynosi $a \cdot b = 40\ \text{cm}^2$, więc pole trójkąta to:
+
+      $$
+      P_{\triangle ABP} = \frac{a \cdot b}{2}
+      $$
+
+      Podstawiamy $a \cdot b = 40\ \text{cm}^2$:
+
+      $$
+      P_{\triangle ABP} = \frac{40}{2}
+      $$
+
+      $$
+      P_{\triangle ABP} = 20\ \text{cm}^2
+      $$
+
+      Wynik nie zależy od położenia punktu $P$ na boku $CD$!
 ```
 
 ## Podsumowanie

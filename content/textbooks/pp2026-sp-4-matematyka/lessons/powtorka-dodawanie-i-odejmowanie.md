@@ -123,7 +123,18 @@ questions:
       - text: '55'
         feedback: 'Sprawdź dodawaniem: 55 + 39 = 94 ≠ 84.'
       - text: '46'
-    explanation: '84 − 39 = 84 − 40 + 1 = 44 + 1 = 45.'
+    explanation: |
+      Zamiast odejmować $39$, wygodniej odjąć okrągłe $40$, a potem oddać $1$:
+
+      $$
+      84 - 40 = 44
+      $$
+
+      Dodajemy odjętą nadmiarowo jedynkę:
+
+      $$
+      44 + 1 = 45
+      $$
   - question: 'Który zapis obliczeń pośrednich dla 265 + 148 jest poprawny?'
     options:
       - text: '265 + 148 = 365 + 48 = 405 + 8 = 413'
@@ -145,7 +156,19 @@ questions:
         feedback: 'W setkach: 7 + 4 + 1 (z przeniesienia) = 12.'
       - text: '5273'
         feedback: 'W dziesiątkach: 8 + 9 + 1 (z przeniesienia) = 18.'
-    explanation: 'Jedności: 13 (3, +1), dziesiątki: 18 (8, +1), setki: 12 (2, +1), tysiące: 5. Razem 5283.'
+    explanation: |
+      Dodajemy kolumnami od prawej strony:
+
+      $$
+      \begin{aligned}
+      \text{jedności: } & 6 + 7 = 13 \quad (\text{piszemy } 3, \text{ przenosimy } 1) \\
+      \text{dziesiątki: } & 8 + 9 + 1 = 18 \quad (\text{piszemy } 8, \text{ przenosimy } 1) \\
+      \text{setki: } & 7 + 4 + 1 = 12 \quad (\text{piszemy } 2, \text{ przenosimy } 1) \\
+      \text{tysiące: } & 3 + 1 + 1 = 5
+      \end{aligned}
+      $$
+
+      Otrzymujemy wynik **$5283$**.
   - question: 'Oblicz pisemnie: 5003 − 2468.'
     options:
       - text: '2535'
@@ -156,7 +179,19 @@ questions:
         feedback: 'Sprawdź dodawaniem: 2635 + 2468 = 5103 – o 100 za dużo.'
       - text: '2545'
         feedback: 'Sprawdź dodawaniem: 2545 + 2468 = 5013.'
-    explanation: 'Po rozmienieniu z 5 tysięcy mamy 4T, 9S, 9D, 13J. Odejmujemy: 13 − 8 = 5, 9 − 6 = 3, 9 − 4 = 5, 4 − 2 = 2 → 2535.'
+    explanation: |
+      Po rozmienieniu z $5$ tysięcy otrzymujemy $4\text{ T}$, $9\text{ S}$, $9\text{ D}$ oraz $13\text{ J}$. Odejmujemy w każdej kolumnie od prawej:
+
+      $$
+      \begin{aligned}
+      \text{jedności: } & 13 - 8 = 5 \\
+      \text{dziesiątki: } & 9 - 6 = 3 \\
+      \text{setki: } & 9 - 4 = 5 \\
+      \text{tysiące: } & 4 - 2 = 2
+      \end{aligned}
+      $$
+
+      Wynik odejmowania to **$2535$**.
   - question: 'Oblicz sprytnie: 164 + 285 + 36 + 115.'
     options:
       - text: '600'
@@ -165,7 +200,22 @@ questions:
         feedback: 'Sprawdź pary: 164 + 36 = 200 oraz 285 + 115 = 400.'
       - text: '500'
       - text: '610'
-    explanation: '(164 + 36) + (285 + 115) = 200 + 400 = 600.'
+    explanation: |
+      Łączymy składniki w przyjazne pary dające pełne setki:
+
+      $$
+      164 + 36 = 200
+      $$
+
+      $$
+      285 + 115 = 400
+      $$
+
+      Dodajemy obie sumy:
+
+      $$
+      200 + 400 = 600
+      $$
   - question: 'Jurek ma 48 kart – to o 13 kart więcej, niż ma Staś. Ile kart ma Staś?'
     options:
       - text: '35'
@@ -184,7 +234,18 @@ questions:
       - text: '445'
         feedback: 'Sprawdź: 445 + 285 = 730.'
       - text: '535'
-    explanation: '720 − 285 = 435. Sprawdzenie: 720 − 435 = 285.'
+    explanation: |
+      Szukamy części (odjemnika), więc odejmujemy:
+
+      $$
+      720 - 285 = 435
+      $$
+
+      Sprawdzenie:
+
+      $$
+      720 - 435 = 285
+      $$
   - question: 'Zaznacz wszystkie zdania prawdziwe.'
     multiple: true
     options:
@@ -196,7 +257,18 @@ questions:
         feedback: 'Lewa strona to 6, a prawa to 14 – odejmowanie nie jest łączne!'
       - text: '300 − 64 − 36 = 300 − 100 = 200.'
         correct: true
-    explanation: '498 + 507 = 1005 > 1000, a odjęcie 64 i potem 36 to dokładnie tyle samo, co odjęcie ich sumy 100.'
+    explanation: |
+      Sprawdzamy sumę $498 + 507$:
+
+      $$
+      498 + 507 = 1005
+      $$
+
+      Ponieważ $1005 > 1000$, drugie zdanie jest prawdziwe. Ponadto odjęcie $64$, a potem $36$ daje tyle samo, co odjęcie ich sumy ($64 + 36 = 100$):
+
+      $$
+      300 - 100 = 200
+      $$
 ```
 
 ## Wyzwania z rozumowaniem
@@ -208,21 +280,49 @@ prompt: |
   **3 ★ 8 + 2 6 ◆ = 6 2 5**.
   Jakie cyfry kryją się pod ★ i ◆? Wyjaśnij krok po kroku!
 hint: 'Zacznij jak zawsze od kolumny jedności: 8 + ◆ kończy się piątką, więc ile musi wynosić 8 + ◆?'
-answer: |
-  1. **Kolumna jedności**: $8 + \blacklozenge$ daje cyfrę 5 pod kreską. Ponieważ $8 > 5$, suma musi wynosić **15**! Zatem $\blacklozenge = 15 - 8 = 7$, a nad kolumnę dziesiątek przenosimy **1**.
-  2. **Kolumna dziesiątek**: $\bigstar + 6 + 1$ (z przeniesienia) daje 2 pod kreską. Ponieważ $6 + 1 = 7 > 2$, suma musi wynosić **12**! Zatem $\bigstar + 7 = 12$, czyli $\bigstar = 5$, i przenosimy **1** do setek.
-  3. **Sprawdzenie kolumny setek**: $3 + 2 + 1 = 6$. Zgadza się!
-
-  Szukane cyfry to: **★ = 5** i **◆ = 7** ($358 + 267 = 625$).
+steps:
+  - label: 'Krok 1 – Kolumna jedności (szukamy ◆)'
+    text: 'Suma $8 + \blacklozenge$ daje cyfrę $5$ pod kreską. Ponieważ $8 > 5$, ta suma musi wynosić $15$.'
+    eq: '8 + \blacklozenge = 15'
+    op: 'Odejmujemy $8$, aby wyznaczyć ukrytą cyfrę'
+    why: 'Działaniem odwrotnym do dodawania jest odejmowanie.'
+  - eq: '\blacklozenge = 7'
+    note: 'Pod kreską piszemy $5$, a nad kolumnę dziesiątek przenosimy $1$.'
+    op: 'Przechodzimy do kolumny dziesiątek (z przeniesieniem $1$)'
+    why: 'W dziesiątkach mamy $\bigstar + 6 + 1$, czyli $\bigstar + 7$. Skoro $7 > 2$, suma musi wynosić $12$.'
+  - label: 'Krok 2 – Kolumna dziesiątek (szukamy ★)'
+    eq: '\bigstar + 7 = 12'
+    op: 'Odejmujemy $7$, aby wyznaczyć cyfrę ★'
+    why: 'Szukamy brakującego składnika sumy równej $12$.'
+  - eq: '\bigstar = 5'
+    note: 'Pod kreską piszemy $2$, a do setek przenosimy $1$.'
+    op: 'Sprawdzamy kolumnę setek i całe dodawanie'
+    why: 'Zawsze weryfikujemy znalezione cyfry w pełnym rachunku.'
+  - label: 'Krok 3 – Sprawdzenie'
+    eq: '358 + 267 = 625'
+    note: 'W kolumnie setek: $3 + 2 + 1 = 6$. Zgadza się!'
+result: 'Szukane cyfry to **$\bigstar = 5$** oraz **$\blacklozenge = 7$**.'
 ```
 
 ```reveal
 title: Wyzwanie 2 – o ile zmieni się wynik?
 prompt: 'Antek dodał dwie liczby i otrzymał sumę 420. Jak zmieni się ta suma, jeśli pierwszy składnik zwiększy o 35, a drugi składnik zmniejszy o 15? A co stałoby się z różnicą 420, gdyby zarówno odjemną, jak i odjemnik zwiększyć o 35?'
 hint: 'Dla sumy zsumuj zmiany (+35 i −15). Dla różnicy przypomnij sobie zagadkę o wieku taty i Filipa!'
-answer: |
-  - **Dla sumy**: dodajemy 35 i zabieramy 15, czyli łączna zmiana to $35 - 15 = 20$ na plus. Nowa suma wyniesie $420 + 20 = 440$.
-  - **Dla różnicy**: jeśli obie liczby w odejmowaniu (odjemną i odjemnik) zwiększymy o dokładnie tyle samo (+35), ich odległość na osi liczbowej **w ogóle się nie zmieni**! Różnica nadal będzie wynosić **420**.
+steps:
+  - label: 'Część 1 – Łączna zmiana sumy'
+    text: 'Dodajemy $35$ do pierwszego składnika i zabieramy $15$ z drugiego – obliczamy łączną zmianę.'
+    eq: '35 - 15 = 20'
+    note: 'Suma zwiększy się o $20$.'
+    op: 'Dodajemy tę zmianę do początkowej sumy $420$'
+    why: 'Skoro łączna zmiana jest na plus ($+20$), nowa suma będzie większa o $20$.'
+  - label: 'Część 1 – Nowa suma'
+    eq: '420 + 20 = 440'
+    op: 'Przechodzimy do części 2 – sprawdzamy zachowanie różnicy'
+    why: 'Różnica to odległość między odjemną a odjemnikiem na osi liczbowej.'
+  - label: 'Część 2 – Różnica po zwiększeniu obu liczb o $35$'
+    text: 'Jeśli obie liczby w odejmowaniu przesuniemy w prawo o dokładnie $35$, to ich odległość na osi liczbowej w ogóle się nie zmieni.'
+    eq: '420 + 35 - 35 = 420'
+result: 'Nowa suma wyniesie **$440$** (wzrośnie o $20$), a różnica pozostanie bez zmian i nadal wyniesie **$420$**.'
 ```
 
 ## Podsumowanie

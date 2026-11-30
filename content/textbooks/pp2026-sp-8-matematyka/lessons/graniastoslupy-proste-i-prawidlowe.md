@@ -203,21 +203,36 @@ text: '**Graniastosłup trójkątny!** W trójkącie każde dwa wierzchołki le�
 
 ## Skąd się bierze wzór na przekątną sześcianu d = a√3?
 
-Nie trzeba uczyć się wzoru na przekątną sześcianu na pamięć – wystarczy dwa razy użyć twierdzenia Pitagorasa. Przejdź przez trzy proste kroki.
+Nie trzeba uczyć się wzoru na przekątną sześcianu na pamięć – wystarczy dwa razy użyć twierdzenia Pitagorasa.
 
-```steps
-title: Wyprowadzenie przekątnej sześcianu o krawędzi a
+```derivation
+title: 'Wyprowadzenie wzoru na przekątną sześcianu o krawędzi a'
+intro: 'Znajdźmy długość przekątnej ściany $d_p$, a potem przekątnej całej bryły $d$ w sześcianie o krawędzi $a$.'
 steps:
-  - icon: '1'
-    title: 'Krok 1: przekątna podłogi (podstawy)'
-    text: 'Podstawa sześcianu to kwadrat o boku $a$. Jej przekątna $d_p$ jest przeciwprostokątną trójkąta prostokątnego o przyprostokątnych $a$ i $a$: $d_p^2 = a^2 + a^2 = 2a^2$, stąd $d_p = a\sqrt{2}$.'
-  - icon: '2'
-    title: 'Krok 2: pionowy trójkąt wewnątrz sześcianu'
-    text: 'Pionowa krawędź boczna o długości $a$ stoi pod kątem prostym do podłogi, więc tworzy kąt $90^\circ$ z przekątną podłogi $d_p = a\sqrt{2}$. Przekątna sześcianu $d$ jest przeciwprostokątną tego trójkąta.'
-  - icon: '3'
-    title: 'Krok 3: drugi raz twierdzenie Pitagorasa'
-    text: 'Liczymy: $d^2 = d_p^2 + a^2 = (a\sqrt{2})^2 + a^2 = 2a^2 + a^2 = 3a^2$. Wyciągamy pierwiastek (ponieważ $a > 0$): $d = \sqrt{3a^2} = a\sqrt{3}$!'
-done: 'Wzór gotowy: w sześcianie o krawędzi a przekątna ściany ma długość a√2, a przekątna bryły – a√3.'
+  - label: 'Krok 1 – Przekątna podłogi (kwadratu o boku $a$)'
+    text: 'Przekątna $d_p$ jest przeciwprostokątną trójkąta prostokątnego o przyprostokątnych $a$ i $a$.'
+    eq: 'd_p^2 = a^2 + a^2 = 2a^2'
+    op: 'Wyciągamy pierwiastek (ponieważ $a > 0$)'
+    why: 'Potrzebujemy długości przekątnej podstawy $d_p$, która będzie przyprostokątną w pionowym trójkącie.'
+  - eq: 'd_p = a\sqrt{2}'
+    op: 'Budujemy pionowy trójkąt prostokątny wewnątrz sześcianu'
+    why: 'Pionowa krawędź boczna długości $a$ jest prostopadła do podłogi, więc tworzy kąt $90^\circ$ z przekątną $d_p$. Przekątna sześcianu $d$ jest przeciwprostokątną tego trójkąta.'
+  - label: 'Krok 2 – Drugi raz twierdzenie Pitagorasa'
+    eq: 'd^2 = d_p^2 + a^2'
+    op: 'Podstawiamy $d_p = a\sqrt{2}$'
+    why: 'Wyrażamy cały wzór za pomocą jednej zmiennej – krawędzi $a$.'
+  - eq: 'd^2 = (a\sqrt{2})^2 + a^2'
+    op: 'Podnosimy nawias do kwadratu: $(a\sqrt{2})^2 = 2a^2$'
+    why: 'Kwadrat z $\sqrt{2}$ wynosi $2$, a kwadrat z $a$ to $a^2$.'
+  - eq: 'd^2 = 2a^2 + a^2'
+    op: 'Dodajemy wyrazy podobne'
+    why: 'Łączymy $2a^2$ i $1a^2$ w jedno wyrażenie.'
+  - eq: 'd^2 = 3a^2'
+    op: 'Wyciągamy pierwiastek z obu stron ($a > 0$)'
+    why: 'Długość krawędzi jest dodatnia, więc $\sqrt{a^2} = a$.'
+  - label: 'Krok 3 – Gotowy wzór'
+    eq: 'd = \sqrt{3a^2} = a\sqrt{3}'
+result: 'W sześcianie o krawędzi $a$ przekątna ściany ma długość $a\sqrt{2}$, a przekątna całej bryły – **$a\sqrt{3}$**.'
 ```
 
 ```callout
@@ -228,14 +243,32 @@ text: 'W **sześcianie** o krawędzi $a$: przekątna ściany to $d_p = a\sqrt{2}
 
 ### Przykład 1 – prostopadłościan z dwiema trójkami pitagorejskimi
 
-Prostopadłościan ma krawędzie długości $a = 3\ \text{cm}$, $b = 4\ \text{cm}$ oraz wysokość $c = 12\ \text{cm}$. Oblicz długość przekątnej podstawy $d_p$ oraz przekątnej całej bryły $D$.
-
-1. **Przekątna podstawy ($d_p$):** podstawa to prostokąt $3\ \text{cm} \times 4\ \text{cm}$, więc
-   $$d_p = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5\ \text{cm}.$$
-2. **Przekątna bryły ($D$):** w pionowym trójkącie prostokątnym mamy przyprostokątne $d_p = 5\ \text{cm}$ oraz $c = 12\ \text{cm}$, stąd
-   $$D = \sqrt{5^2 + 12^2} = \sqrt{25 + 144} = \sqrt{169} = 13\ \text{cm}.$$
-
-Zauważ, że bezpośredni wzór daje dokładnie to samo: $D = \sqrt{3^2 + 4^2 + 12^2} = \sqrt{9 + 16 + 144} = \sqrt{169} = 13\ \text{cm}$.
+```derivation
+title: 'Przykład 1 – Przekątna podstawy i przekątna bryły prostopadłościanu'
+intro: 'Prostopadłościan ma krawędzie długości $a = 3\ \text{cm}$, $b = 4\ \text{cm}$ oraz wysokość $c = 12\ \text{cm}$. Obliczmy przekątną podstawy $d_p$ oraz przekątną całej bryły $D$.'
+steps:
+  - label: 'Krok 1 – Przekątna podstawy ($d_p$)'
+    text: 'Podstawa jest prostokątem $3\ \text{cm} \times 4\ \text{cm}$, więc stosujemy twierdzenie Pitagorasa:'
+    eq: 'd_p = \sqrt{3^2 + 4^2}'
+    op: 'Obliczamy kwadraty i sumę pod pierwiastkiem'
+    why: 'Najpierw podnosimy liczby do potęgi drugiej: $3^2 = 9$ i $4^2 = 16$, a potem je dodajemy.'
+  - eq: 'd_p = \sqrt{9 + 16} = \sqrt{25}'
+    op: 'Wyciągamy pierwiastek'
+    why: 'Liczba $25$ jest kwadratem piątki.'
+  - eq: 'd_p = 5\ \text{cm}'
+    op: 'Przechodzimy do pionowego trójkąta z przekątną bryły $D$'
+    why: 'Jego przyprostokątne to przekątna podstawy $d_p = 5\ \text{cm}$ oraz wysokość $c = 12\ \text{cm}$.'
+  - label: 'Krok 2 – Przekątna całej bryły ($D$)'
+    eq: 'D = \sqrt{5^2 + 12^2}'
+    op: 'Obliczamy kwadraty i sumę pod pierwiastkiem'
+    why: 'Mamy $5^2 = 25$ oraz $12^2 = 144$.'
+  - eq: 'D = \sqrt{25 + 144} = \sqrt{169}'
+    op: 'Wyciągamy pierwiastek'
+    why: 'Ponieważ $13^2 = 169$, otrzymujemy dokładną liczbę całkowitą.'
+  - eq: 'D = 13\ \text{cm}'
+    note: 'Bezpośredni wzór daje dokładnie to samo: najpierw $3^2 + 4^2 + 12^2 = 9 + 16 + 144 = 169$, a potem $\sqrt{169} = 13\ \text{cm}$.'
+result: 'Przekątna podstawy wynosi $d_p = 5\ \text{cm}$, a przekątna całej bryły $D = 13\ \text{cm}$.'
+```
 
 ### Przykład 2 – dwie przekątne w graniastosłupie sześciokątnym
 
@@ -243,10 +276,26 @@ W **graniastosłupie prawidłowym sześciokątnym** podstawa to sześciokąt for
 - **dłuższą przekątną podstawy** (przechodzi przez środek sześciokąta): $d_{\text{dł}} = 2a$,
 - **krótszą przekątną podstawy** (dwie wysokości trójkąta równobocznego): $d_{\text{kr}} = a\sqrt{3}$.
 
-Dlatego graniastosłup prawidłowy sześciokątny ma także **dwie długości przekątnych bryły** – najdłuższą (nad przekątną $2a$) oraz krótszą (nad przekątną $a\sqrt{3}$)! Na przykład dla $a = 3\ \text{cm}$ i $H = 8\ \text{cm}$ dłuższa przekątna podstawy wynosi $2 \cdot 3 = 6\ \text{cm}$, więc najdłuższa przekątna bryły ma długość:
-$$
-D = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = 10\ \text{cm}.
-$$
+Dlatego graniastosłup prawidłowy sześciokątny ma także **dwie długości przekątnych bryły** – najdłuższą (nad przekątną $2a$) oraz krótszą (nad przekątną $a\sqrt{3}$)!
+
+```derivation
+title: 'Przykład 2 – Najdłuższa przekątna graniastosłupa sześciokątnego'
+intro: 'Obliczmy najdłuższą przekątną bryły dla graniastosłupa prawidłowego sześciokątnego o krawędzi podstawy $a = 3\ \text{cm}$ i wysokości $H = 8\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Dłuższa przekątna podstawy'
+    eq: 'd_{\text{dł}} = 2 \cdot 3 = 6\ \text{cm}'
+    op: 'Stosujemy twierdzenie Pitagorasa w pionowym trójkącie z $d_{\text{dł}}$ i $H$'
+    why: 'Najdłuższa przekątna bryły $D$ jest przeciwprostokątną trójkąta o przyprostokątnych $6\ \text{cm}$ i $8\ \text{cm}$.'
+  - label: 'Krok 2 – Przekątna bryły $D$'
+    eq: 'D = \sqrt{6^2 + 8^2}'
+    op: 'Obliczamy kwadraty i dodajemy je'
+    why: 'Mamy $6^2 = 36$ i $8^2 = 64$.'
+  - eq: 'D = \sqrt{36 + 64} = \sqrt{100}'
+    op: 'Wyciągamy pierwiastek'
+    why: 'Ponieważ $10^2 = 100$, dostajemy dokładny wynik.'
+  - eq: 'D = 10\ \text{cm}'
+result: 'Najdłuższa przekątna tego graniastosłupa ma długość **$10\ \text{cm}$**.'
+```
 
 ## Poćwicz wyobraźnię przestrzenną
 
@@ -264,23 +313,57 @@ pairs:
 title: Zadanie 1 – czy parasolka zmieści się w walizce?
 prompt: 'Walizka ma kształt prostopadłościanu o wymiarach wewnętrznych $30\ \text{cm} \times 40\ \text{cm} \times 60\ \text{cm}$. Czy zmieści się w niej sztywna składana parasolka o długości $75\ \text{cm}$? Sprawdź najpierw, czy wejdzie płasko na dnie, potem po przekątnej większej ściany, a na końcu po przekątnej całej walizki!'
 hint: 'Porównaj kwadrat długości parasolki ($75^2$) z kwadratami kolejnych przekątnych – nie musisz nawet wyciągać przybliżonych pierwiastków!'
-answer: |
-  Obliczamy kwadrat długości parasolki: $75^2 = 5625$.
-  - **Na dnie ($30 \times 40$):** $d_p = \sqrt{30^2 + 40^2} = \sqrt{900 + 1600} = \sqrt{2500} = 50\ \text{cm}$. Za krótko!
-  - **Po przekątnej największej ściany ($40 \times 60$):** $d_b^2 = 40^2 + 60^2 = 1600 + 3600 = 5200 < 5625$ ($d_b \approx 72{,}1\ \text{cm}$). Nadal za krótko!
-  - **Po przekątnej całej bryły:** $D^2 = d_p^2 + 60^2 = 50^2 + 60^2 = 2500 + 3600 = 6100$. Ponieważ $6100 > 5625$, mamy $D = \sqrt{6100} = 10\sqrt{61} \approx 78{,}1\ \text{cm} > 75\ \text{cm}$.
-
-  **Odpowiedź:** Tak! Parasolka **zmieści się** w walizce, jeśli ułożysz ją ukośnie wzdłuż przekątnej całej bryły.
+intro: 'Najwygodniej porównywać kwadraty długości, żeby uniknąć przybliżonych pierwiastków na początku obliczeń.'
+steps:
+  - label: 'Krok 1 – Kwadrat długości parasolki'
+    eq: '75^2 = 5625'
+    op: 'Sprawdzamy przekątną dna ($30\ \text{cm} \times 40\ \text{cm}$)'
+    why: 'Zaczynamy od ułożenia parasolki płasko na dnie walizki.'
+  - label: 'Krok 2 – Przekątna dna ($d_p$)'
+    eq: 'd_p^2 = 30^2 + 40^2 = 900 + 1600'
+    op: 'Dodajemy i wyciągamy pierwiastek'
+    why: 'Sprawdzamy, czy $d_p$ przekracza $75\ \text{cm}$.'
+  - eq: 'd_p = \sqrt{2500} = 50\ \text{cm}'
+    note: 'Ponieważ $50\ \text{cm} < 75\ \text{cm}$, na dnie się nie zmieści.'
+    op: 'Sprawdzamy przekątną największej ściany ($40\ \text{cm} \times 60\ \text{cm}$)'
+    why: 'Wybieramy ścianę o największych wymiarach, bo ma ona najdłuższą przekątną wśród ścian.'
+  - label: 'Krok 3 – Przekątna największej ściany ($d_b$)'
+    eq: 'd_b^2 = 40^2 + 60^2 = 1600 + 3600'
+    op: 'Porównujemy wynik z $75^2 = 5625$'
+    why: 'Nie trzeba od razu liczyć pierwiastka – wystarczy porównać kwadraty.'
+  - eq: 'd_b^2 = 5200 < 5625'
+    note: 'To około $d_b \approx 72{,}1\ \text{cm}$ – nadal za krótko!'
+    op: 'Sprawdzamy przekątną całej walizki ($D$)'
+    why: 'W pionowym trójkącie wewnątrz walizki przyprostokątne to $d_p = 50\ \text{cm}$ i wysokość $60\ \text{cm}$.'
+  - label: 'Krok 4 – Przekątna całej walizki ($D$)'
+    eq: 'D^2 = 50^2 + 60^2 = 2500 + 3600'
+    op: 'Dodajemy kwadraty i porównujemy z $5625$'
+    why: 'Jeśli $D^2 > 5625$, to na pewno $D > 75\ \text{cm}$.'
+  - eq: 'D^2 = 6100 > 5625'
+    note: 'Dokładna długość przekątnej walizki to $D = \sqrt{6100} = 10\sqrt{61}\ \text{cm}$, czyli około $78{,}1\ \text{cm} > 75\ \text{cm}$.'
+result: '**Tak!** Parasolka zmieści się w walizce, jeśli ułożysz ją ukośnie wzdłuż przekątnej całej bryły ($D \approx 78{,}1\ \text{cm}$).'
 ```
 
 ```reveal
 title: Zadanie 2 – od przekątnej sześcianu do sumy krawędzi
 prompt: 'Przekątna sześcianu ma długość $d = 5\sqrt{3}\ \text{cm}$. Oblicz długość krawędzi tego sześcianu, długość przekątnej jego ściany oraz sumę długości wszystkich jego krawędzi.'
 hint: 'Porównaj zapis $d = 5\sqrt{3}\ \text{cm}$ ze wzorem $d = a\sqrt{3}$. Ile krawędzi ma sześcian?'
-answer: |
-  - Ze wzoru $d = a\sqrt{3}$ od razu otrzymujemy $a\sqrt{3} = 5\sqrt{3}$, czyli **$a = 5\ \text{cm}$**.
-  - Przekątna ściany (kwadratu o boku $5\ \text{cm}$): **$d_p = 5\sqrt{2}\ \text{cm}$**.
-  - Sześcian ma $12$ jednakowych krawędzi, więc ich suma wynosi $12 \cdot 5\ \text{cm} = \mathbf{60\ \text{cm}}$.
+steps:
+  - label: 'Krok 1 – Wyznaczenie krawędzi sześcianu $a$'
+    text: 'Porównujemy podaną długość ze wzorem $d = a\sqrt{3}$:'
+    eq: 'a\sqrt{3} = 5\sqrt{3}'
+    op: 'Dzielimy obie strony przez $\sqrt{3}$'
+    why: 'Po obu stronach stoi ten sam czynnik $\sqrt{3}$, więc od razu dostajemy krawędź $a$.'
+  - eq: 'a = 5\ \text{cm}'
+    op: 'Obliczamy przekątną jednej ściany ze wzoru $d_p = a\sqrt{2}$'
+    why: 'Każda ściana sześcianu to kwadrat o boku $a = 5\ \text{cm}$.'
+  - label: 'Krok 2 – Przekątna ściany ($d_p$)'
+    eq: 'd_p = 5\sqrt{2}\ \text{cm}'
+    op: 'Obliczamy sumę długości wszystkich krawędzi sześcianu'
+    why: 'Sześcian ma dokładnie $12$ jednakowych krawędzi (po $4$ w każdej z dwóch podstaw i $4$ boczne).'
+  - label: 'Krok 3 – Suma długości wszystkich krawędzi'
+    eq: '12 \cdot 5\ \text{cm} = 60\ \text{cm}'
+result: 'Krawędź sześcianu ma **$a = 5\ \text{cm}$**, przekątna ściany **$d_p = 5\sqrt{2}\ \text{cm}$**, a suma wszystkich krawędzi wynosi **$60\ \text{cm}$**.'
 ```
 
 ## Sprawdź się
@@ -319,30 +402,70 @@ questions:
       - text: '$18\ \text{cm}$'
         feedback: 'Przekątna sześcianu to $a\sqrt{3}$, a nie $3a$.'
       - text: '$12\ \text{cm}$'
-        feedback: 'Sprawdź wzór: $d = \sqrt{6^2 + 6^2 + 6^2} = \sqrt{108} = 6\sqrt{3}\ \text{cm}$.'
+        feedback: 'Sprawdź wzór: $d = \sqrt{6^2 + 6^2 + 6^2}$, czyli $\sqrt{108} = 6\sqrt{3}\ \text{cm}$.'
     explanation: 'Przekątna sześcianu o krawędzi $a$ ma długość $a\sqrt{3}$, więc dla $a = 6\ \text{cm}$ otrzymujemy $6\sqrt{3}\ \text{cm}$.'
   - question: 'Podstawą graniastosłupa prawidłowego czworokątnego jest kwadrat o boku 5 cm, a wysokość bryły wynosi 10 cm. Jaką długość ma przekątna bryły?'
     options:
       - text: '$5\sqrt{6}\ \text{cm}$'
         correct: true
       - text: '$5\sqrt{5}\ \text{cm}$'
-        feedback: 'To przekątna ściany bocznej: $\sqrt{5^2 + 10^2} = \sqrt{125} = 5\sqrt{5}\ \text{cm}$.'
+        feedback: 'To przekątna ściany bocznej ($\sqrt{5^2 + 10^2} = 5\sqrt{5}\ \text{cm}$), a nie przekątna całej bryły.'
       - text: '$15\ \text{cm}$'
         feedback: 'W twierdzeniu Pitagorasa dodajemy kwadraty boków, a nie same boki.'
       - text: '$10\sqrt{2}\ \text{cm}$'
-        feedback: 'Policz jeszcze raz: $d_p = 5\sqrt{2}$, więc $D^2 = (5\sqrt{2})^2 + 10^2 = 50 + 100 = 150$.'
-    explanation: 'Przekątna podstawy to $d_p = 5\sqrt{2}\ \text{cm}$. Stąd $D = \sqrt{(5\sqrt{2})^2 + 10^2} = \sqrt{50 + 100} = \sqrt{150} = \sqrt{25 \cdot 6} = 5\sqrt{6}\ \text{cm}$.'
+        feedback: 'Policz jeszcze raz: $d_p = 5\sqrt{2}$, więc $D^2 = 50 + 100 = 150$.'
+    explanation: |
+      Przekątna kwadratowej podstawy ma długość:
+
+      $$
+      d_p = 5\sqrt{2}\ \text{cm}
+      $$
+
+      Z twierdzenia Pitagorasa dla pionowego trójkąta w środku bryły:
+
+      $$
+      D^2 = (5\sqrt{2})^2 + 10^2
+      $$
+
+      $$
+      D^2 = 50 + 100 = 150
+      $$
+
+      Wyciągamy pierwiastek i wyłączamy czynnik przed znak pierwiastka:
+
+      $$
+      D = \sqrt{150} = \sqrt{25 \cdot 6}
+      $$
+
+      $$
+      D = 5\sqrt{6}\ \text{cm}
+      $$
   - question: 'Najdłuższa przekątna graniastosłupa prawidłowego sześciokątnego o krawędzi podstawy 4 cm i wysokości 6 cm ma długość:'
     options:
       - text: '$10\ \text{cm}$'
         correct: true
       - text: '$2\sqrt{13}\ \text{cm}$'
-        feedback: 'To przekątna ściany bocznej ($\sqrt{4^2 + 6^2} = \sqrt{52} = 2\sqrt{13}$), a nie bryły!'
+        feedback: 'To przekątna ściany bocznej ($\sqrt{4^2 + 6^2} = 2\sqrt{13}\ \text{cm}$), a nie bryły!'
       - text: '$14\ \text{cm}$'
         feedback: 'Nie dodajemy po prostu $2a + H$, tylko korzystamy z twierdzenia Pitagorasa.'
       - text: '$2\sqrt{21}\ \text{cm}$'
         feedback: 'To długość krótszej przekątnej bryły (nad przekątną podstawy $4\sqrt{3}$), a pytanie dotyczy najdłuższej.'
-    explanation: 'Najdłuższa przekątna sześciokąta foremnego ma długość $2a = 8\ \text{cm}$. Z Pitagorasa: $D = \sqrt{8^2 + 6^2} = \sqrt{64 + 36} = \sqrt{100} = 10\ \text{cm}$.'
+    explanation: |
+      Najdłuższa przekątna sześciokąta foremnego ma długość:
+
+      $$
+      d_{\text{dł}} = 2a = 8\ \text{cm}
+      $$
+
+      Z twierdzenia Pitagorasa obliczamy przekątną bryły:
+
+      $$
+      D = \sqrt{8^2 + 6^2} = \sqrt{64 + 36}
+      $$
+
+      $$
+      D = \sqrt{100} = 10\ \text{cm}
+      $$
 ```
 
 ## Podsumowanie

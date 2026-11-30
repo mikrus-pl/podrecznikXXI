@@ -187,7 +187,7 @@ pairs:
 ```flashcards
 title: Fiszki błyskawiczne – sprawdź czas reakcji!
 cards:
-  - { front: '$45\%$ z $200\ \text{zł}$', back: '$90\ \text{zł}$ ($50\% - 5\% = 100 - 10 = 90\ \text{zł}$).' }
+  - { front: '$45\%$ z $200\ \text{zł}$', back: '$90\ \text{zł}$ ($50\%$ to $100\ \text{zł}$, $5\%$ to $10\ \text{zł}$, więc $100 - 10 = 90\ \text{zł}$).' }
   - { front: '$12\%$ z $25\ \text{kg}$', back: '$3\ \text{kg}$ (tyle samo co $25\%$ z $12\ \text{kg}$!).' }
   - { front: 'Butelka $0{,}5\ \text{l}$ kosztuje $3{,}40\ \text{zł}$. Ile za $1\ \text{l}$?', back: '$6{,}80\ \text{zł/l}$ ($2 \cdot 3{,}40$).' }
   - { front: 'Paczka $200\ \text{g}$ kosztuje $5{,}20\ \text{zł}$. Ile za $1\ \text{kg}$?', back: '$26{,}00\ \text{zł/kg}$ ($5 \cdot 5{,}20$).' }
@@ -203,58 +203,110 @@ Rozwiąż każde zadanie samodzielnie w zeszycie, a dopiero potem porównaj wyni
 title: Zadanie 1 – procenty na różne sposoby
 prompt: 'Oblicz wygodnym dla siebie sposobem: a) $35\%$ z $320\ \text{zł}$, b) $85\%$ z $60\ \text{min}$, c) $14\%$ z $50\ \text{m}$, d) $8\%$ z $150\ \text{g}$.'
 hint: 'Wykorzystaj klocki ($25\% + 10\%$, $100\% - 15\%$, $10\% - 2\%$) albo zamień liczby miejscami w podpunkcie c!'
-answer: |-
-  - a) $35\% = 25\% + 10\%$: $80 + 32 = \mathbf{112\ \text{zł}}$.
-  - b) $85\% = 100\% - 15\%$: $10\%$ z $60$ to $6\ \text{min}$, $5\%$ to $3\ \text{min}$, razem $15\% = 9\ \text{min}$. Wynik: $60 - 9 = \mathbf{51\ \text{min}}$.
-  - c) $14\%$ z $50\ \text{m}$ = $50\%$ z $14\ \text{m} = \mathbf{7\ \text{m}}$.
-  - d) $8\% = 10\% - 2\%$: $10\%$ ze $150$ to $15\ \text{g}$, $1\%$ to $1{,}5\ \text{g}$, więc $2\%$ to $3\ \text{g}$. Wynik: $15 - 3 = \mathbf{12\ \text{g}}$ (sprawdzenie: $0{,}08 \cdot 150 = 12\ \text{g}$).
+steps:
+  - label: 'Podpunkt a) – $35\%$ z $320\ \text{zł}$ jako $25\% + 10\%$'
+    eq: '25\% \text{ z } 320 = 80\ \text{zł}, \qquad 10\% \text{ z } 320 = 32\ \text{zł}'
+    op: 'Dodajemy oba klocki'
+    why: 'Ćwierć i jedna dziesiąta składają się razem na $35\%$.'
+  - eq: '80 + 32 = 112\ \text{zł}'
+  - label: 'Podpunkt b) – $85\%$ z $60\ \text{min}$ jako $100\% - 15\%$'
+    eq: '10\% \text{ z } 60 = 6\ \text{min}, \qquad 5\% \text{ z } 60 = 3\ \text{min}'
+    op: 'Dodajemy klocki ($15\% = 9\ \text{min}$) i odejmujemy od całości'
+    why: 'Łatwiej odjąć brakujące $15\%$ od $60\ \text{min}$ niż składać aż $85\%$.'
+  - eq: '60 - 9 = 51\ \text{min}'
+  - label: 'Podpunkt c) – $14\%$ z $50\ \text{m}$ (zamiana miejscami)'
+    text: 'Procent z liczby można zamienić miejscami: $14\%$ z $50\ \text{m}$ to dokładnie tyle samo co $50\%$ z $14\ \text{m}$.'
+    eq: '50\% \text{ z } 14\ \text{m} = 14 : 2 = 7\ \text{m}'
+  - label: 'Podpunkt d) – $8\%$ ze $150\ \text{g}$ jako $10\% - 2\%$'
+    eq: '10\% \text{ ze } 150 = 15\ \text{g}, \qquad 2\% \text{ ze } 150 = 3\ \text{g}'
+    op: 'Odejmujemy $2\%$ od $10\%$'
+    why: 'Jeden procent to $1{,}5\ \text{g}$, więc dwa procenty to $3\ \text{g}$. Różnica daje dokładnie $8\%$.'
+  - eq: '15 - 3 = 12\ \text{g}'
+    note: 'Sprawdzenie ułamkiem: $0{,}08 \cdot 150 = 12\ \text{g}$.'
+result: 'Wyniki: a) **$112\ \text{zł}$**, b) **$51\ \text{min}$**, c) **$7\ \text{m}$**, d) **$12\ \text{g}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – dwa sklepy z plecakami
 prompt: 'Ten sam plecak w Sklepie X kosztuje $220\ \text{zł}$, ale ma rabat $-15\%$. W Sklepie Y kosztuje $200\ \text{zł}$ i ma rabat $-10\%$. Gdzie plecak jest tańszy i o ile złotych?'
 hint: 'Oblicz osobno ceny po rabacie w obu sklepach.'
-answer: |-
-  - **Sklep X:** $15\%$ z $220 = 22 + 11 = 33\ \text{zł}$. Cena po rabacie: $220 - 33 = \mathbf{187\ \text{zł}}$.
-  - **Sklep Y:** $10\%$ z $200 = 20\ \text{zł}$. Cena po rabacie: $200 - 20 = \mathbf{180\ \text{zł}}$.
-
-  **Odpowiedź:** Plecak jest tańszy w **Sklepie Y** o **$7\ \text{zł}$**! (Większy procent rabatu na wyższej cenie nie zawsze daje niższą cenę końcową!).
+steps:
+  - label: 'Krok 1 – Rabat i nowa cena w Sklepie X'
+    text: 'Rabat $15\%$ składamy z klocków $10\%$ ($22\ \text{zł}$) i $5\%$ ($11\ \text{zł}$): razem $22 + 11 = 33\ \text{zł}$.'
+    eq: '220 - 33 = 187\ \text{zł}'
+    op: 'Obliczamy cenę po rabacie w Sklepie Y'
+    why: 'Znamy już cenę końcową w Sklepie X; teraz wyznaczamy cenę w drugim sklepie.'
+  - label: 'Krok 2 – Rabat i nowa cena w Sklepie Y'
+    text: 'Rabat $10\%$ z $200\ \text{zł}$ wynosi dokładnie $20\ \text{zł}$.'
+    eq: '200 - 20 = 180\ \text{zł}'
+    op: 'Porównujemy obie ceny końcowe'
+    why: 'Odejmujemy niższą cenę od wyższej, aby obliczyć różnicę w złotych.'
+  - label: 'Krok 3 – Różnica cen'
+    eq: '187 - 180 = 7\ \text{zł}'
+    note: 'Większy procent rabatu na wyższej cenie nie zawsze daje niższą cenę końcową!'
+result: 'Plecak jest tańszy w **Sklepie Y** o **$7\ \text{zł}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – porównanie promocji na soki
 prompt: 'Karton soku $1\ \text{l}$ kosztuje $6{,}00\ \text{zł}$. Sklep proponuje dwie promocje: Opcja 1 – „drugi karton $50\%$ taniej” (kupujesz $2$ kartony), Opcja 2 – „$4$ w cenie $3$” (kupujesz $4$ kartony). Porównaj cenę jednego litra w obu opcjach. Która opcja jest korzystniejsza, jeśli potrzebujesz na przyjęcie dokładnie $4$ litry soku?'
 hint: 'Policz łączny koszt $4$ kartonów w Opcji 1 (dwie pary) oraz w Opcji 2 (jedna czwórka).'
-answer: |-
-  - **Opcja 1:** za parę płacisz $6 + 3 = 9\ \text{zł}$, czyli **$4{,}50\ \text{zł/l}$**. Za $4$ kartony (dwie pary): $2 \cdot 9 = \mathbf{18{,}00\ \text{zł}}$.
-  - **Opcja 2:** za $4$ kartony płacisz jak za $3$: $3 \cdot 6 = \mathbf{18{,}00\ \text{zł}}$, czyli również **$4{,}50\ \text{zł/l}$**!
-
-  **Wniosek:** Obie promocje dają **dokładnie taką samą cenę za litr ($4{,}50\ \text{zł}$, czyli rabat $25\%$)**! Jeśli jednak potrzebujesz tylko $2$ kartonów, Opcja 1 wygrywa, bo nie zmusza do kupowania zapasu.
+steps:
+  - label: 'Krok 1 – Cena $1$ litra i $4$ kartonów w Opcji 1'
+    text: 'Drugi karton kosztuje $50\%$ z $6\ \text{zł}$, czyli $3\ \text{zł}$. Za parę płacisz $6 + 3 = 9\ \text{zł}$.'
+    eq: '9 : 2 = 4{,}50\ \text{zł/l}, \qquad 2 \cdot 9 = 18{,}00\ \text{zł}'
+    op: 'Obliczamy koszt $4$ kartonów i cenę $1$ litra w Opcji 2'
+    why: 'Porównamy łączny koszt czterech litrów oraz cenę jednostkową za $1\ \text{l}$.'
+  - label: 'Krok 2 – Cena $4$ kartonów i $1$ litra w Opcji 2'
+    text: 'W promocji „$4$ w cenie $3$” płacisz za $3$ kartony po $6\ \text{zł}$.'
+    eq: '3 \cdot 6 = 18{,}00\ \text{zł}, \qquad 18 : 4 = 4{,}50\ \text{zł/l}'
+result: 'Obie promocje dają **dokładnie taką samą cenę za litr ($4{,}50\ \text{zł}$, czyli rabat $25\%$)** i ten sam koszt $4$ kartonów (**$18{,}00\ \text{zł}$**). Gdy jednak potrzebujesz tylko $2$ kartonów, wygrywa Opcja 1.'
 ```
 
 ```reveal
 title: Zadanie 4 – kantor i wycieczka rodzinna
 prompt: 'Kurs euro w kantorze wynosi: kupno $4{,}25\ \text{zł}$, sprzedaż $4{,}40\ \text{zł}$. Rodzina kupiła przed wyjazdem $150\ \text{EUR}$. Na miejscu wydała $120\ \text{EUR}$, a resztę po powrocie sprzedała z powrotem w tym samym kantorze. Ile złotych zapłaciła przed wyjazdem, a ile otrzymała z powrotem po powrocie?'
 hint: 'Przed wyjazdem mnożysz $150\ \text{EUR}$ przez kurs sprzedaży ($4{,}40\ \text{zł}$). Zostało $150 - 120 = 30\ \text{EUR}$ – po powrocie mnożysz je przez kurs kupna ($4{,}25\ \text{zł}$).'
-answer: |-
-  - Przed wyjazdem ($150\ \text{EUR}$, kurs sprzedaży $4{,}40\ \text{zł}$):
-    $$150 \cdot 4{,}40 = 15 \cdot 44 = 440 + 220 = \mathbf{660{,}00\ \text{zł}}$$
-  - Pozostała waluta: $150 - 120 = 30\ \text{EUR}$.
-  - Po powrocie ($30\ \text{EUR}$, kurs kupna $4{,}25\ \text{zł}$):
-    $$30 \cdot 4{,}25 = 120 + 7{,}50 = \mathbf{127{,}50\ \text{zł}}$$
+steps:
+  - label: 'Krok 1 – Koszt zakupu $150\ \text{EUR}$ przed wyjazdem (kurs sprzedaży $4{,}40\ \text{zł}$)'
+    eq: '150 \cdot 4{,}40'
+    op: 'Przesuwamy przecinek i zamieniamy na mnożenie liczb naturalnych ($15 \cdot 44$)'
+    why: 'Przed wyjazdem kantor sprzedaje walutę, więc używamy wyższego kursu ($4{,}40\ \text{zł}$). Ponieważ $150 = 15 \cdot 10$, a $10 \cdot 4{,}40 = 44$, dostajemy $15 \cdot 44$.'
+  - eq: '15 \cdot 44'
+    op: 'Rozbijamy mnożenie ($10 \cdot 44 + 5 \cdot 44$)'
+    why: 'Dziesięć razy $44$ to $440$, a pięć razy $44$ to połowa z $440$, czyli $220$.'
+  - eq: '440 + 220 = 660{,}00\ \text{zł}'
+    op: 'Obliczamy, ile euro zostało rodzinie po wycieczce'
+    why: 'Po powrocie rodzina wymienia na złotówki tylko niewydaną część euro.'
+  - label: 'Krok 2 – Niewydana waluta'
+    eq: '150 - 120 = 30\ \text{EUR}'
+    op: 'Mnożymy pozostałe $30\ \text{EUR}$ przez kurs kupna ($4{,}25\ \text{zł}$)'
+    why: 'Po powrocie kantor kupuje walutę od klienta, więc obowiązuje niższy kurs ($4{,}25\ \text{zł}$).'
+  - label: 'Krok 3 – Kwota otrzymana po powrocie'
+    eq: '30 \cdot 4{,}25'
+    op: 'Rozbijamy na całe złote i grosze ($30 \cdot 4 + 30 \cdot 0{,}25$)'
+    why: 'Łatwo policzyć $30 \cdot 4 = 120$ oraz $30 \cdot 0{,}25 = 7{,}50$.'
+  - eq: '120 + 7{,}50 = 127{,}50\ \text{zł}'
+result: 'Przed wyjazdem rodzina zapłaciła **$660{,}00\ \text{zł}$**, a po powrocie otrzymała z powrotem **$127{,}50\ \text{zł}$**.'
 ```
 
 ```reveal
 title: Zadanie 5 – paragon i miesięczny budżet
 prompt: 'Janek ma miesięczny budżet $120\ \text{zł}$. W pierwszym tygodniu zrobił zakupy w warzywniaku: $1{,}25\ \text{kg}$ gruszek po $8{,}00\ \text{zł/kg}$ oraz $0{,}6\ \text{kg}$ śliwek po $7{,}50\ \text{zł/kg}$, a także kupił $2$ zeszyty po $4{,}25\ \text{zł/szt.}$ Ile łącznie wydał i jaki procent swojego miesięcznego budżetu jeszcze mu pozostał? (Oblicz najpierw kwotę pozostałą, a potem sprawdź, jaka to część ze $120\ \text{zł}$).'
 hint: 'Policz trzy kwoty z paragonu, zsumuj je, odejmij od $120\ \text{zł}$ i zapisz pozostałą część jako prosty ułamek ze $120\ \text{zł}$!'
-answer: |-
-  - Gruszki: $1{,}25 \cdot 8 = 8 + 2 = 10{,}00\ \text{zł}$.
-  - Śliwki: $0{,}6 \cdot 7{,}50 = 4{,}50\ \text{zł}$ (bo $6 \cdot 7{,}5 = 45$).
-  - Zeszyty: $2 \cdot 4{,}25 = 8{,}50\ \text{zł}$.
-  - Łączne wydatki: $10{,}00 + 4{,}50 + 8{,}50 = \mathbf{23{,}00\ \text{zł}}$.
-  - Pozostało w budżecie: $120{,}00 - 23{,}00 = \mathbf{97{,}00\ \text{zł}}$.
-  - Szacowanie: $23\ \text{zł}$ to niemal dokładnie $24\ \text{zł}$ (czyli $20\%$ ze $120\ \text{zł}$), więc Janek wydał **nieco mniej niż $20\%$** budżetu i zachował ponad **$80\%$** pieniędzy!
+steps:
+  - label: 'Krok 1 – Poszczególne pozycje z paragonu'
+    eq: '\begin{aligned} \text{Gruszki:} &\quad 1{,}25 \cdot 8 = 10{,}00\ \text{zł} \\ \text{Śliwki:} &\quad 0{,}6 \cdot 7{,}50 = 4{,}50\ \text{zł} \\ \text{Zeszyty:} &\quad 2 \cdot 4{,}25 = 8{,}50\ \text{zł} \end{aligned}'
+    op: 'Sumujemy wszystkie trzy wydatki'
+    why: 'Obliczamy łączną kwotę do zapłaty na paragonie.'
+  - label: 'Krok 2 – Łączne wydatki'
+    eq: '10{,}00 + 4{,}50 + 8{,}50 = 23{,}00\ \text{zł}'
+    op: 'Odejmujemy wydatki od budżetu ($120\ \text{zł}$)'
+    why: 'Sprawdzamy, ile pieniędzy zostało Jankowi na resztę miesiąca.'
+  - label: 'Krok 3 – Kwota pozostała w budżecie'
+    eq: '120{,}00 - 23{,}00 = 97{,}00\ \text{zł}'
+    note: 'Porównanie z procentami: $20\%$ ze $120\ \text{zł}$ to dokładnie $24\ \text{zł}$. Skoro Janek wydał $23\ \text{zł}$ (nieco mniej niż $20\%$), zachował ponad **$80\%$** budżetu!'
+result: 'Janek wydał łącznie **$23{,}00\ \text{zł}$**, a pozostało mu **$97{,}00\ \text{zł}$**, czyli **ponad $80\%$** miesięcznego budżetu.'
 ```
 
 ## Sprawdź się przed sprawdzianem
@@ -272,7 +324,18 @@ questions:
         feedback: 'Policz uważnie: $24 + 12 = 36\ \text{zł}$.'
       - text: '$48\ \text{zł}$'
         feedback: '$48\ \text{zł}$ to $20\%$ z $240\ \text{zł}$.'
-    explanation: '$10\%$ z $240$ to $24\ \text{zł}$, $5\%$ to $12\ \text{zł}$, razem $24 + 12 = 36\ \text{zł}$.'
+    explanation: |
+      Składamy $15\%$ z klocków $10\%$ i $5\%$:
+
+      $$
+      10\% \text{ z } 240\ \text{zł} = 24\ \text{zł}, \qquad 5\% \text{ z } 240\ \text{zł} = 12\ \text{zł}
+      $$
+
+      Dodajemy oba klocki:
+
+      $$
+      24 + 12 = 36\ \text{zł}
+      $$
   - question: 'Rower kosztował $1200\ \text{zł}$, a na wyprzedaży jego cenę obniżono o $25\%$. Ile kosztuje po obniżce?'
     options:
       - text: '$900\ \text{zł}$'
@@ -283,7 +346,18 @@ questions:
         feedback: 'Rabat wynosi $25\%$ (ćwierć ceny), a nie $25\ \text{zł}$!'
       - text: '$960\ \text{zł}$'
         feedback: '$960\ \text{zł}$ to cena po rabacie $20\%$. Ćwierć z $1200$ to $300$.'
-    explanation: 'Ćwierć z $1200\ \text{zł}$ to $300\ \text{zł}$, więc nowa cena to $1200 - 300 = 900\ \text{zł}$.'
+    explanation: |
+      Obliczamy rabat ($25\%$ to jedna czwarta ceny):
+
+      $$
+      1200 : 4 = 300\ \text{zł}
+      $$
+
+      Odejmujemy rabat od ceny początkowej:
+
+      $$
+      1200 - 300 = 900\ \text{zł}
+      $$
   - question: 'Które opakowanie makaronu jest najtańsze w przeliczeniu na $1\ \text{kg}$?'
     options:
       - text: '$500\ \text{g}$ za $4{,}20\ \text{zł}$'
@@ -305,7 +379,20 @@ questions:
         feedback: 'Drugą zmianą jest podwyżka o $25\%$ ze $120\ \text{zł}$, czyli $+30\ \text{zł}$.'
       - text: '$145\ \text{zł}$'
         feedback: 'Oblicz $25\%$ ze $120\ \text{zł}$: $120 : 4 = 30\ \text{zł}$.'
-    explanation: 'Po obniżce o $20\%$: $150 - 30 = 120\ \text{zł}$. Po podwyżce o $25\%$ (ze $120\ \text{zł}$): $120 + 30 = 150\ \text{zł}$! (Ciekawy fakt: żeby odrobić obniżkę $-20\%$, trzeba podwyżki aż o $+25\%$!).'
+    explanation: |
+      Najpierw obniżamy cenę o $20\%$ (czyli o $30\ \text{zł}$):
+
+      $$
+      150 - 30 = 120\ \text{zł}
+      $$
+
+      Następnie podnosimy aktualną cenę o $25\%$ (ćwierć ze $120\ \text{zł}$ to znów $30\ \text{zł}$):
+
+      $$
+      120 + 30 = 150\ \text{zł}
+      $$
+
+      Ciekawy fakt: żeby odrobić obniżkę $-20\%$, trzeba podwyżki aż o $+25\%$!
   - question: 'Kantor podaje kurs korony czeskiej: kupno $0{,}16\ \text{zł}$, sprzedaż $0{,}18\ \text{zł}$. Ile koron kupisz za $72\ \text{zł}$?'
     options:
       - text: '$400\ \text{CZK}$'
@@ -316,7 +403,16 @@ questions:
         feedback: 'Uwaga na przecinek: $72 : 0{,}18 = 7200 : 18 = 400\ \text{CZK}$.'
       - text: '$12{,}96\ \text{CZK}$'
         feedback: 'Zamiast dzielić przez kurs, pomnożono!'
-    explanation: 'Kupujesz walutę po kursie sprzedaży: $72 : 0{,}18 = 7200 : 18 = 400\ \text{CZK}$.'
+    explanation: |
+      Kupujesz walutę po kursie sprzedaży ($0{,}18\ \text{zł}$). Przesuwamy przecinek o $2$ miejsca w prawo:
+
+      $$
+      72 : 0{,}18 = 7200 : 18
+      $$
+
+      $$
+      7200 : 18 = 400\ \text{CZK}
+      $$
   - question: 'Które z poniższych zdań o planowaniu budżetu jest PRAWDZIWE?'
     options:
       - text: 'Koszt stały (np. wynajem autokaru) rozłożony na mniejszą liczbę osób zwiększa koszt na jednego uczestnika.'

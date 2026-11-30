@@ -164,29 +164,41 @@ Co łączy wszystkie kwasy po rozpuszczeniu w wodzie? Każdy z nich dysocjuje na
 
 Nad strzałką w równaniu dysocjacji zawsze piszemy wzór wody ($\text{H}_2\text{O}$), ponieważ to ona jest przyczyną rozpadu na jony. W szkole podstawowej dysocjację wszystkich kwasów zapisujemy **jednoetapowo** (odrywamy od razu wszystkie zdolne do tego atomy wodoru):
 
-1. **Kwas chlorowodorowy (solny):**
-   $$\text{HCl} \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{Cl}^-$$
-   *(kation wodoru i anion chlorkowy)*
+**1. Kwas chlorowodorowy (solny)** *(kation wodoru i anion chlorkowy)*:
 
-2. **Kwas azotowy(V):**
-   $$\text{HNO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{NO}_3^-$$
-   *(kation wodoru i anion azotanowy(V))*
+$$
+\text{HCl} \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{Cl}^-
+$$
 
-3. **Kwas siarkowy(VI):**
-   $$\text{H}_2\text{SO}_4 \xrightarrow{\text{H}_2\text{O}} 2\,\text{H}^+ + \text{SO}_4^{2-}$$
-   *(dwa kationy wodoru i anion siarczanowy(VI))*
+**2. Kwas azotowy(V)** *(kation wodoru i anion azotanowy(V))*:
 
-4. **Kwas węglowy** *(kwas słaby i nietrwały – w wodzie dysocjuje tylko niewielka część jego cząsteczek, a większość łatwo rozpada się na $\text{H}_2\text{O}$ i $\text{CO}_2$)*:
-   $$\text{H}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} 2\,\text{H}^+ + \text{CO}_3^{2-}$$
-   *(dwa kationy wodoru i anion węglanowy)*
+$$
+\text{HNO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{NO}_3^-
+$$
 
-5. **Kwas fosforowy(V):**
-   $$\text{H}_3\text{PO}_4 \xrightarrow{\text{H}_2\text{O}} 3\,\text{H}^+ + \text{PO}_4^{3-}$$
-   *(trzy kationy wodoru i anion fosforanowy(V))*
+**3. Kwas siarkowy(VI)** *(dwa kationy wodoru i anion siarczanowy(VI))*:
 
-6. **Kwas octowy (etanowy)** *(kwas słaby – w wodzie dysocjuje tylko niewielki ułamek cząsteczek)*:
-   $$\text{CH}_3\text{COOH} \xrightarrow{\text{H}_2\text{O}} \text{CH}_3\text{COO}^- + \text{H}^+$$
-   *(anion octanowy i jeden kation wodoru)*
+$$
+\text{H}_2\text{SO}_4 \xrightarrow{\text{H}_2\text{O}} 2\,\text{H}^+ + \text{SO}_4^{2-}
+$$
+
+**4. Kwas węglowy** *(kwas słaby i nietrwały – w wodzie dysocjuje tylko niewielka część jego cząsteczek, a większość łatwo rozpada się na $\text{H}_2\text{O}$ i $\text{CO}_2$; dwa kationy wodoru i anion węglanowy)*:
+
+$$
+\text{H}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} 2\,\text{H}^+ + \text{CO}_3^{2-}
+$$
+
+**5. Kwas fosforowy(V)** *(trzy kationy wodoru i anion fosforanowy(V))*:
+
+$$
+\text{H}_3\text{PO}_4 \xrightarrow{\text{H}_2\text{O}} 3\,\text{H}^+ + \text{PO}_4^{3-}
+$$
+
+**6. Kwas octowy (etanowy)** *(kwas słaby – w wodzie dysocjuje tylko niewielki ułamek cząsteczek; anion octanowy i jeden kation wodoru)*:
+
+$$
+\text{CH}_3\text{COOH} \xrightarrow{\text{H}_2\text{O}} \text{CH}_3\text{COO}^- + \text{H}^+
+$$
 
 ```callout
 kind: uwaga
@@ -255,23 +267,41 @@ parts:
 
 A co łączy wszystkie **zasady**, czyli wodne roztwory wodorotlenków dobrze rozpuszczalnych w wodzie (przede wszystkim metali 1. grupy i większości metali 2. grupy)? Każdy taki wodorotlenek rozpada się w wodzie na **kation metalu** oraz **aniony wodorotlenkowe $\text{OH}^-$**!
 
-1. **Zasada sodowa (wodorotlenek sodu):**
-   $$\text{NaOH} \xrightarrow{\text{H}_2\text{O}} \text{Na}^+ + \text{OH}^-$$
+**1. Zasada sodowa (wodorotlenek sodu):**
 
-2. **Zasada potasowa (wodorotlenek potasu):**
-   $$\text{KOH} \xrightarrow{\text{H}_2\text{O}} \text{K}^+ + \text{OH}^-$$
+$$
+\text{NaOH} \xrightarrow{\text{H}_2\text{O}} \text{Na}^+ + \text{OH}^-
+$$
 
-3. **Zasada litowa (wodorotlenek litu):**
-   $$\text{LiOH} \xrightarrow{\text{H}_2\text{O}} \text{Li}^+ + \text{OH}^-$$
+**2. Zasada potasowa (wodorotlenek potasu):**
 
-4. **Zasada wapniowa (wodorotlenek wapnia):**
-   $$\text{Ca(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Ca}^{2+} + 2\,\text{OH}^-$$
+$$
+\text{KOH} \xrightarrow{\text{H}_2\text{O}} \text{K}^+ + \text{OH}^-
+$$
 
-5. **Zasada barowa (wodorotlenek baru):**
-   $$\text{Ba(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Ba}^{2+} + 2\,\text{OH}^-$$
+**3. Zasada litowa (wodorotlenek litu):**
 
-6. **Wodorotlenek magnezu** *(w wodzie rozpuszcza się w śladowej ilości, ale rozpuszczona część dysocjuje)*:
-   $$\text{Mg(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Mg}^{2+} + 2\,\text{OH}^-$$
+$$
+\text{LiOH} \xrightarrow{\text{H}_2\text{O}} \text{Li}^+ + \text{OH}^-
+$$
+
+**4. Zasada wapniowa (wodorotlenek wapnia):**
+
+$$
+\text{Ca(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Ca}^{2+} + 2\,\text{OH}^-
+$$
+
+**5. Zasada barowa (wodorotlenek baru):**
+
+$$
+\text{Ba(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Ba}^{2+} + 2\,\text{OH}^-
+$$
+
+**6. Wodorotlenek magnezu** *(w wodzie rozpuszcza się w śladowej ilości, ale rozpuszczona część dysocjuje)*:
+
+$$
+\text{Mg(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Mg}^{2+} + 2\,\text{OH}^-
+$$
 
 A co z wodorotlenkiem miedzi(II) $\text{Cu(OH)}_2$ albo wodorotlenkiem żelaza(III) $\text{Fe(OH)}_3$? Ponieważ są **praktycznie nierozpuszczalne w wodzie**, nie tworzą zasad i **nie piszemy** dla nich równania dysocjacji elektrolitycznej w wodzie!
 
@@ -363,7 +393,7 @@ steps:
     text: 'W równaniu $\text{H}_3\text{PO}_4 \xrightarrow{\text{H}_2\text{O}} 3\,\text{H}^+ + \text{PO}_4^{3-}$ po lewej stronie są $3$ atomy $\text{H}$, $1$ atom $\text{P}$ i $4$ atomy $\text{O}$ – po prawej dokładnie tyle samo.'
   - icon: ⚖️
     title: Sprawdź bilans ładunków!
-    text: 'Po lewej stronie wzór substancji ma ładunek $0$. Po prawej suma ładunków dodatnich i ujemnych też **musi dać zero**: np. $3 \cdot (+1) + 1 \cdot (-3) = +3 - 3 = 0$. Zgadza się!'
+    text: 'Po lewej stronie wzór substancji ma ładunek $0$. Po prawej suma ładunków dodatnich i ujemnych też **musi dać zero**: dla $\text{H}_3\text{PO}_4$ mamy $3 \cdot (+1) = +3$ oraz $1 \cdot (-3) = -3$, a razem $+3 - 3 = 0$. Zgadza się!'
 done: Równanie zaliczone bez błędu!
 ```
 
@@ -382,9 +412,29 @@ pairs:
 
 ```reveal
 title: 'Zadanie: Znajdź i popraw cztery błędy w notatce z lekcji'
-prompt: 'W zeszycie zapisano cztery niepoprawne równania dysocjacji elektrolitycznej. W każdym wskaż błąd i zapisz poprawną wersję: a) $\text{H}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}_2^+ + \text{CO}_3^-$, b) $\text{Ba(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Ba}^{2+} + \text{OH}_2^-$, c) $\text{CH}_3\text{COOH} \xrightarrow{\text{H}_2\text{O}} 4\,\text{H}^+ + \text{C}_2\text{O}_2^{4-}$, d) $\text{Cu(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Cu}^{2+} + 2\,\text{OH}^-$.'
+prompt: |
+  W zeszycie zapisano cztery niepoprawne równania dysocjacji elektrolitycznej. W każdym wskaż błąd i zapisz poprawną wersję:
+  - a) $\text{H}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}_2^+ + \text{CO}_3^-$
+  - b) $\text{Ba(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Ba}^{2+} + \text{OH}_2^-$
+  - c) $\text{CH}_3\text{COOH} \xrightarrow{\text{H}_2\text{O}} 4\,\text{H}^+ + \text{C}_2\text{O}_2^{4-}$
+  - d) $\text{Cu(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Cu}^{2+} + 2\,\text{OH}^-$
 hint: 'Sprawdź osobno: czy dwa jony $\text{H}^+$ pływają osobno czy razem, jak zapisuje się dwa aniony $\text{OH}^-$, ile wodorów odrywa się z kwasu octowego oraz czy $\text{Cu(OH)}_2$ rozpuszcza się w wodzie.'
-answer: 'a) Błędnie zapisano kationy wodoru i ładunek anionu węglanowego – powstają dwa osobne kationy $\text{H}^+$ i anion o ładunku $2-$: **$\text{H}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} 2\,\text{H}^+ + \text{CO}_3^{2-}$**. b) Dwójka musi stać przed anionem wodorotlenkowym, nie jako indeks dolny: **$\text{Ba(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Ba}^{2+} + 2\,\text{OH}^-$**. c) W kwasie octowym odrywa się tylko jeden kation wodoru (z grupy $-\text{COOH}$): **$\text{CH}_3\text{COOH} \xrightarrow{\text{H}_2\text{O}} \text{CH}_3\text{COO}^- + \text{H}^+$**. d) Wodorotlenek miedzi(II) $\text{Cu(OH)}_2$ jest praktycznie nierozpuszczalny w wodzie, więc **nie ulega dysocjacji elektrolitycznej** (nie tworzy zasady).'
+steps:
+  - label: 'Podpunkt a) – kwas węglowy'
+    text: 'Błąd: dwa kationy wodoru pływają osobno jako $2\,\text{H}^+$ (nie $\text{H}_2^+$), a reszta węglanowa ma ładunek $2-$. Poprawny zapis:'
+    eq: '\text{H}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} 2\,\text{H}^+ + \text{CO}_3^{2-}'
+    note: 'Bilans ładunków: $2 \cdot (+1) + (-2) = 0$.'
+  - label: 'Podpunkt b) – zasada barowa'
+    text: 'Błąd: dwójka musi stać **przed** anionem wodorotlenkowym jako współczynnik, a nie jako indeks dolny. Poprawny zapis:'
+    eq: '\text{Ba(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Ba}^{2+} + 2\,\text{OH}^-'
+    note: 'Bilans ładunków: $+2 + 2 \cdot (-1) = 0$.'
+  - label: 'Podpunkt c) – kwas octowy'
+    text: 'Błąd: z cząsteczki kwasu octowego odrywa się tylko **jeden** kation wodoru (z grupy $-\text{COOH}$). Poprawny zapis:'
+    eq: '\text{CH}_3\text{COOH} \xrightarrow{\text{H}_2\text{O}} \text{CH}_3\text{COO}^- + \text{H}^+'
+    note: 'Bilans ładunków: $-1 + (+1) = 0$.'
+  - label: 'Podpunkt d) – wodorotlenek miedzi(II)'
+    text: 'Błąd: wodorotlenek miedzi(II) ($\text{Cu(OH)}_2$) jest praktycznie **nierozpuszczalny w wodzie**, więc nie tworzy zasady i **nie piszemy** dla niego równania dysocjacji elektrolitycznej.'
+result: 'Pamiętaj o trzech zasadach: współczynnik stoi przed jonem (nigdy jako indeks), z kwasu octowego odrywa się tylko jeden jon $\text{H}^+$, a dla wodorotlenków nierozpuszczalnych nie zapisujemy dysocjacji.'
 ```
 
 ## Sprawdź się

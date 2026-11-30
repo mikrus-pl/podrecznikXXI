@@ -140,16 +140,27 @@ Ten sam metr nie pasuje do wszystkiego. Odległość do innego miasta w metrach 
 | centy | c | 100 razy mniej | 1 cm = 0,01 m |
 | mili | m | 1000 razy mniej | 1 mm = 0,001 m, 1 ms = 0,001 s, 1 ml = 0,001 l |
 
-```steps
-title: Jak zamieniać jednostki?
+```derivation
+title: 'Jak zamieniać jednostki z przedrostkami?'
+intro: 'Zamień przedrostek na odpowiadającą mu liczbę (kilo → $1000$, centy → $0{,}01$, mili → $0{,}001$) i pomnóż.'
 steps:
-  - text: 'Ile metrów to 2,5 km? Kilo znaczy „tysiąc”, więc 1 km = 1000 m.'
-  - text: '$2{,}5\ \text{km} = 2{,}5 \cdot 1000\ \text{m} = 2500\ \text{m}$'
-  - text: 'Ile litrów to 750 ml? Mili znaczy „tysiąc razy mniej”, więc 1 ml = 0,001 l.'
-  - text: '$750\ \text{ml} = 750 \cdot 0{,}001\ \text{l} = 0{,}75\ \text{l}$'
-  - title: Sposób
-    text: 'Zamień przedrostek na liczbę (kilo → 1000, centy → 0,01, mili → 0,001) i pomnóż.'
-done: Jasne
+  - label: 'Przykład 1 – Ile metrów to 2,5 km?'
+    eq: '2{,}5\ \text{km}'
+    op: 'Zamieniamy przedrostek kilo ($\text{k}$) na $1000$'
+    why: 'Przedrostek **kilo** znaczy „tysiąc razy więcej”, więc $1\ \text{km} = 1000\ \text{m}$.'
+  - eq: '2{,}5 \cdot 1000\ \text{m}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Mnożenie przez $1000$ przesuwa przecinek o trzy miejsca w prawo.'
+  - eq: '2500\ \text{m}'
+  - label: 'Przykład 2 – Ile litrów to 750 ml?'
+    eq: '750\ \text{ml}'
+    op: 'Zamieniamy przedrostek mili ($\text{m}$) na $0{,}001$'
+    why: 'Przedrostek **mili** znaczy „tysiąc razy mniej”, więc $1\ \text{ml} = 0{,}001\ \text{l}$.'
+  - eq: '750 \cdot 0{,}001\ \text{l}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Mnożenie przez $0{,}001$ (czyli dzielenie przez $1000$) przesuwa przecinek o trzy miejsca w lewo.'
+  - eq: '0{,}75\ \text{l}'
+result: '$2{,}5\ \text{km} = 2500\ \text{m}$ oraz $750\ \text{ml} = 0{,}75\ \text{l}$. Sposób działa zawsze tak samo: zamień przedrostek na liczbę i pomnóż!'
 ```
 
 ```match
@@ -212,7 +223,14 @@ questions:
         correct: true
       - text: 2,5 l
       - text: 25 l
-    explanation: '1 ml = 0,001 l, więc 250 ml = 0,25 l. Tyle mieści zwykły kubek.'
+    explanation: |
+      Przedrostek mili oznacza tysięczną część ($1\ \text{ml} = 0{,}001\ \text{l}$):
+
+      $$
+      250\ \text{ml} = 250 \cdot 0{,}001\ \text{l} = 0{,}25\ \text{l}
+      $$
+
+      Tyle mieści zwykły kubek.
   - question: Zaznacz wszystkie jednostki układu SI.
     multiple: true
     options:

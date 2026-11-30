@@ -138,18 +138,36 @@ Kiedy mnożysz ułamek dziesiętny przez $10$, $100$ lub $1000$, liczba musi si�
 
 A co zrobić, gdy po przecinku **brakuje cyfr**? Pamiętasz, że na końcu ułamka dziesiętnego możesz dopisać dowolnie wiele zer!
 
-```steps
-title: 'Co robić, gdy kończą się cyfry? Przykład: 3,4 · 1000'
+```derivation
+title: Przykład 1 – Gdy kończą się cyfry (3,4 · 1000)
+intro: 'Mnożymy $3{,}4$ przez $1000$, więc przecinek musi przesunąć się o **$3$ miejsca w prawo**.'
 steps:
-  - icon: 0️⃣
-    text: 'Musimy przesunąć przecinek o **3 miejsca w prawo**, ale w liczbie $3{,}4$ po przecinku stoi tylko jedna cyfra ($4$).'
-  - icon: ➕
-    text: 'Dopisz zera pomocnicze na końcu: $3{,}4 = 3{,}400$ (to nadal ta sama liczba!).'
-  - icon: ➡️
-    text: 'Teraz bez trudu przesuń przecinek o 3 miejsca w prawo: $3{,}400 \longrightarrow 3400, = \mathbf{3400}$.'
-  - icon: 🔎
-    text: 'Sprawdź jeszcze inny przykład z zerami z przodu: $0{,}05 \cdot 1000 = 0{,}050 \cdot 1000 = 0050 = \mathbf{50}$. Zbędne zera przed liczbą skreślamy!'
-done: Rozumiem!
+  - label: 'Krok 1 – Dopisujemy zera pomocnicze na końcu'
+    text: 'Po przecinku stoi tylko jedna cyfra ($4$), więc dopisujemy dwa zera – wartość liczby się nie zmienia.'
+    eq: '3{,}4 = 3{,}400'
+    op: 'Przesuwamy przecinek o $3$ miejsca w prawo'
+    why: 'Liczba $1000$ ma $3$ zera, więc każda cyfra wędruje o trzy kolumny w lewo i liczba rośnie $1000$ razy.'
+  - label: 'Krok 2 – Mnożymy przez $1000$'
+    eq: '3{,}400 \cdot 1000 = 3400'
+result: 'Otrzymujemy wynik **$3400$**.'
+```
+
+```derivation
+title: Przykład 2 – Zera z przodu po mnożeniu (0,05 · 1000)
+intro: 'Sprawdź jeszcze przykład, w którym na początku liczby stoją zera.'
+steps:
+  - label: 'Krok 1 – Dopisujemy jedno zero na końcu'
+    text: 'Mamy tylko $2$ cyfry po przecinku, a potrzebujemy $3$ miejsc na przesunięcie.'
+    eq: '0{,}05 = 0{,}050'
+    op: 'Przesuwamy przecinek o $3$ miejsca w prawo'
+    why: 'Mnożenie przez $1000$ przesuwa przecinek w prawo o tyle miejsc, ile zer ma $1000$.'
+  - label: 'Krok 2 – Wykonujemy przesunięcie'
+    eq: '0{,}050 \cdot 1000 = 0050'
+    op: 'Skreślamy zbędne zera stojące z przodu'
+    why: 'Zera przed pierwszą niezerową cyfrą liczby naturalnej nie zmieniają jej wartości.'
+  - label: 'Krok 3 – Czysty zapis wyniku'
+    eq: '0050 = 50'
+result: 'Wynik mnożenia to **$50$**.'
 ```
 
 ## Dzielenie przez 10, 100 i 1000 – w lewo!
@@ -158,22 +176,26 @@ Dzielenie to działanie odwrotne do mnożenia – liczba staje się **mniejsza**
 
 - $12{,}5 : 10 = \mathbf{1{,}25}$ (każda girlanda Leny i Antka ma $1{,}25\text{ m}$!)
 - $12{,}5 : 100 = \mathbf{0{,}125}$
-- $48 : 10 = 48{,}0 : 10 = \mathbf{4{,}8}$ (pamiętaj o niewidzialnym przecinku na końcu liczby naturalnej!)
+- $48 : 10 = \mathbf{4{,}8}$ (pamiętaj o niewidzialnym przecinku na końcu liczby naturalnej: $48 = 48{,}0$!)
 
 Co zrobić, gdy przy przesuwaniu w lewo **zabraknie cyfr z przodu**? Dopisz zera **przed** liczbą!
 
-```steps
-title: 'Brakuje cyfr z przodu? Przykład: 4,7 : 100'
+```derivation
+title: 'Przykład 3 – Brakuje cyfr z przodu (4,7 : 100)'
+intro: 'Dzielimy $4{,}7$ przez $100$, więc przecinek musi powędrować o **$2$ miejsca w lewo**.'
 steps:
-  - icon: ⬅️
-    text: 'Dzielimy przez $100$ (dwa zera), więc przecinek musi powędrować o **2 miejsca w lewo**.'
-  - icon: 0️⃣
-    text: 'Przed czwórką nie ma żadnych cyfr, więc dopisujemy zapasowe zera z przodu: $004{,}7$.'
-  - icon: 🎯
-    text: 'Przesuwamy przecinek o 2 miejsca w lewo: $004{,}7 \longrightarrow \mathbf{0{,}047}$.'
-  - icon: ✅
-    text: 'Sprawdź mnożeniem: $0{,}047 \cdot 100 = 4{,}7$! Podobnie $6 : 1000 = 0006, : 1000 = \mathbf{0{,}006}$.'
-done: Jasne!
+  - label: 'Krok 1 – Dopisujemy zapasowe zera z przodu'
+    text: 'Przed czwórką nie ma żadnych cyfr, więc w myśli dopisujemy dwa zera przed liczbą.'
+    eq: '4{,}7 = 004{,}7'
+    op: 'Przesuwamy przecinek o $2$ miejsca w lewo'
+    why: 'Dzielimy przez $100$ (dwa zera), więc wynik musi być $100$ razy mniejszy.'
+  - label: 'Krok 2 – Wynik dzielenia'
+    eq: '004{,}7 : 100 = 0{,}047'
+    op: 'Sprawdzamy wynik mnożeniem przez $100$'
+    why: 'Przesunięcie przecinka z powrotem o $2$ miejsca w prawo powinno dać liczbę wyjściową.'
+  - label: 'Krok 3 – Szybkie sprawdzenie'
+    eq: '0{,}047 \cdot 100 = 4{,}7'
+result: 'Wynik dzielenia to **$0{,}047$**. Dokładnie tak samo dla liczby naturalnej $6$: zapisujemy ją jako $0006{,}0$ i po przesunięciu przecinka o $3$ miejsca w lewo dostajemy $6 : 1000 = \mathbf{0{,}006}$.'
 ```
 
 ```callout
@@ -194,13 +216,33 @@ Teraz zamiana jednostek długości i masy staje się dziecinnie prosta, bo wszys
 
 Zawsze zadaj jedno pytanie: **czy po zamianie sama liczba ma być większa, czy mniejsza?**
 - Zamieniasz na **mniejszą jednostkę** (np. $\text{km} \to \text{m}$, $\text{kg} \to \text{g}$) $\implies$ mniejszych kawałków wyjdzie **więcej**, więc **mnożysz**!
-  - $2{,}35\text{ km} = 2{,}35 \cdot 1000\text{ m} = \mathbf{2350\text{ m}}$
-  - $0{,}06\text{ t} = 0{,}06 \cdot 1000\text{ kg} = \mathbf{60\text{ kg}}$
-  - $1{,}8\text{ cm} = 1{,}8 \cdot 10\text{ mm} = \mathbf{18\text{ mm}}$
+  - $0{,}06\text{ t} = \mathbf{60\text{ kg}}$ (mnożymy przez $1000$)
+  - $1{,}8\text{ cm} = \mathbf{18\text{ mm}}$ (mnożymy przez $10$)
 - Zamieniasz na **większą jednostkę** (np. $\text{cm} \to \text{m}$, $\text{g} \to \text{kg}$) $\implies$ większych kawałków będzie **mniej**, więc **dzielisz**!
-  - $45\text{ cm} = 45 : 100\text{ m} = \mathbf{0{,}45\text{ m}}$
-  - $380\text{ g} = 380 : 1000\text{ kg} = 0{,}380\text{ kg} = \mathbf{0{,}38\text{ kg}}$
-  - $7\text{ mm} = 7 : 10\text{ cm} = \mathbf{0{,}7\text{ cm}}$
+  - $45\text{ cm} = \mathbf{0{,}45\text{ m}}$ (dzielimy przez $100$)
+  - $7\text{ mm} = \mathbf{0{,}7\text{ cm}}$ (dzielimy przez $10$)
+
+```derivation
+title: Przykłady – Zamiana jednostek krok po kroku
+intro: 'Zobacz w dwóch kierunkach, jak przelicznik $1000$ zamienia kilometry na metry oraz gramy na kilogramy.'
+steps:
+  - label: 'Przykład A – Zamieniamy $2{,}35\text{ km}$ na metry'
+    text: 'Jeden kilometr to $1000\text{ m}$ (mniejsza jednostka, więc mnożymy przez $1000$).'
+    eq: '2{,}35\text{ km} = 2{,}35 \cdot 1000\text{ m}'
+    op: 'Przesuwamy przecinek o $3$ miejsca w prawo (dopisujemy jedno zero)'
+    why: 'Liczba $1000$ ma $3$ zera, a w $2{,}35$ po przecinku są tylko $2$ cyfry.'
+  - eq: '2{,}35 \cdot 1000\text{ m} = 2350\text{ m}'
+  - label: 'Przykład B – Zamieniamy $380\text{ g}$ na kilogramy'
+    text: 'Jeden kilogram to $1000\text{ g}$ (większa jednostka, więc dzielimy przez $1000$).'
+    eq: '380\text{ g} = 380 : 1000\text{ kg}'
+    op: 'Przesuwamy przecinek o $3$ miejsca w lewo'
+    why: 'Dzielenie przez $1000$ zmniejsza liczbę tysiąc razy.'
+  - eq: '380 : 1000\text{ kg} = 0{,}380\text{ kg}'
+    op: 'Skreślamy zbędne zero na końcu ułamka dziesiętnego'
+    why: 'Zero na samym końcu po przecinku nie zmienia wartości liczby.'
+  - eq: '0{,}380\text{ kg} = 0{,}38\text{ kg}'
+result: 'Otrzymujemy **$2{,}35\text{ km} = 2350\text{ m}$** oraz **$380\text{ g} = 0{,}38\text{ kg}$**.'
+```
 
 ## Twoja kolej
 
@@ -229,21 +271,56 @@ items:
 title: 'Zadanie 1 – trening przesuwania przecinka'
 prompt: 'Oblicz w pamięci: a) $6{,}2 \cdot 100$, b) $0{,}009 \cdot 1000$, c) $18{,}4 : 100$, d) $7 : 1000$.'
 hint: 'Najpierw zdecyduj: czy wynik ma być większy (w prawo), czy mniejszy (w lewo), a potem policz zera.'
-answer: 'a) $6{,}2 \cdot 100 = 6{,}20 \cdot 100 = \mathbf{620}$. b) $0{,}009 \cdot 1000 = \mathbf{9}$. c) $18{,}4 : 100 = \mathbf{0{,}184}$. d) $7 : 1000 = 0007, : 1000 = \mathbf{0{,}007}$.'
+steps:
+  - label: 'Podpunkt a) – Dopisujemy zero na końcu'
+    eq: '6{,}2 = 6{,}20'
+    op: 'Przesuwamy przecinek o $2$ miejsca w prawo'
+    why: 'Mnożymy przez $100$ (dwa zera), więc wynik rośnie sto razy.'
+  - eq: '6{,}20 \cdot 100 = 620'
+  - label: 'Podpunkt b) – Przesuwamy przecinek o $3$ miejsca w prawo'
+    text: 'W liczbie $0{,}009$ po przecinku stoją dokładnie $3$ cyfry, a zbędne zera z przodu skreślamy.'
+    eq: '0{,}009 \cdot 1000 = 9'
+  - label: 'Podpunkt c) – Przesuwamy przecinek o $2$ miejsca w lewo'
+    text: 'Dzielimy przez $100$, więc przecinek wędruje przed jedynkę i dopisujemy zero całości.'
+    eq: '18{,}4 : 100 = 0{,}184'
+  - label: 'Podpunkt d) – Dopisujemy zera z przodu liczby $7$'
+    eq: '7 = 0007{,}0'
+    op: 'Przesuwamy przecinek o $3$ miejsca w lewo'
+    why: 'Dzielenie przez $1000$ zmniejsza liczbę tysiąc razy (trzy miejsca w lewo).'
+  - eq: '0007{,}0 : 1000 = 0{,}007'
+result: 'Wyniki: a) **$620$**, b) **$9$**, c) **$0{,}184$**, d) **$0{,}007$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – jaka liczba ukryła się w kwadraciku?'
 prompt: 'Wpisz brakujące działanie ($\cdot 10$, $\cdot 100$, $\cdot 1000$, $: 10$, $: 100$ albo $: 1000$): a) $0{,}24 \;\square\; = 240$, b) $53{,}6 \;\square\; = 0{,}536$, c) $8{,}1 \;\square\; = 81$, d) $9 \;\square\; = 0{,}009$.'
 hint: 'Policz, o ile miejsc i w którą stronę przesunął się przecinek!'
-answer: 'a) Przecinek poszedł o 3 miejsca w prawo: **$\cdot 1000$**. b) O 2 miejsca w lewo: **$: 100$**. c) O 1 miejsce w prawo: **$\cdot 10$**. d) Z liczby $9,$ zrobiło się $0{,}009$, czyli o 3 miejsca w lewo: **$: 1000$**.'
+steps:
+  - label: 'Podpunkt a) – Liczba wzrosła (przecinek poszedł o $3$ miejsca w prawo)'
+    eq: '0{,}24 \cdot 1000 = 240'
+  - label: 'Podpunkt b) – Liczba zmalała (przecinek poszedł o $2$ miejsca w lewo)'
+    eq: '53{,}6 : 100 = 0{,}536'
+  - label: 'Podpunkt c) – Liczba wzrosła (przecinek poszedł o $1$ miejsce w prawo)'
+    eq: '8{,}1 \cdot 10 = 81'
+  - label: 'Podpunkt d) – Z liczby $9{,}0$ powstało $0{,}009$ (o $3$ miejsca w lewo)'
+    eq: '9 : 1000 = 0{,}009'
+result: 'Brakujące działania to: a) **$\cdot 1000$**, b) **$: 100$**, c) **$\cdot 10$**, d) **$: 1000$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – kiermasz i zamiana jednostek'
 prompt: 'Na kiermaszu Lena i Antek rozdzielili $7{,}5\text{ kg}$ domowych ciastek do $100$ jednakowych torebek. Ile kilogramów waży jedna torebka? A ile to jest gramów?'
 hint: 'Podziel $7{,}5\text{ kg}$ przez $100$, a potem zamień kilogramy na gramy, mnożąc przez $1000$!'
-answer: 'Masa jednej torebki w kilogramach: $7{,}5\text{ kg} : 100 = \mathbf{0{,}075\text{ kg}}$. Zamiana na gramy: $0{,}075 \cdot 1000\text{ g} = \mathbf{75\text{ g}}$. (Można też od razu zamienić $7{,}5\text{ kg} = 7500\text{ g}$ i podzielić $7500 : 100 = 75\text{ g}$!)'
+steps:
+  - label: 'Krok 1 – Masa jednej torebki w kilogramach'
+    text: 'Dzielimy $7{,}5\text{ kg}$ równo na $100$ torebek (przecinek o $2$ miejsca w lewo).'
+    eq: '7{,}5\text{ kg} : 100 = 0{,}075\text{ kg}'
+    op: 'Zamieniamy kilogramy na gramy (mnożymy przez $1000$)'
+    why: 'Jeden kilogram to $1000$ gramów, więc przy zamianie na mniejszą jednostkę przesuwamy przecinek o $3$ miejsca w prawo.'
+  - label: 'Krok 2 – Masa jednej torebki w gramach'
+    eq: '0{,}075 \cdot 1000\text{ g} = 75\text{ g}'
+    note: 'Można też od razu zamienić $7{,}5\text{ kg} = 7500\text{ g}$ i podzielić $7500 : 100 = 75\text{ g}$!'
+result: 'Jedna torebka waży **$0{,}075\text{ kg}$**, czyli **$75\text{ g}$**.'
 ```
 
 ## Sprawdź się
@@ -271,7 +348,18 @@ questions:
       - text: '$26\,000$'
         feedback: 'Przesunięcie o 1 miejsce daje $26$, więc zostają jeszcze tylko 2 zera do dopisania!'
       - text: '$0{,}0026$'
-    explanation: 'Dopisujemy dwa zera ($2{,}600$) i przesuwamy przecinek o 3 miejsca w prawo: $2600$.'
+    explanation: |
+      Dopisujemy dwa zera pomocnicze na końcu:
+
+      $$
+      2{,}6 = 2{,}600
+      $$
+
+      Przesuwamy przecinek o $3$ miejsca w prawo:
+
+      $$
+      2{,}600 \cdot 1000 = 2600
+      $$
   - question: 'Ile wynosi wynik działania $5{,}3 : 100$?'
     options:
       - text: '$0{,}053$'
@@ -281,7 +369,18 @@ questions:
       - text: '$530$'
         feedback: 'Dzielenie zmniejsza liczbę – nie zwiększa!'
       - text: '$0{,}0053$'
-    explanation: 'Przesuwamy przecinek o 2 miejsca w lewo, dopisując zera z przodu: $005{,}3 \to 0{,}053$.'
+    explanation: |
+      Dopisujemy zera pomocnicze z przodu:
+
+      $$
+      5{,}3 = 005{,}3
+      $$
+
+      Przesuwamy przecinek o $2$ miejsca w lewo:
+
+      $$
+      005{,}3 : 100 = 0{,}053
+      $$
   - question: 'Ile metrów ma trasa o długości $0{,}45\text{ km}$?'
     options:
       - text: '$450\text{ m}$'
@@ -290,7 +389,18 @@ questions:
         feedback: '$1\text{ km} = 1000\text{ m}$, więc mnożymy przez $1000$, a nie przez $100$!'
       - text: '$4500\text{ m}$'
       - text: '$0{,}00045\text{ m}$'
-    explanation: '$0{,}45\text{ km} = 0{,}45 \cdot 1000\text{ m} = 450\text{ m}$.'
+    explanation: |
+      Ponieważ $1\text{ km} = 1000\text{ m}$, mnożymy przez $1000$:
+
+      $$
+      0{,}45\text{ km} = 0{,}45 \cdot 1000\text{ m}
+      $$
+
+      Przesuwamy przecinek o $3$ miejsca w prawo (dopisując zero na końcu):
+
+      $$
+      0{,}45 \cdot 1000\text{ m} = 450\text{ m}
+      $$
   - question: 'Zaznacz wszystkie równości **prawdziwe**.'
     multiple: true
     options:
@@ -303,7 +413,7 @@ questions:
       - text: '$4{,}2 \cdot 10 = 4{,}20$'
         feedback: '$4{,}2 \cdot 10 = 42$, natomiast $4{,}20 = 4{,}2$.'
       - text: '$60\text{ cm} = 6\text{ m}$'
-        feedback: '$1\text{ m} = 100\text{ cm}$, więc $60\text{ cm} = 60 : 100\text{ m} = 0{,}6\text{ m}$.'
+        feedback: '$1\text{ m} = 100\text{ cm}$, więc dzielimy przez $100$: $60 : 100 = 0{,}6\text{ m}$.'
 ```
 
 ## Podsumowanie

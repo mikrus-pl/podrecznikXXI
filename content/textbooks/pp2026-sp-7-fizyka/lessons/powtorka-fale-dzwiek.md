@@ -144,21 +144,93 @@ Rozwiąż cztery przekrojowe zadania w zeszycie, a następnie porównaj swoje ra
 title: Zadanie 1 – fala na sznurze
 prompt: 'Ktoś porusza końcem napiętego sznura w górę i w dół, wykonując $12$ pełnych drgań w czasie $6\ \text{s}$. Odległość między dwoma sąsiednimi grzbietami biegnącej fali wynosi $\lambda = 2\ \text{m}$. (a) Oblicz okres $T$, częstotliwość $f$ i prędkość fali $v$. (b) Jaka będzie długość fali, jeśli przy tym samym napięciu sznura zwiększymy częstotliwość drgań ręki dwukrotnie?'
 hint: 'Najpierw oblicz $T = \frac{t}{N}$ i $f = \frac{N}{t}$, potem użyj $v = \lambda \cdot f$. Pamiętaj, że prędkość fali na tym samym sznurze się nie zmienia!'
-answer: '**(a)** Okres: $T = \frac{6\ \text{s}}{12} = 0{,}5\ \text{s}$. Częstotliwość: $f = \frac{12}{6\ \text{s}} = 2\ \text{Hz}$ (albo $f = \frac{1}{0{,}5\ \text{s}} = 2\ \text{Hz}$). Prędkość fali: $v = \lambda \cdot f = 2\ \text{m} \cdot 2\ \text{Hz} = 4\ \text{m/s}$. **(b)** Nowa częstotliwość wynosi $f_2 = 4\ \text{Hz}$, a prędkość pozostaje równa $v = 4\ \text{m/s}$. Nowa długość fali: $\lambda_2 = \frac{v}{f_2} = \frac{4\ \text{m/s}}{4\ \text{Hz}} = 1\ \text{m}$ – długość fali zmalała dwa razy.'
+steps:
+  - label: '(a) Krok 1 – Wypisanie danych'
+    eq: 'N = 12, \qquad t = 6\ \text{s}, \qquad \lambda = 2\ \text{m}'
+    op: 'Zapisujemy wzór na okres drgań $T$'
+    why: 'Okres $T$ to czas jednego pełnego drgania – aby go znaleźć, dzielimy łączny czas $t$ przez liczbę drgań $N$.'
+  - label: '(a) Krok 2 – Obliczenie okresu drgań $T$'
+    eq: 'T = \frac{t}{N}'
+    op: 'Podstawiamy czas $t = 6\ \text{s}$ i liczbę drgań $N = 12$'
+    why: 'Dzielenie łącznego czasu przez liczbę pełnych cykli daje czas jednego cyklu w sekundach.'
+  - eq: 'T = \frac{6\ \text{s}}{12} = 0{,}5\ \text{s}'
+    op: 'Przechodzimy do częstotliwości ze wzoru $f = \frac{N}{t}$'
+    why: 'Częstotliwość $f$ mówi, ile pełnych drgań mieści się w jednej sekundzie (możesz też policzyć odwrotność okresu: $f = \frac{1}{T}$).'
+  - label: '(a) Krok 3 – Obliczenie częstotliwości $f$'
+    eq: 'f = \frac{12}{6\ \text{s}} = 2\ \text{Hz}'
+    note: 'Sprawdzenie z odwrotności okresu: $f = \frac{1}{0{,}5\ \text{s}} = 2\ \text{Hz}$.'
+    op: 'Zapisujemy wzór na prędkość fali $v = \lambda \cdot f$'
+    why: 'W każdej sekundzie fala przesuwa się o $f$ pełnych długości fali $\lambda$, więc mnożymy długość fali przez częstotliwość.'
+  - label: '(a) Krok 4 – Obliczenie prędkości fali $v$'
+    eq: 'v = \lambda \cdot f'
+    op: 'Podstawiamy długość fali $\lambda = 2\ \text{m}$ oraz częstotliwość $f = 2\ \text{Hz}$'
+    why: 'Ponieważ $1\ \text{Hz} = \frac{1}{\text{s}}$, iloczyn jednostek $\text{m} \cdot \text{Hz}$ daje metry na sekundę ($\text{m/s}$).'
+  - eq: 'v = 2\ \text{m} \cdot 2\ \text{Hz} = 4\ \text{m/s}'
+    op: 'Przechodzimy do podpunktu (b) – zwiększamy częstotliwość dwukrotnie'
+    why: 'Napięcie sznura się nie zmienia, więc prędkość fali pozostaje równa $v = 4\ \text{m/s}$. Zmienia się tylko częstotliwość drgań ręki.'
+  - label: '(b) Krok 5 – Nowa częstotliwość $f_2$'
+    eq: 'f_2 = 2 \cdot 2\ \text{Hz} = 4\ \text{Hz}'
+    op: 'Wyznaczamy nową długość fali ze wzoru $\lambda_2 = \frac{v}{f_2}$'
+    why: 'Ze wzoru $v = \lambda \cdot f$ dzielimy obie strony przez częstotliwość, aby obliczyć długość fali.'
+  - label: '(b) Krok 6 – Obliczenie nowej długości fali $\lambda_2$'
+    eq: '\lambda_2 = \frac{v}{f_2}'
+    op: 'Podstawiamy $v = 4\ \text{m/s}$ oraz $f_2 = 4\ \text{Hz}$'
+    why: 'Większa częstotliwość przy tej samej prędkości oznacza, że grzbiety fali leżą bliżej siebie.'
+  - eq: '\lambda_2 = \frac{4\ \text{m/s}}{4\ \text{Hz}} = 1\ \text{m}'
+result: '**(a)** Okres wynosi $T = 0{,}5\ \text{s}$, częstotliwość $f = 2\ \text{Hz}$, a prędkość fali $v = 4\ \text{m/s}$. **(b)** Nowa długość fali to $\lambda_2 = 1\ \text{m}$ – długość fali zmalała dwa razy.'
 ```
 
 ```reveal
 title: Zadanie 2 – fale na jeziorze i korek
 prompt: 'Na jeziorze pływający korek unosi się i opada na nadbiegających falach, wykonując $5$ pełnych drgań w czasie $10\ \text{s}$. Prędkość fal na powierzchni wody wynosi $v = 1{,}5\ \text{m/s}$. (a) Oblicz okres drgań $T$, częstotliwość $f$ oraz długość fali $\lambda$. (b) Wyjaśnij, dlaczego mimo nadbiegających fal korek nie dopływa razem z nimi do brzegu.'
 hint: 'Skoro znasz $v$ oraz $T$, długość fali obliczysz od razu z $\lambda = v \cdot T$ (lub $\lambda = \frac{v}{f}$).'
-answer: '**(a)** Okres drgań: $T = \frac{10\ \text{s}}{5} = 2\ \text{s}$. Częstotliwość: $f = \frac{5}{10\ \text{s}} = 0{,}5\ \text{Hz}$. Długość fali: $\lambda = v \cdot T = 1{,}5\ \text{m/s} \cdot 2\ \text{s} = 3\ \text{m}$ (sprawdzenie: $\lambda = \frac{1{,}5\ \text{m/s}}{0{,}5\ \text{Hz}} = 3\ \text{m}$). **(b)** Fala mechaniczna przenosi zaburzenie i energię, a nie samą wodę. Cząsteczki wody (a z nimi korek) drgają na miejscu wokół swoich położeń równowagi, podczas gdy zaburzenie biegnie dalej w stronę brzegu.'
+steps:
+  - label: '(a) Krok 1 – Wypisanie danych'
+    eq: 'N = 5, \qquad t = 10\ \text{s}, \qquad v = 1{,}5\ \text{m/s}'
+    op: 'Obliczamy okres drgań ze wzoru $T = \frac{t}{N}$'
+    why: 'Okres $T$ to czas jednego pełnego drgania korka, czyli całkowity czas podzielony przez liczbę pełnych drgań.'
+  - label: '(a) Krok 2 – Obliczenie okresu drgań $T$'
+    eq: 'T = \frac{10\ \text{s}}{5} = 2\ \text{s}'
+    op: 'Obliczamy częstotliwość ze wzoru $f = \frac{N}{t}$'
+    why: 'Częstotliwość $f$ informuje, jaką część drgania (lub ile pełnych drgań) wykonuje korek w jednej sekundzie.'
+  - label: '(a) Krok 3 – Obliczenie częstotliwości $f$'
+    eq: 'f = \frac{5}{10\ \text{s}} = 0{,}5\ \text{Hz}'
+    op: 'Zapisujemy wzór na długość fali $\lambda = v \cdot T$'
+    why: 'W czasie jednego okresu $T$ grzbiet fali przesuwa się dokładnie o jedną długość fali $\lambda$.'
+  - label: '(a) Krok 4 – Obliczenie długości fali $\lambda$'
+    eq: '\lambda = v \cdot T'
+    op: 'Podstawiamy prędkość fali $v = 1{,}5\ \text{m/s}$ i okres $T = 2\ \text{s}$'
+    why: 'Sekundy w jednostkach $\text{m/s} \cdot \text{s}$ się skracają i dostajemy wynik bezpośrednio w metrach.'
+  - eq: '\lambda = 1{,}5\ \text{m/s} \cdot 2\ \text{s} = 3\ \text{m}'
+    note: 'Sprawdzenie z częstotliwości: $\lambda = \frac{1{,}5\ \text{m/s}}{0{,}5\ \text{Hz}} = 3\ \text{m}$.'
+  - label: '(b) Dlaczego korek nie dopływa do brzegu?'
+    text: 'Fala mechaniczna przenosi **zaburzenie i energię**, a nie samą wodę. Cząsteczki wody (a z nimi korek) drgają na miejscu wokół swoich położeń równowagi, podczas gdy zaburzenie biegnie dalej w stronę brzegu.'
+result: '**(a)** Okres drgań korka wynosi $T = 2\ \text{s}$, częstotliwość $f = 0{,}5\ \text{Hz}$, a długość fali $\lambda = 3\ \text{m}$. **(b)** Korek nie dopływa do brzegu, bo fala przenosi zaburzenie i energię, a nie wodę.'
 ```
 
 ```reveal
 title: Zadanie 3 – burza, grzmot i kosmos
 prompt: 'Podczas burzy między błyskiem pioruna a grzmotem upłynęło $6\ \text{s}$. (a) Jak daleko uderzył piorun (przyjmij prędkość dźwięku w powietrzu $v = 340\ \text{m/s}$)? (b) Ile czasu potrzebowałaby fala dźwiękowa na przebycie tej samej odległości w wodzie ($v = 1500\ \text{m/s}$)? (c) Dlaczego na Księżycu nawet ogromne uderzenie meteorytu nie wywołałoby żadnego słyszalnego huku?'
 hint: 'W (a) użyj $s = v \cdot t$, w (b) użyj $t = \frac{s}{v}$, a w (c) pomyśl o tym, co otacza Księżyc.'
-answer: '**(a)** Odległość pioruna: $s = 340\ \text{m/s} \cdot 6\ \text{s} = 2040\ \text{m} \approx 2\ \text{km}$ (reguła 3 sekund daje od razu $6 : 3 = 2\ \text{km}$). **(b)** Czas w wodzie: $t = \frac{2040\ \text{m}}{1500\ \text{m/s}} = 1{,}36\ \text{s}$ – ponad cztery razy szybciej niż w powietrzu! **(c)** Księżyc nie ma atmosfery – otacza go **próżnia**. Dźwięk jest falą mechaniczną, więc bez ośrodka materialnego nie może się rozchodzić.'
+steps:
+  - label: '(a) Krok 1 – Wzór na odległość pioruna'
+    eq: 's = v \cdot t'
+    op: 'Podstawiamy prędkość dźwięku w powietrzu $v = 340\ \text{m/s}$ i czas $t = 6\ \text{s}$'
+    why: 'Błysk dociera do oczu praktycznie od razu, więc $6\ \text{s}$ to czas, jakiego potrzebował grzmot, aby przebiec odległość od pioruna do ucha.'
+  - label: '(a) Krok 2 – Obliczenie odległości'
+    eq: 's = 340\ \text{m/s} \cdot 6\ \text{s} = 2040\ \text{m} \approx 2\ \text{km}'
+    note: 'Sprawdzenie regułą $3$ sekund: $6 : 3 = 2\ \text{km}$.'
+    op: 'Przechodzimy do podpunktu (b) – wyznaczamy czas biegu dźwięku w wodzie'
+    why: 'Odległość $s = 2040\ \text{m}$ zostaje taka sama, ale w wodzie dźwięk biegnie znacznie szybciej ($v_{\text{w}} = 1500\ \text{m/s}$).'
+  - label: '(b) Krok 3 – Wzór na czas w wodzie'
+    eq: 't_{\text{w}} = \frac{s}{v_{\text{w}}}'
+    op: 'Podstawiamy drogę $s = 2040\ \text{m}$ oraz prędkość dźwięku w wodzie $v_{\text{w}} = 1500\ \text{m/s}$'
+    why: 'Dzielenie drogi przez prędkość daje czas, w jakim fala pokona tę odległość.'
+  - label: '(b) Krok 4 – Obliczenie czasu w wodzie'
+    eq: 't_{\text{w}} = \frac{2040\ \text{m}}{1500\ \text{m/s}} = 1{,}36\ \text{s}'
+  - label: '(c) Dlaczego na Księżycu nie byłoby słychać huku?'
+    text: 'Księżyc nie ma atmosfery – otacza go **próżnia**. Dźwięk jest falą mechaniczną, więc bez ośrodka materialnego nie może się rozchodzić.'
+result: '**(a)** Piorun uderzył w odległości $s = 2040\ \text{m} \approx 2\ \text{km}$. **(b)** W wodzie dźwięk przebyłby tę drogę w czasie $1{,}36\ \text{s}$ – ponad cztery razy szybciej niż w powietrzu! **(c)** W próżni na Księżycu dźwięk nie może się rozchodzić.'
 ```
 
 ```reveal
@@ -178,10 +250,21 @@ questions:
       - text: 'T = 0,5 s, f = 2 Hz'
         correct: true
       - text: 'T = 2 s, f = 0,5 Hz'
-        feedback: 'Policz uważnie: T = t / N = 10 s / 20 = 0,5 s, a f = N / t = 20 / 10 s = 2 Hz.'
+        feedback: 'Policz uważnie: okres to czas podzielony przez liczbę drgań ($10\ \text{s} : 20 = 0{,}5\ \text{s}$), a częstotliwość to liczba drgań w jednej sekundzie ($20 : 10\ \text{s} = 2\ \text{Hz}$).'
       - text: 'T = 10 s, f = 20 Hz'
         feedback: '10 s to łączny czas 20 drgań, a nie czas jednego cyklu.'
-    explanation: 'Jedno pełne drganie trwa T = 10 s / 20 = 0,5 s, więc w 1 sekundzie mieszczą się f = 2 drgania (2 Hz).'
+    explanation: |
+      Najpierw obliczamy okres jednego pełnego drgania:
+
+      $$
+      T = \frac{10\ \text{s}}{20} = 0{,}5\ \text{s}
+      $$
+
+      Następnie wyznaczamy częstotliwość (liczbę drgań w jednej sekundzie):
+
+      $$
+      f = \frac{20}{10\ \text{s}} = 2\ \text{Hz}
+      $$
   - question: 'Czerwona wstążka jest przywiązana w połowie napiętego sznura. Gdy po sznurze biegnie fala poprzeczna w prawo, to wstążka...'
     options:
       - text: 'porusza się tylko w górę i w dół, pozostając w połowie sznura'
@@ -196,10 +279,21 @@ questions:
       - text: '0,5 m'
         correct: true
       - text: '2 m'
-        feedback: 'Sprawdź wzór: λ = v / f = 340 / 680 = 0,5 m (nie dziel f przez v!).'
+        feedback: 'Sprawdź wzór: długość fali to $\lambda = \frac{v}{f}$, czyli $\frac{340\ \text{m/s}}{680\ \text{Hz}} = 0{,}5\ \text{m}$ (nie dziel $f$ przez $v$!).'
       - text: '1020 m'
         feedback: 'Prędkości i częstotliwości nie dodajemy.'
-    explanation: 'λ = v / f = 340 m/s : 680 Hz = 0,5 m.'
+    explanation: |
+      Korzystamy ze wzoru na długość fali:
+
+      $$
+      \lambda = \frac{v}{f}
+      $$
+
+      Podstawiamy prędkość dźwięku i częstotliwość:
+
+      $$
+      \lambda = \frac{340\ \text{m/s}}{680\ \text{Hz}} = 0{,}5\ \text{m}
+      $$
   - question: 'Dlaczego astronauta w przestrzeni kosmicznej nie usłyszy uderzenia narzędzia o zewnętrzną ścianę stacji kosmicznej, jeśli nie dotyka jej skafandrem?'
     options:
       - text: 'Ponieważ między narzędziem a hełmem panuje próżnia, a dźwięk wymaga ośrodka.'
@@ -236,6 +330,6 @@ questions:
 
 - **Okres ($T$)** i **częstotliwość ($f$)** opisują rytm drgań i są swoimi odwrotnościami: $f = \frac{1}{T}$ oraz $T = \frac{1}{f}$.
 - **Fala mechaniczna** przenosi **zaburzenie i energię**, a nie materię – i zawsze potrzebuje **ośrodka** (ciała stałego, cieczy lub gazu).
-- Prędkość fali łączy długość fali $\lambda$ z okresem i częstotliwością: $v = \frac{\lambda}{T} = \lambda \cdot f$.
+- Prędkość fali łączy długość fali $\lambda$ z okresem i częstotliwością: $v = \frac{\lambda}{T}$ oraz $v = \lambda \cdot f$.
 - **Dźwięk** w powietrzu jest falą podłużną (zagęszczenia i rozrzedzenia), biegnie ok. $340\ \text{m/s}$, a w próżni nie rozchodzi się wcale.
 - **Wysokość dźwięku** zależy od **częstotliwości $f$**, a **głośność** od **amplitudy $A$**; człowiek słyszy dźwięki w zakresie ok. $20\text{–}20\ 000\ \text{Hz}$.

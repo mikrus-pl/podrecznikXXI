@@ -64,9 +64,28 @@ parts:
     text: 'Co liczymy w tym etapie.'
 ```
 
-Sprawdźmy ten wzór na zwykłych liczbach: $13 \cdot 12 = (10 + 3)(10 + 2)$.
-- Cztery prostokąty dają: $10 \cdot 10 + 10 \cdot 2 + 3 \cdot 10 + 3 \cdot 2 = 100 + 20 + 30 + 6 = 156$.
-- Zauważ, co by się stało, gdyby ktoś pomnożył tylko „pierwsze przez pierwsze i drugie przez drugie”: $10 \cdot 10 + 3 \cdot 2 = 106$! Brakowałoby dwóch ogromnych kawałków ($20$ i $30$). Dlatego przy mnożeniu dwóch dwumianów **zawsze powstają cztery iloczyny** – każdy wyraz z pierwszego nawiasu musi się spotkać z każdym wyrazem z drugiego nawiasu!
+Sprawdźmy ten wzór na zwykłych liczbach:
+
+```derivation
+title: 'Sprawdzenie na liczbach – 13 · 12 w czterech kawałkach'
+steps:
+  - label: 'Krok 1 – Rozbicie obu czynników na sumy'
+    eq: '13 \cdot 12 = (10 + 3)(10 + 2)'
+    op: 'Mnożymy każdy składnik pierwszego nawiasu przez każdy składnik drugiego'
+    why: 'Powstają dokładnie cztery prostokąty (cztery iloczyny), tak jak na rysunku ogródka.'
+  - label: 'Krok 2 – Cztery iloczyny'
+    eq: '10 \cdot 10 + 10 \cdot 2 + 3 \cdot 10 + 3 \cdot 2'
+    op: 'Obliczamy każdy z czterech iloczynów'
+    why: 'Dostajemy pola czterech prostokątów: $100$, $20$, $30$ oraz $6$.'
+  - eq: '100 + 20 + 30 + 6'
+    op: 'Sumujemy wszystkie cztery pola'
+    why: 'Łączna liczba kratek to wynik mnożenia $13 \cdot 12$.'
+  - label: 'Krok 3 – Wynik końcowy'
+    eq: '156'
+result: 'Iloczyn $13 \cdot 12$ wynosi dokładnie **$156$**.'
+```
+
+Zauważ, co by się stało, gdyby ktoś pomnożył tylko „pierwsze przez pierwsze i drugie przez drugie”: $10 \cdot 10 + 3 \cdot 2 = 106$! Brakowałoby dwóch ogromnych kawałków ($20$ i $30$). Dlatego przy mnożeniu dwóch dwumianów **zawsze powstają cztery iloczyny** – każdy wyraz z pierwszego nawiasu musi się spotkać z każdym wyrazem z drugiego nawiasu!
 
 ```callout
 kind: definicja
@@ -74,7 +93,9 @@ title: Reguła mnożenia dwóch dwumianów
 text: |-
   Aby pomnożyć dwa dwumiany przez siebie, mnożymy **każdy** wyraz pierwszego nawiasu przez **każdy** wyraz drugiego nawiasu (powstają $4$ iloczyny), a następnie redukujemy wyrazy podobne:
 
-  $$(a + b)(c + d) = ac + ad + bc + bd$$
+  $$
+  (a + b)(c + d) = ac + ad + bc + bd
+  $$
 ```
 
 ## Pełna uwaga na znaki ujemne!
@@ -134,22 +155,77 @@ parts:
     text: 'Następny etap albo krok wstecz.'
 ```
 
-```steps
-title: Cztery wzorcowe przykłady mnożenia dwumianów
+```derivation
+title: 'Przykład 1 – Same plusy: (x + 3)(x + 5)'
 steps:
-  - icon: '1️⃣'
-    title: 'Same plusy: $(x + 3)(x + 5)$'
-    text: 'Mnożymy każdy przez każdy: $x \cdot x + x \cdot 5 + 3 \cdot x + 3 \cdot 5 = x^2 + 5x + 3x + 15$. Redukujemy środkowe wyrazy podobne: **$x^2 + 8x + 15$**.'
-  - icon: '2️⃣'
-    title: 'Jeden minus: $(2x - 3)(x + 4)$'
-    text: 'Mnożymy kolejno $2x$ przez $(x + 4)$ oraz $(-3)$ przez $(x + 4)$: $2x \cdot x + 2x \cdot 4 + (-3) \cdot x + (-3) \cdot 4 = 2x^2 + 8x - 3x - 12$. Po redukcji: **$2x^2 + 5x - 12$**.'
-  - icon: '3️⃣'
-    title: 'Dwa minusy: $(x - 5)(x - 2)$'
-    text: 'Cztery iloczyny: $x \cdot x = x^2$, $x \cdot (-2) = -2x$, $(-5) \cdot x = -5x$ oraz $(-5) \cdot (-2) = +10$ (dwa minusy dają PLUS!). Łączymy: $x^2 - 2x - 5x + 10 = \mathbf{x^2 - 7x + 10}$.'
-  - icon: '4️⃣'
-    title: 'Miła niespodzianka: $(x - 4)(x + 4)$'
-    text: 'Cztery iloczyny: $x^2 + 4x - 4x - 16$. Wyrazy $+4x$ i $-4x$ znoszą się do zera! Zostaje bardzo zgrabny wynik: **$x^2 - 16$**.'
-done: Znam wszystkie cztery przypadki znakowe!
+  - label: 'Krok 1 – Iloczyn dwóch dwumianów'
+    eq: '(x + 3)(x + 5)'
+    op: 'Mnożymy każdy wyraz z pierwszego nawiasu przez każdy wyraz z drugiego'
+    why: 'Wypisujemy jawnie wszystkie cztery iloczyny, żeby żaden nie zniknął.'
+  - eq: 'x \cdot x + x \cdot 5 + 3 \cdot x + 3 \cdot 5'
+    op: 'Porządkujemy otrzymane jednomiany'
+    why: 'Zapisujemy $x \cdot x = x^2$ oraz liczby przed literami.'
+  - label: 'Krok 2 – Cztery jednomiany'
+    eq: 'x^2 + 5x + 3x + 15'
+    op: 'Redukujemy środkowe wyrazy podobne ($5x + 3x = 8x$)'
+    why: 'Oba środkowe wyrazy mają tę samą część literową $x$.'
+  - label: 'Krok 3 – Wynik końcowy'
+    eq: 'x^2 + 8x + 15'
+result: 'Po wymnożeniu i redukcji otrzymujemy **$x^2 + 8x + 15$**.'
+```
+
+```derivation
+title: 'Przykład 2 – Jeden minus: (2x − 3)(x + 4)'
+steps:
+  - label: 'Krok 1 – Iloczyn dwóch dwumianów'
+    eq: '(2x - 3)(x + 4)'
+    op: 'Mnożymy $2x$ oraz $(-3)$ przez każdy wyraz drugiego nawiasu'
+    why: 'Traktujemy znak minus jako nierozerwalną część wyrazu $-3$.'
+  - eq: '2x \cdot x + 2x \cdot 4 + (-3) \cdot x + (-3) \cdot 4'
+    op: 'Obliczamy każdy z czterech iloczynów'
+    why: 'Pilnujemy znaków: $(-3) \cdot x = -3x$ oraz $(-3) \cdot 4 = -12$.'
+  - label: 'Krok 2 – Cztery jednomiany'
+    eq: '2x^2 + 8x - 3x - 12'
+    op: 'Redukujemy wyrazy z $x$ ($8x - 3x = 5x$)'
+    why: 'Łączymy wyrazy podobne w jedną liczbę.'
+  - label: 'Krok 3 – Wynik końcowy'
+    eq: '2x^2 + 5x - 12'
+result: 'Wynik mnożenia to **$2x^2 + 5x - 12$**.'
+```
+
+```derivation
+title: 'Przykład 3 – Dwa minusy: (x − 5)(x − 2)'
+steps:
+  - label: 'Krok 1 – Iloczyn dwóch dwumianów'
+    eq: '(x - 5)(x - 2)'
+    op: 'Wypisujemy wszystkie cztery iloczyny z zachowaniem minusów'
+    why: 'W ostatnim iloczynie spotykają się dwa minusy: $(-5) \cdot (-2)$.'
+  - eq: 'x \cdot x + x \cdot (-2) + (-5) \cdot x + (-5) \cdot (-2)'
+    op: 'Porządkujemy jednomiany – pamiętamy, że dwa minusy dają PLUS!'
+    why: 'Otrzymujemy $(-5) \cdot (-2) = +10$.'
+  - label: 'Krok 2 – Cztery jednomiany'
+    eq: 'x^2 - 2x - 5x + 10'
+    op: 'Redukujemy wyrazy z $x$ ($-2x - 5x = -7x$)'
+    why: 'Oba wyrazy z $x$ są ujemne, więc ich współczynniki sumują się do $-7$.'
+  - label: 'Krok 3 – Wynik końcowy'
+    eq: 'x^2 - 7x + 10'
+result: 'Po redukcji dostajemy **$x^2 - 7x + 10$**.'
+```
+
+```derivation
+title: 'Przykład 4 – Miła niespodzianka: (x − 4)(x + 4)'
+steps:
+  - label: 'Krok 1 – Iloczyn dwóch dwumianów'
+    eq: '(x - 4)(x + 4)'
+    op: 'Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego'
+    why: 'Otrzymujemy dwa środkowe iloczyny o przeciwnych znakach: $+4x$ i $-4x$.'
+  - label: 'Krok 2 – Cztery jednomiany'
+    eq: 'x^2 + 4x - 4x - 16'
+    op: 'Redukujemy wyrazy przeciwne ($+4x - 4x = 0$)'
+    why: 'Środkowe wyrazy znoszą się całkowicie do zera!'
+  - label: 'Krok 3 – Zgrabny wynik końcowy'
+    eq: 'x^2 - 16'
+result: 'Zostaje bardzo zgrabny wynik **$x^2 - 16$**.'
 ```
 
 ## Dwie wielkie pułapki, na które warto uważać
@@ -157,14 +233,27 @@ done: Znam wszystkie cztery przypadki znakowe!
 ### Pułapka 1: Kwadrat dwumianu, czyli (x + 3)²
 
 Jak obliczyć $(x + 3)^2$? Pamiętaj, co oznacza kwadrat dowolnego wyrażenia – pomnożenie go przez **samo siebie**:
-$$
-(x + 3)^2 = (x + 3)(x + 3) = x^2 + 3x + 3x + 9 = x^2 + 6x + 9
-$$
+
+```derivation
+title: 'Kwadrat dwumianu (x + 3)² krok po kroku'
+steps:
+  - label: 'Krok 1 – Zapisanie kwadratu jako iloczynu dwóch nawiasów'
+    eq: '(x + 3)^2 = (x + 3)(x + 3)'
+    op: 'Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego'
+    why: 'Rozpisanie na dwa nawiasy chroni przed zgubieniem środkowych wyrazów!'
+  - label: 'Krok 2 – Cztery iloczyny'
+    eq: 'x^2 + 3x + 3x + 9'
+    op: 'Redukujemy środkowe wyrazy podobne ($3x + 3x = 6x$)'
+    why: 'Dwa identyczne prostokąty po $3x$ składają się razem na $6x$.'
+  - label: 'Krok 3 – Wynik końcowy'
+    eq: 'x^2 + 6x + 9'
+result: 'Kwadrat dwumianu $(x + 3)^2$ wynosi **$x^2 + 6x + 9$**.'
+```
 
 ```callout
 kind: uwaga
 title: '$(x + 3)^2$ to NIE jest $x^2 + 9$!'
-text: 'Łatwo to sprawdzić kontrprzykładem dla $x = 2$: lewa strona $(2 + 3)^2 = 5^2 = 25$, natomiast $2^2 + 9 = 13$! Zawsze rozpisuj kwadrat dwumianu na iloczyn dwóch jednakowych nawiasów $(x + 3)(x + 3)$, żeby nie zgubić środkowych prostokątów ($3x + 3x = 6x$)!'
+text: 'Łatwo to sprawdzić kontrprzykładem dla $x = 2$: lewa strona to $(2 + 3)^2$, czyli $5^2 = 25$, natomiast $2^2 + 9 = 13$! Zawsze rozpisuj kwadrat dwumianu na iloczyn dwóch jednakowych nawiasów $(x + 3)(x + 3)$, żeby nie zgubić środkowych prostokątów ($3x + 3x = 6x$)!'
 ```
 
 ### Pułapka 2: Minus przed iloczynem dwóch nawiasów
@@ -217,14 +306,29 @@ parts:
 ```
 
 Niezawodny ratunek to **nawias ochronny**: najpierw wymnażamy oba dwumiany, trzymając wynik w jednym dużym nawiasie, a dopiero w kolejnym kroku zmieniamy znaki!
-$$
-10 - (x - 2)(x + 3) = 10 - (x^2 + 3x - 2x - 6) = 10 - (x^2 + x - 6) = 10 - x^2 - x + 6 = -x^2 - x + 16
-$$
 
-Sprawdźmy dla $x = 4$:
-- Początek: $10 - (4 - 2)(4 + 3) = 10 - 2 \cdot 7 = 10 - 14 = -4$.
-- Koniec: $-4^2 - 4 + 16 = -16 - 4 + 16 = -4$.
-Wszystko gra idealnie!
+```derivation
+title: 'Nawias ochronny przy minusie przed iloczynem'
+steps:
+  - label: 'Krok 1 – Wyrażenie początkowe'
+    eq: '10 - (x - 2)(x + 3)'
+    op: 'Wymnażamy oba dwumiany wewnątrz jednego dużego nawiasu ochronnego'
+    why: 'Minus przed iloczynem dotyczy całego wyniku mnożenia, więc na razie czeka na zewnątrz.'
+  - eq: '10 - (x^2 + 3x - 2x - 6)'
+    op: 'Redukujemy wyrazy podobne w środku nawiasu ($3x - 2x = x$)'
+    why: 'Łatwiej zmienić znaki w prostszym wyrażeniu.'
+  - label: 'Krok 2 – Uproszczony nawias ochronny'
+    eq: '10 - (x^2 + x - 6)'
+    op: 'Opuszczamy nawias z minusem, zmieniając wszystkie trzy znaki w środku'
+    why: 'Minus przed nawiasem zamienia $+x^2 \to -x^2$, $+x \to -x$ oraz $-6 \to +6$.'
+  - eq: '10 - x^2 - x + 6'
+    op: 'Dodajemy wyrazy wolne ($10 + 6 = 16$)'
+    why: 'Uporządkowany wynik zapisujemy od najwyższej potęgi $x$.'
+  - label: 'Krok 3 – Wynik końcowy'
+    eq: '-x^2 - x + 16'
+    note: 'Sprawdzenie dla $x = 4$: na początku mamy $10 - 2 \cdot 7$, czyli $10 - 14 = -4$; na końcu $-16 - 4 + 16 = -4$. Zgadza się idealnie!'
+result: 'Po użyciu nawiasu ochronnego i redukcji otrzymujemy **$-x^2 - x + 16$**.'
+```
 
 ```callout
 kind: wskazowka
@@ -248,14 +352,65 @@ pairs:
 title: Zadanie 1 – wymnóż dwumiany i uporządkuj wynik
 prompt: 'Wykonaj mnożenie i zredukuj wyrazy podobne: a) $(3x + 2)(x - 4)$, b) $(2a - 1)(3a - 5)$, c) $(x - 3)(y + 4)$.'
 hint: 'W każdym podpunkcie wypisz najpierw dokładnie $4$ iloczyny, a dopiero potem połącz wyrazy podobne (w c) sprawdź, czy któreś wyrazy w ogóle są podobne!).'
-answer: 'a) $3x^2 - 12x + 2x - 8 = \mathbf{3x^2 - 10x - 8}$. b) $6a^2 - 10a - 3a + 5 = \mathbf{6a^2 - 13a + 5}$. c) $\mathbf{xy + 4x - 3y - 12}$ (brak wyrazów podobnych – wszystkie cztery zostają!).'
+steps:
+  - label: 'Podpunkt a – Iloczyn początkowy'
+    eq: '(3x + 2)(x - 4)'
+    op: 'Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego'
+    why: 'Otrzymujemy cztery iloczyny: $3x^2$, $-12x$, $+2x$ i $-8$.'
+  - eq: '3x^2 - 12x + 2x - 8'
+    op: 'Redukujemy wyrazy z $x$ ($-12x + 2x = -10x$)'
+    why: 'Pozostałe wyrazy ($3x^2$ i $-8$) nie mają wyrazów podobnych.'
+  - label: 'Podpunkt a – Wynik'
+    eq: '3x^2 - 10x - 8'
+  - label: 'Podpunkt b – Iloczyn początkowy'
+    eq: '(2a - 1)(3a - 5)'
+    op: 'Mnożymy każdy przez każdy – uwaga na dwa minusy w $(-1) \cdot (-5) = +5$'
+    why: 'Dwa minusy w iloczynie dają liczbę dodatnią.'
+  - eq: '6a^2 - 10a - 3a + 5'
+    op: 'Redukujemy wyrazy z $a$ ($-10a - 3a = -13a$)'
+    why: 'Łączymy oba ujemne wyrazy z literą $a$.'
+  - label: 'Podpunkt b – Wynik'
+    eq: '6a^2 - 13a + 5'
+  - label: 'Podpunkt c – Iloczyn początkowy'
+    eq: '(x - 3)(y + 4)'
+    op: 'Mnożymy każdy wyraz z pierwszego nawiasu przez każdy z drugiego'
+    why: 'Otrzymujemy cztery różne części literowe ($xy$, $x$, $y$ oraz wyraz wolny).'
+  - label: 'Podpunkt c – Wynik'
+    eq: 'xy + 4x - 3y - 12'
+    note: 'Żadne wyrazy nie są tu podobne, więc wszystkie cztery zostają bez zmian!'
+result: 'Wyniki: a) **$3x^2 - 10x - 8$**, b) **$6a^2 - 13a + 5$**, c) **$xy + 4x - 3y - 12$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – kwadrat dwumianu i nawias ochronny
 prompt: 'Uprość wyrażenia: a) $(x - 5)^2$, b) $2x^2 - (x - 3)(2x + 1)$.'
 hint: 'W a) zapisz $(x - 5)(x - 5)$. W b) wymnóż nawiasy wewnątrz jednego dużego nawiasu ochronnego przed opuszczeniem minusa!'
-answer: 'a) $(x - 5)(x - 5) = x^2 - 5x - 5x + 25 = \mathbf{x^2 - 10x + 25}$. b) $2x^2 - (2x^2 + x - 6x - 3) = 2x^2 - (2x^2 - 5x - 3) = 2x^2 - 2x^2 + 5x + 3 = \mathbf{5x + 3}$.'
+steps:
+  - label: 'Podpunkt a – Rozpisanie kwadratu dwumianu'
+    eq: '(x - 5)^2 = (x - 5)(x - 5)'
+    op: 'Wypisujemy cztery iloczyny (pamiętamy, że $(-5) \cdot (-5) = +25$)'
+    why: 'Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego.'
+  - eq: 'x^2 - 5x - 5x + 25'
+    op: 'Redukujemy środkowe wyrazy podobne ($-5x - 5x = -10x$)'
+    why: 'Dwa ujemne wyrazy $-5x$ dają razem $-10x$.'
+  - label: 'Podpunkt a – Wynik'
+    eq: 'x^2 - 10x + 25'
+  - label: 'Podpunkt b – Wyrażenie początkowe'
+    eq: '2x^2 - (x - 3)(2x + 1)'
+    op: 'Wymnażamy oba dwumiany wewnątrz nawiasu ochronnego'
+    why: 'Minus stoi przed całym iloczynem, więc wynik mnożenia musi najpierw zostać w nawiasie.'
+  - eq: '2x^2 - (2x^2 + x - 6x - 3)'
+    op: 'Redukujemy wyrazy w środku nawiasu ($x - 6x = -5x$)'
+    why: 'Upraszczamy wnętrze nawiasu przed zmianą znaków.'
+  - eq: '2x^2 - (2x^2 - 5x - 3)'
+    op: 'Opuszczamy nawias z minusem, zmieniając wszystkie trzy znaki'
+    why: 'Dostajemy $-2x^2$, $+5x$ oraz $+3$.'
+  - eq: '2x^2 - 2x^2 + 5x + 3'
+    op: 'Redukujemy wyrazy z $x^2$ ($2x^2 - 2x^2 = 0$)'
+    why: 'Kwadraty wzajemnie się znoszą!'
+  - label: 'Podpunkt b – Wynik'
+    eq: '5x + 3'
+result: 'Wyniki: a) **$x^2 - 10x + 25$**, b) **$5x + 3$**.'
 ```
 
 ## Sprawdź się
@@ -273,6 +428,18 @@ questions:
         feedback: 'Zgubiono dwa środkowe iloczyny: $-3x$ oraz $-4x$, które razem dają $-7x$!'
       - text: '$x^2 - x + 12$'
         feedback: 'Sprawdź wyrazy z $x$: $-3x - 4x = -7x$, a nie $-x$.'
+    explanation: |
+      Wypisujemy wszystkie cztery iloczyny (pamiętając, że $(-4) \cdot (-3) = +12$):
+
+      $$
+      (x - 4)(x - 3) = x^2 - 3x - 4x + 12
+      $$
+
+      Redukujemy wyrazy z $x$:
+
+      $$
+      x^2 - 7x + 12
+      $$
   - question: 'Ile wynosi wynik mnożenia $(3a - 2)(2a + 5)$?'
     options:
       - text: '$6a^2 + 11a - 10$'
@@ -283,6 +450,18 @@ questions:
         feedback: 'Ponieważ $+15a$ ma większy współczynnik niż $-4a$, suma wynosi $+11a$.'
       - text: '$5a^2 + 11a - 10$'
         feedback: 'Pierwsze dwa wyrazy mnożymy: $3a \cdot 2a = 6a^2$, a nie $5a^2$.'
+    explanation: |
+      Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego:
+
+      $$
+      (3a - 2)(2a + 5) = 6a^2 + 15a - 4a - 10
+      $$
+
+      Redukujemy wyrazy z $a$ ($15a - 4a = 11a$):
+
+      $$
+      6a^2 + 11a - 10
+      $$
   - question: 'Które wyrażenie jest równe $(x + 4)^2$?'
     options:
       - text: '$x^2 + 8x + 16$'
@@ -293,6 +472,18 @@ questions:
         feedback: 'Środkowy wyraz pojawia się dwa razy: $x \cdot 4 + 4 \cdot x = 8x$, a nie $4x$.'
       - text: '$2x + 8$'
         feedback: 'Kwadrat oznacza mnożenie nawiasu przez samego siebie, a nie mnożenie przez $2$!'
+    explanation: |
+      Rozpisujemy kwadrat jako iloczyn dwóch jednakowych nawiasów:
+
+      $$
+      (x + 4)(x + 4) = x^2 + 4x + 4x + 16
+      $$
+
+      Redukujemy środkowe wyrazy:
+
+      $$
+      x^2 + 8x + 16
+      $$
   - question: 'Co otrzymasz po uproszczeniu wyrażenia $(2x - 5)(2x + 5)$?'
     options:
       - text: '$4x^2 - 25$'
@@ -303,6 +494,18 @@ questions:
         feedback: 'Wyrazy środkowe mają przeciwne znaki: $+10x - 10x = 0$, więc znikają całkowicie!'
       - text: '$4x^2 + 25$'
         feedback: 'Ostatni iloczyn to $(-5) \cdot (+5) = -25$.'
+    explanation: |
+      Wypisujemy cztery iloczyny:
+
+      $$
+      (2x - 5)(2x + 5) = 4x^2 + 10x - 10x - 25
+      $$
+
+      Wyrazy $+10x$ i $-10x$ znoszą się do zera:
+
+      $$
+      4x^2 - 25
+      $$
   - question: 'Jaką postać po uproszczeniu ma wyrażenie $x^2 - (x + 2)(x - 5)$?'
     options:
       - text: '$3x + 10$'
@@ -313,6 +516,18 @@ questions:
         feedback: 'Minus przed nawiasem ochronnym zmienia znak także ostatniego wyrazu: $-(-10) = +10$!'
       - text: '$2x^2 - 3x - 10$'
         feedback: 'Z przodu jest odejmowanie: $x^2 - x^2 = 0$, więc $x^2$ znika!'
+    explanation: |
+      Najpierw wymnażamy dwumiany w nawiasie ochronnym:
+
+      $$
+      x^2 - (x^2 - 5x + 2x - 10) = x^2 - (x^2 - 3x - 10)
+      $$
+
+      Opuszczamy nawias ze zmianą wszystkich trzech znaków i redukujemy $x^2 - x^2 = 0$:
+
+      $$
+      x^2 - x^2 + 3x + 10 = 3x + 10
+      $$
 ```
 
 ## Podsumowanie

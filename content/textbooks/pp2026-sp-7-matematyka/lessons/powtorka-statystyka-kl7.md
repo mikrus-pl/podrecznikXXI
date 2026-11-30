@@ -140,54 +140,82 @@ items:
 title: 'Ćwiczenie 1 – wykres wycieczki rowerowej'
 prompt: 'Rowerzysta wyjechał z domu o 9:00. O 10:00 był $18\ \text{km}$ od domu, o 10:30 nadal $18\ \text{km}$ od domu, o 12:00 był $42\ \text{km}$ od domu, a o 14:00 wrócił do domu ($0\ \text{km}$). a) Ile trwał postój? b) Na którym etapie (tam czy z powrotem) jechał ze średnią prędkością $21\ \text{km/h}$?'
 hint: 'Oblicz średnią prędkość dla każdego odcinka jako iloraz pokonanej drogi i czasu jazdy.'
-answer: |-
-  - a) Od 10:00 do 10:30 odległość stale wynosiła $18\ \text{km}$ – postój trwał **$30$ minut** ($0{,}5\ \text{h}$).
-  - b) Sprawdzamy prędkości na etapach jazdy:
-    - 9:00–10:00: $18\ \text{km}$ w $1\ \text{h} \implies 18\ \text{km/h}$,
-    - 10:30–12:00: $42 - 18 = 24\ \text{km}$ w $1{,}5\ \text{h} \implies 24 : 1{,}5 = 16\ \text{km/h}$,
-    - 12:00–14:00 (powrót): $42\ \text{km}$ w $2\ \text{h} \implies 42 : 2 = 21\ \text{km/h}$!
-
-  **Odpowiedź:** a) Postój trwał **$30$ minut**, b) z prędkością $21\ \text{km/h}$ rowerzysta jechał podczas **powrotu (12:00–14:00)**.
+steps:
+  - label: 'Podpunkt a) – Długość postoju'
+    text: 'Od 10:00 do 10:30 odległość od domu wynosiła stale $18\ \text{km}$, więc postój trwał **$30$ minut** ($0{,}5\ \text{h}$).'
+  - label: 'Podpunkt b) – Etap 1 (9:00–10:00): $18\ \text{km}$ w $1\ \text{h}$'
+    eq: 'v_1 = \frac{18\ \text{km}}{1\ \text{h}} = 18\ \text{km/h}'
+    op: 'Sprawdzamy drugi etap jazdy (10:30–12:00)'
+    why: 'Rowerzysta oddalił się z $18\ \text{km}$ do $42\ \text{km}$, czyli pokonał $42 - 18 = 24\ \text{km}$ w $1{,}5\ \text{h}$.'
+  - label: 'Etap 2 (10:30–12:00): $24\ \text{km}$ w $1{,}5\ \text{h}$'
+    eq: 'v_2 = \frac{24\ \text{km}}{1{,}5\ \text{h}} = 16\ \text{km/h}'
+    op: 'Sprawdzamy drogę powrotną (12:00–14:00)'
+    why: 'Rowerzysta wrócił z odległości $42\ \text{km}$ do domu ($0\ \text{km}$) w ciągu $2\ \text{h}$.'
+  - label: 'Etap 3 – powrót (12:00–14:00): $42\ \text{km}$ w $2\ \text{h}$'
+    eq: 'v_3 = \frac{42\ \text{km}}{2\ \text{h}} = 21\ \text{km/h}'
+result: '**Odpowiedź:** a) Postój trwał **$30$ minut**, b) z prędkością $21\ \text{km/h}$ rowerzysta jechał podczas **powrotu (12:00–14:00)**.'
 ```
 
 ```reveal
 title: 'Ćwiczenie 2 – dwa lata inflacji'
 prompt: 'Bilet na basen kosztował $20\ \text{zł}$ i drożał dokładnie w tempie inflacji: w pierwszym roku o $15\%$, a w drugim roku inflacja spadła do $10\%$. Ile kosztował bilet po dwóch latach?'
 hint: 'Zwiększ najpierw $20\ \text{zł}$ o $15\%$, a potem podwyższoną cenę jeszcze o $10\%$.'
-answer: |-
-  - Po pierwszym roku ($+15\%$): $20 \cdot 1{,}15 = 23\ \text{zł}$.
-  - Po drugim roku ($+10\%$): $23 \cdot 1{,}10 = 25{,}30\ \text{zł}$.
-
-  **Odpowiedź:** Po dwóch latach bilet kosztował **$25{,}30\ \text{zł}$** (mimo spadku inflacji cena nadal rosła!).
+steps:
+  - label: 'Krok 1 – Cena po pierwszym roku (inflacja $+15\%$)'
+    eq: '20\ \text{zł} \cdot 1{,}15 = 23\ \text{zł}'
+    op: 'Podnosimy nową cenę o inflację z drugiego roku ($+10\%$)'
+    why: 'W drugim roku inflacja nadal jest dodatnia ($+10\%$) i liczymy ją od nowej ceny $23\ \text{zł}$, a nie od początkowych $20\ \text{zł}$.'
+  - label: 'Krok 2 – Cena po drugim roku (inflacja $+10\%$)'
+    eq: '23\ \text{zł} \cdot 1{,}10 = 25{,}30\ \text{zł}'
+result: '**Odpowiedź:** Po dwóch latach bilet kosztował **$25{,}30\ \text{zł}$** (mimo spadku inflacji cena nadal rosła!).'
 ```
 
 ```reveal
 title: 'Ćwiczenie 3 – średnia i mediana w sześcioosobowej pracowni'
 prompt: 'W pracowni graficznej sześć osób zarabia miesięcznie (w złotych): $5200,\ 4600,\ 17\,000,\ 4800,\ 5400,\ 5000$. Oblicz średnią arytmetyczną oraz medianę wynagrodzeń. Która miara rzetelniej pokazuje zarobki typowego pracownika?'
 hint: 'Uporządkuj najpierw wszystkie sześć liczb rosnąco i weź średnią dwóch środkowych.'
-answer: |-
-  1. **Porządkujemy rosnąco ($n = 6$):**
-     $$4600, \quad 4800, \quad \mathbf{5000}, \quad \mathbf{5200}, \quad 5400, \quad 17\,000$$
-  2. **Mediana:**
-     $$\text{Mediana} = \frac{5000 + 5200}{2} = 5100\ \text{zł}$$
-  3. **Średnia arytmetyczna:**
-     $$\bar{x} = \frac{4600 + 4800 + 5000 + 5200 + 5400 + 17\,000}{6} = \frac{42\,000}{6} = 7000\ \text{zł}$$
-
-  **Wniosek:** Zarobki typowego pracownika znacznie uczciwiej opisuje **mediana ($5100\ \text{zł}$)**, bo $5$ z $6$ osób zarabia między $4600$ a $5400\ \text{zł}$, a średnią ($7000\ \text{zł}$) mocno podniosła jedna wartość odstająca ($17\,000\ \text{zł}$).
+steps:
+  - label: 'Krok 1 – Uporządkowanie danych rosnąco ($n = 6$)'
+    eq: '4600, \quad 4800, \quad \mathbf{5000}, \quad \mathbf{5200}, \quad 5400, \quad 17\,000'
+    op: 'Bierzemy średnią dwóch środkowych liczb ($5000$ i $5200$)'
+    why: 'Liczba danych ($6$) jest parzysta, więc mediana to średnia arytmetyczna trzeciego i czwartego wyrazu uporządkowanego szeregu.'
+  - label: 'Krok 2 – Obliczenie mediany'
+    eq: '\text{Mediana} = \frac{5000 + 5200}{2}'
+    op: 'Dodajemy $5000 + 5200$ i dzielimy przez $2$'
+    why: 'Wyznaczamy liczbę leżącą dokładnie w połowie między dwiema środkowymi pensjami.'
+  - eq: '\text{Mediana} = 5100\ \text{zł}'
+    op: 'Przechodzimy do obliczenia średniej arytmetycznej'
+    why: 'Aby porównać obie miary, sumujemy wszystkie sześć pensji i dzielimy przez liczbę pracowników ($6$).'
+  - label: 'Krok 3 – Obliczenie średniej arytmetycznej'
+    eq: '\bar{x} = \frac{4600 + 4800 + 5000 + 5200 + 5400 + 17\,000}{6}'
+    op: 'Sumujemy wszystkie sześć wynagrodzeń w liczniku'
+    why: 'Łączna suma wypłat w pracowni wynosi $42\,000\ \text{zł}$.'
+  - eq: '\bar{x} = \frac{42\,000}{6}'
+    op: 'Dzielimy sumę przez $6$'
+    why: 'Otrzymujemy średnią arytmetyczną wynagrodzeń.'
+  - eq: '\bar{x} = 7000\ \text{zł}'
+result: '**Wniosek:** Zarobki typowego pracownika znacznie uczciwiej opisuje **mediana ($5100\ \text{zł}$)**, bo $5$ z $6$ osób zarabia między $4600$ a $5400\ \text{zł}$, a średnią ($7000\ \text{zł}$) mocno podniosła jedna wartość odstająca ($17\,000\ \text{zł}$).'
 ```
 
 ```reveal
 title: 'Ćwiczenie 4 – wykrywanie manipulacji osią pionową'
 prompt: 'Liczba użytkowników aplikacji wzrosła z $500$ tysięcy do $520$ tysięcy. Na wykresie reklamowym słupki zaczynają się na wysokości $495$ tysięcy. O ile procent naprawdę wzrosła liczba użytkowników, a ile razy wyższy jest drugi słupek na tym wykresie?'
 hint: 'Policz realny procent wzrostu ($\frac{20}{500}$), a potem porównaj wysokości słupków ponad linią $495$: $500 - 495$ oraz $520 - 495$.'
-answer: |-
-  - Realny wzrost procentowy: $\frac{520 - 500}{500} = \frac{20}{500} = \frac{4}{100} = 4\%$.
-  - Wysokości wizualne na wykresie z osią od $495$:
-    - pierwszy słupek: $500 - 495 = 5$,
-    - drugi słupek: $520 - 495 = 25$.
-  - Stosunek wysokości słupków: $25 : 5 = 5$.
-
-  **Odpowiedź:** Liczba użytkowników wzrosła naprawdę o **$4\%$**, ale na zmanipulowanym wykresie słupek jest aż **$5$ razy wyższy**!
+steps:
+  - label: 'Krok 1 – Realny wzrost procentowy'
+    eq: '\frac{520 - 500}{500} = \frac{20}{500}'
+    op: 'Skracamy ułamek przez $5$, aby dostać mianownik $100$'
+    why: 'Ułamek o mianowniku $100$ od razu pozwala odczytać dokładny procent wzrostu.'
+  - eq: '\frac{4}{100} = 4\%'
+    op: 'Obliczamy wysokości obu słupków ponad uciętą osią ($495$)'
+    why: 'Skoro oś pionowa zaczyna się od $495$ zamiast od $0$, widoczna wysokość słupka to różnica między wartością a $495$.'
+  - label: 'Krok 2 – Wysokości słupków na wykresie'
+    eq: '500 - 495 = 5 \qquad \text{oraz} \qquad 520 - 495 = 25'
+    op: 'Dzielimy wysokość drugiego słupka przez wysokość pierwszego'
+    why: 'Sprawdzamy, ile razy wyższy wydaje się drugi słupek na zmanipulowanym wykresie.'
+  - label: 'Krok 3 – Stosunek wysokości na rysunku'
+    eq: '25 : 5 = 5'
+result: '**Odpowiedź:** Liczba użytkowników wzrosła naprawdę o **$4\%$**, ale na zmanipulowanym wykresie słupek jest aż **$5$ razy wyższy**!'
 ```
 
 ## Sprawdź się
@@ -213,7 +241,12 @@ questions:
       - text: '$33\ \text{zł}$'
         feedback: '$33\ \text{zł}$ to średnia arytmetyczna wszystkich czterech cen ($\frac{132}{4} = 33$), a nie mediana!'
       - text: '$30\ \text{zł}$'
-    explanation: 'Po uporządkowaniu: $28, 30, 34, 40$. Mediana wynosi $\frac{30 + 34}{2} = 32\ \text{zł}$.'
+    explanation: |
+      Porządkujemy ceny rosnąco: $28,\ \mathbf{30},\ \mathbf{34},\ 40$. Mediana to średnia dwóch środkowych liczb:
+
+      $$
+      \text{Mediana} = \frac{30 + 34}{2} = 32\ \text{zł}
+      $$
   - question: 'Jeśli roczna inflacja spadła z $14\%$ do $6\%$, to ceny w sklepach:'
     options:
       - text: 'nadal rosną, ale ponad dwukrotnie wolniej niż rok wcześniej'
@@ -240,7 +273,20 @@ questions:
       - text: 'mediana spadnie, a średnia pozostanie bez zmian.'
       - text: 'średnia spadnie o $5$ punktów.'
         feedback: 'Suma spadła o $5$ punktów, a po podzieleniu przez $5$ uczniów średnia spada o $5 : 5 = 1$ punkt!'
-    explanation: 'Nowy zestaw to $1, 7, 8, 9, 10$. Mediana nie zmienia się ($8$), a średnia spada z $\frac{40}{5} = 8$ do $\frac{35}{5} = 7$.'
+    explanation: |
+      Nowy zestaw wyników po uporządkowaniu to $1,\ 7,\ \mathbf{8},\ 9,\ 10$, więc mediana nadal wynosi $8$.
+
+      Porównujemy średnią przed zmianą i po zmianie:
+
+      $$
+      \bar{x}_1 = \frac{40}{5} = 8
+      $$
+
+      $$
+      \bar{x}_2 = \frac{35}{5} = 7
+      $$
+
+      Średnia spada dokładnie o $1$ punkt.
   - question: 'Na wykresie odległości pociągu od stacji początkowej pierwszy odcinek wznosi się z $0$ do $90\ \text{km}$ w $1$ godzinę, a drugi z $90$ do $150\ \text{km}$ w $1$ godzinę. W której godzinie pociąg jechał szybciej?'
     options:
       - text: 'W pierwszej godzinie ($90\ \text{km/h}$ wobec $60\ \text{km/h}$ w drugiej godzinie).'

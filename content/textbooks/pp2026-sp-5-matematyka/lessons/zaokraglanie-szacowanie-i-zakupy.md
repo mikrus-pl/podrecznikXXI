@@ -100,7 +100,7 @@ steps:
   - icon: ⬆️
     text: 'Jeśli ta sąsiednia cyfra to **$5, 6, 7, 8$ lub $9$** – zaokrąglasz **w górę**: do podkreślonej cyfry dodajesz **$1$**, a wszystko za nią odrzucasz. Np. $7{,}3\underline{4}8 \approx \mathbf{7{,}35}$.'
   - icon: 💥
-    text: '**Efekt domina przy dziewiątce**: gdy zaokrąglasz **$2,\underline{9}8$** do części dziesiątych, $9 + 1 = 10$ przenosi się do jedności i dostajesz **$3{,}0$**! Zero po przecinku zostawiamy, żeby pokazać, że wynik podano z dokładnością do części dziesiątych.'
+    text: '**Efekt domina przy dziewiątce**: gdy zaokrąglasz **$2{,}\underline{9}8$** do części dziesiątych, $9 + 1 = 10$ przenosi się do jedności i dostajesz **$3{,}0$**! Zero po przecinku zostawiamy, żeby pokazać, że wynik podano z dokładnością do części dziesiątych.'
 done: Rozumiem!
 ```
 
@@ -159,16 +159,39 @@ Kiedy jedziesz za granicę lub kupujesz coś w zagranicznym sklepie, spotykasz i
 - **$1\text{ CZK} = 0{,}17\text{ zł}$**.
 
 Zasada przeliczania jest prosta jak drut:
-- **Z obcej waluty na złote $\implies$ MNOŻYMY przez kurs**: bilet do muzeum w Berlinie kosztuje **$12\text{ EUR}$**. Ile to złotych?
-  $$12 \cdot 4{,}30\text{ zł} = \mathbf{51{,}60\text{ zł}}$$
-- **Ze złotych na obcą walutę $\implies$ DZIELIMY przez kurs**: Antek zaoszczędził **$215\text{ zł}$**. Ile euro kupi po kursie $4{,}30\text{ zł}$?
-  $$215 : 4{,}30 = 2150 : 43 = \mathbf{50\text{ EUR}}$$
+- **Z obcej waluty na złote** – **MNOŻYMY** przez kurs.
+- **Ze złotych na obcą walutę** – **DZIELIMY** przez kurs (a gdy wynik się nie kończy, zaokrąglamy do dwóch miejsc po przecinku, czyli do **eurocentów**!).
 
-A jeśli wynik dzielenia nie jest liczbą całkowitą, na przykład wymieniasz **$100\text{ zł}$** po kursie $4{,}30\text{ zł}$:
-$$
-100 : 4{,}30 = 1000 : 43 = 23{,}2558\ldots \approx \mathbf{23{,}26\text{ EUR}}
-$$
-(zaokrąglamy do dwóch miejsc po przecinku, czyli do **eurocentów**!).
+```derivation
+title: 'Przykłady – Przeliczanie euro i złotych po kursie 1 EUR = 4,30 zł'
+intro: 'Prześledź trzy typowe przeliczenia z wycieczki do Berlina: bilet do muzeum ($12\text{ EUR}$), kieszonkowe Antka ($215\text{ zł}$) oraz wymianę $100\text{ zł}$.'
+steps:
+  - label: 'Przykład 1 – Z euro na złote ($12\text{ EUR}$)'
+    eq: '12 \cdot 4{,}30\text{ zł}'
+    op: 'Mnożymy kwotę w euro przez kurs ($4{,}30\text{ zł}$)'
+    why: 'Każde $1\text{ EUR}$ kosztuje $4{,}30\text{ zł}$, więc za $12\text{ EUR}$ płacimy $12$ razy więcej.'
+  - eq: '51{,}60\text{ zł}'
+  - label: 'Przykład 2 – Ze złotych na euro ($215\text{ zł}$)'
+    eq: '215 : 4{,}30'
+    op: 'Przesuwamy przecinek o jedno miejsce w prawo w obu liczbach'
+    why: 'Mnożąc obie liczby przez $10$, pozbywamy się przecinka w dzielniku ($4{,}3 \to 43$).'
+  - eq: '2150 : 43'
+    op: 'Wykonujemy dzielenie'
+    why: 'Ponieważ $5 \cdot 43 = 215$, iloraz wynosi dokładnie $50$.'
+  - eq: '50\text{ EUR}'
+  - label: 'Przykład 3 – Wymiana $100\text{ zł}$ z zaokrągleniem do eurocentów'
+    eq: '100 : 4{,}30'
+    op: 'Przesuwamy przecinek o jedno miejsce w prawo'
+    why: 'Zamieniamy dzielnik $4{,}3$ na liczbę naturalną $43$.'
+  - eq: '1000 : 43'
+    op: 'Dzielimy pisemnie do trzeciej cyfry po przecinku'
+    why: 'Aby zaokrąglić wynik do setnych (eurocentów), potrzebujemy zobaczyć trzecią cyfrę po przecinku.'
+  - eq: '23{,}2558\ldots\text{ EUR}'
+    op: 'Zaokrąglamy w górę do części setnych'
+    why: 'Na trzecim miejscu po przecinku stoi cyfra $5$, więc podnosimy cyfrę setnych z $5$ na $6$.'
+  - eq: '\approx 23{,}26\text{ EUR}'
+result: 'Bilet kosztuje **$51{,}60\text{ zł}$**, za $215\text{ zł}$ Antek dostanie **$50\text{ EUR}$**, a za $100\text{ zł}$ około **$23{,}26\text{ EUR}$**.'
+```
 
 ```callout
 kind: zapamietaj
@@ -192,21 +215,67 @@ pairs:
 title: 'Zadanie 1 – zaokrąglanie do różnych rzędów'
 prompt: 'Zaokrąglij liczbę $12{,}496$ oraz liczbę $0{,}8(3)$: a) do całości, b) do części dziesiątych, c) do części setnych.'
 hint: 'Najpierw rozpisz $0{,}8(3) = 0{,}8333\ldots$ Przy zaokrąglaniu $12{,}496$ do setnych uważaj na efekt domina przy dziewiątce!'
-answer: 'Dla **$12{,}496$**: a) do całości $\approx \mathbf{12}$ (po $2$ jest $4$); b) do dziesiątych $\approx \mathbf{12{,}5}$ (po $4$ jest $9$); c) do setnych $\approx \mathbf{12{,}50}$ (po $9$ jest $6$, więc $9 + 1 = 10$ przenosi się do dziesiątych!). Dla **$0{,}8(3) = 0{,}8333\ldots$**: a) do całości $\approx \mathbf{1}$; b) do dziesiątych $\approx \mathbf{0{,}8}$; c) do setnych $\approx \mathbf{0{,}83}$.'
+steps:
+  - label: 'Liczba $12{,}496$ – a) do całości'
+    text: 'Po cyfrze jedności ($2$) stoi $4 < 5$, więc zaokrąglamy w dół:'
+    eq: '1\underline{2}{,}496 \approx 12'
+    op: 'Zaokrąglamy tę samą liczbę $12{,}496$ do części dziesiątych'
+    why: 'Zawsze wracamy do wyjściowej liczby – nie zaokrąglamy dwa razy po kolei.'
+  - label: 'Liczba $12{,}496$ – b) do części dziesiątych'
+    text: 'Po cyfrze dziesiątych ($4$) stoi $9 \ge 5$, więc zaokrąglamy w górę:'
+    eq: '12{,}\underline{4}96 \approx 12{,}5'
+    op: 'Zaokrąglamy $12{,}496$ do części setnych'
+    why: 'Po dziewiątce stoi $6 \ge 5$, więc $9 + 1 = 10$ przenosi się na rząd dziesiątych!'
+  - label: 'Liczba $12{,}496$ – c) do części setnych'
+    eq: '12{,}4\underline{9}6 \approx 12{,}50'
+    note: 'Zostawiamy końcowe zero w $12{,}50$, żeby pokazać dokładność do części setnych.'
+  - label: 'Liczba $0{,}8(3)$ – rozpisanie okresu'
+    eq: '0{,}8(3) = 0{,}8333\ldots'
+    op: 'Zaokrąglamy kolejno do całości, dziesiątych i setnych'
+    why: 'Po $0$ stoi $8$ (w górę), a po $8$ oraz po $3$ stoją trójki (w dół).'
+  - label: 'Wyniki zaokrągleń dla $0{,}8(3)$'
+    eq: '0{,}8333\ldots \approx 1 \qquad 0{,}8333\ldots \approx 0{,}8 \qquad 0{,}8333\ldots \approx 0{,}83'
+result: 'Dla $12{,}496$: a) **$12$**, b) **$12{,}5$**, c) **$12{,}50$**. Dla $0{,}8(3)$: a) **$1$**, b) **$0{,}8$**, c) **$0{,}83$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – który sok pomarańczowy wybrać?'
 prompt: 'W sklepie stoją dwa kartony tego samego soku: mały o pojemności $0{,}75\text{ l}$ za $5{,}40\text{ zł}$ oraz duży o pojemności $1{,}5\text{ l}$ za $10{,}20\text{ zł}$. Oblicz cenę za $1\text{ l}$ każdego soku i sprawdź, o ile złotych na litrze tańsza jest lepsza oferta.'
 hint: 'Podziel cenę każdego kartonu przez jego pojemność w litrach (albo zauważ, że $1{,}5\text{ l}$ to dokładnie dwa razy więcej niż $0{,}75\text{ l}$!).'
-answer: 'Mały karton: $5{,}40 : 0{,}75 = 540 : 75 = \mathbf{7{,}20\text{ zł/l}}$. Duży karton: $10{,}20 : 1{,}5 = 102 : 15 = \mathbf{6{,}80\text{ zł/l}}$. Duży karton jest tańszy o $7{,}20 - 6{,}80 = \mathbf{0{,}40\text{ zł}}$ na każdym litrze! (Sprytny skrót: dwa małe kartony mają razem $1{,}5\text{ l}$ i kosztują $2 \cdot 5{,}40 = 10{,}80\text{ zł}$, czyli o $0{,}60\text{ zł}$ drożej niż jeden duży karton.)'
+steps:
+  - label: 'Krok 1 – Cena $1\text{ l}$ soku z małego kartonu'
+    eq: '5{,}40 : 0{,}75'
+    op: 'Przesuwamy przecinek o dwa miejsca w prawo w obu liczbach'
+    why: 'Mnożąc obie liczby przez $100$, pozbywamy się przecinka w dzielniku $0{,}75$.'
+  - eq: '540 : 75 = 7{,}20\text{ zł/l}'
+  - label: 'Krok 2 – Cena $1\text{ l}$ soku z dużego kartonu'
+    eq: '10{,}20 : 1{,}5'
+    op: 'Przesuwamy przecinek o jedno miejsce w prawo w obu liczbach'
+    why: 'Zamieniamy dzielnik $1{,}5$ na liczbę naturalną $15$.'
+  - eq: '102 : 15 = 6{,}80\text{ zł/l}'
+    op: 'Odejmujemy niższą cenę za litr od wyższej'
+    why: 'Różnica powie nam, ile oszczędzamy na każdym litrze soku.'
+  - label: 'Krok 3 – Różnica cen za $1\text{ l}$'
+    eq: '7{,}20\text{ zł} - 6{,}80\text{ zł} = 0{,}40\text{ zł}'
+    note: 'Sprytny skrót: dwa małe kartony mają razem $1{,}5\text{ l}$ i kosztują $2 \cdot 5{,}40 = 10{,}80\text{ zł}$, czyli o $0{,}60\text{ zł}$ drożej niż jeden duży karton ($10{,}20\text{ zł}$).'
+result: 'Mały karton kosztuje **$7{,}20\text{ zł/l}$**, a duży **$6{,}80\text{ zł/l}$**. Duży karton jest tańszy o **$0{,}40\text{ zł}$** na każdym litrze!'
 ```
 
 ```reveal
 title: 'Zadanie 3 – pamiątki z wycieczki do Pragi'
 prompt: 'W kantorze $1\text{ CZK}$ (korona czeska) kosztuje $0{,}17\text{ zł}$. Hania kupiła w Pradze magnes za $85\text{ CZK}$ oraz tradycyjnego trdelníka za $115\text{ CZK}$. Ile złotych łącznie wydała na oba zakupy?'
 hint: 'Najpierw dodaj ceny w koronach czeskich, a potem pomnóż sumę przez kurs $0{,}17\text{ zł}$!'
-answer: 'Łączny wydatek w koronach: $85 + 115 = 200\text{ CZK}$. Przeliczamy na złote: $200 \cdot 0{,}17\text{ zł} = 2 \cdot 17\text{ zł} = \mathbf{34\text{ zł}}$.'
+steps:
+  - label: 'Krok 1 – Łączny wydatek w koronach czeskich'
+    eq: '85\text{ CZK} + 115\text{ CZK} = 200\text{ CZK}'
+    op: 'Przeliczamy korony na złote, mnożąc przez kurs ($0{,}17\text{ zł}$)'
+    why: 'Z obcej waluty na złote zawsze mnożymy przez kurs.'
+  - label: 'Krok 2 – Przeliczenie na złote'
+    eq: '200 \cdot 0{,}17\text{ zł}'
+    op: 'Korzystamy z tego, że $200 = 2 \cdot 100$, a $100 \cdot 0{,}17 = 17$'
+    why: 'Przesunięcie przecinka o dwa miejsca w prawo zamienia $0{,}17$ na wygodną liczbę $17$.'
+  - eq: '2 \cdot 17\text{ zł} = 34\text{ zł}'
+result: 'Hania wydała łącznie **$34\text{ zł}$**.'
 ```
 
 ## Sprawdź się
@@ -223,7 +292,7 @@ questions:
       - text: '$6{,}85$'
         feedback: '$6{,}85$ to zaokrąglenie do części setnych, a pytanie jest o części dziesiąte.'
       - text: '$7$'
-    explanation: 'W liczbie $6,\underline{8}47$ pierwszą cyfrą za rzędem dziesiątych jest $4 < 5$, więc zaokrąglamy w dół do $6{,}8$.'
+    explanation: 'W liczbie $6{,}\underline{8}47$ pierwszą cyfrą za rzędem dziesiątych jest $4 < 5$, więc zaokrąglamy w dół do $6{,}8$.'
   - question: 'Ile wynosi zaokrąglenie liczby $5{,}97$ do części dziesiątych?'
     options:
       - text: '$6{,}0$'
@@ -244,7 +313,14 @@ questions:
         feedback: 'Cena za $1\text{ kg}$: $15{,}20 : 0{,}4 = 38\text{ zł/kg}$ – drożej niż $36\text{ zł/kg}$!'
       - text: 'Słoik miodu $1\text{ kg}$ za $37{,}50\text{ zł}$'
         feedback: '$37{,}50\text{ zł/kg}$ to wciąż drożej niż $36\text{ zł/kg}$!'
-    explanation: 'Liczymy ceny za $1\text{ kg}$: $500\text{ g}$ ($0{,}5\text{ kg}$) za $18\text{ zł}$ daje $18 : 0{,}5 = 36\text{ zł/kg}$ – to najkorzystniejsza oferta!'
+    explanation: |
+      Liczymy cenę za $1\text{ kg}$ dla słoika $500\text{ g} = 0{,}5\text{ kg}$:
+
+      $$
+      18 : 0{,}5 = 36\text{ zł/kg}
+      $$
+
+      Dla porównania pozostałe oferty to kolejno $40\text{ zł/kg}$, $38\text{ zł/kg}$ oraz $37{,}50\text{ zł/kg}$, więc $36\text{ zł/kg}$ wygrywa!
   - question: 'Kurs euro wynosi $1\text{ EUR} = 4{,}30\text{ zł}$. Ile złotych kosztuje gra planszowa w cenie $20\text{ EUR}$?'
     options:
       - text: '$86\text{ zł}$'

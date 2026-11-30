@@ -174,8 +174,8 @@ Nie wszystko mierzymy w centymetrach. Grubość monety wygodniej podać w milime
 |---|---|---|---|
 | milimetr | mm | najmniejsza kreska na linijce | grubość paznokcia albo karty do gry |
 | centymetr | cm | $1\text{ cm} = 10\text{ mm}$ | szerokość małego palca, 2 kratki w zeszycie |
-| decymetr | dm | $1\text{ dm} = 10\text{ cm} = 100\text{ mm}$ | szerokość dłoni dorosłego, 20 kratek |
-| metr | m | $1\text{ m} = 10\text{ dm} = 100\text{ cm} = 1000\text{ mm}$ | duży krok albo wysokość klamki od podłogi |
+| decymetr | dm | $1\text{ dm} = 10\text{ cm}$ ($100\text{ mm}$) | szerokość dłoni dorosłego, 20 kratek |
+| metr | m | $1\text{ m} = 10\text{ dm}$ ($100\text{ cm}$, $1000\text{ mm}$) | duży krok albo wysokość klamki od podłogi |
 | kilometr | km | $1\text{ km} = 1000\text{ m}$ | około 12–15 minut spokojnego marszu |
 
 Zwróć uwagę na sprytny układ: od milimetra przez centymetr i decymetr do metra każda kolejna jednostka jest **10 razy większa** od poprzedniej! Jedynie kilometr przeskakuje od razu **1000 razy** wyżej niż metr (przedrostek *kilo-* oznacza właśnie „tysiąc”).
@@ -198,21 +198,56 @@ Jak obliczyć długość całej łamanej? Wystarczy dodać długości wszystkich
 title: Zadanie 1 – znów złamana linijka
 prompt: 'Filip przyłożył patyczek do ułamanej linijki. Jeden koniec patyczka leży przy kresce 2 cm 5 mm, a drugi przy kresce 9 cm 8 mm. Jaką długość ma patyczek?'
 hint: 'Zamień oba odczyty na milimetry albo odejmij osobno centymetry i milimetry.'
-answer: 'Zamieńmy na milimetry: $2\text{ cm } 5\text{ mm} = 25\text{ mm}$ oraz $9\text{ cm } 8\text{ mm} = 98\text{ mm}$. Odejmujemy: $98 - 25 = 73\text{ mm}$, czyli **7 cm 3 mm**.'
+steps:
+  - label: 'Krok 1 – Zamiana obu odczytów na milimetry'
+    eq: '2\text{ cm } 5\text{ mm} = 25\text{ mm} \qquad \text{oraz} \qquad 9\text{ cm } 8\text{ mm} = 98\text{ mm}'
+    op: 'Odejmujemy mniejszy odczyt od większego'
+    why: 'Gdy oba odczyty są w tej samej jednostce (milimetrach), długość patyczka to różnica między jego końcem a początkiem.'
+  - label: 'Krok 2 – Obliczenie różnicy'
+    eq: '98\text{ mm} - 25\text{ mm} = 73\text{ mm}'
+    op: 'Zamieniamy wynik na centymetry i milimetry'
+    why: 'Każde $10\text{ mm}$ to $1\text{ cm}$, więc w $73\text{ mm}$ mieści się $7$ pełnych centymetrów i zostają $3\text{ mm}$.'
+  - label: 'Krok 3 – Zapis w centymetrach i milimetrach'
+    eq: '73\text{ mm} = 7\text{ cm } 3\text{ mm}'
+result: 'Patyczek ma długość **$73\text{ mm}$**, czyli **$7\text{ cm } 3\text{ mm}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – liczymy po kratkach
 prompt: 'Lena narysowała w zeszycie w kratkę poziomy odcinek zajmujący dokładnie 11 kratek. Ile wynosi jego długość w milimetrach oraz w centymetrach i milimetrach?'
 hint: 'Jedna kratka w zeszycie ma szerokość 5 mm.'
-answer: 'Mnożymy: $11 \cdot 5\text{ mm} = 55\text{ mm}$. Ponieważ $10\text{ mm} = 1\text{ cm}$, to $55\text{ mm} = \mathbf{5\text{ cm } 5\text{ mm}}$.'
+steps:
+  - label: 'Krok 1 – Długość odcinka w milimetrach'
+    text: 'Jedna kratka ma długość $5\text{ mm}$, więc mnożymy liczbę kratek przez $5\text{ mm}$:'
+    eq: '11 \cdot 5\text{ mm} = 55\text{ mm}'
+    op: 'Zamieniamy milimetry na centymetry i milimetry'
+    why: 'Ponieważ $10\text{ mm} = 1\text{ cm}$, z $55\text{ mm}$ wydzielamy $50\text{ mm} = 5\text{ cm}$ i dopisujemy pozostałe $5\text{ mm}$.'
+  - label: 'Krok 2 – Zapis w centymetrach i milimetrach'
+    eq: '55\text{ mm} = 5\text{ cm } 5\text{ mm}'
+result: 'Odcinek ma długość **$55\text{ mm}$**, czyli **$5\text{ cm } 5\text{ mm}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – długość łamanej
 prompt: 'Łamana składa się z trzech odcinków o długościach: $3\text{ cm } 5\text{ mm}$, $4\text{ cm}$ oraz $25\text{ mm}$. Oblicz całkowitą długość tej łamanej i wyraź ją w centymetrach oraz w decymetrach.'
 hint: 'Najwygodniej zamienić wszystkie trzy długości na milimetry i je dodać.'
-answer: 'Zamieniamy na milimetry: $35\text{ mm} + 40\text{ mm} + 25\text{ mm} = 100\text{ mm}$. Ponieważ $10\text{ mm} = 1\text{ cm}$, mamy **10 cm**, czyli dokładnie **1 dm**.'
+steps:
+  - label: 'Krok 1 – Zamiana długości na milimetry'
+    eq: '3\text{ cm } 5\text{ mm} = 35\text{ mm}, \qquad 4\text{ cm} = 40\text{ mm}'
+    note: 'Trzeci odcinek ($25\text{ mm}$) jest już podany w milimetrach.'
+    op: 'Dodajemy długości wszystkich trzech odcinków'
+    why: 'Wszystkie odcinki są już w tej samej jednostce, więc możemy dodać je do siebie.'
+  - label: 'Krok 2 – Suma długości odcinków'
+    eq: '35\text{ mm} + 40\text{ mm} + 25\text{ mm} = 100\text{ mm}'
+    op: 'Zamieniamy milimetry na centymetry'
+    why: 'Skoro $10\text{ mm} = 1\text{ cm}$, dzielimy $100$ przez $10$ i otrzymujemy $10\text{ cm}$.'
+  - label: 'Krok 3 – Zamiana na centymetry'
+    eq: '100\text{ mm} = 10\text{ cm}'
+    op: 'Zamieniamy centymetry na decymetry'
+    why: 'Jeden decymetr to dokładnie $10$ centymetrów ($1\text{ dm} = 10\text{ cm}$).'
+  - label: 'Krok 4 – Zamiana na decymetry'
+    eq: '10\text{ cm} = 1\text{ dm}'
+result: 'Całkowita długość łamanej wynosi **$10\text{ cm}$**, czyli dokładnie **$1\text{ dm}$**.'
 ```
 
 ## Sprawdź się
@@ -237,7 +272,12 @@ questions:
       - text: '15 cm 5 mm'
         feedback: 'Żeby znaleźć długość, odejmujemy początek od końca, a nie dodajemy.'
       - text: '6 cm 5 mm'
-    explanation: 'Odejmujemy: od 4 cm do 11 cm jest 7 cm, plus jeszcze 5 mm – razem 7 cm 5 mm.'
+    explanation: |
+      Odejmujemy początek od końca (od $4\text{ cm}$ do $11\text{ cm}$ jest $7\text{ cm}$, a do tego jeszcze $5\text{ mm}$):
+
+      $$
+      11\text{ cm } 5\text{ mm} - 4\text{ cm} = 7\text{ cm } 5\text{ mm}
+      $$
   - question: 'Ile milimetrów ma odcinek o długości 3 dm?'
     options:
       - text: '300 mm'
@@ -247,7 +287,26 @@ questions:
       - text: '3000 mm'
         feedback: '3000 mm to aż 3 metry.'
       - text: '3 mm'
-    explanation: '1 dm = 10 cm = 100 mm, więc 3 dm = 3 · 100 mm = 300 mm.'
+    explanation: |
+      Najpierw przeliczamy $1\text{ dm}$ na milimetry:
+
+      $$
+      1\text{ dm} = 10\text{ cm}
+      $$
+
+      $$
+      10\text{ cm} = 100\text{ mm}
+      $$
+
+      Teraz mnożymy przez $3$:
+
+      $$
+      3\text{ dm} = 3 \cdot 100\text{ mm}
+      $$
+
+      $$
+      3 \cdot 100\text{ mm} = 300\text{ mm}
+      $$
   - question: 'Który zapis poprawnie oznacza, że odcinek $KL$ ma długość 6 cm?'
     options:
       - text: '$\lvert KL \rvert = 6\text{ cm}$'

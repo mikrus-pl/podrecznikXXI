@@ -177,7 +177,21 @@ questions:
         feedback: 'Po $40$ minutach odjedzie linia 18, ale $40$ nie dzieli się przez $15$.'
       - text: '$10{:}00$'
         feedback: 'Po $120$ minutach znów odjadą razem, ale wcześniej spotkają się już po $60$ minutach!'
-    explanation: 'Wielokrotności $15$: $15, 30, 45, \mathbf{60}$. Wielokrotności $20$: $20, 40, \mathbf{60}$. Zatem $\text{NWW}(15, 20) = 60\text{ min} = 1\text{ h}$, czyli spotkają się o $9{:}00$.'
+    explanation: |
+      Wypisujemy kolejne wielokrotności obu liczb:
+
+      - wielokrotności $15$: $15, 30, 45, \mathbf{60}$,
+      - wielokrotności $20$: $20, 40, \mathbf{60}$.
+
+      $$
+      \text{NWW}(15, 20) = 60\text{ min}
+      $$
+
+      $$
+      60\text{ min} = 1\text{ h}
+      $$
+
+      Autobusy znów odjadą razem o $9{:}00$.
   - question: 'Zadanie 2. Ile wynosi wynik dzielenia $\frac{3}{4} : \frac{9}{8}$?'
     options:
       - text: '$\frac{2}{3}$'
@@ -188,7 +202,18 @@ questions:
         feedback: 'Odwracamy drugi ułamek (dzielnik), a nie pierwszy: $\frac{3}{4} \cdot \frac{8}{9}$.'
       - text: '$\frac{1}{3}$'
         feedback: 'Skróć uważnie: $8 : 4 = 2$ w liczniku, $9 : 3 = 3$ w mianowniku – wychodzi $\frac{2}{3}$!'
-    explanation: '$\frac{3}{4} : \frac{9}{8} = \frac{3}{4} \cdot \frac{8}{9} = \frac{1}{1} \cdot \frac{2}{3} = \frac{2}{3}$.'
+    explanation: |
+      Zamieniamy dzielenie na mnożenie przez odwrotność drugiego ułamka:
+
+      $$
+      \frac{3}{4} : \frac{9}{8} = \frac{3}{4} \cdot \frac{8}{9}
+      $$
+
+      Skracamy na krzyż ($3$ z $9$ przez $3$ oraz $8$ z $4$ przez $4$):
+
+      $$
+      \frac{1}{1} \cdot \frac{2}{3} = \frac{2}{3}
+      $$
   - question: 'Zadanie 3. Oblicz wartość wyrażenia $2{,}4 \cdot 0{,}5 + 1{,}8$.'
     options:
       - text: '$3$'
@@ -199,7 +224,18 @@ questions:
         feedback: 'Najpierw wykonaj mnożenie ($2{,}4 \cdot 0{,}5 = 1{,}2$), a dopiero potem dodaj $1{,}8$!'
       - text: '$4{,}2$'
         feedback: 'Pomnożyć przez $0{,}5$ to wziąć połowę: połowa z $2{,}4$ to $1{,}2$, a $1{,}2 + 1{,}8 = 3$.'
-    explanation: 'Najpierw mnożenie: $2{,}4 \cdot 0{,}5 = 1{,}2$. Następnie dodawanie: $1{,}2 + 1{,}8 = 3$.'
+    explanation: |
+      Najpierw wykonujemy mnożenie:
+
+      $$
+      2{,}4 \cdot 0{,}5 = 1{,}2
+      $$
+
+      Następnie dodajemy $1{,}8$:
+
+      $$
+      1{,}2 + 1{,}8 = 3
+      $$
   - question: 'Zadanie 4. W trójkącie równoramiennym kąt przy podstawie ma miarę $65^\circ$. Jaką miarę ma kąt między ramionami tego trójkąta?'
     options:
       - text: '$50^\circ$'
@@ -210,7 +246,18 @@ questions:
         feedback: 'Od $180^\circ$ trzeba odjąć OBA kąty przy podstawie ($65^\circ + 65^\circ = 130^\circ$), nie tylko jeden!'
       - text: '$40^\circ$'
         feedback: 'Sprawdź odejmowanie: $180^\circ - 130^\circ = 50^\circ$.'
-    explanation: 'W trójkącie równoramiennym oba kąty przy podstawie są równe ($65^\circ$ i $65^\circ$). Trzeci kąt wynosi $180^\circ - 130^\circ = 50^\circ$.'
+    explanation: |
+      W trójkącie równoramiennym oba kąty przy podstawie są równe, więc razem mają:
+
+      $$
+      65^\circ + 65^\circ = 130^\circ
+      $$
+
+      Suma kątów w trójkącie to $180^\circ$, dlatego trzeci kąt wynosi:
+
+      $$
+      180^\circ - 130^\circ = 50^\circ
+      $$
   - question: 'Zadanie 5. Trapez ma podstawy długości $10\text{ cm}$ i $6\text{ cm}$ oraz wysokość $5\text{ cm}$. Ile wynosi jego pole?'
     options:
       - text: '$40\text{ cm}^2$'
@@ -221,7 +268,22 @@ questions:
         feedback: 'Najpierw dodajemy obie podstawy ($10 + 6 = 16$), potem mnożymy przez $5$ i dzielimy przez $2$.'
       - text: '$21\text{ cm}^2$'
         feedback: 'To suma podanych trzech liczb – pole obliczamy ze wzoru $\frac{(10 + 6) \cdot 5}{2}$.'
-    explanation: '$P = \frac{(10 + 6) \cdot 5}{2} = \frac{16 \cdot 5}{2} = 8 \cdot 5 = 40\text{ cm}^2$.'
+    explanation: |
+      Podstawiamy dane do wzoru na pole trapezu $P = \frac{(a + b) \cdot h}{2}$:
+
+      $$
+      P = \frac{(10 + 6) \cdot 5}{2}
+      $$
+
+      Dodajemy podstawy w nawiasie i skracamy $16$ z $2$:
+
+      $$
+      P = \frac{16 \cdot 5}{2} = 8 \cdot 5
+      $$
+
+      $$
+      P = 40\text{ cm}^2
+      $$
   - question: 'Zadanie 6. Rano termometr wskazywał $-6^\circ\text{C}$, a po południu $+5^\circ\text{C}$. O ile stopni wzrosła temperatura?'
     options:
       - text: 'o $11^\circ\text{C}$'
@@ -232,7 +294,12 @@ questions:
         feedback: 'Policz uważnie: $6 + 5 = 11$.'
       - text: 'o $-1^\circ\text{C}$'
         feedback: 'Temperatura wzrosła, więc zmiana jest dodatnia i wynosi $11^\circ\text{C}$.'
-    explanation: 'Od $-6^\circ\text{C}$ do $0^\circ\text{C}$ jest $6^\circ\text{C}$, a od $0^\circ\text{C}$ do $+5^\circ\text{C}$ jest $5^\circ\text{C}$. Razem temperatura wzrosła o $6 + 5 = 11^\circ\text{C}$.'
+    explanation: |
+      Od $-6^\circ\text{C}$ do $0^\circ\text{C}$ jest $6^\circ\text{C}$, a od $0^\circ\text{C}$ do $+5^\circ\text{C}$ jest jeszcze $5^\circ\text{C}$. Łączny wzrost temperatury wynosi:
+
+      $$
+      6^\circ\text{C} + 5^\circ\text{C} = 11^\circ\text{C}
+      $$
   - question: 'Zadanie 7. Plecak kosztował $160\text{ zł}$, a jego cenę obniżono o $25\%$. Ile kosztuje plecak po obniżce?'
     options:
       - text: '$120\text{ zł}$'
@@ -243,7 +310,18 @@ questions:
         feedback: '$25\%$ to jedna czwarta z $160\text{ zł}$ (czyli $40\text{ zł}$), a nie $25\text{ zł}$!'
       - text: '$140\text{ zł}$'
         feedback: 'Policz jedną czwartą ze $160$: $160 : 4 = 40$, a $160 - 40 = 120\text{ zł}$.'
-    explanation: '$25\% = \frac{1}{4}$. Rabat wynosi $160 : 4 = 40\text{ zł}$, więc nowa cena to $160 - 40 = 120\text{ zł}$.'
+    explanation: |
+      Ponieważ $25\% = \frac{1}{4}$, obliczamy najpierw wysokość rabatu:
+
+      $$
+      160\text{ zł} : 4 = 40\text{ zł}
+      $$
+
+      Odejmujemy rabat od pierwotnej ceny plecaka:
+
+      $$
+      160\text{ zł} - 40\text{ zł} = 120\text{ zł}
+      $$
   - question: 'Zadanie 8. Pełne akwarium w kształcie prostopadłościanu ma wymiary $5\text{ dm} \times 3\text{ dm} \times 4\text{ dm}$. Ile litrów wody się w nim mieści?'
     options:
       - text: '$60$ litrów'
@@ -254,7 +332,14 @@ questions:
         feedback: '$4 \cdot (5 + 3 + 4) = 48\text{ dm}$ to suma długości krawędzi, nie objętość.'
       - text: '$600$ litrów'
         feedback: 'Wymiary są już w decymetrach, a $1\text{ dm}^3 = 1\text{ litr}$, więc $5 \cdot 3 \cdot 4 = 60\text{ l}$!'
-    explanation: '$V = 5\text{ dm} \cdot 3\text{ dm} \cdot 4\text{ dm} = 60\text{ dm}^3 = 60\text{ litrów}$.'
+    explanation: |
+      Obliczamy objętość akwarium w decymetrach sześciennych:
+
+      $$
+      V = 5\text{ dm} \cdot 3\text{ dm} \cdot 4\text{ dm} = 60\text{ dm}^3
+      $$
+
+      Ponieważ $1\text{ dm}^3 = 1\text{ litr}$, w akwarium mieści się $60\text{ litrów}$ wody.
 ```
 
 ## Część 2: Zadania otwarte
@@ -269,12 +354,29 @@ prompt: |
   b) Ile kosztowały pisaki?  
   c) Ile złotych zostało Mai w skarbonce?
 hint: 'Uważaj na słowo „została” w podpunkcie (b)! Najpierw odejmij cenę książki od $180\text{ zł}$, a dopiero z reszty policz $20\%$ (najprościej: policz $10\%$ i pomnóż przez $2$).'
-answer: |
-  **a) Cena książki:** $\frac{1}{3} \cdot 180\text{ zł} = 180 : 3 = \mathbf{60\text{ zł}}$.  
-  Po zakupie książki Mai zostało: $180 - 60 = 120\text{ zł}$.  
-  **b) Cena pisaków ($20\%$ ze $120\text{ zł}$):** $10\%$ ze $120\text{ zł}$ to $12\text{ zł}$, więc $20\%$ to $2 \cdot 12 = \mathbf{24\text{ zł}}$.  
-  **c) Reszta w skarbonce:** $120 - 24 = \mathbf{96\text{ zł}}$.  
-  *Samosprawdzenie:* $60 + 24 + 96 = 180\text{ zł}$ – wszystko się zgadza!
+steps:
+  - label: 'Podpunkt a) – Cena książki ($\frac{1}{3}$ ze $180\text{ zł}$)'
+    eq: '\frac{1}{3} \cdot 180\text{ zł}'
+    op: 'Dzielimy $180\text{ zł}$ przez $3$'
+    why: 'Jedna trzecia kwoty to cała kwota podzielona na $3$ równe części.'
+  - eq: '60\text{ zł}'
+    op: 'Obliczamy, ile pieniędzy zostało Mai po zakupie książki'
+    why: 'Procent na pisaki liczymy z kwoty, która została, a nie z początkowych $180\text{ zł}$!'
+  - label: 'Kwota pozostała po zakupie książki'
+    eq: '180\text{ zł} - 60\text{ zł} = 120\text{ zł}'
+    op: 'Obliczamy $10\%$ z pozostałych $120\text{ zł}$'
+    why: 'Dziesięć procent znajdujemy błyskawicznie, dzieląc przez $10$.'
+  - label: 'Podpunkt b) – Cena pisaków ($20\%$ ze $120\text{ zł}$)'
+    eq: '10\% \text{ ze } 120\text{ zł} = 12\text{ zł}'
+    op: 'Mnożymy $12\text{ zł}$ przez $2$, aby dostać $20\%$'
+    why: 'Dwadzieścia procent to dwa razy tyle co $10\%$.'
+  - eq: '2 \cdot 12\text{ zł} = 24\text{ zł}'
+    op: 'Odejmujemy cenę pisaków od $120\text{ zł}$'
+    why: 'Dowiadujemy się, ile pieniędzy zostało na koniec w skarbonce.'
+  - label: 'Podpunkt c) – Reszta w skarbonce'
+    eq: '120\text{ zł} - 24\text{ zł} = 96\text{ zł}'
+    note: 'Samosprawdzenie: $60 + 24 + 96 = 180\text{ zł}$ – wszystko się zgadza!'
+result: 'Odpowiedź: a) książka kosztowała **$60\text{ zł}$**, b) pisaki kosztowały **$24\text{ zł}$**, c) Mai zostało **$96\text{ zł}$**.'
 ```
 
 ```reveal
@@ -285,12 +387,32 @@ prompt: |
   b) Oblicz pole trójkąta $ABC$.  
   c) Sprawdź, czy trójkąt $ABC$ jest równoramienny, i krótko uzasadnij odpowiedź.
 hint: 'Punkty $A$ i $B$ mają tę samą drugą współrzędną ($y = 1$), więc odcinek $AB$ leży poziomo. Jego długość to odległość na osi $x$ od $-2$ do $6$, a wysokość to odległość w pionie od $y = 1$ do $y = 7$.'
-answer: |
-  **a) Podstawa i wysokość:**  
-  Długość podstawy $AB$: od $x = -2$ do $x = 0$ są $2$ jednostki, a od $0$ do $6$ jest $6$ jednostek, więc $\lvert AB \rvert = 2 + 6 = \mathbf{8\text{ cm}}$.  
-  Wysokość z punktu $C = (2, 7)$ prostopadła do prostej $y = 1$: $h = 7 - 1 = \mathbf{6\text{ cm}}$.  
-  **b) Pole trójkąta $ABC$:** $P = \frac{a \cdot h}{2} = \frac{8 \cdot 6}{2} = \frac{48}{2} = \mathbf{24\text{ cm}^2}$.  
-  **c) Rodzaj trójkąta:** Środek odcinka $AB$ ma współrzędną $x = 2$ (od $-2$ do $2$ są $4$ jednostki i od $2$ do $6$ również $4$ jednostki). Ponieważ wierzchołek $C = (2, 7)$ leży dokładnie pionowo nad środkiem podstawy $AB$, ramiona $AC$ i $BC$ są symetryczne i jednakowej długości – trójkąt $ABC$ **jest równoramienny**!
+steps:
+  - label: 'Podpunkt a) – Długość poziomej podstawy $AB$'
+    text: 'Od $x = -2$ do $x = 0$ są $2$ jednostki, a od $0$ do $6$ jest $6$ jednostek:'
+    eq: '\lvert AB \rvert = 2 + 6 = 8\text{ cm}'
+    op: 'Wyznaczamy długość wysokości $h$ opuszczonej z $C = (2, 7)$ na prostą $y = 1$'
+    why: 'Wysokość leży pionowo, więc liczymy różnicę drugich współrzędnych ($y$).'
+  - label: 'Wysokość trójkąta'
+    eq: 'h = 7 - 1 = 6\text{ cm}'
+    op: 'Podstawiamy $a = 8\text{ cm}$ i $h = 6\text{ cm}$ do wzoru na pole trójkąta'
+    why: 'Pole trójkąta obliczamy ze wzoru $P = \frac{a \cdot h}{2}$.'
+  - label: 'Podpunkt b) – Pole trójkąta $ABC$'
+    eq: 'P = \frac{8 \cdot 6}{2}'
+    op: 'Mnożymy $8 \cdot 6 = 48$ i dzielimy przez $2$'
+    why: 'Obliczamy połowę iloczynu podstawy i wysokości.'
+  - eq: 'P = \frac{48}{2}'
+    op: 'Wykonujemy dzielenie $48 : 2$'
+    why: 'Otrzymujemy pole trójkąta w centymetrach kwadratowych.'
+  - eq: 'P = 24\text{ cm}^2'
+  - label: 'Podpunkt c) – Sprawdzenie, czy trójkąt jest równoramienny'
+    text: 'Spodek wysokości $H = (2, 1)$ dzieli podstawę $AB$ na dwa odcinki. Najpierw liczymy długość $AH$:'
+    eq: '\lvert AH \rvert = 2 + 2 = 4\text{ cm}'
+    op: 'Obliczamy długość drugiego odcinka $HB$'
+    why: 'Porównujemy oba kawałki podstawy, żeby sprawdzić, czy wysokość trafia dokładnie w środek odcinka $AB$.'
+  - eq: '\lvert HB \rvert = 6 - 2 = 4\text{ cm}'
+    note: 'Wierzchołek $C = (2, 7)$ leży dokładnie pionowo nad środkiem podstawy $AB$, więc ramiona $AC$ i $BC$ są symetryczne i mają jednakową długość.'
+result: 'Odpowiedź: a) $\lvert AB \rvert = \mathbf{8\text{ cm}}$, $h = \mathbf{6\text{ cm}}$; b) $P = \mathbf{24\text{ cm}^2}$; c) trójkąt $ABC$ **jest równoramienny**.'
 ```
 
 ```reveal
@@ -301,17 +423,46 @@ prompt: |
   b) Jakie jest pole zewnętrznej powierzchni tej otwartej skrzynki (do pomalowania lakierem)?  
   c) Przez $5$ zimowych dni ptaki zjadały ze szkolnego karmnika kolejno: $1{,}2\text{ l}$, $1{,}5\text{ l}$, $1{,}8\text{ l}$, $1{,}4\text{ l}$ oraz $1{,}6\text{ l}$ ziarna. Oblicz średnie dzienne zużycie ziarna i sprawdź, na ile dni wystarczy pełna skrzynka Filipa.
 hint: '(a) Pomnóż wymiary w decymetrach ($1\text{ dm}^3 = 1\text{ l}$). (b) Policz $5$ ścian – bez górnego wieczka! (c) Pogrupuj ułamki w pełne całości: $1{,}2 + 1{,}8$ i $1{,}4 + 1{,}6$.'
-answer: |
-  **a) Pojemność skrzynki:** $V = 4 \cdot 2{,}5 \cdot 3 = 10 \cdot 3 = \mathbf{30\text{ dm}^3 = 30\text{ litrów}}$.  
-  **b) Pole powierzchni (5 ścian bez wieczka):**  
-  – dno: $4 \cdot 2{,}5 = 10\text{ dm}^2$,  
-  – przód i tył: $2 \cdot (4 \cdot 3) = 24\text{ dm}^2$,  
-  – lewy i prawy bok: $2 \cdot (2{,}5 \cdot 3) = 15\text{ dm}^2$.  
-  Razem: $10 + 24 + 15 = \mathbf{49\text{ dm}^2}$.  
-  **c) Średnia i liczba dni:**  
-  Suma z pięciu dni: $(1{,}2 + 1{,}8) + (1{,}4 + 1{,}6) + 1{,}5 = 3{,}0 + 3{,}0 + 1{,}5 = 7{,}5\text{ l}$.  
-  Średnie dzienne zużycie: $7{,}5 : 5 = \mathbf{1{,}5\text{ litra}}$.  
-  Pełna skrzynka ($30\text{ l}$) wystarczy na: $30 : 1{,}5 = 300 : 15 = \mathbf{20\text{ dni}}$! *(Sprawdzenie: $20 \cdot 1{,}5 = 30\text{ l}$.)*
+steps:
+  - label: 'Podpunkt a) – Pojemność skrzynki'
+    eq: 'V = 4 \cdot 2{,}5 \cdot 3'
+    op: 'Mnożymy najpierw $4 \cdot 2{,}5 = 10$'
+    why: 'Cztery razy $2{,}5$ daje wygodną dziesiątkę.'
+  - eq: 'V = 10 \cdot 3'
+    op: 'Mnożymy $10 \cdot 3$ i zamieniamy $\text{dm}^3$ na litry'
+    why: 'Wymiary są w decymetrach, a $1\text{ dm}^3 = 1\text{ litr}$.'
+  - eq: 'V = 30\text{ dm}^3 = 30\text{ litrów}'
+  - label: 'Podpunkt b) – Pole powierzchni $5$ ścian (bez wieczka)'
+    text: 'Obliczamy kolejno pole dna, przodu i tyłu oraz obu boków:'
+    eq: 'P_{\text{dna}} = 4 \cdot 2{,}5 = 10\text{ dm}^2'
+    op: 'Dodajemy pole ściany przedniej i tylnej (dwie ściany $4\text{ dm} \times 3\text{ dm}$)'
+    why: 'Przód i tył skrzynki to dwa jednakowe prostokąty.'
+  - eq: 'P_{\text{przód i tył}} = 2 \cdot (4 \cdot 3) = 24\text{ dm}^2'
+    op: 'Obliczamy pole lewego i prawego boku (dwie ściany $2{,}5\text{ dm} \times 3\text{ dm}$)'
+    why: 'Boki skrzynki to również dwa jednakowe prostokąty.'
+  - eq: 'P_{\text{boki}} = 2 \cdot (2{,}5 \cdot 3) = 15\text{ dm}^2'
+    op: 'Sumujemy pola wszystkich pięciu ścian'
+    why: 'Skrzynka nie ma wieczka, więc dodajemy dno i cztery ściany boczne.'
+  - eq: 'P = 10 + 24 + 15 = 49\text{ dm}^2'
+  - label: 'Podpunkt c) – Suma ziarna z pięciu dni'
+    text: 'Grupujemy ułamki w pełne całości:'
+    eq: '(1{,}2 + 1{,}8) + (1{,}4 + 1{,}6) + 1{,}5'
+    op: 'Dodajemy liczby w nawiasach ($3{,}0$ oraz $3{,}0$)'
+    why: 'Dobieranie par dających całości znacznie ułatwia dodawanie w pamięci.'
+  - eq: '3{,}0 + 3{,}0 + 1{,}5 = 7{,}5\text{ l}'
+    op: 'Dzielimy sumę przez $5$ dni, aby otrzymać średnią dzienną'
+    why: 'Średnia arytmetyczna to suma wszystkich wyników podzielona przez ich liczbę.'
+  - label: 'Średnie dzienne zużycie ziarna'
+    eq: '7{,}5\text{ l} : 5 = 1{,}5\text{ l}'
+    op: 'Dzielimy pojemność skrzynki ($30\text{ l}$) przez dzienne zużycie ($1{,}5\text{ l}$)'
+    why: 'Sprawdzamy, ile porcji po $1{,}5\text{ l}$ mieści się w $30\text{ l}$.'
+  - label: 'Na ile dni wystarczy pełna skrzynka?'
+    eq: '30 : 1{,}5'
+    op: 'Przesuwamy przecinek o jedno miejsce w prawo w obu liczbach'
+    why: 'Mnożąc obie liczby przez $10$, dzielimy przez wygodną liczbę naturalną $15$.'
+  - eq: '300 : 15 = 20'
+    note: 'Sprawdzenie: $20 \cdot 1{,}5 = 30\text{ l}$ – zgadza się!'
+result: 'Odpowiedź: a) **$30\text{ litrów}$**, b) **$49\text{ dm}^2$**, c) średnie zużycie to **$1{,}5\text{ litra}$** dziennie, więc skrzynka wystarczy na **$20\text{ dni}$**.'
 ```
 
 ## Co warto powtórzyć przed klasą VI?

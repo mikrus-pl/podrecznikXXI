@@ -153,7 +153,35 @@ Rozwiąż poniższe cztery zadania w zeszycie, zanim odsłonisz odpowiedzi.
 ```reveal
 title: Trening 1 – Budowa atomu i jonu
 prompt: 'Dane są dwa zapisy drobin magnezu: ${}^{24}_{12}\text{Mg}$ oraz ${}^{24}_{12}\text{Mg}^{2+}$. a) Podaj liczbę protonów, neutronów i elektronów w każdej z nich. b) Wyjaśnij, dlaczego pierwsza drobina jest atomem, a druga kationem, choć obie mają identyczne jądro.'
-answer: 'a) Atom ${}^{24}_{12}\text{Mg}$: $12\ \text{p}^+$, $24 - 12 = 12\ \text{n}^0$, $12\ \text{e}^-$. Kation ${}^{24}_{12}\text{Mg}^{2+}$: $12\ \text{p}^+$, $12\ \text{n}^0$, $12 - 2 = 10\ \text{e}^-$. b) Jądro w obu drobinach jest takie samo ($12$ protonów i $12$ neutronów), ale w pierwszej drobinie ładunki się znoszą ($12\ \text{p}^+$ i $12\ \text{e}^-$ $\Rightarrow$ ładunek $0$, czyli obojętny **atom**), natomiast druga drobina oddała $2$ elektrony i ma przewagę protonów ($+12 - 10 = +2$, czyli **kation**).'
+steps:
+  - label: 'Podpunkt a) – Obojętny atom magnezu (${}^{24}_{12}\text{Mg}$)'
+    text: 'Zapis nie ma znaku ładunku po prawej stronie, więc liczba elektronów równa się liczbie protonów ($Z = 12$):'
+    eq: |
+      \begin{aligned}
+      p^+ &: \; 12 \\
+      n^0 &: \; 24 - 12 = 12 \\
+      e^- &: \; 12
+      \end{aligned}
+    op: 'Przechodzimy do kationu magnezu ${}^{24}_{12}\text{Mg}^{2+}$'
+    why: 'Jądro zostaje bez zmian ($p^+$ i $n^0$ są identyczne), natomiast ładunek $2+$ oznacza oddanie $2$ elektronów.'
+  - label: 'Podpunkt a) – Kation magnezu (${}^{24}_{12}\text{Mg}^{2+}$)'
+    text: 'Protony i neutrony pozostają takie same, a od liczby elektronów odejmujemy $2$:'
+    eq: |
+      \begin{aligned}
+      p^+ &: \; 12 \\
+      n^0 &: \; 24 - 12 = 12 \\
+      e^- &: \; 12 - 2 = 10
+      \end{aligned}
+    op: 'Porównujemy bilans ładunków obu drobin (podpunkt b)'
+    why: 'Dodanie ładunków protonów i elektronów pokazuje wprost, dlaczego pierwsza drobina jest obojętna, a druga ma ładunek dodatni.'
+  - label: 'Podpunkt b) – Bilans ładunków obu drobin'
+    text: 'Obie drobiny mają identyczne jądro ($12$ protonów i $12$ neutronów), ale różną liczbę elektronów:'
+    eq: |
+      \begin{aligned}
+      \text{Mg}: &\; (+12) + (-12) = 0 \\
+      \text{Mg}^{2+}: &\; (+12) + (-10) = +2
+      \end{aligned}
+result: 'a) $\text{Mg}$: $12\ \text{p}^+, 12\ \text{n}^0, 12\ \text{e}^-$; $\text{Mg}^{2+}$: $12\ \text{p}^+, 12\ \text{n}^0, 10\ \text{e}^-$. b) W atomie ładunki dokładnie się znoszą (wynik $0$), a w kationie po oddaniu $2$ elektronów przeważają dodatnie protony (ładunek $+2$).'
 ```
 
 ```reveal
@@ -204,7 +232,7 @@ questions:
       - text: '12 neutronów'
         correct: true
       - text: '11 neutronów'
-        feedback: '11 to liczba protonów (Z). Liczbę neutronów liczymy odejmowaniem: N = A − Z = 23 − 11 = 12.'
+        feedback: '11 to liczba protonów (Z). Liczbę neutronów liczymy odejmowaniem A − Z, czyli 23 − 11 = 12.'
       - text: '23 neutrony'
         feedback: '23 to suma protonów i neutronów (liczba masowa A).'
       - text: '34 neutrony'

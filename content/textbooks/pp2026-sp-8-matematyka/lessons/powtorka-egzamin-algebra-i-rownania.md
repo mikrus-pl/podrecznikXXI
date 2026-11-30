@@ -209,31 +209,36 @@ parts:
 
 Kiedy w równaniu pojawiają się ułamki z $x$ w liczniku, nie trać czasu na sprowadzanie każdego z osobna do wspólnego mianownika. Najczyściej jest **pomnożyć obustronnie całe równanie przez NWW wszystkich mianowników**.
 
-Przyjrzyj się wzorcowemu rozwiązaniu równania:
-
-$$
-\frac{2x - 1}{3} - \frac{x + 2}{2} = 1
-$$
-
-Mianowniki to $3$ i $2$, więc mnożymy **każdy składnik** (także jedynkę po prawej stronie!) przez $6$:
-
-$$
-6 \cdot \frac{2x - 1}{3} - 6 \cdot \frac{x + 2}{2} = 6 \cdot 1
-$$
-
-Skracamy i **bezwzględnie zostawiamy nawiasy** przy licznikach:
-
-$$
-2(2x - 1) - 3(x + 2) = 6
-$$
-
-Teraz wymnażamy nawiasy, uważając na minus przed trójką:
-
-$$
-4x - 2 - 3x - 6 = 6 \implies x - 8 = 6 \implies x = 14
-$$
-
-**Szybkie sprawdzenie:** $\frac{2 \cdot 14 - 1}{3} - \frac{14 + 2}{2} = \frac{27}{3} - \frac{16}{2} = 9 - 8 = 1$. Lewa strona równa się prawej – wynik jest w 100% pewny!
+```derivation
+title: 'Wzorcowy przykład – równanie z ułamkami'
+intro: 'Rozwiązujemy równanie z dwoma ułamkami, mnożąc obustronnie przez $\text{NWW}(3, 2) = 6$.'
+steps:
+  - label: 'Krok 1 – Równanie wyjściowe'
+    eq: '\frac{2x - 1}{3} - \frac{x + 2}{2} = 1'
+    op: 'Mnożymy każdy składnik (także $1$ po prawej stronie!) przez $6$'
+    why: 'Liczba $6$ jest najmniejszą wspólną wielokrotnością mianowników $3$ i $2$, więc po skróceniu znikną wszystkie ułamki.'
+  - label: 'Krok 2 – Pomnożenie obustronnie przez $6$'
+    eq: '6 \cdot \frac{2x - 1}{3} - 6 \cdot \frac{x + 2}{2} = 6 \cdot 1'
+    op: 'Skracamy mianowniki i **bezwzględnie zostawiamy nawiasy** przy licznikach'
+    why: 'Bez nawiasu znak minus i czynnik $3$ objęłyby tylko $x$, a liczba $2$ dostałaby błędny znak.'
+  - label: 'Krok 3 – Zapis z nawiasami po skróceniu'
+    eq: '2(2x - 1) - 3(x + 2) = 6'
+    op: 'Wymnażamy nawiasy, uważając na minus przed trójką'
+    why: 'Mnożymy $-3 \cdot x = -3x$ oraz $-3 \cdot 2 = -6$.'
+  - label: 'Krok 4 – Opuszczenie nawiasów'
+    eq: '4x - 2 - 3x - 6 = 6'
+    op: 'Redukujemy wyrazy podobne po lewej stronie'
+    why: 'Łączymy $4x - 3x = x$ oraz $-2 - 6 = -8$.'
+  - eq: 'x - 8 = 6'
+    op: 'Dodajemy $8$ do obu stron równania'
+    why: 'Przenosimy liczbę $-8$ na prawą stronę, aby po lewej zostało samo $x$.'
+  - eq: 'x = 14'
+    op: 'Szybkie sprawdzenie – podstawiamy $x = 14$ do równania wyjściowego'
+    why: 'Porównanie lewej i prawej strony daje pewność, że w rachunku nie uciekł żaden znak.'
+  - label: 'Krok 5 – Sprawdzenie wyniku'
+    eq: '\begin{aligned} L &= \frac{2 \cdot 14 - 1}{3} - \frac{14 + 2}{2} \\ L &= \frac{27}{3} - \frac{16}{2} \\ L &= 9 - 8 = 1 = P \end{aligned}'
+result: 'Rozwiązaniem równania jest **$x = 14$** (lewa strona równa się prawej – wynik jest w $100\%$ pewny!).'
+```
 
 ```callout
 kind: zapamietaj
@@ -261,73 +266,117 @@ pairs:
 title: Zadanie 1 (E8) – Uproszczenie wyrażenia i wartość liczbowa
 prompt: 'Doprowadź wyrażenie $(2x - 3)(x + 4) - 2x(x - 1)$ do najprostszej postaci, a następnie oblicz jego wartość dla $x = -2$.'
 hint: 'Najpierw wymnóż dwa dwumiany (cztery iloczyny), a osobno wymnóż $-2x$ przez oba wyrazy drugiego nawiasu.'
-answer: |-
-  Wymnażamy pierwszy iloczyn dwumianów:
-  $$(2x - 3)(x + 4) = 2x^2 + 8x - 3x - 12 = 2x^2 + 5x - 12$$
-
-  Wymnażamy drugą część, pilnując znaków:
-  $$-2x(x - 1) = -2x^2 + 2x$$
-
-  Łączymy wszystko i redukujemy wyrazy podobne:
-  $$2x^2 + 5x - 12 - 2x^2 + 2x = 7x - 12$$
-
-  Obliczamy wartość dla $x = -2$:
-  $$7 \cdot (-2) - 12 = -14 - 12 = -26$$
-
-  **Szybkie sprawdzenie w wersji początkowej:** $(2(-2) - 3)(-2 + 4) - 2(-2)(-2 - 1) = (-7) \cdot 2 - (-4) \cdot (-3) = -14 - 12 = -26$. Zgadza się!
+steps:
+  - label: 'Krok 1 – Wymnożenie pierwszego iloczynu dwumianów'
+    eq: '(2x - 3)(x + 4) = 2x^2 + 8x - 3x - 12'
+    op: 'Redukujemy dwa środkowe wyrazy podobne ($8x - 3x$)'
+    why: 'Otrzymujemy uproszczoną postać pierwszej części wyrażenia.'
+  - eq: '(2x - 3)(x + 4) = 2x^2 + 5x - 12'
+    op: 'Osobno wymnażamy drugą część $-2x(x - 1)$, pilnując znaków'
+    why: 'Minus razy minus daje plus: $-2x \cdot (-1) = +2x$.'
+  - label: 'Krok 2 – Wymnożenie drugiej części wyrażenia'
+    eq: '-2x(x - 1) = -2x^2 + 2x'
+    op: 'Łączymy obie części i redukujemy wyrazy podobne'
+    why: 'Wyrazy kwadratowe $2x^2$ i $-2x^2$ wzajemnie się znoszą!'
+  - label: 'Krok 3 – Redukcja całego wyrażenia'
+    eq: '2x^2 + 5x - 12 - 2x^2 + 2x = 7x - 12'
+    op: 'Podstawiamy $x = -2$ do uproszczonej postaci $7x - 12$'
+    why: 'W uproszczonym wyrażeniu rachunek jest krótki i mało podatny na pomyłkę.'
+  - label: 'Krok 4 – Wartość wyrażenia dla $x = -2$'
+    eq: '7 \cdot (-2) - 12 = -14 - 12 = -26'
+    op: 'Szybkie sprawdzenie w wyrażeniu początkowym dla $x = -2$'
+    why: 'Wstawiamy $x = -2$ przed uproszczeniem, aby upewnić się, że nie uciekł żaden znak.'
+  - label: 'Krok 5 – Sprawdzenie'
+    eq: '\begin{aligned} (2 \cdot (-2) - 3)(-2 + 4) - 2 \cdot (-2) \cdot (-2 - 1) &= (-7) \cdot 2 - (-4) \cdot (-3) \\ &= -14 - 12 = -26 \end{aligned}'
+result: 'Najprostsza postać wyrażenia to **$7x - 12$**, a jego wartość dla $x = -2$ wynosi **$-26$**.'
 ```
 
 ```reveal
 title: Zadanie 2 (E8) – Równanie z ułamkami
 prompt: 'Rozwiąż równanie: $\frac{x + 3}{4} - \frac{2x - 5}{6} = \frac{1}{2}$.'
 hint: 'Pomnóż obie strony równania przez $\text{NWW}(4, 6, 2) = 12$ i nie zapomnij o nawiasach przy licznikach!'
-answer: |-
-  Mnożymy obustronnie przez $12$:
-  $$12 \cdot \frac{x + 3}{4} - 12 \cdot \frac{2x - 5}{6} = 12 \cdot \frac{1}{2}$$
-  $$3(x + 3) - 2(2x - 5) = 6$$
-
-  Opuszczamy nawiasy:
-  $$3x + 9 - 4x + 10 = 6$$
-  $$-x + 19 = 6$$
-  $$-x = -13 \implies x = 13$$
-
-  **Sprawdzenie:** $L = \frac{13 + 3}{4} - \frac{2 \cdot 13 - 5}{6} = \frac{16}{4} - \frac{21}{6} = 4 - 3{,}5 = 0{,}5 = \frac{1}{2} = P$.
+steps:
+  - label: 'Krok 1 – Pomnożenie obu stron przez $\text{NWW}(4, 6, 2) = 12$'
+    eq: '12 \cdot \frac{x + 3}{4} - 12 \cdot \frac{2x - 5}{6} = 12 \cdot \frac{1}{2}'
+    op: 'Skracamy mianowniki i zapisujemy liczniki w nawiasach'
+    why: 'Mamy $12 : 4 = 3$, $12 : 6 = 2$ oraz $12 : 2 = 6$. Nawiasy chronią przed błędem znaku przy odejmowaniu drugiego ułamka.'
+  - label: 'Krok 2 – Równanie bez ułamków'
+    eq: '3(x + 3) - 2(2x - 5) = 6'
+    op: 'Opuszczamy nawiasy, uważając na minus przed dwójką'
+    why: 'Mnożymy $-2 \cdot 2x = -4x$ oraz $-2 \cdot (-5) = +10$.'
+  - eq: '3x + 9 - 4x + 10 = 6'
+    op: 'Redukujemy wyrazy podobne po lewej stronie'
+    why: 'Łączymy $3x - 4x = -x$ oraz $9 + 10 = 19$.'
+  - eq: '-x + 19 = 6'
+    op: 'Odejmujemy $19$ od obu stron równania'
+    why: 'Zostawiamy wyraz z niewiadomą po lewej stronie.'
+  - eq: '-x = -13'
+    op: 'Mnożymy obie strony przez $-1$'
+    why: 'Zmieniamy znak przy niewiadomej, aby dostać samo $x$.'
+  - eq: 'x = 13'
+    op: 'Sprawdzamy wynik, wstawiając $x = 13$ do równania wyjściowego'
+    why: 'Porównujemy lewą stronę z prawą stroną ($P = \frac{1}{2}$).'
+  - label: 'Krok 3 – Sprawdzenie'
+    eq: '\begin{aligned} L &= \frac{13 + 3}{4} - \frac{2 \cdot 13 - 5}{6} \\ L &= \frac{16}{4} - \frac{21}{6} \\ L &= 4 - 3{,}5 = 0{,}5 = P \end{aligned}'
+result: 'Rozwiązaniem równania jest **$x = 13$**.'
 ```
 
 ```reveal
 title: Zadanie 3 (E8) – Zadanie tekstowe z geometrią
 prompt: 'Jeden bok prostokąta jest o $5\text{ cm}$ dłuższy od drugiego. Gdyby krótszy bok zwiększyć o $3\text{ cm}$, a dłuższy zmniejszyć o $2\text{ cm}$, to pole prostokąta zwiększyłoby się o $14\text{ cm}^2$. Oblicz długości boków pierwotnego prostokąta.'
 hint: 'Oznacz krótszy bok przez $x$, wtedy dłuższy ma $x + 5$. Zapisz pole przed zmianą i po zmianie – kwadraty $x^2$ pięknie się zredukują!'
-answer: |-
-  Oznaczenia:
-  - pierwotne boki: $x$ oraz $x + 5$ (dla $x > 0$),
-  - pierwotne pole: $P_1 = x(x + 5) = x^2 + 5x$,
-  - nowe boki: $x + 3$ oraz $(x + 5) - 2 = x + 3$,
-  - nowe pole: $P_2 = (x + 3)(x + 3) = x^2 + 6x + 9$.
-
-  Układamy równanie z warunku „nowe pole jest o $14\text{ cm}^2$ większe”:
-  $$x^2 + 6x + 9 = x^2 + 5x + 14$$
-  Odejmujemy $x^2$ od obu stron:
-  $$6x + 9 = 5x + 14 \implies x = 5$$
-
-  **Odpowiedź:** Pierwotny prostokąt ma boki długości $5\text{ cm}$ oraz $10\text{ cm}$. (Sprawdzenie: $5 \cdot 10 = 50\text{ cm}^2$, po zmianie $8 \cdot 8 = 64\text{ cm}^2$, różnica wynosi dokładnie $14\text{ cm}^2$).
+steps:
+  - label: 'Krok 1 – Oznaczenia i pole pierwotnego prostokąta ($x > 0$)'
+    text: 'Krótszy bok oznaczamy przez $x$, wtedy dłuższy wynosi $x + 5$.'
+    eq: 'P_1 = x(x + 5) = x^2 + 5x'
+    op: 'Zapisujemy wymiary i pole prostokąta po zmianie boków'
+    why: 'Nowe boki to $x + 3$ oraz $(x + 5) - 2 = x + 3$ (powstaje kwadrat!).'
+  - label: 'Krok 2 – Pole po zmianie boków'
+    eq: 'P_2 = (x + 3)(x + 3) = x^2 + 6x + 9'
+    op: 'Układamy równanie z warunku „nowe pole jest o $14\ \text{cm}^2$ większe”'
+    why: 'Do pierwotnego pola $P_1$ dodajemy $14$, aby zrównało się z nowym polem $P_2$.'
+  - label: 'Krok 3 – Równanie na $x$'
+    eq: 'x^2 + 6x + 9 = x^2 + 5x + 14'
+    op: 'Odejmujemy $x^2$ od obu stron równania'
+    why: 'Wyrazy $x^2$ po obu stronach są identyczne i całkowicie się redukują.'
+  - eq: '6x + 9 = 5x + 14'
+    op: 'Odejmujemy $5x$ oraz $9$ od obu stron'
+    why: 'Przenosimy niewiadome na lewo, a liczby na prawo.'
+  - eq: 'x = 5\ \text{cm}'
+    op: 'Wyznaczamy drugi bok ($x + 5$) i sprawdzamy pola'
+    why: 'Pytanie dotyczy obu boków pierwotnego prostokąta.'
+  - label: 'Krok 4 – Drugi bok i sprawdzenie'
+    eq: 'x + 5 = 10\ \text{cm}'
+    note: 'Sprawdzenie: $5 \cdot 10 = 50\ \text{cm}^2$, po zmianie $8 \cdot 8 = 64\ \text{cm}^2$, a $64 - 50 = 14\ \text{cm}^2$.'
+result: 'Pierwotny prostokąt ma boki długości **$5\ \text{cm}$** oraz **$10\ \text{cm}$**.'
 ```
 
 ```reveal
 title: Zadanie 4 (E8) – Bilety normalne i ulgowe
 prompt: 'Na wycieczkę klasową kupiono łącznie $24$ bilety: normalne po $35\text{ zł}$ oraz ulgowe po $20\text{ zł}$. Za wszystkie bilety zapłacono $570\text{ zł}$. Ile kupiono biletów normalnych, a ile ulgowych?'
 hint: 'Jeśli biletów normalnych jest $x$, to ulgowych musi być $24 - x$.'
-answer: |-
-  Niech $x$ oznacza liczbę biletów normalnych. Wtedy liczba biletów ulgowych wynosi $24 - x$.
-
-  Układamy równanie na łączny koszt:
-  $$35x + 20(24 - x) = 570$$
-  $$35x + 480 - 20x = 570$$
-  $$15x = 90 \implies x = 6$$
-
-  Liczba biletów ulgowych: $24 - 6 = 18$.
-
-  **Odpowiedź:** Kupiono $6$ biletów normalnych oraz $18$ biletów ulgowych. (Sprawdzenie: $6 \cdot 35 + 18 \cdot 20 = 210 + 360 = 570\text{ zł}$).
+steps:
+  - label: 'Krok 1 – Ułożenie równania na łączny koszt'
+    text: 'Niech $x$ oznacza liczbę biletów normalnych. Wtedy biletów ulgowych jest $24 - x$.'
+    eq: '35x + 20(24 - x) = 570'
+    op: 'Wymnażamy nawias przez $20$'
+    why: 'Obliczamy $20 \cdot 24 = 480$ oraz $20 \cdot (-x) = -20x$.'
+  - eq: '35x + 480 - 20x = 570'
+    op: 'Redukujemy wyrazy z $x$ ($35x - 20x = 15x$)'
+    why: 'Porządkujemy lewą stronę równania.'
+  - eq: '15x + 480 = 570'
+    op: 'Odejmujemy $480$ od obu stron'
+    why: 'Oddzielamy wyraz z niewiadomą od wyrazów wolnych.'
+  - eq: '15x = 90'
+    op: 'Dzielimy obie strony przez $15$'
+    why: 'Wyznaczamy liczbę biletów normalnych.'
+  - eq: 'x = 6'
+    op: 'Obliczamy liczbę biletów ulgowych ($24 - x$)'
+    why: 'Zadanie pyta o oba rodzaje biletów.'
+  - label: 'Krok 2 – Liczba biletów ulgowych i sprawdzenie'
+    eq: '24 - 6 = 18'
+    note: 'Sprawdzenie kosztu: $6 \cdot 35 + 18 \cdot 20 = 210 + 360 = 570\ \text{zł}$.'
+result: 'Kupiono **$6$ biletów normalnych** oraz **$18$ biletów ulgowych**.'
 ```
 
 ## Sprawdź się
@@ -345,7 +394,18 @@ questions:
         feedback: 'Sprawdź wyrazy z literą $a$: $4a - 2a = 2a$.'
       - text: '$2a - 2b$'
         feedback: 'Po opuszczeniu nawiasu mamy $+5b - 3b = +2b$.'
-    explanation: 'Opuszczając nawias ze zmianą znaków, dostajemy $4a - 2a + 5b - 3b = 2a + 2b$.'
+    explanation: |
+      Opuszczamy nawias ze zmianą znaków każdego wyrazu w środku:
+
+      $$
+      4a - (2a - 5b) - 3b = 4a - 2a + 5b - 3b
+      $$
+
+      Redukujemy wyrazy podobne:
+
+      $$
+      2a + 2b
+      $$
   - question: 'Które wyrażenie powstaje po wyłączeniu największego wspólnego czynnika przed nawias z sumy $12x^2 - 8x$?'
     options:
       - text: '$4x(3x - 2)$'
@@ -367,7 +427,18 @@ questions:
         feedback: 'Sprawdź znak drugiego wyrazu: $15x - 2x = 13x$, a nie $17x$.'
       - text: '$3x^2 - 13x - 10$'
         feedback: '$15x - 2x$ daje wynik dodatni: $+13x$.'
-    explanation: 'Mnożymy każdy wyraz z każdym: $3x^2 + 15x - 2x - 10 = 3x^2 + 13x - 10$.'
+    explanation: |
+      Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego:
+
+      $$
+      (3x - 2)(x + 5) = 3x^2 + 15x - 2x - 10
+      $$
+
+      Redukujemy wyrazy podobne ($15x - 2x = 13x$):
+
+      $$
+      3x^2 + 13x - 10
+      $$
   - question: 'Ze wzoru $T = 2m - 5n$ poprawnie wyznaczono zmienną $n$. Który wzór otrzymano?'
     options:
       - text: '$n = \frac{2m - T}{5}$'
@@ -378,7 +449,18 @@ questions:
         feedback: 'Przenosząc $T$ na drugą stronę, zmieniamy jego znak na przeciwny.'
       - text: '$n = 2m - T - 5$'
         feedback: 'Aby uwolnić $n$ z iloczynu $5n$, dzielimy przez $5$, a nie odejmujemy $5$.'
-    explanation: 'Dodajemy $5n$ i odejmujemy $T$: $5n = 2m - T$. Dzieląc przez $5$, otrzymujemy $n = \frac{2m - T}{5}$.'
+    explanation: |
+      Dodajemy $5n$ do obu stron i odejmujemy $T$:
+
+      $$
+      5n = 2m - T
+      $$
+
+      Dzielimy obie strony przez $5$:
+
+      $$
+      n = \frac{2m - T}{5}
+      $$
   - question: 'Rozwiązaniem równania $3(x - 2) = 5x + 4$ jest liczba:'
     options:
       - text: '$-5$'
@@ -388,8 +470,27 @@ questions:
       - text: '$-1$'
         feedback: 'Sprawdź podstawiając $x = -1$: $L = 3 \cdot (-3) = -9$, $P = -5 + 4 = -1 \neq -9$.'
       - text: '$-3$'
-        feedback: 'Wymnóż nawias uważnie: $3x - 6 = 5x + 4 \implies -2x = 10$.'
-    explanation: 'Po wymnożeniu $3x - 6 = 5x + 4 \implies -10 = 2x \implies x = -5$. Sprawdzenie: $3(-7) = -21$ oraz $5(-5) + 4 = -21$.'
+        feedback: 'Wymnóż nawias uważnie: dostaniesz $3x - 6 = 5x + 4$, czyli $-2x = 10$.'
+    explanation: |
+      Wymnażamy nawias po lewej stronie:
+
+      $$
+      3x - 6 = 5x + 4
+      $$
+
+      Przenosimy wyrazy z $x$ na prawo, a liczby na lewo:
+
+      $$
+      -10 = 2x
+      $$
+
+      Dzielimy obie strony przez $2$:
+
+      $$
+      x = -5
+      $$
+
+      Sprawdzenie: $L = 3 \cdot (-7) = -21$ oraz $P = 5 \cdot (-5) + 4 = -21$.
 ```
 
 ## Podsumowanie

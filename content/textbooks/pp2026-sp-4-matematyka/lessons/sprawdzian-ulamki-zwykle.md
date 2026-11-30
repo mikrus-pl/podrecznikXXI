@@ -66,7 +66,18 @@ questions:
         feedback: Całości mnożymy przez mianownik ($4 \cdot 8 = 32$) i dodajemy 3.
       - text: '$\frac{43}{8}$'
       - text: '$\frac{32}{8}$'
-    explanation: '$4 \cdot 8 + 3 = 35$, więc $4\frac{3}{8} = \frac{35}{8}$.'
+    explanation: |
+      Mnożymy całości przez mianownik i dodajemy licznik:
+
+      $$
+      4 \cdot 8 + 3 = 35
+      $$
+
+      Mianownik pozostaje bez zmian:
+
+      $$
+      4\frac{3}{8} = \frac{35}{8}
+      $$
   - question: '5. Który z podanych ułamków jest NAJMNIEJSZY?'
     options:
       - text: '$\frac{4}{11}$'
@@ -83,7 +94,7 @@ questions:
         feedback: Nie dodajemy 24 do obu liczb – rozszerzamy ułamek przez 5!
       - text: '5'
       - text: '20'
-    explanation: 'Aby z 6 otrzymać 30, mnożymy przez 5. Zatem $5 \cdot 5 = 25$.'
+    explanation: 'Aby z $6$ otrzymać $30$, mnożymy przez $5$. Zatem $5 \cdot 5 = 25$.'
   - question: '7. Ile wynosi wynik działania $4\frac{1}{5} - 1\frac{3}{5}$?'
     options:
       - text: '$2\frac{3}{5}$'
@@ -93,7 +104,18 @@ questions:
       - text: '$2\frac{2}{5}$'
         feedback: '$3\frac{6}{5} - 1\frac{3}{5} = 2\frac{3}{5}$ (bo $6 - 3 = 3$).'
       - text: '$3\frac{3}{5}$'
-    explanation: '$4\frac{1}{5} = 3\frac{6}{5}$, więc $3\frac{6}{5} - 1\frac{3}{5} = 2\frac{3}{5}$.'
+    explanation: |
+      Rozmieniamy $1$ całość z czwórki na pięć piątych ($\frac{5}{5}$):
+
+      $$
+      4\frac{1}{5} = 3\frac{6}{5}
+      $$
+
+      Teraz odejmujemy osobno całości i osobno ułamki:
+
+      $$
+      3\frac{6}{5} - 1\frac{3}{5} = 2\frac{3}{5}
+      $$
   - question: '8. Zaznacz WSZYSTKIE liczby, które są większe od $1$.'
     multiple: true
     options:
@@ -107,7 +129,7 @@ questions:
         feedback: Licznik 11 jest mniejszy od mianownika 12 – to ułamek mniejszy od 1.
       - text: '$\frac{15}{5}$'
         correct: true
-    explanation: 'Większe od 1 są $\frac{9}{7} = 1\frac{2}{7}$, $1\frac{1}{9}$ oraz $\frac{15}{5} = 3$.'
+    explanation: 'Większe od $1$ są $\frac{9}{7} = 1\frac{2}{7}$, $1\frac{1}{9}$ oraz $\frac{15}{5} = 3$.'
 ```
 
 ## Część II – zadania otwarte
@@ -120,15 +142,27 @@ prompt: |
   a) Wyłącz całości z ułamków: $\frac{17}{5}$ oraz $\frac{24}{6}$. (2 pkt)  
   b) Uporządkuj liczby od najmniejszej do największej: $\frac{5}{6}$, $\frac{5}{8}$, $\frac{9}{6}$, $1\frac{1}{6}$, $\frac{6}{6}$. (2 pkt)
 hint: 'W punkcie b zamień najpierw ułamek niewłaściwy $\frac{9}{6}$ na liczbę mieszaną, a potem porównaj wszystkie liczby z jedynką!'
-answer: |
-  **Wzorcowe rozwiązanie:**  
-  a) $\frac{17}{5} = \mathbf{3\frac{2}{5}}$ (bo $17 : 5 = 3$ reszty $2$) – 1 pkt;  
-  $\frac{24}{6} = \mathbf{4}$ (bo $24 : 6 = 4$) – 1 pkt.
-
-  b) Zamieniamy: $\frac{6}{6} = 1$ oraz $\frac{9}{6} = 1\frac{3}{6}$.  
-  Mniejsze od 1 są $\frac{5}{8}$ i $\frac{5}{6}$, przy czym $\frac{5}{8} < \frac{5}{6}$ (jednakowe liczniki, ósme są mniejsze niż szóste).  
-  Większe od 1 są $1\frac{1}{6}$ oraz $1\frac{3}{6} = \frac{9}{6}$, przy czym $1\frac{1}{6} < 1\frac{3}{6}$.  
-  Poprawna kolejność rosnąca: **$\frac{5}{8} < \frac{5}{6} < \frac{6}{6} < 1\frac{1}{6} < \frac{9}{6}$** – 2 pkt (1 pkt za poprawne ustawienie czterech liczb).
+steps:
+  - label: 'Podpunkt a) – Wyłączenie całości z ułamka 17/5 (1 pkt)'
+    text: 'Dzielimy licznik przez mianownik: $17 : 5 = 3$ reszty $2$.'
+    eq: '\frac{17}{5} = 3\frac{2}{5}'
+    op: 'Wyłączamy całości z drugiego ułamka ($\frac{24}{6}$)'
+    why: 'Sprawdzamy, ile pełnych szóstek mieści się w liczbie $24$.'
+  - label: 'Podpunkt a) – Wyłączenie całości z ułamka 24/6 (1 pkt)'
+    text: 'Dzielimy bez reszty: $24 : 6 = 4$.'
+    eq: '\frac{24}{6} = 4'
+    op: 'Przechodzimy do podpunktu b) – zamieniamy $\frac{6}{6}$ i $\frac{9}{6}$ na całości'
+    why: 'Porównanie wszystkich liczb z jedynką od razu podzieli je na mniejsze od $1$, równe $1$ i większe od $1$.'
+  - label: 'Podpunkt b) – Zamiana ułamków i porównanie z jedynką (2 pkt)'
+    eq: '\frac{6}{6} = 1, \qquad \frac{9}{6} = 1\frac{3}{6}'
+    op: 'Porównujemy osobno liczby mniejsze od $1$ i większe od $1$'
+    why: 'W ułamkach o tym samym liczniku ($5$) mniejszy jest ten o większym mianowniku (ósme są mniejsze niż szóste), a w liczbach większych od $1$ porównujemy liczniki szóstych.'
+  - eq: '\frac{5}{8} < \frac{5}{6} < 1 < 1\frac{1}{6} < 1\frac{3}{6}'
+    op: 'Wracamy do oryginalnych zapisów ułamków z polecenia'
+    why: 'W miejsce $1$ wpisujemy $\frac{6}{6}$, a w miejsce $1\frac{3}{6}$ wpisujemy $\frac{9}{6}$.'
+  - eq: '\frac{5}{8} < \frac{5}{6} < \frac{6}{6} < 1\frac{1}{6} < \frac{9}{6}'
+result: '**Odpowiedź:** a) $\frac{17}{5} = 3\frac{2}{5}$ oraz $\frac{24}{6} = 4$. b) Kolejność rosnąca: **$\frac{5}{8} < \frac{5}{6} < \frac{6}{6} < 1\frac{1}{6} < \frac{9}{6}$**.'
+answer: '**Samoocena:** podpunkt a) – po 1 pkt za każdą zamianę; podpunkt b) – 2 pkt za pełną poprawną kolejność (1 pkt za poprawne ustawienie czterech liczb).'
 ```
 
 ```reveal
@@ -140,13 +174,41 @@ prompt: |
   c) $2\frac{5}{8} + 3\frac{7}{8}$ (1 pkt)  
   d) $5\frac{2}{7} - 2\frac{6}{7}$ (1 pkt)
 hint: 'W przykładach b i d pamiętaj o rozmienieniu 1 całości na odpowiedni ułamek!'
-answer: |
-  **Wzorcowe rozwiązanie:**  
-  a) $\frac{7}{12} + \frac{11}{12} = \frac{18}{12} = 1\frac{6}{12} = \mathbf{1\frac{1}{2}}$ (1 pkt).  
-  b) $6 - 2\frac{4}{9} = 5\frac{9}{9} - 2\frac{4}{9} = \mathbf{3\frac{5}{9}}$ (1 pkt).  
-  c) $2\frac{5}{8} + 3\frac{7}{8} = 5\frac{12}{8} = 6\frac{4}{8} = \mathbf{6\frac{1}{2}}$ (1 pkt).  
-  d) $5\frac{2}{7} - 2\frac{6}{7} = 4\frac{9}{7} - 2\frac{6}{7} = \mathbf{2\frac{3}{7}}$ (1 pkt).  
-  *(Uwaga do samooceny: jeśli obliczenie jest poprawne, ale zapomniało się skrócić w podpunkcie a lub c, przyznaj sobie po pół punktu za ten podpunkt i zapamiętaj nawyk skracania na przyszłość!)*
+steps:
+  - label: 'Podpunkt a) – Dodawanie ułamków (1 pkt)'
+    eq: '\frac{7}{12} + \frac{11}{12} = \frac{18}{12}'
+    op: 'Wyłączamy całości z ułamka niewłaściwego'
+    why: 'W liczbie $18$ mieści się jedna dwunastka i zostaje reszta $6$.'
+  - eq: '\frac{18}{12} = 1\frac{6}{12}'
+    op: 'Skracamy ułamek przez $6$'
+    why: 'Zarówno $6$, jak i $12$ dzielą się przez $6$, dzięki czemu wynik ma najprostszą postać.'
+  - eq: '1\frac{6}{12} = 1\frac{1}{2}'
+    op: 'Przechodzimy do podpunktu b) – rozmieniamy $1$ całość z szóstki na dziewiąte'
+    why: 'Aby odjąć liczbę mieszaną od samej liczby naturalnej $6$, zapisujemy ją jako $5\frac{9}{9}$.'
+  - label: 'Podpunkt b) – Odejmowanie od całości (1 pkt)'
+    eq: '6 - 2\frac{4}{9} = 5\frac{9}{9} - 2\frac{4}{9}'
+    op: 'Odejmujemy osobno całości i osobno ułamki'
+    why: 'Liczymy $5 - 2 = 3$ całości oraz $\frac{9}{9} - \frac{4}{9} = \frac{5}{9}$.'
+  - eq: '5\frac{9}{9} - 2\frac{4}{9} = 3\frac{5}{9}'
+    op: 'Przechodzimy do podpunktu c) – dodajemy całości i ułamki'
+    why: 'Oba ułamki mają ten sam mianownik $8$, więc od razu dodajemy liczniki.'
+  - label: 'Podpunkt c) – Dodawanie liczb mieszanych (1 pkt)'
+    eq: '2\frac{5}{8} + 3\frac{7}{8} = 5\frac{12}{8}'
+    op: 'Wyłączamy dodatkową całość z ułamka $\frac{12}{8}$'
+    why: 'Ponieważ $\frac{12}{8} = 1\frac{4}{8}$, dokładamy $1$ do $5$ całości.'
+  - eq: '5\frac{12}{8} = 6\frac{4}{8}'
+    op: 'Skracamy ułamek przez $4$'
+    why: 'Dzielimy licznik i mianownik przez $4$, aby doprowadzić wynik do najprostszej postaci.'
+  - eq: '6\frac{4}{8} = 6\frac{1}{2}'
+    op: 'Przechodzimy do podpunktu d) – rozmieniamy $1$ całość z piątki na siódme'
+    why: 'Od $\frac{2}{7}$ nie można odjąć $\frac{6}{7}$, więc pożyczamy $\frac{7}{7}$ z całości ($2 + 7 = 9$).'
+  - label: 'Podpunkt d) – Odejmowanie z pożyczaniem całości (1 pkt)'
+    eq: '5\frac{2}{7} - 2\frac{6}{7} = 4\frac{9}{7} - 2\frac{6}{7}'
+    op: 'Odejmujemy osobno całości i osobno ułamki'
+    why: 'Dostajemy $4 - 2 = 2$ całości oraz $\frac{9}{7} - \frac{6}{7} = \frac{3}{7}$.'
+  - eq: '4\frac{9}{7} - 2\frac{6}{7} = 2\frac{3}{7}'
+result: '**Odpowiedź:** a) **$1\frac{1}{2}$**, b) **$3\frac{5}{9}$**, c) **$6\frac{1}{2}$**, d) **$2\frac{3}{7}$**.'
+answer: '*(Uwaga do samooceny: jeśli obliczenie jest poprawne, ale zabrakło skrócenia w podpunkcie a lub c, przyznaj sobie po pół punktu za ten podpunkt i zapamiętaj nawyk skracania na przyszłość!)*'
 ```
 
 ```reveal
@@ -157,11 +219,32 @@ prompt: |
   b) Ile kilometrów zostało im jeszcze do końca całej trasy? (2 pkt)  
   c) Ile metrów wynosi ten ostatni odcinek? (1 pkt)
 hint: 'W punkcie a dodaj obie liczby mieszane (uważaj na przekroczenie jedności!). W punkcie b odejmij wynik od $12$. W punkcie c pamiętaj, że $1\text{ km} = 1000\text{ m}$.'
-answer: |
-  **Wzorcowe rozwiązanie:**  
-  a) $4\frac{3}{4} + 3\frac{3}{4} = 7\frac{6}{4} = 8\frac{2}{4} = \mathbf{8\frac{1}{2}\text{ km}}$ – 1 pkt.  
-  b) $12 - 8\frac{2}{4} = 11\frac{4}{4} - 8\frac{2}{4} = 3\frac{2}{4} = \mathbf{3\frac{1}{2}\text{ km}}$ (można też liczyć $12 - 8\frac{1}{2} = 11\frac{2}{2} - 8\frac{1}{2} = 3\frac{1}{2}\text{ km}$) – 2 pkt (1 pkt za poprawny zapis odejmowania, 1 pkt za poprawny wynik).  
-  c) $3\text{ km} = 3000\text{ m}$, a $\frac{1}{2}\text{ km} = 500\text{ m}$, więc razem zostało **$3500\text{ m}$** – 1 pkt.
+steps:
+  - label: 'Podpunkt a) – Łączna przebyta trasa (1 pkt)'
+    eq: '4\frac{3}{4}\text{ km} + 3\frac{3}{4}\text{ km} = 7\frac{6}{4}\text{ km}'
+    op: 'Wyłączamy całość z ułamka $\frac{6}{4}$'
+    why: 'W sześciu czwartych mieści się jedna całość ($\frac{4}{4}$) i zostają jeszcze $\frac{2}{4}$.'
+  - eq: '7\frac{6}{4}\text{ km} = 8\frac{2}{4}\text{ km}'
+    op: 'Skracamy ułamek przez $2$'
+    why: 'Zapisujemy wynik w najprostszej postaci: $\frac{2}{4} = \frac{1}{2}$.'
+  - eq: '8\frac{2}{4}\text{ km} = 8\frac{1}{2}\text{ km}'
+    op: 'Przechodzimy do podpunktu b) – odejmujemy przebytą trasę od $12\text{ km}$'
+    why: 'Rozmieniamy $1$ całość z $12$ na $\frac{2}{2}$, żeby łatwo odjąć $8\frac{1}{2}$.'
+  - label: 'Podpunkt b) – Pozostały odcinek trasy (2 pkt)'
+    eq: '12\text{ km} - 8\frac{1}{2}\text{ km} = 11\frac{2}{2}\text{ km} - 8\frac{1}{2}\text{ km}'
+    op: 'Odejmujemy osobno całości i osobno ułamki'
+    why: 'Liczymy $11 - 8 = 3$ całości oraz $\frac{2}{2} - \frac{1}{2} = \frac{1}{2}$.'
+  - eq: '11\frac{2}{2}\text{ km} - 8\frac{1}{2}\text{ km} = 3\frac{1}{2}\text{ km}'
+    note: 'Można też liczyć na czwartych: $11\frac{4}{4} - 8\frac{2}{4} = 3\frac{2}{4}$, co po skróceniu także daje $3\frac{1}{2}\text{ km}$.'
+    op: 'Przechodzimy do podpunktu c) – zamieniamy kilometry na metry'
+    why: 'Ponieważ $1\text{ km} = 1000\text{ m}$, zamieniamy osobno $3\text{ km}$ i $\frac{1}{2}\text{ km}$.'
+  - label: 'Podpunkt c) – Zamiana na metry (1 pkt)'
+    eq: '3\text{ km} = 3000\text{ m}, \qquad \frac{1}{2}\text{ km} = 500\text{ m}'
+    op: 'Dodajemy obie części w metrach'
+    why: 'Łączymy pełne kilometry i pół kilometra w jedną liczbę metrów.'
+  - eq: '3000\text{ m} + 500\text{ m} = 3500\text{ m}'
+result: '**Odpowiedź:** a) Klasa przeszła łącznie **$8\frac{1}{2}\text{ km}$**. b) Zostało jeszcze **$3\frac{1}{2}\text{ km}$**. c) Ten odcinek wynosi **$3500\text{ m}$**.'
+answer: '**Samoocena:** a) 1 pkt; b) 1 pkt za poprawny zapis odejmowania i 1 pkt za wynik; c) 1 pkt za zamianę na metry.'
 ```
 
 ## Co warto powtórzyć?

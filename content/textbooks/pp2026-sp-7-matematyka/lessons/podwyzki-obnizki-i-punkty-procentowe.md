@@ -89,12 +89,20 @@ Dlaczego zniknęły $4\ \text{zł}$? Bo **procent zawsze liczymy od aktualnej ba
 
 Gdy coś drożeje lub tanieje, możesz oczywiście najpierw policzyć samą kwotę zmiany, a potem ją dodać lub odjąć. Ale znacznie szybciej – i bezpieczniej przy kilku zmianach naraz – działa **mnożnik zmiany**.
 
-- **Podwyżka o $15\%$:** stara cena to $100\%$, dokładamy $15\%$, więc nowa cena stanowi $100\% + 15\% = 115\% = 1{,}15$ starej ceny. Wystarczy pomnożyć przez **$1{,}15$**!
-  Na przykład kurtka za $200\ \text{zł}$ po podwyżce o $15\%$ kosztuje:
-  $$200 \cdot 1{,}15 = 230\ \text{zł}$$
-- **Obniżka o $20\%$:** stara cena to $100\%$, zabieramy $20\%$, więc zostaje $100\% - 20\% = 80\% = 0{,}8$ starej ceny. Wystarczy pomnożyć przez **$0{,}8$**!
-  Na przykład plecak za $180\ \text{zł}$ po obniżce o $20\%$ kosztuje:
-  $$180 \cdot 0{,}8 = 144\ \text{zł}$$
+- **Podwyżka o $15\%$:** stara cena to $100\%$, dokładamy $15\%$, więc nowa cena stanowi $100\% + 15\% = 115\%$, czyli **$1{,}15$** starej ceny. Wystarczy pomnożyć przez **$1{,}15$**!
+- **Obniżka o $20\%$:** stara cena to $100\%$, zabieramy $20\%$, więc zostaje $100\% - 20\% = 80\%$, czyli **$0{,}8$** starej ceny. Wystarczy pomnożyć przez **$0{,}8$**!
+
+```derivation
+title: 'Przykłady – nowa cena za pomocą mnożnika zmiany'
+steps:
+  - label: 'Podwyżka o $15\%$ – kurtka za $200\ \text{zł}$'
+    text: 'Dodajemy $15\%$ do $100\%$, więc mnożnik wynosi $1{,}15$.'
+    eq: '200\ \text{zł} \cdot 1{,}15 = 230\ \text{zł}'
+  - label: 'Obniżka o $20\%$ – plecak za $180\ \text{zł}$'
+    text: 'Odejmujemy $20\%$ od $100\%$, więc mnożnik wynosi $0{,}8$.'
+    eq: '180\ \text{zł} \cdot 0{,}8 = 144\ \text{zł}'
+result: 'Kurtka po podwyżce kosztuje **$230\ \text{zł}$**, a plecak po obniżce **$144\ \text{zł}$** – każdy rachunek zamyka się w jednym mnożeniu!'
+```
 
 | opis zmiany | ile procent zostaje | mnożnik | przykład dla $100\ \text{zł}$ |
 |---|---|---|---|
@@ -190,27 +198,36 @@ steps:
     text: 'Dla obniżki o $20\%$ nowa cena to $80\% = 0{,}8$ starej ceny. Zatem $0{,}8 \cdot x = 240\ \text{zł}$.'
   - icon: ➗
     title: 'Krok 3: Podziel przez mnożnik (cofnij mnożenie!)'
-    text: 'Skoro mnożyliśmy przez $0{,}8$, żeby pójść do przodu, to żeby wrócić, dzielimy przez $0{,}8$: $x = 240 : 0{,}8 = 2400 : 8 = 300\ \text{zł}$.'
+    text: 'Skoro mnożyliśmy przez $0{,}8$, żeby pójść do przodu, to żeby wrócić, dzielimy przez $0{,}8$: po przesunięciu przecinka liczymy $2400 : 8$, co daje $x = 300\ \text{zł}$.'
   - icon: ✅
     title: 'Krok 4: Sprawdź w przód'
     text: 'Obniżamy $300\ \text{zł}$ o $20\%$: $300 \cdot 0{,}8 = 240\ \text{zł}$. Idealnie!'
 done: Aby cofnąć zmianę, DZIEL przez mnożnik zmiany!
 ```
 
-Przetestujmy ten sam schemat na podwyżce: **Rower po podwyżce o $15\%$ kosztuje $1380\ \text{zł}$. Ile kosztował przed podwyżką?**
+Przetestujmy ten sam schemat na podwyżce:
 
-Stara cena to $x$ ($100\%$). Po podwyżce o $15\%$ mamy $115\% = 1{,}15$ starej ceny:
-
-$$
-\begin{aligned}
-1{,}15 \cdot x &= 1380 \\
-x &= 1380 : 1{,}15 \\
-&= 138\,000 : 115 \\
-&= 1200\ \text{zł}
-\end{aligned}
-$$
-
-Sprawdzenie: $1200 \cdot 1{,}15 = 1200 + 180 = 1380\ \text{zł}$. Bez pudła!
+```derivation
+title: 'Przykład – cena roweru sprzed podwyżki o 15%'
+intro: 'Rower po podwyżce o $15\%$ kosztuje $1380\ \text{zł}$. Ile kosztował przed podwyżką? Stara cena to $x$ ($100\%$), a po podwyżce mamy $115\%$, czyli mnożnik $1{,}15$.'
+steps:
+  - label: 'Krok 1 – Zapisujemy równanie z mnożnikiem zmiany'
+    eq: '1{,}15 \cdot x = 1380'
+    op: 'Dzielimy obie strony równania przez $1{,}15$'
+    why: 'Aby cofnąć mnożenie przez $1{,}15$, wykonujemy działanie odwrotne – dzielenie.'
+  - label: 'Krok 2 – Wyznaczamy starą cenę $x$'
+    eq: 'x = 1380 : 1{,}15'
+    op: 'Przesuwamy przecinek o dwa miejsca w prawo w obu liczbach'
+    why: 'Mnożąc obie liczby przez $100$, pozbywamy się przecinka w dzielniku ($1{,}15 \to 115$).'
+  - label: 'Krok 3 – Dzielimy liczby całkowite'
+    eq: 'x = 138\,000 : 115'
+    op: 'Wykonujemy dzielenie'
+    why: 'Ponieważ $115 \cdot 12 = 1380$, iloraz wynosi dokładnie $1200$.'
+  - label: 'Krok 4 – Odczytujemy starą cenę'
+    eq: 'x = 1200\ \text{zł}'
+    note: 'Sprawdzenie w przód: $15\%$ z $1200\ \text{zł}$ to $180\ \text{zł}$, a $1200 + 180 = 1380\ \text{zł}$. Bez pudła!'
+result: 'Przed podwyżką rower kosztował dokładnie **$1200\ \text{zł}$**.'
+```
 
 ## Procent kontra punkt procentowy
 
@@ -311,14 +328,43 @@ cards:
 title: 'Zadanie 1: Słuchawki po promocji'
 prompt: 'Słuchawki bezprzewodowe po obniżce o $25\%$ kosztują $195\ \text{zł}$. Jaka była ich cena przed promocją?'
 hint: 'Skoro cena spadła o $25\%$, to $195\ \text{zł}$ stanowi $75\% = 0{,}75$ ceny początkowej. Podziel $195$ przez $0{,}75$ (czyli pomnóż przez $\frac{4}{3}$).'
-answer: 'Oznaczamy cenę początkową przez $x$. Mamy $0{,}75 \cdot x = 195$, czyli $\frac{3}{4} x = 195$. Stąd $x = 195 \cdot \frac{4}{3} = 65 \cdot 4 = 260\ \text{zł}$. Sprawdzenie: $25\%$ z $260$ to $65$, a $260 - 65 = 195\ \text{zł}$.'
+steps:
+  - label: 'Krok 1 – Zapisujemy równanie z mnożnikiem zmiany'
+    text: 'Oznaczamy starą cenę przez $x$. Po obniżce o $25\%$ zostaje $75\%$ starej ceny.'
+    eq: '0{,}75 \cdot x = 195'
+    op: 'Zamieniamy $0{,}75$ na wygodny ułamek zwykły $\frac{3}{4}$'
+    why: 'Dzielenie przez ułamek $\frac{3}{4}$ to łatwe mnożenie przez jego odwrotność $\frac{4}{3}$.'
+  - label: 'Krok 2 – Postać ułamkowa równania'
+    eq: '\frac{3}{4} \cdot x = 195'
+    op: 'Mnożymy obie strony równania przez $\frac{4}{3}$'
+    why: 'W ten sposób po lewej stronie zostaje samo $x$.'
+  - label: 'Krok 3 – Skracamy $195$ i $3$ przed mnożeniem'
+    eq: 'x = 195 \cdot \frac{4}{3}'
+    op: 'Dzielimy $195$ przez $3$ (otrzymujemy $65$) i mnożymy przez $4$'
+    why: 'Skrócenie przez $3$ zamienia ułamek w proste mnożenie $65 \cdot 4$.'
+  - label: 'Krok 4 – Obliczamy cenę początkową'
+    eq: 'x = 65 \cdot 4 = 260\ \text{zł}'
+    note: 'Sprawdzenie: $25\%$ z $260\ \text{zł}$ to $65\ \text{zł}$, a $260 - 65 = 195\ \text{zł}$.'
+result: 'Przed promocją słuchawki kosztowały **$260\ \text{zł}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Dwie podwyżki z rzędu'
 prompt: 'Cena biletu miesięcznego wzrosła najpierw o $10\%$, a po roku kolejno o $10\%$. O ile procent łącznie wzrosła cena biletu w porównaniu z ceną sprzed dwóch lat?'
 hint: 'Użyj mnożników zmiany: każda podwyżka o $10\%$ mnoży cenę przez $1{,}1$.'
-answer: 'Po dwóch podwyżkach cena wynosi $x \cdot 1{,}1 \cdot 1{,}1 = 1{,}21 \cdot x$, czyli $121\%$ ceny wyjściowej. Łączny wzrost to $121\% - 100\% = 21\%$ (a nie $20\%$!).'
+steps:
+  - label: 'Krok 1 – Zapisujemy dwie kolejne podwyżki mnożnikami'
+    text: 'Niech $x$ oznacza cenę biletu sprzed dwóch lat. Każda podwyżka o $10\%$ mnoży cenę przez $1{,}1$.'
+    eq: 'x \cdot 1{,}1 \cdot 1{,}1'
+    op: 'Mnożymy oba mnożniki przez siebie ($1{,}1 \cdot 1{,}1$)'
+    why: 'Kolejne zmiany procentowe składają się przez mnożenie mnożników, a nie ich dodawanie.'
+  - label: 'Krok 2 – Łączny mnożnik po dwóch latach'
+    eq: '1{,}21 \cdot x'
+    op: 'Odczytujemy procent i odejmujemy wyjściowe $100\%$'
+    why: 'Mnożnik $1{,}21$ oznacza $121\%$ ceny początkowej, więc nadwyżka ponad $100\%$ to łączny wzrost.'
+  - label: 'Krok 3 – Łączny wzrost procentowy'
+    eq: '121\% - 100\% = 21\%'
+result: 'Cena biletu wzrosła łącznie o **$21\%$** (a nie o $20\%$!).'
 ```
 
 ## Sprawdź się
@@ -331,11 +377,12 @@ questions:
       - text: '$0{,}65$'
         correct: true
       - text: '$0{,}35$'
-        feedback: 'Mnożenie przez $0{,}35$ daje samą kwotę rabatu, a nie cenę do zapłaty. Po odjęciu $35\%$ zostaje $100\% - 35\% = 65\% = 0{,}65$.'
+        feedback: 'Mnożenie przez $0{,}35$ daje samą kwotę rabatu, a nie cenę do zapłaty. Po odjęciu $35\%$ zostaje $100\% - 35\% = 65\%$, czyli $0{,}65$.'
       - text: '$1{,}35$'
         feedback: 'Mnożenie przez $1{,}35$ odpowiada podwyżce o $35\%$, a tu mamy obniżkę.'
       - text: '$0{,}75$'
         feedback: 'Sprawdź odejmowanie: $100\% - 35\% = 65\%$, czyli mnożnik to $0{,}65$.'
+    explanation: 'Od $100\%$ odejmujemy $35\%$: zostaje $65\%$, a w postaci dziesiętnej to mnożnik $0{,}65$.'
   - question: 'Rower po podwyżce o $25\%$ kosztuje $1500\ \text{zł}$. Ile kosztował przed podwyżką?'
     options:
       - text: '$1200\ \text{zł}$'
@@ -346,6 +393,18 @@ questions:
         feedback: 'Procentów nie odejmujemy jak złotówek! Zapisz równanie $1{,}25 \cdot x = 1500$.'
       - text: '$1250\ \text{zł}$'
         feedback: 'Sprawdź w przód: $1250 \cdot 1{,}25 = 1562{,}50\ \text{zł}$, czyli za dużo. Podziel $1500$ przez $1{,}25$.'
+    explanation: |
+      Nowa cena to $125\%$ starej ceny $x$, więc zapisujemy równanie:
+
+      $$
+      1{,}25 \cdot x = 1500
+      $$
+
+      Aby cofnąć podwyżkę, dzielimy przez mnożnik $1{,}25$:
+
+      $$
+      x = 1500 : 1{,}25 = 1200\ \text{zł}
+      $$
   - question: 'Cena gry komputerowej najpierw wzrosła o $10\%$, a po tygodniu zmalała o $10\%$. Jak nowa cena ma się do początkowej?'
     options:
       - text: 'Jest niższa o $1\%$.'
@@ -356,6 +415,18 @@ questions:
         feedback: 'Druga zmiana ($-10\%$) była liczona od większej kwoty, więc odjęto więcej niż wcześniej dodano. Wynik: $1{,}1 \cdot 0{,}9 = 0{,}99$.'
       - text: 'Jest niższa o $2\%$.'
         feedback: 'Pomnóż dokładnie: $1{,}1 \cdot 0{,}9 = 0{,}99$, a $100\% - 99\% = 1\%$.'
+    explanation: |
+      Mnożymy przez siebie oba mnożniki zmiany ($+10\%$ to $1{,}1$, a $-10\%$ to $0{,}9$):
+
+      $$
+      1{,}1 \cdot 0{,}9 = 0{,}99
+      $$
+
+      Zostaje $99\%$ ceny początkowej, więc cena spadła o:
+
+      $$
+      100\% - 99\% = 1\%
+      $$
   - question: 'Stopa bezrobocia w pewnym mieście spadła z $8\%$ do $6\%$. Które zdanie opisuje tę zmianę poprawnie?'
     options:
       - text: 'Spadła o $2$ punkty procentowe, czyli o $25\%$.'
@@ -363,9 +434,21 @@ questions:
       - text: 'Spadła o $2\%$, czyli o $25$ punktów procentowych.'
         feedback: 'Odwrotnie! Zwykła różnica ($8 - 6 = 2$) to punkty procentowe, a ułamek $\frac{2}{8} = 25\%$ to zmiana w procentach.'
       - text: 'Spadła o $2$ punkty procentowe, czyli o $20\%$.'
-        feedback: 'Sprawdź bazę porównania: dzielimy różnicę $2$ przez starą wartość $8$, więc $\frac{2}{8} = \frac{1}{4} = 25\%$.'
+        feedback: 'Sprawdź bazę porównania: dzielimy różnicę $2$ przez starą wartość $8$, więc $\frac{2}{8} = \frac{1}{4}$, czyli $25\%$.'
       - text: 'Spadła o $2$ punkty procentowe, czyli o $33{,}3\%$.'
         feedback: 'Bazą jest stara wartość ($8\%$), nie nowa ($6\%$). Dlatego liczymy $\frac{2}{8} = 25\%$.'
+    explanation: |
+      Różnica w punktach procentowych to zwykłe odejmowanie:
+
+      $$
+      8 - 6 = 2\ \text{p.p.}
+      $$
+
+      Zmianę względną w procentach liczymy względem starej wartości ($8\%$):
+
+      $$
+      \frac{2}{8} \cdot 100\% = 25\%
+      $$
   - question: 'Kurtka kosztowała $400\ \text{zł}$. Sklep najpierw obniżył jej cenę o $20\%$, a na koniec sezonu jeszcze o $10\%$ od nowej ceny. Ile kosztuje kurtka po obu obniżkach?'
     options:
       - text: '$288\ \text{zł}$'
@@ -376,6 +459,18 @@ questions:
         feedback: 'Policz krok po kroku: najpierw $400 \cdot 0{,}8 = 320\ \text{zł}$, a następnie $320 \cdot 0{,}9 = 288\ \text{zł}$.'
       - text: '$310\ \text{zł}$'
         feedback: 'Po pierwszej obniżce zostaje $320\ \text{zł}$, a $10\%$ z $320\ \text{zł}$ to $32\ \text{zł}$ (nie $10\ \text{zł}$!). Zatem $320 - 32 = 288\ \text{zł}$.'
+    explanation: |
+      Po pierwszej obniżce o $20\%$ mnożymy cenę przez $0{,}8$:
+
+      $$
+      400\ \text{zł} \cdot 0{,}8 = 320\ \text{zł}
+      $$
+
+      Po drugiej obniżce o $10\%$ mnożymy nową cenę przez $0{,}9$:
+
+      $$
+      320\ \text{zł} \cdot 0{,}9 = 288\ \text{zł}
+      $$
 ```
 
 ## Podsumowanie

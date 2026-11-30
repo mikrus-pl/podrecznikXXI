@@ -27,26 +27,84 @@ Trójki zajmują cały wyświetlacz i wyglądają, jakby nigdy nie miały się s
 
 Każdy skończony ułamek dziesiętny to zamaskowany ułamek zwykły o mianowniku $10$, $100$ albo $1000$. Wystarczy go uważnie przeczytać i na końcu **skrócić do postaci nieskracalnej**:
 
-- $0{,}6 = \frac{6}{10} = \frac{3}{5}$ (skrócono przez $2$)
-- $0{,}35 = \frac{35}{100} = \frac{7}{20}$ (skrócono przez $5$)
-- $0{,}125 = \frac{125}{1000} = \frac{1}{8}$ (skrócono przez $125$)
-- $2{,}08 = 2\frac{8}{100} = 2\frac{2}{25}$ (skrócono przez $4$)
+```derivation
+title: 'Przykłady – Zamiana ułamka dziesiętnego na zwykły nieskracalny'
+intro: 'Najpierw zapisujemy liczbę z mianownikiem $10$, $100$ lub $1000$, a potem skracamy przez wspólny dzielnik licznika i mianownika.'
+steps:
+  - label: 'Przykład 1 – Części dziesiąte ($0{,}6$)'
+    eq: '0{,}6 = \frac{6}{10}'
+    op: 'Skracamy licznik i mianownik przez $2$'
+    why: 'Zarówno $6$, jak i $10$ dzielą się przez $2$.'
+  - eq: '\frac{3}{5}'
+  - label: 'Przykład 2 – Części setne ($0{,}35$)'
+    eq: '0{,}35 = \frac{35}{100}'
+    op: 'Skracamy przez $5$'
+    why: 'Obie liczby kończą się na $5$ lub $0$, więc dzielą się przez $5$.'
+  - eq: '\frac{7}{20}'
+  - label: 'Przykład 3 – Części tysięczne ($0{,}125$)'
+    eq: '0{,}125 = \frac{125}{1000}'
+    op: 'Skracamy przez $125$'
+    why: 'W $1000$ mieści się dokładnie osiem razy $125$ ($8 \cdot 125 = 1000$).'
+  - eq: '\frac{1}{8}'
+  - label: 'Przykład 4 – Liczba z całościami ($2{,}08$)'
+    eq: '2{,}08 = 2\frac{8}{100}'
+    op: 'Zostawiamy $2$ całości, a część ułamkową skracamy przez $4$'
+    why: 'Całości się nie zmieniają – skracamy wyłącznie licznik i mianownik ułamka.'
+  - eq: '2\frac{2}{25}'
+result: 'Wyniki w postaci nieskracalnej: $\frac{3}{5}$, $\frac{7}{20}$, $\frac{1}{8}$ oraz $2\frac{2}{25}$.'
+```
 
 ## Zamiana ułamka zwykłego na dziesiętny – dwie metody
 
 Kiedy chcesz zamienić ułamek zwykły na dziesiętny, masz do wyboru dwie drogi:
 
 **Droga 1 – rozszerzanie mianownika do $10$, $100$ lub $1000$** (najszybsza, gdy mianownik to dzielnik $10$, $100$ lub $1000$!):
-- $\frac{3}{5} = \frac{3 \cdot 2}{5 \cdot 2} = \frac{6}{10} = 0{,}6$
-- $\frac{7}{20} = \frac{7 \cdot 5}{20 \cdot 5} = \frac{35}{100} = 0{,}35$
-- $\frac{9}{25} = \frac{9 \cdot 4}{25 \cdot 4} = \frac{36}{100} = 0{,}36$
-- $\frac{3}{8} = \frac{3 \cdot 125}{8 \cdot 125} = \frac{375}{1000} = 0{,}375$
+
+```derivation
+title: 'Droga 1 – Rozszerzanie mianownika do 10, 100 lub 1000'
+intro: 'Dobieramy taki mnożnik, aby w mianowniku pojawiła się potęga dziesiątki.'
+steps:
+  - label: 'Przykład 1 – Mianownik $5$ rozszerzamy do $10$'
+    eq: '\frac{3}{5} = \frac{3 \cdot 2}{5 \cdot 2}'
+    op: 'Obliczamy nowy licznik i mianownik'
+    why: 'Ponieważ $5 \cdot 2 = 10$, otrzymujemy części dziesiąte.'
+  - eq: '\frac{6}{10} = 0{,}6'
+  - label: 'Przykład 2 – Mianownik $20$ rozszerzamy do $100$'
+    eq: '\frac{7}{20} = \frac{7 \cdot 5}{20 \cdot 5}'
+    op: 'Obliczamy ułamek o mianowniku $100$ i zapisujemy z przecinkiem'
+    why: 'Ponieważ $20 \cdot 5 = 100$, dostajemy części setne.'
+  - eq: '\frac{35}{100} = 0{,}35'
+  - label: 'Przykład 3 – Mianownik $25$ rozszerzamy do $100$'
+    eq: '\frac{9}{25} = \frac{9 \cdot 4}{25 \cdot 4}'
+    op: 'Mnożymy licznik i mianownik przez $4$'
+    why: 'Cztery dwudziestki piątki dają równą setkę.'
+  - eq: '\frac{36}{100} = 0{,}36'
+  - label: 'Przykład 4 – Mianownik $8$ rozszerzamy do $1000$'
+    eq: '\frac{3}{8} = \frac{3 \cdot 125}{8 \cdot 125}'
+    op: 'Mnożymy licznik i mianownik przez $125$'
+    why: 'Warto zapamiętać parę $8 \cdot 125 = 1000$ – daje od razu części tysięczne!'
+  - eq: '\frac{375}{1000} = 0{,}375'
+result: 'Gdy mianownik dzieli $10$, $100$ lub $1000$, rozszerzanie prowadzi błyskawicznie do ułamka dziesiętnego.'
+```
 
 **Droga 2 – dzielenie licznika przez mianownik** (działa dla **każdego** ułamka zwykłego na świecie, bo kreska ułamkowa to po prostu znak dzielenia!):
 
-$$
-\frac{3}{8} = 3 : 8 = 3{,}000 : 8 = 0{,}375
-$$
+```derivation
+title: 'Droga 2 – Dzielenie licznika przez mianownik dla 3/8'
+intro: 'Kreskę ułamkową zamieniamy na dzielenie i dopisujemy zera po przecinku.'
+steps:
+  - label: 'Krok 1 – Zapis jako iloraz'
+    eq: '\frac{3}{8} = 3 : 8'
+    op: 'Dopisujemy przecinek i zera do dzielnej ($3 = 3{,}000$)'
+    why: 'Dzięki zerom po przecinku możemy bezpiecznie wykonać dzielenie pisemne do części tysięcznych.'
+  - label: 'Krok 2 – Dzielenie z zerami po przecinku'
+    eq: '3{,}000 : 8'
+    op: 'Dzielimy kolejno: $30 : 8 = 3$ (reszta $6$), $60 : 8 = 7$ (reszta $4$), $40 : 8 = 5$ (reszta $0$)'
+    why: 'Gdy reszta spada do $0$, dzielenie się kończy.'
+  - label: 'Krok 3 – Wynik'
+    eq: '0{,}375'
+result: 'Obie drogi dają dokładnie ten sam wynik: **$\frac{3}{8} = 0{,}375$**.'
+```
 
 ## Kiedy dzielenie wpada w pętlę? Rozwinięcia okresowe!
 
@@ -112,7 +170,7 @@ steps:
   - icon: 🔁
     text: '**Dzielimy $1 : 3$**: $1 : 3 = 0$ (reszta $1$). Stawiamy przecinek, dopisujemy zero: $10 : 3 = \mathbf{3}$ (reszta znów **$1$**!). Kolejne zero: $10 : 3 = \mathbf{3}$ (reszta znów **$1$**!). Wpadliśmy w nieskończoną pętlę – trójka będzie wracać bez końca!'
   - icon: 📦
-    text: 'Zamiast pisać w nieskończoność $0{,}3333\ldots$, zamykamy powtarzającą się grupę cyfr w **nawias**: $\frac{1}{3} = \mathbf{0,(3)}$. Czytamy to: *„zero całych i trzy w okresie”*.'
+    text: 'Zamiast pisać w nieskończoność $0{,}3333\ldots$, zamykamy powtarzającą się grupę cyfr w **nawias**: $\frac{1}{3} = \mathbf{0{,}(3)}$. Czytamy to: *„zero całych i trzy w okresie”*.'
   - icon: 🔍
     text: '**Dzielimy $5 : 6$**: $5 : 6 = 0$ (reszta $5$). Po przecinku: $50 : 6 = \mathbf{8}$ ($8 \cdot 6 = 48$, reszta **$2$**). Dopisujemy zero: $20 : 6 = \mathbf{3}$ (reszta znów **$2$**!). Kolejne zero: $20 : 6 = \mathbf{3}$ (reszta znów **$2$**!).'
   - icon: ✨
@@ -125,7 +183,12 @@ done: Ale to sprytne!
 ```callout
 kind: definicja
 title: Okres ułamka dziesiętnego
-text: 'Powtarzający się bez końca zestaw cyfr w rozwinięciu dziesiętnym nazywamy **okresem** i zapisujemy go w nawiasie. Przykłady: $\frac{2}{3} = 0{,}666\ldots = \mathbf{0,(6)}$, $\frac{2}{11} = 0{,}181818\ldots = \mathbf{0,(18)}$, $\frac{7}{12} = 0{,}58333\ldots = \mathbf{0{,}58(3)}$.'
+text: |
+  Powtarzający się bez końca zestaw cyfr w rozwinięciu dziesiętnym nazywamy **okresem** i zapisujemy go w nawiasie:
+
+  - $\frac{2}{3} = 0{,}666\ldots = \mathbf{0{,}(6)}$
+  - $\frac{2}{11} = 0{,}181818\ldots = \mathbf{0{,}(18)}$
+  - $\frac{7}{12} = 0{,}58333\ldots = \mathbf{0{,}58(3)}$
 ```
 
 ## Wielki sekret: czynniki pierwsze 2 i 5!
@@ -151,7 +214,14 @@ Jeśli natomiast w mianowniku ułamka nieskracalnego ukrył się jakikolwiek **i
 ```callout
 kind: uwaga
 title: Najważniejsza pułapka – najpierw ZAWSZE SKRÓĆ ułamek!
-text: 'Spójrz na ułamek $\frac{3}{12}$. Jego mianownik to $12 = 2 \cdot 2 \cdot 3$ – pojawia się trójka! Czy to oznacza ułamek okresowy? **NIE!** Najpierw skróć ułamek przez $3$: $\frac{3}{12} = \frac{1}{4} = \mathbf{0{,}25}$! Trójka zniknęła podczas skracania! Podobnie $\frac{6}{15} = \frac{2}{5} = 0{,}4$ oraz $\frac{7}{14} = \frac{1}{2} = 0{,}5$. Test dwójek i piątek działa dopiero dla **ułamka nieskracalnego**!'
+text: |
+  Spójrz na ułamek $\frac{3}{12}$. Jego mianownik to $12 = 2 \cdot 2 \cdot 3$ – pojawia się trójka! Czy to oznacza ułamek okresowy? **NIE!** Najpierw skróć ułamek przez $3$:
+
+  - $\frac{3}{12} = \frac{1}{4} = \mathbf{0{,}25}$ – trójka zniknęła podczas skracania!
+  - $\frac{6}{15} = \frac{2}{5} = 0{,}4$
+  - $\frac{7}{14} = \frac{1}{2} = 0{,}5$
+
+  Test dwójek i piątek działa dopiero dla **ułamka nieskracalnego**!
 ```
 
 ## Złota tablica zamian (warto znać!)
@@ -162,15 +232,24 @@ text: 'Spójrz na ułamek $\frac{3}{12}$. Jego mianownik to $12 = 2 \cdot 2 \cdo
 | $\frac{1}{4}$, $\frac{3}{4}$ | $0{,}25$, $0{,}75$ | skończone | $4 = 2 \cdot 2$ (tylko dwójki) |
 | $\frac{1}{5}$, $\frac{2}{5}$, $\frac{3}{5}$, $\frac{4}{5}$ | $0{,}2$, $0{,}4$, $0{,}6$, $0{,}8$ | skończone | $5$ (tylko piątki) |
 | $\frac{1}{8}$, $\frac{3}{8}$, $\frac{5}{8}$, $\frac{7}{8}$ | $0{,}125$, $0{,}375$, $0{,}625$, $0{,}875$ | skończone | $8 = 2 \cdot 2 \cdot 2$ (tylko dwójki) |
-| $\frac{1}{3}$, $\frac{2}{3}$ | $0,(3)$, $0,(6)$ | okresowe | $3$ (czynnik inny niż 2 i 5) |
+| $\frac{1}{3}$, $\frac{2}{3}$ | $0{,}(3)$, $0{,}(6)$ | okresowe | $3$ (czynnik inny niż 2 i 5) |
 | $\frac{1}{6}$, $\frac{5}{6}$ | $0{,}1(6)$, $0{,}8(3)$ | okresowe | $6 = 2 \cdot 3$ (jest czynnik 3) |
-| $\frac{1}{9}$, $\frac{4}{9}$ | $0,(1)$, $0,(4)$ | okresowe | $9 = 3 \cdot 3$ (jest czynnik 3) |
-| $\frac{1}{11}$, $\frac{2}{11}$ | $0,(09)$, $0,(18)$ | okresowe | $11$ (czynnik inny niż 2 i 5) |
+| $\frac{1}{9}$, $\frac{4}{9}$ | $0{,}(1)$, $0{,}(4)$ | okresowe | $9 = 3 \cdot 3$ (jest czynnik 3) |
+| $\frac{1}{11}$, $\frac{2}{11}$ | $0{,}(09)$, $0{,}(18)$ | okresowe | $11$ (czynnik inny niż 2 i 5) |
 
 ```callout
 kind: ciekawostka
 title: Jak porównać 0,(3) z 0,33 albo znaleźć 20. cyfrę po przecinku?
-text: 'Rozwiń okres na kilka cyfr! Liczba $0,(3) = 0{,}3333\ldots$ jest **większa** niż $0{,}33 = 0{,}3300\ldots$ (na trzecim miejscu $3 > 0$). Podobnie $0{,}4(5) = 0{,}4555\ldots > 0,(45) = 0{,}4545\ldots$! A jaka jest **20. cyfra po przecinku** w liczbie $0,(142)$? Okres ma $3$ cyfry, więc dzielimy $20 : 3 = 6$ reszty **$2$** – liczymy drugą cyfrę okresu `142`, czyli odpowiedź to **$4$**!'
+text: |
+  Rozwiń okres na kilka cyfr! Liczba $0{,}(3) = 0{,}3333\ldots$ jest **większa** niż $0{,}33 = 0{,}3300\ldots$ (na trzecim miejscu $3 > 0$). Podobnie:
+
+  $$
+  0{,}4(5) = 0{,}4555\ldots \qquad \text{oraz} \qquad 0{,}(45) = 0{,}4545\ldots
+  $$
+
+  Na trzecim miejscu po przecinku $5 > 4$, więc $0{,}4(5) > 0{,}(45)$!
+
+  A jaka jest **20. cyfra po przecinku** w liczbie $0{,}(142)$? Okres ma $3$ cyfry, więc dzielimy $20 : 3 = 6$ reszty **$2$** – bierzemy drugą cyfrę okresu `142`, czyli odpowiedź to **$4$**!
 ```
 
 ## Twoja kolej
@@ -189,21 +268,80 @@ pairs:
 title: 'Zadanie 1 – zamiana w obie strony'
 prompt: 'Zamień na ułamek zwykły nieskracalny: a) $0{,}45$, b) $1{,}04$. Zamień na ułamek dziesiętny: c) $\frac{13}{25}$, d) $\frac{7}{8}$.'
 hint: 'W c) rozszerz mianownik $25$ przez $4$ do $100$. W d) rozszerz mianownik $8$ przez $125$ do $1000$ (albo podziel $7 : 8$).'
-answer: 'a) $0{,}45 = \frac{45}{100} = \mathbf{\frac{9}{20}}$ (skrócono przez $5$). b) $1{,}04 = 1\frac{4}{100} = \mathbf{1\frac{1}{25}}$ (skrócono przez $4$). c) $\frac{13}{25} = \frac{52}{100} = \mathbf{0{,}52}$. d) $\frac{7}{8} = \frac{875}{1000} = \mathbf{0{,}875}$.'
+steps:
+  - label: 'Podpunkt a) – $0{,}45$ na ułamek zwykły'
+    eq: '0{,}45 = \frac{45}{100}'
+    op: 'Skracamy licznik i mianownik przez $5$'
+    why: 'Obie liczby dzielą się przez $5$, a po skróceniu otrzymamy ułamek nieskracalny.'
+  - eq: '\frac{9}{20}'
+  - label: 'Podpunkt b) – $1{,}04$ na liczbę mieszaną'
+    eq: '1{,}04 = 1\frac{4}{100}'
+    op: 'Skracamy część ułamkową przez $4$'
+    why: 'Jedna całość zostaje bez zmian, a $100 : 4 = 25$.'
+  - eq: '1\frac{1}{25}'
+  - label: 'Podpunkt c) – $\frac{13}{25}$ na ułamek dziesiętny'
+    eq: '\frac{13}{25} = \frac{13 \cdot 4}{25 \cdot 4}'
+    op: 'Mnożymy licznik i mianownik przez $4$'
+    why: 'W mianowniku dostaniemy $100$, czyli wygodne części setne.'
+  - eq: '\frac{52}{100} = 0{,}52'
+  - label: 'Podpunkt d) – $\frac{7}{8}$ na ułamek dziesiętny'
+    eq: '\frac{7}{8} = \frac{7 \cdot 125}{8 \cdot 125}'
+    op: 'Mnożymy licznik i mianownik przez $125$'
+    why: 'Ponieważ $8 \cdot 125 = 1000$, od razu odczytujemy części tysięczne.'
+  - eq: '\frac{875}{1000} = 0{,}875'
+result: 'Wyniki: a) **$\frac{9}{20}$**, b) **$1\frac{1}{25}$**, c) **$0{,}52$**, d) **$0{,}875$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – test dwójek i piątek bez dzielenia!'
 prompt: 'Nie wykonując dzielenia, sprawdź, które z poniższych ułamków mają rozwinięcie dziesiętne skończone, a które okresowe: a) $\frac{7}{40}$, b) $\frac{5}{14}$, c) $\frac{6}{15}$, d) $\frac{9}{24}$.'
 hint: 'Pamiętaj o najważniejszym pierwszym kroku: najpierw sprawdź, czy dany ułamek da się skrócić!'
-answer: 'a) $\frac{7}{40}$ jest nieskracalny, a $40 = 2 \cdot 2 \cdot 2 \cdot 5$ (same dwójki i piątki) $\implies$ **skończone** ($0{,}175$). b) $\frac{5}{14}$ jest nieskracalny, a $14 = 2 \cdot 7$ (jest siódemka!) $\implies$ **okresowe**. c) Najpierw skracamy: $\frac{6}{15} = \frac{2}{5}$ (w mianowniku sama piątka!) $\implies$ **skończone** ($0{,}4$). d) Najpierw skracamy przez $3$: $\frac{9}{24} = \frac{3}{8}$, a $8 = 2 \cdot 2 \cdot 2$ $\implies$ **skończone** ($0{,}375$)!'
+steps:
+  - label: 'Podpunkt a) – $\frac{7}{40}$'
+    text: 'Ułamek jest nieskracalny. Rozkładamy mianownik na czynniki pierwsze:'
+    eq: '40 = 2 \cdot 2 \cdot 2 \cdot 5'
+    note: 'Występują wyłącznie dwójki i piątki – rozwinięcie jest **skończone** ($0{,}175$).'
+  - label: 'Podpunkt b) – $\frac{5}{14}$'
+    text: 'Ułamek jest nieskracalny. Rozkładamy mianownik:'
+    eq: '14 = 2 \cdot 7'
+    note: 'Pojawia się czynnik $7$ (inny niż $2$ i $5$) – rozwinięcie jest **okresowe**.'
+  - label: 'Podpunkt c) – $\frac{6}{15}$'
+    eq: '\frac{6}{15}'
+    op: 'Najpierw skracamy ułamek przez $3$'
+    why: 'Test dwójek i piątek działa dopiero po skróceniu ułamka do postaci nieskracalnej!'
+  - eq: '\frac{2}{5}'
+    note: 'W mianowniku została sama piątka – rozwinięcie jest **skończone** ($0{,}4$).'
+  - label: 'Podpunkt d) – $\frac{9}{24}$'
+    eq: '\frac{9}{24}'
+    op: 'Najpierw skracamy ułamek przez $3$'
+    why: 'Trójka z mianownika ($24 = 2 \cdot 2 \cdot 2 \cdot 3$) zniknie podczas skracania.'
+  - eq: '\frac{3}{8}'
+    note: 'Mianownik to $8 = 2 \cdot 2 \cdot 2$ (same dwójki) – rozwinięcie jest **skończone** ($0{,}375$)!'
+result: 'Rozwinięcie **skończone**: a) $\frac{7}{40}$, c) $\frac{6}{15}$, d) $\frac{9}{24}$. Rozwinięcie **okresowe**: b) $\frac{5}{14}$.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – polowanie na cyfrę w okresie'
 prompt: 'Zapisz ułamek $\frac{4}{11}$ w postaci dziesiętnej z okresem, a następnie wyznacz **19. cyfrę po przecinku** w tym rozwinięciu.'
 hint: 'Podziel pisemnie $4 : 11$, sprawdź długość okresu, a potem podziel $19$ przez długość okresu i spójrz na resztę.'
-answer: 'Dzielimy $4 : 11$: $40 : 11 = 3$ (reszta $7$), $70 : 11 = 6$ (reszta $4$ – wracamy do początku!). Zatem $\frac{4}{11} = \mathbf{0,(36)}$. Okres ma długość $2$: na pozycjach nieparzystych (1., 3., 5., …) stoi cyfra $3$, a na parzystych (2., 4., 6., …) stoi cyfra $6$. Ponieważ $19$ jest liczbą nieparzystą ($19 : 2 = 9$ reszty $1$), 19. cyfrą po przecinku jest **$3$**.'
+steps:
+  - label: 'Krok 1 – Dzielenie $4 : 11$ (pierwsza cyfra po przecinku)'
+    text: 'Ponieważ $4 < 11$, przed przecinkiem wpisujemy $0$ i dopisujemy zero do reszty:'
+    eq: '40 : 11 = 3 \quad (\text{reszta } 7)'
+    op: 'Dopisujemy zero do reszty $7$ i dzielimy dalej'
+    why: 'Szukamy drugiej cyfry po przecinku.'
+  - label: 'Krok 2 – Druga cyfra po przecinku'
+    eq: '70 : 11 = 6 \quad (\text{reszta } 4)'
+    op: 'Zauważamy, że wróciła początkowa reszta $4$'
+    why: 'Skoro reszta $4$ się powtórzyła, para cyfr $36$ będzie powtarzać się bez końca.'
+  - label: 'Krok 3 – Zapis z okresem'
+    eq: '\frac{4}{11} = 0{,}(36)'
+    op: 'Dzielimy numer pozycji ($19$) przez długość okresu ($2$)'
+    why: 'Okres ma $2$ cyfry: na pozycjach nieparzystych stoi $3$, a na parzystych $6$.'
+  - label: 'Krok 4 – Wyznaczenie 19. cyfry po przecinku'
+    eq: '19 : 2 = 9 \quad (\text{reszta } 1)'
+    note: 'Reszta $1$ oznacza pierwszą cyfrę okresu `36`, czyli cyfrę $3$.'
+result: 'Mamy $\frac{4}{11} = \mathbf{0{,}(36)}$, a **19. cyfrą po przecinku** jest **$3$**.'
 ```
 
 ## Sprawdź się
@@ -221,7 +359,18 @@ questions:
         feedback: 'Ten ułamek wciąż można skrócić przez $2$.'
       - text: '$\frac{1}{6}$'
         feedback: 'Nie przepisuj cyfr po przecinku do licznika i mianownika! $\frac{1}{6} = 0{,}1(6)$.'
-    explanation: '$0{,}16 = \frac{16}{100} = \frac{16 : 4}{100 : 4} = \frac{4}{25}$.'
+    explanation: |
+      Zapisujemy ułamek z mianownikiem $100$:
+
+      $$
+      0{,}16 = \frac{16}{100}
+      $$
+
+      Skracamy licznik i mianownik przez $4$:
+
+      $$
+      \frac{16 : 4}{100 : 4} = \frac{4}{25}
+      $$
   - question: 'Jakie rozwinięcie dziesiętne ma ułamek $\frac{1}{6}$?'
     options:
       - text: '$0{,}1(6)$'
@@ -232,7 +381,18 @@ questions:
         feedback: '$0{,}16$ jest skończone, a przy dzieleniu $1 : 6$ zawsze zostaje reszta $4$.'
       - text: '$0,(6)$'
         feedback: '$0,(6) = \frac{2}{3}$.'
-    explanation: '$1 : 6 = 0{,}1666\ldots = 0{,}1(6)$.'
+    explanation: |
+      Dzielimy $1 : 6$ – najpierw $10 : 6 = 1$ (reszta $4$), a potem wciąż powtarza się $40 : 6 = 6$ (reszta $4$):
+
+      $$
+      1 : 6 = 0{,}1666\ldots
+      $$
+
+      Powtarza się tylko szóstka, więc w nawias bierzemy wyłącznie $6$:
+
+      $$
+      \frac{1}{6} = 0{,}1(6)
+      $$
   - question: 'Który z poniższych ułamków ma **skończone** rozwinięcie dziesiętne?'
     options:
       - text: '$\frac{9}{12}$'
@@ -243,7 +403,18 @@ questions:
         feedback: 'W mianowniku jest liczba pierwsza $7$ (inna niż $2$ i $5$).'
       - text: '$\frac{7}{15}$'
         feedback: 'Ułamek $\frac{7}{15}$ jest nieskracalny, a $15 = 3 \cdot 5$ zawiera czynnik $3$.'
-    explanation: 'Najpierw skracamy $\frac{9}{12} = \frac{3}{4} = 0{,}75$ – w mianowniku zostaje samo $4 = 2 \cdot 2$!'
+    explanation: |
+      Najpierw skracamy ułamek przez $3$:
+
+      $$
+      \frac{9}{12} = \frac{3}{4}
+      $$
+
+      W mianowniku zostaje samo $4 = 2 \cdot 2$ (wyłącznie dwójki), więc rozwinięcie jest skończone:
+
+      $$
+      \frac{3}{4} = 0{,}75
+      $$
   - question: 'Która z liczb jest **największa**?'
     options:
       - text: '$0{,}4(5)$'
@@ -253,7 +424,18 @@ questions:
       - text: '$0{,}45$'
         feedback: '$0{,}45 = 0{,}4500\ldots$ jest mniejsze od obu ułamków okresowych.'
       - text: '$0{,}454$'
-    explanation: 'Porównując kolejno cyfry: $0{,}4555\ldots > 0{,}4545\ldots > 0{,}4540 > 0{,}4500$.'
+    explanation: |
+      Rozpisujemy wszystkie cztery liczby do czwartego miejsca po przecinku:
+
+      $$
+      0{,}4(5) = 0{,}4555\ldots \qquad 0{,}(45) = 0{,}4545\ldots
+      $$
+
+      $$
+      0{,}454 = 0{,}4540 \qquad 0{,}45 = 0{,}4500
+      $$
+
+      Porównując kolejno cyfry po przecinku, dostajemy: $0{,}4555\ldots > 0{,}4545\ldots > 0{,}4540 > 0{,}4500$.
   - question: 'Zaznacz wszystkie zdania **prawdziwe**.'
     multiple: true
     options:

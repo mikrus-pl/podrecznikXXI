@@ -160,7 +160,7 @@ questions:
       - text: '$49\,000$'
         correct: true
       - text: '$48\,000$'
-        feedback: Cyfra setek to $6$, więc zaokrąglamy w górę!
+        feedback: 'Cyfra setek to $6$, więc zaokrąglamy w górę!'
       - text: '$48\,700$'
         feedback: To zaokrąglenie do setek, a pytanie dotyczy tysięcy.
       - text: '$50\,000$'
@@ -171,9 +171,28 @@ questions:
       - text: '$15$'
         feedback: 'Pamiętaj o kolejności działań! Najpierw potęga ($2^3 = 8$) i dzielenie ($18 : 3 = 6$), a dopiero potem odejmowanie i dodawanie od lewej.'
       - text: '$40$'
-        feedback: 'Sprawdź potęgę: $2^3 = 2 \cdot 2 \cdot 2 = 8$, a nie $2 \cdot 3 = 6$!'
+        feedback: 'Sprawdź potęgę: $2^3$ to trzy dwójki pomnożone przez siebie ($2 \cdot 2 \cdot 2 = 8$), a nie $2 \cdot 3 = 6$!'
       - text: '$26$'
-    explanation: 'Najpierw potęga i dzielenie: $2^3 = 8$ oraz $18 : 3 = 6$. Potem od lewej do prawej: $40 - 6 + 8 = 34 + 8 = 42$.'
+    explanation: |
+      Najpierw obliczamy potęgę ($2^3 = 2 \cdot 2 \cdot 2$) oraz dzielenie:
+
+      $$
+      2^3 = 8 \quad \text{oraz} \quad 18 : 3 = 6
+      $$
+
+      Podstawiamy wyniki do wyrażenia i liczymy od lewej do prawej:
+
+      $$
+      40 - 6 + 8
+      $$
+
+      $$
+      40 - 6 = 34
+      $$
+
+      $$
+      34 + 8 = 42
+      $$
   - question: 'Klara ma 58 naklejek i chce wkleić je do albumu po 8 naklejek na każdej stronie. Ile pełnych stron zapełni i ile naklejek jej zostanie?'
     options:
       - text: '7 pełnych stron i 2 naklejki zostaną'
@@ -182,7 +201,24 @@ questions:
         feedback: Reszta nie może być większa od dzielnika! Z 10 naklejek da się zapełnić jeszcze jedną stronę.
       - text: '8 pełnych stron i 2 naklejki zostaną'
       - text: '7 pełnych stron i 4 naklejki zostaną'
-    explanation: '$58 : 8 = 7\text{ r. }2$, bo $7 \cdot 8 + 2 = 56 + 2 = 58$.'
+    explanation: |
+      Dzielimy liczbę naklejek przez liczbę miejsc na jednej stronie:
+
+      $$
+      58 : 8 = 7\text{ r. }2
+      $$
+
+      Sprawdzamy wynik mnożeniem i dodaniem reszty:
+
+      $$
+      7 \cdot 8 = 56
+      $$
+
+      $$
+      56 + 2 = 58
+      $$
+
+      Klara zapełni $7$ pełnych stron i zostaną jej $2$ naklejki.
   - question: 'Książka kosztuje $36\text{ zł}$, a zeszyt jest $4$ razy tańszy od książki. Ile kosztują razem książka i zeszyt?'
     options:
       - text: '$45\text{ zł}$'
@@ -197,10 +233,25 @@ questions:
       - text: '$17{:}20$'
         correct: true
       - text: '$16{:}80$'
-        feedback: Godzina ma $60$ minut, więc $80$ minut to $1$ godzina i $20$ minut!
+        feedback: 'Godzina ma $60$ minut, więc $80$ minut to $1$ godzina i $20$ minut!'
       - text: '$17{:}10$'
       - text: '$16{:}20$'
-    explanation: 'Od $14{:}45$ dodajemy $2$ godziny ($16{:}45$), potem $15$ minut do pełnej godziny ($17{:}00$) i jeszcze $20$ minut: razem $17{:}20$.'
+    explanation: |
+      Najpierw dodajemy pełne $2$ godziny:
+
+      $$
+      14{:}45 + 2\text{ h} = 16{:}45
+      $$
+
+      Rozbijamy $35\text{ min}$ na $15\text{ min}$ (do pełnej godziny) i pozostałe $20\text{ min}$:
+
+      $$
+      16{:}45 + 15\text{ min} = 17{:}00
+      $$
+
+      $$
+      17{:}00 + 20\text{ min} = 17{:}20
+      $$
   - question: 'Rok 2024 był przestępny. Który z poniższych miesięcy miał wtedy $29$ dni?'
     options:
       - text: luty
@@ -217,7 +268,18 @@ questions:
       - text: '$1462$'
         feedback: 'XL to $40$, a nie $60$ (LX).'
       - text: '$1542$'
-    explanation: 'Rozbijamy na tysiące, setki, dziesiątki i jedności: $\text{M}=1000$, $\text{CD}=400$, $\text{XL}=40$, $\text{II}=2$. Razem $1442$.'
+    explanation: |
+      Rozbijamy liczbę rzymską na tysiące, setki, dziesiątki i jedności:
+
+      $$
+      \text{M} = 1000, \quad \text{CD} = 400, \quad \text{XL} = 40, \quad \text{II} = 2
+      $$
+
+      Dodajemy wszystkie składniki:
+
+      $$
+      1000 + 400 + 40 + 2 = 1442
+      $$
   - question: 'Zaznacz wszystkie działania, których wynik jest większy od $1000$.'
     multiple: true
     options:
@@ -229,7 +291,24 @@ questions:
         feedback: 'Oszacuj: $19 \cdot 48 < 20 \cdot 50 = 1000$!'
       - text: '$2100 - 1150$'
         feedback: '$2100 - 1150 = 950 < 1000$.'
-    explanation: 'Szybkie szacowanie oszczędza czas: $49 \cdot 25 = 1225$, $380 + 650 = 1030$, natomiast $19 \cdot 48 = 912$ i $2100 - 1150 = 950$.'
+    explanation: |
+      Sprawdzamy wyniki wszystkich czterech działań (szacowanie od razu pomaga ocenić, czy przekraczają $1000$):
+
+      $$
+      49 \cdot 25 = 1225 > 1000
+      $$
+
+      $$
+      380 + 650 = 1030 > 1000
+      $$
+
+      $$
+      19 \cdot 48 = 912 < 1000
+      $$
+
+      $$
+      2100 - 1150 = 950 < 1000
+      $$
 ```
 
 ## Zadania z rozumowaniem
@@ -237,18 +316,50 @@ questions:
 ```reveal
 title: Wyzwanie 1 – reszty w kalendarzu
 prompt: 'Dzisiaj jest czwartek. Jaki dzień tygodnia będzie dokładnie za 30 dni?'
-hint: Tydzień ma 7 dni – co 7 dni wraca ten sam dzień tygodnia! Podziel 30 przez 7 z resztą.
-answer: 'Dzielimy $30 : 7 = 4\text{ r. }2$. Po czterech pełnych tygodniach ($28$ dniach) znów będzie czwartek. Dodajemy jeszcze $2$ dni: piątek, **sobota**. Za $30$ dni będzie **sobota**!'
+hint: 'Tydzień ma 7 dni – co 7 dni wraca ten sam dzień tygodnia! Podziel 30 przez 7 z resztą.'
+steps:
+  - label: 'Krok 1 – Dzielenie liczby dni przez długość tygodnia'
+    text: 'Sprawdzamy, ile pełnych tygodni mieści się w $30$ dniach i ile dni zostaje.'
+    eq: '30 : 7 = 4\text{ r. }2'
+    op: 'Sprawdzamy, ile dni to $4$ pełne tygodnie'
+    why: 'Każde $7$ dni zamyka pełny tydzień i wraca dokładnie do tego samego dnia – czwartku.'
+  - label: 'Krok 2 – Powrót do czwartku po pełnych tygodniach'
+    eq: '4 \cdot 7 = 28\text{ dni}'
+    note: 'Po $28$ dniach znowu jest czwartek.'
+    op: 'Doliczamy pozostałe $2$ dni z reszty'
+    why: 'Tylko reszta z dzielenia przez $7$ przesuwa dzień tygodnia do przodu.'
+  - label: 'Krok 3 – Przesunięcie o resztę'
+    text: 'Od czwartku odliczamy jeszcze $2$ dni: pierwszy dzień to piątek, drugi to sobota.'
+    eq: '28 + 2 = 30\text{ dni}'
+result: 'Za $30$ dni będzie **sobota**!'
 ```
 
 ```reveal
 title: Wyzwanie 2 – budżet na wycieczkę rowerową
 prompt: 'Franek zbiera na kask rowerowy, który kosztuje 145 zł. Ma już w skarbonce 68 zł, a w każdą sobotę odkłada 15 zł ze swojego kieszonkowego. Po ilu pełnych tygodniach (sobotach) Franek uzbiera wystarczającą kwotę i ile złotych zostanie mu jeszcze w skarbonce?'
-hint: Najpierw oblicz, ile pieniędzy brakuje Frankowi. Potem sprawdź, ile razy po 15 zł musi odłożyć, żeby nie zabrakło nawet złotówki!
-answer: |
-  Brakująca kwota: $145 - 68 = 77\text{ zł}$.  
-  Dzielimy z resztą: $77 : 15 = 5\text{ r. }2$. Po $5$ sobotach Franek odłoży $75\text{ zł}$ – zabraknie mu jeszcze $2\text{ zł}$!  
-  Dlatego potrzebuje **6 sobót**. Wtedy odłoży $6 \cdot 15 = 90\text{ zł}$, czyli razem będzie miał $68 + 90 = 158\text{ zł}$. Po zakupie kasku zostanie mu w skarbonce $158 - 145 = \mathbf{13\text{ zł}}$.
+hint: 'Najpierw oblicz, ile pieniędzy brakuje Frankowi. Potem sprawdź, ile razy po 15 zł musi odłożyć, żeby nie zabrakło nawet złotówki!'
+steps:
+  - label: 'Krok 1 – Brakująca kwota'
+    text: 'Odejmujemy oszczędności ze skarbonki od ceny kasku.'
+    eq: '145\text{ zł} - 68\text{ zł} = 77\text{ zł}'
+    op: 'Dzielimy brakującą kwotę przez tygodniową wpłatę ($15\text{ zł}$)'
+    why: 'Chcemy sprawdzić, ile sobót potrzeba, aby uzbierać brakujące $77\text{ zł}$.'
+  - label: 'Krok 2 – Liczba potrzebnych sobót'
+    eq: '77 : 15 = 5\text{ r. }2'
+    note: 'Po $5$ sobotach Franek odłoży $75\text{ zł}$, więc zabraknie mu jeszcze $2\text{ zł}$ – musi poczekać jedną sobotę dłużej.'
+    op: 'Liczymy, ile Franek odłoży przez $6$ sobót'
+    why: 'Skoro $5$ sobót nie wystarcza, zaokrąglamy liczbę tygodni w górę do $6$ i sprawdzamy, ile pieniędzy wtedy uzbiera.'
+  - label: 'Krok 3 – Oszczędności z $6$ sobót'
+    eq: '6 \cdot 15\text{ zł} = 90\text{ zł}'
+    op: 'Dodajemy pieniądze, które Franek miał już wcześniej ($68\text{ zł}$)'
+    why: 'Dzięki temu poznamy całą kwotę w skarbonce po szóstej sobocie.'
+  - label: 'Krok 4 – Łączna kwota w skarbonce'
+    eq: '68\text{ zł} + 90\text{ zł} = 158\text{ zł}'
+    op: 'Odejmujemy cenę kasku ($145\text{ zł}$)'
+    why: 'Różnica pokaże, ile złotych zostanie Frankowi po zakupie.'
+  - label: 'Krok 5 – Reszta w skarbonce'
+    eq: '158\text{ zł} - 145\text{ zł} = 13\text{ zł}'
+result: 'Franek uzbiera potrzebną kwotę po **6 pełnych tygodniach (sobotach)**, a po zakupie kasku zostanie mu w skarbonce **$13\text{ zł}$**.'
 ```
 
 ## Podsumowanie

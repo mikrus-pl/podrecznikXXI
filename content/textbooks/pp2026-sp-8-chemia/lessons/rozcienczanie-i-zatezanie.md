@@ -115,78 +115,128 @@ done: 'Ta jedna metoda działa zawsze i chroni przed pomyłkami.'
 
 **Treść:** Do $200\ \text{g}$ roztworu soli o stężeniu $15\%$ dolano $100\ \text{g}$ wody i wymieszano. Oblicz stężenie procentowe otrzymanego roztworu.
 
-Najpierw policzmy początkową masę soli: $m_{s1} = \frac{15\% \cdot 200\ \text{g}}{100\%} = 30\ \text{g}$. Teraz wpisujemy wszystko w naszą tabelkę:
+```derivation
+title: 'Przykład 1 – Rozcieńczanie przez dolanie 100 g wody'
+steps:
+  - label: 'Krok 1 – Początkowa masa soli (stan PRZED)'
+    eq: 'm_{s1} = \frac{15\% \cdot 200\ \text{g}}{100\%} = 30\ \text{g}'
+    op: 'Uwzględniamy dolanie $100\ \text{g}$ czystej wody (ZMIANA)'
+    why: 'Czysta woda nie wnosi żadnej nowej soli, więc masa soli $m_s$ zostaje bez zmian, a rośnie wyłącznie masa całego roztworu $m_r$.'
+  - label: 'Krok 2 – Nowe masy po rozcieńczeniu (stan PO)'
+    eq: '\begin{aligned} m_{s2} &= 30\ \text{g} \\ m_{r2} &= 200\ \text{g} + 100\ \text{g} = 300\ \text{g} \end{aligned}'
+    op: 'Zapisujemy wzór na nowe stężenie procentowe'
+    why: 'Mamy już obie masy końcowe, więc podstawiamy je do zwykłego wzoru na stężenie procentowe.'
+  - label: 'Krok 3 – Obliczenie nowego stężenia'
+    eq: 'c_{p2} = \frac{m_{s2}}{m_{r2}} \cdot 100\%'
+    op: 'Podstawiamy $m_{s2} = 30\ \text{g}$ oraz $m_{r2} = 300\ \text{g}$'
+    why: 'Dzielimy niezmienioną masę soli przez nową, większą masę całego roztworu.'
+  - eq: 'c_{p2} = \frac{30\ \text{g}}{300\ \text{g}} \cdot 100\%'
+    op: 'Skracamy gramy i ułamek $\frac{30}{300} = \frac{1}{10}$'
+    why: 'Jedna dziesiąta ze $100\%$ daje $10\%$ – stężenie spadło, bo roztwór został rozcieńczony.'
+  - eq: 'c_{p2} = 10\%'
+result: 'Po rozcieńczeniu stężenie spadło z $15\%$ do **$10\%$**.'
+```
+
+Zobacz te same liczby w skróconej tabelce „przed / zmiana / po”:
 
 | Etap | Masa substancji ($m_s$) | Masa roztworu ($m_r$) | Stężenie ($c_p$) |
 | :--- | :---: | :---: | :---: |
 | **Przed** | $30\ \text{g}$ | $200\ \text{g}$ | $15\%$ |
 | **Zmiana** (dolanie $100\ \text{g}$ wody) | $+0\ \text{g}$ | $+100\ \text{g}$ | spada |
-| **Po** | $30\ \text{g}$ | $300\ \text{g}$ | szukane |
-
-Liczymy nowe stężenie:
-
-$$
-c_{p2} = \frac{m_{s2}}{m_{r2}} \cdot 100\% = \frac{30\ \text{g}}{300\ \text{g}} \cdot 100\% = 10\%
-$$
-
-**Odpowiedź:** Po rozcieńczeniu stężenie spadło z $15\%$ do **$10\%$**.
+| **Po** | $30\ \text{g}$ | $300\ \text{g}$ | **$10\%$** |
 
 ### Przykład 2: Zatężanie przez odparowanie wody
 
 **Treść:** Z $250\ \text{g}$ roztworu soli kuchennej o stężeniu $8\%$ odparowano $50\ \text{g}$ wody. Oblicz stężenie otrzymanego roztworu.
 
-Początkowa masa soli: $m_{s1} = \frac{8\% \cdot 250\ \text{g}}{100\%} = 20\ \text{g}$.
+```derivation
+title: 'Przykład 2 – Zatężanie przez odparowanie 50 g wody'
+steps:
+  - label: 'Krok 1 – Początkowa masa soli (stan PRZED)'
+    eq: 'm_{s1} = \frac{8\% \cdot 250\ \text{g}}{100\%} = 20\ \text{g}'
+    op: 'Uwzględniamy odparowanie $50\ \text{g}$ wody (ZMIANA)'
+    why: 'Sól nie paruje razem z wodą, więc $m_s$ pozostaje bez zmian, a od masy całego roztworu odejmujemy $50\ \text{g}$.'
+  - label: 'Krok 2 – Nowe masy po odparowaniu (stan PO)'
+    eq: '\begin{aligned} m_{s2} &= 20\ \text{g} \\ m_{r2} &= 250\ \text{g} - 50\ \text{g} = 200\ \text{g} \end{aligned}'
+    op: 'Podstawiamy nowe masy do wzoru na stężenie procentowe'
+    why: 'Ta sama masa soli jest teraz w mniejszej masie roztworu, więc wynik powinien być większy niż początkowe $8\%$.'
+  - label: 'Krok 3 – Obliczenie nowego stężenia'
+    eq: 'c_{p2} = \frac{20\ \text{g}}{200\ \text{g}} \cdot 100\%'
+    op: 'Skracamy gramy i obliczamy wartość ułamka ($\frac{20}{200} = \frac{1}{10}$)'
+    why: 'Jedna dziesiąta ze $100\%$ daje dokładnie $10\%$.'
+  - eq: 'c_{p2} = 10\%'
+result: 'Po odparowaniu wody stężenie wzrosło z $8\%$ do **$10\%$**.'
+```
+
+Zestawienie w tabelce „przed / zmiana / po”:
 
 | Etap | Masa substancji ($m_s$) | Masa roztworu ($m_r$) | Stężenie ($c_p$) |
 | :--- | :---: | :---: | :---: |
 | **Przed** | $20\ \text{g}$ | $250\ \text{g}$ | $8\%$ |
 | **Zmiana** (odparowanie $50\ \text{g}$ wody) | $+0\ \text{g}$ | $-50\ \text{g}$ | rośnie |
-| **Po** | $20\ \text{g}$ | $200\ \text{g}$ | szukane |
-
-Liczymy nowe stężenie:
-
-$$
-c_{p2} = \frac{20\ \text{g}}{200\ \text{g}} \cdot 100\% = 10\%
-$$
-
-**Odpowiedź:** Po odparowaniu wody stężenie wzrosło z $8\%$ do **$10\%$**.
+| **Po** | $20\ \text{g}$ | $200\ \text{g}$ | **$10\%$** |
 
 ### Przykład 3: Zatężanie przez dosypanie substancji
 
 **Treść:** Do $180\ \text{g}$ roztworu cukru o stężeniu $10\%$ dosypano $20\ \text{g}$ cukru i całkowicie go rozpuszczono. Jakie jest stężenie otrzymanego roztworu?
 
-Początkowa masa cukru: $m_{s1} = \frac{10\% \cdot 180\ \text{g}}{100\%} = 18\ \text{g}$.
+```derivation
+title: 'Przykład 3 – Zatężanie przez dosypanie 20 g cukru'
+steps:
+  - label: 'Krok 1 – Początkowa masa cukru (stan PRZED)'
+    eq: 'm_{s1} = \frac{10\% \cdot 180\ \text{g}}{100\%} = 18\ \text{g}'
+    op: 'Uwzględniamy dosypanie $20\ \text{g}$ cukru do obu mas (ZMIANA)'
+    why: 'Dosypany cukier zwiększa i masę samej substancji (licznik), i masę całego roztworu w zlewce (mianownik)!'
+  - label: 'Krok 2 – Nowe masy po dosypaniu cukru (stan PO)'
+    eq: '\begin{aligned} m_{s2} &= 18\ \text{g} + 20\ \text{g} = 38\ \text{g} \\ m_{r2} &= 180\ \text{g} + 20\ \text{g} = 200\ \text{g} \end{aligned}'
+    op: 'Podstawiamy obie nowe masy do wzoru na stężenie procentowe'
+    why: 'Pamiętamy, że w mianowniku stoi już nowa masa roztworu ($200\ \text{g}$), a nie początkowe $180\ \text{g}$.'
+  - label: 'Krok 3 – Obliczenie nowego stężenia'
+    eq: 'c_{p2} = \frac{38\ \text{g}}{200\ \text{g}} \cdot 100\%'
+    op: 'Skracamy $\frac{100}{200} = \frac{1}{2}$ i dzielimy $38$ przez $2$'
+    why: 'Dzielenie przez $2$ daje od razu wynik procentowy.'
+  - eq: 'c_{p2} = 19\%'
+result: 'Otrzymany roztwór cukru ma stężenie **$19\%$**.'
+```
+
+Zestawienie w tabelce „przed / zmiana / po”:
 
 | Etap | Masa substancji ($m_s$) | Masa roztworu ($m_r$) | Stężenie ($c_p$) |
 | :--- | :---: | :---: | :---: |
 | **Przed** | $18\ \text{g}$ | $180\ \text{g}$ | $10\%$ |
 | **Zmiana** (dosypanie $20\ \text{g}$ cukru) | **$+20\ \text{g}$** | **$+20\ \text{g}$** | rośnie |
-| **Po** | $38\ \text{g}$ | $200\ \text{g}$ | szukane |
-
-Liczymy nowe stężenie:
-
-$$
-c_{p2} = \frac{38\ \text{g}}{200\ \text{g}} \cdot 100\% = 19\%
-$$
-
-**Odpowiedź:** Otrzymany roztwór cukru ma stężenie **$19\%$**.
+| **Po** | $38\ \text{g}$ | $200\ \text{g}$ | **$19\%$** |
 
 ## Zadanie odwrotne: ile wody trzeba dolać?
 
 W laboratorium i w domu bardzo często stoimy przed pytaniem w drugą stronę: mamy roztwór zbyt stężony i chcemy dokładnie wiedzieć, **ile wody dolać**, aby osiągnąć niższe stężenie.
 
-**Przykład 4:** Mamy $100\ \text{g}$ roztworu soli o stężeniu $20\%$. Ile gramów wody trzeba dolać, aby otrzymać roztwór o stężeniu $5\%$?
-
-1. **Oblicz stałą masę substancji ($m_s$):**
-   $$m_s = \frac{20\% \cdot 100\ \text{g}}{100\%} = 20\ \text{g}$$
-   Ponieważ dolewamy tylko czystej wody, w końcowym roztworze nadal będzie dokładnie **$20\ \text{g}$ soli**!
-2. **Wyznacz nową masę całego roztworu ($m_{r2}$):**
-   Te $20\ \text{g}$ soli ma teraz stanowić $5\%$ całego nowego roztworu, więc:
-   $$m_{r2} = \frac{m_s \cdot 100\%}{c_{p2}} = \frac{20\ \text{g} \cdot 100\%}{5\%} = 400\ \text{g}$$
-3. **Policz różnicę – tyle wody trzeba dolać:**
-   $$m_{\text{wody}} = m_{r2} - m_{r1} = 400\ \text{g} - 100\ \text{g} = 300\ \text{g}$$
-
-**Odpowiedź:** Należy dolać **$300\ \text{g}$ wody** (czyli $300\ \text{cm}^3$).
+```derivation
+title: 'Przykład 4 – Ile wody dolać do 100 g roztworu 20%, aby uzyskać 5%?'
+intro: 'Mamy $100\ \text{g}$ roztworu soli o stężeniu $20\%$. Obliczamy, ile gramów wody trzeba dolać, aby otrzymać roztwór o stężeniu $5\%$.'
+steps:
+  - label: 'Krok 1 – Stała masa substancji ($m_s$)'
+    eq: 'm_s = \frac{20\% \cdot 100\ \text{g}}{100\%} = 20\ \text{g}'
+    note: 'Ponieważ dolewamy wyłącznie czystą wodę, w końcowym roztworze nadal będzie dokładnie $20\ \text{g}$ soli.'
+    op: 'Zapisujemy wzór na nową masę całego roztworu ($m_{r2}$)'
+    why: 'Te $20\ \text{g}$ soli ma teraz stanowić $5\%$ całego końcowego roztworu, więc wyznaczamy masę całości.'
+  - label: 'Krok 2 – Nowa masa całego roztworu ($m_{r2}$)'
+    eq: 'm_{r2} = \frac{m_s \cdot 100\%}{c_{p2}}'
+    op: 'Podstawiamy $m_s = 20\ \text{g}$ oraz $c_{p2} = 5\%$'
+    why: 'Szukamy masy roztworu, w którym $20\ \text{g}$ soli stanowi dokładnie $5\%$.'
+  - eq: 'm_{r2} = \frac{20\ \text{g} \cdot 100\%}{5\%}'
+    op: 'Skracamy procenty i obliczamy wynik ($20 : 5 = 4$, a $4 \cdot 100 = 400$)'
+    why: 'Stężenie spada czterokrotnie, więc masa całego roztworu musi wzrosnąć czterokrotnie.'
+  - eq: 'm_{r2} = 400\ \text{g}'
+    op: 'Odejmujemy początkową masę roztworu ($m_{r1} = 100\ \text{g}$)'
+    why: 'W zlewce już mamy $100\ \text{g}$ roztworu – brakująca część to właśnie czysta woda do dolania.'
+  - label: 'Krok 3 – Masa dolanej wody'
+    eq: 'm_{\text{wody}} = m_{r2} - m_{r1}'
+    op: 'Podstawiamy $m_{r2} = 400\ \text{g}$ i $m_{r1} = 100\ \text{g}$'
+    why: 'Różnica daje dokładną masę (i objętość) wody potrzebnej do rozcieńczenia.'
+  - eq: 'm_{\text{wody}} = 400\ \text{g} - 100\ \text{g} = 300\ \text{g}'
+result: 'Należy dolać **$300\ \text{g}$ wody** (czyli $300\ \text{cm}^3$).'
+```
 
 ```callout
 kind: wskazowka
@@ -209,21 +259,55 @@ pairs:
 title: 'Zadanie 1 – dosypujemy sól do roztworu'
 prompt: 'Do $180\ \text{g}$ wodnego roztworu soli o stężeniu $5\%$ dosypano $20\ \text{g}$ soli kuchennej i dokładnie wymieszano aż do całkowitego rozpuszczenia. Oblicz stężenie procentowe powstałego roztworu.'
 hint: 'Oblicz początkową masę soli w $180\ \text{g}$ roztworu $5\%$, a potem dodaj $20\ \text{g}$ zarówno do masy soli, jak i do masy roztworu!'
-answer: '1. Przed zmianą: $m_{s1} = \frac{5\% \cdot 180\ \text{g}}{100\%} = 9\ \text{g}$, $m_{r1} = 180\ \text{g}$. 2. Po dosypaniu $20\ \text{g}$ soli: $m_{s2} = 9\ \text{g} + 20\ \text{g} = 29\ \text{g}$, $m_{r2} = 180\ \text{g} + 20\ \text{g} = 200\ \text{g}$. 3. Nowe stężenie: $c_{p2} = \frac{29\ \text{g}}{200\ \text{g}} \cdot 100\% = 14{,}5\%$. Odpowiedź: Nowe stężenie wynosi **$14{,}5\%$**.'
+steps:
+  - label: 'Krok 1 – Początkowa masa soli (stan PRZED)'
+    eq: 'm_{s1} = \frac{5\% \cdot 180\ \text{g}}{100\%} = 9\ \text{g}'
+    op: 'Dodajemy $20\ \text{g}$ dosypanej soli do obu mas (ZMIANA)'
+    why: 'Dosypanie soli zwiększa i masę samej substancji rozpuszczonej ($m_s$), i masę całego roztworu ($m_r$).'
+  - label: 'Krok 2 – Nowe masy po dosypaniu soli (stan PO)'
+    eq: '\begin{aligned} m_{s2} &= 9\ \text{g} + 20\ \text{g} = 29\ \text{g} \\ m_{r2} &= 180\ \text{g} + 20\ \text{g} = 200\ \text{g} \end{aligned}'
+    op: 'Podstawiamy nowe masy do wzoru na stężenie procentowe'
+    why: 'Mamy już obie końcowe masy, więc dzielimy masę soli przez masę całego roztworu i mnożymy przez $100\%$.'
+  - label: 'Krok 3 – Nowe stężenie procentowe'
+    eq: 'c_{p2} = \frac{29\ \text{g}}{200\ \text{g}} \cdot 100\% = 14{,}5\%'
+result: 'Nowe stężenie roztworu wynosi **$14{,}5\%$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – odparowanie wody w parownicy'
 prompt: 'Z $300\ \text{g}$ roztworu cukru o stężeniu $12\%$ odparowano $60\ \text{g}$ wody. Oblicz stężenie procentowe otrzymanego roztworu.'
 hint: 'Masa cukru nie zmienia się podczas parowania wody! Zmniejsza się wyłącznie masa całego roztworu.'
-answer: '1. Masa cukru: $m_s = \frac{12\% \cdot 300\ \text{g}}{100\%} = 36\ \text{g}$ (pozostaje stała). 2. Nowa masa roztworu: $m_{r2} = 300\ \text{g} - 60\ \text{g} = 240\ \text{g}$. 3. Nowe stężenie: $c_{p2} = \frac{36\ \text{g}}{240\ \text{g}} \cdot 100\% = 15\%$. Odpowiedź: Stężenie wzrosło do **$15\%$**.'
+steps:
+  - label: 'Krok 1 – Stała masa cukru (stan PRZED)'
+    eq: 'm_s = \frac{12\% \cdot 300\ \text{g}}{100\%} = 36\ \text{g}'
+    op: 'Odejmujemy $60\ \text{g}$ odparowanej wody od masy roztworu'
+    why: 'Cukier nie paruje – ubywa wyłącznie woda, więc masa roztworu maleje, a masa cukru pozostaje równa $36\ \text{g}$.'
+  - label: 'Krok 2 – Nowa masa roztworu (stan PO)'
+    eq: 'm_{r2} = 300\ \text{g} - 60\ \text{g} = 240\ \text{g}'
+    op: 'Obliczamy nowe stężenie ze wzoru $c_{p2} = \frac{m_s}{m_{r2}} \cdot 100\%$'
+    why: 'Roztwór został zatężony, więc spodziewamy się wyniku wyższego niż początkowe $12\%$.'
+  - label: 'Krok 3 – Nowe stężenie procentowe'
+    eq: 'c_{p2} = \frac{36\ \text{g}}{240\ \text{g}} \cdot 100\% = 15\%'
+result: 'Stężenie roztworu wzrosło do **$15\%$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – marynata z octu (ile wody dolać?)'
 prompt: 'W kuchni stoi $80\ \text{g}$ octu spirytusowego o stężeniu $10\%$. Ile gramów (i ile $\text{cm}^3$) wody należy dolać, aby otrzymać łagodniejszy roztwór octu o stężeniu $4\%$?'
 hint: 'Najpierw policz masę czystego kwasu octowego w $80\ \text{g}$ octu $10\%$, następnie znajdź masę nowego roztworu $4\%$, a na koniec odejmij początkowe $80\ \text{g}$.'
-answer: '1. Masa kwasu octowego: $m_s = \frac{10\% \cdot 80\ \text{g}}{100\%} = 8\ \text{g}$. 2. Masa końcowego roztworu $4\%$: $m_{r2} = \frac{8\ \text{g} \cdot 100\%}{4\%} = 200\ \text{g}$. 3. Masa dolanej wody: $m_{\text{wody}} = 200\ \text{g} - 80\ \text{g} = 120\ \text{g}$ (czyli $120\ \text{cm}^3$). Odpowiedź: Należy dolać **$120\ \text{g}$ ($120\ \text{cm}^3$) wody**.'
+steps:
+  - label: 'Krok 1 – Stała masa czystego kwasu octowego'
+    eq: 'm_s = \frac{10\% \cdot 80\ \text{g}}{100\%} = 8\ \text{g}'
+    op: 'Wyznaczamy masę końcowego roztworu $4\%$'
+    why: 'Dolewamy tylko czystą wodę, więc te $8\ \text{g}$ kwasu octowego ma stanowić $4\%$ całego nowego roztworu.'
+  - label: 'Krok 2 – Masa końcowego roztworu $4\%$'
+    eq: 'm_{r2} = \frac{8\ \text{g} \cdot 100\%}{4\%} = 200\ \text{g}'
+    op: 'Odejmujemy początkową masę octu ($80\ \text{g}$)'
+    why: 'Różnica między końcową a początkową masą roztworu to dokładnie masa wody, którą trzeba dolać.'
+  - label: 'Krok 3 – Masa i objętość dolanej wody'
+    eq: 'm_{\text{wody}} = 200\ \text{g} - 80\ \text{g} = 120\ \text{g}'
+    note: 'Przy gęstości wody $d = 1\ \text{g/cm}^3$ masa $120\ \text{g}$ odpowiada objętości $120\ \text{cm}^3$.'
+result: 'Należy dolać **$120\ \text{g}$ ($120\ \text{cm}^3$) wody**.'
 ```
 
 ## Sprawdź się

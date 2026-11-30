@@ -85,7 +85,7 @@ steps:
     text: '$25\text{ dag}$ to dokładnie **ćwierć kilograma** ($\frac{1}{4}\text{ kg}$). Dzielimy cenę za kilogram na 4! Ser żółty kosztuje $36\text{ zł}$ za $1\text{ kg}$, więc za $25\text{ dag}$ zapłacimy $36\text{ zł} : 4 = \mathbf{9\text{ zł}}$.'
   - icon: 🔟
     title: Dziesiąta część kilograma (10 dag = 100 g)
-    text: 'W kilogramie mieści się **10 porcji po 10 dag**. Jeśli orzechy kosztują $45\text{ zł}$ za $1\text{ kg}$ ($4500\text{ gr}$), to $10\text{ dag}$ kosztuje $4500\text{ gr} : 10 = 450\text{ gr} = \mathbf{4\text{ zł } 50\text{ gr}}$.'
+    text: 'W kilogramie mieści się **10 porcji po 10 dag**. Jeśli orzechy kosztują $45\text{ zł}$ za $1\text{ kg}$ ($4500\text{ gr}$), to $10\text{ dag}$ kosztuje $4500\text{ gr} : 10 = 450\text{ gr}$, czyli **4 zł 50 gr**.'
   - icon: ✖️
     title: A na przykład 30 dag?
     text: 'Gdy znasz już cenę za $10\text{ dag}$, łatwo policzysz $30\text{ dag}$ – to po prostu **3 razy więcej**! $3 \cdot 4\text{ zł } 50\text{ gr} = \mathbf{13\text{ zł } 50\text{ gr}}$.'
@@ -241,21 +241,65 @@ pairs:
 title: Zadanie 1 – które płatki wybrać?
 prompt: 'Płatki owsiane marki A kosztują 4 zł za paczkę 500 g. Płatki marki B kosztują 7 zł za paczkę 1 kg. Które płatki są tańsze w przeliczeniu na 1 kg i o ile złotych?'
 hint: Ile paczek po 500 g trzeba kupić, żeby dostać 1 kg?
-answer: 'Ponieważ $1\text{ kg} = 1000\text{ g}$, to na $1\text{ kg}$ płatków marki A potrzebujemy 2 paczek po $500\text{ g}$. Kosztowałyby one $2 \cdot 4\text{ zł} = 8\text{ zł}$. Płatki marki B kosztują $7\text{ zł}$ za $1\text{ kg}$, więc **marka B jest tańsza o 1 zł na kilogramie**.'
+steps:
+  - label: 'Krok 1 – Ile paczek marki A tworzy $1\text{ kg}$?'
+    text: 'Jeden kilogram to $1000\text{ g}$, a jedna paczka marki A waży $500\text{ g}$.'
+    eq: '1000\text{ g} : 500\text{ g} = 2'
+    op: 'Mnożymy cenę jednej paczki ($4\text{ zł}$) przez $2$'
+    why: 'Aby porównać obie marki uczciwie, musimy obliczyć cenę za taką samą masę ($1\text{ kg}$).'
+  - label: 'Krok 2 – Cena $1\text{ kg}$ płatków marki A'
+    eq: '2 \cdot 4\text{ zł} = 8\text{ zł}'
+    op: 'Porównujemy z ceną $1\text{ kg}$ płatków marki B ($7\text{ zł}$)'
+    why: 'Odejmujemy niższą cenę od wyższej, aby znaleźć różnicę na kilogramie.'
+  - label: 'Krok 3 – Różnica cen za kilogram'
+    eq: '8\text{ zł} - 7\text{ zł} = 1\text{ zł}'
+result: '**Marka B jest tańsza o $1\text{ zł}$ na każdym kilogramie** ($7\text{ zł}$ zamiast $8\text{ zł}$).'
 ```
 
 ```reveal
 title: Zadanie 2 – czy wytrzyma papierowa torba?
 prompt: 'Tata i Staś włożyli do papierowej torby: 2 kg ziemniaków, 1 kg 50 dag jabłek, 60 dag marchwi, 200 g masła i 50 dag makaronu. Torba ma napis „udźwig do 5 kg”. Czy zakupy bezpiecznie się w niej zmieszczą?'
 hint: Zamień wszystkie masy na dekagramy (albo gramy) i dodaj je do siebie.
-answer: 'Zamieniamy na dekagramy: ziemniaki $200\text{ dag}$, jabłka $150\text{ dag}$, marchew $60\text{ dag}$, masło $20\text{ dag}$, makaron $50\text{ dag}$. Suma: $200 + 150 + 60 + 20 + 50 = \mathbf{480\text{ dag}} = \mathbf{4\text{ kg } 80\text{ dag}}$. Ponieważ $480\text{ dag} < 500\text{ dag}$ ($5\text{ kg}$), torba **wytrzyma** (zostało $20\text{ dag}$ zapasu).'
+steps:
+  - label: 'Krok 1 – Zamiana wszystkich mas na dekagramy'
+    text: 'Ziemniaki: $200\text{ dag}$, jabłka: $150\text{ dag}$, marchew: $60\text{ dag}$, masło: $20\text{ dag}$, makaron: $50\text{ dag}$.'
+    eq: '200\text{ dag} + 150\text{ dag} + 60\text{ dag} + 20\text{ dag} + 50\text{ dag}'
+    op: 'Dodajemy wszystkie składniki w tej samej jednostce'
+    why: 'Dopiero gdy wszystkie masy są zapisane w dekagramach, możemy je bezpiecznie zsumować.'
+  - label: 'Krok 2 – Łączna masa zakupów'
+    eq: '480\text{ dag}'
+    note: 'To dokładnie $4\text{ kg } 80\text{ dag}$.'
+    op: 'Porównujemy z udźwigiem torby ($5\text{ kg} = 500\text{ dag}$)'
+    why: 'Sprawdzamy, czy łączna masa jest mniejsza niż $500\text{ dag}$.'
+  - label: 'Krok 3 – Porównanie z udźwigiem torby'
+    eq: '480\text{ dag} < 500\text{ dag}'
+result: 'Torba **wytrzyma** – zakupy ważą **$4\text{ kg } 80\text{ dag}$**, więc zostało jeszcze **$20\text{ dag}$** zapasu.'
 ```
 
 ```reveal
 title: Zadanie 3 – sprawdzamy paragon z warzywniaka
 prompt: 'Pola kupiła: 2 kg pomidorów po 8 zł za kg, 50 dag ogórków po 10 zł za kg oraz 25 dag malin po 24 zł za kg. Podała kasjerce banknot 50 zł. Ile reszty powinna otrzymać?'
 hint: Policz koszt każdego produktu osobno, dodaj wszystkie kwoty i odejmij od 50 zł.
-answer: 'Pomidory: $2 \cdot 8\text{ zł} = 16\text{ zł}$. Ogórki ($50\text{ dag} = \frac{1}{2}\text{ kg}$): $10\text{ zł} : 2 = 5\text{ zł}$. Maliny ($25\text{ dag} = \frac{1}{4}\text{ kg}$): $24\text{ zł} : 4 = 6\text{ zł}$. Razem: $16 + 5 + 6 = 27\text{ zł}$. Reszta: $50\text{ zł} - 27\text{ zł} = \mathbf{23\text{ zł}}$.'
+steps:
+  - label: 'Krok 1 – Koszt pomidorów ($2\text{ kg}$ po $8\text{ zł}$)'
+    eq: '2 \cdot 8\text{ zł} = 16\text{ zł}'
+    op: 'Obliczamy koszt ogórków ($50\text{ dag} = \frac{1}{2}\text{ kg}$)'
+    why: 'Za pół kilograma płacimy dokładnie połowę ceny za kilogram.'
+  - label: 'Krok 2 – Koszt ogórków'
+    eq: '10\text{ zł} : 2 = 5\text{ zł}'
+    op: 'Obliczamy koszt malin ($25\text{ dag} = \frac{1}{4}\text{ kg}$)'
+    why: 'Za ćwierć kilograma płacimy jedną czwartą ceny za kilogram.'
+  - label: 'Krok 3 – Koszt malin'
+    eq: '24\text{ zł} : 4 = 6\text{ zł}'
+    op: 'Dodajemy ceny wszystkich trzech produktów'
+    why: 'Poznamy w ten sposób łączną kwotę do zapłaty przy kasie.'
+  - label: 'Krok 4 – Razem do zapłaty'
+    eq: '16\text{ zł} + 5\text{ zł} + 6\text{ zł} = 27\text{ zł}'
+    op: 'Odejmujemy kwotę rachunku od banknotu $50\text{ zł}$'
+    why: 'Różnica to reszta, którą powinna wydać kasjerka.'
+  - label: 'Krok 5 – Obliczenie reszty'
+    eq: '50\text{ zł} - 27\text{ zł} = 23\text{ zł}'
+result: 'Pola powinna otrzymać **$23\text{ zł}$** reszty.'
 ```
 
 ## Sprawdź się
@@ -281,7 +325,18 @@ questions:
       - text: '70 dag'
         feedback: 70 dag zużyjemy – pytanie brzmi, ile zostanie w torebce!
       - text: '3 dag'
-    explanation: 'Na 2 blachy trzeba $2 \cdot 35\text{ dag} = 70\text{ dag}$. Z $1\text{ kg}$ ($100\text{ dag}$) zostanie $100 - 70 = 30\text{ dag}$.'
+    explanation: |
+      Najpierw obliczamy, ile mąki potrzeba na $2$ blachy:
+
+      $$
+      2 \cdot 35\text{ dag} = 70\text{ dag}
+      $$
+
+      Następnie odejmujemy tę ilość od $1\text{ kg}$, czyli $100\text{ dag}$:
+
+      $$
+      100\text{ dag} - 70\text{ dag} = 30\text{ dag}
+      $$
   - question: Paczka rodzynek 200 g kosztuje 5 zł, a paczka 500 g kosztuje 14 zł. Który zakup jest bardziej opłacalny?
     options:
       - text: 'Paczka 200 g (za 1 kg wyjdzie 25 zł, a z dużej paczki 28 zł).'
@@ -289,7 +344,20 @@ questions:
       - text: 'Paczka 500 g, bo większe opakowania są zawsze tańsze.'
         feedback: 'Uwaga – nie zawsze! Sprawdź cenę za 1 kg obu paczek: 5 · 5 zł = 25 zł oraz 2 · 14 zł = 28 zł.'
       - text: 'Oba opakowania kosztują tyle samo za kilogram.'
-    explanation: 'W 1 kg mieści się 5 paczek po 200 g ($5 \cdot 5\text{ zł} = 25\text{ zł}$) albo 2 paczki po 500 g ($2 \cdot 14\text{ zł} = 28\text{ zł}$). Mniejsze opakowanie wychodzi taniej!'
+    explanation: |
+      Porównujemy koszt za $1\text{ kg}$ ($1000\text{ g}$). W kilogramie mieści się $5$ paczek po $200\text{ g}$:
+
+      $$
+      5 \cdot 5\text{ zł} = 25\text{ zł}
+      $$
+
+      Albo $2$ paczki po $500\text{ g}$:
+
+      $$
+      2 \cdot 14\text{ zł} = 28\text{ zł}
+      $$
+
+      Mniejsze opakowanie wychodzi taniej o $3\text{ zł}$ na kilogramie!
   - question: 'Słoik miodu waży łącznie 650 g. Na etykiecie widnieje napis „Masa netto: 400 g”. Ile waży sam pusty słoik z pokrywką?'
     options:
       - text: '250 g'

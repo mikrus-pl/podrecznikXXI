@@ -27,7 +27,9 @@ Zanim przejdziesz do sprawdzianu, rzuć okiem na dwie najważniejsze „mapy” 
 kind: zapamietaj
 title: Schodki jednostek pola – skok co 100
 text: |-
-  $$\text{mm}^2 \xleftrightarrow{\cdot 100} \text{cm}^2 \xleftrightarrow{\cdot 100} \text{dm}^2 \xleftrightarrow{\cdot 100} \text{m}^2 \xleftrightarrow{\cdot 100} \text{a} \xleftrightarrow{\cdot 100} \text{ha} \xleftrightarrow{\cdot 100} \text{km}^2$$
+  $$
+  \text{mm}^2 \xleftrightarrow{\cdot 100} \text{cm}^2 \xleftrightarrow{\cdot 100} \text{dm}^2 \xleftrightarrow{\cdot 100} \text{m}^2 \xleftrightarrow{\cdot 100} \text{a} \xleftrightarrow{\cdot 100} \text{ha} \xleftrightarrow{\cdot 100} \text{km}^2
+  $$
 
   - $1\ \text{m}^2 = 10\,000\ \text{cm}^2$
   - $1\ \text{a} = 100\ \text{m}^2$
@@ -89,30 +91,59 @@ Spróbuj rozwiązać te trzy zadania samodzielnie na kartce, zanim odsłonisz od
 title: Rozgrzewka 1 – pole i obwód trapezu równoramiennego
 prompt: 'Trapez równoramienny ma podstawy długości $14\ \text{cm}$ i $8\ \text{cm}$, ramiona po $5\ \text{cm}$ oraz wysokość $4\ \text{cm}$. Oblicz jego obwód i pole.'
 hint: 'Do obwodu dodaj wszystkie cztery boki (pamiętaj o dwóch ramionach po $5\ \text{cm}$). Do pola użyj tylko podstaw i wysokości.'
-answer: |-
-  - Obwód: $Obw = 14 + 8 + 5 + 5 = 32\ \text{cm}$.
-  - Pole: $P = \frac{(14 + 8) \cdot 4}{2} = \frac{22 \cdot 4}{2} = 22 \cdot 2 = 44\ \text{cm}^2$.
+steps:
+  - label: 'Krok 1 – Obwód trapezu'
+    eq: 'Obw = 14 + 8 + 5 + 5 = 32\ \text{cm}'
+    note: 'Do obwodu dodajemy obie podstawy i oba równe ramiona.'
+  - label: 'Krok 2 – Podstawienie danych do wzoru na pole trapezu'
+    eq: 'P = \frac{(14 + 8) \cdot 4}{2}'
+    op: 'Dodajemy długości podstaw w nawiasie ($14 + 8$)'
+    why: 'We wzorze na pole trapezu zawsze najpierw wyznaczamy sumę podstaw.'
+  - eq: 'P = \frac{22 \cdot 4}{2}'
+    op: 'Skracamy $4$ i $2$ przez $2$'
+    why: 'Dzielenie $4 : 2 = 2$ pozwala szybko policzyć iloczyn w pamięci.'
+  - eq: 'P = 22 \cdot 2 = 44\ \text{cm}^2'
+result: 'Obwód trapezu wynosi **$32\ \text{cm}$**, a jego pole to **$44\ \text{cm}^2$**.'
 ```
 
 ```reveal
 title: Rozgrzewka 2 – trawnik wokół stawu
 prompt: 'Ogród ma kształt kwadratu o boku $30\ \text{m}$. Wewnątrz wykopano prostokątny staw o wymiarach $12\ \text{m}$ na $10\ \text{m}$, a kamienna ścieżka zajmuje $80\ \text{m}^2$. Resztę ogrodu stanowi trawnik. Ile arów zajmuje trawnik?'
 hint: 'Od pola całego kwadratu odejmij pole stawu oraz pole ścieżki, a na końcu podziel wynik przez $100$.'
-answer: |-
-  - Pole całego ogrodu: $30 \cdot 30 = 900\ \text{m}^2$.
-  - Pole stawu: $12 \cdot 10 = 120\ \text{m}^2$.
-  - Pole trawnika: $900 - 120 - 80 = 700\ \text{m}^2$.
-  - W arach: $700 : 100 = 7\ \text{a}$.
+steps:
+  - label: 'Krok 1 – Pole całego ogrodu i pole stawu'
+    eq: '\begin{aligned} P_{\text{ogrodu}} &= 30 \cdot 30 = 900\ \text{m}^2 \\ P_{\text{stawu}} &= 12 \cdot 10 = 120\ \text{m}^2 \end{aligned}'
+    op: 'Odejmujemy pole stawu i pole ścieżki od pola całego ogrodu'
+    why: 'Trawnik zajmuje tę część ogrodu, na której nie ma stawu ani kamiennej ścieżki.'
+  - label: 'Krok 2 – Pole trawnika w metrach kwadratowych'
+    eq: 'P_{\text{trawnika}} = 900 - 120 - 80'
+    op: 'Wykonujemy odejmowanie'
+    why: 'Łącznie staw i ścieżka zajmują $120 + 80 = 200\ \text{m}^2$, więc $900 - 200 = 700\ \text{m}^2$.'
+  - eq: 'P_{\text{trawnika}} = 700\ \text{m}^2'
+    op: 'Zamieniamy metry kwadratowe na ary (dzielimy przez $100$)'
+    why: 'Jeden ar to $100\ \text{m}^2$, więc dzielenie przez $100$ podaje pole w arach.'
+  - label: 'Krok 3 – Pole trawnika w arach'
+    eq: '700 : 100 = 7\ \text{a}'
+result: 'Trawnik zajmuje dokładnie **$7$ arów**.'
 ```
 
 ```reveal
 title: Rozgrzewka 3 – brakująca przekątna rombu
 prompt: 'Pole rombu wynosi $48\ \text{cm}^2$, a jedna z jego przekątnych ma długość $12\ \text{cm}$. Oblicz długość drugiej przekątnej.'
 hint: 'Podstaw dane do wzoru $\frac{12 \cdot f}{2} = 48$ i rozwiąż równanie.'
-answer: |-
-  $$\frac{12 \cdot f}{2} = 48 \implies 6 \cdot f = 48 \implies f = 8\ \text{cm}$$
-
-  Sprawdzenie: $\frac{12 \cdot 8}{2} = 48\ \text{cm}^2$.
+steps:
+  - label: 'Krok 1 – Podstawienie danych do wzoru na pole rombu'
+    eq: '\frac{12 \cdot f}{2} = 48'
+    op: 'Skracamy $12$ i $2$ przez $2$'
+    why: 'Połowa z $12$ to $6$, więc od razu pozbywamy się kreski ułamkowej.'
+  - label: 'Krok 2 – Uproszczenie równania'
+    eq: '6 \cdot f = 48'
+    op: 'Dzielimy obie strony przez $6$'
+    why: 'Dzielenie przez liczbę stojącą przy niewiadomej $f$ wyznacza drugą przekątną.'
+  - label: 'Krok 3 – Długość drugiej przekątnej'
+    eq: 'f = 8\ \text{cm}'
+    note: 'Sprawdzenie: $\frac{12 \cdot 8}{2} = 48\ \text{cm}^2$.'
+result: 'Druga przekątna rombu ma długość **$8\ \text{cm}$**.'
 ```
 
 ## Sprawdzian: pola wielokątów i jednostki pola
@@ -132,7 +163,18 @@ questions:
         feedback: 'Wysokość $4\ \text{cm}$ pada na bok długości $8\ \text{cm}$, a nie na bok $5\ \text{cm}$.'
       - text: 'Pole $32\ \text{cm}^2$, obwód $24\ \text{cm}$'
         feedback: 'Sprawdź obwód: $2 \cdot 8 + 2 \cdot 5 = 16 + 10 = 26\ \text{cm}$.'
-    explanation: 'Pole to $8 \cdot 4 = 32\ \text{cm}^2$, a obwód to $2 \cdot 8 + 2 \cdot 5 = 26\ \text{cm}$.'
+    explanation: |
+      Pole obliczamy, mnożąc dłuższy bok przez wysokość opuszczoną na ten bok:
+
+      $$
+      P = 8 \cdot 4 = 32\ \text{cm}^2
+      $$
+
+      Obwód to suma wszystkich czterech boków:
+
+      $$
+      Obw = 2 \cdot 8 + 2 \cdot 5 = 26\ \text{cm}
+      $$
   - question: 'Podstawa trójkąta rozwartokątnego ma długość $14\ \text{cm}$, a wysokość opuszczona na przedłużenie tej podstawy wynosi $5\ \text{cm}$. Jakie jest pole tego trójkąta?'
     options:
       - text: '$35\ \text{cm}^2$'
@@ -142,7 +184,16 @@ questions:
       - text: '$19\ \text{cm}^2$'
       - text: 'Nie da się obliczyć, bo wysokość leży poza trójkątem'
         feedback: 'Wzór $P = \frac{a \cdot h}{2}$ działa identycznie dla każdego trójkąta – nawet gdy wysokość pada na przedłużenie boku.'
-    explanation: 'Obliczamy $P = \frac{14 \cdot 5}{2} = 7 \cdot 5 = 35\ \text{cm}^2$.'
+    explanation: |
+      Wstawiamy podstawę i wysokość do wzoru na pole trójkąta, a potem skracamy $14$ przez $2$:
+
+      $$
+      P = \frac{14 \cdot 5}{2}
+      $$
+
+      $$
+      P = 7 \cdot 5 = 35\ \text{cm}^2
+      $$
   - question: 'Przekątne rombu mają długości $6\ \text{dm}$ i $80\ \text{cm}$. Ile wynosi pole tego rombu wyrażone w decymetrach kwadratowych?'
     options:
       - text: '$24\ \text{dm}^2$'
@@ -152,7 +203,18 @@ questions:
       - text: '$48\ \text{dm}^2$'
         feedback: 'Zapomniano o podzieleniu iloczynu przekątnych przez $2$.'
       - text: '$2{,}4\ \text{dm}^2$'
-    explanation: 'Zamieniamy $80\ \text{cm} = 8\ \text{dm}$. Pole rombu to $\frac{6 \cdot 8}{2} = 24\ \text{dm}^2$.'
+    explanation: |
+      Najpierw ujednolicamy jednostki:
+
+      $$
+      80\ \text{cm} = 8\ \text{dm}
+      $$
+
+      Teraz obliczamy pole rombu z przekątnych:
+
+      $$
+      P = \frac{6 \cdot 8}{2} = 24\ \text{dm}^2
+      $$
   - question: 'Trapez ma podstawy $7\ \text{m}$ i $13\ \text{m}$ oraz wysokość $6\ \text{m}$. Jakie jest jego pole?'
     options:
       - text: '$60\ \text{m}^2$'
@@ -161,7 +223,18 @@ questions:
         feedback: 'Podziel wynik przez $2$: pole trapezu to połowa pola równoległoboku o podstawie $7 + 13 = 20\ \text{m}$.'
       - text: '$46\ \text{m}^2$'
       - text: '$26\ \text{m}^2$'
-    explanation: 'Liczymy $P = \frac{(7 + 13) \cdot 6}{2} = \frac{20 \cdot 6}{2} = 10 \cdot 6 = 60\ \text{m}^2$.'
+    explanation: |
+      Dodajemy obie podstawy ($7 + 13 = 20$) i wstawiamy do wzoru na pole trapezu:
+
+      $$
+      P = \frac{20 \cdot 6}{2}
+      $$
+
+      Skracamy $20$ przez $2$ i mnożymy:
+
+      $$
+      P = 10 \cdot 6 = 60\ \text{m}^2
+      $$
   - question: 'Który zapis poprawnie wyraża powierzchnię $1{,}8\ \text{ha}$?'
     options:
       - text: '$180\ \text{a} = 18\,000\ \text{m}^2$'
@@ -171,7 +244,16 @@ questions:
       - text: '$180\ \text{a} = 1800\ \text{m}^2$'
         feedback: 'Każdy ar to $100\ \text{m}^2$, więc $180\ \text{a} = 180 \cdot 100 = 18\,000\ \text{m}^2$.'
       - text: '$1800\ \text{a} = 180\,000\ \text{m}^2$'
-    explanation: 'Każdy krok w lewo na schodkach to mnożenie przez $100$: $1{,}8\ \text{ha} = 180\ \text{a} = 18\,000\ \text{m}^2$.'
+    explanation: |
+      Każdy krok w lewo na schodkach jednostek pola mnoży liczbę przez $100$:
+
+      $$
+      1{,}8\ \text{ha} = 180\ \text{a}
+      $$
+
+      $$
+      180\ \text{a} = 18\,000\ \text{m}^2
+      $$
   - question: 'Działka ma kształt litery L: powstała przez wycięcie prostokąta $15\ \text{m}$ na $20\ \text{m}$ z narożnika prostokąta o wymiarach $40\ \text{m}$ na $30\ \text{m}$. Ile arów ma ta działka?'
     options:
       - text: '$9\ \text{a}$'
@@ -182,7 +264,22 @@ questions:
         feedback: 'Wycięty narożnik trzeba odjąć od dużego prostokąta, a nie dodać!'
       - text: '$12\ \text{a}$'
         feedback: '$12\ \text{a}$ to pole całego prostokąta przed wycięciem.'
-    explanation: 'Duży prostokąt ma $40 \cdot 30 = 1200\ \text{m}^2$, wycięcie ma $15 \cdot 20 = 300\ \text{m}^2$. Pozostaje $1200 - 300 = 900\ \text{m}^2 = 9\ \text{a}$.'
+    explanation: |
+      Obliczamy pole dużego prostokąta i wyciętego narożnika:
+
+      $$
+      40 \cdot 30 = 1200\ \text{m}^2, \qquad 15 \cdot 20 = 300\ \text{m}^2
+      $$
+
+      Odejmujemy wycięcie i zamieniamy $\text{m}^2$ na ary:
+
+      $$
+      1200 - 300 = 900\ \text{m}^2
+      $$
+
+      $$
+      900 : 100 = 9\ \text{a}
+      $$
   - question: 'Pole trójkąta wynosi $36\ \text{cm}^2$, a jego wysokość ma długość $9\ \text{cm}$. Ile wynosi podstawa tego trójkąta?'
     options:
       - text: '$8\ \text{cm}$'
@@ -191,7 +288,22 @@ questions:
         feedback: 'Sprawdź: $\frac{4 \cdot 9}{2} = 18\ \text{cm}^2$, a ma być $36\ \text{cm}^2$. Pamiętaj o mnożeniu pola przez $2$!'
       - text: '$16\ \text{cm}$'
       - text: '$27\ \text{cm}$'
-    explanation: 'Z równania $\frac{a \cdot 9}{2} = 36$ otrzymujemy $9a = 72$, skąd $a = 8\ \text{cm}$.'
+    explanation: |
+      Wstawiamy dane do wzoru na pole trójkąta:
+
+      $$
+      \frac{a \cdot 9}{2} = 36
+      $$
+
+      Mnożymy obie strony przez $2$, a potem dzielimy przez $9$:
+
+      $$
+      9a = 72
+      $$
+
+      $$
+      a = 8\ \text{cm}
+      $$
   - question: 'Trapez ma pole $55\ \text{cm}^2$, wysokość $5\ \text{cm}$ oraz jedną z podstaw równą $14\ \text{cm}$. Jaką długość ma druga podstawa?'
     options:
       - text: '$8\ \text{cm}$'
@@ -201,7 +313,26 @@ questions:
       - text: '$3\ \text{cm}$'
         feedback: 'Nie podzielono przez $2$ we wzorze na trapez w dobrym miejscu – sprawdź pole dla podstaw $14$ i $3$: $\frac{17 \cdot 5}{2} = 42{,}5 \neq 55$.'
       - text: '$11\ \text{cm}$'
-    explanation: 'Z równania $\frac{(14 + b) \cdot 5}{2} = 55$ mamy $(14 + b) \cdot 5 = 110$, czyli $14 + b = 22$, skąd $b = 8\ \text{cm}$.'
+    explanation: |
+      Podstawiamy dane do wzoru na pole trapezu i mnożymy obie strony przez $2$:
+
+      $$
+      \frac{(14 + b) \cdot 5}{2} = 55
+      $$
+
+      $$
+      (14 + b) \cdot 5 = 110
+      $$
+
+      Dzielimy przez $5$, a potem odejmujemy $14$:
+
+      $$
+      14 + b = 22
+      $$
+
+      $$
+      b = 8\ \text{cm}
+      $$
   - question: 'Kwadrat ma obwód $36\ \text{cm}$. Prostokąt o takim samym obwodzie ma jeden bok długości $12\ \text{cm}$. O ile $\text{cm}^2$ pole kwadratu jest większe od pola tego prostokąta?'
     options:
       - text: 'o $9\ \text{cm}^2$'
@@ -209,9 +340,26 @@ questions:
       - text: 'Oba mają takie samo pole, bo mają równy obwód'
         feedback: 'Równy obwód wcale nie oznacza równego pola! Policz oba pola osobno.'
       - text: 'o $18\ \text{cm}^2$'
-        feedback: 'Sprawdź drugi bok prostokąta: $2 \cdot 12 + 2b = 36 \implies 2b = 12 \implies b = 6\ \text{cm}$.'
+        feedback: 'Sprawdź drugi bok prostokąta: $2 \cdot 12 = 24$, zostaje $36 - 24 = 12$, więc drugi bok ma $12 : 2 = 6\ \text{cm}$.'
       - text: 'o $3\ \text{cm}^2$'
-    explanation: 'Bok kwadratu to $36 : 4 = 9\ \text{cm}$, więc $P_{\text{kw}} = 9 \cdot 9 = 81\ \text{cm}^2$. Drugi bok prostokąta to $(36 - 24) : 2 = 6\ \text{cm}$, więc $P_{\text{pr}} = 12 \cdot 6 = 72\ \text{cm}^2$. Różnica wynosi $81 - 72 = 9\ \text{cm}^2$.'
+    explanation: |
+      Bok kwadratu wynosi $36 : 4 = 9\ \text{cm}$, więc jego pole to:
+
+      $$
+      P_{\text{kw}} = 9 \cdot 9 = 81\ \text{cm}^2
+      $$
+
+      Drugi bok prostokąta ma $(36 - 24) : 2 = 6\ \text{cm}$, więc jego pole to:
+
+      $$
+      P_{\text{pr}} = 12 \cdot 6 = 72\ \text{cm}^2
+      $$
+
+      Różnica pól wynosi:
+
+      $$
+      81 - 72 = 9\ \text{cm}^2
+      $$
 ```
 
 ## Podsumowanie i samoocena

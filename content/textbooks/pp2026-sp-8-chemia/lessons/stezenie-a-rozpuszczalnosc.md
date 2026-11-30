@@ -106,34 +106,51 @@ Wszystkie zadania z tego tematu dzielą się na dokładnie trzy rodzaje. Zobaczm
 
 ### Typ 1: Z rozpuszczalności obliczamy stężenie procentowe roztworu nasyconego
 
-**Przykład 1:** W temperaturze $20^\circ\text{C}$ rozpuszczalność chlorku sodu ($\text{NaCl}$) wynosi $R = 36\ \text{g}/100\ \text{g}$ wody. Jakie jest maksymalne stężenie procentowe wodnego roztworu soli kuchennej w $20^\circ\text{C}$ (czyli stężenie roztworu nasyconego)?
-
-1. **Odczytujemy skład wzorcowego roztworu:** $m_s = 36\ \text{g}$ soli, $m_{\text{wody}} = 100\ \text{g}$ wody.
-2. **Liczymy masę roztworu:** $m_r = 100\ \text{g} + 36\ \text{g} = 136\ \text{g}$.
-3. **Liczymy stężenie procentowe:**
-   $$c_p = \frac{36\ \text{g}}{136\ \text{g}} \cdot 100\% \approx 26{,}5\%$$
-
-**Odpowiedź:** Nasycony roztwór soli kuchennej w temperaturze pokojowej ma stężenie około **$26{,}5\%$** (dlatego w $20^\circ\text{C}$ nie da się sporządzić np. $30\%$ roztworu soli kuchennej!).
+```derivation
+title: 'Przykład 1 – Stężenie nasyconego roztworu soli kuchennej'
+intro: 'W temperaturze $20^\circ\text{C}$ rozpuszczalność chlorku sodu ($\text{NaCl}$) wynosi $R = 36\ \text{g}/100\ \text{g}$ wody. Jakie jest maksymalne stężenie procentowe wodnego roztworu soli kuchennej w $20^\circ\text{C}$ (czyli stężenie roztworu nasyconego)?'
+steps:
+  - label: 'Krok 1 – Odczytujemy skład porcji wzorcowej'
+    text: 'Z definicji rozpuszczalności w $100\ \text{g}$ wody rozpuszcza się maksymalnie $36\ \text{g}$ soli.'
+    eq: 'm_s = 36\ \text{g}, \qquad m_{\text{wody}} = 100\ \text{g}'
+    op: 'Dodajemy masę soli i masę wody'
+    why: 'We wzorze na stężenie procentowe dzielimy przez masę całego roztworu ($m_r$), a nie przez masę samej wody.'
+  - label: 'Krok 2 – Obliczamy masę roztworu nasyconego'
+    eq: 'm_r = 100\ \text{g} + 36\ \text{g} = 136\ \text{g}'
+    op: 'Podstawiamy $m_s = 36\ \text{g}$ i $m_r = 136\ \text{g}$ do wzoru na $c_p$'
+    why: 'Dzielenie masy soli przez masę całego roztworu i pomnożenie przez $100\%$ mówi nam, ile gramów soli przypada na $100\ \text{g}$ roztworu.'
+  - label: 'Krok 3 – Obliczamy stężenie procentowe'
+    eq: 'c_p = \frac{36\ \text{g}}{136\ \text{g}} \cdot 100\%'
+    op: 'Skracamy gramy, dzielimy $36$ przez $136$ i zaokrąglamy'
+    why: 'Iloraz $\frac{36}{136} \approx 0{,}2647$, więc po pomnożeniu przez $100\%$ i zaokrągleniu do jednego miejsca po przecinku otrzymujemy $26{,}5\%$.'
+  - eq: 'c_p \approx 26{,}5\%'
+result: 'Nasycony roztwór soli kuchennej w temperaturze pokojowej ma stężenie około **$26{,}5\%$** – dlatego w $20^\circ\text{C}$ nie da się sporządzić np. $30\%$ roztworu $\text{NaCl}$.'
+```
 
 ### Typ 2: Ze stężenia procentowego roztworu nasyconego obliczamy rozpuszczalność
 
 Tu w ogóle nie trzeba kuć nowego, trudnego wzoru! Wystarczy pomyśleć o **$100\ \text{g}$ roztworu nasyconego**.
 
-**Przykład 2:** Nasycony roztwór pewnej soli w temperaturze $50^\circ\text{C}$ ma stężenie procentowe $c_p = 40\%$. Oblicz rozpuszczalność tej soli w $50^\circ\text{C}$.
-
-```steps
-title: Jak policzyć rozpuszczalność R ze stężenia 40%?
+```derivation
+title: 'Przykład 2 – Jak policzyć rozpuszczalność R ze stężenia 40%?'
+intro: 'Nasycony roztwór pewnej soli w temperaturze $50^\circ\text{C}$ ma stężenie procentowe $c_p = 40\%$. Oblicz rozpuszczalność tej soli w $50^\circ\text{C}$.'
 steps:
-  - icon: '1'
-    title: 'Rozbij 100 g roztworu na substancję i wodę'
-    text: 'Skoro roztwór ma stężenie $40\%$, to w $100\ \text{g}$ tego roztworu znajduje się **$40\ \text{g}$ substancji** i dokładnie $100\ \text{g} - 40\ \text{g} = \mathbf{60\ \text{g}}$ **wody**.'
-  - icon: '2'
-    title: 'Ułóż proporcję na 100 g wody'
-    text: 'Wiemy, że $40\ \text{g}$ soli rozpuszcza się w $60\ \text{g}$ wody. Pytanie o rozpuszczalność brzmi: ile gramów soli ($R$) rozpuści się w $100\ \text{g}$ wody?'
-  - icon: '3'
-    title: 'Rozwiąż proporcję'
-    text: 'Liczymy: $R = \frac{40\ \text{g} \cdot 100\ \text{g}}{60\ \text{g}} = \frac{4000}{60}\ \text{g} \approx 66{,}7\ \text{g}$ na $100\ \text{g}$ wody.'
-done: 'Sprawdzenie intuicyjne: rozpuszczalność (66,7) jest większa niż stężenie procentowe (40%) – wszystko się zgadza!'
+  - label: 'Krok 1 – Rozbijamy 100 g roztworu na sól i wodę'
+    text: 'Skoro roztwór ma stężenie $40\%$, to w $100\ \text{g}$ tego roztworu jest $40\ \text{g}$ soli, a resztę stanowi woda:'
+    eq: 'm_{\text{wody}} = 100\ \text{g} - 40\ \text{g} = 60\ \text{g}'
+    op: 'Układamy proporcję na $100\ \text{g}$ wody'
+    why: 'Rozpuszczalność $R$ zawsze podajemy na dokładnie $100\ \text{g}$ wody, a my na razie wiemy, ile soli rozpuszcza się w $60\ \text{g}$ wody.'
+  - label: 'Krok 2 – Proporcja na 100 g wody'
+    text: 'Skoro $40\ \text{g}$ soli przypada na $60\ \text{g}$ wody, to na $100\ \text{g}$ wody przypada $R$ gramów soli:'
+    eq: '\frac{R}{100\ \text{g}} = \frac{40\ \text{g}}{60\ \text{g}}'
+    op: 'Mnożymy obie strony przez $100\ \text{g}$'
+    why: 'Dzięki temu po lewej stronie zostaje sama szukana rozpuszczalność $R$.'
+  - label: 'Krok 3 – Wyznaczamy R'
+    eq: 'R = \frac{40\ \text{g} \cdot 100\ \text{g}}{60\ \text{g}}'
+    op: 'Skracamy gramy i dzielimy $4000$ przez $60$'
+    why: 'Po skróceniu zer zostaje $400 : 6 = 66{,}666\dots$, co zaokrąglamy do jednego miejsca po przecinku.'
+  - eq: 'R \approx 66{,}7\ \text{g}'
+result: 'Rozpuszczalność tej soli w $50^\circ\text{C}$ wynosi około **$66{,}7\ \text{g}/100\ \text{g}$ wody**. Sprawdzenie intuicyjne: liczba $R$ ($66{,}7$) jest większa niż $c_p$ ($40\%$) – wszystko się zgadza!'
 ```
 
 *(Jeśli wolisz korzystać z gotowego przekształconego wzoru, prowadzi on do tego samego rachunku: $R = \frac{c_p \cdot 100}{100\% - c_p}$, gdzie $100\% - c_p$ oznacza właśnie udział procentowy wody!)*
@@ -142,27 +159,56 @@ done: 'Sprawdzenie intuicyjne: rozpuszczalność (66,7) jest większa niż stę�
 
 Często znamy rozpuszczalność $R$ z tabeli, a mamy odpowiedzieć, ile gramów soli i ile gramów wody siedzi w konkretnej porcji roztworu nasyconego – na przykład w $250\ \text{g}$ albo w $410\ \text{g}$.
 
-**Przykład 3A (okrągły mnożnik):** W temperaturze $40^\circ\text{C}$ rozpuszczalność pewnej soli wynosi $R = 25\ \text{g}/100\ \text{g}$ wody. Oblicz masę soli i masę wody w **$250\ \text{g}$** roztworu nasyconego.
+```derivation
+title: 'Przykład 3A – Skład 250 g roztworu nasyconego (okrągły mnożnik)'
+intro: 'W temperaturze $40^\circ\text{C}$ rozpuszczalność pewnej soli wynosi $R = 25\ \text{g}/100\ \text{g}$ wody. Oblicz masę soli i masę wody w **$250\ \text{g}$** roztworu nasyconego.'
+steps:
+  - label: 'Krok 1 – Budujemy porcję wzorcową'
+    text: 'Z definicji rozpuszczalności łączymy $100\ \text{g}$ wody z $25\ \text{g}$ soli:'
+    eq: '100\ \text{g}\ \text{wody} + 25\ \text{g}\ \text{soli} = 125\ \text{g}\ \text{roztworu}'
+    op: 'Sprawdzamy, ile porcji wzorcowych mieści się w $250\ \text{g}$'
+    why: 'Każda porcja tego samego roztworu nasyconego ma identyczny udział soli i wody, więc wystarczy znaleźć mnożnik.'
+  - label: 'Krok 2 – Wyznaczamy mnożnik porcji'
+    eq: '\frac{250\ \text{g}}{125\ \text{g}} = 2'
+    op: 'Mnożymy masę soli z porcji wzorcowej przez $2$'
+    why: 'Nasza porcja jest dokładnie $2$ razy większa od wzorcowej, więc mieści $2$ razy więcej soli.'
+  - label: 'Krok 3 – Obliczamy masę soli'
+    eq: 'm_s = 2 \cdot 25\ \text{g} = 50\ \text{g}'
+    op: 'Mnożymy masę wody z porcji wzorcowej przez $2$'
+    why: 'Tak samo podwajamy masę wody – możemy też odjąć $250\ \text{g} - 50\ \text{g}$ i dostaniemy ten sam wynik.'
+  - label: 'Krok 4 – Obliczamy masę wody'
+    eq: 'm_{\text{wody}} = 2 \cdot 100\ \text{g} = 200\ \text{g}'
+    note: 'Sprawdzenie: $50\ \text{g} + 200\ \text{g} = 250\ \text{g}$.'
+result: 'W $250\ \text{g}$ roztworu nasyconego znajduje się **$50\ \text{g}$ soli** i **$200\ \text{g}$ wody**.'
+```
 
-1. **Z definicji $R$ budujemy „porcję wzorcową”:**
-   $$100\ \text{g}\ \text{wody} + 25\ \text{g}\ \text{soli} = 125\ \text{g}\ \text{roztworu nasyconego}$$
-2. **Sprawdzamy, ile razy większa jest nasza porcja:**
-   $$\frac{250\ \text{g}}{125\ \text{g}} = 2$$
-3. **Mnożymy oba składniki przez $2$:**
-   $$m_s = 2 \cdot 25\ \text{g} = 50\ \text{g}, \qquad m_{\text{wody}} = 2 \cdot 100\ \text{g} = 200\ \text{g}$$
-   *(Sprawdzenie: $50\ \text{g} + 200\ \text{g} = 250\ \text{g}$!)*
-
-**Przykład 3B (z proporcji):** W temperaturze $40^\circ\text{C}$ rozpuszczalność azotanu(V) potasu ($\text{KNO}_3$) wynosi $R = 64\ \text{g}/100\ \text{g}$ wody. Oblicz masę $\text{KNO}_3$ i masę wody zawarte w **$410\ \text{g}$** nasyconego roztworu tej soli.
-
-1. **Porcja wzorcowa:** $100\ \text{g}\ \text{wody} + 64\ \text{g}\ \text{soli} = 164\ \text{g}\ \text{roztworu nasyconego}$.
-2. **Proporcja dla masy soli ($m_s$):**
-   - w $164\ \text{g}$ roztworu nasyconego jest $64\ \text{g}$ $\text{KNO}_3$,
-   - w $410\ \text{g}$ roztworu nasyconego jest $m_s$ $\text{KNO}_3$.
-   $$m_s = \frac{410\ \text{g} \cdot 64\ \text{g}}{164\ \text{g}} = 2{,}5 \cdot 64\ \text{g} = 160\ \text{g}$$
-3. **Masa wody ($m_{\text{wody}}$):**
-   $$m_{\text{wody}} = 410\ \text{g} - 160\ \text{g} = 250\ \text{g}$$
-
-**Odpowiedź:** W $410\ \text{g}$ roztworu nasyconego znajduje się **$160\ \text{g}$ $\text{KNO}_3$** i **$250\ \text{g}$ wody**.
+```derivation
+title: 'Przykład 3B – Skład 410 g nasyconego roztworu KNO₃ (z proporcji)'
+intro: 'W temperaturze $40^\circ\text{C}$ rozpuszczalność azotanu(V) potasu ($\text{KNO}_3$) wynosi $R = 64\ \text{g}/100\ \text{g}$ wody. Oblicz masę $\text{KNO}_3$ i masę wody zawarte w **$410\ \text{g}$** nasyconego roztworu tej soli.'
+steps:
+  - label: 'Krok 1 – Masa porcji wzorcowej'
+    text: 'Z definicji rozpuszczalności budujemy porcję wzorcową z $100\ \text{g}$ wody i $64\ \text{g}$ soli:'
+    eq: '100\ \text{g}\ \text{wody} + 64\ \text{g}\ \text{soli} = 164\ \text{g}\ \text{roztworu}'
+    op: 'Układamy proporcję dla masy soli $m_s$'
+    why: 'W $164\ \text{g}$ roztworu nasyconego jest $64\ \text{g}$ $\text{KNO}_3$, a my szukamy masy $m_s$ soli zawartej w $410\ \text{g}$ tego roztworu.'
+  - label: 'Krok 2 – Proporcja dla masy soli'
+    eq: '\frac{m_s}{410\ \text{g}} = \frac{64\ \text{g}}{164\ \text{g}}'
+    op: 'Mnożymy obie strony przez $410\ \text{g}$'
+    why: 'Zostawiamy szukaną masę $m_s$ samą po lewej stronie równania.'
+  - label: 'Krok 3 – Wyznaczamy masę soli'
+    eq: 'm_s = \frac{410\ \text{g} \cdot 64\ \text{g}}{164\ \text{g}}'
+    op: 'Dzielimy $410$ przez $164$'
+    why: 'Iloraz $\frac{410}{164} = 2{,}5$ jest dokładny – nasza porcja to $2{,}5$ porcji wzorcowej.'
+  - eq: 'm_s = 2{,}5 \cdot 64\ \text{g}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Dwa razy $64$ to $128$, a połowa z $64$ to $32$; razem $128 + 32 = 160$.'
+  - eq: 'm_s = 160\ \text{g}'
+    op: 'Odejmujemy masę soli od masy całego roztworu'
+    why: 'Cały roztwór waży $410\ \text{g}$ i składa się tylko z soli i wody, więc różnica daje masę wody.'
+  - label: 'Krok 4 – Obliczamy masę wody'
+    eq: 'm_{\text{wody}} = 410\ \text{g} - 160\ \text{g} = 250\ \text{g}'
+result: 'W $410\ \text{g}$ roztworu nasyconego znajduje się **$160\ \text{g}$ $\text{KNO}_3$** i **$250\ \text{g}$ wody**.'
+```
 
 ## Tabela szybkiej kontroli – zapamiętaj te pary!
 
@@ -187,21 +233,63 @@ text: 'Dokładnie wtedy, gdy w $100\ \text{g}$ wody rozpuszcza się **$100\ \tex
 title: 'Zadanie 1 (Typ 1: z rozpuszczalności do stężenia) – gorący roztwór KNO₃'
 prompt: 'W temperaturze $60^\circ\text{C}$ rozpuszczalność azotanu(V) potasu ($\text{KNO}_3$) wynosi $110\ \text{g}/100\ \text{g}$ wody. Oblicz stężenie procentowe roztworu nasyconego $\text{KNO}_3$ w tej temperaturze (wynik zaokrąglij do jednego miejsca po przecinku).'
 hint: 'Masa roztworu wzorcowego to $100\ \text{g} + 110\ \text{g} = 210\ \text{g}$. Podziel $110$ przez $210$ i pomnóż przez $100\%$.'
-answer: '1. Masa roztworu nasyconego: $m_r = 100\ \text{g} + 110\ \text{g} = 210\ \text{g}$. 2. Stężenie procentowe: $c_p = \frac{110\ \text{g}}{210\ \text{g}} \cdot 100\% \approx 52{,}4\%$. Odpowiedź: Stężenie roztworu nasyconego wynosi około **$52{,}4\%$**.'
+steps:
+  - label: 'Krok 1 – Masa porcji wzorcowej roztworu'
+    text: 'Z definicji rozpuszczalności w $100\ \text{g}$ wody rozpuszcza się $110\ \text{g}$ soli $\text{KNO}_3$.'
+    eq: 'm_r = 100\ \text{g} + 110\ \text{g} = 210\ \text{g}'
+    op: 'Podstawiamy $m_s = 110\ \text{g}$ i $m_r = 210\ \text{g}$ do wzoru na $c_p$'
+    why: 'Stężenie procentowe zawsze liczymy względem masy całego roztworu ($m_r$), a nie samej wody.'
+  - label: 'Krok 2 – Obliczamy stężenie procentowe'
+    eq: 'c_p = \frac{110\ \text{g}}{210\ \text{g}} \cdot 100\%'
+    op: 'Skracamy gramy, dzielimy $110$ przez $210$ i zaokrąglamy'
+    why: 'Po skróceniu zer otrzymujemy $\frac{11}{21} \approx 0{,}5238$, czyli po pomnożeniu przez $100\%$ około $52{,}4\%$.'
+  - eq: 'c_p \approx 52{,}4\%'
+result: 'Stężenie procentowe roztworu nasyconego $\text{KNO}_3$ w $60^\circ\text{C}$ wynosi około **$52{,}4\%$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 (Typ 2: ze stężenia do rozpuszczalności) – wyznaczamy R'
 prompt: 'W temperaturze $30^\circ\text{C}$ stężenie procentowe nasyconego roztworu pewnej soli wynosi $25\%$. Oblicz rozpuszczalność tej soli w $30^\circ\text{C}$ (wynik podaj z dokładnością do jednego miejsca po przecinku).'
 hint: 'W $100\ \text{g}$ roztworu $25\%$ jest $25\ \text{g}$ soli i $75\ \text{g}$ wody. Policz z proporcji, ile soli przypada na $100\ \text{g}$ wody!'
-answer: '1. W $100\ \text{g}$ roztworu nasyconego znajduje się $25\ \text{g}$ soli i $100\ \text{g} - 25\ \text{g} = 75\ \text{g}$ wody. 2. Proporcja: $25\ \text{g}$ soli przypada na $75\ \text{g}$ wody, więc na $100\ \text{g}$ wody przypada $R = \frac{25\ \text{g} \cdot 100\ \text{g}}{75\ \text{g}} \approx 33{,}3\ \text{g}$. Odpowiedź: Rozpuszczalność wynosi około **$33{,}3\ \text{g}/100\ \text{g}$ wody**.'
+steps:
+  - label: 'Krok 1 – Skład 100 g roztworu nasyconego'
+    text: 'W $100\ \text{g}$ roztworu o stężeniu $25\%$ znajduje się $25\ \text{g}$ soli. Obliczamy masę wody:'
+    eq: 'm_{\text{wody}} = 100\ \text{g} - 25\ \text{g} = 75\ \text{g}'
+    op: 'Układamy proporcję na $100\ \text{g}$ wody'
+    why: 'Rozpuszczalność $R$ zawsze podajemy na dokładnie $100\ \text{g}$ wody, a my znamy masę soli przypadającą na $75\ \text{g}$ wody.'
+  - label: 'Krok 2 – Proporcja na 100 g wody'
+    eq: '\frac{R}{100\ \text{g}} = \frac{25\ \text{g}}{75\ \text{g}}'
+    op: 'Mnożymy obie strony przez $100\ \text{g}$'
+    why: 'Dzięki temu po lewej stronie zostaje samo $R$.'
+  - label: 'Krok 3 – Wyznaczamy rozpuszczalność R'
+    eq: 'R = \frac{25\ \text{g} \cdot 100\ \text{g}}{75\ \text{g}}'
+    op: 'Skracamy ułamek $\frac{25}{75} = \frac{1}{3}$ i dzielimy $100$ przez $3$'
+    why: 'Skrócenie przez $25$ daje proste dzielenie $100 : 3 = 33{,}333\dots$, które zaokrąglamy do jednego miejsca po przecinku.'
+  - eq: 'R \approx 33{,}3\ \text{g}'
+result: 'Rozpuszczalność tej soli w $30^\circ\text{C}$ wynosi około **$33{,}3\ \text{g}/100\ \text{g}$ wody**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 (Typ 3: porcja roztworu nasyconego) – skład 300 g roztworu'
 prompt: 'Rozpuszczalność pewnej soli w temperaturze $40^\circ\text{C}$ wynosi $R = 50\ \text{g}/100\ \text{g}$ wody. Oblicz masę soli i masę wody zawarte w $300\ \text{g}$ roztworu nasyconego tej soli w $40^\circ\text{C}$.'
 hint: 'Z $100\ \text{g}$ wody i $50\ \text{g}$ soli powstaje $150\ \text{g}$ roztworu nasyconego. Ile takich porcji mieści się w $300\ \text{g}$?'
-answer: '1. Porcja wzorcowa: $100\ \text{g}$ wody $+ 50\ \text{g}$ soli $= 150\ \text{g}$ roztworu nasyconego. 2. Porcja $300\ \text{g}$ jest dokładnie $2$ razy większa ($300 : 150 = 2$). 3. Mnożymy oba składniki przez $2$: $m_s = 2 \cdot 50\ \text{g} = 100\ \text{g}$ soli oraz $m_{\text{wody}} = 2 \cdot 100\ \text{g} = 200\ \text{g}$ wody. Odpowiedź: W $300\ \text{g}$ roztworu jest **$100\ \text{g}$ soli** i **$200\ \text{g}$ wody**.'
+steps:
+  - label: 'Krok 1 – Masa porcji wzorcowej'
+    text: 'Z definicji rozpuszczalności $100\ \text{g}$ wody i $50\ \text{g}$ soli tworzą jedną porcję wzorcową:'
+    eq: '100\ \text{g}\ \text{wody} + 50\ \text{g}\ \text{soli} = 150\ \text{g}\ \text{roztworu}'
+    op: 'Sprawdzamy, ile porcji wzorcowych mieści się w $300\ \text{g}$'
+    why: 'Dzielenie docelowej masy roztworu przez masę porcji wzorcowej pokazuje, przez ile trzeba pomnożyć oba składniki.'
+  - label: 'Krok 2 – Porównujemy porcje'
+    eq: '\frac{300\ \text{g}}{150\ \text{g}} = 2'
+    op: 'Mnożymy masę soli z porcji wzorcowej przez $2$'
+    why: 'Skoro porcja roztworu jest $2$ razy większa, zawiera dokładnie $2$ razy więcej soli.'
+  - label: 'Krok 3 – Masa soli w 300 g roztworu'
+    eq: 'm_s = 2 \cdot 50\ \text{g} = 100\ \text{g}'
+    op: 'Mnożymy masę wody z porcji wzorcowej przez $2$'
+    why: 'Tak samo skalujemy masę wody (można też odjąć $300\ \text{g} - 100\ \text{g} = 200\ \text{g}$).'
+  - label: 'Krok 4 – Masa wody w 300 g roztworu'
+    eq: 'm_{\text{wody}} = 2 \cdot 100\ \text{g} = 200\ \text{g}'
+result: 'W $300\ \text{g}$ roztworu nasyconego znajduje się **$100\ \text{g}$ soli** i **$200\ \text{g}$ wody**.'
 ```
 
 ```flashcards
@@ -224,11 +312,23 @@ questions:
       - text: '37,5%'
         correct: true
       - text: '60%'
-        feedback: '60 g substancji rozpuszczono w 100 g wody, więc masa całego roztworu wynosi 160 g! Stężenie to (60 / 160) · 100% = 37,5%.'
+        feedback: '60 g substancji rozpuszczono w 100 g wody, więc masa całego roztworu wynosi 160 g, a nie 100 g!'
       - text: '40%'
-        feedback: 'Sprawdź obliczenie: masa roztworu to 100 g + 60 g = 160 g, a 60 : 160 = 0,375 = 37,5%.'
+        feedback: 'Sprawdź obliczenie: masa całego roztworu wynosi $160\ \text{g}$, a udział $60\ \text{g}$ w $160\ \text{g}$ to $37{,}5\%$.'
       - text: '62,5%'
         feedback: '62,5% to udział procentowy wody w tym roztworze (100 g / 160 g), a pytamy o stężenie soli.'
+    explanation: |
+      Najpierw obliczamy masę porcji wzorcowej roztworu nasyconego:
+
+      $$
+      m_r = 100\ \text{g} + 60\ \text{g} = 160\ \text{g}
+      $$
+
+      Następnie wyznaczamy stężenie procentowe:
+
+      $$
+      c_p = \frac{60\ \text{g}}{160\ \text{g}} \cdot 100\% = 37{,}5\%
+      $$
   - question: 'Roztwór nasycony pewnej substancji ma w temperaturze 20 °C stężenie procentowe 50%. Ile wynosi jej rozpuszczalność w tej temperaturze?'
     options:
       - text: '100 g/100 g wody'
@@ -237,6 +337,18 @@ questions:
         feedback: 'Jeśli R = 50 g/100 g wody, to w 150 g roztworu jest 50 g substancji, co daje tylko 33,3%, a nie 50%.'
       - text: '200 g/100 g wody'
         feedback: 'W roztworze 50% masa substancji jest równa masie wody (50 g na 50 g wody), więc na 100 g wody przypada dokładnie 100 g substancji.'
+    explanation: |
+      W $100\ \text{g}$ roztworu $50\%$ jest $50\ \text{g}$ substancji i dokładnie $50\ \text{g}$ wody:
+
+      $$
+      m_{\text{wody}} = 100\ \text{g} - 50\ \text{g} = 50\ \text{g}
+      $$
+
+      Aby otrzymać rozpuszczalność (na $100\ \text{g}$ wody), podwajamy masę substancji:
+
+      $$
+      R = 2 \cdot 50\ \text{g} = 100\ \text{g}
+      $$
   - question: 'Rozpuszczalność pewnej soli wynosi 40 g/100 g wody. Ile gramów soli i ile gramów wody znajduje się w 280 g roztworu nasyconego tej soli?'
     options:
       - text: '80 g soli i 200 g wody'
@@ -245,6 +357,22 @@ questions:
         feedback: '40% z 280 g to 112 g, ale R = 40 g/100 g wody NIE oznacza stężenia 40%! Masa porcji wzorcowej to 140 g, a 280 g to dokładnie 2 takie porcje.'
       - text: '40 g soli i 240 g wody'
         feedback: '40 g soli nasyca 100 g wody, co daje 140 g roztworu. W 280 g (dwa razy więcej) mieści się dwa razy więcej soli i dwa razy więcej wody.'
+    explanation: |
+      Najpierw obliczamy masę porcji wzorcowej:
+
+      $$
+      100\ \text{g}\ \text{wody} + 40\ \text{g}\ \text{soli} = 140\ \text{g}\ \text{roztworu}
+      $$
+
+      Porcja $280\ \text{g}$ jest dwa razy większa ($\frac{280\ \text{g}}{140\ \text{g}} = 2$), więc mnożymy oba składniki przez $2$:
+
+      $$
+      m_s = 2 \cdot 40\ \text{g} = 80\ \text{g}
+      $$
+
+      $$
+      m_{\text{wody}} = 2 \cdot 100\ \text{g} = 200\ \text{g}
+      $$
   - question: 'Które z poniższych zdań jest ZAWSZE prawdziwe dla każdego wodnego roztworu nasyconego?'
     options:
       - text: 'Wartość liczbowa stężenia procentowego $c_p$ jest mniejsza od wartości liczbowej rozpuszczalności $R$ (wyrażonej w $\text{g}/100\ \text{g}$ wody).'

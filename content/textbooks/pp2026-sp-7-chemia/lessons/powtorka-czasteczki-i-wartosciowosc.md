@@ -128,9 +128,40 @@ W nazwach związków dwupierwiastkowych:
 
 W tlenkach znamy wartościowość tlenu (**II**). Obliczamy łączny „budżet” wiązań tlenu i dzielimy go równo między atomy drugiego pierwiastka:
 
-- W $\text{Al}_2\text{O}_3$: 3 atomy tlenu × II = 6; dzielimy na 2 atomy glinu → $6 : 2 = 3$, czyli glin ma wartościowość **III**.
-- W $\text{SO}_3$: 3 atomy tlenu × II = 6; jest 1 atom siarki → $6 : 1 = 6$, czyli siarka ma wartościowość **VI**.
-- W $\text{P}_2\text{O}_5$: 5 atomów tlenu × II = 10; dzielimy na 2 atomy fosforu → $10 : 2 = 5$, czyli fosfor ma wartościowość **V**.
+```derivation
+title: Ustalanie wartościowości pierwiastka w tlenku krok po kroku
+intro: 'W tlenkach tlen ma zawsze wartościowość **II**. Najpierw mnożymy liczbę atomów tlenu przez $2$, a potem dzielimy wynik przez liczbę atomów drugiego pierwiastka.'
+steps:
+  - label: 'Przykład 1 – Tlenek glinu ($\text{Al}_2\text{O}_3$), wiązania tlenu'
+    text: 'Mamy $3$ atomy tlenu, każdy o wartościowości $2$:'
+    eq: '3 \cdot 2 = 6'
+    op: 'Dzielimy ten wynik równo na $2$ atomy glinu'
+    why: 'Łączna liczba wiązań od tlenu musi być równa łącznej liczbie wiązań od glinu.'
+  - label: 'Przykład 1 – Wartościowość glinu'
+    eq: '6 : 2 = 3'
+    note: 'Glin ma wartościowość **III**.'
+    op: 'Sprawdzamy podobnie tlenek siarki(VI) ($\text{SO}_3$)'
+    why: 'Tym razem cały „budżet” wiązań tlenu przypada na jeden atom siarki.'
+  - label: 'Przykład 2 – Tlenek siarki(VI) ($\text{SO}_3$), wiązania tlenu'
+    text: 'Mamy $3$ atomy tlenu o wartościowości $2$:'
+    eq: '3 \cdot 2 = 6'
+    op: 'Dzielimy przez $1$ atom siarki'
+    why: 'Brak indeksu przy symbolu $\text{S}$ oznacza, że w cząsteczce jest tylko jeden atom siarki.'
+  - label: 'Przykład 2 – Wartościowość siarki'
+    eq: '6 : 1 = 6'
+    note: 'Siarka ma wartościowość **VI**.'
+    op: 'Przechodzimy do tlenku fosforu(V) ($\text{P}_2\text{O}_5$)'
+    why: 'Ten sam dwuetapowy schemat działa także dla większych indeksów.'
+  - label: 'Przykład 3 – Tlenek fosforu(V) ($\text{P}_2\text{O}_5$), wiązania tlenu'
+    text: 'Mamy $5$ atomów tlenu o wartościowości $2$:'
+    eq: '5 \cdot 2 = 10'
+    op: 'Dzielimy równo na $2$ atomy fosforu'
+    why: 'Indeks $2$ przy symbolu $\text{P}$ mówi, że dziesięć wiązań rozkłada się po równo na dwa atomy fosforu.'
+  - label: 'Przykład 3 – Wartościowość fosforu'
+    eq: '10 : 2 = 5'
+    note: 'Fosfor ma wartościowość **V**.'
+result: 'Wartościowości odczytane ze wzorów: **Al (III)** w $\text{Al}_2\text{O}_3$, **S (VI)** w $\text{SO}_3$ oraz **P (V)** w $\text{P}_2\text{O}_5$.'
+```
 
 ```scene
 model: chemia/ukladanka-wartosciowosci
@@ -284,10 +315,34 @@ pairs:
 title: 'Trening 1: Ustal wzory, nazwy i jony'
 prompt: 'Wykonaj kolejno w zeszycie: (a) Zapisz wzór związku jonowego utworzonego z jonów $\text{Ca}^{2+}$ i $\text{Br}^-$ oraz podaj jego nazwę. (b) Wymień jony tworzące $\text{MgO}$ i $\text{K}_2\text{S}$. (c) Ustal wartościowość podkreślonego pierwiastka i podaj pełną nazwę związków: $\text{N}_2\text{O}_5$ (azot) oraz $\text{AlCl}_3$ (glin).'
 hint: 'W (a) suma ładunków musi dać 0. W (c) tlen ma zawsze II, a chlor w chlorkach ma I.'
-answer: |
-  - **(a)** Na jeden kation $\text{Ca}^{2+}$ przypadają dwa aniony $\text{Br}^-$ → wzór **$\text{CaBr}_2$**, nazwa: **bromek wapnia** (wapń z 2. grupy ma stałą wartościowość II, więc bez nawiasu).
-  - **(b)** $\text{MgO}$: kationy $\text{Mg}^{2+}$ i aniony $\text{O}^{2-}$ ($1 : 1$); $\text{K}_2\text{S}$: kationy $\text{K}^+$ i aniony $\text{S}^{2-}$ ($2 : 1$).
-  - **(c)** W $\text{N}_2\text{O}_5$: $(5 \cdot 2) : 2 = 5$, więc azot ma wartościowość **V** – **tlenek azotu(V)**. W $\text{AlCl}_3$: $3 \cdot 1 = 3$, więc glin ma wartościowość **III** – **chlorek glinu** (bez nawiasu).
+steps:
+  - label: 'Podpunkt (a) – Bilans ładunków dla $\text{Ca}^{2+}$ i $\text{Br}^-$'
+    text: 'Na jeden kation wapnia ($+2$) przypadają dwa aniony bromkowe (po $-1$), aby łączny ładunek wyniósł zero:'
+    eq: '(+2) + 2 \cdot (-1) = 0'
+    note: 'Wzór to **$\text{CaBr}_2$**, nazwa: **bromek wapnia** (wapń z grupy 2 ma stałą wartościowość II, więc bez nawiasu).'
+    op: 'W podpunkcie (b) odczytujemy jony budujące $\text{MgO}$ oraz $\text{K}_2\text{S}$'
+    why: 'Z indeksów oraz stałych ładunków metali grup 1 i 2 od razu wyznaczamy ładunki i stosunek jonów.'
+  - label: 'Podpunkt (b) – Jony w $\text{MgO}$ i $\text{K}_2\text{S}$'
+    eq: |
+      \begin{aligned}
+      \text{MgO}: &\; \text{Mg}^{2+} \;\text{i}\; \text{O}^{2-} \quad (1 : 1) \\
+      \text{K}_2\text{S}: &\; \text{K}^{+} \;\text{i}\; \text{S}^{2-} \quad (2 : 1)
+      \end{aligned}
+    op: 'W podpunkcie (c) obliczamy wartościowość azotu w $\text{N}_2\text{O}_5$'
+    why: 'Tlen ma stałą wartościowość II – mnożymy ją przez $5$ atomów tlenu, a potem dzielimy równo na $2$ atomy azotu.'
+  - label: 'Podpunkt (c) – Wartościowość azotu w $\text{N}_2\text{O}_5$'
+    eq: |
+      \begin{aligned}
+      5 \cdot 2 &= 10 \\
+      10 : 2 &= 5
+      \end{aligned}
+    note: 'Azot ma wartościowość **V**, więc pełna nazwa to **tlenek azotu(V)**.'
+    op: 'Wyznaczamy teraz wartościowość glinu w $\text{AlCl}_3$'
+    why: 'Chlor w chlorkach ma stałą wartościowość I – mnożymy ją przez $3$ atomy chloru i przypisujemy do jednego atomu glinu.'
+  - label: 'Podpunkt (c) – Wartościowość glinu w $\text{AlCl}_3$'
+    eq: '3 \cdot 1 = 3'
+    note: 'Glin ma stałą wartościowość **III** (grupa 13), więc w nazwie nie dopisujemy nawiasu: **chlorek glinu**.'
+result: '(a) **$\text{CaBr}_2$** – bromek wapnia; (b) $\text{Mg}^{2+}, \text{O}^{2-}$ ($1 : 1$) oraz $\text{K}^+, \text{S}^{2-}$ ($2 : 1$); (c) **tlenek azotu(V)** i **chlorek glinu**.'
 ```
 
 ```reveal
@@ -320,14 +375,34 @@ questions:
       - { text: '$\text{Al}_3\text{Cl}$', feedback: 'Uwaga na zamienione indeksy: trzy kationy $\text{Al}^{3+}$ miałyby ładunek $+9$ przeciwko $-1$!' }
       - { text: '$\text{AlCl}_3$', correct: true }
       - { text: '$\text{Al}_2\text{Cl}_3$', feedback: 'Dwa kationy $\text{Al}^{3+}$ to $+6$, a trzy $\text{Cl}^-$ to tylko $-3$.' }
-    explanation: 'Aby zrównoważyć jeden ładunek $+3$ kationu glinu, potrzeba dokładnie trzech anionów chlorkowych $\text{Cl}^-$ ($+3 + 3 \cdot (-1) = 0$) → $\text{AlCl}_3$.'
+    explanation: |
+      Aby zrównoważyć jeden ładunek $+3$ kationu glinu, potrzeba dokładnie trzech anionów chlorkowych $\text{Cl}^-$:
+
+      $$
+      (+3) + 3 \cdot (-1) = 0
+      $$
+
+      Stąd poprawny wzór sumaryczny to $\text{AlCl}_3$.
   - question: 'Jaką wartościowość ma siarka w tlenku o wzorze $\text{SO}_3$?'
     options:
       - { text: 'II', feedback: 'Wartościowość II ma tlen, a w $\text{SO}_3$ są aż trzy atomy tlenu na jeden atom siarki.' }
       - { text: 'III', feedback: 'Indeks 3 przy tlenie mnożymy jeszcze przez wartościowość tlenu (II): $3 \cdot 2 = 6$.' }
       - { text: 'IV', feedback: 'Wartościowość IV ma siarka w $\text{SO}_2$, a nie w $\text{SO}_3$.' }
       - { text: 'VI', correct: true }
-    explanation: 'Trzy atomy tlenu (każdy o wartościowości II) dają łączną sumę $3 \cdot 2 = 6$, która w całości przypada na 1 atom siarki → wartościowość VI.'
+    explanation: |
+      Trzy atomy tlenu (każdy o wartościowości II) dają łącznie $6$ wiązań:
+
+      $$
+      3 \cdot 2 = 6
+      $$
+
+      Dzielimy ten wynik przez $1$ atom siarki:
+
+      $$
+      6 : 1 = 6
+      $$
+
+      Siarka ma więc w $\text{SO}_3$ wartościowość **VI**.
   - question: 'Która nazwa związku dwupierwiastkowego jest zapisana POPRAWNIE?'
     options:
       - { text: 'tlenek sodu(I) dla $\text{Na}_2\text{O}$', feedback: 'Sód (1. grupa) ma stałą wartościowość I, więc nie wpisujemy jej w nawiasie – poprawnie: tlenek sodu.' }

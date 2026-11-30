@@ -182,20 +182,39 @@ parts:
     text: 'Najpierw dzielimy przez mianownik, potem mnożymy przez licznik.'
 ```
 
-- **Igor ma $40$ zł kieszonkowego i odłożył $\frac{2}{5}$ tej kwoty do skarbonki.**
-  1. Jedna piąta: $40 : 5 = 8$ zł.
-  2. Dwie piąte: $2 \cdot 8 = 16$ zł.
-  Igor odłożył $16$ zł (a zostało mu $40 - 16 = 24$ zł, czyli $\frac{3}{5}$ kieszonkowego).
+```derivation
+title: 'Przykład 1 – Kieszonkowe Igora (2/5 z 40 zł)'
+intro: 'Igor ma $40\text{ zł}$ kieszonkowego i odłożył $\frac{2}{5}$ tej kwoty do skarbonki. Ile złotych odłożył?'
+steps:
+  - label: 'Krok 1 – Jedna piąta kieszonkowego'
+    text: 'Dzielimy całą kwotę przez mianownik ($5$):'
+    eq: '40\text{ zł} : 5 = 8\text{ zł}'
+    op: 'Mnożymy jedną część przez licznik ($2$)'
+    why: 'Igor odłożył dwie piąte, czyli dwie takie same części po $8\text{ zł}$.'
+  - label: 'Krok 2 – Dwie piąte kieszonkowego'
+    eq: '2 \cdot 8\text{ zł} = 16\text{ zł}'
+    note: 'Zostało mu jeszcze $40\text{ zł} - 16\text{ zł} = 24\text{ zł}$ (czyli $\frac{3}{5}$ kieszonkowego).'
+result: 'Igor odłożył do skarbonki **$16\text{ zł}$**.'
+```
 
-- **W klasie jest $24$ uczniów, z czego $\frac{5}{8}$ chodzi na kółko sportowe.**
-  1. Jedna ósma: $24 : 8 = 3$ uczniów.
-  2. Pięć ósmych: $5 \cdot 3 = 15$ uczniów.
-  Na kółko sportowe chodzi $15$ osób.
+```derivation
+title: 'Przykład 2 – Klasa na kółku sportowym (5/8 z 24 uczniów)'
+intro: 'W klasie jest $24$ uczniów, z czego $\frac{5}{8}$ chodzi na kółko sportowe. Ile to osób?'
+steps:
+  - label: 'Krok 1 – Jedna ósma klasy'
+    text: 'Dzielimy liczbę uczniów przez mianownik ($8$):'
+    eq: '24 : 8 = 3'
+    op: 'Mnożymy jedną część przez licznik ($5$)'
+    why: 'Potrzebujemy pięciu ósmych, więc bierzemy pięć grup po $3$ osoby.'
+  - label: 'Krok 2 – Pięć ósmych klasy'
+    eq: '5 \cdot 3 = 15'
+result: 'Na kółko sportowe chodzi **$15$ osób**.'
+```
 
 ```callout
 kind: wskazowka
 title: Liczba mieszana wielkości też jest prosta!
-text: 'Ile minut to $1\frac{1}{4}$ godziny? Rozdziel na całość i ułamek: $1\text{ godz.} = 60\text{ min}$, a $\frac{1}{4}\text{ godz.} = 15\text{ min}$. Razem $60 + 15 = 75\text{ minut}$! Podobnie $2\frac{1}{2}\text{ kg} = 2000\text{ g} + 500\text{ g} = 2500\text{ g}$.'
+text: 'Ile minut to $1\frac{1}{4}$ godziny? Rozdziel na całość i ułamek: $1\text{ godz.} = 60\text{ min}$, a $\frac{1}{4}\text{ godz.} = 15\text{ min}$. Razem $60 + 15 = 75\text{ minut}$! Podobnie $2\frac{1}{2}\text{ kg}$ to $2000\text{ g}$ i jeszcze $500\text{ g}$, czyli razem $2500\text{ g}$.'
 ```
 
 ## Sprawdź się
@@ -212,7 +231,18 @@ questions:
       - text: '340 g'
       - text: '500 g'
         feedback: '500 g to połowa kilograma ($\frac{1}{2}$ kg).'
-    explanation: '$1000\text{ g} : 4 = 250\text{ g}$, a $3 \cdot 250\text{ g} = 750\text{ g}$.'
+    explanation: |
+      Zamieniamy $1\text{ kg}$ na $1000\text{ g}$ i obliczamy jedną czwartą:
+
+      $$
+      1000\text{ g} : 4 = 250\text{ g}
+      $$
+
+      Mnożymy wynik przez licznik ($3$):
+
+      $$
+      3 \cdot 250\text{ g} = 750\text{ g}
+      $$
   - question: 'Ile minut to $\frac{2}{3}$ godziny?'
     options:
       - text: '40 minut'
@@ -222,7 +252,18 @@ questions:
       - text: '45 minut'
         feedback: '45 minut to $\frac{3}{4}$ godziny.'
       - text: '30 minut'
-    explanation: '$60\text{ min} : 3 = 20\text{ min}$ oraz $2 \cdot 20\text{ min} = 40\text{ min}$.'
+    explanation: |
+      Najpierw obliczamy jedną trzecią godziny ($60\text{ min}$):
+
+      $$
+      60\text{ min} : 3 = 20\text{ min}
+      $$
+
+      Potrzebujemy dwóch trzecich, więc mnożymy przez $2$:
+
+      $$
+      2 \cdot 20\text{ min} = 40\text{ min}
+      $$
   - question: 'Lena ma książkę liczącą 72 strony. Przeczytała już $\frac{3}{8}$ książki. Ile stron przeczytała?'
     options:
       - text: '27 stron'
@@ -232,7 +273,18 @@ questions:
       - text: '24 strony'
       - text: '45 stron'
         feedback: '45 stron zostało jeszcze Lenie do przeczytania ($\frac{5}{8}$).'
-    explanation: '$72 : 8 = 9$ stron ($\frac{1}{8}$), więc $\frac{3}{8}$ to $3 \cdot 9 = 27$ stron.'
+    explanation: |
+      Najpierw obliczamy jedną ósmą książki:
+
+      $$
+      72 : 8 = 9\text{ stron}
+      $$
+
+      Lena przeczytała trzy takie części:
+
+      $$
+      3 \cdot 9 = 27\text{ stron}
+      $$
   - question: 'Ile minut trwa film o długości $1\frac{1}{2}$ godziny?'
     options:
       - text: '90 minut'
@@ -243,6 +295,18 @@ questions:
         feedback: '75 minut to $1\frac{1}{4}$ godziny.'
       - text: '150 minut'
         feedback: Godzina ma 60 minut, a nie 100!
+    explanation: |
+      Rozdzielamy czas na pełną godzinę i połowę godziny:
+
+      $$
+      1\text{ godz.} = 60\text{ min}, \qquad \frac{1}{2}\text{ godz.} = 30\text{ min}
+      $$
+
+      Dodajemy obie części:
+
+      $$
+      60\text{ min} + 30\text{ min} = 90\text{ min}
+      $$
   - question: 'Bartek miał 45 zł. Wydał $\frac{2}{9}$ tej kwoty na bilet do kina. Ile pieniędzy mu ZOSTANIE po zakupie biletu?'
     options:
       - text: '35 zł'
@@ -252,7 +316,24 @@ questions:
       - text: '5 zł'
         feedback: '5 zł to $\frac{1}{9}$ z 45 zł.'
       - text: '40 zł'
-    explanation: 'Bilet kosztował $\frac{2}{9}$ z 45 zł: $45 : 9 = 5$ zł, $2 \cdot 5 = 10$ zł. Bartkowi zostało $45 - 10 = 35$ zł.'
+    explanation: |
+      Najpierw obliczamy jedną dziewiątą kwoty:
+
+      $$
+      45\text{ zł} : 9 = 5\text{ zł}
+      $$
+
+      Bilet kosztował dwie takie części ($\frac{2}{9}$):
+
+      $$
+      2 \cdot 5\text{ zł} = 10\text{ zł}
+      $$
+
+      Bartkowi zostanie więc:
+
+      $$
+      45\text{ zł} - 10\text{ zł} = 35\text{ zł}
+      $$
 ```
 
 ```reveal
@@ -264,21 +345,54 @@ prompt: |
   c) $\frac{3}{10}$ metra (w centymetrach),  
   d) $\frac{5}{12}$ doby (w godzinach).
 hint: 'Zamień najpierw każdą całość na mniejszą jednostkę: 1000 g, 60 min, 100 cm, 24 godz.'
-answer: |
-  a) $1000 : 5 = 200\text{ g}$, $2 \cdot 200 = \mathbf{400\text{ g}}$.  
-  b) $60 : 6 = 10\text{ min}$, $5 \cdot 10 = \mathbf{50\text{ min}}$.  
-  c) $100 : 10 = 10\text{ cm}$, $3 \cdot 10 = \mathbf{30\text{ cm}}$.  
-  d) $24 : 12 = 2\text{ godz.}$, $5 \cdot 2 = \mathbf{10\text{ godz.}}$.
+steps:
+  - label: 'Podpunkt a) – 2/5 kilograma (1000 g)'
+    text: 'Dzielimy $1000\text{ g}$ przez mianownik $5$, aby dostać jedną piątą:'
+    eq: '1000\text{ g} : 5 = 200\text{ g}'
+    op: 'Mnożymy jedną część przez licznik $2$'
+    why: 'Potrzebujemy dwóch piątych kilograma.'
+  - eq: '2 \cdot 200\text{ g} = 400\text{ g}'
+    op: 'Przechodzimy do podpunktu b) – zamieniamy godzinę na $60\text{ min}$'
+    why: 'Dzielimy $60\text{ min}$ przez mianownik $6$, aby znaleźć $\frac{1}{6}$ godziny.'
+  - label: 'Podpunkt b) – 5/6 godziny (60 min)'
+    eq: '60\text{ min} : 6 = 10\text{ min}'
+    op: 'Mnożymy wynik przez licznik $5$'
+    why: 'Obliczamy pięć szóstych godziny.'
+  - eq: '5 \cdot 10\text{ min} = 50\text{ min}'
+    op: 'Przechodzimy do podpunktu c) – zamieniamy metr na $100\text{ cm}$'
+    why: 'Dzielimy $100\text{ cm}$ na $10$ równych części.'
+  - label: 'Podpunkt c) – 3/10 metra (100 cm)'
+    eq: '100\text{ cm} : 10 = 10\text{ cm}'
+    op: 'Mnożymy wynik przez licznik $3$'
+    why: 'Obliczamy trzy dziesiąte metra.'
+  - eq: '3 \cdot 10\text{ cm} = 30\text{ cm}'
+    op: 'Przechodzimy do podpunktu d) – zamieniamy dobę na $24\text{ godz.}$'
+    why: 'Dzielimy $24\text{ godz.}$ na $12$ równych części.'
+  - label: 'Podpunkt d) – 5/12 doby (24 godz.)'
+    eq: '24\text{ godz.} : 12 = 2\text{ godz.}'
+    op: 'Mnożymy wynik przez licznik $5$'
+    why: 'Obliczamy pięć dwunastych doby.'
+  - eq: '5 \cdot 2\text{ godz.} = 10\text{ godz.}'
+result: '**Odpowiedź:** a) **$400\text{ g}$**, b) **$50\text{ min}$**, c) **$30\text{ cm}$**, d) **$10\text{ godz.}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – oszczędności Hani
 prompt: 'Hania zbiera na rolki, które kosztują $180$ zł. Uzbierała już $\frac{4}{9}$ tej kwoty. Ile złotych ma w skarbonce, a ile jeszcze jej brakuje?'
 hint: 'Oblicz $\frac{1}{9}$ ze 180 zł, potem pomnóż przez 4, a brakującą kwotę znajdź przez odejmowanie.'
-answer: |
-  Jedna dziewiąta to $180 : 9 = 20$ zł.  
-  Hania uzbierała $4 \cdot 20 = \mathbf{80\text{ zł}}$.  
-  Brakuje jej jeszcze $180 - 80 = \mathbf{100\text{ zł}}$ (zauważ, że to dokładnie $\frac{5}{9}$ ceny rolek: $5 \cdot 20 = 100$ zł!).
+steps:
+  - label: 'Krok 1 – Jedna dziewiąta ceny rolek'
+    eq: '180\text{ zł} : 9 = 20\text{ zł}'
+    op: 'Mnożymy jedną część przez licznik $4$'
+    why: 'Hania uzbierała już cztery dziewiąte ceny rolek.'
+  - label: 'Krok 2 – Kwota w skarbonce Hani'
+    eq: '4 \cdot 20\text{ zł} = 80\text{ zł}'
+    op: 'Odejmujemy uzbieraną kwotę od ceny rolek ($180\text{ zł}$)'
+    why: 'Różnica powie nam dokładnie, ile złotych jeszcze brakuje Hani.'
+  - label: 'Krok 3 – Brakująca kwota'
+    eq: '180\text{ zł} - 80\text{ zł} = 100\text{ zł}'
+    note: 'Zauważ, że to dokładnie $\frac{5}{9}$ ceny rolek: $5 \cdot 20\text{ zł} = 100\text{ zł}$!'
+result: '**Odpowiedź:** Hania ma w skarbonce **$80\text{ zł}$**, a brakuje jej jeszcze **$100\text{ zł}$**.'
 ```
 
 ```reveal

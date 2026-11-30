@@ -59,7 +59,18 @@ questions:
         feedback: 'Kul innych niż białe jest $5 + 8 = 13$ (nie $12$) spośród $5 + 7 + 8 = 20$ kul.'
       - text: '$\frac{2}{5}$'
         feedback: '$\frac{2}{5} = \frac{8}{20}$ to szansa wyłącznie na kulę zieloną.'
-    explanation: 'Wszystkich kul jest $5 + 7 + 8 = 20$. Prawdopodobieństwo wylosowania kuli innej niż biała wynosi $1 - \frac{7}{20} = \frac{13}{20}$.'
+    explanation: |
+      Wszystkich kul w pudełku jest:
+
+      $$
+      5 + 7 + 8 = 20
+      $$
+
+      Skoro prawdopodobieństwo wylosowania kuli białej wynosi $\frac{7}{20}$, to szansa na kulę inną niż biała wynosi:
+
+      $$
+      1 - \frac{7}{20} = \frac{13}{20}
+      $$
   - question: 'Zadanie 4. Symetryczną monetą rzucono cztery razy i za każdym razem wypadła reszka. Jakie jest prawdopodobieństwo, że w PIĄTYM rzucie wypadnie orzeł?'
     options:
       - text: 'Dokładnie $\frac{1}{2}$'
@@ -103,7 +114,24 @@ questions:
         feedback: '$\frac{3}{5}$ to szansa na czarną kulę w pojedynczym losowaniu, a nie w dwóch kolejnych.'
       - text: '$\frac{1}{5}$'
         feedback: 'Policz jeszcze raz: wszystkich par bez zwracania jest $5 \cdot 4 = 20$, a par dwóch czarnych $3 \cdot 2 = 6$.'
-    explanation: 'Bez zwracania mamy $5 \cdot 4 = 20$ par, z czego dwie czarne to $3 \cdot 2 = 6$ par. Zatem $P = \frac{6}{20} = \frac{3}{10}$.'
+    explanation: |
+      Przy losowaniu bez zwracania liczba wszystkich możliwych par wynosi:
+
+      $$
+      5 \cdot 4 = 20
+      $$
+
+      Par złożonych z dwóch kul czarnych jest:
+
+      $$
+      3 \cdot 2 = 6
+      $$
+
+      Obliczamy prawdopodobieństwo i skracamy ułamek przez $2$:
+
+      $$
+      P = \frac{6}{20} = \frac{3}{10}
+      $$
   - question: 'Zadanie 8. Zaznacz WSZYSTKIE zdania prawdziwe.'
     multiple: true
     options:
@@ -129,18 +157,25 @@ prompt: |
   (a) Oblicz, ile wśród nich jest liczb **parzystych o różnych cyfrach**. (2 pkt)
   (b) Losujemy jedną liczbę spośród wszystkich liczb dwucyfrowych. Jakie jest prawdopodobieństwo, że wylosowana liczba jest parzysta i ma różne cyfry? (1 pkt)
 hint: 'Najwygodniej policzyć wszystkie dwucyfrowe liczby parzyste ($9 \cdot 5$) i odjąć od nich parzyste liczby o jednakowych cyfrach ($22, 44, 66, 88$) – albo rozbić osobno na liczby kończące się na $0$ i kończące się na $2, 4, 6, 8$.'
-answer: |
-  **Rozwiązanie wzorcowe:**
-  - **(a) Sposób 1 (odejmowanie przypadków zabronionych – najszybszy!):**
-    - Wszystkich dwucyfrowych liczb parzystych jest $9 \cdot 5 = 45$ (cyfra dziesiątek od $1$ do $9$, cyfra jedności z $\{0, 2, 4, 6, 8\}$). *(1 pkt)*
-    - Wśród nich dokładnie $4$ liczby mają jednakowe cyfry: $22, 44, 66, 88$.
-    - Zatem liczb parzystych o różnych cyfrach jest: $45 - 4 = 41$. *(1 pkt)*
-
-    *(Sposób 2 – podział na przypadki: kończące się na $0$: $9$ liczb; kończące się na $\{2, 4, 6, 8\}$: $4$ wybory jedności i $8$ wyborów dziesiątek, czyli $4 \cdot 8 = 32$ liczby. Razem: $9 + 32 = 41$.)*
-
-  - **(b) Prawdopodobieństwo:**
-    - Wszystkich liczb dwucyfrowych od $10$ do $99$ jest $n = 9 \cdot 10 = 90$.
-    - Zatem $P(A) = \frac{41}{90}$ (ułamek nieskracalny, bo $41$ jest liczbą pierwszą). *(1 pkt)*
+steps:
+  - label: '(a) Krok 1 – Wszystkie dwucyfrowe liczby parzyste (1 pkt)'
+    text: 'Cyfrę dziesiątek wybieramy spośród $\{1, 2, \dots, 9\}$ ($9$ sposobów), a cyfrę jedności spośród $\{0, 2, 4, 6, 8\}$ ($5$ sposobów).'
+    eq: '9 \cdot 5 = 45'
+    op: 'Odejmujemy parzyste liczby o jednakowych cyfrach ($22, 44, 66, 88$)'
+    why: 'Spośród $45$ liczb parzystych dokładnie $4$ mają powtórzone cyfry – odejmowanie daje wynik najszybciej.'
+  - label: '(a) Krok 2 – Liczby parzyste o różnych cyfrach (1 pkt)'
+    eq: '45 - 4 = 41'
+    note: 'Ten sam wynik daje podział na przypadki: kończące się na $0$ ($9$ liczb) oraz kończące się na $\{2, 4, 6, 8\}$ ($4 \cdot 8 = 32$ liczby), razem $9 + 32 = 41$.'
+    op: 'Przechodzimy do podpunktu (b) – zliczamy wszystkie liczby dwucyfrowe'
+    why: 'Do wzoru na prawdopodobieństwo potrzebujemy liczby wszystkich możliwych wyników (od $10$ do $99$).'
+  - label: '(b) Krok 3 – Liczba wszystkich liczb dwucyfrowych'
+    eq: 'n = 9 \cdot 10 = 90'
+    op: 'Dzielimy liczbę wyników sprzyjających ($41$) przez liczbę wszystkich możliwości ($90$)'
+    why: 'Wszystkie liczby dwucyfrowe są równie prawdopodobne.'
+  - label: '(b) Krok 4 – Prawdopodobieństwo zdarzenia A (1 pkt)'
+    eq: 'P(A) = \frac{41}{90}'
+    note: 'Ułamek jest nieskracalny, ponieważ $41$ jest liczbą pierwszą.'
+result: '**(a)** Istnieje **$41$** takich liczb (2 pkt). **(b)** Prawdopodobieństwo wynosi **$P(A) = \frac{41}{90}$** (1 pkt).'
 ```
 
 ```reveal
@@ -151,23 +186,28 @@ prompt: |
   - $B$ – iloczyn wyrzuconych oczek jest liczbą nieparzystą, (1 pkt)
   - $C$ – na obu kostkach wypadły **różne** liczby oczek. (1 pkt)
 hint: 'Wszystkich par jest $36$. W zdarzeniu $C$ użyj zdarzenia dopełniającego (najpierw policz dublety)!'
-answer: |
-  **Rozwiązanie wzorcowe:**
-  Wszystkich równie prawdopodobnych par jest $n = 6 \cdot 6 = 36$.
-
-  - **Zdarzenie $A$ (suma $< 6$, czyli $2, 3, 4$ lub $5$):**
-    - suma $2$: $(1,1)$ ($1$ para),
-    - suma $3$: $(1,2), (2,1)$ ($2$ pary),
-    - suma $4$: $(1,3), (2,2), (3,1)$ ($3$ pary),
-    - suma $5$: $(1,4), (2,3), (3,2), (4,1)$ ($4$ pary).
-    Razem $1 + 2 + 3 + 4 = 10$ par → $P(A) = \frac{10}{36} = \frac{5}{18}$. *(1 pkt)*
-
-  - **Zdarzenie $B$ (iloczyn nieparzysty):**
-    Iloczyn jest nieparzysty tylko wtedy, gdy oba wyniki są nieparzyste ($\{1, 3, 5\}$ i $\{1, 3, 5\}$), czyli $3 \cdot 3 = 9$ par → $P(B) = \frac{9}{36} = \frac{1}{4}$. *(1 pkt)*
-
-  - **Zdarzenie $C$ (różne liczby oczek):**
-    Zdarzeniem dopełniającym $C'$ jest wyrzucenie takich samych liczb oczek (dubletu): $6$ par z $36$, czyli $P(C') = \frac{6}{36} = \frac{1}{6}$.
-    Zatem $P(C) = 1 - \frac{1}{6} = \frac{5}{6}$. *(1 pkt)*
+intro: 'Wszystkich równie prawdopodobnych par wyników przy dwukrotnym rzucie kostką jest $n = 6 \cdot 6 = 36$.'
+steps:
+  - label: 'Zdarzenie A – suma oczek mniejsza niż 6 (1 pkt)'
+    text: 'Wypisujemy pary o sumie $2, 3, 4$ lub $5$: suma $2$ → $(1,1)$ ($1$ para); suma $3$ → $(1,2), (2,1)$ ($2$ pary); suma $4$ → $(1,3), (2,2), (3,1)$ ($3$ pary); suma $5$ → $(1,4), (2,3), (3,2), (4,1)$ ($4$ pary). Łącznie to $1 + 2 + 3 + 4 = 10$ par.'
+    eq: 'P(A) = \frac{10}{36}'
+    op: 'Skracamy ułamek przez $2$'
+    why: 'Wynik prawdopodobieństwa zapisujemy w postaci ułamka nieskracalnego.'
+  - eq: 'P(A) = \frac{5}{18}'
+    op: 'Przechodzimy do zdarzenia $B$ (iloczyn oczek nieparzysty)'
+    why: 'Iloczyn dwóch liczb naturalnych jest nieparzysty tylko wtedy, gdy oba czynniki są nieparzyste.'
+  - label: 'Zdarzenie B – iloczyn nieparzysty (1 pkt)'
+    text: 'W każdym z dwóch rzutów musi wypaść cyfra ze zbioru $\{1, 3, 5\}$, więc sprzyjających par jest $3 \cdot 3 = 9$.'
+    eq: 'P(B) = \frac{9}{36}'
+    op: 'Skracamy ułamek przez $9$'
+    why: 'Dzielimy licznik i mianownik przez $9$: $9 : 9 = 1$ oraz $36 : 9 = 4$.'
+  - eq: 'P(B) = \frac{1}{4}'
+    op: 'Przechodzimy do zdarzenia $C$ (różne liczby oczek) przez zdarzenie dopełniające'
+    why: 'Zamiast liczyć $30$ różnych par, prościej policzyć $6$ dubletów ($C''$) i odjąć ich szansę od $1$.'
+  - label: 'Zdarzenie C – różne liczby oczek (1 pkt)'
+    text: 'Zdarzenie przeciwne $C''$ (wyrzucenie dubletu) ma $6$ par z $36$, czyli $P(C'') = \frac{6}{36} = \frac{1}{6}$.'
+    eq: 'P(C) = 1 - \frac{1}{6} = \frac{5}{6}'
+result: '$P(A) = \frac{5}{18}$ (1 pkt), $P(B) = \frac{1}{4}$ (1 pkt), $P(C) = \frac{5}{6}$ (1 pkt).'
 ```
 
 ```reveal
@@ -178,21 +218,27 @@ prompt: |
   (b) Losujemy kolejno dwie kulki **bez zwracania**. Oblicz prawdopodobieństwo wylosowania dwóch kulek **tego samego koloru**. (1,5 pkt)
   (c) W którym z tych dwóch wariantów szansa na ten sam kolor jest większa? Uzasadnij rachunkiem (bez kalkulatora!). (1 pkt)
 hint: 'Zdarzenie „ten sam kolor” to: dwie niebieskie ALBO dwie pomarańczowe. W podpunkcie (c) sprowadź oba ułamki do wspólnego mianownika $49$!'
-answer: |
-  **Rozwiązanie wzorcowe:**
-  - **(a) Ze zwracaniem:**
-    - Wszystkich par: $n_1 = 7 \cdot 7 = 49$.
-    - Dwie niebieskie: $4 \cdot 4 = 16$ par; dwie pomarańczowe: $3 \cdot 3 = 9$ par.
-    - Razem sprzyjających: $16 + 9 = 25$ par → $P_1 = \frac{25}{49}$. *(1,5 pkt)*
-
-  - **(b) Bez zwracania:**
-    - Wszystkich par: $n_2 = 7 \cdot 6 = 42$.
-    - Dwie niebieskie: $4 \cdot 3 = 12$ par; dwie pomarańczowe: $3 \cdot 2 = 6$ par.
-    - Razem sprzyjających: $12 + 6 = 18$ par → $P_2 = \frac{18}{42} = \frac{3}{7}$. *(1,5 pkt)*
-
-  - **(c) Porównanie:**
-    Rozszerzamy $P_2$ do mianownika $49$: $\frac{3}{7} = \frac{21}{49}$.
-    Ponieważ $\frac{25}{49} > \frac{21}{49}$, większa szansa na wylosowanie dwóch kulek tego samego koloru jest w losowaniu **ze zwracaniem** (bo po odłożeniu pierwszej kulki w pudełku zostaje mniej kulek tego samego koloru!). *(1 pkt)*
+steps:
+  - label: '(a) Ze zwracaniem (1,5 pkt)'
+    text: 'Wszystkich par jest $n_1 = 7 \cdot 7 = 49$. Dwie niebieskie to $4 \cdot 4 = 16$ par, a dwie pomarańczowe to $3 \cdot 3 = 9$ par. Łącznie sprzyjających jest $16 + 9 = 25$ par:'
+    eq: 'P_1 = \frac{25}{49}'
+    op: 'Przechodzimy do podpunktu (b) – losowanie BEZ zwracania'
+    why: 'Gdy odkładamy pierwszą kulkę na bok, w pudełku zostaje o jedną kulkę mniej (łącznie $6$, a danego koloru o $1$ mniej).'
+  - label: '(b) Bez zwracania (1,5 pkt)'
+    text: 'Wszystkich par jest $n_2 = 7 \cdot 6 = 42$. Dwie niebieskie to $4 \cdot 3 = 12$ par, a dwie pomarańczowe to $3 \cdot 2 = 6$ par. Razem sprzyjających jest $12 + 6 = 18$ par:'
+    eq: 'P_2 = \frac{18}{42}'
+    op: 'Skracamy ułamek przez $6$'
+    why: '$18 : 6 = 3$ oraz $42 : 6 = 7$.'
+  - eq: 'P_2 = \frac{3}{7}'
+    op: 'Rozszerzamy ułamek $\frac{3}{7}$ do mianownika $49$, aby porównać go z $P_1$'
+    why: 'Wspólny mianownik $49$ pozwala porównać obie szanse bez użycia kalkulatora.'
+  - label: '(c) Porównanie obu wariantów (1 pkt)'
+    eq: 'P_2 = \frac{3 \cdot 7}{7 \cdot 7} = \frac{21}{49}'
+    op: 'Porównujemy liczniki obu ułamków o wspólnym mianowniku $49$'
+    why: 'Przy jednakowym mianowniku większy jest ułamek o większym liczniku.'
+  - eq: '\frac{25}{49} > \frac{21}{49}'
+    note: 'Potwierdza to intuicja: po odłożeniu pierwszej kulki bez zwracania w pudełku zostaje mniej kulek tego samego koloru, więc trudniej trafić parę.'
+result: '**(a)** $P_1 = \frac{25}{49}$ (1,5 pkt), **(b)** $P_2 = \frac{3}{7}$ (1,5 pkt), **(c)** większa szansa jest w losowaniu **ze zwracaniem** (1 pkt).'
 ```
 
 ## Samoocena: sprawdź swój wynik i zaplanuj kolejny krok

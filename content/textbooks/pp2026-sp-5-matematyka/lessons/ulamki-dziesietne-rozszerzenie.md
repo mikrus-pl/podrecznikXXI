@@ -237,7 +237,30 @@ title: Liczba zer w przeliczniku = liczba „szufladek” po przecinku!
 text: 'Skoro $1\text{ km} = 1000\text{ m}$ (trzy zera!), to metry mają po przecinku **trzy szufladki**: $\_,\_ \_ \_\text{ km}$. Wpisujesz liczbę metrów od końca, a puste szufladki z przodu wypełniasz zerami! Dlatego $2\text{ km } 45\text{ m} = \mathbf{2{,}045\text{ km}}$, a $2\text{ km } 450\text{ m} = 2{,}450\text{ km} = \mathbf{2{,}45\text{ km}}$.'
 ```
 
-To samo działa w drugą stronę! Gdy zamieniasz **$3{,}2\text{ kg}$** na kilogramy i gramy, najpierw wypełnij trzy szufladki zerami: $3{,}2\text{ kg} = 3{,}200\text{ kg} = \mathbf{3\text{ kg } 200\text{ g}}$ (a NIE $3\text{ kg } 2\text{ g}$!).
+To samo działa w drugą stronę! Gdy zamieniasz ułamek dziesiętny na wyrażenie dwumianowane (albo odwrotnie), najpierw uzupełnij „szufladki” zerami do liczby zer w przeliczniku.
+
+```derivation
+title: 'Przykłady – Zamiana wyrażeń dwumianowanych w obie strony'
+intro: 'Zobacz krok po kroku, jak działają trzy „szufladki” przy zamianie kilometrów i metrów oraz kilogramów i gramów.'
+steps:
+  - label: 'Przykład 1 – Zapis w kilometrach ($1\text{ km} = 1000\text{ m}$)'
+    eq: '2\text{ km } 450\text{ m}'
+    op: 'Wpisujemy $450\text{ m}$ do trzech szufladek po przecinku'
+    why: 'W kilometrze jest $1000$ metrów (trzy zera), więc metry zajmują dokładnie trzy miejsca po przecinku.'
+  - eq: '2{,}450\text{ km}'
+    op: 'Skreślamy końcowe zero po przecinku'
+    why: 'Zera na samym końcu po przecinku nie zmieniają wartości liczby.'
+  - eq: '2{,}45\text{ km}'
+  - label: 'Przykład 2 – Zamiana kilogramów na kilogramy i gramy ($1\text{ kg} = 1000\text{ g}$)'
+    eq: '3{,}2\text{ kg}'
+    op: 'Dopisujemy zera, aby mieć trzy miejsca po przecinku'
+    why: 'Kilogram ma $1000$ gramów, więc potrzebujemy trzech cyfr po przecinku, żeby odczytać liczbę gramów.'
+  - eq: '3{,}200\text{ kg}'
+    op: 'Odczytujemy całości jako kilogramy, a trzy cyfry po przecinku jako gramy'
+    why: 'Dzięki dopisaniu zer od razu widać, że to $200\text{ g}$, a nie $2\text{ g}$!'
+  - eq: '3\text{ kg } 200\text{ g}'
+result: 'Pamiętaj: zawsze wyrównaj liczbę miejsc po przecinku do liczby zer w przeliczniku ($3{,}2\text{ kg} = 3\text{ kg } 200\text{ g}$, a NIE $3\text{ kg } 2\text{ g}$!).'
+```
 
 ## Twoja kolej
 
@@ -255,21 +278,66 @@ pairs:
 title: 'Zadanie 1 – zapisywanie i czytanie tysięcznych'
 prompt: 'Zapisz za pomocą cyfr następujące liczby: a) zero całych i dwanaście tysięcznych, b) siedem całych i trzy tysięczne, c) dwadzieścia całych i czterysta pięć tysięcznych.'
 hint: 'Dla tysięcznych zawsze przygotuj trzy szufladki po przecinku i wpisuj liczbę od prawej strony.'
-answer: 'a) **$0{,}012$** (bo $12$ zajmuje dwie ostatnie szufladki, więc pierwsza po przecinku to $0$). b) **$7{,}003$** (dwa zera przed trójką). c) **$20{,}405$**.'
+answer: |
+  - a) **$0{,}012$** – liczba $12$ zajmuje dwie ostatnie szufladki, więc pierwsza cyfra po przecinku to $0$.
+  - b) **$7{,}003$** – trójka trafia do ostatniej szufladki, a dwa puste miejsca przed nią wypełniamy zerami.
+  - c) **$20{,}405$** – cztery setki, zero dziesiątek i pięć jedności zajmują wszystkie trzy szufladki po przecinku.
 ```
 
 ```reveal
 title: 'Zadanie 2 – liczba dokładnie pośrodku'
 prompt: 'Podaj dwie różne liczby, które leżą na osi liczbowej między $1{,}42$ a $1{,}43$. Która liczba leży dokładnie w połowie między nimi?'
 hint: 'Dopisz zera na trzecim miejscu po przecinku: $1{,}42 = 1{,}420$ oraz $1{,}43 = 1{,}430$.'
-answer: 'Między $1{,}420$ a $1{,}430$ leżą na przykład $1{,}421$, $1{,}422$, $1{,}427$ albo $1{,}429$ (a nawet nieskończenie wiele liczb z większą liczbą cyfr po przecinku!). Dokładnie w połowie między $1{,}420$ a $1{,}430$ leży liczba **$1{,}425$**.'
+steps:
+  - label: 'Krok 1 – Dopisujemy zera do tysięcznych'
+    text: 'Zapisujemy oba końce przedziału z trzema cyframi po przecinku:'
+    eq: '1{,}42 = 1{,}420 \qquad \text{oraz} \qquad 1{,}43 = 1{,}430'
+    op: 'Wypisujemy przykładowe liczby między $1{,}420$ a $1{,}430$'
+    why: 'Między $420$ a $430$ tysięcznymi mieści się dziewięć kolejnych tysięcznych (a przy większej liczbie cyfr – nieskończenie wiele!).'
+  - label: 'Krok 2 – Przykładowe liczby pomiędzy nimi'
+    eq: '1{,}420 < 1{,}421 < 1{,}425 < 1{,}429 < 1{,}430'
+    op: 'Wskazujemy liczbę leżącą dokładnie w połowie'
+    why: 'W połowie między $420$ a $430$ leży liczba $425$, czyli piąta kreska na osi tysięcznych.'
+  - label: 'Krok 3 – Środek odcinka'
+    eq: '1{,}425'
+result: 'Między $1{,}42$ a $1{,}43$ leżą np. **$1{,}421$** i **$1{,}427$**, a dokładnie w połowie stoi liczba **$1{,}425$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – zamiana w obie strony'
 prompt: 'Zamień: a) $5\text{ t } 80\text{ kg}$ na tony, b) $3\text{ m } 9\text{ mm}$ na metry, c) $1{,}6\text{ kg}$ na kilogramy i gramy, d) $0{,}05\text{ km}$ na metry.'
 hint: 'Pamiętaj o trzech miejscach po przecinku dla ton, kilometrów, kilogramów (z gramami) oraz metrów (z milimetrami).'
-answer: 'a) $5\text{ t } 80\text{ kg} = 5{,}080\text{ t} = \mathbf{5{,}08\text{ t}}$. b) $1\text{ m} = 1000\text{ mm}$, więc $3\text{ m } 9\text{ mm} = \mathbf{3{,}009\text{ m}}$. c) $1{,}6\text{ kg} = 1{,}600\text{ kg} = \mathbf{1\text{ kg } 600\text{ g}}$. d) $0{,}05\text{ km} = 0{,}050\text{ km} = \mathbf{50\text{ m}}$.'
+steps:
+  - label: 'Podpunkt a) – Tony i kilogramy ($1\text{ t} = 1000\text{ kg}$)'
+    eq: '5\text{ t } 80\text{ kg}'
+    op: 'Wpisujemy $80$ do trzech szufladek po przecinku (z zerem z przodu)'
+    why: 'Tona ma $1000$ kilogramów, więc rezerwujemy trzy miejsca po przecinku.'
+  - eq: '5{,}080\text{ t}'
+    op: 'Skreślamy końcowe zero po przecinku'
+    why: 'Końcowe zero nie zmienia wartości ułamka dziesiętnego.'
+  - eq: '5{,}08\text{ t}'
+  - label: 'Podpunkt b) – Metry i milimetry ($1\text{ m} = 1000\text{ mm}$)'
+    eq: '3\text{ m } 9\text{ mm}'
+    op: 'Wpisujemy $9$ na trzecie miejsce po przecinku i uzupełniamy zerami'
+    why: 'Metr ma $1000$ milimetrów, więc potrzebujemy dwóch zer przed dziewiątką.'
+  - eq: '3{,}009\text{ m}'
+  - label: 'Podpunkt c) – Kilogramy na kilogramy i gramy ($1\text{ kg} = 1000\text{ g}$)'
+    eq: '1{,}6\text{ kg}'
+    op: 'Dopisujemy zera do trzech miejsc po przecinku'
+    why: 'Dzięki trzem szufladkom od razu odczytujemy liczbę gramów.'
+  - eq: '1{,}600\text{ kg}'
+    op: 'Odczytujemy całości i gramy'
+    why: 'Mamy $1$ cały kilogram i $600$ tysięcznych kilograma, czyli $600\text{ g}$.'
+  - eq: '1\text{ kg } 600\text{ g}'
+  - label: 'Podpunkt d) – Kilometry na metry ($1\text{ km} = 1000\text{ m}$)'
+    eq: '0{,}05\text{ km}'
+    op: 'Dopisujemy zero na trzecim miejscu po przecinku'
+    why: 'Trzy miejsca po przecinku w kilometrach pokazują wprost liczbę metrów.'
+  - eq: '0{,}050\text{ km}'
+    op: 'Odczytujemy liczbę metrów'
+    why: 'Pięćdziesiąt tysięcznych kilometra to dokładnie $50\text{ m}$.'
+  - eq: '50\text{ m}'
+result: 'Wyniki: a) **$5{,}08\text{ t}$**, b) **$3{,}009\text{ m}$**, c) **$1\text{ kg } 600\text{ g}$**, d) **$50\text{ m}$**.'
 ```
 
 ## Sprawdź się
@@ -295,7 +363,18 @@ questions:
         feedback: 'Dopisz zera: $0{,}5 = 0{,}500$, a $500$ tysięcznych to więcej niż $499$ tysięcznych!'
       - text: '$0{,}099$'
       - text: '$0{,}485$'
-    explanation: 'Po wyrównaniu do trzech miejsc po przecinku mamy $0{,}500 > 0{,}499 > 0{,}485 > 0{,}099$.'
+    explanation: |
+      Wyrównujemy wszystkie liczby do trzech miejsc po przecinku:
+
+      $$
+      0{,}5 = 0{,}500
+      $$
+
+      Porównujemy liczbę tysięcznych:
+
+      $$
+      0{,}500 > 0{,}499 > 0{,}485 > 0{,}099
+      $$
   - question: 'Ile kilometrów to $3\text{ km } 60\text{ m}$?'
     options:
       - text: '$3{,}06\text{ km}$'
@@ -305,7 +384,18 @@ questions:
       - text: '$3{,}006\text{ km}$'
         feedback: '$3{,}006\text{ km}$ to $3\text{ km } 6\text{ m}$.'
       - text: '$30{,}6\text{ km}$'
-    explanation: 'Ponieważ $1\text{ km} = 1000\text{ m}$, mamy $3\text{ km } 60\text{ m} = 3{,}060\text{ km} = 3{,}06\text{ km}$.'
+    explanation: |
+      Ponieważ $1\text{ km} = 1000\text{ m}$, metry wpisujemy w trzy szufladki po przecinku:
+
+      $$
+      3\text{ km } 60\text{ m} = 3{,}060\text{ km}
+      $$
+
+      Po skreśleniu końcowego zera otrzymujemy:
+
+      $$
+      3{,}060\text{ km} = 3{,}06\text{ km}
+      $$
   - question: 'Ile gramów waży paczka o masie $0{,}4\text{ kg}$?'
     options:
       - text: '$400\text{ g}$'
@@ -315,7 +405,18 @@ questions:
       - text: '$40\text{ g}$'
         feedback: '$40\text{ g}$ to $0{,}04\text{ kg}$.'
       - text: '$4000\text{ g}$'
-    explanation: 'Dopisujemy zera do trzech miejsc po przecinku: $0{,}4\text{ kg} = 0{,}400\text{ kg} = 400\text{ g}$.'
+    explanation: |
+      Dopisujemy zera, aby uzyskać trzy miejsca po przecinku ($1\text{ kg} = 1000\text{ g}$):
+
+      $$
+      0{,}4\text{ kg} = 0{,}400\text{ kg}
+      $$
+
+      Odczytujemy liczbę gramów:
+
+      $$
+      0{,}400\text{ kg} = 400\text{ g}
+      $$
   - question: 'Zaznacz wszystkie zdania **prawdziwe**.'
     multiple: true
     options:

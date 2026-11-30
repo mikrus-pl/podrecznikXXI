@@ -25,13 +25,11 @@ steps:
   - icon: ➗
     text: '**Kreska ułamkowa to dzielenie:** $a : b = \frac{a}{b}$, np. $3 : 4 = \frac{3}{4}$. Mianownik nigdy nie jest zerem!'
   - icon: 🧩
-    text: '**Ułamki niewłaściwe i liczby mieszane:** $\frac{11}{4} = 2\frac{3}{4}$ (wyłączanie całości przez dzielenie z resztą) i $2\frac{3}{4} = \frac{2 \cdot 4 + 3}{4} = \frac{11}{4}$.'
+    text: '**Ułamki niewłaściwe i liczby mieszane:** $\frac{11}{4} = 2\frac{3}{4}$ (wyłączanie całości przez dzielenie z resztą), a w drugą stronę $2\frac{3}{4}$ zamieniamy na $\frac{11}{4}$ (bo $2 \cdot 4 + 3 = 11$).'
   - icon: ⚖️
     text: '**Porównywanie:** przy jednakowych mianownikach większy licznik = większy ułamek ($\frac{5}{8} > \frac{3}{8}$); przy jednakowych licznikach mniejszy mianownik = większy ułamek ($\frac{2}{3} > \frac{2}{5}$).'
   - icon: 🔁
-    text: |
-      **Ułamki równe:** mnożąc lub dzieląc licznik i mianownik przez tę samą liczbę ($  
-      e 0$), rozszerzamy lub skracamy ułamek bez zmiany jego wartości ($\frac{6}{8} = \frac{3}{4}$).
+    text: '**Ułamki równe:** mnożąc lub dzieląc licznik i mianownik przez tę samą liczbę ($\neq 0$), rozszerzamy lub skracamy ułamek bez zmiany jego wartości ($\frac{6}{8} = \frac{3}{4}$).'
   - icon: ➕
     text: '**Działania i ułamek wielkości:** dodajemy i odejmujemy liczniki przy wspólnym mianowniku, pożyczamy 1 całość przy odejmowaniu ($3\frac{1}{4} = 2\frac{5}{4}$), a ułamek liczby liczymy w 2 krokach: podziel przez mianownik, pomnóż przez licznik!'
 done: Ruszamy z powtórką!
@@ -171,7 +169,18 @@ questions:
         feedback: 'Mnożymy 3 przez 7 ($21$) i dodajemy 4: $21 + 4 = 25$.'
       - text: '$\frac{34}{7}$'
       - text: '$\frac{21}{7}$'
-    explanation: '$3 \cdot 7 + 4 = 25$, więc $3\frac{4}{7} = \frac{25}{7}$.'
+    explanation: |
+      Mnożymy całości przez mianownik i dodajemy licznik:
+
+      $$
+      3 \cdot 7 + 4 = 25
+      $$
+
+      Zapisujemy nowy licznik nad tym samym mianownikiem:
+
+      $$
+      3\frac{4}{7} = \frac{25}{7}
+      $$
   - question: 'Która nierówność jest PRAWDZIWA?'
     options:
       - text: '$\frac{5}{6} > \frac{5}{9}$'
@@ -179,7 +188,7 @@ questions:
       - text: '$\frac{4}{7} < \frac{4}{11}$'
         feedback: Przy jednakowych licznikach (4) większy jest ułamek o mniejszym mianowniku!
       - text: '$\frac{3}{8} > \frac{5}{8}$'
-        feedback: Przy jednakowych mianownikach $3 < 5$.
+        feedback: 'Przy jednakowych mianownikach $3 < 5$.'
       - text: '$\frac{7}{8} > \frac{8}{7}$'
         feedback: '$\frac{7}{8} < 1$, a $\frac{8}{7} > 1$.'
   - question: 'Skróć ułamek $\frac{18}{24}$ do postaci nieskracalnej.'
@@ -191,7 +200,12 @@ questions:
       - text: '$\frac{6}{8}$'
         feedback: Można jeszcze skrócić przez 2!
       - text: '$\frac{2}{3}$'
-    explanation: 'Dzielimy licznik i mianownik przez 6: $18 : 6 = 3$ i $24 : 6 = 4$.'
+    explanation: |
+      Dzielimy licznik i mianownik przez ich największy wspólny dzielnik, czyli $6$:
+
+      $$
+      \frac{18 : 6}{24 : 6} = \frac{3}{4}
+      $$
   - question: 'Oblicz $2\frac{5}{6} + 1\frac{5}{6}$ i zapisz wynik najprościej.'
     options:
       - text: '$4\frac{2}{3}$'
@@ -201,7 +215,34 @@ questions:
       - text: '$4\frac{4}{12}$'
         feedback: Nie dodajemy mianowników!
       - text: '$3\frac{2}{3}$'
-    explanation: '$2 + 1 = 3$, $\frac{5}{6} + \frac{5}{6} = \frac{10}{6} = 1\frac{4}{6} = 1\frac{2}{3}$. Razem $3 + 1\frac{2}{3} = 4\frac{2}{3}$.'
+    explanation: |
+      Dodajemy osobno całości i osobno ułamki:
+
+      $$
+      2 + 1 = 3
+      $$
+
+      $$
+      \frac{5}{6} + \frac{5}{6} = \frac{10}{6}
+      $$
+
+      Wyłączamy całość z ułamka niewłaściwego:
+
+      $$
+      \frac{10}{6} = 1\frac{4}{6}
+      $$
+
+      Skracamy część ułamkową przez $2$:
+
+      $$
+      1\frac{4}{6} = 1\frac{2}{3}
+      $$
+
+      Dodajemy całości razem:
+
+      $$
+      3 + 1\frac{2}{3} = 4\frac{2}{3}
+      $$
   - question: 'Oblicz $5\frac{2}{9} - 2\frac{7}{9}$.'
     options:
       - text: '$2\frac{4}{9}$'
@@ -209,9 +250,20 @@ questions:
       - text: '$3\frac{5}{9}$'
         feedback: 'Nie odwracamy odejmowania ułamków! Rozmień 1 całość z piątki: $5\frac{2}{9} = 4\frac{11}{9}$.'
       - text: '$3\frac{4}{9}$'
-        feedback: Po rozmienieniu 1 z 5 zostają 4 całości, a $4 - 2 = 2$.
+        feedback: 'Po rozmienieniu 1 z 5 zostają 4 całości, a $4 - 2 = 2$.'
       - text: '$2\frac{5}{9}$'
-    explanation: '$5\frac{2}{9} = 4\frac{11}{9}$, więc $4\frac{11}{9} - 2\frac{7}{9} = 2\frac{4}{9}$.'
+    explanation: |
+      Rozmieniamy jedną całość na $\frac{9}{9}$ i dodajemy ją do $\frac{2}{9}$:
+
+      $$
+      5\frac{2}{9} = 4\frac{11}{9}
+      $$
+
+      Teraz odejmujemy całości od całości i liczniki od liczników:
+
+      $$
+      4\frac{11}{9} - 2\frac{7}{9} = 2\frac{4}{9}
+      $$
   - question: 'Zaznacz wszystkie wyrażenia, których wynik jest równy dokładnie $1$.'
     multiple: true
     options:
@@ -222,7 +274,7 @@ questions:
       - text: '$2\frac{1}{5} - 1\frac{1}{5}$'
         correct: true
       - text: '$\frac{1}{4} + \frac{1}{4}$'
-        feedback: '$\frac{1}{4} + \frac{1}{4} = \frac{2}{4} = \frac{1}{2}$, to tylko połowa.'
+        feedback: 'Dodanie dwóch ćwiartek daje $\frac{2}{4}$, czyli tylko połowę ($\frac{1}{2}$).'
       - text: '$5 : 5$'
         correct: true
 ```
@@ -237,9 +289,23 @@ prompt: |
   2) Staś mówi: „Gdy dodam $\frac{4}{7} + \frac{5}{7}$, dostanę mniej niż $1$, bo wyszło $\frac{9}{14}$”.  
   Wytłumacz obojgu, gdzie kryje się błąd, i podaj poprawne odpowiedzi.
 hint: 'W pierwszej wypowiedzi skróć $\frac{6}{10}$. W drugiej przypomnij, co dzieje się z mianownikiem przy dodawaniu.'
-answer: |
-  1) Pola nie ma racji: $\frac{6}{10} = \frac{6 : 2}{10 : 2} = \frac{3}{5}$, więc oba ułamki są **równe**! Większe liczby w zapisie oznaczają tu tylko drobniejsze pocięcie tej samej części.  
-  2) Staś nie ma racji, bo dodał mianowniki! Mianownik zostaje bez zmian: $\frac{4}{7} + \frac{5}{7} = \frac{9}{7} = 1\frac{2}{7}$, co jest **większe od 1**.
+steps:
+  - label: 'Zadanie 1 – Sprawdzenie wypowiedzi Poli'
+    text: 'Aby porównać $\frac{6}{10}$ i $\frac{3}{5}$, skracamy pierwszy ułamek przez $2$.'
+    eq: '\frac{6}{10} = \frac{6 : 2}{10 : 2}'
+    op: 'Wykonujemy dzielenie w liczniku i mianowniku'
+    why: 'Dzieląc górę i dół przez tę samą liczbę, nie zmieniamy wartości ułamka – widzimy tę samą część w prostszym zapisie.'
+  - eq: '\frac{6}{10} = \frac{3}{5}'
+    note: 'Oba ułamki są równe – większe liczby w $\frac{6}{10}$ oznaczają tylko drobniejsze pocięcie tej samej części.'
+    op: 'Sprawdzamy drugie zadanie – dodawanie Stasia'
+    why: 'Staś popełnił częsty błąd i dodał mianowniki ($7 + 7 = 14$), choć wielkość kawałków się nie zmienia.'
+  - label: 'Zadanie 2 – Poprawne dodawanie ułamków'
+    text: 'Dodajemy wyłącznie liczniki, a mianownik $7$ przepisujemy bez zmian.'
+    eq: '\frac{4}{7} + \frac{5}{7} = \frac{9}{7}'
+    op: 'Wyłączamy całość z ułamka niewłaściwego $\frac{9}{7}$'
+    why: 'Skoro w liczniku jest $9$, a na jedną całość wystarczy $7$ siódmych, wynik jest większy od $1$.'
+  - eq: '\frac{9}{7} = 1\frac{2}{7}'
+result: '**Ani Pola, ani Staś nie mają racji.** 1) Ułamki $\frac{6}{10}$ i $\frac{3}{5}$ są **równe**. 2) Suma $\frac{4}{7} + \frac{5}{7}$ wynosi **$1\frac{2}{7}$**, co jest **większe od $1$**.'
 ```
 
 ```reveal
@@ -248,11 +314,34 @@ prompt: |
   Tata Igora kupił $6$ metrów listwy przypodłogowej. Na pierwszą ścianę zużył $2\frac{3}{5}$ metra, a na drugą ścianę $1\frac{4}{5}$ metra.  
   a) Ile metrów listwy zostało mu jeszcze na trzecią ścianę?  
   b) Ile to centymetrów?
-hint: 'W punkcie a najpierw dodaj zużyte kawałki, a potem odejmij od $6$ m. W punkcie b wykorzystaj to, że $1\text{ m} = 100\text{ cm}$!'
-answer: |
-  a) Zużyto razem: $2\frac{3}{5} + 1\frac{4}{5} = 3\frac{7}{5} = 4\frac{2}{5}$ metra.  
-  Zostało: $6 - 4\frac{2}{5} = 5\frac{5}{5} - 4\frac{2}{5} = \mathbf{1\frac{3}{5}\text{ metra}}$.  
-  b) $1\text{ m} = 100\text{ cm}$, a $\frac{3}{5}\text{ m}$ to $3 \cdot (100 : 5) = 3 \cdot 20 = 60\text{ cm}$. Razem zostało **$160\text{ cm}$** listwy.
+hint: 'W punkcie a najpierw dodaj zużyte kawałki, a potem odejmij od $6\text{ m}$. W punkcie b wykorzystaj to, że $1\text{ m} = 100\text{ cm}$!'
+steps:
+  - label: 'Krok 1 – Łączna długość zużytej listwy'
+    text: 'Dodajemy długości zużyte na pierwszą i drugą ścianę (osobno całości i osobno liczniki).'
+    eq: '2\frac{3}{5} + 1\frac{4}{5} = 3\frac{7}{5}'
+    op: 'Wyłączamy całość z ułamka niewłaściwego $\frac{7}{5}$'
+    why: 'W siedmiu piątych mieści się jedna całość ($\frac{5}{5}$) i zostają $\frac{2}{5}$.'
+  - eq: '3\frac{7}{5} = 4\frac{2}{5}\text{ m}'
+    op: 'Rozmieniamy jedną całość z $6\text{ m}$ na pięć piątych'
+    why: 'Aby odjąć liczbę mieszaną od liczby całkowitej $6$, zamieniamy jedną całość na ułamek o mianowniku $5$.'
+  - label: 'Krok 2 – Rozmienienie jednej całości'
+    eq: '6 = 5\frac{5}{5}'
+    op: 'Odejmujemy całości od całości i liczniki od liczników'
+    why: 'Teraz z $\frac{5}{5}$ bez problemu zabierzemy $\frac{2}{5}$.'
+  - label: 'Krok 3 – Pozostała listwa w metrach (punkt a)'
+    eq: '5\frac{5}{5} - 4\frac{2}{5} = 1\frac{3}{5}\text{ m}'
+    op: 'Obliczamy, ile centymetrów ma $\frac{1}{5}$ metra'
+    why: 'Wiemy, że $1\text{ m} = 100\text{ cm}$, więc najpierw dzielimy $100\text{ cm}$ przez mianownik $5$.'
+  - label: 'Krok 4 – Zamiana $\frac{3}{5}\text{ m}$ na centymetry'
+    eq: '100\text{ cm} : 5 = 20\text{ cm}'
+    op: 'Mnożymy jedną piątą metra przez licznik ($3$)'
+    why: 'Szukamy długości trzech piątych metra.'
+  - eq: '3 \cdot 20\text{ cm} = 60\text{ cm}'
+    op: 'Dodajemy $1$ cały metr ($100\text{ cm}$) oraz $60\text{ cm}$'
+    why: 'W ten sposób otrzymujemy całą pozostałą długość listwy w centymetrach.'
+  - label: 'Krok 5 – Pozostała listwa w centymetrach (punkt b)'
+    eq: '100\text{ cm} + 60\text{ cm} = 160\text{ cm}'
+result: 'a) Zostało **$1\frac{3}{5}$ metra** listwy. b) To dokładnie **$160\text{ cm}$**.'
 ```
 
 ## Podsumowanie

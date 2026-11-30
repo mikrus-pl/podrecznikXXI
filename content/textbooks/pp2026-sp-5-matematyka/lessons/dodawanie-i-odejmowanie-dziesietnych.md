@@ -164,13 +164,45 @@ text: 'Gdy pożyczasz $1$ całość przez szereg zer ($6{,}000$), ostatnie zero 
 
 Nie do każdego działania trzeba rysować słupek. Zobacz trzy triki, które przyspieszają obliczenia jak rakieta:
 
-1. **Szukaj par dających pełne całości** (łączność i przemienność dodawania):
-   $$1{,}35 + 4{,}8 + 2{,}65 = (1{,}35 + 2{,}65) + 4{,}8 = 4 + 4{,}8 = \mathbf{8{,}8}$$
-   Zauważ, jak $0{,}35$ i $0{,}65$ natychmiast sklejają się w pełną jedynkę!
-2. **Liczby „prawie okrągłe”** ($1{,}99$, $2{,}98$, $0{,}95$):
-   - $5{,}4 + 2{,}99$: dodaj pełne $3$ ($5{,}4 + 3 = 8{,}4$), a potem oddaj nadwyżkę $0{,}01$: wynik **$8{,}39$**!
-   - $7{,}2 - 1{,}98$: odejmij pełne $2$ ($7{,}2 - 2 = 5{,}2$), a ponieważ zabrano o $0{,}02$ za dużo, oddaj $0{,}02$: wynik **$5{,}22$**!
-3. **Skreślaj zbędne zera w wyniku**: jeśli wyjdzie $2{,}450 + 1{,}550 = 4{,}000$, zapisz krótko **$4$**.
+```derivation
+title: 'Sprytne liczenie w pamięci – pary całości i liczby prawie okrągłe'
+intro: 'W pamięci korzystaj z łączności dodawania oraz zaokrąglania do najbliższych pełnych jedności.'
+steps:
+  - label: 'Trik 1 – Szukaj par dających pełne całości'
+    eq: '1{,}35 + 4{,}8 + 2{,}65'
+    op: 'Grupujemy liczby, których części ułamkowe dają razem $1$'
+    why: 'Zauważamy, że $0{,}35$ i $0{,}65$ natychmiast sklejają się w pełną jedynkę.'
+  - eq: '(1{,}35 + 2{,}65) + 4{,}8'
+    op: 'Obliczamy sumę w nawiasie'
+    why: 'Całości dają $1 + 2 = 3$, a ułamki dają $1$, czyli razem dokładnie $4$.'
+  - eq: '4 + 4{,}8'
+    op: 'Dodajemy pozostałą liczbę'
+    why: 'Dodanie całkowitej czwórki do $4{,}8$ wykonujemy błyskawicznie w pamięci.'
+  - eq: '8{,}8'
+  - label: 'Trik 2 – Dodawanie liczby prawie okrągłej ($2{,}99$)'
+    eq: '5{,}4 + 2{,}99'
+    op: 'Dodajemy pełne $3$, a potem odejmujemy nadwyżkę $0{,}01$'
+    why: 'Liczba $2{,}99$ jest o jedną setną mniejsza od $3$, czyli $2{,}99 = 3 - 0{,}01$.'
+  - eq: '(5{,}4 + 3) - 0{,}01'
+    op: 'Obliczamy sumę w nawiasie'
+    why: 'Dodajemy tylko jedności: $5{,}4 + 3 = 8{,}4$.'
+  - eq: '8{,}40 - 0{,}01'
+    op: 'Odejmujemy jedną setną'
+    why: 'Od $40$ setnych zabieramy $1$ setną i zostaje $39$ setnych.'
+  - eq: '8{,}39'
+  - label: 'Trik 3 – Odejmowanie liczby prawie okrągłej ($1{,}98$)'
+    eq: '7{,}2 - 1{,}98'
+    op: 'Odejmujemy pełne $2$, a potem oddajemy $0{,}02$'
+    why: 'Odjęcie $2$ zabiera o dwie setne za dużo, więc trzeba je potem dodać z powrotem.'
+  - eq: '(7{,}2 - 2) + 0{,}02'
+    op: 'Odejmujemy pełne $2$ w nawiasie'
+    why: 'Zmienia się tylko cyfra jedności: $7{,}2 - 2 = 5{,}2$.'
+  - eq: '5{,}20 + 0{,}02'
+    op: 'Dodajemy oddane $2$ setne'
+    why: 'Otrzymujemy wynik bez żadnego pożyczania.'
+  - eq: '5{,}22'
+result: 'Pamiętaj też o skreślaniu zbędnych zer na końcu po przecinku: jeśli wyjdzie $2{,}450 + 1{,}550 = 4{,}000$, zapisz krótko **$4$**.'
+```
 
 ```callout
 kind: wskazowka
@@ -183,8 +215,8 @@ text: 'W wyrażeniach z ułamkami dziesiętnymi obowiązują te same zasady kole
 W zadaniach z życia często porównujemy dwa wyniki przez **odejmowanie** (to właśnie porównywanie różnicowe). Uważaj na kierunek zdania!
 
 Przeczytaj uważnie dwa podobne zdania:
-- *„Bartek rzucił piłeczką na odległość $24{,}5\text{ m}$, a Igor rzucił **o $1{,}75\text{ m}$ bliżej**.”* $\implies$ Igor ma mniej, więc **odejmujemy**: $24{,}50 - 1{,}75 = 22{,}75\text{ m}$.
-- *„Bartek rzucił na $24{,}5\text{ m}$ i było to **o $1{,}75\text{ m}$ bliżej niż** rzut Igora.”* $\implies$ Skoro Bartek miał bliżej, to Igor miał **dalej**! Tu **dodajemy**: $24{,}50 + 1{,}75 = 26{,}25\text{ m}$!
+- *„Bartek rzucił piłeczką na odległość $24{,}5\text{ m}$, a Igor rzucił **o $1{,}75\text{ m}$ bliżej**.”* – Igor ma mniej, więc **odejmujemy**: $24{,}50 - 1{,}75 = 22{,}75\text{ m}$.
+- *„Bartek rzucił na $24{,}5\text{ m}$ i było to **o $1{,}75\text{ m}$ bliżej niż** rzut Igora.”* – skoro Bartek miał bliżej, to Igor miał **dalej**! Tu **dodajemy**: $24{,}50 + 1{,}75 = 26{,}25\text{ m}$!
 
 ```callout
 kind: uwaga
@@ -208,21 +240,64 @@ pairs:
 title: 'Zadanie 1 – działania pisemne i nawiasy'
 prompt: 'Oblicz sposobem pisemnym: a) $12{,}48 + 3{,}725$, b) $9 - 4{,}625$, c) $15{,}2 - (3{,}85 + 2{,}475)$.'
 hint: 'Wyrównaj każdą liczbę zerami do trzech miejsc po przecinku. W przykładzie c) najpierw policz sumę w nawiasie!'
-answer: 'a) $12{,}480 + 3{,}725 = \mathbf{16{,}205}$. b) $9{,}000 - 4{,}625 = \mathbf{4{,}375}$ (sprawdzenie: $4{,}375 + 4{,}625 = 9{,}000$). c) Nawias: $3{,}850 + 2{,}475 = 6{,}325$. Następnie: $15{,}200 - 6{,}325 = \mathbf{8{,}875}$ (sprawdzenie: $8{,}875 + 6{,}325 = 15{,}200$).'
+steps:
+  - label: 'Podpunkt a) – Wyrównujemy miejsca po przecinku'
+    eq: '12{,}480 + 3{,}725'
+    op: 'Dodajemy kolumnami od prawej (od tysięcznych)'
+    why: 'Dopisaliśmy zero na końcu w $12{,}480$, żeby wszystkie rzędy stały dokładnie pod sobą.'
+  - eq: '12{,}480 + 3{,}725 = 16{,}205'
+  - label: 'Podpunkt b) – Dopisujemy przecinek i trzy zera do $9$'
+    eq: '9{,}000 - 4{,}625'
+    op: 'Rozmieniamy $1$ jedność przez trzy zera i odejmujemy'
+    why: 'Z $9$ zostaje $8$, a trzy zera zamieniają się kolejno w $9$ dziesiątych, $9$ setnych i $10$ tysięcznych.'
+  - eq: '9{,}000 - 4{,}625 = 4{,}375'
+    note: 'Sprawdzenie dodawaniem: $4{,}375 + 4{,}625 = 9{,}000$.'
+  - label: 'Podpunkt c) – Najpierw obliczamy sumę w nawiasie'
+    eq: '3{,}850 + 2{,}475 = 6{,}325'
+    op: 'Odejmujemy wynik nawiasu od $15{,}200$'
+    why: 'Dopisujemy dwa zera do $15{,}2$, aby ustawić tysięczne pod tysięcznymi.'
+  - eq: '15{,}200 - 6{,}325 = 8{,}875'
+    note: 'Sprawdzenie dodawaniem: $8{,}875 + 6{,}325 = 15{,}200$.'
+result: 'Wyniki: a) **$16{,}205$**, b) **$4{,}375$**, c) **$8{,}875$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – zawody w skoku w dal'
 prompt: 'Podczas zawodów szkolnych Hania skoczyła w dal na odległość $3{,}42\text{ m}$. Był to wynik o $0{,}285\text{ m}$ lepszy od wyniku Poli. Staś skoczył o $0{,}19\text{ m}$ dalej niż Hania. Ile skoczyła Pola, ile Staś i o ile dalej skoczył Staś od Poli?'
 hint: 'Skoro wynik Hani był lepszy niż Poli, to Pola skoczyła bliżej niż Hania (odejmowanie!).'
-answer: 'Wynik Poli: $3{,}420 - 0{,}285 = \mathbf{3{,}135\text{ m}}$. Wynik Stasia: $3{,}42 + 0{,}19 = \mathbf{3{,}61\text{ m}}$. Różnica między Stasiem a Polą: $3{,}610 - 3{,}135 = \mathbf{0{,}475\text{ m}}$ (można też od razu dodać oba odstępy: $0{,}285 + 0{,}190 = 0{,}475\text{ m}$!).'
+steps:
+  - label: 'Krok 1 – Wynik Poli'
+    eq: '3{,}420 - 0{,}285 = 3{,}135'
+    note: 'Skoro wynik Hani był lepszy, to Pola skoczyła bliżej – odejmujemy $0{,}285\text{ m}$ od $3{,}420\text{ m}$.'
+    op: 'Obliczamy wynik Stasia, dodając $0{,}19\text{ m}$ do skoku Hani'
+    why: 'Staś skoczył dalej niż Hania, więc dodajemy oba odcinki.'
+  - label: 'Krok 2 – Wynik Stasia'
+    eq: '3{,}42 + 0{,}19 = 3{,}61'
+    op: 'Odejmujemy wynik Poli od wyniku Stasia'
+    why: 'Pytanie „o ile dalej?” to porównywanie różnicowe, więc liczymy różnicę obu wyników.'
+  - label: 'Krok 3 – Różnica między Stasiem a Polą'
+    eq: '3{,}610 - 3{,}135 = 0{,}475'
+    note: 'Szybkie sprawdzenie: suma obu odstępów od skoku Hani wynosi $0{,}285 + 0{,}190 = 0{,}475\text{ m}$!'
+result: 'Pola skoczyła **$3{,}135\text{ m}$**, Staś **$3{,}61\text{ m}$**, a Staś skoczył o **$0{,}475\text{ m}$** dalej niż Pola.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – zgrupuj i policz bez słupka'
 prompt: 'Oblicz sprytnie w pamięci: $3{,}75 + 1{,}42 + 6{,}25 + 0{,}58$.'
 hint: 'Połącz liczby tak, by części ułamkowe dopełniały się do pełnej jedynki.'
-answer: 'Łączymy w pary: $(3{,}75 + 6{,}25) + (1{,}42 + 0{,}58) = 10 + 2 = \mathbf{12}$. Nawet nie trzeba było sięgać po długopis!'
+steps:
+  - label: 'Krok 1 – Szukamy par dopełniających się do pełnych całości'
+    eq: '3{,}75 + 1{,}42 + 6{,}25 + 0{,}58'
+    op: 'Przestawiamy składniki i łączymy je w dwie wygodne pary'
+    why: 'Zauważamy, że $0{,}75 + 0{,}25 = 1$ oraz $0{,}42 + 0{,}58 = 1$, więc oba nawiasy dadzą liczby naturalne.'
+  - eq: '(3{,}75 + 6{,}25) + (1{,}42 + 0{,}58)'
+    op: 'Obliczamy obie sumy w nawiasach'
+    why: 'Pierwsza para daje dokładnie $10$, a druga dokładnie $2$.'
+  - eq: '10 + 2'
+    op: 'Dodajemy otrzymane całości'
+    why: 'Zostało proste dodawanie liczb naturalnych.'
+  - eq: '12'
+result: 'Wynik wynosi **$12$** – bez sięgania po długopis!'
 ```
 
 ## Sprawdź się
@@ -267,7 +342,18 @@ questions:
         feedback: 'Przeczytaj uważnie! Dystans Kacpra był krótszy niż Mai, więc Maja przebiegła **więcej** niż $2{,}45\text{ km}$!'
       - text: '$3{,}05\text{ km}$'
       - text: '$2{,}1\text{ km}$'
-    explanation: 'Maja przebiegła więcej, więc dodajemy: $2{,}45 + 0{,}65 = 3{,}10 = 3{,}1\text{ km}$.'
+    explanation: |
+      Maja przebiegła więcej niż Kacper, więc dodajemy oba dystanse:
+
+      $$
+      2{,}45 + 0{,}65 = 3{,}10
+      $$
+
+      Skreślamy zbędne zero na końcu po przecinku:
+
+      $$
+      3{,}10\text{ km} = 3{,}1\text{ km}
+      $$
   - question: 'Zaznacz wszystkie działania, których wynik jest równy **$10$**.'
     multiple: true
     options:

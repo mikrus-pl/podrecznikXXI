@@ -152,15 +152,22 @@ Zobacz, jak czytelnie wygląda taka tabela z kolumnami na powtórzenia, średni�
 | 75 | 17,5 | 17,3 | 17,4 | 17,4 | 1,74 |
 | 100 | 20,2 | 20,0 | 20,1 | 20,1 | 2,01 |
 
-Sprawdźmy jeden wiersz, na przykład dla długości 50 cm:
-
-$$
-\text{średni czas 10 wahnięć} = \frac{14{,}3\ \text{s} + 14{,}1\ \text{s} + 14{,}2\ \text{s}}{3} = \frac{42{,}6\ \text{s}}{3} = 14{,}2\ \text{s}
-$$
-
-$$
-T = \frac{14{,}2\ \text{s}}{10} = 1{,}42\ \text{s}
-$$
+```derivation
+title: 'Przykład – Jak obliczamy średnią i okres z jednego wiersza tabeli?'
+intro: 'Sprawdźmy krok po kroku rachunki dla wiersza z długością nici $l = 50\ \text{cm}$ (trzy próby: $14{,}3\ \text{s}$, $14{,}1\ \text{s}$, $14{,}2\ \text{s}$).'
+steps:
+  - label: 'Krok 1 – Dodanie wyników trzech prób'
+    eq: '14{,}3\ \text{s} + 14{,}1\ \text{s} + 14{,}2\ \text{s} = 42{,}6\ \text{s}'
+    op: 'Dzielimy sumę przez liczbę prób ($3$)'
+    why: 'Średnia arytmetyczna z trzech powtórzeń pozwala zmniejszyć wpływ drobnych niedokładności przy włączaniu i wyłączaniu stopera.'
+  - label: 'Krok 2 – Średni czas $10$ wahnięć'
+    eq: 't_{\text{śr}} = \frac{42{,}6\ \text{s}}{3} = 14{,}2\ \text{s}'
+    op: 'Dzielimy średni czas $10$ wahnięć przez $10$'
+    why: 'Zespół mierzył czas $10$ pełnych wahnięć naraz, więc czas jednego pełnego wahnięcia (okres $T$) jest $10$ razy krótszy.'
+  - label: 'Krok 3 – Okres jednego wahnięcia $T$'
+    eq: 'T = \frac{14{,}2\ \text{s}}{10} = 1{,}42\ \text{s}'
+result: 'Dla długości nici $50\ \text{cm}$ średni czas $10$ wahnięć wynosi $14{,}2\ \text{s}$, a okres wahadła $T = 1{,}42\ \text{s}$.'
+```
 
 ```callout
 kind: uwaga
@@ -254,7 +261,20 @@ questions:
         feedback: Liczba jest dobra, ale jednostka [s] znajduje się już w nagłówku kolumny!
       - text: '4,8'
         feedback: To suma trzech pomiarów – trzeba ją jeszcze podzielić przez 3.
-    explanation: '$(1{,}5 + 1{,}7 + 1{,}6) : 3 = 4{,}8 : 3 = 1{,}6$. Jednostkę [s] zapisujemy w nagłówku.'
+    explanation: |
+      Najpierw dodajemy trzy wyniki pomiarów:
+
+      $$
+      1{,}5 + 1{,}7 + 1{,}6 = 4{,}8
+      $$
+
+      Następnie dzielimy sumę przez liczbę prób ($3$):
+
+      $$
+      \frac{4{,}8}{3} = 1{,}6
+      $$
+
+      Do kratki wpisujemy samą liczbę $1{,}6$, ponieważ jednostkę $[\text{s}]$ zapisujemy raz – w nagłówku kolumny.
   - question: Kiedy najlepiej narysować pustą tabelę z nagłówkami?
     options:
       - text: 'jeszcze przed rozpoczęciem pomiarów'

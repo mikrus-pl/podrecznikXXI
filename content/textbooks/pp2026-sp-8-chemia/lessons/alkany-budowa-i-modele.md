@@ -102,13 +102,32 @@ parts:
 
 Nie trzeba uczyć się tego wzoru na pamięć – wystarczy spojrzeć na prosty łańcuch $n$ atomów węgla ustawionych w jednym rzędzie. Każdy atom węgla w rzędzie ma wolne miejsce na jeden atom wodoru **u góry** i jeden **u dołu** – to daje dokładnie $2n$ atomów wodoru. Dodatkowo dwa skrajne atomy węgla (pierwszy z lewej i ostatni z prawej) mają po jednym wolnym wiązaniu na końcach łańcucha – stąd właśnie bierze się dopisek $+2$!
 
-Sprawdźmy ten wzór dla czterech pierwszych liczb naturalnych:
-- dla $n = 1$: liczba atomów H to $2 \cdot 1 + 2 = 4 \implies \text{CH}_4$,
-- dla $n = 2$: liczba atomów H to $2 \cdot 2 + 2 = 6 \implies \text{C}_2\text{H}_6$,
-- dla $n = 3$: liczba atomów H to $2 \cdot 3 + 2 = 8 \implies \text{C}_3\text{H}_8$,
-- dla $n = 4$: liczba atomów H to $2 \cdot 4 + 2 = 10 \implies \text{C}_4\text{H}_{10}$.
+Sprawdźmy krok po kroku, jak ten wzór tworzy cztery pierwsze alkany:
 
-Zauważ ważną prawidłowość: każda kolejna cząsteczka w tym szeregu jest dłuższa od poprzedniej dokładnie o jedną grupę $-\text{CH}_2-$ (o 1 atom węgla i 2 atomy wodoru)!
+```derivation
+title: 'Wzór ogólny alkanów w praktyce – od metanu do butanu'
+intro: 'Podstawiamy kolejne liczby atomów węgla ($n = 1, 2, 3, 4$) do wzoru ogólnego $\text{C}_n\text{H}_{2n+2}$.'
+steps:
+  - label: 'Metan ($n = 1$)'
+    text: 'Liczba atomów wodoru to $2 \cdot 1 + 2 = 4$:'
+    eq: '\text{C}_1\text{H}_{2 \cdot 1 + 2} = \text{CH}_4'
+    op: 'Dokładamy drugi atom węgla ($n = 2$) – przybywa grupa $-\text{CH}_2-$'
+    why: 'Nowy atom węgla wchodzi do łańcucha z dwoma atomami wodoru (nad sobą i pod sobą), więc liczba atomów wodoru rośnie o $2$.'
+  - label: 'Etan ($n = 2$)'
+    text: 'Liczba atomów wodoru to $2 \cdot 2 + 2 = 6$:'
+    eq: '\text{C}_2\text{H}_{2 \cdot 2 + 2} = \text{C}_2\text{H}_6'
+    op: 'Dokładamy trzeci atom węgla ($n = 3$) – kolejna grupa $-\text{CH}_2-$'
+    why: 'W szeregu homologicznym alkanów każdy kolejny związek ma dokładnie o $1$ atom węgla i $2$ atomy wodoru więcej od poprzedniego.'
+  - label: 'Propan ($n = 3$)'
+    text: 'Liczba atomów wodoru to $2 \cdot 3 + 2 = 8$:'
+    eq: '\text{C}_3\text{H}_{2 \cdot 3 + 2} = \text{C}_3\text{H}_8'
+    op: 'Dokładamy czwarty atom węgla ($n = 4$) – jeszcze jedna grupa $-\text{CH}_2-$'
+    why: 'Dla czterech atomów węgla mamy $2 \cdot 4 = 8$ atomów wodoru wzdłuż łańcucha oraz $2$ atomy na jego końcach.'
+  - label: 'Butan ($n = 4$)'
+    text: 'Liczba atomów wodoru to $2 \cdot 4 + 2 = 10$:'
+    eq: '\text{C}_4\text{H}_{2 \cdot 4 + 2} = \text{C}_4\text{H}_{10}'
+result: 'Każda kolejna cząsteczka w tym szeregu jest dłuższa od poprzedniej dokładnie o jedną grupę **$-\text{CH}_2-$** (o $1$ atom węgla i $2$ atomy wodoru)!'
+```
 
 ## Cztery pierwsze alkany: nazwy, wzory strukturalne i modele
 
@@ -238,13 +257,24 @@ prompt: |
   1. Ktoś narysował wzór sumaryczny $\text{C}_3\text{H}_6$ i podpisał go jako „propan”. Sprawdź za pomocą wzoru ogólnego alkanów $\text{C}_n\text{H}_{2n+2}$, czy ten podpis jest poprawny.
   2. Ile czarnych kulek (atomów C), ile białych kulek (atomów H) oraz ile wszystkich łączników (wiązań) potrzeba do zbudowania modelu kulkowo-pręcikowego jednej cząsteczki **butanu** ($\text{C}_4\text{H}_{10}$)?
 hint: 'W zadaniu 1 podstaw $n = 3$ do wzoru $2n + 2$. W zadaniu 2 policz osobno łączniki między atomami węgla ($\text{C}-\text{C}$) oraz łączniki między węglem a wodorem ($\text{C}-\text{H}$).'
-answer: |
-  1. Dla $n = 3$ wzór ogólny alkanów daje liczbę atomów wodoru równą $2 \cdot 3 + 2 = 8$. Poprawny wzór propanu to **$\text{C}_3\text{H}_8$**, więc podpis $\text{C}_3\text{H}_6$ jest błędny (taka cząsteczka ma o dwa atomy wodoru za mało – nie jest alkanem!).
-
-  2. Do zbudowania modelu **butanu** ($\text{C}_4\text{H}_{10}$) potrzeba:
-  - **4 czarnych kulek** (atomów C),
-  - **10 białych kulek** (atomów H),
-  - **13 łączników** łącznie: 3 wiązania $\text{C}-\text{C}$ w łańcuchu plus 10 wiązań $\text{C}-\text{H}$.
+steps:
+  - label: 'Zadanie 1 – Liczba atomów wodoru w propanie ($n = 3$)'
+    text: 'Podstawiamy $n = 3$ do części wodorowej wzoru ogólnego alkanów ($2n + 2$):'
+    eq: '2 \cdot 3 + 2 = 8'
+    note: 'Poprawny wzór sumaryczny propanu to **$\text{C}_3\text{H}_8$**.'
+    op: 'Porównujemy wynik z podpisem $\text{C}_3\text{H}_6$'
+    why: 'Cząsteczka $\text{C}_3\text{H}_6$ ma o $2$ atomy wodoru za mało, więc podpis jest błędny – to nie jest alkan.'
+  - label: 'Zadanie 2 – Liczba kulek w modelu butanu ($\text{C}_4\text{H}_{10}$)'
+    text: 'Odczytujemy indeksy dolne ze wzoru $\text{C}_4\text{H}_{10}$: potrzeba **$4$ czarnych kulek** (atomów $\text{C}$) oraz **$10$ białych kulek** (atomów $\text{H}$).'
+    op: 'Liczymy pojedyncze wiązania $\text{C}-\text{C}$ w łańcuchu węglowym'
+    why: 'Cztery atomy węgla ustawione w prostym rzędzie łączą się ze sobą dokładnie w $n - 1$ miejscach.'
+  - label: 'Zadanie 2 – Wiązania między atomami węgla ($\text{C}-\text{C}$)'
+    eq: '4 - 1 = 3'
+    op: 'Dodajemy $10$ wiązań $\text{C}-\text{H}$ (po jednym do każdego atomu wodoru)'
+    why: 'Każdy z $10$ jednowartościowych atomów wodoru przyłącza się do szkieletu węglowego jednym łącznikiem.'
+  - label: 'Zadanie 2 – Łączna liczba łączników w modelu'
+    eq: '3 + 10 = 13'
+result: '1. Podpis $\text{C}_3\text{H}_6$ jest **błędny** – poprawny wzór propanu to **$\text{C}_3\text{H}_8$**. 2. Do zbudowania modelu butanu potrzeba **$4$ czarnych kulek**, **$10$ białych kulek** oraz **$13$ łączników**.'
 ```
 
 ## Sprawdź się

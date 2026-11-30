@@ -116,21 +116,52 @@ target: 1.1667
 tolerance: 0.01
 ```
 
-Jeśli punkt stanął na $1\frac{1}{6}$ – świetnie! Bo $\frac{2}{3} + \frac{1}{2} = \frac{4}{6} + \frac{3}{6} = \frac{7}{6} = 1\frac{1}{6}$.
+Jeśli punkt stanął na $1\frac{1}{6}$ – świetnie! Na wspólnym mianowniku $6$ mamy $\frac{4}{6} + \frac{3}{6} = \frac{7}{6}$, a po wyłączeniu całości dokładnie $1\frac{1}{6}$.
 
 Przy dodawaniu **liczb mieszanych** dodajemy osobno całości i osobno części ułamkowe (po sprowadzeniu ich do wspólnego mianownika):
 
-$$
-2\frac{3}{4} + 1\frac{5}{6} = 2\frac{9}{12} + 1\frac{10}{12} = 3\frac{19}{12} = 3 + 1\frac{7}{12} = 4\frac{7}{12}
-$$
+```derivation
+title: 'Dodawanie liczb mieszanych o różnych mianownikach'
+intro: 'Obliczmy sumę $2\frac{3}{4} + 1\frac{5}{6}$ krok po kroku.'
+steps:
+  - label: 'Krok 1 – Zapisujemy działanie'
+    eq: '2\frac{3}{4} + 1\frac{5}{6}'
+    op: 'Sprowadzamy części ułamkowe do wspólnego mianownika $12$'
+    why: 'Ponieważ $\text{NWW}(4, 6) = 12$, pierwszy ułamek rozszerzamy przez $3$, a drugi przez $2$.'
+  - label: 'Krok 2 – Wspólny mianownik'
+    eq: '2\frac{9}{12} + 1\frac{10}{12}'
+    op: 'Dodajemy osobno całości i osobno liczniki'
+    why: 'Całości dają $2 + 1 = 3$, a dwunaste części dają $9 + 10 = 19$ (mianownik zostaje bez zmian).'
+  - label: 'Krok 3 – Suma przed wyłączeniem całości'
+    eq: '3\frac{19}{12}'
+    op: 'Wyłączamy $1$ całość z ułamka niewłaściwego $\frac{19}{12}$'
+    why: 'W $19$ dwunastych mieści się $1$ pełna całość ($\frac{12}{12}$) i zostaje $7$ dwunastych.'
+  - eq: '3 + 1\frac{7}{12}'
+    op: 'Dokładamy nową całość do trzech całości'
+    why: 'Łączymy pełne całości: $3 + 1 = 4$.'
+  - label: 'Krok 4 – Uporządkowany wynik'
+    eq: '4\frac{7}{12}'
+result: 'Suma wynosi **$4\frac{7}{12}$** (ułamek $\frac{7}{12}$ jest już nieskracalny).'
+```
 
 ## Odejmowanie i rozmienianie całości
 
-Z odejmowaniem ułamków o różnych mianownikach postępujemy tak samo – sprowadzamy do wspólnego mianownika i odejmujemy liczniki, na przykład:
+Z odejmowaniem ułamków o różnych mianownikach postępujemy tak samo – sprowadzamy do wspólnego mianownika i odejmujemy liczniki:
 
-$$
-\frac{5}{6} - \frac{3}{8} = \frac{20}{24} - \frac{9}{24} = \frac{11}{24}
-$$
+```derivation
+title: 'Odejmowanie ułamków o różnych mianownikach'
+steps:
+  - label: 'Krok 1 – Wybieramy wspólny mianownik'
+    eq: '\frac{5}{6} - \frac{3}{8}'
+    op: 'Sprowadzamy oba ułamki do mianownika $24$'
+    why: 'Ponieważ $\text{NWW}(6, 8) = 24$, rozszerzamy $\frac{5}{6}$ przez $4$, a $\frac{3}{8}$ przez $3$.'
+  - label: 'Krok 2 – Równe części'
+    eq: '\frac{20}{24} - \frac{9}{24}'
+    op: 'Odejmujemy liczniki, a mianownik przepisujemy'
+    why: 'Oba ułamki mają teraz ten sam mianownik $24$, więc liczymy $20 - 9 = 11$.'
+  - label: 'Krok 3 – Wynik'
+    eq: '\frac{11}{24}'
+```
 
 A co zrobić, gdy odejmujemy liczby mieszane, ale pierwszy ułamek jest **mniejszy** niż drugi – na przykład $4\frac{1}{6} - 1\frac{3}{4}$? Wyobraź sobie, że masz w portfelu **4 banknoty i 2 monety**, a masz zapłacić **1 banknot i 9 monet**. Co robisz? Rozmieniasz jeden banknot na drobne! W ułamkach robimy dokładnie to samo – **pożyczamy jedną całość**!
 
@@ -141,7 +172,7 @@ steps:
     text: 'Mamy obliczyć $4\frac{1}{6} - 1\frac{3}{4}$. Sprowadzamy części ułamkowe do wspólnego mianownika $\text{NWW}(6, 4) = 12$: $4\frac{2}{12} - 1\frac{9}{12}$.'
   - icon: 🪙
     text: 'Od $\frac{2}{12}$ nie odejmiemy $\frac{9}{12}$. Rozmieniamy jedną z 4 całości na $\frac{12}{12}$ i dokładamy do $\frac{2}{12}$!'
-  - text: 'Zapisujemy to tak: $4\frac{2}{12} = 3 + 1 + \frac{2}{12} = 3 + \frac{12}{12} + \frac{2}{12} = 3\frac{14}{12}$.'
+  - text: 'Po rozmienieniu jednej całości zamiast $4\frac{2}{12}$ mamy $3$ całości oraz $\frac{12}{12} + \frac{2}{12}$, czyli razem **$3\frac{14}{12}$**.'
   - icon: ✅
     text: 'Teraz odejmowanie idzie gładko: $3\frac{14}{12} - 1\frac{9}{12} = 2\frac{5}{12}$. Wynik jest już nieskracalny!'
 done: Proste jak rozmienianie pieniędzy!
@@ -149,19 +180,46 @@ done: Proste jak rozmienianie pieniędzy!
 
 Dokładnie tak samo odejmujemy liczbę mieszaną od liczby naturalnej – pożyczamy jedną całość i zamieniamy ją na ułamek o potrzebnym mianowniku:
 
-$$
-5 - 2\frac{3}{8} = 4\frac{8}{8} - 2\frac{3}{8} = 2\frac{5}{8}
-$$
+```derivation
+title: 'Odejmowanie liczby mieszanej od liczby naturalnej'
+steps:
+  - label: 'Krok 1 – Działanie wyjściowe'
+    eq: '5 - 2\frac{3}{8}'
+    op: 'Rozmieniamy $1$ całość z piątki na $\frac{8}{8}$'
+    why: 'W odjemniku mamy ósme części, więc zapisujemy $5$ jako $4\frac{8}{8}$.'
+  - label: 'Krok 2 – Po rozmienieniu całości'
+    eq: '4\frac{8}{8} - 2\frac{3}{8}'
+    op: 'Odejmujemy osobno całości i osobno liczniki'
+    why: 'Całości dają $4 - 2 = 2$, a ósme części $8 - 3 = 5$.'
+  - label: 'Krok 3 – Wynik'
+    eq: '2\frac{5}{8}'
+```
 
 ## O ile więcej? Porównywanie różnicowe
 
 W warsztacie stolarskim Kacper ma deskę długości $2\frac{1}{4}\text{ m}$, a Hania deskę długości $1\frac{5}{6}\text{ m}$. Gdy pytamy: **„O ile metrów deska Kacpra jest dłuższa od deski Hani?”**, zawsze odejmujemy mniejszą liczbę od większej!
 
-$$
-2\frac{1}{4} - 1\frac{5}{6} = 2\frac{3}{12} - 1\frac{10}{12} = 1\frac{15}{12} - 1\frac{10}{12} = \frac{5}{12}\text{ m}
-$$
+```derivation
+title: 'Porównywanie różnicowe długości desek'
+steps:
+  - label: 'Krok 1 – Zapisujemy odejmowanie'
+    eq: '2\frac{1}{4} - 1\frac{5}{6}'
+    op: 'Sprowadzamy części ułamkowe do wspólnego mianownika $12$'
+    why: 'Ponieważ $\text{NWW}(4, 6) = 12$, rozszerzamy $\frac{1}{4}$ przez $3$ oraz $\frac{5}{6}$ przez $2$.'
+  - label: 'Krok 2 – Wspólny mianownik'
+    eq: '2\frac{3}{12} - 1\frac{10}{12}'
+    op: 'Pożyczamy $1$ całość z dwójki i rozmieniamy ją na $\frac{12}{12}$'
+    why: 'Od $3$ dwunastych nie odejmiemy $10$ dwunastych, więc zamieniamy $2\frac{3}{12}$ na $1\frac{15}{12}$.'
+  - label: 'Krok 3 – Po rozmienieniu całości'
+    eq: '1\frac{15}{12} - 1\frac{10}{12}'
+    op: 'Odejmujemy całości ($1 - 1 = 0$) i liczniki ($15 - 10 = 5$)'
+    why: 'Całości się zerują, a z piętnastu dwunastych zostaje pięć dwunastych.'
+  - label: 'Krok 4 – Wynik'
+    eq: '\frac{5}{12}\text{ m}'
+result: 'Deska Kacpra jest dłuższa od deski Hani o **$\frac{5}{12}\text{ m}$**.'
+```
 
-Deska Kacpra jest dłuższa o $\frac{5}{12}\text{ m}$. Zauważ, jak łatwo sprawdzić taki wynik dodawaniem: $1\frac{10}{12} + \frac{5}{12} = 1\frac{15}{12} = 2\frac{3}{12} = 2\frac{1}{4}$. Zgadza się co do milimetra!
+Zauważ, jak łatwo sprawdzić taki wynik dodawaniem: $1\frac{10}{12} + \frac{5}{12} = 1\frac{15}{12}$, co po wyłączeniu całości daje $2\frac{3}{12}$, czyli dokładnie $2\frac{1}{4}\text{ m}$. Zgadza się co do milimetra!
 
 ```callout
 kind: zapamietaj
@@ -187,7 +245,18 @@ questions:
       - text: '$\frac{10}{12}$'
         feedback: '$\frac{3}{4} = \frac{9}{12}$, a $\frac{1}{6} = \frac{2}{12}$, zaś $9 + 2 = 11$.'
       - text: '$1\frac{1}{12}$'
-    explanation: '$\text{NWW}(4, 6) = 12$. Stąd $\frac{3}{4} + \frac{1}{6} = \frac{9}{12} + \frac{2}{12} = \frac{11}{12}$.'
+    explanation: |
+      Sprowadzamy oba ułamki do wspólnego mianownika $\text{NWW}(4, 6) = 12$:
+
+      $$
+      \frac{3}{4} + \frac{1}{6} = \frac{9}{12} + \frac{2}{12}
+      $$
+
+      Dodajemy liczniki:
+
+      $$
+      \frac{9}{12} + \frac{2}{12} = \frac{11}{12}
+      $$
   - question: 'Oblicz $\frac{5}{6} - \frac{3}{8}$.'
     options:
       - text: '$\frac{11}{24}$'
@@ -197,7 +266,18 @@ questions:
       - text: '$\frac{13}{24}$'
         feedback: '$\frac{5}{6} = \frac{20}{24}$ i $\frac{3}{8} = \frac{9}{24}$, a $20 - 9 = 11$.'
       - text: '$\frac{7}{24}$'
-    explanation: '$\frac{5}{6} - \frac{3}{8} = \frac{20}{24} - \frac{9}{24} = \frac{11}{24}$.'
+    explanation: |
+      Sprowadzamy oba ułamki do wspólnego mianownika $\text{NWW}(6, 8) = 24$:
+
+      $$
+      \frac{5}{6} - \frac{3}{8} = \frac{20}{24} - \frac{9}{24}
+      $$
+
+      Odejmujemy liczniki:
+
+      $$
+      \frac{20}{24} - \frac{9}{24} = \frac{11}{24}
+      $$
   - question: 'Ile wynosi $3\frac{1}{4} - 1\frac{2}{3}$?'
     options:
       - text: '$1\frac{7}{12}$'
@@ -208,7 +288,18 @@ questions:
         feedback: 'Po pożyczeniu całości dostajesz $2\frac{15}{12}$, a $15 - 8 = 7$.'
       - text: '$2\frac{7}{12}$'
         feedback: 'Pamiętaj, że po pożyczeniu jednej całości z $3$ zostały $2$, a $2 - 1 = 1$.'
-    explanation: '$3\frac{1}{4} - 1\frac{2}{3} = 3\frac{3}{12} - 1\frac{8}{12} = 2\frac{15}{12} - 1\frac{8}{12} = 1\frac{7}{12}$.'
+    explanation: |
+      Sprowadzamy części ułamkowe do wspólnego mianownika $12$:
+
+      $$
+      3\frac{1}{4} - 1\frac{2}{3} = 3\frac{3}{12} - 1\frac{8}{12}
+      $$
+
+      Rozmieniamy jedną całość ($3\frac{3}{12} = 2\frac{15}{12}$) i odejmujemy:
+
+      $$
+      2\frac{15}{12} - 1\frac{8}{12} = 1\frac{7}{12}
+      $$
   - question: 'Oblicz $6 - 2\frac{5}{9}$.'
     options:
       - text: '$3\frac{4}{9}$'
@@ -218,7 +309,18 @@ questions:
       - text: '$4\frac{4}{9}$'
         feedback: 'Po rozmienieniu $6$ na $5\frac{9}{9}$ odejmujemy całości: $5 - 2 = 3$.'
       - text: '$3\frac{5}{9}$'
-    explanation: 'Zamieniamy $6 = 5\frac{9}{9}$, więc $5\frac{9}{9} - 2\frac{5}{9} = 3\frac{4}{9}$.'
+    explanation: |
+      Rozmieniamy jedną całość z szóstki na dziewiąte części:
+
+      $$
+      6 = 5\frac{9}{9}
+      $$
+
+      Odejmujemy osobno całości i osobno liczniki:
+
+      $$
+      5\frac{9}{9} - 2\frac{5}{9} = 3\frac{4}{9}
+      $$
   - question: 'O ile kilogramów $2\frac{1}{2}\text{ kg}$ malin to więcej niż $1\frac{3}{5}\text{ kg}$ truskawek?'
     options:
       - text: 'o $\frac{9}{10}\text{ kg}$'
@@ -228,7 +330,18 @@ questions:
       - text: 'o $\frac{7}{10}\text{ kg}$'
       - text: 'o $4\frac{1}{10}\text{ kg}$'
         feedback: 'Pytanie „o ile więcej?” oznacza odejmowanie, a nie dodawanie.'
-    explanation: '$2\frac{1}{2} - 1\frac{3}{5} = 2\frac{5}{10} - 1\frac{6}{10} = 1\frac{15}{10} - 1\frac{6}{10} = \frac{9}{10}\text{ kg}$.'
+    explanation: |
+      Sprowadzamy części ułamkowe do wspólnego mianownika $10$:
+
+      $$
+      2\frac{1}{2} - 1\frac{3}{5} = 2\frac{5}{10} - 1\frac{6}{10}
+      $$
+
+      Pożyczamy jedną całość ($2\frac{5}{10} = 1\frac{15}{10}$) i odejmujemy:
+
+      $$
+      1\frac{15}{10} - 1\frac{6}{10} = \frac{9}{10}\text{ kg}
+      $$
 ```
 
 ```reveal
@@ -240,29 +353,85 @@ prompt: |-
   c) $3\frac{2}{3} + 2\frac{3}{4}$  
   d) $5\frac{1}{3} - 2\frac{5}{6}$
 hint: 'W podpunkcie d) pamiętaj o pożyczeniu całości i o skróceniu wyniku na samym końcu!'
-answer: |-
-  a) $\frac{4}{10} + \frac{3}{10} = \frac{7}{10}$  
-  b) $\frac{15}{24} + \frac{14}{24} = \frac{29}{24} = 1\frac{5}{24}$  
-  c) $3\frac{8}{12} + 2\frac{9}{12} = 5\frac{17}{12} = 6\frac{5}{12}$  
-  d) $5\frac{2}{6} - 2\frac{5}{6} = 4\frac{8}{6} - 2\frac{5}{6} = 2\frac{3}{6} = 2\frac{1}{2}$.
+steps:
+  - label: 'Podpunkt a) – Wspólny mianownik $10$'
+    eq: '\frac{2}{5} + \frac{3}{10}'
+    op: 'Rozszerzamy $\frac{2}{5}$ przez $2$ i dodajemy liczniki'
+    why: 'Dziesiątka dzieli się przez $5$, więc wystarczy zamienić piąte części na dziesiąte.'
+  - eq: '\frac{4}{10} + \frac{3}{10} = \frac{7}{10}'
+  - label: 'Podpunkt b) – Wspólny mianownik $24$'
+    eq: '\frac{5}{8} + \frac{7}{12}'
+    op: 'Sprowadzamy oba ułamki do $\text{NWW}(8, 12) = 24$'
+    why: 'Pierwszy ułamek rozszerzamy przez $3$, a drugi przez $2$, aby kawałki miały równą wielkość.'
+  - eq: '\frac{15}{24} + \frac{14}{24} = \frac{29}{24}'
+    op: 'Wyłączamy całość z ułamka niewłaściwego'
+    why: 'W $29$ dwudziestych czwartych mieści się $1$ pełna całość i zostaje $5$ dwudziestych czwartych.'
+  - eq: '1\frac{5}{24}'
+  - label: 'Podpunkt c) – Wspólny mianownik $12$'
+    eq: '3\frac{2}{3} + 2\frac{3}{4}'
+    op: 'Rozszerzamy części ułamkowe do mianownika $12$'
+    why: 'Ponieważ $\text{NWW}(3, 4) = 12$, zamieniamy $\frac{2}{3}$ na $\frac{8}{12}$ i $\frac{3}{4}$ na $\frac{9}{12}$.'
+  - eq: '3\frac{8}{12} + 2\frac{9}{12} = 5\frac{17}{12}'
+    op: 'Wyłączamy $1$ całość z ułamka $\frac{17}{12}$'
+    why: 'Dwanaście dwunastych dokładamy do pięciu całości i zostaje jeszcze $5$ dwunastych.'
+  - eq: '6\frac{5}{12}'
+  - label: 'Podpunkt d) – Wspólny mianownik $6$ i pożyczanie całości'
+    eq: '5\frac{1}{3} - 2\frac{5}{6}'
+    op: 'Zamieniamy trzecie części na szóste'
+    why: 'Rozszerzamy $\frac{1}{3}$ przez $2$, otrzymując $\frac{2}{6}$.'
+  - eq: '5\frac{2}{6} - 2\frac{5}{6}'
+    op: 'Pożyczamy $1$ całość z piątki i rozmieniamy na $\frac{6}{6}$'
+    why: 'Od $2$ szóstych nie odejmiemy $5$ szóstych, więc zamieniamy $5\frac{2}{6}$ na $4\frac{8}{6}$.'
+  - eq: '4\frac{8}{6} - 2\frac{5}{6} = 2\frac{3}{6}'
+    op: 'Skracamy część ułamkową przez $3$'
+    why: 'Trzy szóste to dokładnie jedna połowa, więc zapisujemy najprostszą postać.'
+  - eq: '2\frac{1}{2}'
+result: 'Najprostsze wyniki: a) **$\frac{7}{10}$**, b) **$1\frac{5}{24}$**, c) **$6\frac{5}{12}$**, d) **$2\frac{1}{2}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – wstążka na prezenty
 prompt: 'Hania miała $3\frac{1}{2}\text{ m}$ kolorowej wstążki. Na zapakowanie pierwszego prezentu zużyła $\frac{3}{4}\text{ m}$, a na drugi prezent $1\frac{1}{5}\text{ m}$. Ile metrów wstążki jej zostało?'
 hint: 'Najpierw dodaj długości zużyte na oba prezenty (wspólny mianownik $20$), a potem odejmij tę sumę od $3\frac{1}{2}$.'
-answer: |-
-  Łącznie Hania zużyła: $\frac{3}{4} + 1\frac{1}{5} = \frac{15}{20} + 1\frac{4}{20} = 1\frac{19}{20}\text{ m}$.  
-  Zostało jej: $3\frac{1}{2} - 1\frac{19}{20} = 3\frac{10}{20} - 1\frac{19}{20} = 2\frac{30}{20} - 1\frac{19}{20} = 1\frac{11}{20}\text{ m}$ wstążki.
+steps:
+  - label: 'Krok 1 – Ile wstążki Hania zużyła łącznie?'
+    eq: '\frac{3}{4} + 1\frac{1}{5}'
+    op: 'Sprowadzamy części ułamkowe do wspólnego mianownika $20$'
+    why: 'Ponieważ $\text{NWW}(4, 5) = 20$, rozszerzamy $\frac{3}{4}$ przez $5$, a $\frac{1}{5}$ przez $4$.'
+  - eq: '\frac{15}{20} + 1\frac{4}{20} = 1\frac{19}{20}'
+    note: 'Hania zużyła łącznie $1\frac{19}{20}\text{ m}$ wstążki.'
+    op: 'Odejmujemy zużytą wstążkę od początkowej długości $3\frac{1}{2}\text{ m}$'
+    why: 'Aby poznać resztę wstążki, zapisujemy odejmowanie i sprowadzamy $\frac{1}{2}$ do mianownika $20$.'
+  - label: 'Krok 2 – Ile wstążki zostało?'
+    eq: '3\frac{1}{2} - 1\frac{19}{20}'
+    op: 'Zamieniamy $\frac{1}{2}$ na $\frac{10}{20}$'
+    why: 'Oba ułamki muszą mieć wspólny mianownik $20$.'
+  - eq: '3\frac{10}{20} - 1\frac{19}{20}'
+    op: 'Pożyczamy $1$ całość z trójki i rozmieniamy ją na $\frac{20}{20}$'
+    why: 'Z $10$ dwudziestych nie odejmiemy $19$ dwudziestych – po rozmienieniu dostajemy $2\frac{30}{20}$.'
+  - eq: '2\frac{30}{20} - 1\frac{19}{20} = 1\frac{11}{20}'
+result: 'Hani zostało **$1\frac{11}{20}\text{ m}$** kolorowej wstążki.'
 ```
 
 ```reveal
 title: Zadanie 3 – znajdź błąd Kacpra
 prompt: 'Kacper obliczył $4\frac{1}{5} - 1\frac{3}{5}$ i zapisał wynik $3\frac{2}{5}$. Wyjaśnij, jaki błąd popełnił, oblicz poprawny wynik i sprawdź go dodawaniem.'
 hint: 'Sprawdź, co Kacper zrobił z licznikami $1$ i $3$ – czy wolno zamieniać je miejscami przy odejmowaniu?'
-answer: |-
-  Kacper odjął $1$ od $3$ zamiast pożyczyć całość (odejmowanie nie jest przemienne!). Poprawnie: $4\frac{1}{5} - 1\frac{3}{5} = 3\frac{6}{5} - 1\frac{3}{5} = 2\frac{3}{5}$.  
-  Sprawdzenie dodawaniem: $2\frac{3}{5} + 1\frac{3}{5} = 3\frac{6}{5} = 4\frac{1}{5}$ – teraz się zgadza!
+intro: 'Kacper odjął $1$ od $3$ zamiast pożyczyć jedną całość – a odejmowanie **nie jest przemienne**!'
+steps:
+  - label: 'Krok 1 – Poprawne odejmowanie z pożyczaniem całości'
+    eq: '4\frac{1}{5} - 1\frac{3}{5}'
+    op: 'Rozmieniamy $1$ całość z czwórki na $\frac{5}{5}$ i dokładamy do $\frac{1}{5}$'
+    why: 'Z jednej piątej nie możemy odjąć trzech piątych, więc zapisujemy $4\frac{1}{5}$ jako $3\frac{6}{5}$.'
+  - eq: '3\frac{6}{5} - 1\frac{3}{5} = 2\frac{3}{5}'
+    op: 'Sprawdzamy poprawny wynik dodawaniem'
+    why: 'Dodając wynik do odjemnika $1\frac{3}{5}$, powinniśmy wrócić dokładnie do $4\frac{1}{5}$.'
+  - label: 'Krok 2 – Sprawdzenie dodawaniem'
+    eq: '2\frac{3}{5} + 1\frac{3}{5} = 3\frac{6}{5}'
+    op: 'Wyłączamy całość z ułamka $\frac{6}{5}$'
+    why: 'Pięć piątych to dodatkowa całość, więc $3\frac{6}{5}$ daje $4\frac{1}{5}$.'
+  - eq: '3\frac{6}{5} = 4\frac{1}{5}'
+result: 'Poprawny wynik to **$2\frac{3}{5}$**, a sprawdzenie dodawaniem potwierdza, że wszystko się zgadza!'
 ```
 
 ## Podsumowanie

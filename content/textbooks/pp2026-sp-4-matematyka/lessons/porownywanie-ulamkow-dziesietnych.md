@@ -61,7 +61,7 @@ parts:
 title: Dlaczego 0,3 jest WIĘKSZE od 0,25?
 steps:
   - icon: 📏
-    text: 'Zamień obie długości na centymetry! $0{,}3\text{ m} = 0{,}30\text{ m} = \mathbf{30\text{ cm}}$, a $0{,}25\text{ m} = \mathbf{25\text{ cm}}$. Który lot był dłuższy? Oczywiście 30 cm – wygrała Pola!'
+    text: 'Zamień obie długości na centymetry! $0{,}3\text{ m}$ to tyle samo co $0{,}30\text{ m}$, czyli **$30\text{ cm}$**, a $0{,}25\text{ m}$ to **$25\text{ cm}$**. Który lot był dłuższy? Oczywiście $30\text{ cm}$ – wygrała Pola!'
   - icon: 🪙
     text: 'Sprawdź to samo na pieniądzach: $0{,}3\text{ zł}$ to **$0{,}30\text{ zł}$** (30 groszy), a $0{,}25\text{ zł}$ to **25 groszy**. Trzydzieści groszy to więcej niż dwadzieścia pięć groszy!'
   - icon: 🟩
@@ -76,7 +76,7 @@ done: Rozumiem!
 ```callout
 kind: uwaga
 title: Więcej cyfr po przecinku NIE oznacza większej liczby!
-text: 'W liczbach naturalnych więcej cyfr zawsze oznaczało większą liczbę ($100 > 99$). W ułamkach dziesiętnych po przecinku ta zasada **nie działa**! Liczba $0{,}8$ ma mniej cyfr niż $0{,}79$, ale $0{,}8 = 0{,}80 > 0{,}79$. Zawsze wyrównuj liczbę cyfr po przecinku dopisując zera albo porównuj kolejno rząd po rzędzie od lewej!'
+text: 'W liczbach naturalnych więcej cyfr zawsze oznaczało większą liczbę ($100 > 99$). W ułamkach dziesiętnych po przecinku ta zasada **nie działa**! Liczba $0{,}8$ ma mniej cyfr niż $0{,}79$, ale po dopisaniu zera $0{,}8 = 0{,}80$, więc $0{,}80 > 0{,}79$. Zawsze wyrównuj liczbę cyfr po przecinku dopisując zera albo porównuj kolejno rząd po rzędzie od lewej!'
 ```
 
 ## Sprawdź to na osi liczbowej!
@@ -204,14 +204,32 @@ items:
 title: Zadanie 1 – kto pobiegł najszybciej?
 prompt: 'Na zawodach w biegu na 60 metrów czworo uczniów uzyskało czasy: Igor $9{,}8\text{ s}$, Pola $9{,}65\text{ s}$, Kacper $10{,}04\text{ s}$, Maja $9{,}6\text{ s}$. Kto zajął pierwsze miejsce?'
 hint: 'Uwaga na sportową logikę! W biegu wygrywa ten, kto miał **najmniejszy** czas. Wyrównaj czasy do dwóch miejsc po przecinku.'
-answer: 'Wyrównujemy czasy: Igor $9{,}80\text{ s}$, Pola $9{,}65\text{ s}$, Kacper $10{,}04\text{ s}$, Maja $9{,}60\text{ s}$. Układamy od najmniejszego czasu: $9{,}60 < 9{,}65 < 9{,}80 < 10{,}04$. Pierwsze miejsce zajęła **Maja** ($9{,}6\text{ s}$).'
+steps:
+  - label: 'Krok 1 – Wyrównanie liczby cyfr po przecinku'
+    text: 'Dopisujemy zero na końcu u Igora i Mai, aby wszystkie wyniki miały dwie cyfry po przecinku.'
+    eq: '\begin{aligned} \text{Igor: } & 9{,}8\text{ s} = 9{,}80\text{ s} \\ \text{Pola: } & 9{,}65\text{ s} \\ \text{Kacper: } & 10{,}04\text{ s} \\ \text{Maja: } & 9{,}6\text{ s} = 9{,}60\text{ s} \end{aligned}'
+    op: 'Porównujemy czasy od najmniejszego do największego'
+    why: 'W biegu wygrywa osoba z najmniejszym czasem – czyli ta, która dotarła do mety najszybciej.'
+  - label: 'Krok 2 – Uporządkowanie czasów rosnąco'
+    text: 'Kacper ma $10$ całości, więc biegł najdłużej. Wśród wyników z $9$ całościami porównujemy części setne ($60$, $65$ i $80$).'
+    eq: '9{,}60\text{ s} < 9{,}65\text{ s} < 9{,}80\text{ s} < 10{,}04\text{ s}'
+result: 'Pierwsze miejsce zajęła **Maja** z czasem **$9{,}6\text{ s}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – liczba pomiędzy
 prompt: 'Podaj dwie różne liczby dziesiętne, które leżą między $1{,}4$ a $1{,}5$.'
 hint: 'Dopisz zera na końcu: szukasz liczb między $1{,}40$ a $1{,}50$.'
-answer: 'Między $1{,}40$ a $1{,}50$ leży aż dziewięć liczb o dwóch cyfrach po przecinku: $1{,}41$, $1{,}42$, $1{,}43$, $1{,}44$, $1{,}45$, $1{,}46$, $1{,}47$, $1{,}48$ oraz $1{,}49$. Każde dwie z nich to świetna odpowiedź (np. **$1{,}42$** i **$1{,}47$**)!'
+steps:
+  - label: 'Krok 1 – Dopisanie zer na końcu'
+    text: 'Zamieniamy obie liczby na zapis z dwiema cyframi po przecinku.'
+    eq: '1{,}4 = 1{,}40 \quad \text{oraz} \quad 1{,}5 = 1{,}50'
+    op: 'Wypisujemy liczby leżące między $1{,}40$ a $1{,}50$'
+    why: 'Po dopisaniu zer od razu widać, że między $40$ a $50$ setnymi mieści się aż dziewięć liczb.'
+  - label: 'Krok 2 – Wybór dwóch liczb z tego przedziału'
+    text: 'Między $1{,}40$ a $1{,}50$ leżą liczby: $1{,}41$, $1{,}42$, $1{,}43$, $1{,}44$, $1{,}45$, $1{,}46$, $1{,}47$, $1{,}48$ oraz $1{,}49$.'
+    eq: '1{,}40 < 1{,}42 < 1{,}47 < 1{,}50'
+result: 'Każde dwie z tych dziewięciu liczb to świetna odpowiedź – na przykład **$1{,}42$** i **$1{,}47$**!'
 ```
 
 ## Sprawdź się
@@ -226,7 +244,20 @@ questions:
       - text: '$<$ (bo $4 < 38$)'
         feedback: 'Pułapka! Wyrównaj miejsca po przecinku: $0{,}4 = 0{,}40$, a $40$ setnych to więcej niż $38$ setnych.'
       - text: '$=$'
-    explanation: '$0{,}4 = 0{,}40$. Czterdzieści setnych jest większe niż trzydzieści osiem setnych, więc $0{,}4 > 0{,}38$.'
+    explanation: |
+      Wyrównujemy liczbę cyfr po przecinku:
+
+      $$
+      0{,}4 = 0{,}40
+      $$
+
+      Czterdzieści setnych to więcej niż trzydzieści osiem setnych:
+
+      $$
+      0{,}40 > 0{,}38
+      $$
+
+      Zatem $0{,}4 > 0{,}38$.
   - question: 'Która z poniższych liczb jest **największa**?'
     options:
       - text: '$3{,}1$'
@@ -254,7 +285,20 @@ questions:
         feedback: 'To zdanie jest prawdziwe, bo $5{,}02 < 5{,}20$.'
       - text: '$4{,}99 < 5{,}01$'
         feedback: 'To zdanie jest prawdziwe, bo $4 < 5$.'
-    explanation: 'Ponieważ $5{,}2 = 5{,}20$, mamy $5{,}20 > 5{,}19$. Dlatego nierówność $5{,}2 < 5{,}19$ jest fałszywa.'
+    explanation: |
+      Dopisujemy zero na końcu po przecinku:
+
+      $$
+      5{,}2 = 5{,}20
+      $$
+
+      Porównujemy części setne:
+
+      $$
+      5{,}20 > 5{,}19
+      $$
+
+      Dlatego nierówność $5{,}2 < 5{,}19$ jest fałszywa.
   - question: 'Zaznacz wszystkie liczby większe od $2{,}5$ i mniejsze od $2{,}7$.'
     multiple: true
     options:
@@ -273,6 +317,6 @@ questions:
 ## Podsumowanie
 
 - Zawsze zaczynaj porównywanie od **całości** (po lewej od przecinka): $4{,}1 > 3{,}99$.
-- Gdy całości są równe, **dopisz zera na końcu po przecinku**, żeby obie liczby miały tyle samo cyfr po przecinku: $0{,}3 = 0{,}30 > 0{,}25$.
+- Gdy całości są równe, **dopisz zera na końcu po przecinku**, żeby obie liczby miały tyle samo cyfr po przecinku: $0{,}3 = 0{,}30$, więc od razu widać, że $0{,}30 > 0{,}25$.
 - Więcej cyfr po przecinku **nie oznacza** większej liczby – liczy się kolejność rzędów od lewej (najpierw części dziesiąte, dopiero potem setne).
 - Na osi liczbowej większa liczba zawsze leży dalej w prawo.

@@ -115,7 +115,10 @@ text: 'Suma miar kątów wewnętrznych w **każdym** trójkącie wynosi dokładn
 Z tego jednego faktu wynikają od razu dwa superprzydatne skróty:
 - **W trójkącie prostokątnym** jeden kąt ma $90^\circ$, więc na dwa pozostałe kąty ostre zostaje $180^\circ - 90^\circ = 90^\circ$. Jeśli jeden kąt ostry ma np. $32^\circ$, to drugi ma po prostu $90^\circ - 32^\circ = 58^\circ$!
 - **W trójkącie równobocznym** wszystkie trzy boki są równe, więc wszystkie trzy kąty są jednakowe. Każdy kąt trójkąta równobocznego ma zatem dokładnie:
-  $$180^\circ : 3 = 60^\circ$$
+
+  $$
+  180^\circ : 3 = 60^\circ
+  $$
 
 ## Kąty w trójkącie równoramiennym
 
@@ -168,20 +171,25 @@ parts:
     text: Kreski w poprzek boków oznaczają, że oba ramiona mają tę samą długość.
 ```
 
-```steps
-title: Jak obliczyć kąty w trójkącie równoramiennym?
+```derivation
+title: 'Jak obliczyć kąty w trójkącie równoramiennym?'
+intro: 'W zależności od tego, który kąt znasz na starcie, działamy w jednym z dwóch prostych wariantów.'
 steps:
-  - icon: '🔺'
-    title: Przypadek A – znasz kąt między ramionami (na górze)
-    text: 'Kąt między ramionami ma **$40^\circ$**. Najpierw odejmij go od $180^\circ$, żeby sprawdzić, ile zostaje na oba równe kąty przy podstawie: $180^\circ - 40^\circ = 140^\circ$.'
-  - icon: '➗'
-    text: 'Ponieważ kąty przy podstawie są równe, podziel wynik przez 2: $140^\circ : 2 = 70^\circ$. Kąty tego trójkąta to **$40^\circ, 70^\circ, 70^\circ$**.'
-  - icon: '📐'
-    title: Przypadek B – znasz kąt przy podstawie (na dole)
-    text: 'Jeden kąt przy podstawie ma **$65^\circ$**. W takim razie drugi kąt przy podstawie ma dokładnie tyle samo – też **$65^\circ$**!'
-  - icon: '➖'
-    text: 'Dodaj oba znane kąty ($65^\circ + 65^\circ = 130^\circ$) i odejmij od $180^\circ$: $180^\circ - 130^\circ = 50^\circ$. Kąty tego trójkąta to **$65^\circ, 65^\circ, 50^\circ$**.'
-done: Oba przypadki opanowane!
+  - label: 'Przypadek A – Znasz kąt między ramionami ($40^\circ$)'
+    eq: '180^\circ - 40^\circ = 140^\circ'
+    note: 'Tyle zostaje łącznie na dwa równe kąty przy podstawie.'
+    op: 'Dzielimy wynik przez $2$'
+    why: 'Oba kąty przy podstawie w trójkącie równoramiennym są sobie równe.'
+  - eq: '140^\circ : 2 = 70^\circ'
+    note: 'Kąty tego trójkąta to **$40^\circ, 70^\circ, 70^\circ$**.'
+  - label: 'Przypadek B – Znasz kąt przy podstawie ($65^\circ$)'
+    text: 'Drugi kąt przy podstawie ma dokładnie tyle samo – też $65^\circ$. Dodajemy oba znane kąty:'
+    eq: '65^\circ + 65^\circ = 130^\circ'
+    op: 'Odejmujemy tę sumę od $180^\circ$'
+    why: 'Suma wszystkich trzech kątów trójkąta wynosi $180^\circ$, więc różnica da kąt między ramionami.'
+  - eq: '180^\circ - 130^\circ = 50^\circ'
+    note: 'Kąty tego trójkąta to **$65^\circ, 65^\circ, 50^\circ$**.'
+result: 'Zapamiętaj oba schematy: gdy znasz kąt na górze – **najpierw odejmij od $180^\circ$, potem podziel przez $2$**; gdy znasz kąt przy podstawie – **najpierw podwoj go, potem odejmij od $180^\circ$**.'
 ```
 
 ```callout
@@ -210,21 +218,55 @@ Rozwiąż najpierw na kartce, a potem odsłoń pełne uzasadnienie!
 title: Zadanie 1 – ekierka równoramienna
 prompt: 'Jakie miary mają kąty ostre w trójkącie prostokątnym równoramiennym (takim jak duża symetryczna ekierka)?'
 hint: 'Kąt prosty $90^\circ$ musi leżeć między równymi ramionami. Ile zostaje na dwa równe kąty ostre?'
-answer: 'Dwa kąty proste nie zmieszczą się w trójkącie, więc kąt $90^\circ$ leży między ramionami. Na dwa równe kąty przy podstawie zostaje $180^\circ - 90^\circ = 90^\circ$. Każdy z nich ma $90^\circ : 2 = 45^\circ$. Kąty tej ekierki to **$90^\circ, 45^\circ, 45^\circ$**.'
+intro: 'Dwa kąty proste nie zmieszczą się w trójkącie, więc kąt $90^\circ$ musi leżeć między równymi ramionami.'
+steps:
+  - label: 'Krok 1 – Ile stopni zostaje na oba kąty przy podstawie?'
+    eq: '180^\circ - 90^\circ = 90^\circ'
+    op: 'Dzielimy pozostałe $90^\circ$ na dwa równe kąty'
+    why: 'W trójkącie równoramiennym oba kąty przy podstawie są jednakowe.'
+  - label: 'Krok 2 – Miara każdego kąta ostrego'
+    eq: '90^\circ : 2 = 45^\circ'
+result: '**Odpowiedź:** Kąty tej ekierki mają miary **$90^\circ, 45^\circ, 45^\circ$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – dwa rozwiązania dla trójkąta równoramiennego
 prompt: 'Jeden z kątów trójkąta równoramiennego ma miarę $50^\circ$. Podaj wszystkie możliwe zestawy miar kątów tego trójkąta.'
 hint: 'Kąt $50^\circ$ jest ostry, więc może być zarówno kątem między ramionami, jak i kątem przy podstawie!'
-answer: '**Możliwość 1 ($50^\circ$ leży między ramionami):** na dwa kąty przy podstawie zostaje $180^\circ - 50^\circ = 130^\circ$, więc każdy ma $130^\circ : 2 = 65^\circ$. Zestaw kątów: **$50^\circ, 65^\circ, 65^\circ$**. **Możliwość 2 ($50^\circ$ leży przy podstawie):** drugi przy podstawie też ma $50^\circ$, więc trzeci kąt ma $180^\circ - 2 \cdot 50^\circ = 80^\circ$. Zestaw kątów: **$50^\circ, 50^\circ, 80^\circ$**.'
+steps:
+  - label: 'Możliwość 1 – Kąt $50^\circ$ leży między ramionami'
+    eq: '180^\circ - 50^\circ = 130^\circ'
+    op: 'Dzielimy $130^\circ$ na dwa równe kąty przy podstawie'
+    why: 'Na oba jednakowe kąty przy podstawie zostaje łącznie $130^\circ$.'
+  - eq: '130^\circ : 2 = 65^\circ'
+    note: 'Pierwszy możliwy zestaw kątów: **$50^\circ, 65^\circ, 65^\circ$**.'
+  - label: 'Możliwość 2 – Kąt $50^\circ$ leży przy podstawie'
+    text: 'Drugi kąt przy podstawie też ma $50^\circ$. Dodajemy oba kąty przy podstawie:'
+    eq: '2 \cdot 50^\circ = 100^\circ'
+    op: 'Odejmujemy tę sumę od $180^\circ$'
+    why: 'Szukamy miary trzeciego kąta (między ramionami).'
+  - eq: '180^\circ - 100^\circ = 80^\circ'
+    note: 'Drugi możliwy zestaw kątów: **$50^\circ, 50^\circ, 80^\circ$**.'
+result: '**Odpowiedź:** Istnieją dwa rozwiązania: **$50^\circ, 65^\circ, 65^\circ$** oraz **$50^\circ, 50^\circ, 80^\circ$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – kąt przyległy przy boku trójkąta
 prompt: 'W trójkącie $ABC$ przedłużono podstawę $AB$ za punkt $B$. Kąt przyległy (zewnętrzny) przy wierzchołku $B$ ma $125^\circ$, a kąt przy wierzchołku $A$ wynosi $48^\circ$. Oblicz miarę kąta przy wierzchołku $C$.'
 hint: 'Najpierw oblicz kąt wewnętrzny przy wierzchołku $B$, korzystając z kątów przyległych ($180^\circ$), a potem użyj sumy kątów trójkąta.'
-answer: 'Kąt wewnętrzny przy wierzchołku $B$ jest przyległy do kąta $125^\circ$, więc ma $180^\circ - 125^\circ = 55^\circ$. Teraz liczymy trzeci kąt trójkąta: $180^\circ - (48^\circ + 55^\circ) = 180^\circ - 103^\circ = 77^\circ$. Kąt przy wierzchołku $C$ ma **$77^\circ$**. (Ciekawostka: zauważ, że $48^\circ + 77^\circ = 125^\circ$ – kąt zewnętrzny jest zawsze równy sumie dwóch pozostałych kątów wewnętrznych!)'
+steps:
+  - label: 'Krok 1 – Kąt wewnętrzny przy wierzchołku $B$'
+    eq: '180^\circ - 125^\circ = 55^\circ'
+    op: 'Dodajemy dwa znane kąty wewnętrzne trójkąta ($A$ i $B$)'
+    why: 'Kąt przy $B$ tworzy z kątem zewnętrznym $125^\circ$ kąt przyległy ($180^\circ$). Gdy go znamy, możemy wyznaczyć trzeci kąt trójkąta.'
+  - label: 'Krok 2 – Suma kątów przy $A$ i $B$'
+    eq: '48^\circ + 55^\circ = 103^\circ'
+    op: 'Odejmujemy tę sumę od $180^\circ$'
+    why: 'Suma wszystkich trzech kątów w trójkącie wynosi dokładnie $180^\circ$.'
+  - label: 'Krok 3 – Kąt przy wierzchołku $C$'
+    eq: '180^\circ - 103^\circ = 77^\circ'
+    note: 'Ciekawostka: zauważ, że $48^\circ + 77^\circ = 125^\circ$ – kąt zewnętrzny jest zawsze równy sumie dwóch pozostałych kątów wewnętrznych!'
+result: '**Odpowiedź:** Kąt przy wierzchołku $C$ ma miarę **$77^\circ$**.'
 ```
 
 ## Sprawdź się
@@ -241,7 +283,18 @@ questions:
       - text: '$75^\circ$'
         feedback: 'Sprawdź rachunek: $47 + 68 = 115$, a $180 - 115 = 65$.'
       - text: '$55^\circ$'
-    explanation: '$180^\circ - (47^\circ + 68^\circ) = 180^\circ - 115^\circ = 65^\circ$.'
+    explanation: |
+      Najpierw dodajemy dwa znane kąty:
+
+      $$
+      47^\circ + 68^\circ = 115^\circ
+      $$
+
+      Następnie odejmujemy tę sumę od $180^\circ$:
+
+      $$
+      180^\circ - 115^\circ = 65^\circ
+      $$
   - question: 'Które z poniższych trójek mogą być miarami kątów jednego trójkąta?'
     options:
       - text: '$35^\circ, 65^\circ, 80^\circ$'
@@ -262,7 +315,18 @@ questions:
       - text: '$120^\circ$ i $60^\circ$'
       - text: 'Są dwa różne rozwiązania.'
         feedback: 'Kąt $120^\circ$ jest rozwarty, więc może wystąpić w trójkącie tylko raz (między ramionami).'
-    explanation: 'Na dwa równe kąty przy podstawie zostaje $180^\circ - 120^\circ = 60^\circ$, czyli każdy ma $30^\circ$.'
+    explanation: |
+      Kąt $120^\circ$ leży między ramionami, więc na oba równe kąty przy podstawie zostaje:
+
+      $$
+      180^\circ - 120^\circ = 60^\circ
+      $$
+
+      Dzielimy przez $2$:
+
+      $$
+      60^\circ : 2 = 30^\circ
+      $$
   - question: 'Dwa kąty trójkąta mają po $60^\circ$. Jaki to trójkąt?'
     options:
       - text: 'równoboczny'
@@ -272,7 +336,18 @@ questions:
       - text: 'rozwartokątny'
       - text: 'różnoboczny'
         feedback: 'Równe kąty oznaczają równe boki!'
-    explanation: 'Trzeci kąt też musi mieć $60^\circ$. Skoro wszystkie trzy kąty są równe, wszystkie trzy boki są równe – to trójkąt równoboczny!'
+    explanation: |
+      Obliczamy miarę trzeciego kąta:
+
+      $$
+      60^\circ + 60^\circ = 120^\circ
+      $$
+
+      $$
+      180^\circ - 120^\circ = 60^\circ
+      $$
+
+      Skoro wszystkie trzy kąty są równe, wszystkie trzy boki są równe – to trójkąt równoboczny!
   - question: 'Zaznacz wszystkie zdania prawdziwe.'
     multiple: true
     options:

@@ -103,14 +103,47 @@ answer: 'Chlor ma $Z = 17$, więc ja mam $Z = 18$. To **argon ($\text{Ar}$)** �
 title: Zagadka 3 – Z liczby neutronów i liczby masowej
 prompt: 'Jedno z moich jąder ma liczbę masową $A = 31$ oraz $16$ neutronów. Kim jestem? W jakiej grupie i w jakim okresie leżę w układzie okresowym?'
 hint: 'Skoro $A = Z + N$, to liczbę protonów $Z$ obliczysz ze wzoru $Z = A - N$!'
-answer: 'Liczymy liczbę atomową: $Z = A - N = 31 - 16 = 15$. Pierwiastek o $Z = 15$ to **fosfor ($\text{P}$)**! Leży w **grupie 15** i **okresie 3** (to niemetal).'
+steps:
+  - label: 'Krok 1 – Wzór na liczbę protonów $Z$'
+    text: 'Ze związku $A = Z + N$ wyznaczamy liczbę atomową $Z$:'
+    eq: 'Z = A - N'
+    op: 'Podstawiamy dane z zagadki: $A = 31$ oraz $N = 16$'
+    why: 'Odjęcie liczby neutronów od liczby masowej da nam liczbę protonów, która wskaże pierwiastek w tabeli.'
+  - label: 'Krok 2 – Podstawienie danych'
+    eq: 'Z = 31 - 16'
+    op: 'Wykonujemy odejmowanie'
+    why: 'Otrzymana liczba atomowa $Z$ jednoznacznie określi szukany pierwiastek.'
+  - label: 'Krok 3 – Liczba atomowa pierwiastka'
+    eq: 'Z = 15'
+result: 'Pierwiastek o $Z = 15$ to **fosfor ($\text{P}$)** – niemetal leżący w **grupie 15** i w **okresie 3**.'
 ```
 
 ```reveal
 title: 'Zagadka 4 – Poziom mistrzowski: tajemniczy jon!'
 prompt: 'Jestem kationem o ładunku **$2+$**. W mojej chmurze elektronowej jest **$18$ elektronów**, a w moim jądrze znajduje się **$20$ neutronów**. a) Ile mam protonów i jaki pierwiastek tworzę? b) Podaj moją grupę, okres oraz pełny zapis z liczbą masową, atomową i ładunkiem!'
 hint: 'Kation o ładunku $2+$ powstał przez ODDANIE $2$ elektronów – zatem przed oddaniem (jako obojętny atom) miał o $2$ elektrony więcej, czyli tyle samo protonów!'
-answer: 'a) Skoro po oddaniu $2$ elektronów zostało $18$ elektronów, to liczba protonów wynosi $Z = 18 + 2 = 20$. Pierwiastek o $Z = 20$ to **wapń ($\text{Ca}$)**! b) Wapń leży w **grupie 2** i **okresie 4**. Liczba masowa wynosi $A = Z + N = 20 + 20 = 40$. Pełny zapis tego kationu to **${}^{40}_{20}\text{Ca}^{2+}$**.'
+steps:
+  - label: 'Podpunkt a) – Wyznaczamy liczbę protonów $Z$'
+    text: 'Kation o ładunku $2+$ oddał $2$ elektrony i zostało mu $18$ elektronów. Jako obojętny atom miał więc o $2$ elektrony (i tyle samo protonów) więcej:'
+    eq: 'Z = 18 + 2'
+    op: 'Wykonujemy dodawanie'
+    why: 'Liczba protonów $Z$ jednoznacznie wskaże nam pierwiastek w układzie okresowym.'
+  - label: 'Liczba atomowa pierwiastka'
+    eq: 'Z = 20'
+    note: 'Pierwiastek o $Z = 20$ to **wapń ($\text{Ca}$)** – leży w **grupie 2** i w **okresie 4**.'
+    op: 'Obliczamy liczbę masową ze wzoru $A = Z + N$ (podpunkt b)'
+    why: 'Aby zapisać pełny symbol jądra, musimy zsumować protony ($Z = 20$) i neutrony ($N = 20$).'
+  - label: 'Podpunkt b) – Liczba masowa $A$'
+    eq: 'A = 20 + 20'
+    op: 'Wykonujemy dodawanie'
+    why: 'Otrzymujemy górną liczbę masową potrzebną do zapisania jądra.'
+  - label: 'Wynik liczby masowej'
+    eq: 'A = 40'
+    op: 'Składamy pełny zapis kationu'
+    why: 'Umieszczamy $A = 40$ u góry po lewej, $Z = 20$ na dole po lewej, a ładunek $2+$ w prawym górnym rogu symbolu $\text{Ca}$.'
+  - label: 'Pełny zapis kationu'
+    eq: '{}^{40}_{20}\text{Ca}^{2+}'
+result: 'a) $20$ protonów – to **wapń ($\text{Ca}$)**; b) **grupa 2, okres 4**, pełny zapis: **${}^{40}_{20}\text{Ca}^{2+}$**.'
 ```
 
 ## Stacja 2: Liczymy protony, neutrony i elektrony – także w jonach!
@@ -143,7 +176,43 @@ Przećwicz ten przepis na czterech konkretnych drobinach!
 ```reveal
 title: Zadanie warsztatowe 1 – Kompletny bilans czterech jonów
 prompt: 'Oblicz liczbę protonów ($p^+$), neutronów ($n^0$) i elektronów ($e^-$) w każdej z poniższych drobin: a) ${}^{23}_{11}\text{Na}^+$, b) ${}^{35}_{17}\text{Cl}^-$, c) ${}^{27}_{13}\text{Al}^{3+}$, d) ${}^{16}_{8}\text{O}^{2-}$. Które z tych drobin mają identyczną liczbę elektronów?'
-answer: 'a) ${}^{23}_{11}\text{Na}^+$: $p^+ = 11$, $n^0 = 23 - 11 = 12$, $e^- = 11 - 1 = \mathbf{10}$. b) ${}^{35}_{17}\text{Cl}^-$: $p^+ = 17$, $n^0 = 35 - 17 = 18$, $e^- = 17 + 1 = \mathbf{18}$. c) ${}^{27}_{13}\text{Al}^{3+}$: $p^+ = 13$, $n^0 = 27 - 13 = 14$, $e^- = 13 - 3 = \mathbf{10}$. d) ${}^{16}_{8}\text{O}^{2-}$: $p^+ = 8$, $n^0 = 16 - 8 = 8$, $e^- = 8 + 2 = \mathbf{10}$. Zauważ ciekawą rzecz: aż trzy zupełnie różne jony ($\text{Na}^+$, $\text{Al}^{3+}$ i $\text{O}^{2-}$) mają dokładnie po **$10$ elektronów** – tyle samo co obojętny atom gazu szlachetnego neonu ($\text{Ne}$)! (A $\text{Cl}^-$ ma $18$ elektronów – jak argon $\text{Ar}$!)'
+steps:
+  - label: 'Podpunkt a) – Kation sodu (${}^{23}_{11}\text{Na}^+$)'
+    text: 'Dolna liczba $Z = 11$ daje liczbę protonów. Kation o ładunku $1+$ oddał $1$ elektron:'
+    eq: |
+      \begin{aligned}
+      p^+ &: \; 11 \\
+      n^0 &: \; 23 - 11 = 12 \\
+      e^- &: \; 11 - 1 = 10
+      \end{aligned}
+    op: 'Przechodzimy do anionu chlorkowego ${}^{35}_{17}\text{Cl}^-$'
+    why: 'Uwaga na zmianę znaku! Anion o ładunku $1-$ przyjął $1$ elektron, więc do liczby atomowej $Z = 17$ dodajemy $1$.'
+  - label: 'Podpunkt b) – Anion chlorkowy (${}^{35}_{17}\text{Cl}^-$)'
+    eq: |
+      \begin{aligned}
+      p^+ &: \; 17 \\
+      n^0 &: \; 35 - 17 = 18 \\
+      e^- &: \; 17 + 1 = 18
+      \end{aligned}
+    op: 'Obliczamy cząstki w kationie glinu ${}^{27}_{13}\text{Al}^{3+}$'
+    why: 'Kation o ładunku $3+$ oddał $3$ elektrony, więc od $Z = 13$ odejmujemy $3$.'
+  - label: 'Podpunkt c) – Kation glinu (${}^{27}_{13}\text{Al}^{3+}$)'
+    eq: |
+      \begin{aligned}
+      p^+ &: \; 13 \\
+      n^0 &: \; 27 - 13 = 14 \\
+      e^- &: \; 13 - 3 = 10
+      \end{aligned}
+    op: 'Na koniec liczymy cząstki w anionie tlenkowym ${}^{16}_{8}\text{O}^{2-}$'
+    why: 'Ładunek $2-$ oznacza przyjęcie $2$ elektronów – dodajemy je do liczby atomowej $Z = 8$.'
+  - label: 'Podpunkt d) – Anion tlenkowy (${}^{16}_{8}\text{O}^{2-}$)'
+    eq: |
+      \begin{aligned}
+      p^+ &: \; 8 \\
+      n^0 &: \; 16 - 8 = 8 \\
+      e^- &: \; 8 + 2 = 10
+      \end{aligned}
+result: 'Aż trzy zupełnie różne jony – **$\text{Na}^+$, $\text{Al}^{3+}$ i $\text{O}^{2-}$** – mają dokładnie po **$10$ elektronów** (tyle samo co obojętny atom gazu szlachetnego neonu $\text{Ne}$!). Natomiast $\text{Cl}^-$ ma $18$ elektronów – jak argon $\text{Ar}$.'
 ```
 
 ```order
@@ -195,7 +264,37 @@ pairs:
 ```reveal
 title: Zadanie warsztatowe 3 – Uzupełnij tabelę detektywa
 prompt: 'Masz pięć nieoznaczonych jąder: A ($6\ \text{p}^+, 7\ \text{n}^0$), B ($7\ \text{p}^+, 7\ \text{n}^0$), C ($6\ \text{p}^+, 8\ \text{n}^0$), D ($8\ \text{p}^+, 8\ \text{n}^0$), E ($7\ \text{p}^+, 8\ \text{n}^0$). Korzystając z tabeli pierwszych 20 pierwiastków, zapisz każde jądro w postaci ${}^{A}_{Z}\text{E}$, a następnie wypisz **wszystkie pary izotopów**.'
-answer: 'Zapisy jąder: A = ${}^{13}_{6}\text{C}$, B = ${}^{14}_{7}\text{N}$, C = ${}^{14}_{6}\text{C}$, D = ${}^{16}_{8}\text{O}$, E = ${}^{15}_{7}\text{N}$. **Pary izotopów** (te same liczby protonów $Z$, różne neutrony): **A i C** (oba to węgiel, $Z = 6$) oraz **B i E** (oba to azot, $Z = 7$). Uwaga na pułapki: B i C mają to samo $A = 14$, a C, D i E mają po $8$ neutronów – ale w tych parach różne jest $Z$, więc to różne pierwiastki!'
+steps:
+  - label: 'Krok 1 – Obliczamy liczby masowe $A = Z + N$'
+    text: 'Dla każdego z pięciu jąder dodajemy liczbę protonów i liczbę neutronów:'
+    eq: |
+      \begin{aligned}
+      \text{A}: &\; 6 + 7 = 13 \\
+      \text{B}: &\; 7 + 7 = 14 \\
+      \text{C}: &\; 6 + 8 = 14 \\
+      \text{D}: &\; 8 + 8 = 16 \\
+      \text{E}: &\; 7 + 8 = 15
+      \end{aligned}
+    op: 'Odczytujemy symbole pierwiastków z tabeli według liczby protonów $Z$'
+    why: 'Dolna liczba $Z$ jednoznacznie identyfikuje pierwiastek: $6$ to węgiel ($\text{C}$), $7$ to azot ($\text{N}$), a $8$ to tlen ($\text{O}$).'
+  - label: 'Krok 2 – Pełne zapisy pięciu jąder'
+    eq: |
+      \begin{aligned}
+      \text{A}: &\; {}^{13}_{6}\text{C} \\
+      \text{B}: &\; {}^{14}_{7}\text{N} \\
+      \text{C}: &\; {}^{14}_{6}\text{C} \\
+      \text{D}: &\; {}^{16}_{8}\text{O} \\
+      \text{E}: &\; {}^{15}_{7}\text{N}
+      \end{aligned}
+    op: 'Łączymy w pary jądra o takiej samej dolnej liczbie $Z$'
+    why: 'Izotopy to jądra tego samego pierwiastka (identyczne $Z$) o różnej liczbie neutronów.'
+  - label: 'Krok 3 – Wybieramy pary izotopów'
+    eq: |
+      \begin{aligned}
+      Z = 6: &\; {}^{13}_{6}\text{C} \;\text{i}\; {}^{14}_{6}\text{C} \\
+      Z = 7: &\; {}^{14}_{7}\text{N} \;\text{i}\; {}^{15}_{7}\text{N}
+      \end{aligned}
+result: '**Pary izotopów:** **A i C** (oba to węgiel, $Z = 6$) oraz **B i E** (oba to azot, $Z = 7$). Uwaga na pułapki: B i C mają to samo $A = 14$, a C, D i E mają po $8$ neutronów – ale różne $Z$ oznacza różne pierwiastki!'
 ```
 
 ## Sprawdź się
@@ -220,7 +319,7 @@ questions:
       - text: '8 protonów, 10 neutronów, 6 elektronów'
         feedback: 'Anion o ładunku 2− przyjął 2 elektrony (a nie oddał!), więc elektronów jest 8 + 2 = 10.'
       - text: '8 protonów, 18 neutronów, 10 elektronów'
-        feedback: 'Liczba neutronów to A − Z = 18 − 8 = 10 (18 to suma protonów i neutronów).'
+        feedback: 'Liczba neutronów to różnica A − Z, czyli 18 − 8 = 10 (18 to suma protonów i neutronów).'
       - text: '10 protonów, 8 neutronów, 10 elektronów'
         feedback: 'Dolna liczba 8 to liczba protonów – przy tworzeniu jonu liczba protonów się nie zmienia!'
   - question: 'Który z poniższych zestawów zawiera WYŁĄCZNIE pary izotopów tego samego pierwiastka?'
@@ -240,7 +339,7 @@ questions:
       - text: '²⁵₁₂Mg²⁻'
         feedback: 'Sprawdź znak ładunku: (+12) + (−10) = +2. Protonów jest więcej niż elektronów, więc to kation Mg²⁺!'
       - text: '¹³₁₂Mg²⁺'
-        feedback: 'U góry stoi liczba masowa A = 12 + 13 = 25, a nie sama liczba neutronów (13).'
+        feedback: 'U góry stoi liczba masowa A, czyli suma protonów i neutronów: 12 + 13 = 25, a nie sama liczba neutronów (13).'
       - text: '²⁵₁₀Ne²⁺'
         feedback: 'O tym, jaki to pierwiastek, decyduje liczba protonów (12 = Mg), a nie liczba elektronów (10)!'
   - question: 'Które z poniższych stwierdzeń są prawdziwe? (Zaznacz wszystkie poprawne.)'

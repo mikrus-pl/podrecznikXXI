@@ -131,13 +131,13 @@ steps:
     text: 'Pola ma **$2$ litry** soku jabłkowego i rozlewa go do kubków po **$\frac{1}{3}$ litra**. W $1$ litrze mieszczą się dokładnie **$3$** takie kubki, więc w $2$ litrach zmieści się $2 \cdot 3 = 6$ kubków! Zatem $2 : \frac{1}{3} = 2 \cdot 3 = 6$.'
   - icon: 🥛
     title: Krok 2 – a gdyby kubki były 2 razy większe (po 2/3 litra)?
-    text: 'Jeśli każdy kubek mieści **$\frac{2}{3}$ litra** (dwa razy więcej niż $\frac{1}{3}$), to Pola napełni **dwa razy mniej** kubków! Dzielimy poprzedni wynik przez $2$: $2 : \frac{2}{3} = (2 \cdot 3) : 2 = 2 \cdot \frac{3}{2} = 3$ kubki.'
+    text: 'Jeśli każdy kubek mieści **$\frac{2}{3}$ litra** (dwa razy więcej niż $\frac{1}{3}$), to Pola napełni **dwa razy mniej** kubków! Dzielimy wynik ($6$ porcji) przez $2$, czyli mnożymy przez $\frac{3}{2}$: $2 : \frac{2}{3} = 2 \cdot \frac{3}{2}$, a to daje $3$ kubki.'
   - icon: 📐
     title: Krok 3 – teraz dzielimy ułamek przez ułamek!
     text: 'Ile razy $\frac{1}{3}$ mieści się w $\frac{3}{4}$? Skoro w $1$ mieszczą się $3$ trzecie, to w $\frac{3}{4}$ mieści się $\frac{3}{4} \cdot 3 = \frac{9}{4}$ trzecich.'
   - icon: 💡
     title: Krok 4 – ile razy 2/3 mieści się w 3/4?
-    text: 'Porcja $\frac{2}{3}$ jest **2 razy większa** niż $\frac{1}{3}$, więc zmieści się **2 razy mniej razy**: $\frac{3}{4} : \frac{2}{3} = \left(\frac{3}{4} \cdot 3\right) : 2 = \frac{3}{4} \cdot \frac{3}{2} = \frac{9}{8} = 1\frac{1}{8}$!'
+    text: 'Porcja $\frac{2}{3}$ jest **2 razy większa** niż $\frac{1}{3}$, więc zmieści się **2 razy mniej razy**: mnożymy $\frac{3}{4}$ przez $\frac{3}{2}$ i dostajemy $\frac{9}{8}$, czyli po wyłączeniu całości $1\frac{1}{8}$!'
   - title: Odkrycie!
     text: 'Dzielenie przez $\frac{a}{b}$ zawsze oznacza: najpierw sprawdź, ile jest małych części (pomnóż przez $b$), a potem pogrupuj je po $a$ (podziel przez $a$). A to dokładnie tyle samo, co **pomnożyć przez odwrotność $\frac{b}{a}$**!'
 done: Teraz to wreszcie ma pełny sens!
@@ -146,7 +146,7 @@ done: Teraz to wreszcie ma pełny sens!
 ```callout
 kind: ciekawostka
 title: Drugi dowód – przez wspólny mianownik!
-text: 'Możesz sprawdzić $\frac{3}{4} : \frac{2}{3}$ jeszcze inaczej! Sprowadź oba ułamki do wspólnego mianownika $12$: $\frac{3}{4} : \frac{2}{3} = \frac{9}{12} : \frac{8}{12}$. Ile razy $8$ dwunastych mieści się w $9$ dwunastych? Dokładnie tyle samo razy, ile $8$ jabłek mieści się w $9$ jabłkach, czyli $9 : 8 = \frac{9}{8} = 1\frac{1}{8}$! Obie drogi dają identyczny wynik.'
+text: 'Możesz sprawdzić $\frac{3}{4} : \frac{2}{3}$ jeszcze inaczej! Sprowadź oba ułamki do wspólnego mianownika $12$: $\frac{3}{4} : \frac{2}{3} = \frac{9}{12} : \frac{8}{12}$. Ile razy $8$ dwunastych mieści się w $9$ dwunastych? Dokładnie tyle samo razy, ile $8$ jabłek mieści się w $9$ jabłkach, czyli $9 : 8 = \frac{9}{8}$ (po wyłączeniu całości $1\frac{1}{8}$)! Obie drogi dają identyczny wynik.'
 ```
 
 Zaznacz wynik dzielenia $\frac{3}{4} : \frac{2}{3}$ na osi liczbowej!
@@ -163,13 +163,43 @@ tolerance: 0.01
 
 ## Dzielenie z liczbami mieszanymi i dwie złote przestrogi
 
-Kiedy w dzieleniu pojawiają się liczby naturalne lub liczby mieszane, postępujemy spokojnie i w stałej kolejności:
+Kiedy w dzieleniu pojawiają się liczby naturalne lub liczby mieszane, postępujemy spokojnie i w stałej kolejności!
 
-- **Liczby mieszane** zawsze najpierw zamieniamy na **ułamki niewłaściwe**:
-  $$2\frac{1}{4} : 1\frac{1}{2} = \frac{9}{4} : \frac{3}{2} = \frac{9}{4} \cdot \frac{2}{3} = \frac{3 \cdot 1}{2 \cdot 1} = \frac{3}{2} = 1\frac{1}{2}$$
-- **Liczbę naturalną** zapisujemy z mianownikiem $1$ (np. $3 = \frac{3}{1}$, więc jej odwrotność to $\frac{1}{3}$):
-  $$\frac{6}{7} : 3 = \frac{6}{7} \cdot \frac{1}{3} = \frac{2}{7}$$
-  Sprawdź zdrowym rozsądkiem: 6 siódmych podzielone równo między 3 osoby to rzeczywiście 2 siódme dla każdej!
+**Liczby mieszane** zawsze najpierw zamieniamy na **ułamki niewłaściwe**:
+
+```derivation
+title: Przykład 1 – Dzielenie liczb mieszanych
+steps:
+  - label: 'Krok 1 – Zamieniamy obie liczby mieszane na ułamki niewłaściwe'
+    eq: '2\frac{1}{4} : 1\frac{1}{2} = \frac{9}{4} : \frac{3}{2}'
+    op: 'Zastępujemy dzielenie mnożeniem przez odwrotność dzielnika ($\frac{2}{3}$)'
+    why: 'Zawsze odwracamy drugą liczbę (dzielnik), a pierwszą przepisujemy bez zmian.'
+  - label: 'Krok 2 – Zamiana dzielenia na mnożenie'
+    eq: '\frac{9}{4} \cdot \frac{2}{3}'
+    op: 'Skracamy $9$ z $3$ przez $3$ ($3$ i $1$) oraz $2$ z $4$ przez $2$ ($1$ i $2$)'
+    why: 'Skracanie wolno wykonać dopiero po zamianie dzielenia na mnożenie.'
+  - label: 'Krok 3 – Mnożymy skrócone ułamki'
+    eq: '\frac{3 \cdot 1}{2 \cdot 1} = \frac{3}{2}'
+    op: 'Wyłączamy całość z ułamka niewłaściwego'
+    why: 'W trzech połówkach mieści się jedna całość i zostaje $\frac{1}{2}$.'
+  - label: 'Krok 4 – Wynik jako liczba mieszana'
+    eq: '\frac{3}{2} = 1\frac{1}{2}'
+result: 'Wynik dzielenia to **$1\frac{1}{2}$**.'
+```
+
+**Liczbę naturalną** zapisujemy w myśli z mianownikiem $1$ (np. $3 = \frac{3}{1}$, więc jej odwrotność to $\frac{1}{3}$):
+
+```derivation
+title: Przykład 2 – Dzielenie ułamka przez liczbę naturalną
+steps:
+  - label: 'Krok 1 – Zamieniamy dzielenie przez $3$ na mnożenie przez jej odwrotność ($\frac{1}{3}$)'
+    eq: '\frac{6}{7} : 3 = \frac{6}{7} \cdot \frac{1}{3}'
+    op: 'Skracamy $6$ i $3$ przez $3$ (zostają $2$ i $1$) i mnożymy'
+    why: 'Po skróceniu $6 : 3 = 2$ od razu dostajemy nieskracalny wynik.'
+  - label: 'Krok 2 – Wynik końcowy'
+    eq: '\frac{2 \cdot 1}{7 \cdot 1} = \frac{2}{7}'
+result: 'Sprawdź zdrowym rozsądkiem: $6$ siódmych podzielone równo między $3$ osoby to rzeczywiście **$\frac{2}{7}$** dla każdej!'
+```
 
 ```callout
 kind: uwaga
@@ -215,7 +245,20 @@ questions:
       - text: '$\frac{1}{10}$'
         feedback: 'Odwracamy drugą liczbę ($\frac{2}{5}$), a nie pierwszą ($4$)!'
       - text: '$8$'
-    explanation: '$4 : \frac{2}{5} = 4 \cdot \frac{5}{2} = 2 \cdot 5 = 10$. W $4$ całościach mieści się $10$ porcji po $\frac{2}{5}$.'
+    explanation: |
+      Zamieniamy dzielenie przez $\frac{2}{5}$ na mnożenie przez odwrotność $\frac{5}{2}$:
+
+      $$
+      4 : \frac{2}{5} = 4 \cdot \frac{5}{2}
+      $$
+
+      Skracamy $4$ i $2$ przez $2$ i mnożymy:
+
+      $$
+      2 \cdot 5 = 10
+      $$
+
+      W $4$ całościach mieści się dokładnie $10$ porcji po $\frac{2}{5}$.
   - question: 'Oblicz $\frac{5}{6} : \frac{10}{9}$.'
     options:
       - text: '$\frac{3}{4}$'
@@ -225,7 +268,18 @@ questions:
       - text: '$\frac{25}{27}$'
         feedback: 'To wynik mnożenia $\frac{5}{6} \cdot \frac{10}{9}$, a my dzielimy!'
       - text: '$\frac{1}{2}$'
-    explanation: '$\frac{5}{6} : \frac{10}{9} = \frac{5}{6} \cdot \frac{9}{10}$. Po skróceniu $5$ z $10$ i $9$ z $6$ dostajemy $\frac{1 \cdot 3}{2 \cdot 2} = \frac{3}{4}$.'
+    explanation: |
+      Zamieniamy dzielenie na mnożenie przez odwrotność drugiego ułamka:
+
+      $$
+      \frac{5}{6} : \frac{10}{9} = \frac{5}{6} \cdot \frac{9}{10}
+      $$
+
+      Skracamy $5$ z $10$ (zostają $1$ i $2$) oraz $9$ z $6$ (zostają $3$ i $2$):
+
+      $$
+      \frac{1 \cdot 3}{2 \cdot 2} = \frac{3}{4}
+      $$
   - question: 'Ile wynosi $1\frac{3}{5} : 2\frac{2}{5}$?'
     options:
       - text: '$\frac{2}{3}$'
@@ -234,7 +288,24 @@ questions:
       - text: '$\frac{3}{4}$'
       - text: '$3\frac{21}{25}$'
         feedback: 'Zamień liczby na ułamki niewłaściwe ($\frac{8}{5}$ i $\frac{12}{5}$) i pomnóż przez odwrotność drugiej.'
-    explanation: '$\frac{8}{5} : \frac{12}{5} = \frac{8}{5} \cdot \frac{5}{12} = \frac{8}{12} = \frac{2}{3}$.'
+    explanation: |
+      Zamieniamy liczby mieszane na ułamki niewłaściwe:
+
+      $$
+      1\frac{3}{5} : 2\frac{2}{5} = \frac{8}{5} : \frac{12}{5}
+      $$
+
+      Mnożymy przez odwrotność dzielnika i skracamy piątki:
+
+      $$
+      \frac{8}{5} \cdot \frac{5}{12} = \frac{8}{12}
+      $$
+
+      Skracamy wynik przez $4$:
+
+      $$
+      \frac{8}{12} = \frac{2}{3}
+      $$
   - question: 'Bartek ma $3\frac{1}{2}\text{ m}$ wstążki i tnie ją na równe kawałki po $\frac{1}{4}\text{ m}$. Ile takich kawałków otrzyma?'
     options:
       - text: '$14$'
@@ -245,7 +316,20 @@ questions:
         feedback: 'Nie zapomnij o jeszcze pół metra wstążki – z niego powstaną $2$ dodatkowe kawałki.'
       - text: '$\frac{7}{8}$'
         feedback: 'Trzeba podzielić długość wstążki przez długość jednego kawałka, a nie pomnożyć.'
-    explanation: '$3\frac{1}{2} : \frac{1}{4} = \frac{7}{2} \cdot 4 = 7 \cdot 2 = 14$ kawałków.'
+    explanation: |
+      Zamieniamy $3\frac{1}{2}$ na ułamek niewłaściwy i mnożymy przez odwrotność $\frac{1}{4}$:
+
+      $$
+      3\frac{1}{2} : \frac{1}{4} = \frac{7}{2} \cdot 4
+      $$
+
+      Skracamy $4$ i $2$ przez $2$:
+
+      $$
+      7 \cdot 2 = 14
+      $$
+
+      Bartek otrzyma dokładnie **$14$ kawałków** wstążki.
 ```
 
 ```reveal
@@ -257,25 +341,73 @@ prompt: |-
   c) $6 : \frac{3}{4}$  
   d) $2\frac{2}{3} : 1\frac{1}{9}$
 hint: 'Pamiętaj: najpierw zamień liczby mieszane na niewłaściwe, potem zamień dzielenie na mnożenie przez odwrotność dzielnika, a dopiero na końcu skracaj!'
-answer: |-
-  a) $\frac{4}{9} \cdot \frac{3}{2} = \frac{2 \cdot 1}{3 \cdot 1} = \frac{2}{3}$  
-  b) $\frac{8}{11} \cdot \frac{1}{4} = \frac{2}{11}$  
-  c) $6 \cdot \frac{4}{3} = 2 \cdot 4 = 8$  
-  d) $\frac{8}{3} : \frac{10}{9} = \frac{8}{3} \cdot \frac{9}{10} = \frac{4 \cdot 3}{1 \cdot 5} = \frac{12}{5} = 2\frac{2}{5}$.
+steps:
+  - label: 'Podpunkt a) – Mnożymy przez odwrotność $\frac{2}{3}$'
+    eq: '\frac{4}{9} : \frac{2}{3} = \frac{4}{9} \cdot \frac{3}{2}'
+    op: 'Skracamy $4$ z $2$ ($2$ i $1$) oraz $3$ z $9$ ($1$ i $3$)'
+    why: 'Po zamianie na mnożenie skracamy na krzyż, żeby rachunki były najprostsze.'
+  - eq: '\frac{2 \cdot 1}{3 \cdot 1} = \frac{2}{3}'
+  - label: 'Podpunkt b) – Odwrotnością liczby $4$ jest $\frac{1}{4}$'
+    eq: '\frac{8}{11} : 4 = \frac{8}{11} \cdot \frac{1}{4}'
+    op: 'Skracamy $8$ i $4$ przez $4$ (zostają $2$ i $1$)'
+    why: 'Dzielenie na $4$ to to samo co wzięcie jednej czwartej.'
+  - eq: '\frac{2 \cdot 1}{11 \cdot 1} = \frac{2}{11}'
+  - label: 'Podpunkt c) – Mnożymy $6$ przez odwrotność $\frac{3}{4}$'
+    eq: '6 : \frac{3}{4} = 6 \cdot \frac{4}{3}'
+    op: 'Skracamy $6$ i $3$ przez $3$ (zostają $2$ i $1$)'
+    why: 'Po skróceniu mianownik znika i zostaje mnożenie liczb naturalnych.'
+  - eq: '2 \cdot 4 = 8'
+  - label: 'Podpunkt d) – Zamieniamy liczby mieszane na ułamki niewłaściwe'
+    eq: '2\frac{2}{3} : 1\frac{1}{9} = \frac{8}{3} : \frac{10}{9}'
+    op: 'Mnożymy przez odwrotność dzielnika ($\frac{9}{10}$)'
+    why: 'Zawsze odwracamy drugą liczbę, nigdy pierwszej.'
+  - eq: '\frac{8}{3} \cdot \frac{9}{10}'
+    op: 'Skracamy $8$ z $10$ przez $2$ ($4$ i $5$) oraz $9$ z $3$ przez $3$ ($3$ i $1$)'
+    why: 'Skracanie przed mnożeniem daje małe, wygodne liczby.'
+  - eq: '\frac{4 \cdot 3}{1 \cdot 5} = \frac{12}{5}'
+    op: 'Wyłączamy całości z ułamka niewłaściwego'
+    why: 'W dwunastu piątych mieszczą się $2$ całości ($\frac{10}{5}$) i zostają $\frac{2}{5}$.'
+  - eq: '\frac{12}{5} = 2\frac{2}{5}'
+result: 'Wyniki: a) **$\frac{2}{3}$**, b) **$\frac{2}{11}$**, c) **$8$**, d) **$2\frac{2}{5}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – dzbanek kakao Mai
 prompt: 'Maja przygotowała w dużym dzbanku $2\frac{1}{4}\text{ l}$ ciepłego kakao i rozlewa je do filiżanek o pojemności $\frac{3}{8}\text{ l}$. Ile pełnych filiżanek napełni?'
 hint: 'Zadaj pytanie o mieszczenie: ile razy $\frac{3}{8}\text{ l}$ mieści się w $2\frac{1}{4}\text{ l}$?'
-answer: '$2\frac{1}{4} : \frac{3}{8} = \frac{9}{4} : \frac{3}{8} = \frac{9}{4} \cdot \frac{8}{3} = 3 \cdot 2 = 6$. Maja napełni dokładnie **$6$ filiżanek**.'
+steps:
+  - label: 'Krok 1 – Zapisujemy dzielenie i zamieniamy liczbę mieszaną na ułamek niewłaściwy'
+    eq: '2\frac{1}{4} : \frac{3}{8} = \frac{9}{4} : \frac{3}{8}'
+    op: 'Zastępujemy dzielenie mnożeniem przez odwrotność $\frac{3}{8}$'
+    why: 'Dzielenie przez ułamek jest równe mnożeniu przez jego odwrotność ($\frac{8}{3}$).'
+  - label: 'Krok 2 – Mnożenie przez odwrotność'
+    eq: '\frac{9}{4} \cdot \frac{8}{3}'
+    op: 'Skracamy $9$ z $3$ przez $3$ ($3$ i $1$) oraz $8$ z $4$ przez $4$ ($2$ i $1$)'
+    why: 'Oba mianowniki skracają się całkowicie do jedynek!'
+  - label: 'Krok 3 – Obliczamy liczbę filiżanek'
+    eq: '3 \cdot 2 = 6'
+result: 'Maja napełni dokładnie **$6$ pełnych filiżanek**.'
 ```
 
 ```reveal
 title: Zadanie 3 – czy dzielenie zawsze zmniejsza?
 prompt: 'Oblicz dwa ilorazy: $3 : \frac{1}{2}$ oraz $3 : 1\frac{1}{2}$. Wyjaśnij własnymi słowami, dlaczego dzielenie przez ułamek właściwy daje wynik **większy** od dzielnej.'
 hint: 'Pomyśl o dzieleniu jako o liczeniu porcji: jeśli porcja jest mniejsza niż $1$ całość, czy zmieści się ich dużo, czy mało?'
-answer: '$3 : \frac{1}{2} = 3 \cdot 2 = 6$ (wynik jest większy od $3$!), natomiast $3 : 1\frac{1}{2} = 3 \cdot \frac{2}{3} = 2$ (wynik jest mniejszy od $3$). Gdy dzielimy przez liczbę mniejszą od $1$, sprawdzamy, ile **małych** porcji zmieści się w całości – a małych porcji zawsze zmieści się **więcej** niż całych jedności!'
+steps:
+  - label: 'Iloraz 1 – Dzielenie przez ułamek mniejszy od $1$'
+    eq: '3 : \frac{1}{2} = 3 \cdot 2'
+    op: 'Wykonujemy mnożenie'
+    why: 'Odwrotnością $\frac{1}{2}$ jest $2$ – w każdej całości mieszczą się $2$ połówki.'
+  - eq: '3 \cdot 2 = 6'
+    note: 'Wynik $6$ jest **większy** od dzielnej $3$!'
+  - label: 'Iloraz 2 – Dzielenie przez liczbę większą od $1$'
+    text: 'Zamieniamy $1\frac{1}{2} = \frac{3}{2}$ i mnożymy przez odwrotność $\frac{2}{3}$.'
+    eq: '3 : 1\frac{1}{2} = 3 \cdot \frac{2}{3}'
+    op: 'Skracamy trójki i odczytujemy wynik'
+    why: 'Trójka w liczniku i trójka w mianowniku skracają się do jedynek.'
+  - eq: '1 \cdot 2 = 2'
+    note: 'Wynik $2$ jest **mniejszy** od dzielnej $3$.'
+result: 'Gdy dzielimy przez ułamek właściwy (mniejszy od $1$), sprawdzamy, ile **małych** porcji zmieści się w całości – a małych porcji zawsze zmieści się **więcej** niż całych jedności, więc wynik rośnie!'
 ```
 
 ## Podsumowanie

@@ -13,15 +13,39 @@ keywords: [wyłączanie czynnika przed pierwiastek, włączanie czynnika pod pie
 
 ## Dwa kwadraty i ukryte pokrewieństwo
 
-Przed Tobą stoją dwa kwadratowe płytki: pierwsza ma pole $72\ \text{cm}^2$, a druga $8\ \text{cm}^2$. Ich boki to odpowiednio $\sqrt{72}\ \text{cm}$ oraz $\sqrt{8}\ \text{cm}$.
+Przed Tobą stoją dwie kwadratowe płytki: pierwsza ma pole $72\ \text{cm}^2$, a druga $8\ \text{cm}^2$. Ich boki to odpowiednio $\sqrt{72}\ \text{cm}$ oraz $\sqrt{8}\ \text{cm}$.
 
 Na pierwszy rzut oka $\sqrt{72}$ i $\sqrt{8}$ wyglądają jak dwie zupełnie obce liczby. Zobaczmy jednak, co się stanie, gdy użyjemy własności pierwiastka iloczynu:
-$$
-\sqrt{72} = \sqrt{36 \cdot 2} = \sqrt{36} \cdot \sqrt{2} = 6\sqrt{2}
-$$
-$$
-\sqrt{8} = \sqrt{4 \cdot 2} = \sqrt{4} \cdot \sqrt{2} = 2\sqrt{2}
-$$
+
+```derivation
+title: 'Odkrywamy ukryte pokrewieństwo między pierwiastkami'
+steps:
+  - label: 'Pierwszy bok: $\sqrt{72}$'
+    eq: '\sqrt{72}'
+    op: 'Rozkładamy $72$ na iloczyn z największym kwadratem ($36 \cdot 2$)'
+    why: 'Liczba $36 = 6^2$ to największy kwadrat ukryty w $72$.'
+  - eq: '\sqrt{36 \cdot 2}'
+    op: 'Rozdzielamy pierwiastek iloczynu na iloczyn pierwiastków'
+    why: 'Korzystamy z własności $\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b}$.'
+  - eq: '\sqrt{36} \cdot \sqrt{2}'
+    op: 'Obliczamy $\sqrt{36} = 6$'
+    why: 'Szóstka wychodzi przed znak pierwiastka.'
+  - eq: '6\sqrt{2}'
+    op: 'Analogicznie przekształcamy drugi bok: $\sqrt{8}$'
+    why: 'Sprawdzimy, czy pod pierwiastkiem również zostanie liczba $2$.'
+  - label: 'Drugi bok: $\sqrt{8}$'
+    eq: '\sqrt{8}'
+    op: 'Rozkładamy $8$ na iloczyn z kwadratem ($4 \cdot 2$)'
+    why: 'Liczba $4 = 2^2$ jest kwadratem liczby naturalnej.'
+  - eq: '\sqrt{4 \cdot 2}'
+    op: 'Rozdzielamy pierwiastek iloczynu'
+    why: 'Zapisujemy iloczyn dwóch pierwiastków: $\sqrt{4} \cdot \sqrt{2}$.'
+  - eq: '\sqrt{4} \cdot \sqrt{2}'
+    op: 'Obliczamy $\sqrt{4} = 2$'
+    why: 'Dwójka wychodzi przed znak pierwiastka.'
+  - eq: '2\sqrt{2}'
+result: 'Otrzymaliśmy $\sqrt{72} = 6\sqrt{2}$ oraz $\sqrt{8} = 2\sqrt{2}$ – obie liczby są wielokrotnościami tego samego $\sqrt{2}$!'
+```
 
 Nagle wszystko staje się krystalicznie jasne! Oba boki są wielokrotnościami tej samej liczby $\sqrt{2}$: pierwszy bok jest dokładnie **trzy razy dłuższy** od drugiego ($6\sqrt{2}$ wobec $2\sqrt{2}$), a gdy ustawimy oba kwadraty obok siebie, ich łączna szerokość wyniesie $6\sqrt{2} + 2\sqrt{2} = 8\sqrt{2}\ \text{cm}$.
 
@@ -32,19 +56,107 @@ Właśnie po to **wyłączamy czynnik przed znak pierwiastka** – żeby oczyśc
 ### Metoda 1: Szukamy największego kwadratu (lub sześcianu)
 
 Dla pierwiastka kwadratowego rozkładamy liczbę na iloczyn, w którym jeden czynnik to **największy możliwy kwadrat** ($4, 9, 16, 25, 36, 49, 64, 81, 100\ldots$):
-- $\sqrt{50} = \sqrt{25 \cdot 2} = \sqrt{25} \cdot \sqrt{2} = 5\sqrt{2}$,
-- $\sqrt{48} = \sqrt{16 \cdot 3} = \sqrt{16} \cdot \sqrt{3} = 4\sqrt{3}$,
-- $\sqrt{75} = \sqrt{25 \cdot 3} = \sqrt{25} \cdot \sqrt{3} = 5\sqrt{3}$.
+
+```derivation
+title: 'Przykłady – wyłączanie czynnika przed pierwiastek kwadratowy'
+steps:
+  - label: 'Przykład 1: $\sqrt{50}$'
+    eq: '\sqrt{50}'
+    op: 'Rozkładamy $50$ na iloczyn z kwadratem ($25 \cdot 2$)'
+    why: 'Liczba $25 = 5^2$ to największy kwadrat dzielący $50$.'
+  - eq: '\sqrt{25 \cdot 2}'
+    op: 'Rozdzielamy pierwiastek iloczynu'
+    why: 'Zapisujemy jako iloczyn $\sqrt{25} \cdot \sqrt{2}$.'
+  - eq: '\sqrt{25} \cdot \sqrt{2}'
+    op: 'Obliczamy $\sqrt{25} = 5$'
+    why: 'Piątka wychodzi przed znak pierwiastka.'
+  - eq: '5\sqrt{2}'
+    op: 'Przechodzimy do przykładu $\sqrt{48}$'
+    why: 'Szukamy największego kwadratu dzielącego $48$ ($16$, a nie tylko $4$).'
+  - label: 'Przykład 2: $\sqrt{48}$'
+    eq: '\sqrt{48}'
+    op: 'Rozkładamy $48 = 16 \cdot 3$'
+    why: 'Wybieramy $16 = 4^2$, bo wtedy pod pierwiastkiem zostanie już tylko $3$.'
+  - eq: '\sqrt{16 \cdot 3}'
+    op: 'Rozdzielamy pierwiastek iloczynu'
+    why: 'Otrzymujemy $\sqrt{16} \cdot \sqrt{3}$.'
+  - eq: '\sqrt{16} \cdot \sqrt{3}'
+    op: 'Obliczamy $\sqrt{16} = 4$'
+    why: 'Czwórka wychodzi przed znak pierwiastka.'
+  - eq: '4\sqrt{3}'
+    op: 'Przechodzimy do przykładu $\sqrt{75}$'
+    why: 'Szukamy największego kwadratu dzielącego $75$.'
+  - label: 'Przykład 3: $\sqrt{75}$'
+    eq: '\sqrt{75}'
+    op: 'Rozkładamy $75 = 25 \cdot 3$'
+    why: 'Liczba $25 = 5^2$ dzieli $75$ bez reszty.'
+  - eq: '\sqrt{25 \cdot 3}'
+    op: 'Rozdzielamy pierwiastek iloczynu'
+    why: 'Zapisujemy jako $\sqrt{25} \cdot \sqrt{3}$.'
+  - eq: '\sqrt{25} \cdot \sqrt{3}'
+    op: 'Obliczamy $\sqrt{25} = 5$'
+    why: 'Piątka wychodzi przed znak pierwiastka.'
+  - eq: '5\sqrt{3}'
+result: 'Otrzymujemy kolejno: $\sqrt{50} = 5\sqrt{2}$, $\sqrt{48} = 4\sqrt{3}$ oraz $\sqrt{75} = 5\sqrt{3}$.'
+```
 
 Dla pierwiastka sześciennego szukamy **największego sześcianu** ($8, 27, 64, 125, 216, 1000\ldots$):
-- $\sqrt[3]{54} = \sqrt[3]{27 \cdot 2} = \sqrt[3]{27} \cdot \sqrt[3]{2} = 3\sqrt[3]{2}$,
-- $\sqrt[3]{40} = \sqrt[3]{8 \cdot 5} = \sqrt[3]{8} \cdot \sqrt[3]{5} = 2\sqrt[3]{5}$,
-- $\sqrt[3]{-250} = \sqrt[3]{-125 \cdot 2} = -5\sqrt[3]{2}$.
+
+```derivation
+title: 'Przykłady – wyłączanie czynnika przed pierwiastek sześcienny'
+steps:
+  - label: 'Przykład 1: $\sqrt[3]{54}$'
+    eq: '\sqrt[3]{54}'
+    op: 'Rozkładamy $54 = 27 \cdot 2$'
+    why: 'Liczba $27 = 3^3$ jest sześcianem liczby całkowitej.'
+  - eq: '\sqrt[3]{27 \cdot 2}'
+    op: 'Rozdzielamy pierwiastek sześcienny iloczynu'
+    why: 'Zapisujemy jako $\sqrt[3]{27} \cdot \sqrt[3]{2}$.'
+  - eq: '\sqrt[3]{27} \cdot \sqrt[3]{2}'
+    op: 'Obliczamy $\sqrt[3]{27} = 3$'
+    why: 'Trójka wychodzi przed znak pierwiastka sześciennego.'
+  - eq: '3\sqrt[3]{2}'
+    op: 'Przechodzimy do przykładu $\sqrt[3]{40}$'
+    why: 'Szukamy największego sześcianu dzielącego $40$.'
+  - label: 'Przykład 2: $\sqrt[3]{40}$'
+    eq: '\sqrt[3]{40}'
+    op: 'Rozkładamy $40 = 8 \cdot 5$'
+    why: 'Liczba $8 = 2^3$ dzieli $40$ bez reszty.'
+  - eq: '\sqrt[3]{8 \cdot 5}'
+    op: 'Rozdzielamy pierwiastek sześcienny iloczynu'
+    why: 'Zapisujemy jako $\sqrt[3]{8} \cdot \sqrt[3]{5}$.'
+  - eq: '\sqrt[3]{8} \cdot \sqrt[3]{5}'
+    op: 'Obliczamy $\sqrt[3]{8} = 2$'
+    why: 'Dwójka wychodzi przed znak pierwiastka sześciennego.'
+  - eq: '2\sqrt[3]{5}'
+    op: 'Przechodzimy do liczby ujemnej $\sqrt[3]{-250}$'
+    why: 'Pierwiastek sześcienny z liczby ujemnej istnieje i też jest ujemny.'
+  - label: 'Przykład 3: $\sqrt[3]{-250}$'
+    eq: '\sqrt[3]{-250}'
+    op: 'Rozkładamy $-250 = (-125) \cdot 2$'
+    why: 'Liczba $-125 = (-5)^3$ to sześcian liczby $-5$.'
+  - eq: '\sqrt[3]{-125 \cdot 2}'
+    op: 'Rozdzielamy pierwiastek i obliczamy $\sqrt[3]{-125} = -5$'
+    why: 'Przed pierwiastek wychodzi liczba $-5$, a pod znakiem zostaje $2$.'
+  - eq: '-5\sqrt[3]{2}'
+result: 'Otrzymujemy kolejno: $\sqrt[3]{54} = 3\sqrt[3]{2}$, $\sqrt[3]{40} = 2\sqrt[3]{5}$ oraz $\sqrt[3]{-250} = -5\sqrt[3]{2}$.'
+```
 
 ```callout
 kind: wskazowka
 title: 'Co zrobić, jeśli nie zauważysz od razu największego kwadratu?'
-text: 'Nic złego się nie stało! Na przykład dla $\sqrt{72}$ można zauważyć najpierw $72 = 4 \cdot 18$, skąd $\sqrt{72} = 2\sqrt{18}$. Zawsze jednak **sprawdź liczbę, która została pod pierwiastkiem**: $18 = 9 \cdot 2$, więc można wyłączyć jeszcze $3$: $2\sqrt{18} = 2 \cdot 3\sqrt{2} = 6\sqrt{2}$. Dopiero gdy pod pierwiastkiem zostanie liczba niepodzielna przez żaden kwadrat większy od $1$, praca jest zakończona!'
+text: |-
+  Nic złego się nie stało! Na przykład dla $\sqrt{72}$ można zauważyć najpierw $72 = 4 \cdot 18$, skąd $\sqrt{72} = 2\sqrt{18}$. Zawsze jednak **sprawdź liczbę, która została pod pierwiastkiem**: skoro $18 = 9 \cdot 2$, to można wyłączyć jeszcze $3$:
+
+  $$
+  2\sqrt{18} = 2 \cdot 3\sqrt{2}
+  $$
+
+  $$
+  2 \cdot 3\sqrt{2} = 6\sqrt{2}
+  $$
+
+  Dopiero gdy pod pierwiastkiem zostanie liczba niepodzielna przez żaden kwadrat większy od $1$, praca jest zakończona!
 ```
 
 ### Metoda 2: Rozkład na czynniki pierwsze – pary i trójki uciekają na zewnątrz
@@ -129,13 +241,13 @@ title: Rozkład na pary i trójki w akcji
 steps:
   - icon: '👯'
     title: 'Pierwiastek kwadratowy $\sqrt{72}$ – szukamy par'
-    text: 'Rozkładamy $72$ na czynniki pierwsze: $72 = 2 \cdot 2 \cdot 2 \cdot 3 \cdot 3$. Łączymy w pary: $(2 \cdot 2) \cdot (3 \cdot 3) \cdot 2$. Z pary dwójek wychodzi jedna $2$, z pary trójek wychodzi jedna $3$, a samotna dwójka zostaje w środku: $\sqrt{72} = 2 \cdot 3\sqrt{2} = 6\sqrt{2}$.'
+    text: 'Rozkładamy $72$ na czynniki pierwsze: $72 = 2 \cdot 2 \cdot 2 \cdot 3 \cdot 3$. Łączymy w pary: $(2 \cdot 2) \cdot (3 \cdot 3) \cdot 2$. Z pary dwójek wychodzi jedna $2$, z pary trójek wychodzi jedna $3$, a samotna dwójka zostaje w środku: $2 \cdot 3 = 6$, czyli $\sqrt{72} = 6\sqrt{2}$.'
   - icon: '🧩'
     title: 'Pierwiastek sześcienny $\sqrt[3]{54}$ – szukamy trójek'
     text: 'Rozkładamy $54$: $54 = 2 \cdot 3 \cdot 3 \cdot 3$. Mamy pełną trójkę trójek $(3 \cdot 3 \cdot 3)$, która wychodzi przed pierwiastek jako jedna $3$. Samotna dwójka zostaje pod znakiem: $\sqrt[3]{54} = 3\sqrt[3]{2}$.'
   - icon: '🚀'
     title: 'Większa liczba: $\sqrt{180}$'
-    text: '$180 = 2 \cdot 2 \cdot 3 \cdot 3 \cdot 5 = (2 \cdot 2) \cdot (3 \cdot 3) \cdot 5$. Wychodzi $2 \cdot 3 = 6$, zostaje $5$: $\sqrt{180} = 6\sqrt{5}$.'
+    text: 'Rozkładamy $180 = 2 \cdot 2 \cdot 3 \cdot 3 \cdot 5$ i łączymy czynniki w pary: $(2 \cdot 2) \cdot (3 \cdot 3) \cdot 5$. Przed pierwiastek wychodzi $2 \cdot 3 = 6$, a pod znakiem zostaje $5$, więc $\sqrt{180} = 6\sqrt{5}$.'
 done: Obie metody dają ten sam pewny wynik!
 ```
 
@@ -197,42 +309,131 @@ parts:
 ```
 
 Która liczba jest większa: $3\sqrt{5}$ czy $4\sqrt{3}$? Na oko trudno zgadnąć, bo $3 < 4$, ale $\sqrt{5} > \sqrt{3}$. Gdy jednak włączymy czynniki pod pierwiastki, zagadka rozwiązuje się w dwie sekundy:
-- $3\sqrt{5} = \sqrt{3^2} \cdot \sqrt{5} = \sqrt{9 \cdot 5} = \sqrt{45}$,
-- $4\sqrt{3} = \sqrt{4^2} \cdot \sqrt{3} = \sqrt{16 \cdot 3} = \sqrt{48}$.
 
-Ponieważ $45 < 48$, mamy od razu **$3\sqrt{5} < 4\sqrt{3}$**!
+```derivation
+title: 'Porównywanie liczb przez włączanie czynnika pod pierwiastek'
+steps:
+  - label: 'Pierwsza liczba: $3\sqrt{5}$'
+    eq: '3\sqrt{5}'
+    op: 'Włączamy trójkę pod znak pierwiastka kwadratowego jako $3^2$'
+    why: 'Nieujemna liczba wchodząc pod pierwiastek kwadratowy, podnosi się do kwadratu.'
+  - eq: '\sqrt{3^2 \cdot 5}'
+    op: 'Obliczamy $3^2 = 9$ i mnożymy przez $5$'
+    why: 'Otrzymujemy $9 \cdot 5 = 45$.'
+  - eq: '\sqrt{45}'
+    op: 'Włączamy teraz czwórkę pod pierwiastek w liczbie $4\sqrt{3}$'
+    why: 'Gdy obie liczby znajdą się pod jednym pierwiastkiem, łatwo je porównamy.'
+  - label: 'Druga liczba: $4\sqrt{3}$'
+    eq: '4\sqrt{3}'
+    op: 'Włączamy czwórkę pod znak pierwiastka jako $4^2$'
+    why: 'Kwadrat czwórki to $16$.'
+  - eq: '\sqrt{4^2 \cdot 3}'
+    op: 'Mnożymy $16 \cdot 3$'
+    why: 'Otrzymujemy $16 \cdot 3 = 48$.'
+  - eq: '\sqrt{48}'
+    op: 'Porównujemy liczby pod pierwiastkami ($45$ i $48$)'
+    why: 'Im większa liczba pod pierwiastkiem, tym większa wartość pierwiastka.'
+  - label: 'Porównanie'
+    eq: '\sqrt{45} < \sqrt{48}'
+result: 'Ponieważ $45 < 48$, zachodzi **$3\sqrt{5} < 4\sqrt{3}$**!'
+```
 
 ```callout
 kind: definicja
 title: Włączanie czynnika pod znak pierwiastka
 text: |-
   Wchodząc pod pierwiastek **kwadratowy**, liczba nieujemna podnosi się do **kwadratu**:
-  $$a\sqrt{b} = \sqrt{a^2 \cdot b} \qquad (a \ge 0,\ b \ge 0)$$
+
+  $$
+  a\sqrt{b} = \sqrt{a^2 \cdot b} \qquad (a \ge 0,\ b \ge 0)
+  $$
 
   Wchodząc pod pierwiastek **sześcienny**, liczba podnosi się do **sześcianu**:
-  $$a\sqrt[3]{b} = \sqrt[3]{a^3 \cdot b}$$
+
+  $$
+  a\sqrt[3]{b} = \sqrt[3]{a^3 \cdot b}
+  $$
 ```
 
 ```callout
 kind: uwaga
 title: Gdzie zostaje minus przy włączaniu pod pierwiastek kwadratowy?
-text: 'Chcesz włączyć czynnik pod pierwiastek w liczbie $-3\sqrt{2}$? Pamiętaj, że liczba $-3\sqrt{2}$ jest **ujemna**, a wynik samego $\sqrt{\phantom{x}}$ jest zawsze dodatni! Dlatego **minus zostaje przed pierwiastkiem**, a pod daszek wchodzi sama trójka: $-3\sqrt{2} = -\sqrt{3^2 \cdot 2} = -\sqrt{18}$. (W pierwiastku sześciennym minus może wejść do środka: $-2\sqrt[3]{5} = \sqrt[3]{(-2)^3 \cdot 5} = \sqrt[3]{-40}$.)'
+text: |-
+  Chcesz włączyć czynnik pod pierwiastek w liczbie $-3\sqrt{2}$? Pamiętaj, że liczba $-3\sqrt{2}$ jest **ujemna**, a wynik samego $\sqrt{\phantom{x}}$ jest zawsze nieujemny! Dlatego **minus zostaje przed pierwiastkiem**, a pod daszek wchodzi sama trójka:
+
+  $$
+  -3\sqrt{2} = -\sqrt{3^2 \cdot 2}
+  $$
+
+  $$
+  -\sqrt{9 \cdot 2} = -\sqrt{18}
+  $$
+
+  W pierwiastku sześciennym minus może wejść do środka, ponieważ $(-2)^3 = -8$:
+
+  $$
+  -2\sqrt[3]{5} = \sqrt[3]{(-2)^3 \cdot 5}
+  $$
+
+  $$
+  \sqrt[3]{-8 \cdot 5} = \sqrt[3]{-40}
+  $$
 ```
 
 ## Dodawanie i odejmowanie podobnych pierwiastków
 
 Z poprzedniej lekcji pamiętasz, że $\sqrt{8} + \sqrt{18}$ to **NIE** jest $\sqrt{26}$! Jak zatem obliczyć tę sumę? Wyłączamy czynniki przed pierwiastki i sprawdzamy, czy pod daszkiem została ta sama liczba!
 
-$$
-\sqrt{8} + \sqrt{18} = 2\sqrt{2} + 3\sqrt{2} = 5\sqrt{2}
-$$
+```derivation
+title: 'Dodawanie podobnych pierwiastków krok po kroku'
+steps:
+  - eq: '\sqrt{8} + \sqrt{18}'
+    op: 'Wyłączamy czynniki przed oba pierwiastki'
+    why: 'Skoro $8 = 4 \cdot 2$ oraz $18 = 9 \cdot 2$, dostajemy $\sqrt{8} = 2\sqrt{2}$ i $\sqrt{18} = 3\sqrt{2}$.'
+  - eq: '2\sqrt{2} + 3\sqrt{2}'
+    op: 'Dodajemy współczynniki przed wspólnym pierwiastkiem $\sqrt{2}$'
+    why: 'Dwa pierwiastki z dwóch dodać trzy pierwiastki z dwóch daje pięć pierwiastków z dwóch ($2 + 3 = 5$).'
+  - eq: '5\sqrt{2}'
+result: 'Suma $\sqrt{8} + \sqrt{18}$ wynosi **$5\sqrt{2}$** (a nie $\sqrt{26}$!).'
+```
 
 Działa to dokładnie tak samo jak liczenie jednakowych przedmiotów: $2$ pierwiastki z dwóch dodać $3$ pierwiastki z dwóch daje razem $5$ pierwiastków z dwóch!
 
 Zobacz jeszcze trzy przykłady:
-- $\sqrt{75} - \sqrt{12} = 5\sqrt{3} - 2\sqrt{3} = 3\sqrt{3}$,
-- $\sqrt{50} + \sqrt{32} - \sqrt{2} = 5\sqrt{2} + 4\sqrt{2} - 1\sqrt{2} = 8\sqrt{2}$,
-- $\sqrt[3]{16} + \sqrt[3]{54} = 2\sqrt[3]{2} + 3\sqrt[3]{2} = 5\sqrt[3]{2}$.
+
+```derivation
+title: 'Trzy kolejne przykłady dodawania i odejmowania pierwiastków'
+steps:
+  - label: 'Przykład 1: $\sqrt{75} - \sqrt{12}$'
+    eq: '\sqrt{75} - \sqrt{12}'
+    op: 'Wyłączamy czynniki przed oba pierwiastki'
+    why: 'Ponieważ $75 = 25 \cdot 3$ i $12 = 4 \cdot 3$, otrzymujemy $5\sqrt{3}$ oraz $2\sqrt{3}$.'
+  - eq: '5\sqrt{3} - 2\sqrt{3}'
+    op: 'Odejmujemy współczynniki ($5 - 2 = 3$)'
+    why: 'Pod oboma znakami stoi ta sama liczba $\sqrt{3}$.'
+  - eq: '3\sqrt{3}'
+    op: 'Przechodzimy do przykładu z trzema składnikami'
+    why: 'Sprawdzamy, jaki wspólny pierwiastek kryje się w $50$, $32$ i $2$.'
+  - label: 'Przykład 2: $\sqrt{50} + \sqrt{32} - \sqrt{2}$'
+    eq: '\sqrt{50} + \sqrt{32} - \sqrt{2}'
+    op: 'Wyłączamy czynniki z $\sqrt{50}$ i $\sqrt{32}$'
+    why: 'Mamy $50 = 25 \cdot 2$ (czyli $5\sqrt{2}$) oraz $32 = 16 \cdot 2$ (czyli $4\sqrt{2}$), a samo $\sqrt{2}$ to $1\sqrt{2}$.'
+  - eq: '5\sqrt{2} + 4\sqrt{2} - 1\sqrt{2}'
+    op: 'Dodajemy i odejmujemy współczynniki ($5 + 4 - 1 = 8$)'
+    why: 'Wszystkie trzy składniki mają ten sam pierwiastek $\sqrt{2}$.'
+  - eq: '8\sqrt{2}'
+    op: 'Sprawdzamy analogiczny przykład z pierwiastkami sześciennymi'
+    why: 'Dla pierwiastków sześciennych szukamy wspólnych sześcianów.'
+  - label: 'Przykład 3: $\sqrt[3]{16} + \sqrt[3]{54}$'
+    eq: '\sqrt[3]{16} + \sqrt[3]{54}'
+    op: 'Wyłączamy sześciany $8$ oraz $27$ przed pierwiastki'
+    why: 'Skoro $16 = 8 \cdot 2$ i $54 = 27 \cdot 2$, dostajemy $2\sqrt[3]{2}$ oraz $3\sqrt[3]{2}$.'
+  - eq: '2\sqrt[3]{2} + 3\sqrt[3]{2}'
+    op: 'Dodajemy współczynniki ($2 + 3 = 5$)'
+    why: 'Pod oboma pierwiastkami sześciennymi zostało $\sqrt[3]{2}$.'
+  - eq: '5\sqrt[3]{2}'
+result: 'Gdy po wyłączeniu czynników pod znakami zostaje ten sam pierwiastek, dodajemy lub odejmujemy liczby stojące przed nim.'
+```
 
 A co z sumą $2\sqrt{3} + 5\sqrt{2}$? Pod pierwiastkami zostały **różne** liczby ($3$ i $2$), których nie da się już uprościć. Tego zapisu nie wolno łączyć w jeden pierwiastek – zostawiamy go dokładnie w postaci $2\sqrt{3} + 5\sqrt{2}$.
 
@@ -253,14 +454,86 @@ pairs:
 title: Zadanie 1 – wyłącz czynnik przed pierwiastek
 prompt: 'Wyłącz możliwie największy czynnik przed znak pierwiastka: a) $\sqrt{98}$, b) $\sqrt{108}$, c) $\sqrt[3]{24}$, d) $\sqrt[3]{-162}$.'
 hint: 'Dla a) i b) poszukaj dzielników spośród kwadratów ($4, 9, 16, 25, 36, 49$), a dla c) i d) spośród sześcianów ($8, 27, 64$).'
-answer: 'a) $\sqrt{98} = \sqrt{49 \cdot 2} = 7\sqrt{2}$. b) $\sqrt{108} = \sqrt{36 \cdot 3} = 6\sqrt{3}$. c) $\sqrt[3]{24} = \sqrt[3]{8 \cdot 3} = 2\sqrt[3]{3}$. d) $\sqrt[3]{-162} = \sqrt[3]{-27 \cdot 6} = -3\sqrt[3]{6}$.'
+steps:
+  - label: 'Podpunkt a): $\sqrt{98}$'
+    eq: '\sqrt{98}'
+    op: 'Rozkładamy $98 = 49 \cdot 2$'
+    why: 'Liczba $49 = 7^2$ to największy kwadrat dzielący $98$.'
+  - eq: '\sqrt{49 \cdot 2}'
+    op: 'Obliczamy $\sqrt{49} = 7$ i wyłączamy przed pierwiastek'
+    why: 'Pod pierwiastkiem zostaje $2$.'
+  - eq: '7\sqrt{2}'
+    op: 'Przechodzimy do podpunktu b): $\sqrt{108}$'
+    why: 'Szukamy największego kwadratu dzielącego $108$.'
+  - label: 'Podpunkt b): $\sqrt{108}$'
+    eq: '\sqrt{108}'
+    op: 'Rozkładamy $108 = 36 \cdot 3$'
+    why: 'Liczba $36 = 6^2$ dzieli $108$ bez reszty.'
+  - eq: '\sqrt{36 \cdot 3}'
+    op: 'Obliczamy $\sqrt{36} = 6$ i wyłączamy przed pierwiastek'
+    why: 'Pod pierwiastkiem zostaje $3$.'
+  - eq: '6\sqrt{3}'
+    op: 'Przechodzimy do podpunktu c): $\sqrt[3]{24}$'
+    why: 'Dla pierwiastka sześciennego szukamy największego sześcianu.'
+  - label: 'Podpunkt c): $\sqrt[3]{24}$'
+    eq: '\sqrt[3]{24}'
+    op: 'Rozkładamy $24 = 8 \cdot 3$'
+    why: 'Liczba $8 = 2^3$ jest sześcianem dwójki.'
+  - eq: '\sqrt[3]{8 \cdot 3}'
+    op: 'Obliczamy $\sqrt[3]{8} = 2$ i wyłączamy przed pierwiastek'
+    why: 'Pod pierwiastkiem sześciennym zostaje $3$.'
+  - eq: '2\sqrt[3]{3}'
+    op: 'Przechodzimy do podpunktu d): $\sqrt[3]{-162}$'
+    why: 'Szukamy sześcianu dzielącego $-162$.'
+  - label: 'Podpunkt d): $\sqrt[3]{-162}$'
+    eq: '\sqrt[3]{-162}'
+    op: 'Rozkładamy $-162 = (-27) \cdot 6$'
+    why: 'Liczba $-27 = (-3)^3$ jest sześcianem liczby $-3$.'
+  - eq: '\sqrt[3]{-27 \cdot 6}'
+    op: 'Obliczamy $\sqrt[3]{-27} = -3$ i wyłączamy przed pierwiastek'
+    why: 'Pod pierwiastkiem sześciennym zostaje $6$.'
+  - eq: '-3\sqrt[3]{6}'
+result: 'a) **$7\sqrt{2}$**, b) **$6\sqrt{3}$**, c) **$2\sqrt[3]{3}$**, d) **$-3\sqrt[3]{6}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – porównaj i uprość
 prompt: 'a) Która liczba jest większa: $5\sqrt{2}$ czy $3\sqrt{6}$? b) Która liczba jest większa: $2\sqrt[3]{6}$ czy $3\sqrt[3]{2}$? c) Oblicz $\sqrt{45} + \sqrt{20} - \sqrt{5}$.'
 hint: 'W a) i b) włącz czynniki pod pierwiastki. W c) wyłącz czynniki z $\sqrt{45}$ i $\sqrt{20}$, żeby zobaczyć wszędzie $\sqrt{5}$!'
-answer: 'a) $5\sqrt{2} = \sqrt{25 \cdot 2} = \sqrt{50}$, a $3\sqrt{6} = \sqrt{9 \cdot 6} = \sqrt{54}$. Ponieważ $50 < 54$, większa jest liczba **$3\sqrt{6}$**. b) $2\sqrt[3]{6} = \sqrt[3]{8 \cdot 6} = \sqrt[3]{48}$, a $3\sqrt[3]{2} = \sqrt[3]{27 \cdot 2} = \sqrt[3]{54}$. Większa jest liczba **$3\sqrt[3]{2}$**. c) $\sqrt{45} + \sqrt{20} - \sqrt{5} = 3\sqrt{5} + 2\sqrt{5} - 1\sqrt{5} = \mathbf{4\sqrt{5}}$.'
+steps:
+  - label: 'Podpunkt a) – Włączanie czynników pod $\sqrt{\phantom{x}}$'
+    eq: '5\sqrt{2} = \sqrt{25 \cdot 2}'
+    op: 'Mnożymy pod pierwiastkiem ($25 \cdot 2 = 50$)'
+    why: 'Liczba $5$ wchodzi pod pierwiastek kwadratowy jako $5^2 = 25$.'
+  - eq: '5\sqrt{2} = \sqrt{50}'
+    op: 'Teraz włączamy $3$ pod pierwiastek w liczbie $3\sqrt{6}$'
+    why: 'Liczba $3$ wchodzi pod pierwiastek kwadratowy jako $3^2 = 9$.'
+  - eq: '3\sqrt{6} = \sqrt{9 \cdot 6}'
+    op: 'Mnożymy pod pierwiastkiem ($9 \cdot 6 = 54$) i porównujemy'
+    why: 'Skoro $50 < 54$, to $\sqrt{50} < \sqrt{54}$, więc większa jest liczba $3\sqrt{6}$.'
+  - eq: '3\sqrt{6} = \sqrt{54}'
+    op: 'Przechodzimy do podpunktu b) – włączamy czynniki pod $\sqrt[3]{\phantom{x}}$'
+    why: 'Pod pierwiastek sześcienny każda liczba wchodzi podniesiona do trzeciej potęgi.'
+  - label: 'Podpunkt b) – Porównanie $2\sqrt[3]{6}$ i $3\sqrt[3]{2}$'
+    eq: '2\sqrt[3]{6} = \sqrt[3]{8 \cdot 6}'
+    op: 'Obliczamy $8 \cdot 6 = 48$ oraz zamieniamy $3\sqrt[3]{2}$'
+    why: 'Dla $2$ mamy $2^3 = 8$, a dla $3$ mamy $3^3 = 27$.'
+  - eq: '2\sqrt[3]{6} = \sqrt[3]{48}'
+    op: 'Włączamy trójkę pod pierwiastek sześcienny w $3\sqrt[3]{2}$'
+    why: 'Mnożymy $27 \cdot 2 = 54$, co pozwala porównać obie liczby.'
+  - eq: '3\sqrt[3]{2} = \sqrt[3]{54}'
+    note: 'Ponieważ $48 < 54$, większa jest liczba **$3\sqrt[3]{2}$**.'
+    op: 'Przechodzimy do podpunktu c) – upraszczamy sumę i różnicę pierwiastków'
+    why: 'Wyłączymy czynniki przed znak pierwiastka z $\sqrt{45}$ i $\sqrt{20}$.'
+  - label: 'Podpunkt c) – Uproszczenie $\sqrt{45} + \sqrt{20} - \sqrt{5}$'
+    eq: '\sqrt{45} + \sqrt{20} - \sqrt{5}'
+    op: 'Wyłączamy kwadraty $9$ i $4$ przed pierwiastki'
+    why: 'Skoro $45 = 9 \cdot 5$ oraz $20 = 4 \cdot 5$, dostajemy $3\sqrt{5}$ i $2\sqrt{5}$, a samo $\sqrt{5}$ to $1\sqrt{5}$.'
+  - eq: '3\sqrt{5} + 2\sqrt{5} - 1\sqrt{5}'
+    op: 'Dodajemy i odejmujemy współczynniki ($3 + 2 - 1 = 4$)'
+    why: 'Wszystkie trzy składniki mają ten sam pierwiastek $\sqrt{5}$.'
+  - eq: '4\sqrt{5}'
+result: 'a) Większa jest liczba **$3\sqrt{6}$**. b) Większa jest liczba **$3\sqrt[3]{2}$**. c) Wynik wyrażenia to **$4\sqrt{5}$**.'
 ```
 
 ## Sprawdź się
@@ -322,8 +595,8 @@ questions:
 
 ## Podsumowanie
 
-- **Wyłączanie przed $\sqrt{\phantom{x}}$:** szukamy największego kwadratu dzielącego liczbę podpierwiastkową (lub par czynników pierwszych), np. $\sqrt{72} = \sqrt{36 \cdot 2} = 6\sqrt{2}$.
-- **Wyłączanie przed $\sqrt[3]{\phantom{x}}$:** szukamy największego sześcianu (lub trójek czynników pierwszych), np. $\sqrt[3]{54} = \sqrt[3]{27 \cdot 2} = 3\sqrt[3]{2}$.
+- **Wyłączanie przed $\sqrt{\phantom{x}}$:** szukamy największego kwadratu dzielącego liczbę podpierwiastkową (lub par czynników pierwszych), np. $\sqrt{72} = 6\sqrt{2}$, bo $72 = 36 \cdot 2$.
+- **Wyłączanie przed $\sqrt[3]{\phantom{x}}$:** szukamy największego sześcianu (lub trójek czynników pierwszych), np. $\sqrt[3]{54} = 3\sqrt[3]{2}$, bo $54 = 27 \cdot 2$.
 - **Włączanie pod pierwiastek:** pod $\sqrt{\phantom{x}}$ wchodzi kwadrat liczby ($a\sqrt{b} = \sqrt{a^2 b}$ dla $a \ge 0$), a pod $\sqrt[3]{\phantom{x}}$ wchodzi sześcian ($a\sqrt[3]{b} = \sqrt[3]{a^3 b}$).
 - Minus stojący przed pierwiastkiem kwadratowym zawsze zostaje na zewnątrz ($-3\sqrt{2} = -\sqrt{18}$).
-- Wyłączanie czynnika pozwala **dodawać i odejmować podobne pierwiastki** (np. $\sqrt{8} + \sqrt{18} = 2\sqrt{2} + 3\sqrt{2} = 5\sqrt{2}$), a włączanie czynnika – błyskawicznie je **porównywać**.
+- Wyłączanie czynnika pozwala **dodawać i odejmować podobne pierwiastki** (np. $\sqrt{8} + \sqrt{18}$ upraszcza się do $2\sqrt{2} + 3\sqrt{2}$, czyli $5\sqrt{2}$), a włączanie czynnika – błyskawicznie je **porównywać**.

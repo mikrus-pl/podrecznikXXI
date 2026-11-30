@@ -228,15 +228,25 @@ parts:
     text: 'Działanie, wynik i to, skąd się wzięły zera.'
 ```
 
-```steps
-title: Mnożenie liczb z zerami na końcu
+```derivation
+title: 'Przykład – Mnożenie liczb z zerami na końcu (30 · 400)'
+intro: 'Rozdzielmy liczby $30$ i $400$ na mniejsze czynniki z tabliczki mnożenia oraz na dziesiątki i setki.'
 steps:
-  - text: 'Zapisz $30 = 3 \cdot 10$ oraz $400 = 4 \cdot 100$.'
-  - text: 'Połącz osobno pierwsze liczby i osobno dziesiątki z setkami: $(3 \cdot 4) \cdot (10 \cdot 100)$.'
-  - text: '$3 \cdot 4 = 12$, a $10 \cdot 100 = 1000$.'
-  - title: Wynik
-    text: '$12 \cdot 1000 = \mathbf{12\ 000}$. Pomnożyliśmy $3 \cdot 4 = 12$ i dopisaliśmy wszystkie zera z obu czynników (1 + 2 = 3 zera).'
-done: Rozumiem!
+  - label: 'Krok 1 – Rozkład każdego czynnika'
+    eq: '30 \cdot 400 = (3 \cdot 10) \cdot (4 \cdot 100)'
+    op: 'Łączymy osobno małe liczby i osobno dziesiątki z setkami'
+    why: 'Mnożenie jest przemienne i łączne, więc możemy najpierw pomnożyć $3 \cdot 4$, a osobno $10 \cdot 100$.'
+  - label: 'Krok 2 – Pogrupowanie czynników'
+    eq: '30 \cdot 400 = (3 \cdot 4) \cdot (10 \cdot 100)'
+    op: 'Obliczamy oba iloczyny w nawiasach'
+    why: 'Z tabliczki mnożenia mamy $3 \cdot 4 = 12$, a $10 \cdot 100$ daje $1000$.'
+  - label: 'Krok 3 – Mnożenie przez 1000'
+    eq: '30 \cdot 400 = 12 \cdot 1000'
+    op: 'Dopisujemy trzy zera na końcu liczby $12$'
+    why: 'Mnożenie przez $1000$ przesuwa wszystkie cyfry o trzy miejsca w lewo.'
+  - label: 'Krok 4 – Wynik'
+    eq: '30 \cdot 400 = 12\ 000'
+result: 'Pomnożyliśmy $3 \cdot 4 = 12$ i dopisaliśmy wszystkie zera z obu czynników ($1 + 2 = 3$ zera), otrzymując **$12\ 000$**.'
 ```
 
 ```callout
@@ -298,16 +308,30 @@ parts:
 
 Skreślamy **tę samą liczbę zer** w dzielnej i w dzielniku:
 
-$$
-2400 : 60 = 240 : 6 = 40
-$$
-
-Inny przykład: $35\ 000 : 700$ – skreślamy po **dwa zera** z obu liczb i dostajemy $350 : 7 = \mathbf{50}$.
+```derivation
+title: 'Przykłady – Dzielenie z zerami na końcu (2400 : 60 oraz 35 000 : 700)'
+intro: 'Skreślając po tyle samo zer z obu liczb, zmniejszamy je tak samo wiele razy – wynik dzielenia się nie zmienia.'
+steps:
+  - label: 'Przykład 1 – Jedna para zer (2400 : 60)'
+    eq: '2400 : 60 = 240 : 6'
+    op: 'Wykonujemy prostsze dzielenie $240 : 6$'
+    why: 'Skoro $24 : 6 = 4$, to $240 : 6$ wynosi $40$.'
+  - eq: '240 : 6 = 40'
+    note: 'Zatem $2400 : 60 = 40$.'
+    op: 'Teraz przykład z dwiema parami zer: $35\ 000 : 700$'
+    why: 'Dzielnik $700$ ma dwa zera, więc w obu liczbach możemy skreślić po dwa zera.'
+  - label: 'Przykład 2 – Dwie pary zer (35 000 : 700)'
+    eq: '35\ 000 : 700 = 350 : 7'
+    op: 'Obliczamy $350 : 7$'
+    why: 'Z tabliczki mnożenia wiemy, że $35 : 7 = 5$, więc $350 : 7 = 50$.'
+  - eq: '350 : 7 = 50'
+result: 'Otrzymujemy $2400 : 60 = \mathbf{40}$ oraz $35\ 000 : 700 = \mathbf{50}$.'
+```
 
 ```callout
 kind: uwaga
 title: Skreślaj po tyle samo zer!
-text: 'W dzieleniu $3600 : 90$ dzielnik ma tylko **jedno** zero. Możesz więc skreślić po **jednym** zerze z obu liczb: $3600 : 90 = 360 : 9 = 40$. Drugiego zera z $3600$ nie wolno skreślić!'
+text: 'W dzieleniu $3600 : 90$ dzielnik ma tylko **jedno** zero. Możesz więc skreślić po **jednym** zerze z obu liczb i zamiast $3600 : 90$ policzyć $360 : 9 = 40$. Drugiego zera z $3600$ nie wolno skreślić!'
 ```
 
 ## Twoja kolej
@@ -325,14 +349,57 @@ pairs:
 title: Zadanie 1 – banknoty w kasie
 prompt: 'W szkolnej kasie zebrano 3600 zł na wycieczkę. a) Ile to jest banknotów dziesięciozłotowych? b) Ile to jest banknotów stuzłotowych? c) Ile osób zapłaciło, jeśli każda wpłaciła po 90 zł?'
 hint: 'W każdym podpunkcie podziel 3600 przez odpowiednią kwotę, skreślając po tyle samo zer.'
-answer: 'a) $3600 : 10 = \mathbf{360}$ banknotów po 10 zł. b) $3600 : 100 = \mathbf{36}$ banknotów po 100 zł. c) $3600 : 90 = 360 : 9 = \mathbf{40}$ osób.'
+steps:
+  - label: 'Podpunkt a) – Banknoty po 10 zł'
+    text: 'Skreślamy po jednym zerze z obu liczb:'
+    eq: '3600 : 10 = 360'
+    op: 'Przechodzimy do podpunktu b) – banknoty po $100\text{ zł}$'
+    why: 'Dzielnik $100$ ma dwa zera, więc w obu liczbach skreślamy po dwa zera.'
+  - label: 'Podpunkt b) – Banknoty po 100 zł'
+    eq: '3600 : 100 = 36'
+    op: 'Przechodzimy do podpunktu c) – wpłaty po $90\text{ zł}$'
+    why: 'Dzielnik $90$ ma jedno zero, więc skreślamy po jednym zerze z $3600$ i z $90$.'
+  - label: 'Podpunkt c) – Liczba osób (3600 : 90)'
+    eq: '3600 : 90 = 360 : 9'
+    op: 'Obliczamy $360 : 9$'
+    why: 'Ponieważ $36 : 9 = 4$, to $360 : 9$ wynosi $40$.'
+  - eq: '360 : 9 = 40'
+result: 'To a) **$360$** banknotów po $10\text{ zł}$, b) **$36$** banknotów po $100\text{ zł}$ oraz c) **$40$** osób.'
 ```
 
 ```reveal
 title: Zadanie 2 – policz zera uważnie
 prompt: 'Oblicz w pamięci: a) $80 \cdot 50$, b) $250 \cdot 40$, c) $48\ 000 : 800$, d) $7200 : 900$.'
 hint: 'W a) i b) uważaj na dodatkowe zero z iloczynu ($8 \cdot 5 = 40$, $25 \cdot 4 = 100$). W c) i d) skreśl po dwa zera.'
-answer: 'a) $8 \cdot 5 = 40$, dopisujemy dwa zera: $\mathbf{4000}$. b) $25 \cdot 4 = 100$, dopisujemy dwa zera: $\mathbf{10\ 000}$. c) $480 : 8 = \mathbf{60}$. d) $72 : 9 = \mathbf{8}$.'
+steps:
+  - label: 'Podpunkt a) – Mnożenie 80 · 50'
+    text: 'Odkładamy dwa końcowe zera i mnożymy same cyfry:'
+    eq: '8 \cdot 5 = 40'
+    op: 'Dopisujemy dwa odłożone zera do liczby $40$'
+    why: 'Jedno zero pochodzi już z iloczynu $8 \cdot 5 = 40$, a dwa kolejne z czynników $80$ i $50$ – razem są trzy zera.'
+  - eq: '80 \cdot 50 = 4000'
+    op: 'Przechodzimy do podpunktu b) – $250 \cdot 40$'
+    why: 'Znów odkładamy dwa końcowe zera i najpierw mnożymy $25 \cdot 4$.'
+  - label: 'Podpunkt b) – Mnożenie 250 · 40'
+    eq: '25 \cdot 4 = 100'
+    op: 'Dopisujemy dwa odłożone zera do liczby $100$'
+    why: 'Liczba $100$ ma już dwa własne zera, a dopisanie dwóch kolejnych daje $10\ 000$.'
+  - eq: '250 \cdot 40 = 10\ 000'
+    op: 'Przechodzimy do podpunktu c) – dzielenie $48\ 000 : 800$'
+    why: 'Dzielnik $800$ ma dwa zera, więc skreślamy po dwa zera w obu liczbach.'
+  - label: 'Podpunkt c) – Dzielenie 48 000 : 800'
+    eq: '48\ 000 : 800 = 480 : 8'
+    op: 'Obliczamy $480 : 8$'
+    why: 'Skoro $48 : 8 = 6$, to $480 : 8 = 60$.'
+  - eq: '480 : 8 = 60'
+    op: 'Przechodzimy do podpunktu d) – dzielenie $7200 : 900$'
+    why: 'Skreślamy po dwa zera w dzielnej i w dzielniku.'
+  - label: 'Podpunkt d) – Dzielenie 7200 : 900'
+    eq: '7200 : 900 = 72 : 9'
+    op: 'Obliczamy $72 : 9$'
+    why: 'Z tabliczki mnożenia wiemy, że $8 \cdot 9 = 72$.'
+  - eq: '72 : 9 = 8'
+result: 'Wyniki: a) **$4000$**, b) **$10\ 000$**, c) **$60$**, d) **$8$**.'
 ```
 
 ## Sprawdź się
@@ -359,7 +426,16 @@ questions:
       - text: '800'
         feedback: 'Sprawdź mnożeniem: $800 \cdot 70 = 56\ 000$, to za dużo.'
       - text: '70'
-    explanation: 'Skreślamy po jednym zerze: $5600 : 70 = 560 : 7 = 80$.'
+    explanation: |
+      Dzielnik $70$ ma jedno zero, więc skreślamy po jednym zerze z obu liczb:
+
+      $$
+      5600 : 70 = 560 : 7
+      $$
+
+      $$
+      560 : 7 = 80
+      $$
   - question: 'Co dzieje się z cyfrą 7 w liczbie 47, gdy pomnożysz 47 przez 100?'
     options:
       - text: 'Przesuwa się o dwa miejsca w lewo – z jedności do rzędu setek.'
@@ -390,7 +466,7 @@ questions:
       - text: '$4000 : 100$'
         feedback: '$4000 : 100 = 40$.'
       - text: '$8000 : 200$'
-        feedback: '$8000 : 200 = 80 : 2 = 40$.'
+        feedback: 'Po skreśleniu po dwóch zer dostajemy $80 : 2 = 40$.'
 ```
 
 ## Podsumowanie
@@ -398,4 +474,4 @@ questions:
 - Mnożenie przez **10, 100, 1000** przesuwa wszystkie cyfry o 1, 2 lub 3 miejsca w lewo (na końcu pojawiają się zera pilnujące pustych rzędów).
 - Dzielenie przez **10, 100, 1000** przesuwa cyfry w prawo (skreślamy 1, 2 lub 3 końcowe zera).
 - Mnożąc liczby z zerami na końcu, najpierw mnożymy liczby bez tych zer, a potem dopisujemy ich łączną liczbę zer – uwaga na dodatkowe zero z iloczynów takich jak $5 \cdot 4 = 20$!
-- W dzieleniu liczb z zerami na końcu możemy skreślić **tę samą liczbę zer** w dzielnej i w dzielniku: $2400 : 60 = 240 : 6 = 40$.
+- W dzieleniu liczb z zerami na końcu możemy skreślić **tę samą liczbę zer** w dzielnej i w dzielniku – na przykład zamiast $2400 : 60$ liczymy $240 : 6 = 40$.

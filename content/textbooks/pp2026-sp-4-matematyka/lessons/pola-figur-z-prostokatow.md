@@ -81,9 +81,9 @@ steps:
   - icon: 🔎
     text: '**Krok zero – brakujące boki!** Dolna ściana ma $8\text{ m}$, a górna po lewej ma $3\text{ m}$, więc szerokość wnęki po prawej wynosi $8 - 3 = \mathbf{5\text{ m}}$. Lewa ściana ma $6\text{ m}$, a prawa na dole $2\text{ m}$, więc wysokość wnęki wynosi $6 - 2 = \mathbf{4\text{ m}}$.'
   - icon: ✂️
-    text: '**Sposób 1 – cięcie pionowe:** Rozcinamy pokój pionowo na lewy wysoki prostokąt ($3\text{ m} \times 6\text{ m}$) oraz prawy niski prostokąt ($5\text{ m} \times 2\text{ m}$). Pole: $3 \cdot 6 + 5 \cdot 2 = 18 + 10 = \mathbf{28\text{ m}^2}$.'
+    text: '**Sposób 1 – cięcie pionowe:** Rozcinamy pokój pionowo na lewy wysoki prostokąt ($3\text{ m} \times 6\text{ m}$, pole $3 \cdot 6 = 18\text{ m}^2$) oraz prawy niski prostokąt ($5\text{ m} \times 2\text{ m}$, pole $5 \cdot 2 = 10\text{ m}^2$). Razem: $18 + 10 = \mathbf{28\text{ m}^2}$.'
   - icon: ✂️
-    text: '**Sposób 2 – cięcie poziome:** Rozcinamy pokój poziomo na górny prostokąt ($3\text{ m} \times 4\text{ m}$) i długi dolny prostokąt ($8\text{ m} \times 2\text{ m}$). Pole: $3 \cdot 4 + 8 \cdot 2 = 12 + 16 = \mathbf{28\text{ m}^2}$.'
+    text: '**Sposób 2 – cięcie poziome:** Rozcinamy pokój poziomo na górny prostokąt ($3\text{ m} \times 4\text{ m}$, pole $3 \cdot 4 = 12\text{ m}^2$) i długi dolny prostokąt ($8\text{ m} \times 2\text{ m}$, pole $8 \cdot 2 = 16\text{ m}^2$). Razem: $12 + 16 = \mathbf{28\text{ m}^2}$.'
   - icon: 🔲
     text: '**Sposób 3 – dopełnienie:** Wyobrażamy sobie cały duży prostokąt $8\text{ m} \times 6\text{ m}$ (pole $48\text{ m}^2$) i odejmujemy wyciętą wnękę $5\text{ m} \times 4\text{ m}$ (pole $20\text{ m}^2$). Pole: $48 - 20 = \mathbf{28\text{ m}^2}$!'
   - title: Supermoc sprawdzania
@@ -118,11 +118,22 @@ Wyobraź sobie **ramkę na zdjęcie** albo **chodnik biegnący wokół prostoką
 
 Dużo szybciej zadziała strategia **dopełnij i odejmij**:
 
-- Zewnętrzny prostokąt (zdjęcie razem z ramką) ma wymiary $15\text{ cm} \times 10\text{ cm}$, więc jego pole to $15 \cdot 10 = 150\text{ cm}^2$.
-- Samo zdjęcie w środku ma wymiary $11\text{ cm} \times 6\text{ cm}$, czyli pole $11 \cdot 6 = 66\text{ cm}^2$.
-- Pole samej ramki to po prostu różnica: $150 - 66 = \mathbf{84\text{ cm}^2}$!
-
-Tylko dwa mnożenia i jedno odejmowanie!
+```derivation
+title: 'Przykład – pole ramki na zdjęcie'
+intro: 'Zewnętrzny prostokąt (zdjęcie razem z ramką) ma wymiary $15\text{ cm} \times 10\text{ cm}$, a samo zdjęcie w środku ma wymiary $11\text{ cm} \times 6\text{ cm}$.'
+steps:
+  - label: 'Krok 1 – Pole dużego prostokąta (zdjęcie razem z ramką)'
+    eq: '15\text{ cm} \cdot 10\text{ cm} = 150\text{ cm}^2'
+    op: 'Obliczamy pole samego zdjęcia w środku'
+    why: 'Żeby została sama ramka, musimy wiedzieć, jak dużą część prostokąta zajmuje wycięty środek.'
+  - label: 'Krok 2 – Pole samego zdjęcia'
+    eq: '11\text{ cm} \cdot 6\text{ cm} = 66\text{ cm}^2'
+    op: 'Odejmujemy pole zdjęcia od pola dużego prostokąta'
+    why: 'Ramka to dokładnie ta część, która zostaje wokół zdjęcia po wycięciu środka.'
+  - label: 'Krok 3 – Pole samej ramki'
+    eq: '150\text{ cm}^2 - 66\text{ cm}^2 = 84\text{ cm}^2'
+result: 'Pole samej ramki wynosi **$84\text{ cm}^2$** – wystarczyły dwa mnożenia i jedno odejmowanie!'
+```
 
 ## Uporządkuj plan działania
 
@@ -143,31 +154,59 @@ items:
 title: Zadanie 1 – litera T z kolorowego papieru
 prompt: 'Igor wyciął z kartonu literę T. Górny poziomy pasek ma szerokość 10 cm i wysokość 2 cm. Dolna pionowa „nóżka” doklejona pod spodem ma szerokość 4 cm i wysokość 7 cm. Jakie jest pole całej litery T?'
 hint: Litera T już naturalnie dzieli się na dwa prostokąty – górny pasek i dolną nóżkę. Sprawdź, czy nie nakładają się na siebie!
-answer: |
-  Górny pasek: $10\text{ cm} \cdot 2\text{ cm} = 20\text{ cm}^2$.  
-  Dolna nóżka (doklejona pod spodem, bez nakładania): $4\text{ cm} \cdot 7\text{ cm} = 28\text{ cm}^2$.  
-  Pole całej litery T: $20 + 28 = \mathbf{48\text{ cm}^2}$.
+steps:
+  - label: 'Krok 1 – Pole górnego paska'
+    eq: '10\text{ cm} \cdot 2\text{ cm} = 20\text{ cm}^2'
+    op: 'Obliczamy pole dolnej nóżki'
+    why: 'Litera T składa się z dwóch oddzielnych prostokątów, które nie nakładają się na siebie – liczymy pole każdego z osobna.'
+  - label: 'Krok 2 – Pole dolnej nóżki'
+    text: 'Nóżka jest doklejona pod spodem, bez nakładania.'
+    eq: '4\text{ cm} \cdot 7\text{ cm} = 28\text{ cm}^2'
+    op: 'Dodajemy pola obu prostokątów'
+    why: 'Gdy figura składa się z nienakładających się części, jej pole jest sumą pól tych części.'
+  - label: 'Krok 3 – Pole całej litery T'
+    eq: '20\text{ cm}^2 + 28\text{ cm}^2 = 48\text{ cm}^2'
+result: 'Pole całej litery T wynosi **$48\text{ cm}^2$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – ścieżka wokół klombu
 prompt: 'Na środku kwadratowego placyku o boku 10 m znajduje się prostokątny klomb z kwiatami o wymiarach 6 m na 4 m. Resztę placyku wyłożono kostką brukową. Jakie pole ma nawierzchnia z kostki?'
 hint: Zastosuj metodę „duży prostokąt minus wycięty środek”.
-answer: |
-  Pole całego placyku (kwadratu): $10\text{ m} \cdot 10\text{ m} = 100\text{ m}^2$.  
-  Pole klombu: $6\text{ m} \cdot 4\text{ m} = 24\text{ m}^2$.  
-  Pole kostki brukowej: $100 - 24 = \mathbf{76\text{ m}^2}$.
+steps:
+  - label: 'Krok 1 – Pole całego kwadratowego placyku'
+    eq: '10\text{ m} \cdot 10\text{ m} = 100\text{ m}^2'
+    op: 'Obliczamy pole prostokątnego klombu'
+    why: 'Klomb nie jest wyłożony kostką, więc jego pole trzeba będzie odjąć od pola całego placyku.'
+  - label: 'Krok 2 – Pole klombu z kwiatami'
+    eq: '6\text{ m} \cdot 4\text{ m} = 24\text{ m}^2'
+    op: 'Odejmujemy pole klombu od pola całego placyku'
+    why: 'Stosujemy strategię „dopełnij i odejmij” – z dużego kwadratu usuwamy wycięty środek.'
+  - label: 'Krok 3 – Pole nawierzchni z kostki'
+    eq: '100\text{ m}^2 - 24\text{ m}^2 = 76\text{ m}^2'
+result: 'Nawierzchnia z kostki brukowej ma pole **$76\text{ m}^2$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – ściana z oknem i drzwiami
 prompt: 'Malujemy prostokątną ścianę o szerokości 5 m i wysokości 3 m. Na ścianie jest prostokątne okno o wymiarach 2 m na 1 m oraz drzwi o wymiarach 1 m na 2 m. Ile metrów kwadratowych ściany trzeba pomalować?'
 hint: Oblicz pole całej ściany, a potem odejmij pola okna i drzwi, których oczywiście nie malujemy farbą do ścian!
-answer: |
-  Pole całej ściany: $5 \cdot 3 = 15\text{ m}^2$.  
-  Pole okna: $2 \cdot 1 = 2\text{ m}^2$.  
-  Pole drzwi: $1 \cdot 2 = 2\text{ m}^2$.  
-  Powierzchnia do pomalowania: $15 - 2 - 2 = \mathbf{11\text{ m}^2}$.
+steps:
+  - label: 'Krok 1 – Pole całej ściany'
+    eq: '5\text{ m} \cdot 3\text{ m} = 15\text{ m}^2'
+    op: 'Obliczamy pole okna'
+    why: 'Okna i drzwi nie malujemy farbą do ścian, więc najpierw wyznaczamy ich pola, aby móc je odjąć.'
+  - label: 'Krok 2 – Pole okna'
+    eq: '2\text{ m} \cdot 1\text{ m} = 2\text{ m}^2'
+    op: 'Obliczamy pole drzwi'
+    why: 'Drzwi również odejmiemy od powierzchni całej ściany.'
+  - label: 'Krok 3 – Pole drzwi'
+    eq: '1\text{ m} \cdot 2\text{ m} = 2\text{ m}^2'
+    op: 'Odejmujemy pola okna i drzwi od pola całej ściany'
+    why: 'Zostaje wyłącznie ta powierzchnia, którą trzeba pokryć farbą.'
+  - label: 'Krok 4 – Powierzchnia do pomalowania'
+    eq: '15\text{ m}^2 - 2\text{ m}^2 - 2\text{ m}^2 = 11\text{ m}^2'
+result: 'Trzeba pomalować **$11\text{ m}^2$** ściany.'
 ```
 
 ## Sprawdź się
@@ -184,7 +223,24 @@ questions:
       - text: '$54\text{ cm}^2$'
         feedback: Skoro kwadrat wycięto, jego pole odejmujemy, a nie dodajemy.
       - text: '$33\text{ cm}^2$'
-    explanation: 'Pole prostokąta to $9 \cdot 5 = 45\text{ cm}^2$, pole wyciętego kwadratu to $3 \cdot 3 = 9\text{ cm}^2$. Zostaje $45 - 9 = 36\text{ cm}^2$.'
+    explanation: |
+      Najpierw obliczamy pole całego prostokąta:
+
+      $$
+      9 \cdot 5 = 45\text{ cm}^2
+      $$
+
+      Następnie pole wyciętego kwadratu:
+
+      $$
+      3 \cdot 3 = 9\text{ cm}^2
+      $$
+
+      Na koniec odejmujemy wyciętą część:
+
+      $$
+      45 - 9 = 36\text{ cm}^2
+      $$
   - question: 'Figura w kształcie litery L ma całkowitą szerokość na dole $11\text{ m}$. Górny lewy brzeg ma $4\text{ m}$. Jaka jest szerokość wyciętej wnęki po prawej stronie?'
     options:
       - text: '$7\text{ m}$'
@@ -201,7 +257,24 @@ questions:
         feedback: 'Uwaga! Środkowy kwadrat $2 \times 2$ (czyli $4\text{ cm}^2$) policzono dwa razy – trzeba go raz odjąć!'
       - text: '$16\text{ cm}^2$'
       - text: '$28\text{ cm}^2$'
-    explanation: 'Oba prostokąty razem to $12 + 12 = 24\text{ cm}^2$, ale wspólny środek $2 \cdot 2 = 4\text{ cm}^2$ był liczony podwójnie. Pole krzyża: $24 - 4 = 20\text{ cm}^2$.'
+    explanation: |
+      Każdy prostokąt ma pole $6 \cdot 2 = 12\text{ cm}^2$, więc dwa prostokąty razem to:
+
+      $$
+      12 + 12 = 24\text{ cm}^2
+      $$
+
+      Wspólny kwadrat na środku został policzony podwójnie:
+
+      $$
+      2 \cdot 2 = 4\text{ cm}^2
+      $$
+
+      Odejmujemy go raz, aby otrzymać pole krzyża:
+
+      $$
+      24 - 4 = 20\text{ cm}^2
+      $$
   - question: 'Która strategia jest najwygodniejsza, gdy liczymy pole wąskiej ramki wokół dużego lustra?'
     options:
       - text: Pole dużego prostokąta (lustro z ramką) minus pole samego lustra.

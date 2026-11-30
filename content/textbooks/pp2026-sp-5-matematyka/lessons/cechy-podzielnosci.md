@@ -237,19 +237,33 @@ steps:
 done: Magia wyjaśniona!
 ```
 
-Zapiszmy ten sam piękny pomysł w jednym równaniu:
+Zapiszmy ten sam piękny pomysł krok po kroku:
 
-$$
-\begin{aligned}
-342 &= 3 \cdot 100 + 4 \cdot 10 + 2 \\
-&= 3 \cdot (99 + 1) + 4 \cdot (9 + 1) + 2 \\
-&= \underbrace{(3 \cdot 99 + 4 \cdot 9)}_{\text{dzieli się przez } 9 \text{ i przez } 3} + \underbrace{(3 + 4 + 2)}_{\text{suma cyfr!}}
-\end{aligned}
-$$
+```derivation
+title: 'Dlaczego suma cyfr decyduje o podzielności przez 9 i przez 3?'
+intro: 'Rozpiszmy liczbę $342$ tak, aby oddzielić części podzielne przez $9$ i $3$ od pojedynczych monet.'
+steps:
+  - label: 'Krok 1 – Rozkład liczby na setki, dziesiątki i jedności'
+    eq: '342 = 3 \cdot 100 + 4 \cdot 10 + 2'
+    op: 'Rozbijamy $100$ na $99 + 1$ oraz $10$ na $9 + 1$'
+    why: 'Liczby $99$ i $9$ dzielą się bez reszty zarówno przez $9$, jak i przez $3$, więc łatwo oddzielimy część, która od razu rozda się po równo.'
+  - label: 'Krok 2 – Wyodrębnienie dziewiątek i pojedynczych monet'
+    eq: '342 = 3 \cdot (99 + 1) + 4 \cdot (9 + 1) + 2'
+    op: 'Zbieramy osobno części z dziewiątkami i osobno pozostałe jedynki'
+    why: 'Z każdej z $3$ skrzyń zostaje po $1$ monecie ($3$), z każdego z $4$ worków po $1$ monecie ($4$), a do tego dochodzą $2$ luźne monety.'
+  - label: 'Krok 3 – Część podzielna i suma cyfr'
+    eq: '342 = \underbrace{(3 \cdot 99 + 4 \cdot 9)}_{\text{dzieli się przez } 9 \text{ i przez } 3} + \underbrace{(3 + 4 + 2)}_{\text{suma cyfr}}'
+    op: 'Obliczamy sumę cyfr w drugim nawiasie'
+    why: 'Pierwsza część zawsze dzieli się przez $9$ i przez $3$, więc o podzielności całej liczby decyduje wyłącznie suma jej cyfr.'
+  - label: 'Krok 4 – Sprawdzenie sumy cyfr'
+    eq: '3 + 4 + 2 = 9'
+result: 'Suma cyfr wynosi $9$, a $9$ dzieli się przez $9$ i przez $3$, więc cała liczba **$342$** dzieli się przez $9$ oraz przez $3$.'
+```
 
 A dlaczego ta sama suma cyfr działa również dla **dzielenia przez 3**? Ponieważ $9, 99, 999, 9999, \dots$ dzielą się bez reszty nie tylko przez $9$, lecz także przez **$3$** (np. $9 = 3 \cdot 3$, $99 = 3 \cdot 33$)! Zatem cała pierwsza część sumy zawsze rozda się równo na $3$ części, a o wszystkim znów decyduje sama **suma cyfr**!
 
 Sprawdźmy teraz liczbę naklejek Bartka i Leny – **$47\,358$**:
+
 $$
 \text{suma cyfr: } 4 + 7 + 3 + 5 + 8 = 27
 $$
@@ -298,12 +312,22 @@ pairs:
 title: Zadanie 1 – pełny rentgen liczby 54 720
 prompt: 'Sprawdź bez dzielenia pisemnego, przez które z liczb $2, 3, 4, 5, 9, 10$ dzieli się liczba $54\,720$.'
 hint: 'Sprawdź ostatnią cyfrę, dwie ostatnie cyfry oraz sumę wszystkich pięciu cyfr.'
-answer: |
-  - **Przez 2, 5 i 10**: ostatnia cyfra to **$0$** → **TAK** dla $2$, $5$ i $10$!
-  - **Przez 4**: dwie ostatnie cyfry tworzą liczbę **$20$**, a $20 : 4 = 5$ → **TAK**!
-  - **Przez 3 i 9**: suma cyfr wynosi $5 + 4 + 7 + 2 + 0 = 18$. Liczba $18$ dzieli się zarówno przez $3$, jak i przez $9$ → **TAK** dla $3$ i $9$!
-
-  Liczba $54\,720$ dzieli się przez **wszystkie sześć** liczb: $2, 3, 4, 5, 9$ i $10$!
+steps:
+  - label: 'Krok 1 – Podzielność przez $2$, $5$ i $10$ (ostatnia cyfra)'
+    text: 'Sprawdzamy ostatnią cyfrę liczby $54\,720$ – jest nią **$0$**.'
+    eq: '54\,720 = 5472 \cdot 10 + 0'
+    note: 'Zero na końcu oznacza podzielność przez **$2$**, przez **$5$** oraz przez **$10$**.'
+  - label: 'Krok 2 – Podzielność przez $4$ (dwie ostatnie cyfry)'
+    text: 'Dwie ostatnie cyfry tworzą liczbę **$20$**. Sprawdzamy, czy dzieli się przez $4$:'
+    eq: '20 : 4 = 5'
+    note: 'Dzielenie daje wynik bez reszty, więc $54\,720$ dzieli się przez **$4$**.'
+  - label: 'Krok 3 – Podzielność przez $3$ i przez $9$ (suma cyfr)'
+    text: 'Obliczamy sumę wszystkich pięciu cyfr:'
+    eq: '5 + 4 + 7 + 2 + 0 = 18'
+    op: 'Sprawdzamy podzielność sumy cyfr przez $3$ oraz przez $9$'
+    why: 'O podzielności całej liczby przez $3$ i przez $9$ decyduje dokładnie suma jej cyfr.'
+  - eq: '18 : 3 = 6 \quad \text{oraz} \quad 18 : 9 = 2'
+result: 'Liczba **$54\,720$** dzieli się przez **wszystkie sześć** liczb: $2, 3, 4, 5, 9$ i $10$!'
 ```
 
 ```reveal
@@ -314,23 +338,50 @@ prompt: |
   b) przez $4$,
   c) jednocześnie przez $3$ i przez $4$?
 hint: 'W a) policz najpierw sumę znanych cyfr $4 + 7 + 2 = 13$. W b) wypisz dwucyfrowe końcówki $\square 2$, które dzielą się przez $4$.'
-answer: |
-  a) **Podzielność przez 3**: suma cyfr to $4 + 7 + \square + 2 = 13 + \square$. Szukamy wielokrotności $3$ większych lub równych $13$: to $15, 18, 21$. Zatem $\square$ może wynosić **$2$, $5$ lub $8$** (liczby $4722, 4752, 4782$).
-
-  b) **Podzielność przez 4**: dwie ostatnie cyfry tworzą liczbę $\square 2$. Spośród liczb $02, 12, 22, 32, 42, 52, 62, 72, 82, 92$ przez $4$ dzielą się: $12, 32, 52, 72, 92$. Zatem $\square$ może wynosić **$1, 3, 5, 7$ lub $9$**.
-
-  c) **Jednocześnie przez 3 i 4**: wybieramy cyfrę wspólną dla obu list! Jedyną taką cyfrą jest **$5$** (liczba **$4752$**).
+steps:
+  - label: 'Podpunkt a) – Suma cyfr dla podzielności przez $3$'
+    eq: '4 + 7 + \square + 2 = 13 + \square'
+    op: 'Szukamy wielokrotności liczby $3$ od $13$ do $22$'
+    why: 'W puste miejsce możemy wpisać cyfrę od $0$ do $9$, więc suma $13 + \square$ mieści się między $13$ a $22$.'
+  - eq: '13 + \square = 15,\; 18 \text{ lub } 21'
+    op: 'Odejmujemy $13$, aby wyznaczyć pasujące cyfry'
+    why: 'Sprawdzamy, ile brakuje od $13$ do każdej pasującej wielokrotności trójki ($15 - 13 = 2$, $18 - 13 = 5$, $21 - 13 = 8$).'
+  - eq: '\square = 2,\; 5 \text{ lub } 8'
+    note: 'Otrzymujemy liczby: $4722$, $4752$ oraz $4782$.'
+  - label: 'Podpunkt b) – Dwie ostatnie cyfry dla podzielności przez $4$'
+    text: 'Spośród dwucyfrowych końcówek $02, 12, 22, 32, 42, 52, 62, 72, 82, 92$ wybieramy te, które dzielą się przez $4$:'
+    eq: '12,\; 32,\; 52,\; 72,\; 92'
+    op: 'Odczytujemy cyfry dziesiątek z pasujących końcówek'
+    why: 'Tylko te pięć liczb dzieli się przez $4$ bez reszty.'
+  - eq: '\square = 1,\; 3,\; 5,\; 7 \text{ lub } 9'
+  - label: 'Podpunkt c) – Podzielność jednocześnie przez $3$ i przez $4$'
+    text: 'Szukamy cyfry wspólnej dla obu list ($2, 5, 8$ oraz $1, 3, 5, 7, 9$):'
+    eq: '\square = 5'
+result: 'a) **$2, 5$ lub $8$**, b) **$1, 3, 5, 7$ lub $9$**, c) jedyną wspólną cyfrą jest **$5$** (liczba **$4752$**).'
 ```
 
 ```reveal
 title: Zadanie 3 – reszta z dzielenia bez dzielenia!
 prompt: 'Czy wiesz, że za pomocą sumy cyfr można też wyznaczyć **resztę** z dzielenia przez $9$? Użyj pomysłu ze skrzyniami ($100 = 99 + 1$) i workami ($10 = 9 + 1$), aby bez dzielenia pisemnego podać resztę z dzielenia liczby $524$ przez $9$.'
 hint: 'Dodaj cyfry liczby $524$ i podziel tę małą sumę przez $9$.'
-answer: |
-  Rozbijamy:
-  $$524 = 5 \cdot (99 + 1) + 2 \cdot (9 + 1) + 4 = (5 \cdot 99 + 2 \cdot 9) + (5 + 2 + 4)$$
-  Suma cyfr wynosi $5 + 2 + 4 = 11$. Z $11$ monet rozdajemy jeszcze jedną pełną dziewiątkę ($11 = 9 + 2$), więc zostają dokładnie **$2$ monety**!
-  Reszta z dzielenia liczby $524$ przez $9$ wynosi **$2$** (sprawdzenie: $58 \cdot 9 + 2 = 522 + 2 = 524$).
+steps:
+  - label: 'Krok 1 – Rozkładamy $524$ na setki, dziesiątki i jedności'
+    eq: '524 = 5 \cdot 100 + 2 \cdot 10 + 4'
+    op: 'Zapisujemy $100 = 99 + 1$ oraz $10 = 9 + 1$'
+    why: 'Chcemy oddzielić pełne dziewiątki od pojedynczych monet, które mogą zostawić resztę.'
+  - eq: '524 = 5 \cdot (99 + 1) + 2 \cdot (9 + 1) + 4'
+    op: 'Zbieramy osobno część podzielną przez $9$ i osobno sumę cyfr'
+    why: 'Pierwsza część ($5 \cdot 99 + 2 \cdot 9$) rozda się równo bez żadnej reszty.'
+  - eq: '524 = (5 \cdot 99 + 2 \cdot 9) + (5 + 2 + 4)'
+    op: 'Obliczamy sumę cyfr z drugiego nawiasu'
+    why: 'Tyle monet zostaje na stole do dalszego podziału między $9$ osób.'
+  - label: 'Krok 2 – Dzielimy sumę cyfr przez $9$'
+    eq: '5 + 2 + 4 = 11'
+    op: 'Z $11$ monet rozdajemy jeszcze jedną pełną dziewiątkę'
+    why: 'W liczbie $11$ mieści się jedna dziewiątka i zostaje mała reszta.'
+  - eq: '11 = 1 \cdot 9 + 2'
+    note: 'Sprawdzenie całej liczby: $58 \cdot 9 = 522$, a $522 + 2 = 524$.'
+result: 'Reszta z dzielenia liczby $524$ przez $9$ wynosi **$2$**.'
 ```
 
 ## Sprawdź się

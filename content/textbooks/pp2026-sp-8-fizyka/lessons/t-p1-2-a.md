@@ -136,11 +136,14 @@ answer: |
 title: Zagadka z puszką – jak wielka siła ją miażdży?
 prompt: 'Ciśnienie atmosferyczne przy powierzchni Ziemi wynosi około $p \approx 100\,000\ \text{Pa} = 10\ \text{N/cm}^2$. Boczna ścianka zwykłej puszki po napoju ma pole powierzchni około $S = 200\ \text{cm}^2$. Oszacuj całkowitą siłę, z jaką powietrze naciska z zewnątrz na ścianki puszki, gdy wewnątrz para wodna gwałtownie się skropli i ciśnienie spadnie niemal do zera.'
 hint: 'Skorzystaj ze związku między ciśnieniem, siłą nacisku i polem powierzchni: $p = \frac{F}{S}$, czyli $F = p \cdot S$.'
-answer: |
-  Podstawiamy wartości w spójnych jednostkach:
-  $$F = p \cdot S = 10\ \frac{\text{N}}{\text{cm}^2} \cdot 200\ \text{cm}^2 = 2000\ \text{N}$$
-
-  Siła $2000\ \text{N}$ odpowiada ciężarowi masy około $200\ \text{kg}$! Na co dzień puszka się nie zgniata tylko dlatego, że powietrze w jej wnętrzu wywiera dokładnie taką samą siłę od środka na zewnątrz. Kiedy gorąca para wodna nagle skrapla się w zimnej wodzie, ciśnienie w środku znika – i zewnętrzna atmosfera w ułamku sekundy miażdży aluminium.
+steps:
+  - label: 'Krok 1 – Zapisujemy wzór na siłę nacisku z definicji ciśnienia'
+    eq: 'F = p \cdot S'
+    op: 'Podstawiamy dane w spójnych jednostkach ($\text{N/cm}^2$ i $\text{cm}^2$)'
+    why: 'Jednostki $\text{cm}^2$ skrócą się natychmiast, dając wynik w niutonach.'
+  - label: 'Krok 2 – Obliczamy całkowitą siłę nacisku atmosfery'
+    eq: 'F = 10\ \frac{\text{N}}{\text{cm}^2} \cdot 200\ \text{cm}^2 = 2000\ \text{N}'
+result: 'Siła $2000\ \text{N}$ odpowiada ciężarowi masy około **$200\ \text{kg}$**! Na co dzień puszka nie zgniata się tylko dlatego, że powietrze w jej wnętrzu wywiera dokładnie taką samą siłę od środka na zewnątrz. Kiedy para wodna nagle skrapla się w zimnej wodzie, ciśnienie w środku spada niemal do zera i zewnętrzna atmosfera w ułamku sekundy miażdży aluminium.'
 ```
 
 ## Poćwicz przed występem

@@ -156,17 +156,29 @@ parts:
     text: 'Najpierw $P_p$, potem $P_b$, na końcu $P_c = 2P_p + P_b$.'
 ```
 
-### Przykład 1 – graniastosłup prawidłowy trójkątny
-
-Oblicz pole powierzchni całkowitej graniastosłupa prawidłowego trójkątnego o krawędzi podstawy $a = 6\ \text{cm}$ i wysokości $H = 10\ \text{cm}$.
-
-1. **Pole jednej podstawy:**
-   $$P_p = \frac{6^2\sqrt{3}}{4} = \frac{36\sqrt{3}}{4} = 9\sqrt{3}\ \text{cm}^2.$$
-2. **Pole obu podstaw:** $2P_p = 2 \cdot 9\sqrt{3} = 18\sqrt{3}\ \text{cm}^2$.
-3. **Pole powierzchni bocznej:** obwód podstawy to $O_p = 3 \cdot 6 = 18\ \text{cm}$, więc
-   $$P_b = 18 \cdot 10 = 180\ \text{cm}^2.$$
-4. **Pole całkowite:**
-   $$P_c = (18\sqrt{3} + 180)\ \text{cm}^2.$$
+```derivation
+title: 'Przykład 1 – graniastosłup prawidłowy trójkątny'
+intro: 'Obliczamy pole powierzchni całkowitej graniastosłupa prawidłowego trójkątnego o krawędzi podstawy $a = 6\ \text{cm}$ i wysokości $H = 10\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Pole jednej podstawy (trójkąt równoboczny)'
+    eq: 'P_p = \frac{6^2\sqrt{3}}{4}'
+    op: 'Obliczamy $6^2 = 36$ i dzielimy przez $4$'
+    why: 'Najpierw potęgujemy długość boku, a potem skracamy ułamek.'
+  - eq: 'P_p = \frac{36\sqrt{3}}{4} = 9\sqrt{3}\ \text{cm}^2'
+    op: 'Mnożymy pole jednej podstawy przez $2$'
+    why: 'Graniastosłup ma dwie przystające podstawy – dolną i górną.'
+  - label: 'Krok 2 – Pole obu podstaw'
+    eq: '2P_p = 2 \cdot 9\sqrt{3} = 18\sqrt{3}\ \text{cm}^2'
+    op: 'Obliczamy obwód podstawy ($O_p = 3a$) i pole boczne ($P_b = O_p \cdot H$)'
+    why: 'Po rozłożeniu siatki trzy ściany boczne tworzą jeden prostokąt o bokach $O_p$ i $H$.'
+  - label: 'Krok 3 – Obwód podstawy i pole powierzchni bocznej'
+    eq: '\begin{aligned} O_p &= 3 \cdot 6 = 18\ \text{cm} \\ P_b &= 18 \cdot 10 = 180\ \text{cm}^2 \end{aligned}'
+    op: 'Dodajemy pole obu podstaw i pole boczne'
+    why: 'Zapisujemy wynik dokładny jako sumę – nie łączymy składnika z $\sqrt{3}$ ze zwykłą liczbą.'
+  - label: 'Krok 4 – Pole powierzchni całkowitej'
+    eq: 'P_c = (18\sqrt{3} + 180)\ \text{cm}^2'
+result: 'Pole powierzchni całkowitej graniastosłupa wynosi **$(18\sqrt{3} + 180)\ \text{cm}^2$**.'
+```
 
 ```callout
 kind: uwaga
@@ -174,41 +186,96 @@ title: Nie łącz liczby z pierwiastkiem z liczbą bez pierwiastka!
 text: 'Zapisu $18\sqrt{3} + 180$ **nie wolno** zamieniać na $198\sqrt{3}$! To tak, jakby dodać $18$ jabłek do $180$ złotych. Zostawiamy wynik dokładnie w postaci $(18\sqrt{3} + 180)\ \text{cm}^2$ – lub wyłączamy wspólny czynnik przed nawias: $18(\sqrt{3} + 10)\ \text{cm}^2$.'
 ```
 
-### Przykład 2 – graniastosłup prawidłowy sześciokątny
-
-Oblicz pole powierzchni całkowitej graniastosłupa prawidłowego sześciokątnego o krawędzi podstawy $a = 4\ \text{cm}$ i wysokości $H = 8\ \text{cm}$.
-
-1. **Pole jednej podstawy (6 trójkątów równobocznych):**
-   $$P_p = 6 \cdot \frac{4^2\sqrt{3}}{4} = 6 \cdot \frac{16\sqrt{3}}{4} = 6 \cdot 4\sqrt{3} = 24\sqrt{3}\ \text{cm}^2.$$
-2. **Pole obu podstaw:** $2P_p = 48\sqrt{3}\ \text{cm}^2$.
-3. **Pole boczne:** $O_p = 6 \cdot 4 = 24\ \text{cm}$, więc $P_b = 24 \cdot 8 = 192\ \text{cm}^2$.
-4. **Pole całkowite:** $P_c = (48\sqrt{3} + 192)\ \text{cm}^2$.
+```derivation
+title: 'Przykład 2 – graniastosłup prawidłowy sześciokątny'
+intro: 'Obliczamy pole powierzchni całkowitej graniastosłupa prawidłowego sześciokątnego o krawędzi podstawy $a = 4\ \text{cm}$ i wysokości $H = 8\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Pole jednej podstawy (sześciokąt to $6$ trójkątów równobocznych)'
+    eq: 'P_p = 6 \cdot \frac{4^2\sqrt{3}}{4}'
+    op: 'Obliczamy $4^2 = 16$ i skracamy ułamek przez $4$'
+    why: 'Jeden trójkąt równoboczny o boku $4\ \text{cm}$ ma pole $\frac{16\sqrt{3}}{4} = 4\sqrt{3}\ \text{cm}^2$.'
+  - eq: 'P_p = 6 \cdot 4\sqrt{3} = 24\sqrt{3}\ \text{cm}^2'
+    op: 'Mnożymy przez $2$, aby uwzględnić obie podstawy'
+    why: 'Graniastosłup ma dolną i górną podstawę.'
+  - label: 'Krok 2 – Pole obu podstaw'
+    eq: '2P_p = 2 \cdot 24\sqrt{3} = 48\sqrt{3}\ \text{cm}^2'
+    op: 'Liczymy obwód sześciokąta ($6a$) i pole powierzchni bocznej'
+    why: 'Sześć jednakowych ścian bocznych ma łączne pole $O_p \cdot H$.'
+  - label: 'Krok 3 – Obwód podstawy i pole boczne'
+    eq: '\begin{aligned} O_p &= 6 \cdot 4 = 24\ \text{cm} \\ P_b &= 24 \cdot 8 = 192\ \text{cm}^2 \end{aligned}'
+    op: 'Dodajemy pole obu podstaw i pole boczne'
+    why: 'Otrzymujemy dokładne pole powierzchni całkowitej.'
+  - label: 'Krok 4 – Pole całkowite'
+    eq: 'P_c = (48\sqrt{3} + 192)\ \text{cm}^2'
+result: 'Pole powierzchni całkowitej graniastosłupa wynosi **$(48\sqrt{3} + 192)\ \text{cm}^2$**.'
+```
 
 ## Graniastosłup prosty o podstawie rombu lub trapezu
 
 Nie każdy graniastosłup prosty jest prawidłowy! Często w podstawie leży **romb** albo **trapez**. Wzór $P_c = 2P_p + O_p \cdot H$ działa dokładnie tak samo – trzeba tylko najpierw wyznaczyć brakujące boki podstawy (najczęściej z twierdzenia Pitagorasa), aby obliczyć obwód $O_p$.
 
-### Przykład 3 – podstawa jest rombem
+```derivation
+title: 'Przykład 3 – graniastosłup o podstawie rombu'
+intro: 'Podstawą graniastosłupa prostego jest romb o przekątnych $e = 12\ \text{cm}$ i $f = 16\ \text{cm}$, a wysokość bryły wynosi $H = 5\ \text{cm}$. Obliczamy pole powierzchni całkowitej.'
+steps:
+  - label: 'Krok 1 – Pole jednej podstawy (ze wzoru na pole rombu)'
+    eq: 'P_p = \frac{12 \cdot 16}{2} = 96\ \text{cm}^2'
+    op: 'Mnożymy przez $2$, aby otrzymać pole obu podstaw'
+    why: 'Graniastosłup ma dwie jednakowe podstawy.'
+  - eq: '2P_p = 2 \cdot 96 = 192\ \text{cm}^2'
+    op: 'Wyznaczamy bok rombu $a$ z twierdzenia Pitagorasa'
+    why: 'Przekątne rombu przecinają się pod kątem prostym i dzielą na połowy: $6\ \text{cm}$ i $8\ \text{cm}$.'
+  - label: 'Krok 2 – Długość boku rombu $a$'
+    eq: 'a^2 = 6^2 + 8^2'
+    op: 'Obliczamy kwadraty i dodajemy'
+    why: 'Wyznaczamy kwadrat boku rombu: $36 + 64 = 100$.'
+  - eq: 'a^2 = 36 + 64 = 100'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'Ponieważ $10^2 = 100$, bok rombu wynosi $10\ \text{cm}$.'
+  - eq: 'a = 10\ \text{cm}'
+    op: 'Liczymy obwód rombu ($4a$) i pole boczne ($O_p \cdot H$)'
+    why: 'Znając bok rombu, od razu policzymy obwód podstawy i pole wszystkich ścian bocznych.'
+  - label: 'Krok 3 – Pole powierzchni bocznej'
+    eq: '\begin{aligned} O_p &= 4 \cdot 10 = 40\ \text{cm} \\ P_b &= 40 \cdot 5 = 200\ \text{cm}^2 \end{aligned}'
+    op: 'Dodajemy pole obu podstaw i pole boczne'
+    why: 'Wyznaczamy pole powierzchni całkowitej całej bryły.'
+  - label: 'Krok 4 – Pole całkowite'
+    eq: 'P_c = 192 + 200 = 392\ \text{cm}^2'
+result: 'Pole powierzchni całkowitej tego graniastosłupa wynosi **$392\ \text{cm}^2$**.'
+```
 
-Podstawą graniastosłupa prostego jest romb o przekątnych $e = 12\ \text{cm}$ i $f = 16\ \text{cm}$, a wysokość bryły wynosi $H = 5\ \text{cm}$. Oblicz pole powierzchni całkowitej tego graniastosłupa.
-
-1. **Pole podstawy (ze wzoru na pole rombu z przekątnych):**
-   $$P_p = \frac{e \cdot f}{2} = \frac{12 \cdot 16}{2} = 96\ \text{cm}^2 \quad \Rightarrow \quad 2P_p = 192\ \text{cm}^2.$$
-2. **Bok rombu $a$:** przekątne rombu dzielą się na połowy ($6\ \text{cm}$ i $8\ \text{cm}$) pod kątem prostym. Z twierdzenia Pitagorasa:
-   $$a = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = 10\ \text{cm}.$$
-3. **Pole boczne:** obwód rombu to $O_p = 4 \cdot 10 = 40\ \text{cm}$, więc $P_b = 40 \cdot 5 = 200\ \text{cm}^2$.
-4. **Pole całkowite:** $P_c = 192 + 200 = 392\ \text{cm}^2$.
-
-### Przykład 4 – podstawa jest trapezem prostokątnym
-
-Podstawą graniastosłupa prostego jest trapez prostokątny o podstawach $10\ \text{cm}$ i $6\ \text{cm}$ oraz wysokości trapezu $h = 3\ \text{cm}$. Wysokość całego graniastosłupa wynosi $H = 7\ \text{cm}$. Oblicz $P_c$.
-
-1. **Pole podstawy (trapezu):**
-   $$P_p = \frac{(10 + 6) \cdot 3}{2} = \frac{16 \cdot 3}{2} = 24\ \text{cm}^2 \quad \Rightarrow \quad 2P_p = 48\ \text{cm}^2.$$
-2. **Brakujące ukośne ramię trapezu $c$:** opuszczamy wysokość trapezu z wierzchołka krótszej podstawy. Od dłuższej podstawy odcina ona kawałek $10 - 6 = 4\ \text{cm}$. Z Pitagorasa:
-   $$c = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = 5\ \text{cm}.$$
-3. **Pole boczne:** obwód trapezu to $O_p = 10 + 6 + 3 + 5 = 24\ \text{cm}$, więc $P_b = 24 \cdot 7 = 168\ \text{cm}^2$.
-4. **Pole całkowite:** $P_c = 48 + 168 = 216\ \text{cm}^2$.
+```derivation
+title: 'Przykład 4 – graniastosłup o podstawie trapezu prostokątnego'
+intro: 'Podstawą graniastosłupa prostego jest trapez prostokątny o podstawach $10\ \text{cm}$ i $6\ \text{cm}$ oraz wysokości trapezu $h = 3\ \text{cm}$. Wysokość graniastosłupa wynosi $H = 7\ \text{cm}$. Obliczamy $P_c$.'
+steps:
+  - label: 'Krok 1 – Pole jednej podstawy (trapezu)'
+    eq: 'P_p = \frac{(10 + 6) \cdot 3}{2}'
+    op: 'Dodajemy podstawy w nawiasie ($10 + 6 = 16$) i skracamy przez $2$'
+    why: 'Najpierw obliczamy sumę podstaw, a potem wyznaczamy pole trapezu.'
+  - eq: 'P_p = \frac{16 \cdot 3}{2} = 24\ \text{cm}^2'
+    op: 'Mnożymy przez $2$, aby dostać pole obu podstaw'
+    why: 'Graniastosłup ma dwie jednakowe podstawy.'
+  - eq: '2P_p = 2 \cdot 24 = 48\ \text{cm}^2'
+    op: 'Wyznaczamy brakujące ukośne ramię trapezu $c$ z twierdzenia Pitagorasa'
+    why: 'Wysokość trapezu ($3\ \text{cm}$) odcina na dłuższej podstawie odcinek $10 - 6 = 4\ \text{cm}$.'
+  - label: 'Krok 2 – Ukośne ramię trapezu $c$'
+    eq: 'c^2 = 3^2 + 4^2'
+    op: 'Obliczamy kwadraty i dodajemy ($9 + 16 = 25$)'
+    why: 'Wyznaczamy kwadrat długości skośnego ramienia.'
+  - eq: 'c^2 = 9 + 16 = 25'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'Długość ramienia jest dodatnia, a $5^2 = 25$.'
+  - eq: 'c = 5\ \text{cm}'
+    op: 'Liczymy obwód trapezu i pole powierzchni bocznej'
+    why: 'Znamy już wszystkie cztery boki podstawy: $10\ \text{cm}$, $6\ \text{cm}$, $3\ \text{cm}$ i $5\ \text{cm}$.'
+  - label: 'Krok 3 – Pole powierzchni bocznej'
+    eq: '\begin{aligned} O_p &= 10 + 6 + 3 + 5 = 24\ \text{cm} \\ P_b &= 24 \cdot 7 = 168\ \text{cm}^2 \end{aligned}'
+    op: 'Dodajemy pole obu podstaw i pole boczne'
+    why: 'Otrzymujemy pole powierzchni całkowitej bryły.'
+  - label: 'Krok 4 – Pole całkowite'
+    eq: 'P_c = 48 + 168 = 216\ \text{cm}^2'
+result: 'Pole powierzchni całkowitej graniastosłupa wynosi **$216\ \text{cm}^2$**.'
+```
 
 ## Trening obliczeń
 
@@ -244,24 +311,50 @@ pairs:
 title: Zadanie 1 – zadanie odwrotne (wyznacz wysokość z pola!)
 prompt: 'Pole powierzchni całkowitej graniastosłupa prawidłowego czworokątnego wynosi $210\ \text{cm}^2$, a krawędź jego podstawy ma długość $a = 5\ \text{cm}$. Oblicz wysokość $H$ tej bryły.'
 hint: 'Najpierw policz pole obu podstaw ($2P_p$) i odejmij je od pola całkowitego – otrzymasz pole powierzchni bocznej $P_b = 4aH$.'
-answer: |
-  1. Podstawa to kwadrat o boku $5\ \text{cm}$, więc $P_p = 5^2 = 25\ \text{cm}^2$, a obie podstawy mają $2P_p = 50\ \text{cm}^2$.
-  2. Pole powierzchni bocznej: $P_b = P_c - 2P_p = 210 - 50 = 160\ \text{cm}^2$.
-  3. Obwód podstawy to $O_p = 4 \cdot 5 = 20\ \text{cm}$. Ze wzoru $P_b = O_p \cdot H$ mamy $20 \cdot H = 160$, więc **$H = 8\ \text{cm}$**.
-
-  **Odpowiedź:** Wysokość tego graniastosłupa wynosi **$8\ \text{cm}$**.
+steps:
+  - label: 'Krok 1 – Pole jednej i obu podstaw (kwadrat o boku $5\ \text{cm}$)'
+    eq: '\begin{aligned} P_p &= 5^2 = 25\ \text{cm}^2 \\ 2P_p &= 2 \cdot 25 = 50\ \text{cm}^2 \end{aligned}'
+    op: 'Odejmujemy pole obu podstaw od pola całkowitego ($210\ \text{cm}^2$)'
+    why: 'Po odjęciu obu podstaw zostanie nam dokładnie pole powierzchni bocznej $P_b$.'
+  - label: 'Krok 2 – Pole powierzchni bocznej'
+    eq: 'P_b = 210 - 50 = 160\ \text{cm}^2'
+    op: 'Obliczamy obwód kwadratowej podstawy i wstawiamy do $P_b = O_p \cdot H$'
+    why: 'Obwód kwadratu o boku $5\ \text{cm}$ wynosi $O_p = 4 \cdot 5 = 20\ \text{cm}$.'
+  - label: 'Krok 3 – Równanie na wysokość $H$'
+    eq: '20 \cdot H = 160'
+    op: 'Dzielimy obie strony przez $20$'
+    why: 'Wyznaczamy wysokość graniastosłupa.'
+  - eq: 'H = 160 : 20 = 8\ \text{cm}'
+result: 'Wysokość tego graniastosłupa wynosi **$8\ \text{cm}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – kartonowe pudełko na czekoladki
 prompt: 'Pudełko na czekoladki ma kształt zamkniętego graniastosłupa prawidłowego trójkątnego o krawędzi podstawy $a = 8\ \text{cm}$ i długości (wysokości bryły) $H = 20\ \text{cm}$. Ile $\text{cm}^2$ kartonu potrzeba na wykonanie jednego pudełka (bez zakładek)? Podaj wynik dokładny oraz przybliżony, przyjmując $\sqrt{3} \approx 1{,}73$.'
 hint: 'Pamiętaj, że leżące pudełko nadal ma dwie trójkątne podstawy, a $20\ \text{cm}$ to wysokość graniastosłupa!'
-answer: |
-  1. Pole jednej podstawy: $P_p = \frac{8^2\sqrt{3}}{4} = \frac{64\sqrt{3}}{4} = 16\sqrt{3}\ \text{cm}^2$.
-  2. Pole obu podstaw: $2P_p = 32\sqrt{3}\ \text{cm}^2$.
-  3. Pole boczne: $P_b = 3 \cdot 8 \cdot 20 = 480\ \text{cm}^2$.
-  4. Wynik dokładny: **$P_c = (480 + 32\sqrt{3})\ \text{cm}^2$**.
-  5. Wynik przybliżony: $32 \cdot 1{,}73 = 55{,}36$, więc $P_c \approx 480 + 55{,}36 = \mathbf{535{,}36\ \text{cm}^2}$.
+steps:
+  - label: 'Krok 1 – Pole jednej podstawy (trójkąt równoboczny o boku $8\ \text{cm}$)'
+    eq: 'P_p = \frac{8^2\sqrt{3}}{4}'
+    op: 'Obliczamy $8^2 = 64$ i dzielimy przez $4$'
+    why: 'Upraszczamy ułamek, żeby uzyskać prostą postać pola podstawy.'
+  - eq: 'P_p = \frac{64\sqrt{3}}{4} = 16\sqrt{3}\ \text{cm}^2'
+    op: 'Mnożymy przez $2$, aby policzyć obie podstawy'
+    why: 'Zamknięte pudełko ma dwie trójkątne podstawy.'
+  - label: 'Krok 2 – Pole obu podstaw'
+    eq: '2P_p = 32\sqrt{3}\ \text{cm}^2'
+    op: 'Obliczamy pole trzech prostokątnych ścian bocznych ($3 \cdot a \cdot H$)'
+    why: 'Obwód podstawy to $3 \cdot 8 = 24\ \text{cm}$, a wysokość bryły to $20\ \text{cm}$.'
+  - label: 'Krok 3 – Pole powierzchni bocznej'
+    eq: 'P_b = 3 \cdot 8 \cdot 20 = 480\ \text{cm}^2'
+    op: 'Dodajemy pole boczne i pole obu podstaw'
+    why: 'Zapisujemy najpierw dokładną powierzchnię kartonu.'
+  - label: 'Krok 4 – Wynik dokładny'
+    eq: 'P_c = (480 + 32\sqrt{3})\ \text{cm}^2'
+    op: 'Podstawiamy przybliżenie $\sqrt{3} \approx 1{,}73$ ($32 \cdot 1{,}73 = 55{,}36$)'
+    why: 'Wyznaczamy przybliżone zużycie kartonu w centymetrach kwadratowych.'
+  - label: 'Krok 5 – Wynik przybliżony'
+    eq: 'P_c \approx 480 + 55{,}36 = 535{,}36\ \text{cm}^2'
+result: 'Na jedno pudełko potrzeba dokładnie **$(480 + 32\sqrt{3})\ \text{cm}^2$** kartonu, czyli około **$535{,}36\ \text{cm}^2$**.'
 ```
 
 ## Sprawdź się
@@ -279,7 +372,24 @@ questions:
         feedback: 'Dodano tylko jedną podstawę (144 + 16), a graniastosłup ma dwie podstawy.'
       - text: '$104\ \text{cm}^2$'
         feedback: 'Sprawdź pole ściany bocznej: 4 · 9 = 36 cm², a takich ścian są 4.'
-    explanation: 'Pole jednej podstawy to $4^2 = 16\ \text{cm}^2$, obu podstaw $32\ \text{cm}^2$. Pole boczne: $4 \cdot 4 \cdot 9 = 144\ \text{cm}^2$. Razem: $32 + 144 = 176\ \text{cm}^2$.'
+    explanation: |
+      Pole jednej podstawy i obu podstaw:
+
+      $$
+      P_p = 4^2 = 16\ \text{cm}^2, \qquad 2P_p = 32\ \text{cm}^2
+      $$
+
+      Pole powierzchni bocznej:
+
+      $$
+      P_b = 4 \cdot 4 \cdot 9 = 144\ \text{cm}^2
+      $$
+
+      Pole całkowite to suma obu części:
+
+      $$
+      P_c = 32 + 144 = 176\ \text{cm}^2
+      $$
   - question: 'Ile wynosi pole powierzchni bocznej graniastosłupa prostego o obwodzie podstawy 22 cm i wysokości 6 cm?'
     options:
       - text: '$132\ \text{cm}^2$'
@@ -290,7 +400,12 @@ questions:
         feedback: 'Ściany boczne są prostokątami, więc we wzorze $P_b = O_p \cdot H$ nie dzielimy przez 2.'
       - text: 'Nie da się obliczyć bez znajomości kształtu podstawy'
         feedback: 'Da się! Po rozłożeniu siatki wszystkie ściany boczne tworzą jeden prostokąt o bokach $O_p$ i $H$.'
-    explanation: 'Dla każdego graniastosłupa prostego zachodzi $P_b = O_p \cdot H = 22 \cdot 6 = 132\ \text{cm}^2$.'
+    explanation: |
+      Dla każdego graniastosłupa prostego korzystamy ze wzoru $P_b = O_p \cdot H$:
+
+      $$
+      P_b = 22 \cdot 6 = 132\ \text{cm}^2
+      $$
   - question: 'Graniastosłup prawidłowy sześciokątny ma krawędź podstawy 2 cm i wysokość 5 cm. Jego pole powierzchni całkowitej wynosi:'
     options:
       - text: '$(12\sqrt{3} + 60)\ \text{cm}^2$'
@@ -301,7 +416,20 @@ questions:
         feedback: 'Nie wolno dodawać $12\sqrt{3} + 60$ jako $72\sqrt{3}$!'
       - text: '$(12\sqrt{3} + 30)\ \text{cm}^2$'
         feedback: 'Obwód sześciokąta to $6 \cdot 2 = 12\ \text{cm}$, więc $P_b = 12 \cdot 5 = 60\ \text{cm}^2$.'
-    explanation: 'Jedna podstawa to 6 trójkątów równobocznych o boku 2 cm: $P_p = 6 \cdot \frac{4\sqrt{3}}{4} = 6\sqrt{3}\ \text{cm}^2$, więc $2P_p = 12\sqrt{3}\ \text{cm}^2$. Pole boczne: $6 \cdot 2 \cdot 5 = 60\ \text{cm}^2$.'
+    explanation: |
+      Jedna podstawa składa się z $6$ trójkątów równobocznych o boku $2\ \text{cm}$:
+
+      $$
+      P_p = 6 \cdot \frac{2^2\sqrt{3}}{4} = 6\sqrt{3}\ \text{cm}^2
+      $$
+
+      Obie podstawy mają razem $2P_p = 12\sqrt{3}\ \text{cm}^2$. Pole boczne wynosi:
+
+      $$
+      P_b = 6 \cdot 2 \cdot 5 = 60\ \text{cm}^2
+      $$
+
+      Łącznie dostajemy $(12\sqrt{3} + 60)\ \text{cm}^2$.
   - question: 'Sześcian ma pole powierzchni całkowitej równe 96 cm². Jaką długość ma jego krawędź?'
     options:
       - text: '$4\ \text{cm}$'
@@ -312,7 +440,22 @@ questions:
         feedback: 'Dla krawędzi 8 cm pole jednej ściany wynosiłoby 64 cm², a całego sześcianu 384 cm².'
       - text: '$6\ \text{cm}$'
         feedback: 'Sześcian o krawędzi 6 cm ma pole $6 \cdot 36 = 216\ \text{cm}^2$.'
-    explanation: 'Sześcian ma 6 jednakowych kwadratowych ścian: $6a^2 = 96 \Rightarrow a^2 = 16 \Rightarrow a = 4\ \text{cm}$.'
+    explanation: |
+      Sześcian ma $6$ jednakowych kwadratowych ścian, więc dzielimy przez $6$:
+
+      $$
+      6a^2 = 96
+      $$
+
+      $$
+      a^2 = 16
+      $$
+
+      Wyciągamy pierwiastek kwadratowy:
+
+      $$
+      a = 4\ \text{cm}
+      $$
   - question: 'Akwarium bez pokrywy ma kształt prostopadłościanu o podstawie 50 cm × 30 cm i wysokości 40 cm. Ile centymetrów kwadratowych szkła zużyto na jego wykonanie?'
     options:
       - text: '$7900\ \text{cm}^2$'
@@ -323,7 +466,24 @@ questions:
         feedback: 'To tylko 4 ściany boczne – brakuje szklanego dna akwarium.'
       - text: '$60\,000\ \text{cm}^2$'
         feedback: 'To objętość w centymetrach sześciennych ($50 \cdot 30 \cdot 40$), a nie pole szkła!'
-    explanation: 'Dno ma pole $50 \cdot 30 = 1500\ \text{cm}^2$. Obwód dna to $2 \cdot (50 + 30) = 160\ \text{cm}$, więc ściany boczne mają $160 \cdot 40 = 6400\ \text{cm}^2$. Razem: $1500 + 6400 = 7900\ \text{cm}^2$.'
+    explanation: |
+      Pole szklanego dna (jednej podstawy):
+
+      $$
+      P_p = 50 \cdot 30 = 1500\ \text{cm}^2
+      $$
+
+      Obwód dna wynosi $O_p = 2 \cdot (50 + 30) = 160\ \text{cm}$, więc pole czterech ścian bocznych to:
+
+      $$
+      P_b = 160 \cdot 40 = 6400\ \text{cm}^2
+      $$
+
+      Łączna powierzchnia szkła:
+
+      $$
+      P = 1500 + 6400 = 7900\ \text{cm}^2
+      $$
 ```
 
 ## Podsumowanie

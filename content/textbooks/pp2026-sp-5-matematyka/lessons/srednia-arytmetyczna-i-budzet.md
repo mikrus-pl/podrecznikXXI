@@ -97,11 +97,30 @@ tolerance: 0.01
 ```
 
 Sprawdźmy równowagę wokół **$18^\circ\text{C}$**:
-- Suma temperatur: $14 + 16 + 19 + 23 = 72$, więc średnia to $72 : 4 = \mathbf{18^\circ\text{C}}$.
-- Po lewej stronie od $18$ brakuje: $(18 - 14) + (18 - 16) = 4 + 2 = \mathbf{6}$.
-- Po prawej stronie nad $18$ wystaje: $(19 - 18) + (23 - 18) = 1 + 5 = \mathbf{6}$.
 
-Dokładnie $6$ w lewo i $6$ w prawo – huśtawka stoi idealnie poziomo!
+```derivation
+title: 'Średnia temperatur i sprawdzenie punktu równowagi'
+steps:
+  - label: 'Krok 1 – Suma czterech temperatur'
+    eq: '14 + 16 + 19 + 23 = 72'
+    op: 'Dzielimy sumę przez $4$ dni'
+    why: 'Średnia arytmetyczna to suma wszystkich pomiarów podzielona przez ich liczbę.'
+  - label: 'Krok 2 – Średnia temperatura'
+    eq: '72 : 4 = 18^\circ\text{C}'
+    op: 'Sprawdzamy łączną odległość liczb mniejszych od $18$'
+    why: 'Zobaczymy, ile stopni „brakuje” po lewej stronie huśtawki.'
+  - label: 'Sprawdzenie – Lewe ramię huśtawki ($14$ i $16$)'
+    eq: '(18 - 14) + (18 - 16) = 4 + 2'
+    op: 'Dodajemy obie odległości'
+    why: 'Sprawdzamy łączne odchylenie w lewo od $18$.'
+  - eq: '6'
+  - label: 'Sprawdzenie – Prawe ramię huśtawki ($19$ i $23$)'
+    eq: '(19 - 18) + (23 - 18) = 1 + 5'
+    op: 'Dodajemy obie odległości'
+    why: 'Sprawdzamy łączne odchylenie w prawo od $18$.'
+  - eq: '6'
+result: 'Dokładnie **$6$** w lewo i **$6$** w prawo – huśtawka stoi idealnie poziomo wokół **$18^\circ\text{C}$**!'
+```
 
 ## Średnia w budżecie i mądre decyzje finansowe
 
@@ -115,13 +134,30 @@ Antek spisał w tabeli swoje wydatki w sklepiku szkolnym przez jeden tydzień:
 |---|---|---|---|---|---|
 | Wydatek | $6{,}00\text{ zł}$ | $4{,}50\text{ zł}$ | $5{,}00\text{ zł}$ | $7{,}50\text{ zł}$ | $7{,}00\text{ zł}$ |
 
-Łącznie w ciągu $5$ dni Antek wydał:
+Obliczmy łączny i średni dzienny wydatek Antka w ciągu $5$ dni:
 
-$$
-6{,}00 + 4{,}50 + 5{,}00 + 7{,}50 + 7{,}00 = (4{,}50 + 7{,}50) + (6 + 5 + 7) = 12 + 18 = 30{,}00\text{ zł}
-$$
+```derivation
+title: 'Średni dzienny wydatek Antka w sklepiku'
+steps:
+  - label: 'Krok 1 – Suma wydatków z 5 dni'
+    eq: '6{,}00 + 4{,}50 + 5{,}00 + 7{,}50 + 7{,}00'
+    op: 'Łączymy w pary liczby z połówkami i pełne złotówki'
+    why: 'Para $4{,}50 + 7{,}50$ daje równe $12\text{ zł}$, dzięki czemu liczy się bez trudu w pamięci!'
+  - eq: '(4{,}50 + 7{,}50) + (6 + 5 + 7)'
+    op: 'Obliczamy obie sumy w nawiasach'
+    why: 'Zastępujemy każdy nawias prostszą liczbą.'
+  - eq: '12 + 18'
+    op: 'Dodajemy oba wyniki'
+    why: 'Dostajemy łączny tygodniowy wydatek Antka.'
+  - eq: '30{,}00\text{ zł}'
+    op: 'Dzielimy sumę przez $5$ dni szkolnych'
+    why: 'Średni dzienny wydatek to łączna kwota podzielona równo na $5$ dni.'
+  - label: 'Krok 2 – Średni dzienny wydatek'
+    eq: '30{,}00\text{ zł} : 5 = 6{,}00\text{ zł}'
+result: 'Średni dzienny wydatek Antka wynosi **$6{,}00\text{ zł}$**.'
+```
 
-Jego **średni dzienny wydatek** to $30{,}00\text{ zł} : 5 = \mathbf{6{,}00\text{ zł}}$. Dzięki temu Antek od razu widzi, że w czterotygodniowym miesiącu (20 dni szkolnych) wyda przy takim tempie około $20 \cdot 6 = 120\text{ zł}$! Jeśli chce odłożyć pieniądze na nową grę, łatwiej zaplanować np. średnio $4\text{ zł}$ dziennie i brać kanapkę z domu.
+Dzięki temu Antek od razu widzi, że w czterotygodniowym miesiącu (20 dni szkolnych) wyda przy takim tempie około $20 \cdot 6 = 120\text{ zł}$! Jeśli chce odłożyć pieniądze na nową grę, łatwiej zaplanować np. średnio $4\text{ zł}$ dziennie i brać kanapkę z domu.
 
 ### 2. Karnet czy bilety jednorazowe? Sprawdzamy opłacalność!
 
@@ -196,9 +232,20 @@ Oliwia przez cztery pierwsze dni tygodnia kupowała w piekarni tylko bułkę z s
 
 Policzmy jej średni dzienny wydatek za te pięć dni:
 
-$$
-(5 + 5 + 5 + 5 + 80) : 5 = 100 : 5 = \mathbf{20\text{ zł}}
-$$
+```derivation
+title: 'Średni dzienny wydatek Oliwii (z prezentem w piątek)'
+steps:
+  - label: 'Krok 1 – Zapisujemy sumę wydatków podzieloną przez 5 dni'
+    eq: '(5 + 5 + 5 + 5 + 80) : 5'
+    op: 'Obliczamy sumę w nawiasie'
+    why: 'Cztery dni po $5\text{ zł}$ dają $20\text{ zł}$, a razem z piątkowym prezentem ($80\text{ zł}$) suma to $100\text{ zł}$.'
+  - label: 'Krok 2 – Dzielimy łączną kwotę przez 5 dni'
+    eq: '100\text{ zł} : 5'
+    op: 'Wykonujemy dzielenie'
+    why: 'Rozdzielamy całe $100\text{ zł}$ po równo na pięć dni tygodnia.'
+  - eq: '20\text{ zł}'
+result: 'Średni dzienny wydatek wynosi **$20\text{ zł}$**, choć przez $4$ z $5$ dni Oliwia wydała tylko po $5\text{ zł}$!'
+```
 
 Zatrzymaj się na chwilę! Gdyby ktoś usłyszał tylko zdanie „Oliwia wydaje średnio $20\text{ zł}$ dziennie”, mógłby pomyśleć, że codziennie kupuje sobie coś drogiego. A w rzeczywistości przez $4$ z $5$ dni wydała tylko po $5\text{ zł}$!
 
@@ -224,21 +271,68 @@ pairs:
 title: Zadanie 1 – jakiej oceny brakuje Kacprowi?
 prompt: 'Kacper ma cztery oceny z matematyki: $4$, $5$, $4$ i $3$. Jaką ocenę musi dostać z piątego sprawdzianu, aby jego średnia wyniosła dokładnie $4{,}2$?'
 hint: 'Pomyśl odwrotnie: skoro średnia z $5$ ocen ma wynosić $4{,}2$, to jaka musi być **suma** wszystkich pięciu ocen? Pomnóż $5 \cdot 4{,}2$!'
-answer: 'Aby średnia z $5$ ocen była równa $4{,}2$, suma wszystkich pięciu ocen musi wynosić $5 \cdot 4{,}2 = 21$. Dotychczasowa suma czterech ocen to $4 + 5 + 4 + 3 = 16$. Brakująca piąta ocena to $21 - 16 = \mathbf{5}$. Kacper musi dostać piątkę!'
+steps:
+  - label: 'Krok 1 – Wymagana suma pięciu ocen'
+    eq: '5 \cdot 4{,}2 = 21'
+    op: 'Obliczamy sumę czterech ocen, które Kacper już ma'
+    why: 'Skoro średnia $5$ ocen ma wynosić $4{,}2$, ich łączna suma musi być równa $21$. Teraz sprawdzamy, ile punktów Kacper już zebrał.'
+  - label: 'Krok 2 – Suma dotychczasowych ocen'
+    eq: '4 + 5 + 4 + 3 = 16'
+    op: 'Odejmujemy obecną sumę od wymaganej sumy $21$'
+    why: 'Różnica wskaże dokładnie brakującą piątą ocenę.'
+  - label: 'Krok 3 – Brakująca piąta ocena'
+    eq: '21 - 16 = 5'
+result: '**Odpowiedź:** Kacper musi dostać z piątego sprawdzianu **piątkę ($5$)**!'
 ```
 
 ```reveal
 title: Zadanie 2 – autobus do szkoły (opłacalność biletu)
 prompt: 'Lena dojeżdża autobusem do szkoły i wraca nim do domu przez $20$ dni w miesiącu (to razem $40$ przejazdów). Bilet jednorazowy ulgowy kosztuje $2{,}20\text{ zł}$, a szkolny bilet miesięczny kosztuje $56\text{ zł}$. (a) Ile złotych zaoszczędzi Lena, wybierając bilet miesięczny? (b) Jaki jest średni koszt jednego przejazdu Leny przy bilecie miesięcznym?'
 hint: 'Najpierw oblicz koszt $40$ biletów po $2{,}20\text{ zł}$, a potem podziel cenę biletu miesięcznego ($56\text{ zł}$) przez $40$ przejazdów.'
-answer: '(a) Koszt $40$ biletów jednorazowych: $40 \cdot 2{,}20\text{ zł} = 88\text{ zł}$. Z biletem miesięcznym za $56\text{ zł}$ Lena zaoszczędzi $88 - 56 = \mathbf{32\text{ zł}}$ miesięcznie! (b) Średni koszt jednego przejazdu z biletem miesięcznym: $56\text{ zł} : 40 = 5{,}60 : 4 = \mathbf{1{,}40\text{ zł}}$ (aż o $80\text{ gr}$ taniej na każdym kursie!).'
+steps:
+  - label: 'Podpunkt a) – Koszt 40 biletów jednorazowych'
+    eq: '40 \cdot 2{,}20\text{ zł} = 88\text{ zł}'
+    op: 'Odejmujemy cenę biletu miesięcznego ($56\text{ zł}$)'
+    why: 'Sprawdzamy, ile pieniędzy zostanie w kieszeni Leny dzięki biletowi miesięcznemu.'
+  - label: 'Podpunkt a) – Miesięczna oszczędność'
+    eq: '88\text{ zł} - 56\text{ zł} = 32\text{ zł}'
+  - label: 'Podpunkt b) – Średni koszt jednego przejazdu'
+    eq: '56\text{ zł} : 40'
+    op: 'Dzielimy obie liczby przez $10$ (przesuwamy przecinek)'
+    why: 'Zamiast dzielić przez $40$, łatwiej najpierw podzielić przez $10$, a potem przez $4$.'
+  - eq: '5{,}60\text{ zł} : 4'
+    op: 'Wykonujemy dzielenie przez $4$'
+    why: 'Obliczamy dokładny średni koszt jednego kursu.'
+  - eq: '1{,}40\text{ zł}'
+    note: 'To aż o $80\text{ gr}$ taniej na każdym kursie niż przy biletach jednorazowych!'
+result: '**Odpowiedź:** a) Lena zaoszczędzi **$32\text{ zł}$** miesięcznie. b) Średni koszt jednego przejazdu wyniesie **$1{,}40\text{ zł}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – dane z wykresu liniowego temperatur
 prompt: 'Z wykresu liniowego temperatur w południe Maja odczytała wartości dla siedmiu dni tygodnia: Pon $12^\circ\text{C}$, Wt $15^\circ\text{C}$, Śr $18^\circ\text{C}$, Czw $17^\circ\text{C}$, Pt $14^\circ\text{C}$, Sob $16^\circ\text{C}$, Ndz $20^\circ\text{C}$. (a) Oblicz średnią temperaturę w tym tygodniu. (b) Między którymi dwoma kolejnymi dniami odcinek wykresu liniowego piął się w górę najbardziej stromo (nastąpił największy jednodniowy wzrost)?'
 hint: 'Pogrupuj temperatury w wygodne pary dające pełne dziesiątki ($12 + 18$ oraz $14 + 16$), a potem podziel sumę przez $7$.'
-answer: '(a) Suma temperatur: $(12 + 18) + (14 + 16) + (15 + 17) + 20 = 30 + 30 + 32 + 20 = 112^\circ\text{C}$. Średnia tygodniowa: $112 : 7 = \mathbf{16^\circ\text{C}}$. (b) Porównujemy wzrosty z dnia na dzień: Pon→Wt $+3^\circ\text{C}$, Wt→Śr $+3^\circ\text{C}$, Pt→Sob $+2^\circ\text{C}$, Sob→Ndz **$+4^\circ\text{C}$**. Najbardziej stromy wzrost nastąpił między **sobotą a niedzielą**.'
+steps:
+  - label: 'Podpunkt a) – Suma siedmiu temperatur'
+    eq: '12 + 15 + 18 + 17 + 14 + 16 + 20'
+    op: 'Łączymy temperatury w wygodne pary'
+    why: 'Pary $12 + 18 = 30$ oraz $14 + 16 = 30$ dają pełne dziesiątki i ułatwiają dodawanie.'
+  - eq: '(12 + 18) + (14 + 16) + (15 + 17) + 20'
+    op: 'Obliczamy sumy w nawiasach'
+    why: 'Zastępujemy każdą parę jej sumą.'
+  - eq: '30 + 30 + 32 + 20'
+    op: 'Dodajemy wszystkie cztery składniki'
+    why: 'Otrzymamy sumę temperatur z całego tygodnia.'
+  - eq: '112^\circ\text{C}'
+    op: 'Dzielimy sumę przez $7$ dni tygodnia'
+    why: 'Średnia tygodniowa to suma siedmiu odczytów podzielona przez $7$.'
+  - label: 'Podpunkt a) – Średnia temperatura'
+    eq: '112^\circ\text{C} : 7 = 16^\circ\text{C}'
+  - label: 'Podpunkt b) – Jednodniowe wzrosty temperatur'
+    text: 'Porównujemy kolejne dni, w których temperatura rosła:'
+    eq: '20^\circ\text{C} - 16^\circ\text{C} = 4^\circ\text{C}'
+    note: 'Pozostałe wzrosty były mniejsze: Pon→Wt $+3^\circ\text{C}$, Wt→Śr $+3^\circ\text{C}$, Pt→Sob $+2^\circ\text{C}$.'
+result: '**Odpowiedź:** a) Średnia temperatura w tym tygodniu wynosi **$16^\circ\text{C}$**. b) Największy wzrost ($+4^\circ\text{C}$) nastąpił między **sobotą a niedzielą**.'
 ```
 
 ## Sprawdź się
@@ -256,7 +350,18 @@ questions:
         feedback: '$52$ to dopiero suma czterech liczb – pamiętaj podzielić przez $4$!'
       - text: '12'
         feedback: 'Sprawdź dzielenie: $52 : 4 = 13$.'
-    explanation: '$(8 + 12 + 14 + 18) : 4 = 52 : 4 = 13$.'
+    explanation: |
+      Najpierw dodajemy wszystkie cztery liczby:
+
+      $$
+      8 + 12 + 14 + 18 = 52
+      $$
+
+      Następnie dzielimy sumę przez $4$:
+
+      $$
+      52 : 4 = 13
+      $$
   - question: 'Średnia arytmetyczna trzech liczb wynosi $15$. Dwie z tych liczb to $10$ i $17$. Jaka jest trzecia liczba?'
     options:
       - text: '18'
@@ -267,7 +372,24 @@ questions:
         feedback: 'Sprawdź: $(10 + 17 + 15) : 3 = 42 : 3 = 14$, wciąż za mało!'
       - text: '27'
         feedback: '$27$ to suma dwóch pierwszych liczb ($10 + 17$). Odejmij ją od łącznej sumy $3 \cdot 15 = 45$!'
-    explanation: 'Suma wszystkich trzech liczb musi wynosić $3 \cdot 15 = 45$. Trzecia liczba to $45 - (10 + 17) = 45 - 27 = 18$.'
+    explanation: |
+      Suma wszystkich trzech liczb musi wynosić:
+
+      $$
+      3 \cdot 15 = 45
+      $$
+
+      Suma dwóch znanych liczb to:
+
+      $$
+      10 + 17 = 27
+      $$
+
+      Brakująca trzecia liczba wynosi więc:
+
+      $$
+      45 - 27 = 18
+      $$
   - question: 'W czterech kolejnych miesiącach rodzina wydała na bilety do kina kolejno: $45\text{ zł}$, $52\text{ zł}$, $48\text{ zł}$ i $55\text{ zł}$. Jaki był średni miesięczny wydatek na kino?'
     options:
       - text: '$50\text{ zł}$'
@@ -278,7 +400,18 @@ questions:
         feedback: 'Średnia z $200\text{ zł}$ w czterech miesiącach to $200 : 4 = 50\text{ zł}$.'
       - text: '$200\text{ zł}$'
         feedback: '$200\text{ zł}$ to łączny wydatek przez cztery miesiące, a pytamy o średni wydatek miesięczny.'
-    explanation: '$(45 + 55 + 52 + 48) : 4 = 200 : 4 = 50\text{ zł}$.'
+    explanation: |
+      Łączymy kwoty w pary po $100\text{ zł}$:
+
+      $$
+      (45 + 55) + (52 + 48) = 200\text{ zł}
+      $$
+
+      Dzielimy łączny wydatek przez $4$ miesiące:
+
+      $$
+      200\text{ zł} : 4 = 50\text{ zł}
+      $$
   - question: 'Bilet jednorazowy na lodowisko kosztuje $15\text{ zł}$, a karnet na cały miesiąc kosztuje $130\text{ zł}$. Planujesz pójść na lodowisko dokładnie $8$ razy. Które rozwiązanie jest tańsze i o ile?'
     options:
       - text: 'bilety jednorazowe – tańsze o $10\text{ zł}$'
@@ -289,7 +422,20 @@ questions:
         feedback: '$8 \cdot 15 = 120\text{ zł}$, a karnet kosztuje $130\text{ zł}$.'
       - text: 'bilety jednorazowe – tańsze o $20\text{ zł}$'
         feedback: 'Różnica między $130\text{ zł}$ a $120\text{ zł}$ wynosi $10\text{ zł}$.'
-    explanation: 'Osiem biletów kosztuje $8 \cdot 15 = 120\text{ zł}$, czyli o $10\text{ zł}$ mniej niż karnet ($130\text{ zł}$). Karnet opłacałby się dopiero od $9$ wejść ($9 \cdot 15 = 135\text{ zł}$).'
+    explanation: |
+      Obliczamy koszt ośmiu biletów jednorazowych:
+
+      $$
+      8 \cdot 15\text{ zł} = 120\text{ zł}
+      $$
+
+      Porównujemy z ceną karnetu ($130\text{ zł}$):
+
+      $$
+      130\text{ zł} - 120\text{ zł} = 10\text{ zł}
+      $$
+
+      Bilety jednorazowe są tańsze o $10\text{ zł}$. Karnet opłacałby się dopiero od $9$ wejść ($9 \cdot 15\text{ zł} = 135\text{ zł}$).
   - question: 'Zaznacz WSZYSTKIE prawdziwe zdania o średniej arytmetycznej.'
     multiple: true
     options:

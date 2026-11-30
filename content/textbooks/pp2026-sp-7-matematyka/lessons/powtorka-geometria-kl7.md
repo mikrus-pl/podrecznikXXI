@@ -182,50 +182,87 @@ pairs:
 title: 'Ćwiczenie 1 – symetralna i dwusieczna'
 prompt: 'Punkt $P$ leży na symetralnej odcinka $AB$ o długości $10\ \text{cm}$, a $|PA| = 13\ \text{cm}$. a) Ile wynosi obwód trójkąta $ABP$? b) Jeśli w tym trójkącie kąt przy wierzchołku $P$ ma $46^\circ$, to na jakie dwa kąty dzieli go symetralna odcinka $AB$?'
 hint: 'Pamiętaj, że trójkąt $ABP$ jest równoramienny ($|PA| = |PB|$), a symetralna podstawy jest jego osią symetrii!'
-answer: |-
-  - a) Z własności symetralnej $|PB| = |PA| = 13\ \text{cm}$. Obwód trójkąta $ABP$ wynosi $10 + 13 + 13 = 36\ \text{cm}$.
-  - b) Symetralna podstawy w trójkącie równoramiennym jest jednocześnie dwusieczną kąta przy wierzchołku $P$, więc dzieli kąt $46^\circ$ na dwa równe kąty po $46^\circ : 2 = 23^\circ$.
+steps:
+  - label: 'Podpunkt a) – Korzystamy z własności symetralnej'
+    text: 'Każdy punkt na symetralnej odcinka $AB$ leży w jednakowej odległości od $A$ i od $B$.'
+    eq: '|PB| = |PA| = 13\ \text{cm}'
+    op: 'Dodajemy długości wszystkich trzech boków trójkąta $ABP$'
+    why: 'Znamy już podstawę $|AB| = 10\ \text{cm}$ i oba równe ramiona po $13\ \text{cm}$.'
+  - label: 'Podpunkt a) – Obwód trójkąta $ABP$'
+    eq: 'L = 10\ \text{cm} + 13\ \text{cm} + 13\ \text{cm} = 36\ \text{cm}'
+  - label: 'Podpunkt b) – Podział kąta przy wierzchołku $P$'
+    text: 'Symetralna podstawy w trójkącie równoramiennym jest jego osią symetrii, więc jest jednocześnie dwusieczną kąta przy wierzchołku $P$.'
+    eq: '46^\circ : 2 = 23^\circ'
+result: 'a) Obwód trójkąta $ABP$ wynosi **$36\ \text{cm}$**. b) Symetralna dzieli kąt $46^\circ$ na dwa równe kąty po **$23^\circ$**.'
 ```
 
 ```reveal
 title: 'Ćwiczenie 2 – krótki dowód z przystawania trójkątów'
 prompt: 'W czworokącie $ABCD$ zachodzi $|AB| = |AD|$ oraz $|CB| = |CD|$ (jest to deltoid). Uzasadnij, że przekątna $AC$ jest dwusieczną kąta $\sphericalangle BAD$.'
 hint: 'Porównaj trójkąty $\triangle ABC$ i $\triangle ADC$ – ile par równych boków mają te dwa trójkąty?'
-answer: |-
-  Porównujemy trójkąty $\triangle ABC$ i $\triangle ADC$:
-  1. $|AB| = |AD|$ (z treści zadania),
-  2. $|CB| = |CD|$ (z treści zadania),
-  3. $|AC| = |AC|$ (wspólny bok obu trójkątów).
-
-  Na mocy cechy **BBB** zachodzi $\triangle ABC \cong \triangle ADC$.
-  **Wniosek:** Odpowiednie kąty przystających trójkątów są równe, zatem $|\sphericalangle BAC| = |\sphericalangle DAC|$, czyli przekątna $AC$ jest dwusieczną kąta $\sphericalangle BAD$.
+steps:
+  - label: 'Krok 1 – Wypisujemy trzy pary równych boków w $\triangle ABC$ i $\triangle ADC$'
+    text: 'Pierwsza para równych boków wynika wprost z treści zadania:'
+    eq: '|AB| = |AD|'
+  - text: 'Druga para równych boków również wynika z treści zadania:'
+    eq: '|CB| = |CD|'
+  - text: 'Trzeci bok jest wspólny dla obu trójkątów:'
+    eq: '|AC| = |AC|'
+    op: 'Stosujemy cechę przystawania bok–bok–bok (BBB)'
+    why: 'Wszystkie trzy boki trójkąta $\triangle ABC$ są odpowiednio równe trzem bokom trójkąta $\triangle ADC$.'
+  - label: 'Krok 2 – Wniosek o przystawaniu trójkątów'
+    eq: '\triangle ABC \cong \triangle ADC'
+    op: 'Odczytujemy równość odpowiednich kątów przy wierzchołku $A$'
+    why: 'W trójkątach przystających odpowiednie kąty naprzeciwko równych boków mają równe miary.'
+  - label: 'Krok 3 – Równość kątów przy wierzchołku $A$'
+    eq: '|\sphericalangle BAC| = |\sphericalangle DAC|'
+result: 'Skoro $|\sphericalangle BAC| = |\sphericalangle DAC|$, to przekątna $AC$ dzieli kąt $\sphericalangle BAD$ na połowy – jest jego **dwusieczną**.'
 ```
 
 ```reveal
 title: 'Ćwiczenie 3 – tajemniczy wielokąt foremny'
 prompt: 'Pewien wielokąt foremny ma kąt wewnętrzny o mierze $144^\circ$. Ile ma boków, ile ma osi symetrii i czy posiada środek symetrii?'
 hint: 'Oblicz najpierw kąt zewnętrzny $180^\circ - 144^\circ$, a potem podziel $360^\circ$ przez ten kąt.'
-answer: |-
-  - Kąt zewnętrzny: $180^\circ - 144^\circ = 36^\circ$.
-  - Liczba boków: $n = 360^\circ : 36^\circ = 10$ (jest to **dziesięciokąt foremny**).
-  - Liczba osi symetrii: **$10$**.
-  - Ponieważ $10$ jest liczbą parzystą, dziesięciokąt foremny **posiada środek symetrii**.
+steps:
+  - label: 'Krok 1 – Obliczamy kąt zewnętrzny wielokąta foremnego'
+    text: 'Kąt wewnętrzny i zewnętrzny przy jednym wierzchołku są przyległe (razem dają $180^\circ$).'
+    eq: '180^\circ - 144^\circ = 36^\circ'
+    op: 'Dzielimy pełny obrót $360^\circ$ przez miarę jednego kąta zewnętrznego'
+    why: 'Suma wszystkich kątów zewnętrznych wielokąta foremnego wynosi zawsze $360^\circ$, a wszystkie one są równe.'
+  - label: 'Krok 2 – Wyznaczamy liczbę boków $n$'
+    eq: 'n = 360^\circ : 36^\circ = 10'
+    note: 'Ten wielokąt to **dziesięciokąt foremny** – ma $10$ osi symetrii, a ponieważ $10$ jest liczbą parzystą, posiada również środek symetrii.'
+result: 'To **dziesięciokąt foremny**: ma **$10$ boków**, **$10$ osi symetrii** i **posiada środek symetrii**.'
 ```
 
 ```reveal
 title: 'Ćwiczenie 4 – pole skośnego trójkąta w układzie współrzędnych'
 prompt: 'Oblicz pole trójkąta o wierzchołkach $A(-1, -1)$, $B(5, 1)$ i $C(1, 4)$ metodą prostokąta otaczającego.'
 hint: 'Prostokąt otaczający rozciąga się od $x = -1$ do $x = 5$ (szerokość $6$) oraz od $y = -1$ do $y = 4$ (wysokość $5$).'
-answer: |-
-  1. Prostokąt otaczający ma wymiary $6 \times 5$, więc jego pole wynosi $P_{\text{prost}} = 6 \cdot 5 = 30$.
-  2. Pola trzech narożnych trójkątów prostokątnych:
-     - dolny prawy – wierzchołki $(-1, -1), (5, -1), (5, 1)$: przyprostokątne $6$ i $2$, więc $P_1 = \frac{6 \cdot 2}{2} = 6$,
-     - górny prawy – wierzchołki $(5, 1), (5, 4), (1, 4)$: przyprostokątne $3$ i $4$, więc $P_2 = \frac{3 \cdot 4}{2} = 6$,
-     - górny lewy – wierzchołki $(-1, -1), (-1, 4), (1, 4)$: przyprostokątne $5$ i $2$, więc $P_3 = \frac{5 \cdot 2}{2} = 5$.
-  3. Odejmujemy narożniki:
-     $$P_{\triangle ABC} = 30 - (6 + 6 + 5) = 30 - 17 = 13$$
-
-  **Odpowiedź:** Pole trójkąta $ABC$ wynosi **$13$**.
+steps:
+  - label: 'Krok 1 – Pole prostokąta otaczającego'
+    text: 'Szerokość prostokąta to $5 - (-1) = 6$, a wysokość to $4 - (-1) = 5$.'
+    eq: 'P_{\text{prost}} = 6 \cdot 5 = 30'
+    op: 'Obliczamy pola trzech narożnych trójkątów prostokątnych'
+    why: 'Trójkąty w rogach mają boki wzdłuż kratek, więc ich pola łatwo policzyć ze wzoru $\frac{a \cdot b}{2}$.'
+  - label: 'Krok 2 – Dolny prawy trójkąt: wierzchołki $(-1, -1), (5, -1), (5, 1)$'
+    text: 'Przyprostokątne mają długości $6$ i $2$.'
+    eq: 'P_1 = \frac{6 \cdot 2}{2} = 6'
+  - label: 'Krok 3 – Górny prawy trójkąt: wierzchołki $(5, 1), (5, 4), (1, 4)$'
+    text: 'Przyprostokątne mają długości $3$ i $4$.'
+    eq: 'P_2 = \frac{3 \cdot 4}{2} = 6'
+  - label: 'Krok 4 – Górny lewy trójkąt: wierzchołki $(-1, -1), (-1, 4), (1, 4)$'
+    text: 'Przyprostokątne mają długości $5$ i $2$.'
+    eq: 'P_3 = \frac{5 \cdot 2}{2} = 5'
+    op: 'Dodajemy pola trzech narożników i odejmujemy je od pola prostokąta'
+    why: 'Po wycięciu trzech rogów z ramki zostaje dokładnie nasz trójkąt $ABC$.'
+  - label: 'Krok 5 – Suma pól narożników'
+    eq: 'P_1 + P_2 + P_3 = 6 + 6 + 5 = 17'
+    op: 'Odejmujemy $17$ od pola całego prostokąta ($30$)'
+    why: 'Różnica daje szukane pole trójkąta $ABC$.'
+  - label: 'Krok 6 – Pole trójkąta $ABC$'
+    eq: 'P_{\triangle ABC} = 30 - 17 = 13'
+result: 'Pole trójkąta $ABC$ wynosi dokładnie **$13$**.'
 ```
 
 ## Sprawdź się
@@ -271,7 +308,18 @@ questions:
       - text: '$135^\circ$'
         feedback: '$135^\circ$ to kąt ośmiokąta foremnego.'
       - text: '$160^\circ$'
-    explanation: 'Kąt zewnętrzny to $360^\circ : 12 = 30^\circ$, zatem kąt wewnętrzny to $180^\circ - 30^\circ = 150^\circ$.'
+    explanation: |
+      Najpierw obliczamy kąt zewnętrzny dwunastokąta foremnego:
+
+      $$
+      360^\circ : 12 = 30^\circ
+      $$
+
+      Następnie odejmujemy go od $180^\circ$:
+
+      $$
+      180^\circ - 30^\circ = 150^\circ
+      $$
   - question: 'Punkt $M^\prime$ jest symetryczny do punktu $M(-3, 4)$ względem osi $OY$. Jakie współrzędne ma punkt $M^\prime$?'
     options:
       - text: '$(3, 4)$'
@@ -290,7 +338,24 @@ questions:
         feedback: 'Pamiętaj o podzieleniu przez $2$ we wzorze na pole trójkąta: $P = \frac{a \cdot h}{2}$!'
       - text: '$15$'
       - text: '$10$'
-    explanation: 'Podstawa $PQ$ jest pozioma i ma długość $5 - (-3) = 8$, a wysokość wynosi $7 - 2 = 5$. Pole: $\frac{8 \cdot 5}{2} = 20$.'
+    explanation: |
+      Podstawa $PQ$ jest pozioma, więc jej długość to różnica pierwszych współrzędnych:
+
+      $$
+      a = 5 - (-3) = 8
+      $$
+
+      Wysokość opuszczona z punktu $R$ na poziomą prostą $y = 2$ wynosi:
+
+      $$
+      h = 7 - 2 = 5
+      $$
+
+      Podstawiamy do wzoru na pole trójkąta:
+
+      $$
+      P = \frac{8 \cdot 5}{2} = 20
+      $$
 ```
 
 ## Podsumowanie

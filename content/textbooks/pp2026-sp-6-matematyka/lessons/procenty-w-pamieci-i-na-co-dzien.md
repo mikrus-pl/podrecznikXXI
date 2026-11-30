@@ -22,7 +22,11 @@ kind: definicja
 title: Czym jest procent?
 text: |-
   **Jeden procent ($1\%$)** to jedna setna część całości:
-  $$1\% = \frac{1}{100} = 0{,}01$$
+
+  $$
+  1\% = \frac{1}{100} = 0{,}01
+  $$
+
   Obliczenie procentu danej wielkości oznacza więc po prostu obliczenie odpowiedniego **ułamka tej wielkości** – na przykład $25\%$ to jedna czwarta, a $10\%$ to jedna dziesiąta.
 ```
 
@@ -199,18 +203,62 @@ Klocki są genialne w pamięci, ale czasem dostajesz mniej „okrągłe” dane,
 
 Sprawdź, jak elegancko to działa na trzech przykładach:
 
-1. **$12\%$ z $45\ \text{kg}$** (ułamek dziesiętny):
-   $$12\%\ \text{z}\ 45\ \text{kg} = 0{,}12 \cdot 45\ \text{kg} = 5{,}4\ \text{kg}$$
-   *Szybka kontrola klockami:* $10\%$ to $4{,}5\ \text{kg}$, $1\%$ to $0{,}45\ \text{kg}$, więc $2\%$ to $0{,}9\ \text{kg}$. Suma $4{,}5 + 0{,}9 = 5{,}4\ \text{kg}$ – wynik zgadza się co do grama!
+```derivation
+title: 'Przykład 1 – 12% z 45 kg (ułamek dziesiętny)'
+intro: 'Gdy liczba nie dzieli się ładnie w głowie, zamieniamy procent na ułamek dziesiętny i mnożymy:'
+steps:
+  - label: 'Krok 1 – Zamiana procentu na ułamek dziesiętny'
+    eq: '12\% = \frac{12}{100} = 0{,}12'
+    op: 'Mnożymy ułamek $0{,}12$ przez $45\ \text{kg}$'
+    why: 'Obliczenie procentu danej wielkości to zawsze obliczenie odpowiedniego ułamka tej wielkości.'
+  - label: 'Krok 2 – Zapisanie iloczynu'
+    eq: '0{,}12 \cdot 45\ \text{kg}'
+    op: 'Mnożymy $12 \cdot 45 = 540$, a potem przesuwamy przecinek o $2$ miejsca w lewo'
+    why: 'W ułamku $0{,}12$ są dwie cyfry po przecinku, więc w wyniku też oddzielamy dwie cyfry.'
+  - label: 'Krok 3 – Wynik'
+    eq: '5{,}4\ \text{kg}'
+    note: 'Szybka kontrola klockami: $10\%$ to $4{,}5\ \text{kg}$, $1\%$ to $0{,}45\ \text{kg}$, więc $2\%$ to $0{,}9\ \text{kg}$. Suma $4{,}5 + 0{,}9 = 5{,}4\ \text{kg}$ – wynik zgadza się co do grama!'
+result: '$12\%$ z $45\ \text{kg}$ wynosi **$5{,}4\ \text{kg}$**.'
+```
 
-2. **$40\%$ z $65\ \text{zł}$** (ułamek zwykły ze skracaniem!):
-   $$40\% = \frac{40}{100} = \frac{2}{5}$$
-   $$\frac{2}{5} \cdot 65\ \text{zł} = 2 \cdot 13\ \text{zł} = 26\ \text{zł}$$
-   Ponieważ $65$ dzieli się przez $5$, ułamek zwykły pozwala policzyć to w dwie sekundy bez przecinków!
+```derivation
+title: 'Przykład 2 – 40% z 65 zł (ułamek zwykły ze skracaniem)'
+intro: 'Ponieważ $65$ dzieli się przez $5$, użycie ułamka zwykłego pozwala policzyć wynik bez przecinków:'
+steps:
+  - label: 'Krok 1 – Zapisanie 40% jako ułamka zwykłego'
+    eq: '40\% = \frac{40}{100}'
+    op: 'Skracamy licznik i mianownik przez $20$'
+    why: 'Im mniejszy mianownik, tym prostsze będzie mnożenie przez $65$.'
+  - label: 'Krok 2 – Skrócony ułamek'
+    eq: '40\% = \frac{2}{5}'
+    op: 'Mnożymy $\frac{2}{5}$ przez $65\ \text{zł}$'
+    why: 'Zamiast liczyć $40\%$ klockami, policzymy po prostu dwie piąte kwoty $65\ \text{zł}$.'
+  - label: 'Krok 3 – Podstawienie do mnożenia'
+    eq: '\frac{2}{5} \cdot 65\ \text{zł}'
+    op: 'Skracamy $65$ z mianownikiem $5$ ($65 : 5 = 13$)'
+    why: 'Liczba $65$ kończy się piątką, więc dzieli się przez $5$ bez reszty!'
+  - label: 'Krok 4 – Obliczenie wyniku'
+    eq: '2 \cdot 13\ \text{zł} = 26\ \text{zł}'
+result: '$40\%$ z $65\ \text{zł}$ to dokładnie **$26\ \text{zł}$**.'
+```
 
-3. **$15\%$ z $80\ \text{g}$** (oba sposoby do wyboru):
-   - ułamkiem zwykłym: $\frac{15}{100} \cdot 80 = \frac{3}{20} \cdot 80 = 3 \cdot 4 = 12\ \text{g}$,
-   - klockami: $10\% + 5\% = 8 + 4 = 12\ \text{g}$.
+```derivation
+title: 'Przykład 3 – 15% z 80 g (ułamkiem zwykłym i kontrola klockami)'
+intro: 'Zobacz, jak szybko ułamek zwykły daje ten sam wynik co metoda klocków:'
+steps:
+  - label: 'Krok 1 – Zamiana 15% na ułamek i mnożenie przez 80 g'
+    eq: '\frac{15}{100} \cdot 80\ \text{g}'
+    op: 'Skracamy ułamek $\frac{15}{100}$ przez $5$'
+    why: 'Zarówno $15$, jak i $100$ dzielą się przez $5$, dzięki czemu dostajemy mianownik $20$.'
+  - label: 'Krok 2 – Skrócony ułamek'
+    eq: '\frac{3}{20} \cdot 80\ \text{g}'
+    op: 'Skracamy $80$ z mianownikiem $20$ ($80 : 20 = 4$)'
+    why: 'Liczba $20$ mieści się w $80$ dokładnie cztery razy, więc znikają wszystkie ułamki.'
+  - label: 'Krok 3 – Wynik'
+    eq: '3 \cdot 4\ \text{g} = 12\ \text{g}'
+    note: 'Kontrola klockami: $10\%$ z $80\ \text{g}$ to $8\ \text{g}$, a $5\%$ to połowa z tego ($4\ \text{g}$). Razem $8 + 4 = 12\ \text{g}$.'
+result: '$15\%$ z $80\ \text{g}$ to **$12\ \text{g}$** – oba sposoby prowadzą do tego samego wyniku!'
+```
 
 ```callout
 kind: zapamietaj
@@ -228,9 +276,28 @@ title: 'Magiczna zamiana miejscami: 16% z 25 to tyle samo co 25% z 16!'
 text: |-
   Spróbuj policzyć w głowie **$16\%$ z $25$**. Wygląda podchwytliwie? A teraz zamień liczby miejscami i policz **$25\%$ z $16$**! Ćwierć z $16$ to od razu **$4$**!
 
-  Dlaczego to działa dla KAŻDYCH dwóch liczb? Bo mnożenie jest przemienne:
-  $$16\%\ \text{z}\ 25 = \frac{16}{100} \cdot 25 = \frac{16 \cdot 25}{100} = \frac{25}{100} \cdot 16 = 25\%\ \text{z}\ 16 = 4$$
-  Sprawdź od razu w pamięci: ile wynosi **$28\%$ z $50$**? Tyle samo co $50\%$ z $28$, czyli **$14$**!
+  Sprawdź od razu w pamięci: ile wynosi **$28\%$ z $50$**? Tyle samo co $50\%$ z $28$, czyli **$14$**! Zobacz poniżej, dlaczego ta sztuczka działa dla KAŻDYCH dwóch liczb.
+```
+
+```derivation
+title: 'Dlaczego 16% z 25 to tyle samo co 25% z 16?'
+intro: 'Tajemnica tej sztuczki kryje się w przemienności mnożenia:'
+steps:
+  - label: 'Krok 1 – Zapisujemy 16% z 25 jako iloczyn'
+    eq: '\frac{16}{100} \cdot 25'
+    op: 'Zapisujemy iloczyn na jednej kresce ułamkowej'
+    why: 'Mnożąc ułamek przez liczbę całkowitą, mnożymy jej licznik przez tę liczbę.'
+  - label: 'Krok 2 – Jedna kreska ułamkowa'
+    eq: '\frac{16 \cdot 25}{100}'
+    op: 'Zamieniamy kolejność czynników w liczniku ($16 \cdot 25 = 25 \cdot 16$) i wyłączamy $16$ za ułamek'
+    why: 'Mnożenie jest przemienne, więc możemy postawić $25$ nad setką, a $16$ z boku.'
+  - label: 'Krok 3 – Teraz mamy 25% z 16'
+    eq: '\frac{25}{100} \cdot 16'
+    op: 'Zamieniamy $\frac{25}{100}$ na $\frac{1}{4}$ i obliczamy ćwierć z $16$'
+    why: 'Podzielić $16$ przez $4$ potrafisz w sekundę bez kartki!'
+  - label: 'Krok 4 – Wynik'
+    eq: '\frac{1}{4} \cdot 16 = 4'
+result: 'Dla dowolnych liczb zachodzi zasada przemienności procentów – tutaj **$16\%$ z $25$** daje dokładnie **$4$**.'
 ```
 
 ## Ćwiczenia praktyczne
@@ -251,7 +318,7 @@ title: Błyskawiczne procenty w pamięci – sprawdź się!
 cards:
   - { front: 'Ile to $30\%$ ze $120\ \text{zł}$?', back: '$36\ \text{zł}$ ($10\%$ to $12\ \text{zł}$, więc $3 \cdot 12 = 36\ \text{zł}$).' }
   - { front: 'Ile to $15\%$ z $80\ \text{kg}$?', back: '$12\ \text{kg}$ ($10\%$ to $8\ \text{kg}$, $5\%$ to $4\ \text{kg}$, razem $12\ \text{kg}$).' }
-  - { front: 'Ile to $90\%$ z $400\ \text{m}$?', back: '$360\ \text{m}$ ($100\% - 10\% = 400 - 40 = 360\ \text{m}$).' }
+  - { front: 'Ile to $90\%$ z $400\ \text{m}$?', back: '$360\ \text{m}$ ($100\% - 10\%$, czyli $400 - 40 = 360\ \text{m}$).' }
   - { front: 'Ile to $12\%$ z $50\ \text{zł}$?', back: '$6\ \text{zł}$ (tyle samo co $50\%$ z $12\ \text{zł}$!).' }
   - { front: 'Ile to $25\%$ z $64\ \text{GB}$?', back: '$16\ \text{GB}$ (ćwierć z $64$: $64 : 4 = 16\ \text{GB}$).' }
   - { front: 'Ile to $1\%$ z $350\ \text{zł}$?', back: '$3{,}50\ \text{zł}$ (przecinek o dwa miejsca w lewo).' }
@@ -261,37 +328,77 @@ cards:
 title: Zadanie 1 – pamięć w telefonie
 prompt: 'Smartfon ma $128\ \text{GB}$ pamięci wewnętrznej. System zajmuje $25\%$ pamięci, aplikacje i gry zajmują $35\%$, a zdjęcia $10\%$. Ile gigabajtów zajmuje każda z tych trzech kategorii i ile gigabajtów pozostaje wolnych?'
 hint: 'Oblicz $25\%$ (dziel przez $4$), $10\%$ (dziel przez $10$), a potem zbuduj $35\%$ jako $25\% + 10\%$! Na końcu sprawdź, jaki procent pamięci został wolny.'
-answer: |-
-  - System ($25\%$): $128 : 4 = \mathbf{32\ \text{GB}}$.
-  - Zdjęcia ($10\%$): $128 : 10 = \mathbf{12{,}8\ \text{GB}}$.
-  - Aplikacje i gry ($35\% = 25\% + 10\%$): $32 + 12{,}8 = \mathbf{44{,}8\ \text{GB}}$.
-  - Łącznie zajęte: $25\% + 35\% + 10\% = 70\%$, czyli $32 + 44{,}8 + 12{,}8 = 89{,}6\ \text{GB}$.
-  - Wolne miejsce ($100\% - 70\% = 30\%$): $128 - 89{,}6 = \mathbf{38{,}4\ \text{GB}}$ (sprawdzenie: $3 \cdot 12{,}8 = 38{,}4\ \text{GB}$ – zgadza się idealnie!).
+steps:
+  - label: 'Krok 1 – System (25%)'
+    text: 'Ćwierć pamięci obliczamy, dzieląc $128\ \text{GB}$ przez $4$:'
+    eq: '128 : 4 = 32\ \text{GB}'
+    op: 'Obliczamy $10\%$ na zdjęcia (dzielimy przez $10$)'
+    why: 'Ten klocek od razu przyda się także do zbudowania $35\%$.'
+  - label: 'Krok 2 – Zdjęcia (10%)'
+    eq: '128 : 10 = 12{,}8\ \text{GB}'
+    op: 'Składamy $35\%$ jako sumę dwóch gotowych klocków: $25\% + 10\%$'
+    why: 'Mamy już obliczone $25\%$ i $10\%$, więc wystarczy dodać dwie liczby.'
+  - label: 'Krok 3 – Aplikacje i gry (35%)'
+    eq: '32 + 12{,}8 = 44{,}8\ \text{GB}'
+    op: 'Sumujemy pamięć zajętą przez wszystkie trzy kategorie ($25\% + 35\% + 10\% = 70\%$)'
+    why: 'Znając łączną zajętą pamięć, łatwo sprawdzimy, ile gigabajtów zostało wolnych.'
+  - label: 'Krok 4 – Łącznie zajęta pamięć (70%)'
+    eq: '32 + 44{,}8 + 12{,}8 = 89{,}6\ \text{GB}'
+    op: 'Odejmujemy zajętą pamięć od całej pamięci telefonu ($128\ \text{GB}$)'
+    why: 'Zostaje wolne $100\% - 70\% = 30\%$ pamięci.'
+  - label: 'Krok 5 – Wolne miejsce (30%)'
+    eq: '128 - 89{,}6 = 38{,}4\ \text{GB}'
+    note: 'Sprawdzenie klockami: $30\%$ to $3 \cdot 10\%$, czyli $3 \cdot 12{,}8 = 38{,}4\ \text{GB}$ – zgadza się idealnie!'
+result: 'System zajmuje **$32\ \text{GB}$**, zdjęcia **$12{,}8\ \text{GB}$**, aplikacje i gry **$44{,}8\ \text{GB}$**, a wolne pozostaje **$38{,}4\ \text{GB}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – owoce w jogurcie
 prompt: 'Duży kubek jogurtu truskawkowego waży $450\ \text{g}$. Z etykiety wynika, że owoce stanowią $12\%$ masy jogurtu, a cukier dodany stanowi $8\%$ masy. Ile gramów owoców i ile gramów cukru znajduje się w całym kubku?'
 hint: 'Dla $12\%$ policz $10\% + 2 \cdot 1\%$ (albo $0{,}12 \cdot 450$). Dla $8\%$ policz $10\% - 2 \cdot 1\%$!'
-answer: |-
-  Najpierw wyznaczamy dwa małe klocki z $450\ \text{g}$:
-  - $10\% = 45\ \text{g}$,
-  - $1\% = 4{,}5\ \text{g}$, więc $2\% = 9\ \text{g}$.
-
-  Teraz liczymy bez żadnego wysiłku:
-  - Owoce ($12\% = 10\% + 2\%$): $45 + 9 = \mathbf{54\ \text{g}}$.
-  - Cukier dodany ($8\% = 10\% - 2\%$): $45 - 9 = \mathbf{36\ \text{g}}$.
-
-  *Sprawdzenie przez mnożenie:* $0{,}12 \cdot 450 = 54\ \text{g}$ oraz $0{,}08 \cdot 450 = 36\ \text{g}$.
+steps:
+  - label: 'Krok 1 – Klocek 10% z 450 g'
+    text: 'Przesuwamy przecinek o jedno miejsce w lewo (dzielimy przez $10$):'
+    eq: '450 : 10 = 45\ \text{g}'
+    op: 'Wyznaczamy także $1\%$ (dzielimy przez $100$), a potem $2\%$'
+    why: 'Z klocków $10\%$ i $2\%$ złożymy od razu i $12\%$, i $8\%$!'
+  - label: 'Krok 2 – Klocki 1% oraz 2% z 450 g'
+    eq: '2 \cdot 4{,}5\ \text{g} = 9\ \text{g}'
+    note: 'Ponieważ $1\%$ z $450\ \text{g}$ to $4{,}5\ \text{g}$, to $2\%$ wynosi $9\ \text{g}$.'
+    op: 'Dodajemy $10\% + 2\%$, aby policzyć masę owoców ($12\%$)'
+    why: 'Suma dwóch policzonych klocków daje wynik bez pisemnego mnożenia.'
+  - label: 'Krok 3 – Masa owoców (12%)'
+    eq: '45 + 9 = 54\ \text{g}'
+    note: 'Sprawdzenie przez mnożenie: $0{,}12 \cdot 450 = 54\ \text{g}$.'
+    op: 'Odejmujemy $10\% - 2\%$, aby policzyć masę cukru ($8\%$)'
+    why: 'Liczba $8\%$ leży o $2\%$ poniżej $10\%$, więc wystarczy jedno odejmowanie.'
+  - label: 'Krok 4 – Masa cukru dodanego (8%)'
+    eq: '45 - 9 = 36\ \text{g}'
+    note: 'Sprawdzenie przez mnożenie: $0{,}08 \cdot 450 = 36\ \text{g}$.'
+result: 'W całym kubku znajduje się **$54\ \text{g}$ owoców** oraz **$36\ \text{g}$ cukru dodanego**.'
 ```
 
 ```reveal
 title: Zadanie 3 – punkty na sprawdzianie i szacowanie
 prompt: 'Na sprawdzianie z matematyki można było zdobyć maksymalnie $40\ \text{punktów}$. Aby otrzymać ocenę bardzo dobrą, trzeba zdobyć co najmniej $85\%$ wszystkich punktów, a na ocenę dobrą co najmniej $75\%$. Ile punktów potrzeba na ocenę dobrą, a ile na bardzo dobrą?'
 hint: 'Zamień $75\%$ na $\frac{3}{4}$, a $85\%$ policz jako $75\% + 10\%$ albo $100\% - 15\%$.'
-answer: |-
-  - Ocena dobra ($75\% = \frac{3}{4}$): $\frac{3}{4} \cdot 40 = 3 \cdot 10 = \mathbf{30\ \text{punktów}}$.
-  - Ocena bardzo dobra ($85\% = 75\% + 10\%$): $10\%$ z $40$ to $4\ \text{punkty}$, więc $30 + 4 = \mathbf{34\ \text{punkty}}$ (sprawdzenie: $100\% - 15\% = 40 - 6 = 34$).
+steps:
+  - label: 'Krok 1 – Ocena dobra (75% = 3/4 z 40 punktów)'
+    eq: '\frac{3}{4} \cdot 40'
+    op: 'Skracamy $40$ z mianownikiem $4$ ($40 : 4 = 10$)'
+    why: 'Jedna czwarta z $40$ to $10$, więc trzy czwarte to $3 \cdot 10$.'
+  - label: 'Krok 2 – Punkty na ocenę dobrą'
+    eq: '3 \cdot 10 = 30'
+    op: 'Obliczamy jeszcze $10\%$ z $40$, aby zbudować $85\% = 75\% + 10\%$'
+    why: 'Skoro mamy już $75\%$, do $85\%$ brakuje nam tylko $10\%$!'
+  - label: 'Krok 3 – Klocek 10% z 40 punktów'
+    eq: '40 : 10 = 4'
+    op: 'Dodajemy punkty odpowiadające $75\%$ oraz $10\%$'
+    why: 'Suma obu klocków daje dokładny próg na ocenę bardzo dobrą.'
+  - label: 'Krok 4 – Punkty na ocenę bardzo dobrą'
+    eq: '30 + 4 = 34'
+    note: 'Sprawdzenie przez odejmowanie: $15\%$ z $40$ to $6$, więc $40 - 6 = 34$ punkty.'
+result: 'Na ocenę dobrą potrzeba co najmniej **$30$ punktów**, a na ocenę bardzo dobrą co najmniej **$34$ punkty**.'
 ```
 
 ## Sprawdź się
@@ -309,18 +416,44 @@ questions:
         feedback: 'Policz klockami: $25\%$ z $200$ to $50$, a $10\%$ z $200$ to $20$. Dodaj $50 + 20$.'
       - text: '$7\ \text{zł}$'
         feedback: 'O rząd wielkości za mało! $35\%$ to nieco ponad jedna trzecia z $200\ \text{zł}$.'
-    explanation: '$25\%$ z $200\ \text{zł}$ to $50\ \text{zł}$, a $10\%$ to $20\ \text{zł}$. Razem $50 + 20 = 70\ \text{zł}$.'
+    explanation: |
+      Rozkładamy $35\%$ na klocki $25\% + 10\%$:
+
+      $$
+      200 : 4 = 50\ \text{zł}
+      $$
+
+      $$
+      200 : 10 = 20\ \text{zł}
+      $$
+
+      Dodajemy obie części:
+
+      $$
+      50 + 20 = 70\ \text{zł}
+      $$
   - question: 'Jak najwygodniej zapisać $6\%$ jako ułamek dziesiętny, aby pomnożyć go przez daną wielkość?'
     options:
       - text: '$0{,}06$'
         correct: true
       - text: '$0{,}6$'
-        feedback: 'Uwaga! $0{,}6 = \frac{6}{10} = \frac{60}{100} = 60\%$, a nie $6\%$!'
+        feedback: 'Uwaga! $0{,}6$ to $\frac{60}{100}$, czyli $60\%$, a nie $6\%$!'
       - text: '$0{,}006$'
         feedback: '$0{,}006$ to sześć tysięcznych, czyli $0{,}6\%$ – dziesięć razy za mało.'
       - text: '$6{,}0$'
         feedback: 'Mnożenie przez $6$ powiększa liczbę sześciokrotnie (to aż $600\%$).'
-    explanation: '$6\% = \frac{6}{100} = 0{,}06$. Znak procentu przesuwa przecinek o dwa miejsca w lewo.'
+    explanation: |
+      Jeden procent to jedna setna, więc sześć procent zapisujemy jako sześć setnych:
+
+      $$
+      6\% = \frac{6}{100}
+      $$
+
+      Znak procentu przesuwa przecinek o dwa miejsca w lewo:
+
+      $$
+      \frac{6}{100} = 0{,}06
+      $$
   - question: 'W lesie posadzono $300$ drzewek, z czego $95\%$ się przyjęło. Ile drzewek się przyjęło?'
     options:
       - text: '$285$ drzewek'
@@ -331,7 +464,22 @@ questions:
         feedback: '$270$ to $90\%$ z $300$ ($300 - 30$). Tutaj brakuje tylko $5\%$, czyli $15$ drzewek.'
       - text: '$15$ drzewek'
         feedback: '$15$ to liczba drzewek, które się NIE przyjęły ($5\%$). W pytaniu chodzi o $95\%$!'
-    explanation: 'Najprościej odjąć $5\%$ od całości: $10\%$ z $300$ to $30$, więc $5\%$ to $15$. Przyjęło się $300 - 15 = 285$ drzewek.'
+    explanation: |
+      Najprościej odjąć $5\%$ od całości. Najpierw liczymy $10\%$ i dzielimy na pół:
+
+      $$
+      300 : 10 = 30
+      $$
+
+      $$
+      30 : 2 = 15
+      $$
+
+      Odejmujemy $5\%$ (czyli $15$ drzewek) od wszystkich $300$:
+
+      $$
+      300 - 15 = 285
+      $$
   - question: 'Które z poniższych działań daje dokładną wartość $40\%$ z $75\ \text{m}$?'
     options:
       - text: '$\frac{2}{5} \cdot 75\ \text{m} = 30\ \text{m}$'
@@ -342,7 +490,18 @@ questions:
         feedback: '$0{,}04$ to $4\%$, natomiast $40\% = 0{,}4$.'
       - text: '$75 : 40 = 1{,}875\ \text{m}$'
         feedback: 'Procent danej wielkości liczymy przez mnożenie przez ułamek, nie dzielenie przez liczbę procentów.'
-    explanation: '$40\% = \frac{40}{100} = \frac{2}{5}$. Ponieważ $75 : 5 = 15$, otrzymujemy $2 \cdot 15 = 30\ \text{m}$.'
+    explanation: |
+      Zamieniamy $40\%$ na skrócony ułamek zwykły:
+
+      $$
+      40\% = \frac{40}{100} = \frac{2}{5}
+      $$
+
+      Dzielimy $75$ przez $5$ ($75 : 5 = 15$) i mnożymy przez $2$:
+
+      $$
+      \frac{2}{5} \cdot 75\ \text{m} = 2 \cdot 15\ \text{m} = 30\ \text{m}
+      $$
   - question: 'Korzystając z przemienności mnożenia, oblicz w głowie $36\%$ z $25\ \text{zł}$.'
     options:
       - text: '$9\ \text{zł}$'
@@ -353,7 +512,18 @@ questions:
         feedback: 'Zamień miejscami: $36\%$ z $25$ to tyle samo co $25\%$ z $36$, czyli $36 : 4$.'
       - text: '$8\ \text{zł}$'
         feedback: 'Sprawdź dzielenie $36 : 4$: $4 \cdot 9 = 36$.'
-    explanation: '$36\%$ z $25$ to tyle samo co $25\%$ z $36$, czyli $\frac{1}{4} \cdot 36 = 9\ \text{zł}$.'
+    explanation: |
+      Zamieniamy liczby miejscami: $36\%$ z $25\ \text{zł}$ to tyle samo co $25\%$ z $36\ \text{zł}$.
+
+      $$
+      25\% = \frac{1}{4}
+      $$
+
+      Liczymy ćwierć z $36\ \text{zł}$:
+
+      $$
+      \frac{1}{4} \cdot 36\ \text{zł} = 9\ \text{zł}
+      $$
 ```
 
 ## Podsumowanie

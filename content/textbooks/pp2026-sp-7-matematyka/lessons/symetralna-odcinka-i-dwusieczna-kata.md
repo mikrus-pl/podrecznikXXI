@@ -79,7 +79,11 @@ text: |-
   2. jest do odcinka $AB$ **prostopadła** (tworzy z nim kąt $90^\circ$).
 
   **Kluczowa własność symetralnej:** Każdy punkt $P$ leżący na symetralnej odcinka $AB$ znajduje się w jednakowej odległości od obu jego końców:
-  $$|PA| = |PB|$$
+
+  $$
+  |PA| = |PB|
+  $$
+
   I odwrotnie – każdy punkt płaszczyzny, który leży w równej odległości od punktów $A$ i $B$, należy do symetralnej odcinka $AB$!
 ```
 
@@ -313,25 +317,48 @@ pairs:
 title: 'Zadanie 1 – kąt między dwusiecznymi kątów przyległych'
 prompt: 'Dwa kąty przyległe mają miary $64^\circ$ i $116^\circ$. Poprowadzono dwusieczną każdego z tych kątów. Jaką miarę ma kąt utworzony między obiema dwusiecznymi?'
 hint: 'Każda dwusieczna dzieli swój kąt na połowę, a szukany kąt to suma dwóch sąsiadujących połówek.'
-answer: |-
-  - Dwusieczna kąta $64^\circ$ dzieli go na dwa kąty po $64^\circ : 2 = 32^\circ$.
-  - Dwusieczna kąta $116^\circ$ dzieli go na dwa kąty po $116^\circ : 2 = 58^\circ$.
-  - Kąt między obiema dwusiecznymi wynosi $32^\circ + 58^\circ = 90^\circ$.
-
-  **Warto zapamiętać:** Dwusieczne dwóch kątów przyległych są **zawsze do siebie prostopadłe**, bo $\frac{\alpha}{2} + \frac{\beta}{2} = \frac{\alpha + \beta}{2} = \frac{180^\circ}{2} = 90^\circ$!
+steps:
+  - label: 'Krok 1 – Połowa pierwszego kąta ($64^\circ$)'
+    eq: '64^\circ : 2 = 32^\circ'
+    op: 'Dzielimy na pół drugi kąt przyległy ($116^\circ$)'
+    why: 'Każda dwusieczna dzieli swój kąt na dwie równe części.'
+  - label: 'Krok 2 – Połowa drugiego kąta ($116^\circ$)'
+    eq: '116^\circ : 2 = 58^\circ'
+    op: 'Dodajemy dwie sąsiadujące połówki'
+    why: 'Kąt między obiema dwusiecznymi składa się z jednej połówki pierwszego kąta i jednej połówki drugiego.'
+  - label: 'Krok 3 – Kąt między dwusiecznymi'
+    eq: '32^\circ + 58^\circ = 90^\circ'
+    op: 'Sprawdzamy uogólnienie dla dowolnych kątów przyległych $\alpha$ i $\beta$'
+    why: 'Zobaczmy, dlaczego wynik zawsze wynosi $90^\circ$, niezależnie od miar kątów przyległych.'
+  - label: 'Uogólnienie dla kątów przyległych ($\alpha + \beta = 180^\circ$)'
+    eq: '\frac{\alpha}{2} + \frac{\beta}{2}'
+    op: 'Zapisujemy sumę nad wspólnym mianownikiem $2$'
+    why: 'Oba ułamki mają mianownik $2$, więc możemy dodać ich liczniki.'
+  - eq: '\frac{\alpha + \beta}{2}'
+    op: 'Podstawiamy $\alpha + \beta = 180^\circ$'
+    why: 'Suma miar dwóch kątów przyległych zawsze wynosi dokładnie $180^\circ$.'
+  - eq: '\frac{180^\circ}{2} = 90^\circ'
+result: 'Kąt między obiema dwusiecznymi wynosi **$90^\circ$**. Warto zapamiętać: dwusieczne dwóch kątów przyległych są **zawsze do siebie prostopadłe**!'
 ```
 
 ```reveal
 title: 'Zadanie 2 – obwód trójkąta na symetralnej'
 prompt: 'Punkt $P$ leży na symetralnej odcinka $AB$ o długości $8\ \text{cm}$. Obwód trójkąta $ABP$ wynosi $26\ \text{cm}$. Jaką długość ma odcinek $PA$?'
 hint: 'Skorzystaj z własności symetralnej: punkt $P$ leży w równej odległości od $A$ i $B$, czyli $|PA| = |PB|$.'
-answer: |-
-  Ponieważ punkt $P$ należy do symetralnej odcinka $AB$, zachodzi $|PA| = |PB|$.
-  Oznaczmy tę długość przez $x$. Obwód trójkąta $ABP$ wynosi:
-  $$8 + x + x = 26$$
-  $$2x = 18 \implies x = 9$$
-
-  **Odpowiedź:** Odcinek $PA$ ma długość **$9\ \text{cm}$** (tyle samo co odcinek $PB$).
+intro: 'Ponieważ punkt $P$ należy do symetralnej odcinka $AB$, zachodzi $|PA| = |PB|$. Oznaczmy tę szukaną długość przez $x$ (w centymetrach).'
+steps:
+  - label: 'Krok 1 – Zapisanie równania na obwód trójkąta $ABP$'
+    eq: '8 + x + x = 26'
+    op: 'Łączymy wyrazy podobne ($x + x = 2x$)'
+    why: 'Dwa jednakowe ramiona o długości $x$ dają łącznie $2x$.'
+  - eq: '8 + 2x = 26'
+    op: 'Odejmujemy $8$ od obu stron równania'
+    why: 'Chcemy zostawić po lewej stronie wyłącznie wyraz z niewiadomą $x$.'
+  - eq: '2x = 18'
+    op: 'Dzielimy obie strony równania przez $2$'
+    why: 'Wyznaczamy długość jednego odcinka $x$.'
+  - eq: 'x = 9'
+result: 'Odcinek $PA$ ma długość **$9\ \text{cm}$** (tyle samo co odcinek $PB$).'
 ```
 
 ```reveal

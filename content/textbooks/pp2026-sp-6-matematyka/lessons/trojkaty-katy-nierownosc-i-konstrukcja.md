@@ -95,7 +95,10 @@ kind: definicja
 title: 'Nierówność trójkąta'
 text: |-
   W każdym trójkącie o bokach $a, b, c$ suma długości każdych dwóch boków jest **ostro większa** od długości trzeciego boku:
-  $$a + b > c, \qquad a + c > b, \qquad b + c > a$$
+
+  $$
+  a + b > c, \qquad a + c > b, \qquad b + c > a
+  $$
 
   **Sprytny skrót:** Aby sprawdzić, czy z trzech podanych odcinków można zbudować trójkąt, wystarczy dodać **dwa najkrótsze** i sprawdzić, czy ich suma jest ostro większa od **najdłuższego**!
 ```
@@ -245,7 +248,10 @@ kind: zapamietaj
 title: 'Suma kątów w trójkącie i ważne konsekwencje'
 text: |-
   W każdym trójkącie suma miar wszystkich trzech kątów wewnętrznych wynosi **$180^\circ$**:
-  $$\alpha + \beta + \gamma = 180^\circ$$
+
+  $$
+  \alpha + \beta + \gamma = 180^\circ
+  $$
 
   Stąd od razu wynikają trzy cenne fakty:
   1. W **trójkącie równobocznym** wszystkie kąty są równe i każdy ma $180^\circ : 3 = \mathbf{60^\circ}$.
@@ -292,10 +298,26 @@ parts:
 ```
 
 W zadaniach z trójkątem równoramiennym zawsze sprawdź, **który** kąt podano w treści:
-- **Przypadek 1 – znamy kąt między ramionami**, np. $40^\circ$:
-  Na oba równe kąty przy podstawie zostaje $180^\circ - 40^\circ = 140^\circ$, więc każdy kąt przy podstawie ma $140^\circ : 2 = \mathbf{70^\circ}$. (Sprawdzenie: $40^\circ + 70^\circ + 70^\circ = 180^\circ$).
-- **Przypadek 2 – znamy kąt przy podstawie**, np. $65^\circ$:
-  Drugi kąt przy podstawie też ma **$65^\circ$**, więc kąt między ramionami wynosi $180^\circ - 2 \cdot 65^\circ = 180^\circ - 130^\circ = \mathbf{50^\circ}$.
+
+```derivation
+title: 'Przykłady – Obliczanie kątów w trójkącie równoramiennym'
+intro: 'Zobacz dwa typowe przypadki: najpierw znamy kąt między ramionami ($40^\circ$), a potem kąt przy podstawie ($65^\circ$).'
+steps:
+  - label: 'Przypadek 1 – Znamy kąt między ramionami ($40^\circ$)'
+    text: 'Odejmujemy znany kąt od sumy wszystkich kątów ($180^\circ$), aby wyznaczyć sumę obu kątów przy podstawie.'
+    eq: '180^\circ - 40^\circ = 140^\circ'
+    op: 'Dzielimy otrzymaną sumę przez $2$'
+    why: 'W trójkącie równoramiennym oba kąty przy podstawie są sobie równe.'
+  - eq: '140^\circ : 2 = 70^\circ'
+    note: 'Sprawdzenie: $40^\circ + 70^\circ + 70^\circ = 180^\circ$.'
+  - label: 'Przypadek 2 – Znamy kąt przy podstawie ($65^\circ$)'
+    text: 'Drugi kąt przy podstawie też ma **$65^\circ$**, więc najpierw obliczamy ich sumę.'
+    eq: '2 \cdot 65^\circ = 130^\circ'
+    op: 'Odejmujemy tę sumę od $180^\circ$'
+    why: 'Zostaje dokładnie trzeci kąt – ten między równymi ramionami.'
+  - eq: '180^\circ - 130^\circ = 50^\circ'
+result: 'W pierwszym trójkącie kąty wynoszą **$40^\circ, 70^\circ, 70^\circ$**, a w drugim **$65^\circ, 65^\circ, 50^\circ$**.'
+```
 
 ```callout
 kind: uwaga
@@ -336,37 +358,80 @@ pairs:
 title: 'Zadanie 1 – jakiego trzeciego boku brakuje?'
 prompt: 'Dwa boki trójkąta mają długości $5\ \text{cm}$ i $9\ \text{cm}$. a) Czy trzeci bok może mieć długość $4\ \text{cm}$? b) Czy trzeci bok może mieć długość $13\ \text{cm}$? c) Podaj najmniejszą i największą możliwą całkowitą długość trzeciego boku (w centymetrach).'
 hint: 'Pamiętaj o nierówności trójkąta z obu stron: trzeci bok musi być krótszy niż suma $5 + 9$, ale dłuższy niż różnica $9 - 5$!'
-answer: |-
-  - a) **Nie**, bo dla boków $4, 5, 9$ mamy $4 + 5 = 9$, a suma dwóch krótszych musi być **ostro większa** od najdłuższego.
-  - b) **Tak**, bo dwa krótsze to $5$ i $9$, a $5 + 9 = 14 > 13$.
-  - c) Jeśli trzeci bok $c$ jest najkrótszy, musi być $c + 5 > 9$, czyli $c > 4$ (najmniejsza liczba całkowita to **$5\ \text{cm}$**). Jeśli $c$ jest najdłuższy, musi być $5 + 9 > c$, czyli $c < 14$ (największa liczba całkowita to **$13\ \text{cm}$**).
+steps:
+  - label: 'Podpunkt (a) – Sprawdzamy boki $4\text{ cm}, 5\text{ cm}, 9\text{ cm}$'
+    text: 'Dodajemy dwa najkrótsze odcinki i porównujemy z najdłuższym ($9\text{ cm}$).'
+    eq: '4 + 5 = 9'
+    note: '**Nie!** Suma dwóch krótszych odcinków jest równa najdłuższemu (a musi być **ostro większa**).'
+  - label: 'Podpunkt (b) – Sprawdzamy boki $5\text{ cm}, 9\text{ cm}, 13\text{ cm}$'
+    text: 'Dodajemy dwa krótsze boki ($5\text{ cm}$ i $9\text{ cm}$) i porównujemy z $13\text{ cm}$.'
+    eq: '5 + 9 = 14 > 13'
+    note: '**Tak!** Suma dwóch krótszych jest większa od najdłuższego, więc trójkąt istnieje.'
+  - label: 'Podpunkt (c) – Najmniejsza możliwa długość całkowita boku $c$'
+    text: 'Gdy $c$ jest mniejsze od $9\text{ cm}$, najdłuższym bokiem jest $9\text{ cm}$, więc musi zachodzić warunek:'
+    eq: 'c + 5 > 9'
+    op: 'Odejmujemy $5$ od obu stron nierówności'
+    why: 'Wyznaczamy, od jakiej liczby musi być większy bok $c$.'
+  - eq: 'c > 4'
+    note: 'Najmniejsza liczba całkowita większa od $4$ to **$5\text{ cm}$**.'
+  - label: 'Podpunkt (c) – Największa możliwa długość całkowita boku $c$'
+    text: 'Gdy $c$ jest najdłuższym bokiem, musi być krótsze od sumy dwóch pozostałych boków:'
+    eq: 'c < 5 + 9'
+    op: 'Dodajemy $5 + 9$'
+    why: 'Otrzymujemy górne ograniczenie długości trzeciego boku.'
+  - eq: 'c < 14'
+    note: 'Największa liczba całkowita mniejsza od $14$ to **$13\text{ cm}$**.'
+result: 'a) **Nie**, b) **Tak**, c) najmniejsza możliwa długość całkowita to **$5\text{ cm}$**, a największa to **$13\text{ cm}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – dwa przypadki w trójkącie równoramiennym'
 prompt: 'Jeden z kątów trójkąta równoramiennego ma miarę: a) $50^\circ$, b) $114^\circ$. W każdym podpunkcie wyznacz wszystkie możliwe zestawy miar trzech kątów tego trójkąta.'
 hint: 'W podpunkcie a sprawdź oba położenia kąta $50^\circ$. W podpunkcie b zastanów się, czy dwa kąty w trójkącie mogą mieć po $114^\circ$.'
-answer: |-
-  - a) Możliwe są **dwa** trójkąty:
-    - gdy $50^\circ$ to kąt przy podstawie: drugi przy podstawie też ma $50^\circ$, a między ramionami jest $180^\circ - 2 \cdot 50^\circ = 80^\circ$ $\to$ **$50^\circ,\ 50^\circ,\ 80^\circ$**;
-    - gdy $50^\circ$ to kąt między ramionami: kąty przy podstawie mają po $(180^\circ - 50^\circ) : 2 = 65^\circ$ $\to$ **$50^\circ,\ 65^\circ,\ 65^\circ$**.
-  - b) Ponieważ $114^\circ + 114^\circ = 228^\circ > 180^\circ$, kąt $114^\circ$ **musi** leżeć między ramionami! Kąty przy podstawie mają po $(180^\circ - 114^\circ) : 2 = 66^\circ : 2 = 33^\circ$ $\to$ jedyne rozwiązanie to **$114^\circ,\ 33^\circ,\ 33^\circ$**.
+steps:
+  - label: 'Podpunkt (a), przypadek 1 – $50^\circ$ to kąt przy podstawie'
+    text: 'Drugi kąt przy podstawie również ma $50^\circ$. Obliczamy ich sumę:'
+    eq: '2 \cdot 50^\circ = 100^\circ'
+    op: 'Odejmujemy tę sumę od $180^\circ$'
+    why: 'Wyznaczamy kąt między ramionami.'
+  - eq: '180^\circ - 100^\circ = 80^\circ'
+    note: 'Pierwszy możliwy zestaw kątów: **$50^\circ, 50^\circ, 80^\circ$**.'
+  - label: 'Podpunkt (a), przypadek 2 – $50^\circ$ to kąt między ramionami'
+    text: 'Najpierw obliczamy sumę obu równych kątów przy podstawie:'
+    eq: '180^\circ - 50^\circ = 130^\circ'
+    op: 'Dzielimy wynik przez $2$'
+    why: 'Oba kąty przy podstawie są jednakowe.'
+  - eq: '130^\circ : 2 = 65^\circ'
+    note: 'Drugi możliwy zestaw kątów: **$50^\circ, 65^\circ, 65^\circ$**.'
+  - label: 'Podpunkt (b) – Kąt $114^\circ$ w trójkącie równoramiennym'
+    text: 'Sprawdzamy, czy $114^\circ$ może leżeć przy podstawie: dwa takie kąty dałyby $114^\circ + 114^\circ = 228^\circ > 180^\circ$ – to niemożliwe! Zatem $114^\circ$ **musi** leżeć między ramionami.'
+    eq: '180^\circ - 114^\circ = 66^\circ'
+    op: 'Dzielimy pozostałe $66^\circ$ po równo na dwa kąty przy podstawie'
+    why: 'Kąty przy podstawie trójkąta równoramiennego mają równe miary.'
+  - eq: '66^\circ : 2 = 33^\circ'
+result: 'a) Dwa rozwiązania: **$50^\circ, 50^\circ, 80^\circ$** lub **$50^\circ, 65^\circ, 65^\circ$**. b) Jedno rozwiązanie: **$114^\circ, 33^\circ, 33^\circ$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – równanie w trójkącie prostokątnym'
 prompt: 'W trójkącie prostokątnym jeden z kątów ostrych jest $2$ razy większy od drugiego kąta ostrego. Oblicz miary wszystkich kątów tego trójkąta.'
 hint: 'Dwa kąty ostre w trójkącie prostokątnym dają razem $90^\circ$. Zapisz równanie $x + 2x = 90^\circ$.'
-answer: |-
-  Niech mniejszy kąt ostry ma miarę $x$, a większy $2x$. Ponieważ trzeci kąt ma $90^\circ$, dwa ostre dają razem $90^\circ$:
-  $$x + 2x = 90^\circ$$
-  $$3x = 90^\circ \quad \mid :3$$
-  $$x = 30^\circ$$
-  Drugi kąt ostry wynosi $2 \cdot 30^\circ = 60^\circ$.
-
-  **Sprawdzenie:** $90^\circ + 30^\circ + 60^\circ = 180^\circ$.
-
-  **Odpowiedź:** Kąty tego trójkąta to **$90^\circ$, $60^\circ$ i $30^\circ$**.
+steps:
+  - label: 'Krok 1 – Ułożenie równania'
+    text: 'Niech mniejszy kąt ostry ma miarę $x$, a większy $2x$. W trójkącie prostokątnym oba kąty ostre dają razem dokładnie $90^\circ$.'
+    eq: 'x + 2x = 90^\circ'
+    op: 'Dodajemy wyrazy podobne po lewej stronie'
+    why: 'Jeden kąt $x$ i dwa kąty $x$ to razem trzy jednakowe kąty ($3x$).'
+  - eq: '3x = 90^\circ'
+    op: 'Dzielimy obie strony równania przez $3$'
+    why: 'Aby wyznaczyć pojedynczy kąt $x$, dzielimy $90^\circ$ na $3$ równe części.'
+  - eq: 'x = 30^\circ'
+    op: 'Obliczamy miarę drugiego kąta ostrego ($2x$)'
+    why: 'Większy kąt ostry jest dwa razy większy od kąta $x$.'
+  - label: 'Krok 2 – Drugi kąt ostry'
+    eq: '2 \cdot 30^\circ = 60^\circ'
+    note: 'Sprawdzenie sumy wszystkich trzech kątów: $90^\circ + 30^\circ + 60^\circ = 180^\circ$.'
+result: 'Kąty tego trójkąta mają miary **$90^\circ$, $60^\circ$ i $30^\circ$**.'
 ```
 
 ## Sprawdź się
@@ -395,7 +460,20 @@ questions:
         feedback: 'Wszystkie trzy kąty ($48^\circ$, $67^\circ$, $65^\circ$) są mniejsze od $90^\circ$, więc trójkąt jest ostrokątny!'
       - text: '$115^\circ$, trójkąt rozwartokątny'
         feedback: '$115^\circ$ to suma dwóch podanych kątów – trzeba ją odjąć od $180^\circ$.'
-    explanation: 'Trzeci kąt wynosi $180^\circ - (48^\circ + 67^\circ) = 180^\circ - 115^\circ = 65^\circ$. Wszystkie trzy kąty są ostre.'
+    explanation: |
+      Najpierw obliczamy sumę dwóch znanych kątów:
+
+      $$
+      48^\circ + 67^\circ = 115^\circ
+      $$
+
+      Odejmujemy wynik od $180^\circ$:
+
+      $$
+      180^\circ - 115^\circ = 65^\circ
+      $$
+
+      Wszystkie trzy kąty ($48^\circ, 67^\circ, 65^\circ$) są mniejsze od $90^\circ$, więc trójkąt jest **ostrokątny**.
   - question: 'W trójkącie równoramiennym kąt między ramionami ma miarę $36^\circ$. Jaką miarę ma każdy z kątów przy podstawie?'
     options:
       - text: '$72^\circ$'
@@ -406,7 +484,18 @@ questions:
         feedback: '$144^\circ$ to suma OBU kątów przy podstawie – trzeba ją podzielić przez $2$!'
       - text: '$36^\circ$'
         feedback: 'Kąty przy podstawie są równe sobie, a nie kątowi między ramionami.'
-    explanation: 'Oba kąty przy podstawie mają razem $180^\circ - 36^\circ = 144^\circ$, więc każdy ma $144^\circ : 2 = 72^\circ$.'
+    explanation: |
+      Oba kąty przy podstawie mają razem:
+
+      $$
+      180^\circ - 36^\circ = 144^\circ
+      $$
+
+      Ponieważ są równe, dzielimy sumę przez $2$:
+
+      $$
+      144^\circ : 2 = 72^\circ
+      $$
   - question: 'Dlaczego w konstrukcji trójkąta o danych bokach $a, b, c$ punkt przecięcia dwóch łuków cyrkla wyznacza szukany trzeci wierzchołek?'
     options:
       - text: 'Bo leży jednocześnie w zadanej odległości od punktu $A$ oraz w zadanej odległości od punktu $B$.'

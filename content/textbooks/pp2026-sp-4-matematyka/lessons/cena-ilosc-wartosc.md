@@ -222,10 +222,22 @@ parts:
 
 ### Przykład 1: Mały pakiet czy duży pakiet?
 
-- **Sklep A**: pakiet **4 zeszytów** za **20 zł**. Cena 1 zeszytu: $20 : 4 = 5\text{ zł}$.
-- **Sklep B**: pakiet **6 takich samych zeszytów** za **24 zł**. Cena 1 zeszytu: $24 : 6 = 4\text{ zł}$.
-
-W sklepie B płacisz za cały pakiet więcej (24 zł zamiast 20 zł), ale **każdy zeszyt kosztuje o 1 zł mniej** – dlatego pakiet w sklepie B jest bardziej opłacalny, jeśli i tak potrzebujesz 6 zeszytów.
+```derivation
+title: 'Przykład 1 – Porównanie cen zeszytów w dwóch sklepach'
+intro: 'Sklep A sprzedaje pakiet $4$ zeszytów za $20\text{ zł}$, a sklep B pakiet $6$ takich samych zeszytów za $24\text{ zł}$. Obliczamy cenę jednej sztuki w obu sklepach.'
+steps:
+  - label: 'Krok 1 – Cena jednego zeszytu w sklepie A'
+    eq: '20\text{ zł} : 4 = 5\text{ zł}'
+    op: 'Obliczamy cenę jednego zeszytu w sklepie B'
+    why: 'Dzieląc wartość pakietu przez liczbę zeszytów, możemy uczciwie porównać obie oferty.'
+  - label: 'Krok 2 – Cena jednego zeszytu w sklepie B'
+    eq: '24\text{ zł} : 6 = 4\text{ zł}'
+    op: 'Porównujemy ceny jednej sztuki'
+    why: 'Sprawdzamy różnicę między ceną zeszytu w sklepie A i sklepie B.'
+  - label: 'Krok 3 – Różnica na jednej sztuce'
+    eq: '5\text{ zł} - 4\text{ zł} = 1\text{ zł}'
+result: 'W sklepie B płacisz za cały pakiet więcej ($24\text{ zł}$ zamiast $20\text{ zł}$), ale **każdy zeszyt kosztuje o $1\text{ zł}$ mniej** – dlatego pakiet w sklepie B jest bardziej opłacalny, jeśli i tak potrzebujesz $6$ zeszytów.'
+```
 
 ```callout
 kind: uwaga
@@ -235,11 +247,30 @@ text: 'Zawsze sprawdzaj rachunkiem! Jeśli pojedynczy długopis kosztuje **4 zł
 
 ### Przykład 2: Promocja „2+1 gratis” czy rabat na każdej sztuce?
 
-Litr ulubionego soku kosztuje normalnie **9 zł**. Dwa sklepy ogłosiły różne promocje:
-- **Oferta 1 („2+1 gratis”)**: kupujesz 2 soki, a trzeci dostajesz za darmo. Płacisz $2 \cdot 9 = 18\text{ zł}$, a wracasz do domu z **3 sokami**. Cena jednego soku wychodzi: $18 : 3 = 6\text{ zł}$.
-- **Oferta 2 („Rabat 2 zł na każdym soku”)**: każdy sok kosztuje $9 - 2 = 7\text{ zł}$. Za 3 soki zapłacisz $3 \cdot 7 = 21\text{ zł}$.
-
-Jeśli potrzebujesz 3 soków, **oferta „2+1 gratis”** jest korzystniejsza – oszczędzasz 3 zł!
+```derivation
+title: 'Przykład 2 – „2+1 gratis” czy rabat $2\text{ zł}$ na każdym soku?'
+intro: 'Litr ulubionego soku kosztuje normalnie $9\text{ zł}$. Sprawdzamy, ile zapłacisz za $3$ soki w każdej z dwóch promocji.'
+steps:
+  - label: 'Oferta 1 („2+1 gratis”) – Płacisz tylko za $2$ soki'
+    eq: '2 \cdot 9\text{ zł} = 18\text{ zł}'
+    op: 'Dzielimy koszt przez $3$ soki, z którymi wracasz do domu'
+    why: 'Trzeci sok dostajesz za darmo, więc łączna kwota $18\text{ zł}$ rozkłada się na $3$ litry.'
+  - label: 'Oferta 1 – Cena jednego soku'
+    eq: '18\text{ zł} : 3 = 6\text{ zł}'
+    op: 'Sprawdzamy teraz Ofertę 2 (rabat $2\text{ zł}$ na każdym soku)'
+    why: 'Najpierw odejmujemy rabat od normalnej ceny jednego soku.'
+  - label: 'Oferta 2 – Cena jednego soku po rabacie'
+    eq: '9\text{ zł} - 2\text{ zł} = 7\text{ zł}'
+    op: 'Obliczamy koszt $3$ soków w Ofercie 2'
+    why: 'Mnożymy obniżoną cenę przez $3$, żeby porównać łączny koszt obu zakupów.'
+  - label: 'Oferta 2 – Koszt $3$ soków'
+    eq: '3 \cdot 7\text{ zł} = 21\text{ zł}'
+    op: 'Porównujemy koszty obu ofert ($21\text{ zł}$ i $18\text{ zł}$)'
+    why: 'Różnica pokaże, ile dokładnie zaoszczędzisz.'
+  - label: 'Różnica w cenie'
+    eq: '21\text{ zł} - 18\text{ zł} = 3\text{ zł}'
+result: 'Jeśli potrzebujesz $3$ soków, **oferta „2+1 gratis”** jest korzystniejsza – oszczędzasz dokładnie **$3\text{ zł}$**!'
+```
 
 ```callout
 kind: wskazowka
@@ -263,37 +294,62 @@ pairs:
 title: Zadanie 1 – zakupy szkolne Niny
 prompt: 'Nina kupiła 4 zeszyty po 6 zł, 2 kleje po 5 zł oraz 1 cyrkiel za 14 zł. Płaci banknotem 50 zł. Ile wyniesie cały rachunek i ile reszty otrzyma Nina?'
 hint: 'Policz osobno wartość zeszytów i klejów, dodaj cenę cyrkla, a na koniec odejmij sumę od 50 zł.'
-answer: |
-  - Zeszyty: $4 \cdot 6 = 24\text{ zł}$
-  - Kleje: $2 \cdot 5 = 10\text{ zł}$
-  - Cyrkiel: $14\text{ zł}$
-
-  Łącznie do zapłaty: $24 + 10 + 14 = 48\text{ zł}$.
-
-  Reszta z 50 zł: $50 - 48 = 2\text{ zł}$.
+steps:
+  - label: 'Krok 1 – Wartość zeszytów'
+    eq: '4 \cdot 6\text{ zł} = 24\text{ zł}'
+    op: 'Obliczamy wartość $2$ klejów'
+    why: 'Mnożymy liczbę klejów ($2$) przez cenę jednej sztuki ($5\text{ zł}$).'
+  - label: 'Krok 2 – Wartość klejów'
+    eq: '2 \cdot 5\text{ zł} = 10\text{ zł}'
+    op: 'Dodajemy wartość zeszytów, klejów i cyrkla ($14\text{ zł}$)'
+    why: 'Suma wszystkich pozycji z koszyka da łączną kwotę do zapłaty na paragonie.'
+  - label: 'Krok 3 – Łączny rachunek'
+    eq: '24\text{ zł} + 10\text{ zł} + 14\text{ zł} = 48\text{ zł}'
+    op: 'Odejmujemy kwotę rachunku od banknotu $50\text{ zł}$'
+    why: 'Różnica pokaże, ile reszty otrzyma Nina w kasie.'
+  - label: 'Krok 4 – Reszta z $50\text{ zł}$'
+    eq: '50\text{ zł} - 48\text{ zł} = 2\text{ zł}'
+result: 'Cały rachunek wyniesie **$48\text{ zł}$**, a Nina otrzyma **$2\text{ zł}$** reszty.'
 ```
 
 ```reveal
 title: Zadanie 2 – porównaj sklepy (z zamianą na grosze)
 prompt: 'W sklepie „Słoneczko” 4 batoniki kosztują 10 zł, a w sklepie „Kropka” 5 takich samych batoników kosztuje 15 zł. W którym sklepie jeden batonik jest tańszy i o ile groszy?'
 hint: 'Zamień 10 zł na grosze ($10\text{ zł} = 1000\text{ gr}$), żeby łatwo podzielić przez 4.'
-answer: |
-  - Sklep „Słoneczko”: $10\text{ zł} = 1000\text{ gr}$, więc 1 batonik kosztuje $1000 : 4 = 250\text{ gr}$ (czyli **2 zł 50 gr**).
-  - Sklep „Kropka”: 1 batonik kosztuje $15 : 5 = 3\text{ zł}$ (czyli **300 gr**).
-
-  W sklepie „Słoneczko” jeden batonik jest tańszy o **50 gr** ($300 - 250 = 50\text{ gr}$).
+steps:
+  - label: 'Krok 1 – Sklep „Słoneczko”: zamiana na grosze'
+    eq: '10\text{ zł} = 1000\text{ gr}'
+    op: 'Dzielimy $1000\text{ gr}$ przez $4$ batoniki'
+    why: 'Po zamianie złotych na grosze dzielenie przez $4$ wychodzi dokładnie i daje cenę jednej sztuki.'
+  - label: 'Krok 2 – Cena $1$ batonika w sklepie „Słoneczko”'
+    eq: '1000\text{ gr} : 4 = 250\text{ gr}'
+    note: 'To dokładnie $2\text{ zł } 50\text{ gr}$.'
+    op: 'Obliczamy cenę $1$ batonika w sklepie „Kropka”'
+    why: 'Aby porównać oferty, potrzebujemy ceny jednostkowej także z drugiego sklepu.'
+  - label: 'Krok 3 – Cena $1$ batonika w sklepie „Kropka”'
+    eq: '15\text{ zł} : 5 = 3\text{ zł}'
+    note: 'Po zamianie na grosze: $3\text{ zł} = 300\text{ gr}$.'
+    op: 'Odejmujemy niższą cenę od wyższej'
+    why: 'Obie ceny mamy już w groszach, więc różnica od razu pokaże, o ile groszy jest taniej.'
+  - label: 'Krok 4 – Porównanie cen'
+    eq: '300\text{ gr} - 250\text{ gr} = 50\text{ gr}'
+result: 'W sklepie **„Słoneczko”** jeden batonik jest tańszy dokładnie o **$50\text{ gr}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – ile naprawdę kosztuje jedna paczka w promocji?
 prompt: 'Jedna paczka naklejek kosztuje 12 zł. Sklep wprowadził promocję „3+1 gratis”. Ile faktycznie płacisz za jedną paczkę, gdy kupujesz zestaw 4 paczek w tej promocji?'
 hint: 'W promocji „3+1 gratis” płacisz tylko za 3 paczki, ale dostajesz 4.'
-answer: |
-  Koszt 4 paczek w promocji: $3 \cdot 12 = 36\text{ zł}$.
-
-  Cena jednej paczki: $36 : 4 = 9\text{ zł}$.
-
-  Dzięki promocji każda paczka wychodzi o 3 zł taniej.
+steps:
+  - label: 'Krok 1 – Koszt zestawu $4$ paczek'
+    text: 'W promocji „3+1 gratis” płacisz tylko za $3$ paczki, a czwartą dostajesz za darmo.'
+    eq: '3 \cdot 12\text{ zł} = 36\text{ zł}'
+    op: 'Dzielimy zapłaconą kwotę przez $4$ paczki'
+    why: 'Wracasz do domu z $4$ paczkami, więc dzielenie przez $4$ daje rzeczywistą cenę jednej sztuki.'
+  - label: 'Krok 2 – Cena jednej paczki w promocji'
+    eq: '36\text{ zł} : 4 = 9\text{ zł}'
+    note: 'Każda paczka wychodzi o $3\text{ zł}$ taniej niż w zwykłej cenie ($12\text{ zł}$).'
+result: 'W tej promocji faktycznie płacisz **$9\text{ zł}$** za jedną paczkę naklejek.'
 ```
 
 ## Sprawdź się
@@ -309,7 +365,22 @@ questions:
         feedback: 'Cenę jednostkową znajdujemy przez dzielenie wartości przez ilość, nie odejmowanie.'
       - text: '3 zł'
       - text: '5 zł'
-    explanation: '$\text{Cena} = \text{Wartość} : \text{Ilość} = 28 : 7 = 4\text{ zł}$.'
+    explanation: |
+      Korzystamy ze wzoru na cenę jednostkową:
+
+      $$
+      \text{Cena} = \text{Wartość} : \text{Ilość}
+      $$
+
+      Podstawiamy dane z zadania:
+
+      $$
+      \text{Cena} = 28\text{ zł} : 7
+      $$
+
+      $$
+      \text{Cena} = 4\text{ zł}
+      $$
   - question: 'Bilet do kina kosztuje 16 zł. Ile najwięcej takich biletów można kupić za 80 zł?'
     options:
       - text: '5'
@@ -348,7 +419,22 @@ questions:
         feedback: '26 zł to łączny koszt zakupów, a pytanie dotyczy reszty z 50 zł!'
       - text: '30 zł'
       - text: '22 zł'
-    explanation: 'Koszt zakupów: $3 \cdot 6 + 2 \cdot 4 = 18 + 8 = 26\text{ zł}$. Reszta: $50 - 26 = 24\text{ zł}$.'
+    explanation: |
+      Najpierw obliczamy łączny koszt jabłek i mleka:
+
+      $$
+      3 \cdot 6\text{ zł} + 2 \cdot 4\text{ zł} = 18\text{ zł} + 8\text{ zł}
+      $$
+
+      $$
+      18\text{ zł} + 8\text{ zł} = 26\text{ zł}
+      $$
+
+      Teraz odejmujemy koszt zakupów od banknotu $50\text{ zł}$:
+
+      $$
+      50\text{ zł} - 26\text{ zł} = 24\text{ zł}
+      $$
 ```
 
 ## Podsumowanie

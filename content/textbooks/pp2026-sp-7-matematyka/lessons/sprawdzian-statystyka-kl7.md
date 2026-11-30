@@ -55,7 +55,18 @@ questions:
         feedback: 'Spadek dodatniej inflacji nie oznacza spadku cen!'
       - text: '$112\ \text{zł}$'
         feedback: '$2\%$ ze $110\ \text{zł}$ to $2{,}20\ \text{zł}$, a nie $2\ \text{zł}$!'
-    explanation: 'Po 2023 r.: $100 \cdot 1{,}10 = 110\ \text{zł}$. Po 2024 r.: $110 \cdot 1{,}02 = 112{,}20\ \text{zł}$.'
+    explanation: |
+      Po roku 2023 ($+10\%$) cena wynosi:
+
+      $$
+      100\ \text{zł} \cdot 1{,}10 = 110\ \text{zł}
+      $$
+
+      Po roku 2024 ($+2\%$ od nowej ceny) wynosi:
+
+      $$
+      110\ \text{zł} \cdot 1{,}02 = 112{,}20\ \text{zł}
+      $$
   - question: 'Zadanie 4. Pracownik dostał $5\%$ podwyżki, podczas gdy inflacja w tym samym roku wyniosła $8\%$. Jak zmieniła się siła nabywcza jego pensji?'
     options:
       - text: 'Spadła – za swoją pensję kupi mniej towarów niż rok wcześniej.'
@@ -83,7 +94,14 @@ questions:
       - text: '$36\ \text{zł}$'
         feedback: 'Przy parzystej liczbie danych ($6$) bierzemy średnią DWÓCH środkowych liczb: $36$ i $40$!'
       - text: '$44\ \text{zł}$'
-    explanation: 'Uporządkowany ciąg: $32, 34, \mathbf{36}, \mathbf{40}, 48, 110$. Mediana to $\frac{36 + 40}{2} = 38\ \text{zł}$.'
+    explanation: |
+      Porządkujemy ceny rosnąco: $32,\ 34,\ \mathbf{36},\ \mathbf{40},\ 48,\ 110$.
+
+      Przy $6$ liczbach mediana to średnia dwóch środkowych wyrazów:
+
+      $$
+      \frac{36 + 40}{2} = 38\ \text{zł}
+      $$
   - question: 'Zadanie 7. Średnia arytmetyczna pięciu liczb wynosi $14$. Cztery z tych liczb to $10,\ 12,\ 15,\ 17$. Ile wynosi piąta liczba?'
     options:
       - text: '$16$'
@@ -92,7 +110,18 @@ questions:
         feedback: 'Sprawdź sumę: $5 \cdot 14 = 70$, a suma czterech podanych liczb to $10 + 12 + 15 + 17 = 54$.'
       - text: '$18$'
       - text: '$12$'
-    explanation: 'Suma wszystkich pięciu liczb wynosi $5 \cdot 14 = 70$, więc piąta liczba to $70 - 54 = 16$.'
+    explanation: |
+      Obliczamy sumę wszystkich pięciu liczb:
+
+      $$
+      5 \cdot 14 = 70
+      $$
+
+      Odejmujemy sumę czterech znanych liczb ($10 + 12 + 15 + 17 = 54$):
+
+      $$
+      70 - 54 = 16
+      $$
   - question: 'Zadanie 8. W dziesięcioosobowym zespole dziewięć osób zarabia po $5000\ \text{zł}$, a kierownik $25\,000\ \text{zł}$. Jaką wartość podaje średnia, a jaką mediana?'
     options:
       - text: 'Średnia: $7000\ \text{zł}$, mediana: $5000\ \text{zł}$'
@@ -101,7 +130,18 @@ questions:
         feedback: 'Zespół liczy $10$ osób, nie $2$! Suma wypłat to $9 \cdot 5000 + 25\,000 = 70\,000\ \text{zł}$.'
       - text: 'Średnia: $7000\ \text{zł}$, mediana: $7000\ \text{zł}$'
       - text: 'Średnia: $5000\ \text{zł}$, mediana: $7000\ \text{zł}$'
-    explanation: 'Średnia to $\frac{45\,000 + 25\,000}{10} = 7000\ \text{zł}$. Środkowe (5. i 6.) miejsca zajmuje $5000\ \text{zł}$, więc mediana to $5000\ \text{zł}$.'
+    explanation: |
+      Obliczamy średnią arytmetyczną wszystkich $10$ pensji:
+
+      $$
+      \frac{9 \cdot 5000 + 25\,000}{10} = \frac{70\,000}{10}
+      $$
+
+      $$
+      7000\ \text{zł}
+      $$
+
+      W uporządkowanym ciągu na 5. i 6. miejscu stoi $5000\ \text{zł}$, więc mediana wynosi $5000\ \text{zł}$.
   - question: 'Zadanie 9. Na wykresie słupkowym z osią pionową zaczynającą się od $48$ słupek dla liczby $50$ ma wysokość $2$ jednostek, a dla liczby $56$ wysokość $8$ jednostek. O ile procent w rzeczywistości druga wartość jest większa od pierwszej, a ile razy większy wydaje się jej słupek?'
     options:
       - text: 'Naprawdę jest większa o $12\%$, ale słupek wydaje się $4$ razy wyższy.'
@@ -111,7 +151,18 @@ questions:
       - text: 'Naprawdę jest większa o $6\%$, a słupek wydaje się $4$ razy wyższy.'
         feedback: '$6$ to $12\%$ z $50$, a nie $6\%$!'
       - text: 'Wykres jest w pełni uczciwy.'
-    explanation: 'Realny wzrost: $\frac{56 - 50}{50} = 12\%$. Stosunek wysokości słupków na uciętej osi: $8 : 2 = 4$ razy!'
+    explanation: |
+      Realny wzrost procentowy wynosi:
+
+      $$
+      \frac{56 - 50}{50} \cdot 100\% = 12\%
+      $$
+
+      Stosunek wysokości słupków na uciętej osi to:
+
+      $$
+      8 : 2 = 4\ \text{razy}
+      $$
 ```
 
 ## Część 2 – zadania otwarte
@@ -120,53 +171,79 @@ questions:
 title: 'Zadanie 10 (3 pkt) – analiza trasy dwóch rowerzystów'
 prompt: 'O godzinie 10:00 z tego samego punktu wyruszyły w tę samą stronę dwie rowerzystki: Maja i Pola. Maja jechała bez przerwy ze stałą prędkością $16\ \text{km/h}$ przez $2$ godziny. Pola w pierwszej godzinie przejechała $20\ \text{km}$, potem zrobiła $30$ minut postoju, a w ostatnim pół godziny dojechała do $32.\ \text{km}$. a) Która z nich była dalej od startu o godzinie 11:00? b) Która była dalej o godzinie 12:00? c) Kto jechał szybciej między 11:30 a 12:00?'
 hint: 'Oblicz położenie obu rowerzystek o 11:00, 11:30 oraz 12:00 – możesz zapisać je w małej tabelce!'
-answer: |-
-  Zestawiamy odległości od startu:
-  - **Maja ($16\ \text{km/h}$ bez przerwy):** 10:00 $\to 0\ \text{km}$; 11:00 $\to 16\ \text{km}$; 11:30 $\to 24\ \text{km}$; 12:00 $\to 32\ \text{km}$.
-  - **Pola:** 10:00 $\to 0\ \text{km}$; 11:00 $\to 20\ \text{km}$; 11:30 $\to 20\ \text{km}$ (postój); 12:00 $\to 32\ \text{km}$.
-
-  **Odpowiedzi:**
-  - a) O 11:00 dalej była **Pola** ($20\ \text{km}$ wobec $16\ \text{km}$ Mai).
-  - b) O 12:00 obie były dokładnie w tym samym miejscu (**$32\ \text{km}$** od startu – spotkały się!).
-  - c) Między 11:30 a 12:00 ($0{,}5\ \text{h}$) Maja przejechała $8\ \text{km}$ ($16\ \text{km/h}$), natomiast Pola aż $32 - 20 = 12\ \text{km}$ ($24\ \text{km/h}$), więc szybciej jechała **Pola**.
+steps:
+  - label: 'Krok 1 – Położenie Mai (stała prędkość 16 km/h)'
+    text: 'Maja jedzie bez przerwy, pokonując $16\ \text{km}$ w każdą godzinę ($8\ \text{km}$ w pół godziny):'
+    eq: '11{:}00 \to 16\ \text{km}, \quad 11{:}30 \to 24\ \text{km}, \quad 12{:}00 \to 32\ \text{km}'
+    op: 'Zapisujemy położenie Poli w tych samych godzinach'
+    why: 'Zestawienie obu tras w tych samych momentach od razu odpowiada na pytania a) i b).'
+  - label: 'Krok 2 – Położenie Poli (z postojem 11:00–11:30)'
+    eq: '11{:}00 \to 20\ \text{km}, \quad 11{:}30 \to 20\ \text{km}, \quad 12{:}00 \to 32\ \text{km}'
+    note: 'O 11:00 dalej była **Pola** ($20\ \text{km} > 16\ \text{km}$), a o 12:00 obie były w tym samym punkcie ($32\ \text{km}$).'
+    op: 'Obliczamy prędkość Poli między 11:30 a 12:00 ($0{,}5\ \text{h}$)'
+    why: 'Aby porównać tempo w ostatnim pół godziny, dzielimy drogę pokonaną przez Polę przez czas $0{,}5\ \text{h}$.'
+  - label: 'Krok 3 – Porównanie prędkości między 11:30 a 12:00'
+    eq: 'v_{\text{Poli}} = \frac{32\ \text{km} - 20\ \text{km}}{0{,}5\ \text{h}} = 24\ \text{km/h}'
+    note: 'W tym samym czasie Maja jechała stałą prędkością $16\ \text{km/h}$ ($8\ \text{km}$ w pół godziny).'
+result: 'a) O 11:00 dalej była **Pola**. b) O 12:00 obie były w tym samym miejscu (**$32\ \text{km}$** – spotkały się). c) Między 11:30 a 12:00 szybciej jechała **Pola** ($24\ \text{km/h}$ wobec $16\ \text{km/h}$ Mai).'
 ```
 
 ```reveal
 title: 'Zadanie 11 (3 pkt) – inflacja i zakupy w dwóch latach'
 prompt: 'Rodzina wydawała miesięcznie $2000\ \text{zł}$ na żywność. W kolejnym roku ceny żywności wzrosły o $12\%$, a rok później inflacja spadła i ceny żywności wzrosły już tylko o $5\%$. a) Ile miesięcznie kosztował ten sam koszyk żywności po dwóch latach? b) Wyjaśnij w jednym zdaniu, dlaczego mimo spadku inflacji wydatki rodziny były większe niż rok wcześniej.'
 hint: 'Pomnóż $2000\ \text{zł}$ najpierw przez $1{,}12$, a otrzymany wynik przez $1{,}05$.'
-answer: |-
-  - a) Po pierwszym roku ($+12\%$): $2000 \cdot 1{,}12 = 2240\ \text{zł}$.
-    Po drugim roku ($+5\%$): $2240 \cdot 1{,}05 = 2352\ \text{zł}$.
-  - b) Spadek dodatniej inflacji (z $12\%$ do $5\%$) oznacza jedynie **wolniejszy wzrost cen**, a nie ich spadek – dlatego w drugim roku koszyk podrożał o kolejne $112\ \text{zł}$.
-
-  **Odpowiedź:** Po dwóch latach ten sam koszyk kosztował **$2352\ \text{zł}$** miesięcznie.
+steps:
+  - label: 'a) Koszt koszyka po pierwszym roku (+12%)'
+    eq: '2000\ \text{zł} \cdot 1{,}12 = 2240\ \text{zł}'
+    op: 'Obliczamy koszt koszyka po drugim roku ($+5\%$)'
+    why: 'W drugim roku podwyżkę o $5\%$ liczymy już od wyższej kwoty $2240\ \text{zł}$ (mnożnik $1{,}05$).'
+  - label: 'a) Koszt koszyka po drugim roku (+5%)'
+    eq: '2240\ \text{zł} \cdot 1{,}05 = 2352\ \text{zł}'
+    op: 'Formułujemy wyjaśnienie do podpunktu b)'
+    why: 'Warto odróżniać spadek inflacji od spadku cen.'
+  - label: 'b) Wyjaśnienie ekonomiczne'
+    text: 'Spadek dodatniej inflacji (z $12\%$ do $5\%$) oznacza jedynie **wolniejszy wzrost cen**, a nie ich spadek – dlatego w drugim roku koszyk podrożał o kolejne $112\ \text{zł}$.'
+result: 'a) Po dwóch latach ten sam koszyk kosztował **$2352\ \text{zł}$** miesięcznie. b) Dodatnia inflacja nadal podnosi ceny, tylko wolniej.'
 ```
 
 ```reveal
 title: 'Zadanie 12 (4 pkt) – płace w agencji: średnia, mediana i efekt podwyżki'
 prompt: 'W siedmioosobowej agencji pracownicy zarabiają: $4200\ \text{zł}$, $4500\ \text{zł}$, $4800\ \text{zł}$, $4800\ \text{zł}$, $5100\ \text{zł}$, $5400\ \text{zł}$, a dyrektor $20\,200\ \text{zł}$. a) Oblicz średnią arytmetyczną i medianę wynagrodzeń w tej firmie. b) Jak zmienią się średnia i mediana, jeśli dyrektor podniesie wyłącznie swoją pensję o $7000\ \text{zł}$ (do $27\,200\ \text{zł}$)?'
 hint: 'Dane są już uporządkowane rosnąco! Suma początkowa $7$ wypłat wynosi $49\,000\ \text{zł}$.'
-answer: |-
-  - a) **Przed podwyżką:**
-    - Suma: $4200 + 4500 + 4800 + 4800 + 5100 + 5400 + 20\,200 = 49\,000\ \text{zł}$.
-    - **Średnia:** $49\,000 : 7 = 7000\ \text{zł}$.
-    - **Mediana** ($4.$ wyraz w $7$-elementowym ciągu rosnącym): **$4800\ \text{zł}$**.
-  - b) **Po podwyżce dyrektora o $7000\ \text{zł}$:**
-    - Nowa suma: $49\,000 + 7000 = 56\,000\ \text{zł}$.
-    - **Nowa średnia:** $56\,000 : 7 = 8000\ \text{zł}$ (wzrosła aż o **$1000\ \text{zł}$**!).
-    - **Nowa mediana:** nadal dokładnie **$4800\ \text{zł}$** (nie zmieniła się wcale!).
-
-  **Wniosek:** Zmiana jednej wartości skrajnej mocno zawyżyła średnią, podczas gdy mediana pozostała odporna i wciąż pokazuje realne zarobki zespołu.
+steps:
+  - label: 'a) Suma wszystkich 7 wynagrodzeń przed podwyżką'
+    eq: '4200 + 4500 + 4800 + 4800 + 5100 + 5400 + 20\,200 = 49\,000\ \text{zł}'
+    op: 'Dzielimy sumę przez liczbę osób ($7$), aby wyznaczyć średnią'
+    why: 'Średnia arytmetyczna to suma wszystkich wypłat podzielona przez liczbę pracowników.'
+  - label: 'a) Średnia i mediana przed podwyżką'
+    eq: '\text{średnia}_1 = \frac{49\,000\ \text{zł}}{7} = 7000\ \text{zł}'
+    note: 'Dane są już uporządkowane rosnąco – środkowy ($4.$) wyraz to **mediana $= 4800\ \text{zł}$**.'
+    op: 'Dodajemy podwyżkę dyrektora ($+7000\ \text{zł}$) do sumy wypłat'
+    why: 'Zmienia się wyłącznie najwyższa wypłata, więc suma płac rośnie o $7000\ \text{zł}$.'
+  - label: 'b) Nowa suma wynagrodzeń po podwyżce'
+    eq: '49\,000\ \text{zł} + 7000\ \text{zł} = 56\,000\ \text{zł}'
+    op: 'Obliczamy nową średnią i sprawdzamy nową medianę'
+    why: 'Dzielimy nową sumę przez $7$, a dla mediany sprawdzamy, czy zmienił się środkowy ($4.$) wyraz.'
+  - label: 'b) Nowa średnia i mediana'
+    eq: '\text{średnia}_2 = \frac{56\,000\ \text{zł}}{7} = 8000\ \text{zł}'
+    note: 'Średnia wzrosła aż o **$1000\ \text{zł}$**, natomiast **mediana nadal wynosi $4800\ \text{zł}$** (nie zmieniła się wcale!).'
+result: 'a) Przed podwyżką: średnia **$7000\ \text{zł}$**, mediana **$4800\ \text{zł}$**. b) Po podwyżce dyrektora średnia rośnie do **$8000\ \text{zł}$** ($+1000\ \text{zł}$), a mediana pozostaje bez zmian (**$4800\ \text{zł}$**), ponieważ jest odporna na jedną wartość skrajną.'
 ```
 
 ```reveal
 title: 'Zadanie 13 (3 pkt) – ocena zmanipulowanego piktogramu'
 prompt: 'Liczba stacji ładowania rowerów elektrycznych w mieście wzrosła z $10$ do $20$ (czyli $2$-krotnie). W broszurze reklamowej dla liczby $10$ narysowano koło o promieniu $1\ \text{cm}$, a dla liczby $20$ koło o promieniu $2\ \text{cm}$. Wskaż błąd wizualny tej grafiki (pamiętając, że pole koła rośnie proporcjonalnie do kwadratu jego promienia) i zaproponuj uczciwy sposób pokazania tych danych.'
 hint: 'Jeśli promień koła wzrasta $2$ razy (tak jak bok kwadratu), to ile razy wzrasta pole figury?'
-answer: |-
-  - **Analiza błędu:** Gdy promień (i średnicę) koła zwiększymy $2$-krotnie, jego pole powierzchni wzrasta **$2^2 = 4$ razy**! Odbiorca patrzący na koła odnosi więc wrażenie **czterokrotnego** wzrostu liczby stacji zamiast rzeczywistego **dwukrotnego**.
-  - **Uczciwy sposób przedstawienia danych:** Należy narysować **wykres słupkowy z osią pionową zaczynającą się od $0$** (drugi słupek ma dokładnie $2$ razy większą wysokość przy tej samej szerokości) albo **piktogram z powtarzanymi ikonami** (np. $1$ ikona dla $10$ stacji i $2$ identyczne ikony obok siebie dla $20$ stacji).
+steps:
+  - label: 'Krok 1 – Analiza błędu wizualnego'
+    text: 'Gdy promień (i średnicę) koła zwiększymy $2$-krotnie, pole jego powierzchni wzrasta jak kwadrat skali:'
+    eq: '2^2 = 4'
+    note: 'Drugie koło ma **$4$ razy większe pole**, więc odbiorca odnosi wrażenie czterokrotnego wzrostu zamiast rzeczywistego dwukrotnego.'
+    op: 'Proponujemy uczciwy sposób przedstawienia danych'
+    why: 'Uczciwy wykres musi zachowywać proporcję $1 : 2$ w powierzchni lub długości słupków.'
+  - label: 'Krok 2 – Uczciwy wykres'
+    text: 'Należy narysować **wykres słupkowy z osią pionową zaczynającą się od $0$** (drugi słupek ma dokładnie $2$ razy większą wysokość przy tej samej szerokości) albo **piktogram z powtarzanymi ikonami** (np. $1$ ikona dla $10$ stacji i $2$ identyczne ikony obok siebie dla $20$ stacji).'
+result: 'Błąd polega na **czterokrotnym** powiększeniu pola koła przy **dwukrotnym** wzroście danych. Uczciwe rozwiązanie to wykres słupkowy od zera lub piktogram z powtarzanymi jednakowymi ikonami.'
 ```
 
 ## Podsumowanie i samoocena

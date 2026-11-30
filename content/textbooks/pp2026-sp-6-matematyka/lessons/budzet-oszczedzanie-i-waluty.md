@@ -100,10 +100,22 @@ parts:
     text: 'Liczba miesięcy = brakująca kwota : miesięczne oszczędności (w górę, gdy zostaje reszta).'
 ```
 
-Kuba ma już w skarbonce $80\ \text{zł}$, a wymarzona deskorolka kosztuje $320\ \text{zł}$.
-- Brakuje mu: $320 - 80 = 240\ \text{zł}$.
-- Odkładając po $60\ \text{zł}$ miesięcznie, uzbiera tę kwotę dokładnie za:
-  $$240 : 60 = \mathbf{4\ \text{miesiące}}$$
+```derivation
+title: 'Przykład – Kiedy Kuba uzbiera na deskorolkę?'
+intro: 'Kuba ma już w skarbonce $80\ \text{zł}$, a wymarzona deskorolka kosztuje $320\ \text{zł}$. Z miesięcznego budżetu ($160\ \text{zł}$ przychodów i $100\ \text{zł}$ wydatków) odkłada nadwyżkę.'
+steps:
+  - label: 'Krok 1 – Miesięczne oszczędności Kuby'
+    eq: '160\ \text{zł} - 100\ \text{zł} = 60\ \text{zł}'
+    op: 'Sprawdzamy, ile pieniędzy brakuje do ceny deskorolki'
+    why: 'Kuba ma już w skarbonce $80\ \text{zł}$, więc odejmujemy tę kwotę od pełnej ceny $320\ \text{zł}$.'
+  - label: 'Krok 2 – Brakująca kwota'
+    eq: '320\ \text{zł} - 80\ \text{zł} = 240\ \text{zł}'
+    op: 'Dzielimy brakującą kwotę przez miesięczne oszczędności ($60\ \text{zł}$)'
+    why: 'Sprawdzamy, ile miesięcy po $60\ \text{zł}$ potrzeba, żeby uzbierać $240\ \text{zł}$.'
+  - label: 'Krok 3 – Liczba miesięcy oszczędzania'
+    eq: '240 : 60 = 4'
+result: 'Kuba uzbiera na deskorolkę dokładnie za **$4$ miesiące**.'
+```
 
 ```callout
 kind: wskazowka
@@ -215,8 +227,21 @@ steps:
     text: '**Mnożysz** przez odpowiedni kurs! Np. kupujesz w kantorze $50\ \text{EUR}$ (kurs sprzedaży $4{,}30\ \text{zł}$): płacisz $50 \cdot 4{,}30 = \mathbf{215\ \text{zł}}$. Po powrocie oddajesz $15\ \text{EUR}$ (kurs kupna $4{,}20\ \text{zł}$): dostajesz $15 \cdot 4{,}20 = \mathbf{63\ \text{zł}}$.'
   - icon: '➗'
     title: 'Masz konkretną kwotę w złotówkach i pytasz, ile waluty kupisz?'
-    text: '**Dzielisz** złotówki przez kurs **sprzedaży**! Np. za $90\ \text{zł}$ kupujesz korony po $0{,}18\ \text{zł}$: $90 : 0{,}18 = 9000 : 18 = \mathbf{500\ \text{CZK}}$!'
+    text: '**Dzielisz** złotówki przez kurs **sprzedaży**! Np. za $90\ \text{zł}$ kupisz korony czeskie po $0{,}18\ \text{zł}$ – zobacz dokładny rachunek poniżej.'
 done: Tablica w kantorze jest już w pełni zrozumiała!
+```
+
+```derivation
+title: 'Przykład – Ile koron czeskich kupisz za 90 zł?'
+intro: 'Mamy $90\ \text{zł}$ i chcemy dostać korony czeskie ($\text{CZK}$). Kantor sprzedaje nam walutę, więc wybieramy kurs sprzedaży $0{,}18\ \text{zł}$.'
+steps:
+  - label: 'Krok 1 – Dzielenie złotych przez kurs sprzedaży'
+    eq: '90 : 0{,}18'
+    op: 'Mnożymy obie liczby przez $100$'
+    why: 'Przesuwamy przecinek o $2$ miejsca w prawo w dzielnej i dzielniku, żeby dzielić przez liczbę całkowitą $18$ – wynik dzielenia się wtedy nie zmienia.'
+  - label: 'Krok 2 – Dzielenie liczb całkowitych'
+    eq: '9000 : 18 = 500'
+result: 'Za $90\ \text{zł}$ kupisz w kantorze dokładnie **$500\ \text{CZK}$**.'
 ```
 
 ```callout
@@ -244,12 +269,44 @@ Paragon ze sklepu to nie przypadkowy ciąg cyfr, lecz dokładna tabela mnożenia
 | **RESZTA** | | | **$19{,}70\ \text{zł}$** |
 
 Sprawdźmy po kolei każdą pozycję jak prawdziwi detektywi:
-1. Jabłka: $1{,}5 \cdot 4{,}60 = 4{,}60 + 2{,}30 = 6{,}90\ \text{zł}$ – zgadza się!
-2. Ser żółty: $0{,}25\ \text{kg}$ to dokładnie $250\ \text{g}$ (ćwierć kilograma), więc $36 : 4 = 9{,}00\ \text{zł}$ – zgadza się!
-3. Bułki: $4 \cdot 1{,}40 = 5{,}60\ \text{zł}$ – zgadza się!
-4. Sok z rabatem $-20\%$: $2 \cdot 5{,}50 = 11{,}00\ \text{zł}$, a $20\%$ z $11{,}00\ \text{zł}$ to $2 \cdot 1{,}10 = 2{,}20\ \text{zł}$ – rabat naliczony poprawnie!
-5. Suma: $6{,}90 + 9{,}00 + 5{,}60 + 11{,}00 - 2{,}20 = 32{,}50 - 2{,}20 = 30{,}30\ \text{zł}$.
-6. Reszta z $50\ \text{zł}$: $50{,}00 - 30{,}30 = 19{,}70\ \text{zł}$ (dopełnij do pełnej złotówki: $30{,}30 + 0{,}70 = 31{,}00$, potem $+ 19{,}00 = 50{,}00$).
+
+```derivation
+title: 'Sprawdzamy paragon pozycja po pozycji'
+intro: 'Kontrolujemy kolejno wartość każdego towaru, rabat na sok, końcową sumę oraz resztę z banknotu $50{,}00\ \text{zł}$.'
+steps:
+  - label: 'Krok 1 – Jabłka ($1{,}5\ \text{kg}$ po $4{,}60\ \text{zł/kg}$)'
+    text: 'Jeden kilogram kosztuje $4{,}60\ \text{zł}$, a pół kilograma $2{,}30\ \text{zł}$, więc razem $4{,}60 + 2{,}30$:'
+    eq: '1{,}5 \cdot 4{,}60\ \text{zł} = 6{,}90\ \text{zł}'
+    op: 'Sprawdzamy ser żółty ($0{,}25\ \text{kg}$ po $36{,}00\ \text{zł/kg}$)'
+    why: 'Masa $0{,}25\ \text{kg}$ to dokładnie $250\ \text{g}$, czyli ćwierć kilograma – dzielimy cenę za kilogram przez $4$.'
+  - label: 'Krok 2 – Ser żółty'
+    eq: '36{,}00\ \text{zł} : 4 = 9{,}00\ \text{zł}'
+    op: 'Sprawdzamy koszt $4$ bułek po $1{,}40\ \text{zł}$'
+    why: 'Mnożymy liczbę sztuk przez cenę jednostkową jednej bułki.'
+  - label: 'Krok 3 – Bułki grahamki'
+    eq: '4 \cdot 1{,}40\ \text{zł} = 5{,}60\ \text{zł}'
+    op: 'Sprawdzamy koszt $2$ soków po $5{,}50\ \text{zł}$'
+    why: 'Najpierw obliczamy wartość soków bez promocji, żeby móc policzyć od niej rabat.'
+  - label: 'Krok 4 – Sok jabłkowy (przed rabatem)'
+    eq: '2 \cdot 5{,}50\ \text{zł} = 11{,}00\ \text{zł}'
+    op: 'Liczymy rabat $-20\%$ na sok'
+    why: 'Dziesięć procent z $11{,}00\ \text{zł}$ to $1{,}10\ \text{zł}$, więc $20\%$ to dwa razy tyle.'
+  - label: 'Krok 5 – Rabat na sok'
+    eq: '2 \cdot 1{,}10\ \text{zł} = 2{,}20\ \text{zł}'
+    op: 'Dodajemy wartości wszystkich czterech towarów'
+    why: 'Najpierw sumujemy zakupy przed uwzględnieniem rabatu.'
+  - label: 'Krok 6 – Suma przed rabatem'
+    eq: '6{,}90 + 9{,}00 + 5{,}60 + 11{,}00 = 32{,}50\ \text{zł}'
+    op: 'Odejmujemy naliczony rabat ($2{,}20\ \text{zł}$)'
+    why: 'Rabat zmniejsza kwotę do zapłaty przy kasie.'
+  - label: 'Krok 7 – Suma końcowa (SUMA PLN)'
+    eq: '32{,}50\ \text{zł} - 2{,}20\ \text{zł} = 30{,}30\ \text{zł}'
+    op: 'Sprawdzamy resztę z banknotu $50{,}00\ \text{zł}$'
+    why: 'Dopełniamy najpierw do pełnej złotówki ($30{,}30 + 0{,}70 = 31{,}00$), a potem dodajemy $19{,}00\ \text{zł}$ do $50{,}00\ \text{zł}$.'
+  - label: 'Krok 8 – Kontrola reszty'
+    eq: '50{,}00\ \text{zł} - 30{,}30\ \text{zł} = 19{,}70\ \text{zł}'
+result: 'Wszystkie pozycje, rabat, suma **$30{,}30\ \text{zł}$** i reszta **$19{,}70\ \text{zł}$** na paragonie zgadzają się co do grosza!'
+```
 
 ```callout
 kind: ciekawostka
@@ -274,36 +331,79 @@ cards:
 title: Zadanie 1 – plan oszczędzania Zosi
 prompt: 'Zosia chce kupić słuchawki za $260\ \text{zł}$. Ma już $50\ \text{zł}$ oszczędności. Co miesiąc dostaje $90\ \text{zł}$ kieszonkowego i wydaje $30\ \text{zł}$ na drobne przyjemności. Po ilu miesiącach będzie mogła kupić słuchawki i ile pieniędzy zostanie jej w portfelu po zakupie?'
 hint: 'Oblicz, ile Zosia odkłada w jednym miesiącu ($90 - 30$) i ile złotych jeszcze jej brakuje ($260 - 50$).'
-answer: |-
-  - Brakująca kwota: $260 - 50 = 210\ \text{zł}$.
-  - Miesięczne oszczędności Zosi: $90 - 30 = 60\ \text{zł}$.
-  - Sprawdzamy kolejne miesiące: po $3$ miesiącach uzbiera $3 \cdot 60 = 180\ \text{zł}$ (jeszcze za mało o $30\ \text{zł}$!).
-  - Po **$4$ pełnych miesiącach** uzbiera $4 \cdot 60 = 240\ \text{zł}$ (razem ze skarbonką: $50 + 240 = 290\ \text{zł}$).
-  - Po zakupie słuchawek zostanie jej: $290 - 260 = \mathbf{30\ \text{zł}}$ zapasu!
+steps:
+  - label: 'Krok 1 – Brakująca kwota'
+    eq: '260\ \text{zł} - 50\ \text{zł} = 210\ \text{zł}'
+    op: 'Obliczamy, ile Zosia odkłada co miesiąc'
+    why: 'Od miesięcznego kieszonkowego ($90\ \text{zł}$) odejmujemy miesięczne wydatki ($30\ \text{zł}$).'
+  - label: 'Krok 2 – Miesięczne oszczędności Zosi'
+    eq: '90\ \text{zł} - 30\ \text{zł} = 60\ \text{zł}'
+    op: 'Sprawdzamy, ile Zosia odłoży po $3$ miesiącach'
+    why: 'Mnożymy miesięczne oszczędności przez kolejne liczby miesięcy, żeby trafić w potrzebne $210\ \text{zł}$.'
+  - label: 'Krok 3 – Oszczędności po 3 miesiącach'
+    eq: '3 \cdot 60\ \text{zł} = 180\ \text{zł}'
+    note: 'To jeszcze za mało – brakuje $30\ \text{zł}$ do $210\ \text{zł}$, więc Zosia potrzebuje kolejnego miesiąca.'
+    op: 'Sprawdzamy oszczędności po $4$ pełnych miesiącach'
+    why: 'Po czwartym miesiącu odłożona kwota przekroczy brakujące $210\ \text{zł}$.'
+  - label: 'Krok 4 – Oszczędności po 4 miesiącach'
+    eq: '4 \cdot 60\ \text{zł} = 240\ \text{zł}'
+    op: 'Dodajemy $50\ \text{zł}$, które Zosia miała na początku'
+    why: 'Chcemy poznać całą kwotę, z jaką Zosia pójdzie do sklepu.'
+  - label: 'Krok 5 – Łączna kwota Zosi'
+    eq: '50\ \text{zł} + 240\ \text{zł} = 290\ \text{zł}'
+    op: 'Odejmujemy cenę słuchawek ($260\ \text{zł}$)'
+    why: 'Zostanie kwota zapasu w portfelu po zakupie.'
+  - label: 'Krok 6 – Zapas po zakupie'
+    eq: '290\ \text{zł} - 260\ \text{zł} = 30\ \text{zł}'
+result: 'Zosia kupi słuchawki po **$4$ pełnych miesiącach**, a po zakupie zostanie jej jeszcze **$30\ \text{zł}$** zapasu!'
 ```
 
 ```reveal
 title: Zadanie 2 – wakacje w Pradze i powrót z USA
 prompt: 'Korzystając z tabeli kursów z lekcji ($\text{CZK}$: kupno $0{,}16\ \text{zł}$, sprzedaż $0{,}18\ \text{zł}$; $\text{USD}$: kupno $3{,}90\ \text{zł}$, sprzedaż $4{,}00\ \text{zł}$), oblicz: a) Ile złotych zapłacisz w kantorze za $600\ \text{CZK}$ przed wycieczką do Pragi? b) Wujek wrócił z USA i oddał w kantorze $40\ \text{USD}$. Ile złotych otrzymał?'
 hint: 'Pamiętaj: przed wyjazdem kantor SPRZEDAJE walutę (wyższy kurs), po powrocie kantor KUPUJE walutę (niższy kurs)!'
-answer: |-
-  - a) Kantor sprzedaje korony czeskie po $0{,}18\ \text{zł}$:
-    $$600 \cdot 0{,}18\ \text{zł} = 6 \cdot 18\ \text{zł} = \mathbf{108\ \text{zł}}$$
-  - b) Kantor kupuje dolary amerykańskie po $3{,}90\ \text{zł}$:
-    $$40 \cdot 3{,}90\ \text{zł} = 4 \cdot 39\ \text{zł} = \mathbf{156\ \text{zł}}$$
+steps:
+  - label: 'Krok 1 (a) – Zakup 600 CZK przed wyjazdem'
+    text: 'Kantor sprzedaje korony czeskie po wyższym kursie $0{,}18\ \text{zł}$:'
+    eq: '600 \cdot 0{,}18\ \text{zł}'
+    op: 'Zamieniamy mnożenie na liczby całkowite ($100 \cdot 0{,}18 = 18$)'
+    why: 'Dwa zera z liczby $600$ przesuwają przecinek w $0{,}18$ o $2$ miejsca w prawo, więc liczymy wygodnie $6 \cdot 18$.'
+  - eq: '6 \cdot 18\ \text{zł} = 108\ \text{zł}'
+    op: 'Przechodzimy do podpunktu b) – zwrot $40\ \text{USD}$ po powrocie'
+    why: 'Gdy wujek oddaje dolary, kantor je KUPUJE, więc obowiązuje niższy kurs kupna $3{,}90\ \text{zł}$.'
+  - label: 'Krok 2 (b) – Wymiana 40 USD po powrocie'
+    eq: '40 \cdot 3{,}90\ \text{zł}'
+    op: 'Przesuwamy przecinek o jedno miejsce ($10 \cdot 3{,}90 = 39$)'
+    why: 'Zero z liczby $40$ usuwa przecinek z liczby $3{,}90$, dzięki czemu mnożymy już tylko $4 \cdot 39$.'
+  - eq: '4 \cdot 39\ \text{zł} = 156\ \text{zł}'
+result: 'a) Za $600\ \text{CZK}$ zapłacisz **$108\ \text{zł}$**. b) Wujek otrzymał w kantorze **$156\ \text{zł}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – wykryj błąd na paragonie!
 prompt: 'Mama kupiła: $0{,}8\ \text{kg}$ pomidorów po $8{,}50\ \text{zł/kg}$, $1{,}5\ \text{kg}$ bananów po $6{,}40\ \text{zł/kg}$ oraz $3$ jogurty po $2{,}80\ \text{zł/szt.}$ Na paragonie wydrukowano sumę **$27{,}60\ \text{zł}$**. Sprawdź, czy paragon jest poprawny, czy wkradł się na niego błąd!'
 hint: 'Policz osobno koszt pomidorów, bananów i jogurtów, a potem dodaj wszystkie trzy kwoty.'
-answer: |-
-  - Pomidory: $0{,}8 \cdot 8{,}50 = 6{,}80\ \text{zł}$ (bo $8 \cdot 8{,}5 = 68$, przesuwamy przecinek o $1$ miejsce).
-  - Banany: $1{,}5 \cdot 6{,}40 = 6{,}40 + 3{,}20 = 9{,}60\ \text{zł}$.
-  - Jogurty: $3 \cdot 2{,}80 = 8{,}40\ \text{zł}$.
-  - Prawidłowa suma: $6{,}80 + 9{,}60 + 8{,}40 = \mathbf{24{,}80\ \text{zł}}$!
-
-  **Wniosek:** Na paragonie jest błąd o $27{,}60 - 24{,}80 = \mathbf{2{,}80\ \text{zł}}$ (wygląda na to, że kasjer przypadkiem nabił **cztery** jogurty zamiast trzech!). Warto natychmiast podejść do kasy i wyjaśnić pomyłkę.
+steps:
+  - label: 'Krok 1 – Koszt pomidorów'
+    text: 'Mnożymy $8 \cdot 8{,}5 = 68$ i przesuwamy przecinek o jedno miejsce w lewo:'
+    eq: '0{,}8 \cdot 8{,}50\ \text{zł} = 6{,}80\ \text{zł}'
+    op: 'Obliczamy koszt bananów ($1{,}5\ \text{kg}$)'
+    why: 'Jeden kilogram kosztuje $6{,}40\ \text{zł}$, a pół kilograma $3{,}20\ \text{zł}$, więc dodajemy $6{,}40 + 3{,}20$.'
+  - label: 'Krok 2 – Koszt bananów'
+    eq: '1{,}5 \cdot 6{,}40\ \text{zł} = 9{,}60\ \text{zł}'
+    op: 'Obliczamy koszt trzech jogurtów'
+    why: 'Mnożymy liczbę sztuk ($3$) przez cenę jednego jogurtu ($2{,}80\ \text{zł}$).'
+  - label: 'Krok 3 – Koszt trzech jogurtów'
+    eq: '3 \cdot 2{,}80\ \text{zł} = 8{,}40\ \text{zł}'
+    op: 'Sumujemy koszty wszystkich trzech pozycji'
+    why: 'Dostaniemy prawidłową kwotę, którą powinna pokazać kasa.'
+  - label: 'Krok 4 – Prawidłowa suma zakupów'
+    eq: '6{,}80 + 9{,}60 + 8{,}40 = 24{,}80\ \text{zł}'
+    op: 'Porównujemy wynik z sumą wydrukowaną na paragonie ($27{,}60\ \text{zł}$)'
+    why: 'Odejmując prawdziwą sumę od kwoty z paragonu, sprawdzimy dokładną wielkość błędu.'
+  - label: 'Krok 5 – Wielkość błędu na paragonie'
+    eq: '27{,}60\ \text{zł} - 24{,}80\ \text{zł} = 2{,}80\ \text{zł}'
+result: 'Na paragonie jest błąd o **$2{,}80\ \text{zł}$** (wygląda na to, że kasjer przypadkiem nabił **cztery** jogurty zamiast trzech!). Warto od razu podejść do kasy i wyjaśnić pomyłkę.'
 ```
 
 ## Sprawdź się
@@ -318,7 +418,7 @@ questions:
       - text: '$126{,}00\ \text{zł}$'
         feedback: 'Użyto kursu KUPNA! Gdy to Ty chcesz dostać euro, kantor je SPRZEDAJE, więc obowiązuje wyższy kurs $4{,}35\ \text{zł}$.'
       - text: '$129{,}00\ \text{zł}$'
-        feedback: 'Sprawdź mnożenie: $30 \cdot 4{,}35 = 3 \cdot 43{,}5 = 120 + 10{,}5 = 130{,}50\ \text{zł}$.'
+        feedback: 'Sprawdź mnożenie: $30 \cdot 4{,}35$ to tyle samo co $3 \cdot 43{,}5$, czyli $130{,}50\ \text{zł}$.'
       - text: '$135{,}00\ \text{zł}$'
         feedback: '$30 \cdot 4{,}50 = 135\ \text{zł}$, a tutaj kurs wynosi $4{,}35\ \text{zł}$.'
     explanation: 'Kantor sprzedaje euro po $4{,}35\ \text{zł}$, więc za $30\ \text{EUR}$ zapłacisz $30 \cdot 4{,}35 = 130{,}50\ \text{zł}$.'
@@ -354,7 +454,20 @@ questions:
         feedback: 'Sprawdź dokładne dzielenie: $150 - 115 = 35\ \text{zł}$ miesięcznie, a $140 : 35 = 4$.'
       - text: '$1$ miesiąc'
         feedback: 'Antek nie odkłada całych $150\ \text{zł}$, bo $115\ \text{zł}$ wydaje!'
-    explanation: 'Miesięczne oszczędności to $150 - 115 = 35\ \text{zł}$. Czas oszczędzania: $140 : 35 = 4$ miesiące.'
+    explanation: |
+      Najpierw obliczamy miesięczne oszczędności Antka:
+
+      $$
+      150\ \text{zł} - 115\ \text{zł} = 35\ \text{zł}
+      $$
+
+      Następnie dzielimy cenę piłki przez miesięczne oszczędności:
+
+      $$
+      140 : 35 = 4
+      $$
+
+      Antek uzbiera na piłkę w $4$ miesiące.
   - question: 'Kupujesz w sklepie zakupy za $34{,}65\ \text{zł}$ i płacisz banknotem $50\ \text{zł}$. Jaką resztę należy otrzymać?'
     options:
       - text: '$15{,}35\ \text{zł}$'
@@ -365,7 +478,18 @@ questions:
         feedback: 'Do pełnej złotówki brakuje $100 - 65 = 35\ \text{gr}$, nie $45\ \text{gr}$!'
       - text: '$14{,}35\ \text{zł}$'
         feedback: 'Sprawdź: $34{,}65 + 0{,}35 = 35{,}00$, a $50 - 35 = 15\ \text{zł}$. Razem $15{,}35\ \text{zł}$.'
-    explanation: 'Dopełniamy do pełnej złotówki ($+0{,}35\ \text{zł}$ do $35\ \text{zł}$), a potem do $50\ \text{zł}$ ($+15\ \text{zł}$). Razem $15{,}35\ \text{zł}$.'
+    explanation: |
+      Dopełniamy najpierw do pełnej złotówki ($35{,}00\ \text{zł}$), a potem do $50{,}00\ \text{zł}$:
+
+      $$
+      34{,}65\ \text{zł} + 0{,}35\ \text{zł} = 35{,}00\ \text{zł}
+      $$
+
+      $$
+      50{,}00\ \text{zł} - 35{,}00\ \text{zł} = 15{,}00\ \text{zł}
+      $$
+
+      Łączna reszta wynosi $0{,}35\ \text{zł} + 15{,}00\ \text{zł} = 15{,}35\ \text{zł}$.
 ```
 
 ## Podsumowanie

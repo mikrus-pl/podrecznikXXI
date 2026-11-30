@@ -38,7 +38,20 @@ questions:
       - text: '$W = 14,\ K = 21,\ S = 7$'
         feedback: '$7$ to tylko ściany boczne – dodaj jeszcze dwie podstawy!'
       - text: '$W = 14,\ K = 14,\ S = 9$'
-    explanation: 'Dla $n = 7$ w graniastosłupie mamy $W = 2 \cdot 7 = 14$, $K = 3 \cdot 7 = 21$ oraz $S = 7 + 2 = 9$.'
+    explanation: |
+      Dla graniastosłupa o podstawie $n$-kątnej ($n = 7$) obliczamy osobno każdą wielkość:
+
+      $$
+      W = 2 \cdot 7 = 14
+      $$
+
+      $$
+      K = 3 \cdot 7 = 21
+      $$
+
+      $$
+      S = 7 + 2 = 9
+      $$
   - question: 'Która z poniższych brył NIE jest wielościanem?'
     options:
       - text: 'Walec'
@@ -58,7 +71,24 @@ questions:
       - text: 'Podstawą jest pięciokąt, a ostrosłup ma $15$ krawędzi'
         feedback: '$15$ krawędzi ma graniastosłup pięciokątny. Ostrosłup ma $2n = 10$ krawędzi.'
       - text: 'Podstawą jest czworokąt, a ostrosłup ma $8$ krawędzi'
-    explanation: 'W ostrosłupie $W = n + 1 = 6$, skąd $n = 5$ (pięciokąt). Liczba krawędzi to $K = 2n = 10$.'
+    explanation: |
+      W ostrosłupie jeden wierzchołek jest na górze, a pozostałe w podstawie:
+
+      $$
+      n + 1 = 6
+      $$
+
+      Odejmujemy $1$ od obu stron, więc podstawą jest pięciokąt:
+
+      $$
+      n = 5
+      $$
+
+      Liczba wszystkich krawędzi ostrosłupa wynosi:
+
+      $$
+      K = 2 \cdot 5 = 10
+      $$
   - question: 'Siatka graniastosłupa prostego składa się z dwóch przystających trójkątów o bokach $3\ \text{cm}$, $4\ \text{cm}$ i $5\ \text{cm}$ oraz trzech prostokątów o wysokości $10\ \text{cm}$. Jakie jest łączne pole tych trzech prostokątów (powierzchni bocznej)?'
     options:
       - text: '$120\ \text{cm}^2$'
@@ -68,7 +98,18 @@ questions:
       - text: '$132\ \text{cm}^2$'
         feedback: '$132\ \text{cm}^2$ to pole całkowite razem z dwoma trójkątami (po $6\ \text{cm}^2$), a pytanie dotyczy tylko trzech prostokątów!'
       - text: '$100\ \text{cm}^2$'
-    explanation: 'Trzy prostokąty mają szerokości $3\ \text{cm}$, $4\ \text{cm}$, $5\ \text{cm}$ i wspólną wysokość $10\ \text{cm}$: $(3 + 4 + 5) \cdot 10 = 120\ \text{cm}^2$.'
+    explanation: |
+      Trzy prostokąty tworzą jeden długi pasek o szerokości równej obwodowi podstawy:
+
+      $$
+      3 + 4 + 5 = 12\ \text{cm}
+      $$
+
+      Mnożymy obwód podstawy przez wspólną wysokość $10\ \text{cm}$:
+
+      $$
+      12 \cdot 10 = 120\ \text{cm}^2
+      $$
   - question: 'Jakie jest pole powierzchni całkowitej zamkniętego prostopadłościanu o krawędziach $8\ \text{cm}$, $5\ \text{cm}$ i $3\ \text{cm}$?'
     options:
       - text: '$158\ \text{cm}^2$'
@@ -78,18 +119,48 @@ questions:
       - text: '$120\ \text{cm}^2$'
         feedback: '$8 \cdot 5 \cdot 3 = 120\ \text{cm}^3$ to objętość, a nie pole powierzchni!'
       - text: '$148\ \text{cm}^2$'
-    explanation: 'Obliczamy $P_c = 2 \cdot (8 \cdot 5 + 8 \cdot 3 + 5 \cdot 3) = 2 \cdot (40 + 24 + 15) = 2 \cdot 79 = 158\ \text{cm}^2$.'
+    explanation: |
+      Najpierw obliczamy pola trzech różnych ścian prostopadłościanu:
+
+      $$
+      8 \cdot 5 + 8 \cdot 3 + 5 \cdot 3 = 40 + 24 + 15 = 79\ \text{cm}^2
+      $$
+
+      Każda ściana występuje dwukrotnie, więc mnożymy wynik przez $2$:
+
+      $$
+      P_c = 2 \cdot 79 = 158\ \text{cm}^2
+      $$
   - question: 'Akwarium bez pokrywy ma długość $8\ \text{dm}$, szerokość $4\ \text{dm}$ i wysokość $5\ \text{dm}$. Ile decymetrów kwadratowych szkła potrzeba na jego sklejenie (dno i cztery ścianki boczne)?'
     options:
       - text: '$152\ \text{dm}^2$'
         correct: true
       - text: '$184\ \text{dm}^2$'
-        feedback: '$184\ \text{dm}^2$ to pole zamkniętego akwarium z pokrywą. Odejmij górną ścianę ($32\ \text{dm}^2$)! '
+        feedback: '$184\ \text{dm}^2$ to pole zamkniętego akwarium z pokrywą. Odejmij górną ścianę ($32\ \text{dm}^2$)!'
       - text: '$120\ \text{dm}^2$'
         feedback: 'Dodaj jeszcze szklane dno ($8 \cdot 4 = 32\ \text{dm}^2$)!'
       - text: '$160\ \text{dm}^2$'
         feedback: '$8 \cdot 4 \cdot 5 = 160\ \text{dm}^3$ to pojemność w litrach, nie powierzchnia szkła!'
-    explanation: 'Dno ma pole $8 \cdot 4 = 32\ \text{dm}^2$, a ściany boczne $2 \cdot (8 \cdot 5) + 2 \cdot (4 \cdot 5) = 80 + 40 = 120\ \text{dm}^2$. Razem $152\ \text{dm}^2$.'
+    explanation: |
+      Obliczamy osobno pole dna oraz pole czterech ścian bocznych:
+
+      $$
+      P_{\text{dna}} = 8 \cdot 4 = 32\ \text{dm}^2
+      $$
+
+      $$
+      P_b = 2 \cdot (8 \cdot 5) + 2 \cdot (4 \cdot 5)
+      $$
+
+      $$
+      P_b = 80 + 40 = 120\ \text{dm}^2
+      $$
+
+      Dodajemy oba wyniki:
+
+      $$
+      32 + 120 = 152\ \text{dm}^2
+      $$
   - question: 'W prostopadłościennym zbiorniku o podstawie $6\ \text{dm}$ na $5\ \text{dm}$ i wysokości $4\ \text{dm}$ znajduje się woda sięgająca do wysokości $3\ \text{dm}$. Ile litrów wody jest w tym zbiorniku?'
     options:
       - text: '$90\ \text{l}$'
@@ -99,7 +170,14 @@ questions:
       - text: '$900\ \text{l}$'
         feedback: 'Jeden decymetr sześcienny to dokładnie $1$ litr, więc $90\ \text{dm}^3 = 90\ \text{l}$.'
       - text: '$30\ \text{l}$'
-    explanation: 'Objętość samej wody to $6 \cdot 5 \cdot 3 = 90\ \text{dm}^3$, czyli dokładnie $90$ litrów.'
+    explanation: |
+      Liczymy objętość samej wody (używamy wysokości $3\ \text{dm}$):
+
+      $$
+      V = 6 \cdot 5 \cdot 3 = 90\ \text{dm}^3
+      $$
+
+      Ponieważ $1\ \text{dm}^3 = 1\ \text{l}$, w zbiorniku jest dokładnie $90$ litrów wody.
   - question: 'Z drewnianego sześcianu o krawędzi $5\ \text{cm}$ wycięto na wylot kwadratowy tunel o przekroju $1\ \text{cm} \times 1\ \text{cm}$ i długości $5\ \text{cm}$. Jaką objętość ma powstała bryła?'
     options:
       - text: '$120\ \text{cm}^3$'
@@ -108,7 +186,22 @@ questions:
         feedback: 'Tunel przechodzi przez całą kostkę (ma długość $5\ \text{cm}$), więc jego objętość to $1 \cdot 1 \cdot 5 = 5\ \text{cm}^3$, a nie $1\ \text{cm}^3$!'
       - text: '$100\ \text{cm}^3$'
       - text: '$130\ \text{cm}^3$'
-    explanation: 'Pełny sześcian ma objętość $5^3 = 125\ \text{cm}^3$, a wycięty tunel $1 \cdot 1 \cdot 5 = 5\ \text{cm}^3$. Pozostaje $125 - 5 = 120\ \text{cm}^3$.'
+    explanation: |
+      Obliczamy objętość pełnego sześcianu oraz wyciętego tunelu:
+
+      $$
+      V_{\text{sześcianu}} = 5^3 = 125\ \text{cm}^3
+      $$
+
+      $$
+      V_{\text{tunelu}} = 1 \cdot 1 \cdot 5 = 5\ \text{cm}^3
+      $$
+
+      Odejmujemy objętość tunelu:
+
+      $$
+      125 - 5 = 120\ \text{cm}^3
+      $$
   - question: 'Zbiornik na wodę ma pojemność $1{,}6\ \text{m}^3$. Ile pełnych kanistrów o pojemności $20\ \text{l}$ można napełnić wodą z tego pełnego zbiornika?'
     options:
       - text: '$80$ kanistrów'
@@ -118,7 +211,18 @@ questions:
       - text: '$800$ kanistrów'
         feedback: 'Sprawdź dzielenie: $1600 : 20 = 160 : 2 = 80$.'
       - text: '$32$ kanistry'
-    explanation: 'Zamieniamy na litry: $1{,}6\ \text{m}^3 = 1600\ \text{l}$. Liczba kanistrów wynosi $1600 : 20 = 80$.'
+    explanation: |
+      Najpierw zamieniamy metry sześcienne na litry ($1\ \text{m}^3 = 1000\ \text{l}$):
+
+      $$
+      1{,}6\ \text{m}^3 = 1600\ \text{l}
+      $$
+
+      Dzielimy pojemność zbiornika przez pojemność jednego kanistra:
+
+      $$
+      1600 : 20 = 80
+      $$
 ```
 
 ## Część 2: Dwa zadania otwarte na dokładkę
@@ -129,25 +233,47 @@ Sprawdź, czy poradzisz sobie także bez gotowych podpowiedzi A–D!
 title: Zadanie otwarte A – dwa sześciany
 prompt: 'Mały sześcian ma krawędź $3\ \text{cm}$, a duży sześcian ma krawędź $6\ \text{cm}$. Ile małych kostek zmieściłoby się (po przetopieniu lub ułożeniu) w dużym sześcianie?'
 hint: 'Oblicz objętość obu sześcianów albo skorzystaj ze skali krawędzi ($6 : 3 = 2$).'
-answer: |-
-  - Objętość małego sześcianu: $3^3 = 27\ \text{cm}^3$.
-  - Objętość dużego sześcianu: $6^3 = 216\ \text{cm}^3$.
-  - Iloraz: $216 : 27 = 8$.
-
-  Szybszy sposób: krawędź jest $2$ razy dłuższa, więc zmieści się $2 \cdot 2 \cdot 2 = 8$ małych kostek!
+steps:
+  - label: 'Krok 1 – Objętość małego sześcianu'
+    eq: 'V_1 = 3^3 = 27\ \text{cm}^3'
+    op: 'Obliczamy objętość dużego sześcianu o krawędzi $6\ \text{cm}$'
+    why: 'Porównanie obu objętości pokaże, ile razy większa jest duża kostka.'
+  - label: 'Krok 2 – Objętość dużego sześcianu'
+    eq: 'V_2 = 6^3 = 216\ \text{cm}^3'
+    op: 'Dzielimy objętość dużego sześcianu przez objętość małego'
+    why: 'Iloraz mówi dokładnie, ile małych sześcianów zmieści się w dużym.'
+  - label: 'Krok 3 – Liczba małych kostek'
+    eq: '216 : 27 = 8'
+    note: 'Szybszy sposób: krawędź jest $2$ razy dłuższa ($6 : 3 = 2$), więc wzdłuż długości, szerokości i wysokości zmieszczą się po $2$ kostki, czyli $2 \cdot 2 \cdot 2 = 8$ małych kostek!'
+result: 'W dużym sześcianie zmieści się dokładnie **$8$ małych kostek**.'
 ```
 
 ```reveal
 title: Zadanie otwarte B – tapetowanie ścian pokoju
 prompt: 'Pokój ma długość $4\ \text{m}$, szerokość $3\ \text{m}$ i wysokość $2{,}5\ \text{m}$. Chcemy wytapetować wyłącznie cztery ściany (bez sufitu i podłogi), pomijając drzwi i okno o łącznej powierzchni $3\ \text{m}^2$. Ile metrów kwadratowych tapety należy położyć?'
 hint: 'Policz pola dwóch ścian $4\ \text{m} \times 2{,}5\ \text{m}$ oraz dwóch ścian $3\ \text{m} \times 2{,}5\ \text{m}$, a potem odejmij $3\ \text{m}^2$.'
-answer: |-
-  - Dwie dłuższe ściany: $2 \cdot (4 \cdot 2{,}5) = 2 \cdot 10 = 20\ \text{m}^2$.
-  - Dwie krótsze ściany: $2 \cdot (3 \cdot 2{,}5) = 2 \cdot 7{,}5 = 15\ \text{m}^2$.
-  - Łącznie ściany: $20 + 15 = 35\ \text{m}^2$.
-  - Po odjęciu okna i drzwi: $35 - 3 = 32\ \text{m}^2$.
-
-  Należy położyć $32\ \text{m}^2$ tapety.
+steps:
+  - label: 'Krok 1 – Dwie dłuższe ściany (4 m × 2,5 m)'
+    eq: '2 \cdot (4 \cdot 2{,}5) = 2 \cdot 10'
+    op: 'Obliczamy iloczyn ($2 \cdot 10$)'
+    why: 'Jedna dłuższa ściana ma pole $10\ \text{m}^2$, więc dwie identyczne dają $20\ \text{m}^2$.'
+  - eq: 'P_1 = 20\ \text{m}^2'
+    op: 'Obliczamy pole dwóch krótszych ścian ($3\ \text{m} \times 2{,}5\ \text{m}$)'
+    why: 'Tapetujemy wszystkie cztery ściany boczne, bez podłogi i sufitu.'
+  - label: 'Krok 2 – Dwie krótsze ściany (3 m × 2,5 m)'
+    eq: '2 \cdot (3 \cdot 2{,}5) = 2 \cdot 7{,}5'
+    op: 'Obliczamy iloczyn ($2 \cdot 7{,}5$)'
+    why: 'Każda krótsza ściana ma $7{,}5\ \text{m}^2$, więc obie razem dają $15\ \text{m}^2$.'
+  - eq: 'P_2 = 15\ \text{m}^2'
+    op: 'Sumujemy powierzchnię wszystkich czterech ścian'
+    why: 'Najpierw poznajemy pełne pole boczne pokoju.'
+  - label: 'Krok 3 – Łączna powierzchnia ścian'
+    eq: '20 + 15 = 35\ \text{m}^2'
+    op: 'Odejmujemy powierzchnię okna i drzwi ($3\ \text{m}^2$)'
+    why: 'Okna i drzwi nie tapetujemy, więc ich pole trzeba odjąć.'
+  - label: 'Krok 4 – Powierzchnia do wytapetowania'
+    eq: '35 - 3 = 32\ \text{m}^2'
+result: 'Należy położyć **$32\ \text{m}^2$** tapety.'
 ```
 
 ## Podsumowanie i samoocena

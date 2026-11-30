@@ -201,14 +201,33 @@ events:
 title: 'Zadanie 1 – Sprawdzenie prawa zachowania masy'
 prompt: 'W zamkniętym naczyniu zmieszano roztwór zawierający $10{,}6\ \text{g}$ węglanu sodu z roztworem zawierającym $11{,}1\ \text{g}$ chlorku wapnia. Wytrącił się biały osad węglanu wapnia o masie $10{,}0\ \text{g}$ oraz powstał rozpuszczony w wodzie chlorek sodu. Jaka była masa powstałego chlorku sodu?'
 hint: 'Zastosuj równanie $m_{\text{substratów}} = m_{\text{produktów}}$. Najpierw zsumuj masy obu substratów!'
-answer: 'Łączna masa substratów wynosi $10{,}6\ \text{g} + 11{,}1\ \text{g} = 21{,}7\ \text{g}$. Zgodnie z prawem zachowania masy łączna masa produktów również wynosi $21{,}7\ \text{g}$. Zatem masa chlorku sodu to $21{,}7\ \text{g} - 10{,}0\ \text{g} = 11{,}7\ \text{g}$.'
+steps:
+  - label: 'Krok 1 – Łączna masa substratów'
+    eq: 'm_{\text{substratów}} = 10{,}6\ \text{g} + 11{,}1\ \text{g} = 21{,}7\ \text{g}'
+    op: 'Korzystamy z prawa zachowania masy i odejmujemy masę osadu $\text{CaCO}_3$'
+    why: 'W zamkniętym naczyniu łączna masa produktów równa się łącznej masie substratów ($21{,}7\ \text{g}$), więc masa chlorku sodu to reszta po odjęciu $10{,}0\ \text{g}$.'
+  - label: 'Krok 2 – Masa powstałego chlorku sodu'
+    eq: 'm_{\text{NaCl}} = 21{,}7\ \text{g} - 10{,}0\ \text{g} = 11{,}7\ \text{g}'
+result: 'Masa powstałego chlorku sodu wynosi **$11{,}7\ \text{g}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – Nadmiar jednego ze składników'
 prompt: 'W tlenku miedzi(II) ($\text{CuO}$) stosunek masowy miedzi do tlenu wynosi $m_{\text{Cu}} : m_{\text{O}} = 4 : 1$. Do ogrzewanej kolby wprowadzono $8\ \text{g}$ miedzi i $5\ \text{g}$ tlenu. Ile gramów tlenku miedzi(II) powstanie i który substrat pozostanie w nadmiarze (w jakiej ilości)?'
 hint: 'Skoro na każde $4\ \text{g}$ miedzi przypada dokładnie $1\ \text{g}$ tlenu, oblicz, ile tlenu potrzebuje $8\ \text{g}$ miedzi.'
-answer: 'Na $8\ \text{g}$ miedzi (czyli $2 \cdot 4\ \text{g}$) potrzeba dokładnie $2 \cdot 1\ \text{g} = 2\ \text{g}$ tlenu. Powstanie $8\ \text{g} + 2\ \text{g} = 10\ \text{g}$ tlenku miedzi(II). W nadmiarze pozostanie **tlen** w ilości $5\ \text{g} - 2\ \text{g} = 3\ \text{g}$.'
+steps:
+  - label: 'Krok 1 – Masa tlenu potrzebna dla $8\ \text{g}$ miedzi'
+    text: 'Na każde $4\ \text{g}$ miedzi przypada $1\ \text{g}$ tlenu, a $8\ \text{g}$ miedzi to dwie takie porcje ($8 : 4 = 2$):'
+    eq: 'm_{\text{O, zużyty}} = 2 \cdot 1\ \text{g} = 2\ \text{g}'
+    op: 'Sumujemy masy przereagowanej miedzi i tlenu'
+    why: 'Do produktu wchodzi wyłącznie ta część substratów, która rzeczywiście ze sobą przereagowała.'
+  - label: 'Krok 2 – Masa powstałego tlenku miedzi(II)'
+    eq: 'm_{\text{CuO}} = 8\ \text{g} + 2\ \text{g} = 10\ \text{g}'
+    op: 'Odejmujemy zużyty tlen od ilości tlenu wprowadzonej do kolby ($5\ \text{g}$)'
+    why: 'Tlenu było więcej niż potrzeba ($5\ \text{g} > 2\ \text{g}$), więc różnica pozostanie w kolbie jako nieprzereagowany nadmiar.'
+  - label: 'Krok 3 – Masa nieprzereagowanego tlenu'
+    eq: 'm_{\text{O, nadmiar}} = 5\ \text{g} - 2\ \text{g} = 3\ \text{g}'
+result: 'Powstanie **$10\ \text{g}$ tlenku miedzi(II)**, a w nadmiarze pozostanie **$3\ \text{g}$ tlenu**.'
 ```
 
 ```reveal
@@ -244,7 +263,16 @@ questions:
         correct: true
       - text: '$24\ \text{g}$'
         feedback: 'Nie mnożymy mas substratów, tylko je sumujemy.'
-    explanation: 'Zgodnie z prawem zachowania masy $m_{\text{MgO}} = m_{\text{Mg}} + m_{\text{O}_2} = 6\ \text{g} + 4\ \text{g} = 10\ \text{g}$.'
+    explanation: |
+      Zgodnie z prawem zachowania masy masa produktu równa się sumie mas przereagowanych substratów:
+
+      $$
+      m_{\text{MgO}} = m_{\text{Mg}} + m_{\text{O}_2}
+      $$
+
+      $$
+      m_{\text{MgO}} = 6\ \text{g} + 4\ \text{g} = 10\ \text{g}
+      $$
   - question: 'Co głosi prawo stałości składu związku chemicznego sformułowane przez Josepha Prousta?'
     options:
       - text: 'Każdą mieszaninę można sporządzić tylko w jednym określonym stosunku masowym.'
@@ -266,7 +294,18 @@ questions:
         correct: true
       - text: '$26\ \text{g}$'
         feedback: 'Sprawdź proporcję: $1 + 8 = 9$ równych części, z których $8$ przypada na tlen.'
-    explanation: 'Stosunek $1 : 8$ oznacza razem $1 + 8 = 9$ części. Skoro $9$ części to $27\ \text{g}$, to jedna część wynosi $3\ \text{g}$ (wodór), a $8$ części to $8 \cdot 3\ \text{g} = 24\ \text{g}$ (tlen).'
+    explanation: |
+      Stosunek $1 : 8$ oznacza łącznie $1 + 8 = 9$ równych części. Wyznaczamy masę jednej części:
+
+      $$
+      m_{1\ \text{części}} = 27\ \text{g} : 9 = 3\ \text{g}
+      $$
+
+      Tlen stanowi $8$ takich części:
+
+      $$
+      m_{\text{O}} = 8 \cdot 3\ \text{g} = 24\ \text{g}
+      $$
   - question: 'Dlaczego zardzewiały gwóźdź żelazny jest cięższy niż taki sam nowy gwóźdź przed rdzewieniem?'
     options:
       - text: 'Ponieważ podczas rdzewienia powstają nowe atomy żelaza.'

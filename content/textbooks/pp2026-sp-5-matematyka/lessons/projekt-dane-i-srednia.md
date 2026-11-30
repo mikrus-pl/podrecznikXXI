@@ -45,7 +45,7 @@ done: Mamy plan – możemy zaczynać badanie!
 ```callout
 kind: wskazowka
 title: Jak mądrze używać kalkulatora przy prawdziwych danych?
-text: 'Kalkulator świetnie oszczędza czas, gdy dodajesz siedem rzeczywistych odczytów z licznika (np. $482{,}6 + 451{,}3 + \dots$) albo mnożysz przez $52$ tygodnie i cenę wody. **Złota zasada badacza:** zawsze oszacuj wynik przed wciśnięciem `=`. Jeśli Twoje dzienne wyniki leżą między $370\text{ l}$ a $510\text{ l}$, to średnia MUSI wypaść gdzieś w okolicach $420\text{–}450\text{ l}$. Jeśli na ekranie wyskoczy $2940$, od razu wiesz, że zapomniano podzielić sumę przez $7$!'
+text: 'Kalkulator świetnie oszczędza czas, gdy dodajesz siedem rzeczywistych odczytów z licznika (np. $482{,}6 + 451{,}3 + \dots$) albo mnożysz przez $52$ tygodnie i cenę wody. **Złota zasada badacza:** zawsze oszacuj wynik przed wciśnięciem `=`. Jeśli Twoje dzienne wyniki leżą między $370\text{ l}$ a $510\text{ l}$, to średnia MUSI wypaść gdzieś w okolicach $420$–$450\text{ l}$. Jeśli na ekranie wyskoczy $2940$, od razu wiesz, że zapomniano podzielić sumę przez $7$!'
 ```
 
 ## Przykładowe wyniki grupy Stasia (czteroosobowa rodzina)
@@ -138,21 +138,71 @@ Przećwicz na danych z projektu Stasia, Poli i Filipa obliczenia, które potem w
 title: Zadanie projektowe 1 – roczna oszczędność w litrach, m³ i złotówkach
 prompt: 'Rodzina Stasia zaoszczędziła $630\text{ litrów}$ wody w jeden tydzień. Przyjmijmy, że utrzyma te nawyki przez cały rok ($52$ tygodnie), a cena $1\text{ m}^3$ wody wraz ze ściekami wynosi $14{,}50\text{ zł}$. (a) Ile litrów i ile metrów sześciennych wody zaoszczędzi rodzina w ciągu roku? (b) Ile złotych zostanie w domowym budżecie po roku?'
 hint: '(a) Pomnóż $52 \cdot 630$, a potem podziel wynik przez $1000$, bo $1\text{ m}^3 = 1000\text{ l}$. (b) Pomnóż liczbę metrów sześciennych przez $14{,}50\text{ zł}$ (użyj kalkulatora i sprawdź szacunkiem: ok. $33 \cdot 15$).'
-answer: '(a) Roczna oszczędność wody: $52 \cdot 630\text{ l} = \mathbf{32\,760\text{ litrów}}$. Zamieniamy na metry sześcienne: $32\,760 : 1000 = \mathbf{32{,}76\text{ m}^3}$ (to ponad $160$ pełnych wanien wody!). (b) Oszczędność finansowa: $32{,}76 \cdot 14{,}50\text{ zł} = \mathbf{475{,}02\text{ zł}}$. *Sprawdzenie szacunkiem:* $33 \cdot 15 = 495\text{ zł}$ – wynik $475{,}02\text{ zł}$ ma idealny rząd wielkości!'
+steps:
+  - label: 'Podpunkt a) – Roczna oszczędność w litrach'
+    eq: '52 \cdot 630\text{ l} = 32\,760\text{ l}'
+    op: 'Zamieniamy litry na metry sześcienne (dzielimy przez $1000$)'
+    why: 'Jeden metr sześcienny to dokładnie $1000$ litrów ($1\text{ m}^3 = 1000\text{ l}$).'
+  - label: 'Podpunkt a) – Roczna oszczędność w metrach sześciennych'
+    eq: '32\,760 : 1000 = 32{,}76\text{ m}^3'
+    note: 'To ponad $160$ pełnych wanien wody!'
+  - label: 'Podpunkt b) – Oszczędność w domowym budżecie'
+    eq: '32{,}76 \cdot 14{,}50\text{ zł} = 475{,}02\text{ zł}'
+    note: 'Sprawdzenie szacunkiem: $33 \cdot 15 = 495\text{ zł}$ – wynik $475{,}02\text{ zł}$ ma idealny rząd wielkości!'
+result: '**Odpowiedź:** a) W ciągu roku rodzina zaoszczędzi **$32\,760\text{ l}$**, czyli **$32{,}76\text{ m}^3$** wody. b) W domowym budżecie zostanie **$475{,}02\text{ zł}$**.'
 ```
 
 ```reveal
 title: Zadanie projektowe 2 – detektyw kapiącego kranu
 prompt: 'Pola zauważyła w szkolnej łazience niedokręcony, kapiący kran. Podstawiła pod niego miarkę i zmierzyła, że przez $15\text{ minut}$ nakapało dokładnie $250\text{ ml}$ wody. Ile litrów wody zmarnuje się z tego jednego kranu w ciągu: (a) $1$ godziny, (b) $1$ doby ($24\text{ godzin}$), (c) $30$-dniowego miesiąca?'
 hint: 'W jednej godzinie mieszczą się cztery kwadranse ($4 \cdot 15\text{ min}$), a $1000\text{ ml} = 1\text{ l}$.'
-answer: '(a) W ciągu $1$ godziny: $4 \cdot 250\text{ ml} = 1000\text{ ml} = \mathbf{1\text{ litr}}$. (b) W ciągu $1$ doby: $24 \cdot 1\text{ l} = \mathbf{24\text{ litry}}$. (c) W ciągu $30$ dni: $30 \cdot 24\text{ l} = \mathbf{720\text{ litrów}}$ (prawie trzy czwarte metra sześciennego czystej wody pitnej z jednego niedokręconego kranu!). Warto natychmiast zgłosić cieknący kran konserwatorowi!'
+steps:
+  - label: 'Podpunkt a) – Woda stracona w 1 godzinę'
+    eq: '4 \cdot 250\text{ ml} = 1000\text{ ml}'
+    op: 'Zamieniamy mililitry na litry'
+    why: 'W jednej godzinie są $4$ kwadranse po $15\text{ min}$, a $1000\text{ ml}$ to dokładnie $1\text{ litr}$.'
+  - eq: '1000\text{ ml} = 1\text{ l}'
+    op: 'Mnożymy godzinny wyciek przez $24$ godziny'
+    why: 'Jedna doba ma $24$ godziny, więc przez całą dobę zmarnuje się $24$ razy więcej wody.'
+  - label: 'Podpunkt b) – Woda stracona w 1 dobę'
+    eq: '24 \cdot 1\text{ l} = 24\text{ l}'
+    op: 'Mnożymy dobowy wyciek przez $30$ dni'
+    why: 'Sprawdzamy łączną stratę wody w całym $30$-dniowym miesiącu.'
+  - label: 'Podpunkt c) – Woda stracona w 30 dni'
+    eq: '30 \cdot 24\text{ l} = 720\text{ l}'
+    note: 'To prawie trzy czwarte metra sześciennego czystej wody pitnej z jednego niedokręconego kranu! Warto natychmiast zgłosić cieknący kran konserwatorowi.'
+result: '**Odpowiedź:** a) **$1\text{ l}$**, b) **$24\text{ l}$**, c) **$720\text{ l}$** wody.'
 ```
 
 ```reveal
 title: Zadanie projektowe 3 – wariant energetyczny (prąd w kWh)
 prompt: 'Grupa Filipa zbadała dzienne zużycie energii elektrycznej w mieszkaniu przez pięć dni roboczych (w kilowatogodzinach, $\text{kWh}$): Pon $7{,}4$, Wt $6{,}8$, Śr $8{,}2$, Czw $7{,}1$, Pt $8{,}0$. Oblicz: (a) średnie dzienne zużycie prądu, (b) średni dzienny koszt energii, jeśli $1\text{ kWh}$ kosztuje $1{,}10\text{ zł}$.'
 hint: 'Dodaj pięć pomiarów (zauważ wygodną parę $6{,}8 + 8{,}2 = 15$!), podziel sumę przez $5$, a potem pomnóż wynik przez $1{,}10\text{ zł}$.'
-answer: '(a) Suma zużycia z $5$ dni: $(6{,}8 + 8{,}2) + (7{,}4 + 7{,}1) + 8{,}0 = 15{,}0 + 14{,}5 + 8{,}0 = 37{,}5\text{ kWh}$. Średnie dzienne zużycie: $37{,}5 : 5 = \mathbf{7{,}5\text{ kWh}}$. (b) Średni dzienny koszt: $7{,}5 \cdot 1{,}10\text{ zł} = 7{,}50 + 0{,}75 = \mathbf{8{,}25\text{ zł}}$.'
+steps:
+  - label: 'Podpunkt a) – Suma zużycia z 5 dni'
+    eq: '7{,}4 + 6{,}8 + 8{,}2 + 7{,}1 + 8{,}0'
+    op: 'Łączymy składniki w wygodne pary'
+    why: 'Para $6{,}8 + 8{,}2$ daje równą liczbę $15{,}0$, a $7{,}4 + 7{,}1$ daje $14{,}5$ – łatwiej dodawać w pamięci.'
+  - eq: '(6{,}8 + 8{,}2) + (7{,}4 + 7{,}1) + 8{,}0'
+    op: 'Obliczamy sumy w nawiasach'
+    why: 'Zastępujemy każdą parę jej prostszą sumą.'
+  - eq: '15{,}0 + 14{,}5 + 8{,}0'
+    op: 'Dodajemy trzy pozostałe liczby'
+    why: 'Otrzymamy łączne zużycie prądu za pięć dni.'
+  - eq: '37{,}5\text{ kWh}'
+    op: 'Dzielimy sumę przez $5$ dni, aby policzyć średnią'
+    why: 'Średnia arytmetyczna to suma wszystkich pomiarów podzielona przez ich liczbę.'
+  - label: 'Podpunkt a) – Średnie dzienne zużycie'
+    eq: '37{,}5\text{ kWh} : 5 = 7{,}5\text{ kWh}'
+  - label: 'Podpunkt b) – Średni dzienny koszt prądu'
+    eq: '7{,}5 \cdot 1{,}10\text{ zł}'
+    op: 'Rozbijamy $1{,}10$ na $1 + 0{,}10$'
+    why: 'Mnożenie przez $1$ daje $7{,}50\text{ zł}$, a przez $0{,}10$ daje dziesiątą część, czyli $0{,}75\text{ zł}$.'
+  - eq: '7{,}50\text{ zł} + 0{,}75\text{ zł}'
+    op: 'Dodajemy oba składniki'
+    why: 'Dostajemy dokładny średni koszt jednego dnia.'
+  - eq: '8{,}25\text{ zł}'
+result: '**Odpowiedź:** a) Średnie dzienne zużycie wynosi **$7{,}5\text{ kWh}$**. b) Średni dzienny koszt energii to **$8{,}25\text{ zł}$**.'
 ```
 
 ## Sprawdź się przed prezentacją projektu
@@ -192,7 +242,18 @@ questions:
         feedback: 'Wtedy wynik byłby znacznie mniejszy od $140$, a nie czterokrotnie większy.'
       - text: 'Kalkulator zaokrąglił wynik do pełnych dziesiątek.'
         feedback: '$580$ to dokładna suma czterech pomiarów – trzeba ją jeszcze podzielić przez $4$ ($580 : 4 = 145\text{ l}$).'
-    explanation: 'Średnia musi leżeć między $139{,}6$ a $151{,}2$. Wynik $580$ to suma wszystkich czterech dni; po podzieleniu przez $4$ otrzymujemy $145\text{ l}$.'
+    explanation: |
+      Średnia musi leżeć między $139{,}6\text{ l}$ a $151{,}2\text{ l}$. Wynik $580$ to dopiero suma czterech dni:
+
+      $$
+      142{,}8 + 151{,}2 + 139{,}6 + 146{,}4 = 580\text{ l}
+      $$
+
+      Aby dostać średnią, trzeba podzielić tę sumę przez $4$:
+
+      $$
+      580 : 4 = 145\text{ l}
+      $$
   - question: 'Co powinno znaleźć się w dobrym raporcie lub plakacie z projektu badawczego? Zaznacz WSZYSTKIE właściwe elementy.'
     multiple: true
     options:

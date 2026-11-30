@@ -85,7 +85,10 @@ kind: uwaga
 title: Średnia prędkość całej trasy to NIE średnia prędkości odcinków!
 text: |-
   Aby obliczyć prędkość średnią całej wycieczki, zawsze dziel **całą przebytą drogę** przez **cały czas podróży (łącznie z postojami!)**:
-  $$v_{\text{śr}} = \frac{s_{\text{całk}}}{t_{\text{całk}}}$$
+
+  $$
+  v_{\text{śr}} = \frac{s_{\text{całk}}}{t_{\text{całk}}}
+  $$
 ```
 
 ### Wykresy inflacji, cen i wynagrodzeń
@@ -143,9 +146,23 @@ parts:
     text: 'Dane ustawione rosnąco. Wyróżniona liczba (albo dwie) to środek szeregu.'
 ```
 
-Wyobraź sobie małą pięcioosobową firmę, w której cztery osoby zarabiają po $5000\text{ zł}$, a właściciel firmy $30\,000\text{ zł}$:
-- **Średnia arytmetyczna:** $\frac{4 \cdot 5000 + 30\,000}{5} = \frac{50\,000}{5} = 10\,000\text{ zł}$. Jedna bardzo wysoka liczba mocno „wyciągnęła” średnią w górę – nikt w firmie tyle nie zarabia!
-- **Mediana (wartość środkowa):** po uporządkowaniu płac rosnąco ($5000, 5000, \mathbf{5000}, 5000, 30\,000$) pośrodku stoi dokładnie **$5000\text{ zł}$**. Mediana jest odporna na pojedyncze skrajne wyniki!
+```derivation
+title: 'Przykład – pensje w pięcioosobowej firmie (średnia kontra mediana)'
+intro: 'W małej firmie cztery osoby zarabiają po $5000\ \text{zł}$, a właściciel firmy $30\,000\ \text{zł}$. Porównujemy obie miary.'
+steps:
+  - label: 'Krok 1 – Suma wszystkich pensji i średnia arytmetyczna'
+    eq: '\bar{x} = \frac{4 \cdot 5000 + 30\,000}{5}'
+    op: 'Obliczamy sumę w liczniku ($20\,000 + 30\,000 = 50\,000$)'
+    why: 'Najpierw dodajemy zarobki wszystkich pięciu osób, a potem dzielimy przez $5$.'
+  - eq: '\bar{x} = \frac{50\,000}{5} = 10\,000\ \text{zł}'
+    note: 'Jedna bardzo wysoka liczba mocno „wyciągnęła” średnią w górę – nikt w firmie tyle nie zarabia!'
+    op: 'Porządkujemy pensje rosnąco i wyznaczamy medianę (wartość środkową)'
+    why: 'Dla nieparzystej liczby danych ($5$) mediana to dokładnie trzecia liczba w szeregu uporządkowanym.'
+  - label: 'Krok 2 – Mediana uporządkowanych pensji'
+    eq: '5000,\quad 5000,\quad \mathbf{5000},\quad 5000,\quad 30\,000'
+    note: 'Pośrodku stoi dokładnie **$5000\ \text{zł}$** – mediana jest odporna na pojedyncze skrajne wyniki!'
+result: 'Średnia wynosi **$10\,000\ \text{zł}$**, natomiast mediana **$5000\ \text{zł}$** i znacznie lepiej oddaje typową pensję w firmie.'
+```
 
 ```callout
 kind: zapamietaj
@@ -206,7 +223,11 @@ parts:
 
 - **Reguła mnożenia:** jeśli pierwszy element pary wybieramy na $m$ sposobów, a drugi (niezależnie) na $n$ sposobów, to łącznie istnieje **$m \cdot n$** różnych par. Przy tworzeniu liczb dwucyfrowych pamiętaj, że **cyfra dziesiątek nie może być zerem**, a przy zapisie „o różnych cyfrach” liczba wyborów na drugim miejscu zmniejsza się o $1$.
 - **Prawdopodobieństwo zdarzenia $A$:**
-  $$P(A) = \frac{\text{liczba wyników sprzyjających zdarzeniu } A}{\text{liczba wszystkich możliwych wyników}}$$
+
+  $$
+  P(A) = \frac{\text{liczba wyników sprzyjających zdarzeniu } A}{\text{liczba wszystkich możliwych wyników}}
+  $$
+
   Ten wzór stosujemy, gdy wszystkie wyniki są jednakowo prawdopodobne. Zawsze zachodzi $0 \le P(A) \le 1$. Zdarzenie niemożliwe ma prawdopodobieństwo $0$, a zdarzenie pewne – równe $1$. Przy dwukrotnym rzucie kostką wszystkich par wyników jest zawsze $6 \cdot 6 = 36$.
 
 ## Zadanie interdyscyplinarne: energia słoneczna i ślad węglowy
@@ -217,29 +238,39 @@ Matematyka świetnie łączy się z fizyką, geografią i troską o klimat. Rodz
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Produkcja energii [kWh]** | $120$ | $360$ | $600$ | $720$ | $420$ | $180$ |
 
-Przyjmijmy typowe dla Polski wskaźniki: każda $1\text{ kWh}$ czystej energii z paneli słonecznych pozwala uniknąć emisji **$0{,}7\text{ kg}$ dwutlenku węgla ($\text{CO}_2$)** z elektrowni konwencjonalnych oraz daje średnio **$1{,}10\text{ zł}$** oszczędności na rachunku za prąd.
+Przyjmijmy typowe dla Polski wskaźniki: każda $1\ \text{kWh}$ czystej energii z paneli słonecznych pozwala uniknąć emisji **$0{,}7\ \text{kg}$ dwutlenku węgla ($\text{CO}_2$)** z elektrowni konwencjonalnych oraz daje średnio **$1{,}10\ \text{zł}$** oszczędności na rachunku za prąd.
 
 ```reveal
 title: Analiza interdyscyplinarna – fotowoltaika w liczbach
 prompt: 'Na podstawie tabeli oblicz: a) średnią arytmetyczną oraz medianę miesięcznej produkcji prądu w podanych sześciu miesiącach; b) ile razy więcej energii wyprodukowano w lipcu niż w styczniu (i dlaczego tak się dzieje?); c) ile ton $\text{CO}_2$ udało się uniknąć łącznie w tych sześciu miesiącach; d) ile złotych zaoszczędziła rodzina w tych sześciu miesiącach.'
-hint: 'Najpierw zsumuj wszystkie sześć liczb z tabeli, a do mediany koniecznie uporządkuj je od najmniejszej do największej! Pamiętaj, że $1\text{ tona} = 1000\text{ kg}$.'
-answer: |-
-  **a)** Suma produkcji w sześciu miesiącach:
-  $$120 + 360 + 600 + 720 + 420 + 180 = 2400\text{ kWh}$$
-  Średnia arytmetyczna:
-  $$\frac{2400}{6} = 400\text{ kWh}$$
-  Porządkujemy wyniki rosnąco: $120,\ 180,\ \mathbf{360,\ 420},\ 600,\ 720$. Liczba danych jest parzysta, więc mediana to średnia dwóch środkowych liczb:
-  $$\text{mediana} = \frac{360 + 420}{2} = 390\text{ kWh}$$
-
-  **b)** Porównanie lipca ze styczniem:
-  $$\frac{720}{120} = 6$$
-  W lipcu panele wyprodukowały **6 razy więcej** energii niż w styczniu – w Polsce latem dzień trwa nawet 16–17 godzin, Słońce wznosi się znacznie wyżej nad horyzontem, a zachmurzenie bywa mniejsze niż zimą.
-
-  **c)** Uniknięta emisja $\text{CO}_2$:
-  $$2400 \cdot 0{,}7\text{ kg} = 1680\text{ kg} = 1{,}68\text{ t CO}_2$$
-
-  **d)** Oszczędność finansowa:
-  $$2400 \cdot 1{,}10\text{ zł} = 2640\text{ zł}$$
+hint: 'Najpierw zsumuj wszystkie sześć liczb z tabeli, a do mediany koniecznie uporządkuj je od najmniejszej do największej! Pamiętaj, że $1\ \text{tona} = 1000\ \text{kg}$.'
+steps:
+  - label: 'Podpunkt (a) – Suma produkcji w sześciu miesiącach'
+    eq: '120 + 360 + 600 + 720 + 420 + 180 = 2400\ \text{kWh}'
+    op: 'Dzielimy sumę przez $6$, aby otrzymać średnią arytmetyczną'
+    why: 'W tabeli mamy dane z sześciu miesięcy.'
+  - label: 'Podpunkt (a) – Średnia arytmetyczna'
+    eq: '\bar{x} = \frac{2400}{6} = 400\ \text{kWh}'
+    op: 'Porządkujemy sześć liczb rosnąco i bierzemy średnią dwóch środkowych'
+    why: 'Szereg uporządkowany to $120, 180, \mathbf{360, 420}, 600, 720$ – dla parzystej liczby danych mediana to średnia dwóch środkowych wartości.'
+  - label: 'Podpunkt (a) – Mediana'
+    eq: '\text{mediana} = \frac{360 + 420}{2}'
+    op: 'Dodajemy dwie środkowe liczby ($780$) i dzielimy przez $2$'
+    why: 'Wyznaczamy średnią arytmetyczną dwóch środkowych wyników.'
+  - eq: '\text{mediana} = \frac{780}{2} = 390\ \text{kWh}'
+  - label: 'Podpunkt (b) – Porównanie lipca ze styczniem'
+    eq: '\frac{720}{120} = 6'
+    note: 'W lipcu panele wyprodukowały **6 razy więcej** energii niż w styczniu – w Polsce latem dzień trwa nawet 16–17 godzin, Słońce wznosi się znacznie wyżej nad horyzontem, a zachmurzenie bywa mniejsze niż zimą.'
+  - label: 'Podpunkt (c) – Uniknięta emisja $\text{CO}_2$'
+    text: 'Mnożymy łączną produkcję ($2400\ \text{kWh}$) przez $0{,}7\ \text{kg}$ na każdą kilowatogodzinę.'
+    eq: '2400 \cdot 0{,}7\ \text{kg} = 1680\ \text{kg}'
+    op: 'Zamieniamy kilogramy na tony (dzielimy przez $1000$)'
+    why: 'W treści pytamy o wynik w tonach, a $1\ \text{t} = 1000\ \text{kg}$.'
+  - eq: '1680\ \text{kg} = 1{,}68\ \text{t CO}_2'
+  - label: 'Podpunkt (d) – Oszczędność finansowa'
+    text: 'Mnożymy łączną produkcję przez średnią cenę $1{,}10\ \text{zł}$ za $1\ \text{kWh}$.'
+    eq: '2400 \cdot 1{,}10\ \text{zł} = 2640\ \text{zł}'
+result: '**a)** Średnia to **$400\ \text{kWh}$**, a mediana **$390\ \text{kWh}$**. **b)** W lipcu wyprodukowano **$6$ razy więcej** energii. **c)** Uniknięto emisji **$1{,}68\ \text{t CO}_2$**. **d)** Rodzina zaoszczędziła **$2640\ \text{zł}$**.'
 ```
 
 ```callout
@@ -264,40 +295,72 @@ items:
 
 ```reveal
 title: Zadanie 1 (E8) – Wycieczka rowerowa i prędkość średnia
-prompt: 'Rowerzysta wyruszył o godzinie 10:00. Do 11:00 przejechał $20\text{ km}$. Następnie od 11:00 do 11:30 odpoczywał na ławce, a od 11:30 do 12:30 pokonał ostatnie $25\text{ km}$. Oblicz prędkość rowerzysty na pierwszym etapie oraz średnią prędkość całej wycieczki.'
+prompt: 'Rowerzysta wyruszył o godzinie 10:00. Do 11:00 przejechał $20\ \text{km}$. Następnie od 11:00 do 11:30 odpoczywał na ławce, a od 11:30 do 12:30 pokonał ostatnie $25\ \text{km}$. Oblicz prędkość rowerzysty na pierwszym etapie oraz średnią prędkość całej wycieczki.'
 hint: 'W średniej prędkości całej wycieczki uwzględnij pełny czas od 10:00 do 12:30 – razem z postojem!'
-answer: |-
-  - **Pierwszy etap (10:00–11:00):** czas $t_1 = 1\text{ h}$, droga $s_1 = 20\text{ km}$, więc $v_1 = \frac{20}{1} = 20\text{ km/h}$.
-  - **Cała wycieczka (10:00–12:30):** łączna droga to $s = 20 + 25 = 45\text{ km}$, a łączny czas to $t = 2{,}5\text{ h}$.
-  $$v_{\text{śr}} = \frac{45\text{ km}}{2{,}5\text{ h}} = \frac{450}{25} = 18\text{ km/h}$$
-
-  **Odpowiedź:** Na pierwszym etapie rowerzysta jechał z prędkością $20\text{ km/h}$, a jego średnia prędkość z całej wycieczki wyniosła $18\text{ km/h}$.
+steps:
+  - label: 'Krok 1 – Prędkość na pierwszym etapie (10:00–11:00)'
+    text: 'Czas $t_1 = 1\ \text{h}$, droga $s_1 = 20\ \text{km}$.'
+    eq: 'v_1 = \frac{20\ \text{km}}{1\ \text{h}} = 20\ \text{km/h}'
+    op: 'Obliczamy całkowitą drogę i całkowity czas całej wycieczki (od 10:00 do 12:30)'
+    why: 'Do prędkości średniej musimy wliczyć cały czas podróży – łącznie z półgodzinnym postojem!'
+  - label: 'Krok 2 – Cała droga i cały czas'
+    eq: '\begin{aligned} s_{\text{całk}} &= 20 + 25 = 45\ \text{km} \\ t_{\text{całk}} &= 2{,}5\ \text{h} \end{aligned}'
+    op: 'Dzielimy całą drogę przez cały czas'
+    why: 'Korzystamy ze wzoru $v_{\text{śr}} = \frac{s_{\text{całk}}}{t_{\text{całk}}}$.'
+  - label: 'Krok 3 – Średnia prędkość całej wycieczki'
+    eq: 'v_{\text{śr}} = \frac{45\ \text{km}}{2{,}5\ \text{h}}'
+    op: 'Mnożymy licznik i mianownik przez $10$, aby pozbyć się przecinka'
+    why: 'Ułamek $\frac{450}{25}$ łatwo podzielić w pamięci.'
+  - eq: 'v_{\text{śr}} = \frac{450}{25} = 18\ \text{km/h}'
+result: 'Na pierwszym etapie rowerzysta jechał z prędkością **$20\ \text{km/h}$**, a średnia prędkość całej wycieczki wyniosła **$18\ \text{km/h}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 (E8) – Reguła mnożenia z zerem
 prompt: 'Ile można utworzyć wszystkich liczb dwucyfrowych o RÓŻNYCH cyfrach, korzystając wyłącznie ze zbioru cyfr $\{0, 2, 5, 7, 9\}$?'
 hint: 'Pamiętaj, że liczba dwucyfrowa nie może zaczynać się od cyfry $0$, ale zero może stać na miejscu jedności!'
-answer: |-
-  Wybieramy kolejno dwie cyfry:
-  - **Cyfra dziesiątek:** możemy wybrać jedną z **$4$** cyfr ($2, 5, 7$ lub $9$ – zero odpada).
-  - **Cyfra jedności:** nie możemy powtórzyć wybranej wcześniej cyfry, ale teraz możemy użyć zera, więc z $5$ cyfr nadal zostają dokładnie **$4$** możliwości.
-
-  Z reguły mnożenia otrzymujemy:
-  $$4 \cdot 4 = 16\text{ liczb}$$
+steps:
+  - label: 'Krok 1 – Liczba możliwości wyboru cyfry dziesiątek'
+    text: 'Cyfrą dziesiątek może być $2$, $5$, $7$ albo $9$ – zero odpada, bo liczba byłaby jednocyfrowa.'
+    eq: 'm = 4'
+    op: 'Liczymy możliwości wyboru cyfry jedności (cyfry muszą być różne)'
+    why: 'Jedną z pięciu cyfr już zużyliśmy na miejscu dziesiątek, ale teraz możemy użyć zera – zostają więc dokładnie $5 - 1 = 4$ cyfry.'
+  - label: 'Krok 2 – Liczba możliwości wyboru cyfry jedności'
+    eq: 'n = 4'
+    op: 'Mnożymy liczbę wyborów z reguły mnożenia'
+    why: 'Każdą z $4$ cyfr dziesiątek możemy połączyć z każdą z $4$ pozostałych cyfr jedności.'
+  - label: 'Krok 3 – Łączna liczba liczb dwucyfrowych'
+    eq: '4 \cdot 4 = 16'
+result: 'Można utworzyć dokładnie **$16$ takich liczb dwucyfrowych**.'
 ```
 
 ```reveal
 title: Zadanie 3 (E8) – Losowanie i dokładanie kul
 prompt: 'W pudełku znajduje się $6$ kul białych oraz $9$ kul czarnych. a) Jakie jest prawdopodobieństwo wylosowania kuli białej? b) Ile kul białych trzeba dołożyć do pudełka, aby prawdopodobieństwo wylosowania kuli białej wzrosło do $\frac{1}{2}$?'
 hint: 'Aby szansa wylosowania kuli białej była równa dokładnie połowie, liczba kul białych musi zrównać się z liczbą kul czarnych!'
-answer: |-
-  **a)** Łącznie w pudełku jest $6 + 9 = 15$ kul, w tym $6$ białych:
-  $$P(\text{biała}) = \frac{6}{15} = \frac{2}{5}$$
-
-  **b)** Liczba kul czarnych ($9$) się nie zmienia. Aby kule białe stanowiły dokładnie $\frac{1}{2}$ wszystkich kul, musi ich być tyle samo co czarnych, czyli $9$. Należy więc dołożyć:
-  $$9 - 6 = 3\text{ kule białe}$$
-  (Można to też rozwiązać równaniem: $\frac{6 + x}{15 + x} = \frac{1}{2} \implies 12 + 2x = 15 + x \implies x = 3$).
+steps:
+  - label: 'Podpunkt (a) – Łączna liczba kul i prawdopodobieństwo kuli białej'
+    text: 'W pudełku jest $6 + 9 = 15$ kul, w tym $6$ białych.'
+    eq: 'P(\text{biała}) = \frac{6}{15}'
+    op: 'Skracamy ułamek przez $3$'
+    why: 'Zapisujemy prawdopodobieństwo w najprostszej postaci nieskracalnej.'
+  - eq: 'P(\text{biała}) = \frac{2}{5}'
+  - label: 'Podpunkt (b), sposób 1 – Bez równania'
+    text: 'Liczba kul czarnych ($9$) się nie zmienia. Aby białe stanowiły dokładnie połowę ($\frac{1}{2}$), musi ich być tyle samo co czarnych, czyli $9$.'
+    eq: '9 - 6 = 3'
+  - label: 'Podpunkt (b), sposób 2 – Z równaniem'
+    text: 'Oznaczamy liczbę dołożonych kul białych przez $x$. Wtedy białych jest $6 + x$, a wszystkich $15 + x$.'
+    eq: '\frac{6 + x}{15 + x} = \frac{1}{2}'
+    op: 'Mnożymy na krzyż (czyli obustronnie przez $2(15 + x)$)'
+    why: 'Pozbywamy się ułamków i otrzymujemy proste równanie liniowe.'
+  - eq: '2(6 + x) = 15 + x'
+    op: 'Wymnażamy nawias po lewej stronie'
+    why: 'Mnożymy $2 \cdot 6 = 12$ oraz $2 \cdot x = 2x$.'
+  - eq: '12 + 2x = 15 + x'
+    op: 'Odejmujemy $x$ oraz $12$ od obu stron'
+    why: 'Wyznaczamy szukaną liczbę dołożonych kul.'
+  - eq: 'x = 3'
+result: '**a)** Prawdopodobieństwo wylosowania kuli białej wynosi **$\frac{2}{5}$**. **b)** Trzeba dołożyć **$3$ kule białe**.'
 ```
 
 ## Sprawdź się
@@ -326,7 +389,18 @@ questions:
         feedback: 'Uporządkuj najpierw oceny od najmniejszej: $2, 3, 4, 4, 5, 5$, i spójrz na dwie środkowe.'
       - text: '$3{,}83$'
         feedback: 'To jest przybliżona średnia arytmetyczna ($\frac{23}{6}$), a pytanie dotyczy mediany!'
-    explanation: 'Po uporządkowaniu mamy $2, 3, \mathbf{4, 4}, 5, 5$. Mediana to $\frac{4 + 4}{2} = 4$.'
+    explanation: |
+      Najpierw porządkujemy oceny rosnąco:
+
+      $$
+      2,\quad 3,\quad \mathbf{4,\quad 4},\quad 5,\quad 5
+      $$
+
+      Liczba ocen jest parzysta ($6$), więc mediana to średnia dwóch środkowych wartości:
+
+      $$
+      \text{mediana} = \frac{4 + 4}{2} = 4
+      $$
   - question: 'Średnia arytmetyczna czterech liczb wynosi $12$. Po dopisaniu piątej liczby średnia wzrosła do $14$. Jaką liczbę dopisano?'
     options:
       - text: '$22$'
@@ -337,7 +411,18 @@ questions:
         feedback: 'Dopisanie liczby $14$ dałoby średnią $\frac{48 + 14}{5} = 12{,}4$.'
       - text: '$20$'
         feedback: 'Suma pięciu liczb musi wynosić $5 \cdot 14 = 70$, a suma pierwszych czterech to $4 \cdot 12 = 48$. Odejmij $70 - 48$!'
-    explanation: 'Suma czterech liczb to $4 \cdot 12 = 48$, a pięciu liczb to $5 \cdot 14 = 70$. Zatem dopisana liczba wynosi $70 - 48 = 22$.'
+    explanation: |
+      Obliczamy sumę pierwszych czterech liczb oraz sumę wszystkich pięciu liczb:
+
+      $$
+      4 \cdot 12 = 48, \qquad 5 \cdot 14 = 70
+      $$
+
+      Różnica tych sum daje dopisaną piątą liczbę:
+
+      $$
+      70 - 48 = 22
+      $$
   - question: 'W lodziarni do wyboru jest $6$ smaków lodów i $4$ rodzaje posypek. Na ile różnych sposobów można zamówić deser złożony z jednej gałki lodów i jednej posypki?'
     options:
       - text: '$24$'
@@ -359,7 +444,18 @@ questions:
         feedback: 'Prawdopodobieństwo $\frac{6}{36} = \frac{1}{6}$ dotyczy sumy równej $7$, a dla $9$ sprzyjających par jest mniej.'
       - text: '$\frac{1}{18}$'
         feedback: 'Uwaga: pary $(3, 6)$ i $(6, 3)$ oraz $(4, 5)$ i $(5, 4)$ to cztery różne wyniki dwukrotnego rzutu!'
-    explanation: 'Wszystkich równoprawdopodobnych par jest $6 \cdot 6 = 36$. Sumę $9$ dają cztery pary: $(3, 6)$, $(4, 5)$, $(5, 4)$ i $(6, 3)$. Zatem $P = \frac{4}{36} = \frac{1}{9}$.'
+    explanation: |
+      Wszystkich równoprawdopodobnych par wyników w dwóch rzutach kostką jest:
+
+      $$
+      6 \cdot 6 = 36
+      $$
+
+      Sumę $9$ dają dokładnie cztery pary: $(3, 6)$, $(4, 5)$, $(5, 4)$ oraz $(6, 3)$. Zatem prawdopodobieństwo wynosi:
+
+      $$
+      P = \frac{4}{36} = \frac{1}{9}
+      $$
 ```
 
 ## Podsumowanie

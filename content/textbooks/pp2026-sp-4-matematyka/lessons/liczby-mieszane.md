@@ -129,13 +129,30 @@ text: |
   1. Podziel licznik przez mianownik z resztą.
   2. Wynik dzielenia to liczba **całości**.
   3. **Reszta** trafia do licznika, a mianownik zostaje bez zmian.
-  4. Jeśli reszta wynosi $0$, otrzymujesz po prostu liczbę naturalną, np. $\frac{12}{4} = 12 : 4 = 3$.
+  4. Jeśli reszta wynosi $0$, otrzymujesz po prostu liczbę naturalną (np. w ułamku $\frac{12}{4}$ liczymy $12 : 4 = 3$, więc $\frac{12}{4} = 3$).
 ```
 
-Zobacz jeszcze trzy przykłady:
-- $\frac{13}{5}$: $13 : 5 = 2$ reszty $3$, więc $\frac{13}{5} = 2\frac{3}{5}$.
-- $\frac{23}{6}$: $23 : 6 = 3$ reszty $5$, więc $\frac{23}{6} = 3\frac{5}{6}$.
-- $\frac{21}{7}$: $21 : 7 = 3$ reszty $0$, więc $\frac{21}{7} = 3$.
+```derivation
+title: 'Przykłady – Wyłączanie całości krok po kroku'
+intro: 'Wyłączmy całości z ułamków $\frac{13}{5}$, $\frac{23}{6}$ oraz $\frac{21}{7}$.'
+steps:
+  - label: 'Przykład a) – $\frac{13}{5}$'
+    eq: '13 : 5 = 2 \quad \text{reszty } 3'
+    op: 'Zapisujemy $2$ całości i resztę $3$ w liczniku'
+    why: 'W trzynastce mieszczą się $2$ pełne piątki ($10$), a zostają $3$ piąte części.'
+  - eq: '\frac{13}{5} = 2\frac{3}{5}'
+  - label: 'Przykład b) – $\frac{23}{6}$'
+    eq: '23 : 6 = 3 \quad \text{reszty } 5'
+    op: 'Zapisujemy $3$ całości i resztę $5$ w liczniku'
+    why: 'Trzy szóstki dają $18$, a do $23$ zostaje $5$ szóstych.'
+  - eq: '\frac{23}{6} = 3\frac{5}{6}'
+  - label: 'Przykład c) – $\frac{21}{7}$'
+    eq: '21 : 7 = 3 \quad \text{reszty } 0'
+    op: 'Reszta wynosi $0$, więc zapisujemy samą liczbę naturalną'
+    why: 'Dwadzieścia jeden siódmych tworzy dokładnie $3$ całe części bez żadnej reszty.'
+  - eq: '\frac{21}{7} = 3'
+result: 'Mamy $\frac{13}{5} = 2\frac{3}{5}$, $\frac{23}{6} = 3\frac{5}{6}$ oraz $\frac{21}{7} = 3$.'
+```
 
 Sprawdź na osi liczbowej, gdzie leży ułamek $\frac{7}{4}$. Każda jednostka na osi jest podzielona na 4 ćwiartki. Zobacz, jak opisze ten punkt oś!
 
@@ -173,7 +190,7 @@ steps:
     state: { d: 5, c: 2, n: 3, pokroj: true, rachunek: false }
     focus: calosci
   - title: Rachunek
-    text: 'Z 2 całych mamy $2 \cdot 5 = 10$ pasków, do tego 3: $2\frac{3}{5} = \frac{2 \cdot 5 + 3}{5} = \frac{13}{5}$.'
+    text: 'Z 2 całych mamy $2 \cdot 5 = 10$ pasków, dokładamy 3 paski: $10 + 3 = 13$, czyli $2\frac{3}{5} = \frac{13}{5}$.'
     state: { d: 5, c: 2, n: 3, pokroj: true, rachunek: true }
     focus: zapis
   - title: Twoja kolej
@@ -200,7 +217,7 @@ steps:
   - text: 'Z 2 całych tabliczek dostajemy $2 \cdot 5 = 10$ pasków, czyli $\frac{10}{5}$.'
   - text: 'Dokładamy jeszcze **3** paski, które już mieliśmy: $10 + 3 = 13$ pasków.'
   - title: Wynik
-    text: 'Razem jest 13 piątych części: $2\frac{3}{5} = \frac{2 \cdot 5 + 3}{5} = \frac{13}{5}$.'
+    text: 'Razem jest 13 piątych części, więc zapisujemy: $2\frac{3}{5} = \frac{13}{5}$.'
 done: Wszystko jasne!
 ```
 
@@ -212,7 +229,23 @@ text: |
   1. Pomnóż całości przez mianownik (tyle części powstanie z pokrojenia całości).
   2. Dodaj stary licznik – otrzymasz nowy licznik.
   3. Mianownik przepisz bez zmian!
-  Przykład: $3\frac{2}{7} = \frac{3 \cdot 7 + 2}{7} = \frac{23}{7}$.
+```
+
+```derivation
+title: 'Przykład – Zamiana liczby mieszanej $3\frac{2}{7}$ na ułamek niewłaściwy'
+intro: 'Przeliczmy krok po kroku, ile siódmych części kryje się w liczbie $3\frac{2}{7}$.'
+steps:
+  - eq: '3\frac{2}{7}'
+    op: 'Mnożymy całości ($3$) przez mianownik ($7$) i dodajemy licznik ($2$)'
+    why: 'Każda z $3$ całości daje po $7$ siódmych części, a potem dokładamy jeszcze $2$ siódme.'
+  - eq: '\frac{3 \cdot 7 + 2}{7}'
+    op: 'Najpierw mnożymy $3 \cdot 7$ w liczniku'
+    why: 'Pamiętamy o kolejności działań – mnożenie wykonujemy przed dodawaniem.'
+  - eq: '\frac{21 + 2}{7}'
+    op: 'Dodajemy $21 + 2$ w liczniku'
+    why: 'Mianownik $7$ cały czas pozostaje taki sam.'
+  - eq: '\frac{23}{7}'
+result: 'Liczba mieszana $3\frac{2}{7}$ jest równa ułamkowi niewłaściwemu $\frac{23}{7}$.'
 ```
 
 Zaznacz teraz liczbę mieszaną na osi liczbowej. Zastanów się też, jaki ułamek niewłaściwy kryje się pod tym samym punktem!
@@ -279,7 +312,18 @@ questions:
       - text: '$3\frac{6}{1}$'
         feedback: Reszta (1) idzie do licznika, a mianownik (6) zostaje bez zmian.
       - text: '$1\frac{13}{6}$'
-    explanation: '$19 : 6 = 3$ reszty $1$, więc $\frac{19}{6} = 3\frac{1}{6}$.'
+    explanation: |
+      Dzielimy licznik przez mianownik z resztą:
+
+      $$
+      19 : 6 = 3 \quad \text{reszty } 1
+      $$
+
+      Wynik daje całości, a reszta trafia do licznika:
+
+      $$
+      \frac{19}{6} = 3\frac{1}{6}
+      $$
   - question: 'Zamień liczbę mieszaną $4\frac{2}{5}$ na ułamek niewłaściwy.'
     options:
       - text: '$\frac{22}{5}$'
@@ -290,7 +334,22 @@ questions:
         feedback: Cyfr 4 i 2 nie sklejamy w liczbę 42! Każda z 4 całości ma po 5 piątych.
       - text: '$\frac{20}{5}$'
         feedback: Pamiętaj, żeby dodać jeszcze 2 piąte ze starego licznika.
-    explanation: '$4 \cdot 5 + 2 = 22$, zatem $4\frac{2}{5} = \frac{22}{5}$.'
+    explanation: |
+      Mnożymy całości przez mianownik, a potem dodajemy stary licznik:
+
+      $$
+      4 \cdot 5 = 20
+      $$
+
+      $$
+      20 + 2 = 22
+      $$
+
+      Mianownik $5$ zostaje bez zmian, więc:
+
+      $$
+      4\frac{2}{5} = \frac{22}{5}
+      $$
   - question: 'Który ułamek niewłaściwy jest równy liczbie naturalnej $3$?'
     options:
       - text: '$\frac{15}{5}$'
@@ -323,23 +382,68 @@ prompt: |
   a) Wyłącz całości z ułamków: $\frac{17}{3}$, $\frac{28}{7}$, $\frac{31}{10}$.  
   b) Zamień na ułamki niewłaściwe: $2\frac{3}{8}$, $5\frac{1}{4}$, $6$.
 hint: 'W punkcie b pamiętaj, że każdą liczbę naturalną też można zapisać jako ułamek, np. $6 = \frac{6}{1}$ albo $\frac{12}{2}$.'
-answer: |
-  a) $\frac{17}{3} = 5\frac{2}{3}$ (bo $17 : 3 = 5$ r. $2$); $\frac{28}{7} = 4$ (bo $28 : 7 = 4$); $\frac{31}{10} = 3\frac{1}{10}$ (bo $31 : 10 = 3$ r. $1$).  
-  b) $2\frac{3}{8} = \frac{2 \cdot 8 + 3}{8} = \frac{19}{8}$; $5\frac{1}{4} = \frac{5 \cdot 4 + 1}{4} = \frac{21}{4}$; $6 = \frac{6}{1}$ (można też zapisać np. $\frac{12}{2}$ czy $\frac{18}{3}$).
+steps:
+  - label: 'Podpunkt a) – wyłączanie całości z $\frac{17}{3}$'
+    eq: '17 : 3 = 5 \quad \text{reszty } 2'
+    op: 'Zapisujemy $5$ całości i resztę $2$ w liczniku'
+    why: 'W liczbie $17$ mieści się $5$ trójek ($15$) i zostają $2$ trzecie.'
+  - eq: '\frac{17}{3} = 5\frac{2}{3}'
+  - label: 'Podpunkt a) – wyłączanie całości z $\frac{28}{7}$ oraz $\frac{31}{10}$'
+    eq: '28 : 7 = 4 \quad \text{oraz} \quad 31 : 10 = 3 \text{ reszty } 1'
+    op: 'Zapisujemy wyniki jako liczbę naturalną i liczbę mieszaną'
+    why: 'Gdy reszta jest równa $0$, ułamek zamienia się w czystą liczbę naturalną.'
+  - eq: '\frac{28}{7} = 4 \quad \text{oraz} \quad \frac{31}{10} = 3\frac{1}{10}'
+  - label: 'Podpunkt b) – zamiana $2\frac{3}{8}$ na ułamek niewłaściwy'
+    eq: '2\frac{3}{8}'
+    op: 'Mnożymy $2 \cdot 8$ i dodajemy $3$ w liczniku'
+    why: 'Każda z $2$ całości to $8$ ósmych ($16$), a do tego dokładamy jeszcze $3$ ósme.'
+  - eq: '\frac{2 \cdot 8 + 3}{8}'
+    op: 'Obliczamy nowy licznik'
+    why: 'Mamy $16 + 3 = 19$, a mianownik $8$ zostaje bez zmian.'
+  - eq: '\frac{19}{8}'
+  - label: 'Podpunkt b) – zamiana $5\frac{1}{4}$ oraz $6$'
+    eq: '5\frac{1}{4}'
+    op: 'Mnożymy $5 \cdot 4$ i dodajemy $1$ w liczniku'
+    why: 'Pięć całości to $20$ ćwiartek, plus $1$ ćwiartka daje $21$ ćwiartek.'
+  - eq: '\frac{5 \cdot 4 + 1}{4}'
+    op: 'Obliczamy nowy licznik'
+    why: 'Otrzymujemy ułamek o mianowniku $4$.'
+  - eq: '\frac{21}{4}'
+    note: 'Liczbę naturalną $6$ możemy zapisać jako $\frac{6}{1}$ (albo np. $\frac{12}{2}$ czy $\frac{18}{3}$).'
+result: 'a) $5\frac{2}{3}$, $4$, $3\frac{1}{10}$; b) $\frac{19}{8}$, $\frac{21}{4}$, $\frac{6}{1}$.'
 ```
 
 ```reveal
 title: Zadanie 2 – cukiernia pani Zofii
 prompt: 'W cukierni pokrojono torty na 8 równych porcji każdy. Po południu sprzedano 27 porcji. Ile całych tortów i jaką część kolejnego tortu sprzedano? Ile porcji zostało jeszcze z rozpoczętego tortu?'
 hint: 'Zapisz liczbę sprzedanych porcji jako ułamek niewłaściwy o mianowniku 8, a potem wyłącz całości.'
-answer: 'Sprzedano $\frac{27}{8}$ tortu. Liczymy $27 : 8 = 3$ reszty $3$, czyli sprzedano **$3\frac{3}{8}$ tortu** (3 całe torty i 3 porcje z czwartego). Z czwartego tortu zostało $8 - 3 = 5$ porcji, czyli $\frac{5}{8}$ tortu.'
+steps:
+  - label: 'Krok 1 – Zapis w postaci ułamka i wyłączenie całości'
+    text: 'Każdy tort ma $8$ porcji, więc $27$ porcji to ułamek $\frac{27}{8}$ tortu.'
+    eq: '27 : 8 = 3 \quad \text{reszty } 3'
+    op: 'Zapisujemy wynik jako liczbę mieszaną'
+    why: 'Trzy pełne torty to $24$ porcje, a z czwartego tortu sprzedano jeszcze $3$ porcje.'
+  - eq: '\frac{27}{8} = 3\frac{3}{8}'
+    op: 'Odejmujemy $3$ sprzedane porcje od $8$ porcji w całym torcie'
+    why: 'W ten sposób obliczymy, ile porcji zostało jeszcze z czwartego tortu.'
+  - label: 'Krok 2 – Ile porcji zostało z rozpoczętego tortu?'
+    eq: '8 - 3 = 5'
+result: 'Sprzedano **$3\frac{3}{8}$ tortu** (3 całe torty i 3 porcje z czwartego), a z czwartego tortu zostało **$5$ porcji**, czyli **$\frac{5}{8}$ tortu**.'
 ```
 
 ```reveal
 title: Zadanie 3 – wyzwanie z rozumowaniem
 prompt: 'Kacper zapisał w zeszycie równość $\frac{14}{4} = 2\frac{6}{4}$ i powiedział: „Przecież $2 \cdot 4 + 6 = 14$, więc to prawda!”. Czy zapis Kacpra ma tę samą wartość, ale dlaczego w liczbie mieszanej tak nie zapisujemy?'
 hint: 'Sprawdź, czy część ułamkowa w zapisie $2\frac{6}{4}$ jest ułamkiem właściwym.'
-answer: 'Wartość jest ta sama (rzeczywiście $2 + \frac{6}{4} = \frac{14}{4}$), ale $2\frac{6}{4}$ **nie jest poprawną liczbą mieszaną**, bo $\frac{6}{4}$ to wciąż ułamek niewłaściwy – mieści się w nim jeszcze jedna całość! Poprawny zapis to **$3\frac{2}{4}$** (czyli $3\frac{1}{2}$).'
+steps:
+  - label: 'Krok 1 – Sprawdzenie wartości zapisu Kacpra'
+    text: 'W ułamku $\frac{6}{4}$ licznik jest większy od mianownika, więc to wciąż ułamek niewłaściwy.'
+    eq: '\frac{6}{4} = 1\frac{2}{4}'
+    op: 'Dodajemy tę brakującą całość do $2$ całości Kacpra'
+    why: 'W liczbie mieszanej część ułamkowa zawsze musi być ułamkiem właściwym (mniejszym od $1$).'
+  - label: 'Krok 2 – Poprawny zapis liczby mieszanej'
+    eq: '2 + 1\frac{2}{4} = 3\frac{2}{4}'
+result: 'Zapis Kacpra ma tę samą wartość ($\frac{14}{4}$), ale $2\frac{6}{4}$ **nie jest poprawną liczbą mieszaną**, bo w $\frac{6}{4}$ kryje się jeszcze jedna całość! Poprawny zapis to **$3\frac{2}{4}$** (czyli $3\frac{1}{2}$).'
 ```
 
 ## Podsumowanie

@@ -157,9 +157,29 @@ done: 'Mamy wszystkie trzy liczby (m₁, m₂, m₃) – czas policzyć rozpuszc
 
 Teraz przeliczamy wynik z $25{,}10\ \text{g}$ wody na standardowe $100\ \text{g}$ wody:
 
-$$
-R = \frac{m_s}{m_{\text{wody}}} \cdot 100\ \text{g} = \frac{8{,}90\ \text{g}}{25{,}10\ \text{g}} \cdot 100\ \text{g} \approx 35{,}5\ \text{g} / 100\ \text{g}\ \text{wody}
-$$
+```derivation
+title: 'Obliczenie rozpuszczalności NaCl z danych pomiarowych (Metoda 1)'
+steps:
+  - label: 'Krok 1 – Masa suchej soli ($m_s = m_3 - m_1$)'
+    eq: 'm_s = 51{,}40\ \text{g} - 42{,}50\ \text{g} = 8{,}90\ \text{g}'
+    op: 'Obliczamy masę wody, która odparowała ($m_{\text{wody}} = m_2 - m_3$)'
+    why: 'Podczas ogrzewania uleciała wyłącznie woda, więc spadek masy parownicy z zawartością to dokładnie masa wody w badanej porcji roztworu.'
+  - label: 'Krok 2 – Masa odparowanej wody'
+    eq: 'm_{\text{wody}} = 76{,}50\ \text{g} - 51{,}40\ \text{g} = 25{,}10\ \text{g}'
+    op: 'Zapisujemy wzór na rozpuszczalność w $100\ \text{g}$ wody'
+    why: 'Rozpuszczalność podajemy zawsze w przeliczeniu na $100\ \text{g}$ rozpuszczalnika, a nie na losową porcję $25{,}10\ \text{g}$.'
+  - label: 'Krok 3 – Wzór na rozpuszczalność'
+    eq: 'R = \frac{m_s}{m_{\text{wody}}} \cdot 100\ \text{g}'
+    op: 'Podstawiamy $m_s = 8{,}90\ \text{g}$ oraz $m_{\text{wody}} = 25{,}10\ \text{g}$'
+    why: 'W liczniku wpisujemy masę soli, a w mianowniku masę wody, w której ta sól była rozpuszczona.'
+  - label: 'Krok 4 – Podstawienie danych'
+    eq: 'R = \frac{8{,}90\ \text{g}}{25{,}10\ \text{g}} \cdot 100\ \text{g}'
+    op: 'Skracamy gramy w ułamku i zaokrąglamy wynik do jednego miejsca po przecinku'
+    why: 'Wartość tablicową podaje się z dokładnością do $0{,}1\ \text{g}$, więc wynik zaokrąglamy tak samo.'
+  - label: 'Krok 5 – Wyznaczona rozpuszczalność'
+    eq: 'R \approx 35{,}5\ \text{g} / 100\ \text{g}\ \text{wody}'
+result: 'Wyznaczona rozpuszczalność wynosi około **$35{,}5\ \text{g} / 100\ \text{g}$ wody**.'
+```
 
 **Porównanie z literaturą:** Tablice chemiczne podają dla $\text{NaCl}$ w $20^\circ\text{C}$ wartość **$36{,}0\ \text{g}/100\ \text{g}$ wody**. Nasz wynik ($35{,}5\ \text{g}$) różni się zaledwie o $-0{,}5\ \text{g}$ (czyli około $1{,}4\%$ – znakomita dokładność jak na szkolną pracownię!).
 
@@ -198,11 +218,27 @@ done: 'Różnica między solą wsypaną a odsączoną pokaże nam, ile gramów r
 | Masa nierozpuszczonej soli (osadu) | $m_{\text{osadu}}$ | $6{,}50\ \text{g}$ | $7{,}70 - 1{,}20$ |
 | **Masa soli, która się rozpuściła** | **$m_s$** | **$18{,}50\ \text{g}$** | **$25{,}0 - 6{,}50$** |
 
-Przeliczamy na $100\ \text{g}$ wody (skoro użyto $50{,}0\ \text{g}$ wody, wystarczy pomnożyć wynik przez $2$):
+Przeliczamy wynik z tabeli na $100\ \text{g}$ wody:
 
-$$
-R = \frac{18{,}50\ \text{g}}{50{,}0\ \text{g}} \cdot 100\ \text{g} = 37{,}0\ \text{g} / 100\ \text{g}\ \text{wody}
-$$
+```derivation
+title: 'Obliczenie rozpuszczalności NaCl z danych pomiarowych (Metoda 2)'
+steps:
+  - label: 'Krok 1 – Masa nierozpuszczonego osadu ($m_{\text{osadu}} = m_{\text{razem}} - m_{\text{filtru}}$)'
+    eq: 'm_{\text{osadu}} = 7{,}70\ \text{g} - 1{,}20\ \text{g} = 6{,}50\ \text{g}'
+    op: 'Odejmujemy masę osadu od masy całej wsypanej soli ($25{,}0\ \text{g}$)'
+    why: 'Część soli, która nie została na sączku, rozpuściła się w $50{,}0\ \text{g}$ wody.'
+  - label: 'Krok 2 – Masa soli rozpuszczonej w $50{,}0\ \text{g}$ wody'
+    eq: 'm_s = 25{,}0\ \text{g} - 6{,}50\ \text{g} = 18{,}50\ \text{g}'
+    op: 'Przeliczamy wynik z $50{,}0\ \text{g}$ wody na standardowe $100\ \text{g}$ wody'
+    why: 'Skoro w $50{,}0\ \text{g}$ wody rozpuściło się $18{,}50\ \text{g}$ soli, to w dwa razy większej masie wody rozpuści się dwa razy więcej soli.'
+  - label: 'Krok 3 – Podstawienie do wzoru na rozpuszczalność'
+    eq: 'R = \frac{18{,}50\ \text{g}}{50{,}0\ \text{g}} \cdot 100\ \text{g}'
+    op: 'Skracamy $\frac{100}{50} = 2$ i mnożymy $18{,}50 \cdot 2$'
+    why: 'Otrzymujemy dokładną wartość rozpuszczalności przeliczoną na $100\ \text{g}$ wody.'
+  - label: 'Krok 4 – Wyznaczona rozpuszczalność'
+    eq: 'R = 37{,}0\ \text{g} / 100\ \text{g}\ \text{wody}'
+result: 'Wyznaczona rozpuszczalność wynosi **$37{,}0\ \text{g} / 100\ \text{g}$ wody**.'
+```
 
 **Porównanie z literaturą:** Wobec wartości tablicowej $36{,}0\ \text{g}/100\ \text{g}$ wody wynik z Metody 2 ($37{,}0\ \text{g}$) jest o $+1{,}0\ \text{g}$ **zawyżony** (błąd względny ok. $2{,}8\%$). Dlaczego tak wyszło? Sprawdźmy typowe źródła błędów!
 
@@ -241,7 +277,27 @@ pairs:
 title: 'Zadanie 1 – oblicz rozpuszczalność KNO₃ z danych laboratoryjnych (Metoda 1)'
 prompt: 'Zespół wyznaczył metodą odparowania rozpuszczalność azotanu(V) potasu ($\text{KNO}_3$) w temperaturze $20^\circ\text{C}$ i zapisał wyniki: masa pustej parownicy $m_1 = 38{,}0\ \text{g}$, masa parownicy z roztworem nasyconym $m_2 = 64{,}2\ \text{g}$, masa parownicy z suchą solą po odparowaniu i ostudzeniu $m_3 = 44{,}2\ \text{g}$. Oblicz wyznaczoną rozpuszczalność i porównaj ją z wartością literaturową ($31{,}6\ \text{g}/100\ \text{g}$ wody).'
 hint: 'Oblicz osobno $m_s = m_3 - m_1$ oraz $m_{\text{wody}} = m_2 - m_3$, a następnie przelicz na $100\ \text{g}$ wody.'
-answer: '1. Masa suchej soli: $m_s = 44{,}2\ \text{g} - 38{,}0\ \text{g} = 6{,}2\ \text{g}$. 2. Masa odparowanej wody: $m_{\text{wody}} = 64{,}2\ \text{g} - 44{,}2\ \text{g} = 20{,}0\ \text{g}$. 3. Rozpuszczalność: $R = \frac{6{,}2\ \text{g}}{20{,}0\ \text{g}} \cdot 100\ \text{g} = 31{,}0\ \text{g}/100\ \text{g}$ wody. Porównanie: wynik ($31{,}0\ \text{g}$) jest bardzo bliski wartości literaturowej ($31{,}6\ \text{g}$) – różnica wynosi zaledwie $-0{,}6\ \text{g}$ (możliwą przyczyną było np. minimalne rozchlapanie lub niepełne nasycenie roztworu).'
+steps:
+  - label: 'Krok 1 – Masa suchej soli ($m_s = m_3 - m_1$)'
+    eq: 'm_s = 44{,}2\ \text{g} - 38{,}0\ \text{g}'
+    op: 'Obliczamy różnicę'
+    why: 'Od masy parownicy z suchą solą odejmujemy masę samej parownicy.'
+  - eq: 'm_s = 6{,}2\ \text{g}'
+    op: 'Wyznaczamy masę wody, która odparowała ($m_{\text{wody}} = m_2 - m_3$)'
+    why: 'Różnica masy przed odparowaniem i po odparowaniu daje masę wody w pobranej porcji roztworu.'
+  - label: 'Krok 2 – Masa odparowanej wody'
+    eq: 'm_{\text{wody}} = 64{,}2\ \text{g} - 44{,}2\ \text{g}'
+    op: 'Obliczamy różnicę'
+    why: 'Otrzymujemy dokładną masę wody potrzebną do przeliczenia na $100\ \text{g}$.'
+  - eq: 'm_{\text{wody}} = 20{,}0\ \text{g}'
+    op: 'Podstawiamy $m_s = 6{,}2\ \text{g}$ i $m_{\text{wody}} = 20{,}0\ \text{g}$ do wzoru na rozpuszczalność'
+    why: 'Przeliczamy masę rozpuszczonej soli z $20{,}0\ \text{g}$ wody na standardowe $100\ \text{g}$ wody.'
+  - label: 'Krok 3 – Rozpuszczalność $\text{KNO}_3$ w $20^\circ\text{C}$'
+    eq: 'R = \frac{6{,}2\ \text{g}}{20{,}0\ \text{g}} \cdot 100\ \text{g}'
+    op: 'Skracamy $\frac{100}{20} = 5$ i mnożymy $6{,}2 \cdot 5$'
+    why: 'W $100\ \text{g}$ wody rozpuści się dokładnie pięć razy więcej soli niż w $20{,}0\ \text{g}$ wody.'
+  - eq: 'R = 31{,}0\ \text{g} / 100\ \text{g}\ \text{wody}'
+result: 'Wyznaczona rozpuszczalność to **$31{,}0\ \text{g} / 100\ \text{g}$ wody** – jest bardzo bliska wartości literaturowej ($31{,}6\ \text{g}$). Niewielka różnica ($-0{,}6\ \text{g}$) mogła wyniknąć np. z minimalnego rozchlapania albo niepełnego nasycenia roztworu.'
 ```
 
 ```reveal

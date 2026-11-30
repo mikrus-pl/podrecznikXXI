@@ -74,11 +74,33 @@ parts:
 
 Gdy dwa punkty leżą na tej samej linii poziomej lub pionowej, długość łączącego je odcinka obliczysz błyskawicznie:
 - **Odcinek poziomy** (ta sama współrzędna $y$): od większej współrzędnej $x$ odejmij mniejszą!
-  Przykład: punkty $K(-3, 2)$ i $L(4, 2)$ leżą na wysokości $y = 2$. Długość odcinka:
-  $$|KL| = 4 - (-3) = 4 + 3 = 7$$
 - **Odcinek pionowy** (ta sama współrzędna $x$): od większej współrzędnej $y$ odejmij mniejszą!
-  Przykład: punkty $M(5, -4)$ i $N(5, 3)$ leżą na pionie $x = 5$. Długość odcinka:
-  $$|MN| = 3 - (-4) = 3 + 4 = 7$$
+
+```derivation
+title: 'Przykłady – długość odcinka poziomego i pionowego'
+steps:
+  - label: 'Odcinek poziomy $KL$ dla $K(-3, 2)$ i $L(4, 2)$'
+    text: 'Oba punkty leżą na wysokości $y = 2$, więc od większej współrzędnej $x$ ($4$) odejmujemy mniejszą ($-3$).'
+    eq: '|KL| = 4 - (-3)'
+    op: 'Zamieniamy odejmowanie liczby ujemnej na dodawanie'
+    why: 'Odjęcie $-3$ daje ten sam wynik co dodanie $3$.'
+  - eq: '|KL| = 4 + 3'
+    op: 'Dodajemy $4 + 3$'
+    why: 'Od $-3$ do $0$ są $3$ kratki, a od $0$ do $4$ jeszcze $4$ kratki.'
+  - eq: '|KL| = 7'
+    op: 'Analogicznie obliczamy długość odcinka pionowego $MN$'
+    why: 'Dla punktów $M(5, -4)$ i $N(5, 3)$ porównujemy współrzędne $y$.'
+  - label: 'Odcinek pionowy $MN$ dla $M(5, -4)$ i $N(5, 3)$'
+    text: 'Oba punkty leżą na pionie $x = 5$, więc od większej współrzędnej $y$ ($3$) odejmujemy mniejszą ($-4$).'
+    eq: '|MN| = 3 - (-4)'
+    op: 'Zamieniamy odejmowanie liczby ujemnej na dodawanie'
+    why: 'Odjęcie $-4$ oznacza dodanie $4$.'
+  - eq: '|MN| = 3 + 4'
+    op: 'Dodajemy $3 + 4$'
+    why: 'Wyznaczamy łączną liczbę kratek między punktami.'
+  - eq: '|MN| = 7'
+result: 'Oba odcinki mają długość **$7$** jednostek.'
+```
 
 ```callout
 kind: uwaga
@@ -91,21 +113,56 @@ text: |-
 
 Jeśli wielokąt ma przynajmniej jeden bok poziomy lub pionowy, jego pole obliczysz bezpośrednio ze znanych wzorów (odczytując długość podstawy i wysokość wprost ze współrzędnych!).
 
-### Przykład 1 – prostokąt w różnych ćwiartkach (obwód i pole)
+```derivation
+title: 'Przykład 1 – prostokąt w różnych ćwiartkach (obwód i pole)'
+intro: 'Obliczmy obwód i pole prostokąta o wierzchołkach $P(-4, -1)$, $Q(2, -1)$, $R(2, 3)$ oraz $S(-4, 3)$.'
+steps:
+  - label: 'Krok 1 – Szerokość (bok poziomy $PQ$)'
+    eq: '2 - (-4) = 6'
+    op: 'Obliczamy wysokość prostokąta (bok pionowy $QR$)'
+    why: 'Punkty $Q(2, -1)$ i $R(2, 3)$ leżą na pionie $x = 2$, więc odejmujemy ich współrzędne $y$.'
+  - label: 'Krok 2 – Wysokość (bok pionowy $QR$)'
+    eq: '3 - (-1) = 4'
+    op: 'Obliczamy obwód prostokąta ze wzoru $2 \cdot (a + b)$'
+    why: 'Prostokąt ma dwie pary równych boków: po $6$ i po $4$ jednostki.'
+  - label: 'Krok 3 – Obwód prostokąta'
+    eq: '\text{Obw} = 2 \cdot (6 + 4)'
+    op: 'Dodajemy w nawiasie ($6 + 4 = 10$) i mnożymy przez $2$'
+    why: 'Otrzymujemy łączną długość wszystkich czterech boków.'
+  - eq: '\text{Obw} = 20'
+    op: 'Obliczamy pole ze wzoru $a \cdot b$'
+    why: 'Mnożymy szerokość prostokąta przez jego wysokość.'
+  - label: 'Krok 4 – Pole prostokąta'
+    eq: 'P = 6 \cdot 4 = 24'
+result: 'Obwód prostokąta wynosi **$20$ jednostek**, a jego pole **$24$ jednostki kwadratowe**.'
+```
 
-Narysujmy prostokąt o wierzchołkach $P(-4, -1)$, $Q(2, -1)$, $R(2, 3)$, $S(-4, 3)$.
-- Szerokość (bok poziomy $PQ$): $2 - (-4) = 6$.
-- Wysokość (bok pionowy $QR$): $3 - (-1) = 4$.
-- **Obwód:** $\text{Obw} = 2 \cdot (6 + 4) = 20$ jednostek.
-- **Pole:** $P = 6 \cdot 4 = 24$ jednostki kwadratowe.
-
-### Przykład 2 – trapez o poziomych podstawach
-
-Dany jest trapez $A(-2, 1)$, $B(5, 1)$, $C(3, 5)$, $D(0, 5)$.
-- Dolna podstawa (na prostej $y = 1$): $a = 5 - (-2) = 7$.
-- Górna podstawa (na prostej $y = 5$): $b = 3 - 0 = 3$.
-- Wysokość (odległość między poziomami $y = 1$ i $y = 5$): $h = 5 - 1 = 4$.
-- **Pole trapezu:** $P = \frac{(7 + 3) \cdot 4}{2} = \frac{10 \cdot 4}{2} = 20$.
+```derivation
+title: 'Przykład 2 – trapez o poziomych podstawach'
+intro: 'Dany jest trapez $A(-2, 1)$, $B(5, 1)$, $C(3, 5)$, $D(0, 5)$. Odczytajmy podstawy i wysokość ze współrzędnych, a następnie obliczmy pole.'
+steps:
+  - label: 'Krok 1 – Dolna podstawa $AB$ (na prostej $y = 1$)'
+    eq: 'a = 5 - (-2) = 7'
+    op: 'Obliczamy długość górnej podstawy $CD$ (na prostej $y = 5$)'
+    why: 'Oba wierzchołki $C$ i $D$ mają tę samą drugą współrzędną $y = 5$.'
+  - label: 'Krok 2 – Górna podstawa $CD$'
+    eq: 'b = 3 - 0 = 3'
+    op: 'Wyznaczamy wysokość $h$ między poziomami $y = 1$ i $y = 5$'
+    why: 'Podstawy leżą poziomo, więc wysokość jest różnicą ich współrzędnych $y$.'
+  - label: 'Krok 3 – Wysokość trapezu'
+    eq: 'h = 5 - 1 = 4'
+    op: 'Podstawiamy $a = 7$, $b = 3$ i $h = 4$ do wzoru na pole trapezu'
+    why: 'Pole trapezu wynosi $\frac{(a + b) \cdot h}{2}$.'
+  - label: 'Krok 4 – Pole trapezu'
+    eq: 'P = \frac{(7 + 3) \cdot 4}{2}'
+    op: 'Dodajemy podstawy w nawiasie ($7 + 3 = 10$)'
+    why: 'Najpierw obliczamy sumę podstaw.'
+  - eq: 'P = \frac{10 \cdot 4}{2}'
+    op: 'Mnożymy $10 \cdot 4 = 40$ i dzielimy przez $2$'
+    why: 'Wyznaczamy szukane pole trapezu.'
+  - eq: 'P = 20'
+result: 'Pole trapezu $ABCD$ wynosi **$20$** jednostek kwadratowych.'
+```
 
 ## Metoda prostokąta otaczającego – broń na skośne trójkąty!
 
@@ -234,10 +291,26 @@ parts:
     text: '$P = \frac{e \cdot f}{2}$.'
 ```
 
-Spójrz na romb $A(0, 3)$, $B(4, 0)$, $C(0, -3)$, $D(-4, 0)$:
-- Przekątna pozioma $BD$ biegnie od $x = -4$ do $x = 4$, więc ma długość $e = 4 - (-4) = 8$.
-- Przekątna pionowa $AC$ biegnie od $y = -3$ do $y = 3$, więc ma długość $f = 3 - (-3) = 6$.
-- Ponieważ osie układu są prostopadłe, pole rombu to od razu $P = \frac{e \cdot f}{2} = \frac{8 \cdot 6}{2} = 24$!
+```derivation
+title: 'Przykład – pole rombu o przekątnych na osiach układu'
+intro: 'Obliczmy pole rombu o wierzchołkach $A(0, 3)$, $B(4, 0)$, $C(0, -3)$ i $D(-4, 0)$.'
+steps:
+  - label: 'Krok 1 – Długość przekątnej poziomej $BD$'
+    text: 'Przekątna $BD$ biegnie wzdłuż osi $OX$ od $x = -4$ do $x = 4$.'
+    eq: 'e = 4 - (-4) = 8'
+    op: 'Obliczamy długość przekątnej pionowej $AC$'
+    why: 'Przekątna $AC$ biegnie wzdłuż osi $OY$ od $y = -3$ do $y = 3$.'
+  - label: 'Krok 2 – Długość przekątnej pionowej $AC$'
+    eq: 'f = 3 - (-3) = 6'
+    op: 'Podstawiamy $e = 8$ i $f = 6$ do wzoru na pole rombu $P = \frac{e \cdot f}{2}$'
+    why: 'Osie układu są prostopadłe, więc przekątne rombu przecinają się pod kątem prostym.'
+  - label: 'Krok 3 – Pole rombu'
+    eq: 'P = \frac{8 \cdot 6}{2}'
+    op: 'Mnożymy $8 \cdot 6 = 48$ i dzielimy przez $2$'
+    why: 'Połowa pola prostokąta otaczającego daje dokładne pole rombu.'
+  - eq: 'P = 24'
+result: 'Pole rombu $ABCD$ wynosi **$24$** jednostki kwadratowe.'
+```
 
 A jeśli czworokąt nie jest rombem, ale ma poziomą przekątną (np. $A(-1, 1)$ i $C(5, 1)$), po prostu rozetnij go wzdłuż tej przekątnej na **dwa trójkąty** (górny i dolny), policz pole każdego z nich ze wzoru $\frac{a \cdot h}{2}$ i dodaj oba wyniki!
 
@@ -256,43 +329,77 @@ items:
 title: 'Zadanie 1 – trójkąt z poziomą podstawą w ujemnych ćwiartkach'
 prompt: 'Oblicz pole trójkąta o wierzchołkach $K(-2, -1)$, $L(4, -1)$ oraz $M(1, 5)$.'
 hint: 'Zauważ, że punkty $K$ i $L$ mają tę samą drugą współrzędną $y = -1$ – odcinek $KL$ jest więc poziomą podstawą!'
-answer: |-
-  - Długość poziomej podstawy $KL$: $a = 4 - (-2) = 6$.
-  - Wysokość opuszczona z punktu $M(1, 5)$ na prostą $y = -1$: $h = 5 - (-1) = 6$.
-  - Pole trójkąta:
-    $$P = \frac{6 \cdot 6}{2} = 18$$
-
-  **Odpowiedź:** Pole trójkąta $KLM$ wynosi **$18$** jednostek kwadratowych.
+steps:
+  - label: 'Krok 1 – Długość poziomej podstawy $KL$'
+    text: 'Punkty $K(-2, -1)$ i $L(4, -1)$ leżą na prostej $y = -1$.'
+    eq: 'a = 4 - (-2) = 6'
+    op: 'Obliczamy wysokość opuszczoną z punktu $M(1, 5)$ na prostą $y = -1$'
+    why: 'Wysokość to pionowa odległość między $y = 5$ a $y = -1$.'
+  - label: 'Krok 2 – Wysokość trójkąta'
+    eq: 'h = 5 - (-1) = 6'
+    op: 'Podstawiamy $a = 6$ i $h = 6$ do wzoru na pole trójkąta'
+    why: 'Pole trójkąta obliczamy ze wzoru $\frac{a \cdot h}{2}$.'
+  - label: 'Krok 3 – Pole trójkąta $KLM$'
+    eq: 'P = \frac{6 \cdot 6}{2}'
+    op: 'Mnożymy $6 \cdot 6 = 36$ i dzielimy przez $2$'
+    why: 'Wyznaczamy szukane pole trójkąta.'
+  - eq: 'P = 18'
+result: 'Pole trójkąta $KLM$ wynosi **$18$** jednostek kwadratowych.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – skośny trójkąt metodą prostokąta otaczającego'
 prompt: 'Oblicz pole trójkąta o wierzchołkach $A(0, 0)$, $B(5, 2)$ oraz $C(2, 5)$.'
 hint: 'Prostokąt otaczający to kwadrat od $x = 0$ do $x = 5$ i od $y = 0$ do $y = 5$ (pole $25$). Policz pola trzech narożnych trójkątów prostokątnych.'
-answer: |-
-  1. Prostokąt otaczający ma wierzchołki $(0, 0), (5, 0), (5, 5), (0, 5)$ i pole $P_{\text{kw}} = 5 \cdot 5 = 25$.
-  2. Pola trzech narożnych trójkątów prostokątnych:
-     - dolny prawy – wierzchołki $(0, 0), (5, 0), (5, 2)$: $P_1 = \frac{5 \cdot 2}{2} = 5$,
-     - górny prawy – wierzchołki $(5, 2), (5, 5), (2, 5)$: przyprostokątne $3$ i $3$, więc $P_2 = \frac{3 \cdot 3}{2} = 4{,}5$,
-     - górny lewy – wierzchołki $(0, 0), (0, 5), (2, 5)$: $P_3 = \frac{2 \cdot 5}{2} = 5$.
-  3. Odejmujemy od pola kwadratu:
-     $$P_{\triangle ABC} = 25 - (5 + 4{,}5 + 5) = 25 - 14{,}5 = 10{,}5$$
-
-  **Odpowiedź:** Pole trójkąta $ABC$ wynosi **$10{,}5$**.
+steps:
+  - label: 'Krok 1 – Pole prostokąta otaczającego'
+    text: 'Najmniejszy prostokąt ma wierzchołki $(0, 0)$, $(5, 0)$, $(5, 5)$, $(0, 5)$ (kwadrat $5 \times 5$).'
+    eq: 'P_{\text{kw}} = 5 \cdot 5 = 25'
+    op: 'Obliczamy pole dolnego prawego rogu – wierzchołki $(0, 0)$, $(5, 0)$, $(5, 2)$'
+    why: 'Ten trójkąt prostokątny ma przyprostokątne długości $5$ i $2$.'
+  - label: 'Krok 2 – Pole dolnego prawego rogu'
+    eq: 'P_1 = \frac{5 \cdot 2}{2} = 5'
+    op: 'Obliczamy pole górnego prawego rogu – wierzchołki $(5, 2)$, $(5, 5)$, $(2, 5)$'
+    why: 'Przyprostokątne wynoszą $5 - 2 = 3$ oraz $5 - 2 = 3$.'
+  - label: 'Krok 3 – Pole górnego prawego rogu'
+    eq: 'P_2 = \frac{3 \cdot 3}{2} = 4{,}5'
+    op: 'Obliczamy pole górnego lewego rogu – wierzchołki $(0, 0)$, $(0, 5)$, $(2, 5)$'
+    why: 'Ten trójkąt prostokątny ma przyprostokątne długości $2$ i $5$.'
+  - label: 'Krok 4 – Pole górnego lewego rogu'
+    eq: 'P_3 = \frac{2 \cdot 5}{2} = 5'
+    op: 'Dodajemy pola wszystkich trzech narożnych trójkątów'
+    why: 'Poznamy łączne pole kawałków, które musimy odjąć od kwadratu.'
+  - label: 'Krok 5 – Suma pól trzech narożników'
+    eq: '5 + 4{,}5 + 5 = 14{,}5'
+    op: 'Odejmujemy sumę narożników od pola kwadratu ($25$)'
+    why: 'Zostaje dokładne pole skośnego trójkąta $ABC$.'
+  - label: 'Krok 6 – Pole trójkąta $ABC$'
+    eq: 'P_{\triangle ABC} = 25 - 14{,}5 = 10{,}5'
+result: 'Pole trójkąta $ABC$ wynosi **$10{,}5$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – czworokąt rozcięty poziomą przekątną'
 prompt: 'Oblicz pole czworokąta $ABCD$ o wierzchołkach $A(-1, 1)$, $B(3, -2)$, $C(5, 1)$ i $D(1, 4)$.'
 hint: 'Spójrz na punkty $A(-1, 1)$ i $C(5, 1)$: przekątna $AC$ jest pozioma! Podziel czworokąt na dwa trójkąty $\triangle ACD$ i $\triangle ABC$.'
-answer: |-
-  Przekątna $AC$ leży na prostej $y = 1$ i ma długość $a = 5 - (-1) = 6$.
-  - **Górny trójkąt $ACD$:** podstawa $a = 6$, wysokość z $D(1, 4)$ wynosi $h_1 = 4 - 1 = 3$. Pole: $P_1 = \frac{6 \cdot 3}{2} = 9$.
-  - **Dolny trójkąt $ABC$:** podstawa $a = 6$, wysokość z $B(3, -2)$ wynosi $h_2 = 1 - (-2) = 3$. Pole: $P_2 = \frac{6 \cdot 3}{2} = 9$.
-  - **Łączne pole czworokąta:** $P = 9 + 9 = 18$.
-
-  (Można też sprawdzić prostokątem otaczającym $6 \times 6 = 36$ minus cztery rogi o polach $6, 3, 6, 3$: $36 - 18 = 18$!)
-  **Odpowiedź:** Pole czworokąta $ABCD$ wynosi **$18$**.
+steps:
+  - label: 'Krok 1 – Długość poziomej przekątnej $AC$'
+    text: 'Punkty $A(-1, 1)$ i $C(5, 1)$ leżą na prostej $y = 1$.'
+    eq: 'a = 5 - (-1) = 6'
+    op: 'Obliczamy pole górnego trójkąta $ACD$'
+    why: 'Wysokość z punktu $D(1, 4)$ na prostą $y = 1$ wynosi $h_1 = 4 - 1 = 3$.'
+  - label: 'Krok 2 – Pole górnego trójkąta $ACD$'
+    eq: 'P_1 = \frac{6 \cdot 3}{2} = 9'
+    op: 'Obliczamy pole dolnego trójkąta $ABC$'
+    why: 'Wysokość z punktu $B(3, -2)$ do prostej $y = 1$ wynosi $h_2 = 1 - (-2) = 3$.'
+  - label: 'Krok 3 – Pole dolnego trójkąta $ABC$'
+    eq: 'P_2 = \frac{6 \cdot 3}{2} = 9'
+    op: 'Dodajemy pola obu trójkątów'
+    why: 'Przekątna $AC$ dzieli czworokąt na dwie rozłączne części, więc ich suma to pole całego czworokąta.'
+  - label: 'Krok 4 – Łączne pole czworokąta $ABCD$'
+    eq: 'P = 9 + 9 = 18'
+    note: 'Można też sprawdzić prostokątem otaczającym $6 \times 6 = 36$ minus cztery rogi o polach $6$, $3$, $6$ i $3$: $36 - 18 = 18$!'
+result: 'Pole czworokąta $ABCD$ wynosi **$18$**.'
 ```
 
 ## Sprawdź się
@@ -319,7 +426,22 @@ questions:
       - text: '$8$'
         feedback: '$8$ to suma tylko dwóch sąsiednich boków ($5 + 3$). Obwód to $2 \cdot 8 = 16$.'
       - text: '$12$'
-    explanation: 'Boki prostokąta wynoszą $4 - (-1) = 5$ oraz $1 - (-2) = 3$. Obwód to $2 \cdot (5 + 3) = 16$.'
+    explanation: |
+      Wyznaczamy długości obu sąsiednich boków prostokąta:
+
+      $$
+      a = 4 - (-1) = 5
+      $$
+
+      $$
+      b = 1 - (-2) = 3
+      $$
+
+      Obliczamy obwód prostokąta:
+
+      $$
+      \text{Obw} = 2 \cdot (5 + 3) = 16
+      $$
   - question: 'Jakie wymiary ma najmniejszy prostokąt otaczający trójkąt o wierzchołkach $A(-2, 0)$, $B(3, 1)$, $C(1, 4)$?'
     options:
       - text: 'szerokość $5$, wysokość $4$'
@@ -339,7 +461,32 @@ questions:
       - text: '$6{,}5$'
         feedback: 'Suma trzech rogów to $2 + 3 + 1{,}5 = 6{,}5$, więc pole trójkąta w środku wynosi $12 - 6{,}5 = 5{,}5$!'
       - text: '$12$'
-    explanation: 'Prostokąt otaczający $4 \times 3$ ma pole $12$. Trzy narożne trójkąty mają pola: $\frac{4 \cdot 1}{2} = 2$, $\frac{3 \cdot 2}{2} = 3$, $\frac{1 \cdot 3}{2} = 1{,}5$. Pole trójkąta $ABC$ to $12 - (2 + 3 + 1{,}5) = 5{,}5$.'
+    explanation: |
+      Prostokąt otaczający ma wymiary $4 \times 3$, więc jego pole wynosi:
+
+      $$
+      P_{\text{prost}} = 4 \cdot 3 = 12
+      $$
+
+      Obliczamy pola trzech narożnych trójkątów prostokątnych:
+
+      $$
+      P_1 = \frac{4 \cdot 1}{2} = 2
+      $$
+
+      $$
+      P_2 = \frac{3 \cdot 2}{2} = 3
+      $$
+
+      $$
+      P_3 = \frac{1 \cdot 3}{2} = 1{,}5
+      $$
+
+      Odejmujemy sumę rogów ($2 + 3 + 1{,}5 = 6{,}5$) od pola prostokąta:
+
+      $$
+      P_{\triangle ABC} = 12 - 6{,}5 = 5{,}5
+      $$
   - question: 'W układzie współrzędnych narysowano równoległobok $A(1, 2)$, $B(6, 2)$, $C(8, 5)$, $D(3, 5)$. Ile wynosi jego pole?'
     options:
       - text: '$15$'
@@ -349,7 +496,24 @@ questions:
       - text: '$7{,}5$'
         feedback: 'Wzór na pole równoległoboku to $a \cdot h$ (bez dzielenia przez $2$!).'
       - text: '$18$'
-    explanation: 'Podstawa $AB$ jest pozioma i ma długość $6 - 1 = 5$, a wysokość równoległoboku to $5 - 2 = 3$. Pole wynosi $5 \cdot 3 = 15$.'
+    explanation: |
+      Podstawa $AB$ jest pozioma ($y = 2$), więc jej długość wynosi:
+
+      $$
+      a = 6 - 1 = 5
+      $$
+
+      Wysokość między poziomami $y = 2$ i $y = 5$ to:
+
+      $$
+      h = 5 - 2 = 3
+      $$
+
+      Pole równoległoboku wynosi więc:
+
+      $$
+      P = 5 \cdot 3 = 15
+      $$
 ```
 
 ## Podsumowanie

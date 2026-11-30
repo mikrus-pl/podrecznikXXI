@@ -19,14 +19,33 @@ $$
 $$
 W pierwszym najpierw mnożymy pod pierwiastkiem: $\sqrt{36} = 6$. W drugim najpierw wyciągamy pierwiastki, a potem mnożymy: $2 \cdot 3 = 6$. Wyniki są **identyczne**!
 
-Sprawdźmy jeszcze dzielenie:
-$$
-\sqrt{\frac{100}{25}} = \sqrt{4} = 2 \qquad \text{oraz} \qquad \frac{\sqrt{100}}{\sqrt{25}} = \frac{10}{5} = 2
-$$
-Znów ten sam wynik! A dla pierwiastków sześciennych?
-$$
-\sqrt[3]{8 \cdot 27} = \sqrt[3]{216} = 6 \qquad \text{oraz} \qquad \sqrt[3]{8} \cdot \sqrt[3]{27} = 2 \cdot 3 = 6
-$$
+Sprawdźmy jeszcze dzielenie oraz pierwiastki sześcienne – policzmy każde działanie na dwa sposoby:
+
+```derivation
+title: Dwa sposoby na dzielenie i pierwiastek sześcienny
+steps:
+  - label: 'Dzielenie – sposób 1 (najpierw dzielimy pod pierwiastkiem)'
+    eq: '\sqrt{\frac{100}{25}} = \sqrt{4}'
+    op: 'Obliczamy pierwiastek z wyniku dzielenia'
+    why: 'Skoro $100 : 25 = 4$, zostaje prosty pierwiastek $\sqrt{4}$.'
+  - eq: '\sqrt{4} = 2'
+  - label: 'Dzielenie – sposób 2 (najpierw pierwiastkujemy osobno)'
+    eq: '\frac{\sqrt{100}}{\sqrt{25}} = \frac{10}{5}'
+    op: 'Dzielimy otrzymane pierwiastki'
+    why: 'Wiemy, że $\sqrt{100} = 10$ oraz $\sqrt{25} = 5$, więc dzielimy $10$ przez $5$.'
+  - eq: '\frac{10}{5} = 2'
+  - label: 'Pierwiastek sześcienny – sposób 1 (najpierw mnożymy)'
+    eq: '\sqrt[3]{8 \cdot 27} = \sqrt[3]{216}'
+    op: 'Obliczamy pierwiastek sześcienny z $216$'
+    why: 'Ponieważ $6^3 = 216$, pierwiastek sześcienny wynosi $6$.'
+  - eq: '\sqrt[3]{216} = 6'
+  - label: 'Pierwiastek sześcienny – sposób 2 (najpierw pierwiastkujemy osobno)'
+    eq: '\sqrt[3]{8} \cdot \sqrt[3]{27} = 2 \cdot 3'
+    op: 'Mnożymy wyniki obu pierwiastków'
+    why: 'Łatwiej wyciągnąć małe pierwiastki ($\sqrt[3]{8} = 2$ i $\sqrt[3]{27} = 3$), niż mnożyć $8 \cdot 27$.'
+  - eq: '2 \cdot 3 = 6'
+result: 'Za każdym razem oba sposoby dają dokładnie ten sam wynik: **$2$** przy dzieleniu oraz **$6$** przy pierwiastku sześciennym!'
+```
 
 ```scene
 model: matematyka/pierwiastek-kwadrat-i-szacowanie
@@ -84,11 +103,23 @@ title: Pierwiastek z iloczynu i pierwiastek z ilorazu
 text: |-
   Dla liczb nieujemnych $a \ge 0$ i $b \ge 0$ (oraz $b > 0$ w mianowniku):
 
-  $$\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b} \qquad \text{oraz} \qquad \sqrt{\frac{a}{b}} = \frac{\sqrt{a}}{\sqrt{b}}$$
+  $$
+  \sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b}
+  $$
+
+  $$
+  \sqrt{\frac{a}{b}} = \frac{\sqrt{a}}{\sqrt{b}}
+  $$
 
   Analogicznie dla pierwiastków sześciennych (dla dowolnych liczb $a$ i $b$, przy $b \neq 0$ w mianowniku):
 
-  $$\sqrt[3]{a \cdot b} = \sqrt[3]{a} \cdot \sqrt[3]{b} \qquad \text{oraz} \qquad \sqrt[3]{\frac{a}{b}} = \frac{\sqrt[3]{a}}{\sqrt[3]{b}}$$
+  $$
+  \sqrt[3]{a \cdot b} = \sqrt[3]{a} \cdot \sqrt[3]{b}
+  $$
+
+  $$
+  \sqrt[3]{\frac{a}{b}} = \frac{\sqrt[3]{a}}{\sqrt[3]{b}}
+  $$
 ```
 
 ## Siła tych wzorów: działają w OBIE strony!
@@ -97,24 +128,82 @@ Zapis z równością działa w dwie strony – w zależności od tego, co w dany
 
 ### Kierunek 1: Rozbijamy wielką liczbę na łatwe kawałki
 
-Zamiast zgadywać, jaka liczba do kwadratu daje $3600$ albo $16 \cdot 25$, rozbijamy iloczyn na dwa osobne pierwiastki:
-- $\sqrt{3600} = \sqrt{36 \cdot 100} = \sqrt{36} \cdot \sqrt{100} = 6 \cdot 10 = 60$,
-- $\sqrt{16 \cdot 25} = \sqrt{16} \cdot \sqrt{25} = 4 \cdot 5 = 20$,
-- $\sqrt[3]{-27\,000} = \sqrt[3]{-27 \cdot 1000} = \sqrt[3]{-27} \cdot \sqrt[3]{1000} = (-3) \cdot 10 = -30$,
-- $\sqrt{\frac{49}{81}} = \frac{\sqrt{49}}{\sqrt{81}} = \frac{7}{9}$.
+Zamiast zgadywać, jaka liczba do kwadratu daje $3600$ albo $16 \cdot 25$, rozbijamy iloczyn lub iloraz na dwa osobne pierwiastki:
+
+```derivation
+title: 'Kierunek 1 – rozbijamy pierwiastek z iloczynu i ilorazu'
+steps:
+  - label: 'Przykład 1 – $\sqrt{3600}$'
+    eq: '\sqrt{3600} = \sqrt{36 \cdot 100}'
+    op: 'Rozbijamy iloczyn na dwa osobne pierwiastki'
+    why: 'Zarówno $36$, jak i $100$ to dobrze znane kwadraty ($6^2$ i $10^2$).'
+  - eq: '\sqrt{36} \cdot \sqrt{100}'
+    op: 'Obliczamy oba pierwiastki i mnożymy wyniki'
+    why: 'Dzięki rozbiciu liczymy w pamięci $6 \cdot 10$ bez szukania pierwiastka z dużej liczby.'
+  - eq: '6 \cdot 10 = 60'
+  - label: 'Przykład 2 – $\sqrt{16 \cdot 25}$'
+    eq: '\sqrt{16 \cdot 25} = \sqrt{16} \cdot \sqrt{25}'
+    op: 'Wyciągamy każdy pierwiastek z osobna i mnożymy'
+    why: 'Nie opłaca się mnożyć $16 \cdot 25 = 400$, skoro od razu znamy $\sqrt{16} = 4$ i $\sqrt{25} = 5$.'
+  - eq: '4 \cdot 5 = 20'
+  - label: 'Przykład 3 – $\sqrt[3]{-27\,000}$'
+    eq: '\sqrt[3]{-27\,000} = \sqrt[3]{-27 \cdot 1000}'
+    op: 'Rozdzielamy czynniki pod osobne pierwiastki sześcienne'
+    why: 'Wyodrębniamy znane sześciany: $-27 = (-3)^3$ oraz $1000 = 10^3$.'
+  - eq: '\sqrt[3]{-27} \cdot \sqrt[3]{1000}'
+    op: 'Obliczamy oba pierwiastki sześcienne i mnożymy'
+    why: 'Pierwiastek sześcienny z liczby ujemnej istnieje i jest ujemny ($\sqrt[3]{-27} = -3$).'
+  - eq: '(-3) \cdot 10 = -30'
+  - label: 'Przykład 4 – $\sqrt{\frac{49}{81}}$'
+    eq: '\sqrt{\frac{49}{81}} = \frac{\sqrt{49}}{\sqrt{81}}'
+    op: 'Pierwiastkujemy osobno licznik i mianownik'
+    why: 'Licznik $49$ i mianownik $81$ to dokładne kwadraty ($7^2$ i $9^2$).'
+  - eq: '\frac{7}{9}'
+result: 'Rozbicie iloczynu lub ilorazu zamienia trudny pierwiastek w dwa błyskawiczne rachunki w pamięci!'
+```
 
 ### Kierunek 2: Łączymy dwa „brzydkie” pierwiastki pod jeden wspólny dach
 
 Ani $\sqrt{2}$, ani $\sqrt{18}$ nie jest liczbą całkowitą. Gdy jednak mnożymy je przez siebie, wystarczy zaprosić obie liczby pod jeden znak pierwiastka:
-- $\sqrt{2} \cdot \sqrt{18} = \sqrt{2 \cdot 18} = \sqrt{36} = 6$,
-- $\sqrt{3} \cdot \sqrt{12} = \sqrt{3 \cdot 12} = \sqrt{36} = 6$,
-- $\frac{\sqrt{50}}{\sqrt{2}} = \sqrt{\frac{50}{2}} = \sqrt{25} = 5$,
-- $\sqrt[3]{4} \cdot \sqrt[3]{16} = \sqrt[3]{4 \cdot 16} = \sqrt[3]{64} = 4$,
-- $\frac{\sqrt[3]{81}}{\sqrt[3]{3}} = \sqrt[3]{\frac{81}{3}} = \sqrt[3]{27} = 3$.
+
+```derivation
+title: 'Kierunek 2 – łączymy pierwiastki tego samego stopnia pod jeden znak'
+steps:
+  - label: 'Przykład 1 – $\sqrt{2} \cdot \sqrt{18}$'
+    eq: '\sqrt{2} \cdot \sqrt{18} = \sqrt{2 \cdot 18}'
+    op: 'Mnożymy liczby pod wspólnym pierwiastkiem'
+    why: 'Osobno pierwiastki są niewymierne, ale iloczyn $2 \cdot 18$ daje dokładny kwadrat.'
+  - eq: '\sqrt{36} = 6'
+  - label: 'Przykład 2 – $\sqrt{3} \cdot \sqrt{12}$'
+    eq: '\sqrt{3} \cdot \sqrt{12} = \sqrt{3 \cdot 12}'
+    op: 'Obliczamy iloczyn pod pierwiastkiem i wyciągamy pierwiastek'
+    why: 'Po połączeniu dostajemy $\sqrt{36}$, czyli dokładnie $6$.'
+  - eq: '\sqrt{36} = 6'
+  - label: 'Przykład 3 – $\frac{\sqrt{50}}{\sqrt{2}}$'
+    eq: '\frac{\sqrt{50}}{\sqrt{2}} = \sqrt{\frac{50}{2}}'
+    op: 'Dzielimy $50$ przez $2$ pod jednym znakiem pierwiastka'
+    why: 'Iloraz $50 : 2 = 25$ jest dokładnym kwadratem.'
+  - eq: '\sqrt{25} = 5'
+  - label: 'Przykład 4 – $\sqrt[3]{4} \cdot \sqrt[3]{16}$'
+    eq: '\sqrt[3]{4} \cdot \sqrt[3]{16} = \sqrt[3]{4 \cdot 16}'
+    op: 'Mnożymy pod wspólnym pierwiastkiem sześciennym'
+    why: 'Oba pierwiastki są tego samego (trzeciego) stopnia, a $4 \cdot 16 = 64 = 4^3$.'
+  - eq: '\sqrt[3]{64} = 4'
+  - label: 'Przykład 5 – $\frac{\sqrt[3]{81}}{\sqrt[3]{3}}$'
+    eq: '\frac{\sqrt[3]{81}}{\sqrt[3]{3}} = \sqrt[3]{\frac{81}{3}}'
+    op: 'Dzielimy $81$ przez $3$ pod pierwiastkiem sześciennym'
+    why: 'Otrzymujemy $27$, a $3^3 = 27$.'
+  - eq: '\sqrt[3]{27} = 3'
+result: 'Gdy pojedyncze pierwiastki nie są liczbami całkowitymi, połączenie ich pod wspólnym znakiem często od razu daje piękny, dokładny wynik!'
+```
 
 Szczególnie pożyteczny jest przypadek, gdy mnożymy taki sam pierwiastek przez siebie:
 $$
-\sqrt{7} \cdot \sqrt{7} = (\sqrt{7})^2 = \sqrt{49} = 7
+\begin{aligned}
+(\sqrt{7})^2 &= \sqrt{7} \cdot \sqrt{7} \\
+&= \sqrt{49} \\
+&= 7
+\end{aligned}
 $$
 Ogólnie: dla każdego $a \ge 0$ mamy $(\sqrt{a})^2 = a$, a dla każdej liczby $a$ mamy $(\sqrt[3]{a})^3 = a$.
 
@@ -179,36 +268,50 @@ parts:
     text: 'Lewa i prawa strona podejrzanego wzoru – policzone osobno.'
 ```
 
-Podstawmy $a = 9$ oraz $b = 16$:
-- **Lewa strona:** $\sqrt{9 + 16} = \sqrt{25} = \mathbf{5}$.
-- **Prawa strona:** $\sqrt{9} + \sqrt{16} = 3 + 4 = \mathbf{7}$.
-
-Ponieważ $5 \neq 7$, mamy niepodważalny dowód:
-$$
-\sqrt{9 + 16} \neq \sqrt{9} + \sqrt{16}
-$$
-
-To samo dotyczy odejmowania! Podstawmy $a = 25$ i $b = 16$:
-- **Lewa strona:** $\sqrt{25 - 16} = \sqrt{9} = \mathbf{3}$.
-- **Prawa strona:** $\sqrt{25} - \sqrt{16} = 5 - 4 = \mathbf{1}$.
-
-Znów $3 \neq 1$! I w pierwiastku sześciennym również nie wolno rozbijać sumy: $\sqrt[3]{8 + 8} = \sqrt[3]{16}$ (leży między $2$ a $3$), podczas gdy $\sqrt[3]{8} + \sqrt[3]{8} = 2 + 2 = 4$.
+```derivation
+title: 'Kontrprzykład – dlaczego pierwiastka z sumy i różnicy nie wolno rozbijać?'
+intro: 'Sprawdźmy podejrzane wzory na dwóch prostych parach liczb: dla dodawania $a = 9, b = 16$, a dla odejmowania $a = 25, b = 16$.'
+steps:
+  - label: 'Dodawanie – lewa strona (najpierw dodajemy pod pierwiastkiem)'
+    eq: '\sqrt{9 + 16} = \sqrt{25}'
+    op: 'Obliczamy pierwiastek z sumy'
+    why: 'Pod pierwiastkiem powstała liczba $25$, której pierwiastek wynosi $5$.'
+  - eq: '\sqrt{25} = 5'
+  - label: 'Dodawanie – prawa strona (osobne pierwiastki)'
+    eq: '\sqrt{9} + \sqrt{16} = 3 + 4'
+    op: 'Dodajemy obliczone pierwiastki'
+    why: 'Porównujemy wynik osobnych pierwiastków z wynikiem z lewej strony.'
+  - eq: '3 + 4 = 7'
+    note: 'Ponieważ $5 \neq 7$, mamy niepodważalny dowód: $\sqrt{9 + 16} \neq \sqrt{9} + \sqrt{16}$.'
+  - label: 'Odejmowanie – lewa strona (najpierw odejmujemy pod pierwiastkiem)'
+    eq: '\sqrt{25 - 16} = \sqrt{9}'
+    op: 'Obliczamy pierwiastek z różnicy'
+    why: 'Różnica pod pierwiastkiem to $9$, więc jej pierwiastek wynosi $3$.'
+  - eq: '\sqrt{9} = 3'
+  - label: 'Odejmowanie – prawa strona (osobne pierwiastki)'
+    eq: '\sqrt{25} - \sqrt{16} = 5 - 4'
+    op: 'Odejmujemy obliczone pierwiastki'
+    why: 'Sprawdzamy, czy prawa strona daje ten sam wynik co lewa.'
+  - eq: '5 - 4 = 1'
+    note: 'Znów $3 \neq 1$, więc $\sqrt{25 - 16} \neq \sqrt{25} - \sqrt{16}$.'
+result: 'Jeden kontrprzykład wystarcza: **pierwiastka z sumy ani z różnicy NIE wolno rozbijać**! W pierwiastku sześciennym jest tak samo: $\sqrt[3]{8 + 8} = \sqrt[3]{16}$ (liczba między $2$ a $3$), podczas gdy $\sqrt[3]{8} + \sqrt[3]{8}$ daje $2 + 2 = 4$.'
+```
 
 ```callout
 kind: zapamietaj
 title: 'Złota granica – mnożenie i dzielenie TAK, dodawanie i odejmowanie NIE!'
 text: |-
   Pod znakiem pierwiastka wolno rozbijać i łączyć **iloczyn** oraz **iloraz**:
-  - $\sqrt{9 \cdot 16} = \sqrt{9} \cdot \sqrt{16} = 3 \cdot 4 = 12$ (TAK!)
+  - dla $\sqrt{9 \cdot 16}$ rozbijamy iloczyn na $\sqrt{9} \cdot \sqrt{16}$, czyli $3 \cdot 4 = 12$ (TAK!).
 
   **Nigdy** nie rozbijamy sumy ani różnicy pod pierwiastkiem! Gdy pod daszkiem stoi plus lub minus, zawsze **najpierw wykonaj działanie pod pierwiastkiem**:
-  - $\sqrt{9 + 16} = \sqrt{25} = 5$ (a nie $3 + 4 = 7$!).
+  - dla $\sqrt{9 + 16}$ najpierw liczymy $9 + 16 = 25$, a dopiero potem $\sqrt{25} = 5$ (a nie $3 + 4 = 7$!).
 ```
 
 | Działanie pod pierwiastkiem | Czy można rozbić na dwa pierwiastki? | Poprawne obliczenie |
 | :--- | :---: | :--- |
-| Mnożenie: $\sqrt{4 \cdot 25}$ | **TAK** | $\sqrt{4} \cdot \sqrt{25} = 2 \cdot 5 = 10$ |
-| Dzielenie: $\sqrt{\frac{144}{9}}$ | **TAK** | $\frac{\sqrt{144}}{\sqrt{9}} = \frac{12}{3} = 4$ |
+| Mnożenie: $\sqrt{4 \cdot 25}$ | **TAK** | Rozbijamy na $\sqrt{4} \cdot \sqrt{25}$, czyli $2 \cdot 5 = 10$ |
+| Dzielenie: $\sqrt{\frac{144}{9}}$ | **TAK** | Rozbijamy na $\frac{\sqrt{144}}{\sqrt{9}}$, czyli $\frac{12}{3} = 4$ |
 | Dodawanie: $\sqrt{36 + 64}$ | **NIE!** | Najpierw dodajemy: $\sqrt{100} = 10$ (nie $6 + 8 = 14$!) |
 | Odejmowanie: $\sqrt{100 - 36}$ | **NIE!** | Najpierw odejmujemy: $\sqrt{64} = 8$ (nie $10 - 6 = 4$!) |
 
@@ -229,14 +332,47 @@ pairs:
 title: Zadanie 1 – sprytne mnożenie i dzielenie bez kalkulatora
 prompt: 'Oblicz bez użycia kalkulatora: a) $\sqrt{3} \cdot \sqrt{27}$, b) $\frac{\sqrt{128}}{\sqrt{2}}$, c) $\sqrt[3]{9} \cdot \sqrt[3]{-3}$, d) $(3\sqrt{5})^2$.'
 hint: 'W podpunktach a)–c) połącz pierwiastki pod jeden znak. W podpunkcie d) podnieś do kwadratu osobno $3$ i osobno $\sqrt{5}$.'
-answer: 'a) $\sqrt{3 \cdot 27} = \sqrt{81} = 9$. b) $\sqrt{\frac{128}{2}} = \sqrt{64} = 8$. c) $\sqrt[3]{9 \cdot (-3)} = \sqrt[3]{-27} = -3$. d) $(3\sqrt{5})^2 = 3^2 \cdot (\sqrt{5})^2 = 9 \cdot 5 = 45$.'
+steps:
+  - label: 'Podpunkt a) – Łączymy pierwiastki kwadratowe pod jeden znak'
+    eq: '\sqrt{3} \cdot \sqrt{27} = \sqrt{3 \cdot 27}'
+    op: 'Mnożymy pod pierwiastkiem i obliczamy wynik'
+    why: 'Iloczyn $3 \cdot 27 = 81$ jest dokładnym kwadratem liczby $9$.'
+  - eq: '\sqrt{81} = 9'
+  - label: 'Podpunkt b) – Zapisujemy iloraz pod jednym znakiem pierwiastka'
+    eq: '\frac{\sqrt{128}}{\sqrt{2}} = \sqrt{\frac{128}{2}}'
+    op: 'Dzielimy $128$ przez $2$ i wyciągamy pierwiastek'
+    why: 'Po podzieleniu dostajemy $64$, a $8^2 = 64$.'
+  - eq: '\sqrt{64} = 8'
+  - label: 'Podpunkt c) – Łączymy pierwiastki sześcienne pod jeden znak'
+    eq: '\sqrt[3]{9} \cdot \sqrt[3]{-3} = \sqrt[3]{9 \cdot (-3)}'
+    op: 'Mnożymy pod pierwiastkiem sześciennym i obliczamy wynik'
+    why: 'Iloczyn wynosi $-27$, a pierwiastek sześcienny z $-27$ istnieje i jest równy $-3$.'
+  - eq: '\sqrt[3]{-27} = -3'
+  - label: 'Podpunkt d) – Podnosimy do kwadratu oba czynniki z nawiasu'
+    eq: '(3\sqrt{5})^2 = 3^2 \cdot (\sqrt{5})^2'
+    op: 'Obliczamy $3^2 = 9$ oraz $(\sqrt{5})^2 = 5$'
+    why: 'Kwadrat cofa pierwiastek kwadratowy ($(\sqrt{5})^2 = 5$), a trójkę przed pierwiastkiem też trzeba podnieść do kwadratu.'
+  - eq: '9 \cdot 5 = 45'
+result: 'Wyniki: a) **$9$**, b) **$8$**, c) **$-3$**, d) **$45$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – zdemaskuj fałszywy wzór kontrprzykładem
 prompt: 'Bartek twierdzi, że dla dowolnych liczb dodatnich zachodzi wzór $\sqrt{a^2 + b^2} = a + b$. Podaj prosty **kontrprzykład**, który pokazuje, że Bartek nie ma racji.'
 hint: 'Wybierz takie dwie liczby $a$ i $b$, żeby $a^2 + b^2$ było znanym kwadratem – na przykład $a = 3$ i $b = 4$ albo $a = 6$ i $b = 8$!'
-answer: 'Weźmy $a = 3$ oraz $b = 4$. Lewa strona: $\sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5$. Prawa strona: $a + b = 3 + 4 = 7$. Ponieważ $5 \neq 7$, wzór Bartka jest fałszywy (zauważ, że nawet dla $a = 1, b = 1$ dostajemy $\sqrt{2} \neq 2$).'
+steps:
+  - label: 'Krok 1 – Wybieramy proste liczby dodatnie'
+    text: 'Weźmy $a = 3$ oraz $b = 4$ i policzmy najpierw lewą stronę wzoru Bartka.'
+    eq: '\sqrt{3^2 + 4^2} = \sqrt{9 + 16}'
+    op: 'Dodajemy liczby pod pierwiastkiem'
+    why: 'Gdy pod pierwiastkiem stoi plus, zawsze najpierw wykonujemy dodawanie.'
+  - eq: '\sqrt{25} = 5'
+    op: 'Teraz obliczamy prawą stronę wzoru dla $a = 3$ i $b = 4$'
+    why: 'Aby obalić wzór, musimy pokazać, że prawa strona daje inną liczbę niż lewa.'
+  - label: 'Krok 2 – Prawa strona wzoru'
+    eq: 'a + b = 3 + 4 = 7'
+    note: 'Zauważ, że nawet dla $a = 1$ i $b = 1$ dostajemy $\sqrt{2} \neq 2$.'
+result: 'Ponieważ **$5 \neq 7$**, wzór Bartka jest fałszywy – para $a = 3, b = 4$ jest poprawnym kontrprzykładem.'
 ```
 
 ## Sprawdź się
@@ -254,6 +390,18 @@ questions:
         feedback: 'Przy mnożeniu pierwiastków liczby pod pierwiastkami **mnożymy**, a nie dodajemy!'
       - text: '$6$'
         feedback: 'Sprawdź: $8 \cdot 18 = 144$, a $\sqrt{144} = 12$.'
+    explanation: |
+      Łączymy oba pierwiastki kwadratowe pod jeden znak i mnożymy:
+
+      $$
+      \sqrt{8} \cdot \sqrt{18} = \sqrt{8 \cdot 18}
+      $$
+
+      Obliczamy iloczyn i wyciągamy pierwiastek:
+
+      $$
+      \sqrt{144} = 12
+      $$
   - question: 'Ile wynosi wartość ilorazu $\frac{\sqrt[3]{192}}{\sqrt[3]{3}}$?'
     options:
       - text: '$4$'
@@ -264,16 +412,40 @@ questions:
         feedback: '$64$ stoi jeszcze pod znakiem $\sqrt[3]{\phantom{x}}$ – oblicz pierwiastek sześcienny z $64$.'
       - text: '$3$'
         feedback: 'Sprawdź: $192 : 3 = 64$, a $3^3 = 27$, nie $64$.'
+    explanation: |
+      Oba pierwiastki są sześcienne, więc możemy połączyć iloraz pod jednym znakiem:
+
+      $$
+      \frac{\sqrt[3]{192}}{\sqrt[3]{3}} = \sqrt[3]{\frac{192}{3}}
+      $$
+
+      Dzielimy $192$ przez $3$ i wyznaczamy pierwiastek sześcienny (bo $4^3 = 64$):
+
+      $$
+      \sqrt[3]{64} = 4
+      $$
   - question: 'Ile wynosi wartość wyrażenia $\sqrt{100 - 64}$?'
     options:
       - text: '$6$'
         correct: true
       - text: '$2$'
-        feedback: 'Uwaga! Tu właśnie działa pułapka odejmowania: NIE wolno liczyć $\sqrt{100} - \sqrt{64} = 10 - 8 = 2$. Najpierw odejmij pod pierwiastkiem: $100 - 64 = 36$, a $\sqrt{36} = 6$!'
+        feedback: 'Uwaga! Tu działa pułapka odejmowania: NIE wolno liczyć $\sqrt{100} - \sqrt{64}$ (czyli $10 - 8 = 2$). Najpierw odejmij pod pierwiastkiem: $100 - 64 = 36$, a $\sqrt{36} = 6$!'
       - text: '$18$'
         feedback: 'Pod pierwiastkiem jest odejmowanie, nie dodawanie – najpierw oblicz $100 - 64 = 36$.'
       - text: '$36$'
         feedback: 'Pamiętaj o wyciągnięciu pierwiastka z $36$: $\sqrt{36} = 6$.'
+    explanation: |
+      Różnicy pod pierwiastkiem nie wolno rozbijać – najpierw odejmujemy:
+
+      $$
+      \sqrt{100 - 64} = \sqrt{36}
+      $$
+
+      Dopiero teraz obliczamy pierwiastek:
+
+      $$
+      \sqrt{36} = 6
+      $$
   - question: 'Która z poniższych równości jest FAŁSZYWA?'
     options:
       - text: '$\sqrt{16 + 9} = \sqrt{16} + \sqrt{9}$'
@@ -284,16 +456,40 @@ questions:
         feedback: 'Ta równość jest prawdziwa: obie strony wynoszą $\frac{4}{3}$.'
       - text: '$\sqrt[3]{8 \cdot 125} = \sqrt[3]{8} \cdot \sqrt[3]{125}$'
         feedback: 'Ta równość jest prawdziwa: obie strony wynoszą $10$.'
+    explanation: |
+      Pierwiastka z sumy nie wolno rozbijać. Lewa strona wynosi:
+
+      $$
+      \sqrt{16 + 9} = \sqrt{25} = 5
+      $$
+
+      Prawa strona daje inny wynik:
+
+      $$
+      \sqrt{16} + \sqrt{9} = 4 + 3 = 7
+      $$
   - question: 'Ile wynosi $(2\sqrt{3})^2$?'
     options:
       - text: '$12$'
         correct: true
       - text: '$6$'
-        feedback: 'Dwójkę przed pierwiastkiem też trzeba podnieść do kwadratu: $2^2 \cdot (\sqrt{3})^2 = 4 \cdot 3 = 12$!'
+        feedback: 'Dwójkę przed pierwiastkiem też trzeba podnieść do kwadratu: $2^2 \cdot (\sqrt{3})^2$ daje $4 \cdot 3 = 12$!'
       - text: '$36$'
         feedback: 'Liczba $(\sqrt{3})^2$ to $3$, a nie $9$, więc $4 \cdot 3 = 12$.'
       - text: '$2\sqrt{9}$'
         feedback: 'Zapis $2\sqrt{9}$ daje $2 \cdot 3 = 6$, bo zapomniano o podniesieniu $2$ do kwadratu!'
+    explanation: |
+      Podnosimy do kwadratu oba czynniki stojące w nawiasie:
+
+      $$
+      (2\sqrt{3})^2 = 2^2 \cdot (\sqrt{3})^2
+      $$
+
+      Obliczamy $2^2 = 4$ oraz $(\sqrt{3})^2 = 3$, a następnie mnożymy:
+
+      $$
+      4 \cdot 3 = 12
+      $$
 ```
 
 ## Podsumowanie
@@ -301,5 +497,5 @@ questions:
 - **Mnożenie pierwiastków tego samego stopnia:** $\sqrt{a} \cdot \sqrt{b} = \sqrt{a \cdot b}$ (dla $a, b \ge 0$) oraz $\sqrt[3]{a} \cdot \sqrt[3]{b} = \sqrt[3]{a \cdot b}$.
 - **Dzielenie pierwiastków tego samego stopnia:** $\frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}}$ (dla $a \ge 0, b > 0$) oraz $\frac{\sqrt[3]{a}}{\sqrt[3]{b}} = \sqrt[3]{\frac{a}{b}}$ ($b \neq 0$).
 - **Podnoszenie pierwiastka do potęgi:** $(\sqrt{a})^2 = a$ (dla $a \ge 0$) i $(\sqrt[3]{a})^3 = a$.
-- **Wielka zasada bezpieczeństwa:** pierwiastka z sumy ani różnicy **nie wolno rozbijać**! Kontrprzykład: $\sqrt{9 + 16} = \sqrt{25} = 5$, podczas gdy $\sqrt{9} + \sqrt{16} = 3 + 4 = 7$.
+- **Wielka zasada bezpieczeństwa:** pierwiastka z sumy ani różnicy **nie wolno rozbijać**! Kontrprzykład: najpierw dodajemy $9 + 16 = 25$ i dostajemy $\sqrt{25} = 5$, podczas gdy $\sqrt{9} + \sqrt{16}$ to $3 + 4 = 7$.
 - Jeden poprawny **kontrprzykład** wystarcza, aby całkowicie obalić fałszywe twierdzenie matematyczne.

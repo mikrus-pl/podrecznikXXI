@@ -195,7 +195,22 @@ parts:
 title: Zadanie 1 – schemat słowny, bilansowanie, odczyt i model
 prompt: 'Amoniak ($\text{NH}_3$) powstaje w reakcji azotu ($\text{N}_2$) z wodorem ($\text{H}_2$) w obecności katalizatora żelazowego ($\text{Fe}$). a) Zapisz schemat słowny tej reakcji. b) Napisz i zbilansuj cząsteczkowe równanie reakcji (z katalizatorem nad strzałką). c) Odczytaj to równanie, podając nazwy drobin i ich stosunek liczbowy. d) Ile kulek (atomów) azotu i ile kulek wodoru trzeba przygotować do zbudowania modelu tej reakcji?'
 hint: 'Pamiętaj, że azot i wodór występują jako cząsteczki dwuatomowe ($\text{N}_2$ i $\text{H}_2$), a po prawej w $\text{NH}_3$ mamy $3$ atomy wodoru (wspólna wielokrotność $2$ i $3$ to $6$).'
-answer: 'a) Schemat słowny: $\text{azot} + \text{wodór} \xrightarrow{\text{żelazo}} \text{amoniak}$. b) Równanie zbilansowane: $\text{N}_2 + 3\text{H}_2 \xrightarrow{\text{Fe}} 2\text{NH}_3$. c) Jedna cząsteczka azotu reaguje w obecności katalizatora żelazowego z trzema cząsteczkami wodoru, tworząc dwie cząsteczki amoniaku (stosunek liczbowy cząsteczek $\text{N}_2 : \text{H}_2 : \text{NH}_3 = 1 : 3 : 2$; substraty: azot i wodór, produkt: amoniak, katalizator: żelazo). d) Na model potrzeba $2$ kulek azotu i $6$ kulek wodoru – dokładnie tyle samo przed reakcją i po reakcji!'
+answer: |
+  **a) Schemat słowny:**
+
+  $$
+  \text{azot} + \text{wodór} \xrightarrow{\text{żelazo}} \text{amoniak}
+  $$
+
+  **b) Równanie zbilansowane:**
+
+  $$
+  \text{N}_2 + 3\text{H}_2 \xrightarrow{\text{Fe}} 2\text{NH}_3
+  $$
+
+  **c) Odczyt równania:** Jedna cząsteczka azotu reaguje w obecności katalizatora żelazowego z trzema cząsteczkami wodoru, tworząc dwie cząsteczki amoniaku (stosunek liczbowy cząsteczek $\text{N}_2 : \text{H}_2 : \text{NH}_3 = 1 : 3 : 2$; substraty: azot i wodór, produkt: amoniak, katalizator: żelazo).
+
+  **d) Model cząsteczkowy:** Potrzeba $2$ kulek azotu i $6$ kulek wodoru – dokładnie tyle samo przed reakcją i po reakcji!
 ```
 
 ```reveal
@@ -209,21 +224,55 @@ answer: 'Doświadczenie **nie obala** prawa zachowania masy! W reakcji sody z oc
 title: Zadanie 3 – obliczenia masowe z nadmiarem substratu
 prompt: 'W siarczku żelaza(II) ($\text{FeS}$) stosunek masowy żelaza do siarki wynosi $m_{\text{Fe}} : m_{\text{S}} = 7 : 4$. a) Zmieszano $21\ \text{g}$ żelaza i $15\ \text{g}$ siarki, a następnie ogrzano do zajścia reakcji. Oblicz masę powstałego $\text{FeS}$ oraz wskaż, który substrat i w jakiej masie pozostał w nadmiarze. b) Podczas rozkładu termicznego $25\ \text{g}$ węglanu wapnia ($\text{CaCO}_3$) powstało $14\ \text{g}$ tlenku wapnia ($\text{CaO}$). Ile gramów $\text{CO}_2$ się wydzieliło?'
 hint: 'W podpunkcie a) sprawdź, ile siarki potrzeba dla $21\ \text{g}$ żelaza ($21 : 7 = 3$ porcje).'
-answer: 'a) Dla $21\ \text{g}$ żelaza ($3 \cdot 7\ \text{g}$) potrzeba $3 \cdot 4\ \text{g} = 12\ \text{g}$ siarki. Mamy $15\ \text{g}$ siarki, więc **siarka jest w nadmiarze** o $15\ \text{g} - 12\ \text{g} = 3\ \text{g}$. Powstanie $m_{\text{FeS}} = 21\ \text{g} + 12\ \text{g} = 33\ \text{g}$. b) Z prawa zachowania masy: $m_{\text{CO}_2} = 25\ \text{g} - 14\ \text{g} = 11\ \text{g}$.'
+steps:
+  - label: 'a) Krok 1 – Ile porcji stanowi $21\ \text{g}$ żelaza?'
+    eq: '21\ \text{g} : 7\ \text{g} = 3\ \text{porcje}'
+    op: 'Obliczamy masę siarki potrzebną dla $3$ porcji żelaza'
+    why: 'W $\text{FeS}$ stosunek masowy wynosi $m_{\text{Fe}} : m_{\text{S}} = 7 : 4$, więc na każdą porcję $7\ \text{g}$ żelaza przypadają dokładnie $4\ \text{g}$ siarki.'
+  - label: 'a) Krok 2 – Masa siarki, która przereaguje'
+    eq: 'm_{\text{S, zużyta}} = 3 \cdot 4\ \text{g} = 12\ \text{g}'
+    op: 'Porównujemy z ilością siarki w naczyniu ($15\ \text{g}$) i liczymy nadmiar oraz masę $\text{FeS}$'
+    why: 'Mamy więcej siarki niż potrzeba ($15\ \text{g} > 12\ \text{g}$), więc nadmiar siarki pozostaje nieprzereagowany i nie wchodzi do masy produktu.'
+  - label: 'a) Krok 3 – Nadmiar siarki i masa powstałego $\text{FeS}$'
+    eq: '\begin{aligned} m_{\text{S, nadmiar}} &= 15\ \text{g} - 12\ \text{g} = 3\ \text{g} \\ m_{\text{FeS}} &= 21\ \text{g} + 12\ \text{g} = 33\ \text{g} \end{aligned}'
+  - label: 'b) Masa wydzielonego $\text{CO}_2$ z prawa zachowania masy'
+    text: 'Łączna masa produktów ($\text{CaO}$ i $\text{CO}_2$) jest równa masie rozkładanego $\text{CaCO}_3$ ($25\ \text{g}$):'
+    eq: 'm_{\text{CO}_2} = 25\ \text{g} - 14\ \text{g} = 11\ \text{g}'
+result: 'a) Powstanie **$33\ \text{g}$ $\text{FeS}$**, a w nadmiarze pozostanie **$3\ \text{g}$ siarki**. b) Wydzieliło się **$11\ \text{g}$ $\text{CO}_2$**.'
 ```
 
 ```reveal
 title: Zadanie 4 – skład procentowy i masa pierwiastka
 prompt: 'a) W tlenku węgla(IV) ($\text{CO}_2$) stosunek masowy węgla do tlenu wynosi $m_{\text{C}} : m_{\text{O}} = 3 : 8$. Oblicz skład procentowy tego związku (z dokładnością do $0{,}1\%$). b) W $88\ \text{g}$ tego gazu oblicz masę węgla i masę tlenu.'
 hint: 'Cały związek ma $3 + 8 = 11$ części masowych.'
-answer: 'a) Suma części: $3 + 8 = 11$. Zawartość węgla: $\% \text{C} = \frac{3}{11} \cdot 100\% \approx 27{,}3\%$. Zawartość tlenu: $\% \text{O} = \frac{8}{11} \cdot 100\% \approx 72{,}7\%$. b) Masa jednej części w $88\ \text{g}$: $88\ \text{g} : 11 = 8\ \text{g}$. Stąd $m_{\text{C}} = 3 \cdot 8\ \text{g} = 24\ \text{g}$ węgla i $m_{\text{O}} = 8 \cdot 8\ \text{g} = 64\ \text{g}$ tlenu ($24\ \text{g} + 64\ \text{g} = 88\ \text{g}$).'
+steps:
+  - label: 'a) Krok 1 – Łączna liczba części masowych w $\text{CO}_2$'
+    eq: '3 + 8 = 11\ \text{części}'
+    op: 'Obliczamy udział procentowy węgla ($3$ z $11$ części) oraz tlenu ($8$ z $11$ części)'
+    why: 'Skład procentowy pokazuje, jaki ułamek całej masy związku przypada na każdy z pierwiastków.'
+  - label: 'a) Krok 2 – Skład procentowy tlenku węgla(IV)'
+    eq: '\begin{aligned} \%\ \text{C} &= \frac{3}{11} \cdot 100\% \approx 27{,}3\% \\ \%\ \text{O} &= \frac{8}{11} \cdot 100\% \approx 72{,}7\% \end{aligned}'
+    note: 'Sprawdzenie: $27{,}3\% + 72{,}7\% = 100\%$.'
+  - label: 'b) Krok 1 – Masa jednej części w $88\ \text{g}$ gazu'
+    eq: 'm_{1\ \text{części}} = 88\ \text{g} : 11 = 8\ \text{g}'
+    op: 'Mnożymy masę jednej części przez liczbę części węgla ($3$) i tlenu ($8$)'
+    why: 'Skoro każda z $11$ równych części waży $8\ \text{g}$, wystarczy pomnożyć przez liczby ze stosunku $3 : 8$.'
+  - label: 'b) Krok 2 – Masa węgla i masa tlenu w próbce'
+    eq: '\begin{aligned} m_{\text{C}} &= 3 \cdot 8\ \text{g} = 24\ \text{g} \\ m_{\text{O}} &= 8 \cdot 8\ \text{g} = 64\ \text{g} \end{aligned}'
+    note: 'Sprawdzenie: $24\ \text{g} + 64\ \text{g} = 88\ \text{g}$.'
+result: 'a) $\text{CO}_2$ zawiera **$27{,}3\%$ węgla** i **$72{,}7\%$ tlenu**. b) W $88\ \text{g}$ tego gazu znajduje się **$24\ \text{g}$ węgla** i **$64\ \text{g}$ tlenu**.'
 ```
 
 ```reveal
 title: Zadanie 5 – tabela szybkości reakcji i przewidywanie
 prompt: 'W trzech kolbach mierzono czas zebrania $50\ \text{cm}^3$ wodoru w reakcji $1\ \text{g}$ cynku z $50\ \text{cm}^3$ kwasu: Próba A (granulki cynku, kwas $5\%$, $20^\circ\text{C}$) – $84\ \text{s}$; Próba B (granulki cynku, kwas $10\%$, $20^\circ\text{C}$) – $42\ \text{s}$; Próba C (pył cynkowy, kwas $10\%$, $20^\circ\text{C}$) – $14\ \text{s}$. a) Porównaj próby A i B – jaki czynnik zbadano i jaki wniosek z tego wynika? b) Porównaj próby B i C – jaki czynnik zbadano? c) Przewidź, jak zmieni się czas w próbie C, jeśli kwas przed reakcją schłodzimy do $5^\circ\text{C}$.'
 hint: 'Porównuj pary prób, które różnią się dokładnie JEDNYM warunkiem!'
-answer: 'a) Próby A i B różnią się tylko **stężeniem kwasu** ($5\%$ wobec $10\%$). Dwukrotny wzrost stężenia skrócił czas z $84\ \text{s}$ do $42\ \text{s}$ – wniosek: wzrost stężenia substratu zwiększa szybkość reakcji. b) Próby B i C różnią się wyłącznie **stopniem rozdrobnienia cynku** (granulki wobec pyłu). Pył reaguje $3$ razy szybciej dzięki większej powierzchni styku. c) Obniżenie temperatury z $20^\circ\text{C}$ do $5^\circ\text{C}$ spowolni ruch drobin, więc reakcja zwolni, a czas zebrania $50\ \text{cm}^3$ gazu **wydłuży się** (będzie dłuższy niż $14\ \text{s}$).'
+answer: |
+  **a) Próby A i B:** Różnią się tylko **stężeniem kwasu** ($5\%$ wobec $10\%$). Dwukrotny wzrost stężenia skrócił czas z $84\ \text{s}$ do $42\ \text{s}$ – wniosek: wzrost stężenia substratu zwiększa szybkość reakcji.
+
+  **b) Próby B i C:** Różnią się wyłącznie **stopniem rozdrobnienia cynku** (granulki wobec pyłu). Pył reaguje $3$ razy szybciej dzięki większej powierzchni styku.
+
+  **c) Schłodzenie kwasu do $5^\circ\text{C}$:** Obniżenie temperatury z $20^\circ\text{C}$ do $5^\circ\text{C}$ spowolni ruch drobin, więc reakcja zwolni, a czas zebrania $50\ \text{cm}^3$ gazu **wydłuży się** (będzie dłuższy niż $14\ \text{s}$).
 ```
 
 ## Sprawdź się
@@ -258,7 +307,7 @@ questions:
       - text: '$20\%$'
         feedback: '$20\%$ to zawartość procentowa tlenu ($\frac{1}{5} \cdot 100\%$), a pytanie dotyczy miedzi!'
       - text: '$75\%$'
-        feedback: 'Sprawdź sumę części: $4 + 1 = 5$, nie $4$! $\frac{4}{5} = 0{,}8 = 80\%$.'
+        feedback: 'Sprawdź sumę części: $4 + 1 = 5$, nie $4$! Udział miedzi to $\frac{4}{5} \cdot 100\% = 80\%$.'
   - question: 'W otwartej parownicy spalono wstążkę magnezową. Produkt ($\text{MgO}$) ważył WIĘCEJ niż początkowa wstążka magnezu. Dlaczego?'
     options:
       - text: 'Ponieważ magnez połączył się z tlenem pobranym z powietrza, a masa tlenu dodała się do masy magnezu.'

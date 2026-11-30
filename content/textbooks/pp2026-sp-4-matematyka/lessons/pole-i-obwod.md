@@ -224,29 +224,53 @@ pairs:
 title: Zadanie 1 – która działka ma większe pole, a która dłuższy płot?
 prompt: 'Działka A ma wymiary 20 m na 5 m. Działka B to kwadrat o boku 11 m. Która działka ma większy obwód (wymaga dłuższego płotu), a która ma większe pole?'
 hint: Oblicz osobno obwód i pole dla działki A oraz dla działki B, a potem porównaj wyniki.
-answer: |
-  **Działka A ($20\text{ m} \times 5\text{ m}$):** obwód $= 2 \cdot 20 + 2 \cdot 5 = 50\text{ m}$, pole $= 20 \cdot 5 = 100\text{ m}^2$.  
-  **Działka B ($11\text{ m} \times 11\text{ m}$):** obwód $= 4 \cdot 11 = 44\text{ m}$, pole $= 11 \cdot 11 = 121\text{ m}^2$.  
-  **Wniosek:** Działka A wymaga **dłuższego płotu** ($50\text{ m} > 44\text{ m}$), ale to działka B ma **większe pole** ($121\text{ m}^2 > 100\text{ m}^2$)!
+steps:
+  - label: 'Krok 1 – Obwód działki A ($20\text{ m} \times 5\text{ m}$)'
+    eq: '2 \cdot 20\text{ m} + 2 \cdot 5\text{ m} = 50\text{ m}'
+    note: 'Czyli $40\text{ m} + 10\text{ m} = 50\text{ m}$.'
+    op: 'Obliczamy pole działki A'
+    why: 'Dla działki A wyznaczamy obie wielkości – długość płotu (obwód) i powierzchnię (pole).'
+  - label: 'Krok 2 – Pole działki A'
+    eq: '20\text{ m} \cdot 5\text{ m} = 100\text{ m}^2'
+    op: 'Przechodzimy do kwadratowej działki B ($11\text{ m} \times 11\text{ m}$)'
+    why: 'Liczymy obwód i pole drugiej działki, żeby móc porównać wyniki.'
+  - label: 'Krok 3 – Obwód działki B'
+    eq: '4 \cdot 11\text{ m} = 44\text{ m}'
+    op: 'Obliczamy pole działki B'
+    why: 'Pole kwadratu obliczamy, mnożąc bok przez samego siebie.'
+  - label: 'Krok 4 – Pole działki B'
+    eq: '11\text{ m} \cdot 11\text{ m} = 121\text{ m}^2'
+result: 'Działka A wymaga **dłuższego płotu** ($50\text{ m} > 44\text{ m}$), ale to działka B ma **większe pole** ($121\text{ m}^2 > 100\text{ m}^2$)!'
 ```
 
 ```reveal
 title: Zadanie 2 – maksymalne pole z 20 m sznurka
 prompt: 'Masz sznurek długości 20 m i chcesz wyznaczyć na plaży prostokątne boisko o bokach będących liczbami naturalnymi (w metrach). Jakie wymiary wybrać, aby boisko miało jak największe pole? A jakie dadzą najmniejsze pole?'
 hint: 'Połowa obwodu to $20 : 2 = 10\text{ m}$ – tyle musi wynosić suma długości i szerokości. Wypisz pary liczb, które dają w sumie $10$.'
-answer: |
-  Pary boków o sumie $10\text{ m}$ to: $9 \times 1$ (pole $9\text{ m}^2$), $8 \times 2$ (pole $16\text{ m}^2$), $7 \times 3$ (pole $21\text{ m}^2$), $6 \times 4$ (pole $24\text{ m}^2$) oraz $5 \times 5$ (pole $25\text{ m}^2$).  
-  **Największe pole ($25\text{ m}^2$)** daje kwadrat **$5\text{ m} \times 5\text{ m}$**.  
-  **Najmniejsze pole ($9\text{ m}^2$)** daje wąski pasek **$9\text{ m} \times 1\text{ m}$**.
+steps:
+  - label: 'Krok 1 – Suma dwóch sąsiednich boków (połowa obwodu)'
+    text: 'Cały sznurek ma $20\text{ m}$, więc suma długości i szerokości boiska wynosi połowę obwodu.'
+    eq: '20\text{ m} : 2 = 10\text{ m}'
+    op: 'Wypisujemy wszystkie pary boków o sumie $10\text{ m}$ i obliczamy ich pola'
+    why: 'Boki są liczbami naturalnymi, więc możliwości jest tylko pięć – łatwo porównać każde pole.'
+  - label: 'Krok 2 – Pola wszystkich pięciu możliwych boisk'
+    eq: '\begin{aligned} 9\text{ m} \cdot 1\text{ m} &= 9\text{ m}^2 \\ 8\text{ m} \cdot 2\text{ m} &= 16\text{ m}^2 \\ 7\text{ m} \cdot 3\text{ m} &= 21\text{ m}^2 \\ 6\text{ m} \cdot 4\text{ m} &= 24\text{ m}^2 \\ 5\text{ m} \cdot 5\text{ m} &= 25\text{ m}^2 \end{aligned}'
+result: '**Największe pole ($25\text{ m}^2$)** daje kwadrat **$5\text{ m} \times 5\text{ m}$**, a **najmniejsze pole ($9\text{ m}^2$)** daje wąski pasek **$9\text{ m} \times 1\text{ m}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – z obwodu do pola kwadratu
 prompt: 'Kwadratowy serwetnik ma obwód równy 36 cm. Ile wynosi jego pole?'
 hint: Najpierw z obwodu kwadratu oblicz długość jednego boku, a dopiero potem jego pole.
-answer: |
-  Kwadrat ma $4$ równe boki, więc jeden bok ma długość $36 : 4 = 9\text{ cm}$.  
-  Teraz liczymy pole kwadratu: $P = 9\text{ cm} \cdot 9\text{ cm} = \mathbf{81\text{ cm}^2}$.
+steps:
+  - label: 'Krok 1 – Długość jednego boku kwadratu'
+    text: 'Kwadrat ma $4$ równe boki, więc dzielimy obwód przez $4$.'
+    eq: '36\text{ cm} : 4 = 9\text{ cm}'
+    op: 'Obliczamy pole kwadratu ze wzoru $P = a \cdot a$'
+    why: 'Gdy znamy już długość boku, wystarczy pomnożyć go przez samego siebie.'
+  - label: 'Krok 2 – Pole kwadratu ($P$)'
+    eq: '9\text{ cm} \cdot 9\text{ cm} = 81\text{ cm}^2'
+result: 'Pole kwadratowego serwetnika wynosi **$81\text{ cm}^2$**.'
 ```
 
 ## Sprawdź się
@@ -259,11 +283,11 @@ questions:
       - text: 'obwód $22\text{ cm}$, pole $24\text{ cm}^2$'
         correct: true
       - text: 'obwód $24\text{ cm}$, pole $22\text{ cm}^2$'
-        feedback: Zamieniono pole z obwodem! Obwód to suma boków ($8+3+8+3$), a pole to iloczyn ($8 \cdot 3$).
+        feedback: 'Zamieniono pole z obwodem! Obwód to suma boków ($8+3+8+3$), a pole to iloczyn ($8 \cdot 3$).'
       - text: 'obwód $11\text{ cm}$, pole $24\text{ cm}^2$'
         feedback: '$8 + 3 = 11\text{ cm}$ to tylko połowa obwodu (dwa boki z czterech).'
       - text: 'obwód $22\text{ cm}^2$, pole $24\text{ cm}$'
-        feedback: Spójrz na jednostki – obwód mierzymy w $\text{cm}$, a pole w $\text{cm}^2$!
+        feedback: 'Spójrz na jednostki – obwód mierzymy w $\text{cm}$, a pole w $\text{cm}^2$!'
   - question: Które zdanie jest prawdziwe?
     options:
       - text: Dwa prostokąty o takim samym obwodzie mogą mieć różne pola.
@@ -279,7 +303,7 @@ questions:
         correct: true
       - text: 'pasek $16\text{ cm} \times 1\text{ cm}$ (obwód $34\text{ cm}$)'
       - text: Oba mają taki sam obwód, bo mają takie samo pole.
-        feedback: To samo pole nie oznacza tego samego obwodu! $34\text{ cm}$ to ponad dwa razy więcej niż $16\text{ cm}$.
+        feedback: 'To samo pole nie oznacza tego samego obwodu! $34\text{ cm}$ to ponad dwa razy więcej niż $16\text{ cm}$.'
       - text: Oba mają obwód $16\text{ cm}$.
   - question: 'Z kwadratowej kartki $6\text{ cm} \times 6\text{ cm}$ wycięto w jednym narożniku kwadrat $1\text{ cm} \times 1\text{ cm}$. Co stało się z polem i obwodem?'
     options:
@@ -297,7 +321,18 @@ questions:
         feedback: 'Najpierw znajdź bok kwadratu: $5 \cdot 5 = 25$, więc bok ma $5\text{ cm}$. Teraz obwód: $4 \cdot 5$.'
       - text: '$10\text{ cm}$'
       - text: '$100\text{ cm}$'
-    explanation: 'Skoro $P = 25\text{ cm}^2$, to bok kwadratu wynosi $5\text{ cm}$. Jego obwód to $4 \cdot 5\text{ cm} = 20\text{ cm}$.'
+    explanation: |
+      Szukamy długości boku kwadratu o polu $25\text{ cm}^2$:
+
+      $$
+      5 \cdot 5 = 25\text{ cm}^2
+      $$
+
+      Bok ma długość $5\text{ cm}$, więc jego obwód wynosi:
+
+      $$
+      4 \cdot 5\text{ cm} = 20\text{ cm}
+      $$
 ```
 
 ## Podsumowanie

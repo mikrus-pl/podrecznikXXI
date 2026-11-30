@@ -242,14 +242,42 @@ answer: 'Dokładnie 30 dni mają **cztery miesiące**: **kwiecień (IV), czerwie
 title: Zadanie 2 – z tarczy na zegar cyfrowy
 prompt: 'Kacper kończy lekcje „za dziesięć druga po południu”, a trening zaczyna „wpół do piątej po południu”. Zapisz obie godziny w systemie 24-godzinnym.'
 hint: '„Za dziesięć druga” oznacza 10 minut przed drugą, czyli 1:50 po południu. Po południu dodajemy 12 godzin.'
-answer: 'Za dziesięć druga po południu to 1:50 po południu, czyli $1 + 12 = 13$ → **13:50**. Wpół do piątej po południu to 4:30 po południu, czyli $4 + 12 = 16$ → **16:30**.'
+steps:
+  - label: 'Koniec lekcji – „za dziesięć druga po południu”'
+    text: 'Dziesięć minut przed drugą po południu to godzina **1:50 po południu**.'
+    eq: '1 + 12'
+    op: 'Dodajemy $12$ do liczby godzin'
+    why: 'Po południu wskazówka godzinowa robi drugie okrążenie, więc w zapisie 24-godzinnym dodajemy $12$ godzin (minuty zostają bez zmian).'
+  - eq: '13'
+    note: 'Z dopisanymi minutami otrzymujemy godzinę **13:50**.'
+  - label: 'Początek treningu – „wpół do piątej po południu”'
+    text: 'Pół godziny do piątej po południu to godzina **4:30 po południu**.'
+    eq: '4 + 12'
+    op: 'Dodajemy $12$ do liczby godzin'
+    why: 'Tak samo przeliczamy godzinę popołudniową na zapis 24-godzinny.'
+  - eq: '16'
+    note: 'Z dopisanymi minutami otrzymujemy godzinę **16:30**.'
+result: 'Kacper kończy lekcje o **13:50**, a trening zaczyna o **16:30**.'
 ```
 
 ```reveal
 title: Zadanie 3 – ile sekund trwa lekcja?
 prompt: 'Jedna lekcja w szkole trwa 45 minut. Ile to sekund?'
 hint: 'Każda minuta ma 60 sekund. Oblicz iloczyn $45 \cdot 60$.'
-answer: 'Obliczamy: $45 \cdot 60 = 45 \cdot 6 \cdot 10 = 270 \cdot 10 = 2700$. Lekcja trwa **2700 sekund**.'
+steps:
+  - label: 'Krok 1 – Zapisanie mnożenia'
+    text: 'Każda z $45$ minut ma po $60$ sekund.'
+    eq: '45 \cdot 60'
+    op: 'Rozbijamy liczbę $60$ na iloczyn $6 \cdot 10$'
+    why: 'Mnożenie najpierw przez $6$, a potem przez $10$ jest dużo prostsze do policzenia w pamięci.'
+  - eq: '45 \cdot 6 \cdot 10'
+    op: 'Obliczamy $45 \cdot 6$'
+    why: 'Liczymy w myślach: $40 \cdot 6 = 240$ oraz $5 \cdot 6 = 30$, co daje razem $270$.'
+  - eq: '270 \cdot 10'
+    op: 'Mnożymy wynik przez $10$'
+    why: 'Przy mnożeniu liczby naturalnej przez $10$ dopisujemy jedno zero na końcu.'
+  - eq: '2700'
+result: 'Jedna lekcja szkolna trwa **$2700$ sekund**.'
 ```
 
 ## Sprawdź się
@@ -296,18 +324,40 @@ questions:
         feedback: 'Sprawdź na kostkach: lipiec i sierpień mają po 31 dni!'
       - text: '91 dni'
       - text: '93 dni'
-    explanation: 'Lipiec (31) + sierpień (31) + wrzesień (30) = $31 + 31 + 30 = 92$ dni.'
+    explanation: |
+      Dodajemy dni z lipca ($31$), sierpnia ($31$) i września ($30$):
+
+      $$
+      31 + 31 = 62
+      $$
+
+      $$
+      62 + 30 = 92
+      $$
+
+      Trzeci kwartał roku ma więc $92$ dni.
   - question: 'Ile minut ma jedna doba?'
     options:
       - text: '1440 minut'
         correct: true
       - text: '240 minut'
-        feedback: '24 · 10 = 240, ale jedna godzina ma 60 minut, nie 10!'
+        feedback: '$24 \cdot 10 = 240$, ale jedna godzina ma $60$ minut, nie $10$!'
       - text: '3600 minut'
         feedback: '3600 sekund ma jedna godzina, a tu pytamy o minuty w dobie.'
       - text: '720 minut'
         feedback: '720 minut to pół doby (12 godzin).'
-    explanation: 'Doba ma 24 godziny, a każda godzina to 60 minut: $24 \cdot 60 = 1440$ minut.'
+    explanation: |
+      Doba ma $24$ godziny, a każda godzina to $60$ minut. Mnożymy $24 \cdot 60$, rozbijając $60$ na $6 \cdot 10$:
+
+      $$
+      24 \cdot 6 = 144
+      $$
+
+      $$
+      144 \cdot 10 = 1440
+      $$
+
+      Jedna doba ma dokładnie $1440$ minut.
 ```
 
 ## Podsumowanie

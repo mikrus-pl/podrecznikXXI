@@ -211,20 +211,55 @@ text: |-
 
 **Obwód** wielokąta to łączna długość wszystkich jego boków – czyli płot, którym trzeba ogrodzić działkę. Mierzymy go w jednostkach długości ($\text{mm}, \text{cm}, \text{dm}, \text{m}, \text{km}$). **Pole** to powierzchnia wewnątrz figury – czyli trawnik, który trzeba zasiać. Mierzymy je w jednostkach kwadratowych ($\text{cm}^2, \text{m}^2$ itd.).
 
-**Przykład 1 (równoległobok):**
-Równoległobok ma boki $a = 10\ \text{cm}$ i $b = 6\ \text{cm}$, a wysokość opuszczona na dłuższy bok wynosi $h = 5\ \text{cm}$.
-- Obwód: $Obw = 2 \cdot 10 + 2 \cdot 6 = 20 + 12 = 32\ \text{cm}$.
-- Pole: $P = a \cdot h = 10 \cdot 5 = 50\ \text{cm}^2$.
+```derivation
+title: 'Przykład 1 – Obwód i pole równoległoboku'
+intro: 'Równoległobok ma boki $a = 10\ \text{cm}$ i $b = 6\ \text{cm}$, a wysokość opuszczona na dłuższy bok wynosi $h = 5\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Zapisujemy obwód równoległoboku'
+    text: 'Dodajemy długości wszystkich czterech boków (dwie pary po $10\ \text{cm}$ i po $6\ \text{cm}$).'
+    eq: 'Obw = 2 \cdot 10 + 2 \cdot 6'
+    op: 'Wykonujemy oba mnożenia'
+    why: 'Zgodnie z kolejnością działań najpierw obliczamy $2 \cdot 10 = 20$ oraz $2 \cdot 6 = 12$.'
+  - eq: 'Obw = 20 + 12'
+    op: 'Dodajemy otrzymane iloczyny'
+    why: 'Suma wszystkich boków daje obwód figury w centymetrach.'
+  - eq: 'Obw = 32\ \text{cm}'
+    op: 'Przechodzimy do obliczenia pola równoległoboku'
+    why: 'Wysokość $h = 5\ \text{cm}$ jest opuszczona na dłuższy bok $a = 10\ \text{cm}$, więc ukośnego boku $6\ \text{cm}$ do pola nie używamy.'
+  - label: 'Krok 2 – Podstawiamy dane do wzoru na pole'
+    text: 'Korzystamy ze wzoru $P = a \cdot h$ dla $a = 10\ \text{cm}$ i $h = 5\ \text{cm}$.'
+    eq: 'P = 10 \cdot 5'
+    op: 'Mnożymy bok przez opuszczoną na niego wysokość'
+    why: 'Otrzymujemy powierzchnię figury w centymetrach kwadratowych.'
+  - eq: 'P = 50\ \text{cm}^2'
+result: 'Obwód równoległoboku wynosi **$32\ \text{cm}$**, a jego pole to **$50\ \text{cm}^2$**.'
+```
 
-**Przykład 2 (trapez równoramienny):**
-Trapez równoramienny ma podstawy $a = 12\ \text{cm}$ i $b = 6\ \text{cm}$, każde z ramion ma długość $5\ \text{cm}$, a wysokość trapezu wynosi $h = 4\ \text{cm}$.
-- Obwód: $Obw = 12 + 6 + 5 + 5 = 28\ \text{cm}$.
-- Pole:
-$$
-P = \frac{(12 + 6) \cdot 4}{2} = \frac{18 \cdot 4}{2} = \frac{72}{2} = 36\ \text{cm}^2
-$$
-
-Zauważ sprytny skrót rachunkowy: zamiast mnożyć $18 \cdot 4 = 72$ i potem dzielić przez $2$, możesz od razu skrócić $4$ przez $2$ i policzyć w głowie $18 \cdot 2 = 36$!
+```derivation
+title: 'Przykład 2 – Obwód i pole trapezu równoramiennego'
+intro: 'Trapez równoramienny ma podstawy $a = 12\ \text{cm}$ i $b = 6\ \text{cm}$, dwa równe ramiona po $5\ \text{cm}$ oraz wysokość $h = 4\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Obliczamy obwód trapezu'
+    text: 'Dodajemy obie podstawy i oba ramiona (wysokość leży wewnątrz figury, więc nie wchodzi do obwodu).'
+    eq: 'Obw = 12 + 6 + 5 + 5'
+    op: 'Sumujemy długości wszystkich czterech boków'
+    why: 'Mamy $12 + 6 = 18$ oraz $5 + 5 = 10$, co razem daje $28\ \text{cm}$.'
+  - eq: 'Obw = 28\ \text{cm}'
+    op: 'Przechodzimy do obliczenia pola trapezu'
+    why: 'Podstawiamy $a = 12\ \text{cm}$, $b = 6\ \text{cm}$ i $h = 4\ \text{cm}$ do wzoru $P = \frac{(a + b) \cdot h}{2}$.'
+  - label: 'Krok 2 – Podstawienie do wzoru na pole trapezu'
+    eq: 'P = \frac{(12 + 6) \cdot 4}{2}'
+    op: 'Najpierw dodajemy podstawy w nawiasie'
+    why: 'Działania w nawiasie wykonujemy przed mnożeniem: $12 + 6 = 18$.'
+  - eq: 'P = \frac{18 \cdot 4}{2}'
+    op: 'Skracamy $4$ z $2$ w mianowniku'
+    why: 'Zamiast mnożyć $18 \cdot 4 = 72$ i potem dzielić przez $2$, szybciej podzielić $4 : 2 = 2$ i pomnożyć mniejsze liczby w głowie!'
+  - eq: 'P = 18 \cdot 2'
+    op: 'Obliczamy iloczyn'
+    why: 'Otrzymujemy pole trapezu w centymetrach kwadratowych.'
+  - eq: 'P = 36\ \text{cm}^2'
+result: 'Obwód trapezu wynosi **$28\ \text{cm}$**, a jego pole to **$36\ \text{cm}^2$**.'
+```
 
 ```callout
 kind: ciekawostka
@@ -248,34 +283,79 @@ pairs:
 title: Zadanie 1 – trójkąt rozwartokątny i trójkąt prostokątny
 prompt: 'Trójkąt rozwartokątny ma podstawę $a = 9\ \text{cm}$, a wysokość opuszczona na przedłużenie tej podstawy wynosi $h = 4\ \text{cm}$. Porównaj jego pole z polem trójkąta prostokątnego o przyprostokątnych $6\ \text{cm}$ i $6\ \text{cm}$.'
 hint: 'W trójkącie rozwartokątnym wysokość leży na zewnątrz, ale wzór jest dokładnie taki sam. W trójkącie prostokątnym jedna przyprostokątna jest podstawą, a druga wysokością.'
-answer: |-
-  - Pole trójkąta rozwartokątnego: $P_1 = \frac{9 \cdot 4}{2} = \frac{36}{2} = 18\ \text{cm}^2$.
-  - Pole trójkąta prostokątnego: $P_2 = \frac{6 \cdot 6}{2} = \frac{36}{2} = 18\ \text{cm}^2$.
-
-  Oba trójkąty mają **takie samo pole** ($18\ \text{cm}^2$), mimo że mają zupełnie inne kształty!
+steps:
+  - label: 'Krok 1 – Pole trójkąta rozwartokątnego'
+    text: 'Podstawiamy $a = 9\ \text{cm}$ i $h = 4\ \text{cm}$ do wzoru $P = \frac{a \cdot h}{2}$.'
+    eq: 'P_1 = \frac{9 \cdot 4}{2}'
+    op: 'Obliczamy iloczyn w liczniku'
+    why: 'Najpierw wyznaczamy pole całego równoległoboku ($9 \cdot 4 = 36$), a potem weźmiemy jego połowę.'
+  - eq: 'P_1 = \frac{36}{2}'
+    op: 'Dzielimy przez $2$'
+    why: 'Trójkąt to dokładnie połowa równoległoboku o tej samej podstawie i wysokości.'
+  - eq: 'P_1 = 18\ \text{cm}^2'
+    op: 'Przechodzimy do pola trójkąta prostokątnego'
+    why: 'W trójkącie prostokątnym przyprostokątne tworzą kąt prosty, więc jedna jest podstawą, a druga wysokością.'
+  - label: 'Krok 2 – Pole trójkąta prostokątnego'
+    text: 'Podstawiamy obie przyprostokątne: $a = 6\ \text{cm}$ i $h = 6\ \text{cm}$.'
+    eq: 'P_2 = \frac{6 \cdot 6}{2}'
+    op: 'Mnożymy w liczniku'
+    why: 'Liczymy $6 \cdot 6 = 36$, żeby następnie podzielić wynik przez $2$.'
+  - eq: 'P_2 = \frac{36}{2}'
+    op: 'Dzielimy przez $2$'
+    why: 'Otrzymujemy pole drugiego trójkąta i możemy porównać oba wyniki.'
+  - eq: 'P_2 = 18\ \text{cm}^2'
+result: 'Oba trójkąty mają **takie samo pole** ($18\ \text{cm}^2$), mimo że mają zupełnie inne kształty!'
 ```
 
 ```reveal
 title: Zadanie 2 – płytka w kształcie rombu
 prompt: 'Ozdobna płytka ma kształt rombu o boku $5\ \text{cm}$ oraz przekątnych długości $8\ \text{cm}$ i $6\ \text{cm}$. Oblicz obwód i pole tej płytki.'
 hint: 'Do obwodu potrzebujesz boku rombu (wszystkie cztery boki są równe), a do pola użyj wzoru z przekątnymi.'
-answer: |-
-  - Obwód rombu: $Obw = 4 \cdot 5\ \text{cm} = 20\ \text{cm}$.
-  - Pole rombu: $P = \frac{8 \cdot 6}{2} = \frac{48}{2} = 24\ \text{cm}^2$.
-
-  (Dla dociekliwych: znając pole $24\ \text{cm}^2$ i bok $5\ \text{cm}$, możemy nawet wyznaczyć wysokość rombu: $h = 24 : 5 = 4{,}8\ \text{cm}$!)
+steps:
+  - label: 'Krok 1 – Obwód rombu'
+    text: 'Wszystkie cztery boki rombu mają tę samą długość $a = 5\ \text{cm}$.'
+    eq: 'Obw = 4 \cdot 5\ \text{cm}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Obwód rombu to czterokrotność długości jednego boku.'
+  - eq: 'Obw = 20\ \text{cm}'
+    op: 'Obliczamy pole rombu ze wzoru z przekątnymi'
+    why: 'Znamy obie przekątne ($e = 8\ \text{cm}$ i $f = 6\ \text{cm}$), więc korzystamy ze wzoru $P = \frac{e \cdot f}{2}$.'
+  - label: 'Krok 2 – Pole rombu'
+    eq: 'P = \frac{8 \cdot 6}{2}'
+    op: 'Mnożymy długości przekątnych w liczniku'
+    why: 'Iloczyn $8 \cdot 6 = 48$ daje pole prostokąta opisanego na przekątnych.'
+  - eq: 'P = \frac{48}{2}'
+    op: 'Dzielimy przez $2$'
+    why: 'Romb stanowi dokładnie połowę prostokąta zbudowanego na jego przekątnych.'
+  - eq: 'P = 24\ \text{cm}^2'
+result: 'Obwód płytki wynosi **$20\ \text{cm}$**, a jej pole to **$24\ \text{cm}^2$**. (Dla dociekliwych: znając pole $24\ \text{cm}^2$ i bok $5\ \text{cm}$, możemy nawet wyznaczyć wysokość rombu: $h = 24 : 5 = 4{,}8\ \text{cm}$!)'
 ```
 
 ```reveal
 title: Zadanie 3 – rabata kwiatowa w kształcie trapezu prostokątnego
 prompt: 'Rabata ma kształt trapezu prostokątnego o podstawach $7\ \text{m}$ i $4\ \text{m}$. Ramię prostopadłe do podstaw ma długość $4\ \text{m}$, a drugie (ukośne) ramię ma $5\ \text{m}$. Ile metrów obrzeża potrzeba na otoczenie rabaty i jaką powierzchnię zajmują kwiaty?'
 hint: 'W trapezie prostokątnym ramię prostopadłe do podstaw jest jednocześnie jego wysokością!'
-answer: |-
-  - Długość obrzeża (obwód): $Obw = 7 + 4 + 4 + 5 = 20\ \text{m}$.
-  - Powierzchnia rabaty (pole), gdzie $h = 4\ \text{m}$:
-  $$P = \frac{(7 + 4) \cdot 4}{2} = \frac{11 \cdot 4}{2} = 11 \cdot 2 = 22\ \text{m}^2$$
-
-  Potrzeba $20\ \text{m}$ obrzeża, a rabata ma pole $22\ \text{m}^2$.
+steps:
+  - label: 'Krok 1 – Długość obrzeża (obwód)'
+    text: 'Dodajemy obie podstawy ($7\ \text{m}$ i $4\ \text{m}$) oraz oba ramiona ($4\ \text{m}$ i $5\ \text{m}$).'
+    eq: 'Obw = 7 + 4 + 4 + 5'
+    op: 'Sumujemy długości wszystkich czterech boków'
+    why: 'Obrzeże biegnie wzdłuż całego brzegu rabaty, więc potrzebujemy sumy jej boków.'
+  - eq: 'Obw = 20\ \text{m}'
+    op: 'Przechodzimy do obliczenia powierzchni rabaty (pola)'
+    why: 'W trapezie prostokątnym ramię prostopadłe do podstaw ($4\ \text{m}$) jest jednocześnie wysokością $h$.'
+  - label: 'Krok 2 – Podstawienie do wzoru na pole trapezu'
+    eq: 'P = \frac{(7 + 4) \cdot 4}{2}'
+    op: 'Dodajemy podstawy w nawiasie'
+    why: 'Najpierw obliczamy sumę podstaw: $7 + 4 = 11$.'
+  - eq: 'P = \frac{11 \cdot 4}{2}'
+    op: 'Skracamy $4$ z $2$ w mianowniku'
+    why: 'Dzielenie $4 : 2 = 2$ pozwala szybko policzyć wynik bez mnożenia większych liczb.'
+  - eq: 'P = 11 \cdot 2'
+    op: 'Wykonujemy mnożenie'
+    why: 'Otrzymujemy powierzchnię rabaty w metrach kwadratowych.'
+  - eq: 'P = 22\ \text{m}^2'
+result: 'Potrzeba **$20\ \text{m}$** obrzeża, a rabata ma pole **$22\ \text{m}^2$**.'
 ```
 
 ## Sprawdź się
@@ -304,7 +384,16 @@ questions:
         feedback: 'Najdłuższy bok ($10\ \text{cm}$) to przeciwprostokątna, a kąt prosty tworzą przyprostokątne $6\ \text{cm}$ i $8\ \text{cm}$.'
       - text: '$40\ \text{cm}^2$'
         feedback: 'Boki $8\ \text{cm}$ i $10\ \text{cm}$ nie są do siebie prostopadłe.'
-    explanation: 'Przyprostokątne ($6\ \text{cm}$ i $8\ \text{cm}$) są do siebie prostopadłe, więc jedna jest podstawą, a druga wysokością: $P = \frac{6 \cdot 8}{2} = 24\ \text{cm}^2$.'
+    explanation: |
+      Przyprostokątne ($6\ \text{cm}$ i $8\ \text{cm}$) są do siebie prostopadłe, więc jedna jest podstawą, a druga wysokością:
+
+      $$
+      P = \frac{6 \cdot 8}{2}
+      $$
+
+      $$
+      P = \frac{48}{2} = 24\ \text{cm}^2
+      $$
   - question: 'Jakie jest pole rombu o przekątnych długości $10\ \text{cm}$ i $7\ \text{cm}$?'
     options:
       - text: '$35\ \text{cm}^2$'
@@ -314,7 +403,22 @@ questions:
       - text: '$17\ \text{cm}^2$'
         feedback: 'Przekątne mnożymy i dzielimy przez $2$, a nie dodajemy.'
       - text: '$34\ \text{cm}^2$'
-    explanation: 'Korzystamy ze wzoru $P = \frac{e \cdot f}{2} = \frac{10 \cdot 7}{2} = 35\ \text{cm}^2$.'
+    explanation: |
+      Korzystamy ze wzoru na pole rombu z przekątnymi:
+
+      $$
+      P = \frac{e \cdot f}{2}
+      $$
+
+      Podstawiamy $e = 10\ \text{cm}$ i $f = 7\ \text{cm}$:
+
+      $$
+      P = \frac{10 \cdot 7}{2}
+      $$
+
+      $$
+      P = \frac{70}{2} = 35\ \text{cm}^2
+      $$
   - question: 'Trapez ma podstawy długości $5\ \text{cm}$ i $11\ \text{cm}$ oraz wysokość $6\ \text{cm}$. Jakie jest jego pole?'
     options:
       - text: '$48\ \text{cm}^2$'
@@ -324,7 +428,22 @@ questions:
       - text: '$33\ \text{cm}^2$'
         feedback: 'Sprawdź kolejność działań: najpierw dodaj podstawy $5 + 11 = 16$, dopiero potem pomnóż przez $6$ i podziel przez $2$.'
       - text: '$22\ \text{cm}^2$'
-    explanation: 'Obliczamy $P = \frac{(5 + 11) \cdot 6}{2} = \frac{16 \cdot 6}{2} = 16 \cdot 3 = 48\ \text{cm}^2$.'
+    explanation: |
+      Podstawiamy dane do wzoru na pole trapezu:
+
+      $$
+      P = \frac{(5 + 11) \cdot 6}{2}
+      $$
+
+      Dodajemy podstawy w nawiasie i skracamy $6$ przez $2$:
+
+      $$
+      P = \frac{16 \cdot 6}{2}
+      $$
+
+      $$
+      P = 16 \cdot 3 = 48\ \text{cm}^2
+      $$
   - question: 'Gdzie leżą wysokości w trójkącie rozwartokątnym?'
     options:
       - text: 'Jedna leży wewnątrz trójkąta, a dwie na zewnątrz (padają na przedłużenia boków)'

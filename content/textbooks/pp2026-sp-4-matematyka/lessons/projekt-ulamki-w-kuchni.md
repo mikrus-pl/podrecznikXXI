@@ -102,10 +102,27 @@ parts:
     text: 'Gdy część ułamkowa wyjdzie niewłaściwa, wyłączamy z niej całości.'
 ```
 
-```callout
-kind: wskazowka
-title: Jak powstała połowa z 1 i 1/2 szklanki mleka?
-text: 'Rozpisz $1\frac{1}{2}$ szklanki jako ćwiartki: cała szklanka ma $\frac{4}{4}$, a pół szklanki to $\frac{2}{4}$, czyli razem $\frac{6}{4}$ szklanki. Połowa z **6 ćwiartek** to dokładnie **3 ćwiartki**, czyli $\frac{3}{4}$ szklanki! A potem przy dodawaniu: $1\frac{1}{2} + \frac{3}{4} = 1\frac{2}{4} + \frac{3}{4} = 1\frac{5}{4} = 2\frac{1}{4}$ szklanki.'
+```derivation
+title: 'Przykład – jak policzyć mleko na 6 osób?'
+intro: 'Zobacz krok po kroku, skąd wzięła się połowa z $1\frac{1}{2}$ szklanki mleka i jak składamy z niej porcję na $6$ osób.'
+steps:
+  - label: 'Krok 1 – Zapisanie $1\frac{1}{2}$ szklanki w ćwiartkach'
+    text: 'Cała szklanka ma $\frac{4}{4}$, a pół szklanki to $\frac{2}{4}$, więc dodajemy ćwiartki.'
+    eq: '\frac{4}{4} + \frac{2}{4} = \frac{6}{4}'
+    op: 'Bierzemy połowę z $6$ ćwiartek (porcja na $2$ osoby)'
+    why: 'Porcja na $2$ osoby to dokładnie połowa porcji na $4$ osoby – dzielimy liczbę ćwiartek na $2$ ($6 : 2 = 3$).'
+  - label: 'Krok 2 – Suma mleka na $4$ i na $2$ osoby'
+    text: 'Połowa z $6$ ćwiartek to $3$ ćwiartki, czyli $\frac{3}{4}$ szklanki. Dodajemy obie porcje:'
+    eq: '1\frac{1}{2} + \frac{3}{4}'
+    op: 'Zamieniamy $\frac{1}{2}$ na $\frac{2}{4}$ (wspólny mianownik)'
+    why: 'Aby dodać ułamki, oba muszą mieć ten sam mianownik – pół szklanki to dokładnie dwie ćwiartki.'
+  - label: 'Krok 3 – Dodawanie przy wspólnym mianowniku'
+    eq: '1\frac{2}{4} + \frac{3}{4} = 1\frac{5}{4}'
+    op: 'Wyłączamy nową całość z ułamka niewłaściwego $\frac{5}{4}$'
+    why: 'Cztery ćwiartki tworzą nową pełną szklankę ($\frac{4}{4} = 1$) i zostaje $\frac{1}{4}$ szklanki.'
+  - label: 'Krok 4 – Wyłączenie całości'
+    eq: '1\frac{5}{4} = 2\frac{1}{4}'
+result: 'Na $6$ osób potrzeba dokładnie **$2\frac{1}{4}$ szklanki mleka**.'
 ```
 
 ## Kuchnia w laboratorium ułamków
@@ -143,26 +160,70 @@ Sprawdź swoje rachunki dla ostatnich dwóch wierszy tabeli oraz rozwiąż dwa p
 title: Zadanie 1 – dokończ tabelę (masło i jagody)
 prompt: 'Oblicz ilość masła (w ułamku kostki i w gramach) oraz ilość jagód (w ułamku kilograma i w gramach) potrzebną na 6 osób.'
 hint: 'Dla masła zamień $\frac{1}{4}$ na $\frac{2}{8}$ i dodaj $\frac{1}{8}$. Dla jagód dodaj $\frac{2}{5}\text{ kg} + \frac{1}{5}\text{ kg}$ i pamiętaj, że $1\text{ kg} = 1000\text{ g}$.'
-answer: |
-  **Masło:** na 4 osoby trzeba $\frac{1}{4} = \frac{2}{8}$ kostki, a na 2 osoby $\frac{1}{8}$ kostki. Razem: $\frac{2}{8} + \frac{1}{8} = \mathbf{\frac{3}{8}\text{ kostki}}$. Ponieważ $200\text{ g} : 8 = 25\text{ g}$, trzy ósme to $3 \cdot 25 = \mathbf{75\text{ g}}$ (można też dodać $50\text{ g} + 25\text{ g} = 75\text{ g}$).  
-  **Jagody:** $\frac{2}{5} + \frac{1}{5} = \mathbf{\frac{3}{5}\text{ kg}}$. Ponieważ $1000\text{ g} : 5 = 200\text{ g}$, trzy piąte to $3 \cdot 200 = \mathbf{600\text{ g}}$.
+steps:
+  - label: 'Masło – Krok 1: Dodanie ułamków kostki'
+    text: 'Zamieniamy $\frac{1}{4}$ na $\frac{2}{8}$ (wspólny mianownik) i dodajemy porcję na $4$ osoby oraz na $2$ osoby.'
+    eq: '\frac{2}{8} + \frac{1}{8} = \frac{3}{8}\text{ kostki}'
+    op: 'Obliczamy masę $\frac{1}{8}$ kostki ($200\text{ g}$)'
+    why: 'Aby obliczyć ułamek wielkości, najpierw dzielimy całość przez mianownik.'
+  - label: 'Masło – Krok 2: Przeliczenie na gramy'
+    eq: '200\text{ g} : 8 = 25\text{ g}'
+    op: 'Mnożymy wynik przez licznik ($3$)'
+    why: 'Potrzebujemy trzech ósmych kostki, czyli trzech kawałków po $25\text{ g}$.'
+  - eq: '3 \cdot 25\text{ g} = 75\text{ g}'
+    note: 'Można też dodać wprost gramy: $50\text{ g} + 25\text{ g} = 75\text{ g}$.'
+    op: 'Przechodzimy do jagód – dodajemy porcje na $4$ i na $2$ osoby'
+    why: 'Oba ułamki mają już ten sam mianownik $5$, więc od razu dodajemy liczniki.'
+  - label: 'Jagody – Krok 3: Dodanie ułamków kilograma'
+    eq: '\frac{2}{5}\text{ kg} + \frac{1}{5}\text{ kg} = \frac{3}{5}\text{ kg}'
+    op: 'Obliczamy masę $\frac{1}{5}$ kilograma ($1000\text{ g}$)'
+    why: 'Dzielimy $1000\text{ g}$ przez mianownik $5$, aby poznać jedną piątą kilograma.'
+  - label: 'Jagody – Krok 4: Przeliczenie na gramy'
+    eq: '1000\text{ g} : 5 = 200\text{ g}'
+    op: 'Mnożymy wynik przez licznik ($3$)'
+    why: 'Potrzebujemy trzech piątych kilograma.'
+  - eq: '3 \cdot 200\text{ g} = 600\text{ g}'
+result: 'Na $6$ osób potrzeba **$\frac{3}{8}$ kostki masła ($75\text{ g}$)** oraz **$\frac{3}{5}\text{ kg}$ jagód ($600\text{ g}$)**.'
 ```
 
 ```reveal
 title: Zadanie 2 – lista zakupów na 6 osób
 prompt: 'Przyjaciele sprawdzili lodówkę: w domu jest już pół litra ($500\text{ ml}$) mleka i $1$ jajko. Na zakupy trzeba dokupić brakujące mleko, jajka, masło i jagody. Ile brakuje mleka (w mililitrach)? Czy wystarczy kupić jedno opakowanie jagód o wadze $\frac{1}{2}\text{ kg}$?'
 hint: 'Porównaj potrzebne $540\text{ ml}$ mleka z $500\text{ ml}$, a potrzebne $\frac{3}{5}\text{ kg}$ jagód z $\frac{1}{2}\text{ kg}$ (w gramach!).'
-answer: |
-  **Mleko:** potrzebujemy $540\text{ ml}$, a mamy $500\text{ ml}$, więc brakuje jeszcze **$40\text{ ml}$** (trzeba dokupić mały kartonik mleka).  
-  **Jajka:** potrzebne są 3, jest 1, więc brakuje **2 jajek**.  
-  **Jagody:** $\frac{1}{2}\text{ kg} = 500\text{ g}$, a potrzebujemy $\frac{3}{5}\text{ kg} = 600\text{ g}$. Jedno półkilogramowe opakowanie **nie wystarczy** – brakuje $100\text{ g}$ (czyli $\frac{1}{10}\text{ kg}$).
+steps:
+  - label: 'Krok 1 – Brakujące mleko'
+    text: 'Odejmujemy mleko z lodówki ($500\text{ ml}$) od ilości potrzebnej na $6$ osób ($540\text{ ml}$).'
+    eq: '540\text{ ml} - 500\text{ ml} = 40\text{ ml}'
+    op: 'Sprawdzamy, ile brakuje jajek'
+    why: 'W przepisie na $6$ osób potrzebne są $3$ jajka, a w lodówce jest $1$.'
+  - label: 'Krok 2 – Brakujące jajka'
+    eq: '3 - 1 = 2\text{ jajka}'
+    op: 'Porównujemy wagę opakowania jagód ($\frac{1}{2}\text{ kg} = 500\text{ g}$) z potrzebnymi $600\text{ g}$'
+    why: 'Zamiana na gramy pozwala natychmiast odjąć i sprawdzić, czy jedno opakowanie wystarczy.'
+  - label: 'Krok 3 – Brakujące jagody'
+    text: 'Pół kilograma to $500\text{ g}$, a potrzebujemy $\frac{3}{5}\text{ kg}$, czyli $600\text{ g}$.'
+    eq: '600\text{ g} - 500\text{ g} = 100\text{ g}'
+    note: 'Brakuje $100\text{ g}$, czyli $\frac{1}{10}\text{ kg}$ jagód.'
+result: 'Brakuje **$40\text{ ml}$ mleka** (trzeba dokupić mały kartonik) oraz **$2$ jajek**. Jedno opakowanie $\frac{1}{2}\text{ kg}$ jagód **nie wystarczy** – zabraknie **$100\text{ g}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – niespodziewani goście!
 prompt: 'Naleśniki już pachną na patelni (jest ich 12 sztuk dla 6 osób), ale nagle przyszły jeszcze 2 osoby! Teraz przy stole siedzi 8 osób. Jak sprawiedliwie podzielić 12 gotowych naleśników między 8 osób? Zapisz wynik jako ułamek i jako liczbę mieszaną w najprostszej postaci.'
 hint: 'Pamiętaj, że kreska ułamkowa to dzielenie: $12 : 8$!'
-answer: 'Dzielimy 12 naleśników na 8 osób: $12 : 8 = \frac{12}{8}$. Wyłączamy całości: $\frac{12}{8} = 1\frac{4}{8} = \mathbf{1\frac{1}{2}\text{ naleśnika}}$ dla każdej osoby (każdy dostanie po jednym całym naleśniku i jeszcze połówkę!).'
+steps:
+  - label: 'Krok 1 – Zapisanie dzielenia za pomocą ułamka'
+    text: 'Dzielimy $12$ naleśników równo między $8$ osób; kreska ułamkowa zastępuje znak dzielenia.'
+    eq: '12 : 8 = \frac{12}{8}'
+    op: 'Wyłączamy całości z ułamka niewłaściwego $\frac{12}{8}$'
+    why: 'W $12$ mieści się jedna ósemka i zostaje reszta $4$ ($12 : 8 = 1\text{ r. }4$).'
+  - label: 'Krok 2 – Zamiana na liczbę mieszaną'
+    eq: '\frac{12}{8} = 1\frac{4}{8}'
+    op: 'Skracamy część ułamkową $\frac{4}{8}$ przez $4$'
+    why: 'Dzieląc licznik i mianownik przez $4$, otrzymujemy najprostszą postać wyniku.'
+  - label: 'Krok 3 – Skrócenie ułamka'
+    eq: '1\frac{4}{8} = 1\frac{1}{2}'
+result: 'Każda osoba dostanie **$\frac{12}{8}$**, czyli **$1\frac{1}{2}$ naleśnika** (jednego całego naleśnika i jeszcze połówkę!).'
 ```
 
 ## Sprawdź, czy przepis wyjdzie idealnie
@@ -188,13 +249,24 @@ questions:
         feedback: '25 g to $\frac{1}{8}$ kostki. Potrzebujemy 3 takich części.'
       - text: '60 g'
       - text: '125 g'
-    explanation: '$200 : 8 = 25\text{ g}$, a $3 \cdot 25 = 75\text{ g}$.'
+    explanation: |
+      Najpierw obliczamy masę jednej ósmej kostki:
+
+      $$
+      200\text{ g} : 8 = 25\text{ g}
+      $$
+
+      Następnie mnożymy wynik przez $3$:
+
+      $$
+      3 \cdot 25\text{ g} = 75\text{ g}
+      $$
   - question: 'Na 4 osoby potrzeba $\frac{2}{3}$ szklanki cukru, a na 2 osoby $\frac{1}{3}$ szklanki. Ile cukru potrzeba na 6 osób?'
     options:
       - text: '1 pełna szklanka'
         correct: true
       - text: '$\frac{3}{6}$ szklanki'
-        feedback: Nie dodajemy mianowników! $\frac{2}{3} + \frac{1}{3} = \frac{3}{3} = 1$.
+        feedback: 'Nie dodajemy mianowników! Suma wynosi $\frac{3}{3}$, czyli dokładnie $1$ pełną szklankę.'
       - text: '$1\frac{1}{3}$ szklanki'
       - text: '$\frac{2}{3}$ szklanki'
   - question: 'Pieczenie ciasta trwa $\frac{3}{4}$ godziny, a jego studzenie jeszcze $\frac{1}{2}$ godziny. Ile minut minie razem od włożenia ciasta do piekarnika do końca studzenia?'
@@ -205,7 +277,20 @@ questions:
         feedback: '$\frac{3}{4}$ godz. to 45 min, a $\frac{1}{2}$ godz. to 30 min.'
       - text: '55 minut'
       - text: '90 minut'
-    explanation: '$45\text{ min} + 30\text{ min} = 75\text{ min}$ (czyli 1 godzina i 15 minut).'
+    explanation: |
+      Zamieniamy oba czasy na minuty ($1\text{ h} = 60\text{ min}$):
+
+      $$
+      \frac{3}{4}\text{ h} = 45\text{ min} \quad \text{oraz} \quad \frac{1}{2}\text{ h} = 30\text{ min}
+      $$
+
+      Dodajemy oba czasy:
+
+      $$
+      45\text{ min} + 30\text{ min} = 75\text{ min}
+      $$
+
+      To dokładnie $1$ godzina i $15$ minut.
 ```
 
 ## Twoja karta projektu

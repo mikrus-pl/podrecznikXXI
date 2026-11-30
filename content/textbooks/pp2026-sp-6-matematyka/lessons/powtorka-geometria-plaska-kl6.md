@@ -154,40 +154,88 @@ pairs:
 title: 'Zadanie 1 – kąty przy prostych równoległych i w trójkącie'
 prompt: 'Dwie proste równoległe $a$ i $b$ przecięto dwoma odcinkami tak, że powstał trójkąt o jednym boku na prostej $a$ i przeciwległym wierzchołku na prostej $b$. Dwa kąty tego trójkąta przy podstawie na prostej $a$ są kątami naprzemianległymi do kątów $54^\circ$ i $68^\circ$ leżących przy prostej $b$. Oblicz wszystkie trzy kąty tego trójkąta i określ jego rodzaj ze względu na kąty.'
 hint: 'Skoro $a \parallel b$, kąty naprzemianległe są równe! Trzeci kąt policz z sumy kątów w trójkącie ($180^\circ$).'
-answer: |-
-  Dzięki równoległości $a \parallel b$ dwa kąty przy podstawie trójkąta mają miary **$54^\circ$** i **$68^\circ$**.
-  Trzeci kąt wynosi:
-  $$180^\circ - (54^\circ + 68^\circ) = 180^\circ - 122^\circ = \mathbf{58^\circ}$$
-  Ponieważ wszystkie trzy kąty ($54^\circ, 68^\circ, 58^\circ$) są mniejsze od $90^\circ$, jest to trójkąt **ostrokątny** (i różnoboczny).
+steps:
+  - label: 'Krok 1 – Dwa kąty przy podstawie (kąty naprzemianległe)'
+    text: 'Ponieważ proste $a$ i $b$ są równoległe ($a \parallel b$), kąty naprzemianległe mają równe miary.'
+    eq: '\alpha = 54^\circ, \qquad \beta = 68^\circ'
+    op: 'Dodajemy oba znane kąty trójkąta'
+    why: 'Aby wyznaczyć trzeci kąt, musimy wiedzieć, ile stopni zajmują już dwa pierwsze.'
+  - label: 'Krok 2 – Suma dwóch znanych kątów'
+    eq: '54^\circ + 68^\circ = 122^\circ'
+    op: 'Odejmujemy tę sumę od $180^\circ$'
+    why: 'Suma miar wszystkich trzech kątów w każdym trójkącie wynosi dokładnie $180^\circ$.'
+  - label: 'Krok 3 – Miara trzeciego kąta'
+    eq: '\gamma = 180^\circ - 122^\circ = 58^\circ'
+    note: 'Wszystkie trzy kąty ($54^\circ$, $68^\circ$, $58^\circ$) są mniejsze od $90^\circ$.'
+result: 'Kąty trójkąta mają miary **$54^\circ$, $68^\circ$ i $58^\circ$**, więc jest to trójkąt **ostrokątny** (i różnoboczny).'
 ```
 
 ```reveal
 title: 'Zadanie 2 – trapez równoramienny i osie symetrii'
 prompt: 'W trapezie równoramiennym $ABCD$ kąt przy dłuższej podstawie jest równy $62^\circ$. a) Oblicz miary pozostałych kątów tego trapezu. b) Ile osi symetrii ma ten trapez i którędy ona przechodzi? c) Czy ten trapez jest równoległobokiem?'
 hint: 'W trapezie równoramiennym kąty przy tej samej podstawie są równe, a przy jednym ramieniu dają $180^\circ$.'
-answer: |-
-  - a) Drugi kąt przy dłuższej podstawie ma też **$62^\circ$**, a oba kąty przy krótszej podstawie mają po $180^\circ - 62^\circ = \mathbf{118^\circ}$. (Sprawdzenie: $62^\circ + 62^\circ + 118^\circ + 118^\circ = 360^\circ$).
-  - b) Ma dokładnie **$1$ oś symetrii** – prostą przechodzącą przez środki obu równoległych podstaw.
-  - c) **Nie**, ponieważ ma jedną podstawę dłuższą, a drugą krótszą (ramiona nie są równoległe; gdyby był równoległobokiem o równych kątach przy podstawie, musiałby być prostokątem z kątami $90^\circ$).
+steps:
+  - label: 'Podpunkt a) – Kąty przy dłuższej podstawie'
+    text: 'W trapezie równoramiennym oba kąty przy tej samej podstawie są równe.'
+    eq: '\alpha = 62^\circ, \qquad \beta = 62^\circ'
+    op: 'Odejmujemy $62^\circ$ od $180^\circ$, aby wyznaczyć kąt przy krótszej podstawie'
+    why: 'W każdym trapezie dwa kąty leżące przy jednym ramieniu dają razem $180^\circ$.'
+  - label: 'Podpunkt a) – Kąty przy krótszej podstawie'
+    eq: '\gamma = \delta = 180^\circ - 62^\circ = 118^\circ'
+    note: 'Sprawdzenie sumy kątów czworokąta: $62^\circ + 62^\circ + 118^\circ + 118^\circ = 360^\circ$.'
+  - label: 'Podpunkt b) – Oś symetrii'
+    text: 'Trapez równoramienny ma dokładnie **$1$ oś symetrii** – jest nią prosta przechodząca przez środki obu równoległych podstaw.'
+  - label: 'Podpunkt c) – Czy jest równoległobokiem?'
+    text: '**Nie**, ponieważ ma jedną podstawę dłuższą, a drugą krótszą, więc jego ramiona nie są równoległe. Gdyby był równoległobokiem o równych kątach przy podstawie, musiałby być prostokątem z kątami $90^\circ$.'
+result: 'Pozostałe kąty trapezu to **$62^\circ$, $118^\circ$ i $118^\circ$**, trapez ma **$1$ oś symetrii** i **nie** jest równoległobokiem.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – dwa okręgi i trójkąt'
 prompt: 'Narysowano dwa okręgi: pierwszy o środku $A$ i promieniu $r_1 = 3\ \text{cm}$ oraz drugi o środku $B$ i średnicy $d_2 = 10\ \text{cm}$. Odległość między środkami $A$ i $B$ wynosi $6\ \text{cm}$. Okręgi przecięły się w punkcie $C$. a) Podaj długości wszystkich trzech boków trójkąta $ABC$. b) Sprawdź nierówność trójkąta i oblicz obwód trójkąta $ABC$.'
 hint: 'Uwaga: dla drugiego okręgu podano ŚREDNICĘ $d_2 = 10\ \text{cm}$! Punkt $C$ leży na obu okręgach, więc jego odległości od $A$ i $B$ to promienie $r_1$ i $r_2$.'
-answer: |-
-  - a) Promień pierwszego okręgu to $r_1 = 3\ \text{cm}$, a drugiego $r_2 = 10 : 2 = 5\ \text{cm}$. Stąd boki trójkąta $ABC$ wynoszą:
-    $$AC = 3\ \text{cm}, \qquad BC = 5\ \text{cm}, \qquad AB = 6\ \text{cm}$$
-  - b) Nierówność trójkąta: $3 + 5 = 8 > 6$ – spełniona! Obwód wynosi $3 + 5 + 6 = \mathbf{14\ \text{cm}}$.
+steps:
+  - label: 'Podpunkt a) – Wyznaczenie promienia drugiego okręgu'
+    eq: 'r_2 = 10 : 2 = 5\ \text{cm}'
+    op: 'Odczytujemy długości wszystkich trzech boków trójkąta $ABC$'
+    why: 'Punkt $C$ leży na obu okręgach, więc $|AC| = r_1$ oraz $|BC| = r_2$, a odcinek $AB$ łączy środki.'
+  - label: 'Podpunkt a) – Długości boków trójkąta $ABC$'
+    eq: 'AC = 3\ \text{cm}, \qquad BC = 5\ \text{cm}, \qquad AB = 6\ \text{cm}'
+  - label: 'Podpunkt b) – Sprawdzenie nierówności trójkąta'
+    eq: '3 + 5 = 8 > 6'
+    op: 'Dodajemy długości wszystkich trzech boków'
+    why: 'Suma dwóch krótszych boków jest ostro większa od najdłuższego, więc trójkąt istnieje.'
+  - label: 'Podpunkt b) – Obwód trójkąta $ABC$'
+    eq: 'Obw = 3 + 5 + 6 = 14\ \text{cm}'
+result: 'Boki trójkąta mają długości **$3\ \text{cm}$, $5\ \text{cm}$ i $6\ \text{cm}$**, nierówność trójkąta jest spełniona, a obwód wynosi **$14\ \text{cm}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 4 – prostokąt przez cztery ćwiartki'
 prompt: 'Dane są trzy wierzchołki prostokąta $ABCD$: $A = (-5, 3)$, $B = (2, 3)$, $C = (2, -4)$. a) Wyznacz współrzędne punktu $D$ i wskaż ćwiartkę dla każdego wierzchołka. b) Oblicz długości boków $AB$ i $BC$ oraz obwód prostokąta.'
 hint: 'Wierzchołek $D$ leży pionowo pod $A$ (ma $x = -5$) i poziomo na lewo od $C$ (ma $y = -4$).'
-answer: |-
-  - a) **$D = (-5, -4)$**. Ćwiartki: $A$ – II ćwiartka $(-, +)$, $B$ – I ćwiartka $(+, +)$, $C$ – IV ćwiartka $(+, -)$, $D$ – III ćwiartka $(-, -)$.
-  - b) Bok $AB$: $2 - (-5) = \mathbf{7}$ jednostek; bok $BC$: $3 - (-4) = \mathbf{7}$ jednostek (to nawet kwadrat!). Obwód wynosi $4 \cdot 7 = \mathbf{28}$ jednostek.
+steps:
+  - label: 'Podpunkt a) – Współrzędne punktu $D$ i ćwiartki'
+    text: 'Punkt $D$ ma pierwszą współrzędną jak $A$ ($x = -5$) oraz drugą jak $C$ ($y = -4$). Ćwiartki: $A$ – II $(-, +)$, $B$ – I $(+, +)$, $C$ – IV $(+, -)$, $D$ – III $(-, -)$.'
+    eq: 'D = (-5, -4)'
+  - label: 'Podpunkt b) – Długość poziomego boku $AB$'
+    eq: 'AB = 2 - (-5)'
+    op: 'Zamieniamy odejmowanie liczby ujemnej na dodawanie'
+    why: 'Odcinek $AB$ jest poziomy ($y = 3$) i przechodzi przez oś $Y$ od $-5$ do $2$, a dwa minusy obok siebie dają plus.'
+  - eq: 'AB = 2 + 5 = 7'
+    op: 'Obliczamy długość pionowego boku $BC$ (większa współrzędna $y$ minus mniejsza)'
+    why: 'Odcinek $BC$ jest pionowy ($x = 2$) i przechodzi przez oś $X$ od $-4$ do $3$.'
+  - label: 'Podpunkt b) – Długość pionowego boku $BC$'
+    eq: 'BC = 3 - (-4)'
+    op: 'Zamieniamy odejmowanie liczby ujemnej na dodawanie'
+    why: 'Odjęcie $-4$ to dodanie $4$.'
+  - eq: 'BC = 3 + 4 = 7'
+    note: 'Oba boki są równe, więc ten prostokąt jest nawet kwadratem!'
+    op: 'Obliczamy obwód ($4 \cdot 7$)'
+    why: 'Wszystkie cztery boki mają długość $7$ jednostek.'
+  - label: 'Podpunkt b) – Obwód prostokąta'
+    eq: 'Obw = 4 \cdot 7 = 28'
+result: 'Punkt **$D = (-5, -4)$**, oba boki mają długość **$7$ jednostek** (to kwadrat), a obwód wynosi **$28$ jednostek**.'
 ```
 
 ## Sprawdź się
@@ -205,7 +253,14 @@ questions:
         feedback: 'Sprawdź odejmowanie: $180^\circ - 143^\circ = 37^\circ$, nie $47^\circ$.'
       - text: '$53^\circ$'
         feedback: 'Kąty przyległe dają $180^\circ$, więc $180^\circ - 143^\circ = 37^\circ$.'
-    explanation: 'Kąt przyległy do $143^\circ$ wynosi $180^\circ - 143^\circ = 37^\circ$. Przy $a \parallel b$ kąt naprzemianległy do niego ma także $37^\circ$.'
+    explanation: |
+      Kąt przyległy do $143^\circ$ obliczamy z sumy $180^\circ$:
+
+      $$
+      180^\circ - 143^\circ = 37^\circ
+      $$
+
+      Przy prostych równoległych $a \parallel b$ kąt naprzemianległy do niego ma dokładnie tę samą miarę: $37^\circ$.
   - question: 'Z których trzech odcinków MOŻNA zbudować trójkąt?'
     options:
       - text: '$6\ \text{cm},\ 7\ \text{cm},\ 12\ \text{cm}$'
@@ -255,12 +310,23 @@ questions:
       - text: '$12$'
         correct: true
       - text: '$2$'
-        feedback: 'Odcinek przechodzi przez zero (od $-5$ do $+7$): $7 - (-5) = 7 + 5 = 12$, nie $7 - 5$!'
+        feedback: 'Odcinek przechodzi przez zero (od $-5$ do $+7$), więc liczymy $7 - (-5) = 12$, a nie $7 - 5$!'
       - text: '$6$'
         feedback: 'Pierwsza współrzędna $x = -3$ nie zmienia się – liczymy zmianę drugiej współrzędnej $y$ od $-5$ do $7$.'
       - text: '$10$'
         feedback: 'Sprawdź dodawanie: $7 + 5 = 12$.'
-    explanation: 'Odcinek jest pionowy ($x = -3$) i przecina oś $X$: jego długość wynosi $7 - (-5) = 12$ jednostek.'
+    explanation: |
+      Odcinek jest pionowy ($x = -3$) i przecina oś $X$. Odejmujemy mniejszą współrzędną $y$ od większej:
+
+      $$
+      7 - (-5) = 7 + 5
+      $$
+
+      $$
+      7 + 5 = 12
+      $$
+
+      Długość odcinka wynosi $12$ jednostek.
 ```
 
 ## Podsumowanie

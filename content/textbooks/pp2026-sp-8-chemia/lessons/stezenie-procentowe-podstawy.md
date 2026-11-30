@@ -105,7 +105,11 @@ $$
 ```callout
 kind: uwaga
 title: 'Najczęstsza pułapka szkolna: 80 g wody czy 100 g wody?'
-text: 'Chcesz przygotować roztwór soli o stężeniu $20\%$. Jeśli rozpuścisz **$20\ \text{g}$ soli w $80\ \text{g}$ wody**, otrzymasz $m_r = 20\ \text{g} + 80\ \text{g} = 100\ \text{g}$ roztworu, więc stężenie wyniesie dokładnie $c_p = \frac{20}{100} \cdot 100\% = 20\%$. Jeśli natomiast wsypiesz $20\ \text{g}$ soli do **$100\ \text{g}$ wody**, masa roztworu wyniesie aż $120\ \text{g}$, a stężenie będzie mniejsze: $c_p = \frac{20}{120} \cdot 100\% \approx 16{,}7\%$!'
+text: |
+  Chcesz przygotować roztwór soli o stężeniu $20\%$. Porównaj dwa sposoby:
+
+  - **$20\ \text{g}$ soli + $80\ \text{g}$ wody** daje $m_r = 100\ \text{g}$ roztworu, czyli dokładnie $c_p = \frac{20\ \text{g}}{100\ \text{g}} \cdot 100\% = 20\%$.
+  - **$20\ \text{g}$ soli + $100\ \text{g}$ wody** daje aż $m_r = 120\ \text{g}$ roztworu, więc stężenie spada do $c_p = \frac{20\ \text{g}}{120\ \text{g}} \cdot 100\% \approx 16{,}7\%$!
 ```
 
 ## Codzienne roztwory pod lupą
@@ -132,50 +136,102 @@ text: 'W temperaturze pokojowej gęstość czystej wody wynosi około $d = 1\ \t
 
 Wszystkie podstawowe zadania ze stężenia procentowego sprowadzają się do trzech pytań: ile wynosi $c_p$, ile wynosi $m_s$ albo ile wynosi $m_r$. Możesz korzystać z przekształconego wzoru albo z prostej proporcji – oba sposoby prowadzą do tego samego wyniku!
 
+Z podstawowego wzoru na stężenie procentowe:
+
 $$
-c_p = \frac{m_s}{m_r} \cdot 100\% \qquad \Longrightarrow \qquad m_s = \frac{c_p \cdot m_r}{100\%} \qquad \text{oraz} \qquad m_r = \frac{m_s \cdot 100\%}{c_p}
+c_p = \frac{m_s}{m_r} \cdot 100\%
+$$
+
+po przekształceniu wyznaczamy masę substancji rozpuszczonej:
+
+$$
+m_s = \frac{c_p \cdot m_r}{100\%}
+$$
+
+oraz masę całego roztworu:
+
+$$
+m_r = \frac{m_s \cdot 100\%}{c_p}
 $$
 
 ### Przykład 1: Obliczamy stężenie procentowe
 
-**Treść:** Rozpuszczono $30\ \text{g}$ cukru w $170\ \text{g}$ wody. Jakie jest stężenie procentowe otrzymanego roztworu?
-
-```steps
-title: Rozwiązanie przykładu 1 krok po kroku
+```derivation
+title: 'Przykład 1 – Obliczamy stężenie procentowe roztworu cukru'
+intro: 'Rozpuszczono $30\ \text{g}$ cukru w $170\ \text{g}$ wody. Jakie jest stężenie procentowe otrzymanego roztworu?'
 steps:
-  - icon: '1'
-    title: 'Wypisz dane i sprawdź, co jest czym'
-    text: 'Masa substancji rozpuszczonej $m_s = 30\ \text{g}$, masa wody $m_{\text{wody}} = 170\ \text{g}$. Szukamy stężenia $c_p$.'
-  - icon: '2'
-    title: 'Oblicz masę całego roztworu'
-    text: 'Zanim wstawisz liczby do wzoru, dodaj obie masy: $m_r = m_s + m_{\text{wody}} = 30\ \text{g} + 170\ \text{g} = 200\ \text{g}$.'
-  - icon: '3'
-    title: 'Oblicz stężenie procentowe'
-    text: 'Podstawiamy do wzoru: $c_p = \frac{m_s}{m_r} \cdot 100\% = \frac{30\ \text{g}}{200\ \text{g}} \cdot 100\% = 15\%$.'
-done: 'Otrzymany roztwór cukru ma stężenie 15%.'
+  - label: 'Krok 1 – Wypisujemy dane'
+    text: 'Sprawdzamy uważnie, która masa dotyczy substancji rozpuszczonej, a która samej wody:'
+    eq: 'm_s = 30\ \text{g}, \qquad m_{\text{wody}} = 170\ \text{g}'
+    op: 'Dodajemy masę cukru i masę wody'
+    why: 'We wzorze na stężenie procentowe w mianowniku zawsze stoi masa całego roztworu ($m_r$), a nie samej wody.'
+  - label: 'Krok 2 – Obliczamy masę całego roztworu'
+    eq: 'm_r = m_s + m_{\text{wody}}'
+    op: 'Podstawiamy $m_s = 30\ \text{g}$ oraz $m_{\text{wody}} = 170\ \text{g}$'
+    why: 'Suma obu składników daje całkowitą masę roztworu.'
+  - eq: 'm_r = 30\ \text{g} + 170\ \text{g} = 200\ \text{g}'
+    op: 'Zapisujemy wzór na stężenie procentowe'
+    why: 'Mamy już obie wielkości potrzebne do wzoru: masę substancji ($m_s$) i masę całego roztworu ($m_r$).'
+  - label: 'Krok 3 – Obliczamy stężenie procentowe'
+    eq: 'c_p = \frac{m_s}{m_r} \cdot 100\%'
+    op: 'Podstawiamy $m_s = 30\ \text{g}$ i $m_r = 200\ \text{g}$'
+    why: 'Sprawdzamy, jaki procent całej masy roztworu stanowi rozpuszczony cukier.'
+  - eq: 'c_p = \frac{30\ \text{g}}{200\ \text{g}} \cdot 100\%'
+    op: 'Skracamy gramy oraz $100$ z $200$'
+    why: 'Po skróceniu $\frac{100}{200} = \frac{1}{2}$ zostaje proste dzielenie $30 : 2 = 15$.'
+  - eq: 'c_p = 15\%'
+result: 'Otrzymany roztwór cukru ma stężenie **$15\%$**.'
 ```
 
 ### Przykład 2: Planujemy przygotowanie roztworu (szukamy masy substancji i masy wody)
 
-**Treść:** Ile gramów soli kuchennej ($\text{NaCl}$) i ile $\text{cm}^3$ wody potrzeba do przygotowania $250\ \text{g}$ roztworu o stężeniu $4\%$?
-
-- **Dane:** $m_r = 250\ \text{g}$, $c_p = 4\%$.
-- **Krok 1 (masa soli):** $4\%$ oznacza $4\ \text{g}$ soli w każdych $100\ \text{g}$ roztworu. Ze wzoru:
-  $$m_s = \frac{c_p \cdot m_r}{100\%} = \frac{4\% \cdot 250\ \text{g}}{100\%} = 10\ \text{g}$$
-  *(Ten sam wynik z proporcji: w $100\ \text{g}$ roztworu są $4\ \text{g}$ soli, więc w $250\ \text{g}$ – czyli $2{,}5$ razy większej porcji – jest $2{,}5 \cdot 4\ \text{g} = 10\ \text{g}$ soli.)*
-- **Krok 2 (masa i objętość wody):**
-  $$m_{\text{wody}} = m_r - m_s = 250\ \text{g} - 10\ \text{g} = 240\ \text{g}$$
-  Ponieważ gęstość wody wynosi $1\ \text{g/cm}^3$, odmierzymy **$240\ \text{cm}^3$ wody**.
-- **Odpowiedź:** Trzeba odważyć $10\ \text{g}$ soli kuchennej i rozpuścić ją w $240\ \text{cm}^3$ wody.
+```derivation
+title: 'Przykład 2 – Planujemy przygotowanie 250 g roztworu 4%'
+intro: 'Ile gramów soli kuchennej ($\text{NaCl}$) i ile $\text{cm}^3$ wody potrzeba do przygotowania $250\ \text{g}$ roztworu o stężeniu $4\%$?'
+steps:
+  - label: 'Krok 1 – Wypisujemy dane i wzór na masę soli'
+    text: 'Znamy masę całego roztworu ($m_r = 250\ \text{g}$) oraz jego stężenie ($c_p = 4\%$).'
+    eq: 'm_s = \frac{c_p \cdot m_r}{100\%}'
+    op: 'Podstawiamy $c_p = 4\%$ oraz $m_r = 250\ \text{g}$'
+    why: 'Stężenie $4\%$ oznacza $4\ \text{g}$ soli w każdych $100\ \text{g}$ roztworu – wzór pozwala od razu wyliczyć masę soli dla $250\ \text{g}$ roztworu.'
+  - label: 'Krok 2 – Obliczamy masę soli'
+    eq: 'm_s = \frac{4\% \cdot 250\ \text{g}}{100\%}'
+    op: 'Skracamy procenty, mnożymy $4 \cdot 250 = 1000$ i dzielimy przez $100$'
+    why: 'Ten sam wynik daje proporcja: $250\ \text{g}$ to $2{,}5$ razy więcej niż $100\ \text{g}$, więc soli też potrzeba $2{,}5 \cdot 4\ \text{g} = 10\ \text{g}$.'
+  - eq: 'm_s = 10\ \text{g}'
+    op: 'Odejmujemy masę soli od masy całego roztworu'
+    why: 'Cały roztwór ma ważyć $250\ \text{g}$, z czego $10\ \text{g}$ stanowi sól – resztę tej masy musi stanowić woda.'
+  - label: 'Krok 3 – Obliczamy masę wody'
+    eq: 'm_{\text{wody}} = m_r - m_s'
+    op: 'Podstawiamy $m_r = 250\ \text{g}$ i $m_s = 10\ \text{g}$'
+    why: 'Gdybyśmy wlali $250\ \text{g}$ wody, cały roztwór ważyłby $260\ \text{g}$ i byłby za słaby.'
+  - eq: 'm_{\text{wody}} = 250\ \text{g} - 10\ \text{g} = 240\ \text{g}'
+    op: 'Przeliczamy masę wody na objętość ($d_{\text{wody}} = 1\ \text{g/cm}^3$)'
+    why: 'Ponieważ $1\ \text{g}$ czystej wody ma objętość $1\ \text{cm}^3$, wodę można wygodnie odmierzyć cylindrem miarowym.'
+  - label: 'Krok 4 – Objętość wody'
+    eq: 'V_{\text{wody}} = 240\ \text{cm}^3'
+result: 'Trzeba odważyć **$10\ \text{g}$ soli kuchennej** i rozpuścić ją w **$240\ \text{cm}^3$ wody**.'
+```
 
 ### Przykład 3: Obliczamy masę całego roztworu
 
-**Treść:** W jakiej masie roztworu o stężeniu $12\%$ znajduje się $18\ \text{g}$ substancji rozpuszczonej?
-
-- **Dane:** $m_s = 18\ \text{g}$, $c_p = 12\%$.
-- **Obliczenia:**
-  $$m_r = \frac{m_s \cdot 100\%}{c_p} = \frac{18\ \text{g} \cdot 100\%}{12\%} = 150\ \text{g}$$
-- **Szybkie sprawdzenie:** $12\%$ ze $150\ \text{g}$ to $0{,}12 \cdot 150\ \text{g} = 18\ \text{g}$. Zgadza się! (W tej porcji znajduje się przy okazji $150\ \text{g} - 18\ \text{g} = 132\ \text{g}$ wody.)
+```derivation
+title: 'Przykład 3 – Obliczamy masę całego roztworu'
+intro: 'W jakiej masie roztworu o stężeniu $12\%$ znajduje się $18\ \text{g}$ substancji rozpuszczonej?'
+steps:
+  - label: 'Krok 1 – Wypisujemy dane i wzór na masę roztworu'
+    text: 'Znamy masę substancji rozpuszczonej ($m_s = 18\ \text{g}$) oraz stężenie procentowe ($c_p = 12\%$).'
+    eq: 'm_r = \frac{m_s \cdot 100\%}{c_p}'
+    op: 'Podstawiamy $m_s = 18\ \text{g}$ oraz $c_p = 12\%$'
+    why: 'Skoro $18\ \text{g}$ stanowi $12\%$ całości, to podzielenie przez $12\%$ i pomnożenie przez $100\%$ da nam całą masę roztworu.'
+  - label: 'Krok 2 – Podstawiamy liczby'
+    eq: 'm_r = \frac{18\ \text{g} \cdot 100\%}{12\%}'
+    op: 'Skracamy procenty oraz ułamek $\frac{18}{12} = 1{,}5$'
+    why: 'Skrócenie licznika i mianownika przez $6$ daje prosty rachunek $1{,}5 \cdot 100\ \text{g}$.'
+  - eq: 'm_r = 150\ \text{g}'
+    note: 'Szybkie sprawdzenie: $12\%$ ze $150\ \text{g}$ to $0{,}12 \cdot 150\ \text{g} = 18\ \text{g}$. W tej porcji znajduje się przy okazji $150\ \text{g} - 18\ \text{g} = 132\ \text{g}$ wody.'
+result: 'Szukana masa całego roztworu wynosi **$150\ \text{g}$**.'
+```
 
 ```callout
 kind: zapamietaj
@@ -191,21 +247,58 @@ Rozwiąż zadania na kartce, zanim odsłonisz rozwiązania.
 title: 'Zadanie 1 – lemoniada z kwasku cytrynowego'
 prompt: 'W $188\ \text{g}$ wody rozpuszczono $12\ \text{g}$ kwasku cytrynowego. Oblicz stężenie procentowe otrzymanego roztworu.'
 hint: 'Pamiętaj, że $188\ \text{g}$ to masa samej wody, a nie całego roztworu! Najpierw oblicz $m_r$.'
-answer: '1. Masa roztworu: $m_r = 12\ \text{g} + 188\ \text{g} = 200\ \text{g}$. 2. Stężenie procentowe: $c_p = \frac{12\ \text{g}}{200\ \text{g}} \cdot 100\% = 6\%$. Odpowiedź: Otrzymano roztwór o stężeniu **$6\%$**.'
+steps:
+  - label: 'Krok 1 – Masa całego roztworu'
+    text: 'Dodajemy masę kwasku cytrynowego ($m_s = 12\ \text{g}$) i masę wody ($m_{\text{wody}} = 188\ \text{g}$):'
+    eq: 'm_r = 12\ \text{g} + 188\ \text{g} = 200\ \text{g}'
+    op: 'Podstawiamy $m_s = 12\ \text{g}$ i $m_r = 200\ \text{g}$ do wzoru na $c_p$'
+    why: 'Stężenie procentowe dotyczy całego roztworu, więc w mianowniku wpisujemy $200\ \text{g}$, a nie $188\ \text{g}$.'
+  - label: 'Krok 2 – Obliczamy stężenie procentowe'
+    eq: 'c_p = \frac{12\ \text{g}}{200\ \text{g}} \cdot 100\%'
+    op: 'Skracamy gramy oraz $100$ z $200$'
+    why: 'Po skróceniu $\frac{100}{200} = \frac{1}{2}$ zostaje proste dzielenie $12 : 2 = 6$.'
+  - eq: 'c_p = 6\%'
+result: 'Otrzymano roztwór kwasku cytrynowego o stężeniu **$6\%$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – przygotowujemy pół kilograma soli fizjologicznej'
 prompt: 'Ile gramów chlorku sodu ($\text{NaCl}$) oraz ile $\text{cm}^3$ wody destylowanej (o gęstości $1\ \text{g/cm}^3$) należy użyć, aby sporządzić $500\ \text{g}$ soli fizjologicznej o stężeniu $0{,}9\%$?'
 hint: 'Skoro w $100\ \text{g}$ roztworu jest $0{,}9\ \text{g}$ soli, to w $500\ \text{g}$ (pięć razy więcej) będzie pięć razy więcej soli. Potem odejmij $m_s$ od $500\ \text{g}$.'
-answer: '1. Masa soli: $m_s = \frac{0{,}9\% \cdot 500\ \text{g}}{100\%} = 4{,}5\ \text{g}$. 2. Masa wody: $m_{\text{wody}} = 500\ \text{g} - 4{,}5\ \text{g} = 495{,}5\ \text{g}$. 3. Ponieważ $d_{\text{wody}} = 1\ \text{g/cm}^3$, objętość wody wynosi $495{,}5\ \text{cm}^3$. Odpowiedź: Potrzeba **$4{,}5\ \text{g}$ $\text{NaCl}$** oraz **$495{,}5\ \text{cm}^3$ wody**.'
+steps:
+  - label: 'Krok 1 – Masa chlorku sodu (NaCl)'
+    text: 'Podstawiamy $c_p = 0{,}9\%$ i $m_r = 500\ \text{g}$ do wzoru na masę substancji:'
+    eq: 'm_s = \frac{0{,}9\% \cdot 500\ \text{g}}{100\%}'
+    op: 'Skracamy procenty oraz dzielimy $500$ przez $100$'
+    why: 'Iloraz $\frac{500}{100} = 5$, więc wystarczy pomnożyć $0{,}9\ \text{g} \cdot 5$.'
+  - eq: 'm_s = 4{,}5\ \text{g}'
+    op: 'Odejmujemy masę soli od masy całego roztworu'
+    why: 'Cały roztwór ma ważyć $500\ \text{g}$, więc pozostałą masę musi stanowić woda destylowana.'
+  - label: 'Krok 2 – Masa wody destylowanej'
+    eq: 'm_{\text{wody}} = 500\ \text{g} - 4{,}5\ \text{g} = 495{,}5\ \text{g}'
+    op: 'Przeliczamy masę wody na objętość ($d_{\text{wody}} = 1\ \text{g/cm}^3$)'
+    why: 'Każdy $1\ \text{g}$ czystej wody zajmuje objętość $1\ \text{cm}^3$, więc liczba $\text{cm}^3$ jest taka sama jak liczba gramów.'
+  - label: 'Krok 3 – Objętość wody destylowanej'
+    eq: 'V_{\text{wody}} = 495{,}5\ \text{cm}^3'
+result: 'Potrzeba **$4{,}5\ \text{g}$ $\text{NaCl}$** oraz **$495{,}5\ \text{cm}^3$ wody**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – ile octu odlano z butelki?'
 prompt: 'Z butelki octu spirytusowego o stężeniu $10\%$ odlano taką porcję, w której znajdowało się $25\ \text{g}$ czystego kwasu octowego. Oblicz masę odlanej porcji octu oraz masę wody zawartej w tej porcji.'
 hint: 'Skoro $25\ \text{g}$ kwasu stanowi $10\%$ całej porcji, to cała porcja ($100\%$) jest 10 razy cięższa.'
-answer: '1. Masa roztworu (octu): $m_r = \frac{25\ \text{g} \cdot 100\%}{10\%} = 250\ \text{g}$. 2. Masa wody w tej porcji: $m_{\text{wody}} = 250\ \text{g} - 25\ \text{g} = 225\ \text{g}$. Odpowiedź: Odlano **$250\ \text{g}$ octu**, w tym **$225\ \text{g}$ wody**.'
+steps:
+  - label: 'Krok 1 – Masa odlanej porcji octu'
+    text: 'Podstawiamy $m_s = 25\ \text{g}$ i $c_p = 10\%$ do wzoru na masę roztworu:'
+    eq: 'm_r = \frac{25\ \text{g} \cdot 100\%}{10\%}'
+    op: 'Skracamy procenty i dzielimy $100$ przez $10$'
+    why: 'Iloraz $\frac{100\%}{10\%} = 10$, ponieważ cały roztwór ($100\%$) jest $10$ razy cięższy od $10\%$ kwasu.'
+  - eq: 'm_r = 250\ \text{g}'
+    op: 'Odejmujemy masę kwasu octowego od masy całego roztworu'
+    why: 'Odlana porcja ($250\ \text{g}$) składa się z kwasu octowego i wody, więc różnica daje masę wody.'
+  - label: 'Krok 2 – Masa wody w odlanej porcji'
+    eq: 'm_{\text{wody}} = 250\ \text{g} - 25\ \text{g} = 225\ \text{g}'
+result: 'Odlano **$250\ \text{g}$ octu**, a w tej porcji znajduje się **$225\ \text{g}$ wody**.'
 ```
 
 ```flashcards
@@ -243,6 +336,18 @@ questions:
         feedback: '75% to udział procentowy wody w tym roztworze, natomiast stężenie procentowe dotyczy substancji rozpuszczonej (cukru).'
       - text: '20%'
         feedback: 'Sprawdź masę roztworu: 25 g + 75 g = 100 g. Skoro w 100 g roztworu jest 25 g cukru, to stężenie wynosi 25%.'
+    explanation: |
+      Najpierw obliczamy masę całego roztworu:
+
+      $$
+      m_r = 25\ \text{g} + 75\ \text{g} = 100\ \text{g}
+      $$
+
+      Następnie wyznaczamy stężenie procentowe:
+
+      $$
+      c_p = \frac{25\ \text{g}}{100\ \text{g}} \cdot 100\% = 25\%
+      $$
   - question: 'Ile gramów soli kuchennej i ile gramów wody potrzeba do przygotowania 400 g roztworu o stężeniu 5%?'
     options:
       - text: '20 g soli i 380 g wody'
@@ -253,6 +358,18 @@ questions:
         feedback: '5 g soli przypada na każde 100 g roztworu – tutaj przygotowujemy 400 g, czyli cztery razy więcej.'
       - text: '80 g soli i 320 g wody'
         feedback: '80 g w 400 g roztworu dałoby stężenie 20%, a nie 5%.'
+    explanation: |
+      Najpierw obliczamy masę potrzebnej soli:
+
+      $$
+      m_s = \frac{5\% \cdot 400\ \text{g}}{100\%} = 20\ \text{g}
+      $$
+
+      Następnie odejmujemy masę soli od masy całego roztworu, aby znaleźć masę wody:
+
+      $$
+      m_{\text{wody}} = 400\ \text{g} - 20\ \text{g} = 380\ \text{g}
+      $$
   - question: 'Ktoś rozpuścił 10 g soli kuchennej w 100 g wody. Stężenie otrzymanego roztworu jest:'
     options:
       - text: 'mniejsze niż 10% (wynosi około 9,1%)'
@@ -261,6 +378,18 @@ questions:
         feedback: 'Masa roztworu to 10 g + 100 g = 110 g, więc dzielimy 10 g przez 110 g, a nie przez 100 g.'
       - text: 'większe niż 10% (wynosi około 11%)'
         feedback: 'Ponieważ mianownik (110 g) jest większy od 100 g, wynik jest mniejszy niż 10%.'
+    explanation: |
+      Najpierw obliczamy masę całego roztworu:
+
+      $$
+      m_r = 10\ \text{g} + 100\ \text{g} = 110\ \text{g}
+      $$
+
+      Następnie obliczamy stężenie procentowe:
+
+      $$
+      c_p = \frac{10\ \text{g}}{110\ \text{g}} \cdot 100\% \approx 9{,}1\%
+      $$
   - question: 'W ilu gramach roztworu 20% znajduje się 40 g rozpuszczonej soli?'
     options:
       - text: 'w 200 g roztworu'
@@ -271,6 +400,12 @@ questions:
         feedback: '160 g to masa samej wody w tym roztworze! Cały roztwór ma masę 160 g + 40 g = 200 g.'
       - text: 'w 800 g roztworu'
         feedback: 'Zastosuj wzór: masa roztworu to (40 g · 100%) / 20% = 200 g.'
+    explanation: |
+      Podstawiamy $m_s = 40\ \text{g}$ oraz $c_p = 20\%$ do wzoru na masę całego roztworu:
+
+      $$
+      m_r = \frac{40\ \text{g} \cdot 100\%}{20\%} = 200\ \text{g}
+      $$
 ```
 
 ## Podsumowanie

@@ -118,30 +118,70 @@ parts:
 
 **Zadanie:** W graniastosłupie prawidłowym trójkątnym krawędź podstawy ma długość $a = 6\ \text{cm}$, a przekątna ściany bocznej wynosi $d_b = 10\ \text{cm}$. Oblicz objętość i pole powierzchni całkowitej tej bryły.
 
-**Rozwiązanie:**
-1. **Wyjmujemy trójkąt ze ściany bocznej:** jego przyprostokątne to $a = 6\ \text{cm}$ i $H$, a przeciwprostokątną jest $d_b = 10\ \text{cm}$. Z twierdzenia Pitagorasa:
-   $$H^2 + 6^2 = 10^2 \quad \Rightarrow \quad H^2 = 100 - 36 = 64 \quad \Rightarrow \quad H = 8\ \text{cm}.$$
-2. **Pole podstawy (trójkąt równoboczny):**
-   $$P_p = \frac{6^2\sqrt{3}}{4} = 9\sqrt{3}\ \text{cm}^2.$$
-3. **Objętość:**
-   $$V = P_p \cdot H = 9\sqrt{3} \cdot 8 = 72\sqrt{3}\ \text{cm}^3.$$
-4. **Pole powierzchni całkowitej:**
-   $$P_c = 2 \cdot 9\sqrt{3} + 3 \cdot 6 \cdot 8 = (18\sqrt{3} + 144)\ \text{cm}^2.$$
+```derivation
+title: 'Rozwiązanie – Warsztat 1'
+intro: 'Wyjmujemy trójkąt prostokątny ze ściany bocznej: przyprostokątne to $a = 6\ \text{cm}$ oraz $H$, a przeciwprostokątną jest $d_b = 10\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Twierdzenie Pitagorasa dla ściany bocznej'
+    eq: 'H^2 + 6^2 = 10^2'
+    op: 'Obliczamy kwadraty i odejmujemy $36$ od obu stron'
+    why: 'Szukamy przyprostokątnej $H$, więc od kwadratu przeciwprostokątnej ($100$) odejmujemy kwadrat drugiej przyprostokątnej ($36$).'
+  - eq: 'H^2 = 100 - 36 = 64'
+    op: 'Wyciągamy pierwiastek ($H > 0$)'
+    why: 'Wysokość bryły jest dodatnia, a $8^2 = 64$.'
+  - eq: 'H = 8\ \text{cm}'
+    op: 'Obliczamy pole podstawy – trójkąta równobocznego o boku $6\ \text{cm}$'
+    why: 'Do objętości i pola całkowitego potrzebujemy pola jednej podstawy $P_p = \frac{a^2\sqrt{3}}{4}$.'
+  - label: 'Krok 2 – Pole podstawy'
+    eq: 'P_p = \frac{6^2\sqrt{3}}{4} = \frac{36\sqrt{3}}{4}'
+    op: 'Dzielimy $36$ przez $4$'
+    why: 'Skracamy ułamek, żeby wygodniej liczyć w kolejnych krokach.'
+  - eq: 'P_p = 9\sqrt{3}\ \text{cm}^2'
+    op: 'Obliczamy objętość ze wzoru $V = P_p \cdot H$'
+    why: 'Mamy już oba potrzebne składniki: pole podstawy i wysokość bryły.'
+  - label: 'Krok 3 – Objętość bryły'
+    eq: 'V = 9\sqrt{3} \cdot 8 = 72\sqrt{3}\ \text{cm}^3'
+    op: 'Obliczamy pole powierzchni całkowitej ($2$ podstawy i $3$ ściany boczne)'
+    why: 'Graniastosłup trójkątny ma $2$ podstawy o polu $9\sqrt{3}\ \text{cm}^2$ oraz $3$ prostokątne ściany boczne o wymiarach $6\ \text{cm} \times 8\ \text{cm}$.'
+  - label: 'Krok 4 – Pole powierzchni całkowitej'
+    eq: 'P_c = 2 \cdot 9\sqrt{3} + 3 \cdot 6 \cdot 8'
+    op: 'Wykonujemy mnożenia'
+    why: 'Wyrazu z pierwiastkiem nie łączymy ze zwykłą liczbą całkowitą – zostawiamy sumę w nawiasie przed jednostką.'
+  - eq: 'P_c = (18\sqrt{3} + 144)\ \text{cm}^2'
+result: 'Objętość wynosi **$V = 72\sqrt{3}\ \text{cm}^3$**, a pole powierzchni całkowitej **$P_c = (18\sqrt{3} + 144)\ \text{cm}^2$**.'
+```
 
 ### Warsztat 2 – przekątna bryły pod kątem 60°
 
 **Zadanie:** Przekątna graniastosłupa prawidłowego czworokątnego ma długość $D = 12\ \text{cm}$ i jest nachylona do płaszczyzny podstawy pod kątem $60^\circ$. Oblicz objętość tego graniastosłupa.
 
-**Rozwiązanie:**
-1. **Wyjmujemy pionowy trójkąt z wnętrza bryły:** ma kąty $60^\circ$ (przy $d_p$), $90^\circ$ oraz $30^\circ$ (u góry, naprzeciw $d_p$). Przeciwprostokątna to $D = 12\ \text{cm}$.
-2. **Korzystamy z trójkąta 30°–60°–90°:** skoro $2x = 12\ \text{cm}$, to $x = 6\ \text{cm}$. Stąd od razu:
-   - przekątna podstawy (naprzeciw $30^\circ$): $d_p = 6\ \text{cm}$,
-   - wysokość bryły (naprzeciw $60^\circ$): $H = 6\sqrt{3}\ \text{cm}$.
-3. **Pole kwadratowej podstawy – sprytny skrót!** Ponieważ kwadrat jest rombem o równych przekątnych, nie trzeba nawet szukać jego boku $a$:
-   $$P_p = \frac{d_p^2}{2} = \frac{6^2}{2} = \frac{36}{2} = 18\ \text{cm}^2.$$
-   *(Dla sprawdzenia: bok kwadratu to $a = \frac{6}{\sqrt{2}} = 3\sqrt{2}\ \text{cm}$, więc $a^2 = (3\sqrt{2})^2 = 9 \cdot 2 = 18\ \text{cm}^2$ – wynik identyczny!)*
-4. **Objętość:**
-   $$V = P_p \cdot H = 18 \cdot 6\sqrt{3} = 108\sqrt{3}\ \text{cm}^3.$$
+```derivation
+title: 'Rozwiązanie – Warsztat 2'
+intro: 'Wyjmujemy pionowy trójkąt z wnętrza bryły: ma kąty $60^\circ$ (przy $d_p$), $90^\circ$ oraz $30^\circ$ (u góry, naprzeciw $d_p$). Jego przeciwprostokątną jest $D = 12\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Wyznaczenie boku $x$ w trójkącie $30^\circ$–$60^\circ$–$90^\circ$'
+    text: 'Przeciwprostokątna ma długość $2x$, więc:'
+    eq: '2x = 12\ \text{cm}'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Najkrótszy bok (naprzeciw kąta $30^\circ$) to połowa przeciwprostokątnej.'
+  - eq: 'x = 6\ \text{cm}'
+    op: 'Odczytujemy przekątną podstawy $d_p$ i wysokość bryły $H$'
+    why: 'Naprzeciw $30^\circ$ leży przekątna podstawy ($x$), a naprzeciw $60^\circ$ leży wysokość bryły ($x\sqrt{3}$).'
+  - label: 'Krok 2 – Przekątna podstawy i wysokość'
+    eq: 'd_p = 6\ \text{cm}, \qquad H = 6\sqrt{3}\ \text{cm}'
+    op: 'Obliczamy pole kwadratowej podstawy wprost z przekątnej ($P_p = \frac{d_p^2}{2}$)'
+    why: 'Kwadrat jest rombem o równych przekątnych – dzięki temu nie musimy szukać boku $a$ z ułamkami.'
+  - label: 'Krok 3 – Pole podstawy (sprytny skrót)'
+    eq: 'P_p = \frac{6^2}{2} = \frac{36}{2}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Dla sprawdzenia: bok kwadratu to $a = \frac{6}{\sqrt{2}} = 3\sqrt{2}\ \text{cm}$, a jego kwadrat daje też $9 \cdot 2 = 18\ \text{cm}^2$.'
+  - eq: 'P_p = 18\ \text{cm}^2'
+    op: 'Mnożymy pole podstawy przez wysokość bryły'
+    why: 'Stosujemy wzór na objętość graniastosłupa $V = P_p \cdot H$.'
+  - label: 'Krok 4 – Objętość graniastosłupa'
+    eq: 'V = 18 \cdot 6\sqrt{3} = 108\sqrt{3}\ \text{cm}^3'
+result: 'Objętość tego graniastosłupa wynosi **$V = 108\sqrt{3}\ \text{cm}^3$**.'
+```
 
 ```callout
 kind: wskazowka
@@ -153,28 +193,69 @@ text: 'Jeśli znasz przekątną kwadratowej podstawy $d_p$, a w zadaniu pytają 
 
 **Zadanie:** Krawędź podstawy graniastosłupa prawidłowego czworokątnego wynosi $a = 5\ \text{cm}$, a przekątna bryły tworzy z płaszczyzną podstawy kąt $45^\circ$. Oblicz $V$ i $P_c$ bryły.
 
-**Rozwiązanie:**
-1. **Przekątna kwadratowej podstawy:** $d_p = a\sqrt{2} = 5\sqrt{2}\ \text{cm}$.
-2. **Pionowy trójkąt z kątem $45^\circ$:** to trójkąt prostokątny równoramienny ($45^\circ, 45^\circ, 90^\circ$), więc przyprostokątne są równe! Zatem wysokość bryły wynosi dokładnie tyle samo co przekątna podłogi:
-   $$H = d_p = 5\sqrt{2}\ \text{cm}.$$
-   *(Dodatkowo przekątna bryły to $D = d_p\sqrt{2} = 5\sqrt{2} \cdot \sqrt{2} = 10\ \text{cm}$.)*
-3. **Pole podstawy:** $P_p = 5^2 = 25\ \text{cm}^2$.
-4. **Objętość:** $V = 25 \cdot 5\sqrt{2} = 125\sqrt{2}\ \text{cm}^3$.
-5. **Pole całkowite:** $P_c = 2 \cdot 25 + 4 \cdot 5 \cdot 5\sqrt{2} = (50 + 100\sqrt{2})\ \text{cm}^2$.
+```derivation
+title: 'Rozwiązanie – Warsztat 3'
+intro: 'Najpierw znajdujemy przekątną kwadratowej podstawy, a potem korzystamy z trójkąta $45^\circ$–$45^\circ$–$90^\circ$ w środku bryły.'
+steps:
+  - label: 'Krok 1 – Przekątna kwadratowej podstawy'
+    eq: 'd_p = a\sqrt{2} = 5\sqrt{2}\ \text{cm}'
+    op: 'Korzystamy z trójkąta $45^\circ$–$45^\circ$–$90^\circ$ wewnątrz bryły'
+    why: 'Pionowy trójkąt z kątem $45^\circ$ jest równoramienny, więc jego przyprostokątne są równe: $H = d_p$.'
+  - label: 'Krok 2 – Wysokość bryły'
+    eq: 'H = d_p = 5\sqrt{2}\ \text{cm}'
+    note: 'Dodatkowo przekątna całej bryły ma długość $D = 5\sqrt{2} \cdot \sqrt{2} = 10\ \text{cm}$.'
+    op: 'Obliczamy pole kwadratowej podstawy'
+    why: 'Podstawą jest kwadrat o boku $5\ \text{cm}$.'
+  - label: 'Krok 3 – Pole podstawy'
+    eq: 'P_p = 5^2 = 25\ \text{cm}^2'
+    op: 'Obliczamy objętość ($V = P_p \cdot H$)'
+    why: 'Mnożymy pole podstawy przez wyznaczoną wcześniej wysokość.'
+  - label: 'Krok 4 – Objętość'
+    eq: 'V = 25 \cdot 5\sqrt{2} = 125\sqrt{2}\ \text{cm}^3'
+    op: 'Obliczamy pole całkowite ($2$ podstawy + $4$ ściany boczne $5 \times 5\sqrt{2}$)'
+    why: 'Każda z czterech ścian bocznych jest prostokątem o wymiarach $a \times H$.'
+  - label: 'Krok 5 – Pole powierzchni całkowitej'
+    eq: 'P_c = 2 \cdot 25 + 4 \cdot 5 \cdot 5\sqrt{2}'
+    op: 'Wykonujemy mnożenia'
+    why: 'Sumę liczby całkowitej i wyrazu z pierwiastkiem ujmujemy w nawias przed jednostką.'
+  - eq: 'P_c = (50 + 100\sqrt{2})\ \text{cm}^2'
+result: 'Objętość wynosi **$V = 125\sqrt{2}\ \text{cm}^3$**, a pole całkowite **$P_c = (50 + 100\sqrt{2})\ \text{cm}^2$**.'
+```
 
 ### Warsztat 4 – najdłuższa przekątna graniastosłupa sześciokątnego i kąt 30°
 
 **Zadanie:** Najdłuższa przekątna graniastosłupa prawidłowego sześciokątnego ma długość $D = 16\ \text{cm}$ i jest nachylona do płaszczyzny podstawy pod kątem $30^\circ$. Oblicz wysokość $H$, krawędź podstawy $a$ oraz objętość $V$ bryły.
 
-**Rozwiązanie:**
-1. **Trójkąt $30^\circ, 60^\circ, 90^\circ$ wewnątrz bryły:** przeciwprostokątna to $D = 16\ \text{cm} = 2x$, więc $x = 8\ \text{cm}$.
-   - Naprzeciw $30^\circ$ leży wysokość bryły: **$H = 8\ \text{cm}$**.
-   - Naprzeciw $60^\circ$ leży dłuższa przekątna sześciokąta foremnego: $d_{\text{dł}} = 8\sqrt{3}\ \text{cm}$.
-2. **Krawędź podstawy $a$:** w sześciokącie foremnym najdłuższa przekątna równa się $2a$, więc:
-   $$2a = 8\sqrt{3} \quad \Rightarrow \quad a = 4\sqrt{3}\ \text{cm}.$$
-3. **Pole podstawy i objętość:**
-   $$P_p = 6 \cdot \frac{(4\sqrt{3})^2 \sqrt{3}}{4} = 6 \cdot \frac{48\sqrt{3}}{4} = 6 \cdot 12\sqrt{3} = 72\sqrt{3}\ \text{cm}^2,$$
-   $$V = 72\sqrt{3} \cdot 8 = 576\sqrt{3}\ \text{cm}^3.$$
+```derivation
+title: 'Rozwiązanie – Warsztat 4'
+intro: 'Wewnątrz bryły mamy pionowy trójkąt $30^\circ$–$60^\circ$–$90^\circ$ o przeciwprostokątnej $D = 16\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Wysokość $H$ i dłuższa przekątna podstawy $d_{\text{dł}}$'
+    text: 'Przeciwprostokątna to $2x = 16\ \text{cm}$, więc $x = 8\ \text{cm}$. Naprzeciw $30^\circ$ leży wysokość $H$, a naprzeciw $60^\circ$ dłuższa przekątna podstawy:'
+    eq: 'H = 8\ \text{cm}, \qquad d_{\text{dł}} = 8\sqrt{3}\ \text{cm}'
+    op: 'Wyznaczamy krawędź podstawy $a$ ze wzoru $d_{\text{dł}} = 2a$'
+    why: 'W sześciokącie foremnym najdłuższa przekątna przechodzi przez środek i jest równa dwóm bokom.'
+  - label: 'Krok 2 – Krawędź podstawy $a$'
+    eq: '2a = 8\sqrt{3}'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Otrzymujemy długość pojedynczej krawędzi podstawy.'
+  - eq: 'a = 4\sqrt{3}\ \text{cm}'
+    op: 'Obliczamy pole sześciokąta foremnego ($6$ trójkątów równobocznych)'
+    why: 'Sześciokąt foremny składa się z $6$ jednakowych trójkątów równobocznych o boku $a$.'
+  - label: 'Krok 3 – Pole podstawy'
+    eq: 'P_p = 6 \cdot \frac{(4\sqrt{3})^2 \cdot \sqrt{3}}{4}'
+    op: 'Obliczamy kwadrat $(4\sqrt{3})^2 = 16 \cdot 3 = 48$'
+    why: 'Podnosimy osobno $4$ i $\sqrt{3}$ do kwadratu, a potem mnożymy wyniki.'
+  - eq: 'P_p = 6 \cdot \frac{48\sqrt{3}}{4}'
+    op: 'Skracamy $48 : 4 = 12$ i mnożymy przez $6$'
+    why: 'Skrócenie ułamka od razu usuwa mianownik.'
+  - eq: 'P_p = 6 \cdot 12\sqrt{3} = 72\sqrt{3}\ \text{cm}^2'
+    op: 'Mnożymy pole podstawy przez wysokość $H = 8\ \text{cm}$'
+    why: 'Obliczamy końcową objętość bryły ze wzoru $V = P_p \cdot H$.'
+  - label: 'Krok 4 – Objętość bryły'
+    eq: 'V = 72\sqrt{3} \cdot 8 = 576\sqrt{3}\ \text{cm}^3'
+result: 'Wysokość to **$H = 8\ \text{cm}$**, krawędź podstawy **$a = 4\sqrt{3}\ \text{cm}$**, a objętość **$V = 576\sqrt{3}\ \text{cm}^3$**.'
+```
 
 ## Warsztat samodzielny
 
@@ -191,22 +272,49 @@ items:
 title: Zadanie 1 – kąt 60° na ścianie bocznej
 prompt: 'Przekątna ściany bocznej graniastosłupa prawidłowego czworokątnego ma długość $10\ \text{cm}$ i tworzy z krawędzią podstawy kąt $60^\circ$. Oblicz objętość tego graniastosłupa.'
 hint: 'Tutaj trójkąt prostokątny leży płasko na ścianie bocznej! Kąt $60^\circ$ leży przy krawędzi podstawy $a$, więc naprzeciw krawędzi podstawy leży kąt $30^\circ$.'
-answer: |
-  1. W trójkącie prostokątnym na ścianie bocznej mamy przeciwprostokątną $d_b = 10\ \text{cm} = 2x$, stąd $x = 5\ \text{cm}$.
-  2. Naprzeciw kąta $30^\circ$ leży krawędź podstawy: $a = 5\ \text{cm}$.
-  3. Naprzeciw kąta $60^\circ$ leży wysokość bryły: $H = 5\sqrt{3}\ \text{cm}$.
-  4. Pole podstawy: $P_p = 5^2 = 25\ \text{cm}^2$.
-  5. Objętość: $V = 25 \cdot 5\sqrt{3} = \mathbf{125\sqrt{3}\ \text{cm}^3}$.
+intro: 'Trójkąt prostokątny na ścianie bocznej ma kąty $30^\circ$, $60^\circ$, $90^\circ$ i przeciwprostokątną $d_b = 10\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Najkrótszy bok trójkąta ($x$)'
+    text: 'Przeciwprostokątna to $2x = 10\ \text{cm}$, więc:'
+    eq: 'x = 10 : 2 = 5\ \text{cm}'
+    op: 'Odczytujemy krawędź podstawy $a$ i wysokość bryły $H$'
+    why: 'Naprzeciw $30^\circ$ leży krawędź podstawy ($a = x$), a naprzeciw $60^\circ$ leży wysokość bryły ($H = x\sqrt{3}$).'
+  - label: 'Krok 2 – Wymiary graniastosłupa'
+    eq: 'a = 5\ \text{cm}, \qquad H = 5\sqrt{3}\ \text{cm}'
+    op: 'Obliczamy pole kwadratowej podstawy'
+    why: 'Podstawą graniastosłupa prawidłowego czworokątnego jest kwadrat o boku $a = 5\ \text{cm}$.'
+  - label: 'Krok 3 – Pole podstawy'
+    eq: 'P_p = 5^2 = 25\ \text{cm}^2'
+    op: 'Mnożymy pole podstawy przez wysokość bryły'
+    why: 'Stosujemy wzór na objętość $V = P_p \cdot H$.'
+  - label: 'Krok 4 – Objętość graniastosłupa'
+    eq: 'V = 25 \cdot 5\sqrt{3} = 125\sqrt{3}\ \text{cm}^3'
+result: 'Objętość tego graniastosłupa wynosi **$125\sqrt{3}\ \text{cm}^3$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – przekątna bryły i wysokość (Pitagoras + sprytny skrót)
 prompt: 'W graniastosłupie prawidłowym czworokątnym przekątna bryły ma długość $D = 10\ \text{cm}$, a wysokość bryły wynosi $H = 8\ \text{cm}$. Oblicz objętość tej bryły.'
 hint: 'Z twierdzenia Pitagorasa policz najpierw przekątną kwadratowej podstawy $d_p$, a potem pole kwadratu $P_p = \frac{d_p^2}{2}$.'
-answer: |
-  1. W pionowym trójkącie prostokątnym wewnątrz bryły: $d_p^2 + 8^2 = 10^2 \Rightarrow d_p^2 = 100 - 64 = 36 \Rightarrow d_p = 6\ \text{cm}$.
-  2. Pole kwadratowej podstawy: $P_p = \frac{d_p^2}{2} = \frac{36}{2} = 18\ \text{cm}^2$.
-  3. Objętość graniastosłupa: $V = 18 \cdot 8 = \mathbf{144\ \text{cm}^3}$.
+intro: 'W pionowym trójkącie prostokątnym wewnątrz bryły przyprostokątnymi są $d_p$ i $H = 8\ \text{cm}$, a przeciwprostokątną jest $D = 10\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Twierdzenie Pitagorasa dla trójkąta w środku bryły'
+    eq: 'd_p^2 + 8^2 = 10^2'
+    op: 'Obliczamy kwadraty i odejmujemy $64$ od obu stron'
+    why: 'Szukamy kwadratu przekątnej podstawy $d_p^2$.'
+  - eq: 'd_p^2 = 100 - 64 = 36'
+    op: 'Wyciągamy pierwiastek ($d_p > 0$)'
+    why: 'Dostajemy długość przekątnej kwadratu (a do wzoru na pole wystarczy nawet samo $d_p^2 = 36$!).'
+  - eq: 'd_p = 6\ \text{cm}'
+    op: 'Obliczamy pole kwadratowej podstawy z przekątnej ($P_p = \frac{d_p^2}{2}$)'
+    why: 'Kwadrat jest rombem o równych przekątnych, więc nie trzeba wyznaczać jego boku $a$.'
+  - label: 'Krok 2 – Pole podstawy'
+    eq: 'P_p = \frac{36}{2} = 18\ \text{cm}^2'
+    op: 'Mnożymy pole podstawy przez wysokość $H = 8\ \text{cm}$'
+    why: 'Stosujemy wzór $V = P_p \cdot H$.'
+  - label: 'Krok 3 – Objętość graniastosłupa'
+    eq: 'V = 18 \cdot 8 = 144\ \text{cm}^3'
+result: 'Objętość tego graniastosłupa wynosi **$144\ \text{cm}^3$**.'
 ```
 
 ## Sprawdź się
@@ -235,7 +343,18 @@ questions:
         feedback: '12 cm to długość samej przekątnej bryły ($6\sqrt{2} \cdot \sqrt{2} = 12$), a nie wysokości.'
       - text: '$6\sqrt{3}\ \text{cm}$'
         feedback: 'Sprawdź kształt trójkąta: dla kąta 45° przyprostokątne są równe, więc $H = d_p = 6\sqrt{2}\ \text{cm}$.'
-    explanation: 'Przekątna kwadratowej podstawy ma długość $d_p = 6\sqrt{2}\ \text{cm}$. Przy kącie $45^\circ$ trójkąt jest równoramienny, więc $H = d_p = 6\sqrt{2}\ \text{cm}$.'
+    explanation: |
+      Przekątna kwadratowej podstawy ma długość:
+
+      $$
+      d_p = 6\sqrt{2}\ \text{cm}
+      $$
+
+      Przy kącie $45^\circ$ pionowy trójkąt jest równoramienny, więc wysokość równa się przekątnej podstawy:
+
+      $$
+      H = d_p = 6\sqrt{2}\ \text{cm}
+      $$
   - question: 'W graniastosłupie prawidłowym trójkątnym krawędź podstawy ma 5 cm, a przekątna ściany bocznej 13 cm. Objętość tego graniastosłupa wynosi:'
     options:
       - text: '$75\sqrt{3}\ \text{cm}^3$'
@@ -245,8 +364,19 @@ questions:
       - text: '$180\ \text{cm}^3$'
         feedback: '$180\ \text{cm}^2$ to pole powierzchni bocznej ($3 \cdot 5 \cdot 12$), a nie objętość.'
       - text: '$150\sqrt{3}\ \text{cm}^3$'
-        feedback: 'Sprawdź $P_p$: $\frac{25\sqrt{3}}{4} \cdot 12 = 25\sqrt{3} \cdot 3 = 75\sqrt{3}\ \text{cm}^3$.'
-    explanation: 'Z trójki pitagorejskiej $5, 12, 13$ mamy $H = 12\ \text{cm}$. Pole podstawy to $P_p = \frac{25\sqrt{3}}{4}\ \text{cm}^2$, więc $V = \frac{25\sqrt{3}}{4} \cdot 12 = 75\sqrt{3}\ \text{cm}^3$.'
+        feedback: 'Po skróceniu $12 : 4 = 3$ dostajemy $25\sqrt{3} \cdot 3 = 75\sqrt{3}\ \text{cm}^3$.'
+    explanation: |
+      Z trójki pitagorejskiej $5, 12, 13$ mamy wysokość $H = 12\ \text{cm}$. Pole podstawy (trójkąta równobocznego) wynosi:
+
+      $$
+      P_p = \frac{5^2\sqrt{3}}{4} = \frac{25\sqrt{3}}{4}\ \text{cm}^2
+      $$
+
+      Obliczamy objętość (skracając $12 : 4 = 3$):
+
+      $$
+      V = \frac{25\sqrt{3}}{4} \cdot 12 = 75\sqrt{3}\ \text{cm}^3
+      $$
   - question: 'Kąt nachylenia przekątnej bryły do płaszczyzny podstawy to kąt między przekątną bryły a:'
     options:
       - text: 'przekątną podstawy (jej rzutem na podstawę)'

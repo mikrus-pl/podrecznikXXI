@@ -84,26 +84,54 @@ text: |-
   **Pole powierzchni całkowitej** ($P_c$) bryły to suma pól wszystkich jej ścian (czyli pole całej jej siatki):
 
   - dla **prostopadłościanu** o krawędziach $a, b, c$:
-  $$P_c = 2ab + 2ac + 2bc = 2(ab + ac + bc)$$
+
+  $$
+  P_c = 2ab + 2ac + 2bc = 2(ab + ac + bc)
+  $$
+
   - dla **sześcianu** o krawędzi $a$ (wszystkie $6$ ścian to kwadraty o polu $a^2$):
-  $$P_c = 6a^2$$
+
+  $$
+  P_c = 6a^2
+  $$
 ```
 
-**Przykład 1 (zamknięte pudełko):**
-Oblicz pole powierzchni całkowitej prostopadłościanu o wymiarach $a = 10\ \text{cm}$, $b = 6\ \text{cm}$, $c = 4\ \text{cm}$.
-- Para 1 (dół i góra): $10 \cdot 6 = 60\ \text{cm}^2$.
-- Para 2 (przód i tył): $10 \cdot 4 = 40\ \text{cm}^2$.
-- Para 3 (boki): $6 \cdot 4 = 24\ \text{cm}^2$.
-- Całe pole:
-$$
-P_c = 2 \cdot (60 + 40 + 24) = 2 \cdot 124 = 248\ \text{cm}^2
-$$
+```derivation
+title: 'Przykład 1 – zamknięte pudełko 10 cm × 6 cm × 4 cm'
+intro: 'Obliczamy pole powierzchni całkowitej prostopadłościanu o wymiarach $a = 10\ \text{cm}$, $b = 6\ \text{cm}$, $c = 4\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Pola trzech różnych ścian (po jednej z każdej pary)'
+    text: 'Liczymy pole dna ($a \cdot b$), przodu ($a \cdot c$) oraz boku ($b \cdot c$).'
+    eq: '\begin{aligned} ab &= 10 \cdot 6 = 60\ \text{cm}^2 \\ ac &= 10 \cdot 4 = 40\ \text{cm}^2 \\ bc &= 6 \cdot 4 = 24\ \text{cm}^2 \end{aligned}'
+    op: 'Wstawiamy pola trzech ścian do wzoru $P_c = 2(ab + ac + bc)$'
+    why: 'Każda z trzech obliczonych ścian występuje w zamkniętym pudełku dokładnie dwa razy.'
+  - label: 'Krok 2 – Suma pól trzech różnych ścian'
+    eq: 'P_c = 2 \cdot (60 + 40 + 24)'
+    op: 'Dodajemy liczby w nawiasie ($60 + 40 + 24$)'
+    why: 'Najpierw obliczamy działanie w nawiasie: $60 + 40 = 100$, a $100 + 24 = 124$.'
+  - label: 'Krok 3 – Pomnożenie sumy przez 2'
+    eq: 'P_c = 2 \cdot 124'
+    op: 'Wykonujemy mnożenie przez $2$'
+    why: 'Uwzględniamy wszystkie trzy pary ścian – dół z górą, przód z tyłem oraz oba boki.'
+  - eq: 'P_c = 248\ \text{cm}^2'
+result: 'Pole powierzchni całkowitej pudełka wynosi **$248\ \text{cm}^2$**.'
+```
 
-**Przykład 2 (drewniana kostka):**
-Sześcian ma krawędź $a = 5\ \text{cm}$. Jedna ściana ma pole $5 \cdot 5 = 25\ \text{cm}^2$, więc wszystkie sześć ścian razem:
-$$
-P_c = 6 \cdot 5^2 = 6 \cdot 25 = 150\ \text{cm}^2
-$$
+```derivation
+title: 'Przykład 2 – drewniana kostka (sześcian o krawędzi 5 cm)'
+intro: 'Obliczamy pole powierzchni całkowitej sześcianu o krawędzi $a = 5\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Wstawienie długości krawędzi do wzoru'
+    eq: 'P_c = 6 \cdot 5^2'
+    op: 'Najpierw obliczamy pole jednej ściany ($5^2$)'
+    why: 'Potęgowanie wykonujemy przed mnożeniem: jedna kwadratowa ściana ma pole $5 \cdot 5 = 25\ \text{cm}^2$.'
+  - label: 'Krok 2 – Pomnożenie pola jednej ściany przez 6'
+    eq: 'P_c = 6 \cdot 25'
+    op: 'Wykonujemy mnożenie $6 \cdot 25$'
+    why: 'Sześcian ma sześć jednakowych kwadratowych ścian.'
+  - eq: 'P_c = 150\ \text{cm}^2'
+result: 'Pole powierzchni całkowitej drewnianej kostki wynosi **$150\ \text{cm}^2$**.'
+```
 
 ## W życiu często nie liczymy wszystkich 6 ścian!
 
@@ -167,7 +195,7 @@ steps:
     text: 'Sufit to prostokąt $5\ \text{m} \times 4\ \text{m}$: $P_{\text{sufitu}} = 5 \cdot 4 = 20\ \text{m}^2$.'
   - icon: '🧱'
     title: 'Policz pola czterech ścian bocznych'
-    text: 'Dwie dłuższe ściany: $2 \cdot (5 \cdot 2{,}5) = 2 \cdot 12{,}5 = 25\ \text{m}^2$. Dwie krótsze ściany: $2 \cdot (4 \cdot 2{,}5) = 2 \cdot 10 = 20\ \text{m}^2$. Razem ściany: $25 + 20 = 45\ \text{m}^2$.'
+    text: 'Dwie dłuższe ściany mają po $5 \cdot 2{,}5 = 12{,}5\ \text{m}^2$, czyli razem $2 \cdot 12{,}5 = 25\ \text{m}^2$. Dwie krótsze mają po $4 \cdot 2{,}5 = 10\ \text{m}^2$, czyli razem $2 \cdot 10 = 20\ \text{m}^2$. Łącznie ściany boczne: $25 + 20 = 45\ \text{m}^2$.'
   - icon: '🪟'
     title: 'Odejmij okna i drzwi'
     text: 'Łącznie sufit i ściany to $20 + 45 = 65\ \text{m}^2$. Po odjęciu okna i drzwi zostaje $65 - 4 = 61\ \text{m}^2$ do pomalowania.'
@@ -202,38 +230,66 @@ pairs:
 title: Zadanie 1 – szklane akwarium bez pokrywy
 prompt: 'Akwarium ma kształt prostopadłościanu bez górnej ściany: długość $60\ \text{cm}$, szerokość $30\ \text{cm}$ i wysokość $40\ \text{cm}$. Ile decymetrów kwadratowych szkła zużyto na wykonanie tego akwarium?'
 hint: 'Zamień najpierw centymetry na decymetry ($6\ \text{dm}$, $3\ \text{dm}$, $4\ \text{dm}$), a potem policz dno i cztery ściany boczne.'
-answer: |-
-  Zamieniamy wymiary na decymetry: $a = 6\ \text{dm}$, $b = 3\ \text{dm}$, $c = 4\ \text{dm}$.
-  - Dno: $6 \cdot 3 = 18\ \text{dm}^2$.
-  - Przód i tył: $2 \cdot (6 \cdot 4) = 48\ \text{dm}^2$.
-  - Lewy i prawy bok: $2 \cdot (3 \cdot 4) = 24\ \text{dm}^2$.
-  - Razem: $18 + 48 + 24 = 90\ \text{dm}^2$ (czyli $9000\ \text{cm}^2$).
-
-  Na akwarium zużyto $90\ \text{dm}^2$ szkła.
+steps:
+  - label: 'Krok 1 – Zamiana wymiarów na decymetry'
+    eq: 'a = 6\ \text{dm}, \qquad b = 3\ \text{dm}, \qquad c = 4\ \text{dm}'
+    op: 'Obliczamy pole dna ($a \cdot b$)'
+    why: 'Pytanie dotyczy decymetrów kwadratowych, więc najwygodniej od razu liczyć w decymetrach. Akwarium nie ma pokrywy, więc podstawę liczymy tylko raz.'
+  - label: 'Krok 2 – Pole dna'
+    eq: 'P_{\text{dna}} = 6 \cdot 3 = 18\ \text{dm}^2'
+    op: 'Obliczamy pola obu par ścian bocznych'
+    why: 'Przód i tył to dwa prostokąty $6\ \text{dm} \times 4\ \text{dm}$, a lewy i prawy bok to dwa prostokąty $3\ \text{dm} \times 4\ \text{dm}$.'
+  - label: 'Krok 3 – Pola czterech ścian bocznych'
+    eq: '\begin{aligned} P_{\text{przód+tył}} &= 2 \cdot (6 \cdot 4) = 48\ \text{dm}^2 \\ P_{\text{boki}} &= 2 \cdot (3 \cdot 4) = 24\ \text{dm}^2 \end{aligned}'
+    op: 'Dodajemy pole dna i wszystkie ściany boczne'
+    why: 'Łączna powierzchnia szkła to suma pól wszystkich pięciu ścian akwarium.'
+  - label: 'Krok 4 – Łączna powierzchnia szkła'
+    eq: 'P = 18 + 48 + 24 = 90\ \text{dm}^2'
+    note: 'To dokładnie $9000\ \text{cm}^2$.'
+result: 'Na wykonanie akwarium zużyto **$90\ \text{dm}^2$** szkła.'
 ```
 
 ```reveal
 title: Zadanie 2 – zadanie odwrotne z kostką sześcienną
 prompt: 'Na dokładne oklejenie wszystkich sześciu ścian pewnego sześcianu zużyto $294\ \text{cm}^2$ kolorowego papieru. Jaką długość ma krawędź tego sześcianu?'
 hint: 'Podziel całe pole przez $6$, aby otrzymać pole jednej kwadratowej ściany, a potem znajdź bok kwadratu.'
-answer: |-
-  $$6 \cdot a^2 = 294 \implies a^2 = 294 : 6 = 49\ \text{cm}^2$$
-
-  Szukamy liczby, której kwadrat wynosi $49$: $7 \cdot 7 = 49$, więc krawędź sześcianu ma **$7\ \text{cm}$**.
+steps:
+  - label: 'Krok 1 – Zapis równania ze wzoru na pole sześcianu'
+    eq: '6 \cdot a^2 = 294'
+    op: 'Dzielimy obie strony przez $6$'
+    why: 'Wszystkie $6$ ścian sześcianu to jednakowe kwadraty, więc dzieląc całe pole przez $6$, dostaniemy pole jednej ściany.'
+  - label: 'Krok 2 – Pole jednej ściany'
+    eq: 'a^2 = 294 : 6'
+    op: 'Wykonujemy dzielenie $294 : 6$'
+    why: 'Obliczamy, ile centymetrów kwadratowych ma pojedyncza ściana kostki.'
+  - eq: 'a^2 = 49\ \text{cm}^2'
+    op: 'Szukamy liczby dodatniej, której kwadrat wynosi $49$'
+    why: 'Ściana jest kwadratem o boku $a$, więc sprawdzamy, jaka liczba pomnożona przez siebie daje $49$: $7 \cdot 7 = 49$.'
+  - label: 'Krok 3 – Długość krawędzi'
+    eq: 'a = 7\ \text{cm}'
+result: 'Krawędź tego sześcianu ma długość **$7\ \text{cm}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – dwa sklejone sześciany (uwaga na ukryte ściany!)
 prompt: 'Sklejono ze sobą jedną ścianą dwa identyczne drewniane sześciany o krawędzi $4\ \text{cm}$, tworząc prostopadłościan. Jakie jest pole powierzchni całkowitej powstałej bryły?'
 hint: 'Możesz policzyć wymiary nowego prostopadłościanu ($8\ \text{cm} \times 4\ \text{cm} \times 4\ \text{cm}$) albo policzyć, ile kwadratowych ścianek widać teraz na zewnątrz!'
-answer: |-
-  **Sposób 1 (z wymiarów prostopadłościanu $8\ \text{cm} \times 4\ \text{cm} \times 4\ \text{cm}$):**
-  $$P_c = 2 \cdot (8 \cdot 4 + 8 \cdot 4 + 4 \cdot 4) = 2 \cdot (32 + 32 + 16) = 2 \cdot 80 = 160\ \text{cm}^2$$
-
-  **Sposób 2 (sprytny!):** dwa osobne sześciany miały $6 + 6 = 12$ ścian. Po sklejeniu dwie ścianki schowały się w środku, więc na zewnątrz zostało $10$ kwadratów po $4 \cdot 4 = 16\ \text{cm}^2$:
-  $$P_c = 10 \cdot 16 = 160\ \text{cm}^2$$
-
-  Pole powierzchni powstałej bryły wynosi $160\ \text{cm}^2$.
+steps:
+  - label: 'Sposób 1 – Z wymiarów nowego prostopadłościanu ($8\ \text{cm} \times 4\ \text{cm} \times 4\ \text{cm}$)'
+    eq: 'P_c = 2 \cdot (8 \cdot 4 + 8 \cdot 4 + 4 \cdot 4)'
+    op: 'Obliczamy iloczyny wewnątrz nawiasu'
+    why: 'Mnożenie wykonujemy przed dodawaniem: $8 \cdot 4 = 32$ oraz $4 \cdot 4 = 16$.'
+  - eq: 'P_c = 2 \cdot (32 + 32 + 16)'
+    op: 'Dodajemy liczby w nawiasie'
+    why: 'Obliczamy łączne pole trzech różnych ścian: $32 + 32 + 16 = 80$.'
+  - eq: 'P_c = 2 \cdot 80'
+    op: 'Mnożymy wynik przez $2$'
+    why: 'Każda z trzech ścian występuje w parze.'
+  - eq: 'P_c = 160\ \text{cm}^2'
+  - label: 'Sposób 2 (sprytny!) – Liczenie widocznych ścianek kwadratowych'
+    text: 'Dwa osobne sześciany miały $6 + 6 = 12$ ścian. Po sklejeniu dwie ścianki schowały się w środku, więc na zewnątrz zostało $10$ kwadratów po $4 \cdot 4 = 16\ \text{cm}^2$.'
+    eq: 'P_c = 10 \cdot 16 = 160\ \text{cm}^2'
+result: 'Pole powierzchni całkowitej powstałej bryły wynosi **$160\ \text{cm}^2$**.'
 ```
 
 ## Sprawdź się
@@ -251,7 +307,18 @@ questions:
         feedback: 'Sześcian ma $6$ ścian, a nie $4$ ($6 \cdot 36 = 216$).'
       - text: '$72\ \text{cm}^2$'
         feedback: '$72\ \text{cm}$ to suma długości wszystkich $12$ krawędzi, a nie pole powierzchni!'
-    explanation: 'Sześcian ma $6$ kwadratowych ścian: $P_c = 6 \cdot 6^2 = 6 \cdot 36 = 216\ \text{cm}^2$.'
+    explanation: |
+      Jedna kwadratowa ściana sześcianu ma pole:
+
+      $$
+      6^2 = 36\ \text{cm}^2
+      $$
+
+      Wszystkie $6$ ścian daje razem:
+
+      $$
+      P_c = 6 \cdot 36 = 216\ \text{cm}^2
+      $$
   - question: 'Jakie jest pole powierzchni całkowitej zamkniętego prostopadłościanu o wymiarach $5\ \text{cm} \times 3\ \text{cm} \times 2\ \text{cm}$?'
     options:
       - text: '$62\ \text{cm}^2$'
@@ -261,7 +328,24 @@ questions:
       - text: '$30\ \text{cm}^2$'
         feedback: '$5 \cdot 3 \cdot 2 = 30$ to objętość (w $\text{cm}^3$), a pytanie dotyczy pola powierzchni!'
       - text: '$52\ \text{cm}^2$'
-    explanation: 'Liczymy $P_c = 2 \cdot (5 \cdot 3 + 5 \cdot 2 + 3 \cdot 2) = 2 \cdot (15 + 10 + 6) = 2 \cdot 31 = 62\ \text{cm}^2$.'
+    explanation: |
+      Liczymy osobno pola trzech różnych ścian:
+
+      $$
+      5 \cdot 3 = 15\ \text{cm}^2, \qquad 5 \cdot 2 = 10\ \text{cm}^2, \qquad 3 \cdot 2 = 6\ \text{cm}^2
+      $$
+
+      Dodajemy te trzy pola:
+
+      $$
+      15 + 10 + 6 = 31\ \text{cm}^2
+      $$
+
+      Każda ściana występuje w parze, więc mnożymy sumę przez $2$:
+
+      $$
+      P_c = 2 \cdot 31 = 62\ \text{cm}^2
+      $$
   - question: 'Otwarte od góry kartonowe pudełko (bez wieczka) ma dno o wymiarach $10\ \text{cm}$ na $8\ \text{cm}$ oraz wysokość $5\ \text{cm}$. Ile $\text{cm}^2$ tektury tworzą jego dno i cztery ściany boczne?'
     options:
       - text: '$260\ \text{cm}^2$'
@@ -271,7 +355,24 @@ questions:
       - text: '$180\ \text{cm}^2$'
         feedback: '$180\ \text{cm}^2$ to same ściany boczne, bez dna!'
       - text: '$400\ \text{cm}^2$'
-    explanation: 'Dno ma pole $10 \cdot 8 = 80\ \text{cm}^2$, a cztery ściany boczne $2 \cdot (10 \cdot 5) + 2 \cdot (8 \cdot 5) = 100 + 80 = 180\ \text{cm}^2$. Razem $260\ \text{cm}^2$.'
+    explanation: |
+      Pole dna wynosi:
+
+      $$
+      10 \cdot 8 = 80\ \text{cm}^2
+      $$
+
+      Dwie dłuższe ściany boczne mają razem $2 \cdot (10 \cdot 5) = 100\ \text{cm}^2$, a dwie krótsze $2 \cdot (8 \cdot 5) = 80\ \text{cm}^2$, czyli łącznie:
+
+      $$
+      100 + 80 = 180\ \text{cm}^2
+      $$
+
+      Razem na otwarte pudełko potrzeba:
+
+      $$
+      80 + 180 = 260\ \text{cm}^2
+      $$
   - question: 'Pole powierzchni całkowitej pewnego sześcianu wynosi $150\ \text{cm}^2$. Jaką długość ma krawędź tego sześcianu?'
     options:
       - text: '$5\ \text{cm}$'
@@ -280,7 +381,18 @@ questions:
         feedback: '$25\ \text{cm}^2$ to pole jednej ściany kwadratowej. Jaką długość ma bok kwadratu o polu $25\ \text{cm}^2$?'
       - text: '$6\ \text{cm}$'
       - text: '$15\ \text{cm}$'
-    explanation: 'Jedna ściana ma pole $150 : 6 = 25\ \text{cm}^2$. Skoro $a^2 = 25$, to $a = 5\ \text{cm}$.'
+    explanation: |
+      Dzielimy całe pole przez $6$, aby otrzymać pole jednej ściany:
+
+      $$
+      a^2 = 150 : 6 = 25\ \text{cm}^2
+      $$
+
+      Ponieważ $5 \cdot 5 = 25$, krawędź sześcianu wynosi:
+
+      $$
+      a = 5\ \text{cm}
+      $$
   - question: 'Prostopadłościan ma wymiary $2\ \text{dm}$, $10\ \text{cm}$ i $10\ \text{cm}$. Ile wynosi jego pole powierzchni całkowitej w decymetrach kwadratowych?'
     options:
       - text: '$10\ \text{dm}^2$'
@@ -291,7 +403,20 @@ questions:
         feedback: 'Nie mieszaj decymetrów i centymetrów w jednym wzorze!'
       - text: '$5\ \text{dm}^2$'
         feedback: '$5\ \text{dm}^2$ to suma tylko trzech ścian – pamiętaj o pomnożeniu przez $2$.'
-    explanation: 'Po zamianie na decymetry mamy wymiary $2\ \text{dm} \times 1\ \text{dm} \times 1\ \text{dm}$, więc $P_c = 2 \cdot (2 \cdot 1 + 2 \cdot 1 + 1 \cdot 1) = 2 \cdot 5 = 10\ \text{dm}^2$.'
+    explanation: |
+      Po zamianie $10\ \text{cm} = 1\ \text{dm}$ mamy wymiary $2\ \text{dm} \times 1\ \text{dm} \times 1\ \text{dm}$.
+
+      Suma pól trzech różnych ścian wynosi:
+
+      $$
+      2 \cdot 1 + 2 \cdot 1 + 1 \cdot 1 = 5\ \text{dm}^2
+      $$
+
+      Mnożymy przez $2$, aby policzyć wszystkie sześć ścian:
+
+      $$
+      P_c = 2 \cdot 5 = 10\ \text{dm}^2
+      $$
 ```
 
 ## Podsumowanie

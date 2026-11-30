@@ -23,13 +23,37 @@ $$
 
 Co by się stało, gdyby ktoś policzył to od lewej do prawej, najpierw dodając $6 + 3 = 9$, a potem mnożąc $9 \cdot 4 = 36\text{ zł}$? Zapłaciłby za cztery chleby zamiast jednego!
 
-Dlaczego mnożenie wygrywa z dodawaniem? Bo mnożenie to **ściślejsza paczka** – skrócony zapis powtarzanego dodawania:
+Dlaczego mnożenie wygrywa z dodawaniem, a potęga wygrywa nawet z mnożeniem? Bo mnożenie to **ściślejsza paczka** (skrócony zapis powtarzanego dodawania), a **potęga** jest jeszcze ściślejszą paczką (skróconym zapisem powtarzanego mnożenia)!
 
-$$
-6 + 3 \cdot 4 = 6 + (4 + 4 + 4) = 6 + 12 = 18
-$$
-
-A **potęga** jest jeszcze ściślejszą paczką, bo to skrócony zapis powtarzanego mnożenia! Na przykład $2 \cdot 3^2$ oznacza $2 \cdot (3 \cdot 3) = 2 \cdot 9 = 18$, a nie $(2 \cdot 3)^2 = 36$.
+```derivation
+title: 'Dlaczego mnożenie i potęgowanie liczymy wcześniej?'
+intro: 'Rozpakujmy dwa rachunki: $6 + 3 \cdot 4$ oraz $2 \cdot 3^2$.'
+steps:
+  - label: 'Przykład a) – Rachunek z piekarni'
+    eq: '6 + 3 \cdot 4'
+    op: 'Rozpakowujemy mnożenie $3 \cdot 4$ jako powtarzane dodawanie'
+    why: 'Trzy drożdżówki po $4\text{ zł}$ to paczka $4 + 4 + 4$, która trzyma się razem.'
+  - eq: '6 + (4 + 4 + 4)'
+    op: 'Obliczamy wartość tej paczki'
+    why: 'Trzy czwórki dają razem $12$.'
+  - eq: '6 + 12'
+    op: 'Dodajemy cenę chleba i drożdżówek'
+    why: 'Zostało już tylko zwykłe dodawanie.'
+  - eq: '18'
+  - label: 'Przykład b) – Potęga przed mnożeniem'
+    eq: '2 \cdot 3^2'
+    op: 'Rozpakowujemy potęgę $3^2$'
+    why: 'Wykładnik $2$ dotyczy wyłącznie trójki, więc najpierw obliczamy $3 \cdot 3$.'
+  - eq: '2 \cdot (3 \cdot 3)'
+    op: 'Obliczamy $3 \cdot 3$'
+    why: 'Kwadrat trójki wynosi $9$.'
+  - eq: '2 \cdot 9'
+    op: 'Wykonujemy mnożenie'
+    why: 'Gdy potęga zamieni się już w zwykłą liczbę, możemy pomnożyć ją przez $2$.'
+  - eq: '18'
+    note: 'Zauważ, że to zupełnie inny wynik niż w wyrażeniu $(2 \cdot 3)^2$, które daje $6^2 = 36$.'
+result: 'Najpierw rozpakowujemy najściślejsze paczki: potęgi, potem mnożenie i dzielenie, a na końcu dodawanie i odejmowanie.'
+```
 
 ```scene
 model: matematyka/kolejnosc-dzialan
@@ -115,13 +139,60 @@ A gdyby Antek, Pola, Igor i Maja – czyli **4 osoby** – kupiły po jednym zes
 
 Aby pokazać, że tym razem **dodawanie ma być przed mnożeniem**, zamykamy je w nawiasach:
 
-$$
-(6 + 4) \cdot 4 = 10 \cdot 4 = 40\text{ zł}
-$$
+```derivation
+title: 'Przykład – Rachunek z nawiasem'
+intro: 'Cztery osoby kupują po jednym zestawie za $(6 + 4)\text{ zł}$.'
+steps:
+  - eq: '(6 + 4) \cdot 4'
+    op: 'Najpierw obliczamy sumę w nawiasie'
+    why: 'Nawias oznacza: najpierw policz cenę jednego zestawu.'
+  - eq: '10 \cdot 4'
+    op: 'Mnożymy cenę jednego zestawu przez $4$'
+    why: 'Zestaw kupują $4$ osoby, więc płacą $4$ razy po $10\text{ zł}$.'
+  - eq: '40'
+result: 'Łączny koszt czterech zestawów to **$40\text{ zł}$**.'
+```
 
 Nawias działa jak znak „stop, to policz najpierw!”. Ten sam komplet liczb i znaków z nawiasem albo bez nawiasu daje zupełnie inne wyniki:
-- $2 + 3 \cdot 4 = 2 + 12 = 14$, ale $(2 + 3) \cdot 4 = 5 \cdot 4 = 20$,
-- $2 \cdot 5^2 = 2 \cdot 25 = 50$, ale $(2 \cdot 5)^2 = 10^2 = 100$.
+
+```derivation
+title: 'Porównanie – Jak nawias zmienia wynik?'
+intro: 'Zobacz na dwóch parach przykładów, jak bardzo nawias wpływa na końcową liczbę.'
+steps:
+  - label: 'Para 1 – Bez nawiasu: $2 + 3 \cdot 4$'
+    eq: '2 + 3 \cdot 4'
+    op: 'Najpierw mnożymy $3 \cdot 4$'
+    why: 'Bez nawiasu mnożenie ma pierwszeństwo przed dodawaniem.'
+  - eq: '2 + 12'
+    op: 'Dodajemy obie liczby'
+    why: 'Zostało samo dodawanie.'
+  - eq: '14'
+  - label: 'Para 1 – Z nawiasem: $(2 + 3) \cdot 4$'
+    eq: '(2 + 3) \cdot 4'
+    op: 'Najpierw dodajemy w nawiasie'
+    why: 'Nawias wymusza wykonanie dodawania przed mnożeniem.'
+  - eq: '5 \cdot 4'
+    op: 'Mnożymy wynik przez $4$'
+    why: 'Teraz wykonujemy działanie poza nawiasem.'
+  - eq: '20'
+  - label: 'Para 2 – Bez nawiasu: $2 \cdot 5^2$'
+    eq: '2 \cdot 5^2'
+    op: 'Najpierw potęgujemy $5^2$'
+    why: 'Potęga dotyczy tylko piątki: $5 \cdot 5 = 25$.'
+  - eq: '2 \cdot 25'
+    op: 'Mnożymy wynik przez $2$'
+    why: 'Po obliczeniu potęgi przechodzimy do mnożenia.'
+  - eq: '50'
+  - label: 'Para 2 – Z nawiasem: $(2 \cdot 5)^2$'
+    eq: '(2 \cdot 5)^2'
+    op: 'Najpierw mnożymy w nawiasie'
+    why: 'Wykładnik $2$ stoi za nawiasem, więc do kwadratu podniesiemy cały wynik nawiasu.'
+  - eq: '10^2'
+    op: 'Podnosimy $10$ do kwadratu'
+    why: 'Obliczamy $10 \cdot 10 = 100$.'
+  - eq: '100'
+result: 'Z nawiasem i bez nawiasu dostajemy zupełnie różne wyniki: $14$ zamiast $20$ oraz $50$ zamiast $100$.'
+```
 
 ## Dwie najsłynniejsze pułapki
 
@@ -259,30 +330,59 @@ parts:
     text: Ostatni krok i to, co liczymy teraz – jak kolejna linijka schodków.
 ```
 
-```steps
-title: 'Przykład krok po kroku: $50 - (4 + 2^3) \cdot 3 + 12 : 4$'
+```derivation
+title: 'Przykład metodą schodków: $50 - (4 + 2^3) \cdot 3 + 12 : 4$'
+intro: 'W każdej linijce wykonujemy kolejne dozwolone działanie, a całą resztę przepisujemy bez zmian.'
 steps:
-  - icon: 🔍
-    text: 'Start: $50 - (4 + 2^3) \cdot 3 + 12 : 4$. Najpierw zaglądamy do **nawiasu**, a w nawiasie pierwsze jest **potęgowanie**: $2^3 = 8$.'
-  - text: 'Przepisujemy całość z nową liczbą: $50 - (4 + 8) \cdot 3 + 12 : 4$. Kończymy nawias: $4 + 8 = 12$.'
-  - text: 'Mamy teraz: $50 - 12 \cdot 3 + 12 : 4$. Nawiasów i potęg już nie ma. Wykonujemy **mnożenie i dzielenie** od lewej do prawej: $12 \cdot 3 = 36$ oraz $12 : 4 = 3$.'
-  - text: 'Zostały już tylko odejmowanie i dodawanie: $50 - 36 + 3$. Liczymy **od lewej do prawej**! Najpierw $50 - 36 = 14$.'
-  - title: Wynik
-    text: 'Na koniec dodajemy: $14 + 3 = 17$. Cały rachunek w pionie wygląda przejrzyście i nie da się w nim zgubić!'
-done: Elegancki zapis!
+  - label: 'Start'
+    eq: '50 - (4 + 2^3) \cdot 3 + 12 : 4'
+    op: 'W nawiasie obliczamy potęgę $2^3$'
+    why: 'Zaczynamy od nawiasu, a w środku nawiasu potęgowanie wygrywa z dodawaniem (mnożymy trzy dwójki: $2 \cdot 2 \cdot 2 = 8$).'
+  - eq: '50 - (4 + 8) \cdot 3 + 12 : 4'
+    op: 'Dodajemy $4 + 8$ w nawiasie'
+    why: 'Gdy w nawiasie zostanie jedna liczba, nawias znika.'
+  - eq: '50 - 12 \cdot 3 + 12 : 4'
+    op: 'Wykonujemy mnożenie $12 \cdot 3$'
+    why: 'Nie ma już nawiasów ani potęg, więc mnożenie i dzielenie liczymy od lewej do prawej.'
+  - eq: '50 - 36 + 12 : 4'
+    op: 'Wykonujemy dzielenie $12 : 4$'
+    why: 'Dzielenie wykonujemy przed odejmowaniem i dodawaniem.'
+  - eq: '50 - 36 + 3'
+    op: 'Odejmujemy $50 - 36$'
+    why: 'Odejmowanie i dodawanie są równouprawnione, więc idziemy od lewej do prawej!'
+  - eq: '14 + 3'
+    op: 'Dodajemy $14 + 3$'
+    why: 'Zostało już ostatnie działanie.'
+  - eq: '17'
+result: 'Wartość całego wyrażenia wynosi **$17$**. Zapis linijka pod linijką chroni przed pomyłkami!'
 ```
 
 ### A gdy nawias siedzi w nawiasie?
 
 Czasem jeden nawias znajduje się wewnątrz drugiego. Wtedy zaczynamy jak przy rozpakowywaniu prezentu w pudełku – od **najbardziej wewnętrznego nawiasu** (albo od środka na zewnątrz):
 
-$$
-\begin{aligned}
-60 - (2 \cdot (10 - 4) + 3^2) &= 60 - (2 \cdot 6 + 9) \\
-&= 60 - (12 + 9) \\
-&= 60 - 21 = 39
-\end{aligned}
-$$
+```derivation
+title: 'Przykład – Nawias w nawiasie'
+intro: 'Rozpakujmy krok po kroku wyrażenie $60 - (2 \cdot (10 - 4) + 3^2)$.'
+steps:
+  - eq: '60 - (2 \cdot (10 - 4) + 3^2)'
+    op: 'Obliczamy wewnętrzny nawias $10 - 4$'
+    why: 'Gdy nawias leży w nawiasie, zawsze zaczynamy od tego najbardziej w środku.'
+  - eq: '60 - (2 \cdot 6 + 3^2)'
+    op: 'Obliczamy potęgę $3^2$ w zewnętrznym nawiasie'
+    why: 'W pozostałym nawiasie potęgowanie ma pierwszeństwo przed mnożeniem i dodawaniem ($3^2 = 9$).'
+  - eq: '60 - (2 \cdot 6 + 9)'
+    op: 'Mnożymy $2 \cdot 6$ w nawiasie'
+    why: 'Mnożenie wykonujemy przed dodawaniem.'
+  - eq: '60 - (12 + 9)'
+    op: 'Dodajemy $12 + 9$ i kończymy nawias'
+    why: 'Zostało ostatnie działanie wewnątrz nawiasu.'
+  - eq: '60 - 21'
+    op: 'Wykonujemy końcowe odejmowanie'
+    why: 'Nawiasów już nie ma – odejmujemy $21$ od $60$.'
+  - eq: '39'
+result: 'Wartość wyrażenia z podwójnym nawiasem to **$39$**.'
+```
 
 ```callout
 kind: wskazowka
@@ -320,20 +420,60 @@ prompt: |
   a) $30 - 12 : 3 + 5$  
   b) $48 : 8 \cdot 3 - 2^3$
 hint: 'W przykładzie a) zacznij od dzielenia, a potem idź od lewej do prawej. W b) policz potęgę, a dzielenie i mnożenie wykonuj od lewej.'
-answer: |
-  a) $30 - 12 : 3 + 5 = 30 - 4 + 5 = 26 + 5 = 31$  
-  b) $48 : 8 \cdot 3 - 2^3 = 48 : 8 \cdot 3 - 8 = 6 \cdot 3 - 8 = 18 - 8 = 10$
+steps:
+  - label: 'Podpunkt a)'
+    eq: '30 - 12 : 3 + 5'
+    op: 'Najpierw dzielimy $12 : 3$'
+    why: 'Dzielenie ma pierwszeństwo przed odejmowaniem i dodawaniem.'
+  - eq: '30 - 4 + 5'
+    op: 'Odejmujemy $30 - 4$ (od lewej do prawej)'
+    why: 'Odejmowanie i dodawanie stoją na tym samym szczeblu, więc idziemy od lewej.'
+  - eq: '26 + 5'
+    op: 'Dodajemy $26 + 5$'
+    why: 'Zostało ostatnie działanie.'
+  - eq: '31'
+  - label: 'Podpunkt b)'
+    eq: '48 : 8 \cdot 3 - 2^3'
+    op: 'Najpierw obliczamy potęgę $2^3$'
+    why: 'Potęgowanie jest przed mnożeniem i dzieleniem ($2 \cdot 2 \cdot 2 = 8$).'
+  - eq: '48 : 8 \cdot 3 - 8'
+    op: 'Dzielimy $48 : 8$ (od lewej do prawej)'
+    why: 'Dzielenie stoi na lewo od mnożenia, a oba działania są równouprawnione.'
+  - eq: '6 \cdot 3 - 8'
+    op: 'Mnożymy $6 \cdot 3$'
+    why: 'Mnożenie wykonujemy przed odejmowaniem.'
+  - eq: '18 - 8'
+    op: 'Odejmujemy $18 - 8$'
+    why: 'Zostało już tylko odejmowanie.'
+  - eq: '10'
+result: 'Wyniki: a) **$31$**, b) **$10$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – dwa nawiasy i potęga
 prompt: 'Oblicz wartość wyrażenia: $(18 - 3 \cdot 4)^2 + 35 : (2 + 5)$.'
 hint: 'W pierwszym nawiasie mnożenie wykonaj przed odejmowaniem. Potem podnieś wynik nawiasu do kwadratu.'
-answer: |
-  1. Pierwszy nawias: $18 - 3 \cdot 4 = 18 - 12 = 6$.
-  2. Drugi nawias: $2 + 5 = 7$.
-  3. Podstawiamy: $6^2 + 35 : 7$.
-  4. Potęga i dzielenie: $36 + 5 = 41$.
+steps:
+  - label: 'Krok 1 – Działania w nawiasach'
+    eq: '(18 - 3 \cdot 4)^2 + 35 : (2 + 5)'
+    op: 'W pierwszym nawiasie mnożymy $3 \cdot 4$, a w drugim dodajemy $2 + 5$'
+    why: 'Zaczynamy od nawiasów, a w pierwszym z nich mnożenie ma pierwszeństwo przed odejmowaniem.'
+  - eq: '(18 - 12)^2 + 35 : 7'
+    op: 'Kończymy pierwszy nawias: $18 - 12$'
+    why: 'Musimy wyznaczyć wynik w nawiasie, zanim podniesiemy go do kwadratu.'
+  - label: 'Krok 2 – Potęgowanie i dzielenie'
+    eq: '6^2 + 35 : 7'
+    op: 'Obliczamy potęgę $6^2$'
+    why: 'Potęgowanie ma pierwszeństwo przed dzieleniem i dodawaniem ($6 \cdot 6 = 36$).'
+  - eq: '36 + 35 : 7'
+    op: 'Dzielimy $35 : 7$'
+    why: 'Dzielenie wykonujemy przed dodawaniem.'
+  - label: 'Krok 3 – Końcowe dodawanie'
+    eq: '36 + 5'
+    op: 'Dodajemy obie liczby'
+    why: 'Zostało już tylko dodawanie.'
+  - eq: '41'
+result: 'Wartość całego wyrażenia wynosi **$41$**.'
 ```
 
 ```reveal
@@ -345,9 +485,30 @@ prompt: |
 
   (Bez nawiasów wynik to $6 + 6 = 12$.)
 hint: 'Spróbuj otoczyć nawiasem sumę $6 + 3$, a w drugim przykładzie początek wyrażenia przed mnożeniem przez 2.'
-answer: |
-  a) $36 : (6 + 3) \cdot 2 = 36 : 9 \cdot 2 = 4 \cdot 2 = 8$  
-  b) $(36 : 6 + 3) \cdot 2 = (6 + 3) \cdot 2 = 9 \cdot 2 = 18$
+steps:
+  - label: 'Podpunkt a) – wynik $8$'
+    eq: '36 : (6 + 3) \cdot 2'
+    op: 'Najpierw dodajemy $6 + 3$ w nawiasie'
+    why: 'Dzięki nawiasowi dzielimy $36$ przez $9$, a nie przez $6$.'
+  - eq: '36 : 9 \cdot 2'
+    op: 'Dzielimy $36 : 9$ (od lewej do prawej)'
+    why: 'Dzielenie stoi po lewej stronie mnożenia.'
+  - eq: '4 \cdot 2'
+    op: 'Mnożymy $4 \cdot 2$'
+    why: 'Sprawdzamy końcowy wynik.'
+  - eq: '8'
+  - label: 'Podpunkt b) – wynik $18$'
+    eq: '(36 : 6 + 3) \cdot 2'
+    op: 'W nawiasie najpierw dzielimy $36 : 6$'
+    why: 'Wewnątrz nawiasu dzielenie wykonujemy przed dodawaniem.'
+  - eq: '(6 + 3) \cdot 2'
+    op: 'Dodajemy $6 + 3$ w nawiasie'
+    why: 'Wyznaczamy wynik całego nawiasu przed mnożeniem przez $2$.'
+  - eq: '9 \cdot 2'
+    op: 'Mnożymy $9 \cdot 2$'
+    why: 'Sprawdzamy końcowy wynik.'
+  - eq: '18'
+result: 'Poprawne zapisy to: a) $36 : (6 + 3) \cdot 2 = 8$, b) $(36 : 6 + 3) \cdot 2 = 18$.'
 ```
 
 ## Sprawdź się
@@ -371,7 +532,16 @@ questions:
         feedback: 'Uwaga na pułapkę! Odejmowanie i dodawanie wykonujemy od lewej do prawej: $(25 - 10) + 5$, a nie $25 - (10 + 5)$.'
       - text: '30'
       - text: '15'
-    explanation: 'Idziemy od lewej do prawej: $25 - 10 = 15$, a następnie $15 + 5 = 20$.'
+    explanation: |
+      Odejmowanie i dodawanie wykonujemy od lewej do prawej:
+
+      $$
+      25 - 10 = 15
+      $$
+
+      $$
+      15 + 5 = 20
+      $$
   - question: 'Ile wynosi $36 : 6 \cdot 2$?'
     options:
       - text: '12'
@@ -380,7 +550,16 @@ questions:
         feedback: 'Dzielenie i mnożenie są równouprawnione! Liczymy od lewej do prawej: najpierw $36 : 6 = 6$, potem $6 \cdot 2$.'
       - text: '18'
       - text: '6'
-    explanation: 'Najpierw $36 : 6 = 6$, a potem $6 \cdot 2 = 12$.'
+    explanation: |
+      Dzielenie i mnożenie wykonujemy od lewej do prawej:
+
+      $$
+      36 : 6 = 6
+      $$
+
+      $$
+      6 \cdot 2 = 12
+      $$
   - question: 'Ile wynosi $3 \cdot 4^2 - 10$?'
     options:
       - text: '38'
@@ -388,9 +567,22 @@ questions:
       - text: '134'
         feedback: 'Potęga dotyczy tylko czwórki ($4^2 = 16$), a nie całego iloczynu $3 \cdot 4$.'
       - text: '14'
-        feedback: 'Pamiętaj, że $4^2 = 4 \cdot 4 = 16$, a nie $4 \cdot 2 = 8$.'
+        feedback: 'Pamiętaj, że $4^2$ oznacza $4 \cdot 4$, czyli $16$, a nie $4 \cdot 2 = 8$.'
       - text: '2'
-    explanation: 'Najpierw potęga: $4^2 = 16$. Potem mnożenie: $3 \cdot 16 = 48$. Na koniec odejmowanie: $48 - 10 = 38$.'
+    explanation: |
+      Zaczynamy od potęgi, potem mnożymy, a na końcu odejmujemy:
+
+      $$
+      4^2 = 16
+      $$
+
+      $$
+      3 \cdot 16 = 48
+      $$
+
+      $$
+      48 - 10 = 38
+      $$
   - question: 'Czworo znajomych kupiło po takim samym zestawie: sok za 5 zł i bułkę za 3 zł. Które wyrażenie poprawnie zapisuje łączny koszt zakupów?'
     options:
       - text: '$4 \cdot (5 + 3)$'
@@ -400,7 +592,18 @@ questions:
       - text: '$4 + 5 \cdot 3$'
         feedback: 'To byłoby 4 zł plus trzy piątki (19 zł).'
       - text: '$(4 + 5) \cdot 3$'
-    explanation: 'Najpierw składamy koszt jednego zestawu w nawiasie $(5 + 3 = 8\text{ zł})$, a potem mnożymy przez 4 zestawy: $4 \cdot 8 = 32\text{ zł}$.'
+    explanation: |
+      Najpierw obliczamy koszt jednego zestawu w nawiasie:
+
+      $$
+      5 + 3 = 8\text{ zł}
+      $$
+
+      Potem mnożymy przez $4$ osoby:
+
+      $$
+      4 \cdot 8 = 32\text{ zł}
+      $$
 ```
 
 ## Podsumowanie

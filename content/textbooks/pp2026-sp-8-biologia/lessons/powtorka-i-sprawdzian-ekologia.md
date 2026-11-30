@@ -239,8 +239,38 @@ items:
 ```reveal
 title: 'Zadanie 3: Analiza piramidy wiekowej i obliczenia populacyjne'
 prompt: 'Na chronionej polanie leśnej o powierzchni $5\ \text{km}^2$ zbadano populację zajęcy liczącą 90 osobników. Struktura wiekowa wynosi: 12% osobników młodocianych, 34% dorosłych i 54% starych. W ciągu roku urodziło się 15 młodych, 2 zające przyszły z sąsiedniego lasu, a 29 osobników zginęło (emigracja wynosiła 0). 1) Oblicz początkowe zagęszczenie. 2) Określ typ piramidy wiekowej. 3) Oblicz liczebność po roku i sformułuj prognozę.'
-hint: 'Wykorzystaj wzory $D = N / S$ oraz $\Delta N = (U + I) - (Z + E)$. Zwróć uwagę na bardzo niski odsetek osobników młodocianych.'
-answer: '1) Początkowe zagęszczenie: $D = 90 / 5 = 18\ \text{os./km}^2$. 2) Jest to **populacja wymierająca (starzejąca się)** – piramida ma bardzo wąską podstawę (tylko 12% młodych) i szeroką górę (54% starych). 3) Zmiana liczebności: $\Delta N = (15 + 2) - (29 + 0) = 17 - 29 = -12$ osobników; po roku zostanie $90 - 12 = 78$ zajęcy. **Prognoza:** jeśli śmiertelność nie spadnie lub nie poprawią się warunki rozrodu, populacja będzie się dalej szybko kurczyć.'
+hint: 'Wykorzystaj wzory $D = \frac{N}{S}$ oraz $\Delta N = (U + I) - (Z + E)$. Zwróć uwagę na bardzo niski odsetek osobników młodocianych.'
+intro: 'Wypisujemy dane z treści zadania: $S = 5\ \text{km}^2$, $N_0 = 90$, $U = 15$, $I = 2$, $Z = 29$, $E = 0$.'
+steps:
+  - label: 'Krok 1 – Początkowe zagęszczenie zajęcy'
+    text: 'Podstawiamy liczebność początkową i powierzchnię polany do wzoru $D = \frac{N}{S}$:'
+    eq: 'D = \frac{90}{5\ \text{km}^2}'
+    op: 'Dzielimy $90$ przez $5$'
+    why: 'Otrzymujemy średnią liczbę zajęcy przypadających na $1\ \text{km}^2$ polany.'
+  - eq: 'D = 18\ \text{os./km}^2'
+    op: 'Przechodzimy do oceny struktury wiekowej populacji'
+    why: 'Sama liczebność nie wystarcza do prognozy – trzeba sprawdzić szerokość podstawy piramidy wieku.'
+  - label: 'Krok 2 – Typ piramidy wiekowej'
+    text: 'Osobniki młodociane stanowią zaledwie **$12\%$**, dorosłe **$34\%$**, a stare aż **$54\%$**. Piramida ma więc bardzo wąską podstawę i szeroką górę – to **populacja wymierająca (starzejąca się)**.'
+    op: 'Obliczamy roczną zmianę liczebności ze wzoru $\Delta N = (U + I) - (Z + E)$'
+    why: 'Sprawdzamy liczbowo, czy w ciągu roku zajęcy przybyło, czy ubyło.'
+  - label: 'Krok 3 – Roczna zmiana liczebności'
+    eq: '\Delta N = (15 + 2) - (29 + 0)'
+    op: 'Dodajemy przyrosty w pierwszym nawiasie i ubytki w drugim'
+    why: 'Łącznie przybyło $15 + 2 = 17$ zajęcy, a ubyło $29 + 0 = 29$ zajęcy.'
+  - eq: '\Delta N = 17 - 29'
+    op: 'Odejmujemy ubytki od przyrostów'
+    why: 'Skoro ubytków jest więcej niż przyrostów, wynik będzie ujemny.'
+  - eq: '\Delta N = -12'
+    note: 'W ciągu roku liczebność populacji zmniejszyła się o $12$ osobników.'
+    op: 'Odejmujemy $12$ od początkowej liczebności ($90$)'
+    why: 'Wyznaczamy liczbę zajęcy żyjących na polanie po upływie roku.'
+  - label: 'Krok 4 – Liczebność po roku'
+    eq: 'N_1 = 90 - 12'
+    op: 'Wykonujemy odejmowanie'
+    why: 'Otrzymujemy końcową liczebność populacji po roku.'
+  - eq: 'N_1 = 78'
+result: '1) Początkowe zagęszczenie wynosi **$18\ \text{os./km}^2$**. 2) Jest to **populacja wymierająca (starzejąca się)**. 3) Po roku zostanie **$78$ zajęcy**. **Prognoza:** jeśli śmiertelność nie spadnie lub nie poprawią się warunki rozrodu, populacja będzie się dalej szybko kurczyć.'
 ```
 
 ```reveal
@@ -283,7 +313,24 @@ questions:
       - { text: 'populacja wymierająca; po roku 88 osobników', feedback: 'Piramida ma szeroką podstawę (56% młodych), a urodzeń jest więcej niż zgonów ($30 - 18 = +12$).' }
       - { text: 'populacja ustabilizowana; po roku 100 osobników', feedback: 'Liczebność nie jest stała, ponieważ rozrodczość wyraźnie przewyższa śmiertelność.' }
       - { text: 'populacja rosnąca; po roku 130 osobników', feedback: 'Trzeba jeszcze odjąć 18 osobników, które zginęły w ciągu roku.' }
-    explanation: 'Szeroka podstawa (56% młodych) i dodatni bilans $\Delta N = 30 - 18 = +12$ dają $100 + 12 = 112$ osobników.'
+    explanation: |
+      Szeroka podstawa piramidy ($56\%$ młodych) wskazuje na populację rosnącą. Najpierw liczymy roczny bilans urodzeń i zgonów ($\Delta N = U - Z$):
+
+      $$
+      \Delta N = 30 - 18
+      $$
+
+      $$
+      \Delta N = +12
+      $$
+
+      Następnie dodajemy ten przyrost do początkowej liczebności populacji:
+
+      $$
+      N_1 = 100 + 12 = 112
+      $$
+
+      Po roku populacja saren będzie liczyć $112$ osobników.
   - question: '5. Wskutek upałów i niskiego stanu wody temperatura górskiego potoku wzrosła z $10\ ^\circ\text{C}$ do $24\ ^\circ\text{C}$, a ilość tlenu w wodzie wyraźnie spadła. Dlaczego z potoku zniknął pstrąg potokowy, a pojawił się karaś?'
     options:
       - { text: 'Pstrąg ma wąski zakres tolerancji na temperaturę i natlenienie, więc zmiana przekroczyła jego granice; karaś ma szeroki zakres tolerancji.', correct: true }
@@ -301,7 +348,18 @@ questions:
       - { text: 'Do konsumentów II rzędu trafi średnio ok. $500\ \text{kJ}$ energii, a atomy ze szczątków wrócą do roślin dzięki destruentom.', correct: true }
       - { text: 'Całe $50\,000\ \text{kJ}$ energii krąży w kółko bez strat między roślinami a zwierzętami.', feedback: 'Energia nie krąży w kółko – na każdym poziomie ok. 90% rozprasza się jako ciepło.' }
       - { text: 'Do konsumentów II rzędu trafi ok. $5\,000\ \text{kJ}$ energii, a destruenci zatrzymają materię na zawsze.', feedback: '$5\,000\ \text{kJ}$ to poziom konsumentów I rzędu; ponadto destruenci uwalniają materię z powrotem dla producentów.' }
-    explanation: 'Według reguły 10%: producenci $50\,000\ \text{kJ}$ → konsumenci I rzędu $5\,000\ \text{kJ}$ → konsumenci II rzędu $500\ \text{kJ}$. Materia wraca do obiegu dzięki bakteriom i grzybom.'
+    explanation: |
+      Według reguły $10\%$ na każdy kolejny poziom troficzny przechodzi jedna dziesiąta energii z poprzedniego poziomu:
+
+      $$
+      E_{\text{I}} = 10\% \cdot 50\,000\ \text{kJ} = 5\,000\ \text{kJ}
+      $$
+
+      $$
+      E_{\text{II}} = 10\% \cdot 5\,000\ \text{kJ} = 500\ \text{kJ}
+      $$
+
+      Do konsumentów II rzędu trafi więc ok. $500\ \text{kJ}$ energii, a materia wraca do obiegu dzięki bakteriom i grzybom.
   - question: '8. Rozważ fragment sieci troficznej lasu: `dąb → sarna → wilk` oraz `dąb → nornik → lis`, a także `krzew borówki → człowiek` i `sarna → człowiek`. Które dwa zdania są **prawdziwe**? Zaznacz wszystkie poprawne odpowiedzi.'
     multiple: true
     options:

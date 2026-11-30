@@ -163,9 +163,26 @@ questions:
       - text: '20 cm'
         feedback: 20 cm to tylko połowa obwodu (jeden dłuższy i jeden krótszy bok).
       - text: '22 cm'
-        feedback: Pamiętaj, że $1\text{ dm } 2\text{ cm} = 12\text{ cm}$.
+        feedback: 'Pamiętaj, że $1\text{ dm } 2\text{ cm} = 12\text{ cm}$.'
       - text: '96 cm'
-    explanation: '$1\text{ dm } 2\text{ cm} = 12\text{ cm}$. Obwód: $2 \cdot (12 + 8) = 2 \cdot 20 = 40\text{ cm}$.'
+    explanation: |
+      Najpierw zamieniamy wszystkie długości na centymetry:
+
+      $$
+      1\text{ dm } 2\text{ cm} = 12\text{ cm}
+      $$
+
+      Dodajemy dwa sąsiednie boki prostokąta:
+
+      $$
+      12\text{ cm} + 8\text{ cm} = 20\text{ cm}
+      $$
+
+      Mnożymy połowę obwodu przez $2$:
+
+      $$
+      2 \cdot 20\text{ cm} = 40\text{ cm}
+      $$
   - question: Obwód kwadratu wynosi 28 cm. Ile wynosi długość jednego boku tego kwadratu?
     options:
       - text: '7 cm'
@@ -174,14 +191,14 @@ questions:
         feedback: Podziel przez 4 równe boki, a nie przez 2.
       - text: '6 cm'
       - text: '112 cm'
-  - question: Okrąg ma środek $S$ i średnicę 12 cm. Punkt $K$ leży w odległości 6 cm od środka $S$. Gdzie leży punkt $K$?
+  - question: 'Okrąg ma środek $S$ i średnicę 12 cm. Punkt $K$ leży w odległości 6 cm od środka $S$. Gdzie leży punkt $K$?'
     options:
       - text: Dokładnie na okręgu (i należy też do koła).
         correct: true
       - text: Wewnątrz koła, ale poza okręgiem.
         feedback: Uwaga – podano średnicę 12 cm, więc promień ma dokładnie 6 cm!
       - text: Na zewnątrz koła.
-      - text: W samym środku $S$.
+      - text: 'W samym środku $S$.'
     explanation: 'Skoro średnica wynosi 12 cm, to promień ma $12 : 2 = 6\text{ cm}$. Punkt odległy o 6 cm od środka leży dokładnie na okręgu.'
   - question: Zaznacz wszystkie zdania prawdziwe.
     multiple: true
@@ -190,7 +207,7 @@ questions:
         correct: true
       - text: Przekątne kwadratu przecinają się pod kątem prostym.
         correct: true
-      - text: Środek $S$ należy do okręgu o środku $S$.
+      - text: 'Środek $S$ należy do okręgu o środku $S$.'
         feedback: Środek należy do koła, ale nie leży na okręgu.
       - text: Każda średnica okręgu jest jego cięciwą.
         correct: true
@@ -204,14 +221,36 @@ Zanim odsłonisz odpowiedź, spróbuj zapisać własny pomysł na kartce!
 title: Zadanie z rozumowaniem 1 – dwa różne prostokąty o takim samym obwodzie
 prompt: 'Igor mówi: „Jeśli dwa prostokąty mają jednakowy obwód 20 cm, to muszą mieć dokładnie takie same długości boków”. Czy Igor ma rację? Podaj przynajmniej dwa różne prostokąty o obwodzie 20 cm (o bokach wyrażonych w pełnych centymetrach).'
 hint: Jeśli cały obwód wynosi 20 cm, to ile wynosi suma dwóch sąsiednich boków (połowa obwodu)? Na ile sposobów możesz rozłożyć tę liczbę na sumę dwóch liczb naturalnych?
-answer: 'Igor **nie ma racji**! Połowa obwodu to $20 : 2 = 10\text{ cm}$, więc dwa sąsiednie boki muszą w sumie dawać 10 cm. Możemy zbudować aż pięć różnych prostokątów o takim samym obwodzie 20 cm: **9 cm na 1 cm**, **8 cm na 2 cm**, **7 cm na 3 cm**, **6 cm na 4 cm** oraz kwadrat **5 cm na 5 cm**!'
+steps:
+  - label: 'Krok 1 – Połowa obwodu prostokąta'
+    text: 'Suma dwóch sąsiednich boków (długości i szerokości) jest równa połowie obwodu.'
+    eq: '20\text{ cm} : 2 = 10\text{ cm}'
+    op: 'Rozkładamy $10\text{ cm}$ na sumy dwóch liczb naturalnych'
+    why: 'Każda para liczb dająca w sumie $10$ tworzy boki innego prostokąta o obwodzie $20\text{ cm}$.'
+  - label: 'Krok 2 – Wszystkie możliwe pary boków'
+    eq: '\begin{aligned} 9\text{ cm} + 1\text{ cm} &= 10\text{ cm} \\ 8\text{ cm} + 2\text{ cm} &= 10\text{ cm} \\ 7\text{ cm} + 3\text{ cm} &= 10\text{ cm} \\ 6\text{ cm} + 4\text{ cm} &= 10\text{ cm} \\ 5\text{ cm} + 5\text{ cm} &= 10\text{ cm} \end{aligned}'
+    note: 'Powstaje aż pięć różnych prostokątów (w tym kwadrat $5\text{ cm} \times 5\text{ cm}$).'
+result: 'Igor **nie ma racji**! O obwodzie $20\text{ cm}$ możemy zbudować np. prostokąty **$8\text{ cm} \times 2\text{ cm}$**, **$7\text{ cm} \times 3\text{ cm}$**, **$6\text{ cm} \times 4\text{ cm}$**, **$9\text{ cm} \times 1\text{ cm}$** oraz kwadrat **$5\text{ cm} \times 5\text{ cm}$**.'
 ```
 
 ```reveal
 title: Zadanie z rozumowaniem 2 – kwadrat i największe koło w środku
 prompt: Pola narysowała kwadrat o obwodzie 24 cm, a w jego wnętrzu największe koło, jakie tylko się zmieści (dotykające wszystkich czterech boków kwadratu). Oblicz długość boku kwadratu, długość średnicy i promienia tego koła. Pod jakim kątem przecinają się przekątne tego kwadratu?
 hint: Najpierw znajdź bok kwadratu z obwodu. Zastanów się, jak bok kwadratu ma się do średnicy koła w środku!
-answer: 'Bok kwadratu wynosi $24\text{ cm} : 4 = 6\text{ cm}$. Największe koło mieszczące się w tym kwadracie ma **średnicę równą bokowi kwadratu**, czyli **6 cm**. Jego **promień** to połowa średnicy: $6\text{ cm} : 2 = 3\text{ cm}$. Przekątne kwadratu przecinają się dokładnie w środku tego koła pod **kątem prostym**.'
+steps:
+  - label: 'Krok 1 – Długość boku kwadratu'
+    text: 'Kwadrat ma $4$ równe boki, więc dzielimy obwód przez $4$.'
+    eq: '24\text{ cm} : 4 = 6\text{ cm}'
+    op: 'Wyznaczamy średnicę koła wpisanego w kwadrat'
+    why: 'Największe koło w kwadracie dotyka przeciwległych boków, więc jego średnica ma dokładnie taką samą długość jak bok kwadratu.'
+  - label: 'Krok 2 – Średnica koła ($d$)'
+    eq: 'd = 6\text{ cm}'
+    op: 'Dzielimy średnicę przez $2$, aby wyznaczyć promień'
+    why: 'Średnica jest dwa razy dłuższa od promienia ($d = 2 \cdot r$), więc promień to jej połowa.'
+  - label: 'Krok 3 – Promień koła ($r$)'
+    eq: '6\text{ cm} : 2 = 3\text{ cm}'
+    note: 'Przekątne kwadratu przecinają się dokładnie w środku tego koła pod **kątem prostym**.'
+result: 'Bok kwadratu ma **$6\text{ cm}$**, średnica koła wynosi **$6\text{ cm}$**, jego promień to **$3\text{ cm}$**, a przekątne kwadratu przecinają się pod **kątem prostym**.'
 ```
 
 ## Podsumowanie

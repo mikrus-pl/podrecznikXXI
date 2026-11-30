@@ -281,36 +281,73 @@ pairs:
 title: Zadanie 1 – zagadka graniastosłupa o 21 krawędziach
 prompt: 'Pewien graniastosłup ma dokładnie $21$ krawędzi. Jaki wielokąt jest jego podstawą? Ile wierzchołków i ile ścian ma ta bryła?'
 hint: 'W graniastosłupie o $n$-kącie w podstawie liczba krawędzi to $3n$.'
-answer: |-
-  Skoro $3n = 21$, to $n = 21 : 3 = 7$. Podstawą tego graniastosłupa jest **siedmiokąt**.
-  - Liczba wierzchołków: $W = 2n = 2 \cdot 7 = 14$.
-  - Liczba ścian: $S = n + 2 = 7 + 2 = 9$ ($7$ ścian bocznych i $2$ podstawy).
-
-  Szybka kontrola Eulera: $14 + 9 - 21 = 2$. Zgadza się!
+steps:
+  - label: 'Krok 1 – Wyznaczenie liczby boków podstawy (n)'
+    text: 'Liczba krawędzi graniastosłupa to $3n$:'
+    eq: '3n = 21'
+    op: 'Dzielimy obie strony przez $3$'
+    why: 'W graniastosłupie mamy trzy równe komplety po $n$ krawędzi (dół, góra i krawędzie boczne).'
+  - eq: 'n = 21 : 3 = 7'
+    note: 'Podstawą tego graniastosłupa jest **siedmiokąt**.'
+    op: 'Obliczamy liczbę wierzchołków ze wzoru $W = 2n$'
+    why: 'Graniastosłup ma po $n$ wierzchołków w dolnej i w górnej podstawie.'
+  - label: 'Krok 2 – Liczba wierzchołków'
+    eq: 'W = 2 \cdot 7 = 14'
+    op: 'Obliczamy liczbę wszystkich ścian ze wzoru $S = n + 2$'
+    why: 'Dodajemy $7$ ścian bocznych oraz $2$ podstawy.'
+  - label: 'Krok 3 – Liczba ścian'
+    eq: 'S = 7 + 2 = 9'
+    op: 'Sprawdzamy obliczenia twierdzeniem Eulera ($W + S - K$)'
+    why: 'Dla każdego wielościanu wypukłego wynik musi być równy $2$.'
+  - label: 'Krok 4 – Szybka kontrola Eulera'
+    eq: '14 + 9 - 21 = 2'
+result: 'Podstawą jest **siedmiokąt**, a graniastosłup ma **$14$ wierzchołków** i **$9$ ścian**.'
 ```
 
 ```reveal
 title: Zadanie 2 – zagadka ostrosłupa o 10 ścianach
 prompt: 'Pewien ostrosłup ma łącznie $10$ ścian (wraz z podstawą). Jaki wielokąt stanowi jego podstawę oraz ile wierzchołków i krawędzi ma ten ostrosłup?'
 hint: 'W ostrosłupie o $n$-kącie w podstawie liczba wszystkich ścian to $n + 1$ ($n$ ścian bocznych + $1$ podstawa).'
-answer: |-
-  Skoro $n + 1 = 10$, to $n = 9$. Podstawą ostrosłupa jest **dziewięciokąt**.
-  - Liczba wierzchołków: $W = n + 1 = 10$ ($9$ w podstawie i $1$ czubek).
-  - Liczba krawędzi: $K = 2n = 2 \cdot 9 = 18$ ($9$ krawędzi podstawy i $9$ bocznych).
-
-  Kontrola Eulera: $10 + 10 - 18 = 2$. Zgadza się!
+steps:
+  - label: 'Krok 1 – Wyznaczenie liczby boków podstawy (n)'
+    text: 'Ostrosłup ma $n$ ścian bocznych i $1$ podstawę:'
+    eq: 'n + 1 = 10'
+    op: 'Odejmujemy $1$ od obu stron'
+    why: 'Odejmujemy podstawę, żeby została sama liczba ścian bocznych, równa liczbie boków podstawy.'
+  - eq: 'n = 9'
+    note: 'Podstawą ostrosłupa jest **dziewięciokąt**.'
+    op: 'Obliczamy liczbę wierzchołków ze wzoru $W = n + 1$'
+    why: 'Mamy $9$ wierzchołków w podstawie oraz $1$ wspólny czubek u góry.'
+  - label: 'Krok 2 – Liczba wierzchołków'
+    eq: 'W = 9 + 1 = 10'
+    op: 'Obliczamy liczbę krawędzi ze wzoru $K = 2n$'
+    why: 'Ostrosłup ma $9$ krawędzi podstawy oraz $9$ krawędzi bocznych biegnących do czubka.'
+  - label: 'Krok 3 – Liczba krawędzi'
+    eq: 'K = 2 \cdot 9 = 18'
+    op: 'Sprawdzamy obliczenia twierdzeniem Eulera ($W + S - K$)'
+    why: 'Upewniamy się, że wynik wynosi dokładnie $2$.'
+  - label: 'Krok 4 – Kontrola Eulera'
+    eq: '10 + 10 - 18 = 2'
+result: 'Podstawą ostrosłupa jest **dziewięciokąt**; bryła ma **$10$ wierzchołków** i **$18$ krawędzi**.'
 ```
 
 ```reveal
 title: Zadanie 3 – szkielet prostopadłościanu z drutu
 prompt: 'Z drutu trzeba złożyć szkielet graniastosłupa prostego o podstawie kwadratu o boku $6\ \text{cm}$ i wysokości $10\ \text{cm}$. Ile centymetrów drutu potrzeba na wszystkie krawędzie?'
 hint: 'Policz osobno krawędzie obu podstaw oraz krawędzie boczne.'
-answer: |-
-  - Dwie kwadratowe podstawy mają razem $4 + 4 = 8$ krawędzi po $6\ \text{cm}$: $8 \cdot 6 = 48\ \text{cm}$.
-  - Są $4$ krawędzie boczne, każda ma długość $10\ \text{cm}$: $4 \cdot 10 = 40\ \text{cm}$.
-  - Łączna długość drutu: $48 + 40 = 88\ \text{cm}$.
-
-  Potrzeba $88\ \text{cm}$ drutu.
+steps:
+  - label: 'Krok 1 – Krawędzie obu kwadratowych podstaw'
+    text: 'W dolnej i górnej podstawie jest razem $4 + 4 = 8$ krawędzi po $6\ \text{cm}$:'
+    eq: '8 \cdot 6\ \text{cm} = 48\ \text{cm}'
+    op: 'Liczymy łączną długość $4$ krawędzi bocznych'
+    why: 'Każda z czterech krawędzi bocznych ma długość równą wysokości graniastosłupa ($10\ \text{cm}$).'
+  - label: 'Krok 2 – Krawędzie boczne'
+    eq: '4 \cdot 10\ \text{cm} = 40\ \text{cm}'
+    op: 'Dodajemy długości krawędzi podstaw i krawędzi bocznych'
+    why: 'Łączymy oba komplety krawędzi, żeby poznać całkowitą długość potrzebnego drutu.'
+  - label: 'Krok 3 – Łączna długość drutu'
+    eq: '48\ \text{cm} + 40\ \text{cm} = 88\ \text{cm}'
+result: 'Na cały szkielet graniastosłupa potrzeba dokładnie **$88\ \text{cm}$** drutu.'
 ```
 
 ## Sprawdź się
@@ -327,7 +364,12 @@ questions:
       - text: '$7$'
         feedback: '$7$ to liczba ścian graniastosłupa pięciokątnego.'
       - text: '$12$'
-    explanation: 'Dla $n = 5$ liczba krawędzi graniastosłupa wynosi $3n = 3 \cdot 5 = 15$.'
+    explanation: |
+      W graniastosłupie o $n$-kącie w podstawie liczba krawędzi to $3n$. Dla $n = 5$:
+
+      $$
+      K = 3 \cdot 5 = 15
+      $$
   - question: 'Ile wierzchołków i ile wszystkich ścian ma ostrosłup sześciokątny?'
     options:
       - text: '$7$ wierzchołków i $7$ ścian'
@@ -337,7 +379,18 @@ questions:
       - text: '$6$ wierzchołków i $6$ ścian'
         feedback: 'Nie zapominaj o wierzchołku głównym u góry oraz o podstawie!'
       - text: '$7$ wierzchołków i $6$ ścian'
-    explanation: 'W ostrosłupie $n$-kątnym $W = n + 1$ oraz $S = n + 1$. Dla $n = 6$ mamy $7$ wierzchołków i $7$ ścian.'
+    explanation: |
+      W ostrosłupie $n$-kątnym mamy $W = n + 1$ oraz $S = n + 1$. Dla $n = 6$:
+
+      $$
+      W = 6 + 1 = 7
+      $$
+
+      $$
+      S = 6 + 1 = 7
+      $$
+
+      Ostrosłup sześciokątny ma $7$ wierzchołków i $7$ ścian.
   - question: 'Jaka bryła powstanie przez obrót trójkąta prostokątnego wokół jednej z jego przyprostokątnych?'
     options:
       - text: 'Stożek'
@@ -357,7 +410,18 @@ questions:
         feedback: 'Połowa krawędzi leży w podstawie, a połowa biegnie do wierzchołka u góry ($K = 2n$).'
       - text: 'Siedmiokąt'
       - text: 'Dziewięciokąt'
-    explanation: 'W ostrosłupie $K = 2n$. Skoro $2n = 16$, to $n = 8$, czyli podstawą jest ośmiokąt.'
+    explanation: |
+      W ostrosłupie liczba krawędzi wynosi $K = 2n$. Skoro $K = 16$:
+
+      $$
+      2n = 16
+      $$
+
+      $$
+      n = 16 : 2 = 8
+      $$
+
+      Podstawą tego ostrosłupa jest ośmiokąt.
   - question: 'Które zdanie jest prawdziwe dla KAŻDEGO graniastosłupa prostego?'
     options:
       - text: 'Ma dwie równoległe, identyczne podstawy i ściany boczne będące prostokątami'

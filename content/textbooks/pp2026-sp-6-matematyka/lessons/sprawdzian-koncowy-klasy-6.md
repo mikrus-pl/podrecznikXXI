@@ -35,10 +35,33 @@ questions:
       - text: '$12{,}25$'
         feedback: 'Zwróć uwagę na znak minus: $1{,}25 \cdot (-2) = -2{,}5$, a nie $+2{,}5$!'
       - text: '$4{,}25$'
-        feedback: 'Sprawdź potęgę: $3^2 = 3 \cdot 3 = 9$, a nie $6$!'
+        feedback: 'Sprawdź potęgę: $3^2$ to $3 \cdot 3$, czyli $9$, a nie $6$!'
       - text: '$5$'
         feedback: 'Pamiętaj o kolejności działań: najpierw mnożenie $1{,}25 \cdot (-2)$, a nie dodawanie $\frac{3}{4} + 1{,}25$!'
-    explanation: 'Liczymy kolejno: $3^2 = 9$ oraz $1{,}25 \cdot (-2) = -2{,}5$. Zatem $0{,}75 - 2{,}5 + 9 = 9{,}75 - 2{,}5 = 7{,}25$.'
+    explanation: |
+      Liczymy zgodnie z kolejnością działań.
+
+      Najpierw obliczamy potęgę oraz mnożenie:
+
+      $$
+      3^2 = 9
+      $$
+
+      $$
+      1{,}25 \cdot (-2) = -2{,}5
+      $$
+
+      Zamieniamy ułamek zwykły na dziesiętny ($\frac{3}{4} = 0{,}75$) i dodajemy liczby dodatnie:
+
+      $$
+      0{,}75 + 9 = 9{,}75
+      $$
+
+      Na koniec odejmujemy $2{,}5$:
+
+      $$
+      9{,}75 - 2{,}5 = 7{,}25
+      $$
   - question: 'Zadanie 2 (procenty w praktyce): Rower kosztował $1200\ \text{zł}$. Podczas jesiennej wyprzedaży obniżono jego cenę o $20\%$. Ile kosztuje rower po obniżce?'
     options:
       - text: '$960\ \text{zł}$'
@@ -48,7 +71,18 @@ questions:
       - text: '$1180\ \text{zł}$'
         feedback: 'Obniżka wynosi $20\%$ (czyli jedną piątą ceny), a nie $20\ \text{zł}$!'
       - text: '$1000\ \text{zł}$'
-    explanation: '$20\%$ z $1200\ \text{zł}$ to $\frac{1}{5} \cdot 1200 = 240\ \text{zł}$. Cena po obniżce: $1200 - 240 = 960\ \text{zł}$.'
+    explanation: |
+      Najpierw obliczamy kwotę obniżki ($20\%$ to jedna piąta ceny):
+
+      $$
+      \frac{1}{5} \cdot 1200\text{ zł} = 240\text{ zł}
+      $$
+
+      Odejmujemy rabat od ceny początkowej:
+
+      $$
+      1200\text{ zł} - 240\text{ zł} = 960\text{ zł}
+      $$
   - question: 'Zadanie 3 (skala na mapie): Na mapie w skali $1 : 200\,000$ odległość między dwoma miastami wynosi $4{,}5\ \text{cm}$. Jaka jest rzeczywista odległość między nimi?'
     options:
       - text: '$9\ \text{km}$'
@@ -57,7 +91,18 @@ questions:
         feedback: 'Sprawdź zera! $1\ \text{km} = 100\,000\ \text{cm}$, więc $200\,000\ \text{cm} = 2\ \text{km}$ (nie $20\ \text{km}$!).'
       - text: '$0{,}9\ \text{km}$'
       - text: '$45\ \text{km}$'
-    explanation: 'Skala $1 : 200\,000$ oznacza, że $1\ \text{cm}$ na mapie to $200\,000\ \text{cm} = 2\ \text{km}$ w terenie. Zatem $4{,}5 \cdot 2 = 9\ \text{km}$.'
+    explanation: |
+      Skala $1 : 200\,000$ oznacza, że $1\text{ cm}$ na mapie to $200\,000\text{ cm}$ w terenie. Zamieniamy centymetry na kilometry:
+
+      $$
+      200\,000\text{ cm} = 2\text{ km}
+      $$
+
+      Mnożymy odległość na mapie przez $2\text{ km}$:
+
+      $$
+      4{,}5 \cdot 2\text{ km} = 9\text{ km}
+      $$
   - question: 'Zadanie 4 (prędkość i czas): Pociąg jedzie ze stałą prędkością $90\ \text{km/h}$. Ile minut zajmie mu przejechanie odcinka o długości $60\ \text{km}$?'
     options:
       - text: '$40$ minut'
@@ -67,7 +112,24 @@ questions:
       - text: '$45$ minut'
         feedback: 'W $45$ minut ($\frac{3}{4}$ godziny) pociąg przejechałby $\frac{3}{4} \cdot 90 = 67{,}5\ \text{km}$.'
       - text: '$30$ minut'
-    explanation: 'Czas w godzinach wynosi $t = \frac{60}{90} = \frac{2}{3}\ \text{h}$, a w minutach $\frac{2}{3} \cdot 60 = 40$ minut.'
+    explanation: |
+      Obliczamy czas przejazdu w godzinach jako iloraz drogi i prędkości:
+
+      $$
+      t = \frac{60}{90}\text{ h}
+      $$
+
+      Po skróceniu ułamka przez $30$:
+
+      $$
+      t = \frac{2}{3}\text{ h}
+      $$
+
+      Zamieniamy godziny na minuty (mnożymy przez $60$):
+
+      $$
+      \frac{2}{3} \cdot 60\text{ min} = 40\text{ min}
+      $$
   - question: 'Zadanie 5 (równanie): Jaką liczbą jest rozwiązanie równania $4x + 9 = 37$?'
     options:
       - text: '$x = 7$'
@@ -77,17 +139,45 @@ questions:
       - text: '$x = 28$'
         feedback: '$28$ to wartość $4x$ – podziel jeszcze obie strony przez $4$!'
       - text: '$x = 6$'
-    explanation: 'Odejmujemy $9$: $4x = 28$, następnie dzielimy przez $4$: $x = 7$. Sprawdzenie: $4 \cdot 7 + 9 = 37$.'
+    explanation: |
+      Najpierw odejmujemy $9$ od obu stron równania:
+
+      $$
+      4x = 28
+      $$
+
+      Następnie dzielimy obie strony przez $4$:
+
+      $$
+      x = 7
+      $$
+
+      Sprawdzenie:
+
+      $$
+      4 \cdot 7 + 9 = 37
+      $$
   - question: 'Zadanie 6 (kąty w trójkącie): W trójkącie równoramiennym kąt między równymi ramionami ma miarę $40^\circ$. Jaką miarę ma każdy z dwóch kątów przy podstawie?'
     options:
       - text: '$70^\circ$'
         correct: true
       - text: '$40^\circ$'
-        feedback: 'Wtedy suma kątów wyniosłaby $40^\circ + 40^\circ + 40^\circ = 120^\circ \neq 180^\circ$!'
+        feedback: 'Wtedy suma kątów wyniosłaby tylko $120^\circ$, a w każdym trójkącie musi być dokładnie $180^\circ$!'
       - text: '$140^\circ$'
         feedback: '$140^\circ$ to suma obu kątów przy podstawie razem – podziel przez $2$!'
       - text: '$50^\circ$'
-    explanation: 'Kąty przy podstawie są równe i razem mają $180^\circ - 40^\circ = 140^\circ$. Każdy z nich ma $140^\circ : 2 = 70^\circ$.'
+    explanation: |
+      Kąty przy podstawie trójkąta równoramiennego są równe. Najpierw obliczamy ich wspólną sumę:
+
+      $$
+      180^\circ - 40^\circ = 140^\circ
+      $$
+
+      Dzielimy wynik na dwa równe kąty:
+
+      $$
+      140^\circ : 2 = 70^\circ
+      $$
   - question: 'Zadanie 7 (pole trapezu i ary): Działka w kształcie trapezu ma podstawy długości $35\ \text{m}$ i $45\ \text{m}$ oraz wysokość $20\ \text{m}$. Ile arów wynosi jej powierzchnia?'
     options:
       - text: '$8\ \text{a}$'
@@ -97,7 +187,30 @@ questions:
       - text: '$16\ \text{a}$'
         feedback: 'Pamiętaj o dzieleniu przez $2$ we wzorze na pole trapezu!'
       - text: '$0{,}8\ \text{a}$'
-    explanation: 'Pole trapezu wynosi $\frac{(35 + 45) \cdot 20}{2} = \frac{80 \cdot 20}{2} = 800\ \text{m}^2 = 8\ \text{a}$.'
+    explanation: |
+      Podstawiamy wymiary do wzoru na pole trapezu:
+
+      $$
+      P = \frac{(35 + 45) \cdot 20}{2}
+      $$
+
+      Dodajemy długości podstaw ($35 + 45 = 80$):
+
+      $$
+      P = \frac{80 \cdot 20}{2}
+      $$
+
+      Po obliczeniu otrzymujemy pole w metrach kwadratowych:
+
+      $$
+      P = 800\text{ m}^2
+      $$
+
+      Zamieniamy metry kwadratowe na ary ($1\text{ a} = 100\text{ m}^2$):
+
+      $$
+      800\text{ m}^2 = 8\text{ a}
+      $$
   - question: 'Zadanie 8 (zadanie odwrotne z polem): Pole trójkąta wynosi $42\ \text{cm}^2$, a długość jego podstawy to $14\ \text{cm}$. Ile wynosi wysokość opuszczona na tę podstawę?'
     options:
       - text: '$6\ \text{cm}$'
@@ -106,7 +219,24 @@ questions:
         feedback: 'Sprawdź: $\frac{14 \cdot 3}{2} = 21\ \text{cm}^2$, a ma być $42\ \text{cm}^2$! Pamiętaj o podwojeniu pola trójkąta!'
       - text: '$12\ \text{cm}$'
       - text: '$28\ \text{cm}$'
-    explanation: 'Z równania $\frac{14 \cdot h}{2} = 42$ dostajemy $7 \cdot h = 42$, czyli $h = 6\ \text{cm}$.'
+    explanation: |
+      Zapisujemy równanie ze wzoru na pole trójkąta:
+
+      $$
+      \frac{14 \cdot h}{2} = 42
+      $$
+
+      Skracamy $14$ przez $2$:
+
+      $$
+      7 \cdot h = 42
+      $$
+
+      Dzielimy obie strony przez $7$:
+
+      $$
+      h = 6\text{ cm}
+      $$
   - question: 'Zadanie 9 (objętość bryły z wycięciem): Z prostopadłościanu o wymiarach $6\ \text{dm} \times 5\ \text{dm} \times 4\ \text{dm}$ wycięto w narożniku sześcian o krawędzi $2\ \text{dm}$. Jaką objętość ma pozostała bryła?'
     options:
       - text: '$112\ \text{dm}^3$'
@@ -116,7 +246,24 @@ questions:
       - text: '$114\ \text{dm}^3$'
       - text: '$128\ \text{dm}^3$'
         feedback: 'Sześcian został wycięty, więc jego objętość odejmujemy.'
-    explanation: 'Cały prostopadłościan ma $6 \cdot 5 \cdot 4 = 120\ \text{dm}^3$, wycięta kostka ma $2^3 = 8\ \text{dm}^3$, zostaje $120 - 8 = 112\ \text{dm}^3$.'
+    explanation: |
+      Obliczamy objętość całego prostopadłościanu:
+
+      $$
+      V_1 = 6 \cdot 5 \cdot 4 = 120\text{ dm}^3
+      $$
+
+      Obliczamy objętość wyciętego sześcianu:
+
+      $$
+      V_2 = 2^3 = 8\text{ dm}^3
+      $$
+
+      Odejmujemy objętość wyciętej kostki:
+
+      $$
+      120\text{ dm}^3 - 8\text{ dm}^3 = 112\text{ dm}^3
+      $$
   - question: 'Zadanie 10 (średnia arytmetyczna): Przez pięć kolejnych dni notowano temperaturę w południe: $14\ ^\circ\text{C}$, $17\ ^\circ\text{C}$, $16\ ^\circ\text{C}$, $19\ ^\circ\text{C}$ oraz $14\ ^\circ\text{C}$. Ile wynosiła średnia arytmetyczna tych temperatur?'
     options:
       - text: '$16\ ^\circ\text{C}$'
@@ -126,7 +273,18 @@ questions:
       - text: '$17\ ^\circ\text{C}$'
       - text: '$80\ ^\circ\text{C}$'
         feedback: '$80$ to suma pięciu pomiarów – podziel wynik przez $5$!'
-    explanation: 'Suma temperatur to $80\ ^\circ\text{C}$, więc średnia z $5$ dni wynosi $80 : 5 = 16\ ^\circ\text{C}$.'
+    explanation: |
+      Najpierw obliczamy sumę wszystkich pięciu temperatur:
+
+      $$
+      14 + 17 + 16 + 19 + 14 = 80\ ^\circ\text{C}
+      $$
+
+      Dzielimy sumę przez liczbę dni ($5$):
+
+      $$
+      80\ ^\circ\text{C} : 5 = 16\ ^\circ\text{C}
+      $$
 ```
 
 ## Część 2: Dwa zadania przekrojowe na medal
@@ -137,27 +295,52 @@ Te dwa zadania łączą w sobie po kilka rozdziałów naraz – prawdziwa wizyt�
 title: Zadanie na medal 1 – skala, pole prostokąta i procenty
 prompt: 'Na planie architektonicznym w skali $1 : 100$ prostokątny taras ma wymiary $6\ \text{cm}$ na $4\ \text{cm}$. Właściciele kupują płytki na ten taras i doliczają $10\%$ zapasu na docinki. Ile metrów kwadratowych płytek powinni zamówić?'
 hint: 'Najpierw przelicz oba wymiary ze skali $1 : 100$ na rzeczywiste metry, policz pole tarasu, a na końcu dodaj $10\%$ tego pola!'
-answer: |-
-  1. Rzeczywiste wymiary tarasu (mnożymy przez $100$):
-     - długość: $6\ \text{cm} \cdot 100 = 600\ \text{cm} = 6\ \text{m}$,
-     - szerokość: $4\ \text{cm} \cdot 100 = 400\ \text{cm} = 4\ \text{m}$.
-  2. Pole tarasu: $6 \cdot 4 = 24\ \text{m}^2$.
-  3. Zapas $10\%$ z $24\ \text{m}^2$: $2{,}4\ \text{m}^2$.
-  4. Łącznie do zamówienia: $24 + 2{,}4 = 26{,}4\ \text{m}^2$.
-
-  Właściciele powinni zamówić **$26{,}4\ \text{m}^2$** płytek.
+steps:
+  - label: 'Krok 1 – Rzeczywista długość tarasu'
+    text: 'Skala $1 : 100$ oznacza, że wymiary w terenie są $100$ razy większe niż na planie.'
+    eq: '6\text{ cm} \cdot 100 = 600\text{ cm}'
+    op: 'Zamieniamy centymetry na metry'
+    why: 'W jednym metrze mieści się $100\text{ cm}$, więc dzielimy $600$ przez $100$, aby pracować od razu w metrach.'
+  - eq: 'a = 6\text{ m}'
+    op: 'W taki sam sposób przeliczamy szerokość tarasu'
+    why: 'Do obliczenia pola w metrach kwadratowych oba wymiary muszą być podane w metrach.'
+  - label: 'Krok 2 – Rzeczywista szerokość tarasu'
+    eq: '4\text{ cm} \cdot 100 = 400\text{ cm}'
+    op: 'Zamieniamy centymetry na metry'
+    why: 'Dzielimy $400$ przez $100$ i otrzymujemy szerokość tarasu w metrach.'
+  - eq: 'b = 4\text{ m}'
+    op: 'Obliczamy pole prostokątnego tarasu'
+    why: 'Pole prostokąta to iloczyn jego długości i szerokości ($P = a \cdot b$).'
+  - label: 'Krok 3 – Pole tarasu'
+    eq: 'P = 6\text{ m} \cdot 4\text{ m} = 24\text{ m}^2'
+    op: 'Obliczamy $10\%$ zapasu na docinki'
+    why: '$10\%$ z dowolnej liczby to jedna dziesiąta tej liczby – wystarczy przesunąć przecinek o jedno miejsce w lewo.'
+  - label: 'Krok 4 – Zapas płytek ($10\%$)'
+    eq: '10\% \cdot 24\text{ m}^2 = 2{,}4\text{ m}^2'
+    op: 'Dodajemy zapas do pola tarasu'
+    why: 'Zamawiamy płytki zarówno na sam taras, jak i na zapas przy przycinaniu.'
+  - label: 'Krok 5 – Łączna powierzchnia do zamówienia'
+    eq: '24\text{ m}^2 + 2{,}4\text{ m}^2 = 26{,}4\text{ m}^2'
+result: 'Właściciele powinni zamówić **$26{,}4\text{ m}^2$** płytek.'
 ```
 
 ```reveal
 title: Zadanie na medal 2 – bryły, objętość i sześcian liczby
 prompt: 'Cztery identyczne małe sześciany zrobione z tego samego metalu mają łącznie dokładnie taką samą objętość jak jeden duży prostopadłościan o objętości $500\ \text{cm}^3$. Jaką długość ma krawędź jednego małego sześcianu?'
 hint: 'Podziel łączną objętość przez $4$, aby poznać objętość jednego sześcianu, a następnie znajdź liczbę, której sześcian ($a^3$) daje ten wynik!'
-answer: |-
-  - Objętość jednego małego sześcianu: $500 : 4 = 125\ \text{cm}^3$.
-  - Szukamy długości krawędzi $a$ spełniającej $a^3 = 125$:
-    $$5 \cdot 5 \cdot 5 = 125 \implies a = 5\ \text{cm}$$
-
-  Krawędź jednego małego sześcianu ma długość **$5\ \text{cm}$**.
+steps:
+  - label: 'Krok 1 – Objętość jednego małego sześcianu'
+    text: 'Skoro cztery identyczne sześciany mają razem $500\text{ cm}^3$, dzielimy tę objętość na $4$ równe części.'
+    eq: 'V = 500\text{ cm}^3 : 4 = 125\text{ cm}^3'
+    op: 'Zapisujemy warunek na długość krawędzi $a$'
+    why: 'Objętość sześcianu o krawędzi $a$ obliczamy ze wzoru $V = a^3$, czyli mnożymy krawędź trzy razy przez siebie.'
+  - label: 'Krok 2 – Równanie na długość krawędzi'
+    eq: 'a^3 = 125'
+    op: 'Szukamy liczby, której trzecia potęga wynosi $125$'
+    why: 'Sprawdzamy kolejne liczby naturalne: $4^3 = 64$ (za mało), natomiast $5 \cdot 5 \cdot 5 = 125$ – dokładnie tyle!'
+  - label: 'Krok 3 – Długość krawędzi'
+    eq: 'a = 5\text{ cm}'
+result: 'Krawędź jednego małego sześcianu ma długość **$5\text{ cm}$**.'
 ```
 
 ## Twoja mapa samooceny przed klasą VII

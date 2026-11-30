@@ -78,18 +78,32 @@ parts:
 
 Szukamy liczby, która jest jednocześnie wielokrotnością $4$ i wielokrotnością $6$. Najwygodniej wybrać **najmniejszą** taką liczbę – czyli dokładnie **$\text{NWW}(4, 6)$**, które znasz z pierwszego rozdziału!
 
-```steps
-title: Jak porównać 3/4 i 5/6 przez wspólny mianownik?
+```derivation
+title: 'Przykład – Porównanie 3/4 i 5/6 przez wspólny mianownik'
+intro: 'Sprowadzimy ułamki Mai ($\frac{3}{4}$) i Igora ($\frac{5}{6}$) do najmniejszego wspólnego mianownika i sprawdzimy, kto jest bliżej mety.'
 steps:
-  - icon: 🔍
-    text: 'Szukamy najmniejszego wspólnego mianownika dla $4$ i $6$. Wielokrotności $6$ to: $6, \mathbf{12}, 18\dots$ Czy $12$ dzieli się przez $4$? Tak! Zatem $\text{NWW}(4, 6) = 12$.'
-  - icon: ✂️
-    text: 'Rozszerzamy ułamek Mai do mianownika $12$. Ponieważ $12 : 4 = 3$, mnożymy górę i dół przez $3$: $\frac{3}{4} = \frac{3 \cdot 3}{4 \cdot 3} = \frac{9}{12}$.'
-  - text: 'Rozszerzamy ułamek Igora do mianownika $12$. Ponieważ $12 : 6 = 2$, mnożymy górę i dół przez $2$: $\frac{5}{6} = \frac{5 \cdot 2}{6 \cdot 2} = \frac{10}{12}$.'
-  - icon: 🏁
-    title: Porównanie
-    text: 'Teraz obie trasy są podzielone na 12 równych odcinków! Maja przebiegła $\frac{9}{12}$, a Igor $\frac{10}{12}$. Ponieważ $10 > 9$, więc $\frac{5}{6} > \frac{3}{4}$ – bliżej mety jest **Igor**!'
-done: Wszystko jasne!
+  - label: 'Krok 1 – Szukamy najmniejszego wspólnego mianownika'
+    text: 'Wypisujemy wielokrotności $6$: $6, \mathbf{12}, 18\dots$ Liczba $12$ dzieli się również przez $4$!'
+    eq: '\text{NWW}(4, 6) = 12'
+    op: 'Rozszerzamy ułamek Mai ($\frac{3}{4}$) do mianownika $12$'
+    why: 'Ponieważ $12 : 4 = 3$, mnożymy i licznik, i mianownik przez $3$.'
+  - label: 'Krok 2 – Rozszerzenie trasy Mai'
+    eq: '\frac{3}{4} = \frac{3 \cdot 3}{4 \cdot 3}'
+    op: 'Obliczamy nowy licznik i mianownik'
+    why: 'Otrzymujemy ułamek równy $\frac{3}{4}$, ale z mianownikiem $12$.'
+  - eq: '\frac{9}{12}'
+    op: 'Rozszerzamy ułamek Igora ($\frac{5}{6}$) do mianownika $12$'
+    why: 'Ponieważ $12 : 6 = 2$, mnożymy licznik i mianownik przez $2$.'
+  - label: 'Krok 3 – Rozszerzenie trasy Igora'
+    eq: '\frac{5}{6} = \frac{5 \cdot 2}{6 \cdot 2}'
+    op: 'Obliczamy nowy licznik i mianownik'
+    why: 'Obie trasy są teraz podzielone na $12$ jednakowych odcinków.'
+  - eq: '\frac{10}{12}'
+    op: 'Porównujemy oba ułamki o tym samym mianowniku $12$'
+    why: 'Gdy mianowniki są równe, większy jest ułamek o większym liczniku ($10 > 9$).'
+  - label: 'Krok 4 – Porównanie'
+    eq: '\frac{9}{12} < \frac{10}{12}'
+result: 'Mamy więc **$\frac{3}{4} < \frac{5}{6}$** – bliżej mety jest **Igor**!'
 ```
 
 Zobacz oba ułamki na tej samej podziałce dwunastkowej! Najpierw zamaluj na pasku trasę Mai ($\frac{3}{4}$), a potem zaznacz na osi liczbowej wynik Igora ($\frac{5}{6}$).
@@ -180,7 +194,18 @@ questions:
       - text: '$\frac{7}{10}$'
         feedback: 'Sprowadź oba ułamki do mianownika $20$: $\frac{3}{4} = \frac{15}{20}$, a $\frac{7}{10} = \frac{14}{20}$.'
       - text: 'Są sobie równe.'
-    explanation: '$\text{NWW}(4, 10) = 20$. Mamy $\frac{3}{4} = \frac{15}{20}$ oraz $\frac{7}{10} = \frac{14}{20}$, więc $\frac{3}{4} > \frac{7}{10}$.'
+    explanation: |
+      Wyznaczamy najmniejszy wspólny mianownik: $\text{NWW}(4, 10) = 20$. Rozszerzamy oba ułamki:
+
+      $$
+      \frac{3}{4} = \frac{15}{20}
+      $$
+
+      $$
+      \frac{7}{10} = \frac{14}{20}
+      $$
+
+      Ponieważ $\frac{15}{20} > \frac{14}{20}$, większy jest ułamek $\frac{3}{4}$.
   - question: 'Który z poniższych ułamków jest większy od $\frac{1}{2}$?'
     options:
       - text: '$\frac{5}{9}$'
@@ -208,7 +233,18 @@ questions:
       - text: 'Pola'
         feedback: 'Sprowadź oba ułamki do mianownika $24$: $\frac{5}{8} = \frac{15}{24}$, a $\frac{2}{3} = \frac{16}{24}$.'
       - text: 'Wypiły dokładnie tyle samo.'
-    explanation: 'Wspólny mianownik dla $8$ i $3$ to $24$. Pola wypiła $\frac{15}{24}$, a Maja $\frac{16}{24}$, więc Maja wypiła o $\frac{1}{24}$ bidonu więcej.'
+    explanation: |
+      Wspólny mianownik dla $8$ i $3$ to $\text{NWW}(8, 3) = 24$. Rozszerzamy oba ułamki:
+
+      $$
+      \frac{5}{8} = \frac{15}{24}
+      $$
+
+      $$
+      \frac{2}{3} = \frac{16}{24}
+      $$
+
+      Maja wypiła o $\frac{1}{24}$ bidonu więcej niż Pola.
 ```
 
 ```reveal
@@ -220,11 +256,32 @@ prompt: |-
   c) $\frac{6}{9} \dots \frac{10}{15}$  
   d) $1\frac{4}{5} \dots 1\frac{7}{9}$
 hint: 'W podpunkcie c) najpierw spróbuj skrócić oba ułamki! W podpunkcie d) całości są równe, więc porównaj tylko części ułamkowe.'
-answer: |-
-  a) $\text{NWW}(3, 8) = 24$: $\frac{16}{24} > \frac{15}{24}$, więc $\frac{2}{3} > \frac{5}{8}$.  
-  b) $\text{NWW}(6, 8) = 24$: $\frac{20}{24} < \frac{21}{24}$, więc $\frac{5}{6} < \frac{7}{8}$.  
-  c) Po skróceniu: $\frac{6}{9} = \frac{2}{3}$ oraz $\frac{10}{15} = \frac{2}{3}$, więc $\frac{6}{9} = \frac{10}{15}$.  
-  d) Całości równe ($1 = 1$), $\text{NWW}(5, 9) = 45$: $\frac{36}{45} > \frac{35}{45}$, więc $1\frac{4}{5} > 1\frac{7}{9}$.
+steps:
+  - label: 'Podpunkt a) – $\frac{2}{3}$ i $\frac{5}{8}$'
+    text: 'Szukamy najmniejszego wspólnego mianownika: $\text{NWW}(3, 8) = 24$.'
+    eq: '\frac{2}{3} = \frac{16}{24} \qquad \text{oraz} \qquad \frac{5}{8} = \frac{15}{24}'
+    op: 'Porównujemy liczniki przy mianowniku $24$'
+    why: 'Ponieważ $16 > 15$, pierwszy ułamek jest większy.'
+  - eq: '\frac{2}{3} > \frac{5}{8}'
+  - label: 'Podpunkt b) – $\frac{5}{6}$ i $\frac{7}{8}$'
+    text: 'Wyznaczamy najmniejszy wspólny mianownik: $\text{NWW}(6, 8) = 24$.'
+    eq: '\frac{5}{6} = \frac{20}{24} \qquad \text{oraz} \qquad \frac{7}{8} = \frac{21}{24}'
+    op: 'Porównujemy liczniki przy mianowniku $24$'
+    why: 'Ponieważ $20 < 21$, drugi ułamek jest większy.'
+  - eq: '\frac{5}{6} < \frac{7}{8}'
+  - label: 'Podpunkt c) – $\frac{6}{9}$ i $\frac{10}{15}$'
+    text: 'Skracamy pierwszy ułamek przez $3$, a drugi przez $5$:'
+    eq: '\frac{6}{9} = \frac{2}{3} \qquad \text{oraz} \qquad \frac{10}{15} = \frac{2}{3}'
+    op: 'Porównujemy skrócone ułamki'
+    why: 'Oba ułamki po skróceniu dają dokładnie $\frac{2}{3}$, więc są sobie równe.'
+  - eq: '\frac{6}{9} = \frac{10}{15}'
+  - label: 'Podpunkt d) – $1\frac{4}{5}$ i $1\frac{7}{9}$'
+    text: 'Całości są równe ($1 = 1$), więc porównujemy części ułamkowe z $\text{NWW}(5, 9) = 45$:'
+    eq: '\frac{4}{5} = \frac{36}{45} \qquad \text{oraz} \qquad \frac{7}{9} = \frac{35}{45}'
+    op: 'Porównujemy liczniki ($36 > 35$)'
+    why: 'Większa część ułamkowa przy równych całościach oznacza większą liczbę mieszaną.'
+  - eq: '1\frac{4}{5} > 1\frac{7}{9}'
+result: 'Znaki: a) **$>$**, b) **$<$**, c) **$=$**, d) **$>$**.'
 ```
 
 ```reveal
@@ -234,16 +291,36 @@ prompt: |-
   a) $\frac{5}{11}$ i $\frac{7}{12}$  
   b) $\frac{14}{15}$ i $\frac{19}{20}$
 hint: 'W podpunkcie a) porównaj oba ułamki z $\frac{1}{2}$. W podpunkcie b) sprawdź, ile każdemu brakuje do $1$.'
-answer: |-
-  a) $\frac{5}{11} < \frac{1}{2}$ (bo połowa z $11$ to $5{,}5$), a $\frac{7}{12} > \frac{1}{2}$ (bo połowa z $12$ to $6$). Zatem $\frac{5}{11} < \frac{7}{12}$.  
-  b) Ułamkowi $\frac{14}{15}$ brakuje do jedności $\frac{1}{15}$, a ułamkowi $\frac{19}{20}$ brakuje $\frac{1}{20}$. Ponieważ $\frac{1}{20} < \frac{1}{15}$, bliżej jedności jest $\frac{19}{20}$, więc $\frac{14}{15} < \frac{19}{20}$.
+steps:
+  - label: 'Podpunkt a) – Porównanie z połową ($\frac{1}{2}$)'
+    text: 'Połowa z $11$ to $5{,}5$ (a $5 < 5{,}5$), natomiast połowa z $12$ to $6$ (a $7 > 6$):'
+    eq: '\frac{5}{11} < \frac{1}{2} \qquad \text{oraz} \qquad \frac{7}{12} > \frac{1}{2}'
+    op: 'Łączymy oba porównania'
+    why: 'Ułamek mniejszy od połowy jest zawsze mniejszy od ułamka większego od połowy.'
+  - eq: '\frac{5}{11} < \frac{7}{12}'
+  - label: 'Podpunkt b) – Ile brakuje do jedności ($1$)?'
+    text: 'Pierwszemu ułamkowi brakuje do $1$ dokładnie $\frac{1}{15}$, a drugiemu $\frac{1}{20}$:'
+    eq: '\frac{1}{20} < \frac{1}{15}'
+    op: 'Wskazujemy ułamek leżący bliżej jedności'
+    why: 'Skoro $\frac{19}{20}$ brakuje mniejszego kawałka do pełnej jedności, to właśnie on jest większy.'
+  - eq: '\frac{14}{15} < \frac{19}{20}'
+result: 'Odpowiedź: a) **$\frac{5}{11} < \frac{7}{12}$**, b) **$\frac{14}{15} < \frac{19}{20}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – ułamki pomiędzy dwoma ułamkami
 prompt: 'Znajdź dwa różne ułamki zwykłe, które są większe od $\frac{2}{5}$ i jednocześnie mniejsze od $\frac{3}{5}$.'
 hint: 'Między $2$ i $3$ nie ma liczby naturalnej, ale rozszerz oba ułamki np. przez $3$ albo przez $4$!'
-answer: 'Rozszerzamy oba ułamki przez $3$: $\frac{2}{5} = \frac{6}{15}$ oraz $\frac{3}{5} = \frac{9}{15}$. Między nimi leżą na przykład **$\frac{7}{15}$** i **$\frac{8}{15}$**. (Poprawne są też inne odpowiedzi, np. po rozszerzeniu przez $4$: $\frac{9}{20}, \frac{10}{20} = \frac{1}{2}, \frac{11}{20}$.)'
+steps:
+  - label: 'Krok 1 – Rozszerzamy oba ułamki przez $3$'
+    text: 'Mnożymy liczniki i mianowniki obu ułamków przez $3$, aby „zrobić miejsce” między licznikami:'
+    eq: '\frac{2}{5} = \frac{6}{15} \qquad \text{oraz} \qquad \frac{3}{5} = \frac{9}{15}'
+    op: 'Wskazujemy ułamki z mianownikiem $15$ leżące między $\frac{6}{15}$ a $\frac{9}{15}$'
+    why: 'Między $6$ a $9$ stoją liczby naturalne $7$ i $8$.'
+  - label: 'Krok 2 – Szukane ułamki'
+    eq: '\frac{6}{15} < \frac{7}{15} < \frac{8}{15} < \frac{9}{15}'
+    note: 'Poprawne są też inne odpowiedzi, np. po rozszerzeniu przez $4$: $\frac{9}{20}$, $\frac{10}{20} = \frac{1}{2}$ albo $\frac{11}{20}$.'
+result: 'Przykładowe dwa ułamki pomiędzy $\frac{2}{5}$ i $\frac{3}{5}$ to **$\frac{7}{15}$** oraz **$\frac{8}{15}$**.'
 ```
 
 ## Podsumowanie

@@ -24,11 +24,24 @@ Gdyby sprawdzać dalej, okaże się, że aż dla **czterdziestu kolejnych liczb*
 
 A teraz podstawmy $n = 40$:
 
-$$
-40^2 + 40 + 41 = 1600 + 40 + 41 = 1681 = 41 \cdot 41
-$$
+```derivation
+title: 'Kontrprzykład dla wzoru n² + n + 41'
+intro: 'Sprawdźmy, jaką liczbę otrzymamy po wstawieniu $n = 40$.'
+steps:
+  - label: 'Krok 1 – Podstawienie $n = 40$'
+    eq: '40^2 + 40 + 41'
+    op: 'Obliczamy potęgę $40^2 = 1600$'
+    why: 'Zgodnie z kolejnością działań najpierw podnosimy do kwadratu.'
+  - label: 'Krok 2 – Dodanie składników'
+    eq: '1600 + 40 + 41 = 1681'
+    op: 'Zapisujemy wynik jako iloczyn dwóch czynników'
+    why: 'Sprawdzamy, czy liczba $1681$ ma dzielnik inny niż $1$ i ona sama.'
+  - label: 'Krok 3 – Rozkład na czynniki'
+    eq: '1681 = 41 \cdot 41'
+result: 'Liczba $1681$ dzieli się przez $41$, więc **nie jest liczbą pierwszą**!'
+```
 
-Liczba $1681$ dzieli się przez $41$, więc **nie jest liczbą pierwszą**! Jedna jedyna liczba $n = 40$ natychmiast obaliła przypuszczenie, które działało aż 40 razy pod rząd.
+Jedna jedyna liczba $n = 40$ natychmiast obaliła przypuszczenie, które działało aż 40 razy pod rząd.
 
 Ta historia pokazuje dwie najważniejsze zasady dowodzenia w całej matematyce:
 1. **Nawet sto albo milion przykładów nie dowodzi twierdzenia**, bo za rogiem może czekać przypadek, w którym własność się psuje.
@@ -93,20 +106,26 @@ done: Mam gotowy schemat dowodu podzielności!
 
 **Zadanie:** Wykaż, że kwadrat każdej liczby nieparzystej jest liczbą nieparzystą.
 
-**Dowód:**
-Niech $2k + 1$ będzie dowolną liczbą nieparzystą, gdzie $k$ jest liczbą całkowitą. Podnosimy tę liczbę do kwadratu, mnożąc dwa dwumiany:
-
-$$
-(2k + 1)^2 = (2k + 1)(2k + 1) = 4k^2 + 2k + 2k + 1 = 4k^2 + 4k + 1
-$$
-
-Aby pokazać, że otrzymana liczba jest nieparzysta, zapisujemy ją w postaci $2 \cdot (\text{liczba całkowita}) + 1$:
-
-$$
-4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1
-$$
-
-Ponieważ $k$ jest liczbą całkowitą, wyrażenie $2k^2 + 2k$ również jest liczbą całkowitą. Oznacza to, że kwadrat liczby nieparzystej daje resztę $1$ przy dzieleniu przez $2$, czyli jest liczbą nieparzystą.
+```derivation
+title: 'Dowód – Kwadrat dowolnej liczby nieparzystej'
+intro: 'Niech $2k + 1$ będzie dowolną liczbą nieparzystą, gdzie $k$ jest liczbą całkowitą. Podnieśmy ją do kwadratu.'
+steps:
+  - label: 'Krok 1 – Zapisanie kwadratu jako iloczynu'
+    eq: '(2k + 1)^2 = (2k + 1)(2k + 1)'
+    op: 'Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego'
+    why: 'Rozpisanie iloczynu dwóch dwumianów pozwala zobaczyć wszystkie składniki sumy.'
+  - label: 'Krok 2 – Wymnożenie nawiasów'
+    eq: '(2k + 1)^2 = 4k^2 + 2k + 2k + 1'
+    op: 'Redukujemy wyrazy podobne ($2k + 2k = 4k$)'
+    why: 'Łączymy wyrazy z tą samą potęgą litery $k$, żeby uprościć wyrażenie.'
+  - label: 'Krok 3 – Uproszczenie sumy'
+    eq: '(2k + 1)^2 = 4k^2 + 4k + 1'
+    op: 'Wyłączamy $2$ przed nawias z pierwszych dwóch składników'
+    why: 'Aby pokazać nieparzystość, potrzebujemy postaci $2 \cdot (\text{liczba całkowita}) + 1$.'
+  - label: 'Krok 4 – Wyodrębnienie czynnika $2$ i reszty $1$'
+    eq: '(2k + 1)^2 = 2(2k^2 + 2k) + 1'
+result: 'Ponieważ $k$ jest liczbą całkowitą, wyrażenie $2k^2 + 2k$ też jest liczbą całkowitą. Kwadrat liczby nieparzystej daje więc resztę $1$ przy dzieleniu przez $2$, czyli jest liczbą nieparzystą.'
+```
 
 ```callout
 kind: wskazowka
@@ -185,14 +204,29 @@ parts:
 
 **Zadanie:** W trójkącie $ABC$ przedłużono bok $AB$ poza wierzchołek $B$ do punktu $D$. Wykaż, że miara kąta zewnętrznego $\angle CBD$ jest równa sumie miar dwóch kątów wewnętrznych trójkąta nieprzyległych do niego.
 
-**Dowód:**
-Oznaczmy kąty wewnętrzne trójkąta $ABC$ jako $\alpha = \angle BAC$, $\beta = \angle ABC$ oraz $\gamma = \angle BCA$.
-1. Kąty $\beta$ oraz $\angle CBD$ są kątami przyległymi, więc ich suma wynosi $180^\circ$:
-   $$\angle CBD = 180^\circ - \beta$$
-2. Suma miar kątów wewnętrznych w trójkącie $ABC$ jest równa $180^\circ$:
-   $$\alpha + \beta + \gamma = 180^\circ \implies \alpha + \gamma = 180^\circ - \beta$$
-3. Porównując obie równości, dostajemy bezpośrednio:
-   $$\angle CBD = \alpha + \gamma$$
+```derivation
+title: 'Dowód – Miara kąta zewnętrznego trójkąta'
+intro: 'Oznaczmy kąty wewnętrzne trójkąta $ABC$ jako $\alpha = \angle BAC$, $\beta = \angle ABC$ oraz $\gamma = \angle BCA$.'
+steps:
+  - label: 'Krok 1 – Kąty przyległe przy wierzchołku $B$'
+    text: 'Kąty $\beta$ oraz $\angle CBD$ są kątami przyległymi, więc ich suma wynosi $180^\circ$.'
+    eq: '\angle CBD + \beta = 180^\circ'
+    op: 'Odejmujemy $\beta$ od obu stron'
+    why: 'Wyznaczamy miarę kąta zewnętrznego $\angle CBD$ za pomocą kąta $\beta$.'
+  - eq: '\angle CBD = 180^\circ - \beta'
+    op: 'Zapisujemy sumę miar kątów wewnętrznych w trójkącie $ABC$'
+    why: 'Chcemy powiązać wyrażenie $180^\circ - \beta$ z pozostałymi kątami trójkąta $\alpha$ i $\gamma$.'
+  - label: 'Krok 2 – Suma kątów w trójkącie'
+    eq: '\alpha + \beta + \gamma = 180^\circ'
+    op: 'Odejmujemy $\beta$ od obu stron'
+    why: 'Po prawej stronie otrzymamy dokładnie to samo wyrażenie $180^\circ - \beta$ co wyżej.'
+  - eq: '\alpha + \gamma = 180^\circ - \beta'
+    op: 'Porównujemy obie otrzymane równości'
+    why: 'Skoro zarówno $\angle CBD$, jak i $\alpha + \gamma$ są równe $180^\circ - \beta$, to muszą być równe sobie.'
+  - label: 'Krok 3 – Zestawienie równości'
+    eq: '\angle CBD = \alpha + \gamma'
+result: 'Miara kąta zewnętrznego $\angle CBD$ jest równa sumie miar kątów $\alpha$ i $\gamma$, co należało wykazać.'
+```
 
 Zauważ, jak czysto to wygląda: zero zbędnych zdań, tylko niezbędne fakty ułożone w logiczny łańcuch!
 
@@ -284,7 +318,7 @@ Czasami najłatwiej udowodnić, że coś **musi** być prawdą, sprawdzając, do
 
 **Dowód nie wprost:**
 1. **Załóżmy nie wprost**, że istnieje trójkąt, który ma dwa kąty rozwarte: $\alpha > 90^\circ$ oraz $\beta > 90^\circ$.
-2. Wówczas już suma samych tych dwóch kątów spełnia nierówność $\alpha + \beta > 90^\circ + 90^\circ = 180^\circ$.
+2. Wówczas już suma samych tych dwóch kątów spełnia nierówność $\alpha + \beta > 90^\circ + 90^\circ$, czyli $\alpha + \beta > 180^\circ$.
 3. Ponieważ trzeci kąt trójkąta ma miarę dodatnią ($\gamma > 0^\circ$), suma wszystkich trzech kątów przekraczałaby $180^\circ$.
 4. **Sprzeczność!** Wiemy, że suma miar kątów w każdym trójkącie wynosi dokładnie $180^\circ$.
 5. **Wniosek:** Początkowe przypuszczenie było fałszywe – trójkąt może mieć co najwyżej jeden kąt rozwarty.
@@ -322,40 +356,69 @@ pairs:
 title: Zadanie 1 – Suma dwóch kolejnych liczb nieparzystych
 prompt: 'Wykaż, że suma dwóch kolejnych liczb nieparzystych jest zawsze podzielna przez $4$.'
 hint: 'Zapisz pierwszą liczbę nieparzystą jako $2n + 1$ (gdzie $n$ jest liczbą całkowitą). Jaka będzie następna liczba nieparzysta?'
-answer: |-
-  Niech $n$ oznacza dowolną liczbę całkowitą. Dwie kolejne liczby nieparzyste mają postać $2n + 1$ oraz $2n + 3$.
-
-  Obliczamy ich sumę:
-  $$(2n + 1) + (2n + 3) = 4n + 4 = 4(n + 1)$$
-
-  Ponieważ $n$ jest liczbą całkowitą, liczba $n + 1$ też jest całkowita. Zatem otrzymana suma jest iloczynem liczby $4$ i liczby całkowitej, czyli dzieli się przez $4$. Co należało wykazać.
+intro: 'Niech $n$ oznacza dowolną liczbę całkowitą. Dwie kolejne liczby nieparzyste mają postać $2n + 1$ oraz $2n + 3$.'
+steps:
+  - label: 'Krok 1 – Zapisanie sumy obu liczb'
+    eq: '(2n + 1) + (2n + 3)'
+    op: 'Opuszczamy nawiasy i redukujemy wyrazy podobne'
+    why: 'Dodajemy osobno wyrazy z literą $n$ ($2n + 2n = 4n$) oraz liczby ($1 + 3 = 4$).'
+  - label: 'Krok 2 – Uproszczenie wyrażenia'
+    eq: '4n + 4'
+    op: 'Wyłączamy liczbę $4$ przed nawias'
+    why: 'Aby udowodnić podzielność przez $4$, zapisujemy wynik jako iloczyn liczby $4$ i liczby całkowitej.'
+  - label: 'Krok 3 – Wyłączenie dzielnika $4$'
+    eq: '4(n + 1)'
+result: 'Ponieważ $n$ jest liczbą całkowitą, liczba $n + 1$ też jest całkowita. Iloczyn $4(n + 1)$ dzieli się więc przez $4$, co należało wykazać.'
 ```
 
 ```reveal
 title: Zadanie 2 – Wysokość w trójkącie równoramiennym
 prompt: 'W trójkącie równoramiennym $ABC$, w którym $\lvert AC \rvert = \lvert BC \rvert$, poprowadzono wysokość $CD$ na podstawę $AB$. Wykaż, że punkt $D$ dzieli podstawę $AB$ na dwie równe części.'
 hint: 'Spójrz na dwa trójkąty prostokątne $ADC$ i $BDC$. Zastosuj w obu twierdzenie Pitagorasa!'
-answer: |-
-  Wysokość $CD$ jest prostopadła do podstawy $AB$, więc trójkąty $ADC$ oraz $BDC$ są prostokątne (kąt prosty przy wierzchołku $D$).
-
-  Z twierdzenia Pitagorasa dla obu trójkątów mamy:
-  $$\lvert AD \rvert^2 + \lvert CD \rvert^2 = \lvert AC \rvert^2 \implies \lvert AD \rvert^2 = \lvert AC \rvert^2 - \lvert CD \rvert^2$$
-  $$\lvert BD \rvert^2 + \lvert CD \rvert^2 = \lvert BC \rvert^2 \implies \lvert BD \rvert^2 = \lvert BC \rvert^2 - \lvert CD \rvert^2$$
-
-  Z założenia trójkąt jest równoramienny, więc $\lvert AC \rvert = \lvert BC \rvert$. Oznacza to, że prawe strony obu równości są identyczne, czyli $\lvert AD \rvert^2 = \lvert BD \rvert^2$. Ponieważ długości odcinków są dodatnie, stąd $\lvert AD \rvert = \lvert BD \rvert$. Punkt $D$ jest więc środkiem podstawy $AB$.
+intro: 'Wysokość $CD$ jest prostopadła do podstawy $AB$, więc trójkąty $ADC$ oraz $BDC$ są prostokątne (kąt prosty przy wierzchołku $D$).'
+steps:
+  - label: 'Krok 1 – Twierdzenie Pitagorasa w trójkącie $ADC$'
+    eq: '\lvert AD \rvert^2 + \lvert CD \rvert^2 = \lvert AC \rvert^2'
+    op: 'Odejmujemy $\lvert CD \rvert^2$ od obu stron'
+    why: 'Wyznaczamy kwadrat odcinka $AD$, aby porównać go z odcinkiem $BD$.'
+  - eq: '\lvert AD \rvert^2 = \lvert AC \rvert^2 - \lvert CD \rvert^2'
+    op: 'Zapisujemy twierdzenie Pitagorasa dla drugiego trójkąta $BDC$'
+    why: 'W trójkącie $BDC$ występuje ta sama wspólna wysokość $CD$.'
+  - label: 'Krok 2 – Twierdzenie Pitagorasa w trójkącie $BDC$'
+    eq: '\lvert BD \rvert^2 + \lvert CD \rvert^2 = \lvert BC \rvert^2'
+    op: 'Odejmujemy $\lvert CD \rvert^2$ od obu stron'
+    why: 'Wyznaczamy $\lvert BD \rvert^2$ w taki sam sposób jak wcześniej $\lvert AD \rvert^2$.'
+  - eq: '\lvert BD \rvert^2 = \lvert BC \rvert^2 - \lvert CD \rvert^2'
+    op: 'Korzystamy z założenia, że trójkąt jest równoramienny ($\lvert AC \rvert = \lvert BC \rvert$)'
+    why: 'Ponieważ ramiona $AC$ i $BC$ są równe, prawe strony równości dla $\lvert AD \rvert^2$ i $\lvert BD \rvert^2$ są identyczne.'
+  - label: 'Krok 3 – Porównanie kwadratów długości'
+    eq: '\lvert AD \rvert^2 = \lvert BD \rvert^2'
+    op: 'Wyciągamy pierwiastek z obu stron'
+    why: 'Długości odcinków są zawsze dodatnie, więc z równości kwadratów wynika równość samych odcinków.'
+  - label: 'Krok 4 – Równość odcinków'
+    eq: '\lvert AD \rvert = \lvert BD \rvert'
+result: 'Odcinki $AD$ i $BD$ mają równą długość, więc punkt $D$ jest środkiem podstawy $AB$.'
 ```
 
 ```reveal
 title: Zadanie 3 – Proste rozumowanie nie wprost
 prompt: 'Uzasadnij metodą nie wprost, że jeśli suma dwóch liczb naturalnych jest równa $15$, to co najmniej jedna z tych liczb jest większa od $7$.'
 hint: 'Co oznacza zaprzeczenie zdania „co najmniej jedna z liczb jest większa od 7”?'
-answer: |-
-  **Załóżmy nie wprost**, że żadna z tych dwóch liczb nie jest większa od $7$ – czyli obie liczby są mniejsze lub równe $7$ ($a \le 7$ oraz $b \le 7$).
-
-  Wówczas ich suma spełnia nierówność:
-  $$a + b \le 7 + 7 = 14$$
-
-  Otrzymujemy **sprzeczność** z założeniem, że suma obu liczb wynosi $15$ ($14 < 15$). Zatem przyjęte założenie było fałszywe – co najmniej jedna z tych dwóch liczb musi być większa od $7$.
+intro: 'Stosujemy dowód nie wprost – przyjmujemy zaprzeczenie tezy i szukamy sprzeczności z treścią zadania.'
+steps:
+  - label: 'Krok 1 – Założenie nie wprost'
+    text: 'Załóżmy, że żadna z dwóch liczb nie jest większa od $7$ – czyli obie są mniejsze lub równe $7$.'
+    eq: 'a \le 7 \quad \text{oraz} \quad b \le 7'
+    op: 'Dodajemy obie nierówności stronami'
+    why: 'Sprawdzamy, jaka może być największa możliwa suma $a + b$ przy takim założeniu.'
+  - label: 'Krok 2 – Oszacowanie sumy'
+    eq: 'a + b \le 7 + 7'
+    op: 'Obliczamy sumę po prawej stronie'
+    why: 'Porównamy otrzymane ograniczenie z wartością $15$ podaną w zadaniu.'
+  - label: 'Krok 3 – Sprzeczność'
+    eq: 'a + b \le 14'
+    note: 'To przeczy założeniu $a + b = 15$, ponieważ $14 < 15$.'
+result: 'Przyjęte założenie doprowadziło do sprzeczności, więc jest fałszywe – co najmniej jedna z dwóch liczb musi być większa od $7$.'
 ```
 
 ## Sprawdź się
@@ -373,7 +436,20 @@ questions:
         feedback: 'Dla $n = 2$ mamy $2^2 + 1 = 5$, a $5$ jest liczbą pierwszą.'
       - text: '$n = 4$'
         feedback: 'Dla $n = 4$ mamy $4^2 + 1 = 17$, a $17$ jest liczbą pierwszą.'
-    explanation: 'Dla $n = 3$ otrzymujemy $3^2 + 1 = 10 = 2 \cdot 5$. Liczba $10$ jest złożona, więc $n = 3$ obala hipotezę.'
+    explanation: |
+      Dla $n = 3$ podstawiamy do wzoru:
+
+      $$
+      3^2 + 1 = 10
+      $$
+
+      Liczbę $10$ możemy rozłożyć na czynniki:
+
+      $$
+      10 = 2 \cdot 5
+      $$
+
+      Liczba $10$ jest złożona, więc $n = 3$ obala hipotezę.
   - question: 'Trzy kolejne liczby parzyste zapisano jako $2n$, $2n + 2$ oraz $2n + 4$ (gdzie $n$ jest liczbą całkowitą). Z uproszczenia ich sumy wynika, że jest ona ZAWSZE podzielna przez:'
     options:
       - text: '$6$'
@@ -384,7 +460,20 @@ questions:
         feedback: 'Suma $2 + 4 + 6 = 12$ nie dzieli się przez $8$.'
       - text: '$12$'
         feedback: 'Suma $0 + 2 + 4 = 6$ nie dzieli się przez $12$.'
-    explanation: 'Suma wynosi $2n + (2n + 2) + (2n + 4) = 6n + 6 = 6(n + 1)$, więc zawsze dzieli się przez $6$.'
+    explanation: |
+      Dodajemy trzy kolejne liczby parzyste i redukujemy wyrazy podobne:
+
+      $$
+      2n + (2n + 2) + (2n + 4) = 6n + 6
+      $$
+
+      Wyłączamy $6$ przed nawias:
+
+      $$
+      6n + 6 = 6(n + 1)
+      $$
+
+      Ponieważ $n + 1$ jest liczbą całkowitą, suma zawsze dzieli się przez $6$.
   - question: 'Dane jest prawdziwe twierdzenie: „Jeśli liczba całkowita ma cyfrę jedności równą $0$, to dzieli się przez $5$”. Które zdanie jest twierdzeniem ODWROTNYM i czy jest ono prawdziwe?'
     options:
       - text: '„Jeśli liczba całkowita dzieli się przez $5$, to jej cyfra jedności jest równa $0$” – zdanie FAŁSZYWE'

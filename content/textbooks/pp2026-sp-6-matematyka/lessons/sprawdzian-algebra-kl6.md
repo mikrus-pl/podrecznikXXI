@@ -58,7 +58,18 @@ questions:
         feedback: 'Uwaga na znak: iloczyn $3 \cdot (-2)$ jest ujemny.'
       - text: '$-40$'
         feedback: 'Pamiętaj o ukrytym znaku mnożenia: $3x$ to $3 \cdot (-2)$, nie $-32$!'
-    explanation: '$3 \cdot (-2) - 8 = -6 - 8 = -14$.'
+    explanation: |
+      Najpierw wykonujemy mnożenie, a potem odejmowanie:
+
+      $$
+      3 \cdot (-2) - 8 = -6 - 8
+      $$
+
+      Cofamy się na osi o $8$ w lewo od $-6$:
+
+      $$
+      -6 - 8 = -14
+      $$
   - question: 'Zadanie 4. Ile wynosi wartość wyrażenia $\frac{a}{2} + 4{,}5$ dla $a = 7$?'
     options:
       - text: '$8$'
@@ -69,7 +80,18 @@ questions:
         feedback: 'Kreska ułamkowa obejmuje tylko literę $a$, nie dodatek $4{,}5$.'
       - text: '$18{,}5$'
         feedback: 'Zapis $\frac{a}{2}$ oznacza dzielenie przez $2$, a nie mnożenie przez $2$.'
-    explanation: 'Podstawiamy $a = 7$: $\frac{7}{2} + 4{,}5 = 3{,}5 + 4{,}5 = 8$.'
+    explanation: |
+      Podstawiamy $a = 7$ i obliczamy najpierw ułamek:
+
+      $$
+      \frac{7}{2} + 4{,}5 = 3{,}5 + 4{,}5
+      $$
+
+      Dodajemy obie liczby:
+
+      $$
+      3{,}5 + 4{,}5 = 8
+      $$
   - question: 'Zadanie 5. Koszt przejazdu taksówką (w złotych) wyraża wzór $K = 9 + 3{,}5s$, gdzie $s$ to długość trasy w kilometrach. Ile trzeba zapłacić za trasę o długości $6\ \text{km}$?'
     options:
       - text: '$30\ \text{zł}$'
@@ -79,8 +101,19 @@ questions:
       - text: '$21\ \text{zł}$'
         feedback: '$21\ \text{zł}$ to tylko koszt kilometrów – pamiętaj o doliczeniu $9\ \text{zł}$ opłaty początkowej.'
       - text: '$27\ \text{zł}$'
-        feedback: 'Sprawdź mnożenie: $3{,}5 \cdot 6 = 3 \cdot 6 + 0{,}5 \cdot 6 = 18 + 3 = 21$.'
-    explanation: '$K = 9 + 3{,}5 \cdot 6 = 9 + 21 = 30\ \text{zł}$.'
+        feedback: 'Sprawdź mnożenie: $3 \cdot 6 = 18$ oraz $0{,}5 \cdot 6 = 3$, razem $18 + 3 = 21$.'
+    explanation: |
+      Podstawiamy $s = 6$ i najpierw wykonujemy mnożenie:
+
+      $$
+      K = 9 + 3{,}5 \cdot 6 = 9 + 21
+      $$
+
+      Dodajemy opłatę początkową:
+
+      $$
+      K = 30\ \text{zł}
+      $$
   - question: 'Zadanie 6. Rozwiązaniem równania $4x - 9 = 23$ jest:'
     options:
       - text: '$x = 8$'
@@ -91,7 +124,20 @@ questions:
         feedback: 'Po dodaniu $9$ otrzymujemy $4x = 32$ – podziel jeszcze obie strony przez $4$.'
       - text: '$x = 7$'
         feedback: 'Sprawdzenie: $4 \cdot 7 - 9 = 19 \neq 23$.'
-    explanation: 'Dodajemy $9$: $4x = 32$, dzielimy przez $4$: $x = 8$. Sprawdzenie: $4 \cdot 8 - 9 = 23$.'
+    explanation: |
+      Dodajemy $9$ do obu stron równania:
+
+      $$
+      4x = 32
+      $$
+
+      Dzielimy obie strony przez $4$:
+
+      $$
+      x = 8
+      $$
+
+      Sprawdzenie: $4 \cdot 8 - 9 = 23$.
   - question: 'Zadanie 7. Jaka liczba spełnia równanie $\frac{x}{5} + 4 = 10$?'
     options:
       - text: '$x = 30$'
@@ -102,7 +148,20 @@ questions:
         feedback: 'Aby usunąć dzielenie przez $5$, mnożymy obie strony przez $5$ ($6 \cdot 5 = 30$).'
       - text: '$x = 50$'
         feedback: 'Zapomniano odjąć $4$ od prawej strony.'
-    explanation: 'Odejmujemy $4$: $\frac{x}{5} = 6$, mnożymy przez $5$: $x = 30$. Sprawdzenie: $\frac{30}{5} + 4 = 6 + 4 = 10$.'
+    explanation: |
+      Odejmujemy $4$ od obu stron równania:
+
+      $$
+      \frac{x}{5} = 6
+      $$
+
+      Mnożymy obie strony przez $5$:
+
+      $$
+      x = 30
+      $$
+
+      Sprawdzenie: $\frac{30}{5} + 4 = 6 + 4 = 10$.
   - question: 'Zadanie 8. Zaznacz WSZYSTKIE równania, których rozwiązaniem jest liczba $x = 5$.'
     multiple: true
     options:
@@ -111,10 +170,27 @@ questions:
       - text: '$2(x + 4) = 18$'
         correct: true
       - text: '$\frac{x}{5} + 3 = 5$'
-        feedback: 'Podstaw $x = 5$: $L = \frac{5}{5} + 3 = 1 + 3 = 4 \neq 5$.'
+        feedback: 'Podstaw $x = 5$: $L = \frac{5}{5} + 3 = 4 \neq 5$.'
       - text: '$20 - 3x = 5$'
         correct: true
-    explanation: 'Sprawdzamy po kolei dla $x = 5$: $3 \cdot 5 - 2 = 13$ (tak), $2 \cdot (5 + 4) = 18$ (tak), $\frac{5}{5} + 3 = 4 \neq 5$ (nie), $20 - 3 \cdot 5 = 5$ (tak).'
+    explanation: |
+      Podstawiamy $x = 5$ do lewej strony każdego równania:
+
+      $$
+      3 \cdot 5 - 2 = 13 \quad (\text{tak})
+      $$
+
+      $$
+      2 \cdot (5 + 4) = 18 \quad (\text{tak})
+      $$
+
+      $$
+      \frac{5}{5} + 3 = 4 \neq 5 \quad (\text{nie})
+      $$
+
+      $$
+      20 - 3 \cdot 5 = 5 \quad (\text{tak})
+      $$
 ```
 
 ## Część II – zadania otwarte (10 punktów)
@@ -125,46 +201,97 @@ Rozwiąż zadania starannie na kartce, zapisując kolejne kroki. Następnie ods�
 title: 'Zadanie otwarte 1 – trzy obliczenia jednego wyrażenia (3 punkty)'
 prompt: 'Oblicz wartość wyrażenia $2a - 3b$ dla: a) $a = 5,\ b = 2$; b) $a = -3,\ b = -4$; c) $a = 1{,}5,\ b = \frac{1}{3}$.'
 hint: 'W podpunkcie b wstaw obie liczby ujemne w nawiasy. W podpunkcie c skróć trójki w iloczynie $3 \cdot \frac{1}{3}$.'
-answer: |-
-  - **Podpunkt a (1 pkt):** $2 \cdot 5 - 3 \cdot 2 = 10 - 6 = \mathbf{4}$.
-  - **Podpunkt b (1 pkt):** $2 \cdot (-3) - 3 \cdot (-4) = -6 - (-12) = -6 + 12 = \mathbf{6}$.
-  - **Podpunkt c (1 pkt):** $2 \cdot 1{,}5 - 3 \cdot \frac{1}{3} = 3 - 1 = \mathbf{2}$.
+steps:
+  - label: 'Podpunkt a (1 pkt) – Podstawienie a = 5, b = 2'
+    eq: '2 \cdot 5 - 3 \cdot 2'
+    op: 'Wykonujemy najpierw oba mnożenia'
+    why: 'Zgodnie z kolejnością działań mnożenie wykonujemy przed odejmowaniem.'
+  - label: 'Podpunkt a – Wynik'
+    eq: '10 - 6 = 4'
+  - label: 'Podpunkt b (1 pkt) – Podstawienie a = -3, b = -4'
+    eq: '2 \cdot (-3) - 3 \cdot (-4)'
+    op: 'Obliczamy oba iloczyny, pilnując znaków'
+    why: 'Iloczyn liczby dodatniej i ujemnej jest ujemny: $2 \cdot (-3) = -6$ oraz $3 \cdot (-4) = -12$.'
+  - eq: '-6 - (-12)'
+    op: 'Zamieniamy odejmowanie liczby ujemnej na dodawanie liczby przeciwnej'
+    why: 'Odjęcie $-12$ daje taki sam efekt jak dodanie $+12$.'
+  - label: 'Podpunkt b – Wynik'
+    eq: '-6 + 12 = 6'
+  - label: 'Podpunkt c (1 pkt) – Podstawienie a = 1,5 oraz b = 1/3'
+    eq: '2 \cdot 1{,}5 - 3 \cdot \frac{1}{3}'
+    op: 'Obliczamy $2 \cdot 1{,}5 = 3$ i skracamy trójki w $3 \cdot \frac{1}{3} = 1$'
+    why: 'Oba iloczyny dają bardzo proste liczby całkowite.'
+  - label: 'Podpunkt c – Wynik'
+    eq: '3 - 1 = 2'
+result: 'Wartości wyrażenia wynoszą: a) **$4$** (1 pkt), b) **$6$** (1 pkt), c) **$2$** (1 pkt).'
 ```
 
 ```reveal
 title: 'Zadanie otwarte 2 – dwa równania ze sprawdzeniem (3 punkty)'
 prompt: 'Rozwiąż równania metodą równowagi i dla każdego wykonaj sprawdzenie: a) $5(x - 3) = 35$, b) $\frac{x}{6} - 2 = 3$.'
 hint: 'W a zacznij od podzielenia obu stron przez $5$. W b najpierw dodaj $2$ do obu stron.'
-answer: |-
-  - **Podpunkt a (1,5 pkt – 1 pkt za rozwiązanie, 0,5 pkt za sprawdzenie):**
-    $$5(x - 3) = 35 \quad \mid :5$$
-    $$x - 3 = 7 \quad \mid +3$$
-    $$x = 10$$
-    Sprawdzenie: $L = 5 \cdot (10 - 3) = 5 \cdot 7 = 35$, $P = 35$, $L = P$.
-  - **Podpunkt b (1,5 pkt – 1 pkt za rozwiązanie, 0,5 pkt za sprawdzenie):**
-    $$\frac{x}{6} - 2 = 3 \quad \mid +2$$
-    $$\frac{x}{6} = 5 \quad \mid \cdot 6$$
-    $$x = 30$$
-    Sprawdzenie: $L = \frac{30}{6} - 2 = 5 - 2 = 3$, $P = 3$, $L = P$.
+steps:
+  - label: 'Podpunkt a (1,5 pkt) – Równanie wyjściowe'
+    eq: '5(x - 3) = 35'
+    op: 'Dzielimy obie strony przez $5$ ($\mid :5$)'
+    why: 'Liczba $5$ mnoży cały nawias, a $35$ dzieli się przez $5$ bez reszty.'
+  - eq: 'x - 3 = 7'
+    op: 'Dodajemy $3$ do obu stron ($\mid +3$)'
+    why: 'Usuwamy $-3$, aby po lewej stronie zostało samo $x$.'
+  - label: 'Podpunkt a – Rozwiązanie (1 pkt)'
+    eq: 'x = 10'
+    op: 'Wykonujemy sprawdzenie w równaniu początkowym (0,5 pkt)'
+    why: 'Porównujemy lewą stronę z prawą dla $x = 10$.'
+  - label: 'Podpunkt a – Sprawdzenie (0,5 pkt)'
+    eq: 'L = 5 \cdot (10 - 3)'
+    op: 'Obliczamy nawias ($10 - 3 = 7$) i mnożymy przez $5$'
+    why: 'Sprawdzamy, czy lewa strona da dokładnie $35$.'
+  - eq: 'L = 5 \cdot 7 = 35'
+    note: 'Prawa strona wynosi $P = 35$, więc $L = P$.'
+  - label: 'Podpunkt b (1,5 pkt) – Równanie wyjściowe'
+    eq: '\frac{x}{6} - 2 = 3'
+    op: 'Dodajemy $2$ do obu stron ($\mid +2$)'
+    why: 'Najpierw pozbywamy się liczby $-2$ stojącej poza ułamkiem.'
+  - eq: '\frac{x}{6} = 5'
+    op: 'Mnożymy obie strony przez $6$ ($\mid \cdot 6$)'
+    why: 'Usuwamy dzielenie przez $6$, aby wyznaczyć samo $x$.'
+  - label: 'Podpunkt b – Rozwiązanie (1 pkt)'
+    eq: 'x = 30'
+    op: 'Wykonujemy sprawdzenie w równaniu początkowym (0,5 pkt)'
+    why: 'Wstawiamy $x = 30$ do lewej strony i sprawdzamy, czy wyjdzie $3$.'
+  - label: 'Podpunkt b – Sprawdzenie (0,5 pkt)'
+    eq: 'L = \frac{30}{6} - 2'
+    op: 'Obliczamy iloraz ($\frac{30}{6} = 5$) i odejmujemy $2$'
+    why: 'Porównujemy wynik lewej strony z prawą stroną ($P = 3$).'
+  - eq: 'L = 5 - 2 = 3'
+    note: 'Prawa strona wynosi $P = 3$, więc $L = P$.'
+result: 'Rozwiązania: a) **$x = 10$**, b) **$x = 30$** (w każdym podpunkcie: 1 pkt za rozwiązanie, 0,5 pkt za sprawdzenie).'
 ```
 
 ```reveal
 title: 'Zadanie otwarte 3 – książki na dwóch półkach (4 punkty)'
 prompt: 'W bibliotece szkolnej na dwóch półkach stoi razem $84$ książek. Na dolnej półce stoi o $12$ książek więcej niż na górnej półce. Ułóż odpowiednie równanie, oblicz, ile książek stoi na każdej półce, i sprawdź poprawność odpowiedzi w treści zadania.'
 hint: 'Oznacz liczbę książek na górnej półce przez $x$. Wtedy na dolnej półce stoi $x + 12$ książek.'
-answer: |-
-  - **Krok 1 – opis niewiadomej i ułożenie równania (1 pkt):**
-    Niech $x$ oznacza liczbę książek na górnej półce. Wtedy na dolnej półce stoi $x + 12$ książek.
-    $$x + (x + 12) = 84$$
-  - **Krok 2 – rozwiązanie równania (1 pkt):**
-    $$2x + 12 = 84 \quad \mid -12$$
-    $$2x = 72 \quad \mid :2$$
-    $$x = 36$$
-  - **Krok 3 – doliczenie drugiej półki i sprawdzenie w treści (1 pkt):**
-    Na górnej półce stoi $36$ książek, a na dolnej $36 + 12 = 48$ książek.
-    Sprawdzenie: $36 + 48 = 84$ (zgadza się suma) oraz $48 - 36 = 12$ (zgadza się różnica). Oba wyniki są dodatnimi liczbami całkowitymi.
-  - **Krok 4 – pełna odpowiedź (1 pkt):**
-    Na górnej półce stoi **$36$ książek**, a na dolnej półce **$48$ książek**.
+steps:
+  - label: 'Krok 1 – Opis niewiadomej i ułożenie równania (1 pkt)'
+    text: 'Niech $x$ oznacza liczbę książek na górnej półce. Wtedy na dolnej półce stoi $x + 12$ książek, a razem jest ich $84$:'
+    eq: 'x + (x + 12) = 84'
+    op: 'Łączymy $x + x = 2x$'
+    why: 'Upraszczamy lewą stronę, aby otrzymać proste równanie dwukrokowe.'
+  - label: 'Krok 2 – Rozwiązanie równania (1 pkt)'
+    eq: '2x + 12 = 84'
+    op: 'Odejmujemy $12$ od obu stron ($\mid -12$)'
+    why: 'Oddzielamy wyraz z niewiadomą od liczby $12$.'
+  - eq: '2x = 72'
+    op: 'Dzielimy obie strony przez $2$ ($\mid :2$)'
+    why: 'Wyznaczamy liczbę książek stojących na górnej półce.'
+  - eq: 'x = 36'
+    op: 'Obliczamy liczbę książek na dolnej półce ($x + 12$)'
+    why: 'Treść pyta o liczbę książek na **każdej** z dwóch półek.'
+  - label: 'Krok 3 – Druga półka i sprawdzenie w treści (1 pkt)'
+    eq: '36 + 12 = 48'
+    note: 'Sprawdzenie: $36 + 48 = 84$ (zgadza się suma) oraz $48 - 36 = 12$ (zgadza się różnica). Oba wyniki są dodatnimi liczbami całkowitymi.'
+result: '**Odpowiedź (1 pkt):** Na górnej półce stoi **$36$ książek**, a na dolnej półce **$48$ książek**.'
 ```
 
 ## Samoocena – jak poszło?

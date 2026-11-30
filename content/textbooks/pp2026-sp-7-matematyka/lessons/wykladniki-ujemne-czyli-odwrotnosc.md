@@ -81,14 +81,43 @@ parts:
 Spójrz na ostatnią kolumnę! Czy pojawiła się tam choć jedna liczba ujemna? **ANI JEDNA!** Liczby stają się coraz mniejszymi ułamkami dodatnimi ($\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \dots$), ale nigdy nie spadają poniżej zera!
 
 Dokładnie tak samo działa drabina dla dziesiątki:
-$$
-10^2 = 100 \xrightarrow{:10} 10^1 = 10 \xrightarrow{:10} 10^0 = 1 \xrightarrow{:10} 10^{-1} = \frac{1}{10} = 0{,}1 \xrightarrow{:10} 10^{-2} = \frac{1}{100} = 0{,}01 \xrightarrow{:10} 10^{-3} = 0{,}001
-$$
+
+```derivation
+title: 'Drabina potęg dziesiątki poniżej zera'
+steps:
+  - eq: '10^2 = 100'
+    op: 'Dzielimy przez $10$ (jeden szczebel w dół)'
+    why: 'Zmniejszenie wykładnika o $1$ zawsze oznacza podzielenie wartości przez podstawę $10$.'
+  - eq: '10^1 = 10'
+    op: 'Dzielimy przez $10$'
+    why: 'Schodzimy na szczebel zerowy.'
+  - eq: '10^0 = 1'
+    op: 'Dzielimy przez $10$ (pierwszy szczebel pod zerem)'
+    why: 'Dzielenie $1 : 10$ daje ułamek $\frac{1}{10}$, czyli $0{,}1$.'
+  - eq: '10^{-1} = \frac{1}{10}'
+    note: 'W zapisie dziesiętnym: $0{,}1$.'
+    op: 'Dzielimy przez $10$'
+    why: 'Dziesięć razy mniejsza liczba to jedna setna.'
+  - eq: '10^{-2} = \frac{1}{100}'
+    note: 'W zapisie dziesiętnym: $0{,}01$.'
+    op: 'Dzielimy przez $10$'
+    why: 'Kolejny krok w dół daje jedną tysięczną.'
+  - eq: '10^{-3} = \frac{1}{1000}'
+    note: 'W zapisie dziesiętnym: $0{,}001$.'
+result: 'Każde zmniejszenie wykładnika o $1$ przesuwa przecinek o jedno miejsce w lewo – liczby maleją, ale zawsze pozostają dodatnie.'
+```
 
 ```callout
 kind: definicja
 title: Złota reguła wykładnika ujemnego
-text: '**Minus w wykładniku NIE robi z liczby liczby ujemnej – on ODWRACA podstawę!** Dla każdej liczby $a \neq 0$ i liczby naturalnej $n$: $a^{-n} = \frac{1}{a^n} = \left(\frac{1}{a}\right)^n$. W szczególności $a^{-1} = \frac{1}{a}$ (odwrotność liczby $a$).'
+text: |-
+  **Minus w wykładniku NIE robi z liczby liczby ujemnej – on ODWRACA podstawę!** Dla każdej liczby $a \neq 0$ i liczby naturalnej $n$:
+
+  $$
+  a^{-n} = \frac{1}{a^n} = \left(\frac{1}{a}\right)^n
+  $$
+
+  W szczególności $a^{-1} = \frac{1}{a}$ (odwrotność liczby $a$).
 ```
 
 ## Wykładnik ujemny dla ułamków – błyskawiczny „fikołek”
@@ -97,9 +126,21 @@ Skoro minus w wykładniku zamienia podstawę na jej **odwrotność**, to co dzie
 
 Odwrotnością ułamka $\frac{2}{3}$ jest po prostu ułamek do góry nogami, czyli $\frac{3}{2}$! A gdy odwrócimy ułamek, **minus w wykładniku znika** (spełnił już swoje zadanie!):
 
-$$
-\left(\frac{2}{3}\right)^{-2} = \left(\frac{3}{2}\right)^{2} = \frac{9}{4} = 2\frac{1}{4}
-$$
+```derivation
+title: 'Przykład – odwracanie ułamka przy ujemnym wykładniku'
+steps:
+  - eq: '\left(\frac{2}{3}\right)^{-2}'
+    op: 'Odwracamy ułamek i kasujemy minus w wykładniku'
+    why: 'Odwrotnością $\frac{2}{3}$ jest $\frac{3}{2}$, a minus w wykładniku wykonał już swoją pracę.'
+  - eq: '\left(\frac{3}{2}\right)^2'
+    op: 'Podnosimy licznik i mianownik do kwadratu'
+    why: 'Obliczamy $3^2 = 9$ oraz $2^2 = 4$.'
+  - eq: '\frac{9}{4}'
+    op: 'Wyłączamy całości z ułamka niewłaściwego'
+    why: 'W dziewiątce mieszczą się dwie czwórki ($2 \cdot 4 = 8$) i zostaje $1$ reszty.'
+  - eq: '2\frac{1}{4}'
+result: 'Wartość potęgi $\left(\frac{2}{3}\right)^{-2}$ wynosi **$\frac{9}{4}$**, czyli **$2\frac{1}{4}$**.'
+```
 
 Dla każdych liczb $a \neq 0$ i $b \neq 0$:
 
@@ -160,9 +201,45 @@ parts:
 
 Zobacz, jak szybko liczy się dzięki temu pozornie trudne przykłady:
 
-- $\left(\frac{1}{4}\right)^{-3} = \left(\frac{4}{1}\right)^3 = 4^3 = 64$ (z ułamka robi się duża liczba całkowita!),
-- $(0{,}5)^{-2} = \left(\frac{1}{2}\right)^{-2} = 2^2 = 4$ (ułamek dziesiętny najlepiej zamienić najpierw na ułamek zwykły!),
-- $\left(1\frac{1}{2}\right)^{-2} = \left(\frac{3}{2}\right)^{-2} = \left(\frac{2}{3}\right)^2 = \frac{4}{9}$ (liczbę mieszaną zawsze najpierw zamień na ułamek niewłaściwy!).
+```derivation
+title: 'Trzy przykłady – ułamek zwykły, dziesiętny i liczba mieszana'
+steps:
+  - label: 'Przykład 1 – Ułamek $\frac{1}{4}$ do potęgi $-3$'
+    eq: '\left(\frac{1}{4}\right)^{-3}'
+    op: 'Odwracamy ułamek na $\frac{4}{1} = 4$ i kasujemy minus w wykładniku'
+    why: 'Odwrotnością ułamka o liczniku $1$ jest liczba całkowita.'
+  - eq: '4^3'
+    op: 'Obliczamy trzecią potęgę czwórki ($4 \cdot 4 \cdot 4$)'
+    why: 'Z małego ułamka przy ujemnym wykładniku powstaje duża liczba całkowita.'
+  - eq: '64'
+    op: 'Przechodzimy do przykładu z ułamkiem dziesiętnym'
+    why: 'Ułamek dziesiętny najlepiej zamienić najpierw na ułamek zwykły.'
+  - label: 'Przykład 2 – Ułamek dziesiętny $(0{,}5)^{-2}$'
+    eq: '(0{,}5)^{-2}'
+    op: 'Zamieniamy $0{,}5$ na ułamek zwykły $\frac{1}{2}$'
+    why: 'Ułamek zwykły łatwo odwrócić do góry nogami.'
+  - eq: '\left(\frac{1}{2}\right)^{-2}'
+    op: 'Odwracamy $\frac{1}{2}$ na $2$ i usuwamy minus z wykładnika'
+    why: 'Odwrotnością połowy jest $2$.'
+  - eq: '2^2'
+    op: 'Obliczamy kwadrat dwójki'
+    why: 'Mnożymy $2 \cdot 2 = 4$.'
+  - eq: '4'
+    op: 'Przechodzimy do przykładu z liczbą mieszaną'
+    why: 'Liczbę mieszaną zawsze najpierw zamieniamy na ułamek niewłaściwy.'
+  - label: 'Przykład 3 – Liczba mieszana $\left(1\frac{1}{2}\right)^{-2}$'
+    eq: '\left(1\frac{1}{2}\right)^{-2}'
+    op: 'Zamieniamy $1\frac{1}{2}$ na ułamek niewłaściwy $\frac{3}{2}$'
+    why: 'Nie wolno odwracać osobno całości i części ułamkowej.'
+  - eq: '\left(\frac{3}{2}\right)^{-2}'
+    op: 'Odwracamy ułamek na $\frac{2}{3}$ i kasujemy minus w wykładniku'
+    why: 'Minus w wykładniku zamienia podstawę na jej odwrotność.'
+  - eq: '\left(\frac{2}{3}\right)^2'
+    op: 'Podnosimy licznik i mianownik do kwadratu'
+    why: 'Liczymy $2^2 = 4$ oraz $3^2 = 9$.'
+  - eq: '\frac{4}{9}'
+result: 'Otrzymaliśmy kolejno: **$64$**, **$4$** oraz **$\frac{4}{9}$**.'
+```
 
 ```steps
 title: 'Uniwersalny przepis na każdą potęgę z ujemnym wykładnikiem'
@@ -270,14 +347,44 @@ pairs:
 title: 'Zadanie 1: Różnica dwóch potęg z ujemnym wykładnikiem'
 prompt: 'Oblicz wartość wyrażenia $\left(\frac{2}{5}\right)^{-2} - 4^{-1}$.'
 hint: 'W pierwszym składniku odwróć ułamek i podnieś do kwadratu. W drugim zamień $4^{-1}$ na $\frac{1}{4}$.'
-answer: '$\left(\frac{2}{5}\right)^{-2} = \left(\frac{5}{2}\right)^2 = \frac{25}{4}$, a $4^{-1} = \frac{1}{4}$. Odejmujemy: $\frac{25}{4} - \frac{1}{4} = \frac{24}{4} = 6$.'
+steps:
+  - label: 'Start'
+    eq: '\left(\frac{2}{5}\right)^{-2} - 4^{-1}'
+    op: 'Odwracamy obie podstawy i zmieniamy wykładniki na dodatnie'
+    why: 'Odwrotnością $\frac{2}{5}$ jest $\frac{5}{2}$, a odwrotnością $4$ jest $\frac{1}{4}$.'
+  - eq: '\left(\frac{5}{2}\right)^2 - \frac{1}{4}'
+    op: 'Obliczamy kwadrat ułamka $\frac{5}{2}$'
+    why: 'Podnosimy do kwadratu licznik ($5^2 = 25$) i mianownik ($2^2 = 4$).'
+  - eq: '\frac{25}{4} - \frac{1}{4}'
+    op: 'Odejmujemy liczniki ułamków o wspólnym mianowniku $4$'
+    why: 'Oba ułamki mają już mianownik $4$, więc liczymy $25 - 1 = 24$.'
+  - eq: '\frac{24}{4}'
+    op: 'Dzielimy $24$ przez $4$'
+    why: 'Ułamek skraca się dokładnie do liczby całkowitej.'
+  - eq: '6'
+result: 'Wartość wyrażenia wynosi **$6$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Ujemne podstawy i ułamek dziesiętny'
 prompt: 'Oblicz wartość wyrażenia $(-2)^{-2} + (-2)^{-3} + (0{,}5)^{-1}$.'
 hint: 'Policz każdy składnik osobno: sprawdź znak dla wykładnika parzystego i nieparzystego oraz zamień $0{,}5$ na $\frac{1}{2}$.'
-answer: 'Mamy kolejno: $(-2)^{-2} = \left(-\frac{1}{2}\right)^2 = \frac{1}{4}$, $(-2)^{-3} = \left(-\frac{1}{2}\right)^3 = -\frac{1}{8}$ oraz $(0{,}5)^{-1} = \left(\frac{1}{2}\right)^{-1} = 2$. Sprowadzamy ułamki do mianownika $8$: $\frac{2}{8} - \frac{1}{8} + 2 = 2\frac{1}{8}$.'
+steps:
+  - label: 'Start'
+    eq: '(-2)^{-2} + (-2)^{-3} + (0{,}5)^{-1}'
+    op: 'Zamieniamy $0{,}5$ na $\frac{1}{2}$ i odwracamy każdą z trzech podstaw'
+    why: 'Minus w wykładniku odwraca podstawę ($-2 \to -\frac{1}{2}$ oraz $\frac{1}{2} \to 2$), a minus podstawy zostaje w nawiasie.'
+  - eq: '\left(-\frac{1}{2}\right)^2 + \left(-\frac{1}{2}\right)^3 + 2^1'
+    op: 'Obliczamy każdą potęgę, uważając na znaki'
+    why: 'Parzysta potęga daje wynik dodatni ($\frac{1}{4}$), nieparzysta zachowuje minus ($-\frac{1}{8}$), a $2^1 = 2$.'
+  - eq: '\frac{1}{4} - \frac{1}{8} + 2'
+    op: 'Sprowadzamy $\frac{1}{4}$ do wspólnego mianownika $8$'
+    why: 'Rozszerzamy ułamek $\frac{1}{4}$ przez $2$, otrzymując $\frac{2}{8}$.'
+  - eq: '\frac{2}{8} - \frac{1}{8} + 2'
+    op: 'Odejmujemy ułamki ($\frac{2}{8} - \frac{1}{8} = \frac{1}{8}$) i dodajemy $2$'
+    why: 'Zostaje $\frac{1}{8} + 2$, co zapisujemy jako liczbę mieszaną.'
+  - eq: '2\frac{1}{8}'
+result: 'Wartość wyrażenia wynosi **$2\frac{1}{8}$**.'
 ```
 
 ## Sprawdź się

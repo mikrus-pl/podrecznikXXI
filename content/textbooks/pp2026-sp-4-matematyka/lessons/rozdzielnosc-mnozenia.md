@@ -68,18 +68,28 @@ parts:
 |---|:---:|:---:|:---:|
 | **6 rzędów** | $6 \cdot 10 = 60$ | $6 \cdot 4 = 24$ | $6 \cdot 14 = 84$ |
 
-```steps
-title: Dzielimy prostokąt na dwa łatwe prostokąty
+```derivation
+title: 'Przykład – Dzielimy prostokąt 6 × 14 na dwa łatwe prostokąty'
+intro: 'Rozcinamy szerokość $14$ na $10$ (tulipany) i $4$ (żonkile), aby policzyć iloczyn w głowie bez wysiłku.'
 steps:
-  - icon: 🌷
-    text: 'Cały prostokąt ma wymiary $6 \times 14$. Rozcinamy szerokość $14$ na $10 + 4$.'
-  - text: 'Po lewej mamy łatwy prostokąt z tulipanami: $6 \cdot 10 = \mathbf{60}$ sadzonek.'
-  - icon: 🌼
-    text: 'Po prawej mamy mały prostokąt z żonkilami: $6 \cdot 4 = \mathbf{24}$ sadzonki.'
-  - text: 'Dodajemy oba prostokąty: $60 + 24 = \mathbf{84}$ sadzonki.'
-  - title: Zapis w jednym wierszu
-    text: '$6 \cdot 14 = 6 \cdot (10 + 4) = 6 \cdot 10 + 6 \cdot 4 = 60 + 24 = 84$.'
-done: Świetny sposób!
+  - label: 'Krok 1 – Zapisujemy cały iloczyn'
+    eq: '6 \cdot 14'
+    op: 'Rozbijamy $14$ na sumę $10 + 4$'
+    why: 'Mnożenie przez $10$ i przez $4$ jest dużo prostsze niż mnożenie przez $14$.'
+  - label: 'Krok 2 – Zapis z nawiasem'
+    eq: '6 \cdot (10 + 4)'
+    op: 'Mnożymy $6$ przez oba składniki w nawiasie'
+    why: 'I tulipany, i żonkile rosną w $6$ rzędach, więc przez $6$ mnożymy obie części grządki.'
+  - label: 'Krok 3 – Dwa łatwe prostokąty'
+    eq: '6 \cdot 10 + 6 \cdot 4'
+    op: 'Obliczamy oba iloczyny osobno'
+    why: 'Lewy prostokąt to $60$ tulipanów, a prawy to $24$ żonkile.'
+  - eq: '60 + 24'
+    op: 'Dodajemy oba wyniki'
+    why: 'Łączymy sadzonki z obu części grządki w jedną całość.'
+  - label: 'Krok 4 – Wynik'
+    eq: '6 \cdot 14 = 84'
+result: 'Emilka musi kupić **$84$ sadzonki**.'
 ```
 
 To właśnie **rozdzielność mnożenia względem dodawania**. Nie zgadujesz – po prostu rozcinasz prostokąt na kawałki, które umiesz pomnożyć w sekundę!
@@ -90,15 +100,47 @@ A jak policzyć w głowie $7 \cdot 19$ albo $6 \cdot 98$? Liczba 19 jest bardzo 
 
 Wyobraź sobie prostokąt o wymiarach $7 \times 20$, z którego na końcu odcinasz cienki pasek $7 \times 1$:
 
-$$
-7 \cdot 19 = 7 \cdot (20 - 1) = 7 \cdot 20 - 7 \cdot 1 = 140 - 7 = 133
-$$
+```derivation
+title: 'Przykład 1 – Mnożenie przez 19 z odcinaniem paska'
+steps:
+  - label: 'Krok 1 – Zapisujemy $19$ blisko okrągłej dwudziestki'
+    eq: '7 \cdot 19'
+    op: 'Zastępujemy $19$ różnicą $20 - 1$'
+    why: 'Liczba $20$ jest okrągła i łatwo ją pomnożyć przez $7$ w pamięci.'
+  - eq: '7 \cdot (20 - 1)'
+    op: 'Mnożymy $7$ przez obie liczby w nawiasie'
+    why: 'Od całego prostokąta $7 \cdot 20$ musimy odciąć cały pasek $7 \cdot 1$, a nie tylko jedną kratkę.'
+  - eq: '7 \cdot 20 - 7 \cdot 1'
+    op: 'Wykonujemy oba mnożenia'
+    why: 'Mnożenie wykonujemy przed odejmowaniem: $7 \cdot 20 = 140$ oraz $7 \cdot 1 = 7$.'
+  - eq: '140 - 7'
+    op: 'Odejmujemy'
+    why: 'Odcinamy cienki pasek i dostajemy gotowy wynik.'
+  - eq: '7 \cdot 19 = 133'
+result: 'Iloczyn $7 \cdot 19$ wynosi **$133$**.'
+```
 
-A dla $6 \cdot 98$:
+Podobnie działa to dla $6 \cdot 98$:
 
-$$
-6 \cdot 98 = 6 \cdot (100 - 2) = 6 \cdot 100 - 6 \cdot 2 = 600 - 12 = 588
-$$
+```derivation
+title: 'Przykład 2 – Mnożenie przez 98 z odcinaniem od setki'
+steps:
+  - label: 'Krok 1 – Zapisujemy $98$ blisko setki'
+    eq: '6 \cdot 98'
+    op: 'Zastępujemy $98$ różnicą $100 - 2$'
+    why: 'Przez $100$ mnoży się błyskawicznie, a $98$ jest tylko o $2$ mniejsze od $100$.'
+  - eq: '6 \cdot (100 - 2)'
+    op: 'Mnożymy $6$ przez $100$ i przez $2$'
+    why: 'Stosujemy rozdzielność mnożenia względem odejmowania dla obu liczb w nawiasie.'
+  - eq: '6 \cdot 100 - 6 \cdot 2'
+    op: 'Obliczamy oba iloczyny'
+    why: '$6 \cdot 100 = 600$, a $6 \cdot 2 = 12$.'
+  - eq: '600 - 12'
+    op: 'Odejmujemy'
+    why: 'Odejmujemy $12$ od $600$, otrzymując wynik końcowy.'
+  - eq: '6 \cdot 98 = 588'
+result: 'Iloczyn $6 \cdot 98$ wynosi **$588$**.'
+```
 
 ```callout
 kind: definicja
@@ -153,16 +195,35 @@ parts:
     text: 'Wspólny czynnik wyciągamy przed nawias: $a \cdot b + a \cdot c = a \cdot (b + c)$.'
 ```
 
-```steps
-title: Sklejanie prostokątów ze wspólnym czynnikiem
+```derivation
+title: 'Przykład – Sklejanie prostokątów ze wspólnym czynnikiem'
+intro: 'Gdy w dwóch iloczynach powtarza się ten sam czynnik, możemy go wyciągnąć przed nawias – działa to przy dodawaniu i przy odejmowaniu.'
 steps:
-  - icon: 🧩
-    text: 'W wyrażeniu $8 \cdot 17 + 8 \cdot 3$ powtarza się czynnik **8**.'
-  - text: 'Oba prostokąty mają po 8 rzędów. Po sklejeniu razem mają $17 + 3 = 20$ kolumn.'
-  - text: 'Zapisujemy to z nawiasem: $8 \cdot 17 + 8 \cdot 3 = 8 \cdot (17 + 3) = 8 \cdot 20 = \mathbf{160}$.'
-  - title: Działa też z odejmowaniem!
-    text: '$15 \cdot 27 - 15 \cdot 7 = 15 \cdot (27 - 7) = 15 \cdot 20 = \mathbf{300}$. O ile szybciej!'
-done: Super!
+  - label: 'Przykład A – Wspólny czynnik przy dodawaniu'
+    text: 'W obu iloczynach powtarza się czynnik $8$ (liczba rzędów).'
+    eq: '8 \cdot 17 + 8 \cdot 3'
+    op: 'Wyciągamy wspólny czynnik $8$ przed nawias'
+    why: 'Sklejamy dwa prostokąty o tej samej wysokości $8$ w jeden prostokąt o szerokości $17 + 3$.'
+  - eq: '8 \cdot (17 + 3)'
+    op: 'Dodajemy liczby w nawiasie'
+    why: '$17$ i $3$ dają razem okrągłą dwudziestkę.'
+  - eq: '8 \cdot 20'
+    op: 'Mnożymy przez $20$'
+    why: 'Mnożenie przez pełną dziesiątkę wykonujemy w głowie w sekundę.'
+  - eq: '160'
+  - label: 'Przykład B – Wspólny czynnik przy odejmowaniu'
+    text: 'Tu w obu iloczynach powtarza się czynnik $15$.'
+    eq: '15 \cdot 27 - 15 \cdot 7'
+    op: 'Wyciągamy wspólny czynnik $15$ przed nawias'
+    why: 'Od prostokąta $15 \cdot 27$ odcinamy pasek $15 \cdot 7$, więc zostaje szerokość $27 - 7$.'
+  - eq: '15 \cdot (27 - 7)'
+    op: 'Odejmujemy w nawiasie'
+    why: 'Różnica $27 - 7$ daje wygodne, okrągłe $20$.'
+  - eq: '15 \cdot 20'
+    op: 'Mnożymy przez $20$'
+    why: 'Obliczamy gotowy wynik bez męczącego mnożenia dużych liczb.'
+  - eq: '300'
+result: '$8 \cdot 17 + 8 \cdot 3 = 160$ oraz $15 \cdot 27 - 15 \cdot 7 = 300$.'
 ```
 
 Ta zasada jest tajnym silnikiem **mnożenia pisemnego**, które poznasz już w następnej lekcji – tam również mnożymy osobno jedności, dziesiątki i setki, a na końcu dodajemy kawałki!
@@ -182,14 +243,72 @@ pairs:
 title: Zadanie 1 – mnożenie w pamięci z rozbiciem
 prompt: 'Oblicz sprytnie, rozbijając jeden z czynników na sumę albo różnicę: a) $8 \cdot 16$, b) $5 \cdot 43$, c) $9 \cdot 39$, d) $4 \cdot 199$.'
 hint: 'W a) i b) rozbij na dziesiątki i jedności. W c) zapisz $39 = 40 - 1$, a w d) $199 = 200 - 1$.'
-answer: 'a) $8 \cdot (10 + 6) = 80 + 48 = \mathbf{128}$. b) $5 \cdot (40 + 3) = 200 + 15 = \mathbf{215}$. c) $9 \cdot (40 - 1) = 360 - 9 = \mathbf{351}$. d) $4 \cdot (200 - 1) = 800 - 4 = \mathbf{796}$.'
+steps:
+  - label: 'Podpunkt a) – Rozbijamy $16$ na $10 + 6$'
+    eq: '8 \cdot (10 + 6)'
+    op: 'Mnożymy $8$ przez $10$ i przez $6$'
+    why: 'Rozdzielność mnożenia zamienia trudniejszy iloczyn w sumę dwóch prostych.'
+  - eq: '80 + 48'
+    op: 'Dodajemy oba wyniki'
+    why: 'Otrzymujemy wynik podpunktu a).'
+  - eq: '128'
+  - label: 'Podpunkt b) – Rozbijamy $43$ na $40 + 3$'
+    eq: '5 \cdot (40 + 3)'
+    op: 'Mnożymy $5$ przez $40$ i przez $3$'
+    why: 'Oba mnożenia ($5 \cdot 40 = 200$ i $5 \cdot 3 = 15$) liczymy błyskawicznie.'
+  - eq: '200 + 15'
+    op: 'Dodajemy oba wyniki'
+    why: 'Otrzymujemy wynik podpunktu b).'
+  - eq: '215'
+  - label: 'Podpunkt c) – Zapisujemy $39$ jako $40 - 1$'
+    eq: '9 \cdot (40 - 1)'
+    op: 'Mnożymy $9$ przez $40$ i przez $1$'
+    why: 'Liczba $39$ leży tuż przy $40$, więc łatwiej pomnożyć przez $40$ i odjąć $9$.'
+  - eq: '360 - 9'
+    op: 'Odejmujemy'
+    why: 'Otrzymujemy wynik podpunktu c).'
+  - eq: '351'
+  - label: 'Podpunkt d) – Zapisujemy $199$ jako $200 - 1$'
+    eq: '4 \cdot (200 - 1)'
+    op: 'Mnożymy $4$ przez $200$ i przez $1$'
+    why: 'Zamiast mnożyć przez $199$, mnożymy przez okrągłe $200$ i odejmujemy $4$.'
+  - eq: '800 - 4'
+    op: 'Odejmujemy'
+    why: 'Otrzymujemy wynik podpunktu d).'
+  - eq: '796'
+result: 'a) **$128$**, b) **$215$**, c) **$351$**, d) **$796$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – sklej prostokąty
 prompt: 'Oblicz w pamięci, łącząc wyrażenia ze wspólnym czynnikiem: a) $13 \cdot 27 + 13 \cdot 73$, b) $24 \cdot 68 - 24 \cdot 58$, c) $7 \cdot 15 + 7 \cdot 25 + 7 \cdot 10$.'
 hint: 'Wypisz powtarzający się czynnik przed nawias, a pozostałe liczby dodaj lub odejmij w nawiasie.'
-answer: 'a) $13 \cdot (27 + 73) = 13 \cdot 100 = \mathbf{1300}$. b) $24 \cdot (68 - 58) = 24 \cdot 10 = \mathbf{240}$. c) $7 \cdot (15 + 25 + 10) = 7 \cdot 50 = \mathbf{350}$.'
+steps:
+  - label: 'Podpunkt a) – Wspólny czynnik $13$'
+    eq: '13 \cdot (27 + 73)'
+    op: 'Dodajemy liczby w nawiasie'
+    why: '$27 + 73$ daje równą setkę.'
+  - eq: '13 \cdot 100'
+    op: 'Mnożymy przez $100$'
+    why: 'Dopisujemy dwa zera do liczby $13$.'
+  - eq: '1300'
+  - label: 'Podpunkt b) – Wspólny czynnik $24$'
+    eq: '24 \cdot (68 - 58)'
+    op: 'Odejmujemy w nawiasie'
+    why: '$68 - 58$ daje okrągłą dziesiątkę.'
+  - eq: '24 \cdot 10'
+    op: 'Mnożymy przez $10$'
+    why: 'Dopisujemy jedno zero do liczby $24$.'
+  - eq: '240'
+  - label: 'Podpunkt c) – Wspólny czynnik $7$'
+    eq: '7 \cdot (15 + 25 + 10)'
+    op: 'Dodajemy wszystkie trzy liczby w nawiasie'
+    why: '$15 + 25 = 40$, a $40 + 10 = 50$ – dostajemy wygodną pełną dziesiątkę.'
+  - eq: '7 \cdot 50'
+    op: 'Mnożymy przez $50$'
+    why: 'Ponieważ $7 \cdot 5 = 35$, to $7 \cdot 50 = 350$.'
+  - eq: '350'
+result: 'a) **$1300$**, b) **$240$**, c) **$350$**.'
 ```
 
 ## Sprawdź się
@@ -226,7 +345,18 @@ questions:
       - text: '2800'
         feedback: 'Wspólny czynnik 14 bierzemy raz, nie dwa razy!'
       - text: '1000'
-    explanation: '$14 \cdot (36 + 64) = 14 \cdot 100 = 1400$.'
+    explanation: |
+      Wyciągamy wspólny czynnik $14$ przed nawias:
+
+      $$
+      14 \cdot (36 + 64)
+      $$
+
+      Dodajemy liczby w nawiasie i mnożymy przez $100$:
+
+      $$
+      14 \cdot 100 = 1400
+      $$
   - question: 'Które wyrażenia są równe $4 \cdot 18$?'
     multiple: true
     options:
@@ -246,7 +376,18 @@ questions:
         feedback: 'Długopisów też było 7, a nie 1.'
       - text: '60 zł'
       - text: '74 zł'
-    explanation: 'Każdy komplet (zeszyt + długopis) kosztuje $6 + 4 = 10$ zł. Siedem kompletów to $7 \cdot 10 = 70$ zł.'
+    explanation: |
+      Najpierw liczymy koszt jednego kompletu (zeszyt i długopis):
+
+      $$
+      6\text{ zł} + 4\text{ zł} = 10\text{ zł}
+      $$
+
+      Następnie mnożymy koszt kompletu przez $7$:
+
+      $$
+      7 \cdot 10\text{ zł} = 70\text{ zł}
+      $$
 ```
 
 ## Podsumowanie
@@ -254,4 +395,4 @@ questions:
 - **Rozdzielność mnożenia** pozwala rozciąć trudny prostokąt na dwa łatwe: $a \cdot (b + c) = a \cdot b + a \cdot c$ oraz $a \cdot (b - c) = a \cdot b - a \cdot c$.
 - Zawsze mnożymy przez liczbę stojącą przed nawiasem **każdy** składnik w środku.
 - Gdy liczbę blisko pełnej dziesiątki lub setki (np. 19, 49, 98) zapiszemy jako różnicę, mnożenie w pamięci staje się błyskawiczne.
-- Rozdzielność działa też w drugą stronę – dwa iloczyny ze **wspólnym czynnikiem** można skleić: $13 \cdot 27 + 13 \cdot 73 = 13 \cdot (27 + 73) = 1300$.
+- Rozdzielność działa też w drugą stronę – dwa iloczyny ze **wspólnym czynnikiem** można skleić, na przykład $13 \cdot 27 + 13 \cdot 73$ zamieniamy na $13 \cdot (27 + 73)$, czyli $13 \cdot 100 = 1300$.

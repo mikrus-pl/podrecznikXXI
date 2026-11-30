@@ -133,7 +133,18 @@ questions:
         feedback: 'Każda z trzech długości występuje 4 razy, nie 2 razy.'
       - text: '120 cm'
         feedback: 'Tu krawędzie dodajemy, a nie mnożymy ze sobą.'
-    explanation: '$4 \cdot (10 + 4 + 3) = 4 \cdot 17 = 68\text{ cm}$.'
+    explanation: |
+      Każda z trzech różnych długości krawędzi występuje w prostopadłościanie $4$ razy. Najpierw dodajemy te trzy długości:
+
+      $$
+      10 + 4 + 3 = 17\text{ cm}
+      $$
+
+      Następnie mnożymy sumę przez $4$:
+
+      $$
+      4 \cdot 17\text{ cm} = 68\text{ cm}
+      $$
   - question: Szkielet sześcianu zrobiono z drutu o długości $96\text{ cm}$. Jaką długość ma jedna krawędź tego sześcianu?
     options:
       - text: '8 cm'
@@ -207,14 +218,50 @@ questions:
 title: Wyzwanie 1 – kartonowe pudełko Igi
 prompt: 'Iga projektuje pudełko w kształcie prostopadłościanu o wymiarach $10\text{ cm} \times 8\text{ cm} \times 5\text{ cm}$. (a) Podaj wymiary wszystkich trzech par ścian pudełka. (b) Iga chce okleić każdą z 12 krawędzi kolorową taśmą. Ile centymetrów taśmy potrzebuje? (c) Ile skrzydełek do klejenia powinna dorysować na siatce tego pudełka?'
 hint: '(a) Połącz wymiary 10, 8 i 5 w trzy różne pary. (b) Każda z trzech długości występuje 4 razy. (c) Odejmij od 12 krawędzi 5 zgięć.'
-answer: '(a) Trzy pary ścian to: dwie ściany $10\text{ cm} \times 8\text{ cm}$, dwie $10\text{ cm} \times 5\text{ cm}$ oraz dwie $8\text{ cm} \times 5\text{ cm}$. (b) Suma długości krawędzi: $4 \cdot (10 + 8 + 5) = 4 \cdot 23 = 92\text{ cm}$ (sprawdzenie: $40 + 32 + 20 = 92\text{ cm}$). (c) Na siatce zostaje 5 zgięć, więc potrzeba dokładnie $12 - 5 = 7$ skrzydełek do klejenia.'
+steps:
+  - label: 'Podpunkt (a) – Trzy pary jednakowych ścian'
+    text: 'Łączymy wymiary $10\text{ cm}$, $8\text{ cm}$ i $5\text{ cm}$ w trzy różne pary:'
+    eq: '\begin{aligned} &2\text{ ściany: } 10\text{ cm} \times 8\text{ cm} \\ &2\text{ ściany: } 10\text{ cm} \times 5\text{ cm} \\ &2\text{ ściany: } 8\text{ cm} \times 5\text{ cm} \end{aligned}'
+    op: 'Przechodzimy do podpunktu (b) – dodajemy trzy różne długości krawędzi'
+    why: 'W prostopadłościanie po $4$ krawędzie mają każdą z trzech długości, więc najwygodniej dodać $10$, $8$ i $5$, a potem pomnożyć wynik przez $4$.'
+  - label: 'Podpunkt (b) – Suma trzech różnych krawędzi'
+    eq: '10\text{ cm} + 8\text{ cm} + 5\text{ cm} = 23\text{ cm}'
+    op: 'Mnożymy tę sumę przez $4$'
+    why: 'Każda z trzech długości występuje w prostopadłościanie dokładnie cztery razy ($4 \cdot 3 = 12$ krawędzi).'
+  - label: 'Podpunkt (b) – Całkowita długość taśmy'
+    eq: '4 \cdot 23\text{ cm} = 92\text{ cm}'
+    note: 'Sprawdzenie osobno: $40\text{ cm} + 32\text{ cm} + 20\text{ cm} = 92\text{ cm}$.'
+    op: 'Przechodzimy do podpunktu (c) – obliczamy liczbę skrzydełek na siatce'
+    why: 'Siatka łączy $6$ ścian za pomocą $5$ zgięć, a pozostałe krawędzie trzeba skleić skrzydełkami.'
+  - label: 'Podpunkt (c) – Liczba skrzydełek do klejenia'
+    eq: '12 - 5 = 7'
+result: '(a) Pary ścian: $10 \times 8\text{ cm}$, $10 \times 5\text{ cm}$ i $8 \times 5\text{ cm}$; (b) potrzeba **$92\text{ cm}$** taśmy; (c) trzeba dorysować **$7$ skrzydełek**.'
 ```
 
 ```reveal
 title: Wyzwanie 2 – schodkowy zamek Franka
 prompt: 'Franek zapisał swoją budowlę z kostek na planie z góry ($3 \times 3$ pola): rząd tylny: 3, 3, 2; rząd środkowy: 3, 2, 1; rząd przedni: 2, 1, 1. (a) Policz wszystkie kostki dwiema metodami: kolumnami i warstwami. (b) Ile kostek musi dołożyć Franek, aby jego zamek zamienił się w pełny sześcian $3 \times 3 \times 3$?'
 hint: 'W metodzie warstw policz, ile pól ma wysokość co najmniej 1 (parter), co najmniej 2 (1. piętro) oraz równą 3 (2. piętro).'
-answer: '(a) **Kolumnami**: $(3 + 3 + 2) + (3 + 2 + 1) + (2 + 1 + 1) = 8 + 6 + 4 = 18$ kostek. **Warstwami**: na parterze stoi 9 kostek (wszystkie pola są zajęte), na 1. piętrze stoi 6 kostek (pola z liczbami 2 lub 3), na 2. piętrze stoją 3 kostki (trzy pola z trójkami). Razem: $9 + 6 + 3 = 18$ kostek. (b) Pełny sześcian $3 \times 3 \times 3$ ma 27 kostek, więc Franek musi dołożyć $27 - 18 = 9$ kostek.'
+steps:
+  - label: 'Podpunkt (a) – Liczenie kolumnami (rzędami z planu)'
+    text: 'Dodajemy liczby kostek w każdym z trzech rzędów planu:'
+    eq: '\begin{aligned} \text{rząd tylny: } & 3 + 3 + 2 = 8 \\ \text{rząd środkowy: } & 3 + 2 + 1 = 6 \\ \text{rząd przedni: } & 2 + 1 + 1 = 4 \end{aligned}'
+    op: 'Sumujemy wyniki ze wszystkich trzech rzędów'
+    why: 'Każda kolumna stoi na innym polu planu, więc suma rzędów daje łączną liczbę kostek.'
+  - eq: '8 + 6 + 4 = 18'
+    op: 'Sprawdzamy wynik drugą metodą – warstwami (piętrami)'
+    why: 'Na parterze stoi $9$ kostek (wszystkie pola), na $1.$ piętrze $6$ kostek (pola z $2$ lub $3$), a na $2.$ piętrze $3$ kostki (pola z $3$).'
+  - label: 'Podpunkt (a) – Liczenie warstwami'
+    eq: '9 + 6 + 3 = 18'
+    note: 'Obie metody dały dokładnie ten sam wynik: $18$ kostek!'
+    op: 'Przechodzimy do podpunktu (b) – obliczamy liczbę kostek w pełnym sześcianie'
+    why: 'Żeby obliczyć brakujące kostki, najpierw wyznaczamy pojemność pełnego sześcianu $3 \times 3 \times 3$.'
+  - label: 'Podpunkt (b) – Pełny sześcian $3 \times 3 \times 3$'
+    eq: '3 \cdot 3 \cdot 3 = 27'
+    op: 'Odejmujemy kostki, które już stoją w zamku'
+    why: 'Różnica wskaże, ile kostek musi jeszcze dołożyć Franek.'
+  - eq: '27 - 18 = 9'
+result: '(a) Zamek składa się z **$18$ kostek** (zarówno kolumnami, jak i warstwami). (b) Do pełnego sześcianu $3 \times 3 \times 3$ Franek musi dołożyć **$9$ kostek**.'
 ```
 
 ## Podsumowanie

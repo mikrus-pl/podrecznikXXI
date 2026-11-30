@@ -208,7 +208,10 @@ kind: definicja
 title: Wielokrotność liczby naturalnej
 text: |
   **Wielokrotnością** liczby naturalnej $a$ jest każda liczba, którą można otrzymać, mnożąc $a$ przez liczbę naturalną:
-  $$0 \cdot a, \quad 1 \cdot a, \quad 2 \cdot a, \quad 3 \cdot a, \quad 4 \cdot a, \ \dots$$
+
+  $$
+  0 \cdot a, \quad 1 \cdot a, \quad 2 \cdot a, \quad 3 \cdot a, \quad 4 \cdot a, \ \dots
+  $$
 
   Liczba $0$ jest wielokrotnością każdej liczby naturalnej (bo $0 = 0 \cdot a$). W zadaniach szkolnych bardzo często pytamy jednak o **dodatnie wielokrotności** (odpowiadające co najmniej jednej paczce), dlatego zawsze warto uważnie czytać polecenie!
 ```

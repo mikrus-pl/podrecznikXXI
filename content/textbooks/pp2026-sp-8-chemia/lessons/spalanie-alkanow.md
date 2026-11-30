@@ -123,13 +123,27 @@ steps:
 done: Znam metodę C → H → O i trik × 2!
 ```
 
-Ten sam trik z mnożeniem przez 2 działa za każdym razem, gdy po prawej stronie wyjdzie nieparzysta liczba atomów tlenu – na przykład w spalaniu całkowitym butanu ($\text{C}_4\text{H}_{10}$):
-- etap pośredni dla 1 cząsteczki: $\text{C}_4\text{H}_{10} + \frac{13}{2}\ \text{O}_2 \to \text{4 CO}_2 + \text{5 H}_2\text{O}$ (po prawej: $4 \cdot 2 + 5 \cdot 1 = 13$ atomów O),
-- po pomnożeniu wszystkich współczynników przez 2 otrzymujemy ostateczne, całkowitoliczbowe równanie:
-
-$$
-\text{2 C}_4\text{H}_{10} + \text{13 O}_2 \to \text{8 CO}_2 + \text{10 H}_2\text{O}
-$$
+```derivation
+title: 'Przykład – Bilansowanie spalania całkowitego butanu (C₄H₁₀) z trikiem × 2'
+intro: 'Ten sam trik z mnożeniem przez $2$ działa za każdym razem, gdy po prawej stronie wychodzi nieparzysta liczba atomów tlenu.'
+steps:
+  - label: 'Krok 1 – Wzory substratów i produktów'
+    eq: '\text{C}_4\text{H}_{10} + \text{O}_2 \to \text{CO}_2 + \text{H}_2\text{O}'
+    op: 'Uzgadniamy węgiel ($4\,\text{CO}_2$) oraz wodór ($10 : 2 = 5$, czyli $5\,\text{H}_2\text{O}$)'
+    why: 'Zaczynamy zawsze od węgla i wodoru, bo każdy z nich występuje tylko w jednym produkcie.'
+  - label: 'Krok 2 – Zbilansowane atomy C i H'
+    eq: '\text{C}_4\text{H}_{10} + ?\,\text{O}_2 \to 4\,\text{CO}_2 + 5\,\text{H}_2\text{O}'
+    op: 'Liczymy atomy tlenu po prawej stronie: $4 \cdot 2 + 5 \cdot 1 = 13$'
+    why: 'Liczba $13$ jest nieparzysta, a w jednej cząsteczce $\text{O}_2$ są $2$ atomy tlenu, więc chwilowo wpisujemy ułamek $\frac{13}{2}$.'
+  - label: 'Krok 3 – Etap pośredni z ułamkiem przed $\text{O}_2$'
+    eq: '\text{C}_4\text{H}_{10} + \frac{13}{2}\,\text{O}_2 \to 4\,\text{CO}_2 + 5\,\text{H}_2\text{O}'
+    op: 'Mnożymy wszystkie współczynniki całego równania przez $2$'
+    why: 'W równaniach cząsteczkowych używamy najmniejszych liczb całkowitych – pomnożenie przez $2$ likwiduje ułamek $\frac{13}{2}$.'
+  - label: 'Krok 4 – Ostateczne zbilansowane równanie'
+    eq: '2\,\text{C}_4\text{H}_{10} + 13\,\text{O}_2 \to 8\,\text{CO}_2 + 10\,\text{H}_2\text{O}'
+    note: 'Sprawdzenie: $\text{C}$: $8 = 8$; $\text{H}$: $20 = 20$; $\text{O}$: $13 \cdot 2 = 26$ oraz $8 \cdot 2 + 10 \cdot 1 = 26$.'
+result: 'Poprawne równanie spalania całkowitego butanu to **$2\,\text{C}_4\text{H}_{10} + 13\,\text{O}_2 \to 8\,\text{CO}_2 + 10\,\text{H}_2\text{O}$**.'
+```
 
 ## Kompletna tablica równań spalania metanu, etanu, propanu i butanu
 
@@ -173,9 +187,9 @@ done: Wszystkie trzy produkty zidentyfikowane!
 kind: zapamietaj
 title: Trzy znaki rozpoznawcze produktów spalania
 text: |
-  - **Zaparowane ścianki chłodnego szkła** $\implies$ powstała **woda ($\text{H}_2\text{O}$)**.
-  - **Zmętnienie klarownej wody wapiennej** $\implies$ powstał **tlenek węgla(IV) ($\text{CO}_2$)**.
-  - **Czarny nalot na chłodnej porcelanie** $\implies$ powstał **węgiel / sadza ($\text{C}$)** (znak spalania niecałkowitego!).
+  - **Zaparowane ścianki chłodnego szkła** → powstała **woda ($\text{H}_2\text{O}$)**.
+  - **Zmętnienie klarownej wody wapiennej** → powstał **tlenek węgla(IV) ($\text{CO}_2$)**.
+  - **Czarny nalot na chłodnej porcelanie** → powstał **węgiel / sadza ($\text{C}$)** (znak spalania niecałkowitego!).
 ```
 
 ## Poćwicz w praktyce
@@ -193,30 +207,43 @@ pairs:
 title: Zadanie 1 – Zbilansuj półspalanie propanu krok po kroku
 prompt: 'Zapisz zbilansowane równanie reakcji **półspalania** (spalania niecałkowitego do $\text{CO}$) **propanu** ($\text{C}_3\text{H}_8$). Sprawdź bilans atomów C, H i O po obu stronach równania.'
 hint: 'Zacznij od jednej cząsteczki $\text{C}_3\text{H}_8$, dopasuj współczynniki przed $\text{CO}$ oraz $\text{H}_2\text{O}$, policz atomy tlenu po prawej stronie i użyj triku z mnożeniem przez 2!'
-answer: |
-  **Krok 1:** Zapisujemy substraty i produkty: $\text{C}_3\text{H}_8 + \text{O}_2 \to \text{CO} + \text{H}_2\text{O}$.
-
-  **Krok 2:** Uzgadniamy węgiel (3 atomy C $\implies \text{3 CO}$) i wodór (8 atomów H $\implies \text{4 H}_2\text{O}$):
-  $\text{C}_3\text{H}_8 + \text{? O}_2 \to \text{3 CO} + \text{4 H}_2\text{O}$.
-
-  **Krok 3:** Liczymy atomy tlenu po prawej stronie: $3 \cdot 1 + 4 \cdot 1 = 7$ atomów O (liczba nieparzysta $\implies \frac{7}{2}\ \text{O}_2$).
-
-  **Krok 4:** Mnożymy całe równanie przez 2:
-  **$\text{2 C}_3\text{H}_8 + \text{7 O}_2 \to \text{6 CO} + \text{8 H}_2\text{O}$**.
-
-  **Sprawdzenie:** C: $2 \cdot 3 = 6$ (lewa) i $6$ (prawa); H: $2 \cdot 8 = 16$ (lewa) i $8 \cdot 2 = 16$ (prawa); O: $7 \cdot 2 = 14$ (lewa) i $6 \cdot 1 + 8 \cdot 1 = 14$ (prawa).
+steps:
+  - label: 'Krok 1 – Wzory substratów i produktów'
+    eq: '\text{C}_3\text{H}_8 + \text{O}_2 \to \text{CO} + \text{H}_2\text{O}'
+    op: 'Uzgadniamy węgiel ($3\,\text{CO}$) oraz wodór ($8 : 2 = 4$, czyli $4\,\text{H}_2\text{O}$)'
+    why: 'W półspalaniu węgiel przechodzi w tlenek węgla(II) ($\text{CO}$), a kolejność $\text{C} \to \text{H} \to \text{O}$ pozwala zostawić tlen na sam koniec.'
+  - label: 'Krok 2 – Zbilansowane atomy C i H'
+    eq: '\text{C}_3\text{H}_8 + ?\,\text{O}_2 \to 3\,\text{CO} + 4\,\text{H}_2\text{O}'
+    op: 'Liczymy atomy tlenu po prawej stronie: $3 \cdot 1 + 4 \cdot 1 = 7$'
+    why: 'Ponieważ $7$ jest liczbą nieparzystą, dla jednej cząsteczki propanu potrzeba chwilowo ułamka $\frac{7}{2}$ przed $\text{O}_2$.'
+  - label: 'Krok 3 – Etap pośredni z ułamkiem przed $\text{O}_2$'
+    eq: '\text{C}_3\text{H}_8 + \frac{7}{2}\,\text{O}_2 \to 3\,\text{CO} + 4\,\text{H}_2\text{O}'
+    op: 'Mnożymy wszystkie współczynniki całego równania przez $2$'
+    why: 'Pozbywamy się ułamka $\frac{7}{2}$, aby wszystkie współczynniki były najmniejszymi liczbami całkowitymi.'
+  - label: 'Krok 4 – Zbilansowane równanie półspalania propanu'
+    eq: '2\,\text{C}_3\text{H}_8 + 7\,\text{O}_2 \to 6\,\text{CO} + 8\,\text{H}_2\text{O}'
+    note: 'Sprawdzenie: $\text{C}$: $2 \cdot 3 = 6$ (lewa) i $6$ (prawa); $\text{H}$: $2 \cdot 8 = 16$ (lewa) i $8 \cdot 2 = 16$ (prawa); $\text{O}$: $7 \cdot 2 = 14$ (lewa) i $6 \cdot 1 + 8 \cdot 1 = 14$ (prawa).'
+result: 'Zbilansowane równanie półspalania propanu to **$2\,\text{C}_3\text{H}_8 + 7\,\text{O}_2 \to 6\,\text{CO} + 8\,\text{H}_2\text{O}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – Spalanie niecałkowite kopcące butanu
 prompt: 'Zapisz zbilansowane równanie spalania niecałkowitego **butanu** ($\text{C}_4\text{H}_{10}$), w wyniku którego powstaje sadza ($\text{C}$) i woda.'
 hint: 'Dla jednej cząsteczki butanu otrzymasz $\text{4 C}$ i $\text{5 H}_2\text{O}$. Ile atomów tlenu jest w $\text{5 H}_2\text{O}$?'
-answer: |
-  Dla 1 cząsteczki $\text{C}_4\text{H}_{10}$ mamy po prawej stronie $\text{4 C} + \text{5 H}_2\text{O}$, czyli **5 atomów tlenu** (nieparzysta liczba $\implies \frac{5}{2}\ \text{O}_2$). Po pomnożeniu wszystkich współczynników przez 2 dostajemy:
-
-  **$\text{2 C}_4\text{H}_{10} + \text{5 O}_2 \to \text{8 C} + \text{10 H}_2\text{O}$**.
-
-  Sprawdzenie: C: $8 = 8$; H: $20 = 20$; O: $5 \cdot 2 = 10$ oraz $10 \cdot 1 = 10$.
+steps:
+  - label: 'Krok 1 – Wzory substratów i produktów'
+    eq: '\text{C}_4\text{H}_{10} + \text{O}_2 \to \text{C} + \text{H}_2\text{O}'
+    op: 'Dobieramy współczynniki dla węgla ($4\,\text{C}$) oraz wodoru ($5\,\text{H}_2\text{O}$)'
+    why: 'Jedna cząsteczka butanu zawiera $4$ atomy $\text{C}$ oraz $10$ atomów $\text{H}$, co daje dokładnie $5$ cząsteczek wody.'
+  - label: 'Krok 2 – Etap pośredni z ułamkiem przed $\text{O}_2$'
+    text: 'Po prawej stronie jest $5$ atomów tlenu (w $5\,\text{H}_2\text{O}$), czyli liczba nieparzysta:'
+    eq: '\text{C}_4\text{H}_{10} + \frac{5}{2}\,\text{O}_2 \to 4\,\text{C} + 5\,\text{H}_2\text{O}'
+    op: 'Mnożymy wszystkie współczynniki całego równania przez $2$'
+    why: 'Mnożenie przez $2$ zamienia ułamek $\frac{5}{2}$ na liczbę całkowitą $5$.'
+  - label: 'Krok 3 – Zbilansowane równanie spalania butanu do sadzy'
+    eq: '2\,\text{C}_4\text{H}_{10} + 5\,\text{O}_2 \to 8\,\text{C} + 10\,\text{H}_2\text{O}'
+    note: 'Sprawdzenie: $\text{C}$: $8 = 8$; $\text{H}$: $20 = 20$; $\text{O}$: $5 \cdot 2 = 10$ oraz $10 \cdot 1 = 10$.'
+result: 'Zbilansowane równanie spalania niecałkowitego butanu to **$2\,\text{C}_4\text{H}_{10} + 5\,\text{O}_2 \to 8\,\text{C} + 10\,\text{H}_2\text{O}$**.'
 ```
 
 ## Sprawdź się
@@ -276,7 +303,7 @@ questions:
 
 ## Podsumowanie
 
-- Zależnie od dostępu tlenu alkany ulegają trzem rodzajom spalania: **całkowitemu** (dużo tlenu $\implies \text{CO}_2 + \text{H}_2\text{O}$, niebieski płomień), **półspalaniu** (mało tlenu $\implies \text{CO} + \text{H}_2\text{O}$, groźny czad) oraz **niecałkowitemu kopcącemu** (bardzo mało tlenu $\implies \text{C} + \text{H}_2\text{O}$, żółty płomień i sadza).
+- Zależnie od dostępu tlenu alkany ulegają trzem rodzajom spalania: **całkowitemu** (dużo tlenu → $\text{CO}_2 + \text{H}_2\text{O}$, niebieski płomień), **półspalaniu** (mało tlenu → $\text{CO} + \text{H}_2\text{O}$, groźny czad) oraz **niecałkowitemu kopcącemu** (bardzo mało tlenu → $\text{C} + \text{H}_2\text{O}$, żółty płomień i sadza).
 - Równania spalania alkanów bilansujemy zawsze w kolejności **C $\to$ H $\to$ O**. Jeśli po prawej stronie wyjdzie nieparzysta liczba atomów tlenu, zapisujemy ułamek przed $\text{O}_2$ i **mnożymy wszystkie współczynniki przez 2** (np. $\text{2 C}_2\text{H}_6 + \text{7 O}_2 \to \text{4 CO}_2 + \text{6 H}_2\text{O}$ oraz $\text{2 C}_4\text{H}_{10} + \text{13 O}_2 \to \text{8 CO}_2 + \text{10 H}_2\text{O}$).
 - Produkty spalania węglowodorów rozpoznajemy trzema prostymi próbami: zaparowana chłodna ścianka szkła świadczy o obecności **$\text{H}_2\text{O}$**, zmętnienie wody wapiennej o obecności **$\text{CO}_2$**, a czarny nalot na porcelanie o obecności **sadzy ($\text{C}$)**.
 - Żółty, kopcący płomień w domowych urządzeniach gazowych jest zawsze sygnałem alarmowym świadczącym o niedoborze powietrza i ryzyku powstawania śmiertelnie trującego czadu ($\text{CO}$).

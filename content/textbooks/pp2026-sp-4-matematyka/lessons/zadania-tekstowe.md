@@ -81,10 +81,32 @@ steps:
   - icon: ✏️
     text: '**Krok 2 – Narysuj prosty schemat paskowy.** Pasek klas I–III ma długość 245. Pasek klas IV–VI jest dłuższy o 68. Pasek dorosłych jest krótszy od paska IV–VI o 95. Z boku stawiamy dużą klamrę ze znakiem zapytania – szukamy sumy wszystkich trzech pasków!'
   - icon: 📋
-    text: '**Krok 3 – Ułóż plan i policz po kolei.** (1) Liczba uczniów z klas IV–VI: $245 + 68 = 313$. (2) Liczba dorosłych: $313 - 95 = 218$. (3) Wszyscy uczestnicy razem: $245 + 313 + 218 = 776$.'
+    text: '**Krok 3 – Ułóż plan i policz po kolei.** Najpierw liczymy uczniów klas IV–VI, potem dorosłych, a na końcu sumę wszystkich trzech grup (sprawdź pełne obliczenia poniżej!).'
   - icon: ✅
-    text: '**Krok 4 – Sprawdź sens i napisz odpowiedź.** Oszacowanie: $250 + 300 + 220 = 770$ – wynik **776** ma pełny sens! Zapisujemy pełną odpowiedź: „W biegu wystartowało łącznie 776 uczestników”.'
+    text: '**Krok 4 – Sprawdź sens i napisz odpowiedź.** Oszacowanie daje $770$, więc wynik **776** ma pełny sens! Zapisujemy pełną odpowiedź: „W biegu wystartowało łącznie 776 uczestników”.'
 done: Cztery kroki działają w każdym zadaniu!
+```
+
+```derivation
+title: Przykład – Plan obliczeń i sprawdzenie dla biegu charytatywnego
+intro: 'Z treści zadania wiemy: klasy I–III to $245$ osób, klasy IV–VI to o $68$ więcej, a dorośli to o $95$ mniej niż klasy IV–VI. Każdy krok podpisujemy krótkim zdaniem.'
+steps:
+  - label: 'Krok 1 – Uczniowie klas IV–VI'
+    eq: '245 + 68 = 313'
+    op: 'Obliczamy liczbę dorosłych (o $95$ mniej niż uczniów klas IV–VI)'
+    why: 'W treści porównano dorosłych właśnie z klasami IV–VI, dlatego najpierw musieliśmy wyznaczyć liczbę $313$.'
+  - label: 'Krok 2 – Dorośli'
+    eq: '313 - 95 = 218'
+    op: 'Dodajemy wszystkie trzy grupy uczestników'
+    why: 'Pytanie dotyczy łącznej liczby wszystkich biegaczy, więc sumujemy klasy I–III, klasy IV–VI oraz dorosłych.'
+  - label: 'Krok 3 – Wszyscy uczestnicy razem'
+    eq: '245 + 313 + 218 = 776'
+    op: 'Sprawdzamy sens wyniku szybkim oszacowaniem'
+    why: 'Zaokrąglamy każdą liczbę ($245 \approx 250$, $313 \approx 300$, $218 \approx 220$), żeby sprawdzić, czy nie popełniono dużego błędu.'
+  - label: 'Krok 4 – Sprawdzenie oszacowaniem'
+    eq: '250 + 300 + 220 = 770'
+    note: 'Oszacowanie $770$ jest bardzo bliskie dokładnemu wynikowi $776$ – obliczenia mają pełny sens.'
+result: 'W biegu charytatywnym wystartowało łącznie **$776$ uczestników**.'
 ```
 
 ```callout
@@ -138,13 +160,27 @@ items:
 title: Zadanie 1 – autobus pełen danych
 prompt: 'Autobus linii 154 wyjechał o godzinie 8:00 z zajezdni z 42 pasażerami. Na pierwszym przystanku wysiadło 14 osób, a wsiadło 9. Na drugim przystanku wysiadło 11 osób, a wsiadło 16. Ilu pasażerów pojechało dalej? Wskaż w treści dane zbędne.'
 hint: 'Które liczby w tekście są tylko nazwą albo porą dnia, a nie liczbą osób?'
-answer: |
-  - **Dane zbędne:** numer linii (**154**) oraz godzina odjazdu (**8:00**).
-  - **Plan i obliczenia:**
-    1. Po pierwszym przystanku: $42 - 14 + 9 = 28 + 9 = 37$ pasażerów.
-    2. Po drugim przystanku: $37 - 11 + 16 = 26 + 16 = 42$ pasażerów.
-  - **Sprawdzenie sprytnym sposobem:** łącznie wysiadło $14 + 11 = 25$ osób, a wsiadło $9 + 16 = 25$ osób! Tyle samo wysiadło, co wsiadło, więc w autobusie nadal są **42 osoby**.
-  - **Odpowiedź:** Dalej pojechało 42 pasażerów.
+intro: '**Dane zbędne:** numer linii (**154**) oraz godzina odjazdu (**8:00**) – nie wpływają na liczbę pasażerów.'
+steps:
+  - label: 'Krok 1 – Pierwszy przystanek (wysiada $14$ osób)'
+    text: 'Od początkowych $42$ pasażerów odejmujemy osoby, które wysiadły.'
+    eq: '42 - 14 = 28'
+    op: 'Dodajemy $9$ osób, które wsiadły na pierwszym przystanku'
+    why: 'Po wysiadaniu zostało $28$ pasażerów, a teraz dosiadają się nowi.'
+  - eq: '28 + 9 = 37'
+    op: 'Przechodzimy do drugiego przystanku (wysiada $11$ osób)'
+    why: 'Do drugiego przystanku dojechało $37$ osób – odejmujemy wysiadających.'
+  - label: 'Krok 2 – Drugi przystanek (wysiada $11$ osób)'
+    eq: '37 - 11 = 26'
+    op: 'Dodajemy $16$ osób, które wsiadły na drugim przystanku'
+    why: 'Po wysiadaniu zostało $26$ osób, a wsiadło $16$ nowych.'
+  - eq: '26 + 16 = 42'
+    op: 'Sprawdzamy wynik sprytnym sposobem'
+    why: 'Porównujemy łączną liczbę osób, które wysiadły ($14 + 11 = 25$), z łączną liczbą osób, które wsiadły ($9 + 16 = 25$).'
+  - label: 'Krok 3 – Sprawdzenie'
+    eq: '14 + 11 = 9 + 16'
+    note: 'Tyle samo osób wysiadło ($25$), co wsiadło ($25$), więc w autobusie nadal są $42$ osoby!'
+result: 'Dalej pojechało **$42$ pasażerów**. Dane zbędne to numer linii ($154$) i godzina odjazdu ($8:00$).'
 ```
 
 Do zadania 2 przyda się rysunek – zbuduj go i spróbuj policzyć w zeszycie, zanim przejdziesz do dwóch ostatnich kroków.
@@ -190,27 +226,49 @@ parts:
 title: Zadanie 2 – regał w bibliotece
 prompt: 'W szkolnej bibliotece na górnej półce stoi 86 książek. Na środkowej półce jest o 19 książek mniej niż na górnej, a na dolnej półce stoi dokładnie tyle książek, ile na górnej i środkowej razem. Ile książek stoi na wszystkich trzech półkach?'
 hint: 'Zrób trzy paski (górna, środkowa, dolna). Policz najpierw środkową, potem dolną, a na końcu dodaj wszystkie trzy.'
-answer: |
-  **Plan i obliczenia:**
-  1. Liczba książek na środkowej półce: $86 - 19 = 67$.
-  2. Liczba książek na dolnej półce (górna + środkowa): $86 + 67 = 153$.
-  3. Wszystkie książki razem: $86 + 67 + 153 = 153 + 153 = 306$.
-
-  **Sprawdzenie oszacowaniem:** górna ok. 90, środkowa ok. 70, dolna ok. 160; razem ok. $90 + 70 + 160 = 320$ (blisko 306 – ma sens!).
-  **Odpowiedź:** Na wszystkich trzech półkach stoi łącznie **306 książek**.
+steps:
+  - label: 'Krok 1 – Środkowa półka'
+    text: 'Na środkowej półce jest o $19$ książek mniej niż na górnej ($86$).'
+    eq: '86 - 19 = 67'
+    op: 'Obliczamy liczbę książek na dolnej półce'
+    why: 'Na dolnej półce stoi tyle książek, ile na górnej i środkowej razem, więc dodajemy oba wyniki.'
+  - label: 'Krok 2 – Dolna półka'
+    eq: '86 + 67 = 153'
+    op: 'Dodajemy książki ze wszystkich trzech półek'
+    why: 'Pytanie dotyczy wszystkich trzech półek łącznie.'
+  - label: 'Krok 3 – Wszystkie półki razem'
+    eq: '86 + 67 + 153'
+    op: 'Podstawiamy już obliczoną sumę $86 + 67 = 153$'
+    why: 'Nie musimy dodawać dwóch pierwszych liczb po raz drugi – wiemy już, że razem dają $153$.'
+  - eq: '153 + 153 = 306'
+    op: 'Sprawdzamy wynik przez oszacowanie'
+    why: 'Zaokrąglamy liczby: górna ok. $90$, środkowa ok. $70$, dolna ok. $160$.'
+  - label: 'Krok 4 – Sprawdzenie oszacowaniem'
+    eq: '90 + 70 + 160 = 320'
+    note: 'Oszacowanie $320$ jest blisko wyniku $306$, więc odpowiedź ma sens.'
+result: 'Na wszystkich trzech półkach stoi łącznie **$306$ książek**.'
 ```
 
 ```reveal
 title: Zadanie 3 – czego brakuje w zadaniu?
 prompt: 'Przeczytaj treść: „Kacper kupił w księgarni książkę za 34 zł i komiks. Zapłacił banknotem 100 zł. Ile reszty otrzymał?”. (a) Wyjaśnij, dlaczego nie da się rozwiązać tego zadania. (b) Dopisz brakujące zdanie: „Komiks był o 8 zł tańszy od książki” i rozwiąż zadanie do końca.'
 hint: 'Sprawdź, co musisz wiedzieć, żeby policzyć łączną cenę zakupów.'
-answer: |
-  - **(a)** Brakuje informacji o **cenie komiksu** – bez niej nie znamy łącznej kwoty zakupów.
-  - **(b)** Z dopisaną informacją:
-    1. Cena komiksu: $34 - 8 = 26$ zł.
-    2. Łączna cena zakupów: $34 + 26 = 60$ zł.
-    3. Reszta ze 100 zł: $100 - 60 = 40$ zł.
-  - **Odpowiedź:** Kacper otrzymał **40 zł** reszty.
+intro: '**(a)** Brakuje informacji o **cenie komiksu** – bez niej nie znamy łącznej kwoty zakupów. Poniżej rozwiązanie punktu **(b)** po dopisaniu brakującego zdania.'
+steps:
+  - label: 'Krok 1 – Cena komiksu'
+    text: 'Komiks był o $8\text{ zł}$ tańszy od książki za $34\text{ zł}$.'
+    eq: '34 - 8 = 26'
+    note: 'Komiks kosztował $26\text{ zł}$.'
+    op: 'Obliczamy łączną cenę obu zakupów'
+    why: 'Aby policzyć resztę ze $100\text{ zł}$, musimy najpierw dodać cenę książki i cenę komiksu.'
+  - label: 'Krok 2 – Łączna cena zakupów'
+    eq: '34 + 26 = 60'
+    note: 'Zakupy kosztowały razem $60\text{ zł}$.'
+    op: 'Odejmujemy koszt zakupów od banknotu $100\text{ zł}$'
+    why: 'Reszta to kwota, która zostaje ze $100\text{ zł}$ po opłaceniu rachunku.'
+  - label: 'Krok 3 – Reszta ze $100\text{ zł}$'
+    eq: '100 - 60 = 40'
+result: 'Kacper otrzymał **$40\text{ zł}$** reszty.'
 ```
 
 ## Sprawdź się
@@ -238,7 +296,18 @@ questions:
         feedback: '34 to liczba grusz – brakuje jeszcze kroku ze śliwami.'
       - text: '25'
         feedback: 'Śliw jest o 9 WIĘCEJ niż grusz (34 + 9), nie mniej.'
-    explanation: 'Krok 1 – grusze: 48 − 14 = 34. Krok 2 – śliwy: 34 + 9 = 43.'
+    explanation: |
+      Krok 1 – liczba grusz (o $14$ mniej niż jabłoni):
+
+      $$
+      48 - 14 = 34
+      $$
+
+      Krok 2 – liczba śliw (o $9$ więcej niż grusz):
+
+      $$
+      34 + 9 = 43
+      $$
   - question: 'Lena rozwiązywała zadanie: „W zbiorniku było 450 l wody. Zużyto 175 l, a potem dolano 90 l. Ile wody jest teraz w zbiorniku?”. Wyszło jej 715 l. Jak od razu rozpoznać, że popełniła błąd?'
     options:
       - text: 'Zużyto więcej wody niż dolano, więc w zbiorniku musi być mniej niż 450 l!'
@@ -247,7 +316,18 @@ questions:
         feedback: 'W wyniku może być piątka na końcu, bo 175 kończy się na 5 – tu problem polega na tym, że wynik jest za duży!'
       - text: 'Wynik zawsze musi być mniejszy niż 200.'
       - text: 'Nie da się tego ocenić bez dokładnego liczenia.'
-    explanation: 'Ubyło 175 l, a przybyło tylko 90 l, więc wody musi być mniej niż na początku (450 l). Dokładny wynik: 450 − 175 + 90 = 365 l.'
+    explanation: |
+      Ubyło $175\text{ l}$, a przybyło tylko $90\text{ l}$, więc wody musi być mniej niż na początku ($450\text{ l}$). Dokładny rachunek krok po kroku:
+
+      $$
+      450 - 175 = 275
+      $$
+
+      $$
+      275 + 90 = 365
+      $$
+
+      W zbiorniku zostało $365\text{ l}$ wody.
   - question: 'Jaką pierwszą czynność warto zrobić po przeczytaniu trudnego zadania tekstowego?'
     options:
       - text: 'Wypisać potrzebne dane, podkreślić pytanie i narysować prosty schemat.'
@@ -267,7 +347,20 @@ questions:
       - text: '51'
         feedback: 'W IV b jest o 3 uczniów MNIEJ (24 − 3 = 21), nie więcej.'
       - text: '48'
-    explanation: 'Krok 1 – klasa IV b: 24 − 3 = 21. Krok 2 – obie klasy razem: 24 + 21 = 45 uczniów.'
+    explanation: |
+      Krok 1 – liczba uczniów w klasie IV b:
+
+      $$
+      24 - 3 = 21
+      $$
+
+      Krok 2 – obie klasy razem:
+
+      $$
+      24 + 21 = 45
+      $$
+
+      W obu klasach uczy się łącznie $45$ uczniów.
 ```
 
 ## Podsumowanie

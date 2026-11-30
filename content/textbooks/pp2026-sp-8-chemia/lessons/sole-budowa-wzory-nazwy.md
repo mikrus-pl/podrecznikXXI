@@ -195,7 +195,7 @@ steps:
   - icon: 4️⃣
     title: Sprawdź, czy indeksy można skrócić!
     text: 'Liczby $2$ i $3$ nie dzielą się przez wspólną liczbę większą od $1$, więc wzór jest gotowy. Uwaga: gdyby indeksy wyszły równe (np. $2$ i $2$ w $\text{CaSO}_4$ albo $3$ i $3$ w $\text{AlPO}_4$), **zawsze je skracamy** do $1$ i nie stawiamy nawiasów!'
-done: 'Sprawdźmy bilans ładunków: $2 \cdot (+3) + 3 \cdot (-2) = +6 - 6 = 0$. Perfekcyjnie!'
+done: 'Bilans ładunków: 2 · (+3) + 3 · (−2) = +6 − 6 = 0. Perfekcyjnie!'
 ```
 
 Zobacz schematy „krzyżówki” dla trzech wzorów, które sprawiają uczniom najwięcej radości (i kłopotów, gdy zapomni się o nawiasach):
@@ -235,8 +235,28 @@ Gdy metal ma **stałą wartościowość** (1. grupa, 2. grupa lub glin $\text{Al
 
 Gdy metal ma **zmienną wartościowość** (np. żelazo $\text{Fe}$, miedź $\text{Cu}$), musimy ją **obliczyć ze wzoru** za pomocą prostego bilansu ładunków! Zobacz dwa przykłady:
 
-- **$\text{Fe(NO}_3)_3$**: Reszta $\text{NO}_3^-$ ma ładunek $1-$, a we wzorze są trzy takie grupy ($3 \cdot (-1) = -3$). Żeby jeden atom żelaza to zrównoważył, musi mieć ładunek $+3$ (wartościowość III). Nazwa: **azotan(V) żelaza(III)**.
-- **$\text{CuSO}_4$**: Reszta $\text{SO}_4^{2-}$ ma ładunek $2-$, a we wzorze jest tylko jedna taka grupa ($-2$) i jeden atom miedzi. Miedź musi więc mieć ładunek $+2$ (wartościowość II – indeksy $2$ i $2$ zostały skrócone!). Nazwa: **siarczan(VI) miedzi(II)**.
+```derivation
+title: 'Przykłady – Wyznaczanie wartościowości metalu z bilansu ładunków'
+intro: 'W każdej soli suma ładunków dodatnich kationów i ujemnych anionów wynosi dokładnie zero.'
+steps:
+  - label: 'Przykład 1 – $\text{Fe(NO}_3)_3$: ładunek trzech anionów $\text{NO}_3^-$'
+    text: 'Reszta $\text{NO}_3^-$ ma ładunek $1-$, a we wzorze są trzy takie grupy:'
+    eq: '3 \cdot (-1) = -3'
+    op: 'Dobieramy ładunek jednego kationu żelaza tak, aby suma wyniosła $0$'
+    why: 'Jeden kation żelaza musi w całości zrównoważyć ładunek $-3$ trzech reszt azotanowych(V).'
+  - label: 'Bilans ładunków w $\text{Fe(NO}_3)_3$'
+    eq: '(+3) + (-3) = 0'
+    note: 'Kation ma ładunek $3+$ ($\text{Fe}^{3+}$), czyli żelazo ma wartościowość **III**. Nazwa soli: **azotan(V) żelaza(III)**.'
+  - label: 'Przykład 2 – $\text{CuSO}_4$: ładunek jednego anionu $\text{SO}_4^{2-}$'
+    text: 'Reszta $\text{SO}_4^{2-}$ ma ładunek $2-$, a we wzorze jest tylko jedna taka grupa:'
+    eq: '1 \cdot (-2) = -2'
+    op: 'Dobieramy ładunek jednego kationu miedzi tak, aby suma wyniosła $0$'
+    why: 'We wzorze jest jeden atom miedzi na jedną dwuwartościową resztę (indeksy $2$ i $2$ zostały skrócone).'
+  - label: 'Bilans ładunków w $\text{CuSO}_4$'
+    eq: '(+2) + (-2) = 0'
+    note: 'Kation ma ładunek $2+$ ($\text{Cu}^{2+}$), czyli miedź ma wartościowość **II**. Nazwa soli: **siarczan(VI) miedzi(II)**.'
+result: 'Z bilansu ładunków: $\text{Fe(NO}_3)_3$ to **azotan(V) żelaza(III)**, a $\text{CuSO}_4$ to **siarczan(VI) miedzi(II)**.'
+```
 
 ```callout
 kind: uwaga
@@ -263,14 +283,26 @@ pairs:
 title: 'Trening 1: Zapisz wzory sumaryczne sześciu soli'
 prompt: 'Na podstawie nazw ułóż poprawne wzory sumaryczne: a) chlorek wapnia, b) azotan(V) żelaza(III), c) siarczan(VI) glinu, d) węglan potasu, e) fosforan(V) wapnia, f) octan magnezu.'
 hint: 'Sprawdź wartościowość każdej reszty z tabeli: $\text{Cl}$ (I), $\text{NO}_3$ (I), $\text{SO}_4$ (II), $\text{CO}_3$ (II), $\text{PO}_4$ (III), $\text{CH}_3\text{COO}$ (I). W octanie metal zapisz na końcu!'
-answer: 'a) **$\text{CaCl}_2$** ($\text{Ca}^{2+}$ i $2\,\text{Cl}^-$), b) **$\text{Fe(NO}_3)_3$** ($\text{Fe}^{3+}$ i $3\,\text{NO}_3^-$), c) **$\text{Al}_2(\text{SO}_4)_3$** ($2\,\text{Al}^{3+}$ i $3\,\text{SO}_4^{2-}$), d) **$\text{K}_2\text{CO}_3$** ($2\,\text{K}^+$ i $\text{CO}_3^{2-}$), e) **$\text{Ca}_3(\text{PO}_4)_2$** ($3\,\text{Ca}^{2+}$ i $2\,\text{PO}_4^{3-}$), f) **$(\text{CH}_3\text{COO})_2\text{Mg}$** ($2\,\text{CH}_3\text{COO}^-$ i $\text{Mg}^{2+}$).'
+answer: |
+  - **a)** **$\text{CaCl}_2$** ($\text{Ca}^{2+}$ i $2\,\text{Cl}^-$)
+  - **b)** **$\text{Fe(NO}_3)_3$** ($\text{Fe}^{3+}$ i $3\,\text{NO}_3^-$)
+  - **c)** **$\text{Al}_2(\text{SO}_4)_3$** ($2\,\text{Al}^{3+}$ i $3\,\text{SO}_4^{2-}$)
+  - **d)** **$\text{K}_2\text{CO}_3$** ($2\,\text{K}^+$ i $\text{CO}_3^{2-}$)
+  - **e)** **$\text{Ca}_3(\text{PO}_4)_2$** ($3\,\text{Ca}^{2+}$ i $2\,\text{PO}_4^{3-}$)
+  - **f)** **$(\text{CH}_3\text{COO})_2\text{Mg}$** ($2\,\text{CH}_3\text{COO}^-$ i $\text{Mg}^{2+}$)
 ```
 
 ```reveal
 title: 'Trening 2: Nazwij sześć soli na podstawie wzorów'
 prompt: 'Podaj pełne, poprawne nazwy następujących soli: a) $\text{MgSO}_4$, b) $\text{FeCl}_2$, c) $\text{Cu(NO}_3)_2$, d) $\text{Na}_3\text{PO}_4$, e) $\text{Al}_2(\text{CO}_3)_3$, f) $\text{CH}_3\text{COOK}$.'
 hint: 'Pamiętaj, przy których metalach NIE wpisujemy wartościowości (grupy 1., 2. i glin), a przy których musimy ją wyliczyć i wpisać w nawiasie (żelazo, miedź).'
-answer: 'a) **siarczan(VI) magnezu** (magnez ma stałą wartościowość II), b) **chlorek żelaza(II)** (dwa aniony $\text{Cl}^-$ dają ładunek $2-$, więc żelazo ma wartościowość II), c) **azotan(V) miedzi(II)** (dwa aniony $\text{NO}_3^-$ dają $2-$, więc miedź ma II), d) **fosforan(V) sodu** (sód ma stałą wartościowość I), e) **węglan glinu** (glin ma stałą wartościowość III), f) **octan potasu** (potas ma stałą wartościowość I).'
+answer: |
+  - **a)** **siarczan(VI) magnezu** (magnez ma stałą wartościowość II)
+  - **b)** **chlorek żelaza(II)** (dwa aniony $\text{Cl}^-$ dają ładunek $2-$, więc żelazo ma wartościowość II)
+  - **c)** **azotan(V) miedzi(II)** (dwa aniony $\text{NO}_3^-$ dają $2-$, więc miedź ma II)
+  - **d)** **fosforan(V) sodu** (sód ma stałą wartościowość I)
+  - **e)** **węglan glinu** (glin ma stałą wartościowość III)
+  - **f)** **octan potasu** (potas ma stałą wartościowość I)
 ```
 
 ```flashcards

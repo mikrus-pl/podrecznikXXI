@@ -134,28 +134,100 @@ Rozwiąż poniższe cztery zadania samodzielnie na kartce, a potem sprawdź rozw
 title: Zadanie 1 – od długości okręgu do pola koła
 prompt: 'Długość okręgu wynosi $16\pi\ \text{cm}$. Oblicz pole koła ograniczonego tym okręgiem.'
 hint: 'Najpierw ze wzoru $2\pi r = 16\pi$ wyznacz promień $r$, a dopiero potem podstaw go do $P = \pi r^2$.'
-answer: 'Z równania $2\pi r = 16\pi$ dostajemy $r = 8\ \text{cm}$. Pole koła: $P = \pi \cdot 8^2 = \mathbf{64\pi\ \text{cm}^2}$.'
+steps:
+  - label: 'Krok 1 – Wyznaczenie promienia okręgu'
+    text: 'Przyrównujemy wzór na długość okręgu ($L = 2\pi r$) do podanej długości:'
+    eq: '2\pi r = 16\pi'
+    op: 'Dzielimy obie strony przez $2\pi$'
+    why: 'Liczba $\pi$ skraca się po obu stronach, więc od razu wyznaczamy promień $r$.'
+  - eq: 'r = 8\ \text{cm}'
+    op: 'Podstawiamy $r = 8\ \text{cm}$ do wzoru na pole koła ($P = \pi r^2$)'
+    why: 'Znając promień, możemy natychmiast obliczyć pole całego koła.'
+  - label: 'Krok 2 – Pole koła'
+    eq: 'P = \pi \cdot 8^2'
+    op: 'Podnosimy $8$ do kwadratu'
+    why: 'Wynik zapisujemy dokładnie, pozostawiając liczbę $\pi$.'
+  - eq: 'P = 64\pi\ \text{cm}^2'
+result: 'Pole koła wynosi **$64\pi\ \text{cm}^2$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – gwiazdka wycięta z kwadratu
 prompt: 'Z kwadratu o boku $12\ \text{cm}$ wycięto w czterech narożnikach cztery ćwiartki koła, każda o promieniu $6\ \text{cm}$ (tak, że łuki stykają się w środkach boków kwadratu). Oblicz pole oraz obwód pozostałej figury w środku (z $\pi$ oraz w przybliżeniu dla $\pi \approx 3{,}14$).'
 hint: 'Cztery ćwiartki koła o promieniu $6\ \text{cm}$ składają się razem dokładnie w JEDNO pełne koło o promieniu $6\ \text{cm}$!'
-answer: 'Cztery wycięte ćwiartki dają razem jedno całe koło o promieniu $6\ \text{cm}$ (pole $36\pi\ \text{cm}^2$, długość okręgu $12\pi\ \text{cm}$). **Pole pozostałej figury:** $12^2 - 36\pi = \mathbf{(144 - 36\pi)\ \text{cm}^2} \approx 144 - 113{,}04 = \mathbf{30{,}96\ \text{cm}^2}$. Ponieważ łuki stykają się w środkach boków, cały brzeg gwiazdki tworzą wyłącznie te cztery ćwiartki okręgu: **obwód** wynosi dokładnie **$12\pi\ \text{cm} \approx 37{,}68\ \text{cm}$**!'
+steps:
+  - label: 'Krok 1 – Pole czterech wyciętych ćwiartek'
+    text: 'Cztery ćwiartki koła o promieniu $r = 6\ \text{cm}$ tworzą razem jedno pełne koło:'
+    eq: 'P_{\text{koła}} = \pi \cdot 6^2 = 36\pi\ \text{cm}^2'
+    op: 'Obliczamy pole całego kwadratu o boku $12\ \text{cm}$'
+    why: 'Aby znaleźć pole figury w środku, odejmiemy wycięte koło od kwadratu.'
+  - label: 'Krok 2 – Pole kwadratu i dokładne pole gwiazdki'
+    eq: 'P_{\text{kw}} = 12^2 = 144\ \text{cm}^2'
+    op: 'Odejmujemy pole koła od pola kwadratu'
+    why: 'Otrzymujemy dokładne pole pozostałej figury zapisane z liczbą $\pi$.'
+  - eq: 'P = (144 - 36\pi)\ \text{cm}^2'
+    op: 'Podstawiamy przybliżenie $\pi \approx 3{,}14$'
+    why: 'W zadaniu poproszono także o wynik przybliżony.'
+  - label: 'Krok 3 – Przybliżone pole gwiazdki'
+    eq: 'P \approx 144 - 36 \cdot 3{,}14'
+    op: 'Wykonujemy mnożenie ($36 \cdot 3{,}14 = 113{,}04$) i odejmujemy od $144$'
+    why: 'Pamiętamy o kolejności działań – najpierw mnożenie, potem odejmowanie.'
+  - eq: 'P \approx 144 - 113{,}04 = 30{,}96\ \text{cm}^2'
+    op: 'Obliczamy obwód gwiazdki (cztery ćwiartki okręgu = jeden pełny okrąg)'
+    why: 'Łuki stykają się w środkach boków kwadratu, więc nie zostały żadne proste odcinki – cały brzeg tworzą cztery ćwiartki okręgu o promieniu $6\ \text{cm}$.'
+  - label: 'Krok 4 – Obwód gwiazdki'
+    eq: 'L = 2\pi \cdot 6 = 12\pi\ \text{cm}'
+    op: 'Podstawiamy przybliżenie $\pi \approx 3{,}14$'
+    why: 'Obliczamy przybliżoną długość brzegu gwiazdki.'
+  - eq: 'L \approx 12 \cdot 3{,}14 = 37{,}68\ \text{cm}'
+result: 'Pole pozostałej figury wynosi **$(144 - 36\pi)\ \text{cm}^2 \approx 30{,}96\ \text{cm}^2$**, a jej obwód to **$12\pi\ \text{cm} \approx 37{,}68\ \text{cm}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – chodnik wokół okrągłego basenu
 prompt: 'Wokół okrągłego basenu o średnicy $10\ \text{m}$ ułożono dookoła chodnik z płytek o stałej szerokości $2\ \text{m}$. Oblicz powierzchnię tego chodnika (z $\pi$ oraz w przybliżeniu przy $\pi \approx 3{,}14$).'
 hint: 'Uważaj na promień zewnętrzny! Basen ma promień $r = 5\ \text{m}$, a chodnik szerokości $2\ \text{m}$ dokłada $2\ \text{m}$ do promienia (nie do średnicy!).'
-answer: 'Promień samego basenu: $r = 10 : 2 = 5\ \text{m}$. Promień zewnętrzny (basen razem z chodnikiem): $R = 5 + 2 = 7\ \text{m}$. Chodnik ma kształt pierścienia kołowego: $P = \pi(7^2 - 5^2) = \pi(49 - 25) = \mathbf{24\pi\ \text{m}^2} \approx 24 \cdot 3{,}14 = \mathbf{75{,}36\ \text{m}^2}$.'
+steps:
+  - label: 'Krok 1 – Promień basenu i promień zewnętrzny'
+    text: 'Basen ma średnicę $10\ \text{m}$, więc jego promień jest o połowę mniejszy:'
+    eq: 'r = 10 : 2 = 5\ \text{m}'
+    op: 'Dodajemy szerokość chodnika ($2\ \text{m}$) do promienia basenu'
+    why: 'Chodnik otacza basen na szerokość $2\ \text{m}$, więc promień zewnętrznego koła jest o $2\ \text{m}$ większy.'
+  - eq: 'R = 5 + 2 = 7\ \text{m}'
+    op: 'Stosujemy wzór na pole pierścienia kołowego $P = \pi(R^2 - r^2)$'
+    why: 'Chodnik ma kształt pierścienia – jego pole to różnica pola dużego koła i pola basenu.'
+  - label: 'Krok 2 – Dokładna powierzchnia chodnika'
+    eq: 'P = \pi(7^2 - 5^2)'
+    op: 'Obliczamy kwadraty ($7^2 = 49$, $5^2 = 25$) i odejmujemy je'
+    why: 'Zawsze najpierw podnosimy oba promienie do kwadratu – to nie to samo co $(7 - 5)^2$!'
+  - eq: 'P = \pi(49 - 25) = 24\pi\ \text{m}^2'
+    op: 'Podstawiamy przybliżenie $\pi \approx 3{,}14$'
+    why: 'Wyznaczamy przybliżoną powierzchnię chodnika w metrach kwadratowych.'
+  - label: 'Krok 3 – Przybliżona powierzchnia chodnika'
+    eq: 'P \approx 24 \cdot 3{,}14 = 75{,}36\ \text{m}^2'
+result: 'Powierzchnia chodnika wynosi dokładnie **$24\pi\ \text{m}^2$**, czyli około **$75{,}36\ \text{m}^2$**.'
 ```
 
 ```reveal
 title: Zadanie 4 – obroty koła roweru na ścieżce
 prompt: 'Koło roweru ma średnicę $60\ \text{cm}$. Ile pełnych obrotów wykona ono na drodze o długości $188{,}4\ \text{m}$? Przyjmij $\pi \approx 3{,}14$.'
 hint: 'Zamień $60\ \text{cm}$ na metry ($0{,}6\ \text{m}$), policz obwód koła i podziel całą drogę przez obwód.'
-answer: 'Średnica koła to $d = 0{,}6\ \text{m}$. Jeden pełny obrót: $L = \pi d \approx 3{,}14 \cdot 0{,}6 = 1{,}884\ \text{m}$. Liczba obrotów: $n = \frac{188{,}4}{1{,}884} = \mathbf{100\ \text{obrotów}}$.'
+steps:
+  - label: 'Krok 1 – Ujednolicenie jednostek'
+    text: 'Droga jest podana w metrach, więc zamieniamy średnicę koła z centymetrów na metry:'
+    eq: 'd = 60\ \text{cm} = 0{,}6\ \text{m}'
+    op: 'Obliczamy obwód koła ze wzoru $L = \pi d$'
+    why: 'W trakcie jednego pełnego obrotu koło przejeżdża dokładnie długość swojego okręgu.'
+  - label: 'Krok 2 – Droga w jednym pełnym obrocie'
+    eq: 'L \approx 3{,}14 \cdot 0{,}6\ \text{m} = 1{,}884\ \text{m}'
+    op: 'Dzielimy całą drogę przez obwód koła'
+    why: 'Sprawdzamy, ile pełnych obwodów mieści się na ścieżce o długości $188{,}4\ \text{m}$.'
+  - label: 'Krok 3 – Liczba pełnych obrotów'
+    eq: 'n = \frac{188{,}4}{1{,}884}'
+    op: 'Porównujemy położenie przecinka w liczniku i mianowniku'
+    why: 'Liczba $188{,}4$ jest dokładnie $100$ razy większa od $1{,}884$.'
+  - eq: 'n = 100'
+result: 'Koło roweru wykona dokładnie **$100$ pełnych obrotów**.'
 ```
 
 ## Test powtórkowy przed sprawdzianem
@@ -184,7 +256,24 @@ questions:
         feedback: 'Z równania $\pi r^2 = 16\pi$ najpierw wyciągnij pierwiastek: $r = 4\ \text{cm}$, a potem pomnóż przez $2$.'
       - text: '$8\pi\ \text{cm}$'
         feedback: '$8\pi\ \text{cm}$ to długość okręgu, a średnica nie zawiera liczby $\pi$.'
-    explanation: 'Mamy $r^2 = 16 \implies r = 4\ \text{cm}$, więc średnica $d = 2 \cdot 4 = 8\ \text{cm}$.'
+    explanation: |
+      Z równania $\pi r^2 = 16\pi$ po podzieleniu przez $\pi$ dostajemy:
+
+      $$
+      r^2 = 16
+      $$
+
+      Wyciągamy pierwiastek ($r > 0$):
+
+      $$
+      r = 4\ \text{cm}
+      $$
+
+      Średnica jest dwa razy dłuższa od promienia:
+
+      $$
+      d = 2 \cdot 4\ \text{cm} = 8\ \text{cm}
+      $$
   - question: 'Jakie jest pole wycinka o kącie środkowym $120^\circ$ w kole o promieniu $6\ \text{cm}$?'
     options:
       - text: '$12\pi\ \text{cm}^2$'
@@ -195,7 +284,16 @@ questions:
         feedback: '$4\pi\ \text{cm}$ to długość łuku tego wycinka, a szukamy jego pola.'
       - text: '$18\pi\ \text{cm}^2$'
         feedback: '$18\pi\ \text{cm}^2$ to pole półkola ($180^\circ$).'
-    explanation: 'Kąt $120^\circ$ to $\frac{1}{3}$ koła: $P = \frac{1}{3} \cdot \pi \cdot 6^2 = \frac{36\pi}{3} = 12\pi\ \text{cm}^2$.'
+    explanation: |
+      Kąt $120^\circ$ stanowi $\frac{120^\circ}{360^\circ} = \frac{1}{3}$ pełnego koła. Obliczamy pole wycinka:
+
+      $$
+      P = \frac{1}{3} \cdot \pi \cdot 6^2
+      $$
+
+      $$
+      P = \frac{36\pi}{3} = 12\pi\ \text{cm}^2
+      $$
   - question: 'Jaki jest obwód ćwiartki koła (wycinka $90^\circ$) o promieniu $8\ \text{cm}$?'
     options:
       - text: '$(4\pi + 16)\ \text{cm}$'
@@ -206,7 +304,18 @@ questions:
         feedback: 'Ćwiartkę ograniczają DWA promienie ($2 \cdot 8 = 16\ \text{cm}$), a nie jeden!'
       - text: '$(16\pi + 16)\ \text{cm}$'
         feedback: '$16\pi\ \text{cm}$ to długość całego okręgu – ćwiartka ma łuk $4\pi\ \text{cm}$.'
-    explanation: 'Łuk to $\frac{1}{4} \cdot 2\pi \cdot 8 = 4\pi\ \text{cm}$, a dwa proste boki to dwa promienie po $8\ \text{cm}$: razem $(4\pi + 16)\ \text{cm}$.'
+    explanation: |
+      Najpierw obliczamy długość samego łuku ($\frac{1}{4}$ okręgu):
+
+      $$
+      l = \frac{1}{4} \cdot 2\pi \cdot 8 = 4\pi\ \text{cm}
+      $$
+
+      Dodajemy dwa proste promienie zamykające ćwiartkę ($8 + 8 = 16\ \text{cm}$):
+
+      $$
+      \text{Obw} = (4\pi + 16)\ \text{cm}
+      $$
   - question: 'Jeśli promień koła zmniejszymy dwukrotnie (z $r$ na $\frac{r}{2}$), to jego pole:'
     options:
       - text: 'zmniejszy się $4$ razy.'

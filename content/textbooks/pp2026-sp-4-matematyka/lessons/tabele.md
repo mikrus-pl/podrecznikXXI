@@ -115,10 +115,31 @@ Milena szykuje wyprawkę na zajęcia plastyczne. Potrzebuje **2 zeszytów A5**, 
 | Zestaw kredek (12 kolorów) | 18,50 zł | 15,00 zł |
 
 Na pierwszy rzut oka sklep „Kredka” wydaje się tańszy, bo ma tańsze zeszyty i tańszy klej. Policzmy jednak koszt **całego zestawu** w każdym sklepie!
-- **Sklep „Kredka”:** $2 \cdot 3{,}50\text{ zł} + 6{,}50\text{ zł} + 4{,}00\text{ zł} + 18{,}50\text{ zł} = 7{,}00 + 6{,}50 + 4{,}00 + 18{,}50 = \mathbf{36{,}00\text{ zł}}$.
-- **Sklep „Plastuś”:** $2 \cdot 4{,}00\text{ zł} + 5{,}50\text{ zł} + 4{,}50\text{ zł} + 15{,}00\text{ zł} = 8{,}00 + 5{,}50 + 4{,}50 + 15{,}00 = \mathbf{33{,}00\text{ zł}}$.
 
-Całe zakupy w sklepie „Plastuś” kosztują o **3,00 zł mniej**, ponieważ kredki i blok są tam znacznie tańsze!
+```derivation
+title: 'Przykład – Koszt całej wyprawki w dwóch sklepach'
+intro: 'Milena kupuje $2$ zeszyty, blok techniczny, klej i kredki. Obliczmy pełny rachunek w każdym ze sklepów.'
+steps:
+  - label: 'Sklep „Kredka” – zapisanie całego zakupu'
+    eq: '2 \cdot 3{,}50\text{ zł} + 6{,}50\text{ zł} + 4{,}00\text{ zł} + 18{,}50\text{ zł}'
+    op: 'Obliczamy najpierw koszt $2$ zeszytów ($2 \cdot 3{,}50\text{ zł} = 7{,}00\text{ zł}$)'
+    why: 'Zgodnie z kolejnością działań najpierw wykonujemy mnożenie, a dopiero potem dodawanie.'
+  - eq: '7{,}00\text{ zł} + 6{,}50\text{ zł} + 4{,}00\text{ zł} + 18{,}50\text{ zł}'
+    op: 'Dodajemy wszystkie cztery kwoty (warto połączyć $6{,}50 + 18{,}50 = 25{,}00$)'
+    why: 'Dwie połówki złotówki ($50\text{ gr} + 50\text{ gr}$) dają $1\text{ zł}$, więc dodajemy potem same pełne złotówki: $7 + 4 + 25$.'
+  - eq: '36{,}00\text{ zł}'
+    op: 'Liczymy cały koszyk w sklepie „Plastuś”'
+    why: 'Dopiero porównanie pełnych rachunków pokaże, w którym sklepie zakupy wyjdą taniej.'
+  - label: 'Sklep „Plastuś” – zapisanie całego zakupu'
+    eq: '2 \cdot 4{,}00\text{ zł} + 5{,}50\text{ zł} + 4{,}50\text{ zł} + 15{,}00\text{ zł}'
+    op: 'Obliczamy koszt $2$ zeszytów ($2 \cdot 4{,}00\text{ zł} = 8{,}00\text{ zł}$)'
+    why: 'Zamieniamy mnożenie na jedną kwotę przed zsumowaniem całego rachunku.'
+  - eq: '8{,}00\text{ zł} + 5{,}50\text{ zł} + 4{,}50\text{ zł} + 15{,}00\text{ zł}'
+    op: 'Dodajemy kwoty (najwygodniej połączyć $5{,}50 + 4{,}50 = 10{,}00$)'
+    why: 'Dostajemy równą dziesiątkę, więc wystarczy dodać $8 + 10 + 15$.'
+  - eq: '33{,}00\text{ zł}'
+result: 'Całe zakupy w sklepie „Plastuś” kosztują o **$3{,}00\text{ zł}$ mniej** ($36{,}00\text{ zł} - 33{,}00\text{ zł} = 3{,}00\text{ zł}$), ponieważ kredki i blok są tam znacznie tańsze!'
+```
 
 ```callout
 kind: wskazowka
@@ -160,7 +181,19 @@ pairs:
 title: Zadanie 1 – rodzina w aquaparku
 prompt: 'Korzystając z tabeli cennika aquaparku na początku lekcji, sprawdź, ile zaoszczędzi rodzina (2 dorosłych i 2 dzieci), kupując bilet rodzinny zamiast czterech osobnych biletów w niedzielę.'
 hint: Policz sumę dwóch biletów normalnych i dwóch ulgowych w kolumnie „Weekend”, a potem porównaj z biletem rodzinnym.
-answer: 'W niedzielę (weekend) 2 bilety normalne kosztują $2 \cdot 42{,}00\text{ zł} = 84{,}00\text{ zł}$, a 2 ulgowe $2 \cdot 29{,}00\text{ zł} = 58{,}00\text{ zł}$. Osobno to $84{,}00 + 58{,}00 = 142{,}00\text{ zł}$. Bilet rodzinny kosztuje $118{,}00\text{ zł}$, więc rodzina zaoszczędzi $142{,}00 - 118{,}00 = \mathbf{24{,}00\text{ zł}}$.'
+steps:
+  - label: 'Krok 1 – Koszt biletów normalnych i ulgowych w weekend'
+    text: 'Z kolumny „Weekend” odczytujemy ceny: bilet normalny $42{,}00\text{ zł}$, ulgowy $29{,}00\text{ zł}$.'
+    eq: '2 \cdot 42{,}00\text{ zł} = 84{,}00\text{ zł}, \qquad 2 \cdot 29{,}00\text{ zł} = 58{,}00\text{ zł}'
+    op: 'Dodajemy oba koszty, aby poznać łączną cenę czterech osobnych biletów'
+    why: 'Porównamy sumę osobnych biletów z ceną biletu rodzinnego.'
+  - label: 'Krok 2 – Łączna cena czterech osobnych biletów'
+    eq: '84{,}00\text{ zł} + 58{,}00\text{ zł} = 142{,}00\text{ zł}'
+    op: 'Odejmujemy cenę biletu rodzinnego w weekend ($118{,}00\text{ zł}$)'
+    why: 'Różnica pokaże dokładnie, ile pieniędzy zostanie w portfelu rodziny.'
+  - label: 'Krok 3 – Oszczędność z biletem rodzinnym'
+    eq: '142{,}00\text{ zł} - 118{,}00\text{ zł} = 24{,}00\text{ zł}'
+result: '**Odpowiedź:** Kupując bilet rodzinny w niedzielę, rodzina zaoszczędzi **$24{,}00\text{ zł}$**.'
 ```
 
 ```reveal
@@ -174,7 +207,18 @@ answer: 'Igor musi wysiąść na przystanku „Szkoła” najpóźniej o 07:55. 
 title: Zadanie 3 – sprytne zakupy w dwóch sklepach
 prompt: 'Spójrz ponownie na tabelę ze sklepami „Kredka” i „Plastuś”. Gdyby oba sklepy stały tuż obok siebie i Milena mogła kupić każdą rzecz tam, gdzie jest najtańsza, ile zapłaciłaby za cały zestaw (2 zeszyty, blok, klej, kredki)?'
 hint: Z każdego wiersza wybierz mniejszą cenę i dodaj wszystkie kwoty.
-answer: 'Najniższe ceny z każdego wiersza: 2 zeszyty w „Kredce” ($2 \cdot 3{,}50 = 7{,}00\text{ zł}$), blok w „Plastusiu” ($5{,}50\text{ zł}$), klej w „Kredce” ($4{,}00\text{ zł}$), kredki w „Plastusiu” ($15{,}00\text{ zł}$). Łącznie: $7{,}00 + 5{,}50 + 4{,}00 + 15{,}00 = \mathbf{31{,}50\text{ zł}}$.'
+steps:
+  - label: 'Krok 1 – Wybór najniższej ceny z każdego wiersza'
+    text: 'Wybieramy tańszy sklep dla każdego produktu: $2$ zeszyty w „Kredce” ($3{,}50\text{ zł}$ za sztukę), blok w „Plastusiu” ($5{,}50\text{ zł}$), klej w „Kredce” ($4{,}00\text{ zł}$) oraz kredki w „Plastusiu” ($15{,}00\text{ zł}$).'
+    eq: '2 \cdot 3{,}50\text{ zł} = 7{,}00\text{ zł}'
+    op: 'Zapisujemy sumę cen wszystkich wybranych produktów'
+    why: 'Dodajemy koszt $2$ zeszytów i pozostałych trzech artykułów, żeby poznać cenę całego zestawu.'
+  - label: 'Krok 2 – Suma całego zestawu'
+    eq: '7{,}00\text{ zł} + 5{,}50\text{ zł} + 4{,}00\text{ zł} + 15{,}00\text{ zł}'
+    op: 'Dodajemy najpierw pełne złotówki ($7 + 4 + 15 = 26$), a potem $5{,}50$'
+    why: 'Połączenie samych pełnych złotówek bardzo ułatwia rachunek w głowie.'
+  - eq: '26{,}00\text{ zł} + 5{,}50\text{ zł} = 31{,}50\text{ zł}'
+result: '**Odpowiedź:** Kupując każdy produkt w tańszym sklepie, Milena zapłaciłaby **$31{,}50\text{ zł}$**.'
 ```
 
 ## Sprawdź się

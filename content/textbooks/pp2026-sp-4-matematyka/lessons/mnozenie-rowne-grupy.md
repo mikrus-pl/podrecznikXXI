@@ -60,7 +60,7 @@ steps:
     text: 'Tabliczka ma kilka **równych rzędów**. W pierwszym rzędzie są **4** kostki.'
     state: { rzedy: 3, kolumny: 4, obrot: false, licz: 1 }
   - title: Rząd po rzędzie
-    text: 'Dokładamy kolejne rzędy: $4$, $8$, $12$. To są **3 rzędy po 4**, czyli $4 + 4 + 4 = 3 \cdot 4 = 12$.'
+    text: 'Dokładamy kolejne rzędy: $4$, $8$, $12$. To są **3 rzędy po 4**: $4 + 4 + 4$, czyli $3 \cdot 4 = 12$.'
     state: { rzedy: 3, kolumny: 4, obrot: false, licz: 3 }
   - title: Obracamy tabliczkę
     text: 'Obracamy cały prostokąt o ćwierć obrotu. Żadna kratka nie znika i żadna nie dochodzi.'
@@ -69,7 +69,7 @@ steps:
     text: 'Teraz widać **4 rzędy po 3**: $3 + 3 + 3 + 3 = 12$. Zatem $3 \cdot 4 = 4 \cdot 3$.'
     state: { rzedy: 3, kolumny: 4, obrot: true, licz: 4 }
   - title: Kafelki Kacpra i Mai
-    text: '6 rzędów po 9 kafelków to po obrocie 9 rzędów po 6. Obrót nie zmienia liczby kafelków: $6 \cdot 9 = 9 \cdot 6 = 54$.'
+    text: '6 rzędów po 9 kafelków to po obrocie 9 rzędów po 6. Obrót nie zmienia liczby kafelków: $6 \cdot 9 = 9 \cdot 6$ (w obu przypadkach $54$).'
     state: { rzedy: 6, kolumny: 9, obrot: true }
   - title: Jeden rząd i zero rzędów
     text: 'Jeden rząd po 8 to po prostu 8 kratek: $1 \cdot 8 = 8$. Przesuń suwak **Rzędy** na $0$ – nie zostaje żadna kratka: $0 \cdot 8 = 0$.'
@@ -90,10 +90,10 @@ parts:
 title: Obracamy tabliczkę czekolady
 steps:
   - icon: 🍫
-    text: 'Patrząc rzędami, widzimy **3 rzędy po 4 kostki**: $3 \cdot 4 = 4 + 4 + 4 = 12$.'
+    text: 'Patrząc rzędami, widzimy **3 rzędy po 4 kostki**: $4 + 4 + 4 = 12$, czyli $3 \cdot 4 = 12$.'
   - icon: 🔄
     text: 'Teraz obróć tabliczkę o ćwierć obrotu, tak aby stała pionowo. Nic nie ułamujemy i nic nie dokładamy!'
-  - text: 'Po obróceniu widzimy **4 rzędy po 3 kostki**: $4 \cdot 3 = 3 + 3 + 3 + 3 = 12$.'
+  - text: 'Po obróceniu widzimy **4 rzędy po 3 kostki**: $3 + 3 + 3 + 3 = 12$, czyli $4 \cdot 3 = 12$.'
   - title: Dlaczego to działa?
     text: 'Obrót prostokąta nie zmienia liczby kostek. Dlatego $3 \cdot 4 = 4 \cdot 3$. Kolejność czynników nie zmienia wyniku!'
 done: Jasne!
@@ -107,9 +107,22 @@ Wyobraź sobie pudełko z klockami, które ma **2 piętra**. Na każdym piętrze
 
 Możesz mnożyć od lewej do prawej: najpierw $2 \cdot 7 = 14$, a potem $14 \cdot 5 = 70$. Ale jest wygodniejsza droga! Skoro kolejność i grupowanie czynników nie zmieniają liczby klocków w pudełku, połącz najpierw $2$ i $5$:
 
-$$
-2 \cdot 7 \cdot 5 = (2 \cdot 5) \cdot 7 = 10 \cdot 7 = 70
-$$
+```derivation
+title: 'Przykład – Sprytne łączenie czynników w pary (2 · 7 · 5)'
+intro: 'Zamiast mnożyć po kolei od lewej strony, szukamy pary dającej okrągłą dziesiątkę.'
+steps:
+  - label: 'Krok 1 – Przestawienie i połączenie wygodnej pary'
+    eq: '2 \cdot 7 \cdot 5 = (2 \cdot 5) \cdot 7'
+    op: 'Obliczamy iloczyn w nawiasie ($2 \cdot 5$)'
+    why: 'Para $2 \cdot 5$ daje okrągłą liczbę $10$, przez którą mnoży się błyskawicznie.'
+  - label: 'Krok 2 – Mnożenie przez 10'
+    eq: '2 \cdot 7 \cdot 5 = 10 \cdot 7'
+    op: 'Wykonujemy mnożenie przez $10$'
+    why: 'Dziesięć siódemek to od razu $70$.'
+  - label: 'Krok 3 – Wynik'
+    eq: '2 \cdot 7 \cdot 5 = 70'
+result: 'W pudełku mieści się **$70$ klocków**.'
+```
 
 ```callout
 kind: zapamietaj
@@ -146,14 +159,51 @@ pairs:
 title: Zadanie 1 – płytki na ścianie
 prompt: 'Kacper układa kafelki w łazience w prostokąt o 6 rzędach po 9 kafelków. Maja układa na drugiej ścianie 9 rzędów po 6 kafelków. Kto ułoży więcej kafelków? Odpowiedz bez liczenia, a potem sprawdź wynikiem.'
 hint: 'Wyobraź sobie, że obracasz jeden prostokąt z kafelków o ćwierć obrotu.'
-answer: 'Ułożą **tyle samo** kafelków, ponieważ mnożenie jest przemienne: $6 \cdot 9 = 9 \cdot 6 = 54$. Oba prostokąty mają identyczną liczbę kafelków – różnią się tylko ustawieniem.'
+steps:
+  - label: 'Krok 1 – Porównanie bez liczenia'
+    text: 'Oba prostokąty różnią się tylko obróceniem o ćwierć obrotu, więc na mocy przemienności mnożenia dają tę samą liczbę kafelków:'
+    eq: '6 \cdot 9 = 9 \cdot 6'
+    op: 'Sprawdzamy wynik z tabliczki mnożenia'
+    why: 'Obliczamy dokładną liczbę kafelków na każdej ścianie.'
+  - label: 'Krok 2 – Sprawdzenie wynikiem'
+    eq: '6 \cdot 9 = 54'
+result: 'Kacper i Maja ułożą **tyle samo** kafelków – po **$54$** na każdej ścianie.'
 ```
 
 ```reveal
 title: Zadanie 2 – sprytny iloczyn
 prompt: 'Policz w pamięci, łącząc czynniki w wygodne pary: a) $5 \cdot 17 \cdot 2$, b) $25 \cdot 9 \cdot 4$, c) $2 \cdot 5 \cdot 8 \cdot 5 \cdot 2$.'
 hint: 'Szukaj par $2 \cdot 5 = 10$ oraz $4 \cdot 25 = 100$.'
-answer: 'a) $(5 \cdot 2) \cdot 17 = 10 \cdot 17 = \mathbf{170}$. b) $(25 \cdot 4) \cdot 9 = 100 \cdot 9 = \mathbf{900}$. c) $(2 \cdot 5) \cdot (5 \cdot 2) \cdot 8 = 10 \cdot 10 \cdot 8 = \mathbf{800}$.'
+steps:
+  - label: 'Podpunkt a) – Łączymy 5 i 2 (5 · 17 · 2)'
+    eq: '5 \cdot 17 \cdot 2 = (5 \cdot 2) \cdot 17'
+    op: 'Mnożymy parę w nawiasie ($5 \cdot 2 = 10$)'
+    why: 'Okrągłą dziesiątkę bardzo łatwo pomnożyć przez $17$.'
+  - eq: '5 \cdot 17 \cdot 2 = 10 \cdot 17'
+    op: 'Wykonujemy mnożenie przez $10$'
+    why: 'Dopisujemy zero na końcu liczby $17$.'
+  - eq: '5 \cdot 17 \cdot 2 = 170'
+    op: 'Przechodzimy do podpunktu b) – szukamy pary dającej $100$'
+    why: 'Liczby $25$ i $4$ po pomnożeniu dają okrągłą setkę.'
+  - label: 'Podpunkt b) – Łączymy 25 i 4 (25 · 9 · 4)'
+    eq: '25 \cdot 9 \cdot 4 = (25 \cdot 4) \cdot 9'
+    op: 'Obliczamy iloczyn w nawiasie ($25 \cdot 4 = 100$)'
+    why: 'Mnożenie przez $100$ polega tylko na dopisaniu dwóch zer.'
+  - eq: '25 \cdot 9 \cdot 4 = 100 \cdot 9'
+    op: 'Wykonujemy mnożenie przez $100$'
+    why: 'Dziewięć setek to $900$.'
+  - eq: '25 \cdot 9 \cdot 4 = 900'
+    op: 'Przechodzimy do podpunktu c) – mamy aż dwie pary $2 \cdot 5$'
+    why: 'Połączenie dwóch par po $10$ zamieni długi iloczyn w mnożenie przez $100$.'
+  - label: 'Podpunkt c) – Dwie pary dziesiątek (2 · 5 · 8 · 5 · 2)'
+    eq: '2 \cdot 5 \cdot 8 \cdot 5 \cdot 2 = (2 \cdot 5) \cdot (5 \cdot 2) \cdot 8'
+    op: 'Zastępujemy obie pary przez $10$'
+    why: 'Każdy z dwóch nawiasów daje dokładnie $10$.'
+  - eq: '2 \cdot 5 \cdot 8 \cdot 5 \cdot 2 = 10 \cdot 10 \cdot 8'
+    op: 'Mnożymy $10 \cdot 10 = 100$, a potem razy $8$'
+    why: 'Sto ósemek to błyskawicznie $800$.'
+  - eq: '2 \cdot 5 \cdot 8 \cdot 5 \cdot 2 = 800'
+result: 'Wyniki: a) **$170$**, b) **$900$**, c) **$800$**.'
 ```
 
 ## Sprawdź się
@@ -199,7 +249,20 @@ questions:
       - text: '720'
         feedback: 'Połącz najpierw $4 \cdot 25 = 100$, a potem pomnóż przez 18.'
       - text: '900'
-    explanation: '$(4 \cdot 25) \cdot 18 = 100 \cdot 18 = 1800$.'
+    explanation: |
+      Łączymy najpierw wygodną parę $4 \cdot 25 = 100$:
+
+      $$
+      4 \cdot 18 \cdot 25 = (4 \cdot 25) \cdot 18
+      $$
+
+      $$
+      4 \cdot 18 \cdot 25 = 100 \cdot 18
+      $$
+
+      $$
+      4 \cdot 18 \cdot 25 = 1800
+      $$
   - question: 'Zaznacz działania, których wynik jest równy 0.'
     multiple: true
     options:

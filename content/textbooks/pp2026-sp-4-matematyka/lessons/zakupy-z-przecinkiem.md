@@ -45,16 +45,24 @@ text: 'Kiedy na półce stoi cena **$19{,}99\text{ zł}$**, nasz mózg najpierw 
 
 ## Dokładny rachunek i dwa sposoby na resztę
 
-Przy kasie skaner zsumował dokładnie wszystkie cztery produkty Zuzi i Franka:
+Przy kasie skaner zsumował dokładnie wszystkie cztery produkty Zuzi i Franka. Najłatwiej dodać je w dwóch wygodnych parach:
 
-$$
-2{,}49 + 5{,}85 + 3{,}20 + 4{,}60
-$$
-
-Możemy to dodać w dwóch wygodnych parach:
-- $2{,}49 + 5{,}85 = 8{,}34\text{ zł}$,
-- $3{,}20 + 4{,}60 = 7{,}80\text{ zł}$,
-- razem: $8{,}34 + 7{,}80 = \mathbf{16{,}14\text{ zł}}$.
+```derivation
+title: Przykład – Sumujemy paragon w dwóch wygodnych parach
+intro: 'Dodajemy ceny wszystkich czterech produktów z koszyka: $2{,}49\text{ zł}$, $5{,}85\text{ zł}$, $3{,}20\text{ zł}$ oraz $4{,}60\text{ zł}$.'
+steps:
+  - label: 'Krok 1 – Pierwsza para (woda i kabanosy)'
+    eq: '2{,}49 + 5{,}85 = 8{,}34'
+    op: 'Dodajemy drugą parę produktów (jabłka i drożdżówka)'
+    why: 'Zamiast dodawać cztery liczby naraz, dzielimy paragon na dwie pary – wtedy dużo trudniej o pomyłkę.'
+  - label: 'Krok 2 – Druga para (jabłka i drożdżówka)'
+    eq: '3{,}20 + 4{,}60 = 7{,}80'
+    op: 'Sumujemy obie otrzymane kwoty'
+    why: 'Dodanie obu sum cząstkowych daje pełną kwotę do zapłaty przy kasie.'
+  - label: 'Krok 3 – Łączna kwota paragonu'
+    eq: '8{,}34 + 7{,}80 = 16{,}14'
+result: 'Wszystkie zakupy kosztują dokładnie **$16{,}14\text{ zł}$**.'
+```
 
 Franek podaje banknot **$20\text{ zł}$**. Ile reszty powinna wydać kasjerka? Masz na to dwa świetne sposoby!
 
@@ -104,14 +112,26 @@ $$
 20{,}00 - 16{,}14 = \mathbf{3{,}86\text{ zł}}
 $$
 
-**Sposób 2 – sprytny trik kasjera (doliczanie w górę!):**
-Zamiast pożyczać przez trzy zera, po prostu **doliczaj** od $16{,}14\text{ zł}$ aż do $20\text{ zł}$ w prostych skokach:
-
-1. Od $16{,}14\text{ zł}$ do $16{,}20\text{ zł}$ brakuje **$0{,}06\text{ zł}$** (6 groszy).
-2. Od $16{,}20\text{ zł}$ do $17{,}00\text{ zł}$ brakuje **$0{,}80\text{ zł}$** (80 groszy).
-3. Od $17{,}00\text{ zł}$ do $20{,}00\text{ zł}$ brakuje **$3{,}00\text{ zł}$** (3 złote).
-
-Zbierz razem wszystkie skoki: $3\text{ zł} + 0{,}80\text{ zł} + 0{,}06\text{ zł} = \mathbf{3{,}86\text{ zł}}$! Zero pożyczania, zero pomyłek!
+```derivation
+title: Sposób 2 – Sprytny trik kasjera (doliczanie w górę)
+intro: 'Zamiast pożyczać przez trzy zera, doliczamy od $16{,}14\text{ zł}$ do $20{,}00\text{ zł}$ w prostych skokach.'
+steps:
+  - label: 'Skok 1 – Do pełnych dziesiątek groszy ($16{,}20\text{ zł}$)'
+    eq: '16{,}14 + 0{,}06 = 16{,}20'
+    op: 'Doliczamy od $16{,}20\text{ zł}$ do pełnej złotówki ($17{,}00\text{ zł}$)'
+    why: 'Od $14$ groszy do $20$ groszy brakuje $6$ groszy ($0{,}06\text{ zł}$). Dzięki temu dostajemy okrągłą końcówkę.'
+  - label: 'Skok 2 – Do pełnej złotówki ($17{,}00\text{ zł}$)'
+    eq: '16{,}20 + 0{,}80 = 17{,}00'
+    op: 'Doliczamy pełne złotówki do banknotu $20{,}00\text{ zł}$'
+    why: 'Od $20$ groszy do pełnej złotówki ($100$ groszy) brakuje $80$ groszy ($0{,}80\text{ zł}$).'
+  - label: 'Skok 3 – Do banknotu $20{,}00\text{ zł}$'
+    eq: '17{,}00 + 3{,}00 = 20{,}00'
+    op: 'Zbieramy razem wszystkie trzy skoki'
+    why: 'Suma wykonanych skoków to dokładna reszta, jaką powinna wydać kasjerka.'
+  - label: 'Krok 4 – Suma wszystkich skoków'
+    eq: '3{,}00 + 0{,}80 + 0{,}06 = 3{,}86'
+result: 'Reszta wynosi **$3{,}86\text{ zł}$** – zero pożyczania, zero pomyłek!'
+```
 
 ```callout
 kind: wskazowka
@@ -158,23 +178,68 @@ prompt: |-
   a) Oszacuj w pamięci, czy $15\text{ zł}$ wystarczy.  
   b) Oblicz dokładną cenę zakupów i resztę z $15\text{ zł}$.
 hint: 'W podpunkcie a) zaokrąglij każdą cenę w górę do pełnych złotówek. W b) pamiętaj o dwóch ołówkach!'
-answer: |-
-  a) Szacujemy w górę: blok $\approx 5\text{ zł}$, klej $\approx 4\text{ zł}$, dwa ołówki $\approx 2 + 2 = 4\text{ zł}$. Razem najwyżej $5 + 4 + 4 = 13\text{ zł}$. Pieniędzy **$15\text{ zł}$ na pewno wystarczy**!  
-  b) Dokładnie: dwa ołówki to $1{,}90 + 1{,}90 = 3{,}80\text{ zł}$. Wszystkie zakupy: $4{,}80 + 3{,}95 + 3{,}80 = 8{,}75 + 3{,}80 = \mathbf{12{,}55\text{ zł}}$. Reszta (doliczaniem): od $12{,}55$ do $13{,}00$ brakuje $0{,}45\text{ zł}$, od $13$ do $15$ brakuje $2\text{ zł}$, razem **$2{,}45\text{ zł}$**.
+steps:
+  - label: 'a) Szacowanie w górę'
+    text: 'Zaokrąglamy każdą cenę w górę: blok $\approx 5\text{ zł}$, klej $\approx 4\text{ zł}$, każdy ołówek $\approx 2\text{ zł}$ (dwa ołówki to $4\text{ zł}$).'
+    eq: '5 + 4 + 4 = 13'
+    note: 'Nawet po zawyżeniu każdej ceny wychodzi $13\text{ zł} < 15\text{ zł}$, więc pieniędzy na pewno wystarczy!'
+    op: 'Przechodzimy do podpunktu b) – liczymy dokładną cenę dwóch ołówków'
+    why: 'W treści zadania są dwa ołówki po $1{,}90\text{ zł}$, więc najpierw policzymy ich łączną cenę.'
+  - label: 'b) Krok 1 – Dwa ołówki'
+    eq: '1{,}90 + 1{,}90 = 3{,}80'
+    op: 'Dodajemy cenę bloku ($4{,}80\text{ zł}$) i kleju ($3{,}95\text{ zł}$)'
+    why: 'Sumujemy zakupy w mniejszych krokach, żeby łatwo uniknąć pomyłki.'
+  - label: 'b) Krok 2 – Blok i klej'
+    eq: '4{,}80 + 3{,}95 = 8{,}75'
+    op: 'Dodajemy cenę ołówków ($3{,}80\text{ zł}$)'
+    why: 'Otrzymujemy dokładną kwotę całego paragonu.'
+  - label: 'b) Krok 3 – Łączna cena zakupów'
+    eq: '8{,}75 + 3{,}80 = 12{,}55'
+    op: 'Obliczamy resztę z $15\text{ zł}$ metodą doliczania'
+    why: 'Doskakujemy od $12{,}55\text{ zł}$ do pełnej złotówki ($13{,}00\text{ zł}$), a potem do $15{,}00\text{ zł}$.'
+  - label: 'b) Krok 4 – Reszta z $15\text{ zł}$ (doliczanie)'
+    text: 'Od $12{,}55\text{ zł}$ do $13{,}00\text{ zł}$ brakuje $0{,}45\text{ zł}$, a od $13{,}00\text{ zł}$ do $15{,}00\text{ zł}$ brakuje $2{,}00\text{ zł}$.'
+    eq: '0{,}45 + 2{,}00 = 2{,}45'
+result: 'a) Tak, $15\text{ zł}$ na pewno wystarczy (oszacowanie w górę to $13\text{ zł}$). b) Zakupy kosztują dokładnie **$12{,}55\text{ zł}$**, a reszta wynosi **$2{,}45\text{ zł}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – która czekolada jest tańsza?
 prompt: 'W sklepie „Miód” tabliczka czekolady kosztowała $6{,}40\text{ zł}$, ale przeceniono ją o $1{,}75\text{ zł}$. W sklepie „Orzech” taka sama czekolada kosztuje $4{,}80\text{ zł}$. Gdzie czekolada jest tańsza i o ile?'
 hint: 'Najpierw oblicz nową cenę w sklepie „Miód” przez odejmowanie, potem porównaj obie ceny.'
-answer: 'Cena w sklepie „Miód” po obniżce: $6{,}40 - 1{,}75 = \mathbf{4{,}65\text{ zł}}$. Porównujemy: $4{,}65\text{ zł} < 4{,}80\text{ zł}$. Różnica: $4{,}80 - 4{,}65 = 0{,}15\text{ zł}$. Czekolada jest tańsza w sklepie **„Miód” o $0{,}15\text{ zł}$** (15 groszy).'
+steps:
+  - label: 'Krok 1 – Nowa cena w sklepie „Miód”'
+    text: 'Odejmujemy obniżkę $1{,}75\text{ zł}$ od starej ceny $6{,}40\text{ zł}$.'
+    eq: '6{,}40 - 1{,}75 = 4{,}65'
+    op: 'Porównujemy obie ceny'
+    why: 'Sprawdzamy, czy $4{,}65\text{ zł}$ w sklepie „Miód” to mniej niż $4{,}80\text{ zł}$ w sklepie „Orzech”.'
+  - label: 'Krok 2 – Porównanie cen'
+    eq: '4{,}65\text{ zł} < 4{,}80\text{ zł}'
+    op: 'Obliczamy różnicę między cenami'
+    why: 'Zadanie pyta nie tylko „gdzie taniej”, ale także „o ile”.'
+  - label: 'Krok 3 – Różnica cen'
+    eq: '4{,}80 - 4{,}65 = 0{,}15'
+result: 'Czekolada jest tańsza w sklepie **„Miód” o $0{,}15\text{ zł}$** ($15$ groszy).'
 ```
 
 ```reveal
 title: Zadanie 3 – sprawdź błąd na paragonie!
 prompt: 'Zuzia kupiła notes za $8{,}50\text{ zł}$ i gumkę za $2{,}35\text{ zł}$. Zapłaciła banknotem $20\text{ zł}$, a kasjerka wydała jej $8{,}15\text{ zł}$ reszty. Czy reszta jest poprawna?'
 hint: 'Policz sumę zakupów i sprawdź doliczaniem, ile powinno być reszty (albo dodaj wydaną resztę do kwoty zakupów!).'
-answer: 'Suma zakupów: $8{,}50 + 2{,}35 = 10{,}85\text{ zł}$. Sprawdzamy resztę: $10{,}85 + 8{,}15 = 19{,}00\text{ zł}$, czyli brakuje dokładnie **$1\text{ zł}$**! Poprawna reszta z $20\text{ zł}$ powinna wynosić $20{,}00 - 10{,}85 = \mathbf{9{,}15\text{ zł}}$.'
+steps:
+  - label: 'Krok 1 – Łączna cena zakupów'
+    text: 'Dodajemy cenę notesu ($8{,}50\text{ zł}$) i gumki ($2{,}35\text{ zł}$).'
+    eq: '8{,}50 + 2{,}35 = 10{,}85'
+    op: 'Sprawdzamy wydaną resztę przez dodanie jej do sumy zakupów'
+    why: 'Jeśli reszta jest poprawna, to suma zakupów i reszty musi dać dokładnie $20{,}00\text{ zł}$.'
+  - label: 'Krok 2 – Sprawdzenie reszty $8{,}15\text{ zł}$'
+    eq: '10{,}85 + 8{,}15 = 19{,}00'
+    note: 'Wyszło $19{,}00\text{ zł}$ zamiast $20{,}00\text{ zł}$ – brakuje dokładnie $1\text{ zł}$!'
+    op: 'Obliczamy prawidłową resztę z $20\text{ zł}$'
+    why: 'Odejmujemy kwotę zakupów ($10{,}85\text{ zł}$) od banknotu $20{,}00\text{ zł}$.'
+  - label: 'Krok 3 – Poprawna reszta'
+    eq: '20{,}00 - 10{,}85 = 9{,}15'
+result: 'Reszta jest **niepoprawna** (brakuje $1\text{ zł}$). Prawidłowa reszta wynosi **$9{,}15\text{ zł}$**.'
 ```
 
 ## Sprawdź się
@@ -200,7 +265,18 @@ questions:
       - text: '$13{,}40\text{ zł}$'
         feedback: 'Do pełnej złotówki od $40\text{ gr}$ brakuje $60\text{ gr}$, a nie $40\text{ gr}$.'
       - text: '$23{,}60\text{ zł}$'
-    explanation: 'Doliczamy: od $36{,}40\text{ zł}$ do $37\text{ zł}$ brakuje $0{,}60\text{ zł}$, a od $37\text{ zł}$ do $50\text{ zł}$ brakuje $13\text{ zł}$. Razem $13{,}60\text{ zł}$.'
+    explanation: |
+      Doliczamy w dwóch prostych skokach:
+
+      $$
+      36{,}40 + 0{,}60 = 37{,}00
+      $$
+
+      $$
+      37{,}00 + 13{,}00 = 50{,}00
+      $$
+
+      Łączna reszta to $0{,}60 + 13{,}00 = 13{,}60\text{ zł}$.
   - question: 'Plecak kosztował $89{,}90\text{ zł}$, ale w promocji jest tańszy o $14{,}50\text{ zł}$. Ile kosztuje teraz?'
     options:
       - text: '$75{,}40\text{ zł}$'
@@ -218,7 +294,18 @@ questions:
       - text: 'nic – zestaw jest droższy'
         feedback: 'Policz koszt 3 osobnych sztuk: $3{,}40 + 3{,}40 + 3{,}40 = 10{,}20\text{ zł}$. Zestaw za $9{,}90\text{ zł}$ jest tańszy!'
       - text: '$1{,}30\text{ zł}$'
-    explanation: 'Trzy długopisy osobno kosztują $3{,}40 + 3{,}40 + 3{,}40 = 10{,}20\text{ zł}$. Oszczędność to $10{,}20 - 9{,}90 = 0{,}30\text{ zł}$.'
+    explanation: |
+      Trzy długopisy kupione osobno kosztują:
+
+      $$
+      3{,}40 + 3{,}40 + 3{,}40 = 10{,}20\text{ zł}
+      $$
+
+      Oszczędność przy zakupie zestawu za $9{,}90\text{ zł}$:
+
+      $$
+      10{,}20 - 9{,}90 = 0{,}30\text{ zł}
+      $$
   - question: 'Masz w portfelu dokładnie $10\text{ zł}$. Zaznacz wszystkie zestawy zakupów, na które Ci wystarczy pieniędzy.'
     multiple: true
     options:
@@ -230,7 +317,18 @@ questions:
         feedback: '$7{,}60 + 2{,}50 = 10{,}10\text{ zł}$ – zabraknie 10 groszy!'
       - text: 'trzy lody po $3{,}50\text{ zł}$'
         feedback: '$3{,}50 + 3{,}50 + 3{,}50 = 10{,}50\text{ zł}$ – zabraknie 50 groszy.'
-    explanation: '$4{,}50 + 5{,}49 = 9{,}99\text{ zł} \le 10\text{ zł}$ oraz $1{,}80 + 1{,}80 + 5{,}90 = 9{,}50\text{ zł} \le 10\text{ zł}$.'
+    explanation: |
+      Sprawdzamy dwa zestawy, na które wystarczy $10\text{ zł}$:
+
+      $$
+      4{,}50 + 5{,}49 = 9{,}99\text{ zł}
+      $$
+
+      $$
+      1{,}80 + 1{,}80 + 5{,}90 = 9{,}50\text{ zł}
+      $$
+
+      Obie kwoty są mniejsze niż $10\text{ zł}$.
 ```
 
 ## Podsumowanie

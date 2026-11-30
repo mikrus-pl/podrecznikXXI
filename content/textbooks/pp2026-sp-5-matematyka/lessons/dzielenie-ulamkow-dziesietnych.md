@@ -45,11 +45,29 @@ steps:
 done: Rozumiem!
 ```
 
-Ten sam trik z dopisywaniem zer pozwala podzielić jedną liczbę naturalną przez drugą bez zostawiania reszty! Na przykład **$7 : 4$**:
-$$
-7 : 4 = 7{,}00 : 4 = \mathbf{1{,}75}
-$$
-(bo $7 : 4 = 1$ reszty $3$; po przecinku $30 : 4 = 7$ reszty $2$; $20 : 4 = 5$!).
+Ten sam trik z dopisywaniem zer pozwala podzielić jedną liczbę naturalną przez drugą bez zostawiania reszty! Zobaczmy na przykładzie **$7 : 4$**:
+
+```derivation
+title: 'Dzielenie liczb naturalnych bez reszty: 7 : 4'
+intro: 'Zapisujemy liczbę $7$ jako $7{,}00$ i dzielimy kolejno całości, części dziesiąte i setne.'
+steps:
+  - label: 'Krok 1 – Dzielimy całości'
+    eq: '7 : 4 = 1\text{ reszty }3'
+    op: 'Stawiamy przecinek w wyniku i dopisujemy zero do reszty'
+    why: 'Przekraczamy przecinek w liczbie $7{,}00$, więc resztę $3$ zamieniamy na $30$ części dziesiątych.'
+  - label: 'Krok 2 – Dzielimy części dziesiąte'
+    eq: '30 : 4 = 7\text{ reszty }2'
+    note: 'W wyniku mamy już $1{,}7$.'
+    op: 'Dopisujemy kolejne zero do reszty $2$'
+    why: 'Dwie dziesiąte to $20$ setnych – teraz dzielenie zakończy się bez reszty.'
+  - label: 'Krok 3 – Dzielimy części setne'
+    eq: '20 : 4 = 5'
+    op: 'Odczytujemy pełny iloraz'
+    why: 'Reszta wynosi $0$, więc dopisujemy cyfrę $5$ w rzędzie setnych.'
+  - label: 'Krok 4 – Wynik'
+    eq: '7 : 4 = 1{,}75'
+result: 'Dzięki dopisaniu zer po przecinku dostajemy dokładny wynik **$1{,}75$** (sprawdzenie: $1{,}75 \cdot 4 = 7$).'
+```
 
 ```callout
 kind: uwaga
@@ -62,8 +80,10 @@ text: 'Co gdy część całkowita jest mniejsza niż dzielnik, na przykład **$2
 Wróćmy do lemoniady Bartka i Mai: **$4{,}5 : 0{,}5$**. Jak podzielić liczbę przez ułamek dziesiętny? Wystarczy przesunąć przecinek o **tyle samo miejsc w prawo w OBU liczbach**, aż druga liczba (dzielnik!) stanie się liczbą naturalną:
 
 $$
-4{,}5 : 0{,}5 = 45 : 5 = \mathbf{9}
+4{,}5 : 0{,}5 = 45 : 5
 $$
+
+Teraz dzielimy już zwykłe liczby naturalne i od razu dostajemy **$9$** butelek!
 
 Ale zatrzymaj się na chwilę! **Dlaczego w ogóle wolno tak zrobić?!**
 
@@ -139,9 +159,25 @@ parts:
 ```
 
 Wyjaśniają to jednocześnie dwie bardzo proste obserwacje:
-1. **Rozszerzanie ułamka!** Kreska ułamkowa oznacza dzielenie, więc zapis $4{,}5 : 0{,}5$ to dokładnie to samo co ułamek $\frac{4{,}5}{0{,}5}$. Gdy mnożymy licznik i mianownik przez tę samą liczbę ($10$), wartość ułamka ani drgnie:
-   $$4{,}5 : 0{,}5 = \frac{4{,}5}{0{,}5} = \frac{4{,}5 \cdot 10}{0{,}5 \cdot 10} = \frac{45}{5} = \mathbf{9}$$
+1. **Rozszerzanie ułamka!** Kreska ułamkowa oznacza dzielenie, więc zapis $4{,}5 : 0{,}5$ to dokładnie to samo co ułamek $\frac{4{,}5}{0{,}5}$. Gdy mnożymy licznik i mianownik przez tę samą liczbę ($10$), wartość ułamka ani drgnie.
 2. **Zmiana jednostek!** Ile butelek $0{,}5\text{ l}$ napełnisz z $4{,}5\text{ l}$ lemoniady? Gdy zamiast w litrach zmierzysz wszystko w dziesiątych częściach litra (czyli w $100\text{ ml}$), masz **$45$** miarek lemoniady rozlewanych do butelek po **$5$** miarek. Liczba napełnionych butelek nie zmieniła się ani trochę: $45 : 5 = \mathbf{9}$ butelek!
+
+```derivation
+title: 'Dlaczego przesuwanie przecinka nie zmienia ilorazu?'
+intro: 'Zapiszmy dzielenie $4{,}5 : 0{,}5$ za pomocą kreski ułamkowej i rozszerzmy ułamek przez $10$.'
+steps:
+  - label: 'Krok 1 – Zapisujemy dzielenie jako ułamek'
+    eq: '4{,}5 : 0{,}5 = \frac{4{,}5}{0{,}5}'
+    op: 'Mnożymy licznik i mianownik przez $10$'
+    why: 'Rozszerzenie ułamka przez tę samą liczbę nie zmienia jego wartości, a usuwa przecinek z mianownika.'
+  - label: 'Krok 2 – Rozszerzenie przez $10$'
+    eq: '\frac{4{,}5 \cdot 10}{0{,}5 \cdot 10} = \frac{45}{5}'
+    op: 'Dzielimy otrzymane liczby naturalne'
+    why: 'Dzielnik jest już liczbą naturalną ($5$), więc łatwo obliczamy iloraz w pamięci.'
+  - label: 'Krok 3 – Wynik'
+    eq: '\frac{45}{5} = 9'
+result: 'Iloraz się nie zmienił: z $4{,}5\text{ l}$ lemoniady napełnimy dokładnie **$9$** półlitrowych butelek.'
+```
 
 A gdy dzielisz przez liczbę z dwiema cyframi po przecinku, rozszerzasz ułamek przez **$100$** (przecinek o 2 miejsca w prawo w obu liczbach), a przy trzech cyfrach – przez **$1000$**!
 
@@ -187,21 +223,78 @@ pairs:
 title: 'Zadanie 1 – dzielenie przez liczbę naturalną'
 prompt: 'Oblicz i sprawdź każdy wynik mnożeniem: a) $13{,}8 : 4$, b) $0{,}24 : 6$, c) $9 : 8$.'
 hint: 'W przykładach a) i c) dopisz zera na końcu po przecinku, aż reszta wyniesie $0$. W przykładzie b) pamiętaj o zerze w częściach dziesiątych!'
-answer: 'a) $13{,}80 : 4 = \mathbf{3{,}45}$ (sprawdzenie: $3{,}45 \cdot 4 = 13{,}80$). b) $0{,}24 : 6 = \mathbf{0{,}04}$ (bo $2 : 6 = 0$, a $24 : 6 = 4$; sprawdzenie: $0{,}04 \cdot 6 = 0{,}24$). c) $9{,}000 : 8 = \mathbf{1{,}125}$ ($9:8=1$ r. $1$; $10:8=1$ r. $2$; $20:8=2$ r. $4$; $40:8=5$; sprawdzenie: $1{,}125 \cdot 8 = 9$).'
+steps:
+  - label: 'Podpunkt a) – Dopisujemy zero pomocnicze ($13{,}8 = 13{,}80$)'
+    eq: '13{,}80 : 4 = 3{,}45'
+    note: 'Kolejno: $13 : 4 = 3$ r. $1$, po przecinku $18 : 4 = 4$ r. $2$, a na końcu $20 : 4 = 5$.'
+    op: 'Sprawdzamy wynik mnożeniem'
+    why: 'Iloczyn wyniku i dzielnika musi odtworzyć dzielną $13{,}80$.'
+  - eq: '3{,}45 \cdot 4 = 13{,}80'
+  - label: 'Podpunkt b) – Nie gubimy zera w częściach dziesiątych'
+    eq: '0{,}24 : 6 = 0{,}04'
+    note: 'W całościach $0 : 6 = 0$, w dziesiątych $2 : 6 = 0$, a dopiero w setnych $24 : 6 = 4$.'
+    op: 'Sprawdzamy wynik mnożeniem'
+    why: 'Mnożenie potwierdza właściwe miejsce przecinka.'
+  - eq: '0{,}04 \cdot 6 = 0{,}24'
+  - label: 'Podpunkt c) – Dopisujemy zera po przecinku ($9 = 9{,}000$)'
+    eq: '9 : 8 = 1\text{ reszty }1'
+    op: 'Stawiamy przecinek i dzielimy kolejne rzędy po przecinku'
+    why: 'Kolejno dostajemy $10 : 8 = 1$ r. $2$ (dziesiąte), $20 : 8 = 2$ r. $4$ (setne) oraz $40 : 8 = 5$ (tysięczne).'
+  - eq: '9{,}000 : 8 = 1{,}125'
+    note: 'Sprawdzenie mnożeniem: $1{,}125 \cdot 8 = 9$.'
+result: 'Wyniki: a) **$3{,}45$**, b) **$0{,}04$**, c) **$1{,}125$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – przesuń przecinek w obu liczbach i oblicz'
 prompt: 'Oblicz: a) $7{,}2 : 0{,}9$, b) $1{,}44 : 1{,}2$, c) $15 : 0{,}06$.'
 hint: 'Najpierw sprawdź, ile cyfr po przecinku ma dzielnik (druga liczba), i przesuń przecinek o tyle samo miejsc w prawo w obu liczbach.'
-answer: 'a) Przesuwamy o 1 miejsce: $72 : 9 = \mathbf{8}$. b) Przesuwamy o 1 miejsce: $14{,}4 : 12 = \mathbf{1{,}2}$ (sprawdzenie: $1{,}2 \cdot 1{,}2 = 1{,}44$). c) Dzielnik $0{,}06$ ma 2 cyfry po przecinku, więc mnożymy obie liczby przez $100$: $1500 : 6 = \mathbf{250}$ (sprawdzenie: $250 \cdot 0{,}06 = 15$).'
+steps:
+  - label: 'Podpunkt a) – Dzielnik $0{,}9$ ma $1$ cyfrę po przecinku'
+    eq: '7{,}2 : 0{,}9'
+    op: 'Mnożymy obie liczby przez $10$ (przecinek o $1$ miejsce w prawo)'
+    why: 'Usuwamy przecinek z dzielnika, nie zmieniając wartości ilorazu.'
+  - eq: '72 : 9 = 8'
+  - label: 'Podpunkt b) – Dzielnik $1{,}2$ ma $1$ cyfrę po przecinku'
+    eq: '1{,}44 : 1{,}2'
+    op: 'Przesuwamy przecinek o $1$ miejsce w prawo w obu liczbach'
+    why: 'W pierwszej liczbie przecinek może zostać – ważne, że dzielnik $12$ jest już liczbą naturalną.'
+  - eq: '14{,}4 : 12 = 1{,}2'
+    note: 'Sprawdzenie mnożeniem: $1{,}2 \cdot 1{,}2 = 1{,}44$.'
+  - label: 'Podpunkt c) – Dzielnik $0{,}06$ ma $2$ cyfry po przecinku'
+    eq: '15 : 0{,}06'
+    op: 'Mnożymy obie liczby przez $100$ (dopisujemy dwa zera do $15$)'
+    why: 'Ponieważ $15 = 15{,}00$, po przesunięciu przecinka o $2$ miejsca w prawo otrzymujemy $1500 : 6$.'
+  - eq: '1500 : 6 = 250'
+    note: 'Sprawdzenie mnożeniem: $250 \cdot 0{,}06 = 15$.'
+result: 'Wyniki: a) **$8$**, b) **$1{,}2$**, c) **$250$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – orzechy włoskie na wagę'
 prompt: 'Bartek kupił na targu $1{,}8\text{ kg}$ orzechów włoskich i zapłacił dokładnie $58{,}50\text{ zł}$. Ile złotych kosztował jeden kilogram tych orzechów?'
 hint: 'Podziel zapłaconą kwotę przez masę w kilogramach: $58{,}5 : 1{,}8$. Najpierw przesuń przecinek o jedno miejsce w prawo w obu liczbach!'
-answer: 'Liczymy $58{,}5 : 1{,}8 = 585 : 18$. Dzielimy pisemnie: $58 : 18 = 3$ ($3 \cdot 18 = 54$, reszta $4$); spisujemy $5 \to 45 : 18 = 2$ ($2 \cdot 18 = 36$, reszta $9$); stawiamy przecinek i dopisujemy zero $\to 90 : 18 = 5$. Jeden kilogram orzechów kosztował **$32{,}50\text{ zł}$** (sprawdzenie: $32{,}5 \cdot 1{,}8 = 58{,}5$).'
+steps:
+  - label: 'Krok 1 – Zapisujemy dzielenie ceny przez masę'
+    eq: '58{,}5 : 1{,}8'
+    op: 'Przesuwamy przecinek o $1$ miejsce w prawo w obu liczbach'
+    why: 'Dzielnik $1{,}8$ ma $1$ cyfrę po przecinku, więc mnożymy obie liczby przez $10$, aby dzielić przez $18$.'
+  - label: 'Krok 2 – Dzielimy pisemnie $585 : 18$ (setki i dziesiątki)'
+    eq: '585 : 18'
+    note: 'Najpierw $58 : 18 = 3$ ($3 \cdot 18 = 54$, reszta $4$).'
+    op: 'Spisujemy cyfrę $5$ obok reszty $4$ i dzielimy $45 : 18$'
+    why: 'Kontynuujemy dzielenie kolejnych cyfr części całkowitej.'
+  - label: 'Krok 3 – Dzielimy jedności ($45 : 18$)'
+    eq: '45 : 18 = 2\text{ reszty }9'
+    note: 'Mamy $2 \cdot 18 = 36$, więc w wyniku jest już $32$.'
+    op: 'Stawiamy przecinek w wyniku i dopisujemy zero do reszty $9$'
+    why: 'Została niezerowa reszta $9$, więc przechodzimy do części dziesiątych ($90$ dziesiątych).'
+  - label: 'Krok 4 – Dzielimy części dziesiąte'
+    eq: '90 : 18 = 5'
+    op: 'Zapisujemy pełną cenę za $1\text{ kg}$ orzechów'
+    why: 'Reszta wynosi już $0$, a sprawdzenie $32{,}5 \cdot 1{,}8 = 58{,}5$ potwierdza wynik.'
+  - eq: '585 : 18 = 32{,}5'
+result: 'Jeden kilogram orzechów włoskich kosztował **$32{,}50\text{ zł}$**.'
 ```
 
 ## Sprawdź się
@@ -217,7 +310,20 @@ questions:
         feedback: 'Sprawdź mnożeniem: $0{,}4 \cdot 9 = 3{,}6$, a nie $0{,}36$! Brakuje zera w częściach dziesiątych.'
       - text: '$4$'
       - text: '$0{,}004$'
-    explanation: '$0 : 9 = 0$, po przecinku $3 : 9 = 0$, a $36 : 9 = 4$, więc wynik to $0{,}04$.'
+    explanation: |
+      Dzielimy kolejne rzędy po kolei: w całościach $0 : 9 = 0$, a po przecinku w częściach dziesiątych $3 : 9 = 0$.
+
+      Dopiero w częściach setnych dzielimy $36$ przez $9$:
+
+      $$
+      36 : 9 = 4
+      $$
+
+      Dlatego wynik to:
+
+      $$
+      0{,}36 : 9 = 0{,}04
+      $$
   - question: 'Które z poniższych działań ma taki sam wynik jak $2{,}4 : 0{,}06$?'
     options:
       - text: '$240 : 6$'
@@ -227,13 +333,28 @@ questions:
       - text: '$24 : 0{,}6$'
         feedback: 'To jest również równoważne, ale jeszcze nie usunęło przecinka z dzielnika – właściwy krok z liczbą naturalną w dzielniku to $240 : 6$!'
       - text: '$2400 : 6$'
-    explanation: 'Dzielnik $0{,}06$ ma 2 cyfry po przecinku, więc mnożymy obie liczby przez $100$: $2{,}4 \cdot 100 = 240$ oraz $0{,}06 \cdot 100 = 6$. Wynik to $240 : 6 = 40$.'
+    explanation: |
+      Dzielnik $0{,}06$ ma $2$ cyfry po przecinku, więc mnożymy obie liczby przez $100$:
+
+      $$
+      2{,}4 \cdot 100 = 240
+      $$
+
+      $$
+      0{,}06 \cdot 100 = 6
+      $$
+
+      Otrzymujemy równoważne dzielenie przez liczbę naturalną:
+
+      $$
+      240 : 6 = 40
+      $$
   - question: 'Ile wynosi wynik działania $3{,}2 : 0{,}4$?'
     options:
       - text: '$8$'
         correct: true
       - text: '$0{,}8$'
-        feedback: 'Przesuń przecinek o 1 miejsce w obu liczbach: $3{,}2 : 0{,}4 = 32 : 4 = 8$. Sprawdź: $8 \cdot 0{,}4 = 3{,}2$!'
+        feedback: 'Przesuń przecinek o $1$ miejsce w obu liczbach: dostajemy $32 : 4 = 8$. Sprawdź: $8 \cdot 0{,}4 = 3{,}2$!'
       - text: '$80$'
       - text: '$0{,}08$'
     explanation: 'Po rozszerzeniu przez $10$ otrzymujemy $32 : 4 = 8$.'
@@ -246,7 +367,20 @@ questions:
       - text: '$4$'
         feedback: 'Cztery kubeczki to tylko $1\text{ l}$ soku, a mamy $2\text{ l}$!'
       - text: '$80$'
-    explanation: '$2 : 0{,}25 = 200 : 25 = 8$ kubeczków (w każdym litrze mieszczą się $4$ ćwierćlitrowe kubeczki).'
+    explanation: |
+      Dzielnik $0{,}25$ ma $2$ cyfry po przecinku, więc mnożymy obie liczby przez $100$:
+
+      $$
+      2 : 0{,}25 = 200 : 25
+      $$
+
+      Dzielimy otrzymane liczby naturalne:
+
+      $$
+      200 : 25 = 8
+      $$
+
+      W każdym litrze mieszczą się $4$ ćwierćlitrowe kubeczki, więc w $2$ litrach zmieści się $8$ kubeczków.
   - question: 'Zaznacz wszystkie równości **prawdziwe**.'
     multiple: true
     options:
@@ -257,9 +391,9 @@ questions:
       - text: '$0{,}12 : 0{,}3 = 0{,}4$'
         correct: true
       - text: '$4 : 0{,}2 = 2$'
-        feedback: '$4 : 0{,}2 = 40 : 2 = 20$! W czterech całościach mieści się aż $20$ kawałków po $0{,}2$.'
+        feedback: 'Po przesunięciu przecinka o $1$ miejsce dostajemy $40 : 2 = 20$! W czterech całościach mieści się aż $20$ kawałków po $0{,}2$.'
       - text: '$2{,}5 : 0{,}05 = 5$'
-        feedback: 'Przesuwamy przecinek o 2 miejsca w obu liczbach: $250 : 5 = 50$!'
+        feedback: 'Przesuwamy przecinek o $2$ miejsca w obu liczbach: $250 : 5 = 50$!'
 ```
 
 ## Podsumowanie

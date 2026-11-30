@@ -92,19 +92,23 @@ Jeśli punkt stoi na $3\frac{1}{5}$ – znakomicie! Całości dały $1 + 1 = 2$,
 
 Maja ma $4$ pełne metry wstążki i chce odciąć $1\frac{2}{5}$ metra na kokardy. Ile wstążki zostanie?
 
-Nie możemy od razu odjąć $\frac{2}{5}$, bo przy liczbie $4$ nie ma żadnych piątych części. Co robimy? **Rozmieniamy jeden metr na 5 piątych!** Z 4 całych metrów zostają 3 całe metry i $\frac{5}{5}$ metra:
+Nie możemy od razu odjąć $\frac{2}{5}$, bo przy liczbie $4$ nie ma żadnych piątych części. Co robimy? **Rozmieniamy jeden metr na $5$ piątych!** Zobacz, jak przebiega całe obliczenie krok po kroku:
 
-$$
-4 = 3 + 1 = 3 + \frac{5}{5} = 3\frac{5}{5}
-$$
-
-Teraz odejmowanie jest banalnie proste:
-
-$$
-4 - 1\frac{2}{5} = 3\frac{5}{5} - 1\frac{2}{5} = 2\frac{3}{5}
-$$
-
-Maja ma jeszcze $2\frac{3}{5}$ metra wstążki.
+```derivation
+title: 'Odejmowanie od liczby naturalnej: $4 - 1\frac{2}{5}$'
+steps:
+  - label: 'Krok 1 – Odkładamy jedną całość do rozmienienia'
+    eq: '4 = 3 + 1'
+    op: 'Zamieniamy $1$ całość na $\frac{5}{5}$'
+    why: 'W drugim składniku mamy piąte części, więc zamieniamy jeden cały metr na $5$ piątych, aby uzyskać ten sam mianownik.'
+  - label: 'Krok 2 – Zapisujemy $4$ jako liczbę mieszaną'
+    eq: '4 = 3\frac{5}{5}'
+    op: 'Podstawiamy $3\frac{5}{5}$ w miejsce czwórki i odejmujemy'
+    why: 'Teraz bez problemu odejmiemy osobno całości ($3 - 1$) i piąte części ($\frac{5}{5} - \frac{2}{5}$).'
+  - label: 'Krok 3 – Wykonujemy odejmowanie'
+    eq: '3\frac{5}{5} - 1\frac{2}{5} = 2\frac{3}{5}'
+result: 'Mai zostanie jeszcze **$2\frac{3}{5}$ metra** wstążki.'
+```
 
 ## Najważniejsza sztuczka: pożyczanie jednej całości
 
@@ -167,10 +171,28 @@ steps:
     text: 'Mamy **3 całe** pizze i **1 ćwiartkę**: $3\frac{1}{4}$. Trzeba odjąć $1\frac{3}{4}$.'
   - text: 'Nie możemy zabrać 3 ćwiartek z 1 ćwiartki. Bierzemy więc **1 z 3 całych pizz** i kroimy ją na **4 ćwiartki** ($\frac{4}{4}$).'
   - text: 'Ile mamy teraz? Zostały **2 całe** pizze, a ćwiartek jest razem $4 + 1 = 5$. Zatem $3\frac{1}{4} = 2\frac{5}{4}$.'
-  - text: 'Teraz już bez trudu odejmujemy $1\frac{3}{4}$: od 2 całości odejmujemy 1, a od 5 ćwiartek odejmujemy 3!'
+  - text: 'Teraz już bez trudu odejmujemy $1\frac{3}{4}$: od $2$ całości odejmujemy $1$, a od $5$ ćwiartek odejmujemy $3$!'
   - title: Wynik i skrócenie
-    text: '$3\frac{1}{4} - 1\frac{3}{4} = 2\frac{5}{4} - 1\frac{3}{4} = 1\frac{2}{4} = 1\frac{1}{2}$.'
+    text: 'Otrzymujemy $1\frac{2}{4}$, a po skróceniu ułamka przez $2$ wynik to **$1\frac{1}{2}$** pizzy.'
 done: Genialne!
+```
+
+Zobacz ten sam rachunek w czytelnym zapisie krok po kroku:
+
+```derivation
+title: 'Odejmowanie z pożyczaniem jednej całości: $3\frac{1}{4} - 1\frac{3}{4}$'
+steps:
+  - label: 'Krok 1 – Zapisujemy działanie'
+    eq: '3\frac{1}{4} - 1\frac{3}{4}'
+    op: 'Rozmieniamy $1$ całość z trójki na $\frac{4}{4}$ i dokładamy do $\frac{1}{4}$'
+    why: 'Z jednej ćwiartki nie da się odjąć trzech ćwiartek – po rozmienieniu $3\frac{1}{4}$ zmienia się w $2\frac{5}{4}$.'
+  - label: 'Krok 2 – Odejmujemy całości i ćwiartki'
+    eq: '2\frac{5}{4} - 1\frac{3}{4} = 1\frac{2}{4}'
+    op: 'Skracamy część ułamkową przez $2$'
+    why: 'Dwie ćwiartki to dokładnie jedna połowa, więc zapisujemy wynik w najprostszej postaci.'
+  - label: 'Krok 3 – Najprostsza postać wyniku'
+    eq: '1\frac{2}{4} = 1\frac{1}{2}'
+result: 'Antkowi zostało **$1\frac{1}{2}$ pizzy**.'
 ```
 
 To działa dokładnie tak samo jak rozmienianie banknotu 10 zł na dziesięć monet po 1 zł w sklepie – kwota się nie zmienia, ale możesz swobodnie wydać resztę!
@@ -180,15 +202,15 @@ kind: zapamietaj
 title: Jak rozmienić jedną całość?
 text: |
   Zmniejsz liczbę całości o **1**, a do licznika **dodaj mianownik** (bo jedna całość ma tyle części, ile wynosi mianownik):
-  - $3\frac{1}{4} = 2\frac{1 + 4}{4} = 2\frac{5}{4}$
-  - $5\frac{2}{7} = 4\frac{2 + 7}{7} = 4\frac{9}{7}$
-  - $6 = 5\frac{8}{8}$ (gdy potrzebujemy ósmych części)
+  - dla $3\frac{1}{4}$: zostają $2$ całości i $1 + 4 = 5$ ćwiartek, czyli $3\frac{1}{4} = 2\frac{5}{4}$,
+  - dla $5\frac{2}{7}$: zostają $4$ całości i $2 + 7 = 9$ siódmych, czyli $5\frac{2}{7} = 4\frac{9}{7}$,
+  - dla $6$: zostaje $5$ całości i jedna zamieniona na ósme, czyli $6 = 5\frac{8}{8}$.
 ```
 
 ```callout
 kind: uwaga
 title: Najczęstszy błąd przy odejmowaniu
-text: 'W przykładzie $3\frac{1}{4} - 1\frac{3}{4}$ **nie wolno** odwracać odejmowania ułamków i liczyć $\frac{3}{4} - \frac{1}{4}$! Gdyby tak zrobić, wyszłoby $2\frac{2}{4} = 2\frac{1}{2}$ – o całą jedność za dużo! Zawsze sprawdzaj wynik dodawaniem: $1\frac{2}{4} + 1\frac{3}{4} = 2\frac{5}{4} = 3\frac{1}{4}$. Zgadza się!'
+text: 'W przykładzie $3\frac{1}{4} - 1\frac{3}{4}$ **nie wolno** odwracać odejmowania ułamków i liczyć $\frac{3}{4} - \frac{1}{4}$! Gdyby tak zrobić, wyszłoby $2\frac{2}{4} = 2\frac{1}{2}$ – o całą jedność za dużo! Zawsze sprawdzaj wynik dodawaniem: $1\frac{2}{4} + 1\frac{3}{4} = 2\frac{5}{4}$, a po wyłączeniu całości $2\frac{5}{4} = 3\frac{1}{4}$. Zgadza się!'
 ```
 
 Sprawdź wynik tego odejmowania na osi liczbowej. Zauważ, jak pięknie widać skok w lewo!
@@ -240,7 +262,22 @@ questions:
       - text: '$5\frac{2}{5}$'
         feedback: Po wyłączeniu całości z $\frac{7}{5}$ trzeba dodać 1 do pięciu całości.
       - text: '$6\frac{1}{5}$'
-    explanation: '$3 + 2 = 5$, $\frac{4}{5} + \frac{3}{5} = \frac{7}{5} = 1\frac{2}{5}$. Razem $5 + 1\frac{2}{5} = 6\frac{2}{5}$.'
+    explanation: |
+      Dodajemy osobno całości i osobno piąte części:
+
+      $$
+      3 + 2 = 5
+      $$
+
+      $$
+      \frac{4}{5} + \frac{3}{5} = \frac{7}{5}
+      $$
+
+      Wyłączamy całość z ułamka niewłaściwego ($\frac{7}{5} = 1\frac{2}{5}$) i dokładamy ją do pięciu całości:
+
+      $$
+      5 + 1\frac{2}{5} = 6\frac{2}{5}
+      $$
   - question: 'Oblicz $5 - 2\frac{3}{8}$.'
     options:
       - text: '$2\frac{5}{8}$'
@@ -250,7 +287,18 @@ questions:
       - text: '$3\frac{5}{8}$'
         feedback: Po rozmienieniu 1 z 5 zostają 4 całości, a $4 - 2 = 2$.
       - text: '$2\frac{3}{8}$'
-    explanation: '$5 = 4\frac{8}{8}$, więc $4\frac{8}{8} - 2\frac{3}{8} = 2\frac{5}{8}$.'
+    explanation: |
+      Rozmieniamy jedną całość z piątki na ósme części:
+
+      $$
+      5 = 4\frac{8}{8}
+      $$
+
+      Teraz odejmujemy całości i ułamki:
+
+      $$
+      4\frac{8}{8} - 2\frac{3}{8} = 2\frac{5}{8}
+      $$
   - question: 'Ile wynosi $4\frac{1}{6} - 1\frac{5}{6}$? Zapisz wynik najprościej.'
     options:
       - text: '$2\frac{1}{3}$'
@@ -260,7 +308,24 @@ questions:
       - text: '$2\frac{4}{6}$'
         feedback: 'Z 4 pożyczamy 1: $4\frac{1}{6} = 3\frac{7}{6}$, a $7 - 5 = 2$, czyli $2\frac{2}{6} = 2\frac{1}{3}$.'
       - text: '$3\frac{1}{3}$'
-    explanation: '$4\frac{1}{6} = 3\frac{7}{6}$. Odejmujemy: $3\frac{7}{6} - 1\frac{5}{6} = 2\frac{2}{6} = 2\frac{1}{3}$.'
+    explanation: |
+      Rozmieniamy jedną całość na szóste części:
+
+      $$
+      4\frac{1}{6} = 3\frac{7}{6}
+      $$
+
+      Odejmujemy całości i szóste części:
+
+      $$
+      3\frac{7}{6} - 1\frac{5}{6} = 2\frac{2}{6}
+      $$
+
+      Na koniec skracamy część ułamkową przez $2$:
+
+      $$
+      2\frac{2}{6} = 2\frac{1}{3}
+      $$
   - question: 'Z worka o masie $6\frac{1}{5}$ kg odsypano $2\frac{3}{5}$ kg mąki. Ile mąki zostało w worku?'
     options:
       - text: '$3\frac{3}{5}$ kg'
@@ -281,28 +346,82 @@ prompt: |
   c) $5\frac{2}{7} - 2\frac{5}{7}$  
   d) $4\frac{3}{10} - 1\frac{7}{10}$
 hint: 'W przykładach c i d rozmieniasz 1 całość na ułamek o takim samym mianowniku.'
-answer: |
-  a) $5\frac{12}{8} = 6\frac{4}{8} = 6\frac{1}{2}$.  
-  b) $6\frac{9}{9} - 4\frac{2}{9} = 2\frac{7}{9}$.  
-  c) $4\frac{9}{7} - 2\frac{5}{7} = 2\frac{4}{7}$.  
-  d) $3\frac{13}{10} - 1\frac{7}{10} = 2\frac{6}{10} = 2\frac{3}{5}$.
+steps:
+  - label: 'Podpunkt a) – Dodajemy całości i ósme części'
+    eq: '2\frac{5}{8} + 3\frac{7}{8} = 5\frac{12}{8}'
+    op: 'Wyłączamy $1$ całość z ułamka $\frac{12}{8}$'
+    why: 'W $12$ ósmych mieści się jedna całość ($\frac{8}{8}$) i zostają jeszcze $\frac{4}{8}$, więc dodajemy $1$ do pięciu całości.'
+  - eq: '5\frac{12}{8} = 6\frac{4}{8}'
+    op: 'Skracamy część ułamkową przez $4$'
+    why: 'Cztery ósme to dokładnie jedna połowa.'
+  - eq: '6\frac{4}{8} = 6\frac{1}{2}'
+  - label: 'Podpunkt b) – Rozmieniamy $1$ całość z siódemki na dziewiąte'
+    eq: '7 = 6\frac{9}{9}'
+    op: 'Odejmujemy $4\frac{2}{9}$ od $6\frac{9}{9}$'
+    why: 'Mamy już dziewiąte części, więc odejmujemy osobno całości ($6 - 4$) i liczniki ($9 - 2$).'
+  - eq: '6\frac{9}{9} - 4\frac{2}{9} = 2\frac{7}{9}'
+  - label: 'Podpunkt c) – Rozmieniamy $1$ całość na siódme'
+    eq: '5\frac{2}{7} = 4\frac{9}{7}'
+    op: 'Odejmujemy $2\frac{5}{7}$ od $4\frac{9}{7}$'
+    why: 'Z $9$ siódmych możemy już bez trudu zabrać $5$ siódmych.'
+  - eq: '4\frac{9}{7} - 2\frac{5}{7} = 2\frac{4}{7}'
+  - label: 'Podpunkt d) – Rozmieniamy $1$ całość na dziesiąte'
+    eq: '4\frac{3}{10} = 3\frac{13}{10}'
+    op: 'Odejmujemy $1\frac{7}{10}$ od $3\frac{13}{10}$'
+    why: 'Odejmujemy osobno całości ($3 - 1$) i dziesiąte ($13 - 7$).'
+  - eq: '3\frac{13}{10} - 1\frac{7}{10} = 2\frac{6}{10}'
+    op: 'Skracamy ułamek $\frac{6}{10}$ przez $2$'
+    why: 'Liczby $6$ i $10$ są parzyste, więc doprowadzamy wynik do najprostszej postaci.'
+  - eq: '2\frac{6}{10} = 2\frac{3}{5}'
+result: 'Najprostsze wyniki: a) **$6\frac{1}{2}$**, b) **$2\frac{7}{9}$**, c) **$2\frac{4}{7}$**, d) **$2\frac{3}{5}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – trasa rowerowa Niny
 prompt: 'Nina zaplanowała sobotnią wycieczkę rowerową o długości $10$ km. Przed południem przejechała $3\frac{4}{5}$ km, a po przerwie jeszcze $2\frac{3}{5}$ km. Ile kilometrów zostało jej jeszcze do celu?'
 hint: 'Najpierw dodaj oba przejechane odcinki, a potem odejmij sumę od $10$ km.'
-answer: |
-  Przejechana droga: $3\frac{4}{5} + 2\frac{3}{5} = 5\frac{7}{5} = 6\frac{2}{5}$ km.  
-  Do celu zostało: $10 - 6\frac{2}{5} = 9\frac{5}{5} - 6\frac{2}{5} = 3\frac{3}{5}$ km.  
-  Ninie zostało jeszcze **$3\frac{3}{5}$ km**.
+steps:
+  - label: 'Krok 1 – Dodajemy oba przejechane odcinki'
+    eq: '3\frac{4}{5} + 2\frac{3}{5} = 5\frac{7}{5}'
+    op: 'Wyłączamy $1$ całość z ułamka $\frac{7}{5}$'
+    why: 'Pięć piątych to dodatkowy cały kilometr, więc dokładamy $1$ do pięciu kilometrów i zostają $\frac{2}{5}$.'
+  - eq: '5\frac{7}{5} = 6\frac{2}{5}'
+    note: 'Nina przejechała łącznie $6\frac{2}{5}\text{ km}$.'
+    op: 'Rozmieniamy $1\text{ km}$ z całej trasy ($10\text{ km}$) na piąte części'
+    why: 'Dzięki zapisaniu $10$ jako $9\frac{5}{5}$ będziemy mieć piąte części do odejmowania.'
+  - label: 'Krok 2 – Zamiana $10\text{ km}$ przed odejmowaniem'
+    eq: '10 = 9\frac{5}{5}'
+    op: 'Odejmujemy przejechaną drogę od całej trasy'
+    why: 'Odejmujemy osobno całości ($9 - 6$) i piąte części ($\frac{5}{5} - \frac{2}{5}$).'
+  - label: 'Krok 3 – Droga pozostała do celu'
+    eq: '9\frac{5}{5} - 6\frac{2}{5} = 3\frac{3}{5}'
+result: 'Ninie zostało jeszcze do przejechania **$3\frac{3}{5}\text{ km}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – druga metoda (wyzwanie)
 prompt: 'Czy odejmowanie $3\frac{1}{4} - 1\frac{3}{4}$ można wykonać inaczej – zamieniając obie liczby mieszane na ułamki niewłaściwe? Sprawdź, czy wyjdzie ten sam wynik!'
 hint: 'Zamień $3\frac{1}{4}$ i $1\frac{3}{4}$ na ćwiartki, odejmij, a na koniec wyłącz całości i skróć.'
-answer: 'Sprawdzamy: $3\frac{1}{4} = \frac{13}{4}$ oraz $1\frac{3}{4} = \frac{7}{4}$. Odejmujemy: $\frac{13}{4} - \frac{7}{4} = \frac{6}{4} = 1\frac{2}{4} = 1\frac{1}{2}$. Wychodzi dokładnie tyle samo! Przy dużych całościach (np. $25\frac{1}{4} - 12\frac{3}{4}$) rozmienienie jednej całości jest jednak o wiele szybsze niż mnożenie $25 \cdot 4$.'
+steps:
+  - label: 'Krok 1 – Zamieniamy pierwszą liczbę mieszaną na ćwiartki'
+    eq: '3\frac{1}{4} = \frac{13}{4}'
+    op: 'Zamieniamy drugą liczbę mieszaną na ćwiartki'
+    why: 'Jedna cała pizza to $4$ ćwiartki, więc $1\frac{3}{4}$ to razem $4 + 3 = 7$ ćwiartek.'
+  - label: 'Krok 2 – Zamieniamy drugą liczbę mieszaną na ćwiartki'
+    eq: '1\frac{3}{4} = \frac{7}{4}'
+    op: 'Odejmujemy otrzymane ułamki niewłaściwe'
+    why: 'Oba ułamki mają mianownik $4$, więc wystarczy odjąć liczniki ($13 - 7$).'
+  - label: 'Krok 3 – Odejmujemy ćwiartki'
+    eq: '\frac{13}{4} - \frac{7}{4} = \frac{6}{4}'
+    op: 'Wyłączamy całość z ułamka $\frac{6}{4}$'
+    why: 'W sześciu ćwiartkach mieści się jedna całość ($\frac{4}{4}$) i zostają $2$ ćwiartki.'
+  - label: 'Krok 4 – Wyłączenie całości'
+    eq: '\frac{6}{4} = 1\frac{2}{4}'
+    op: 'Skracamy ułamek $\frac{2}{4}$ przez $2$'
+    why: 'Zapisujemy wynik w najprostszej postaci.'
+  - label: 'Krok 5 – Najprostsza postać'
+    eq: '1\frac{2}{4} = 1\frac{1}{2}'
+result: 'Tak – wychodzi dokładnie tyle samo: **$1\frac{1}{2}$**! Przy dużych całościach (np. $25\frac{1}{4} - 12\frac{3}{4}$) rozmienienie jednej całości jest jednak o wiele szybsze niż mnożenie $25 \cdot 4$.'
 ```
 
 ## Podsumowanie

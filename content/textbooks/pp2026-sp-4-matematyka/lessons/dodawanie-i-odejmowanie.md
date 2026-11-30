@@ -93,9 +93,22 @@ done: To naprawdę szybkie!
 ```
 
 Możesz też użyć drugiego sposobu – rozłożyć obie liczby na dziesiątki i jedności, jak przy segregowaniu klocków:
-$$
-47 + 36 = (40 + 30) + (7 + 6) = 70 + 13 = 83
-$$
+
+```derivation
+title: 'Dodawanie $47 + 36$ przez rozkład na dziesiątki i jedności'
+steps:
+  - label: 'Krok 1 – Zapisujemy działanie'
+    eq: '47 + 36'
+    op: 'Rozdzielamy obie liczby na dziesiątki i jedności'
+    why: 'Osobne dodawanie okrągłych dziesiątek ($40$ i $30$) oraz jedności ($7$ i $6$) jest znacznie łatwiejsze w pamięci.'
+  - label: 'Krok 2 – Grupujemy dziesiątki i jedności'
+    eq: '(40 + 30) + (7 + 6)'
+    op: 'Obliczamy obie sumy w nawiasach'
+    why: 'Dziesiątki dają $70$, a jedności dają $13$.'
+  - label: 'Krok 3 – Dodajemy otrzymane wyniki'
+    eq: '70 + 13 = 83'
+result: 'Suma $47 + 36$ wynosi **$83$**.'
+```
 
 Oba sposoby są świetne! Wybieraj ten, który w danym przykładzie wydaje się łatwiejszy.
 
@@ -174,9 +187,23 @@ parts:
 ```
 
 **Sposób 1: Odejmuj po kawałku (najpierw dziesiątki, potem jedności).**
-Aby policzyć $83 - 27$:
-- Najpierw odejmij 20: $83 - 20 = 63$.
-- Potem odejmij 7 (możesz w dwóch małych skokach, najpierw 3 do 60, potem jeszcze 4): $63 - 3 = 60$, $60 - 4 = 56$.
+
+```derivation
+title: 'Odejmowanie $83 - 27$ po kawałku'
+intro: 'Rozbijamy odjemnik $27$ na wygodne skoki: najpierw pełne dziesiątki ($20$), a potem jedności ($7$) w dwóch małych krokach.'
+steps:
+  - label: 'Krok 1 – Odejmujemy dziesiątki ($20$)'
+    eq: '83 - 20 = 63'
+    op: 'Zostało odjąć $7$: najpierw odejmujemy $3$ do pełnej dziesiątki'
+    why: 'Odejmując $3$ od $63$, lądujemy w okrągłej liczbie $60$.'
+  - label: 'Krok 2 – Skok do okrągłej dziesiątki'
+    eq: '63 - 3 = 60'
+    op: 'Odejmujemy pozostałe $4$ (bo $7 = 3 + 4$)'
+    why: 'Od pełnej sześćdziesiątki bardzo łatwo odjąć $4$ w pamięci.'
+  - label: 'Krok 3 – Ostatni mały skok'
+    eq: '60 - 4 = 56'
+result: 'Różnica $83 - 27$ wynosi **$56$**.'
+```
 
 **Sposób 2: Metoda kasjerki, czyli dopełnianie w górę.**
 Zauważ, jak w sklepie wydaje się resztę! Kasjerka nie odejmuje w dół – ona **dopełnia** od ceny do banknotu.
@@ -281,19 +308,62 @@ parts:
     text: 'Wykonaj kolejny skok albo zacznij od nowa.'
 ```
 
-- **Dodawanie 19**: zamiast dodawać 19, dodaj **20**, a potem **odejmij 1** (bo dodano o 1 za dużo).
-  $$64 + 19 = 64 + 20 - 1 = 84 - 1 = 83$$
-- **Odejmowanie 29**: zamiast odejmować 29, odejmij **30**, a potem **dodaj 1**!
+- **Dodawanie 19**: zamiast dodawać $19$, dodaj **$20$**, a potem **odejmij $1$** (bo dodano o $1$ za dużo).
+
+```derivation
+title: 'Dodawanie liczby prawie okrągłej: $64 + 19$'
+steps:
+  - label: 'Krok 1 – Zamieniamy $19$ na okrągłe $20$ z poprawką'
+    eq: '64 + 19'
+    op: 'Dodajemy $20$ i odejmujemy $1$'
+    why: 'Liczba $19$ jest o $1$ mniejsza od $20$, więc łatwiej dodać $20$ i cofnąć się o $1$.'
+  - eq: '64 + 20 - 1'
+    op: 'Najpierw dodajemy pełne dziesiątki ($64 + 20$)'
+    why: 'Dodanie $20$ zmienia tylko cyfrę dziesiątek: $64 + 20 = 84$.'
+  - label: 'Krok 2 – Wykonujemy poprawkę'
+    eq: '84 - 1 = 83'
+result: 'Wynik dodawania $64 + 19$ to **$83$**.'
+```
+
+- **Odejmowanie 29**: zamiast odejmować $29$, odejmij **$30$**, a potem **dodaj $1$**!
 
 ```callout
 kind: uwaga
 title: Dlaczego przy odejmowaniu 29 na końcu DODAJEMY 1?
-text: 'Pomyśl o pieniądzach! Masz 72 zł i kupujesz książkę za 29 zł. Jeśli wyjmiesz z portfela równe 30 zł, to zapłacisz o **1 zł za dużo**. Sprzedawca musi Ci tę złotówkę **oddać**! Dlatego $72 - 29 = 72 - 30 + 1 = 42 + 1 = 43$.'
+text: 'Pomyśl o pieniądzach! Masz 72 zł i kupujesz książkę za 29 zł. Jeśli wyjmiesz z portfela równe 30 zł, to zapłacisz o **1 zł za dużo**. Sprzedawca musi Ci tę złotówkę **oddać**! Dlatego najpierw odejmujemy $72 - 30 = 42$, a potem oddajemy złotówkę: $42 + 1 = 43$.'
 ```
 
-Ten sam trik działa z setkami:
-- $345 + 99 = 345 + 100 - 1 = 444$,
-- $520 - 198 = 520 - 200 + 2 = 322$.
+Ten sam trik działa z setkami – zobacz dwa przykłady krok po kroku:
+
+```derivation
+title: 'Dodawanie z setkami: $345 + 99$'
+steps:
+  - label: 'Krok 1 – Zamieniamy $99$ na $100 - 1$'
+    eq: '345 + 99'
+    op: 'Dodajemy okrągłe $100$ i odejmujemy $1$'
+    why: 'Liczba $99$ to prawie $100$ – dodając $100$, przeskakujemy o $1$ za daleko.'
+  - eq: '345 + 100 - 1'
+    op: 'Obliczamy $345 + 100$, a potem odejmujemy $1$'
+    why: 'Dodanie $100$ daje od razu $445$, skąd łatwo cofnąć się o $1$.'
+  - label: 'Krok 2 – Poprawka'
+    eq: '445 - 1 = 444'
+result: 'Suma $345 + 99$ wynosi **$444$**.'
+```
+
+```derivation
+title: 'Odejmowanie z setkami: $520 - 198$'
+steps:
+  - label: 'Krok 1 – Zamieniamy odejmowanie $198$ na $- 200 + 2$'
+    eq: '520 - 198'
+    op: 'Odejmujemy okrągłe $200$ i oddajemy $2$'
+    why: 'Odjęliśmy o $2$ za dużo ($200$ zamiast $198$), więc musimy tę dwójkę oddać.'
+  - eq: '520 - 200 + 2'
+    op: 'Obliczamy $520 - 200$, a potem dodajemy $2$'
+    why: 'Odjęcie pełnych dwustu daje od razu $320$.'
+  - label: 'Krok 2 – Poprawka'
+    eq: '320 + 2 = 322'
+result: 'Różnica $520 - 198$ wynosi **$322$**.'
+```
 
 ## Twoja kolej
 
@@ -311,20 +381,48 @@ pairs:
 title: Zadanie 1 – reszta w sklepie
 prompt: 'Bartek kupił zeszyt za 14 zł i zestaw zakreślaczy za 29 zł. Zapłacił banknotem 100 zł. Ile reszty otrzymał? Policz wszystko w pamięci.'
 hint: 'Najpierw dodaj 14 + 29 (użyj triku z 30 − 1), a potem od wyniku dopełnij do 100 metodą kasjerki.'
-answer: |
-  1. Cena zakupów: $14 + 29 = 14 + 30 - 1 = 44 - 1 = 43$ zł.
-  2. Reszta z 100 zł (metodą kasjerki): od 43 do 50 brakuje **7**, od 50 do 100 brakuje **50**.
-  3. Razem reszty: $7 + 50 = 57$ zł. Bartek otrzymał **57 zł** reszty.
+steps:
+  - label: 'Krok 1 – Cena zakupów ($14\text{ zł} + 29\text{ zł}$)'
+    eq: '14 + 29'
+    op: 'Zamiast $29$ dodajemy okrągłe $30$ i odejmujemy $1$'
+    why: 'Łatwiej dodać pełną dziesiątkę ($30$), a potem zrobić małą poprawkę w dół.'
+  - eq: '14 + 30 - 1'
+    op: 'Dodajemy $14 + 30 = 44$, a potem odejmujemy $1$'
+    why: 'Dzięki temu szybko obliczamy koszt całego zakupu w pamięci.'
+  - eq: '44 - 1 = 43'
+    note: 'Zakupy kosztowały razem $43\text{ zł}$.'
+    op: 'Dopełniamy od $43$ do $100$ metodą kasjerki'
+    why: 'Skaczemy w górę przez pełne dziesiątki: od $43$ do $50$ brakuje $7$, a od $50$ do $100$ brakuje $50$.'
+  - label: 'Krok 2 – Suma skoków (reszta z $100\text{ zł}$)'
+    eq: '7 + 50 = 57'
+result: 'Zakupy kosztowały **$43\text{ zł}$**, więc Bartek otrzymał **$57\text{ zł}$** reszty.'
 ```
 
 ```reveal
 title: Zadanie 2 – licznik kroków
 prompt: 'W sobotę Hania przeszła 3800 kroków, a w niedzielę 2500 kroków. Ile kroków przeszła łącznie przez cały weekend? O ile więcej kroków zrobiła w sobotę niż w niedzielę?'
 hint: 'Myśl w setkach: 38 setek + 25 setek oraz 38 setek − 25 setek.'
-answer: |
-  Liczymy setkami:
-  - Suma: $38 + 25 = 38 + 2 + 23 = 63$ setki, czyli **6300 kroków**.
-  - Różnica: $38 - 25 = 38 - 20 - 5 = 13$ setek, czyli o **1300 kroków** więcej w sobotę.
+intro: 'Liczymy w setkach: $3800$ to $38$ setek, a $2500$ to $25$ setek.'
+steps:
+  - label: 'Krok 1 – Łączna liczba kroków (w setkach)'
+    eq: '38 + 25'
+    op: 'Dopełniamy $38$ do $40$, rozcinając $25 = 2 + 23$'
+    why: 'Od okrągłej czterdziestki dużo łatwiej dodać pozostałe $23$.'
+  - eq: '38 + 2 + 23'
+    op: 'Dodajemy $38 + 2 = 40$ i dokładamy $23$'
+    why: 'Otrzymujemy łączną liczbę setek kroków.'
+  - eq: '40 + 23 = 63'
+    note: '$63$ setki to $6300$ kroków przez cały weekend.'
+  - label: 'Krok 2 – Różnica między sobotą a niedzielą (w setkach)'
+    eq: '38 - 25'
+    op: 'Odejmujemy po kawałku: najpierw $20$, potem $5$'
+    why: 'Podział na dziesiątki i jedności ułatwia szybkie odejmowanie w pamięci.'
+  - eq: '38 - 20 - 5'
+    op: 'Obliczamy $38 - 20 = 18$, a następnie odejmujemy $5$'
+    why: 'Dostajemy różnicę w setkach kroków.'
+  - eq: '18 - 5 = 13'
+    note: '$13$ setek to $1300$ kroków.'
+result: 'Przez cały weekend Hania przeszła łącznie **$6300$ kroków**. W sobotę zrobiła o **$1300$ kroków** więcej niż w niedzielę.'
 ```
 
 ## Sprawdź się
@@ -341,7 +439,16 @@ questions:
       - text: '95'
         feedback: 'Sprawdź: 48 + 2 = 50, a 50 + 35 = 85.'
       - text: '84'
-    explanation: 'Dopełniamy 48 do 50: 48 + 2 + 35 = 50 + 35 = 85.'
+    explanation: |
+      Dopełniamy $48$ do $50$, rozcinając $37 = 2 + 35$:
+
+      $$
+      48 + 37 = 48 + 2 + 35
+      $$
+
+      $$
+      50 + 35 = 85
+      $$
   - question: 'Który zapis poprawnie ułatwia obliczenie 93 − 39 w pamięci?'
     options:
       - text: '93 − 40 + 1'
@@ -351,7 +458,16 @@ questions:
       - text: '93 − 30 + 9'
         feedback: 'Trzeba odjąć 30 i jeszcze odjąć 9, a nie dodać 9.'
       - text: '93 + 40 − 1'
-    explanation: 'Odejmujemy okrągłe 40 i oddajemy nadmiarowe 1: 93 − 40 + 1 = 53 + 1 = 54.'
+    explanation: |
+      Zamiast odejmować $39$, odejmujemy okrągłe $40$ i oddajemy nadmiarowe $1$:
+
+      $$
+      93 - 39 = 93 - 40 + 1
+      $$
+
+      $$
+      53 + 1 = 54
+      $$
   - question: 'Ile wynosi różnica 100 − 36?'
     options:
       - text: '64'
@@ -382,12 +498,21 @@ questions:
       - text: '770'
         feedback: '290 to o 10 mniej niż 300, nie więcej.'
       - text: '740'
-    explanation: '460 + 290 = 460 + 300 − 10 = 760 − 10 = 750.'
+    explanation: |
+      Zamiast dodawać $290$, dodajemy okrągłe $300$ i odejmujemy $10$:
+
+      $$
+      460 + 290 = 460 + 300 - 10
+      $$
+
+      $$
+      760 - 10 = 750
+      $$
 ```
 
 ## Podsumowanie
 
 - W dodawaniu liczby to **składniki**, a wynik to **suma**. W odejmowaniu mamy **odjemną**, **odjemnik** i **różnicę**.
-- Aby sprawnie dodawać w pamięci, **dopełniaj do pełnej dziesiątki lub setki** (np. $28 + 15 = 28 + 2 + 13 = 43$).
+- Aby sprawnie dodawać w pamięci, **dopełniaj do pełnej dziesiątki lub setki** (np. w $28 + 15$ najpierw dopełniamy $28 + 2 = 30$, a potem dodajemy $30 + 13 = 43$).
 - Odejmując w pamięci, możesz odejmować po kawałku albo **dopełniać w górę metodą kasjerki** (np. $100 - 36$: od 36 do 40 jest 4, do 100 jeszcze 60, razem 64).
 - Gdy dodajesz liczbę kończącą się na 8 lub 9, dodaj pełną dziesiątkę i odejmij nadmiar. Gdy odejmujesz taką liczbę, odejmij pełną dziesiątkę i **oddaj** (dodaj) nadmiar.

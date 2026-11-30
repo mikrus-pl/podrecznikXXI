@@ -82,15 +82,36 @@ Spójrz na przykładowe opracowanie **Tematu 1** dla $20$-osobowej klasy VI. Zes
 |---|---:|---:|---:|---:|
 | Pieszo | $6$ | $30\%$ | $1{,}5\ \text{km}$ | $0\ \text{kg}$ |
 | Rower / hulajnoga | $4$ | $20\%$ | $3\ \text{km}$ | $0\ \text{kg}$ |
-| Autobus miejski | $5$ | $25\%$ | $4\ \text{km}$ | $5 \cdot 4 \cdot 70\ \text{g} = 1400\ \text{g} = 1{,}4\ \text{kg}$ |
-| Samochód osobowy | $5$ | $25\%$ | $6\ \text{km}$ | $5 \cdot 6 \cdot 160\ \text{g} = 4800\ \text{g} = 4{,}8\ \text{kg}$ |
+| Autobus miejski | $5$ | $25\%$ | $4\ \text{km}$ | $5 \cdot 4 \cdot 70\ \text{g} = 1400\ \text{g}$ ($1{,}4\ \text{kg}$) |
+| Samochód osobowy | $5$ | $25\%$ | $6\ \text{km}$ | $5 \cdot 6 \cdot 160\ \text{g} = 4800\ \text{g}$ ($4{,}8\ \text{kg}$) |
 | **Razem cała klasa** | **$20$** | **$100\%$** | – | **$6{,}2\ \text{kg}\ \text{CO}_2$ dziennie** |
 
-Jakie wnioski wyciągnął zespół z tej jednej tabeli?
-1. **Połowa klasy ($50\%$)** dociera do szkoły zeroemisyjnie (pieszo lub rowerem), a $25\%$ korzysta ze znacznie bardziej ekologicznego autobusu.
-2. **Średnia dzienna emisja** na jedną osobę w klasie wynosi $6{,}2\ \text{kg} : 20 = 0{,}31\ \text{kg} = 310\ \text{g}\ \text{CO}_2$.
-3. W całym roku szkolnym ($180$ dni nauki) dojazdy jednej tylko klasy oznaczają $6{,}2 \cdot 180 = 1116\ \text{kg}\ \text{CO}_2$ (ponad **$1{,}1$ tony**!), z czego ponad trzy czwarte pochodzi z zaledwie pięciu samochodów.
-4. **Konkretna rekomendacja:** jeśli w ciepłych miesiącach ($80$ dni szkolnych) choćby $3$ osoby z grupy samochodowej (po $0{,}96\ \text{kg}\ \text{CO}_2$ dziennie każda) przesiądą się na rower, klasa zmniejszy emisję aż o $3 \cdot 0{,}96 \cdot 80 = 230{,}4\ \text{kg}\ \text{CO}_2$!
+Zobacz, jak z jednej tabeli zespół wyliczył konkretne wnioski i policzalną zmianę:
+
+```derivation
+title: 'Przykład – Wnioski z tabeli dojazdów klasy VI'
+intro: 'Mając łączną dzienną emisję klasy ($6{,}2\ \text{kg}\ \text{CO}_2$), możemy w kilku prostych krokach policzyć średnią na osobę, emisję roczną oraz oszczędność po przesiadce na rower:'
+steps:
+  - label: 'Krok 1 – Średnia dzienna emisja na jednego ucznia'
+    text: 'Dzielimy łączną dzienną emisję klasy przez $20$ uczniów:'
+    eq: '6{,}2\ \text{kg} : 20 = 0{,}31\ \text{kg}'
+    note: 'Po zamianie na gramy ($1\ \text{kg} = 1000\ \text{g}$) to dokładnie $310\ \text{g}\ \text{CO}_2$ dziennie na osobę.'
+    op: 'Sprawdzamy emisję całej klasy w całym roku szkolnym ($180$ dni nauki)'
+    why: 'Pojedynczy dzień wydaje się niewielki, więc mnożenie przez $180$ dni pokazuje prawdziwą skalę zjawiska.'
+  - label: 'Krok 2 – Emisja całej klasy w roku szkolnym'
+    eq: '6{,}2\ \text{kg} \cdot 180 = 1116\ \text{kg}'
+    note: 'To ponad **$1{,}1$ tony $\text{CO}_2$**, z czego ponad trzy czwarte pochodzi z zaledwie pięciu samochodów.'
+    op: 'Sprawdzamy dzienną emisję jednego ucznia dojeżdżającego samochodem ($6\ \text{km}$)'
+    why: 'Chcemy policzyć, ile emisji zaoszczędzi przesiadka z samochodu na rower.'
+  - label: 'Krok 3 – Dzienna emisja jednego ucznia w samochodzie'
+    eq: '6 \cdot 160\ \text{g} = 960\ \text{g}'
+    note: 'W kilogramach to $0{,}96\ \text{kg}\ \text{CO}_2$ dziennie.'
+    op: 'Mnożymy przez $3$ osoby i $80$ ciepłych dni szkolnych'
+    why: 'W ten sposób otrzymujemy konkretną, policzalną rekomendację dla klasy.'
+  - label: 'Krok 4 – Oszczędność po przesiadce 3 osób na rower'
+    eq: '3 \cdot 0{,}96\ \text{kg} \cdot 80 = 230{,}4\ \text{kg}'
+result: 'Połowa klasy ($50\%$) dociera do szkoły zeroemisyjnie, średnia wynosi **$310\ \text{g}\ \text{CO}_2$** na osobę, a przesiadka choćby $3$ osób z samochodu na rower w $80$ ciepłych dni zmniejsza emisję aż o **$230{,}4\ \text{kg}\ \text{CO}_2$**!'
+```
 
 ## Przewodnik wykonania projektu – sześć kroków do sukcesu
 
@@ -199,25 +220,62 @@ items: ['Sformułowanie pytania badawczego i narzędzia pomiaru', 'Zebranie rzec
 title: Ćwiczenie 1 – symulacja oszczędzania wody przy myciu zębów
 prompt: 'Odkręcony kran wypuszcza około $6$ litrów wody na minutę. Jeśli podczas mycia zębów ($2$ minuty rano i $2$ minuty wieczorem) woda leci bez przerwy, zużywasz $24$ litry dziennie. Zakręcając kran na czas szczotkowania, zużywasz tylko około $2$ litrów dziennie. Ile litrów i ile metrów sześciennych wody zaoszczędzi w ciągu roku ($365$ dni): a) jedna osoba, b) czteroosobowa rodzina?'
 hint: 'Najpierw oblicz dzienną oszczędność na jedną osobę ($24 - 2$), potem pomnóż przez $365$ dni, a na końcu zamień litry na $\text{m}^3$ (dzieląc przez $1000$).'
-answer: |-
-  - Dzienna oszczędność jednej osoby: $24 - 2 = 22\ \text{l}$.
-  - a) Roczna oszczędność jednej osoby:
-    $$22 \cdot 365 = 20 \cdot 365 + 2 \cdot 365 = 7300 + 730 = 8030\ \text{l} = 8{,}03\ \text{m}^3$$
-  - b) Roczna oszczędność czteroosobowej rodziny:
-    $$4 \cdot 8030\ \text{l} = 32\,120\ \text{l} = 32{,}12\ \text{m}^3$$
-
-  To ponad $32$ tony czystej wody uratowanej jednym prostym nawykiem!
+steps:
+  - label: 'Krok 1 – Dzienna oszczędność jednej osoby'
+    eq: '24\ \text{l} - 2\ \text{l} = 22\ \text{l}'
+    op: 'Mnożymy dzienną oszczędność przez $365$ dni w roku'
+    why: 'Chcemy sprawdzić, ile wody zaoszczędzi jedna osoba przez cały rok.'
+  - label: 'Podpunkt a – Zapisanie rocznej oszczędności jednej osoby'
+    eq: '22 \cdot 365'
+    op: 'Rozbijamy liczbę $22$ na $20 + 2$'
+    why: 'Mnożenie przez $20$ i przez $2$ łatwo policzyć osobno, a potem dodać wyniki.'
+  - label: 'Podpunkt a – Mnożenie w dwóch kawałkach'
+    eq: '20 \cdot 365 + 2 \cdot 365 = 7300 + 730'
+    op: 'Dodajemy oba składniki'
+    why: 'Otrzymujemy łączną roczną oszczędność jednej osoby w litrach.'
+  - label: 'Podpunkt a – Wynik w litrach'
+    eq: '7300 + 730 = 8030\ \text{l}'
+    op: 'Zamieniamy litry na metry sześcienne (dzielimy przez $1000$)'
+    why: 'Jeden metr sześcienny to dokładnie $1000$ litrów, więc przesuwamy przecinek o $3$ miejsca w lewo.'
+  - label: 'Podpunkt a – Wynik w metrach sześciennych'
+    eq: '8030\ \text{l} = 8{,}03\ \text{m}^3'
+    op: 'Mnożymy wynik jednej osoby przez $4$ osoby w rodzinie'
+    why: 'Każda z czterech osób oszczędza tyle samo wody.'
+  - label: 'Podpunkt b – Roczna oszczędność rodziny w litrach'
+    eq: '4 \cdot 8030\ \text{l} = 32\,120\ \text{l}'
+    op: 'Zamieniamy litry na metry sześcienne (przesuwamy przecinek o $3$ miejsca w lewo)'
+    why: 'Rachunki za wodę podaje się właśnie w metrach sześciennych.'
+  - label: 'Podpunkt b – Roczna oszczędność rodziny w metrach sześciennych'
+    eq: '32\,120\ \text{l} = 32{,}12\ \text{m}^3'
+result: 'a) Jedna osoba zaoszczędzi **$8030\ \text{l}$** (czyli **$8{,}03\ \text{m}^3$**), b) czteroosobowa rodzina aż **$32\,120\ \text{l}$** (czyli **$32{,}12\ \text{m}^3$**) – ponad $32$ tony czystej wody uratowanej jednym prostym nawykiem!'
 ```
 
 ```reveal
 title: Ćwiczenie 2 – wyłap błąd w ankiecie szkolnej!
 prompt: 'Zespół badał, ile minut dziennie uczniowie czytają dla przyjemności. Pierwsze pięć ankiet dało wyniki: $20\ \text{min}$, $30\ \text{min}$, $15\ \text{min}$, $25\ \text{min}$ oraz $3000\ \text{min}$. Dlaczego ostatni wynik jest jawnie błędny i jak zmienia średnią arytmetyczną tej piątki?'
 hint: 'Policz najpierw, ile minut ma cała doba ($24$ godziny po $60$ minut)!'
-answer: |-
-  Cała doba ma tylko $24 \cdot 60 = 1440$ minut! Nikt nie może czytać $3000$ minut w ciągu jednego dnia – najpewniej ktoś dopisał dwa zbędne zera (zamiast $30\ \text{min}$) albo wpisał czas w sekundach ($3000\ \text{s} = 50\ \text{min}$).
-
-  - Z tym błędem średnia wyszłaby absurdalnie wysoka: $(20 + 30 + 15 + 25 + 3000) : 5 = 3090 : 5 = 618\ \text{min}$ (ponad $10$ godzin dziennie!).
-  - Po weryfikacji (jeśli wpis miał wynosić $30\ \text{min}$) średnia wynosi rozsądne $(20 + 30 + 15 + 25 + 30) : 5 = 120 : 5 = 24\ \text{min}$.
+steps:
+  - label: 'Krok 1 – Ile minut ma cała doba?'
+    eq: '24 \cdot 60 = 1440\ \text{min}'
+    note: 'Nikt nie może czytać $3000$ minut w ciągu jednego dnia – najpewniej ktoś dopisał dwa zbędne zera (zamiast $30\ \text{min}$) albo wpisał czas w sekundach ($3000\ \text{s} = 50\ \text{min}$).'
+    op: 'Sprawdzamy, jaką sumę i średnią daje zestaw z tym błędem'
+    why: 'Zobaczysz, jak jeden niemożliwy wpis potrafi całkowicie zepsuć wynik badania.'
+  - label: 'Krok 2 – Suma z błędnym wpisem'
+    eq: '20 + 30 + 15 + 25 + 3000 = 3090\ \text{min}'
+    op: 'Dzielimy sumę przez $5$ ankiet'
+    why: 'Średnia arytmetyczna to suma wszystkich wyników podzielona przez ich liczbę.'
+  - label: 'Krok 3 – Zniekształcona średnia'
+    eq: '3090 : 5 = 618\ \text{min}'
+    note: 'To ponad $10$ godzin czytania dziennie – absurd!'
+    op: 'Poprawiamy błędny wpis na $30\ \text{min}$ i liczymy sumę jeszcze raz'
+    why: 'Po weryfikacji danych otrzymamy prawdziwy obraz grupy.'
+  - label: 'Krok 4 – Suma po weryfikacji'
+    eq: '20 + 30 + 15 + 25 + 30 = 120\ \text{min}'
+    op: 'Dzielimy poprawioną sumę przez $5$ ankiet'
+    why: 'Obliczamy rzetelną średnią arytmetyczną pięciu pomiarów.'
+  - label: 'Krok 5 – Poprawna średnia'
+    eq: '120 : 5 = 24\ \text{min}'
+result: 'Wpis $3000\ \text{min}$ przekracza długość całej doby ($1440\ \text{min}$). Zamiast rozsądnej średniej **$24\ \text{min}$** daje absurdalny wynik **$618\ \text{min}$**!'
 ```
 
 ## Sprawdź się
@@ -233,7 +291,18 @@ questions:
         feedback: '$10$ to liczba osób, a cała grupa ma $25$ osób (nie $100$!). Rozszerz ułamek $\frac{10}{25}$ do mianownika $100$.'
       - text: '$25\%$'
       - text: '$50\%$'
-    explanation: 'Rozszerzamy ułamek przez $4$: $\frac{10}{25} = \frac{40}{100} = 40\%$.'
+    explanation: |
+      Zapisujemy udział jako ułamek i rozszerzamy go przez $4$, aby dostać mianownik $100$:
+
+      $$
+      \frac{10}{25} = \frac{10 \cdot 4}{25 \cdot 4} = \frac{40}{100}
+      $$
+
+      Czterdzieści setnych to dokładnie:
+
+      $$
+      \frac{40}{100} = 40\%
+      $$
   - question: 'W tabeli dziennego zużycia prądu w pięciu kolejnych dniach zapisano: $8\ \text{kWh}$, $10\ \text{kWh}$, $9\ \text{kWh}$, $11\ \text{kWh}$ i $7\ \text{kWh}$. Jakie było średnie dzienne zużycie energii?'
     options:
       - text: '$9\ \text{kWh}$'
@@ -243,7 +312,18 @@ questions:
       - text: '$45\ \text{kWh}$'
         feedback: '$45\ \text{kWh}$ to łączne zużycie z pięciu dni, a pytanie dotyczy średniej dziennej.'
       - text: '$8{,}5\ \text{kWh}$'
-    explanation: 'Suma wynosi $45\ \text{kWh}$, więc średnia dzienna to $45 : 5 = 9\ \text{kWh}$.'
+    explanation: |
+      Najpierw obliczamy łączne zużycie z pięciu dni:
+
+      $$
+      8 + 10 + 9 + 11 + 7 = 45\ \text{kWh}
+      $$
+
+      Następnie dzielimy sumę przez liczbę dni ($5$):
+
+      $$
+      45 : 5 = 9\ \text{kWh}
+      $$
   - question: 'W zebranych danych o temperaturze powietrza w maju w Twoim mieście pojawił się wpis „$95\ ^\circ\text{C}$”. Jak należy postąpić przed obliczeniem średniej?'
     options:
       - text: 'Zweryfikować źródło i poprawić lub wykluczyć jawnie błędny pomiar (prawdopodobnie brak przecinka przy $9{,}5\ ^\circ\text{C}$)'

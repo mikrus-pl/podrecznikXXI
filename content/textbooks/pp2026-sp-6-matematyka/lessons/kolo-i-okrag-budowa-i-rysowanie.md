@@ -172,7 +172,10 @@ kind: zapamietaj
 title: 'Związek między promieniem a średnicą'
 text: |-
   Średnica $d$ jest zawsze **dwa razy dłuższa** od promienia $r$:
-  $$d = 2r \qquad \text{oraz} \qquad r = \frac{d}{2}$$
+
+  $$
+  d = 2r \qquad \text{oraz} \qquad r = \frac{d}{2}
+  $$
 
   **Ważny wniosek o cięciwie:** Żadna cięciwa nie może być dłuższa od średnicy! Jeśli okrąg ma promień $r = 4\ \text{cm}$, to jego średnica wynosi $d = 8\ \text{cm}$ – w tym okręgu narysujesz cięciwę o długości $5\ \text{cm}$ albo $8\ \text{cm}$, ale **nigdy** nie zmieści się cięciwa o długości $9\ \text{cm}$!
 ```
@@ -329,34 +332,73 @@ pairs:
 title: 'Zadanie 1 – tarcza i cztery punkty'
 prompt: 'Narysowano koło i okrąg o wspólnym środku $S$ oraz średnicy $d = 12\ \text{cm}$. Punkty $A, B, C, D$ leżą w następujących odległościach od środka $S$: $\lvert SA \rvert = 4\ \text{cm}$, $\lvert SB \rvert = 6\ \text{cm}$, $\lvert SC \rvert = 6{,}5\ \text{cm}$, $\lvert SD \rvert = 0\ \text{cm}$. Które z tych punktów należą do okręgu, a które do koła?'
 hint: 'Uwaga: w treści podano ŚREDNICĘ $d = 12\ \text{cm}$! Najpierw policz promień $r = d : 2$.'
-answer: |-
-  Promień wynosi $r = 12\ \text{cm} : 2 = 6\ \text{cm}$.
-  - Punkt $A$ ($4\ \text{cm} < 6\ \text{cm}$): należy **tylko do koła** (leży wewnątrz).
-  - Punkt $B$ ($6\ \text{cm} = 6\ \text{cm}$): należy **do okręgu i do koła** (leży na brzegu).
-  - Punkt $C$ ($6{,}5\ \text{cm} > 6\ \text{cm}$): **nie należy ani do okręgu, ani do koła** (leży na zewnątrz).
-  - Punkt $D$ ($0\ \text{cm} < 6\ \text{cm}$, czyli sam środek $S$!): należy **tylko do koła**, nie należy do okręgu.
+steps:
+  - label: 'Krok 1 – Obliczenie promienia ze średnicy'
+    eq: 'r = 12\ \text{cm} : 2 = 6\ \text{cm}'
+    op: 'Porównujemy odległość punktu $A$ z promieniem $r = 6\ \text{cm}$'
+    why: 'Punkt należy do okręgu tylko przy odległości dokładnie równej $r$, a do koła – gdy odległość jest mniejsza lub równa $r$.'
+  - label: 'Krok 2 – Punkt A (wewnątrz)'
+    eq: '\lvert SA \rvert = 4\ \text{cm} < 6\ \text{cm}'
+    note: 'Punkt $A$ należy **tylko do koła**.'
+    op: 'Sprawdzamy punkt $B$'
+    why: 'Porównujemy odległość $\lvert SB \rvert = 6\ \text{cm}$ z promieniem $r = 6\ \text{cm}$.'
+  - label: 'Krok 3 – Punkt B (na brzegu)'
+    eq: '\lvert SB \rvert = 6\ \text{cm} = r'
+    note: 'Punkt $B$ należy **do okręgu i do koła**.'
+    op: 'Sprawdzamy punkt $C$'
+    why: 'Porównujemy odległość $\lvert SC \rvert = 6{,}5\ \text{cm}$ z promieniem.'
+  - label: 'Krok 4 – Punkt C (na zewnątrz)'
+    eq: '\lvert SC \rvert = 6{,}5\ \text{cm} > 6\ \text{cm}'
+    note: 'Punkt $C$ **nie należy ani do okręgu, ani do koła**.'
+    op: 'Sprawdzamy punkt $D$ (czyli sam środek $S$)'
+    why: 'Środek leży w odległości $0\ \text{cm}$ od samego siebie.'
+  - label: 'Krok 5 – Punkt D (środek S)'
+    eq: '\lvert SD \rvert = 0\ \text{cm} < 6\ \text{cm}'
+    note: 'Punkt $D$ należy **tylko do koła**, a nie należy do okręgu.'
+result: 'Do **okręgu** należy wyłącznie punkt **$B$**. Do **koła** należą punkty **$A$, $B$ i $D$**. Punkt **$C$** leży poza obiema figurami.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – koło wpisane w kwadrat'
 prompt: 'W kwadratową serwetkę o boku $10\ \text{cm}$ wpisano największe możliwe koło (stykające się ze wszystkimi czterema bokami kwadratu). a) Ile wynosi średnica i promień tego koła? b) Jaka jest długość najdłuższej cięciwy tego koła? c) Czy na brzegu tego koła można wybrać dwa punkty oddalone od siebie o $11\ \text{cm}$?'
 hint: 'Zrób mały szkic kwadratu z kołem w środku – zobaczysz od razu, że szerokość koła (średnica) jest równa bokowi kwadratu!'
-answer: |-
-  - a) Średnica koła jest równa bokowi kwadratu: **$d = 10\ \text{cm}$**, więc promień wynosi $r = 10 : 2 = \mathbf{5\ \text{cm}}$.
-  - b) Najdłuższa cięciwa to średnica, czyli **$10\ \text{cm}$**.
-  - c) **Nie**, ponieważ odcinek łączący dwa punkty okręgu jest cięciwą, a żadna cięciwa nie może być dłuższa od średnicy ($10\ \text{cm} < 11\ \text{cm}$).
+steps:
+  - label: 'Krok 1 (a) – Średnica koła'
+    text: 'Koło dotyka przeciwległych boków kwadratu, więc jego średnica jest równa długości boku kwadratu:'
+    eq: 'd = 10\ \text{cm}'
+    op: 'Dzielimy średnicę przez $2$, aby wyznaczyć promień'
+    why: 'Promień to zawsze połowa średnicy.'
+  - label: 'Krok 2 (a) – Promień koła'
+    eq: 'r = 10\ \text{cm} : 2 = 5\ \text{cm}'
+    op: 'Wyznaczamy najdłuższą cięciwę (podpunkt b)'
+    why: 'Najdłuższą możliwą cięciwą każdego koła jest jego średnica.'
+  - label: 'Krok 3 (b) – Najdłuższa cięciwa'
+    eq: 'd = 10\ \text{cm}'
+    op: 'Sprawdzamy odległość $11\ \text{cm}$ (podpunkt c)'
+    why: 'Odcinek łączący dwa punkty brzegu koła jest cięciwą, więc nie może przekroczyć średnicy.'
+  - label: 'Krok 4 (c) – Porównanie ze średnicą'
+    eq: '11\ \text{cm} > 10\ \text{cm}'
+    note: 'Taki odcinek jest dłuższy od średnicy, więc nie zmieści się w tym kole.'
+result: 'a) Średnica wynosi **$10\ \text{cm}$**, a promień **$5\ \text{cm}$**; b) najdłuższa cięciwa ma **$10\ \text{cm}$**; c) **nie** można wybrać punktów oddalonych o $11\ \text{cm}$.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – trzy stykające się monety w rzędzie'
 prompt: 'Na stole ułożono ciasno w jednym rzędzie trzy stykające się monety: dwie mniejsze o promieniu $1{,}2\ \text{cm}$ każda oraz pomiędzy nimi jedną większą o średnicy $3{,}6\ \text{cm}$. Środki wszystkich trzech monet leżą na jednej prostej. a) Jaka jest odległość od lewej krawędzi pierwszej monety do prawej krawędzi trzeciej? b) Jaka jest odległość między środkiem pierwszej a środkiem trzeciej monety?'
 hint: 'Zrób prosty rysunek! Mniejsze monety mają $r_1 = 1{,}2\ \text{cm}$ ($d_1 = 2{,}4\ \text{cm}$), a środkowa ma $d_2 = 3{,}6\ \text{cm}$ ($r_2 = 1{,}8\ \text{cm}$).'
-answer: |-
-  Mamy $r_1 = 1{,}2\ \text{cm}$ ($d_1 = 2{,}4\ \text{cm}$) oraz $d_2 = 3{,}6\ \text{cm}$.
-  - a) Od lewego brzegu pierwszej do prawego brzegu trzeciej monety mieszczą się wszystkie trzy średnice:
-    $$2{,}4 + 3{,}6 + 2{,}4 = \mathbf{8{,}4\ \text{cm}}$$
-  - b) Między środkiem pierwszej a środkiem trzeciej monety leżą: jeden promień pierwszej ($1{,}2\ \text{cm}$), cała średnica środkowej ($3{,}6\ \text{cm}$) i jeden promień trzeciej ($1{,}2\ \text{cm}$):
-    $$1{,}2 + 3{,}6 + 1{,}2 = \mathbf{6\ \text{cm}}$$
+steps:
+  - label: 'Krok 1 – Średnica mniejszej monety'
+    text: 'Każda z dwóch mniejszych monet ma promień $r_1 = 1{,}2\ \text{cm}$:'
+    eq: 'd_1 = 2 \cdot 1{,}2\ \text{cm} = 2{,}4\ \text{cm}'
+    op: 'Dodajemy średnice wszystkich trzech monet (podpunkt a)'
+    why: 'Między skrajnymi krawędziami mieszczą się trzy pełne średnice: mała, środkowa ($3{,}6\ \text{cm}$) i mała.'
+  - label: 'Krok 2 (a) – Odległość między skrajnymi krawędziami'
+    eq: '2{,}4 + 3{,}6 + 2{,}4 = 8{,}4\ \text{cm}'
+    op: 'Obliczamy odległość między środkiem pierwszej a środkiem trzeciej monety (podpunkt b)'
+    why: 'Między tymi środkami leżą: jeden promień pierwszej ($1{,}2\ \text{cm}$), cała średnica środkowej ($3{,}6\ \text{cm}$) i jeden promień trzeciej ($1{,}2\ \text{cm}$).'
+  - label: 'Krok 3 (b) – Odległość między skrajnymi środkami'
+    eq: '1{,}2 + 3{,}6 + 1{,}2 = 6\ \text{cm}'
+result: 'a) Odległość między skrajnymi krawędziami wynosi **$8{,}4\ \text{cm}$**; b) odległość między środkiem pierwszej a środkiem trzeciej monety wynosi **$6\ \text{cm}$**.'
 ```
 
 ## Sprawdź się
@@ -374,7 +416,16 @@ questions:
         feedback: 'Średnicę dzielimy przez $2$, żeby dostać promień – nie mnożymy!'
       - text: '$3{,}4\ \text{cm}$'
         feedback: 'Sprawdź dzielenie: $6{,}4 : 2 = 3{,}2$.'
-    explanation: 'Rozstaw cyrkla jest równy promieniowi $r = \frac{d}{2} = \frac{6{,}4}{2} = 3{,}2\ \text{cm}$.'
+    explanation: |
+      Rozstaw cyrkla musi być równy promieniowi $r$, czyli połowie średnicy $d$:
+
+      $$
+      r = \frac{d}{2}
+      $$
+
+      $$
+      r = \frac{6{,}4\ \text{cm}}{2} = 3{,}2\ \text{cm}
+      $$
   - question: 'Który z poniższych odcinków NIE może być cięciwą okręgu o promieniu $4{,}5\ \text{cm}$?'
     options:
       - text: 'Odcinek długości $10\ \text{cm}$'

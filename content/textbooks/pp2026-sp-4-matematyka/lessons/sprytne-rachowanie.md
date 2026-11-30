@@ -15,11 +15,25 @@ keywords: [przemienność dodawania, łączność dodawania, przyjazne pary, spr
 Nina, Bartek i Igor wrzucają swoje oszczędności do wspólnej skarbonki na prezent urodzinowy dla mamy: Nina wrzuca **17 zł**, Bartek **29 zł**, a Igor **23 zł**. Ile pieniędzy jest w skarbonce?
 
 Jeśli policzysz ściśle po kolei: $17 + 29 = 46$, a potem $46 + 23 = 69$, trzeba się chwilę zastanowić. A co się stanie, jeśli najpierw połączysz oszczędności Niny i Igora?
-$$
-17 + 23 = 40 \qquad \text{i teraz} \qquad 40 + 29 = 69
-$$
 
-Wynik jest identyczny, a obliczenie zajmuje dwie sekundy! Dlaczego wolno tak przestawiać i grupować składniki?
+```derivation
+title: 'Przykład – Skarbonka Niny, Bartka i Igora'
+intro: 'Sprawdźmy, jak szybko policzymy tę samą sumę, gdy najpierw połączymy $17$ i $23$:'
+steps:
+  - label: 'Krok 1 – Zapisanie całej sumy'
+    eq: '17 + 29 + 23'
+    op: 'Przestawiamy $23$ obok $17$ i łączymy je w nawias'
+    why: 'Cyfry jedności $7$ i $3$ dają razem $10$, więc $17$ i $23$ tworzą przyjazną parę do pełnej dziesiątki.'
+  - label: 'Krok 2 – Dodanie przyjaznej pary'
+    eq: '(17 + 23) + 29'
+    op: 'Obliczamy sumę w nawiasie ($17 + 23 = 40$)'
+    why: 'Okrągłą czterdziestkę dodamy potem do $29$ w jednej sekundzie.'
+  - label: 'Krok 3 – Wynik końcowy'
+    eq: '40 + 29 = 69'
+result: 'W skarbonce jest dokładnie **$69\text{ zł}$** – ten sam wynik, a obliczenie zajmuje dwie sekundy!'
+```
+
+Dlaczego wolno tak przestawiać i grupować składniki?
 
 ## Dwie supermoce dodawania
 
@@ -241,14 +255,31 @@ parts:
 
 2. **Czy odejmowanie jest łączne?**
    Porównaj $(10 - 6) - 2$ oraz $10 - (6 - 2)$:
-   - $(10 - 6) - 2 = 4 - 2 = 2$,
-   - $10 - (6 - 2) = 10 - 4 = 6$.
+   - dla $(10 - 6) - 2$: najpierw w nawiasie $10 - 6 = 4$, a potem $4 - 2 = 2$,
+   - dla $10 - (6 - 2)$: najpierw w nawiasie $6 - 2 = 4$, a potem $10 - 4 = 6$.
    Dwa zupełnie różne wyniki! **Odejmowanie NIE jest łączne!**
 
 ```callout
 kind: uwaga
 title: Jak sprytnie odejmować kilka wydatków?
-text: 'Nie wolno przestawiać liczb w odejmowaniu, ale jest jeden świetny sposób na dwa odejmowania z rzędu! Jeśli ze **100 zł** wydasz najpierw **24 zł**, a potem **36 zł**, to ile razem ubyło z portfela? $24 + 36 = 60$ zł! Zostaje więc $100 - 60 = 40$ zł. Zamiast odejmować dwie liczby po kolei, możesz **odjąć ich sumę**: $100 - 24 - 36 = 100 - (24 + 36) = 100 - 60 = 40$.'
+text: 'Nie wolno przestawiać liczb w odejmowaniu, ale jest jeden świetny sposób na dwa odejmowania z rzędu! Zamiast odejmować dwie liczby po kolei, możesz **odjąć ich sumę**: $a - b - c = a - (b + c)$.'
+```
+
+```derivation
+title: 'Przykład – Dwa wydatki ze 100 zł'
+intro: 'Ze $100\text{ zł}$ wydajesz najpierw $24\text{ zł}$, a potem $36\text{ zł}$. Zobacz, jak policzyć resztę jednym odejmowaniem:'
+steps:
+  - label: 'Krok 1 – Zapisanie obu wydatków'
+    eq: '100 - 24 - 36'
+    op: 'Łączymy oba wydatki w jedną sumę w nawiasie'
+    why: 'Zamiast odejmować dwa razy po kolei, możemy najpierw zsumować, ile pieniędzy razem ubyło z portfela.'
+  - label: 'Krok 2 – Suma wydatków'
+    eq: '100 - (24 + 36)'
+    op: 'Obliczamy przyjazną parę w nawiasie ($24 + 36 = 60$)'
+    why: 'Cyfry jedności $4$ i $6$ dają $10$, więc od razu powstaje okrągłe $60$.'
+  - label: 'Krok 3 – Jedno proste odejmowanie'
+    eq: '100 - 60 = 40'
+result: 'W portfelu zostaje **$40\text{ zł}$** – ten sam wynik, a odejmujemy tylko raz!'
 ```
 
 ## Twoja kolej
@@ -267,10 +298,21 @@ pairs:
 title: Zadanie 1 – jak młody Gauss
 prompt: 'Oblicz w pamięci sumę wszystkich liczb od 1 do 9: $1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9$.'
 hint: 'Połącz liczby z brzegów w pary dające 10: (1 + 9), (2 + 8)... Która liczba zostanie bez pary w środku?'
-answer: |
-  Grupujemy w przyjazne pary do 10:
-  $(1 + 9) + (2 + 8) + (3 + 7) + (4 + 6) + 5 = 10 + 10 + 10 + 10 + 5 = 45$.
-  Suma wynosi **45**.
+steps:
+  - label: 'Krok 1 – Zapisanie całej sumy'
+    eq: '1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9'
+    op: 'Łączymy liczby z brzegów w przyjazne pary do $10$'
+    why: 'Dodawanie jest przemienne i łączne, więc możemy dowolnie przestawiać i grupować składniki.'
+  - label: 'Krok 2 – Grupowanie w nawiasy'
+    eq: '(1 + 9) + (2 + 8) + (3 + 7) + (4 + 6) + 5'
+    op: 'Obliczamy każdą parę w nawiasie'
+    why: 'Każda z czterech par daje dokładnie $10$, a środkowa piątka zostaje bez pary.'
+  - label: 'Krok 3 – Dodanie dziesiątek i piątki'
+    eq: '10 + 10 + 10 + 10 + 5'
+    op: 'Sumujemy cztery dziesiątki ($40$) i dodajemy $5$'
+    why: 'Okrągłe dziesiątki liczy się w głowie błyskawicznie.'
+  - eq: '40 + 5 = 45'
+result: '**Odpowiedź:** Suma wynosi **$45$**.'
 ```
 
 ```reveal
@@ -280,22 +322,46 @@ prompt: |
   (a) $125 + 340 + 75 + 160$,
   (b) $299 + 458 + 1 + 42$.
 hint: 'W obu przykładach szukaj par, które dają pełne setki.'
-answer: |
-  **(a)** $(125 + 75) + (340 + 160) = 200 + 500 = 700$.
-
-  **(b)** $(299 + 1) + (458 + 42) = 300 + 500 = 800$.
+steps:
+  - label: 'Podpunkt (a) – Szukanie przyjaznych par'
+    eq: '125 + 340 + 75 + 160'
+    op: 'Łączymy $125$ z $75$ oraz $340$ ze $160$'
+    why: 'Końcówki $25 + 75 = 100$ i $40 + 60 = 100$ dają pełne setki.'
+  - eq: '(125 + 75) + (340 + 160)'
+    op: 'Obliczamy każdą parę w nawiasie'
+    why: 'Otrzymujemy dwie proste, okrągłe liczby: $200$ i $500$.'
+  - eq: '200 + 500 = 700'
+    op: 'Przechodzimy do podpunktu (b)'
+    why: 'Tutaj również szukamy par dopełniających się do pełnych setek.'
+  - label: 'Podpunkt (b) – Szukanie przyjaznych par'
+    eq: '299 + 458 + 1 + 42'
+    op: 'Łączymy $299$ z $1$ oraz $458$ z $42$'
+    why: 'Liczbie $299$ brakuje tylko $1$ do $300$, a $58 + 42 = 100$ dopełnia $458$ do $500$.'
+  - eq: '(299 + 1) + (458 + 42)'
+    op: 'Obliczamy każdą parę w nawiasie'
+    why: 'Zamieniamy długą sumę na proste dodawanie pełnych setek.'
+  - eq: '300 + 500 = 800'
+result: '**Odpowiedź:** (a) **$700$**, (b) **$800$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – wydatki z budżetu
 prompt: 'Pola dostała 200 zł na zakupy szkolne. Wydała 47 zł na plecak, 68 zł na buty na WF i 53 zł na przybory. Ile pieniędzy jej zostało? Policz sprytnie.'
 hint: 'Zsumuj wszystkie wydatki, najpierw łącząc 47 i 53 w przyjazną parę, a dopiero potem odejmij całość od 200.'
-answer: |
-  Najpierw obliczamy sumę wydatków, szukając przyjaznej pary:
-  $(47 + 53) + 68 = 100 + 68 = 168$ zł.
-  Teraz odejmujemy od 200 zł:
-  $200 - 168 = 32$ zł.
-  Poli zostało **32 zł**.
+steps:
+  - label: 'Krok 1 – Suma wszystkich wydatków'
+    eq: '47\text{ zł} + 68\text{ zł} + 53\text{ zł}'
+    op: 'Łączymy przyjazną parę $47$ i $53$ w nawias'
+    why: 'Cyfry jedności $7$ i $3$ dają $10$, więc $47 + 53 = 100$ – pełna setka!'
+  - eq: '(47 + 53) + 68'
+    op: 'Obliczamy nawias ($47 + 53 = 100$) i dodajemy $68$'
+    why: 'Do setki bardzo łatwo dodać dowolną liczbę dwucyfrową.'
+  - eq: '100 + 68 = 168\text{ zł}'
+    op: 'Odejmujemy łączne wydatki od $200\text{ zł}$'
+    why: 'Różnica powie nam, ile pieniędzy zostało Poli po zakupach.'
+  - label: 'Krok 2 – Ile pieniędzy zostało Poli?'
+    eq: '200\text{ zł} - 168\text{ zł} = 32\text{ zł}'
+result: '**Odpowiedź:** Poli zostało **$32\text{ zł}$**.'
 ```
 
 ## Sprawdź się
@@ -311,7 +377,18 @@ questions:
         feedback: 'Sprawdź pary: 46 + 54 = 100 oraz 89 + 11 = 100.'
       - text: '210'
       - text: '180'
-    explanation: '(46 + 54) + (89 + 11) = 100 + 100 = 200.'
+    explanation: |
+      Łączymy składniki w przyjazne pary dające po $100$:
+
+      $$
+      (46 + 54) + (89 + 11)
+      $$
+
+      Dodajemy obie setki:
+
+      $$
+      100 + 100 = 200
+      $$
   - question: 'Która równość ilustruje łączność dodawania?'
     options:
       - text: '(18 + 25) + 75 = 18 + (25 + 75)'
@@ -331,7 +408,18 @@ questions:
       - text: '310'
         feedback: '137 + 63 = 200, a 500 − 200 = 300.'
       - text: '200'
-    explanation: 'Odejmujemy łączną sumę: 500 − (137 + 63) = 500 − 200 = 300.'
+    explanation: |
+      Zamiast odejmować dwa razy po kolei, odejmujemy sumę obu liczb:
+
+      $$
+      500 - (137 + 63)
+      $$
+
+      Najpierw dodajemy w nawiasie ($137 + 63 = 200$), a potem odejmujemy:
+
+      $$
+      500 - 200 = 300
+      $$
   - question: 'Które wyrażenie NIE jest równe 120 − 40 − 15?'
     options:
       - text: '120 − (40 − 15)'
@@ -342,7 +430,20 @@ questions:
         feedback: 'Odjęcie 40 i potem 15 to tyle samo co odjęcie ich sumy 55: 120 − 55 = 65.'
       - text: '120 − 15 − 40'
         feedback: 'Jeśli najpierw wydasz 15 zł, a potem 40 zł, ubędzie tyle samo co w odwrotnej kolejności (65 zł).'
-    explanation: '120 − 40 − 15 = 65, podczas gdy 120 − (40 − 15) = 120 − 25 = 95.'
+    explanation: |
+      Licząc od lewej do prawej, dostajemy:
+
+      $$
+      120 - 40 - 15 = 65
+      $$
+
+      Natomiast po wstawieniu nawiasu najpierw obliczamy $40 - 15 = 25$:
+
+      $$
+      120 - 25 = 95
+      $$
+
+      Wyniki są różne ($65 \neq 95$), więc to wyrażenie nie jest równe wyjściowemu.
   - question: 'Oblicz sprytnie sumę 10 + 20 + 30 + 40 + 50 + 60 + 70 + 80 + 90.'
     options:
       - text: '450'
@@ -352,7 +453,18 @@ questions:
       - text: '500'
         feedback: 'Mamy cztery pary po 100 i jedną pięćdziesiątkę.'
       - text: '440'
-    explanation: '(10 + 90) + (20 + 80) + (30 + 70) + (40 + 60) + 50 = 400 + 50 = 450.'
+    explanation: |
+      Łączymy liczby z obu końców w cztery pary po $100$, a w środku zostaje $50$:
+
+      $$
+      (10 + 90) + (20 + 80) + (30 + 70) + (40 + 60) + 50
+      $$
+
+      Cztery setki dają $400$, więc na koniec dodajemy jeszcze $50$:
+
+      $$
+      400 + 50 = 450
+      $$
 ```
 
 ## Podsumowanie

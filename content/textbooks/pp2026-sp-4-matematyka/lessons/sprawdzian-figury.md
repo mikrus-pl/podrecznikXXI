@@ -82,7 +82,24 @@ questions:
       - text: '45 cm'
         feedback: 45 cm to tylko połowa obwodu (jeden dłuższy i jeden krótszy bok).
       - text: '75 cm'
-    explanation: '$3\text{ dm} = 30\text{ cm}$. Obwód: $2 \cdot (30\text{ cm} + 15\text{ cm}) = 2 \cdot 45\text{ cm} = 90\text{ cm}$.'
+    explanation: |
+      Najpierw zamieniamy decymetry na centymetry:
+
+      $$
+      3\text{ dm} = 30\text{ cm}
+      $$
+
+      Dodajemy długości dwóch sąsiednich boków prostokąta:
+
+      $$
+      30\text{ cm} + 15\text{ cm} = 45\text{ cm}
+      $$
+
+      Mnożymy połowę obwodu przez $2$:
+
+      $$
+      2 \cdot 45\text{ cm} = 90\text{ cm}
+      $$
   - question: Koło i okrąg mają środek $S$ i promień 4 cm. Punkt $P$ leży w odległości 3 cm od punktu $S$, a punkt $R$ w odległości 4 cm od punktu $S$. Które zdanie jest prawdziwe?
     options:
       - text: Punkt $P$ należy tylko do koła, a punkt $R$ należy i do okręgu, i do koła.
@@ -113,21 +130,85 @@ Zapisz pełne obliczenia na kartce, a potem porównaj swój tok rozumowania z ro
 title: Zadanie otwarte 1 – obszywanie serwetki (3 punkty)
 prompt: Bartek obszywa kolorową tasiemką brzegi prostokątnej serwetki o wymiarach 3 dm 5 cm na 20 cm. Kupił w pasmanterii dokładnie 1 m tasiemki. Czy wystarczy mu tasiemki na całą serwetkę? Jeśli tak, ile centymetrów zostanie; jeśli nie, ile centymetrów zabraknie?
 hint: Zamień najpierw wszystkie podane długości (boki serwetki i długość kupionej tasiemki) na centymetry.
-answer: '**Krok 1 – zamiana jednostek (1 pkt):** $3\text{ dm } 5\text{ cm} = 35\text{ cm}$, a długość kupionej tasiemki to $1\text{ m} = 100\text{ cm}$. **Krok 2 – obwód serwetki (1 pkt):** $\text{Obw} = 2 \cdot (35\text{ cm} + 20\text{ cm}) = 2 \cdot 55\text{ cm} = 110\text{ cm}$. **Krok 3 – porównanie i odpowiedź (1 pkt):** Ponieważ $100\text{ cm} < 110\text{ cm}$, tasiemki **nie wystarczy**. Zabraknie $110\text{ cm} - 100\text{ cm} = 10\text{ cm}$ tasiemki.'
+steps:
+  - label: 'Krok 1 – Zamiana jednostek na centymetry (1 pkt)'
+    eq: '3\text{ dm } 5\text{ cm} = 35\text{ cm}'
+    note: 'Długość kupionej tasiemki to $1\text{ m} = 100\text{ cm}$.'
+    op: 'Obliczamy obwód prostokątnej serwetki'
+    why: 'Tasiemka obszywa wszystkie cztery boki serwetki dookoła, więc potrzebujemy jej obwodu.'
+  - label: 'Krok 2 – Obwód serwetki (1 pkt)'
+    eq: '\text{Obw} = 2 \cdot (35\text{ cm} + 20\text{ cm})'
+    op: 'Dodajemy dwa sąsiednie boki w nawiasie'
+    why: 'Działanie w nawiasie daje połowę obwodu serwetki.'
+  - eq: '\text{Obw} = 2 \cdot 55\text{ cm}'
+    op: 'Mnożymy przez $2$'
+    why: 'Prostokąt ma po dwa jednakowe boki każdej długości.'
+  - eq: '\text{Obw} = 110\text{ cm}'
+    op: 'Porównujemy obwód z długością tasiemki ($100\text{ cm}$)'
+    why: 'Sprawdzamy, czy $100\text{ cm}$ wystarczy na $110\text{ cm}$ brzegów, i liczymy brakujący kawałek.'
+  - label: 'Krok 3 – Porównanie i brakująca długość (1 pkt)'
+    text: 'Ponieważ $100\text{ cm} < 110\text{ cm}$, tasiemki **nie wystarczy**. Obliczamy, ile zabraknie:'
+    eq: '110\text{ cm} - 100\text{ cm} = 10\text{ cm}'
+result: 'Tasiemki **nie wystarczy** – Bartkowi zabraknie **$10\text{ cm}$** tasiemki.'
+answer: '**Punktacja (3 pkt):** 1 pkt za zamianę jednostek; 1 pkt za obliczenie obwodu serwetki; 1 pkt za porównanie i odpowiedź.'
 ```
 
 ```reveal
 title: Zadanie otwarte 2 – kwadrat i prostokąt o tym samym obwodzie (3 punkty)
 prompt: Kwadrat ma obwód równy 32 cm. Prostokąt ma dokładnie taki sam obwód jak ten kwadrat, a jeden z jego boków ma długość 11 cm. Oblicz długość boku kwadratu oraz długość drugiego boku prostokąta.
 hint: W kwadracie dzielisz obwód przez 4. W prostokącie podziel najpierw obwód przez 2, aby uzyskać sumę dwóch sąsiednich boków.
-answer: '**Krok 1 – bok kwadratu (1 pkt):** $32\text{ cm} : 4 = 8\text{ cm}$. **Krok 2 – połowa obwodu prostokąta (1 pkt):** $32\text{ cm} : 2 = 16\text{ cm}$. **Krok 3 – drugi bok prostokąta i sprawdzenie (1 pkt):** $16\text{ cm} - 11\text{ cm} = 5\text{ cm}$. Sprawdzenie: $2 \cdot (11 + 5) = 2 \cdot 16 = 32\text{ cm}$. Odpowiedź: bok kwadratu ma **8 cm**, a drugi bok prostokąta ma **5 cm**.'
+steps:
+  - label: 'Krok 1 – Bok kwadratu (1 pkt)'
+    eq: '32\text{ cm} : 4 = 8\text{ cm}'
+    op: 'Obliczamy połowę obwodu prostokąta'
+    why: 'Prostokąt ma taki sam obwód ($32\text{ cm}$), a jego połowa to suma dwóch sąsiednich boków.'
+  - label: 'Krok 2 – Połowa obwodu prostokąta (1 pkt)'
+    eq: '32\text{ cm} : 2 = 16\text{ cm}'
+    op: 'Odejmujemy znany bok ($11\text{ cm}$)'
+    why: 'Gdy od sumy dwóch sąsiednich boków odejmiemy jeden z nich, zostanie drugi bok.'
+  - label: 'Krok 3 – Drugi bok prostokąta (1 pkt)'
+    eq: '16\text{ cm} - 11\text{ cm} = 5\text{ cm}'
+    op: 'Sprawdzamy wynik przez obliczenie obwodu prostokąta'
+    why: 'Upewniamy się, że prostokąt o bokach $11\text{ cm}$ i $5\text{ cm}$ ma obwód $32\text{ cm}$.'
+  - label: 'Sprawdzenie'
+    eq: '2 \cdot (11\text{ cm} + 5\text{ cm})'
+    op: 'Dodajemy w nawiasie i mnożymy przez $2$'
+    why: 'Suma $11 + 5 = 16$, a podwojone $16$ daje dokładnie $32\text{ cm}$.'
+  - eq: '2 \cdot 16\text{ cm} = 32\text{ cm}'
+result: 'Bok kwadratu ma **$8\text{ cm}$**, a drugi bok prostokąta ma **$5\text{ cm}$**.'
+answer: '**Punktacja (3 pkt):** 1 pkt za bok kwadratu; 1 pkt za połowę obwodu prostokąta; 1 pkt za drugi bok i sprawdzenie.'
 ```
 
 ```reveal
 title: Zadanie otwarte 3 – trzy okręgi w jednym rzędzie (4 punkty)
 prompt: Nina narysowała na jednej prostej trzy jednakowe okręgi, które stykają się brzegami jeden za drugim (ich środki leżą na tej prostej). Promień każdego okręgu wynosi 2 cm 5 mm. a) Jaka jest odległość od lewego brzegu pierwszego okręgu do prawego brzegu trzeciego okręgu? b) Jaka jest odległość między środkiem pierwszego a środkiem trzeciego okręgu?
 hint: 'Zrób odręczny szkic trzech stykających się okręgów i zaznacz ich środki! Zamień promień na milimetry: 2 cm 5 mm = 25 mm.'
-answer: '**Krok 1 – promień i średnica w milimetrach (1 pkt):** $r = 2\text{ cm } 5\text{ mm} = 25\text{ mm}$, więc średnica jednego okręgu to $d = 2 \cdot 25\text{ mm} = 50\text{ mm} = 5\text{ cm}$. **Krok 2 – podpunkt a (1 pkt):** Od lewego brzegu pierwszego do prawego brzegu trzeciego okręgu mieszczą się dokładnie trzy średnice: $3 \cdot 5\text{ cm} = 15\text{ cm}$. **Krok 3 – podpunkt b (2 pkt):** Od środka pierwszego okręgu do jego prawego brzegu jest jeden promień (25 mm), potem cały środkowy okrąg – czyli jedna średnica (50 mm), a potem od lewego brzegu trzeciego okręgu do jego środka znów jeden promień (25 mm). Razem: $25\text{ mm} + 50\text{ mm} + 25\text{ mm} = 100\text{ mm} = 10\text{ cm}$.'
+steps:
+  - label: 'Krok 1 – Promień w milimetrach (1 pkt)'
+    text: 'Zamieniamy promień $2\text{ cm } 5\text{ mm}$ na milimetry:'
+    eq: 'r = 25\text{ mm}'
+    op: 'Obliczamy średnicę jednego okręgu'
+    why: 'Średnica każdego okręgu jest dwa razy dłuższa od jego promienia ($d = 2 \cdot r$).'
+  - label: 'Krok 2 – Średnica jednego okręgu'
+    eq: 'd = 2 \cdot 25\text{ mm}'
+    op: 'Mnożymy i zamieniamy na centymetry'
+    why: '$50\text{ mm}$ to równe $5\text{ cm}$, dzięki czemu dalsze rachunki będą bardzo proste.'
+  - eq: 'd = 50\text{ mm}'
+    note: 'Czyli $d = 5\text{ cm}$.'
+    op: 'Obliczamy odległość między skrajnymi brzegami (podpunkt a)'
+    why: 'Od lewego brzegu pierwszego do prawego brzegu trzeciego okręgu mieszczą się dokładnie trzy średnice.'
+  - label: 'Krok 3 – Podpunkt a) (1 pkt)'
+    eq: '3 \cdot 5\text{ cm} = 15\text{ cm}'
+    op: 'Obliczamy odległość między środkami pierwszego i trzeciego okręgu (podpunkt b)'
+    why: 'Od pierwszego środka do trzeciego idziemy kolejno przez: jeden promień ($25\text{ mm}$), całą średnicę środkowego okręgu ($50\text{ mm}$) i jeden promień trzeciego okręgu ($25\text{ mm}$).'
+  - label: 'Krok 4 – Podpunkt b) (2 pkt)'
+    eq: '25\text{ mm} + 50\text{ mm} + 25\text{ mm}'
+    op: 'Dodajemy trzy odcinki i zamieniamy na centymetry'
+    why: 'Łączymy wszystkie kawałki odcinka między środkami skrajnych okręgów.'
+  - eq: '100\text{ mm}'
+    note: 'Po zamianie na centymetry: $100\text{ mm} = 10\text{ cm}$.'
+result: 'a) Odległość między skrajnymi brzegami wynosi **$15\text{ cm}$**; b) odległość między środkiem pierwszego a środkiem trzeciego okręgu wynosi **$100\text{ mm}$**, czyli **$10\text{ cm}$**.'
+answer: '**Punktacja (4 pkt):** 1 pkt za promień i średnicę; 1 pkt za podpunkt a); 2 pkt za podpunkt b).'
 ```
 
 ## Co warto powtórzyć?

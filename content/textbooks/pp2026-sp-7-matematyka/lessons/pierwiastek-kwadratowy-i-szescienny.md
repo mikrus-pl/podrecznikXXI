@@ -74,11 +74,15 @@ title: Pierwiastek kwadratowy i pierwiastek sześcienny
 text: |-
   **Pierwiastkiem kwadratowym** (drugiego stopnia) z nieujemnej liczby $a$ nazywamy taką **nieujemną** liczbę $b$, której kwadrat jest równy $a$:
 
-  $$\sqrt{a} = b \quad \text{oznacza} \quad b^2 = a \quad (a \ge 0,\ b \ge 0)$$
+  $$
+  \sqrt{a} = b \quad \text{oznacza} \quad b^2 = a \quad (a \ge 0,\ b \ge 0)
+  $$
 
   **Pierwiastkiem sześciennym** (trzeciego stopnia) z dowolnej liczby $a$ nazywamy taką liczbę $b$, której sześcian jest równy $a$:
 
-  $$\sqrt[3]{a} = b \quad \text{oznacza} \quad b^3 = a$$
+  $$
+  \sqrt[3]{a} = b \quad \text{oznacza} \quad b^3 = a
+  $$
 ```
 
 Zwróć uwagę na bardzo ważny szczegół w definicji pierwiastka kwadratowego: wynik **musi być nieujemny**! Chociaż $(-6)^2 = 36$, to symbol $\sqrt{36}$ oznacza wyłącznie $+6$, nigdy $-6$. Skąd taka umowa? Dzięki niej wyrażenie $\sqrt{36}$ ma jedną konkretną wartość (długość boku kwadratu!), a nie dwie różne odpowiedzi naraz.
@@ -134,17 +138,44 @@ title: Jak bezpiecznie pierwiastkować ułamki i liczby mieszane?
 steps:
   - icon: '1️⃣'
     title: 'Liczbę mieszaną ZAWSZE zamień na ułamek niewłaściwy'
-    text: 'Masz obliczyć $\sqrt{2\frac{1}{4}}$. Nie wolno wyciągać pierwiastka osobno z $2$ i osobno z $\frac{1}{4}$! Zamieniamy na ułamek niewłaściwy: $2\frac{1}{4} = \frac{9}{4}$. Dopiero teraz pierwiastkujemy: $\sqrt{\frac{9}{4}} = \frac{3}{2} = 1\frac{1}{2}$. Sprawdzenie: $\left(\frac{3}{2}\right)^2 = \frac{9}{4} = 2\frac{1}{4}$.'
+    text: 'Masz obliczyć $\sqrt{2\frac{1}{4}}$. Nie wolno wyciągać pierwiastka osobno z $2$ i osobno z $\frac{1}{4}$! Najpierw zamień liczbę mieszaną na ułamek niewłaściwy: $2\frac{1}{4} = \frac{9}{4}$. Dopiero teraz pierwiastkujemy licznik i mianownik.'
   - icon: '2️⃣'
     title: 'Tak samo postępuj przy pierwiastku sześciennym'
-    text: 'Dla $\sqrt[3]{3\frac{3}{8}}$ najpierw zamieniamy: $3\frac{3}{8} = \frac{27}{8}$. Teraz widać dokładne sześciany: $\sqrt[3]{\frac{27}{8}} = \frac{3}{2} = 1\frac{1}{2}$.'
+    text: 'Dla $\sqrt[3]{3\frac{3}{8}}$ najpierw zamieniamy liczbę mieszaną na ułamek niewłaściwy: $3\frac{3}{8} = \frac{27}{8}$. W liczniku i mianowniku od razu widać dokładne sześciany ($27 = 3^3$ i $8 = 2^3$).'
   - icon: '3️⃣'
     title: 'W ułamku dziesiętnym policz cyfry po przecinku'
     text: 'Gdy mnożysz $0{,}2 \cdot 0{,}2$, wynik ma $1 + 1 = 2$ cyfry po przecinku: $0{,}04$. Dlatego $\sqrt{0{,}04} = 0{,}2$, ale $\sqrt{0{,}4}$ NIE jest równe $0{,}2$! Przy pierwiastku kwadratowym liczba cyfr po przecinku dzieli się na pół: $\sqrt{0{,}49} = 0{,}7$, $\sqrt{1{,}44} = 1{,}2$, $\sqrt{0{,}0009} = 0{,}03$.'
   - icon: '4️⃣'
     title: 'Dla pierwiastka sześciennego cyfry po przecinku dzielą się na 3'
-    text: 'Ponieważ $0{,}2 \cdot 0{,}2 \cdot 0{,}2 = 0{,}008$ (trzy cyfry po przecinku), mamy $\sqrt[3]{0{,}008} = 0{,}2$ oraz $\sqrt[3]{0{,}027} = 0{,}3$. Jeśli masz wątpliwość, zawsze zamień ułamek dziesiętny na zwykły: $\sqrt[3]{0{,}125} = \sqrt[3]{\frac{125}{1000}} = \frac{5}{10} = 0{,}5$.'
+    text: 'Ponieważ $0{,}2 \cdot 0{,}2 \cdot 0{,}2 = 0{,}008$ (trzy cyfry po przecinku), mamy $\sqrt[3]{0{,}008} = 0{,}2$ oraz $\sqrt[3]{0{,}027} = 0{,}3$. Jeśli masz wątpliwość, zawsze możesz zamienić ułamek dziesiętny na zwykły (np. $0{,}125 = \frac{125}{1000}$).'
 done: Znam obie pułapki!
+```
+
+```derivation
+title: 'Przykłady krok po kroku – liczby mieszane i ułamek dziesiętny'
+steps:
+  - label: 'Przykład 1 – Pierwiastek kwadratowy z liczby mieszanej'
+    eq: '\sqrt{2\frac{1}{4}} = \sqrt{\frac{9}{4}}'
+    op: 'Pierwiastkujemy osobno licznik $9$ i mianownik $4$'
+    why: 'Po zamianie na ułamek niewłaściwy mamy w liczniku i mianowniku dokładne kwadraty ($3^2$ i $2^2$).'
+  - eq: '\frac{3}{2}'
+    op: 'Wyłączamy całość z ułamka niewłaściwego'
+    why: 'Sprawdzenie: $\left(\frac{3}{2}\right)^2 = \frac{9}{4}$, czyli dokładnie $2\frac{1}{4}$.'
+  - eq: '1\frac{1}{2}'
+  - label: 'Przykład 2 – Pierwiastek sześcienny z liczby mieszanej'
+    eq: '\sqrt[3]{3\frac{3}{8}} = \sqrt[3]{\frac{27}{8}}'
+    op: 'Pierwiastkujemy osobno licznik $27$ i mianownik $8$'
+    why: 'Wiemy, że $3^3 = 27$ oraz $2^3 = 8$, więc oba pierwiastki sześcienne są dokładne.'
+  - eq: '\frac{3}{2}'
+    op: 'Zapisujemy wynik jako liczbę mieszaną'
+    why: 'W trzech połówkach mieści się jedna całość i zostaje $\frac{1}{2}$.'
+  - eq: '1\frac{1}{2}'
+  - label: 'Przykład 3 – Ułamek dziesiętny zamieniony na zwykły'
+    eq: '\sqrt[3]{0{,}125} = \sqrt[3]{\frac{125}{1000}}'
+    op: 'Wyciągamy pierwiastek sześcienny z licznika i mianownika'
+    why: 'Ponieważ $5^3 = 125$ i $10^3 = 1000$, od razu dostajemy prosty ułamek dziesiętny.'
+  - eq: '\frac{5}{10} = 0{,}5'
+result: 'Zamiana na ułamek zwykły (niewłaściwy) chroni przed błędami zarówno w liczbach mieszanych, jak i w ułamkach dziesiętnych!'
 ```
 
 ```callout
@@ -163,10 +194,20 @@ Spróbuj obliczyć $\sqrt{-4}$. Szukamy liczby, której kwadrat wynosi $-4$. Spr
 Kwadrat żadnej znanej nam liczby nie jest ujemny! Dlatego **pierwiastek kwadratowy z liczby ujemnej nie istnieje** (w zbiorze liczb rzeczywistych). Zapis $\sqrt{-4}$ czy $\sqrt{-25}$ nie ma wartości liczbowej.
 
 Zupełnie inaczej jest w przypadku **pierwiastka sześciennego**! Sprawdźmy $\sqrt[3]{-8}$:
-$$
-(-2)^3 = (-2) \cdot (-2) \cdot (-2) = 4 \cdot (-2) = -8
-$$
-Trzy minusy mnożone przez siebie dają minus! Zatem:
+
+```derivation
+title: 'Dlaczego pierwiastek sześcienny z −8 istnieje?'
+steps:
+  - label: 'Krok 1 – Rozpisujemy trzecią potęgę liczby $-2$'
+    eq: '(-2)^3 = (-2) \cdot (-2) \cdot (-2)'
+    op: 'Mnożymy dwa pierwsze czynniki ujemne'
+    why: 'Dwa minusy tworzą parę i dają wynik dodatni ($+4$).'
+  - label: 'Krok 2 – Mnożymy przez trzeci czynnik ujemny'
+    eq: '4 \cdot (-2) = -8'
+result: 'Trzy minusy mnożone przez siebie dają minus, więc **$\sqrt[3]{-8} = -2$**!'
+```
+
+Zatem:
 - $\sqrt[3]{-8} = -2$,
 - $\sqrt[3]{-27} = -3$,
 - $\sqrt[3]{-1000} = -10$,
@@ -196,14 +237,53 @@ pairs:
 title: Zadanie 1 – oblicz z uzasadnieniem
 prompt: 'Oblicz wartości wyrażeń: a) $\sqrt{1\frac{7}{9}}$, b) $\sqrt[3]{-3\frac{3}{8}}$, c) $\sqrt{0{,}0144}$, d) $\sqrt{81} + \sqrt[3]{-27}$.'
 hint: 'Liczby mieszane zamień najpierw na ułamki niewłaściwe. W podpunkcie c) zwróć uwagę, że $0{,}0144$ ma cztery cyfry po przecinku.'
-answer: 'a) $\sqrt{1\frac{7}{9}} = \sqrt{\frac{16}{9}} = \frac{4}{3} = 1\frac{1}{3}$, bo $\left(\frac{4}{3}\right)^2 = \frac{16}{9}$. b) $\sqrt[3]{-3\frac{3}{8}} = \sqrt[3]{-\frac{27}{8}} = -\frac{3}{2} = -1\frac{1}{2}$. c) $\sqrt{0{,}0144} = 0{,}12$, bo $0{,}12 \cdot 0{,}12 = 0{,}0144$ (dwie cyfry po przecinku w wyniku, cztery w kwadracie). d) $\sqrt{81} + \sqrt[3]{-27} = 9 + (-3) = 6$.'
+steps:
+  - label: 'Podpunkt a) – Zamieniamy liczbę mieszaną na ułamek niewłaściwy'
+    eq: '\sqrt{1\frac{7}{9}} = \sqrt{\frac{16}{9}}'
+    op: 'Pierwiastkujemy osobno licznik $16$ i mianownik $9$'
+    why: 'Znamy dokładne kwadraty: $4^2 = 16$ oraz $3^2 = 9$.'
+  - eq: '\frac{4}{3}'
+    op: 'Wyłączamy całość z ułamka niewłaściwego'
+    why: 'Sprawdzenie: $\left(\frac{4}{3}\right)^2 = \frac{16}{9}$, czyli dokładnie $1\frac{7}{9}$.'
+  - eq: '1\frac{1}{3}'
+  - label: 'Podpunkt b) – Zamieniamy ujemną liczbę mieszaną na ułamek niewłaściwy'
+    eq: '\sqrt[3]{-3\frac{3}{8}} = \sqrt[3]{-\frac{27}{8}}'
+    op: 'Wyciągamy pierwiastek sześcienny z licznika i mianownika, zachowując minus'
+    why: 'Pierwiastek sześcienny z liczby ujemnej jest ujemny, a $3^3 = 27$ i $2^3 = 8$.'
+  - eq: '-\frac{3}{2}'
+    op: 'Zapisujemy wynik w postaci liczby mieszanej'
+    why: 'W trzech połówkach mieści się jedna całość i zostaje $\frac{1}{2}$.'
+  - eq: '-1\frac{1}{2}'
+  - label: 'Podpunkt c) – Liczymy cyfry po przecinku w $\sqrt{0{,}0144}$'
+    text: 'Ułamek $0{,}0144$ ma cztery cyfry po przecinku, więc jego pierwiastek kwadratowy ma dwie cyfry po przecinku (a $\sqrt{144} = 12$).'
+    eq: '\sqrt{0{,}0144} = 0{,}12'
+    note: 'Sprawdzenie: $0{,}12 \cdot 0{,}12 = 0{,}0144$.'
+  - label: 'Podpunkt d) – Obliczamy oba pierwiastki osobno'
+    text: 'Mamy $\sqrt{81} = 9$ oraz $\sqrt[3]{-27} = -3$.'
+    eq: '\sqrt{81} + \sqrt[3]{-27} = 9 + (-3)'
+    op: 'Dodajemy $9$ i $-3$'
+    why: 'Dodanie liczby ujemnej $-3$ to odjęcie $3$.'
+  - eq: '9 - 3 = 6'
+result: 'Wyniki: a) **$1\frac{1}{3}$**, b) **$-1\frac{1}{2}$**, c) **$0{,}12$**, d) **$6$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – akwarium i mata pod akwarium
 prompt: 'Sześcienne akwarium ma pojemność $27$ litrów (czyli $27\ \text{dm}^3$). Jaką długość ma krawędź tego akwarium i jakie jest pole kwadratowej maty, którą trzeba podłożyć pod jego dno?'
 hint: 'Objętość sześcianu o krawędzi $a$ to $V = a^3$, więc krawędź znajdziesz za pomocą pierwiastka sześciennego.'
-answer: 'Krawędź akwarium wynosi $a = \sqrt[3]{27\ \text{dm}^3} = 3\ \text{dm} = 30\ \text{cm}$. Dno akwarium jest kwadratem o boku $3\ \text{dm}$, więc pole maty wynosi $P = 3^2 = 9\ \text{dm}^2$ (czyli $900\ \text{cm}^2$).'
+steps:
+  - label: 'Krok 1 – Długość krawędzi sześcianu'
+    text: 'Szukamy liczby $a$, dla której $a^3 = 27\ \text{dm}^3$.'
+    eq: 'a = \sqrt[3]{27\ \text{dm}^3}'
+    op: 'Obliczamy pierwiastek sześcienny z $27$'
+    why: 'Ponieważ $3^3 = 27$, krawędź ma długość $3\ \text{dm}$ (czyli $30\ \text{cm}$).'
+  - eq: 'a = 3\ \text{dm}'
+    op: 'Obliczamy pole kwadratowego dna o boku $a = 3\ \text{dm}$'
+    why: 'Mata leży dokładnie pod kwadratowym dnem, więc jej pole wynosi $P = a^2$.'
+  - label: 'Krok 2 – Pole kwadratowej maty'
+    eq: 'P = (3\ \text{dm})^2 = 9\ \text{dm}^2'
+    note: 'W centymetrach kwadratowych to $30\ \text{cm} \cdot 30\ \text{cm} = 900\ \text{cm}^2$.'
+result: 'Krawędź akwarium ma długość **$3\ \text{dm}$** ($30\ \text{cm}$), a pole maty wynosi **$9\ \text{dm}^2$** ($900\ \text{cm}^2$).'
 ```
 
 ## Sprawdź się
@@ -220,7 +300,19 @@ questions:
       - text: '$\frac{25}{16}$'
         feedback: 'To dopiero liczba pod pierwiastkiem zapisana jako ułamek niewłaściwy – teraz wyciągnij pierwiastek z $25$ i z $16$.'
       - text: '$1\frac{3}{8}$'
-        feedback: 'Sprawdź kwadrat: $\left(\frac{5}{4}\right)^2 = \frac{25}{16} = 1\frac{9}{16}$.'
+        feedback: 'Sprawdź kwadrat: $\left(\frac{5}{4}\right)^2 = \frac{25}{16}$, czyli $1\frac{9}{16}$.'
+    explanation: |
+      Zamieniamy liczbę mieszaną na ułamek niewłaściwy:
+
+      $$
+      \sqrt{1\frac{9}{16}} = \sqrt{\frac{25}{16}}
+      $$
+
+      Pierwiastkujemy licznik i mianownik, a potem wyłączamy całość:
+
+      $$
+      \frac{5}{4} = 1\frac{1}{4}
+      $$
   - question: 'Która z poniższych równości jest PRAWDZIWA?'
     options:
       - text: '$\sqrt{0{,}04} = 0{,}2$'
@@ -231,6 +323,7 @@ questions:
         feedback: 'Sprawdź: $0{,}02 \cdot 0{,}02 = 0{,}0004$ (cztery cyfry po przecinku), a nie $0{,}004$.'
       - text: '$\sqrt{49} = -7$'
         feedback: 'Pierwiastek kwadratowy jest z definicji liczbą nieujemną, więc $\sqrt{49} = 7$.'
+    explanation: 'Ponieważ $0{,}2 \cdot 0{,}2 = 0{,}04$ (dwie cyfry po przecinku), prawdziwa jest równość $\sqrt{0{,}04} = 0{,}2$.'
   - question: 'Które z poniższych wyrażeń NIE ma wartości liczbowej w zbiorze liczb rzeczywistych?'
     options:
       - text: '$\sqrt{-16}$'
@@ -241,6 +334,7 @@ questions:
         feedback: 'Pierwiastek sześcienny z liczby ujemnej istnieje: $(-2)^3 = -8$, więc $\sqrt[3]{-8} = -2$.'
       - text: '$\sqrt{0}$'
         feedback: 'Zero do kwadratu daje zero, więc $\sqrt{0} = 0$.'
+    explanation: 'Kwadrat żadnej liczby rzeczywistej nie jest ujemny, więc pierwiastek kwadratowy $\sqrt{-16}$ nie istnieje.'
   - question: 'Ile wynosi wartość wyrażenia $\sqrt[3]{-125} + \sqrt{0{,}36}$?'
     options:
       - text: '$-4{,}4$'
@@ -251,6 +345,18 @@ questions:
         feedback: 'Pierwiastek sześcienny z $-125$ jest ujemny: $\sqrt[3]{-125} = -5$.'
       - text: '$-4{,}94$'
         feedback: 'Sprawdź pierwiastek z $0{,}36$: to $0{,}6$, bo $0{,}6 \cdot 0{,}6 = 0{,}36$ (nie $0{,}06$).'
+    explanation: |
+      Obliczamy każdy pierwiastek osobno ($\sqrt[3]{-125} = -5$ oraz $\sqrt{0{,}36} = 0{,}6$):
+
+      $$
+      \sqrt[3]{-125} + \sqrt{0{,}36} = -5 + 0{,}6
+      $$
+
+      Dodajemy liczby o przeciwnych znakach:
+
+      $$
+      -5 + 0{,}6 = -4{,}4
+      $$
   - question: 'Kwadratowa działka ma pole $225\ \text{m}^2$. Ile metrów ogrodzenia potrzeba, aby ją otoczyć ze wszystkich czterech stron?'
     options:
       - text: '$60\ \text{m}$'
@@ -261,12 +367,24 @@ questions:
         feedback: 'Kwadrat ma cztery boki po $15\ \text{m}$: $4 \cdot 15 = 60\ \text{m}$.'
       - text: '$900\ \text{m}$'
         feedback: 'Nie mnożymy pola przez $4$ – najpierw wyznacz bok jako $\sqrt{225} = 15\ \text{m}$.'
+    explanation: |
+      Najpierw wyznaczamy długość jednego boku kwadratowej działki:
+
+      $$
+      a = \sqrt{225} = 15\ \text{m}
+      $$
+
+      Teraz obliczamy obwód kwadratu (cztery równe boki):
+
+      $$
+      L = 4 \cdot 15\ \text{m} = 60\ \text{m}
+      $$
 ```
 
 ## Podsumowanie
 
 - **Pierwiastek kwadratowy $\sqrt{a}$** dla $a \ge 0$ to nieujemna liczba, której kwadrat wynosi $a$ (bok kwadratu o polu $a$).
 - **Pierwiastek sześcienny $\sqrt[3]{a}$** to liczba, której sześcian wynosi $a$ (krawędź sześcianu o objętości $a$).
-- **Liczby mieszane** pod pierwiastkiem zawsze najpierw zamieniamy na ułamki niewłaściwe (np. $\sqrt{2\frac{1}{4}} = \sqrt{\frac{9}{4}} = \frac{3}{2}$).
+- **Liczby mieszane** pod pierwiastkiem zawsze najpierw zamieniamy na ułamki niewłaściwe (np. zapisujemy $2\frac{1}{4} = \frac{9}{4}$, a dopiero potem liczymy $\sqrt{\frac{9}{4}} = \frac{3}{2}$).
 - W **ułamkach dziesiętnych** zawsze sprawdzamy liczbę cyfr po przecinku przez podniesienie wyniku z powrotem do potęgi ($\sqrt{0{,}04} = 0{,}2$, $\sqrt[3]{0{,}008} = 0{,}2$).
 - **Liczba ujemna** może stać pod pierwiastkiem sześciennym ($\sqrt[3]{-8} = -2$), ale nie może stać pod pierwiastkiem kwadratowym ($\sqrt{-4}$ nie istnieje).

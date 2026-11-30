@@ -283,7 +283,10 @@ prompt: 'Wycinasz z kartonu dowolną poprawną siatkę sześcianu o krawędzi $3
 hint: 'Policz krawędzie zewnętrzne na siatce w kształcie krzyża (albo zastanów się, ile krawędzi jest wspólnych wewnątrz siatki łączącej $6$ kwadratów).'
 answer: |-
   Sześć oddzielnych kwadratów miałoby razem $6 \cdot 4 = 24$ krawędzie. Aby połączyć $6$ kwadratów w jedną spójną siatkę bez pętli, dokładnie **$5$ krawędzi** znajduje się wewnątrz siatki (jako linie zgięcia). Każda linia zgięcia łączy dwa boki sąsiednich kwadratów, więc „zabiera” $2$ brzegi z zewnątrz:
-  $$24 - 2 \cdot 5 = 14\ \text{krawędzi zewnętrznych}$$
+
+  $$
+  24 - 2 \cdot 5 = 14\ \text{krawędzi zewnętrznych}
+  $$
 
   Dla krawędzi $3\ \text{cm}$ długość cięcia wynosi $14 \cdot 3\ \text{cm} = 42\ \text{cm}$ – i **zawsze wynosi tyle samo**, niezależnie od tego, którą z $11$ siatek sześcianu wybierzesz!
 ```

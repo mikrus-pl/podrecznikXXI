@@ -23,7 +23,9 @@ title: Czym jest procent?
 text: |-
   **Jeden procent ($1\%$)** to dokładnie **jedna setna część całości**:
 
-  $$1\% = \frac{1}{100} = 0{,}01$$
+  $$
+  1\% = \frac{1}{100} = 0{,}01
+  $$
 
   Gdy mówimy, że coś stanowi $25\%$ całości, mamy na myśli $25$ części ze $100$ jednakowych części tej całości.
 ```
@@ -92,13 +94,13 @@ steps:
     text: 'Zamalowujemy wszystkie **100 kratek ze 100**. Mamy cały kwadrat: $100\% = \frac{100}{100} = 1$. Bateria naładowana w $100\%$ jest pełna, a sok $100\%$ nie ma żadnych dolewek wody.'
   - icon: '🌗'
     title: '50% to dokładnie połowa'
-    text: 'Zamalowujemy **50 kratek ze 100** (czyli 5 pełnych wierszy z 10). Po skróceniu ułamka dostajemy dokładnie połowę: $50\% = \frac{50}{100} = \frac{1}{2} = 0{,}5$. Żeby policzyć $50\%$ czegoś, wystarczy podzielić przez $2$.'
+    text: 'Zamalowujemy **50 kratek ze 100** (czyli 5 pełnych wierszy z 10), czyli $\frac{50}{100}$. Po skróceniu ułamka dostajemy dokładnie połowę: $50\% = \frac{1}{2}$ (czyli $0{,}5$). Żeby policzyć $50\%$ czegoś, wystarczy podzielić przez $2$.'
   - icon: '🧩'
     title: '25% to jedna czwarta (ćwierć)'
-    text: 'Zamalowujemy **25 kratek ze 100** (na przykład kwadrat $5 \times 5$ w rogu siatki). Cała siatka mieści dokładnie cztery takie kwadraty! Stąd $25\% = \frac{25}{100} = \frac{1}{4} = 0{,}25$. To połowa z połowy, czyli dzielenie przez $4$.'
+    text: 'Zamalowujemy **25 kratek ze 100** (na przykład kwadrat $5 \times 5$ w rogu siatki), czyli $\frac{25}{100}$. Cała siatka mieści dokładnie cztery takie kwadraty! Stąd $25\% = \frac{1}{4}$ (czyli $0{,}25$). To połowa z połowy, czyli dzielenie przez $4$.'
   - icon: '📏'
     title: '10% to jedna dziesiąta'
-    text: 'Zamalowujemy jeden pełny pasek, czyli **10 kratek ze 100**. W całej siatce jest 10 takich pasków, więc $10\% = \frac{10}{100} = \frac{1}{10} = 0{,}1$. Żeby policzyć $10\%$, wystarczy podzielić przez $10$.'
+    text: 'Zamalowujemy jeden pełny pasek, czyli **10 kratek ze 100** ($\frac{10}{100}$). W całej siatce jest 10 takich pasków, więc $10\% = \frac{1}{10}$ (czyli $0{,}1$). Żeby policzyć $10\%$, wystarczy podzielić przez $10$.'
   - icon: '🔹'
     title: '1% to jedna setna'
     text: 'Zamalowujemy zaledwie **1 pojedynczą kratkę ze 100**: $1\% = \frac{1}{100} = 0{,}01$. Tyle wynosi dokładnie 1 grosz w stosunku do 1 złotówki, bo $1\text{ zł} = 100\text{ gr}$!'
@@ -167,9 +169,30 @@ kind: zapamietaj
 title: Błyskawiczna zamiana między procentem a ułamkiem
 text: |-
   Znak **%** działa jak skrót od „podziel przez $100$” (przesuń przecinek o **dwa miejsca w lewo**):
-  - $37\% = \frac{37}{100} = 0{,}37$,
-  - $5\% = \frac{5}{100} = 0{,}05$ (uważaj: $0{,}5$ to $50\%$, nie $5\%$!),
-  - w drugą stronę, aby zamienić ułamek na procenty, rozszerz mianownik do $100$ albo pomnóż przez $100\%$: $\frac{3}{5} = \frac{60}{100} = 60\%$.
+  - $37\%$ to $\frac{37}{100}$, czyli $0{,}37$,
+  - $5\%$ to $\frac{5}{100}$, czyli $0{,}05$ (uważaj: $0{,}5$ to $50\%$, nie $5\%$!),
+  - w drugą stronę, aby zamienić ułamek na procenty, rozszerz mianownik do $100$ – np. ułamek $\frac{3}{5}$ po rozszerzeniu przez $20$ daje $\frac{60}{100}$, czyli $60\%$.
+```
+
+```derivation
+title: 'Zamiana procentów i ułamków krok po kroku'
+intro: 'Zobacz w obie strony, jak przechodzić między procentem a ułamkiem zwykłym i dziesiętnym.'
+steps:
+  - label: 'Przykład a) – Zamiana $25\%$ na ułamek nieskracalny'
+    eq: '25\% = \frac{25}{100}'
+    op: 'Skracamy licznik i mianownik przez $25$'
+    why: 'Znak procentu zamieniliśmy na mianownik $100$, a teraz doprowadzamy ułamek do najprostszej postaci.'
+  - eq: '\frac{25 : 25}{100 : 25} = \frac{1}{4}'
+    note: 'W postaci dziesiętnej $\frac{25}{100} = 0{,}25$ (przecinek o $2$ miejsca w lewo).'
+  - label: 'Przykład b) – Zamiana ułamka $\frac{3}{5}$ na procenty'
+    eq: '\frac{3}{5}'
+    op: 'Rozszerzamy ułamek przez $20$, aby uzyskać mianownik $100$'
+    why: 'Ponieważ $5 \cdot 20 = 100$, po pomnożeniu licznika i mianownika przez $20$ od razu dostaniemy setne części.'
+  - eq: '\frac{3 \cdot 20}{5 \cdot 20} = \frac{60}{100}'
+    op: 'Zapisujemy setne części za pomocą znaku procentu'
+    why: 'Sześćdziesiąt setnych to dokładnie $60\%$.'
+  - eq: '60\%'
+result: 'Ten sam ułamek można zapisać na trzy sposoby: $25\% = \frac{1}{4} = 0{,}25$, a $\frac{3}{5} = 60\%$.'
 ```
 
 Sprawdź teraz swoje wyczucie procentów na interaktywnych paskach i osi liczbowej!
@@ -252,32 +275,67 @@ items: ['1%', '10%', '1/5', '25%', '50%', '3/4', '100%']
 title: Zadanie 1 – naładowanie baterii Mai
 prompt: 'Telefon Mai ma baterię, która przy pełnym naładowaniu (100%) wystarcza na 20 godzin słuchania audiobooków. Na ile godzin wystarczy bateria, gdy wskaźnik pokazuje: a) 50%, b) 25%, c) 10%?'
 hint: 'Zamień każdy procent na prosty ułamek całości: połowę, ćwierć i jedną dziesiątą z 20 godzin.'
-answer: |-
-  - a) $50\%$ to połowa: $20 : 2 = 10\text{ godzin}$.
-  - b) $25\%$ to jedna czwarta: $20 : 4 = 5\text{ godzin}$.
-  - c) $10\%$ to jedna dziesiąta: $20 : 10 = 2\text{ godziny}$.
+steps:
+  - label: 'Podpunkt a) – $50\%$ to dokładnie połowa całości'
+    eq: '20 : 2 = 10'
+    note: 'Dzielimy pełny czas pracy baterii przez $2$.'
+  - label: 'Podpunkt b) – $25\%$ to jedna czwarta (ćwierć) całości'
+    eq: '20 : 4 = 5'
+    note: 'Dzielimy pełny czas pracy baterii przez $4$.'
+  - label: 'Podpunkt c) – $10\%$ to jedna dziesiąta całości'
+    eq: '20 : 10 = 2'
+    note: 'Dzielimy pełny czas pracy baterii przez $10$.'
+result: 'Bateria wystarczy na: a) **$10$ godzin**, b) **$5$ godzin**, c) **$2$ godziny**.'
 ```
 
 ```reveal
 title: Zadanie 2 – czekolada i siatka kratek
 prompt: 'Tabliczka czekolady ma 20 jednakowych kostek. Pola zjadła 5 kostek, a resztę schowała na później. Jaki procent tabliczki zjadła Pola, a jaki procent został w opakowaniu?'
 hint: 'Najpierw zapisz zjedzoną część jako ułamek $\frac{5}{20}$, skróć go lub rozszerz do mianownika 100.'
-answer: |-
-  Pola zjadła $\frac{5}{20}$ tabliczki.
-
-  Skracamy ułamek przez $5$: $\frac{5}{20} = \frac{1}{4} = 25\%$ (można też rozszerzyć przez $5$: $\frac{5 \cdot 5}{20 \cdot 5} = \frac{25}{100} = 25\%$).
-
-  W opakowaniu zostało $100\% - 25\% = 75\%$ tabliczki (czyli $15$ kostek).
+steps:
+  - label: 'Krok 1 – Zapisujemy zjedzoną część jako ułamek'
+    eq: '\frac{5}{20}'
+    op: 'Rozszerzamy ułamek przez $5$, aby uzyskać mianownik $100$'
+    why: 'Procent oznacza liczbę setnych części, więc mianownik $100$ od razu pokaże wynik w procentach (można też skrócić $\frac{5}{20}$ przez $5$ do ćwiartki $\frac{1}{4}$).'
+  - eq: '\frac{5 \cdot 5}{20 \cdot 5} = \frac{25}{100}'
+    op: 'Zapisujemy setne części jako procent'
+    why: 'Dwadzieścia pięć setnych całości to dokładnie $25\%$.'
+  - eq: '25\%'
+    op: 'Odejmujemy zjedzoną część od całej tabliczki ($100\%$)'
+    why: 'Cała tabliczka to $100\%$, więc różnica pokaże, jaki procent został w opakowaniu.'
+  - label: 'Krok 2 – Część pozostała w opakowaniu'
+    eq: '100\% - 25\% = 75\%'
+    note: 'To dokładnie $20 - 5 = 15$ kostek czekolady.'
+result: 'Pola zjadła **$25\%$** tabliczki, a w opakowaniu zostało **$75\%$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – 1 grosz i 1 metr
 prompt: 'Odpowiedz w procentach: a) jakim procentem 1 złotówki jest 7 groszy? b) jakim procentem 1 metra jest 50 centymetrów? c) jakim procentem 1 godziny jest kwadrans (15 minut)?'
 hint: 'Przypomnij sobie, ile groszy ma złotówka, ile centymetrów ma metr i jaką częścią godziny jest 15 minut.'
-answer: |-
-  - a) $1\text{ zł} = 100\text{ gr}$, więc $7\text{ gr} = \frac{7}{100}\text{ zł} = 7\%$ złotówki.
-  - b) $1\text{ m} = 100\text{ cm}$, więc $50\text{ cm} = \frac{50}{100}\text{ m} = 50\%$ metra.
-  - c) $1\text{ godzina} = 60\text{ min}$, a $15\text{ min}$ to dokładnie $\frac{15}{60} = \frac{1}{4}$ godziny, czyli $25\%$ godziny.
+steps:
+  - label: 'Podpunkt a) – $7$ groszy jako część $1$ złotówki'
+    text: 'Jedna złotówka ma $100$ groszy ($1\text{ zł} = 100\text{ gr}$):'
+    eq: '7\text{ gr} = \frac{7}{100}\text{ zł}'
+    op: 'Zapisujemy setne części za pomocą znaku procentu'
+    why: 'Mianownik wynosi już $100$, więc licznik od razu wskazuje liczbę procentów.'
+  - eq: '7\%'
+  - label: 'Podpunkt b) – $50\text{ cm}$ jako część $1$ metra'
+    text: 'Jeden metr ma $100$ centymetrów ($1\text{ m} = 100\text{ cm}$):'
+    eq: '50\text{ cm} = \frac{50}{100}\text{ m}'
+    op: 'Zapisujemy setne części jako procent'
+    why: 'Pięćdziesiąt setnych to dokładnie połowa, czyli $50\%$.'
+  - eq: '50\%'
+  - label: 'Podpunkt c) – $15$ minut jako część $1$ godziny'
+    text: 'Jedna godzina ma $60$ minut, więc zapisujemy kwadrans jako ułamek godziny:'
+    eq: '\frac{15}{60}'
+    op: 'Skracamy ułamek przez $15$'
+    why: 'W $60$ minutach mieszczą się dokładnie $4$ kwadranse po $15$ minut.'
+  - eq: '\frac{1}{4}'
+    op: 'Zamieniamy ćwierć na procenty'
+    why: 'Jedna czwarta całości to $\frac{25}{100}$, czyli $25\%$.'
+  - eq: '25\%'
+result: 'a) **$7\%$** złotówki, b) **$50\%$** metra, c) **$25\%$** godziny.'
 ```
 
 ## Sprawdź się
@@ -290,10 +348,21 @@ questions:
       - text: '$0{,}05$'
         correct: true
       - text: '$0{,}5$'
-        feedback: 'Uważaj! $0{,}5 = \frac{5}{10} = \frac{50}{100} = 50\%$, czyli aż dziesięć razy więcej niż $5\%$.'
+        feedback: 'Uważaj! $0{,}5$ to pięć dziesiątych, czyli $\frac{50}{100}$ – to aż $50\%$, dziesięć razy więcej niż $5\%$.'
       - text: '$5{,}0$'
       - text: '$0{,}005$'
-    explanation: 'Jeden procent to $0{,}01$, więc $5\% = \frac{5}{100} = 0{,}05$.'
+    explanation: |
+      Jeden procent to jedna setna ($0{,}01$), więc pięć procent zapisujemy jako pięć setnych:
+
+      $$
+      5\% = \frac{5}{100}
+      $$
+
+      W zapisie dziesiętnym pięć setnych to:
+
+      $$
+      \frac{5}{100} = 0{,}05
+      $$
   - question: 'Na siatce 10 na 10 zamalowano 2 pełne wiersze i jeszcze 5 pojedynczych kratek. Jaki procent kwadratu zamalowano?'
     options:
       - text: '$25\%$'
@@ -308,10 +377,21 @@ questions:
       - text: '$25\%$ litra'
         correct: true
       - text: '$4\%$ litra'
-        feedback: 'Ułamek $\frac{1}{4}$ rozszerzamy do mianownika $100$: $\frac{1 \cdot 25}{4 \cdot 25} = \frac{25}{100} = 25\%$.'
+        feedback: 'Ułamek $\frac{1}{4}$ rozszerzamy przez $25$ do mianownika $100$: otrzymujemy $\frac{25}{100}$, czyli $25\%$.'
       - text: '$40\%$ litra'
       - text: '$14\%$ litra'
-    explanation: '$\frac{1}{4} = \frac{25}{100} = 25\%$. Ćwierć to zawsze $25\%$.'
+    explanation: |
+      Rozszerzamy ułamek $\frac{1}{4}$ przez $25$, aby otrzymać mianownik $100$:
+
+      $$
+      \frac{1}{4} = \frac{25}{100}
+      $$
+
+      Ćwierć to zawsze dokładnie $25\%$:
+
+      $$
+      \frac{25}{100} = 25\%
+      $$
   - question: 'Klasę V tworzy 20 uczniów. Na basen poszło $10\%$ klasy. Ilu uczniów poszło na basen?'
     options:
       - text: '2 uczniów'

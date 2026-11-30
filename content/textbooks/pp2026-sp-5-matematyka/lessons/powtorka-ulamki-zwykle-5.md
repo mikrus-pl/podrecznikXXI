@@ -153,7 +153,18 @@ questions:
         feedback: 'Połowa z $11$ to $5{,}5$, więc $\frac{5}{11} < \frac{1}{2}$.'
       - text: '$\frac{7}{8} > \frac{8}{9}$'
         feedback: 'Do jedności mniej brakuje ułamkowi $\frac{8}{9}$ (tylko $\frac{1}{9}$), więc $\frac{8}{9}$ jest większe!'
-    explanation: '$\text{NWW}(6, 9) = 18$. Mamy $\frac{5}{6} = \frac{15}{18}$ oraz $\frac{7}{9} = \frac{14}{18}$, więc $\frac{5}{6} > \frac{7}{9}$.'
+    explanation: |
+      Sprowadzamy oba ułamki do najmniejszego wspólnego mianownika $\text{NWW}(6, 9) = 18$:
+
+      $$
+      \frac{5}{6} = \frac{15}{18}
+      $$
+
+      $$
+      \frac{7}{9} = \frac{14}{18}
+      $$
+
+      Ponieważ $\frac{15}{18} > \frac{14}{18}$, prawdziwa jest nierówność $\frac{5}{6} > \frac{7}{9}$.
   - question: '3. Ile wynosi suma $\frac{5}{6} + \frac{3}{4}$?'
     options:
       - text: '$1\frac{7}{12}$'
@@ -163,7 +174,24 @@ questions:
       - text: '$1\frac{5}{12}$'
         feedback: '$\frac{5}{6} = \frac{10}{12}$ i $\frac{3}{4} = \frac{9}{12}$, a $10 + 9 = 19$.'
       - text: '$1\frac{1}{2}$'
-    explanation: '$\frac{5}{6} + \frac{3}{4} = \frac{10}{12} + \frac{9}{12} = \frac{19}{12} = 1\frac{7}{12}$.'
+    explanation: |
+      Sprowadzamy oba ułamki do wspólnego mianownika $12$:
+
+      $$
+      \frac{5}{6} + \frac{3}{4} = \frac{10}{12} + \frac{9}{12}
+      $$
+
+      Dodajemy liczniki:
+
+      $$
+      \frac{10}{12} + \frac{9}{12} = \frac{19}{12}
+      $$
+
+      Wyłączamy całość z ułamka niewłaściwego:
+
+      $$
+      \frac{19}{12} = 1\frac{7}{12}
+      $$
   - question: '4. Oblicz różnicę $5\frac{1}{6} - 2\frac{3}{4}$.'
     options:
       - text: '$2\frac{5}{12}$'
@@ -173,7 +201,18 @@ questions:
       - text: '$3\frac{5}{12}$'
         feedback: 'Po pożyczeniu jednej całości z $5$ zostały $4$, a $4 - 2 = 2$.'
       - text: '$2\frac{7}{12}$'
-    explanation: '$5\frac{2}{12} - 2\frac{9}{12} = 4\frac{14}{12} - 2\frac{9}{12} = 2\frac{5}{12}$.'
+    explanation: |
+      Sprowadzamy ułamki do wspólnego mianownika $12$:
+
+      $$
+      5\frac{1}{6} - 2\frac{3}{4} = 5\frac{2}{12} - 2\frac{9}{12}
+      $$
+
+      Pożyczamy jedną całość z piątki ($5\frac{2}{12} = 4\frac{14}{12}$) i odejmujemy:
+
+      $$
+      4\frac{14}{12} - 2\frac{9}{12} = 2\frac{5}{12}
+      $$
   - question: '5. Ile wynosi iloczyn $1\frac{3}{4} \cdot 2\frac{2}{7}$?'
     options:
       - text: '$4$'
@@ -182,7 +221,18 @@ questions:
         feedback: 'Nie wolno mnożyć osobno całości i ułamków! Zamień obie liczby na ułamki niewłaściwe.'
       - text: '$3\frac{1}{2}$'
       - text: '$4\frac{1}{4}$'
-    explanation: '$1\frac{3}{4} \cdot 2\frac{2}{7} = \frac{7}{4} \cdot \frac{16}{7}$. Skracamy siódemki oraz $16$ z $4$: zostaje $4$.'
+    explanation: |
+      Zamieniamy obie liczby mieszane na ułamki niewłaściwe:
+
+      $$
+      1\frac{3}{4} \cdot 2\frac{2}{7} = \frac{7}{4} \cdot \frac{16}{7}
+      $$
+
+      Skracamy na krzyż siódemki oraz $16$ z $4$:
+
+      $$
+      \frac{1}{1} \cdot \frac{4}{1} = 4
+      $$
   - question: '6. Oblicz iloraz $2\frac{1}{3} : 1\frac{1}{6}$.'
     options:
       - text: '$2$'
@@ -192,17 +242,51 @@ questions:
       - text: '$2\frac{13}{18}$'
         feedback: 'Tu pomnożono zamiast podzielić przez odwrotność.'
       - text: '$3$'
-    explanation: '$2\frac{1}{3} : 1\frac{1}{6} = \frac{7}{3} : \frac{7}{6} = \frac{7}{3} \cdot \frac{6}{7} = \frac{6}{3} = 2$.'
+    explanation: |
+      Zamieniamy obie liczby mieszane na ułamki niewłaściwe:
+
+      $$
+      2\frac{1}{3} : 1\frac{1}{6} = \frac{7}{3} : \frac{7}{6}
+      $$
+
+      Zamieniamy dzielenie na mnożenie przez odwrotność dzielnika:
+
+      $$
+      \frac{7}{3} \cdot \frac{6}{7}
+      $$
+
+      Skracamy siódemki i dzielimy $6$ przez $3$:
+
+      $$
+      \frac{6}{3} = 2
+      $$
   - question: '7. Ile wynosi $\left(1\frac{1}{2}\right)^2 - \frac{3}{4}$?'
     options:
       - text: '$1\frac{1}{2}$'
         correct: true
       - text: '$\frac{1}{2}$'
-        feedback: '$\left(1\frac{1}{2}\right)^2$ to NIE $1\frac{1}{4}$, lecz $\left(\frac{3}{2}\right)^2 = \frac{9}{4} = 2\frac{1}{4}$!'
+        feedback: '$\left(1\frac{1}{2}\right)^2$ to NIE $1\frac{1}{4}$, lecz $\left(\frac{3}{2}\right)^2 = \frac{9}{4}$ (czyli $2\frac{1}{4}$)!'
       - text: '$2\frac{1}{4}$'
         feedback: 'Nie zapomnij odjąć $\frac{3}{4}$ na końcu!'
       - text: '$1\frac{3}{4}$'
-    explanation: '$\left(1\frac{1}{2}\right)^2 - \frac{3}{4} = \left(\frac{3}{2}\right)^2 - \frac{3}{4} = \frac{9}{4} - \frac{3}{4} = \frac{6}{4} = 1\frac{1}{2}$.'
+    explanation: |
+      Zamieniamy liczbę mieszaną w nawiasie na ułamek niewłaściwy i podnosimy do kwadratu:
+
+      $$
+      \left(\frac{3}{2}\right)^2 - \frac{3}{4} = \frac{9}{4} - \frac{3}{4}
+      $$
+
+      Odejmujemy liczniki:
+
+      $$
+      \frac{9}{4} - \frac{3}{4} = \frac{6}{4}
+      $$
+
+      Wyłączamy całość i skracamy część ułamkową:
+
+      $$
+      \frac{6}{4} = 1\frac{1}{2}
+      $$
   - question: '8. Staś ma w pudełku $48$ klocków. $\frac{3}{8}$ z nich jest czerwonych, a pozostałe są niebieskie. Ile klocków jest niebieskich?'
     options:
       - text: '$30$'
@@ -211,35 +295,80 @@ questions:
         feedback: '$18$ to liczba klocków czerwonych ($\frac{3}{8} \cdot 48$). Pytanie dotyczy klocków niebieskich!'
       - text: '$24$'
       - text: '$36$'
-    explanation: 'Czerwonych klocków jest $\frac{3}{8} \cdot 48 = 18$, więc niebieskich jest $48 - 18 = 30$ (albo od razu $\frac{5}{8} \cdot 48 = 30$).'
+    explanation: |
+      Najpierw obliczamy liczbę klocków czerwonych:
+
+      $$
+      \frac{3}{8} \cdot 48 = 18
+      $$
+
+      Odejmujemy je od wszystkich klocków (albo od razu liczymy $\frac{5}{8} \cdot 48$):
+
+      $$
+      48 - 18 = 30
+      $$
 ```
 
 ### Część II – zadania otwarte (z pełnym rozwiązaniem)
 
 ```reveal
 title: Zadanie otwarte 1 – kolejność działań
-prompt: |-
-  Oblicz wartość wyrażenia, zapisując każdy krok:  
-  $$\left(2\frac{1}{4} - \frac{5}{6}\right) : \frac{17}{12} + \left(\frac{2}{3}\right)^2$$
+prompt: |
+  Oblicz wartość wyrażenia, zapisując każdy krok:
+
+  $$
+  \left(2\frac{1}{4} - \frac{5}{6}\right) : \frac{17}{12} + \left(\frac{2}{3}\right)^2
+  $$
 hint: 'Kolejność: 1) odejmowanie w nawiasie na wspólnym mianowniku $12$, 2) potęga, 3) dzielenie, 4) dodawanie.'
-answer: |-
-  1. Nawias: $2\frac{1}{4} - \frac{5}{6} = 2\frac{3}{12} - \frac{10}{12} = 1\frac{15}{12} - \frac{10}{12} = 1\frac{5}{12} = \frac{17}{12}$.  
-  2. Potęga: $\left(\frac{2}{3}\right)^2 = \frac{4}{9}$.  
-  3. Dzielenie: $\frac{17}{12} : \frac{17}{12} = 1$ (każda liczba różna od zera podzielona przez samą siebie daje $1$!).  
-  4. Dodawanie: $1 + \frac{4}{9} = 1\frac{4}{9}$.  
-  **Sprawdź siebie:** czy udało się zamienić $1\frac{5}{12}$ na $\frac{17}{12}$ przed dzieleniem?
+steps:
+  - label: 'Krok 1 – Wspólny mianownik w nawiasie'
+    text: 'Sprowadzamy ułamki w nawiasie do najmniejszego wspólnego mianownika $12$.'
+    eq: '2\frac{1}{4} - \frac{5}{6} = 2\frac{3}{12} - \frac{10}{12}'
+    op: 'Pożyczamy $1$ całość z dwójki'
+    why: 'Licznik $3$ jest za mały, żeby odjąć $10$, więc rozmieniamy jedną całość na $\frac{12}{12}$ i dodajemy do $\frac{3}{12}$.'
+  - label: 'Krok 2 – Odejmowanie w nawiasie po pożyczeniu całości'
+    eq: '1\frac{15}{12} - \frac{10}{12} = 1\frac{5}{12}'
+    op: 'Zamieniamy wynik nawiasu na ułamek niewłaściwy'
+    why: 'Za chwilę będziemy dzielić ten wynik przez ułamek, więc zamieniamy liczbę mieszaną na ułamek niewłaściwy.'
+  - label: 'Krok 3 – Wynik nawiasu jako ułamek niewłaściwy'
+    eq: '1\frac{5}{12} = \frac{17}{12}'
+    op: 'Obliczamy potęgę $\left(\frac{2}{3}\right)^2$'
+    why: 'Zgodnie z kolejnością działań po nawiasach wykonujemy potęgowanie (osobno licznika i mianownika).'
+  - label: 'Krok 4 – Potęga'
+    eq: '\left(\frac{2}{3}\right)^2 = \frac{4}{9}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Dzielenie ma pierwszeństwo przed dodawaniem. Każda liczba różna od zera podzielona przez samą siebie daje $1$!'
+  - label: 'Krok 5 – Dzielenie'
+    eq: '\frac{17}{12} : \frac{17}{12} = 1'
+    op: 'Dodajemy wynik dzielenia i wynik potęgowania'
+    why: 'Na samym końcu wykonujemy dodawanie.'
+  - label: 'Krok 6 – Dodawanie końcowe'
+    eq: '1 + \frac{4}{9} = 1\frac{4}{9}'
+result: 'Wartość wyrażenia wynosi **$1\frac{4}{9}$**. (*Sprawdź siebie:* czy udało się zamienić $1\frac{5}{12}$ na $\frac{17}{12}$ przed dzieleniem?)'
 ```
 
 ```reveal
 title: Zadanie otwarte 2 – kasa klasowa przed wycieczką
 prompt: 'Klasa V zebrała $450\text{ zł}$ na jednodniową wycieczkę. Na bilety kolejowe wydano $\frac{2}{5}$ całej kwoty, a na bilety do muzeum $\frac{1}{3}$ **pozostałych** pieniędzy. Ile złotych zostało jeszcze w klasowej kasie?'
 hint: 'Zrób szybki rysunek paskowy! Najpierw policz, ile pieniędzy zostało po zakupie biletów kolejowych, a dopiero z tej reszty policz $\frac{1}{3}$.'
-answer: |-
-  1. Bilety kolejowe: $\frac{2}{5} \cdot 450 = 2 \cdot 90 = 180\text{ zł}$.  
-  2. Zostało po zakupie biletów kolejowych: $450 - 180 = 270\text{ zł}$.  
-  3. Bilety do muzeum: $\frac{1}{3} \cdot 270 = 90\text{ zł}$.  
-  4. Zostało w klasowej kasie: $270 - 90 = 180\text{ zł}$.  
-  **Sprawdzenie:** $180 + 90 + 180 = 450\text{ zł}$ – wszystko się zgadza!
+steps:
+  - label: 'Krok 1 – Koszt biletów kolejowych ($\frac{2}{5}$ z $450\text{ zł}$)'
+    text: 'Skracamy $450$ przez $5$ ($450 : 5 = 90$), a potem mnożymy $2 \cdot 90$.'
+    eq: '\frac{2}{5} \cdot 450\text{ zł} = 180\text{ zł}'
+    op: 'Obliczamy, ile pieniędzy zostało po zakupie biletów kolejowych'
+    why: 'Bilety do muzeum stanowią $\frac{1}{3}$ **pozostałych** pieniędzy, a nie całej początkowej kwoty.'
+  - label: 'Krok 2 – Kwota pozostała po biletach kolejowych'
+    eq: '450\text{ zł} - 180\text{ zł} = 270\text{ zł}'
+    op: 'Obliczamy $\frac{1}{3}$ z pozostałych $270\text{ zł}$ (bilety do muzeum)'
+    why: 'Dzielimy pozostałą kwotę przez $3$.'
+  - label: 'Krok 3 – Koszt biletów do muzeum'
+    eq: '\frac{1}{3} \cdot 270\text{ zł} = 90\text{ zł}'
+    op: 'Odejmujemy koszt biletów do muzeum od kwoty $270\text{ zł}$'
+    why: 'Różnica wskaże dokładnie, ile pieniędzy zostało jeszcze w kasie.'
+  - label: 'Krok 4 – Pieniądze pozostałe w klasowej kasie'
+    eq: '270\text{ zł} - 90\text{ zł} = 180\text{ zł}'
+    note: 'Sprawdzenie: $180\text{ zł} + 90\text{ zł} + 180\text{ zł} = 450\text{ zł}$ – wszystko się zgadza!'
+result: 'W klasowej kasie zostało jeszcze **$180\text{ zł}$**.'
 ```
 
 ```reveal
@@ -250,10 +379,30 @@ prompt: |-
   b) $\left(\frac{1}{3}\right)^2 > \frac{1}{3}$  
   c) $2 : \frac{1}{4} = \frac{1}{2}$
 hint: 'Sprawdź: a) czy wolno dodawać mianowniki, b) ile wynosi $\left(\frac{1}{3}\right)^2$, c) ile ćwiartek mieści się w dwóch całościach.'
-answer: |-
-  a) **Błąd:** dodano mianowniki zamiast sprowadzić do wspólnego mianownika $12$. (W dodatku $\frac{3}{7}$ jest mniejsze od $\frac{2}{3}$!) **Poprawnie:** $\frac{2}{3} + \frac{1}{4} = \frac{8}{12} + \frac{3}{12} = \frac{11}{12}$.  
-  b) **Błąd:** kwadrat ułamka właściwego jest **mniejszy**, a nie większy od tego ułamka! **Poprawnie:** $\left(\frac{1}{3}\right)^2 = \frac{1}{9}$, więc $\left(\frac{1}{3}\right)^2 < \frac{1}{3}$.  
-  c) **Błąd:** Antek pomnożył $2$ przez $\frac{1}{4}$ zamiast przez odwrotność ($4$). **Poprawnie:** $2 : \frac{1}{4} = 2 \cdot 4 = 8$ (w dwóch całościach mieści się $8$ ćwiartek).
+steps:
+  - label: 'Podpunkt a) – Sprowadzenie do wspólnego mianownika $12$'
+    text: '**Błąd:** dodano mianowniki zamiast sprowadzić ułamki do wspólnego mianownika $12$! (W dodatku $\frac{3}{7}$ jest mniejsze od samego $\frac{2}{3}$.)'
+    eq: '\frac{2}{3} + \frac{1}{4} = \frac{8}{12} + \frac{3}{12}'
+    op: 'Dodajemy liczniki przy wspólnym mianowniku $12$'
+    why: 'Mianownik się nie zmienia, dodajemy tylko liczby jednakowych kawałków w licznikach.'
+  - label: 'Podpunkt a) – Poprawna suma'
+    eq: '\frac{8}{12} + \frac{3}{12} = \frac{11}{12}'
+    op: 'Sprawdzamy zdanie b) – obliczamy kwadrat ułamka $\frac{1}{3}$'
+    why: 'Porównamy otrzymany kwadrat z samym ułamkiem $\frac{1}{3}$.'
+  - label: 'Podpunkt b) – Kwadrat ułamka właściwego'
+    text: '**Błąd:** kwadrat ułamka właściwego jest **mniejszy**, a nie większy od tego ułamka!'
+    eq: '\left(\frac{1}{3}\right)^2 = \frac{1}{9}'
+    note: 'Ponieważ $\frac{1}{9} < \frac{1}{3}$, poprawny zapis to $\left(\frac{1}{3}\right)^2 < \frac{1}{3}$.'
+    op: 'Sprawdzamy zdanie c) – dzielenie $2 : \frac{1}{4}$'
+    why: 'Dzielenie przez ułamek zamieniamy zawsze na mnożenie przez odwrotność dzielnika.'
+  - label: 'Podpunkt c) – Zamiana dzielenia na mnożenie przez odwrotność'
+    text: '**Błąd:** Antek pomnożył $2$ przez $\frac{1}{4}$ zamiast przez odwrotność ($4$).'
+    eq: '2 : \frac{1}{4} = 2 \cdot 4'
+    op: 'Obliczamy iloczyn'
+    why: 'W dwóch całościach mieści się dokładnie $2 \cdot 4$ ćwiartek.'
+  - label: 'Podpunkt c) – Poprawny wynik dzielenia'
+    eq: '2 \cdot 4 = 8'
+result: 'Poprawne zapisy: a) **$\frac{2}{3} + \frac{1}{4} = \frac{11}{12}$**, b) **$\left(\frac{1}{3}\right)^2 < \frac{1}{3}$**, c) **$2 : \frac{1}{4} = 8$**.'
 ```
 
 ## Co warto powtórzyć?

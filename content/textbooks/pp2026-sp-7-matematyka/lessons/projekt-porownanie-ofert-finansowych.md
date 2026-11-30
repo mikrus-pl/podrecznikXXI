@@ -93,13 +93,28 @@ parts:
 ### Pułapka 1: „Pół roku za darmo!” w abonamencie
 
 Porównajmy dwie $24$-miesięczne umowy na telefon:
-
 - **Plan A:** aktywacja $0\ \text{zł}$, abonament $35\ \text{zł/mies.}$ przez wszystkie $24$ miesiące.
-  Łączny koszt: $24 \cdot 35 = 840\ \text{zł}$.
 - **Plan B:** aktywacja $49\ \text{zł}$, pierwsze $6$ miesięcy za $0\ \text{zł}$, kolejne $18$ miesięcy po $45\ \text{zł}$.
-  Łączny koszt: $49 + 18 \cdot 45 = 49 + 810 = 859\ \text{zł}$.
 
-Mimo kuszącego hasła „pół roku gratis”, **Plan B jest droższy o $19\ \text{zł}$**!
+```derivation
+title: 'Porównanie łącznego kosztu obu abonamentów przez 24 miesiące'
+steps:
+  - label: 'Plan A – $24$ miesiące po $35\ \text{zł}$ (bez aktywacji)'
+    eq: '24 \cdot 35\ \text{zł} = 840\ \text{zł}'
+  - label: 'Plan B – Aktywacja $49\ \text{zł}$ i $18$ płatnych miesięcy po $45\ \text{zł}$'
+    eq: '49 + 18 \cdot 45'
+    op: 'Najpierw obliczamy koszt $18$ płatnych miesięcy ($18 \cdot 45$)'
+    why: 'Mnożenie wykonujemy przed dodawaniem opłaty aktywacyjnej.'
+  - eq: '49 + 810'
+    op: 'Dodajemy jednorazową opłatę aktywacyjną'
+    why: 'Łączny bilans umowy musi obejmować wszystkie opłaty.'
+  - eq: '859\ \text{zł}'
+    op: 'Porównujemy oba plany'
+    why: 'Odejmujemy koszt Planu A od kosztu Planu B, żeby zobaczyć realną różnicę.'
+  - label: 'Różnica kosztów'
+    eq: '859\ \text{zł} - 840\ \text{zł} = 19\ \text{zł}'
+result: 'Mimo kuszącego hasła „pół roku gratis”, **Plan B jest droższy o $19\ \text{zł}$**!'
+```
 
 ### Pułapka 2: „Raty 0%” z obowiązkową ochroną
 
@@ -154,14 +169,35 @@ parts:
     text: 'Zysk na rękę = odsetki $\cdot\ 0{,}81$ minus opłaty za konto – jak formuła `=B2*C2*0,81-D2*12`.'
 ```
 
-Wpłacamy $10\,000\ \text{zł}$ na rok:
-
+Wpłacamy $10\,000\ \text{zł}$ na rok i porównujemy dwie oferty:
 - **Lokata A:** $5{,}5\%$ w skali roku, darmowe konto ($0\ \text{zł}$).
-  Odsetki brutto: $550\ \text{zł}$. Po podatku Belki ($19\%$): $550 \cdot 0{,}81 = 445{,}50\ \text{zł}$ zysku na rękę.
 - **Lokata B:** $6{,}0\%$ w skali roku, ale wymaga płatnego konta za $8\ \text{zł/mies.}$ ($96\ \text{zł/rok}$).
-  Odsetki brutto: $600\ \text{zł}$. Po podatku Belki: $600 \cdot 0{,}81 = 486\ \text{zł}$. Odejmujemy koszt konta: $486 - 96 = 390\ \text{zł}$ zysku na rękę!
 
-Wyższe oprocentowanie w reklamie dało ostatecznie aż o **$55{,}50\ \text{zł}$ mniej**!
+```derivation
+title: 'Porównanie realnego zysku netto z obu lokat (kapitał 10 000 zł)'
+steps:
+  - label: 'Lokata A – Odsetki brutto ($5{,}5\%$ z $10\,000\ \text{zł}$)'
+    eq: '10\,000\ \text{zł} \cdot 0{,}055 = 550\ \text{zł}'
+    op: 'Uwzględniamy podatek Belki ($19\%$): mnożymy przez $0{,}81$'
+    why: 'Po odjęciu $19\%$ podatku od odsetek na rękę zostaje $81\%$ odsetek brutto (konto jest darmowe).'
+  - label: 'Lokata A – Zysk na rękę'
+    eq: '550\ \text{zł} \cdot 0{,}81 = 445{,}50\ \text{zł}'
+  - label: 'Lokata B – Odsetki brutto ($6\%$ z $10\,000\ \text{zł}$)'
+    eq: '10\,000\ \text{zł} \cdot 0{,}06 = 600\ \text{zł}'
+    op: 'Uwzględniamy podatek Belki ($19\%$): mnożymy przez $0{,}81$'
+    why: 'Podatek Belki zabiera $19\%$ odsetek brutto, więc zostaje $486\ \text{zł}$.'
+  - label: 'Lokata B – Odsetki netto przed opłatą za konto'
+    eq: '600\ \text{zł} \cdot 0{,}81 = 486\ \text{zł}'
+    op: 'Odejmujemy roczny koszt płatnego konta ($12 \cdot 8 = 96\ \text{zł}$)'
+    why: 'Obowiązkowa opłata za konto pomniejsza nasz realny zysk z lokaty.'
+  - label: 'Lokata B – Zysk na rękę'
+    eq: '486\ \text{zł} - 96\ \text{zł} = 390\ \text{zł}'
+    op: 'Porównujemy realny zysk obu ofert'
+    why: 'Odejmujemy wynik Lokaty B od wyniku Lokaty A.'
+  - label: 'Różnica zysków'
+    eq: '445{,}50\ \text{zł} - 390\ \text{zł} = 55{,}50\ \text{zł}'
+result: 'Wyższe oprocentowanie w reklamie dało ostatecznie aż o **$55{,}50\ \text{zł}$ mniej** na rękę!'
+```
 
 ## Krok 3: Jak zbudować arkusz kalkulacyjny?
 
@@ -207,7 +243,23 @@ Zanim oddacie arkusz i wyjdziecie na środek klasy, sprawdźcie swoją pracę we
 title: 'Minićwiczenie przed startem: sprawdź własną formułę'
 prompt: 'W arkuszu kalkulacyjnym w komórce `A2` wpisano cenę roweru ($2400$), w `B2` liczbę rat ($12$), w `C2` wysokość jednej raty ($215$), a w `D2` jednorazową prowizję ($90$). Napisz dwie formuły: (1) na łączną kwotę do zapłaty w `E2` oraz (2) na całkowity koszt kredytu w procentach ceny roweru w `F2`.'
 hint: 'Łączna kwota to prowizja plus iloczyn liczby rat i jednej raty. Procentowy koszt kredytu to różnica między `E2` a `A2`, podzielona przez `A2`.'
-answer: '(1) W komórce `E2`: `=B2*C2+D2` (da wynik $12 \cdot 215 + 90 = 2580 + 90 = 2670\ \text{zł}$). (2) W komórce `F2`: `=(E2-A2)/A2` i ustawienie formatu procentowego (da wynik $\frac{270}{2400} = 0{,}1125 = 11{,}25\%$).'
+steps:
+  - label: 'Część 1 – Formuła i sprawdzenie dla komórki `E2`'
+    text: 'Wpisujemy formułę `=B2*C2+D2` i sprawdzamy jej wynik:'
+    eq: '12 \cdot 215 + 90'
+    op: 'Najpierw mnożymy liczbę rat przez wysokość jednej raty'
+    why: 'W arkuszu, tak jak w matematyce, mnożenie wykonuje się przed dodawaniem ($12 \cdot 215 = 2580$).'
+  - eq: '2580 + 90 = 2670\ \text{zł}'
+  - label: 'Część 2 – Formuła i sprawdzenie dla komórki `F2`'
+    text: 'Wpisujemy formułę `=(E2-A2)/A2` i ustawiamy format procentowy:'
+    eq: '\frac{2670 - 2400}{2400}'
+    op: 'Obliczamy dopłatę ponad cenę roweru w liczniku'
+    why: 'Różnica $2670 - 2400 = 270\ \text{zł}$ to całkowity koszt kredytu w złotówkach.'
+  - eq: '\frac{270}{2400}'
+    op: 'Dzielimy $270$ przez $2400$ i zamieniamy na procent'
+    why: 'Arkusz z formatem procentowym od razu pokaże ułamek dziesiętny $0{,}1125$ jako $11{,}25\%$.'
+  - eq: '0{,}1125 = 11{,}25\%'
+result: '**Odpowiedź:** (1) W `E2` wpisujemy `=B2*C2+D2` ($2670\ \text{zł}$). (2) W `F2` wpisujemy `=(E2-A2)/A2` z formatem procentowym ($11{,}25\%$).'
 ```
 
 ## Sprawdź się przed projektem

@@ -15,9 +15,19 @@ keywords: [procenty, podwyżka i obniżka, VAT, lokata, podział proporcjonalny,
 
 Wyobraź sobie hulajnogę za $1000\text{ zł}$. Jesienią sklep obniżył jej cenę o **$20\%$**, a wiosną podniósł nową cenę o **$20\%$**. Czy hulajnoga znów kosztuje $1000\text{ zł}$?
 
-Sprawdźmy szybko:
-- po obniżce o $20\%$: $1000 \cdot 0{,}8 = 800\text{ zł}$,
-- po podwyżce nowej ceny o $20\%$: $800 \cdot 1{,}2 = 960\text{ zł}$!
+```derivation
+title: 'Przykład – Dlaczego obniżka o 20% i podwyżka o 20% nie wracają do tej samej ceny?'
+intro: 'Sprawdźmy krok po kroku cenę hulajnogi kosztującej na początku $1000\text{ zł}$:'
+steps:
+  - label: 'Krok 1 – Cena po jesiennej obniżce o $20\%$'
+    text: 'Po obniżce o $20\%$ zostaje $80\%$ ceny wyjściowej:'
+    eq: '1000\text{ zł} \cdot 0{,}8 = 800\text{ zł}'
+    op: 'Podnosimy nową cenę ($800\text{ zł}$) o $20\%$ (mnożymy przez $1{,}2$)'
+    why: 'Wiosenna podwyżka liczy się już od nowej, niższej ceny $800\text{ zł}$, a nie od początkowego $1000\text{ zł}$.'
+  - label: 'Krok 2 – Cena po wiosennej podwyżce o $20\%$'
+    eq: '800\text{ zł} \cdot 1{,}2 = 960\text{ zł}'
+result: 'Hulajnoga kosztuje **$960\text{ zł}$**, a nie $1000\text{ zł}$ – bo drugie $20\%$ liczono od mniejszej kwoty ($800\text{ zł}$).'
+```
 
 Cena **nie wróciła** do $1000\text{ zł}$, bo drugie $20\%$ liczono już od niższej kwoty ($800\text{ zł}$). Właśnie takie życiowe niuanse – razem z potęgami i pierwiastkami – pojawiają się na każdym egzaminie ósmoklasisty. To ponad jedna trzecia wszystkich punktów w arkuszu i świetna baza do pewnego wyniku!
 
@@ -29,10 +39,10 @@ W zadaniach egzaminacyjnych z procentami niemal zawsze wracają trzy schematy or
 | :--- | :--- | :--- |
 | **Podany procent z liczby** | Zamień procent na ułamek i pomnóż | $15\%$ z $200 = 0{,}15 \cdot 200 = 30$ |
 | **Jakim procentem liczby $b$ jest $a$?** | $\frac{a}{b} \cdot 100\%$ | $18$ z $60$ to $\frac{18}{60} \cdot 100\% = 30\%$ |
-| **Liczba na podstawie jej procentu** | Równanie $p\% \cdot x = a$ (lub proporcja) | $25\% \cdot x = 14 \implies 0{,}25x = 14 \implies x = 56$ |
-| **Podwyżka o $p\%$ (np. VAT $23\%$)** | Pomnóż przez $1 + \frac{p}{100}$ | $+23\% \implies \text{cena} \cdot 1{,}23$ |
-| **Obniżka o $p\%$ (rabat)** | Pomnóż przez $1 - \frac{p}{100}$ | $-15\% \implies \text{cena} \cdot 0{,}85$ |
-| **Cena PRZED zmianą** | Podziel nową cenę przez mnożnik | Po $-20\%$ cena to $120\text{ zł} \implies 120 : 0{,}8 = 150\text{ zł}$ |
+| **Liczba na podstawie jej procentu** | Równanie $p\% \cdot x = a$ (lub proporcja) | Z $0{,}25x = 14$ mamy $x = 56$ |
+| **Podwyżka o $p\%$ (np. VAT $23\%$)** | Pomnóż przez $1 + \frac{p}{100}$ | $+23\%$ daje $\text{cena} \cdot 1{,}23$ |
+| **Obniżka o $p\%$ (rabat)** | Pomnóż przez $1 - \frac{p}{100}$ | $-15\%$ daje $\text{cena} \cdot 0{,}85$ |
+| **Cena PRZED zmianą** | Podziel nową cenę przez mnożnik | Po $-20\%$ cena $120\text{ zł}$ daje $120 : 0{,}8 = 150\text{ zł}$ |
 
 ### Lokaty i podział proporcjonalny
 
@@ -207,7 +217,17 @@ kind: uwaga
 title: Zakazany „skrót” z dodawaniem pod pierwiastkiem!
 text: |-
   Pierwiastek z sumy **NIE** jest równy sumie pierwiastków:
-  $$\sqrt{9 + 16} = \sqrt{25} = 5, \quad \text{podczas gdy} \quad \sqrt{9} + \sqrt{16} = 3 + 4 = 7$$
+
+  $$
+  \sqrt{9 + 16} = \sqrt{25} = 5
+  $$
+
+  podczas gdy osobne pierwiastki dają zupełnie inny wynik:
+
+  $$
+  \sqrt{9} + \sqrt{16} = 3 + 4 = 7
+  $$
+
   Rozbijać pierwiastek można **wyłącznie przy mnożeniu i dzieleniu**: $\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b}$ oraz $\sqrt{\frac{a}{b}} = \frac{\sqrt{a}}{\sqrt{b}}$ (dla liczb nieujemnych, $b > 0$).
 ```
 
@@ -230,63 +250,119 @@ pairs:
 title: Zadanie 1 (E8) – Cena przed obniżką i powrót do ceny wyjściowej
 prompt: 'Bluza po obniżce o $20\%$ kosztuje $144\text{ zł}$. a) Ile kosztowała bluza przed obniżką? b) O ile procent należałoby podnieść nową cenę ($144\text{ zł}$), aby bluza wróciła do ceny wyjściowej?'
 hint: 'Nowa cena stanowi $80\%$ ceny wyjściowej. W podpunkcie b) sprawdź, jakim procentem kwoty $144\text{ zł}$ jest różnica cen.'
-answer: |-
-  **a)** Oznaczmy cenę wyjściową przez $x$. Po obniżce o $20\%$ bluza kosztuje $80\%$ ceny początkowej:
-  $$0{,}8x = 144 \implies x = \frac{144}{0{,}8} = \frac{1440}{8} = 180\text{ zł}$$
-
-  **b)** Aby cena wróciła z $144\text{ zł}$ do $180\text{ zł}$, musi wzrosnąć o $180 - 144 = 36\text{ zł}$. Sprawdzamy, jaki to procent obecnej ceny:
-  $$\frac{36}{144} \cdot 100\% = \frac{1}{4} \cdot 100\% = 25\%$$
-
-  **Odpowiedź:** Przed obniżką bluza kosztowała $180\text{ zł}$. Aby wrócić do tej ceny, nową cenę trzeba podnieść o $25\%$.
+steps:
+  - label: 'Podpunkt a) – Równanie na cenę wyjściową'
+    text: 'Oznaczmy cenę wyjściową przez $x$. Po obniżce o $20\%$ bluza kosztuje $80\%$ tej ceny:'
+    eq: '0{,}8x = 144'
+    op: 'Dzielimy obie strony przez $0{,}8$'
+    why: 'Dzielenie przez współczynnik przy $x$ daje pełną cenę wyjściową ($100\%$).'
+  - eq: 'x = \frac{144}{0{,}8}'
+    op: 'Mnożymy licznik i mianownik przez $10$, aby usunąć przecinek'
+    why: 'Dzielenie przez liczbę całkowitą $8$ jest szybsze i chroni przed pomyłką.'
+  - eq: 'x = \frac{1440}{8} = 180\text{ zł}'
+    op: 'Przechodzimy do podpunktu b) – liczymy brakującą kwotę'
+    why: 'Aby policzyć procent podwyżki, musimy znać różnicę między ceną początkową a nową.'
+  - label: 'Podpunkt b) – Różnica cen'
+    eq: '180\text{ zł} - 144\text{ zł} = 36\text{ zł}'
+    op: 'Sprawdzamy, jakim procentem obecnej ceny ($144\text{ zł}$) jest $36\text{ zł}$'
+    why: 'Bazą podwyżki jest obecna cena ($144\text{ zł}$), więc to ona trafia do mianownika.'
+  - label: 'Podpunkt b) – Procent wymaganej podwyżki'
+    eq: '\frac{36}{144} \cdot 100\%'
+    op: 'Skracamy ułamek $\frac{36}{144}$ przez $36$'
+    why: 'Ponieważ $4 \cdot 36 = 144$, ułamek upraszcza się dokładnie do $\frac{1}{4}$.'
+  - eq: '\frac{1}{4} \cdot 100\% = 25\%'
+result: 'Przed obniżką bluza kosztowała **$180\text{ zł}$**. Aby wrócić do tej ceny, nową cenę trzeba podnieść o **$25\%$**.'
 ```
 
 ```reveal
 title: Zadanie 2 (E8) – Roczna lokata i podatek VAT
 prompt: 'a) Pani Marta wpłaciła $8000\text{ zł}$ na roczną lokatę oprocentowaną $5\%$ w skali roku. Od naliczonych odsetek bank potrącił $19\%$ podatku. Jaką kwotę pani Marta odebrała po roku? b) Cena netto roweru wynosi $1500\text{ zł}$, a stawka podatku VAT to $23\%$. Oblicz cenę brutto tego roweru.'
 hint: 'W podpunkcie a) najpierw policz $5\%$ z $8000\text{ zł}$, a potem odejmij $19\%$ od samych odsetek. W b) dodaj $23\%$ do ceny netto.'
-answer: |-
-  **a)** Odsetki przed opodatkowaniem:
-  $$5\% \cdot 8000\text{ zł} = 0{,}05 \cdot 8000\text{ zł} = 400\text{ zł}$$
-  Podatek od odsetek ($19\%$):
-  $$0{,}19 \cdot 400\text{ zł} = 76\text{ zł}$$
-  Odsetki po opodatkowaniu: $400 - 76 = 324\text{ zł}$.
-  Łączna kwota do odbioru: $8000 + 324 = 8324\text{ zł}$.
-
-  **b)** Cena brutto stanowi $123\%$ ceny netto:
-  $$1500 \cdot 1{,}23 = 1500 + 345 = 1845\text{ zł}$$
-
-  **Odpowiedź:** Pani Marta odebrała $8324\text{ zł}$, a cena brutto roweru wynosi $1845\text{ zł}$.
+steps:
+  - label: 'Podpunkt a) – Odsetki przed opodatkowaniem'
+    text: 'Obliczamy $5\%$ z wpłaconej kwoty $8000\text{ zł}$:'
+    eq: '0{,}05 \cdot 8000\text{ zł} = 400\text{ zł}'
+    op: 'Obliczamy $19\%$ podatku od samych odsetek ($400\text{ zł}$)'
+    why: 'Podatek od zysków kapitałowych bank potrąca wyłącznie z odsetek, nie z całej lokaty.'
+  - label: 'Podpunkt a) – Podatek od odsetek'
+    eq: '0{,}19 \cdot 400\text{ zł} = 76\text{ zł}'
+    op: 'Odejmujemy podatek od naliczonych odsetek'
+    why: 'Dowiadujemy się, jaki zysk faktycznie dopisze bank do konta.'
+  - label: 'Podpunkt a) – Odsetki po opodatkowaniu'
+    eq: '400\text{ zł} - 76\text{ zł} = 324\text{ zł}'
+    op: 'Dodajemy odsetki po podatku do wpłaconego kapitału ($8000\text{ zł}$)'
+    why: 'Po roku pani Marta odbiera całą wpłaconą kwotę powiększoną o zysk po podatku.'
+  - label: 'Podpunkt a) – Łączna kwota do odbioru'
+    eq: '8000\text{ zł} + 324\text{ zł} = 8324\text{ zł}'
+    op: 'Przechodzimy do podpunktu b) – liczymy cenę brutto ($123\%$ ceny netto)'
+    why: 'Podatek VAT $23\%$ zwiększa cenę netto, więc mnożymy ją przez $1{,}23$.'
+  - label: 'Podpunkt b) – Cena brutto roweru'
+    eq: '1500\text{ zł} \cdot 1{,}23'
+    op: 'Rozbijamy na cenę netto ($1500\text{ zł}$) oraz $23\%$ z $1500\text{ zł}$ ($345\text{ zł}$)'
+    why: 'Taki podział ułatwia szybkie i pewne obliczenie bez kalkulatora.'
+  - eq: '1500\text{ zł} + 345\text{ zł} = 1845\text{ zł}'
+result: 'Pani Marta odebrała **$8324\text{ zł}$**, a cena brutto roweru wynosi **$1845\text{ zł}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 (E8) – Podział proporcjonalny zysku
 prompt: 'Trzej wspólnicy podzielili zysk firmy w wysokości $4200\text{ zł}$ proporcjonalnie do włożonego czasu pracy w stosunku $2 : 3 : 5$. Ile złotych otrzymał każdy ze wspólników?'
 hint: 'Zapisz części jako $2x$, $3x$ oraz $5x$ i przyrównaj ich sumę do $4200$.'
-answer: |-
-  Oznaczmy udziały wspólników jako $2x$, $3x$ oraz $5x$. Łącznie mamy:
-  $$2x + 3x + 5x = 4200$$
-  $$10x = 4200 \implies x = 420$$
-
-  Obliczamy kolejne kwoty:
-  - pierwszy wspólnik: $2 \cdot 420 = 840\text{ zł}$,
-  - drugi wspólnik: $3 \cdot 420 = 1260\text{ zł}$,
-  - trzeci wspólnik: $5 \cdot 420 = 2100\text{ zł}$.
-
-  **Sprawdzenie:** $840 + 1260 + 2100 = 4200\text{ zł}$. Zgadza się!
+steps:
+  - label: 'Krok 1 – Ułożenie równania'
+    text: 'Oznaczmy udziały wspólników jako $2x$, $3x$ oraz $5x$. Łącznie mają one dać cały zysk:'
+    eq: '2x + 3x + 5x = 4200'
+    op: 'Dodajemy wyrazy podobne po lewej stronie'
+    why: 'Cały zysk dzielimy łącznie na $2 + 3 + 5 = 10$ jednakowych porcji $x$.'
+  - eq: '10x = 4200'
+    op: 'Dzielimy obie strony przez $10$'
+    why: 'Wyznaczamy wartość jednej porcji $x$.'
+  - label: 'Krok 2 – Wartość jednej porcji'
+    eq: 'x = 420\text{ zł}'
+    op: 'Obliczamy udziały kolejnych wspólników ($2x$, $3x$, $5x$)'
+    why: 'Każdy wspólnik otrzymuje tyle porcji po $420\text{ zł}$, ile wskazuje stosunek $2 : 3 : 5$.'
+  - label: 'Krok 3 – Kwoty dla wspólników i sprawdzenie'
+    text: 'Pierwszy wspólnik: $2 \cdot 420 = 840\text{ zł}$, drugi: $3 \cdot 420 = 1260\text{ zł}$, trzeci: $5 \cdot 420 = 2100\text{ zł}$. Sprawdzamy sumę:'
+    eq: '840 + 1260 + 2100 = 4200'
+    note: 'Suma udziałów zgadza się co do złotówki!'
+result: 'Wspólnicy otrzymali kolejno **$840\text{ zł}$**, **$1260\text{ zł}$** oraz **$2100\text{ zł}$**.'
 ```
 
 ```reveal
 title: Zadanie 4 (E8) – Potęgi i notacja wykładnicza
 prompt: 'a) Oblicz wartość wyrażenia $\frac{8^4 \cdot 4^{-2}}{2^5}$. b) Zapisz w notacji wykładniczej wynik mnożenia $(3 \cdot 10^5) \cdot (4 \cdot 10^{-8})$.'
 hint: 'W podpunkcie a) zamień $8 = 2^3$ i $4 = 2^2$, aby mieć wszędzie podstawę $2$. W b) pamiętaj, że $12$ nie spełnia warunku $1 \le a < 10$!'
-answer: |-
-  **a)** Sprowadzamy wszystkie potęgi do wspólnej podstawy $2$:
-  $$8^4 = (2^3)^4 = 2^{12}, \qquad 4^{-2} = (2^2)^{-2} = 2^{-4}$$
-  Podstawiamy do ułamka:
-  $$\frac{2^{12} \cdot 2^{-4}}{2^5} = \frac{2^{12 + (-4)}}{2^5} = \frac{2^8}{2^5} = 2^{8 - 5} = 2^3 = 8$$
-
-  **b)** Mnożymy liczby przed potęgami dziesiątki oraz same potęgi dziesiątki:
-  $$(3 \cdot 4) \cdot 10^{5 + (-8)} = 12 \cdot 10^{-3} = 1{,}2 \cdot 10^1 \cdot 10^{-3} = 1{,}2 \cdot 10^{-2}$$
+steps:
+  - label: 'Podpunkt a) – Sprowadzenie do wspólnej podstawy $2$'
+    text: 'Zapisujemy $8 = 2^3$ i mnożymy wykładniki:'
+    eq: '8^4 = (2^3)^4 = 2^{12}'
+    op: 'W taki sam sposób zamieniamy $4^{-2}$ na potęgę dwójki ($4 = 2^2$)'
+    why: 'Aby korzystać z praw działań na potęgach, wszystkie czynniki muszą mieć tę samą podstawę $2$.'
+  - eq: '4^{-2} = (2^2)^{-2} = 2^{-4}'
+    op: 'Podstawiamy zamienione potęgi do ułamka'
+    why: 'Gdy wszystkie czynniki mają podstawę $2$, możemy działać na samych wykładnikach.'
+  - label: 'Podpunkt a) – Obliczenie ułamka'
+    eq: '\frac{2^{12} \cdot 2^{-4}}{2^5}'
+    op: 'Mnożymy potęgi w liczniku – dodajemy wykładniki ($12 + (-4) = 8$)'
+    why: 'Przy mnożeniu potęg o tej samej podstawie dodajemy ich wykładniki.'
+  - eq: '\frac{2^8}{2^5}'
+    op: 'Dzielimy potęgi – odejmujemy wykładnik mianownika ($8 - 5 = 3$)'
+    why: 'Kreska ułamkowa oznacza dzielenie, więc odejmujemy wykładniki.'
+  - eq: '2^3 = 8'
+    op: 'Przechodzimy do podpunktu b) – grupujemy czynniki'
+    why: 'Mnożymy osobno liczby stojące przed potęgami dziesiątki oraz osobno same potęgi dziesiątki.'
+  - label: 'Podpunkt b) – Iloczyn w notacji wykładniczej'
+    eq: '(3 \cdot 4) \cdot 10^{5 + (-8)}'
+    op: 'Obliczamy $3 \cdot 4 = 12$ oraz $5 + (-8) = -3$'
+    why: 'Dostajemy postać pośrednią, którą trzeba jeszcze dopasować do definicji notacji wykładniczej.'
+  - eq: '12 \cdot 10^{-3}'
+    op: 'Zapisujemy $12$ jako $1{,}2 \cdot 10^1$'
+    why: 'W notacji wykładniczej liczba przed potęgą dziesiątki musi spełniać warunek $1 \le a < 10$.'
+  - eq: '1{,}2 \cdot 10^1 \cdot 10^{-3}'
+    op: 'Łączymy potęgi dziesiątki ($1 + (-3) = -2$)'
+    why: 'Dodanie wykładników przy podstawie $10$ daje końcowy zapis w notacji wykładniczej.'
+  - eq: '1{,}2 \cdot 10^{-2}'
+result: 'a) Wartość wyrażenia wynosi **$8$**. b) Wynik w notacji wykładniczej to **$1{,}2 \cdot 10^{-2}$**.'
 ```
 
 ## Sprawdź się
@@ -306,7 +382,22 @@ questions:
         feedback: 'Ułóż równanie $0{,}15x = 18$ i podziel $18$ przez $0{,}15$.'
       - text: '$150$'
         feedback: 'Sprawdź: $15\%$ ze $150$ to $22{,}5$, a nie $18$.'
-    explanation: 'Z równania $0{,}15x = 18$ otrzymujemy $x = \frac{18}{0{,}15} = \frac{1800}{15} = 120$.'
+    explanation: |
+      Zapisujemy treść zadania jako równanie:
+
+      $$
+      0{,}15x = 18
+      $$
+
+      Dzielimy obie strony przez $0{,}15$ i usuwamy przecinek:
+
+      $$
+      x = \frac{18}{0{,}15} = \frac{1800}{15}
+      $$
+
+      $$
+      x = 120
+      $$
   - question: 'Gra planszowa kosztowała $200\text{ zł}$. Jej cenę najpierw podniesiono o $10\%$, a po miesiącu nową cenę obniżono o $10\%$. Ile obecnie kosztuje ta gra?'
     options:
       - text: '$198\text{ zł}$'
@@ -317,7 +408,18 @@ questions:
         feedback: 'Policz krok po kroku: najpierw $200 \cdot 1{,}1$, a potem wynik pomnóż przez $0{,}9$.'
       - text: '$202\text{ zł}$'
         feedback: 'Po podwyżce i obniżce o ten sam procent cena końcowa jest zawsze niższa od początkowej!'
-    explanation: 'Po podwyżce: $200 \cdot 1{,}1 = 220\text{ zł}$. Po obniżce: $220 \cdot 0{,}9 = 198\text{ zł}$.'
+    explanation: |
+      Najpierw obliczamy cenę po podwyżce o $10\%$:
+
+      $$
+      200\text{ zł} \cdot 1{,}1 = 220\text{ zł}
+      $$
+
+      Następnie obniżamy nową cenę o $10\%$:
+
+      $$
+      220\text{ zł} \cdot 0{,}9 = 198\text{ zł}
+      $$
   - question: 'Która z poniższych liczb jest NAJWIĘKSZA?'
     options:
       - text: '$\left(\frac{1}{2}\right)^{-2}$'
@@ -328,7 +430,7 @@ questions:
         feedback: '$3^{-2} = \frac{1}{9}$, czyli mniej niż $1$.'
       - text: '$5^0$'
         feedback: '$5^0 = 1$, a pierwsza odpowiedź po odwróceniu ułamka daje więcej.'
-    explanation: '$\left(\frac{1}{2}\right)^{-2} = 2^2 = 4$, co przewyższa $-\frac{1}{8}$, $\frac{1}{9}$ oraz $1$.'
+    explanation: 'Minus w wykładniku odwraca ułamek: $\left(\frac{1}{2}\right)^{-2} = 2^2 = 4$, co jest większe od $-\frac{1}{8}$, $\frac{1}{9}$ oraz $1$.'
   - question: 'Średnica pewnego wirusa wynosi $0{,}00000012\text{ m}$. Jak zapisać tę wielkość w notacji wykładniczej?'
     options:
       - text: '$1{,}2 \cdot 10^{-7}\text{ m}$'
@@ -350,7 +452,24 @@ questions:
         feedback: 'Sprawdź kwadraty: $7^2 = 49 < 50 < 64 = 8^2$, więc $\sqrt{50} > 7$.'
       - text: 'Między $26$ a $27$'
         feedback: 'Pierwiastek kwadratowy z $50$ to NIE połowa liczby $50$!'
-    explanation: 'Ponieważ $49 < 50 < 64$, mamy $7 < \sqrt{50} < 8$. Dodając $2$ do wszystkich stron, dostajemy $9 < \sqrt{50} + 2 < 10$.'
+    explanation: |
+      Porównujemy liczbę $50$ z sąsiednimi kwadratami liczb całkowitych:
+
+      $$
+      49 < 50 < 64
+      $$
+
+      Wyciągamy pierwiastki:
+
+      $$
+      7 < \sqrt{50} < 8
+      $$
+
+      Dodajemy $2$ do wszystkich części nierówności:
+
+      $$
+      9 < \sqrt{50} + 2 < 10
+      $$
   - question: 'Wartość wyrażenia $\sqrt{50} - \sqrt{18} + \sqrt{8}$ jest równa:'
     options:
       - text: '$4\sqrt{2}$'
@@ -361,7 +480,18 @@ questions:
         feedback: 'Wyłącz czynniki jeszcze raz: $\sqrt{50} = 5\sqrt{2}$, $\sqrt{18} = 3\sqrt{2}$, $\sqrt{8} = 2\sqrt{2}$. Teraz policz $5 - 3 + 2$.'
       - text: '$10\sqrt{2}$'
         feedback: 'Zwróć uwagę na znak minus przed $\sqrt{18}$!'
-    explanation: 'Wyłączamy czynniki: $5\sqrt{2} - 3\sqrt{2} + 2\sqrt{2} = (5 - 3 + 2)\sqrt{2} = 4\sqrt{2}$.'
+    explanation: |
+      Wyłączamy czynniki przed znak pierwiastka ($\sqrt{50} = 5\sqrt{2}$, $\sqrt{18} = 3\sqrt{2}$, $\sqrt{8} = 2\sqrt{2}$):
+
+      $$
+      5\sqrt{2} - 3\sqrt{2} + 2\sqrt{2}
+      $$
+
+      Łączymy wyrazy z tym samym pierwiastkiem $\sqrt{2}$:
+
+      $$
+      (5 - 3 + 2)\sqrt{2} = 4\sqrt{2}
+      $$
 ```
 
 ## Podsumowanie

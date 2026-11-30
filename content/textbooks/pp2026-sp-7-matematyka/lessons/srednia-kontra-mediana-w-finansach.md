@@ -72,9 +72,19 @@ parts:
 
 Policzmy **średnią arytmetyczną** tych pięciu wypłat:
 
-$$
-\bar{x} = \frac{5000 + 5000 + 5000 + 5000 + 30\,000}{5} = \frac{50\,000}{5} = 10\,000\ \text{zł}
-$$
+```derivation
+title: 'Obliczenie średniej arytmetycznej wypłat w pięcioosobowej firmie'
+steps:
+  - label: 'Krok 1 – Zapisanie ilorazu ze wzoru na średnią'
+    eq: '\bar{x} = \frac{5000 + 5000 + 5000 + 5000 + 30\,000}{5}'
+    op: 'Dodajemy wszystkie pięć wynagrodzeń w liczniku'
+    why: 'Cztery pensje po $5000\ \text{zł}$ dają razem $20\,000\ \text{zł}$, a po dodaniu pensji prezesa ($30\,000\ \text{zł}$) mamy $50\,000\ \text{zł}$.'
+  - eq: '\bar{x} = \frac{50\,000}{5}'
+    op: 'Dzielimy łączną sumę wypłat przez $5$ osób'
+    why: 'Rozdzielamy całą pulę wynagrodzeń równo na pięciu zatrudnionych.'
+  - eq: '\bar{x} = 10\,000\ \text{zł}'
+result: 'Średnia arytmetyczna wypłat wynosi dokładnie **$10\,000\ \text{zł}$**.'
+```
 
 Rachunek jest w $100\%$ poprawny – autor ogłoszenia w ogóle nie skłamał! A jednak **ani jedna osoba** w firmie nie zarabia nawet w okolicach $10\,000\ \text{zł}$: czworo z pięciu zatrudnionych dostaje dokładnie połowę tej kwoty! Jedna bardzo wysoka liczba (tzw. **wartość skrajna** albo **odstająca**) pociągnęła całą średnią drastycznie w górę.
 
@@ -111,25 +121,61 @@ done: 'Mediana obliczona perfekcyjnie!'
 
 ### Przykład z parzystą liczbą danych – ceny 6 mieszkań na osiedlu
 
-Na pewnym osiedlu sprzedano w tym roku $6$ mieszkań. Ich ceny (w tysiącach złotych) po uporządkowaniu rosnąco to:
+Na pewnym osiedlu sprzedano w tym roku $6$ mieszkań. Ostatnia pozycja to wielki luksusowy apartament na ostatnim piętrze. Porównajmy medianę oraz średnią arytmetyczną cen (w tysiącach złotych):
 
-$$
-420, \quad 450, \quad \mathbf{460}, \quad \mathbf{480}, \quad 510, \quad 1200
-$$
-
-(Ostatnia pozycja to wielki luksusowy apartament na ostatnim piętrze.)
-- **Mediana:** w środku ($3.$ i $4.$ miejsce) stoją $460$ oraz $480$. Liczymy ich średnią:
-  $$\text{Mediana} = \frac{460 + 480}{2} = 470\ \text{tys. zł}$$
-- **Średnia arytmetyczna:**
-  $$\bar{x} = \frac{420 + 450 + 460 + 480 + 510 + 1200}{6} = \frac{3520}{6} \approx 586{,}67\ \text{tys. zł}$$
+```derivation
+title: 'Przykład z parzystą liczbą danych – ceny 6 mieszkań na osiedlu'
+steps:
+  - label: 'Krok 1 – Uporządkowanie cen rosnąco ($n = 6$, liczba parzysta)'
+    eq: '420, \quad 450, \quad \mathbf{460}, \quad \mathbf{480}, \quad 510, \quad 1200'
+    op: 'Wskazujemy dwie środkowe liczby ($3.$ i $4.$ pozycję) i liczymy ich średnią'
+    why: 'Gdy liczba danych jest parzysta, w środku stoją dwie wartości ($460$ i $480$), więc medianą jest ich średnia arytmetyczna.'
+  - label: 'Krok 2 – Obliczenie mediany'
+    eq: '\text{Mediana} = \frac{460 + 480}{2}'
+    op: 'Dodajemy $460 + 480 = 940$ i dzielimy przez $2$'
+    why: 'Połowa sumy dwóch środkowych cen daje dokładną medianę.'
+  - eq: '\text{Mediana} = 470\ \text{tys. zł}'
+    op: 'Dla porównania obliczamy średnią arytmetyczną wszystkich $6$ cen'
+    why: 'Sprawdzimy, jak mocno na średnią wpływa jeden apartament za $1200\ \text{tys. zł}$.'
+  - label: 'Krok 3 – Obliczenie średniej arytmetycznej'
+    eq: '\bar{x} = \frac{420 + 450 + 460 + 480 + 510 + 1200}{6}'
+    op: 'Dodajemy wszystkie sześć cen w liczniku'
+    why: 'Łączna wartość sprzedanych mieszkań wynosi $3520\ \text{tys. zł}$.'
+  - eq: '\bar{x} = \frac{3520}{6}'
+    op: 'Dzielimy sumę przez $6$ i zaokrąglamy do części setnych'
+    why: 'Otrzymujemy $586{,}666\ldots$, czyli po zaokrągleniu około $586{,}67$.'
+  - eq: '\bar{x} \approx 586{,}67\ \text{tys. zł}'
+result: 'Mediana cen wynosi **$470\ \text{tys. zł}$**, podczas gdy średnia arytmetyczna sięga aż **$586{,}67\ \text{tys. zł}$**.'
+```
 
 Spójrz na różnicę: aż pięć z sześciu mieszkań kosztowało mniej niż $510\ \text{tys. zł}$, a mimo to średnia sugeruje niemal $587\ \text{tys. zł}$! Mediana ($470\ \text{tys. zł}$) znacznie uczciwiej oddaje typową cenę mieszkania na tym osiedlu.
 
 ## Co się dzieje, gdy prezes daje sobie podwyżkę?
 
 Wróćmy jeszcze raz do naszej pięcioosobowej firmy ($5000, 5000, 5000, 5000, 30\,000$). Załóżmy, że po dobrym roku **tylko prezes** podnosi sobie pensję – z $30\,000\ \text{zł}$ aż do **$80\,000\ \text{zł}$**, a czworo pracowników nadal zarabia po $5000\ \text{zł}$!
-- **Nowa średnia:** $\frac{20\,000 + 80\,000}{5} = \frac{100\,000}{5} = 20\,000\ \text{zł}$! W gazecie można by napisać: „Średnie płace w firmie podwoiły się!”.
-- **Nowa mediana:** $5000, 5000, \mathbf{5000}, 5000, 80\,000 \implies \mathbf{5000\ \text{zł}}$! Nie drgnęła nawet o złotówkę!
+
+```derivation
+title: 'Nowa średnia i nowa mediana po podwyżce prezesa'
+intro: 'Czworo pracowników nadal zarabia po $5000\ \text{zł}$ (razem $20\,000\ \text{zł}$), a prezes zwiększa swoją pensję do $80\,000\ \text{zł}$.'
+steps:
+  - label: 'Nowa średnia arytmetyczna'
+    eq: '\bar{x} = \frac{20\,000 + 80\,000}{5}'
+    op: 'Dodajemy wypłaty pracowników i nową pensję prezesa'
+    why: 'Łączna pula wypłat wzrosła do $100\,000\ \text{zł}$.'
+  - eq: '\bar{x} = \frac{100\,000}{5}'
+    op: 'Dzielimy sumę przez $5$ osób'
+    why: 'Wyznaczamy nową średnią płacę w firmie.'
+  - eq: '\bar{x} = 20\,000\ \text{zł}'
+    note: 'W gazecie można by napisać: „Średnie płace w firmie podwoiły się!”.'
+    op: 'Sprawdzamy nową medianę uporządkowanego szeregu wypłat'
+    why: 'Porządkujemy pięć pensji rosnąco i odczytujemy trzecią, środkową liczbę.'
+  - label: 'Nowa mediana'
+    eq: '5000, \quad 5000, \quad \mathbf{5000}, \quad 5000, \quad 80\,000'
+    op: 'Odczytujemy środkową (trzecią) wartość szeregu'
+    why: 'Zmiana największej liczby w zestawie w żaden sposób nie przesuwa jego środka.'
+  - eq: '\text{Mediana} = 5000\ \text{zł}'
+result: 'Średnia skoczyła do **$20\,000\ \text{zł}$**, a mediana pozostała na poziomie **$5000\ \text{zł}$** – nie drgnęła nawet o złotówkę!'
+```
 
 To właśnie dlatego ekonomiści i GUS coraz częściej podają obok średniego wynagrodzenia także **medianę wynagrodzeń** – i dlatego w Polsce mediana zarobków jest zawsze wyraźnie niższa niż średnia krajowa!
 
@@ -174,42 +220,82 @@ pairs:
 title: 'Zadanie 1 – kieszonkowe siedmiorga znajomych'
 prompt: 'Siedmioro uczniów zadeklarowało swoje miesięczne kieszonkowe (w złotych): $50,\ 20,\ 40,\ 200,\ 30,\ 40,\ 40$. Oblicz średnią arytmetyczną oraz medianę. Która z tych liczb lepiej opisuje typowe kieszonkowe w tej grupie?'
 hint: 'Przed wyznaczeniem mediany koniecznie posortuj wszystkie siedem liczb rosnąco!'
-answer: |-
-  1. **Porządkujemy rosnąco ($n = 7$, liczba nieparzysta):**
-     $$20, \quad 30, \quad 40, \quad \mathbf{40}, \quad 40, \quad 50, \quad 200$$
-  2. **Mediana:** środkowy (czwarty) wynik wynosi **$40\ \text{zł}$**.
-  3. **Średnia arytmetyczna:**
-     $$\bar{x} = \frac{20 + 30 + 40 + 40 + 40 + 50 + 200}{7} = \frac{420}{7} = 60\ \text{zł}$$
-
-  **Wniosek:** Typowe kieszonkowe znacznie lepiej opisuje **mediana ($40\ \text{zł}$)** – sześć z siedmiu osób dostaje $50\ \text{zł}$ lub mniej, a średnią ($60\ \text{zł}$) mocno zawyżyła jedna wartość skrajna ($200\ \text{zł}$).
+steps:
+  - label: 'Krok 1 – Uporządkowanie danych rosnąco ($n = 7$, liczba nieparzysta)'
+    eq: '20, \quad 30, \quad 40, \quad \mathbf{40}, \quad 40, \quad 50, \quad 200'
+    op: 'Wskazujemy dokładnie środkową (czwartą) liczbę'
+    why: 'Przed czwartą liczbą stoją trzy wartości i za nią również trzy – czwarta wartość to mediana.'
+  - label: 'Krok 2 – Odczytanie mediany'
+    eq: '\text{Mediana} = 40\ \text{zł}'
+    op: 'Zapisujemy wzór na średnią arytmetyczną wszystkich $7$ kwot'
+    why: 'Dodamy wszystkie siedem wartości i podzielimy sumę przez $7$.'
+  - label: 'Krok 3 – Obliczenie średniej arytmetycznej'
+    eq: '\bar{x} = \frac{20 + 30 + 40 + 40 + 40 + 50 + 200}{7}'
+    op: 'Dodajemy wszystkie siedem liczb w liczniku'
+    why: 'Pierwsze sześć kwot daje razem $220$, a po dodaniu $200$ otrzymujemy $420$.'
+  - eq: '\bar{x} = \frac{420}{7}'
+    op: 'Dzielimy sumę przez $7$'
+    why: 'Ponieważ $42 : 7 = 6$, to $420 : 7 = 60$.'
+  - eq: '\bar{x} = 60\ \text{zł}'
+result: 'Mediana wynosi **$40\ \text{zł}$**, a średnia arytmetyczna **$60\ \text{zł}$**. Typowe kieszonkowe znacznie lepiej opisuje **mediana ($40\ \text{zł}$)** – sześć z siedmiu osób dostaje $50\ \text{zł}$ lub mniej, a średnią mocno zawyżyła jedna wartość skrajna ($200\ \text{zł}$).'
 ```
 
 ```reveal
 title: 'Zadanie 2 – parzysta liczba danych (wydatki przez 6 dni)'
 prompt: 'Tomek zapisywał przez $6$ dni swoje codzienne wydatki w sklepiku i piekarni (w złotych): $18,\ 25,\ 14,\ 22,\ 30,\ 17$. Oblicz medianę oraz średnią arytmetyczną tych wydatków.'
 hint: 'Po uporządkowaniu rosnąco wybierz $3.$ i $4.$ liczbę i policz ich średnią.'
-answer: |-
-  1. **Porządkujemy rosnąco ($n = 6$, liczba parzysta):**
-     $$14, \quad 17, \quad \mathbf{18}, \quad \mathbf{22}, \quad 25, \quad 30$$
-  2. **Mediana:** średnia dwóch środkowych liczb:
-     $$\text{Mediana} = \frac{18 + 22}{2} = 20\ \text{zł}$$
-  3. **Średnia arytmetyczna:**
-     $$\bar{x} = \frac{14 + 17 + 18 + 22 + 25 + 30}{6} = \frac{126}{6} = 21\ \text{zł}$$
-
-  Zauważ, że gdy w danych **nie ma** wartości skrajnej, średnia ($21\ \text{zł}$) i mediana ($20\ \text{zł}$) są do siebie bardzo zbliżone!
+steps:
+  - label: 'Krok 1 – Uporządkowanie wydatków rosnąco ($n = 6$, liczba parzysta)'
+    eq: '14, \quad 17, \quad \mathbf{18}, \quad \mathbf{22}, \quad 25, \quad 30'
+    op: 'Wybieramy dwie środkowe liczby ($18$ i $22$) i liczymy ich średnią'
+    why: 'Przy parzystej liczbie danych medianą jest średnia arytmetyczna trzeciego i czwartego wyrazu.'
+  - label: 'Krok 2 – Obliczenie mediany'
+    eq: '\text{Mediana} = \frac{18 + 22}{2}'
+    op: 'Dodajemy $18 + 22 = 40$ i dzielimy przez $2$'
+    why: 'Wyznaczamy dokładny środek między $18$ a $22$.'
+  - eq: '\text{Mediana} = 20\ \text{zł}'
+    op: 'Przechodzimy do obliczenia średniej arytmetycznej z $6$ dni'
+    why: 'Sumujemy wszystkie sześć wydatków i dzielimy sumę przez $6$.'
+  - label: 'Krok 3 – Obliczenie średniej arytmetycznej'
+    eq: '\bar{x} = \frac{14 + 17 + 18 + 22 + 25 + 30}{6}'
+    op: 'Dodajemy wszystkie wydatki w liczniku'
+    why: 'Wygodnie połączyć w pary: $18 + 22 = 40$, $14 + 30 = 44$ oraz $17 + 25 = 42$, razem $126$.'
+  - eq: '\bar{x} = \frac{126}{6}'
+    op: 'Dzielimy $126$ przez $6$'
+    why: 'Rozdzielamy łączną sumę wydatków równo na $6$ dni.'
+  - eq: '\bar{x} = 21\ \text{zł}'
+result: 'Mediana wydatków wynosi **$20\ \text{zł}$**, a średnia arytmetyczna **$21\ \text{zł}$**. Gdy w danych **nie ma** wartości skrajnej, średnia i mediana są do siebie bardzo zbliżone!'
 ```
 
 ```reveal
 title: 'Zadanie 3 – zagadkowy czwarty bilet'
 prompt: 'Czworo znajomych kupiło bilety na koncert za $30\ \text{zł}$, $40\ \text{zł}$, $50\ \text{zł}$ oraz $x\ \text{zł}$. Średnia arytmetyczna cen wszystkich czterech biletów wyniosła $45\ \text{zł}$. Oblicz cenę czwartego biletu $x$, a następnie wyznacz medianę cen tych czterech biletów.'
 hint: 'Skoro średnia czterech liczb wynosi $45$, to ich łączna suma musi wynosić $4 \cdot 45 = 180$.'
-answer: |-
-  - Łączna suma cen $4$ biletów: $4 \cdot 45 = 180\ \text{zł}$.
-  - Cena czwartego biletu: $x = 180 - (30 + 40 + 50) = 180 - 120 = 60\ \text{zł}$.
-  - Zestaw uporządkowany rosnąco: $30,\ \mathbf{40},\ \mathbf{50},\ 60$.
-  - Mediana: $\frac{40 + 50}{2} = 45\ \text{zł}$.
-
-  **Odpowiedź:** Czwarty bilet kosztował **$60\ \text{zł}$**, a mediana wynosi **$45\ \text{zł}$**.
+steps:
+  - label: 'Krok 1 – Łączna suma cen $4$ biletów'
+    text: 'Skoro średnia czterech cen wynosi $45\ \text{zł}$, mnożymy średnią przez liczbę biletów.'
+    eq: '4 \cdot 45\ \text{zł} = 180\ \text{zł}'
+    op: 'Odejmujemy od łącznej sumy ceny trzech znanych biletów'
+    why: 'Zostanie dokładnie cena brakującego czwartego biletu $x$.'
+  - label: 'Krok 2 – Cena czwartego biletu $x$'
+    eq: 'x = 180 - (30 + 40 + 50)'
+    op: 'Dodajemy ceny w nawiasie ($30 + 40 + 50 = 120$)'
+    why: 'Pierwsze trzy bilety kosztowały łącznie $120\ \text{zł}$.'
+  - eq: 'x = 180 - 120'
+    op: 'Wykonujemy odejmowanie'
+    why: 'Różnica wskazuje cenę czwartego biletu.'
+  - eq: 'x = 60\ \text{zł}'
+    op: 'Porządkujemy wszystkie cztery ceny rosnąco, aby wyznaczyć medianę'
+    why: 'Do wyznaczenia mediany dane muszą być ustawione od najmniejszej do największej.'
+  - label: 'Krok 3 – Wyznaczenie mediany ($n = 4$, liczba parzysta)'
+    eq: '30, \quad \mathbf{40}, \quad \mathbf{50}, \quad 60'
+    op: 'Obliczamy średnią dwóch środkowych cen ($40$ i $50$)'
+    why: 'Przy parzystej liczbie danych medianą jest średnia drugiego i trzeciego wyrazu.'
+  - eq: '\text{Mediana} = \frac{40 + 50}{2}'
+    op: 'Dodajemy $40 + 50 = 90$ i dzielimy przez $2$'
+    why: 'Wyznaczamy dokładny środek między $40$ a $50$.'
+  - eq: '\text{Mediana} = 45\ \text{zł}'
+result: 'Czwarty bilet kosztował **$60\ \text{zł}$**, a mediana cen wynosi **$45\ \text{zł}$**.'
 ```
 
 ## Sprawdź się
@@ -235,7 +321,18 @@ questions:
       - text: '$8$'
         feedback: '$8$ to średnia arytmetyczna całego zestawu ($\frac{48}{6} = 8$), a nie mediana!'
       - text: '$5$'
-    explanation: 'Uporządkowany zestaw to $2, 4, \mathbf{6}, \mathbf{8}, 10, 18$. Mediana wynosi $\frac{6 + 8}{2} = 7$.'
+    explanation: |
+      Porządkujemy zestaw rosnąco:
+
+      $$
+      2, \quad 4, \quad \mathbf{6}, \quad \mathbf{8}, \quad 10, \quad 18
+      $$
+
+      Mediana to średnia dwóch środkowych liczb:
+
+      $$
+      \frac{6 + 8}{2} = 7
+      $$
   - question: 'W małej firmie $4$ osoby zarabiają po $4500\ \text{zł}$, a właściciel $22\,000\ \text{zł}$. Ile wynosi średnia, a ile mediana zarobków w tej firmie?'
     options:
       - text: 'Średnia: $8000\ \text{zł}$, mediana: $4500\ \text{zł}$'
@@ -245,7 +342,20 @@ questions:
       - text: 'Średnia: $13\,250\ \text{zł}$, mediana: $4500\ \text{zł}$'
         feedback: 'Nie dziel sumy $4500 + 22\,000$ przez $2$ – w firmie pracuje $5$ osób, a nie $2$!'
       - text: 'Średnia: $8000\ \text{zł}$, mediana: $13\,250\ \text{zł}$'
-    explanation: 'Suma wypłat to $4 \cdot 4500 + 22\,000 = 40\,000\ \text{zł}$, więc średnia to $40\,000 : 5 = 8000\ \text{zł}$. Mediana to trzecia wartość w ciągu: $4500\ \text{zł}$.'
+    explanation: |
+      Najpierw obliczamy łączną sumę pięciu wypłat:
+
+      $$
+      4 \cdot 4500 + 22\,000 = 40\,000\ \text{zł}
+      $$
+
+      Dzielimy sumę przez $5$ osób, aby otrzymać średnią:
+
+      $$
+      40\,000 : 5 = 8000\ \text{zł}
+      $$
+
+      Po uporządkowaniu wypłat ($4500, 4500, \mathbf{4500}, 4500, 22\,000$) środkowa, trzecia wartość to mediana równa **$4500\ \text{zł}$**.
   - question: 'W pięcioelementowym uporządkowanym zestawie liczb $10,\ 12,\ 15,\ 18,\ 20$ największą liczbę $20$ zmieniono na $200$. Jak zmieniły się średnia i mediana?'
     options:
       - text: 'Średnia wyraźnie wzrosła, a mediana pozostała bez zmian ($15$).'
@@ -254,7 +364,24 @@ questions:
         feedback: 'Sprawdź środkową liczbę w zestawie $10, 12, \mathbf{15}, 18, 200$ – nadal jest to $15$!'
       - text: 'Mediana wzrosła, a średnia nie zmieniła się.'
       - text: 'Żadna z tych miar nie uległa zmianie.'
-    explanation: 'Mediana jest odporna na zmianę wartości skrajnej (wciąż wynosi $15$), podczas gdy średnia wzrosła z $15$ aż do $\frac{255}{5} = 51$!'
+    explanation: |
+      Po zmianie największej liczby otrzymujemy ciąg:
+
+      $$
+      10, \quad 12, \quad \mathbf{15}, \quad 18, \quad 200
+      $$
+
+      Mediana nadal stoi w środku i wynosi **$15$**. Nową średnią obliczamy z sumy wszystkich liczb:
+
+      $$
+      10 + 12 + 15 + 18 + 200 = 255
+      $$
+
+      $$
+      255 : 5 = 51
+      $$
+
+      Średnia wzrosła więc z $15$ aż do **$51$**!
   - question: 'Jeśli mediana wynagrodzeń w pewnym powiecie wynosi $5400\ \text{zł}$, to który wniosek jest na pewno prawdziwy?'
     options:
       - text: 'Co najmniej połowa badanych zarabia $5400\ \text{zł}$ lub mniej (i co najmniej połowa $5400\ \text{zł}$ lub więcej).'

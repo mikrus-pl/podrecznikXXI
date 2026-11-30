@@ -85,7 +85,7 @@ text: 'Gdy liczba nie dzieli się dokładnie (bez reszty), zapisujemy iloraz i *
 
 ## Złota zasada: reszta jest ZAWSZE mniejsza od dzielnika!
 
-Szymon twierdzi, że $23 : 4 = 4 \text{ r. } 7$, bo przecież $4 \cdot 4 + 7 = 16 + 7 = 23$. Niby równość się zgadza – ale czy to poprawne dzielenie z resztą?
+Szymon twierdzi, że $23 : 4 = 4 \text{ r. } 7$, bo przecież $4 \cdot 4 = 16$, a $16 + 7 = 23$. Niby równość się zgadza – ale czy to poprawne dzielenie z resztą?
 
 **Nie!** Pomyśl o pudełkach z babeczkami: jeśli na talerzu zostało aż **7 babeczek**, to nie skończyło się pakowanie! Z 7 babeczek bez trudu zapakujesz **jeszcze jedno pełne pudełko po 4 sztuki**, a na talerzu zostaną tylko **3** babeczki!
 
@@ -109,13 +109,31 @@ text: 'Aby sprawdzić zapis $a : b = c \text{ r. } r$, wykonaj **dwa** sprawdzen
 
 Gdy dzielna jest większa, na przykład $137 : 5$, dzielimy dokładnie tak samo jak w dzieleniu pisemnym – tylko na samym dole zamiast zera zostaje liczba mniejsza od dzielnika. To właśnie **reszta**!
 
-- $13 : 5 = \mathbf{2}$ ($2 \cdot 5 = 10$, zostaje $3$),
-- spisujemy $7$ → mamy $37$,
-- $37 : 5 = \mathbf{7}$ ($7 \cdot 5 = 35$, zostaje **$2$**).
-
-Nie ma już żadnych cyfr do spisania, więc $137 : 5 = \mathbf{27 \text{ r. } 2}$.
-
-Podwójna kontrola: $2 < 5$ (tak!) oraz $27 \cdot 5 + 2 = 135 + 2 = 137$ (zgadza się!).
+```derivation
+title: 'Dzielenie pisemne z resztą: $137 : 5$'
+steps:
+  - label: 'Krok 1 – Dzielimy $13$ dziesiątek przez $5$'
+    eq: '13 : 5 = 2 \text{ r. } 3'
+    note: 'Bo $2 \cdot 5 = 10$, więc z $13$ zostają $3$ dziesiątki.'
+    op: 'Spisujemy kolejną cyfrę ($7$) obok reszty $3$'
+    why: 'Trzy dziesiątki i $7$ jedności tworzą razem liczbę $37$, którą podzielimy w następnym kroku.'
+  - label: 'Krok 2 – Dzielimy $37$ przez $5$'
+    eq: '37 : 5 = 7 \text{ r. } 2'
+    note: 'Bo $7 \cdot 5 = 35$, a $37 - 35 = 2$. Nie ma już żadnych cyfr do spisania!'
+    op: 'Łączymy cyfry ilorazu ($2$ i $7$) i zapisujemy wynik z resztą'
+    why: 'Dwie dziesiątki i $7$ jedności dają iloraz $27$, a na samym dole została reszta $2$.'
+  - label: 'Krok 3 – Wynik dzielenia'
+    eq: '137 : 5 = 27 \text{ r. } 2'
+    op: 'Wykonujemy podwójną kontrolę: $2 < 5$ oraz mnożymy $27 \cdot 5$'
+    why: 'Reszta musi być mniejsza od dzielnika, a iloraz razy dzielnik plus reszta musi dać dzielną.'
+  - label: 'Krok 4 – Sprawdzenie rachunkiem'
+    eq: '27 \cdot 5 + 2 = 135 + 2'
+    op: 'Dodajemy resztę $2$'
+    why: 'Sprawdzamy, czy wrócimy dokładnie do liczby $137$.'
+  - eq: '135 + 2 = 137'
+    note: 'Oba warunki są spełnione: $2 < 5$ oraz $137 = 137$!'
+result: 'Wynik dzielenia $137 : 5$ to **$27 \text{ r. } 2$**.'
+```
 
 ## Jedno działanie, trzy różne odpowiedzi!
 
@@ -150,21 +168,62 @@ pairs:
 title: Zadanie 1 – napraw błąd w reszcie
 prompt: 'Ktoś zapisał: $37 : 5 = 6 \text{ r. } 7$. Dlaczego ten zapis jest błędny, choć $6 \cdot 5 + 7 = 37$? Zapisz wynik poprawnie.'
 hint: 'Porównaj resztę (7) z dzielnikiem (5). Ile jeszcze piątek mieści się w 7?'
-answer: 'Reszta $7$ jest większa od dzielnika $5$, więc w tej reszcie mieści się jeszcze jedna pełna piątka ($7 = 5 + 2$). Poprawny zapis: **$37 : 5 = 7 \text{ r. } 2$** (bo $7 \cdot 5 + 2 = 37$ oraz $2 < 5$).'
+steps:
+  - label: 'Krok 1 – Sprawdzamy warunek na resztę'
+    text: 'W zapisie $37 : 5 = 6 \text{ r. } 7$ reszta $7$ jest **większa od dzielnika $5$**, więc w reszcie mieści się jeszcze kolejna pełna piątka.'
+    op: 'Rozkładamy resztę $7$ na pełną piątkę i nową resztę'
+    why: 'Każda pełna piątka wyjęta z reszty powiększa iloraz o $1$.'
+  - label: 'Krok 2 – Rozdzielamy resztę $7$'
+    eq: '7 = 5 + 2'
+    op: 'Dodajemy $1$ do ilorazu ($6 + 1 = 7$), a jako resztę zostawiamy $2$'
+    why: 'Nowa reszta $2$ jest już mniejsza od dzielnika $5$.'
+  - label: 'Krok 3 – Poprawny zapis'
+    eq: '37 : 5 = 7 \text{ r. } 2'
+    note: 'Podwójna kontrola: $2 < 5$ oraz $7 \cdot 5 + 2 = 37$.'
+result: 'Zapis był błędny, bo $7 > 5$. Poprawny wynik to **$37 : 5 = 7 \text{ r. } 2$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – busy na wycieczkę
 prompt: 'Na wycieczkę klasową jedzie 58 osób. Każdy bus może zabrać najwyżej 9 pasażerów. Ile busów trzeba zamówić, żeby pojechali wszyscy?'
 hint: 'Podziel $58 : 9$. Czy 4 osoby z reszty mogą zostać na przystanku?'
-answer: '$58 : 9 = 6 \text{ r. } 4$ (bo $6 \cdot 9 + 4 = 58$). Sześć busów zabierze 54 osoby, a pozostałe 4 osoby potrzebują jeszcze jednego busa. Trzeba zamówić **7 busów**.'
+steps:
+  - label: 'Krok 1 – Dzielimy liczbę pasażerów przez liczbę miejsc w busie'
+    eq: '58 : 9 = 6 \text{ r. } 4'
+    note: 'Sprawdzenie: $6 \cdot 9 = 54$, a $54 + 4 = 58$.'
+    op: 'Dodajemy $1$ dodatkowy bus dla pozostałych $4$ osób'
+    why: 'Sześć pełnych busów zabierze $54$ osoby, a pozostałe $4$ osoby nie mogą zostać na przystanku.'
+  - label: 'Krok 2 – Łączna liczba busów'
+    eq: '6 + 1 = 7'
+result: 'Aby pojechali wszyscy uczestnicy wycieczki, trzeba zamówić **$7$ busów**.'
 ```
 
 ```reveal
 title: Zadanie 3 – dzielenie pisemne z resztą
 prompt: 'Oblicz pisemnie $259 : 6$ i wykonaj podwójne sprawdzenie wyniku.'
 hint: 'Zacznij od 25 dziesiątek: $25 : 6 = 4$ (zostaje 1), potem spisz 9.'
-answer: '$25 : 6 = 4$ ($4 \cdot 6 = 24$, zostaje 1). Spisujemy 9 → $19 : 6 = 3$ ($3 \cdot 6 = 18$, zostaje 1). Wynik: **$43 \text{ r. } 1$**. Sprawdzenie: $1 < 6$ oraz $43 \cdot 6 + 1 = 258 + 1 = 259$.'
+steps:
+  - label: 'Krok 1 – Dzielimy $25$ dziesiątek przez $6$'
+    eq: '25 : 6 = 4 \text{ r. } 1'
+    note: 'Bo $4 \cdot 6 = 24$, więc zostaje $1$ dziesiątka.'
+    op: 'Spisujemy cyfrę $9$ obok reszty $1$'
+    why: 'Jedna dziesiątka i $9$ jedności tworzą liczbę $19$.'
+  - label: 'Krok 2 – Dzielimy $19$ przez $6$'
+    eq: '19 : 6 = 3 \text{ r. } 1'
+    note: 'Bo $3 \cdot 6 = 18$, a $19 - 18 = 1$.'
+    op: 'Zapisujemy wynik i wykonujemy podwójną kontrolę'
+    why: 'Sprawdzamy najpierw, czy reszta jest mniejsza od dzielnika ($1 < 6$), a potem sprawdzamy mnożeniem.'
+  - label: 'Krok 3 – Wynik dzielenia'
+    eq: '259 : 6 = 43 \text{ r. } 1'
+    op: 'Mnożymy iloraz przez dzielnik i dodajemy resztę'
+    why: 'Iloczyn $43 \cdot 6$ powiększony o resztę $1$ musi dać dzielną $259$.'
+  - label: 'Krok 4 – Sprawdzenie rachunkiem'
+    eq: '43 \cdot 6 + 1 = 258 + 1'
+    op: 'Dodajemy resztę $1$'
+    why: 'Wracamy dokładnie do liczby $259$.'
+  - eq: '258 + 1 = 259'
+    note: 'Oba warunki są spełnione: $1 < 6$ oraz $259 = 259$.'
+result: 'Wynik dzielenia pisemnego to **$43 \text{ r. } 1$**.'
 ```
 
 ## Sprawdź się
@@ -182,7 +241,16 @@ questions:
         feedback: 'Sprawdź: $8 \cdot 6 = 48$, to już więcej niż 47.'
       - text: '$7 \text{ r. } 3$'
         feedback: '$7 \cdot 6 + 3 = 45$, brakuje jeszcze 2.'
-    explanation: '$7 \cdot 6 + 5 = 42 + 5 = 47$ oraz $5 < 6$.'
+    explanation: |
+      Sprawdzamy oba warunki dzielenia z resztą ($5 < 6$):
+
+      $$
+      7 \cdot 6 + 5 = 42 + 5
+      $$
+
+      $$
+      42 + 5 = 47
+      $$
   - question: 'Jaka może być największa możliwa reszta z dzielenia liczby naturalnej przez 8?'
     options:
       - text: '7'
@@ -213,7 +281,16 @@ questions:
       - text: '52'
         feedback: 'Resztę dodajemy do iloczynu, a nie odejmujemy.'
       - text: '35'
-    explanation: 'Dzielna to $8 \cdot 7 + 4 = 56 + 4 = 60$.'
+    explanation: |
+      Mnożymy iloraz przez dzielnik i dodajemy resztę:
+
+      $$
+      8 \cdot 7 + 4 = 56 + 4
+      $$
+
+      $$
+      56 + 4 = 60
+      $$
   - question: 'Tosia ma 35 metrów tasiemki i tnie ją na kawałki po 4 metry. Ile pełnych czterometrowych kawałków otrzyma?'
     options:
       - text: '8 kawałków'

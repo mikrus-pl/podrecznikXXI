@@ -96,17 +96,26 @@ text: |
 
 ## Dlaczego wynik ma dwójkę nad jednostką?
 
-Gdy mnożysz $6\text{ cm} \cdot 4\text{ cm}$, nie otrzymujesz $24\text{ cm}$ (to byłaby długość sznurka!), tylko **$24\text{ cm}^2$** – dwadzieścia cztery kwadraty o boku $1\text{ cm}$. Zawsze sprawdzaj na końcu obliczeń, czy dopisana jednostka ma wykładnik $^2$: $\text{mm}^2$, $\text{cm}^2$, $\text{dm}^2$ lub $\text{m}^2$.
+Gdy mnożysz $6\text{ cm} \cdot 4\text{ cm}$, nie otrzymujesz $24\text{ cm}$ (to byłaby długość sznurka!), tylko **$24\text{ cm}^2$** – dwadzieścia cztery kwadraty o boku $1\text{ cm}$. Zawsze sprawdzaj na końcu obliczeń, czy dopisana jednostka ma małą dwójkę w wykładniku: $\text{mm}^2$, $\text{cm}^2$, $\text{dm}^2$ lub $\text{m}^2$.
 
 ## Najważniejsza pułapka: różne jednostki boków!
 
 Wyobraź sobie prostokątną zakładkę do książki o długości $2\text{ dm}$ i szerokości $5\text{ cm}$. Ktoś policzył w pośpiechu: „$2 \cdot 5 = 10$”. Tylko $10$ czego?! Kwadrat o boku $1\text{ dm}$ na $1\text{ cm}$ w ogóle nie jest kwadratem!
 
-Zanim pomnożysz długości boków, **zawsze sprowadź je do tej samej jednostki**:
-
-1. Zamieniamy decymetry na centymetry: $2\text{ dm} = 20\text{ cm}$.
-2. Teraz oba boki są w centymetrach: $20\text{ cm}$ i $5\text{ cm}$.
-3. Obliczamy pole: $P = 20\text{ cm} \cdot 5\text{ cm} = 100\text{ cm}^2$ (co można też zapisać jako $1\text{ dm}^2$).
+```derivation
+title: 'Przykład – pole zakładki o bokach $2\text{ dm}$ i $5\text{ cm}$'
+intro: 'Zanim pomnożysz długości boków, zawsze sprowadź je do tej samej jednostki.'
+steps:
+  - label: 'Krok 1 – Zamiana decymetrów na centymetry'
+    text: 'Zamieniamy większą jednostkę na mniejszą, bo $1\text{ dm} = 10\text{ cm}$.'
+    eq: '2\text{ dm} = 20\text{ cm}'
+    op: 'Mnożymy oba boki wyrażone w centymetrach'
+    why: 'Teraz oba wymiary mają tę samą jednostkę ($20\text{ cm}$ i $5\text{ cm}$), więc możemy bezpiecznie zastosować wzór $P = a \cdot b$.'
+  - label: 'Krok 2 – Pole prostokąta ($P = a \cdot b$)'
+    eq: '20\text{ cm} \cdot 5\text{ cm} = 100\text{ cm}^2'
+    note: 'Ponieważ $100\text{ cm}^2 = 1\text{ dm}^2$, wynik można też zapisać jako $1\text{ dm}^2$.'
+result: 'Pole zakładki wynosi **$100\text{ cm}^2$** (czyli $1\text{ dm}^2$).'
+```
 
 ```callout
 kind: uwaga
@@ -120,7 +129,11 @@ A co zrobić, gdy znasz pole figury i chcesz odgadnąć długość boku?
 
 - **Prostokąt:** Ma pole $35\text{ m}^2$, a jeden jego bok ma długość $5\text{ m}$. Jaka jest długość drugiego boku?
   Pytamy: „$5$ razy ile daje $35$?”. Używamy działania odwrotnego, czyli dzielenia:
-  $$35 : 5 = 7\text{ m}$$
+
+  $$
+  35 : 5 = 7\text{ m}
+  $$
+
   Sprawdzenie: $5\text{ m} \cdot 7\text{ m} = 35\text{ m}^2$. Zgadza się!
 
 - **Kwadrat:** Ma pole $49\text{ cm}^2$. Jakiej długości jest jego bok?
@@ -148,19 +161,33 @@ pairs:
 title: Zadanie 1 – dywan w pokoju Antka
 prompt: 'Pokój Antka ma kształt prostokąta o wymiarach 4 m na 3 m. Antek chce położyć w nim dywan o wymiarach 2 m na 3 m. Jakie pole podłogi zostanie nieprzykryte dywanem?'
 hint: Oblicz osobno pole całego pokoju i pole dywanu, a następnie odejmij mniejsze pole od większego.
-answer: |
-  Pole pokoju: $4\text{ m} \cdot 3\text{ m} = 12\text{ m}^2$.  
-  Pole dywanu: $2\text{ m} \cdot 3\text{ m} = 6\text{ m}^2$.  
-  Nieprzykryta podłoga: $12\text{ m}^2 - 6\text{ m}^2 = \mathbf{6\text{ m}^2}$ (dokładnie połowa pokoju!).
+steps:
+  - label: 'Krok 1 – Pole całego pokoju'
+    eq: '4\text{ m} \cdot 3\text{ m} = 12\text{ m}^2'
+    op: 'Obliczamy pole dywanu'
+    why: 'Żeby sprawdzić, ile podłogi pozostanie odkryte, musimy znać powierzchnię zajętą przez dywan.'
+  - label: 'Krok 2 – Pole dywanu'
+    eq: '2\text{ m} \cdot 3\text{ m} = 6\text{ m}^2'
+    op: 'Odejmujemy pole dywanu od pola pokoju'
+    why: 'Różnica obu pól da powierzchnię podłogi nieprzykrytej dywanem.'
+  - label: 'Krok 3 – Pole nieprzykrytej podłogi'
+    eq: '12\text{ m}^2 - 6\text{ m}^2 = 6\text{ m}^2'
+result: 'Nieprzykryta część podłogi ma pole **$6\text{ m}^2$** – dokładnie połowa pokoju!'
 ```
 
 ```reveal
 title: Zadanie 2 – pułapka z jednostkami
 prompt: 'Oblicz pole prostokątnej deseczki o długości 3 dm i szerokości 8 cm. Podaj wynik w centymetrach kwadratowych.'
-hint: Zanim pomnożysz, zamień decymetry na centymetry ($1\text{ dm} = 10\text{ cm}$).
-answer: |
-  Zamieniamy długość na centymetry: $3\text{ dm} = 30\text{ cm}$.  
-  Obliczamy pole: $P = 30\text{ cm} \cdot 8\text{ cm} = \mathbf{240\text{ cm}^2}$.
+hint: 'Zanim pomnożysz, zamień decymetry na centymetry ($1\text{ dm} = 10\text{ cm}$).'
+steps:
+  - label: 'Krok 1 – Zamiana długości na centymetry'
+    text: 'Sprowadzamy oba wymiary do tej samej jednostki ($1\text{ dm} = 10\text{ cm}$).'
+    eq: '3\text{ dm} = 30\text{ cm}'
+    op: 'Obliczamy pole ze wzoru $P = a \cdot b$'
+    why: 'Gdy oba boki są podane w centymetrach, ich iloczyn daje pole w centymetrach kwadratowych.'
+  - label: 'Krok 2 – Pole prostokątnej deseczki ($P$)'
+    eq: '30\text{ cm} \cdot 8\text{ cm} = 240\text{ cm}^2'
+result: 'Pole prostokątnej deseczki wynosi **$240\text{ cm}^2$**.'
 ```
 
 ```reveal
@@ -169,9 +196,17 @@ prompt: |
   a) Prostokątny ogródek ma pole 54 m², a jego szerokość wynosi 6 m. Jaka jest jego długość?  
   b) Kwadratowa płytka ma pole 64 cm². Jakiej długości jest bok tej płytki?
 hint: W podpunkcie a podziel pole przez znany bok. W podpunkcie b przypomnij sobie, jaka liczba pomnożona przez samą siebie daje 64.
-answer: |
-  a) $54 : 6 = \mathbf{9\text{ m}}$ (sprawdzenie: $6 \cdot 9 = 54$).  
-  b) $8 \cdot 8 = 64$, więc bok płytki ma długość **8 cm**.
+steps:
+  - label: 'Podpunkt a) – Długość prostokątnego ogródka'
+    text: 'Dzielimy pole prostokąta przez jego znaną szerokość.'
+    eq: '54 : 6 = 9\text{ m}'
+    note: 'Sprawdzenie: $6\text{ m} \cdot 9\text{ m} = 54\text{ m}^2$.'
+    op: 'Przechodzimy do podpunktu b) z kwadratową płytką'
+    why: 'Dla kwadratu szukamy liczby, która pomnożona przez samą siebie daje jego pole.'
+  - label: 'Podpunkt b) – Bok kwadratowej płytki'
+    text: 'Szukamy w tabliczce mnożenia liczby, której kwadrat wynosi $64$.'
+    eq: '8 \cdot 8 = 64'
+result: 'a) Długość ogródka wynosi **$9\text{ m}$**. b) Bok kwadratowej płytki ma długość **$8\text{ cm}$**.'
 ```
 
 ## Sprawdź się
@@ -205,7 +240,18 @@ questions:
         feedback: 'Nie wolno mnożyć $1\text{ m} \cdot 4\text{ cm}$! Najpierw zamień $1\text{ m} = 100\text{ cm}$.'
       - text: '$40\text{ cm}^2$'
       - text: '$4\text{ m}^2$'
-    explanation: 'Zamieniamy $1\text{ m} = 100\text{ cm}$. Wtedy $P = 100\text{ cm} \cdot 4\text{ cm} = 400\text{ cm}^2$.'
+    explanation: |
+      Najpierw zamieniamy metry na centymetry:
+
+      $$
+      1\text{ m} = 100\text{ cm}
+      $$
+
+      Teraz obliczamy pole wstążki:
+
+      $$
+      100\text{ cm} \cdot 4\text{ cm} = 400\text{ cm}^2
+      $$
   - question: 'Pole prostokąta wynosi $48\text{ cm}^2$, a jeden z jego boków ma $6\text{ cm}$. Ile wynosi drugi bok?'
     options:
       - text: '$8\text{ cm}$'

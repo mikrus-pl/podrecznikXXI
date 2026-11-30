@@ -21,13 +21,35 @@ Na poprzednich lekcjach roztwory istniały na kartce papieru. Dzisiaj wchodzimy 
 
 W laboratorium nigdy nie odważamy niczego „na wyczucie”. Zanim włączysz wagę, wykonaj trzy krótkie obliczenia w dzienniku laboratoryjnym:
 
-1. **Masa soli kuchennej ($m_s$):**
-   $$m_s = \frac{c_p \cdot m_r}{100\%} = \frac{10\% \cdot 150\ \text{g}}{100\%} = 15\ \text{g}$$
-2. **Masa wody ($m_{\text{wody}}$):**
-   $$m_{\text{wody}} = m_r - m_s = 150\ \text{g} - 15\ \text{g} = 135\ \text{g}$$
-3. **Objętość wody ($V_{\text{wody}}$):**
-   Wodę znacznie wygodniej odmierzyć cylindrem miarowym niż ważyć. Przyjmujemy gęstość czystej wody w temperaturze pokojowej równą $d = 1\ \text{g/cm}^3$:
-   $$V_{\text{wody}} = \frac{m_{\text{wody}}}{d} = \frac{135\ \text{g}}{1\ \text{g/cm}^3} = 135\ \text{cm}^3 = 135\ \text{ml}$$
+```derivation
+title: 'Obliczenia wstępne – 150 g roztworu NaCl o stężeniu 10%'
+intro: 'Wyznaczamy kolejno masę soli kuchennej ($m_s$), masę wody ($m_{\text{wody}}$) oraz objętość wody do odmierzenia cylindrem miarowym ($V_{\text{wody}}$).'
+steps:
+  - label: 'Krok 1 – Wzór na masę soli kuchennej'
+    eq: 'm_s = \frac{c_p \cdot m_r}{100\%}'
+    op: 'Podstawiamy $c_p = 10\%$ oraz $m_r = 150\ \text{g}$'
+    why: 'Sól ma stanowić $10\%$ całkowitej masy gotowego roztworu równej $150\ \text{g}$.'
+  - eq: 'm_s = \frac{10\% \cdot 150\ \text{g}}{100\%}'
+    op: 'Skracamy procenty i obliczamy wartość liczbową'
+    why: 'Dziesięć procent ze $150\ \text{g}$ to dokładnie jedna dziesiąta tej masy.'
+  - eq: 'm_s = 15\ \text{g}'
+    op: 'Odejmujemy masę soli od masy całego roztworu ($m_{\text{wody}} = m_r - m_s$)'
+    why: 'Roztwór składa się z soli i wody – nie wolno odmierzyć pełnych $150\ \text{g}$ wody, bo otrzymalibyśmy $165\ \text{g}$ roztworu o zbyt niskim stężeniu.'
+  - label: 'Krok 2 – Masa potrzebnej wody'
+    eq: 'm_{\text{wody}} = 150\ \text{g} - 15\ \text{g}'
+    op: 'Obliczamy różnicę'
+    why: 'Otrzymujemy dokładną masę czystej wody destylowanej.'
+  - eq: 'm_{\text{wody}} = 135\ \text{g}'
+    op: 'Przeliczamy masę wody na objętość z gęstości $d = 1\ \text{g/cm}^3$'
+    why: 'Wodę znacznie wygodniej odmierzyć cylindrem miarowym niż ważyć. W temperaturze pokojowej $1\ \text{g}$ czystej wody ma objętość $1\ \text{cm}^3$ ($1\ \text{ml}$).'
+  - label: 'Krok 3 – Objętość wody do cylindra miarowego'
+    eq: 'V_{\text{wody}} = \frac{135\ \text{g}}{1\ \text{g/cm}^3}'
+    op: 'Dzielimy przez gęstość i skracamy gramy'
+    why: 'Otrzymujemy objętość bezpośrednio w centymetrach sześciennych.'
+  - eq: 'V_{\text{wody}} = 135\ \text{cm}^3'
+    note: 'Pamiętaj, że $1\ \text{cm}^3 = 1\ \text{ml}$, czyli odmierzamy dokładnie $135\ \text{ml}$ wody.'
+result: 'Aby sporządzić $150\ \text{g}$ roztworu $10\%$, odważamy **$15\ \text{g}$ soli kuchennej** i odmierzamy **$135\ \text{cm}^3$ wody destylowanej**.'
+```
 
 Sprawdźmy jeszcze jedno: czy $15\ \text{g}$ soli bez problemu rozpuści się w $135\ \text{g}$ wody w temperaturze pokojowej? Tak – w $100\ \text{g}$ wody rozpuszcza się aż około $36\ \text{g}$ $\text{NaCl}$, więc w $135\ \text{g}$ wody nasza sól rozpuści się w całości i z ogromnym zapasem!
 
@@ -180,14 +202,54 @@ pairs:
 title: 'Detektyw laboratoryjny 1 – zapomniane tarowanie'
 prompt: 'Zespół A położył na wadze szkiełko zegarkowe o masie $5\ \text{g}$, ale **zapomniał nacisnąć przycisk TARE**. Następnie dosypał sól, aż waga wskazała $15\ \text{g}$, po czym wsypał tę sól do $135\ \text{cm}^3$ wody. Czy stężenie otrzymanego roztworu jest większe czy mniejsze niż $10\%$? Oblicz rzeczywiste stężenie tego roztworu.'
 hint: 'Skoro szkiełko ważyło $5\ \text{g}$, a razem z solą było $15\ \text{g}$, to ile gramów samej soli znalazło się na szkiełku?'
-answer: 'Rzeczywista masa odważonej soli wyniosła tylko $m_s = 15\ \text{g} - 5\ \text{g} = 10\ \text{g}$. Po dodaniu $135\ \text{g}$ wody masa roztworu to $m_r = 10\ \text{g} + 135\ \text{g} = 145\ \text{g}$. Rzeczywiste stężenie wynosi: $c_p = \frac{10\ \text{g}}{145\ \text{g}} \cdot 100\% \approx 6{,}9\%$. Jest ono **znacznie mniejsze** niż zaplanowane $10\%$.'
+steps:
+  - label: 'Krok 1 – Rzeczywista masa odważonej soli'
+    eq: 'm_s = 15\ \text{g} - 5\ \text{g}'
+    op: 'Odejmujemy masę niewytarowanego szkiełka zegarkowego'
+    why: 'Z pokazanych na wadze $15\ \text{g}$ aż $5\ \text{g}$ stanowiło samo szkiełko, więc samej soli było mniej.'
+  - eq: 'm_s = 10\ \text{g}'
+    op: 'Dodajemy masę wody ($135\ \text{g}$), aby wyznaczyć masę otrzymanego roztworu'
+    why: 'Całkowita masa roztworu to suma rzeczywistej masy soli i masy wody.'
+  - label: 'Krok 2 – Rzeczywista masa roztworu'
+    eq: 'm_r = 10\ \text{g} + 135\ \text{g}'
+    op: 'Sumujemy oba składniki'
+    why: 'Otrzymujemy masę roztworu potrzebną w mianowniku wzoru na stężenie procentowe.'
+  - eq: 'm_r = 145\ \text{g}'
+    op: 'Podstawiamy $m_s = 10\ \text{g}$ i $m_r = 145\ \text{g}$ do wzoru na stężenie procentowe'
+    why: 'Stężenie procentowe pokazuje, jaki procent masy całego roztworu stanowi rozpuszczona sól.'
+  - label: 'Krok 3 – Rzeczywiste stężenie roztworu'
+    eq: 'c_p = \frac{10\ \text{g}}{145\ \text{g}} \cdot 100\%'
+    op: 'Obliczamy ułamek i zaokrąglamy do jednego miejsca po przecinku'
+    why: 'Gramy się skracają, a $\frac{10}{145} \approx 0{,}0690$, czyli około $6{,}9\%$.'
+  - eq: 'c_p \approx 6{,}9\%'
+result: 'Rzeczywiste stężenie roztworu wynosi około **$6{,}9\%$** – jest **znacznie mniejsze** niż zaplanowane $10\%$.'
 ```
 
 ```reveal
 title: 'Detektyw laboratoryjny 2 – spłukiwanie „dodatkową” wodą'
 prompt: 'Zespół B odważył dokładnie $15\ \text{g}$ soli i odmierzył $135\ \text{cm}^3$ wody. Po przesypaniu soli do zlewki i wlaniu całej wody z cylindra zauważono kilka ziarenek soli na szkiełku, więc spłukano je do zlewki dodatkowymi $15\ \text{cm}^3$ wody prosto z tryskawki. Jak ten błąd wpłynął na stężenie roztworu?'
 hint: 'Policz łączną masę wody, która trafiła do zlewki!'
-answer: 'Do zlewki trafiło $135\ \text{g} + 15\ \text{g} = 150\ \text{g}$ wody i $15\ \text{g}$ soli, czyli $m_r = 165\ \text{g}$. Stężenie spadło do $c_p = \frac{15}{165} \cdot 100\% \approx 9{,}1\%$ (jest **niższe** niż $10\%$). Poprawnie należało spłukać szkiełko **częścią już odmierzonej wody** z cylindra!'
+steps:
+  - label: 'Krok 1 – Łączna masa wody w zlewce'
+    eq: 'm_{\text{wody}} = 135\ \text{g} + 15\ \text{g}'
+    op: 'Sumujemy wodę z cylindra i dodatkową wodę z tryskawki'
+    why: 'Dodatkowe $15\ \text{cm}^3$ wody ($15\ \text{g}$) powiększyło ilość rozpuszczalnika w zlewce.'
+  - eq: 'm_{\text{wody}} = 150\ \text{g}'
+    op: 'Dodajemy $15\ \text{g}$ soli, aby policzyć masę całego roztworu'
+    why: 'Masa roztworu to suma masy soli i całej wody obecnej w zlewce.'
+  - label: 'Krok 2 – Rzeczywista masa roztworu'
+    eq: 'm_r = 150\ \text{g} + 15\ \text{g}'
+    op: 'Obliczamy sumę i przechodzimy do wzoru na stężenie procentowe'
+    why: 'Masa soli nie zmieniła się, ale roztwór stał się cięższy niż planowane $150\ \text{g}$.'
+  - eq: 'm_r = 165\ \text{g}'
+    op: 'Podstawiamy $m_s = 15\ \text{g}$ i $m_r = 165\ \text{g}$ do wzoru na $c_p$'
+    why: 'Sprawdzamy, ile procent nowej masy roztworu stanowi $15\ \text{g}$ soli.'
+  - label: 'Krok 3 – Nowe stężenie roztworu'
+    eq: 'c_p = \frac{15\ \text{g}}{165\ \text{g}} \cdot 100\%'
+    op: 'Skracamy gramy, dzielimy i zaokrąglamy wynik'
+    why: 'Gramy się skracają, a po skróceniu ułamka dostajemy $\frac{1}{11}$, czyli w przybliżeniu $0{,}0909$ (około $9{,}1\%$).'
+  - eq: 'c_p \approx 9{,}1\%'
+result: 'Stężenie spadło do około **$9{,}1\%$** (jest **niższe** niż $10\%$). Poprawnie należało spłukać szkiełko **częścią już odmierzonej wody** z cylindra!'
 ```
 
 ## Sprawdź się

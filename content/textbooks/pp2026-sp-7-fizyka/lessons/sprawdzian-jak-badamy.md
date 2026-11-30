@@ -47,18 +47,34 @@ prompt: |
 
   **Część B.** Zespół zmierzył stoperem czas zjazdu wózka z pochylni 4 razy: `2,4 s`; `2,6 s`; `2,3 s`; `2,7 s`. Oblicz średni czas zjazdu, oszacuj niepewność jako połowę rozrzutu i zapisz wynik z niepewnością.
 hint: 'Działkę elementarną dostaniesz, dzieląc różnicę $30\ \text{°C} - 20\ \text{°C}$ przez liczbę odstępów (5). W części B najpierw policz średnią z 4 wyników, a potem połowę różnicy między największym a najmniejszym.'
-answer: |
-  **Część A:**
-  - **Zakres:** od $-10\ \text{°C}$ do $50\ \text{°C}$.
-  - **Działka elementarna:** $\dfrac{30\ \text{°C} - 20\ \text{°C}}{5} = \dfrac{10\ \text{°C}}{5} = 2\ \text{°C}$.
-  - **Wrząca woda:** nie wolno jej mierzyć tym termometrem, bo $100\ \text{°C}$ znacznie przekracza jego zakres ($50\ \text{°C}$) – termometr może pęknąć!
-  - **Unikanie paralaksy:** patrzymy dokładnie **na wprost** (prostopadle do skali, z oczami na wysokości końca słupka cieczy).
-
-  **Część B:**
-  - **Średnia:** $t = \dfrac{2{,}4 + 2{,}6 + 2{,}3 + 2{,}7}{4}\ \text{s} = \dfrac{10{,}0}{4}\ \text{s} = 2{,}5\ \text{s}$.
-  - **Rozrzut:** $2{,}7\ \text{s} - 2{,}3\ \text{s} = 0{,}4\ \text{s}$.
-  - **Niepewność (połowa rozrzutu):** $0{,}4\ \text{s} : 2 = 0{,}2\ \text{s}$.
-  - **Zapis wyniku:** $t = (2{,}5 \pm 0{,}2)\ \text{s}$.
+steps:
+  - label: 'Część A, krok 1 – Zakres termometru i różnica między kreskami'
+    text: 'Skala zaczyna się od $-10\ \text{°C}$, a kończy na $50\ \text{°C}$ – to jest **zakres** termometru. Liczymy szerokość przedziału między kreskami $20\ \text{°C}$ i $30\ \text{°C}$:'
+    eq: '30\ \text{°C} - 20\ \text{°C} = 10\ \text{°C}'
+    op: 'Dzielimy ten przedział przez liczbę odstępów ($5$)'
+    why: 'Między kreskami $20\ \text{°C}$ i $30\ \text{°C}$ mieści się $5$ równych odstępów, więc iloraz da wartość jednej działki elementarnej.'
+  - label: 'Część A, krok 2 – Działka elementarna, wrząca woda i paralaksa'
+    eq: '\frac{10\ \text{°C}}{5} = 2\ \text{°C}'
+    note: '**Wrząca woda:** nie wolno jej mierzyć tym termometrem, bo $100\ \text{°C}$ znacznie przekracza jego zakres ($50\ \text{°C}$) – termometr może pęknąć! **Unikanie paralaksy:** patrzymy dokładnie **na wprost** (prostopadle do skali, z oczami na wysokości końca słupka cieczy).'
+  - label: 'Część B, krok 3 – Suma czterech pomiarów czasu'
+    eq: '2{,}4\ \text{s} + 2{,}6\ \text{s} + 2{,}3\ \text{s} + 2{,}7\ \text{s} = 10{,}0\ \text{s}'
+    op: 'Dzielimy sumę przez liczbę pomiarów ($4$)'
+    why: 'Średnia arytmetyczna z czterech prób najlepiej przybliża prawdziwy czas zjazdu.'
+  - label: 'Część B, krok 4 – Średni czas zjazdu'
+    eq: 't = \frac{10{,}0\ \text{s}}{4} = 2{,}5\ \text{s}'
+    op: 'Obliczamy rozrzut (największy wynik minus najmniejszy)'
+    why: 'Rozrzut pokazuje szerokość przedziału, w którym zmieściły się wszystkie cztery wyniki ($2{,}7\ \text{s}$ i $2{,}3\ \text{s}$).'
+  - label: 'Część B, krok 5 – Rozrzut pomiarów'
+    eq: '2{,}7\ \text{s} - 2{,}3\ \text{s} = 0{,}4\ \text{s}'
+    op: 'Dzielimy rozrzut przez $2$, aby oszacować niepewność'
+    why: 'Niepewność szacujemy jako połowę rozrzutu – mówi ona, o ile w górę lub w dół wynik może różnić się od średniej.'
+  - label: 'Część B, krok 6 – Niepewność pomiaru'
+    eq: '0{,}4\ \text{s} : 2 = 0{,}2\ \text{s}'
+    op: 'Zapisujemy średnią i niepewność razem z jednostką'
+    why: 'Pełny wynik pomiaru zapisujemy w nawiasie ze znakiem $\pm$, a jednostkę dopisujemy na końcu.'
+  - label: 'Część B, krok 7 – Końcowy zapis wyniku'
+    eq: 't = (2{,}5 \pm 0{,}2)\ \text{s}'
+result: '**Część A:** zakres od $-10\ \text{°C}$ do $50\ \text{°C}$, działka elementarna $2\ \text{°C}$; wrzącej wody nie wolno nim mierzyć; odczytujemy na wprost skali. **Część B:** $t = (2{,}5 \pm 0{,}2)\ \text{s}$.'
 ```
 
 ```reveal
@@ -101,13 +117,29 @@ prompt: |
   2. Co działo się z deszczem między 30. a 40. minutą i jak wyglądałby ten odcinek na wykresie?
   3. Oblicz tempo przybywania wody (w cm/min) w przedziale 10–30 min oraz w przedziale 40–50 min. Kiedy deszcz był mocniejszy?
 hint: 'Pamiętaj, że tempo zmiany to $\dfrac{\Delta h}{\Delta t}$. Zwróć uwagę, że przedział 10–30 min trwa 20 minut, a 40–50 min tylko 10 minut!'
-answer: |
-  1. Całkowita zmiana poziomu wody: $\Delta h = 41\ \text{cm} - 12\ \text{cm} = 29\ \text{cm}$.
-  2. Między 30. a 40. minutą poziom nie zmienił się ($\Delta h = 38\ \text{cm} - 38\ \text{cm} = 0\ \text{cm}$) – deszcz przestał padać, tempo wynosi $0\ \text{cm/min}$, a na wykresie ten odcinek jest **poziomy**.
-  3. Porównanie tempa przybywania wody:
-     - **10–30 min:** $\Delta h = 38\ \text{cm} - 18\ \text{cm} = 20\ \text{cm}$, $\Delta t = 20\ \text{min}$, więc tempo $= \dfrac{20\ \text{cm}}{20\ \text{min}} = 1{,}0\ \text{cm/min}$.
-     - **40–50 min:** $\Delta h = 41\ \text{cm} - 38\ \text{cm} = 3\ \text{cm}$, $\Delta t = 10\ \text{min}$, więc tempo $= \dfrac{3\ \text{cm}}{10\ \text{min}} = 0{,}3\ \text{cm/min}$.
-     Deszcz był znacznie mocniejszy między **10. a 30. minutą** (ponad trzy razy większe tempo przybywania wody!).
+steps:
+  - label: '1. Całkowita zmiana poziomu wody (0–50 min)'
+    eq: '\Delta h = 41\ \text{cm} - 12\ \text{cm} = 29\ \text{cm}'
+  - label: '2. Przedział 30–40 min – przerwa w deszczu'
+    text: 'Poziom wody się nie zmienił – deszcz przestał padać, tempo wynosi $0\ \text{cm/min}$, a ten odcinek na wykresie jest **poziomy**:'
+    eq: '\Delta h = 38\ \text{cm} - 38\ \text{cm} = 0\ \text{cm}'
+  - label: '3. Krok 1 – Przyrost poziomu wody w przedziale 10–30 min'
+    eq: '\Delta h_1 = 38\ \text{cm} - 18\ \text{cm} = 20\ \text{cm}'
+    note: 'Czas trwania tego przedziału to $\Delta t_1 = 30\ \text{min} - 10\ \text{min} = 20\ \text{min}$.'
+    op: 'Dzielimy zmianę poziomu $\Delta h_1$ przez czas $\Delta t_1$'
+    why: 'Tempo zmiany mówi, o ile centymetrów przybywało wody średnio w każdej minucie.'
+  - label: '3. Krok 2 – Tempo przybywania wody (10–30 min)'
+    eq: '\frac{\Delta h_1}{\Delta t_1} = \frac{20\ \text{cm}}{20\ \text{min}} = 1{,}0\ \text{cm/min}'
+    op: 'Liczymy przyrost poziomu wody w przedziale 40–50 min'
+    why: 'Aby uczciwie porównać oba fragmenty burzy, musimy wyznaczyć tempo w tych samych jednostkach ($\text{cm/min}$).'
+  - label: '3. Krok 3 – Przyrost poziomu wody w przedziale 40–50 min'
+    eq: '\Delta h_2 = 41\ \text{cm} - 38\ \text{cm} = 3\ \text{cm}'
+    note: 'Czas trwania tego przedziału to $\Delta t_2 = 50\ \text{min} - 40\ \text{min} = 10\ \text{min}$.'
+    op: 'Dzielimy zmianę poziomu $\Delta h_2$ przez czas $\Delta t_2$'
+    why: 'Ten przedział trwa tylko $10\ \text{min}$, więc dzielimy przyrost $3\ \text{cm}$ przez $10\ \text{min}$.'
+  - label: '3. Krok 4 – Tempo przybywania wody (40–50 min)'
+    eq: '\frac{\Delta h_2}{\Delta t_2} = \frac{3\ \text{cm}}{10\ \text{min}} = 0{,}3\ \text{cm/min}'
+result: '**1.** Poziom wody podniósł się o $\Delta h = 29\ \text{cm}$. **2.** Między 30. a 40. minutą deszcz przestał padać (odcinek poziomy na wykresie). **3.** Deszcz był znacznie mocniejszy między **10. a 30. minutą** ($1{,}0\ \text{cm/min}$ wobec $0{,}3\ \text{cm/min}$ – ponad trzy razy większe tempo przybywania wody!).'
 ```
 
 ```reveal
@@ -178,7 +210,14 @@ questions:
         feedback: 'Sprawdź dzielenie: (100 − 50) : 10 = 5 ml. Patrzenie z góry wywołuje błąd paralaksy!'
       - text: '5 ml; patrząc pod lekkim kątem od dołu'
         feedback: Patrzenie pod kątem wywołuje błąd paralaksy – oczy muszą być na wysokości powierzchni cieczy.
-    explanation: '$\dfrac{100\ \text{ml} - 50\ \text{ml}}{10} = 5\ \text{ml}$. Poziom wody odczytujemy na wysokości dolnego menisku.'
+    explanation: |
+      Różnica między kreskami wynosi $100\ \text{ml} - 50\ \text{ml} = 50\ \text{ml}$. Dzielimy ją przez $10$ równych odstępów:
+
+      $$
+      \frac{50\ \text{ml}}{10} = 5\ \text{ml}
+      $$
+
+      Poziom wody odczytujemy na wprost, przy dolnym brzegu wklęsłego menisku.
   - question: '4. Cztery pomiary czasu staczania się puszki dały wyniki: 5,0 s; 5,4 s; 5,1 s; 5,3 s. Jakie są średnia oraz niepewność oszacowana jako połowa rozrzutu?'
     options:
       - text: 'średnia 5,2 s; niepewność 0,2 s'
@@ -186,7 +225,18 @@ questions:
       - text: 'średnia 5,2 s; niepewność 0,4 s'
         feedback: 0,4 s to cały rozrzut (5,4 − 5,0), a niepewność szacujemy jako jego połowę.
       - text: 'średnia 5,3 s; niepewność 0,1 s'
-    explanation: 'Średnia: $(5{,}0 + 5{,}4 + 5{,}1 + 5{,}3) : 4 = 20{,}8 : 4 = 5{,}2\ \text{s}$. Niepewność: $(5{,}4 - 5{,}0) : 2 = 0{,}2\ \text{s}$.'
+    explanation: |
+      Najpierw sumujemy cztery wyniki ($5{,}0 + 5{,}4 + 5{,}1 + 5{,}3 = 20{,}8\ \text{s}$) i dzielimy przez $4$:
+
+      $$
+      \frac{20{,}8\ \text{s}}{4} = 5{,}2\ \text{s}
+      $$
+
+      Następnie wyznaczamy rozrzut ($5{,}4\ \text{s} - 5{,}0\ \text{s} = 0{,}4\ \text{s}$) i bierzemy jego połowę:
+
+      $$
+      \frac{0{,}4\ \text{s}}{2} = 0{,}2\ \text{s}
+      $$
   - question: '5. W tabeli zmierzono okres wahadła T [s] dla kilku długości nici l [cm]. Które zdanie o budowaniu tabeli i wykresu jest prawdziwe?'
     options:
       - text: 'Jednostki [cm] i [s] wpisujemy w nagłówkach; długość l trafia na oś poziomą, a okres T na pionową.'
@@ -210,7 +260,18 @@ questions:
         feedback: 12 °C to całkowita zmiana w 6 minut – podziel ją jeszcze przez 6 min.
       - text: '0,5 °C/min'
         feedback: Podziel zmianę temperatury (12 °C) przez czas (6 min), nie na odwrót.
-    explanation: '$\Delta T = 26\ \text{°C} - 14\ \text{°C} = 12\ \text{°C}$, więc tempo $= \dfrac{12\ \text{°C}}{6\ \text{min}} = 2\ \text{°C/min}$.'
+    explanation: |
+      Najpierw obliczamy zmianę temperatury:
+
+      $$
+      \Delta T = 26\ \text{°C} - 14\ \text{°C} = 12\ \text{°C}
+      $$
+
+      Następnie dzielimy tę zmianę przez czas ogrzewania:
+
+      $$
+      \frac{12\ \text{°C}}{6\ \text{min}} = 2\ \text{°C/min}
+      $$
   - question: '8. Wykres drogi od czasu dla rowerzystki składa się z trzech prostych odcinków: najpierw łagodnie w górę, potem poziomo, a na końcu bardzo stromo w górę. Co się działo?'
     options:
       - text: 'Najpierw jechała wolno, potem zrobiła postój, a na końcu jechała najszybciej.'

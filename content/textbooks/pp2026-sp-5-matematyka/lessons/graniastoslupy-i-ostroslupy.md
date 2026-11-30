@@ -337,21 +337,75 @@ pairs:
 title: Zadanie 1 – wieża o podstawie ośmiokąta
 prompt: 'Zabytkowa baszta ma kształt graniastosłupa prostego o podstawie ośmiokąta, a jej dach ma kształt ostrosłupa o tej samej ośmiokątnej podstawie. Podaj liczbę ścian, krawędzi i wierzchołków: (a) samego graniastosłupa, (b) samego ostrosłupa.'
 hint: 'Ośmiokąt ma $n = 8$ boków. Dla graniastosłupa policz $n+2$, $3n$ i $2n$, a dla ostrosłupa $n+1$, $2n$ i $n+1$.'
-answer: '(a) **Graniastosłup ośmiokątny:** $8 + 2 = \mathbf{10}$ ścian (2 podstawy i 8 ścian bocznych), $3 \cdot 8 = \mathbf{24}$ krawędzie, $2 \cdot 8 = \mathbf{16}$ wierzchołków. Sprawdzenie wzorem Eulera: $16 + 10 - 24 = 2$. (b) **Ostrosłup ośmiokątny:** $8 + 1 = \mathbf{9}$ ścian (1 podstawa i 8 ścian bocznych), $2 \cdot 8 = \mathbf{16}$ krawędzi, $8 + 1 = \mathbf{9}$ wierzchołków. Sprawdzenie: $9 + 9 - 16 = 2$.'
+steps:
+  - label: 'Podpunkt a) – Ściany graniastosłupa ośmiokątnego ($n = 8$)'
+    eq: '8 + 2 = 10'
+    note: 'Dwie podstawy plus $8$ prostokątnych ścian bocznych.'
+    op: 'Liczymy wszystkie krawędzie ($3 \cdot n$)'
+    why: 'Osiem krawędzi w dolnej podstawie, $8$ w górnej i $8$ pionowych krawędzi bocznych.'
+  - label: 'Podpunkt a) – Krawędzie graniastosłupa'
+    eq: '3 \cdot 8 = 24'
+    op: 'Liczymy wierzchołki ($2 \cdot n$)'
+    why: 'Osiem wierzchołków na dole i $8$ na górze.'
+  - label: 'Podpunkt a) – Wierzchołki graniastosłupa'
+    eq: '2 \cdot 8 = 16'
+    op: 'Sprawdzamy wyniki wzorem Eulera ($W + \text{Ś} - K = 2$)'
+    why: 'Wzór Eulera pozwala błyskawicznie upewnić się, że w żadnym z trzech obliczeń nie ma pomyłki.'
+  - eq: '16 + 10 - 24 = 2'
+  - label: 'Podpunkt b) – Ściany ostrosłupa ośmiokątnego ($n = 8$)'
+    eq: '8 + 1 = 9'
+    note: 'Jedna podstawa plus $8$ trójkątnych ścian bocznych.'
+    op: 'Liczymy krawędzie ostrosłupa ($2 \cdot n$)'
+    why: 'Osiem krawędzi podstawy oraz $8$ krawędzi bocznych biegnących do czubka.'
+  - label: 'Podpunkt b) – Krawędzie ostrosłupa'
+    eq: '2 \cdot 8 = 16'
+    op: 'Liczymy wierzchołki ostrosłupa ($n + 1$)'
+    why: 'Osiem wierzchołków podstawy plus $1$ wspólny czubek.'
+  - label: 'Podpunkt b) – Wierzchołki ostrosłupa'
+    eq: '8 + 1 = 9'
+    op: 'Sprawdzamy wyniki wzorem Eulera'
+    why: 'Dodajemy wierzchołki i ściany, a następnie odejmujemy krawędzie.'
+  - eq: '9 + 9 - 16 = 2'
+result: '(a) Graniastosłup ośmiokątny ma **$10$ ścian**, **$24$ krawędzie** i **$16$ wierzchołków**. (b) Ostrosłup ośmiokątny ma **$9$ ścian**, **$16$ krawędzi** i **$9$ wierzchołków**.'
 ```
 
 ```reveal
 title: Zadanie 2 – siatka i szkielet piramidki
 prompt: 'Pola buduje model ostrosłupa prawidłowego czworokątnego. Krawędź jego podstawy ma długość $6\text{ cm}$, a krawędź boczna $10\text{ cm}$. (a) Z jakich figur płaskich i o jakich wymiarach składa się siatka tego ostrosłupa? (b) Ile centymetrów drucika potrzebowałaby Pola na wykonanie szkieletu tej bryły?'
 hint: 'W ostrosłupie prawidłowym czworokątnym podstawa to kwadrat, a 4 ściany boczne to jednakowe trójkąty równoramienne. Policz osobno 4 krawędzie podstawy i 4 krawędzie boczne.'
-answer: '(a) Siatka składa się z **jednego kwadratu** o boku $6\text{ cm}$ (podstawa) oraz **czterech jednakowych trójkątów równoramiennych**, z których każdy ma podstawę długości $6\text{ cm}$ i dwa ramiona długości po $10\text{ cm}$. (b) Długość drucika na wszystkie 8 krawędzi: $4 \cdot 6\text{ cm} + 4 \cdot 10\text{ cm} = 24\text{ cm} + 40\text{ cm} = \mathbf{64\text{ cm}}$.'
+steps:
+  - label: 'Podpunkt a) – Figury tworzące siatkę'
+    text: 'Siatka składa się z **jednego kwadratu** o boku $6\text{ cm}$ (podstawa) oraz **czterech jednakowych trójkątów równoramiennych**, z których każdy ma podstawę długości $6\text{ cm}$ i dwa ramiona po $10\text{ cm}$.'
+  - label: 'Podpunkt b) – Zapisujemy łączną długość wszystkich $8$ krawędzi'
+    eq: '4 \cdot 6\text{ cm} + 4 \cdot 10\text{ cm}'
+    op: 'Obliczamy osobno długość krawędzi podstawy i krawędzi bocznych'
+    why: 'Mnożenie wykonujemy przed dodawaniem: $4 \cdot 6 = 24$ oraz $4 \cdot 10 = 40$.'
+  - eq: '24\text{ cm} + 40\text{ cm}'
+    op: 'Dodajemy oba wyniki'
+    why: 'Sumujemy drucik potrzebny na podstawę i na krawędzie boczne.'
+  - eq: '64\text{ cm}'
+result: '(a) Kwadrat ($6\text{ cm} \times 6\text{ cm}$) i $4$ trójkąty równoramienne ($6\text{ cm}, 10\text{ cm}, 10\text{ cm}$). (b) Na szkielet potrzeba **$64\text{ cm}$** drucika.'
 ```
 
 ```reveal
 title: Zadanie 3 – zagadka Filipa
 prompt: 'Filip opisuje schowaną w pudełku bryłę: „Moja bryła ma dokładnie 12 krawędzi i 7 ścian. Wszystkie jej ściany boczne są trójkątami”. Czy Filip trzyma sześcian? Jak nazywa się ta bryła i ile ma wierzchołków?'
 hint: 'Zwróć uwagę na kształt ścian bocznych i na ich liczbę: od 7 ścian odejmij jedną podstawę.'
-answer: 'To **nie jest sześcian** (sześcian ma 12 krawędzi, ale tylko 6 ścian i wszystkie są kwadratami). Skoro ściany boczne są trójkątami, to bryła jest **ostrosłupem**. Jedna z 7 ścian to podstawa, więc zostaje $7 - 1 = 6$ ścian bocznych. To **ostrosłup sześciokątny**. Sprawdzenie krawędzi: $2 \cdot 6 = 12$ – zgadza się! Liczba wierzchołków: $6 + 1 = \mathbf{7}$.'
+steps:
+  - label: 'Krok 1 – Rozpoznajemy rodzaj bryły'
+    text: 'To **nie jest sześcian** (sześcian ma $12$ krawędzi, ale tylko $6$ ścian i wszystkie są kwadratami). Skoro ściany boczne są trójkątami, bryła jest **ostrosłupem**.'
+  - label: 'Krok 2 – Wyznaczamy liczbę boków podstawy'
+    eq: '7 - 1 = 6'
+    note: 'Z $7$ ścian jedna jest podstawą, więc zostaje $6$ ścian bocznych – w podstawie leży **sześciokąt**.'
+    op: 'Sprawdzamy liczbę krawędzi ostrosłupa sześciokątnego'
+    why: 'Ostrosłup o podstawie $n$-kąta ma $2 \cdot n$ krawędzi, więc weryfikujemy zgodność z treścią zagadki.'
+  - label: 'Krok 3 – Sprawdzenie liczby krawędzi'
+    eq: '2 \cdot 6 = 12'
+    op: 'Obliczamy liczbę wierzchołków ($n + 1$)'
+    why: 'Do $6$ wierzchołków sześciokątnej podstawy dokładamy $1$ wspólny czubek.'
+  - label: 'Krok 4 – Liczba wierzchołków'
+    eq: '6 + 1 = 7'
+result: 'Filip opisuje **ostrosłup sześciokątny**, który ma **$7$ wierzchołków** (to nie jest sześcian).'
 ```
 
 ## Sprawdź się
@@ -369,7 +423,16 @@ questions:
         feedback: 'Do 5 ścian bocznych dolicz jeszcze 2 podstawy!'
       - text: '12 krawędzi i 7 ścian'
         feedback: 'Pięciokąt ma 5 boków: $5$ krawędzi na dole, $5$ na górze i $5$ pionowych daje $15$.'
-    explanation: 'Graniastosłup pięciokątny ma $5 + 2 = 7$ ścian i $3 \cdot 5 = 15$ krawędzi.'
+    explanation: |
+      Dla graniastosłupa o podstawie pięciokąta ($n = 5$) liczymy ściany i krawędzie:
+
+      $$
+      5 + 2 = 7\text{ ścian}
+      $$
+
+      $$
+      3 \cdot 5 = 15\text{ krawędzi}
+      $$
   - question: 'Która bryła ma dokładnie 5 wierzchołków i 8 krawędzi?'
     options:
       - text: 'ostrosłup czworokątny'

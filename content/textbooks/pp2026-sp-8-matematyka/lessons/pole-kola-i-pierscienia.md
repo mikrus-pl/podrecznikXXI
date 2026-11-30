@@ -150,10 +150,25 @@ $$
 P_{\text{wyc}} = \frac{\alpha}{360^\circ} \cdot \pi r^2
 $$
 
-**Przykład 1:** Oblicz pole wycinka o kącie $60^\circ$ w kole o promieniu $r = 6\ \text{cm}$.
-- Kąt $60^\circ$ to $\frac{60^\circ}{360^\circ} = \frac{1}{6}$ całego koła.
-- Pole całego koła: $\pi \cdot 6^2 = 36\pi\ \text{cm}^2$.
-- Pole wycinka: $P_{\text{wyc}} = \frac{1}{6} \cdot 36\pi = \mathbf{6\pi\ \text{cm}^2}$.
+```derivation
+title: 'Przykład 1 – pole wycinka kołowego o kącie 60°'
+intro: 'Obliczamy pole wycinka o kącie środkowym $\alpha = 60^\circ$ w kole o promieniu $r = 6\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Jaką częścią całego koła jest wycinek?'
+    eq: '\frac{60^\circ}{360^\circ} = \frac{1}{6}'
+    op: 'Obliczamy pole całego koła ze wzoru $P = \pi r^2$'
+    why: 'Wycinek stanowi $\frac{1}{6}$ całego koła, więc najpierw znajdujemy pole całego koła o promieniu $r = 6\ \text{cm}$.'
+  - label: 'Krok 2 – Pole całego koła'
+    eq: 'P_{\text{koła}} = \pi \cdot 6^2 = 36\pi\ \text{cm}^2'
+    op: 'Mnożymy pole całego koła przez ułamek $\frac{1}{6}$'
+    why: 'Bierzemy dokładnie jedną szóstą pola całego koła.'
+  - label: 'Krok 3 – Pole wycinka'
+    eq: 'P_{\text{wyc}} = \frac{1}{6} \cdot 36\pi'
+    op: 'Skracamy $36$ przez $6$'
+    why: 'Dzielimy $36 : 6 = 6$, zostawiając dokładny wynik z liczbą $\pi$.'
+  - eq: 'P_{\text{wyc}} = 6\pi\ \text{cm}^2'
+result: 'Pole wycinka wynosi dokładnie **$6\pi\ \text{cm}^2$**.'
+```
 
 ### Pierścień kołowy (płyta CD, opona, ścieżka wokół klombu)
 
@@ -204,53 +219,159 @@ $$
 P_{\text{pierśc}} = \pi R^2 - \pi r^2 = \pi(R^2 - r^2)
 $$
 
-**Przykład 2:** Okrągły trawnik ma promień $R = 5\ \text{m}$, a w jego środku stoi okrągła fontanna o promieniu $r = 3\ \text{m}$. Jakie pole zajmuje sama trawa?
-$$
-P = \pi \cdot 5^2 - \pi \cdot 3^2 = 25\pi - 9\pi = \mathbf{16\pi\ \text{m}^2} \approx 50{,}24\ \text{m}^2
-$$
+```derivation
+title: 'Przykład 2 – trawnik wokół fontanny (pierścień kołowy)'
+intro: 'Okrągły trawnik ma promień $R = 5\ \text{m}$, a w jego środku stoi okrągła fontanna o promieniu $r = 3\ \text{m}$. Obliczamy pole samej trawy.'
+steps:
+  - label: 'Krok 1 – Zapisanie różnicy pól dwóch kół'
+    eq: 'P = \pi \cdot 5^2 - \pi \cdot 3^2'
+    op: 'Podnosimy oba promienie do kwadratu'
+    why: 'Najpierw obliczamy pole dużego koła ($25\pi$) i pole fontanny ($9\pi$).'
+  - eq: 'P = 25\pi - 9\pi'
+    op: 'Odejmujemy pole fontanny od pola całego placu'
+    why: 'Wyrazy z tą samą liczbą $\pi$ odejmujemy tak jak wyrazy podobne: $25 - 9 = 16$.'
+  - eq: 'P = 16\pi\ \text{m}^2'
+    op: 'Wyznaczamy wartość przybliżoną dla $\pi \approx 3{,}14$'
+    why: 'W zadaniach praktycznych warto podać wynik w zwykłych metrach kwadratowych.'
+  - label: 'Krok 2 – Przybliżenie dziesiętne'
+    eq: 'P \approx 16 \cdot 3{,}14 = 50{,}24\ \text{m}^2'
+result: 'Sama trawa zajmuje dokładnie **$16\pi\ \text{m}^2$**, czyli około **$50{,}24\ \text{m}^2$**.'
+```
 
 ```callout
 kind: uwaga
 title: Najczęstszy błąd przy pierścieniu!
-text: 'Pole pierścienia to **$\pi(R^2 - r^2)$**, a **NIE** $\pi(R - r)^2$! Sprawdź na naszym trawniku: $5^2 - 3^2 = 25 - 9 = 16$, podczas gdy $(5 - 3)^2 = 2^2 = 4$ – aż czterokrotna pomyłka!'
+text: |
+  Pole pierścienia to **$\pi(R^2 - r^2)$**, a **NIE** $\pi(R - r)^2$! Sprawdź na naszym trawniku:
+
+  $$
+  5^2 - 3^2 = 25 - 9 = 16
+  $$
+
+  Tymczasem z nawiasem wychodzi zupełnie inny wynik:
+
+  $$
+  (5 - 3)^2 = 2^2 = 4
+  $$
+
+  To aż czterokrotna pomyłka!
 ```
 
 ## Figury złożone: koło i wielokąt w parze
 
 W wielu zadaniach trzeba połączyć koło (lub jego kawałki) z kwadratem czy prostokątem – dodać albo odjąć ich pola!
 
-### Przykład 3 – koło wpisane w kwadrat (ile odpadu zostaje w narożnikach?)
+```derivation
+title: 'Przykład 3 – koło wpisane w kwadrat (ile odpadu zostaje w narożnikach?)'
+intro: 'Z kwadratowego arkusza kartonu o boku $a = 10\ \text{cm}$ wycięto największe możliwe koło. Obliczamy pole czterech pozostałych narożników (odpadu).'
+steps:
+  - label: 'Krok 1 – Promień największego koła'
+    text: 'Największe koło dotyka wszystkich czterech boków kwadratu, więc jego średnica równa się bokowi kwadratu ($d = 10\ \text{cm}$).'
+    eq: 'r = 10 : 2 = 5\ \text{cm}'
+    op: 'Obliczamy osobno pole kwadratu i pole wyciętego koła'
+    why: 'Pole odpadu znajdziemy, odejmując pole koła od pola całego kwadratu.'
+  - label: 'Krok 2 – Pole kwadratu i pole koła'
+    eq: '\begin{aligned} P_{\text{kw}} &= 10^2 = 100\ \text{cm}^2 \\ P_{\text{koła}} &= \pi \cdot 5^2 = 25\pi\ \text{cm}^2 \end{aligned}'
+    op: 'Odejmujemy pole koła od pola kwadratu'
+    why: 'Zapisujemy najpierw dokładne pole odpadu z liczbą $\pi$.'
+  - label: 'Krok 3 – Pole odpadu (dokładne i przybliżone)'
+    eq: 'P_{\text{odp}} = (100 - 25\pi)\ \text{cm}^2'
+    op: 'Podstawiamy $\pi \approx 3{,}14$ ($25 \cdot 3{,}14 = 78{,}5$)'
+    why: 'Sprawdzamy przybliżoną powierzchnię odpadu w centymetrach kwadratowych.'
+  - eq: 'P_{\text{odp}} \approx 100 - 78{,}5 = 21{,}5\ \text{cm}^2'
+result: 'Pole czterech narożników wynosi dokładnie **$(100 - 25\pi)\ \text{cm}^2$**, czyli około **$21{,}5\ \text{cm}^2$**. *(Ciekawostka: koło wpisane w kwadrat zajmuje zawsze około **$78{,}5\%$** jego pola!)*'
+```
 
-Z kwadratowego arkusza kartonu o boku $a = 10\ \text{cm}$ wycięto największe możliwe koło. Jakie jest pole czterech pozostałych narożników (odpadu)?
-
-1. Największe koło dotyka wszystkich czterech boków kwadratu, więc jego **średnica** jest równa bokowi kwadratu: $d = 10\ \text{cm} \implies r = 5\ \text{cm}$.
-2. Pole kwadratu: $P_{\text{kw}} = 10^2 = 100\ \text{cm}^2$.
-3. Pole koła: $P_{\text{koła}} = \pi \cdot 5^2 = 25\pi\ \text{cm}^2 \approx 78{,}5\ \text{cm}^2$.
-4. Pole odpadu: $P_{\text{odp}} = \mathbf{(100 - 25\pi)\ \text{cm}^2} \approx 100 - 78{,}5 = \mathbf{21{,}5\ \text{cm}^2}$.
-
-*(Zauważ ciekawy fakt: niezależnie od rozmiaru, koło wpisane w kwadrat zajmuje zawsze około **$78{,}5\%$** jego pola!)*
-
-### Przykład 4 – kwadrat wpisany w koło
-
-W koło o promieniu $r = 6\ \text{cm}$ wpisano kwadrat tak, że wszystkie jego wierzchołki leżą na okręgu. Jakie pole mają cztery „półksiężyce” między kwadratem a okręgiem?
-
-1. **Przekątna kwadratu** jest jednocześnie **średnicą koła**: $d = 2r = 12\ \text{cm}$.
-2. Z Rozdziału 1 pamiętasz błyskawiczny wzór na pole kwadratu z przekątnej: $P_{\text{kw}} = \frac{d^2}{2} = \frac{12^2}{2} = 72\ \text{cm}^2$.
-3. Pole koła: $P_{\text{koła}} = \pi \cdot 6^2 = 36\pi\ \text{cm}^2 \approx 113{,}04\ \text{cm}^2$.
-4. Pole czterech półksiężyców: $\mathbf{(36\pi - 72)\ \text{cm}^2} \approx \mathbf{41{,}04\ \text{cm}^2}$.
+```derivation
+title: 'Przykład 4 – kwadrat wpisany w koło'
+intro: 'W koło o promieniu $r = 6\ \text{cm}$ wpisano kwadrat tak, że wszystkie jego wierzchołki leżą na okręgu. Obliczamy pole czterech „półksiężyców” między kwadratem a okręgiem.'
+steps:
+  - label: 'Krok 1 – Przekątna kwadratu'
+    text: 'Przekątna kwadratu wpisanego w koło jest jednocześnie średnicą tego koła.'
+    eq: 'd = 2r = 12\ \text{cm}'
+    op: 'Obliczamy pole kwadratu ze wzoru z przekątną'
+    why: 'Z Rozdziału 1 znamy szybki wzór na pole kwadratu bez liczenia boku: $P_{\text{kw}} = \frac{d^2}{2}$.'
+  - label: 'Krok 2 – Pole kwadratu'
+    eq: 'P_{\text{kw}} = \frac{12^2}{2}'
+    op: 'Obliczamy $12^2 = 144$ i dzielimy przez $2$'
+    why: 'Wyznaczamy dokładne pole wpisanego kwadratu.'
+  - eq: 'P_{\text{kw}} = \frac{144}{2} = 72\ \text{cm}^2'
+    op: 'Obliczamy pole całego koła'
+    why: 'Aby wyznaczyć pole półksiężyców, odejmiemy pole kwadratu od pola koła.'
+  - label: 'Krok 3 – Pole koła'
+    eq: 'P_{\text{koła}} = \pi \cdot 6^2 = 36\pi\ \text{cm}^2'
+    op: 'Odejmujemy pole kwadratu od pola koła'
+    why: 'Zapisujemy wynik dokładny, a potem wyznaczamy przybliżenie ($36 \cdot 3{,}14 = 113{,}04$).'
+  - label: 'Krok 4 – Pole czterech półksiężyców'
+    eq: 'P = (36\pi - 72)\ \text{cm}^2'
+    op: 'Podstawiamy przybliżenie $36\pi \approx 113{,}04$'
+    why: 'Obliczamy przybliżone pole w centymetrach kwadratowych.'
+  - eq: 'P \approx 113{,}04 - 72 = 41{,}04\ \text{cm}^2'
+result: 'Pole czterech półksiężyców wynosi dokładnie **$(36\pi - 72)\ \text{cm}^2$**, czyli około **$41{,}04\ \text{cm}^2$**.'
+```
 
 ## Zadanie odwrotne: znasz pole koła, znajdź promień i obwód!
 
 Gdy w zadaniu podane jest **pole koła**, a szukasz promienia $r$, rozwiązujesz proste równanie w dwóch krokach: najpierw dzielisz przez $\pi$, a potem wyciągasz **pierwiastek kwadratowy**!
 
-- **Przykład A:** Pole koła wynosi $P = 36\pi\ \text{cm}^2$. Oblicz jego promień i długość okręgu.
-  $$\pi r^2 = 36\pi \quad \Big| : \pi$$
-  $$r^2 = 36 \implies r = \sqrt{36} = \mathbf{6\ \text{cm}} \quad (\text{bo } r > 0)$$
-  Długość okręgu: $L = 2\pi \cdot 6 = \mathbf{12\pi\ \text{cm}}$.
-- **Przykład B:** Pole koła wynosi $P = 50\pi\ \text{cm}^2$.
-  $$r^2 = 50 \implies r = \sqrt{50} = \mathbf{5\sqrt{2}\ \text{cm}}, \qquad L = 2\pi \cdot 5\sqrt{2} = \mathbf{10\sqrt{2}\pi\ \text{cm}}$$
-- **Przykład C (z przybliżeniem):** Okrągły dywanik ma pole około $78{,}5\ \text{dm}^2$ (przy $\pi \approx 3{,}14$).
-  $$3{,}14 \cdot r^2 \approx 78{,}5 \implies r^2 \approx \frac{78{,}5}{3{,}14} = 25 \implies r \approx \mathbf{5\ \text{dm}} = 50\ \text{cm}$$
+```derivation
+title: 'Przykład A – z pola 36π cm² do promienia i obwodu'
+intro: 'Pole koła wynosi $P = 36\pi\ \text{cm}^2$. Obliczamy jego promień $r$ oraz długość okręgu $L$.'
+steps:
+  - label: 'Krok 1 – Zapisanie równania ze wzoru na pole koła'
+    eq: '\pi r^2 = 36\pi'
+    op: 'Dzielimy obie strony równania przez $\pi$'
+    why: 'Pozbywamy się wspólnego czynnika $\pi$, aby po lewej stronie zostało samo $r^2$.'
+  - eq: 'r^2 = 36'
+    op: 'Wyciągamy pierwiastek kwadratowy (promień jest dodatni: $r > 0$)'
+    why: 'Szukamy liczby dodatniej, której kwadrat wynosi $36$.'
+  - eq: 'r = \sqrt{36} = 6\ \text{cm}'
+    op: 'Podstawiamy $r = 6\ \text{cm}$ do wzoru na długość okręgu $L = 2\pi r$'
+    why: 'Znając promień, od razu policzymy obwód koła.'
+  - label: 'Krok 2 – Długość okręgu'
+    eq: 'L = 2\pi \cdot 6 = 12\pi\ \text{cm}'
+result: 'Promień koła wynosi **$6\ \text{cm}$**, a długość okręgu to **$12\pi\ \text{cm}$**.'
+```
+
+```derivation
+title: 'Przykład B – gdy promień zawiera pierwiastek (P = 50π cm²)'
+intro: 'Pole koła wynosi $P = 50\pi\ \text{cm}^2$. Wyznaczamy dokładny promień $r$ oraz długość okręgu $L$.'
+steps:
+  - label: 'Krok 1 – Podzielenie równania przez $\pi$'
+    eq: '\pi r^2 = 50\pi'
+    op: 'Dzielimy obie strony przez $\pi$'
+    why: 'Wyznaczamy kwadrat promienia $r^2$.'
+  - eq: 'r^2 = 50'
+    op: 'Wyciągamy pierwiastek kwadratowy ($r > 0$)'
+    why: 'Rozkładamy $50$ na iloczyn z kwadratem liczby całkowitej: $50 = 25 \cdot 2$.'
+  - eq: 'r = \sqrt{50} = \sqrt{25 \cdot 2}'
+    op: 'Wyłączamy $\sqrt{25} = 5$ przed znak pierwiastka'
+    why: 'Zapisujemy promień w najprostszej dokładnej postaci.'
+  - eq: 'r = 5\sqrt{2}\ \text{cm}'
+    op: 'Obliczamy długość okręgu $L = 2\pi r$'
+    why: 'Mnożymy promień $5\sqrt{2}$ przez $2\pi$.'
+  - label: 'Krok 2 – Długość okręgu'
+    eq: 'L = 2\pi \cdot 5\sqrt{2} = 10\sqrt{2}\pi\ \text{cm}'
+result: 'Promień wynosi **$5\sqrt{2}\ \text{cm}$**, a długość okręgu to **$10\sqrt{2}\pi\ \text{cm}$**.'
+```
+
+```derivation
+title: 'Przykład C – zadanie odwrotne z przybliżeniem (π ≈ 3,14)'
+intro: 'Okrągły dywanik ma pole około $78{,}5\ \text{dm}^2$ (przyjmujemy $\pi \approx 3{,}14$). Wyznaczamy jego promień.'
+steps:
+  - label: 'Krok 1 – Podstawienie przybliżenia $\pi \approx 3{,}14$'
+    eq: '3{,}14 \cdot r^2 \approx 78{,}5'
+    op: 'Dzielimy obie strony przez $3{,}14$'
+    why: 'Chcemy wyznaczyć przybliżoną wartość $r^2$.'
+  - eq: 'r^2 \approx \frac{78{,}5}{3{,}14}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Sprawdź: $25 \cdot 3{,}14 = 78{,}5$.'
+  - eq: 'r^2 \approx 25'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'Ponieważ $5^2 = 25$, otrzymujemy promień w decymetrach.'
+  - eq: 'r \approx 5\ \text{dm} = 50\ \text{cm}'
+result: 'Promień dywanika wynosi około **$5\ \text{dm}$** (czyli **$50\ \text{cm}$**).'
+```
 
 ## Poćwicz w praktyce
 
@@ -268,21 +389,62 @@ pairs:
 title: Zadanie 1 – pole pierścienia kołowego
 prompt: 'Oblicz dokładne (z $\pi$) oraz przybliżone ($\pi \approx 3{,}14$) pole pierścienia kołowego o promieniu zewnętrznym $R = 10\ \text{cm}$ i wewnętrznym $r = 6\ \text{cm}$.'
 hint: 'Skorzystaj ze wzoru $P = \pi(R^2 - r^2)$ – pamiętaj, aby najpierw podnieść oba promienie do kwadratu!'
-answer: '$P = \pi(10^2 - 6^2) = \pi(100 - 36) = \mathbf{64\pi\ \text{cm}^2}$. W przybliżeniu: $64 \cdot 3{,}14 = \mathbf{200{,}96\ \text{cm}^2}$.'
+steps:
+  - label: 'Krok 1 – Podstawienie promieni do wzoru na pole pierścienia'
+    eq: 'P = \pi(10^2 - 6^2)'
+    op: 'Obliczamy kwadraty obu promieni w nawiasie'
+    why: 'Najpierw potęgujemy $10^2 = 100$ i $6^2 = 36$, a dopiero potem odejmujemy.'
+  - eq: 'P = \pi(100 - 36)'
+    op: 'Odejmujemy liczby w nawiasie'
+    why: 'Obliczamy różnicę kwadratów promieni: $100 - 36 = 64$.'
+  - eq: 'P = 64\pi\ \text{cm}^2'
+    op: 'Podstawiamy przybliżenie $\pi \approx 3{,}14$'
+    why: 'W treści zadania prosimy także o wartość przybliżoną.'
+  - label: 'Krok 2 – Przybliżenie dziesiętne'
+    eq: 'P \approx 64 \cdot 3{,}14 = 200{,}96\ \text{cm}^2'
+result: 'Pole pierścienia wynosi dokładnie **$64\pi\ \text{cm}^2$**, a w przybliżeniu **$200{,}96\ \text{cm}^2$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – z pola do obwodu (zadanie odwrotne)
 prompt: 'Pole koła wynosi $81\pi\ \text{cm}^2$. Oblicz średnicę tego koła oraz długość ograniczającego je okręgu.'
 hint: 'Z równania $\pi r^2 = 81\pi$ wyznacz najpierw promień $r$, a potem policz $d = 2r$ i $L = 2\pi r$.'
-answer: 'Dzielimy obie strony równania $\pi r^2 = 81\pi$ przez $\pi$: $r^2 = 81 \implies r = 9\ \text{cm}$. Średnica wynosi **$d = 18\ \text{cm}$**, a długość okręgu **$L = 18\pi\ \text{cm}$**.'
+steps:
+  - label: 'Krok 1 – Zapisanie równania ze wzoru na pole koła'
+    eq: '\pi r^2 = 81\pi'
+    op: 'Dzielimy obie strony równania przez $\pi$'
+    why: 'Usuwamy wspólny czynnik $\pi$, żeby wyznaczyć kwadrat promienia.'
+  - eq: 'r^2 = 81'
+    op: 'Wyciągamy pierwiastek kwadratowy ($r > 0$)'
+    why: 'Szukamy dodatniej długości promienia: $9 \cdot 9 = 81$.'
+  - eq: 'r = 9\ \text{cm}'
+    op: 'Wyznaczamy średnicę $d = 2r$ i długość okręgu $L = 2\pi r$'
+    why: 'Średnica jest dwa razy dłuższa od promienia, a obwód koła wynosi $\pi d$.'
+  - label: 'Krok 2 – Średnica i długość okręgu'
+    eq: '\begin{aligned} d &= 2 \cdot 9 = 18\ \text{cm} \\ L &= 2\pi \cdot 9 = 18\pi\ \text{cm} \end{aligned}'
+result: 'Średnica koła wynosi **$18\ \text{cm}$**, a długość okręgu to **$18\pi\ \text{cm}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – prostokąt z dwoma wyciętymi półkolami
 prompt: 'Z prostokątnej płytki o wymiarach $12\ \text{cm} \times 8\ \text{cm}$ wycięto przy obu krótszych bokach (o długości $8\ \text{cm}$) po jednym półkolu o średnicy $8\ \text{cm}$. Oblicz dokładne (z $\pi$) i przybliżone ($\pi \approx 3{,}14$) pole pozostałej części płytki.'
 hint: 'Dwa identyczne półkola o średnicy $8\ \text{cm}$ złożone razem tworzą dokładnie jedno pełne koło o promieniu $4\ \text{cm}$!'
-answer: 'Pole całego prostokąta: $12 \cdot 8 = 96\ \text{cm}^2$. Dwa wycięte półkola o średnicy $8\ \text{cm}$ ($r = 4\ \text{cm}$) mają łączne pole równe polu jednego całego koła: $\pi \cdot 4^2 = 16\pi\ \text{cm}^2$. Pole pozostałej części: **$P = (96 - 16\pi)\ \text{cm}^2$**. W przybliżeniu: $96 - 16 \cdot 3{,}14 = 96 - 50{,}24 = \mathbf{45{,}76\ \text{cm}^2}$.'
+steps:
+  - label: 'Krok 1 – Pole całego prostokąta'
+    eq: 'P_{\text{prost}} = 12 \cdot 8 = 96\ \text{cm}^2'
+    op: 'Łączymy oba wycięte półkola w jedno pełne koło o promieniu $r = 4\ \text{cm}$'
+    why: 'Dwa jednakowe półkola o średnicy $8\ \text{cm}$ (promieniu $8 : 2 = 4\ \text{cm}$) mają razem pole jednego całego koła.'
+  - label: 'Krok 2 – Łączne pole dwóch wyciętych półkoli'
+    eq: 'P_{\text{koła}} = \pi \cdot 4^2 = 16\pi\ \text{cm}^2'
+    op: 'Odejmujemy pole koła od pola prostokąta'
+    why: 'Otrzymujemy dokładne pole pozostałej części płytki.'
+  - label: 'Krok 3 – Wynik dokładny'
+    eq: 'P = (96 - 16\pi)\ \text{cm}^2'
+    op: 'Podstawiamy przybliżenie $\pi \approx 3{,}14$ ($16 \cdot 3{,}14 = 50{,}24$)'
+    why: 'Wyznaczamy przybliżoną wartość pola pozostałej płytki.'
+  - label: 'Krok 4 – Wynik przybliżony'
+    eq: 'P \approx 96 - 50{,}24 = 45{,}76\ \text{cm}^2'
+result: 'Pozostała część płytki ma pole dokładne **$(96 - 16\pi)\ \text{cm}^2$**, czyli około **$45{,}76\ \text{cm}^2$**.'
 ```
 
 ## Sprawdź się
@@ -300,7 +462,18 @@ questions:
         feedback: '$12\pi\ \text{cm}$ to długość okręgu, a tutaj szukamy pola koła ($\pi r^2$).'
       - text: '$24\pi\ \text{cm}^2$'
         feedback: 'Sprawdź potęgowanie promienia: $6^2 = 36$, nie $24$.'
-    explanation: 'Promień to połowa średnicy: $r = 12 : 2 = 6\ \text{cm}$. Stąd $P = \pi r^2 = \pi \cdot 6^2 = 36\pi\ \text{cm}^2$.'
+    explanation: |
+      Promień jest połową średnicy:
+
+      $$
+      r = 12 : 2 = 6\ \text{cm}
+      $$
+
+      Podstawiamy $r = 6\ \text{cm}$ do wzoru na pole koła:
+
+      $$
+      P = \pi \cdot 6^2 = 36\pi\ \text{cm}^2
+      $$
   - question: 'Pole koła wynosi $49\pi\ \text{cm}^2$. Jaka jest długość okręgu ograniczającego to koło?'
     options:
       - text: '$14\pi\ \text{cm}$'
@@ -311,7 +484,22 @@ questions:
         feedback: '$49$ to kwadrat promienia ($r^2$), najpierw wyciągnij pierwiastek: $r = 7\ \text{cm}$.'
       - text: '$98\pi\ \text{cm}$'
         feedback: 'Z równania $\pi r^2 = 49\pi$ wyznacz $r = 7$, a potem podstaw do $L = 2\pi r$.'
-    explanation: 'Skoro $\pi r^2 = 49\pi$, to $r^2 = 49$, więc $r = 7\ \text{cm}$. Długość okręgu: $L = 2\pi \cdot 7 = 14\pi\ \text{cm}$.'
+    explanation: |
+      Ze wzoru na pole koła dzielimy obie strony przez $\pi$:
+
+      $$
+      \pi r^2 = 49\pi
+      $$
+
+      $$
+      r^2 = 49
+      $$
+
+      Stąd promień wynosi $r = 7\ \text{cm}$, a długość okręgu:
+
+      $$
+      L = 2\pi \cdot 7 = 14\pi\ \text{cm}
+      $$
   - question: 'Jakie jest pole wycinka kołowego o kącie środkowym $90^\circ$ w kole o promieniu $8\ \text{cm}$?'
     options:
       - text: '$16\pi\ \text{cm}^2$'
@@ -322,18 +510,38 @@ questions:
         feedback: '$4\pi\ \text{cm}$ to długość łuku tego wycinka, a pytanie dotyczy pola!'
       - text: '$32\pi\ \text{cm}^2$'
         feedback: '$32\pi\ \text{cm}^2$ to pole półkola ($180^\circ$), a $90^\circ$ to ćwiartka koła.'
-    explanation: 'Kąt $90^\circ$ stanowi $\frac{1}{4}$ koła: $P = \frac{1}{4} \cdot \pi \cdot 8^2 = \frac{64\pi}{4} = 16\pi\ \text{cm}^2$.'
+    explanation: |
+      Kąt $90^\circ$ stanowi $\frac{90^\circ}{360^\circ} = \frac{1}{4}$ całego koła. Pole całego koła wynosi:
+
+      $$
+      P_{\text{koła}} = \pi \cdot 8^2 = 64\pi\ \text{cm}^2
+      $$
+
+      Pole wycinka to czwarta część tego pola:
+
+      $$
+      P_{\text{wyc}} = \frac{1}{4} \cdot 64\pi = 16\pi\ \text{cm}^2
+      $$
   - question: 'Pierścień kołowy powstał z koła o promieniu $R = 7\ \text{cm}$ przez wycięcie współśrodkowego koła o promieniu $r = 5\ \text{cm}$. Jakie jest pole tego pierścienia?'
     options:
       - text: '$24\pi\ \text{cm}^2$'
         correct: true
       - text: '$4\pi\ \text{cm}^2$'
-        feedback: 'Uwaga na pułapkę! Odejmujemy KWADRATY promieni ($7^2 - 5^2 = 49 - 25 = 24$), a nie $(7 - 5)^2 = 4$!'
+        feedback: 'Uwaga na pułapkę! Odejmujemy KWADRATY promieni ($7^2 - 5^2 = 24$), a nie $(7 - 5)^2 = 4$!'
       - text: '$12\pi\ \text{cm}^2$'
         feedback: 'Policz osobno oba pola: $49\pi - 25\pi = 24\pi\ \text{cm}^2$.'
       - text: '$74\pi\ \text{cm}^2$'
         feedback: 'Mniejsze koło WYCIĘTO, więc jego pole odejmujemy, a nie dodajemy!'
-    explanation: 'Mamy $P = \pi(R^2 - r^2) = \pi(7^2 - 5^2) = \pi(49 - 25) = 24\pi\ \text{cm}^2$.'
+    explanation: |
+      Podstawiamy promienie $R = 7\ \text{cm}$ i $r = 5\ \text{cm}$ do wzoru $P = \pi(R^2 - r^2)$:
+
+      $$
+      P = \pi(7^2 - 5^2)
+      $$
+
+      $$
+      P = \pi(49 - 25) = 24\pi\ \text{cm}^2
+      $$
   - question: 'W kwadrat o boku $8\ \text{cm}$ wpisano największe możliwe koło. Jakie jest pole czterech narożników leżących poza tym kołem?'
     options:
       - text: '$(64 - 16\pi)\ \text{cm}^2$'
@@ -344,7 +552,24 @@ questions:
         feedback: '$32\ \text{cm}$ to obwód kwadratu, a jego pole wynosi $8^2 = 64\ \text{cm}^2$.'
       - text: '$(64 - 8\pi)\ \text{cm}^2$'
         feedback: '$8\pi\ \text{cm}$ to długość okręgu, a pole koła o promieniu $4\ \text{cm}$ to $16\pi\ \text{cm}^2$.'
-    explanation: 'Pole kwadratu to $8^2 = 64\ \text{cm}^2$. Wpisane koło ma promień $r = 4\ \text{cm}$ i pole $16\pi\ \text{cm}^2$. Różnica wynosi $(64 - 16\pi)\ \text{cm}^2$.'
+    explanation: |
+      Pole kwadratu wynosi:
+
+      $$
+      P_{\text{kw}} = 8^2 = 64\ \text{cm}^2
+      $$
+
+      Wpisane koło ma promień $r = 8 : 2 = 4\ \text{cm}$, więc jego pole to:
+
+      $$
+      P_{\text{koła}} = \pi \cdot 4^2 = 16\pi\ \text{cm}^2
+      $$
+
+      Różnica obu pól daje pole czterech narożników:
+
+      $$
+      P = (64 - 16\pi)\ \text{cm}^2
+      $$
 ```
 
 ## Podsumowanie

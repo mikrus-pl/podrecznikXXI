@@ -82,14 +82,44 @@ parts:
 
 Zobacz to na **dwa proste sposoby**:
 
-1. **Przez ułamki zwykłe** (tu wszystko widać natychmiast!):
-   $$0{,}4 \cdot 0{,}3 = \frac{4}{10} \cdot \frac{3}{10} = \frac{4 \cdot 3}{10 \cdot 10} = \frac{12}{100} = \mathbf{0{,}12}$$
-   Spójrz na mianowniki: $10 \cdot 10 = 100$ (jedno zero plus jedno zero = dwa zera, czyli **2 cyfry po przecinku**!).
-   A gdybyśmy mnożyli dziesiąte przez setne, na przykład $2{,}3 \cdot 0{,}15$:
-   $$\frac{23}{10} \cdot \frac{15}{100} = \frac{23 \cdot 15}{1000} = \frac{345}{1000} = \mathbf{0{,}345}$$
-   Jedno zero plus dwa zera dają trzy zera ($1000$), czyli dokładnie **$1 + 2 = 3$ cyfry po przecinku**!
+**Sposób 1 – przez ułamki zwykłe** (tu wszystko widać natychmiast!):
 
-2. **Na siatce kwadratu $1\text{ m} \times 1\text{ m}$**: podziel kwadrat $1\text{ m} \times 1\text{ m}$ na siatkę $10 \times 10$ małych kwadracików (jest ich $100$, więc jeden kwadracik to $0{,}01\text{ m}^2$). Prostokąt o bokach $0{,}4\text{ m}$ (4 paski) i $0{,}3\text{ m}$ (3 paski) mieści w sobie dokładnie $4 \cdot 3 = 12$ małych kwadracików, czyli **$0{,}12\text{ m}^2$**!
+```derivation
+title: Dlaczego 0,4 · 0,3 = 0,12? (przez ułamki zwykłe)
+intro: 'Zamieniamy oba ułamki dziesiętne na ułamki zwykłe i obserwujemy, co dzieje się z zerami w mianownikach.'
+steps:
+  - label: 'Krok 1 – Zapisujemy ułamki dziesiętne jako zwykłe'
+    eq: '0{,}4 \cdot 0{,}3 = \frac{4}{10} \cdot \frac{3}{10}'
+    op: 'Mnożymy licznik przez licznik i mianownik przez mianownik'
+    why: 'Tak mnożymy dowolne dwa ułamki zwykłe.'
+  - label: 'Krok 2 – Iloczyn liczników i mianowników'
+    eq: '\frac{4 \cdot 3}{10 \cdot 10} = \frac{12}{100}'
+    op: 'Zapisujemy ułamek zwykły z powrotem jako dziesiętny'
+    why: 'W mianowniku mamy $10 \cdot 10 = 100$ (dwa zera), czyli w wyniku stoją dokładnie $2$ cyfry po przecinku.'
+  - label: 'Krok 3 – Wynik dziesiętny'
+    eq: '\frac{12}{100} = 0{,}12'
+result: 'Jedno zero plus jedno zero w mianownikach daje dwa zera ($100$), czyli dokładnie **$2$ cyfry po przecinku**: **$0{,}12$**.'
+```
+
+A gdybyśmy mnożyli dziesiąte przez setne, na przykład $2{,}3 \cdot 0{,}15$?
+
+```derivation
+title: Przykład – Dziesiąte razy setne (2,3 · 0,15)
+steps:
+  - label: 'Krok 1 – Zamieniamy oba czynniki na ułamki zwykłe'
+    eq: '2{,}3 \cdot 0{,}15 = \frac{23}{10} \cdot \frac{15}{100}'
+    op: 'Mnożymy liczniki ($23 \cdot 15$) oraz mianowniki ($10 \cdot 100$)'
+    why: 'Jedno zero i dwa zera w mianownikach dają po pomnożeniu tysiąc (trzy zera).'
+  - label: 'Krok 2 – Obliczamy iloczyn'
+    eq: '\frac{23 \cdot 15}{1000} = \frac{345}{1000}'
+    op: 'Zapisujemy wynik w postaci ułamka dziesiętnego'
+    why: 'Mianownik $1000$ oznacza dokładnie $1 + 2 = 3$ cyfry po przecinku.'
+  - label: 'Krok 3 – Zapis dziesiętny'
+    eq: '\frac{345}{1000} = 0{,}345'
+result: 'Jedna cyfra plus dwie cyfry po przecinku dają w wyniku dokładnie **$3$ cyfry po przecinku**: **$0{,}345$**!'
+```
+
+**Sposób 2 – na siatce kwadratu $1\text{ m} \times 1\text{ m}$:** podziel kwadrat $1\text{ m} \times 1\text{ m}$ na siatkę $10 \times 10$ małych kwadracików (jest ich $100$, więc jeden kwadracik to $0{,}01\text{ m}^2$). Prostokąt o bokach $0{,}4\text{ m}$ (4 paski) i $0{,}3\text{ m}$ (3 paski) mieści w sobie dokładnie $4 \cdot 3 = 12$ małych kwadracików, czyli **$0{,}12\text{ m}^2$**!
 
 ```callout
 kind: zapamietaj
@@ -103,26 +133,47 @@ Policzmy teraz rachunek Igora i Hani za truskawki: **$12{,}5 \cdot 2{,}4$** (zer
 
 W mnożeniu pisemnym **NIE ustawiamy przecinka pod przecinkiem**! Zapisujemy liczby równo do prawej krawędzi, dokładnie tak jak przy mnożeniu liczb naturalnych.
 
-```steps
-title: 'Mnożenie pisemne: 3,25 · 1,4'
+```derivation
+title: Mnożenie pisemne krok po kroku – 3,25 · 1,4
+intro: 'Najpierw mnożymy bez przecinków, potem odliczamy cyfry po przecinku, a na końcu sprawdzamy wynik szacowaniem.'
 steps:
-  - icon: 🧮
-    text: 'Ignorujemy przecinki i mnożymy pisemnie liczby naturalne **$325 \cdot 14$**: $325 \cdot 4 = 1300$ oraz $325 \cdot 10 = 3250$. Suma: $1300 + 3250 = \mathbf{4550}$.'
-  - icon: 🔢
-    text: 'Liczymy cyfry po przecinku w obu czynnikach: w $3{,}25$ są **2** cyfry, a w $1{,}4$ jest **1** cyfra. Razem: $2 + 1 = \mathbf{3}$ cyfry po przecinku.'
-  - icon: 📍
-    text: 'W liczbie $4550$ odliczamy **3 cyfry od prawej** (łącznie z zerem na końcu!) i stawiamy przecinek: **$4{,}550$**.'
-  - icon: ✂️
-    text: 'Dopiero **teraz** skreślamy zbędne zero na końcu wyniku: $4{,}550 = \mathbf{4{,}55}$.'
-  - icon: 🎯
-    text: 'Sprawdzamy szacowaniem: $3{,}25$ to trochę ponad $3$, a $1{,}4$ to prawie $1{,}5$, więc wynik powinien być blisko $3 \cdot 1{,}5 = 4{,}5$. Nasze **$4{,}55$** pasuje idealnie!'
-done: Rozumiem!
+  - label: 'Krok 1 – Ignorujemy przecinki i rozbijamy $325 \cdot 14$'
+    text: 'Mnożymy $325$ najpierw przez $4$, a potem przez $10$.'
+    eq: '325 \cdot 4 = 1300, \qquad 325 \cdot 10 = 3250'
+    op: 'Dodajemy oba iloczyny cząstkowe'
+    why: 'Ponieważ $14 = 10 + 4$, suma obu wyników daje pełny iloczyn $325 \cdot 14$.'
+  - label: 'Krok 2 – Suma iloczynów cząstkowych'
+    eq: '1300 + 3250 = 4550'
+    op: 'Zliczamy cyfry po przecinku i stawiamy przecinek'
+    why: 'W $3{,}25$ są $2$ cyfry po przecinku, a w $1{,}4$ jest $1$ cyfra, czyli razem $2 + 1 = 3$ cyfry od prawej (łącznie z zerem na końcu!).'
+  - label: 'Krok 3 – Oddzielamy $3$ cyfry od prawej strony'
+    eq: '3{,}25 \cdot 1{,}4 = 4{,}550'
+    op: 'Skreślamy zbędne zero na końcu wyniku'
+    why: 'Zero na końcu ułamka dziesiętnego skreślamy dopiero po ustawieniu przecinka.'
+  - label: 'Krok 4 – Najprostsza postać i kontrola szacowaniem'
+    eq: '4{,}550 = 4{,}55'
+    note: 'Szacowanie: $3{,}25$ to trochę ponad $3$, a $1{,}4$ to prawie $1{,}5$, więc wynik powinien być blisko $3 \cdot 1{,}5 = 4{,}5$. Nasze $4{,}55$ pasuje idealnie!'
+result: 'Iloczyn wynosi **$4{,}55$**.'
 ```
 
-Sprawdźmy jeszcze truskawki Igora i Hani ($12{,}5 \cdot 2{,}4$):
-- Mnożymy bez przecinków: $125 \cdot 24 = 125 \cdot 20 + 125 \cdot 4 = 2500 + 500 = 3000$.
-- Łącznie cyfr po przecinku: $1 + 1 = 2$.
-- Oddzielamy 2 cyfry od prawej: $30{,}00 = \mathbf{30\text{ zł}}$!
+Sprawdźmy jeszcze rachunek Igora i Hani za truskawki ($12{,}5 \cdot 2{,}4$):
+
+```derivation
+title: Przykład – Rachunek Igora i Hani za truskawki (12,5 · 2,4)
+steps:
+  - label: 'Krok 1 – Mnożymy bez przecinków ($125 \cdot 24$)'
+    text: 'Rozbijamy $24$ na $20 + 4$, żeby policzyć łatwo w pamięci.'
+    eq: '125 \cdot 20 = 2500, \qquad 125 \cdot 4 = 500'
+    op: 'Dodajemy oba wyniki cząstkowe'
+    why: 'Suma daje pełny iloczyn liczb naturalnych $125 \cdot 24$.'
+  - label: 'Krok 2 – Iloczyn bez przecinków'
+    eq: '2500 + 500 = 3000'
+    op: 'Oddzielamy $1 + 1 = 2$ cyfry od prawej strony'
+    why: 'Każdy z czynników ($12{,}5$ i $2{,}4$) ma po jednej cyfrze po przecinku.'
+  - label: 'Krok 3 – Stawiamy przecinek i upraszczamy zera'
+    eq: '30{,}00 = 30'
+result: 'Za $2{,}4\text{ kg}$ truskawek Igor i Hania zapłacą dokładnie **$30\text{ zł}$**!'
+```
 
 ```callout
 kind: uwaga
@@ -133,8 +184,13 @@ text: '**Pułapka 1 (zero na końcu iloczynu)**: przy $0{,}4 \cdot 0{,}5$ mnoży
 ## Szacowanie – Twój wbudowany wykrywacz błędów
 
 Wyobraź sobie, że policzono **$3{,}8 \cdot 4{,}9$** i w zeszycie pojawił się wynik $186{,}2$ albo $1{,}862$. Wystarczy 2 sekundy szacowania w głowie:
+
 $$
-3{,}8 \approx 4 \qquad \text{i} \qquad 4{,}9 \approx 5 \qquad \implies \qquad 4 \cdot 5 = 20
+3{,}8 \approx 4, \qquad 4{,}9 \approx 5
+$$
+
+$$
+4 \cdot 5 = 20
 $$
 Wynik musi leżeć blisko **$20$**! Prawdziwy iloczyn to **$18{,}62$** ($38 \cdot 49 = 1862$ z dwiema cyframi po przecinku). Szacowanie niemal natychmiast wykrywa pomyłkę w położeniu przecinka!
 
@@ -177,21 +233,67 @@ pairs:
 title: 'Zadanie 1 – mnożenie pisemne z szacowaniem'
 prompt: 'Najpierw oszacuj wynik, a potem oblicz dokładnie: a) $4{,}3 \cdot 2{,}6$, b) $0{,}35 \cdot 0{,}08$.'
 hint: 'W b) policz najpierw $35 \cdot 8$, a potem oddziel aż $2 + 2 = 4$ cyfry od prawej strony!'
-answer: 'a) Szacowanie: $4 \cdot 3 = 12$. Dokładnie: $43 \cdot 26 = 1118$; $1 + 1 = 2$ cyfry po przecinku $\implies$ **$11{,}18$** (blisko $12$!). b) $35 \cdot 8 = 280$; $2 + 2 = 4$ cyfry po przecinku $\implies 0{,}0280 = \mathbf{0{,}028}$.'
+steps:
+  - label: 'Podpunkt a) – Szacowanie wyniku'
+    text: 'Zaokrąglamy czynniki do pełnych liczb: $4{,}3 \approx 4$ oraz $2{,}6 \approx 3$.'
+    eq: '4 \cdot 3 = 12'
+    op: 'Mnożymy liczby bez przecinków ($43 \cdot 26$)'
+    why: 'Znamy już rząd wielkości (około $12$), teraz liczymy dokładne cyfry wyniku.'
+  - label: 'Podpunkt a) – Iloczyn liczb naturalnych'
+    eq: '43 \cdot 26 = 1118'
+    op: 'Oddzielamy $1 + 1 = 2$ cyfry od prawej strony'
+    why: 'W obu czynnikach jest łącznie $2$ cyfry po przecinku.'
+  - eq: '4{,}3 \cdot 2{,}6 = 11{,}18'
+    note: 'Wynik $11{,}18$ leży bardzo blisko oszacowania $12$!'
+  - label: 'Podpunkt b) – Mnożymy bez przecinków'
+    eq: '35 \cdot 8 = 280'
+    op: 'Oddzielamy $2 + 2 = 4$ cyfry od prawej strony (dopisujemy zera z przodu)'
+    why: 'W $0{,}35$ są $2$ cyfry po przecinku i w $0{,}08$ też są $2$, więc łącznie potrzebujemy $4$ cyfr po przecinku.'
+  - eq: '0{,}35 \cdot 0{,}08 = 0{,}0280'
+    op: 'Skreślamy zbędne zero na końcu wyniku'
+    why: 'Zero na końcu po przecinku usuwamy dopiero po postawieniu przecinka.'
+  - eq: '0{,}0280 = 0{,}028'
+result: 'Dokładne wyniki: a) **$11{,}18$** (szacowanie: $12$), b) **$0{,}028$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – potęgi w kolejności działań'
 prompt: 'Oblicz wartość wyrażenia: $0{,}6^2 + 0{,}2^3$.'
 hint: 'Najpierw oblicz każdą potęgę z osobna, pamiętając o liczbie miejsc po przecinku, a potem dodaj wyniki w równych kolumnach.'
-answer: '$0{,}6^2 = 0{,}6 \cdot 0{,}6 = 0{,}36$ oraz $0{,}2^3 = 0{,}2 \cdot 0{,}2 \cdot 0{,}2 = 0{,}008$. Dodajemy, dopisując zero: $0{,}360 + 0{,}008 = \mathbf{0{,}368}$.'
+steps:
+  - label: 'Krok 1 – Obliczamy pierwszą potęgę ($0{,}6^2$)'
+    text: 'Mnożymy $6 \cdot 6 = 36$ i oddzielamy $1 + 1 = 2$ cyfry po przecinku.'
+    eq: '0{,}6^2 = 0{,}36'
+    op: 'Obliczamy drugą potęgę ($0{,}2^3$)'
+    why: 'W kolejności działań potęgowanie zawsze wykonujemy przed dodawaniem.'
+  - label: 'Krok 2 – Obliczamy drugą potęgę ($0{,}2^3$)'
+    text: 'Mnożymy $2 \cdot 2 \cdot 2 = 8$ i oddzielamy $1 + 1 + 1 = 3$ cyfry po przecinku.'
+    eq: '0{,}2^3 = 0{,}008'
+    op: 'Wyrównujemy liczbę cyfr po przecinku i dodajemy oba wyniki'
+    why: 'Dopisanie zera do $0{,}36$ ($0{,}360$) pozwala bezpiecznie dodać setne do setnych i tysięczne do tysięcznych.'
+  - label: 'Krok 3 – Dodawanie wyników'
+    eq: '0{,}360 + 0{,}008 = 0{,}368'
+result: 'Wartość wyrażenia wynosi **$0{,}368$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – materiał na zasłony'
 prompt: 'Hania pomaga mamie uszyć zasłony do pokoju. Jeden metr wybranej tkaniny kosztuje $14{,}50\text{ zł}$. Ile zapłacą za $3{,}6\text{ m}$ tego materiału?'
 hint: 'Pomnóż $14{,}5 \cdot 3{,}6$ pisemnie i sprawdź szacowaniem ($15 \cdot 3{,}5$ to trochę ponad $50\text{ zł}$).'
-answer: 'Mnożymy $145 \cdot 36 = 145 \cdot 30 + 145 \cdot 6 = 4350 + 870 = 5220$. Łącznie mamy $1 + 1 = 2$ cyfry po przecinku, więc $52{,}20$. Materiał kosztuje **$52{,}20\text{ zł}$**.'
+steps:
+  - label: 'Krok 1 – Skracamy zero na końcu ceny i mnożymy bez przecinków'
+    text: 'Zamiast $14{,}50$ bierzemy $14{,}5$, więc mnożymy $145 \cdot 36$ (rozbijamy $36 = 30 + 6$).'
+    eq: '145 \cdot 30 = 4350, \qquad 145 \cdot 6 = 870'
+    op: 'Dodajemy oba iloczyny cząstkowe'
+    why: 'Suma $4350 + 870$ daje pełny iloczyn $145 \cdot 36$.'
+  - label: 'Krok 2 – Iloczyn bez przecinków'
+    eq: '4350 + 870 = 5220'
+    op: 'Oddzielamy $1 + 1 = 2$ cyfry od prawej strony'
+    why: 'W $14{,}5$ jest $1$ cyfra po przecinku i w $3{,}6$ jest $1$ cyfra, więc razem $2$ cyfry po przecinku.'
+  - label: 'Krok 3 – Cena w złotych'
+    eq: '14{,}5 \cdot 3{,}6 = 52{,}20'
+    note: 'W cenach złotówkowych zostawiamy zero na drugim miejscu (grosze), więc piszemy $52{,}20\text{ zł}$.'
+result: 'Za materiał na zasłony zapłacą **$52{,}20\text{ zł}$**.'
 ```
 
 ## Sprawdź się
@@ -218,7 +320,18 @@ questions:
       - text: '$0{,}036$'
         feedback: 'Nie skreślaj zera z $360$ przed postawieniem przecinka! Oddziel 3 cyfry od $360$: $0{,}360 = 0{,}36$.'
       - text: '$36$'
-    explanation: 'Odliczamy $1 + 2 = 3$ cyfry od prawej w liczbie $360$: dostajemy $0{,}360 = 0{,}36$.'
+    explanation: |
+      Liczymy łączną liczbę cyfr po przecinku: $1 + 2 = 3$. Odliczamy $3$ cyfry od prawej w liczbie $360$:
+
+      $$
+      2{,}4 \cdot 0{,}15 = 0{,}360
+      $$
+
+      Dopiero teraz skreślamy zbędne zero na końcu:
+
+      $$
+      0{,}360 = 0{,}36
+      $$
   - question: 'Ile wynosi $0{,}4^2$?'
     options:
       - text: '$0{,}16$'
@@ -228,7 +341,18 @@ questions:
       - text: '$1{,}6$'
         feedback: 'Pamiętaj o $1 + 1 = 2$ cyfrach po przecinku!'
       - text: '$0{,}016$'
-    explanation: '$0{,}4^2 = 0{,}4 \cdot 0{,}4 = 0{,}16$.'
+    explanation: |
+      Kwadrat to mnożenie liczby przez samą siebie:
+
+      $$
+      0{,}4^2 = 0{,}4 \cdot 0{,}4
+      $$
+
+      Mnożymy $4 \cdot 4 = 16$ i oddzielamy $2$ cyfry po przecinku:
+
+      $$
+      0{,}4 \cdot 0{,}4 = 0{,}16
+      $$
   - question: 'Ile wynosi $0{,}3^3$?'
     options:
       - text: '$0{,}027$'
@@ -238,7 +362,18 @@ questions:
       - text: '$0{,}9$'
         feedback: '$0{,}3^3$ to $0{,}3 \cdot 0{,}3 \cdot 0{,}3$, a nie $0{,}3 \cdot 3$!'
       - text: '$0{,}0027$'
-    explanation: '$3 \cdot 3 \cdot 3 = 27$. Oddzielamy $3$ cyfry od prawej, dopisując zero: $0{,}027$.'
+    explanation: |
+      Mnożymy trójkę trzy razy przez siebie:
+
+      $$
+      3 \cdot 3 \cdot 3 = 27
+      $$
+
+      W iloczynie $0{,}3 \cdot 0{,}3 \cdot 0{,}3$ są $3$ cyfry po przecinku, więc dopisujemy zero z przodu:
+
+      $$
+      0{,}3^3 = 0{,}027
+      $$
   - question: 'Zaznacz wszystkie zdania **prawdziwe**.'
     multiple: true
     options:

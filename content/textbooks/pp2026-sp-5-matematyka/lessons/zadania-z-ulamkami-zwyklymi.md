@@ -80,7 +80,18 @@ steps:
     text: 'Po przerwie przejechali **$3$** z tych $4$ kawałków ($3 \cdot 6 = 18\text{ km}$). Do mety został dokładnie **$1$ kawałek**, czyli **$6\text{ km}$**!'
   - icon: ✨
     title: To samo na samych ułamkach
-    text: 'Do mety została $\frac{1}{4}$ z pozostałych $\frac{2}{3}$ całej trasy: $\frac{1}{4} \cdot \frac{2}{3} = \frac{2}{12} = \frac{1}{6}$ całej trasy. Sprawdzamy: $\frac{1}{6} \cdot 36\text{ km} = 6\text{ km}$!'
+    text: |
+      Do mety została $\frac{1}{4}$ z pozostałych $\frac{2}{3}$ całej trasy:
+
+      $$
+      \frac{1}{4} \cdot \frac{2}{3} = \frac{2}{12} = \frac{1}{6}
+      $$
+
+      Sprawdzamy, ile to kilometrów:
+
+      $$
+      \frac{1}{6} \cdot 36\text{ km} = 6\text{ km}
+      $$
 done: Rysunek paskowy wszystko rozjaśnia!
 ```
 
@@ -108,22 +119,35 @@ W wyrażeniach z ułamkami zwykłymi obowiązuje **dokładnie taka sama kolejno�
 
 Prześledź krok po kroku obliczenie wyrażenia $\left(1\frac{1}{2} - \frac{3}{4}\right) : \left(\frac{1}{2}\right)^2 + \frac{2}{3}$!
 
-```steps
-title: Kolejność działań krok po kroku
+```derivation
+title: 'Przykład – Kolejność działań z ułamkami zwykłymi'
+intro: 'W każdej linijce wykonujemy jedno kolejne działanie zgodnie z drabiną pierwszeństwa, a resztę wyrażenia przepisujemy bez zmian.'
 steps:
-  - icon: '1️⃣'
-    title: Najpierw nawias
-    text: '$1\frac{1}{2} - \frac{3}{4} = 1\frac{2}{4} - \frac{3}{4} = \frac{6}{4} - \frac{3}{4} = \frac{3}{4}$. Wyrażenie wygląda teraz tak: $\frac{3}{4} : \left(\frac{1}{2}\right)^2 + \frac{2}{3}$.'
-  - icon: '2️⃣'
-    title: Potem potęga
-    text: '$\left(\frac{1}{2}\right)^2 = \frac{1}{4}$. Mamy już: $\frac{3}{4} : \frac{1}{4} + \frac{2}{3}$.'
-  - icon: '3️⃣'
-    title: Dzielenie przed dodawaniem
-    text: '$\frac{3}{4} : \frac{1}{4} = \frac{3}{4} \cdot \frac{4}{1} = 3$. Zostało ostatnie działanie: $3 + \frac{2}{3}$.'
-  - icon: '4️⃣'
-    title: Dodawanie na sam koniec
-    text: '$3 + \frac{2}{3} = 3\frac{2}{3}$. Gotowe!'
-done: Czysto i po kolei!
+  - label: 'Start'
+    eq: '\left(1\frac{1}{2} - \frac{3}{4}\right) : \left(\frac{1}{2}\right)^2 + \frac{2}{3}'
+    op: 'Sprowadzamy ułamki w nawiasie do wspólnego mianownika $4$'
+    why: 'Zaczynamy od nawiasu, a aby odjąć $\frac{3}{4}$ od $1\frac{1}{2}$, musimy mieć jednakowe mianowniki ($1\frac{1}{2} = 1\frac{2}{4}$).'
+  - label: 'Krok 1 – Działanie w nawiasie'
+    eq: '\left(1\frac{2}{4} - \frac{3}{4}\right) : \left(\frac{1}{2}\right)^2 + \frac{2}{3}'
+    op: 'Pożyczamy $1$ całość w nawiasie ($1\frac{2}{4} = \frac{6}{4}$) i odejmujemy $\frac{3}{4}$'
+    why: 'Od $2$ nie odejmiemy $3$, więc zamieniamy $1\frac{2}{4}$ na $\frac{6}{4}$; wtedy $\frac{6}{4} - \frac{3}{4} = \frac{3}{4}$.'
+  - eq: '\frac{3}{4} : \left(\frac{1}{2}\right)^2 + \frac{2}{3}'
+    op: 'Obliczamy potęgę $\left(\frac{1}{2}\right)^2$'
+    why: 'Po nawiasie kolej na potęgowanie: $\frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$.'
+  - label: 'Krok 2 – Potęgowanie'
+    eq: '\frac{3}{4} : \frac{1}{4} + \frac{2}{3}'
+    op: 'Zamieniamy dzielenie przez $\frac{1}{4}$ na mnożenie przez odwrotność ($\frac{4}{1}$)'
+    why: 'Dzielenie wykonujemy przed dodawaniem, a podzielić przez ułamek to pomnożyć przez jego odwrotność.'
+  - label: 'Krok 3 – Dzielenie przed dodawaniem'
+    eq: '\frac{3}{4} \cdot \frac{4}{1} + \frac{2}{3}'
+    op: 'Skracamy czwórki na krzyż i obliczamy iloczyn'
+    why: 'Z iloczynu $\frac{3}{4} \cdot \frac{4}{1}$ zostaje po prostu $3$.'
+  - eq: '3 + \frac{2}{3}'
+    op: 'Dodajemy liczbę całkowitą i ułamek'
+    why: 'Na sam koniec zostało już tylko proste dodawanie.'
+  - label: 'Krok 4 – Końcowy wynik'
+    eq: '3\frac{2}{3}'
+result: 'Wartość całego wyrażenia wynosi **$3\frac{2}{3}$**.'
 ```
 
 Sprawdź, czy potrafisz ułożyć w odpowiedniej kolejności kroki dla podobnego wyrażenia!
@@ -161,7 +185,22 @@ questions:
         feedback: 'Pamiętaj o kolejności działań – najpierw wykonujemy mnożenie $\frac{1}{2} \cdot \frac{2}{3}$, a dopiero potem dodawanie!'
       - text: '$1$'
       - text: '$\frac{4}{5}$'
-    explanation: 'Najpierw mnożymy: $\frac{1}{2} \cdot \frac{2}{3} = \frac{1}{3}$. Potem dodajemy: $\frac{1}{2} + \frac{1}{3} = \frac{3}{6} + \frac{2}{6} = \frac{5}{6}$.'
+    explanation: |
+      Najpierw wykonujemy mnożenie:
+
+      $$
+      \frac{1}{2} \cdot \frac{2}{3} = \frac{1}{3}
+      $$
+
+      Potem sprowadzamy ułamki do wspólnego mianownika $6$ i dodajemy:
+
+      $$
+      \frac{1}{2} + \frac{1}{3} = \frac{3}{6} + \frac{2}{6}
+      $$
+
+      $$
+      \frac{3}{6} + \frac{2}{6} = \frac{5}{6}
+      $$
   - question: 'Oblicz wartość wyrażenia $\left(1 - \frac{1}{3}\right)^2$.'
     options:
       - text: '$\frac{4}{9}$'
@@ -170,7 +209,18 @@ questions:
         feedback: 'Najpierw odejmij w nawiasie ($1 - \frac{1}{3} = \frac{2}{3}$), a dopiero potem podnieś wynik do kwadratu!'
       - text: '$\frac{2}{9}$'
       - text: '$\frac{4}{3}$'
-    explanation: 'Najpierw nawias: $1 - \frac{1}{3} = \frac{2}{3}$. Potem potęga: $\left(\frac{2}{3}\right)^2 = \frac{4}{9}$.'
+    explanation: |
+      Najpierw obliczamy różnicę w nawiasie:
+
+      $$
+      1 - \frac{1}{3} = \frac{2}{3}
+      $$
+
+      Następnie podnosimy wynik do kwadratu:
+
+      $$
+      \left(\frac{2}{3}\right)^2 = \frac{4}{9}
+      $$
   - question: 'Lena miała $45$ naklejek. Oddała siostrze $\frac{2}{5}$ wszystkich naklejek, a $\frac{1}{3}$ **pozostałych** wkleiła do zeszytu. Ile naklejek jej jeszcze zostało?'
     options:
       - text: '$18$'
@@ -181,7 +231,26 @@ questions:
         feedback: '$27$ naklejek zostało po oddaniu siostrze – trzeba jeszcze odjąć te wklejone do zeszytu!'
       - text: '$9$'
         feedback: '$9$ naklejek Lena wkleiła do zeszytu – pytanie dotyczy tego, ile zostało.'
-    explanation: 'Siostra dostała $\frac{2}{5} \cdot 45 = 18$, zostało $45 - 18 = 27$. Wklejono $\frac{1}{3} \cdot 27 = 9$, więc zostało $27 - 9 = 18$ naklejek.'
+    explanation: |
+      Najpierw liczymy naklejki oddane siostrze i pozostałą liczbę:
+
+      $$
+      \frac{2}{5} \cdot 45 = 18
+      $$
+
+      $$
+      45 - 18 = 27
+      $$
+
+      Teraz liczymy $\frac{1}{3}$ z pozostałych $27$ naklejek i odejmujemy je:
+
+      $$
+      \frac{1}{3} \cdot 27 = 9
+      $$
+
+      $$
+      27 - 9 = 18
+      $$
   - question: 'Zbiornik na deszczówkę ma pojemność $80\text{ l}$ i jest wypełniony w $\frac{3}{4}$. Kacper zużył $25\text{ l}$ wody do podlania pomidorów. Ile litrów wody zostało w zbiorniku?'
     options:
       - text: '$35\text{ l}$'
@@ -191,7 +260,18 @@ questions:
       - text: '$60\text{ l}$'
         feedback: '$60\text{ l}$ było w zbiorniku przed podlewaniem – odejmij zużyte $25\text{ l}$.'
       - text: '$45\text{ l}$'
-    explanation: 'Na początku w zbiorniku było $\frac{3}{4} \cdot 80 = 60\text{ l}$ wody. Po zużyciu $25\text{ l}$ zostało $60 - 25 = 35\text{ l}$.'
+    explanation: |
+      Na początku w zbiorniku było:
+
+      $$
+      \frac{3}{4} \cdot 80\text{ l} = 60\text{ l}
+      $$
+
+      Po zużyciu $25\text{ l}$ zostało:
+
+      $$
+      60\text{ l} - 25\text{ l} = 35\text{ l}
+      $$
   - question: 'Na jedną blachę piernika potrzeba $\frac{3}{4}\text{ kg}$ mąki. Ile **pełnych** blach piernika można upiec z $3\frac{1}{2}\text{ kg}$ mąki?'
     options:
       - text: '$4$ pełne blachy'
@@ -201,19 +281,46 @@ questions:
       - text: '$3$ pełne blachy'
       - text: '$4\frac{2}{3}$ blachy'
         feedback: 'Pytanie brzmi: ile **pełnych** blach można upiec?'
-    explanation: '$3\frac{1}{2} : \frac{3}{4} = \frac{7}{2} \cdot \frac{4}{3} = \frac{14}{3} = 4\frac{2}{3}$. Z tej mąki wyjdą więc **$4$ pełne blachy** (i trochę mąki zostanie).'
+    explanation: |
+      Zamieniamy liczbę mieszaną na ułamek niewłaściwy i mnożymy przez odwrotność:
+
+      $$
+      3\frac{1}{2} : \frac{3}{4} = \frac{7}{2} \cdot \frac{4}{3}
+      $$
+
+      Skracamy $4$ i $2$ przez $2$, a potem wyłączamy całości:
+
+      $$
+      \frac{14}{3} = 4\frac{2}{3}
+      $$
+
+      Z tej mąki wyjdą więc **$4$ pełne blachy** (i trochę mąki zostanie).
 ```
 
 ```reveal
 title: Zadanie 1 – trzy dni z książką Filipa
 prompt: 'Książka przygodowa Filipa ma $180$ stron. Pierwszego dnia Filip przeczytał $\frac{1}{4}$ całej książki, drugiego dnia $\frac{2}{5}$ **reszty**, a trzeciego dnia dokończył książkę. Ile stron przeczytał trzeciego dnia?'
 hint: 'Policz krok po kroku: najpierw strony z pierwszego dnia, potem ile stron zostało, potem strony z drugiego dnia.'
-answer: |-
-  1. Pierwszy dzień: $\frac{1}{4} \cdot 180 = 45$ stron.  
-  2. Zostało po pierwszym dniu: $180 - 45 = 135$ stron.  
-  3. Drugi dzień: $\frac{2}{5} \cdot 135 = 2 \cdot 27 = 54$ strony.  
-  4. Trzeci dzień: $135 - 54 = 81$ stron.  
-  Sprawdzenie: $45 + 54 + 81 = 180$ stron – zgadza się!
+steps:
+  - label: 'Krok 1 – Pierwszy dzień ($\frac{1}{4}$ ze $180$ stron)'
+    eq: '\frac{1}{4} \cdot 180 = 45'
+    op: 'Obliczamy, ile stron zostało po pierwszym dniu'
+    why: 'Drugiego dnia Filip czytał ułamek reszty, więc najpierw musimy wyznaczyć tę resztę.'
+  - label: 'Krok 2 – Strony pozostałe po pierwszym dniu'
+    eq: '180 - 45 = 135'
+    op: 'Obliczamy $\frac{2}{5}$ ze $135$ stron (drugi dzień)'
+    why: 'Mnożymy pozostałą liczbę stron przez $\frac{2}{5}$.'
+  - label: 'Krok 3 – Drugi dzień ($\frac{2}{5}$ z reszty)'
+    eq: '\frac{2}{5} \cdot 135'
+    op: 'Skracamy $135$ i $5$ przez $5$ ($135 : 5 = 27$) i mnożymy przez $2$'
+    why: 'Jedna piąta z $135$ to $27$, więc dwie piąte to $2 \cdot 27$.'
+  - eq: '2 \cdot 27 = 54'
+    op: 'Odejmujemy strony z drugiego dnia od reszty $135$ stron'
+    why: 'Trzeciego dnia Filip przeczytał dokładnie to, co jeszcze zostało.'
+  - label: 'Krok 4 – Trzeci dzień'
+    eq: '135 - 54 = 81'
+    note: 'Sprawdzenie: $45 + 54 + 81 = 180$ stron – wszystko się zgadza!'
+result: 'Trzeciego dnia Filip przeczytał **$81$ stron**.'
 ```
 
 ```reveal
@@ -223,9 +330,39 @@ prompt: |-
   a) $3\frac{1}{3} - 1\frac{1}{2} \cdot 1\frac{1}{9}$  
   b) $\left(\frac{2}{3} + \frac{1}{6}\right) : \left(\frac{5}{6}\right)^2$
 hint: 'W podpunkcie a) najpierw wykonaj mnożenie (zamień na ułamki niewłaściwe i skróć!). W podpunkcie b) policz nawias i potęgę, a potem podziel.'
-answer: |-
-  a) Najpierw mnożenie: $1\frac{1}{2} \cdot 1\frac{1}{9} = \frac{3}{2} \cdot \frac{10}{9} = \frac{5}{3} = 1\frac{2}{3}$. Następnie odejmowanie z pożyczeniem całości: $3\frac{1}{3} - 1\frac{2}{3} = 2\frac{4}{3} - 1\frac{2}{3} = 1\frac{2}{3}$.  
-  b) Nawias: $\frac{2}{3} + \frac{1}{6} = \frac{4}{6} + \frac{1}{6} = \frac{5}{6}$. Potęga: $\left(\frac{5}{6}\right)^2 = \frac{25}{36}$. Dzielenie: $\frac{5}{6} : \frac{25}{36} = \frac{5}{6} \cdot \frac{36}{25} = \frac{6}{5} = 1\frac{1}{5}$.
+steps:
+  - label: 'Podpunkt a) – Najpierw mnożenie'
+    eq: '3\frac{1}{3} - 1\frac{1}{2} \cdot 1\frac{1}{9}'
+    op: 'Zamieniamy czynniki w iloczynie na ułamki niewłaściwe'
+    why: 'Mnożenie ma pierwszeństwo przed odejmowaniem, a liczby mieszane przed mnożeniem zamieniamy na ułamki niewłaściwe.'
+  - eq: '3\frac{1}{3} - \frac{3}{2} \cdot \frac{10}{9}'
+    op: 'Skracamy na krzyż ($3$ z $9$ przez $3$ oraz $10$ z $2$ przez $2$) i wyłączamy całości'
+    why: 'Otrzymujemy $\frac{5}{3} = 1\frac{2}{3}$.'
+  - eq: '3\frac{1}{3} - 1\frac{2}{3}'
+    op: 'Pożyczamy $1$ całość z $3\frac{1}{3}$ ($3\frac{1}{3} = 2\frac{4}{3}$)'
+    why: 'Nie możemy odjąć $\frac{2}{3}$ od $\frac{1}{3}$, więc zamieniamy jedną całość na $\frac{3}{3}$.'
+  - eq: '2\frac{4}{3} - 1\frac{2}{3}'
+    op: 'Odejmujemy całości od całości i liczniki od liczników'
+    why: 'Mamy $2 - 1 = 1$ oraz $\frac{4}{3} - \frac{2}{3} = \frac{2}{3}$.'
+  - eq: '1\frac{2}{3}'
+  - label: 'Podpunkt b) – Nawias i potęga'
+    eq: '\left(\frac{2}{3} + \frac{1}{6}\right) : \left(\frac{5}{6}\right)^2'
+    op: 'Sprowadzamy ułamki w nawiasie do mianownika $6$ i dodajemy'
+    why: 'Zaczynamy od nawiasu: $\frac{2}{3} = \frac{4}{6}$, więc $\frac{4}{6} + \frac{1}{6} = \frac{5}{6}$.'
+  - eq: '\frac{5}{6} : \left(\frac{5}{6}\right)^2'
+    op: 'Obliczamy potęgę $\left(\frac{5}{6}\right)^2$'
+    why: 'Podnosimy do kwadratu licznik ($5^2 = 25$) i mianownik ($6^2 = 36$).'
+  - eq: '\frac{5}{6} : \frac{25}{36}'
+    op: 'Zamieniamy dzielenie na mnożenie przez odwrotność ($\frac{36}{25}$)'
+    why: 'Aby podzielić przez ułamek, mnożymy przez jego odwrotność.'
+  - eq: '\frac{5}{6} \cdot \frac{36}{25}'
+    op: 'Skracamy na krzyż przez $5$ oraz przez $6$'
+    why: 'Po skróceniu zostaje $\frac{6}{5}$.'
+  - eq: '\frac{6}{5}'
+    op: 'Wyłączamy całości'
+    why: 'W szóstce mieści się jedna piątka i zostaje $\frac{1}{5}$.'
+  - eq: '1\frac{1}{5}'
+result: 'Wyniki: a) **$1\frac{2}{3}$**, b) **$1\frac{1}{5}$**.'
 ```
 
 Zadanie 3 warto zacząć od rysunku – zbuduj go i spróbuj policzyć, zanim zobaczysz dwa ostatnie etapy.
@@ -273,10 +410,19 @@ parts:
 title: Zadanie 3 – zagadka ze zbiornikiem (od końca!)
 prompt: 'Ze zbiornika pełnego soku odlano $\frac{3}{7}$ jego zawartości. W zbiorniku zostało jeszcze $28\text{ l}$ soku. Ile litrów soku było w zbiorniku na początku?'
 hint: 'Narysuj pasek podzielony na $7$ równych części! Skreśl $3$ części – ile równych części zostało i ile litrów one tworzą?'
-answer: |-
-  Skoro odlano $\frac{3}{7}$ zbiornika, to zostało $1 - \frac{3}{7} = \frac{4}{7}$ jego zawartości.  
-  Te $4$ równe części z $7$ to $28\text{ l}$, więc $1$ część ($\frac{1}{7}$) wynosi $28 : 4 = 7\text{ l}$.  
-  Cały zbiornik ($7$ części) mieścił $7 \cdot 7 = 49\text{ l}$ soku! (Ten sam wynik daje jedno dzielenie: $28 : \frac{4}{7} = 28 \cdot \frac{7}{4} = 49\text{ l}$.)
+steps:
+  - label: 'Krok 1 – Jaka część zbiornika została?'
+    eq: '1 - \frac{3}{7} = \frac{4}{7}'
+    op: 'Obliczamy pojemność jednej z $7$ równych części ($\frac{1}{7}$)'
+    why: 'Skoro $4$ równe części to $28\text{ l}$, dzielimy $28\text{ l}$ przez $4$.'
+  - label: 'Krok 2 – Jedna część ($\frac{1}{7}$ zbiornika)'
+    eq: '28\text{ l} : 4 = 7\text{ l}'
+    op: 'Mnożymy jedną część przez wszystkie $7$ części zbiornika'
+    why: 'Cały zbiornik składa się z siedmiu takich samych części po $7\text{ l}$.'
+  - label: 'Krok 3 – Pojemność całego zbiornika'
+    eq: '7 \cdot 7\text{ l} = 49\text{ l}'
+    note: 'Ten sam wynik daje jedno dzielenie: $28 : \frac{4}{7} = 28 \cdot \frac{7}{4} = 49\text{ l}$.'
+result: 'Na początku w zbiorniku było **$49\text{ l}$** soku.'
 ```
 
 ## Podsumowanie

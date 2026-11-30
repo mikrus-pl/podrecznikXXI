@@ -39,7 +39,7 @@ steps:
     focus: ilosc
     state: { wiersz: ilosc }
   - title: 'Krok 2: wartość pozycji'
-    text: 'Kajzerki: ilość · cena. W groszach łatwiej: $4 \cdot 85\text{ gr} = 340\text{ gr} = 3{,}40\text{ zł}$.'
+    text: 'Kajzerki: ilość · cena. W groszach łatwiej: $4 \cdot 85\text{ gr} = 340\text{ gr}$, czyli $3{,}40\text{ zł}$.'
     focus: pozycja
     state: { wiersz: '1' }
   - title: Soki
@@ -99,11 +99,40 @@ steps:
   - icon: 🔎
     text: '**Krok 1 (ilość towarów):** Sprawdź, czy liczba sztuk zgadza się z tym, co masz w torbie (np. 4 kajzerki, 2 soki).'
   - icon: ✖️
-    text: '**Krok 2 (wartość pozycji):** Pomnóż ilość przez cenę za jedną sztukę lub kilogram, np. $4 \cdot 0{,}85\text{ zł} = 340\text{ gr} = \mathbf{3{,}40\text{ zł}}$, a $2 \cdot 6{,}25\text{ zł} = \mathbf{12{,}50\text{ zł}}$.'
+    text: '**Krok 2 (wartość pozycji):** Pomnóż ilość przez cenę za jedną sztukę lub kilogram, np. dla kajzerek $4 \cdot 85\text{ gr} = 340\text{ gr}$ (czyli **$3{,}40\text{ zł}$**), a dla soków $2 \cdot 6{,}25\text{ zł} = \mathbf{12{,}50\text{ zł}}$.'
   - icon: ➕
-    text: '**Krok 3 (suma i rabat):** Dodaj wartości wszystkich pozycji: $5{,}60 + 3{,}40 = 9{,}00\text{ zł}$; $9{,}00 + 9{,}00 = 18{,}00\text{ zł}$; $18{,}00 + 12{,}50 = 30{,}50\text{ zł}$; $30{,}50 + 8{,}90 = \mathbf{39{,}40\text{ zł}}$. Po odjęciu rabatu $2{,}00\text{ zł}$ zostaje **37,40 zł**.'
+    text: '**Krok 3 (suma i rabat):** Dodaj wartości wszystkich pozycji, a następnie odejmij ewentualny rabat – zobacz pełny rachunek poniżej.'
   - icon: 💵
-    text: '**Krok 4 (reszta):** Sprawdź resztę z 50,00 zł: od 37,40 do 38,00 to 60 gr, od 38,00 do 50,00 to 12 zł → **12,60 zł**. Wszystko się zgadza!'
+    text: '**Krok 4 (reszta):** Sprawdź resztę z 50,00 zł metodą doliczania do pełnego złotego i dalej do 50 zł.'
+```
+
+```derivation
+title: 'Sprawdzamy sumę, rabat i resztę z paragonu krok po kroku'
+intro: 'Dodajemy kolejno pięć pozycji ze sklepu „Pod Dębem”, odejmujemy rabat i kontrolujemy resztę z $50{,}00\text{ zł}$.'
+steps:
+  - label: 'Krok 1 – Chleb i kajzerki'
+    eq: '5{,}60\text{ zł} + 3{,}40\text{ zł} = 9{,}00\text{ zł}'
+    op: 'Dokładamy wartość jabłek ($9{,}00\text{ zł}$)'
+    why: 'Z chleba i bułek wyszła równa kwota $9{,}00\text{ zł}$, do której łatwo dodać kolejne $9{,}00\text{ zł}$.'
+  - label: 'Krok 2 – Dokładamy jabłka'
+    eq: '9{,}00\text{ zł} + 9{,}00\text{ zł} = 18{,}00\text{ zł}'
+    op: 'Dokładamy dwa soki ($12{,}50\text{ zł}$)'
+    why: 'Dodajemy najpierw pełne złote ($18 + 12 = 30$) i dopisujemy $50\text{ gr}$.'
+  - label: 'Krok 3 – Dokładamy soki'
+    eq: '18{,}00\text{ zł} + 12{,}50\text{ zł} = 30{,}50\text{ zł}'
+    op: 'Dokładamy ostatnią pozycję – ser żółty ($8{,}90\text{ zł}$)'
+    why: 'Sumujemy wszystkie pięć pozycji, aby sprawdzić pole RAZEM na paragonie.'
+  - label: 'Krok 4 – Suma RAZEM'
+    eq: '30{,}50\text{ zł} + 8{,}90\text{ zł} = 39{,}40\text{ zł}'
+    op: 'Odejmujemy rabat z karty klienta ($2{,}00\text{ zł}$)'
+    why: 'Rabat pomniejsza kwotę do zapłaty przy kasie.'
+  - label: 'Krok 5 – Kwota DO ZAPŁATY'
+    eq: '39{,}40\text{ zł} - 2{,}00\text{ zł} = 37{,}40\text{ zł}'
+    op: 'Sprawdzamy resztę z $50{,}00\text{ zł}$'
+    why: 'Od $37{,}40\text{ zł}$ do $38{,}00\text{ zł}$ brakuje $0{,}60\text{ zł}$, a od $38{,}00\text{ zł}$ do $50{,}00\text{ zł}$ dokładnie $12{,}00\text{ zł}$.'
+  - label: 'Krok 6 – Kontrola reszty'
+    eq: '0{,}60\text{ zł} + 12{,}00\text{ zł} = 12{,}60\text{ zł}'
+result: 'Wszystkie kwoty na paragonie (RAZEM **$39{,}40\text{ zł}$**, DO ZAPŁATY **$37{,}40\text{ zł}$**, RESZTA **$12{,}60\text{ zł}$**) zgadzają się co do grosza!'
 ```
 
 ## Szacowanie w kolejce – czy wystarczy mi pieniędzy?
@@ -217,21 +246,45 @@ parts:
 ```
 
 Nie wolno porównywać samej ceny 3,00 zł z 7,20 zł, bo te opakowania mają różną wielkość! Żeby porównanie było uczciwe, musimy sprowadzić oba produkty do **tej samej ilości** – na przykład do **1 litra**, **1 kilograma** albo **1 sztuki**:
-- W 1 litrze mieszczą się **4 małe kartoniki** ($4 \cdot 250\text{ ml} = 1000\text{ ml}$).
-- Gdyby Staś kupił 4 małe kartoniki, zapłaciłby $4 \cdot 3{,}00\text{ zł} = \mathbf{12{,}00\text{ zł}}$ za litr!
-- Tymczasem duży karton 1 litra kosztuje tylko **7,20 zł** – aż o **4,80 zł taniej**!
+
+```derivation
+title: 'Przykład 1 – Który sok jest naprawdę tańszy?'
+intro: 'Porównujemy mały kartonik ($250\text{ ml}$ za $3{,}00\text{ zł}$) z dużym kartonem ($1\text{ l} = 1000\text{ ml}$ za $7{,}20\text{ zł}$), przeliczając oba na $1$ litr.'
+steps:
+  - label: 'Krok 1 – Ile małych kartoników mieści się w 1 litrze?'
+    eq: '1000\text{ ml} : 250\text{ ml} = 4'
+    op: 'Obliczamy cenę $4$ małych kartoników'
+    why: 'Cztery małe kartoniki dają dokładnie $1$ litr soku – tyle samo co duży karton.'
+  - label: 'Krok 2 – Cena 1 litra w małych kartonikach'
+    eq: '4 \cdot 3{,}00\text{ zł} = 12{,}00\text{ zł}'
+    op: 'Porównujemy z ceną dużego kartonu ($7{,}20\text{ zł}$)'
+    why: 'Teraz obie kwoty dotyczą dokładnie $1$ litra, więc możemy obliczyć różnicę.'
+  - label: 'Krok 3 – O ile tańszy jest duży karton?'
+    eq: '12{,}00\text{ zł} - 7{,}20\text{ zł} = 4{,}80\text{ zł}'
+result: 'Duży karton ($7{,}20\text{ zł}$ za litr) jest aż o **$4{,}80\text{ zł}$ tańszy** na każdym litrze niż małe kartoniki ($12{,}00\text{ zł}$ za litr)!'
+```
 
 Sprawdźmy jeszcze trudniejszy przypadek na przykładzie orzechów:
 
-```steps
-title: 'Co jest tańsze: 200 g orzechów za 10 zł czy 250 g za 12 zł?'
+```derivation
+title: 'Przykład 2 – Orzechy: 200 g za 10 zł czy 250 g za 12 zł?'
+intro: 'Obie paczki mają inną wagę, więc przeliczamy każdą z nich na **1 kilogram** ($1\text{ kg} = 1000\text{ g}$).'
 steps:
-  - icon: ⚖️
-    text: 'Obie paczki mają inną wagę, więc przeliczmy obie na **1 kilogram** ($1\text{ kg} = 1000\text{ g}$).'
-  - text: '**Pierwsza paczka (200 g za 10 zł):** W 1000 g mieści się $1000 : 200 = \mathbf{5}$ takich paczek. Cena za 1 kg to $5 \cdot 10\text{ zł} = \mathbf{50\text{ zł}}$.'
-  - text: '**Druga paczka (250 g za 12 zł):** W 1000 g mieści się $1000 : 250 = \mathbf{4}$ takie paczki. Cena za 1 kg to $4 \cdot 12\text{ zł} = \mathbf{48\text{ zł}}$.'
-  - title: Wniosek
-    text: 'Tańsza w przeliczeniu na kilogram jest **druga paczka (250 g za 12 zł)** – oszczędzasz 2 zł na każdym kilogramie!'
+  - label: 'Krok 1 – Pierwsza paczka (200 g): ile paczek wchodzi w 1 kg?'
+    eq: '1000\text{ g} : 200\text{ g} = 5'
+    op: 'Mnożymy liczbę paczek przez cenę jednej ($10\text{ zł}$)'
+    why: 'Pięć paczek po $200\text{ g}$ waży dokładnie $1\text{ kg}$.'
+  - label: 'Krok 2 – Cena 1 kg dla pierwszej paczki'
+    eq: '5 \cdot 10\text{ zł} = 50\text{ zł}'
+    op: 'Tak samo sprawdzamy drugą paczkę ($250\text{ g}$ za $12\text{ zł}$)'
+    why: 'Aby porównanie było uczciwe, drugą ofertę też sprowadzamy do $1\text{ kg}$.'
+  - label: 'Krok 3 – Druga paczka (250 g): ile paczek wchodzi w 1 kg?'
+    eq: '1000\text{ g} : 250\text{ g} = 4'
+    op: 'Mnożymy liczbę paczek przez cenę jednej ($12\text{ zł}$)'
+    why: 'Cztery paczki po $250\text{ g}$ dają łącznie $1\text{ kg}$.'
+  - label: 'Krok 4 – Cena 1 kg dla drugiej paczki'
+    eq: '4 \cdot 12\text{ zł} = 48\text{ zł}'
+result: 'Tańsza w przeliczeniu na kilogram jest **druga paczka ($250\text{ g}$ za $12\text{ zł}$)** – oszczędzasz **$2\text{ zł}$** na każdym kilogramie ($50\text{ zł} - 48\text{ zł} = 2\text{ zł}$)!'
 ```
 
 ```callout
@@ -258,21 +311,59 @@ pairs:
 title: Zadanie 1 – znajdź błąd na paragonie!
 prompt: 'Zuzia kupiła 3 zeszyty po 3,40 zł i piórnik za 18,50 zł. Na paragonie wydrukowała się suma RAZEM: 30,70 zł. Czy paragon jest poprawny? Jeśli nie, o ile pomyliła się kasa?'
 hint: 'Policz najpierw koszt 3 zeszytów, a potem dodaj cenę piórnika.'
-answer: 'Trzy zeszyty kosztują $3 \cdot 3{,}40\text{ zł} = 9\text{ zł} + 120\text{ gr} = 10{,}20\text{ zł}$. Razem z piórnikiem: $10{,}20 + 18{,}50 = \mathbf{28{,}70\text{ zł}}$. Paragon zawiera błąd – policzono o $30{,}70 - 28{,}70 = \mathbf{2{,}00\text{ zł}}$ za dużo!'
+steps:
+  - label: 'Krok 1 – Koszt trzech zeszytów'
+    text: 'Mnożymy osobno złote ($3 \cdot 3\text{ zł} = 9\text{ zł}$) i grosze ($3 \cdot 40\text{ gr} = 120\text{ gr}$, czyli $1{,}20\text{ zł}$):'
+    eq: '3 \cdot 3{,}40\text{ zł} = 10{,}20\text{ zł}'
+    op: 'Dodajemy cenę piórnika ($18{,}50\text{ zł}$)'
+    why: 'Otrzymamy prawdziwą sumę wszystkich zakupów Zuzi.'
+  - label: 'Krok 2 – Prawdziwa suma zakupów'
+    eq: '10{,}20\text{ zł} + 18{,}50\text{ zł} = 28{,}70\text{ zł}'
+    op: 'Porównujemy z kwotą na paragonie ($30{,}70\text{ zł}$)'
+    why: 'Odejmując prawdziwy koszt od sumy z paragonu, sprawdzimy wielkość pomyłki.'
+  - label: 'Krok 3 – Wielkość pomyłki kasy'
+    eq: '30{,}70\text{ zł} - 28{,}70\text{ zł} = 2{,}00\text{ zł}'
+result: 'Paragon zawiera błąd – kasa policzyła o **$2{,}00\text{ zł}$** za dużo!'
 ```
 
 ```reveal
 title: Zadanie 2 – szybkie szacowanie w sklepie
 prompt: 'Staś ma 40 zł i chce kupić zestaw klocków za 18,90 zł, flamastry za 11,80 zł oraz klej za 6,70 zł. Oszacuj w pamięci (bez dokładnego dodawania groszy), czy 40 zł wystarczy.'
 hint: 'Zaokrąglij każdą cenę w górę do pełnych złotych i zsumuj.'
-answer: 'Zaokrąglamy w górę: $19 + 12 + 7 = 38\text{ zł}$. Ponieważ nawet po zawyżeniu cen wychodzi mniej niż 40 zł, **pieniędzy na pewno wystarczy**! (Dokładny koszt to 37,40 zł, więc zostanie jeszcze 2,60 zł reszty).'
+steps:
+  - label: 'Krok 1 – Zaokrąglenie każdej ceny w górę'
+    eq: '18{,}90\text{ zł} \to 19\text{ zł}, \qquad 11{,}80\text{ zł} \to 12\text{ zł}, \qquad 6{,}70\text{ zł} \to 7\text{ zł}'
+    op: 'Dodajemy zaokrąglone ceny w pamięci'
+    why: 'Ponieważ każdą cenę zawyżyliśmy, dokładny rachunek na pewno będzie mniejszy od tej sumy.'
+  - label: 'Krok 2 – Suma oszacowanych cen'
+    eq: '19\text{ zł} + 12\text{ zł} + 7\text{ zł} = 38\text{ zł}'
+    op: 'Porównujemy szacunek z kwotą w portfelu ($40\text{ zł}$)'
+    why: 'Jeśli nawet zawyżona suma nie przekracza $40\text{ zł}$, pieniędzy na pewno wystarczy.'
+  - label: 'Krok 3 – Porównanie z budżetem'
+    eq: '38\text{ zł} < 40\text{ zł}'
+result: '**Pieniędzy na pewno wystarczy!** (Dokładny koszt to $37{,}40\text{ zł}$, więc Stasiowi zostanie jeszcze $2{,}60\text{ zł}$ reszty).'
 ```
 
 ```reveal
 title: Zadanie 3 – promocja „3 w cenie 2”
 prompt: 'Jeden batonik zbożowy kosztuje 2,70 zł. W promocji „kup 3, zapłać za 2” ile tak naprawdę kosztuje jeden batonik?'
 hint: 'Najpierw policz, ile zapłacisz za wszystkie 3 batoniki, a potem podziel tę kwotę przez 3 (najłatwiej w groszach!).'
-answer: 'Za 3 batoniki płacisz jak za 2: $2 \cdot 2{,}70\text{ zł} = 5{,}40\text{ zł} = 540\text{ gr}$. Dzielimy przez 3 batoniki: $540\text{ gr} : 3 = 180\text{ gr} = \mathbf{1{,}80\text{ zł}}$ za jeden batonik. To o 90 gr taniej na sztuce!'
+steps:
+  - label: 'Krok 1 – Kwota do zapłaty za 3 batoniki (jak za 2)'
+    eq: '2 \cdot 2{,}70\text{ zł} = 5{,}40\text{ zł}'
+    op: 'Zamieniamy tę kwotę na grosze'
+    why: 'W groszach łatwo wykonać dzielenie przez $3$ bez przecinka.'
+  - label: 'Krok 2 – Zamiana na grosze'
+    eq: '5{,}40\text{ zł} = 540\text{ gr}'
+    op: 'Dzielimy łączną kwotę równo przez $3$ batoniki'
+    why: 'Otrzymujemy cenę jednego batonika w promocji.'
+  - label: 'Krok 3 – Cena jednego batonika w groszach'
+    eq: '540\text{ gr} : 3 = 180\text{ gr}'
+    op: 'Zamieniamy wynik z powrotem na złote i grosze'
+    why: 'Ponieważ $100\text{ gr} = 1\text{ zł}$, kwota $180\text{ gr}$ to $1{,}80\text{ zł}$.'
+  - label: 'Krok 4 – Zapis w złotych'
+    eq: '180\text{ gr} = 1{,}80\text{ zł}'
+result: 'W tej promocji jeden batonik kosztuje **$1{,}80\text{ zł}$** – o $90\text{ gr}$ taniej na każdej sztuce!'
 ```
 
 ## Sprawdź się
@@ -298,7 +389,20 @@ questions:
       - text: 'paczka 1 kg – taniej o 1,70 zł na kilogramie'
         feedback: 'Sprawdź różnicę: $9{,}60 - 8{,}90 = 0{,}70\text{ zł}$, czyli 70 groszy.'
       - text: 'oba kosztują tyle samo za kilogram'
-    explanation: 'Dwie paczki po 500 g to 1 kg i kosztują $2 \cdot 4{,}80 = 9{,}60\text{ zł}$. Paczka 1 kg za 8,90 zł jest tańsza o 0,70 zł (70 gr).'
+    explanation: |
+      Dwie paczki po $500\text{ g}$ to razem $1\text{ kg}$ ryżu:
+
+      $$
+      2 \cdot 4{,}80\text{ zł} = 9{,}60\text{ zł}
+      $$
+
+      Porównujemy z ceną paczki $1\text{ kg}$ ($8{,}90\text{ zł}$):
+
+      $$
+      9{,}60\text{ zł} - 8{,}90\text{ zł} = 0{,}70\text{ zł}
+      $$
+
+      Paczka $1\text{ kg}$ jest tańsza o $70\text{ gr}$ na kilogramie.
   - question: 'Masz 25 zł. W koszyku są cztery produkty po: 5,99 zł, 6,49 zł, 4,89 zł i 5,79 zł. Które szacowanie daje pewność, że pieniędzy wystarczy?'
     options:
       - text: '6 + 7 + 5 + 6 = 24 zł – na pewno wystarczy'
@@ -308,7 +412,14 @@ questions:
       - text: '6 + 6 + 5 + 6 = 23 zł – ale 6,49 zaokrąglono w dół'
         feedback: 'Dla pełnej pewności wszystkie ceny zaokrąglamy w górę (6,49 zł → 7 zł).'
       - text: 'nie wystarczy, bo to ponad 25 zł'
-    explanation: 'Każdą cenę zaokrągliliśmy w górę (6 + 7 + 5 + 6 = 24 zł < 25 zł), więc rzeczywisty rachunek na pewno zmieści się w 25 zł.'
+    explanation: |
+      Każdą cenę zaokrąglamy w górę do pełnych złotych ($6\text{ zł}$, $7\text{ zł}$, $5\text{ zł}$ i $6\text{ zł}$):
+
+      $$
+      6\text{ zł} + 7\text{ zł} + 5\text{ zł} + 6\text{ zł} = 24\text{ zł}
+      $$
+
+      Ponieważ $24\text{ zł} < 25\text{ zł}$, rzeczywisty rachunek na pewno zmieści się w $25\text{ zł}$.
   - question: 'Paczka suszonych śliwek o wadze 200 g kosztuje 8,00 zł. Jaka cena za 1 kg powinna widnieć małym drukiem na etykiecie?'
     options:
       - text: '40,00 zł / kg'
@@ -318,7 +429,20 @@ questions:
       - text: '32,00 zł / kg'
         feedback: '4 paczki po 200 g to dopiero 800 g, a na 1 kg potrzeba 5 paczek.'
       - text: '80,00 zł / kg'
-    explanation: 'W 1 kg mieści się 5 paczek po 200 g, więc $5 \cdot 8{,}00\text{ zł} = 40{,}00\text{ zł}$ za kilogram.'
+    explanation: |
+      Sprawdzamy, ile paczek po $200\text{ g}$ mieści się w $1\text{ kg}$ ($1000\text{ g}$):
+
+      $$
+      1000\text{ g} : 200\text{ g} = 5
+      $$
+
+      Mnożymy cenę jednej paczki przez $5$:
+
+      $$
+      5 \cdot 8{,}00\text{ zł} = 40{,}00\text{ zł}
+      $$
+
+      Na etykiecie powinno widnieć $40{,}00\text{ zł}$ za kilogram.
   - question: 'Kiedy NIE opłaca się kupić większego opakowania z niższą ceną za kilogram?'
     options:
       - text: 'Gdy nie zdążysz go zjeść przed końcem terminu ważności i część się zepsuje.'

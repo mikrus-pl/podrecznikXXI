@@ -141,24 +141,37 @@ pairs:
 title: 'Zadanie 1 – policz skalę iluzji na uciętej osi Y'
 prompt: 'Liczba wypożyczeń w bibliotece wzrosła ze $100$ w październiku do $105$ w listopadzie. Na wykresie słupkowym oś pionową zaczęto jednak od liczby $95$. a) O ile procent naprawdę wzrosła liczba wypożyczeń? b) Ile razy wyższy jest słupek listopadowy od październikowego na tym wykresie?'
 hint: 'Na wykresie z osią od $95$ wysokość słupka to różnica między wartością a $95$!'
-answer: |-
-  - a) Realny wzrost: $\frac{105 - 100}{100} = \frac{5}{100} = 5\%$.
-  - b) Wysokości słupków na wykresie zaczynającym się od $95$:
-    - październik: $100 - 95 = 5$ jednostek,
-    - listopad: $105 - 95 = 10$ jednostek.
-    Słupek listopadowy jest dokładnie **$2$ razy wyższy** ($10 : 5 = 2$), więc wzrokowo sugeruje wzrost o **$100\%$** zamiast realnych **$5\%$**!
+steps:
+  - label: 'Podpunkt a) – Realny przyrost wypożyczeń'
+    eq: '105 - 100 = 5'
+    op: 'Dzielimy przyrost przez liczbę wypożyczeń w październiku ($100$)'
+    why: 'Bazą ($100\%$) jest zawsze wartość początkowa, czyli październik.'
+  - eq: '\frac{5}{100} = 5\%'
+  - label: 'Podpunkt b) – Wysokości słupków na wykresie z osią od $95$'
+    text: 'Od każdej wartości odejmujemy początek osi pionowej ($95$):'
+    eq: '100 - 95 = 5 \qquad \text{oraz} \qquad 105 - 95 = 10'
+    op: 'Dzielimy wysokość słupka listopadowego przez wysokość październikowego'
+    why: 'Sprawdzamy, ile razy wyższy wydaje się drugi słupek na rysunku.'
+  - eq: '10 : 5 = 2'
+result: '**Odpowiedź:** a) Liczba wypożyczeń wzrosła naprawdę o **$5\%$**. b) Na wykresie z uciętą osią drugi słupek jest dokładnie **$2$ razy wyższy**, więc wzrokowo sugeruje wzrost o $100\%$!'
 ```
 
 ```reveal
 title: 'Zadanie 2 – pułapka piktogramu 2D'
 prompt: 'Firma sprzedała w tym roku $3$ razy więcej rowerów niż rok temu. Grafik narysował dla zeszłego roku kwadratową ikonę o boku $2\ \text{cm}$, a dla tego roku powiększył ją $3$-krotnie – do kwadratu o boku $6\ \text{cm}$. Ile razy wzrosło pole tej ikony?'
 hint: 'Porównaj pole kwadratu o boku $2\ \text{cm}$ z polem kwadratu o boku $6\ \text{cm}$.'
-answer: |-
-  - Pole mniejszej ikony: $P_1 = 2 \cdot 2 = 4\ \text{cm}^2$.
-  - Pole większej ikony: $P_2 = 6 \cdot 6 = 36\ \text{cm}^2$.
-  - Stosunek pól: $36 : 4 = 9$.
-
-  **Wniosek:** Sprzedaż wzrosła $3$-krotnie, ale pole obrazka wzrosło aż **$9$-krotnie**! Aby piktogram był uczciwy, zamiast powiększać jedną ikonę w dwóch wymiarach, należy ustawić obok siebie $3$ jednakowe ikony!
+steps:
+  - label: 'Krok 1 – Pole mniejszej ikony (kwadrat o boku $2\ \text{cm}$)'
+    eq: 'P_1 = 2 \cdot 2 = 4\ \text{cm}^2'
+    op: 'Obliczamy pole powiększonej ikony (kwadrat o boku $6\ \text{cm}$)'
+    why: 'Trzykrotne powiększenie boku zwiększa zarówno szerokość, jak i wysokość kwadratu.'
+  - label: 'Krok 2 – Pole większej ikony (kwadrat o boku $6\ \text{cm}$)'
+    eq: 'P_2 = 6 \cdot 6 = 36\ \text{cm}^2'
+    op: 'Dzielimy nowe pole przez stare pole'
+    why: 'Sprawdzamy, ile razy większą powierzchnię widzi odbiorca wykresu.'
+  - label: 'Krok 3 – Stosunek pól obu ikon'
+    eq: '36 : 4 = 9'
+result: '**Wniosek:** Sprzedaż wzrosła $3$-krotnie, ale pole obrazka wzrosło aż **$9$-krotnie**! Aby piktogram był uczciwy, należy ustawić obok siebie $3$ jednakowe ikony zamiast powiększać jedną w dwóch wymiarach.'
 ```
 
 ## Sprawdź się
@@ -174,7 +187,24 @@ questions:
         feedback: '$1{,}1$ razy wyższy byłby na UCZCIWYM wykresie zaczynającym się od $0\ \text{zł}$! Policz wysokości powyżej $950$: $50$ i $150$.'
       - text: '$2$ razy wyższy'
       - text: '$10$ razy wyższy'
-    explanation: 'Powyżej linii $950\ \text{zł}$ pierwszy słupek ma wysokość $50$, a drugi $150$. Stosunek wysokości to $150 : 50 = 3$, mimo że realna różnica cen wynosi tylko $10\%$!'
+    explanation: |
+      Obliczamy widoczne wysokości obu słupków ponad linią $950\ \text{zł}$:
+
+      $$
+      1000 - 950 = 50
+      $$
+
+      $$
+      1100 - 950 = 150
+      $$
+
+      Dzielimy wysokość drugiego słupka przez wysokość pierwszego:
+
+      $$
+      150 : 50 = 3
+      $$
+
+      Drugi słupek wydaje się $3$ razy wyższy, choć realna różnica cen wynosi tylko $10\%$!
   - question: 'Który typ wykresu najlepiej nadaje się do pokazania, jak zmieniało się miesięczne zużycie wody w szkole w ciągu ostatnich $12$ miesięcy?'
     options:
       - text: 'Wykres liniowy lub słupkowy (kolumnowy) z osią od zera'

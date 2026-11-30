@@ -150,12 +150,26 @@ $$
 
 Spójrz na dwa przykłady:
 
-- Temperatura na dworze wzrosła z $12\ \text{°C}$ do $20\ \text{°C}$:
-  $$\Delta T = 20\ \text{°C} - 12\ \text{°C} = +8\ \text{°C}$$
-  (wzrosła o $8\ \text{°C}$).
-- Temperatura herbaty między 0. a 4. minutą spadła z $90\ \text{°C}$ do $82\ \text{°C}$:
-  $$\Delta T = 82\ \text{°C} - 90\ \text{°C} = -8\ \text{°C}$$
-  (znak minus informuje, że temperatura **zmalała** o $8\ \text{°C}$).
+```derivation
+title: 'Przykłady – wzrost i spadek temperatury'
+intro: 'Zawsze odejmujemy wartość początkową od końcowej: $\Delta T = T_{\text{końcowe}} - T_{\text{początkowe}}$.'
+steps:
+  - label: 'Przykład 1 – Wzrost temperatury na dworze (z 12 °C do 20 °C)'
+    text: 'Podstawiamy wartość końcową ($20\ \text{°C}$) i początkową ($12\ \text{°C}$):'
+    eq: '\Delta T = 20\ \text{°C} - 12\ \text{°C}'
+    op: 'Odejmujemy $12$ od $20$'
+    why: 'Temperatura końcowa jest wyższa od początkowej, więc wynik będzie dodatni.'
+  - eq: '\Delta T = +8\ \text{°C}'
+    note: 'Znak plus oznacza, że temperatura **wzrosła** o $8\ \text{°C}$.'
+  - label: 'Przykład 2 – Spadek temperatury herbaty (z 90 °C do 82 °C)'
+    text: 'Między $0.$ a $4.$ minutą temperatura końcowa to $82\ \text{°C}$, a początkowa $90\ \text{°C}$:'
+    eq: '\Delta T = 82\ \text{°C} - 90\ \text{°C}'
+    op: 'Odejmujemy większą liczbę ($90$) od mniejszej ($82$)'
+    why: 'Kolejność zawsze jest taka sama (koniec minus początek), dlatego spadek daje liczbę ujemną.'
+  - eq: '\Delta T = -8\ \text{°C}'
+    note: 'Znak minus informuje, że temperatura **zmalała** o $8\ \text{°C}$.'
+result: 'Dodatnie $\Delta T$ oznacza wzrost, a ujemne $\Delta T$ – spadek temperatury.'
+```
 
 ```callout
 kind: definicja
@@ -233,10 +247,29 @@ parts:
     text: 'Zmiana podzielona przez czas: $\dfrac{\Delta T}{\Delta t}$, w °C/min.'
 ```
 
-- **Od 0. do 4. minuty:** temperatura spadła o $8\ \text{°C}$ w czasie $\Delta t = 4\ \text{min}$.
-  $$\text{tempo stygnięcia} = \frac{8\ \text{°C}}{4\ \text{min}} = 2{,}0\ \text{°C/min}$$
-- **Od 16. do 20. minuty:** temperatura spadła z $63\ \text{°C}$ do $58\ \text{°C}$, czyli tylko o $5\ \text{°C}$ w czasie $\Delta t = 4\ \text{min}$.
-  $$\text{tempo stygnięcia} = \frac{5\ \text{°C}}{4\ \text{min}} = 1{,}25\ \text{°C/min}$$
+```derivation
+title: 'Przykład – tempo stygnięcia herbaty na początku i na końcu'
+intro: 'Porównajmy z tabeli, jak szybko herbata stygła w pierwszych $4$ minutach oraz między $16.$ a $20.$ minutą.'
+steps:
+  - label: 'Odcinek 1 (0.–4. min) – Podstawienie danych'
+    text: 'Temperatura spadła z $90\ \text{°C}$ do $82\ \text{°C}$, czyli o $8\ \text{°C}$, w czasie $\Delta t = 4\ \text{min}$:'
+    eq: '\text{tempo stygnięcia} = \frac{8\ \text{°C}}{4\ \text{min}}'
+    op: 'Dzielimy spadek temperatury ($8\ \text{°C}$) przez czas ($4\ \text{min}$)'
+    why: 'Sprawdzamy, o ile stopni średnio spadała temperatura w każdej jednej minucie.'
+  - eq: '\text{tempo stygnięcia} = 2{,}0\ \text{°C/min}'
+  - label: 'Odcinek 2 (16.–20. min) – Obliczenie spadku temperatury'
+    text: 'W $16.$ minucie herbata miała $63\ \text{°C}$, a w $20.$ minucie $58\ \text{°C}$. Najpierw obliczamy wielkość spadku:'
+    eq: '63\ \text{°C} - 58\ \text{°C} = 5\ \text{°C}'
+    note: 'Upływ czasu na tym odcinku to również $\Delta t = 4\ \text{min}$.'
+    op: 'Dzielimy spadek temperatury ($5\ \text{°C}$) przez upływ czasu ($4\ \text{min}$)'
+    why: 'Dzielenie przez czas pozwala uczciwie porównać szybkość stygnięcia obu odcinków.'
+  - label: 'Odcinek 2 (16.–20. min) – Obliczenie tempa'
+    eq: '\text{tempo stygnięcia} = \frac{5\ \text{°C}}{4\ \text{min}}'
+    op: 'Wykonujemy dzielenie $5 : 4$'
+    why: 'Ułamek $\frac{5}{4}$ to $1\frac{1}{4}$, czyli w zapisie dziesiętnym $1{,}25$.'
+  - eq: '\text{tempo stygnięcia} = 1{,}25\ \text{°C/min}'
+result: 'W pierwszych $4$ minutach tempo stygnięcia wynosiło **$2{,}0\ \text{°C/min}$**, a w ostatnich $4$ minutach zmalało do **$1{,}25\ \text{°C/min}$**.'
+```
 
 Liczby potwierdzają to, co podpowiada doświadczenie: na początku gorąca herbata stygnie szybko ($2{,}0\ \text{°C/min}$), a potem coraz wolniej ($1{,}25\ \text{°C/min}$).
 
@@ -280,9 +313,32 @@ text: 'Im bardziej **stromy** jest wykres, tym **szybciej** zmienia się badana 
 
 ```reveal
 title: Zadanie 1 – zimowa śnieżyca
-prompt: 'O godzinie 18:00 pokrywa śnieżna na trawniku miała grubość 6 cm. O godzinie 22:00 zmierzono linijką 18 cm. Oblicz zmianę grubości śniegu $\Delta h$ oraz średnie tempo przybywania śniegu w cm/h.'
+prompt: 'O godzinie 18:00 pokrywa śnieżna na trawniku miała grubość $6\ \text{cm}$. O godzinie 22:00 zmierzono linijką $18\ \text{cm}$. Oblicz zmianę grubości śniegu $\Delta h$ oraz średnie tempo przybywania śniegu w $\text{cm/h}$.'
 hint: 'Najpierw policz różnicę grubości ($\Delta h$) oraz ile godzin minęło od 18:00 do 22:00 ($\Delta t$). Potem podziel $\Delta h$ przez $\Delta t$.'
-answer: 'Zmiana grubości śniegu: $\Delta h = 18\ \text{cm} - 6\ \text{cm} = 12\ \text{cm}$. Czas opadu: $\Delta t = 22\ \text{h} - 18\ \text{h} = 4\ \text{h}$. Średnie tempo przybywania śniegu: $\dfrac{12\ \text{cm}}{4\ \text{h}} = 3\ \text{cm/h}$. Średnio co godzinę przybywało 3 cm śniegu.'
+steps:
+  - label: 'Krok 1 – Zmiana grubości śniegu'
+    text: 'Odejmujemy grubość początkową od końcowej:'
+    eq: '\Delta h = 18\ \text{cm} - 6\ \text{cm}'
+    op: 'Obliczamy różnicę $18 - 6$'
+    why: 'Sprawdzamy, ile centymetrów świeżego śniegu przybyło w czasie opadu.'
+  - eq: '\Delta h = 12\ \text{cm}'
+    op: 'Obliczamy teraz czas trwania opadu $\Delta t$'
+    why: 'Do wyznaczenia tempa potrzebujemy zarówno zmiany grubości, jak i czasu, w którym ona zaszła.'
+  - label: 'Krok 2 – Upływ czasu'
+    text: 'Od godziny 18:00 do 22:00 minęło:'
+    eq: '\Delta t = 22\ \text{h} - 18\ \text{h}'
+    op: 'Odejmujemy godzinę początkową od końcowej'
+    why: 'Zapisujemy czas w godzinach, dzięki czemu tempo wyjdzie od razu w $\text{cm/h}$.'
+  - eq: '\Delta t = 4\ \text{h}'
+    op: 'Dzielimy przyrost grubości śniegu $\Delta h$ przez czas $\Delta t$'
+    why: 'Tempo zmiany to zawsze zmiana wielkości podzielona przez czas jej trwania.'
+  - label: 'Krok 3 – Średnie tempo przybywania śniegu'
+    text: 'Podstawiamy $\Delta h = 12\ \text{cm}$ oraz $\Delta t = 4\ \text{h}$ do wzoru $\text{tempo} = \frac{\Delta h}{\Delta t}$:'
+    eq: '\text{tempo} = \frac{12\ \text{cm}}{4\ \text{h}}'
+    op: 'Dzielimy $12$ przez $4$'
+    why: 'Rozkładamy cały przyrost $12\ \text{cm}$ po równo na $4$ godziny opadu.'
+  - eq: '\text{tempo} = 3\ \text{cm/h}'
+result: 'Grubość pokrywy śnieżnej wzrosła o **$\Delta h = 12\ \text{cm}$**, a średnie tempo przybywania śniegu wynosiło **$3\ \text{cm/h}$** (średnio co godzinę przybywało $3\ \text{cm}$ śniegu).'
 ```
 
 ```reveal
@@ -296,13 +352,42 @@ prompt: |
 
   1. W którym przedziale czasu rower stał w miejscu? Jak wygląda ten fragment na wykresie?
   2. Na którym odcinku rower jechał najszybciej: od 0 do 15 min, czy od 40 do 50 min? Sprawdź rachunkiem!
-hint: 'Zamień minuty na godziny (15 min = 0,25 h; 10 min = 1/6 h) albo sprawdź, ile kilometrów przejechałby rower w ciągu 60 minut, gdyby utrzymywał to tempo.'
-answer: |
-  1. Między **30. a 40. minutą** droga nie zmieniła się ($\Delta s = 8\ \text{km} - 8\ \text{km} = 0\ \text{km}$). Rower stał na postoju, a na wykresie ten odcinek jest idealnie **poziomy**.
-  2. Porównajmy tempo zmiany drogi (prędkość):
-     - Od 0 do 15 min: $4\ \text{km}$ w $15\ \text{min}$ (czyli w ćwierć godziny) $\Rightarrow 4 \cdot 4 = 16\ \text{km/h}$.
-     - Od 40 do 50 min: $\Delta s = 11\ \text{km} - 8\ \text{km} = 3\ \text{km}$ w $\Delta t = 10\ \text{min}$ (czyli w $\frac{1}{6}$ godziny) $\Rightarrow 3 \cdot 6 = 18\ \text{km/h}$.
-     Choć na ostatnim odcinku przebyta droga była krótsza (3 km zamiast 4 km), to trwała wyraźnie krócej – dlatego **najszybszy był odcinek od 40. do 50. minuty** (i byłby najbardziej stromy na wykresie)!
+hint: 'Zamień minuty na godziny ($15\ \text{min} = \frac{1}{4}\ \text{h}$; $10\ \text{min} = \frac{1}{6}\ \text{h}$) albo sprawdź, ile kilometrów przejechałby rower w ciągu $60\ \text{min}$, gdyby utrzymywał to tempo.'
+steps:
+  - label: 'Punkt 1 – Postój (od 30. do 40. minuty)'
+    text: 'Sprawdzamy zmianę drogi między $30.$ a $40.$ minutą:'
+    eq: '\Delta s = 8\ \text{km} - 8\ \text{km}'
+    op: 'Odejmujemy drogę początkową od końcowej'
+    why: 'Gdy zmiana drogi wynosi zero, rower w tym czasie nie rusza się z miejsca.'
+  - eq: '\Delta s = 0\ \text{km}'
+    note: 'Rower stał na postoju, a na wykresie ten odcinek jest idealnie **poziomy**.'
+  - label: 'Punkt 2a – Prędkość od 0 do 15 min'
+    text: 'W czasie $\Delta t_1 = 15\ \text{min}$ (czyli w $\frac{1}{4}$ godziny) rower przejechał $\Delta s_1 = 4\ \text{km}$:'
+    eq: 'v_1 = \frac{4\ \text{km}}{\frac{1}{4}\ \text{h}}'
+    op: 'Mnożymy $4\ \text{km}$ przez $4$'
+    why: 'W jednej godzinie mieszczą się cztery kwadranse po $15$ minut ($4 \cdot 15\ \text{min} = 60\ \text{min}$).'
+  - eq: 'v_1 = 4 \cdot 4\ \text{km/h}'
+    op: 'Obliczamy iloczyn'
+    why: 'Dostajemy prędkość na pierwszym odcinku w $\text{km/h}$.'
+  - eq: 'v_1 = 16\ \text{km/h}'
+  - label: 'Punkt 2b – Droga i czas od 40 do 50 min'
+    text: 'Najpierw obliczamy drogę przebytą na ostatnim odcinku:'
+    eq: '\Delta s_2 = 11\ \text{km} - 8\ \text{km}'
+    op: 'Wykonujemy odejmowanie $11 - 8$'
+    why: 'Tabela podaje łączną drogę od startu, więc odejmujemy drogę z $40.$ minuty.'
+  - eq: '\Delta s_2 = 3\ \text{km}'
+    note: 'Upływ czasu to $50\ \text{min} - 40\ \text{min} = 10\ \text{min}$, czyli $\frac{1}{6}$ godziny.'
+    op: 'Dzielimy przebytą drogę ($3\ \text{km}$) przez czas ($\frac{1}{6}\ \text{h}$)'
+    why: 'Chcemy obliczyć prędkość w $\text{km/h}$, żeby porównać ją z pierwszym odcinkiem.'
+  - label: 'Punkt 2b – Prędkość od 40 do 50 min'
+    eq: 'v_2 = \frac{3\ \text{km}}{\frac{1}{6}\ \text{h}}'
+    op: 'Mnożymy $3\ \text{km}$ przez $6$'
+    why: 'W jednej godzinie mieści się sześć dziesięciominutowych odcinków ($6 \cdot 10\ \text{min} = 60\ \text{min}$).'
+  - eq: 'v_2 = 3 \cdot 6\ \text{km/h}'
+    op: 'Obliczamy iloczyn'
+    why: 'Otrzymujemy prędkość na ostatnim odcinku i możemy ją bezpośrednio porównać z $16\ \text{km/h}$.'
+  - eq: 'v_2 = 18\ \text{km/h}'
+result: '1. Rower stał w miejscu między **30. a 40. minutą** (odcinek **poziomy** na wykresie). 2. Ponieważ $18\ \text{km/h} > 16\ \text{km/h}$, **najszybszy był odcinek od 40. do 50. minuty** – choć przebyta droga była krótsza ($3\ \text{km}$ zamiast $4\ \text{km}$), trwała wyraźnie krócej, więc na wykresie ta linia jest najbardziej stroma.'
 ```
 
 Sprawdź odpowiedzi z zadania 2 na wykresie wycieczki.
@@ -371,6 +456,12 @@ questions:
       - text: '39 °C'
         feedback: Zmiana to różnica wartości końcowej i początkowej, a nie ich suma.
       - text: '17 °C'
+    explanation: |
+      Odejmujemy temperaturę początkową od końcowej:
+
+      $$
+      \Delta T = 22\ \text{°C} - 17\ \text{°C} = 5\ \text{°C}
+      $$
   - question: 'Poziom wody w beczce podniósł się o 24 cm w ciągu 6 godzin. Ile wynosiło średnie tempo podnoszenia się wody?'
     options:
       - text: '4 cm/h'
@@ -379,7 +470,18 @@ questions:
         feedback: Dzielimy zmianę przez czas, a nie mnożymy.
       - text: '0,25 cm/h'
         feedback: Odwrotnie! Podziel centymetry przez godziny, nie godziny przez centymetry.
-    explanation: '$\dfrac{\Delta h}{\Delta t} = \dfrac{24\ \text{cm}}{6\ \text{h}} = 4\ \text{cm/h}$.'
+    explanation: |
+      Tempo zmiany obliczamy, dzieląc zmianę wysokości wody przez czas:
+
+      $$
+      \text{tempo} = \frac{\Delta h}{\Delta t}
+      $$
+
+      Podstawiamy dane z zadania ($\Delta h = 24\ \text{cm}$, $\Delta t = 6\ \text{h}$):
+
+      $$
+      \text{tempo} = \frac{24\ \text{cm}}{6\ \text{h}} = 4\ \text{cm/h}
+      $$
   - question: Co oznacza poziomy odcinek na wykresie temperatury wody od czasu podgrzewania?
     options:
       - text: 'temperatura w tym czasie się nie zmienia (tempo zmiany wynosi 0 °C/min)'

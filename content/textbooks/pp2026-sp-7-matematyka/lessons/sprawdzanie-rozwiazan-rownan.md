@@ -66,7 +66,7 @@ parts:
     text: 'Najpierw $L$, potem $P$, na końcu porównanie i wniosek.'
 ```
 
-Spróbujmy wpisać $x = 2$: po lewej dostajemy $3 \cdot 2 - 5 = 6 - 5 = 1$, a po prawej stoi $7$. Wyniki się nie zgadzają – zamek brzęczy na czerwono. Teraz wpiszmy $x = 4$: po lewej mamy $3 \cdot 4 - 5 = 12 - 5 = 7$, a po prawej również $7$. Klik – zamek się otwiera!
+Spróbujmy wpisać $x = 2$: po lewej dostajemy $3 \cdot 2 - 5 = 1$ (bo $6 - 5 = 1$), a po prawej stoi $7$. Wyniki się nie zgadzają – zamek brzęczy na czerwono. Teraz wpiszmy $x = 4$: po lewej mamy $3 \cdot 4 - 5 = 7$ (bo $12 - 5 = 7$), a po prawej również $7$. Klik – zamek się otwiera!
 
 Tak właśnie działa **równanie**. To matematyczne zdanie z niewiadomą (najczęściej $x$), które po wstawieniu konkretnej liczby zamienia się w zdanie **prawdziwe** albo **fałszywe**. Możesz też myśleć o równaniu jak o wadze szalkowej: znak równości $=$ oznacza równowagę między lewą szalką ($L$) a prawą szalką ($P$).
 
@@ -176,34 +176,57 @@ parts:
 
 ### Przykład 1 – równanie drugiego stopnia
 
-Sprawdźmy, które z liczb $-2$, $2$, $3$ spełniają równanie:
-
-$$
-x^2 - 5x + 6 = 0
-$$
-
-- **Dla $x = -2$:**
-  $L = (-2)^2 - 5 \cdot (-2) + 6 = 4 + 10 + 6 = 20$, $P = 0$.
-  Ponieważ $L \neq P$, liczba $-2$ **nie spełnia** równania.
-- **Dla $x = 2$:**
-  $L = 2^2 - 5 \cdot 2 + 6 = 4 - 10 + 6 = 0$, $P = 0$.
-  $L = P$, więc liczba $2$ **jest rozwiązaniem** równania.
-- **Dla $x = 3$:**
-  $L = 3^2 - 5 \cdot 3 + 6 = 9 - 15 + 6 = 0$, $P = 0$.
-  $L = P$, więc liczba $3$ **również jest rozwiązaniem** równania!
+```derivation
+title: 'Przykład 1 – Sprawdzamy liczby −2, 2 oraz 3 w równaniu x² − 5x + 6 = 0'
+intro: 'Prawa strona równania wynosi zawsze $P = 0$. Dla każdej sprawdzanej liczby obliczamy osobno lewą stronę $L = x^2 - 5x + 6$:'
+steps:
+  - label: 'Test 1 – Sprawdzamy $x = -2$'
+    text: 'Liczbę ujemną $-2$ wpisujemy w nawiasie:'
+    eq: 'L = (-2)^2 - 5 \cdot (-2) + 6'
+    op: 'Obliczamy potęgę $(-2)^2 = 4$ oraz iloczyn $-5 \cdot (-2) = +10$'
+    why: 'Kwadrat liczby ujemnej w nawiasie jest dodatni, a iloczyn dwóch liczb ujemnych też daje plus.'
+  - eq: 'L = 4 + 10 + 6 = 20'
+    note: 'Porównujemy z $P = 0$: mamy $L \neq P$, więc liczba $-2$ **nie spełnia** równania.'
+    op: 'Sprawdzamy kolejną liczbę: $x = 2$'
+    why: 'Wstawiamy $2$ w miejsce każdego $x$ w lewej stronie.'
+  - label: 'Test 2 – Sprawdzamy $x = 2$'
+    eq: 'L = 2^2 - 5 \cdot 2 + 6'
+    op: 'Obliczamy $2^2 = 4$ i $5 \cdot 2 = 10$'
+    why: 'Najpierw potęga i mnożenie, na końcu odejmowanie i dodawanie.'
+  - eq: 'L = 4 - 10 + 6 = 0'
+    note: 'Mamy **$L = P = 0$**, więc liczba $2$ **jest rozwiązaniem** równania.'
+    op: 'Sprawdzamy jeszcze liczbę $x = 3$'
+    why: 'Równanie drugiego stopnia może mieć więcej niż jedno rozwiązanie – sprawdzamy ostatniego kandydata.'
+  - label: 'Test 3 – Sprawdzamy $x = 3$'
+    eq: 'L = 3^2 - 5 \cdot 3 + 6'
+    op: 'Obliczamy $3^2 = 9$ i $5 \cdot 3 = 15$'
+    why: 'Liczymy wartość lewej strony i porównujemy z $P = 0$.'
+  - eq: 'L = 9 - 15 + 6 = 0'
+    note: 'Znów mamy **$L = P = 0$**, więc liczba $3$ **również jest rozwiązaniem**!'
+result: 'Spośród podanych liczb równanie $x^2 - 5x + 6 = 0$ spełniają dwie liczby: **$x = 2$** oraz **$x = 3$**.'
+```
 
 ### Przykład 2 – równanie trzeciego stopnia
 
-Sprawdźmy, czy liczby $2$ oraz $-2$ spełniają równanie:
+```derivation
+title: 'Przykład 2 – Sprawdzamy liczby 2 oraz −2 w równaniu x³ = −8'
+intro: 'Prawa strona równania to $P = -8$. Podstawiamy obie liczby osobno do lewej strony $L = x^3$:'
+steps:
+  - label: 'Test 1 – Sprawdzamy $x = 2$'
+    eq: 'L = 2^3 = 8'
+    note: 'Mamy $8 \neq -8$ ($L \neq P$), więc liczba $2$ nie jest rozwiązaniem.'
+    op: 'Sprawdzamy liczbę ujemną $x = -2$'
+    why: 'Trzecia potęga (nieparzysta) liczby ujemnej daje wynik ujemny – wpisujemy $-2$ w nawiasie.'
+  - label: 'Test 2 – Sprawdzamy $x = -2$'
+    eq: 'L = (-2)^3 = (-2) \cdot (-2) \cdot (-2)'
+    op: 'Mnożymy trzy razy liczbę $-2$'
+    why: 'Najpierw $(-2) \cdot (-2) = 4$, a potem $4 \cdot (-2) = -8$.'
+  - eq: 'L = -8'
+    note: 'Prawa strona to $P = -8$, więc **$L = P$**!'
+result: 'Rozwiązaniem równania $x^3 = -8$ jest liczba **$x = -2$** (liczba $2$ go nie spełnia).'
+```
 
-$$
-x^3 = -8
-$$
-
-- **Dla $x = 2$:** $L = 2^3 = 8$, $P = -8$. Mamy $L \neq P$, więc $2$ nie jest rozwiązaniem.
-- **Dla $x = -2$:** $L = (-2)^3 = (-2) \cdot (-2) \cdot (-2) = -8$, $P = -8$. Mamy $L = P$, więc $-2$ **jest rozwiązaniem**!
-
-A co powiesz na równanie $x^3 - 4x = 0$? Gdy sprawdzisz po kolei $x = -2$, $x = 0$ i $x = 2$, w każdym z tych trzech przypadków dostaniesz $L = 0 = P$! Równanie trzeciego stopnia potrafi mieć aż **trzy** różne rozwiązania.
+A co powiesz na równanie $x^3 - 4x = 0$? Gdy sprawdzisz po kolei $x = -2$, $x = 0$ i $x = 2$, w każdym z tych trzech przypadków dostaniesz $L = 0$ oraz $P = 0$! Równanie trzeciego stopnia potrafi mieć aż **trzy** różne rozwiązania.
 
 ```callout
 kind: uwaga
@@ -212,8 +235,8 @@ text: |-
   Kiedy podstawiasz liczbę ujemną do potęgi, **zawsze bierz ją w nawias**!
 
   Dla $x = -3$:
-  - poprawnie: $x^2 = (-3)^2 = (-3) \cdot (-3) = 9$,
-  - błędnie: $-3^2 = -(3 \cdot 3) = -9$.
+  - poprawnie: $(-3)^2 = (-3) \cdot (-3)$, czyli $9$,
+  - błędnie: $-3^2 = -(3 \cdot 3)$, czyli $-9$.
 
   Jedna para brakujących nawiasów potrafi zmienić prawidłowy znak i zepsuć całe sprawdzenie!
 ```
@@ -231,34 +254,65 @@ Rozwiązaniem równania wcale nie musi być liczba całkowita! W życiu codzienn
 
 ### Przykład 3 – ułamek zwykły
 
-Sprawdźmy, czy liczba $x = \frac{2}{3}$ spełnia równanie $6x - 1 = 3x + 1$.
-
-- Lewa strona:
-  $$L = 6 \cdot \frac{2}{3} - 1 = 2 \cdot 2 - 1 = 4 - 1 = 3$$
-- Prawa strona:
-  $$P = 3 \cdot \frac{2}{3} + 1 = 2 + 1 = 3$$
-
-Otrzymujemy $L = P$, więc $x = \frac{2}{3}$ **spełnia** równanie.
+```derivation
+title: 'Przykład 3 – Sprawdzamy x = 2/3 w równaniu 6x − 1 = 3x + 1'
+steps:
+  - label: 'Krok 1 – Lewa strona'
+    eq: 'L = 6 \cdot \frac{2}{3} - 1'
+    op: 'Skracamy $6$ z mianownikiem $3$'
+    why: 'Po skróceniu przez $3$ dostajemy $2 \cdot 2 = 4$, dzięki czemu ułamek od razu znika.'
+  - eq: 'L = 4 - 1 = 3'
+    op: 'Obliczamy prawą stronę dla $x = \frac{2}{3}$'
+    why: 'Każdą stronę liczymy osobno, bez przenoszenia wyrazów.'
+  - label: 'Krok 2 – Prawa strona'
+    eq: 'P = 3 \cdot \frac{2}{3} + 1'
+    op: 'Skracamy $3$ z mianownikiem $3$ i dodajemy $1$'
+    why: 'Otrzymujemy $2 + 1$ i porównujemy wynik z lewą stroną ($L = 3$).'
+  - eq: 'P = 2 + 1 = 3'
+    note: 'Otrzymaliśmy **$L = P = 3$**.'
+result: 'Liczba **$x = \frac{2}{3}$ spełnia** równanie $6x - 1 = 3x + 1$.'
+```
 
 ### Przykład 4 – ułamek dziesiętny
 
-Sprawdźmy, czy liczba $x = 0{,}25$ jest rozwiązaniem równania $4x + 1{,}5 = 2x + 2$.
-
-- Lewa strona: $L = 4 \cdot 0{,}25 + 1{,}5 = 1 + 1{,}5 = 2{,}5$.
-- Prawa strona: $P = 2 \cdot 0{,}25 + 2 = 0{,}5 + 2 = 2{,}5$.
-
-Mamy $L = P$, czyli liczba $0{,}25$ **jest rozwiązaniem** równania.
+```derivation
+title: 'Przykład 4 – Sprawdzamy x = 0,25 w równaniu 4x + 1,5 = 2x + 2'
+steps:
+  - label: 'Krok 1 – Lewa strona'
+    eq: 'L = 4 \cdot 0{,}25 + 1{,}5'
+    op: 'Wykonujemy mnożenie ($4 \cdot 0{,}25 = 1$) i dodajemy $1{,}5$'
+    why: 'Cztery ćwiartki to dokładnie jedna całość, więc $4 \cdot 0{,}25 = 1$.'
+  - eq: 'L = 1 + 1{,}5 = 2{,}5'
+    op: 'Obliczamy prawą stronę dla $x = 0{,}25$'
+    why: 'Sprawdzamy, czy prawa strona da taką samą wartość.'
+  - label: 'Krok 2 – Prawa strona'
+    eq: 'P = 2 \cdot 0{,}25 + 2'
+    op: 'Wykonujemy mnożenie ($2 \cdot 0{,}25 = 0{,}5$) i dodajemy $2$'
+    why: 'Dwie ćwiartki to połówka ($0{,}5$).'
+  - eq: 'P = 0{,}5 + 2 = 2{,}5'
+    note: 'Mamy **$L = P = 2{,}5$**.'
+result: 'Liczba **$x = 0{,}25$ jest rozwiązaniem** równania $4x + 1{,}5 = 2x + 2$.'
+```
 
 ### Przykład 5 – ujemny ułamek zwykły
 
-Sprawdźmy, czy liczba $x = -\frac{1}{2}$ spełnia równanie $\frac{x - 1}{2} = -\frac{3}{4}$.
-
-- Lewa strona:
-  $$L = \frac{-\frac{1}{2} - 1}{2} = \frac{-\frac{3}{2}}{2} = -\frac{3}{2} \cdot \frac{1}{2} = -\frac{3}{4}$$
-- Prawa strona:
-  $$P = -\frac{3}{4}$$
-
-$L = P$, więc liczba $-\frac{1}{2}$ **spełnia** to równanie!
+```derivation
+title: 'Przykład 5 – Sprawdzamy x = −1/2 w równaniu (x − 1)/2 = −3/4'
+steps:
+  - label: 'Krok 1 – Podstawienie do lewej strony'
+    eq: 'L = \frac{-\frac{1}{2} - 1}{2}'
+    op: 'Obliczamy licznik ułamka: $-\frac{1}{2} - 1 = -\frac{3}{2}$'
+    why: 'Najpierw upraszczamy całe wyrażenie nad główną kreską ułamkową.'
+  - eq: 'L = \frac{-\frac{3}{2}}{2}'
+    op: 'Zamieniamy dzielenie przez $2$ na mnożenie przez odwrotność $\frac{1}{2}$'
+    why: 'Główna kreska ułamkowa oznacza dzielenie przez $2$, czyli pomnożenie przez $\frac{1}{2}$.'
+  - eq: 'L = -\frac{3}{2} \cdot \frac{1}{2}'
+    op: 'Mnożymy liczniki i mianowniki'
+    why: 'Wyznaczamy ostateczną wartość lewej strony, aby porównać ją z $P = -\frac{3}{4}$.'
+  - eq: 'L = -\frac{3}{4}'
+    note: 'Prawa strona nie zawiera $x$ i wynosi $P = -\frac{3}{4}$, więc **$L = P$**!'
+result: 'Liczba **$x = -\frac{1}{2}$ spełnia** to równanie!'
+```
 
 ```callout
 kind: ciekawostka
@@ -283,40 +337,74 @@ pairs:
 title: 'Zadanie 1 – które liczby całkowite spełniają równanie drugiego stopnia?'
 prompt: 'Sprawdź, które spośród liczb $-2$, $2$ oraz $3$ są rozwiązaniami równania $x^2 - x - 6 = 0$.'
 hint: 'Dla liczby $-2$ pamiętaj o nawiasach: $(-2)^2$ oraz $-(-2)$.'
-answer: |-
-  Policzmy osobno lewą stronę $L$ i porównajmy ją z $P = 0$:
-
-  - Dla $x = -2$: $L = (-2)^2 - (-2) - 6 = 4 + 2 - 6 = 0 = P$ – **spełnia równanie**.
-  - Dla $x = 2$: $L = 2^2 - 2 - 6 = 4 - 2 - 6 = -4 \neq 0$ – **nie spełnia równania**.
-  - Dla $x = 3$: $L = 3^2 - 3 - 6 = 9 - 3 - 6 = 0 = P$ – **spełnia równanie**.
-
-  Rozwiązaniami spośród podanych liczb są **$-2$** oraz **$3$**.
+intro: 'Prawa strona wynosi zawsze $P = 0$. Obliczamy osobno lewą stronę $L = x^2 - x - 6$ dla każdej z trzech liczb:'
+steps:
+  - label: 'Test 1 – Dla $x = -2$'
+    eq: 'L = (-2)^2 - (-2) - 6'
+    op: 'Obliczamy $(-2)^2 = 4$ oraz $-(-2) = +2$'
+    why: 'Liczbę ujemną zawsze bierzemy w nawias, a odjęcie liczby ujemnej to dodanie liczby dodatniej.'
+  - eq: 'L = 4 + 2 - 6 = 0'
+    note: 'Mamy **$L = P = 0$**, więc $-2$ **spełnia** równanie.'
+    op: 'Sprawdzamy drugą liczbę: $x = 2$'
+    why: 'Wstawiamy $2$ za każde $x$ w lewej stronie.'
+  - label: 'Test 2 – Dla $x = 2$'
+    eq: 'L = 2^2 - 2 - 6'
+    op: 'Obliczamy $2^2 = 4$ i wykonujemy odejmowania'
+    why: 'Porównujemy wynik lewej strony z $P = 0$.'
+  - eq: 'L = 4 - 2 - 6 = -4'
+    note: 'Mamy $-4 \neq 0$ ($L \neq P$), więc $2$ **nie spełnia** równania.'
+    op: 'Sprawdzamy trzecią liczbę: $x = 3$'
+    why: 'Został ostatni kandydat do sprawdzenia.'
+  - label: 'Test 3 – Dla $x = 3$'
+    eq: 'L = 3^2 - 3 - 6'
+    op: 'Obliczamy $3^2 = 9$ i wykonujemy odejmowania'
+    why: 'Sprawdzamy, czy lewa strona wyzeruje się również dla $x = 3$.'
+  - eq: 'L = 9 - 3 - 6 = 0'
+    note: 'Mamy **$L = P = 0$**, więc $3$ **spełnia** równanie.'
+result: 'Rozwiązaniami spośród podanych liczb są **$-2$** oraz **$3$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – test równania trzeciego stopnia'
 prompt: 'Sprawdź, czy liczba $x = -2$ albo liczba $x = 2$ jest rozwiązaniem równania $x^3 + x = -10$.'
 hint: 'Oblicz najpierw $(-2)^3$ oraz $2^3$, a dopiero potem dodaj wartość $x$.'
-answer: |-
-  - Dla $x = -2$:
-    $L = (-2)^3 + (-2) = -8 - 2 = -10$, $P = -10$.
-    Ponieważ $L = P$, liczba **$-2$ jest rozwiązaniem** równania.
-  - Dla $x = 2$:
-    $L = 2^3 + 2 = 8 + 2 = 10$, $P = -10$.
-    Ponieważ $L \neq P$, liczba **$2$ nie spełnia** równania.
+steps:
+  - label: 'Test 1 – Dla $x = -2$'
+    eq: 'L = (-2)^3 + (-2)'
+    op: 'Obliczamy trzecią potęgę $(-2)^3 = -8$'
+    why: 'Nieparzysta potęga liczby ujemnej pozostaje ujemna.'
+  - eq: 'L = -8 - 2 = -10'
+    note: 'Prawa strona wynosi $P = -10$, więc **$L = P$** – liczba $-2$ **jest rozwiązaniem**.'
+    op: 'Sprawdzamy teraz liczbę $x = 2$'
+    why: 'Podstawiamy $2$ do lewej strony, aby sprawdzić drugą propozycję.'
+  - label: 'Test 2 – Dla $x = 2$'
+    eq: 'L = 2^3 + 2'
+    op: 'Obliczamy $2^3 = 8$ i dodajemy $2$'
+    why: 'Porównujemy otrzymaną wartość z prawą stroną $P = -10$.'
+  - eq: 'L = 8 + 2 = 10'
+    note: 'Mamy $10 \neq -10$ ($L \neq P$), więc liczba $2$ **nie spełnia** równania.'
+result: 'Rozwiązaniem równania jest **$-2$**, natomiast liczba **$2$** go nie spełnia.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – ujemny ułamek w równaniu pierwszego stopnia'
 prompt: 'Sprawdź, czy liczba $x = -\frac{3}{4}$ spełnia równanie $8x + 5 = 4x + 2$.'
 hint: 'Zastąp $x$ ułamkiem $-\frac{3}{4}$ najpierw w lewej, a potem w prawej stronie równania i skróć mianownik 4.'
-answer: |-
-  - Lewa strona:
-    $L = 8 \cdot \left(-\frac{3}{4}\right) + 5 = 2 \cdot (-3) + 5 = -6 + 5 = -1$.
-  - Prawa strona:
-    $P = 4 \cdot \left(-\frac{3}{4}\right) + 2 = -3 + 2 = -1$.
-
-  Otrzymaliśmy $L = P = -1$, zatem liczba **$-\frac{3}{4}$ spełnia równanie**.
+steps:
+  - label: 'Krok 1 – Lewa strona'
+    eq: 'L = 8 \cdot \left(-\frac{3}{4}\right) + 5'
+    op: 'Skracamy $8$ z mianownikiem $4$ ($\frac{8}{4} = 2$)'
+    why: 'Skrócenie ułamka przed mnożeniem daje od razu proste liczby całkowite: $2 \cdot (-3) = -6$.'
+  - eq: 'L = -6 + 5 = -1'
+    op: 'Obliczamy osobno prawą stronę dla $x = -\frac{3}{4}$'
+    why: 'Podczas sprawdzania nigdy nie przenosimy wyrazów – liczymy prawą stronę niezależnie.'
+  - label: 'Krok 2 – Prawa strona'
+    eq: 'P = 4 \cdot \left(-\frac{3}{4}\right) + 2'
+    op: 'Skracamy $4$ z mianownikiem $4$ i dodajemy $2$'
+    why: 'Czwórki znoszą się całkowicie, zostaje $-3 + 2$.'
+  - eq: 'P = -3 + 2 = -1'
+    note: 'Mamy **$L = P = -1$**!'
+result: 'Ponieważ $L = P$, liczba **$-\frac{3}{4}$ spełnia równanie**.'
 ```
 
 ## Sprawdź się
@@ -333,7 +421,18 @@ questions:
       - text: '$-4$'
         feedback: 'Dla $x = -4$: $L = -16 - 7 = -23$, a $P = -4 + 5 = 1$.'
       - text: '$2$'
-    explanation: 'Dla $x = 4$ mamy $L = 4 \cdot 4 - 7 = 9$ oraz $P = 4 + 5 = 9$, więc $L = P$.'
+    explanation: |
+      Podstawiamy $x = 4$ osobno do lewej i prawej strony równania:
+
+      $$
+      L = 4 \cdot 4 - 7 = 9
+      $$
+
+      $$
+      P = 4 + 5 = 9
+      $$
+
+      Otrzymujemy $L = P$, więc liczba $4$ spełnia równanie.
   - question: 'Które z poniższych liczb są rozwiązaniami równania $x^2 - 9 = 0$? (Zaznacz wszystkie poprawne odpowiedzi.)'
     multiple: true
     options:
@@ -355,7 +454,18 @@ questions:
       - text: '$0$'
         feedback: 'Dla $x = 0$ mamy $0^3 + 1 = 1 \neq 0$.'
       - text: '$-3$'
-    explanation: 'Ponieważ $(-1)^3 = -1$, otrzymujemy $L = -1 + 1 = 0 = P$.'
+    explanation: |
+      Dla $x = -1$ mamy $(-1)^3 = -1$, więc lewa strona wynosi:
+
+      $$
+      L = (-1)^3 + 1 = -1 + 1
+      $$
+
+      $$
+      L = 0
+      $$
+
+      Ponieważ $P = 0$, zachodzi $L = P$.
   - question: 'Czy liczba $x = 1{,}5$ jest rozwiązaniem równania $2x + 4 = 6x - 2$?'
     options:
       - text: 'Tak, bo $L = 7$ i $P = 7$'
@@ -365,17 +475,47 @@ questions:
       - text: 'Nie, bo $L = 5{,}5$, a $P = 7$'
         feedback: 'Zapis $2x$ oznacza mnożenie $2 \cdot 1{,}5 = 3$, a nie dodawanie!'
       - text: 'Tak, bo $L = 5$ i $P = 5$'
-    explanation: 'Dla $x = 1{,}5$: $L = 2 \cdot 1{,}5 + 4 = 3 + 4 = 7$ oraz $P = 6 \cdot 1{,}5 - 2 = 9 - 2 = 7$.'
+    explanation: |
+      Obliczamy osobno lewą i prawą stronę dla $x = 1{,}5$:
+
+      $$
+      L = 2 \cdot 1{,}5 + 4 = 3 + 4
+      $$
+
+      $$
+      L = 7
+      $$
+
+      $$
+      P = 6 \cdot 1{,}5 - 2 = 9 - 2
+      $$
+
+      $$
+      P = 7
+      $$
+
+      Ponieważ $L = P$, liczba $1{,}5$ spełnia równanie.
   - question: 'Która z liczb spełnia równanie $10x + 3 = 1$?'
     options:
       - text: '$-\frac{1}{5}$'
         correct: true
       - text: '$\frac{1}{5}$'
-        feedback: 'Dla $\frac{1}{5}$ mamy $10 \cdot \frac{1}{5} + 3 = 2 + 3 = 5 \neq 1$.'
+        feedback: 'Dla $\frac{1}{5}$ mamy $10 \cdot \frac{1}{5} = 2$, a po dodaniu $3$ dostajemy $5 \neq 1$.'
       - text: '$-\frac{2}{5}$'
-        feedback: 'Dla $-\frac{2}{5}$ mamy $10 \cdot \left(-\frac{2}{5}\right) + 3 = -4 + 3 = -1 \neq 1$.'
+        feedback: 'Dla $-\frac{2}{5}$ mamy $10 \cdot \left(-\frac{2}{5}\right) = -4$, a po dodaniu $3$ dostajemy $-1 \neq 1$.'
       - text: '$-2$'
-    explanation: 'Dla $x = -\frac{1}{5}$ otrzymujemy $L = 10 \cdot \left(-\frac{1}{5}\right) + 3 = -2 + 3 = 1 = P$.'
+    explanation: |
+      Podstawiamy $x = -\frac{1}{5}$ do lewej strony i skracamy $10$ z mianownikiem $5$:
+
+      $$
+      L = 10 \cdot \left(-\frac{1}{5}\right) + 3 = -2 + 3
+      $$
+
+      $$
+      L = 1
+      $$
+
+      Prawa strona wynosi $P = 1$, więc $L = P$.
 ```
 
 ## Podsumowanie

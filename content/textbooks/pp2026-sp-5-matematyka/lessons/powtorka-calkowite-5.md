@@ -157,7 +157,18 @@ questions:
       - text: '−3'
         feedback: 'Na końcu dodajemy (−2), czyli odejmujemy 2: −5 − 2 = −7.'
       - text: '−11'
-    explanation: 'Zamieniamy znaki: −9 + 4 − 2 = −5 − 2 = −7.'
+    explanation: |
+      Zamieniamy zapis znaków ($-(-4) = +4$ oraz $+(-2) = -2$):
+
+      $$
+      -9 + 4 - 2
+      $$
+
+      Obliczamy po kolei od lewej do prawej:
+
+      $$
+      -5 - 2 = -7
+      $$
   - question: 'Ile liczb całkowitych leży między −5 a 2?'
     options:
       - text: '6'
@@ -196,7 +207,22 @@ questions:
       - text: '12'
         feedback: 'Sprawdź wysokość: od y = −2 do y = 3 jest 2 + 3 = 5, a nie 3.'
       - text: '24'
-    explanation: 'Podstawa PQ ma długość 4 + 4 = 8, wysokość od y = −2 do y = 3 wynosi 5. Pole to (8 · 5) : 2 = 20.'
+    explanation: |
+      Podstawa pozioma $PQ$ biegnie od $x = -4$ do $x = 4$, a wysokość od $y = -2$ do $y = 3$:
+
+      $$
+      a = 4 + 4 = 8
+      $$
+
+      $$
+      h = 2 + 3 = 5
+      $$
+
+      Podstawiamy do wzoru na pole trójkąta:
+
+      $$
+      P = \frac{8 \cdot 5}{2} = 20
+      $$
   - question: 'Zaznacz wszystkie zdania prawdziwe.'
     multiple: true
     options:
@@ -208,7 +234,22 @@ questions:
         feedback: 'Punkt (0, 6) ma x = 0, więc leży na osi Y.'
       - text: 'Wynik działania 5 − (−5) jest równy 10.'
         correct: true
-    explanation: 'Odległość między −8 i −2 to 8 − 2 = 6, 5 − (−5) = 5 + 5 = 10, a (0, 0) leży na przecięciu osi.'
+    explanation: |
+      Sprawdzamy po kolei oba rachunki:
+
+      $$
+      8 - 2 = 6
+      $$
+
+      $$
+      5 - (-5) = 5 + 5
+      $$
+
+      $$
+      5 + 5 = 10
+      $$
+
+      Punkt $(0, 0)$ leży na przecięciu obu osi, więc nie należy do żadnej ćwiartki.
 ```
 
 ## Zadania z rozumowaniem
@@ -217,21 +258,69 @@ questions:
 title: Zadanie z rozumowaniem 1 – łódź podwodna i śmigłowiec
 prompt: 'Łódź podwodna płynęła na głębokości −45 m, a następnie wynurzyła się o 18 m. Dokładnie nad nią śmigłowiec ratunkowy zniżył się z wysokości +60 m o 25 m. Na jakich poziomach znajdują się teraz oba pojazdy i jaka pionowa odległość je dzieli?'
 hint: 'Oblicz osobno nowy poziom łodzi (ruch w górę to dodawanie) i nowy poziom śmigłowca (ruch w dół to odejmowanie), a potem policz ich odległość przez poziom morza 0.'
-answer: 'Nowy poziom łodzi podwodnej: $-45 + 18 = -27\text{ m}$. Nowa wysokość śmigłowca: $60 - 25 = 35\text{ m}$. Ponieważ pojazdy znajdują się po przeciwnych stronach poziomu morza ($0$), ich odległość w pionie wynosi $27 + 35 = 62\text{ m}$.'
+steps:
+  - label: 'Krok 1 – Nowy poziom łodzi podwodnej'
+    text: 'Wynurzenie to ruch w górę, więc do głębokości $-45\text{ m}$ dodajemy $18\text{ m}$.'
+    eq: '-45 + 18 = -27\text{ m}'
+    op: 'Obliczamy nową wysokość śmigłowca'
+    why: 'Aby wyznaczyć odległość między pojazdami, musimy znać położenie obu z nich.'
+  - label: 'Krok 2 – Nowa wysokość śmigłowca'
+    text: 'Zniżenie to ruch w dół, więc od wysokości $60\text{ m}$ odejmujemy $25\text{ m}$.'
+    eq: '60 - 25 = 35\text{ m}'
+    op: 'Dodajemy odległości obu pojazdów od poziomu morza ($0$)'
+    why: 'Pojazdy znajdują się po przeciwnych stronach zera (łódź pod wodą, śmigłowiec nad wodą), więc droga między nimi prowadzi przez poziom morza.'
+  - label: 'Krok 3 – Pionowa odległość między pojazdami'
+    eq: '27 + 35 = 62\text{ m}'
+result: 'Łódź płynie na poziomie **$-27\text{ m}$**, śmigłowiec leci na wysokości **$+35\text{ m}$**, a pionowa odległość między nimi wynosi **$62\text{ m}$**.'
 ```
 
 ```reveal
 title: Zadanie z rozumowaniem 2 – prostokąt w czterech ćwiartkach
 prompt: 'Trzy wierzchołki prostokąta ABCD o bokach równoległych do osi mają współrzędne A = (−5, −3), B = (3, −3) i C = (3, 4). Wyznacz współrzędne punktu D, sprawdź, w których ćwiartkach leżą wszystkie cztery wierzchołki, oraz oblicz obwód i pole tej figury.'
 hint: 'Użyj metody par współrzędnych dla punktu D, a długości boków policz przez przejście przez zero.'
-answer: 'Brakujący wierzchołek ma współrzędne **$D = (-5, 4)$**. Sprawdźmy ćwiartki: $C = (3, 4)$ leży w I ćwiartce, $D = (-5, 4)$ w II, $A = (-5, -3)$ w III, a $B = (3, -3)$ w IV – prostokąt obejmuje kawałek każdej z czterech ćwiartek! Długość boku poziomego $AB$: $5 + 3 = 8$. Długość boku pionowego $BC$: $3 + 4 = 7$. Obwód wynosi $2 \cdot 8 + 2 \cdot 7 = 16 + 14 = 30$ jednostek, a pole wynosi $8 \cdot 7 = 56$ jednostek kwadratowych.'
+steps:
+  - label: 'Krok 1 – Współrzędne punktu $D$ i ćwiartki'
+    text: 'Parujemy brakujące współrzędne: $x = -5$ (z punktu $A$) oraz $y = 4$ (z punktu $C$).'
+    eq: 'D = (-5, 4)'
+    note: 'Ćwiartki: $C = (3, 4)$ – I ćwiartka, $D = (-5, 4)$ – II, $A = (-5, -3)$ – III, $B = (3, -3)$ – IV. Prostokąt obejmuje kawałek każdej z czterech ćwiartek!'
+    op: 'Obliczamy długości boków $AB$ i $BC$'
+    why: 'Oba boki przechodzą przez osie układu, więc dodajemy odległości końców od zera.'
+  - label: 'Krok 2 – Długości boków prostokąta'
+    text: 'Bok poziomy $AB$ biegnie od $x = -5$ do $x = 3$, a bok pionowy $BC$ od $y = -3$ do $y = 4$.'
+    eq: '|AB| = 5 + 3 = 8 \quad \text{oraz} \quad |BC| = 3 + 4 = 7'
+    op: 'Zapisujemy sumę wszystkich czterech boków (obwód)'
+    why: 'Prostokąt ma po dwa boki długości $8$ i po dwa boki długości $7$.'
+  - label: 'Krok 3 – Zapis obwodu'
+    eq: 'O = 2 \cdot 8 + 2 \cdot 7'
+    op: 'Wykonujemy mnożenia i dodajemy wyniki'
+    why: 'Najpierw mnożymy ($2 \cdot 8 = 16$ oraz $2 \cdot 7 = 14$), a potem dodajemy obie liczby.'
+  - label: 'Krok 4 – Wartość obwodu'
+    eq: 'O = 16 + 14 = 30'
+    op: 'Obliczamy pole prostokąta ($P = a \cdot b$)'
+    why: 'Pole prostokąta to iloczyn długości dwóch sąsiednich boków.'
+  - label: 'Krok 5 – Pole prostokąta'
+    eq: 'P = 8 \cdot 7 = 56'
+result: 'Brakujący wierzchołek to **$D = (-5, 4)$** (wierzchołki leżą we wszystkich czterech ćwiartkach), obwód wynosi **$30$ jednostek**, a pole **$56$ jednostek kwadratowych**.'
 ```
 
 ```reveal
 title: Zadanie z rozumowaniem 3 – znajdź dwa błędy
 prompt: 'Igor powiedział dwa zdania: (1) „Punkt (−5, 0) leży na osi Y, bo ma minus przy piątce”. (2) „Trójkąt o wierzchołkach (−4, 2), (2, 2) i (0, −3) ma pole równe 30”. Wyjaśnij, gdzie Igor popełnił błędy, i podaj poprawne odpowiedzi.'
 hint: 'W zdaniu (1) sprawdź, która współrzędna jest równa zero. W zdaniu (2) policz podstawę i wysokość, a potem sprawdź, czy Igor nie zapomniał o jednym działaniu we wzorze na pole trójkąta.'
-answer: 'Błąd 1: znak minus nie decyduje o tym, na której osi leży punkt – decyduje zero! Punkt $(-5, 0)$ ma $y = 0$, więc idziemy $5$ w lewo po korytarzu i nie jedziemy windą. Leży on na **osi X**. Błąd 2: podstawa pozioma od $-4$ do $2$ ma długość $4 + 2 = 6$, a wysokość od $y = 2$ do $y = -3$ wynosi $2 + 3 = 5$. Igor pomnożył $6 \cdot 5 = 30$, ale **zapomniał podzielić przez 2**! Prawidłowe pole trójkąta wynosi $\frac{6 \cdot 5}{2} = 15$.'
+steps:
+  - label: 'Błąd 1 – Położenie punktu $(-5, 0)$'
+    text: 'O tym, na której osi leży punkt, decyduje zero, a nie znak minus! Punkt $(-5, 0)$ ma $y = 0$, więc idziemy $5$ w lewo po osi poziomej i nie ruszamy się w pionie – leży na **osi $X$**.'
+    eq: '(-5, 0) \text{ ma } y = 0'
+    op: 'Sprawdzamy wymiary trójkąta ze zdania (2)'
+    why: 'Wyznaczymy najpierw podstawę poziomą oraz wysokość trójkąta na podstawie podanych współrzędnych.'
+  - label: 'Błąd 2 – Podstawa i wysokość trójkąta'
+    text: 'Podstawa od $x = -4$ do $x = 2$ oraz wysokość od $y = 2$ do $y = -3$ przechodzą przez zero.'
+    eq: 'a = 4 + 2 = 6 \quad \text{oraz} \quad h = 2 + 3 = 5'
+    op: 'Podstawiamy wymiary do wzoru na pole trójkąta'
+    why: 'Igor pomnożył $6 \cdot 5 = 30$, ale zapomniał podzielić wynik przez $2$!'
+  - label: 'Błąd 2 – Poprawne pole trójkąta'
+    eq: 'P = \frac{6 \cdot 5}{2} = 15'
+result: '1) Punkt $(-5, 0)$ leży na **osi $X$**. 2) Prawidłowe pole trójkąta wynosi **$15$** (we wzorze na pole trójkąta dzielimy przez $2$).'
 ```
 
 ## Podsumowanie

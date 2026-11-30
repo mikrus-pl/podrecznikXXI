@@ -174,7 +174,7 @@ steps:
     text: 'Kąty przy wierzchołkach $A$ i $C$ zostały przecięte na dwie części, ale gdy złożysz razem wszystkie kąty pierwszego trójkąta i wszystkie kąty drugiego trójkąta, otrzymasz **dokładnie cztery kąty całego czworokąta**!'
   - icon: '🧮'
     title: 4. Dodaj dwie sumy po 180°
-    text: 'Suma kątów pierwszego trójkąta to $180^\circ$. Suma kątów drugiego trójkąta to także $180^\circ$. Zatem suma wszystkich czterech kątów każdego czworokąta wynosi dokładnie: **$180^\circ + 180^\circ = 2 \cdot 180^\circ = 360^\circ$**!'
+    text: 'Suma kątów pierwszego trójkąta to $180^\circ$. Suma kątów drugiego trójkąta to także $180^\circ$. Zatem suma wszystkich czterech kątów każdego czworokąta wynosi dokładnie **$180^\circ + 180^\circ = 360^\circ$** (czyli $2 \cdot 180^\circ = 360^\circ$)!'
 done: Dwa trójkąty = 360°!
 ```
 
@@ -210,21 +210,49 @@ Spróbuj rozwiązać każde zadanie najpierw samodzielnie!
 title: Zadanie 1 – kąty w trapezie prostokątnym
 prompt: 'Kąt rozwarty w trapezie prostokątnym ma miarę $134^\circ$. Podaj miary wszystkich czterech kątów tego trapezu.'
 hint: 'Dwa kąty przy prostopadłym ramieniu są proste ($90^\circ$), a czwarty kąt tworzy z kątem $134^\circ$ parę przy drugim ramieniu.'
-answer: 'Dwa kąty przy prostopadłym ramieniu mają po **$90^\circ$**. Kąt ostry leżący przy drugim ramieniu wraz z kątem $134^\circ$ daje $180^\circ$, więc ma $180^\circ - 134^\circ = 46^\circ$. Cztery kąty tego trapezu to: **$90^\circ, 90^\circ, 134^\circ, 46^\circ$**. Sprawdzenie: $90 + 90 + 134 + 46 = 360^\circ$.'
+steps:
+  - label: 'Krok 1 – Kąty przy prostopadłym ramieniu'
+    text: 'Ramię prostopadłe do podstaw tworzy dwa kąty proste:'
+    eq: '90^\circ \text{ oraz } 90^\circ'
+    op: 'Obliczamy kąt ostry przy drugim ramieniu'
+    why: 'Dwa kąty przy tym samym ramieniu każdego trapezu dają razem $180^\circ$.'
+  - label: 'Krok 2 – Kąt ostry przy drugim ramieniu'
+    eq: '180^\circ - 134^\circ = 46^\circ'
+    op: 'Sprawdzamy sumę wszystkich czterech kątów'
+    why: 'Suma kątów każdego czworokąta musi wynosić dokładnie $360^\circ$.'
+  - label: 'Krok 3 – Sprawdzenie'
+    eq: '90^\circ + 90^\circ + 134^\circ + 46^\circ = 360^\circ'
+result: '**Odpowiedź:** Cztery kąty tego trapezu mają miary **$90^\circ, 90^\circ, 134^\circ, 46^\circ$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – trapez równoramienny z jednym znanym kątem
 prompt: 'W trapezie równoramiennym jeden z kątów przy krótszej podstawie ma $118^\circ$. Oblicz miary pozostałych trzech kątów tego trapezu.'
 hint: 'W trapezie równoramiennym kąty przy tej samej podstawie są równe, a kąty przy tym samym ramieniu sumują się do $180^\circ$.'
-answer: 'Drugi kąt przy tej samej (krótszej) podstawie ma również **$118^\circ$**. Każdy z dwóch równych kątów przy dłuższej podstawie tworzy parę przy ramieniu z kątem $118^\circ$, więc ma $180^\circ - 118^\circ = 62^\circ$. Wszystkie cztery kąty to: **$118^\circ, 118^\circ, 62^\circ, 62^\circ$**.'
+steps:
+  - label: 'Krok 1 – Drugi kąt przy krótszej podstawie'
+    text: 'W trapezie równoramiennym kąty przy tej samej podstawie są równe:'
+    eq: '118^\circ'
+    op: 'Obliczamy kąty przy dłuższej podstawie (dopełnienie do $180^\circ$)'
+    why: 'Kąt przy dłuższej podstawie tworzy parę przy tym samym ramieniu z kątem $118^\circ$, więc ich suma to $180^\circ$.'
+  - label: 'Krok 2 – Każdy z dwóch równych kątów przy dłuższej podstawie'
+    eq: '180^\circ - 118^\circ = 62^\circ'
+    note: 'Oba kąty przy dłuższej podstawie są równe, więc każdy z nich ma $62^\circ$.'
+result: '**Odpowiedź:** Wszystkie cztery kąty tego trapezu to **$118^\circ, 118^\circ, 62^\circ, 62^\circ$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – czwarty kąt krzywego czworokąta
 prompt: 'W pewnym czworokącie bez boków równoległych trzy kąty mają miary $85^\circ$, $112^\circ$ i $68^\circ$. Jaką miarę ma czwarty kąt tego czworokąta?'
 hint: 'Suma wszystkich czterech kątów każdego czworokąta to $360^\circ$.'
-answer: 'Dodajemy trzy znane kąty: $85^\circ + 112^\circ + 68^\circ = 265^\circ$. Odejmujemy od $360^\circ$: $360^\circ - 265^\circ = 95^\circ$. Czwarty kąt ma miarę **$95^\circ$**.'
+steps:
+  - label: 'Krok 1 – Suma trzech znanych kątów'
+    eq: '85^\circ + 112^\circ + 68^\circ = 265^\circ'
+    op: 'Odejmujemy tę sumę od $360^\circ$'
+    why: 'Wszystkie cztery kąty dowolnego czworokąta sumują się zawsze do $360^\circ$.'
+  - label: 'Krok 2 – Miara czwartego kąta'
+    eq: '360^\circ - 265^\circ = 95^\circ'
+result: '**Odpowiedź:** Czwarty kąt ma miarę **$95^\circ$**.'
 ```
 
 ## Sprawdź się
@@ -250,7 +278,16 @@ questions:
         feedback: 'Kąty przy tym samym ramieniu nie muszą być równe – ich suma zawsze wynosi $180^\circ$!'
       - text: '$\alpha = 115^\circ$, $\beta = 73^\circ$'
       - text: '$\alpha = 17^\circ$, $\beta = 65^\circ$'
-    explanation: 'Przy każdym ramieniu trapezu suma kątów to $180^\circ$: $\alpha = 180^\circ - 73^\circ = 107^\circ$, $\beta = 180^\circ - 115^\circ = 65^\circ$.'
+    explanation: |
+      Przy każdym ramieniu trapezu suma kątów wynosi $180^\circ$, więc liczymy kolejno:
+
+      $$
+      \alpha = 180^\circ - 73^\circ = 107^\circ
+      $$
+
+      $$
+      \beta = 180^\circ - 115^\circ = 65^\circ
+      $$
   - question: 'Czy istnieje czworokąt o kątach $100^\circ, 100^\circ, 100^\circ$ i $70^\circ$?'
     options:
       - text: 'Nie, ponieważ ich suma wynosi $370^\circ$, a musi wynosić $360^\circ$.'
@@ -260,7 +297,14 @@ questions:
       - text: 'Tak, to będzie trapez równoramienny.'
       - text: 'Nie, ponieważ czworokąt może mieć tylko dwa kąty rozwarte.'
         feedback: 'Czworokąt może mieć trzy kąty rozwarte (np. $100^\circ, 100^\circ, 100^\circ, 60^\circ$), ale suma musi wynosić dokładnie $360^\circ$!'
-    explanation: 'Suma czterech podanych kątów to $370^\circ \neq 360^\circ$, więc taki czworokąt nie istnieje.'
+    explanation: |
+      Dodajemy cztery podane kąty:
+
+      $$
+      100^\circ + 100^\circ + 100^\circ + 70^\circ = 370^\circ
+      $$
+
+      Ponieważ $370^\circ \neq 360^\circ$, taki czworokąt nie istnieje.
   - question: 'Ile kątów prostych ma trapez prostokątny (niebędący prostokątem)?'
     options:
       - text: '2'

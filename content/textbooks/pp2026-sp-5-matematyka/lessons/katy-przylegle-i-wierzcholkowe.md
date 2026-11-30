@@ -207,14 +207,42 @@ Spróbuj rozwiązać każde zadanie samodzielnie na kartce, zanim odsłonisz roz
 title: Zadanie 1 – skrzyżowanie z jedną zagadką
 prompt: 'Dwie proste przecinają się tak, że jeden z powstałych kątów ma miarę $138^\circ$. Oblicz miary trzech pozostałych kątów.'
 hint: 'Kąt naprzeciwko (wierzchołkowy) ma tyle samo, a sąsiad (przyległy) dopełnia go do $180^\circ$.'
-answer: 'Kąt wierzchołkowy do podanego ma również **$138^\circ$**. Każdy z dwóch kątów przyległych ma miarę $180^\circ - 138^\circ = 42^\circ$. Wszystkie cztery kąty na skrzyżowaniu to: **$138^\circ, 42^\circ, 138^\circ, 42^\circ$**.'
+steps:
+  - label: 'Krok 1 – Kąt wierzchołkowy (naprzeciwko podanego)'
+    eq: '\beta = 138^\circ'
+    note: 'Kąty wierzchołkowe mają zawsze równe miary.'
+    op: 'Obliczamy kąt przyległy (stojący obok wzdłuż prostej)'
+    why: 'Dwa kąty przyległe tworzą razem kąt półpełny, czyli ich suma wynosi $180^\circ$.'
+  - label: 'Krok 2 – Pierwszy kąt przyległy'
+    eq: '\gamma = 180^\circ - 138^\circ = 42^\circ'
+    op: 'Wyznaczamy czwarty kąt (wierzchołkowy do $\gamma$)'
+    why: 'Drugi kąt przyległy leży naprzeciwko $\gamma$, więc ma taką samą miarę.'
+  - label: 'Krok 3 – Czwarty kąt na skrzyżowaniu'
+    eq: '\delta = 42^\circ'
+    note: 'Sprawdzenie sumą dookoła punktu: $138^\circ + 42^\circ + 138^\circ + 42^\circ = 360^\circ$.'
+result: 'Trzy pozostałe kąty mają miary **$42^\circ$, $138^\circ$ i $42^\circ$** (wszystkie cztery to: $138^\circ, 42^\circ, 138^\circ, 42^\circ$).'
 ```
 
 ```reveal
 title: Zadanie 2 – jeden kąt przyległy jest większy od drugiego
 prompt: 'Dwa kąty są przyległe, a jeden z nich jest o $40^\circ$ większy od drugiego. Oblicz miary obu kątów.'
 hint: 'Razem dają $180^\circ$. Gdyby zabrać tę „nadwyżkę” $40^\circ$, oba kąty byłyby równe!'
-answer: 'Suma obu kątów przyległych wynosi $180^\circ$. Odejmujemy nadwyżkę: $180^\circ - 40^\circ = 140^\circ$. Dzielimy na dwie równe części: $140^\circ : 2 = 70^\circ$ – tyle ma mniejszy kąt. Większy kąt ma $70^\circ + 40^\circ = 110^\circ$. Sprawdzenie: $70^\circ + 110^\circ = 180^\circ$ oraz $110^\circ - 70^\circ = 40^\circ$.'
+steps:
+  - label: 'Krok 1 – Odejmujemy nadwyżkę $40^\circ$ od sumy kątów przyległych'
+    eq: '180^\circ - 40^\circ = 140^\circ'
+    op: 'Dzielimy pozostałe $140^\circ$ na dwie równe części'
+    why: 'Po odjęciu nadwyżki oba kąty są równe, więc połowa z $140^\circ$ daje miarę mniejszego kąta.'
+  - label: 'Krok 2 – Miara mniejszego kąta'
+    eq: '140^\circ : 2 = 70^\circ'
+    op: 'Dodajemy nadwyżkę $40^\circ$, aby wyznaczyć większy kąt'
+    why: 'Z treści zadania wiemy, że drugi kąt jest o $40^\circ$ większy.'
+  - label: 'Krok 3 – Miara większego kąta'
+    eq: '70^\circ + 40^\circ = 110^\circ'
+    op: 'Sprawdzamy oba warunki z treści zadania'
+    why: 'Upewniamy się, że kąty dają razem $180^\circ$ i różnią się dokładnie o $40^\circ$.'
+  - label: 'Krok 4 – Sprawdzenie'
+    eq: '70^\circ + 110^\circ = 180^\circ \quad \text{oraz} \quad 110^\circ - 70^\circ = 40^\circ'
+result: 'Szukane kąty przyległe mają miary **$70^\circ$** oraz **$110^\circ$**.'
 ```
 
 ```reveal

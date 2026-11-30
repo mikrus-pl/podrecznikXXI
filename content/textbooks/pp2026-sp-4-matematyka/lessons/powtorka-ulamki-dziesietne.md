@@ -26,9 +26,9 @@ steps:
   - icon: 🪙
     text: '**Wyrażenia dwumianowane**: dla groszy i centymetrów rezerwujemy **2 miejsca po przecinku** ($1\text{ m }5\text{ cm} = 1{,}05\text{ m}$, $3\text{ zł }5\text{ gr} = 3{,}05\text{ zł}$), a dla milimetrów **1 miejsce** ($4\text{ cm }7\text{ mm} = 4{,}7\text{ cm}$).'
   - icon: ⚖️
-    text: '**Porównywanie**: najpierw całości, potem wyrównujemy zera na końcu po przecinku! Dlatego $0{,}3 = 0{,}30 > 0{,}25$.'
+    text: '**Porównywanie**: najpierw całości, potem wyrównujemy zera na końcu po przecinku! Zapisujemy $0{,}3$ jako $0{,}30$, więc $0{,}30 > 0{,}25$.'
   - icon: 🧮
-    text: '**Dodawanie, odejmowanie i zakupy**: zawsze **przecinek pod przecinkiem** i dopisane zera ($5 - 1{,}35 = 5{,}00 - 1{,}35 = 3{,}65$). Resztę szybko policzysz metodą doliczania!'
+    text: '**Dodawanie, odejmowanie i zakupy**: zawsze **przecinek pod przecinkiem** i dopisane zera (zamiast $5 - 1{,}35$ liczymy $5{,}00 - 1{,}35 = 3{,}65$). Resztę szybko policzysz metodą doliczania!'
 done: Do dzieła!
 ```
 
@@ -133,7 +133,24 @@ questions:
       - text: '$2{,}4$'
       - text: '$2{,}5$'
         feedback: '$2{,}5$ to $2\frac{1}{2}$.'
-    explanation: 'Ponieważ $\frac{1}{4} = \frac{25}{100} = 0{,}25$, mamy $2\frac{1}{4} = 2{,}25$.'
+    explanation: |
+      Rozszerzamy część ułamkową do mianownika $100$ (mnożymy licznik i mianownik przez $25$):
+
+      $$
+      \frac{1}{4} = \frac{25}{100}
+      $$
+
+      Zapisujemy ten ułamek w postaci dziesiętnej:
+
+      $$
+      \frac{25}{100} = 0{,}25
+      $$
+
+      Dopisujemy $2$ całości:
+
+      $$
+      2\frac{1}{4} = 2{,}25
+      $$
   - question: 'Na osi liczbowej odcinek między $1$ a $2$ podzielono na 5 równych części. Jaką liczbę oznacza druga kreska za jedynką?'
     options:
       - text: '$1{,}4$'
@@ -143,13 +160,24 @@ questions:
       - text: '$1{,}25$'
         feedback: 'Działka $0{,}25$ występuje przy podziale na 4 części, a tu mamy 5 części ($\frac{1}{5} = 0{,}2$).'
       - text: '$1{,}5$'
-    explanation: 'Jedna działka to $\frac{1}{5} = 0{,}2$. Druga kreska za $1$ to $1 + 0{,}2 + 0{,}2 = 1{,}4$.'
+    explanation: |
+      Skoro odcinek długości $1$ podzielono na $5$ równych części, jedna działka wynosi:
+
+      $$
+      \frac{1}{5} = 0{,}2
+      $$
+
+      Odliczamy dwie działki za jedynką:
+
+      $$
+      1 + 0{,}2 + 0{,}2 = 1{,}4
+      $$
   - question: 'Która z poniższych kwot jest równa $6\text{ zł }4\text{ gr}$?'
     options:
       - text: '$6{,}04\text{ zł}$'
         correct: true
       - text: '$6{,}4\text{ zł}$'
-        feedback: '$6{,}4\text{ zł} = 6{,}40\text{ zł} = 6\text{ zł }40\text{ gr}$!'
+        feedback: 'Po dopisaniu zera widzimy, że $6{,}40\text{ zł}$ to $6\text{ zł }40\text{ gr}$, a nie $4\text{ gr}$!'
       - text: '$6{,}40\text{ zł}$'
       - text: '$0{,}64\text{ zł}$'
   - question: 'Która z liczb jest **największa**?'
@@ -169,7 +197,18 @@ questions:
       - text: '$5{,}05$'
       - text: '$4{,}15$'
         feedback: 'Pamiętaj o przeniesieniu $1$ całości, bo $7 + 4 = 11$ dziesiątych!'
-    explanation: '$3{,}70 + 1{,}45 = 5{,}15$.'
+    explanation: |
+      Dopisujemy zero na końcu pierwszej liczby, aby wyrównać miejsca po przecinku:
+
+      $$
+      3{,}7 = 3{,}70
+      $$
+
+      Dodajemy przecinek pod przecinkiem:
+
+      $$
+      3{,}70 + 1{,}45 = 5{,}15
+      $$
   - question: 'Ile wynosi różnica $6 - 2{,}35$?'
     options:
       - text: '$3{,}65$'
@@ -179,7 +218,18 @@ questions:
       - text: '$4{,}65$'
         feedback: 'Po rozmienieniu jednej jedności z $6$ zostaje $5$, więc $5 - 2 = 3$, a nie $4$.'
       - text: '$3{,}75$'
-    explanation: '$6{,}00 - 2{,}35 = 3{,}65$. Sprawdzenie: $3{,}65 + 2{,}35 = 6{,}00$.'
+    explanation: |
+      Dopisujemy przecinek i dwa zera do liczby $6$, a potem odejmujemy:
+
+      $$
+      6{,}00 - 2{,}35 = 3{,}65
+      $$
+
+      Sprawdzamy wynik dodawaniem:
+
+      $$
+      3{,}65 + 2{,}35 = 6{,}00
+      $$
   - question: 'Zaznacz wszystkie zdania **prawdziwe**.'
     multiple: true
     options:
@@ -192,7 +242,7 @@ questions:
       - text: '$0{,}8 + 0{,}5 = 0{,}13$'
         feedback: '$0{,}8 + 0{,}5 = 1{,}3$ (trzynaście dziesiątych to $1$ całość i $3$ dziesiąte).'
       - text: '$4{,}7\text{ m} = 4\text{ m }7\text{ cm}$'
-        feedback: '$4{,}7\text{ m} = 4{,}70\text{ m} = 4\text{ m }70\text{ cm}$.'
+        feedback: 'Po dopisaniu zera dostajemy $4{,}70\text{ m}$, czyli $4\text{ m }70\text{ cm}$.'
 ```
 
 ## Zadania z rozumowaniem
@@ -206,17 +256,49 @@ prompt: |-
   3) obliczył $3{,}5 + 0{,}12 = 3{,}17$.  
   Wyjaśnij przy każdym przykładzie, na czym polega błąd, i podaj poprawną odpowiedź.
 hint: 'Zastanów się, jak dopisanie zera na końcu po przecinku pomaga w każdym z tych trzech przykładów!'
-answer: |-
-  1) W metrze jest $100\text{ cm}$, więc centymetry zajmują dwa miejsca po przecinku: $2\text{ m }6\text{ cm} = \mathbf{2{,}06\text{ m}}$ (natomiast $2{,}6\text{ m} = 2{,}60\text{ m} = 2\text{ m }60\text{ cm}$).  
-  2) Kacper porównał $4$ z $37$ zamiast wyrównać rzędy: $0{,}4 = 0{,}40$, a $40$ setnych to więcej niż $37$ setnych, więc **$0{,}4 > 0{,}37$**.  
-  3) Kacper dodał $5$ dziesiątych do $2$ setnych! Po wyrównaniu zerem: $3{,}50 + 0{,}12 = \mathbf{3{,}62}$.
+steps:
+  - label: 'Przykład 1 – Wyrażenie dwumianowane ($2\text{ m }6\text{ cm}$)'
+    text: 'W metrze jest $100\text{ cm}$, więc centymetry muszą zająć dwa miejsca po przecinku. Zapis $2{,}6\text{ m}$ oznacza $2{,}60\text{ m}$, czyli $2\text{ m }60\text{ cm}$.'
+    eq: '2\text{ m }6\text{ cm} = 2{,}06\text{ m}'
+    op: 'Sprawdzamy drugi błąd – porównywanie $0{,}4$ i $0{,}37$'
+    why: 'Kacper porównał same liczby $4$ i $37$, zapominając, że $4$ to części dziesiąte, a $37$ – setne.'
+  - label: 'Przykład 2 – Wyrównanie rzędów przed porównaniem'
+    text: 'Dopisujemy zero na końcu liczby $0{,}4$ ($0{,}4 = 0{,}40$). Teraz porównujemy $40$ setnych z $37$ setnymi.'
+    eq: '0{,}40 > 0{,}37'
+    op: 'Przechodzimy do trzeciego błędu – dodawania $3{,}5 + 0{,}12$'
+    why: 'Kacper dodał $5$ dziesiątych do $2$ setnych, bo nie ustawił przecinka pod przecinkiem.'
+  - label: 'Przykład 3 – Dodawanie z dopisaniem zera'
+    text: 'Zapisujemy $3{,}5$ jako $3{,}50$ i dodajemy dziesiąte do dziesiątych oraz setne do setnych.'
+    eq: '3{,}50 + 0{,}12 = 3{,}62'
+result: 'Poprawne odpowiedzi to: 1) **$2{,}06\text{ m}$**, 2) **$0{,}4 > 0{,}37$**, 3) **$3{,}62$**.'
 ```
 
 ```reveal
 title: Wyzwanie 2 – zakupy na piknik
 prompt: 'Pola kupiła w piekarni chleb za $6{,}80\text{ zł}$ oraz trzy bułki po $1{,}45\text{ zł}$ każda. Zapłaciła banknotem $20\text{ zł}$. Czy wystarczy jej reszty na loda za $8{,}90\text{ zł}$?'
 hint: 'Najpierw policz łączny koszt chleba i trzech bułek, potem oblicz resztę z $20\text{ zł}$ i porównaj ją z ceną loda.'
-answer: 'Trzy bułki kosztują: $1{,}45 + 1{,}45 + 1{,}45 = 2{,}90 + 1{,}45 = 4{,}35\text{ zł}$. Razem z chlebem: $6{,}80 + 4{,}35 = 11{,}15\text{ zł}$. Reszta z $20\text{ zł}$: $20{,}00 - 11{,}15 = \mathbf{8{,}85\text{ zł}}$. Porównujemy z ceną loda: $8{,}85\text{ zł} < 8{,}90\text{ zł}$. **Nie wystarczy** – zabraknie dokładnie **$0{,}05\text{ zł}$** (5 groszy)!'
+steps:
+  - label: 'Krok 1 – Koszt dwóch pierwszych bułek'
+    text: 'Dodajemy ceny bułek po kolei, ustawiając przecinek pod przecinkiem.'
+    eq: '1{,}45\text{ zł} + 1{,}45\text{ zł} = 2{,}90\text{ zł}'
+    op: 'Dodajemy cenę trzeciej bułki ($1{,}45\text{ zł}$)'
+    why: 'Pola kupiła w sumie trzy bułki, więc potrzebujemy ich łącznej ceny.'
+  - label: 'Krok 2 – Koszt wszystkich trzech bułek'
+    eq: '2{,}90\text{ zł} + 1{,}45\text{ zł} = 4{,}35\text{ zł}'
+    op: 'Dodajemy cenę chleba ($6{,}80\text{ zł}$)'
+    why: 'W ten sposób obliczymy cały rachunek Poli w piekarni.'
+  - label: 'Krok 3 – Łączny koszt zakupów'
+    eq: '6{,}80\text{ zł} + 4{,}35\text{ zł} = 11{,}15\text{ zł}'
+    op: 'Odejmujemy rachunek od banknotu $20\text{ zł}$ (zapisanego jako $20{,}00\text{ zł}$)'
+    why: 'Dopisanie dwóch zer po przecinku pozwala dokładnie obliczyć wydaną resztę.'
+  - label: 'Krok 4 – Reszta z $20\text{ zł}$'
+    eq: '20{,}00\text{ zł} - 11{,}15\text{ zł} = 8{,}85\text{ zł}'
+    op: 'Porównujemy resztę z ceną loda ($8{,}90\text{ zł}$)'
+    why: 'Sprawdzamy, czy pieniędzy wystarczy, a jeśli nie – ile dokładnie zabraknie.'
+  - label: 'Krok 5 – Porównanie z ceną loda'
+    eq: '8{,}90\text{ zł} - 8{,}85\text{ zł} = 0{,}05\text{ zł}'
+    note: 'Mamy $8{,}85\text{ zł} < 8{,}90\text{ zł}$, czyli brakuje $5$ groszy.'
+result: '**Nie wystarczy** – Pola dostanie $8{,}85\text{ zł}$ reszty, więc do loda zabraknie jej dokładnie **$0{,}05\text{ zł}$ ($5$ groszy)**!'
 ```
 
 ## Podsumowanie

@@ -127,39 +127,74 @@ Zanim zabierzesz się do własnego projektu, sprawdź na dwóch konkretnych przy
 title: Przykład 1 – Audyt energetyczny w domu (ile kosztuje „cichy pobór”?)
 prompt: 'Podczas domowego audytu okazało się, że komputer z monitorem (łączna moc $200\ \text{W}$) bywa zostawiany włączony bez potrzeby średnio przez $2{,}5\ \text{h}$ dziennie przez $300\ \text{dni}$ w roku. Dodatkowo listwa z dekoderem i konsolą w trybie czuwania pobiera $20\ \text{W}$ przez $15\ \text{h}$ na dobę przez cały rok ($365\ \text{dni}$). Ile kilowatogodzin ($\text{kWh}$) i ile złotych rocznie można zaoszczędzić, wyłączając te urządzenia, przy cenie $1{,}10\ \text{zł}$ za $1\ \text{kWh}$?'
 hint: 'Zamień najpierw waty na kilowaty: $1\ \text{kW} = 1000\ \text{W}$. Potem skorzystaj ze wzoru $E = P \cdot t$ dla obu przypadków i dodaj wyniki.'
-answer: |
-  1. **Komputer z monitorem:**
-     $$P_1 = 200\ \text{W} = 0{,}2\ \text{kW}$$
-     $$E_1 = 0{,}2\ \text{kW} \cdot 2{,}5\ \text{h} \cdot 300 = 150\ \text{kWh}$$
-
-  2. **Urządzenia w trybie czuwania:**
-     $$P_2 = 20\ \text{W} = 0{,}02\ \text{kW}$$
-     $$E_2 = 0{,}02\ \text{kW} \cdot 15\ \text{h} \cdot 365 = 109{,}5\ \text{kWh}$$
-
-  3. **Łączna oszczędność energii i pieniędzy w ciągu roku:**
-     $$E_{\text{razem}} = 150\ \text{kWh} + 109{,}5\ \text{kWh} = 259{,}5\ \text{kWh}$$
-     $$\text{Koszt} = 259{,}5 \cdot 1{,}10\ \text{zł} \approx 285{,}45\ \text{zł}$$
-
-  Prosta zmiana nawyku oszczędza prawie $260\ \text{kWh}$ rocznie – dla średniego mieszkania to często około $10\text{–}15\%$ całego rachunku!
+steps:
+  - label: 'Krok 1 – Komputer z monitorem: zamiana mocy na kilowaty'
+    eq: 'P_1 = 200\ \text{W} = 0{,}2\ \text{kW}'
+    op: 'Obliczamy energię zużytą przez komputer w ciągu $300$ dni ze wzoru $E_1 = P_1 \cdot t_1$'
+    why: 'Rachunki za prąd podaje się w kilowatogodzinach ($\text{kWh}$), dlatego moc zamieniamy na kilowaty (dzieląc przez $1000$), a potem mnożymy przez czas pracy w godzinach.'
+  - eq: 'E_1 = 0{,}2\ \text{kW} \cdot 2{,}5\ \text{h} \cdot 300'
+    op: 'Wykonujemy mnożenie'
+    why: 'Najwygodniej policzyć najpierw zużycie dzienne ($0{,}2 \cdot 2{,}5 = 0{,}5\ \text{kWh}$), a potem pomnożyć je przez $300$ dni.'
+  - eq: 'E_1 = 150\ \text{kWh}'
+    op: 'Przechodzimy do listwy w trybie czuwania i zamieniamy $20\ \text{W}$ na kilowaty'
+    why: 'Dzielimy $20\ \text{W}$ przez $1000$, aby mieć tę samą jednostkę mocy ($\text{kW}$) co dla komputera.'
+  - label: 'Krok 2 – Urządzenia w trybie czuwania: moc i energia roczna'
+    eq: 'P_2 = 20\ \text{W} = 0{,}02\ \text{kW}'
+    op: 'Obliczamy energię pobraną w trybie czuwania przez cały rok ($365$ dni)'
+    why: 'Korzystamy z tego samego wzoru $E_2 = P_2 \cdot t_2$ dla $15\ \text{h}$ na dobę przez $365$ dni.'
+  - eq: 'E_2 = 0{,}02\ \text{kW} \cdot 15\ \text{h} \cdot 365'
+    op: 'Wykonujemy mnożenie'
+    why: 'W ciągu jednej doby listwa pobiera $0{,}02 \cdot 15 = 0{,}3\ \text{kWh}$, co mnożymy przez $365$ dni.'
+  - eq: 'E_2 = 109{,}5\ \text{kWh}'
+    op: 'Dodajemy obie zaoszczędzone ilości energii'
+    why: 'Chcemy poznać łączną roczną oszczędność prądu z wyłączania komputera i listwy.'
+  - label: 'Krok 3 – Łączna oszczędność energii i koszt w złotych'
+    eq: 'E_{\text{razem}} = 150\ \text{kWh} + 109{,}5\ \text{kWh}'
+    op: 'Sumujemy wyniki w kilowatogodzinach'
+    why: 'Otrzymujemy całkowitą liczbę kilowatogodzin zaoszczędzonych w ciągu roku.'
+  - eq: 'E_{\text{razem}} = 259{,}5\ \text{kWh}'
+    op: 'Mnożymy łączną energię przez cenę $1\ \text{kWh}$ ($1{,}10\ \text{zł}$)'
+    why: 'Każda zaoszczędzona kilowatogodzina obniża rachunek za prąd o $1{,}10\ \text{zł}$.'
+  - eq: '\text{Koszt} = 259{,}5\ \text{kWh} \cdot 1{,}10\ \frac{\text{zł}}{\text{kWh}}'
+    op: 'Wykonujemy mnożenie (kilowatogodziny się skracają)'
+    why: 'Otrzymujemy dokładną roczną oszczędność wyrażoną w złotych.'
+  - eq: '\text{Koszt} = 285{,}45\ \text{zł}'
+result: 'Wyłączając te urządzenia, można zaoszczędzić **$259{,}5\ \text{kWh}$** i **$285{,}45\ \text{zł}$** rocznie – dla średniego mieszkania to często około $10\text{–}15\%$ całego rachunku!'
 ```
 
 ```reveal
 title: Przykład 2 – Bezpieczna jazda rowerem (pułapka podwójnej prędkości)
 prompt: 'Rowerzysta jedzie z prędkością $18\ \text{km/h}$ ($5\ \text{m/s}$), a na kolejnym odcinku przyspiesza dwukrotnie – do $36\ \text{km/h}$ ($10\ \text{m/s}$). Czas reakcji człowieka przed naciśnięciem klamek hamulców wynosi $1{,}0\ \text{s}$. Przy $18\ \text{km/h}$ sama droga hamowania na asfalcie wynosi $3\ \text{m}$. Jak zmieni się droga przebyta w czasie reakcji, a jak sama droga hamowania przy $36\ \text{km/h}$ (przy tej samej sile tarcia hamulców i opon)?'
 hint: 'W czasie reakcji rower jedzie jeszcze ruchem jednostajnym ($s_r = v \cdot t_r$). Podczas hamowania praca siły tarcia ($W = F_t \cdot s_h$) zamienia całą energię kinetyczną $E_k = \frac{1}{2}mv^2$ w ciepło. Jak zmienia się $v^2$, gdy prędkość rośnie $2$ razy?'
-answer: |
-  1. **Droga w czasie reakcji ($t_r = 1{,}0\ \text{s}$):**
-     - przy $5\ \text{m/s}$: $s_{r1} = 5\ \text{m/s} \cdot 1{,}0\ \text{s} = 5\ \text{m}$,
-     - przy $10\ \text{m/s}$: $s_{r2} = 10\ \text{m/s} \cdot 1{,}0\ \text{s} = 10\ \text{m}$ (rośnie **$2$ razy**).
-
-  2. **Droga samego hamowania:**
-     Energia kinetyczna wynosi $E_k = \frac{1}{2}mv^2$. Gdy prędkość rośnie **$2$ razy**, jej kwadrat rośnie $2^2 = \mathbf{4}$ **razy**. Przy tej samej sile tarcia opon droga hamowania musi więc wzrosnąć **$4$ razy**:
-     - przy $18\ \text{km/h}$: $s_{h1} = 3\ \text{m}$,
-     - przy $36\ \text{km/h}$: $s_{h2} = 4 \cdot 3\ \text{m} = 12\ \text{m}$.
-
-  3. **Całkowita droga zatrzymania ($s = s_r + s_h$):**
-     - przy $18\ \text{km/h}$: $5\ \text{m} + 3\ \text{m} = \mathbf{8\ \text{m}}$,
-     - przy $36\ \text{km/h}$: $10\ \text{m} + 12\ \text{m} = \mathbf{22\ \text{m}}$ (prawie trzy razy dalej – a na mokrym asfalcie przy słabszym tarciu jeszcze dalej!).
+steps:
+  - label: 'Krok 1 – Droga w czasie reakcji ($t_r = 1{,}0\ \text{s}$)'
+    text: 'Przed naciśnięciem klamek hamulców rower jedzie ruchem jednostajnym ($s_r = v \cdot t_r$). Przy $18\ \text{km/h}$ ($5\ \text{m/s}$):'
+    eq: 's_{r1} = 5\ \text{m/s} \cdot 1{,}0\ \text{s} = 5\ \text{m}'
+    op: 'Obliczamy drogę reakcji przy dwukrotnie większej prędkości ($36\ \text{km/h} = 10\ \text{m/s}$)'
+    why: 'Czas reakcji człowieka pozostaje ten sam ($1{,}0\ \text{s}$), ale przy dwukrotnie większej prędkości rower pokonuje dwa razy dłuższy odcinek.'
+  - eq: 's_{r2} = 10\ \text{m/s} \cdot 1{,}0\ \text{s} = 10\ \text{m}'
+    note: 'Droga w czasie reakcji wzrosła **$2$ razy**.'
+    op: 'Sprawdzamy, jak zmienia się energia kinetyczna po podwojeniu prędkości ($v_2 = 2v_1$)'
+    why: 'Podczas hamowania praca siły tarcia ($W = F_t \cdot s_h$) zamienia całą energię kinetyczną $E_k = \frac{1}{2}mv^2$ w ciepło.'
+  - label: 'Krok 2 – Droga samego hamowania'
+    text: 'Podstawiamy dwukrotnie większą prędkość ($v_2 = 2v_1$) do wzoru na energię kinetyczną:'
+    eq: 'E_{k2} = \frac{1}{2}m(2v_1)^2'
+    op: 'Podnosimy wyrażenie $2v_1$ w nawiasie do kwadratu: $(2v_1)^2 = 4v_1^2$'
+    why: 'Podnosimy do kwadratu i dwójkę, i prędkość $v_1$, więc kwadrat prędkości rośnie $2^2 = 4$ razy.'
+  - eq: 'E_{k2} = 4 \cdot \frac{1}{2}mv_1^2 = 4E_{k1}'
+    op: 'Wyznaczamy nową drogę hamowania przy tej samej sile tarcia hamulców i opon'
+    why: 'Skoro siła tarcia $F_t$ nie zmienia się, do rozproszenia $4$ razy większej energii potrzeba $4$ razy dłuższej drogi hamowania.'
+  - eq: 's_{h2} = 4 \cdot 3\ \text{m} = 12\ \text{m}'
+    note: 'Przy $18\ \text{km/h}$ droga hamowania wynosiła $s_{h1} = 3\ \text{m}$, a przy $36\ \text{km/h}$ wzrosła **$4$ razy** – do **$12\ \text{m}$**.'
+    op: 'Obliczamy całkowitą drogę zatrzymania ($s = s_r + s_h$) dla obu prędkości'
+    why: 'Pełna droga zatrzymania obejmuje oba etapy: jazdę w czasie reakcji oraz samo hamowanie.'
+  - label: 'Krok 3 – Całkowita droga zatrzymania'
+    text: 'Dla prędkości $18\ \text{km/h}$:'
+    eq: 's_1 = 5\ \text{m} + 3\ \text{m} = 8\ \text{m}'
+    op: 'Dodajemy drogę reakcji i drogę hamowania dla prędkości $36\ \text{km/h}$'
+    why: 'Porównamy teraz całkowitą drogę zatrzymania przy obu prędkościach.'
+  - eq: 's_2 = 10\ \text{m} + 12\ \text{m} = 22\ \text{m}'
+result: 'Po podwojeniu prędkości droga reakcji rośnie **$2$ razy** (z $5\ \text{m}$ do $10\ \text{m}$), droga hamowania **$4$ razy** (z $3\ \text{m}$ do $12\ \text{m}$), a całkowita droga zatrzymania wydłuża się z **$8\ \text{m}$** aż do **$22\ \text{m}$** – prawie trzy razy dalej (a na mokrym asfalcie przy słabszym tarciu jeszcze dalej!).'
 ```
 
 ```callout
@@ -202,7 +237,18 @@ questions:
         feedback: 'Zapomniano zamienić waty na kilowaty! $500\ \text{W} = 0{,}5\ \text{kW}$, więc $0{,}5 \cdot 4 = 2\ \text{kWh}$.'
       - text: '$125\ \text{kWh}$'
         feedback: 'Energię liczymy jako iloczyn mocy i czasu ($E = P \cdot t$), a nie iloraz.'
-    explanation: 'Zamieniamy $500\ \text{W} = 0{,}5\ \text{kW}$ i mnożymy: $E = 0{,}5\ \text{kW} \cdot 4\ \text{h} = 2\ \text{kWh}$.'
+    explanation: |
+      Najpierw zamieniamy waty na kilowaty ($1\ \text{kW} = 1000\ \text{W}$):
+
+      $$
+      P = 500\ \text{W} = 0{,}5\ \text{kW}
+      $$
+
+      Następnie mnożymy moc przez czas pracy ($E = P \cdot t$):
+
+      $$
+      E = 0{,}5\ \text{kW} \cdot 4\ \text{h} = 2\ \text{kWh}
+      $$
 
   - question: 'Dlaczego w projekcie o bezpieczeństwie na rowerze uwzględnia się zarówno fizykę, jak i biologię?'
     options:

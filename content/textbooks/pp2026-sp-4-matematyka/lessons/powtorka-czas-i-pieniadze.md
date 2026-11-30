@@ -16,11 +16,11 @@ keywords: [powtórka, czas, kalendarz, zegar, rozkład jazdy, złote i grosze, p
 title: Co już potrafisz policzyć w rozdziale „Czas i pieniądze”?
 steps:
   - icon: ✊
-    text: '**Kalendarz i zegar**: kostki dłoni (31 i 30 dni), luty (28 lub 29 dni w roku przestępnym), zapis 24-godzinny, 1 h = 60 min = 3600 s.'
+    text: '**Kalendarz i zegar**: kostki dłoni (31 i 30 dni), luty (28 lub 29 dni w roku przestępnym), zapis 24-godzinny, 1 h = 60 min (czyli 3600 s).'
   - icon: 📅
     text: '**Obliczenia kalendarzowe**: skoki po 7 dni, przechodzenie przez koniec miesiąca, różnica między „za ile dni” a „od… do… włącznie” oraz odczytywanie wieków (2026 → XXI wiek).'
   - icon: 🦘
-    text: '**Obliczenia zegarowe**: skok do pełnej godziny (np. $14:40 \to 15:00 \to 16:00 \to 16:15$), cofanie czasu i przechodzenie przez północ.'
+    text: '**Obliczenia zegarowe**: skok do pełnej godziny (np. 14:40 → 15:00 → 16:00 → 16:15), cofanie czasu i przechodzenie przez północ.'
   - icon: 🚌
     text: '**Rozkład jazdy i plan dnia**: odczytywanie kolumn dla dni roboczych i weekendów, sprawdzanie przypisów oraz zostawianie zapasu na przesiadkę.'
   - icon: 🪙
@@ -131,7 +131,18 @@ questions:
         feedback: 'Lipiec ma 31 dni: 28, 29, 30, 31 lipca (4 dni) oraz 1, 2, 3, 4 sierpnia (4 dni).'
       - text: '9 dni'
       - text: '6 dni'
-    explanation: 'W lipcu obóz trwał 4 dni ($31 - 28 + 1$), a w sierpniu 4 dni – razem 8 dni.'
+    explanation: |
+      Lipiec ma $31$ dni, więc od $28$ do $31$ lipca włącznie mija:
+
+      $$
+      31 - 28 + 1 = 4\text{ dni}
+      $$
+
+      Dodajemy $4$ dni sierpnia ($1, 2, 3, 4$ sierpnia):
+
+      $$
+      4 + 4 = 8\text{ dni}
+      $$
   - question: 'Do którego wieku należą lata 1899 oraz 1900?'
     options:
       - text: 'oba należą do XIX wieku'
@@ -146,11 +157,23 @@ questions:
       - text: '1 h 45 min'
         correct: true
       - text: '1 h 55 min'
-        feedback: 'Policz skokiem: $17:35 \to 18:00$ (25 min) + $18:00 \to 19:00$ (1 h) + $19:00 \to 19:20$ (20 min).'
+        feedback: 'Policz skokiem: 17:35 → 18:00 (25 min), 18:00 → 19:00 (1 h), 19:00 → 19:20 (20 min).'
       - text: '2 h 15 min'
       - text: '1 h 85 min'
         feedback: 'Godzina ma 60 minut – nie zapisujemy 85 minut.'
-    explanation: '$25\text{ min} + 1\text{ h} + 20\text{ min} = 1\text{ h } 45\text{ min}$.'
+    explanation: |
+      Liczymy czas skokami przez pełne godziny:
+      - od 17:35 do 18:00 mija $25\text{ min}$,
+      - od 18:00 do 19:00 mija $1\text{ h}$,
+      - od 19:00 do 19:20 mija $20\text{ min}$.
+
+      Dodajemy minuty:
+
+      $$
+      25\text{ min} + 20\text{ min} = 45\text{ min}
+      $$
+
+      Łącznie spektakl trwał **$1\text{ h } 45\text{ min}$**.
   - question: 'Pociąg odjeżdża o 14:15. Dojście na dworzec z zapasem zajmuje 35 minut. O której najpóźniej trzeba wyjść z domu?'
     options:
       - text: '13:40'
@@ -161,7 +184,20 @@ questions:
         feedback: 'Od 13:30 do 14:15 jest aż 45 minut.'
       - text: '14:50'
         feedback: 'Czas trzeba cofnąć przed odjazdem, a nie dodać!'
-    explanation: 'Cofamy 15 minut do 14:00 i jeszcze 20 minut od pełnej godziny: $60 - 20 = 40 \to 13:40$.'
+    explanation: |
+      Cofamy się w dwóch krokach. Najpierw cofamy $15$ minut od 14:15 do pełnej godziny 14:00. Zostaje do cofnięcia:
+
+      $$
+      35 - 15 = 20\text{ min}
+      $$
+
+      Cofamy $20$ minut od godziny 14:00 (czyli od $60$ minut):
+
+      $$
+      60 - 20 = 40\text{ min}
+      $$
+
+      Najpóźniej trzeba wyjść o **13:40**.
   - question: 'Jak zapisać kwotę „9 złotych 5 groszy” z użyciem przecinka?'
     options:
       - text: '9,05 zł'
@@ -180,7 +216,16 @@ questions:
       - text: '26,45 zł'
         feedback: 'Od 65 gr do 100 gr brakuje 35 gr ($65 + 35 = 100$).'
       - text: '27,45 zł'
-    explanation: 'Trik kasjera: $23{,}65 \to 24{,}00$ (+35 gr), $24{,}00 \to 50{,}00$ (+26 zł). Razem 26,35 zł.'
+    explanation: |
+      Stosujemy trik kasjera (dopełnianie w górę):
+      - od $23{,}65\text{ zł}$ do $24{,}00\text{ zł}$ brakuje $35\text{ gr}$ ($0{,}35\text{ zł}$),
+      - od $24{,}00\text{ zł}$ do $50{,}00\text{ zł}$ brakuje $26\text{ zł}$.
+
+      Dodajemy oba skoki:
+
+      $$
+      26\text{ zł} + 0{,}35\text{ zł} = 26{,}35\text{ zł}
+      $$
   - question: 'Zaznacz wszystkie zdania prawdziwe.'
     multiple: true
     options:
@@ -204,27 +249,50 @@ prompt: |
   1. Ile kosztują bilety całej rodziny w obie strony?
   2. Ile godzin i minut rodzina spędzi w odwiedzanym mieście między przyjazdem a odjazdem?
 hint: 'W pierwszej części policz najpierw łączny koszt biletów w jedną stronę, a potem pomnóż przez 2. W drugiej części policz czas od 10:15 do 16:50.'
-answer: |
-  **1. Koszt biletów:**
-  - Dwoje dorosłych w jedną stronę: $2 \cdot 24{,}50\text{ zł} = 49{,}00\text{ zł}$.
-  - Dwoje dzieci w jedną stronę: $2 \cdot 15{,}40\text{ zł} = 30{,}80\text{ zł}$.
-  - Cała rodzina w jedną stronę: $49{,}00 + 30{,}80 = 79{,}80\text{ zł}$.
-  - W obie strony: $2 \cdot 79{,}80\text{ zł} = \mathbf{159{,}60\text{ zł}}$.
-
-  **2. Czas spędzony w mieście:**
-  Od 10:15 do 16:15 mija 6 godzin, a od 16:15 do 16:50 jeszcze 35 minut. Razem rodzina ma na zwiedzanie **6 godzin i 35 minut**.
+steps:
+  - label: 'Część 1 – Bilety dla dwojga dorosłych (w jedną stronę)'
+    eq: '2 \cdot 24{,}50\text{ zł} = 49{,}00\text{ zł}'
+    op: 'Obliczamy koszt biletów dla dwojga dzieci (w jedną stronę)'
+    why: 'Bilety ulgowe mają inną cenę, więc obliczamy je osobno.'
+  - label: 'Część 1 – Bilety dla dwojga dzieci (w jedną stronę)'
+    eq: '2 \cdot 15{,}40\text{ zł} = 30{,}80\text{ zł}'
+    op: 'Dodajemy koszt biletów dorosłych i dzieci'
+    why: 'Dostajemy łączny koszt przejazdu całej rodziny w jedną stronę.'
+  - label: 'Część 1 – Cała rodzina w jedną stronę'
+    eq: '49{,}00\text{ zł} + 30{,}80\text{ zł} = 79{,}80\text{ zł}'
+    op: 'Mnożymy przez $2$, aby uwzględnić powrót'
+    why: 'Bilety powrotne kosztują tyle samo co przejazd w pierwszą stronę.'
+  - label: 'Część 1 – Bilety w obie strony'
+    eq: '2 \cdot 79{,}80\text{ zł} = 159{,}60\text{ zł}'
+    op: 'Przechodzimy do części 2 – liczymy czas zwiedzania od 10:15 do 16:50'
+    why: 'Najwygodniej najpierw odliczyć pełne godziny od 10:15 do 16:15 ($6\text{ h}$), a potem doliczyć brakujące minuty.'
+  - label: 'Część 2 – Brakujące minuty (od 16:15 do 16:50)'
+    text: 'Od 10:15 do 16:15 mija dokładnie $6$ godzin. Doliczamy pozostałe minuty:'
+    eq: '50\text{ min} - 15\text{ min} = 35\text{ min}'
+result: '1. Bilety dla całej rodziny w obie strony kosztują **$159{,}60\text{ zł}$**. 2. Rodzina spędzi w mieście **$6$ godzin i $35$ minut**.'
 ```
 
 ```reveal
 title: Zadanie z rozumowaniem 2 – luty w skarbonce
 prompt: 'Każdego dnia lutego wrzucasz do skarbonki jedną monetę 2 zł i jedną monetę 50 gr. Ile pieniędzy uzbierasz przez cały luty w roku 2026, a ile w roku 2028? Wyjaśnij, skąd bierze się różnica.'
 hint: 'Sprawdź najpierw, który z tych lat jest rokiem przestępnym! Codziennie odkładasz 2,50 zł.'
-answer: |
-  Codziennie odkładasz $2{,}50\text{ zł}$.
-  - Rok **2026** jest zwykły, więc luty ma **28 dni**: $28 \cdot 2{,}50\text{ zł} = 28 \cdot 2\text{ zł} + 28 \cdot 0{,}50\text{ zł} = 56\text{ zł} + 14\text{ zł} = \mathbf{70{,}00\text{ zł}}$.
-  - Rok **2028** dzieli się przez 4, więc jest **przestępny** i luty ma **29 dni**: $70{,}00\text{ zł} + 2{,}50\text{ zł} = \mathbf{72{,}50\text{ zł}}$.
-
-  W 2028 roku uzbierasz o **2,50 zł więcej** dzięki dodatkowemu dniu 29 lutego!
+steps:
+  - label: 'Krok 1 – Kwota odkładana każdego dnia'
+    text: 'Moneta $2\text{ zł}$ i moneta $50\text{ gr}$ ($0{,}50\text{ zł}$) razem dają:'
+    eq: '2\text{ zł} + 0{,}50\text{ zł} = 2{,}50\text{ zł}'
+    op: 'Obliczamy oszczędności za $28$ dni lutego 2026 roku'
+    why: 'Rok 2026 nie dzieli się przez $4$, więc jest zwykły i luty ma $28$ dni. Rozbicie $2{,}50\text{ zł}$ na $2\text{ zł}$ i $0{,}50\text{ zł}$ pozwala łatwo policzyć wszystko w pamięci.'
+  - label: 'Krok 2 – Luty 2026 ($28$ dni): osobno złotówki i pięćdziesięciogroszówki'
+    eq: '\begin{aligned} 28 \cdot 2\text{ zł} &= 56\text{ zł} \\ 28 \cdot 0{,}50\text{ zł} &= 14\text{ zł} \end{aligned}'
+    op: 'Dodajemy oba wyniki'
+    why: 'Otrzymujemy pełną kwotę uzbieraną w lutym 2026 roku.'
+  - label: 'Krok 3 – Suma za luty 2026'
+    eq: '56\text{ zł} + 14\text{ zł} = 70{,}00\text{ zł}'
+    op: 'Doliczamy jeden dodatkowy dzień w przestępnym roku 2028'
+    why: 'Liczba $2028$ dzieli się przez $4$ bez reszty, więc luty ma $29$ dni – dokładnie o jeden dzień ($2{,}50\text{ zł}$) więcej.'
+  - label: 'Krok 4 – Suma za luty 2028 ($29$ dni)'
+    eq: '70{,}00\text{ zł} + 2{,}50\text{ zł} = 72{,}50\text{ zł}'
+result: 'W lutym 2026 uzbierasz **$70{,}00\text{ zł}$**, a w lutym 2028 aż **$72{,}50\text{ zł}$** – różnica **$2{,}50\text{ zł}$** bierze się z dodatkowego dnia 29 lutego!'
 ```
 
 ## Podsumowanie

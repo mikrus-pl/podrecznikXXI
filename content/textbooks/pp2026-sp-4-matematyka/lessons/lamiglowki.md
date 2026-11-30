@@ -124,11 +124,33 @@ Policz w myślach: $8 + 1 + 6 = 15$, $3 + 5 + 7 = 15$, $4 + 9 + 2 = 15$, a po pr
 title: Łamigłówka 1 – napraw kwadrat magiczny!
 prompt: 'W poniższym kwadracie magicznym (suma w każdym wierszu, kolumnie i po przekątnej wynosi 15) wiatr wywiał trzy liczby oznaczone literami A, B i C. Górny wiersz: 2, A, 6. Środkowy wiersz: 9, 5, B. Dolny wiersz: C, 3, 8. Jakie liczby kryją się pod A, B i C?'
 hint: W każdym wierszu i kolumnie brakuje tylko jednej liczby – odejmij dwie znane liczby od 15!
-answer: |
-  Górny wiersz: $2 + A + 6 = 15 \Rightarrow A = \mathbf{7}$.  
-  Środkowy wiersz: $9 + 5 + B = 15 \Rightarrow B = \mathbf{1}$.  
-  Dolny wiersz: $C + 3 + 8 = 15 \Rightarrow C = \mathbf{4}$.  
-  *Sprawdzenie po przekątnych:* $2 + 5 + 8 = 15$ oraz $6 + 5 + 4 = 15$. Wszystkie cyfry od $1$ do $9$ wystąpiły dokładnie raz!
+steps:
+  - label: 'Górny wiersz – szukamy liczby $A$'
+    eq: '2 + A + 6 = 15'
+    op: 'Dodajemy dwie znane liczby: $2 + 6$'
+    why: 'Znamy już sumę $8$, więc łatwo sprawdzimy, ile brakuje do $15$.'
+  - eq: '8 + A = 15'
+    op: 'Odejmujemy $8$ od $15$'
+    why: 'Szukamy liczby, która dodana do $8$ daje magiczną sumę $15$.'
+  - eq: 'A = 7'
+  - label: 'Środkowy wiersz – szukamy liczby $B$'
+    eq: '9 + 5 + B = 15'
+    op: 'Dodajemy $9 + 5$'
+    why: 'Łączymy znane liczby w tym wierszu.'
+  - eq: '14 + B = 15'
+    op: 'Odejmujemy $14$ od $15$'
+    why: 'Do $15$ brakuje dokładnie jedynki.'
+  - eq: 'B = 1'
+  - label: 'Dolny wiersz – szukamy liczby $C$'
+    eq: 'C + 3 + 8 = 15'
+    op: 'Dodajemy $3 + 8$'
+    why: 'Sumujemy dwie znane liczby w dolnym wierszu.'
+  - eq: 'C + 11 = 15'
+    op: 'Odejmujemy $11$ od $15$'
+    why: 'Wyznaczamy brakującą liczbę w tym wierszu.'
+  - eq: 'C = 4'
+    note: 'Sprawdzenie po przekątnych: $2 + 5 + 8 = 15$ oraz $6 + 5 + 4 = 15$. Wszystkie cyfry od $1$ do $9$ wystąpiły dokładnie raz!'
+result: 'Szukane liczby to **$A = 7$**, **$B = 1$** oraz **$C = 4$**.'
 ```
 
 ## Gra na plażę i do pociągu: „Kto powie 21, ten wygrywa!”
@@ -221,11 +243,19 @@ answer: |
 title: Łamigłówka 3 – ślimak na murze
 prompt: 'Ambitny ślimak wspina się na ogrodowy mur o wysokości 10 m. W ciągu dnia wchodzi 3 m w górę, ale w nocy podczas snu zsuwa się 2 m w dół. Jeśli wyruszył w poniedziałek rano, którego dnia dotrze na sam szczyt muru?'
 hint: Nie odpowiadaj od razu „dziesiątego”! Policz wysokość ślimaka pod koniec siódmej nocy i zobacz, co wydarzy się ósmego dnia rano!
-answer: |
-  Po każdej pełnej dobie (dzień + noc) ślimak zyskuje $3 - 2 = 1\text{ m}$ wysokości.  
-  Po $7$ dobach (rano ósmego dnia) jest więc na wysokości **$7\text{ m}$**.  
-  W ciągu **8. dnia** wspina się o $3\text{ m}$ w górę: $7 + 3 = 10\text{ m}$ – i **jest już na samym szczycie**! W nocy nie musi się już zsuwać.  
-  **Odpowiedź:** Ślimak wejdzie na szczyt **8. dnia** (w następny poniedziałek).
+steps:
+  - label: 'Krok 1 – Zysk w jedną pełną dobę (dzień i noc)'
+    eq: '3\text{ m} - 2\text{ m} = 1\text{ m}'
+    op: 'Sprawdzamy wysokość ślimaka po $7$ pełnych dobach'
+    why: 'Nie liczymy od razu do $10$ dób, bo ostatniego dnia ślimak dotrze na szczyt jeszcze przed nocą!'
+  - label: 'Krok 2 – Wysokość rano ósmego dnia'
+    eq: '7 \cdot 1\text{ m} = 7\text{ m}'
+    op: 'Dodajemy $3\text{ m}$, które ślimak pokona w ciągu 8. dnia'
+    why: 'Rano ósmego dnia ślimak wspina się w górę o $3\text{ m}$.'
+  - label: 'Krok 3 – Wejście na szczyt ósmego dnia'
+    eq: '7\text{ m} + 3\text{ m} = 10\text{ m}'
+    note: 'Ślimak osiąga szczyt muru i w nocy nie musi się już zsuwać!'
+result: 'Ślimak dotrze na sam szczyt **8. dnia** (w następny poniedziałek).'
 ```
 
 ## Wakacyjny turniej łamigłówek
@@ -242,7 +272,16 @@ questions:
       - text: '$94$'
         feedback: 'Prawie! Pomnożono przez $2$, ale zapomniano dodać $1$.'
       - text: '$60$'
-    explanation: 'Każdą kolejną liczbę dostajemy, mnożąc poprzednią przez $2$ i dodając $1$: $47 \cdot 2 + 1 = 94 + 1 = 95$.'
+    explanation: |
+      Każdą kolejną liczbę dostajemy, mnożąc poprzednią przez $2$ i dodając $1$. Dla liczby $47$ liczymy:
+
+      $$
+      47 \cdot 2 = 94
+      $$
+
+      $$
+      94 + 1 = 95
+      $$
   - question: 'Gracie w „Kto powie 21” (dodajecie 1 lub 2). Twój przeciwnik powiedział właśnie $13$. Jaką liczbę warto powiedzieć, aby przejąć zwycięską strategię?'
     options:
       - text: '$15$'
@@ -279,7 +318,24 @@ questions:
         feedback: 'Gdyby jedna zjadła $8$, to druga zjadłaby $4$, a różnica wynosiłaby $4$, a nie $2$!'
       - text: '$6$ pierogów'
       - text: '$10$ pierogów'
-    explanation: 'Odłóżmy najpierw $2$ dodatkowe pierogi: z $10$ dzielimy po równo ($5$ i $5$), a potem dokładamy $2$ pierogi jednej osobie: $5 + 2 = 7$ oraz $5$. Sprawdzenie: $7 + 5 = 12$ i $7 - 5 = 2$.'
+    explanation: |
+      Odłóżmy na bok $2$ dodatkowe pierogi, a resztę podzielmy po równo między obie osoby:
+
+      $$
+      12 - 2 = 10
+      $$
+
+      $$
+      10 : 2 = 5
+      $$
+
+      Teraz dokładamy odłożone $2$ pierogi osobie, która zjadła więcej:
+
+      $$
+      5 + 2 = 7
+      $$
+
+      Sprawdzenie: $7 + 5 = 12$ oraz $7 - 5 = 2$.
 ```
 
 ## Ułóż strategię od końca!

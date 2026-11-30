@@ -167,7 +167,18 @@ questions:
         feedback: 'Gdyby trzeci kąt też miał $62^\circ$, suma wyniosłaby $186^\circ$.'
       - text: '$59^\circ$'
         feedback: '$59^\circ$ wyszłoby, gdyby $62^\circ$ było kątem między ramionami – przeczytaj uważnie treść!'
-    explanation: 'Oba kąty przy podstawie mają po $62^\circ$, razem $124^\circ$. Kąt między ramionami: $180^\circ - 124^\circ = 56^\circ$.'
+    explanation: |
+      Oba kąty przy podstawie mają po $62^\circ$, więc ich suma wynosi:
+
+      $$
+      62^\circ + 62^\circ = 124^\circ
+      $$
+
+      Odejmujemy tę sumę od sumy kątów w trójkącie ($180^\circ$):
+
+      $$
+      180^\circ - 124^\circ = 56^\circ
+      $$
   - question: 'Jeden z kątów równoległoboku ma $55^\circ$. Jakie miary mają trzy pozostałe kąty tego równoległoboku?'
     options:
       - text: '$55^\circ, 125^\circ, 125^\circ$'
@@ -186,7 +197,18 @@ questions:
         feedback: 'Policz jeszcze raz: $92 + 108 = 200$, $200 + 75 = 275$, a $360 - 275 = 85$.'
       - text: '$75^\circ$'
       - text: '$105^\circ$'
-    explanation: 'Suma kątów czworokąta to $360^\circ$: $360^\circ - (92^\circ + 108^\circ + 75^\circ) = 360^\circ - 275^\circ = 85^\circ$.'
+    explanation: |
+      Najpierw dodajemy trzy znane kąty czworokąta:
+
+      $$
+      92^\circ + 108^\circ + 75^\circ = 275^\circ
+      $$
+
+      Odejmujemy tę sumę od sumy wszystkich kątów czworokąta ($360^\circ$):
+
+      $$
+      360^\circ - 275^\circ = 85^\circ
+      $$
   - question: 'Która z poniższych figur ma DOKŁADNIE JEDNĄ oś symetrii?'
     options:
       - text: 'trapez równoramienny (niebędący prostokątem)'
@@ -219,21 +241,73 @@ Rozwiąż każde z trzech zadań w zeszycie z pełnymi obliczeniami, a potem por
 title: Zadanie otwarte 1 – proste równoległe i trójkąt równoramienny
 prompt: 'Dwie proste równoległe $a \parallel b$ przecięto dwiema innymi prostymi tak, że między nimi powstał trójkąt równoramienny $ABC$ o podstawie $AB$ leżącej na prostej $b$ i wierzchołku $C$ na prostej $a$. Jeden z kątów utworzonych przez bok $AC$ z prostą $a$ (naprzemianległy do kąta $\angle CAB$) ma miarę $68^\circ$. Oblicz wszystkie trzy kąty wewnętrzne trójkąta $ABC$.'
 hint: 'Najpierw przenieś kąt $68^\circ$ literą Z do wnętrza trójkąta jako kąt przy podstawie $AB$, a potem wykorzystaj własność trójkąta równoramiennego i sumę $180^\circ$!'
-answer: 'Ponieważ proste $a$ i $b$ są równoległe, kąt naprzemianległy $\angle CAB$ ma taką samą miarę jak podany kąt u góry, czyli **$68^\circ$**. Trójkąt $ABC$ jest równoramienny o podstawie $AB$, więc drugi kąt przy podstawie ($\angle CBA$) też wynosi **$68^\circ$**. Trzeci kąt (przy wierzchołku $C$) obliczamy z sumy kątów trójkąta: $180^\circ - (68^\circ + 68^\circ) = 180^\circ - 136^\circ = 44^\circ$. Kąty trójkąta $ABC$ to: **$68^\circ, 68^\circ, 44^\circ$**.'
+steps:
+  - label: 'Krok 1 – Kąty przy podstawie $AB$'
+    text: 'Ponieważ proste $a$ i $b$ są równoległe, kąt naprzemianległy $\angle CAB$ ma tę samą miarę co podany kąt u góry ($68^\circ$). Trójkąt $ABC$ jest równoramienny o podstawie $AB$, więc drugi kąt przy podstawie jest mu równy.'
+    eq: '\angle CAB = 68^\circ \quad \text{oraz} \quad \angle CBA = 68^\circ'
+    op: 'Dodajemy oba kąty przy podstawie'
+    why: 'Znając sumę dwóch kątów trójkąta, łatwo obliczymy trzeci kąt z sumy $180^\circ$.'
+  - label: 'Krok 2 – Suma obu kątów przy podstawie'
+    eq: '68^\circ + 68^\circ = 136^\circ'
+    op: 'Odejmujemy tę sumę od $180^\circ$'
+    why: 'Suma wszystkich trzech kątów wewnętrznych w każdym trójkącie wynosi zawsze $180^\circ$.'
+  - label: 'Krok 3 – Kąt przy wierzchołku $C$'
+    eq: '\angle ACB = 180^\circ - 136^\circ = 44^\circ'
+result: 'Kąty trójkąta $ABC$ mają miary **$68^\circ, 68^\circ, 44^\circ$**.'
 ```
 
 ```reveal
 title: Zadanie otwarte 2 – zagadka z obwodem i nierównością trójkąta
 prompt: 'Trójkąt równoramienny ma obwód równy 26 cm, a jeden z jego boków ma długość 6 cm. Podaj długości wszystkich trzech boków tego trójkąta. Sprawdź, czy istnieją dwa rozwiązania, czy tylko jedno!'
 hint: 'Rozważ dwa przypadki: raz załóż, że 6 cm to podstawa, a drugi raz – że 6 cm to długość każdego z dwóch równych ramion. W obu przypadkach koniecznie sprawdź nierówność trójkąta!'
-answer: '**Przypadek 1 (podstawa = 6 cm):** na dwa równe ramiona zostaje $26 - 6 = 20\text{ cm}$, więc każde ramię ma $20 : 2 = 10\text{ cm}$. Boki to **6 cm, 10 cm, 10 cm**. Sprawdzamy nierówność trójkąta: $6 + 10 = 16 > 10$ – **trójkąt istnieje!** **Przypadek 2 (każde ramię = 6 cm):** podstawa miałaby wtedy $26 - 6 - 6 = 14\text{ cm}$. Boki: 6 cm, 6 cm, 14 cm. Sprawdzamy nierówność trójkąta: $6 + 6 = 12 < 14$ – **taki trójkąt NIE istnieje!** Zatem istnieje tylko jedno rozwiązanie: boki mają długości **10 cm, 10 cm i 6 cm**.'
+steps:
+  - label: 'Przypadek 1 – Zakładamy, że podstawa ma $6\text{ cm}$'
+    text: 'Odejmujemy podstawę od całego obwodu, żeby policzyć łączną długość obu ramion.'
+    eq: '26\text{ cm} - 6\text{ cm} = 20\text{ cm}'
+    op: 'Dzielimy przez $2$, aby poznać długość każdego ramienia'
+    why: 'Oba ramiona trójkąta równoramiennego są jednakowej długości.'
+  - label: 'Przypadek 1 – Długość każdego ramienia'
+    eq: '20\text{ cm} : 2 = 10\text{ cm}'
+    op: 'Sprawdzamy nierówność trójkąta dla boków $6\text{ cm}, 10\text{ cm}, 10\text{ cm}$'
+    why: 'Trójkąt istnieje tylko wtedy, gdy suma dwóch krótszych boków jest ostro większa od najdłuższego.'
+  - label: 'Przypadek 1 – Test nierówności trójkąta'
+    eq: '6 + 10 = 16 > 10'
+    note: 'Warunek jest spełniony – trójkąt o bokach **$6\text{ cm}, 10\text{ cm}, 10\text{ cm}$** istnieje!'
+    op: 'Sprawdzamy drugi przypadek: każde ramię ma $6\text{ cm}$'
+    why: 'Bok $6\text{ cm}$ mógłby też być ramieniem, więc musimy sprawdzić również tę możliwość.'
+  - label: 'Przypadek 2 – Długość podstawy przy ramionach $6\text{ cm}$'
+    text: 'Odejmujemy oba ramiona od obwodu $26\text{ cm}$.'
+    eq: '26\text{ cm} - 6\text{ cm} - 6\text{ cm} = 14\text{ cm}'
+    op: 'Sprawdzamy nierówność trójkąta dla boków $6\text{ cm}, 6\text{ cm}, 14\text{ cm}$'
+    why: 'Porównujemy sumę dwóch krótszych boków z najdłuższym bokiem ($14\text{ cm}$).'
+  - label: 'Przypadek 2 – Test nierówności trójkąta'
+    eq: '6 + 6 = 12 < 14'
+    note: 'Suma dwóch krótszych boków jest mniejsza od trzeciego – taki trójkąt **NIE istnieje**!'
+result: 'Istnieje tylko **jedno** rozwiązanie: boki mają długości **$10\text{ cm}, 10\text{ cm}$ i $6\text{ cm}$**.'
 ```
 
 ```reveal
 title: Zadanie otwarte 3 – trapez równoramienny, jego kąty i symetria
 prompt: 'W trapezie równoramiennym kąt rozwarty jest dokładnie 3 razy większy od kąta ostrego. a) Oblicz miary wszystkich czterech kątów tego trapezu. b) Ile osi symetrii ma ten trapez i którędy ona przechodzi?'
 hint: 'a) Kąt ostry i kąt rozwarty przy tym samym ramieniu trapezu dają razem $180^\circ$. Skoro rozwarty jest 3 razy większy od ostrego, razem składają się z $1 + 3 = 4$ równych części!'
-answer: '**a)** Kąt ostry ($\alpha$) i kąt rozwarty ($3 \cdot \alpha$) leżą przy jednym ramieniu trapezu, więc ich suma to $180^\circ$. Razem stanowią $1 + 3 = 4$ jednakowe części: $\alpha = 180^\circ : 4 = 45^\circ$. Kąt rozwarty ma $3 \cdot 45^\circ = 135^\circ$. Kąty tego trapezu równoramiennego to: **$45^\circ, 45^\circ, 135^\circ, 135^\circ$** (sprawdzenie: $45 + 45 + 135 + 135 = 360^\circ$). **b)** Ponieważ kąty nie są proste, ten trapez nie jest prostokątem – ma więc dokładnie **1 oś symetrii**, która jest prostopadła do obu podstaw i przechodzi dokładnie przez ich środki.'
+steps:
+  - label: 'Podpunkt a) – Suma kątów przy jednym ramieniu trapezu'
+    text: 'Kąt ostry ($\alpha$) i kąt rozwarty ($3\alpha$) leżą przy tym samym ramieniu trapezu, więc razem dają $180^\circ$ i tworzą $1 + 3 = 4$ jednakowe części.'
+    eq: '\alpha + 3\alpha = 180^\circ'
+    op: 'Dzielimy $180^\circ$ przez $4$'
+    why: 'Skoro cztery równe części tworzą $180^\circ$, podzielenie przez $4$ daje miarę jednej części, czyli kąta ostrego $\alpha$.'
+  - label: 'Podpunkt a) – Miara kąta ostrego'
+    eq: '\alpha = 180^\circ : 4 = 45^\circ'
+    op: 'Mnożymy kąt ostry przez $3$'
+    why: 'Z treści zadania wiemy, że kąt rozwarty jest dokładnie $3$ razy większy od kąta ostrego.'
+  - label: 'Podpunkt a) – Miara kąta rozwartego'
+    eq: '3 \cdot 45^\circ = 135^\circ'
+    note: 'Sprawdzenie sumy kątów czworokąta: $45^\circ + 45^\circ + 135^\circ + 135^\circ = 360^\circ$.'
+    op: 'Ustalamy liczbę osi symetrii tego trapezu (podpunkt b)'
+    why: 'Liczba osi symetrii trapezu równoramiennego zależy od tego, czy ma on kąty proste (prostokąt ma $2$ osie), czy nie.'
+  - label: 'Podpunkt b) – Oś symetrii'
+    text: 'Ponieważ kąty ($45^\circ$ i $135^\circ$) nie są proste, ten trapez nie jest prostokątem – ma więc dokładnie **$1$ oś symetrii**, prostopadłą do obu podstaw i przechodzącą dokładnie przez ich środki.'
+result: 'a) Kąty trapezu to **$45^\circ, 45^\circ, 135^\circ, 135^\circ$**. b) Trapez ma dokładnie **$1$ oś symetrii** (prostopadłą do obu podstaw, przechodzącą przez ich środki).'
 ```
 
 ## Co warto powtórzyć?

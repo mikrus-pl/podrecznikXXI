@@ -172,21 +172,53 @@ items:
 title: Zadanie 1 – konkurs czytelniczy (piktogram)
 prompt: 'Spójrz na piktogram z biblioteki (1 ikona = 4 książki, pół ikony = 2 książki). O ile więcej książek wypożyczyła klasa IVc niż klasa IVb? Ile książek wypożyczyły łącznie wszystkie cztery klasy?'
 hint: Odczytaj wartości dla IVc i IVb, odejmij je od siebie, a potem dodaj wyniki wszystkich czterech klas.
-answer: 'Klasa IVc wypożyczyła **24 książki**, a klasa IVb **14 książek**. Różnica: $24 - 14 = \mathbf{10\text{ książek}}$ więcej dla IVc. Łącznie wszystkie cztery klasy wypożyczyły $20 + 14 + 24 + 18 = \mathbf{76\text{ książek}}$.'
+steps:
+  - label: 'Krok 1 – Odczytujemy liczby książek dla klas IVc i IVb'
+    text: 'Klasa IVc ma $6$ ikon ($6 \cdot 4 = 24$ książki), a klasa IVb ma $3$ całe ikony i połówkę ($3 \cdot 4 + 2 = 14$ książek).'
+    eq: '24 - 14 = 10'
+    note: 'Klasa IVc wypożyczyła o $10$ książek więcej niż IVb.'
+    op: 'Dodajemy liczby książek ze wszystkich czterech klas'
+    why: 'Z piktogramu mamy już wszystkie cztery wyniki (IVa: $20$, IVb: $14$, IVc: $24$, IVd: $18$), więc ich suma da łączny wynik konkursu.'
+  - label: 'Krok 2 – Łączna liczba wypożyczonych książek'
+    eq: '20 + 14 + 24 + 18 = 76'
+result: 'Klasa IVc wypożyczyła o **$10$ książek** więcej niż klasa IVb. Łącznie wszystkie cztery klasy wypożyczyły **$76$ książek**.'
 ```
 
 ```reveal
 title: Zadanie 2 – kieszonkowe Wiktora (diagram słupkowy)
 prompt: 'Wróć do diagramu wydatków Wiktora. Co miesiąc Wiktor dostaje 50 zł kieszonkowego, a niewydane pieniądze wrzuca do skarbonki. Ile złotych udało mu się zaoszczędzić przez te pięć miesięcy (od stycznia do maja)?'
 hint: Policz, ile kieszonkowego dostał łącznie w 5 miesięcy, i odejmij łączne wydatki (albo policz oszczędność w każdym miesiącu osobno!).
-answer: 'Łączne kieszonkowe za 5 miesięcy: $5 \cdot 50\text{ zł} = 250\text{ zł}$. Łączne wydatki z diagramu: $35 + 20 + 45 + 30 + 50 = 180\text{ zł}$. Do skarbonki trafiło $250 - 180 = \mathbf{70\text{ zł}}$! (Sprawdzenie miesiąc po miesiącu: $15 + 30 + 5 + 20 + 0 = 70\text{ zł}$.)'
+steps:
+  - label: 'Krok 1 – Łączne kieszonkowe za $5$ miesięcy'
+    eq: '5 \cdot 50\text{ zł} = 250\text{ zł}'
+    op: 'Dodajemy wydatki Wiktora ze wszystkich pięciu miesięcy'
+    why: 'Odczytujemy wysokości wszystkich słupków z diagramu, aby policzyć łączne wydatki.'
+  - label: 'Krok 2 – Łączne wydatki (styczeń–maj)'
+    eq: '35\text{ zł} + 20\text{ zł} + 45\text{ zł} + 30\text{ zł} + 50\text{ zł} = 180\text{ zł}'
+    op: 'Odejmujemy łączne wydatki od całego kieszonkowego'
+    why: 'Niewydana część kieszonkowego to właśnie pieniądze wrzucone do skarbonki.'
+  - label: 'Krok 3 – Oszczędności w skarbonce'
+    eq: '250\text{ zł} - 180\text{ zł} = 70\text{ zł}'
+    note: 'Sprawdzenie miesiąc po miesiącu: $15 + 30 + 5 + 20 + 0 = 70\text{ zł}$.'
+result: 'Przez pięć miesięcy do skarbonki Wiktora trafiło dokładnie **$70\text{ zł}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – pogoda na wycieczce (wykres liniowy)
 prompt: 'Spójrz na dane wykresu liniowego temperatury w górach. O ile stopni wzrosła temperatura od godziny 08:00 do 14:00? W którym dwugodzinnym przedziale temperatura spadła najszybciej?'
 hint: Porównaj temperaturę o 08:00 i 14:00, a następnie sprawdź spadki między kolejnymi godzinami po południu.
-answer: 'Od `08:00` (`9°C`) do `14:00` (`21°C`) temperatura wzrosła o $21 - 9 = \mathbf{12^\circ\text{C}}$. Po południu spadek między `16:00` a `18:00` wyniósł $21 - 16 = \mathbf{5^\circ\text{C}}$, a między `18:00` a `20:00` wyniósł $16 - 12 = 4^\circ\text{C}$. Najszybciej ochładzało się między **16:00 a 18:00**.'
+steps:
+  - label: 'Krok 1 – Wzrost temperatury od `08:00` ($9^\circ\text{C}$) do `14:00` ($21^\circ\text{C}$)'
+    eq: '21^\circ\text{C} - 9^\circ\text{C} = 12^\circ\text{C}'
+    op: 'Sprawdzamy spadek temperatury między `16:00` a `18:00`'
+    why: 'Po godzinie `16:00` wykres opada – sprawdzimy, o ile stopni zrobiło się chłodniej w pierwszych dwóch godzinach.'
+  - label: 'Krok 2 – Spadek od `16:00` ($21^\circ\text{C}$) do `18:00` ($16^\circ\text{C}$)'
+    eq: '21^\circ\text{C} - 16^\circ\text{C} = 5^\circ\text{C}'
+    op: 'Porównujemy ze spadkiem między `18:00` a `20:00`'
+    why: 'Musimy obliczyć też drugi spadek po południu, żeby wskazać największą zmianę.'
+  - label: 'Krok 3 – Spadek od `18:00` ($16^\circ\text{C}$) do `20:00` ($12^\circ\text{C}$)'
+    eq: '16^\circ\text{C} - 12^\circ\text{C} = 4^\circ\text{C}'
+result: 'Od `08:00` do `14:00` temperatura wzrosła o **$12^\circ\text{C}$**. Najszybciej ochładzało się między **16:00 a 18:00** (spadek o $5^\circ\text{C}$).'
 ```
 
 ## Sprawdź się
@@ -203,7 +235,16 @@ questions:
       - text: '3,5 kg'
         feedback: 'Nie zapominaj o legendzie: jedno jabłko to aż 6 kg!'
       - text: '24 kg'
-    explanation: '$3 \cdot 6\text{ kg} + 3\text{ kg} = 18\text{ kg} + 3\text{ kg} = 21\text{ kg}$.'
+    explanation: |
+      Najpierw mnożymy $3$ całe jabłka przez $6\text{ kg}$, a potem dodajemy połówkę ($3\text{ kg}$):
+
+      $$
+      3 \cdot 6\text{ kg} + 3\text{ kg} = 18\text{ kg} + 3\text{ kg}
+      $$
+
+      $$
+      18\text{ kg} + 3\text{ kg} = 21\text{ kg}
+      $$
   - question: Na diagramie słupkowym jedna działka na osi pionowej oznacza 10 zł. Słupek wydatków w marcu sięga połowy piątej działki (czyli 4,5 działki). Ile wynosi wydatek?
     options:
       - text: '45 zł'

@@ -142,36 +142,76 @@ items:
 title: Zadanie projektowe 1 – wybór skali dla sali matematycznej
 prompt: 'Sala matematyczna ma wymiary $9\ \text{m} \times 6{,}5\ \text{m}$. Zespół chce narysować jej plan na kartce A4 ($21\ \text{cm} \times 29{,}7\ \text{cm}$) z marginesem co najmniej $2\ \text{cm}$ z każdej strony. Sprawdź, które z trzech skal zmieszczą się wygodnie na kartce: a) $1 : 20$, b) $1 : 50$, c) $1 : 100$. Którą skalę warto wybrać i dlaczego?'
 hint: 'Policz długość i szerokość rysunku w każdej ze skal. Pamiętaj, że po odjęciu marginesów po $2\ \text{cm}$ z obu stron na rysunek zostaje ok. $17\ \text{cm} \times 25{,}7\ \text{cm}$.'
-answer: |-
-  - a) Skala **$1 : 20$** ($1\ \text{cm} \to 0{,}2\ \text{m}$): $9 : 0{,}2 = 45\ \text{cm}$ na $6{,}5 : 0{,}2 = 32{,}5\ \text{cm}$ – **za duży**, nie zmieści się na kartce A4!
-  - b) Skala **$1 : 50$** ($1\ \text{cm} \to 0{,}5\ \text{m}$): $9 : 0{,}5 = \mathbf{18\ \text{cm}}$ na $6{,}5 : 0{,}5 = \mathbf{13\ \text{cm}}$ – **idealny rozmiar!** Zmieści się na kartce A4 (poziomo: $18\ \text{cm} < 25{,}7\ \text{cm}$ i $13\ \text{cm} < 17\ \text{cm}$), a ławki będą dobrze widoczne!
-  - c) Skala **$1 : 100$** ($1\ \text{cm} \to 1\ \text{m}$): $9\ \text{cm} \times 6{,}5\ \text{cm}$ – zmieści się, ale będzie dość mały (krzesło o szerokości $40\ \text{cm}$ miałoby tylko $4\ \text{mm}$!).
-
-  **Rekomendacja:** Najlepsza jest skala **$1 : 50$**.
+intro: 'Po odjęciu marginesów po $2\ \text{cm}$ z obu stron na rysunek na kartce A4 zostaje około $17\ \text{cm} \times 25{,}7\ \text{cm}$. Sprawdzamy kolejno każdą skalę:'
+steps:
+  - label: 'Podpunkt a – Skala 1 : 20 (długość sali)'
+    text: 'W skali $1 : 20$ jeden centymetr odpowiada $20\ \text{cm} = 0{,}2\ \text{m}$, więc dzielimy przez $0{,}2$:'
+    eq: '9 : 0{,}2 = 45\ \text{cm}'
+    op: 'Przeliczamy w tej samej skali szerokość sali ($6{,}5\ \text{m}$)'
+    why: 'Sprawdzamy oba wymiary, choć już długość $45\ \text{cm}$ wykracza daleko poza kartkę A4.'
+  - label: 'Podpunkt a – Skala 1 : 20 (szerokość sali)'
+    eq: '6{,}5 : 0{,}2 = 32{,}5\ \text{cm}'
+    note: 'Plan $45\ \text{cm} \times 32{,}5\ \text{cm}$ jest **za duży** – nie zmieści się na kartce A4!'
+  - label: 'Podpunkt b – Skala 1 : 50 (długość sali)'
+    text: 'W skali $1 : 50$ jeden centymetr odpowiada $0{,}5\ \text{m}$, więc dzielimy wymiary przez $0{,}5$:'
+    eq: '9 : 0{,}5 = 18\ \text{cm}'
+    op: 'Przeliczamy szerokość sali w skali $1 : 50$'
+    why: 'Dzielenie przez $0{,}5$ to po prostu mnożenie przez $2$.'
+  - label: 'Podpunkt b – Skala 1 : 50 (szerokość sali)'
+    eq: '6{,}5 : 0{,}5 = 13\ \text{cm}'
+    note: 'Idealny rozmiar! Plan mieści się poziomo na kartce A4 ($18\ \text{cm} < 25{,}7\ \text{cm}$ oraz $13\ \text{cm} < 17\ \text{cm}$), a ławki będą dobrze widoczne.'
+  - label: 'Podpunkt c – Skala 1 : 100 (oba wymiary)'
+    text: 'W skali $1 : 100$ każdy metr to dokładnie $1\ \text{cm}$ na planie:'
+    eq: '9\ \text{cm} \times 6{,}5\ \text{cm}'
+    note: 'Plan zmieści się na kartce, ale będzie dość mały (krzesło o szerokości $40\ \text{cm}$ miałoby tylko $4\ \text{mm}$!).'
+result: '**Rekomendacja:** Najlepsza jest skala **$1 : 50$**, bo plan ($18\ \text{cm} \times 13\ \text{cm}$) wygodnie mieści się na kartce A4 i pozostaje czytelny.'
 ```
 
 ```reveal
 title: Zadanie projektowe 2 – test dokładności aplikacji pomiarowej
 prompt: 'Antek zmierzył długość ściany w pokoju aplikacją Miarka AR w telefonie i otrzymał wynik $3{,}84\ \text{m}$. Następnie sprawdził tę samą ścianę stalową taśmą mierniczą i odczytał dokładnie $3\ \text{m}\ 80\ \text{cm}\ 5\ \text{mm}$. O ile milimetrów (i centymetrów) pomyliła się aplikacja w telefonie?'
 hint: 'Zamień oba pomiary na milimetry ($1\ \text{m} = 1000\ \text{mm}$, $1\ \text{cm} = 10\ \text{mm}$) i oblicz różnicę.'
-answer: |-
-  - Pomiar z aplikacji: $3{,}84\ \text{m} = 3840\ \text{mm}$.
-  - Pomiar z taśmy mierniczej: $3\ \text{m}\ 80\ \text{cm}\ 5\ \text{mm} = 3000 + 800 + 5 = 3805\ \text{mm}$.
-  - Błąd aplikacji: $3840 - 3805 = \mathbf{35\ \text{mm}}$ (czyli **$3{,}5\ \text{cm}$**)!
-
-  To świetny dowód, dlaczego przed zamówieniem mebla na wymiar trzeba sięgnąć po tradycyjną miarkę!
+steps:
+  - label: 'Krok 1 – Zamiana pomiaru z aplikacji na milimetry'
+    text: 'Mnożymy metry przez $1000$ ($1\ \text{m} = 1000\ \text{mm}$):'
+    eq: '3{,}84\ \text{m} = 3840\ \text{mm}'
+    op: 'Zamieniamy pomiar z taśmy mierniczej ($3\ \text{m}\ 80\ \text{cm}\ 5\ \text{mm}$) na milimetry'
+    why: 'Aby odjąć dwa pomiary bez pomyłki, sprowadzamy oba do tej samej jednostki.'
+  - label: 'Krok 2 – Zamiana pomiaru z taśmy na milimetry'
+    eq: '3000\ \text{mm} + 800\ \text{mm} + 5\ \text{mm} = 3805\ \text{mm}'
+    op: 'Odejmujemy mniejszy pomiar od większego'
+    why: 'Różnica wskaże dokładny błąd aplikacji AR.'
+  - label: 'Krok 3 – Obliczenie błędu w milimetrach'
+    eq: '3840\ \text{mm} - 3805\ \text{mm} = 35\ \text{mm}'
+    op: 'Zamieniamy wynik również na centymetry (dzielimy przez $10$)'
+    why: 'Jeden centymetr ma $10\ \text{mm}$, więc przesuwamy przecinek o jedno miejsce w lewo.'
+  - label: 'Krok 4 – Zapis błędu w centymetrach'
+    eq: '35\ \text{mm} = 3{,}5\ \text{cm}'
+result: 'Aplikacja pomyliła się o **$35\ \text{mm}$** (czyli **$3{,}5\ \text{cm}$**) – to świetny dowód, dlaczego przed zamówieniem mebla na wymiar trzeba sięgnąć po tradycyjną miarkę!'
 ```
 
 ```reveal
 title: Zadanie projektowe 3 – czy nowe biurko zmieści się między łóżkiem a oknem?
 prompt: 'Na dokładnie narysowanym planie pokoju w skali $1 : 50$ wolny odcinek przy ścianie między łóżkiem a regałem zmierzony linijką wynosi dokładnie $27\ \text{mm}$. Czy w to miejsce zmieści się nowe biurko o długości $1{,}4\ \text{m}$? Uzasadnij rachunkiem.'
 hint: 'Zamień $27\ \text{mm}$ na $2{,}7\ \text{cm}$ (albo pomnóż wprost $27\ \text{mm} \cdot 50$) i porównaj z $1{,}4\ \text{m} = 140\ \text{cm}$.'
-answer: |-
-  - Rzeczywista szerokość wolnego miejsca:
-    $$27\ \text{mm} \cdot 50 = 1350\ \text{mm} = 135\ \text{cm} = \mathbf{1{,}35\ \text{m}}$$
-  - Porównanie z długością biurka ($1{,}40\ \text{m}$): $1{,}35\ \text{m} < 1{,}40\ \text{m}$ – **zabraknie $5\ \text{cm}$**!
-
-  **Odpowiedź:** Biurko o długości $1{,}4\ \text{m}$ **nie zmieści się** w tym miejscu – warto wybrać model $120\ \text{cm}$ albo zmienić ustawienie łóżka.
+steps:
+  - label: 'Krok 1 – Przeliczenie odcinka z planu na rzeczywistość'
+    text: 'W skali $1 : 50$ rzeczywisty wymiar jest $50$ razy większy niż na rysunku:'
+    eq: '27\ \text{mm} \cdot 50 = 1350\ \text{mm}'
+    op: 'Zamieniamy milimetry na centymetry (dzielimy przez $10$)'
+    why: 'W centymetrach i metrach łatwiej porównamy wynik z długością biurka.'
+  - label: 'Krok 2 – Zamiana na centymetry'
+    eq: '1350\ \text{mm} = 135\ \text{cm}'
+    op: 'Zamieniamy centymetry na metry (dzielimy przez $100$)'
+    why: 'Długość biurka w treści zadania podano w metrach ($1{,}4\ \text{m}$).'
+  - label: 'Krok 3 – Zamiana na metry'
+    eq: '135\ \text{cm} = 1{,}35\ \text{m}'
+    op: 'Porównujemy wolną przestrzeń z długością biurka ($1{,}40\ \text{m}$)'
+    why: 'Sprawdzamy, czy wolny odcinek jest co najmniej równy długości mebla.'
+  - label: 'Krok 4 – Porównanie wymiarów'
+    eq: '1{,}35\ \text{m} < 1{,}40\ \text{m}'
+    note: 'Zabraknie dokładnie $1{,}40 - 1{,}35 = 0{,}05\ \text{m}$, czyli $5\ \text{cm}$!'
+result: '**Odpowiedź:** Biurko o długości $1{,}4\ \text{m}$ **nie zmieści się** w tym miejscu (zabraknie **$5\ \text{cm}$**) – warto wybrać model $120\ \text{cm}$ albo zmienić ustawienie łóżka.'
 ```
 
 ## Sprawdź się przed oddaniem projektu
@@ -189,7 +229,18 @@ questions:
         feedback: 'Podziel $125$ przez $25$: ile dwudziestek piątek mieści się w $125$?'
       - text: '$62{,}5\ \text{mm}$'
         feedback: '$62{,}5\ \text{mm}$ byłoby w skali $1 : 20$, tutaj mamy skalę $1 : 25$.'
-    explanation: '$125\ \text{cm} : 25 = 5\ \text{cm} = 50\ \text{mm}$.'
+    explanation: |
+      Dzielimy rzeczywistą długość biurka przez $25$:
+
+      $$
+      125\ \text{cm} : 25 = 5\ \text{cm}
+      $$
+
+      Zamieniamy centymetry na milimetry ($1\ \text{cm} = 10\ \text{mm}$):
+
+      $$
+      5\ \text{cm} = 50\ \text{mm}
+      $$
   - question: 'Która skala jest NAJWYGODNIEJSZA do narysowania planu szkolnego boiska o wymiarach $40\ \text{m} \times 20\ \text{m}$ na kartce A4 ($21\ \text{cm} \times 29{,}7\ \text{cm}$)?'
     options:
       - text: '$1 : 200$'
@@ -200,7 +251,18 @@ questions:
         feedback: 'W skali $1 : 50$ rysunek miałby $80\ \text{cm} \times 40\ \text{cm}$ – nie zmieści się na kartce A4!'
       - text: '$1 : 10\,000$'
         feedback: 'W skali $1 : 10\,000$ boisko byłoby maleńkim prostokącikiem $4\ \text{mm} \times 2\ \text{mm}$ – nic nie byłoby widać!'
-    explanation: 'W skali $1 : 200$ ($1\ \text{cm} \to 2\ \text{m}$) boisko ma wymiary $20\ \text{cm} \times 10\ \text{cm}$ – idealnie na kartkę A4!'
+    explanation: |
+      W skali $1 : 200$ odcinek $1\ \text{cm}$ na planie odpowiada $2\ \text{m}$ w terenie. Dzielimy oba wymiary boiska przez $2$:
+
+      $$
+      40 : 2 = 20\ \text{cm}
+      $$
+
+      $$
+      20 : 2 = 10\ \text{cm}
+      $$
+
+      Prostokąt $20\ \text{cm} \times 10\ \text{cm}$ idealnie zmieści się na kartce A4!
   - question: 'Na kartce w kratkę (kratka ma bok $5\ \text{mm}$) rysujesz plan pokoju w skali $1 : 50$. Ile kratek odpowiada ścianie długości $3\ \text{m}$?'
     options:
       - text: '$12$ kratek'
@@ -211,7 +273,18 @@ questions:
         feedback: 'Jedna kratka ($0{,}5\ \text{cm}$) w skali $1 : 50$ to $25\ \text{cm}$, więc na $1\ \text{m}$ wypadają $4$ kratki, a na $3\ \text{m}$ aż $12$ kratek.'
       - text: '$15$ kratek'
         feedback: 'Sprawdź: $300\ \text{cm} : 50 = 6\ \text{cm}$, a $6\ \text{cm} = 12$ kratek po $0{,}5\ \text{cm}$.'
-    explanation: 'Ściana $3\ \text{m}$ w skali $1 : 50$ ma długość $6\ \text{cm}$, czyli $6 : 0{,}5 = 12$ kratek.'
+    explanation: |
+      Najpierw przeliczamy długość ściany ($3\ \text{m} = 300\ \text{cm}$) na plan w skali $1 : 50$:
+
+      $$
+      300\ \text{cm} : 50 = 6\ \text{cm}
+      $$
+
+      W każdym centymetrze mieszczą się $2$ kratki po $0{,}5\ \text{cm}$:
+
+      $$
+      6 : 0{,}5 = 12\ \text{kratek}
+      $$
   - question: 'Co powinien zawierać rzetelny plan pomieszczenia oddawany w projekcie? Zaznacz WSZYSTKIE właściwe elementy.'
     multiple: true
     options:

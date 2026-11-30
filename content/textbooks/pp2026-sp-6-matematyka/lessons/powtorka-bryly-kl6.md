@@ -166,46 +166,100 @@ pairs:
 title: Trening 1 – detektyw wielościanów
 prompt: 'Pewien graniastosłup ma dokładnie $18$ krawędzi. Pewien ostrosłup ma tyle samo wierzchołków, ile ten graniastosłup ma wszystkich ścian. Jakie wielokąty są podstawami obu tych brył?'
 hint: 'Najpierw ze wzoru $3n = 18$ wyznacz podstawę graniastosłupa i liczbę jego ścian ($n + 2$). Potem porównaj to z liczbą wierzchołków ostrosłupa ($m + 1$).'
-answer: |-
-  1. Graniastosłup: $3n = 18 \implies n = 6$, więc podstawą graniastosłupa jest **sześciokąt**.
-  2. Liczba ścian tego graniastosłupa: $S = 6 + 2 = 8$.
-  3. Ostrosłup ma $8$ wierzchołków, czyli $m + 1 = 8 \implies m = 7$. Podstawą ostrosłupa jest **siedmiokąt**.
+steps:
+  - label: 'Krok 1 – Podstawa graniastosłupa'
+    eq: '3n = 18'
+    op: 'Dzielimy obie strony przez $3$'
+    why: 'Graniastosłup o $n$-kącie w podstawie ma $3n$ krawędzi ($n$ dolnych, $n$ górnych i $n$ bocznych).'
+  - eq: 'n = 6'
+    note: 'Podstawą graniastosłupa jest **sześciokąt**.'
+    op: 'Obliczamy liczbę wszystkich ścian tego graniastosłupa ($n + 2$)'
+    why: 'Graniastosłup sześciokątny ma $6$ ścian bocznych i $2$ podstawy.'
+  - label: 'Krok 2 – Liczba ścian graniastosłupa'
+    eq: 'S = 6 + 2 = 8'
+    op: 'Zapisujemy równanie na liczbę wierzchołków ostrosłupa ($m + 1 = 8$)'
+    why: 'Ostrosłup o $m$-kącie w podstawie ma $m$ wierzchołków w podstawie i $1$ wierzchołek na czubku.'
+  - label: 'Krok 3 – Podstawa ostrosłupa'
+    eq: 'm + 1 = 8'
+    op: 'Odejmujemy $1$ od obu stron'
+    why: 'Odejmujemy wierzchołek główny (czubek), aby poznać liczbę wierzchołków w podstawie.'
+  - eq: 'm = 7'
+    note: 'Podstawą ostrosłupa jest **siedmiokąt**.'
+result: 'Podstawą graniastosłupa jest **sześciokąt**, a podstawą ostrosłupa – **siedmiokąt**.'
 ```
 
 ```reveal
 title: Trening 2 – od obwodu siatki sześcianu do jego pola i objętości
 prompt: 'Wycięta z kartonu siatka pewnego sześcianu ma obwód zewnętrzny równy $56\ \text{cm}$. Po sklejeniu powstała zamknięta kostka. Oblicz długość krawędzi, pole powierzchni całkowitej i objętość tej kostki.'
 hint: 'Przypomnij sobie z laboratorium: każda poprawna siatka sześcianu ma dokładnie $14$ krawędzi zewnętrznych!'
-answer: |-
-  - Długość jednej krawędzi: $a = 56 : 14 = 4\ \text{cm}$.
-  - Pole powierzchni całkowitej: $P_c = 6 \cdot 4^2 = 6 \cdot 16 = 96\ \text{cm}^2$.
-  - Objętość: $V = 4^3 = 4 \cdot 4 \cdot 4 = 64\ \text{cm}^3$.
+steps:
+  - label: 'Krok 1 – Długość krawędzi sześcianu'
+    eq: 'a = 56 : 14 = 4\ \text{cm}'
+    op: 'Wstawiamy $a = 4\ \text{cm}$ do wzoru na pole powierzchni całkowitej ($P_c = 6a^2$)'
+    why: 'Każda siatka sześcianu ma $14$ odcinków na brzegu. Gdy znamy długość krawędzi, możemy policzyć pole i objętość.'
+  - label: 'Krok 2 – Pole powierzchni całkowitej'
+    eq: 'P_c = 6 \cdot 4^2'
+    op: 'Najpierw obliczamy $4^2 = 16$, a potem mnożymy przez $6$'
+    why: 'Jedna ściana ma pole $16\ \text{cm}^2$, a sześcian składa się z $6$ takich kwadratów.'
+  - eq: 'P_c = 6 \cdot 16 = 96\ \text{cm}^2'
+    op: 'Obliczamy objętość ze wzoru $V = a^3$'
+    why: 'Objętość sześcianu to iloczyn trzech jednakowych wymiarów: $a \cdot a \cdot a$.'
+  - label: 'Krok 3 – Objętość kostki'
+    eq: 'V = 4^3 = 4 \cdot 4 \cdot 4'
+    op: 'Wykonujemy mnożenie'
+    why: 'Najpierw $4 \cdot 4 = 16$, a następnie $16 \cdot 4 = 64$.'
+  - eq: 'V = 64\ \text{cm}^3'
+result: 'Kostka ma krawędź **$4\ \text{cm}$**, pole powierzchni całkowitej **$96\ \text{cm}^2$** oraz objętość **$64\ \text{cm}^3$**.'
 ```
 
 ```reveal
 title: Trening 3 – otwarta skrzynia na zabawki
 prompt: 'Stolarz zbudował ze sklejki otwartą skrzynię (bez pokrywy) o długości $80\ \text{cm}$, szerokości $50\ \text{cm}$ i wysokości $40\ \text{cm}$. Ile decymetrów kwadratowych sklejki zużyto na dno i cztery ściany boczne skrzyni?'
 hint: 'Zamień wymiary na decymetry ($8\ \text{dm}$, $5\ \text{dm}$, $4\ \text{dm}$) i pamiętaj, że skrzynia nie ma górnej pokrywy!'
-answer: |-
-  Wymiary w decymetrach: $a = 8\ \text{dm}$, $b = 5\ \text{dm}$, $c = 4\ \text{dm}$.
-  - Dno: $8 \cdot 5 = 40\ \text{dm}^2$.
-  - Ściany boczne: $2 \cdot (8 \cdot 4) + 2 \cdot (5 \cdot 4) = 64 + 40 = 104\ \text{dm}^2$.
-  - Razem: $40 + 104 = 144\ \text{dm}^2$.
-
-  Zużyto $144\ \text{dm}^2$ sklejki.
+steps:
+  - label: 'Krok 1 – Zamiana wymiarów na decymetry'
+    eq: 'a = 8\ \text{dm}, \qquad b = 5\ \text{dm}, \qquad c = 4\ \text{dm}'
+    op: 'Obliczamy pole dna ($a \cdot b$)'
+    why: 'Pytanie dotyczy decymetrów kwadratowych, a otwarta skrzynia ma tylko jedną podstawę (dno).'
+  - label: 'Krok 2 – Pole dna'
+    eq: 'P_{\text{dna}} = 8 \cdot 5 = 40\ \text{dm}^2'
+    op: 'Obliczamy pole czterech ścian bocznych'
+    why: 'Mamy dwie ściany o wymiarach $8\ \text{dm} \times 4\ \text{dm}$ oraz dwie o wymiarach $5\ \text{dm} \times 4\ \text{dm}$.'
+  - label: 'Krok 3 – Pola ścian bocznych'
+    eq: 'P_{\text{boczne}} = 2 \cdot (8 \cdot 4) + 2 \cdot (5 \cdot 4)'
+    op: 'Obliczamy oba iloczyny i dodajemy'
+    why: 'Dłuższe ściany dają $2 \cdot 32 = 64\ \text{dm}^2$, a krótsze $2 \cdot 20 = 40\ \text{dm}^2$.'
+  - eq: 'P_{\text{boczne}} = 64 + 40 = 104\ \text{dm}^2'
+    op: 'Dodajemy pole dna i ścian bocznych'
+    why: 'Sumujemy wszystkie pięć ścian skrzyni.'
+  - label: 'Krok 4 – Łączne zużycie sklejki'
+    eq: 'P = 40 + 104 = 144\ \text{dm}^2'
+result: 'Na zbudowanie otwartej skrzyni zużyto **$144\ \text{dm}^2$** sklejki.'
 ```
 
 ```reveal
 title: Trening 4 – dwuczęściowy zbiornik na deszczówkę
 prompt: 'Zbiornik na deszczówkę składa się z dolnego prostopadłościanu o wymiarach $1\ \text{m} \times 1\ \text{m} \times 0{,}8\ \text{m}$ oraz stojącej na nim mniejszej nadstawki o wymiarach $0{,}5\ \text{m} \times 0{,}5\ \text{m} \times 0{,}4\ \text{m}$. Ile litrów wody mieści cały zbiornik?'
 hint: 'Oblicz osobno objętość dolnej i górnej części w metrach sześciennych, dodaj je, a wynik pomnóż przez $1000$.'
-answer: |-
-  - Dolna część: $V_1 = 1 \cdot 1 \cdot 0{,}8 = 0{,}8\ \text{m}^3$.
-  - Nadstawka: $V_2 = 0{,}5 \cdot 0{,}5 \cdot 0{,}4 = 0{,}25 \cdot 0{,}4 = 0{,}1\ \text{m}^3$.
-  - Łącznie: $V = 0{,}8 + 0{,}1 = 0{,}9\ \text{m}^3$.
-  - W litrach: $0{,}9 \cdot 1000 = 900\ \text{l}$.
-
-  Zbiornik mieści $900$ litrów wody.
+steps:
+  - label: 'Krok 1 – Objętość dolnej części'
+    eq: 'V_1 = 1 \cdot 1 \cdot 0{,}8 = 0{,}8\ \text{m}^3'
+    op: 'Obliczamy objętość górnej nadstawki ($V_2$)'
+    why: 'Dzielimy bryłę złożoną na dwa prostopadłościany i liczymy objętość każdego z osobna.'
+  - label: 'Krok 2 – Objętość górnej nadstawki'
+    eq: 'V_2 = 0{,}5 \cdot 0{,}5 \cdot 0{,}4'
+    op: 'Mnożymy kolejno: najpierw $0{,}5 \cdot 0{,}5 = 0{,}25$, potem razy $0{,}4$'
+    why: 'Ćwierć z $0{,}4$ to dokładnie $0{,}1$.'
+  - eq: 'V_2 = 0{,}25 \cdot 0{,}4 = 0{,}1\ \text{m}^3'
+    op: 'Dodajemy objętości obu części'
+    why: 'Łączna objętość zbiornika to suma objętości dolnej części i nadstawki.'
+  - label: 'Krok 3 – Łączna objętość w metrach sześciennych'
+    eq: 'V = 0{,}8 + 0{,}1 = 0{,}9\ \text{m}^3'
+    op: 'Zamieniamy metry sześcienne na litry (mnożymy przez $1000$)'
+    why: 'Jeden metr sześcienny mieści dokładnie $1000$ litrów ($1\ \text{m}^3 = 1000\ \text{l}$).'
+  - label: 'Krok 4 – Pojemność w litrach'
+    eq: '0{,}9 \cdot 1000 = 900\ \text{l}'
+result: 'Cały zbiornik mieści **$900$ litrów** wody.'
 ```
 
 ## Sprawdź się
@@ -223,7 +277,18 @@ questions:
         feedback: '$36\ \text{cm}^2$ to pole jednej ściany, a objętość to $6^3 = 216\ \text{cm}^3$.'
       - text: '$1728\ \text{cm}^3$'
         feedback: 'Sześcian ma $12$ krawędzi (a nie $6$), więc $a = 72 : 12 = 6\ \text{cm}$.'
-    explanation: 'Sześcian ma $12$ równych krawędzi, więc $a = 72 : 12 = 6\ \text{cm}$. Stąd $V = 6^3 = 216\ \text{cm}^3$.'
+    explanation: |
+      Sześcian ma $12$ równych krawędzi, więc długość jednej krawędzi wynosi:
+
+      $$
+      a = 72 : 12 = 6\ \text{cm}
+      $$
+
+      Objętość sześcianu to:
+
+      $$
+      V = 6^3 = 216\ \text{cm}^3
+      $$
   - question: 'Pewien ostrosłup ma dokładnie $14$ krawędzi. Ile ma wszystkich ścian (łącznie z podstawą)?'
     options:
       - text: '$8$'
@@ -233,7 +298,22 @@ questions:
       - text: '$9$'
         feedback: 'Ostrosłup ma tylko jedną podstawę, więc $S = n + 1 = 8$ (nie $n + 2$).'
       - text: '$15$'
-    explanation: 'Skoro $2n = 14$, to $n = 7$ (siedmiokąt w podstawie). Liczba ścian wynosi $n + 1 = 8$.'
+    explanation: |
+      Ostrosłup o $n$-kącie w podstawie ma $2n$ krawędzi:
+
+      $$
+      2n = 14
+      $$
+
+      $$
+      n = 7
+      $$
+
+      W podstawie jest siedmiokąt, więc wszystkich ścian jest:
+
+      $$
+      S = 7 + 1 = 8
+      $$
   - question: 'Który łańcuch przeliczeń jest w całości poprawny?'
     options:
       - text: '$4\ \text{dm}^3 = 4\ \text{l} = 4000\ \text{cm}^3$'
@@ -244,7 +324,16 @@ questions:
         feedback: 'Między $\text{dm}^3$ a $\text{cm}^3$ mnożnik wynosi $1000$, nie $100$!'
       - text: '$4\ \text{m}^3 = 400\ \text{l} = 400\ \text{dm}^3$'
         feedback: 'Jeden metr sześcienny to $1000$ litrów, więc $4\ \text{m}^3 = 4000\ \text{l}$.'
-    explanation: 'Pamiętaj o równości $1\ \text{dm}^3 = 1\ \text{l} = 1000\ \text{cm}^3$, stąd $4\ \text{dm}^3 = 4\ \text{l} = 4000\ \text{cm}^3$.'
+    explanation: |
+      Jeden decymetr sześcienny to jeden litr, czyli $1000\ \text{cm}^3$:
+
+      $$
+      4\ \text{dm}^3 = 4\ \text{l}
+      $$
+
+      $$
+      4\ \text{dm}^3 = 4 \cdot 1000\ \text{cm}^3 = 4000\ \text{cm}^3
+      $$
   - question: 'Jak zmieni się objętość sześcianu, jeśli każdą jego krawędź zwiększymy $2$ razy?'
     options:
       - text: 'Wzrośnie $8$ razy'
@@ -254,7 +343,14 @@ questions:
       - text: 'Wzrośnie $4$ razy'
         feedback: '$4$ razy rośnie pole powierzchni ($2 \cdot 2$), a objętość rośnie $2 \cdot 2 \cdot 2 = 8$ razy!'
       - text: 'Wzrośnie $6$ razy'
-    explanation: 'Jeśli krawędź zmieni się z $a$ na $2a$, to nowa objętość wynosi $(2a) \cdot (2a) \cdot (2a) = 8a^3$, czyli $8$ razy więcej.'
+    explanation: |
+      Jeśli krawędź zmieni się z $a$ na $2a$, to nowa objętość wynosi:
+
+      $$
+      V_{\text{nowa}} = (2a) \cdot (2a) \cdot (2a) = 8a^3
+      $$
+
+      Objętość wzrośnie dokładnie $8$ razy.
   - question: 'Prostopadłościan ma objętość $90\ \text{cm}^3$, długość $6\ \text{cm}$ i szerokość $5\ \text{cm}$. Ile wynosi jego wysokość?'
     options:
       - text: '$3\ \text{cm}$'
@@ -263,7 +359,22 @@ questions:
         feedback: 'Najpierw pomnóż $6 \cdot 5 = 30\ \text{cm}^2$ (pole podstawy), a potem podziel $90 : 30$.'
       - text: '$6\ \text{cm}$'
       - text: '$18\ \text{cm}$'
-    explanation: 'Z równania $6 \cdot 5 \cdot c = 90$ otrzymujemy $30 \cdot c = 90$, czyli $c = 3\ \text{cm}$.'
+    explanation: |
+      Wstawiamy dane do wzoru na objętość prostopadłościanu:
+
+      $$
+      6 \cdot 5 \cdot c = 90
+      $$
+
+      $$
+      30 \cdot c = 90
+      $$
+
+      Dzielimy obie strony przez $30$:
+
+      $$
+      c = 3\ \text{cm}
+      $$
 ```
 
 ## Podsumowanie

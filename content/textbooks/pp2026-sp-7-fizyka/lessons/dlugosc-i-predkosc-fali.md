@@ -175,11 +175,19 @@ parts:
     text: Fala biegnie od ręki w prawo – w każdej sekundzie o v metrów.
 ```
 
-Wyobraź sobie zatem napięty sznur, po którym fala biegnie zawsze ze stałą prędkością $v = 4\ \text{m/s}$.
-- Jeśli machasz końcem sznura z częstotliwością $f = 2\ \text{Hz}$ (dwa pełne drgania w sekundę), to na $4\ \text{m}$ sznura mieszczą się $2$ fale. Każda ma długość $\lambda = \frac{4\ \text{m/s}}{2\ \text{Hz}} = 2\ \text{m}$.
-- Teraz zacznij machać **dwa razy szybciej**, z częstotliwością $f = 4\ \text{Hz}$. Fala nadal biegnie $4\ \text{m/s}$, więc na tych samych $4\ \text{m}$ muszą zmieścić się aż $4$ grzbiety! Długość fali maleje o połowę: $\lambda = \frac{4\ \text{m/s}}{4\ \text{Hz}} = 1\ \text{m}$.
-
-Im wyższa częstotliwość w tym samym ośrodku, tym gęściej ułożone grzbiety – czyli tym **krótsza długość fali**!
+```derivation
+title: 'Przykład – jak zmiana częstotliwości wpływa na długość fali?'
+intro: 'Wyobraź sobie napięty sznur, po którym fala biegnie zawsze ze stałą prędkością $v = 4\ \text{m/s}$. Sprawdźmy, co dzieje się z długością fali $\lambda$, gdy przyspieszymy ruch ręki dwa razy.'
+steps:
+  - label: 'Krok 1 – Wolniejsze drgania ($f = 2\ \text{Hz}$)'
+    text: 'Ręka wykonuje $2$ pełne drgania na sekundę, więc na $4\ \text{m}$ sznura mieszczą się $2$ fale. Dzielimy prędkość przez częstotliwość ($\lambda = \frac{v}{f}$):'
+    eq: '\lambda_1 = \frac{4\ \text{m/s}}{2\ \text{Hz}} = 2\ \text{m}'
+    op: 'Zwiększamy częstotliwość dwa razy – z $2\ \text{Hz}$ do $4\ \text{Hz}$'
+    why: 'Sznur jest ten sam, więc fala nadal biegnie z prędkością $v = 4\ \text{m/s}$, ale na tych samych $4\ \text{m}$ muszą teraz zmieścić się aż $4$ grzbiety.'
+  - label: 'Krok 2 – Dwa razy szybsze drgania ($f = 4\ \text{Hz}$)'
+    eq: '\lambda_2 = \frac{4\ \text{m/s}}{4\ \text{Hz}} = 1\ \text{m}'
+result: 'Gdy częstotliwość wzrosła **dwa razy**, długość fali zmalała o połowę – z **$2\ \text{m}$** do **$1\ \text{m}$**. Im wyższa częstotliwość w tym samym ośrodku, tym gęściej ułożone grzbiety – czyli tym **krótsza długość fali**!'
+```
 
 Spójrz na realistyczne przykłady różnych fal mechanicznych:
 
@@ -206,28 +214,88 @@ Spróbuj najpierw rozwiązać każde zadanie samodzielnie na kartce, a dopiero p
 title: Zadanie 1 – fala na skakance
 prompt: 'Podczas doświadczenia na sali gimnastycznej wzdłuż długiego sznura biegnie fala o częstotliwości $f = 2\ \text{Hz}$ i długości $\lambda = 2\ \text{m}$. (a) Oblicz prędkość tej fali. (b) Jaka będzie długość fali, jeśli przy takim samym napięciu sznura zwiększymy częstotliwość drgań ręki do $f = 4\ \text{Hz}$?'
 hint: 'W podpunkcie (a) użyj wzoru $v = \lambda \cdot f$. W podpunkcie (b) prędkość fali na tym samym sznurze pozostaje stała!'
-answer: '**(a)** Prędkość fali: $v = \lambda \cdot f = 2\ \text{m} \cdot 2\ \text{Hz} = 4\ \text{m/s}$. **(b)** Prędkość nadal wynosi $v = 4\ \text{m/s}$, a częstotliwość rośnie do $4\ \text{Hz}$. Długość fali: $\lambda = \frac{v}{f} = \frac{4\ \text{m/s}}{4\ \text{Hz}} = 1\ \text{m}$. Gdy częstotliwość wzrosła dwa razy, długość fali zmalała dwa razy.'
+steps:
+  - label: 'Podpunkt (a) – Wzór na prędkość fali'
+    text: 'Znamy długość fali $\lambda = 2\ \text{m}$ oraz częstotliwość $f = 2\ \text{Hz}$.'
+    eq: 'v = \lambda \cdot f'
+    op: 'Podstawiamy dane liczbowe i mnożymy'
+    why: 'W jednej sekundzie powstają $2$ fale o długości $2\ \text{m}$ każda, więc fala przebywa łącznie $\lambda \cdot f$.'
+  - label: 'Podpunkt (a) – Obliczenie prędkości'
+    eq: 'v = 2\ \text{m} \cdot 2\ \text{Hz} = 4\ \text{m/s}'
+    op: 'Przechodzimy do podpunktu (b) i wyznaczamy długość fali $\lambda$'
+    why: 'Napięcie sznura się nie zmieniło, więc prędkość nadal wynosi $v = 4\ \text{m/s}$, a częstotliwość rośnie do $f = 4\ \text{Hz}$.'
+  - label: 'Podpunkt (b) – Przekształcenie wzoru'
+    eq: '\lambda = \frac{v}{f}'
+    op: 'Podstawiamy $v = 4\ \text{m/s}$ i $f = 4\ \text{Hz}$'
+    why: 'Dzielimy drogę przebytą w ciągu sekundy przez liczbę fal w tej sekundzie, aby uzyskać długość jednej fali.'
+  - label: 'Podpunkt (b) – Nowa długość fali'
+    eq: '\lambda = \frac{4\ \text{m/s}}{4\ \text{Hz}} = 1\ \text{m}'
+result: '**(a)** Prędkość fali wynosi **$4\ \text{m/s}$**. **(b)** Nowa długość fali to **$1\ \text{m}$** – gdy częstotliwość wzrosła dwa razy, długość fali zmalała dwa razy.'
 ```
 
 ```reveal
 title: Zadanie 2 – fale na jeziorze
 prompt: 'Na jeziorze odległość między dwoma sąsiednimi grzbietami fali wynosi $\lambda = 0{,}6\ \text{m}$. Pływający na wodzie korek wykonuje jedno pełne drganie w górę i w dół w czasie $T = 0{,}4\ \text{s}$. Oblicz prędkość $v$ oraz częstotliwość $f$ tych fal.'
 hint: 'Znasz długość fali $\lambda$ i okres $T$ – sięgnij bezpośrednio po wzór $v = \frac{\lambda}{T}$!'
-answer: 'Prędkość fali: $v = \frac{\lambda}{T} = \frac{0{,}6\ \text{m}}{0{,}4\ \text{s}} = 1{,}5\ \text{m/s}$. Częstotliwość: $f = \frac{1}{T} = \frac{1}{0{,}4\ \text{s}} = 2{,}5\ \text{Hz}$. Sprawdzenie drugim wzorem: $v = \lambda \cdot f = 0{,}6\ \text{m} \cdot 2{,}5\ \text{Hz} = 1{,}5\ \text{m/s}$ – wszystko się zgadza!'
+steps:
+  - label: 'Krok 1 – Wzór na prędkość fali z okresu'
+    text: 'Znamy długość fali $\lambda = 0{,}6\ \text{m}$ oraz okres drgań $T = 0{,}4\ \text{s}$.'
+    eq: 'v = \frac{\lambda}{T}'
+    op: 'Podstawiamy $\lambda = 0{,}6\ \text{m}$ oraz $T = 0{,}4\ \text{s}$'
+    why: 'W czasie jednego okresu $T$ fala pokonuje drogę równą dokładnie jednej długości fali $\lambda$.'
+  - label: 'Krok 2 – Obliczenie prędkości fali'
+    eq: 'v = \frac{0{,}6\ \text{m}}{0{,}4\ \text{s}} = 1{,}5\ \text{m/s}'
+    op: 'Obliczamy częstotliwość jako odwrotność okresu ($f = \frac{1}{T}$)'
+    why: 'Dzieląc $1$ przez czas jednego drgania, dowiadujemy się, ile pełnych fal mieści się w jednej sekundzie.'
+  - label: 'Krok 3 – Obliczenie częstotliwości'
+    eq: 'f = \frac{1}{0{,}4\ \text{s}} = 2{,}5\ \text{Hz}'
+    op: 'Sprawdzamy wynik drugim wzorem ($v = \lambda \cdot f$)'
+    why: 'Oba wzory na prędkość fali muszą dać dokładnie ten sam wynik – to szybka kontrola rachunków.'
+  - label: 'Krok 4 – Sprawdzenie'
+    eq: 'v = 0{,}6\ \text{m} \cdot 2{,}5\ \text{Hz} = 1{,}5\ \text{m/s}'
+result: 'Prędkość fal na jeziorze wynosi **$1{,}5\ \text{m/s}$**, a ich częstotliwość to **$2{,}5\ \text{Hz}$** – oba wzory dają zgodny wynik!'
 ```
 
 ```reveal
 title: Zadanie 3 – dźwięk fletu w powietrzu
 prompt: 'Flet wydaje czysty dźwięk o częstotliwości $f = 850\ \text{Hz}$. Prędkość dźwięku w powietrzu wynosi $v = 340\ \text{m/s}$. Ile wynosi długość tej fali dźwiękowej?'
 hint: 'Przekształć wzór $v = \lambda \cdot f$, żeby wyznaczyć $\lambda$.'
-answer: 'Szukamy długości fali: $\lambda = \frac{v}{f} = \frac{340\ \text{m/s}}{850\ \text{Hz}} = 0{,}4\ \text{m} = 40\ \text{cm}$. Zagęszczenia powietrza w tym dźwięku są od siebie oddalone dokładnie o $40\ \text{cm}$!'
+steps:
+  - label: 'Krok 1 – Punkt wyjścia: wzór na prędkość fali'
+    text: 'Znamy prędkość dźwięku $v = 340\ \text{m/s}$ oraz częstotliwość $f = 850\ \text{Hz}$.'
+    eq: 'v = \lambda \cdot f'
+    op: 'Dzielimy obie strony przez częstotliwość $f$'
+    why: 'Chcemy wyznaczyć nieznaną długość fali $\lambda$, więc odwracamy mnożenie przez $f$.'
+  - label: 'Krok 2 – Wzór na długość fali'
+    eq: '\lambda = \frac{v}{f}'
+    op: 'Podstawiamy dane liczbowe i skracamy ułamek'
+    why: 'Licznik i mianownik można skrócić przez $170$, co od razu daje prosty ułamek $\frac{2}{5} = 0{,}4$.'
+  - label: 'Krok 3 – Obliczenie długości fali w metrach'
+    eq: '\lambda = \frac{340\ \text{m/s}}{850\ \text{Hz}} = 0{,}4\ \text{m}'
+    op: 'Zamieniamy metry na centymetry (mnożymy przez $100$)'
+    why: 'W centymetrach łatwiej wyobrazić sobie odległość między kolejnymi zagęszczeniami powietrza.'
+  - label: 'Krok 4 – Wynik w centymetrach'
+    eq: '\lambda = 40\ \text{cm}'
+result: 'Długość fali dźwiękowej fletu wynosi **$0{,}4\ \text{m}$** (czyli **$40\ \text{cm}$**) – dokładnie tyle dzieli kolejne zagęszczenia powietrza!'
 ```
 
 ```reveal
 title: Zadanie 4 – fala dźwiękowa pod wodą
 prompt: 'Podwodny głośnik wysyła w jeziorze falę dźwiękową o długości $\lambda = 3\ \text{m}$. Prędkość dźwięku w wodzie wynosi $v = 1500\ \text{m/s}$. Oblicz częstotliwość $f$ i okres drgań $T$ tej fali.'
 hint: 'Najpierw oblicz $f = \frac{v}{\lambda}$, a następnie $T = \frac{1}{f}$.'
-answer: 'Częstotliwość: $f = \frac{v}{\lambda} = \frac{1500\ \text{m/s}}{3\ \text{m}} = 500\ \text{Hz}$. Okres drgań: $T = \frac{1}{f} = \frac{1}{500\ \text{Hz}} = 0{,}002\ \text{s}$.'
+steps:
+  - label: 'Krok 1 – Wzór na częstotliwość z $v = \lambda \cdot f$'
+    text: 'Znamy prędkość dźwięku w wodzie $v = 1500\ \text{m/s}$ oraz długość fali $\lambda = 3\ \text{m}$.'
+    eq: 'f = \frac{v}{\lambda}'
+    op: 'Podstawiamy dane liczbowe'
+    why: 'Sprawdzamy, ile fal o długości $3\ \text{m}$ mieści się w $1500\ \text{m}$ pokonanych przez dźwięk w jedną sekundę.'
+  - label: 'Krok 2 – Obliczenie częstotliwości'
+    eq: 'f = \frac{1500\ \text{m/s}}{3\ \text{m}} = 500\ \text{Hz}'
+    op: 'Obliczamy okres drgań jako odwrotność częstotliwości ($T = \frac{1}{f}$)'
+    why: 'W ciągu sekundy mieści się $500$ drgań, więc jedno pełne drganie trwa $\frac{1}{500}$ sekundy.'
+  - label: 'Krok 3 – Obliczenie okresu drgań'
+    eq: 'T = \frac{1}{500\ \text{Hz}} = 0{,}002\ \text{s}'
+result: 'Częstotliwość tej fali w wodzie wynosi **$500\ \text{Hz}$**, a jej okres drgań to **$0{,}002\ \text{s}$**.'
 ```
 
 ```match
@@ -253,7 +321,12 @@ questions:
         feedback: 'Od grzbietu do najbliższej doliny to dopiero pół fali – pełna długość fali to odległość między dwoma sąsiednimi grzbietami.'
       - text: '20 cm (0,2 m)'
         feedback: 'Długość fali jest dwa razy większa, a nie mniejsza od odległości między grzbietem a doliną.'
-    explanation: 'Odległość grzbiet–dolina to połowa długości fali, więc cała długość fali wynosi 2 · 40 cm = 80 cm.'
+    explanation: |
+      Odległość między grzbietem a najbliższą doliną to dopiero połowa długości fali, więc mnożymy ją przez $2$:
+
+      $$
+      \lambda = 2 \cdot 40\ \text{cm} = 80\ \text{cm}
+      $$
   - question: 'Fala na wodzie ma długość 0,5 m i częstotliwość 3 Hz. Z jaką prędkością biegnie?'
     options:
       - text: '1,5 m/s'
@@ -262,7 +335,18 @@ questions:
         feedback: 'Aby obliczyć prędkość, mnożymy długość fali przez częstotliwość (v = λ · f), a nie dzielimy.'
       - text: '3,5 m/s'
         feedback: 'We wzorze v = λ · f wielkości się mnoży, a nie dodaje.'
-    explanation: 'v = λ · f = 0,5 m · 3 Hz = 1,5 m/s.'
+    explanation: |
+      Korzystamy ze wzoru na prędkość fali:
+
+      $$
+      v = \lambda \cdot f
+      $$
+
+      Podstawiamy dane liczbowe:
+
+      $$
+      v = 0{,}5\ \text{m} \cdot 3\ \text{Hz} = 1{,}5\ \text{m/s}
+      $$
   - question: 'Ktoś potrząsa napiętym sznurem coraz szybciej (zwiększa częstotliwość), ale prędkość fali na tym sznurze pozostaje taka sama. Co dzieje się z długością fali?'
     options:
       - text: 'maleje – grzbiety są coraz bliżej siebie'
@@ -271,7 +355,7 @@ questions:
         feedback: 'Skoro w 1 sekundzie powstaje więcej fal na tej samej drodze, każda fala musi być krótsza.'
       - text: 'pozostaje bez zmian'
         feedback: 'Ze wzoru λ = v / f widać, że przy stałym v wzrost f zmniejsza λ.'
-    explanation: 'Przy stałej prędkości fali v większa częstotliwość f oznacza mniejszą długość fali λ = v / f.'
+    explanation: 'Przy stałej prędkości fali $v$ większa częstotliwość $f$ oznacza mniejszą długość fali ($\lambda = \frac{v}{f}$).'
   - question: 'Dźwięk o częstotliwości 170 Hz biegnie w powietrzu z prędkością 340 m/s. Jaka jest jego długość fali?'
     options:
       - text: '2 m'
@@ -280,7 +364,18 @@ questions:
         feedback: 'Uważaj na kolejność dzielenia: λ = v / f = 340 / 170, a nie 170 / 340.'
       - text: '510 m'
         feedback: 'Prędkości i częstotliwości nie dodajemy.'
-    explanation: 'λ = v / f = 340 m/s : 170 Hz = 2 m.'
+    explanation: |
+      Przekształcamy wzór na prędkość fali, aby wyznaczyć długość fali:
+
+      $$
+      \lambda = \frac{v}{f}
+      $$
+
+      Podstawiamy prędkość dźwięku i częstotliwość:
+
+      $$
+      \lambda = \frac{340\ \text{m/s}}{170\ \text{Hz}} = 2\ \text{m}
+      $$
   - question: 'Jaką drogę pokonuje każda fala w czasie równym dokładnie jednemu okresowi T?'
     options:
       - text: 'równą jednej długości fali λ'

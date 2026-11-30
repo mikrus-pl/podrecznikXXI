@@ -227,76 +227,142 @@ pairs:
 title: Zadanie 1 (E8) – Trapez prostokątny i trójkąt 30°–60°–90°
 prompt: 'W trapezie prostokątnym krótsza podstawa ma długość $6\text{ cm}$, ramię prostopadłe do podstaw ma długość $4\sqrt{3}\text{ cm}$, a kąt ostry trapezu ma miarę $60^\circ$. Oblicz pole i obwód tego trapezu.'
 hint: 'Opuszczając wysokość z wierzchołka kąta rozwartego na dłuższą podstawę, odcinasz trójkąt 30°–60°–90°. Który bok leży naprzeciw kąta $60^\circ$?'
-answer: |-
-  Opuszczamy wysokość $h = 4\sqrt{3}\text{ cm}$ z wierzchołka kąta rozwartego. Odcina ona z trapezu trójkąt prostokątny o kątach ostrych $60^\circ$ i $30^\circ$.
-
-  Naprzeciw kąta $60^\circ$ leży bok $a\sqrt{3} = 4\sqrt{3}\text{ cm}$, więc najkrótsza przyprostokątna (fragment dłuższej podstawy) ma długość:
-  $$a = 4\text{ cm}$$
-
-  Ramię skośne (przeciwprostokątna) ma długość:
-  $$2a = 8\text{ cm}$$
-
-  Dłuższa podstawa ma długość $6 + 4 = 10\text{ cm}$.
-
-  Obliczamy pole i obwód trapezu:
-  $$P = \frac{(6 + 10) \cdot 4\sqrt{3}}{2} = 8 \cdot 4\sqrt{3} = 32\sqrt{3}\text{ cm}^2$$
-  $$Obw = 6 + 10 + 8 + 4\sqrt{3} = (24 + 4\sqrt{3})\text{ cm}$$
+intro: 'Opuszczamy wysokość $h = 4\sqrt{3}\text{ cm}$ z wierzchołka kąta rozwartego. Odcina ona trójkąt prostokątny $30^\circ$–$60^\circ$–$90^\circ$, w którym najkrótszą przyprostokątną (naprzeciw $30^\circ$) oznaczamy przez $x$.'
+steps:
+  - label: 'Krok 1 – Fragment odcięty z dłuższej podstawy'
+    text: 'Naprzeciw kąta $60^\circ$ leży bok $x\sqrt{3}$ równy wysokości trapezu:'
+    eq: 'x\sqrt{3} = 4\sqrt{3}\text{ cm}'
+    op: 'Dzielimy obie strony równania przez $\sqrt{3}$'
+    why: 'W trójkącie $30^\circ$–$60^\circ$–$90^\circ$ boki mają długości $x$, $x\sqrt{3}$ i $2x$. Podzielenie przez $\sqrt{3}$ od razu daje najkrótszą przyprostokątną $x$.'
+  - eq: 'x = 4\text{ cm}'
+    op: 'Wyznaczamy skośne ramię (przeciwprostokątną $c = 2x$)'
+    why: 'Przeciwprostokątna w trójkącie $30^\circ$–$60^\circ$–$90^\circ$ jest zawsze dwa razy dłuższa od boku naprzeciw kąta $30^\circ$.'
+  - label: 'Krok 2 – Skośne ramię i dłuższa podstawa'
+    eq: 'c = 2 \cdot 4\text{ cm} = 8\text{ cm}'
+    op: 'Dodajemy krótszą podstawę ($6\text{ cm}$) i odcięty fragment $x = 4\text{ cm}$'
+    why: 'Wysokość dzieli dłuższą podstawę na prostokątną część równą krótszej podstawie oraz przyprostokątną $x$.'
+  - eq: 'a = 6\text{ cm} + 4\text{ cm} = 10\text{ cm}'
+    op: 'Podstawiamy obie podstawy i wysokość do wzoru na pole trapezu'
+    why: 'Znamy już obie podstawy ($6\text{ cm}$ i $10\text{ cm}$) oraz wysokość $h = 4\sqrt{3}\text{ cm}$.'
+  - label: 'Krok 3 – Pole trapezu'
+    eq: 'P = \frac{(6 + 10) \cdot 4\sqrt{3}}{2}'
+    op: 'Dodajemy podstawy ($6 + 10 = 16$) i dzielimy przez $2$'
+    why: 'Skrócenie ułamka przed mnożeniem przez $4\sqrt{3}$ upraszcza rachunek.'
+  - eq: 'P = 8 \cdot 4\sqrt{3} = 32\sqrt{3}\text{ cm}^2'
+    op: 'Sumujemy długości wszystkich czterech boków trapezu'
+    why: 'Obwód to suma obu podstaw i obu ramion (prostopadłego i skośnego).'
+  - label: 'Krok 4 – Obwód trapezu'
+    eq: '\text{Obw} = 6 + 10 + 8 + 4\sqrt{3}'
+    op: 'Dodajemy liczby całkowite ($6 + 10 + 8$)'
+    why: 'Liczby całkowitej nie łączymy ze składnikiem zawierającym $\sqrt{3}$, więc wynik zapisujemy w nawiasie przed jednostką.'
+  - eq: '\text{Obw} = (24 + 4\sqrt{3})\text{ cm}'
+result: 'Pole trapezu wynosi **$32\sqrt{3}\text{ cm}^2$**, a jego obwód to **$(24 + 4\sqrt{3})\text{ cm}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 (E8) – Koło w kwadracie oraz trójkąt w układzie współrzędnych
 prompt: 'a) Z kwadratowego arkusza blachy o boku $10\text{ cm}$ wycięto największe możliwe koło. Jakie pole ma pozostała część blachy (wynik zapisz z użyciem liczby $\pi$)? b) W układzie współrzędnych zaznaczono punkty $A(-2, 1)$, $B(4, 1)$ i $C(2, 5)$. Oblicz pole trójkąta $ABC$ oraz długość boku $AC$.'
 hint: 'W podpunkcie a) średnica koła jest równa bokowi kwadratu. W b) zauważ, że punkty $A$ i $B$ mają tę samą drugą współrzędną!'
-answer: |-
-  **a)** Największe koło wpisane w kwadrat o boku $10\text{ cm}$ ma średnicę $d = 10\text{ cm}$, czyli promień $r = 5\text{ cm}$.
-  - Pole kwadratu: $P_{\text{kw}} = 10^2 = 100\text{ cm}^2$.
-  - Pole koła: $P_{\text{koła}} = \pi \cdot 5^2 = 25\pi\text{ cm}^2$.
-  - Pole pozostałej części: $(100 - 25\pi)\text{ cm}^2$.
-
-  **b)** Odcinek $AB$ leży poziomo na prostej $y = 1$, więc jego długość wynosi:
-  $$\lvert AB \rvert = 4 - (-2) = 6$$
-  Wysokość opuszczona z wierzchołka $C(2, 5)$ na prostą $y = 1$ wynosi $h = 5 - 1 = 4$.
-  Pole trójkąta $ABC$:
-  $$P = \frac{6 \cdot 4}{2} = 12$$
-  Długość boku $AC$ obliczamy z twierdzenia Pitagorasa ($\Delta x = 2 - (-2) = 4$, $\Delta y = 5 - 1 = 4$):
-  $$\lvert AC \rvert = \sqrt{4^2 + 4^2} = \sqrt{32} = 4\sqrt{2}$$
+steps:
+  - label: 'Podpunkt a) – Pole kwadratu'
+    text: 'Największe koło wpisane w kwadrat o boku $10\text{ cm}$ ma średnicę $d = 10\text{ cm}$, czyli promień $r = 5\text{ cm}$. Liczymy najpierw pole arkusza:'
+    eq: 'P_{\text{kw}} = 10^2 = 100\text{ cm}^2'
+    op: 'Obliczamy pole wyciętego koła ze wzoru $P = \pi r^2$'
+    why: 'Aby poznać pole pozostałej blachy, musimy wyznaczyć pole koła o promieniu $r = 5\text{ cm}$.'
+  - label: 'Podpunkt a) – Pole koła'
+    eq: 'P_{\text{koła}} = \pi \cdot 5^2 = 25\pi\text{ cm}^2'
+    op: 'Odejmujemy pole koła od pola kwadratu'
+    why: 'Zostawiamy liczbę $\pi$ w zapisie, bo w zadaniu proszono o wynik dokładny.'
+  - label: 'Podpunkt a) – Pozostała część blachy'
+    eq: 'P_{\text{reszty}} = (100 - 25\pi)\text{ cm}^2'
+    op: 'Przechodzimy do podpunktu b) – wyznaczamy długość podstawy $AB$'
+    why: 'Punkty $A(-2, 1)$ i $B(4, 1)$ leżą na jednej poziomej prostej $y = 1$, więc łatwo policzymy długość odcinka $AB$.'
+  - label: 'Podpunkt b) – Podstawa i wysokość trójkąta $ABC$'
+    eq: '\lvert AB \rvert = 4 - (-2) = 6'
+    op: 'Wyznaczamy wysokość opuszczoną z $C(2, 5)$ na prostą $y = 1$'
+    why: 'Wysokość to pionowa odległość między drugimi współrzędnymi: $y = 5$ i $y = 1$.'
+  - eq: 'h = 5 - 1 = 4'
+    op: 'Podstawiamy $\lvert AB \rvert = 6$ i $h = 4$ do wzoru na pole trójkąta'
+    why: 'Mamy podstawę i odpowiadającą jej wysokość, więc korzystamy z $P = \frac{1}{2}ah$.'
+  - label: 'Podpunkt b) – Pole trójkąta $ABC$'
+    eq: 'P = \frac{6 \cdot 4}{2} = 12'
+    op: 'Obliczamy długość skośnego boku $AC$ z twierdzenia Pitagorasa'
+    why: 'Przesunięcia po kratkach od $A(-2, 1)$ do $C(2, 5)$ wynoszą $\Delta x = 2 - (-2) = 4$ i $\Delta y = 5 - 1 = 4$.'
+  - label: 'Podpunkt b) – Długość boku $AC$'
+    eq: '\lvert AC \rvert = \sqrt{4^2 + 4^2}'
+    op: 'Podnosimy przyprostokątne do kwadratu i dodajemy pod pierwiastkiem'
+    why: 'Najpierw wykonujemy wszystkie działania pod pierwiastkiem.'
+  - eq: '\lvert AC \rvert = \sqrt{32}'
+    op: 'Wyłączamy czynnik przed znak pierwiastka ($32 = 16 \cdot 2$)'
+    why: 'Liczba $16$ jest największym kwadratem dzielącym $32$, więc $\sqrt{16 \cdot 2} = 4\sqrt{2}$.'
+  - eq: '\lvert AC \rvert = 4\sqrt{2}'
+result: 'a) Pole pozostałej części blachy wynosi **$(100 - 25\pi)\text{ cm}^2$**. b) Pole trójkąta $ABC$ jest równe **$12$**, a długość boku $AC$ wynosi **$4\sqrt{2}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 (E8) – Graniastosłup prawidłowy trójkątny
 prompt: 'Graniastosłup prawidłowy trójkątny ma krawędź podstawy długości $a = 6\text{ cm}$ i wysokość $H = 10\text{ cm}$. Oblicz pole powierzchni całkowitej i objętość tej bryły.'
 hint: 'Podstawą jest trójkąt równoboczny – skorzystaj ze wzoru $P_p = \frac{a^2\sqrt{3}}{4}$. Pamiętaj o dwóch podstawach!'
-answer: |-
-  Pole jednej podstawy (trójkąta równobocznego o boku $6\text{ cm}$):
-  $$P_p = \frac{6^2\sqrt{3}}{4} = \frac{36\sqrt{3}}{4} = 9\sqrt{3}\text{ cm}^2$$
-
-  Pole powierzchni bocznej (trzy prostokąty o wymiarach $6\text{ cm} \times 10\text{ cm}$):
-  $$P_b = 3 \cdot 6 \cdot 10 = 180\text{ cm}^2$$
-
-  Pole powierzchni całkowitej i objętość:
-  $$P_c = 2P_p + P_b = (18\sqrt{3} + 180)\text{ cm}^2$$
-  $$V = P_p \cdot H = 9\sqrt{3} \cdot 10 = 90\sqrt{3}\text{ cm}^3$$
+steps:
+  - label: 'Krok 1 – Pole jednej podstawy (trójkąta równobocznego)'
+    eq: 'P_p = \frac{6^2\sqrt{3}}{4}'
+    op: 'Obliczamy $6^2 = 36$ i dzielimy przez $4$'
+    why: 'Skrócenie ułamka od razu daje prostą postać pola jednej podstawy.'
+  - eq: 'P_p = \frac{36\sqrt{3}}{4} = 9\sqrt{3}\text{ cm}^2'
+    op: 'Obliczamy pole powierzchni bocznej (trzy prostokąty $6\text{ cm} \times 10\text{ cm}$)'
+    why: 'Graniastosłup prawidłowy trójkątny ma trzy przystające ściany boczne w kształcie prostokątów.'
+  - label: 'Krok 2 – Pole powierzchni bocznej'
+    eq: 'P_b = 3 \cdot 6 \cdot 10 = 180\text{ cm}^2'
+    op: 'Dodajemy pola DWÓCH podstaw oraz pole boczne ($P_c = 2P_p + P_b$)'
+    why: 'Każdy graniastosłup ma dwie jednakowe podstawy – dolną i górną.'
+  - label: 'Krok 3 – Pole powierzchni całkowitej'
+    eq: 'P_c = 2 \cdot 9\sqrt{3} + 180'
+    op: 'Mnożymy $2 \cdot 9\sqrt{3}$ i zapisujemy wynik w nawiasie z jednostką'
+    why: 'Składnika z $\sqrt{3}$ nie łączymy z liczbą całkowitą $180$.'
+  - eq: 'P_c = (18\sqrt{3} + 180)\text{ cm}^2'
+    op: 'Obliczamy objętość graniastosłupa ze wzoru $V = P_p \cdot H$'
+    why: 'W objętości mnożymy pole JEDNEJ podstawy przez wysokość bryły $H = 10\text{ cm}$.'
+  - label: 'Krok 4 – Objętość bryły'
+    eq: 'V = 9\sqrt{3} \cdot 10 = 90\sqrt{3}\text{ cm}^3'
+result: 'Pole powierzchni całkowitej wynosi **$(18\sqrt{3} + 180)\text{ cm}^2$**, a objętość bryły to **$90\sqrt{3}\text{ cm}^3$**.'
 ```
 
 ```reveal
 title: Zadanie 4 (E8) – Ostrosłup prawidłowy czworokątny z Pitagorasem
 prompt: 'W ostrosłupie prawidłowym czworokątnym krawędź podstawy ma długość $a = 12\text{ cm}$, a wysokość bryły wynosi $H = 8\text{ cm}$. Oblicz objętość oraz pole powierzchni całkowitej tego ostrosłupa.'
 hint: 'Aby obliczyć pole ściany bocznej, najpierw znajdź jej wysokość $h_b$ z trójkąta prostokątnego o przyprostokątnych $\frac{a}{2} = 6\text{ cm}$ oraz $H = 8\text{ cm}$.'
-answer: |-
-  Podstawą jest kwadrat o boku $12\text{ cm}$, więc:
-  $$P_p = 12^2 = 144\text{ cm}^2$$
-
-  Objętość ostrosłupa:
-  $$V = \frac{1}{3} P_p \cdot H = \frac{1}{3} \cdot 144 \cdot 8 = 48 \cdot 8 = 384\text{ cm}^3$$
-
-  Wyznaczamy wysokość ściany bocznej $h_b$ z twierdzenia Pitagorasa ($\frac{a}{2} = 6\text{ cm}$, $H = 8\text{ cm}$):
-  $$h_b^2 = 6^2 + 8^2 = 36 + 64 = 100 \implies h_b = 10\text{ cm}$$
-
-  Pole powierzchni bocznej (cztery przystające trójkąty równoramienne):
-  $$P_b = 4 \cdot \frac{12 \cdot 10}{2} = 4 \cdot 60 = 240\text{ cm}^2$$
-
-  Pole powierzchni całkowitej:
-  $$P_c = P_p + P_b = 144 + 240 = 384\text{ cm}^2$$
+steps:
+  - label: 'Krok 1 – Pole podstawy (kwadratu)'
+    eq: 'P_p = 12^2 = 144\text{ cm}^2'
+    op: 'Wstawiamy $P_p = 144\text{ cm}^2$ i $H = 8\text{ cm}$ do wzoru na objętość ostrosłupa'
+    why: 'Objętość ostrosłupa to jedna trzecia iloczynu pola podstawy i wysokości bryły ($V = \frac{1}{3} P_p \cdot H$).'
+  - label: 'Krok 2 – Objętość ostrosłupa'
+    eq: 'V = \frac{1}{3} \cdot 144 \cdot 8'
+    op: 'Dzielimy $144$ przez $3$ ($144 : 3 = 48$) i mnożymy przez $8$'
+    why: 'Skrócenie na początku ułatwia mnożenie i chroni przed pomyłką.'
+  - eq: 'V = 48 \cdot 8 = 384\text{ cm}^3'
+    op: 'Wyznaczamy wysokość ściany bocznej $h_b$ z twierdzenia Pitagorasa'
+    why: 'Przyprostokątne to połowa krawędzi podstawy ($\frac{a}{2} = 6\text{ cm}$) oraz wysokość bryły ($H = 8\text{ cm}$), a przeciwprostokątną jest $h_b$.'
+  - label: 'Krok 3 – Wysokość ściany bocznej $h_b$'
+    eq: 'h_b^2 = 6^2 + 8^2'
+    op: 'Podnosimy przyprostokątne do kwadratu i dodajemy'
+    why: 'Otrzymujemy kwadrat szukanej wysokości ściany bocznej.'
+  - eq: 'h_b^2 = 36 + 64 = 100'
+    op: 'Wyciągamy pierwiastek kwadratowy ($h_b > 0$)'
+    why: 'Długość odcinka jest dodatnia, a $10^2 = 100$.'
+  - eq: 'h_b = 10\text{ cm}'
+    op: 'Obliczamy pole powierzchni bocznej (cztery jednakowe trójkąty równoramienne)'
+    why: 'Każda z czterech ścian bocznych ma podstawę $12\text{ cm}$ i wysokość $h_b = 10\text{ cm}$.'
+  - label: 'Krok 4 – Pole powierzchni bocznej'
+    eq: 'P_b = 4 \cdot \frac{12 \cdot 10}{2}'
+    op: 'Obliczamy pole jednego trójkąta ($60\text{ cm}^2$) i mnożymy przez $4$'
+    why: 'Wszystkie cztery ściany boczne ostrosłupa prawidłowego czworokątnego są przystające.'
+  - eq: 'P_b = 4 \cdot 60 = 240\text{ cm}^2'
+    op: 'Dodajemy pole jednej podstawy i pole boczne ($P_c = P_p + P_b$)'
+    why: 'Ostrosłup ma tylko jedną podstawę, więc dodajemy $P_p$ raz.'
+  - label: 'Krok 5 – Pole powierzchni całkowitej'
+    eq: 'P_c = 144 + 240 = 384\text{ cm}^2'
+result: 'Objętość ostrosłupa wynosi **$384\text{ cm}^3$**, a jego pole powierzchni całkowitej to **$384\text{ cm}^2$**.'
 ```
 
 ## Sprawdź się
@@ -325,7 +391,26 @@ questions:
         feedback: 'Bok rombu wynosi $13\text{ cm}$, a obwód to cztery takie boki: $4 \cdot 13 = 52\text{ cm}$.'
       - text: '$120\text{ cm}$'
         feedback: 'Liczba $120\text{ cm}^2$ to pole rombu ($\frac{10 \cdot 24}{2}$), a pytanie dotyczy obwodu!'
-    explanation: 'Przekątne rombu są prostopadłe i dzielą się na połowy ($5\text{ cm}$ i $12\text{ cm}$). Z Pitagorasa bok wynosi $\sqrt{5^2 + 12^2} = 13\text{ cm}$, więc obwód to $4 \cdot 13 = 52\text{ cm}$.'
+    explanation: |
+      Przekątne rombu są prostopadłe i dzielą się na połowy ($5\text{ cm}$ i $12\text{ cm}$). Z twierdzenia Pitagorasa obliczamy bok rombu:
+
+      $$
+      a = \sqrt{5^2 + 12^2}
+      $$
+
+      $$
+      a = \sqrt{25 + 144} = \sqrt{169}
+      $$
+
+      $$
+      a = 13\text{ cm}
+      $$
+
+      Obwód rombu to suma czterech równych boków:
+
+      $$
+      \text{Obw} = 4 \cdot 13\text{ cm} = 52\text{ cm}
+      $$
   - question: 'Długość pewnego okręgu jest równa $18\pi\text{ cm}$. Jakie jest pole koła ograniczonego tym okręgiem?'
     options:
       - text: '$81\pi\text{ cm}^2$'
@@ -333,10 +418,25 @@ questions:
       - text: '$324\pi\text{ cm}^2$'
         feedback: 'Uwaga: ze wzoru $2\pi r = 18\pi$ wynika, że $r = 9\text{ cm}$, a nie $18\text{ cm}$ ($18$ to średnica)!'
       - text: '$36\pi\text{ cm}^2$'
-        feedback: 'Wyznacz promień z $2\pi r = 18\pi \implies r = 9\text{ cm}$, a następnie wstaw do $P = \pi r^2$.'
+        feedback: 'Najpierw z równania $2\pi r = 18\pi$ wyznacz promień $r = 9\text{ cm}$, a następnie wstaw go do $P = \pi r^2$.'
       - text: '$18\pi\text{ cm}^2$'
         feedback: 'Pole koła zależy od kwadratu promienia: $\pi \cdot 9^2 = 81\pi\text{ cm}^2$.'
-    explanation: 'Ze wzoru $L = 2\pi r = 18\pi$ wyznaczamy $r = 9\text{ cm}$. Wtedy $P = \pi r^2 = 81\pi\text{ cm}^2$.'
+    explanation: |
+      Ze wzoru na długość okręgu wyznaczamy promień:
+
+      $$
+      2\pi r = 18\pi
+      $$
+
+      $$
+      r = 9\text{ cm}
+      $$
+
+      Podstawiamy promień do wzoru na pole koła:
+
+      $$
+      P = \pi \cdot 9^2 = 81\pi\text{ cm}^2
+      $$
   - question: 'W trójkątach $ABC$ i $DEF$ zachodzi $\lvert AB \rvert = \lvert DE \rvert = 7\text{ cm}$, $\lvert BC \rvert = \lvert EF \rvert = 9\text{ cm}$ oraz $\angle ABC = \angle DEF = 50^\circ$. Na podstawie której cechy trójkąty te są przystające?'
     options:
       - text: 'BKB (bok – kąt – bok)'
@@ -358,7 +458,18 @@ questions:
         feedback: 'We wzorze na objętość ostrosłupa stoi czynnik $\frac{1}{3}$, a nie $\frac{1}{2}$!'
       - text: '$\frac{5}{3}\text{ cm}$'
         feedback: 'Ostrosłup ma mniejszą objętość przy tej samej wysokości, więc aby dorównać graniastosłupowi, musi być wyższy, a nie niższy!'
-    explanation: 'Porównujemy objętości: $P_p \cdot 5 = \frac{1}{3} P_p \cdot H_{\text{ost}}$. Po skróceniu przez $P_p$ dostajemy $H_{\text{ost}} = 3 \cdot 5 = 15\text{ cm}$.'
+    explanation: |
+      Porównujemy wzory na objętość obu brył o takim samym polu podstawy $P_p$:
+
+      $$
+      P_p \cdot 5 = \frac{1}{3} P_p \cdot H_{\text{ost}}
+      $$
+
+      Dzielimy obie strony przez $P_p$ i mnożymy przez $3$:
+
+      $$
+      H_{\text{ost}} = 3 \cdot 5\text{ cm} = 15\text{ cm}
+      $$
 ```
 
 ## Podsumowanie

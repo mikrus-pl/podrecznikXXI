@@ -265,22 +265,47 @@ pairs:
 title: 'Zadanie 1 – punkty symetryczne w układzie współrzędnych'
 prompt: 'Dany jest punkt $P(-4, 5)$. Podaj współrzędne punktu symetrycznego do $P$: a) względem osi $OX$, b) względem osi $OY$, c) względem początku układu współrzędnych $(0, 0)$.'
 hint: 'Oś $OX$ zmienia znak drugiej współrzędnej, oś $OY$ – pierwszej, a punkt $(0, 0)$ zmienia oba znaki.'
-answer: |-
-  - a) Względem osi $OX$: $P_1(-4, -5)$.
-  - b) Względem osi $OY$: $P_2(4, 5)$.
-  - c) Względem punktu $(0, 0)$: $P_3(4, -5)$.
-
-  Zauważ, że środek odcinka $P P_3$ ma współrzędne $\left(\frac{-4 + 4}{2}, \frac{5 + (-5)}{2}\right) = (0, 0)$ – idealnie!
+steps:
+  - label: 'Podpunkt a) – Symetria względem osi $OX$'
+    text: 'Pierwsza współrzędna ($x$) zostaje bez zmian, a druga ($y$) zmienia znak na przeciwny.'
+    eq: 'P(-4, 5) \mapsto P_1(-4, -5)'
+    op: 'Wyznaczamy teraz obraz punktu $P$ względem osi $OY$'
+    why: 'Przy odbiciu względem osi $OY$ zmienia się znak pierwszej współrzędnej.'
+  - label: 'Podpunkt b) – Symetria względem osi $OY$'
+    text: 'Druga współrzędna ($y$) zostaje bez zmian, a pierwsza ($x$) zmienia znak na przeciwny.'
+    eq: 'P(-4, 5) \mapsto P_2(4, 5)'
+    op: 'Wyznaczamy obraz punktu $P$ względem początku układu $(0, 0)$'
+    why: 'W symetrii środkowej względem punktu $(0, 0)$ obie współrzędne zmieniają znak.'
+  - label: 'Podpunkt c) – Symetria względem punktu $(0, 0)$'
+    text: 'Obie współrzędne zmieniają znak na przeciwny.'
+    eq: 'P(-4, 5) \mapsto P_3(4, -5)'
+    op: 'Sprawdzamy środek odcinka $PP_3$'
+    why: 'Jeśli symetria środkowa jest wyznaczona poprawnie, środek odcinka $PP_3$ musi wypaść dokładnie w punkcie $(0, 0)$.'
+  - label: 'Sprawdzenie środka odcinka $PP_3$'
+    eq: 'S = \left(\frac{-4 + 4}{2},\ \frac{5 + (-5)}{2}\right)'
+    op: 'Obliczamy oba liczniki i dzielimy przez $2$'
+    why: 'Mamy $-4 + 4 = 0$ oraz $5 + (-5) = 0$, więc obie współrzędne wynoszą $0$.'
+  - eq: 'S = (0, 0)'
+result: 'Szukane punkty to: a) **$P_1(-4, -5)$**, b) **$P_2(4, 5)$**, c) **$P_3(4, -5)$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – rozeta o 12 płatkach'
 prompt: 'Gotycka rozeta w oknie kościoła ma kształt idealnego koła podzielonego na $12$ identycznych, symetrycznych płatków rozmieszczonych równomiernie dookoła środka. a) Ile osi symetrii ma ta rozeta? b) Czy ma środek symetrii? c) Jaki jest kąt między dwoma sąsiednimi osiami symetrii?'
 hint: 'Porównaj tę rozetę z dwunastokątem foremnym ($n = 12$): pełny kąt $360^\circ$ dzielimy na $2n$ równych części, bo przez każdy płatek i między każdą parą płatków przebiega oś!'
-answer: |-
-  - a) Rozeta o $12$ symetrycznych płatkach (tak jak $12$-kąt foremny) ma **$12$ osi symetrii** ($6$ przechodzi przez przeciwległe płatki, a $6$ między płatkami).
-  - b) Ponieważ liczba płatków $12$ jest **parzysta**, po obrocie o $180^\circ$ każdy płatek trafia dokładnie na płatek naprzeciwko – rozeta **ma środek symetrii** (w samym środku koła).
-  - c) $12$ prostych przechodzących przez jeden punkt dzieli pełny kąt $360^\circ$ na $24$ równe kąty, więc kąt między sąsiednimi osiami symetrii wynosi $360^\circ : 24 = 15^\circ$.
+steps:
+  - label: 'Podpunkt a) – Liczba osi symetrii'
+    text: 'Rozeta o $12$ symetrycznych płatkach zachowuje się tak jak $12$-kąt foremny: $6$ osi przechodzi przez przeciwległe płatki, a $6$ między płatkami.'
+    eq: '6 + 6 = 12'
+    op: 'Sprawdzamy, czy rozeta ma środek symetrii'
+    why: 'Figura zbudowana jak $n$-kąt foremny ma środek symetrii wtedy i tylko wtedy, gdy $n$ jest liczbą parzystą.'
+  - label: 'Podpunkt b) – Środek symetrii'
+    text: 'Ponieważ liczba płatków $12$ jest **parzysta**, po obrocie o $180^\circ$ każdy płatek trafia dokładnie na płatek naprzeciwko – rozeta **ma środek symetrii** (w samym środku koła).'
+    op: 'Obliczamy kąt między sąsiednimi osiami symetrii'
+    why: 'Każda z $12$ prostych przechodzi przez środek na wylot, dzieląc pełny kąt na $2 \cdot 12 = 24$ równe części.'
+  - label: 'Podpunkt c) – Kąt między sąsiednimi osiami'
+    eq: '360^\circ : 24 = 15^\circ'
+result: 'a) **$12$ osi symetrii**, b) **tak, ma środek symetrii**, c) kąt między sąsiednimi osiami wynosi **$15^\circ$**.'
 ```
 
 ## Sprawdź się
@@ -337,7 +362,22 @@ questions:
         feedback: '$5\ \text{cm}$ to odległość od $A$ do środka $S$. Po drugiej stronie $S$ znajduje się jeszcze drugie $5\ \text{cm}$ do punktu $A^\prime$!'
       - text: '$2{,}5\ \text{cm}$'
       - text: 'Nie można tego określić'
-    explanation: 'Punkt $S$ jest środkiem odcinka $AA^\prime$, więc $|AA^\prime| = 2 \cdot |AS| = 2 \cdot 5\ \text{cm} = 10\ \text{cm}$.'
+    explanation: |
+      Punkt $S$ jest środkiem odcinka $AA^\prime$, więc cały odcinek jest dwa razy dłuższy od odcinka $AS$:
+
+      $$
+      |AA^\prime| = 2 \cdot |AS|
+      $$
+
+      Podstawiamy $|AS| = 5\ \text{cm}$:
+
+      $$
+      |AA^\prime| = 2 \cdot 5\ \text{cm}
+      $$
+
+      $$
+      |AA^\prime| = 10\ \text{cm}
+      $$
 ```
 
 ## Podsumowanie

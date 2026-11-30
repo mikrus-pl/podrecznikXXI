@@ -183,28 +183,110 @@ Rozwiąż poniższe cztery zadania na czystej kartce, zanim otworzysz odpowiedź
 title: Zadanie 1 – trapez prostokątny z kątem 60°
 prompt: 'Trapez prostokątny ma krótszą podstawę długości $6\ \text{cm}$, skośne ramię długości $8\ \text{cm}$, a kąt ostry trapezu ma miarę $60^\circ$. Oblicz długość dłuższej podstawy oraz pole tego trapezu.'
 hint: 'Opuść wysokość na dłuższą podstawę – odetnie ona trójkąt 30°–60°–90° o przeciwprostokątnej $8\ \text{cm}$!'
-answer: 'W odciętym trójkącie $30^\circ$–$60^\circ$–$90^\circ$ przeciwprostokątna (skośne ramię) wynosi $8\ \text{cm}$. Dolna przyprostokątna leży naprzeciw kąta $30^\circ$, więc ma $8 : 2 = 4\ \text{cm}$. Wysokość trapezu leży naprzeciw $60^\circ$, więc wynosi $h = 4\sqrt{3}\ \text{cm}$. Dłuższa podstawa to $a = 6 + 4 = 10\ \text{cm}$. Pole trapezu: $P = \frac{10 + 6}{2} \cdot 4\sqrt{3} = 8 \cdot 4\sqrt{3} = \mathbf{32\sqrt{3}\ \text{cm}^2}$.'
+steps:
+  - label: 'Krok 1 – Odcinek odcięty z dłuższej podstawy'
+    text: 'W odciętym trójkącie $30^\circ$–$60^\circ$–$90^\circ$ przeciwprostokątna (skośne ramię) wynosi $8\ \text{cm}$. Dolna przyprostokątna $x$ leży naprzeciw kąta $30^\circ$, więc jest jej połową:'
+    eq: 'x = 8 : 2 = 4\ \text{cm}'
+    op: 'Wyznaczamy wysokość trapezu $h$ (bok naprzeciw kąta $60^\circ$)'
+    why: 'W trójkącie $30^\circ$–$60^\circ$–$90^\circ$ bok naprzeciw kąta $60^\circ$ jest $\sqrt{3}$ razy dłuższy od najkrótszej przyprostokątnej.'
+  - label: 'Krok 2 – Wysokość trapezu'
+    eq: 'h = 4\sqrt{3}\ \text{cm}'
+    op: 'Dodajemy krótszą podstawę ($6\ \text{cm}$) i odcięty fragment ($4\ \text{cm}$)'
+    why: 'Wysokość podzieliła dłuższą podstawę na prostokątną część równą krótszej podstawie oraz odcinek $x$.'
+  - label: 'Krok 3 – Dłuższa podstawa trapezu'
+    eq: 'a = 6 + 4 = 10\ \text{cm}'
+    op: 'Podstawiamy obie podstawy i wysokość do wzoru na pole trapezu'
+    why: 'Znamy już podstawy ($10\ \text{cm}$ i $6\ \text{cm}$) oraz wysokość $h = 4\sqrt{3}\ \text{cm}$.'
+  - label: 'Krok 4 – Pole trapezu'
+    eq: 'P = \frac{10 + 6}{2} \cdot 4\sqrt{3}'
+    op: 'Obliczamy $\frac{16}{2} = 8$ i mnożymy przez $4\sqrt{3}$'
+    why: 'Skrócenie ułamka na początku daje proste mnożenie $8 \cdot 4\sqrt{3}$.'
+  - eq: 'P = 8 \cdot 4\sqrt{3} = 32\sqrt{3}\ \text{cm}^2'
+result: 'Dłuższa podstawa trapezu ma długość **$10\ \text{cm}$**, a jego pole wynosi **$32\sqrt{3}\ \text{cm}^2$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – kto ma większe pole: kwadrat czy trójkąt równoboczny?'
 prompt: 'Z dwóch kawałków drutu, każdy długości $24\ \text{cm}$, wygięto jeden kwadrat i jeden trójkąt równoboczny. Która figura ma większe pole i o ile (w przybliżeniu do $0{,}1\ \text{cm}^2$, przyjmij $\sqrt{3} \approx 1{,}73$)?'
 hint: 'Obwód każdej figury to $24\ \text{cm}$ – najpierw wyznacz długość boku kwadratu i boku trójkąta!'
-answer: '**Kwadrat:** bok $a = 24 : 4 = 6\ \text{cm}$, pole $P_{\text{kw}} = 6^2 = \mathbf{36\ \text{cm}^2}$. **Trójkąt równoboczny:** bok $b = 24 : 3 = 8\ \text{cm}$, pole $P_{\text{tr}} = \frac{8^2\sqrt{3}}{4} = 16\sqrt{3}\ \text{cm}^2 \approx 16 \cdot 1{,}73 = \mathbf{27{,}68\ \text{cm}^2} \approx 27{,}7\ \text{cm}^2$. Większe pole ma **kwadrat** – o około $36 - 27{,}7 = \mathbf{8{,}3\ \text{cm}^2}$.'
+steps:
+  - label: 'Krok 1 – Bok i pole kwadratu'
+    text: 'Kwadrat ma $4$ równe boki, a ich suma wynosi $24\ \text{cm}$:'
+    eq: 'a = 24 : 4 = 6\ \text{cm}'
+    op: 'Podnosimy bok do kwadratu, aby obliczyć pole kwadratu'
+    why: 'Pole kwadratu obliczamy ze wzoru $P = a^2$.'
+  - eq: 'P_{\text{kw}} = 6^2 = 36\ \text{cm}^2'
+    op: 'Wyznaczamy bok trójkąta równobocznego (obwód $24\ \text{cm}$ dzielimy przez $3$)'
+    why: 'Trójkąt równoboczny ma $3$ jednakowe boki.'
+  - label: 'Krok 2 – Bok i pole trójkąta równobocznego'
+    eq: 'b = 24 : 3 = 8\ \text{cm}'
+    op: 'Podstawiamy $b = 8\ \text{cm}$ do wzoru $P = \frac{b^2\sqrt{3}}{4}$'
+    why: 'Ten wzór od razu wyznacza pole trójkąta równobocznego na podstawie jego boku.'
+  - eq: 'P_{\text{tr}} = \frac{8^2\sqrt{3}}{4}'
+    op: 'Obliczamy $64 : 4 = 16$'
+    why: 'Otrzymujemy dokładne pole trójkąta w najprostszej postaci.'
+  - eq: 'P_{\text{tr}} = 16\sqrt{3}\ \text{cm}^2'
+    op: 'Podstawiamy przybliżenie $\sqrt{3} \approx 1{,}73$ i zaokrąglamy do $0{,}1\ \text{cm}^2$'
+    why: 'Aby porównać oba pola i obliczyć różnicę, potrzebujemy wartości dziesiętnej.'
+  - eq: 'P_{\text{tr}} \approx 16 \cdot 1{,}73 = 27{,}68\ \text{cm}^2 \approx 27{,}7\ \text{cm}^2'
+    op: 'Odejmujemy pole trójkąta od pola kwadratu'
+    why: 'Sprawdzamy, o ile centymetrów kwadratowych pole kwadratu jest większe.'
+  - label: 'Krok 3 – Różnica pól'
+    eq: '36 - 27{,}7 = 8{,}3\ \text{cm}^2'
+result: 'Większe pole ma **kwadrat** – o około **$8{,}3\ \text{cm}^2$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – czworokąt na kratce w układzie współrzędnych
 prompt: 'W układzie współrzędnych zaznaczono wierzchołki czworokąta $A = (-2, 0)$, $B = (4, 0)$, $C = (4, 4)$ i $D = (1, 4)$. Jaki to czworokąt? Oblicz jego obwód i pole.'
 hint: 'Zauważ, że boki $AB$ (na $y = 0$) i $CD$ (na $y = 4$) są poziome, a bok $BC$ (na $x = 4$) jest idealnie pionowy!'
-answer: 'Boki $AB$ i $CD$ są równoległe (oba poziome), a bok $BC$ jest do nich prostopadły – to **trapez prostokątny**! Długości boków: $\lvert AB \rvert = 4 - (-2) = 6$, $\lvert CD \rvert = 4 - 1 = 3$, wysokość $\lvert BC \rvert = 4 - 0 = 4$. Skośne ramię $AD$: $\Delta x = 1 - (-2) = 3$, $\Delta y = 4 - 0 = 4$, więc $\lvert AD \rvert = \sqrt{3^2 + 4^2} = 5$. **Obwód:** $6 + 4 + 3 + 5 = \mathbf{18}$. **Pole:** $P = \frac{6 + 3}{2} \cdot 4 = 4{,}5 \cdot 4 = \mathbf{18}$.'
+steps:
+  - label: 'Krok 1 – Rodzaj czworokąta, podstawy i wysokość'
+    text: 'Boki $AB$ i $CD$ są poziome (równoległe), a bok $BC$ jest pionowy (prostopadły do podstaw) – to **trapez prostokątny**. Odczytujemy długości poziomych podstaw:'
+    eq: '\lvert AB \rvert = 4 - (-2) = 6'
+    op: 'Odczytujemy krótszą podstawę $CD$ oraz pionową wysokość $BC$'
+    why: 'Wszystkie trzy boki biegną wzdłuż linii kratki, więc ich długości to różnice współrzędnych.'
+  - eq: '\lvert CD \rvert = 4 - 1 = 3, \qquad \lvert BC \rvert = 4 - 0 = 4'
+    op: 'Wyznaczamy długość skośnego ramienia $AD$ z twierdzenia Pitagorasa'
+    why: 'Od punktu $A(-2, 0)$ do $D(1, 4)$ przesuwamy się o $\Delta x = 1 - (-2) = 3$ w prawo i $\Delta y = 4 - 0 = 4$ w górę.'
+  - label: 'Krok 2 – Długość skośnego ramienia $AD$'
+    eq: '\lvert AD \rvert = \sqrt{3^2 + 4^2}'
+    op: 'Dodajemy kwadraty ($9 + 16 = 25$) i wyciągamy pierwiastek'
+    why: 'To klasyczna trójka pitagorejska $3$–$4$–$5$.'
+  - eq: '\lvert AD \rvert = \sqrt{25} = 5'
+    op: 'Dodajemy długości wszystkich czterech boków'
+    why: 'Znamy już wszystkie cztery boki trapezu ($6$, $4$, $3$ i $5$).'
+  - label: 'Krok 3 – Obwód trapezu'
+    eq: '\text{Obw} = 6 + 4 + 3 + 5 = 18'
+    op: 'Podstawiamy podstawy ($6$ i $3$) oraz wysokość ($4$) do wzoru na pole trapezu'
+    why: 'Ramię $BC$ jest prostopadłe do podstaw, więc pełni rolę wysokości trapezu.'
+  - label: 'Krok 4 – Pole trapezu'
+    eq: 'P = \frac{6 + 3}{2} \cdot 4'
+    op: 'Obliczamy $\frac{9}{2} = 4{,}5$ i mnożymy przez $4$'
+    why: 'Wyznaczamy pole w jednostkach kwadratowych układu współrzędnych.'
+  - eq: 'P = 4{,}5 \cdot 4 = 18'
+result: 'Czworokąt $ABCD$ jest **trapezem prostokątnym** o obwodzie **$18$** i polu **$18$**.'
 ```
 
 ```reveal
 title: Zadanie 4 – linka masztu pod kątem 45°
 prompt: 'Napięta stalowa linka o długości $12\ \text{m}$ łączy szczyt pionowego masztu z ziemią i tworzy z poziomym podłożem kąt $45^\circ$. Oblicz dokładną i przybliżoną (do $0{,}1\ \text{m}$, $\sqrt{2} \approx 1{,}414$) wysokość masztu.'
 hint: 'Maszt, ziemia i linka tworzą trójkąt 45°–45°–90°, w którym linka ($12\ \text{m}$) jest przeciwprostokątną!'
-answer: 'Wysokość masztu to przyprostokątna trójkąta $45^\circ$–$45^\circ$–$90^\circ$ o przeciwprostokątnej $12\ \text{m}$: $h = \frac{12}{\sqrt{2}} = \frac{12\sqrt{2}}{2} = \mathbf{6\sqrt{2}\ \text{m}}$. W przybliżeniu: $6 \cdot 1{,}414 \approx 8{,}484 \approx \mathbf{8{,}5\ \text{m}}$.'
+steps:
+  - label: 'Krok 1 – Związek boków w trójkącie $45^\circ$–$45^\circ$–$90^\circ$'
+    text: 'Wysokość masztu $h$ jest przyprostokątną, a linka o długości $12\ \text{m}$ – przeciwprostokątną ($h\sqrt{2}$):'
+    eq: 'h\sqrt{2} = 12'
+    op: 'Dzielimy obie strony przez $\sqrt{2}$'
+    why: 'Wyznaczamy samą wysokość $h$ z równania.'
+  - eq: 'h = \frac{12}{\sqrt{2}}'
+    op: 'Usuwamy niewymierność z mianownika (mnożymy licznik i mianownik przez $\sqrt{2}$)'
+    why: 'Mnożenie przez $\frac{\sqrt{2}}{\sqrt{2}}$ daje w mianowniku liczbę całkowitą $2$ i pozwala skrócić ułamek.'
+  - eq: 'h = \frac{12\sqrt{2}}{2} = 6\sqrt{2}\ \text{m}'
+    op: 'Podstawiamy przybliżenie $\sqrt{2} \approx 1{,}414$ i zaokrąglamy do $0{,}1\ \text{m}$'
+    why: 'W zadaniu poproszono także o przybliżoną wysokość masztu.'
+  - label: 'Krok 2 – Wartość przybliżona'
+    eq: 'h \approx 6 \cdot 1{,}414 = 8{,}484\ \text{m} \approx 8{,}5\ \text{m}'
+result: 'Dokładna wysokość masztu wynosi **$6\sqrt{2}\ \text{m}$**, czyli w przybliżeniu **$8{,}5\ \text{m}$**.'
 ```
 
 ## Sprawdź się przed sprawdzianem
@@ -222,18 +304,48 @@ questions:
         feedback: 'We wzorze na pole trójkąta dzielimy iloczyn przyprostokątnych przez $2$: $\frac{8 \cdot 15}{2} = 60\ \text{cm}^2$.'
       - text: '$127{,}5\ \text{cm}^2$'
         feedback: 'Do pola trójkąta prostokątnego mnożymy dwie PRZYPROSTOKĄTNE ($8$ i $15$), nie przeciwprostokątną ($17$)!'
-    explanation: 'Druga przyprostokątna: $\sqrt{17^2 - 15^2} = \sqrt{289 - 225} = \sqrt{64} = 8\ \text{cm}$. Pole: $\frac{1}{2} \cdot 8 \cdot 15 = 60\ \text{cm}^2$.'
+    explanation: |
+      Najpierw z twierdzenia Pitagorasa obliczamy drugą przyprostokątną $b$:
+
+      $$
+      b = \sqrt{17^2 - 15^2}
+      $$
+
+      $$
+      b = \sqrt{289 - 225} = \sqrt{64}
+      $$
+
+      $$
+      b = 8\ \text{cm}
+      $$
+
+      Obliczamy pole trójkąta prostokątnego:
+
+      $$
+      P = \frac{1}{2} \cdot 8 \cdot 15 = 60\ \text{cm}^2
+      $$
   - question: 'Który trójkąt NIE jest prostokątny?'
     options:
       - text: 'Trójkąt o bokach $6\ \text{cm}$, $9\ \text{cm}$, $11\ \text{cm}$.'
         correct: true
       - text: 'Trójkąt o bokach $6\ \text{cm}$, $8\ \text{cm}$, $10\ \text{cm}$.'
-        feedback: '$6^2 + 8^2 = 36 + 64 = 100 = 10^2$ – ten trójkąt jest prostokątny.'
+        feedback: '$6^2 + 8^2 = 100$ oraz $10^2 = 100$ – ten trójkąt jest prostokątny.'
       - text: 'Trójkąt o bokach $5\ \text{cm}$, $12\ \text{cm}$, $13\ \text{cm}$.'
-        feedback: '$5^2 + 12^2 = 25 + 144 = 169 = 13^2$ – ten trójkąt jest prostokątny.'
+        feedback: '$5^2 + 12^2 = 169$ oraz $13^2 = 169$ – ten trójkąt jest prostokątny.'
       - text: 'Trójkąt o bokach $1\ \text{cm}$, $1\ \text{cm}$, $\sqrt{2}\ \text{cm}$.'
-        feedback: '$1^2 + 1^2 = 2 = (\sqrt{2})^2$ – to trójkąt $45^\circ$–$45^\circ$–$90^\circ$!'
-    explanation: 'Dla $6, 9, 11$ mamy $6^2 + 9^2 = 36 + 81 = 117 \neq 121 = 11^2$, więc ten trójkąt nie jest prostokątny.'
+        feedback: '$1^2 + 1^2 = 2$ oraz $(\sqrt{2})^2 = 2$ – to trójkąt $45^\circ$–$45^\circ$–$90^\circ$!'
+    explanation: |
+      Sprawdzamy twierdzenie odwrotne do twierdzenia Pitagorasa dla boków $6$, $9$ i $11$:
+
+      $$
+      6^2 + 9^2 = 36 + 81 = 117
+      $$
+
+      $$
+      11^2 = 121
+      $$
+
+      Ponieważ $117 \neq 121$, ten trójkąt nie jest prostokątny.
   - question: 'Trójkąt równoramienny ma podstawę $10\ \text{cm}$ i wysokość opuszczoną na podstawę równą $12\ \text{cm}$. Jaki jest obwód tego trójkąta?'
     options:
       - text: '$36\ \text{cm}$'
@@ -244,7 +356,22 @@ questions:
         feedback: '$26\ \text{cm}$ to suma samych ramion – pamiętaj o podstawie $10\ \text{cm}$!'
       - text: '$34\ \text{cm}$'
         feedback: 'Sprawdź długość ramienia: połowa podstawy to $5\ \text{cm}$, więc ramię ma $\sqrt{5^2 + 12^2} = 13\ \text{cm}$.'
-    explanation: 'Połowa podstawy to $5\ \text{cm}$, więc ramię wynosi $\sqrt{5^2 + 12^2} = 13\ \text{cm}$. Obwód: $10 + 13 + 13 = 36\ \text{cm}$.'
+    explanation: |
+      Wysokość dzieli podstawę na połowy po $5\ \text{cm}$. Obliczamy ramię z twierdzenia Pitagorasa:
+
+      $$
+      c = \sqrt{5^2 + 12^2} = \sqrt{169}
+      $$
+
+      $$
+      c = 13\ \text{cm}
+      $$
+
+      Dodajemy podstawę i dwa równe ramiona:
+
+      $$
+      \text{Obw} = 10 + 13 + 13 = 36\ \text{cm}
+      $$
   - question: 'Kwadrat ma pole $18\ \text{cm}^2$. Jaką długość ma przekątna tego kwadratu?'
     options:
       - text: '$6\ \text{cm}$'
@@ -252,10 +379,27 @@ questions:
       - text: '$3\sqrt{2}\ \text{cm}$'
         feedback: '$3\sqrt{2}\ \text{cm}$ to długość BOKU kwadratu! Przekątna to $3\sqrt{2} \cdot \sqrt{2} = 6\ \text{cm}$.'
       - text: '$9\ \text{cm}$'
-        feedback: 'Ze wzoru $P = \frac{d^2}{2}$ mamy $\frac{d^2}{2} = 18 \implies d^2 = 36 \implies d = 6\ \text{cm}$.'
+        feedback: 'Ze wzoru $P = \frac{d^2}{2}$ otrzymujemy $d^2 = 36$, więc przekątna ma długość $d = 6\ \text{cm}$.'
       - text: '$6\sqrt{2}\ \text{cm}$'
         feedback: 'Kwadrat o przekątnej $6\sqrt{2}\ \text{cm}$ miałby bok $6\ \text{cm}$ i pole $36\ \text{cm}^2$.'
-    explanation: 'Ze wzoru $P = \frac{d^2}{2}$: $\frac{d^2}{2} = 18 \implies d^2 = 36 \implies d = 6\ \text{cm}$.'
+    explanation: |
+      Korzystamy ze wzoru na pole kwadratu z przekątną ($P = \frac{d^2}{2}$):
+
+      $$
+      \frac{d^2}{2} = 18
+      $$
+
+      Mnożymy obie strony przez $2$:
+
+      $$
+      d^2 = 36
+      $$
+
+      Wyciągamy pierwiastek ($d > 0$):
+
+      $$
+      d = 6\ \text{cm}
+      $$
   - question: 'Trójkąt równoboczny ma wysokość równą $6\sqrt{3}\ \text{cm}$. Jakie jest jego pole?'
     options:
       - text: '$36\sqrt{3}\ \text{cm}^2$'
@@ -266,7 +410,26 @@ questions:
         feedback: 'W polu trójkąta dzielimy przez $2$: $P = \frac{1}{2} \cdot 12 \cdot 6\sqrt{3} = 36\sqrt{3}\ \text{cm}^2$.'
       - text: '$12\sqrt{3}\ \text{cm}^2$'
         feedback: 'Wyznacz najpierw bok $a = 12\ \text{cm}$, a potem wstaw do $P = \frac{a^2\sqrt{3}}{4}$.'
-    explanation: 'Z równości $\frac{a\sqrt{3}}{2} = 6\sqrt{3}$ dostajemy $a = 12\ \text{cm}$. Pole: $\frac{12^2\sqrt{3}}{4} = \frac{144\sqrt{3}}{4} = 36\sqrt{3}\ \text{cm}^2$.'
+    explanation: |
+      Ze wzoru na wysokość trójkąta równobocznego wyznaczamy bok $a$:
+
+      $$
+      \frac{a\sqrt{3}}{2} = 6\sqrt{3}
+      $$
+
+      $$
+      a = 12\ \text{cm}
+      $$
+
+      Obliczamy pole trójkąta:
+
+      $$
+      P = \frac{12^2\sqrt{3}}{4} = \frac{144\sqrt{3}}{4}
+      $$
+
+      $$
+      P = 36\sqrt{3}\ \text{cm}^2
+      $$
   - question: 'W układzie współrzędnych dane są punkty $K = (-4, 1)$ i $L = (4, 7)$. Jaka jest długość odcinka $KL$?'
     options:
       - text: '$10$'
@@ -277,7 +440,26 @@ questions:
         feedback: 'Zwróć uwagę na ujemną pierwszą współrzędną $K$: od $-4$ do $4$ jest $8$ jednostek, nie $0$!'
       - text: '$\sqrt{28}$'
         feedback: 'Kwadraty przesunięć $\Delta x = 8$ i $\Delta y = 6$ dodajemy: $\sqrt{64 + 36} = 10$.'
-    explanation: 'Mamy $\Delta x = 4 - (-4) = 8$ oraz $\Delta y = 7 - 1 = 6$, stąd $\lvert KL \rvert = \sqrt{8^2 + 6^2} = \sqrt{100} = 10$.'
+    explanation: |
+      Wyznaczamy przesunięcia po kratkach w poziomie i w pionie:
+
+      $$
+      \Delta x = 4 - (-4) = 8
+      $$
+
+      $$
+      \Delta y = 7 - 1 = 6
+      $$
+
+      Obliczamy długość odcinka $KL$ z twierdzenia Pitagorasa:
+
+      $$
+      \lvert KL \rvert = \sqrt{8^2 + 6^2} = \sqrt{100}
+      $$
+
+      $$
+      \lvert KL \rvert = 10
+      $$
 ```
 
 ## Podsumowanie przed sprawdzianem

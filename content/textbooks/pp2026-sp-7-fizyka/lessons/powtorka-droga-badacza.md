@@ -89,14 +89,43 @@ answer: '**Pytanie:** czy wysokość odbicia piłki zależy od rodzaju podłoża
 ```reveal
 title: Zadanie 2 – działka elementarna
 prompt: 'Na siłomierzu między liczbami 1 N i 2 N jest 10 odstępów. Ile wynosi działka elementarna? Zakres siłomierza to 5 N. Czy można nim zmierzyć siłę 8 N?'
-answer: 'Działka: $(2\ \text{N} - 1\ \text{N}) : 10 = 0{,}1\ \text{N}$. Siły 8 N zmierzyć nie można – jest większa niż zakres (5 N). Można by uszkodzić sprężynę.'
+steps:
+  - label: 'Krok 1 – Różnica między sąsiednimi opisanymi kreskami'
+    eq: '2\ \text{N} - 1\ \text{N} = 1\ \text{N}'
+    op: 'Dzielimy tę różnicę przez liczbę odstępów ($10$)'
+    why: 'Między kreskami $1\ \text{N}$ i $2\ \text{N}$ znajduje się $10$ jednakowych odstępów – każdy z nich to jedna działka elementarna.'
+  - label: 'Krok 2 – Wartość działki elementarnej'
+    eq: '1\ \text{N} : 10 = 0{,}1\ \text{N}'
+    note: 'Porównanie z zakresem: siła $8\ \text{N}$ przekracza zakres siłomierza ($5\ \text{N}$), więc można by uszkodzić jego sprężynę.'
+result: 'Działka elementarna wynosi **$0{,}1\ \text{N}$**. Siły **$8\ \text{N}$** zmierzyć tym siłomierzem nie można, bo przekracza jego zakres ($5\ \text{N}$).'
 ```
 
 ```reveal
 title: Zadanie 3 – seria pomiarów
 prompt: 'Czas 10 wahnięć wahadła zmierzono 4 razy: 14,1 s; 14,4 s; 14,2 s; 14,3 s. Oblicz średni czas 10 wahnięć i okres wahadła. Oszacuj niepewność czasu 10 wahnięć.'
 hint: Najpierw średnia z czterech wyników, potem podziel ją przez 10.
-answer: 'Średnia: $(14{,}1 + 14{,}4 + 14{,}2 + 14{,}3)\ \text{s} : 4 = 57{,}0\ \text{s} : 4 = 14{,}25\ \text{s}$. Okres: $14{,}25\ \text{s} : 10 \approx 1{,}43\ \text{s}$. Niepewność czasu 10 wahnięć: $(14{,}4 - 14{,}1)\ \text{s} : 2 = 0{,}15\ \text{s}$, a niepewność okresu – dziesięć razy mniejsza, ok. 0,02 s.'
+steps:
+  - label: 'Krok 1 – Suma czterech pomiarów czasu $10$ wahnięć'
+    eq: '14{,}1\ \text{s} + 14{,}4\ \text{s} + 14{,}2\ \text{s} + 14{,}3\ \text{s} = 57{,}0\ \text{s}'
+    op: 'Dzielimy sumę przez liczbę pomiarów ($4$)'
+    why: 'Średnia arytmetyczna z serii czterech pomiarów zmniejsza wpływ przypadkowych pomyłek stopera.'
+  - label: 'Krok 2 – Średni czas $10$ wahnięć'
+    eq: 't = 57{,}0\ \text{s} : 4 = 14{,}25\ \text{s}'
+    op: 'Dzielimy średni czas przez $10$, aby uzyskać okres jednego wahnięcia'
+    why: 'Zmierzyliśmy czas $10$ pełnych wahnięć naraz, więc jedno wahnięcie trwa dziesięć razy krócej.'
+  - label: 'Krok 3 – Okres wahadła'
+    eq: 'T = 14{,}25\ \text{s} : 10 \approx 1{,}43\ \text{s}'
+    note: 'Dokładny iloraz wynosi $1{,}425\ \text{s}$, po zaokrągleniu do setnych sekundy to $1{,}43\ \text{s}$.'
+    op: 'Obliczamy rozrzut wyników czasu $10$ wahnięć'
+    why: 'Odejmujemy najmniejszy wynik ($14{,}1\ \text{s}$) od największego ($14{,}4\ \text{s}$), żeby oszacować niepewność.'
+  - label: 'Krok 4 – Rozrzut wyników'
+    eq: '14{,}4\ \text{s} - 14{,}1\ \text{s} = 0{,}3\ \text{s}'
+    op: 'Dzielimy rozrzut przez $2$'
+    why: 'Niepewność pomiaru szacujemy jako połowę rozrzutu całej serii.'
+  - label: 'Krok 5 – Niepewność czasu $10$ wahnięć'
+    eq: '0{,}3\ \text{s} : 2 = 0{,}15\ \text{s}'
+    note: 'Niepewność okresu jest dziesięć razy mniejsza: $0{,}15\ \text{s} : 10 = 0{,}015\ \text{s}$ (czyli ok. $0{,}02\ \text{s}$).'
+result: 'Średni czas $10$ wahnięć wynosi **$14{,}25\ \text{s}$** z niepewnością **$0{,}15\ \text{s}$**, a okres wahadła to ok. **$1{,}43\ \text{s}$** (niepewność ok. **$0{,}02\ \text{s}$**).'
 ```
 
 ```reveal
@@ -160,6 +189,18 @@ questions:
       - text: 9,6 s
         feedback: To suma – podziel ją przez 3.
       - text: 3,4 s
+    explanation: |
+      Najpierw dodajemy wszystkie trzy wyniki:
+
+      $$
+      3{,}2\ \text{s} + 3{,}4\ \text{s} + 3{,}0\ \text{s} = 9{,}6\ \text{s}
+      $$
+
+      Następnie dzielimy sumę przez liczbę pomiarów ($3$):
+
+      $$
+      9{,}6\ \text{s} : 3 = 3{,}2\ \text{s}
+      $$
   - question: Zaznacz wszystkie części notatki z doświadczenia.
     multiple: true
     options:

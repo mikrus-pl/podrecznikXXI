@@ -81,12 +81,26 @@ text: 'Wyznaczyć wskazaną wielkość (literę) ze wzoru to tak przekształcić
 
 Kiedy szukana litera jest pomnożona przez inną literę, po prostu **cofamy mnożenie za pomocą dzielenia** (zakładamy, że wszystkie wielkości fizyczne i geometryczne są dodatnie, więc nie dzielimy przez zero):
 
-- Ze wzoru na drogę $s = v \cdot t$ chcemy wyznaczyć **czas $t$**. Przy $t$ przeszkadza mnożenie przez $v$ – dzielimy obie strony przez $v$:
-  $$s = v \cdot t \quad \Big| : v \qquad \implies \qquad t = \frac{s}{v}$$
-- Ze wzoru na siłę $F = m \cdot a$ wyznaczamy **przyspieszenie $a$** – dzielimy obie strony przez $m$:
-  $$F = m \cdot a \quad \Big| : m \qquad \implies \qquad a = \frac{F}{m}$$
-- Ze wzoru $U = I \cdot R$ (prawo Ohma) wyznaczamy **opór $R$** – dzielimy obie strony przez $I$:
-  $$U = I \cdot R \quad \Big| : I \qquad \implies \qquad R = \frac{U}{I}$$
+```derivation
+title: 'Cofanie mnożenia – trzy klasyczne wzory z fizyki'
+steps:
+  - label: 'Droga: $s = v \cdot t$ – wyznaczamy czas $t$'
+    eq: 's = v \cdot t'
+    op: 'Dzielimy obie strony przez $v$ i zamieniamy strony miejscami'
+    why: 'Przy czasie $t$ stoi mnożenie przez prędkość $v$, więc dzielenie przez $v$ zostawia samo $t$.'
+  - eq: 't = \frac{s}{v}'
+  - label: 'Siła: $F = m \cdot a$ – wyznaczamy przyspieszenie $a$'
+    eq: 'F = m \cdot a'
+    op: 'Dzielimy obie strony przez $m$ i zamieniamy strony miejscami'
+    why: 'Cofamy mnożenie przez masę $m$, aby wyznaczyć samo przyspieszenie $a$.'
+  - eq: 'a = \frac{F}{m}'
+  - label: 'Prawo Ohma: $U = I \cdot R$ – wyznaczamy opór $R$'
+    eq: 'U = I \cdot R'
+    op: 'Dzielimy obie strony przez $I$ i zamieniamy strony miejscami'
+    why: 'Cofamy mnożenie przez natężenie prądu $I$, aby otrzymać sam opór $R$.'
+  - eq: 'R = \frac{U}{I}'
+result: 'Za każdym razem wykonujemy dokładnie to samo działanie odwrotne po obu stronach równości.'
+```
 
 ## Przypadek 2: Gdy szukana litera siedzi w MIANOWNIKU! (d = m / V)
 
@@ -166,9 +180,21 @@ steps:
 done: Litera wyciągnięta z mianownika w dwóch ruchach!
 ```
 
-Dokładnie tak samo wyznaczamy masę roztworu $m_r$ z chemicznego wzoru na stężenie procentowe $c_p = \frac{m_s}{m_r} \cdot 100\%$:
-1. Mnożymy obie strony przez $m_r$: $c_p \cdot m_r = m_s \cdot 100\%$.
-2. Dzielimy obie strony przez $c_p$: $m_r = \frac{m_s \cdot 100\%}{c_p}$.
+Dokładnie tak samo wyznaczamy masę roztworu $m_r$ z chemicznego wzoru na stężenie procentowe:
+
+```derivation
+title: 'Stężenie procentowe – wyznaczanie masy roztworu mᵣ z mianownika'
+steps:
+  - label: 'Wzór wyjściowy'
+    eq: 'c_p = \frac{m_s}{m_r} \cdot 100\%'
+    op: 'Mnożymy obie strony przez mianownik $m_r$'
+    why: 'Szukana masa roztworu $m_r$ stoi w mianowniku – najpierw wyciągamy ją na górę, aby skróciła się po prawej stronie.'
+  - eq: 'c_p \cdot m_r = m_s \cdot 100\%'
+    op: 'Dzielimy obie strony przez $c_p$'
+    why: 'Przy $m_r$ zostało już tylko mnożenie przez $c_p$, więc cofamy je dzieleniem.'
+  - eq: 'm_r = \frac{m_s \cdot 100\%}{c_p}'
+result: 'Gotowy wzór na masę roztworu to **$m_r = \frac{m_s \cdot 100\%}{c_p}$**.'
+```
 
 ## Przypadek 3: Wzory geometryczne z ułamkami i nawiasami
 
@@ -228,26 +254,46 @@ parts:
 
 ### Pole trójkąta: P = (a · h) / 2 – wyznacz wysokość h
 
-1. Najpierw pozbywamy się ułamka – mnożymy obie strony przez $2$:
-   $$2P = a \cdot h$$
-2. Teraz dzielimy obie strony przez $a$:
-   $$h = \frac{2P}{a}$$
+```derivation
+title: 'Pole trójkąta – wyznaczamy wysokość h'
+steps:
+  - label: 'Wzór wyjściowy'
+    eq: 'P = \frac{a \cdot h}{2}'
+    op: 'Mnożymy obie strony przez $2$'
+    why: 'Najpierw pozbywamy się ułamka – dwójka w mianowniku skraca się po prawej stronie.'
+  - eq: '2P = a \cdot h'
+    op: 'Dzielimy obie strony przez $a$ i zamieniamy strony'
+    why: 'Cofamy mnożenie przez podstawę $a$, dzięki czemu wysokość $h$ zostaje sama.'
+  - eq: 'h = \frac{2P}{a}'
+result: 'Wysokość trójkąta wyznaczamy ze wzoru **$h = \frac{2P}{a}$**.'
+```
 
 ### Pole trapezu: P = (a + b) · h / 2 – wyznacz wysokość h oraz podstawę a
 
 Zobacz, jak w trzech czystych krokach docieramy aż do litery $a$ ukrytej w środku nawiasu:
-1. Pozbywamy się mianownika (mnożymy obie strony przez $2$):
-   $$2P = (a + b)h$$
-   *(Gdybyśmy szukali wysokości **$h$**, już w tym miejscu podzielilibyśmy przez cały nawias $(a + b)$ i otrzymali $h = \frac{2P}{a + b}$!)*
-2. Aby uwolnić nawias $(a + b)$, dzielimy obie strony przez $h$:
-   $$\frac{2P}{h} = a + b$$
-3. Teraz odejmujemy $b$ od obu stron i mamy wyznaczone $a$:
-   $$a = \frac{2P}{h} - b$$
+
+```derivation
+title: 'Pole trapezu – wyznaczamy podstawę a (oraz wysokość h)'
+steps:
+  - label: 'Wzór wyjściowy'
+    eq: 'P = \frac{(a + b)h}{2}'
+    op: 'Mnożymy obie strony przez $2$'
+    why: 'Pozbywamy się mianownika, bo dzielenie przez $2$ jest najbardziej zewnętrznym działaniem.'
+  - eq: '2P = (a + b)h'
+    note: 'Gdybyśmy szukali wysokości **$h$**, już w tym miejscu podzielilibyśmy obie strony przez cały nawias $(a + b)$ i otrzymali $h = \frac{2P}{a + b}$!'
+    op: 'Dzielimy obie strony przez $h$'
+    why: 'Zdejmujemy mnożenie poza nawiasem, aby uwolnić sumę $a + b$.'
+  - eq: '\frac{2P}{h} = a + b'
+    op: 'Odejmujemy $b$ od obu stron i zamieniamy strony'
+    why: 'Cofamy dodawanie $b$, dzięki czemu podstawa $a$ zostaje zupełnie sama.'
+  - eq: 'a = \frac{2P}{h} - b'
+result: 'Gotowe wzory z pola trapezu: **$h = \frac{2P}{a + b}$** oraz **$a = \frac{2P}{h} - b$**.'
+```
 
 ```callout
 kind: wskazowka
 title: Dwusekundowy test liczbowy – niezawodny wykrywacz błędów!
-text: 'Jak sprawdzić, czy nowy wzór jest bezbłędny? Wstaw dowolne proste liczby do wzoru początkowego i zobacz, czy nowy wzór odda właściwą liczbę! Dla trapezu weźmy $a = 5$, $b = 3$, $h = 4$: pole wynosi $P = \frac{(5 + 3) \cdot 4}{2} = 16$. Teraz sprawdzamy nasz nowy wzór na $a$: $a = \frac{2 \cdot 16}{4} - 3 = 8 - 3 = 5$. Wróciła dokładnie piątka!'
+text: 'Jak sprawdzić, czy nowy wzór jest bezbłędny? Wstaw dowolne proste liczby do wzoru początkowego i zobacz, czy nowy wzór odda właściwą liczbę! Dla trapezu weźmy $a = 5$, $b = 3$, $h = 4$: pole wynosi $P = \frac{(5 + 3) \cdot 4}{2} = 16$. Teraz sprawdzamy nasz nowy wzór na $a$: $\frac{2 \cdot 16}{4} - 3 = 8 - 3$, czyli $a = 5$. Wróciła dokładnie piątka!'
 ```
 
 | Wzór początkowy | Szukana litera | Przekształcenie krok po kroku | Gotowy wzór |
@@ -289,14 +335,62 @@ pairs:
 title: 'Zadanie 1 – fizyka, geometria i chemia w praktyce'
 prompt: 'Wyznacz wskazaną wielkość z każdego wzoru (wszystkie zmienne są dodatnie): a) $P = \frac{W}{t}$ (wzór na moc) – wyznacz czas $t$, b) $V = a \cdot b \cdot c$ (objętość prostopadłościanu) – wyznacz $c$, c) $Ob = 2a + b$ (obwód trójkąta równoramiennego) – wyznacz ramię $a$.'
 hint: 'W a) szukane $t$ jest w mianowniku – zacznij od pomnożenia obu stron przez $t$! W c) najpierw odejmij $b$, a dopiero na końcu podziel przez $2$.'
-answer: 'a) Mnożymy przez $t$: $P \cdot t = W$, dzielimy przez $P$: $\mathbf{t = \frac{W}{P}}$. b) Dzielimy obie strony przez $a \cdot b$: $\mathbf{c = \frac{V}{ab}}$. c) Odejmujemy $b$: $Ob - b = 2a$, dzielimy przez $2$: $\mathbf{a = \frac{Ob - b}{2}}$.'
+steps:
+  - label: 'Podpunkt a) – Wyznaczamy czas $t$ ze wzoru $P = \frac{W}{t}$'
+    eq: 'P = \frac{W}{t}'
+    op: 'Mnożymy obie strony przez mianownik $t$'
+    why: 'Szukany czas $t$ siedzi w mianowniku – najpierw wyciągamy go do licznika.'
+  - eq: 'P \cdot t = W'
+    op: 'Dzielimy obie strony przez $P$'
+    why: 'Cofamy mnożenie przez moc $P$, aby zostało samo $t$.'
+  - eq: 't = \frac{W}{P}'
+  - label: 'Podpunkt b) – Wyznaczamy $c$ ze wzoru $V = a \cdot b \cdot c$'
+    eq: 'V = a \cdot b \cdot c'
+    op: 'Dzielimy obie strony przez iloczyn $a \cdot b$'
+    why: 'Przy $c$ stoi mnożenie przez $a$ oraz $b$, więc możemy podzielić od razu przez $ab$.'
+  - eq: 'c = \frac{V}{ab}'
+  - label: 'Podpunkt c) – Wyznaczamy ramię $a$ ze wzoru $Ob = 2a + b$'
+    eq: 'Ob = 2a + b'
+    op: 'Odejmujemy $b$ od obu stron'
+    why: 'Zaczynamy od cofnięcia najbardziej zewnętrznego działania, czyli dodawania $b$.'
+  - eq: 'Ob - b = 2a'
+    op: 'Dzielimy obie strony przez $2$ i zamieniamy strony'
+    why: 'Dwójka dzieli całą lewą stronę, czyli całą różnicę $Ob - b$.'
+  - eq: 'a = \frac{Ob - b}{2}'
+result: '**Odpowiedź:** a) **$t = \frac{W}{P}$**, b) **$c = \frac{V}{ab}$**, c) **$a = \frac{Ob - b}{2}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – wzór i natychmiastowe obliczenie
 prompt: 'Trapez ma pole $P = 36\ \text{cm}^2$, wysokość $h = 6\ \text{cm}$ oraz jedną z podstaw równą $b = 5\ \text{cm}$. Wyznacz ze wzoru $P = \frac{(a + b)h}{2}$ drugą podstawę $a$, a następnie oblicz jej długość.'
 hint: 'Skorzystaj ze wzoru $a = \frac{2P}{h} - b$ i podstaw dane z zadania!'
-answer: 'Przekształcamy: $2P = (a + b)h \implies \frac{2P}{h} = a + b \implies \mathbf{a = \frac{2P}{h} - b}$. Podstawiamy liczby: $a = \frac{2 \cdot 36}{6} - 5 = \frac{72}{6} - 5 = 12 - 5 = \mathbf{7\ \text{cm}}$. Sprawdzenie: $P = \frac{(7 + 5) \cdot 6}{2} = \frac{12 \cdot 6}{2} = 36\ \text{cm}^2$.'
+steps:
+  - label: 'Krok 1 – Przekształcenie wzoru na pole trapezu'
+    eq: 'P = \frac{(a + b)h}{2}'
+    op: 'Mnożymy obie strony przez $2$'
+    why: 'Pozbywamy się ułamka z prawej strony wzoru.'
+  - eq: '2P = (a + b)h'
+    op: 'Dzielimy obie strony przez $h$'
+    why: 'Uwalniamy sumę podstaw $(a + b)$ z mnożenia przez wysokość.'
+  - eq: '\frac{2P}{h} = a + b'
+    op: 'Odejmujemy $b$ od obu stron i zamieniamy strony'
+    why: 'Otrzymujemy gotowy wzór na szukaną podstawę $a$.'
+  - eq: 'a = \frac{2P}{h} - b'
+    op: 'Podstawiamy liczby z zadania: $P = 36$, $h = 6$, $b = 5$'
+    why: 'Teraz możemy od razu policzyć konkretną długość podstawy $a$.'
+  - label: 'Krok 2 – Obliczenie długości podstawy $a$'
+    eq: 'a = \frac{2 \cdot 36}{6} - 5'
+    op: 'Obliczamy iloczyn w liczniku ($2 \cdot 36$)'
+    why: 'Najpierw porządkujemy licznik ułamka.'
+  - eq: 'a = \frac{72}{6} - 5'
+    op: 'Dzielimy $72$ przez $6$'
+    why: 'Kreska ułamkowa zastępuje znak dzielenia: $72 : 6 = 12$.'
+  - eq: 'a = 12 - 5'
+    op: 'Odejmujemy $5$'
+    why: 'Wykonujemy ostatnie działanie.'
+  - eq: 'a = 7\ \text{cm}'
+    note: 'Sprawdzenie: dla podstaw $7\ \text{cm}$ i $5\ \text{cm}$ oraz wysokości $6\ \text{cm}$ pole wynosi $\frac{12 \cdot 6}{2} = 36\ \text{cm}^2$ – zgadza się!'
+result: '**Odpowiedź:** Wzór na drugą podstawę to **$a = \frac{2P}{h} - b$**, a jej długość wynosi **$7\ \text{cm}$**.'
 ```
 
 ## Sprawdź się

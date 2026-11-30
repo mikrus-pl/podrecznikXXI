@@ -152,26 +152,60 @@ pairs:
 title: Zadanie treningowe 1 – komplet obliczeń w ostrosłupie czworokątnym
 prompt: 'Ostrosłup prawidłowy czworokątny ma krawędź podstawy $a = 16\ \text{cm}$ i wysokość bryły $H = 6\ \text{cm}$. Oblicz wysokość ściany bocznej $h_b$, pole powierzchni całkowitej $P_c$ oraz objętość $V$ tego ostrosłupa.'
 hint: 'Zacznij od Trójkąta 1 z połową krawędzi podstawy $\frac{a}{2} = 8\ \text{cm}$ i wysokością $H = 6\ \text{cm}$.'
-answer: |
-  1. **Wysokość ściany bocznej $h_b$ (Trójkąt 1):**
-     $\frac{a}{2} = 8\ \text{cm}$, więc $h_b = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \mathbf{10\ \text{cm}}$.
-  2. **Pole podstawy i pole boczne:**
-     $P_p = 16^2 = 256\ \text{cm}^2$, a $P_b = 4 \cdot \frac{16 \cdot 10}{2} = 320\ \text{cm}^2$.
-  3. **Pole powierzchni całkowitej:**
-     $P_c = 256 + 320 = \mathbf{576\ \text{cm}^2}$.
-  4. **Objętość:**
-     $V = \frac{1}{3} \cdot 256 \cdot 6 = 256 \cdot 2 = \mathbf{512\ \text{cm}^3}$.
+steps:
+  - label: 'Krok 1 – Wysokość ściany bocznej $h_b$ (Trójkąt 1)'
+    text: 'W Trójkącie 1 przyprostokątnymi są połowa krawędzi podstawy ($\frac{a}{2} = 8\ \text{cm}$) i wysokość bryły ($H = 6\ \text{cm}$):'
+    eq: 'h_b = \sqrt{6^2 + 8^2}'
+    op: 'Podnosimy przyprostokątne do kwadratu i dodajemy'
+    why: 'Wysokość ściany bocznej $h_b$ leży naprzeciw kąta prostego, więc jest przeciwprostokątną.'
+  - eq: 'h_b = \sqrt{36 + 64} = \sqrt{100}'
+    op: 'Wyciągamy pierwiastek z $100$'
+    why: 'Otrzymujemy dokładną wysokość ściany bocznej (kontrola: $h_b = 10 > H = 6$).'
+  - eq: 'h_b = 10\ \text{cm}'
+    op: 'Obliczamy pole kwadratowej podstawy ($P_p = a^2$)'
+    why: 'Pole podstawy wykorzystamy przy obliczaniu zarówno pola całkowitego, jak i objętości.'
+  - label: 'Krok 2 – Pole podstawy i pole boczne'
+    eq: 'P_p = 16^2 = 256\ \text{cm}^2'
+    op: 'Obliczamy pole czterech trójkątnych ścian bocznych'
+    why: 'Każda ściana boczna to trójkąt równoramienny o podstawie $16\ \text{cm}$ i wysokości $h_b = 10\ \text{cm}$.'
+  - eq: 'P_b = 4 \cdot \frac{16 \cdot 10}{2} = 320\ \text{cm}^2'
+    op: 'Dodajemy pole jednej podstawy i pole boczne ($P_c = P_p + P_b$)'
+    why: 'Ostrosłup ma tylko jedną podstawę, więc dodajemy $P_p$ dokładnie raz.'
+  - label: 'Krok 3 – Pole powierzchni całkowitej'
+    eq: 'P_c = 256 + 320 = 576\ \text{cm}^2'
+    op: 'Wstawiamy $P_p = 256\ \text{cm}^2$ i wysokość bryły $H = 6\ \text{cm}$ do wzoru na objętość'
+    why: 'We wzorze na objętość ostrosłupa ($V = \frac{1}{3} P_p \cdot H$) zawsze bierzemy pionową wysokość $H$.'
+  - label: 'Krok 4 – Objętość ostrosłupa'
+    eq: 'V = \frac{1}{3} \cdot 256 \cdot 6'
+    op: 'Skracamy $6$ z trójką w mianowniku ($6 : 3 = 2$) i mnożymy przez $256$'
+    why: 'Skrócenie ułamka od razu sprowadza rachunek do podwojenia liczby $256$.'
+  - eq: 'V = 256 \cdot 2 = 512\ \text{cm}^3'
+result: 'Wysokość ściany bocznej wynosi **$10\ \text{cm}$**, pole całkowite to **$576\ \text{cm}^2$**, a objętość wynosi **$512\ \text{cm}^3$**.'
 ```
 
 ```reveal
 title: Zadanie treningowe 2 – zadanie odwrotne z czworościanem foremnym
 prompt: 'Pole powierzchni całkowitej czworościanu foremnego wynosi $36\sqrt{3}\ \text{cm}^2$. Oblicz długość krawędzi $a$, wysokość ściany bocznej $h_b$ oraz sumę długości wszystkich krawędzi tej bryły.'
 hint: 'Porównaj podane pole ze wzorem $P_c = a^2\sqrt{3}$. Ile krawędzi ma czworościan foremny?'
-answer: |
-  1. Ze wzoru $P_c = a^2\sqrt{3}$ mamy: $a^2\sqrt{3} = 36\sqrt{3} \Rightarrow a^2 = 36 \Rightarrow \mathbf{a = 6\ \text{cm}}$.
-  2. Wysokość ściany bocznej (trójkąta równobocznego o boku $6\ \text{cm}$):
-     $h_b = \frac{6\sqrt{3}}{2} = \mathbf{3\sqrt{3}\ \text{cm}}$.
-  3. Czworościan ma $6$ jednakowych krawędzi, więc ich suma wynosi $6 \cdot 6 = \mathbf{36\ \text{cm}}$.
+steps:
+  - label: 'Krok 1 – Długość krawędzi $a$'
+    text: 'Porównujemy dane pole ze wzorem na pole całkowite czworościanu foremnego ($P_c = a^2\sqrt{3}$):'
+    eq: 'a^2\sqrt{3} = 36\sqrt{3}'
+    op: 'Dzielimy obie strony równania przez $\sqrt{3}$'
+    why: 'Pierwiastek skraca się po obu stronach i zostaje proste równanie na $a^2$.'
+  - eq: 'a^2 = 36'
+    op: 'Wyciągamy pierwiastek kwadratowy ($a > 0$)'
+    why: 'Długość krawędzi jest dodatnia, a $6^2 = 36$.'
+  - eq: 'a = 6\ \text{cm}'
+    op: 'Obliczamy wysokość ściany bocznej ze wzoru $h = \frac{a\sqrt{3}}{2}$'
+    why: 'Każda ściana czworościanu foremnego jest trójkątem równobocznym o boku $a = 6\ \text{cm}$.'
+  - label: 'Krok 2 – Wysokość ściany bocznej $h_b$'
+    eq: 'h_b = \frac{6\sqrt{3}}{2} = 3\sqrt{3}\ \text{cm}'
+    op: 'Mnożymy długość jednej krawędzi przez liczbę wszystkich krawędzi ($6$)'
+    why: 'Czworościan foremny ma $3$ krawędzie w podstawie i $3$ boczne – łącznie $6$ równych krawędzi.'
+  - label: 'Krok 3 – Suma długości wszystkich krawędzi'
+    eq: '6 \cdot 6\ \text{cm} = 36\ \text{cm}'
+result: 'Krawędź czworościanu ma długość **$6\ \text{cm}$**, wysokość ściany bocznej wynosi **$3\sqrt{3}\ \text{cm}$**, a suma wszystkich krawędzi to **$36\ \text{cm}$**.'
 ```
 
 ## Rozgrzewka przed sprawdzianem
@@ -211,7 +245,18 @@ questions:
         feedback: 'Podzielono przez 2 zamiast przez 3.'
       - text: '$29\ \text{cm}^3$'
         feedback: 'We wzorze na objętość mnożymy, a nie dodajemy!'
-    explanation: '$V = \frac{1}{3} \cdot 24 \cdot 5 = 8 \cdot 5 = 40\ \text{cm}^3$.'
+    explanation: |
+      Podstawiamy dane do wzoru na objętość ostrosłupa:
+
+      $$
+      V = \frac{1}{3} \cdot 24 \cdot 5
+      $$
+
+      Skracamy $24$ z trójką i mnożymy przez $5$:
+
+      $$
+      V = 8 \cdot 5 = 40\ \text{cm}^3
+      $$
   - question: 'Ostrosłup prawidłowy czworokątny ma krawędź podstawy 6 cm i krawędź boczną 5 cm. Ile wynosi pole jego powierzchni bocznej?'
     options:
       - text: '$48\ \text{cm}^2$'
@@ -222,7 +267,22 @@ questions:
         feedback: '$84\ \text{cm}^2$ to pole CAŁKOWITE ($36 + 48$), a pytanie dotyczy pola bocznego.'
       - text: '$12\ \text{cm}^2$'
         feedback: '$12\ \text{cm}^2$ to pole tylko jednej ściany bocznej – trzeba pomnożyć przez 4.'
-    explanation: 'Z Trójkąta 3: $h_b = \sqrt{5^2 - 3^2} = 4\ \text{cm}$. Pole boczne: $P_b = 4 \cdot \frac{6 \cdot 4}{2} = 48\ \text{cm}^2$.'
+    explanation: |
+      Z Trójkąta 3 na ścianie bocznej (połowa podstawy to $3\ \text{cm}$) obliczamy $h_b$:
+
+      $$
+      h_b = \sqrt{5^2 - 3^2} = \sqrt{16}
+      $$
+
+      $$
+      h_b = 4\ \text{cm}
+      $$
+
+      Obliczamy pole czterech trójkątnych ścian bocznych:
+
+      $$
+      P_b = 4 \cdot \frac{6 \cdot 4}{2} = 48\ \text{cm}^2
+      $$
   - question: 'Objętość ostrosłupa prawidłowego trójkątnego o krawędzi podstawy 4 cm i wysokości 9 cm wynosi:'
     options:
       - text: '$12\sqrt{3}\ \text{cm}^3$'
@@ -232,8 +292,19 @@ questions:
       - text: '$48\sqrt{3}\ \text{cm}^3$'
         feedback: 'Sprawdź pole trójkąta równobocznego: $P_p = \frac{16\sqrt{3}}{4} = 4\sqrt{3}\ \text{cm}^2$.'
       - text: '$6\sqrt{3}\ \text{cm}^3$'
-        feedback: 'Policz jeszcze raz: $\frac{1}{3} \cdot 4\sqrt{3} \cdot 9 = 4\sqrt{3} \cdot 3 = 12\sqrt{3}\ \text{cm}^3$.'
-    explanation: '$P_p = \frac{4^2\sqrt{3}}{4} = 4\sqrt{3}\ \text{cm}^2$, więc $V = \frac{1}{3} \cdot 4\sqrt{3} \cdot 9 = 12\sqrt{3}\ \text{cm}^3$.'
+        feedback: 'Po skróceniu $9$ z trójką dostajemy $4\sqrt{3} \cdot 3 = 12\sqrt{3}\ \text{cm}^3$.'
+    explanation: |
+      Najpierw obliczamy pole podstawy (trójkąta równobocznego o boku $4\ \text{cm}$):
+
+      $$
+      P_p = \frac{4^2\sqrt{3}}{4} = 4\sqrt{3}\ \text{cm}^2
+      $$
+
+      Podstawiamy pole podstawy i wysokość $H = 9\ \text{cm}$ do wzoru na objętość:
+
+      $$
+      V = \frac{1}{3} \cdot 4\sqrt{3} \cdot 9 = 12\sqrt{3}\ \text{cm}^3
+      $$
 ```
 
 ## Podsumowanie

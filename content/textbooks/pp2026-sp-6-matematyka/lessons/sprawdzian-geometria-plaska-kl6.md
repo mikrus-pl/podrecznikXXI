@@ -58,7 +58,18 @@ questions:
         feedback: '$128^\circ$ to suma OBU kątów przy podstawie – podziel jeszcze przez $2$!'
       - text: '$52^\circ$'
         feedback: 'Kąty przy podstawie są równe sobie, a nie kątowi między ramionami.'
-    explanation: 'Oba kąty przy podstawie mają razem $180^\circ - 52^\circ = 128^\circ$, więc każdy ma $128^\circ : 2 = 64^\circ$.'
+    explanation: |
+      Najpierw obliczamy sumę obu kątów przy podstawie:
+
+      $$
+      180^\circ - 52^\circ = 128^\circ
+      $$
+
+      Ponieważ kąty przy podstawie są równe, dzielimy przez $2$:
+
+      $$
+      128^\circ : 2 = 64^\circ
+      $$
   - question: 'Zadanie 4. W trapezie równoramiennym kąt rozwarty przy krótszej podstawie ma $118^\circ$. Jaką miarę ma kąt ostry przy dłuższej podstawie?'
     options:
       - text: '$62^\circ$'
@@ -91,7 +102,14 @@ questions:
         feedback: 'Punkt $A$ leży w odległości $6\ \text{cm} < 7\ \text{cm}$, czyli wewnątrz koła, a nie na brzegu.'
       - text: 'Punkt $B$ należy tylko do okręgu, a nie należy do koła.'
         feedback: 'Brzeg należy również do koła – każdy punkt okręgu należy także do koła.'
-    explanation: 'Promień wynosi $r = 14 : 2 = 7\ \text{cm}$. Ponieważ $6 < 7$, punkt $A$ należy tylko do koła; ponieważ $7 = 7$, punkt $B$ należy i do okręgu, i do koła.'
+    explanation: |
+      Najpierw wyznaczamy promień koła i okręgu (połowę średnicy):
+
+      $$
+      r = 14 : 2 = 7\ \text{cm}
+      $$
+
+      Ponieważ $6 < 7$, punkt $A$ należy tylko do koła; ponieważ $7 = 7$, punkt $B$ leży na brzegu, więc należy i do okręgu, i do koła.
   - question: 'Zadanie 7. Gdzie w układzie współrzędnych leżą punkty $P = (-5, 3)$ oraz $Q = (0, -4)$?'
     options:
       - text: 'Punkt $P$ leży w II ćwiartce, a punkt $Q$ na osi $Y$ (nie należy do żadnej ćwiartki).'
@@ -114,7 +132,18 @@ questions:
         feedback: 'Dla punktu $C = (5, -4)$ mamy $x > 0$ i $y < 0$, czyli znaki $(+, -)$ – to IV ćwiartka, a nie III!'
       - text: 'Aby $ABCD$ był prostokątem, wierzchołek $D$ musi mieć współrzędne $(-3, -4)$.'
         correct: true
-    explanation: 'Długość $AB$: $5 - (-3) = 8$. Długość $BC$: $2 - (-4) = 6$. Punkt $C$ leży w IV ćwiartce. Czwarty wierzchołek prostokąta ma $x = -3$ (jak $A$) i $y = -4$ (jak $C$), czyli $D = (-3, -4)$.'
+    explanation: |
+      Obliczamy długości boków $AB$ i $BC$ (odejmowanie liczby ujemnej zamieniamy na dodawanie):
+
+      $$
+      AB = 5 - (-3) = 8
+      $$
+
+      $$
+      BC = 2 - (-4) = 6
+      $$
+
+      Punkt $C = (5, -4)$ ma znaki $(+, -)$, więc leży w IV ćwiartce. Czwarty wierzchołek prostokąta ma $x = -3$ (jak $A$) i $y = -4$ (jak $C$), czyli $D = (-3, -4)$.
 ```
 
 ## Część II – zadania otwarte (10 punktów)
@@ -125,46 +154,79 @@ Rozwiąż zadania starannie na kartce, wykonując pomocnicze szkice i pełne obl
 title: 'Zadanie otwarte 1 – kąty w równoległoboku (3 punkty)'
 prompt: 'W równoległoboku $ABCD$ kąt rozwarty jest o $40^\circ$ większy od kąta ostrego. Oblicz miary wszystkich czterech kątów tego równoległoboku i wykonaj sprawdzenie.'
 hint: 'W równoległoboku dwa sąsiednie kąty dają razem $180^\circ$. Zapisz równanie $\alpha + (\alpha + 40^\circ) = 180^\circ$.'
-answer: |-
-  - **Krok 1 – ułożenie równania (1 pkt):**
-    Oznaczmy kąt ostry przez $\alpha$, a kąt rozwarty przez $\alpha + 40^\circ$. Kąty przy jednym boku równoległoboku dają w sumie $180^\circ$:
-    $$\alpha + (\alpha + 40^\circ) = 180^\circ$$
-  - **Krok 2 – obliczenie kątów (1 pkt):**
-    $$2\alpha + 40^\circ = 180^\circ \quad \mid -40^\circ$$
-    $$2\alpha = 140^\circ \quad \mid :2$$
-    $$\alpha = 70^\circ$$
-    Kąt rozwarty wynosi $70^\circ + 40^\circ = 110^\circ$.
-  - **Krok 3 – pełna odpowiedź i sprawdzenie (1 pkt):**
-    Ponieważ przeciwległe kąty równoległoboku są równe, jego kąty wynoszą **$70^\circ$, $110^\circ$, $70^\circ$, $110^\circ$**.
-    Sprawdzenie: $70^\circ + 110^\circ + 70^\circ + 110^\circ = 360^\circ$ oraz $110^\circ - 70^\circ = 40^\circ$.
+steps:
+  - label: 'Krok 1 – Ułożenie równania (1 pkt)'
+    text: 'Oznaczmy kąt ostry przez $\alpha$, a kąt rozwarty przez $\alpha + 40^\circ$. Kąty przy jednym boku równoległoboku dają w sumie $180^\circ$:'
+    eq: '\alpha + (\alpha + 40^\circ) = 180^\circ'
+    op: 'Łączymy $\alpha + \alpha = 2\alpha$'
+    why: 'Upraszczamy lewą stronę, aby otrzymać proste równanie dwukrokowe.'
+  - label: 'Krok 2 – Obliczenie kąta ostrego (1 pkt)'
+    eq: '2\alpha + 40^\circ = 180^\circ'
+    op: 'Odejmujemy $40^\circ$ od obu stron ($\mid -40^\circ$)'
+    why: 'Oddzielamy $2\alpha$ od liczby $40^\circ$.'
+  - eq: '2\alpha = 140^\circ'
+    op: 'Dzielimy obie strony przez $2$ ($\mid :2$)'
+    why: 'Wyznaczamy miarę kąta ostrego $\alpha$.'
+  - eq: '\alpha = 70^\circ'
+    op: 'Obliczamy miarę kąta rozwartego ($\alpha + 40^\circ$)'
+    why: 'Kąt rozwarty jest o $40^\circ$ większy od kąta ostrego.'
+  - label: 'Krok 3 – Kąt rozwarty i sprawdzenie (1 pkt)'
+    eq: '70^\circ + 40^\circ = 110^\circ'
+    note: 'Sprawdzenie: $70^\circ + 110^\circ + 70^\circ + 110^\circ = 360^\circ$ oraz $110^\circ - 70^\circ = 40^\circ$.'
+result: 'Ponieważ przeciwległe kąty równoległoboku są równe, jego cztery kąty wynoszą **$70^\circ$, $110^\circ$, $70^\circ$, $110^\circ$**.'
 ```
 
 ```reveal
 title: 'Zadanie otwarte 2 – przecinające się okręgi i nierówność trójkąta (3 punkty)'
 prompt: 'Narysowano dwa okręgi o środkach $A$ i $B$ oraz promieniach $r_1 = 4\ \text{cm}$ i $r_2 = 6\ \text{cm}$. Środki $A$ i $B$ są oddalone od siebie o $8\ \text{cm}$, a okręgi przecinają się w punkcie $C$. a) Oblicz obwód trójkąta $ABC$ i określ jego rodzaj ze względu na boki. b) Czy te dwa okręgi mogłyby się przeciąć, gdyby odległość między ich środkami wynosiła $12\ \text{cm}$? Uzasadnij odpowiedź.'
 hint: 'Punkt $C$ leży na pierwszym okręgu (więc $AC = r_1$) oraz na drugim okręgu (więc $BC = r_2$). W podpunkcie b sprawdź sumę promieni!'
-answer: |-
-  - **Podpunkt a – boki, obwód i rodzaj trójkąta (2 pkt):**
-    Ponieważ punkt $C$ leży na obu okręgach, mamy $AC = r_1 = 4\ \text{cm}$ oraz $BC = r_2 = 6\ \text{cm}$, a z treści $AB = 8\ \text{cm}$.
-    Sprawdzenie nierówności trójkąta: $4 + 6 = 10 > 8$ (trójkąt istnieje).
-    Obwód: $4\ \text{cm} + 6\ \text{cm} + 8\ \text{cm} = \mathbf{18\ \text{cm}}$.
-    Wszystkie trzy boki mają różne długości, więc trójkąt $ABC$ jest **różnoboczny**.
-  - **Podpunkt b – uzasadnienie (1 pkt):**
-    **Nie**, okręgi nie mogłyby się przeciąć, ponieważ suma ich promieni wynosi $4\ \text{cm} + 6\ \text{cm} = 10\ \text{cm}$, a to jest mniej niż $12\ \text{cm}$ (nierówność trójkąta nie byłaby spełniona – między okręgami zostałaby przerwa o szerokości $2\ \text{cm}$).
+steps:
+  - label: 'Podpunkt a – Długości boków i warunek trójkąta'
+    text: 'Punkt $C$ leży na obu okręgach, więc $AC = r_1 = 4\ \text{cm}$ oraz $BC = r_2 = 6\ \text{cm}$, a z treści $AB = 8\ \text{cm}$. Sprawdzamy nierówność trójkąta:'
+    eq: '4 + 6 = 10 > 8'
+    note: 'Suma dwóch krótszych boków jest większa od najdłuższego, więc trójkąt istnieje.'
+    op: 'Dodajemy długości wszystkich trzech boków trójkąta $ABC$'
+    why: 'Obwód wielokąta to suma długości wszystkich jego boków.'
+  - label: 'Podpunkt a – Obwód i rodzaj trójkąta (2 pkt)'
+    eq: '4\ \text{cm} + 6\ \text{cm} + 8\ \text{cm} = 18\ \text{cm}'
+    note: 'Wszystkie trzy boki mają różne długości, więc trójkąt $ABC$ jest **różnoboczny**.'
+  - label: 'Podpunkt b – Porównanie sumy promieni z odległością środków (1 pkt)'
+    text: 'Sprawdzamy sumę promieni obu okręgów wobec nowej odległości $12\ \text{cm}$:'
+    eq: '4\ \text{cm} + 6\ \text{cm} = 10\ \text{cm} < 12\ \text{cm}'
+    note: 'Nierówność trójkąta nie byłaby spełniona – między okręgami zostałaby przerwa o szerokości $2\ \text{cm}$.'
+result: 'a) Obwód trójkąta $ABC$ wynosi **$18\ \text{cm}$**, a trójkąt jest **różnoboczny**. b) **Nie**, okręgi nie mogłyby się przeciąć, ponieważ suma ich promieni ($10\ \text{cm}$) jest mniejsza niż $12\ \text{cm}$.'
 ```
 
 ```reveal
 title: 'Zadanie otwarte 3 – prostokąt w układzie współrzędnych (4 punkty)'
 prompt: 'Dane są trzy wierzchołki prostokąta $KLMN$: $K = (-4, -3)$, $L = (2, -3)$, $M = (2, 5)$. a) Podaj współrzędne czwartego wierzchołka $N$ oraz wskaż, w której ćwiartce leży każdy z czterech wierzchołków. b) Oblicz długości boków $KL$ i $LM$ oraz obwód prostokąta $KLMN$.'
 hint: 'Punkt $N$ ma taką samą współrzędną $x$ jak punkt $K$ oraz taką samą współrzędną $y$ jak punkt $M$. Pamiętaj, że oba boki przechodzą przez zero!'
-answer: |-
-  - **Podpunkt a – wierzchołek N i ćwiartki (2 pkt):**
-    Wierzchołek $N$ leży nad $K$ ($x = -4$) i na poziomie $M$ ($y = 5$), więc **$N = (-4, 5)$** (1 pkt).
-    Ćwiartki (1 pkt): $K = (-4, -3)$ – **III ćwiartka**, $L = (2, -3)$ – **IV ćwiartka**, $M = (2, 5)$ – **I ćwiartka**, $N = (-4, 5)$ – **II ćwiartka**.
-  - **Podpunkt b – długości boków i obwód (2 pkt):**
-    Bok poziomy $KL$: $2 - (-4) = 2 + 4 = \mathbf{6}$ jednostek.
-    Bok pionowy $LM$: $5 - (-3) = 5 + 3 = \mathbf{8}$ jednostek (1 pkt za oba boki).
-    Obwód prostokąta: $2 \cdot (6 + 8) = 2 \cdot 14 = \mathbf{28}$ **jednostek** (1 pkt).
+steps:
+  - label: 'Podpunkt a – Czwarty wierzchołek N i ćwiartki (2 pkt)'
+    text: 'Wierzchołek $N$ leży nad $K$ ($x = -4$) i na poziomie $M$ ($y = 5$), więc:'
+    eq: 'N = (-4, 5)'
+    note: '1 pkt za współrzędne $N$ oraz 1 pkt za ćwiartki: $K = (-4, -3)$ – **III ćwiartka**, $L = (2, -3)$ – **IV ćwiartka**, $M = (2, 5)$ – **I ćwiartka**, $N = (-4, 5)$ – **II ćwiartka**.'
+  - label: 'Podpunkt b – Długość boku poziomego KL'
+    text: 'Odcinek $KL$ jest poziomy (wspólne $y = -3$), więc odejmujemy współrzędne $x$:'
+    eq: 'KL = 2 - (-4)'
+    op: 'Zamieniamy odejmowanie liczby ujemnej na dodawanie'
+    why: 'Odcinek przechodzi przez zero, więc dodajemy odległości po obu stronach osi $Y$.'
+  - eq: 'KL = 2 + 4 = 6'
+    op: 'Obliczamy długość boku pionowego $LM$ (wspólne $x = 2$)'
+    why: 'Do obwodu prostokąta potrzebujemy długości obu sąsiednich boków.'
+  - label: 'Podpunkt b – Długość boku pionowego LM (1 pkt za oba boki)'
+    eq: 'LM = 5 - (-3)'
+    op: 'Zamieniamy odejmowanie liczby ujemnej na dodawanie'
+    why: 'Odcinek $LM$ przechodzi przez oś $X$, więc sumujemy $5$ i $3$.'
+  - eq: 'LM = 5 + 3 = 8'
+    op: 'Obliczamy obwód prostokąta ze wzoru $2 \cdot (a + b)$'
+    why: 'Prostokąt ma dwie pary równych boków: dwa po $6$ i dwa po $8$ jednostek.'
+  - label: 'Podpunkt b – Obwód prostokąta (1 pkt)'
+    eq: '2 \cdot (6 + 8)'
+    op: 'Obliczamy sumę w nawiasie ($6 + 8 = 14$) i mnożymy przez $2$'
+    why: 'Najpierw dodajemy sąsiednie boki, a potem wynik mnożymy przez $2$.'
+  - eq: '2 \cdot 14 = 28'
+result: 'a) **$N = (-4, 5)$**; ćwiartki: $K$ – III, $L$ – IV, $M$ – I, $N$ – II. b) Boki mają długości **$6$** i **$8$ jednostek**, a obwód prostokąta wynosi **$28$ jednostek**.'
 ```
 
 ## Samoocena – jak poszło?

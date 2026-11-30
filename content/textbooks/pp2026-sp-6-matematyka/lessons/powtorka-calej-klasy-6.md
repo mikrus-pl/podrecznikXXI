@@ -59,13 +59,22 @@ Rozwiąż najpierw na kartce, a potem porównaj z pełnym tokiem rozumowania!
 title: Stacja 1 – liczby wymierne, ujemne i kolejność działań
 prompt: 'Oblicz dokładnie wartość wyrażenia: $-6 + 2{,}5 \cdot 4 - \left(\frac{1}{2}\right)^2 \cdot 8$.'
 hint: 'Najpierw oblicz potęgę $\left(\frac{1}{2}\right)^2$, potem wykonaj oba mnożenia, a dopiero na końcu dodawanie i odejmowanie od lewej do prawej!'
-answer: |-
-  1. Potęga: $\left(\frac{1}{2}\right)^2 = \frac{1}{4}$.
-  2. Mnożenia: $2{,}5 \cdot 4 = 10$ oraz $\frac{1}{4} \cdot 8 = 2$.
-  3. Dodawanie i odejmowanie:
-     $$-6 + 10 - 2 = 4 - 2 = 2$$
-
-  Wynik wynosi **$2$**.
+steps:
+  - label: 'Start'
+    eq: '-6 + 2{,}5 \cdot 4 - \left(\frac{1}{2}\right)^2 \cdot 8'
+    op: 'Obliczamy potęgę $\left(\frac{1}{2}\right)^2$'
+    why: 'Potęgowanie ma pierwszeństwo przed mnożeniem, dodawaniem i odejmowaniem: $\frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$.'
+  - eq: '-6 + 2{,}5 \cdot 4 - \frac{1}{4} \cdot 8'
+    op: 'Wykonujemy oba mnożenia'
+    why: 'Mnożenie wykonujemy przed dodawaniem i odejmowaniem: $2{,}5 \cdot 4 = 10$ oraz $\frac{1}{4} \cdot 8 = 2$.'
+  - eq: '-6 + 10 - 2'
+    op: 'Dodajemy $-6 + 10$ (od lewej do prawej)'
+    why: 'Dodawanie i odejmowanie wykonujemy w kolejności od lewej strony: $-6 + 10 = 4$.'
+  - eq: '4 - 2'
+    op: 'Odejmujemy $4 - 2$'
+    why: 'Wykonujemy ostatnie działanie.'
+  - eq: '2'
+result: 'Wartość wyrażenia wynosi **$2$**.'
 ```
 
 Zanim podejdziesz do stacji z procentami, przypomnij sobie klocki rabatu z klasy V.
@@ -118,25 +127,43 @@ parts:
 title: Stacja 2 – procenty i zakupy
 prompt: 'Plecak turystyczny kosztował $160\ \text{zł}$. Podczas wakacyjnej promocji obniżono jego cenę o $15\%$. Ile trzeba zapłacić za plecak po obniżce?'
 hint: 'Policz w głowie $10\%$ oraz $5\%$ ze $160\ \text{zł}$, dodaj je, aby dostać rabat $15\%$, a potem odejmij rabat od ceny początkowej.'
-answer: |-
-  - $10\%$ ze $160\ \text{zł} = 16\ \text{zł}$.
-  - $5\%$ ze $160\ \text{zł} = 8\ \text{zł}$.
-  - Rabat $15\%$: $16 + 8 = 24\ \text{zł}$.
-  - Cena po obniżce: $160 - 24 = 136\ \text{zł}$.
-
-  Plecak kosztuje **$136\ \text{zł}$**.
+steps:
+  - label: 'Krok 1 – Wyznaczenie klocków 10% i 5%'
+    eq: '10\% \text{ ze } 160\ \text{zł} = 16\ \text{zł}, \qquad 5\% \text{ ze } 160\ \text{zł} = 8\ \text{zł}'
+    op: 'Dodajemy oba klocki, aby obliczyć rabat $15\%$'
+    why: 'Klocek $10\%$ to dziesiąta część ceny, a $5\%$ to jego połowa; razem dają $15\%$.'
+  - label: 'Krok 2 – Wysokość rabatu'
+    eq: '16 + 8 = 24\ \text{zł}'
+    op: 'Odejmujemy rabat od ceny początkowej ($160\ \text{zł}$)'
+    why: 'Pytanie dotyczy nowej ceny po obniżce, więc od ceny przed promocją odejmujemy obliczoną zniżkę.'
+  - label: 'Krok 3 – Cena po obniżce'
+    eq: '160 - 24 = 136\ \text{zł}'
+result: 'Za plecak po obniżce trzeba zapłacić **$136\ \text{zł}$**.'
 ```
 
 ```reveal
 title: Stacja 3 – prędkość, droga, czas i zamiana km/h na m/s
 prompt: 'Rowerzystka jedzie ze stałą prędkością $18\ \text{km/h}$ przez $1$ godzinę i $20$ minut. Jaką drogę pokona? Ile wynosi jej prędkość wyrażona w metrach na sekundę ($\text{m/s}$)?'
 hint: 'Zamień $20$ minut na ułamek godziny ($20\ \text{min} = \frac{1}{3}\ \text{h}$), a prędkość w $\text{km/h}$ podziel przez $3{,}6$.'
-answer: |-
-  - Czas w godzinach: $1\ \text{h}\ 20\ \text{min} = 1\frac{1}{3}\ \text{h} = \frac{4}{3}\ \text{h}$.
-  - Droga: $s = v \cdot t = 18 \cdot \frac{4}{3} = 6 \cdot 4 = 24\ \text{km}$.
-  - Prędkość w $\text{m/s}$: $18 : 3{,}6 = 180 : 36 = 5\ \text{m/s}$.
-
-  Pokona $24\ \text{km}$, jadąc z prędkością $5\ \text{m/s}$.
+steps:
+  - label: 'Krok 1 – Zamiana czasu na ułamek godziny'
+    eq: 't = 1\ \text{h}\ 20\ \text{min} = 1\frac{1}{3}\ \text{h}'
+    op: 'Zamieniamy liczbę mieszaną na ułamek niewłaściwy'
+    why: 'Godzina ma $60$ minut, więc $20\ \text{min} = \frac{1}{3}\ \text{h}$. Ułamek niewłaściwy ułatwi mnożenie przez prędkość.'
+  - eq: 't = \frac{4}{3}\ \text{h}'
+    op: 'Obliczamy drogę ze wzoru $s = v \cdot t$'
+    why: 'Mnożymy prędkość $18\ \text{km/h}$ przez czas $\frac{4}{3}\ \text{h}$.'
+  - label: 'Krok 2 – Obliczenie pokonanej drogi'
+    eq: 's = 18 \cdot \frac{4}{3}'
+    op: 'Skracamy $18$ i $3$ przez $3$, a potem mnożymy'
+    why: 'Skrócenie przed mnożeniem upraszcza rachunek: $18 : 3 = 6$, zostaje $6 \cdot 4$.'
+  - eq: 's = 6 \cdot 4 = 24\ \text{km}'
+  - label: 'Krok 3 – Zamiana prędkości z km/h na m/s'
+    eq: 'v = 18 : 3{,}6'
+    op: 'Przesuwamy przecinek w obu liczbach o jedno miejsce w prawo'
+    why: 'Aby przejść z $\text{km/h}$ na $\text{m/s}$, dzielimy przez $3{,}6$; zamiana na $180 : 36$ usuwa przecinek z dzielnika.'
+  - eq: 'v = 180 : 36 = 5\ \text{m/s}'
+result: 'Rowerzystka pokona **$24\ \text{km}$**, jadąc z prędkością **$5\ \text{m/s}$**.'
 ```
 
 Przed stacją z równaniem przypomnij sobie, jak zdejmuje się działania od końca.
@@ -191,12 +218,22 @@ parts:
 title: Stacja 4 – równanie połączone z polem trapezu
 prompt: 'Trapez ma pole $42\ \text{cm}^2$, wysokość $6\ \text{cm}$ i jedną z podstaw równą $9\ \text{cm}$. Ułóż równanie i oblicz długość drugiej podstawy $b$.'
 hint: 'Podstaw znane wartości do wzoru $P = \frac{(a + b) \cdot h}{2}$ i skróć $6$ przez $2$.'
-answer: |-
-  $$\frac{(9 + b) \cdot 6}{2} = 42$$
-  $$(9 + b) \cdot 3 = 42 \qquad \mid : 3$$
-  $$9 + b = 14 \implies b = 5\ \text{cm}$$
-
-  Sprawdzenie: $\frac{(9 + 5) \cdot 6}{2} = \frac{14 \cdot 6}{2} = 42\ \text{cm}^2$. Druga podstawa ma $5\ \text{cm}$.
+steps:
+  - label: 'Krok 1 – Podstawienie danych do wzoru na pole trapezu'
+    eq: '\frac{(9 + b) \cdot 6}{2} = 42'
+    op: 'Skracamy $6$ i $2$ przez $2$'
+    why: 'Dzielenie $6 : 2 = 3$ od razu usuwa kreskę ułamkową i upraszcza równanie.'
+  - label: 'Krok 2 – Uproszczenie lewej strony'
+    eq: '(9 + b) \cdot 3 = 42'
+    op: 'Dzielimy obie strony równania przez $3$'
+    why: 'Zdejmujemy mnożenie przez $3$, aby wyznaczyć sumę obu podstaw $9 + b$.'
+  - eq: '9 + b = 14'
+    op: 'Odejmujemy $9$ od obu stron'
+    why: 'Po odjęciu znanej podstawy zostaje sama szukana podstawa $b$.'
+  - label: 'Krok 3 – Wyznaczenie drugiej podstawy'
+    eq: 'b = 5\ \text{cm}'
+    note: 'Sprawdzenie: $\frac{(9 + 5) \cdot 6}{2} = \frac{14 \cdot 6}{2} = 42\ \text{cm}^2$.'
+result: 'Druga podstawa trapezu ma długość **$5\ \text{cm}$**.'
 ```
 
 A przed ostatnią stacją – średnia jako wyrównywanie wież.
@@ -249,13 +286,19 @@ parts:
 title: Stacja 5 – objętość w litrach i średnia arytmetyczna
 prompt: 'Trzy jednakowe akwaria o podstawie $4\ \text{dm}$ na $3\ \text{dm}$ napełniono wodą do różnych poziomów: pierwsze do $2\ \text{dm}$, drugie do $3\ \text{dm}$, a trzecie do $4\ \text{dm}$. Ile średnio litrów wody znajduje się w jednym akwarium?'
 hint: 'Policz pojemność wody w każdym akwarium w $\text{dm}^3$ (czyli w litrach!), a potem wyznacz średnią arytmetyczną trzech wyników.'
-answer: |-
-  - 1. akwarium: $4 \cdot 3 \cdot 2 = 24\ \text{dm}^3 = 24\ \text{l}$.
-  - 2. akwarium: $4 \cdot 3 \cdot 3 = 36\ \text{dm}^3 = 36\ \text{l}$.
-  - 3. akwarium: $4 \cdot 3 \cdot 4 = 48\ \text{dm}^3 = 48\ \text{l}$.
-  - Średnia: $(24 + 36 + 48) : 3 = 108 : 3 = 36\ \text{l}$.
-
-  (Sprytny skrót: średnia wysokość słupa wody to $(2 + 3 + 4) : 3 = 3\ \text{dm}$, więc średnia objętość to od razu $4 \cdot 3 \cdot 3 = 36\ \text{l}$!)
+steps:
+  - label: 'Krok 1 – Objętość wody w każdym akwarium'
+    text: 'Ponieważ wymiary są w decymetrach, wynik w $\text{dm}^3$ jest od razu liczbą litrów ($1\ \text{dm}^3 = 1\ \text{l}$).'
+    eq: '\begin{aligned} V_1 &= 4 \cdot 3 \cdot 2 = 24\ \text{l} \\ V_2 &= 4 \cdot 3 \cdot 3 = 36\ \text{l} \\ V_3 &= 4 \cdot 3 \cdot 4 = 48\ \text{l} \end{aligned}'
+    op: 'Dodajemy trzy objętości i dzielimy sumę przez $3$'
+    why: 'Średnia arytmetyczna trzech liczb to ich suma podzielona przez $3$.'
+  - label: 'Krok 2 – Średnia ilość wody'
+    eq: '\frac{24 + 36 + 48}{3}'
+    op: 'Dodajemy liczby w liczniku'
+    why: 'Najpierw sumujemy wszystkie litry wody w trzech akwariach: $24 + 36 = 60$, a $60 + 48 = 108$.'
+  - eq: '\frac{108}{3} = 36\ \text{l}'
+    note: 'Sprytny skrót: średnia wysokość słupa wody to $(2 + 3 + 4) : 3 = 3\ \text{dm}$, więc średnia objętość wynosi od razu $4 \cdot 3 \cdot 3 = 36\ \text{l}$!'
+result: 'W jednym akwarium znajduje się średnio **$36$ litrów** wody.'
 ```
 
 ## Sprawdź się
@@ -272,7 +315,22 @@ questions:
       - text: '$52$'
         feedback: 'Pierwszy składnik jest ujemny: $(-4) \cdot 3 = -12$.'
       - text: '$-22$'
-    explanation: 'Obliczamy $(-4) \cdot 3 = -12$ oraz $20 : 0{,}5 = 40$. Razem $-12 + 40 = 28$.'
+    explanation: |
+      Najpierw wykonujemy mnożenie i dzielenie:
+
+      $$
+      (-4) \cdot 3 = -12
+      $$
+
+      $$
+      20 : 0{,}5 = 40
+      $$
+
+      Następnie dodajemy oba wyniki:
+
+      $$
+      -12 + 40 = 28
+      $$
   - question: 'Ile wynosi $25\%$ kwoty $84\ \text{zł}$?'
     options:
       - text: '$21\ \text{zł}$'
@@ -292,7 +350,18 @@ questions:
       - text: '$x = \frac{10}{3}$'
         feedback: 'Aby usunąć $-7$ z lewej strony, **dodajemy** $7$ do obu stron ($17 + 7 = 24$), a nie odejmujemy!'
       - text: '$x = 24$'
-    explanation: 'Dodajemy $7$ do obu stron: $3x = 24$, następnie dzielimy przez $3$: $x = 8$.'
+    explanation: |
+      Dodajemy $7$ do obu stron równania:
+
+      $$
+      3x = 24
+      $$
+
+      Dzielimy obie strony przez $3$:
+
+      $$
+      x = 8
+      $$
   - question: 'Samochód przejechał $150\ \text{km}$ w czasie $2$ godzin i $30$ minut. Jaka była jego średnia prędkość?'
     options:
       - text: '$60\ \text{km/h}$'
@@ -302,7 +371,18 @@ questions:
       - text: '$75\ \text{km/h}$'
         feedback: '$75\ \text{km/h}$ wyszłoby dla czasu równego dokładnie $2$ godziny.'
       - text: '$50\ \text{km/h}$'
-    explanation: 'Czas to $2{,}5\ \text{h}$, więc $v = 150 : 2{,}5 = 1500 : 25 = 60\ \text{km/h}$.'
+    explanation: |
+      Zamieniamy czas na godziny: $2\ \text{h}\ 30\ \text{min} = 2{,}5\ \text{h}$.
+
+      Dzielimy drogę przez czas i przesuwamy przecinek o jedno miejsce w prawo:
+
+      $$
+      v = 150 : 2{,}5
+      $$
+
+      $$
+      v = 1500 : 25 = 60\ \text{km/h}
+      $$
   - question: 'Dwa kąty w pewnym trójkącie mają miary $48^\circ$ i $67^\circ$. Jaką miarę ma trzeci kąt tego trójkąta?'
     options:
       - text: '$65^\circ$'
@@ -312,17 +392,41 @@ questions:
       - text: '$55^\circ$'
       - text: '$245^\circ$'
         feedback: 'Suma kątów w trójkącie wynosi $180^\circ$, a nie $360^\circ$!'
-    explanation: 'Trzeci kąt wynosi $180^\circ - (48^\circ + 67^\circ) = 180^\circ - 115^\circ = 65^\circ$.'
+    explanation: |
+      Najpierw dodajemy oba znane kąty:
+
+      $$
+      48^\circ + 67^\circ = 115^\circ
+      $$
+
+      Następnie odejmujemy sumę od $180^\circ$:
+
+      $$
+      180^\circ - 115^\circ = 65^\circ
+      $$
   - question: 'Ile wynosi średnia arytmetyczna liczb $8$, $12$, $16$, $20$ i $24$?'
     options:
       - text: '$16$'
         correct: true
       - text: '$15$'
-        feedback: 'Dodaj liczby w parach: $(8 + 24) + (12 + 20) + 16 = 32 + 32 + 16 = 80$, i podziel przez $5$!'
+        feedback: 'Dodaj liczby w parach: $(8 + 24) + (12 + 20) + 16 = 80$, a potem podziel $80$ przez $5$!'
       - text: '$20$'
       - text: '$80$'
         feedback: '$80$ to suma pięciu liczb – podziel przez $5$!'
-    explanation: 'Suma wynosi $80$, a liczb jest $5$, więc średnia to $80 : 5 = 16$ (dokładnie środkowa liczba tego równego ciągu!).'
+    explanation: |
+      Dodajemy wszystkie pięć liczb:
+
+      $$
+      8 + 12 + 16 + 20 + 24 = 80
+      $$
+
+      Dzielimy sumę przez liczbę składników ($5$):
+
+      $$
+      80 : 5 = 16
+      $$
+
+      To dokładnie środkowa liczba tego równego ciągu!
 ```
 
 ## Podsumowanie

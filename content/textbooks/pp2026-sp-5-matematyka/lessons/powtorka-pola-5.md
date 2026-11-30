@@ -151,7 +151,18 @@ questions:
         feedback: 'Pamiętaj o dzieleniu przez $2$! Romb zajmuje połowę prostokąta o bokach $16\text{ cm}$ i $9\text{ cm}$.'
       - text: '$25\text{ cm}^2$'
       - text: '$50\text{ cm}^2$'
-    explanation: '$P = \frac{16 \cdot 9}{2} = 8 \cdot 9 = 72\text{ cm}^2$.'
+    explanation: |
+      Podstawiamy przekątne do wzoru na pole rombu:
+
+      $$
+      P = \frac{16 \cdot 9}{2}
+      $$
+
+      Skracamy $16$ przez $2$ i mnożymy:
+
+      $$
+      P = 8 \cdot 9 = 72\text{ cm}^2
+      $$
   - question: 'Trójkąt prostokątny ma boki długości $9\text{ cm}$, $12\text{ cm}$ i $15\text{ cm}$. Ile wynosi jego pole?'
     options:
       - text: '$54\text{ cm}^2$'
@@ -161,7 +172,18 @@ questions:
       - text: '$67{,}5\text{ cm}^2$'
         feedback: 'Kąt prosty leży między dwoma krótszymi bokami ($9\text{ cm}$ i $12\text{ cm}$), a nie przy najdłuższym boku $15\text{ cm}$.'
       - text: '$90\text{ cm}^2$'
-    explanation: 'Mnożymy przyprostokątne i dzielimy przez $2$: $P = \frac{9 \cdot 12}{2} = 9 \cdot 6 = 54\text{ cm}^2$.'
+    explanation: |
+      Mnożymy przyprostokątne i dzielimy przez $2$:
+
+      $$
+      P = \frac{9 \cdot 12}{2}
+      $$
+
+      Skracamy $12$ przez $2$:
+
+      $$
+      P = 9 \cdot 6 = 54\text{ cm}^2
+      $$
   - question: 'Pole trójkąta wynosi $36\text{ cm}^2$, a jego wysokość to $6\text{ cm}$. Jaką długość ma podstawa, na którą opuszczono tę wysokość?'
     options:
       - text: '$12\text{ cm}$'
@@ -170,7 +192,18 @@ questions:
         feedback: 'Sprawdź: gdyby podstawa miała $6\text{ cm}$, pole wynosiłoby $\frac{6 \cdot 6}{2} = 18\text{ cm}^2$. Najpierw pomnóż pole przez $2$!'
       - text: '$18\text{ cm}$'
       - text: '$9\text{ cm}$'
-    explanation: 'Podwajamy pole: $2 \cdot 36 = 72\text{ cm}^2$. Dzielimy przez wysokość: $a = 72 : 6 = 12\text{ cm}$.'
+    explanation: |
+      Podwajamy pole, aby przejść do całego równoległoboku:
+
+      $$
+      2 \cdot 36\text{ cm}^2 = 72\text{ cm}^2
+      $$
+
+      Dzielimy przez wysokość:
+
+      $$
+      a = 72 : 6 = 12\text{ cm}
+      $$
   - question: 'Trapez ma podstawy długości $1{,}5\text{ dm}$ i $9\text{ cm}$ oraz wysokość $8\text{ cm}$. Ile wynosi jego pole w centymetrach kwadratowych?'
     options:
       - text: '$96\text{ cm}^2$'
@@ -180,7 +213,24 @@ questions:
       - text: '$192\text{ cm}^2$'
         feedback: 'Nie zapomnij podzielić przez $2$ we wzorze na pole trapezu!'
       - text: '$120\text{ cm}^2$'
-    explanation: 'Zamieniamy $1{,}5\text{ dm} = 15\text{ cm}$. Wtedy $P = \frac{(15 + 9) \cdot 8}{2} = 24 \cdot 4 = 96\text{ cm}^2$.'
+    explanation: |
+      Najpierw zamieniamy decymetry na centymetry:
+
+      $$
+      1{,}5\text{ dm} = 15\text{ cm}
+      $$
+
+      Podstawiamy wymiary w centymetrach do wzoru na pole trapezu:
+
+      $$
+      P = \frac{(15 + 9) \cdot 8}{2}
+      $$
+
+      Dodajemy podstawy ($24$) i skracamy $8$ przez $2$:
+
+      $$
+      P = 24 \cdot 4 = 96\text{ cm}^2
+      $$
   - question: 'Zaznacz WSZYSTKIE zapisy równe dokładnie $2\text{ ha}$.'
     multiple: true
     options:
@@ -194,7 +244,20 @@ questions:
         feedback: '$1\text{ ha} = 10\,000\text{ m}^2$, więc $2\text{ ha} = 20\,000\text{ m}^2$, a nie $2000\text{ m}^2$!'
       - text: '$20\text{ a}$'
         feedback: '$1\text{ ha} = 100\text{ a}$, więc $2\text{ ha} = 200\text{ a}$.'
-    explanation: 'Ponieważ $1\text{ ha} = 100\text{ a} = 10\,000\text{ m}^2 = 0{,}01\text{ km}^2$, po pomnożeniu przez $2$ dostajemy $200\text{ a}$, $20\,000\text{ m}^2$ oraz $0{,}02\text{ km}^2$.'
+    explanation: |
+      Przeliczamy $2\text{ ha}$ na każdą z trzech jednostek na drabince pól:
+
+      $$
+      2\text{ ha} = 2 \cdot 100\text{ a} = 200\text{ a}
+      $$
+
+      $$
+      2\text{ ha} = 2 \cdot 10\,000\text{ m}^2 = 20\,000\text{ m}^2
+      $$
+
+      $$
+      2\text{ ha} = 2 : 100\text{ km}^2 = 0{,}02\text{ km}^2
+      $$
   - question: 'Z kwadratowego arkusza o boku $10\text{ cm}$ odcięto cztery jednakowe trójkąty prostokątne w narożnikach – każdy o przyprostokątnych $2\text{ cm}$ i $2\text{ cm}$. Jakie pole ma pozostały ośmiokąt?'
     options:
       - text: '$92\text{ cm}^2$'
@@ -204,7 +267,28 @@ questions:
       - text: '$98\text{ cm}^2$'
         feedback: 'Odcięto **cztery** narożniki, a nie jeden!'
       - text: '$96\text{ cm}^2$'
-    explanation: 'Kwadrat ma $10 \cdot 10 = 100\text{ cm}^2$. Jeden trójkąt ma $\frac{2 \cdot 2}{2} = 2\text{ cm}^2$, więc cztery trójkąty to $4 \cdot 2 = 8\text{ cm}^2$. Zostaje $100 - 8 = 92\text{ cm}^2$.'
+    explanation: |
+      Obliczamy pole całego kwadratowego arkusza:
+
+      $$
+      P_{\text{kwadratu}} = 10\text{ cm} \cdot 10\text{ cm} = 100\text{ cm}^2
+      $$
+
+      Pole jednego odciętego trójkąta oraz wszystkich czterech razem:
+
+      $$
+      P_1 = \frac{2\text{ cm} \cdot 2\text{ cm}}{2} = 2\text{ cm}^2
+      $$
+
+      $$
+      4 \cdot 2\text{ cm}^2 = 8\text{ cm}^2
+      $$
+
+      Odejmujemy odcięte narożniki od całego kwadratu:
+
+      $$
+      100\text{ cm}^2 - 8\text{ cm}^2 = 92\text{ cm}^2
+      $$
 ```
 
 ### Część II – zadania otwarte
@@ -218,20 +302,32 @@ prompt: |
   b) Jaką powierzchnię (w $\text{m}^2$) zajmie trawnik (bez altany)?
   c) Jedno opakowanie nasion wystarcza na $40\text{ m}^2$ trawnika. Ile co najmniej opakowań trzeba kupić?
 hint: 'W trapezie prostokątnym prostopadłe ramię ($20\text{ m}$) jest wysokością. Pamiętaj, aby od pola całej działki odjąć pole altany przed podzieleniem przez $40$!'
-answer: |
-  **a) Pole całej działki:**
-  $$P_{\text{działki}} = \frac{(45 + 35) \cdot 20}{2} = 80 \cdot 10 = 800\text{ m}^2$$
-  Zamiana na ary ($1\text{ a} = 100\text{ m}^2$): $800\text{ m}^2 = \mathbf{8\text{ a}}$.
-
-  **b) Pole trawnika:**
-  Pole altany: $P_{\text{altany}} = 5\text{ m} \cdot 4\text{ m} = 20\text{ m}^2$.
-  Pole trawnika: $800\text{ m}^2 - 20\text{ m}^2 = \mathbf{780\text{ m}^2}$.
-
-  **c) Liczba opakowań nasion:**
-  Dzielimy: $780 : 40 = 19$ reszty $20$ (czyli $19{,}5$ opakowania).
-  Ponieważ w sklepie nie kupimy pół opakowania, a trawy musi wystarczyć na całą działkę, trzeba kupić co najmniej **$20$ opakowań**!
-
-  *Sprawdź siebie:* czy pamiętasz o zaokrągleniu liczby opakowań w górę z $19{,}5$ do $20$?
+steps:
+  - label: 'Podpunkt a) – Podstawienie wymiarów działki do wzoru na pole trapezu'
+    text: 'W trapezie prostokątnym prostopadłe ramię ($20\text{ m}$) jest wysokością $h$.'
+    eq: 'P_{\text{działki}} = \frac{(45 + 35) \cdot 20}{2}'
+    op: 'Dodajemy podstawy ($80$) i skracamy $20$ przez $2$'
+    why: 'Suma podstaw wynosi $45 + 35 = 80$, a podzielenie $20 : 2 = 10$ daje błyskawiczne mnożenie przez $10$.'
+  - label: 'Podpunkt a) – Pole działki w metrach kwadratowych'
+    eq: 'P_{\text{działki}} = 80 \cdot 10 = 800\text{ m}^2'
+    op: 'Zamieniamy metry kwadratowe na ary ($1\text{ a} = 100\text{ m}^2$)'
+    why: 'Dzielimy pole przez $100$, aby wyrazić powierzchnię działki w arach.'
+  - label: 'Podpunkt a) – Pole działki w arach'
+    eq: '800\text{ m}^2 = 8\text{ a}'
+    op: 'Obliczamy pole prostokątnej altany ($5\text{ m} \times 4\text{ m}$)'
+    why: 'Pod altaną nie będzie trawy, więc jej pole musimy odjąć od powierzchni całej działki.'
+  - label: 'Podpunkt b) – Pole altany'
+    eq: 'P_{\text{altany}} = 5\text{ m} \cdot 4\text{ m} = 20\text{ m}^2'
+    op: 'Odejmujemy pole altany od pola działki'
+    why: 'Różnica daje dokładną powierzchnię trawnika do obsiania.'
+  - label: 'Podpunkt b) – Pole trawnika'
+    eq: 'P_{\text{trawnika}} = 800\text{ m}^2 - 20\text{ m}^2 = 780\text{ m}^2'
+    op: 'Dzielimy pole trawnika przez $40\text{ m}^2$ (wydajność jednego opakowania)'
+    why: 'Sprawdzamy, ile opakowań nasion potrzeba na $780\text{ m}^2$.'
+  - label: 'Podpunkt c) – Liczba opakowań nasion'
+    eq: '780 : 40 = 19{,}5'
+    note: 'W sklepie nie kupimy pół opakowania, a nasion musi wystarczyć na całą działkę, więc zaokrąglamy w górę do **$20$ opakowań**!'
+result: 'a) Pole działki wynosi **$8\text{ a}$** ($800\text{ m}^2$). b) Trawnik zajmie **$780\text{ m}^2$**. c) Trzeba kupić co najmniej **$20$ opakowań** nasion. (*Sprawdź siebie:* czy pamiętasz o zaokrągleniu z $19{,}5$ w górę do $20$?)'
 ```
 
 ```reveal
@@ -243,18 +339,28 @@ prompt: |
   b) Oblicz pole rombu za pomocą przekątnych.
   c) Oblicz wysokość tego rombu.
 hint: 'Romb ma cztery równe boki (podziel obwód przez $4$). Mając już pole z przekątnych i długość boku $a$, użyj drugiego wzoru $P = a \cdot h$!'
-answer: |
-  **a) Długość boku rombu:**
-  $$a = 40\text{ cm} : 4 = \mathbf{10\text{ cm}}$$
-
-  **b) Pole rombu z przekątnych:**
-  $$P = \frac{16\text{ cm} \cdot 12\text{ cm}}{2} = 8 \cdot 12 = \mathbf{96\text{ cm}^2}$$
-
-  **c) Wysokość rombu:**
-  Skoro $P = a \cdot h$, to $10\text{ cm} \cdot h = 96\text{ cm}^2$.
-  $$h = 96 : 10 = \mathbf{9{,}6\text{ cm}}$$
-
-  *Sprawdź siebie:* wysokość $9{,}6\text{ cm}$ jest nieco krótsza od boku $10\text{ cm}$ – to świetny test sensowności, bo wysokość rombu nigdy nie może być dłuższa od jego boku!
+steps:
+  - label: 'Podpunkt a) – Długość boku rombu'
+    text: 'Wszystkie cztery boki rombu są jednakowe, więc dzielimy obwód przez $4$.'
+    eq: 'a = 40\text{ cm} : 4 = 10\text{ cm}'
+    op: 'Podstawiamy przekątne do wzoru $P = \frac{e \cdot f}{2}$ (podpunkt b)'
+    why: 'Długości obu przekątnych są podane w treści zadania.'
+  - label: 'Podpunkt b) – Wzór na pole rombu z przekątnych'
+    eq: 'P = \frac{16\text{ cm} \cdot 12\text{ cm}}{2}'
+    op: 'Skracamy $16$ przez $2$ i mnożymy'
+    why: 'Dzielenie parzystej liczby $16$ przez $2$ daje prostsze mnożenie $8 \cdot 12$.'
+  - label: 'Podpunkt b) – Pole rombu'
+    eq: 'P = 8 \cdot 12 = 96\text{ cm}^2'
+    op: 'Zapisujemy to samo pole drugim wzorem ($P = a \cdot h$)'
+    why: 'Znamy już pole ($96\text{ cm}^2$) i bok ($a = 10\text{ cm}$), więc możemy wyznaczyć wysokość $h$.'
+  - label: 'Podpunkt c) – Równanie z wysokością'
+    eq: '10\text{ cm} \cdot h = 96\text{ cm}^2'
+    op: 'Dzielimy pole przez długość boku ($10\text{ cm}$)'
+    why: 'Dzielenie przez $10$ przesuwa przecinek o jedno miejsce w lewo.'
+  - label: 'Podpunkt c) – Wysokość rombu'
+    eq: 'h = 96 : 10 = 9{,}6\text{ cm}'
+    note: 'Test sensowności: wysokość $9{,}6\text{ cm}$ jest nieco krótsza od boku $10\text{ cm}$ – zgadza się, bo wysokość rombu nigdy nie może być dłuższa od jego boku!'
+result: 'a) Bok rombu ma **$10\text{ cm}$**. b) Pole rombu wynosi **$96\text{ cm}^2$**. c) Wysokość rombu to **$9{,}6\text{ cm}$**.'
 ```
 
 ```reveal
@@ -266,14 +372,25 @@ prompt: |
 
   Które z tych dwóch pól ma większą powierzchnię? Odpowiedź uzasadnij obliczeniami (lub sprytnym porównaniem wzorów!).
 hint: 'Policz oba pola w metrach kwadratowych albo porównaj podstawę równoległoboku ($80\text{ m}$) ze średnią arytmetyczną podstaw trapezu ($\frac{110 + 50}{2}$)!'
-answer: |
-  **Pole równoległoboku:**
-  $$P_1 = 80\text{ m} \cdot 50\text{ m} = 4000\text{ m}^2 \quad (40\text{ a})$$
-
-  **Pole trapezu:**
-  $$P_2 = \frac{(110 + 50) \cdot 50}{2} = \frac{160 \cdot 50}{2} = 80 \cdot 50 = 4000\text{ m}^2 \quad (40\text{ a})$$
-
-  **Odpowiedź:** Oba pola mają **dokładnie taką samą powierzchnię** ($4000\text{ m}^2$, czyli $40\text{ a}$)! Zauważ, dlaczego tak się stało: średnia z podstaw trapezu wynosi $\frac{110 + 50}{2} = 80\text{ m}$ – dokładnie tyle samo co podstawa równoległoboku, a wysokość $50\text{ m}$ jest wspólna!
+steps:
+  - label: 'Krok 1 – Pole pierwszego pola (równoległobok)'
+    text: 'Mnożymy podstawę ($80\text{ m}$) przez wspólną wysokość ($50\text{ m}$).'
+    eq: 'P_1 = 80\text{ m} \cdot 50\text{ m} = 4000\text{ m}^2'
+    note: 'W arach to $40\text{ a}$.'
+    op: 'Podstawiamy wymiary drugiego pola (trapezu) do wzoru'
+    why: 'Trapez ma podstawy $110\text{ m}$ i $50\text{ m}$ oraz tę samą wysokość $50\text{ m}$.'
+  - label: 'Krok 2 – Wzór na pole trapezu'
+    eq: 'P_2 = \frac{(110 + 50) \cdot 50}{2}'
+    op: 'Dodajemy długości obu podstaw w nawiasie'
+    why: 'Suma podstaw wynosi $110 + 50 = 160\text{ m}$.'
+  - label: 'Krok 3 – Suma podstaw w liczniku'
+    eq: 'P_2 = \frac{160 \cdot 50}{2}'
+    op: 'Skracamy $160$ przez $2$'
+    why: 'Dzielenie $160 : 2 = 80$ daje średnią z podstaw trapezu – dokładnie tyle samo co podstawa równoległoboku!'
+  - label: 'Krok 4 – Pole drugiego pola (trapez)'
+    eq: 'P_2 = 80 \cdot 50 = 4000\text{ m}^2'
+    note: 'To również dokładnie $40\text{ a}$.'
+result: 'Oba pola mają **dokładnie taką samą powierzchnię** (**$4000\text{ m}^2$**, czyli $40\text{ a}$)! Średnia arytmetyczna podstaw trapezu ($\frac{110 + 50}{2} = 80\text{ m}$) jest równa podstawie równoległoboku przy wspólnej wysokości $50\text{ m}$.'
 ```
 
 ## Co warto powtórzyć przed sprawdzianem?

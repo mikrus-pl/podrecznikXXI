@@ -122,20 +122,72 @@ parts:
     text: 'Następny etap albo krok wstecz.'
 ```
 
-Zobacz trzy kluczowe przykłady:
-1. **Zwykłe mnożenie z minusem w środku:**
-   $$3x(2x - 5) = 3x \cdot 2x + 3x \cdot (-5) = 6x^2 - 15x$$
-2. **Ujemny jednomian przed nawiasem (trzy wyrazy!):**
-   $$-2a(a^2 - 3a + 4) = (-2a) \cdot a^2 + (-2a) \cdot (-3a) + (-2a) \cdot 4 = -2a^3 + 6a^2 - 8a$$
-   *(Zwróć uwagę: minus przed $2a$ odwrócił znak każdego wyrazu w nawiasie!)*
-3. **Dwa nawiasy obok siebie i redukcja:**
-   $$4(x - 3) - 2(3x - 5) = 4x - 12 - 6x + 10 = -2x - 2$$
-   *(Przy drugim nawiasie mnożymy przez **$-2$**, więc $(-2) \cdot (-5) = +10$!)*
+Zobacz trzy kluczowe przykłady krok po kroku:
+
+```derivation
+title: 'Przykład 1 – Zwykłe mnożenie z minusem w środku'
+steps:
+  - label: 'Krok 1 – Iloczyn jednomianu i sumy'
+    eq: '3x(2x - 5)'
+    op: 'Mnożymy $3x$ osobno przez $2x$ oraz przez $(-5)$'
+    why: 'Czynnik przed nawiasem musi pomnożyć każdy wyraz wewnątrz nawiasu.'
+  - eq: '3x \cdot 2x + 3x \cdot (-5)'
+    op: 'Porządkujemy oba jednomiany'
+    why: 'Mamy $3x \cdot 2x = 6x^2$ (bo $x \cdot x = x^2$) oraz $3x \cdot (-5) = -15x$.'
+  - label: 'Krok 2 – Wynik końcowy'
+    eq: '6x^2 - 15x'
+result: 'Po wymnożeniu otrzymujemy **$6x^2 - 15x$**.'
+```
+
+```derivation
+title: 'Przykład 2 – Ujemny jednomian przed nawiasem (trzy wyrazy!)'
+steps:
+  - label: 'Krok 1 – Iloczyn początkowy'
+    eq: '-2a(a^2 - 3a + 4)'
+    op: 'Mnożymy $(-2a)$ przez każdy z trzech wyrazów w nawiasie'
+    why: 'Znak minus przy $-2a$ idzie razem z czynnikiem przed nawiasem i odwróci znak każdego wyrazu w środku!'
+  - eq: '(-2a) \cdot a^2 + (-2a) \cdot (-3a) + (-2a) \cdot 4'
+    op: 'Porządkujemy wszystkie trzy jednomiany'
+    why: 'Pamiętamy, że $a \cdot a^2 = a^3$, a dwa minusy w $(-2a) \cdot (-3a)$ dają $+6a^2$.'
+  - label: 'Krok 2 – Wynik końcowy'
+    eq: '-2a^3 + 6a^2 - 8a'
+result: 'Minus przed $2a$ odwrócił znak każdego wyrazu w nawiasie – otrzymujemy **$-2a^3 + 6a^2 - 8a$**.'
+```
+
+```derivation
+title: 'Przykład 3 – Dwa nawiasy obok siebie i redukcja'
+steps:
+  - label: 'Krok 1 – Wyrażenie początkowe'
+    eq: '4(x - 3) - 2(3x - 5)'
+    op: 'Pierwszy nawias mnożymy przez $4$, a drugi przez $(-2)$'
+    why: 'Przy drugim nawiasie mnożymy przez ujemną dwójkę, więc $(-2) \cdot (-5) = +10$!'
+  - label: 'Krok 2 – Po wymnożeniu nawiasów'
+    eq: '4x - 12 - 6x + 10'
+    op: 'Grupujemy wyrazy podobne ($x$ oraz liczby)'
+    why: 'Łączymy wyrazy o tej samej części literowej.'
+  - eq: '(4x - 6x) + (-12 + 10)'
+    op: 'Redukujemy współczynniki ($4 - 6 = -2$ oraz $-12 + 10 = -2$)'
+    why: 'Dostajemy najprostszą postać wyrażenia.'
+  - label: 'Krok 3 – Wynik końcowy'
+    eq: '-2x - 2'
+result: 'Po uproszczeniu wyrażenie jest równe **$-2x - 2$**.'
+```
 
 ```callout
 kind: ciekawostka
 title: 'Teraz widać, dlaczego minus przed nawiasem zmienia znaki!'
-text: 'Zapis $-(2x - 3)$ to po prostu skrócony zapis mnożenia przez $-1$: $(-1) \cdot (2x - 3) = (-1) \cdot 2x + (-1) \cdot (-3) = -2x + 3$. Reguła opuszczania nawiasu z minusem jest więc szczególnym przypadkiem mnożenia jednomianu przez sumę!'
+text: |-
+  Zapis $-(2x - 3)$ to po prostu skrócony zapis mnożenia przez $-1$:
+
+  $$
+  (-1) \cdot (2x - 3) = (-1) \cdot 2x + (-1) \cdot (-3)
+  $$
+
+  $$
+  (-1) \cdot 2x + (-1) \cdot (-3) = -2x + 3
+  $$
+
+  Reguła opuszczania nawiasu z minusem jest więc szczególnym przypadkiem mnożenia jednomianu przez sumę!
 ```
 
 ## Kierunek 2: Wyłączanie wspólnego jednomianu przed nawias
@@ -240,14 +292,74 @@ pairs:
 title: Zadanie 1 – mnożenie jednomianu przez sumę i redukcja
 prompt: 'Wykonaj mnożenie i zredukuj wyrazy podobne: a) $2x(3x^2 - x + 4)$, b) $-3a(2a - 5b)$, c) $5x(x - 2) - 3x(2x - 4)$.'
 hint: 'W c) zwróć szczególną uwagę na iloczyn $(-3x) \cdot (-4)$, który daje $+12x$!'
-answer: 'a) $\mathbf{6x^3 - 2x^2 + 8x}$. b) $\mathbf{-6a^2 + 15ab}$. c) $5x^2 - 10x - 6x^2 + 12x = \mathbf{-x^2 + 2x}$.'
+steps:
+  - label: 'Podpunkt a – Wyrażenie początkowe'
+    eq: '2x(3x^2 - x + 4)'
+    op: 'Mnożymy $2x$ przez każdy z trzech wyrazów w nawiasie'
+    why: 'Pamiętamy, że $x \cdot x^2 = x^3$ oraz $x \cdot x = x^2$.'
+  - eq: '2x \cdot 3x^2 + 2x \cdot (-x) + 2x \cdot 4'
+    op: 'Porządkujemy otrzymane jednomiany'
+    why: 'Mnożymy liczby przed literami i łączymy potęgi $x$.'
+  - label: 'Podpunkt a – Wynik'
+    eq: '6x^3 - 2x^2 + 8x'
+  - label: 'Podpunkt b – Wyrażenie początkowe'
+    eq: '-3a(2a - 5b)'
+    op: 'Mnożymy $(-3a)$ przez $2a$ oraz przez $(-5b)$'
+    why: 'Dwa minusy w iloczynie $(-3a) \cdot (-5b)$ dają znak plus.'
+  - eq: '(-3a) \cdot 2a + (-3a) \cdot (-5b)'
+    op: 'Porządkujemy oba jednomiany'
+    why: 'Dostajemy $-6a^2$ oraz $+15ab$.'
+  - label: 'Podpunkt b – Wynik'
+    eq: '-6a^2 + 15ab'
+  - label: 'Podpunkt c – Wyrażenie początkowe'
+    eq: '5x(x - 2) - 3x(2x - 4)'
+    op: 'Pierwszy nawias mnożymy przez $5x$, a drugi przez $(-3x)$'
+    why: 'Uważamy na znak w $(-3x) \cdot (-4) = +12x$.'
+  - eq: '5x^2 - 10x - 6x^2 + 12x'
+    op: 'Grupujemy wyrazy z $x^2$ oraz wyrazy z $x$'
+    why: 'Łączymy wyrazy podobne w dwie osobne rodziny.'
+  - eq: '(5x^2 - 6x^2) + (-10x + 12x)'
+    op: 'Redukujemy współczynniki ($5 - 6 = -1$ i $-10 + 12 = 2$)'
+    why: 'Zamiast $-1x^2$ piszemy krótko $-x^2$.'
+  - label: 'Podpunkt c – Wynik'
+    eq: '-x^2 + 2x'
+result: 'Wyniki: a) **$6x^3 - 2x^2 + 8x$**, b) **$-6a^2 + 15ab$**, c) **$-x^2 + 2x$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – wyłącz największy wspólny czynnik przed nawias
 prompt: 'Wyłącz możliwie największy jednomian przed nawias (i sprawdź wynik przez wymnożenie!): a) $15x - 20$, b) $4a^2 + 4a$, c) $14x^2 y - 21xy$, d) $-8m^2 - 12m$.'
 hint: 'W b) pamiętaj o jedynce w nawiasie! W c) wspólne są aż dwa czynniki literowe ($x$ i $y$) oraz liczba $7$.'
-answer: 'a) $\mathbf{5(3x - 4)}$. b) $\mathbf{4a(a + 1)}$. c) $\mathbf{7xy(2x - 3)}$. d) $\mathbf{-4m(2m + 3)}$ (poprawne jest też $4m(-2m - 3)$).'
+steps:
+  - label: 'Podpunkt a – Szukanie wspólnego czynnika'
+    eq: '15x - 20'
+    op: 'Wyłączamy $\text{NWD}(15, 20) = 5$ przed nawias'
+    why: 'Litera $x$ nie występuje w drugim wyrazie, więc wyłączamy samą piątkę.'
+  - label: 'Podpunkt a – Wynik'
+    eq: '5(3x - 4)'
+    note: 'Sprawdzenie: $5 \cdot 3x = 15x$ oraz $5 \cdot (-4) = -20$.'
+  - label: 'Podpunkt b – Szukanie wspólnego czynnika'
+    eq: '4a^2 + 4a'
+    op: 'Wyłączamy cały wspólny jednomian $4a$ przed nawias'
+    why: 'Gdy wyłączamy cały wyraz $4a$, na jego miejscu w nawiasie zostaje $+1$ (bo $4a : 4a = 1$).'
+  - label: 'Podpunkt b – Wynik'
+    eq: '4a(a + 1)'
+    note: 'Sprawdzenie: $4a \cdot a = 4a^2$ oraz $4a \cdot 1 = 4a$.'
+  - label: 'Podpunkt c – Szukanie wspólnego czynnika'
+    eq: '14x^2 y - 21xy'
+    op: 'Wyłączamy $\text{NWD}(14, 21) = 7$ oraz wspólne litery $x$ i $y$, czyli $7xy$'
+    why: 'Dzielimy każdy wyraz przez $7xy$: $14x^2 y : 7xy = 2x$ oraz $-21xy : 7xy = -3$.'
+  - label: 'Podpunkt c – Wynik'
+    eq: '7xy(2x - 3)'
+    note: 'Sprawdzenie: $7xy \cdot 2x = 14x^2 y$ oraz $7xy \cdot (-3) = -21xy$.'
+  - label: 'Podpunkt d – Szukanie wspólnego czynnika'
+    eq: '-8m^2 - 12m'
+    op: 'Oba wyrazy są ujemne, więc wyłączamy $-4m$ przed nawias'
+    why: 'Mamy $\text{NWD}(8, 12) = 4$ oraz wspólne $m$, a wyłączenie minusa zostawia w nawiasie same plusy.'
+  - label: 'Podpunkt d – Wynik'
+    eq: '-4m(2m + 3)'
+    note: 'Poprawne jest też $4m(-2m - 3)$. Sprawdzenie: $(-4m) \cdot 2m = -8m^2$ oraz $(-4m) \cdot 3 = -12m$.'
+result: 'Wyniki: a) **$5(3x - 4)$**, b) **$4a(a + 1)$**, c) **$7xy(2x - 3)$**, d) **$-4m(2m + 3)$**.'
 ```
 
 ## Sprawdź się
@@ -265,6 +377,18 @@ questions:
         feedback: 'Mnożąc $x \cdot x$, dostajesz $x^2$, więc pierwszy wyraz to $-8x^2$!'
       - text: '$-6x^2 + 12x$'
         feedback: 'Współczynniki liczbowe mnożymy ($4 \cdot 2 = 8$), a nie dodajemy.'
+    explanation: |
+      Mnożymy $-4x$ przez oba wyrazy w nawiasie:
+
+      $$
+      (-4x) \cdot 2x + (-4x) \cdot (-3)
+      $$
+
+      Dwa minusy przy drugim iloczynie dają plus:
+
+      $$
+      -8x^2 + 12x
+      $$
   - question: 'Jaką najprostszą postać ma wyrażenie $3(2x - 1) - 2(x - 4)$?'
     options:
       - text: '$4x + 5$'
@@ -272,9 +396,21 @@ questions:
       - text: '$4x - 11$'
         feedback: 'W drugim nawiasie mnożysz $(-2) \cdot (-4) = +8$, więc $-3 + 8 = +5$ (nie $-11$)!'
       - text: '$4x - 5$'
-        feedback: 'Sprawdź wyrazy wolne: $3 \cdot (-1) + (-2) \cdot (-4) = -3 + 8 = +5$.'
+        feedback: 'Sprawdź wyrazy wolne: z pierwszego nawiasu mamy $-3$, a z drugiego $+8$, więc $-3 + 8 = +5$.'
       - text: '$8x + 5$'
         feedback: 'W drugim nawiasie przed $2$ stoi minus: $6x - 2x = 4x$.'
+    explanation: |
+      Wymnażamy oba nawiasy (drugi przez $-2$):
+
+      $$
+      3(2x - 1) - 2(x - 4) = 6x - 3 - 2x + 8
+      $$
+
+      Redukujemy wyrazy z $x$ ($6x - 2x = 4x$) i liczby ($-3 + 8 = 5$):
+
+      $$
+      4x + 5
+      $$
   - question: 'Jak poprawnie wyłączyć największy wspólny czynnik w wyrażeniu $10x^2 - 5x$?'
     options:
       - text: '$5x(2x - 1)$'
@@ -285,6 +421,14 @@ questions:
         feedback: 'Wyłączono samą piątkę, ale oba wyrazy mają jeszcze wspólny czynnik $x$ – można wyłączyć więcej: $5x$!'
       - text: '$5x(2x - 5)$'
         feedback: 'Sprawdź przez wymnożenie: $5x \cdot (-5) = -25x$, a nie $-5x$!'
+    explanation: |
+      Największy wspólny dzielnik $10$ i $5$ to $5$, a wspólną literą jest $x$, więc wyłączamy $5x$:
+
+      $$
+      10x^2 - 5x = 5x(2x - 1)
+      $$
+
+      W miejscu wyłączonego w całości wyrazu $-5x$ zostaje $-1$.
   - question: 'Który zapis jest równy sumie $12a^2 b + 18ab$?'
     options:
       - text: '$6ab(2a + 3)$'
@@ -295,6 +439,12 @@ questions:
         feedback: 'Sprawdź przez wymnożenie: $6a \cdot 3a = 18a^2$, a potrzebujemy $18ab$.'
       - text: '$3ab(4a + 6)$'
         feedback: 'W nawiasie $4a + 6$ nadal da się wyłączyć dwójkę – największym wspólnym czynnikiem jest $6ab$.'
+    explanation: |
+      Mamy $\text{NWD}(12, 18) = 6$ oraz wspólne litery $a$ i $b$, czyli czynnik $6ab$:
+
+      $$
+      12a^2 b + 18ab = 6ab(2a + 3)
+      $$
   - question: 'Uprość wyrażenie $2a(a - 3) - a(2a - 5)$.'
     options:
       - text: '$-a$'
@@ -305,6 +455,18 @@ questions:
         feedback: 'Wyrazy z $a^2$ się znoszą: $2a^2 - 2a^2 = 0$!'
       - text: '$a$'
         feedback: 'Sprawdź współczynniki przy $a$: $2a \cdot (-3) = -6a$ oraz $(-a) \cdot (-5) = +5a$, zatem $-6a + 5a = -a$.'
+    explanation: |
+      Wymnażamy oba nawiasy (pamiętając, że $(-a) \cdot (-5) = +5a$):
+
+      $$
+      2a(a - 3) - a(2a - 5) = 2a^2 - 6a - 2a^2 + 5a
+      $$
+
+      Wyrazy $2a^2$ i $-2a^2$ się znoszą, a $-6a + 5a = -a$:
+
+      $$
+      -a
+      $$
 ```
 
 ## Podsumowanie

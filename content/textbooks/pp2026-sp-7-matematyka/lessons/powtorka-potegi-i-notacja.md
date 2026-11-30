@@ -32,13 +32,26 @@ Poniższe błędy pojawiają się na sprawdzianach najczęściej – przyjrzyj s
 ```callout
 kind: uwaga
 title: 'Pułapka 1 – Dodawanie potęg: 2³ + 2³ to NIE jest 2⁶!'
-text: 'Prawa dodawania wykładników działają **tylko przy mnożeniu**, nigdy przy dodawaniu! Gdy dodajesz dwie identyczne potęgi, liczysz sztuki: $2^3 + 2^3 = 2 \cdot 2^3 = 2^1 \cdot 2^3 = 2^4 = 16$ (sprawdź: $8 + 8 = 16$, a $2^6 = 64$!). Analogicznie $3^4 + 3^4 + 3^4 = 3 \cdot 3^4 = 3^5$.'
+text: |
+  Prawa dodawania wykładników działają **tylko przy mnożeniu**, nigdy przy dodawaniu! Gdy dodajesz dwie identyczne potęgi, liczysz sztuki:
+
+  $$
+  2^3 + 2^3 = 2 \cdot 2^3
+  $$
+
+  Teraz mnożymy potęgi dwójki ($2 = 2^1$), więc dodajemy wykładniki:
+
+  $$
+  2^1 \cdot 2^3 = 2^4 = 16
+  $$
+
+  Sprawdź na liczbach: $8 + 8 = 16$, podczas gdy $2^6 = 64$! Analogicznie $3^4 + 3^4 + 3^4$ to trzy sztuki $3^4$, czyli $3 \cdot 3^4 = 3^5$.
 ```
 
 ```callout
 kind: uwaga
 title: Pułapka 2 – Znak bez nawiasu kontra w nawiasie
-text: '$(-3)^2 = (-3) \cdot (-3) = +9$, ale **$-3^2 = -(3 \cdot 3) = -9$**. Podobnie $(-2)^{-2} = +\frac{1}{4}$, ale **$-2^{-2} = -\frac{1}{4}$**. Zawsze sprawdź, czy minus siedzi wewnątrz nawiasu!'
+text: 'Z nawiasem: $(-3)^2$ oznacza $(-3) \cdot (-3) = +9$, ale bez nawiasu: **$-3^2$** oznacza $-(3 \cdot 3) = -9$. Podobnie $(-2)^{-2} = +\frac{1}{4}$, ale **$-2^{-2} = -\frac{1}{4}$**. Zawsze sprawdź, czy minus siedzi wewnątrz nawiasu!'
 ```
 
 ```callout
@@ -50,7 +63,20 @@ text: '$2^{-3} = \frac{1}{8}$ (liczba dodatnia!), a nie $-8$ i nie $-6$. Minus w
 ```callout
 kind: uwaga
 title: Pułapka 4 – Odejmowanie ujemnego wykładnika w mianowniku
-text: '$\frac{2^3}{2^{-2}} = 2^{3 - (-2)} = 2^{3 + 2} = 2^5$, a NIE $2^1$! Gdy dzielisz przez potęgę z ujemnym wykładnikiem, zawsze zapisz minus w nawiasie.'
+text: |
+  Gdy dzielisz przez potęgę z ujemnym wykładnikiem, zawsze zapisz minus w nawiasie:
+
+  $$
+  \frac{2^3}{2^{-2}} = 2^{3 - (-2)}
+  $$
+
+  Dwa minusy obok siebie zamieniają się w plus:
+
+  $$
+  2^{3 + 2} = 2^5
+  $$
+
+  Wynik to $2^5$, a NIE $2^1$!
 ```
 
 ```callout
@@ -211,14 +237,50 @@ items:
 title: 'Trening 1: Wyrażenie łączące ułamek potęgowy, zero i wykładnik ujemny'
 prompt: 'Oblicz wartość wyrażenia $\frac{8^3 \cdot 4^{-2}}{2^4} + (-3)^0 - \left(\frac{2}{3}\right)^{-1}$.'
 hint: 'W ułamku zamień $8$ i $4$ na potęgi dwójki. Osobno policz $(-3)^0$ oraz odwróć $\frac{2}{3}$.'
-answer: 'Ułamek: $\frac{(2^3)^3 \cdot (2^2)^{-2}}{2^4} = \frac{2^9 \cdot 2^{-4}}{2^4} = \frac{2^5}{2^4} = 2^1 = 2$. Dalej: $(-3)^0 = 1$ oraz $\left(\frac{2}{3}\right)^{-1} = \frac{3}{2} = 1\frac{1}{2}$. Razem: $2 + 1 - 1\frac{1}{2} = 1\frac{1}{2}$.'
+steps:
+  - label: 'Krok 1 – Zamieniamy $8$ i $4$ w ułamku na potęgi dwójki'
+    text: 'Wiemy, że $8 = 2^3$ oraz $4 = 2^2$.'
+    eq: '\frac{8^3 \cdot 4^{-2}}{2^4} = \frac{(2^3)^3 \cdot (2^2)^{-2}}{2^4}'
+    op: 'Mnożymy wykładniki z reguły potęgi potęgi ($3 \cdot 3 = 9$ i $2 \cdot (-2) = -4$)'
+    why: 'Pozbywamy się nawiasów i sprowadzamy cały ułamek do podstawy $2$.'
+  - label: 'Krok 2 – Uproszczenie licznika'
+    eq: '\frac{2^9 \cdot 2^{-4}}{2^4}'
+    op: 'Dodajemy wykładniki w liczniku ($9 + (-4) = 5$)'
+    why: 'Mnożenie potęg o tej samej podstawie łączymy w jedną potęgę.'
+  - eq: '\frac{2^5}{2^4}'
+    op: 'Odejmujemy wykładnik mianownika ($5 - 4 = 1$)'
+    why: 'Z całego ułamka zostaje jedna czysta dwójka.'
+  - eq: '2^1 = 2'
+  - label: 'Krok 3 – Obliczamy pozostałe dwa składniki wyrażenia'
+    text: 'Każda liczba różna od zera do potęgi $0$ daje $1$, a wykładnik $-1$ odwraca ułamek.'
+    eq: '(-3)^0 = 1 \qquad \text{oraz} \qquad \left(\frac{2}{3}\right)^{-1} = \frac{3}{2}'
+    op: 'Podstawiamy wszystkie trzy obliczone wartości do wyrażenia'
+    why: 'Zapisujemy $\frac{3}{2}$ jako $1\frac{1}{2}$, żeby łatwo odjąć od sumy całości.'
+  - label: 'Krok 4 – Dodajemy i odejmujemy'
+    eq: '2 + 1 - 1\frac{1}{2} = 3 - 1\frac{1}{2}'
+    op: 'Obliczamy końcową różnicę'
+    why: 'Od trzech całości odejmujemy półtora.'
+  - eq: '1\frac{1}{2}'
+result: 'Wartość całego wyrażenia wynosi **$1\frac{1}{2}$** (czyli **$1{,}5$**).'
 ```
 
 ```reveal
 title: 'Trening 2: Mnożenie w notacji wykładniczej z poprawką wyniku'
 prompt: 'Oblicz iloczyn $(2{,}5 \cdot 10^{-4}) \cdot (4 \cdot 10^9)$ i zapisz wynik w poprawnej notacji wykładniczej.'
 hint: 'Pomnóż osobno $2{,}5 \cdot 4$ oraz osobno $10^{-4} \cdot 10^9$. Pamiętaj, że wynik z przodu musi być ostro mniejszy od $10$!'
-answer: 'Mamy $(2{,}5 \cdot 4) \cdot 10^{-4 + 9} = 10 \cdot 10^5$. Ponieważ $10$ nie spełnia warunku $a < 10$, poprawiamy zapis: $10 \cdot 10^5 = 1 \cdot 10^6$ (czyli dokładnie jeden milion).'
+steps:
+  - label: 'Krok 1 – Grupujemy liczby z przodu i potęgi dziesiątki'
+    eq: '(2{,}5 \cdot 10^{-4}) \cdot (4 \cdot 10^9) = (2{,}5 \cdot 4) \cdot 10^{-4 + 9}'
+    op: 'Mnożymy $2{,}5 \cdot 4 = 10$ oraz dodajemy wykładniki ($-4 + 9 = 5$)'
+    why: 'Przy mnożeniu potęg o podstawie $10$ dodajemy ich wykładniki.'
+  - label: 'Krok 2 – Wynik pośredni'
+    eq: '10 \cdot 10^5'
+    op: 'Poprawiamy zapis na notację wykładniczą ($10 \to 1$, wykładnik rośnie o $1$)'
+    why: 'Czynnik z przodu musi spełniać warunek $1 \le a < 10$, więc $10$ jest jeszcze za duże.'
+  - label: 'Krok 3 – Poprawna notacja wykładnicza'
+    eq: '1 \cdot 10^6'
+    note: 'W zwykłym zapisie to dokładnie jeden milion ($1\,000\,000$).'
+result: 'Iloczyn w poprawnej notacji wykładniczej wynosi **$1 \cdot 10^6$**.'
 ```
 
 ## Quiz powtórkowy
@@ -231,11 +293,23 @@ questions:
       - text: '$2^6$'
         correct: true
       - text: '$2^{10}$'
-        feedback: 'To byłby wynik mnożenia $2^5 \cdot 2^5$. W dodawaniu liczymy sztuki: dwie jednakowe potęgi to $2 \cdot 2^5 = 2^1 \cdot 2^5 = 2^6$.'
+        feedback: 'To byłby wynik mnożenia $2^5 \cdot 2^5$. W dodawaniu liczymy sztuki: dwie jednakowe potęgi to $2 \cdot 2^5$, czyli $2^6$.'
       - text: '$4^5$'
-        feedback: 'Sprawdź na liczbach: $2^5 + 2^5 = 32 + 32 = 64 = 2^6$, podczas gdy $4^5 = 1024$.'
+        feedback: 'Sprawdź na liczbach: $2^5 + 2^5$ to $32 + 32 = 64$ (czyli $2^6$), podczas gdy $4^5 = 1024$.'
       - text: '$4^{10}$'
-        feedback: 'Dodajemy dwie liczby po $32$: $32 + 32 = 64 = 2^6$.'
+        feedback: 'Dodajemy dwie liczby po $32$: $32 + 32 = 64$, czyli $2^6$.'
+    explanation: |
+      Dwie identyczne potęgi $2^5$ zapisujemy jako mnożenie przez $2$:
+
+      $$
+      2^5 + 2^5 = 2 \cdot 2^5
+      $$
+
+      Ponieważ $2 = 2^1$, dodajemy wykładniki:
+
+      $$
+      2^1 \cdot 2^5 = 2^6
+      $$
   - question: 'Ile wynosi wartość wyrażenia $(-2)^4 - 2^4$?'
     options:
       - text: '$0$'
@@ -246,6 +320,18 @@ questions:
         feedback: 'W pierwszym składniku minus jest W NAWIASIE przy parzystym wykładniku, więc $(-2)^4 = +16$. Odejmujemy $16$ i dostajemy $0$.'
       - text: '$16$'
         feedback: 'Oba składniki mają wartość $16$, a między nimi stoi odejmowanie: $16 - 16 = 0$.'
+    explanation: |
+      Obliczamy osobno obie potęgi ($-2$ w nawiasie do potęgi parzystej daje $+16$, a $2^4 = 16$):
+
+      $$
+      (-2)^4 - 2^4 = 16 - 16
+      $$
+
+      Odejmujemy:
+
+      $$
+      16 - 16 = 0
+      $$
   - question: 'Ile wynosi $\left(\frac{3}{4}\right)^{-2}$?'
     options:
       - text: '$\frac{16}{9}$'
@@ -253,29 +339,69 @@ questions:
       - text: '$-\frac{9}{16}$'
         feedback: 'Wykładnik ujemny odwraca ułamek, a nie robi go ujemnym! $\left(\frac{4}{3}\right)^2 = \frac{16}{9}$.'
       - text: '$\frac{9}{16}$'
-        feedback: 'Zapomniano odwrócić ułamek przed podniesieniem do kwadratu: $\left(\frac{3}{4}\right)^{-2} = \left(\frac{4}{3}\right)^2 = \frac{16}{9}$.'
+        feedback: 'Zapomniano odwrócić ułamek przed podniesieniem do kwadratu: najpierw zamieniamy na $\left(\frac{4}{3}\right)^2$, co daje $\frac{16}{9}$.'
       - text: '$\frac{4}{3}$'
         feedback: 'Po odwróceniu ułamka trzeba jeszcze podnieść go do drugiej potęgi: $\left(\frac{4}{3}\right)^2 = \frac{16}{9}$.'
+    explanation: |
+      Minus w wykładniku odwraca ułamek i znika:
+
+      $$
+      \left(\frac{3}{4}\right)^{-2} = \left(\frac{4}{3}\right)^2
+      $$
+
+      Podnosimy licznik i mianownik do kwadratu:
+
+      $$
+      \left(\frac{4}{3}\right)^2 = \frac{16}{9}
+      $$
   - question: 'Ile wynosi iloraz $\frac{10^{-2}}{10^{-5}}$?'
     options:
       - text: '$1000$'
         correct: true
       - text: '$0{,}001$'
-        feedback: 'Policz odejmowanie w wykładniku: $-2 - (-5) = -2 + 5 = +3$, więc wynik to $10^3 = 1000$.'
+        feedback: 'Policz odejmowanie w wykładniku: $-2 - (-5)$ daje $-2 + 5 = 3$, więc wynik to $10^3 = 1000$.'
       - text: '$10^{-7}$'
         feedback: 'Przy dzieleniu wykładniki odejmujemy, a nie dodajemy: $-2 - (-5) = +3$, czyli $1000$.'
       - text: '$100$'
         feedback: 'Różnica między $-2$ a $-5$ wynosi $3$, więc $10^3 = 1000$.'
+    explanation: |
+      Odejmujemy wykładnik mianownika od wykładnika licznika (z nawiasem wokół minusa):
+
+      $$
+      \frac{10^{-2}}{10^{-5}} = 10^{-2 - (-5)}
+      $$
+
+      Dwa minusy dają plus ($-2 + 5 = 3$):
+
+      $$
+      10^3 = 1000
+      $$
   - question: 'Która z poniższych liczb jest NAJWIĘKSZA?'
     options:
       - text: '$3^{30}$'
         correct: true
       - text: '$2^{40}$'
-        feedback: 'Sprowadź do wspólnego wykładnika $10$: $2^{40} = (2^4)^{10} = 16^{10}$, natomiast $3^{30} = (3^3)^{10} = 27^{10}$.'
+        feedback: 'Po sprowadzeniu do wykładnika $10$ mamy $2^{40} = 16^{10}$, podczas gdy $3^{30} = 27^{10}$.'
       - text: '$5^{20}$'
-        feedback: 'Ze wspólnym wykładnikiem $10$ mamy $5^{20} = (5^2)^{10} = 25^{10}$, a $3^{30} = 27^{10}$ jest większe!'
+        feedback: 'Ze wspólnym wykładnikiem $10$ mamy $5^{20} = 25^{10}$, a $3^{30} = 27^{10}$ jest większe!'
       - text: '$20^{10}$'
-        feedback: 'Porównaj podstawy przy wykładniku $10$: $20^{10} < 25^{10} < 27^{10} = 3^{30}$.'
+        feedback: 'Porównaj podstawy przy wykładniku $10$: $20 < 25 < 27$, więc największa jest liczba $27^{10} = 3^{30}$.'
+    explanation: |
+      Sprowadzamy wszystkie liczby do wspólnego wykładnika $10$:
+
+      $$
+      2^{40} = (2^4)^{10} = 16^{10}
+      $$
+
+      $$
+      5^{20} = (5^2)^{10} = 25^{10}
+      $$
+
+      $$
+      3^{30} = (3^3)^{10} = 27^{10}
+      $$
+
+      Porównujemy podstawy ($16 < 20 < 25 < 27$), więc największa jest liczba $3^{30}$.
 ```
 
 ## Podsumowanie

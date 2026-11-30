@@ -81,15 +81,43 @@ text: 'W zapisie $a^n$ (czytamy: „$a$ do potęgi $n$”): duża liczba $a$ na 
 
 Potęgować można nie tylko liczby całkowite, ale każdą liczbę wymierną – ułamki zwykłe, liczby mieszane i ułamki dziesiętne. Wystarczy pamiętać o trzech prostych zasadach:
 
-1. **Ułamek zwykły w nawiasie:** mnożymy licznik przez licznik, a mianownik przez mianownik.
-   $$\left(\frac{2}{3}\right)^2 = \frac{2}{3} \cdot \frac{2}{3} = \frac{4}{9}, \qquad \left(\frac{2}{3}\right)^3 = \frac{2}{3} \cdot \frac{2}{3} \cdot \frac{2}{3} = \frac{8}{27}$$
-   **Uwaga na brak nawiasu!** Jeśli zapis wygląda tak: $\frac{2^2}{3}$, wykładnik stoi tylko nad dwójką w liczniku, więc $\frac{2^2}{3} = \frac{4}{3} \neq \frac{4}{9}$!
-2. **Liczba mieszana – najpierw zamień na ułamek niewłaściwy!**
-   Częsta pokusa to policzenie osobno całości i osobno ułamka, np. $\left(1\frac{1}{2}\right)^2 \stackrel{?}{=} 1\frac{1}{4}$. To błąd! Przecież $1\frac{1}{2} = 1{,}5$, a $1{,}5 \cdot 1{,}5 = 2{,}25 = 2\frac{1}{4}$! Zawsze zamieniaj liczbę mieszaną na ułamek niewłaściwy:
-   $$\left(1\frac{1}{2}\right)^2 = \left(\frac{3}{2}\right)^2 = \frac{9}{4} = 2\frac{1}{4}$$
-3. **Ułamek dziesiętny – pilnuj liczby miejsc po przecinku!**
-   $$(0{,}3)^2 = 0{,}3 \cdot 0{,}3 = 0{,}09 \quad (\text{a nie } 0{,}9!)$$
-   $$(0{,}2)^3 = 0{,}2 \cdot 0{,}2 \cdot 0{,}2 = 0{,}008 \quad (\text{trzy cyfry po przecinku!})$$
+1. **Ułamek zwykły w nawiasie:** mnożymy licznik przez licznik, a mianownik przez mianownik. **Uwaga na brak nawiasu!** Jeśli zapis wygląda tak: $\frac{2^2}{3}$, wykładnik stoi tylko nad dwójką w liczniku, więc $\frac{2^2}{3} = \frac{4}{3} \neq \frac{4}{9}$!
+2. **Liczba mieszana – najpierw zamień na ułamek niewłaściwy!** Częsta pokusa to policzenie osobno całości i osobno ułamka, np. $\left(1\frac{1}{2}\right)^2 \stackrel{?}{=} 1\frac{1}{4}$. To błąd! Przecież $1\frac{1}{2} = 1{,}5$, a $1{,}5 \cdot 1{,}5 = 2{,}25$, czyli $2\frac{1}{4}$.
+3. **Ułamek dziesiętny – pilnuj liczby miejsc po przecinku!** Przy kwadracie liczba cyfr po przecinku się podwaja, a przy sześcianie potraja.
+
+```derivation
+title: 'Przykłady – potęgowanie ułamków zwykłych, liczb mieszanych i dziesiętnych'
+steps:
+  - label: 'Ułamek zwykły – kwadrat i sześcian'
+    eq: '\left(\frac{2}{3}\right)^2 = \frac{2}{3} \cdot \frac{2}{3}'
+    op: 'Mnożymy licznik przez licznik i mianownik przez mianownik'
+    why: 'Nawias obejmuje cały ułamek, więc potęgujemy zarówno górę, jak i dół.'
+  - eq: '\frac{4}{9}'
+  - label: 'Sześcian ułamka $\frac{2}{3}$'
+    eq: '\left(\frac{2}{3}\right)^3 = \frac{2}{3} \cdot \frac{2}{3} \cdot \frac{2}{3}'
+    op: 'Mnożymy trzy liczniki ($2^3 = 8$) i trzy mianowniki ($3^3 = 27$)'
+    why: 'Wykładnik $3$ oznacza trzy jednakowe czynniki ułamkowe.'
+  - eq: '\frac{8}{27}'
+  - label: 'Liczba mieszana – zamiana na ułamek niewłaściwy'
+    eq: '\left(1\frac{1}{2}\right)^2 = \left(\frac{3}{2}\right)^2'
+    op: 'Podnosimy do kwadratu licznik i mianownik'
+    why: 'Nigdy nie potęgujemy osobno całości i osobno ułamka – ułamek niewłaściwy daje poprawny wynik.'
+  - eq: '\frac{9}{4}'
+    op: 'Wyłączamy całości z ułamka niewłaściwego'
+    why: 'W dziewięciu czwartych mieszczą się $2$ całości i zostaje $\frac{1}{4}$.'
+  - eq: '2\frac{1}{4}'
+  - label: 'Ułamek dziesiętny – kwadrat $(0{,}3)^2$'
+    eq: '(0{,}3)^2 = 0{,}3 \cdot 0{,}3'
+    op: 'Mnożymy $3 \cdot 3 = 9$ i odliczamy $1 + 1 = 2$ cyfry po przecinku'
+    why: 'Dwa czynniki po jednej cyfrze po przecinku dają dwie cyfry po przecinku (nie $0{,}9$!).'
+  - eq: '0{,}09'
+  - label: 'Ułamek dziesiętny – sześcian $(0{,}2)^3$'
+    eq: '(0{,}2)^3 = 0{,}2 \cdot 0{,}2 \cdot 0{,}2'
+    op: 'Mnożymy $2 \cdot 2 \cdot 2 = 8$ i odliczamy $3$ cyfry po przecinku'
+    why: 'Trzy czynniki po jednej cyfrze po przecinku dają trzy cyfry po przecinku.'
+  - eq: '0{,}008'
+result: 'Pamiętaj o nawiasie przy ułamku zwykłym, zamianie liczby mieszanej na ułamek niewłaściwy i liczeniu miejsc po przecinku!'
+```
 
 ## Największa pułapka potęg: (−2)² kontra −2²
 
@@ -151,19 +179,48 @@ parts:
 
 Zasada jest absolutnie żelazna: **wykładnik działa wyłącznie na to, co stoi bezpośrednio przed nim.**
 
-- W zapisie **$(-2)^2$** bezpośrednio przed wykładnikiem $2$ stoi **cały nawias**. Do kwadratu podnosimy całą liczbę ujemną razem z minusem:
-  $$(-2)^2 = (-2) \cdot (-2) = +4$$
-- W zapisie **$-2^2$** bezpośrednio przed wykładnikiem $2$ stoi **tylko sama cyfra $2$**! Minus czeka z przodu tak jak w zapisie $-(2^2)$:
-  $$-2^2 = -(2 \cdot 2) = -4$$
+W zapisie **$(-2)^2$** bezpośrednio przed wykładnikiem $2$ stoi **cały nawias**. Do kwadratu podnosimy całą liczbę ujemną razem z minusem:
+
+$$
+(-2)^2 = (-2) \cdot (-2) = +4
+$$
+
+W zapisie **$-2^2$** bezpośrednio przed wykładnikiem $2$ stoi **tylko sama cyfra $2$**! Minus czeka z przodu tak jak w zapisie $-(2^2)$:
+
+$$
+-2^2 = -(2 \cdot 2) = -4
+$$
 
 ### Jaki znak ma potęga liczby ujemnej w nawiasie?
 
 Spójrz na kolejne potęgi liczby $-2$:
 
-- $(-2)^1 = -2$ (jeden minus $\to$ wynik **ujemny**)
-- $(-2)^2 = (-2) \cdot (-2) = +4$ (para minusów daje plus $\to$ wynik **dodatni**)
-- $(-2)^3 = (-2) \cdot (-2) \cdot (-2) = (+4) \cdot (-2) = -8$ (jedna para i jeden samotny minus $\to$ wynik **ujemny**)
-- $(-2)^4 = (-2) \cdot (-2) \cdot (-2) \cdot (-2) = (+4) \cdot (+4) = +16$ (dwie pary minusów $\to$ wynik **dodatni**)
+```derivation
+title: 'Kolejne potęgi liczby −2 – jak łączą się minusy?'
+steps:
+  - label: 'Wykładnik $1$ (nieparzysty)'
+    eq: '(-2)^1 = -2'
+    note: 'Jeden minus nie ma pary – wynik jest **ujemny**.'
+  - label: 'Wykładnik $2$ (parzysty)'
+    eq: '(-2)^2 = (-2) \cdot (-2)'
+    op: 'Mnożymy dwa czynniki ujemne'
+    why: 'Jedna para minusów daje plus.'
+  - eq: '+4'
+    note: 'Wynik jest **dodatni**.'
+  - label: 'Wykładnik $3$ (nieparzysty)'
+    eq: '(-2)^3 = (-2) \cdot (-2) \cdot (-2)'
+    op: 'Pierwszą parę zastępujemy przez $+4$'
+    why: 'Dwa minusy tworzą parę ($+4$), a trzeci minus zostaje sam.'
+  - eq: '(+4) \cdot (-2) = -8'
+    note: 'Wynik jest **ujemny**.'
+  - label: 'Wykładnik $4$ (parzysty)'
+    eq: '(-2)^4 = (-2) \cdot (-2) \cdot (-2) \cdot (-2)'
+    op: 'Łączymy minusy w dwie pary po $+4$'
+    why: 'Żaden minus nie zostaje bez pary.'
+  - eq: '(+4) \cdot (+4) = +16'
+    note: 'Wynik jest **dodatni**.'
+result: 'Przy parzystym wykładniku wszystkie minusy łączą się w pary (wynik dodatni), a przy nieparzystym jeden minus zawsze zostaje sam (wynik ujemny)!'
+```
 
 ```callout
 kind: zapamietaj
@@ -250,7 +307,7 @@ $$
 
 Sprawdź uważnie przykłady z nawiasem i bez nawiasu:
 - $7^0 = 1$, $\left(\frac{3}{4}\right)^0 = 1$, $(-5)^0 = 1$,
-- ale **$-5^0 = -(5^0) = -1$** (brak nawiasu – wykładnik $0$ działa tylko na piątkę!).
+- ale **$-5^0$** oznacza $-(5^0)$, czyli **$-1$** (brak nawiasu – wykładnik $0$ działa tylko na piątkę!).
 
 ```callout
 kind: ciekawostka
@@ -274,14 +331,42 @@ cards:
 title: 'Zadanie 1: Liczba mieszana i ujemna potęga nieparzysta'
 prompt: 'Oblicz wartość wyrażenia $\left(-1\frac{1}{3}\right)^2 - (-2)^3$.'
 hint: 'Zamień $-1\frac{1}{3}$ na ułamek niewłaściwy $-\frac{4}{3}$, podnieś do kwadratu (wynik będzie dodatni!), a potem pamiętaj o odejmowaniu liczby ujemnej $(-2)^3 = -8$.'
-answer: '$\left(-1\frac{1}{3}\right)^2 = \left(-\frac{4}{3}\right)^2 = \frac{16}{9} = 1\frac{7}{9}$. Druga potęga: $(-2)^3 = -8$. Zatem $1\frac{7}{9} - (-8) = 1\frac{7}{9} + 8 = 9\frac{7}{9}$.'
+steps:
+  - label: 'Krok 1 – Zamieniamy liczbę mieszaną na ułamek niewłaściwy'
+    eq: '\left(-1\frac{1}{3}\right)^2 = \left(-\frac{4}{3}\right)^2'
+    op: 'Podnosimy cały nawias do kwadratu'
+    why: 'Wykładnik $2$ jest parzysty, więc wynik będzie dodatni: $\frac{4^2}{3^2}$.'
+  - eq: '\frac{16}{9} = 1\frac{7}{9}'
+  - label: 'Krok 2 – Obliczamy drugą potęgę: $(-2)^3$'
+    eq: '(-2)^3 = -8'
+    note: 'Wykładnik $3$ jest nieparzysty, więc wynik jest ujemny.'
+    op: 'Podstawiamy oba wyniki do wyjściowej różnicy'
+    why: 'Uwaga na odejmowanie liczby ujemnej: minus i minus dają plus.'
+  - label: 'Krok 3 – Wykonujemy odejmowanie'
+    eq: '1\frac{7}{9} - (-8) = 1\frac{7}{9} + 8'
+    op: 'Dodajemy całości'
+    why: 'Dodajemy $1 + 8 = 9$, a ułamek $\frac{7}{9}$ przepisujemy.'
+  - eq: '9\frac{7}{9}'
+result: 'Wartość wyrażenia wynosi **$9\frac{7}{9}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Zestaw wszystkich pułapek znakowych'
 prompt: 'Oblicz wartość wyrażenia $-3^2 + (-3)^2 - 7^0 + (-1)^{25}$.'
 hint: 'Policz każdą potęgę z osobna, sprawdzając uważnie nawiasy: $-3^2$, $(-3)^2$, $7^0$ oraz $(-1)^{25}$.'
-answer: 'Mamy kolejno: $-3^2 = -9$, $(-3)^2 = 9$, $7^0 = 1$ oraz $(-1)^{25} = -1$ (wykładnik nieparzysty). Podstawiamy: $-9 + 9 - 1 + (-1) = 0 - 1 - 1 = -2$.'
+steps:
+  - label: 'Krok 1 – Obliczamy każdą z czterech potęg z osobna'
+    text: 'Sprawdzamy nawiasy: $-3^2 = -9$ (brak nawiasu), $(-3)^2 = 9$ (parzysty wykładnik w nawiasie), $7^0 = 1$ oraz $(-1)^{25} = -1$ (nieparzysty wykładnik).'
+    eq: '-3^2 + (-3)^2 - 7^0 + (-1)^{25} = -9 + 9 - 1 + (-1)'
+    op: 'Dodajemy pierwsze dwie liczby przeciwne ($-9 + 9 = 0$)'
+    why: 'Liczby przeciwne znoszą się do zera, co od razu upraszcza rachunek.'
+  - label: 'Krok 2 – Zostają dwa odejmowania jedynki'
+    eq: '0 - 1 - 1'
+    op: 'Obliczamy końcową różnicę'
+    why: 'Od zera odejmujemy $1$, a potem jeszcze $1$.'
+  - label: 'Krok 3 – Wynik końcowy'
+    eq: '-2'
+result: 'Wartość całego wyrażenia wynosi **$-2$**.'
 ```
 
 ## Sprawdź się
@@ -299,16 +384,29 @@ questions:
         feedback: 'Potęga $4^2$ oznacza $4 \cdot 4 = 16$, a nie $4 \cdot 2 = 8$. Z minusem z przodu daje $-16$.'
       - text: '$8$'
         feedback: 'Ani znak, ani mnożenie nie pasują: $4^2 = 16$, a minus bez nawiasu zostaje z przodu, dając $-16$.'
+    explanation: 'Ponieważ nie ma nawiasu, wykładnik $2$ działa wyłącznie na czwórkę: $-4^2 = -(4 \cdot 4) = -16$.'
   - question: 'Ile wynosi $\left(1\frac{1}{2}\right)^2$?'
     options:
       - text: '$2\frac{1}{4}$'
         correct: true
       - text: '$1\frac{1}{4}$'
-        feedback: 'Nie wolno osobno podnosić do kwadratu jedynki i ułamka $\frac{1}{2}$! Zamień liczbę mieszaną na $\frac{3}{2}$, a wtedy $\left(\frac{3}{2}\right)^2 = \frac{9}{4} = 2\frac{1}{4}$.'
+        feedback: 'Nie wolno osobno podnosić do kwadratu jedynki i ułamka $\frac{1}{2}$! Najpierw zamień liczbę mieszaną na $\frac{3}{2}$.'
       - text: '$3$'
-        feedback: 'To wynik mnożenia $1\frac{1}{2} \cdot 2$, a potęga druga to mnożenie liczby przez samą siebie: $\frac{3}{2} \cdot \frac{3}{2} = \frac{9}{4} = 2\frac{1}{4}$.'
+        feedback: 'To wynik mnożenia $1\frac{1}{2} \cdot 2$, a potęga druga to mnożenie liczby przez samą siebie: $\frac{3}{2} \cdot \frac{3}{2} = \frac{9}{4}$.'
       - text: '$1\frac{1}{2}$'
-        feedback: 'Liczba większa od $1$ podniesiona do kwadratu rośnie: $\left(\frac{3}{2}\right)^2 = \frac{9}{4} = 2\frac{1}{4}$.'
+        feedback: 'Liczba większa od $1$ podniesiona do kwadratu rośnie: $\left(\frac{3}{2}\right)^2 = \frac{9}{4}$, czyli $2\frac{1}{4}$.'
+    explanation: |
+      Zamieniamy liczbę mieszaną na ułamek niewłaściwy:
+
+      $$
+      \left(1\frac{1}{2}\right)^2 = \left(\frac{3}{2}\right)^2
+      $$
+
+      Podnosimy do kwadratu licznik i mianownik, a potem wyłączamy całości:
+
+      $$
+      \frac{9}{4} = 2\frac{1}{4}
+      $$
   - question: 'Ile wynosi $(0{,}2)^3$?'
     options:
       - text: '$0{,}008$'
@@ -319,6 +417,18 @@ questions:
         feedback: 'Tu są tylko dwie cyfry po przecinku. Mnożymy trzy ułamki z jedną cyfrą po przecinku, więc wynik ma trzy cyfry: $0{,}008$.'
       - text: '$0{,}6$'
         feedback: '$0{,}6$ to wynik mnożenia $0{,}2 \cdot 3$, a tu mamy trzecią potęgę: $0{,}2 \cdot 0{,}2 \cdot 0{,}2 = 0{,}008$.'
+    explanation: |
+      Rozpisujemy sześcian na trzy czynniki:
+
+      $$
+      (0{,}2)^3 = 0{,}2 \cdot 0{,}2 \cdot 0{,}2
+      $$
+
+      Ponieważ $2^3 = 8$ i mamy łącznie trzy cyfry po przecinku, otrzymujemy:
+
+      $$
+      0{,}008
+      $$
   - question: 'Ile wynosi suma $(-5)^0 + (-1)^{15}$?'
     options:
       - text: '$0$'
@@ -329,6 +439,18 @@ questions:
         feedback: 'W pierwszym składniku minus jest W NAWIASIE, więc $(-5)^0 = +1$. Zatem $1 + (-1) = 0$.'
       - text: '$-1$'
         feedback: 'Każda liczba różna od zera do potęgi $0$ daje $1$ (nie $0$!). Zatem $1 + (-1) = 0$.'
+    explanation: |
+      Obliczamy oba składniki: $(-5)^0 = 1$ oraz $(-1)^{15} = -1$ (nieparzysty wykładnik):
+
+      $$
+      (-5)^0 + (-1)^{15} = 1 + (-1)
+      $$
+
+      Dodajemy dwie liczby przeciwne:
+
+      $$
+      1 + (-1) = 0
+      $$
   - question: 'Która z poniższych liczb jest UJEMNA?'
     options:
       - text: '$-2^4$'
@@ -339,6 +461,7 @@ questions:
         feedback: 'Wykładnik $6$ jest parzysty, a minus stoi w nawiasie, więc wynik to $+64$.'
       - text: '$(-5)^0$'
         feedback: 'Każda liczba różna od zera (w nawiasie) podniesiona do potęgi $0$ daje $+1$.'
+    explanation: 'Tylko $-2^4$ nie ma nawiasu, więc minus zostaje z przodu: $-2^4 = -(2^4) = -16$. Pozostałe trzy liczby są dodatnie.'
 ```
 
 ## Podsumowanie

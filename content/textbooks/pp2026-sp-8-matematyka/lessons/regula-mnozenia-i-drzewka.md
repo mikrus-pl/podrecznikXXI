@@ -22,7 +22,7 @@ Pierwszy odruch podpowiada czasem: „$3 + 4 = 7$”. Chwileczkę – siedem zes
 - Do **rosołu** znowu pasuje każde z 4 drugich dań – kolejne **4 zestawy**.
 - Do **żurku** tak samo – jeszcze **4 zestawy**.
 
-Łącznie mamy więc $4 + 4 + 4 = 3 \cdot 4 = 12$ różnych obiadów! Kiedy dokonujemy **dwóch kolejnych wyborów** (najpierw pierwszy element pary, a *potem* drugi), liczby możliwości **mnożymy**, a nie dodajemy.
+Łącznie mamy więc $4 + 4 + 4$, czyli $3 \cdot 4 = 12$ różnych obiadów! Kiedy dokonujemy **dwóch kolejnych wyborów** (najpierw pierwszy element pary, a *potem* drugi), liczby możliwości **mnożymy**, a nie dodajemy.
 
 ## Od drzewka możliwości i tabelki do reguły mnożenia
 
@@ -154,29 +154,43 @@ parts:
     name: Numery tras
     text: 'Ostatni numer to liczba wszystkich tras.'
 ```
-Z miasteczka $A$ do $B$ prowadzą **3 ścieżki rowerowe**, a z $B$ do $C$ – **5 dróg**. Ile różnych tras prowadzi z $A$ do $C$ przez $B$?
+Z miasteczka $A$ do $B$ prowadzą **3 ścieżki rowerowe**, a z $B$ do $C$ – **5 dróg**. Ile różnych tras prowadzi z $A$ do $C$ przez $B$? A ile będzie wszystkich tras, jeśli między $A$ i $C$ zbudowano dodatkowo **2 bezpośrednie obwodnice** omijające $B$?
 
-- Pierwszy etap ($A \to B$): $3$ sposoby.
-- Drugi etap ($B \to C$): $5$ sposobów.
-
-Liczba tras: $3 \cdot 5 = 15$.
-
-A co, jeśli między $A$ i $C$ zbudowano dodatkowo **2 bezpośrednie obwodnice** omijające $B$? Wtedy do $C$ można dotrzeć przez $B$ ($15$ tras) **albo** bezpośrednio ($2$ trasy). Razem mamy $15 + 2 = 17$ tras.
+```derivation
+title: 'Przykład 1 – Trasy rowerowe z A do C (przez B i z obwodnicami)'
+intro: 'Najpierw zliczamy trasy dwuetapowe prowadzące przez miasteczko $B$, a potem dokładamy bezpośrednie obwodnice.'
+steps:
+  - label: 'Krok 1 – Trasy z A do C przez B'
+    text: 'W pierwszym etapie ($A \to B$) wybieramy jedną z $3$ ścieżek, a w drugim ($B \to C$) jedną z $5$ dróg.'
+    eq: '3 \cdot 5 = 15'
+    op: 'Dodajemy $2$ bezpośrednie obwodnice z $A$ prosto do $C$'
+    why: 'Do $C$ jedziemy przez $B$ **albo** obwodnicą – to dwa wykluczające się warianty podróży, więc liczby tras dodajemy.'
+  - label: 'Krok 2 – Wszystkie trasy z A do C'
+    eq: '15 + 2 = 17'
+result: 'Przez miasteczko $B$ prowadzi **$15$ tras**, a razem z dwiema obwodnicami z $A$ do $C$ można dotrzeć na **$17$ sposobów**.'
+```
 
 ### Przykład 2: Kod do szafki i PIN w telefonie
-Szkolna szafka ma zamek na **jedną literę** ze zbioru $\{A, B, C, D\}$ i **jedną cyfrę** ze zbioru $\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}$. Ile różnych kodów można ustawić?
+Szkolna szafka ma zamek na **jedną literę** ze zbioru $\{A, B, C, D\}$ i **jedną cyfrę** ze zbioru $\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}$. A ile istnieje **dwucyfrowych kodów PIN** (od $00$ do $99$) – z powtarzaniem cyfr i bez powtarzania? W kodzie PIN zero na pierwszym miejscu jest jak najbardziej legalne – kod `07` działa tak samo dobrze jak `70`!
 
-- Litera: $4$ możliwości.
-- Cyfra: $10$ możliwości (pamiętaj o zerze – od $0$ do $9$ jest dziesięć cyfr!).
-
-Łącznie: $4 \cdot 10 = 40$ kodów.
-
-A ile istnieje **dwucyfrowych kodów PIN** (od $00$ do $99$)? W kodzie PIN zero na pierwszym miejscu jest jak najbardziej legalne – kod `07` działa tak samo dobrze jak `70`!
-- Pierwsza cyfra: $10$ możliwości,
-- Druga cyfra: $10$ możliwości (jeśli cyfry mogą się powtarzać),
-- Razem: $10 \cdot 10 = 100$ kodów.
-
-Jeśli zamek wymaga **dwóch różnych cyfr**, to po wybraniu pierwszej ($10$ możliwości) na drugą zostaje o jedną mniej ($9$ możliwości). Dostajemy $10 \cdot 9 = 90$ kodów.
+```derivation
+title: 'Przykład 2 – Zliczanie kodów do szafki i dwucyfrowych kodów PIN'
+steps:
+  - label: 'a) Kod do szafki (litera i cyfra)'
+    text: 'Wybieramy jedną z $4$ liter oraz jedną z $10$ cyfr (pamiętaj o zerze – od $0$ do $9$ jest dziesięć cyfr!).'
+    eq: '4 \cdot 10 = 40'
+    op: 'Przechodzimy do dwucyfrowego kodu PIN z powtarzaniem cyfr'
+    why: 'W kodzie PIN obie pozycje zajmują cyfry ze zbioru od $0$ do $9$, a zero na początku jest dozwolone.'
+  - label: 'b) Dwucyfrowy PIN – cyfry mogą się powtarzać'
+    text: 'Pierwszą cyfrę wybieramy na $10$ sposobów i drugą również na $10$ sposobów.'
+    eq: '10 \cdot 10 = 100'
+    op: 'Sprawdzamy kod PIN o dwóch RÓŻNYCH cyfrach'
+    why: 'Jeśli cyfry nie mogą się powtarzać, to po wyborze pierwszej cyfry na drugą pozycję zostaje o jedną mniej.'
+  - label: 'c) Dwucyfrowy PIN – cyfry nie mogą się powtarzać'
+    text: 'Na pierwsze miejsce mamy $10$ możliwości, a na drugie zostaje już $9$ pozostałych cyfr.'
+    eq: '10 \cdot 9 = 90'
+result: 'Na szafce ustawimy **$40$ kodów**, a dwucyfrowych kodów PIN istnieje **$100$** z powtarzaniem lub **$90$** o różnych cyfrach.'
+```
 
 ```callout
 kind: ciekawostka
@@ -264,12 +278,26 @@ title: Złota zasada kolejności wyboru
 text: 'Jeśli jedna z pozycji ma mocniejszy warunek (np. liczba musi być nieparzysta albo podzielna przez $5$), zacznij zliczanie właśnie od **tej pozycji**!'
 ```
 
-Sprawdźmy to w praktyce dla liczb dwucyfrowych nieparzystych o różnych cyfrach:
-1. Najpierw wybieramy **cyfrę jedności**: musi być nieparzysta, czyli z $\{1, 3, 5, 7, 9\}$ → **$5$ możliwości**.
-2. Następnie wybieramy **cyfrę dziesiątek**: spośród $10$ cyfr nie wolno użyć ani zera, ani tej nieparzystej cyfry, która już stoi na końcu. Odpadają dokładnie dwie cyfry ($0$ i użyta nieparzysta – na pewno są różne!), więc zostaje $10 - 2 = 8$ możliwości.
-3. Reguła mnożenia daje: $5 \cdot 8 = 40$ liczb.
-
-*(Kontrola: wszystkich dwucyfrowych liczb nieparzystych jest $9 \cdot 5 = 45$. Z powtarzającymi się cyframi są $11, 33, 55, 77, 99$ – razem $5$. Odejmujemy: $45 - 5 = 40$. Zgadza się co do sztuki!)*
+```derivation
+title: 'Przykład 3 – Dwucyfrowe liczby nieparzyste o różnych cyfrach'
+intro: 'Zastosujmy złotą zasadę kolejności wyboru i zacznijmy od pozycji z najostrzejszym ograniczeniem.'
+steps:
+  - label: 'Krok 1 – Wybór cyfry jedności (warunek nieparzystości)'
+    text: 'Liczba ma być nieparzysta, więc cyfra jedności musi pochodzić ze zbioru $\{1, 3, 5, 7, 9\}$ – mamy dokładnie **$5$ możliwości**.'
+    op: 'Wybieramy cyfrę dziesiątek spośród pozostałych cyfr'
+    why: 'Na miejscu dziesiątek nie wolno wpisać zera ani cyfry już wybranej na końcu. Zero jest parzyste, więc na pewno odpadają dokładnie dwie różne cyfry!'
+  - label: 'Krok 2 – Liczba możliwości dla cyfry dziesiątek'
+    eq: '10 - 2 = 8'
+    op: 'Mnożymy liczbę możliwości dla obu pozycji'
+    why: 'Dla każdej z $5$ wybranych cyfr jedności istnieje $8$ pasujących cyfr dziesiątek.'
+  - label: 'Krok 3 – Reguła mnożenia'
+    eq: '5 \cdot 8 = 40'
+    op: 'Robimy szybkie sprawdzenie metodą odejmowania'
+    why: 'Wszystkich dwucyfrowych liczb nieparzystych jest $9 \cdot 5 = 45$, a $5$ z nich ma jednakowe cyfry ($11, 33, 55, 77, 99$).'
+  - label: 'Kontrola wyniku'
+    eq: '45 - 5 = 40'
+result: 'Istnieje dokładnie **$40$** dwucyfrowych liczb nieparzystych o różnych cyfrach – obie metody dają ten sam wynik!'
+```
 
 ```steps
 title: Cztery kroki do bezbłędnego użycia reguły mnożenia
@@ -305,22 +333,37 @@ pairs:
 title: Zadanie 1 – liczby z zestawu bez zera i z zerem
 prompt: 'Ile liczb dwucyfrowych o **różnych cyfrach** można utworzyć: (a) z cyfr $\{1, 3, 4, 8, 9\}$, (b) z cyfr $\{0, 1, 4, 6, 9\}$?'
 hint: 'W obu zestawach jest po 5 cyfr, ale w podpunkcie (b) wśród nich znajduje się zero, które nie może stać na początku liczby.'
-answer: |
-  - **(a) Zestaw $\{1, 3, 4, 8, 9\}$ (brak zera):** na pierwszym miejscu może stać dowolna z $5$ cyfr, a na drugim dowolna z $4$ pozostałych. Razem: $5 \cdot 4 = 20$ liczb.
-  - **(b) Zestaw $\{0, 1, 4, 6, 9\}$ (jest zero):** na pierwszym miejscu może stać tylko jedna z $4$ cyfr niezerowych ($\{1, 4, 6, 9\}$). Na drugim miejscu mogą stać $3$ pozostałe cyfry niezerowe **oraz zero**, czyli znowu $4$ cyfry! Razem: $4 \cdot 4 = 16$ liczb.
+steps:
+  - label: '(a) Zestaw $\{1, 3, 4, 8, 9\}$ – brak zera'
+    text: 'Na pierwszym miejscu może stać dowolna z $5$ cyfr, a na drugim dowolna z $4$ pozostałych.'
+    eq: '5 \cdot 4 = 20'
+    op: 'Przechodzimy do podpunktu (b), w którym pojawia się zero'
+    why: 'Zero nie może stać na miejscu dziesiątek, więc sprawdzamy uważnie obie pozycje liczby.'
+  - label: '(b) Zestaw $\{0, 1, 4, 6, 9\}$ – uwaga na zero'
+    text: 'Na pierwszym miejscu wybieramy jedną z $4$ cyfr niezerowych ($\{1, 4, 6, 9\}$). Na drugim miejscu mogą stać $3$ pozostałe cyfry niezerowe **oraz zero** – znowu $4$ możliwości!'
+    eq: '4 \cdot 4 = 16'
+result: 'W podpunkcie (a) można utworzyć **$20$ liczb**, a w podpunkcie (b) – **$16$ liczb**.'
 ```
 
 ```reveal
 title: Zadanie 2 – pułapka na parzyste liczby bez powtórzeń (poziom z gwiazdką)
 prompt: 'Ile **parzystych** liczb dwucyfrowych o **różnych cyfrach** można utworzyć z zestawu cyfr $\{0, 2, 5, 7\}$?'
 hint: 'Rozbij zadanie na dwa osobne przypadki: liczby kończące się na $0$ oraz liczby kończące się na $2$. Dlaczego nie da się tego zrobić jednym mnożeniem? Bo zero i dwójka inaczej wpływają na wybór pierwszej cyfry!'
-answer: |
-  Liczba jest parzysta, gdy jej cyfra jedności to $0$ lub $2$. Ponieważ $0$ i tak nie mogłoby stać na początku, rozdzielamy dwa rozłączne przypadki:
-
-  1. **Cyfra jedności to $0$:** na pierwszym miejscu może stać każda z pozostałych trzech cyfr ($2$, $5$ lub $7$) → **$3$ liczby** ($20, 50, 70$).
-  2. **Cyfra jedności to $2$:** na pierwszym miejscu nie może stać ani $2$, ani $0$, więc zostają tylko $5$ i $7$ → **$2$ liczby** ($52, 72$).
-
-  Łącznie (przypadek pierwszy **albo** drugi → dodajemy!): $3 + 2 = 5$ liczb.
+intro: 'Liczba jest parzysta, gdy jej cyfra jedności to $0$ lub $2$. Ponieważ $0$ i tak nie może stać na początku, rozdzielamy zadanie na dwa rozłączne przypadki.'
+steps:
+  - label: 'Przypadek 1 – Cyfra jedności to 0'
+    text: 'Na pierwszym miejscu może stać każda z pozostałych trzech cyfr ($2$, $5$ lub $7$), co daje liczby $20, 50, 70$.'
+    eq: '3 \cdot 1 = 3'
+    op: 'Rozpatrujemy drugi przypadek – cyfra jedności to $2$'
+    why: 'Gdy na końcu stoi $2$, musimy osobno wykluczyć zarówno użyte $2$, jak i zakazane na początku $0$.'
+  - label: 'Przypadek 2 – Cyfra jedności to 2'
+    text: 'Na pierwszym miejscu nie może stać ani $2$, ani $0$ – zostają tylko cyfry $5$ i $7$ (liczby $52, 72$).'
+    eq: '2 \cdot 1 = 2'
+    op: 'Dodajemy liczby z obu rozłącznych przypadków'
+    why: 'Liczba kończy się na $0$ **albo** na $2$ – warianty się wykluczają, więc wyniki dodajemy.'
+  - label: 'Łączna liczba możliwości'
+    eq: '3 + 2 = 5'
+result: 'Można utworzyć dokładnie **$5$ parzystych liczb** dwucyfrowych o różnych cyfrach ($20, 50, 70, 52, 72$).'
 ```
 
 ## Sprawdź się

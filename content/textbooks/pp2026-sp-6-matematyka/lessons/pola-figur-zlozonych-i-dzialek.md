@@ -76,26 +76,55 @@ parts:
     text: Działania, które daje wybrany sposób.
 ```
 
-**Przykład 1 – działka w kształcie litery L:**
-Działka ma szerokość $14\ \text{m}$ i długość $10\ \text{m}$, ale z jej prawego górnego narożnika wycięto prostokąt o wymiarach $6\ \text{m}$ na $4\ \text{m}$ (na drogę dojazdową). Zatem górna pozioma krawędź działki ma $14 - 6 = 8\ \text{m}$, a prawa pionowa $10 - 4 = 6\ \text{m}$.
+```derivation
+title: 'Przykład 1 – Działka w kształcie litery L (dwoma sposobami)'
+intro: 'Działka ma szerokość $14\ \text{m}$ i długość $10\ \text{m}$, a z jej prawego górnego narożnika wycięto prostokąt $6\ \text{m} \times 4\ \text{m}$ na drogę dojazdową. Górna krawędź ma więc $14 - 6 = 8\ \text{m}$, a prawa $10 - 4 = 6\ \text{m}$.'
+steps:
+  - label: 'Sposób A, Krok 1 – Górny prostokąt (8 m × 4 m)'
+    eq: '8\ \text{m} \cdot 4\ \text{m} = 32\ \text{m}^2'
+    op: 'Obliczamy pole dolnego prostokąta ($14\ \text{m} \times 6\ \text{m}$)'
+    why: 'Rozcinamy działkę poziomo na dwa osobne prostokąty.'
+  - label: 'Sposób A, Krok 2 – Dolny prostokąt (14 m × 6 m)'
+    eq: '14\ \text{m} \cdot 6\ \text{m} = 84\ \text{m}^2'
+    op: 'Dodajemy pola obu prostokątów'
+    why: 'Części nie nakładają się na siebie, więc ich pola sumujemy.'
+  - label: 'Sposób A, Krok 3 – Pole całej działki'
+    eq: '32\ \text{m}^2 + 84\ \text{m}^2 = 116\ \text{m}^2'
+    op: 'Sprawdzamy wynik sposobem B (dopełnienie do dużego prostokąta)'
+    why: 'Przy dopełnianiu nawet nie trzeba wyznaczać brakujących odcinków krawędzi.'
+  - label: 'Sposób B, Krok 1 – Cały duży prostokąt (14 m × 10 m)'
+    eq: '14\ \text{m} \cdot 10\ \text{m} = 140\ \text{m}^2'
+    op: 'Obliczamy pole wyciętego narożnika ($6\ \text{m} \times 4\ \text{m}$)'
+    why: 'Tę część zabrano na drogę dojazdową, więc ją odejmiemy.'
+  - label: 'Sposób B, Krok 2 – Wycięty narożnik'
+    eq: '6\ \text{m} \cdot 4\ \text{m} = 24\ \text{m}^2'
+    op: 'Odejmujemy wycięcie od dużego prostokąta'
+    why: 'Zostaje dokładnie powierzchnia działki.'
+  - label: 'Sposób B, Krok 3 – Pole działki po odjęciu'
+    eq: '140\ \text{m}^2 - 24\ \text{m}^2 = 116\ \text{m}^2'
+result: 'Oba sposoby dają dokładnie **$116\ \text{m}^2$** – a metoda dopełniania była jeszcze szybsza!'
+```
 
-- **Sposób A (podział na dwa prostokąty):**
-  * górny prostokąt: $8\ \text{m} \cdot 4\ \text{m} = 32\ \text{m}^2$,
-  * dolny prostokąt: $14\ \text{m} \cdot 6\ \text{m} = 84\ \text{m}^2$,
-  * razem: $32 + 84 = 116\ \text{m}^2$.
-- **Sposób B (dopełnienie do dużego prostokąta):**
-  * cały prostokąt: $14\ \text{m} \cdot 10\ \text{m} = 140\ \text{m}^2$,
-  * wycięty narożnik: $6\ \text{m} \cdot 4\ \text{m} = 24\ \text{m}^2$,
-  * działka: $140 - 24 = 116\ \text{m}^2$.
-
-Oba sposoby dają dokładnie **$116\ \text{m}^2$** – a przy dopełnianiu nie trzeba nawet było obliczać brakujących odcinków krawędzi!
-
-**Przykład 2 – ściana szczytowa domku:**
-Ściana składa się z dolnego prostokąta o szerokości $8\ \text{m}$ i wysokości $3\ \text{m}$ oraz trójkątnego szczytu, którego czubek sięga $5\ \text{m}$ nad ziemią.
-- Wysokość samego trójkąta: $5 - 3 = 2\ \text{m}$.
-- Pole prostokąta: $8 \cdot 3 = 24\ \text{m}^2$.
-- Pole trójkąta: $\frac{8 \cdot 2}{2} = 8\ \text{m}^2$.
-- Cała ściana: $24 + 8 = 32\ \text{m}^2$.
+```derivation
+title: 'Przykład 2 – Ściana szczytowa domku'
+intro: 'Ściana składa się z dolnego prostokąta o szerokości $8\ \text{m}$ i wysokości $3\ \text{m}$ oraz trójkątnego szczytu, którego czubek sięga $5\ \text{m}$ nad ziemią.'
+steps:
+  - label: 'Krok 1 – Wysokość samego trójkątnego szczytu'
+    eq: '5\ \text{m} - 3\ \text{m} = 2\ \text{m}'
+    op: 'Obliczamy pole dolnego prostokąta ($8\ \text{m} \times 3\ \text{m}$)'
+    why: 'Dzielimy ścianę na dwie znane figury – prostokąt i trójkąt – i liczymy ich pola osobno.'
+  - label: 'Krok 2 – Pole prostokąta'
+    eq: '8 \cdot 3 = 24\ \text{m}^2'
+    op: 'Obliczamy pole trójkąta o podstawie $8\ \text{m}$ i wysokości $2\ \text{m}$'
+    why: 'Stosujemy wzór na pole trójkąta $P = \frac{a \cdot h}{2}$.'
+  - label: 'Krok 3 – Pole trójkąta'
+    eq: '\frac{8 \cdot 2}{2} = 8\ \text{m}^2'
+    op: 'Dodajemy pole prostokąta i pole trójkąta'
+    why: 'Suma obu części daje powierzchnię całej ściany szczytowej.'
+  - label: 'Krok 4 – Cała ściana'
+    eq: '24 + 8 = 32\ \text{m}^2'
+result: 'Powierzchnia całej ściany szczytowej wynosi **$32\ \text{m}^2$**.'
+```
 
 ```callout
 kind: wskazowka
@@ -158,7 +187,11 @@ parts:
 Wyobraź sobie kwadrat o boku $1\ \text{m}$ narysowany kredą na boisku. Jego podstawa ma $100\ \text{cm}$, więc wzdłuż dolnej krawędzi ułożysz rząd ze **$100$** kwadracików o boku $1\ \text{cm}$. Ale wysokość tego dużego kwadratu też wynosi $100\ \text{cm}$ – zmieści się więc aż **$100$ takich rzędów** jeden nad drugim!
 
 $$
-1\ \text{m}^2 = 1\ \text{m} \cdot 1\ \text{m} = 100\ \text{cm} \cdot 100\ \text{cm} = 10\,000\ \text{cm}^2
+\begin{aligned}
+1\ \text{m}^2 &= 1\ \text{m} \cdot 1\ \text{m} \\
+              &= 100\ \text{cm} \cdot 100\ \text{cm} \\
+              &= 10\,000\ \text{cm}^2
+\end{aligned}
 $$
 
 Gdy bok kwadratu rośnie $10$ razy, jego pole rośnie $10 \cdot 10 = 100$ razy. Gdy bok rośnie $100$ razy, pole rośnie $100 \cdot 100 = 10\,000$ razy!
@@ -237,17 +270,39 @@ title: Schodki po 100 – jeden schemat zamiast siedmiu regułek
 text: |-
   Ustaw jednostki pola w kolejności od najmniejszej do największej:
 
-  $$\text{mm}^2 \longrightarrow \text{cm}^2 \longrightarrow \text{dm}^2 \longrightarrow \text{m}^2 \longrightarrow \text{a} \longrightarrow \text{ha} \longrightarrow \text{km}^2$$
+  $$
+  \text{mm}^2 \longrightarrow \text{cm}^2 \longrightarrow \text{dm}^2 \longrightarrow \text{m}^2 \longrightarrow \text{a} \longrightarrow \text{ha} \longrightarrow \text{km}^2
+  $$
 
   - Idąc o **jeden stopień w lewo** (na mniejszą jednostkę), **mnożysz przez $100$** (dopisz dwa zera albo przesuń przecinek o $2$ miejsca w prawo).
   - Idąc o **jeden stopień w prawo** (na większą jednostkę), **dzielisz przez $100$** (przesuń przecinek o $2$ miejsca w lewo).
   - Przeskakując **dwa stopnie** (np. z $\text{m}^2$ na $\text{cm}^2$ albo z $\text{ha}$ na $\text{m}^2$), mnożysz lub dzielisz przez $100 \cdot 100 = 10\,000$!
 ```
 
-Sprawdźmy to w działaniu:
-- $3{,}5\ \text{ha} = 3{,}5 \cdot 100\ \text{a} = 350\ \text{a} = 350 \cdot 100\ \text{m}^2 = 35\,000\ \text{m}^2$.
-- $450\ \text{cm}^2 = 450 : 100\ \text{dm}^2 = 4{,}5\ \text{dm}^2$.
-- $2400\ \text{m}^2 = 2400 : 100\ \text{a} = 24\ \text{a} = 0{,}24\ \text{ha}$.
+```derivation
+title: 'Przykłady – Przeliczanie jednostek pola po schodkach'
+intro: 'Przećwiczmy skoki co $100$ na trzech przykładach: w dół (na mniejszą jednostkę) oraz w górę (na większą jednostkę).'
+steps:
+  - label: 'Przykład 1 – 3,5 ha na ary (1 stopień w lewo: · 100)'
+    eq: '3{,}5 \cdot 100 = 350\ \text{a}'
+    op: 'Idziemy o kolejny stopień w lewo – z arów na $\text{m}^2$ ($\cdot 100$)'
+    why: 'Jeden ar to $100\ \text{m}^2$, więc dopisujemy dwa zera.'
+  - label: '350 a na metry kwadratowe'
+    eq: '350 \cdot 100 = 35\,000\ \text{m}^2'
+    op: 'Przeliczamy $450\ \text{cm}^2$ na $\text{dm}^2$ (1 stopień w prawo: $: 100$)'
+    why: 'Przechodząc na większą sąsiednią jednostkę, dzielimy przez $100$ (przesuwamy przecinek o $2$ miejsca w lewo).'
+  - label: 'Przykład 2 – 450 cm² na decymetry kwadratowe'
+    eq: '450 : 100 = 4{,}5\ \text{dm}^2'
+    op: 'Przeliczamy $2400\ \text{m}^2$ najpierw na ary (1 stopień w prawo: $: 100$)'
+    why: 'Sto metrów kwadratowych tworzy jeden ar.'
+  - label: 'Przykład 3 – 2400 m² na ary'
+    eq: '2400 : 100 = 24\ \text{a}'
+    op: 'Idziemy jeszcze o jeden stopień w prawo – z arów na hektary ($: 100$)'
+    why: 'Sto arów to jeden hektar, więc dzielimy $24$ przez $100$.'
+  - label: '24 a na hektary'
+    eq: '24 : 100 = 0{,}24\ \text{ha}'
+result: 'Mamy: $3{,}5\ \text{ha}$ to **$350\ \text{a}$** (czyli **$35\,000\ \text{m}^2$**), $450\ \text{cm}^2$ to **$4{,}5\ \text{dm}^2$**, a $2400\ \text{m}^2$ to **$24\ \text{a}$** (czyli **$0{,}24\ \text{ha}$**).'
+```
 
 ```callout
 kind: ciekawostka
@@ -277,39 +332,64 @@ pairs:
 title: Zadanie 1 – działka w kształcie trapezu
 prompt: 'Działka rolna ma kształt trapezu o równoległych podstawach długości $40\ \text{m}$ i $60\ \text{m}$ oraz szerokości (wysokości) $30\ \text{m}$. Oblicz jej powierzchnię w metrach kwadratowych oraz w arach.'
 hint: 'Najpierw policz pole trapezu ze wzoru $P = \frac{(a + b) \cdot h}{2}$, a potem podziel wynik przez $100$, aby zamienić $\text{m}^2$ na ary.'
-answer: |-
-  $$P = \frac{(40 + 60) \cdot 30}{2} = \frac{100 \cdot 30}{2} = 50 \cdot 30 = 1500\ \text{m}^2$$
-
-  Zamieniamy metry kwadratowe na ary ($1\ \text{a} = 100\ \text{m}^2$):
-  $$1500\ \text{m}^2 = 1500 : 100\ \text{a} = 15\ \text{a}$$
-
-  Działka ma powierzchnię $1500\ \text{m}^2$, czyli $15\ \text{a}$.
+steps:
+  - label: 'Krok 1 – Podstawienie danych do wzoru na pole trapezu'
+    eq: 'P = \frac{(40 + 60) \cdot 30}{2}'
+    op: 'Dodajemy długości podstaw w nawiasie ($40 + 60$)'
+    why: 'Zgodnie z kolejnością działań najpierw wykonujemy dodawanie wewnątrz nawiasu.'
+  - eq: 'P = \frac{100 \cdot 30}{2}'
+    op: 'Skracamy $100$ przez $2$'
+    why: 'Dzielenie $100 : 2 = 50$ pozwala pozbyć się ułamka i łatwo policzyć iloczyn w pamięci.'
+  - eq: 'P = 50 \cdot 30 = 1500\ \text{m}^2'
+    op: 'Dzielimy przez $100$, aby zamienić $\text{m}^2$ na ary'
+    why: 'Jeden ar to dokładnie $100\ \text{m}^2$ (jeden stopień w prawo na schodkach).'
+  - label: 'Krok 2 – Zamiana na ary'
+    eq: '1500 : 100 = 15\ \text{a}'
+result: 'Działka ma powierzchnię **$1500\ \text{m}^2$**, czyli **$15\ \text{a}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – park miejski z wydzielonym parkingiem
 prompt: 'Prostokątny teren o wymiarach $250\ \text{m}$ na $180\ \text{m}$ przeznaczono na park miejski. W jednym z narożników wydzielono jednak prostokątny parking o wymiarach $50\ \text{m}$ na $100\ \text{m}$. Ile hektarów zajmuje sama część zielona parku?'
 hint: 'Użyj metody dopełniania: od pola całego prostokąta odejmij pole parkingu, a wynik w $\text{m}^2$ podziel przez $10\,000$.'
-answer: |-
-  - Pole całego terenu: $250 \cdot 180 = 45\,000\ \text{m}^2$.
-  - Pole parkingu: $50 \cdot 100 = 5000\ \text{m}^2$.
-  - Pole części zielonej: $45\,000 - 5000 = 40\,000\ \text{m}^2$.
-
-  Ponieważ $1\ \text{ha} = 10\,000\ \text{m}^2$:
-  $$40\,000\ \text{m}^2 = 40\,000 : 10\,000\ \text{ha} = 4\ \text{ha}$$
-
-  Część zielona parku zajmuje $4\ \text{ha}$.
+steps:
+  - label: 'Krok 1 – Pole całego terenu'
+    eq: '250 \cdot 180 = 45\,000\ \text{m}^2'
+    op: 'Obliczamy pole prostokątnego parkingu'
+    why: 'Stosujemy metodę dopełniania – pole parkingu odejmiemy od całego prostokąta.'
+  - label: 'Krok 2 – Pole parkingu'
+    eq: '50 \cdot 100 = 5000\ \text{m}^2'
+    op: 'Odejmujemy pole parkingu od pola całego terenu'
+    why: 'Zostaje wyłącznie powierzchnia części zielonej parku.'
+  - label: 'Krok 3 – Pole części zielonej w m²'
+    eq: '45\,000 - 5000 = 40\,000\ \text{m}^2'
+    op: 'Dzielimy wynik przez $10\,000$, aby zamienić $\text{m}^2$ na hektary'
+    why: 'Jeden hektar to dokładnie $10\,000\ \text{m}^2$ (dwa stopnie po $100$ na schodkach).'
+  - label: 'Krok 4 – Zamiana na hektary'
+    eq: '40\,000 : 10\,000 = 4\ \text{ha}'
+result: 'Część zielona parku zajmuje dokładnie **$4\ \text{ha}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – chorągiewka na tablicę szkolną
 prompt: 'Z prostokątnego arkusza papieru o wymiarach $12\ \text{cm}$ na $8\ \text{cm}$ wycięto przy krótszym boku trójkąt o podstawie $8\ \text{cm}$ i wysokości $3\ \text{cm}$, tworząc kształt chorągiewki. Oblicz pole chorągiewki w $\text{cm}^2$ i $\text{mm}^2$.'
 hint: 'Odejmij pole wyciętego trójkąta od pola całego prostokąta. Pamiętaj, że $1\ \text{cm}^2 = 100\ \text{mm}^2$.'
-answer: |-
-  - Pole całego prostokąta: $12 \cdot 8 = 96\ \text{cm}^2$.
-  - Pole wyciętego trójkąta: $\frac{8 \cdot 3}{2} = 12\ \text{cm}^2$.
-  - Pole chorągiewki: $96 - 12 = 84\ \text{cm}^2$.
-  - W milimetrach kwadratowych: $84 \cdot 100 = 8400\ \text{mm}^2$.
+steps:
+  - label: 'Krok 1 – Pole całego prostokątnego arkusza'
+    eq: '12 \cdot 8 = 96\ \text{cm}^2'
+    op: 'Obliczamy pole wyciętego trójkąta'
+    why: 'Stosujemy wzór $P = \frac{a \cdot h}{2}$ dla podstawy $8\ \text{cm}$ i wysokości $3\ \text{cm}$.'
+  - label: 'Krok 2 – Pole wyciętego trójkąta'
+    eq: '\frac{8 \cdot 3}{2} = 12\ \text{cm}^2'
+    op: 'Odejmujemy pole trójkąta od pola prostokąta'
+    why: 'Trójkąt został wycięty z arkusza, więc jego pole odejmujemy.'
+  - label: 'Krok 3 – Pole chorągiewki w cm²'
+    eq: '96 - 12 = 84\ \text{cm}^2'
+    op: 'Mnożymy przez $100$, aby zamienić $\text{cm}^2$ na $\text{mm}^2$'
+    why: 'Jeden centymetr kwadratowy mieści dokładnie $100\ \text{mm}^2$.'
+  - label: 'Krok 4 – Zamiana na milimetry kwadratowe'
+    eq: '84 \cdot 100 = 8400\ \text{mm}^2'
+result: 'Pole chorągiewki wynosi **$84\ \text{cm}^2$**, czyli **$8400\ \text{mm}^2$**.'
 ```
 
 ## Sprawdź się
@@ -336,7 +416,12 @@ questions:
       - text: '$350\ \text{m}^2$'
         feedback: '$350$ to liczba arów, a nie metrów kwadratowych!'
       - text: '$350\,000\ \text{m}^2$'
-    explanation: 'Jeden hektar to $10\,000\ \text{m}^2$, więc $3{,}5\ \text{ha} = 3{,}5 \cdot 10\,000 = 35\,000\ \text{m}^2$.'
+    explanation: |
+      Jeden hektar to dokładnie $10\,000\ \text{m}^2$, więc mnożymy przez $10\,000$:
+
+      $$
+      3{,}5 \cdot 10\,000 = 35\,000\ \text{m}^2
+      $$
   - question: 'Prostokątna działka ma wymiary $25\ \text{m}$ na $40\ \text{m}$. Ile wynosi jej pole w arach?'
     options:
       - text: '$10\ \text{a}$'
@@ -346,7 +431,18 @@ questions:
       - text: '$1\ \text{a}$'
         feedback: 'Jeden ar to tylko $100\ \text{m}^2$, a ta działka ma aż $1000\ \text{m}^2$.'
       - text: '$1000\ \text{a}$'
-    explanation: 'Pole wynosi $25 \cdot 40 = 1000\ \text{m}^2$. Dzieląc przez $100$, otrzymujemy $10\ \text{a}$.'
+    explanation: |
+      Najpierw obliczamy pole działki w metrach kwadratowych:
+
+      $$
+      25 \cdot 40 = 1000\ \text{m}^2
+      $$
+
+      Następnie zamieniamy $\text{m}^2$ na ary (dzielimy przez $100$):
+
+      $$
+      1000 : 100 = 10\ \text{a}
+      $$
   - question: 'Z kwadratu o boku $10\ \text{cm}$ odcięto w narożniku trójkąt prostokątny o przyprostokątnych $4\ \text{cm}$ i $6\ \text{cm}$. Jakie pole ma pozostała część kartki?'
     options:
       - text: '$88\ \text{cm}^2$'
@@ -356,7 +452,24 @@ questions:
       - text: '$90\ \text{cm}^2$'
       - text: '$112\ \text{cm}^2$'
         feedback: 'Trójkąt został wycięty, więc jego pole odejmujemy, a nie dodajemy.'
-    explanation: 'Pole kwadratu to $10 \cdot 10 = 100\ \text{cm}^2$. Pole wyciętego trójkąta to $\frac{4 \cdot 6}{2} = 12\ \text{cm}^2$. Pozostaje $100 - 12 = 88\ \text{cm}^2$.'
+    explanation: |
+      Obliczamy pole całego kwadratu:
+
+      $$
+      10 \cdot 10 = 100\ \text{cm}^2
+      $$
+
+      Następnie pole wyciętego trójkąta:
+
+      $$
+      \frac{4 \cdot 6}{2} = 12\ \text{cm}^2
+      $$
+
+      Na koniec odejmujemy wyciętą część:
+
+      $$
+      100 - 12 = 88\ \text{cm}^2
+      $$
   - question: 'Ile hektarów zajmuje obszar o powierzchni $0{,}4\ \text{km}^2$?'
     options:
       - text: '$40\ \text{ha}$'

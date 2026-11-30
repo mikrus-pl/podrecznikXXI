@@ -73,7 +73,7 @@ steps:
   - text: 'Teraz każdą część paska przecinamy dokładnie na **2** mniejsze kawałki. Wszystkich części jest 2 razy więcej ($2 \cdot 2 = 4$), ale zamalowanych też jest 2 razy więcej ($1 \cdot 2 = 2$)! Otrzymujemy $\frac{2}{4}$.'
   - text: 'Gdy każdą z 2 początkowych części potniemy na **3** równe kawałki, liczba wszystkich części wzrośnie 3 razy ($2 \cdot 3 = 6$), a liczba zamalowanych również 3 razy ($1 \cdot 3 = 3$): mamy $\frac{3}{6}$.'
   - title: Wniosek
-    text: 'Ilość zamalowanego ciasta się nie zmieniła, zmieniły się tylko cięcia: $\frac{1}{2} = \frac{2}{4} = \frac{3}{6}$.'
+    text: 'Ilość zamalowanego ciasta się nie zmieniła, zmieniły się tylko cięcia – wszystkie trzy ułamki ($\frac{1}{2}$, $\frac{2}{4}$ i $\frac{3}{6}$) oznaczają dokładnie tę samą połowę.'
 done: Rozumiem!
 ```
 
@@ -117,11 +117,15 @@ title: Rozszerzanie i skracanie ułamka
 text: |
   **Rozszerzanie ułamka** polega na pomnożeniu jego licznika i mianownika przez tę samą liczbę naturalną różną od zera:
 
-  $$\frac{2}{3} = \frac{2 \cdot 4}{3 \cdot 4} = \frac{8}{12}$$
+  $$
+  \frac{2}{3} = \frac{2 \cdot 4}{3 \cdot 4}
+  $$
 
   **Skracanie ułamka** polega na podzieleniu licznika i mianownika przez tę samą liczbę naturalną większą od $1$ (ich wspólny dzielnik):
 
-  $$\frac{6}{8} = \frac{6 : 2}{8 : 2} = \frac{3}{4}$$
+  $$
+  \frac{6}{8} = \frac{6 : 2}{8 : 2}
+  $$
 
   Ułamek, którego nie można już skrócić (licznik i mianownik nie mają wspólnego dzielnika większego od $1$), nazywamy **ułamkiem nieskracalnym**.
 ```
@@ -132,14 +136,54 @@ title: Uwaga na pułapkę dodawania!
 text: 'Wartość ułamka nie zmienia się, gdy licznik i mianownik **mnożymy** lub **dzielimy** przez tę samą liczbę. **Nie wolno** dodawać ani odejmować tej samej liczby od licznika i mianownika! Sprawdź: gdyby do $\frac{1}{2}$ dodać po $1$ na górze i na dole, wyszłoby $\frac{2}{3}$ – a przecież dwie trzecie to więcej niż połowa!'
 ```
 
-Zobacz, jak w praktyce rozszerzamy i skracamy ułamki:
+Zobacz krok po kroku, jak w praktyce rozszerzamy i skracamy ułamki:
+
+```derivation
+title: Przykład 1 – Rozszerzanie ułamka do zadanego mianownika
+intro: 'Rozszerz ułamek $\frac{3}{5}$ tak, aby otrzymać mianownik $20$.'
+steps:
+  - label: 'Krok 1 – Dobieramy mnożnik'
+    eq: '\frac{3}{5}'
+    op: 'Mnożymy licznik i mianownik przez $4$'
+    why: 'Aby z mianownika $5$ otrzymać $20$, mnożymy przez $4$ ($5 \cdot 4 = 20$). Licznik mnożymy przez tę samą liczbę, żeby wartość ułamka się nie zmieniła.'
+  - eq: '\frac{3 \cdot 4}{5 \cdot 4}'
+    op: 'Wykonujemy mnożenie na górze i na dole'
+    why: 'Liczymy nowy licznik ($3 \cdot 4 = 12$) oraz nowy mianownik ($5 \cdot 4 = 20$).'
+  - label: 'Krok 2 – Wynik'
+    eq: '\frac{12}{20}'
+result: 'Po rozszerzeniu do mianownika $20$ ułamek $\frac{3}{5}$ przyjmuje postać **$\frac{12}{20}$**.'
+```
+
+```derivation
+title: Przykład 2 – Skracanie ułamka krok po kroku
+intro: 'Skróć ułamek $\frac{12}{18}$ do postaci nieskracalnej.'
+steps:
+  - label: 'Krok 1 – Pierwsze skracanie (przez $2$)'
+    eq: '\frac{12}{18}'
+    op: 'Dzielimy licznik i mianownik przez $2$'
+    why: 'Obie liczby ($12$ i $18$) są parzyste, więc na pewno dzielą się przez $2$.'
+  - eq: '\frac{12 : 2}{18 : 2}'
+    op: 'Zapisujemy otrzymany ułamek'
+    why: 'Otrzymujemy $12 : 2 = 6$ w liczniku oraz $18 : 2 = 9$ w mianowniku.'
+  - label: 'Krok 2 – Drugie skracanie (przez $3$)'
+    eq: '\frac{6}{9}'
+    op: 'Dzielimy licznik i mianownik przez $3$'
+    why: 'Sprawdzamy, czy ułamek da się skrócić jeszcze raz: obie liczby ($6$ i $9$) dzielą się przez $3$.'
+  - eq: '\frac{6 : 3}{9 : 3}'
+    op: 'Zapisujemy ułamek nieskracalny'
+    why: 'Dostajemy $6 : 3 = 2$ oraz $9 : 3 = 3$. Liczby $2$ i $3$ nie mają już wspólnego dzielnika większego od $1$.'
+  - eq: '\frac{2}{3}'
+result: 'Postać nieskracalna ułamka $\frac{12}{18}$ to **$\frac{2}{3}$** (można też od razu skrócić przez $6$).'
+```
+
+Zestawienie kilku przykładów w skrócie:
 
 | zadanie | jak myślimy | wynik |
 |---|---|---|
 | rozszerz $\frac{3}{5}$ do mianownika $20$ | aby z $5$ dostać $20$, mnożymy przez $4$ | $\frac{3 \cdot 4}{5 \cdot 4} = \frac{12}{20}$ |
 | rozszerz $\frac{4}{7}$ przez $3$ | mnożymy licznik i mianownik przez $3$ | $\frac{4 \cdot 3}{7 \cdot 3} = \frac{12}{21}$ |
 | skróć $\frac{9}{12}$ | obie liczby dzielą się przez $3$ | $\frac{9 : 3}{12 : 3} = \frac{3}{4}$ |
-| skróć $\frac{12}{18}$ do nieskracalnego | najpierw przez $2$: $\frac{6}{9}$, potem przez $3$ (lub od razu przez $6$) | $\frac{12 : 6}{18 : 6} = \frac{2}{3}$ |
+| skróć $\frac{12}{18}$ do nieskracalnego | najpierw przez $2$ (do $\frac{6}{9}$), potem przez $3$ – lub od razu przez $6$ | $\frac{12 : 6}{18 : 6} = \frac{2}{3}$ |
 
 ## Ten sam adres na osi liczbowej
 
@@ -183,7 +227,12 @@ questions:
       - text: '$\frac{4}{5}$'
         feedback: Pamiętaj – nie wolno dodawać jedynki do licznika i mianownika!
       - text: '$\frac{12}{15}$'
-    explanation: 'Rozszerzamy $\frac{3}{4}$ przez 3: $\frac{3 \cdot 3}{4 \cdot 3} = \frac{9}{12}$.'
+    explanation: |
+      Rozszerzamy ułamek $\frac{3}{4}$ przez $3$ (mnożymy licznik i mianownik przez $3$):
+
+      $$
+      \frac{3 \cdot 3}{4 \cdot 3} = \frac{9}{12}
+      $$
   - question: 'Jaką liczbę trzeba wpisać zamiast znaku zapytania, aby równość $\frac{2}{5} = \frac{?}{25}$ była prawdziwa?'
     options:
       - text: '10'
@@ -202,7 +251,14 @@ questions:
       - text: '$\frac{1}{5}$'
       - text: '$\frac{4}{6}$'
         feedback: '$\frac{4}{6}$ jest równe $\frac{10}{15}$, ale można je jeszcze skrócić przez 2.'
-    explanation: 'Dzielimy licznik i mianownik przez 5: $10 : 5 = 2$ oraz $15 : 5 = 3$. Otrzymujemy $\frac{2}{3}$.'
+    explanation: |
+      Dzielimy licznik i mianownik przez ich wspólny dzielnik $5$:
+
+      $$
+      \frac{10 : 5}{15 : 5} = \frac{2}{3}
+      $$
+
+      Liczby $2$ i $3$ nie mają już wspólnego dzielnika większego od $1$, więc ułamek jest nieskracalny.
   - question: Który z tych ułamków jest już nieskracalny?
     options:
       - text: '$\frac{7}{9}$'
@@ -233,28 +289,79 @@ prompt: |
   a) Rozszerz ułamki do mianownika 24: $\frac{1}{2}$, $\frac{3}{4}$, $\frac{5}{6}$, $\frac{3}{8}$.  
   b) Skróć do postaci nieskracalnej: $\frac{8}{10}$, $\frac{12}{16}$, $\frac{15}{25}$, $\frac{14}{21}$.
 hint: 'W punkcie b szukaj największej liczby, przez którą dzielą się jednocześnie licznik i mianownik (możesz też skracać w dwóch mniejszych krokach).'
-answer: |
-  a) $\frac{1}{2} = \frac{12}{24}$ (przez 12), $\frac{3}{4} = \frac{18}{24}$ (przez 6), $\frac{5}{6} = \frac{20}{24}$ (przez 4), $\frac{3}{8} = \frac{9}{24}$ (przez 3).  
-  b) $\frac{8}{10} = \frac{4}{5}$ (przez 2), $\frac{12}{16} = \frac{3}{4}$ (przez 4), $\frac{15}{25} = \frac{3}{5}$ (przez 5), $\frac{14}{21} = \frac{2}{3}$ (przez 7).
+steps:
+  - label: 'Podpunkt a) – Rozszerzanie do mianownika $24$'
+    text: 'Rozszerzamy $\frac{1}{2}$ przez $12$, bo $2 \cdot 12 = 24$:'
+    eq: '\frac{1}{2} = \frac{12}{24}'
+    op: 'Rozszerzamy $\frac{3}{4}$ przez $6$'
+    why: 'Ponieważ $4 \cdot 6 = 24$, mnożymy licznik i mianownik przez $6$.'
+  - eq: '\frac{3}{4} = \frac{18}{24}'
+    op: 'Rozszerzamy $\frac{5}{6}$ przez $4$'
+    why: 'Ponieważ $6 \cdot 4 = 24$, mnożymy licznik i mianownik przez $4$.'
+  - eq: '\frac{5}{6} = \frac{20}{24}'
+    op: 'Rozszerzamy $\frac{3}{8}$ przez $3$'
+    why: 'Ponieważ $8 \cdot 3 = 24$, mnożymy licznik i mianownik przez $3$.'
+  - eq: '\frac{3}{8} = \frac{9}{24}'
+    op: 'Przechodzimy do podpunktu b) – skracanie ułamków'
+    why: 'Dzielimy licznik i mianownik przez ich wspólny dzielnik, aż nie da się skrócić dalej.'
+  - label: 'Podpunkt b) – Skracanie do postaci nieskracalnej'
+    text: 'Skracamy $\frac{8}{10}$ przez $2$:'
+    eq: '\frac{8}{10} = \frac{4}{5}'
+    op: 'Skracamy $\frac{12}{16}$ przez $4$'
+    why: 'Liczby $12$ i $16$ dzielą się przez $4$ (możesz też skrócić dwa razy przez $2$).'
+  - eq: '\frac{12}{16} = \frac{3}{4}'
+    op: 'Skracamy $\frac{15}{25}$ przez $5$'
+    why: 'Obie liczby kończą się piątką, więc ich wspólnym dzielnikiem jest $5$.'
+  - eq: '\frac{15}{25} = \frac{3}{5}'
+    op: 'Skracamy $\frac{14}{21}$ przez $7$'
+    why: 'Z tabliczki mnożenia: $14 = 2 \cdot 7$ oraz $21 = 3 \cdot 7$.'
+  - eq: '\frac{14}{21} = \frac{2}{3}'
+result: 'a) $\frac{12}{24}$, $\frac{18}{24}$, $\frac{20}{24}$, $\frac{9}{24}$; b) $\frac{4}{5}$, $\frac{3}{4}$, $\frac{3}{5}$, $\frac{2}{3}$.'
 ```
 
 ```reveal
 title: Zadanie 2 – kto rozwiązał większą część testu?
 prompt: 'Maja rozwiązała 9 z 12 zadań na karcie pracy, a Bartek rozwiązał 6 z 8 zadań na innej karcie. Kto wykonał większą część swojej karty pracy?'
 hint: 'Zapisz oba wyniki jako ułamki i skróć je do postaci nieskracalnej.'
-answer: 'Maja wykonała $\frac{9}{12} = \frac{9 : 3}{12 : 3} = \frac{3}{4}$ swojej karty. Bartek wykonał $\frac{6}{8} = \frac{6 : 2}{8 : 2} = \frac{3}{4}$ swojej karty. **Oboje wykonali dokładnie taką samą część** swojej karty pracy!'
+steps:
+  - label: 'Krok 1 – Część karty pracy Mai'
+    text: 'Maja rozwiązała $9$ z $12$ zadań, czyli $\frac{9}{12}$ karty.'
+    eq: '\frac{9}{12}'
+    op: 'Skracamy ułamek przez $3$'
+    why: 'Liczby $9$ i $12$ dzielą się przez $3$, więc możemy zapisać wynik w najprostszej postaci.'
+  - eq: '\frac{9 : 3}{12 : 3} = \frac{3}{4}'
+    op: 'Sprawdzamy teraz część karty pracy Bartka'
+    why: 'Aby sprawiedliwie porównać wyniki, skrócimy także ułamek Bartka.'
+  - label: 'Krok 2 – Część karty pracy Bartka'
+    text: 'Bartek rozwiązał $6$ z $8$ zadań, czyli $\frac{6}{8}$ karty.'
+    eq: '\frac{6}{8}'
+    op: 'Skracamy ułamek przez $2$'
+    why: 'Obie liczby są parzyste, więc dzielimy licznik i mianownik przez $2$.'
+  - eq: '\frac{6 : 2}{8 : 2} = \frac{3}{4}'
+result: 'Oba ułamki są równe $\frac{3}{4}$ – **Maja i Bartek wykonali dokładnie taką samą część** swojej karty pracy!'
 ```
 
 ```reveal
 title: Zadanie 3 – skracanie liczby mieszanej
 prompt: 'Nina zapisała wynik obliczeń jako $2\frac{4}{6}$. Czy można skrócić ułamek w liczbie mieszanej? Jeśli tak, jak zapiszesz tę liczbę najprościej?'
 hint: 'Całość (2) zostaw w spokoju – skracamy tylko część ułamkową $\frac{4}{6}$!'
-answer: 'Tak! Skracamy część ułamkową przez 2: $\frac{4}{6} = \frac{2}{3}$. Całości nie dzielimy! Najprostszy zapis to **$2\frac{2}{3}$**.'
+steps:
+  - label: 'Krok 1 – Skracamy wyłącznie część ułamkową'
+    text: 'Liczbę całości ($2$) zostawiamy bez zmian i skracamy ułamek $\frac{4}{6}$.'
+    eq: '\frac{4}{6}'
+    op: 'Dzielimy licznik i mianownik przez $2$'
+    why: 'Liczby $4$ i $6$ są parzyste, więc mają wspólny dzielnik $2$.'
+  - eq: '\frac{4 : 2}{6 : 2} = \frac{2}{3}'
+    op: 'Dopisujemy z powrotem $2$ całości'
+    why: 'Skracanie dotyczy tylko części ułamkowej – całe $2$ jednostki nie zmieniają się.'
+  - label: 'Krok 2 – Najprostszy zapis liczby mieszanej'
+    eq: '2\frac{4}{6} = 2\frac{2}{3}'
+result: 'Tak, można skrócić część ułamkową. Najprostszy zapis to **$2\frac{2}{3}$**.'
 ```
 
 ## Podsumowanie
 
-- Ten sam kawałek całości można zapisać na nieskończenie wiele sposobów, np. $\frac{1}{2} = \frac{2}{4} = \frac{3}{6} = \frac{5}{10}$.
+- Ten sam kawałek całości można zapisać na nieskończenie wiele sposobów – na przykład ułamki $\frac{1}{2}$, $\frac{2}{4}$, $\frac{3}{6}$ i $\frac{5}{10}$ oznaczają dokładnie tę samą połowę.
 - **Rozszerzanie ułamka** to pomnożenie licznika i mianownika przez tę samą liczbę naturalną różną od zera.
 - **Skracanie ułamka** to podzielenie licznika i mianownika przez ich wspólny dzielnik większy od $1$.
 - **Ułamek nieskracalny** nie da się już dalej skrócić.

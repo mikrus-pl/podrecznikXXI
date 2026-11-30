@@ -28,7 +28,7 @@ steps:
     text: 'Oznacz jedną z szukanych wielkości literą $x$. Wskazówka: najczęściej najwygodniej wybrać **najmniejszą** wielkość lub tę, do której odnoszą się pozostałe – unikniesz ułamków!'
   - icon: '✍️'
     title: 'Zapisanie pozostałych wielkości i ułożenie równania'
-    text: 'Wyraź pozostałe wielkości za pomocą $x$, a następnie wykorzystaj niewykorzystaną jeszcze informację z treści (np. sumę, obwód, łączny koszt), aby postawić znak $=$ .'
+    text: 'Wyraź pozostałe wielkości za pomocą $x$, a następnie wykorzystaj niewykorzystaną jeszcze informację z treści (np. sumę, obwód, łączny koszt), aby postawić znak $=$.'
   - icon: '⚙️'
     title: 'Rozwiązanie równania i spojrzenie z boku'
     text: 'Rozwiąż równanie. Zastanów się, czy w zadaniu pytają o samą liczbę $x$, czy może o inną wielkość (np. pole prostokąta albo wiek drugiej osoby).'
@@ -104,12 +104,28 @@ Porównaj dwa sposoby wyboru niewiadomej:
 
 Spójrz na **sposób B** – ponieważ zarówno zeszyt, jak i piórnik są opisane w odniesieniu do długopisu, wybór ceny długopisu jako niewiadomej $d$ **upraszcza równanie** i usuwa nawiasy do mnożenia!
 
-$$
-5d - 3 = 47 \implies 5d = 50 \implies d = 10
-$$
-
-Długopis kosztuje $10\ \text{zł}$, zeszyt $10 - 3 = 7\ \text{zł}$, a piórnik $3 \cdot 10 = 30\ \text{zł}$.
-Sprawdzenie w treści: $7 + 10 + 30 = 47\ \text{zł}$. Sposób A dałby oczywiście ten sam wynik ($5x + 12 = 47 \implies x = 7$), ale analiza wyboru niewiadomej potrafi oszczędzić sporo pracy!
+```derivation
+title: 'Rozwiązanie – zakupy za $47\ \text{zł}$ (sposób B)'
+intro: 'Przyjmujemy $d$ jako cenę długopisu (w zł). Zapisujemy sumę cen wszystkich trzech przedmiotów i rozwiązujemy równanie krok po kroku.'
+steps:
+  - label: 'Krok 1 – Ułożenie równania'
+    eq: '(d - 3) + d + 3d = 47'
+    op: 'Opuszczamy nawias i łączymy wyrazy z $d$'
+    why: 'Przed nawiasem nie stoi ani minus, ani mnożenie, więc po prostu dodajemy $d + d + 3d = 5d$.'
+  - eq: '5d - 3 = 47'
+    op: 'Dodajemy $3$ do obu stron równania ($\mid +3$)'
+    why: 'Chcemy, aby po lewej stronie został wyłącznie wyraz z niewiadomą $d$.'
+  - eq: '5d = 50'
+    op: 'Dzielimy obie strony przez $5$ ($\mid :5$)'
+    why: 'Dzielenie przez współczynnik przy $d$ daje cenę jednego długopisu.'
+  - eq: 'd = 10'
+    note: 'Długopis kosztuje $10\ \text{zł}$.'
+    op: 'Obliczamy ceny pozostałych przedmiotów i sprawdzamy sumę'
+    why: 'Zadanie pyta o cenę każdego przedmiotu – obliczamy zeszyt ($10 - 3 = 7\ \text{zł}$) i piórnik ($3 \cdot 10 = 30\ \text{zł}$).'
+  - label: 'Krok 2 – Sprawdzenie w treści'
+    eq: '7 + 10 + 30 = 47'
+result: 'Zeszyt kosztował **$7\ \text{zł}$**, długopis **$10\ \text{zł}$**, a piórnik **$30\ \text{zł}$**. Sposób A również prowadzi do tego samego wyniku (równanie $5x + 12 = 47$ daje $x = 7$), ale sprytny wybór niewiadomej oszczędza sporo pracy!'
+```
 
 ### 2. Zadanie o wieku – zawsze z tabelką „teraz / za kilka lat”
 
@@ -156,30 +172,66 @@ parts:
 | Olek | $x$ | $x + 12$ |
 | tata | $3x$ | $3x + 12$ |
 
-Za $12$ lat wiek taty będzie równy dwukrotności wieku Olka:
-
-$$
-3x + 12 = 2(x + 12)
-$$
-$$
-3x + 12 = 2x + 24
-$$
-$$
-x = 12
-$$
-
-Teraz Olek ma $12\ \text{lat}$, a tata $3 \cdot 12 = 36\ \text{lat}$.
-Sprawdzenie: różnica wieku to $24\ \text{lata}$ (realistyczne!). Za $12$ lat Olek będzie miał $24\ \text{lata}$, a tata $48\ \text{lat}$, czyli dokładnie dwa razy więcej.
+```derivation
+title: 'Rozwiązanie – wiek Olka i taty'
+intro: 'Za $12$ lat wiek taty będzie równy dwukrotności wieku Olka – na tej podstawie układamy równanie.'
+steps:
+  - label: 'Krok 1 – Ułożenie równania'
+    eq: '3x + 12 = 2(x + 12)'
+    op: 'Wymnażamy nawias po prawej stronie'
+    why: 'Mnożymy każdy składnik w nawiasie przez $2$: $2 \cdot x = 2x$ oraz $2 \cdot 12 = 24$.'
+  - eq: '3x + 12 = 2x + 24'
+    op: 'Odejmujemy $2x$ od obu stron równania ($\mid -2x$)'
+    why: 'Zbieramy wyrazy z niewiadomą $x$ po lewej stronie równania.'
+  - eq: 'x + 12 = 24'
+    op: 'Odejmujemy $12$ od obu stron równania ($\mid -12$)'
+    why: 'Pozbywamy się liczby $12$ z lewej strony, aby wyznaczyć samo $x$.'
+  - eq: 'x = 12'
+    note: 'Teraz Olek ma $12$ lat, a tata ma $3 \cdot 12 = 36$ lat.'
+    op: 'Sprawdzamy wynik w treści zadania'
+    why: 'Różnica wieku wynosi $24$ lata (realistyczne!). Za $12$ lat Olek będzie miał $24$ lata, a tata $48$ lat.'
+  - label: 'Krok 2 – Sprawdzenie w treści'
+    eq: '48 = 2 \cdot 24'
+result: 'Teraz Olek ma **$12$ lat**, a tata **$36$ lat**.'
+```
 
 ### 3. Geometria – uważaj, o co pyta zadanie!
 
 > **Zadanie:** Obwód prostokąta wynosi $54\ \text{cm}$. Jeden jego bok jest o $5\ \text{cm}$ dłuższy od drugiego. Oblicz **pole** tego prostokąta.
 
-- Krótszy bok: $x$, dłuższy bok: $x + 5$.
-- Obwód prostokąta: $2x + 2(x + 5) = 54$.
-- Rozwiązujemy: $2x + 2x + 10 = 54 \implies 4x = 44 \implies x = 11\ \text{cm}$.
-- Drugi bok: $11 + 5 = 16\ \text{cm}$.
-- Pytanie dotyczy **pola**, więc to nie koniec! Pole: $P = 11 \cdot 16 = 176\ \text{cm}^2$.
+```derivation
+title: 'Rozwiązanie – najpierw boki, na końcu pole prostokąta'
+intro: 'Oznaczamy krótszy bok prostokąta przez $x$ (w cm), a dłuższy przez $x + 5$.'
+steps:
+  - label: 'Krok 1 – Równanie na obwód prostokąta'
+    eq: '2x + 2(x + 5) = 54'
+    op: 'Wymnażamy nawias po lewej stronie'
+    why: 'Mnożymy każdy wyraz w nawiasie przez $2$: $2 \cdot x = 2x$ oraz $2 \cdot 5 = 10$.'
+  - eq: '2x + 2x + 10 = 54'
+    op: 'Łączymy wyrazy z $x$'
+    why: 'Dodajemy $2x + 2x = 4x$, aby uprościć równanie.'
+  - eq: '4x + 10 = 54'
+    op: 'Odejmujemy $10$ od obu stron równania ($\mid -10$)'
+    why: 'Zostawiamy wyraz z niewiadomą $4x$ sam po lewej stronie.'
+  - eq: '4x = 44'
+    op: 'Dzielimy obie strony przez $4$ ($\mid :4$)'
+    why: 'Wyznaczamy długość krótszego boku $x$.'
+  - eq: 'x = 11'
+    note: 'Krótszy bok ma długość $11\ \text{cm}$.'
+    op: 'Obliczamy długość drugiego boku ($x + 5$)'
+    why: 'Aby policzyć pole prostokąta, potrzebujemy długości obu jego boków.'
+  - label: 'Krok 2 – Dłuższy bok prostokąta'
+    eq: '11 + 5 = 16'
+    note: 'Dłuższy bok ma długość $16\ \text{cm}$. Pytanie dotyczy **pola**, więc to jeszcze nie koniec!'
+    op: 'Obliczamy pole prostokąta ($P = a \cdot b$)'
+    why: 'Mnożymy długości obu sąsiednich boków prostokąta.'
+  - label: 'Krok 3 – Pole prostokąta'
+    eq: 'P = 11 \cdot 16'
+    op: 'Wykonujemy mnożenie'
+    why: 'Dziesięć razy $16$ to $160$, więc jedenaście razy $16$ to $160 + 16 = 176$.'
+  - eq: 'P = 176\ \text{cm}^2'
+result: 'Pole tego prostokąta wynosi **$176\ \text{cm}^2$** (sprawdzenie obwodu: $2 \cdot 11 + 2 \cdot 16 = 54\ \text{cm}$).'
+```
 
 ### 4. Procenty i roztwory (stężenia)
 
@@ -193,22 +245,28 @@ Pomyśl najpierw o tym, **co się nie zmienia**! Dolewasz czystą wodę, więc *
 | masa całego roztworu | $300\ \text{g}$ | $300 + x\ \text{g}$ |
 | stężenie soli | $10\%$ | $6\%$ |
 
-W nowym roztworze sól stanowi $6\%$ całej masy:
-
-$$
-0{,}06(300 + x) = 30
-$$
-$$
-18 + 0{,}06x = 30
-$$
-$$
-0{,}06x = 12 \quad \Big| :0{,}06
-$$
-$$
-x = 200
-$$
-
-Trzeba dolać $200\ \text{g}$ wody. Sprawdzenie: w $300 + 200 = 500\ \text{g}$ roztworu mamy $30\ \text{g}$ soli, a $\frac{30}{500} = \frac{6}{100} = 6\%$.
+```derivation
+title: 'Rozwiązanie – ile gramów wody trzeba dolać?'
+intro: 'W nowym roztworze masa soli nadal wynosi $30\ \text{g}$ i stanowi $6\%$ całej nowej masy $(300 + x)\ \text{g}$.'
+steps:
+  - label: 'Krok 1 – Ułożenie równania'
+    eq: '0{,}06(300 + x) = 30'
+    op: 'Wymnażamy nawias przez $0{,}06$'
+    why: 'Liczymy $0{,}06 \cdot 300 = 18$ oraz $0{,}06 \cdot x = 0{,}06x$.'
+  - eq: '18 + 0{,}06x = 30'
+    op: 'Odejmujemy $18$ od obu stron równania ($\mid -18$)'
+    why: 'Zostawiamy wyraz z niewiadomą $x$ sam po lewej stronie.'
+  - eq: '0{,}06x = 12'
+    op: 'Dzielimy obie strony przez $0{,}06$ ($\mid :0{,}06$)'
+    why: 'Przesuwając przecinek o dwa miejsca w prawo w obu liczbach, otrzymujemy proste dzielenie $1200 : 6 = 200$.'
+  - eq: 'x = 200'
+    op: 'Sprawdzamy stężenie nowego roztworu'
+    why: 'Po dolaniu $200\ \text{g}$ wody cały roztwór ma masę $300 + 200 = 500\ \text{g}$, a masa soli to nadal $30\ \text{g}$.'
+  - label: 'Krok 2 – Sprawdzenie stężenia'
+    eq: '\frac{30}{500} = \frac{6}{100}'
+    note: 'Ułamek $\frac{6}{100}$ to dokładnie $6\%$ – wynik zgadza się z treścią!'
+result: 'Trzeba dolać **$200\ \text{g}$** czystej wody.'
+```
 
 ### 5. Zadanie o ruchu – przypomnij sobie wzór s = v · t
 
@@ -253,13 +311,24 @@ parts:
     text: 'Sytuacja → drogi → równanie → rozwiązanie.'
 ```
 
-Niech $t$ oznacza czas jazdy (w godzinach) do momentu spotkania. Rowerzysta przejedzie drogę $20t$, a motocyklista $70t$. Razem pokonają całą odległość między miastami:
-
-$$
-20t + 70t = 180 \implies 90t = 180 \implies t = 2
-$$
-
-Spotkają się po $2\ \text{godzinach}$. Sprawdzenie: rowerzysta przejedzie $40\ \text{km}$, motocyklista $140\ \text{km}$, razem $180\ \text{km}$.
+```derivation
+title: 'Rozwiązanie – po jakim czasie spotkają się rowerzysta i motocyklista?'
+intro: 'Niech $t$ oznacza czas jazdy (w godzinach) do momentu spotkania. Rowerzysta przejedzie drogę $20t$, a motocyklista $70t$. Razem pokonają całą odległość między miastami.'
+steps:
+  - label: 'Krok 1 – Ułożenie równania'
+    eq: '20t + 70t = 180'
+    op: 'Łączymy wyrazy z niewiadomą $t$'
+    why: 'W każdej godzinie rowerzysta i motocyklista zbliżają się do siebie łącznie o $20 + 70 = 90\ \text{km}$.'
+  - eq: '90t = 180'
+    op: 'Dzielimy obie strony przez $90$ ($\mid :90$)'
+    why: 'Dzielenie całej odległości przez sumę prędkości wyznacza czas do spotkania.'
+  - eq: 't = 2'
+    op: 'Sprawdzamy przebyte drogi w treści zadania'
+    why: 'W ciągu $2$ godzin rowerzysta przejedzie $20 \cdot 2 = 40\ \text{km}$, a motocyklista $70 \cdot 2 = 140\ \text{km}$.'
+  - label: 'Krok 2 – Sprawdzenie w treści'
+    eq: '40 + 140 = 180'
+result: 'Rowerzysta i motocyklista spotkają się po **$2$ godzinach**.'
+```
 
 ## Krytyczne sprawdzanie wyniku – test zdrowego rozsądku
 
@@ -289,46 +358,76 @@ pairs:
 title: 'Zadanie 1 – buty na wyprzedaży'
 prompt: 'Po obniżce ceny o $20\%$ buty sportowe kosztują $192\ \text{zł}$. Ile kosztowały przed obniżką?'
 hint: 'Jeśli stara cena to $x$, to po obniżce o $20\%$ zostaje $80\%$ starej ceny, czyli $0{,}8x$.'
-answer: |-
-  Niech $x$ oznacza cenę butów przed obniżką. Po obniżce o $20\%$ cena wynosi $100\% - 20\% = 80\%$ ceny wyjściowej:
-  $$0{,}8x = 192 \quad \Big| :0{,}8$$
-  $$x = \frac{1920}{8} = 240$$
-
-  Sprawdzenie: $20\%$ z $240\ \text{zł}$ to $48\ \text{zł}$, a $240 - 48 = 192\ \text{zł}$.
-  **Odpowiedź:** Przed obniżką buty kosztowały **$240\ \text{zł}$**.
+intro: 'Niech $x$ oznacza cenę butów przed obniżką (w zł). Po obniżce o $20\%$ cena wynosi $100\% - 20\% = 80\%$ ceny wyjściowej, czyli $0{,}8x$.'
+steps:
+  - label: 'Krok 1 – Ułożenie równania'
+    eq: '0{,}8x = 192'
+    op: 'Dzielimy obie strony przez $0{,}8$ ($\mid :0{,}8$)'
+    why: 'Dzielenie przez $0{,}8$ daje pełną cenę wyjściową $x$ – wygodnie jest przesunąć przecinek o jedno miejsce w prawo w obu liczbach.'
+  - eq: 'x = \frac{1920}{8}'
+    op: 'Wykonujemy dzielenie $1920 : 8$'
+    why: 'Rozbijamy dzielenie w pamięci: $1600 : 8 = 200$ oraz $320 : 8 = 40$, co daje $240$.'
+  - eq: 'x = 240'
+    op: 'Sprawdzamy wynik w treści zadania'
+    why: 'Obliczamy $20\%$ z $240\ \text{zł}$ (to $48\ \text{zł}$) i odejmujemy obniżkę od starej ceny.'
+  - label: 'Krok 2 – Sprawdzenie w treści'
+    eq: '240 - 48 = 192'
+result: 'Przed obniżką buty kosztowały **$240\ \text{zł}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – trójkąt równoramienny'
 prompt: 'Obwód trójkąta równoramiennego wynosi $38\ \text{cm}$. Każde z jego ramion jest o $4\ \text{cm}$ dłuższe od podstawy. Oblicz długości boków tego trójkąta.'
 hint: 'Oznacz długość podstawy przez $x$. Pamiętaj, że trójkąt równoramienny ma DWA równe ramiona po $x + 4$.'
-answer: |-
-  Podstawa: $x$, ramię: $x + 4$. Obwód to suma podstawy i dwóch ramion:
-  $$x + 2(x + 4) = 38$$
-  $$x + 2x + 8 = 38$$
-  $$3x = 30 \implies x = 10$$
-
-  Podstawa ma długość $10\ \text{cm}$, a każde ramię $10 + 4 = 14\ \text{cm}$.
-  Sprawdzenie: obwód $10 + 14 + 14 = 38\ \text{cm}$; warunek trójkąta $10 + 14 = 24 > 14$ jest spełniony!
-  **Odpowiedź:** Boki trójkąta mają długości **$10\ \text{cm}$, $14\ \text{cm}$ i $14\ \text{cm}$**.
+intro: 'Oznaczamy długość podstawy przez $x$ (w cm), a długość każdego z dwóch równych ramion przez $x + 4$.'
+steps:
+  - label: 'Krok 1 – Równanie na obwód trójkąta'
+    eq: 'x + 2(x + 4) = 38'
+    op: 'Wymnażamy nawias przez $2$'
+    why: 'Mnożymy każdy wyraz w nawiasie przez $2$: $2 \cdot x = 2x$ oraz $2 \cdot 4 = 8$.'
+  - eq: 'x + 2x + 8 = 38'
+    op: 'Łączymy wyrazy z $x$'
+    why: 'Dodajemy $x + 2x = 3x$, aby uprościć lewą stronę.'
+  - eq: '3x + 8 = 38'
+    op: 'Odejmujemy $8$ od obu stron równania ($\mid -8$)'
+    why: 'Zostawiamy wyraz z niewiadomą $3x$ sam po lewej stronie.'
+  - eq: '3x = 30'
+    op: 'Dzielimy obie strony przez $3$ ($\mid :3$)'
+    why: 'Wyznaczamy długość podstawy $x$.'
+  - eq: 'x = 10'
+    note: 'Podstawa ma długość $10\ \text{cm}$.'
+    op: 'Obliczamy długość ramienia ($x + 4$) i sprawdzamy odpowiedź'
+    why: 'Zadanie pyta o długości wszystkich boków trójkąta.'
+  - label: 'Krok 2 – Ramię i sprawdzenie'
+    text: 'Każde ramię ma długość $10 + 4 = 14\ \text{cm}$. Sprawdzamy obwód:'
+    eq: '10 + 14 + 14 = 38'
+    note: 'Warunek trójkąta też jest spełniony: $10 + 14 = 24$, a $24 > 14$.'
+result: 'Boki trójkąta mają długości **$10\ \text{cm}$, $14\ \text{cm}$ i $14\ \text{cm}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – akcja sadzenia drzewek'
 prompt: 'Trzy grupy wolontariuszy posadziły razem $135$ drzewek. Grupa B posadziła o $15$ drzewek więcej niż grupa A, a grupa C posadziła $2$ razy więcej drzewek niż grupa A. Ile drzewek posadziła każda grupa?'
 hint: 'Oznacz liczbę drzewek grupy A przez $x$ – wtedy obie pozostałe grupy wyrazisz bez ułamków.'
-answer: |-
-  - Grupa A: $x$
-  - Grupa B: $x + 15$
-  - Grupa C: $2x$
-
-  Układamy równanie:
-  $$x + (x + 15) + 2x = 135$$
-  $$4x + 15 = 135$$
-  $$4x = 120 \implies x = 30$$
-
-  Sprawdzenie: grupa A posadziła $30$, grupa B $30 + 15 = 45$, a grupa C $2 \cdot 30 = 60$ drzewek. Razem: $30 + 45 + 60 = 135$.
-  **Odpowiedź:** Grupa A posadziła **$30$**, grupa B **$45$**, a grupa C **$60$** drzewek.
+intro: 'Oznaczamy liczbę drzewek grupy A przez $x$. Wtedy grupa B posadziła $x + 15$, a grupa C posadziła $2x$ drzewek.'
+steps:
+  - label: 'Krok 1 – Ułożenie równania'
+    eq: 'x + (x + 15) + 2x = 135'
+    op: 'Opuszczamy nawias i łączymy wyrazy z $x$'
+    why: 'Dodajemy $x + x + 2x = 4x$, aby uprościć lewą stronę równania.'
+  - eq: '4x + 15 = 135'
+    op: 'Odejmujemy $15$ od obu stron równania ($\mid -15$)'
+    why: 'Zostawiamy wyraz z niewiadomą $4x$ sam po lewej stronie.'
+  - eq: '4x = 120'
+    op: 'Dzielimy obie strony przez $4$ ($\mid :4$)'
+    why: 'Wyznaczamy liczbę drzewek posadzonych przez grupę A.'
+  - eq: 'x = 30'
+    note: 'Grupa A posadziła $30$ drzewek.'
+    op: 'Doliczamy wyniki grup B i C oraz sprawdzamy sumę'
+    why: 'Grupa B posadziła $30 + 15 = 45$ drzewek, a grupa C $2 \cdot 30 = 60$ drzewek.'
+  - label: 'Krok 2 – Sprawdzenie w treści'
+    eq: '30 + 45 + 60 = 135'
+result: 'Grupa A posadziła **$30$**, grupa B **$45$**, a grupa C **$60$** drzewek.'
 ```
 
 ## Sprawdź się
@@ -346,7 +445,26 @@ questions:
         feedback: 'To są trzy kolejne liczby parzyste lub nieparzyste, a nie po prostu kolejne liczby całkowite.'
       - text: '$x \cdot (x + 1) \cdot (x + 2) = 78$'
         feedback: 'Zadanie mówi o sumie (dodawaniu), a nie o iloczynie (mnożeniu).'
-    explanation: 'Kolejne liczby całkowite różnią się o $1$: są to $x$, $x + 1$ oraz $x + 2$. Ich suma daje $3x + 3 = 78$, czyli $x = 25$ (liczby $25, 26, 27$).'
+    explanation: |
+      Kolejne liczby całkowite różnią się o $1$, więc są to $x$, $x + 1$ oraz $x + 2$. Ich suma wynosi $78$:
+
+      $$
+      x + (x + 1) + (x + 2) = 78
+      $$
+
+      $$
+      3x + 3 = 78
+      $$
+
+      $$
+      3x = 75
+      $$
+
+      $$
+      x = 25
+      $$
+
+      Szukane liczby to $25$, $26$ i $27$.
   - question: 'Kasia jest o $4$ lata starsza od Marka. Razem mają $26$ lat. Ile lat ma Kasia?'
     options:
       - text: '$15$ lat'
@@ -355,7 +473,30 @@ questions:
         feedback: '$11$ lat ma Marek! Zwróć uwagę, że pytanie dotyczy wieku Kasi.'
       - text: '$13$ lat'
       - text: '$17$ lat'
-    explanation: 'Marek ma $x$, Kasia $x + 4$. Równanie $x + (x + 4) = 26$ daje $2x = 22$, czyli $x = 11$ (Marek). Kasia ma $11 + 4 = 15$ lat.'
+    explanation: |
+      Marek ma $x$ lat, a Kasia $x + 4$ lata. Układamy równanie na sumę wieku:
+
+      $$
+      x + (x + 4) = 26
+      $$
+
+      $$
+      2x + 4 = 26
+      $$
+
+      $$
+      2x = 22
+      $$
+
+      $$
+      x = 11
+      $$
+
+      Tyle lat ma Marek. Kasia jest o $4$ lata starsza:
+
+      $$
+      11 + 4 = 15\ \text{lat}
+      $$
   - question: 'Dwa pociągi wyjechały jednocześnie z tego samego dworca w przeciwnych kierunkach z prędkościami $60\ \text{km/h}$ i $80\ \text{km/h}$. Po ilu godzinach odległość między nimi wyniesie $350\ \text{km}$?'
     options:
       - text: 'po $2{,}5$ godziny'
@@ -365,7 +506,26 @@ questions:
       - text: 'po $3$ godzinach'
         feedback: 'Po $3$ godzinach odległość wyniesie $3 \cdot 140 = 420\ \text{km}$.'
       - text: 'po $5$ godzinach'
-    explanation: 'Równanie: $60t + 80t = 350 \implies 140t = 350 \implies t = \frac{350}{140} = 2{,}5\ \text{h}$.'
+    explanation: |
+      Pociągi jadą w przeciwnych kierunkach, więc ich drogi dodajemy:
+
+      $$
+      60t + 80t = 350
+      $$
+
+      $$
+      140t = 350
+      $$
+
+      Dzielimy obie strony przez $140$:
+
+      $$
+      t = \frac{350}{140}
+      $$
+
+      $$
+      t = 2{,}5\ \text{h}
+      $$
   - question: 'Do $200\ \text{g}$ syropu o stężeniu $20\%$ cukru dolano $x\ \text{g}$ wody i otrzymano napój o stężeniu $8\%$. Ile wody dolano?'
     options:
       - text: '$300\ \text{g}$'
@@ -374,7 +534,30 @@ questions:
         feedback: '$500\ \text{g}$ to łączna masa całego napoju po dolaniu wody! Wody dolano $500 - 200 = 300\ \text{g}$.'
       - text: '$200\ \text{g}$'
       - text: '$100\ \text{g}$'
-    explanation: 'Cukru jest $20\% \cdot 200 = 40\ \text{g}$. Równanie $0{,}08(200 + x) = 40$ daje $200 + x = 500$, więc $x = 300\ \text{g}$.'
+    explanation: |
+      Masa samego cukru nie zmienia się i wynosi:
+
+      $$
+      20\% \cdot 200 = 40\ \text{g}
+      $$
+
+      W nowym napoju cukier stanowi $8\%$ całej masy $(200 + x)$:
+
+      $$
+      0{,}08(200 + x) = 40
+      $$
+
+      Dzielimy obie strony przez $0{,}08$:
+
+      $$
+      200 + x = 500
+      $$
+
+      Odejmujemy $200$ od obu stron:
+
+      $$
+      x = 300\ \text{g}
+      $$
   - question: 'Uczeń rozwiązywał zadanie o liczbie książek na dwóch półkach i z ułożonego równania wyszło mu $x = 12{,}5$. Jaki wniosek należy z tego wyciągnąć?'
     options:
       - text: 'Trzeba sprawdzić treść i równanie – liczba książek musi być liczbą całkowitą nieujemną.'

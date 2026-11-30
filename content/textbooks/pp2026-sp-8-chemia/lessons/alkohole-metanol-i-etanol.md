@@ -149,7 +149,7 @@ Do pierwszej parownicy wlewamy niewielką ilość metanolu, a do drugiej – eta
 
 ### Jak bezbłędnie bilansować równania spalania alkoholi?
 
-Podobnie jak w przypadku alkanów, alkohole mogą ulegać **spalaniu całkowitemu** (dużo tlenu $\implies \text{CO}_2 + \text{H}_2\text{O}$), **półspalaniu** (ograniczony dostęp tlenu $\implies \text{CO} + \text{H}_2\text{O}$) oraz **spalaniu niecałkowitemu kopcącemu** (bardzo mało tlenu $\implies \text{C} + \text{H}_2\text{O}$).
+Podobnie jak w przypadku alkanów, alkohole mogą ulegać **spalaniu całkowitemu** (dużo tlenu – powstają $\text{CO}_2$ i $\text{H}_2\text{O}$), **półspalaniu** (ograniczony dostęp tlenu – powstają $\text{CO}$ i $\text{H}_2\text{O}$) oraz **spalaniu niecałkowitemu kopcącemu** (bardzo mało tlenu – powstają $\text{C}$ i $\text{H}_2\text{O}$).
 
 Jest tu jednak jedna bardzo ważna pułapka!
 
@@ -161,22 +161,44 @@ text: 'Kiedy bilansujesz spalanie $\text{CH}_3\text{OH}$ albo $\text{C}_2\text{H
 
 Prześledźmy tę metodę krok po kroku na dwóch najważniejszych równaniach – spalaniu całkowitym metanolu i etanolu.
 
-```steps
-title: Bilansowanie spalania całkowitego metanolu i etanolu
+```derivation
+title: 'Przykład 1 – Bilansowanie spalania całkowitego metanolu'
+intro: 'Uzgadniamy równanie spalania całkowitego metanolu ($\text{CH}_3\text{OH}$) w kolejności: węgiel, wodór, a na końcu tlen.'
 steps:
-  - icon: 1️⃣
-    title: Metanol – uzgadniamy C i H
-    text: 'W $\text{CH}_3\text{OH}$ mamy 1 atom C oraz $3 + 1 = 4$ atomy H. Zapisujemy więc po prawej $\text{CO}_2 + \text{2 H}_2\text{O}$. Łącznie po prawej jest $2 + 2 \cdot 1 = 4$ atomy O.'
-  - icon: 2️⃣
-    title: Metanol – odejmujemy tlen z grupy –OH i mnożymy × 2
-    text: '1 atom O już mamy w $\text{CH}_3\text{OH}$, więc z cząsteczek $\text{O}_2$ brakuje nam $4 - 1 = 3$ atomów O (nieparzysta liczba $\implies \frac{3}{2}\ \text{O}_2$). Mnożymy całe równanie przez 2: **$\text{2 CH}_3\text{OH} + \text{3 O}_2 \to \text{2 CO}_2 + \text{4 H}_2\text{O}$**.'
-  - icon: 3️⃣
-    title: Etanol – uzgadniamy C i H
-    text: 'W $\text{C}_2\text{H}_5\text{OH}$ mamy 2 atomy C oraz $5 + 1 = 6$ atomów H. Po prawej piszemy więc $\text{2 CO}_2 + \text{3 H}_2\text{O}$. Łącznie po prawej jest $2 \cdot 2 + 3 \cdot 1 = 7$ atomów O.'
-  - icon: 4️⃣
-    title: Etanol – odejmujemy tlen z grupy –OH (bez ułamka!)
-    text: '1 atom O już mamy w $\text{C}_2\text{H}_5\text{OH}$, więc z $\text{O}_2$ potrzebujemy $7 - 1 = 6$ atomów O, czyli dokładnie $6 : 2 = 3$ cząsteczki $\text{O}_2$! Ostateczne równanie: **$\text{C}_2\text{H}_5\text{OH} + \text{3 O}_2 \to \text{2 CO}_2 + \text{3 H}_2\text{O}$**.'
-done: Bilansowanie alkoholi opanowane!
+  - label: 'Krok 1 – Szkielet równania'
+    eq: '\text{CH}_3\text{OH} + \text{O}_2 \longrightarrow \text{CO}_2 + \text{H}_2\text{O}'
+    op: 'Uzgadniamy atomy węgla ($\text{C}$) i wodoru ($\text{H}$)'
+    why: 'W jednej cząsteczce $\text{CH}_3\text{OH}$ jest $1$ atom $\text{C}$ oraz $3 + 1 = 4$ atomy $\text{H}$, więc po prawej wpisujemy $\text{CO}_2$ i $2\,\text{H}_2\text{O}$.'
+  - label: 'Krok 2 – Wyrównanie węgla i wodoru'
+    eq: '\text{CH}_3\text{OH} + \text{O}_2 \longrightarrow \text{CO}_2 + 2\,\text{H}_2\text{O}'
+    note: 'Po prawej stronie mamy teraz razem $2 + 2 \cdot 1 = 4$ atomy tlenu.'
+    op: 'Odejmujemy $1$ atom tlenu z grupy $-\text{OH}$ metanolu i dobieramy $\text{O}_2$'
+    why: 'Jeden atom tlenu jest już w $\text{CH}_3\text{OH}$, więc z cząsteczek $\text{O}_2$ brakuje nam $4 - 1 = 3$ atomów tlenu, czyli ułamkowo $\frac{3}{2}\,\text{O}_2$.'
+  - label: 'Krok 3 – Zapis pomocniczy z ułamkiem przed tlenem'
+    eq: '\text{CH}_3\text{OH} + \frac{3}{2}\,\text{O}_2 \longrightarrow \text{CO}_2 + 2\,\text{H}_2\text{O}'
+    op: 'Mnożymy wszystkie współczynniki w równaniu przez $2$'
+    why: 'W równaniu reakcji stosujemy najmniejsze liczby całkowite – pomnożenie przez $2$ usuwa ułamek $\frac{3}{2}$.'
+  - label: 'Krok 4 – Zbilansowane równanie'
+    eq: '2\,\text{CH}_3\text{OH} + 3\,\text{O}_2 \longrightarrow 2\,\text{CO}_2 + 4\,\text{H}_2\text{O}'
+result: 'Sprawdzenie bilansu: po obu stronach mamy $2\ \text{C}$, $8\ \text{H}$ oraz $8\ \text{O}$ ($2 + 6 = 8$ i $4 + 4 = 8$).'
+```
+
+```derivation
+title: 'Przykład 2 – Bilansowanie spalania całkowitego etanolu'
+intro: 'Tę samą metodę stosujemy dla etanolu ($\text{C}_2\text{H}_5\text{OH}$).'
+steps:
+  - label: 'Krok 1 – Szkielet równania'
+    eq: '\text{C}_2\text{H}_5\text{OH} + \text{O}_2 \longrightarrow \text{CO}_2 + \text{H}_2\text{O}'
+    op: 'Uzgadniamy atomy węgla ($\text{C}$) i wodoru ($\text{H}$)'
+    why: 'W $\text{C}_2\text{H}_5\text{OH}$ są $2$ atomy $\text{C}$ oraz $5 + 1 = 6$ atomów $\text{H}$, więc po prawej stawiamy $2\,\text{CO}_2$ i $3\,\text{H}_2\text{O}$.'
+  - label: 'Krok 2 – Wyrównanie węgla i wodoru'
+    eq: '\text{C}_2\text{H}_5\text{OH} + \text{O}_2 \longrightarrow 2\,\text{CO}_2 + 3\,\text{H}_2\text{O}'
+    note: 'Po prawej stronie mamy łącznie $2 \cdot 2 + 3 \cdot 1 = 7$ atomów tlenu.'
+    op: 'Odejmujemy $1$ atom tlenu z grupy $-\text{OH}$ i dzielimy resztę przez $2$'
+    why: 'Z cząsteczek $\text{O}_2$ potrzebujemy $7 - 1 = 6$ atomów tlenu, a $6 : 2 = 3$ – wychodzi liczba całkowita bez mnożenia przez $2$!'
+  - label: 'Krok 3 – Zbilansowane równanie'
+    eq: '\text{C}_2\text{H}_5\text{OH} + 3\,\text{O}_2 \longrightarrow 2\,\text{CO}_2 + 3\,\text{H}_2\text{O}'
+result: 'Sprawdzenie bilansu: po obu stronach są $2\ \text{C}$, $6\ \text{H}$ oraz $7\ \text{O}$ ($1 + 6 = 7$ i $4 + 3 = 7$).'
 ```
 
 ### Wszystkie równania spalania metanolu i etanolu
@@ -233,16 +255,27 @@ prompt: |
   1. półspalania (do $\text{CO}$) **etanolu** ($\text{C}_2\text{H}_5\text{OH}$),
   2. spalania niecałkowitego kopcącego (do $\text{C}$) **metanolu** ($\text{CH}_3\text{OH}$).
 hint: 'Pamiętaj o odjęciu 1 atomu tlenu znajdującego się już w cząsteczce alkoholu, zanim podzielisz brakujące atomy tlenu przez 2!'
-answer: |
-  1. **Półspalanie etanolu:**
-  W 1 cząsteczce $\text{C}_2\text{H}_5\text{OH}$ są 2 atomy C i 6 atomów H $\implies$ po prawej piszemy $\text{2 CO} + \text{3 H}_2\text{O}$ (razem $2 + 3 = 5$ atomów O). Odejmujemy 1 atom O z grupy $-\text{OH}$: potrzeba $5 - 1 = 4$ atomy O, czyli $\text{2 O}_2$.
-  Równanie: **$\text{C}_2\text{H}_5\text{OH} + \text{2 O}_2 \to \text{2 CO} + \text{3 H}_2\text{O}$**.
-  Sprawdzenie: C: $2 = 2$; H: $6 = 6$; O: $1 + 4 = 5$ oraz $2 + 3 = 5$.
-
-  2. **Spalanie niecałkowite metanolu do sadzy:**
-  Dla 1 cząsteczki $\text{CH}_3\text{OH}$ mamy $\text{C} + \text{2 H}_2\text{O}$ (razem 2 atomy O po prawej). Odejmujemy 1 atom O z alkoholu $\implies$ brakuje 1 atomu O ($\frac{1}{2}\ \text{O}_2$). Mnożymy całe równanie przez 2:
-  Równanie: **$\text{2 CH}_3\text{OH} + \text{O}_2 \to \text{2 C} + \text{4 H}_2\text{O}$**.
-  Sprawdzenie: C: $2 = 2$; H: $8 = 8$; O: $2 + 2 = 4$ oraz $4 = 4$.
+steps:
+  - label: '1. Półspalanie etanolu – węgiel i wodór'
+    text: 'W jednej cząsteczce $\text{C}_2\text{H}_5\text{OH}$ są $2$ atomy $\text{C}$ oraz $5 + 1 = 6$ atomów $\text{H}$, więc po prawej wpisujemy $2\,\text{CO}$ i $3\,\text{H}_2\text{O}$:'
+    eq: '\text{C}_2\text{H}_5\text{OH} + \text{O}_2 \longrightarrow 2\,\text{CO} + 3\,\text{H}_2\text{O}'
+    note: 'Po prawej stronie mamy łącznie $2 + 3 = 5$ atomów tlenu.'
+    op: 'Odejmujemy $1$ atom tlenu z etanolu i dzielimy resztę przez $2$'
+    why: 'Z cząsteczek $\text{O}_2$ potrzebujemy $5 - 1 = 4$ atomów tlenu, czyli dokładnie $4 : 2 = 2$ cząsteczki $\text{O}_2$.'
+  - label: '1. Zbilansowane półspalanie etanolu'
+    eq: '\text{C}_2\text{H}_5\text{OH} + 2\,\text{O}_2 \longrightarrow 2\,\text{CO} + 3\,\text{H}_2\text{O}'
+    note: 'Sprawdzenie: $\text{C}$ ($2 = 2$), $\text{H}$ ($6 = 6$), $\text{O}$ ($1 + 4 = 5$ po lewej i $2 + 3 = 5$ po prawej).'
+    op: 'Przechodzimy do drugiego równania – spalania niecałkowitego metanolu do sadzy ($\text{C}$)'
+    why: 'W jednej cząsteczce $\text{CH}_3\text{OH}$ jest $1$ atom węgla i $3 + 1 = 4$ atomy wodoru, więc po prawej wpisujemy $\text{C} + 2\,\text{H}_2\text{O}$.'
+  - label: '2. Spalanie niecałkowite metanolu – węgiel i wodór'
+    eq: '\text{CH}_3\text{OH} + \text{O}_2 \longrightarrow \text{C} + 2\,\text{H}_2\text{O}'
+    note: 'Po prawej stronie są $2$ atomy tlenu.'
+    op: 'Odejmujemy $1$ atom tlenu z metanolu i mnożymy całe równanie przez $2$'
+    why: 'Z cząsteczek $\text{O}_2$ brakuje nam $2 - 1 = 1$ atomu tlenu (ułamkowo $\frac{1}{2}\,\text{O}_2$). Pomnożenie wszystkich współczynników przez $2$ daje liczby całkowite.'
+  - label: '2. Zbilansowane spalanie niecałkowite metanolu'
+    eq: '2\,\text{CH}_3\text{OH} + \text{O}_2 \longrightarrow 2\,\text{C} + 4\,\text{H}_2\text{O}'
+    note: 'Sprawdzenie: $\text{C}$ ($2 = 2$), $\text{H}$ ($8 = 8$), $\text{O}$ ($2 + 2 = 4$ po lewej i $4$ po prawej).'
+result: '1. $\text{C}_2\text{H}_5\text{OH} + 2\,\text{O}_2 \to 2\,\text{CO} + 3\,\text{H}_2\text{O}$; 2. $2\,\text{CH}_3\text{OH} + \text{O}_2 \to 2\,\text{C} + 4\,\text{H}_2\text{O}$.'
 ```
 
 ```reveal

@@ -105,53 +105,106 @@ pairs:
 title: 'Ćwiczenie 1 – sprawdzanie w równaniu drugiego i trzeciego stopnia'
 prompt: 'Sprawdź, czy liczba $x = -3$ spełnia równanie: a) $x^2 + 2x - 3 = 0$, b) $x^3 + 9x = 0$.'
 hint: 'Policz najpierw $(-3)^2 = 9$ oraz $(-3)^3 = -27$, a następnie oblicz całą lewą stronę.'
-answer: |-
-  - a) $L = (-3)^2 + 2 \cdot (-3) - 3 = 9 - 6 - 3 = 0$, $P = 0$. Mamy $L = P$, więc **$-3$ spełnia równanie**.
-  - b) $L = (-3)^3 + 9 \cdot (-3) = -27 - 27 = -54$, $P = 0$. Mamy $L \neq P$, więc **$-3$ nie spełnia równania**.
+steps:
+  - label: 'Podpunkt a) – Podstawiamy $x = -3$ do lewej strony równania $x^2 + 2x - 3 = 0$'
+    eq: 'L = (-3)^2 + 2 \cdot (-3) - 3'
+    op: 'Obliczamy potęgę $(-3)^2$ oraz iloczyn $2 \cdot (-3)$'
+    why: 'Liczbę ujemną zawsze wpisujemy w nawiasie: $(-3)^2 = 9$ (dwa minusy dają plus), a $2 \cdot (-3) = -6$.'
+  - eq: 'L = 9 - 6 - 3'
+    op: 'Odejmujemy kolejno od lewej do prawej'
+    why: 'Liczymy $9 - 6 = 3$, a następnie $3 - 3 = 0$.'
+  - eq: 'L = 0'
+    note: 'Prawa strona wynosi $P = 0$. Mamy $L = P$, więc liczba $-3$ **spełnia** równanie.'
+  - label: 'Podpunkt b) – Podstawiamy $x = -3$ do lewej strony równania $x^3 + 9x = 0$'
+    eq: 'L = (-3)^3 + 9 \cdot (-3)'
+    op: 'Obliczamy sześcian $(-3)^3$ oraz iloczyn $9 \cdot (-3)$'
+    why: 'Nieparzysta potęga liczby ujemnej jest ujemna: $(-3)^3 = -27$, a $9 \cdot (-3) = -27$.'
+  - eq: 'L = -27 - 27'
+    op: 'Dodajemy dwie liczby ujemne'
+    why: 'Oba składniki mają znak minus, więc wynik również jest ujemny.'
+  - eq: 'L = -54'
+    note: 'Prawa strona wynosi $P = 0$. Mamy $L \neq P$, więc liczba $-3$ **nie spełnia** równania.'
+result: '**Odpowiedź:** Liczba $x = -3$ **spełnia** równanie z podpunktu a), ale **nie spełnia** równania z podpunktu b).'
 ```
 
 ```reveal
 title: 'Ćwiczenie 2 – równanie z ułamkami i nawiasem'
 prompt: 'Rozwiąż równanie $\frac{2x - 1}{3} - \frac{x + 2}{2} = 1$.'
 hint: 'Pomnóż obie strony równania przez $\text{NWW}(3, 2) = 6$, pamiętając o nawiasach i o prawej stronie.'
-answer: |-
-  Mnożymy obie strony przez $6$:
-  $$2(2x - 1) - 3(x + 2) = 6$$
-  $$4x - 2 - 3x - 6 = 6$$
-  $$x - 8 = 6 \implies x = 14$$
-
-  Sprawdzenie: $L = \frac{27}{3} - \frac{16}{2} = 9 - 8 = 1 = P$. Rozwiązanie to **$x = 14$**.
+steps:
+  - label: 'Krok 1 – Pozbywamy się ułamków'
+    eq: '\frac{2x - 1}{3} - \frac{x + 2}{2} = 1'
+    op: 'Mnożymy obie strony przez $\text{NWW}(3, 2) = 6$'
+    why: 'Szóstka skraca oba mianowniki ($6 : 3 = 2$ i $6 : 2 = 3$). Pamiętamy o nawiasach wokół liczników oraz o pomnożeniu prawej strony ($6 \cdot 1 = 6$)!'
+  - eq: '2(2x - 1) - 3(x + 2) = 6'
+    op: 'Opuszczamy nawiasy'
+    why: 'Mnożymy $2$ przez każdy wyraz pierwszego nawiasu oraz $-3$ przez każdy wyraz drugiego (uwaga na minus przy $-3 \cdot 2 = -6$!).'
+  - label: 'Krok 2 – Redukcja i wyznaczenie niewiadomej'
+    eq: '4x - 2 - 3x - 6 = 6'
+    op: 'Redukujemy wyrazy podobne po lewej stronie'
+    why: 'Łączymy wyrazy z niewiadomą ($4x - 3x = x$) oraz liczby ($-2 - 6 = -8$).'
+  - eq: 'x - 8 = 6'
+    op: 'Dodajemy $8$ do obu stron równania'
+    why: 'Chcemy, aby po lewej stronie zostało samo $x$.'
+  - eq: 'x = 14'
+    note: 'Sprawdzenie: $L = \frac{27}{3} - \frac{16}{2}$, czyli $9 - 8 = 1 = P$.'
+result: '**Odpowiedź:** Rozwiązaniem równania jest **$x = 14$**.'
 ```
 
 ```reveal
 title: 'Ćwiczenie 3 – równanie sprowadzalne do pierwszego stopnia'
 prompt: 'Rozwiąż równanie $(x - 3)(x + 5) = x^2 - 7$.'
 hint: 'Wymnóż dwa dwumiany po lewej stronie, a następnie odejmij $x^2$ od obu stron.'
-answer: |-
-  Wymnażamy lewą stronę:
-  $$x^2 + 5x - 3x - 15 = x^2 - 7$$
-  $$x^2 + 2x - 15 = x^2 - 7 \quad \Big| -x^2$$
-  $$2x - 15 = -7 \quad \Big| +15$$
-  $$2x = 8 \implies x = 4$$
-
-  Sprawdzenie: $L = (4 - 3)(4 + 5) = 1 \cdot 9 = 9$, $P = 4^2 - 7 = 16 - 7 = 9$. Rozwiązanie to **$x = 4$**.
+steps:
+  - label: 'Krok 1 – Wymnożenie dwumianów'
+    eq: '(x - 3)(x + 5) = x^2 - 7'
+    op: 'Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego'
+    why: 'Rozwinięcie lewej strony pozwoli zobaczyć, że wyrazy $x^2$ występują po obu stronach.'
+  - eq: 'x^2 + 5x - 3x - 15 = x^2 - 7'
+    op: 'Redukujemy wyrazy podobne po lewej stronie ($5x - 3x$)'
+    why: 'Porządkujemy lewą stronę przed wykonaniem działań obustronnych.'
+  - label: 'Krok 2 – Redukcja $x^2$ i rozwiązanie równania'
+    eq: 'x^2 + 2x - 15 = x^2 - 7'
+    op: 'Odejmujemy $x^2$ od obu stron równania'
+    why: 'Po obu stronach stoi taki sam wyraz $x^2$, więc po odjęciu zniknie i zostanie zwykłe równanie pierwszego stopnia.'
+  - eq: '2x - 15 = -7'
+    op: 'Dodajemy $15$ do obu stron równania'
+    why: 'Przenosimy liczbę $-15$ na prawą stronę, aby po lewej zostało samo $2x$.'
+  - eq: '2x = 8'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Wyznaczamy wartość niewiadomej $x$.'
+  - eq: 'x = 4'
+    note: 'Sprawdzenie: dla $x = 4$ lewa strona wynosi $(4 - 3)(4 + 5) = 9$, a prawa $4^2 - 7 = 9$, więc $L = P$.'
+result: '**Odpowiedź:** Rozwiązaniem równania jest **$x = 4$**.'
 ```
 
 ```reveal
 title: 'Ćwiczenie 4 – zadanie tekstowe z dwoma równaniami'
 prompt: 'Na turniej szachowy zapisano $32$ zawodników. Dziewcząt było o $6$ mniej niż chłopców. Ilu chłopców i ile dziewcząt wzięło udział w turnieju?'
 hint: 'Zapisz dwa równania: $c + d = 32$ oraz $d = c - 6$, a potem podstaw drugie do pierwszego.'
-answer: |-
-  Oznaczmy: $c$ – liczba chłopców, $d$ – liczba dziewcząt.
-  $$c + d = 32 \qquad \text{oraz} \qquad d = c - 6$$
-
-  Podstawiamy $d = c - 6$ do pierwszego równania:
-  $$c + (c - 6) = 32$$
-  $$2c = 38 \implies c = 19$$
-
-  Obliczamy liczbę dziewcząt: $d = 19 - 6 = 13$.
-  Sprawdzenie: $19 + 13 = 32$ osoby, różnica $19 - 13 = 6$.
-  **Odpowiedź:** W turnieju wzięło udział **$19$ chłopców** i **$13$ dziewcząt**.
+intro: 'Oznaczmy: $c$ – liczba chłopców, $d$ – liczba dziewcząt.'
+steps:
+  - label: 'Krok 1 – Zapisanie dwóch równań z treści zadania'
+    eq: 'c + d = 32 \qquad \text{oraz} \qquad d = c - 6'
+    op: 'Podstawiamy $c - 6$ w miejsce $d$ w pierwszym równaniu'
+    why: 'Dzięki metodzie podstawiania otrzymujemy jedno równanie z jedną niewiadomą $c$.'
+  - label: 'Krok 2 – Rozwiązanie równania dla $c$'
+    eq: 'c + (c - 6) = 32'
+    op: 'Opuszczamy nawias i łączymy wyrazy z $c$'
+    why: 'Przed nawiasem stoi plus, więc znaki nie zmieniają się, a $c + c = 2c$.'
+  - eq: '2c - 6 = 32'
+    op: 'Dodajemy $6$ do obu stron równania'
+    why: 'Oddzielamy wyraz z niewiadomą $2c$ od wyrazu wolnego.'
+  - eq: '2c = 38'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Wyznaczamy liczbę chłopców $c$.'
+  - eq: 'c = 19'
+    op: 'Podstawiamy $c = 19$ do wzoru $d = c - 6$'
+    why: 'Zadanie pyta o obie grupy zawodników, więc obliczamy również liczbę dziewcząt.'
+  - label: 'Krok 3 – Wyznaczenie liczby dziewcząt'
+    eq: 'd = 19 - 6 = 13'
+    note: 'Sprawdzenie: $19 + 13 = 32$ zawodników, a różnica wynosi $19 - 13 = 6$.'
+result: '**Odpowiedź:** W turnieju wzięło udział **$19$ chłopców** i **$13$ dziewcząt**.'
 ```
 
 ## Sprawdź się
@@ -168,7 +221,18 @@ questions:
       - text: '$-5$'
         feedback: 'Dla $x = -5$: $(-5)^2 - 4 \cdot (-5) = 25 + 20 = 45 \neq 5$.'
       - text: '$2$'
-    explanation: 'Dla $x = -1$: $L = (-1)^2 - 4 \cdot (-1) = 1 + 4 = 5 = P$. (Drugim rozwiązaniem jest $x = 5$.)'
+    explanation: |
+      Podstawiamy $x = -1$ do lewej strony (pamiętając o nawiasie wokół liczby ujemnej):
+
+      $$
+      L = (-1)^2 - 4 \cdot (-1)
+      $$
+
+      $$
+      L = 1 + 4 = 5
+      $$
+
+      Ponieważ $P = 5$, mamy $L = P$. (Drugim rozwiązaniem tego równania jest $x = 5$.)
   - question: 'Czy liczba $x = -0{,}5$ spełnia równanie $6x + 4 = 2x + 2$?'
     options:
       - text: 'Tak, bo $L = 1$ i $P = 1$'
@@ -178,7 +242,26 @@ questions:
       - text: 'Nie, bo $L = 1$, a $P = 3$'
         feedback: '$2 \cdot (-0{,}5) = -1$, a $-1 + 2 = 1$.'
       - text: 'Tak, bo $L = -1$ i $P = -1$'
-    explanation: 'Dla $x = -0{,}5$: $L = -3 + 4 = 1$ oraz $P = -1 + 2 = 1$, więc $L = P$.'
+    explanation: |
+      Dla $x = -0{,}5$ obliczamy osobno lewą i prawą stronę:
+
+      $$
+      L = 6 \cdot (-0{,}5) + 4 = -3 + 4
+      $$
+
+      $$
+      L = 1
+      $$
+
+      $$
+      P = 2 \cdot (-0{,}5) + 2 = -1 + 2
+      $$
+
+      $$
+      P = 1
+      $$
+
+      Otrzymaliśmy $L = P$, więc liczba spełnia równanie.
   - question: 'Rozwiązaniem równania $3(x - 4) = 5x - 2$ jest:'
     options:
       - text: '$x = -5$'
@@ -187,7 +270,24 @@ questions:
         feedback: 'Sprawdź $x = 5$: $L = 3 \cdot 1 = 3$, a $P = 25 - 2 = 23$.'
       - text: '$x = -7$'
       - text: '$x = 7$'
-    explanation: 'Mamy $3x - 12 = 5x - 2 \implies -10 = 2x \implies x = -5$.'
+    explanation: |
+      Opuszczamy nawias po lewej stronie:
+
+      $$
+      3x - 12 = 5x - 2
+      $$
+
+      Odejmujemy $3x$ oraz dodajemy $2$ do obu stron:
+
+      $$
+      -10 = 2x
+      $$
+
+      Dzielimy obie strony przez $2$:
+
+      $$
+      x = -5
+      $$
   - question: 'Które z poniższych równań jest równaniem sprzecznym?'
     options:
       - text: '$2(x + 4) = 2x + 5$'
@@ -198,7 +298,20 @@ questions:
         feedback: 'Tu mamy jedno konkretne rozwiązanie: $x = 0$.'
       - text: '$2x = 0$'
         feedback: 'To równanie oznaczone z rozwiązaniem $x = 0$.'
-    explanation: 'Po rozwinięciu: $2x + 8 = 2x + 5 \implies 8 = 5$, czyli sprzeczność.'
+    explanation: |
+      Opuszczamy nawias w równaniu $2(x + 4) = 2x + 5$:
+
+      $$
+      2x + 8 = 2x + 5
+      $$
+
+      Odejmujemy $2x$ od obu stron:
+
+      $$
+      8 = 5
+      $$
+
+      Otrzymaliśmy zdanie fałszywe (sprzeczność), więc równanie nie ma żadnego rozwiązania.
   - question: 'Prostokąt ma obwód $40\ \text{cm}$, a jeden jego bok jest $3$ razy dłuższy od drugiego. Ile wynosi pole tego prostokąta?'
     options:
       - text: '$75\ \text{cm}^2$'
@@ -207,7 +320,26 @@ questions:
         feedback: '$5\ \text{cm}$ to długość krótszego boku, a nie pole!'
       - text: '$15\ \text{cm}^2$'
       - text: '$100\ \text{cm}^2$'
-    explanation: 'Boki to $x$ i $3x$. Z obwodu: $2(x + 3x) = 40 \implies 8x = 40 \implies x = 5\ \text{cm}$, drugi bok $15\ \text{cm}$. Pole: $5 \cdot 15 = 75\ \text{cm}^2$.'
+    explanation: |
+      Oznaczamy boki prostokąta jako $x$ i $3x$. Układamy równanie z obwodu:
+
+      $$
+      2(x + 3x) = 40
+      $$
+
+      $$
+      8x = 40
+      $$
+
+      $$
+      x = 5\ \text{cm}
+      $$
+
+      Drugi bok ma długość $3 \cdot 5 = 15\ \text{cm}$, więc pole prostokąta wynosi:
+
+      $$
+      P = 5 \cdot 15 = 75\ \text{cm}^2
+      $$
   - question: 'Za $12$ biletów (normalne po $15\ \text{zł}$ i ulgowe po $10\ \text{zł}$) zapłacono $145\ \text{zł}$. Ile było biletów normalnych?'
     options:
       - text: '$5$'
@@ -216,7 +348,26 @@ questions:
         feedback: '$7$ to liczba biletów ulgowych! Sprawdź: $7 \cdot 15 + 5 \cdot 10 = 155\ \text{zł} \neq 145\ \text{zł}$.'
       - text: '$6$'
       - text: '$4$'
-    explanation: 'Układ $x + y = 12$, $15x + 10y = 145$ po podstawieniu $y = 12 - x$ daje $15x + 120 - 10x = 145 \implies 5x = 25 \implies x = 5$.'
+    explanation: |
+      Oznaczamy: $x$ – liczba biletów normalnych, $y$ – liczba biletów ulgowych. Z treści zadania mamy $x + y = 12$ (czyli $y = 12 - x$) oraz $15x + 10y = 145$.
+
+      Podstawiamy $y = 12 - x$ do drugiego równania:
+
+      $$
+      15x + 10(12 - x) = 145
+      $$
+
+      $$
+      15x + 120 - 10x = 145
+      $$
+
+      $$
+      5x = 25
+      $$
+
+      $$
+      x = 5
+      $$
 ```
 
 ## Podsumowanie

@@ -170,16 +170,33 @@ parts:
     text: 'Co mniej więcej ma takie pole – żeby jednostkę sobie wyobrazić.'
 ```
 
-- **$1\text{ ar}$ ($1\text{ a}$)** to pole kwadratu o boku **$10\text{ m}$**:
-  $$1\text{ a} = 10\text{ m} \cdot 10\text{ m} = 100\text{ m}^2$$
-  Wyobraź sobie niedużą działkę rekreacyjną albo powierzchnię dużej sali szkolnej z korytarzem (zwykła klasa ma ok. $0{,}5\text{ a}$, a duża sala gimnastyczna ok. $3$–$4\text{ a}$). Sad dziadków Hani i Stasia ($12\text{ a}$) ma zatem dokładnie $12 \cdot 100 = 1200\text{ m}^2$ (np. prostokąt $40\text{ m} \times 30\text{ m}$)!
+**$1\text{ ar}$ ($1\text{ a}$)** to pole kwadratu o boku **$10\text{ m}$**:
 
-- **$1\text{ hektar}$ ($1\text{ ha}$)** to pole kwadratu o boku **$100\text{ m}$**:
-  $$1\text{ ha} = 100\text{ m} \cdot 100\text{ m} = 10\,000\text{ m}^2 = 100\text{ a}$$
-  Przedrostek *hekto-* oznacza po grecku „sto”, więc **hektar to dosłownie sto arów**! Ile to w praktyce? Pełnowymiarowe boisko piłkarskie ($105\text{ m} \times 68\text{ m}$) ma ok. $7140\text{ m}^2$, czyli niecałe trzy czwarte hektara ($0{,}7\text{ ha}$). Jeden hektar to boisko piłkarskie razem z bieżnią i trybunami dookoła!
+$$
+1\text{ a} = 10\text{ m} \cdot 10\text{ m} = 100\text{ m}^2
+$$
 
-- Ile hektarów mieści się w **$1\text{ km}^2$**? Kwadrat o boku $1000\text{ m}$ mieści $10$ kwadratów $100$-metrowych wzdłuż jednego boku i $10$ wzdłuż drugiego, czyli:
-  $$1\text{ km}^2 = 10 \cdot 10 = 100\text{ ha}$$
+Wyobraź sobie niedużą działkę rekreacyjną albo powierzchnię dużej sali szkolnej z korytarzem (zwykła klasa ma ok. $0{,}5\text{ a}$, a duża sala gimnastyczna ok. $3$–$4\text{ a}$). Sad dziadków Hani i Stasia ($12\text{ a}$) ma zatem dokładnie $12 \cdot 100 = 1200\text{ m}^2$ (np. prostokąt $40\text{ m} \times 30\text{ m}$)!
+
+**$1\text{ hektar}$ ($1\text{ ha}$)** to pole kwadratu o boku **$100\text{ m}$**:
+
+$$
+1\text{ ha} = 100\text{ m} \cdot 100\text{ m} = 10\,000\text{ m}^2
+$$
+
+Ponieważ $1\text{ a} = 100\text{ m}^2$, w jednym hektarze mieści się dokładnie sto arów:
+
+$$
+1\text{ ha} = 100\text{ a}
+$$
+
+Przedrostek *hekto-* oznacza po grecku „sto”, więc **hektar to dosłownie sto arów**! Ile to w praktyce? Pełnowymiarowe boisko piłkarskie ($105\text{ m} \times 68\text{ m}$) ma ok. $7140\text{ m}^2$, czyli niecałe trzy czwarte hektara ($0{,}7\text{ ha}$). Jeden hektar to boisko piłkarskie razem z bieżnią i trybunami dookoła!
+
+Ile hektarów mieści się w **$1\text{ km}^2$**? Kwadrat o boku $1000\text{ m}$ mieści $10$ kwadratów $100$-metrowych wzdłuż jednego boku i $10$ wzdłuż drugiego, czyli:
+
+$$
+1\text{ km}^2 = 10 \cdot 10\text{ ha} = 100\text{ ha}
+$$
 
 ## Pełna drabinka jednostek pola – każdy schodek to 100!
 
@@ -201,7 +218,9 @@ title: Schodki jednostek pola – zawsze po dwa miejsca!
 text: |
   Ustaw jednostki w kolejności od największej do najmniejszej:
 
-  $$\text{km}^2 \longrightarrow \text{ha} \longrightarrow \text{a} \longrightarrow \text{m}^2 \longrightarrow \text{dm}^2 \longrightarrow \text{cm}^2 \longrightarrow \text{mm}^2$$
+  $$
+  \text{km}^2 \longrightarrow \text{ha} \longrightarrow \text{a} \longrightarrow \text{m}^2 \longrightarrow \text{dm}^2 \longrightarrow \text{cm}^2 \longrightarrow \text{mm}^2
+  $$
 
   - Każdy **1 schodek w prawo** (na mniejszą jednostkę): **mnóż przez $100$** (przesuń przecinek o **2 miejsca w prawo**).
   - Każdy **1 schodek w lewo** (na większą jednostkę): **dziel przez $100$** (przesuń przecinek o **2 miejsca w lewo**).
@@ -219,11 +238,36 @@ text: |
 
 Znasz już mnożenie i dzielenie ułamków dziesiętnych przez $100$ i $10\,000$, więc zamiana jednostek idzie błyskawicznie:
 
-- $2{,}5\text{ ha} = 2{,}5 \cdot 100\text{ a} = \mathbf{250\text{ a}}$ (1 schodek w prawo: przecinek o $2$ miejsca w prawo).
-- $2{,}5\text{ ha} = 2{,}5 \cdot 10\,000\text{ m}^2 = \mathbf{25\,000\text{ m}^2}$ (2 schodki w prawo: o $4$ miejsca w prawo).
-- $450\text{ m}^2 = 450 : 100\text{ a} = \mathbf{4{,}5\text{ a}}$ (1 schodek w lewo: przecinek o $2$ miejsca w lewo).
-- $0{,}3\text{ km}^2 = 0{,}3 \cdot 100\text{ ha} = \mathbf{30\text{ ha}}$ (1 schodek w prawo).
-- $3500\text{ cm}^2 = 3500 : 10\,000\text{ m}^2 = \mathbf{0{,}35\text{ m}^2}$ (2 schodki w lewo: o $4$ miejsca w lewo).
+```derivation
+title: 'Przeliczanie jednostek pola z ułamkami dziesiętnymi'
+intro: 'Policz liczbę schodków na drabince i przesuń przecinek o $2$ miejsca za każdy schodek.'
+steps:
+  - label: 'Przykład 1 – $2{,}5\text{ ha}$ na ary'
+    eq: '2{,}5\text{ ha} = 2{,}5 \cdot 100\text{ a}'
+    op: 'Przesuwamy przecinek o $2$ miejsca w prawo'
+    why: 'Z hektarów na ary idziemy o $1$ schodek w prawo, więc mnożymy przez $100$.'
+  - eq: '250\text{ a}'
+  - label: 'Przykład 2 – $2{,}5\text{ ha}$ na metry kwadratowe'
+    eq: '2{,}5\text{ ha} = 2{,}5 \cdot 10\,000\text{ m}^2'
+    op: 'Przesuwamy przecinek o $4$ miejsca w prawo'
+    why: 'Z hektarów na metry kwadratowe idziemy o $2$ schodki w prawo, więc mnożymy przez $10\,000$.'
+  - eq: '25\,000\text{ m}^2'
+  - label: 'Przykład 3 – $450\text{ m}^2$ na ary'
+    eq: '450\text{ m}^2 = 450 : 100\text{ a}'
+    op: 'Przesuwamy przecinek o $2$ miejsca w lewo'
+    why: 'Z metrów kwadratowych na ary idziemy o $1$ schodek w lewo, więc dzielimy przez $100$.'
+  - eq: '4{,}5\text{ a}'
+  - label: 'Przykład 4 – $0{,}3\text{ km}^2$ na hektary'
+    eq: '0{,}3\text{ km}^2 = 0{,}3 \cdot 100\text{ ha}'
+    op: 'Przesuwamy przecinek o $2$ miejsca w prawo'
+    why: 'Jeden schodek w prawo na drabince oznacza mnożenie przez $100$.'
+  - eq: '30\text{ ha}'
+  - label: 'Przykład 5 – $3500\text{ cm}^2$ na metry kwadratowe'
+    eq: '3500\text{ cm}^2 = 3500 : 10\,000\text{ m}^2'
+    op: 'Przesuwamy przecinek o $4$ miejsca w lewo'
+    why: 'Z centymetrów kwadratowych na metry kwadratowe idziemy o $2$ schodki w lewo, więc dzielimy przez $10\,000$.'
+  - eq: '0{,}35\text{ m}^2'
+```
 
 ## Poukładaj i połącz jednostki
 
@@ -260,16 +304,21 @@ prompt: |
   d) $25\,000\text{ m}^2$ na hektary,
   e) $0{,}08\text{ km}^2$ na hektary.
 hint: 'Korzystaj z drabinki $\text{km}^2 \to \text{ha} \to \text{a} \to \text{m}^2 \to \text{dm}^2 \to \text{cm}^2 \to \text{mm}^2$. Każdy schodek to przesunięcie przecinka o $2$ miejsca!'
-answer: |
-  a) $6\text{ ha} = 6 \cdot 100 = \mathbf{600\text{ a}}$ oraz $6\text{ ha} = 6 \cdot 10\,000 = \mathbf{60\,000\text{ m}^2}$.
-
-  b) $850\text{ m}^2 = 850 : 100 = \mathbf{8{,}5\text{ a}}$.
-
-  c) $4{,}2\text{ dm}^2 = 4{,}2 \cdot 100 = \mathbf{420\text{ cm}^2}$.
-
-  d) $25\,000\text{ m}^2 = 25\,000 : 10\,000 = \mathbf{2{,}5\text{ ha}}$.
-
-  e) $0{,}08\text{ km}^2 = 0{,}08 \cdot 100 = \mathbf{8\text{ ha}}$.
+steps:
+  - label: 'Podpunkt a) – $6\text{ ha}$ na ary i metry kwadratowe'
+    eq: '6 \cdot 100 = 600\text{ a}'
+    op: 'Przechodzimy o kolejny schodek w prawo (z arów na metry kwadratowe)'
+    why: 'Każdy ar ma $100\text{ m}^2$, czyli $1\text{ ha} = 10\,000\text{ m}^2$.'
+  - eq: '6 \cdot 10\,000 = 60\,000\text{ m}^2'
+  - label: 'Podpunkt b) – $850\text{ m}^2$ na ary ($1$ schodek w lewo)'
+    eq: '850 : 100 = 8{,}5\text{ a}'
+  - label: 'Podpunkt c) – $4{,}2\text{ dm}^2$ na $\text{cm}^2$ ($1$ schodek w prawo)'
+    eq: '4{,}2 \cdot 100 = 420\text{ cm}^2'
+  - label: 'Podpunkt d) – $25\,000\text{ m}^2$ na hektary ($2$ schodki w lewo)'
+    eq: '25\,000 : 10\,000 = 2{,}5\text{ ha}'
+  - label: 'Podpunkt e) – $0{,}08\text{ km}^2$ na hektary ($1$ schodek w prawo)'
+    eq: '0{,}08 \cdot 100 = 8\text{ ha}'
+result: 'Wyniki: a) **$600\text{ a}$** i **$60\,000\text{ m}^2$**, b) **$8{,}5\text{ a}$**, c) **$420\text{ cm}^2$**, d) **$2{,}5\text{ ha}$**, e) **$8\text{ ha}$**.'
 ```
 
 ```reveal
@@ -277,15 +326,24 @@ title: Zadanie 2 – pole uprawne w kształcie trapezu
 prompt: |
   Pole uprawne obok sadu dziadków Hani i Stasia ma kształt trapezu o równoległych podstawach długości $300\text{ m}$ i $200\text{ m}$ oraz wysokości $120\text{ m}$. Jaką powierzchnię ma to pole w arach, a jaką w hektarach?
 hint: 'Najpierw policz pole trapezu w metrach kwadratowych ($P = \frac{(a + b) \cdot h}{2}$), a potem podziel wynik przez $100$ (ary) i przez $10\,000$ (hektary).'
-answer: |
-  1. Obliczamy pole w metrach kwadratowych:
-  $$P = \frac{(300 + 200) \cdot 120}{2} = 500 \cdot 60 = 30\,000\text{ m}^2$$
-
-  2. Zamieniamy na ary (dzielimy przez $100$):
-  $$30\,000\text{ m}^2 = \mathbf{300\text{ a}}$$
-
-  3. Zamieniamy na hektary (dzielimy ary przez $100$ albo metry kwadratowe przez $10\,000$):
-  $$300\text{ a} = \mathbf{3\text{ ha}}$$
+steps:
+  - label: 'Krok 1 – Podstawiamy wymiary do wzoru na pole trapezu'
+    eq: 'P = \frac{(300 + 200) \cdot 120}{2}'
+    op: 'Dodajemy podstawy w nawiasie i dzielimy $120$ przez $2$'
+    why: 'Suma podstaw daje okrągłe $500$, a skrócenie $120 : 2 = 60$ ułatwi mnożenie.'
+  - eq: 'P = 500 \cdot 60'
+    op: 'Obliczamy iloczyn'
+    why: 'Mnożymy $5 \cdot 6 = 30$ i dopisujemy trzy zera.'
+  - eq: 'P = 30\,000\text{ m}^2'
+    op: 'Zamieniamy metry kwadratowe na ary (dzielimy przez $100$)'
+    why: 'Przechodzimy o $1$ schodek w lewo na drabince, ponieważ $1\text{ a} = 100\text{ m}^2$.'
+  - label: 'Krok 2 – Zamiana na ary'
+    eq: '30\,000 : 100 = 300\text{ a}'
+    op: 'Zamieniamy ary na hektary (dzielimy przez $100$)'
+    why: 'Przechodzimy o kolejny schodek w lewo, bo $1\text{ ha} = 100\text{ a}$.'
+  - label: 'Krok 3 – Zamiana na hektary'
+    eq: '300 : 100 = 3\text{ ha}'
+result: 'Pole uprawne ma powierzchnię **$300\text{ a}$**, czyli dokładnie **$3\text{ ha}$**.'
 ```
 
 ```reveal
@@ -293,14 +351,30 @@ title: Zadanie 3 – ile płytek na podłogę w kuchni?
 prompt: |
   Podłoga w kuchni ma kształt prostokąta o wymiarach $4\text{ m}$ na $3\text{ m}$. Tata chce ją wyłożyć kwadratowymi płytkami o boku $20\text{ cm}$. Ile co najmniej takich płytek trzeba kupić?
 hint: 'Oblicz pole podłogi w $\text{cm}^2$ (pamiętając, że $1\text{ m}^2 = 10\,000\text{ cm}^2$!) i podziel przez pole jednej płytki ($20 \cdot 20\text{ cm}^2$). Możesz też sprawdzić inaczej: ile płytek zmieści się wzdłuż $4\text{ m}$, a ile wzdłuż $3\text{ m}$!'
-answer: |
-  **Sposób 1 (przez pole):**
-  - Pole podłogi: $4\text{ m} \cdot 3\text{ m} = 12\text{ m}^2 = 12 \cdot 10\,000\text{ cm}^2 = 120\,000\text{ cm}^2$.
-  - Pole jednej płytki: $20\text{ cm} \cdot 20\text{ cm} = 400\text{ cm}^2$.
-  - Liczba płytek: $120\,000 : 400 = 1200 : 4 = \mathbf{300\text{ płytek}}$.
-
-  **Sposób 2 (szybkie sprawdzenie rzędami):**
-  Wzdłuż boku $4\text{ m} = 400\text{ cm}$ zmieści się $400 : 20 = 20$ płytek. Wzdłuż boku $3\text{ m} = 300\text{ cm}$ zmieści się $300 : 20 = 15$ płytek. Razem: $20 \cdot 15 = \mathbf{300\text{ płytek}}$! Oba sposoby dają dokładnie ten sam wynik!
+steps:
+  - label: 'Sposób 1, krok 1 – Pole podłogi w $\text{m}^2$'
+    eq: '4\text{ m} \cdot 3\text{ m} = 12\text{ m}^2'
+    op: 'Zamieniamy metry kwadratowe na $\text{cm}^2$ (mnożymy przez $10\,000$)'
+    why: 'Wymiary płytki są w centymetrach, więc pole podłogi też wyrażamy w centymetrach kwadratowych.'
+  - eq: '12 \cdot 10\,000\text{ cm}^2 = 120\,000\text{ cm}^2'
+    op: 'Obliczamy pole jednej kwadratowej płytki'
+    why: 'Kwadrat o boku $20\text{ cm}$ ma pole $20\text{ cm} \cdot 20\text{ cm}$.'
+  - label: 'Sposób 1, krok 2 – Pole jednej płytki'
+    eq: '20\text{ cm} \cdot 20\text{ cm} = 400\text{ cm}^2'
+    op: 'Dzielimy pole podłogi przez pole jednej płytki'
+    why: 'Sprawdzamy, ile pól po $400\text{ cm}^2$ zmieści się w $120\,000\text{ cm}^2$.'
+  - label: 'Sposób 1, krok 3 – Liczba płytek'
+    eq: '120\,000 : 400 = 1200 : 4'
+    op: 'Wykonujemy skrócone dzielenie'
+    why: 'Po skreśleniu dwóch zer w obu liczbach łatwiej podzielić $1200$ przez $4$.'
+  - eq: '300'
+  - label: 'Sposób 2 (sprawdzenie rzędami) – Liczba płytek wzdłuż obu boków'
+    eq: '400 : 20 = 20 \quad \text{oraz} \quad 300 : 20 = 15'
+    note: 'Wzdłuż $4\text{ m} = 400\text{ cm}$ wchodzi $20$ płytek, a wzdłuż $3\text{ m} = 300\text{ cm}$ wchodzi $15$ płytek.'
+    op: 'Mnożymy liczbę płytek w rzędzie przez liczbę rzędów'
+    why: 'Prostokątny układ płytek tworzy siatkę $20$ na $15$.'
+  - eq: '20 \cdot 15 = 300'
+result: 'Trzeba kupić co najmniej **$300$ płytek** – oba sposoby dają dokładnie ten sam wynik!'
 ```
 
 ## Sprawdź się
@@ -317,7 +391,12 @@ questions:
       - text: '$15\,000\text{ m}^2$'
         feedback: '$15\,000\text{ m}^2$ to $1{,}5\text{ ha}$ (czyli $150\text{ a}$).'
       - text: '$150\,000\text{ m}^2$'
-    explanation: 'Ponieważ $1\text{ a} = 100\text{ m}^2$, to $15\text{ a} = 15 \cdot 100 = 1500\text{ m}^2$.'
+    explanation: |
+      Jeden ar ma $100$ metrów kwadratowych ($1\text{ a} = 100\text{ m}^2$), więc mnożymy przez $100$:
+
+      $$
+      15 \cdot 100\text{ m}^2 = 1500\text{ m}^2
+      $$
   - question: 'Ile arów mieści się w $1$ hektarze ($1\text{ ha}$)?'
     options:
       - text: '$100\text{ a}$'
@@ -344,23 +423,49 @@ questions:
         feedback: '$400 \cdot 250 = 100\,000\text{ m}^2$. Ponieważ $1\text{ ha} = 10\,000\text{ m}^2$, dzielimy przez $10\,000$ (skreślamy cztery zera)!'
       - text: '$1\text{ ha}$'
       - text: '$1000\text{ ha}$'
-    explanation: 'Pole: $400 \cdot 250 = 100\,000\text{ m}^2$. Skoro $1\text{ ha} = 10\,000\text{ m}^2$, to $100\,000 : 10\,000 = 10\text{ ha}$.'
+    explanation: |
+      Najpierw obliczamy pole parku w metrach kwadratowych:
+
+      $$
+      400\text{ m} \cdot 250\text{ m} = 100\,000\text{ m}^2
+      $$
+
+      Ponieważ $1\text{ ha} = 10\,000\text{ m}^2$, dzielimy wynik przez $10\,000$:
+
+      $$
+      100\,000 : 10\,000 = 10\text{ ha}
+      $$
   - question: 'Które z poniższych pól jest NAJWIĘKSZE?'
     options:
       - text: '$0{,}05\text{ km}^2$'
         correct: true
       - text: '$4\text{ ha}$'
-        feedback: 'Zamień na hektary: $0{,}05\text{ km}^2 = 0{,}05 \cdot 100 = 5\text{ ha} > 4\text{ ha}$!'
+        feedback: 'Zamień na hektary: $0{,}05\text{ km}^2$ to $0{,}05 \cdot 100 = 5\text{ ha}$, czyli więcej niż $4\text{ ha}$!'
       - text: '$380\text{ a}$'
         feedback: '$380\text{ a} = 3{,}8\text{ ha}$.'
       - text: '$45\,000\text{ m}^2$'
         feedback: '$45\,000\text{ m}^2 = 4{,}5\text{ ha}$.'
-    explanation: 'W hektarach mamy kolejno: $0{,}05\text{ km}^2 = 5\text{ ha}$, $4\text{ ha}$, $380\text{ a} = 3{,}8\text{ ha}$ oraz $45\,000\text{ m}^2 = 4{,}5\text{ ha}$. Największe jest $0{,}05\text{ km}^2$.'
+    explanation: |
+      Zamieniamy wszystkie pola na tę samą jednostkę – hektary:
+
+      $$
+      0{,}05\text{ km}^2 = 5\text{ ha}
+      $$
+
+      $$
+      380\text{ a} = 3{,}8\text{ ha}
+      $$
+
+      $$
+      45\,000\text{ m}^2 = 4{,}5\text{ ha}
+      $$
+
+      Porównujemy otrzymane wartości: $5\text{ ha} > 4{,}5\text{ ha} > 4\text{ ha} > 3{,}8\text{ ha}$, więc największe jest $0{,}05\text{ km}^2$.
 ```
 
 ## Podsumowanie
 
 - Ponieważ przy polu mnożymy **oba wymiary kwadratu**, $1\text{ m}^2 = 100\text{ cm} \cdot 100\text{ cm} = \mathbf{10\,000\text{ cm}^2}$, a $1\text{ km}^2 = 1000\text{ m} \cdot 1000\text{ m} = \mathbf{1\,000\,000\text{ m}^2}$.
-- **$1\text{ a}$ (ar)** to kwadrat $10\text{ m} \times 10\text{ m} = \mathbf{100\text{ m}^2}$, a **$1\text{ ha}$ (hektar)** to kwadrat $100\text{ m} \times 100\text{ m} = \mathbf{100\text{ a}} = \mathbf{10\,000\text{ m}^2}$.
+- **$1\text{ a}$ (ar)** to kwadrat $10\text{ m} \times 10\text{ m}$ (czyli **$100\text{ m}^2$**), a **$1\text{ ha}$ (hektar)** to kwadrat $100\text{ m} \times 100\text{ m}$ (czyli **$100\text{ a}$** lub **$10\,000\text{ m}^2$**).
 - Na pełnej drabince $\text{km}^2 \to \text{ha} \to \text{a} \to \text{m}^2 \to \text{dm}^2 \to \text{cm}^2 \to \text{mm}^2$ każdy jeden schodek w prawo mnoży przez **$100$**, a w lewo dzieli przez **$100$**.
 - Przy symbolach arów ($\text{a}$) i hektarów ($\text{ha}$) nie dopisujemy wykładnika $^2$.

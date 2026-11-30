@@ -140,21 +140,68 @@ text: 'Wypisz z treści zadania, **jakie dwa odcinki znasz** i **jakiego jednego
 
 Ostrosłup prawidłowy czworokątny ma krawędź podstawy $a = 10\ \text{cm}$ i wysokość bryły $H = 12\ \text{cm}$. Oblicz wysokość ściany bocznej $h_b$ oraz krawędź boczną $k$.
 
-1. **Szukamy $h_b$ (Trójkąt 1):** mamy $H = 12\ \text{cm}$ oraz $\frac{a}{2} = 5\ \text{cm}$.
-   $$h_b^2 = 12^2 + 5^2 = 144 + 25 = 169 \quad \Rightarrow \quad h_b = 13\ \text{cm}.$$
-2. **Szukamy $k$ (Trójkąt 3 – na ścianie bocznej):** mamy $h_b = 13\ \text{cm}$ oraz $\frac{a}{2} = 5\ \text{cm}$.
-   $$k^2 = 13^2 + 5^2 = 169 + 25 = 194 \quad \Rightarrow \quad k = \sqrt{194}\ \text{cm}.$$
-3. **Niezależne sprawdzenie przez Trójkąt 2!** Połowa przekątnej podstawy to $\frac{10\sqrt{2}}{2} = 5\sqrt{2}\ \text{cm}$. Liczymy:
-   $$k^2 = H^2 + (5\sqrt{2})^2 = 12^2 + 50 = 144 + 50 = 194 \quad \Rightarrow \quad k = \sqrt{194}\ \text{cm}!$$
-   Oba trójkąty dały identyczny wynik – i spełniają złotą nierówność $12 < 13 < \sqrt{194} \approx 13{,}93$!
+```derivation
+title: 'Przykład 1 – Wyznaczanie wysokości ściany bocznej i krawędzi bocznej'
+intro: 'Mamy $a = 10\ \text{cm}$ (więc połowa boku to $\frac{a}{2} = 5\ \text{cm}$) oraz wysokość ostrosłupa $H = 12\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Wysokość ściany bocznej (Trójkąt 1)'
+    text: 'W Trójkącie 1 przyprostokątnymi są $H = 12\ \text{cm}$ i $\frac{a}{2} = 5\ \text{cm}$, a przeciwprostokątną jest szukana $h_b$:'
+    eq: 'h_b^2 = 12^2 + 5^2'
+    op: 'Podnosimy obie liczby do kwadratu i dodajemy'
+    why: '$12^2 = 144$ oraz $5^2 = 25$, co razem daje $169$.'
+  - eq: 'h_b^2 = 169'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'Długość jest dodatnia, a $13^2 = 169$ (znana trójka pitagorejska $5, 12, 13$).'
+  - eq: 'h_b = 13\ \text{cm}'
+    op: 'Przechodzimy do Trójkąta 3 (na ścianie bocznej), aby policzyć krawędź boczną $k$'
+    why: 'Na ścianie bocznej przyprostokątnymi są $h_b = 13\ \text{cm}$ oraz $\frac{a}{2} = 5\ \text{cm}$, a przeciwprostokątną jest $k$.'
+  - label: 'Krok 2 – Krawędź boczna (Trójkąt 3)'
+    eq: 'k^2 = 13^2 + 5^2'
+    op: 'Podnosimy do kwadratu i dodajemy'
+    why: '$13^2 = 169$ oraz $5^2 = 25$.'
+  - eq: 'k^2 = 194'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: '$194$ nie jest kwadratem liczby całkowitej, więc zostawiamy wynik dokładny z pierwiastkiem.'
+  - eq: 'k = \sqrt{194}\ \text{cm}'
+    op: 'Robimy niezależne sprawdzenie z Trójkąta 2'
+    why: 'Połowa przekątnej podstawy to $\frac{10\sqrt{2}}{2} = 5\sqrt{2}\ \text{cm}$. Sprawdźmy, czy z $H$ i $5\sqrt{2}$ wyjdzie to samo $k$.'
+  - label: 'Kontrola wyniku (Trójkąt 2)'
+    eq: 'k^2 = 12^2 + (5\sqrt{2})^2'
+    op: 'Obliczamy $12^2 = 144$ oraz $(5\sqrt{2})^2 = 25 \cdot 2 = 50$'
+    why: 'Dodajemy oba kwadraty.'
+  - eq: 'k^2 = 144 + 50 = 194'
+    note: 'Z obu trójkątów dostajemy identyczne $k = \sqrt{194}\ \text{cm} \approx 13{,}93\ \text{cm}$, a długości spełniają złotą nierówność $12 < 13 < 13{,}93$!'
+result: 'Wysokość ściany bocznej wynosi **$h_b = 13\ \text{cm}$**, a krawędź boczna **$k = \sqrt{194}\ \text{cm}$**.'
+```
 
 ### Przykład 2 – wyznaczanie H z danych a i k
 
 Ostrosłup prawidłowy czworokątny ma krawędź podstawy $a = 6\sqrt{2}\ \text{cm}$ i krawędź boczną $k = 10\ \text{cm}$. Oblicz wysokość ostrosłupa $H$.
 
-1. **Obliczamy połowę przekątnej podstawy:** cała przekątna kwadratu to $d_p = a\sqrt{2} = 6\sqrt{2} \cdot \sqrt{2} = 6 \cdot 2 = 12\ \text{cm}$, więc jej połowa wynosi $\frac{d_p}{2} = 6\ \text{cm}$.
-2. **Korzystamy z Trójkąta 2:** przyprostokątne to $H$ i $6\ \text{cm}$, przeciwprostokątna to $k = 10\ \text{cm}$.
-   $$H^2 + 6^2 = 10^2 \quad \Rightarrow \quad H^2 = 100 - 36 = 64 \quad \Rightarrow \quad H = 8\ \text{cm}.$$
+```derivation
+title: 'Przykład 2 – Wyznaczanie wysokości bryły z krawędzi podstawy i krawędzi bocznej'
+intro: 'Łączymy $a$ i $k$, aby znaleźć $H$, więc wybieramy Trójkąt 2 – potrzebujemy w nim połowy przekątnej kwadratowej podstawy.'
+steps:
+  - label: 'Krok 1 – Przekątna kwadratowej podstawy'
+    eq: 'd_p = 6\sqrt{2} \cdot \sqrt{2}'
+    op: 'Korzystamy z tego, że $\sqrt{2} \cdot \sqrt{2} = 2$'
+    why: 'Mnożymy $6 \cdot 2 = 12\ \text{cm}$, aby poznać całą przekątną kwadratu.'
+  - eq: 'd_p = 12\ \text{cm}'
+    op: 'Bierzemy połowę przekątnej podstawy'
+    why: 'W Trójkącie 2 przyprostokątną na podłodze jest odcinek $OA$ od środka podstawy do narożnika, czyli dokładnie połowa przekątnej.'
+  - eq: '\frac{d_p}{2} = 6\ \text{cm}'
+    op: 'Zapisujemy twierdzenie Pitagorasa w Trójkącie 2'
+    why: 'Przyprostokątnymi są szukana wysokość $H$ oraz $6\ \text{cm}$, a przeciwprostokątną jest krawędź boczna $k = 10\ \text{cm}$.'
+  - label: 'Krok 2 – Obliczenie wysokości H'
+    eq: 'H^2 + 6^2 = 10^2'
+    op: 'Podnosimy do kwadratu i odejmujemy $36$ od obu stron'
+    why: 'Szukamy przyprostokątnej, więc od $10^2 = 100$ odejmujemy $6^2 = 36$.'
+  - eq: 'H^2 = 100 - 36'
+    op: 'Wykonujemy odejmowanie i wyciągamy pierwiastek kwadratowy'
+    why: '$100 - 36 = 64$, a $8^2 = 64$.'
+  - eq: 'H = 8\ \text{cm}'
+result: 'Wysokość tego ostrosłupa wynosi **$H = 8\ \text{cm}$**.'
+```
 
 ## Kąty 30°, 45° i 60° w ostrosłupie
 
@@ -226,23 +273,49 @@ parts:
 
 Krawędź podstawy ostrosłupa prawidłowego czworokątnego wynosi $a = 8\ \text{cm}$, a ściana boczna jest nachylona do płaszczyzny podstawy pod kątem $60^\circ$. Oblicz wysokość ostrosłupa $H$ oraz wysokość ściany bocznej $h_b$.
 
-1. Kąt nachylenia **ściany bocznej** do podstawy leży w **Trójkącie 1** (przy wierzchołku $M$, między $h_b$ a $\frac{a}{2}$).
-2. Mamy $\frac{a}{2} = 4\ \text{cm}$. Skoro przy $M$ jest kąt $60^\circ$, to u góry przy czubku $S$ jest kąt $30^\circ$ – naprzeciw boku $\frac{a}{2} = 4\ \text{cm}$!
-3. W trójkącie 30°–60°–90° mamy więc $x = 4\ \text{cm}$, stąd natychmiast:
-   - wysokość ściany bocznej (przeciwprostokątna): **$h_b = 2x = 8\ \text{cm}$**,
-   - wysokość ostrosłupa (naprzeciw $60^\circ$): **$H = x\sqrt{3} = 4\sqrt{3}\ \text{cm}$**.
+```derivation
+title: 'Przykład 3 – Ściana boczna nachylona pod kątem 60°'
+intro: 'Kąt nachylenia **ściany bocznej** do podstawy leży w Trójkącie 1 (przy punkcie $M$, między $h_b$ a odcinkiem $\frac{a}{2}$).'
+steps:
+  - label: 'Krok 1 – Połowa krawędzi podstawy (naprzeciw 30°)'
+    text: 'Skoro przy $M$ jest kąt $60^\circ$, to u góry przy czubku $S$ mamy kąt $30^\circ$ – naprzeciw połowy boku podstawy:'
+    eq: '\frac{a}{2} = 8 : 2 = 4\ \text{cm}'
+    op: 'Wyznaczamy wysokość ściany bocznej $h_b$ (przeciwprostokątną)'
+    why: 'W trójkącie $30^\circ$–$60^\circ$–$90^\circ$ przeciwprostokątna jest dwa razy dłuższa od boku naprzeciw $30^\circ$.'
+  - label: 'Krok 2 – Wysokość ściany bocznej'
+    eq: 'h_b = 2 \cdot 4 = 8\ \text{cm}'
+    op: 'Wyznaczamy wysokość ostrosłupa $H$ (naprzeciw 60°)'
+    why: 'Bok naprzeciw $60^\circ$ jest $\sqrt{3}$ razy dłuższy od najkrótszego boku.'
+  - label: 'Krok 3 – Wysokość bryły'
+    eq: 'H = 4\sqrt{3}\ \text{cm}'
+result: 'Wysokość ściany bocznej wynosi **$h_b = 8\ \text{cm}$**, a wysokość bryły **$H = 4\sqrt{3}\ \text{cm}$**.'
+```
 
 ### Przykład 4 – kąt 45° nachylenia krawędzi bocznej do podstawy
 
 Krawędź podstawy ostrosłupa prawidłowego czworokątnego ma długość $a = 10\ \text{cm}$, a krawędź boczna tworzy z płaszczyzną podstawy kąt $45^\circ$. Oblicz wysokość $H$ oraz krawędź boczną $k$.
 
-1. Kąt nachylenia **krawędzi bocznej** do podstawy leży w **Trójkącie 2** (przy wierzchołku $A$, między $k$ a połową przekątnej $\frac{a\sqrt{2}}{2}$).
-2. Połowa przekątnej kwadratu wynosi $\frac{10\sqrt{2}}{2} = 5\sqrt{2}\ \text{cm}$.
-3. Trójkąt ma kąty $45^\circ, 45^\circ, 90^\circ$ (jest równoramienny), więc:
-   - **$H = 5\sqrt{2}\ \text{cm}$**,
-   - **$k = 5\sqrt{2} \cdot \sqrt{2} = 10\ \text{cm}$**.
-
-*Ciekawostka:* ponieważ $k = a = 10\ \text{cm}$, wszystkie ściany boczne tego ostrosłupa są trójkątami równobocznymi!
+```derivation
+title: 'Przykład 4 – Krawędź boczna nachylona pod kątem 45°'
+intro: 'Kąt nachylenia **krawędzi bocznej** do podstawy leży w Trójkącie 2 (przy narożniku $A$, między $k$ a połową przekątnej podstawy).'
+steps:
+  - label: 'Krok 1 – Połowa przekątnej podstawy'
+    text: 'Przekątna kwadratu o boku $10\ \text{cm}$ to $10\sqrt{2}\ \text{cm}$, więc jej połowa wynosi:'
+    eq: '\frac{d_p}{2} = \frac{10\sqrt{2}}{2} = 5\sqrt{2}\ \text{cm}'
+    op: 'Wyznaczamy wysokość $H$ z trójkąta $45^\circ$–$45^\circ$–$90^\circ$'
+    why: 'Kąt ostry $45^\circ$ oznacza, że trójkąt jest prostokątny równoramienny – obie przyprostokątne są równe.'
+  - label: 'Krok 2 – Wysokość ostrosłupa'
+    eq: 'H = 5\sqrt{2}\ \text{cm}'
+    op: 'Wyznaczamy krawędź boczną $k$ (przeciwprostokątną)'
+    why: 'W trójkącie $45^\circ$–$45^\circ$–$90^\circ$ przeciwprostokątna jest $\sqrt{2}$ razy dłuższa od przyprostokątnej.'
+  - label: 'Krok 3 – Krawędź boczna'
+    eq: 'k = 5\sqrt{2} \cdot \sqrt{2}'
+    op: 'Korzystamy z tego, że $\sqrt{2} \cdot \sqrt{2} = 2$'
+    why: 'Mnożymy $5 \cdot 2 = 10$.'
+  - eq: 'k = 10\ \text{cm}'
+    note: 'Ciekawostka: ponieważ $k = a = 10\ \text{cm}$, wszystkie ściany boczne tego ostrosłupa są trójkątami równobocznymi!'
+result: 'Wysokość ostrosłupa wynosi **$H = 5\sqrt{2}\ \text{cm}$**, a krawędź boczna **$k = 10\ \text{cm}$**.'
+```
 
 ```callout
 kind: uwaga
@@ -266,24 +339,52 @@ pairs:
 title: Zadanie 1 – od wysokości ściany bocznej do wysokości bryły
 prompt: 'Ostrosłup prawidłowy czworokątny ma krawędź podstawy $a = 12\ \text{cm}$ i wysokość ściany bocznej $h_b = 10\ \text{cm}$. Oblicz wysokość tego ostrosłupa $H$.'
 hint: 'Który trójkąt łączy $a$, $h_b$ i $H$? Pamiętaj, że na dole bierzemy POŁOWĘ krawędzi podstawy ($\frac{a}{2}$), a nie całą krawędź!'
-answer: |
-  Korzystamy z **Trójkąta 1** o przyprostokątnych $H$ oraz $\frac{a}{2} = 6\ \text{cm}$ i przeciwprostokątnej $h_b = 10\ \text{cm}$:
-  - $H^2 + 6^2 = 10^2$
-  - $H^2 = 100 - 36 = 64$
-  - **$H = 8\ \text{cm}$** (sprawdzenie: $8 < 10$, wszystko się zgadza!).
+steps:
+  - label: 'Krok 1 – Twierdzenie Pitagorasa w Trójkącie 1'
+    text: 'W Trójkącie 1 przyprostokątnymi są $H$ oraz połowa krawędzi podstawy ($\frac{a}{2} = 6\ \text{cm}$), a przeciwprostokątną jest $h_b = 10\ \text{cm}$:'
+    eq: 'H^2 + 6^2 = 10^2'
+    op: 'Podnosimy liczby do kwadratu i odejmujemy $36$ od obu stron'
+    why: 'Szukamy przyprostokątnej, więc od $10^2 = 100$ odejmujemy $6^2 = 36$.'
+  - eq: 'H^2 = 100 - 36'
+    op: 'Wykonujemy odejmowanie i wyciągamy pierwiastek kwadratowy'
+    why: '$100 - 36 = 64$, a $8^2 = 64$.'
+  - eq: 'H = 8\ \text{cm}'
+    note: 'Szybka kontrola: $H = 8\ \text{cm} < h_b = 10\ \text{cm}$ – wszystko się zgadza!'
+result: 'Wysokość tego ostrosłupa wynosi **$H = 8\ \text{cm}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – dwa trójkąty w jednym zadaniu
 prompt: 'Ostrosłup prawidłowy czworokątny ma krawędź podstawy $a = 6\ \text{cm}$ i krawędź boczną $k = 5\ \text{cm}$. Oblicz wysokość ściany bocznej $h_b$ oraz wysokość całego ostrosłupa $H$.'
 hint: 'Najpierw wyznacz $h_b$ z Trójkąta 3 (na ścianie bocznej), a potem $H$ z Trójkąta 1 (lub z Trójkąta 2 – możesz w ten sposób sprawdzić swój wynik!).'
-answer: |
-  1. **Wysokość ściany bocznej $h_b$ (Trójkąt 3):** połowa boku to $\frac{a}{2} = 3\ \text{cm}$, krawędź boczna $k = 5\ \text{cm}$.
-     $h_b^2 + 3^2 = 5^2 \Rightarrow h_b^2 = 25 - 9 = 16 \Rightarrow \mathbf{h_b = 4\ \text{cm}}$.
-  2. **Wysokość ostrosłupa $H$ (Trójkąt 1):** mamy $h_b = 4\ \text{cm}$ i $\frac{a}{2} = 3\ \text{cm}$.
-     $H^2 + 3^2 = 4^2 \Rightarrow H^2 = 16 - 9 = 7 \Rightarrow \mathbf{H = \sqrt{7}\ \text{cm}}$.
-  3. **Kontrola z Trójkąta 2:** połowa przekątnej to $\frac{6\sqrt{2}}{2} = 3\sqrt{2}\ \text{cm}$.
-     $H^2 = 5^2 - (3\sqrt{2})^2 = 25 - 18 = 7 \Rightarrow H = \sqrt{7}\ \text{cm}$. Zgadza się!
+steps:
+  - label: 'Krok 1 – Wysokość ściany bocznej (Trójkąt 3)'
+    text: 'Połowa krawędzi podstawy to $\frac{a}{2} = 3\ \text{cm}$, a krawędź boczna to $k = 5\ \text{cm}$:'
+    eq: 'h_b^2 + 3^2 = 5^2'
+    op: 'Podnosimy do kwadratu i odejmujemy $9$ od obu stron'
+    why: 'Wyznaczamy przyprostokątną $h_b$ z trójkąta na ścianie bocznej.'
+  - eq: 'h_b^2 = 25 - 9'
+    op: 'Odejmujemy i wyciągamy pierwiastek kwadratowy'
+    why: '$25 - 9 = 16$, a $\sqrt{16} = 4$ (trójka pitagorejska $3, 4, 5$).'
+  - eq: 'h_b = 4\ \text{cm}'
+    op: 'Przechodzimy do Trójkąta 1, aby wyznaczyć wysokość ostrosłupa $H$'
+    why: 'Znamy już przeciwprostokątną $h_b = 4\ \text{cm}$ oraz dolną przyprostokątną $\frac{a}{2} = 3\ \text{cm}$.'
+  - label: 'Krok 2 – Wysokość ostrosłupa (Trójkąt 1)'
+    eq: 'H^2 + 3^2 = 4^2'
+    op: 'Podnosimy do kwadratu i odejmujemy $9$ od obu stron'
+    why: 'Od $4^2 = 16$ odejmujemy $3^2 = 9$.'
+  - eq: 'H^2 = 16 - 9'
+    op: 'Odejmujemy i wyciągamy pierwiastek kwadratowy'
+    why: '$16 - 9 = 7$ nie jest kwadratem liczby całkowitej, więc zostawiamy wynik dokładny z pierwiastkiem.'
+  - eq: 'H = \sqrt{7}\ \text{cm}'
+    op: 'Sprawdzamy wynik niezależnie z Trójkąta 2'
+    why: 'Połowa przekątnej podstawy to $\frac{6\sqrt{2}}{2} = 3\sqrt{2}\ \text{cm}$ – sprawdzamy, czy z $k = 5\ \text{cm}$ wyjdzie to samo $H$.'
+  - label: 'Kontrola wyniku (Trójkąt 2)'
+    eq: 'H^2 = 5^2 - (3\sqrt{2})^2'
+    op: 'Obliczamy $5^2 = 25$ oraz $(3\sqrt{2})^2 = 9 \cdot 2 = 18$'
+    why: 'Różnica $25 - 18 = 7$ daje dokładnie ten sam wynik $H = \sqrt{7}\ \text{cm}$!'
+  - eq: 'H = \sqrt{25 - 18} = \sqrt{7}\ \text{cm}'
+result: 'Wysokość ściany bocznej wynosi **$h_b = 4\ \text{cm}$**, a wysokość ostrosłupa **$H = \sqrt{7}\ \text{cm}$**.'
 ```
 
 ## Sprawdź się
@@ -301,7 +402,20 @@ questions:
         feedback: 'Wysokość ściany bocznej hb jest przeciwprostokątną, więc dodajemy kwadraty ($6^2 + 8^2$), a nie odejmujemy.'
       - text: '$14\ \text{cm}$'
         feedback: 'Nie dodajemy po prostu $6 + 8$ – stosujemy twierdzenie Pitagorasa: $\sqrt{36 + 64} = 10$.'
-    explanation: 'W Trójkącie 1 przyprostokątne to $H = 6\ \text{cm}$ i $\frac{a}{2} = 8\ \text{cm}$, więc $h_b = \sqrt{6^2 + 8^2} = \sqrt{100} = 10\ \text{cm}$.'
+    explanation: |
+      W Trójkącie 1 przyprostokątnymi są $H = 6\ \text{cm}$ oraz połowa krawędzi podstawy $\frac{a}{2} = 8\ \text{cm}$:
+
+      $$
+      h_b^2 = 6^2 + 8^2
+      $$
+
+      $$
+      h_b^2 = 36 + 64 = 100
+      $$
+
+      $$
+      h_b = 10\ \text{cm}
+      $$
   - question: 'Ostrosłup prawidłowy czworokątny ma krawędź podstawy 10 cm i krawędź boczną 13 cm. Jaką długość ma wysokość ściany bocznej hb?'
     options:
       - text: '$12\ \text{cm}$'
@@ -309,10 +423,23 @@ questions:
       - text: '$\sqrt{194}\ \text{cm}$'
         feedback: 'Krawędź boczna 13 cm jest przeciwprostokątną, więc $h_b$ musi być krótsza od 13 cm!'
       - text: '$8\ \text{cm}$'
-        feedback: 'Sprawdź trójkę pitagorejską z 5 i 13: $13^2 - 5^2 = 169 - 25 = 144$, a $\sqrt{144} = 12$.'
+        feedback: 'Sprawdź trójkę pitagorejską z $5$ i $13$: $169 - 25 = 144$, a $\sqrt{144} = 12$.'
       - text: '$\sqrt{69}\ \text{cm}$'
         feedback: 'Wzięto całą krawędź podstawy (10 cm) zamiast jej połowy (5 cm).'
-    explanation: 'Na ścianie bocznej (Trójkąt 3): przyprostokątne to $h_b$ i $\frac{a}{2} = 5\ \text{cm}$, przeciwprostokątna to $k = 13\ \text{cm}$, stąd $h_b = \sqrt{169 - 25} = 12\ \text{cm}$.'
+    explanation: |
+      Na ścianie bocznej (Trójkąt 3) przyprostokątnymi są $h_b$ i $\frac{a}{2} = 5\ \text{cm}$, a przeciwprostokątną jest $k = 13\ \text{cm}$:
+
+      $$
+      h_b^2 = 13^2 - 5^2
+      $$
+
+      $$
+      h_b^2 = 169 - 25 = 144
+      $$
+
+      $$
+      h_b = 12\ \text{cm}
+      $$
   - question: 'W ostrosłupie prawidłowym czworokątnym wysokość bryły H = 7 cm, a krawędź boczna tworzy z podstawą kąt 45°. Jaką długość ma połowa przekątnej podstawy?'
     options:
       - text: '$7\ \text{cm}$'
@@ -344,8 +471,23 @@ questions:
       - text: '$\sqrt{41}\ \text{cm}$'
         feedback: 'Wzięto bok podstawy zamiast połowy przekątnej podstawy.'
       - text: '$7\ \text{cm}$'
-        feedback: 'Stosujemy Pitagorasa: $\sqrt{3^2 + 4^2} = \sqrt{25} = 5\ \text{cm}$, a nie $3 + 4$.'
-    explanation: 'Przekątna kwadratu to $d_p = 4\sqrt{2} \cdot \sqrt{2} = 8\ \text{cm}$, więc jej połowa to $4\ \text{cm}$. Z Trójkąta 2: $k = \sqrt{3^2 + 4^2} = 5\ \text{cm}$.'
+        feedback: 'Stosujemy twierdzenie Pitagorasa: $3^2 + 4^2 = 25$, więc $k = 5\ \text{cm}$ (nie dodajemy $3 + 4$).'
+    explanation: |
+      Najpierw wyznaczamy przekątną podstawy i jej połowę:
+
+      $$
+      d_p = 4\sqrt{2} \cdot \sqrt{2} = 8\ \text{cm}
+      $$
+
+      $$
+      \frac{d_p}{2} = 4\ \text{cm}
+      $$
+
+      Teraz w Trójkącie 2 stosujemy twierdzenie Pitagorasa:
+
+      $$
+      k = \sqrt{3^2 + 4^2} = 5\ \text{cm}
+      $$
 ```
 
 ## Podsumowanie

@@ -108,13 +108,13 @@ Spójrz na tabelę. Dzięki prostym porównaniom łatwo zapamiętasz, jak duża 
 | milimetr | **mm** | $10\text{ mm} = 1\text{ cm}$ | grubość monety 1 gr (ok. 1 mm) |
 | centymetr | **cm** | $1\text{ cm} = 10\text{ mm}$ | dwie kratki w zeszycie |
 | decymetr | **dm** | $1\text{ dm} = 10\text{ cm}$ | długość nowego małego telefonu albo szerokość dłoni |
-| metr | **m** | $1\text{ m} = 10\text{ dm} = 100\text{ cm}$ | wysokość klamki od podłogi |
+| metr | **m** | $1\text{ m} = 10\text{ dm}$, $1\text{ m} = 100\text{ cm}$ | wysokość klamki od podłogi |
 | kilometr | **km** | $1\text{ km} = 1000\text{ m}$ | droga z domu do oddalonej szkoły (ok. 15 min spaceru) |
 
 ```callout
 kind: zapamietaj
 title: Złota drabinka długości
-text: '$1\text{ km} = 1000\text{ m}$ · $1\text{ m} = 10\text{ dm}$ · $1\text{ dm} = 10\text{ cm}$ · $1\text{ cm} = 10\text{ mm}$. Zauważ też, że $1\text{ m} = 100\text{ cm} = 1000\text{ mm}$.'
+text: '$1\text{ km} = 1000\text{ m}$ · $1\text{ m} = 10\text{ dm}$ · $1\text{ dm} = 10\text{ cm}$ · $1\text{ cm} = 10\text{ mm}$. Zauważ też, że $1\text{ m} = 100\text{ cm}$ oraz $1\text{ m} = 1000\text{ mm}$.'
 ```
 
 ## Jak dobrze szacować długości?
@@ -163,7 +163,23 @@ answer: 'Piesek ma **35 cm** (około trzech i pół decymetra), smycz ma **2 m**
 title: Zadanie 2 – sprawdzamy w zeszycie
 prompt: 'Jedna kratka w zeszycie ma bok długości 5 mm. Ile kratek ma odcinek o długości 1 cm? A ile kratek ma odcinek o długości 1 dm?'
 hint: Przypomnij sobie, ile milimetrów mieści się w 1 cm oraz ile centymetrów mieści się w 1 dm.
-answer: 'Skoro 1 cm = 10 mm, a jedna kratka to 5 mm, to **1 cm to 2 kratki** ($10 : 5 = 2$). W 1 dm mieści się 10 cm, więc **1 dm to 20 kratek** ($10 \cdot 2 = 20$).'
+steps:
+  - label: 'Krok 1 – Zamieniamy $1\text{ cm}$ na milimetry'
+    eq: '1\text{ cm} = 10\text{ mm}'
+    op: 'Dzielimy $10\text{ mm}$ przez bok jednej kratki ($5\text{ mm}$)'
+    why: 'Sprawdzamy, ile kratek po $5\text{ mm}$ zmieści się w jednym centymetrze.'
+  - label: 'Krok 2 – Liczba kratek w $1\text{ cm}$'
+    eq: '10\text{ mm} : 5\text{ mm} = 2'
+    note: 'Odcinek długości $1\text{ cm}$ ma dokładnie $2$ kratki.'
+    op: 'Zamieniamy $1\text{ dm}$ na centymetry'
+    why: 'Skoro wiemy, ile kratek ma $1\text{ cm}$, łatwo policzymy liczbę kratek w całym decymetrze.'
+  - label: 'Krok 3 – Zamiana $1\text{ dm}$ na centymetry'
+    eq: '1\text{ dm} = 10\text{ cm}'
+    op: 'Mnożymy $10\text{ cm}$ przez $2$ kratki na każdy centymetr'
+    why: 'Każdy z dziesięciu centymetrów to dokładnie $2$ kratki.'
+  - label: 'Krok 4 – Liczba kratek w $1\text{ dm}$'
+    eq: '10 \cdot 2 = 20'
+result: 'Odcinek długości **$1\text{ cm}$** ma **$2$ kratki**, a odcinek długości **$1\text{ dm}$** ma **$20$ kratek**.'
 ```
 
 ## Sprawdź się
@@ -225,5 +241,5 @@ questions:
 
 - Podstawową jednostką długości jest **metr (m)**. Mniejsze jednostki to **decymetr (dm)**, **centymetr (cm)** i **milimetr (mm)**, a większą jednostką jest **kilometr (km)**.
 - Przedrostki mówią od razu, jaka to część lub wielokrotność: **kilo** = $1000$, **decy** = $\frac{1}{10}$, **centy** = $\frac{1}{100}$, **mili** = $\frac{1}{1000}$.
-- Zapamiętaj kluczowe równości: $1\text{ km} = 1000\text{ m}$, $1\text{ m} = 10\text{ dm} = 100\text{ cm} = 1000\text{ mm}$, $1\text{ dm} = 10\text{ cm}$, $1\text{ cm} = 10\text{ mm}$.
+- Zapamiętaj kluczowe równości: $1\text{ km} = 1000\text{ m}$, $1\text{ m} = 10\text{ dm}$, $1\text{ m} = 100\text{ cm}$, $1\text{ m} = 1000\text{ mm}$, $1\text{ dm} = 10\text{ cm}$, $1\text{ cm} = 10\text{ mm}$.
 - Przed każdym pomiarem warto **oszacować** długość i sprawdzić, czy wybrana jednostka ma sens w życiu codziennym.

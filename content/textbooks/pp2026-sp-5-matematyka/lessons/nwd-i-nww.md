@@ -206,31 +206,39 @@ Zrozum, **dlaczego** ten sposób działa na klockach pierwszych:
 1. **NWD (część wspólna pudełek)**: spójrz na rozkłady $36$ i $48$:
    - $36 = \mathbf{2} \cdot \mathbf{2} \cdot \mathbf{3} \cdot 3$
    - $48 = \mathbf{2} \cdot \mathbf{2} \cdot 2 \cdot 2 \cdot \mathbf{3}$
-   
+
    Aby liczba dzieliła jednocześnie $36$ i $48$, może używać **tylko tych klocków pierwszych, które występują w obu rozkładach naraz**! Mamy wspólne dwie dwójki i jedną trójkę. Wymnażamy wspólną część:
-   $$\text{NWD}(36, 48) = 2 \cdot 2 \cdot 3 = 12$$
+
+   $$
+   \text{NWD}(36, 48) = 2 \cdot 2 \cdot 3 = 12
+   $$
 
 2. **NWW (najmniejsze pudełko mieszczące oba zestawy)**: spójrz na rozkłady $12$ i $18$:
    - $12 = 2 \cdot 2 \cdot 3$
    - $18 = 2 \cdot 3 \cdot 3$
-   
+
    Szukamy najmniejszej liczby, której rozkład zawiera w sobie cały zestaw dla $12$ ORAZ cały zestaw dla $18$:
    - Bierzemy najpierw **cały rozkład pierwszej liczby**: $2 \cdot 2 \cdot 3$ (to już gwarantuje podzielność przez $12$).
    - Zaglądamy do drugiej liczby ($2 \cdot 3 \cdot 3$): jedną dwójkę i jedną trójkę już mamy w naszym pudełku! Brakuje tylko **jednej dodatkowej trójki** – więc dopisujemy tylko ją!
-   $$\text{NWW}(12, 18) = (2 \cdot 2 \cdot 3) \cdot 3 = 36$$
 
-```steps
-title: Wyznaczamy NWD i NWW liczb 24 i 36 krok po kroku
+   $$
+   \text{NWW}(12, 18) = (2 \cdot 2 \cdot 3) \cdot 3 = 36
+   $$
+
+```derivation
+title: Przykład – Wyznaczamy NWD i NWW liczb 24 i 36 krok po kroku
 steps:
-  - icon: 🧱
-    text: '**Krok 1 (Rozkład)**: Rozkładamy obie liczby na czynniki pierwsze: $24 = 2 \cdot 2 \cdot 2 \cdot 3$ oraz $36 = 2 \cdot 2 \cdot 3 \cdot 3$.'
-  - icon: 🤝
-    text: '**Krok 2 (Wspólne pary → NWD)**: Zakreślamy czynniki powtarzające się w obu rozkładach (jeden za jeden!): para dwójek, druga para dwójek i para trójek. Zostają wspólne: $2, 2, 3$.'
-  - icon: ✂️
-    text: '**Krok 3 (Wynik NWD)**: Mnożymy zakreślone wspólne czynniki: $\text{NWD}(24, 36) = 2 \cdot 2 \cdot 3 = \mathbf{12}$.'
-  - icon: 🚌
-    text: '**Krok 4 (Wynik NWW)**: Bierzemy całą pierwszą liczbę ($24 = 2 \cdot 2 \cdot 2 \cdot 3$) i domnażamy tylko te czynniki z drugiej liczby, które NIE zostały zakreślone (z $36$ została jedna niezakreślona trójka!): $\text{NWW}(24, 36) = 24 \cdot 3 = \mathbf{72}$.'
-done: '$\text{NWD}(24, 36) = 12$ oraz $\text{NWW}(24, 36) = 72$'
+  - label: 'Krok 1 – Rozkładamy obie liczby na czynniki pierwsze'
+    eq: '\begin{aligned} 24 &= \mathbf{2} \cdot \mathbf{2} \cdot 2 \cdot \mathbf{3} \\ 36 &= \mathbf{2} \cdot \mathbf{2} \cdot \mathbf{3} \cdot 3 \end{aligned}'
+    op: 'Wybieramy wspólne pary czynników (jeden za jeden)'
+    why: 'W obu rozkładach powtarzają się dwie dwójki i jedna trójka – tylko z nich zbudujemy wspólny dzielnik.'
+  - label: 'Krok 2 – Obliczamy NWD jako iloczyn wspólnych czynników'
+    eq: '\text{NWD}(24, 36) = 2 \cdot 2 \cdot 3 = 12'
+    op: 'Do całej liczby $24$ domnażamy niezakreślone czynniki z $36$'
+    why: 'Cała liczba $24$ ma już wspólne klocki; z rozkładu $36$ brakuje tylko jednej dodatkowej trójki.'
+  - label: 'Krok 3 – Obliczamy NWW'
+    eq: '\text{NWW}(24, 36) = 24 \cdot 3 = 72'
+result: 'Otrzymujemy **$\text{NWD}(24, 36) = 12$** oraz **$\text{NWW}(24, 36) = 72$**.'
 ```
 
 ## Ciekawe skróty i przypadki szczególne
@@ -249,11 +257,15 @@ kind: ciekawostka
 title: Ukryta równość łącząca NWD i NWW!
 text: |
   Policz iloczyn NWD i NWW dla naszych przykładów i porównaj go z iloczynem samych liczb:
-  - Dla $12$ i $18$: $\text{NWD}(12, 18) \cdot \text{NWW}(12, 18) = 6 \cdot 36 = 216$ oraz $12 \cdot 18 = 216$!
-  - Dla $24$ i $36$: $\text{NWD}(24, 36) \cdot \text{NWW}(24, 36) = 12 \cdot 72 = 864$ oraz $24 \cdot 36 = 864$!
+  - Dla $12$ i $18$: $\text{NWD} = 6$ i $\text{NWW} = 36$, więc $6 \cdot 36 = 216$ – dokładnie tyle samo, co $12 \cdot 18 = 216$!
+  - Dla $24$ i $36$: $\text{NWD} = 12$ i $\text{NWW} = 72$, więc $12 \cdot 72 = 864$ – dokładnie tyle samo, co $24 \cdot 36 = 864$!
 
   Dla każdych dwóch dodatnich liczb naturalnych $a$ i $b$ zachodzi piękny wzór:
-  $$\text{NWD}(a, b) \cdot \text{NWW}(a, b) = a \cdot b$$
+
+  $$
+  \text{NWD}(a, b) \cdot \text{NWW}(a, b) = a \cdot b
+  $$
+
   To świetny sposób na błyskawiczne sprawdzenie swoich obliczeń!
 ```
 
@@ -283,49 +295,60 @@ pairs:
 title: Zadanie 1 – paczki owocowe na kiermasz (NWD)
 prompt: 'Klasa V a zebrała **30 jabłek** i **42 mandarynki**. Uczniowie chcą przygotować **jak najwięcej identycznych paczek** (w każdej tyle samo jabłek i tyle samo mandarynek), zużywając wszystkie owoce. Ile paczek powstanie i co będzie w każdej z nich?'
 hint: 'Liczba paczek musi dzielić bez reszty i 30, i 42 – szukamy więc $\text{NWD}(30, 42)$.'
-answer: |
-  Rozkładamy na czynniki pierwsze:
-  - $30 = \mathbf{2} \cdot \mathbf{3} \cdot 5$
-  - $42 = \mathbf{2} \cdot \mathbf{3} \cdot 7$
-
-  Wspólne czynniki to $2$ i $3$, zatem:
-  $$\text{NWD}(30, 42) = 2 \cdot 3 = \mathbf{6}$$
-
-  Powstanie **6 identycznych paczek**. W każdej paczce znajdzie się $30 : 6 = \mathbf{5\text{ jabłek}}$ oraz $42 : 6 = \mathbf{7\text{ mandarynek}}$.
+steps:
+  - label: 'Krok 1 – Rozkładamy $30$ i $42$ na czynniki pierwsze'
+    eq: '\begin{aligned} 30 &= \mathbf{2} \cdot \mathbf{3} \cdot 5 \\ 42 &= \mathbf{2} \cdot \mathbf{3} \cdot 7 \end{aligned}'
+    op: 'Mnożymy wspólne czynniki pierwsze ($2$ i $3$)'
+    why: 'Największa liczba identycznych paczek to największy wspólny dzielnik liczb $30$ i $42$.'
+  - label: 'Krok 2 – Liczba paczek'
+    eq: '\text{NWD}(30, 42) = 2 \cdot 3 = 6'
+    op: 'Dzielimy liczbę jabłek i mandarynek przez $6$ paczek'
+    why: 'W ten sposób sprawdzimy, po ile sztuk każdego owocu trafi do jednej paczki.'
+  - label: 'Krok 3 – Zawartość jednej paczki'
+    eq: '30 : 6 = 5, \qquad 42 : 6 = 7'
+result: 'Powstanie **$6$ identycznych paczek**. W każdej paczce znajdzie się **$5$ jabłek** i **$7$ mandarynek**.'
 ```
 
 ```reveal
 title: Zadanie 2 – lampki na choince (NWW)
 prompt: 'Na szkolnej choince dwa łańcuchy lampek błysnęły razem dokładnie o godzinie **16:00**. Czerwone lampki migają co **8 sekund**, a złote co **14 sekund**. Po ilu sekundach znów błysną razem? Ile razy błysną razem w ciągu pierwszych **3 minut** (nie licząc startu o 16:00)?'
 hint: 'Wyznacz $\text{NWW}(8, 14)$, a potem przelicz $3$ minuty na sekundy ($180$ s) i sprawdź, ile razy zmieści się w nich wynik.'
-answer: |
-  Rozkładamy:
-  - $8 = 2 \cdot 2 \cdot 2$
-  - $14 = 2 \cdot 7$
-
-  Bierzemy całą ósemkę ($2 \cdot 2 \cdot 2$) i dopisujemy brakującą siódemkę:
-  $$\text{NWW}(8, 14) = 8 \cdot 7 = \mathbf{56\text{ sekund}}$$
-
-  W ciągu $3\text{ minut} = 180\text{ sekund}$ lampki błysną razem po $56\text{ s}$, $112\text{ s}$ oraz $168\text{ s}$ (kolejny raz to $224\text{ s} > 180\text{ s}$).
-  Razem błysną wspólnie **3 razy** (nie licząc chwili startowej).
+steps:
+  - label: 'Krok 1 – Rozkładamy $8$ i $14$ na czynniki pierwsze'
+    eq: '\begin{aligned} 8 &= \mathbf{2} \cdot 2 \cdot 2 \\ 14 &= \mathbf{2} \cdot 7 \end{aligned}'
+    op: 'Bierzemy całą ósemkę i domnażamy brakującą siódemkę'
+    why: 'W rozkładzie $8$ mamy już dwójkę z liczby $14$, więc do NWW dokładamy tylko czynnik $7$.'
+  - label: 'Krok 2 – Czas do kolejnego wspólnego błysku'
+    eq: '\text{NWW}(8, 14) = 8 \cdot 7 = 56'
+    note: 'Lampki błyskają razem dokładnie co $56\text{ sekund}$.'
+    op: 'Przeliczamy $3$ minuty na sekundy i wypisujemy wielokrotności $56$'
+    why: 'Musimy mieć tę samą jednostkę czasu (sekundy), żeby policzyć, ile wspólnych błysków zmieści się w $3$ minutach.'
+  - label: 'Krok 3 – Wspólne błyski w ciągu $3\text{ min} = 180\text{ s}$'
+    eq: '\begin{aligned} 1 \cdot 56 &= 56\text{ s} \\ 2 \cdot 56 &= 112\text{ s} \\ 3 \cdot 56 &= 168\text{ s} \end{aligned}'
+    note: 'Czwarty wspólny błysk przypada dopiero po $4 \cdot 56 = 224\text{ s} > 180\text{ s}$.'
+result: 'Lampki błysną razem znów po **$56$ sekundach**. W ciągu pierwszych $3$ minut błysną wspólnie **$3$ razy** (po $56\text{ s}$, $112\text{ s}$ i $168\text{ s}$).'
 ```
 
 ```reveal
 title: Zadanie 3 – podwójne wyzwanie ze sprawdzeniem
 prompt: 'Wyznacz $\text{NWD}(42, 60)$ oraz $\text{NWW}(42, 60)$ za pomocą rozkładu na czynniki pierwsze. Na koniec sprawdź wynik za pomocą równości $\text{NWD}(a, b) \cdot \text{NWW}(a, b) = a \cdot b$.'
 hint: 'Rozłóż $42 = 2 \cdot 3 \cdot 7$ oraz $60 = 2 \cdot 2 \cdot 3 \cdot 5$.'
-answer: |
-  Rozkłady na czynniki pierwsze:
-  - $42 = \mathbf{2} \cdot \mathbf{3} \cdot 7$
-  - $60 = \mathbf{2} \cdot 2 \cdot \mathbf{3} \cdot 5$
-
-  1. Wspólne czynniki to $2$ i $3$:
-     $$\text{NWD}(42, 60) = 2 \cdot 3 = \mathbf{6}$$
-  2. Do całej liczby $60$ ($2 \cdot 2 \cdot 3 \cdot 5$) dopisujemy niezakreśloną siódemkę z $42$:
-     $$\text{NWW}(42, 60) = 60 \cdot 7 = \mathbf{420}$$
-  3. **Sprawdzenie**:
-     $$\text{NWD} \cdot \text{NWW} = 6 \cdot 420 = 2520, \quad \text{a } 42 \cdot 60 = 2520$$
-     Wszystko zgadza się co do joty!
+steps:
+  - label: 'Krok 1 – Rozkłady na czynniki pierwsze'
+    eq: '\begin{aligned} 42 &= \mathbf{2} \cdot \mathbf{3} \cdot 7 \\ 60 &= \mathbf{2} \cdot 2 \cdot \mathbf{3} \cdot 5 \end{aligned}'
+    op: 'Mnożymy wspólne czynniki ($2$ i $3$), aby otrzymać NWD'
+    why: 'Wspólny dzielnik może korzystać tylko z czynników obecnych w obu rozkładach.'
+  - label: 'Krok 2 – Obliczamy NWD'
+    eq: '\text{NWD}(42, 60) = 2 \cdot 3 = 6'
+    op: 'Do całej liczby $60$ dopisujemy niezakreśloną siódemkę z $42$'
+    why: 'Liczba $60$ zawiera już dwójkę i trójkę z liczby $42$ – do NWW brakuje jej tylko czynnika $7$.'
+  - label: 'Krok 3 – Obliczamy NWW'
+    eq: '\text{NWW}(42, 60) = 60 \cdot 7 = 420'
+    op: 'Sprawdzamy wynik wzorem $\text{NWD} \cdot \text{NWW} = a \cdot b$'
+    why: 'Jeśli oba iloczyny wyjdą identyczne, mamy pewność, że w rachunkach nie ma błędu.'
+  - label: 'Krok 4 – Sprawdzenie obu iloczynów'
+    eq: '6 \cdot 420 = 2520, \qquad 42 \cdot 60 = 2520'
+result: 'Otrzymujemy **$\text{NWD}(42, 60) = 6$** oraz **$\text{NWW}(42, 60) = 420$**. Sprawdzenie ($2520 = 2520$) potwierdza wynik!'
 ```
 
 ## Sprawdź się
@@ -343,7 +366,18 @@ questions:
         feedback: '$2$ dzieli obie liczby, ale szukamy największego wspólnego dzielnika.'
       - text: '84'
         feedback: '$84$ to $\text{NWW}(28, 42)$, a pytanie dotyczy NWD!'
-    explanation: '$28 = 2 \cdot 2 \cdot 7$, $42 = 2 \cdot 3 \cdot 7$. Wspólne czynniki to $2 \cdot 7 = 14$.'
+    explanation: |
+      Rozkładamy obie liczby na czynniki pierwsze:
+
+      $$
+      28 = 2 \cdot 2 \cdot 7, \qquad 42 = 2 \cdot 3 \cdot 7
+      $$
+
+      Mnożymy wspólne czynniki:
+
+      $$
+      \text{NWD}(28, 42) = 2 \cdot 7 = 14
+      $$
   - question: 'Ile wynosi $\text{NWW}(15, 20)$?'
     options:
       - text: '60'
@@ -354,7 +388,18 @@ questions:
         feedback: '$300$ jest wspólną wielokrotnością, ale NIE najmniejszą! $15$ i $20$ spotykają się znacznie wcześniej.'
       - text: '40'
         feedback: '$40$ nie dzieli się przez $15$.'
-    explanation: '$15 = 3 \cdot 5$, $20 = 2 \cdot 2 \cdot 5$. Bierzemy $20$ i dopisujemy brakującą trójkę: $20 \cdot 3 = 60$.'
+    explanation: |
+      Rozkładamy obie liczby na czynniki pierwsze:
+
+      $$
+      15 = 3 \cdot 5, \qquad 20 = 2 \cdot 2 \cdot 5
+      $$
+
+      Do całej liczby $20$ domnażamy brakującą trójkę z $15$:
+
+      $$
+      \text{NWW}(15, 20) = 20 \cdot 3 = 60
+      $$
   - question: 'Która para liczb jest parą liczb względnie pierwszych ($\text{NWD} = 1$)?'
     options:
       - text: '9 i 16'
@@ -386,8 +431,25 @@ questions:
       - text: '7:47'
         feedback: 'Po 32 minutach odjedzie drugi tramwaj ($2 \cdot 16 = 32$), ale pierwszy odjeżdża po $24$ i $36$ minutach.'
       - text: '8:15'
-        feedback: 'Sprawdź $\text{NWW}(12, 16)$: $12 = 2 \cdot 2 \cdot 3$, $16 = 2 \cdot 2 \cdot 2 \cdot 2$, więc $\text{NWW} = 16 \cdot 3 = 48$ minut!'
-    explanation: '$\text{NWW}(12, 16) = 48$ minut. Dodajemy $48$ minut do $7:15$: $7:15 + 45\text{ min} = 8:00$, plus jeszcze $3\text{ min}$ daje **$8:03$**!'
+        feedback: 'Sprawdź $\text{NWW}(12, 16)$: do $16$ dopisujemy brakującą trójkę z $12$, więc $\text{NWW} = 16 \cdot 3 = 48$ minut!'
+    explanation: |
+      Wyznaczamy najmniejszą wspólną wielokrotność liczb $12$ i $16$:
+
+      $$
+      \text{NWW}(12, 16) = 48\text{ min}
+      $$
+
+      Dodajemy $48$ minut do godziny $7{:}15$ w dwóch wygodnych krokach:
+
+      $$
+      7{:}15 + 45\text{ min} = 8{:}00
+      $$
+
+      $$
+      8{:}00 + 3\text{ min} = 8{:}03
+      $$
+
+      Oba tramwaje odjadą razem ponownie o **$8{:}03$**.
 ```
 
 ## Podsumowanie

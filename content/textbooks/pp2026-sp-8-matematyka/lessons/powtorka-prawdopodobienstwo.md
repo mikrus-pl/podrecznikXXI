@@ -160,14 +160,21 @@ prompt: |
   (a) Ile liczb dwucyfrowych można utworzyć z cyfr $\{0, 3, 4, 8\}$, jeśli cyfry **mogą się powtarzać**, a ile, jeśli **nie mogą się powtarzać**?
   (b) Ile wszystkich liczb dwucyfrowych (z cyfr od $0$ do $9$) jest **większych od $50$** i ma **nieparzystą** cyfrę jedności?
 hint: 'W (b) sprawdź, od jakiej cyfry dziesiątek zaczynają się liczby większe od 50, skoro cyfra jedności musi być nieparzysta (najmniejsza taka liczba to 51!).'
-answer: |
-  - **(a) Zestaw $\{0, 3, 4, 8\}$:**
-    - z powtarzaniem: dziesiątki $\{3, 4, 8\}$ ($3$ sposoby), jedności $\{0, 3, 4, 8\}$ ($4$ sposoby) → $3 \cdot 4 = 12$ liczb;
-    - bez powtarzania: dziesiątki $\{3, 4, 8\}$ ($3$ sposoby), jedności pozostałe $3$ cyfry (łącznie z $0$) → $3 \cdot 3 = 9$ liczb.
-  - **(b) Liczby większe od $50$ z nieparzystą cyfrą jedności:**
-    - cyfra jedności: $\{1, 3, 5, 7, 9\}$ ($5$ sposobów);
-    - cyfra dziesiątek: $\{5, 6, 7, 8, 9\}$ ($5$ sposobów) – ponieważ każda liczba zaczynająca się od $5$ z nieparzystą cyfrą jedności ($51, 53, 55, 57, 59$) jest ostro większa od $50$!
-    - razem: $5 \cdot 5 = 25$ liczb.
+steps:
+  - label: 'Podpunkt (a) – Z powtarzaniem cyfr'
+    text: 'Na początku liczby nie może stać zero, więc cyfrę dziesiątek wybieramy z $\{3, 4, 8\}$ ($3$ sposoby), a cyfrę jedności z całego zestawu $\{0, 3, 4, 8\}$ ($4$ sposoby):'
+    eq: '3 \cdot 4 = 12'
+    op: 'Przechodzimy do wariantu bez powtarzania cyfr'
+    why: 'Gdy cyfry muszą być różne, wykorzystana cyfra dziesiątek nie może się powtórzyć na miejscu jedności.'
+  - label: 'Podpunkt (a) – Bez powtarzania cyfr'
+    text: 'Cyfrę dziesiątek wybieramy z $\{3, 4, 8\}$ ($3$ sposoby), a cyfrę jedności z pozostałych $3$ cyfr (tym razem łącznie z $0$):'
+    eq: '3 \cdot 3 = 9'
+    op: 'Przechodzimy do podpunktu (b) – ustalamy oba miejsca liczby'
+    why: 'Sprawdzamy osobno, ile cyfr pasuje na miejsce jedności, a ile na miejsce dziesiątek.'
+  - label: 'Podpunkt (b) – Liczby większe od $50$ z nieparzystą cyfrą jedności'
+    text: 'Cyfra jedności należy do $\{1, 3, 5, 7, 9\}$ ($5$ sposobów). Każda liczba zaczynająca się od $5$ z nieparzystą cyfrą jedności ($51, 53, 55, 57, 59$) jest większa od $50$, więc cyfra dziesiątek należy do $\{5, 6, 7, 8, 9\}$ ($5$ sposobów):'
+    eq: '5 \cdot 5 = 25'
+result: '(a) Z powtarzaniem powstaje **$12$** liczb, a bez powtarzania **$9$** liczb. (b) Liczb większych od $50$ z nieparzystą cyfrą jedności jest **$25$**.'
 ```
 
 ```reveal
@@ -178,11 +185,32 @@ prompt: |
   (b) suma oczek jest mniejsza od $5$,
   (c) iloczyn oczek jest **większy od $24$**.
 hint: 'W podpunkcie (c) uważaj na słowo „większy” – iloczyn $4 \cdot 6 = 24$ NIE jest większy od $24$!'
-answer: |
-  Wszystkich równie prawdopodobnych par jest $n = 6 \cdot 6 = 36$.
-  - **(a) Suma równa $8$:** pary $(2,6), (3,5), (4,4), (5,3), (6,2)$ → $5$ par → $P = \frac{5}{36}$.
-  - **(b) Suma mniejsza od $5$** (czyli $2$, $3$ lub $4$): $(1,1)$, $(1,2)$, $(2,1)$, $(1,3)$, $(2,2)$, $(3,1)$ → $6$ par → $P = \frac{6}{36} = \frac{1}{6}$.
-  - **(c) Iloczyn większy od $24$:** sprawdzamy pary z piątkami i szóstkami: dla par $(4, 6)$ i $(6, 4)$ iloczyn wynosi $4 \cdot 6 = 24$, więc odpadają! Pasują dokładnie $4$ pary: $(5, 5)$ (iloczyn $25$), $(5, 6)$ ($30$), $(6, 5)$ ($30$) oraz $(6, 6)$ ($36$). Zatem $P = \frac{4}{36} = \frac{1}{9}$.
+steps:
+  - label: 'Krok 1 – Liczba wszystkich wyników'
+    text: 'Przy dwóch rzutach kostką sześcienną wszystkie uporządkowane pary są równie prawdopodobne:'
+    eq: 'n = 6 \cdot 6 = 36'
+    op: 'Wypisujemy pary o sumie oczek równej $8$'
+    why: 'W podpunkcie (a) zliczamy wszystkie pary z tabelki $6 \times 6$, które sumują się do $8$.'
+  - label: 'Podpunkt (a) – Suma oczek równa $8$'
+    text: 'Pasuje $5$ par: $(2, 6)$, $(3, 5)$, $(4, 4)$, $(5, 3)$, $(6, 2)$:'
+    eq: 'P(A) = \frac{5}{36}'
+    op: 'Zliczamy pary o sumie mniejszej od $5$ (czyli $2$, $3$ lub $4$)'
+    why: 'Słowo „mniejsza” wyklucza sumę równą dokładnie $5$.'
+  - label: 'Podpunkt (b) – Suma oczek mniejsza od $5$'
+    text: 'Pasuje $6$ par: $(1, 1)$, $(1, 2)$, $(2, 1)$, $(1, 3)$, $(2, 2)$, $(3, 1)$:'
+    eq: 'P(B) = \frac{6}{36}'
+    op: 'Skracamy ułamek przez $6$'
+    why: 'Wynik prawdopodobieństwa zawsze zapisujemy jako ułamek nieskracalny.'
+  - eq: 'P(B) = \frac{1}{6}'
+    op: 'Sprawdzamy pary o iloczynie ostro większym od $24$'
+    why: 'Pary $(4, 6)$ i $(6, 4)$ dają iloczyn $24$, więc odpadają – pasują tylko pary złożone z piątek i szóstek.'
+  - label: 'Podpunkt (c) – Iloczyn oczek większy od $24$'
+    text: 'Pasują dokładnie $4$ pary: $(5, 5)$ (iloczyn $25$), $(5, 6)$ ($30$), $(6, 5)$ ($30$) oraz $(6, 6)$ ($36$):'
+    eq: 'P(C) = \frac{4}{36}'
+    op: 'Skracamy ułamek przez $4$'
+    why: 'Otrzymujemy najprostszą postać ułamka zwykłego.'
+  - eq: 'P(C) = \frac{1}{9}'
+result: 'Szukane prawdopodobieństwa wynoszą: **(a) $\frac{5}{36}$**, **(b) $\frac{1}{6}$** oraz **(c) $\frac{1}{9}$**.'
 ```
 
 ```reveal
@@ -193,10 +221,30 @@ prompt: |
   (b) dwóch kul zielonych **bez zwracania**,
   (c) dwóch kul **różnych kolorów** w wariancie **bez zwracania**.
 hint: 'W wariancie ze zwracaniem wszystkich par jest $6 \cdot 6 = 36$, a bez zwracania $6 \cdot 5 = 30$. W podpunkcie (c) pamiętaj o dwóch kolejnościach: zielona-żółta i żółta-zielona!'
-answer: |
-  - **(a) Dwie zielone ze zwracaniem:** $n = 6 \cdot 6 = 36$, sprzyjających $2 \cdot 2 = 4$ → $P = \frac{4}{36} = \frac{1}{9}$.
-  - **(b) Dwie zielone bez zwracania:** $n = 6 \cdot 5 = 30$, sprzyjających $2 \cdot 1 = 2$ → $P = \frac{2}{30} = \frac{1}{15}$.
-  - **(c) Różne kolory bez zwracania:** $n = 30$. Kolejność (zielona, żółta): $2 \cdot 4 = 8$ par; kolejność (żółta, zielona): $4 \cdot 2 = 8$ par. Razem $16$ par → $P = \frac{16}{30} = \frac{8}{15}$.
+steps:
+  - label: 'Podpunkt (a) – Dwie zielone ze zwracaniem'
+    text: 'Kula wraca do pudełka, więc wszystkich par jest $n = 6 \cdot 6 = 36$, a par z dwiema zielonymi $2 \cdot 2 = 4$:'
+    eq: 'P(A) = \frac{4}{36}'
+    op: 'Skracamy ułamek przez $4$'
+    why: 'Zapisujemy wynik w postaci nieskracalnej.'
+  - eq: 'P(A) = \frac{1}{9}'
+    op: 'Przechodzimy do podpunktu (b) – bez zwracania'
+    why: 'Bez zwracania po pierwszym losowaniu ubywa jedna kula – zmniejsza się zarówno liczba wszystkich kul, jak i liczba kul zielonych.'
+  - label: 'Podpunkt (b) – Dwie zielone bez zwracania'
+    text: 'Wszystkich par jest $n = 6 \cdot 5 = 30$, a par z dwiema zielonymi $2 \cdot 1 = 2$:'
+    eq: 'P(B) = \frac{2}{30}'
+    op: 'Skracamy ułamek przez $2$'
+    why: 'Szansa jest wyraźnie mniejsza niż przy losowaniu ze zwracaniem ($\frac{1}{15} < \frac{1}{9}$).'
+  - eq: 'P(B) = \frac{1}{15}'
+    op: 'Przechodzimy do podpunktu (c) – różne kolory bez zwracania'
+    why: 'Różne kolory mogą pojawić się w dwóch kolejnościach: najpierw zielona, potem żółta albo odwrotnie.'
+  - label: 'Podpunkt (c) – Kule różnych kolorów bez zwracania'
+    text: 'Wszystkich par jest nadal $n = 30$. Kolejność (zielona, żółta) daje $2 \cdot 4 = 8$ par, a (żółta, zielona) daje $4 \cdot 2 = 8$ par – razem $8 + 8 = 16$ par:'
+    eq: 'P(C) = \frac{16}{30}'
+    op: 'Skracamy ułamek przez $2$'
+    why: 'Otrzymujemy ułamek nieskracalny.'
+  - eq: 'P(C) = \frac{8}{15}'
+result: 'Szukane prawdopodobieństwa wynoszą: **(a) $\frac{1}{9}$**, **(b) $\frac{1}{15}$** oraz **(c) $\frac{8}{15}$**.'
 ```
 
 ```match
@@ -246,7 +294,14 @@ questions:
         feedback: 'Skróć ułamek $\frac{9}{90}$ przez $9$ – otrzymasz $\frac{1}{10}$.'
       - text: '$\frac{9}{100}$'
         feedback: 'Liczb dwucyfrowych od $10$ do $99$ jest $90$, nie $100$!'
-    explanation: 'Wszystkich liczb dwucyfrowych jest $n = 90$. Liczb o jednakowych cyfrach jest $9$ ($11, 22, 33, 44, 55, 66, 77, 88, 99$). Zatem $P = \frac{9}{90} = \frac{1}{10}$.'
+    explanation: |
+      Wszystkich liczb dwucyfrowych jest $n = 90$. Liczb o jednakowych cyfrach jest $9$ ($11, 22, 33, 44, 55, 66, 77, 88, 99$).
+
+      Obliczamy prawdopodobieństwo i skracamy ułamek przez $9$:
+
+      $$
+      P = \frac{9}{90} = \frac{1}{10}
+      $$
   - question: 'Rzucamy dwa razy symetryczną kostką sześcienną. Jakie jest prawdopodobieństwo, że iloczyn wyrzuconych oczek będzie liczbą NIEPARZYSTĄ?'
     options:
       - text: '$\frac{1}{4}$'
@@ -257,7 +312,18 @@ questions:
         feedback: '$\frac{3}{4}$ to prawdopodobieństwo iloczynu PARZYSTEGO, a pytanie dotyczy iloczynu nieparzystego.'
       - text: '$\frac{1}{6}$'
         feedback: 'Na każdej kostce są 3 liczby nieparzyste ($1, 3, 5$), więc par z dwiema nieparzystymi jest $3 \cdot 3 = 9$ z $36$.'
-    explanation: 'Iloczyn jest nieparzysty wyłącznie wtedy, gdy na obu kostkach wypadną liczby ze zbioru $\{1, 3, 5\}$. To $3 \cdot 3 = 9$ par z $36$, czyli $\frac{9}{36} = \frac{1}{4}$.'
+    explanation: |
+      Iloczyn jest nieparzysty wyłącznie wtedy, gdy na obu kostkach wypadną liczby nieparzyste ze zbioru $\{1, 3, 5\}$. Liczba takich par wynosi:
+
+      $$
+      m = 3 \cdot 3 = 9
+      $$
+
+      Wszystkich par jest $36$, więc prawdopodobieństwo wynosi:
+
+      $$
+      P = \frac{9}{36} = \frac{1}{4}
+      $$
   - question: 'W urnie są 3 kule białe i 5 kul czarnych. Losujemy kolejno dwie kule BEZ ZWRACANIA. Jakie jest prawdopodobieństwo wylosowania dwóch kul czarnych?'
     options:
       - text: '$\frac{5}{14}$'
@@ -268,7 +334,24 @@ questions:
         feedback: 'Sprawdź mianownik: wszystkich par bez zwracania jest $8 \cdot 7 = 56$, a sprzyjających $5 \cdot 4 = 20$. Skróć $\frac{20}{56}$ przez $4$!'
       - text: '$\frac{5}{8}$'
         feedback: 'To szansa na czarną kulę tylko w pierwszym losowaniu.'
-    explanation: 'Wszystkich kul jest $8$, więc bez zwracania mamy $8 \cdot 7 = 56$ par. Dwie czarne dają $5 \cdot 4 = 20$ par. Po skróceniu przez $4$: $\frac{20}{56} = \frac{5}{14}$.'
+    explanation: |
+      Wszystkich kul jest $8$, więc przy losowaniu bez zwracania liczba wszystkich par wynosi:
+
+      $$
+      n = 8 \cdot 7 = 56
+      $$
+
+      Par złożonych z dwóch kul czarnych jest:
+
+      $$
+      m = 5 \cdot 4 = 20
+      $$
+
+      Obliczamy prawdopodobieństwo i skracamy ułamek przez $4$:
+
+      $$
+      P = \frac{20}{56} = \frac{5}{14}
+      $$
   - question: 'W grze w zabieranie 1, 2 lub 3 kamyków (wygrywa biorący ostatni) na stole leży 21 kamyków. Ile kamyków powinien zabrać gracz rozpoczynający, aby zagwarantować sobie zwycięstwo?'
     options:
       - text: '1 kamyk'

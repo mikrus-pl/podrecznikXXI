@@ -146,52 +146,99 @@ prompt: |
   (a) Dwie maszyny pakujące startują jednocześnie o godzinie **9:00**. Pierwsza kończy pakiet co **14 minut**, a druga co **21 minut**. O której godzinie znów zakończą pakiety jednocześnie?
   (b) Mamy **56 batoników** i **42 jabłka**. Chcemy przygotować największą możliwą liczbę jednakowych paczek bez reszty. Ile paczek powstanie?
 hint: 'W (a) dwa cykle mają się znów spotkać (NWW), a w (b) dzielimy produkty równo na paczki (NWD).'
-answer: |
-  - **(a)** Szukamy $\text{NWW}(14, 21)$:
-    $14 = 2 \cdot 7$, $21 = 3 \cdot 7$, więc $\text{NWW}(14, 21) = 2 \cdot 3 \cdot 7 = 42$ minuty.
-    Oba urządzenia zgrają się ponownie o godzinie **9:42**.
-  - **(b)** Szukamy $\text{NWD}(56, 42)$:
-    $56 = 2 \cdot 2 \cdot 2 \cdot 7$, $42 = 2 \cdot 3 \cdot 7$, więc $\text{NWD}(56, 42) = 2 \cdot 7 = 14$.
-    Powstanie **14 paczek** (w każdej po $4$ batoniki i $3$ jabłka).
+steps:
+  - label: 'Podpunkt (a) – Rozkład liczb 14 i 21 na czynniki pierwsze'
+    eq: '14 = 2 \cdot 7, \qquad 21 = 3 \cdot 7'
+    op: 'Wyznaczamy $\text{NWW}(14, 21)$ (bierzemy wszystkie potrzebne czynniki pierwsze)'
+    why: 'Szukamy najmniejszej wspólnej wielokrotności – chwili, w której oba cykle znów się spotkają.'
+  - eq: '\text{NWW}(14, 21) = 2 \cdot 3 \cdot 7 = 42\ \text{min}'
+    op: 'Dodajemy $42$ minuty do godziny startu ($9{:}00$)'
+    why: 'Wyznaczamy dokładną godzinę ponownego zgrania maszyn.'
+  - eq: '9{:}00 + 42\ \text{min} = 9{:}42'
+  - label: 'Podpunkt (b) – Rozkład liczb 56 i 42 na czynniki pierwsze'
+    eq: '56 = 2 \cdot 2 \cdot 2 \cdot 7, \qquad 42 = 2 \cdot 3 \cdot 7'
+    op: 'Wyznaczamy $\text{NWD}(56, 42)$ (mnożymy wyłącznie wspólne czynniki)'
+    why: 'Szukamy największego wspólnego dzielnika, aby równo podzielić batoniki i jabłka na jak najwięcej paczek bez reszty.'
+  - eq: '\text{NWD}(56, 42) = 2 \cdot 7 = 14'
+    note: 'W każdej paczce znajdą się po $56 : 14 = 4$ batoniki i $42 : 14 = 3$ jabłka.'
+result: '(a) Maszyny zgrają się ponownie o godzinie **$9{:}42$**. (b) Powstanie **$14$ jednakowych paczek**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – ułamki zwykłe i dziesiętne razem'
 prompt: 'Oblicz dokładnie wartość wyrażenia: $\left(1{,}5 - \frac{5}{6}\right) : 0{,}5$.'
 hint: 'Ponieważ w nawiasie stoi ułamek $\frac{5}{6}$ (ma rozwinięcie okresowe!), zamień $1{,}5$ i $0{,}5$ na ułamki zwykłe.'
-answer: |
-  Zamieniamy ułamki dziesiętne na zwykłe: $1{,}5 = \frac{3}{2} = \frac{9}{6}$ oraz $0{,}5 = \frac{1}{2}$.
-  1. Wnętrze nawiasu:
-     $$\frac{9}{6} - \frac{5}{6} = \frac{4}{6} = \frac{2}{3}$$
-  2. Dzielenie przez $\frac{1}{2}$ (czyli mnożenie przez $2$):
-     $$\frac{2}{3} : \frac{1}{2} = \frac{2}{3} \cdot 2 = \frac{4}{3} = \mathbf{1\frac{1}{3}}$$
+steps:
+  - label: 'Krok 1 – Zamiana ułamków dziesiętnych na zwykłe'
+    eq: '\left(1{,}5 - \frac{5}{6}\right) : 0{,}5'
+    op: 'Zapisujemy $1{,}5 = \frac{3}{2}$ oraz $0{,}5 = \frac{1}{2}$'
+    why: 'Ułamek $\frac{5}{6}$ ma rozwinięcie okresowe $0{,}8(3)$, więc dokładny rachunek wykonujemy w ułamkach zwykłych.'
+  - eq: '\left(\frac{3}{2} - \frac{5}{6}\right) : \frac{1}{2}'
+    op: 'Sprowadzamy $\frac{3}{2}$ do wspólnego mianownika $6$'
+    why: 'Rozszerzamy $\frac{3}{2}$ przez $3$, otrzymując $\frac{9}{6}$, aby móc odjąć ułamki w nawiasie.'
+  - label: 'Krok 2 – Obliczenie wnętrza nawiasu'
+    eq: '\left(\frac{9}{6} - \frac{5}{6}\right) : \frac{1}{2}'
+    op: 'Odejmujemy liczniki i skracamy otrzymany ułamek'
+    why: 'Mamy $\frac{9 - 5}{6} = \frac{4}{6}$, co po skróceniu przez $2$ daje $\frac{2}{3}$.'
+  - eq: '\frac{2}{3} : \frac{1}{2}'
+    op: 'Zamieniamy dzielenie przez $\frac{1}{2}$ na mnożenie przez odwrotność ($2$)'
+    why: 'Dzielenie przez ułamek to mnożenie przez jego odwrotność.'
+  - label: 'Krok 3 – Mnożenie i wyłączenie całości'
+    eq: '\frac{2}{3} \cdot 2 = \frac{4}{3}'
+    op: 'Wyłączamy całości z ułamka niewłaściwego'
+    why: 'Zapisujemy wynik w najprostszej postaci jako liczbę mieszaną.'
+  - eq: '1\frac{1}{3}'
+result: 'Dokładna wartość wyrażenia wynosi **$1\frac{1}{3}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – liczby ze znakami i odległość na osi'
 prompt: 'Na osi liczbowej zaznaczono punkty $P = -2\frac{3}{4}$ oraz $Q = 1{,}25$. Oblicz: (a) odległość między punktami $P$ i $Q$, (b) wartość wyrażenia $P \cdot (-4) + Q$.'
 hint: 'Zamień $-2\frac{3}{4}$ na $-2{,}75$ (albo oba na ułamki o mianowniku $4$). Pamiętaj, że minus razy minus daje plus!'
-answer: |
-  Zauważmy, że $P = -2\frac{3}{4} = -2{,}75$.
-  - **(a) Odległość** (większa minus mniejsza):
-    $$1{,}25 - (-2{,}75) = 1{,}25 + 2{,}75 = \mathbf{4}$$
-  - **(b) Wartość wyrażenia**:
-    - Najpierw mnożenie: $(-2{,}75) \cdot (-4) = +11$ (dwa minusy dają plus; $2 \cdot 4 + 0{,}75 \cdot 4 = 8 + 3 = 11$).
-    - Potem dodawanie: $11 + 1{,}25 = \mathbf{12{,}25}$ (czyli $12\frac{1}{4}$).
+intro: 'Zamieniamy współrzędną punktu $P$ na ułamek dziesiętny: $P = -2\frac{3}{4} = -2{,}75$.'
+steps:
+  - label: 'Podpunkt (a) – Odległość między $P$ i $Q$ (większa minus mniejsza)'
+    eq: '1{,}25 - (-2{,}75)'
+    op: 'Zamieniamy odejmowanie liczby ujemnej na dodawanie'
+    why: 'Dwa minusy obok siebie dają znak plus.'
+  - eq: '1{,}25 + 2{,}75 = 4'
+  - label: 'Podpunkt (b) – Wartość wyrażenia $P \cdot (-4) + Q$'
+    eq: '(-2{,}75) \cdot (-4) + 1{,}25'
+    op: 'Najpierw wykonujemy mnożenie $(-2{,}75) \cdot (-4)$'
+    why: 'Mnożenie ma pierwszeństwo przed dodawaniem. Dwa minusy dają plus, a $2 \cdot 4 + 0{,}75 \cdot 4 = 8 + 3 = 11$.'
+  - eq: '11 + 1{,}25'
+    op: 'Dodajemy $11 + 1{,}25$'
+    why: 'Wykonujemy ostatnie działanie.'
+  - eq: '12{,}25'
+    note: 'W postaci liczby mieszanej: $12\frac{1}{4}$.'
+result: '(a) Odległość między punktami wynosi **$4$**. (b) Wartość wyrażenia wynosi **$12{,}25$** (czyli $12\frac{1}{4}$).'
 ```
 
 ```reveal
 title: 'Zadanie 4 – potęgi, ułamki i kolejność działań'
 prompt: 'Oblicz krok po kroku: $\left(1\frac{1}{2}\right)^2 + 0{,}4^2 - 12 : 4 \cdot 0{,}5$.'
 hint: 'Najpierw zamień $1\frac{1}{2}$ na ułamek niewłaściwy przed podniesieniem do kwadratu, a ciąg $12 : 4 \cdot 0{,}5$ policz od lewej do prawej!'
-answer: |
-  1. Potęgi:
-     - $\left(1\frac{1}{2}\right)^2 = \left(\frac{3}{2}\right)^2 = \frac{9}{4} = 2{,}25$
-     - $0{,}4^2 = 0{,}4 \cdot 0{,}4 = 0{,}16$
-  2. Dzielenie i mnożenie od lewej do prawej:
-     $$12 : 4 \cdot 0{,}5 = 3 \cdot 0{,}5 = 1{,}5$$
-  3. Dodawanie i odejmowanie od lewej do prawej:
-     $$2{,}25 + 0{,}16 - 1{,}5 = 2{,}41 - 1{,}5 = \mathbf{0{,}91}$$
+steps:
+  - label: 'Start'
+    eq: '\left(1\frac{1}{2}\right)^2 + 0{,}4^2 - 12 : 4 \cdot 0{,}5'
+    op: 'Zamieniamy $1\frac{1}{2}$ na ułamek niewłaściwy $\frac{3}{2}$ i obliczamy obie potęgi'
+    why: 'Mamy $\left(\frac{3}{2}\right)^2 = \frac{9}{4} = 2{,}25$ oraz $0{,}4 \cdot 0{,}4 = 0{,}16$ (dwa miejsca po przecinku).'
+  - label: 'Krok 1 – Po obliczeniu potęg'
+    eq: '2{,}25 + 0{,}16 - 12 : 4 \cdot 0{,}5'
+    op: 'Dzielimy $12 : 4$ (od lewej do prawej)'
+    why: 'Dzielenie i mnożenie wykonujemy przed dodawaniem i odejmowaniem, w kolejności od lewej: $12 : 4 = 3$.'
+  - eq: '2{,}25 + 0{,}16 - 3 \cdot 0{,}5'
+    op: 'Mnożymy $3 \cdot 0{,}5$'
+    why: 'Połowa z trzech to $1{,}5$.'
+  - label: 'Krok 2 – Dodawanie i odejmowanie od lewej'
+    eq: '2{,}25 + 0{,}16 - 1{,}5'
+    op: 'Dodajemy $2{,}25 + 0{,}16$'
+    why: 'Dodawanie stoi po lewej stronie, więc wykonujemy je najpierw.'
+  - eq: '2{,}41 - 1{,}5'
+    op: 'Odejmujemy $2{,}41 - 1{,}50$'
+    why: 'Wykonujemy ostatnie działanie.'
+  - eq: '0{,}91'
+result: 'Wartość całego wyrażenia wynosi **$0{,}91$**.'
 ```
 
 ## Mini-quiz na rozgrzewkę przed sprawdzianem
@@ -204,34 +251,75 @@ questions:
       - text: '$-\frac{2}{3}$'
         correct: true
       - text: '$-0{,}7$'
-        feedback: 'Porównaj w zapisie dziesiętnym: -2/3 = -0,666..., więc leży bliżej zera (bardziej na prawo) niż -0,70.'
+        feedback: 'Porównaj w zapisie dziesiętnym: $-\frac{2}{3} = -0{,}(6)$, więc leży bliżej zera (bardziej na prawo) niż $-0{,}70$.'
       - text: '$-0{,}75$'
-        feedback: '-0,75 leży jeszcze bardziej na lewo niż -0,7.'
+        feedback: '$-0{,}75$ leży jeszcze bardziej na lewo niż $-0{,}7$.'
       - text: '$-\frac{4}{5}$'
-        feedback: '-4/5 = -0,80 to najmniejsza liczba w tym zestawie!'
-    explanation: 'Po zamianie na dziesiętne: -4/5 = -0,80 < -0,75 < -0,70 < -0,666... = -2/3. Najbliżej zera (największa) jest -2/3.'
+        feedback: '$-\frac{4}{5} = -0{,}80$ to najmniejsza liczba w tym zestawie!'
+    explanation: |
+      Zamieniamy ułamki zwykłe na dziesiętne:
+
+      $$
+      -\frac{4}{5} = -0{,}80, \qquad -\frac{2}{3} = -0{,}(6)
+      $$
+
+      Porządkujemy wszystkie cztery liczby od najmniejszej do największej (od lewej do prawej na osi):
+
+      $$
+      -0{,}80 < -0{,}75 < -0{,}70 < -0{,}(6)
+      $$
+
+      Najbliżej zera (czyli największa) jest liczba $-\frac{2}{3}$.
   - question: 'Ile wynosi dokładna suma $0{,}25 + \frac{1}{6}$?'
     options:
       - text: '$\frac{5}{12}$'
         correct: true
       - text: '$0{,}41$'
-        feedback: 'To tylko przybliżenie! Ułamek 1/6 ma rozwinięcie okresowe 0,1(6), więc dodajemy w ułamkach zwykłych.'
+        feedback: 'To tylko przybliżenie! Ułamek $\frac{1}{6}$ ma rozwinięcie okresowe $0{,}1(6)$, więc dodajemy w ułamkach zwykłych.'
       - text: '$\frac{2}{10}$'
-        feedback: '0,25 to 1/4 – sprowadź 1/4 i 1/6 do wspólnego mianownika 12.'
+        feedback: '$0{,}25$ to $\frac{1}{4}$ – sprowadź $\frac{1}{4}$ i $\frac{1}{6}$ do wspólnego mianownika $12$.'
       - text: '$\frac{5}{24}$'
-        feedback: 'We wspólnym mianowniku 24 to byłoby 6/24 + 4/24 = 10/24 = 5/12.'
-    explanation: 'Zamieniamy 0,25 = 1/4. Sprowadzamy do mianownika 12: 1/4 + 1/6 = 3/12 + 2/12 = 5/12.'
+        feedback: 'We wspólnym mianowniku $24$ suma to $\frac{6}{24} + \frac{4}{24} = \frac{10}{24}$, co po skróceniu daje $\frac{5}{12}$.'
+    explanation: |
+      Zamieniamy $0{,}25 = \frac{1}{4}$ i sprowadzamy oba ułamki do wspólnego mianownika $12$:
+
+      $$
+      \frac{1}{4} + \frac{1}{6} = \frac{3}{12} + \frac{2}{12}
+      $$
+
+      Dodajemy liczniki:
+
+      $$
+      \frac{3}{12} + \frac{2}{12} = \frac{5}{12}
+      $$
   - question: 'Oblicz wartość wyrażenia $20 - 2 \cdot \left(\frac{3}{2}\right)^2$.'
     options:
       - text: '$15{,}5$'
         correct: true
       - text: '$11$'
-        feedback: 'Pamiętaj, że (3/2)² = 9/4 = 2,25, a 2 · 2,25 = 4,5 (nie 9!).'
+        feedback: 'Pamiętaj, że $\left(\frac{3}{2}\right)^2 = \frac{9}{4} = 2{,}25$, a $2 \cdot 2{,}25 = 4{,}5$ (nie $9$!).'
       - text: '$40{,}5$'
-        feedback: 'Nie odejmuj 20 - 2 przed mnożeniem przez potęgę!'
+        feedback: 'Nie odejmuj $20 - 2$ przed mnożeniem przez potęgę!'
       - text: '$17$'
-        feedback: 'W (3/2)² podnosimy do kwadratu również mianownik: 9/4, nie 9/2.'
-    explanation: 'Najpierw potęga (3/2)² = 9/4 = 2,25, potem mnożenie 2 · 2,25 = 4,5, na końcu odejmowanie 20 - 4,5 = 15,5.'
+        feedback: 'W $\left(\frac{3}{2}\right)^2$ podnosimy do kwadratu również mianownik: $\frac{9}{4}$, nie $\frac{9}{2}$.'
+    explanation: |
+      Najpierw obliczamy potęgę ułamka:
+
+      $$
+      \left(\frac{3}{2}\right)^2 = \frac{9}{4} = 2{,}25
+      $$
+
+      Następnie mnożymy:
+
+      $$
+      2 \cdot 2{,}25 = 4{,}5
+      $$
+
+      Na końcu wykonujemy odejmowanie:
+
+      $$
+      20 - 4{,}5 = 15{,}5
+      $$
   - question: 'Ile wynosi iloraz $(-3{,}6) : (-0{,}12)$?'
     options:
       - text: '$30$'
@@ -239,21 +327,37 @@ questions:
       - text: '$-30$'
         feedback: 'Dzielisz dwie liczby ujemne – takie same znaki dają wynik dodatni!'
       - text: '$3$'
-        feedback: 'Przesuwając przecinek o 2 miejsca w prawo dostajemy 360 : 12 = 30, a nie 36 : 12.'
+        feedback: 'Przesuwając przecinek o $2$ miejsca w prawo, dostajemy $360 : 12 = 30$, a nie $36 : 12$.'
       - text: '$0{,}3$'
-        feedback: 'Dzielenie przez liczbę dużo mniejszą od 1 daje wynik większy od 3,6.'
-    explanation: 'Dwa minusy dają plus. Przesuwamy przecinek o dwa miejsca w obu liczbach: 360 : 12 = 30.'
+        feedback: 'Dzielenie przez liczbę dużo mniejszą od $1$ daje wynik większy od $3{,}6$.'
+    explanation: |
+      Dwa minusy w dzieleniu dają wynik dodatni. Przesuwamy przecinek o $2$ miejsca w prawo w obu liczbach:
+
+      $$
+      (-3{,}6) : (-0{,}12) = 360 : 12
+      $$
+
+      $$
+      360 : 12 = 30
+      $$
   - question: 'Która wartość jest najbliższa iloczynowi $29{,}8 \cdot 19{,}6$?'
     options:
       - text: '$600$'
         correct: true
       - text: '$60$'
-        feedback: '30 · 20 = 600, nie 60 – brakuje jednego zera!'
+        feedback: '$30 \cdot 20 = 600$, nie $60$ – brakuje jednego zera!'
       - text: '$6000$'
-        feedback: 'To wynik 10 razy za duży: 30 · 20 ma dwa zera, czyli 600.'
+        feedback: 'To wynik $10$ razy za duży: $30 \cdot 20$ ma dwa zera, czyli $600$.'
       - text: '$50$'
-        feedback: '30 + 20 = 50 to suma, a tu mamy mnożenie!'
-    explanation: 'Oszacowanie: 29,8 ≈ 30 oraz 19,6 ≈ 20, więc 30 · 20 = 600 (dokładny wynik to 584,08).'
+        feedback: '$30 + 20 = 50$ to suma, a tu mamy mnożenie!'
+    explanation: |
+      Zaokrąglamy oba czynniki do przyjaznych dziesiątek ($29{,}8 \approx 30$ oraz $19{,}6 \approx 20$):
+
+      $$
+      29{,}8 \cdot 19{,}6 \approx 30 \cdot 20 = 600
+      $$
+
+      Dokładny wynik to $584{,}08$, więc najbliższa wartość to $600$.
 ```
 
 ## Podsumowanie – checklista przed sprawdzianem

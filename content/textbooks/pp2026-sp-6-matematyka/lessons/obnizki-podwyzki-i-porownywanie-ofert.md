@@ -85,13 +85,30 @@ parts:
     text: 'To, co zostało na pasku, płacisz przy kasie: cena minus rabat.'
 ```
 
-- **Sposób 1 (najpierw policz rabat, potem odejmij):**
-  - Rabat: $25\%$ ze $180\ \text{zł} = 180 : 4 = 45\ \text{zł}$.
-  - Cena po rabacie: $180 - 45 = \mathbf{135\ \text{zł}}$.
-
-- **Sposób 2 (policz od razu, ile procent ceny zostało!):**
-  - Skoro odjęto $25\%$, płacisz $100\% - 25\% = 75\%$ starej ceny.
-  - $75\%$ ze $180\ \text{zł} = \frac{3}{4} \cdot 180 = 3 \cdot 45 = \mathbf{135\ \text{zł}}$.
+```derivation
+title: 'Przykład – Plecak za 180 zł z rabatem 25% (dwa sposoby)'
+intro: 'Policzmy cenę plecaka po obniżce najpierw od kwoty rabatu, a potem bezpośrednio z procentu ceny, który zostaje.'
+steps:
+  - label: 'Sposób 1, Krok 1 – Kwota rabatu (25% to ćwierć)'
+    eq: '180\ \text{zł} : 4 = 45\ \text{zł}'
+    op: 'Odejmujemy kwotę rabatu od ceny początkowej'
+    why: 'Cena po obniżce to stara cena pomniejszona o rabat.'
+  - label: 'Sposób 1, Krok 2 – Cena po rabacie'
+    eq: '180\ \text{zł} - 45\ \text{zł} = 135\ \text{zł}'
+    op: 'Sprawdzamy ten sam przykład sposobem 2 (ile procent ceny zostaje?)'
+    why: 'Zamiast liczyć rabat, możemy od razu policzyć część ceny do zapłaty przy kasie.'
+  - label: 'Sposób 2, Krok 1 – Procent ceny do zapłaty'
+    eq: '100\% - 25\% = 75\%'
+    note: 'A $75\%$ to dokładnie $\frac{3}{4}$ starej ceny.'
+    op: 'Obliczamy $\frac{3}{4}$ ze $180\ \text{zł}$'
+    why: 'Dzielimy $180$ przez $4$ (dostajemy $45$), a potem wynik mnożymy przez $3$.'
+  - label: 'Sposób 2, Krok 2 – Cena końcowa od razu'
+    eq: '\frac{3}{4} \cdot 180\ \text{zł}'
+    op: 'Skracamy $180$ przez $4$ ($180 : 4 = 45$) i mnożymy przez $3$'
+    why: 'Skracanie przed mnożeniem pozwala policzyć wszystko w pamięci.'
+  - eq: '3 \cdot 45\ \text{zł} = 135\ \text{zł}'
+result: 'Oba sposoby dają tę samą cenę po rabacie: **$135\ \text{zł}$**.'
+```
 
 Dokładnie tak samo działają podwyżki: bilet na basen kosztował $20\ \text{zł}$ i zdrożał o **$15\%$**. Ponieważ $15\%$ z $20\ \text{zł}$ to $2 + 1 = 3\ \text{zł}$, nowa cena wynosi $20 + 3 = \mathbf{23\ \text{zł}}$ (czyli $115\%$ starej ceny).
 
@@ -180,9 +197,28 @@ parts:
 
 Zaskoczenie! Wielkie opakowanie z napisem **„XXL”** wcale nie jest najtańsze w przeliczeniu na kilogram – wygrywa zwykłe pudełko $500\ \text{g}$! Właśnie dlatego warto wyrobić nawyk sprawdzania ceny za kilogram lub litr (w polskich sklepach sprzedawca ma obowiązek podawać ją drobnym drukiem na etykiecie cenowej).
 
-Podobnie porównasz napoje:
-- butelka soku $0{,}5\ \text{l}$ za $3{,}80\ \text{zł}$ $\to$ za $1\ \text{l}$ płacisz $2 \cdot 3{,}80 = 7{,}60\ \text{zł/l}$,
-- karton tego samego soku $1{,}5\ \text{l}$ za $8{,}70\ \text{zł}$ $\to$ dzielisz $8{,}70 : 1{,}5 = 87 : 15 = \mathbf{5{,}80\ \text{zł/l}}$ (oszczędność $1{,}80\ \text{zł}$ na każdym litrze!).
+Podobnie porównasz napoje – sprawdźmy butelkę $0{,}5\ \text{l}$ za $3{,}80\ \text{zł}$ oraz karton $1{,}5\ \text{l}$ za $8{,}70\ \text{zł}$:
+
+```derivation
+title: 'Przykład – Który sok jest tańszy w przeliczeniu na 1 litr?'
+intro: 'Sprowadzamy oba opakowania do wspólnej miary $1\ \text{l}$.'
+steps:
+  - label: 'Krok 1 – Butelka 0,5 l za 3,80 zł (dwie butelki dają 1 litr)'
+    eq: '2 \cdot 3{,}80\ \text{zł} = 7{,}60\ \text{zł/l}'
+    op: 'Przeliczamy karton $1{,}5\ \text{l}$ za $8{,}70\ \text{zł}$ na $1\ \text{l}$'
+    why: 'Dzielimy cenę kartonu przez jego pojemność w litrach ($1{,}5$).'
+  - label: 'Krok 2 – Karton 1,5 l: zapis dzielenia'
+    eq: '8{,}70 : 1{,}5'
+    op: 'Mnożymy dzielną i dzielnik przez $10$, żeby usunąć przecinek z dzielnika'
+    why: 'Zamieniamy $8{,}70 : 1{,}5$ na wygodne dzielenie $87 : 15$.'
+  - label: 'Krok 3 – Cena 1 litra z kartonu'
+    eq: '87 : 15 = 5{,}80\ \text{zł/l}'
+    op: 'Obliczamy oszczędność na każdym litrze'
+    why: 'Odejmujemy niższą cenę jednostkową od wyższej.'
+  - label: 'Krok 4 – Różnica na jednym litrze'
+    eq: '7{,}60\ \text{zł} - 5{,}80\ \text{zł} = 1{,}80\ \text{zł}'
+result: 'Karton $1{,}5\ \text{l}$ kosztuje **$5{,}80\ \text{zł/l}$** – oszczędzasz aż **$1{,}80\ \text{zł}$** na każdym litrze!'
+```
 
 ## Rozszyfrowujemy sklepowe hasła promocyjne
 
@@ -243,41 +279,84 @@ items:
 title: Zadanie 1 – ser żółty w plasterkach czy w kostce?
 prompt: 'W sklepie są dwa opakowania tego samego sera żółtego: paczka plastrów $150\ \text{g}$ za $6{,}30\ \text{zł}$ oraz kostka $400\ \text{g}$ za $15{,}20\ \text{zł}$. Oblicz cenę za $100\ \text{g}$ oraz za $1\ \text{kg}$ w obu przypadkach i oceń, które opakowanie jest bardziej opłacalne.'
 hint: 'Aby przejść na $100\ \text{g}$, podziel cenę paczki $150\ \text{g}$ przez $1{,}5$ (albo podziel przez $3$, dostając $50\ \text{g}$, i pomnóż przez $2$), a cenę kostki $400\ \text{g}$ podziel przez $4$.'
-answer: |-
-  - **Plastry ($150\ \text{g}$ za $6{,}30\ \text{zł}$):**
-    - za $50\ \text{g}$: $6{,}30 : 3 = 2{,}10\ \text{zł}$,
-    - za $100\ \text{g}$: $2 \cdot 2{,}10 = \mathbf{4{,}20\ \text{zł}}$,
-    - za $1\ \text{kg}$ ($10 \cdot 100\ \text{g}$): $\mathbf{42{,}00\ \text{zł/kg}}$.
-  - **Kostka ($400\ \text{g}$ za $15{,}20\ \text{zł}$):**
-    - za $100\ \text{g}$: $15{,}20 : 4 = \mathbf{3{,}80\ \text{zł}}$,
-    - za $1\ \text{kg}$: $\mathbf{38{,}00\ \text{zł/kg}}$.
-
-  **Wniosek:** Kostka jest tańsza o **$4{,}00\ \text{zł}$ na każdym kilogramie** (pod warunkiem, że rodzina zje $400\ \text{g}$ sera, zanim wyschnie).
+steps:
+  - label: 'Krok 1 – Plastry (150 g): cena za 50 g'
+    text: 'Dzielimy cenę $150\ \text{g}$ przez $3$, żeby dostać porcję $50\ \text{g}$:'
+    eq: '6{,}30\ \text{zł} : 3 = 2{,}10\ \text{zł}'
+    op: 'Mnożymy przez $2$, aby uzyskać cenę za $100\ \text{g}$'
+    why: 'Dwie porcje po $50\ \text{g}$ to dokładnie $100\ \text{g}$.'
+  - label: 'Krok 2 – Plastry: cena za 100 g'
+    eq: '2 \cdot 2{,}10\ \text{zł} = 4{,}20\ \text{zł}'
+    op: 'Mnożymy przez $10$, aby przejść na $1\ \text{kg}$ ($1000\ \text{g}$)'
+    why: 'W kilogramie mieści się dokładnie $10$ porcji po $100\ \text{g}$.'
+  - label: 'Krok 3 – Plastry: cena za 1 kg'
+    eq: '10 \cdot 4{,}20\ \text{zł} = 42{,}00\ \text{zł/kg}'
+    op: 'Przeliczamy kostkę ($400\ \text{g}$ za $15{,}20\ \text{zł}$) na $100\ \text{g}$'
+    why: 'W $400\ \text{g}$ mieszczą się $4$ porcje po $100\ \text{g}$, więc dzielimy cenę przez $4$.'
+  - label: 'Krok 4 – Kostka (400 g): cena za 100 g'
+    eq: '15{,}20\ \text{zł} : 4 = 3{,}80\ \text{zł}'
+    op: 'Mnożymy przez $10$, aby wyznaczyć cenę za $1\ \text{kg}$'
+    why: 'Porównujemy oba opakowania w tej samej jednostce ($\text{zł/kg}$).'
+  - label: 'Krok 5 – Kostka: cena za 1 kg'
+    eq: '10 \cdot 3{,}80\ \text{zł} = 38{,}00\ \text{zł/kg}'
+    op: 'Obliczamy różnicę na jednym kilogramie'
+    why: 'Sprawdzamy dokładnie, ile złotych oszczędzasz na każdym kilogramie.'
+  - label: 'Krok 6 – Różnica na kilogramie'
+    eq: '42{,}00\ \text{zł} - 38{,}00\ \text{zł} = 4{,}00\ \text{zł}'
+result: 'Plastry kosztują **$4{,}20\ \text{zł}/100\ \text{g}$** (**$42{,}00\ \text{zł/kg}$**), a kostka **$3{,}80\ \text{zł}/100\ \text{g}$** (**$38{,}00\ \text{zł/kg}$**). Kostka jest tańsza o **$4{,}00\ \text{zł}$ na każdym kilogramie** (pod warunkiem, że rodzina zje $400\ \text{g}$ sera, zanim wyschnie).'
 ```
 
 ```reveal
 title: Zadanie 2 – dwa sklepy z zeszytami
 prompt: 'Maja potrzebuje $6$ zeszytów w kratkę. Cena regularna jednego zeszytu w obu sklepach to $5{,}00\ \text{zł}$. Sklep A proponuje promocję „$3$ w cenie $2$”, a Sklep B daje stały rabat $-30\%$ przy zakupie co najmniej $5$ sztuk. W którym sklepie Maja zapłaci mniej i o ile złotych?'
 hint: 'W Sklepie A za $6$ zeszytów płaci jak za $4$. W Sklepie B najpierw oblicz cenę regularną za $6$ zeszytów, a potem odejmij $30\%$.'
-answer: |-
-  - **Sklep A („$3$ w cenie $2$”):** $6$ zeszytów to dwie trójki, więc Maja płaci za $2 \cdot 2 = 4$ zeszyty:
-    $$4 \cdot 5{,}00\ \text{zł} = \mathbf{20{,}00\ \text{zł}}$$
-  - **Sklep B (rabat $-30\%$):** cena bez rabatu to $6 \cdot 5{,}00 = 30{,}00\ \text{zł}$. Rabat $30\%$ z $30\ \text{zł}$ wynosi $3 \cdot 3 = 9{,}00\ \text{zł}$. Cena po rabacie:
-    $$30{,}00 - 9{,}00 = \mathbf{21{,}00\ \text{zł}}$$
-
-  **Odpowiedź:** W **Sklepie A** Maja zapłaci mniej o **$1{,}00\ \text{zł}$**.
+steps:
+  - label: 'Krok 1 – Sklep A („3 w cenie 2”)'
+    text: 'Sześć zeszytów to dwie trójki, więc Maja płaci tylko za $2 \cdot 2 = 4$ sztuki:'
+    eq: '4 \cdot 5{,}00\ \text{zł} = 20{,}00\ \text{zł}'
+    op: 'Obliczamy regularną cenę $6$ zeszytów w Sklepie B'
+    why: 'Rabat $-30\%$ liczymy od całej kwoty za $6$ zeszytów.'
+  - label: 'Krok 2 – Sklep B: cena przed rabatem'
+    eq: '6 \cdot 5{,}00\ \text{zł} = 30{,}00\ \text{zł}'
+    op: 'Obliczamy rabat $30\%$ z $30{,}00\ \text{zł}$'
+    why: 'Skoro $10\%$ z $30\ \text{zł}$ to $3\ \text{zł}$, to $30\%$ wynosi trzy razy tyle.'
+  - label: 'Krok 3 – Sklep B: kwota rabatu'
+    eq: '3 \cdot 3{,}00\ \text{zł} = 9{,}00\ \text{zł}'
+    op: 'Odejmujemy rabat od ceny regularnej'
+    why: 'Dostajemy ostateczną kwotę do zapłaty w Sklepie B.'
+  - label: 'Krok 4 – Sklep B: cena po rabacie'
+    eq: '30{,}00\ \text{zł} - 9{,}00\ \text{zł} = 21{,}00\ \text{zł}'
+    op: 'Porównujemy oba rachunki'
+    why: 'Sprawdzamy, o ile złotych taniej jest w Sklepie A.'
+  - label: 'Krok 5 – Różnica między sklepami'
+    eq: '21{,}00\ \text{zł} - 20{,}00\ \text{zł} = 1{,}00\ \text{zł}'
+result: 'W **Sklepie A** Maja zapłaci mniej o **$1{,}00\ \text{zł}$** ($20{,}00\ \text{zł}$ zamiast $21{,}00\ \text{zł}$).'
 ```
 
 ```reveal
 title: Zadanie 3 – wyprzedaż butów z dodatkowym kuponem
 prompt: 'Buty sportowe kosztowały $240\ \text{zł}$. Na wyprzedaży ich cenę obniżono o $25\%$, a dodatkowo przy kasie można użyć kuponu $-10\%$ od już przecenionej ceny. Ile ostatecznie kosztują buty? O ile złotych więcej zapłaciłaby osoba, gdyby zamiast obu zniżek dostała jeden rabat $-30\%$?'
 hint: 'Licz zmiany krok po kroku! Najpierw odejmij $25\%$ od $240\ \text{zł}$, a dopiero od otrzymanej kwoty odejmij $10\%$.'
-answer: |-
-  1. Po obniżce o $25\%$: $25\%$ z $240 = 60\ \text{zł}$, więc cena wynosi $240 - 60 = 180\ \text{zł}$.
-  2. Z kuponem $-10\%$ od nowej ceny: $10\%$ ze $180 = 18\ \text{zł}$, cena końcowa: $180 - 18 = \mathbf{162\ \text{zł}}$.
-  3. Porównanie z rabatem $-30\%$: $30\%$ z $240 = 3 \cdot 24 = 72\ \text{zł}$, więc cena wynosiłaby $240 - 72 = 168\ \text{zł}$.
-
-  **Odpowiedź:** Buty kosztują **$162\ \text{zł}$**. Przy pojedynczym rabacie $-30\%$ cena byłaby wyższa o $168 - 162 = \mathbf{6\ \text{zł}}$! (Uwaga: dwie zniżki $-25\%$ i $-10\%$ dały łączny rabat $78\ \text{zł}$ z $240\ \text{zł}$, czyli $32{,}5\%$ – mniej niż $35\%$, ale więcej niż $30\%$!).
+steps:
+  - label: 'Krok 1 – Pierwszy rabat (25% z 240 zł to ćwierć)'
+    eq: '240\ \text{zł} : 4 = 60\ \text{zł}'
+    op: 'Odejmujemy pierwszy rabat od ceny początkowej'
+    why: 'Wyznaczamy cenę na wyprzedaży – od tej nowej kwoty policzymy dodatkowy kupon.'
+  - label: 'Krok 2 – Cena po wyprzedaży'
+    eq: '240\ \text{zł} - 60\ \text{zł} = 180\ \text{zł}'
+    op: 'Liczymy kupon $-10\%$ od nowej ceny ($180 : 10 = 18\ \text{zł}$) i odejmujemy go'
+    why: 'Kupon działa od już przecenionej kwoty $180\ \text{zł}$, a nie od początkowych $240\ \text{zł}$.'
+  - label: 'Krok 3 – Cena końcowa z kuponem'
+    eq: '180\ \text{zł} - 18\ \text{zł} = 162\ \text{zł}'
+    op: 'Dla porównania liczymy pojedynczy rabat $-30\%$ od $240\ \text{zł}$'
+    why: 'Skoro $10\%$ z $240\ \text{zł}$ to $24\ \text{zł}$, to $30\%$ wynosi $3 \cdot 24 = 72\ \text{zł}$.'
+  - label: 'Krok 4 – Cena przy rabacie −30%'
+    eq: '240\ \text{zł} - 72\ \text{zł} = 168\ \text{zł}'
+    op: 'Obliczamy różnicę między obiema ofertami'
+    why: 'Sprawdzamy, o ile drożej wyszłaby oferta z jednym rabatem $-30\%$.'
+  - label: 'Krok 5 – Różnica cen'
+    eq: '168\ \text{zł} - 162\ \text{zł} = 6\ \text{zł}'
+result: 'Buty kosztują **$162\ \text{zł}$**. Przy pojedynczym rabacie $-30\%$ cena byłaby wyższa o **$6\ \text{zł}$** (dwie zniżki $-25\%$ i $-10\%$ dały łącznie $78\ \text{zł}$ rabatu z $240\ \text{zł}$, czyli $32{,}5\%$ – mniej niż $35\%$, ale więcej niż $30\%$!).'
 ```
 
 ## Sprawdź się
@@ -295,7 +374,18 @@ questions:
         feedback: '$28\ \text{zł}$ to sama kwota rabatu – trzeba ją jeszcze odjąć od $140\ \text{zł}$!'
       - text: '$118\ \text{zł}$'
         feedback: 'Sprawdź odejmowanie: $10\%$ ze $140$ to $14$, więc $20\%$ to $28$. Ile to $140 - 28$?'
-    explanation: '$20\%$ ze $140\ \text{zł}$ to $28\ \text{zł}$, więc nowa cena to $140 - 28 = 112\ \text{zł}$.'
+    explanation: |
+      Najpierw obliczamy kwotę rabatu ($10\%$ to $14\ \text{zł}$, więc $20\%$ to dwa razy tyle):
+
+      $$
+      2 \cdot 14\ \text{zł} = 28\ \text{zł}
+      $$
+
+      Następnie odejmujemy rabat od starej ceny:
+
+      $$
+      140\ \text{zł} - 28\ \text{zł} = 112\ \text{zł}
+      $$
   - question: 'Koszulka kosztowała $80\ \text{zł}$. W promocji „druga sztuka $50\%$ taniej” kupujesz dwie takie koszulki. Ile zapłacisz średnio za jedną sztukę?'
     options:
       - text: '$60\ \text{zł}$'
@@ -306,7 +396,20 @@ questions:
         feedback: 'Za obie koszulki płacisz $80 + 40 = 120\ \text{zł}$. Podziel $120$ przez $2$.'
       - text: '$70\ \text{zł}$'
         feedback: 'Połowa z $80\ \text{zł}$ to $40\ \text{zł}$. Łącznie płacisz $120\ \text{zł}$ za $2$ sztuki.'
-    explanation: 'Za dwie koszulki płacisz $80 + 40 = 120\ \text{zł}$, czyli $120 : 2 = 60\ \text{zł}$ za sztukę (rabat $25\%$).'
+    explanation: |
+      Pierwsza koszulka kosztuje $80\ \text{zł}$, a druga połowę tej ceny ($40\ \text{zł}$):
+
+      $$
+      80\ \text{zł} + 40\ \text{zł} = 120\ \text{zł}
+      $$
+
+      Dzielimy łączną kwotę przez $2$ sztuki:
+
+      $$
+      120\ \text{zł} : 2 = 60\ \text{zł}
+      $$
+
+      Średnia cena jednej koszulki to $60\ \text{zł}$ (realny rabat $25\%$).
   - question: 'Który sok jabłkowy ma NAJNIŻSZĄ cenę za $1\ \text{litr}$?'
     options:
       - text: 'Karton $1{,}5\ \text{l}$ za $7{,}50\ \text{zł}$'
@@ -328,7 +431,18 @@ questions:
         feedback: 'Sprawdź drugi krok: $110 - 11 = 99\ \text{zł}$, a nie $101\ \text{zł}$.'
       - text: '$90\ \text{zł}$'
         feedback: 'Zapomniano o pierwszej podwyżce ze $100\ \text{zł}$ na $110\ \text{zł}$!'
-    explanation: 'Po podwyżce: $100 + 10 = 110\ \text{zł}$. Po obniżce o $10\%$ ze $110\ \text{zł}$ ($11\ \text{zł}$): $110 - 11 = 99\ \text{zł}$.'
+    explanation: |
+      Najpierw podwyżka o $10\%$ ze $100\ \text{zł}$ (czyli $+10\ \text{zł}$):
+
+      $$
+      100\ \text{zł} + 10\ \text{zł} = 110\ \text{zł}
+      $$
+
+      Potem obniżka o $10\%$ z nowej ceny $110\ \text{zł}$ (czyli $-11\ \text{zł}$):
+
+      $$
+      110\ \text{zł} - 11\ \text{zł} = 99\ \text{zł}
+      $$
   - question: 'Batonik kosztuje $4{,}00\ \text{zł}$. W promocji „$3$ w cenie $2$” kupujesz $3$ batoniki. Ile zapłacisz łącznie i ile kosztuje jeden batonik w tym zestawie?'
     options:
       - text: 'Łącznie $8{,}00\ \text{zł}$, czyli ok. $2{,}67\ \text{zł}$ za sztukę'
@@ -339,7 +453,18 @@ questions:
         feedback: 'Kwota $8\ \text{zł}$ dotyczy wszystkich $3$ batoników, więc dzielisz $8 : 3 \approx 2{,}67\ \text{zł}$.'
       - text: 'Łącznie $6{,}00\ \text{zł}$, czyli $2{,}00\ \text{zł}$ za sztukę'
         feedback: 'Dwa batoniki po $4\ \text{zł}$ kosztują $8\ \text{zł}$, nie $6\ \text{zł}$.'
-    explanation: 'Płacisz za $2$ sztuki ($2 \cdot 4 = 8\ \text{zł}$), a dostajesz $3$ sztuki. Cena jednostkowa to $8 : 3 \approx 2{,}67\ \text{zł}$.'
+    explanation: |
+      Płacisz tylko za $2$ batoniki:
+
+      $$
+      2 \cdot 4{,}00\ \text{zł} = 8{,}00\ \text{zł}
+      $$
+
+      Dzielimy łączną kwotę przez $3$ otrzymane sztuki:
+
+      $$
+      8{,}00\ \text{zł} : 3 \approx 2{,}67\ \text{zł}
+      $$
 ```
 
 ## Podsumowanie

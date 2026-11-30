@@ -291,7 +291,20 @@ answer: '**(1) Dmuchanie (drga powietrze):** od najniższego do najwyższego to 
 title: Zadanie 3 – czy człowiek to usłyszy?
 prompt: 'Źródło I wykonuje $50$ drgań w czasie $5\ \text{s}$. Źródło II (kamerton) wykonuje $220$ drgań w czasie $0{,}5\ \text{s}$. Oblicz częstotliwości obu źródeł i sprawdź, które z nich usłyszy człowiek.'
 hint: 'Oblicz częstotliwość ze wzoru $f = \frac{N}{t}$ i porównaj wynik z zakresem słyszalności człowieka ($20\text{–}20\ 000\ \text{Hz}$).'
-answer: 'Źródło I: $f_1 = \frac{50}{5\ \text{s}} = 10\ \text{Hz}$ – to **infradźwięk** (poniżej $20\ \text{Hz}$), człowiek go **nie usłyszy**. Źródło II: $f_2 = \frac{220}{0{,}5\ \text{s}} = 440\ \text{Hz}$ – mieści się w zakresie $20\text{–}20\ 000\ \text{Hz}$, więc człowiek usłyszy wyraźny dźwięk (wzorcowe $a^1$).'
+steps:
+  - label: 'Krok 1 – Wzór na częstotliwość drgań'
+    eq: 'f = \frac{N}{t}'
+    op: 'Podstawiamy dane dla Źródła I ($N_1 = 50$, $t_1 = 5\ \text{s}$)'
+    why: 'Częstotliwość mówi, ile pełnych drgań wykonuje źródło w ciągu jednej sekundy – dzięki niej sprawdzimy, czy dźwięk mieści się w zakresie słyszalności człowieka ($20\text{–}20\ 000\ \text{Hz}$).'
+  - label: 'Krok 2 – Częstotliwość Źródła I'
+    eq: 'f_1 = \frac{50}{5\ \text{s}} = 10\ \text{Hz}'
+    note: 'Ponieważ $10\ \text{Hz} < 20\ \text{Hz}$, to **infradźwięk** – człowiek go nie usłyszy.'
+    op: 'Podstawiamy dane dla Źródła II ($N_2 = 220$, $t_2 = 0{,}5\ \text{s}$)'
+    why: 'Skoro kamerton wykonuje $220$ drgań w pół sekundy, to dzielenie przez $0{,}5\ \text{s}$ (czyli pomnożenie przez $2$) da liczbę drgań w całej sekundzie.'
+  - label: 'Krok 3 – Częstotliwość Źródła II (kamertonu)'
+    eq: 'f_2 = \frac{220}{0{,}5\ \text{s}} = 440\ \text{Hz}'
+    note: 'Wynik mieści się w zakresie $20\text{–}20\ 000\ \text{Hz}$ – to wzorcowy, wyraźnie słyszalny dźwięk $a^1$.'
+result: 'Źródło I ma częstotliwość $f_1 = 10\ \text{Hz}$ (infradźwięk – człowiek go **nie usłyszy**). Źródło II ma częstotliwość $f_2 = 440\ \text{Hz}$, więc człowiek **usłyszy** wyraźny dźwięk (wzorcowe $a^1$).'
 ```
 
 ## Sprawdź się

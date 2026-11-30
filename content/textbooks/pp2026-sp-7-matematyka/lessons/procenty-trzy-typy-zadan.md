@@ -96,19 +96,30 @@ W prawie każdym zadaniu z procentami występują trzy elementy: **całość** (
 
 ### Filar 1: Jakim procentem jednej liczby jest druga?
 
-*Przykład z boiska:* W meczu koszykówki padło $18$ celnych rzutów na $24$ oddane. Jaki procent rzutów był celny?
+*Przykład z boiska:* W meczu koszykówki padło $18$ celnych rzutów na $24$ oddane. Jaki procent rzutów był celny? Zauważmy też, że licznik może być **większy** od mianownika – sprawdźmy od razu, jakim procentem liczby $25$ jest liczba $30$!
 
-Szukamy, jaką **częścią całości** ($24$) jest wynik ($18$). Zapisujemy ułamek, skracamy go i zamieniamy na procent (mnożąc przez $100\%$):
-
-$$
-\frac{18}{24} \cdot 100\% = \frac{3}{4} \cdot 100\% = 75\%
-$$
-
-Zauważ, że licznik może być też **większy** od mianownika! Jakim procentem liczby $25$ jest liczba $30$?
-
-$$
-\frac{30}{25} \cdot 100\% = \frac{6}{5} \cdot 100\% = 120\%
-$$
+```derivation
+title: 'Filar 1 – Jakim procentem jednej liczby jest druga?'
+intro: 'Zapisujemy iloraz części przez całość (bazę), skracamy ułamek i mnożymy przez $100\%$.'
+steps:
+  - label: 'Przykład 1 – $18$ celnych rzutów z $24$ prób'
+    eq: '\frac{18}{24} \cdot 100\%'
+    op: 'Skracamy ułamek $\frac{18}{24}$ przez $6$'
+    why: 'Uproszczenie ułamka do $\frac{3}{4}$ od razu pozwala policzyć procent w pamięci.'
+  - eq: '\frac{3}{4} \cdot 100\%'
+    op: 'Mnożymy $\frac{3}{4}$ przez $100\%$'
+    why: 'Ćwiartka ze $100\%$ to $25\%$, więc trzy ćwiartki dają $3 \cdot 25\% = 75\%$.'
+  - eq: '75\%'
+  - label: 'Przykład 2 – Jakim procentem liczby $25$ jest liczba $30$?'
+    eq: '\frac{30}{25} \cdot 100\%'
+    op: 'Skracamy ułamek $\frac{30}{25}$ przez $5$'
+    why: 'Bazą jest $25$, więc trafia do mianownika; po skróceniu dostajemy $\frac{6}{5}$.'
+  - eq: '\frac{6}{5} \cdot 100\%'
+    op: 'Mnożymy $\frac{6}{5}$ przez $100\%$'
+    why: 'Jedna piąta ze $100\%$ to $20\%$, więc sześć piątych to $6 \cdot 20\% = 120\%$ (ponad całość!).'
+  - eq: '120\%'
+result: 'Celnych było **$75\%$** rzutów, a liczba $30$ stanowi **$120\%$** liczby $25$.'
+```
 
 ```callout
 kind: uwaga
@@ -122,9 +133,19 @@ text: 'W pytaniu „jakim procentem liczby $B$ jest liczba $A$?” **bazą ($100
 
 Słówko „z” oznacza w matematyce **mnożenie**. Zamieniamy procent na ułamek i mnożymy przez całość:
 
-$$
-40\% \text{ z } 5000 = 0{,}4 \cdot 5000 = 2000\ \text{mAh}
-$$
+```derivation
+title: 'Filar 2 – Obliczamy 40% z 5000 mAh'
+steps:
+  - label: 'Krok 1 – Zamiana procentu na ułamek dziesiętny'
+    eq: '40\%\ \text{z}\ 5000\ \text{mAh}'
+    op: 'Zamieniamy $40\%$ na $0{,}4$ i słówko „z” na mnożenie'
+    why: 'Procent to setna część całości: $40\% = \frac{40}{100} = 0{,}4$.'
+  - eq: '0{,}4 \cdot 5000\ \text{mAh}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Można też pomyśleć: $10\%$ z $5000$ to $500$, więc $40\%$ to $4 \cdot 500 = 2000$.'
+  - eq: '2000\ \text{mAh}'
+result: 'W powerbanku zostało **$2000\ \text{mAh}$** energii.'
+```
 
 ```scene
 model: matematyka/klocki-rabatu
@@ -244,7 +265,7 @@ steps:
     text: 'Skoro $40\%$ to $360\ \text{zł}$, to ile wynosi jeden procent? Dzielimy obie strony przez $40$: $1\% \to 360 : 40 = 9\ \text{zł}$. Teraz mnożymy przez $100$, żeby dostać całość: $100\% \to 9 \cdot 100 = 900\ \text{zł}$.'
   - icon: 2️⃣
     title: 'Sposób 2: Równanie z niewiadomą x (uniwersalne)'
-    text: 'Oznaczamy całą cenę literą $x$. Zdanie „$40\%$ z $x$ równa się $360$” tłumaczymy na język algebry: $0{,}4 \cdot x = 360$. Dzielimy obie strony przez $0{,}4$: $x = 360 : 0{,}4 = 3600 : 4 = 900\ \text{zł}$.'
+    text: 'Oznaczamy całą cenę literą $x$. Zdanie „$40\%$ z $x$ równa się $360$” tłumaczymy na język algebry: $0{,}4 \cdot x = 360$. Dzielimy obie strony przez $0{,}4$ (czyli $3600 : 4$) i dostajemy $x = 900\ \text{zł}$.'
   - icon: ✅
     title: 'Zawsze zrób 2-sekundowe sprawdzenie!'
     text: 'Policzymy teraz $40\%$ z otrzymanego wyniku: $0{,}4 \cdot 900 = 360\ \text{zł}$. Zgadza się co do grosza!'
@@ -253,8 +274,29 @@ done: 'Oba sposoby prowadzą do tej samej odpowiedzi: 900 zł.'
 
 Zobaczmy jeszcze jeden przykład, w którym procent nie jest „okrągły”: **$12\%$ długości trasy rowerowej wynosi $42\ \text{km}$. Jak długa jest cała trasa?**
 
-- **Przez $1\%$:** $1\% \to 42 : 12 = 3{,}5\ \text{km}$, więc $100\% \to 3{,}5 \cdot 100 = 350\ \text{km}$.
-- **Równaniem:** $0{,}12 \cdot x = 42 \implies x = 42 : 0{,}12 = 4200 : 12 = 350\ \text{km}$.
+```derivation
+title: 'Filar 3 – Szukanie całej trasy (12% to 42 km)'
+intro: 'Rozwiązujemy zadanie na oba sposoby: metodą przez $1\%$ oraz za pomocą równania.'
+steps:
+  - label: 'Sposób 1 – Przez $1\%$'
+    eq: '1\% \to 42 : 12 = 3{,}5\ \text{km}'
+    op: 'Mnożymy wartość $1\%$ przez $100$'
+    why: 'Skoro jeden procent trasy ma $3{,}5\ \text{km}$, to cała trasa ($100\%$) jest sto razy dłuższa.'
+  - eq: '100\% \to 3{,}5 \cdot 100 = 350\ \text{km}'
+  - label: 'Sposób 2 – Równaniem'
+    eq: '0{,}12 \cdot x = 42'
+    op: 'Dzielimy obie strony przez $0{,}12$'
+    why: 'Szukamy nieznanej całości $x$, więc dzielimy znaną część przez ułamek $0{,}12$.'
+  - eq: 'x = 42 : 0{,}12'
+    op: 'Przesuwamy przecinek o $2$ miejsca w prawo w obu liczbach'
+    why: 'Dzięki temu dzielimy przez wygodną liczbę całkowitą $12$.'
+  - eq: 'x = 4200 : 12'
+    op: 'Wykonujemy dzielenie'
+    why: 'Obliczamy pełną długość trasy.'
+  - eq: 'x = 350\ \text{km}'
+    note: 'Sprawdzenie: $0{,}12 \cdot 350\ \text{km} = 42\ \text{km}$ – zgadza się!'
+result: 'Cała trasa rowerowa ma długość **$350\ \text{km}$**.'
+```
 
 ```callout
 kind: wskazowka
@@ -282,14 +324,46 @@ Teraz spróbuj samodzielnie rozwiązać dwa zadania na kartce, a potem odsłoń 
 title: 'Zadanie 1: Wynik ze sprawdzianu'
 prompt: 'Na sprawdzianie z matematyki można zdobyć maksymalnie $32$ punkty. Zosia zdobyła $28$ punktów. Jaki procent możliwych punktów uzyskała?'
 hint: 'Całość ($100\%$) to $32$ punkty. Zapisz ułamek $\frac{28}{32}$, skróć go przez $4$, a potem zamień na ułamek dziesiętny i na procent.'
-answer: '$\frac{28}{32} = \frac{7}{8} = 0{,}875$. Po pomnożeniu przez $100\%$ otrzymujemy $87{,}5\%$. Zosia uzyskała $87{,}5\%$ punktów.'
+steps:
+  - label: 'Krok 1 – Ułamek (część przez całość)'
+    eq: '\frac{28}{32}'
+    op: 'Skracamy licznik i mianownik przez $4$'
+    why: 'Liczba $4$ jest największym wspólnym dzielnikiem liczb $28$ i $32$, więc otrzymujemy prostszy ułamek.'
+  - eq: '\frac{7}{8}'
+    op: 'Zamieniamy ułamek zwykły na dziesiętny ($7 : 8$)'
+    why: 'Ułamek dziesiętny łatwo zamienić na procent przez pomnożenie przez $100\%$.'
+  - label: 'Krok 2 – Zamiana na procent'
+    eq: '0{,}875'
+    op: 'Mnożymy przez $100\%$'
+    why: 'Przesuwamy przecinek o $2$ miejsca w prawo i dopisujemy znak $\%$.'
+  - eq: '87{,}5\%'
+result: '**Odpowiedź:** Zosia uzyskała **$87{,}5\%$** możliwych punktów.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Suszenie jabłek'
 prompt: 'Podczas suszenia jabłka tracą większość wody i zostaje tylko $18\%$ ich początkowej masy. Ile kilogramów świeżych jabłek trzeba przygotować, aby otrzymać $4{,}5\ \text{kg}$ suszonych plasterków?'
 hint: 'Szukamy całej masy świeżych jabłek ($100\%$), wiedząc, że $18\%$ tej masy to $4{,}5\ \text{kg}$. Użyj równania $0{,}18 \cdot x = 4{,}5$ albo policz najpierw $1\%$.'
-answer: 'Z równania $0{,}18 \cdot x = 4{,}5$ dostajemy $x = 4{,}5 : 0{,}18 = 450 : 18 = 25\ \text{kg}$. Metoda przez $1\%$: $1\% \to 4{,}5 : 18 = 0{,}25\ \text{kg}$, więc $100\% \to 0{,}25 \cdot 100 = 25\ \text{kg}$. Sprawdzenie: $0{,}18 \cdot 25 = 4{,}5\ \text{kg}$.'
+intro: 'Oznaczamy szukany ciężar świeżych jabłek ($100\%$) literą $x$. Wiemy, że $18\%$ z $x$ wynosi $4{,}5\ \text{kg}$.'
+steps:
+  - label: 'Sposób 1 – Równaniem'
+    eq: '0{,}18 \cdot x = 4{,}5'
+    op: 'Dzielimy obie strony równania przez $0{,}18$'
+    why: 'Szukamy całej wielkości $x$, więc dzielimy znaną część przez ułamek odpowiadający $18\%$.'
+  - eq: 'x = 4{,}5 : 0{,}18'
+    op: 'Przesuwamy przecinek o $2$ miejsca w prawo w obu liczbach'
+    why: 'Wygodniej dzielić przez liczbę całkowitą $18$ niż przez ułamek $0{,}18$.'
+  - eq: 'x = 450 : 18'
+    op: 'Wykonujemy dzielenie'
+    why: 'Sprawdzamy, ile razy $18$ mieści się w $450$.'
+  - eq: 'x = 25\ \text{kg}'
+  - label: 'Sposób 2 – Przez $1\%$ (sprawdzenie)'
+    eq: '1\% \to 4{,}5 : 18 = 0{,}25\ \text{kg}'
+    op: 'Mnożymy wartość jednego procentu przez $100$'
+    why: 'Cała masa świeżych jabłek stanowi $100\%$.'
+  - eq: '100\% \to 0{,}25 \cdot 100 = 25\ \text{kg}'
+    note: 'Sprawdzenie w przód: $0{,}18 \cdot 25\ \text{kg} = 4{,}5\ \text{kg}$ – zgadza się!'
+result: '**Odpowiedź:** Trzeba przygotować **$25\ \text{kg}$** świeżych jabłek.'
 ```
 
 ```callout

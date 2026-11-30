@@ -121,16 +121,30 @@ text: 'Model losuje pomyłki palca tak, jak zdarzają się w prawdziwych pomiara
 
 Wróćmy do pięciu stoperów:
 
-```steps
-title: Średnia z pięciu pomiarów
+```derivation
+title: 'Przykład – średnia i niepewność z pięciu pomiarów'
+intro: 'Pięć osób zmierzyło okres tego samego wahadła: $1{,}93\ \text{s}$; $2{,}08\ \text{s}$; $2{,}01\ \text{s}$; $1{,}97\ \text{s}$; $2{,}11\ \text{s}$.'
 steps:
-  - text: 'Dodaj wszystkie wyniki: $1{,}93 + 2{,}08 + 2{,}01 + 1{,}97 + 2{,}11 = 10{,}10\ \text{s}$'
-  - text: 'Podziel przez liczbę pomiarów: $10{,}10\ \text{s} : 5 = 2{,}02\ \text{s}$'
-  - text: 'Najmniejszy wynik to 1,93 s, a największy 2,11 s. Różnica: $2{,}11\ \text{s} - 1{,}93\ \text{s} = 0{,}18\ \text{s}$'
-  - text: 'Połowa tej różnicy to $0{,}09\ \text{s}$. Tyle mniej więcej może się mylić nasz wynik – to **niepewność pomiaru**.'
-  - title: Zapis wyniku
-    text: 'Fizyk zapisze: $T = (2{,}02 \pm 0{,}09)\ \text{s}$. Czytamy: „dwie i dwie setne sekundy, plus minus dziewięć setnych”. Prawdziwy okres leży najpewniej między 1,93 s a 2,11 s.'
-done: Rozumiem
+  - label: 'Krok 1 – Suma wszystkich wyników'
+    eq: '1{,}93\ \text{s} + 2{,}08\ \text{s} + 2{,}01\ \text{s} + 1{,}97\ \text{s} + 2{,}11\ \text{s} = 10{,}10\ \text{s}'
+    op: 'Dzielimy sumę przez liczbę pomiarów ($5$)'
+    why: 'Średnia łączy wszystkie pięć pomiarów w jeden wynik – przypadkowe pomyłki w górę i w dół częściowo się znoszą.'
+  - label: 'Krok 2 – Średnia z serii pomiarów'
+    eq: 'T = 10{,}10\ \text{s} : 5 = 2{,}02\ \text{s}'
+    op: 'Obliczamy rozrzut (największy wynik minus najmniejszy)'
+    why: 'Rozrzut pokazuje, jak bardzo wyniki różnią się między sobą.'
+  - label: 'Krok 3 – Rozrzut wyników'
+    text: 'Największy wynik to $2{,}11\ \text{s}$, a najmniejszy to $1{,}93\ \text{s}$.'
+    eq: '2{,}11\ \text{s} - 1{,}93\ \text{s} = 0{,}18\ \text{s}'
+    op: 'Dzielimy rozrzut przez $2$'
+    why: 'Połowa rozrzutu mówi, o ile mniej więcej może się mylić nasza średnia – to **niepewność pomiaru**.'
+  - label: 'Krok 4 – Niepewność pomiaru'
+    eq: '0{,}18\ \text{s} : 2 = 0{,}09\ \text{s}'
+    op: 'Zapisujemy średnią razem z niepewnością'
+    why: 'W fizyce podajemy wynik wraz z przedziałem niepewności za pomocą znaku $\pm$.'
+  - label: 'Krok 5 – Zapis wyniku'
+    eq: 'T = (2{,}02 \pm 0{,}09)\ \text{s}'
+result: 'Czytamy: „dwie i dwie setne sekundy, plus minus dziewięć setnych”. Prawdziwy okres leży najpewniej między **$1{,}93\ \text{s}$** a **$2{,}11\ \text{s}$**.'
 ```
 
 ```callout
@@ -153,7 +167,16 @@ text: 'Wynik serii pomiarów to **średnia**. Niepewność możesz oszacować ja
 title: Zadanie – kto zmierzył dokładniej?
 prompt: 'Ola zmierzyła czas 1 wahnięcia: 2,1 s. Kuba zmierzył czas 10 wahnięć: 20,3 s. Oboje mylą się palcem o mniej więcej 0,1 s. Jaki okres wyszedł Kubie i czyj wynik jest dokładniejszy?'
 hint: Kuba musi podzielić swój czas przez 10. Co dzieje się wtedy z pomyłką 0,1 s?
-answer: 'Kuba: $T = 20{,}3\ \text{s} : 10 = 2{,}03\ \text{s}$. Pomyłka palca (ok. 0,1 s) też dzieli się przez 10 i wynosi ok. 0,01 s. U Oli pomyłka to całe 0,1 s. **Dokładniejszy jest wynik Kuby.**'
+steps:
+  - label: 'Krok 1 – Okres wahadła z pomiaru Kuby'
+    text: 'Kuba zmierzył czas $10$ wahnięć ($20{,}3\ \text{s}$), więc dzielimy ten czas przez $10$.'
+    eq: 'T = 20{,}3\ \text{s} : 10 = 2{,}03\ \text{s}'
+    op: 'Dzielimy przez $10$ także pomyłkę refleksu ($0{,}1\ \text{s}$)'
+    why: 'Kuba nacisnął stoper tylko na początku i końcu całej dziesiątki wahnięć, więc pomyłka palca rozkłada się równo na $10$ okresów.'
+  - label: 'Krok 2 – Niepewność jednego okresu u Kuby'
+    eq: '0{,}1\ \text{s} : 10 = 0{,}01\ \text{s}'
+    note: 'U Oli (pomiar jednego wahnięcia) niepewność to całe $0{,}1\ \text{s}$ – aż $10$ razy więcej.'
+result: 'Kubie wyszedł okres **$T = 2{,}03\ \text{s}$** z niepewnością ok. **$0{,}01\ \text{s}$**. **Dokładniejszy jest wynik Kuby.**'
 ```
 
 ## Doświadczenie do domu: zmierz swój refleks
@@ -189,7 +212,18 @@ questions:
       - text: 453 cm
         feedback: To suma. Trzeba ją jeszcze podzielić przez liczbę pomiarów (3).
       - text: 150 cm
-    explanation: '$(152 + 150 + 151)\ \text{cm} : 3 = 453\ \text{cm} : 3 = 151\ \text{cm}$'
+    explanation: |
+      Najpierw dodajemy wszystkie trzy wyniki:
+
+      $$
+      152\ \text{cm} + 150\ \text{cm} + 151\ \text{cm} = 453\ \text{cm}
+      $$
+
+      Następnie dzielimy sumę przez liczbę pomiarów ($3$):
+
+      $$
+      453\ \text{cm} : 3 = 151\ \text{cm}
+      $$
   - question: Zaznacz wszystkie możliwe źródła niedokładności pomiaru czasu stoperem.
     multiple: true
     options:
@@ -216,7 +250,18 @@ questions:
         feedback: 0,4 s to cały rozrzut. Niepewność to połowa rozrzutu.
       - text: 4,3 s
         feedback: To byłaby środkowa wartość, a nie niepewność.
-    explanation: '$(4{,}5\ \text{s} - 4{,}1\ \text{s}) : 2 = 0{,}2\ \text{s}$'
+    explanation: |
+      Najpierw obliczamy cały rozrzut wyników:
+
+      $$
+      4{,}5\ \text{s} - 4{,}1\ \text{s} = 0{,}4\ \text{s}
+      $$
+
+      Niepewność to połowa rozrzutu, więc dzielimy przez $2$:
+
+      $$
+      0{,}4\ \text{s} : 2 = 0{,}2\ \text{s}
+      $$
 ```
 
 ## Podsumowanie

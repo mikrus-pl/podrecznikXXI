@@ -204,7 +204,12 @@ questions:
         feedback: Trzeba podzielić czas przez liczbę wahnięć, a nie pomnożyć.
       - text: 0,67 s
         feedback: Odwrotnie! Dzielimy czas przez liczbę wahnięć.
-    explanation: '$T = \dfrac{15\ \text{s}}{10} = 1{,}5\ \text{s}$'
+    explanation: |
+      Okres to czas jednego pełnego wahnięcia, więc dzielimy łączny czas przez liczbę wahnięć:
+
+      $$
+      T = \frac{15\ \text{s}}{10} = 1{,}5\ \text{s}
+      $$
   - question: Jak zmieni się okres wahadła, gdy zawiesisz na nim cięższy ciężarek (bez zmiany długości i wychylenia)?
     options:
       - text: nie zmieni się

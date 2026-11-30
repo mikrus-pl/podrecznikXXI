@@ -81,10 +81,32 @@ W pierwszym rzucie są $2$ możliwości ($O$ lub $R$), w drugim też $2$ możliw
 | **O (orzeł)** | $(O, O)$ | $(O, R)$ |
 | **R (reszka)** | $(R, O)$ | $(R, R)$ |
 
-Sprawdźmy prawdopodobieństwo najważniejszych zdarzeń:
-- **Dwa orły:** tylko para $(O, O)$ → $P = \frac{1}{4} = 25\%$.
-- **Jeden orzeł i jedna reszka (w dowolnej kolejności):** aż **dwie** pary – $(O, R)$ oraz $(R, O)$ → $P = \frac{2}{4} = \frac{1}{2} = 50\%$.
-- **Co najmniej jeden orzeł:** trzy pary – $(O, O)$, $(O, R)$, $(R, O)$ → $P = \frac{3}{4} = 75\%$ (albo szybciej ze zdarzenia dopełniającego: $1 - P(\text{dwie reszki}) = 1 - \frac{1}{4} = \frac{3}{4}$!).
+```derivation
+title: 'Przykład – Prawdopodobieństwa w dwóch rzutach monetą'
+intro: 'Wszystkich równie prawdopodobnych par w tabelce $2 \times 2$ jest $n = 4$. Policzmy szanse trzech zdarzeń.'
+steps:
+  - label: 'Dwa orły'
+    text: 'Sprzyja tylko jedna para: $(O, O)$.'
+    eq: 'P(\text{dwa orły}) = \frac{1}{4}'
+    note: 'W procentach to $25\%$.'
+    op: 'Sprawdzamy zdarzenie „jeden orzeł i jedna reszka”'
+    why: 'Pasują aż dwie różne pary z tabelki: $(O, R)$ oraz $(R, O)$.'
+  - label: 'Jeden orzeł i jedna reszka (w dowolnej kolejności)'
+    eq: 'P(\text{orzeł i reszka}) = \frac{2}{4}'
+    op: 'Skracamy ułamek przez $2$'
+    why: 'Otrzymujemy postać nieskracalną, którą od razu widać w procentach.'
+  - eq: 'P(\text{orzeł i reszka}) = \frac{1}{2}'
+    note: 'W procentach to $50\%$.'
+    op: 'Liczymy szansę na „co najmniej jednego orła” przez dopełnienie'
+    why: 'Zdarzeniem przeciwnym do „co najmniej jeden orzeł” są „dwie reszki”, czyli tylko jedna para $(R, R)$ o szansie $\frac{1}{4}$.'
+  - label: 'Co najmniej jeden orzeł'
+    eq: 'P(\text{co najmniej jeden orzeł}) = 1 - P(\text{dwie reszki})'
+    op: 'Podstawiamy $P(\text{dwie reszki}) = \frac{1}{4}$'
+    why: 'Odejmując od jedynki jedyny niesprzyjający wynik, dostajemy szansę dla pozostałych trzech par: $(O, O)$, $(O, R)$, $(R, O)$.'
+  - eq: 'P(\text{co najmniej jeden orzeł}) = 1 - \frac{1}{4} = \frac{3}{4}'
+    note: 'W procentach to $75\%$.'
+result: 'Dwa orły mają szansę $\frac{1}{4}$ ($25\%$), orzeł i reszka $\frac{1}{2}$ ($50\%$), a co najmniej jeden orzeł $\frac{3}{4}$ ($75\%$).'
+```
 
 ```callout
 kind: uwaga
@@ -167,31 +189,65 @@ Wpiszmy do tabelki $6 \times 6$ **sumy oczek** $a + b$. Zwróć uwagę na ukośn
 
 Wszystko staje się krystalicznie jasne jak na dłoni!
 
-- **Suma równa 7** leży na najdłuższej przekątnej – tworzą ją pary $(1,6)$, $(2,5)$, $(3,4)$, $(4,3)$, $(5,2)$, $(6,1)$. To aż **6 wyników z 36**:
-  $$P(\text{suma } 7) = \frac{6}{36} = \frac{1}{6}$$
-- **Suma równa 2** to wyłącznie róg tabelki $(1, 1)$ – tylko **1 wynik z 36**:
-  $$P(\text{suma } 2) = \frac{1}{36}$$
-  Siódemka jest aż **sześć razy bardziej prawdopodobna** niż dwójka!
-- **Suma większa od 9** (czyli $10$, $11$ lub $12$): w prawym dolnym rogu tabelki widzimy trzy dziesiątki, dwie jedenastki i jedną dwunastkę – razem $3 + 2 + 1 = 6$ pól:
-  $$P(\text{suma} > 9) = \frac{6}{36} = \frac{1}{6}$$
-- **Dublet (ta sama liczba oczek na obu kostkach):** główna przekątna $(1,1), (2,2), (3,3), (4,4), (5,5), (6,6)$ → $6$ wyników:
-  $$P(\text{dublet}) = \frac{6}{36} = \frac{1}{6}$$
+```derivation
+title: 'Odczyt z tabelki 6 × 6 – sumy oczek i dublet'
+intro: 'Wszystkich pól w tabelce jest $n = 36$. Zliczmy pola sprzyjające czterem ważnym zdarzeniom.'
+steps:
+  - label: 'Suma równa $7$ (najdłuższa przekątna)'
+    text: 'Tworzy ją $6$ par: $(1,6)$, $(2,5)$, $(3,4)$, $(4,3)$, $(5,2)$, $(6,1)$.'
+    eq: 'P(\text{suma } 7) = \frac{6}{36}'
+    op: 'Skracamy ułamek przez $6$'
+    why: 'Zarówno $6$, jak i $36$ dzielą się przez $6$.'
+  - eq: 'P(\text{suma } 7) = \frac{1}{6}'
+    op: 'Porównujemy z sumą równą $2$'
+    why: 'W tabelce suma $2$ pojawia się wyłącznie w lewym górnym rogu: para $(1, 1)$.'
+  - label: 'Suma równa $2$ (sam róg tabelki)'
+    eq: 'P(\text{suma } 2) = \frac{1}{36}'
+    note: 'Siódemka jest więc aż **sześć razy bardziej prawdopodobna** niż dwójka!'
+    op: 'Zliczamy wyniki dla sumy większej od $9$ (prawy dolny róg)'
+    why: 'Sumę $10$, $11$ lub $12$ dają trzy dziesiątki, dwie jedenastki i jedna dwunastka: razem $3 + 2 + 1 = 6$ pól.'
+  - label: 'Suma większa od $9$'
+    eq: 'P(\text{suma} > 9) = \frac{6}{36} = \frac{1}{6}'
+    op: 'Sprawdzamy dublet (tyle samo oczek na obu kostkach)'
+    why: 'Na głównej przekątnej leży $6$ par: $(1,1)$, $(2,2)$, $(3,3)$, $(4,4)$, $(5,5)$, $(6,6)$.'
+  - label: 'Dublet'
+    eq: 'P(\text{dublet}) = \frac{6}{36} = \frac{1}{6}'
+result: 'Dla dwóch kostek: $P(\text{suma } 7) = \frac{1}{6}$, $P(\text{suma } 2) = \frac{1}{36}$, $P(\text{suma} > 9) = \frac{1}{6}$ oraz $P(\text{dublet}) = \frac{1}{6}$.'
+```
 
 ### Obie parzyste a iloczyn parzysty – potęga reguły mnożenia i dopełnienia
 
 Nie zawsze musisz zliczać pola w tabelce palcem! Czasem **reguła mnożenia** liczy za Ciebie w dwie sekundy:
 
-1. **Na obu kostkach wypadnie liczba parzysta:**
-   - na 1. kostce: $\{2, 4, 6\}$ → $3$ możliwości,
-   - na 2. kostce: $\{2, 4, 6\}$ → $3$ możliwości,
-   - sprzyjających par: $3 \cdot 3 = 9$, więc:
-   $$P(\text{obie parzyste}) = \frac{9}{36} = \frac{1}{4} = 25\%$$
-
-2. **Iloczyn oczek jest liczbą parzystą:**
-   Zamiast liczyć trzy przypadki (parzysta $\cdot$ parzysta, parzysta $\cdot$ nieparzysta, nieparzysta $\cdot$ parzysta), użyj **zdarzenia dopełniającego**! Kiedy iloczyn dwóch liczb naturalnych jest **nieparzysty**? Wyłącznie wtedy, gdy **obie** liczby są nieparzyste!
-   - obie nieparzyste ($\{1, 3, 5\}$ i $\{1, 3, 5\}$): $3 \cdot 3 = 9$ par, czyli $P(\text{iloczyn nieparzysty}) = \frac{9}{36} = \frac{1}{4}$.
-   - zatem:
-   $$P(\text{iloczyn parzysty}) = 1 - \frac{1}{4} = \frac{3}{4} = 75\%$$
+```derivation
+title: 'Reguła mnożenia i zdarzenie dopełniające dla dwóch kostek'
+intro: 'Obliczmy prawdopodobieństwo, że (1) na obu kostkach wypadnie liczba parzysta oraz (2) iloczyn oczek będzie liczbą parzystą.'
+steps:
+  - label: '1. Obie liczby parzyste – liczba sprzyjających par'
+    text: 'Na 1. kostce pasuje $\{2, 4, 6\}$ ($3$ możliwości) i na 2. kostce też $\{2, 4, 6\}$ ($3$ możliwości).'
+    eq: 'm = 3 \cdot 3 = 9'
+    op: 'Dzielimy przez wszystkie $36$ par i skracamy'
+    why: 'Stosujemy klasyczny wzór $P = \frac{m}{n}$ dla $n = 36$.'
+  - eq: 'P(\text{obie parzyste}) = \frac{9}{36}'
+    op: 'Skracamy ułamek przez $9$'
+    why: 'Dzielimy licznik i mianownik przez $9$, otrzymując prosty ułamek.'
+  - eq: 'P(\text{obie parzyste}) = \frac{1}{4}'
+    note: 'W procentach to $25\%$.'
+    op: 'Przechodzimy do „iloczyn parzysty” przez zdarzenie dopełniające'
+    why: 'Iloczyn dwóch liczb naturalnych jest **nieparzysty** wyłącznie wtedy, gdy **obie** liczby są nieparzyste ($\{1, 3, 5\}$ i $\{1, 3, 5\}$). Zamiast liczyć trzy przypadki, policzymy jeden przeciwny!'
+  - label: '2. Iloczyn nieparzysty (zdarzenie przeciwne)'
+    text: 'Liczba par z obiema liczbami nieparzystymi wynosi $3 \cdot 3 = 9$.'
+    eq: 'P(\text{iloczyn nieparzysty}) = \frac{9}{36} = \frac{1}{4}'
+    op: 'Odejmujemy to prawdopodobieństwo od $1$'
+    why: 'Skoro iloczyn jest albo parzysty, albo nieparzysty, korzystamy ze wzoru $P(A) = 1 - P(A^\prime)$.'
+  - label: 'Iloczyn parzysty'
+    eq: 'P(\text{iloczyn parzysty}) = 1 - \frac{1}{4}'
+    op: 'Wykonujemy odejmowanie'
+    why: 'Z czterech ćwiartek zabieramy jedną i zostają trzy ćwiartki.'
+  - eq: 'P(\text{iloczyn parzysty}) = \frac{3}{4}'
+    note: 'W procentach to $75\%$.'
+result: 'Prawdopodobieństwo dwóch liczb parzystych wynosi $\frac{1}{4}$ ($25\%$), a parzystego iloczynu oczek aż $\frac{3}{4}$ ($75\%$).'
+```
 
 ```callout
 kind: wskazowka
@@ -261,24 +317,59 @@ parts:
 ```
 
 ### Wariant 1: Losowanie ZE ZWRACANIEM
-Wyjmujemy pierwszą kulę ($5$ możliwości), zapisujemy jej kolor, **wrzucamy ją z powrotem** i wyjmujemy drugą kulę (znowu $5$ możliwości).
-Wszystkich równie prawdopodobnych par jest $5 \cdot 5 = 25$. Możliwy jest nawet wynik $(C_1, C_1)$ – ta sama kula dwa razy.
+Wyjmujemy pierwszą kulę ($5$ możliwości), zapisujemy jej kolor, **wrzucamy ją z powrotem** i wyjmujemy drugą kulę (znowu $5$ możliwości). Możliwy jest nawet wynik $(C_1, C_1)$ – ta sama kula dwa razy.
 
-- **Dwie czerwone:** $3 \cdot 3 = 9$ par → $P = \frac{9}{25} = 0{,}36 = 36\%$.
-- **Dwie niebieskie:** $2 \cdot 2 = 4$ pary → $P = \frac{4}{25} = 0{,}16 = 16\%$.
-- **Kule różnych kolorów** (czerwona i potem niebieska **albo** niebieska i potem czerwona): $3 \cdot 2 + 2 \cdot 3 = 6 + 6 = 12$ par → $P = \frac{12}{25} = 0{,}48 = 48\%$.
-
-*(Kontrola: $36\% + 16\% + 48\% = 100\%$!)*
+```derivation
+title: 'Wariant 1 – Losowanie dwóch kul ze zwracaniem'
+intro: 'W worku są $3$ kule czerwone i $2$ niebieskie (razem $5$ kul). Za każdym razem zwracamy pierwszą kulę przed drugim losowaniem.'
+steps:
+  - label: 'Krok 1 – Liczba wszystkich par'
+    eq: 'n = 5 \cdot 5 = 25'
+    op: 'Liczymy pary z dwiema kulami czerwonymi ($3 \cdot 3 = 9$)'
+    why: 'W obu losowaniach mamy po $3$ kule czerwone, bo pierwsza wraca do worka.'
+  - label: 'Krok 2 – Dwie kule czerwone'
+    eq: 'P(\text{dwie czerwone}) = \frac{9}{25}'
+    note: 'W zapisie dziesiętnym to $0{,}36$, czyli $36\%$.'
+    op: 'Liczymy pary z dwiema kulami niebieskimi ($2 \cdot 2 = 4$)'
+    why: 'W obu losowaniach mamy po $2$ kule niebieskie.'
+  - label: 'Krok 3 – Dwie kule niebieskie'
+    eq: 'P(\text{dwie niebieskie}) = \frac{4}{25}'
+    note: 'W zapisie dziesiętnym to $0{,}16$, czyli $16\%$.'
+    op: 'Liczymy pary o różnych kolorach w obu kolejnościach'
+    why: 'Możemy wylosować (czerwona, niebieska) na $3 \cdot 2 = 6$ sposobów albo (niebieska, czerwona) na $2 \cdot 3 = 6$ sposobów.'
+  - label: 'Krok 4 – Kule różnych kolorów'
+    text: 'Łączna liczba sprzyjających par wynosi $6 + 6 = 12$.'
+    eq: 'P(\text{różne kolory}) = \frac{12}{25}'
+    note: 'W zapisie dziesiętnym to $0{,}48$, czyli $48\%$.'
+result: 'Ze zwracaniem: dwie czerwone $\frac{9}{25}$ ($36\%$), dwie niebieskie $\frac{4}{25}$ ($16\%$), różne kolory $\frac{12}{25}$ ($48\%$). Kontrola: $36\% + 16\% + 48\% = 100\%$!'
+```
 
 ### Wariant 2: Losowanie BEZ ZWRACANIA
-Wyjmujemy pierwszą kulę ($5$ możliwości), **odkładamy ją na stół** i wyjmujemy drugą spośród **$4$ pozostałych** kul.
-Wszystkich równie prawdopodobnych par jest teraz $5 \cdot 4 = 20$. W tabelce $5 \times 5$ **wykreślamy całą przekątną** $(C_1, C_1), \dots, (N_2, N_2)$, bo nie da się wylosować tej samej kuli dwa razy!
+Wyjmujemy pierwszą kulę ($5$ możliwości), **odkładamy ją na stół** i wyjmujemy drugą spośród **$4$ pozostałych** kul. W tabelce $5 \times 5$ **wykreślamy całą przekątną** $(C_1, C_1), \dots, (N_2, N_2)$, bo nie da się wylosować tej samej kuli dwa razy!
 
-- **Dwie czerwone:** pierwsza czerwona na $3$ sposoby, druga czerwona spośród $2$ pozostałych czerwonych → $3 \cdot 2 = 6$ par → $P = \frac{6}{20} = \frac{3}{10} = 30\%$.
-- **Dwie niebieskie:** pierwsza niebieska na $2$ sposoby, druga niebieska na $1$ sposób → $2 \cdot 1 = 2$ pary → $P = \frac{2}{20} = \frac{1}{10} = 10\%$.
-- **Kule różnych kolorów:** czerwona potem niebieska ($3 \cdot 2 = 6$) **albo** niebieska potem czerwona ($2 \cdot 3 = 6$) → $12$ par → $P = \frac{12}{20} = \frac{3}{5} = 60\%$.
-
-*(Kontrola: $30\% + 10\% + 60\% = 100\%$!)*
+```derivation
+title: 'Wariant 2 – Losowanie dwóch kul bez zwracania'
+intro: 'Ta sama zawartość worka ($3$ czerwone i $2$ niebieskie), ale pierwsza kula nie wraca do worka.'
+steps:
+  - label: 'Krok 1 – Liczba wszystkich par'
+    eq: 'n = 5 \cdot 4 = 20'
+    op: 'Liczymy pary z dwiema czerwonymi ($3 \cdot 2 = 6$)'
+    why: 'Pierwszą czerwoną wybieramy na $3$ sposoby, a drugą już tylko spośród $2$ pozostałych czerwonych.'
+  - label: 'Krok 2 – Dwie kule czerwone'
+    eq: 'P(\text{dwie czerwone}) = \frac{6}{20} = \frac{3}{10}'
+    note: 'W procentach to $30\%$.'
+    op: 'Liczymy pary z dwiema niebieskimi ($2 \cdot 1 = 2$)'
+    why: 'Po wyjęciu pierwszej niebieskiej w worku zostaje już tylko jedna niebieska.'
+  - label: 'Krok 3 – Dwie kule niebieskie'
+    eq: 'P(\text{dwie niebieskie}) = \frac{2}{20} = \frac{1}{10}'
+    note: 'W procentach to $10\%$.'
+    op: 'Liczymy pary o różnych kolorach w obu kolejnościach'
+    why: 'Kolejność (czerwona, niebieska) daje $3 \cdot 2 = 6$ par, a (niebieska, czerwona) daje $2 \cdot 3 = 6$ par – razem $12$ par.'
+  - label: 'Krok 4 – Kule różnych kolorów'
+    eq: 'P(\text{różne kolory}) = \frac{12}{20} = \frac{3}{5}'
+    note: 'W procentach to $60\%$.'
+result: 'Bez zwracania: dwie czerwone $\frac{3}{10}$ ($30\%$), dwie niebieskie $\frac{1}{10}$ ($10\%$), różne kolory $\frac{3}{5}$ ($60\%$). Kontrola: $30\% + 10\% + 60\% = 100\%$!'
+```
 
 Zobacz bezpośrednie porównanie obu wariantów dla 3 kul czerwonych i 2 niebieskich:
 
@@ -328,26 +419,54 @@ pairs:
 title: Zadanie 1 – pierwsza kostka większa niż druga
 prompt: 'Rzucamy dwa razy symetryczną sześcienną kostką. Jakie jest prawdopodobieństwo, że w **pierwszym** rzucie wypadnie **więcej** oczek niż w drugim?'
 hint: 'Spośród 36 par dokładnie 6 to dublety (tyle samo oczek na obu kostkach). Pozostałe 30 par dzieli się idealnie na pół przez symetrię!'
-answer: |
-  Wszystkich par jest $36$. Zdarzają się trzy rozłączne sytuacje:
-  - $a = b$ (dublety): $6$ par – $(1,1), (2,2), (3,3), (4,4), (5,5), (6,6)$.
-  - Zostaje $36 - 6 = 30$ par, w których wyniki są różne. Ponieważ obie kostki są jednakowe, w dokładnie połowie z nich pierwszy wynik jest większy ($a > b$), a w połowie mniejszy ($a < b$).
-  - Zatem zdarzeniu $a > b$ sprzyja $30 : 2 = 15$ par.
-
-  *(Wypisanie dla pewności: dla $a=2$: $1$ para; dla $a=3$: $2$; dla $a=4$: $3$; dla $a=5$: $4$; dla $a=6$: $5$. Razem: $1 + 2 + 3 + 4 + 5 = 15$.)*
-
-  Ostatecznie: $P(a > b) = \frac{15}{36} = \frac{5}{12}$.
+intro: 'Wszystkich uporządkowanych par $(a, b)$ jest $6 \cdot 6 = 36$.'
+steps:
+  - label: 'Krok 1 – Odrzucenie dubletów'
+    text: 'Dublety to $6$ par: $(1,1)$, $(2,2)$, $(3,3)$, $(4,4)$, $(5,5)$, $(6,6)$. Odejmujemy je od wszystkich par.'
+    eq: '36 - 6 = 30'
+    op: 'Dzielimy pozostałe $30$ par na dwie równe części'
+    why: 'Obie kostki są jednakowe, więc przez symetrię dokładnie w połowie par o różnych wynikach mamy $a > b$, a w połowie $a < b$.'
+  - label: 'Krok 2 – Liczba par spełniających $a > b$'
+    eq: 'm = 30 : 2 = 15'
+    note: 'Dla pewności można też dodać kolejno dla $a = 2, 3, 4, 5, 6$: $1 + 2 + 3 + 4 + 5 = 15$ par.'
+    op: 'Podstawiamy $m = 15$ i $n = 36$ do wzoru na prawdopodobieństwo'
+    why: 'Dzielimy liczbę par sprzyjających przez liczbę wszystkich możliwych par.'
+  - label: 'Krok 3 – Obliczenie prawdopodobieństwa'
+    eq: 'P(a > b) = \frac{15}{36}'
+    op: 'Skracamy ułamek przez $3$'
+    why: 'Dzielimy licznik i mianownik przez $3$, aby otrzymać ułamek nieskracalny.'
+  - eq: 'P(a > b) = \frac{5}{12}'
+result: 'Prawdopodobieństwo, że w pierwszym rzucie wypadnie więcej oczek niż w drugim, wynosi **$\frac{5}{12}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – 4 białe i 2 czarne kule bez zwracania
 prompt: 'W pudełku leżą **4 kule białe** i **2 kule czarne**. Losujemy kolejno dwie kule **bez zwracania**. Oblicz prawdopodobieństwo, że wylosujemy: (a) dwie kule białe, (b) co najmniej jedną kulę czarną.'
 hint: 'Wszystkich kul jest 6, więc bez zwracania mamy $6 \cdot 5 = 30$ par. W podpunkcie (b) zauważ, że „co najmniej jedna czarna” to dokładne dopełnienie zdarzenia „obie białe”!'
-answer: |
-  Wszystkich par bez zwracania: $n = 6 \cdot 5 = 30$.
-  - **(a) Dwie kule białe:** pierwszą białą wybieramy na $4$ sposoby, drugą białą na $3$ sposoby → $4 \cdot 3 = 12$ par. Zatem $P(\text{dwie białe}) = \frac{12}{30} = \frac{2}{5} = 40\%$.
-  - **(b) Co najmniej jedna kula czarna:** to zdarzenie dopełniające do „dwie białe”! Zatem $P(\text{co najmniej jedna czarna}) = 1 - \frac{2}{5} = \frac{3}{5} = 60\%$.
-  *(Kontrola bezpośrednia: biała i czarna $4 \cdot 2 = 8$, czarna i biała $2 \cdot 4 = 8$, dwie czarne $2 \cdot 1 = 2$. Razem $8 + 8 + 2 = 18$ par, a $\frac{18}{30} = \frac{3}{5}$!)*
+intro: 'W pudełku jest razem $4 + 2 = 6$ kul. Pierwszej wylosowanej kuli nie wrzucamy z powrotem.'
+steps:
+  - label: 'Krok 1 – Liczba wszystkich par bez zwracania'
+    eq: 'n = 6 \cdot 5 = 30'
+    op: 'W podpunkcie (a) zliczamy pary z dwiema kulami białymi'
+    why: 'Pierwszą białą wybieramy na $4$ sposoby, a drugą białą spośród $3$ pozostałych białych.'
+  - label: 'Podpunkt (a) – Liczba par z dwiema białymi'
+    eq: 'm = 4 \cdot 3 = 12'
+    op: 'Dzielimy przez wszystkie $30$ par'
+    why: 'Stosujemy klasyczny wzór na prawdopodobieństwo.'
+  - eq: 'P(\text{dwie białe}) = \frac{12}{30}'
+    op: 'Skracamy ułamek przez $6$'
+    why: 'Zarówno $12$, jak i $30$ dzielą się przez $6$.'
+  - eq: 'P(\text{dwie białe}) = \frac{2}{5}'
+    note: 'W procentach to $40\%$.'
+    op: 'W podpunkcie (b) stosujemy zdarzenie dopełniające'
+    why: '„Co najmniej jedna czarna” oznacza po prostu „nie wylosowaliśmy dwóch białych”, więc odejmujemy $\frac{2}{5}$ od $1$.'
+  - label: 'Podpunkt (b) – Co najmniej jedna kula czarna'
+    eq: 'P(\text{co najmniej jedna czarna}) = 1 - \frac{2}{5}'
+    op: 'Odejmujemy ułamek od jedynki ($\frac{5}{5} - \frac{2}{5}$)'
+    why: 'Z pięciu piątych zabieramy dwie i zostają trzy piąte.'
+  - eq: 'P(\text{co najmniej jedna czarna}) = \frac{3}{5}'
+    note: 'W procentach to $60\%$. Kontrola bezpośrednia: biała i czarna ($4 \cdot 2 = 8$), czarna i biała ($2 \cdot 4 = 8$), dwie czarne ($2 \cdot 1 = 2$) – razem $18$ par z $30$, czyli $\frac{18}{30} = \frac{3}{5}$.'
+result: '(a) $P(\text{dwie białe}) = \frac{2}{5}$ ($40\%$), (b) $P(\text{co najmniej jedna czarna}) = \frac{3}{5}$ ($60\%$).'
 ```
 
 ## Sprawdź się
@@ -365,7 +484,18 @@ questions:
         feedback: 'To byłaby szansa samej reszki albo samej liczby parzystej, ale tu muszą zajść oba warunki naraz.'
       - text: '$\frac{1}{12}$'
         feedback: 'To byłaby szansa na reszkę i konkretną jedną liczbę (np. szóstkę). Parzystych jest 3!'
-    explanation: 'Wszystkich wyników jest $2 \cdot 6 = 12$. Sprzyjają $3$ wyniki: $(R, 2)$, $(R, 4)$, $(R, 6)$. Zatem $P = \frac{3}{12} = \frac{1}{4}$.'
+    explanation: |
+      Wszystkich wyników jest $2 \cdot 6 = 12$, a sprzyjają $3$ wyniki: $(R, 2)$, $(R, 4)$ i $(R, 6)$:
+
+      $$
+      P = \frac{3}{12}
+      $$
+
+      Po skróceniu przez $3$:
+
+      $$
+      P = \frac{1}{4}
+      $$
   - question: 'Rzucamy dwa razy symetryczną kostką sześcienną. Jakie jest prawdopodobieństwo, że suma oczek będzie mniejsza lub równa 4?'
     options:
       - text: '$\frac{1}{6}$'
@@ -376,7 +506,18 @@ questions:
         feedback: 'Wypisz wszystkie pary: $(1,1)$, $(1,2)$, $(2,1)$, $(1,3)$, $(2,2)$, $(3,1)$ – razem $6$ par.'
       - text: '$\frac{5}{36}$'
         feedback: 'Sprawdź sumę $4$: są trzy pary $(1,3)$, $(2,2)$ i $(3,1)$, do tego $(1,2)$, $(2,1)$ i $(1,1)$ – razem $6$.'
-    explanation: 'Sumę $\le 4$ dają pary: $(1,1)$ [suma 2], $(1,2),(2,1)$ [suma 3] oraz $(1,3),(2,2),(3,1)$ [suma 4]. Łącznie $6$ par z $36$, czyli $\frac{6}{36} = \frac{1}{6}$.'
+    explanation: |
+      Sumę $\le 4$ dają pary: $(1,1)$ (suma $2$), $(1,2)$ i $(2,1)$ (suma $3$) oraz $(1,3)$, $(2,2)$ i $(3,1)$ (suma $4$). Łącznie to $6$ par z $36$:
+
+      $$
+      P = \frac{6}{36}
+      $$
+
+      Po skróceniu przez $6$:
+
+      $$
+      P = \frac{1}{6}
+      $$
   - question: 'Rzucamy dwa razy symetryczną monetą. Jakie jest prawdopodobieństwo, że wypadnie co najmniej jedna reszka?'
     options:
       - text: '$\frac{3}{4}$'
@@ -387,7 +528,16 @@ questions:
         feedback: 'Wszystkich równie prawdopodobnych wyników są $4$: $(O,O)$, $(O,R)$, $(R,O)$, $(R,R)$.'
       - text: '$\frac{1}{4}$'
         feedback: '$\frac{1}{4}$ to szansa na brak reszki (czyli dwa orły). Odejmij ją od $1$!'
-    explanation: 'Zdarzeniem dopełniającym do „co najmniej jedna reszka” są „dwa orły” ($P = \frac{1}{4}$). Zatem $P = 1 - \frac{1}{4} = \frac{3}{4}$.'
+    explanation: |
+      Zdarzeniem dopełniającym do „co najmniej jedna reszka” są „dwa orły” o szansie $\frac{1}{4}$:
+
+      $$
+      P = 1 - \frac{1}{4}
+      $$
+
+      $$
+      P = \frac{3}{4}
+      $$
   - question: 'W urnie są 2 kule żółte i 3 kule zielone. Losujemy kolejno dwie kule BEZ ZWRACANIA. Jakie jest prawdopodobieństwo wylosowania dwóch kul zielonych?'
     options:
       - text: '$\frac{3}{10}$'
@@ -398,7 +548,18 @@ questions:
         feedback: 'W mianowniku przy losowaniu bez zwracania też jest o jedną kulę mniej w drugim losowaniu: $5 \cdot 4 = 20$.'
       - text: '$\frac{3}{5}$'
         feedback: 'To szansa wylosowania kuli zielonej tylko w pierwszym losowaniu.'
-    explanation: 'Wszystkich par bez zwracania: $5 \cdot 4 = 20$. Dwie zielone: $3 \cdot 2 = 6$. Zatem $P = \frac{6}{20} = \frac{3}{10}$.'
+    explanation: |
+      Wszystkich par bez zwracania jest $5 \cdot 4 = 20$, a par z dwiema zielonymi $3 \cdot 2 = 6$:
+
+      $$
+      P = \frac{6}{20}
+      $$
+
+      Po skróceniu przez $2$:
+
+      $$
+      P = \frac{3}{10}
+      $$
   - question: 'W tej samej urnie (2 kule żółte i 3 kule zielone) losujemy kolejno dwie kule ZE ZWRACANIEM. Jakie jest prawdopodobieństwo wylosowania kul różnych kolorów?'
     options:
       - text: '$\frac{12}{25}$'
@@ -409,7 +570,18 @@ questions:
         feedback: '$\frac{3}{5} = \frac{12}{20}$ to wynik przy losowaniu BEZ zwracania. Tu zwracamy kulę, więc wszystkich par jest $25$.'
       - text: '$\frac{13}{25}$'
         feedback: '$\frac{13}{25}$ to prawdopodobieństwo wylosowania dwóch kul tego samego koloru ($\frac{4 + 9}{25}$).'
-    explanation: 'Wszystkich par ze zwracaniem jest $5 \cdot 5 = 25$. Różne kolory dają układy (żółta, zielona): $2 \cdot 3 = 6$ oraz (zielona, żółta): $3 \cdot 2 = 6$. Razem $\frac{12}{25}$.'
+    explanation: |
+      Wszystkich par ze zwracaniem jest $5 \cdot 5 = 25$. Różne kolory dają układy (żółta, zielona): $2 \cdot 3 = 6$ oraz (zielona, żółta): $3 \cdot 2 = 6$, czyli razem:
+
+      $$
+      m = 6 + 6 = 12
+      $$
+
+      Stąd szukane prawdopodobieństwo:
+
+      $$
+      P = \frac{12}{25}
+      $$
 ```
 
 ## Podsumowanie

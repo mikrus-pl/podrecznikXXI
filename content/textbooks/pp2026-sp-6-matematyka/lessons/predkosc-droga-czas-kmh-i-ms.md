@@ -89,17 +89,60 @@ parts:
     text: 'Najpierw wzór, potem liczby, na końcu wynik z jednostką.'
 ```
 
-1. **Szukasz drogi ($s$)** – znasz prędkość $v$ i czas $t$:
-   Rowerzysta jedzie $18\ \text{km/h}$ przez $2{,}5\ \text{h}$. Skoro w każdą godzinę robi $18\ \text{km}$, to w $2$ godziny zrobi $36\ \text{km}$, a w dodatkowe pół godziny jeszcze $9\ \text{km}$ – po prostu **mnożysz**:
-   $$s = v \cdot t = 18 \cdot 2{,}5 = 45\ \text{km}$$
+```derivation
+title: 'Przykład 1 – Szukasz drogi (s)'
+intro: 'Znasz prędkość $v$ i czas $t$. Rowerzysta jedzie $18\ \text{km/h}$ przez $2{,}5\ \text{h}$. Skoro w każdą godzinę robi $18\ \text{km}$, po prostu mnożymy prędkość przez czas:'
+steps:
+  - label: 'Krok 1 – Zapisanie zależności'
+    eq: 's = v \cdot t'
+    op: 'Podstawiamy prędkość $v = 18\ \text{km/h}$ i czas $t = 2{,}5\ \text{h}$'
+    why: 'Jednostki do siebie pasują ($\text{km/h}$ oraz $\text{h}$), więc możemy od razu wstawić liczby do wzoru.'
+  - label: 'Krok 2 – Podstawienie danych'
+    eq: 's = 18 \cdot 2{,}5'
+    op: 'Rozbijamy $2{,}5\ \text{h}$ na $2\ \text{h}$ i pół godziny ($0{,}5\ \text{h}$)'
+    why: 'W $2$ godziny rowerzysta przejeżdża $36\ \text{km}$, a w dodatkowe pół godziny jeszcze $9\ \text{km}$ – tak najłatwiej policzyć w pamięci.'
+  - label: 'Krok 3 – Obliczenie wyniku'
+    eq: 's = 36 + 9 = 45\ \text{km}'
+result: 'Rowerzysta pokona drogę **$45\ \text{km}$**.'
+```
 
-2. **Szukasz prędkości ($v$)** – znasz drogę $s$ i czas $t$:
-   Pociąg przejechał $240\ \text{km}$ w czasie $3\ \text{h}$. Ile kilometrów przypadało na każdą **jedną** godzinę? **Dzielisz drogę przez czas**:
-   $$v = \frac{s}{t} = \frac{240\ \text{km}}{3\ \text{h}} = 80\ \text{km/h}$$
+```derivation
+title: 'Przykład 2 – Szukasz prędkości (v)'
+intro: 'Znasz drogę $s$ i czas $t$. Pociąg przejechał $240\ \text{km}$ w czasie $3\ \text{h}$. Aby sprawdzić, ile kilometrów przypadało na każdą jedną godzinę, dzielimy drogę przez czas:'
+steps:
+  - label: 'Krok 1 – Zapisanie zależności'
+    eq: 'v = \frac{s}{t}'
+    op: 'Podstawiamy drogę $s = 240\ \text{km}$ i czas $t = 3\ \text{h}$'
+    why: 'Droga jest w kilometrach, a czas w godzinach, więc wynik od razu wyjdzie w $\text{km/h}$.'
+  - label: 'Krok 2 – Podstawienie danych'
+    eq: 'v = \frac{240\ \text{km}}{3\ \text{h}}'
+    op: 'Dzielimy $240$ przez $3$'
+    why: 'Rozdzielamy całą trasę po równo na $3$ jednakowe godziny jazdy.'
+  - label: 'Krok 3 – Obliczenie wyniku'
+    eq: 'v = 80\ \text{km/h}'
+result: 'Pociąg jechał ze średnią prędkością **$80\ \text{km/h}$**.'
+```
 
-3. **Szukasz czasu ($t$)** – znasz drogę $s$ i prędkość $v$:
-   Masz do przejechania $27\ \text{km}$ rowerem z prędkością $18\ \text{km/h}$. Ile godzinnych „porcji” po $18\ \text{km}$ zmieści się w $27\ \text{km}$? **Dzielisz drogę przez prędkość**:
-   $$t = \frac{s}{v} = \frac{27\ \text{km}}{18\ \text{km/h}} = 1{,}5\ \text{h} = 1\ \text{h}\ 30\ \text{min}$$
+```derivation
+title: 'Przykład 3 – Szukasz czasu (t)'
+intro: 'Znasz drogę $s$ i prędkość $v$. Masz do przejechania $27\ \text{km}$ rowerem z prędkością $18\ \text{km/h}$. Sprawdzamy, ile godzinnych „porcji” po $18\ \text{km}$ zmieści się w $27\ \text{km}$:'
+steps:
+  - label: 'Krok 1 – Zapisanie zależności'
+    eq: 't = \frac{s}{v}'
+    op: 'Podstawiamy drogę $s = 27\ \text{km}$ i prędkość $v = 18\ \text{km/h}$'
+    why: 'Dzielenie drogi przez prędkość mówi, ile pełnych godzin i ułamków godziny potrwa przejazd.'
+  - label: 'Krok 2 – Podstawienie danych'
+    eq: 't = \frac{27\ \text{km}}{18\ \text{km/h}}'
+    op: 'Skracamy ułamek $\frac{27}{18}$ przez $9$'
+    why: 'Obie liczby dzielą się przez $9$, więc szybko dostaniemy prosty ułamek.'
+  - label: 'Krok 3 – Wynik w godzinach'
+    eq: 't = \frac{3}{2}\ \text{h} = 1{,}5\ \text{h}'
+    op: 'Zamieniamy pół godziny ($0{,}5\ \text{h}$) na minuty'
+    why: 'Godzina ma $60$ minut, więc połowa godziny to dokładnie $30$ minut.'
+  - label: 'Krok 4 – Zapis w godzinach i minutach'
+    eq: 't = 1\ \text{h}\ 30\ \text{min}'
+result: 'Przejazd zajmie **$1\ \text{h}\ 30\ \text{min}$**.'
+```
 
 ```callout
 kind: uwaga
@@ -195,8 +238,8 @@ kind: zapamietaj
 title: Jak nigdy nie pomylić kierunku zamiany?
 text: |-
   Pomyśl zdroworozsądkowo: w zapisie $\text{km/h}$ liczba jest zawsze **$3{,}6$ razy WIĘKSZA** niż w $\text{m/s}$!
-  - **$\text{m/s} \to \text{km/h}$**: **MNOŻYSZ przez $3{,}6$** (liczba rośnie!), np. $30\ \text{m/s} = 30 \cdot 3{,}6 = \mathbf{108\ \text{km/h}}$.
-  - **$\text{km/h} \to \text{m/s}$**: **DZIELISZ przez $3{,}6$** (liczba maleje!), np. $72\ \text{km/h} = 72 : 3{,}6 = 720 : 36 = \mathbf{20\ \text{m/s}}$.
+  - **$\text{m/s} \to \text{km/h}$**: **MNOŻYSZ przez $3{,}6$** (liczba rośnie!), np. dla $30\ \text{m/s}$ liczymy $30 \cdot 3{,}6 = \mathbf{108\ \text{km/h}}$.
+  - **$\text{km/h} \to \text{m/s}$**: **DZIELISZ przez $3{,}6$** (liczba maleje!), np. dla $72\ \text{km/h}$ liczymy $72 : 3{,}6$, czyli $720 : 36 = \mathbf{20\ \text{m/s}}$.
 ```
 
 ### Złote pary prędkości ze świata wokół nas
@@ -286,31 +329,91 @@ items:
 title: Zadanie 1 – bieg na 100 metrów
 prompt: 'Podczas zawodów szkolnych Filip przebiegł dystans $100\ \text{m}$ w czasie $12{,}5\ \text{s}$. Oblicz jego średnią prędkość: a) w metrach na sekundę ($\text{m/s}$), b) w kilometrach na godzinę ($\text{km/h}$).'
 hint: 'Najpierw podziel drogę ($100\ \text{m}$) przez czas ($12{,}5\ \text{s}$), a potem wynik pomnóż przez $3{,}6$.'
-answer: |-
-  - a) Prędkość w $\text{m/s}$:
-    $$v = \frac{100\ \text{m}}{12{,}5\ \text{s}} = \frac{1000}{125} = \mathbf{8\ \text{m/s}}$$
-    *(Sprawdzenie: $8 \cdot 12{,}5 = 8 \cdot 12 + 8 \cdot 0{,}5 = 96 + 4 = 100\ \text{m}$ – idealnie!)*
-  - b) Zamiana na $\text{km/h}$:
-    $$8 \cdot 3{,}6 = 24 + 4{,}8 = \mathbf{28{,}8\ \text{km/h}}$$
+steps:
+  - label: 'Podpunkt a – Podstawienie danych do wzoru na prędkość'
+    eq: 'v = \frac{100\ \text{m}}{12{,}5\ \text{s}}'
+    op: 'Rozszerzamy ułamek przez $10$, aby pozbyć się przecinka w mianowniku'
+    why: 'Dzielenie liczb całkowitych ($1000 : 125$) jest dużo łatwiejsze niż dzielenie przez ułamek dziesiętny.'
+  - label: 'Podpunkt a – Dzielenie bez przecinka'
+    eq: 'v = \frac{1000}{125}\ \text{m/s}'
+    op: 'Dzielimy $1000$ przez $125$'
+    why: 'W $1000$ mieści się dokładnie $8$ razy po $125$ (bo $8 \cdot 100 = 800$ i $8 \cdot 25 = 200$).'
+  - label: 'Podpunkt a – Prędkość w m/s'
+    eq: 'v = 8\ \text{m/s}'
+    note: 'Sprawdzenie: $8 \cdot 12 = 96$ oraz $8 \cdot 0{,}5 = 4$, razem $96 + 4 = 100\ \text{m}$ – idealnie!'
+  - label: 'Podpunkt b – Zamiana na km/h'
+    text: 'Aby zamienić $\text{m/s}$ na $\text{km/h}$, mnożymy prędkość przez $3{,}6$:'
+    eq: 'v = 8 \cdot 3{,}6\ \text{km/h}'
+    op: 'Rozbijamy mnożenie na $8 \cdot 3$ oraz $8 \cdot 0{,}6$'
+    why: 'Licząc w dwóch małych kawałkach ($24$ oraz $4{,}8$), łatwo policzysz wynik w głowie.'
+  - label: 'Podpunkt b – Prędkość w km/h'
+    eq: 'v = 24 + 4{,}8 = 28{,}8\ \text{km/h}'
+result: 'Średnia prędkość Filipa wynosi: a) **$8\ \text{m/s}$**, b) **$28{,}8\ \text{km/h}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – pociąg i niepełna godzina
 prompt: 'Pociąg pospieszny jedzie ze stałą prędkością $120\ \text{km/h}$. Jaką drogę przejedzie w czasie: a) $45\ \text{minut}$, b) $20\ \text{minut}$, c) $2\ \text{godzin}\ 15\ \text{minut}$?'
 hint: 'Zamień minuty na ułamki godziny: $45\ \text{min} = \frac{3}{4}\ \text{h}$, $20\ \text{min} = \frac{1}{3}\ \text{h}$, $15\ \text{min} = \frac{1}{4}\ \text{h}$.'
-answer: |-
-  - a) $45\ \text{min} = \frac{3}{4}\ \text{h}$: $s = 120 \cdot \frac{3}{4} = 30 \cdot 3 = \mathbf{90\ \text{km}}$.
-  - b) $20\ \text{min} = \frac{1}{3}\ \text{h}$: $s = 120 \cdot \frac{1}{3} = \mathbf{40\ \text{km}}$.
-  - c) $2\ \text{h}\ 15\ \text{min} = 2{,}25\ \text{h}$: w $2\ \text{h}$ pociąg przejedzie $240\ \text{km}$, a w $15\ \text{min}$ ($\frac{1}{4}\ \text{h}$) jeszcze $30\ \text{km}$ – razem $240 + 30 = \mathbf{270\ \text{km}}$.
+steps:
+  - label: 'Podpunkt a – Zamiana 45 minut na ułamek godziny'
+    text: 'Ponieważ prędkość jest w $\text{km/h}$, najpierw zamieniamy czas na godziny:'
+    eq: '45\ \text{min} = \frac{45}{60}\ \text{h} = \frac{3}{4}\ \text{h}'
+    op: 'Mnożymy prędkość $120\ \text{km/h}$ przez $\frac{3}{4}\ \text{h}$'
+    why: 'Szukamy drogi, więc mnożymy prędkość przez czas w zgodnych jednostkach.'
+  - label: 'Podpunkt a – Obliczenie drogi'
+    eq: 's = 120 \cdot \frac{3}{4}'
+    op: 'Skracamy $120$ z mianownikiem $4$ ($120 : 4 = 30$) i mnożymy przez $3$'
+    why: 'Skrócenie przed mnożeniem daje proste liczby w pamięci.'
+  - label: 'Podpunkt a – Wynik'
+    eq: 's = 30 \cdot 3 = 90\ \text{km}'
+  - label: 'Podpunkt b – Zamiana 20 minut na ułamek godziny'
+    eq: '20\ \text{min} = \frac{20}{60}\ \text{h} = \frac{1}{3}\ \text{h}'
+    op: 'Mnożymy prędkość $120\ \text{km/h}$ przez $\frac{1}{3}\ \text{h}$'
+    why: 'Jedna trzecia godziny oznacza jedną trzecią drogi pokonywanej w całą godzinę.'
+  - label: 'Podpunkt b – Wynik'
+    eq: 's = 120 \cdot \frac{1}{3} = 40\ \text{km}'
+  - label: 'Podpunkt c – Rozbicie 2 h 15 min na dwie części'
+    text: 'Zapisujemy $15\ \text{min} = \frac{1}{4}\ \text{h}$ i liczymy oddzielnie drogę w $2$ godziny oraz w $15$ minut:'
+    eq: 's_1 = 120 \cdot 2 = 240\ \text{km}'
+    op: 'Obliczamy jeszcze drogę w dodatkowe $15\ \text{min}$ ($\frac{1}{4}\ \text{h}$)'
+    why: 'Podział czasu na pełne godziny i ułamek godziny pozwala liczyć bez pisemnego mnożenia.'
+  - label: 'Podpunkt c – Droga w 15 minut'
+    eq: 's_2 = 120 \cdot \frac{1}{4} = 30\ \text{km}'
+    op: 'Dodajemy oba odcinki trasy'
+    why: 'Łączna droga to suma drogi z dwóch pełnych godzin i z kwadransa.'
+  - label: 'Podpunkt c – Wynik'
+    eq: 's = 240 + 30 = 270\ \text{km}'
+result: 'Pociąg przejedzie: a) **$90\ \text{km}$**, b) **$40\ \text{km}$**, c) **$270\ \text{km}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – droga hamowania a metry na sekundę
 prompt: 'Samochód jedzie przez obszar zabudowany z prędkością $54\ \text{km/h}$. Ile metrów pokona w ciągu $2\ \text{sekund}$, zanim kierowca zareaguje na przeszkodę? A ile metrów w ciągu $2\ \text{sekund}$ pokona samochód jadący za szybko – z prędkością $90\ \text{km/h}$?'
 hint: 'Zamień obie prędkości na $\text{m/s}$ (podziel przez $3{,}6$), a następnie pomnóż przez $2\ \text{s}$.'
-answer: |-
-  - Przy $54\ \text{km/h}$: $v = 54 : 3{,}6 = 540 : 36 = 15\ \text{m/s}$. W ciągu $2\ \text{s}$ auto przejeżdża $2 \cdot 15 = \mathbf{30\ \text{m}}$!
-  - Przy $90\ \text{km/h}$: $v = 90 : 3{,}6 = 900 : 36 = 25\ \text{m/s}$. W ciągu $2\ \text{s}$ auto przejeżdża aż $2 \cdot 25 = \mathbf{50\ \text{m}}$ (to połowa długości boiska piłkarskiego, zanim jeszcze kierowca naciśnie hamulec!).
+steps:
+  - label: 'Samochód 54 km/h – zamiana prędkości na m/s'
+    text: 'Czas reakcji jest podany w sekundach, więc dzielimy prędkość przez $3{,}6$:'
+    eq: 'v_1 = 54 : 3{,}6'
+    op: 'Przesuwamy przecinek o jedno miejsce w prawo w obu liczbach'
+    why: 'Zamiast dzielić przez $3{,}6$, wygodniej wykonać dzielenie liczb całkowitych $540 : 36$.'
+  - label: 'Samochód 54 km/h – prędkość w m/s'
+    eq: 'v_1 = 540 : 36 = 15\ \text{m/s}'
+    op: 'Mnożymy prędkość przez czas reakcji ($2\ \text{s}$)'
+    why: 'W każdą sekundę auto przejeżdża $15\ \text{m}$, więc w $2$ sekundy pokona dwa razy tyle.'
+  - label: 'Samochód 54 km/h – droga w 2 sekundy'
+    eq: 's_1 = 15 \cdot 2 = 30\ \text{m}'
+  - label: 'Samochód 90 km/h – zamiana prędkości na m/s'
+    eq: 'v_2 = 90 : 3{,}6'
+    op: 'Mnożymy obie liczby przez $10$, aby usunąć przecinek'
+    why: 'Otrzymujemy proste dzielenie $900 : 36$.'
+  - label: 'Samochód 90 km/h – prędkość w m/s'
+    eq: 'v_2 = 900 : 36 = 25\ \text{m/s}'
+    op: 'Mnożymy prędkość przez czas reakcji ($2\ \text{s}$)'
+    why: 'Sprawdzamy, jaki dystans pokona zbyt szybko jadące auto, zanim kierowca w ogóle naciśnie hamulec.'
+  - label: 'Samochód 90 km/h – droga w 2 sekundy'
+    eq: 's_2 = 25 \cdot 2 = 50\ \text{m}'
+result: 'W ciągu $2$ sekund samochód jadący $54\ \text{km/h}$ pokona **$30\ \text{m}$**, a jadący $90\ \text{km/h}$ aż **$50\ \text{m}$** – to połowa długości boiska piłkarskiego, zanim jeszcze kierowca naciśnie hamulec!'
 ```
 
 ## Sprawdź się
@@ -328,7 +431,18 @@ questions:
         feedback: 'Prędkość to droga w $1\ \text{h}$: dzielimy $42 : 2 = 21\ \text{km/h}$.'
       - text: '$24\ \text{km/h}$'
         feedback: 'Sprawdź dzielenie $42 : 2$: połowa z $40$ to $20$, połowa z $2$ to $1$, razem $21$.'
-    explanation: '$v = s : t = 42\ \text{km} : 2\ \text{h} = 21\ \text{km/h}$.'
+    explanation: |
+      Prędkość obliczamy, dzieląc drogę przez czas:
+
+      $$
+      v = \frac{s}{t}
+      $$
+
+      Podstawiamy dane z zadania:
+
+      $$
+      v = \frac{42\ \text{km}}{2\ \text{h}} = 21\ \text{km/h}
+      $$
   - question: 'Ile kilometrów przejedzie samochód w czasie $30\ \text{minut}$, jeśli jedzie ze stałą prędkością $86\ \text{km/h}$?'
     options:
       - text: '$43\ \text{km}$'
@@ -339,7 +453,18 @@ questions:
         feedback: '$172\ \text{km}$ to droga w $2\ \text{godziny}$, a tu mamy tylko pół godziny!'
       - text: '$56\ \text{km}$'
         feedback: 'W pół godziny samochód przejedzie dokładnie połowę z $86\ \text{km}$, czyli $43\ \text{km}$.'
-    explanation: 'Pół godziny to $0{,}5\ \text{h}$, więc $s = 86 \cdot 0{,}5 = 43\ \text{km}$.'
+    explanation: |
+      Najpierw zamieniamy minuty na godziny:
+
+      $$
+      30\ \text{min} = 0{,}5\ \text{h}
+      $$
+
+      Następnie mnożymy prędkość przez czas:
+
+      $$
+      s = 86 \cdot 0{,}5 = 43\ \text{km}
+      $$
   - question: 'Prędkość $15\ \text{m/s}$ po zamianie na $\text{km/h}$ wynosi:'
     options:
       - text: '$54\ \text{km/h}$'
@@ -350,7 +475,18 @@ questions:
         feedback: 'Mnożymy przez $3{,}6$, nie przez $3$! $15 \cdot 3 = 45$, a $15 \cdot 0{,}6 = 9$; razem $54\ \text{km/h}$.'
       - text: '$60\ \text{km/h}$'
         feedback: 'Sprawdź rachunek: $15 \cdot 3{,}6 = 54\ \text{km/h}$.'
-    explanation: '$15\ \text{m/s} = 15 \cdot 3{,}6\ \text{km/h} = 54\ \text{km/h}$.'
+    explanation: |
+      Zamieniając $\text{m/s}$ na $\text{km/h}$, mnożymy przez $3{,}6$:
+
+      $$
+      15 \cdot 3{,}6 = 15 \cdot 3 + 15 \cdot 0{,}6
+      $$
+
+      Dodajemy obie części:
+
+      $$
+      45 + 9 = 54\ \text{km/h}
+      $$
   - question: 'Samochód jedzie z prędkością $72\ \text{km/h}$. Ile metrów przejeżdża w każdą sekundę?'
     options:
       - text: '$20\ \text{m/s}$'
@@ -358,10 +494,21 @@ questions:
       - text: '$259{,}2\ \text{m/s}$'
         feedback: 'Zamiast dzielić przez $3{,}6$, pomnożono! $259\ \text{m/s}$ to prędkość samolotu odrzutowego.'
       - text: '$18\ \text{m/s}$'
-        feedback: '$18\ \text{m/s} = 64{,}8\ \text{km/h}$. Tutaj $72 : 3{,}6 = 720 : 36 = 20\ \text{m/s}$.'
+        feedback: '$18\ \text{m/s} = 64{,}8\ \text{km/h}$. Tutaj dzielimy $720 : 36 = 20\ \text{m/s}$.'
       - text: '$2\ \text{m/s}$'
         feedback: 'Zgubiono zero przy dzieleniu $720 : 36 = 20$!'
-    explanation: '$72 : 3{,}6 = 720 : 36 = 20\ \text{m/s}$.'
+    explanation: |
+      Zamieniając $\text{km/h}$ na $\text{m/s}$, dzielimy przez $3{,}6$:
+
+      $$
+      72 : 3{,}6
+      $$
+
+      Przesuwamy przecinek o jedno miejsce w prawo w obu liczbach:
+
+      $$
+      720 : 36 = 20\ \text{m/s}
+      $$
   - question: 'Pieszy idzie z prędkością $6\ \text{km/h}$. Ile czasu zajmie mu przejście szlaku o długości $15\ \text{km}$?'
     options:
       - text: '$2\ \text{h}\ 30\ \text{min}$'
@@ -372,7 +519,18 @@ questions:
         feedback: 'Zamiast podzielić drogę przez prędkość, pomnożono $15 \cdot 6$.'
       - text: '$3\ \text{h}$'
         feedback: 'W $3\ \text{h}$ pieszy przeszedłby $18\ \text{km}$, a szlak ma $15\ \text{km}$.'
-    explanation: '$t = 15 : 6 = 2{,}5\ \text{h} = 2\ \text{h}\ 30\ \text{min}$.'
+    explanation: |
+      Dzielimy drogę przez prędkość:
+
+      $$
+      t = 15 : 6 = 2{,}5\ \text{h}
+      $$
+
+      Ponieważ $0{,}5\ \text{h}$ to pół godziny ($30\ \text{min}$), zapisujemy wynik w godzinach i minutach:
+
+      $$
+      2{,}5\ \text{h} = 2\ \text{h}\ 30\ \text{min}
+      $$
 ```
 
 ## Podsumowanie

@@ -92,8 +92,32 @@ parts:
 ### Metoda „rąk” (intuicyjna)
 
 Sprawdźmy ją na dwóch przykładach:
-- **Węgiel(IV) i tlen(II):** jeden atom węgla ma $4$ ręce, a każdy atom tlenu ma $2$ ręce. Ile atomów tlenu zajmie wszystkie $4$ ręce węgla? Dokładnie dwa ($2 \cdot 2 = 4$)! Stąd wzór **$\text{CO}_2$**.
-- **Glin(III) i tlen(II):** jeden atom glinu ma $3$ ręce, a tlen $2$. Jedna para nie pasuje ($3 \neq 2$). Szukamy najmniejszej wspólnej wielokrotności dla $3$ i $2$, czyli **$6$**: bierzemy $2$ atomy glinu ($2 \cdot 3 = 6$ rąk) i $3$ atomy tlenu ($3 \cdot 2 = 6$ rąk). Wzór to **$\text{Al}_2\text{O}_3$**.
+- **Węgiel(IV) i tlen(II):** jeden atom węgla ma $4$ ręce, a każdy atom tlenu ma $2$ ręce. Wszystkie $4$ ręce węgla zajmują dokładnie dwa atomy tlenu ($2 \cdot 2 = 4$), stąd wzór **$\text{CO}_2$**.
+
+Gdy jedna liczba nie dzieli się przez drugą (jak dla glinu i tlenu), dobieramy liczbę atomów w kilku prostych krokach:
+
+```derivation
+title: 'Metoda „rąk” – glin(III) i tlen(II)'
+intro: 'Jeden atom glinu ma $3$ ręce, a jeden atom tlenu ma $2$ ręce. Jedna para nie pasuje ($3 \neq 2$), więc szukamy najmniejszej liczby połączeń wspólnej dla obu pierwiastków.'
+steps:
+  - label: 'Krok 1 – Najmniejsza wspólna wielokrotność wartościowości'
+    eq: '\text{NWW}(3, 2) = 6'
+    op: 'Obliczamy, ile atomów glinu i ile atomów tlenu daje po $6$ rąk'
+    why: 'Dzielimy wspólną liczbę połączeń ($6$) osobno przez wartościowość glinu ($3$) i wartościowość tlenu ($2$).'
+  - label: 'Krok 2 – Dobór liczby atomów glinu'
+    eq: '6 : 3 = 2'
+    note: 'Potrzebujemy $2$ atomów glinu ($2 \cdot 3 = 6$ rąk).'
+    op: 'Dobieramy liczbę atomów tlenu'
+    why: 'Każdy atom tlenu daje $2$ ręce, więc liczymy, ile atomów tlenu złoży się na $6$ rąk.'
+  - label: 'Krok 3 – Dobór liczby atomów tlenu'
+    eq: '6 : 2 = 3'
+    note: 'Potrzebujemy $3$ atomów tlenu ($3 \cdot 2 = 6$ rąk).'
+    op: 'Sprawdzamy bilans rąk i zapisujemy wzór'
+    why: 'Gdy łączna liczba rąk pierwszego i drugiego pierwiastka jest równa, wzór jest gotowy.'
+  - label: 'Krok 4 – Bilans rąk'
+    eq: '2 \cdot 3 = 3 \cdot 2'
+result: 'Dwa atomy glinu i trzy atomy tlenu mają po $6$ rąk – otrzymujemy wzór **$\text{Al}_2\text{O}_3$**.'
+```
 
 ### Metoda krzyżowa (szybki skrót rachunkowy)
 
@@ -171,14 +195,57 @@ $$
 (\text{liczba atomów A}) \cdot (\text{wartościowość A}) = (\text{liczba atomów B}) \cdot (\text{wartościowość B})
 $$
 
-Wystarczy podstawić znaną wartościowość tlenu ($\text{II}$) albo wodoru ($\text{I}$) i wyliczyć niewiadomą $x$:
+Wystarczy podstawić znaną wartościowość tlenu ($\text{II}$) albo wodoru ($\text{I}$) i wyliczyć niewiadomą $x$ krok po kroku. Zobacz dwa najważniejsze przykłady:
 
-- **$\text{Na}_2\text{O}$:** tlen ma II ($1$ atom tlenu daje $1 \cdot 2 = 2$ połączenia). Dwa atomy sodu mają łącznie $2$ połączenia: $2 \cdot x = 2 \Rightarrow x = 1$. Sód ma wartościowość **I**.
-- **$\text{Al}_2\text{O}_3$:** $3$ atomy tlenu dają $3 \cdot 2 = 6$ połączeń. Dwa atomy glinu muszą dać $6$: $2 \cdot x = 6 \Rightarrow x = 3$. Glin ma wartościowość **III**.
-- **$\text{CO}_2$:** $2$ atomy tlenu dają $2 \cdot 2 = 4$ połączenia. Jeden atom węgla ma $1 \cdot x = 4 \Rightarrow x = 4$. Węgiel ma wartościowość **IV**.
-- **$\text{SO}_3$:** $3$ atomy tlenu dają $3 \cdot 2 = 6$ połączeń. Jeden atom siarki ma $1 \cdot x = 6 \Rightarrow x = 6$. Siarka ma wartościowość **VI**.
-- **$\text{P}_4\text{O}_{10}$:** $10$ atomów tlenu daje $10 \cdot 2 = 20$ połączeń. Cztery atomy fosforu dają $20$: $4 \cdot x = 20 \Rightarrow x = 5$. Fosfor ma wartościowość **V** (dokładnie tyle samo wychodzi z $\text{P}_2\text{O}_5$: $2 \cdot x = 5 \cdot 2 = 10 \Rightarrow x = 5$).
-- **$\text{NH}_3$:** wodór ma I ($3$ atomy wodoru dają $3 \cdot 1 = 3$ połączenia). Jeden atom azotu ma $1 \cdot x = 3 \Rightarrow x = 3$. Azot ma wartościowość **III**.
+```derivation
+title: 'Wyznaczanie wartościowości glinu w Al₂O₃'
+intro: 'We wzorze $\text{Al}_2\text{O}_3$ mamy $2$ atomy glinu o nieznanej wartościowości $x$ oraz $3$ atomy tlenu o wartościowości II.'
+steps:
+  - label: 'Krok 1 – Zapisanie bilansu połączeń'
+    eq: '2 \cdot x = 3 \cdot 2'
+    op: 'Obliczamy liczbę połączeń wszystkich atomów tlenu'
+    why: 'Trzy atomy tlenu, z których każdy ma $2$ ręce, dają łącznie $6$ połączeń.'
+  - eq: '2 \cdot x = 6'
+    op: 'Dzielimy obie strony równania przez $2$'
+    why: 'Łącznie $6$ połączeń rozkłada się po równo na $2$ atomy glinu.'
+  - eq: 'x = 3'
+result: 'Glin w tlenku $\text{Al}_2\text{O}_3$ ma wartościowość **III**.'
+```
+
+```derivation
+title: 'Wyznaczanie wartościowości fosforu w P₄O₁₀ i P₂O₅'
+intro: 'Sprawdźmy, że zarówno ze wzoru cząsteczkowego $\text{P}_4\text{O}_{10}$, jak i z prostszego wzoru $\text{P}_2\text{O}_5$ wychodzi dokładnie ta sama wartościowość fosforu.'
+steps:
+  - label: 'Dla wzoru $\text{P}_4\text{O}_{10}$ – bilans połączeń'
+    text: 'Cztery atomy fosforu (wartościowość $x$) równoważą dziesięć atomów tlenu (wartościowość II):'
+    eq: '4 \cdot x = 10 \cdot 2'
+    op: 'Mnożymy liczby po prawej stronie'
+    why: 'Dziesięć atomów tlenu daje łącznie $20$ połączeń.'
+  - eq: '4 \cdot x = 20'
+    op: 'Dzielimy obie strony przez $4$'
+    why: 'Dzielimy $20$ połączeń równo między $4$ atomy fosforu.'
+  - eq: 'x = 5'
+    op: 'Sprawdzamy ten sam wynik dla wzoru $\text{P}_2\text{O}_5$'
+    why: 'Stosunek atomów fosforu do tlenu jest taki sam, więc wartościowość również musi wyjść V.'
+  - label: 'Sprawdzenie dla wzoru $\text{P}_2\text{O}_5$'
+    eq: '2 \cdot x = 5 \cdot 2'
+    op: 'Mnożymy $5 \cdot 2$ po prawej stronie'
+    why: 'Pięć atomów tlenu tworzy łącznie $10$ połączeń.'
+  - eq: '2 \cdot x = 10'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Dwa atomy fosforu dzielą się $10$ połączeniami po równo.'
+  - eq: 'x = 5'
+result: 'W obu zapisach ($\text{P}_4\text{O}_{10}$ oraz $\text{P}_2\text{O}_5$) fosfor ma wartościowość **V**.'
+```
+
+Według tego samego schematu błyskawicznie obliczysz wartościowość w innych związkach z tlenem lub wodorem:
+
+| Wzór | Połączenia znanego pierwiastka | Równanie bilansu | Rozwiązanie i wartościowość |
+|---|---|---|---|
+| $\text{Na}_2\text{O}$ | $1$ atom $\text{O}$ (II): $1 \cdot 2 = 2$ | $2 \cdot x = 2$ | $x = 1$ – sód: **I** |
+| $\text{CO}_2$ | $2$ atomy $\text{O}$ (II): $2 \cdot 2 = 4$ | $1 \cdot x = 4$ | $x = 4$ – węgiel: **IV** |
+| $\text{SO}_3$ | $3$ atomy $\text{O}$ (II): $3 \cdot 2 = 6$ | $1 \cdot x = 6$ | $x = 6$ – siarka: **VI** |
+| $\text{NH}_3$ | $3$ atomy $\text{H}$ (I): $3 \cdot 1 = 3$ | $1 \cdot x = 3$ | $x = 3$ – azot: **III** |
 
 ### Sposób B: Z modelu cząsteczki albo ze wzoru strukturalnego (liczenie kresek!)
 
@@ -231,39 +298,45 @@ Spójrz na trzy najważniejsze przykłady:
 
 **1. Kwas azotowy(V) – $\text{HNO}_3$:**
 
-$$\begin{array}{ccccc}
+$$
+\begin{array}{ccccc}
  & & \text{O} & & \\
  & & \parallel & & \\
 \text{H}-\text{O} & - & \text{N} & = & \text{O}
-\end{array}$$
+\end{array}
+$$
 
 Liczymy kreski przy atomie azotu ($\text{N}$): jedna z lewej strony (do $-\text{O}-\text{H}$), dwie do górnego tlenu oraz dwie do prawego tlenu: $1 + 2 + 2 = 5$. Azot ma tu wartościowość **V**! Sprawdź też pozostałe atomy: wodór ma $1$ kreskę (**I**), a każdy z trzech atomów tlenu ma dokładnie $2$ kreski (**II**).
 
 **2. Kwas siarkowy(VI) – $\text{H}_2\text{SO}_4$:**
 
-$$\begin{array}{ccccc}
+$$
+\begin{array}{ccccc}
  & & \text{O} & & \\
  & & \parallel & & \\
 \text{H}-\text{O} & - & \text{S} & - & \text{O}-\text{H} \\
  & & \parallel & & \\
  & & \text{O} & &
-\end{array}$$
+\end{array}
+$$
 
 Liczymy kreski przy środkowym atomie siarki ($\text{S}$): po $1$ z lewej i z prawej strony oraz po $2$ do górnego i dolnego tlenu: $1 + 1 + 2 + 2 = 6$. Siarka ma tu wartościowość **VI**!
 
 **3. Kwas octowy – $\text{CH}_3\text{COOH}$:**
 
-$$\begin{array}{ccccccc}
+$$
+\begin{array}{ccccccc}
  & & \text{H} & & \text{O} & & \\
  & & \vert & & \parallel & & \\
 \text{H} & - & \text{C} & - & \text{C} & - & \text{O}-\text{H} \\
  & & \vert & & & & \\
  & & \text{H} & & & &
-\end{array}$$
+\end{array}
+$$
 
 W kwasie octowym mamy aż **dwa atomy węgla** – policzmy kreski przy obu:
-- lewy atom węgla ($\text{C}$) tworzy $3$ wiązania pojedyncze z wodorami i $1$ wiązanie pojedyncze z drugim węglem: $3 + 1 = 4 \to$ wartościowość **IV**,
-- prawy atom węgla ($\text{C}$) tworzy $1$ wiązanie z lewym węglem, $2$ (wiązanie podwójne) z górnym tlenem i $1$ z tlenem po prawej: $1 + 2 + 1 = 4 \to$ również wartościowość **IV**!
+- lewy atom węgla ($\text{C}$) tworzy $3$ wiązania pojedyncze z wodorami i $1$ wiązanie pojedyncze z drugim węglem: $3 + 1 = 4$, więc ma wartościowość **IV**,
+- prawy atom węgla ($\text{C}$) tworzy $1$ wiązanie z lewym węglem, $2$ (wiązanie podwójne) z górnym tlenem i $1$ z tlenem po prawej: $1 + 2 + 1 = 4$, więc również ma wartościowość **IV**!
 
 ```callout
 kind: uwaga
@@ -285,24 +358,107 @@ pairs:
 ```
 
 ```reveal
-title: Zadanie 1 – od nazwy do wzoru
+title: 'Zadanie 1 – od nazwy do wzoru'
 prompt: 'Zapisz wzory sumaryczne następujących związków dwupierwiastkowych: (a) tlenek potasu, (b) chlorek glinu, (c) tlenek węgla(II), (d) tlenek azotu(III), (e) siarczek magnezu.'
 hint: 'Dla pierwiastków o stałej wartościowości odczytaj ją z układu okresowego (K – I, Mg – II, Al – III, Cl – I, O – II, S w siarczkach – II). Pamiętaj o skracaniu!'
-answer: '**(a)** $\overset{\text{I}}{\text{K}}\overset{\text{II}}{\text{O}} \to \text{K}_2\text{O}$. **(b)** $\overset{\text{III}}{\text{Al}}\overset{\text{I}}{\text{Cl}} \to \text{AlCl}_3$. **(c)** $\overset{\text{II}}{\text{C}}\overset{\text{II}}{\text{O}} \to \text{C}_2\text{O}_2 \to \text{CO}$. **(d)** $\overset{\text{III}}{\text{N}}\overset{\text{II}}{\text{O}} \to \text{N}_2\text{O}_3$. **(e)** $\overset{\text{II}}{\text{Mg}}\overset{\text{II}}{\text{S}} \to \text{Mg}_2\text{S}_2 \to \text{MgS}$.'
+steps:
+  - label: '(a) Tlenek potasu ($\text{K}$ – I, $\text{O}$ – II)'
+    eq: '\overset{\text{I}}{\text{K}}\overset{\text{II}}{\text{O}} \to \text{K}_2\text{O}'
+    note: 'Jedynkę przy tlenie pomijamy; liczby $2$ i $1$ nie wymagają skracania.'
+    op: 'Przechodzimy do chlorku glinu'
+    why: 'Glin leży w grupie 13 (wartościowość III), a chlor w grupie 17 (wartościowość I).'
+  - label: '(b) Chlorek glinu ($\text{Al}$ – III, $\text{Cl}$ – I)'
+    eq: '\overset{\text{III}}{\text{Al}}\overset{\text{I}}{\text{Cl}} \to \text{AlCl}_3'
+    note: 'Jedynkę przy glinie pomijamy.'
+    op: 'Układamy wzór tlenku węgla(II) metodą krzyżową'
+    why: 'Nawias w nazwie podaje wartościowość węgla (II), a tlen ma zawsze wartościowość II.'
+  - label: '(c) Tlenek węgla(II) – zapis na krzyż'
+    eq: '\overset{\text{II}}{\text{C}}\overset{\text{II}}{\text{O}} \to \text{C}_2\text{O}_2'
+    op: 'Skracamy oba indeksy przez $2$ i pomijamy jedynki'
+    why: 'Liczby $2$ i $2$ dzielą się przez $2$, a wzór musi podawać najprostszy stosunek atomów.'
+  - eq: '\text{CO}'
+    op: 'Układamy wzór tlenku azotu(III)'
+    why: 'Azot ma wartościowość III (podaną w nawiasie), a tlen II.'
+  - label: '(d) Tlenek azotu(III) ($\text{N}$ – III, $\text{O}$ – II)'
+    eq: '\overset{\text{III}}{\text{N}}\overset{\text{II}}{\text{O}} \to \text{N}_2\text{O}_3'
+    note: 'Liczby $2$ i $3$ nie mają wspólnego dzielnika większego od $1$, więc wzór zostaje.'
+    op: 'Układamy wzór siarczku magnezu na krzyż'
+    why: 'Magnez (grupa 2) ma wartościowość II i siarka w siarczkach również ma wartościowość II.'
+  - label: '(e) Siarczek magnezu – zapis na krzyż'
+    eq: '\overset{\text{II}}{\text{Mg}}\overset{\text{II}}{\text{S}} \to \text{Mg}_2\text{S}_2'
+    op: 'Skracamy oba indeksy przez $2$ i pomijamy jedynki'
+    why: 'Dzielimy oba indeksy przez wspólny dzielnik $2$, aby uzyskać najprostszy stosunek $1 : 1$.'
+  - eq: '\text{MgS}'
+result: '**(a)** $\text{K}_2\text{O}$, **(b)** $\text{AlCl}_3$, **(c)** $\text{CO}$, **(d)** $\text{N}_2\text{O}_3$, **(e)** $\text{MgS}$.'
 ```
 
 ```reveal
-title: Zadanie 2 – oblicz wartościowość i nazwij związek
+title: 'Zadanie 2 – oblicz wartościowość i nazwij związek'
 prompt: 'Wyznacz wartościowość pierwiastka połączonego z tlenem lub wodorem i podaj poprawne nazwy związków: (a) $\text{SO}_2$, (b) $\text{Fe}_2\text{O}_3$, (c) $\text{CuO}$, (d) $\text{CaO}$, (e) $\text{H}_2\text{S}$.'
 hint: 'Uważaj, w których nazwach trzeba podać wartościowość w nawiasie, a w których absolutnie nie! Żelazo i miedź mają zmienną wartościowość, wapń ma stałą.'
-answer: '**(a)** $\text{SO}_2$: $1 \cdot x = 2 \cdot 2 \Rightarrow x = 4$ (IV) – **tlenek siarki(IV)**. **(b)** $\text{Fe}_2\text{O}_3$: $2 \cdot x = 3 \cdot 2 = 6 \Rightarrow x = 3$ (III) – **tlenek żelaza(III)**. **(c)** $\text{CuO}$: $1 \cdot x = 1 \cdot 2 \Rightarrow x = 2$ (II) – **tlenek miedzi(II)**. **(d)** $\text{CaO}$: wapń ma stałą wartościowość II – **tlenek wapnia** (bez nawiasu!). **(e)** $\text{H}_2\text{S}$: $1 \cdot x = 2 \cdot 1 \Rightarrow x = 2$ (II) – **siarkowodór**.'
+steps:
+  - label: '(a) $\text{SO}_2$ – bilans połączeń'
+    eq: '1 \cdot x = 2 \cdot 2'
+    op: 'Obliczamy prawą stronę równania'
+    why: 'Dwa atomy tlenu (wartościowość II) dają razem $4$ połączenia dla jednego atomu siarki.'
+  - eq: 'x = 4'
+    note: 'Siarka ma zmienną wartościowość (tu **IV**), więc dopisujemy nawias: **tlenek siarki(IV)**.'
+    op: 'Układamy bilans połączeń dla $\text{Fe}_2\text{O}_3$'
+    why: 'Trzy atomy tlenu (II) równoważą łączną liczbę połączeń dwóch atomów żelaza.'
+  - label: '(b) $\text{Fe}_2\text{O}_3$ – bilans połączeń'
+    eq: '2 \cdot x = 3 \cdot 2'
+    op: 'Mnożymy $3 \cdot 2$ po prawej stronie'
+    why: 'Trzy atomy tlenu tworzą razem $6$ połączeń.'
+  - eq: '2 \cdot x = 6'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Łącznie $6$ połączeń rozkłada się równo na $2$ atomy żelaza.'
+  - eq: 'x = 3'
+    note: 'Żelazo ma zmienną wartościowość (tu **III**), więc nazwa to **tlenek żelaza(III)**.'
+    op: 'Przechodzimy do podpunktu (c) $\text{CuO}$'
+    why: 'Jeden atom miedzi łączy się z jednym atomem tlenu o wartościowości II.'
+  - label: '(c) $\text{CuO}$ – bilans połączeń'
+    eq: '1 \cdot x = 1 \cdot 2'
+    op: 'Odczytujemy wartościowość miedzi'
+    why: 'Jeden atom tlenu daje $2$ połączenia; miedź ma zmienną wartościowość, więc w nazwie stawiamy nawias.'
+  - eq: 'x = 2'
+    note: 'Miedź ma wartościowość **II** – nazwa to **tlenek miedzi(II)**.'
+    op: 'Sprawdzamy podpunkt (d) $\text{CaO}$'
+    why: 'Wapń leży w grupie 2 i ma zawsze stałą wartościowość II.'
+  - label: '(d) $\text{CaO}$ – stała wartościowość wapnia'
+    eq: '1 \cdot x = 1 \cdot 2'
+    op: 'Odczytujemy wynik i sprawdzamy regułę nawiasu'
+    why: 'Dla pierwiastków o stałej wartościowości nigdy nie dopisujemy wartościowości w nawiasie.'
+  - eq: 'x = 2'
+    note: 'Nazwa bez nawiasu: **tlenek wapnia**.'
+    op: 'Układamy bilans dla podpunktu (e) $\text{H}_2\text{S}$'
+    why: 'Wodór zawsze ma wartościowość I; dwa atomy wodoru dają razem $2$ połączenia.'
+  - label: '(e) $\text{H}_2\text{S}$ – bilans połączeń z wodorem'
+    eq: '1 \cdot x = 2 \cdot 1'
+    op: 'Obliczamy prawą stronę równania'
+    why: 'Jeden atom siarki przejmuje oba połączenia od dwóch atomów wodoru.'
+  - eq: 'x = 2'
+    note: 'Siarka ma tu wartościowość **II**, a związek ma własną nazwę zwyczajową: **siarkowodór**.'
+result: '**(a)** IV – **tlenek siarki(IV)**; **(b)** III – **tlenek żelaza(III)**; **(c)** II – **tlenek miedzi(II)**; **(d)** II – **tlenek wapnia** (bez nawiasu!); **(e)** II – **siarkowodór**.'
 ```
 
 ```reveal
-title: Zadanie 3 – wartościowość ze wzoru strukturalnego kwasu węglowego
+title: 'Zadanie 3 – wartościowość ze wzoru strukturalnego kwasu węglowego'
 prompt: 'W cząsteczce kwasu węglowego ($\text{H}_2\text{CO}_3$) środkowy atom węgla $\text{C}$ łączy się pojedynczymi wiązaniami z dwiema grupami $-\text{O}-\text{H}$ oraz jednym wiązaniem podwójnym z trzecim atomem tlenu ($=\text{O}$). Jaką wartościowość ma każdy pierwiastek w tej cząsteczce?'
 hint: 'Narysuj ten układ na brudno i policz kreski wokół atomu $\text{C}$, każdego atomu $\text{O}$ i każdego atomu $\text{H}$.'
-answer: 'Środkowy atom węgla $\text{C}$ tworzy dwa wiązania pojedyncze i jedno podwójne: $1 + 1 + 2 = 4$ kreski, więc węgiel ma wartościowość **IV**. Każdy z trzech atomów tlenu tworzy po $2$ kreski (**II**), a każdy z dwóch atomów wodoru po $1$ kresce (**I**).'
+steps:
+  - label: 'Krok 1 – Wzór strukturalny kwasu węglowego ($\text{H}_2\text{CO}_3$)'
+    eq: '\begin{array}{ccccc} & & \text{O} & & \\ & & \parallel & & \\ \text{H}-\text{O} & - & \text{C} & - & \text{O}-\text{H} \end{array}'
+    op: 'Liczymy wszystkie kreski wychodzące ze środkowego atomu węgla'
+    why: 'Każde wiązanie pojedyncze daje $1$ kreskę, a wiązanie podwójne do górnego tlenu daje $2$ kreski.'
+  - label: 'Krok 2 – Wartościowość węgla ($\text{C}$)'
+    eq: '1 + 1 + 2 = 4'
+    note: 'Węgiel tworzy $4$ połączenia, więc ma wartościowość **IV**.'
+    op: 'Sprawdzamy wszystkie atomy tlenu i wodoru'
+    why: 'Kontrola pozostałych atomów potwierdza poprawność wzoru: każdy tlen powinien mieć $2$ kreski, a każdy wodór $1$.'
+  - label: 'Krok 3 – Wartościowość tlenu ($\text{O}$) i wodoru ($\text{H}$)'
+    text: 'Każdy z trzech atomów tlenu ma po $2$ kreski (boczne po dwie pojedyncze: $1 + 1 = 2$, górny jedną podwójną: $2$), a każdy z dwóch atomów wodoru ma po $1$ kresce:'
+    eq: '\text{C: IV}, \qquad \text{O: II}, \qquad \text{H: I}'
+result: 'W kwasie węglowym ($\text{H}_2\text{CO}_3$) węgiel ma wartościowość **IV**, tlen ma wartościowość **II**, a wodór ma wartościowość **I**.'
 ```
 
 ## Sprawdź się
@@ -318,7 +474,18 @@ questions:
         feedback: 'Zastosowano metodę krzyżową, ale zapomniano o skróceniu! Indeksy 2 i 6 dzielą się przez 2.'
       - text: 'SO₆'
         feedback: 'Każdy tlen ma 2 połączenia, więc na 6 rąk siarki wystarczą tylko 3 atomy tlenu (3 · 2 = 6), nie 6!'
-    explanation: 'Metodą krzyżową: S(VI) i O(II) daje S₂O₆, a po obowiązkowym skróceniu przez 2 otrzymujemy SO₃.'
+    explanation: |
+      Stosujemy metodę krzyżową dla siarki(VI) i tlenu(II):
+
+      $$
+      \overset{\text{VI}}{\text{S}}\overset{\text{II}}{\text{O}} \to \text{S}_2\text{O}_6
+      $$
+
+      Oba indeksy dzielą się przez $2$, więc obowiązkowo skracamy wzór i pomijamy jedynkę:
+
+      $$
+      \text{S}_2\text{O}_6 \xrightarrow{:2} \text{SO}_3
+      $$
   - question: 'Która nazwa związku chemicznego jest zapisana W PEŁNI POPRAWNIE?'
     options:
       - text: 'tlenek glinu (Al₂O₃)'
@@ -336,7 +503,24 @@ questions:
         feedback: 'Nie przenoś samej dziesiątki! 10 atomów tlenu daje 20 połączeń, które dzielimy równo na 4 atomy fosforu: 20 : 4 = 5.'
       - text: 'IV'
         feedback: '4 to liczba atomów fosforu we wzorze, a nie jego wartościowość. Oblicz z bilansu: 4 · x = 10 · 2.'
-    explanation: 'Z bilansu połączeń: 4 · x = 10 · 2 = 20, skąd x = 5, czyli fosfor ma wartościowość V.'
+    explanation: |
+      Układamy bilans połączeń dla $4$ atomów fosforu i $10$ atomów tlenu (wartościowość II):
+
+      $$
+      4 \cdot x = 10 \cdot 2
+      $$
+
+      $$
+      4 \cdot x = 20
+      $$
+
+      Dzielimy obie strony przez $4$:
+
+      $$
+      x = 5
+      $$
+
+      Fosfor ma więc wartościowość **V**.
   - question: 'Ile kresek (połączeń) wychodzi z atomu siarki we wzorze strukturalnym kwasu siarkowego(VI) H₂SO₄ i jaka jest tam jej wartościowość?'
     options:
       - text: '6 połączeń – wartościowość VI'
@@ -345,7 +529,14 @@ questions:
         feedback: 'Siarka łączy się z 4 atomami tlenu, ale z dwoma z nich wiązaniami podwójnymi! Policz wszystkie kreski: 1 + 1 + 2 + 2 = 6.'
       - text: '2 połączenia – wartościowość II'
         feedback: 'Dwa połączenia mają atomy tlenu. Środkowy atom siarki w H₂SO₄ tworzy aż 6 połączeń.'
-    explanation: 'W H₂SO₄ siarka tworzy dwa wiązania pojedyncze (do grup -O-H) i dwa podwójne (do =O), łącznie 6 połączeń -> wartościowość VI.'
+    explanation: |
+      W kwasie siarkowym(VI) ($\text{H}_2\text{SO}_4$) siarka tworzy dwa wiązania pojedyncze (do grup $-\text{O}-\text{H}$) i dwa wiązania podwójne (do atomów $=\text{O}$):
+
+      $$
+      1 + 1 + 2 + 2 = 6
+      $$
+
+      Sześć połączeń oznacza wartościowość **VI**.
   - question: 'Jaką wartościowość mają oba atomy węgla w cząsteczce kwasu octowego CH₃COOH?'
     options:
       - text: 'oba mają wartościowość IV'

@@ -74,22 +74,32 @@ $$
 x + y = 30 \qquad \text{oraz} \qquad y = 2x + 3
 $$
 
-I co teraz? Drugie równanie mówi Ci wprost, czym jest $y$: to dokładnie **$2x + 3$**. Wstaw więc zamiast $y$ w pierwszym równaniu wyrażenie $(2x + 3)$!
+I co teraz? Drugie równanie mówi Ci wprost, czym jest $y$: to dokładnie **$2x + 3$**. Wstawiamy to wyrażenie (w nawiasie!) za $y$ do pierwszego równania i rozwiązujemy krok po kroku:
 
-$$
-x + (2x + 3) = 30
-$$
-$$
-3x + 3 = 30 \implies 3x = 27 \implies x = 9
-$$
-
-Skoro znamy już $x = 9$, natychmiast obliczamy drugą liczbę:
-
-$$
-y = 2 \cdot 9 + 3 = 21
-$$
-
-Sprawdzenie obu warunków: suma $9 + 21 = 30$ (zgadza się!), a druga liczba jest o $3$ większa od podwojonej pierwszej, bo $2 \cdot 9 + 3 = 21$ (zgadza się!).
+```derivation
+title: 'Rozwiązanie zagadki o dwóch liczbach metodą podstawiania'
+steps:
+  - label: 'Krok 1 – Podstawienie wyrażenia za y'
+    text: 'W miejsce $y$ w równaniu $x + y = 30$ wstawiamy $(2x + 3)$:'
+    eq: 'x + (2x + 3) = 30'
+    op: 'Opuszczamy nawias i łączymy wyrazy z $x$'
+    why: 'Przed nawiasem stoi plus, a $x + 2x$ daje razem $3x$.'
+  - label: 'Krok 2 – Jedno równanie z jedną niewiadomą'
+    eq: '3x + 3 = 30'
+    op: 'Odejmujemy $3$ od obu stron równania ($\mid -3$)'
+    why: 'Zostawiamy wyraz z niewiadomą sam po lewej stronie.'
+  - eq: '3x = 27'
+    op: 'Dzielimy obie strony przez $3$ ($\mid :3$)'
+    why: 'Wyznaczamy wartość pierwszej liczby $x$.'
+  - label: 'Krok 3 – Pierwsza liczba'
+    eq: 'x = 9'
+    op: 'Wracamy do wzoru $y = 2x + 3$ i wstawiamy $x = 9$'
+    why: 'Znamy już pierwszą liczbę, więc łatwo obliczymy drugą.'
+  - label: 'Krok 4 – Druga liczba i sprawdzenie'
+    eq: 'y = 2 \cdot 9 + 3 = 21'
+    note: 'Sprawdzenie obu warunków: suma $9 + 21 = 30$ (zgadza się!), a podwojona pierwsza liczba powiększona o $3$ to $2 \cdot 9 + 3 = 21$ (zgadza się!).'
+result: 'Szukane liczby to **$9$** oraz **$21$**.'
+```
 
 ```callout
 kind: definicja
@@ -108,25 +118,39 @@ Klasa VII wybrała się do kina. Kupiono razem **$24$ bilety** – część norm
 
 Przejdź krok po kroku przez rozwiązanie za pomocą dwóch liter!
 
-```steps
-title: 'Rozwiązanie zadania o biletach metodą podstawiania'
+```derivation
+title: 'Przykład 1 – Wycieczka do kina metodą podstawiania'
+intro: 'Niech $x$ oznacza liczbę biletów normalnych (po $28\ \text{zł}$), a $y$ – liczbę biletów ulgowych (po $20\ \text{zł}$).'
 steps:
-  - icon: '1️⃣'
-    title: 'Oznacz dwie niewiadome'
-    text: 'Niech $x$ oznacza liczbę biletów normalnych, a $y$ – liczbę biletów ulgowych.'
-  - icon: '2️⃣'
-    title: 'Zapisz dwa proste równania'
-    text: 'Równanie liczby sztuk: $x + y = 24$. Równanie łącznej kwoty: $28x + 20y = 512$.'
-  - icon: '3️⃣'
-    title: 'Wyznacz jedną literę z prostszego równania'
-    text: 'Z pierwszego równania $x + y = 24$ od razu dostajemy $y = 24 - x$.'
-  - icon: '4️⃣'
-    title: 'Podstaw do drugiego równania i rozwiąż'
-    text: 'Wstawiamy $(24 - x)$ za $y$: $28x + 20(24 - x) = 512 \implies 28x + 480 - 20x = 512 \implies 8x = 32 \implies x = 4$.'
-  - icon: '5️⃣'
-    title: 'Oblicz drugą niewiadomą i sprawdź wynik'
-    text: 'Mamy $y = 24 - 4 = 20$. Sprawdzenie: $4 + 20 = 24$ bilety oraz $4 \cdot 28 + 20 \cdot 20 = 112 + 400 = 512\ \text{zł}$!'
-done: 'Kupiono 4 bilety normalne i 20 biletów ulgowych!'
+  - label: 'Krok 1 – Dwa równania z treści zadania'
+    text: 'Łącznie kupiono $24$ bilety za sumę $512\ \text{zł}$:'
+    eq: 'x + y = 24 \qquad \text{oraz} \qquad 28x + 20y = 512'
+    op: 'Z prostszego równania $x + y = 24$ wyznaczamy $y$'
+    why: 'Wyznaczenie $y$ bez współczynnika nie wymaga żadnego dzielenia i daje proste wyrażenie.'
+  - label: 'Krok 2 – Wyznaczenie y'
+    eq: 'y = 24 - x'
+    op: 'Podstawiamy $(24 - x)$ w miejsce $y$ do równania kwoty'
+    why: 'Zamiast dwóch niewiadomych dostajemy jedno równanie z samą literą $x$ – pamiętamy o nawiasie!'
+  - label: 'Krok 3 – Rozwiązanie jednego równania'
+    eq: '28x + 20(24 - x) = 512'
+    op: 'Mnożymy $20$ przez każdy wyraz w nawiasie ($20 \cdot 24 = 480$ i $20 \cdot (-x) = -20x$)'
+    why: 'Pozbywamy się nawiasu, aby móc połączyć wyrazy z $x$.'
+  - eq: '28x + 480 - 20x = 512'
+    op: 'Redukujemy wyrazy z $x$ ($28x - 20x = 8x$)'
+    why: 'Upraszczamy lewą stronę przed przenoszeniem liczby na prawą.'
+  - eq: '8x + 480 = 512'
+    op: 'Odejmujemy $480$ od obu stron ($\mid -480$)'
+    why: 'Oddzielamy $8x$ od wyrazu wolnego ($512 - 480 = 32$).'
+  - eq: '8x = 32'
+    op: 'Dzielimy obie strony przez $8$ ($\mid :8$)'
+    why: 'Wyznaczamy liczbę biletów normalnych.'
+  - eq: 'x = 4'
+    op: 'Wracamy do wzoru $y = 24 - x$ i obliczamy $y$'
+    why: 'Zadanie pyta o oba rodzaje biletów.'
+  - label: 'Krok 4 – Druga niewiadoma i sprawdzenie'
+    eq: 'y = 24 - 4 = 20'
+    note: 'Sprawdzenie: $4 + 20 = 24$ bilety; koszt normalnych to $4 \cdot 28 = 112\ \text{zł}$, a ulgowych $20 \cdot 20 = 400\ \text{zł}$, razem $112 + 400 = 512\ \text{zł}$!'
+result: 'Kupiono **$4$ bilety normalne** i **$20$ biletów ulgowych**.'
 ```
 
 ```callout
@@ -142,25 +166,38 @@ Zobaczmy jeszcze jedno klasyczne zadanie:
 
 > W zagrodzie są kury i króliki. Łącznie mają **$18$ głów** i **$50$ nóg**. Ile w zagrodzie jest kur, a ile królików?
 
-Oznaczmy: $k$ – liczba kur (każda ma $2$ nogi), $r$ – liczba królików (każdy ma $4$ nogi).
-
-$$
-k + r = 18 \qquad \text{oraz} \qquad 2k + 4r = 50
-$$
-
-Z pierwszego równania: $k = 18 - r$. Podstawiamy do drugiego:
-
-$$
-2(18 - r) + 4r = 50
-$$
-$$
-36 - 2r + 4r = 50
-$$
-$$
-2r = 14 \implies r = 7
-$$
-
-Wtedy $k = 18 - 7 = 11$. Sprawdzenie: $11 + 7 = 18$ głów, a nóg jest $11 \cdot 2 + 7 \cdot 4 = 22 + 28 = 50$.
+```derivation
+title: 'Przykład 2 – Kury i króliki w zagrodzie'
+intro: 'Oznaczmy: $k$ – liczba kur (każda ma $2$ nogi), $r$ – liczba królików (każdy ma $4$ nogi).'
+steps:
+  - label: 'Krok 1 – Dwa równania (głowy i nogi)'
+    eq: 'k + r = 18 \qquad \text{oraz} \qquad 2k + 4r = 50'
+    op: 'Z pierwszego równania wyznaczamy $k$'
+    why: 'Odejmujemy $r$ od obu stron, aby łatwo podstawić $k$ do drugiego równania.'
+  - eq: 'k = 18 - r'
+    op: 'Podstawiamy $(18 - r)$ w miejsce $k$ do równania nóg'
+    why: 'Pozbywamy się litery $k$ i dostajemy jedno równanie z niewiadomą $r$.'
+  - label: 'Krok 2 – Rozwiązanie równania z niewiadomą r'
+    eq: '2(18 - r) + 4r = 50'
+    op: 'Wymnażamy nawias przez $2$'
+    why: 'Mnożymy oba wyrazy w środku: $2 \cdot 18 = 36$ oraz $2 \cdot (-r) = -2r$.'
+  - eq: '36 - 2r + 4r = 50'
+    op: 'Łączymy wyrazy z $r$ ($-2r + 4r = 2r$)'
+    why: 'Porządkujemy lewą stronę równania.'
+  - eq: '36 + 2r = 50'
+    op: 'Odejmujemy $36$ od obu stron ($\mid -36$)'
+    why: 'Zostawiamy $2r$ samo po lewej stronie ($50 - 36 = 14$).'
+  - eq: '2r = 14'
+    op: 'Dzielimy obie strony przez $2$ ($\mid :2$)'
+    why: 'Otrzymujemy liczbę królików.'
+  - eq: 'r = 7'
+    op: 'Wracamy do $k = 18 - r$, aby policzyć liczbę kur'
+    why: 'Znamy liczbę królików, więc reszta z $18$ zwierząt to kury.'
+  - label: 'Krok 3 – Liczba kur i sprawdzenie'
+    eq: 'k = 18 - 7 = 11'
+    note: 'Sprawdzenie: $11 + 7 = 18$ głów; kury mają $11 \cdot 2 = 22$ nogi, a króliki $7 \cdot 4 = 28$ nóg – razem $22 + 28 = 50$ nóg!'
+result: 'W zagrodzie jest **$11$ kur** i **$7$ królików**.'
+```
 
 Zatrzymaj się na chwilę i porównaj zadanie o biletach do kina, zadanie o kurach i królikach oraz popularne zadanie o monetach dwuzłotowych i pięciozłotowych!
 
@@ -240,54 +277,92 @@ items:
 title: 'Zadanie 1 – skarbonka z monetami'
 prompt: 'W skarbonce jest $15$ monet – wyłącznie dwuzłotówki i pięciozłotówki. Ich łączna wartość wynosi $54\ \text{zł}$. Ile jest monet każdego rodzaju?'
 hint: 'Zapisz dwa równania: $x + y = 15$ oraz $2x + 5y = 54$, a następnie wyznacz $x = 15 - y$.'
-answer: |-
-  Niech $x$ oznacza liczbę monet $2\ \text{zł}$, a $y$ – liczbę monet $5\ \text{zł}$.
-  $$x + y = 15 \implies x = 15 - y$$
-  $$2x + 5y = 54$$
-
-  Podstawiamy $x = 15 - y$ do drugiego równania:
-  $$2(15 - y) + 5y = 54$$
-  $$30 - 2y + 5y = 54$$
-  $$3y = 24 \implies y = 8$$
-
-  Obliczamy $x$: $x = 15 - 8 = 7$.
-  Sprawdzenie: $7 + 8 = 15$ monet oraz $7 \cdot 2 + 8 \cdot 5 = 14 + 40 = 54\ \text{zł}$.
-  **Odpowiedź:** W skarbonce jest **$7$ dwuzłotówek** i **$8$ pięciozłotówek**.
+intro: 'Niech $x$ oznacza liczbę monet $2\ \text{zł}$, a $y$ – liczbę monet $5\ \text{zł}$.'
+steps:
+  - label: 'Krok 1 – Dwa równania z treści zadania'
+    eq: 'x + y = 15 \qquad \text{oraz} \qquad 2x + 5y = 54'
+    op: 'Z pierwszego równania wyznaczamy $x$'
+    why: 'Wyznaczenie $x = 15 - y$ pozwoli wstawić wyrażenie za $x$ do drugiego równania.'
+  - eq: 'x = 15 - y'
+    op: 'Podstawiamy $(15 - y)$ w miejsce $x$ do równania kwoty'
+    why: 'Zostaje nam jedno równanie z samą niewiadomą $y$ – wstawiamy wyrażenie w nawiasie.'
+  - label: 'Krok 2 – Rozwiązanie równania dla y'
+    eq: '2(15 - y) + 5y = 54'
+    op: 'Wymnażamy nawias przez $2$'
+    why: 'Mnożymy każdy wyraz w nawiasie: $2 \cdot 15 = 30$ oraz $2 \cdot (-y) = -2y$.'
+  - eq: '30 - 2y + 5y = 54'
+    op: 'Łączymy wyrazy podobne ($-2y + 5y = 3y$)'
+    why: 'Porządkujemy lewą stronę równania.'
+  - eq: '30 + 3y = 54'
+    op: 'Odejmujemy $30$ od obu stron ($\mid -30$)'
+    why: 'Oddzielamy $3y$ od liczby $30$ ($54 - 30 = 24$).'
+  - eq: '3y = 24'
+    op: 'Dzielimy obie strony przez $3$ ($\mid :3$)'
+    why: 'Wyznaczamy liczbę pięciozłotówek.'
+  - eq: 'y = 8'
+    op: 'Obliczamy $x$ ze wzoru $x = 15 - y$'
+    why: 'Z $15$ monet dokładnie $8$ to pięciozłotówki, a reszta to dwuzłotówki.'
+  - label: 'Krok 3 – Liczba dwuzłotówek i sprawdzenie'
+    eq: 'x = 15 - 8 = 7'
+    note: 'Sprawdzenie: $7 + 8 = 15$ monet; wartość dwuzłotówek to $7 \cdot 2 = 14\ \text{zł}$, a pięciozłotówek $8 \cdot 5 = 40\ \text{zł}$ – razem $14 + 40 = 54\ \text{zł}$.'
+result: '**Odpowiedź:** W skarbonce jest **$7$ dwuzłotówek** i **$8$ pięciozłotówek**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – kąty przyległe'
 prompt: 'Dwa kąty przyległe mają miary $\alpha$ i $\beta$. Kąt $\beta$ jest o $36^\circ$ większy od kąta $\alpha$. Oblicz miary obu kątów.'
 hint: 'Przypomnij sobie, ile wynosi suma miar kątów przyległych ($\alpha + \beta = 180^\circ$).'
-answer: |-
-  Zapisujemy dwa równania:
-  $$\alpha + \beta = 180^\circ \qquad \text{oraz} \qquad \beta = \alpha + 36^\circ$$
-
-  Podstawiamy drugie równanie do pierwszego:
-  $$\alpha + (\alpha + 36^\circ) = 180^\circ$$
-  $$2\alpha = 144^\circ \implies \alpha = 72^\circ$$
-
-  Wtedy $\beta = 72^\circ + 36^\circ = 108^\circ$.
-  Sprawdzenie: $72^\circ + 108^\circ = 180^\circ$ oraz $108^\circ - 72^\circ = 36^\circ$.
-  **Odpowiedź:** Kąty mają miary **$72^\circ$** oraz **$108^\circ$**.
+steps:
+  - label: 'Krok 1 – Dwa równania dla kątów'
+    eq: '\alpha + \beta = 180^\circ \qquad \text{oraz} \qquad \beta = \alpha + 36^\circ'
+    op: 'Podstawiamy $(\alpha + 36^\circ)$ za $\beta$ do pierwszego równania'
+    why: 'Drugie równanie już wyraża kąt $\beta$ za pomocą $\alpha$, więc możemy je wstawić od razu.'
+  - label: 'Krok 2 – Rozwiązanie równania dla kąta α'
+    eq: '\alpha + (\alpha + 36^\circ) = 180^\circ'
+    op: 'Opuszczamy nawias i łączymy $\alpha + \alpha = 2\alpha$'
+    why: 'Przed nawiasem stoi plus, więc znaki zostają bez zmian.'
+  - eq: '2\alpha + 36^\circ = 180^\circ'
+    op: 'Odejmujemy $36^\circ$ od obu stron ($\mid -36^\circ$)'
+    why: 'Zostawiamy $2\alpha$ samo po lewej stronie ($180^\circ - 36^\circ = 144^\circ$).'
+  - eq: '2\alpha = 144^\circ'
+    op: 'Dzielimy obie strony przez $2$ ($\mid :2$)'
+    why: 'Wyznaczamy miarę mniejszego kąta $\alpha$.'
+  - eq: '\alpha = 72^\circ'
+    op: 'Wracamy do wzoru $\beta = \alpha + 36^\circ$'
+    why: 'Obliczamy miarę drugiego kąta.'
+  - label: 'Krok 3 – Miara kąta β i sprawdzenie'
+    eq: '\beta = 72^\circ + 36^\circ = 108^\circ'
+    note: 'Sprawdzenie: $72^\circ + 108^\circ = 180^\circ$ oraz $108^\circ - 72^\circ = 36^\circ$.'
+result: '**Odpowiedź:** Kąty mają miary **$72^\circ$** oraz **$108^\circ$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – zakupy na targu'
 prompt: 'Kilogram malin jest $2$ razy droższy od kilograma truskawek. Za $3\ \text{kg}$ truskawek i $2\ \text{kg}$ malin zapłacono razem $84\ \text{zł}$. Ile kosztuje kilogram truskawek, a ile kilogram malin?'
 hint: 'Oznacz cenę $1\ \text{kg}$ truskawek przez $t$, a malin przez $m$. Wtedy $m = 2t$ oraz $3t + 2m = 84$.'
-answer: |-
-  Mamy dwa równania:
-  $$m = 2t \qquad \text{oraz} \qquad 3t + 2m = 84$$
-
-  Podstawiamy $m = 2t$ do drugiego równania:
-  $$3t + 2 \cdot (2t) = 84$$
-  $$3t + 4t = 84$$
-  $$7t = 84 \implies t = 12$$
-
-  Cena malin: $m = 2 \cdot 12 = 24$.
-  Sprawdzenie: $3 \cdot 12 + 2 \cdot 24 = 36 + 48 = 84\ \text{zł}$.
-  **Odpowiedź:** Kilogram truskawek kosztuje **$12\ \text{zł}$**, a kilogram malin **$24\ \text{zł}$**.
+intro: 'Niech $t$ oznacza cenę $1\ \text{kg}$ truskawek, a $m$ – cenę $1\ \text{kg}$ malin (w zł).'
+steps:
+  - label: 'Krok 1 – Dwa równania z treści zadania'
+    eq: 'm = 2t \qquad \text{oraz} \qquad 3t + 2m = 84'
+    op: 'Podstawiamy $2t$ za $m$ do drugiego równania'
+    why: 'Zamieniamy cenę malin na dwukrotność ceny truskawek, żeby została jedna niewiadoma $t$.'
+  - label: 'Krok 2 – Rozwiązanie równania dla t'
+    eq: '3t + 2 \cdot (2t) = 84'
+    op: 'Mnożymy $2 \cdot (2t) = 4t$'
+    why: 'Dwa kilogramy malin kosztują tyle samo, co $4\ \text{kg}$ truskawek.'
+  - eq: '3t + 4t = 84'
+    op: 'Łączymy wyrazy podobne ($3t + 4t = 7t$)'
+    why: 'Cały rachunek odpowiada cenie $7\ \text{kg}$ truskawek.'
+  - eq: '7t = 84'
+    op: 'Dzielimy obie strony przez $7$ ($\mid :7$)'
+    why: 'Wyznaczamy cenę $1\ \text{kg}$ truskawek.'
+  - eq: 't = 12'
+    op: 'Obliczamy cenę malin ze wzoru $m = 2t$'
+    why: 'Maliny są dwa razy droższe od truskawek.'
+  - label: 'Krok 3 – Cena malin i sprawdzenie'
+    eq: 'm = 2 \cdot 12 = 24'
+    note: 'Sprawdzenie: $3\ \text{kg}$ truskawek to $3 \cdot 12 = 36\ \text{zł}$, a $2\ \text{kg}$ malin to $2 \cdot 24 = 48\ \text{zł}$ – razem $36 + 48 = 84\ \text{zł}$.'
+result: '**Odpowiedź:** Kilogram truskawek kosztuje **$12\ \text{zł}$**, a kilogram malin **$24\ \text{zł}$**.'
 ```
 
 ## Sprawdź się
@@ -304,7 +379,24 @@ questions:
       - text: '$x + 3 = 20$'
         feedback: 'Zapis $3x$ oznacza $3 \cdot x$, a nie samą liczbę $3$.'
       - text: '$x \cdot 3x = 20$'
-    explanation: 'Wstawiamy $3x$ w miejsce $y$ w równaniu $x + y = 20$, otrzymując $x + 3x = 20$, czyli $4x = 20$, skąd $x = 5$ i $y = 15$.'
+    explanation: |
+      Wstawiamy $3x$ w miejsce $y$ w równaniu $x + y = 20$:
+
+      $$
+      x + 3x = 20
+      $$
+
+      Łączymy wyrazy z $x$ i dzielimy przez $4$:
+
+      $$
+      4x = 20
+      $$
+
+      $$
+      x = 5
+      $$
+
+      Wtedy $y = 3 \cdot 5 = 15$.
   - question: 'Z równania $x + y = 14$ wyznaczono $y = 14 - x$ i podstawiono do równania $5x + 2y = 43$. Który zapis jest poprawny?'
     options:
       - text: '$5x + 2(14 - x) = 43$'
@@ -314,7 +406,26 @@ questions:
       - text: '$5(14 - x) + 2y = 43$'
         feedback: 'Wyraz $14 - x$ jest równy $y$, a nie $x$!'
       - text: '$5x + 14 - x = 43$'
-    explanation: 'Podstawione wyrażenie $14 - x$ bierzemy w nawias: $5x + 2(14 - x) = 43 \implies 5x + 28 - 2x = 43 \implies 3x = 15 \implies x = 5$, $y = 9$.'
+    explanation: |
+      Podstawione wyrażenie $14 - x$ bierzemy w nawias:
+
+      $$
+      5x + 2(14 - x) = 43
+      $$
+
+      Wymnażamy nawias przez $2$:
+
+      $$
+      5x + 28 - 2x = 43
+      $$
+
+      Redukujemy wyrazy z $x$ i odejmujemy $28$ od obu stron:
+
+      $$
+      3x = 15
+      $$
+
+      Dzielimy przez $3$, otrzymując $x = 5$ (wtedy $y = 14 - 5 = 9$).
   - question: 'Suma dwóch liczb wynosi $42$, a ich różnica wynosi $8$ ($x + y = 42$ oraz $x - y = 8$). Jakie to liczby?'
     options:
       - text: '$25$ i $17$'
@@ -324,7 +435,26 @@ questions:
       - text: '$26$ i $16$'
         feedback: 'Ich różnica to $10$, a nie $8$.'
       - text: '$34$ i $8$'
-    explanation: 'Z drugiego równania $x = y + 8$. Podstawiamy do pierwszego: $(y + 8) + y = 42 \implies 2y = 34 \implies y = 17$, skąd $x = 25$.'
+    explanation: |
+      Z drugiego równania wyznaczamy $x = y + 8$ i podstawiamy do pierwszego:
+
+      $$
+      (y + 8) + y = 42
+      $$
+
+      Łączymy wyrazy z $y$ i odejmujemy $8$ od obu stron:
+
+      $$
+      2y = 34
+      $$
+
+      Dzielimy przez $2$:
+
+      $$
+      y = 17
+      $$
+
+      Stąd druga liczba to $x = 17 + 8 = 25$.
   - question: 'W sklepie sprzedano $10$ opakowań herbaty: małe po $6\ \text{zł}$ i duże po $10\ \text{zł}$. Czy łączny utarg za te $10$ opakowań mógł wynieść $75\ \text{zł}$?'
     options:
       - text: 'Nie, bo obie ceny są parzyste, więc łączna kwota musi być parzysta.'
@@ -332,7 +462,7 @@ questions:
       - text: 'Tak, bo $75$ leży między $60$ a $100$.'
         feedback: 'Sprawdź równanie $6x + 10(10 - x) = 75$: wychodzi $-4x = -25$, czyli $x = 6{,}25$ opakowania – to niemożliwe!'
       - text: 'Tak, przy $5$ małych i $5$ dużych opakowaniach.'
-        feedback: '$5 \cdot 6 + 5 \cdot 10 = 30 + 50 = 80\ \text{zł}$, nie $75\ \text{zł}$.'
+        feedback: 'Pięć małych to $30\ \text{zł}$, a pięć dużych to $50\ \text{zł}$ – razem $80\ \text{zł}$, nie $75\ \text{zł}$.'
       - text: 'Nie da się tego ocenić bez znajomości $x$.'
     explanation: 'Wyrażenie $6x + 10y$ dla całkowitych $x, y$ jest zawsze parzyste, więc kwota $75\ \text{zł}$ jest nieosiągalna.'
   - question: 'Które z poniższych zadań ma taką samą strukturę równań jak zadanie o kurach i królikach ($k + r = S$ oraz $2k + 4r = W$)?'

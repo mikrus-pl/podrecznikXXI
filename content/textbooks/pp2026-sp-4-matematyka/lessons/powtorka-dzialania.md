@@ -97,7 +97,7 @@ cards:
   - front: 'dzielenie z resztą'
     back: 'Gdy liczba nie dzieli się równo, zostaje reszta mniejsza od dzielnika. Przykład: $37 : 5 = 7\text{ r. }2$, bo $7 \cdot 5 + 2 = 37$.'
   - front: 'rozdzielność mnożenia'
-    back: 'Trudny czynnik rozbijamy na sumę lub różnicę, np. $6 \cdot 24 = 6 \cdot 20 + 6 \cdot 4 = 120 + 24 = 144$.'
+    back: 'Trudny czynnik rozbijamy na sumę lub różnicę, np. $6 \cdot 24 = 6 \cdot 20 + 6 \cdot 4$, czyli $120 + 24 = 144$.'
   - front: 'porównanie różnicowe'
     back: 'Odpowiada na pytanie „o ile więcej?” lub „o ile mniej?”. Wiąże się z odejmowaniem i dodawaniem.'
   - front: 'porównanie ilorazowe'
@@ -137,10 +137,21 @@ questions:
       - text: '3400'
       - text: '3'
         feedback: 'Dzielenie i mnożenie wykonujemy od lewej do prawej: $(3400 : 100) \cdot 10$.'
-    explanation: 'Najpierw $3400 : 100 = 34$, a potem $34 \cdot 10 = 340$.'
+    explanation: |
+      Dzielenie i mnożenie wykonujemy od lewej do prawej. Najpierw dzielimy przez $100$:
+
+      $$
+      3400 : 100 = 34
+      $$
+
+      Następnie mnożymy wynik przez $10$:
+
+      $$
+      34 \cdot 10 = 340
+      $$
   - question: 'Jak najwygodniej obliczyć $7 \cdot 28$ za pomocą rozdzielności mnożenia?'
     options:
-      - text: '$7 \cdot 20 + 7 \cdot 8 = 140 + 56 = 196$'
+      - text: '$7 \cdot 20 + 7 \cdot 8$, czyli $140 + 56 = 196$'
         correct: true
       - text: '$7 \cdot 20 + 8 = 148$'
         feedback: 'Przez 7 trzeba pomnożyć oba składniki – zarówno 20, jak i 8!'
@@ -157,7 +168,22 @@ questions:
       - text: '682'
       - text: '170'
         feedback: 'Pamiętaj, że dwójka w 23 to 20, a nie 2.'
-    explanation: '$34 \cdot 20 = 680$ oraz $34 \cdot 3 = 102$. Razem: $680 + 102 = 782$.'
+    explanation: |
+      Rozbijamy $23$ na $20 + 3$ i mnożymy osobno:
+
+      $$
+      34 \cdot 20 = 680
+      $$
+
+      $$
+      34 \cdot 3 = 102
+      $$
+
+      Dodajemy oba wyniki:
+
+      $$
+      680 + 102 = 782
+      $$
   - question: 'Na wycieczkę jedzie 50 uczniów. Jeden bus zabiera maksymalnie 8 osób. Ile takich busów trzeba zamówić, aby pojechali wszyscy uczniowie?'
     options:
       - text: '7 busów'
@@ -195,8 +221,25 @@ questions:
       - text: '10'
         feedback: 'Najpierw potęgowanie $3^2 = 9$, a nie $(2 \cdot 3)^2 = 36$.'
       - text: '34'
-        feedback: 'Pamiętaj, że $3^2 = 3 \cdot 3 = 9$, nie $3 \cdot 2 = 6$.'
-    explanation: '$40 - 2 \cdot 9 + 6 = 40 - 18 + 6 = 22 + 6 = 28$.'
+        feedback: 'Pamiętaj, że $3^2$ to $3 \cdot 3 = 9$, a nie $3 \cdot 2 = 6$.'
+    explanation: |
+      Stosujemy kolejność działań. Najpierw obliczamy potęgę ($3^2 = 9$):
+
+      $$
+      40 - 2 \cdot 9 + 6
+      $$
+
+      Następnie wykonujemy mnożenie ($2 \cdot 9 = 18$):
+
+      $$
+      40 - 18 + 6
+      $$
+
+      Odejmowanie i dodawanie wykonujemy od lewej do prawej ($40 - 18 = 22$):
+
+      $$
+      22 + 6 = 28
+      $$
   - question: 'Zaznacz wszystkie zdania prawdziwe.'
     multiple: true
     options:
@@ -216,34 +259,74 @@ questions:
 title: Wyzwanie 1 – tajemnicza liczba z resztą
 prompt: 'Szukamy liczby większej niż 30 i mniejszej niż 40. Przy dzieleniu przez 5 daje resztę 3, a przy dzieleniu przez 2 daje resztę 1. Jaka to liczba?'
 hint: 'Wypisz najpierw liczby między 31 a 39, które dzielone przez 5 dają resztę 3, a potem wybierz tę nieparzystą.'
-answer: 'Liczby podzielne przez 5 to 30 i 35. Po dodaniu reszty 3 dostajemy liczby **33** ($6 \cdot 5 + 3$) oraz **38** ($7 \cdot 5 + 3$). Drugi warunek mówi, że liczba daje resztę 1 przy dzieleniu przez 2, czyli jest **nieparzysta**. Spośród 33 i 38 nieparzysta jest tylko **33**.'
+steps:
+  - label: 'Krok 1 – Liczby między $30$ a $40$ z resztą $3$ z dzielenia przez $5$'
+    text: 'Do wielokrotności piątki ($30$ oraz $35$) dodajemy resztę $3$:'
+    eq: '\begin{aligned} 6 \cdot 5 + 3 &= 33 \\ 7 \cdot 5 + 3 &= 38 \end{aligned}'
+    op: 'Sprawdzamy drugi warunek – reszta $1$ przy dzieleniu przez $2$'
+    why: 'Liczba dająca resztę $1$ przy dzieleniu przez $2$ musi być nieparzysta.'
+  - label: 'Krok 2 – Wybór liczby nieparzystej'
+    text: 'Liczba $38$ jest parzysta ($38 : 2 = 19$ bez reszty), natomiast $33$ jest nieparzysta:'
+    eq: '33 : 2 = 16\text{ r. }1'
+result: 'Tajemnicza liczba to **$33$**.'
 ```
 
 ```reveal
 title: Wyzwanie 2 – znajdź dwa błędy Igora
 prompt: |
-  Igor obliczył wyrażenie $36 : 4 \cdot 3 + 2^3$ w ten sposób:  
-  $36 : 4 \cdot 3 + 2^3 = 36 : 12 + 6 = 3 + 6 = 9$.
+  Igor obliczył wyrażenie $36 : 4 \cdot 3 + 2^3$ w trzech krokach:
+  - najpierw policzył $4 \cdot 3 = 12$ oraz $2^3 = 6$,
+  - potem zapisał $36 : 12 + 6$,
+  - na końcu otrzymał $3 + 6 = 9$.
 
   Znajdź **dwa błędy**, które popełnił Igor, i podaj poprawny wynik.
 hint: 'Sprawdź kolejność dzielenia i mnożenia oraz wartość potęgi $2^3$.'
-answer: |
-  **Błąd 1**: Igor pomnożył $4 \cdot 3$ przed dzieleniem $36 : 4$, a dzielenie i mnożenie wykonuje się **od lewej do prawej**.
+intro: |
+  **Błąd 1:** Igor pomnożył $4 \cdot 3$ przed dzieleniem $36 : 4$, a dzielenie i mnożenie wykonuje się **od lewej do prawej**.
 
-  **Błąd 2**: Igor policzył $2^3$ jako $2 \cdot 3 = 6$, a to $2 \cdot 2 \cdot 2 = 8$.
+  **Błąd 2:** Igor policzył $2^3$ jako $2 \cdot 3 = 6$, a trzecia potęga to $2 \cdot 2 \cdot 2 = 8$.
 
-  **Poprawne rozwiązanie**: $36 : 4 \cdot 3 + 2^3 = 9 \cdot 3 + 8 = 27 + 8 = 35$.
+  Sprawdźmy poprawne obliczenie krok po kroku:
+steps:
+  - label: 'Krok 1 – Wyrażenie wyjściowe'
+    eq: '36 : 4 \cdot 3 + 2^3'
+    op: 'Obliczamy potęgę $2^3 = 8$'
+    why: 'Potęga $2^3$ to $2 \cdot 2 \cdot 2 = 8$, a w kolejności działań potęgowanie wykonujemy przed mnożeniem, dzieleniem i dodawaniem.'
+  - label: 'Krok 2 – Po potęgowaniu'
+    eq: '36 : 4 \cdot 3 + 8'
+    op: 'Wykonujemy dzielenie $36 : 4 = 9$'
+    why: 'Dzielenie i mnożenie są równorzędne, więc liczymy je od lewej do prawej.'
+  - label: 'Krok 3 – Po dzieleniu'
+    eq: '9 \cdot 3 + 8'
+    op: 'Wykonujemy mnożenie $9 \cdot 3 = 27$'
+    why: 'Mnożenie zawsze wykonujemy przed dodawaniem.'
+  - label: 'Krok 4 – Dodawanie na koniec'
+    eq: '27 + 8 = 35'
+result: 'Poprawna wartość wyrażenia wynosi **$35$**.'
 ```
 
 ```reveal
 title: Wyzwanie 3 – dwa sklepy z sokami
 prompt: 'Na klasową uroczystość potrzeba **12 soków**. W sklepie „Jabłuszko” 1 sok kosztuje 5 zł i trwa promocja „3+1 gratis”. W sklepie „Gruszka” 4-pak soków kosztuje 16 zł (bez innych promocji). Gdzie zakup 12 soków wyjdzie taniej i o ile złotych?'
 hint: 'Policz najpierw koszt 4 soków w każdym sklepie, a potem pomnóż przez 3 (bo $3 \cdot 4 = 12$ soków).'
-answer: |
-  - **Sklep „Jabłuszko”**: w promocji „3+1 gratis” za 4 soki płacimy jak za 3, czyli $3 \cdot 5 = 15\text{ zł}$. Za 12 soków (3 zestawy po 4) zapłacimy $3 \cdot 15 = 45\text{ zł}$.
-  - **Sklep „Gruszka”**: 12 soków to 3 czteropaki, czyli $3 \cdot 16 = 48\text{ zł}$.
-
-  Zakup w sklepie **„Jabłuszko”** jest tańszy o **3 zł** ($48 - 45 = 3\text{ zł}$).
+steps:
+  - label: 'Krok 1 – Koszt 4 soków w sklepie „Jabłuszko”'
+    text: 'W promocji „3+1 gratis” za $4$ soki płacimy jak za $3$.'
+    eq: '3 \cdot 5\text{ zł} = 15\text{ zł}'
+    op: 'Mnożymy przez $3$, aby kupić $12$ soków'
+    why: 'Dwanaście soków to dokładnie $3$ zestawy po $4$ soki ($3 \cdot 4 = 12$).'
+  - label: 'Krok 2 – Koszt 12 soków w sklepie „Jabłuszko”'
+    eq: '3 \cdot 15\text{ zł} = 45\text{ zł}'
+    op: 'Obliczamy koszt $12$ soków w sklepie „Gruszka”'
+    why: 'Porównujemy łączny koszt tej samej liczby soków w obu sklepach.'
+  - label: 'Krok 3 – Koszt 12 soków w sklepie „Gruszka”'
+    text: 'Dwanaście soków to $3$ czteropaki po $16\text{ zł}$.'
+    eq: '3 \cdot 16\text{ zł} = 48\text{ zł}'
+    op: 'Odejmujemy mniejszą kwotę od większej'
+    why: 'Różnica pokaże, o ile złotych tańsze są zakupy w tańszym sklepie.'
+  - label: 'Krok 4 – Porównanie obu cen'
+    eq: '48\text{ zł} - 45\text{ zł} = 3\text{ zł}'
+result: 'Zakup w sklepie **„Jabłuszko”** jest tańszy o **$3\text{ zł}$** ($45\text{ zł}$ zamiast $48\text{ zł}$).'
 ```
 
 ## Podsumowanie

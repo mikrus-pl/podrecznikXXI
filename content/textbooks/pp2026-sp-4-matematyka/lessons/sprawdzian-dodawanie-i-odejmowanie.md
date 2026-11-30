@@ -32,11 +32,22 @@ questions:
       - text: '74'
         correct: true
       - text: '76'
-        feedback: 'Policz po kolei: 63 + 29 = 92, a 92 − 18 = 92 − 20 + 2 = 74.'
+        feedback: 'Policz po kolei: najpierw $63 + 29 = 92$, a potem $92 - 18 = 74$.'
       - text: '64'
         feedback: '63 + 29 to 92 (nie 82).'
       - text: '84'
-    explanation: '63 + 29 = 63 + 30 − 1 = 92; następnie 92 − 18 = 92 − 20 + 2 = 74.'
+    explanation: |
+      Liczymy od lewej do prawej. Najpierw dodajemy $29$ jako $30 - 1$:
+
+      $$
+      63 + 30 - 1 = 92
+      $$
+
+      Następnie odejmujemy $18$ jako $20 - 2$:
+
+      $$
+      92 - 20 + 2 = 74
+      $$
   - question: 'Ile wynosi suma 4875 + 2649 obliczona pisemnie?'
     options:
       - text: '7524'
@@ -47,7 +58,17 @@ questions:
         feedback: 'W setkach: 8 + 6 + 1 (z przeniesienia) = 15.'
       - text: '7514'
         feedback: 'W dziesiątkach: 7 + 4 + 1 (z przeniesienia) = 12.'
-    explanation: 'Jedności: 14 (4, +1), dziesiątki: 12 (2, +1), setki: 15 (5, +1), tysiące: 7 → 7524.'
+    explanation: |
+      Dodajemy kolumnami od prawej strony, pamiętając o przeniesieniach:
+
+      - jedności: $5 + 9 = 14$ (zapisujemy $4$, przenosimy $+1$),
+      - dziesiątki: $7 + 4 + 1 = 12$ (zapisujemy $2$, przenosimy $+1$),
+      - setki: $8 + 6 + 1 = 15$ (zapisujemy $5$, przenosimy $+1$),
+      - tysiące: $4 + 2 + 1 = 7$.
+
+      $$
+      4875 + 2649 = 7524
+      $$
   - question: 'Ile wynosi różnica 6004 − 1738?'
     options:
       - text: '4266'
@@ -58,7 +79,17 @@ questions:
         feedback: 'Sprawdź dodawaniem: 4366 + 1738 = 6104 – o 100 za dużo.'
       - text: '4276'
         feedback: 'Sprawdź dodawaniem: 4276 + 1738 = 6014.'
-    explanation: 'Po rozmienieniu: 5T, 9S, 9D, 14J. Odejmujemy: 14 − 8 = 6, 9 − 3 = 6, 9 − 7 = 2, 5 − 1 = 4 → 4266.'
+    explanation: |
+      Rozmieniamy tysiąc przez zera i otrzymujemy $5\text{T}$, $9\text{S}$, $9\text{D}$, $14\text{J}$. Odejmujemy w kolejnych kolumnach:
+
+      - jedności: $14 - 8 = 6$,
+      - dziesiątki: $9 - 3 = 6$,
+      - setki: $9 - 7 = 2$,
+      - tysiące: $5 - 1 = 4$.
+
+      $$
+      6004 - 1738 = 4266
+      $$
   - question: 'Jak najwygodniej obliczyć sumę 273 + 189 + 27 + 111?'
     options:
       - text: '(273 + 27) + (189 + 111) = 300 + 300 = 600'
@@ -69,7 +100,18 @@ questions:
         feedback: '384 + 216 = 600, a pary do 300 dają wynik bez wysiłku.'
       - text: 'Nie wolno zmieniać kolejności składników.'
         feedback: 'Dodawanie jest przemienne i łączne!'
-    explanation: 'Korzystając z przemienności i łączności dodawania, łączymy liczby w pary dające 300: 300 + 300 = 600.'
+    explanation: |
+      Korzystamy z przemienności i łączności dodawania, łącząc składniki w przyjazne pary dające $300$:
+
+      $$
+      (273 + 27) + (189 + 111)
+      $$
+
+      Dodajemy obie pary:
+
+      $$
+      300 + 300 = 600
+      $$
   - question: 'Książka przyrodnicza ma 216 stron – to o 48 stron mniej niż ma album o kosmosie. Ile stron ma album o kosmosie?'
     options:
       - text: '264'
@@ -77,7 +119,7 @@ questions:
       - text: '168'
         feedback: 'Uważaj na szyk zdania! To książka ma mniej stron (216), więc album jest grubszy.'
       - text: '254'
-        feedback: '216 + 48 = 216 + 50 − 2 = 264.'
+        feedback: 'Sprawdź dodawanie: dodajemy $50$ i odejmujemy $2$, więc $216 + 48 = 264$.'
       - text: '262'
     explanation: 'Album ma o 48 stron więcej niż książka: 216 + 48 = 264 strony.'
   - question: 'Jaka liczba kryje się w okienku: 840 − ☐ = 365?'
@@ -125,18 +167,32 @@ prompt: |
   (b) Oblicz to odejmowanie pisemnie w słupku.
   (c) Sprawdź wynik dodawaniem pisemnym i oceń, czy zgadza się z oszacowaniem.
 hint: 'W odejmowaniu pisemnym w kolumnie setek stoi zero – pamiętaj o rozmienieniu z rzędu tysięcy!'
-answer: |
-  **Rozwiązanie wzorcowe:**
-  - **(a) Oszacowanie:** $7015 \approx 7000$, $2869 \approx 3000$. Oszacowany wynik: $7000 - 3000 = 4000$.
-  - **(b) Odejmowanie pisemne $7015 - 2869$:**
-    - Jedności: $5 < 9$, rozmieniamy 1 dziesiątkę → zostaje 0D, mamy 15J; $15 - 9 = 6$.
-    - Dziesiątki: zostało 0D, a w setkach też jest 0S → rozmieniamy 1T (zostaje 6T) na 10S, potem 1S (zostaje 9S) na 10D; $10 - 6 = 4$.
-    - Setki: $9 - 8 = 1$.
-    - Tysiące: $6 - 2 = 4$.
-    - Wynik: **4146**.
-  - **(c) Sprawdzenie dodawaniem:** $4146 + 2869 = 7015$. Zgadza się! Wynik **4146** jest też bardzo bliski oszacowaniu 4000.
-
-  *Sprawdź siebie*: Czy w kolumnie dziesiątek udało się pamiętać, że z 1 dziesiątki zostało 0 przed rozmienieniem z tysięcy?
+steps:
+  - label: 'Podpunkt (a) – Oszacowanie do pełnych tysięcy'
+    text: 'Zaokrąglamy obie liczby: $7015 \approx 7000$ oraz $2869 \approx 3000$.'
+    eq: '7000 - 3000 = 4000'
+    op: 'Przechodzimy do dokładnego odejmowania pisemnego (podpunkt b)'
+    why: 'Oszacowanie ($4000$) od razu podpowiada, w jakiej okolicy powinien leżeć dokładny wynik.'
+  - label: 'Podpunkt (b) – Kolumna jedności'
+    text: 'Ponieważ $5 < 9$, rozmieniamy $1$ dziesiątkę – zostaje $0\text{D}$, a w jednościach mamy $15\text{J}$.'
+    eq: '15 - 9 = 6'
+    op: 'Przechodzimy do kolumny dziesiątek'
+    why: 'W dziesiątkach zostało $0\text{D}$, a musimy odjąć $6\text{D}$, więc trzeba rozmienić z wyższych rzędów.'
+  - label: 'Podpunkt (b) – Kolumna dziesiątek (przez zero w setkach)'
+    text: 'W setkach stoi $0\text{S}$, więc rozmieniamy $1\text{T}$ (zostaje $6\text{T}$) na $10\text{S}$, a potem $1\text{S}$ (zostaje $9\text{S}$) na $10\text{D}$.'
+    eq: '10 - 6 = 4'
+    op: 'Odejmujemy w kolumnach setek i tysięcy'
+    why: 'Po rozmienieniu zostały nam $9\text{S}$ oraz $6\text{T}$.'
+  - label: 'Podpunkt (b) – Setki, tysiące i wynik odejmowania'
+    text: 'W setkach mamy $9 - 8 = 1$, a w tysiącach $6 - 2 = 4$.'
+    eq: '7015 - 2869 = 4146'
+    op: 'Sprawdzamy wynik dodawaniem pisemnym (podpunkt c)'
+    why: 'Dodawanie jest działaniem odwrotnym do odejmowania – jeśli suma da $7015$, obliczenia są bezbłędne.'
+  - label: 'Podpunkt (c) – Sprawdzenie dodawaniem'
+    eq: '4146 + 2869 = 7015'
+    note: 'Zgadza się! Wynik $4146$ jest bardzo bliski oszacowaniu $4000$.'
+result: '(a) Oszacowanie: ok. **$4000$**; (b) dokładna różnica: **$4146$**; (c) sprawdzenie: $4146 + 2869 = 7015$, wynik zgadza się z oszacowaniem.'
+answer: '*Sprawdź siebie*: Czy w kolumnie dziesiątek udało się pamiętać, że z $1$ dziesiątki zostało $0$ przed rozmienieniem z tysięcy?'
 ```
 
 ```reveal
@@ -145,36 +201,66 @@ prompt: |
   (a) Oblicz sprytnie bez słupka: $45 + 178 + 55 + 122$ oraz $600 - 147 - 53$.
   (b) Pola pomyślała pewną liczbę, dodała do niej 36, potem odjęła 19 i otrzymała 82. Jaką liczbę pomyślała Pola? Zapisz sprawdzenie.
 hint: 'W (a) połącz składniki w przyjazne pary, a przy dwóch odejmowaniach odejmij ich sumę. W (b) cofaj maszynę od 82.'
-answer: |
-  **Rozwiązanie wzorcowe:**
-  - **(a)**
-    - $(45 + 55) + (178 + 122) = 100 + 300 = 400$.
-    - $600 - (147 + 53) = 600 - 200 = 400$.
-  - **(b)** Cofamy działania od końca:
-    1. Przed odjęciem 19 było: $82 + 19 = 101$.
-    2. Przed dodaniem 36 było: $101 - 36 = 65$.
-    Pola pomyślała o liczbie **65**.
-    Sprawdzenie od początku: $65 + 36 = 101$, a $101 - 19 = 82$.
-
-  *Sprawdź siebie*: Czy w (b) udało się odwrócić oba znaki we właściwej kolejności (najpierw $+19$, potem $-36$)?
+steps:
+  - label: 'Podpunkt (a) – Pierwszy rachunek (przyjazne pary)'
+    eq: '45 + 178 + 55 + 122'
+    op: 'Łączymy składniki w pary dające pełne setki'
+    why: 'Dodawanie jest przemienne i łączne, więc możemy zamienić kolejność liczb.'
+  - eq: '(45 + 55) + (178 + 122)'
+    op: 'Dodajemy liczby w nawiasach'
+    why: '$45 + 55 = 100$, a $178 + 122 = 300$.'
+  - eq: '100 + 300 = 400'
+  - label: 'Podpunkt (a) – Drugi rachunek (odejmowanie sumy)'
+    eq: '600 - 147 - 53'
+    op: 'Odejmujemy sumę liczb $147$ i $53$'
+    why: 'Zamiast odejmować dwa razy po kawałku, łatwiej dodać $147 + 53 = 200$ i odjąć raz.'
+  - eq: '600 - (147 + 53)'
+    op: 'Obliczamy sumę w nawiasie i odejmujemy od $600$'
+    why: 'Odjęcie pełnej dwusetki od $600$ wykonujemy w sekundę.'
+  - eq: '600 - 200 = 400'
+  - label: 'Podpunkt (b) – Cofamy odjęcie 19'
+    text: 'Cofamy działania od końca – przed odjęciem $19$ liczba była o $19$ większa:'
+    eq: '82 + 19 = 101'
+    op: 'Cofamy dodanie $36$'
+    why: 'Działaniem odwrotnym do dodania $36$ jest odjęcie $36$.'
+  - label: 'Podpunkt (b) – Cofamy dodanie 36'
+    eq: '101 - 36 = 65'
+    op: 'Sprawdzamy wynik od początku'
+    why: 'Podstawienie liczby $65$ do polecenia daje pewność, że nie popełniono błędu w kolejności.'
+  - label: 'Podpunkt (b) – Sprawdzenie'
+    text: 'Dodajemy $36$ ($65 + 36 = 101$), a następnie odejmujemy $19$:'
+    eq: '101 - 19 = 82'
+result: '(a) Oba wyniki są równe **$400$**; (b) Pola pomyślała o liczbie **$65$**.'
+answer: '*Sprawdź siebie*: Czy w (b) udało się odwrócić oba znaki we właściwej kolejności (najpierw $+19$, potem $-36$)?'
 ```
 
 ```reveal
 title: Zadanie 3 – festyn szkolny (zadanie tekstowe z planem)
 prompt: 'Na szkolny festyn upieczono trzy rodzaje babeczek. Babeczek czekoladowych było 145 – to o 28 mniej niż babeczek waniliowych. Babeczek malinowych było o 37 mniej niż waniliowych. Na festynie sprzedano 390 babeczek. Ile babeczek zostało po festynie? Zapisz plan rozwiązania, obliczenia i pełną odpowiedź.'
 hint: 'Uważaj na drugie zdanie! Których babeczek było więcej: czekoladowych czy waniliowych? Narysuj trzy paski!'
-answer: |
-  **Rozwiązanie wzorcowe:**
-  - **Analiza:** czekoladowych (145) było o 28 mniej niż waniliowych → więc **waniliowych było więcej** o 28!
-  - **Plan i obliczenia:**
-    1. Liczba babeczek waniliowych: $145 + 28 = 173$.
-    2. Liczba babeczek malinowych: $173 - 37 = 136$.
-    3. Łączna liczba upieczonych babeczek: $145 + 173 + 136 = 318 + 136 = 454$.
-    4. Liczba babeczek, które zostały: $454 - 390 = 64$.
-  - **Sprawdzenie oszacowaniem:** ok. $150 + 170 + 140 = 460$ babeczek; $460 - 390 = 70$ (blisko 64 – wynik ma sens!).
-  - **Odpowiedź:** Po festynie zostały **64 babeczki**.
-
-  *Sprawdź siebie*: Czy w kroku 1 dodano 28 (zamiast odjąć)? Czy na końcu odjęto sprzedane 390 babeczek?
+steps:
+  - label: 'Krok 1 – Liczba babeczek waniliowych'
+    text: 'Czekoladowych ($145$) było o $28$ mniej niż waniliowych, więc **waniliowych było więcej** o $28$.'
+    eq: '145 + 28 = 173'
+    op: 'Obliczamy liczbę babeczek malinowych'
+    why: 'Malinowych było o $37$ mniej niż waniliowych, więc odejmujemy $37$ od $173$.'
+  - label: 'Krok 2 – Liczba babeczek malinowych'
+    eq: '173 - 37 = 136'
+    op: 'Dodajemy babeczki czekoladowe i waniliowe'
+    why: 'Zliczamy wszystkie upieczone babeczki w dwóch wygodnych krokach.'
+  - label: 'Krok 3 – Suma babeczek czekoladowych i waniliowych'
+    eq: '145 + 173 = 318'
+    op: 'Dodajemy babeczki malinowe'
+    why: 'Otrzymamy łączną liczbę wszystkich babeczek przygotowanych na festyn.'
+  - label: 'Krok 4 – Łączna liczba upieczonych babeczek'
+    eq: '318 + 136 = 454'
+    op: 'Odejmujemy $390$ sprzedanych babeczek'
+    why: 'Różnica wskaże, ile babeczek zostało na stoisku po festynie.'
+  - label: 'Krok 5 – Babeczki, które zostały'
+    eq: '454 - 390 = 64'
+    note: 'Sprawdzenie oszacowaniem: $150 + 170 + 140 = 460$, a $460 - 390 = 70$ (blisko $64$ – wynik ma sens!).'
+result: 'Po festynie zostały **$64$ babeczki**.'
+answer: '*Sprawdź siebie*: Czy w kroku 1 dodano $28$ (zamiast odjąć)? Czy na końcu odjęto sprzedane $390$ babeczek?'
 ```
 
 ## Co warto powtórzyć?

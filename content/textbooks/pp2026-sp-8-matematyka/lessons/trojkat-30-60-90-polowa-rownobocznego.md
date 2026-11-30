@@ -76,10 +76,25 @@ Weź trójkąt równoboczny, w którym każdy bok ma długość **$2a$**, i prze
 
 1. **Przeciwprostokątna** (naprzeciw kąta $90^\circ$) to cały bok trójkąta równobocznego: **$2a$**.
 2. **Krótsza przyprostokątna** (naprzeciw kąta **$30^\circ$**) to dokładnie połowa podstawy: **$a$**.
-3. **Dłuższa przyprostokątna** (naprzeciw kąta **$60^\circ$**) to wysokość $h$ – liczymy ją z twierdzenia Pitagorasa:
-   $$h^2 + a^2 = (2a)^2$$
-   $$h^2 + a^2 = 4a^2$$
-   $$h^2 = 3a^2 \implies h = a\sqrt{3}$$
+3. **Dłuższa przyprostokątna** (naprzeciw kąta **$60^\circ$**) to wysokość $h$ – wyznaczamy ją krok po kroku z twierdzenia Pitagorasa:
+
+```derivation
+title: 'Wyprowadzenie długości boku naprzeciw 60° (wysokości h)'
+intro: 'W połowie trójkąta równobocznego przyprostokątne to $h$ oraz $a$, a przeciwprostokątna ma długość $2a$.'
+steps:
+  - label: 'Krok 1 – Zapis twierdzenia Pitagorasa'
+    eq: 'h^2 + a^2 = (2a)^2'
+    op: 'Podnosimy nawias $(2a)$ do kwadratu'
+    why: 'Kwadrat iloczynu to iloczyn kwadratów: $(2a)^2 = 2^2 \cdot a^2 = 4a^2$.'
+  - eq: 'h^2 + a^2 = 4a^2'
+    op: 'Odejmujemy $a^2$ od obu stron równania'
+    why: 'Chcemy, aby po lewej stronie zostało samo $h^2$.'
+  - eq: 'h^2 = 3a^2'
+    op: 'Wyciągamy pierwiastek kwadratowy z obu stron'
+    why: 'Długości boków są dodatnie ($a > 0$, $h > 0$), więc $\sqrt{3a^2} = a\sqrt{3}$.'
+  - eq: 'h = a\sqrt{3}'
+result: 'Dłuższa przyprostokątna (naprzeciw kąta $60^\circ$) ma długość **$a\sqrt{3}$**.'
+```
 
 Sprawdź, czy kolejność długości zgadza się z wielkością kątów (naprzeciw większego kąta zawsze leży dłuższy bok!):
 - naprzeciw $30^\circ$ $\longrightarrow$ **$a$** (najkrótszy bok),
@@ -98,18 +113,35 @@ W zadaniach możesz dostać długość dowolnego z trzech boków. Niezależnie o
 
 | Co jest dane w zadaniu? | Jak wyznaczyć najkrótszy bok $a$? | Przykład liczbowy |
 | --- | --- | --- |
-| Bok naprzeciw $30^\circ$ ($a$) | Masz go od razu! | $a = 5 \implies$ boki: $5$, $5\sqrt{3}$, $10$ |
-| Przeciwprostokątna ($2a$) | Podziel ją przez $2$ | $2a = 14 \implies a = 7 \implies$ boki: $7$, $7\sqrt{3}$, $14$ |
-| Bok naprzeciw $60^\circ$ z $\sqrt{3}$ ($a\sqrt{3}$) | Po prostu skreśl $\sqrt{3}$ | $a\sqrt{3} = 8\sqrt{3} \implies a = 8 \implies$ boki: $8$, $8\sqrt{3}$, $16$ |
-| Bok naprzeciw $60^\circ$ bez $\sqrt{3}$ ($a\sqrt{3}$) | Podziel przez $\sqrt{3}$ (podziel przez $3$ i dopisz $\sqrt{3}$) | $a\sqrt{3} = 6 \implies a = \frac{6}{\sqrt{3}} = 2\sqrt{3} \implies$ boki: $2\sqrt{3}$, $6$, $4\sqrt{3}$ |
+| Bok naprzeciw $30^\circ$ ($a$) | Masz go od razu! | $a = 5$ → boki: $5$, $5\sqrt{3}$, $10$ |
+| Przeciwprostokątna ($2a$) | Podziel ją przez $2$ | $2a = 14$, więc $a = 7$ → boki: $7$, $7\sqrt{3}$, $14$ |
+| Bok naprzeciw $60^\circ$ z $\sqrt{3}$ ($a\sqrt{3}$) | Po prostu skreśl $\sqrt{3}$ | $a\sqrt{3} = 8\sqrt{3}$, więc $a = 8$ → boki: $8$, $8\sqrt{3}$, $16$ |
+| Bok naprzeciw $60^\circ$ bez $\sqrt{3}$ ($a\sqrt{3}$) | Podziel przez $\sqrt{3}$ (podziel przez $3$ i dopisz $\sqrt{3}$) | $a\sqrt{3} = 6$, więc $a = 2\sqrt{3}$ → boki: $2\sqrt{3}$, $6$, $4\sqrt{3}$ |
 
-Sprawdźmy ostatni wiersz, który bywa najbardziej podchwytliwy! Skoro $a\sqrt{3} = 6$, to:
+Sprawdźmy ostatni wiersz, który bywa najbardziej podchwytliwy!
 
-$$
-a = \frac{6}{\sqrt{3}} = \frac{6\sqrt{3}}{\sqrt{3} \cdot \sqrt{3}} = \frac{6\sqrt{3}}{3} = 2\sqrt{3}
-$$
-
-Wtedy przeciwprostokątna to $2a = 4\sqrt{3}$. Sprawdźmy z twierdzenia Pitagorasa: $(2\sqrt{3})^2 + 6^2 = 12 + 36 = 48$ oraz $(4\sqrt{3})^2 = 16 \cdot 3 = 48$. Wszystko się zgadza!
+```derivation
+title: 'Przykład – bok naprzeciw 60° bez pierwiastka (a√3 = 6)'
+intro: 'Wyznaczamy najkrótszy bok $a$ oraz przeciwprostokątną $2a$, gdy bok naprzeciw kąta $60^\circ$ ma długość $6$.'
+steps:
+  - label: 'Krok 1 – Równanie na najkrótszy bok a'
+    eq: 'a\sqrt{3} = 6'
+    op: 'Dzielimy obie strony przez $\sqrt{3}$'
+    why: 'Chcemy wyznaczyć sam bok $a$ leżący naprzeciw kąta $30^\circ$.'
+  - eq: 'a = \frac{6}{\sqrt{3}}'
+    op: 'Usuwamy niewymierność z mianownika (mnożymy licznik i mianownik przez $\sqrt{3}$)'
+    why: 'W mianowniku dostajemy zwykłą liczbę całkowitą: $\sqrt{3} \cdot \sqrt{3} = 3$.'
+  - eq: 'a = \frac{6\sqrt{3}}{3}'
+    op: 'Skracamy ułamek przez $3$'
+    why: '$6 : 3 = 2$, więc otrzymujemy prostą postać długości najkrótszego boku.'
+  - eq: 'a = 2\sqrt{3}'
+    op: 'Obliczamy przeciwprostokątną $2a$'
+    why: 'Przeciwprostokątna jest dwa razy dłuższa od boku naprzeciw $30^\circ$.'
+  - label: 'Krok 2 – Przeciwprostokątna'
+    eq: '2a = 4\sqrt{3}'
+    note: 'Sprawdzenie z twierdzenia Pitagorasa: $(2\sqrt{3})^2 + 6^2 = 12 + 36 = 48$ oraz $(4\sqrt{3})^2 = 48$. Wszystko się zgadza!'
+result: 'Boki tego trójkąta mają długości **$2\sqrt{3}$**, **$6$** oraz **$4\sqrt{3}$**.'
+```
 
 ```callout
 kind: uwaga
@@ -196,16 +228,55 @@ text: 'Dla każdego trójkąta równobocznego o boku długości $a$: wysokość 
 
 ### Przykład 1 – wprost ze wzoru
 
-Oblicz wysokość i pole trójkąta równobocznego o boku $a = 8\ \text{cm}$.
-- Wysokość: $h = \frac{8\sqrt{3}}{2} = 4\sqrt{3}\ \text{cm}$.
-- Pole: $P = \frac{8^2\sqrt{3}}{4} = \frac{64\sqrt{3}}{4} = 16\sqrt{3}\ \text{cm}^2$.
+```derivation
+title: 'Przykład 1 – Wysokość i pole trójkąta równobocznego o boku 8 cm'
+intro: 'Obliczamy wysokość $h$ i pole $P$ trójkąta równobocznego o boku $a = 8\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Wysokość trójkąta równobocznego'
+    eq: 'h = \frac{8\sqrt{3}}{2}'
+    op: 'Dzielimy $8$ przez $2$'
+    why: 'Skracamy licznik i mianownik ułamka przez $2$.'
+  - eq: 'h = 4\sqrt{3}\ \text{cm}'
+    op: 'Podstawiamy $a = 8\ \text{cm}$ do wzoru na pole $P = \frac{a^2\sqrt{3}}{4}$'
+    why: 'Znając bok trójkąta równobocznego, jego pole obliczamy bezpośrednio ze wzoru.'
+  - label: 'Krok 2 – Pole trójkąta równobocznego'
+    eq: 'P = \frac{8^2\sqrt{3}}{4}'
+    op: 'Podnosimy $8$ do kwadratu ($8^2 = 64$)'
+    why: 'Potęgowanie zawsze wykonujemy przed dzieleniem.'
+  - eq: 'P = \frac{64\sqrt{3}}{4}'
+    op: 'Skracamy ułamek przez $4$'
+    why: '$64 : 4 = 16$, więc dostajemy wynik w najprostszej postaci.'
+  - eq: 'P = 16\sqrt{3}\ \text{cm}^2'
+result: 'Wysokość wynosi **$4\sqrt{3}\ \text{cm}$**, a pole **$16\sqrt{3}\ \text{cm}^2$**.'
+```
 
 ### Przykład 2 – zadanie odwrotne (znasz wysokość)
 
-Wysokość trójkąta równobocznego wynosi $h = 5\sqrt{3}\ \text{cm}$. Oblicz jego obwód i pole.
-- Porównujemy: $\frac{a\sqrt{3}}{2} = 5\sqrt{3}$. Skreślamy $\sqrt{3}$: $\frac{a}{2} = 5$, czyli **$a = 10\ \text{cm}$**.
-- Obwód: $3 \cdot 10 = 30\ \text{cm}$.
-- Pole: $P = \frac{10^2\sqrt{3}}{4} = \frac{100\sqrt{3}}{4} = 25\sqrt{3}\ \text{cm}^2$.
+```derivation
+title: 'Przykład 2 – Obwód i pole trójkąta równobocznego o wysokości 5√3 cm'
+intro: 'Wysokość trójkąta równobocznego wynosi $h = 5\sqrt{3}\ \text{cm}$. Najpierw wyznaczamy jego bok $a$, a potem obwód i pole.'
+steps:
+  - label: 'Krok 1 – Zapis równania ze wzoru na wysokość'
+    eq: '\frac{a\sqrt{3}}{2} = 5\sqrt{3}'
+    op: 'Dzielimy obie strony przez $\sqrt{3}$'
+    why: 'Po obu stronach stoi ten sam czynnik $\sqrt{3}$, więc możemy go skreślić.'
+  - eq: '\frac{a}{2} = 5'
+    op: 'Mnożymy obie strony przez $2$'
+    why: 'Pozbywamy się mianownika $2$ i dostajemy długość boku $a$.'
+  - eq: 'a = 10\ \text{cm}'
+    op: 'Obliczamy obwód trójkąta równobocznego ($Ob = 3a$)'
+    why: 'Wszystkie trzy boki są równe, więc mnożymy bok przez $3$.'
+  - label: 'Krok 2 – Obwód trójkąta'
+    eq: 'Ob = 3 \cdot 10 = 30\ \text{cm}'
+    op: 'Obliczamy pole ze wzoru $P = \frac{a^2\sqrt{3}}{4}$'
+    why: 'Podstawiamy wyznaczoną długość boku $a = 10\ \text{cm}$.'
+  - label: 'Krok 3 – Pole trójkąta'
+    eq: 'P = \frac{10^2\sqrt{3}}{4}'
+    op: 'Obliczamy $10^2 = 100$ i dzielimy przez $4$'
+    why: '$100 : 4 = 25$.'
+  - eq: 'P = 25\sqrt{3}\ \text{cm}^2'
+result: 'Bok trójkąta ma długość **$10\ \text{cm}$**, obwód wynosi **$30\ \text{cm}$**, a pole **$25\sqrt{3}\ \text{cm}^2$**.'
+```
 
 ```callout
 kind: ciekawostka
@@ -229,21 +300,64 @@ pairs:
 title: Zadanie 1 – romb o kącie ostrym 60°
 prompt: 'Romb ma bok długości $10\ \text{cm}$, a jego kąt ostry wynosi $60^\circ$. Oblicz wysokość oraz pole tego rombu.'
 hint: 'Opuść wysokość z górnego wierzchołka na dolną podstawę. Powstanie trójkąt 30°–60°–90°, w którym bok rombu ($10\ \text{cm}$) jest przeciwprostokątną!'
-answer: 'W odciętym trójkącie $30^\circ$–$60^\circ$–$90^\circ$ przeciwprostokątna wynosi $10\ \text{cm}$. Bok naprzeciw $30^\circ$ ma połowę tej długości, czyli $5\ \text{cm}$, a wysokość rombu (leżąca naprzeciw $60^\circ$) wynosi **$h = 5\sqrt{3}\ \text{cm}$**. Pole rombu: $P = a \cdot h = 10 \cdot 5\sqrt{3} = 50\sqrt{3}\ \text{cm}^2$. (Można też zauważyć, że krótsza przekątna dzieli ten romb na dwa trójkąty równoboczne o boku $10\ \text{cm}$: $2 \cdot \frac{100\sqrt{3}}{4} = 50\sqrt{3}\ \text{cm}^2$!)'
+steps:
+  - label: 'Krok 1 – Wysokość rombu z trójkąta 30°–60°–90°'
+    text: 'Opuszczona wysokość odcina trójkąt prostokątny o przeciwprostokątnej $10\ \text{cm}$. Bok naprzeciw $30^\circ$ ma jej połowę ($5\ \text{cm}$), a wysokość leży naprzeciw $60^\circ$, więc jest $\sqrt{3}$ razy dłuższa:'
+    eq: 'h = 5\sqrt{3}\ \text{cm}'
+    op: 'Podstawiamy bok $a = 10\ \text{cm}$ i wysokość $h = 5\sqrt{3}\ \text{cm}$ do wzoru $P = a \cdot h$'
+    why: 'Romb jest równoległobokiem, więc jego pole to iloczyn długości boku i opuszczonej na niego wysokości.'
+  - label: 'Krok 2 – Pole rombu'
+    eq: 'P = 10 \cdot 5\sqrt{3}'
+    op: 'Mnożymy $10$ przez $5$'
+    why: 'Mnożymy liczby przed pierwiastkiem, a $\sqrt{3}$ przepisujemy bez zmian.'
+  - eq: 'P = 50\sqrt{3}\ \text{cm}^2'
+    note: 'Inny sposób: krótsza przekątna dzieli ten romb na dwa trójkąty równoboczne o boku $10\ \text{cm}$ (każdy o polu $25\sqrt{3}\ \text{cm}^2$), czyli razem $50\sqrt{3}\ \text{cm}^2$!'
+result: 'Wysokość rombu wynosi **$5\sqrt{3}\ \text{cm}$**, a jego pole **$50\sqrt{3}\ \text{cm}^2$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – gdy wysokość równobocznego nie ma pierwiastka
 prompt: 'Trójkąt równoboczny ma wysokość równą $9\ \text{cm}$. Oblicz długość boku oraz pole tego trójkąta.'
 hint: 'Podstaw $h = 9$ do wzoru $\frac{a\sqrt{3}}{2} = 9$, pomnóż obie strony przez $2$, a potem podziel przez $\sqrt{3}$ i usuń niewymierność z mianownika.'
-answer: 'Mamy $\frac{a\sqrt{3}}{2} = 9 \implies a\sqrt{3} = 18 \implies a = \frac{18}{\sqrt{3}} = \frac{18\sqrt{3}}{3} = 6\sqrt{3}\ \text{cm}$. Sprawdźmy wysokość: $\frac{6\sqrt{3} \cdot \sqrt{3}}{2} = \frac{18}{2} = 9\ \text{cm}$ – zgadza się! Pole: $P = \frac{1}{2} \cdot a \cdot h = \frac{1}{2} \cdot 6\sqrt{3} \cdot 9 = 27\sqrt{3}\ \text{cm}^2$.'
+steps:
+  - label: 'Krok 1 – Zapis równania ze wzoru na wysokość'
+    eq: '\frac{a\sqrt{3}}{2} = 9'
+    op: 'Mnożymy obie strony przez $2$'
+    why: 'Pozbywamy się ułamka po lewej stronie równania.'
+  - eq: 'a\sqrt{3} = 18'
+    op: 'Dzielimy obie strony przez $\sqrt{3}$'
+    why: 'Wyznaczamy szukaną długość boku $a$.'
+  - eq: 'a = \frac{18}{\sqrt{3}}'
+    op: 'Usuwamy niewymierność z mianownika (mnożymy górę i dół przez $\sqrt{3}$)'
+    why: 'W mianowniku dostajemy zwykłą liczbę całkowitą $\sqrt{3} \cdot \sqrt{3} = 3$.'
+  - eq: 'a = \frac{18\sqrt{3}}{3}'
+    op: 'Skracamy ułamek przez $3$'
+    why: '$18 : 3 = 6$, co daje prostą postać długości boku.'
+  - eq: 'a = 6\sqrt{3}\ \text{cm}'
+    note: 'Sprawdzenie: wysokość dla boku $6\sqrt{3}$ to $\frac{6\sqrt{3} \cdot \sqrt{3}}{2} = \frac{18}{2} = 9\ \text{cm}$ – zgadza się!'
+    op: 'Obliczamy pole trójkąta ze zwykłego wzoru $P = \frac{1}{2} \cdot a \cdot h$'
+    why: 'Znamy już zarówno bok $a = 6\sqrt{3}\ \text{cm}$, jak i wysokość $h = 9\ \text{cm}$, więc ten wzór jest tu najprostszy.'
+  - label: 'Krok 2 – Pole trójkąta'
+    eq: 'P = \frac{1}{2} \cdot 6\sqrt{3} \cdot 9'
+    op: 'Dzielimy $6$ przez $2$ i mnożymy przez $9$'
+    why: 'Połowa z $6\sqrt{3}$ to $3\sqrt{3}$, a $3 \cdot 9 = 27$.'
+  - eq: 'P = 27\sqrt{3}\ \text{cm}^2'
+result: 'Bok trójkąta ma długość **$6\sqrt{3}\ \text{cm}$**, a jego pole wynosi **$27\sqrt{3}\ \text{cm}^2$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – zjeżdżalnia pod kątem 30°
 prompt: 'Prosta zjeżdżalnia na placu zabaw ma długość ślizgu $6\ \text{m}$ i jest nachylona do poziomego podłoża pod kątem $30^\circ$. Na jakiej wysokości nad ziemią znajduje się jej szczyt oraz jak długi cień rzuca na ziemię (w pionie z góry)?'
 hint: 'Ślizg zjeżdżalni to przeciwprostokątna ($6\ \text{m}$), a wysokość podestu leży dokładnie naprzeciw kąta $30^\circ$!'
-answer: 'Wysokość leży naprzeciw kąta $30^\circ$, więc jest równa połowie długości ślizgu: **$h = 6 : 2 = 3\ \text{m}$**. Odcinek poziomy pod zjeżdżalnią (cień rzucany pionowo z góry) leży naprzeciw $60^\circ$, więc wynosi **$3\sqrt{3}\ \text{m} \approx 5{,}2\ \text{m}$**.'
+steps:
+  - label: 'Krok 1 – Wysokość podestu (naprzeciw 30°)'
+    text: 'Długość ślizgu ($6\ \text{m}$) jest przeciwprostokątną, a wysokość leży naprzeciw kąta $30^\circ$, więc stanowi jej połowę:'
+    eq: 'h = 6 : 2 = 3\ \text{m}'
+    op: 'Wyznaczamy długość cienia na ziemi (bok naprzeciw 60°)'
+    why: 'Poziomy odcinek pod zjeżdżalnią leży naprzeciw kąta $60^\circ$, więc jest $\sqrt{3}$ razy dłuższy od wysokości.'
+  - label: 'Krok 2 – Długość cienia (odcinek poziomy)'
+    eq: 'd = 3\sqrt{3}\ \text{m} \approx 5{,}2\ \text{m}'
+result: 'Szczyt zjeżdżalni znajduje się na wysokości **$3\ \text{m}$**, a cień rzucany pionowo z góry ma długość **$3\sqrt{3}\ \text{m} \approx 5{,}2\ \text{m}$**.'
 ```
 
 ## Sprawdź się
@@ -283,7 +397,18 @@ questions:
         feedback: '$25\sqrt{3}\ \text{cm}^2$ to pole tego trójkąta, a nie jego wysokość.'
       - text: '$5\sqrt{2}\ \text{cm}$'
         feedback: 'W trójkącie równobocznym występuje $\sqrt{3}$, nie $\sqrt{2}$.'
-    explanation: 'Podstawiamy $a = 10$ do wzoru $h = \frac{a\sqrt{3}}{2} = \frac{10\sqrt{3}}{2} = 5\sqrt{3}\ \text{cm}$.'
+    explanation: |
+      Podstawiamy bok $a = 10\ \text{cm}$ do wzoru $h = \frac{a\sqrt{3}}{2}$:
+
+      $$
+      h = \frac{10\sqrt{3}}{2}
+      $$
+
+      Skracamy ułamek przez $2$:
+
+      $$
+      h = 5\sqrt{3}\ \text{cm}
+      $$
   - question: 'Ile wynosi pole trójkąta równobocznego o boku $6\ \text{cm}$?'
     options:
       - text: '$9\sqrt{3}\ \text{cm}^2$'
@@ -294,7 +419,16 @@ questions:
         feedback: '$3\sqrt{3}\ \text{cm}$ to wysokość tego trójkąta, a nie pole!'
       - text: '$36\sqrt{3}\ \text{cm}^2$'
         feedback: 'Zapomniano podzielić przez $4$: $6^2 = 36$, ale $P = \frac{36\sqrt{3}}{4} = 9\sqrt{3}\ \text{cm}^2$.'
-    explanation: 'Ze wzoru $P = \frac{a^2\sqrt{3}}{4} = \frac{6^2\sqrt{3}}{4} = \frac{36\sqrt{3}}{4} = 9\sqrt{3}\ \text{cm}^2$.'
+    explanation: |
+      Podstawiamy $a = 6\ \text{cm}$ do wzoru $P = \frac{a^2\sqrt{3}}{4}$:
+
+      $$
+      P = \frac{6^2\sqrt{3}}{4}
+      $$
+
+      $$
+      P = \frac{36\sqrt{3}}{4} = 9\sqrt{3}\ \text{cm}^2
+      $$
   - question: 'W trójkącie $30^\circ$–$60^\circ$–$90^\circ$ bok leżący naprzeciwko kąta $60^\circ$ ma długość $12\ \text{cm}$. Jaką długość ma najkrótszy bok tego trójkąta?'
     options:
       - text: '$4\sqrt{3}\ \text{cm}$'
@@ -305,7 +439,22 @@ questions:
         feedback: 'Najkrótszy bok musi być krótszy od boku $12\ \text{cm}$ – dzielimy przez $\sqrt{3}$, nie mnożymy.'
       - text: '$6\sqrt{3}\ \text{cm}$'
         feedback: 'Sprawdź: $(6\sqrt{3}) \cdot \sqrt{3} = 18 \neq 12$.'
-    explanation: 'Mamy $a\sqrt{3} = 12$, więc $a = \frac{12}{\sqrt{3}} = \frac{12\sqrt{3}}{3} = 4\sqrt{3}\ \text{cm}$.'
+    explanation: |
+      Bok naprzeciw $60^\circ$ ma postać $a\sqrt{3}$, więc zapisujemy równanie:
+
+      $$
+      a\sqrt{3} = 12
+      $$
+
+      Dzielimy przez $\sqrt{3}$ i usuwamy niewymierność z mianownika:
+
+      $$
+      a = \frac{12}{\sqrt{3}} = \frac{12\sqrt{3}}{3}
+      $$
+
+      $$
+      a = 4\sqrt{3}\ \text{cm}
+      $$
 ```
 
 ## Podsumowanie

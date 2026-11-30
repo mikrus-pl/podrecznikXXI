@@ -136,7 +136,22 @@ questions:
       - text: '$285\text{ zł}$'
         feedback: 'Obniżka wynosi $15\%$, czyli $45\text{ zł}$, a nie $15\text{ zł}$!'
       - text: '$245\text{ zł}$'
-    explanation: '$10\%$ z $300\text{ zł} = 30\text{ zł}$, $5\% = 15\text{ zł}$, więc rabat to $45\text{ zł}$. Nowa cena: $300 - 45 = 255\text{ zł}$.'
+    explanation: |
+      Liczymy $15\%$ metodą klocków ($10\%$ oraz $5\%$):
+
+      $$
+      10\% \text{ z } 300\text{ zł} = 30\text{ zł}
+      $$
+
+      $$
+      5\% \text{ z } 300\text{ zł} = 15\text{ zł}
+      $$
+
+      Dodajemy oba klocki ($30 + 15 = 45\text{ zł}$) i odejmujemy rabat od starej ceny:
+
+      $$
+      300\text{ zł} - 45\text{ zł} = 255\text{ zł}
+      $$
   - question: 'Bilet do muzeum kosztuje $16\text{ zł}$, a wypożyczenie audioprzewodnika dla całej rodziny kosztuje jednorazowo $10\text{ zł}$. Ile zapłaci rodzina licząca $n = 4$ osoby według wyrażenia $16n + 10$?'
     options:
       - text: '$74\text{ zł}$'
@@ -145,7 +160,16 @@ questions:
         feedback: 'Najpierw pomnóż $16 \cdot 4$, a dopiero potem dodaj $10\text{ zł}$ (pamiętaj o kolejności działań!).'
       - text: '$30\text{ zł}$'
       - text: '$64\text{ zł}$'
-    explanation: 'Podstawiamy $n = 4$: $16 \cdot 4 + 10 = 64 + 10 = 74\text{ zł}$.'
+    explanation: |
+      Podstawiamy $n = 4$ i najpierw wykonujemy mnożenie:
+
+      $$
+      16 \cdot 4 + 10
+      $$
+
+      $$
+      64 + 10 = 74\text{ zł}
+      $$
   - question: 'Która liczba jest rozwiązaniem równania $5x - 9 = 26$?'
     options:
       - text: '$x = 7$'
@@ -155,7 +179,20 @@ questions:
       - text: '$x = 35$'
         feedback: '$35$ to wartość $5x$ – podziel jeszcze obie strony przez $5$.'
       - text: '$x = 5$'
-    explanation: 'Dodajemy $9$: $5x = 35$. Dzielimy przez $5$: $x = 7$. Sprawdzenie: $5 \cdot 7 - 9 = 35 - 9 = 26$.'
+    explanation: |
+      Dodajemy $9$ do obu stron równania:
+
+      $$
+      5x = 35
+      $$
+
+      Dzielimy obie strony przez $5$:
+
+      $$
+      x = 7
+      $$
+
+      Sprawdzenie: $5 \cdot 7 = 35$, a $35 - 9 = 26$ ($L = P$).
   - question: 'Filip kupił 3 jednakowe komiksy i zakładkę za $4\text{ zł}$. Zapłacił w sumie $49\text{ zł}$. Które równanie pozwala obliczyć cenę $x$ jednego komiksu?'
     options:
       - text: '$3x + 4 = 49$'
@@ -173,7 +210,18 @@ questions:
         feedback: 'Nie wolno mnożyć $\text{km/h}$ przez minuty! Zamień $15\text{ min}$ na $\frac{1}{4}$ godziny.'
       - text: '$3\text{ km}$'
       - text: '$10\text{ km}$'
-    explanation: '$15\text{ min} = \frac{1}{4}\text{ h}$, więc droga wynosi $20 \cdot \frac{1}{4} = 5\text{ km}$.'
+    explanation: |
+      Najpierw zamieniamy minuty na ułamek godziny:
+
+      $$
+      15\text{ min} = \frac{1}{4}\text{ h}
+      $$
+
+      Obliczamy drogę ze wzoru $s = v \cdot t$:
+
+      $$
+      s = 20 \cdot \frac{1}{4} = 5\text{ km}
+      $$
   - question: 'Pies biegnie po parku ze stałą prędkością $8\text{ m/s}$. Ile sekund zajmie mu przebiegnięcie alejki o długości $120\text{ m}$?'
     options:
       - text: '$15\text{ sekund}$'
@@ -191,7 +239,18 @@ questions:
         feedback: 'Przelicz $15\text{ m/s}$ na $\text{km/h}$: $15 \cdot 3{,}6 = 54\text{ km/h}$, czyli więcej niż $50\text{ km/h}$!'
       - text: '$10\text{ m/s}$'
       - text: '$45\text{ km/h}$'
-    explanation: 'Zamieniamy wszystko na $\text{km/h}$: $10\text{ m/s} = 36\text{ km/h}$, natomiast $15\text{ m/s} = 15 \cdot 3{,}6 = 54\text{ km/h}$, więc $15\text{ m/s}$ jest największą prędkością.'
+    explanation: |
+      Zamieniamy obie prędkości podane w $\text{m/s}$ na $\text{km/h}$ (mnożąc przez $3{,}6$):
+
+      $$
+      10\text{ m/s} = 36\text{ km/h}
+      $$
+
+      $$
+      15\text{ m/s} = 15 \cdot 3{,}6 = 54\text{ km/h}
+      $$
+
+      Porównujemy wszystkie prędkości ($54 > 50 > 45 > 36$), więc największa to $15\text{ m/s}$.
 ```
 
 ## Wyzwania na myślenie
@@ -202,40 +261,92 @@ Spróbuj rozwiązać poniższe zadania samodzielnie na kartce, zanim odsłonisz 
 title: Wyzwanie 1 – rabat procentowy i równanie w jednym paragonie
 prompt: 'Maja kupiła plecak, który początkowo kosztował 150 zł, ale był przeceniony o 20%. Dodatkowo wzięła 3 jednakowe piórniki. Cały rachunek przy kasie wyniósł 174 zł. Ile kosztował jeden piórnik?'
 hint: 'Najpierw oblicz cenę plecaka po rabacie 20%, a potem ułóż równanie z niewiadomą $x$ oznaczającą cenę jednego piórnika.'
-answer: |-
-  **Krok 1 – cena plecaka po rabacie:**
-  - $10\%$ ze $150\text{ zł} = 15\text{ zł}$, więc $20\% = 30\text{ zł}$.
-  - Cena plecaka po obniżce: $150 - 30 = 120\text{ zł}$.
-
-  **Krok 2 – równanie na cenę piórnika ($x$):**
-  - $3x + 120 = 174$
-  - Odejmujemy $120$ z obu stron: $3x = 54$.
-  - Dzielimy przez $3$: $x = 18$.
-
-  **Sprawdzenie:** $3 \cdot 18 + 120 = 54 + 120 = 174\text{ zł}$.
-
-  **Odpowiedź:** Jeden piórnik kosztował **18 zł**.
+steps:
+  - label: 'Krok 1 – Obliczenie rabatu $20\%$ metodą klocków'
+    text: 'Najpierw liczymy $10\%$ ze $150\text{ zł}$, czyli $150 : 10 = 15\text{ zł}$, a potem mnożymy przez $2$.'
+    eq: '2 \cdot 15\text{ zł} = 30\text{ zł}'
+    op: 'Odejmujemy rabat od starej ceny plecaka'
+    why: 'Obniżka o $20\%$ zmniejsza cenę plecaka o $30\text{ zł}$.'
+  - label: 'Krok 2 – Cena plecaka po obniżce'
+    eq: '150\text{ zł} - 30\text{ zł} = 120\text{ zł}'
+    op: 'Układamy równanie z niewiadomą $x$ (ceną jednego piórnika)'
+    why: 'Trzy piórniki po $x\text{ zł}$ i plecak za $120\text{ zł}$ dały razem rachunek $174\text{ zł}$.'
+  - label: 'Krok 3 – Równanie opisujące zakupy'
+    eq: '3x + 120 = 174'
+    op: 'Odejmujemy $120$ od obu stron równania'
+    why: 'Na wadze szalkowej zdejmujemy cenę plecaka z obu stron, żeby po lewej zostało samo $3x$.'
+  - label: 'Krok 4 – Koszt samych trzech piórników'
+    eq: '3x = 54'
+    op: 'Dzielimy obie strony przez $3$'
+    why: 'Skoro $3$ jednakowe piórniki kosztowały $54\text{ zł}$, dzielenie przez $3$ da cenę jednego piórnika.'
+  - label: 'Krok 5 – Cena jednego piórnika'
+    eq: 'x = 18'
+    note: 'Sprawdzenie: $3 \cdot 18 = 54$, a $54 + 120 = 174\text{ zł}$ ($L = P$). Zgadza się!'
+result: 'Jeden piórnik kosztował **$18\text{ zł}$**.'
 ```
 
 ```reveal
 title: Wyzwanie 2 – procenty na trasie rowerowej
 prompt: 'Kacper i Lena zaplanowali wycieczkę rowerową o długości 40 km. Przejechali już 75% całej trasy ze stałą prędkością 15 km/h. a) Ile kilometrów przejechali i ile godzin dotąd jechali? b) Pozostały odcinek jest z górki, więc pokonają go z prędkością 20 km/h. Ile minut zajmie im dokończenie trasy?'
 hint: 'Pamiętaj, że $75\%$ to trzy czwarte trasy, a na koniec zamień ułamek godziny na minuty!'
-answer: |-
-  - a) $25\%$ z $40\text{ km} = 40 : 4 = 10\text{ km}$, więc $75\%$ to $3 \cdot 10 = 30\text{ km}$. Czas dotychczasowej jazdy: $t = 30 : 15 = 2\text{ godziny}$.
-  - b) Do końca trasy zostało $40 - 30 = 10\text{ km}$ (czyli pozostałe $25\%$). Przy prędkości $20\text{ km/h}$ zajmie to $t = 10 : 20 = \frac{1}{2}\text{ h} = 30\text{ minut}$.
-
-  **Odpowiedź:** Przejechali **30 km** w czasie **2 godzin**, a dokończenie trasy zajmie im **30 minut**.
+steps:
+  - label: 'Podpunkt a) – Ćwierć całej trasy ($25\%$)'
+    text: 'Dzielimy długość całej trasy przez $4$, aby wyznaczyć $25\%$.'
+    eq: '40\text{ km} : 4 = 10\text{ km}'
+    op: 'Mnożymy przez $3$, aby obliczyć $75\%$ trasy'
+    why: 'Skoro $75\%$ to trzy czwarte trasy, potrzebujemy trzech takich kawałków po $10\text{ km}$.'
+  - label: 'Podpunkt a) – Przejechany dystans ($75\%$)'
+    eq: 's_1 = 3 \cdot 10\text{ km} = 30\text{ km}'
+    op: 'Dzielimy przejechaną drogę przez prędkość ($15\text{ km/h}$)'
+    why: 'Ze wzoru $t = s : v$ wyznaczamy czas dotychczasowej jazdy w godzinach.'
+  - label: 'Podpunkt a) – Czas dotychczasowej jazdy'
+    eq: 't_1 = 30 : 15 = 2\text{ h}'
+    op: 'Obliczamy, ile kilometrów zostało do końca trasy (podpunkt b)'
+    why: 'Odejmujemy przejechane $30\text{ km}$ od całej wycieczki o długości $40\text{ km}$.'
+  - label: 'Podpunkt b) – Pozostały odcinek trasy'
+    eq: 's_2 = 40\text{ km} - 30\text{ km} = 10\text{ km}'
+    op: 'Dzielimy pozostałą drogę przez prędkość $20\text{ km/h}$'
+    why: 'Z górki jadą szybciej, więc obliczamy czas jako iloraz drogi i nowej prędkości.'
+  - label: 'Podpunkt b) – Czas dokończenia trasy w godzinach'
+    eq: 't_2 = 10 : 20 = \frac{1}{2}\text{ h}'
+    op: 'Zamieniamy pół godziny na minuty'
+    why: 'W pytaniu proszono o czas w minutach, a $1\text{ h} = 60\text{ min}$.'
+  - label: 'Podpunkt b) – Czas dokończenia trasy w minutach'
+    eq: 't_2 = \frac{1}{2} \cdot 60\text{ min} = 30\text{ min}'
+result: 'a) Przejechali **$30\text{ km}$** w czasie **$2\text{ godzin}$**. b) Dokończenie trasy zajmie im **$30\text{ minut}$**.'
 ```
 
 ```reveal
 title: Wyzwanie 3 – znajdź i napraw trzy podchwytliwe błędy!
 prompt: 'W zeszycie treningowym pojawiły się trzy błędne rozwiązania. Wskaż, na czym polega pomyłka w każdym przykładzie, i zapisz poprawne obliczenie: a) „Obniżka o $25\%$ ze $120\text{ zł}$: $120 - 25 = 95\text{ zł}$.” b) „Rozwiązanie równania $2x + 4 = 16$: dzielę przez $2$ i mam $x + 4 = 8$, czyli $x = 4$.” c) „Rowerzysta jedzie $12\text{ km/h}$ przez $30\text{ min}$, więc przejechał $12 \cdot 30 = 360\text{ km}$.”'
 hint: 'W a) odróżnij procenty od złotówek, w b) sprawdź wynik podstawieniem $L = P$, a w c) spójrz na jednostki czasu!'
-answer: |-
-  - a) **Błąd:** odjęto $25\text{ zł}$ zamiast $25\%$! Poprawnie: $25\%$ ze $120\text{ zł}$ to ćwierć, czyli $120 : 4 = 30\text{ zł}$. Nowa cena po obniżce to $120 - 30 = \mathbf{90\text{ zł}}$.
-  - b) **Błąd:** przy dzieleniu przez $2$ zapomniano podzielić także liczbę $4$ (sprawdzenie: $2 \cdot 4 + 4 = 12 \neq 16$). Najbezpieczniej najpierw odjąć $4$ od obu stron: $2x = 12$, a potem podzielić przez $2$: $\mathbf{x = 6}$ ($L = 2 \cdot 6 + 4 = 16 = P$).
-  - c) **Błąd:** pomnożono $\text{km/h}$ przez minuty bez zamiany jednostek! Poprawnie: $30\text{ min} = 0{,}5\text{ h}$, więc droga wynosi $12 \cdot 0{,}5 = \mathbf{6\text{ km}}$.
+steps:
+  - label: 'Podpunkt a) – Naprawa błędu z obniżką $25\%$'
+    text: '**Błąd:** odjęto $25\text{ zł}$ zamiast $25\%$! Najpierw obliczamy ćwierć ceny ($25\% = \frac{1}{4}$).'
+    eq: '120\text{ zł} : 4 = 30\text{ zł}'
+    op: 'Odejmujemy kwotę rabatu ($30\text{ zł}$) od starej ceny'
+    why: 'Obniżka wynosi $30\text{ zł}$, więc cena po rabacie to $120\text{ zł} - 30\text{ zł}$.'
+  - label: 'Podpunkt a) – Poprawna cena po obniżce'
+    eq: '120\text{ zł} - 30\text{ zł} = 90\text{ zł}'
+    op: 'Sprawdzamy równanie z podpunktu b)'
+    why: 'W zeszycie przy dzieleniu przez $2$ zapomniano podzielić liczbę $4$ (dla $x = 4$ lewa strona daje $2 \cdot 4 + 4 = 12 \neq 16$).'
+  - label: 'Podpunkt b) – Równanie wyjściowe'
+    eq: '2x + 4 = 16'
+    op: 'Odejmujemy $4$ od obu stron równania'
+    why: 'Najbezpieczniej najpierw usunąć $+4$, żeby po lewej stronie zostało samo $2x$.'
+  - label: 'Podpunkt b) – Po odjęciu $4$'
+    eq: '2x = 12'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Wyznaczamy wartość niewiadomej $x$.'
+  - label: 'Podpunkt b) – Poprawne rozwiązanie równania'
+    eq: 'x = 6'
+    note: 'Sprawdzenie: $2 \cdot 6 + 4 = 16$, czyli $L = P$.'
+    op: 'Naprawiamy błąd z jednostkami czasu w podpunkcie c)'
+    why: 'W zeszycie pomnożono $\text{km/h}$ przez minuty – najpierw trzeba zamienić $30\text{ min}$ na $0{,}5\text{ h}$!'
+  - label: 'Podpunkt c) – Poprawne obliczenie drogi'
+    text: 'Mnożymy prędkość w $\text{km/h}$ przez czas w godzinach ($30\text{ min} = 0{,}5\text{ h}$).'
+    eq: 's = 12\text{ km/h} \cdot 0{,}5\text{ h} = 6\text{ km}'
+result: 'Poprawne wyniki: a) **$90\text{ zł}$**, b) **$x = 6$**, c) **$6\text{ km}$**.'
 ```
 
 ## Podsumowanie

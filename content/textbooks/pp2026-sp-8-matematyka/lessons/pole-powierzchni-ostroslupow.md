@@ -151,54 +151,104 @@ parts:
     text: 'Liczby policzone z wymiarów tej bryły. Długości z pierwiastkiem są zapisane dokładnie i w przybliżeniu.'
 ```
 
-### Przykład 1 – ostrosłup prawidłowy czworokątny (dane a i H)
+```derivation
+title: 'Przykład 1 – ostrosłup prawidłowy czworokątny (dane a i H)'
+intro: 'Obliczamy pole powierzchni całkowitej ostrosłupa prawidłowego czworokątnego o krawędzi podstawy $a = 12\ \text{cm}$ i wysokości bryły $H = 8\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Wysokość ściany bocznej $h_b$ (z Trójkąta 1)'
+    text: 'Połowa krawędzi podstawy to $\frac{a}{2} = 6\ \text{cm}$, a wysokość bryły to $H = 8\ \text{cm}$. Z twierdzenia Pitagorasa:'
+    eq: 'h_b^2 = 8^2 + 6^2'
+    op: 'Obliczamy kwadraty przyprostokątnych i dodajemy'
+    why: 'W Trójkącie 1 wysokość ściany bocznej $h_b$ jest przeciwprostokątną, więc dodajemy $64 + 36$.'
+  - eq: 'h_b^2 = 64 + 36 = 100'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'Ponieważ $10^2 = 100$, wysokość każdej trójkątnej ściany bocznej wynosi $10\ \text{cm}$.'
+  - eq: 'h_b = 10\ \text{cm}'
+    op: 'Liczymy pole kwadratowej podstawy ($P_p$) i pole czterech trójkątów bocznych ($P_b$)'
+    why: 'Mamy już wszystkie wymiary potrzebne do pola podstawy i pola bocznego.'
+  - label: 'Krok 2 – Pole podstawy i pole powierzchni bocznej'
+    eq: '\begin{aligned} P_p &= 12^2 = 144\ \text{cm}^2 \\ P_b &= 4 \cdot \frac{12 \cdot 10}{2} = 240\ \text{cm}^2 \end{aligned}'
+    op: 'Dodajemy pole jednej podstawy i pole boczne'
+    why: 'Ostrosłup ma tylko jedną podstawę: $P_c = P_p + P_b$.'
+  - label: 'Krok 3 – Pole powierzchni całkowitej'
+    eq: 'P_c = 144 + 240 = 384\ \text{cm}^2'
+result: 'Pole powierzchni całkowitej tego ostrosłupa wynosi **$384\ \text{cm}^2$**.'
+```
 
-Oblicz pole powierzchni całkowitej ostrosłupa prawidłowego czworokątnego o krawędzi podstawy $a = 12\ \text{cm}$ i wysokości bryły $H = 8\ \text{cm}$.
+```derivation
+title: 'Przykład 2 – ostrosłup prawidłowy czworokątny (dane a i k)'
+intro: 'Obliczamy pole powierzchni całkowitej ostrosłupa prawidłowego czworokątnego o krawędzi podstawy $a = 10\ \text{cm}$ i krawędzi bocznej $k = 13\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Wysokość ściany bocznej $h_b$ (Trójkąt 3 – na ścianie bocznej)'
+    text: 'Połowa krawędzi podstawy wynosi $\frac{a}{2} = 5\ \text{cm}$, a krawędź boczna $k = 13\ \text{cm}$ jest przeciwprostokątną.'
+    eq: 'h_b^2 = 13^2 - 5^2'
+    op: 'Obliczamy oba kwadraty i odejmujemy'
+    why: 'Szukamy przyprostokątnej $h_b$, więc od kwadratu krawędzi bocznej ($169$) odejmujemy kwadrat połowy boku ($25$).'
+  - eq: 'h_b^2 = 169 - 25 = 144'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'Ponieważ $12^2 = 144$, wysokość ściany bocznej wynosi $12\ \text{cm}$.'
+  - eq: 'h_b = 12\ \text{cm}'
+    op: 'Obliczamy pole podstawy i pole czterech ścian bocznych'
+    why: 'Podstawa jest kwadratem o boku $10\ \text{cm}$, a każda ściana boczna trójkątem o podstawie $10\ \text{cm}$ i wysokości $12\ \text{cm}$.'
+  - label: 'Krok 2 – Pole podstawy i pole boczne'
+    eq: '\begin{aligned} P_p &= 10^2 = 100\ \text{cm}^2 \\ P_b &= 4 \cdot \frac{10 \cdot 12}{2} = 240\ \text{cm}^2 \end{aligned}'
+    op: 'Sumujemy pole podstawy i pole boczne'
+    why: 'Otrzymujemy pole powierzchni całkowitej bryły.'
+  - label: 'Krok 3 – Pole całkowite'
+    eq: 'P_c = 100 + 240 = 340\ \text{cm}^2'
+result: 'Pole powierzchni całkowitej ostrosłupa wynosi **$340\ \text{cm}^2$**.'
+```
 
-1. **Wyznaczamy $h_b$ (Trójkąt 1):** połowa krawędzi podstawy to $\frac{a}{2} = 6\ \text{cm}$. Z Pitagorasa:
-   $$h_b = \sqrt{H^2 + \left(\frac{a}{2}\right)^2} = \sqrt{8^2 + 6^2} = \sqrt{64 + 36} = \sqrt{100} = 10\ \text{cm}.$$
-2. **Pole podstawy (kwadrat):** $P_p = 12^2 = 144\ \text{cm}^2$.
-3. **Pole powierzchni bocznej (4 jednakowe trójkąty):**
-   $$P_b = 4 \cdot \frac{12 \cdot 10}{2} = 4 \cdot 60 = 240\ \text{cm}^2.$$
-4. **Pole powierzchni całkowitej:**
-   $$P_c = P_p + P_b = 144 + 240 = 384\ \text{cm}^2.$$
+```derivation
+title: 'Przykład 3 – ostrosłup prawidłowy trójkątny'
+intro: 'Obliczamy pole powierzchni całkowitej ostrosłupa prawidłowego trójkątnego o krawędzi podstawy $a = 6\ \text{cm}$ i krawędzi bocznej $k = 5\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Pole podstawy (trójkąt równoboczny o boku $6\ \text{cm}$)'
+    eq: 'P_p = \frac{6^2\sqrt{3}}{4}'
+    op: 'Obliczamy $6^2 = 36$ i dzielimy przez $4$'
+    why: 'Upraszczamy ułamek, aby uzyskać najprostszą postać pola podstawy.'
+  - eq: 'P_p = \frac{36\sqrt{3}}{4} = 9\sqrt{3}\ \text{cm}^2'
+    op: 'Wyznaczamy wysokość ściany bocznej $h_b$ z twierdzenia Pitagorasa'
+    why: 'Ściana boczna to trójkąt równoramienny o podstawie $6\ \text{cm}$ i ramionach $5\ \text{cm}$ – jej wysokość dzieli podstawę na połowy po $3\ \text{cm}$.'
+  - label: 'Krok 2 – Wysokość ściany bocznej $h_b$'
+    eq: 'h_b^2 = 5^2 - 3^2'
+    op: 'Obliczamy kwadraty i odejmujemy'
+    why: 'Odejmujemy $25 - 9 = 16$.'
+  - eq: 'h_b^2 = 25 - 9 = 16'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'Wysokość ściany bocznej jest dodatnia, więc $h_b = 4\ \text{cm}$.'
+  - eq: 'h_b = 4\ \text{cm}'
+    op: 'Obliczamy pole trzech trójkątów bocznych'
+    why: 'Podstawa jest trójkątem, więc ostrosłup ma dokładnie $3$ przystające ściany boczne.'
+  - label: 'Krok 3 – Pole boczne'
+    eq: 'P_b = 3 \cdot \frac{6 \cdot 4}{2}'
+    op: 'Obliczamy pole jednej ściany ($\frac{24}{2} = 12$) i mnożymy przez $3$'
+    why: 'Wszystkie trzy ściany boczne są przystające.'
+  - eq: 'P_b = 3 \cdot 12 = 36\ \text{cm}^2'
+    op: 'Dodajemy pole podstawy i pole boczne'
+    why: 'Zostawiamy dokładny wynik jako sumę liczby z pierwiastkiem i liczby całkowitej.'
+  - label: 'Krok 4 – Pole całkowite'
+    eq: 'P_c = (9\sqrt{3} + 36)\ \text{cm}^2'
+result: 'Pole powierzchni całkowitej ostrosłupa wynosi **$(9\sqrt{3} + 36)\ \text{cm}^2$**.'
+```
 
-### Przykład 2 – ostrosłup prawidłowy czworokątny (dane a i k)
-
-Oblicz pole powierzchni całkowitej ostrosłupa prawidłowego czworokątnego o krawędzi podstawy $a = 10\ \text{cm}$ i krawędzi bocznej $k = 13\ \text{cm}$.
-
-1. **Wyznaczamy $h_b$ (Trójkąt 3 – na ścianie bocznej):** połowa krawędzi podstawy to $\frac{a}{2} = 5\ \text{cm}$.
-   $$h_b = \sqrt{k^2 - \left(\frac{a}{2}\right)^2} = \sqrt{13^2 - 5^2} = \sqrt{169 - 25} = \sqrt{144} = 12\ \text{cm}.$$
-2. **Pole podstawy:** $P_p = 10^2 = 100\ \text{cm}^2$.
-3. **Pole boczne:** $P_b = 4 \cdot \frac{10 \cdot 12}{2} = 240\ \text{cm}^2$.
-4. **Pole całkowite:** $P_c = 100 + 240 = 340\ \text{cm}^2$.
-
-### Przykład 3 – ostrosłup prawidłowy trójkątny
-
-Oblicz pole powierzchni całkowitej ostrosłupa prawidłowego trójkątnego o krawędzi podstawy $a = 6\ \text{cm}$ i krawędzi bocznej $k = 5\ \text{cm}$.
-
-1. **Pole podstawy (trójkąt równoboczny):**
-   $$P_p = \frac{6^2\sqrt{3}}{4} = \frac{36\sqrt{3}}{4} = 9\sqrt{3}\ \text{cm}^2.$$
-2. **Wysokość ściany bocznej $h_b$:** ściana boczna to trójkąt równoramienny o podstawie $6\ \text{cm}$ i ramionach $5\ \text{cm}$. Jej wysokość dzieli podstawę na połowy po $3\ \text{cm}$, więc:
-   $$h_b = \sqrt{5^2 - 3^2} = \sqrt{25 - 9} = \sqrt{16} = 4\ \text{cm}.$$
-3. **Pole boczne (3 trójkąty):**
-   $$P_b = 3 \cdot \frac{6 \cdot 4}{2} = 3 \cdot 12 = 36\ \text{cm}^2.$$
-4. **Pole całkowite:**
-   $$P_c = (9\sqrt{3} + 36)\ \text{cm}^2.$$
-
-### Przykład 4 – czworościan foremny (ekspresowy rachunek!)
-
-Oblicz pole powierzchni całkowitej czworościanu foremnego o krawędzi $a = 8\ \text{cm}$.
-
-Ponieważ wszystkie **$4$ ściany** są przystającymi trójkątami równobocznymi o boku $a$:
-$$
-P_c = 4 \cdot \frac{a^2\sqrt{3}}{4} = a^2\sqrt{3}.
-$$
-Podstawiamy $a = 8\ \text{cm}$:
-$$
-P_c = 8^2\sqrt{3} = 64\sqrt{3}\ \text{cm}^2.
-$$
-*(Szybkie sprawdzenie: jedna ściana ma pole $\frac{64\sqrt{3}}{4} = 16\sqrt{3}\ \text{cm}^2$, a cztery takie ściany dają $4 \cdot 16\sqrt{3} = 64\sqrt{3}\ \text{cm}^2$!)*
+```derivation
+title: 'Przykład 4 – czworościan foremny (ekspresowy rachunek!)'
+intro: 'Obliczamy pole powierzchni całkowitej czworościanu foremnego o krawędzi $a = 8\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Uproszczenie wzoru dla $4$ identycznych ścian'
+    text: 'Wszystkie cztery ściany czworościanu foremnego są trójkątami równobocznymi o boku $a$.'
+    eq: 'P_c = 4 \cdot \frac{a^2\sqrt{3}}{4}'
+    op: 'Skracamy czwórkę przed ułamkiem z czwórką w mianowniku'
+    why: 'Dzięki skróceniu dostajemy krótki, bardzo wygodny wzór na pole czworościanu foremnego.'
+  - eq: 'P_c = a^2\sqrt{3}'
+    op: 'Podstawiamy długość krawędzi $a = 8\ \text{cm}$'
+    why: 'Wystarczy podnieść $8$ do kwadratu i dopisać $\sqrt{3}$.'
+  - label: 'Krok 2 – Obliczenie pola dla $a = 8\ \text{cm}$'
+    eq: 'P_c = 8^2\sqrt{3} = 64\sqrt{3}\ \text{cm}^2'
+    note: 'Szybkie sprawdzenie: jedna ściana ma pole $\frac{64\sqrt{3}}{4} = 16\sqrt{3}\ \text{cm}^2$, a cztery ściany dają $4 \cdot 16\sqrt{3} = 64\sqrt{3}\ \text{cm}^2$.'
+result: 'Pole powierzchni całkowitej czworościanu foremnego wynosi **$64\sqrt{3}\ \text{cm}^2$**.'
+```
 
 ## Przećwicz schemat i zadania
 
@@ -234,24 +284,61 @@ pairs:
 title: Zadanie 1 – blachodachówka na dach altany
 prompt: 'Dach ogrodowej altany ma kształt powierzchni bocznej ostrosłupa prawidłowego czworokątnego o boku podstawy $a = 6\ \text{m}$ i wysokości dachu (bryły) $H = 4\ \text{m}$. Ile metrów kwadratowych blachodachówki potrzeba na pokrycie tego dachu (bez uwzględniania odpadów)?'
 hint: 'Dach to tylko $4$ trójkątne ściany boczne (bez podłogi!). Najpierw wyznacz wysokość trójkątnej połaci dachu $h_b$ z Pitagorasa.'
-answer: |
-  1. Połowa boku podstawy to $\frac{a}{2} = 3\ \text{m}$, a wysokość dachu to $H = 4\ \text{m}$.
-  2. Wysokość trójkątnej połaci (ściany bocznej): $h_b = \sqrt{4^2 + 3^2} = \sqrt{16 + 9} = 5\ \text{m}$.
-  3. Pole jednej połaci: $\frac{6 \cdot 5}{2} = 15\ \text{m}^2$.
-  4. Pole całego dachu ($4$ połacie): $P_b = 4 \cdot 15 = \mathbf{60\ \text{m}^2}$.
+steps:
+  - label: 'Krok 1 – Połowa boku podstawy'
+    eq: '\frac{a}{2} = \frac{6\ \text{m}}{2} = 3\ \text{m}'
+    op: 'Obliczamy wysokość trójkątnej połaci dachu $h_b$ z twierdzenia Pitagorasa'
+    why: 'W Trójkącie 1 przyprostokątne to wysokość dachu $H = 4\ \text{m}$ oraz połowa boku $3\ \text{m}$, a przeciwprostokątna to $h_b$.'
+  - label: 'Krok 2 – Wysokość trójkątnej połaci $h_b$'
+    eq: 'h_b^2 = 4^2 + 3^2'
+    op: 'Obliczamy kwadraty i dodajemy ($16 + 9 = 25$)'
+    why: 'Szukamy przeciwprostokątnej $h_b$.'
+  - eq: 'h_b^2 = 16 + 9 = 25'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'Ponieważ $5^2 = 25$, każda połać ma wysokość $5\ \text{m}$.'
+  - eq: 'h_b = 5\ \text{m}'
+    op: 'Liczymy pole jednej trójkątnej połaci dachu'
+    why: 'Podstawa trójkąta ma $6\ \text{m}$, a jego wysokość $5\ \text{m}$.'
+  - label: 'Krok 3 – Pole jednej połaci i całego dachu ($4$ połacie)'
+    eq: 'P_{\text{połaci}} = \frac{6 \cdot 5}{2} = 15\ \text{m}^2'
+    op: 'Mnożymy przez $4$ (dach nie ma podłogi, liczymy tylko $P_b$)'
+    why: 'Dach składa się z czterech identycznych trójkątnych połaci.'
+  - eq: 'P_b = 4 \cdot 15 = 60\ \text{m}^2'
+result: 'Na pokrycie dachu altany potrzeba **$60\ \text{m}^2$** blachodachówki.'
 ```
 
 ```reveal
 title: Zadanie 2 – zadanie odwrotne (od pola całkowitego do wysokości bryły)
 prompt: 'Pole powierzchni całkowitej ostrosłupa prawidłowego czworokątnego wynosi $96\ \text{cm}^2$, a krawędź jego podstawy ma długość $a = 6\ \text{cm}$. Oblicz wysokość ściany bocznej $h_b$ oraz wysokość ostrosłupa $H$.'
 hint: 'Odejmij pole kwadratowej podstawy od pola całkowitego, podziel przez $4$, aby dostać pole jednej ściany bocznej, a na końcu użyj Trójkąta 1.'
-answer: |
-  1. Pole podstawy: $P_p = 6^2 = 36\ \text{cm}^2$.
-  2. Pole boczne: $P_b = 96 - 36 = 60\ \text{cm}^2$.
-  3. Pole jednej z czterech ścian bocznych: $60 : 4 = 15\ \text{cm}^2$.
-  4. Wyznaczamy $h_b$: $\frac{6 \cdot h_b}{2} = 15 \Rightarrow 3h_b = 15 \Rightarrow \mathbf{h_b = 5\ \text{cm}}$.
-  5. Wyznaczamy wysokość bryły $H$ z Trójkąta 1 ($\frac{a}{2} = 3\ \text{cm}$, $h_b = 5\ \text{cm}$):
-     $H = \sqrt{5^2 - 3^2} = \sqrt{25 - 9} = \sqrt{16} = \mathbf{4\ \text{cm}}$.
+steps:
+  - label: 'Krok 1 – Pole kwadratowej podstawy i pole boczne'
+    eq: '\begin{aligned} P_p &= 6^2 = 36\ \text{cm}^2 \\ P_b &= 96 - 36 = 60\ \text{cm}^2 \end{aligned}'
+    op: 'Dzielimy pole boczne przez $4$'
+    why: 'Ostrosłup prawidłowy czworokątny ma $4$ jednakowe ściany boczne.'
+  - label: 'Krok 2 – Pole jednej ściany bocznej'
+    eq: 'P_{\text{ściany}} = 60 : 4 = 15\ \text{cm}^2'
+    op: 'Zapisujemy równanie ze wzoru na pole trójkąta ($\frac{a \cdot h_b}{2} = 15$)'
+    why: 'Znamy podstawę trójkąta ($a = 6\ \text{cm}$) i jego pole ($15\ \text{cm}^2$), więc wyznaczymy $h_b$.'
+  - label: 'Krok 3 – Wyznaczenie wysokości ściany bocznej $h_b$'
+    eq: '\frac{6 \cdot h_b}{2} = 15'
+    op: 'Skracamy $\frac{6}{2} = 3$'
+    why: 'Otrzymujemy proste równanie $3h_b = 15$.'
+  - eq: '3h_b = 15'
+    op: 'Dzielimy obie strony przez $3$'
+    why: 'Wyznaczamy długość $h_b$.'
+  - eq: 'h_b = 5\ \text{cm}'
+    op: 'Wyznaczamy wysokość bryły $H$ z Trójkąta 1 ($\frac{a}{2} = 3\ \text{cm}$, $h_b = 5\ \text{cm}$)'
+    why: 'W Trójkącie 1 przeciwprostokątną jest $h_b = 5\ \text{cm}$, więc od jej kwadratu odejmujemy kwadrat połowy boku ($3\ \text{cm}$).'
+  - label: 'Krok 4 – Wyznaczenie wysokości bryły $H$'
+    eq: 'H^2 = 5^2 - 3^2'
+    op: 'Obliczamy kwadraty i odejmujemy'
+    why: 'Wyznaczamy $25 - 9 = 16$.'
+  - eq: 'H^2 = 25 - 9 = 16'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'Ponieważ $4^2 = 16$, wysokość ostrosłupa wynosi $4\ \text{cm}$ (zgadza się: $H < h_b$).'
+  - eq: 'H = 4\ \text{cm}'
+result: 'Wysokość ściany bocznej wynosi **$h_b = 5\ \text{cm}$**, a wysokość całego ostrosłupa **$H = 4\ \text{cm}$**.'
 ```
 
 ## Sprawdź się
@@ -269,7 +356,24 @@ questions:
         feedback: 'Dodano dwie podstawy ($2 \cdot 64 + 160$), a ostrosłup ma tylko JEDNĄ podstawę!'
       - text: '$384\ \text{cm}^2$'
         feedback: 'Zapomniano o podzieleniu przez 2 we wzorze na pole trójkąta bocznego.'
-    explanation: 'Podstawa ma pole $8^2 = 64\ \text{cm}^2$, a cztery trójkąty boczne mają pole $4 \cdot \frac{8 \cdot 10}{2} = 160\ \text{cm}^2$. Razem: $64 + 160 = 224\ \text{cm}^2$.'
+    explanation: |
+      Pole jednej kwadratowej podstawy:
+
+      $$
+      P_p = 8^2 = 64\ \text{cm}^2
+      $$
+
+      Pole czterech trójkątów bocznych:
+
+      $$
+      P_b = 4 \cdot \frac{8 \cdot 10}{2} = 160\ \text{cm}^2
+      $$
+
+      Razem pole całkowite wynosi:
+
+      $$
+      P_c = 64 + 160 = 224\ \text{cm}^2
+      $$
   - question: 'Ile wynosi pole powierzchni całkowitej czworościanu foremnego o krawędzi 6 cm?'
     options:
       - text: '$36\sqrt{3}\ \text{cm}^2$'
@@ -280,7 +384,18 @@ questions:
         feedback: '$27\sqrt{3}\ \text{cm}^2$ to pole boczne (3 ściany), bez podstawy.'
       - text: '$144\sqrt{3}\ \text{cm}^2$'
         feedback: 'Sprawdź wzór: jedna ściana ma $\frac{a^2\sqrt{3}}{4}$, więc 4 ściany dają po prostu $a^2\sqrt{3} = 36\sqrt{3}\ \text{cm}^2$.'
-    explanation: 'Pole całkowite czworościanu foremnego wynosi $P_c = 4 \cdot \frac{a^2\sqrt{3}}{4} = a^2\sqrt{3} = 6^2\sqrt{3} = 36\sqrt{3}\ \text{cm}^2$.'
+    explanation: |
+      Czworościan foremny ma $4$ ściany będące trójkątami równobocznymi, więc:
+
+      $$
+      P_c = 4 \cdot \frac{a^2\sqrt{3}}{4} = a^2\sqrt{3}
+      $$
+
+      Dla $a = 6\ \text{cm}$ otrzymujemy:
+
+      $$
+      P_c = 6^2\sqrt{3} = 36\sqrt{3}\ \text{cm}^2
+      $$
   - question: 'Ostrosłup prawidłowy czworokątny ma krawędź podstawy 10 cm i wysokość bryły H = 12 cm. Jakie jest jego pole powierzchni bocznej?'
     options:
       - text: '$260\ \text{cm}^2$'
@@ -291,7 +406,26 @@ questions:
         feedback: '$360\ \text{cm}^2$ to pole CAŁKOWITE ($100 + 260$), a pytanie dotyczy tylko pola bocznego.'
       - text: '$65\ \text{cm}^2$'
         feedback: '$65\ \text{cm}^2$ to pole tylko jednej z czterech ścian bocznych.'
-    explanation: 'Z Trójkąta 1: $h_b = \sqrt{12^2 + 5^2} = 13\ \text{cm}$. Pole boczne: $P_b = 4 \cdot \frac{10 \cdot 13}{2} = 260\ \text{cm}^2$.'
+    explanation: |
+      Najpierw z Trójkąta 1 ($\frac{a}{2} = 5\ \text{cm}$, $H = 12\ \text{cm}$) wyznaczamy $h_b$:
+
+      $$
+      h_b^2 = 12^2 + 5^2
+      $$
+
+      $$
+      h_b^2 = 144 + 25 = 169
+      $$
+
+      $$
+      h_b = 13\ \text{cm}
+      $$
+
+      Teraz obliczamy pole powierzchni bocznej ($4$ trójkąty):
+
+      $$
+      P_b = 4 \cdot \frac{10 \cdot 13}{2} = 260\ \text{cm}^2
+      $$
   - question: 'Ostrosłup prawidłowy trójkątny ma krawędź podstawy 8 cm i wysokość ściany bocznej 7 cm. Jego pole powierzchni całkowitej wynosi:'
     options:
       - text: '$(16\sqrt{3} + 84)\ \text{cm}^2$'
@@ -302,7 +436,20 @@ questions:
         feedback: 'Nie wolno łączyć $16\sqrt{3} + 84$ w jedną liczbę z pierwiastkiem!'
       - text: '$(16\sqrt{3} + 168)\ \text{cm}^2$'
         feedback: 'We wzorze na pole trójkąta bocznego dzielimy przez 2: $3 \cdot \frac{8 \cdot 7}{2} = 84\ \text{cm}^2$.'
-    explanation: 'Pole podstawy: $P_p = \frac{8^2\sqrt{3}}{4} = 16\sqrt{3}\ \text{cm}^2$. Pole boczne: $3 \cdot \frac{8 \cdot 7}{2} = 84\ \text{cm}^2$. Razem: $(16\sqrt{3} + 84)\ \text{cm}^2$.'
+    explanation: |
+      Pole podstawy (trójkąt równoboczny o boku $8\ \text{cm}$):
+
+      $$
+      P_p = \frac{8^2\sqrt{3}}{4} = 16\sqrt{3}\ \text{cm}^2
+      $$
+
+      Pole trzech ścian bocznych:
+
+      $$
+      P_b = 3 \cdot \frac{8 \cdot 7}{2} = 84\ \text{cm}^2
+      $$
+
+      Razem pole całkowite wynosi $(16\sqrt{3} + 84)\ \text{cm}^2$.
   - question: 'Krawędź podstawy ostrosłupa prawidłowego sześciokątnego wynosi 5 cm, a wysokość ściany bocznej 8 cm. Ile wynosi pole powierzchni bocznej tej bryły?'
     options:
       - text: '$120\ \text{cm}^2$'
@@ -313,7 +460,18 @@ questions:
         feedback: 'Ostrosłup sześciokątny ma 6 ścian bocznych, a nie 4.'
       - text: '$20\ \text{cm}^2$'
         feedback: '$20\ \text{cm}^2$ to pole tylko jednej ze sześciu ścian bocznych.'
-    explanation: 'Jedna ściana boczna ma pole $\frac{5 \cdot 8}{2} = 20\ \text{cm}^2$. Sześć takich ścian daje $6 \cdot 20 = 120\ \text{cm}^2$.'
+    explanation: |
+      Jedna ściana boczna jest trójkątem o polu:
+
+      $$
+      P_{\text{ściany}} = \frac{5 \cdot 8}{2} = 20\ \text{cm}^2
+      $$
+
+      Sześć takich ścian daje razem:
+
+      $$
+      P_b = 6 \cdot 20 = 120\ \text{cm}^2
+      $$
 ```
 
 ## Podsumowanie

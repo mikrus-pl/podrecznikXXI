@@ -82,9 +82,21 @@ To jedno z najważniejszych pytań w całej arytmetyce! Ktoś mógłby pomyśle�
 
 1. **Liczba dzielników się nie zgadza!** Wypisz wszystkie dzielniki jedynki: $D_1 = \{1\}$. Jedynka ma **tylko jeden** dzielnik, podczas gdy każda liczba pierwsza musi mieć **dokładnie dwa różne** dzielniki (a złożona – co najmniej trzy).
 2. **Zniszczyłaby jednoznaczność budowy liczb!** Już na następnej lekcji zobaczysz, że każda liczba złożona ma jeden niepowtarzalny „kod z cegiełek pierwszych”, na przykład:
-   $$12 = 2 \cdot 2 \cdot 3$$
+
+   $$
+   12 = 2 \cdot 2 \cdot 3
+   $$
+
    Gdyby jedynka była liczbą pierwszą, można by ją dopisywać w iloczynie bez końca:
-   $$12 = 2 \cdot 2 \cdot 3 = 1 \cdot 2 \cdot 2 \cdot 3 = 1 \cdot 1 \cdot 1 \cdot 2 \cdot 2 \cdot 3$$
+
+   $$
+   \begin{aligned}
+   12 &= 2 \cdot 2 \cdot 3 \\
+   12 &= 1 \cdot 2 \cdot 2 \cdot 3 \\
+   12 &= 1 \cdot 1 \cdot 1 \cdot 2 \cdot 2 \cdot 3
+   \end{aligned}
+   $$
+
    Wtedy żadna liczba nie miałaby jednego, konkretnego zestawu cegiełek! Wykluczenie jedynki sprawia, że budowa wszystkich liczb jest uporządkowana i jednoznaczna.
 
 A co z **zerem**? Zero dzieli się przez każdą liczbę naturalną większą od $0$ ($0 : 1 = 0$, $0 : 2 = 0$, $0 : 3 = 0, \dots$), więc ma nieskończenie wiele dzielników. Dlatego **$0$ również nie jest ani liczbą pierwszą, ani złożoną**.
@@ -197,10 +209,27 @@ Warto dobrze oswoić się zwłaszcza z pierwszą dziesiątką liczb pierwszych: 
 Niektóre liczby nieparzyste wyglądają z pozoru jak liczby pierwsze, bo nie dzielą się ani przez $2$, ani przez $5$. Bardzo łatwo wpaść w ich pułapkę, jeśli nie sprawdzisz cech podzielności przez $3$ oraz dzielenia przez $7$!
 
 Spójrz na cztery najsłynniejsze „przebierańce” poniżej $100$:
-- **$51$**: suma cyfr $5 + 1 = 6$ dzieli się przez $3$! Istotnie, $51 = 3 \cdot 17$ – **złożona**!
-- **$57$**: suma cyfr $5 + 7 = 12$ dzieli się przez $3$! Istotnie, $57 = 3 \cdot 19$ – **złożona**!
-- **$87$**: suma cyfr $8 + 7 = 15$ dzieli się przez $3$! Istotnie, $87 = 3 \cdot 29$ – **złożona**!
-- **$91$**: nie dzieli się przez $2, 3$ ani $5$, ale sprawdź siódemkę: $91 = 70 + 21 = 7 \cdot 13$ – **złożona**!
+- **$51$**: suma cyfr $5 + 1 = 6$ dzieli się przez $3$, więc $51 = 3 \cdot 17$ – **złożona**!
+- **$57$**: suma cyfr $5 + 7 = 12$ dzieli się przez $3$, więc $57 = 3 \cdot 19$ – **złożona**!
+- **$87$**: suma cyfr $8 + 7 = 15$ dzieli się przez $3$, więc $87 = 3 \cdot 29$ – **złożona**!
+- **$91$**: nie dzieli się przez $2$, $3$ ani $5$ – ale zobacz, jak szybko sprawdza się siódemkę!
+
+```derivation
+title: Jak zdemaskować przebierańca 91?
+intro: 'Liczba $91$ nie dzieli się przez $2$ (jest nieparzysta), przez $3$ (suma cyfr $9 + 1 = 10$) ani przez $5$ (nie kończy się na $0$ ani $5$). Sprawdzamy dzielenie przez $7$!'
+steps:
+  - label: 'Krok 1 – Rozbijamy $91$ na wygodną wielokrotność $7$ i resztę'
+    eq: '91 = 70 + 21'
+    op: 'Zapisujemy oba składniki jako wielokrotności liczby $7$'
+    why: 'Zarówno $70$, jak i $21$ łatwo rozpoznać w tabliczce mnożenia przez $7$.'
+  - label: 'Krok 2 – Wyciągamy wspólny czynnik $7$'
+    eq: '70 + 21 = 7 \cdot 10 + 7 \cdot 3'
+    op: 'Łączymy liczbę siódemek ($10 + 3$)'
+    why: 'Dziesięć siódemek i jeszcze trzy siódemki to razem trzynaście siódemek.'
+  - label: 'Krok 3 – Zapisujemy $91$ jako iloczyn'
+    eq: '91 = 7 \cdot 13'
+result: 'Liczba $91$ dzieli się przez $7$ i przez $13$, więc jest **liczbą złożoną**!'
+```
 
 ```callout
 kind: wskazowka
@@ -244,11 +273,25 @@ items:
 title: Zadanie 1 – sprawdź cztery podejrzane liczby
 prompt: 'Rozstrzygnij, które z liczb: $43$, $57$, $67$, $77$ są pierwsze, a które złożone. Dla każdej złożonej podaj dzielnik większy od $1$ i mniejszy od niej samej.'
 hint: 'Skorzystaj z testu dla liczb poniżej 100: sprawdź podzielność przez $2, 3, 5$ i $7$.'
-answer: |
-  - **$43$**: nieparzysta, suma cyfr $7$ (nie przez $3$), nie kończy się na $5$, $43 : 7 = 6\text{ r. }1$ → **liczba pierwsza**.
-  - **$57$**: suma cyfr $5 + 7 = 12$ dzieli się przez $3$ ($57 = 3 \cdot 19$) → **liczba złożona**.
-  - **$67$**: nieparzysta, suma cyfr $13$, nie przez $5$, $67 : 7 = 9\text{ r. }4$ → **liczba pierwsza**.
-  - **$77$**: widać od razu, że $77 = 7 \cdot 11$ → **liczba złożona**.
+steps:
+  - label: 'Liczba $43$ – test przez $2$, $3$, $5$ i $7$'
+    text: 'Liczba $43$ jest nieparzysta (nie przez $2$), suma cyfr $4 + 3 = 7$ nie dzieli się przez $3$, nie kończy się na $5$. Sprawdzamy dzielenie przez $7$:'
+    eq: '43 : 7 = 6\text{ r. }1'
+    note: 'Żadna z liczb $2, 3, 5, 7$ nie dzieli $43$, więc $43$ jest **liczbą pierwszą**.'
+  - label: 'Liczba $57$ – sprawdzamy sumę cyfr'
+    eq: '5 + 7 = 12'
+    op: 'Dzielimy $57$ przez $3$'
+    why: 'Suma cyfr wynosi $12$, a $12$ dzieli się przez $3$, więc cała liczba $57$ też dzieli się przez $3$.'
+  - eq: '57 = 3 \cdot 19'
+    note: 'Liczba $57$ jest **złożona** (dzielniki: $3$ lub $19$).'
+  - label: 'Liczba $67$ – test przez $2$, $3$, $5$ i $7$'
+    text: 'Liczba $67$ jest nieparzysta (nie przez $2$), suma cyfr $6 + 7 = 13$ nie dzieli się przez $3$, nie kończy się na $5$. Sprawdzamy dzielenie przez $7$:'
+    eq: '67 : 7 = 9\text{ r. }4'
+    note: 'Żadna z liczb $2, 3, 5, 7$ nie dzieli $67$, więc $67$ jest **liczbą pierwszą**.'
+  - label: 'Liczba $77$ – sprawdzamy podzielność przez $7$'
+    eq: '77 = 7 \cdot 11'
+    note: 'Liczba $77$ jest **złożona** (dzielniki: $7$ lub $11$).'
+result: 'Liczby pierwsze to **$43$** i **$67$**. Liczby złożone to **$57$** (dzieli się np. przez $3$) oraz **$77$** (dzieli się np. przez $7$).'
 ```
 
 ```reveal
@@ -336,7 +379,20 @@ questions:
         feedback: '$23$ ma tylko dzielniki $1$ i $23$ – jest liczbą pierwszą.'
       - text: '1'
         feedback: '$1$ nie jest ani pierwsza, ani złożona!'
-    explanation: 'Złożone są: $27 = 3 \cdot 9$, $49 = 7 \cdot 7$ oraz $87 = 3 \cdot 29$.'
+    explanation: |
+      Każdą z trzech liczb złożonych można zapisać jako iloczyn mniejszych liczb większych od $1$:
+
+      $$
+      27 = 3 \cdot 9
+      $$
+
+      $$
+      49 = 7 \cdot 7
+      $$
+
+      $$
+      87 = 3 \cdot 29
+      $$
 ```
 
 ## Podsumowanie

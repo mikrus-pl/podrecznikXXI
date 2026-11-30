@@ -100,7 +100,23 @@ kind: zapamietaj
 text: 'Ta sama druga współrzędna ($y$) oznacza **odcinek poziomy** (równoległy do osi X). Ta sama pierwsza współrzędna ($x$) oznacza **odcinek pionowy** (równoległy do osi Y).'
 ```
 
-Sprawdź teraz na naszym placu zabaw Filipa: skoro prostokąt ma boki długości $7\text{ m}$ i $4\text{ m}$, to potrzebny płot (obwód) ma długość $2 \cdot 7 + 2 \cdot 4 = 14 + 8 = 22\text{ m}$, a pole placu wynosi $7 \cdot 4 = 28\text{ m}^2$.
+Sprawdź teraz na naszym placu zabaw Filipa, ile płotu (obwód) i jaką powierzchnię (pole) ma prostokąt o bokach $7\text{ m}$ i $4\text{ m}$:
+
+```derivation
+title: Przykład – Obwód płotu i pole placu zabaw Filipa
+steps:
+  - label: 'Krok 1 – Zapisujemy obwód prostokąta o bokach $7\text{ m}$ i $4\text{ m}$'
+    eq: 'Ob = 2 \cdot 7 + 2 \cdot 4'
+    op: 'Najpierw wykonujemy oba mnożenia'
+    why: 'Prostokąt ma dwie pary równych boków: dwa po $7\text{ m}$ i dwa po $4\text{ m}$.'
+  - label: 'Krok 2 – Dodajemy długości par boków'
+    eq: 'Ob = 14 + 8 = 22\text{ m}'
+    op: 'Obliczamy pole prostokąta jako iloczyn sąsiednich boków'
+    why: 'W środku mieści się $7$ kolumn po $4$ kratki jednostkowe.'
+  - label: 'Krok 3 – Pole placu zabaw'
+    eq: 'P = 7 \cdot 4 = 28\text{ m}^2'
+result: 'Płot ma długość **$22\text{ m}$**, a powierzchnia placu zabaw wynosi **$28\text{ m}^2$**.'
+```
 
 Połącz pary punktów z kierunkiem i długością odcinka, który je łączy.
 
@@ -170,7 +186,25 @@ title: Sztuczka z parami współrzędnych
 text: 'W prostokącie o bokach równoległych do osi **każda wartość $x$ pojawia się dwa razy i każda wartość $y$ pojawia się dwa razy**. Sprawdź listę $x$: $-2, 3, 3$ (brakuje $-2$) oraz listę $y$: $-1, -1, 4$ (brakuje $4$). Stąd od razu $N = (-2, 4)$!'
 ```
 
-Policzmy jeszcze wymiary figury $KLMN$: bok poziomy $KL$ od $-2$ do $3$ ma długość $2 + 3 = 5$, a bok pionowy $LM$ od $-1$ do $4$ ma długość $1 + 4 = 5$. To nawet **kwadrat** o boku $5$, obwodzie $4 \cdot 5 = 20$ i polu $5 \cdot 5 = 25$ jednostek kwadratowych!
+Policzmy jeszcze wymiary, obwód i pole figury $KLMN$:
+
+```derivation
+title: Przykład – Wymiary, obwód i pole figury KLMN
+steps:
+  - label: 'Krok 1 – Długość boku poziomego $KL$ (od $x = -2$ do $x = 3$)'
+    text: 'Końce leżą po przeciwnych stronach zera, więc dodajemy odległości od zera.'
+    eq: '|KL| = 2 + 3 = 5'
+    op: 'Obliczamy długość boku pionowego $LM$ (od $y = -1$ do $y = 4$)'
+    why: 'Znowu przechodzimy przez zero na osi Y, więc dodajemy $1$ i $4$.'
+  - label: 'Krok 2 – Długość boku pionowego $LM$'
+    eq: '|LM| = 1 + 4 = 5'
+    note: 'Oba sąsiednie boki są równe ($5$), więc figura $KLMN$ to **kwadrat**!'
+    op: 'Obliczamy obwód i pole kwadratu o boku $5$'
+    why: 'Dla kwadratu o boku $a$ mamy $Ob = 4 \cdot a$ oraz $P = a \cdot a$.'
+  - label: 'Krok 3 – Obwód i pole kwadratu'
+    eq: '\begin{aligned} Ob &= 4 \cdot 5 = 20 \\ P &= 5 \cdot 5 = 25 \end{aligned}'
+result: 'Figura $KLMN$ to kwadrat o boku **$5$**, obwodzie **$20$** i polu **$25$** jednostek kwadratowych!'
+```
 
 ## Pole trójkąta w układzie współrzędnych
 
@@ -178,18 +212,26 @@ A jak policzyć pole trójkąta o wierzchołkach $P = (-2, -1)$, $Q = (6, -1)$ o
 
 Dwa boki są tu ukośne, ale jeden bok ($PQ$) jest idealnie **poziomy**, bo punkty $P$ i $Q$ mają tę samą drugą współrzędną ($y = -1$). To nasza wymarzona **podstawa**!
 
-```steps
-title: Pole trójkąta PQR krok po kroku
+```derivation
+title: Przykład – Pole trójkąta PQR krok po kroku
+intro: 'Wybieramy poziomy bok $PQ$ (na linii $y = -1$) jako podstawę $a$, a z punktu $R = (1, 4)$ opuszczamy na nią pionową wysokość $h$.'
 steps:
-  - icon: 📐
-    text: 'Wybierz poziomy bok $PQ$ jako **podstawę $a$**. Oba punkty leżą na linii $y = -1$.'
-  - icon: ↔️
-    text: 'Oblicz długość podstawy $a$ – odległość między $x = -2$ a $x = 6$: $a = 2 + 6 = 8$ jednostek.'
-  - icon: ↕️
-    text: 'Znajdź **wysokość $h$** opuszczoną z trzeciego wierzchołka $R = (1, 4)$ prostopadle na linię $y = -1$. Spada ona pionowo od poziomu $4$ do poziomu $-1$, więc $h = 4 + 1 = 5$ jednostek.'
-  - icon: 🏆
-    text: 'Podstaw liczby do wzoru na pole trójkąta: $P = \frac{a \cdot h}{2} = \frac{8 \cdot 5}{2} = \frac{40}{2} = 20$ jednostek kwadratowych.'
-done: Pole policzone!
+  - label: 'Krok 1 – Długość poziomej podstawy $a = |PQ|$'
+    text: 'Liczymy odległość między $x = -2$ a $x = 6$ (po przeciwnych stronach zera).'
+    eq: 'a = 2 + 6 = 8'
+    op: 'Wyznaczamy pionową wysokość $h$ z punktu $R = (1, 4)$ na linię $y = -1$'
+    why: 'Wysokość spada prostopadle z poziomu $y = 4$ na poziom $y = -1$, więc przechodzi przez zero.'
+  - label: 'Krok 2 – Długość wysokości $h$'
+    eq: 'h = 4 + 1 = 5'
+    op: 'Podstawiamy $a = 8$ i $h = 5$ do wzoru na pole trójkąta $P = \frac{a \cdot h}{2}$'
+    why: 'Mamy już podstawę i prostopadłą do niej wysokość, więc możemy od razu obliczyć pole.'
+  - label: 'Krok 3 – Podstawienie do wzoru'
+    eq: 'P = \frac{8 \cdot 5}{2}'
+    op: 'Mnożymy w liczniku i dzielimy przez $2$'
+    why: 'Iloczyn $8 \cdot 5 = 40$, a połowa z $40$ to $20$.'
+  - label: 'Krok 4 – Wynik końcowy'
+    eq: 'P = \frac{40}{2} = 20'
+result: 'Pole trójkąta $PQR$ wynosi **$20$ jednostek kwadratowych**.'
 ```
 
 ```callout
@@ -206,21 +248,61 @@ Dokładnie tak samo działa układ, gdy podstawa trójkąta jest **pionowa** –
 title: Zadanie 1 – brakujący wierzchołek, obwód i pole
 prompt: 'Punkty A = (−4, −2), B = (2, −2) i C = (2, 3) są trzema wierzchołkami prostokąta ABCD o bokach równoległych do osi. Wyznacz współrzędne punktu D oraz oblicz obwód i pole tego prostokąta.'
 hint: 'Użyj sztuczki z parami współrzędnych dla punktu D, a potem oblicz długość boku poziomego AB i pionowego BC.'
-answer: 'Współrzędne $x$ to $-4, 2, 2$ (brakuje $-4$), a współrzędne $y$ to $-2, -2, 3$ (brakuje $3$), więc **$D = (-4, 3)$**. Bok poziomy $AB$ od $-4$ do $2$ ma długość $4 + 2 = 6$. Bok pionowy $BC$ od $-2$ do $3$ ma długość $2 + 3 = 5$. Obwód wynosi $2 \cdot 6 + 2 \cdot 5 = 12 + 10 = 22$ jednostki, a pole wynosi $6 \cdot 5 = 30$ jednostek kwadratowych.'
+steps:
+  - label: 'Krok 1 – Wyznaczamy brakujący wierzchołek $D$'
+    text: 'Współrzędne $x$ to $-4, 2, 2$ (brakuje $-4$), a współrzędne $y$ to $-2, -2, 3$ (brakuje $3$).'
+    eq: 'D = (-4, 3)'
+    op: 'Obliczamy długość boku poziomego $AB$ i boku pionowego $BC$'
+    why: 'Oba odcinki przechodzą przez osie, więc dodajemy odległości końców od zera.'
+  - label: 'Krok 2 – Długości sąsiednich boków prostokąta'
+    eq: '\begin{aligned} |AB| &= 4 + 2 = 6 \\ |BC| &= 2 + 3 = 5 \end{aligned}'
+    op: 'Obliczamy obwód prostokąta ($2 \cdot 6 + 2 \cdot 5$)'
+    why: 'Prostokąt ma dwa boki długości $6$ i dwa boki długości $5$.'
+  - label: 'Krok 3 – Obwód prostokąta'
+    eq: 'Ob = 12 + 10 = 22'
+    op: 'Obliczamy pole prostokąta (iloczyn długości boków)'
+    why: 'Mnożymy szerokość przez wysokość prostokąta.'
+  - label: 'Krok 4 – Pole prostokąta'
+    eq: 'P = 6 \cdot 5 = 30'
+result: 'Czwarty wierzchołek to **$D = (-4, 3)$**, obwód wynosi **$22$ jednostki**, a pole **$30$ jednostek kwadratowych**.'
 ```
 
 ```reveal
 title: Zadanie 2 – trójkąt o pionowej podstawie
 prompt: 'Oblicz pole trójkąta o wierzchołkach A = (2, −3), B = (2, 5) i C = (−4, 1).'
 hint: 'Które dwa punkty mają taką samą pierwszą współrzędną? To będzie pionowa podstawa. Wtedy wysokość mierzymy poziomo od linii x = 2 do punktu C.'
-answer: 'Punkty $A$ i $B$ mają wspólną współrzędną $x = 2$, więc odcinek $AB$ jest **pionową podstawą**. Jej długość to odległość od $-3$ do $5$, czyli $a = 3 + 5 = 8$ jednostek. Wysokość $h$ biegnie poziomo z punktu $C = (-4, 1)$ do prostej $x = 2$, więc jej długość to odległość między $-4$ a $2$: $h = 4 + 2 = 6$ jednostek. Pole trójkąta wynosi $P = \frac{8 \cdot 6}{2} = \frac{48}{2} = 24$ jednostki kwadratowe.'
+steps:
+  - label: 'Krok 1 – Długość pionowej podstawy $a = |AB|$'
+    text: 'Punkty $A$ i $B$ mają wspólną współrzędną $x = 2$, więc odcinek $AB$ jest pionowy. Liczymy odległość od $y = -3$ do $y = 5$.'
+    eq: 'a = 3 + 5 = 8'
+    op: 'Wyznaczamy poziomą wysokość $h$ z punktu $C = (-4, 1)$ do prostej $x = 2$'
+    why: 'Wysokość prostopadła do pionowej podstawy biegnie poziomo – liczymy odległość między $x = -4$ a $x = 2$.'
+  - label: 'Krok 2 – Długość wysokości $h$'
+    eq: 'h = 4 + 2 = 6'
+    op: 'Podstawiamy $a = 8$ i $h = 6$ do wzoru na pole trójkąta'
+    why: 'Pole trójkąta to połowa iloczynu podstawy i wysokości.'
+  - label: 'Krok 3 – Podstawienie do wzoru'
+    eq: 'P = \frac{8 \cdot 6}{2}'
+    op: 'Mnożymy w liczniku i dzielimy przez $2$'
+    why: 'Iloczyn $8 \cdot 6 = 48$, a $48 : 2 = 24$.'
+  - label: 'Krok 4 – Pole trójkąta'
+    eq: 'P = \frac{48}{2} = 24'
+result: 'Pole trójkąta $ABC$ wynosi **$24$ jednostki kwadratowe**.'
 ```
 
 ```reveal
 title: Zadanie 3 – środek odcinka
 prompt: 'Punkt S = (1, 2) jest środkiem poziomego odcinka AB, a punkt A ma współrzędne (−3, 2). Jakie współrzędne ma drugi koniec odcinka, czyli punkt B?'
 hint: 'Skoro odcinek jest poziomy, wszystkie trzy punkty mają y = 2. Sprawdź, ile kroków dzieli A od S, i zrób tyle samo kroków w prawo od S.'
-answer: 'Wszystkie punkty leżą na wysokości $y = 2$. Od $x = -3$ do środka $x = 1$ idziemy $3 + 1 = 4$ jednostki w prawo. Żeby dojść do drugiego końca $B$, musimy zrobić jeszcze $4$ jednostki w prawo od $S$: $1 + 4 = 5$. Zatem **$B = (5, 2)$**.'
+steps:
+  - label: 'Krok 1 – Odległość pozioma od $A = (-3, 2)$ do środka $S = (1, 2)$'
+    text: 'Wszystkie trzy punkty leżą na wysokości $y = 2$. Liczymy, ile kroków w prawo dzieli $x = -3$ od $x = 1$.'
+    eq: '3 + 1 = 4'
+    op: 'Robimy tyle samo kroków ($4$) w prawo od środka $x = 1$'
+    why: 'Środek $S$ leży dokładnie w połowie między $A$ i $B$, więc oba odcinki $AS$ i $SB$ są równe.'
+  - label: 'Krok 2 – Współrzędna $x$ punktu $B$'
+    eq: 'x_B = 1 + 4 = 5'
+result: 'Ponieważ druga współrzędna nie zmienia się ($y = 2$), drugi koniec odcinka to **$B = (5, 2)$**.'
 ```
 
 ## Sprawdź się
@@ -236,7 +318,7 @@ questions:
         feedback: 'Liczby −5 i 4 leżą po przeciwnych stronach zera, więc ich odległość to 5 + 4.'
       - text: '8'
       - text: '6'
-    explanation: 'Oba punkty mają y = 3 (odcinek poziomy), a odległość między −5 i 4 wynosi 5 + 4 = 9.'
+    explanation: 'Oba punkty mają $y = 3$ (odcinek poziomy), a odległość między $-5$ i $4$ wynosi $5 + 4 = 9$.'
   - question: 'Jaką długość ma odcinek o końcach C = (−2, −9) i D = (−2, −3)?'
     options:
       - text: '6'
@@ -246,7 +328,7 @@ questions:
       - text: '−6'
         feedback: 'Długość odcinka jest zawsze liczbą dodatnią.'
       - text: '4'
-    explanation: 'Odcinek jest pionowy (x = −2), a odległość między −9 i −3 to 9 − 3 = 6.'
+    explanation: 'Odcinek jest pionowy ($x = -2$), a odległość między $-9$ i $-3$ to $9 - 3 = 6$.'
   - question: 'Trzy wierzchołki prostokąta o bokach równoległych do osi to (−1, 2), (4, 2) i (4, −3). Jakie są współrzędne czwartego wierzchołka?'
     options:
       - text: '(−1, −3)'
@@ -256,7 +338,7 @@ questions:
       - text: '(4, −1)'
         feedback: 'Współrzędna x = 4 wystąpiła już dwa razy!'
       - text: '(−1, 3)'
-    explanation: 'Pary współrzędnych: x to −1, 4, 4 (brakuje −1), a y to 2, 2, −3 (brakuje −3), więc (−1, −3).'
+    explanation: 'Pary współrzędnych: $x$ to $-1, 4, 4$ (brakuje $-1$), a $y$ to $2, 2, -3$ (brakuje $-3$), więc $(-1, -3)$.'
   - question: 'Jakie pole ma prostokąt z poprzedniego pytania o wierzchołkach (−1, 2), (4, 2), (4, −3), (−1, −3)?'
     options:
       - text: '25'
@@ -265,7 +347,21 @@ questions:
         feedback: 'To jest obwód tego kwadratu, a pytamy o pole!'
       - text: '15'
       - text: '9'
-    explanation: 'Bok poziomy od −1 do 4 ma długość 5, bok pionowy od −3 do 2 też ma długość 5. Pole to 5 · 5 = 25.'
+    explanation: |
+      Liczymy długości obu boków (od $-1$ do $4$ w poziomie oraz od $-3$ do $2$ w pionie):
+
+      $$
+      \begin{aligned}
+      a &= 1 + 4 = 5 \\
+      b &= 3 + 2 = 5
+      \end{aligned}
+      $$
+
+      Obliczamy pole otrzymanego kwadratu:
+
+      $$
+      P = 5 \cdot 5 = 25
+      $$
   - question: 'Jakie pole ma trójkąt o wierzchołkach K = (−3, 1), L = (3, 1) i M = (0, 5)?'
     options:
       - text: '12'
@@ -275,7 +371,24 @@ questions:
       - text: '15'
         feedback: 'Wysokość mierzymy od linii y = 1 do y = 5, czyli wynosi 4, a nie 5.'
       - text: '10'
-    explanation: 'Podstawa KL ma długość 3 + 3 = 6, wysokość od y = 1 do y = 5 wynosi 5 − 1 = 4. Pole to (6 · 4) : 2 = 12.'
+    explanation: |
+      Pozioma podstawa $KL$ (na linii $y = 1$) ma długość od $-3$ do $3$:
+
+      $$
+      a = 3 + 3 = 6
+      $$
+
+      Wysokość z punktu $M = (0, 5)$ do linii $y = 1$:
+
+      $$
+      h = 5 - 1 = 4
+      $$
+
+      Obliczamy pole trójkąta:
+
+      $$
+      P = \frac{6 \cdot 4}{2} = 12
+      $$
 ```
 
 ## Podsumowanie

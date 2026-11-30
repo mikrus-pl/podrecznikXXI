@@ -161,16 +161,37 @@ prompt: |
   3. Sprawdź, czy ryzykowna hipoteza „dwa razy wyżej = dwa razy dalej” potwierdziła się w granicach niepewności (porównaj 5 cm z 10 cm oraz 10 cm z 20 cm).
   4. Podaj dwa realne źródła niedokładności w tym doświadczeniu.
 hint: 'Dla 15 cm dodaj trzy wyniki i podziel przez 3. Dla 20 cm odejmij najmniejszy wynik (180 cm) od największego (188 cm) i podziel tę różnicę przez 2.'
-answer: |
-  1. Średnia dla $h = 15\ \text{cm}$:
-     $$s = \frac{135 + 141 + 138}{3}\ \text{cm} = \frac{414}{3}\ \text{cm} = 138\ \text{cm}$$
-  2. Rozrzut dla $h = 20\ \text{cm}$: $188\ \text{cm} - 180\ \text{cm} = 8\ \text{cm}$. Połowa rozrzutu: $8\ \text{cm} : 2 = 4\ \text{cm}$.
-     Zapis wyniku: $s = (184 \pm 4)\ \text{cm}$.
-  3. **Sprawdzenie hipotezy:**
-     - dla $5\ \text{cm} \to 46\ \text{cm}$, dla $10\ \text{cm} \to 92\ \text{cm}$ (dokładnie $2 \times 46\ \text{cm}$!),
-     - dla $10\ \text{cm} \to 92\ \text{cm}$, dla $20\ \text{cm} \to 184\ \text{cm}$ (dokładnie $2 \times 92\ \text{cm}$!).
-     Na wykresie $s(h)$ punkty układają się wzdłuż prostej wychodzącej z zera (przyrost ok. $9{,}2\ \text{cm}$ drogi na każdy $1\ \text{cm}$ wysokości). **Hipoteza się potwierdziła!**
-  4. **Przykładowe źródła niedokładności:** trudność z puszczeniem kulki za każdym razem idealnie bez lekkiego popchnięcia, drobne nierówności lub pyłki na podłodze, minimalne przesuwanie się końca pochylni przy uderzeniu kulki.
+steps:
+  - label: 'Krok 1 – Suma trzech prób dla $h = 15\ \text{cm}$'
+    text: 'Dodajemy trzy zmierzone drogi dla wysokości startu $15\ \text{cm}$.'
+    eq: '135\ \text{cm} + 141\ \text{cm} + 138\ \text{cm} = 414\ \text{cm}'
+    op: 'Dzielimy sumę przez liczbę prób ($3$)'
+    why: 'Średnia arytmetyczna to suma wszystkich wyników podzielona przez liczbę powtórzeń.'
+  - label: 'Krok 2 – Średnia droga dla $h = 15\ \text{cm}$'
+    eq: 's = \frac{414\ \text{cm}}{3} = 138\ \text{cm}'
+    op: 'Przechodzimy do punktu 2 i obliczamy rozrzut dla $h = 20\ \text{cm}$'
+    why: 'Rozrzut to różnica między największym ($188\ \text{cm}$) a najmniejszym ($180\ \text{cm}$) wynikiem z trzech prób.'
+  - label: 'Krok 3 – Rozrzut wyników dla $h = 20\ \text{cm}$'
+    eq: '188\ \text{cm} - 180\ \text{cm} = 8\ \text{cm}'
+    op: 'Dzielimy rozrzut przez $2$, aby oszacować niepewność'
+    why: 'Niepewność pomiaru szacujemy jako połowę rozrzutu całej serii.'
+  - label: 'Krok 4 – Niepewność pomiaru dla $h = 20\ \text{cm}$'
+    eq: '8\ \text{cm} : 2 = 4\ \text{cm}'
+    note: 'Zapis wyniku ze średnią ($184\ \text{cm}$) i niepewnością: $s = (184 \pm 4)\ \text{cm}$.'
+    op: 'Sprawdzamy hipotezę „dwa razy wyżej = dwa razy dalej” (punkt 3)'
+    why: 'Porównujemy średnie drogi przy podwojeniu wysokości startu: $5\ \text{cm} \to 10\ \text{cm}$ oraz $10\ \text{cm} \to 20\ \text{cm}$.'
+  - label: 'Krok 5 – Weryfikacja hipotezy'
+    eq: |
+      \begin{aligned}
+      \frac{92\ \text{cm}}{46\ \text{cm}} &= 2 \\
+      \frac{184\ \text{cm}}{92\ \text{cm}} &= 2
+      \end{aligned}
+    note: 'Na wykresie $s(h)$ punkty układają się wzdłuż prostej wychodzącej z zera (przyrost ok. $9{,}2\ \text{cm}$ drogi na każdy $1\ \text{cm}$ wysokości). **Hipoteza się potwierdziła!**'
+result: |
+  1. Brakująca średnia dla $h = 15\ \text{cm}$ wynosi **$138\ \text{cm}$**.
+  2. Wynik dla $h = 20\ \text{cm}$ z niepewnością: **$s = (184 \pm 4)\ \text{cm}$**.
+  3. Hipoteza **potwierdziła się** – podwojenie wysokości startu dokładnie podwaja średnią drogę toczenia.
+  4. Przykładowe źródła niedokładności: trudność z puszczeniem kulki za każdym razem idealnie bez lekkiego popchnięcia, drobne nierówności lub pyłki na podłodze, minimalne przesuwanie się końca pochylni przy uderzeniu kulki.
 ```
 
 ## Dyskusja wyników między zespołami
@@ -181,7 +202,16 @@ W prawdziwej nauce po pomiarach zawsze następuje rozmowa o wynikach. Nawet jeś
 title: Zagadka dyskusyjna – dwie grupy, różne liczby
 prompt: 'Dwie grupy badały Temat 1 (wypływ wody z butelki z otworem przy dnie). Grupa A zmierzyła dla wysokości 20 cm czas wypływu 200 ml wody równy 8,2 s, a dla 5 cm – 16,5 s. Grupa B użyła butelki z węższym otworem i dostała odpowiednio 15,0 s oraz 30,2 s. Czy któraś z grup popełniła błąd? Co wspólnego pokazują oba zestawy danych?'
 hint: 'Porównaj stosunek czasu przy 5 cm do czasu przy 20 cm w grupie A oraz w grupie B.'
-answer: 'Żadna z grup nie popełniła błędu – ich liczby są inne, ponieważ różniła się wielkość otworu (warunek stały w obrębie jednej grupy, ale inny między grupami). Obie grupy odkryły jednak **tę samą regułę fizyczną**: przy czterokrotnie mniejszej wysokości słupa wody (z 20 cm na 5 cm) woda wypływa mniej więcej **dwa razy wolniej** ($16{,}5 : 8{,}2 \approx 2{,}0$ oraz $30{,}2 : 15{,}0 \approx 2{,}0$). Gdy niezależne zespoły dochodzą do tej samej zależności, wynik jest dużo bardziej wiarygodny!'
+steps:
+  - label: 'Krok 1 – Stosunek czasów w grupie A'
+    text: 'Dzielimy czas wypływu dla $h = 5\ \text{cm}$ ($16{,}5\ \text{s}$) przez czas dla $h = 20\ \text{cm}$ ($8{,}2\ \text{s}$).'
+    eq: '\frac{16{,}5\ \text{s}}{8{,}2\ \text{s}} \approx 2{,}0'
+    op: 'Sprawdzamy ten sam stosunek czasów w grupie B'
+    why: 'Grupa B użyła węższego otworu (inny warunek stały), więc same czasy są dłuższe – sprawdzamy, czy zależność od wysokości słupa wody jest taka sama.'
+  - label: 'Krok 2 – Stosunek czasów w grupie B'
+    text: 'Dzielimy czas wypływu dla $h = 5\ \text{cm}$ ($30{,}2\ \text{s}$) przez czas dla $h = 20\ \text{cm}$ ($15{,}0\ \text{s}$).'
+    eq: '\frac{30{,}2\ \text{s}}{15{,}0\ \text{s}} \approx 2{,}0'
+result: 'Żadna z grup nie popełniła błędu – różne liczby wynikają z innej wielkości otworu. Obie grupy odkryły jednak **tę samą regułę fizyczną**: przy czterokrotnie mniejszej wysokości słupa wody (z $20\ \text{cm}$ na $5\ \text{cm}$) woda wypływa mniej więcej **dwa razy wolniej**. Gdy niezależne zespoły dochodzą do tej samej zależności, wynik jest dużo bardziej wiarygodny!'
 ```
 
 ```callout
@@ -217,7 +247,26 @@ questions:
       - text: 'średnia 11,9 s; niepewność 0,6 s'
         feedback: 0,6 s to cały rozrzut (12,2 − 11,6). Niepewność szacujemy jako połowę rozrzutu.
       - text: 'średnia 12,0 s; niepewność 0,2 s'
-    explanation: 'Średnia: $(11{,}6 + 12{,}2 + 11{,}9) : 3 = 35{,}7 : 3 = 11{,}9\ \text{s}$. Niepewność: $(12{,}2 - 11{,}6) : 2 = 0{,}3\ \text{s}$.'
+    explanation: |
+      Najpierw obliczamy średnią z trzech pomiarów:
+
+      $$
+      11{,}6\ \text{s} + 12{,}2\ \text{s} + 11{,}9\ \text{s} = 35{,}7\ \text{s}
+      $$
+
+      $$
+      35{,}7\ \text{s} : 3 = 11{,}9\ \text{s}
+      $$
+
+      Następnie wyznaczamy rozrzut wyników i dzielimy go przez $2$:
+
+      $$
+      12{,}2\ \text{s} - 11{,}6\ \text{s} = 0{,}6\ \text{s}
+      $$
+
+      $$
+      0{,}6\ \text{s} : 2 = 0{,}3\ \text{s}
+      $$
   - question: Który opis źródła niedokładności jest konkretny i przydatny w notatce laboratoryjnej?
     options:
       - text: 'Woda w butelce opadała podczas odczytu zasięgu, a linijka miała działkę 0,5 cm.'

@@ -119,7 +119,10 @@ Sprawdź, jak łatwo liczy się wtedy dodawanie:
 ```callout
 kind: zapamietaj
 title: Dodanie liczby ujemnej to odejmowanie
-text: 'Dołożenie długu zmniejsza Twój majątek, więc **dodanie liczby ujemnej działa dokładnie tak samo jak odjęcie liczby dodatniej**: $6 + (-9) = 6 - 9 = -3$, a $-4 + (-3) = -4 - 3 = -7$.'
+text: |
+  Dołożenie długu zmniejsza Twój majątek, więc **dodanie liczby ujemnej działa dokładnie tak samo jak odjęcie liczby dodatniej**:
+  - $6 + (-9)$ zamieniamy na $6 - 9$, co daje $-3$,
+  - $-4 + (-3)$ zamieniamy na $-4 - 3$, co daje $-7$.
 ```
 
 ```numberline
@@ -140,9 +143,22 @@ Wyobraź sobie kieszonkowe Leny. Lena ma w skarbonce $8\text{ zł}$ gotówki, al
 
 W dzień urodzin brat mówi: „Dobra, **daruję Ci ten dług**!” i zabiera karteczkę z napisem $-3\text{ zł}$. Co właśnie się stało? Od bilansu $5\text{ zł}$ **odjęto** dług $(-3\text{ zł})$, czyli obliczamy $5 - (-3)$. Ile pieniędzy ma teraz Lena? Całe **$8\text{ zł}$**, bo dług zniknął!
 
-$$
-5 - (-3) = 5 + 3 = 8
-$$
+```derivation
+title: 'Odejmowanie liczby ujemnej krok po kroku'
+intro: 'Sprawdźmy na przykładzie Leny, co dzieje się z bilansem $5\text{ zł}$ po darowaniu długu $-3\text{ zł}$.'
+steps:
+  - label: 'Krok 1 – Zapisujemy odjęcie długu'
+    eq: '5 - (-3)'
+    op: 'Zamieniamy odjęcie liczby ujemnej na dodanie liczby przeciwnej'
+    why: 'Usunięcie długu $-3\text{ zł}$ powiększa majątek dokładnie o $3\text{ zł}$, więc $- (-3)$ zastępujemy przez $+ 3$.'
+  - label: 'Krok 2 – Przekształcony rachunek'
+    eq: '5 + 3'
+    op: 'Wykonujemy zwykłe dodawanie'
+    why: 'Zostało proste dodawanie dwóch liczb dodatnich.'
+  - label: 'Krok 3 – Wynik'
+    eq: '8'
+result: 'Po darowaniu długu Lena ma pełne **$8\text{ zł}$**.'
+```
 
 Możesz też pomyśleć o **balonie unoszącym się w powietrzu**, do którego przywiązano worki z piaskiem. Każdy worek ciągnie balon o $1\text{ m}$ w dół (to $-1$). Gdy **odczepiasz (odejmujesz)** $3$ worki piasku, balon leci o $3\text{ m}$ **w górę** ($+3$)!
 
@@ -207,14 +223,21 @@ steps:
   - icon: 🚀
     text: 'Odczepiamy (odejmujemy) te trzy worki: zapisujemy **$5 - (-3)$**.'
   - icon: ✨
-    text: 'Bez obciążenia balon unosi się o $3\text{ m}$ w górę: **$5 - (-3) = 5 + 3 = 8$**!'
+    text: 'Bez obciążenia balon unosi się o $3\text{ m}$ w górę: **$5 + 3 = 8$**!'
 done: Dwa minusy dają plus!
 ```
 
 ```callout
 kind: zapamietaj
 title: Odejmowanie liczby ujemnej
-text: '**Odjęcie liczby ujemnej to dodanie liczby przeciwnej** (dodatniej): $a - (-b) = a + b$. Przykłady: $5 - (-3) = 5 + 3 = 8$ oraz $-4 - (-6) = -4 + 6 = 2$.'
+text: |
+  **Odjęcie liczby ujemnej to dodanie liczby przeciwnej** (dodatniej):
+
+  $$
+  a - (-b) = a + b
+  $$
+
+  Na przykład $5 - (-3)$ zamieniamy na $5 + 3$ (wynik $8$), a $-4 - (-6)$ zamieniamy na $-4 + 6$ (wynik $2$).
 ```
 
 Sprawdź tę zasadę na osi liczbowej!
@@ -248,21 +271,51 @@ pairs:
 title: Zadanie 1 – winda w wysokim biurowcu
 prompt: 'Antek wsiadł do windy na podziemnym parkingu na poziomie −3. Pojechał 7 pięter w górę, żeby odebrać paczkę, a potem zjechał 6 pięter w dół. Zapisz jego drogę jednym działaniem i oblicz, na którym piętrze wysiadł.'
 hint: 'Jazda w górę to dodawanie (+7), a jazda w dół to odejmowanie (−6).'
-answer: 'Zapisujemy działanie: $-3 + 7 - 6$. Najpierw $-3 + 7 = 4$ (Antek odebrał paczkę na $4.$ piętrze). Następnie $4 - 6 = -2$. Antek wysiadł na poziomie **$-2$**.'
+steps:
+  - label: 'Krok 1 – Zapisujemy drogę windy jednym wyrażeniem'
+    eq: '-3 + 7 - 6'
+    op: 'Najpierw obliczamy przejazd $7$ pięter w górę ($-3 + 7$)'
+    why: 'Dodawanie i odejmowanie wykonujemy po kolei od lewej do prawej. Od $-3$ idziemy $3$ piętra do zera i jeszcze $4$ wyżej.'
+  - label: 'Krok 2 – Po odbiorze paczki na $4.$ piętrze'
+    eq: '4 - 6'
+    op: 'Zjeżdżamy $6$ pięter w dół ($4 - 6$)'
+    why: 'Z $4.$ piętra zjeżdżamy $4$ piętra do poziomu $0$ i jeszcze $2$ piętra pod ziemię.'
+  - label: 'Krok 3 – Końcowe piętro'
+    eq: '-2'
+result: 'Antek wysiadł na poziomie **$-2$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – zimowy dzień w górach
 prompt: 'W schronisku górskim o 6:00 było −9 °C. Do południa temperatura wzrosła o 12 °C, a po zachodzie słońca spadła o 7 °C. Jaka temperatura była wieczorem?'
 hint: 'Licz krok po kroku: najpierw przejdź przez zero w górę, a potem w dół.'
-answer: 'W południe było $-9 + 12 = 3\text{ }^\circ\text{C}$. Wieczorem temperatura spadła o $7$ stopni: $3 - 7 = -4\text{ }^\circ\text{C}$. Wieczorem termometr wskazywał **$-4\text{ }^\circ\text{C}$**.'
+steps:
+  - label: 'Krok 1 – Temperatura w południe'
+    eq: '-9 + 12 = 3'
+    note: 'Od $-9$ idziemy $9$ stopni do zera i jeszcze $3$ stopnie w górę – w południe było $3\text{ }^\circ\text{C}$.'
+    op: 'Odejmujemy wieczorny spadek o $7\text{ }^\circ\text{C}$'
+    why: 'Spadek temperatury oznacza przesunięcie o $7$ jednostek w lewo na osi liczbowej.'
+  - label: 'Krok 2 – Temperatura wieczorem'
+    eq: '3 - 7 = -4'
+result: 'Wieczorem termometr wskazywał **$-4\text{ }^\circ\text{C}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – anulowana kara w grze
 prompt: 'Nina miała w grze komputerowej −2 punkty. Za znalezienie ukrytego klucza system usunął jej wcześniejszą karę wynoszącą −6 punktów. Zapisz tę sytuację za pomocą odejmowania i oblicz nowy wynik Niny.'
 hint: 'Usunięcie kary −6 oznacza odjęcie liczby −6 od aktualnego wyniku −2.'
-answer: 'Zapisujemy: $-2 - (-6)$. Odjęcie liczby ujemnej to dodanie liczby przeciwnej, więc $-2 + 6 = 4$. Nina ma teraz **$4$ punkty**.'
+steps:
+  - label: 'Krok 1 – Zapisujemy usunięcie kary jako odejmowanie'
+    eq: '-2 - (-6)'
+    op: 'Zamieniamy odjęcie liczby ujemnej na dodanie liczby przeciwnej'
+    why: 'Anulowanie kary $-6$ poprawia wynik o $6$ punktów, więc $- (-6)$ zamieniamy na $+ 6$.'
+  - label: 'Krok 2 – Przekształcony rachunek'
+    eq: '-2 + 6'
+    op: 'Przesuwamy się od $-2$ o $6$ kroków w prawo'
+    why: 'Dwa kroki doprowadzają do zera, a pozostałe $4$ kroki prowadzą na stronę dodatnią.'
+  - label: 'Krok 3 – Nowy wynik Niny'
+    eq: '4'
+result: 'Nina ma teraz **$4$ punkty**.'
 ```
 
 ## Sprawdź się
@@ -279,7 +332,7 @@ questions:
       - text: '−14'
         feedback: 'Dodajemy +9, czyli idziemy w prawo, a nie w lewo.'
       - text: '14'
-    explanation: 'Od −5 do zera jest 5 kroków i zostają jeszcze 4 kroki w prawo: −5 + 9 = 4.'
+    explanation: 'Od $-5$ do zera jest $5$ kroków i zostają jeszcze $4$ kroki w prawo: $-5 + 9 = 4$.'
   - question: 'Ile wynosi wynik działania 4 − 11?'
     options:
       - text: '−7'
@@ -289,7 +342,7 @@ questions:
       - text: '−15'
         feedback: 'Z punktu 4 cofamy się o 4 do zera i jeszcze o 7 za zero.'
       - text: '−6'
-    explanation: 'Cofamy się o 4 kroki do zera i jeszcze o 7 kroków na stronę ujemną: 4 − 11 = −7.'
+    explanation: 'Cofamy się o $4$ kroki do zera i jeszcze o $7$ kroków na stronę ujemną: $4 - 11 = -7$.'
   - question: 'Ile wynosi wynik działania −6 + (−7)?'
     options:
       - text: '−13'
@@ -299,7 +352,18 @@ questions:
       - text: '1'
       - text: '13'
         feedback: 'Suma dwóch liczb ujemnych jest zawsze ujemna.'
-    explanation: 'Dodanie liczby ujemnej oznacza ruch w lewo: −6 + (−7) = −6 − 7 = −13.'
+    explanation: |
+      Dodanie liczby ujemnej działa tak samo jak odejmowanie:
+
+      $$
+      -6 + (-7) = -6 - 7
+      $$
+
+      Cofamy się z $-6$ jeszcze o $7$ kroków w lewo:
+
+      $$
+      -6 - 7 = -13
+      $$
   - question: 'Ile wynosi wynik działania 3 − (−5)?'
     options:
       - text: '8'
@@ -308,7 +372,18 @@ questions:
         feedback: 'Pamiętaj: odjęcie długu (−5) powiększa wynik, a nie zmniejsza!'
       - text: '2'
       - text: '−8'
-    explanation: 'Odjęcie liczby ujemnej to dodanie liczby przeciwnej: 3 − (−5) = 3 + 5 = 8.'
+    explanation: |
+      Odjęcie liczby ujemnej to dodanie liczby przeciwnej:
+
+      $$
+      3 - (-5) = 3 + 5
+      $$
+
+      Po dodaniu dostajemy:
+
+      $$
+      3 + 5 = 8
+      $$
   - question: 'Zaznacz wszystkie działania, których wynik wynosi −2.'
     multiple: true
     options:
@@ -319,8 +394,25 @@ questions:
       - text: '3 + (−5)'
         correct: true
       - text: '−1 − (−1)'
-        feedback: '−1 − (−1) = −1 + 1 = 0.'
-    explanation: '−7 + 5 = −2, −6 − (−4) = −6 + 4 = −2 oraz 3 + (−5) = 3 − 5 = −2.'
+        feedback: 'Odjęcie $-1$ zamienia się w dodanie $1$, więc $-1 + 1 = 0$.'
+    explanation: |
+      Sprawdźmy każde z trzech poprawnych działań osobno:
+
+      $$
+      -7 + 5 = -2
+      $$
+
+      Dla $-6 - (-4)$ zamieniamy dwa minusy na plus:
+
+      $$
+      -6 + 4 = -2
+      $$
+
+      Dla $3 + (-5)$ zamieniamy dodanie liczby ujemnej na odejmowanie:
+
+      $$
+      3 - 5 = -2
+      $$
 ```
 
 ## Podsumowanie

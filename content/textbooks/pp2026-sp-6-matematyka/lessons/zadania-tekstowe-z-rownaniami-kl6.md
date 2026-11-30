@@ -67,7 +67,24 @@ Zamiast strzelać na ślepo, możemy zamienić tę zagadkę w jedno krótkie ró
 - dodajemy $8$: $3x + 8$,
 - otrzymujemy $29$: **$3x + 8 = 29$**.
 
-Rozwiązujemy metodą równowagi: odejmujemy $8$ ($3x = 21$), dzielimy przez $3$ ($x = 7$). Sprawdźmy zagadkę: $7 \cdot 3 + 8 = 21 + 8 = 29$! Zgadza się!
+```derivation
+title: 'Rozwiązanie zagadki liczbowej metodą równowagi'
+steps:
+  - label: 'Krok 1 – Ułożone równanie'
+    eq: '3x + 8 = 29'
+    op: 'Odejmujemy $8$ od obu stron równania ($\mid -8$)'
+    why: 'Cofamy ostatnie działanie z zagadki, aby po lewej stronie zostało samo $3x$.'
+  - eq: '3x = 21'
+    op: 'Dzielimy obie strony przez $3$ ($\mid :3$)'
+    why: 'Dzielenie przez $3$ cofa mnożenie i odsłania pomyślaną liczbę $x$.'
+  - eq: 'x = 7'
+    op: 'Sprawdzamy wynik bezpośrednio w treści zagadki'
+    why: 'Mnożymy $7$ przez $3$ i dodajemy $8$, żeby upewnić się, że wyjdzie dokładnie $29$.'
+  - label: 'Krok 2 – Sprawdzenie'
+    eq: '7 \cdot 3 + 8 = 29'
+    note: 'Mamy $7 \cdot 3 = 21$, a $21 + 8 = 29$ – zgadza się!'
+result: 'Pomyślana liczba z zagadki to **$7$**.'
+```
 
 Dokładnie tak samo rozwiązuje się zadania tekstowe z codziennego życia – niezależnie od tego, czy dotyczą zakupów, wieku rodzeństwa, wycieczki szkolnej czy boków figury geometrycznej.
 
@@ -164,42 +181,87 @@ parts:
 
 **Treść:** Filip kupił w sklepie papierniczym $4$ jednakowe zeszyty w kratkę oraz piórnik za $26\ \text{zł}$. Przy kasie zapłacił dokładnie $54\ \text{zł}$. Ile kosztował jeden zeszyt?
 
-1. **Niewiadoma:** $x$ – cena jednego zeszytu (w zł).
-2. **Wyrażenia:** $4$ zeszyty kosztują $4x\ \text{zł}$, a razem z piórnikiem zakupy kosztują $4x + 26\ \text{zł}$.
-3. **Równanie:**
-   $$4x + 26 = 54 \quad \mid -26$$
-   $$4x = 28 \quad \mid :4$$
-   $$x = 7$$
-4. **Sprawdzenie w treści i ocena sensu:** Cztery zeszyty po $7\ \text{zł}$ kosztują $28\ \text{zł}$. Po dodaniu piórnika za $26\ \text{zł}$ dostajemy $28 + 26 = 54\ \text{zł}$. Cena $7\ \text{zł}$ jest dodatnia i całkowicie realistyczna.
-5. **Odpowiedź:** Jeden zeszyt kosztował **$7\ \text{zł}$**.
+```derivation
+title: 'Przykład 1 – Zeszyty Filipa krok po kroku'
+intro: 'Niech $x$ oznacza cenę jednego zeszytu (w zł). Wtedy $4$ zeszyty kosztują $4x\ \text{zł}$, a razem z piórnikiem zakupy kosztują $4x + 26\ \text{zł}$.'
+steps:
+  - label: 'Krok 1 – Układamy równanie z treści zadania'
+    eq: '4x + 26 = 54'
+    op: 'Odejmujemy $26$ od obu stron równania ($\mid -26$)'
+    why: 'Odliczamy cenę piórnika z obu stron, aby po lewej stronie została wyłącznie cena $4$ zeszytów.'
+  - eq: '4x = 28'
+    op: 'Dzielimy obie strony przez $4$ ($\mid :4$)'
+    why: 'Skoro $4$ jednakowe zeszyty kosztują $28\ \text{zł}$, dzielenie przez $4$ da cenę jednego zeszytu.'
+  - eq: 'x = 7'
+    op: 'Sprawdzamy wynik w treści zadania i oceniamy jego sens'
+    why: 'Wstawiamy $7\ \text{zł}$ z powrotem do opisu zakupów i upewniamy się, że cena jest dodatnia i realistyczna.'
+  - label: 'Krok 2 – Sprawdzenie w treści'
+    eq: '4 \cdot 7 + 26 = 54'
+    note: 'Cztery zeszyty po $7\ \text{zł}$ to $28\ \text{zł}$, a po dodaniu piórnika za $26\ \text{zł}$ dostajemy $54\ \text{zł}$. Cena $7\ \text{zł}$ jest dodatnia i całkowicie realistyczna.'
+result: 'Jeden zeszyt kosztował **$7\ \text{zł}$**.'
+```
 
 ### Przykład 2: Dwie części razem – pamiętaj o łączeniu „pudełek”!
 
 **Treść:** Zuzia i jej młodszy brat Antek nazbierali w parku razem $42$ kasztany. Zuzia zebrała $2$ razy więcej kasztanów niż Antek. Ile kasztanów zebrało każde z nich?
 
-1. **Niewiadoma:** Wybieramy mniejszą liczbę: $x$ – liczba kasztanów Antka.
-2. **Pozostałe wielkości:** Zuzia zebrała $2$ razy więcej, czyli **$2x$** kasztanów.
-3. **Łączenie i równanie:** Jedno pudełko ($x$) plus dwa takie same pudełka ($2x$) to razem trzy pudełka (**$3x$**)!
-   $$x + 2x = 42$$
-   $$3x = 42 \quad \mid :3$$
-   $$x = 14$$
-4. **Doliczenie drugiej liczby:** Antek zebrał $14$ kasztanów, a Zuzia $2 \cdot 14 = 28$ kasztanów.
-5. **Sprawdzenie w treści:** Czy $28$ to dwa razy więcej niż $14$? Tak! Czy razem to $42$? $14 + 28 = 42$ – zgadza się!
-6. **Odpowiedź:** Antek zebrał **$14$**, a Zuzia **$28$** kasztanów.
+```derivation
+title: 'Przykład 2 – Kasztany Zuzi i Antka krok po kroku'
+intro: 'Wybieramy mniejszą liczbę jako niewiadomą: $x$ – liczba kasztanów Antka. Zuzia zebrała $2$ razy więcej, czyli $2x$ kasztanów.'
+steps:
+  - label: 'Krok 1 – Zapisujemy sumę kasztanów obojga dzieci'
+    eq: 'x + 2x = 42'
+    op: 'Łączymy wyrazy z niewiadomą $x$'
+    why: 'Jedno pudełko ($x$) plus dwa takie same pudełka ($2x$) to razem trzy pudełka ($3x$).'
+  - eq: '3x = 42'
+    op: 'Dzielimy obie strony przez $3$ ($\mid :3$)'
+    why: 'Dzielimy $42$ kasztany na $3$ równe pudełka, aby poznać liczbę kasztanów Antka.'
+  - eq: 'x = 14'
+    note: 'Antek zebrał $14$ kasztanów.'
+    op: 'Doliczamy liczbę kasztanów Zuzi ($2x$)'
+    why: 'Zadanie pyta o oboje dzieci, więc po obliczeniu $x$ wyznaczamy też wynik Zuzi.'
+  - label: 'Krok 2 – Kasztany Zuzi'
+    eq: '2 \cdot 14 = 28'
+    op: 'Sprawdzamy wynik w treści zadania'
+    why: 'Upewniamy się, że Zuzia ma dwa razy więcej niż Antek i że razem nazbierali $42$ kasztany.'
+  - label: 'Krok 3 – Sprawdzenie w treści'
+    eq: '14 + 28 = 42'
+    note: 'Czy $28$ to dwa razy więcej niż $14$? Tak! A razem daje dokładnie $42$ – zgadza się!'
+result: 'Antek zebrał **$14$**, a Zuzia **$28$** kasztanów.'
+```
 
 ### Przykład 3: Obwód prostokąta
 
 **Treść:** Obwód prostokątnej działki wynosi $34\ \text{m}$. Dłuższy bok działki jest o $3\ \text{m}$ dłuższy od krótszego boku. Jakie wymiary ma ta działka?
 
-1. **Niewiadoma:** $x$ – długość krótszego boku (w metrach).
-2. **Drugi bok:** $x + 3$ (w metrach).
-3. **Półobwód i równanie:** Zamiast dodawać od razu wszystkie cztery boki, zauważ, że jeden krótszy bok i jeden dłuższy dają dokładnie **połowę obwodu**, czyli $34 : 2 = 17\ \text{m}$!
-   $$x + (x + 3) = 17$$
-   $$2x + 3 = 17 \quad \mid -3$$
-   $$2x = 14 \quad \mid :2$$
-   $$x = 7$$
-4. **Drugi bok i sprawdzenie:** Krótszy bok ma $7\ \text{m}$, a dłuższy $7 + 3 = 10\ \text{m}$. Obwód wynosi $2 \cdot (7 + 10) = 2 \cdot 17 = 34\ \text{m}$ – idealnie!
-5. **Odpowiedź:** Działka ma wymiary **$7\ \text{m}$ na $10\ \text{m}$**.
+```derivation
+title: 'Przykład 3 – Wymiary prostokątnej działki krok po kroku'
+intro: 'Niech $x$ oznacza długość krótszego boku (w metrach), a $x + 3$ – długość dłuższego boku. Jeden krótszy bok i jeden dłuższy dają dokładnie połowę obwodu, czyli $34 : 2 = 17\ \text{m}$.'
+steps:
+  - label: 'Krok 1 – Zapisujemy równanie na półobwód działki'
+    eq: 'x + (x + 3) = 17'
+    op: 'Opuszczamy nawias i łączymy $x + x$'
+    why: 'Dwa pudełka $x$ dają razem $2x$, dzięki czemu równanie ma najprostszą postać.'
+  - eq: '2x + 3 = 17'
+    op: 'Odejmujemy $3$ od obu stron równania ($\mid -3$)'
+    why: 'Chcemy, aby po lewej stronie zostały wyłącznie wyrazy z niewiadomą ($2x$).'
+  - eq: '2x = 14'
+    op: 'Dzielimy obie strony przez $2$ ($\mid :2$)'
+    why: 'Wyznaczamy długość jednego krótszego boku $x$.'
+  - eq: 'x = 7'
+    note: 'Krótszy bok działki ma $7\ \text{m}$.'
+    op: 'Obliczamy długość dłuższego boku ($x + 3$)'
+    why: 'Zadanie pyta o oba wymiary działki, a dłuższy bok jest o $3\ \text{m}$ dłuższy od krótszego.'
+  - label: 'Krok 2 – Dłuższy bok działki'
+    eq: '7 + 3 = 10'
+    note: 'Dłuższy bok ma $10\ \text{m}$.'
+    op: 'Sprawdzamy obwód całej działki'
+    why: 'Liczymy pełny obwód prostokąta o bokach $7\ \text{m}$ i $10\ \text{m}$, aby potwierdzić $34\ \text{m}$.'
+  - label: 'Krok 3 – Sprawdzenie obwodu'
+    eq: '2 \cdot (7 + 10) = 34'
+    note: 'Ponieważ $7 + 10 = 17$, a $2 \cdot 17 = 34\ \text{m}$, wymiary zgadzają się idealnie!'
+result: 'Działka ma wymiary **$7\ \text{m}$ na $10\ \text{m}$**.'
+```
 
 ## Dlaczego weryfikacja sensu wyniku jest tak ważna?
 
@@ -231,42 +293,66 @@ pairs:
 title: 'Zadanie 1 – tajemnicza skarbonka'
 prompt: 'Kacper miał w skarbonce pewną kwotę. Podwoił swoje oszczędności (dostał dokładnie tyle samo od dziadka), a potem dołożył jeszcze $15\ \text{zł}$ ze sprzedaży starej gry. Teraz ma w skarbonce $95\ \text{zł}$. Ile pieniędzy miał Kacper na początku?'
 hint: 'Oznacz początkową kwotę przez $x$. Po podwojeniu miał $2x$, a po dołożeniu $15\ \text{zł}$ ma $2x + 15$.'
-answer: |-
-  Oznaczmy przez $x$ kwotę na początku (w zł). Układamy równanie:
-  $$2x + 15 = 95 \quad \mid -15$$
-  $$2x = 80 \quad \mid :2$$
-  $$x = 40$$
-  **Sprawdzenie w treści:** Podwojone $40\ \text{zł}$ to $80\ \text{zł}$; po dołożeniu $15\ \text{zł}$ wychodzi $80 + 15 = 95\ \text{zł}$.
-
-  **Odpowiedź:** Na początku Kacper miał w skarbonce **$40\ \text{zł}$**.
+intro: 'Oznaczmy przez $x$ kwotę na początku (w zł). Po podwojeniu było $2x$, a po dołożeniu $15\ \text{zł}$ mamy $2x + 15$.'
+steps:
+  - label: 'Krok 1 – Układamy równanie'
+    eq: '2x + 15 = 95'
+    op: 'Odejmujemy $15$ od obu stron równania ($\mid -15$)'
+    why: 'Cofamy dołożenie $15\ \text{zł}$, aby zobaczyć kwotę tuż po podwojeniu oszczędności.'
+  - eq: '2x = 80'
+    op: 'Dzielimy obie strony przez $2$ ($\mid :2$)'
+    why: 'Skoro podwojona kwota to $80\ \text{zł}$, dzielenie przez $2$ daje oszczędności z początku.'
+  - eq: 'x = 40'
+    op: 'Sprawdzamy wynik bezpośrednio w treści zadania'
+    why: 'Podwajamy $40\ \text{zł}$ i dokładamy $15\ \text{zł}$, żeby sprawdzić, czy wyjdzie $95\ \text{zł}$.'
+  - label: 'Krok 2 – Sprawdzenie w treści'
+    eq: '2 \cdot 40 + 15 = 95'
+    note: 'Podwojone $40\ \text{zł}$ to $80\ \text{zł}$, a $80 + 15 = 95\ \text{zł}$ – wszystko się zgadza!'
+result: 'Na początku Kacper miał w skarbonce **$40\ \text{zł}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – wycieczka klasowa busem'
 prompt: 'Wynajem szkolnego busa kosztuje $200\ \text{zł}$ opłaty stałej plus $15\ \text{zł}$ za każdego uczestnika wycieczki. Cały rachunek wyniósł $470\ \text{zł}$. Ile osób pojechało na wycieczkę?'
 hint: 'Jeśli $x$ to liczba uczestników, to opłata zależna od liczby osób wynosi $15x\ \text{zł}$.'
-answer: |-
-  Niech $x$ oznacza liczbę uczestników wycieczki. Układamy równanie:
-  $$15x + 200 = 470 \quad \mid -200$$
-  $$15x = 270 \quad \mid :15$$
-  $$x = 18$$
-  **Sprawdzenie:** $18 \cdot 15\ \text{zł} + 200\ \text{zł} = 270\ \text{zł} + 200\ \text{zł} = 470\ \text{zł}$. Wynik jest dodatnią liczbą całkowitą – jak najbardziej sensowny dla liczby uczestników.
-
-  **Odpowiedź:** Na wycieczkę pojechało **$18$ osób**.
+intro: 'Niech $x$ oznacza liczbę uczestników wycieczki. Opłata za uczestników wynosi $15x\ \text{zł}$, a z opłatą stałą cały rachunek to $15x + 200\ \text{zł}$.'
+steps:
+  - label: 'Krok 1 – Układamy równanie'
+    eq: '15x + 200 = 470'
+    op: 'Odejmujemy $200$ od obu stron równania ($\mid -200$)'
+    why: 'Odliczamy stałą opłatę za bus, aby została tylko część rachunku zależna od liczby osób.'
+  - eq: '15x = 270'
+    op: 'Dzielimy obie strony przez $15$ ($\mid :15$)'
+    why: 'Każda osoba płaci $15\ \text{zł}$, więc dzielenie $270 : 15$ daje liczbę uczestników.'
+  - eq: 'x = 18'
+    op: 'Sprawdzamy wynik w treści i oceniamy jego sens'
+    why: 'Upewniamy się, że liczba uczestników jest dodatnią liczbą całkowitą i daje rachunek $470\ \text{zł}$.'
+  - label: 'Krok 2 – Sprawdzenie w treści'
+    eq: '18 \cdot 15 + 200 = 470'
+    note: 'Mamy $18 \cdot 15 = 270\ \text{zł}$, a $270 + 200 = 470\ \text{zł}$. Wynik jest dodatnią liczbą całkowitą – jak najbardziej sensowny dla liczby uczestników.'
+result: 'Na wycieczkę pojechało **$18$ osób**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – promocja na klocki'
 prompt: 'Świetlica szkolna kupiła $3$ jednakowe zestawy klocków. W promocji każdy zestaw był tańszy o $6\ \text{zł}$ od ceny regularnej. Za wszystkie trzy zestawy zapłacono łącznie $102\ \text{zł}$. Jaka była regularna cena jednego zestawu przed promocją?'
 hint: 'Jeśli cena przed promocją to $x$, to cena jednego zestawu po rabacie wynosi $x - 6$. Za trzy zestawy płacimy $3(x - 6)$.'
-answer: |-
-  Niech $x$ oznacza regularną cenę jednego zestawu klocków (w zł). Cena promocyjna to $x - 6$.
-  $$3(x - 6) = 102 \quad \mid :3$$
-  $$x - 6 = 34 \quad \mid +6$$
-  $$x = 40$$
-  **Sprawdzenie w treści:** Skoro cena regularna to $40\ \text{zł}$, to po rabacie $6\ \text{zł}$ jeden zestaw kosztował $34\ \text{zł}$. Za trzy zestawy zapłacono $3 \cdot 34 = 102\ \text{zł}$.
-
-  **Odpowiedź:** Cena regularna jednego zestawu klocków wynosiła **$40\ \text{zł}$**.
+intro: 'Niech $x$ oznacza regularną cenę jednego zestawu klocków (w zł). W promocji jeden zestaw kosztował $x - 6$, a trzy zestawy kosztowały $3(x - 6)$.'
+steps:
+  - label: 'Krok 1 – Układamy równanie'
+    eq: '3(x - 6) = 102'
+    op: 'Dzielimy obie strony przez $3$ ($\mid :3$)'
+    why: 'Wyznaczamy najpierw promocyjną cenę jednego zestawu i od razu pozbywamy się nawiasu.'
+  - eq: 'x - 6 = 34'
+    op: 'Dodajemy $6$ do obu stron równania ($\mid +6$)'
+    why: 'Skoro po rabacie $6\ \text{zł}$ zestaw kosztował $34\ \text{zł}$, przed promocją był o $6\ \text{zł}$ droższy.'
+  - eq: 'x = 40'
+    op: 'Sprawdzamy wynik w treści zadania'
+    why: 'Obniżamy $40\ \text{zł}$ o $6\ \text{zł}$ i mnożymy cenę promocyjną przez $3$ zestawy.'
+  - label: 'Krok 2 – Sprawdzenie w treści'
+    eq: '3 \cdot (40 - 6) = 102'
+    note: 'Po rabacie $6\ \text{zł}$ jeden zestaw kosztował $34\ \text{zł}$, a za trzy zestawy zapłacono $3 \cdot 34 = 102\ \text{zł}$.'
+result: 'Cena regularna jednego zestawu klocków wynosiła **$40\ \text{zł}$**.'
 ```
 
 ## Sprawdź się
@@ -284,7 +370,26 @@ questions:
         feedback: '$32$ to czterokrotność szukanej liczby – podziel jeszcze przez $4$.'
       - text: '$7$'
         feedback: 'Sprawdź: $4 \cdot 7 - 9 = 28 - 9 = 19 \neq 23$.'
-    explanation: 'Z równania $4x - 9 = 23$ dostajemy $4x = 32$, czyli $x = 8$. Sprawdzenie: $4 \cdot 8 - 9 = 23$.'
+    explanation: |
+      Układamy równanie z treści zagadki:
+
+      $$
+      4x - 9 = 23
+      $$
+
+      Dodajemy $9$ do obu stron:
+
+      $$
+      4x = 32
+      $$
+
+      Dzielimy obie strony przez $4$:
+
+      $$
+      x = 8
+      $$
+
+      Sprawdzenie: $4 \cdot 8 - 9 = 23$.
   - question: 'Bartek i Lena mają razem $35$ książek. Bartek ma $4$ razy więcej książek niż Lena. Ile książek ma Bartek?'
     options:
       - text: '$28$'
@@ -295,7 +400,26 @@ questions:
         feedback: 'Sprawdź sumę: gdyby Bartek miał $21$, to Lena musiałaby mieć $14$, ale $21$ nie jest $4$ razy większe niż $14$.'
       - text: '$31$'
         feedback: 'Bartek ma $4$ razy więcej, nie o $4$ więcej!'
-    explanation: 'Lena ma $x$ książek, Bartek $4x$. Razem $x + 4x = 5x = 35$, więc $x = 7$ (Lena). Bartek ma $4 \cdot 7 = 28$ książek.'
+    explanation: |
+      Lena ma $x$ książek, a Bartek $4x$. Układamy równanie na łączną liczbę książek:
+
+      $$
+      x + 4x = 35
+      $$
+
+      $$
+      5x = 35
+      $$
+
+      $$
+      x = 7
+      $$
+
+      Tyle książek ma Lena. Bartek ma $4$ razy więcej:
+
+      $$
+      4 \cdot 7 = 28
+      $$
   - question: 'Trójkąt równoramienny ma obwód $32\ \text{cm}$. Jego podstawa ma długość $10\ \text{cm}$. Jakie równanie pozwala obliczyć długość jednego ramienia $x$?'
     options:
       - text: '$2x + 10 = 32$'
@@ -306,7 +430,20 @@ questions:
         feedback: 'To równanie pasowałoby do trójkąta równobocznego, a nie równoramiennego o podstawie $10\ \text{cm}$.'
       - text: '$2(x + 10) = 32$'
         feedback: 'W trójkącie jest tylko jedna podstawa $10\ \text{cm}$, nie dwie!'
-    explanation: 'Obwód to suma dwóch ramion po $x$ oraz podstawy $10\ \text{cm}$, czyli $2x + 10 = 32$ (stąd $x = 11\ \text{cm}$).'
+    explanation: |
+      Obwód trójkąta równoramiennego to suma dwóch równych ramion po $x$ oraz podstawy $10\ \text{cm}$:
+
+      $$
+      x + x + 10 = 32
+      $$
+
+      Po połączeniu ramion otrzymujemy równanie:
+
+      $$
+      2x + 10 = 32
+      $$
+
+      (Stąd $2x = 22$, czyli jedno ramię ma długość $x = 11\ \text{cm}$.)
   - question: 'Rozwiązując zadanie o liczbie uczniów zapisanych na kółko szachowe, otrzymano z równania wynik $x = 12{,}5$. Co należy zrobić?'
     options:
       - text: 'Sprawdzić ponownie treść zadania i równanie, bo liczba uczniów musi być liczbą całkowitą.'
@@ -328,7 +465,26 @@ questions:
         feedback: 'Sprawdź dla $25$: $25$ nawet nie dzieli się bez reszty na $3$!'
       - text: '$15$'
         feedback: 'Dla $15$: $15 : 3 + 2 = 5 + 2 = 7 \neq 9$.'
-    explanation: 'Z równania $\frac{x}{3} + 2 = 9$ otrzymujemy $\frac{x}{3} = 7$, czyli $x = 21$. Sprawdzenie: $21 : 3 + 2 = 9$.'
+    explanation: |
+      Oznaczamy początkową liczbę naklejek przez $x$ i układamy równanie:
+
+      $$
+      \frac{x}{3} + 2 = 9
+      $$
+
+      Odejmujemy $2$ od obu stron:
+
+      $$
+      \frac{x}{3} = 7
+      $$
+
+      Mnożymy obie strony przez $3$:
+
+      $$
+      x = 21
+      $$
+
+      Sprawdzenie: $21 : 3 + 2 = 9$.
 ```
 
 ## Podsumowanie

@@ -99,11 +99,11 @@ parts:
 title: Trzy zagadki – jeden pomysł (całość i dwie części)
 steps:
   - icon: 📦
-    text: '**Typ 1 – brakuje składnika:** $\square + 17 = 45$ (albo $17 + \square = 45$). Liczba **45** to **całość**, a 17 i $\square$ to jej dwie części. Szukamy części → odejmujemy od całości: $\square = 45 - 17 = 28$.'
+    text: '**Typ 1 – brakuje składnika:** $\square + 17 = 45$ (albo $17 + \square = 45$). Liczba **45** to **całość**, a 17 i $\square$ to jej dwie części. Szukamy części → odejmujemy od całości: $45 - 17 = 28$, więc $\square = 28$.'
   - icon: 🍬
-    text: '**Typ 2 – brakuje odjemnej:** $\square - 19 = 35$. Z pudełka wyjęto 19 cukierków i zostało jeszcze 35. Okienko $\square$ to pełne pudełko, czyli **całość**! Składamy obie części z powrotem → dodajemy: $\square = 35 + 19 = 54$.'
+    text: '**Typ 2 – brakuje odjemnej:** $\square - 19 = 35$. Z pudełka wyjęto 19 cukierków i zostało jeszcze 35. Okienko $\square$ to pełne pudełko, czyli **całość**! Składamy obie części z powrotem → dodajemy: $35 + 19 = 54$, więc $\square = 54$.'
   - icon: 🔍
-    text: '**Typ 3 – brakuje odjemnika:** $62 - \square = 28$. W pudełku były **62** cukierki (**całość**), wyjęto część ($\square$) i zostało 28 (druga część). Szukamy brakującej części → odejmujemy od całości: $\square = 62 - 28 = 34$.'
+    text: '**Typ 3 – brakuje odjemnika:** $62 - \square = 28$. W pudełku były **62** cukierki (**całość**), wyjęto część ($\square$) i zostało 28 (druga część). Szukamy brakującej części → odejmujemy od całości: $62 - 28 = 34$, więc $\square = 34$.'
   - title: Jedna zasada zamiast trzech regułek
     text: 'Zawsze zapytaj: **czy okienko jest całością (największą liczbą), czy jedną z dwóch części?** Jeśli szukasz **całości** – dodaj części. Jeśli szukasz **części** – odejmij drugą część od całości!'
 done: Genialnie proste!
@@ -193,11 +193,21 @@ $$
 [\text{start } \square] \xrightarrow{+15} [\text{po środku}] \xrightarrow{-8} [30]
 $$
 
-Aby rozwikłać zagadkę, puszczamy maszynę **od końca do początku**, zamieniając każdy krok na działanie odwrotne!
-1. Ostatni krok to było $-8$, więc cofając się, robimy **+8**: $30 + 8 = 38$. (Tyle było po środku!)
-2. Pierwszy krok to było $+15$, więc cofając się, robimy **−15**: $38 - 15 = 23$. (Tyle było na starcie!)
-
-**Sprawdzenie od początku:** $23 + 15 = 38$, a $38 - 8 = 30$. Zgadza się!
+```derivation
+title: 'Przykład – Cofamy maszynę liczbową Hani'
+intro: 'Puszczamy maszynę **od końca do początku**, zamieniając każdy krok na działanie odwrotne.'
+steps:
+  - label: 'Krok 1 – Cofamy ostatnie działanie (−8)'
+    text: 'Zaczynamy od wyniku końcowego $30$. Ostatni krok to było $-8$, więc cofając się, robimy $+8$:'
+    eq: '30 + 8 = 38'
+    note: 'Tyle było w maszynie po środku!'
+    op: 'Cofamy pierwsze działanie ($+15$), czyli odejmujemy $15$'
+    why: 'Działaniem odwrotnym do dodania $15$ jest odjęcie $15$ – w ten sposób wracamy na sam start.'
+  - label: 'Krok 2 – Cofamy pierwsze działanie (+15)'
+    eq: '38 - 15 = 23'
+    note: 'Sprawdzenie od początku: $23 + 15 = 38$, a następnie $38 - 8 = 30$. Zgadza się!'
+result: 'Hania pomyślała o liczbie **$23$**.'
+```
 
 ## Twoja kolej
 
@@ -218,36 +228,65 @@ prompt: |
   (b) $\square - 88 = 154$,
   (c) $500 - \square = 237$.
 hint: 'W każdym przykładzie najpierw wskaż, która liczba jest całością (największą z trzech).'
-answer: |
-  - **(a)** Całością jest 320, szukamy części: $\square = 320 - 146 = 174$. Sprawdzenie: $174 + 146 = 320$.
-  - **(b)** Całością jest okienko (od niego odejmowano!), więc dodajemy: $\square = 154 + 88 = 242$. Sprawdzenie: $242 - 88 = 154$.
-  - **(c)** Całością jest 500, szukamy części: $\square = 500 - 237 = 263$. Sprawdzenie: $500 - 263 = 237$.
+steps:
+  - label: 'Podpunkt (a) – Szukamy brakującego składnika'
+    text: 'W równaniu $\square + 146 = 320$ całością jest $320$. Szukamy części, więc odejmujemy:'
+    eq: '\square = 320 - 146'
+    op: 'Obliczamy różnicę'
+    why: 'Od całości odejmujemy znaną część, a potem sprawdzamy wynik przez podstawienie.'
+  - eq: '\square = 174'
+    note: 'Sprawdzenie: $174 + 146 = 320$ – zgadza się!'
+    op: 'Przechodzimy do podpunktu (b): $\square - 88 = 154$'
+    why: 'Od okienka odejmowano $88$, więc okienko jest całością (największą liczbą).'
+  - label: 'Podpunkt (b) – Szukamy odjemnej (całości)'
+    eq: '\square = 154 + 88'
+    op: 'Dodajemy obie części'
+    why: 'Gdy szukamy całości, składamy z powrotem obie części przez dodawanie.'
+  - eq: '\square = 242'
+    note: 'Sprawdzenie: $242 - 88 = 154$ – zgadza się!'
+    op: 'Przechodzimy do podpunktu (c): $500 - \square = 237$'
+    why: 'Uwaga na pułapkę! Całością jest $500$, a okienko to zabrana część.'
+  - label: 'Podpunkt (c) – Szukamy odjemnika (części)'
+    eq: '\square = 500 - 237'
+    op: 'Odejmujemy drugą część od całości'
+    why: 'Szukamy części, więc odejmujemy $237$ od $500$.'
+  - eq: '\square = 263'
+    note: 'Sprawdzenie: $500 - 263 = 237$ – zgadza się!'
+result: '**Odpowiedź:** (a) **$174$**, (b) **$242$**, (c) **$263$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – cofamy maszynę liczbową
 prompt: 'Staś pomyślał pewną liczbę, odjął od niej 24, potem dodał 17 i otrzymał 51. O jakiej liczbie pomyślał Staś?'
 hint: 'Zacznij od 51 i odwracaj kroki od końca: zamiast „+17” zrób „−17”, a zamiast „−24” zrób „+24”.'
-answer: |
-  Cofamy film od końca:
-  1. Przed dodaniem 17 było: $51 - 17 = 34$.
-  2. Przed odjęciem 24 było: $34 + 24 = 58$.
-
-  Staś pomyślał o liczbie **58**.
-  Sprawdzenie od początku: $58 - 24 = 34$, a $34 + 17 = 51$. Idealnie!
+steps:
+  - label: 'Krok 1 – Cofamy ostatnie działanie (+17)'
+    text: 'Na końcu Staś dostał $51$ po dodaniu $17$. Cofamy ten krok, odejmując $17$:'
+    eq: '51 - 17 = 34'
+    note: 'Tyle było przed dodaniem $17$.'
+    op: 'Cofamy pierwsze działanie ($-24$), czyli dodajemy $24$'
+    why: 'Działaniem odwrotnym do odejmowania jest dodawanie – w ten sposób wracamy do liczby ze startu.'
+  - label: 'Krok 2 – Cofamy pierwsze działanie (−24)'
+    eq: '34 + 24 = 58'
+    note: 'Sprawdzenie od początku: $58 - 24 = 34$, a następnie $34 + 17 = 51$. Idealnie!'
+result: '**Odpowiedź:** Staś pomyślał o liczbie **$58$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – ile było w skarbonce?
 prompt: 'Pola miała w skarbonce pewną kwotę. Na urodziny dostała od dziadka 45 zł, a następnego dnia wydała 38 zł na grę planszową. Po tych zakupach w skarbonce zostały jej 72 zł. Ile pieniędzy miała Pola przed urodzinami?'
 hint: 'Odtwórz historię od końca: najpierw „oddaj” do skarbonki 38 zł wydane na grę, a potem zabierz 45 zł prezentu od dziadka.'
-answer: |
-  Cofamy wydarzenia od końca:
-  1. Tuż przed kupieniem gry Pola miała: $72 + 38 = 110$ zł.
-  2. Przed otrzymaniem 45 zł od dziadka miała: $110 - 45 = 65$ zł.
-
-  Przed urodzinami Pola miała w skarbonce **65 zł**.
-  Sprawdzenie: $65 + 45 = 110$ zł, a $110 - 38 = 72$ zł.
+steps:
+  - label: 'Krok 1 – Cofamy zakup gry (−38 zł)'
+    text: 'Na końcu zostały $72\text{ zł}$. Najpierw „oddajemy” do skarbonki $38\text{ zł}$ wydane na grę:'
+    eq: '72\text{ zł} + 38\text{ zł} = 110\text{ zł}'
+    note: 'Tyle miała Pola tuż przed kupieniem gry.'
+    op: 'Cofamy prezent od dziadka ($+45\text{ zł}$), czyli odejmujemy $45\text{ zł}$'
+    why: 'Cofamy się jeszcze o jeden krok wstecz – do stanu sprzed urodzin.'
+  - label: 'Krok 2 – Cofamy prezent od dziadka (+45 zł)'
+    eq: '110\text{ zł} - 45\text{ zł} = 65\text{ zł}'
+    note: 'Sprawdzenie od początku: $65 + 45 = 110\text{ zł}$, a następnie $110 - 38 = 72\text{ zł}$.'
+result: '**Odpowiedź:** Przed urodzinami Pola miała w skarbonce **$65\text{ zł}$**.'
 ```
 
 ## Sprawdź się
@@ -264,7 +303,18 @@ questions:
       - text: '92'
         feedback: 'Policz uważnie 65 + 37: 65 + 30 = 95, 95 + 7 = 102.'
       - text: '112'
-    explanation: 'Okienko jest całością (odjemną), więc dodajemy: 65 + 37 = 102. Sprawdzenie: 102 − 37 = 65.'
+    explanation: |
+      Okienko jest całością (odjemną), więc dodajemy obie części:
+
+      $$
+      65 + 37 = 102
+      $$
+
+      Sprawdzenie:
+
+      $$
+      102 - 37 = 65
+      $$
   - question: 'Jaka liczba kryje się w okienku: 94 − ☐ = 38?'
     options:
       - text: '56'
@@ -274,7 +324,18 @@ questions:
       - text: '66'
         feedback: 'Sprawdź: 94 − 66 = 28, a nie 38.'
       - text: '54'
-    explanation: '94 to całość, a okienko to brakująca część: 94 − 38 = 56. Sprawdzenie: 94 − 56 = 38.'
+    explanation: |
+      Liczba $94$ to całość, a okienko to brakująca część, więc odejmujemy:
+
+      $$
+      94 - 38 = 56
+      $$
+
+      Sprawdzenie:
+
+      $$
+      94 - 56 = 38
+      $$
   - question: 'Jaka liczba kryje się w okienku: 275 + ☐ = 600?'
     options:
       - text: '325'
@@ -284,17 +345,47 @@ questions:
       - text: '875'
         feedback: '600 to suma (całość), więc brakujący składnik musi być mniejszy od 600.'
       - text: '425'
-    explanation: '600 − 275 = 325. Sprawdzenie: 275 + 325 = 600.'
+    explanation: |
+      Szukamy brakującego składnika (części), więc odejmujemy od całości:
+
+      $$
+      600 - 275 = 325
+      $$
+
+      Sprawdzenie:
+
+      $$
+      275 + 325 = 600
+      $$
   - question: 'Pomyślano liczbę, dodano do niej 25, a potem odjęto 12 i otrzymano 40. Jaka to liczba?'
     options:
       - text: '27'
         correct: true
       - text: '53'
-        feedback: 'Sprawdź od początku: 53 + 25 − 12 = 66 ≠ 40. Pamiętaj o odwracaniu znaków przy cofaniu!'
+        feedback: 'Sprawdź od początku: $53 + 25 - 12 = 66$, czyli nie $40$. Pamiętaj o odwracaniu znaków przy cofaniu!'
       - text: '3'
         feedback: 'Od końca: najpierw dodajemy 12 (40 + 12 = 52), dopiero potem odejmujemy 25 (52 − 25 = 27).'
       - text: '37'
-    explanation: 'Cofamy od końca: 40 + 12 = 52, następnie 52 − 25 = 27. Sprawdzenie: 27 + 25 − 12 = 40.'
+    explanation: |
+      Cofamy działania od końca.
+
+      Zamiast $-12$ robimy $+12$:
+
+      $$
+      40 + 12 = 52
+      $$
+
+      Następnie zamiast $+25$ robimy $-25$:
+
+      $$
+      52 - 25 = 27
+      $$
+
+      Sprawdzenie od początku:
+
+      $$
+      27 + 25 - 12 = 40
+      $$
   - question: 'W którym z poniższych równań ukrytą liczbę obliczymy przez DODAWANIE?'
     options:
       - text: '☐ − 45 = 120'
@@ -305,7 +396,7 @@ questions:
         feedback: 'Tu 120 jest całością, więc liczymy 120 − 45.'
       - text: '45 + ☐ = 120'
         feedback: 'Tu również 120 jest całością, więc odejmujemy.'
-    explanation: 'Tylko gdy brakuje odjemnej (☐ − 45 = 120), szukamy całości – wtedy dodajemy: 120 + 45 = 165.'
+    explanation: 'Tylko gdy brakuje odjemnej ($\square - 45 = 120$), szukamy całości – wtedy dodajemy: $120 + 45 = 165$.'
 ```
 
 ## Podsumowanie

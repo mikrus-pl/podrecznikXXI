@@ -201,11 +201,27 @@ parts:
     text: Linie prostopadłe do lusterek w punktach padania. Od nich mierzymy wszystkie kąty.
 ```
 
-Co się stanie, gdy światło reflektorów samochodu wpadnie w taki narożnik pod dowolnym kątem, na przykład $\alpha_1 = 30^\circ$ do normalnej pierwszego lusterka?
-- Po pierwszym odbiciu promień leci dalej pod kątem $\beta_1 = 30^\circ$ i trafia w drugie, prostopadłe lusterko.
-- Ponieważ lusterka tworzą kąt prosty, kąt padania na drugie lusterko wynosi dokładnie $\alpha_2 = 90^\circ - 30^\circ = 60^\circ$.
-- Po drugim odbiciu ($\beta_2 = 60^\circ$) promień skręcił w sumie o $2 \cdot 30^\circ + 2 \cdot 60^\circ = 60^\circ + 120^\circ = 180^\circ$!
-- **Wraca dokładnie równolegle w stronę, skąd przyszedł** – prosto do oczu kierowcy samochodu, niezależnie od tego, pod jakim kątem samochód podjeżdża!
+```derivation
+title: 'Przykład – Jak odblask zawraca promień o 180°?'
+intro: 'Sprawdźmy krok po kroku, co się stanie, gdy światło reflektorów samochodu wpadnie w narożnik dwóch prostopadłych lusterek pod kątem $\alpha_1 = 30^\circ$ do normalnej pierwszego lusterka.'
+steps:
+  - label: 'Krok 1 – Skręt przy pierwszym odbiciu'
+    text: 'Z prawa odbicia promień odbija się pod takim samym kątem ($\beta_1 = 30^\circ$), więc przy pierwszym lusterku skręca o:'
+    eq: '2 \cdot 30^\circ = 60^\circ'
+    op: 'Wyznaczamy kąt padania na drugie, prostopadłe lusterko'
+    why: 'Oba lusterka tworzą kąt prosty ($90^\circ$), więc kąt padania na drugie lusterko dopełnia kąt $30^\circ$ do $90^\circ$.'
+  - label: 'Krok 2 – Kąt padania na drugie lusterko'
+    eq: '\alpha_2 = 90^\circ - 30^\circ = 60^\circ'
+    op: 'Obliczamy skręt przy drugim odbiciu'
+    why: 'Na drugim lusterku również działa prawo odbicia ($\beta_2 = 60^\circ$), więc promień skręca o $2\alpha_2$.'
+  - label: 'Krok 3 – Skręt przy drugim odbiciu'
+    eq: '2 \cdot 60^\circ = 120^\circ'
+    op: 'Dodajemy oba kąty skrętu'
+    why: 'Oba odbicia zakręcają promień w tę samą stronę, więc łączny kąt skrętu to suma obu zmian kierunku.'
+  - label: 'Krok 4 – Łączny skręt promienia'
+    eq: '60^\circ + 120^\circ = 180^\circ'
+result: 'Promień skręcił w sumie o $180^\circ$, więc **wraca dokładnie równolegle w stronę, skąd przyszedł** – prosto do oczu kierowcy samochodu, niezależnie od tego, pod jakim kątem samochód podjeżdża!'
+```
 
 ```callout
 kind: ciekawostka
@@ -229,21 +245,59 @@ tolerance: 2
 title: Zadanie 1 – kąt do powierzchni lustra
 prompt: 'Promień światła pada na płaskie lusterko pod kątem $25^\circ$ do **powierzchni lustra**. Oblicz: a) kąt padania $\alpha$, b) kąt odbicia $\beta$, c) kąt między promieniem padającym a promieniem odbitym.'
 hint: Normalna tworzy z powierzchnią lustra kąt $90^\circ$. Najpierw odejmij $25^\circ$ od $90^\circ$!
-answer: 'a) Kąt padania mierzymy od normalnej: $\alpha = 90^\circ - 25^\circ = 65^\circ$. b) Z prawa odbicia kąt odbicia jest równy kątowi padania: $\beta = 65^\circ$. c) Kąt między promieniem padającym a odbitym to $\alpha + \beta = 65^\circ + 65^\circ = 130^\circ$.'
+steps:
+  - label: '(a) Krok 1 – Obliczenie kąta padania $\alpha$ od normalnej'
+    eq: '\alpha = 90^\circ - 25^\circ = 65^\circ'
+    op: 'Wyznaczamy kąt odbicia $\beta$ z prawa odbicia'
+    why: 'Normalna tworzy z powierzchnią lustra kąt prosty ($90^\circ$), dlatego odejmujemy $25^\circ$ od $90^\circ$. Z prawa odbicia kąt odbicia jest równy kątowi padania.'
+  - label: '(b) Krok 2 – Kąt odbicia $\beta$'
+    eq: '\beta = \alpha = 65^\circ'
+    op: 'Dodajemy oba kąty, aby znaleźć kąt między promieniami'
+    why: 'Promień padający i odbity leżą po przeciwnych stronach normalnej, więc kąt między nimi to suma $\alpha + \beta$.'
+  - label: '(c) Krok 3 – Kąt między promieniem padającym a odbitym'
+    eq: '\alpha + \beta = 65^\circ + 65^\circ = 130^\circ'
+result: '**(a)** Kąt padania wynosi $\alpha = 65^\circ$. **(b)** Kąt odbicia wynosi $\beta = 65^\circ$. **(c)** Kąt między promieniem padającym a odbitym wynosi $130^\circ$.'
 ```
 
 ```reveal
 title: Zadanie 2 – od końca!
 prompt: 'Kąt między promieniem padającym a promieniem odbitym wynosi $110^\circ$. Ile wynosi kąt padania $\alpha$? Jaki kąt tworzy promień odbity z powierzchnią lustra?'
 hint: Normalna dzieli kąt między promieniem padającym a odbitym dokładnie na pół!
-answer: 'Skoro $\alpha + \beta = 110^\circ$ oraz $\alpha = \beta$, to kąt padania wynosi $\alpha = 110^\circ : 2 = 55^\circ$ (i tyle samo wynosi $\beta = 55^\circ$). Kąt między promieniem odbitym a powierzchnią lustra to dopełnienie do kąta prostego: $90^\circ - 55^\circ = 35^\circ$.'
+steps:
+  - label: 'Krok 1 – Zapisanie sumy obu kątów'
+    eq: '\alpha + \beta = 110^\circ'
+    op: 'Dzielimy ten kąt na pół (bo $\alpha = \beta$)'
+    why: 'Z prawa odbicia kąt padania i kąt odbicia są sobie równe, więc normalna dzieli kąt $110^\circ$ dokładnie na dwie równe części.'
+  - label: 'Krok 2 – Obliczenie kąta padania $\alpha$'
+    eq: '\alpha = 110^\circ : 2 = 55^\circ'
+    note: 'Tyle samo wynosi kąt odbicia: $\beta = 55^\circ$.'
+    op: 'Odejmujemy kąt odbicia od $90^\circ$, aby wyznaczyć kąt do powierzchni lustra'
+    why: 'Normalna jest prostopadła do lustra ($90^\circ$), więc kąt między promieniem odbitym a lustrem dopełnia kąt $\beta$ do kąta prostego.'
+  - label: 'Krok 3 – Kąt między promieniem odbitym a powierzchnią lustra'
+    eq: '90^\circ - 55^\circ = 35^\circ'
+result: 'Kąt padania wynosi $\alpha = 55^\circ$, a promień odbity tworzy z powierzchnią lustra kąt $35^\circ$.'
 ```
 
 ```reveal
 title: Zadanie 3 – sprawdź odblask dla innego kąta
 prompt: 'Promień światła pada na pierwsze z dwóch prostopadłych lusterek pod kątem padania $\alpha_1 = 40^\circ$. Pod jakim kątem padania $\alpha_2$ uderzy w drugie lusterko i o jaki łączny kąt skręci po obu odbiciach?'
 hint: Policz kąty w małym trójkącie prostokątnym między dwoma lusterkami i promieniem!
-answer: 'Na pierwszym lusterku promień skręca o $2 \cdot 40^\circ = 80^\circ$. Ponieważ lusterka są prostopadłe, na drugie lusterko pada pod kątem $\alpha_2 = 90^\circ - 40^\circ = 50^\circ$ i skręca o kolejne $2 \cdot 50^\circ = 100^\circ$. Łączny skręt wynosi $80^\circ + 100^\circ = 180^\circ$ – promień wraca dokładnie równolegle tam, skąd przyleciał!'
+steps:
+  - label: 'Krok 1 – Skręt na pierwszym lusterku'
+    eq: '2 \cdot 40^\circ = 80^\circ'
+    op: 'Obliczamy kąt padania $\alpha_2$ na drugie, prostopadłe lusterko'
+    why: 'Lusterka tworzą kąt prosty ($90^\circ$), dlatego kąt padania na drugie lusterko to $90^\circ - \alpha_1$.'
+  - label: 'Krok 2 – Kąt padania na drugie lusterko'
+    eq: '\alpha_2 = 90^\circ - 40^\circ = 50^\circ'
+    op: 'Obliczamy skręt na drugim lusterku ($2 \cdot \alpha_2$)'
+    why: 'Na drugim lusterku również działa prawo odbicia ($\beta_2 = 50^\circ$), więc promień skręca o kolejne $50^\circ + 50^\circ$.'
+  - label: 'Krok 3 – Skręt na drugim lusterku'
+    eq: '2 \cdot 50^\circ = 100^\circ'
+    op: 'Dodajemy oba kąty skrętu'
+    why: 'Oba odbicia zakręcają promień w tę samą stronę, więc ich wartości się sumują.'
+  - label: 'Krok 4 – Łączny skręt promienia'
+    eq: '80^\circ + 100^\circ = 180^\circ'
+result: 'Na drugie lusterko promień pada pod kątem $\alpha_2 = 50^\circ$, a po obu odbiciach skręca łącznie o $180^\circ$ – wraca dokładnie równolegle tam, skąd przyleciał!'
 ```
 
 ## Sprawdź się
@@ -269,6 +323,18 @@ questions:
         feedback: Najpierw znajdź kąt padania względem normalnej (90° − 20°), a kąt odbicia jest mu równy.
       - text: 140°
         feedback: 140° to kąt między promieniem padającym a odbitym (70° + 70°), a pytanie dotyczy samego kąta odbicia.
+    explanation: |
+      Najpierw obliczamy kąt padania mierzony od normalnej:
+
+      $$
+      \alpha = 90^\circ - 20^\circ = 70^\circ
+      $$
+
+      Z prawa odbicia kąt odbicia jest równy kątowi padania:
+
+      $$
+      \beta = \alpha = 70^\circ
+      $$
   - question: Promień światła pada na lustro dokładnie prostopadle. Ile wynosi kąt padania i dokąd pobiegnie promień odbity?
     options:
       - text: Kąt padania wynosi 0°, a promień odbity wraca dokładnie po własnym śladzie.

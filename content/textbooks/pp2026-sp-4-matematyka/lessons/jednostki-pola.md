@@ -85,7 +85,7 @@ parts:
     text: 'Kwadrat o boku $1\text{ m}$. Jego pole to $1\text{ m}^2$.'
   - id: bok
     name: Bok 1 m
-    text: '$1\text{ m} = 10\text{ dm} = 100\text{ cm}$ – tyle kratek mieści się wzdłuż każdego boku.'
+    text: '$1\text{ m} = 10\text{ dm}$, czyli $100\text{ cm}$ – tyle kratek mieści się wzdłuż każdego boku.'
   - id: pasek
     name: Pasek 1 cm × 100 cm
     text: 'Jeden rząd kwadracików wzdłuż boku: **100** kratek, czyli $100\text{ cm}^2$.'
@@ -122,21 +122,51 @@ title: Nie daj się nabrać na setkę!
 text: 'Przy jednostkach **długości** zamiana metrów na centymetry mnoży przez $100$, bo idziemy tylko w jednym kierunku. Przy jednostkach **pola** zamieniamy oba wymiary (długość i szerokość), więc mnożymy przez $100 \cdot 100 = 10\,000$!'
 ```
 
-Dokładnie ta sama zasada działa dla pozostałych sąsiednich jednostek pola:
+Dokładnie ta sama zasada działa dla pozostałych sąsiednich jednostek pola – wystarczy zamienić oba boki kwadratu i je przez siebie pomnożyć:
 
-- $1\text{ cm} = 10\text{ mm}$, więc w kwadracie $1\text{ cm} \times 1\text{ cm}$ mieści się $10 \cdot 10 = 100$ kwadracików $1\text{ mm}^2$:
-  $$1\text{ cm}^2 = 100\text{ mm}^2$$
-- $1\text{ dm} = 10\text{ cm}$, więc w kwadracie $1\text{ dm} \times 1\text{ dm}$ mieści się $10 \cdot 10 = 100$ kwadracików $1\text{ cm}^2$:
-  $$1\text{ dm}^2 = 100\text{ cm}^2$$
-- $1\text{ m} = 10\text{ dm}$, więc w kwadracie $1\text{ m} \times 1\text{ m}$ mieści się $10 \cdot 10 = 100$ kwadracików $1\text{ dm}^2$:
-  $$1\text{ m}^2 = 100\text{ dm}^2$$
-- $1\text{ m} = 100\text{ cm}$, więc:
-  $$1\text{ m}^2 = 10\,000\text{ cm}^2$$
+```derivation
+title: 'Skąd biorą się przeliczniki jednostek pola?'
+intro: 'W każdym kwadracie jednostkowym zamieniamy oba boki na mniejszą jednostkę i mnożymy długość przez szerokość.'
+steps:
+  - label: 'Centymetr kwadratowy na milimetry kwadratowe'
+    eq: '1\text{ cm}^2 = 1\text{ cm} \cdot 1\text{ cm}'
+    op: 'Zamieniamy $1\text{ cm}$ na $10\text{ mm}$ na obu bokach'
+    why: 'Wzdłuż każdego boku mieści się $10$ milimetrów, czyli $10$ rzędów po $10$ kwadracików.'
+  - eq: '10\text{ mm} \cdot 10\text{ mm}'
+    op: 'Mnożymy $10 \cdot 10$'
+    why: 'Otrzymujemy łączną liczbę kwadracików o boku $1\text{ mm}$.'
+  - eq: '100\text{ mm}^2'
+  - label: 'Decymetr kwadratowy na centymetry kwadratowe'
+    eq: '1\text{ dm}^2 = 1\text{ dm} \cdot 1\text{ dm}'
+    op: 'Zamieniamy $1\text{ dm}$ na $10\text{ cm}$'
+    why: 'Każdy bok ma długość $10\text{ cm}$.'
+  - eq: '10\text{ cm} \cdot 10\text{ cm}'
+    op: 'Mnożymy $10 \cdot 10$'
+    why: 'W kwadracie mieści się $10$ rzędów po $10$ kwadracików $1\text{ cm}^2$.'
+  - eq: '100\text{ cm}^2'
+  - label: 'Metr kwadratowy na decymetry kwadratowe'
+    eq: '1\text{ m}^2 = 1\text{ m} \cdot 1\text{ m}'
+    op: 'Zamieniamy $1\text{ m}$ na $10\text{ dm}$'
+    why: 'Jeden metr to dokładnie $10$ decymetrów.'
+  - eq: '10\text{ dm} \cdot 10\text{ dm}'
+    op: 'Mnożymy $10 \cdot 10$'
+    why: 'Liczymy wszystkie kwadraty $1\text{ dm}^2$ mieszczące się w $1\text{ m}^2$.'
+  - eq: '100\text{ dm}^2'
+  - label: 'Metr kwadratowy na centymetry kwadratowe'
+    eq: '1\text{ m}^2 = 1\text{ m} \cdot 1\text{ m}'
+    op: 'Zamieniamy $1\text{ m}$ na $100\text{ cm}$'
+    why: 'Wzdłuż każdego boku mieści się aż $100$ centymetrów.'
+  - eq: '100\text{ cm} \cdot 100\text{ cm}'
+    op: 'Mnożymy $100 \cdot 100$'
+    why: 'Sto pasków po $100$ kwadracików daje dziesięć tysięcy.'
+  - eq: '10\,000\text{ cm}^2'
+result: 'Mamy $1\text{ cm}^2 = 100\text{ mm}^2$, $1\text{ dm}^2 = 100\text{ cm}^2$, $1\text{ m}^2 = 100\text{ dm}^2$ oraz $1\text{ m}^2 = 10\,000\text{ cm}^2$.'
+```
 
 ```callout
 kind: zapamietaj
 title: Skok między sąsiednimi jednostkami pola
-text: 'Każdy krok w dół na schodkach $\text{m}^2 \rightarrow \text{dm}^2 \rightarrow \text{cm}^2 \rightarrow \text{mm}^2$ mnoży liczbę przez **$100$** (dwa zera!). Dwa kroki naraz ($\text{m}^2 \rightarrow \text{cm}^2$) mnożą przez $100 \cdot 100 = \mathbf{10\,000}$ (cztery zera!).'
+text: 'Każdy krok w dół na schodkach $\text{m}^2$ → $\text{dm}^2$ → $\text{cm}^2$ → $\text{mm}^2$ mnoży liczbę przez **$100$** (dwa zera!). Dwa kroki naraz ($\text{m}^2$ → $\text{cm}^2$) mnożą przez $100 \cdot 100 = \mathbf{10\,000}$ (cztery zera!).'
 ```
 
 ## Dobierz jednostkę i porównaj
@@ -168,18 +198,58 @@ items:
 title: Zadanie 1 – zamiana jednostek
 prompt: 'Zamień na wskazane jednostki: a) $4\text{ cm}^2$ na $\text{mm}^2$, b) $3\text{ m}^2$ na $\text{cm}^2$, c) $500\text{ cm}^2$ na $\text{dm}^2$, d) $20\,000\text{ cm}^2$ na $\text{m}^2$.'
 hint: 'Pamiętaj: $1\text{ cm}^2 = 100\text{ mm}^2$, $1\text{ dm}^2 = 100\text{ cm}^2$ oraz $1\text{ m}^2 = 10\,000\text{ cm}^2$.'
-answer: |
-  a) $4\text{ cm}^2 = 4 \cdot 100 = \mathbf{400\text{ mm}^2}$  
-  b) $3\text{ m}^2 = 3 \cdot 10\,000 = \mathbf{30\,000\text{ cm}^2}$  
-  c) $500\text{ cm}^2 = 500 : 100 = \mathbf{5\text{ dm}^2}$  
-  d) $20\,000\text{ cm}^2 = 20\,000 : 10\,000 = \mathbf{2\text{ m}^2}$
+steps:
+  - label: 'Podpunkt a) – zamiana $\text{cm}^2$ na $\text{mm}^2$'
+    eq: '4\text{ cm}^2'
+    op: 'Mnożymy przez $100$'
+    why: 'Przechodzimy na mniejszą sąsiednią jednostkę pola, a $1\text{ cm}^2 = 100\text{ mm}^2$.'
+  - eq: '4 \cdot 100\text{ mm}^2'
+    op: 'Obliczamy iloczyn'
+    why: 'Dopisujemy dwa zera za czwórką.'
+  - eq: '400\text{ mm}^2'
+  - label: 'Podpunkt b) – zamiana $\text{m}^2$ na $\text{cm}^2$'
+    eq: '3\text{ m}^2'
+    op: 'Mnożymy przez $10\,000$'
+    why: 'Między $\text{m}^2$ a $\text{cm}^2$ są dwa skoki po $100$, czyli $1\text{ m}^2 = 10\,000\text{ cm}^2$.'
+  - eq: '3 \cdot 10\,000\text{ cm}^2'
+    op: 'Obliczamy iloczyn'
+    why: 'Dopisujemy cztery zera za trójką.'
+  - eq: '30\,000\text{ cm}^2'
+  - label: 'Podpunkt c) – zamiana $\text{cm}^2$ na $\text{dm}^2$'
+    eq: '500\text{ cm}^2'
+    op: 'Dzielimy przez $100$'
+    why: 'Przechodzimy na większą jednostkę pola, a każde $100\text{ cm}^2$ daje $1\text{ dm}^2$.'
+  - eq: '(500 : 100)\text{ dm}^2'
+    op: 'Wykonujemy dzielenie'
+    why: 'Skreślamy dwa zera na końcu liczby $500$.'
+  - eq: '5\text{ dm}^2'
+  - label: 'Podpunkt d) – zamiana $\text{cm}^2$ na $\text{m}^2$'
+    eq: '20\,000\text{ cm}^2'
+    op: 'Dzielimy przez $10\,000$'
+    why: 'Jedno pole $1\text{ m}^2$ zawiera $10\,000\text{ cm}^2$, więc sprawdzamy, ile pełnych dziesiątek tysięcy mieści się w $20\,000$.'
+  - eq: '(20\,000 : 10\,000)\text{ m}^2'
+    op: 'Wykonujemy dzielenie'
+    why: 'Skreślamy cztery zera na końcu.'
+  - eq: '2\text{ m}^2'
+result: 'Wyniki: a) **$400\text{ mm}^2$**, b) **$30\,000\text{ cm}^2$**, c) **$5\text{ dm}^2$**, d) **$2\text{ m}^2$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – rysunek w zeszycie w kratkę
 prompt: 'Filip narysował w zeszycie prostokąt złożony z 36 kratek. Ile centymetrów kwadratowych wynosi pole tego prostokąta?'
-hint: Przypomnij sobie, ile kratek w zeszycie składa się na jeden centymetr kwadratowy ($1\text{ cm}^2$).
-answer: 'Jeden centymetr kwadratowy to $4$ kratki w zeszycie ($2$ kratki na $2$ kratki). Dzielimy liczbę kratek przez $4$: $36 : 4 = \mathbf{9\text{ cm}^2}$.'
+hint: 'Przypomnij sobie, ile kratek w zeszycie składa się na jeden centymetr kwadratowy ($1\text{ cm}^2$).'
+steps:
+  - label: 'Krok 1 – Ile kratek tworzy $1\text{ cm}^2$?'
+    text: 'Kwadrat o boku $1\text{ cm}$ ma $2$ kratki szerokości i $2$ kratki wysokości.'
+    eq: '2 \cdot 2 = 4\text{ kratki}'
+    op: 'Dzielimy wszystkie $36$ kratek na paczki po $4$ kratki'
+    why: 'Każde $4$ kratki zeszytu mają razem pole dokładnie $1\text{ cm}^2$.'
+  - label: 'Krok 2 – Pole prostokąta w centymetrach kwadratowych'
+    eq: '36 : 4'
+    op: 'Wykonujemy dzielenie'
+    why: 'Sprawdzamy, ile pełnych centymetrów kwadratowych mieści się w $36$ kratkach.'
+  - eq: '9\text{ cm}^2'
+result: 'Pole prostokąta narysowanego przez Filipa wynosi **$9\text{ cm}^2$**.'
 ```
 
 ## Sprawdź się

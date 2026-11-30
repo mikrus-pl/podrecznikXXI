@@ -146,42 +146,90 @@ title: Średnia arytmetyczna
 text: |-
   **Średnia arytmetyczna** kilku liczb to iloraz **sumy wszystkich tych liczb** przez **liczbę tych liczb**:
 
-  $$\text{średnia} = \frac{\text{suma wszystkich danych}}{\text{liczba danych}}$$
+  $$
+  \text{średnia} = \frac{\text{suma wszystkich danych}}{\text{liczba danych}}
+  $$
 
   Ważna własność kontrolna: średnia arytmetyczna **zawsze** leży pomiędzy najmniejszą a największą wartością z zestawu danych!
 ```
 
-**Przykład 1 (wydatki w sklepiku i zadanie odwrotne):**
-Zosia przez cztery dni wydała w szkolnym sklepiku kolejno: $6\ \text{zł}$, $8\ \text{zł}$, $5\ \text{zł}$ oraz $9\ \text{zł}$.
-- Jej średni dzienny wydatek wynosi:
-  $$\frac{6 + 8 + 5 + 9}{4} = \frac{28}{4} = 7\ \text{zł}$$
-- A co, jeśli Zosia chce, aby po **pięciu** dniach jej średni wydatek wynosił dokładnie $6\ \text{zł}$? Ile maksymalnie może wydać piątego dnia?
-  * Aby średnia z $5$ dni wynosiła $6\ \text{zł}$, łączna suma z $5$ dni musi być równa $5 \cdot 6 = 30\ \text{zł}$.
-  * Przez pierwsze cztery dni wydała już $28\ \text{zł}$, więc piątego dnia może wydać tylko $30 - 28 = 2\ \text{zł}$!
+```derivation
+title: 'Przykład 1 – Wydatki w sklepiku i zadanie odwrotne'
+intro: 'Zosia przez cztery dni wydała w szkolnym sklepiku kolejno: $6\text{ zł}$, $8\text{ zł}$, $5\text{ zł}$ oraz $9\text{ zł}$. Obliczmy jej średni dzienny wydatek oraz maksymalny wydatek piątego dnia, jeśli średnia z $5$ dni ma wynieść dokładnie $6\text{ zł}$.'
+steps:
+  - label: 'Część 1 – Średni wydatek z czterech dni'
+    eq: '\frac{6 + 8 + 5 + 9}{4}'
+    op: 'Dodajemy wydatki z wszystkich czterech dni'
+    why: 'Najpierw obliczamy łączną kwotę wydaną w sklepiku.'
+  - eq: '\frac{28}{4}'
+    op: 'Dzielimy sumę przez liczbę dni ($4$)'
+    why: 'Równo rozdzielamy $28\text{ zł}$ na $4$ dni.'
+  - eq: '7\text{ zł}'
+  - label: 'Część 2 – Wymagana łączna suma z pięciu dni (zadanie odwrotne)'
+    text: 'Aby średnia z $5$ dni wynosiła $6\text{ zł}$, mnożymy średnią przez liczbę dni.'
+    eq: '5 \cdot 6\text{ zł} = 30\text{ zł}'
+    op: 'Odejmujemy kwotę wydaną już przez pierwsze cztery dni ($28\text{ zł}$)'
+    why: 'Zostaje dokładnie kwota, którą Zosia może wydać piątego dnia.'
+  - label: 'Maksymalny wydatek piątego dnia'
+    eq: '30\text{ zł} - 28\text{ zł} = 2\text{ zł}'
+result: 'Średni dzienny wydatek Zosi z czterech dni to **$7\text{ zł}$**. Aby średnia z pięciu dni wyniosła $6\text{ zł}$, piątego dnia może wydać co najwyżej **$2\text{ zł}$**.'
+```
 
 ```callout
 kind: ciekawostka
 title: Uwaga na pułapkę jednej skrajnej liczby!
 text: |-
-  Wyobraź sobie, że cztery osoby w sali mają w portfelu po $20\ \text{zł}$. Średnia to oczywiście $20\ \text{zł}$. Nagle do sali wchodzi piąta osoba, która ma przy sobie $1000\ \text{zł}$. Nowa średnia skacze błyskawicznie do $(4 \cdot 20 + 1000) : 5 = 1080 : 5 = 216\ \text{zł}$ – mimo że niemal każdy nadal ma w kieszeni tylko $20\ \text{zł}$! Jedna bardzo duża (lub bardzo mała) wartość potrafi mocno przesunąć średnią.
+  Wyobraź sobie, że cztery osoby w sali mają w portfelu po $20\ \text{zł}$. Średnia to oczywiście $20\ \text{zł}$. Nagle do sali wchodzi piąta osoba, która ma przy sobie $1000\ \text{zł}$. Łącznie wszyscy mają:
+
+  $$
+  4 \cdot 20\text{ zł} + 1000\text{ zł} = 1080\text{ zł}
+  $$
+
+  Nowa średnia skacze błyskawicznie do:
+
+  $$
+  1080\text{ zł} : 5 = 216\text{ zł}
+  $$
+
+  Mimo to niemal każdy nadal ma w kieszeni tylko $20\ \text{zł}$! Jedna bardzo duża (lub bardzo mała) wartość potrafi mocno przesunąć średnią.
 ```
 
 ## Opłacalność na podstawie średnich wydatków – moduł finansowy
 
 W życiu codziennym rachunki za prąd, wodę, telefon czy przejazdy zmieniają się z miesiąca na miesiąc. Zanim podpiszesz umowę na stały abonament, porównaj go ze swoją **średnią miesięczną**!
 
-**Przykład 2 – rachunki za prąd i wybór taryfy:**
 Rodzina zapisała rachunki za energię elektryczną z czterech miesięcy:
 - styczeń: $240\ \text{zł}$,
 - luty: $210\ \text{zł}$,
 - marzec: $195\ \text{zł}$,
 - kwiecień: $175\ \text{zł}$.
 
-Sprawdźmy średni wydatek oraz dwie propozycje:
-1. Łączny koszt za $4$ miesiące: $240 + 210 + 195 + 175 = 820\ \text{zł}$.
-2. **Średni miesięczny rachunek:** $820 : 4 = 205\ \text{zł}$.
-3. **Oferta A (stały abonament $215\ \text{zł}$ miesięcznie):** jest o $10\ \text{zł}$ miesięcznie droższa niż obecna średnia ($205\ \text{zł}$). W skali roku ($12$ miesięcy) oznaczałoby to stratę $12 \cdot 10 = 120\ \text{zł}$ – **nie opłaca się**!
-4. **Plan B (wymiana żarówek na LED i wyłączanie urządzeń z trybu czuwania – spadek rachunków średnio o $10\%$):** $10\%$ z $205\ \text{zł}$ to $20{,}50\ \text{zł}$, więc średni rachunek spadłby do $184{,}50\ \text{zł}$ miesięcznie, dając **$246\ \text{zł}$ oszczędności w skali roku**!
+```derivation
+title: 'Przykład 2 – Rachunki za prąd i wybór taryfy'
+intro: 'Obliczmy średni miesięczny rachunek oraz porównajmy go z dwiema propozycjami: stałym abonamentem $215\text{ zł}$ (Oferta A) i oszczędzaniem energii o $10\%$ (Plan B).'
+steps:
+  - label: 'Krok 1 – Łączny koszt za $4$ miesiące'
+    eq: '240 + 210 + 195 + 175 = 820\text{ zł}'
+    op: 'Dzielimy sumę przez $4$ miesiące'
+    why: 'Otrzymamy średni miesięczny rachunek rodziny.'
+  - label: 'Krok 2 – Średni miesięczny rachunek'
+    eq: '820\text{ zł} : 4 = 205\text{ zł}'
+    op: 'Porównujemy średnią ze stałym abonamentem z Oferty A ($215\text{ zł}$)'
+    why: 'Sprawdzamy, o ile miesięcznie i rocznie różni się stała oferta od naszych wydatków.'
+  - label: 'Krok 3 – Ocena Oferty A ($215\text{ zł}$ miesięcznie)'
+    text: 'Abonament jest droższy o $215 - 205 = 10\text{ zł}$ co miesiąc. W skali roku ($12$ miesięcy):'
+    eq: '12 \cdot 10\text{ zł} = 120\text{ zł}'
+    note: 'Oferta A oznacza $120\text{ zł}$ straty rocznie – **nie opłaca się**!'
+    op: 'Sprawdzamy Plan B (spadek rachunków o $10\%$ dzięki żarówkom LED i wyłączaniu trybu czuwania)'
+    why: 'Obliczamy $10\%$ z obecnej średniej $205\text{ zł}$.'
+  - label: 'Krok 4 – Oszczędność w Planie B ($10\%$)'
+    text: 'Dziesięć procent z $205\text{ zł}$ to $20{,}50\text{ zł}$ miesięcznie. Nowy średni rachunek:'
+    eq: '205\text{ zł} - 20{,}50\text{ zł} = 184{,}50\text{ zł}'
+    op: 'Obliczamy oszczędność w skali całego roku ($12$ miesięcy)'
+    why: 'Mnożymy miesięczną oszczędność ($20{,}50\text{ zł}$) przez $12$.'
+  - eq: '12 \cdot 20{,}50\text{ zł} = 246\text{ zł}'
+result: 'Średni rachunek wynosi **$205\text{ zł}$**. Stały abonament $215\text{ zł}$ nie opłaca się ($120\text{ zł}$ straty rocznie), natomiast Plan B daje aż **$246\text{ zł}$ oszczędności rocznie**!'
+```
 
 ## Poćwicz w praktyce
 
@@ -198,34 +246,60 @@ pairs:
 title: Zadanie 1 – bilet miesięczny czy bilety jednorazowe?
 prompt: 'Filip dojeżdża na treningi autobusem. Bilet jednorazowy kosztuje $4\ \text{zł}$, a bilet miesięczny $72\ \text{zł}$. W ostatnich czterech miesiącach Filip kupił kolejno: we wrześniu $18$ biletów, w październiku $22$ bilety, w listopadzie $20$ biletów, a w grudniu $16$ biletów. Oblicz jego średni miesięczny wydatek na bilety jednorazowe i oceń, czy warto przejść na bilet miesięczny.'
 hint: 'Policz średnią liczbę biletów w miesiącu, pomnóż ją przez $4\ \text{zł}$ i porównaj z ceną $72\ \text{zł}$.'
-answer: |-
-  - Łączna liczba biletów w $4$ miesiącach: $18 + 22 + 20 + 16 = 76$ biletów.
-  - Średnia liczba biletów miesięcznie: $76 : 4 = 19$ biletów.
-  - Średni miesięczny wydatek na bilety jednorazowe: $19 \cdot 4\ \text{zł} = 76\ \text{zł}$.
-
-  Ponieważ bilet miesięczny kosztuje $72\ \text{zł}$, jest tańszy średnio o **$4\ \text{zł}$ miesięcznie** (w ciągu $4$ miesięcy daje to $16\ \text{zł}$ oszczędności, a dodatkowo pozwala jeździć bez limitu!). **Opłaca się kupić bilet miesięczny.**
+steps:
+  - label: 'Krok 1 – Łączna liczba biletów w $4$ miesiącach'
+    eq: '18 + 22 + 20 + 16 = 76'
+    op: 'Dzielimy sumę przez $4$ miesiące'
+    why: 'Wyznaczamy średnią liczbę biletów kupowanych przez Filipa w jednym miesiącu.'
+  - label: 'Krok 2 – Średnia liczba biletów miesięcznie'
+    eq: '76 : 4 = 19'
+    op: 'Mnożymy przez cenę jednego biletu ($4\text{ zł}$)'
+    why: 'Obliczamy średni miesięczny wydatek przy biletach jednorazowych.'
+  - label: 'Krok 3 – Średni miesięczny wydatek'
+    eq: '19 \cdot 4\text{ zł} = 76\text{ zł}'
+    op: 'Porównujemy z ceną biletu miesięcznego ($72\text{ zł}$)'
+    why: 'Odejmujemy niższą cenę od wyższej, aby poznać miesięczną oszczędność.'
+  - label: 'Krok 4 – Oszczędność co miesiąc'
+    eq: '76\text{ zł} - 72\text{ zł} = 4\text{ zł}'
+    note: 'W ciągu $4$ miesięcy daje to $16\text{ zł}$ oszczędności, a bilet miesięczny pozwala dodatkowo jeździć bez limitu!'
+result: 'Średni wydatek na bilety jednorazowe wynosi **$76\text{ zł}$** miesięcznie, więc **opłaca się kupić bilet miesięczny** ($72\text{ zł}$ – oszczędność $4\text{ zł}$ co miesiąc).'
 ```
 
 ```reveal
 title: Zadanie 2 – średnia z czterech pomiarów temperatury
 prompt: 'Korzystając z tabeli temperatur z początku lekcji, wybierz cztery pomiary co $6$ godzin (o $6{:}00$, $12{:}00$, $18{:}00$ i $24{:}00$: kolejno $5\ ^\circ\text{C}$, $15\ ^\circ\text{C}$, $14\ ^\circ\text{C}$ oraz $9\ ^\circ\text{C}$) i oblicz średnią arytmetyczną tych czterech temperatur.'
 hint: 'Dodaj wszystkie cztery liczby i podziel sumę przez $4$.'
-answer: |-
-  $$\frac{5 + 15 + 14 + 9}{4} = \frac{43}{4} = 10{,}75\ ^\circ\text{C}$$
-
-  Szybka kontrola: $10{,}75\ ^\circ\text{C}$ leży bezpiecznie między minimum ($5\ ^\circ\text{C}$) a maksimum ($15\ ^\circ\text{C}$)!
+steps:
+  - label: 'Krok 1 – Zapisanie ilorazu ze wzoru na średnią'
+    eq: '\frac{5 + 15 + 14 + 9}{4}'
+    op: 'Dodajemy cztery temperatury w liczniku'
+    why: 'Wygodnie najpierw dodać $5 + 15 = 20$, a potem $14 + 9 = 23$, razem $43$.'
+  - eq: '\frac{43}{4}'
+    op: 'Dzielimy $43$ przez $4$'
+    why: 'Ponieważ $40 : 4 = 10$, a $\frac{3}{4} = 0{,}75$, dostajemy $10{,}75$.'
+  - eq: '10{,}75\ ^\circ\text{C}'
+    note: 'Szybka kontrola: $10{,}75\ ^\circ\text{C}$ leży bezpiecznie między minimum ($5\ ^\circ\text{C}$) a maksimum ($15\ ^\circ\text{C}$)!'
+result: 'Średnia arytmetyczna czterech temperatur wynosi **$10{,}75\ ^\circ\text{C}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – brakująca ocena ze sprawdzianu
 prompt: 'Antek zdobył dotąd cztery oceny z matematyki: $4$, $5$, $4$ i $3$. Jaką ocenę musi zdobyć z piątego sprawdzianu, aby jego średnia ze wszystkich pięciu ocen wynosiła co najmniej $4{,}2$?'
 hint: 'Najpierw policz, jaka musi być łączna suma pięciu ocen, aby po podzieleniu przez $5$ wyszło $4{,}2$.'
-answer: |-
-  - Wymagana suma $5$ ocen: $5 \cdot 4{,}2 = 21$.
-  - Suma dotychczasowych $4$ ocen: $4 + 5 + 4 + 3 = 16$.
-  - Brakująca piąta ocena: $21 - 16 = 5$.
-
-  Sprawdzenie: $(4 + 5 + 4 + 3 + 5) : 5 = 21 : 5 = 4{,}2$. Antek musi dostać co najmniej **$5$** (piątkę lub szóstkę).
+steps:
+  - label: 'Krok 1 – Wymagana suma wszystkich $5$ ocen'
+    text: 'Mnożymy oczekiwaną średnią ($4{,}2$) przez liczbę wszystkich ocen ($5$).'
+    eq: '5 \cdot 4{,}2 = 21'
+    op: 'Obliczamy sumę czterech dotychczasowych ocen'
+    why: 'Sprawdzamy, ile punktów Antek już uzbierał.'
+  - label: 'Krok 2 – Suma dotychczasowych $4$ ocen'
+    eq: '4 + 5 + 4 + 3 = 16'
+    op: 'Odejmujemy dotychczasową sumę od wymaganej sumy'
+    why: 'Różnica wskaże dokładnie brakującą piątą ocenę.'
+  - label: 'Krok 3 – Brakująca piąta ocena'
+    eq: '21 - 16 = 5'
+    note: 'Sprawdzenie: suma pięciu ocen wynosi $16 + 5 = 21$, a średnia $21 : 5 = 4{,}2$.'
+result: 'Antek musi zdobyć co najmniej **$5$** (piątkę lub szóstkę).'
 ```
 
 ## Sprawdź się
@@ -238,11 +312,22 @@ questions:
       - text: '$17$'
         correct: true
       - text: '$16$'
-        feedback: 'Sprawdź sumę: $12 + 18 + 15 + 23 = 30 + 38 = 68$. Podziel $68$ przez $4$!'
+        feedback: 'Sprawdź sumę: $12 + 18 = 30$ oraz $15 + 23 = 38$, razem $68$. Teraz podziel $68$ przez $4$!'
       - text: '$68$'
         feedback: '$68$ to sama suma czterech liczb – pamiętaj o podzieleniu przez $4$!'
       - text: '$18$'
-    explanation: 'Dodajemy liczby: $12 + 18 + 15 + 23 = 68$, a następnie dzielimy przez liczbę danych: $68 : 4 = 17$.'
+    explanation: |
+      Najpierw dodajemy wszystkie cztery liczby:
+
+      $$
+      12 + 18 + 15 + 23 = 68
+      $$
+
+      Następnie dzielimy sumę przez liczbę danych ($4$):
+
+      $$
+      68 : 4 = 17
+      $$
   - question: 'Na wykresie liniowym temperatury między godziną $12{:}00$ a $15{:}00$ linia biegnie idealnie poziomo na wysokości $20\ ^\circ\text{C}$. Co oznacza ten odcinek?'
     options:
       - text: 'Przez te trzy godziny temperatura nie zmieniała się i stale wynosiła $20\ ^\circ\text{C}$'
@@ -271,7 +356,18 @@ questions:
       - text: '$88\ \text{zł}$'
       - text: '$270\ \text{zł}$'
         feedback: '$270\ \text{zł}$ to łączny wydatek z trzech miesięcy, nie średnia miesięczna.'
-    explanation: 'Suma rachunków to $84 + 96 + 90 = 270\ \text{zł}$. Średni wydatek wynosi $270 : 3 = 90\ \text{zł}$.'
+    explanation: |
+      Obliczamy sumę wszystkich trzech rachunków:
+
+      $$
+      84\text{ zł} + 96\text{ zł} + 90\text{ zł} = 270\text{ zł}
+      $$
+
+      Dzielimy łączną kwotę przez $3$ miesiące:
+
+      $$
+      270\text{ zł} : 3 = 90\text{ zł}
+      $$
   - question: 'Nawet bez wykonywania obliczeń od razu wiadomo, że średnia arytmetyczna liczb $8$, $12$, $15$ i $19$ MUSI leżeć w zakresie:'
     options:
       - text: 'od $8$ do $19$'

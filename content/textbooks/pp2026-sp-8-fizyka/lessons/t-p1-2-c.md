@@ -155,23 +155,36 @@ answer: |
 title: Zagadka podnośnika hydraulicznego – czy dostajemy energię za darmo?
 prompt: 'W modelu podnośnika ze strzykawek mały tłok ma powierzchnię $S_1 = 1\ \text{cm}^2$, a duży tłok ma powierzchnię $S_2 = 4\ \text{cm}^2$. Naciskasz mały tłok siłą $F_1 = 5\ \text{N}$ i wciskasz go na głębokość $h_1 = 4\ \text{cm}$. Pomijając tarcie, jaką maksymalną siłę $F_2$ uzyskasz na dużym tłoku i o ile centymetrów ($h_2$) wysunie się duży tłok?'
 hint: 'Ciśnienie w cieczy przenosi się jednakowo: $\frac{F_1}{S_1} = \frac{F_2}{S_2}$. Objętość wypchniętej wody też jest stała: $S_1 \cdot h_1 = S_2 \cdot h_2$.'
-answer: |
-  1. **Siła na dużym tłoku:**
-     Ciśnienie wytworzone pod małym tłokiem wynosi:
-     $$p = \frac{F_1}{S_1} = \frac{5\ \text{N}}{1\ \text{cm}^2} = 5\ \frac{\text{N}}{\text{cm}^2}$$
-     Takie samo ciśnienie działa na każdy centymetr kwadratowy dużego tłoka:
-     $$F_2 = p \cdot S_2 = 5\ \frac{\text{N}}{\text{cm}^2} \cdot 4\ \text{cm}^2 = \mathbf{20\ \text{N}}$$
-     Zyskujemy aż **$4$ razy większą siłę**!
-
-  2. **Przesunięcie dużego tłoka:**
-     Z małej strzykawki wypchnięto objętość wody $V = S_1 \cdot h_1 = 1\ \text{cm}^2 \cdot 4\ \text{cm} = 4\ \text{cm}^3$. Taka sama objętość wpływa do dużej strzykawki:
-     $$h_2 = \frac{V}{S_2} = \frac{4\ \text{cm}^3}{4\ \text{cm}^2} = \mathbf{1\ \text{cm}}$$
-
-  3. **Sprawdzenie zasady zachowania energii (praca $W = F \cdot h$):**
-     - Praca wykonana na małym tłoku: $W_1 = 5\ \text{N} \cdot 0{,}04\ \text{m} = 0{,}2\ \text{J}$.
-     - Praca wykonana przez duży tłok: $W_2 = 20\ \text{N} \cdot 0{,}01\ \text{m} = 0{,}2\ \text{J}$.
-
-     **Wniosek:** Nie dostajemy energii za darmo! Zyskujemy czterokrotnie na sile, ale płacimy za to czterokrotnie krótszą drogą.
+steps:
+  - label: 'Krok 1 – Ciśnienie wytworzone pod małym tłokiem'
+    eq: 'p = \frac{F_1}{S_1}'
+    op: 'Podstawiamy siłę $F_1 = 5\ \text{N}$ i pole małego tłoka $S_1 = 1\ \text{cm}^2$'
+    why: 'Ciśnienie to siła przypadająca na jednostkę powierzchni – w cieczy rozchodzi się ono jednakowo we wszystkie strony.'
+  - eq: 'p = \frac{5\ \text{N}}{1\ \text{cm}^2} = 5\ \frac{\text{N}}{\text{cm}^2}'
+    op: 'Obliczamy siłę na dużym tłoku ze wzoru $F_2 = p \cdot S_2$'
+    why: 'Takie samo ciśnienie działa na każdy centymetr kwadratowy powierzchni dużego tłoka ($S_2 = 4\ \text{cm}^2$).'
+  - label: 'Krok 2 – Siła na dużym tłoku'
+    eq: 'F_2 = 5\ \frac{\text{N}}{\text{cm}^2} \cdot 4\ \text{cm}^2'
+    op: 'Wykonujemy mnożenie (centymetry kwadratowe się skracają)'
+    why: 'Otrzymujemy maksymalną siłę podnoszenia na dużym tłoku.'
+  - eq: 'F_2 = 20\ \text{N}'
+    note: 'Zyskujemy aż **$4$ razy większą siłę**!'
+    op: 'Obliczamy objętość wody wypchniętej z małej strzykawki ($V = S_1 \cdot h_1$)'
+    why: 'Woda jest praktycznie nieściśliwa, więc dokładnie taka sama objętość wody wpływa do dużej strzykawki.'
+  - label: 'Krok 3 – Przesunięcie dużego tłoka'
+    eq: 'V = 1\ \text{cm}^2 \cdot 4\ \text{cm} = 4\ \text{cm}^3'
+    op: 'Dzielimy tę objętość przez powierzchnię dużego tłoka ($h_2 = \frac{V}{S_2}$)'
+    why: 'W szerszej strzykawce ta sama objętość wody tworzy odpowiednio niższy słup.'
+  - eq: 'h_2 = \frac{4\ \text{cm}^3}{4\ \text{cm}^2} = 1\ \text{cm}'
+    op: 'Sprawdzamy zasadę zachowania energii (praca $W = F \cdot h$), zamieniając centymetry na metry'
+    why: 'Aby otrzymać pracę w dżulach ($\text{J} = \text{N} \cdot \text{m}$), zapisujemy $h_1 = 0{,}04\ \text{m}$ oraz $h_2 = 0{,}01\ \text{m}$.'
+  - label: 'Krok 4 – Porównanie pracy na obu tłokach'
+    text: 'Praca wykonana na małym tłoku:'
+    eq: 'W_1 = 5\ \text{N} \cdot 0{,}04\ \text{m} = 0{,}2\ \text{J}'
+    op: 'Obliczamy pracę wykonaną przez duży tłok'
+    why: 'Sprawdzamy, czy układ hydrauliczny wytwarza dodatkową energię, czy tylko zamienia dłuższą drogę na większą siłę.'
+  - eq: 'W_2 = 20\ \text{N} \cdot 0{,}01\ \text{m} = 0{,}2\ \text{J}'
+result: 'Na dużym tłoku uzyskamy siłę **$F_2 = 20\ \text{N}$**, a tłok wysunie się na **$h_2 = 1\ \text{cm}$**. Obie prace są równe ($W_1 = W_2 = 0{,}2\ \text{J}$): nie dostajemy energii za darmo – zyskujemy czterokrotnie na sile, ale płacimy za to czterokrotnie krótszą drogą.'
 ```
 
 ```match

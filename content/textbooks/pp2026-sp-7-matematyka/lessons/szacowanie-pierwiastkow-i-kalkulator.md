@@ -188,29 +188,67 @@ parts:
     text: 'Pierwsza linia szacuje pierwiastek, druga – całe wyrażenie.'
 ```
 
-**Przykład A:** Między jakimi kolejnymi liczbami całkowitymi leży $2 + \sqrt{15}$?
-1. Szacujemy $\sqrt{15}$: ponieważ $9 < 15 < 16$, to $3 < \sqrt{15} < 4$.
-2. Dodajemy $2$ do każdej części nierówności:
-$$
-2 + 3 < 2 + \sqrt{15} < 2 + 4 \quad \implies \quad 5 < 2 + \sqrt{15} < 6
-$$
-Wyrażenie $2 + \sqrt{15}$ leży między $5$ a $6$.
+```derivation
+title: 'Przykład A – szacowanie wyrażenia z dodawaniem pierwiastka'
+intro: 'Między jakimi kolejnymi liczbami całkowitymi leży liczba $2 + \sqrt{15}$?'
+steps:
+  - label: 'Krok 1 – Szacowanie samego pierwiastka $\sqrt{15}$'
+    text: 'Szukamy sąsiednich kwadratów liczb całkowitych otaczających $15$ ($3^2 = 9$ oraz $4^2 = 16$).'
+    eq: '9 < 15 < 16'
+    op: 'Wyciągamy pierwiastek kwadratowy z każdej części nierówności'
+    why: 'Im większa liczba pod pierwiastkiem, tym większy jej pierwiastek kwadratowy.'
+  - eq: '3 < \sqrt{15} < 4'
+    op: 'Dodajemy $2$ do każdej części nierówności'
+    why: 'Dodanie tej samej liczby przesuwa wszystkie trzy wartości na osi o $2$ jednostki w prawo.'
+  - label: 'Krok 2 – Dodanie dwójki do końców przedziału'
+    eq: '2 + 3 < 2 + \sqrt{15} < 2 + 4'
+    op: 'Obliczamy sumy po lewej i prawej stronie'
+    why: 'Dostajemy dwie kolejne liczby całkowite: $5$ oraz $6$.'
+  - eq: '5 < 2 + \sqrt{15} < 6'
+result: 'Wyrażenie $2 + \sqrt{15}$ leży między **$5$** a **$6$**.'
+```
 
-**Przykład B:** Między jakimi kolejnymi liczbami całkowitymi leży $10 - \sqrt{20}$?
-1. Szacujemy $\sqrt{20}$: ponieważ $16 < 20 < 25$, to $4 < \sqrt{20} < 5$ (czyli $\sqrt{20}$ to „cztery z kawałkiem”).
-2. Od $10$ odejmujemy „cztery z kawałkiem”:
-   - gdybyśmy odjęli dokładnie $4$, zostałoby $10 - 4 = 6$;
-   - ponieważ odejmujemy **trochę więcej** niż $4$, zostanie **trochę mniej** niż $6$;
-   - ponieważ odejmujemy **mniej** niż $5$, zostanie **więcej** niż $10 - 5 = 5$.
-Zatem:
-$$
-5 < 10 - \sqrt{20} < 6
-$$
+```derivation
+title: 'Przykład B – szacowanie wyrażenia z odejmowaniem pierwiastka'
+intro: 'Między jakimi kolejnymi liczbami całkowitymi leży liczba $10 - \sqrt{20}$?'
+steps:
+  - label: 'Krok 1 – Szacowanie samego pierwiastka $\sqrt{20}$'
+    text: 'Szukamy sąsiednich kwadratów otaczających liczbę $20$ ($4^2 = 16$ oraz $5^2 = 25$).'
+    eq: '16 < 20 < 25'
+    op: 'Wyciągamy pierwiastek kwadratowy z każdej części nierówności'
+    why: 'Wiemy dzięki temu, że $\sqrt{20}$ to „cztery z kawałkiem”.'
+  - eq: '4 < \sqrt{20} < 5'
+    op: 'Odejmujemy $\sqrt{20}$ od liczby $10$ – uważamy na kolejność końców!'
+    why: 'Gdybyśmy odjęli dokładnie $4$, zostałoby $10 - 4 = 6$; ponieważ odejmujemy trochę więcej niż $4$, zostanie mniej niż $6$, ale więcej niż $10 - 5 = 5$.'
+  - label: 'Krok 2 – Zapisanie przedziału dla $10 - \sqrt{20}$'
+    eq: '10 - 5 < 10 - \sqrt{20} < 10 - 4'
+    op: 'Obliczamy obie różnice na krańcach przedziału'
+    why: 'Otrzymujemy dwie kolejne liczby całkowite: $5$ oraz $6$.'
+  - eq: '5 < 10 - \sqrt{20} < 6'
+result: 'Wyrażenie $10 - \sqrt{20}$ leży między **$5$** a **$6$**.'
+```
 
 ```callout
 kind: uwaga
 title: Ostrożnie z mnożeniem nierówności!
-text: 'Gdy szacujesz $2\sqrt{10}$, z nierówności $3 < \sqrt{10} < 4$ po pomnożeniu przez $2$ dostajesz $6 < 2\sqrt{10} < 8$. To za szeroki przedział – nie wiesz jeszcze, czy liczba leży między $6$ a $7$, czy między $7$ a $8$! Jak to rozstrzygnąć? Podnieś obie strony do kwadratu: $(2\sqrt{10})^2 = 2^2 \cdot (\sqrt{10})^2 = 4 \cdot 10 = 40$, a $7^2 = 49$. Skoro $36 < 40 < 49$, to $6 < 2\sqrt{10} < 7$!'
+text: |-
+  Gdy szacujesz $2\sqrt{10}$, z nierówności $3 < \sqrt{10} < 4$ po pomnożeniu przez $2$ dostajesz $6 < 2\sqrt{10} < 8$. To za szeroki przedział – nie wiesz jeszcze, czy liczba leży między $6$ a $7$, czy między $7$ a $8$!
+
+  Jak to rozstrzygnąć? Podnieś $2\sqrt{10}$ do kwadratu:
+
+  $$
+  (2\sqrt{10})^2 = 2^2 \cdot (\sqrt{10})^2
+  $$
+
+  $$
+  4 \cdot 10 = 40
+  $$
+
+  Skoro $36 < 40 < 49$ (czyli $6^2 < 40 < 7^2$), to liczba $2\sqrt{10}$ leży między $6$ a $7$:
+
+  $$
+  6 < 2\sqrt{10} < 7
+  $$
 ```
 
 ## Porównywanie liczb bez kalkulatora
@@ -258,14 +296,64 @@ items:
 title: Zadanie 1 – między jakimi liczbami całkowitymi?
 prompt: 'Znajdź dwie kolejne liczby całkowite, między którymi leży każda z liczb: a) $\sqrt{75}$, b) $\sqrt[3]{150}$, c) $4 + \sqrt{30}$, d) $12 - \sqrt{50}$.'
 hint: 'Najpierw znajdź sąsiednie kwadraty lub sześciany dla samego pierwiastka, a w podpunkcie d) pamiętaj, że odejmowanie „siedmiu z kawałkiem” od $12$ daje „cztery z kawałkiem”.'
-answer: 'a) $64 < 75 < 81 \implies 8 < \sqrt{75} < 9$. b) $125 < 150 < 216 \implies 5 < \sqrt[3]{150} < 6$. c) $25 < 30 < 36 \implies 5 < \sqrt{30} < 6$, więc $9 < 4 + \sqrt{30} < 10$. d) $7 < \sqrt{50} < 8$, więc po odjęciu od $12$ dostajemy $4 < 12 - \sqrt{50} < 5$.'
+steps:
+  - label: 'Podpunkt a) – Szacowanie $\sqrt{75}$'
+    eq: '64 < 75 < 81'
+    op: 'Wyciągamy pierwiastek kwadratowy ($8^2 = 64$, $9^2 = 81$)'
+    why: 'Liczba $75$ leży między kwadratami liczb $8$ i $9$.'
+  - eq: '8 < \sqrt{75} < 9'
+    op: 'Przechodzimy do pierwiastka sześciennego w podpunkcie b)'
+    why: 'Dla $\sqrt[3]{150}$ szukamy dwóch sąsiednich sześcianów.'
+  - label: 'Podpunkt b) – Szacowanie $\sqrt[3]{150}$'
+    eq: '125 < 150 < 216'
+    op: 'Wyciągamy pierwiastek sześcienny ($5^3 = 125$, $6^3 = 216$)'
+    why: 'Liczba $150$ mieści się między sześcianami liczb $5$ i $6$.'
+  - eq: '5 < \sqrt[3]{150} < 6'
+    op: 'Przechodzimy do podpunktu c) – szacujemy najpierw $\sqrt{30}$'
+    why: 'Zamykamy liczbę $30$ między sąsiednimi kwadratami $25$ i $36$.'
+  - label: 'Podpunkt c) – Szacowanie $4 + \sqrt{30}$'
+    eq: '25 < 30 < 36'
+    op: 'Wyciągamy pierwiastek kwadratowy ($5^2 = 25$, $6^2 = 36$)'
+    why: 'Dostajemy przedział dla samego pierwiastka.'
+  - eq: '5 < \sqrt{30} < 6'
+    op: 'Dodajemy $4$ do każdej części nierówności'
+    why: 'Oba krańce przedziału przesuwają się o $4$ w górę: $4 + 5 = 9$ i $4 + 6 = 10$.'
+  - eq: '9 < 4 + \sqrt{30} < 10'
+    op: 'Przechodzimy do podpunktu d) – szacujemy najpierw $\sqrt{50}$'
+    why: 'Zamykamy liczbę $50$ między sąsiednimi kwadratami $49$ i $64$.'
+  - label: 'Podpunkt d) – Szacowanie $12 - \sqrt{50}$'
+    eq: '49 < 50 < 64'
+    op: 'Wyciągamy pierwiastek kwadratowy ($7^2 = 49$, $8^2 = 64$)'
+    why: 'Wiemy teraz, że $\sqrt{50}$ to „siedem z kawałkiem”.'
+  - eq: '7 < \sqrt{50} < 8'
+    op: 'Odejmujemy $\sqrt{50}$ od $12$'
+    why: 'Odejmując więcej niż $7$, dostajemy mniej niż $12 - 7 = 5$, a odejmując mniej niż $8$, dostajemy więcej niż $12 - 8 = 4$.'
+  - eq: '4 < 12 - \sqrt{50} < 5'
+result: 'a) między **$8$ a $9$**, b) między **$5$ a $6$**, c) między **$9$ a $10$**, d) między **$4$ a $5$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – wykładzina i listwy w pokoju (z kalkulatorem)
 prompt: 'Kwadratowy pokój ma powierzchnię $20\ \text{m}^2$. a) Używając kalkulatora, oblicz długość boku pokoju z dokładnością do $1\ \text{cm}$ (czyli do $0{,}01\ \text{m}$). b) Listwy przypodłogowe sprzedaje się w odcinkach o długości $2\ \text{m}$ (nie odliczamy drzwi). Ile sztuk listew trzeba kupić, aby starczyło na cały obwód pokoju?'
 hint: 'Oblicz $\sqrt{20}$ na kalkulatorze, pomnóż przez $4$, a potem sprawdź, ile pełnych dwumetrowych listew pokryje ten obwód.'
-answer: 'a) $\sqrt{20} \approx 4{,}4721\ \text{m}$, czyli z dokładnością do $1\ \text{cm}$ bok pokoju ma **$4{,}47\ \text{m}$**. b) Obwód pokoju wynosi $4 \cdot 4{,}4721 \approx 17{,}89\ \text{m}$. Ponieważ $8 \cdot 2\ \text{m} = 16\ \text{m}$ (za mało), a $9 \cdot 2\ \text{m} = 18\ \text{m}$ (wystarczy z małym zapasem), trzeba kupić **$9$ listew**.'
+steps:
+  - label: 'Podpunkt a) – Długość boku pokoju z kalkulatora'
+    eq: '\sqrt{20} \approx 4{,}4721\ \text{m}'
+    op: 'Zaokrąglamy do części setnych ($0{,}01\ \text{m} = 1\ \text{cm}$)'
+    why: 'Trzecia cyfra po przecinku to $2 < 5$, więc zaokrąglamy w dół.'
+  - eq: 'a \approx 4{,}47\ \text{m}'
+    op: 'Obliczamy obwód kwadratowego pokoju ($4 \cdot a$)'
+    why: 'Do mnożenia przez $4$ bierzemy dokładniejsze przybliżenie $4{,}4721\ \text{m}$, aby uniknąć błędu zaokrąglenia.'
+  - label: 'Podpunkt b) – Obwód pokoju'
+    eq: '\text{Obw} \approx 4 \cdot 4{,}4721\ \text{m}'
+    op: 'Wykonujemy mnożenie i zaokrąglamy do części setnych'
+    why: 'Poznajemy łączną długość potrzebnych listew.'
+  - eq: '\text{Obw} \approx 17{,}89\ \text{m}'
+    op: 'Sprawdzamy, ile dwumetrowych listew pokryje $17{,}89\ \text{m}$'
+    why: 'Osiem listew to $8 \cdot 2\ \text{m} = 16\ \text{m}$ (za mało), a dziewięć listew wystarczy z małym zapasem.'
+  - label: 'Liczba potrzebnych listew'
+    eq: '9 \cdot 2\ \text{m} = 18\ \text{m} > 17{,}89\ \text{m}'
+result: 'a) Bok pokoju ma około **$4{,}47\ \text{m}$**. b) Trzeba kupić **$9$ listew**.'
 ```
 
 ## Sprawdź się
@@ -327,8 +415,8 @@ questions:
 
 ## Podsumowanie
 
-- Aby oszacować $\sqrt{a}$, szukamy dwóch sąsiednich **kwadratów** liczb całkowitych otaczających $a$ (np. $49 < 50 < 64 \implies 7 < \sqrt{50} < 8$).
-- Aby oszacować $\sqrt[3]{a}$, szukamy dwóch sąsiednich **sześcianów** (np. $27 < 30 < 64 \implies 3 < \sqrt[3]{30} < 4$).
+- Aby oszacować $\sqrt{a}$, szukamy dwóch sąsiednich **kwadratów** liczb całkowitych otaczających $a$ (np. z nierówności $49 < 50 < 64$ wynika, że $7 < \sqrt{50} < 8$).
+- Aby oszacować $\sqrt[3]{a}$, szukamy dwóch sąsiednich **sześcianów** (np. z nierówności $27 < 30 < 64$ wynika, że $3 < \sqrt[3]{30} < 4$).
 - Szacując wyrażenia typu $c - \sqrt{a}$, najpierw zamykamy $\sqrt{a}$ między dwiema liczbami całkowitymi, a potem pamiętamy, że odjęcie większej liczby daje mniejszy wynik.
 - Porównując pierwiastek z liczbą wymierną, zamieniamy liczbę wymierną na pierwiastek (podnosząc ją do kwadratu lub sześcianu).
 - W zadaniach praktycznych (np. zakup siatki, listew, farby) sprawdzamy sens wyniku – czasem trzeba zaokrąglić w górę, by nie zabrakło materiału.

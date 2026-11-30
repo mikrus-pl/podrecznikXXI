@@ -159,37 +159,66 @@ items:
 title: Zadanie projektowe 1 – co się stanie, jeśli zachoruje 4 uczniów?
 prompt: 'W Wariancie A z naszej tabeli wynajem autokaru kosztuje $1440\ \text{zł}$ niezależnie od liczby pasażerów. Oblicz, ile wynosi koszt autokaru w przeliczeniu na jednego ucznia, gdy jedzie $24$ uczniów, a ile – gdy $4$ uczniów zachoruje i pojedzie tylko $20$ osób. O ile złotych wzrośnie wtedy składka na sam transport dla każdego uczestnika?'
 hint: 'Podziel $1440\ \text{zł}$ najpierw przez $24$, a potem przez $20$, i oblicz różnicę.'
-answer: |-
-  - Dla $24$ uczniów: $1440 : 24 = \mathbf{60\ \text{zł}}$ na osobę.
-  - Dla $20$ uczniów: $1440 : 20 = \mathbf{72\ \text{zł}}$ na osobę.
-  - Wzrost składki: $72 - 60 = \mathbf{12\ \text{zł}}$ na osobę!
-
-  To właśnie ryzyko wysokiego kosztu stałego – w tabeli projektowej zawsze warto o tym wspomnieć!
+steps:
+  - label: 'Krok 1 – Koszt transportu na osobę dla 24 uczniów'
+    eq: '1440\ \text{zł} : 24 = 60\ \text{zł}'
+    op: 'Sprawdzamy nową składkę, gdy pojedzie o $4$ osoby mniej ($24 - 4 = 20$ uczniów)'
+    why: 'Koszt wynajmu autokaru się nie zmienia, więc tę samą kwotę dzielimy między mniejszą liczbę osób.'
+  - label: 'Krok 2 – Koszt transportu na osobę dla 20 uczniów'
+    eq: '1440\ \text{zł} : 20 = 72\ \text{zł}'
+    op: 'Odejmujemy pierwotną składkę od nowej'
+    why: 'Różnica powie nam, o ile złotych więcej musi dopłacić każdy uczestnik.'
+  - label: 'Krok 3 – Wzrost składki na osobę'
+    eq: '72\ \text{zł} - 60\ \text{zł} = 12\ \text{zł}'
+result: 'Dla $24$ uczniów transport kosztuje **$60\ \text{zł}$**, dla $20$ uczniów już **$72\ \text{zł}$**, więc składka wzrośnie o **$12\ \text{zł}$ na osobę**. To właśnie ryzyko wysokiego kosztu stałego!'
 ```
 
 ```reveal
 title: Zadanie projektowe 2 – wariant remontowy (porównanie dwóch sklepów)
 prompt: 'Do odświeżenia pokoju potrzebne są $2$ puszki farby oraz zestaw akcesoriów (wałek, kuweta, taśma, folia). **Sklep 1** oferuje puszkę farby po $68\ \text{zł}$ z rabatem $-15\%$ na farby oraz zestaw akcesoriów za $42\ \text{zł}$ (bez rabatu). **Sklep 2** sprzedaje gotowy pakiet (te same $2$ puszki farby + akcesoria) w cenie promocyjnej $165\ \text{zł}$. Która oferta jest tańsza i o ile złotych?'
 hint: 'W Sklepie 1 najpierw policz cenę $2$ puszek farby ($2 \cdot 68$), odejmij od niej $15\%$ (klockami: $10\% + 5\%$), a potem dodaj $42\ \text{zł}$ za akcesoria.'
-answer: |-
-  - **Sklep 1:**
-    - Dwie puszki przed rabatem: $2 \cdot 68 = 136\ \text{zł}$.
-    - Rabat $15\%$ ze $136\ \text{zł}$: $10\% = 13{,}60\ \text{zł}$, $5\% = 6{,}80\ \text{zł}$, razem $20{,}40\ \text{zł}$.
-    - Farby po rabacie: $136{,}00 - 20{,}40 = 115{,}60\ \text{zł}$.
-    - Razem z akcesoriami: $115{,}60 + 42{,}00 = \mathbf{157{,}60\ \text{zł}}$.
-  - **Sklep 2:** $\mathbf{165{,}00\ \text{zł}}$.
-
-  **Wniosek:** **Sklep 1** jest tańszy o $165{,}00 - 157{,}60 = \mathbf{7{,}40\ \text{zł}}$! Warto sprawdzić, czy dojazd do obu sklepów kosztuje tyle samo.
+steps:
+  - label: 'Krok 1 – Sklep 1: cena 2 puszek farby przed rabatem'
+    eq: '2 \cdot 68\ \text{zł} = 136\ \text{zł}'
+    op: 'Obliczamy rabat $15\%$ klockami ($10\% + 5\%$)'
+    why: 'Łatwo wyznaczyć $10\%$ ($13{,}60\ \text{zł}$) i jego połowę, czyli $5\%$ ($6{,}80\ \text{zł}$).'
+  - label: 'Krok 2 – Rabat 15% na farby'
+    eq: '13{,}60\ \text{zł} + 6{,}80\ \text{zł} = 20{,}40\ \text{zł}'
+    op: 'Odejmujemy rabat od ceny farb'
+    why: 'Rabat dotyczy wyłącznie puszek farby (zestaw akcesoriów nie ma zniżki).'
+  - label: 'Krok 3 – Farby po rabacie'
+    eq: '136{,}00\ \text{zł} - 20{,}40\ \text{zł} = 115{,}60\ \text{zł}'
+    op: 'Dodajemy $42{,}00\ \text{zł}$ za zestaw akcesoriów'
+    why: 'Otrzymamy całkowity koszt zakupów w Sklepie 1.'
+  - label: 'Krok 4 – Cały zakup w Sklepie 1'
+    eq: '115{,}60\ \text{zł} + 42{,}00\ \text{zł} = 157{,}60\ \text{zł}'
+    op: 'Porównujemy z ceną gotowego pakietu w Sklepie 2 ($165{,}00\ \text{zł}$)'
+    why: 'Odejmujemy tańszą ofertę od droższej, aby poznać dokładną oszczędność.'
+  - label: 'Krok 5 – Różnica między ofertami'
+    eq: '165{,}00\ \text{zł} - 157{,}60\ \text{zł} = 7{,}40\ \text{zł}'
+result: '**Wniosek:** **Sklep 1** jest tańszy o **$7{,}40\ \text{zł}$** ($157{,}60\ \text{zł}$ wobec $165{,}00\ \text{zł}$). Warto jeszcze sprawdzić, czy dojazd do obu sklepów kosztuje tyle samo.'
 ```
 
 ```reveal
 title: Zadanie projektowe 3 – średni wydatek kieszonkowy grup
 prompt: 'Podczas wycieczki cztery zespoły notowały swoje wydatki na przekąski i pamiątki: Zespół 1 wydał $18\ \text{zł}$, Zespół 2 – $24\ \text{zł}$, Zespół 3 – $21\ \text{zł}$, a Zespół 4 – $29\ \text{zł}$. Oblicz średni wydatek przypadający na jeden zespół oraz sprawdź, które zespoły zmieściły się poniżej średniej.'
 hint: 'Dodaj wszystkie cztery kwoty (zauważ wygodną parę $21 + 29 = 50$!) i podziel sumę przez $4$.'
-answer: |-
-  - Suma wydatków: $(21 + 29) + (18 + 24) = 50 + 42 = 92\ \text{zł}$.
-  - Średni wydatek na zespół: $92 : 4 = \mathbf{23\ \text{zł}}$.
-  - Poniżej średniej ($23\ \text{zł}$) zmieściły się **Zespół 1** ($18\ \text{zł}$) oraz **Zespół 3** ($21\ \text{zł}$).
+steps:
+  - label: 'Krok 1 – Zapisanie sumy wydatków czterech zespołów'
+    eq: '18 + 24 + 21 + 29'
+    op: 'Łączymy wygodną parę $21 + 29$ oraz parę $18 + 24$'
+    why: 'Liczby $21$ i $29$ dopełniają się do równej pięćdziesiątki, co ułatwia dodawanie w pamięci.'
+  - label: 'Krok 2 – Obliczenie sumy w parach'
+    eq: '(21 + 29) + (18 + 24) = 50 + 42'
+    op: 'Dodajemy obie części'
+    why: 'Otrzymujemy łączny wydatek wszystkich czterech zespołów.'
+  - label: 'Krok 3 – Łączny wydatek'
+    eq: '50 + 42 = 92\ \text{zł}'
+    op: 'Dzielimy sumę przez $4$ zespoły'
+    why: 'Średnia arytmetyczna to suma wszystkich kwot podzielona przez liczbę zespołów.'
+  - label: 'Krok 4 – Średni wydatek na jeden zespół'
+    eq: '92\ \text{zł} : 4 = 23\ \text{zł}'
+result: 'Średni wydatek wyniósł **$23\ \text{zł}$** na zespół. Poniżej średniej zmieściły się **Zespół 1** ($18\ \text{zł}$) oraz **Zespół 3** ($21\ \text{zł}$).'
 ```
 
 ## Sprawdź się przed prezentacją projektu
@@ -218,7 +247,18 @@ questions:
         feedback: 'Rezerwę DODAJEMY jako zabezpieczenie budżetu, a nie odejmujemy!'
       - text: '$2880\ \text{zł}$'
         feedback: '$480\ \text{zł}$ to $20\%$ z $2400\ \text{zł}$, a tutaj rezerwa to $10\%$ ($240\ \text{zł}$).'
-    explanation: '$10\%$ z $2400\ \text{zł}$ to $240\ \text{zł}$, więc budżet z rezerwą wynosi $2400 + 240 = 2640\ \text{zł}$.'
+    explanation: |
+      Najpierw obliczamy $10\%$ rezerwy (dzielimy przez $10$):
+
+      $$
+      2400\ \text{zł} : 10 = 240\ \text{zł}
+      $$
+
+      Następnie dodajemy rezerwę do kosztu bazowego:
+
+      $$
+      2400\ \text{zł} + 240\ \text{zł} = 2640\ \text{zł}
+      $$
   - question: 'Całkowity koszt wycieczki wynosi $2750\ \text{zł}$, a jedzie $25$ uczniów. Jaki jest średni koszt na jednego ucznia?'
     options:
       - text: '$110\ \text{zł}$'
@@ -229,7 +269,18 @@ questions:
         feedback: 'Sprawdź mnożenie: $25 \cdot 115 = 2875\ \text{zł}$, za dużo!'
       - text: '$125\ \text{zł}$'
         feedback: 'Rozbij $2750 = 2500 + 250$, a potem podziel obie części przez $25$.'
-    explanation: '$2750 : 25 = (2500 + 250) : 25 = 100 + 10 = 110\ \text{zł}$ na ucznia.'
+    explanation: |
+      Rozbijamy $2750$ na dwie wygodne liczby podzielne przez $25$:
+
+      $$
+      2750 : 25 = (2500 + 250) : 25
+      $$
+
+      Dzielimy każdą część osobno i dodajemy wyniki:
+
+      $$
+      100 + 10 = 110\ \text{zł}
+      $$
   - question: 'Co powinno znaleźć się w dobrej prezentacji projektu symulacji kosztów? Zaznacz WSZYSTKIE poprawne odpowiedzi.'
     multiple: true
     options:

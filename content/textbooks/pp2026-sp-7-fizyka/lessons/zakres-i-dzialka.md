@@ -27,10 +27,28 @@ steps:
   - icon: 📐
     text: '**Działka elementarna** to wartość odpowiadająca odstępowi między dwiema **sąsiednimi** kreskami podziałki. Mówi, jak dokładny jest przyrząd.'
   - text: 'Jak ją obliczyć? Weź dwie kreski z liczbami, np. **10 ml** i **20 ml**. Policz odstępy między nimi – jest ich **5**.'
-  - text: '$\text{działka} = \dfrac{20\ \text{ml} - 10\ \text{ml}}{5} = \dfrac{10\ \text{ml}}{5} = 2\ \text{ml}$'
+  - text: 'Różnica między kreskami to $20\ \text{ml} - 10\ \text{ml} = 10\ \text{ml}$. Po podzieleniu na $5$ równych odstępów wychodzi **$2\ \text{ml}$** – pełny rachunek krok po kroku znajdziesz w przykładzie poniżej.'
   - title: Dokładność
     text: 'Przyrząd nie poda wyniku dokładniej niż jego działka. Na linijce z działką 1 mm nie zmierzysz grubości włosa.'
 done: Dalej
+```
+
+```derivation
+title: 'Przykład – jak obliczyć działkę elementarną menzurki?'
+intro: 'Na podziałce menzurki widzimy sąsiednie liczby **$10\ \text{ml}$** i **$20\ \text{ml}$**, a między nimi jest **$5$ równych odstępów**.'
+steps:
+  - label: 'Krok 1 – Zapisanie ilorazu'
+    text: 'Dzielimy różnicę dwóch kolejnych liczb z podziałki przez liczbę odstępów między nimi:'
+    eq: '\text{działka} = \frac{20\ \text{ml} - 10\ \text{ml}}{5}'
+    op: 'Odejmujemy liczby w liczniku: $20 - 10 = 10$'
+    why: 'Sprawdzamy, jaką łączną objętość obejmuje cały odcinek między kreską $10\ \text{ml}$ a kreską $20\ \text{ml}$.'
+  - label: 'Krok 2 – Obliczenie różnicy w liczniku'
+    eq: '\text{działka} = \frac{10\ \text{ml}}{5}'
+    op: 'Dzielimy $10\ \text{ml}$ przez $5$ odstępów'
+    why: 'Wszystkie $5$ odstępów ma jednakową wartość, więc podzielenie przez $5$ daje wartość jednego najmniejszego odstępu.'
+  - label: 'Krok 3 – Odczytanie wyniku'
+    eq: '\text{działka} = 2\ \text{ml}'
+result: 'Działka elementarna tej menzurki wynosi **$2\ \text{ml}$** – tyle dzieli dwie sąsiednie kreski na podziałce.'
 ```
 
 ```callout
@@ -90,7 +108,7 @@ steps:
     target: [0.45, 1.0, 0.4]
     state: { oko: 0 }
   - title: Objętość kamienia
-    text: 'Wrzucamy kamień. Woda podnosi się z **50 ml** do **56 ml**. Kamień wypchnął tyle wody, ile sam zajmuje: $56\ \text{ml} - 50\ \text{ml} = 6\ \text{ml} = 6\ \text{cm}^3$.'
+    text: 'Wrzucamy kamień. Woda podnosi się z **50 ml** do **56 ml**. Kamień wypchnął tyle wody, ile sam zajmuje: $56\ \text{ml} - 50\ \text{ml} = 6\ \text{ml}$ (czyli $6\ \text{cm}^3$).'
     focus: kamien
     camera: [-1.3, 1.3, 3.5]
     target: [0.05, 0.8, 0]
@@ -120,6 +138,28 @@ parts:
 kind: uwaga
 title: Co jest uproszczone w modelu?
 text: Menzurka w modelu jest szersza niż prawdziwa, a oko jest bardzo blisko niej. Dzięki temu błąd paralaksy jest duży i dobrze widoczny. Przy prawdziwej menzurce błąd jest mniejszy – ale wciąż wystarczająco duży, żeby zepsuć pomiar.
+```
+
+```derivation
+title: 'Przykład – objętość kamienia metodą zanurzania'
+intro: 'Przed wrzuceniem kamienia w menzurce było **$V_1 = 50\ \text{ml}$** wody, a po zanurzeniu poziom podniósł się do **$V_2 = 56\ \text{ml}$**.'
+steps:
+  - label: 'Krok 1 – Zapisanie różnicy objętości'
+    text: 'Objętość kamienia równa się objętości wypchniętej przez niego wody:'
+    eq: 'V = V_2 - V_1'
+    op: 'Podstawiamy odczyty z menzurki: $V_2 = 56\ \text{ml}$ i $V_1 = 50\ \text{ml}$'
+    why: 'Zawsze odejmujemy poziom początkowy od końcowego, żeby sprawdzić, o ile woda się podniosła.'
+  - label: 'Krok 2 – Podstawienie danych'
+    eq: 'V = 56\ \text{ml} - 50\ \text{ml}'
+    op: 'Wykonujemy odejmowanie $56 - 50$'
+    why: 'Różnica daje nam objętość kamienia w mililitrach.'
+  - label: 'Krok 3 – Wynik w mililitrach'
+    eq: 'V = 6\ \text{ml}'
+    op: 'Korzystamy z zależności $1\ \text{ml} = 1\ \text{cm}^3$'
+    why: 'Objętość ciał stałych (takich jak kamień) zapisujemy zwykle w centymetrach sześciennych.'
+  - label: 'Krok 4 – Zapis w centymetrach sześciennych'
+    eq: 'V = 6\ \text{cm}^3'
+result: 'Objętość kamienia wynosi **$6\ \text{ml}$**, czyli **$6\ \text{cm}^3$**.'
 ```
 
 ## Twoja kolej: odczytaj samodzielnie
@@ -192,7 +232,18 @@ questions:
       - text: 10 °C
         feedback: To różnica między liczbami. Trzeba ją jeszcze podzielić przez liczbę odstępów.
       - text: 0,1 °C
-    explanation: '$(30\ °\text{C} - 20\ °\text{C}) : 10 = 1\ °\text{C}$'
+    explanation: |
+      Najpierw obliczamy różnicę między dwiema liczbami na podziałce:
+
+      $$
+      30\ ^\circ\text{C} - 20\ ^\circ\text{C} = 10\ ^\circ\text{C}
+      $$
+
+      Następnie dzielimy tę różnicę przez liczbę odstępów ($10$):
+
+      $$
+      \frac{10\ ^\circ\text{C}}{10} = 1\ ^\circ\text{C}
+      $$
   - question: Jak należy odczytywać objętość wody w menzurce?
     options:
       - text: z oczami na wysokości dolnego brzegu menisku
@@ -208,7 +259,18 @@ questions:
       - text: 47 cm³
         feedback: To objętość wody razem z kluczem.
       - text: 87 cm³
-    explanation: '$47\ \text{ml} - 40\ \text{ml} = 7\ \text{ml} = 7\ \text{cm}^3$'
+    explanation: |
+      Odejmujemy objętość wody przed wrzuceniem klucza od objętości po wrzuceniu:
+
+      $$
+      V = 47\ \text{ml} - 40\ \text{ml} = 7\ \text{ml}
+      $$
+
+      Ponieważ $1\ \text{ml} = 1\ \text{cm}^3$, zapisujemy wynik w centymetrach sześciennych:
+
+      $$
+      7\ \text{ml} = 7\ \text{cm}^3
+      $$
   - question: Chcesz odmierzyć 15 ml syropu. Który przyrząd wybierzesz?
     options:
       - text: miarkę 25 ml z działką 1 ml

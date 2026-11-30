@@ -92,7 +92,9 @@ title: Wzór na pole trójkąta
 text: |
   Pole trójkąta o podstawie $a$ i wysokości $h$ opuszczonej na tę podstawę (lub jej przedłużenie) wynosi:
 
-  $$P = \frac{a \cdot h}{2}$$
+  $$
+  P = \frac{a \cdot h}{2}
+  $$
 
   Możesz też zapisać ten wzór jako $P = \frac{1}{2} \cdot a \cdot h$. W **trójkącie prostokątnym** o przyprostokątnych $a$ i $b$ jedna przyprostokątna jest podstawą, a druga od razu wysokością, więc $P = \frac{a \cdot b}{2}$!
 ```
@@ -103,15 +105,38 @@ text: |
 
 Załóżmy, że chcesz obliczyć pole trójkąta o podstawie $a = 14\text{ cm}$ i wysokości $h = 9\text{ cm}$. Nie musisz najpierw mnożyć $14 \cdot 9 = 126$ i dopiero dzielić przez $2$! Jeśli **któraś** z liczb jest parzysta, podziel ją przez $2$ od razu na początku:
 
-$$
-P = \frac{14 \cdot 9}{2} = 7 \cdot 9 = 63\text{ cm}^2
-$$
+```derivation
+title: 'Przykład 1 – skracanie przez $2$ przed mnożeniem'
+intro: 'Trójkąt ma podstawę $a = 14\text{ cm}$ i wysokość $h = 9\text{ cm}$.'
+steps:
+  - label: 'Krok 1 – Podstawienie do wzoru'
+    eq: 'P = \frac{14 \cdot 9}{2}'
+    op: 'Skracamy parzyste $14$ przez $2$'
+    why: 'Zamiast najpierw liczyć duże mnożenie $14 \cdot 9$, od razu dzielimy $14 : 2 = 7$.'
+  - label: 'Krok 2 – Mnożenie prostszych liczb'
+    eq: 'P = 7 \cdot 9 = 63\text{ cm}^2'
+result: 'Pole trójkąta wynosi **$63\text{ cm}^2$**.'
+```
 
 A jeśli **obie** liczby są nieparzyste, np. $a = 5\text{ cm}$ i $h = 7\text{ cm}$? Wtedy mnożymy normalnie i dzielimy przez $2$, zapisując wynik jako ułamek dziesiętny lub liczbę mieszaną:
 
-$$
-P = \frac{5 \cdot 7}{2} = \frac{35}{2} = 17{,}5\text{ cm}^2 \quad \left(\text{czyli } 17\frac{1}{2}\text{ cm}^2\right)
-$$
+```derivation
+title: 'Przykład 2 – gdy obie liczby są nieparzyste'
+intro: 'Trójkąt ma podstawę $a = 5\text{ cm}$ i wysokość $h = 7\text{ cm}$.'
+steps:
+  - label: 'Krok 1 – Podstawienie do wzoru'
+    eq: 'P = \frac{5 \cdot 7}{2}'
+    op: 'Mnożymy licznik'
+    why: 'Ani $5$, ani $7$ nie dzieli się bez reszty przez $2$, więc najpierw obliczamy iloczyn w liczniku.'
+  - label: 'Krok 2 – Zapis w postaci ułamka'
+    eq: 'P = \frac{35}{2}\text{ cm}^2'
+    op: 'Dzielimy $35$ przez $2$'
+    why: 'Połowa z $34$ to $17$, a połowa pozostałej jedynki to $0{,}5$ (czyli $\frac{1}{2}$).'
+  - label: 'Krok 3 – Wynik końcowy'
+    eq: 'P = 17{,}5\text{ cm}^2'
+    note: 'Wynik można też zapisać jako liczbę mieszaną: $17\frac{1}{2}\text{ cm}^2$.'
+result: 'Pole trójkąta wynosi **$17{,}5\text{ cm}^2$** (czyli $17\frac{1}{2}\text{ cm}^2$).'
+```
 
 ### 2. Uwaga na przedłużenie boku w trójkącie rozwartokątnym!
 
@@ -177,11 +202,24 @@ Pola wycięła z papieru trójkątny żagiel o polu $30\text{ cm}^2$ i podstawie
 
 Najprostszy trik świata: **wróć w myślach do równoległoboku**! Skoro jeden trójkąt ma pole $30\text{ cm}^2$, to dwa takie trójkąty złożone razem (cały równoległobok) mają pole dwa razy większe:
 
-1. Mnożymy pole trójkąta przez $2$: $2 \cdot 30\text{ cm}^2 = 60\text{ cm}^2$.
-2. Teraz mamy $a \cdot h = 60\text{ cm}^2$, czyli $12\text{ cm} \cdot h = 60\text{ cm}^2$.
-3. Dzielimy przez znaną podstawę: $h = 60 : 12 = \mathbf{5\text{ cm}}$.
-
-Sprawdzenie: $P = \frac{12 \cdot 5}{2} = \frac{60}{2} = 30\text{ cm}^2$. Zgadza się!
+```derivation
+title: 'Przykład – jak wyznaczyć wysokość żagla ze znanego pola?'
+intro: 'Trójkątny żagiel ma pole $P = 30\text{ cm}^2$ i podstawę $a = 12\text{ cm}$. Szukamy jego wysokości $h$.'
+steps:
+  - label: 'Krok 1 – Podwojenie pola trójkąta'
+    text: 'Składamy w myślach dwa takie żagle w jeden równoległobok.'
+    eq: '2 \cdot 30\text{ cm}^2 = 60\text{ cm}^2'
+    op: 'Zapisujemy pole równoległoboku jako iloczyn podstawy i wysokości'
+    why: 'Równoległobok ma tę samą podstawę $a = 12\text{ cm}$ i tę samą wysokość $h$, a jego pole wynosi $a \cdot h$.'
+  - label: 'Krok 2 – Równanie z wysokością'
+    eq: '12\text{ cm} \cdot h = 60\text{ cm}^2'
+    op: 'Dzielimy podwojone pole przez znaną podstawę ($12\text{ cm}$)'
+    why: 'Dzielenie jako działanie odwrotne do mnożenia od razu wyznacza brakującą wysokość.'
+  - label: 'Krok 3 – Wyznaczenie wysokości'
+    eq: 'h = 60 : 12 = 5\text{ cm}'
+    note: 'Sprawdzenie: dla podstawy $12\text{ cm}$ i wysokości $5\text{ cm}$ otrzymujemy $\frac{12 \cdot 5}{2} = 30\text{ cm}^2$. Zgadza się!'
+result: 'Wysokość żagla wynosi **$5\text{ cm}$**.'
+```
 
 ```callout
 kind: wskazowka
@@ -210,12 +248,27 @@ prompt: |
   a) Oblicz pole tego trójkąta.
   b) Oblicz długość wysokości opuszczonej na najdłuższy bok ($13\text{ cm}$) – wynik zapisz w postaci liczby mieszanej lub ułamka zwykłego.
 hint: 'W podpunkcie a użyj wyłącznie dwóch przyprostokątnych ($5\text{ cm}$ i $12\text{ cm}$). W podpunkcie b pamiętaj, że $P = \frac{13 \cdot h}{2}$ daje to samo pole!'
-answer: |
-  a) Przyprostokątne są do siebie prostopadłe, więc jedna jest podstawą, a druga wysokością:
-  $$P = \frac{5\text{ cm} \cdot 12\text{ cm}}{2} = 5 \cdot 6 = \mathbf{30\text{ cm}^2}$$
-
-  b) Podwajamy pole ($2 \cdot 30 = 60\text{ cm}^2$) i dzielimy przez najdłuższy bok $13\text{ cm}$:
-  $$h = \frac{60}{13}\text{ cm} = \mathbf{4\frac{8}{13}\text{ cm}}$$
+steps:
+  - label: 'Podpunkt a) – Podstawienie przyprostokątnych do wzoru'
+    text: 'Przyprostokątne są do siebie prostopadłe, więc jedna jest podstawą, a druga wysokością.'
+    eq: 'P = \frac{5\text{ cm} \cdot 12\text{ cm}}{2}'
+    op: 'Skracamy $12$ przez $2$'
+    why: 'Liczba $12$ jest parzysta, więc dzielimy ją przez $2$ jeszcze przed mnożeniem.'
+  - label: 'Podpunkt a) – Pole trójkąta'
+    eq: 'P = 5 \cdot 6 = 30\text{ cm}^2'
+    op: 'Podwajamy pole, aby wyznaczyć wysokość na najdłuższy bok ($13\text{ cm}$)'
+    why: 'Dwa takie trójkąty tworzą równoległobok o podstawie $13\text{ cm}$ i polu dwa razy większym od $30\text{ cm}^2$.'
+  - label: 'Podpunkt b) – Podwojenie pola'
+    eq: '2 \cdot 30\text{ cm}^2 = 60\text{ cm}^2'
+    op: 'Dzielimy podwojone pole przez najdłuższy bok ($13\text{ cm}$)'
+    why: 'Ponieważ $60$ nie dzieli się bez reszty przez $13$, zapisujemy iloraz w postaci ułamka zwykłego.'
+  - label: 'Podpunkt b) – Wysokość jako ułamek niewłaściwy'
+    eq: 'h = \frac{60}{13}\text{ cm}'
+    op: 'Wyłączamy całości z ułamka'
+    why: 'Sprawdzamy, ile razy $13$ mieści się w $60$: $4 \cdot 13 = 52$, a reszta wynosi $60 - 52 = 8$.'
+  - label: 'Podpunkt b) – Zapis w postaci liczby mieszanej'
+    eq: 'h = 4\frac{8}{13}\text{ cm}'
+result: 'a) Pole trójkąta wynosi **$30\text{ cm}^2$**. b) Wysokość opuszczona na bok $13\text{ cm}$ ma długość **$4\frac{8}{13}\text{ cm}$** (czyli $\frac{60}{13}\text{ cm}$).'
 ```
 
 ```reveal
@@ -223,11 +276,15 @@ title: Zadanie 2 – żagiel w kształcie trójkąta rozwartokątnego
 prompt: |
   Pola rysuje model żagla w kształcie trójkąta rozwartokątnego. Dolny bok (podstawa) żagla ma $8\text{ cm}$. Aby narysować wysokość z górnego czubka żagla, Pola przedłużyła dolny bok o $3\text{ cm}$ w prawo i zmierzyła pionowy odcinek wysokości równy $10\text{ cm}$. Jakie jest pole tego żagla?
 hint: 'Uważaj na liczbę $3\text{ cm}$! Czy przedłużenie boku wchodzi w skład podstawy trójkąta?'
-answer: |
-  Przedłużenie długości $3\text{ cm}$ leży **poza** trójkątem, więc go **nie dodajemy** do podstawy!
-
-  Podstawa trójkąta wynosi $a = 8\text{ cm}$, a opuszczona na jej przedłużenie wysokość wynosi $h = 10\text{ cm}$.
-  $$P = \frac{8\text{ cm} \cdot 10\text{ cm}}{2} = 4 \cdot 10 = \mathbf{40\text{ cm}^2}$$
+intro: 'Przedłużenie długości $3\text{ cm}$ leży **poza** trójkątem, więc nie dodajemy go do podstawy! Do wzoru bierzemy tylko bok $a = 8\text{ cm}$ oraz wysokość $h = 10\text{ cm}$.'
+steps:
+  - label: 'Krok 1 – Podstawienie podstawy i wysokości do wzoru'
+    eq: 'P = \frac{8\text{ cm} \cdot 10\text{ cm}}{2}'
+    op: 'Skracamy $8$ przez $2$'
+    why: 'Dzielimy parzysty czynnik $8$ przez $2$ przed mnożeniem, aby szybciej policzyć wynik w pamięci.'
+  - label: 'Krok 2 – Obliczenie pola żagla'
+    eq: 'P = 4 \cdot 10 = 40\text{ cm}^2'
+result: 'Pole żagla wynosi **$40\text{ cm}^2$**.'
 ```
 
 ```reveal
@@ -235,14 +292,20 @@ title: Zadanie 3 – szukamy podstawy trójkątnej rabatki
 prompt: |
   Trójkątna rabatka kwiatowa w szkolnym ogródku ma pole równe $18\text{ m}^2$, a jej wysokość wynosi $4{,}5\text{ m}$. Jaką długość ma podstawa tej rabatki?
 hint: 'Najpierw pomnóż pole trójkąta przez $2$ (żeby uzyskać pole całego równoległoboku), a potem podziel przez $4{,}5\text{ m}$.'
-answer: |
-  1. Mnożymy pole przez $2$:
-  $$2 \cdot 18\text{ m}^2 = 36\text{ m}^2$$
-
-  2. Dzielimy przez wysokość $4{,}5\text{ m}$ (możemy przesunąć przecinek w obu liczbach o jedno miejsce w prawo: $360 : 45$):
-  $$a = 36 : 4{,}5 = 360 : 45 = \mathbf{8\text{ m}}$$
-
-  Sprawdzenie: $P = \frac{8 \cdot 4{,}5}{2} = 4 \cdot 4{,}5 = 18\text{ m}^2$. Idealnie!
+steps:
+  - label: 'Krok 1 – Podwojenie pola trójkąta'
+    text: 'Dwie takie rabatki utworzyłyby równoległobok o polu dwa razy większym.'
+    eq: '2 \cdot 18\text{ m}^2 = 36\text{ m}^2'
+    op: 'Dzielimy podwojone pole przez wysokość ($4{,}5\text{ m}$)'
+    why: 'Aby wyznaczyć nieznaną podstawę z iloczynu $a \cdot 4{,}5 = 36$, dzielimy $36$ przez $4{,}5$.'
+  - label: 'Krok 2 – Zapis dzielenia przez ułamek dziesiętny'
+    eq: 'a = 36 : 4{,}5'
+    op: 'Przesuwamy przecinek o $1$ miejsce w prawo w obu liczbach'
+    why: 'Mnożąc obie liczby przez $10$, pozbywamy się przecinka w dzielniku bez zmiany wyniku dzielenia.'
+  - label: 'Krok 3 – Wyznaczenie podstawy rabatki'
+    eq: 'a = 360 : 45 = 8\text{ m}'
+    note: 'Sprawdzenie: dla podstawy $8\text{ m}$ i wysokości $4{,}5\text{ m}$ otrzymujemy $\frac{8 \cdot 4{,}5}{2} = 18\text{ m}^2$. Idealnie!'
+result: 'Podstawa rabatki ma długość **$8\text{ m}$**.'
 ```
 
 ## Sprawdź się
@@ -258,7 +321,18 @@ questions:
         feedback: 'Pamiętaj o dzieleniu przez $2$! $84\text{ cm}^2$ to pole całego równoległoboku z dwóch takich trójkątów.'
       - text: '$19\text{ cm}^2$'
       - text: '$38\text{ cm}^2$'
-    explanation: 'Skracamy $12$ przez $2$: $P = \frac{12 \cdot 7}{2} = 6 \cdot 7 = 42\text{ cm}^2$.'
+    explanation: |
+      Podstawiamy dane do wzoru na pole trójkąta:
+
+      $$
+      P = \frac{12 \cdot 7}{2}
+      $$
+
+      Skracamy $12$ przez $2$ i mnożymy:
+
+      $$
+      P = 6 \cdot 7 = 42\text{ cm}^2
+      $$
   - question: 'Trójkąt prostokątny ma boki długości $6\text{ cm}$, $8\text{ cm}$ i $10\text{ cm}$. Jakie jest jego pole?'
     options:
       - text: '$24\text{ cm}^2$'
@@ -287,7 +361,18 @@ questions:
         feedback: 'Sprawdź: gdyby wysokość miała $3{,}5\text{ cm}$, pole wynosiłoby $\frac{8 \cdot 3{,}5}{2} = 14\text{ cm}^2$. Najpierw pomnóż pole przez $2$!'
       - text: '$14\text{ cm}$'
       - text: '$4\text{ cm}$'
-    explanation: 'Cały równoległobok z dwóch trójkątów ma $2 \cdot 28 = 56\text{ cm}^2$. Dzielimy przez podstawę: $h = 56 : 8 = 7\text{ cm}$.'
+    explanation: |
+      Cały równoległobok złożony z dwóch takich trójkątów ma pole dwa razy większe:
+
+      $$
+      2 \cdot 28\text{ cm}^2 = 56\text{ cm}^2
+      $$
+
+      Dzielimy przez znaną podstawę:
+
+      $$
+      h = 56 : 8 = 7\text{ cm}
+      $$
   - question: 'Dwa różne trójkąty mają podstawę długości $9\text{ cm}$ i wysokość opuszczoną na tę podstawę równą $4\text{ cm}$. Pierwszy jest ostrokątny, a drugi rozwartokątny. Który ma większe pole?'
     options:
       - text: 'Oba trójkąty mają dokładnie takie samo pole ($18\text{ cm}^2$).'

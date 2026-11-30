@@ -143,52 +143,86 @@ parts:
 
 Zobaczmy go w akcji na przykładzie:
 
-$$
-3(2x - 4) - (x - 5) = 2(x + 1) + 3
-$$
-
-1. Opuszczamy nawiasy (pamiętamy, że $-(x - 5) = -x + 5$):
-   $$6x - 12 - x + 5 = 2x + 2 + 3$$
-2. Redukujemy wyrazy podobne po obu stronach:
-   $$5x - 7 = 2x + 5$$
-3. Odejmujemy obustronnie $2x$ i dodajemy obustronnie $7$:
-   $$5x - 2x = 5 + 7$$
-   $$3x = 12 \quad \Big| :3$$
-   $$x = 4$$
-4. Szybkie sprawdzenie: $L = 3(8 - 4) - (4 - 5) = 12 - (-1) = 13$; $P = 2(4 + 1) + 3 = 10 + 3 = 13$. Zgadza się!
+```derivation
+title: 'Przykład 1 – Równanie z nawiasami po obu stronach'
+steps:
+  - label: 'Krok 1 – Równanie wyjściowe'
+    eq: '3(2x - 4) - (x - 5) = 2(x + 1) + 3'
+    op: 'Opuszczamy nawiasy po obu stronach'
+    why: 'Mnożymy liczbę przed każdym nawiasem przez wszystkie wyrazy w środku. Pamiętamy o minusie przed drugim nawiasem: $-(x - 5) = -x + 5$.'
+  - label: 'Krok 2 – Po opuszczeniu nawiasów'
+    eq: '6x - 12 - x + 5 = 2x + 2 + 3'
+    op: 'Redukujemy wyrazy podobne po każdej stronie osobno'
+    why: 'Po lewej stronie łączymy $6x - x = 5x$ oraz $-12 + 5 = -7$, a po prawej dodajemy $2 + 3 = 5$.'
+  - label: 'Krok 3 – Po redukcji wyrazów podobnych'
+    eq: '5x - 7 = 2x + 5'
+    op: 'Odejmujemy $2x$ i dodajemy $7$ do obu stron ($\mid -2x,\ +7$)'
+    why: 'Zbieramy wyrazy z niewiadomą $x$ po lewej stronie, a same liczby po prawej.'
+  - label: 'Krok 4 – Grupowanie niewiadomych i liczb'
+    eq: '5x - 2x = 5 + 7'
+    op: 'Wykonujemy działania po obu stronach'
+    why: 'Upraszczamy obie strony, aby dostać prosty zapis postaci $ax = b$.'
+  - eq: '3x = 12'
+    op: 'Dzielimy obie strony przez $3$ ($\mid :3$)'
+    why: 'Dzielenie przez współczynnik przy $x$ zostawia po lewej stronie samą niewiadomą.'
+  - label: 'Krok 5 – Wyznaczenie niewiadomej'
+    eq: 'x = 4'
+    op: 'Sprawdzamy wynik w równaniu wyjściowym'
+    why: 'Wstawiamy $x = 4$ osobno do lewej i prawej strony, aby upewnić się, że $L = P$.'
+  - label: 'Krok 6 – Sprawdzenie'
+    text: 'Lewa strona dla $x = 4$:'
+    eq: 'L = 3(2 \cdot 4 - 4) - (4 - 5)'
+    op: 'Obliczamy nawiasy ($8 - 4 = 4$ oraz $4 - 5 = -1$)'
+    why: 'Najpierw wykonujemy działania w nawiasach, potem mnożenie $3 \cdot 4 = 12$, a na końcu odejmowanie $-(-1) = +1$.'
+  - eq: 'L = 12 - (-1) = 13'
+    op: 'Obliczamy prawą stronę dla $x = 4$'
+    why: 'Sprawdzamy, czy prawa strona też da wynik $13$.'
+  - eq: 'P = 2(4 + 1) + 3'
+    op: 'Obliczamy nawias, mnożymy przez $2$ i dodajemy $3$'
+    why: 'Porównujemy wynik prawej strony z lewą stroną ($L = 13$).'
+  - eq: 'P = 10 + 3 = 13'
+    note: 'Mamy **$L = P = 13$** – zgadza się!'
+result: 'Jedynym rozwiązaniem równania jest **$x = 4$**.'
+```
 
 ## Sztuczka na ułamki: mnożenie przez NWW mianowników
 
 Ułamki w równaniu potrafią spowolnić rachunki i zachęcić do pomyłek. Na szczęście możesz pozbyć się ich **wszystkich naraz w jednym ruchu**! Wystarczy pomnożyć obie strony równania przez **najmniejszą wspólną wielokrotność (NWW)** wszystkich mianowników.
 
-Rozwiążmy równanie:
-
-$$
-\frac{x + 1}{2} - \frac{x - 3}{3} = 2
-$$
-
-Mianowniki to $2$ i $3$, a ich $\text{NWW}(2, 3) = 6$. Mnożymy **każdy** składnik po lewej i prawej stronie przez $6$:
-
-$$
-6 \cdot \frac{x + 1}{2} - 6 \cdot \frac{x - 3}{3} = 6 \cdot 2
-$$
-
-Po skróceniu ułamków pamiętamy o wzięciu całych liczników w nawiasy!
-
-$$
-3(x + 1) - 2(x - 3) = 12
-$$
-$$
-3x + 3 - 2x + 6 = 12
-$$
-$$
-x + 9 = 12
-$$
-$$
-x = 3
-$$
-
-Sprawdzenie: $L = \frac{3 + 1}{2} - \frac{3 - 3}{3} = 2 - 0 = 2 = P$. Świetnie!
+```derivation
+title: 'Przykład 2 – Równanie z ułamkami (mnożenie przez NWW)'
+intro: 'Mianowniki to $2$ i $3$, a ich $\text{NWW}(2, 3) = 6$. Mnożymy **każdy** składnik po obu stronach przez $6$:'
+steps:
+  - label: 'Krok 1 – Równanie wyjściowe'
+    eq: '\frac{x + 1}{2} - \frac{x - 3}{3} = 2'
+    op: 'Mnożymy obie strony przez $6$ ($\mid \cdot 6$)'
+    why: 'Liczba $6$ dzieli się zarówno przez $2$, jak i przez $3$, więc skróci oba mianowniki naraz. Pamiętamy o pomnożeniu także samotnej dwójki po prawej stronie!'
+  - label: 'Krok 2 – Mnożenie każdego składnika przez 6'
+    eq: '6 \cdot \frac{x + 1}{2} - 6 \cdot \frac{x - 3}{3} = 6 \cdot 2'
+    op: 'Skracamy ułamki i bierzemy całe liczniki w nawiasy'
+    why: 'Po skróceniu mamy $\frac{6}{2} = 3$ oraz $\frac{6}{3} = 2$. Nawias wokół $x - 3$ chroni przed błędem ze znakiem minus.'
+  - label: 'Krok 3 – Równanie bez ułamków'
+    eq: '3(x + 1) - 2(x - 3) = 12'
+    op: 'Opuszczamy nawiasy'
+    why: 'Mnożymy $3$ przez $x + 1$ oraz $-2$ przez cały drugi nawias: $-2 \cdot (-3) = +6$.'
+  - eq: '3x + 3 - 2x + 6 = 12'
+    op: 'Redukujemy wyrazy podobne po lewej stronie'
+    why: 'Łączymy $3x - 2x = x$ oraz $3 + 6 = 9$.'
+  - eq: 'x + 9 = 12'
+    op: 'Odejmujemy $9$ od obu stron ($\mid -9$)'
+    why: 'Pozbywamy się $+9$ z lewej strony, aby wyznaczyć samo $x$.'
+  - label: 'Krok 4 – Wyznaczenie niewiadomej'
+    eq: 'x = 3'
+    op: 'Sprawdzamy wynik w równaniu wyjściowym'
+    why: 'Podstawiamy $x = 3$ do lewej strony i sprawdzamy, czy wyjdzie $2$.'
+  - label: 'Krok 5 – Sprawdzenie'
+    eq: 'L = \frac{3 + 1}{2} - \frac{3 - 3}{3}'
+    op: 'Obliczamy oba ułamki ($\frac{4}{2} = 2$ oraz $\frac{0}{3} = 0$)'
+    why: 'Porównujemy wynik z prawą stroną ($P = 2$).'
+  - eq: 'L = 2 - 0 = 2'
+    note: 'Prawa strona wynosi $P = 2$, więc **$L = P$** – świetnie!'
+result: 'Rozwiązaniem równania jest **$x = 3$**.'
+```
 
 ```callout
 kind: uwaga
@@ -204,51 +238,80 @@ Czasami równanie na pierwszy rzut oka wygląda groźniej – ma postać **propo
 
 ### Proporcja (równość dwóch ułamków)
 
-$$
-\frac{x + 2}{3} = \frac{2x - 1}{5}
-$$
-
-Mnożymy obustronnie przez $\text{NWW}(3, 5) = 15$ (co daje dokładnie mnożenie „na krzyż”):
-
-$$
-5(x + 2) = 3(2x - 1)
-$$
-$$
-5x + 10 = 6x - 3
-$$
-$$
-10 + 3 = 6x - 5x
-$$
-$$
-x = 13
-$$
-
-Sprawdzenie: $L = \frac{13 + 2}{3} = \frac{15}{3} = 5$, $P = \frac{26 - 1}{5} = \frac{25}{5} = 5$. Idealnie!
+```derivation
+title: 'Przykład 3 – Rozwiązywanie proporcji'
+intro: 'Mnożymy obie strony proporcji przez $\text{NWW}(3, 5) = 15$, co daje dokładnie mnożenie „na krzyż”:'
+steps:
+  - label: 'Krok 1 – Proporcja wyjściowa'
+    eq: '\frac{x + 2}{3} = \frac{2x - 1}{5}'
+    op: 'Mnożymy obie strony przez $15$ (lub „na krzyż”)'
+    why: 'Po pomnożeniu przez $15$ mianowniki znikają: po lewej zostaje czynnik $5$, a po prawej czynnik $3$. Całe liczniki bierzemy w nawiasy!'
+  - label: 'Krok 2 – Równanie z nawiasami'
+    eq: '5(x + 2) = 3(2x - 1)'
+    op: 'Opuszczamy nawiasy po obu stronach'
+    why: 'Mnożymy każdy wyraz w lewym nawiasie przez $5$, a w prawym przez $3$.'
+  - eq: '5x + 10 = 6x - 3'
+    op: 'Odejmujemy $5x$ i dodajemy $3$ do obu stron ($\mid -5x,\ +3$)'
+    why: 'Zbieramy wyrazy z $x$ po prawej stronie (bo $6x > 5x$, więc unikamy minusa przy $x$), a liczby po lewej.'
+  - eq: '10 + 3 = 6x - 5x'
+    op: 'Wykonujemy dodawanie i odejmowanie'
+    why: 'Otrzymujemy $13 = x$, czyli gotowe rozwiązanie.'
+  - label: 'Krok 3 – Wyznaczenie niewiadomej'
+    eq: 'x = 13'
+    op: 'Sprawdzamy wynik w proporcji wyjściowej'
+    why: 'Obliczamy osobno lewą i prawą stronę dla $x = 13$.'
+  - label: 'Krok 4 – Sprawdzenie'
+    text: 'Lewa strona:'
+    eq: 'L = \frac{13 + 2}{3} = \frac{15}{3}'
+    note: 'Czyli $L = 5$.'
+    op: 'Obliczamy prawą stronę dla $x = 13$'
+    why: 'Sprawdzamy, czy prawa strona również da wartość $5$.'
+  - text: 'Prawa strona:'
+    eq: 'P = \frac{2 \cdot 13 - 1}{5} = \frac{25}{5}'
+    note: 'Czyli $P = 5$. Mamy **$L = P = 5$** – idealnie!'
+result: 'Rozwiązaniem proporcji jest **$x = 13$**.'
+```
 
 ### Redukujące się kwadraty niewiadomej
 
-Spójrz na równanie:
+Na pierwszy rzut oka poniższe równanie wygląda na równanie drugiego stopnia, ale zobacz, co się stanie po wymnożeniu nawiasów:
 
-$$
-(x + 3)(x - 1) = x^2 + 5
-$$
-
-Wydaje się, że to równanie drugiego stopnia. Wymnóżmy jednak dwa nawiasy po lewej stronie:
-
-$$
-x^2 - x + 3x - 3 = x^2 + 5
-$$
-$$
-x^2 + 2x - 3 = x^2 + 5 \quad \Big| -x^2
-$$
-
-Po obu stronach stoi dokładnie to samo $x^2$, więc po odjęciu $x^2$ znika bez śladu! Zostaje proste równanie pierwszego stopnia:
-
-$$
-2x - 3 = 5 \implies 2x = 8 \implies x = 4
-$$
-
-Sprawdzenie: $L = (4 + 3)(4 - 1) = 7 \cdot 3 = 21$, $P = 4^2 + 5 = 16 + 5 = 21$. Zgadza się!
+```derivation
+title: 'Przykład 4 – Równanie z redukującym się x²'
+steps:
+  - label: 'Krok 1 – Równanie wyjściowe'
+    eq: '(x + 3)(x - 1) = x^2 + 5'
+    op: 'Wymnażamy dwa nawiasy po lewej stronie'
+    why: 'Mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego, aby porównać obie strony.'
+  - eq: 'x^2 - x + 3x - 3 = x^2 + 5'
+    op: 'Redukujemy wyrazy podobne po lewej stronie'
+    why: 'Łączymy wyrazy z $x$: $-x + 3x = +2x$.'
+  - label: 'Krok 2 – Redukcja składnika x²'
+    eq: 'x^2 + 2x - 3 = x^2 + 5'
+    op: 'Odejmujemy $x^2$ od obu stron ($\mid -x^2$)'
+    why: 'Po obu stronach stoi dokładnie to samo $+x^2$, więc po odjęciu znika bez śladu i zostaje proste równanie pierwszego stopnia!'
+  - label: 'Krok 3 – Rozwiązanie równania pierwszego stopnia'
+    eq: '2x - 3 = 5'
+    op: 'Dodajemy $3$ do obu stron ($\mid +3$)'
+    why: 'Pozbywamy się $-3$, aby po lewej stronie został sam wyraz $2x$.'
+  - eq: '2x = 8'
+    op: 'Dzielimy obie strony przez $2$ ($\mid :2$)'
+    why: 'Dzielenie przez $2$ daje wartość jednej niewiadomej $x$.'
+  - label: 'Krok 4 – Wyznaczenie niewiadomej'
+    eq: 'x = 4'
+    op: 'Sprawdzamy wynik w równaniu wyjściowym'
+    why: 'Wstawiamy $x = 4$ osobno do lewej i prawej strony.'
+  - label: 'Krok 5 – Sprawdzenie'
+    text: 'Lewa strona:'
+    eq: 'L = (4 + 3)(4 - 1) = 7 \cdot 3'
+    note: 'Czyli $L = 21$.'
+    op: 'Obliczamy prawą stronę dla $x = 4$'
+    why: 'Sprawdzamy, czy $4^2 + 5$ również daje $21$.'
+  - text: 'Prawa strona:'
+    eq: 'P = 4^2 + 5 = 16 + 5'
+    note: 'Czyli $P = 21$. Mamy **$L = P = 21$** – zgadza się!'
+result: 'Rozwiązaniem równania jest **$x = 4$**.'
+```
 
 ## Trzy możliwe finały każdego równania
 
@@ -343,48 +406,89 @@ pairs:
 title: 'Zadanie 1 – równanie z dwoma nawiasami i minusem'
 prompt: 'Rozwiąż równanie $4(x - 2) - 2(3x - 1) = -10$ i sprawdź wynik.'
 hint: 'Uważaj na drugi nawias: mnożysz go przez $-2$, więc $-2 \cdot (-1) = +2$.'
-answer: |-
-  Opuszczamy nawiasy:
-  $$4x - 8 - 6x + 2 = -10$$
-
-  Redukujemy wyrazy podobne po lewej stronie:
-  $$-2x - 6 = -10 \quad \Big| +6$$
-  $$-2x = -4 \quad \Big| :(-2)$$
-  $$x = 2$$
-
-  Sprawdzenie: $L = 4(2 - 2) - 2(6 - 1) = 0 - 10 = -10 = P$. Rozwiązanie to **$x = 2$**.
+steps:
+  - label: 'Krok 1 – Równanie wyjściowe'
+    eq: '4(x - 2) - 2(3x - 1) = -10'
+    op: 'Opuszczamy oba nawiasy'
+    why: 'Pierwszy nawias mnożymy przez $4$, a drugi przez $-2$ – pamiętamy, że $(-2) \cdot (-1) = +2$.'
+  - label: 'Krok 2 – Po opuszczeniu nawiasów'
+    eq: '4x - 8 - 6x + 2 = -10'
+    op: 'Redukujemy wyrazy podobne po lewej stronie'
+    why: 'Łączymy $4x - 6x = -2x$ oraz $-8 + 2 = -6$.'
+  - eq: '-2x - 6 = -10'
+    op: 'Dodajemy $6$ do obu stron ($\mid +6$)'
+    why: 'Usuwamy $-6$ z lewej strony, aby został sam wyraz z niewiadomą.'
+  - eq: '-2x = -4'
+    op: 'Dzielimy obie strony przez $-2$ ($\mid :(-2)$)'
+    why: 'Iloraz dwóch liczb ujemnych jest dodatni: $(-4) : (-2) = 2$.'
+  - label: 'Krok 3 – Wyznaczenie niewiadomej'
+    eq: 'x = 2'
+    op: 'Wykonujemy sprawdzenie w równaniu wyjściowym'
+    why: 'Wstawiamy $x = 2$ do lewej strony i sprawdzamy, czy wyjdzie $-10$.'
+  - label: 'Krok 4 – Sprawdzenie'
+    eq: 'L = 4(2 - 2) - 2(3 \cdot 2 - 1)'
+    op: 'Obliczamy nawiasy ($2 - 2 = 0$ oraz $6 - 1 = 5$)'
+    why: 'Najpierw liczymy wnętrza nawiasów, a dopiero potem mnożymy i odejmujemy.'
+  - eq: 'L = 0 - 10 = -10'
+    note: 'Prawa strona to $P = -10$, więc **$L = P$**!'
+result: 'Rozwiązaniem równania jest **$x = 2$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – równanie z ułamkami'
 prompt: 'Rozwiąż równanie $\frac{x + 3}{4} - \frac{x - 2}{3} = 1$.'
 hint: 'Pomnóż obie strony przez $\text{NWW}(4, 3) = 12$ i nie zapomnij pomnożyć jedynki po prawej stronie!'
-answer: |-
-  Mnożymy obie strony przez $12$:
-  $$3(x + 3) - 4(x - 2) = 12$$
-
-  Opuszczamy nawiasy:
-  $$3x + 9 - 4x + 8 = 12$$
-  $$-x + 17 = 12 \quad \Big| -17$$
-  $$-x = -5 \quad \Big| \cdot (-1)$$
-  $$x = 5$$
-
-  Sprawdzenie: $L = \frac{5 + 3}{4} - \frac{5 - 2}{3} = \frac{8}{4} - \frac{3}{3} = 2 - 1 = 1 = P$. Rozwiązanie to **$x = 5$**.
+steps:
+  - label: 'Krok 1 – Równanie wyjściowe'
+    eq: '\frac{x + 3}{4} - \frac{x - 2}{3} = 1'
+    op: 'Mnożymy obie strony przez $\text{NWW}(4, 3) = 12$ ($\mid \cdot 12$)'
+    why: 'Po skróceniu $\frac{12}{4} = 3$ oraz $\frac{12}{3} = 4$, a jedynka po prawej staje się $12$. Całe liczniki bierzemy w nawiasy.'
+  - label: 'Krok 2 – Równanie bez ułamków'
+    eq: '3(x + 3) - 4(x - 2) = 12'
+    op: 'Opuszczamy nawiasy'
+    why: 'Uważamy na minus przed drugim nawiasem: $(-4) \cdot (-2) = +8$.'
+  - eq: '3x + 9 - 4x + 8 = 12'
+    op: 'Redukujemy wyrazy podobne po lewej stronie'
+    why: 'Łączymy $3x - 4x = -x$ oraz $9 + 8 = 17$.'
+  - eq: '-x + 17 = 12'
+    op: 'Odejmujemy $17$ od obu stron ($\mid -17$)'
+    why: 'Oddzielamy wyraz $-x$ od liczby $+17$.'
+  - eq: '-x = -5'
+    op: 'Mnożymy obie strony przez $-1$ ($\mid \cdot (-1)$)'
+    why: 'Zmieniamy znaki po obu stronach, aby otrzymać samo $x$.'
+  - label: 'Krok 3 – Wyznaczenie niewiadomej'
+    eq: 'x = 5'
+    op: 'Wykonujemy sprawdzenie dla $x = 5$'
+    why: 'Podstawiamy $5$ do obu ułamków i sprawdzamy, czy lewa strona da $1$.'
+  - label: 'Krok 4 – Sprawdzenie'
+    eq: 'L = \frac{5 + 3}{4} - \frac{5 - 2}{3}'
+    op: 'Obliczamy ułamki ($\frac{8}{4} = 2$ oraz $\frac{3}{3} = 1$)'
+    why: 'Porównujemy otrzymaną różnicę z prawą stroną ($P = 1$).'
+  - eq: 'L = 2 - 1 = 1'
+    note: 'Prawa strona to $P = 1$, więc **$L = P$**!'
+result: 'Rozwiązaniem równania jest **$x = 5$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – niespodzianka z redukcją x²'
 prompt: 'Uprość i rozstrzygnij, ile rozwiązań ma równanie $(x + 4)(x - 2) = x(x + 2) - 8$.'
 hint: 'Wymnóż oba nawiasy po lewej i nawias po prawej stronie, a potem odejmij $x^2$ od obu stron.'
-answer: |-
-  Wymnażamy nawiasy:
-  $$x^2 - 2x + 4x - 8 = x^2 + 2x - 8$$
-  $$x^2 + 2x - 8 = x^2 + 2x - 8$$
-
-  Odejmujemy $x^2$ i $2x$ od obu stron:
-  $$-8 = -8 \quad (\text{lub } 0 = 0)$$
-
-  Otrzymaliśmy równość zawsze prawdziwą! Jest to **równanie tożsamościowe** – ma **nieskończenie wiele rozwiązań** (spełnia je każda liczba).
+steps:
+  - label: 'Krok 1 – Równanie wyjściowe'
+    eq: '(x + 4)(x - 2) = x(x + 2) - 8'
+    op: 'Wymnażamy nawiasy po obu stronach'
+    why: 'Po lewej mnożymy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego, a po prawej mnożymy $x$ przez $x + 2$.'
+  - eq: 'x^2 - 2x + 4x - 8 = x^2 + 2x - 8'
+    op: 'Redukujemy wyrazy podobne po lewej stronie'
+    why: 'Łączymy $-2x + 4x = +2x$ i porównujemy obie strony.'
+  - label: 'Krok 2 – Obie strony są identyczne'
+    eq: 'x^2 + 2x - 8 = x^2 + 2x - 8'
+    op: 'Odejmujemy $x^2$ oraz $2x$ od obu stron ($\mid -x^2,\ -2x$)'
+    why: 'Składniki z niewiadomą są takie same po obu stronach, więc całkowicie się redukują.'
+  - label: 'Krok 3 – Równość prawdziwa'
+    eq: '-8 = -8'
+    note: 'Po dodaniu $8$ do obu stron dostajemy $0 = 0$ – zdanie zawsze prawdziwe!'
+result: 'Otrzymaliśmy równość zawsze prawdziwą, więc jest to **równanie tożsamościowe** – ma **nieskończenie wiele rozwiązań** (spełnia je każda liczba).'
 ```
 
 ## Sprawdź się
@@ -411,7 +515,28 @@ questions:
       - text: '$x = 1$'
         feedback: 'Po opuszczeniu nawiasu dostajemy $5 - 2x + 6 = 7$, czyli $11 - 2x = 7$.'
       - text: '$x = 9$'
-    explanation: 'Mamy $5 - 2x + 6 = 7 \implies 11 - 2x = 7 \implies -2x = -4 \implies x = 2$.'
+    explanation: |
+      Opuszczamy nawias (pamiętając, że $-2 \cdot (-3) = +6$):
+
+      $$
+      5 - 2x + 6 = 7
+      $$
+
+      Redukujemy wyrazy podobne po lewej stronie:
+
+      $$
+      11 - 2x = 7
+      $$
+
+      Odejmujemy $11$ od obu stron i dzielimy przez $-2$:
+
+      $$
+      -2x = -4
+      $$
+
+      $$
+      x = 2
+      $$
   - question: 'Rozwiązaniem proporcji $\frac{x - 1}{2} = \frac{x + 5}{4}$ jest:'
     options:
       - text: '$x = 7$'
@@ -420,7 +545,24 @@ questions:
         feedback: 'Sprawdź podstawiając $x = 3$: $L = \frac{2}{2} = 1$, a $P = \frac{8}{4} = 2$.'
       - text: '$x = -7$'
       - text: '$x = 6$'
-    explanation: 'Mnożąc przez $4$ (lub na krzyż): $2(x - 1) = x + 5 \implies 2x - 2 = x + 5 \implies x = 7$.'
+    explanation: |
+      Mnożymy obie strony przez $4$:
+
+      $$
+      2(x - 1) = x + 5
+      $$
+
+      Opuszczamy nawias:
+
+      $$
+      2x - 2 = x + 5
+      $$
+
+      Odejmujemy $x$ i dodajemy $2$ do obu stron:
+
+      $$
+      x = 7
+      $$
   - question: 'Po przekształceniu równania $3(x + 2) - x = 2(x - 1)$ otrzymano zapis $6 = -2$. Co to oznacza?'
     options:
       - text: 'Równanie jest sprzeczne – nie ma żadnego rozwiązania.'
@@ -439,7 +581,28 @@ questions:
         feedback: 'Po redukcji $x^2$ dostajemy $5x = 3x + 10$, czyli $2x = 10$.'
       - text: '$x = -5$'
       - text: 'Równanie nie ma rozwiązań'
-    explanation: 'Po rozwinięciu: $x^2 + 5x = x^2 + 3x + 10$. Odejmujemy $x^2$: $5x = 3x + 10 \implies 2x = 10 \implies x = 5$.'
+    explanation: |
+      Wymnażamy nawias po lewej stronie:
+
+      $$
+      x^2 + 5x = x^2 + 3x + 10
+      $$
+
+      Odejmujemy $x^2$ od obu stron:
+
+      $$
+      5x = 3x + 10
+      $$
+
+      Odejmujemy $3x$ i dzielimy obie strony przez $2$:
+
+      $$
+      2x = 10
+      $$
+
+      $$
+      x = 5
+      $$
 ```
 
 ## Podsumowanie

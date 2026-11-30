@@ -86,13 +86,22 @@ steps:
 done: Teraz wzór na trapez ma 100% sensu!
 ```
 
-Policzmy od razu pole jednej ławki Niny i Bartka ($a = 100\text{ cm}$, $b = 60\text{ cm}$, $h = 50\text{ cm}$):
-
-$$
-P = \frac{(100 + 60) \cdot 50}{2} = \frac{160 \cdot 50}{2} = 80 \cdot 50 = 4000\text{ cm}^2
-$$
-
-Zauważ, jak łatwo było policzyć to w pamięci! Najpierw dodaliśmy podstawy ($100 + 60 = 160$), potem od razu skróciliśmy parzyste $160$ przez $2$ (wyszło $80$), a na koniec pomnożyliśmy $80 \cdot 50 = 4000\text{ cm}^2$.
+```derivation
+title: 'Przykład – pole jednej ławki Niny i Bartka'
+intro: 'Blat ławki ma podstawy $a = 100\text{ cm}$ i $b = 60\text{ cm}$ oraz wysokość $h = 50\text{ cm}$.'
+steps:
+  - label: 'Krok 1 – Podstawienie danych do wzoru'
+    eq: 'P = \frac{(100 + 60) \cdot 50}{2}'
+    op: 'Dodajemy długości obu podstaw w nawiasie'
+    why: 'Zgodnie z kolejnością działań najpierw wyznaczamy sumę obu podstaw równoległoboku złożonego z dwóch ławek.'
+  - label: 'Krok 2 – Suma podstaw w liczniku'
+    eq: 'P = \frac{160 \cdot 50}{2}'
+    op: 'Skracamy $160$ przez $2$'
+    why: 'Liczba $160$ jest parzysta, więc dzielimy ją przez $2$ od razu ($160 : 2 = 80$), aby liczyć w pamięci na mniejszych liczbach.'
+  - label: 'Krok 3 – Obliczenie pola blatu'
+    eq: 'P = 80 \cdot 50 = 4000\text{ cm}^2'
+result: 'Pole jednej ławki wynosi **$4000\text{ cm}^2$**.'
+```
 
 ```callout
 kind: zapamietaj
@@ -100,7 +109,9 @@ title: Wzór na pole trapezu
 text: |
   Pole trapezu o równoległych podstawach $a$ i $b$ oraz wysokości $h$ wynosi:
 
-  $$P = \frac{(a + b) \cdot h}{2}$$
+  $$
+  P = \frac{(a + b) \cdot h}{2}
+  $$
 
   Pamiętaj o **nawiasie**! Najpierw **dodajemy** obie podstawy, potem wynik mnożymy przez wysokość $h$, a na końcu dzielimy przez $2$ (lub skracamy przez $2$ parzysty czynnik).
 ```
@@ -111,7 +122,7 @@ title: Jeden wzór, który zna całą rodzinę figur!
 text: |
   Spójrz, co się dzieje ze wzorem $P = \frac{(a + b) \cdot h}{2}$, gdy zmieniamy górną podstawę $b$:
 
-  - Jeśli górna podstawa jest równa dolnej ($b = a$), trapez staje się **równoległobokiem**, a wzór daje $\frac{(a + a) \cdot h}{2} = \frac{2a \cdot h}{2} = a \cdot h$!
+  - Jeśli górna podstawa jest równa dolnej ($b = a$), trapez staje się **równoległobokiem**: wyrażenie $\frac{(a + a) \cdot h}{2}$ daje $\frac{2a \cdot h}{2}$, czyli po skróceniu dwójek dokładnie $a \cdot h$!
   - Jeśli górna podstawa skurczy się do punktu ($b = 0$), trapez zamienia się w **trójkąt**, a wzór daje $\frac{(a + 0) \cdot h}{2} = \frac{a \cdot h}{2}$!
 
   Wszystkie wzory na pola wielokątów tworzą jedną spójną rodzinę!
@@ -143,17 +154,43 @@ items:
 
 Każdą zagadkę odwrotną w trapezie rozwiązujemy dokładnie tak samo jak w trójkącie: **najpierw podwajamy pole**, wracając w myślach do całego równoległoboku złożonego z dwóch trapezów!
 
-- **Szukamy wysokości $h$:** Trapez ma podstawy $a = 9\text{ cm}$ i $b = 5\text{ cm}$ oraz pole $P = 42\text{ cm}^2$. Ile wynosi jego wysokość?
-  1. Dwa takie trapezy (cały równoległobok) mają pole $2 \cdot 42 = 84\text{ cm}^2$.
-  2. Podstawa tego równoległoboku to suma podstaw trapezu: $a + b = 9 + 5 = 14\text{ cm}$.
-  3. Dzielimy: $h = 84 : 14 = \mathbf{6\text{ cm}}$.
-  4. Sprawdzenie: $P = \frac{(9 + 5) \cdot 6}{2} = 14 \cdot 3 = 42\text{ cm}^2$. Zgadza się!
+```derivation
+title: 'Przykład 1 – szukamy wysokości trapezu ($h$)'
+intro: 'Trapez ma podstawy $a = 9\text{ cm}$ i $b = 5\text{ cm}$ oraz pole $P = 42\text{ cm}^2$. Ile wynosi jego wysokość?'
+steps:
+  - label: 'Krok 1 – Podwojenie pola trapezu'
+    text: 'Dwa takie trapezy tworzą razem równoległobok o polu dwa razy większym.'
+    eq: '2 \cdot 42\text{ cm}^2 = 84\text{ cm}^2'
+    op: 'Dodajemy obie podstawy trapezu'
+    why: 'Podstawa powstałego równoległoboku to suma podstaw $a + b$.'
+  - label: 'Krok 2 – Podstawa równoległoboku ($a + b$)'
+    eq: 'a + b = 9\text{ cm} + 5\text{ cm} = 14\text{ cm}'
+    op: 'Dzielimy podwojone pole przez sumę podstaw ($14\text{ cm}$)'
+    why: 'Skoro pole równoległoboku to podstawa razy wysokość, dzielenie od razu wyznacza szukaną wysokość $h$.'
+  - label: 'Krok 3 – Wyznaczenie wysokości'
+    eq: 'h = 84 : 14 = 6\text{ cm}'
+    note: 'Sprawdzenie: suma podstaw to $14\text{ cm}$, więc pole trapezu wynosi $\frac{14 \cdot 6}{2} = 42\text{ cm}^2$. Zgadza się!'
+result: 'Wysokość tego trapezu wynosi **$6\text{ cm}$**.'
+```
 
-- **Szukamy brakującej podstawy $b$:** Trapez ma pole $P = 35\text{ cm}^2$, wysokość $h = 5\text{ cm}$ i dłuższą podstawę $a = 10\text{ cm}$. Jaka jest krótsza podstawa $b$?
-  1. Podwajamy pole: $2 \cdot 35 = 70\text{ cm}^2$ (pole równoległoboku).
-  2. Dzielimy przez wysokość, aby poznać **sumę obu podstaw**: $a + b = 70 : 5 = 14\text{ cm}$.
-  3. Skoro obie podstawy razem mają $14\text{ cm}$, a jedna ma $10\text{ cm}$, to druga ma $b = 14 - 10 = \mathbf{4\text{ cm}}$!
-  4. Sprawdzenie: $P = \frac{(10 + 4) \cdot 5}{2} = 7 \cdot 5 = 35\text{ cm}^2$. Brawo!
+```derivation
+title: 'Przykład 2 – szukamy brakującej podstawy trapezu ($b$)'
+intro: 'Trapez ma pole $P = 35\text{ cm}^2$, wysokość $h = 5\text{ cm}$ i dłuższą podstawę $a = 10\text{ cm}$. Jaka jest długość krótszej podstawy $b$?'
+steps:
+  - label: 'Krok 1 – Podwojenie pola trapezu'
+    text: 'Wracamy do całego równoległoboku złożonego z dwóch takich trapezów.'
+    eq: '2 \cdot 35\text{ cm}^2 = 70\text{ cm}^2'
+    op: 'Dzielimy podwojone pole przez wysokość ($5\text{ cm}$)'
+    why: 'Otrzymamy w ten sposób długość podstawy całego równoległoboku, czyli sumę obu podstaw trapezu ($a + b$).'
+  - label: 'Krok 2 – Suma obu podstaw ($a + b$)'
+    eq: 'a + b = 70 : 5 = 14\text{ cm}'
+    op: 'Odejmujemy znaną dłuższą podstawę ($a = 10\text{ cm}$)'
+    why: 'Skoro obie podstawy razem mają $14\text{ cm}$, a jedna ma $10\text{ cm}$, odejmowanie wskaże drugą podstawę.'
+  - label: 'Krok 3 – Wyznaczenie krótszej podstawy'
+    eq: 'b = 14 - 10 = 4\text{ cm}'
+    note: 'Sprawdzenie: dla podstaw $10\text{ cm}$ i $4\text{ cm}$ (suma $14\text{ cm}$) pole wynosi $\frac{14 \cdot 5}{2} = 35\text{ cm}^2$. Brawo!'
+result: 'Krótsza podstawa trapezu ma długość **$4\text{ cm}$**.'
+```
 
 ## Poćwicz obliczenia
 
@@ -172,12 +209,19 @@ title: Zadanie 1 – jedna połowa dachu altanki (z nadmiarową daną!)
 prompt: |
   Każda z czterech ścianek dachu ogrodowej altanki ma kształt trapezu równoramiennego. Dolna krawędź (podstawa) ma $4\text{ m}$, górna krawędź ma $1{,}6\text{ m}$, ukośne ramię ma $2{,}5\text{ m}$, a wysokość trapezu wynosi $2\text{ m}$. Jakie pole ma jedna taka ścianka dachu?
 hint: 'Uważaj! Długość ukośnego ramienia ($2{,}5\text{ m}$) nie jest wysokością trapezu! Do wzoru weź tylko obie równoległe podstawy i wysokość.'
-answer: |
-  Wypisujemy potrzebne dane: $a = 4\text{ m}$, $b = 1{,}6\text{ m}$, $h = 2\text{ m}$ (ramię $2{,}5\text{ m}$ pomijamy przy obliczaniu pola).
-
-  Obliczamy pole:
-  $$P = \frac{(4 + 1{,}6) \cdot 2}{2} = 5{,}6 \cdot 1 = \mathbf{5{,}6\text{ m}^2}$$
-  (Zauważ, jak pięknie dwójka w wysokości $h = 2$ skróciła się od razu z dwójką w mianowniku!)
+intro: 'Wypisujemy potrzebne dane: $a = 4\text{ m}$, $b = 1{,}6\text{ m}$, $h = 2\text{ m}$ (ukośne ramię $2{,}5\text{ m}$ pomijamy przy obliczaniu pola).'
+steps:
+  - label: 'Krok 1 – Podstawienie danych do wzoru na pole trapezu'
+    eq: 'P = \frac{(4 + 1{,}6) \cdot 2}{2}'
+    op: 'Dodajemy długości obu podstaw w nawiasie'
+    why: 'Najpierw obliczamy sumę podstaw w nawiasie: $4 + 1{,}6 = 5{,}6$.'
+  - label: 'Krok 2 – Suma podstaw w liczniku'
+    eq: 'P = \frac{5{,}6 \cdot 2}{2}'
+    op: 'Skracamy dwójkę w liczniku z dwójką w mianowniku'
+    why: 'Mnożenie przez $2$ i dzielenie przez $2$ wzajemnie się znoszą, więc od razu dostajemy gotowy wynik.'
+  - label: 'Krok 3 – Pole jednej ścianki dachu'
+    eq: 'P = 5{,}6\text{ m}^2'
+result: 'Jedna ścianka dachu ma pole **$5{,}6\text{ m}^2$**.'
 ```
 
 ```reveal
@@ -185,14 +229,27 @@ title: Zadanie 2 – trapez prostokątny z różnymi jednostkami
 prompt: |
   Nina wycięła z kartonu trapez prostokątny o podstawach długości $1{,}4\text{ dm}$ i $6\text{ cm}$. Ramię prostopadłe do podstaw ma długość $8\text{ cm}$, a drugie (ukośne) ramię ma $10\text{ cm}$. Oblicz pole i obwód tej figury w centymetrach (i centymetrach kwadratowych).
 hint: 'Najpierw zamień $1{,}4\text{ dm}$ na centymetry ($1\text{ dm} = 10\text{ cm}$). Do pola użyj ramienia prostopadłego jako wysokości, a do obwodu dodaj wszystkie cztery boki!'
-answer: |
-  Zamieniamy jednostki: $a = 1{,}4\text{ dm} = 14\text{ cm}$, $b = 6\text{ cm}$, $h = 8\text{ cm}$, ukośne ramię $c = 10\text{ cm}$.
-
-  **Pole:**
-  $$P = \frac{(14 + 6) \cdot 8}{2} = \frac{20 \cdot 8}{2} = 10 \cdot 8 = \mathbf{80\text{ cm}^2}$$
-
-  **Obwód:** (dodajemy wszystkie cztery boki dookoła)
-  $$\text{Obw} = 14 + 6 + 8 + 10 = \mathbf{38\text{ cm}}$$
+steps:
+  - label: 'Krok 1 – Zamiana jednostek na centymetry'
+    text: 'Ponieważ $1\text{ dm} = 10\text{ cm}$, zamieniamy dłuższą podstawę na centymetry. Pozostałe boki to $b = 6\text{ cm}$, $h = 8\text{ cm}$ oraz ramię ukośne $c = 10\text{ cm}$.'
+    eq: 'a = 1{,}4\text{ dm} = 14\text{ cm}'
+    op: 'Podstawiamy wymiary w centymetrach do wzoru na pole'
+    why: 'W trapezie prostokątnym ramię prostopadłe do podstaw ($8\text{ cm}$) jest gotową wysokością $h$.'
+  - label: 'Krok 2 – Wzór na pole trapezu'
+    eq: 'P = \frac{(14 + 6) \cdot 8}{2}'
+    op: 'Obliczamy sumę podstaw w nawiasie'
+    why: 'Dodajemy obie równoległe podstawy: $14 + 6 = 20$.'
+  - label: 'Krok 3 – Suma podstaw w liczniku'
+    eq: 'P = \frac{20 \cdot 8}{2}'
+    op: 'Skracamy $20$ przez $2$'
+    why: 'Dzielenie parzystej liczby $20$ przez $2$ od razu upraszcza rachunek do prostego mnożenia $10 \cdot 8$.'
+  - label: 'Krok 4 – Pole trapezu'
+    eq: 'P = 10 \cdot 8 = 80\text{ cm}^2'
+    op: 'Dodajemy wszystkie cztery boki, aby obliczyć obwód'
+    why: 'Do obwodu wliczamy wszystkie boki dookoła figury – również ukośne ramię długości $10\text{ cm}$.'
+  - label: 'Krok 5 – Obwód trapezu'
+    eq: '\text{Obw} = 14 + 6 + 8 + 10 = 38\text{ cm}'
+result: 'Pole trapezu wynosi **$80\text{ cm}^2$**, a jego obwód to **$38\text{ cm}$**.'
 ```
 
 ```reveal
@@ -200,13 +257,20 @@ title: Zadanie 3 – brakująca podstawa grządki
 prompt: |
   Bartek pomaga zaplanować grządkę warzywną w kształcie trapezu o polu $36\text{ m}^2$ i wysokości $4\text{ m}$. Dłuższy z dwóch równoległych boków grządki ma $11\text{ m}$. Jaką długość ma krótsza podstawa?
 hint: 'Podwój pole trapezu, podziel przez wysokość $4\text{ m}$, a dostaniesz sumę obu podstaw ($a + b$). Potem odejmij znaną podstawę $11\text{ m}$!'
-answer: |
-  1. Podwajamy pole (pole równoległoboku z dwóch grządek): $2 \cdot 36 = 72\text{ m}^2$.
-  2. Dzielimy przez wysokość $4\text{ m}$, otrzymując sumę obu podstaw: $a + b = 72 : 4 = 18\text{ m}$.
-  3. Odejmujemy znaną podstawę $a = 11\text{ m}$:
-  $$b = 18 - 11 = \mathbf{7\text{ m}}$$
-
-  Sprawdzenie: $P = \frac{(11 + 7) \cdot 4}{2} = 18 \cdot 2 = 36\text{ m}^2$. Zgadza się!
+steps:
+  - label: 'Krok 1 – Podwojenie pola grządki'
+    text: 'Dwie jednakowe grządki utworzyłyby równoległobok o dwa razy większym polu.'
+    eq: '2 \cdot 36\text{ m}^2 = 72\text{ m}^2'
+    op: 'Dzielimy podwojone pole przez wysokość ($4\text{ m}$)'
+    why: 'Otrzymamy w ten sposób podstawę całego równoległoboku, czyli sumę obu podstaw grządki ($a + b$).'
+  - label: 'Krok 2 – Suma obu podstaw ($a + b$)'
+    eq: 'a + b = 72 : 4 = 18\text{ m}'
+    op: 'Odejmujemy znaną dłuższą podstawę ($11\text{ m}$)'
+    why: 'Różnica między sumą obu podstaw a znanym dłuższym bokiem da długość krótszej podstawy $b$.'
+  - label: 'Krok 3 – Wyznaczenie krótszej podstawy'
+    eq: 'b = 18 - 11 = 7\text{ m}'
+    note: 'Sprawdzenie: dla podstaw $11\text{ m}$ i $7\text{ m}$ (suma $18\text{ m}$) pole wynosi $\frac{18 \cdot 4}{2} = 36\text{ m}^2$. Zgadza się!'
+result: 'Krótsza podstawa grządki ma długość **$7\text{ m}$**.'
 ```
 
 ## Sprawdź się
@@ -224,7 +288,22 @@ questions:
         feedback: 'Podstawy trapezu dodajemy ($12 + 8$), a nie mnożymy!'
       - text: '$32\text{ cm}^2$'
         feedback: 'Pamiętaj o nawiasie! Najpierw dodaj $12 + 8 = 20$, dopiero potem mnóż przez $5$ i dziel przez $2$.'
-    explanation: '$P = \frac{(12 + 8) \cdot 5}{2} = \frac{20 \cdot 5}{2} = 10 \cdot 5 = 50\text{ cm}^2$.'
+    explanation: |
+      Podstawiamy dane do wzoru i dodajemy obie podstawy w nawiasie:
+
+      $$
+      P = \frac{(12 + 8) \cdot 5}{2}
+      $$
+
+      $$
+      P = \frac{20 \cdot 5}{2}
+      $$
+
+      Skracamy $20$ przez $2$ i mnożymy:
+
+      $$
+      P = 10 \cdot 5 = 50\text{ cm}^2
+      $$
   - question: 'Trapez równoramienny ma podstawy $10\text{ cm}$ i $6\text{ cm}$, ramię $5\text{ cm}$ oraz wysokość $4\text{ cm}$. Jakie jest jego pole?'
     options:
       - text: '$32\text{ cm}^2$'
@@ -233,7 +312,18 @@ questions:
         feedback: 'Użyto ramienia $5\text{ cm}$ zamiast wysokości $4\text{ cm}$! Do pola zawsze bierzemy wysokość.'
       - text: '$64\text{ cm}^2$'
       - text: '$26\text{ cm}^2$'
-    explanation: 'Ramię $5\text{ cm}$ nie jest potrzebne do pola: $P = \frac{(10 + 6) \cdot 4}{2} = 16 \cdot 2 = 32\text{ cm}^2$.'
+    explanation: |
+      Ramię $5\text{ cm}$ nie jest potrzebne do obliczenia pola. Podstawiamy podstawy i wysokość:
+
+      $$
+      P = \frac{(10 + 6) \cdot 4}{2}
+      $$
+
+      Dodajemy podstawy ($16$) i skracamy $4$ przez $2$:
+
+      $$
+      P = 16 \cdot 2 = 32\text{ cm}^2
+      $$
   - question: 'Dlaczego we wzorze na pole trapezu pojawia się dzielenie przez $2$?'
     options:
       - text: 'Ponieważ z dwóch identycznych trapezów można złożyć równoległobok o podstawie $(a + b)$ i wysokości $h$.'
@@ -250,7 +340,24 @@ questions:
         feedback: 'Sprawdź: gdyby $h = 3\text{ cm}$, to $P = \frac{(7+2)\cdot 3}{2} = 13{,}5\text{ cm}^2$. Pamiętaj, aby najpierw podwoić pole!'
       - text: '$9\text{ cm}$'
       - text: '$18\text{ cm}$'
-    explanation: 'Podwajamy pole: $2 \cdot 27 = 54\text{ cm}^2$. Suma podstaw: $7 + 2 = 9\text{ cm}$. Wysokość: $h = 54 : 9 = 6\text{ cm}$.'
+    explanation: |
+      Najpierw podwajamy pole trapezu, wracając do całego równoległoboku:
+
+      $$
+      2 \cdot 27\text{ cm}^2 = 54\text{ cm}^2
+      $$
+
+      Obliczamy sumę obu podstaw:
+
+      $$
+      7\text{ cm} + 2\text{ cm} = 9\text{ cm}
+      $$
+
+      Dzielimy podwojone pole przez sumę podstaw:
+
+      $$
+      h = 54 : 9 = 6\text{ cm}
+      $$
   - question: 'Trapez stoi „na boku”: jego pionowe równoległe boki mają $7\text{ cm}$ i $3\text{ cm}$, a pozioma odległość między nimi wynosi $6\text{ cm}$. Jakie jest jego pole?'
     options:
       - text: '$30\text{ cm}^2$'
@@ -259,7 +366,18 @@ questions:
         feedback: 'Nie zapomnij podzielić przez $2$!'
       - text: '$27\text{ cm}^2$'
       - text: '$21\text{ cm}^2$'
-    explanation: 'Podstawy (boki równoległe) to $7\text{ cm}$ i $3\text{ cm}$, a wysokość to $6\text{ cm}$. $P = \frac{(7 + 3) \cdot 6}{2} = 10 \cdot 3 = 30\text{ cm}^2$.'
+    explanation: |
+      Podstawy (boki równoległe) to $7\text{ cm}$ i $3\text{ cm}$, a wysokość to $6\text{ cm}$:
+
+      $$
+      P = \frac{(7 + 3) \cdot 6}{2}
+      $$
+
+      Dodajemy podstawy ($10$) i skracamy $6$ przez $2$:
+
+      $$
+      P = 10 \cdot 3 = 30\text{ cm}^2
+      $$
 ```
 
 ## Podsumowanie

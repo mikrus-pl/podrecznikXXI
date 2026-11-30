@@ -234,22 +234,38 @@ parts:
     text: 'Jeden rzut albo seria; „↺” – nowe losowanie.'
 ```
 
-1. **Opcja A (1 kostka, wynik $5$ lub $6$):**
-   $$P(A) = \frac{2}{6} = \frac{1}{3} = \frac{12}{36} \approx 33{,}3\%$$
-
-2. **Opcja B (2 kostki, suma $\ge 9$):**
-   Z tabelki $6 \times 6$ z poprzedniej lekcji zliczamy pary:
-   - suma $9$: $(3,6), (4,5), (5,4), (6,3)$ → $4$ pary,
-   - suma $10$: $(4,6), (5,5), (6,4)$ → $3$ pary,
-   - suma $11$: $(5,6), (6,5)$ → $2$ pary,
-   - suma $12$: $(6,6)$ → $1$ para.
-   Razem $4 + 3 + 2 + 1 = 10$ par z $36$:
-   $$P(B) = \frac{10}{36} = \frac{5}{18} \approx 27{,}8\%$$
-
-3. **Opcja C (2 kostki, co najmniej jedna szóstka):**
-   Użyjmy **zdarzenia dopełniającego**: kiedy NIE ma żadnej szóstki? Gdy na pierwszej kostce wypadnie jedna z $5$ liczb $\{1, 2, 3, 4, 5\}$ i na drugiej też jedna z $5$ liczb → $5 \cdot 5 = 25$ par!
-   Zatem par z co najmniej jedną szóstką jest $36 - 25 = 11$:
-   $$P(C) = \frac{11}{36} \approx 30{,}6\%$$
+```derivation
+title: 'Porównanie szans wygranej dla Opcji A, B i C'
+intro: 'Obliczamy dokładne prawdopodobieństwo każdej z trzech opcji i sprowadzamy wyniki do wspólnego mianownika $36$, aby wskazać najlepszą decyzję:'
+steps:
+  - label: 'Opcja A – Jeden rzut kostką (wynik $5$ lub $6$)'
+    text: 'Wygrywają $2$ ścianki z $6$ możliwych:'
+    eq: 'P(A) = \frac{2}{6} = \frac{1}{3}'
+    op: 'Rozszerzamy ułamek do mianownika $36$ (mnożymy licznik i mianownik przez $12$)'
+    why: 'Wspólny mianownik $36$ pozwoli bezpośrednio porównać Opcję A z dwiema opcjami na dwie kostki.'
+  - eq: 'P(A) = \frac{12}{36} \approx 33{,}3\%'
+    op: 'Przechodzimy do Opcji B – zliczamy pary o sumie co najmniej $9$ w tabelce $6 \times 6$'
+    why: 'W dwóch rzutach kostką wszystkich równie prawdopodobnych par jest $6 \cdot 6 = 36$.'
+  - label: 'Opcja B – Dwa rzuty kostką (suma $\ge 9$)'
+    text: 'Wypisujemy sprzyjające pary: suma $9$ to $(3,6), (4,5), (5,4), (6,3)$ ($4$ pary); suma $10$ to $(4,6), (5,5), (6,4)$ ($3$ pary); suma $11$ to $(5,6), (6,5)$ ($2$ pary); suma $12$ to $(6,6)$ ($1$ para). Razem $4 + 3 + 2 + 1 = 10$ par z $36$:'
+    eq: 'P(B) = \frac{10}{36}'
+    op: 'Skracamy ułamek przez $2$ i przeliczamy na procenty'
+    why: 'Zapis nieskracalny oraz wartość procentowa ułatwiają porównanie szans.'
+  - eq: 'P(B) = \frac{5}{18} \approx 27{,}8\%'
+    op: 'Przechodzimy do Opcji C – korzystamy ze zdarzenia dopełniającego'
+    why: 'Łatwiej policzyć pary, w których NIE ma żadnej szóstki, niż pilnować, aby nie policzyć pary $(6, 6)$ dwa razy.'
+  - label: 'Opcja C – Pary bez ani jednej szóstki (dopełnienie)'
+    text: 'Na każdej z dwóch kostek musi wypaść jedna z $5$ liczb ze zbioru $\{1, 2, 3, 4, 5\}$:'
+    eq: '5 \cdot 5 = 25'
+    op: 'Odejmujemy $25$ par bez szóstki od wszystkich $36$ par'
+    why: 'Pozostałe pary mają co najmniej jedną szóstkę.'
+  - label: 'Opcja C – Co najmniej jedna szóstka'
+    eq: '36 - 25 = 11'
+    op: 'Dzielimy liczbę par sprzyjających ($11$) przez wszystkie pary ($36$)'
+    why: 'Otrzymujemy dokładne prawdopodobieństwo Opcji C już na wspólnym mianowniku $36$.'
+  - eq: 'P(C) = \frac{11}{36} \approx 30{,}6\%'
+result: 'Największą szansę daje **Opcja A** ($\frac{12}{36} \approx 33{,}3\%$), drugą **Opcja C** ($\frac{11}{36} \approx 30{,}6\%$), a najmniejszą **Opcja B** ($\frac{10}{36} \approx 27{,}8\%$).'
+```
 
 | Decyzja w grze | Dokładny ułamek | Wspólny mianownik 36 | Procent | Ranking |
 |---|---|---|---|---|
@@ -283,12 +299,30 @@ answer: |
 title: Wyzwanie zespołowe 2 – pojedynek trzech decyzji losowych
 prompt: 'W nowej grze planszowej możesz wybrać jedną z trzech akcji dających dodatkowe punkty: (X) w dwóch rzutach symetryczną monetą wypadną dwie takie same strony; (Y) w jednym rzucie kostką wypadnie liczba większa od $2$; (Z) w dwóch rzutach kostką suma oczek wyniesie $6$, $7$ albo $8$. Oblicz dokładne prawdopodobieństwo każdej akcji i ułóż je od najbardziej opłacalnej do najmniej opłacalnej.'
 hint: 'Dla akcji (Z) odczytaj z tabelki $6 \times 6$, ile par daje sumę 6, ile 7, a ile 8.'
-answer: |
-  - **Akcja (Y):** na kostce liczby większe od $2$ to $\{3, 4, 5, 6\}$ ($4$ wyniki z $6$) → $P(Y) = \frac{4}{6} = \frac{2}{3} \approx 66{,}7\%$.
-  - **Akcja (X):** w dwóch rzutach monetą te same strony to $(O, O)$ i $(R, R)$ ($2$ z $4$) → $P(X) = \frac{2}{4} = \frac{1}{2} = 50\%$.
-  - **Akcja (Z):** w tabelce $6 \times 6$ suma $6$ ma $5$ par, suma $7$ ma $6$ par, suma $8$ ma $5$ par. Razem $5 + 6 + 5 = 16$ par z $36$ → $P(Z) = \frac{16}{36} = \frac{4}{9} \approx 44{,}4\%$.
-
-  **Kolejność od najlepszej do najsłabszej:** **Y** ($66{,}7\%$) > **X** ($50\%$) > **Z** ($44{,}4\%$).
+steps:
+  - label: 'Krok 1 – Prawdopodobieństwo akcji (Y)'
+    text: 'Na jednej kostce liczby większe od $2$ to $\{3, 4, 5, 6\}$, czyli $4$ wyniki z $6$:'
+    eq: 'P(Y) = \frac{4}{6}'
+    op: 'Skracamy ułamek przez $2$ i przeliczamy na procenty'
+    why: 'Zapis procentowy ułatwi szybkie porównanie wszystkich trzech akcji.'
+  - eq: 'P(Y) = \frac{2}{3} \approx 66{,}7\%'
+    op: 'Przechodzimy do akcji (X) – dwa rzuty monetą'
+    why: 'Przy dwóch rzutach monetą wszystkich wyników jest $4$: $(O, O)$, $(O, R)$, $(R, O)$ i $(R, R)$.'
+  - label: 'Krok 2 – Prawdopodobieństwo akcji (X)'
+    text: 'Dwie takie same strony to $(O, O)$ oraz $(R, R)$, czyli $2$ pary z $4$:'
+    eq: 'P(X) = \frac{2}{4}'
+    op: 'Skracamy ułamek przez $2$ i zapisujemy jako procent'
+    why: 'Połowa wszystkich wyników daje dokładnie $50\%$.'
+  - eq: 'P(X) = \frac{1}{2} = 50\%'
+    op: 'Przechodzimy do akcji (Z) – sumy $6$, $7$ i $8$ w tabelce $6 \times 6$'
+    why: 'Zliczamy pary z trzech sąsiednich przekątnych tabelki: suma $6$ ma $5$ par, suma $7$ ma $6$ par, a suma $8$ ma $5$ par.'
+  - label: 'Krok 3 – Prawdopodobieństwo akcji (Z)'
+    text: 'Łącznie sprzyja $5 + 6 + 5 = 16$ par z $36$:'
+    eq: 'P(Z) = \frac{16}{36}'
+    op: 'Skracamy ułamek przez $4$ i przeliczamy na procenty'
+    why: 'Możemy teraz ustawić wszystkie trzy akcje w kolejności od najbardziej opłacalnej.'
+  - eq: 'P(Z) = \frac{4}{9} \approx 44{,}4\%'
+result: 'Kolejność od najbardziej do najmniej opłacalnej akcji: **Y** ($66{,}7\%$) > **X** ($50\%$) > **Z** ($44{,}4\%$).'
 ```
 
 ## Sprawdź się
@@ -339,7 +373,20 @@ questions:
         feedback: 'Decyzja (I) ma szansę $\frac{2}{6} = \frac{12}{36}$, natomiast decyzja (II) ma szansę $\frac{5 + 5}{36} = \frac{10}{36}$.'
       - text: 'Decyzja (II) – bo dwa rzuty zawsze zwiększają szansę wygranej.'
         feedback: 'Liczba rzutów sama w sobie nie decyduje o przewadze – zawsze liczymy dokładny ułamek $\frac{m}{n}$!'
-    explanation: 'W decyzji (I) sprzyjają $\{3, 6\}$, czyli $\frac{2}{6} = \frac{12}{36}$. W decyzji (II) suma $6$ ma $5$ par, a suma $8$ też $5$ par – razem $\frac{10}{36}$. Ponieważ $\frac{12}{36} > \frac{10}{36}$, bardziej opłaca się decyzja (I).'
+    explanation: |
+      W decyzji (I) sprzyjają wyniki $\{3, 6\}$, więc po rozszerzeniu do mianownika $36$:
+
+      $$
+      P(\text{I}) = \frac{2}{6} = \frac{12}{36}
+      $$
+
+      W decyzji (II) suma $6$ ma $5$ par i suma $8$ ma $5$ par:
+
+      $$
+      P(\text{II}) = \frac{5 + 5}{36} = \frac{10}{36}
+      $$
+
+      Ponieważ $\frac{12}{36} > \frac{10}{36}$, bardziej opłaca się decyzja (I).
   - question: 'W grze z ruchem 1 lub 2 kamyki (kto weźmie ostatni, wygrywa) na stole leży 17 kamyków. Ile kamyków musi zabrać w pierwszym ruchu gracz rozpoczynający, aby zagwarantować sobie zwycięstwo?'
     options:
       - text: '2 kamyki'

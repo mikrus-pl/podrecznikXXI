@@ -160,30 +160,104 @@ parts:
     text: 'Dla każdego pierwiastka: liczba atomów po lewej i po prawej stronie strzałki. Zielony znak „=” oznacza, że ten pierwiastek już się zgadza.'
 ```
 
-Przejdźmy wspólnie przez sześć klasycznych równań na rosnącej skali trudności. Klikaj kolejne kroki i zwracaj uwagę na sprytne triki, które przyspieszają pracę.
+Przejdźmy wspólnie przez sześć klasycznych równań na rosnącej skali trudności. Prześledź kolejne wiersze i najeżdżaj na strzałki, aby zobaczyć sprytne triki, które przyspieszają bilansowanie.
 
-```steps
-title: 'Sześć poziomów bilansowania równań'
+```derivation
+title: 'Poziom 1 – Synteza wody'
 steps:
-  - icon: 1
-    title: 'Poziom 1 – Synteza wody: H₂ + O₂ → H₂O'
-    text: 'Po lewej są $2$ atomy tlenu ($\text{O}_2$), a po prawej tylko $1$ (w $\text{H}_2\text{O}$). Stawiamy współczynnik **$2$** przed $\text{H}_2\text{O}$: mamy wtedy $2$ atomy tlenu i $2 \cdot 2 = 4$ atomy wodoru po prawej. Teraz dopisujemy **$2$** przed $\text{H}_2$ po lewej. Gotowe równanie: **$\text{2 H}_2 + \text{O}_2 \to \text{2 H}_2\text{O}$** (obie strony: $4\ \text{H}$, $2\ \text{O}$).'
-  - icon: 2
-    title: 'Poziom 2 – Synteza amoniaku: N₂ + H₂ → NH₃'
-    text: 'Zaczynamy od azotu: po lewej są $2$ atomy ($\text{N}_2$), po prawej $1$ (w $\text{NH}_3$). Wpisujemy **$2$** przed $\text{NH}_3$. Teraz liczymy wodór po prawej: $2 \cdot 3 = 6$ atomów $\text{H}$. Skoro w $\text{H}_2$ atomy chodzą parami, przed $\text{H}_2$ stawiamy $6 : 2 = 3$. Gotowe: **$\text{N}_2 + \text{3 H}_2 \to \text{2 NH}_3$** (obie strony: $2\ \text{N}$, $6\ \text{H}$).'
-  - icon: 3
-    title: 'Poziom 3 – Spalanie magnezu: Mg + O₂ → MgO'
-    text: 'Tlen po lewej występuje jako $\text{O}_2$ ($2$ atomy), a w $\text{MgO}$ jest tylko $1$ atom tlenu. Stawiamy **$2$** przed $\text{MgO}$ – tlen się zgadza ($2 = 2$), ale teraz po prawej są $2$ atomy magnezu. Dopisujemy więc **$2$** przed $\text{Mg}$ po lewej. Gotowe: **$\text{2 Mg} + \text{O}_2 \to \text{2 MgO}$** (obie strony: $2\ \text{Mg}$, $2\ \text{O}$).'
-  - icon: 4
-    title: 'Poziom 4 – Trik z liczbą parzystą i nieparzystą: Al + O₂ → Al₂O₃'
-    text: 'Spójrz na tlen: po lewej są **$2$** atomy ($\text{O}_2$), po prawej **$3$** (w $\text{Al}_2\text{O}_3$). Szukamy najmniejszej wspólnej wielokrotności liczb $2$ i $3$ – to **$6$**! Aby mieć $6$ atomów tlenu, przed $\text{O}_2$ piszemy **$3$** ($3 \cdot 2 = 6$), a przed $\text{Al}_2\text{O}_3$ piszemy **$2$** ($2 \cdot 3 = 6$). Na koniec liczymy glin po prawej: $2 \cdot 2 = 4$, więc przed $\text{Al}$ stawiamy **$4$**. Gotowe: **$\text{4 Al} + \text{3 O}_2 \to \text{2 Al}_2\text{O}_3$**.'
-  - icon: 5
-    title: 'Poziom 5 – Ta sama sztuczka dla chlorku żelaza(III): Fe + Cl₂ → FeCl₃'
-    text: 'Chlor pojawia się jako para ($\text{Cl}_2$ – $2$ atomy) po lewej i trójka ($\text{FeCl}_3$ – $3$ atomy) po prawej. Znów celujemy w $6$ atomów chloru: wpisujemy **$3$** przed $\text{Cl}_2$ i **$2$** przed $\text{FeCl}_3$. Po prawej powstały $2$ atomy żelaza, więc dopisujemy **$2$** przed $\text{Fe}$. Gotowe: **$\text{2 Fe} + \text{3 Cl}_2 \to \text{2 FeCl}_3$** (obie strony: $2\ \text{Fe}$, $6\ \text{Cl}$).'
-  - icon: 6
-    title: 'Poziom 6 – Spalanie metanu (pierwiastek w dwóch produktach!): CH₄ + O₂ → CO₂ + H₂O'
-    text: 'Złota kolejność przy spalaniu związków węgla i wodoru: **najpierw $\text{C}$, potem $\text{H}$, a samotny $\text{O}_2$ zawsze na końcu!** Węgiel: po lewej $1$ ($\text{CH}_4$), po prawej $1$ ($\text{CO}_2$) – zgadza się. Wodór: po lewej $4$ ($\text{CH}_4$), więc przed $\text{H}_2\text{O}$ dajemy **$2$** ($2 \cdot 2 = 4$). Teraz sumujemy WSZYSTKIE atomy tlenu po prawej: $2$ w $\text{CO}_2$ + $2 \cdot 1$ w $\text{2 H}_2\text{O}$ = **$4$ atomy tlenu**. Przed $\text{O}_2$ stawiamy więc **$2$**. Gotowe: **$\text{CH}_4 + \text{2 O}_2 \to \text{CO}_2 + \text{2 H}_2\text{O}$**!'
-done: Znam algorytm bilansowania!
+  - label: 'Równanie wyjściowe'
+    eq: '\text{H}_2 + \text{O}_2 \longrightarrow \text{H}_2\text{O}'
+    op: 'Wyrównujemy tlen – wpisujemy $2$ przed $\text{H}_2\text{O}$'
+    why: 'Po lewej mamy $2$ atomy tlenu ($\text{O}_2$), a po prawej tylko $1$ (w $\text{H}_2\text{O}$). Nie wolno zmieniać indeksu dolnego, więc bierzemy $2$ całe cząsteczki wody.'
+  - eq: '\text{H}_2 + \text{O}_2 \longrightarrow 2\,\text{H}_2\text{O}'
+    note: 'Tlen już się zgadza ($2 = 2$), ale po prawej mamy teraz $2 \cdot 2 = 4$ atomy wodoru.'
+    op: 'Wyrównujemy wodór – wpisujemy $2$ przed $\text{H}_2$'
+    why: 'Dwie cząsteczki $\text{H}_2$ dają dokładnie $4$ atomy wodoru po lewej stronie.'
+  - label: 'Gotowe równanie'
+    eq: '2\,\text{H}_2 + \text{O}_2 \longrightarrow 2\,\text{H}_2\text{O}'
+result: 'Obie strony mają po $4$ atomy $\text{H}$ i $2$ atomy $\text{O}$.'
+```
+
+```derivation
+title: 'Poziom 2 – Synteza amoniaku'
+steps:
+  - label: 'Równanie wyjściowe'
+    eq: '\text{N}_2 + \text{H}_2 \longrightarrow \text{NH}_3'
+    op: 'Zaczynamy od azotu – wpisujemy $2$ przed $\text{NH}_3$'
+    why: 'Po lewej są $2$ atomy azotu ($\text{N}_2$), a po prawej tylko $1$, więc potrzebujemy $2$ cząsteczek amoniaku.'
+  - eq: '\text{N}_2 + \text{H}_2 \longrightarrow 2\,\text{NH}_3'
+    note: 'Po prawej stronie mamy teraz $2 \cdot 3 = 6$ atomów wodoru.'
+    op: 'Wyrównujemy wodór – wpisujemy $3$ przed $\text{H}_2$'
+    why: 'W $\text{H}_2$ atomy wodoru występują parami, więc na $6$ atomów potrzeba $6 : 2 = 3$ cząsteczki $\text{H}_2$.'
+  - label: 'Gotowe równanie'
+    eq: '\text{N}_2 + 3\,\text{H}_2 \longrightarrow 2\,\text{NH}_3'
+result: 'Obie strony mają po $2$ atomy $\text{N}$ i $6$ atomów $\text{H}$.'
+```
+
+```derivation
+title: 'Poziom 3 – Spalanie magnezu'
+steps:
+  - label: 'Równanie wyjściowe'
+    eq: '\text{Mg} + \text{O}_2 \longrightarrow \text{MgO}'
+    op: 'Wyrównujemy tlen – wpisujemy $2$ przed $\text{MgO}$'
+    why: 'Tlen po lewej występuje jako para $\text{O}_2$ ($2$ atomy), a w $\text{MgO}$ jest tylko $1$ atom tlenu.'
+  - eq: '\text{Mg} + \text{O}_2 \longrightarrow 2\,\text{MgO}'
+    note: 'Tlen się zgadza ($2 = 2$), ale po prawej powstały $2$ atomy magnezu.'
+    op: 'Wyrównujemy magnez – dopisujemy $2$ przed $\text{Mg}$'
+    why: 'Samotny metal $\text{Mg}$ najłatwiej dopasować na samym końcu, bez psucia tlenu.'
+  - label: 'Gotowe równanie'
+    eq: '2\,\text{Mg} + \text{O}_2 \longrightarrow 2\,\text{MgO}'
+result: 'Obie strony mają po $2$ atomy $\text{Mg}$ i $2$ atomy $\text{O}$.'
+```
+
+```derivation
+title: 'Poziom 4 – Trik z liczbą parzystą i nieparzystą (tlenek glinu)'
+steps:
+  - label: 'Równanie wyjściowe'
+    eq: '\text{Al} + \text{O}_2 \longrightarrow \text{Al}_2\text{O}_3'
+    op: 'Wyrównujemy tlen do $6$ – wpisujemy $3$ przed $\text{O}_2$ i $2$ przed $\text{Al}_2\text{O}_3$'
+    why: 'Po lewej tlen występuje dwójkami ($\text{O}_2$), a po prawej trójkami ($\text{Al}_2\text{O}_3$). Najmniejsza wspólna wielokrotność liczb $2$ i $3$ to $6$ ($3 \cdot 2 = 6$ oraz $2 \cdot 3 = 6$).'
+  - eq: '\text{Al} + 3\,\text{O}_2 \longrightarrow 2\,\text{Al}_2\text{O}_3'
+    note: 'Tlen się zgadza ($6 = 6$), a po prawej mamy $2 \cdot 2 = 4$ atomy glinu.'
+    op: 'Na końcu wyrównujemy glin – wpisujemy $4$ przed $\text{Al}$'
+    why: 'Glin występuje po lewej stronie jako pojedynczy pierwiastek, więc dopisanie $4$ nie zmienia liczby atomów tlenu.'
+  - label: 'Gotowe równanie'
+    eq: '4\,\text{Al} + 3\,\text{O}_2 \longrightarrow 2\,\text{Al}_2\text{O}_3'
+result: 'Obie strony mają po $4$ atomy $\text{Al}$ i $6$ atomów $\text{O}$.'
+```
+
+```derivation
+title: 'Poziom 5 – Ta sama sztuczka dla chlorku żelaza(III)'
+steps:
+  - label: 'Równanie wyjściowe'
+    eq: '\text{Fe} + \text{Cl}_2 \longrightarrow \text{FeCl}_3'
+    op: 'Wyrównujemy chlor do $6$ – wpisujemy $3$ przed $\text{Cl}_2$ i $2$ przed $\text{FeCl}_3$'
+    why: 'Chlor pojawia się jako para po lewej ($\text{Cl}_2$) i trójka po prawej ($\text{FeCl}_3$), więc znów celujemy w $6$ atomów.'
+  - eq: '\text{Fe} + 3\,\text{Cl}_2 \longrightarrow 2\,\text{FeCl}_3'
+    note: 'Po prawej stronie mamy $2$ atomy żelaza i $6$ atomów chloru.'
+    op: 'Dopisujemy $2$ przed $\text{Fe}$ po lewej stronie'
+    why: 'Wyrównujemy samotne żelazo na samym końcu.'
+  - label: 'Gotowe równanie'
+    eq: '2\,\text{Fe} + 3\,\text{Cl}_2 \longrightarrow 2\,\text{FeCl}_3'
+result: 'Obie strony mają po $2$ atomy $\text{Fe}$ i $6$ atomów $\text{Cl}$.'
+```
+
+```derivation
+title: 'Poziom 6 – Spalanie metanu (pierwiastek w dwóch produktach!)'
+intro: 'Przy spalaniu związków węgla i wodoru trzymamy się złotej kolejności: **najpierw $\text{C}$, potem $\text{H}$, a samotny $\text{O}_2$ zawsze na końcu!**'
+steps:
+  - label: 'Równanie wyjściowe'
+    eq: '\text{CH}_4 + \text{O}_2 \longrightarrow \text{CO}_2 + \text{H}_2\text{O}'
+    note: 'Węgiel już się zgadza: $1$ atom po lewej ($\text{CH}_4$) i $1$ atom po prawej ($\text{CO}_2$).'
+    op: 'Wyrównujemy wodór – wpisujemy $2$ przed $\text{H}_2\text{O}$'
+    why: 'Po lewej mamy $4$ atomy wodoru, a w jednej cząsteczce wody są $2$, więc potrzeba $4 : 2 = 2$ cząsteczki $\text{H}_2\text{O}$.'
+  - eq: '\text{CH}_4 + \text{O}_2 \longrightarrow \text{CO}_2 + 2\,\text{H}_2\text{O}'
+    note: 'Sumujemy wszystkie atomy tlenu po prawej stronie: $2$ w $\text{CO}_2$ oraz $2 \cdot 1 = 2$ w $2\,\text{H}_2\text{O}$, czyli razem $4$ atomy tlenu.'
+    op: 'Wyrównujemy tlen – wpisujemy $2$ przed $\text{O}_2$'
+    why: 'Dwie cząsteczki $\text{O}_2$ dostarczają dokładnie $4$ atomy tlenu ($4 : 2 = 2$).'
+  - label: 'Gotowe równanie'
+    eq: '\text{CH}_4 + 2\,\text{O}_2 \longrightarrow \text{CO}_2 + 2\,\text{H}_2\text{O}'
+result: 'Obie strony mają po $1$ atomie $\text{C}$, $4$ atomy $\text{H}$ i $4$ atomy $\text{O}$.'
 ```
 
 ```callout
@@ -210,28 +284,93 @@ Najlepiej nabierzesz wprawy, kiedy samodzielnie zapiszesz bilans na kartce, zani
 title: 'Zadanie 1 – Rozkład nadtlenku wodoru'
 prompt: 'Dobierz współczynniki stechiometryczne w równaniu rozkładu nadtlenku wodoru na wodę i tlen: $\text{H}_2\text{O}_2 \to \text{H}_2\text{O} + \text{O}_2$.'
 hint: 'Po prawej stronie tlen pojawia się w wodzie ($1$ atom – liczba nieparzysta) i w tlenie ($2$ atomy – parzysta), a po lewej w $\text{H}_2\text{O}_2$ jest zawsze parzysta liczba atomów tlenu. Zrób z tlenu w wodzie liczbę parzystą, stawiając $2$ przed $\text{H}_2\text{O}$!'
-answer: 'Gdy postawimy **$2$** przed $\text{H}_2\text{O}$, po prawej mamy $4$ atomy wodoru i $2 + 2 = 4$ atomy tlenu. Wystarczy wtedy postawić **$2$** przed $\text{H}_2\text{O}_2$: **$\text{2 H}_2\text{O}_2 \to \text{2 H}_2\text{O} + \text{O}_2$**. Sprawdzenie: lewa strona ($4\ \text{H}$, $4\ \text{O}$), prawa strona ($4\ \text{H}$, $2 + 2 = 4\ \text{O}$).'
+steps:
+  - label: 'Krok 1 – Szkielet równania'
+    eq: '\text{H}_2\text{O}_2 \longrightarrow \text{H}_2\text{O} + \text{O}_2'
+    op: 'Stawiamy $2$ przed $\text{H}_2\text{O}$, aby uzyskać parzystą liczbę atomów tlenu po prawej'
+    why: 'W $\text{H}_2\text{O}_2$ po lewej stronie tlen zawsze występuje parami, tymczasem po prawej $1 + 2 = 3$ było liczbą nieparzystą.'
+  - label: 'Krok 2 – Wyrównanie parzystości tlenu'
+    eq: '\text{H}_2\text{O}_2 \longrightarrow 2\,\text{H}_2\text{O} + \text{O}_2'
+    note: 'Po prawej mamy teraz $4$ atomy wodoru oraz $2 + 2 = 4$ atomy tlenu.'
+    op: 'Wpisujemy $2$ przed $\text{H}_2\text{O}_2$ po lewej stronie'
+    why: 'Dwie cząsteczki $\text{H}_2\text{O}_2$ dają jednocześnie $4$ atomy wodoru i $4$ atomy tlenu – oba pierwiastki wyrównują się naraz.'
+  - label: 'Krok 3 – Zbilansowane równanie'
+    eq: '2\,\text{H}_2\text{O}_2 \longrightarrow 2\,\text{H}_2\text{O} + \text{O}_2'
+result: 'Sprawdzenie: po obu stronach są $4$ atomy $\text{H}$ oraz $4$ atomy $\text{O}$ ($2 + 2 = 4$).'
 ```
 
 ```reveal
 title: 'Zadanie 2 – Cztery równania na rozgrzewkę'
-prompt: 'Dobierz współczynniki stechiometryczne w czterech równaniach: (a) $\text{Na} + \text{Cl}_2 \to \text{NaCl}$, (b) $\text{CO} + \text{O}_2 \to \text{CO}_2$, (c) $\text{Cu} + \text{O}_2 \to \text{CuO}$, (d) $\text{SO}_2 + \text{O}_2 \to \text{SO}_3$.'
+prompt: |
+  Dobierz współczynniki stechiometryczne w czterech równaniach:
+  - (a) $\text{Na} + \text{Cl}_2 \to \text{NaCl}$
+  - (b) $\text{CO} + \text{O}_2 \to \text{CO}_2$
+  - (c) $\text{Cu} + \text{O}_2 \to \text{CuO}$
+  - (d) $\text{SO}_2 + \text{O}_2 \to \text{SO}_3$
 hint: 'W przykładach (b) i (d) zrób najpierw parzystą liczbę atomów tlenu po obu stronach, stawiając $2$ przed produktem.'
-answer: '(a) **$\text{2 Na} + \text{Cl}_2 \to \text{2 NaCl}$** ($2\ \text{Na}$, $2\ \text{Cl}$); (b) **$\text{2 CO} + \text{O}_2 \to \text{2 CO}_2$** ($2\ \text{C}$, $2 + 2 = 4\ \text{O}$); (c) **$\text{2 Cu} + \text{O}_2 \to \text{2 CuO}$** ($2\ \text{Cu}$, $2\ \text{O}$); (d) **$\text{2 SO}_2 + \text{O}_2 \to \text{2 SO}_3$** ($2\ \text{S}$, $4 + 2 = 6\ \text{O}$).'
+steps:
+  - label: 'Podpunkt (a) – synteza chlorku sodu'
+    text: 'Chlor występuje po lewej jako $\text{Cl}_2$, więc wpisujemy $2$ przed $\text{NaCl}$, a następnie $2$ przed $\text{Na}$:'
+    eq: '2\,\text{Na} + \text{Cl}_2 \longrightarrow 2\,\text{NaCl}'
+    note: 'Sprawdzenie: $2\ \text{Na}$ i $2\ \text{Cl}$ po obu stronach.'
+  - label: 'Podpunkt (b) – spalanie tlenku węgla(II)'
+    text: 'Stawiamy $2$ przed $\text{CO}_2$ i $2$ przed $\text{CO}$, aby wyrównać węgiel oraz uzyskać po $4$ atomy tlenu:'
+    eq: '2\,\text{CO} + \text{O}_2 \longrightarrow 2\,\text{CO}_2'
+    note: 'Sprawdzenie: $2\ \text{C}$ oraz $2 + 2 = 4$ atomy $\text{O}$ po obu stronach.'
+  - label: 'Podpunkt (c) – utlenianie miedzi'
+    text: 'Para atomów tlenu w $\text{O}_2$ wymaga $2$ jednostek $\text{CuO}$, więc dopisujemy $2$ przed $\text{Cu}$:'
+    eq: '2\,\text{Cu} + \text{O}_2 \longrightarrow 2\,\text{CuO}'
+    note: 'Sprawdzenie: $2\ \text{Cu}$ i $2\ \text{O}$ po obu stronach.'
+  - label: 'Podpunkt (d) – utlenianie tlenku siarki(IV)'
+    text: 'W $\text{SO}_3$ są $3$ atomy tlenu (liczba nieparzysta), więc stawiamy $2$ przed $\text{SO}_3$ i $2$ przed $\text{SO}_2$:'
+    eq: '2\,\text{SO}_2 + \text{O}_2 \longrightarrow 2\,\text{SO}_3'
+    note: 'Sprawdzenie: $2\ \text{S}$ oraz $4 + 2 = 6$ atomów $\text{O}$ po obu stronach.'
+result: 'Wszystkie cztery równania mają najmniejsze możliwe współczynniki całkowite i równe liczby atomów po obu stronach.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – Wyzwanie: spalanie propanu z butli turystycznej'
 prompt: 'Zbilansuj równanie spalania całkowitego propanu: $\text{C}_3\text{H}_8 + \text{O}_2 \to \text{CO}_2 + \text{H}_2\text{O}$.'
 hint: 'Trzymaj się kolejności $\text{C} \to \text{H} \to \text{O}$! Najpierw wyrównaj $3$ atomy węgla, potem $8$ atomów wodoru, a na samym końcu policz łączną liczbę atomów tlenu po prawej stronie.'
-answer: '1. Węgiel ($3$ po lewej): piszemy **$3$** przed $\text{CO}_2$. 2. Wodór ($8$ po lewej): piszemy **$4$** przed $\text{H}_2\text{O}$ ($4 \cdot 2 = 8$). 3. Tlen po prawej: $3 \cdot 2 = 6$ (w $\text{3 CO}_2$) + $4 \cdot 1 = 4$ (w $\text{4 H}_2\text{O}$) = **$10$ atomów tlenu**. Dzielimy przez $2$ i przed $\text{O}_2$ stawiamy **$5$**. Równanie: **$\text{C}_3\text{H}_8 + \text{5 O}_2 \to \text{3 CO}_2 + \text{4 H}_2\text{O}$**.'
+steps:
+  - label: 'Krok 1 – Szkielet równania'
+    eq: '\text{C}_3\text{H}_8 + \text{O}_2 \longrightarrow \text{CO}_2 + \text{H}_2\text{O}'
+    op: 'Wyrównujemy węgiel – wpisujemy $3$ przed $\text{CO}_2$'
+    why: 'W jednej cząsteczce propanu ($\text{C}_3\text{H}_8$) znajdują się $3$ atomy węgla.'
+  - label: 'Krok 2 – Uzgodnienie węgla'
+    eq: '\text{C}_3\text{H}_8 + \text{O}_2 \longrightarrow 3\,\text{CO}_2 + \text{H}_2\text{O}'
+    op: 'Wyrównujemy wodór – wpisujemy $4$ przed $\text{H}_2\text{O}$'
+    why: 'Po lewej jest $8$ atomów wodoru, a każda cząsteczka wody ma $2$ atomy $\text{H}$, więc potrzeba $8 : 2 = 4$ cząsteczki $\text{H}_2\text{O}$.'
+  - label: 'Krok 3 – Uzgodnienie wodoru i podliczenie tlenu'
+    eq: '\text{C}_3\text{H}_8 + \text{O}_2 \longrightarrow 3\,\text{CO}_2 + 4\,\text{H}_2\text{O}'
+    note: 'Po prawej stronie mamy łącznie $3 \cdot 2 = 6$ (w $3\,\text{CO}_2$) oraz $4 \cdot 1 = 4$ (w $4\,\text{H}_2\text{O}$), razem **$10$ atomów tlenu**.'
+    op: 'Wyrównujemy tlen – dzielimy $10$ przez $2$ i wpisujemy $5$ przed $\text{O}_2$'
+    why: 'Jedna cząsteczka $\text{O}_2$ ma $2$ atomy tlenu, więc $5$ cząsteczek $\text{O}_2$ daje dokładnie $10$ atomów tlenu.'
+  - label: 'Krok 4 – Zbilansowane równanie'
+    eq: '\text{C}_3\text{H}_8 + 5\,\text{O}_2 \longrightarrow 3\,\text{CO}_2 + 4\,\text{H}_2\text{O}'
+result: 'Sprawdzenie: po obu stronach znajdują się $3\ \text{C}$, $8\ \text{H}$ oraz $10\ \text{O}$.'
 ```
 
 ```reveal
 title: 'Zadanie 4 – Wytop żelaza w wielkim piecu'
 prompt: 'W hucie tlenek żelaza(III) reaguje z węglem, dając żelazo i tlenek węgla(IV): $\text{Fe}_2\text{O}_3 + \text{C} \to \text{Fe} + \text{CO}_2$. Dobierz współczynniki stechiometryczne.'
 hint: 'Zacznij od tlenu: po lewej są $3$ atomy ($\text{Fe}_2\text{O}_3$), po prawej $2$ ($\text{CO}_2$). Wyrównaj oba do $6$, a potem bez trudu dobierz węgiel i żelazo!'
-answer: 'Tlen: **$2$** przed $\text{Fe}_2\text{O}_3$ ($6\ \text{O}$) i **$3$** przed $\text{CO}_2$ ($6\ \text{O}$). Teraz węgiel: $3$ po prawej $\implies$ **$3$** przed $\text{C}$. Na końcu żelazo: $2 \cdot 2 = 4$ po lewej $\implies$ **$4$** przed $\text{Fe}$. Gotowe równanie: **$\text{2 Fe}_2\text{O}_3 + \text{3 C} \to \text{4 Fe} + \text{3 CO}_2$**.'
+steps:
+  - label: 'Krok 1 – Szkielet równania'
+    eq: '\text{Fe}_2\text{O}_3 + \text{C} \longrightarrow \text{Fe} + \text{CO}_2'
+    op: 'Wyrównujemy tlen do $6$ – wpisujemy $2$ przed $\text{Fe}_2\text{O}_3$ i $3$ przed $\text{CO}_2$'
+    why: 'Najmniejsza wspólna wielokrotność $3$ i $2$ to $6$: po lewej otrzymujemy $2 \cdot 3 = 6$ atomów tlenu, a po prawej $3 \cdot 2 = 6$.'
+  - label: 'Krok 2 – Uzgodnienie tlenu'
+    eq: '2\,\text{Fe}_2\text{O}_3 + \text{C} \longrightarrow \text{Fe} + 3\,\text{CO}_2'
+    op: 'Wyrównujemy węgiel – wpisujemy $3$ przed $\text{C}$'
+    why: 'Po prawej stronie mamy teraz $3$ atomy węgla (w $3\,\text{CO}_2$), więc po lewej potrzebujemy $3$ atomów węgla.'
+  - label: 'Krok 3 – Uzgodnienie węgla'
+    eq: '2\,\text{Fe}_2\text{O}_3 + 3\,\text{C} \longrightarrow \text{Fe} + 3\,\text{CO}_2'
+    op: 'Na końcu wyrównujemy żelazo – wpisujemy $4$ przed $\text{Fe}$'
+    why: 'Po lewej są $2 \cdot 2 = 4$ atomy żelaza (w $2\,\text{Fe}_2\text{O}_3$), więc po prawej powstają $4$ atomy $\text{Fe}$.'
+  - label: 'Krok 4 – Zbilansowane równanie'
+    eq: '2\,\text{Fe}_2\text{O}_3 + 3\,\text{C} \longrightarrow 4\,\text{Fe} + 3\,\text{CO}_2'
+result: 'Sprawdzenie: po obu stronach znajdują się $4\ \text{Fe}$, $6\ \text{O}$ oraz $3\ \text{C}$.'
 ```
 
 ## Sprawdź się

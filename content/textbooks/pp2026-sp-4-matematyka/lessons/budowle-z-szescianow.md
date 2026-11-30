@@ -147,11 +147,27 @@ text: '**Metoda kolumn** (plan z góry) jest błyskawiczna, gdy widzisz czubki w
 
 Czasem budujemy z małych kostek duży, pełny prostopadłościan albo duży sześcian – bez żadnych dziur w środku. Ile kostek wtedy potrzeba?
 
-- **Sześcian $2 \times 2 \times 2$**: na parterze leżą $2 \cdot 2 = 4$ kostki. Kładziemy 2 takie warstwy, więc razem mamy $4 \cdot 2 = 8$ kostek.
-- **Sześcian $3 \times 3 \times 3$**: na parterze leży $3 \cdot 3 = 9$ kostek. Kładziemy 3 takie warstwy, więc razem mamy $9 \cdot 3 = 27$ kostek!
-- **Prostopadłościan $3 \times 2 \times 3$** (taki, w którym zmieściłaby się cała budowla Niny): na parterze leży $3 \cdot 2 = 6$ kostek, a są 3 warstwy, więc mieści się w nim $6 \cdot 3 = 18$ kostek.
+- **Sześcian $2 \times 2 \times 2$**: na parterze leżą $2 \cdot 2 = 4$ kostki. Kładziemy $2$ takie warstwy, więc razem mamy $4 \cdot 2 = 8$ kostek.
+- **Sześcian $3 \times 3 \times 3$**: na parterze leży $3 \cdot 3 = 9$ kostek. Kładziemy $3$ takie warstwy, więc razem mamy $9 \cdot 3 = 27$ kostek!
 
-Skoro w pudełku $3 \times 2 \times 3$ mieści się **18 kostek**, a Nina ustawiła już **10 kostek**, to ile kostek musiałaby dołożyć, aby powstał pełny prostopadłościan? Wystarczy odjąć: $18 - 10 = 8$ kostek!
+A ile kostek musiałaby dołożyć Nina do swoich schodków ($10$ kostek), żeby uzupełnić je do pełnego prostopadłościanu $3 \times 2 \times 3$?
+
+```derivation
+title: 'Dopełnianie schodków Niny do pełnego pudełka $3 \times 2 \times 3$'
+intro: 'Najpierw obliczamy, ile kostek mieści się w całym pudełku $3 \times 2 \times 3$, a potem odejmujemy kostki już ustawione przez Ninę.'
+steps:
+  - label: 'Krok 1 – Ile kostek leży na parterze?'
+    eq: '3 \cdot 2 = 6'
+    op: 'Mnożymy liczbę kostek na parterze przez $3$ warstwy'
+    why: 'Pudełko ma wysokość $3$ pięter, a w każdej warstwie mieści się dokładnie tyle samo kostek co na parterze.'
+  - label: 'Krok 2 – Ile kostek mieści pełny prostopadłościan?'
+    eq: '6 \cdot 3 = 18'
+    op: 'Odejmujemy $10$ kostek już ustawionych przez Ninę'
+    why: 'Różnica między pełnym pudełkiem a gotową budowlą pokaże, ile kostek jeszcze brakuje.'
+  - label: 'Krok 3 – Brakujące kostki'
+    eq: '18 - 10 = 8'
+result: 'Aby powstał pełny prostopadłościan $3 \times 2 \times 3$, Nina musiałaby dołożyć **$8$ kostek**.'
+```
 
 ```scene
 model: matematyka/budowla-z-szescianow
@@ -288,14 +304,43 @@ items:
 title: Zadanie 1 – narożna piramidka
 prompt: 'Nina zbudowała piramidkę w rogu pokoju. Jej plan z góry (3 rzędy po 3 pola) wygląda tak: rząd tylny: 3, 2, 1; rząd środkowy: 2, 1, 0; rząd przedni: 1, 0, 0. Ile wszystkich sześcianów użyła Nina? Ile kostek musiałaby dołożyć, aby powstał pełny sześcian $3 \times 3 \times 3$?'
 hint: 'Policz sumę liczb z planu z góry, a potem odejmij ją od liczby kostek w sześcianie $3 \times 3 \times 3$ (27).'
-answer: 'Liczba kostek w piramidce: $(3 + 2 + 1) + (2 + 1 + 0) + (1 + 0 + 0) = 6 + 3 + 1 = 10$ kostek. (Sprawdzenie warstwami: parter 6, 1. piętro 3, 2. piętro 1 – też $10$.) Pełny sześcian $3 \times 3 \times 3$ ma $27$ kostek, więc trzeba dołożyć $27 - 10 = 17$ kostek.'
+steps:
+  - label: 'Krok 1 – Sumujemy kostki w każdym rzędzie planu'
+    eq: '(3 + 2 + 1) + (2 + 1 + 0) + (1 + 0 + 0)'
+    op: 'Obliczamy sumy w kolejnych rzędach'
+    why: 'Dodajemy wysokości wież rząd po rzędzie: w tylnym stoi $6$ kostek, w środkowym $3$, a w przednim $1$.'
+  - eq: '6 + 3 + 1 = 10'
+    note: 'Sprawdzenie warstwami: parter $6$, $1.$ piętro $3$, $2.$ piętro $1$ – razem też $10$ kostek.'
+    op: 'Obliczamy liczbę kostek w pełnym sześcianie $3 \times 3 \times 3$'
+    why: 'Aby policzyć, ile kostek brakuje, najpierw sprawdzamy, ile kostek mieści cały sześcian.'
+  - label: 'Krok 2 – Pełny sześcian $3 \times 3 \times 3$'
+    eq: '3 \cdot 3 \cdot 3 = 27'
+    op: 'Odejmujemy liczbę kostek w piramidce od pełnego sześcianu'
+    why: 'Różnica pokaże, ile sześcianów trzeba jeszcze dołożyć, żeby wypełnić całą bryłę.'
+  - label: 'Krok 3 – Brakujące kostki'
+    eq: '27 - 10 = 17'
+result: 'Nina użyła **$10$ sześcianów**, a do zbudowania pełnego sześcianu $3 \times 3 \times 3$ musiałaby dołożyć **$17$ kostek**.'
 ```
 
 ```reveal
 title: Zadanie 2 – dopełniamy do prostopadłościanu
 prompt: 'Staś ułożył budowlę, której plan z góry (3 na 3 pola) to: rząd tylny: 2, 2, 2; rząd środkowy: 2, 1, 1; rząd przedni: 1, 1, 0. Ile sześcianów ma budowla Stasia? Ile kostek brakuje, aby wypełnić cały prostopadłościan o wymiarach $3 \times 3 \times 2$?'
 hint: 'W prostopadłościanie $3 \times 3 \times 2$ na każdym z 9 pól powinny stać dokładnie 2 kostki.'
-answer: 'Budowla Stasia ma $(2 + 2 + 2) + (2 + 1 + 1) + (1 + 1 + 0) = 6 + 4 + 2 = 12$ kostek. Pełny prostopadłościan $3 \times 3 \times 2$ składa się z $3 \cdot 3 \cdot 2 = 18$ kostek. Brakuje $18 - 12 = 6$ kostek.'
+steps:
+  - label: 'Krok 1 – Liczymy kostki w budowli Stasia'
+    eq: '(2 + 2 + 2) + (2 + 1 + 1) + (1 + 1 + 0)'
+    op: 'Dodajemy kostki w poszczególnych rzędach'
+    why: 'W tylnym rzędzie jest $6$ kostek, w środkowym $4$, a w przednim $2$.'
+  - eq: '6 + 4 + 2 = 12'
+    op: 'Obliczamy liczbę kostek w pełnym prostopadłościanie $3 \times 3 \times 2$'
+    why: 'Na każdym z $9$ pól podstawy stoją po $2$ kostki, więc mnożymy wszystkie trzy wymiary.'
+  - label: 'Krok 2 – Pełny prostopadłościan $3 \times 3 \times 2$'
+    eq: '3 \cdot 3 \cdot 2 = 18'
+    op: 'Odejmujemy kostki Stasia od pełnego prostopadłościanu'
+    why: 'Dzięki temu znajdziemy liczbę brakujących sześcianów.'
+  - label: 'Krok 3 – Brakujące kostki'
+    eq: '18 - 12 = 6'
+result: 'Budowla Stasia ma **$12$ sześcianów**, a do pełnego prostopadłościanu $3 \times 3 \times 2$ brakuje **$6$ kostek**.'
 ```
 
 ```reveal
@@ -320,7 +365,20 @@ questions:
         feedback: '18 kostek dałoby tylko dwie warstwy, czyli prostopadłościan 3×3×2.'
       - text: '12'
         feedback: '12 to liczba krawędzi sześcianu, nie liczba kostek w środku.'
-    explanation: 'Każda z 3 warstw ma $3 \cdot 3 = 9$ kostek, więc razem $3 \cdot 9 = 27$ kostek.'
+    explanation: |
+      Każda warstwa ma kształt kwadratu $3 \times 3$:
+
+      $$
+      3 \cdot 3 = 9
+      $$
+
+      Takich warstw są $3$, więc razem potrzebujemy:
+
+      $$
+      3 \cdot 9 = 27
+      $$
+
+      Pełny sześcian $3 \times 3 \times 3$ składa się z $27$ kostek.
   - question: 'Plan z góry pewnej budowli ma dwa rzędy: rząd tylny to 3, 2, 2, a rząd przedni to 1, 1, 0. Ile sześcianów tworzy tę budowlę?'
     options:
       - text: '9'
@@ -331,7 +389,18 @@ questions:
         feedback: '5 to tylko liczba kostek na samym parterze (tyle pól jest niepustych).'
       - text: '10'
         feedback: 'Policz jeszcze raz: $3 + 2 + 2 = 7$ w tylnym rzędzie oraz $1 + 1 + 0 = 2$ w przednim.'
-    explanation: 'Dodajemy wszystkie liczby z planu z góry: $(3 + 2 + 2) + (1 + 1 + 0) = 7 + 2 = 9$ kostek.'
+    explanation: |
+      Dodajemy liczby z obu rzędów planu z góry:
+
+      $$
+      (3 + 2 + 2) + (1 + 1 + 0) = 7 + 2
+      $$
+
+      $$
+      7 + 2 = 9
+      $$
+
+      Budowla składa się z $9$ kostek.
   - question: 'Ile kostek stoi na 1. piętrze (w drugiej warstwie od dołu) w budowli z poprzedniego pytania (tył: 3, 2, 2; przód: 1, 1, 0)?'
     options:
       - text: '3'
@@ -364,7 +433,22 @@ questions:
         feedback: 'Sześcian 2×2×2 ma $2 \cdot 2 \cdot 2 = 8$ kostek.'
       - text: 'budowla o planie z góry: tył 3, 3; przód 3, 3'
         correct: true
-    explanation: 'Sprawdzamy: $3 \cdot 2 \cdot 2 = 12$, $4 \cdot 3 \cdot 1 = 12$, a $3 + 3 + 3 + 3 = 12$ (to prostopadłościan $2 \times 2 \times 3$).'
+    explanation: |
+      Sprawdzamy liczbę kostek w każdej z trzech poprawnych budowli:
+
+      $$
+      3 \cdot 2 \cdot 2 = 12
+      $$
+
+      $$
+      4 \cdot 3 \cdot 1 = 12
+      $$
+
+      $$
+      3 + 3 + 3 + 3 = 12
+      $$
+
+      Ostatnia budowla to pełny prostopadłościan $2 \times 2 \times 3$.
 ```
 
 ## Podsumowanie

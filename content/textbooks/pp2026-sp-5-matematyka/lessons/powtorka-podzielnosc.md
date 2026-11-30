@@ -66,7 +66,7 @@ steps:
 parts:
   - id: rozklad-a
     name: Rozkład pierwszej liczby
-    text: Klocki pierwsze, z których zbudowana jest pierwsza liczba (np. $45 = 3 \cdot 3 \cdot 5$).
+    text: 'Klocki pierwsze, z których zbudowana jest pierwsza liczba (np. $45 = 3 \cdot 3 \cdot 5$).'
   - id: rozklad-b
     name: Rozkład drugiej liczby
     text: Klocki drugiej liczby – te same czynniki stoją w tej samej kolumnie.
@@ -139,7 +139,18 @@ questions:
         feedback: 'Suma cyfr $5 + 1 + 3 + 0 = 9$ (dzieli się przez $9$), ale dwie ostatnie cyfry $30$ nie dzielą się przez $4$.'
       - text: '5124'
         feedback: 'Końcówka $24$ dzieli się przez $4$, ale suma cyfr $5 + 1 + 2 + 4 = 12$ dzieli się tylko przez $3$, a nie przez $9$!'
-    explanation: 'Dla $5148$: końcówka $48$ dzieli się przez $4$ ($48 : 4 = 12$), a suma cyfr $5 + 1 + 4 + 8 = 18$ dzieli się przez $9$.'
+    explanation: |
+      Sprawdzamy obie cechy podzielności dla liczby $5148$:
+
+      $$
+      48 : 4 = 12
+      $$
+
+      $$
+      5 + 1 + 4 + 8 = 18
+      $$
+
+      Końcówka $48$ dzieli się przez $4$, a suma cyfr $18$ dzieli się przez $9$.
   - question: 'W czterocyfrowej liczbie $2\square 35$ zastąp kwadracik cyfrą tak, aby liczba dzieliła się przez 3, ale NIE dzieliła się przez 9. Która cyfra spełnia oba warunki?'
     options:
       - text: '2'
@@ -172,7 +183,18 @@ questions:
         feedback: 'Iloczyn daje $144$, ale $6$ jest liczbą złożoną!'
       - text: '$2^4 \cdot 9$'
         feedback: 'Liczba $9$ jest złożona – trzeba ją zapisać jako $3^2$.'
-    explanation: '$144 = 12 \cdot 12 = (2^2 \cdot 3) \cdot (2^2 \cdot 3) = 2^4 \cdot 3^2$.'
+    explanation: |
+      Zapisujemy $144$ jako iloczyn dwóch dwunastek:
+
+      $$
+      144 = 12 \cdot 12
+      $$
+
+      Rozkładamy każdą dwunastkę na czynniki pierwsze ($12 = 2^2 \cdot 3$):
+
+      $$
+      (2^2 \cdot 3) \cdot (2^2 \cdot 3) = 2^4 \cdot 3^2
+      $$
   - question: 'Ile wynosi $\text{NWD}(45, 60)$?'
     options:
       - text: '15'
@@ -183,7 +205,22 @@ questions:
         feedback: 'Obie liczby dzielą się nie tylko przez $3$, ale i przez $5$.'
       - text: '180'
         feedback: '$180$ to $\text{NWW}(45, 60)$, a pytamy o NWD.'
-    explanation: '$45 = 3 \cdot 3 \cdot 5$, $60 = 2 \cdot 2 \cdot 3 \cdot 5$. Wspólne czynniki to $3 \cdot 5 = 15$.'
+    explanation: |
+      Rozkładamy obie liczby na czynniki pierwsze:
+
+      $$
+      45 = 3 \cdot 3 \cdot 5
+      $$
+
+      $$
+      60 = 2 \cdot 2 \cdot 3 \cdot 5
+      $$
+
+      Mnożymy wspólne czynniki obu rozkładów:
+
+      $$
+      \text{NWD}(45, 60) = 3 \cdot 5 = 15
+      $$
   - question: 'Ile wynosi $\text{NWW}(14, 21)$?'
     options:
       - text: '42'
@@ -194,7 +231,22 @@ questions:
         feedback: '$14 \cdot 21 = 294$ jest wspólną wielokrotnością, ale da się dużo mniejszą, bo liczby dzielą wspólny czynnik $7$.'
       - text: '28'
         feedback: '$28$ nie dzieli się przez $21$.'
-    explanation: '$14 = 2 \cdot 7$, $21 = 3 \cdot 7$. Bierzemy $21$ i dopisujemy brakującą dwójkę: $21 \cdot 2 = 42$.'
+    explanation: |
+      Rozkładamy obie liczby na czynniki pierwsze:
+
+      $$
+      14 = 2 \cdot 7
+      $$
+
+      $$
+      21 = 3 \cdot 7
+      $$
+
+      Bierzemy całą liczbę $21$ i dopisujemy brakującą dwójkę z rozkładu $14$:
+
+      $$
+      \text{NWW}(14, 21) = 21 \cdot 2 = 42
+      $$
   - question: 'Zaznacz WSZYSTKIE zdania prawdziwe dla liczby $K = 2^2 \cdot 3 \cdot 5 \cdot 11$.'
     multiple: true
     options:
@@ -206,7 +258,22 @@ questions:
         feedback: '$9 = 3 \cdot 3$ wymaga dwóch trójek, a w rozkładzie $K$ jest tylko jedna trójka.'
       - text: 'Liczba $K$ dzieli się przez 33.'
         correct: true
-    explanation: 'W $K$ mamy: $2 \cdot 5 = 10$ (TAK), $2^2 \cdot 3 = 12$ (TAK), $3 \cdot 11 = 33$ (TAK). Brakuje drugiej trójki, więc $K$ nie dzieli się przez $9$.'
+    explanation: |
+      Z czynników pierwszych liczby $K = 2^2 \cdot 3 \cdot 5 \cdot 11$ można ułożyć dzielniki $10$, $12$ oraz $33$:
+
+      $$
+      2 \cdot 5 = 10
+      $$
+
+      $$
+      2^2 \cdot 3 = 12
+      $$
+
+      $$
+      3 \cdot 11 = 33
+      $$
+
+      Brakuje jednak drugiej trójki ($9 = 3 \cdot 3$), więc liczba $K$ nie dzieli się przez $9$.
 ```
 
 ## Próbny sprawdzian – zadania otwarte
@@ -218,19 +285,26 @@ prompt: |
   a) Wypisz wszystkie cyfry, które można wpisać w miejsce $\square$, aby liczba dzieliła się przez **$3$**.
   b) Wypisz wszystkie cyfry, dla których liczba dzieli się jednocześnie przez **$4$** i przez **$9$**. Uzasadnij odpowiedź.
 hint: 'W a) oblicz sumę $6 + 3 + 4 = 13$. W b) wypisz osobno warunki dla $9$ (suma cyfr!) i dla $4$ (końcówka $\square 4$), a potem wybierz cyfry wspólne.'
-answer: |
-  a) **Podzielność przez 3**:
-  Suma cyfr wynosi $6 + 3 + \square + 4 = 13 + \square$.
-  Aby $13 + \square$ dzieliło się przez $3$, musi wynosić $15$, $18$ albo $21$.
-  Zatem $\square \in \{2, 5, 8\}$ (liczby: **$6324$, $6354$, $6384$**).
-
-  b) **Jednocześnie przez 4 i przez 9**:
-  - Warunek podzielności przez $9$: suma $13 + \square$ musi wynosić $18$ (bo $27$ wymagałoby $\square = 14$, co nie jest cyfrą). Jedyna możliwa cyfra to **$\square = 5$** (liczba $6354$).
-  - Sprawdzamy warunek podzielności przez $4$ dla końcówki **$54$**: $54 : 4 = 13\text{ r. }2$ – nie dzieli się przez $4$!
-
-  **Wniosek**: Nie istnieje **żadna** taka cyfra! (Podchwytliwe zadanie – warto zawsze sprawdzić oba warunki!)
-
-  **Samokontrola**: Jeśli udało się zauważyć, że dla podzielności przez $9$ pasuje tylko $5$, a potem sprawdzić $54 : 4$ i wyciągnąć wniosek o braku rozwiązania – pełne punkty!
+steps:
+  - label: 'Podpunkt a) – Suma cyfr liczby $63\square 4$'
+    text: 'Dodajemy znane cyfry, aby skorzystać z cechy podzielności przez $3$.'
+    eq: '6 + 3 + \square + 4 = 13 + \square'
+    op: 'Dobieramy cyfrę $\square$ tak, aby suma $13 + \square$ dzieliła się przez $3$'
+    why: 'Możliwe sumy podzielne przez $3$ to $15$, $18$ oraz $21$ (kolejna wielokrotność, $24$, wymagałaby $\square = 11$, co nie jest cyfrą).'
+  - label: 'Podpunkt a) – Wszystkie pasujące cyfry'
+    eq: '\square \in \{2, 5, 8\}'
+    note: 'Otrzymujemy liczby: **$6324$, $6354$, $6384$**.'
+    op: 'Sprawdzamy warunek podzielności przez $9$ (podpunkt b)'
+    why: 'Aby liczba dzieliła się jednocześnie przez $4$ i przez $9$, najpierw wybieramy cyfry spełniające warunek podzielności przez $9$.'
+  - label: 'Podpunkt b) – Warunek podzielności przez $9$'
+    text: 'Suma cyfr $13 + \square$ musi wynosić $18$ (bo $27$ wymagałoby $\square = 14$), więc jedyną kandydatką jest $\square = 5$ (liczba $6354$).'
+    eq: '13 + \square = 18'
+    op: 'Sprawdzamy cechę podzielności przez $4$ dla liczby $6354$'
+    why: 'O podzielności przez $4$ decyduje liczba utworzona z dwóch ostatnich cyfr, czyli $54$.'
+  - label: 'Podpunkt b) – Test podzielności przez $4$ dla końcówki $54$'
+    eq: '54 : 4 = 13\text{ r. }2'
+    note: 'Liczba $54$ nie dzieli się bez reszty przez $4$, więc jedyna kandydatka odpada!'
+result: 'a) Pasują cyfry **$2$, $5$ i $8$** (liczby $6324$, $6354$, $6384$). b) **Nie istnieje żadna taka cyfra**! (*Samokontrola:* jeśli dla podzielności przez $9$ wskazano tylko $5$, sprawdzono $54 : 4$ i wyciągnięto wniosek o braku rozwiązania – pełne punkty!)'
 ```
 
 ```reveal
@@ -241,20 +315,30 @@ prompt: |
   b) $\text{NWW}(54, 72)$.
   Sprawdź swoje obliczenia iloczynem $\text{NWD} \cdot \text{NWW}$.
 hint: 'Uważaj, aby po prawej stronie kreski wpisywać tylko liczby pierwsze ($2$ i $3$).'
-answer: |
-  **Rozkłady na czynniki pierwsze**:
-  - $54 = 2 \cdot 27 = \mathbf{2} \cdot \mathbf{3} \cdot \mathbf{3} \cdot 3 = 2 \cdot 3^3$
-  - $72 = 8 \cdot 9 = \mathbf{2} \cdot 2 \cdot 2 \cdot \mathbf{3} \cdot \mathbf{3} = 2^3 \cdot 3^2$
-
-  a) **Wspólne czynniki** to jedna dwójka i dwie trójki:
-  $$\text{NWD}(54, 72) = 2 \cdot 3 \cdot 3 = \mathbf{18}$$
-
-  b) Bierzemy całą liczbę $72$ ($2 \cdot 2 \cdot 2 \cdot 3 \cdot 3$) i dopisujemy brakującą trzecią trójkę z rozkładu $54$:
-  $$\text{NWW}(54, 72) = 72 \cdot 3 = \mathbf{216}$$
-
-  **Sprawdzenie**:
-  $$\text{NWD} \cdot \text{NWW} = 18 \cdot 216 = 3888 \quad \text{oraz} \quad 54 \cdot 72 = 3888$$
-  Wyniki są w stu procentach poprawne!
+steps:
+  - label: 'Krok 1 – Rozkład liczby $54$ na czynniki pierwsze'
+    text: 'Dzielimy $54$ przez $2$, a potem trzy razy przez $3$ ($54 = 2 \cdot 27$).'
+    eq: '54 = 2 \cdot 3 \cdot 3 \cdot 3'
+    note: 'W zapisie potęgowym: $54 = 2 \cdot 3^3$.'
+    op: 'Rozkładamy liczbę $72$ na czynniki pierwsze'
+    why: 'Z obu rozkładów obok siebie od razu odczytamy wspólne i brakujące czynniki pierwsze.'
+  - label: 'Krok 2 – Rozkład liczby $72$ na czynniki pierwsze'
+    text: 'Dzielimy $72$ trzy razy przez $2$ i dwa razy przez $3$ ($72 = 8 \cdot 9$).'
+    eq: '72 = 2 \cdot 2 \cdot 2 \cdot 3 \cdot 3'
+    note: 'W zapisie potęgowym: $72 = 2^3 \cdot 3^2$.'
+    op: 'Wybieramy wspólne czynniki z obu rozkładów (podpunkt a)'
+    why: 'W obu rozkładach powtarzają się dokładnie jedna dwójka i dwie trójki.'
+  - label: 'Podpunkt a) – Największy wspólny dzielnik'
+    eq: '\text{NWD}(54, 72) = 2 \cdot 3 \cdot 3 = 18'
+    op: 'Do liczby $72$ dopisujemy brakujące czynniki z rozkładu $54$ (podpunkt b)'
+    why: 'W liczbie $72$ są już dwójka i dwie trójki – z rozkładu $54$ brakuje wyłącznie trzeciej trójki.'
+  - label: 'Podpunkt b) – Najmniejsza wspólna wielokrotność'
+    eq: '\text{NWW}(54, 72) = 72 \cdot 3 = 216'
+    op: 'Sprawdzamy oba wyniki własnością $\text{NWD} \cdot \text{NWW} = 54 \cdot 72$'
+    why: 'Zgodność obu iloczynów potwierdza w stu procentach, że NWD i NWW zostały wyznaczone bezbłędnie.'
+  - label: 'Krok 5 – Sprawdzenie obliczeń'
+    eq: '18 \cdot 216 = 3888 \quad \text{oraz} \quad 54 \cdot 72 = 3888'
+result: 'a) **$\text{NWD}(54, 72) = 18$**. b) **$\text{NWW}(54, 72) = 216$**. Sprawdzenie daje po obu stronach $3888$ – wyniki są w stu procentach poprawne!'
 ```
 
 ```reveal
@@ -264,20 +348,28 @@ prompt: |
   a) Kwiaciarka ma **$45$ czerwonych róż** i **$60$ białych tulipanów**. Chce ułożyć **jak najwięcej jednakowych bukietów**, zużywając wszystkie kwiaty. Ile bukietów powstanie i ile róż oraz tulipanów będzie w każdym bukiecie?
   b) Z przystanku o godzinie **9:00** odjechały jednocześnie dwa tramwaje: linia nr 3 kursuje co **$15$ minut**, a linia nr 8 co **$20$ minut**. O której godzinie oba tramwaje znów odjadą razem z tego przystanku?
 hint: 'W a) dzielisz kwiaty na równe pakiety bez reszty. W b) czekasz na kolejne wspólne spotkanie powtarzających się kursów.'
-answer: |
-  a) Dzielimy kwiaty na największą możliwą liczbę równych bukietów bez reszty – korzystamy z **NWD**!
-  - $45 = \mathbf{3} \cdot 3 \cdot \mathbf{5}$
-  - $60 = 2 \cdot 2 \cdot \mathbf{3} \cdot \mathbf{5}$
-  - $\text{NWD}(45, 60) = 3 \cdot 5 = \mathbf{15}$
-
-  Powstanie **$15$ jednakowych bukietów**. W każdym bukiecie znajdą się $45 : 15 = \mathbf{3\text{ róże}}$ oraz $60 : 15 = \mathbf{4\text{ tulipany}}$.
-
-  b) Zdarzenia powtarzają się cyklicznie i szukamy najbliższego spotkania – korzystamy z **NWW**!
-  - $15 = 3 \cdot 5$
-  - $20 = 2 \cdot 2 \cdot 5$
-  - $\text{NWW}(15, 20) = 20 \cdot 3 = \mathbf{60\text{ minut}}$ (czyli równo $1$ godzina)
-
-  Oba tramwaje odjadą razem ponownie o godzinie **$10:00$**.
+steps:
+  - label: 'Podpunkt a) – Rozkłady liczb $45$ i $60$ (wybieramy NWD)'
+    text: 'Dzielimy kwiaty na największą możliwą liczbę równych bukietów bez reszty – korzystamy z **NWD**.'
+    eq: '45 = 3 \cdot 3 \cdot 5 \quad \text{oraz} \quad 60 = 2 \cdot 2 \cdot 3 \cdot 5'
+    op: 'Mnożymy wspólne czynniki pierwsze ($3$ i $5$)'
+    why: 'Iloczyn wspólnych czynników daje największą liczbę jednakowych bukietów.'
+  - label: 'Podpunkt a) – Liczba bukietów ($\text{NWD}$)'
+    eq: '\text{NWD}(45, 60) = 3 \cdot 5 = 15'
+    op: 'Dzielimy liczby róż i tulipanów przez $15$'
+    why: 'Sprawdzamy, po ile kwiatów każdego rodzaju trafi do jednego bukietu.'
+  - label: 'Podpunkt a) – Skład jednego bukietu'
+    eq: '45 : 15 = 3\text{ róże} \quad \text{oraz} \quad 60 : 15 = 4\text{ tulipany}'
+    op: 'Rozkładamy liczby $15$ i $20$ dla podpunktu b) (wybieramy NWW)'
+    why: 'Kursy tramwajów powtarzają się cyklicznie, więc najbliższe wspólne spotkanie wyznacza **NWW**.'
+  - label: 'Podpunkt b) – Rozkłady liczb $15$ i $20$'
+    eq: '15 = 3 \cdot 5 \quad \text{oraz} \quad 20 = 2 \cdot 2 \cdot 5'
+    op: 'Do liczby $20$ dopisujemy brakujący czynnik $3$ z liczby $15$'
+    why: 'Najmniejsza wspólna wielokrotność musi zawierać wszystkie czynniki obu liczb.'
+  - label: 'Podpunkt b) – Czas do wspólnego odjazdu ($\text{NWW}$)'
+    eq: '\text{NWW}(15, 20) = 20 \cdot 3 = 60\text{ minut}'
+    note: '$60$ minut to dokładnie $1$ godzina, więc do godziny $9:00$ dodajemy jedną godzinę.'
+result: 'a) Powstanie **$15$ jednakowych bukietów**, w każdym będą **$3$ róże** i **$4$ tulipany** (NWD). b) Oba tramwaje odjadą razem ponownie o godzinie **$10:00$** (NWW).'
 ```
 
 ## Co warto powtórzyć?

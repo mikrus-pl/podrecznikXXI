@@ -83,7 +83,8 @@ $$
 \begin{aligned}
 &2^3 \cdot 2^4 \\
 &= (\underbrace{2 \cdot 2 \cdot 2}_{3\ \text{dwójki}}) \cdot (\underbrace{2 \cdot 2 \cdot 2 \cdot 2}_{4\ \text{dwójki}}) \\
-&= \underbrace{2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2}_{3 + 4 = 7\ \text{dwójek}} = 2^7
+&= \underbrace{2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2}_{3 + 4 = 7\ \text{dwójek}} \\
+&= 2^7
 \end{aligned}
 $$
 
@@ -95,19 +96,33 @@ Zauważ jedną arcyważną rzecz: **podstawa potęgi ($2$) w ogóle się nie zmi
 
 Teraz zróbmy dokładnie to samo dla dzielenia: ile wynosi $\frac{2^6}{2^2}$? Rozpisujemy licznik i mianownik na pojedyncze dwójki i skracamy pary:
 
-$$
-\frac{2^6}{2^2} = \frac{\cancel{2} \cdot \cancel{2} \cdot 2 \cdot 2 \cdot 2 \cdot 2}{\cancel{2} \cdot \cancel{2}} = 2 \cdot 2 \cdot 2 \cdot 2 = 2^4
-$$
+```derivation
+title: 'Dzielenie potęg przez skracanie czynników'
+steps:
+  - label: 'Krok 1 – Iloraz potęg'
+    eq: '\frac{2^6}{2^2}'
+    op: 'Rozpisujemy licznik na sześć dwójek, a mianownik na dwie dwójki i skracamy pary'
+    why: 'Każda para jednakowych czynników nad i pod kreską ułamkową daje $2 : 2 = 1$.'
+  - eq: '\frac{\cancel{2} \cdot \cancel{2} \cdot 2 \cdot 2 \cdot 2 \cdot 2}{\cancel{2} \cdot \cancel{2}}'
+    op: 'Zapisujemy dwójki, które zostały po skróceniu'
+    why: 'Z sześciu dwójek w liczniku dwie się skróciły, więc zostały $6 - 2 = 4$ dwójki.'
+  - eq: '2 \cdot 2 \cdot 2 \cdot 2'
+    op: 'Zapisujemy iloczyn czterech dwójek w postaci potęgi'
+    why: 'Cztery jednakowe czynniki $2$ to dokładnie $2^4$.'
+  - label: 'Krok 2 – Wynik w postaci potęgi'
+    eq: '2^4'
+result: 'Przy dzieleniu potęg o tej samej podstawie odejmujemy wykładniki: $\frac{2^6}{2^2} = 2^{6 - 2} = 2^4$.'
+```
 
-Z sześciu dwójek w liczniku dwie się skróciły, więc zostały $6 - 2 = 4$ dwójki! A gdybyśmy w liczniku mieli mniej dwójek niż w mianowniku, np. $\frac{2^2}{2^5}$? Po skróceniu zostają trzy dwójki **w mianowniku**: $\frac{1}{2^3} = 2^{-3}$. A ze wzoru na odejmowanie wykładników: $2^{2 - 5} = 2^{-3}$!
+A gdybyśmy w liczniku mieli mniej dwójek niż w mianowniku, np. $\frac{2^2}{2^5}$? Po skróceniu zostają trzy dwójki **w mianowniku**: $\frac{1}{2^3} = 2^{-3}$. Ze wzoru na odejmowanie wykładników dostajemy dokładnie to samo: $2^{2 - 5} = 2^{-3}$!
 
 ```callout
 kind: definicja
 title: Dwa podstawowe prawa dla tej samej podstawy
-text: 'Dla każdej liczby $a \neq 0$ oraz dowolnych liczb całkowitych $m$ i $n$ (dodatnich, zera lub ujemnych!): **mnożenie** to $a^m \cdot a^n = a^{m + n}$ (dodajemy wykładniki, podstawę przepisujemy bez zmian), a **dzielenie** to $\frac{a^m}{a^n} = a^m : a^n = a^{m - n}$ (odejmujemy wykładnik mianownika od wykładnika licznika).'
+text: 'Dla każdej liczby $a \neq 0$ oraz dowolnych liczb całkowitych $m$ i $n$ (dodatnich, zera lub ujemnych!): **mnożenie** to $a^m \cdot a^n = a^{m + n}$ (dodajemy wykładniki, podstawę przepisujemy bez zmian), a **dzielenie** to $\frac{a^m}{a^n} = a^{m - n}$ (czyli $a^m : a^n = a^{m - n}$ – odejmujemy wykładnik mianownika od wykładnika licznika).'
 ```
 
-Pamiętaj też o **niewidzialnej jedynce** nad samotną liczbą: zapis $7 \cdot 7^4$ oznacza $7^1 \cdot 7^4 = 7^{1 + 4} = 7^5$ (a nie $7^4$!).
+Pamiętaj też o **niewidzialnej jedynce** nad samotną liczbą: zapis $7 \cdot 7^4$ oznacza $7^1 \cdot 7^4$, więc po dodaniu wykładników dostajemy $7^{1 + 4} = 7^5$ (a nie $7^4$!).
 
 ## Prawa te działają również dla wykładników ujemnych!
 
@@ -173,37 +188,74 @@ parts:
 
 Sprawdźmy najpierw mnożenie z ujemnym wykładnikiem:
 
-$$
-5^4 \cdot 5^{-6} = 5^{4 + (-6)} = 5^{-2} = \frac{1}{25}
-$$
-
-Czy na pewno tak jest? Sprawdźmy „na piechotę” bez wzoru: $5^4 \cdot 5^{-6} = 5^4 \cdot \frac{1}{5^6} = \frac{5^4}{5^6} = \frac{1}{5^2} = \frac{1}{25}$. Idealnie!
+```derivation
+title: 'Przykład 1 – Mnożenie potęg z ujemnym wykładnikiem'
+steps:
+  - label: 'Krok 1 – Iloczyn potęg o tej samej podstawie'
+    eq: '5^4 \cdot 5^{-6}'
+    op: 'Przepisujemy podstawę $5$ i dodajemy wykładniki ($4$ oraz $-6$)'
+    why: 'Prawo $a^m \cdot a^n = a^{m + n}$ działa identycznie także dla wykładników ujemnych.'
+  - eq: '5^{4 + (-6)}'
+    op: 'Obliczamy sumę w wykładniku ($4 + (-6) = -2$)'
+    why: 'Dodanie $-6$ do $4$ daje $-2$.'
+  - eq: '5^{-2}'
+    op: 'Zamieniamy potęgę o wykładniku ujemnym na odwrotność'
+    why: 'Wykładnik $-2$ oznacza odwrotność potęgi $5^2 = 25$.'
+  - label: 'Krok 2 – Wartość końcowa'
+    eq: '\frac{1}{5^2} = \frac{1}{25}'
+    note: 'Sprawdzenie bez wzoru: $5^4 \cdot \frac{1}{5^6} = \frac{5^4}{5^6}$, a po skróceniu czterech piątek zostaje $\frac{1}{5^2} = \frac{1}{25}$. Idealnie!'
+result: 'Iloczyn $5^4 \cdot 5^{-6}$ jest równy **$5^{-2}$**, czyli **$\frac{1}{25}$**.'
+```
 
 ### Uwaga na odejmowanie minusa przy dzieleniu!
 
-Oto miejsce, w którym najłatwiej o drobną pomyłkę ze znakiem. Policzmy:
+Oto miejsce, w którym najłatwiej o drobną pomyłkę ze znakiem. Zgodnie ze wzorem odejmujemy dolny wykładnik od górnego – a **odjęcie liczby ujemnej to dodanie liczby dodatniej**!
 
-$$
-\frac{2^3}{2^{-2}}
-$$
-
-Zgodnie ze wzorem odejmujemy dolny wykładnik ($-2$) od górnego ($3$). A **odjęcie liczby ujemnej to dodanie liczby dodatniej**!
-
-$$
-\frac{2^3}{2^{-2}} = 2^{3 - (-2)} = 2^{3 + 2} = 2^5 = 32
-$$
-
-Sprawdźmy bez wzoru, żeby mieć $100\%$ pewności:
-
-$$
-\frac{2^3}{2^{-2}} = \frac{8}{\frac{1}{4}} = 8 : \frac{1}{4} = 8 \cdot 4 = 32 = 2^5
-$$
+```derivation
+title: 'Przykład 2 – Dzielenie przez potęgę o ujemnym wykładniku'
+steps:
+  - label: 'Krok 1 – Iloraz potęg'
+    eq: '\frac{2^3}{2^{-2}}'
+    op: 'Odejmujemy wykładnik mianownika ($-2$) od wykładnika licznika ($3$) – z nawiasem!'
+    why: 'Nawias wokół $(-2)$ chroni przed zgubieniem jednego z minusów.'
+  - eq: '2^{3 - (-2)}'
+    op: 'Zamieniamy dwa minusy obok siebie na plus ($3 - (-2) = 3 + 2$)'
+    why: 'Odjęcie liczby ujemnej daje dodawanie.'
+  - eq: '2^{3 + 2}'
+    op: 'Obliczamy sumę w wykładniku i wartość potęgi'
+    why: 'Otrzymujemy $2^5$, czyli $32$.'
+  - label: 'Krok 2 – Wynik'
+    eq: '2^5 = 32'
+    op: 'Sprawdzamy wynik „na piechotę” bez wzoru na potęgi'
+    why: 'Warto zobaczyć, że zwykłe dzielenie ułamków daje identyczny rezultat.'
+  - label: 'Krok 3 – Sprawdzenie bez wzoru'
+    eq: '\frac{2^3}{2^{-2}} = \frac{8}{\frac{1}{4}}'
+    op: 'Zamieniamy dzielenie przez $\frac{1}{4}$ na mnożenie przez odwrotność ($4$)'
+    why: 'Dzielenie przez ułamek to mnożenie przez jego odwrotność: $8 : \frac{1}{4} = 8 \cdot 4$.'
+  - eq: '8 \cdot 4 = 32'
+    note: 'Ten sam wynik ($32 = 2^5$) – $100\%$ pewności!'
+result: 'Iloraz $\frac{2^3}{2^{-2}}$ wynosi **$2^5$**, czyli **$32$**.'
+```
 
 Zobacz jeszcze jeden przykład, gdzie oba wykładniki są ujemne:
 
-$$
-\frac{3^{-4}}{3^{-7}} = 3^{-4 - (-7)} = 3^{-4 + 7} = 3^3 = 27
-$$
+```derivation
+title: 'Przykład 3 – Dwa ujemne wykładniki w ułamku'
+steps:
+  - label: 'Krok 1 – Iloraz potęg'
+    eq: '\frac{3^{-4}}{3^{-7}}'
+    op: 'Odejmujemy dolny wykładnik ($-7$) od górnego ($-4$)'
+    why: 'Zapisujemy ujemny wykładnik mianownika w nawiasie, aby pilnować znaków.'
+  - eq: '3^{-4 - (-7)}'
+    op: 'Zamieniamy dwa minusy obok siebie na plus'
+    why: 'Zamiast $-(-7)$ pojawia się $+7$.'
+  - eq: '3^{-4 + 7}'
+    op: 'Obliczamy wykładnik ($-4 + 7 = 3$) i wartość potęgi'
+    why: 'Otrzymujemy $3^3$, czyli $27$.'
+  - label: 'Krok 2 – Wynik'
+    eq: '3^3 = 27'
+result: 'Iloraz $\frac{3^{-4}}{3^{-7}}$ wynosi **$3^3$**, czyli **$27$**.'
+```
 
 ```steps
 title: 'Bezpieczny schemat dzielenia potęg z minusami'
@@ -216,7 +268,7 @@ steps:
     text: 'Zamiast zgadywać znak w pamięci, napisz jawnie: $3^{-4 - (-7)}$.'
   - icon: ➕
     title: 'Krok 3: Zamień dwa minusy obok siebie na plus'
-    text: '$-4 - (-7) = -4 + 7 = 3$, więc wynik to $3^3 = 27$.'
+    text: 'Dwa minusy obok siebie dają plus: $-4 - (-7)$ zamienia się w $-4 + 7 = 3$, więc wynik to $3^3 = 27$.'
 done: Ten jeden nawias przy minusie ratuje przed niemal każdym błędem!
 ```
 
@@ -278,14 +330,33 @@ Te dwa prawa dotyczą **wyłącznie mnożenia i dzielenia**! Przy dodawaniu i od
 
 | błąd (NIE WOLNO!) | sprawdzenie na małych liczbach | jak zrobić poprawnie? |
 |---|---|---|
-| $2^3 \cdot 2^4 \stackrel{?}{=} 4^7$ | $8 \cdot 16 = 128$, ale $4^7 = 16\,384$ | podstawę przepisujemy: $2^3 \cdot 2^4 = 2^7 = 128$ |
-| $\frac{4^6}{4^2} \stackrel{?}{=} 4^3$ | $4096 : 16 = 256 = 4^4$, ale $4^3 = 64$ | wykładniki odejmujemy (nie dzielimy!): $4^{6 - 2} = 4^4$ |
+| $2^3 \cdot 2^4 \stackrel{?}{=} 4^7$ | $8 \cdot 16 = 128$, ale $4^7 = 16\,384$ | podstawę przepisujemy: $2^3 \cdot 2^4 = 2^7$ (czyli $128$) |
+| $\frac{4^6}{4^2} \stackrel{?}{=} 4^3$ | $4096 : 16 = 256$ (czyli $4^4$), ale $4^3 = 64$ | wykładniki odejmujemy (nie dzielimy!): $4^{6 - 2} = 4^4$ |
 | $2^3 + 2^4 \stackrel{?}{=} 2^7$ | $8 + 16 = 24$, ale $2^7 = 128$ | po prostu policz wartości i dodaj: $8 + 16 = 24$ |
 
 ```callout
 kind: wskazowka
 title: Sprytny wyjątek przy dodawaniu IDENTYCZNYCH potęg!
-text: 'Co prawda $2^3 + 2^4$ nie da się zapisać jako jednej potęgi dwójki, ale sumę **dwóch identycznych potęg dwójki** już tak! Policz sztuki: $2^3 + 2^3 = 2 \cdot 2^3 = 2^1 \cdot 2^3 = 2^4$ ($8 + 8 = 16$). A suma trzech identycznych potęg trójki? $3^5 + 3^5 + 3^5 = 3 \cdot 3^5 = 3^6$!'
+text: |-
+  Co prawda $2^3 + 2^4$ nie da się zapisać jako jednej potęgi dwójki, ale sumę **dwóch identycznych potęg dwójki** już tak – wystarczy policzyć sztuki!
+
+  $$
+  2^3 + 2^3 = 2 \cdot 2^3
+  $$
+
+  $$
+  2^1 \cdot 2^3 = 2^4 \quad (8 + 8 = 16)
+  $$
+
+  A suma trzech identycznych potęg trójki? Mamy trzy sztuki $3^5$:
+
+  $$
+  3^5 + 3^5 + 3^5 = 3 \cdot 3^5
+  $$
+
+  $$
+  3^1 \cdot 3^5 = 3^6
+  $$
 ```
 
 ## Poćwicz mnożenie i dzielenie potęg
@@ -304,14 +375,49 @@ pairs:
 title: 'Zadanie 1: Ułamek z wykładnikiem ujemnym w liczniku'
 prompt: 'Zapisz wyrażenie $\frac{3^5 \cdot 3^{-2}}{3^5}$ w postaci jednej potęgi liczby $3$, a następnie oblicz jego wartość.'
 hint: 'Najpierw uprość licznik przez dodanie wykładników ($5 + (-2)$), a potem odejmij wykładnik mianownika (albo zauważ, że $3^5$ skraca się od razu z $3^5$!).'
-answer: 'Licznik: $3^{5 + (-2)} = 3^3$. Całość: $\frac{3^3}{3^5} = 3^{3 - 5} = 3^{-2} = \frac{1}{9}$. (Jeszcze szybciej: skracamy $3^5$ z $3^5$ i od razu zostaje $3^{-2} = \frac{1}{9}$!)'
+steps:
+  - label: 'Krok 1 – Wyrażenie początkowe'
+    eq: '\frac{3^5 \cdot 3^{-2}}{3^5}'
+    op: 'Upraszczamy licznik, dodając wykładniki ($5 + (-2) = 3$)'
+    why: 'W liczniku mnożymy dwie potęgi o tej samej podstawie $3$.'
+  - eq: '\frac{3^3}{3^5}'
+    op: 'Dzielimy potęgi, odejmując wykładnik mianownika od wykładnika licznika'
+    why: 'Przy dzieleniu potęg o tej samej podstawie wykładniki odejmujemy.'
+  - eq: '3^{3 - 5}'
+    op: 'Obliczamy wykładnik ($3 - 5 = -2$)'
+    why: 'Dostajemy zapis w postaci jednej potęgi liczby $3$.'
+  - label: 'Krok 2 – Jedna potęga liczby 3'
+    eq: '3^{-2}'
+    op: 'Obliczamy wartość potęgi o ujemnym wykładniku'
+    why: 'Wykładnik $-2$ oznacza odwrotność kwadratu: $\frac{1}{3^2}$.'
+  - label: 'Krok 3 – Wartość wyrażenia'
+    eq: '\frac{1}{3^2} = \frac{1}{9}'
+    note: 'Szybszy sposób: w ułamku początkowym skracamy od razu $3^5$ z $3^5$ i zostaje $3^{-2} = \frac{1}{9}$!'
+result: 'Wyrażenie ma postać **$3^{-2}$**, a jego wartość wynosi **$\frac{1}{9}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Ułamek z dwoma wykładnikami ujemnymi'
 prompt: 'Zapisz w postaci jednej potęgi piątki i oblicz: $\frac{5^{-2} \cdot 5^6}{5^{-1} \cdot 5^3}$.'
 hint: 'Osobno dodaj wykładniki w liczniku i osobno w mianowniku, a na końcu odejmij wynik z dołu od wyniku z góry.'
-answer: 'Licznik: $5^{-2 + 6} = 5^4$. Mianownik: $5^{-1 + 3} = 5^2$. Dzielimy: $\frac{5^4}{5^2} = 5^{4 - 2} = 5^2 = 25$.'
+steps:
+  - label: 'Krok 1 – Wyrażenie początkowe'
+    eq: '\frac{5^{-2} \cdot 5^6}{5^{-1} \cdot 5^3}'
+    op: 'Dodajemy wykładniki osobno w liczniku i osobno w mianowniku'
+    why: 'Kreska ułamkowa oddziela licznik i mianownik, a w obu mnożymy potęgi piątki.'
+  - eq: '\frac{5^{-2 + 6}}{5^{-1 + 3}}'
+    op: 'Obliczamy wykładniki ($-2 + 6 = 4$ oraz $-1 + 3 = 2$)'
+    why: 'Otrzymujemy prosty iloraz dwóch potęg piątki.'
+  - label: 'Krok 2 – Uproszczony ułamek'
+    eq: '\frac{5^4}{5^2}'
+    op: 'Odejmujemy wykładnik mianownika od wykładnika licznika ($4 - 2$)'
+    why: 'Dzielenie potęg o tej samej podstawie to odejmowanie ich wykładników.'
+  - eq: '5^{4 - 2}'
+    op: 'Zapisujemy wynik jako jedną potęgę i obliczamy jej wartość'
+    why: 'Mamy $5^2$, czyli $5 \cdot 5 = 25$.'
+  - label: 'Krok 3 – Wynik końcowy'
+    eq: '5^2 = 25'
+result: 'Wyrażenie ma postać **$5^2$**, a jego wartość to **$25$**.'
 ```
 
 ## Sprawdź się
@@ -334,21 +440,45 @@ questions:
       - text: '$7^6$'
         correct: true
       - text: '$7^2$'
-        feedback: 'Uwaga na odejmowanie liczby ujemnej! $4 - (-2) = 4 + 2 = 6$, a nie $4 - 2 = 2$.'
+        feedback: 'Uwaga na odejmowanie liczby ujemnej! Zapis $4 - (-2)$ zamienia się w $4 + 2 = 6$, a nie $4 - 2 = 2$.'
       - text: '$7^{-2}$'
         feedback: 'Nie dzielimy wykładników ($4 : (-2)$)! Odejmujemy dolny wykładnik od górnego: $4 - (-2) = 6$.'
       - text: '$7^{-6}$'
-        feedback: 'Zapisz dokładnie znak: $7^{4 - (-2)} = 7^{4 + 2} = 7^6$.'
+        feedback: 'Zapisz dokładnie znak: $4 - (-2)$ daje $4 + 2 = 6$, więc wynik to $7^6$.'
+    explanation: |
+      Odejmujemy dolny wykładnik ($-2$) od górnego ($4$):
+
+      $$
+      \frac{7^4}{7^{-2}} = 7^{4 - (-2)}
+      $$
+
+      Dwa minusy dają plus ($4 + 2 = 6$):
+
+      $$
+      7^{4 + 2} = 7^6
+      $$
   - question: 'Ile wynosi wartość wyrażenia $5^3 \cdot 5^{-5}$?'
     options:
       - text: '$\frac{1}{25}$'
         correct: true
       - text: '$25$'
-        feedback: 'Dodaj wykładniki ze znakami: $3 + (-5) = -2$, a $5^{-2} = \frac{1}{5^2} = \frac{1}{25}$.'
+        feedback: 'Dodaj wykładniki ze znakami: $3 + (-5) = -2$. Potęga $5^{-2}$ to odwrotność $5^2$, czyli $\frac{1}{25}$.'
       - text: '$-25$'
         feedback: 'Wykładnik wychodzi $-2$, ale minus w wykładniku odwraca liczbę zamiast zmieniać jej znak: $5^{-2} = \frac{1}{25}$.'
       - text: '$\frac{1}{125}$'
         feedback: 'Sprawdź dodawanie wykładników: $3 + (-5) = -2$, więc $5^{-2} = \frac{1}{25}$ (nie $\frac{1}{125}$).'
+    explanation: |
+      Dodajemy wykładniki przy podstawie $5$:
+
+      $$
+      5^3 \cdot 5^{-5} = 5^{3 + (-5)}
+      $$
+
+      Otrzymujemy $5^{-2}$, czyli odwrotność kwadratu piątki:
+
+      $$
+      5^{-2} = \frac{1}{25}
+      $$
   - question: 'Dla $a \neq 0$ wyrażenie $a \cdot a^6 : a^2$ jest równe:'
     options:
       - text: '$a^5$'
@@ -359,22 +489,46 @@ questions:
         feedback: 'W dzieleniu odejmujemy wykładnik ($7 - 2 = 5$), a nie dzielimy przez $2$!'
       - text: '$a^9$'
         feedback: 'Przy dzieleniu przez $a^2$ wykładnik $2$ odejmujemy, a nie dodajemy: $1 + 6 - 2 = 5$.'
+    explanation: |
+      Zapisujemy niewidzialną jedynkę przy pierwszym czynniku ($a = a^1$) i mnożymy:
+
+      $$
+      a^1 \cdot a^6 = a^7
+      $$
+
+      Następnie dzielimy przez $a^2$, odejmując wykładniki:
+
+      $$
+      a^7 : a^2 = a^5
+      $$
   - question: 'Która z poniższych równości jest PRAWDZIWA?'
     options:
       - text: '$2^4 + 2^4 = 2^5$'
         correct: true
       - text: '$3^2 + 3^2 = 3^4$'
-        feedback: 'Sprawdź na liczbach: $3^2 + 3^2 = 9 + 9 = 18$, podczas gdy $3^4 = 81$. Przy dodawaniu nie dodajemy wykładników!'
+        feedback: 'Sprawdź na liczbach: $3^2$ to $9$, więc $9 + 9 = 18$, podczas gdy $3^4 = 81$. Przy dodawaniu nie dodajemy wykładników!'
       - text: '$5^3 \cdot 5^2 = 25^5$'
         feedback: 'Przy mnożeniu potęg o tej samej podstawie podstawę przepisujemy: $5^3 \cdot 5^2 = 5^5$ (nie $25^5$).'
       - text: '$\frac{4^6}{4^2} = 4^3$'
         feedback: 'Przy dzieleniu odejmujemy wykładniki ($6 - 2 = 4$), nie dzielimy ich ($6 : 2 = 3$). Poprawnie to $4^4$.'
+    explanation: |
+      Dwie identyczne sztuki $2^4$ zapisujemy jako iloczyn przez $2$:
+
+      $$
+      2^4 + 2^4 = 2 \cdot 2^4
+      $$
+
+      Dodajemy wykładniki ($2 = 2^1$):
+
+      $$
+      2^1 \cdot 2^4 = 2^5
+      $$
 ```
 
 ## Podsumowanie
 
 - **Mnożenie potęg o tej samej podstawie:** podstawę przepisujemy, a wykładniki **dodajemy** ($a^m \cdot a^n = a^{m + n}$).
 - **Dzielenie potęg o tej samej podstawie:** podstawę przepisujemy, a wykładniki **odejmujemy** ($\frac{a^m}{a^n} = a^{m - n}$).
-- Obie reguły działają identycznie dla wykładników ujemnych – pilnuj tylko nawiasu przy odejmowaniu minusa ($\frac{2^3}{2^{-2}} = 2^{3 - (-2)} = 2^5$).
+- Obie reguły działają identycznie dla wykładników ujemnych – pilnuj tylko nawiasu przy odejmowaniu minusa (np. $\frac{2^3}{2^{-2}} = 2^{3 - (-2)}$, czyli $2^5$).
 - Samotna liczba $a$ ma ukryty wykładnik $1$: $a = a^1$.
-- Reguły te **nie działają przy dodawaniu i odejmowaniu** potęg (wyjątkiem jest zliczanie identycznych składników, np. $2^4 + 2^4 = 2 \cdot 2^4 = 2^5$).
+- Reguły te **nie działają przy dodawaniu i odejmowaniu** potęg (wyjątkiem jest zliczanie identycznych składników, np. dwie sztuki $2^4$ dają $2 \cdot 2^4 = 2^5$).

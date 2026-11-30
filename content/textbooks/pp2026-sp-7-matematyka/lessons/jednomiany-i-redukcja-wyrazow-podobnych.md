@@ -84,20 +84,25 @@ W zapisie jednomianu NIE ma dodawania ani odejmowania między wyrazami (minus mo
 
 Zobacz krok po kroku, jak porządkujemy „rozrzucony” jednomian:
 
-```steps
-title: Porządkowanie jednomianu w trzech ruchach
+```derivation
+title: 'Porządkowanie jednomianu w trzech ruchach'
 steps:
-  - icon: '1️⃣'
-    title: 'Pomnóż wszystkie czynniki liczbowe i ustaw wynik na początku'
-    text: 'W jednomianie $3 \cdot x \cdot (-2) \cdot y \cdot x$ mnożymy liczby: $3 \cdot (-2) = -6$. To nasz współczynnik liczbowy.'
-  - icon: '2️⃣'
-    title: 'Połącz jednakowe litery w potęgi'
-    text: 'Litera $x$ pojawia się dwa razy w mnożeniu: $x \cdot x = x^2$. Litera $y$ pojawia się raz.'
-  - icon: '3️⃣'
-    title: 'Ustaw litery w kolejności alfabetycznej'
-    text: 'Ostateczna postać uporządkowana to **$-6x^2 y$**. Podobnie: $b \cdot 4 \cdot a \cdot (-3) \cdot b = -12ab^2$, a $(-x) \cdot (-5) \cdot x^2 = 5x^3$.'
-done: Umiem porządkować jednomiany!
+  - label: 'Krok 1 – Jednomian przed uporządkowaniem'
+    eq: '3 \cdot x \cdot (-2) \cdot y \cdot x'
+    op: 'Ustawiamy wszystkie czynniki liczbowe na początku i litery alfabetycznie'
+    why: 'Mnożenie jest przemienne, więc możemy bezpiecznie przestawić czynniki w wygodnej kolejności.'
+  - label: 'Krok 2 – Mnożenie liczb'
+    eq: '3 \cdot (-2) \cdot x \cdot x \cdot y'
+    op: 'Obliczamy iloczyn liczb ($3 \cdot (-2) = -6$) i łączymy $x \cdot x$ w potęgę $x^2$'
+    why: 'Jednomian uporządkowany ma dokładnie jeden współczynnik liczbowy z przodu oraz potęgi zamiast powtarzania liter.'
+  - label: 'Krok 3 – Postać uporządkowana'
+    eq: '-6x^2 y'
+result: 'Współczynnik liczbowy wynosi **$-6$**, a uporządkowana postać jednomianu to **$-6x^2 y$**.'
 ```
+
+Podobnie porządkujemy kolejne przykłady:
+- $b \cdot 4 \cdot a \cdot (-3) \cdot b = -12ab^2$,
+- $(-x) \cdot (-5) \cdot x^2 = 5x^3$.
 
 ```callout
 kind: wskazowka
@@ -169,19 +174,26 @@ parts:
 
 **Redukcja wyrazów podobnych** polega na tym, że dla każdej grupy wyrazów podobnych dodajemy lub odejmujemy **wyłącznie ich współczynniki liczbowe**, a część literową przepisujemy bez żadnych zmian!
 
-Prześledź przykład z podkreślaniem różnych rodzin wyrazów podobnych:
-$$
-5x^2 - 2x + 3 - 4x^2 + 7x - 8
-$$
-Zbieramy osobno każdą rodzinę (pamiętając, że **znak stojący przed wyrazem należy do tego wyrazu**!):
-- rodzina $x^2$: $5x^2 - 4x^2 = 1x^2 = x^2$,
-- rodzina $x$: $-2x + 7x = +5x$,
-- wyrazy wolne (same liczby): $+3 - 8 = -5$.
-
-Ostateczny wynik po redukcji:
-$$
-x^2 + 5x - 5
-$$
+```derivation
+title: 'Przykład – Redukcja wyrazów podobnych krok po kroku'
+intro: 'Pamiętaj, że **znak stojący przed wyrazem należy zawsze do tego wyrazu**!'
+steps:
+  - label: 'Krok 1 – Suma początkowa'
+    eq: '5x^2 - 2x + 3 - 4x^2 + 7x - 8'
+    op: 'Zbieramy osobno każdą rodzinę wyrazów podobnych'
+    why: 'Osobno grupujemy rodzinę $x^2$, rodzinę $x$ oraz wyrazy wolne (same liczby).'
+  - label: 'Krok 2 – Podział na trzy rodziny'
+    eq: '(5x^2 - 4x^2) + (-2x + 7x) + (3 - 8)'
+    op: 'Dodajemy lub odejmujemy same współczynniki w każdej grupie'
+    why: 'Mamy $5 - 4 = 1$ (przy $x^2$), $-2 + 7 = 5$ (przy $x$) oraz $3 - 8 = -5$; część literowa nie ulega zmianie.'
+  - label: 'Krok 3 – Wynik z niewidzialną jedynką'
+    eq: '1x^2 + 5x - 5'
+    op: 'Pomijamy współczynnik $1$ przed $x^2$'
+    why: 'W zapisie algebraicznym zamiast $1x^2$ piszemy krótko $x^2$.'
+  - label: 'Krok 4 – Postać końcowa'
+    eq: 'x^2 + 5x - 5'
+result: 'Po redukcji wyrazów podobnych otrzymujemy **$x^2 + 5x - 5$**.'
+```
 
 A gdy dwa wyrazy mają przeciwne współczynniki, np. $+4a$ i $-4a$, to znoszą się do zera ($4a - 4a = 0$) i znikają z zapisu!
 
@@ -190,10 +202,16 @@ kind: uwaga
 title: 'Najczęstszy błąd: $2x + 3x$ kontra $2x \cdot 3x$!'
 text: |-
   Przy **dodawaniu** wyrazów podobnych potęga się NIE zmienia:
-  $$2x + 3x = 5x \qquad (\text{a NIE } 5x^2!)$$
+
+  $$
+  2x + 3x = 5x \qquad (\text{a NIE } 5x^2!)
+  $$
 
   Potęga rośnie dopiero przy **mnożeniu** jednomianów:
-  $$2x \cdot 3x = 6x^2$$
+
+  $$
+  2x \cdot 3x = 6x^2
+  $$
 ```
 
 ## Ćwiczenia praktyczne
@@ -213,14 +231,76 @@ pairs:
 title: Zadanie 1 – porządkowanie jednomianów
 prompt: 'Zapisz każdy jednomian w postaci uporządkowanej i podaj jego współczynnik liczbowy: a) $2x \cdot (-4y) \cdot x$, b) $(-3a) \cdot (-2b) \cdot a^2$, c) $5 \cdot b \cdot (-a) \cdot 2b$.'
 hint: 'Najpierw pomnóż wszystkie liczby (uważaj na znaki minus!), potem połącz takie same litery w potęgi i ustaw litery alfabetycznie.'
-answer: 'a) **$-8x^2 y$**, współczynnik liczbowy: $-8$. b) **$6a^3 b$**, współczynnik liczbowy: $6$. c) **$-10ab^2$**, współczynnik liczbowy: $-10$.'
+steps:
+  - label: 'Podpunkt a – Jednomian początkowy'
+    eq: '2x \cdot (-4y) \cdot x'
+    op: 'Ustawiamy liczby na początku, a litery alfabetycznie'
+    why: 'Oddzielamy część liczbową od literowej, żeby łatwiej wykonać mnożenie.'
+  - eq: '2 \cdot (-4) \cdot x \cdot x \cdot y'
+    op: 'Mnożymy $2 \cdot (-4) = -8$ oraz łączymy $x \cdot x = x^2$'
+    why: 'Zostaje jeden współczynnik liczbowy i litery w kolejności alfabetycznej.'
+  - label: 'Podpunkt a – Wynik'
+    eq: '-8x^2 y'
+    note: 'Współczynnik liczbowy wynosi **$-8$**.'
+  - label: 'Podpunkt b – Jednomian początkowy'
+    eq: '(-3a) \cdot (-2b) \cdot a^2'
+    op: 'Grupujemy liczby z przodu, a jednakowe litery obok siebie'
+    why: 'Dwa minusy w iloczynie dadzą liczbę dodatnią.'
+  - eq: '(-3) \cdot (-2) \cdot a \cdot a^2 \cdot b'
+    op: 'Obliczamy $(-3) \cdot (-2) = 6$ oraz $a \cdot a^2 = a^3$'
+    why: 'Jedno $a$ razy $a^2$ daje trzy czynniki $a$, czyli $a^3$.'
+  - label: 'Podpunkt b – Wynik'
+    eq: '6a^3 b'
+    note: 'Współczynnik liczbowy wynosi **$6$**.'
+  - label: 'Podpunkt c – Jednomian początkowy'
+    eq: '5 \cdot b \cdot (-a) \cdot 2b'
+    op: 'Zbieramy wszystkie czynniki liczbowe ($5$, $-1$ i $2$) na początku'
+    why: 'Przed literą $a$ stoi niewidzialny czynnik $-1$, który zmienia znak całego iloczynu.'
+  - eq: '5 \cdot (-1) \cdot 2 \cdot a \cdot b \cdot b'
+    op: 'Mnożymy liczby ($-10$) i zapisujemy $b \cdot b = b^2$'
+    why: 'Ustawiamy litery w kolejności alfabetycznej ($a$, potem $b^2$).'
+  - label: 'Podpunkt c – Wynik'
+    eq: '-10ab^2'
+    note: 'Współczynnik liczbowy wynosi **$-10$**.'
+result: 'a) **$-8x^2 y$** (współczynnik $-8$), b) **$6a^3 b$** (współczynnik $6$), c) **$-10ab^2$** (współczynnik $-10$).'
 ```
 
 ```reveal
 title: Zadanie 2 – redukcja wyrazów podobnych
 prompt: 'Zredukuj wyrazy podobne w każdej sumie algebraicznej: a) $7x - 3y - 2x + 8y$, b) $4a^2 - 5a + 2 - a^2 + 5a - 9$, c) $3xy + 2x^2 - 5yx + x^2$.'
 hint: 'W b) zwróć uwagę na wyrazy $-5a$ i $+5a$. W c) pamiętaj, że $yx$ po uporządkowaniu to $xy$!'
-answer: 'a) $(7x - 2x) + (-3y + 8y) = \mathbf{5x + 5y}$. b) $(4a^2 - a^2) + (-5a + 5a) + (2 - 9) = \mathbf{3a^2 - 7}$. c) $(2x^2 + x^2) + (3xy - 5xy) = \mathbf{3x^2 - 2xy}$.'
+steps:
+  - label: 'Podpunkt a – Suma początkowa'
+    eq: '7x - 3y - 2x + 8y'
+    op: 'Grupujemy wyrazy z $x$ oraz wyrazy z $y$'
+    why: 'Możemy łączyć tylko wyrazy o identycznej części literowej.'
+  - eq: '(7x - 2x) + (-3y + 8y)'
+    op: 'Redukujemy współczynniki ($7 - 2 = 5$ oraz $-3 + 8 = 5$)'
+    why: 'Część literową $x$ i $y$ przepisujemy bez zmian.'
+  - label: 'Podpunkt a – Wynik'
+    eq: '5x + 5y'
+  - label: 'Podpunkt b – Suma początkowa'
+    eq: '4a^2 - 5a + 2 - a^2 + 5a - 9'
+    op: 'Dzielimy sumę na trzy rodziny: $a^2$, $a$ oraz liczby'
+    why: 'Każdy wyraz zabiera znak stojący przed nim.'
+  - eq: '(4a^2 - a^2) + (-5a + 5a) + (2 - 9)'
+    op: 'Dodajemy współczynniki w każdej rodzinie'
+    why: 'Wyrazy $-5a$ i $+5a$ są przeciwne, więc znoszą się do zera; $4 - 1 = 3$ oraz $2 - 9 = -7$.'
+  - label: 'Podpunkt b – Wynik'
+    eq: '3a^2 - 7'
+  - label: 'Podpunkt c – Suma początkowa'
+    eq: '3xy + 2x^2 - 5yx + x^2'
+    op: 'Porządkujemy jednomian $-5yx$ do postaci $-5xy$'
+    why: 'Dzięki kolejności alfabetycznej od razu widać, że $3xy$ i $-5xy$ są wyrazami podobnymi.'
+  - eq: '3xy + 2x^2 - 5xy + x^2'
+    op: 'Grupujemy rodzinę $x^2$ oraz rodzinę $xy$'
+    why: 'Warto zapisać najpierw wyższą potęgę $x^2$, a potem wyrazy $xy$.'
+  - eq: '(2x^2 + x^2) + (3xy - 5xy)'
+    op: 'Redukujemy współczynniki ($2 + 1 = 3$ oraz $3 - 5 = -2$)'
+    why: 'Pamiętamy o niewidzialnej jedynce przy $x^2$.'
+  - label: 'Podpunkt c – Wynik'
+    eq: '3x^2 - 2xy'
+result: 'Wyniki redukcji: a) **$5x + 5y$**, b) **$3a^2 - 7$**, c) **$3x^2 - 2xy$**.'
 ```
 
 ## Sprawdź się
@@ -245,9 +325,21 @@ questions:
       - text: '$-6x^3 y$'
         feedback: 'Sprawdź znaki czynników liczbowych: $(-2) \cdot 3 \cdot (-1) = +6$, bo dwa minusy dają plus!'
       - text: '$6x^2 y$'
-        feedback: 'Sprawdź potęgę zmiennej $x$: $x \cdot x^2 = x^1 \cdot x^2 = x^3$!'
+        feedback: 'Sprawdź potęgę zmiennej $x$: jedno $x$ razy $x^2$ to razem trzy czynniki $x$, czyli $x^3$!'
       - text: '$5x^3 y$'
         feedback: 'Czynniki liczbowe mnożymy ($2 \cdot 3 = 6$), a nie dodajemy!'
+    explanation: |
+      Grupujemy osobno czynniki liczbowe i literowe:
+
+      $$
+      (-2) \cdot 3 \cdot (-1) \cdot x \cdot x^2 \cdot y
+      $$
+
+      Dwa minusy dają plus ($+6$), a $x \cdot x^2 = x^3$:
+
+      $$
+      6x^3 y
+      $$
   - question: 'Jaki jest wynik redukcji sumy algebraicznej $4x + 2x^2 - 7x + x^2$?'
     options:
       - text: '$3x^2 - 3x$'
@@ -258,6 +350,18 @@ questions:
         feedback: 'Pamiętaj o niewidzialnej jedynce przed ostatnim $x^2$: $2x^2 + 1x^2 = 3x^2$!'
       - text: '$3x^4 - 3x^2$'
         feedback: 'Przy dodawaniu i odejmowaniu wyrazów podobnych potęgi się NIE zmieniają!'
+    explanation: |
+      Zbieramy osobno wyrazy z $x^2$ i osobno wyrazy z $x$:
+
+      $$
+      (2x^2 + x^2) + (4x - 7x)
+      $$
+
+      Dodajemy współczynniki w obu rodzinach:
+
+      $$
+      3x^2 - 3x
+      $$
   - question: 'Ile wynosi wynik działania $5a - 2b - 5a + 6b$?'
     options:
       - text: '$4b$'
@@ -268,6 +372,18 @@ questions:
         feedback: 'Zwróć uwagę na minus przed drugim $5a$: mamy $5a - 5a = 0$.'
       - text: '$-8b$'
         feedback: 'Sprawdź wyrazy z $b$: $-2b + 6b = +4b$ (a nie $-8b$).'
+    explanation: |
+      Grupujemy wyrazy podobne rodzinami:
+
+      $$
+      (5a - 5a) + (-2b + 6b)
+      $$
+
+      Wyrazy z $a$ znoszą się do zera, a z rodziny $b$ zostaje:
+
+      $$
+      4b
+      $$
   - question: 'Czym różnią się wyniki wyrażeń $3x + 3x$ oraz $3x \cdot 3x$?'
     options:
       - text: '$3x + 3x = 6x$, natomiast $3x \cdot 3x = 9x^2$'

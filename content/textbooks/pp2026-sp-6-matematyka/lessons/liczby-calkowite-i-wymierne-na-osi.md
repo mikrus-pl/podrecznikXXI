@@ -69,8 +69,7 @@ parts:
     name: Biały punkt
     text: 'Druga liczba do porównania: $-\frac{3}{4} = -0{,}75$.'
 ```
-- Zamieńmy oba ułamki na ćwiartki (albo na zapis dziesiętny):
-  $$-\frac{1}{2} = -\frac{2}{4} = -0{,}5 \qquad \text{oraz} \qquad -\frac{3}{4} = -0{,}75$$
+- Zamieńmy $-\frac{1}{2}$ na ćwiartki: $-\frac{1}{2} = -\frac{2}{4}$, co w zapisie dziesiętnym wynosi $-0{,}5$. Drugi ułamek to $-\frac{3}{4} = -0{,}75$.
 - Od zera w lewo do $-\frac{1}{2}$ robimy tylko **dwa** kroki po ćwiartce, a do $-\frac{3}{4}$ musimy zejść aż **trzy** kroki w lewo – głębiej w stronę mrozu!
 - Pomyśl o temperaturze: przy $-0{,}5\ ^\circ\text{C}$ jest cieplej niż przy $-0{,}75\ ^\circ\text{C}$. Pomyśl o pieniądzach: dług $50\ \text{gr}$ to lepsza sytuacja niż dług $75\ \text{gr}$.
 
@@ -93,19 +92,71 @@ text: |
 Dodawanie i odejmowanie liczb ze znakami staje się dziecinnie proste, gdy zamiast suchych regułek wyobrazisz sobie **temperaturę** (ocieplenie = w prawo, ochłodzenie = w lewo) albo **saldo konta** (plus = gotówka, minus = dług).
 
 1. **Dodawanie liczb o tym samym znaku** (dwa ochłodzenia albo dwa długi sumują się):
-   $$-2{,}4 + (-1{,}6) = -4$$
-   $$-\frac{2}{5} + \left(-\frac{1}{5}\right) = -\frac{3}{5}$$
+
+   $$
+   -2{,}4 + (-1{,}6) = -4
+   $$
+
+   $$
+   -\frac{2}{5} + \left(-\frac{1}{5}\right) = -\frac{3}{5}
+   $$
+
 2. **Dodawanie liczb o różnych znakach** (wygrywa silniejsza strona, a wynik to różnica odległości od zera):
    - W Zakopanem było $-6{,}5\ ^\circ\text{C}$ i ociepliło się o $8\ ^\circ\text{C}$: najpierw $6{,}5$ stopnia zużywasz na dojście do zera, a zostaje $1{,}5$ stopnia na plusie!
-     $$-6{,}5 + 8 = 1{,}5$$
-   - Z ułamkami zwykłymi (sprowadzamy do wspólnego mianownika):
-     $$\frac{1}{2} + \left(-\frac{3}{4}\right) = \frac{2}{4} + \left(-\frac{3}{4}\right) = -\frac{1}{4}$$
+
+     $$
+     -6{,}5 + 8 = 1{,}5
+     $$
+
+   - Z ułamkami zwykłymi sprowadzamy najpierw ułamki do wspólnego mianownika (zobacz przykład 1 poniżej).
 3. **Odejmowanie to dodanie liczby przeciwnej** – szczególnie ważne przy **dwóch minusach obok siebie**!
-   Dlaczego $3 - (-5) = 3 + 5 = 8$?
+   Dlaczego $3 - (-5)$ daje tyle samo co $3 + 5$, czyli $8$?
    Wyobraź sobie, że masz na koncie w grze $3$ punkty, a w zapisie kary widnieje $-5$ punktów. Jeśli sędzia **odejmie (anuluje)** karę $-5$, Twój wynik **rośnie** o $5$ punktów!
-   Tak samo przy ułamkach:
-   $$-1{,}2 - (-0{,}7) = -1{,}2 + 0{,}7 = -0{,}5$$
-   $$-\frac{1}{3} - \frac{1}{6} = -\frac{2}{6} + \left(-\frac{1}{6}\right) = -\frac{3}{6} = -\frac{1}{2}$$
+
+```derivation
+title: 'Przykład 1 – Dodawanie ułamków o różnych znakach'
+intro: 'Obliczmy sumę $\frac{1}{2} + \left(-\frac{3}{4}\right)$ krok po kroku.'
+steps:
+  - label: 'Krok 1 – Zapis działania'
+    eq: '\frac{1}{2} + \left(-\frac{3}{4}\right)'
+    op: 'Sprowadzamy ułamki do wspólnego mianownika $4$'
+    why: 'Aby dodać ułamki zwykłe, musimy zapisać je w takich samych częściach: $\frac{1}{2} = \frac{2}{4}$.'
+  - label: 'Krok 2 – Wspólny mianownik'
+    eq: '\frac{2}{4} + \left(-\frac{3}{4}\right)'
+    op: 'Dodajemy liczniki $2 + (-3)$ przy mianowniku $4$'
+    why: 'Wygrywa minus (bo $3 > 2$), a różnica odległości od zera wynosi $3 - 2 = 1$.'
+  - label: 'Krok 3 – Wynik'
+    eq: '-\frac{1}{4}'
+result: 'Suma wynosi **$-\frac{1}{4}$**.'
+```
+
+```derivation
+title: 'Przykład 2 – Odejmowanie liczb ujemnych i ułamków'
+intro: 'Zastosujmy zasadę zamiany odejmowania na dodawanie liczby przeciwnej w dwóch przykładach.'
+steps:
+  - label: 'Część A – Dwa minusy przy ułamkach dziesiętnych'
+    eq: '-1{,}2 - (-0{,}7)'
+    op: 'Zamieniamy odejmowanie liczby ujemnej na dodawanie'
+    why: 'Anulowanie długu $-0{,}7$ działa tak samo jak dodanie $+0{,}7$.'
+  - eq: '-1{,}2 + 0{,}7'
+    op: 'Ustalamy znak i obliczamy różnicę $1{,}2 - 0{,}7$'
+    why: 'Ponieważ $1{,}2 > 0{,}7$, wynik jest ujemny.'
+  - eq: '-0{,}5'
+    op: 'Przechodzimy do części B – odejmowanie ułamków zwykłych'
+    why: 'W drugim przykładzie obie części przesuwają nas w lewo po stronie minusów.'
+  - label: 'Część B – Ułamki zwykłe po tej samej stronie zera'
+    eq: '-\frac{1}{3} - \frac{1}{6}'
+    op: 'Sprowadzamy ułamki do wspólnego mianownika $6$'
+    why: 'Rozszerzamy $-\frac{1}{3}$ przez $2$, aby dostać $-\frac{2}{6}$.'
+  - eq: '-\frac{2}{6} + \left(-\frac{1}{6}\right)'
+    op: 'Dodajemy liczniki o tym samym znaku ($-2 + (-1) = -3$)'
+    why: 'Łączymy dwa kroki w lewo na osi liczbowej.'
+  - eq: '-\frac{3}{6}'
+    op: 'Skracamy ułamek przez $3$'
+    why: 'Dzielimy licznik i mianownik przez $3$, żeby otrzymać najprostszą postać.'
+  - eq: '-\frac{1}{2}'
+result: 'Wyniki to odpowiednio **$-0{,}5$** oraz **$-\frac{1}{2}$**.'
+```
 
 ```callout
 kind: zapamietaj
@@ -117,7 +168,7 @@ text: |
 
 ## Mnożenie i dzielenie ze znakami – skąd bierze się reguła?
 
-Łatwo zrozumieć, że $3 \cdot (-2) = (-2) + (-2) + (-2) = -6$ (trzy razy po dwa złote długu to sześć złotych długu). Ale dlaczego $(-1) \cdot (-2) = +2$?
+Łatwo zrozumieć, że $3 \cdot (-2)$ to suma $(-2) + (-2) + (-2)$, czyli $-6$ (trzy razy po dwa złote długu to sześć złotych długu). Ale dlaczego $(-1) \cdot (-2) = +2$?
 
 Spójrz na piękną regularność w tej kolumnie – za każdym razem zmniejszamy pierwszy czynnik o $1$, a wynik **rośnie o $2$**:
 - $3 \cdot (-2) = -6$
@@ -215,18 +266,33 @@ steps:
     text: 'Większa liczba leży bardziej na prawo na osi. Przykład: między $-11{,}5$ a $-6{,}5$ większa jest $-6{,}5$.'
   - icon: 📏
     title: 'Krok 2: Od większej odejmij mniejszą'
-    text: 'Obliczamy różnicę: $\text{większa} - \text{mniejsza}$. Tu: $-6{,}5 - (-11{,}5) = -6{,}5 + 11{,}5 = 5$.'
+    text: 'Obliczamy różnicę: $\text{większa} - \text{mniejsza}$. Tu od $-6{,}5$ odejmujemy $-11{,}5$, czyli liczymy $-6{,}5 + 11{,}5 = 5$.'
   - icon: 🔍
     title: 'Krok 3: Gdy liczby leżą po przeciwnych stronach zera'
-    text: 'Możesz dodać ich odległości od zera! Między $-3{,}5$ a $2{,}5$ mamy $3{,}5$ kroku do zera i jeszcze $2{,}5$ kroku za zerem: $2{,}5 - (-3{,}5) = 2{,}5 + 3{,}5 = 6$.'
+    text: 'Możesz dodać ich odległości od zera! Między $-3{,}5$ a $2{,}5$ mamy $3{,}5$ kroku do zera i jeszcze $2{,}5$ kroku za zerem – zamiast $2{,}5 - (-3{,}5)$ liczymy po prostu $2{,}5 + 3{,}5 = 6$.'
 done: Odległość na osi jest zawsze policzona bezbłędnie!
 ```
 
-Sprawdźmy jeszcze przykład z ułamkami zwykłymi: jaka jest odległość między $-\frac{3}{4}$ a $\frac{1}{2}$?
-$$
-\frac{1}{2} - \left(-\frac{3}{4}\right) = \frac{2}{4} + \frac{3}{4} = \frac{5}{4} = 1\frac{1}{4}
-$$
-Rzeczywiście: od $-\frac{3}{4}$ do $0$ jest $\frac{3}{4}$, a od $0$ do $\frac{1}{2}$ jest $\frac{2}{4}$, czyli razem $1\frac{1}{4}$ jednostki!
+```derivation
+title: 'Przykład – Odległość między ułamkami na osi liczbowej'
+intro: 'Obliczmy odległość między liczbami $-\frac{3}{4}$ oraz $\frac{1}{2}$. Większa liczba to $\frac{1}{2}$, więc odejmujemy od niej $-\frac{3}{4}$.'
+steps:
+  - label: 'Krok 1 – Większa liczba minus mniejsza'
+    eq: '\frac{1}{2} - \left(-\frac{3}{4}\right)'
+    op: 'Zamieniamy odejmowanie liczby ujemnej na dodawanie'
+    why: 'Dwa minusy obok siebie dają plus (idziemy najpierw od $-\frac{3}{4}$ do $0$, a potem od $0$ do $\frac{1}{2}$).'
+  - eq: '\frac{1}{2} + \frac{3}{4}'
+    op: 'Sprowadzamy ułamki do wspólnego mianownika $4$'
+    why: 'Rozszerzamy $\frac{1}{2}$ przez $2$, aby dodać ćwiartki do ćwiartek.'
+  - eq: '\frac{2}{4} + \frac{3}{4}'
+    op: 'Dodajemy liczniki'
+    why: 'Dwie ćwiartki i trzy ćwiartki dają razem pięć ćwiartek.'
+  - eq: '\frac{5}{4}'
+    op: 'Wyłączamy całości z ułamka niewłaściwego'
+    why: 'Cztery ćwiartki tworzą $1$ całość i zostaje $\frac{1}{4}$.'
+  - eq: '1\frac{1}{4}'
+result: 'Odległość między $-\frac{3}{4}$ a $\frac{1}{2}$ wynosi dokładnie **$1\frac{1}{4}$** jednostki!'
+```
 
 ## Poćwicz w praktyce
 
@@ -244,51 +310,97 @@ pairs:
 title: 'Zadanie 1 – ustaw liczby od najmniejszej do największej'
 prompt: 'Uporządkuj rosnąco liczby wymierne: $-\frac{3}{4}$, $-0{,}6$, $-\frac{1}{2}$, $-1{,}1$, $0{,}2$.'
 hint: 'Zamień wszystkie ułamki zwykłe na dziesiętne i pamiętaj, że im głębiej na minus, tym liczba jest mniejsza.'
-answer: |
-  Zamieniamy ułamki zwykłe na dziesiętne:
-  - $-\frac{3}{4} = -0{,}75$
-  - $-\frac{1}{2} = -0{,}5$
-
-  Porównujemy na osi od lewej (najgłębszy minus) do prawej:
-  $$-1{,}1 < -0{,}75 < -0{,}6 < -0{,}5 < 0{,}2$$
-
-  **Odpowiedź:** $-1{,}1 < -\frac{3}{4} < -0{,}6 < -\frac{1}{2} < 0{,}2$.
+steps:
+  - label: 'Krok 1 – Zamiana ułamków zwykłych na dziesiętne'
+    eq: '-\frac{3}{4} = -0{,}75, \qquad -\frac{1}{2} = -0{,}5'
+    op: 'Porównujemy wszystkie pięć liczb na osi od lewej do prawej'
+    why: 'Wśród liczb ujemnych mniejsza leży dalej od zera (głębiej w stronę mrozu); jedyna dodatnia stoi na końcu.'
+  - label: 'Krok 2 – Kolejność w zapisie dziesiętnym'
+    eq: '-1{,}1 < -0{,}75 < -0{,}6 < -0{,}5 < 0{,}2'
+    op: 'Wracamy do pierwotnych zapisów z treści zadania'
+    why: 'Zapisujemy odpowiedź dokładnie dla podanych w zadaniu liczb.'
+  - label: 'Krok 3 – Kolejność rosnąca'
+    eq: '-1{,}1 < -\frac{3}{4} < -0{,}6 < -\frac{1}{2} < 0{,}2'
+result: 'Liczby rosnąco: **$-1{,}1,\ -\frac{3}{4},\ -0{,}6,\ -\frac{1}{2},\ 0{,}2$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – dodawanie i odejmowanie ze znakami'
 prompt: 'Oblicz: (a) $-4{,}2 + 1{,}7$, (b) $-\frac{5}{6} - \left(-\frac{1}{3}\right)$.'
 hint: 'W (b) zamień podwójny minus na plus i sprowadź ułamki do wspólnego mianownika $6$.'
-answer: |
-  - **(a)** Mamy różne znaki – wygrywa minus (bo $4{,}2 > 1{,}7$), odejmujemy $4{,}2 - 1{,}7 = 2{,}5$:
-    $$-4{,}2 + 1{,}7 = \mathbf{-2{,}5}$$
-  - **(b)** Dwa minusy obok siebie dają plus:
-    $$-\frac{5}{6} - \left(-\frac{1}{3}\right) = -\frac{5}{6} + \frac{2}{6} = -\frac{3}{6} = \mathbf{-\frac{1}{2}}$$
+steps:
+  - label: 'Krok 1 (a) – Dodawanie liczb o różnych znakach'
+    eq: '-4{,}2 + 1{,}7'
+    op: 'Wygrywa minus (bo $4{,}2 > 1{,}7$) – odejmujemy $4{,}2 - 1{,}7$'
+    why: 'Przy różnych znakach silniejsza liczba decyduje o znaku, a wartość to różnica odległości od zera.'
+  - eq: '-2{,}5'
+    op: 'Przechodzimy do podpunktu (b)'
+    why: 'W drugim wyrażeniu mamy odejmowanie ułamka ujemnego.'
+  - label: 'Krok 2 (b) – Odejmowanie ułamka ujemnego'
+    eq: '-\frac{5}{6} - \left(-\frac{1}{3}\right)'
+    op: 'Zamieniamy dwa minusy obok siebie na plus'
+    why: 'Odejmowanie liczby ujemnej to dodanie liczby przeciwnej.'
+  - eq: '-\frac{5}{6} + \frac{1}{3}'
+    op: 'Rozszerzamy $\frac{1}{3}$ do wspólnego mianownika $6$'
+    why: 'Aby dodać ułamki, musimy mieć ten sam mianownik: $\frac{1}{3} = \frac{2}{6}$.'
+  - eq: '-\frac{5}{6} + \frac{2}{6}'
+    op: 'Dodajemy liczniki ($-5 + 2 = -3$)'
+    why: 'Mianownik $6$ pozostaje bez zmian.'
+  - eq: '-\frac{3}{6}'
+    op: 'Skracamy ułamek przez $3$'
+    why: 'Zapisujemy wynik w najprostszej postaci.'
+  - eq: '-\frac{1}{2}'
+result: 'Wyniki: (a) **$-2{,}5$**, (b) **$-\frac{1}{2}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – mnożenie i dzielenie liczb wymiernych'
 prompt: 'Oblicz: (a) $(-1{,}5) \cdot (-4)$, (b) $3{,}6 : (-0{,}9)$, (c) $\left(-\frac{4}{5}\right) : \frac{2}{5}$.'
 hint: 'Najpierw ustal znak wyniku, a dopiero potem policz wartość bez znaków.'
-answer: |
-  - **(a)** Dwa minusy dają plus: $1{,}5 \cdot 4 = 6$, więc wynik to **$6$**.
-  - **(b)** Różne znaki dają minus: $3{,}6 : 0{,}9 = 36 : 9 = 4$, więc wynik to **$-4$**.
-  - **(c)** Różne znaki dają minus: $\frac{4}{5} : \frac{2}{5} = \frac{4}{5} \cdot \frac{5}{2} = 2$, więc wynik to **$-2$**.
+steps:
+  - label: 'Krok 1 (a) – Mnożenie dwóch liczb ujemnych'
+    text: 'Dwa minusy dają plus, więc mnożymy $1{,}5 \cdot 4$:'
+    eq: '(-1{,}5) \cdot (-4) = 6'
+    op: 'Przechodzimy do podpunktu (b)'
+    why: 'W dzieleniu liczb o różnych znakach wynik będzie ujemny.'
+  - label: 'Krok 2 (b) – Dzielenie o różnych znakach'
+    eq: '3{,}6 : (-0{,}9)'
+    op: 'Ustalamy znak minus i mnożymy obie liczby przez $10$'
+    why: 'Przesunięcie przecinka w obu liczbach zamienia $3{,}6 : 0{,}9$ na wygodne dzielenie $36 : 9$.'
+  - eq: '-(36 : 9) = -4'
+    op: 'Przechodzimy do podpunktu (c)'
+    why: 'Dzielenie przez ułamek zamienimy na mnożenie przez jego odwrotność.'
+  - label: 'Krok 3 (c) – Dzielenie ułamków o różnych znakach'
+    eq: '\left(-\frac{4}{5}\right) : \frac{2}{5}'
+    op: 'Ustalamy znak minus i mnożymy przez odwrotność $\frac{5}{2}$'
+    why: 'Różne znaki dają wynik ujemny.'
+  - eq: '-\left(\frac{4}{5} \cdot \frac{5}{2}\right)'
+    op: 'Skracamy piątki oraz $4$ z $2$'
+    why: 'Skracanie przed mnożeniem daje od razu prosty wynik całkowity.'
+  - eq: '-2'
+result: 'Wyniki: (a) **$6$**, (b) **$-4$**, (c) **$-2$**.'
 ```
 
 ```reveal
 title: 'Zadanie 4 – odległość i punkt w połowie drogi'
 prompt: 'Na osi liczbowej zaznaczono punkty $A = -4{,}5$ oraz $B = 2{,}5$. Oblicz odległość między punktami $A$ i $B$, a następnie znajdź liczbę leżącą dokładnie w połowie między nimi.'
 hint: 'Najpierw odejmij mniejszą liczbę od większej. Połowę tej odległości dodaj do punktu $A$ (albo odejmij od $B$).'
-answer: |
-  1. **Odległość między $A$ i $B$**:
-     $$2{,}5 - (-4{,}5) = 2{,}5 + 4{,}5 = 7$$
-  2. **Połowa odległości**: $7 : 2 = 3{,}5$.
-  3. Idziemy od punktu $A = -4{,}5$ o $3{,}5$ jednostki w prawo:
-     $$-4{,}5 + 3{,}5 = -1$$
-     (Sprawdzenie z drugiej strony: $2{,}5 - 3{,}5 = -1$ – zgadza się!)
-
-  **Odpowiedź:** Odległość wynosi **$7$**, a dokładnie w połowie leży liczba **$-1$**.
+steps:
+  - label: 'Krok 1 – Odległość między A i B (większa minus mniejsza)'
+    eq: '2{,}5 - (-4{,}5)'
+    op: 'Zamieniamy odejmowanie liczby ujemnej na dodawanie'
+    why: 'Dwa minusy obok siebie dają plus (przechodzimy $4{,}5$ do zera i jeszcze $2{,}5$ za zerem).'
+  - eq: '2{,}5 + 4{,}5 = 7'
+    op: 'Dzielimy całą odległość przez $2$'
+    why: 'Punkt w połowie drogi leży w połowie odległości między $A$ i $B$.'
+  - label: 'Krok 2 – Połowa odległości'
+    eq: '7 : 2 = 3{,}5'
+    op: 'Przesuwamy się od punktu $A = -4{,}5$ o $3{,}5$ jednostki w prawo'
+    why: 'Dodanie połowy odległości do mniejszej liczby zaprowadzi nas dokładnie w środek odcinka $AB$.'
+  - label: 'Krok 3 – Liczba leżąca w połowie drogi'
+    eq: '-4{,}5 + 3{,}5 = -1'
+    note: 'Sprawdzenie z drugiej strony: $2{,}5 - 3{,}5 = -1$ – zgadza się!'
+result: 'Odległość wynosi **$7$**, a dokładnie w połowie między $A$ i $B$ leży liczba **$-1$**.'
 ```
 
 ## Sprawdź się
@@ -306,29 +418,47 @@ questions:
         feedback: 'Temperatura -2,4 °C jest niższa niż -2,1 °C, więc -2,4 < -2,1.'
       - text: '$-0{,}3 < -0{,}8$'
         feedback: 'Po stronie minusów mniejsza jest liczba leżąca dalej od zera (-0,8).'
-    explanation: 'Na osi liczbowej -1/2 = -0,5 leży bardziej na prawo niż -3/4 = -0,75, dlatego -1/2 > -3/4.'
+    explanation: 'Na osi liczbowej $-\frac{1}{2} = -0{,}5$ leży bardziej na prawo niż $-\frac{3}{4} = -0{,}75$, dlatego $-\frac{1}{2} > -\frac{3}{4}$.'
   - question: 'Rano temperatura wynosiła $-3{,}5\ ^\circ\text{C}$, a wieczorem spadła do $-8\ ^\circ\text{C}$. O ile stopni się ochłodziło?'
     options:
       - text: 'o $4{,}5\ ^\circ\text{C}$'
         correct: true
       - text: 'o $11{,}5\ ^\circ\text{C}$'
-        feedback: 'Obie temperatury są poniżej zera – nie dodajemy 3,5 + 8, tylko szukamy różnicy między nimi.'
+        feedback: 'Obie temperatury są poniżej zera – nie dodajemy $3{,}5 + 8$, tylko szukamy różnicy między nimi.'
       - text: 'o $5{,}5\ ^\circ\text{C}$'
-        feedback: 'Sprawdź: -3,5 - 5,5 = -9 °C, a nie -8 °C.'
+        feedback: 'Sprawdź: $-3{,}5 - 5{,}5 = -9\ ^\circ\text{C}$, a nie $-8\ ^\circ\text{C}$.'
       - text: 'o $3{,}5\ ^\circ\text{C}$'
-        feedback: 'Spadek o 3,5 stopnia dałby -7 °C.'
-    explanation: 'Odległość na osi to większa minus mniejsza: -3,5 - (-8) = -3,5 + 8 = 4,5 °C.'
+        feedback: 'Spadek o $3{,}5$ stopnia dałby $-7\ ^\circ\text{C}$.'
+    explanation: |
+      Liczymy odległość na osi (większa temperatura minus mniejsza):
+
+      $$
+      -3{,}5 - (-8)
+      $$
+
+      $$
+      -3{,}5 + 8 = 4{,}5\ ^\circ\text{C}
+      $$
   - question: 'Oblicz wartość wyrażenia $-2{,}5 - (-4{,}1)$.'
     options:
       - text: '$1{,}6$'
         correct: true
       - text: '$-6{,}6$'
-        feedback: 'Dwa minusy obok siebie zamieniają się w plus: -2,5 + 4,1.'
+        feedback: 'Dwa minusy obok siebie zamieniają się w plus: $-2{,}5 + 4{,}1$.'
       - text: '$-1{,}6$'
-        feedback: 'Liczba dodatnia 4,1 ma większą odległość od zera niż 2,5, więc wynik musi być dodatni.'
+        feedback: 'Liczba dodatnia $4{,}1$ ma większą odległość od zera niż $2{,}5$, więc wynik musi być dodatni.'
       - text: '$6{,}6$'
-        feedback: 'Pierwsza liczba ma znak minus (-2,5), więc odejmujemy 4,1 - 2,5 = 1,6.'
-    explanation: 'Odejmowanie liczby ujemnej to dodanie przeciwnej: -2,5 - (-4,1) = -2,5 + 4,1 = 1,6.'
+        feedback: 'Pierwsza liczba ma znak minus ($-2{,}5$), więc odejmujemy $4{,}1 - 2{,}5 = 1{,}6$.'
+    explanation: |
+      Odejmowanie liczby ujemnej to dodanie liczby przeciwnej:
+
+      $$
+      -2{,}5 - (-4{,}1)
+      $$
+
+      $$
+      -2{,}5 + 4{,}1 = 1{,}6
+      $$
   - question: 'Oblicz iloczyn $\left(-\frac{3}{5}\right) \cdot \left(-\frac{5}{6}\right)$.'
     options:
       - text: '$\frac{1}{2}$'
@@ -336,21 +466,45 @@ questions:
       - text: '$-\frac{1}{2}$'
         feedback: 'Mnożysz dwie liczby ujemne – takie same znaki dają wynik dodatni!'
       - text: '$\frac{3}{5}$'
-        feedback: 'Po skróceniu piątek zostaje 3/6, co po skróceniu przez 3 daje 1/2.'
+        feedback: 'Po skróceniu piątek zostaje $\frac{3}{6}$, co po skróceniu przez $3$ daje $\frac{1}{2}$.'
       - text: '$-\frac{15}{30}$'
-        feedback: 'Wartość bezwzględna się zgadza (1/2), ale znak jest błędny: minus razy minus to plus.'
-    explanation: 'Dwa minusy dają plus. Skracamy piątki oraz 3 z 6: (3/5) · (5/6) = 3/6 = 1/2.'
+        feedback: 'Wartość bezwzględna się zgadza ($\frac{1}{2}$), ale znak jest błędny: minus razy minus to plus.'
+    explanation: |
+      Dwa minusy dają wynik dodatni, więc mnożymy same wartości bez znaków i skracamy piątki:
+
+      $$
+      \frac{3}{5} \cdot \frac{5}{6} = \frac{3}{6}
+      $$
+
+      Po skróceniu przez $3$:
+
+      $$
+      \frac{3}{6} = \frac{1}{2}
+      $$
   - question: 'Jaka jest odległość na osi liczbowej między liczbami $-5\frac{1}{4}$ oraz $1\frac{3}{4}$?'
     options:
       - text: '$7$'
         correct: true
       - text: '$3\frac{1}{2}$'
-        feedback: 'Liczby leżą po przeciwnych stronach zera – musisz przejść od -5 1/4 do 0 i potem od 0 do 1 3/4!'
+        feedback: 'Liczby leżą po przeciwnych stronach zera – musisz przejść od $-5\frac{1}{4}$ do $0$ i potem od $0$ do $1\frac{3}{4}$!'
       - text: '$6\frac{1}{2}$'
-        feedback: 'Dodaj ćwiartki dokładnie: 1/4 + 3/4 = 4/4 = 1 cała, więc 5 + 1 + 1 = 7.'
+        feedback: 'Dodaj ćwiartki dokładnie: $\frac{1}{4} + \frac{3}{4} = 1$ cała, więc $5 + 1 + 1 = 7$.'
       - text: '$-7$'
         feedback: 'Odległość na osi nigdy nie jest ujemna!'
-    explanation: 'Od większej liczby odejmujemy mniejszą: 1 3/4 - (-5 1/4) = 1 3/4 + 5 1/4 = 6 4/4 = 7.'
+    explanation: |
+      Od większej liczby odejmujemy mniejszą i zamieniamy podwójny minus na plus:
+
+      $$
+      1\frac{3}{4} - \left(-5\frac{1}{4}\right)
+      $$
+
+      $$
+      1\frac{3}{4} + 5\frac{1}{4} = 6\frac{4}{4}
+      $$
+
+      $$
+      6\frac{4}{4} = 7
+      $$
 ```
 
 ## Podsumowanie

@@ -141,7 +141,21 @@ Najpierw rozwiąż każde zadanie samodzielnie na kartce, a dopiero potem odsło
 title: Zadanie 1 – pułapka z normalną i lustrem
 prompt: 'Promień lasera pada na płaskie lusterko pod kątem $32^\circ$ do **powierzchni lustra**. a) Oblicz kąt padania $\alpha$ i kąt odbicia $\beta$. b) Oblicz kąt między promieniem padającym a promieniem odbitym. c) Co się stanie z kątem padania, jeśli ustawisz laser tak, aby świecił dokładnie prostopadle na lusterko?'
 hint: Zawsze zaczynaj od narysowania normalnej pod kątem $90^\circ$ do lustra!
-answer: 'a) Kąt padania mierzymy od normalnej: $\alpha = 90^\circ - 32^\circ = 58^\circ$. Z prawa odbicia $\beta = \alpha = 58^\circ$. b) Kąt między promieniem padającym a odbitym to $\alpha + \beta = 58^\circ + 58^\circ = 116^\circ$. c) Przy padaniu prostopadłym promień pokrywa się z normalną, więc $\alpha = 0^\circ$ i $\beta = 0^\circ$ – wraca po własnym śladzie!'
+steps:
+  - label: '(a) Krok 1 – Obliczenie kąta padania $\alpha$ od normalnej'
+    eq: '\alpha = 90^\circ - 32^\circ = 58^\circ'
+    op: 'Wyznaczamy kąt odbicia $\beta$ z prawa odbicia'
+    why: 'Normalna tworzy z powierzchnią lustra kąt $90^\circ$, dlatego kąt padania dostajemy po odjęciu $32^\circ$ od $90^\circ$. Z prawa odbicia kąt odbicia jest równy kątowi padania.'
+  - label: '(a) Krok 2 – Kąt odbicia $\beta$'
+    eq: '\beta = \alpha = 58^\circ'
+    op: 'Dodajemy oba kąty, aby znaleźć kąt między promieniami'
+    why: 'Promień padający i promień odbity leżą po przeciwnych stronach normalnej, więc kąt między nimi to suma $\alpha + \beta$.'
+  - label: '(b) Krok 3 – Kąt między promieniem padającym a odbitym'
+    eq: '\alpha + \beta = 58^\circ + 58^\circ = 116^\circ'
+  - label: '(c) Padanie prostopadłe na lusterko'
+    text: 'Gdy laser świeci prostopadle na lusterko, promień pokrywa się z normalną i wraca dokładnie po własnym śladzie:'
+    eq: '\alpha = 0^\circ, \qquad \beta = 0^\circ'
+result: '**(a)** Kąt padania wynosi $\alpha = 58^\circ$, a kąt odbicia $\beta = 58^\circ$. **(b)** Kąt między promieniami wynosi $116^\circ$. **(c)** Przy padaniu prostopadłym $\alpha = 0^\circ$ i $\beta = 0^\circ$ – promień wraca po własnym śladzie!'
 ```
 
 ```reveal
@@ -155,7 +169,27 @@ answer: 'a) Ponieważ lampa jest rozciągła, za piłką powstanie ciemny **cie�
 title: Zadanie 3 – lustro, krok naprzód i wysokość sylwetki
 prompt: 'Maja ma $156\ \text{cm}$ wzrostu i stoi w odległości $1{,}8\ \text{m}$ przed pionowym płaskim lustrem. a) W jakiej odległości od siebie Maja widzi swój obraz? b) Maja robi krok o $0{,}4\ \text{m}$ w stronę lustra. O ile zmniejszy się odległość między Mają a jej obrazem? c) Jaką minimalną wysokość musi mieć lustro, żeby Maja widziała w nim całą swoją sylwetkę?'
 hint: Gdy Maja zbliża się do lustra, jej obraz także zbliża się do lustra z drugiej strony!
-answer: 'a) Obraz jest $1{,}8\ \text{m}$ za lustrem, czyli odległość między Mają a jej obrazem wynosi $1{,}8\ \text{m} + 1{,}8\ \text{m} = 3{,}6\ \text{m}$. b) Po podejściu Maja stoi $1{,}4\ \text{m}$ od lustra, więc obraz jest $1{,}4\ \text{m}$ za lustrem (razem $2{,}8\ \text{m}$). Odległość między Mają a obrazem zmniejszyła się o $3{,}6\ \text{m} - 2{,}8\ \text{m} = 0{,}8\ \text{m}$ (czyli dwa razy więcej niż krok Mai!). c) Minimalna wysokość lustra to połowa wzrostu: $156\ \text{cm} : 2 = 78\ \text{cm}$.'
+steps:
+  - label: '(a) Krok 1 – Początkowa odległość między Mają a jej obrazem'
+    text: 'Obraz w płaskim lustrze powstaje w tej samej odległości za lustrem ($1{,}8\ \text{m}$), w jakiej Maja stoi przed nim:'
+    eq: 'd_1 = 1{,}8\ \text{m} + 1{,}8\ \text{m} = 3{,}6\ \text{m}'
+    op: 'Obliczamy nową odległość Mai od lustra po kroku o $0{,}4\ \text{m}$'
+    why: 'Maja podchodzi do lustra o $0{,}4\ \text{m}$, więc jej odległość od lustra maleje o $0{,}4\ \text{m}$.'
+  - label: '(b) Krok 2 – Odległość Mai od lustra po kroku'
+    eq: '1{,}8\ \text{m} - 0{,}4\ \text{m} = 1{,}4\ \text{m}'
+    op: 'Obliczamy nową odległość między Mają a jej obrazem'
+    why: 'Obraz również przesunął się bliżej lustra i teraz leży $1{,}4\ \text{m}$ za jego powierzchnią.'
+  - label: '(b) Krok 3 – Nowa odległość między Mają a obrazem'
+    eq: 'd_2 = 1{,}4\ \text{m} + 1{,}4\ \text{m} = 2{,}8\ \text{m}'
+    op: 'Odejmujemy nową odległość od początkowej'
+    why: 'Różnica pokaże, o ile zmniejszył się dystans między Mają a jej odbiciem.'
+  - label: '(b) Krok 4 – Zmniejszenie odległości'
+    eq: '3{,}6\ \text{m} - 2{,}8\ \text{m} = 0{,}8\ \text{m}'
+    note: 'To dokładnie dwa razy więcej niż krok Mai, ponieważ zbliżają się do siebie i Maja, i jej obraz.'
+  - label: '(c) Krok 5 – Minimalna wysokość lustra'
+    text: 'Aby zobaczyć całą swoją sylwetkę, wystarczy płaskie lustro o wysokości równej połowie wzrostu:'
+    eq: 'h = 156\ \text{cm} : 2 = 78\ \text{cm}'
+result: '**(a)** Maja widzi swój obraz w odległości $3{,}6\ \text{m}$ od siebie. **(b)** Odległość między Mają a jej obrazem zmniejszy się o $0{,}8\ \text{m}$. **(c)** Minimalna wysokość lustra wynosi $78\ \text{cm}$.'
 ```
 
 ```reveal
@@ -184,9 +218,21 @@ questions:
       - text: 110°
         correct: true
       - text: 70°
-        feedback: Uważaj na pułapkę! 35° to kąt do lustra, więc kąt padania α = 90° − 35° = 55°, a kąt między promieniami to 55° + 55° = 110°!
+        feedback: 'Uważaj na pułapkę! $35^\circ$ to kąt do lustra – najpierw wyznacz kąt padania od normalnej ($\alpha = 55^\circ$), a potem dodaj $\alpha + \beta$.'
       - text: 55°
         feedback: 55° to sam kąt padania α (i sam kąt odbicia β), a pytanie dotyczy kąta między oboma promieniami!
+    explanation: |
+      Kąt padania mierzymy od normalnej, a nie od powierzchni lustra:
+
+      $$
+      \alpha = 90^\circ - 35^\circ = 55^\circ
+      $$
+
+      Z prawa odbicia $\beta = \alpha = 55^\circ$, więc kąt między promieniem padającym a odbitym wynosi:
+
+      $$
+      \alpha + \beta = 55^\circ + 55^\circ = 110^\circ
+      $$
   - question: Które zdanie o odbiciu rozproszonym (np. od białej kartki papieru) jest PRAWDZIWE?
     options:
       - text: W każdym mikropunkcie powierzchni obowiązuje prawo odbicia (α = β), ale nierówności kierują promienie we wszystkie strony.

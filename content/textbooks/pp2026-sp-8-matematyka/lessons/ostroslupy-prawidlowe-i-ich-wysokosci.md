@@ -220,19 +220,52 @@ items:
 title: Zadanie 1 – detektyw błędnych pomiarów
 prompt: 'Na lekcji techniki zmierzono tekturowy model ostrosłupa prawidłowego czworokątnego i zapisano wyniki w zeszycie: krawędź podstawy $a = 10\ \text{cm}$, wysokość ostrosłupa $H = 12\ \text{cm}$, wysokość ściany bocznej $h_b = 10\ \text{cm}$, krawędź boczna $k = 13\ \text{cm}$. Bez rysowania bryły wskaż, który z pomiarów na pewno zawiera błąd, i wyjaśnij dlaczego.'
 hint: 'Sprawdź złotą nierówność $H < h_b < k$!'
-answer: |
-  Zapisane liczby dają $H = 12\ \text{cm}$ oraz $h_b = 10\ \text{cm}$, czyli $H > h_b$ – a to **niemożliwe**!
-
-  W każdym ostrosłupie prawidłowym wysokość ściany bocznej $h_b$ jest przeciwprostokątną trójkąta prostokątnego utworzonego przez $H$ i połowę boku podstawy ($\frac{a}{2} = 5\ \text{cm}$), więc zawsze musi spełniać **$h_b > H$**. Prawdopodobnie pomylono oznaczenia $H$ i $h_b$ albo źle zmierzono wysokość ściany (dla $a = 10\ \text{cm}$ i $H = 12\ \text{cm}$ prawdziwa wysokość ściany bocznej wynosi $\sqrt{12^2 + 5^2} = 13\ \text{cm}$!).
+steps:
+  - label: 'Krok 1 – Sprawdzenie złotej nierówności $H < h_b < k$'
+    text: 'Porównujemy zapisane w zeszycie wartości wysokości bryły ($H = 12\ \text{cm}$) i wysokości ściany bocznej ($h_b = 10\ \text{cm}$).'
+    eq: 'H = 12\ \text{cm} > 10\ \text{cm} = h_b'
+    note: 'To **niemożliwe** – w każdym ostrosłupie prawidłowym zawsze musi zachodzić $H < h_b$.'
+    op: 'Obliczamy, ile naprawdę powinna wynosić $h_b$ dla $a = 10\ \text{cm}$ i $H = 12\ \text{cm}$'
+    why: 'Wysokość ściany bocznej $h_b$ jest przeciwprostokątną trójkąta prostokątnego utworzonego przez $H$ oraz połowę boku podstawy $\frac{a}{2}$.'
+  - label: 'Krok 2 – Połowa krawędzi podstawy'
+    eq: '\frac{a}{2} = \frac{10\ \text{cm}}{2} = 5\ \text{cm}'
+    op: 'Zapisujemy twierdzenie Pitagorasa dla trójkąta z odcinkami $H$, $\frac{a}{2}$ i $h_b$'
+    why: 'Odcinki $H = 12\ \text{cm}$ i $\frac{a}{2} = 5\ \text{cm}$ są przyprostokątnymi, a $h_b$ jest przeciwprostokątną.'
+  - label: 'Krok 3 – Wyznaczenie prawdziwej wysokości ściany bocznej'
+    eq: 'h_b^2 = 12^2 + 5^2'
+    op: 'Podnosimy obie przyprostokątne do kwadratu'
+    why: 'Najpierw obliczamy $12^2 = 144$ i $5^2 = 25$, zanim je dodamy.'
+  - eq: 'h_b^2 = 144 + 25'
+    op: 'Dodajemy otrzymane kwadraty'
+    why: 'Szukamy przeciwprostokątnej, więc sumujemy pola kwadratów na przyprostokątnych.'
+  - eq: 'h_b^2 = 169'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'Długość odcinka jest dodatnia, a $13 \cdot 13 = 169$.'
+  - eq: 'h_b = \sqrt{169} = 13\ \text{cm}'
+result: 'Błąd dotyczy zapisu **$h_b = 10\ \text{cm}$** (prawdopodobnie pomylono oznaczenia $H$ i $h_b$ albo źle zmierzono ścianę). Dla $a = 10\ \text{cm}$ i $H = 12\ \text{cm}$ wysokość ściany bocznej wynosiłaby **$13\ \text{cm}$**, a krawędź boczna $k$ musiałaby być jeszcze dłuższa od $13\ \text{cm}$.'
 ```
 
 ```reveal
 title: Zadanie 2 – krawędzie i wysokość ściany w czworościanie foremnym
 prompt: 'Krawędź czworościanu foremnego ma długość $a = 6\ \text{cm}$. Oblicz: (a) sumę długości wszystkich krawędzi tej bryły, (b) wysokość ściany bocznej $h_b$.'
 hint: 'Ile krawędzi ma ostrosłup trójkątny? Jaką figurą jest każda ściana czworościanu foremnego?'
-answer: |
-  - **(a)** Czworościan foremny ma $3$ krawędzie podstawy i $3$ krawędzie boczne, czyli razem **$6$ jednakowych krawędzi**. Ich suma wynosi $6 \cdot 6\ \text{cm} = \mathbf{36\ \text{cm}}$.
-  - **(b)** Każda ściana boczna czworościanu foremnego to trójkąt równoboczny o boku $a = 6\ \text{cm}$, więc wysokość ściany bocznej to po prostu wysokość tego trójkąta równobocznego: $h_b = \frac{a\sqrt{3}}{2} = \frac{6\sqrt{3}}{2} = \mathbf{3\sqrt{3}\ \text{cm}}$.
+steps:
+  - label: 'Podpunkt (a) – Suma długości wszystkich krawędzi'
+    text: 'Czworościan foremny ma $3$ krawędzie podstawy i $3$ krawędzie boczne – razem **$6$ jednakowych krawędzi** o długości $a = 6\ \text{cm}$.'
+    eq: 'S = 6 \cdot 6\ \text{cm}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Wszystkie $6$ krawędzi czworościanu foremnego ma dokładnie tę samą długość.'
+  - eq: 'S = 36\ \text{cm}'
+  - label: 'Podpunkt (b) – Wzór na wysokość ściany bocznej $h_b$'
+    text: 'Każda ściana czworościanu foremnego to trójkąt równoboczny o boku $a = 6\ \text{cm}$, więc $h_b$ jest po prostu wysokością tego trójkąta.'
+    eq: 'h_b = \frac{a\sqrt{3}}{2}'
+    op: 'Podstawiamy $a = 6\ \text{cm}$ do wzoru'
+    why: 'Wstawiamy znaną długość krawędzi, aby obliczyć wysokość ściany.'
+  - eq: 'h_b = \frac{6\sqrt{3}}{2}'
+    op: 'Skracamy ułamek przez $2$'
+    why: 'Dzielimy $6$ przez $2$, aby uzyskać najprostszą postać wyniku.'
+  - eq: 'h_b = 3\sqrt{3}\ \text{cm}'
+result: '**(a)** Suma długości wszystkich krawędzi wynosi **$36\ \text{cm}$**. **(b)** Wysokość ściany bocznej wynosi **$3\sqrt{3}\ \text{cm}$**.'
 ```
 
 ## Sprawdź się

@@ -270,24 +270,77 @@ pairs:
 ```
 
 ```reveal
-title: Zadanie 1 – policz „ręce” w cząsteczce
+title: 'Zadanie 1 – policz „ręce” w cząsteczce'
 prompt: 'W cząsteczce pewnego gazu (etenu) dwa atomy węgla połączone są ze sobą wiązaniem podwójnym ($=$), a ponadto do każdego z tych atomów węgla przyczepione są pojedynczymi wiązaniami po dwa atomy wodoru. Jaką wartościowość ma węgiel, a jaką wodór w tej cząsteczce?'
 hint: 'Policz wszystkie kreski (połączenia) wychodzące z JEDNEGO atomu węgla: nie zapomnij, że wiązanie podwójne to dwie kreski!'
-answer: 'Z jednego atomu węgla wychodzą $2$ kreski do drugiego węgla (wiązanie podwójne) oraz po $1$ kresce do dwóch atomów wodoru. Łącznie $2 + 1 + 1 = 4$ połączenia, więc węgiel ma wartościowość **IV**. Z każdego atomu wodoru wychodzi $1$ kreska, więc wodór ma wartościowość **I**.'
+steps:
+  - label: 'Krok 1 – Liczymy połączenia jednego atomu węgla'
+    text: 'Z jednego atomu węgla wychodzą $2$ kreski do drugiego węgla (wiązanie podwójne) oraz po $1$ kresce do każdego z dwóch atomów wodoru:'
+    eq: '2 + 1 + 1 = 4'
+    note: 'Cztery połączenia oznaczają, że węgiel ma wartościowość **IV**.'
+    op: 'Sprawdzamy liczbę połączeń przy każdym atomie wodoru'
+    why: 'W zadaniu pytamy o wartościowość obu pierwiastków, więc osobno liczymy kreski wychodzące z atomu wodoru.'
+  - label: 'Krok 2 – Liczymy połączenia atomu wodoru'
+    text: 'Każdy atom wodoru łączy się pojedynczym wiązaniem tylko z jednym atomem węgla:'
+    eq: '\text{H}-\text{C} \quad (1\ \text{połączenie})'
+    note: 'Jedno połączenie oznacza, że wodór ma wartościowość **I**.'
+result: 'W cząsteczce etenu węgiel ma wartościowość **IV**, a wodór ma wartościowość **I**.'
 ```
 
 ```reveal
-title: Zadanie 2 – z układu okresowego bez pudła
+title: 'Zadanie 2 – z układu okresowego bez pudła'
 prompt: 'Korzystając z układu okresowego, podaj wartościowość (lub wszystkie wartościowości poznane w klasie VII) dla pierwiastków: (a) bar $\text{Ba}$, (b) potas $\text{K}$, (c) jod $\text{I}$ w jodku potasu $\text{KI}$, (d) glin $\text{Al}$, (e) siarka $\text{S}$.'
 hint: 'Sprawdź numer grupy każdego pierwiastka i zastosuj klucz z lekcji.'
-answer: '**(a)** Bar ($\text{Ba}$, grupa 2) – **II**. **(b)** Potas ($\text{K}$, grupa 1) – **I**. **(c)** Jod ($\text{I}$, grupa 17, związek z metalem) – **I**. **(d)** Glin ($\text{Al}$, grupa 13) – **III**. **(e)** Siarka ($\text{S}$, grupa 16) – **II, IV, VI**.'
+steps:
+  - label: '(a) Bar ($\text{Ba}$)'
+    text: 'Bar leży w grupie $2$, gdzie wartościowość jest stała i równa numerowi grupy:'
+    eq: '\text{Ba (grupa 2)} \to \text{II}'
+    op: 'Sprawdzamy potas w układzie okresowym'
+    why: 'Dla grup 1, 2 i 13 wartościowość stała odpowiada ostatniej cyfrze numeru grupy.'
+  - label: '(b) Potas ($\text{K}$)'
+    text: 'Potas leży w grupie $1$:'
+    eq: '\text{K (grupa 1)} \to \text{I}'
+    op: 'Dla jodu z grupy 17 odejmujemy numer grupy od $18$'
+    why: 'Pierwiastki grupy 17 w związkach z wodorem i metalami mają wartościowość równą różnicy $18 - 17$.'
+  - label: '(c) Jod ($\text{I}$) w jodku potasu ($\text{KI}$)'
+    text: 'Jod leży w grupie $17$ i łączy się z metalem (potasem):'
+    eq: '18 - 17 = 1'
+    note: 'Jod w $\text{KI}$ ma więc wartościowość **I**.'
+    op: 'Odczytujemy wartościowość glinu z grupy 13'
+    why: 'Dla grupy 13 bierzemy cyfrę jedności numeru grupy, czyli $3$.'
+  - label: '(d) Glin ($\text{Al}$)'
+    text: 'Glin leży w grupie $13$:'
+    eq: '\text{Al (grupa 13)} \to \text{III}'
+    op: 'Sprawdzamy siarkę z parzystej grupy 16'
+    why: 'Siarka ma zmienną wartościowość – parzysty numer grupy ($16$) podpowiada kolejne parzyste wartościowości aż do VI.'
+  - label: '(e) Siarka ($\text{S}$)'
+    text: 'Siarka leży w grupie $16$ (parzystej) i przyjmuje parzyste wartościowości:'
+    eq: '\text{S (grupa 16)} \to \text{II, IV, VI}'
+result: '**(a)** $\text{Ba}$: **II**, **(b)** $\text{K}$: **I**, **(c)** $\text{I}$ w $\text{KI}$: **I**, **(d)** $\text{Al}$: **III**, **(e)** $\text{S}$: **II, IV, VI**.'
 ```
 
 ```reveal
-title: Zadanie 3 – znajdź błąd w notatce
+title: 'Zadanie 3 – znajdź błąd w notatce'
 prompt: 'W zeszycie pojawiły się trzy zapisy: (1) „Wartościowość tlenu w $\text{MgO}$ wynosi $-2$”, (2) „W cząsteczce $\text{O}=\text{C}=\text{O}$ węgiel ma wartościowość II, bo łączy się tylko z dwoma atomami tlenu”, (3) „Wartość bezwzględna ładunku jonu $\text{S}^{2-}$ wynosi $2$, więc siarka ma tu wartościowość II”. Które zdania zawierają błąd? Popraw je.'
 hint: 'Zwróć uwagę na sposób zapisu wartościowości oraz na to, co dokładnie liczymy w wiązaniach podwójnych.'
-answer: 'Błędne są zdania **(1)** i **(2)**. Poprawka **(1)**: wartościowość zapisujemy liczbą rzymską bez znaku, więc tlen w $\text{MgO}$ ma wartościowość **II** (natomiast $-2$ to ładunek anionu $\text{O}^{2-}$). Poprawka **(2)**: w $\text{O}=\text{C}=\text{O}$ liczymy wszystkie połączenia (kreski), a nie liczbę sąsiednich atomów; węgiel tworzy $2 + 2 = 4$ połączenia, więc ma wartościowość **IV**. Zdanie **(3)** jest w pełni poprawne!'
+steps:
+  - label: 'Zdanie (1) – błędne'
+    text: 'Wartościowość zapisujemy zawsze liczbą rzymską **bez znaku** ($-2$ to ładunek anionu $\text{O}^{2-}$, a nie wartościowość):'
+    eq: '|-2| = 2'
+    note: 'Poprawka: tlen w $\text{MgO}$ ma wartościowość **II**.'
+    op: 'Sprawdzamy zdanie (2) dla cząsteczki $\text{O}=\text{C}=\text{O}$'
+    why: 'W wiązaniu podwójnym liczymy każdą kreskę osobno, a nie liczbę sąsiednich atomów.'
+  - label: 'Zdanie (2) – błędne'
+    text: 'W cząsteczce $\text{O}=\text{C}=\text{O}$ atom węgla tworzy dwa wiązania podwójne (po $2$ kreski do każdego tlenu), więc liczymy wszystkie połączenia:'
+    eq: '2 + 2 = 4'
+    note: 'Poprawka: węgiel tworzy $4$ połączenia, więc ma wartościowość **IV**.'
+    op: 'Sprawdzamy zdanie (3) dla anionu $\text{S}^{2-}$'
+    why: 'W związkach jonowych wartościowość odpowiada wartości bezwzględnej ładunku jonu prostego, zapisanej liczbą rzymską.'
+  - label: 'Zdanie (3) – poprawne!'
+    text: 'Wartość bezwzględna ładunku $-2$ wynosi $2$:'
+    eq: '|-2| = 2'
+    note: 'Siarka ma tu wartościowość **II** – ten zapis jest w pełni poprawny.'
+result: 'Błędne są zdania **(1)** (tlen ma wartościowość **II**, nie $-2$) oraz **(2)** (węgiel ma wartościowość **IV**, bo tworzy $4$ połączenia). Zdanie **(3)** jest poprawne!'
 ```
 
 ## Sprawdź się
@@ -312,7 +365,16 @@ questions:
         feedback: '+3 i -2 to ładunki jonów. Wartościowość zapisujemy liczbami rzymskimi bez znaku!'
       - text: 'glin: II, tlen: III'
         feedback: 'Sprawdź liczby ładunków przy obu symbolach: przy glinie stoi 3+, a przy tlenie 2-.'
-    explanation: 'W prostym jonie wartościowość odpowiada wartości bezwzględnej ładunku zapisanej liczbą rzymską: Al³⁺ -> III, O²⁻ -> II.'
+    explanation: |
+      W prostym jonie wartościowość odpowiada wartości bezwzględnej ładunku zapisanej liczbą rzymską bez znaku:
+
+      $$
+      \text{Al}^{3+} \text{ (ładunek } +3\text{)} \to \text{wartościowość III}
+      $$
+
+      $$
+      \text{O}^{2-} \text{ (ładunek } -2\text{)} \to \text{wartościowość II}
+      $$
   - question: 'Jakie wartościowości przyjmuje siarka (S) w związkach omawianych w szkole podstawowej?'
     options:
       - text: 'II, IV, VI'

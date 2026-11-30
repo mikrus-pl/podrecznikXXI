@@ -57,21 +57,68 @@ Rozwiąż każde z pięciu zadań w zeszycie, zanim odsłonisz wzorcowe rozwiąz
 title: Zadanie 1 – drgania, okres i częstotliwość (skrzydła kolibra)
 prompt: 'Skrzydła kolibra podczas zawisu przy kwiecie wykonują $250$ pełnych machnięć w czasie $5\ \text{s}$. a) Oblicz częstotliwość drgań skrzydeł $f$ (w hercach). b) Oblicz okres drgań $T$ (w sekundach). c) Czy buczenie skrzydeł kolibra jest dźwiękiem wyższym czy niższym niż dźwięk kamertonu o częstotliwości $440\ \text{Hz}$? Uzasadnij odpowiedź.'
 hint: 'Częstotliwość to liczba drgań podzielona przez czas ($f = n : t$), a okres to odwrotność częstotliwości ($T = 1 : f$).'
-answer: 'a) Częstotliwość drgań: $f = \frac{250}{5\ \text{s}} = 50\ \text{Hz}$ b) Okres jednego drgania: $T = \frac{1}{f} = \frac{1}{50\ \text{Hz}} = 0{,}02\ \text{s}$ c) Buczenie kolibra jest dźwiękiem **niższym** niż dźwięk kamertonu, ponieważ wysokość dźwięku zależy od częstotliwości, a $50\ \text{Hz} < 440\ \text{Hz}$ (im mniejsza częstotliwość, tym niższy dźwięk).'
+steps:
+  - label: '(a) Krok 1 – Wzór na częstotliwość drgań'
+    eq: 'f = \frac{n}{t}'
+    op: 'Podstawiamy liczbę machnięć $n = 250$ oraz czas $t = 5\ \text{s}$'
+    why: 'Częstotliwość $f$ mówi, ile pełnych drgań wykonują skrzydła w ciągu jednej sekundy.'
+  - label: '(a) Krok 2 – Obliczenie częstotliwości'
+    eq: 'f = \frac{250}{5\ \text{s}} = 50\ \text{Hz}'
+    op: 'Wyznaczamy okres drgań jako odwrotność częstotliwości'
+    why: 'Okres $T$ to czas jednego pełnego machnięcia – im większa częstotliwość, tym krótszy okres.'
+  - label: '(b) Krok 3 – Wzór na okres drgań'
+    eq: 'T = \frac{1}{f}'
+    op: 'Podstawiamy obliczoną częstotliwość $f = 50\ \text{Hz}$'
+    why: 'Ponieważ $1\ \text{Hz} = \frac{1}{\text{s}}$, odwrotność herca daje wynik bezpośrednio w sekundach.'
+  - label: '(b) Krok 4 – Obliczenie okresu drgań'
+    eq: 'T = \frac{1}{50\ \text{Hz}} = 0{,}02\ \text{s}'
+  - label: '(c) Porównanie wysokości dźwięku z kamertonem'
+    text: 'Wysokość dźwięku zależy od częstotliwości drgań (im mniejsza częstotliwość, tym niższy dźwięk). Porównujemy obie częstotliwości:'
+    eq: '50\ \text{Hz} < 440\ \text{Hz}'
+result: '**(a)** Częstotliwość drgań skrzydeł wynosi $f = 50\ \text{Hz}$. **(b)** Okres jednego drgania wynosi $T = 0{,}02\ \text{s}$. **(c)** Buczenie kolibra jest dźwiękiem **niższym** niż dźwięk kamertonu.'
 ```
 
 ```reveal
 title: Zadanie 2 – długość i prędkość fali dźwiękowej
 prompt: 'Głośnik wysyła dźwięk o częstotliwości $680\ \text{Hz}$. Prędkość dźwięku w powietrzu wynosi $340\ \text{m/s}$. a) Oblicz długość tej fali dźwiękowej $\lambda$. b) Czy podczas słuchania muzyki cząsteczki powietrza wędrują od głośnika aż do naszego ucha? Wyjaśnij. c) Jak zmieni się długość fali w tym samym powietrzu, jeśli częstotliwość dźwięku wzrośnie dwukrotnie (do $1360\ \text{Hz}$)?'
 hint: 'Skorzystaj ze związku $v = \lambda \cdot f$, skąd $\lambda = v : f$. Pamiętaj, że prędkość dźwięku w tym samym powietrzu się nie zmienia!'
-answer: 'a) Z zależności $v = \lambda \cdot f$ wyznaczamy długość fali: $\lambda = \frac{v}{f} = \frac{340\ \text{m/s}}{680\ \text{Hz}} = 0{,}5\ \text{m}$ b) **Nie!** Fala mechaniczna przenosi **energię** (zaburzenie – zagęszczenia i rozrzedzenia), a nie samą materię. Cząsteczki powietrza jedynie drgają tam i z powrotem wokół swoich położeń równowagi. c) Prędkość dźwięku w powietrzu pozostaje stała ($340\ \text{m/s}$), więc przy dwa razy większej częstotliwości długość fali **zmaleje dwa razy**: $\lambda = 340 : 1360 = 0{,}25\ \text{m}$.'
+steps:
+  - label: '(a) Krok 1 – Związek prędkości, długości i częstotliwości fali'
+    eq: 'v = \lambda \cdot f'
+    op: 'Dzielimy obie strony przez częstotliwość $f$'
+    why: 'Szukamy długości fali $\lambda$, dlatego musimy oddzielić ją od częstotliwości $f$.'
+  - label: '(a) Krok 2 – Wzór na długość fali'
+    eq: '\lambda = \frac{v}{f}'
+    op: 'Podstawiamy $v = 340\ \text{m/s}$ oraz $f = 680\ \text{Hz}$'
+    why: 'Prędkość mamy w metrach na sekundę, a częstotliwość w hercach ($\frac{1}{\text{s}}$), więc wynik otrzymamy w metrach.'
+  - label: '(a) Krok 3 – Obliczenie długości fali'
+    eq: '\lambda = \frac{340\ \text{m/s}}{680\ \text{Hz}} = 0{,}5\ \text{m}'
+  - label: '(b) Czy cząsteczki powietrza wędrują do ucha?'
+    text: '**Nie!** Fala mechaniczna przenosi **energię** (zaburzenie – zagęszczenia i rozrzedzenia), a nie samą materię. Cząsteczki powietrza jedynie drgają tam i z powrotem wokół swoich położeń równowagi.'
+  - label: '(c) Krok 4 – Długość fali po dwukrotnym wzroście częstotliwości'
+    text: 'Prędkość dźwięku w tym samym powietrzu pozostaje stała ($v = 340\ \text{m/s}$). Podstawiamy nową częstotliwość $f_2 = 1360\ \text{Hz}$:'
+    eq: '\lambda_2 = \frac{340\ \text{m/s}}{1360\ \text{Hz}} = 0{,}25\ \text{m}'
+result: '**(a)** Długość fali wynosi $\lambda = 0{,}5\ \text{m}$. **(b)** Cząsteczki powietrza nie wędrują do ucha – drgają na miejscu. **(c)** Przy dwa razy większej częstotliwości długość fali **zmaleje dwa razy**, do $\lambda_2 = 0{,}25\ \text{m}$.'
 ```
 
 ```reveal
 title: Zadanie 3 – cień, półcień i prawo odbicia
 prompt: 'a) Promień światła pada na płaskie lusterko pod kątem $28^\circ$ do **powierzchni lustra**. Oblicz kąt padania $\alpha$, kąt odbicia $\beta$ oraz kąt między promieniem padającym a promieniem odbitym. b) Za nieprzezroczystą kulą na ekranie widać ciemny obszar otoczony jaśniejszą, rozmytą obwódką. Co mówi ta obserwacja o źródle światła? Jak nazywają się oba obszary?'
 hint: W podpunkcie a) pamiętaj, aby najpierw obliczyć kąt od normalnej!
-answer: 'a) Kąt padania mierzymy od normalnej: $\alpha = 90^\circ - 28^\circ = 62^\circ$. Z prawa odbicia $\beta = \alpha = 62^\circ$. Kąt między promieniem padającym a odbitym wynosi $\alpha + \beta = 62^\circ + 62^\circ = 124^\circ$. b) Ciemny środek to **cień całkowity** (nie dociera tam żaden promień), a jaśniejsza obwódka to **półcień** (dociera tam światło z części źródła). Obecność wyraźnego półcienia dowodzi, że źródło światła jest **rozciągłe** (duże) albo że kulę oświetla więcej niż jedno źródło.'
+steps:
+  - label: '(a) Krok 1 – Obliczenie kąta padania $\alpha$ od normalnej'
+    eq: '\alpha = 90^\circ - 28^\circ = 62^\circ'
+    op: 'Wyznaczamy kąt odbicia $\beta$ z prawa odbicia'
+    why: 'Kąt padania zawsze mierzymy od normalnej (prostopadłej do lustra), dlatego odejmujemy $28^\circ$ od $90^\circ$. Z prawa odbicia kąt odbicia jest równy kątowi padania.'
+  - label: '(a) Krok 2 – Kąt odbicia $\beta$'
+    eq: '\beta = \alpha = 62^\circ'
+    op: 'Dodajemy kąt padania i kąt odbicia'
+    why: 'Promień padający i promień odbity leżą po przeciwnych stronach normalnej, więc kąt między nimi to suma $\alpha + \beta$.'
+  - label: '(a) Krok 3 – Kąt między promieniem padającym a odbitym'
+    eq: '\alpha + \beta = 62^\circ + 62^\circ = 124^\circ'
+  - label: '(b) Cień całkowity i półcień'
+    text: 'Ciemny środek to **cień całkowity** (nie dociera tam żaden promień), a jaśniejsza obwódka to **półcień** (dociera tam światło z części źródła). Obecność wyraźnego półcienia dowodzi, że źródło światła jest **rozciągłe** (duże) albo że kulę oświetla więcej niż jedno źródło.'
+result: '**(a)** Kąt padania wynosi $\alpha = 62^\circ$, kąt odbicia $\beta = 62^\circ$, a kąt między promieniami $124^\circ$. **(b)** Na ekranie widać **cień całkowity** i **półcień**, co oznacza rozciągłe źródło światła lub kilka źródeł.'
 ```
 
 ```reveal
@@ -104,11 +151,23 @@ questions:
       - text: 4 Hz
         correct: true
       - text: 0,25 Hz
-        feedback: 'Częstotliwość to odwrotność okresu: f = 1 / T = 1 / 0,25 s = 4 Hz!'
+        feedback: 'Częstotliwość to odwrotność okresu: podstaw $T = 0{,}25\ \text{s}$ do wzoru $f = \frac{1}{T}$.'
       - text: 25 Hz
         feedback: 'Policz dokładnie 1 : 0,25 (ile ćwiartek mieści się w jednej sekundzie?).'
       - text: 2,5 Hz
         feedback: 1 podzielone przez 0,25 daje 4, a nie 2,5.
+    explanation: |
+      Częstotliwość jest odwrotnością okresu drgań:
+
+      $$
+      f = \frac{1}{T}
+      $$
+
+      Podstawiamy $T = 0{,}25\ \text{s}$:
+
+      $$
+      f = \frac{1}{0{,}25\ \text{s}} = 4\ \text{Hz}
+      $$
   - question: Fala na powierzchni wody ma długość λ = 2 m i częstotliwość f = 1,5 Hz. Z jaką prędkością rozchodzi się ta fala?
     options:
       - text: 3 m/s
@@ -119,6 +178,18 @@ questions:
         feedback: Długość fali i częstotliwość mnożymy przez siebie, a nie dodajemy.
       - text: 1,33 m/s
         feedback: Dzielenie długości fali przez częstotliwość daje złą jednostkę – użyj v = λ · f.
+    explanation: |
+      Korzystamy ze wzoru na prędkość fali:
+
+      $$
+      v = \lambda \cdot f
+      $$
+
+      Podstawiamy dane liczbowe:
+
+      $$
+      v = 2\ \text{m} \cdot 1{,}5\ \text{Hz} = 3\ \text{m/s}
+      $$
   - question: Dwa kamertony drgają z jednakową amplitudą, ale pierwszy ma częstotliwość 256 Hz, a drugi 512 Hz. Jak różnią się ich dźwięki?
     options:
       - text: Drugi kamerton wydaje dźwięk wyższy niż pierwszy.
@@ -140,9 +211,21 @@ questions:
       - text: 70°
         correct: true
       - text: 20°
-        feedback: Pamiętaj o pułapce! 20° to kąt do lustra. Kąt padania od normalnej wynosi 90° − 20° = 70°, więc β = 70°!
+        feedback: 'Pamiętaj o pułapce! $20^\circ$ to kąt do lustra, a kąt padania mierzymy od normalnej ($90^\circ - 20^\circ = 70^\circ$).'
       - text: 140°
         feedback: 140° to kąt między promieniem padającym a odbitym, a pytanie dotyczy wyłącznie kąta odbicia.
+    explanation: |
+      Kąt padania mierzymy od normalnej (prostopadłej do lustra):
+
+      $$
+      \alpha = 90^\circ - 20^\circ = 70^\circ
+      $$
+
+      Z prawa odbicia kąt odbicia jest równy kątowi padania:
+
+      $$
+      \beta = \alpha = 70^\circ
+      $$
   - question: Które ze zjawisk jest przykładem zamiany odbicia rozproszonego w odbicie zwierciadlane?
     options:
       - text: Deszcz pokrywający chropowaty asfalt gładką warstewką wody, przez co droga w nocy oślepia reflektorami jak lustro.

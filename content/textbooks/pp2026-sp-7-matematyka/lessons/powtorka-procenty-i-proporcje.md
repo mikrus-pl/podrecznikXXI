@@ -25,7 +25,7 @@ Zanim zasiądziesz do sprawdzianu, zbierzmy w jednym miejscu wszystkie narzędzi
 | **Lokata roczna (Belka $19\%$)** | „Lokata na rok, $p\%$ w skali roku” | odsetki netto = $\text{kapitał} \cdot \frac{p}{100} \cdot 0{,}81$ | $5000\ \text{zł}$ na $6\%$: $300 \cdot 0{,}81 = 243\ \text{zł}$ |
 | **VAT (netto $\leftrightarrow$ brutto)** | „Cena z VAT $23\% / 8\% / 5\%$” | netto $\to$ brutto: $\cdot 1{,}23$; brutto $\to$ netto: $: 1{,}23$ | brutto $369\ \text{zł}$ (VAT $23\%$): $369 : 1{,}23 = 300\ \text{zł}$ |
 | **Proporcjonalność prosta** | „Czy wielkości są wprost proporcjonalne?” | sprawdź, czy $\frac{y}{x} = a$ jest stałe (i $y=0$ dla $x=0$) | $y = 6x$ TAK; $y = 3x + 10$ NIE |
-| **Podział proporcjonalny** | „Podziel w stosunku $a : b : c$” | metoda jednej porcji: $ax + bx + cx = S$ | $450$ w $2 : 3$: $5x = 450 \implies 180$ i $270$ |
+| **Podział proporcjonalny** | „Podziel w stosunku $a : b : c$” | metoda jednej porcji: $ax + bx + cx = S$ | $450$ w $2 : 3$: $5x = 450$, więc $180$ i $270$ |
 
 ## Pięć najsłynniejszych pułapek rozdziału – sprawdź, czy w nie nie wpadasz!
 
@@ -189,14 +189,51 @@ Rozwiąż najpierw na kartce, a potem porównaj swój tok myślenia z rozwiązan
 title: 'Trening 1: Podwójna zmiana w drugą stronę'
 prompt: 'Cena tabletu najpierw wzrosła o $10\%$, a po miesiącu została obniżona o $20\%$. Po obu zmianach tablet kosztuje $1056\ \text{zł}$. Ile kosztował na samym początku?'
 hint: 'Oblicz łączny mnożnik obu zmian: $1{,}1 \cdot 0{,}8$. Następnie podziel $1056$ przez ten mnożnik.'
-answer: 'Oznaczamy cenę początkową przez $x$. Po podwyżce o $10\%$ i obniżce o $20\%$ nowa cena wynosi $x \cdot 1{,}1 \cdot 0{,}8 = 0{,}88 \cdot x$. Stąd $0{,}88 \cdot x = 1056$, więc $x = 1056 : 0{,}88 = 105\,600 : 88 = 1200\ \text{zł}$. Sprawdzenie: $1200 \cdot 1{,}1 = 1320\ \text{zł}$, a $1320 \cdot 0{,}8 = 1056\ \text{zł}$.'
+intro: 'Oznaczamy początkową cenę tabletu literą $x$. Podwyżka o $10\%$ odpowiada mnożnikowi $1{,}1$, a obniżka o $20\%$ – mnożnikowi $0{,}8$.'
+steps:
+  - label: 'Krok 1 – Zapisanie równania z oboma mnożnikami'
+    eq: 'x \cdot 1{,}1 \cdot 0{,}8 = 1056'
+    op: 'Mnożymy oba mnożniki zmiany ($1{,}1 \cdot 0{,}8$)'
+    why: 'Kolejne procentowe zmiany ceny zawsze mnożymy przez siebie, aby uzyskać jeden łączny mnożnik.'
+  - eq: '0{,}88 \cdot x = 1056'
+    op: 'Dzielimy obie strony równania przez $0{,}88$'
+    why: 'Gdy cofamy zmianę i szukamy ceny sprzed obu przekształceń, dzielimy nową cenę przez łączny mnożnik.'
+  - label: 'Krok 2 – Obliczenie ceny początkowej'
+    eq: 'x = 1056 : 0{,}88'
+    op: 'Przesuwamy przecinek o $2$ miejsca w prawo w obu liczbach'
+    why: 'Dzielenie przez liczbę całkowitą $88$ jest dużo wygodniejsze niż dzielenie przez ułamek dziesiętny $0{,}88$.'
+  - eq: 'x = 105\,600 : 88'
+    op: 'Wykonujemy dzielenie'
+    why: 'Wyznaczamy początkową cenę tabletu w złotych.'
+  - eq: 'x = 1200\ \text{zł}'
+    note: 'Sprawdzenie w przód: po podwyżce $1200 \cdot 1{,}1 = 1320\ \text{zł}$, a po obniżce $1320 \cdot 0{,}8 = 1056\ \text{zł}$ – zgadza się!'
+result: '**Odpowiedź:** Na samym początku tablet kosztował **$1200\ \text{zł}$**.'
 ```
 
 ```reveal
 title: 'Trening 2: Podział proporcjonalny i procent w jednym zadaniu'
 prompt: 'Trzy klasy zebrały na kiermaszu łącznie $1800\ \text{zł}$, a ich zbiórki miały się do siebie jak $2 : 3 : 4$. Klasa z największą kwotą przeznaczyła $15\%$ swoich pieniędzy na zakup materiałów, a resztę wpłaciła na schronisko dla zwierząt. Ile złotych przekazała schronisku?'
 hint: 'Najpierw podziel $1800\ \text{zł}$ metodą jednej porcji $x$, znajdź największą część ($4x$), a potem policz z niej $85\%$ (czyli $100\% - 15\%$).'
-answer: 'Równanie podziału: $2x + 3x + 4x = 1800 \implies 9x = 1800 \implies x = 200\ \text{zł}$. Największa część to $4 \cdot 200 = 800\ \text{zł}$. Na schronisko trafiło $85\%$ tej kwoty: $0{,}85 \cdot 800 = 680\ \text{zł}$ (materiały kosztowały $15\% \cdot 800 = 120\ \text{zł}$).'
+intro: 'Stosujemy metodę jednej porcji $x$: klasy zebrały kolejno $2x$, $3x$ oraz $4x$.'
+steps:
+  - label: 'Krok 1 – Ułożenie równania podziału'
+    eq: '2x + 3x + 4x = 1800'
+    op: 'Dodajemy wszystkie porcje po lewej stronie'
+    why: 'Łącznie mamy $2 + 3 + 4 = 9$ jednakowych porcji o sumie $1800\ \text{zł}$.'
+  - eq: '9x = 1800'
+    op: 'Dzielimy obie strony przez $9$'
+    why: 'W ten sposób wyznaczamy wartość jednej porcji $x$.'
+  - eq: 'x = 200\ \text{zł}'
+    op: 'Mnożymy jedną porcję przez $4$'
+    why: 'Najwięcej zebrała trzecia klasa, której przypada $4x$.'
+  - label: 'Krok 2 – Największa zbiórka'
+    eq: '4 \cdot 200\ \text{zł} = 800\ \text{zł}'
+    op: 'Obliczamy $85\%$ tej kwoty (bo $100\% - 15\% = 85\%$)'
+    why: 'Klasa wydała $15\%$ na materiały, więc na schronisko została pozostała część, czyli $85\%$.'
+  - label: 'Krok 3 – Kwota przekazana schronisku'
+    eq: '0{,}85 \cdot 800\ \text{zł} = 680\ \text{zł}'
+    note: 'Sprawdzenie: materiały kosztowały $0{,}15 \cdot 800 = 120\ \text{zł}$, a $680 + 120 = 800\ \text{zł}$.'
+result: '**Odpowiedź:** Klasa przekazała schronisku **$680\ \text{zł}$**.'
 ```
 
 ## Quiz powtórkowy

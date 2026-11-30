@@ -148,57 +148,123 @@ Rozwiąż wszystkie siedem zadań w zeszycie z pełnymi obliczeniami, prostym ry
 title: Zadanie 1 (2 pkt) – zamiana km/h i m/s
 prompt: 'Gepard w pogoni biegnie z prędkością $25\ \text{m/s}$, a motocykl jedzie szosą z prędkością $108\ \text{km/h}$. Który z nich porusza się szybciej i o ile kilometrów na godzinę?'
 hint: 'Zamień prędkość geparda na $\text{km/h}$, mnożąc $25$ przez $3{,}6$.'
-answer: |-
-  - Prędkość geparda w $\text{km/h}$: $25 \cdot 3{,}6 = 75 + 15 = \mathbf{90\ \text{km/h}}$. **(1 pkt)**
-  - Porównanie: **motocykl jest szybszy** od geparda o $108 - 90 = \mathbf{18\ \text{km/h}}$ (czyli o $5\ \text{m/s}$). **(1 pkt)**
+steps:
+  - label: 'Krok 1 – Zamiana prędkości geparda na km/h (1 pkt)'
+    eq: 'v_{\text{geparda}} = 25 \cdot 3{,}6'
+    op: 'Rozbijamy mnożenie ($25 \cdot 3 + 25 \cdot 0{,}6$)'
+    why: 'Aby przejść z $\text{m/s}$ na $\text{km/h}$, mnożymy przez $3{,}6$. Rozbicie ułatwia liczenie w głowie: $25 \cdot 3 = 75$ i $25 \cdot 0{,}6 = 15$.'
+  - eq: 'v_{\text{geparda}} = 75 + 15 = 90\ \text{km/h}'
+    op: 'Porównujemy prędkość motocykla ($108\ \text{km/h}$) z prędkością geparda ($90\ \text{km/h}$)'
+    why: 'Obie prędkości są już w tych samych jednostkach ($\text{km/h}$), więc możemy policzyć ich różnicę.'
+  - label: 'Krok 2 – Różnica prędkości (1 pkt)'
+    eq: '108 - 90 = 18\ \text{km/h}'
+    note: 'To dokładnie $5\ \text{m/s}$.'
+result: '**Motocykl jest szybszy** od geparda o **$18\ \text{km/h}$** (czyli o $5\ \text{m/s}$).'
 ```
 
 ```reveal
 title: Zadanie 2 (3 pkt) – obliczanie drogi i prędkości z ułamkiem godziny
 prompt: 'a) Rowerzysta jechał przez $1\ \text{h}\ 15\ \text{min}$ ze stałą prędkością $16\ \text{km/h}$. Jaką drogę pokonał? b) Pociąg przejechał trasę $180\ \text{km}$ w czasie $1\ \text{h}\ 30\ \text{min}$. Z jaką średnią prędkością jechał?'
 hint: 'Pamiętaj o właściwej zamianie minut: $1\ \text{h}\ 15\ \text{min} = 1{,}25\ \text{h}$, a $1\ \text{h}\ 30\ \text{min} = 1{,}5\ \text{h}$.'
-answer: |-
-  - a) $t = 1\ \text{h}\ 15\ \text{min} = 1{,}25\ \text{h}$; droga: $s = 16 \cdot 1{,}25 = 16 + 4 = \mathbf{20\ \text{km}}$. **(1,5 pkt)**
-  - b) $t = 1\ \text{h}\ 30\ \text{min} = 1{,}5\ \text{h}$; prędkość: $v = 180 : 1{,}5 = 1800 : 15 = \mathbf{120\ \text{km/h}}$. **(1,5 pkt)**
+steps:
+  - label: 'Podpunkt a) – Zamiana czasu i obliczenie drogi (1,5 pkt)'
+    text: 'Zamieniamy czas na godziny: $15\ \text{min}$ to ćwierć godziny, więc $t = 1\ \text{h}\ 15\ \text{min} = 1{,}25\ \text{h}$.'
+    eq: 's = 16 \cdot 1{,}25'
+    op: 'Rozbijamy mnożenie na całą godzinę i kwadrans ($16 \cdot 1 + 16 \cdot 0{,}25$)'
+    why: 'W godzinę rowerzysta jedzie $16\ \text{km}$, a w ćwierć godziny czwartą część tej drogi ($4\ \text{km}$).'
+  - eq: 's = 16 + 4 = 20\ \text{km}'
+  - label: 'Podpunkt b) – Zamiana czasu i obliczenie prędkości (1,5 pkt)'
+    text: 'Zamieniamy czas na godziny: $30\ \text{min}$ to pół godziny, więc $t = 1\ \text{h}\ 30\ \text{min} = 1{,}5\ \text{h}$.'
+    eq: 'v = 180 : 1{,}5'
+    op: 'Przesuwamy przecinek o jedno miejsce w prawo w obu liczbach'
+    why: 'Zamiana na dzielenie liczb naturalnych ($1800 : 15$) usuwa przecinek z dzielnika.'
+  - eq: 'v = 1800 : 15 = 120\ \text{km/h}'
+result: 'Wyniki: a) rowerzysta pokonał **$20\ \text{km}$**, b) średnia prędkość pociągu wyniosła **$120\ \text{km/h}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 (3 pkt) – podróż autobusem z postojem
 prompt: 'Autobus wycieczkowy wyjechał o godzinie $7{:}40$. Przez $1\ \text{h}\ 30\ \text{min}$ jechał z prędkością $70\ \text{km/h}$, potem miał $25\ \text{min}$ postoju na parkingu, a ostatnie $45\ \text{km}$ trasy pokonał w czasie $45\ \text{min}$. a) Ile kilometrów liczyła cała trasa? b) O której godzinie autobus dotarł na miejsce?'
 hint: 'Rozpisz trzy etapy: jazda I $\to$ postój $\to$ jazda II. Do godziny przyjazdu dodaj wszystkie trzy czasy!'
-answer: |-
-  - Etap 1 ($7{:}40 \to 9{:}10$): droga $1{,}5 \cdot 70 = 70 + 35 = 105\ \text{km}$. **(1 pkt)**
-  - Postój ($9{:}10 \to 9{:}35$): $25\ \text{min}$, droga $0\ \text{km}$.
-  - Etap 2 ($9{:}35 \to 10{:}20$): $45\ \text{min}$, droga $45\ \text{km}$.
-  - a) Cała trasa: $105 + 45 = \mathbf{150\ \text{km}}$. **(1 pkt)**
-  - b) Godzina przyjazdu: **$10{:}20$**. **(1 pkt)**
+steps:
+  - label: 'Krok 1 – Droga w etapie 1 (1 pkt)'
+    text: 'Czas jazdy to $1\ \text{h}\ 30\ \text{min} = 1{,}5\ \text{h}$, czyli od $7{:}40$ do $9{:}10$.'
+    eq: 's_1 = 1{,}5 \cdot 70'
+    op: 'Rozbijamy mnożenie na całą godzinę i pół godziny ($70 + 35$)'
+    why: 'W godzinę autobus pokonuje $70\ \text{km}$, a w pół godziny połowę tej drogi ($35\ \text{km}$).'
+  - eq: 's_1 = 70 + 35 = 105\ \text{km}'
+    op: 'Dodajemy drogę z etapu 2 ($45\ \text{km}$)'
+    why: 'Podczas postoju ($9{:}10 \to 9{:}35$) autobus nie pokonał żadnej drogi ($0\ \text{km}$), a w etapie 2 przejechał jeszcze $45\ \text{km}$.'
+  - label: 'Krok 2 – Długość całej trasy – podpunkt a) (1 pkt)'
+    eq: 's = 105 + 45 = 150\ \text{km}'
+    op: 'Śledzimy zegar przez wszystkie trzy etapy podróży'
+    why: 'Do godziny wyjazdu ($7{:}40$) dodajemy kolejno $1\ \text{h}\ 30\ \text{min}$, $25\ \text{min}$ postoju i $45\ \text{min}$ drugiej jazdy.'
+  - label: 'Krok 3 – Godzina przyjazdu – podpunkt b) (1 pkt)'
+    eq: '7{:}40 \xrightarrow{+1\ \text{h}\ 30\ \text{min}} 9{:}10 \xrightarrow{+25\ \text{min}} 9{:}35 \xrightarrow{+45\ \text{min}} 10{:}20'
+result: 'a) Cała trasa liczyła **$150\ \text{km}$**. b) Autobus dotarł na miejsce o godzinie **$10{:}20$**.'
 ```
 
 ```reveal
 title: Zadanie 4 (2 pkt) – spotkanie w drodze
 prompt: 'Dwie miejscowości dzieli $42\ \text{km}$. O godzinie $14{:}00$ wyruszyli naprzeciw siebie dwaj rowerzyści: pierwszy jedzie $15\ \text{km/h}$, a drugi $13\ \text{km/h}$. O której godzinie się spotkają?'
 hint: 'Policz prędkość zbliżania ($15 + 13$) i podziel przez nią całą odległość ($42\ \text{km}$).'
-answer: |-
-  - Prędkość zbliżania: $15 + 13 = 28\ \text{km/h}$. Czas do spotkania: $42 : 28 = \frac{3}{2} = 1{,}5\ \text{h} = 1\ \text{h}\ 30\ \text{min}$. **(1 pkt)**
-  - Godzina spotkania: $14{:}00 + 1\ \text{h}\ 30\ \text{min} = \mathbf{15{:}30}$. *(Sprawdzenie: $1{,}5 \cdot 15 + 1{,}5 \cdot 13 = 22{,}5 + 19{,}5 = 42\ \text{km}$.)* **(1 pkt)**
+steps:
+  - label: 'Krok 1 – Prędkość zbliżania'
+    eq: 'v_{\text{zbliżania}} = 15 + 13 = 28\ \text{km/h}'
+    op: 'Dzielimy odległość ($42\ \text{km}$) przez prędkość zbliżania ($28\ \text{km/h}$)'
+    why: 'Rowerzyści jadą naprzeciw siebie, więc w każdą godzinę zbliżają się do siebie o $28\ \text{km}$.'
+  - label: 'Krok 2 – Czas do spotkania (1 pkt)'
+    eq: 't = 42 : 28 = \frac{42}{28}'
+    op: 'Skracamy ułamek przez $14$ i zamieniamy na godziny i minuty'
+    why: 'Ułamek $\frac{3}{2}\ \text{h} = 1{,}5\ \text{h}$ to dokładnie $1$ godzina i $30$ minut.'
+  - eq: 't = \frac{3}{2}\ \text{h} = 1\ \text{h}\ 30\ \text{min}'
+    op: 'Dodajemy czas jazdy do godziny wyjazdu ($14{:}00$)'
+    why: 'Obliczamy dokładną godzinę spotkania na zegarze.'
+  - label: 'Krok 3 – Godzina spotkania (1 pkt)'
+    eq: '14{:}00 + 1\ \text{h}\ 30\ \text{min} = 15{:}30'
+    note: 'Sprawdzenie: $1{,}5 \cdot 15 + 1{,}5 \cdot 13 = 22{,}5 + 19{,}5 = 42\ \text{km}$.'
+result: 'Rowerzyści spotkają się o godzinie **$15{:}30$**.'
 ```
 
 ```reveal
 title: Zadanie 5 (2 pkt) – obliczenia kalendarzowe
 prompt: 'Obóz harcerski zaczyna się w **piątek $24$ lipca** i kończy dokładnie $14$ dni później. a) Jakiego dnia sierpnia kończy się obóz? b) W jaki dzień tygodnia wypadnie $10$ sierpnia tego samego roku?'
 hint: 'Lipiec ma $31$ dni! Policz, ile dni zostaje w lipcu ($31 - 24$), a potem dodaj brakujące dni w sierpniu.'
-answer: |-
-  - a) Od $24$ lipca do $31$ lipca mija $31 - 24 = 7$ dni. Pozostaje jeszcze $14 - 7 = 7$ dni sierpnia – obóz kończy się **$7$ sierpnia** (to również piątek, bo minęły dokładnie $2$ pełne tygodnie!). **(1 pkt)**
-  - b) Od $7$ sierpnia (piątek) do $10$ sierpnia mijają $3$ dni: sobota, niedziela, **poniedziałek**. **(1 pkt)**
+steps:
+  - label: 'Podpunkt a) – Dni pozostałe w lipcu'
+    text: 'Lipiec ma $31$ dni, więc od $24$ lipca do końca miesiąca mija:'
+    eq: '31 - 24 = 7\ \text{dni}'
+    op: 'Odejmujemy $7$ dni lipcowych od $14$ dni obozu'
+    why: 'Sprawdzamy, ile dni obozu przypada już w sierpniu.'
+  - label: 'Podpunkt a) – Data zakończenia obozu (1 pkt)'
+    eq: '14 - 7 = 7\ \text{sierpnia}'
+    note: 'Ponieważ minęło dokładnie $14$ dni ($2$ pełne tygodnie), $7$ sierpnia to również **piątek**.'
+  - label: 'Podpunkt b) – Dzień tygodnia $10$ sierpnia (1 pkt)'
+    text: 'Od $7$ sierpnia (piątek) do $10$ sierpnia mijają $10 - 7 = 3$ dni: sobota, niedziela, poniedziałek.'
+    eq: '\text{piątek} + 3\ \text{dni} = \text{poniedziałek}'
+result: 'a) Obóz kończy się **$7$ sierpnia** (w piątek). b) $10$ sierpnia wypadnie w **poniedziałek**.'
 ```
 
 ```reveal
 title: Zadanie 6 (3 pkt) – skala na mapie i planie w obie strony
 prompt: 'a) Na mapie w skali $1 : 250\,000$ odległość między dwoma miastami wynosi $8\ \text{cm}$. Ile kilometrów dzieli te miasta w rzeczywistości? b) Ściana sali gimnastycznej ma długość $24\ \text{m}$. Jaką długość w centymetrach będzie miała na planie w skali $1 : 200$?'
 hint: 'Najpierw zapisz każdą skalę w postaci mianowanej: w podpunkcie a odetnij $5$ zer, w podpunkcie b odetnij $2$ zera!'
-answer: |-
-  - a) Skala $1 : 250\,000 \to 1\ \text{cm}$ na mapie to $250\,000\ \text{cm} = 2{,}5\ \text{km}$ w terenie. Odległość rzeczywista: $8 \cdot 2{,}5 = \mathbf{20\ \text{km}}$. **(1,5 pkt)**
-  - b) Skala $1 : 200 \to 1\ \text{cm}$ na planie to $200\ \text{cm} = 2\ \text{m}$ w terenie. Długość na planie: $24 : 2 = \mathbf{12\ \text{cm}}$. **(1,5 pkt)**
+steps:
+  - label: 'Podpunkt a) – Skala mianowana mapy'
+    text: 'Odetnij $5$ zer (przesuń przecinek o $5$ miejsc w lewo), aby zamienić centymetry na kilometry.'
+    eq: '1\ \text{cm} \to 250\,000\ \text{cm} = 2{,}5\ \text{km}'
+    op: 'Mnożymy odległość na mapie ($8\ \text{cm}$) przez $2{,}5\ \text{km}$'
+    why: 'Przechodząc z mapy w teren, mnożymy liczbę centymetrów przez wartość $1\ \text{cm}$ w terenie.'
+  - label: 'Podpunkt a) – Odległość rzeczywista (1,5 pkt)'
+    eq: '8 \cdot 2{,}5 = 20\ \text{km}'
+  - label: 'Podpunkt b) – Skala mianowana planu'
+    text: 'Odetnij $2$ zera, aby zamienić centymetry na metry.'
+    eq: '1\ \text{cm} \to 200\ \text{cm} = 2\ \text{m}'
+    op: 'Dzielimy długość ściany ($24\ \text{m}$) przez $2\ \text{m}$'
+    why: 'Przechodząc z terenu na plan, dzielimy rzeczywistą długość przez to, ile metrów mieści się w $1\ \text{cm}$ na planie.'
+  - label: 'Podpunkt b) – Długość ściany na planie (1,5 pkt)'
+    eq: '24 : 2 = 12\ \text{cm}'
+result: 'a) Miasta dzieli w terenie **$20\ \text{km}$**. b) Ściana na planie będzie miała długość **$12\ \text{cm}$**.'
 ```
 
 ```reveal
@@ -226,7 +292,16 @@ questions:
         feedback: '$18 \cdot 3{,}6 = 64{,}8\ \text{km/h}$. Sprawdź $540 : 36 = 15$.'
       - text: '$12\ \text{m/s}$'
         feedback: '$12 \cdot 3{,}6 = 43{,}2\ \text{km/h}$, za mało!'
-    explanation: '$54 : 3{,}6 = 540 : 36 = 15\ \text{m/s}$.'
+    explanation: |
+      Aby zamienić $\text{km/h}$ na $\text{m/s}$, dzielimy przez $3{,}6$:
+
+      $$
+      54 : 3{,}6 = 540 : 36
+      $$
+
+      $$
+      540 : 36 = 15\ \text{m/s}
+      $$
   - question: 'Sokół leci ze stałą prędkością $30\ \text{m/s}$. Ile kilometrów przeleci w ciągu $1$ godziny?'
     options:
       - text: '$108\ \text{km}$'
@@ -237,7 +312,14 @@ questions:
         feedback: '$90\ \text{km/h}$ to $25\ \text{m/s}$. Tutaj $30 \cdot 3{,}6 = 108\ \text{km/h}$.'
       - text: '$180\ \text{km}$'
         feedback: '$180\ \text{km/h}$ to aż $50\ \text{m/s}$.'
-    explanation: '$30\ \text{m/s} = 30 \cdot 3{,}6 = 108\ \text{km/h}$, więc w $1\ \text{h}$ przeleci $108\ \text{km}$.'
+    explanation: |
+      Zamieniamy prędkość z $\text{m/s}$ na $\text{km/h}$, mnożąc przez $3{,}6$:
+
+      $$
+      30 \cdot 3{,}6 = 108\ \text{km/h}
+      $$
+
+      W ciągu $1$ godziny sokół przeleci więc $108\ \text{km}$.
   - question: 'Samochód jedzie $90\ \text{km/h}$. Jaką drogę pokona w czasie $20\ \text{minut}$?'
     options:
       - text: '$30\ \text{km}$'
@@ -248,7 +330,18 @@ questions:
         feedback: '$45\ \text{km}$ to droga w $30\ \text{minut}$ (pół godziny).'
       - text: '$1800\ \text{km}$'
         feedback: 'Pomnożono $\text{km/h}$ przez minuty bez zamiany na godziny!'
-    explanation: '$20\ \text{min} = \frac{1}{3}\ \text{h}$, więc $s = 90 \cdot \frac{1}{3} = 30\ \text{km}$.'
+    explanation: |
+      Najpierw zamieniamy minuty na ułamek godziny:
+
+      $$
+      20\ \text{min} = \frac{20}{60}\ \text{h} = \frac{1}{3}\ \text{h}
+      $$
+
+      Następnie obliczamy drogę:
+
+      $$
+      s = 90 \cdot \frac{1}{3} = 30\ \text{km}
+      $$
   - question: 'Koncert zaczął się o $18{:}50$ i zakończył o $21{:}15$. Jak długo trwał?'
     options:
       - text: '$2\ \text{h}\ 25\ \text{min}$'
@@ -259,7 +352,12 @@ questions:
         feedback: 'Od $19{:}00$ do $21{:}00$ mijają $2$ godziny, nie $3$!'
       - text: '$2\ \text{h}\ 35\ \text{min}$'
         feedback: 'Policz sumę minut: $10\ \text{min} + 15\ \text{min} = 25\ \text{min}$.'
-    explanation: '$10\ \text{min}$ (do $19{:}00$) + $2\ \text{h}$ (do $21{:}00$) + $15\ \text{min}$ = $2\ \text{h}\ 25\ \text{min}$.'
+    explanation: |
+      Liczymy czas skokami do pełnych godzin: od $18{:}50$ do $19{:}00$ ($10\ \text{min}$), potem do $21{:}00$ ($2\ \text{h}$) i do $21{:}15$ ($15\ \text{min}$):
+
+      $$
+      10\ \text{min} + 2\ \text{h} + 15\ \text{min} = 2\ \text{h}\ 25\ \text{min}
+      $$
   - question: 'Która z poniższych map przedstawia obszar w NAJBARDZIEJ SZCZEGÓŁOWY sposób (gdzie $1\ \text{cm}$ odpowiada najmniejszej odległości w terenie)?'
     options:
       - text: '$1 : 25\,000$'
@@ -280,8 +378,21 @@ questions:
       - text: '$1 : 50$'
         feedback: '$1\ \text{cm} \to 5\ \text{m} = 500\ \text{cm}$, dopisujemy dwa zera, nie jedno!'
       - text: '$1 : 2000$'
-        feedback: 'Nie podzielono przez $4\ \text{cm}$! $20\ \text{m} : 4 = 5\ \text{m} = 500\ \text{cm}$.'
-    explanation: '$4\ \text{cm} \to 20\ \text{m}$, więc $1\ \text{cm} \to 5\ \text{m} = 500\ \text{cm}$. Skala wynosi $1 : 500$.'
+        feedback: 'Nie podzielono przez $4\ \text{cm}$! Dzielimy $20\ \text{m} : 4 = 5\ \text{m}$, czyli $500\ \text{cm}$.'
+    explanation: |
+      Sprawdzamy, ile metrów odpowiada $1\ \text{cm}$ na planie:
+
+      $$
+      20\ \text{m} : 4 = 5\ \text{m}
+      $$
+
+      Zamieniamy metry na centymetry:
+
+      $$
+      5\ \text{m} = 500\ \text{cm}
+      $$
+
+      Skala planu wynosi $1 : 500$.
   - question: 'Która równość jest PRAWDZIWA?'
     options:
       - text: '$6\ \text{km}\ 90\ \text{m} = 6{,}09\ \text{km}$'
@@ -292,7 +403,18 @@ questions:
         feedback: '$4{,}5\ \text{m}$ to $4\ \text{m}\ 50\ \text{cm}$, a $4\ \text{m}\ 5\ \text{cm} = 4{,}05\ \text{m}$.'
       - text: '$2\ \text{h}\ 15\ \text{min} = 2{,}15\ \text{h}$'
         feedback: '$15\ \text{min}$ to ćwierć godziny, więc $2\ \text{h}\ 15\ \text{min} = 2{,}25\ \text{h}$!'
-    explanation: '$90\ \text{m} = \frac{90}{1000}\ \text{km} = 0{,}090\ \text{km} = 0{,}09\ \text{km}$, więc $6\ \text{km}\ 90\ \text{m} = 6{,}09\ \text{km}$.'
+    explanation: |
+      Jeden kilometr ma $1000\ \text{m}$, więc $90\ \text{m}$ zamieniamy na ułamek kilometra:
+
+      $$
+      90\ \text{m} = \frac{90}{1000}\ \text{km} = 0{,}09\ \text{km}
+      $$
+
+      Dodajemy pełne kilometry:
+
+      $$
+      6\ \text{km}\ 90\ \text{m} = 6{,}09\ \text{km}
+      $$
   - question: 'Jeśli $10$ maja wypada w niedzielę, to w jaki dzień tygodnia wypadnie $1$ czerwca tego samego roku?'
     options:
       - text: 'W poniedziałek'
@@ -300,10 +422,23 @@ questions:
       - text: 'W niedzielę'
         feedback: 'Maj ma $31$ dni! Od $10$ maja do $31$ maja mija $21$ dni (więc $31$ maja to niedziela), a $1$ czerwca to poniedziałek!'
       - text: 'We wtorek'
-        feedback: 'Policz uważnie: $31 - 10 = 21$ dni w maju $+ 1$ dzień w czerwcu = $22$ dni; $22 = 3 \cdot 7 + 1$, więc niedziela $+ 1$ dzień = poniedziałek.'
+        feedback: 'Policz uważnie: $21$ dni w maju plus $1$ dzień w czerwcu to $22$ dni, a $22 = 3 \cdot 7 + 1$ (reszta $1$ daje poniedziałek).'
       - text: 'W sobotę'
         feedback: 'Maj ma $31$ dni, a nie $30$! Dlatego $1$ czerwca wypada dzień po niedzieli.'
-    explanation: 'Maj ma $31$ dni. Od $10$ maja do $1$ czerwca mija $(31 - 10) + 1 = 22$ dni. $22 = 3 \cdot 7 + 1$, więc niedziela $+ 1$ dzień = poniedziałek.'
+    explanation: |
+      Maj ma $31$ dni, więc od $10$ maja do $1$ czerwca mija:
+
+      $$
+      (31 - 10) + 1 = 22\ \text{dni}
+      $$
+
+      Dzielimy liczbę dni przez $7$ z resztą:
+
+      $$
+      22 = 3 \cdot 7 + 1
+      $$
+
+      Reszta $1$ oznacza przesunięcie o jeden dzień po niedzieli, czyli poniedziałek.
 ```
 
 ## Część IV – Samoocena i podsumowanie

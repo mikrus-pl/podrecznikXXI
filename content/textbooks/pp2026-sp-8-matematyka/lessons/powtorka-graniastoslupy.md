@@ -189,22 +189,67 @@ pairs:
 title: Zadanie treningowe 1 – sześcian od pola do przekątnej i objętości
 prompt: 'Pole powierzchni całkowitej sześcianu wynosi $150\ \text{cm}^2$. Oblicz długość jego krawędzi $a$, długość przekątnej bryły $d$ oraz objętość $V$.'
 hint: 'Sześcian ma $6$ jednakowych kwadratowych ścian, więc najpierw wyznacz pole jednej ściany: $a^2 = P_c : 6$.'
-answer: |
-  1. $6a^2 = 150 \Rightarrow a^2 = 25 \Rightarrow \mathbf{a = 5\ \text{cm}}$.
-  2. Przekątna sześcianu: **$d = 5\sqrt{3}\ \text{cm}$**.
-  3. Objętość: $V = 5^3 = \mathbf{125\ \text{cm}^3}$.
+steps:
+  - label: 'Krok 1 – Długość krawędzi $a$'
+    text: 'Sześcian ma $6$ jednakowych ścian kwadratowych, więc przyrównujemy $6a^2$ do $150$:'
+    eq: '6a^2 = 150'
+    op: 'Dzielimy obie strony przez $6$'
+    why: 'Otrzymujemy pole jednej kwadratowej ściany sześcianu ($a^2$).'
+  - eq: 'a^2 = 25'
+    op: 'Wyciągamy pierwiastek kwadratowy ($a > 0$)'
+    why: 'Długość krawędzi jest dodatnia, a $5^2 = 25$.'
+  - eq: 'a = 5\ \text{cm}'
+    op: 'Wstawiamy $a = 5\ \text{cm}$ do wzoru na przekątną sześcianu ($d = a\sqrt{3}$)'
+    why: 'Znajomość krawędzi pozwala od razu wyznaczyć przekątną bryły.'
+  - label: 'Krok 2 – Przekątna sześcianu'
+    eq: 'd = 5\sqrt{3}\ \text{cm}'
+    op: 'Obliczamy objętość sześcianu ze wzoru $V = a^3$'
+    why: 'Objętość sześcianu to trzecia potęga długości jego krawędzi.'
+  - label: 'Krok 3 – Objętość sześcianu'
+    eq: 'V = 5^3 = 125\ \text{cm}^3'
+result: 'Krawędź sześcianu ma długość **$5\ \text{cm}$**, przekątna bryły wynosi **$5\sqrt{3}\ \text{cm}$**, a objętość to **$125\ \text{cm}^3$**.'
 ```
 
 ```reveal
 title: Zadanie treningowe 2 – graniastosłup prosty o podstawie trapezu równoramiennego
 prompt: 'Podstawą graniastosłupa prostego jest trapez równoramienny o podstawach $12\ \text{cm}$ i $6\ \text{cm}$ oraz wysokości trapezu $4\ \text{cm}$. Wysokość graniastosłupa wynosi $10\ \text{cm}$. Oblicz pole powierzchni całkowitej $P_c$ oraz objętość $V$ tej bryły.'
 hint: 'Aby policzyć obwód trapezu, wyznacz najpierw długość ramienia z twierdzenia Pitagorasa (kawałek odcięty od dłuższej podstawy ma długość $\frac{12 - 6}{2} = 3\ \text{cm}$).'
-answer: |
-  1. **Pole podstawy (trapezu):** $P_p = \frac{(12 + 6) \cdot 4}{2} = \frac{18 \cdot 4}{2} = 36\ \text{cm}^2$.
-  2. **Objętość:** $V = P_p \cdot H = 36 \cdot 10 = \mathbf{360\ \text{cm}^3}$.
-  3. **Ramię trapezu $c$:** odcinek przy dłuższej podstawie wynosi $\frac{12 - 6}{2} = 3\ \text{cm}$. Z Pitagorasa: $c = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = 5\ \text{cm}$.
-  4. **Obwód podstawy i pole boczne:** $O_p = 12 + 6 + 5 + 5 = 28\ \text{cm}$, więc $P_b = 28 \cdot 10 = 280\ \text{cm}^2$.
-  5. **Pole całkowite:** $P_c = 2 \cdot 36 + 280 = 72 + 280 = \mathbf{352\ \text{cm}^2}$.
+steps:
+  - label: 'Krok 1 – Pole podstawy (trapezu równoramiennego)'
+    eq: 'P_p = \frac{(12 + 6) \cdot 4}{2}'
+    op: 'Dodajemy podstawy ($12 + 6 = 18$) i dzielimy przez $2$'
+    why: 'Skrócenie ułamka od razu upraszcza rachunek do $9 \cdot 4$.'
+  - eq: 'P_p = 9 \cdot 4 = 36\ \text{cm}^2'
+    op: 'Mnożymy pole podstawy przez wysokość graniastosłupa ($H = 10\ \text{cm}$)'
+    why: 'Objętość każdego graniastosłupa prostego liczymy ze wzoru $V = P_p \cdot H$.'
+  - label: 'Krok 2 – Objętość graniastosłupa'
+    eq: 'V = 36 \cdot 10 = 360\ \text{cm}^3'
+    op: 'Wyznaczamy fragment odcięty z dłuższej podstawy przez wysokość trapezu'
+    why: 'Do pola bocznego potrzebny jest obwód trapezu, więc najpierw musimy policzyć długość ramienia $c$.'
+  - label: 'Krok 3 – Długość ramienia trapezu $c$'
+    text: 'Dwie wysokości trapezu równoramiennego odcinają przy dłuższej podstawie po dwa jednakowe kawałki:'
+    eq: 'x = \frac{12 - 6}{2} = 3\ \text{cm}'
+    op: 'Stosujemy twierdzenie Pitagorasa dla przyprostokątnych $3\ \text{cm}$ i $4\ \text{cm}$'
+    why: 'Ramię trapezu $c$ jest przeciwprostokątną w odciętym trójkącie prostokątnym.'
+  - eq: 'c = \sqrt{3^2 + 4^2}'
+    op: 'Dodajemy kwadraty ($9 + 16 = 25$) i wyciągamy pierwiastek'
+    why: 'Rozpoznajemy trójkę pitagorejską $3$–$4$–$5$, więc ramię ma $5\ \text{cm}$.'
+  - eq: 'c = \sqrt{25} = 5\ \text{cm}'
+    op: 'Obliczamy obwód trapezu (sumę wszystkich czterech boków)'
+    why: 'Pole boczne graniastosłupa prostego najwygodniej policzyć ze wzoru $P_b = O_p \cdot H$.'
+  - label: 'Krok 4 – Obwód podstawy i pole boczne'
+    eq: 'O_p = 12 + 6 + 5 + 5 = 28\ \text{cm}'
+    op: 'Mnożymy obwód podstawy przez wysokość bryły ($H = 10\ \text{cm}$)'
+    why: 'Ściany boczne po rozłożeniu tworzą jeden prostokąt o wymiarach $O_p \times H$.'
+  - eq: 'P_b = 28 \cdot 10 = 280\ \text{cm}^2'
+    op: 'Dodajemy pola DWÓCH podstaw i pole boczne ($P_c = 2P_p + P_b$)'
+    why: 'Każdy graniastosłup ma dwie identyczne podstawy – dolną i górną.'
+  - label: 'Krok 5 – Pole powierzchni całkowitej'
+    eq: 'P_c = 2 \cdot 36 + 280'
+    op: 'Mnożymy $2 \cdot 36 = 72$ i dodajemy $280$'
+    why: 'Otrzymujemy pole całej powierzchni bryły.'
+  - eq: 'P_c = 72 + 280 = 352\ \text{cm}^2'
+result: 'Pole powierzchni całkowitej graniastosłupa wynosi **$352\ \text{cm}^2$**, a jego objętość to **$360\ \text{cm}^3$**.'
 ```
 
 ## Rozgrzewka przed sprawdzianem
@@ -233,7 +278,24 @@ questions:
         feedback: '$24\ \text{cm}^2$ to pole tylko jednej z czterech ścian bocznych.'
       - text: '$72\ \text{cm}^2$'
         feedback: 'Najpierw wyznacz wysokość: $H = 72 : 9 = 8\ \text{cm}$, potem policz $P_b = 4 \cdot 3 \cdot 8$.'
-    explanation: 'Pole podstawy $P_p = 3^2 = 9\ \text{cm}^2$, więc wysokość $H = 72 : 9 = 8\ \text{cm}$. Pole boczne: $P_b = 4 \cdot 3 \cdot 8 = 96\ \text{cm}^2$.'
+    explanation: |
+      Najpierw obliczamy pole kwadratowej podstawy:
+
+      $$
+      P_p = 3^2 = 9\ \text{cm}^2
+      $$
+
+      Z objętości wyznaczamy wysokość bryły:
+
+      $$
+      H = 72 : 9 = 8\ \text{cm}
+      $$
+
+      Obliczamy pole czterech ścian bocznych:
+
+      $$
+      P_b = 4 \cdot 3 \cdot 8 = 96\ \text{cm}^2
+      $$
   - question: 'W graniastosłupie prawidłowym sześciokątnym krawędź podstawy ma 4 cm, a wysokość bryły 10 cm. Objętość bryły wynosi:'
     options:
       - text: '$240\sqrt{3}\ \text{cm}^3$'
@@ -244,7 +306,18 @@ questions:
         feedback: 'Nie mnożymy podstawy przez 2 przy liczeniu objętości.'
       - text: '$240\ \text{cm}^3$'
         feedback: 'W polu sześciokąta foremnego zawsze pojawia się czynnik $\sqrt{3}$ (gdy bok jest liczbą wymierną).'
-    explanation: 'Pole sześciokąta: $P_p = 6 \cdot \frac{16\sqrt{3}}{4} = 24\sqrt{3}\ \text{cm}^2$. Objętość: $V = 24\sqrt{3} \cdot 10 = 240\sqrt{3}\ \text{cm}^3$.'
+    explanation: |
+      Podstawa składa się z $6$ trójkątów równobocznych o boku $4\ \text{cm}$:
+
+      $$
+      P_p = 6 \cdot \frac{4^2\sqrt{3}}{4} = 24\sqrt{3}\ \text{cm}^2
+      $$
+
+      Mnożymy pole podstawy przez wysokość bryły ($10\ \text{cm}$):
+
+      $$
+      V = 24\sqrt{3} \cdot 10 = 240\sqrt{3}\ \text{cm}^3
+      $$
   - question: 'Ile litrów wody mieści się w zbiorniku o objętości 0,25 m³?'
     options:
       - text: '250 litrów'
@@ -266,7 +339,20 @@ questions:
         feedback: 'Przekątna ściany to przeciwprostokątna, więc odejmujemy kwadraty ($100 - 36$), a nie dodajemy.'
       - text: '$2\sqrt{7}\ \text{cm}$'
         feedback: 'Użyto przekątnej podstawy ($6\sqrt{2}$) zamiast krawędzi podstawy ($6$) – w zadaniu mowa o przekątnej ŚCIANY bocznej!'
-    explanation: 'Na ścianie bocznej mamy trójkąt prostokątny o przyprostokątnych $6$ i $H$ oraz przeciwprostokątnej $10$: $H = \sqrt{100 - 36} = \sqrt{64} = 8\ \text{cm}$.'
+    explanation: |
+      Na ścianie bocznej mamy trójkąt prostokątny o przyprostokątnych $6\ \text{cm}$ i $H$ oraz przeciwprostokątnej $10\ \text{cm}$:
+
+      $$
+      H = \sqrt{10^2 - 6^2}
+      $$
+
+      $$
+      H = \sqrt{100 - 36} = \sqrt{64}
+      $$
+
+      $$
+      H = 8\ \text{cm}
+      $$
 ```
 
 ## Podsumowanie

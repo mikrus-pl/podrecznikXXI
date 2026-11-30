@@ -88,7 +88,10 @@ parts:
 ```callout
 kind: wskazowka
 title: Przepis na ułamek na osi
-text: "1. Podziel odcinek od 0 do 1 na tyle równych części, ile wskazuje **mianownik**.  \n2. Od zera odlicz tyle części, ile wskazuje **licznik**.  \n3. Gotowe – tu mieszka Twój ułamek."
+text: |
+  1. Podziel odcinek od $0$ do $1$ na tyle równych części, ile wskazuje **mianownik**.
+  2. Od zera odlicz tyle części, ile wskazuje **licznik**.
+  3. Gotowe – tu mieszka Twój ułamek.
 ```
 
 ## Twoja kolej
@@ -133,7 +136,7 @@ tolerance: 0.01
 
 ```callout
 kind: zapamietaj
-text: 'Gdy licznik jest równy mianownikowi, ułamek jest równy jedności: $\frac{4}{4} = \frac{6}{6} = \frac{10}{10} = 1$. Gdy licznik jest większy od mianownika – ułamek jest większy od 1.'
+text: 'Gdy licznik jest równy mianownikowi, ułamek jest równy jedności (na przykład $\frac{4}{4} = 1$, $\frac{6}{6} = 1$, $\frac{10}{10} = 1$). Gdy licznik jest większy od mianownika – ułamek jest większy od $1$.'
 ```
 
 ## Sprawdź się

@@ -93,17 +93,36 @@ parts:
 Gdy dwie proste przecinają się w jednym punkcie, powstają cztery kąty – dokładnie tak jak przy otwartych nożyczkach. Zauważ w nich dwie bezcenne pary:
 
 1. **Kąty przyległe** stoją tuż obok siebie, mają jedno wspólne ramię, a ich dwa pozostałe ramiona tworzą jedną linię prostą (kąt półpełny). Dlatego **suma miar kątów przyległych wynosi zawsze $180^\circ$**:
-   $$\alpha + \beta = 180^\circ$$
+
+   $$
+   \alpha + \beta = 180^\circ
+   $$
+
 2. **Kąty wierzchołkowe** leżą dokładnie naprzeciwko siebie (ramiona jednego są przedłużeniami ramion drugiego – jak ostrza i uchwyty nożyczek). Gdy szerzej otwierasz uchwyty, ostrza otwierają się dokładnie tak samo szeroko! Dlatego **kąty wierzchołkowe są zawsze równe**:
-   $$\alpha = \gamma$$
+
+   $$
+   \alpha = \gamma
+   $$
 
 Dlaczego kąty wierzchołkowe muszą być równe? Dowód mieści się w jednym zdaniu: oba są przyległe do tego samego kąta $\beta$, więc oba wynoszą dokładnie $180^\circ - \beta$!
 
-Wróćmy na nasze skrzyżowanie z kątem **$58^\circ$**:
-- kąt naprzeciwko (wierzchołkowy) ma także **$58^\circ$**,
-- oba kąty obok (przyległe) mają po $180^\circ - 58^\circ = \mathbf{122^\circ}$.
-
-Sprawdzenie: $58^\circ + 122^\circ + 58^\circ + 122^\circ = 360^\circ$. Pełny obrót wokół skrzyżowania się zgadza!
+```derivation
+title: 'Przykład – Skrzyżowanie z kątem 58° bez kątomierza'
+intro: 'Znamy tylko jeden kąt na skrzyżowaniu dwóch prostych: $\alpha = 58^\circ$. Wyznaczmy pozostałe trzy kąty.'
+steps:
+  - label: 'Krok 1 – Kąt naprzeciwko (wierzchołkowy)'
+    eq: '\gamma = 58^\circ'
+    op: 'Wyznaczamy oba kąty stojące obok $\alpha$ (kąty przyległe)'
+    why: 'Kąt przyległy razem z kątem $58^\circ$ tworzy linię prostą, czyli kąt półpełny $180^\circ$.'
+  - label: 'Krok 2 – Kąty przyległe'
+    eq: '\beta = 180^\circ - 58^\circ = 122^\circ'
+    note: 'Drugi kąt przyległy (naprzeciwko $\beta$) również ma $122^\circ$.'
+    op: 'Sprawdzamy sumę wszystkich czterech kątów wokół skrzyżowania'
+    why: 'Pełny obrót wokół punktu przecięcia prostych musi wynosić dokładnie $360^\circ$.'
+  - label: 'Krok 3 – Sprawdzenie pełnego obrotu'
+    eq: '58^\circ + 122^\circ + 58^\circ + 122^\circ = 360^\circ'
+result: 'Cztery kąty na skrzyżowaniu mają miary **$58^\circ$, $122^\circ$, $58^\circ$ i $122^\circ$**.'
+```
 
 ## Proste równoległe przecięte trzecią prostą
 
@@ -273,36 +292,59 @@ pairs:
 title: 'Zadanie 1 – kąt wklęsły na tarczy zegara'
 prompt: 'Na tarczy zegara wskazówki o godzinie 3:00 tworzą kąt wypukły $90^\circ$, a o godzinie 4:00 kąt wypukły $120^\circ$. Jaką miarę ma kąt **wklęsły** między wskazówkami: a) o godzinie 3:00, b) o godzinie 4:00, c) o godzinie 1:00 (gdy kąt ostry ma $30^\circ$)?'
 hint: 'Kąt wypukły i odpowiadający mu kąt wklęsły dają razem cały obrót, czyli $360^\circ$.'
-answer: |-
-  - a) $360^\circ - 90^\circ = \mathbf{270^\circ}$.
-  - b) $360^\circ - 120^\circ = \mathbf{240^\circ}$.
-  - c) $360^\circ - 30^\circ = \mathbf{330^\circ}$.
+steps:
+  - label: 'Krok 1 (a) – Godzina 3:00 (kąt wypukły 90°)'
+    eq: '360^\circ - 90^\circ = 270^\circ'
+    op: 'Przechodzimy do godziny 4:00 (kąt wypukły $120^\circ$)'
+    why: 'Znowu odejmujemy kąt wypukły od całego obrotu ($360^\circ$).'
+  - label: 'Krok 2 (b) – Godzina 4:00 (kąt wypukły 120°)'
+    eq: '360^\circ - 120^\circ = 240^\circ'
+    op: 'Przechodzimy do godziny 1:00 (kąt ostry $30^\circ$)'
+    why: 'Dopełniamy kąt $30^\circ$ do pełnego kąta $360^\circ$.'
+  - label: 'Krok 3 (c) – Godzina 1:00 (kąt wypukły 30°)'
+    eq: '360^\circ - 30^\circ = 330^\circ'
+result: 'Kąty wklęsłe między wskazówkami wynoszą: a) **$270^\circ$**, b) **$240^\circ$**, c) **$330^\circ$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – algebra spotyka geometrię!'
 prompt: 'Dwa kąty są przyległe, a jeden z nich jest $3$ razy większy od drugiego. Oblicz miary obu tych kątów.'
 hint: 'Oznacz mniejszy kąt przez $\alpha$ (lub $x$). Większy kąt to $3x$, a ich suma wynosi $180^\circ$!'
-answer: |-
-  Oznaczmy mniejszy kąt przez $x$, a większy przez $3x$. Ponieważ kąty są przyległe, ich suma to $180^\circ$:
-  $$x + 3x = 180^\circ$$
-  $$4x = 180^\circ \quad \mid :4$$
-  $$x = 45^\circ$$
-  Drugi kąt wynosi $3 \cdot 45^\circ = 135^\circ$.
-
-  **Sprawdzenie:** $45^\circ + 135^\circ = 180^\circ$ oraz $135^\circ : 45^\circ = 3$.
-
-  **Odpowiedź:** Te kąty mają miary **$45^\circ$** i **$135^\circ$**.
+intro: 'Oznaczamy mniejszy kąt przez $x$, a większy przez $3x$. Ponieważ kąty są przyległe, ich suma wynosi $180^\circ$.'
+steps:
+  - label: 'Krok 1 – Ułożenie równania'
+    eq: 'x + 3x = 180^\circ'
+    op: 'Łączymy wyrazy podobne $x + 3x$ po lewej stronie'
+    why: 'Jeden $x$ plus trzy $x$ daje razem cztery $x$.'
+  - eq: '4x = 180^\circ'
+    op: 'Dzielimy obie strony równania przez $4$'
+    why: 'Wyznaczamy miarę mniejszego kąta $x$.'
+  - eq: 'x = 45^\circ'
+    op: 'Obliczamy miarę większego kąta ($3x$)'
+    why: 'Drugi kąt jest $3$ razy większy od mniejszego, więc mnożymy $45^\circ$ przez $3$.'
+  - label: 'Krok 2 – Większy kąt'
+    eq: '3 \cdot 45^\circ = 135^\circ'
+    note: 'Sprawdzenie: $45^\circ + 135^\circ = 180^\circ$ oraz $135^\circ : 45^\circ = 3$.'
+result: 'Te kąty przyległe mają miary **$45^\circ$** i **$135^\circ$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – dwa równoległe paski na rysunku'
 prompt: 'Dwie proste równoległe $k$ i $l$ przecięto prostą $m$. Jeden z powstałych kątów ostrych ma miarę $53^\circ$. a) Jaką miarę ma kąt naprzemianległy do niego? b) Jaką miarę ma kąt przyległy do jego kąta odpowiadającego? c) Ile łącznie kątów rozwartych powstało na obu skrzyżowaniach i jaka jest suma ich miar?'
 hint: 'Na dwóch skrzyżowaniach prostych równoległych wszystkie cztery kąty ostre są równe ($53^\circ$), a wszystkie cztery rozwarte są ich dopełnieniami do $180^\circ$.'
-answer: |-
-  - a) Ponieważ $k \parallel l$, kąt naprzemianległy jest równy danemu: **$53^\circ$**.
-  - b) Kąt odpowiadający ma również $53^\circ$, więc kąt do niego przyległy wynosi $180^\circ - 53^\circ = \mathbf{127^\circ}$.
-  - c) Powstały **$4$ kąty rozwarte** (po $2$ na każdym skrzyżowaniu), każdy po $127^\circ$. Ich suma wynosi $4 \cdot 127^\circ = \mathbf{508^\circ}$.
+steps:
+  - label: 'Krok 1 (a) – Kąt naprzemianległy przy prostych równoległych'
+    text: 'Ponieważ $k \parallel l$, kąt naprzemianległy jest równy danemu kątowi ostremu:'
+    eq: '53^\circ'
+    op: 'Wyznaczamy kąt przyległy do kąta odpowiadającego (podpunkt b)'
+    why: 'Kąt odpowiadający przy $k \parallel l$ również ma $53^\circ$, a kąt do niego przyległy dopełnia go do $180^\circ$.'
+  - label: 'Krok 2 (b) – Kąt przyległy do kąta odpowiadającego'
+    eq: '180^\circ - 53^\circ = 127^\circ'
+    op: 'Liczymy sumę wszystkich kątów rozwartych na obu skrzyżowaniach (podpunkt c)'
+    why: 'Na każdym z dwóch skrzyżowań powstały $2$ kąty rozwarte po $127^\circ$, czyli razem $4$ takie kąty.'
+  - label: 'Krok 3 (c) – Suma czterech kątów rozwartych'
+    eq: '4 \cdot 127^\circ = 508^\circ'
+result: 'a) **$53^\circ$**; b) **$127^\circ$**; c) powstały **$4$ kąty rozwarte**, a ich łączna suma wynosi **$508^\circ$**.'
 ```
 
 ## Sprawdź się
@@ -364,7 +406,26 @@ questions:
         feedback: 'Sprawdź: gdyby mniejszy miał $66^\circ$, większy miałby $90^\circ$, a razem $156^\circ \neq 180^\circ$.'
       - text: '$156^\circ$'
         feedback: 'Z równania $x + (x + 24^\circ) = 180^\circ$ dostajemy $2x = 156^\circ$ – pamiętaj podzielić jeszcze przez $2$!'
-    explanation: 'Układamy równanie $x + (x + 24^\circ) = 180^\circ \Rightarrow 2x = 156^\circ \Rightarrow x = 78^\circ$. Sprawdzenie: $78^\circ + 102^\circ = 180^\circ$.'
+    explanation: |
+      Oznaczamy mniejszy kąt przez $x$, a większy przez $x + 24^\circ$. Suma kątów przyległych wynosi $180^\circ$:
+
+      $$
+      x + (x + 24^\circ) = 180^\circ
+      $$
+
+      $$
+      2x + 24^\circ = 180^\circ
+      $$
+
+      $$
+      2x = 156^\circ
+      $$
+
+      $$
+      x = 78^\circ
+      $$
+
+      Większy kąt ma $78^\circ + 24^\circ = 102^\circ$. Sprawdzenie: $78^\circ + 102^\circ = 180^\circ$.
 ```
 
 ## Podsumowanie

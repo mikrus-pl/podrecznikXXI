@@ -152,19 +152,55 @@ parts:
     text: 'Z rysunku w teren **mnożymy**, z terenu na rysunek **dzielimy**.'
 ```
 
-```steps
-title: Dwa kierunki pracy ze skalą (plus wyznaczanie skali)
+```derivation
+title: 'Przykład 1 – Z mapy w rzeczywistość (MNOŻYSZ!)'
+intro: 'Wróćmy do szlaku o długości $12\ \text{cm}$ na mapie górskiej w skali $1 : 50\,000$:'
 steps:
-  - icon: '🗺️'
-    title: 'Kierunek 1: Z mapy w rzeczywistość (MNOŻYSZ!)'
-    text: 'Wróćmy do szlaku $12\ \text{cm}$ na mapie $1 : 50\,000$. Tłumaczymy skalę: odcinamy $2$ zera $\to 1\ \text{cm}$ to $500\ \text{m} = 0{,}5\ \text{km}$. Skoro $1\ \text{cm}$ to $0{,}5\ \text{km}$, to $12\ \text{cm}$ oznacza: $12 \cdot 0{,}5\ \text{km} = \mathbf{6\ \text{km}}$!'
-  - icon: '📐'
-    title: 'Kierunek 2: Z rzeczywistości na plan/mapę (DZIELISZ!)'
-    text: 'Ściana pokoju ma $4{,}5\ \text{m}$. Rysujemy ją w skali $1 : 50$, czyli $1\ \text{cm}$ to $0{,}5\ \text{m}$. Ile razy $0{,}5\ \text{m}$ mieści się w $4{,}5\ \text{m}$? $4{,}5 : 0{,}5 = \mathbf{9\ \text{cm}}$! (Tak samo dla mapy Polski $1 : 1\,000\,000$, gdzie $1\ \text{cm} \to 10\ \text{km}$: odległość $70\ \text{km}$ między Krakowem a Katowicami ma na mapie $70 : 10 = \mathbf{7\ \text{cm}}$!).'
-  - icon: '🔎'
-    title: 'Kierunek 3: Jak znaleźć nieznaną skalę?'
-    text: 'Na planie alejka o długości $25\ \text{m}$ ma $5\ \text{cm}$. Najpierw sprawdź, ile odpowiada **$1\ \text{cm}$**: $25\ \text{m} : 5 = 5\ \text{m}$. Teraz zamień $5\ \text{m}$ na **centymetry** (dopisujesz $2$ zera!): $5\ \text{m} = 500\ \text{cm}$. Skala wynosi **$1 : 500$**!'
-done: Skala w obie strony przestaje być zagadką!
+  - label: 'Krok 1 – Tłumaczymy skalę na metry'
+    text: 'Odcinek $1\ \text{cm}$ na mapie to $50\,000\ \text{cm}$ w terenie – odcinamy $2$ zera:'
+    eq: '50\,000\ \text{cm} = 500\ \text{m}'
+    op: 'Zamieniamy metry na kilometry (dzielimy przez $1000$)'
+    why: 'Długie szlaki górskie wygodniej podawać w kilometrach.'
+  - label: 'Krok 2 – Skala mianowana w kilometrach'
+    eq: '500\ \text{m} = 0{,}5\ \text{km}'
+    note: 'Wiemy już, że $1\ \text{cm}$ na mapie odpowiada $0{,}5\ \text{km}$ w terenie.'
+    op: 'Mnożymy przez długość szlaku na mapie ($12\ \text{cm}$)'
+    why: 'Przechodząc z mapy w rzeczywistość, zawsze mnożymy liczbę centymetrów przez wartość $1\ \text{cm}$.'
+  - label: 'Krok 3 – Rzeczywista długość szlaku'
+    eq: '12 \cdot 0{,}5\ \text{km} = 6\ \text{km}'
+result: 'Szlak w rzeczywistości ma długość **$6\ \text{km}$**.'
+```
+
+```derivation
+title: 'Przykład 2 – Z rzeczywistości na plan lub mapę (DZIELISZ!)'
+intro: 'Ściana pokoju ma $4{,}5\ \text{m}$ i chcemy narysować ją w skali $1 : 50$:'
+steps:
+  - label: 'Krok 1 – Tłumaczymy skalę 1 : 50 na metry'
+    text: 'Odcinek $1\ \text{cm}$ na planie odpowiada $50\ \text{cm}$ w pokoju:'
+    eq: '50\ \text{cm} = 0{,}5\ \text{m}'
+    op: 'Sprawdzamy, ile razy $0{,}5\ \text{m}$ mieści się w $4{,}5\ \text{m}$'
+    why: 'Przechodząc z rzeczywistości na plan, dzielimy prawdziwy wymiar przez wartość $1\ \text{cm}$.'
+  - label: 'Krok 2 – Długość ściany na planie'
+    eq: '4{,}5 : 0{,}5 = 9\ \text{cm}'
+    note: 'Tak samo działa mapa Polski $1 : 1\,000\,000$ ($1\ \text{cm} \to 10\ \text{km}$): odległość $70\ \text{km}$ między Krakowem a Katowicami ma na mapie $70 : 10 = 7\ \text{cm}$.'
+result: 'Ściana o długości $4{,}5\ \text{m}$ powinna mieć na planie dokładnie **$9\ \text{cm}$**.'
+```
+
+```derivation
+title: 'Przykład 3 – Jak znaleźć nieznaną skalę?'
+intro: 'Alejka w parku ma $25\ \text{m}$, a na planie zmierzyliśmy ją linijką i ma $5\ \text{cm}$. W jakiej skali wykonano ten plan?'
+steps:
+  - label: 'Krok 1 – Zapisujemy parę z treści zadania'
+    eq: '5\ \text{cm} \to 25\ \text{m}'
+    op: 'Dzielimy przez $5$, aby sprawdzić, ile metrów odpowiada $1\ \text{cm}$'
+    why: 'W skali zmniejszającej pierwsza liczba to zawsze $1$, więc szukamy wymiaru dla $1\ \text{cm}$.'
+  - label: 'Krok 2 – Ile metrów przypada na 1 cm?'
+    eq: '25\ \text{m} : 5 = 5\ \text{m}'
+    op: 'Zamieniamy metry na centymetry (dopisujemy $2$ zera)'
+    why: 'W zapisie skali liczbowej po obu stronach dwukropka muszą stać te same jednostki (centymetry).'
+  - label: 'Krok 3 – Zamiana na centymetry'
+    eq: '5\ \text{m} = 500\ \text{cm}'
+result: 'Skoro $1\ \text{cm}$ na planie to $500\ \text{cm}$ w terenie, skala wynosi **$1 : 500$**.'
 ```
 
 ## Wyrażenia dwumianowane i ułamki dziesiętne – uwaga na zera!
@@ -234,9 +270,9 @@ Sprawdź w tabeli, jak łatwo uniknąć pomyłki z zerami:
 | Wyrażenie dwumianowane | Ułamek dziesiętny | Dlaczego dokładnie tak? |
 |---|---|---|
 | $4\ \text{m}\ 8\ \text{cm}$ | $4{,}08\ \text{m}$ | $8\ \text{cm} = \frac{8}{100}\ \text{m} = 0{,}08\ \text{m}$ |
-| $4\ \text{m}\ 80\ \text{cm}$ | $4{,}8\ \text{m}$ | $80\ \text{cm} = \frac{80}{100}\ \text{m} = 0{,}80\ \text{m} = 0{,}8\ \text{m}$ |
+| $4\ \text{m}\ 80\ \text{cm}$ | $4{,}8\ \text{m}$ | $80\ \text{cm} = \frac{80}{100}\ \text{m}$ (czyli $0{,}80\ \text{m} = 0{,}8\ \text{m}$) |
 | $1\ \text{km}\ 25\ \text{m}$ | $1{,}025\ \text{km}$ | $25\ \text{m} = \frac{25}{1000}\ \text{km} = 0{,}025\ \text{km}$ |
-| $5\ \text{kg}\ 70\ \text{g}$ | $5{,}07\ \text{kg}$ | $70\ \text{g} = \frac{70}{1000}\ \text{kg} = 0{,}070\ \text{kg} = 0{,}07\ \text{kg}$ |
+| $5\ \text{kg}\ 70\ \text{g}$ | $5{,}07\ \text{kg}$ | $70\ \text{g} = \frac{70}{1000}\ \text{kg}$ (czyli $0{,}070\ \text{kg} = 0{,}07\ \text{kg}$) |
 | $3\ \text{t}\ 400\ \text{kg}$ | $3{,}4\ \text{t}$ | $400\ \text{kg} = \frac{400}{1000}\ \text{t} = 0{,}4\ \text{t}$ |
 | $9\ \text{zł}\ 5\ \text{gr}$ | $9{,}05\ \text{zł}$ | $5\ \text{gr} = \frac{5}{100}\ \text{zł} = 0{,}05\ \text{zł}$ |
 
@@ -268,34 +304,63 @@ cards:
 title: 'Zadanie 1 – wycieczka z mapą 1 : 25 000'
 prompt: 'Na mapie turystycznej w skali $1 : 25\,000$ trasa ze schroniska na szczyt ma długość $14\ \text{cm}$. a) Ile kilometrów ma ta trasa w rzeczywistości? b) Ile czasu zajmie jej przejście pieszo z prędkością $3{,}5\ \text{km/h}$?'
 hint: 'Odetnij dwa zera ze skali ($1\ \text{cm} \to 250\ \text{m} = 0{,}25\ \text{km}$), pomnóż przez $14$, a potem podziel długość trasy przez $3{,}5\ \text{km/h}$!'
-answer: |-
-  - a) Skala $1 : 25\,000$ oznacza, że $1\ \text{cm}$ na mapie to $250\ \text{m} = 0{,}25\ \text{km}$ w terenie.
-    Długość szlaku: $14 \cdot 0{,}25\ \text{km} = 14 : 4 = \mathbf{3{,}5\ \text{km}}$ (czyli $3\ \text{km}\ 500\ \text{m}$).
-  - b) Czas marszu: $3{,}5\ \text{km} : 3{,}5\ \text{km/h} = \mathbf{1\ \text{godzina}}$!
+steps:
+  - label: 'Podpunkt a – Przeliczenie skali na metry'
+    text: 'Ze skali $1 : 25\,000$ odcinamy $2$ zera, aby przejść z centymetrów na metry:'
+    eq: '25\,000\ \text{cm} = 250\ \text{m}'
+    op: 'Zamieniamy metry na kilometry (dzielimy przez $1000$)'
+    why: 'W treści pytają o kilometry, a później mamy prędkość w $\text{km/h}$.'
+  - label: 'Podpunkt a – Skala mianowana w kilometrach'
+    eq: '250\ \text{m} = 0{,}25\ \text{km}'
+    op: 'Mnożymy przez długość trasy na mapie ($14\ \text{cm}$)'
+    why: 'Każdy $1\ \text{cm}$ na mapie to $0{,}25\ \text{km}$ (ćwierć kilometra), więc $14\ \text{cm}$ daje $14 \cdot 0{,}25\ \text{km}$ (czyli $14 : 4$).'
+  - label: 'Podpunkt a – Rzeczywista długość szlaku'
+    eq: '14 \cdot 0{,}25\ \text{km} = 3{,}5\ \text{km}'
+    note: 'To dokładnie $3\ \text{km}\ 500\ \text{m}$.'
+  - label: 'Podpunkt b – Obliczenie czasu marszu'
+    text: 'Dzielimy długość trasy przez prędkość piechura ($3{,}5\ \text{km/h}$):'
+    eq: 't = 3{,}5\ \text{km} : 3{,}5\ \text{km/h} = 1\ \text{h}'
+result: 'a) Trasa ma w rzeczywistości **$3{,}5\ \text{km}$** ($3\ \text{km}\ 500\ \text{m}$). b) Jej przejście zajmie dokładnie **$1$ godzinę**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – boisko szkolne na planie 1 : 500'
 prompt: 'Prostokątne boisko szkolne ma wymiary $45\ \text{m}$ na $22\ \text{m}\ 50\ \text{cm}$. Jakie wymiary w centymetrach (i milimetrach) będzie miało to boisko na planie wykonanym w skali $1 : 500$?'
 hint: 'Zamień najpierw skalę: $1 : 500$ oznacza, że $1\ \text{cm}$ na planie to $5\ \text{m}$ w terenie. Zapisz szerokość boiska jako $22{,}5\ \text{m}$ i podziel oba wymiary przez $5$.'
-answer: |-
-  - Skala $1 : 500 \to 1\ \text{cm}$ na planie odpowiada $5\ \text{m}$ w rzeczywistości.
-  - Długość na planie: $45 : 5 = \mathbf{9\ \text{cm}}$ ($90\ \text{mm}$).
-  - Szerokość na planie ($22\ \text{m}\ 50\ \text{cm} = 22{,}5\ \text{m}$): $22{,}5 : 5 = \mathbf{4{,}5\ \text{cm}}$ ($45\ \text{mm}$).
-
-  **Odpowiedź:** Boisko na planie będzie prostokątem o wymiarach **$9\ \text{cm} \times 4{,}5\ \text{cm}$**.
+steps:
+  - label: 'Krok 1 – Tłumaczymy skalę 1 : 500 na metry'
+    text: 'Odcinamy $2$ zera, aby zamienić centymetry na metry:'
+    eq: '500\ \text{cm} = 5\ \text{m}'
+    note: 'Każdy $1\ \text{cm}$ na planie odpowiada $5\ \text{m}$ boiska.'
+    op: 'Dzielimy długość boiska ($45\ \text{m}$) przez $5\ \text{m}$'
+    why: 'Z rzeczywistości na plan zawsze dzielimy przez liczbę metrów przypadającą na $1\ \text{cm}$.'
+  - label: 'Krok 2 – Długość boiska na planie'
+    eq: '45 : 5 = 9\ \text{cm}'
+    note: 'W milimetrach: $9\ \text{cm} = 90\ \text{mm}$.'
+    op: 'Zapisujemy szerokość $22\ \text{m}\ 50\ \text{cm}$ jako $22{,}5\ \text{m}$ i dzielimy przez $5$'
+    why: 'W jednej jednostce (metrach) podzielimy szerokość w ten sam prosty sposób.'
+  - label: 'Krok 3 – Szerokość boiska na planie'
+    eq: '22{,}5 : 5 = 4{,}5\ \text{cm}'
+    note: 'W milimetrach: $4{,}5\ \text{cm} = 45\ \text{mm}$.'
+result: '**Odpowiedź:** Boisko na planie będzie prostokątem o wymiarach **$9\ \text{cm} \times 4{,}5\ \text{cm}$** (czyli **$90\ \text{mm} \times 45\ \text{mm}$**).'
 ```
 
 ```reveal
 title: Zadanie 3 – w jakiej skali narysowano mapę?
 prompt: 'Odległość w linii prostej między Warszawą a Łodzią wynosi około $120\ \text{km}$. Na pewnej mapie ten odcinek ma długość dokładnie $6\ \text{cm}$. W jakiej skali wykonano tę mapę?'
 hint: 'Oblicz najpierw, ile kilometrów przypada na $1\ \text{cm}$ mapy ($120 : 6$), a potem zamień kilometry na centymetry, dopisując $5$ zer!'
-answer: |-
-  - $6\ \text{cm}$ na mapie $\to 120\ \text{km}$ w rzeczywistości.
-  - $1\ \text{cm}$ na mapie $\to 120 : 6 = 20\ \text{km}$ w rzeczywistości.
-  - Zamiana na centymetry (dopisujemy $5$ zer): $20\ \text{km} = 2\,000\,000\ \text{cm}$.
-
-  **Odpowiedź:** Mapę wykonano w skali **$1 : 2\,000\,000$**.
+steps:
+  - label: 'Krok 1 – Zapisanie zależności dla 6 cm'
+    eq: '6\ \text{cm} \to 120\ \text{km}'
+    op: 'Dzielimy obie strony przez $6$'
+    why: 'Aby zapisać skalę $1 : k$, musimy wiedzieć, jaka odległość w terenie odpowiada dokładnie $1\ \text{cm}$ na mapie.'
+  - label: 'Krok 2 – Odległość odpowiadająca 1 cm na mapie'
+    eq: '120\ \text{km} : 6 = 20\ \text{km}'
+    op: 'Zamieniamy $20\ \text{km}$ na centymetry (dopisujemy $5$ zer)'
+    why: 'Skoro $1\ \text{km} = 100\,000\ \text{cm}$, mnożenie przez $100\,000$ dopisuje $5$ zer i daje wspólne jednostki po obu stronach skali.'
+  - label: 'Krok 3 – Zamiana na centymetry'
+    eq: '20\ \text{km} = 2\,000\,000\ \text{cm}'
+result: '**Odpowiedź:** Mapę wykonano w skali **$1 : 2\,000\,000$**.'
 ```
 
 ## Sprawdź się
@@ -313,7 +378,18 @@ questions:
         feedback: 'Odcięto tylko trzy zera zamiast pięciu! $500\,000\ \text{cm} = 5000\ \text{m} = 5\ \text{km}$.'
       - text: '$0{,}5\ \text{km}$'
         feedback: '$0{,}5\ \text{km}$ odpowiada skali $1 : 50\,000$ (o jedno zero mniej!).'
-    explanation: 'Aby przejść z $\text{cm}$ na $\text{km}$, odcinamy $5$ zer: $500\,000\ \text{cm} = 5\ \text{km}$.'
+    explanation: |
+      Najpierw odcinamy $2$ zera, zamieniając centymetry na metry:
+
+      $$
+      500\,000\ \text{cm} = 5000\ \text{m}
+      $$
+
+      Następnie odcinamy $3$ zera, zamieniając metry na kilometry:
+
+      $$
+      5000\ \text{m} = 5\ \text{km}
+      $$
   - question: 'Na planie mieszkania w skali $1 : 100$ długość pokoju wynosi $4{,}8\ \text{cm}$. Ile wynosi rzeczywista długość tego pokoju?'
     options:
       - text: '$4\ \text{m}\ 80\ \text{cm}$'
@@ -324,7 +400,18 @@ questions:
         feedback: 'W skali $1 : 100$ jeden centymetr to dokładnie $1\ \text{m}$, więc $4{,}8\ \text{cm}$ to $4{,}8\ \text{m}$.'
       - text: '$0{,}48\ \text{m}$'
         feedback: 'Pokój w rzeczywistości jest większy niż na planie!'
-    explanation: 'W skali $1 : 100$ mamy $1\ \text{cm} \to 1\ \text{m}$, więc $4{,}8\ \text{cm} \to 4{,}8\ \text{m} = 4\ \text{m}\ 80\ \text{cm}$.'
+    explanation: |
+      W skali $1 : 100$ odcinek $1\ \text{cm}$ odpowiada $1\ \text{m}$, więc:
+
+      $$
+      4{,}8\ \text{cm} \to 4{,}8\ \text{m}
+      $$
+
+      Dopisujemy zero na drugim miejscu po przecinku ($1\ \text{m} = 100\ \text{cm}$):
+
+      $$
+      4{,}80\ \text{m} = 4\ \text{m}\ 80\ \text{cm}
+      $$
   - question: 'Odległość między dwoma miastami wynosi $45\ \text{km}$. Jaką długość będzie miał ten odcinek na mapie w skali $1 : 1\,500\,000$?'
     options:
       - text: '$3\ \text{cm}$'
@@ -335,7 +422,18 @@ questions:
         feedback: '$1\ \text{cm}$ to $15\ \text{km}$, więc $45\ \text{km}$ to $3$ razy więcej niż $1\ \text{cm}$, czyli $3\ \text{cm}$.'
       - text: '$6{,}75\ \text{cm}$'
         feedback: 'Zamiast dzielić $45$ przez $15$, pomnożono!'
-    explanation: 'Skala $1 : 1\,500\,000$ oznacza $1\ \text{cm} \to 15\ \text{km}$. Na mapie: $45 : 15 = 3\ \text{cm}$.'
+    explanation: |
+      Odcinamy $5$ zer ze skali $1 : 1\,500\,000$:
+
+      $$
+      1\,500\,000\ \text{cm} = 15\ \text{km}
+      $$
+
+      Dzielimy odległość w terenie przez $15\ \text{km}$:
+
+      $$
+      45 : 15 = 3\ \text{cm}
+      $$
   - question: 'Który ułamek dziesiętny poprawnie zapisuje długość $3\ \text{km}\ 40\ \text{m}$ w kilometrach?'
     options:
       - text: '$3{,}04\ \text{km}$'
@@ -346,7 +444,24 @@ questions:
         feedback: '$3{,}004\ \text{km}$ to $3\ \text{km}\ 4\ \text{m}$, a tutaj jest $40\ \text{m}$ ($040$).'
       - text: '$30{,}4\ \text{km}$'
         feedback: 'Mamy $3$ pełne kilometry, nie $30$!'
-    explanation: '$1\ \text{km} = 1000\ \text{m}$, więc $40\ \text{m} = \frac{40}{1000}\ \text{km} = 0{,}040\ \text{km} = 0{,}04\ \text{km}$. Razem $3{,}04\ \text{km}$.'
+    explanation: |
+      Ponieważ $1\ \text{km} = 1000\ \text{m}$, metry zajmują trzy miejsca po przecinku:
+
+      $$
+      40\ \text{m} = \frac{40}{1000}\ \text{km}
+      $$
+
+      Po zamianie na ułamek dziesiętny i odrzuceniu końcowego zera:
+
+      $$
+      0{,}040\ \text{km} = 0{,}04\ \text{km}
+      $$
+
+      Dodajemy pełne kilometry:
+
+      $$
+      3\ \text{km} + 0{,}04\ \text{km} = 3{,}04\ \text{km}
+      $$
   - question: 'Biedronka na ilustracji w książce przyrodniczej wykonanej w skali $5 : 1$ ma długość $3{,}5\ \text{cm}$. Jaka jest rzeczywista długość tej biedronki?'
     options:
       - text: '$7\ \text{mm}$ ($0{,}7\ \text{cm}$)'
@@ -357,7 +472,18 @@ questions:
         feedback: 'Podziel $35\ \text{mm}$ przez $5$: $35 : 5 = 7\ \text{mm}$.'
       - text: '$1{,}75\ \text{cm}$'
         feedback: 'Skala $5 : 1$ oznacza pięciokrotne powiększenie, więc dzielimy $3{,}5\ \text{cm} : 5 = 0{,}7\ \text{cm} = 7\ \text{mm}$.'
-    explanation: 'W skali powiększającej $5 : 1$ rzeczywisty wymiar jest $5$ razy mniejszy niż rysunek: $35\ \text{mm} : 5 = 7\ \text{mm}$.'
+    explanation: |
+      W skali powiększającej $5 : 1$ prawdziwa biedronka jest $5$ razy mniejsza niż na rysunku. Zamieniamy najpierw centymetry na milimetry:
+
+      $$
+      3{,}5\ \text{cm} = 35\ \text{mm}
+      $$
+
+      Dzielimy długość z rysunku przez $5$:
+
+      $$
+      35\ \text{mm} : 5 = 7\ \text{mm}
+      $$
 ```
 
 ## Podsumowanie

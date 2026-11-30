@@ -87,13 +87,49 @@ parts:
 Drabina o długości $5\ \text{m}$ stoi oparta o pionową ścianę tak, że jej podstawa jest odsunięta od ściany o $1{,}4\ \text{m}$. Na jaką wysokość sięga czubek drabiny?
 
 - **Model**: drabina to przeciwprostokątna ($5\ \text{m}$), odległość od ściany ($1{,}4\ \text{m}$) i wysokość ściany ($h$) to przyprostokątne. Zakładamy, że ściana jest pionowa, podłoże płaskie, a drabina prosta.
-- **Obliczenie**:
-  $$h^2 + 1{,}4^2 = 5^2$$
-  $$h^2 + 1{,}96 = 25 \implies h^2 = 23{,}04 \implies h = 4{,}8\ \text{m}$$
 
-*(Wskazówka bez kalkulatora: zamień metry na decymetry – dostajesz $50\ \text{dm}$ i $14\ \text{dm}$, a trójka $14, 48, 50$ to po prostu dwukrotność znanej trójki pitagorejskiej $7, 24, 25$!)*
+```derivation
+title: 'Przykład 1 – jak wysoko sięga drabina 5 m?'
+intro: 'Obliczamy pionową wysokość $h$ z trójkąta prostokątnego o przeciwprostokątnej $5\ \text{m}$ i dolnej przyprostokątnej $1{,}4\ \text{m}$.'
+steps:
+  - label: 'Krok 1 – Zapisanie twierdzenia Pitagorasa'
+    eq: 'h^2 + 1{,}4^2 = 5^2'
+    op: 'Podnosimy znane długości do kwadratu'
+    why: 'Obliczamy $1{,}4^2 = 1{,}96$ oraz $5^2 = 25$.'
+  - eq: 'h^2 + 1{,}96 = 25'
+    op: 'Odejmujemy $1{,}96$ od obu stron równania'
+    why: 'Szukamy przyprostokątnej $h$, więc przenosimy znany kwadrat na prawą stronę.'
+  - eq: 'h^2 = 25 - 1{,}96'
+    op: 'Wykonujemy odejmowanie'
+    why: 'Wyznaczamy kwadrat szukanej wysokości.'
+  - eq: 'h^2 = 23{,}04'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'Wskazówka bez kalkulatora: w decymetrach mamy $50\ \text{dm}$ i $14\ \text{dm}$, a trójka $14, 48, 50$ to dwukrotność znanej trójki $7, 24, 25$ – więc $\sqrt{23{,}04} = 4{,}8$.'
+  - eq: 'h = 4{,}8\ \text{m}'
+result: 'Czubek drabiny sięga na wysokość **$4{,}8\ \text{m}$** (kontrola sensu: $4{,}8\ \text{m} < 5\ \text{m}$).'
+```
 
-A co się stanie, jeśli podstawa drabiny odjedzie o kolejne $1{,}6\ \text{m}$ (czyli będzie stała $3\ \text{m}$ od ściany)? Wtedy $h^2 = 5^2 - 3^2 = 25 - 9 = 16 \implies h = 4\ \text{m}$. Przesunięcie dołu o $1{,}6\ \text{m}$ obniżyło górny koniec o $0{,}8\ \text{m}$!
+```derivation
+title: 'Co się stanie, gdy dół drabiny odjedzie na 3 m od ściany?'
+intro: 'Podstawa drabiny odjeżdża o kolejne $1{,}6\ \text{m}$, więc stoi teraz $3\ \text{m}$ od ściany. Sprawdzamy nową wysokość $h$.'
+steps:
+  - label: 'Krok 1 – Nowe równanie Pitagorasa'
+    eq: 'h^2 = 5^2 - 3^2'
+    op: 'Obliczamy oba kwadraty'
+    why: 'Podnosimy długość drabiny i nową odległość od ściany do kwadratu: $5^2 = 25$ oraz $3^2 = 9$.'
+  - eq: 'h^2 = 25 - 9'
+    op: 'Odejmujemy'
+    why: 'Wyznaczamy kwadrat nowej wysokości sięgania.'
+  - eq: 'h^2 = 16'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'Ponieważ $4^2 = 16$, otrzymujemy nową wysokość w metrach.'
+  - eq: 'h = 4\ \text{m}'
+    op: 'Porównujemy z poprzednią wysokością ($4{,}8\ \text{m}$)'
+    why: 'Odejmujemy, aby sprawdzić, o ile obniżył się górny koniec drabiny.'
+  - label: 'Krok 2 – Obniżenie górnego końca'
+    eq: '4{,}8\ \text{m} - 4\ \text{m} = 0{,}8\ \text{m}'
+result: 'Przesunięcie dołu drabiny o $1{,}6\ \text{m}$ obniżyło jej górny koniec tylko o **$0{,}8\ \text{m}$** (sięga teraz na **$4\ \text{m}$**).'
+```
 
 ### 2. Przekątna i szerokość ekranu (telewizor 55 cali)
 
@@ -145,21 +181,56 @@ parts:
     text: 'Twierdzenie Pitagorasa zapisane dla tego trójkąta: wzór, liczby, wynik.'
 ```
 
-Najpierw sprawdźmy monitor o ekranie $48\ \text{cm} \times 36\ \text{cm}$:
-$$
-d = \sqrt{48^2 + 36^2} = \sqrt{2304 + 1296} = \sqrt{3600} = 60\ \text{cm}
-$$
-Ponieważ $1\ \text{cal} = 2{,}54\ \text{cm}$, dzielimy: $60 : 2{,}54 \approx 23{,}6\ \text{cala}$ – to klasyczny monitor 24-calowy!
+```derivation
+title: 'Przykład 2a – przekątna monitora 48 cm × 36 cm'
+intro: 'Obliczamy przekątną ekranu monitora o szerokości $48\ \text{cm}$ i wysokości $36\ \text{cm}$ w centymetrach oraz w calach ($1\ \text{cal} = 2{,}54\ \text{cm}$).'
+steps:
+  - label: 'Krok 1 – Zapisanie twierdzenia Pitagorasa'
+    eq: 'd^2 = 48^2 + 36^2'
+    op: 'Podnosimy szerokość i wysokość do kwadratu'
+    why: 'Obliczamy $48^2 = 2304$ oraz $36^2 = 1296$.'
+  - eq: 'd^2 = 2304 + 1296'
+    op: 'Dodajemy otrzymane kwadraty'
+    why: 'Przekątna prostokątnego ekranu jest przeciwprostokątną, więc sumujemy kwadraty jego boków.'
+  - eq: 'd^2 = 3600'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'Ponieważ $60^2 = 3600$, przekątna ma dokładnie $60\ \text{cm}$.'
+  - eq: 'd = 60\ \text{cm}'
+    op: 'Zamieniamy centymetry na cale (dzielimy przez $2{,}54$)'
+    why: 'Producenci podają rozmiar ekranów w calach, a $1\ \text{cal} = 2{,}54\ \text{cm}$.'
+  - label: 'Krok 2 – Przekątna w calach'
+    eq: '60 : 2{,}54 \approx 23{,}6\ \text{cala}'
+result: 'To klasyczny monitor **24-calowy** (przekątna **$60\ \text{cm}$**, czyli około **$23{,}6\ \text{cala}$**).'
+```
 
-Teraz wróćmy do naszej zagadki z początku lekcji: **telewizor 55 cali o proporcjach $16 : 9$** i wnęka $115\ \text{cm}$.
-1. Przekątna w centymetrach: $d = 55 \cdot 2{,}54 = 139{,}7\ \text{cm}$.
-2. Oznaczmy szerokość ekranu jako $16x$, a wysokość jako $9x$. Z twierdzenia Pitagorasa:
-   $$(16x)^2 + (9x)^2 = d^2$$
-   $$(256 + 81)x^2 = d^2 \implies 337x^2 = d^2 \implies d = x\sqrt{337} \approx 18{,}36x$$
-3. Wyznaczamy jednostkę $x$: $x \approx 139{,}7 : 18{,}36 \approx 7{,}61\ \text{cm}$.
-4. Szerokość samego obrazu: $16 \cdot 7{,}61 \approx \mathbf{121{,}8\ \text{cm}}$ (a z obudową jeszcze nieco więcej!).
-
-Do wnęki o szerokości $115\ \text{cm}$ ten telewizor **się nie zmieści** – brakuje prawie $7\ \text{cm}$! Jeden rachunek z twierdzenia Pitagorasa oszczędza kosztownej pomyłki.
+```derivation
+title: 'Przykład 2b – czy telewizor 55 cali (16 : 9) zmieści się we wnęce 115 cm?'
+intro: 'Wracamy do zagadki z początku lekcji: znamy przekątną $55\ \text{cali}$ i proporcje boków $16 : 9$. Szukamy szerokości ekranu.'
+steps:
+  - label: 'Krok 1 – Przekątna w centymetrach'
+    eq: 'd = 55 \cdot 2{,}54 = 139{,}7\ \text{cm}'
+    op: 'Oznaczamy boki ekranu jako $16x$ i $9x$ i zapisujemy twierdzenie Pitagorasa'
+    why: 'Proporcja $16 : 9$ oznacza, że szerokość składa się z $16$ jednostek $x$, a wysokość z $9$ takich samych jednostek.'
+  - label: 'Krok 2 – Wyrażenie przekątnej za pomocą $x$'
+    eq: '(16x)^2 + (9x)^2 = d^2'
+    op: 'Podnosimy oba wyrażenia w nawiasach do kwadratu'
+    why: 'Pamiętamy o podniesieniu do kwadratu także współczynników: $16^2 = 256$ oraz $9^2 = 81$.'
+  - eq: '256x^2 + 81x^2 = d^2'
+    op: 'Dodajemy wyrazy podobne'
+    why: 'Sumujemy $256 + 81 = 337$.'
+  - eq: '337x^2 = d^2'
+    op: 'Wyciągamy pierwiastek z obu stron (dla $x > 0$)'
+    why: 'Uzyskujemy przybliżony związek między przekątną $d$ a jednostką $x$ ($\sqrt{337} \approx 18{,}36$).'
+  - eq: 'd = x\sqrt{337} \approx 18{,}36x'
+    op: 'Podstawiamy $d = 139{,}7\ \text{cm}$ i dzielimy przez $18{,}36$'
+    why: 'Wyznaczamy długość jednej jednostki proporcji $x$.'
+  - label: 'Krok 3 – Obliczenie jednostki $x$ i szerokości ekranu'
+    eq: 'x \approx 139{,}7 : 18{,}36 \approx 7{,}61\ \text{cm}'
+    op: 'Mnożymy $x$ przez $16$, aby poznać szerokość obrazu'
+    why: 'Szerokość ekranu o proporcjach $16 : 9$ wynosi $16x$.'
+  - eq: '16x \approx 16 \cdot 7{,}61 \approx 121{,}8\ \text{cm}'
+result: 'Sam obraz ma szerokość około **$121{,}8\ \text{cm}$** (a z obudową jeszcze nieco więcej). Do wnęki o szerokości $115\ \text{cm}$ telewizor **się nie zmieści** – brakuje prawie $7\ \text{cm}$!'
+```
 
 ### 3. Krokwie dachu dwuspadowego
 
@@ -209,19 +280,53 @@ parts:
 Dom ma szerokość $12\ \text{m}$, a symetryczny dach dwuspadowy wznosi się w środku (w kalenicy) na wysokość $2{,}5\ \text{m}$ ponad strop. Jaką długość ma jedna ukośna belka dachu (krokiew) od kalenicy do krawędzi muru?
 
 - **Model**: przekrój dachu to trójkąt równoramienny o podstawie $12\ \text{m}$ i wysokości $2{,}5\ \text{m}$. Wysokość dzieli go na dwa trójkąty prostokątne o przyprostokątnych $6\ \text{m}$ (połowa szerokości domu!) i $2{,}5\ \text{m}$.
-- **Obliczenie**:
-  $$k^2 = 6^2 + 2{,}5^2 = 36 + 6{,}25 = 42{,}25 \implies k = 6{,}5\ \text{m}$$
-  *(Zauważ w decymetrach: $25, 60, 65$ to pięciokrotność trójki $5, 12, 13$!)*
 
-Jeśli cieśla planuje ponadto okap (część dachu wystającą poza ścianę, chroniącą przed deszczem) o długości $0{,}5\ \text{m}$ wzdłuż skosu, musi zamówić belki długości $6{,}5 + 0{,}5 = 7\ \text{m}$.
+```derivation
+title: 'Przykład 3 – długość krokwi dachu dwuspadowego'
+intro: 'Obliczamy długość krokwi $k$ jako przeciwprostokątnej trójkąta o przyprostokątnych $6\ \text{m}$ i $2{,}5\ \text{m}$, a potem doliczamy $0{,}5\ \text{m}$ okapu.'
+steps:
+  - label: 'Krok 1 – Zapisanie twierdzenia Pitagorasa'
+    eq: 'k^2 = 6^2 + 2{,}5^2'
+    op: 'Obliczamy kwadraty obu przyprostokątnych'
+    why: 'Potęgujemy $6^2 = 36$ oraz $2{,}5^2 = 6{,}25$.'
+  - eq: 'k^2 = 36 + 6{,}25'
+    op: 'Dodajemy otrzymane kwadraty'
+    why: 'Krokiew leży naprzeciwko kąta prostego, więc sumujemy kwadraty przyprostokątnych.'
+  - eq: 'k^2 = 42{,}25'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'W decymetrach mamy $25$ i $60$ – to pięciokrotność trójki pitagorejskiej $5, 12, 13$, więc $k = 65\ \text{dm} = 6{,}5\ \text{m}$.'
+  - eq: 'k = 6{,}5\ \text{m}'
+    op: 'Dodajemy $0{,}5\ \text{m}$ okapu wystającego poza ścianę'
+    why: 'Jeśli cieśla planuje okap chroniący przed deszczem o długości $0{,}5\ \text{m}$ wzdłuż skosu, musi zamówić dłuższe belki.'
+  - label: 'Krok 2 – Długość zamawianej belki z okapem'
+    eq: '6{,}5\ \text{m} + 0{,}5\ \text{m} = 7\ \text{m}'
+result: 'Sama krokiew nad budynkiem ma **$6{,}5\ \text{m}$**, a z okapem cieśla musi zamówić belki długości **$7\ \text{m}$**.'
+```
 
 ### 4. Skrót po przekątnej boiska i kontrola kąta prostego 3–4–5
 
-Prostokątne boisko ma wymiary $80\ \text{m} \times 60\ \text{m}$. Kto idzie z jednego narożnika do przeciwległego wzdłuż linii bocznych, pokonuje $80 + 60 = 140\ \text{m}$. Kto pójdzie na skróty dokładnie po przekątnej, przejdzie:
-$$
-d = \sqrt{80^2 + 60^2} = \sqrt{6400 + 3600} = \sqrt{10000} = 100\ \text{m}
-$$
-Skrót jest krótszy aż o **$40\ \text{m}$**!
+```derivation
+title: 'Przykład 4 – ile metrów oszczędza skrót po przekątnej boiska?'
+intro: 'Prostokątne boisko ma wymiary $80\ \text{m} \times 60\ \text{m}$. Porównujemy drogę wzdłuż dwóch boków z drogą na skróty po przekątnej.'
+steps:
+  - label: 'Krok 1 – Droga wzdłuż linii bocznych'
+    eq: 's_{\text{boki}} = 80 + 60 = 140\ \text{m}'
+    op: 'Obliczamy długość przekątnej $d$ z twierdzenia Pitagorasa'
+    why: 'Dwa sąsiednie boki prostokątnego boiska tworzą kąt prosty, a przekątna jest przeciwprostokątną.'
+  - label: 'Krok 2 – Długość skrótu po przekątnej'
+    eq: 'd^2 = 80^2 + 60^2'
+    op: 'Podnosimy wymiary boiska do kwadratu'
+    why: 'Obliczamy $80^2 = 6400$ oraz $60^2 = 3600$.'
+  - eq: 'd^2 = 6400 + 3600 = 10\,000'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'Ponieważ $100^2 = 10\,000$, przekątna ma dokładnie $100\ \text{m}$.'
+  - eq: 'd = \sqrt{10\,000} = 100\ \text{m}'
+    op: 'Odejmujemy długość skrótu od drogi wzdłuż boków'
+    why: 'Sprawdzamy, ile metrów zaoszczędzi osoba idąca po przekątnej.'
+  - label: 'Krok 3 – Zysk na trasie'
+    eq: '140\ \text{m} - 100\ \text{m} = 40\ \text{m}'
+result: 'Skrót po przekątnej ma **$100\ \text{m}$** i jest krótszy aż o **$40\ \text{m}$**!'
+```
 
 ```scene
 model: matematyka/pitagoras-ukladanka
@@ -285,21 +390,70 @@ items:
 title: Zadanie 1 – jak wysoko leci latawiec?
 prompt: 'Latawiec wisi na napiętej lince o długości $50\ \text{m}$. Kolega stoi dokładnie pod latawcem w odległości $30\ \text{m}$ od osoby puszczającej latawiec. Dłoń trzymająca szpulkę znajduje się na wysokości $1{,}5\ \text{m}$ nad ziemią. Na jakiej wysokości nad ziemią leci latawiec? Jakie uproszczenie przyjmujemy?'
 hint: 'Najpierw oblicz pionową wysokość latawca powyżej dłoni (z trójkąta o przeciwprostokątnej $50\ \text{m}$ i podstawie $30\ \text{m}$), a potem dodaj $1{,}5\ \text{m}$!'
-answer: 'Przyjmujemy, że linka jest idealnie prosta i napięta (bez zwisu) oraz że teren między osobami jest poziomy. Wysokość powyżej dłoni: $h^2 + 30^2 = 50^2 \implies h^2 = 2500 - 900 = 1600 \implies h = 40\ \text{m}$. Dodajemy wysokość dłoni nad ziemią: $40 + 1{,}5 = \mathbf{41{,}5\ \text{m}}$.'
+steps:
+  - label: 'Krok 1 – Uproszczenie i zapisanie równania na wysokość powyżej dłoni'
+    text: 'Przyjmujemy, że linka jest idealnie prosta i napięta (bez zwisu), a teren między osobami jest poziomy.'
+    eq: 'h^2 + 30^2 = 50^2'
+    op: 'Obliczamy kwadraty i odejmujemy $900$ od obu stron'
+    why: 'Linka ($50\ \text{m}$) jest przeciwprostokątną, a szukamy pionowej przyprostokątnej $h$.'
+  - eq: 'h^2 = 2500 - 900'
+    op: 'Wykonujemy odejmowanie'
+    why: 'Wyznaczamy kwadrat wysokości latawca ponad dłonią.'
+  - eq: 'h^2 = 1600'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'Ponieważ $40^2 = 1600$, latawiec wisi $40\ \text{m}$ nad dłonią.'
+  - eq: 'h = 40\ \text{m}'
+    op: 'Dodajemy wysokość dłoni nad ziemią ($1{,}5\ \text{m}$)'
+    why: 'Pytanie dotyczy wysokości latawca nad ziemią, a nie nad dłonią trzymającą szpulkę!'
+  - label: 'Krok 2 – Wysokość nad ziemią'
+    eq: 'H = 40 + 1{,}5 = 41{,}5\ \text{m}'
+result: 'Latawiec leci na wysokości **$41{,}5\ \text{m}$** nad ziemią (przy założeniu prostej linki i płaskiego podłoża).'
 ```
 
 ```reveal
 title: Zadanie 2 – liny odciągowe masztu
 prompt: 'Pionowy maszt antenowy o wysokości $12\ \text{m}$ ma być podtrzymywany przez cztery jednakowe liny przyczepione do jego czubka i zakotwiczone w ziemi w odległości $5\ \text{m}$ od podstawy masztu. Ile metrów liny trzeba kupić, jeśli na węzły i mocowania należy doliczyć $10\%$ zapasu?'
 hint: 'Policz najpierw długość jednej liny, potem pomnóż przez $4$, a na koniec powiększ wynik o $10\%$.'
-answer: 'Jedna lina to przeciwprostokątna trójkąta o przyprostokątnych $12\ \text{m}$ i $5\ \text{m}$: $l = \sqrt{12^2 + 5^2} = \sqrt{144 + 25} = 13\ \text{m}$. Cztery liny wymagają $4 \cdot 13 = 52\ \text{m}$. Z zapasem $10\%$: $52 \cdot 1{,}1 = \mathbf{57{,}2\ \text{m}}$ liny (w sklepie warto kupić $58\ \text{m}$).'
+steps:
+  - label: 'Krok 1 – Długość jednej liny odciągowej $l$'
+    text: 'Maszt ($12\ \text{m}$) i odległość zakotwiczenia ($5\ \text{m}$) są przyprostokątnymi, a lina to przeciwprostokątna.'
+    eq: 'l^2 = 12^2 + 5^2'
+    op: 'Podnosimy przyprostokątne do kwadratu i dodajemy'
+    why: 'Obliczamy $12^2 = 144$ oraz $5^2 = 25$.'
+  - eq: 'l^2 = 144 + 25 = 169'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'Ponieważ $13^2 = 169$, jedna lina ma dokładnie $13\ \text{m}$.'
+  - eq: 'l = 13\ \text{m}'
+    op: 'Mnożymy przez $4$, aby obliczyć łączną długość czterech lin'
+    why: 'Maszt podtrzymują cztery jednakowe liny.'
+  - label: 'Krok 2 – Cztery liny bez zapasu'
+    eq: '4 \cdot 13\ \text{m} = 52\ \text{m}'
+    op: 'Doliczamy $10\%$ zapasu (mnożymy przez $1{,}1$)'
+    why: 'Powiększenie wielkości o $10\%$ odpowiada pomnożeniu jej przez $1 + 0{,}1 = 1{,}1$.'
+  - label: 'Krok 3 – Łączna długość z zapasem $10\%$'
+    eq: '52 \cdot 1{,}1 = 57{,}2\ \text{m}'
+result: 'Potrzeba **$57{,}2\ \text{m}$** liny (w sklepie warto kupić **$58\ \text{m}$**).'
 ```
 
 ```reveal
 title: Zadanie 3 – czy wielka płyta przejdzie przez drzwi?
 prompt: 'Stolarz chce wnieść do pracowni płaską kwadratową płytę o boku $2{,}2\ \text{m}$. Otwór prostokątnych drzwi ma wymiary $0{,}9\ \text{m}$ szerokości na $2\ \text{m}$ wysokości. Czy płyta zmieści się przez drzwi nawet po przekątnej?'
 hint: 'Nie potrzebujesz kalkulatora! Policz kwadrat przekątnej drzwi ($d^2 = 0{,}9^2 + 2^2$) i porównaj go z kwadratem boku płyty ($2{,}2^2$).'
-answer: 'Kwadrat przekątnej otworu drzwi: $d^2 = 0{,}9^2 + 2^2 = 0{,}81 + 4 = 4{,}81$. Kwadrat boku płyty: $2{,}2^2 = 4{,}84$. Ponieważ $4{,}81 < 4{,}84$, przekątna drzwi ($d = \sqrt{4{,}81} \approx 2{,}193\ \text{m}$) jest **krótsza** od boku płyty ($2{,}2\ \text{m}$). Płyta **nie przejdzie** przez drzwi – brakuje niecałego centymetra!'
+steps:
+  - label: 'Krok 1 – Kwadrat przekątnej otworu drzwi'
+    eq: 'd^2 = 0{,}9^2 + 2^2'
+    op: 'Obliczamy oba kwadraty'
+    why: 'Wyznaczamy $0{,}9^2 = 0{,}81$ oraz $2^2 = 4$.'
+  - eq: 'd^2 = 0{,}81 + 4 = 4{,}81'
+    op: 'Obliczamy kwadrat boku płyty ($2{,}2^2$) do bezpośredniego porównania'
+    why: 'Zamiast szukać przybliżonego pierwiastka $\sqrt{4{,}81}$, wystarczy porównać kwadraty obu dodatnich długości!'
+  - label: 'Krok 2 – Kwadrat boku płyty i porównanie'
+    eq: '2{,}2^2 = 4{,}84'
+    op: 'Porównujemy $4{,}81$ z $4{,}84$'
+    why: 'Dla liczb dodatnich mniejszy kwadrat oznacza mniejszą długość.'
+  - eq: '4{,}81 < 4{,}84'
+    note: 'Przekątna drzwi wynosi $d = \sqrt{4{,}81} \approx 2{,}193\ \text{m}$, czyli jest nieco krótsza niż $2{,}2\ \text{m}$.'
+result: 'Płyta **nie przejdzie** przez drzwi nawet po przekątnej – brakuje niecałego centymetra!'
 ```
 
 ## Sprawdź się
@@ -316,8 +470,23 @@ questions:
       - text: '$\sqrt{136}\ \text{m}$'
         feedback: 'Drabina ($10\ \text{m}$) jest przeciwprostokątną, więc szukana wysokość nie może być większa od $10\ \text{m}$!'
       - text: '$9\ \text{m}$'
-        feedback: 'Sprawdź: $9^2 + 6^2 = 81 + 36 = 117 \neq 100$.'
-    explanation: 'Wysokość to przyprostokątna: $h = \sqrt{10^2 - 6^2} = \sqrt{100 - 36} = \sqrt{64} = 8\ \text{m}$.'
+        feedback: 'Sprawdź: $9^2 + 6^2 = 117$, podczas gdy $10^2 = 100$.'
+    explanation: |
+      Wysokość jest przyprostokątną, więc odejmujemy kwadraty:
+
+      $$
+      h^2 = 10^2 - 6^2
+      $$
+
+      $$
+      h^2 = 100 - 36 = 64
+      $$
+
+      Wyciągamy pierwiastek kwadratowy:
+
+      $$
+      h = \sqrt{64} = 8\ \text{m}
+      $$
   - question: 'Prostokątny park ma wymiary $120\ \text{m} \times 50\ \text{m}$. Ile metrów drogi zaoszczędzisz, idąc przekątną parku z jednego narożnika do przeciwległego zamiast dwoma bokami?'
     options:
       - text: '$40\ \text{m}$'
@@ -328,7 +497,28 @@ questions:
         feedback: '$170\ \text{m}$ to droga dwoma bokami ($120 + 50$). Odejmij od niej długość przekątnej!'
       - text: '$30\ \text{m}$'
         feedback: 'Przekątna to $\sqrt{120^2 + 50^2} = 130\ \text{m}$, a $170 - 130 = 40\ \text{m}$.'
-    explanation: 'Dwoma bokami: $120 + 50 = 170\ \text{m}$. Przekątną: $\sqrt{120^2 + 50^2} = 130\ \text{m}$. Zysk: $170 - 130 = 40\ \text{m}$.'
+    explanation: |
+      Droga dwoma bokami wynosi:
+
+      $$
+      120 + 50 = 170\ \text{m}
+      $$
+
+      Przekątną obliczamy z twierdzenia Pitagorasa:
+
+      $$
+      d^2 = 120^2 + 50^2 = 14\,400 + 2500
+      $$
+
+      $$
+      d = \sqrt{16\,900} = 130\ \text{m}
+      $$
+
+      Zysk na długości trasy to różnica obu dróg:
+
+      $$
+      170 - 130 = 40\ \text{m}
+      $$
   - question: 'Murarz wyznacza kąt prosty fundamentu metodą sznura. Od narożnika odmierzył wzdłuż jednej ściany $6\ \text{m}$, a wzdłuż drugiej $8\ \text{m}$. Jaką odległość między tymi punktami powinna wskazać taśma, aby kąt był idealnie prosty?'
     options:
       - text: '$10\ \text{m}$'
@@ -336,10 +526,25 @@ questions:
       - text: '$14\ \text{m}$'
         feedback: '$6 + 8 = 14\ \text{m}$ oznaczałoby, że obie ściany tworzą jedną linię prostą ($180^\circ$)!'
       - text: '$9\ \text{m}$'
-        feedback: 'Sprawdź: $6^2 + 8^2 = 36 + 64 = 100$, a $9^2 = 81$. Przy $9\ \text{m}$ kąt byłby ostry.'
+        feedback: 'Sprawdź: $6^2 + 8^2 = 100$, a $9^2 = 81$. Przy $9\ \text{m}$ kąt byłby ostry.'
       - text: '$12\ \text{m}$'
         feedback: 'Przy $12\ \text{m}$ mamy $12^2 = 144 > 100$, więc kąt byłby rozwarty.'
-    explanation: 'Na mocy twierdzenia odwrotnego do twierdzenia Pitagorasa kąt jest prosty dokładnie wtedy, gdy przekątna wynosi $\sqrt{6^2 + 8^2} = 10\ \text{m}$.'
+    explanation: |
+      Na mocy twierdzenia odwrotnego do twierdzenia Pitagorasa kąt jest prosty dokładnie wtedy, gdy kwadrat przekątnej równa się sumie kwadratów boków:
+
+      $$
+      c^2 = 6^2 + 8^2
+      $$
+
+      $$
+      c^2 = 36 + 64 = 100
+      $$
+
+      Stąd wymagany odczyt na taśmie to:
+
+      $$
+      c = \sqrt{100} = 10\ \text{m}
+      $$
   - question: 'Ekran tabletu ma wymiary $24\ \text{cm}$ na $18\ \text{cm}$. Jaką długość ma przekątna tego ekranu?'
     options:
       - text: '$30\ \text{cm}$'
@@ -349,8 +554,23 @@ questions:
       - text: '$28\ \text{cm}$'
         feedback: 'Zauważ, że $18$ i $24$ to sześciokrotności liczb $3$ i $4$, więc przeciwprostokątna to $6 \cdot 5 = 30\ \text{cm}$!'
       - text: '$32\ \text{cm}$'
-        feedback: 'Sprawdź: $24^2 + 18^2 = 576 + 324 = 900 = 30^2$.'
-    explanation: 'Mamy $d = \sqrt{24^2 + 18^2} = \sqrt{576 + 324} = \sqrt{900} = 30\ \text{cm}$.'
+        feedback: 'Sprawdź: $24^2 + 18^2 = 900$, czyli $30^2$.'
+    explanation: |
+      Z twierdzenia Pitagorasa obliczamy kwadrat przekątnej ekranu:
+
+      $$
+      d^2 = 24^2 + 18^2
+      $$
+
+      $$
+      d^2 = 576 + 324 = 900
+      $$
+
+      Po wyciągnięciu pierwiastka otrzymujemy:
+
+      $$
+      d = \sqrt{900} = 30\ \text{cm}
+      $$
   - question: 'Które z poniższych założeń są typowymi, rozsądnymi uproszczeniami w zadaniu o drabinie opartej o budynek?'
     multiple: true
     options:

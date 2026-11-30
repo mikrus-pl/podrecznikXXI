@@ -14,8 +14,8 @@ keywords: [wyrażenie algebraiczne, zmienna, wartość liczbowa wyrażenia, dwie
 ## Jeden przepis zamiast stu osobnych rachunków
 
 Idziesz ze znajomymi do kina. Bilet ulgowy kosztuje $18\ \text{zł}$, a bilet normalny $26\ \text{zł}$.
-- Jeśli kupujecie $3$ bilety ulgowe i $2$ normalne, zapłacicie: $18 \cdot 3 + 26 \cdot 2 = 54 + 52 = 106\ \text{zł}$.
-- Jeśli następnym razem kupujecie $5$ biletów ulgowych i $1$ normalny, zapłacicie: $18 \cdot 5 + 26 \cdot 1 = 90 + 26 = 116\ \text{zł}$.
+- Jeśli kupujecie $3$ bilety ulgowe i $2$ normalne, za ulgowe płacicie $18 \cdot 3 = 54\ \text{zł}$, za normalne $26 \cdot 2 = 52\ \text{zł}$, czyli razem $54 + 52 = 106\ \text{zł}$.
+- Jeśli następnym razem kupujecie $5$ biletów ulgowych i $1$ normalny, za ulgowe płacicie $18 \cdot 5 = 90\ \text{zł}$, za normalny $26 \cdot 1 = 26\ \text{zł}$, czyli razem $90 + 26 = 116\ \text{zł}$.
 
 W obu sytuacjach rachunek ma dokładnie tę samą budowę! Zmieniają się tylko dwie liczby: **liczba biletów ulgowych** oraz **liczba biletów normalnych**. Zamiast za każdym razem pisać długie zdanie, możemy wstawić w te dwa miejsca krótkie etykiety – litery, na przykład $u$ (jak ulgowe) oraz $n$ (jak normalne):
 $$
@@ -109,34 +109,81 @@ parts:
     text: 'Kolejny etap rachunku albo krok wstecz.'
 ```
 
-Dla liczb dodatnich jest to zupełnie proste. Obliczmy wartość wyrażenia $18u + 26n$ dla $u = 4$ i $n = 2$:
-$$
-18 \cdot 4 + 26 \cdot 2 = 72 + 52 = 124
-$$
+Dla liczb dodatnich jest to zupełnie proste. Zobacz, jak obliczamy wartość wyrażenia $18u + 26n$ dla $u = 4$ i $n = 2$:
+
+```derivation
+title: 'Przykład – wartość wyrażenia $18u + 26n$ dla $u = 4$ i $n = 2$'
+intro: 'Podstawiamy $u = 4$ oraz $n = 2$ i pamiętamy o przywróceniu kropek mnożenia.'
+steps:
+  - label: 'Krok 1 – Podstawienie liczb za zmienne'
+    eq: '18 \cdot 4 + 26 \cdot 2'
+    op: 'Wykonujemy oba mnożenia'
+    why: 'Zgodnie z kolejnością działań najpierw liczymy oba iloczyny: $18 \cdot 4 = 72$ oraz $26 \cdot 2 = 52$.'
+  - label: 'Krok 2 – Dodanie wyników'
+    eq: '72 + 52'
+    op: 'Dodajemy $72$ i $52$'
+    why: 'Sumujemy obie kwoty, aby otrzymać końcową wartość wyrażenia.'
+  - eq: '124'
+result: 'Wartość wyrażenia $18u + 26n$ dla $u = 4$ i $n = 2$ wynosi **$124$**.'
+```
 
 Kiedy jednak podstawiamy **liczbę ujemną**, włącza się najważniejsza zasada bezpieczeństwa w całej algebrze:
 
 ```callout
 kind: zapamietaj
 title: Żelazna zasada nawiasów dla liczb ujemnych!
-text: 'Gdy w miejsce zmiennej podstawiasz **liczbę ujemną**, ZAWSZE otocz ją nawiasem! Dotyczy to szczególnie potęg (np. $x^2$, $x^3$) oraz mnożenia. Jeśli $x = -2$, to $x^2 = (-2)^2 = +4$, a NIE $-2^2 = -4$!'
+text: 'Gdy w miejsce zmiennej podstawiasz **liczbę ujemną**, ZAWSZE otocz ją nawiasem! Dotyczy to szczególnie potęg (np. $x^2$, $x^3$) oraz mnożenia. Jeśli $x = -2$, to dla $x^2$ zapisujemy $(-2)^2 = 4$, a NIE $-2^2 = -4$!'
 ```
 
 Prześledź dokładnie trzy przykłady z liczbami ujemnymi:
 
-```steps
-title: Podstawianie liczb całkowitych krok po kroku
+```derivation
+title: 'Podstawianie liczb całkowitych krok po kroku'
+intro: 'W każdym przykładzie zamykamy liczby ujemne w nawiasach i pilnujemy kolejności działań: najpierw potęgi, potem mnożenie, na końcu dodawanie i odejmowanie.'
 steps:
-  - icon: '1️⃣'
-    title: 'Jedna zmienna z kwadratem: $x^2 - 3x + 5$ dla $x = -2$'
-    text: 'Każde $x$ zamieniamy na $(-2)$: $(-2)^2 - 3 \cdot (-2) + 5$. Obliczamy potęgę: $(-2)^2 = 4$. Następnie mnożenie: $-3 \cdot (-2) = +6$ (lub $4 - (-6) = 4 + 6$). Łącznie: $4 + 6 + 5 = \mathbf{15}$.'
-  - icon: '2️⃣'
-    title: 'Dwie zmienne: $2a^2 - 3ab + b$ dla $a = -3$ oraz $b = 4$'
-    text: 'Wstawiamy $(-3)$ w miejsce $a$ oraz $4$ w miejsce $b$: $2 \cdot (-3)^2 - 3 \cdot (-3) \cdot 4 + 4$. Potęga pierwsza: $(-3)^2 = 9$, więc $2 \cdot 9 = 18$. Mnożenie: $3 \cdot (-3) \cdot 4 = -36$. Mamy: $18 - (-36) + 4 = 18 + 36 + 4 = \mathbf{58}$.'
-  - icon: '3️⃣'
-    title: 'Minus przed potęgą: $-x^3 + 2y$ dla $x = -2$ oraz $y = -5$'
-    text: 'Minus przed $x^3$ przepisujemy, a samo $x$ bierzemy w nawias: $-(-2)^3 + 2 \cdot (-5)$. Najpierw potęga: $(-2)^3 = -8$. Zatem $-(-8) + (-10) = 8 - 10 = \mathbf{-2}$.'
-done: Nawiasy ratują każdy rachunek!
+  - label: 'Przykład 1 – Jedna zmienna z kwadratem: $x^2 - 3x + 5$ dla $x = -2$'
+    text: 'Każde $x$ zamieniamy na $(-2)$ i przywracamy kropkę mnożenia:'
+    eq: '(-2)^2 - 3 \cdot (-2) + 5'
+    op: 'Najpierw obliczamy potęgę $(-2)^2$'
+    why: 'Potęgowanie ma najwyższe pierwszeństwo. Kwadrat liczby ujemnej jest dodatni: $(-2) \cdot (-2) = 4$.'
+  - eq: '4 - 3 \cdot (-2) + 5'
+    op: 'Wykonujemy mnożenie $3 \cdot (-2)$'
+    why: 'Mnożenie wykonujemy przed odejmowaniem i dodawaniem: $3 \cdot (-2) = -6$.'
+  - eq: '4 - (-6) + 5'
+    op: 'Zamieniamy odjęcie $-6$ na dodanie $+6$'
+    why: 'Odjęcie liczby ujemnej daje dodanie liczby przeciwnej, więc dwa minusy zamieniają się w plus.'
+  - eq: '4 + 6 + 5'
+    op: 'Dodajemy wszystkie składniki'
+    why: 'Sumujemy kolejno: $4 + 6 = 10$, a następnie $10 + 5 = 15$.'
+  - eq: '15'
+  - label: 'Przykład 2 – Dwie zmienne: $2a^2 - 3ab + b$ dla $a = -3$ oraz $b = 4$'
+    text: 'Wstawiamy $(-3)$ w miejsce $a$ oraz $4$ w miejsce $b$:'
+    eq: '2 \cdot (-3)^2 - 3 \cdot (-3) \cdot 4 + 4'
+    op: 'Najpierw obliczamy potęgę $(-3)^2$'
+    why: 'Potęgowanie wykonujemy przed mnożeniem: $(-3)^2 = 9$.'
+  - eq: '2 \cdot 9 - 3 \cdot (-3) \cdot 4 + 4'
+    op: 'Wykonujemy oba mnożenia'
+    why: 'Otrzymujemy $2 \cdot 9 = 18$ oraz $3 \cdot (-3) \cdot 4 = -36$.'
+  - eq: '18 - (-36) + 4'
+    op: 'Zamieniamy odjęcie $-36$ na dodanie $+36$'
+    why: 'Podwójny minus obok siebie zamienia się w plus.'
+  - eq: '18 + 36 + 4'
+    op: 'Dodajemy wszystkie składniki'
+    why: 'Sumujemy kolejno: $18 + 36 = 54$, a potem $54 + 4 = 58$.'
+  - eq: '58'
+  - label: 'Przykład 3 – Minus przed potęgą: $-x^3 + 2y$ dla $x = -2$ oraz $y = -5$'
+    text: 'Minus przed $x^3$ przepisujemy, a samo $x$ oraz $y$ wstawiamy w nawiasach:'
+    eq: '-(-2)^3 + 2 \cdot (-5)'
+    op: 'Najpierw obliczamy potęgę $(-2)^3$'
+    why: 'Nieparzysta potęga liczby ujemnej jest ujemna: $(-2)^3 = -8$, a minus sprzed potęgi wciąż czeka.'
+  - eq: '-(-8) + 2 \cdot (-5)'
+    op: 'Zmieniamy znak przed $-8$ i wykonujemy mnożenie $2 \cdot (-5)$'
+    why: 'Liczba przeciwna do $-8$ to $8$, a iloczyn $2 \cdot (-5)$ wynosi $-10$.'
+  - eq: '8 + (-10)'
+    op: 'Dodajemy $8$ i $-10$'
+    why: 'Dodanie $-10$ to tyle samo co odjęcie $10$: $8 - 10 = -2$.'
+  - eq: '-2'
+result: 'Nawiasy ratują każdy rachunek – otrzymaliśmy kolejno **$15$**, **$58$** oraz **$-2$**.'
 ```
 
 ```callout
@@ -158,17 +205,67 @@ pairs:
 ```
 
 ```reveal
-title: Zadanie 1 – wyrażenie z życia i jego wartość
+title: 'Zadanie 1 – wyrażenie z życia i jego wartość'
 prompt: 'Wypożyczalnia hulajnóg pobiera $4\ \text{zł}$ za odblokowanie hulajnogi oraz $0{,}80\ \text{zł}$ za każdą minutę jazdy. a) Zapisz wyrażenie algebraiczne opisujące koszt jednej przejażdżki trwającej $t$ minut. b) Zapisz wyrażenie opisujące łączny koszt przejażdżki dla $k$ osób, z których każda wypożyczyła osobną hulajnogę i jechała dokładnie $t$ minut. c) Ile zapłacą $3$ osoby za $15$ minut jazdy?'
 hint: 'Dla jednej osoby koszt to $4 + 0{,}8t$. Dla $k$ osób pomnóż ten koszt przez $k$!'
-answer: 'a) Koszt dla jednej osoby: **$4 + 0{,}8t$** (w złotych). b) Koszt dla $k$ osób: **$k(4 + 0{,}8t)$** lub **$4k + 0{,}8kt$**. c) Podstawiamy $k = 3$ i $t = 15$: $3 \cdot (4 + 0{,}8 \cdot 15) = 3 \cdot (4 + 12) = 3 \cdot 16 = \mathbf{48\ \text{zł}}$.'
+steps:
+  - label: 'Podpunkt a) – Koszt jednej przejażdżki (w złotych)'
+    text: 'Dodajemy stałą opłatę $4\ \text{zł}$ oraz koszt $t$ minut jazdy po $0{,}80\ \text{zł}$:'
+    eq: '4 + 0{,}8t'
+  - label: 'Podpunkt b) – Łączny koszt dla $k$ osób (w złotych)'
+    text: 'Każda z $k$ osób płaci tyle samo, więc mnożymy koszt jednej przejażdżki przez $k$:'
+    eq: 'k(4 + 0{,}8t)'
+    note: 'Po opuszczeniu nawiasu wyrażenie ma również postać $4k + 0{,}8kt$.'
+  - label: 'Podpunkt c) – Podstawiamy $k = 3$ oraz $t = 15$'
+    eq: '3 \cdot (4 + 0{,}8 \cdot 15)'
+    op: 'Najpierw wykonujemy mnożenie w nawiasie ($0{,}8 \cdot 15$)'
+    why: 'Zaczynamy od wnętrza nawiasu, a w nim mnożenie ma pierwszeństwo przed dodawaniem: $0{,}8 \cdot 15 = 12$.'
+  - eq: '3 \cdot (4 + 12)'
+    op: 'Dodajemy liczby w nawiasie'
+    why: 'Wyznaczamy koszt przejażdżki jednej osoby: $4 + 12 = 16\ \text{zł}$.'
+  - eq: '3 \cdot 16'
+    op: 'Mnożymy koszt jednej osoby przez $3$'
+    why: 'Obliczamy łączną kwotę do zapłaty dla trzech osób.'
+  - eq: '48'
+result: 'a) **$4 + 0{,}8t$** (w zł), b) **$k(4 + 0{,}8t)$** lub **$4k + 0{,}8kt$**, c) $3$ osoby zapłacą łącznie **$48\ \text{zł}$**.'
 ```
 
 ```reveal
-title: Zadanie 2 – obliczanie wartości dla liczb ujemnych
+title: 'Zadanie 2 – obliczanie wartości dla liczb ujemnych'
 prompt: 'Oblicz wartość liczbową każdego wyrażenia: a) $3x^2 - 2x - 1$ dla $x = -3$, b) $a^2 - b^2$ dla $a = -4$ i $b = -5$, c) $-2m^2 + 5mn$ dla $m = -2$ i $n = 3$.'
 hint: 'Każdą liczbę ujemną wpisuj w nawiasie zanim podniesiesz ją do potęgi albo pomnożysz!'
-answer: 'a) $3 \cdot (-3)^2 - 2 \cdot (-3) - 1 = 3 \cdot 9 + 6 - 1 = 27 + 6 - 1 = \mathbf{32}$. b) $(-4)^2 - (-5)^2 = 16 - 25 = \mathbf{-9}$. c) $-2 \cdot (-2)^2 + 5 \cdot (-2) \cdot 3 = -2 \cdot 4 + (-30) = -8 - 30 = \mathbf{-38}$.'
+steps:
+  - label: 'Podpunkt a) – Wyrażenie $3x^2 - 2x - 1$ dla $x = -3$'
+    eq: '3 \cdot (-3)^2 - 2 \cdot (-3) - 1'
+    op: 'Najpierw obliczamy potęgę $(-3)^2$'
+    why: 'Potęgowanie wykonujemy jako pierwsze; kwadrat liczby ujemnej jest dodatni: $(-3)^2 = 9$.'
+  - eq: '3 \cdot 9 - 2 \cdot (-3) - 1'
+    op: 'Wykonujemy oba mnożenia'
+    why: 'Mamy $3 \cdot 9 = 27$ oraz $2 \cdot (-3) = -6$, a odjęcie $-6$ zamienia się w $+6$.'
+  - eq: '27 + 6 - 1'
+    op: 'Dodajemy i odejmujemy od lewej do prawej'
+    why: 'Liczymy $27 + 6 = 33$, a następnie $33 - 1 = 32$.'
+  - eq: '32'
+  - label: 'Podpunkt b) – Wyrażenie $a^2 - b^2$ dla $a = -4$ i $b = -5$'
+    eq: '(-4)^2 - (-5)^2'
+    op: 'Obliczamy obie potęgi'
+    why: 'Obie liczby ujemne stoją w nawiasach, więc $(-4)^2 = 16$ oraz $(-5)^2 = 25$; minus między potęgami zostaje bez zmian.'
+  - eq: '16 - 25'
+    op: 'Odejmujemy $25$ od $16$'
+    why: 'Odejmujemy większą liczbę od mniejszej, więc wynik będzie ujemny.'
+  - eq: '-9'
+  - label: 'Podpunkt c) – Wyrażenie $-2m^2 + 5mn$ dla $m = -2$ i $n = 3$'
+    eq: '-2 \cdot (-2)^2 + 5 \cdot (-2) \cdot 3'
+    op: 'Najpierw obliczamy potęgę $(-2)^2$'
+    why: 'Wykładnik dotyczy tylko liczby $(-2)$ w nawiasie, więc $(-2)^2 = 4$.'
+  - eq: '-2 \cdot 4 + 5 \cdot (-2) \cdot 3'
+    op: 'Wykonujemy oba mnożenia'
+    why: 'Liczymy $-2 \cdot 4 = -8$ oraz $5 \cdot (-2) \cdot 3 = -30$.'
+  - eq: '-8 + (-30)'
+    op: 'Dodajemy dwie liczby ujemne'
+    why: 'Dodanie $-30$ to odjęcie $30$: $-8 - 30 = -38$.'
+  - eq: '-38'
+result: 'Wartości liczbowe wyrażeń wynoszą: a) **$32$**, b) **$-9$**, c) **$-38$**.'
 ```
 
 ## Sprawdź się
@@ -181,11 +278,29 @@ questions:
       - text: '$21$'
         correct: true
       - text: '$3$'
-        feedback: 'Sprawdź podstawienie z nawiasem: $(-3)^2 - 4 \cdot (-3) = 9 - (-12) = 9 + 12 = 21$ (nie $-9 + 12 = 3$)!'
+        feedback: 'Uwaga na kwadrat liczby ujemnej: $(-3)^2$ wynosi $+9$, a nie $-9$!'
       - text: '$-21$'
-        feedback: 'Kwadrat liczby ujemnej jest dodatni: $(-3)^2 = +9$, a odjęcie $-12$ daje $+12$.'
+        feedback: 'Kwadrat liczby ujemnej jest dodatni: $(-3)^2 = 9$, a odjęcie $-12$ daje $+12$.'
       - text: '$-3$'
-        feedback: 'Uważaj na oba znaki: $(-3)^2 = 9$, a $-4 \cdot (-3) = +12$, razem $9 + 12 = 21$.'
+        feedback: 'Uważaj na oba znaki: $(-3)^2 = 9$, a odjęcie $-12$ daje $+12$.'
+    explanation: |
+      Podstawiamy $x = -3$ w nawiasie:
+
+      $$
+      (-3)^2 - 4 \cdot (-3)
+      $$
+
+      Obliczamy potęgę $(-3)^2 = 9$ oraz mnożenie $4 \cdot (-3) = -12$:
+
+      $$
+      9 - (-12)
+      $$
+
+      Zamieniamy podwójny minus na plus:
+
+      $$
+      9 + 12 = 21
+      $$
   - question: 'Bilet na basen kosztuje $a$ złotych dla dziecka i $b$ złotych dla dorosłego. Co oznacza wyrażenie $3a + 2b$?'
     options:
       - text: 'Łączny koszt wejścia $3$ dzieci i $2$ dorosłych na basen'
@@ -196,16 +311,29 @@ questions:
         feedback: 'W wyrażeniu jest dodawanie, więc liczymy sumę kosztów, a nie różnicę.'
       - text: 'Łączną liczbę osób na basenie'
         feedback: 'Liczba osób to po prostu $3 + 2 = 5$, a tu mnożymy liczbę osób przez ceny biletów $a$ i $b$.'
+    explanation: 'Wyraz $3a$ oznacza koszt biletów dla $3$ dzieci, a $2b$ – dla $2$ dorosłych. Znak $+$ oznacza ich łączną cenę.'
   - question: 'Ile wynosi wartość wyrażenia $2ab - a^2$ dla $a = -2$ i $b = 5$?'
     options:
       - text: '$-24$'
         correct: true
       - text: '$-16$'
-        feedback: 'Uważaj na minus przed $a^2$: $2 \cdot (-2) \cdot 5 - (-2)^2 = -20 - 4 = -24$ (bo $(-2)^2 = +4$, a przed nim stoi minus)!'
+        feedback: 'Uważaj na minus przed $a^2$: kwadrat $(-2)^2$ daje $4$, ale przed nim stoi minus, więc odejmujemy $4$ od $-20$!'
       - text: '$16$'
         feedback: 'Iloczyn $2 \cdot (-2) \cdot 5$ jest ujemny i wynosi $-20$.'
       - text: '$-22$'
-        feedback: 'Sprawdź potęgę: $(-2)^2 = 4$, więc $-20 - 4 = -24$.'
+        feedback: 'Sprawdź potęgę: $(-2)^2 = 4$, więc odejmujemy $4$ od $-20$.'
+    explanation: |
+      Podstawiamy $a = -2$ w nawiasie oraz $b = 5$:
+
+      $$
+      2 \cdot (-2) \cdot 5 - (-2)^2
+      $$
+
+      Najpierw obliczamy potęgę $(-2)^2 = 4$, a następnie mnożenie $2 \cdot (-2) \cdot 5 = -20$:
+
+      $$
+      -20 - 4 = -24
+      $$
   - question: 'Jak zapisać za pomocą wyrażenia algebraicznego zdanie: „kwadrat różnicy liczb $x$ i $y$”?'
     options:
       - text: '$(x - y)^2$'
@@ -216,16 +344,35 @@ questions:
         feedback: 'Tutaj do kwadratu podniesiono tylko $y$, a nie całą różnicę.'
       - text: '$2(x - y)$'
         feedback: 'To podwojona różnica, a słowo „kwadrat” oznacza potęgę drugą!'
+    explanation: 'Najpierw tworzymy różnicę $(x - y)$, a dopiero całą tę różnicę podnosimy do kwadratu: $(x - y)^2$.'
   - question: 'Ile wynosi wartość wyrażenia $-x^3 + 3x + 2$ dla $x = -1$?'
     options:
       - text: '$0$'
         correct: true
       - text: '$-2$'
-        feedback: 'Sprawdź pierwszy wyraz: $(-1)^3 = -1$, więc $-(-1)^3 = -(-1) = +1$. Dalej: $1 + 3 \cdot (-1) + 2 = 1 - 3 + 2 = 0$!'
+        feedback: 'Sprawdź pierwszy wyraz: $(-1)^3 = -1$, więc po zmianie znaku dostajemy $+1$, nie $-1$!'
       - text: '$4$'
         feedback: 'W środkowym wyrazie mnożysz $3 \cdot (-1) = -3$, a nie $+3$.'
       - text: '$6$'
         feedback: 'Sprawdź uważnie znak każdego z trzech wyrazów: $+1$, $-3$ oraz $+2$.'
+    explanation: |
+      Podstawiamy $x = -1$ w nawiasach:
+
+      $$
+      -(-1)^3 + 3 \cdot (-1) + 2
+      $$
+
+      Najpierw obliczamy potęgę $(-1)^3 = -1$ oraz mnożenie $3 \cdot (-1) = -3$:
+
+      $$
+      -(-1) + (-3) + 2
+      $$
+
+      Zamieniamy znaki i wykonujemy działania od lewej do prawej:
+
+      $$
+      1 - 3 + 2 = 0
+      $$
 ```
 
 ## Podsumowanie

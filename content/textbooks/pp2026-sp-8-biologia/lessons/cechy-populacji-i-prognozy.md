@@ -35,9 +35,27 @@ $$
 
 gdzie $N$ to liczebność populacji, a $S$ to powierzchnia (lub objętość) zajmowanego terenu.
 
-W naszym przykładzie:
-- mały lasek: $D = \frac{100}{2\ \text{km}^2} = 50\ \text{os./km}^2$ (bardzo wysokie zagęszczenie),
-- rozległa puszcza: $D = \frac{100}{50\ \text{km}^2} = 2\ \text{os./km}^2$ (niskie zagęszczenie).
+```derivation
+title: 'Przykład – Porównanie zagęszczenia saren w lasku i w puszczy'
+intro: 'W obu miejscach żyje tyle samo saren ($N = 100$), ale zajmują one tereny o zupełnie innej powierzchni.'
+steps:
+  - label: 'Krok 1 – Zagęszczenie w małym lasku ($S = 2\ \text{km}^2$)'
+    text: 'Podstawiamy liczebność $N = 100$ i powierzchnię $S = 2\ \text{km}^2$ do wzoru $D = \frac{N}{S}$:'
+    eq: 'D_{\text{lasek}} = \frac{100}{2\ \text{km}^2}'
+    op: 'Dzielimy $100$ przez $2$'
+    why: 'Obliczamy, ile saren przypada średnio na jeden kilometr kwadratowy małego lasku.'
+  - eq: 'D_{\text{lasek}} = 50\ \text{os./km}^2'
+    note: 'Bardzo wysokie zagęszczenie – zwierzętom jest bardzo ciasno.'
+    op: 'Wykonujemy to samo obliczenie dla rozległej puszczy ($S = 50\ \text{km}^2$)'
+    why: 'Tę samą liczebność $N = 100$ podzielimy teraz przez znacznie większą powierzchnię.'
+  - label: 'Krok 2 – Zagęszczenie w rozległej puszczy ($S = 50\ \text{km}^2$)'
+    eq: 'D_{\text{puszcza}} = \frac{100}{50\ \text{km}^2}'
+    op: 'Dzielimy $100$ przez $50$'
+    why: 'Większy mianownik daje mniejszy wynik – sarny mają znacznie więcej wolnej przestrzeni.'
+  - eq: 'D_{\text{puszcza}} = 2\ \text{os./km}^2'
+    note: 'Niskie zagęszczenie – znacznie słabsza konkurencja o pokarm.'
+result: 'Przy identycznej liczebności ($N = 100$) zagęszczenie w małym lasku ($50\ \text{os./km}^2$) jest aż **$25$ razy większe** niż w rozległej puszczy ($2\ \text{os./km}^2$).'
+```
 
 ```callout
 kind: definicja
@@ -184,15 +202,79 @@ done: 'Można stawiać diagnozy jak prawdziwy ekolog!'
 ```reveal
 title: 'Przypadek 1: Bobry w dolinie rzeki (obliczenia)'
 prompt: 'Na odcinku doliny rzecznej o powierzchni $4\ \text{km}^2$ na początku roku żyły 24 bobry. W ciągu roku urodziło się 14 młodych, a 2 osobniki przypłynęły z sąsiedniego dorzecza. W tym samym czasie 4 bobry zginęły, a 4 wyemigrowały w górę rzeki. Oblicz: 1) początkowe zagęszczenie bobrów, 2) zmianę liczebności w ciągu roku, 3) liczebność i zagęszczenie pod koniec roku oraz określ kierunek zmian populacji.'
-hint: 'Skorzystaj ze wzorów $D = N / S$ oraz $\Delta N = (U + I) - (Z + E)$. Pamiętaj o jednostkach!'
-answer: '1) Początkowe zagęszczenie: $D_0 = 24 / 4 = 6\ \text{os./km}^2$. 2) Zmiana liczebności: $\Delta N = (14 + 2) - (4 + 4) = 16 - 8 = +8$ osobników. 3) Liczebność na koniec roku: $N_1 = 24 + 8 = 32$ bobry, a nowe zagęszczenie: $D_1 = 32 / 4 = 8\ \text{os./km}^2$. **Prognoza:** populacja wyraźnie **rośnie**, a jeśli zagęszczenie będzie dalej rosło, młode bobry zaczną coraz częściej emigrować w poszukiwaniu wolnych odcinków rzek.'
+hint: 'Skorzystaj ze wzorów $D = \frac{N}{S}$ oraz $\Delta N = (U + I) - (Z + E)$. Pamiętaj o jednostkach!'
+intro: 'Wypisujemy dane z zadania: $S = 4\ \text{km}^2$, $N_0 = 24$, $U = 14$, $I = 2$, $Z = 4$, $E = 4$.'
+steps:
+  - label: 'Krok 1 – Początkowe zagęszczenie bobrów'
+    text: 'Podstawiamy początkową liczebność $N_0 = 24$ i powierzchnię $S = 4\ \text{km}^2$ do wzoru $D = \frac{N}{S}$:'
+    eq: 'D_0 = \frac{24}{4\ \text{km}^2}'
+    op: 'Dzielimy $24$ przez $4$'
+    why: 'Sprawdzamy, ile bobrów przypadało średnio na jeden kilometr kwadratowy na początku roku.'
+  - eq: 'D_0 = 6\ \text{os./km}^2'
+    op: 'Przechodzimy do obliczenia rocznej zmiany liczebności $\Delta N$'
+    why: 'Łączymy wszystko, co zwiększa populację ($U + I$), i odejmujemy wszystko, co ją zmniejsza ($Z + E$).'
+  - label: 'Krok 2 – Zmiana liczebności w ciągu roku'
+    text: 'Podstawiamy dane do wzoru $\Delta N = (U + I) - (Z + E)$:'
+    eq: '\Delta N = (14 + 2) - (4 + 4)'
+    op: 'Obliczamy osobno sumy w obu nawiasach'
+    why: 'W pierwszym nawiasie liczymy łączny przyrost ($14 + 2 = 16$), a w drugim łączny ubytek ($4 + 4 = 8$).'
+  - eq: '\Delta N = 16 - 8'
+    op: 'Odejmujemy ubytek od przyrostu'
+    why: 'Dodatni wynik oznacza wzrost populacji, a ujemny – jej spadek.'
+  - eq: '\Delta N = +8'
+    note: 'W ciągu roku populacja powiększyła się o $8$ osobników.'
+    op: 'Dodajemy przyrost ($8$) do początkowej liczebności ($24$)'
+    why: 'Skoro bobrów przybyło, nowa liczebność będzie sumą liczby początkowej i rocznego przyrostu.'
+  - label: 'Krok 3 – Liczebność pod koniec roku'
+    eq: 'N_1 = 24 + 8'
+    op: 'Wykonujemy dodawanie'
+    why: 'Wyznaczamy nową liczebność potrzebną do obliczenia zagęszczenia pod koniec roku.'
+  - eq: 'N_1 = 32'
+    op: 'Dzielimy nową liczebność ($32$) przez powierzchnię doliny ($4\ \text{km}^2$)'
+    why: 'Powierzchnia odcinka rzeki się nie zmieniła, więc w mianowniku nadal stoi $4\ \text{km}^2$.'
+  - label: 'Krok 4 – Zagęszczenie pod koniec roku'
+    eq: 'D_1 = \frac{32}{4\ \text{km}^2}'
+    op: 'Dzielimy $32$ przez $4$'
+    why: 'Otrzymujemy zagęszczenie bobrów po roku.'
+  - eq: 'D_1 = 8\ \text{os./km}^2'
+result: '1) Początkowe zagęszczenie: **$6\ \text{os./km}^2$**. 2) Roczna zmiana liczebności: **$+8$ osobników**. 3) Liczebność na koniec roku: **$32$ bobry**, a nowe zagęszczenie: **$8\ \text{os./km}^2$**. **Prognoza:** populacja wyraźnie **rośnie**, a jeśli zagęszczenie będzie dalej rosło, młode bobry zaczną coraz częściej emigrować w poszukiwaniu wolnych odcinków rzek.'
 ```
 
 ```reveal
 title: 'Przypadek 2: Dwie wyspy z dzikimi królikami'
 prompt: 'Porównaj dwie izolowane populacje królików tej samej liczebności ($N = 200$ osobników): **Wyspa A:** 110 osobników młodocianych, 70 dorosłych (w tym 38 samic), 20 starych; rocznie rodzi się 95 młodych, ginie 60 królików. **Wyspa B:** 18 osobników młodocianych, 62 dorosłe (w tym 14 samic), 120 starych; rocznie rodzi się 22 młodych, ginie 55 królików. Która populacja rozwija się, a której grozi wymarcie? Policz liczebność obu wysp po jednym roku.'
 hint: 'Sprawdź zarówno udział młodych (podstawę piramidy), jak i bilans $U - Z$ dla obu wysp.'
-answer: '**Wyspa A** to populacja **rosnąca**: ponad połowa osobników (55%) to młode, struktura płciowa jest wyrównana, a bilans wynosi $\Delta N = 95 - 60 = +35$. Po roku liczebność wzrośnie do **235 osobników**. **Wyspa B** to populacja **wymierająca**: aż 60% stanowią osobniki stare, młodych jest zaledwie 9%, w dodatku brakuje dorosłych samic. Bilans wynosi $\Delta N = 22 - 55 = -33$, więc po roku zostanie już tylko **167 królików** – bez poprawy warunków populacja będzie się dalej gwałtownie kurczyć.'
+intro: 'Obie populacje są izolowane ($I = 0$, $E = 0$) i startują od liczebności $N_0 = 200$. Porównujemy udział grup wiekowych oraz roczny bilans $\Delta N = U - Z$.'
+steps:
+  - label: 'Krok 1 – Wyspa A: struktura wiekowa i bilans roczny'
+    text: 'Młode stanowią ponad połowę osobników ($\frac{110}{200} = 55\%$, szeroka podstawa piramidy), a wśród $70$ dorosłych jest $38$ samic (struktura płciowa jest wyrównana). Liczymy bilans $\Delta N_A = U - Z$:'
+    eq: '\Delta N_A = 95 - 60'
+    op: 'Odejmujemy zgony ($60$) od urodzeń ($95$)'
+    why: 'Urodzeń jest wyraźnie więcej niż zgonów, więc bilans będzie dodatni.'
+  - eq: '\Delta N_A = +35'
+    op: 'Dodajemy przyrost ($35$) do początkowej liczebności ($200$)'
+    why: 'Obliczamy, ile królików będzie żyło na Wyspie A po jednym roku.'
+  - label: 'Krok 2 – Wyspa A: liczebność po roku'
+    eq: 'N_{A,1} = 200 + 35'
+    op: 'Wykonujemy dodawanie'
+    why: 'Wyznaczamy liczebność populacji Wyspy A na koniec roku.'
+  - eq: 'N_{A,1} = 235'
+    op: 'Sprawdzamy teraz strukturę wiekową i bilans na Wyspie B'
+    why: 'Zastosujemy te same kroki do drugiej wyspy, aby porównać kierunek zmian obu populacji.'
+  - label: 'Krok 3 – Wyspa B: struktura wiekowa i bilans roczny'
+    text: 'Aż $\frac{120}{200} = 60\%$ stanowią osobniki stare, a młode to zaledwie $\frac{18}{200} = 9\%$ (bardzo wąska podstawa piramidy); brakuje też dorosłych samic ($14$ na $62$ dorosłe). Liczymy bilans $\Delta N_B = U - Z$:'
+    eq: '\Delta N_B = 22 - 55'
+    op: 'Odejmujemy większą liczbę zgonów ($55$) od mniejszej liczby urodzeń ($22$)'
+    why: 'Śmiertelność przewyższa rozrodczość, więc roczny bilans będzie ujemny.'
+  - eq: '\Delta N_B = -33'
+    op: 'Odejmujemy ubytek ($33$) od początkowej liczebności ($200$)'
+    why: 'Skoro ubyło $33$ króliki, po roku populacja będzie mniejsza.'
+  - label: 'Krok 4 – Wyspa B: liczebność po roku'
+    eq: 'N_{B,1} = 200 - 33'
+    op: 'Wykonujemy odejmowanie'
+    why: 'Wyznaczamy liczebność populacji Wyspy B na koniec roku.'
+  - eq: 'N_{B,1} = 167'
+result: '**Wyspa A** to populacja **rosnąca** – po roku liczebność wzrośnie do **$235$ osobników**. **Wyspa B** to populacja **wymierająca** – po roku zostanie już tylko **$167$ królików**, a bez poprawy warunków populacja będzie się dalej gwałtownie kurczyć.'
 ```
 
 ```match
@@ -217,7 +299,16 @@ questions:
       - { text: '$0{,}25\ \text{os./km}^2$', feedback: 'Dzielimy liczebność przez powierzchnię ($60 / 15$), a nie powierzchnię przez liczebność.' }
       - { text: '$45\ \text{os./km}^2$', feedback: 'Zagęszczenia nie liczymy przez odejmowanie, tylko przez dzielenie $N / S$.' }
       - { text: '$900\ \text{os./km}^2$', feedback: 'Pomnożenie $60 \cdot 15$ nie daje liczby osobników na jeden kilometr kwadratowy.' }
-    explanation: 'Zagęszczenie $D = N / S = 60 / 15\ \text{km}^2 = 4\ \text{os./km}^2$.'
+    explanation: |
+      Korzystamy ze wzoru na zagęszczenie $D = \frac{N}{S}$ i podstawiamy dane:
+
+      $$
+      D = \frac{60}{15\ \text{km}^2}
+      $$
+
+      $$
+      D = 4\ \text{os./km}^2
+      $$
   - question: 'Który typ rozmieszczenia występuje w przyrodzie **najczęściej** i powstaje m.in. przez nierównomierny rozkład pokarmu oraz życie w stadach?'
     options:
       - { text: 'rozmieszczenie skupiskowe', correct: true }
@@ -235,7 +326,18 @@ questions:
       - { text: 'Śmiertelność przewyższa rozrodczość – liczebność spadła o 12 osobników.', correct: true }
       - { text: 'Rozrodczość przewyższa śmiertelność – liczebność wzrosła o 12 osobników.', feedback: 'Zginęło więcej osobników (48) niż się urodziło (36), więc bilans jest ujemny.' }
       - { text: 'Populacja jest ustabilizowana.', feedback: 'Stabilizacja wymagałaby równowagi urodzeń i zgonów ($\Delta N \approx 0$).' }
-    explanation: '$\Delta N = U - Z = 36 - 48 = -12$. Populacja kurczy się.'
+    explanation: |
+      W populacji izolowanej liczymy różnicę urodzeń i zgonów ($\Delta N = U - Z$):
+
+      $$
+      \Delta N = 36 - 48
+      $$
+
+      $$
+      \Delta N = -12
+      $$
+
+      Wynik jest ujemny, więc populacja kurczy się o $12$ osobników.
   - question: 'Na małym torfowisku żyje 40 żółwi, ale aż 80% z nich to osobniki stare, a od lat nie przeżywają żadne młode. Dlaczego ta populacja jest zagrożona mimo pozornie sporej liczebności?'
     options:
       - { text: 'Ponieważ ma strukturę wiekową populacji wymierającej i brakuje młodego pokolenia, które zastąpi stare osobniki.', correct: true }

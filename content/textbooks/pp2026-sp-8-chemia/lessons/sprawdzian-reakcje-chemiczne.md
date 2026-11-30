@@ -57,42 +57,117 @@ Rozwiąż każde z sześciu zadań w zeszycie, zanim odsłonisz rozwiązanie wzo
 title: Zadanie 1 – schemat słowny i bilansowanie równań
 prompt: 'a) Zapisz słowny schemat reakcji powstawania tlenku glinu z glinu i tlenu oraz wskaż substraty i produkt. b) Zbilansuj trzy poniższe równania reakcji (dobierz najmniejsze całkowite współczynniki stechiometryczne): 1) $\text{Al} + \text{O}_2 \to \text{Al}_2\text{O}_3$, 2) $\text{H}_2\text{O}_2 \xrightarrow{\text{MnO}_2} \text{H}_2\text{O} + \text{O}_2$, 3) $\text{CH}_4 + \text{O}_2 \to \text{CO}_2 + \text{H}_2\text{O}$.'
 hint: 'W równaniu 1) zacznij od tlenu (po lewej $2$, po prawej $3$ – najmniejsza wspólna wielokrotność to $6$). W równaniu 3) najpierw zbilansuj wodór, a na końcu tlen.'
-answer: 'a) Schemat słowny: $\text{glin} + \text{tlen} \to \text{tlenek glinu}$. Substraty: glin i tlen; produkt: tlenek glinu. b) Zbilansowane równania: 1) $4\text{Al} + 3\text{O}_2 \to 2\text{Al}_2\text{O}_3$ ($4$ atomy $\text{Al}$ i $6$ atomów $\text{O}$ po obu stronach); 2) $2\text{H}_2\text{O}_2 \xrightarrow{\text{MnO}_2} 2\text{H}_2\text{O} + \text{O}_2$ ($4$ atomy $\text{H}$ i $4$ atomy $\text{O}$ po obu stronach); 3) $\text{CH}_4 + 2\text{O}_2 \to \text{CO}_2 + 2\text{H}_2\text{O}$ ($1\ \text{C}$, $4\ \text{H}$, $4\ \text{O}$ po obu stronach).'
+intro: '**a) Schemat słowny:** $\text{glin} + \text{tlen} \to \text{tlenek glinu}$ (substraty: glin i tlen; produkt: tlenek glinu).'
+steps:
+  - label: 'b) Równanie 1 – synteza tlenku glinu'
+    text: 'Wspólna wielokrotność liczby atomów tlenu ($2$ i $3$) to $6$, więc stawiamy $3$ przed $\text{O}_2$ i $2$ przed $\text{Al}_2\text{O}_3$, a potem dobieramy $4$ przed $\text{Al}$:'
+    eq: '4\text{Al} + 3\text{O}_2 \to 2\text{Al}_2\text{O}_3'
+    note: 'Sprawdzenie: $4$ atomy $\text{Al}$ i $6$ atomów $\text{O}$ po obu stronach.'
+  - label: 'b) Równanie 2 – rozkład nadtlenku wodoru'
+    text: 'Po prawej stronie są $3$ atomy tlenu (liczba nieparzysta), więc podwajamy $\text{H}_2\text{O}$ i $\text{H}_2\text{O}_2$:'
+    eq: '2\text{H}_2\text{O}_2 \xrightarrow{\text{MnO}_2} 2\text{H}_2\text{O} + \text{O}_2'
+    note: 'Sprawdzenie: $4$ atomy $\text{H}$ i $4$ atomy $\text{O}$ po obu stronach.'
+  - label: 'b) Równanie 3 – spalanie całkowite metanu'
+    text: 'Węgiel się zgadza ($1\ \text{C}$), dla $4$ atomów wodoru dajemy $2\text{H}_2\text{O}$, a na końcu dla $4$ atomów tlenu wpisujemy $2\text{O}_2$:'
+    eq: '\text{CH}_4 + 2\text{O}_2 \to \text{CO}_2 + 2\text{H}_2\text{O}'
+    note: 'Sprawdzenie: $1\ \text{C}$, $4\ \text{H}$ i $4\ \text{O}$ po obu stronach.'
+result: 'Wszystkie trzy równania mają najmniejsze całkowite współczynniki stechiometryczne i równą liczbę atomów każdego pierwiastka po obu stronach strzałki.'
 ```
 
 ```reveal
 title: Zadanie 2 – odczyt równania, katalizator i model cząsteczkowy
 prompt: 'Dane jest równanie reakcji: $2\text{H}_2\text{O}_2 \xrightarrow{\text{MnO}_2} 2\text{H}_2\text{O} + \text{O}_2$. a) Wymień nazwy substratów, produktów oraz wskaż katalizator. b) Odczytaj to równanie na poziomie drobin i podaj stosunek liczbowy cząsteczek substratu do cząsteczek obu produktów. c) Opisz, jak zbudować model kulkowy tej reakcji: ile kulek każdego koloru (np. białych dla wodoru i czerwonych dla tlenu) tworzy cząsteczki przed strzałką, a jak są połączone po strzałce?'
 hint: 'Pamiętaj, że substancja zapisana nad strzałką nie jest ani substratem, ani produktem!'
-answer: 'a) Substrat: nadtlenek wodoru ($\text{H}_2\text{O}_2$). Produkty: woda ($\text{H}_2\text{O}$) i tlen ($\text{O}_2$). Katalizator: tlenek manganu(IV) ($\text{MnO}_2$). b) Dwie cząsteczki nadtlenku wodoru rozkładają się w obecności katalizatora $\text{MnO}_2$ na dwie cząsteczki wody i jedną cząsteczkę tlenu. Stosunek liczbowy cząsteczek $\text{H}_2\text{O}_2 : \text{H}_2\text{O} : \text{O}_2 = 2 : 2 : 1$. c) Do modelu potrzeba $4$ białych kulek ($\text{H}$) i $4$ czerwonych kulek ($\text{O}$). Przed strzałką budujemy $2$ cząsteczki $\text{H}_2\text{O}_2$ (w każdej $2$ czerwone w środku i po $1$ białej na końcach). Po strzałce te same kulki przekładamy na $2$ cząsteczki $\text{H}_2\text{O}$ (po $1$ czerwonej i $2$ białych) oraz $1$ cząsteczkę $\text{O}_2$ ($2$ czerwone połączone razem). Żadna kulka nie ubyła ani nie przybyła.'
+answer: |
+  **a) Rola substancji:** Substrat: nadtlenek wodoru ($\text{H}_2\text{O}_2$). Produkty: woda ($\text{H}_2\text{O}$) i tlen ($\text{O}_2$). Katalizator: tlenek manganu(IV) ($\text{MnO}_2$).
+
+  **b) Odczyt drobinowy:** Dwie cząsteczki nadtlenku wodoru rozkładają się w obecności katalizatora $\text{MnO}_2$ na dwie cząsteczki wody i jedną cząsteczkę tlenu. Stosunek liczbowy cząsteczek wynosi $\text{H}_2\text{O}_2 : \text{H}_2\text{O} : \text{O}_2 = 2 : 2 : 1$.
+
+  **c) Model kulkowy:** Potrzeba $4$ białych kulek ($\text{H}$) i $4$ czerwonych kulek ($\text{O}$). Przed strzałką budujemy $2$ cząsteczki $\text{H}_2\text{O}_2$ (w każdej $2$ czerwone w środku i po $1$ białej na końcach). Po strzałce te same kulki przekładamy na $2$ cząsteczki $\text{H}_2\text{O}$ (po $1$ czerwonej i $2$ białych) oraz $1$ cząsteczkę $\text{O}_2$ ($2$ czerwone połączone razem). Żadna kulka nie ubyła ani nie przybyła.
 ```
 
 ```reveal
 title: Zadanie 3 – doświadczenie z prawem zachowania masy i stałości składu
 prompt: 'W kolbie stożkowej umieszczono $60\ \text{g}$ octu, a na szyjkę naciągnięto balon zawierający $4\ \text{g}$ sody oczyszczonej. Cały zestaw postawiono na wadze, która wskazała dokładnie $145\ \text{g}$ (razem z kolbą i balonem). Następnie uniesiono balon, wsypując sodę do octu – balon napompował się wydzielonym gazem. a) Jaką masę wskaże waga po zakończeniu reakcji? Uzasadnij, powołując się na odpowiednie prawo. b) Jaka będzie masa mieszaniny w kolbie po zdjęciu balonu, jeśli ucieknie $2{,}1\ \text{g}$ gazu? c) Wyjaśnij w jednym zdaniu, co dla powstałego gazu ($\text{CO}_2$) oznacza prawo stałości składu.'
 hint: 'Zastanów się, czy w zamkniętym układzie z balonem jakakolwiek substancja mogła opuścić szalkę wagi.'
-answer: 'a) Waga wskaże nadal dokładnie **$145\ \text{g}$**, ponieważ układ jest zamknięty (balon zatrzymał cały wydzielony gaz), a zgodnie z **prawem zachowania masy** łączna masa substancji przed reakcją jest równa łącznej masie substancji po reakcji. b) Po zdjęciu balonu ucieknie $2{,}1\ \text{g}$ gazu, więc waga wskaże $145\ \text{g} - 2{,}1\ \text{g} = 142{,}9\ \text{g}$ (minus masa samego balonu, jeśli został zdjęty z szalki; sama mieszanina w kolbie zmniejszy masę z $64\ \text{g}$ do $61{,}9\ \text{g}$). c) Niezależnie od tego, czy tlenek węgla(IV) pochodzi z reakcji sody z octem, czy ze spalania węgla, stosunek masowy węgla do tlenu wynosi w nim zawsze dokładnie $3 : 8$.'
+answer: |
+  **a) Wskazanie wagi w układzie zamkniętym:** Waga wskaże nadal dokładnie **$145\ \text{g}$**, ponieważ układ jest zamknięty (balon zatrzymał cały wydzielony gaz), a zgodnie z **prawem zachowania masy** łączna masa substancji przed reakcją jest równa łącznej masie substancji po reakcji.
+
+  **b) Masa po zdjęciu balonu:** Ucieknie $2{,}1\ \text{g}$ gazu, więc sama mieszanina w kolbie (początkowo $60\ \text{g} + 4\ \text{g} = 64\ \text{g}$) zmniejszy masę do:
+
+  $$
+  m_{\text{po}} = 64\ \text{g} - 2{,}1\ \text{g} = 61{,}9\ \text{g}
+  $$
+
+  (Cały zestaw bez uciekającego gazu ważyłby $145\ \text{g} - 2{,}1\ \text{g} = 142{,}9\ \text{g}$, pomniejszone dodatkowo o masę samego balonu, jeśli został zdjęty z szalki.)
+
+  **c) Prawo stałości składu:** Niezależnie od tego, czy tlenek węgla(IV) pochodzi z reakcji sody z octem, czy ze spalania węgla, stosunek masowy węgla do tlenu wynosi w nim zawsze dokładnie $3 : 8$.
 ```
 
 ```reveal
 title: Zadanie 4 – obliczenia masowe z nadmiarem i z rozkładem
 prompt: 'a) W tlenku magnezu ($\text{MgO}$) stosunek masowy magnezu do tlenu wynosi $m_{\text{Mg}} : m_{\text{O}} = 3 : 2$. Do reakcji użyto $18\ \text{g}$ magnezu i $15\ \text{g}$ tlenu. Oblicz masę powstałego tlenku magnezu oraz masę nieprzereagowanego substratu. b) Podczas ogrzewania $80\ \text{g}$ pewnej substancji uległa ona całkowitemu rozkładowi na dwa produkty: stały tlenek o masie $44{,}8\ \text{g}$ oraz bezbarwny gaz. Oblicz masę wydzielonego gazu.'
 hint: 'W podpunkcie a) oblicz najpierw, ile tlenu potrzeba do spalenia $18\ \text{g}$ magnezu ($18 : 3 = 6$ porcji).'
-answer: 'a) Na $18\ \text{g}$ magnezu ($6 \cdot 3\ \text{g}$) potrzeba $6 \cdot 2\ \text{g} = 12\ \text{g}$ tlenu. W naczyniu jest $15\ \text{g}$ tlenu, więc **tlen jest w nadmiarze** o $15\ \text{g} - 12\ \text{g} = 3\ \text{g}$. Masa powstałego tlenku magnezu wynosi $m_{\text{MgO}} = 18\ \text{g} + 12\ \text{g} = 30\ \text{g}$. b) Z prawa zachowania masy: $m_{\text{gazu}} = 80\ \text{g} - 44{,}8\ \text{g} = 35{,}2\ \text{g}$.'
+steps:
+  - label: 'a) Krok 1 – Ile porcji stanowi $18\ \text{g}$ magnezu?'
+    eq: '18\ \text{g} : 3\ \text{g} = 6\ \text{porcji}'
+    op: 'Obliczamy masę tlenu potrzebną dla $6$ porcji magnezu'
+    why: 'W $\text{MgO}$ stosunek masowy wynosi $m_{\text{Mg}} : m_{\text{O}} = 3 : 2$, więc na każde $3\ \text{g}$ magnezu przypadają dokładnie $2\ \text{g}$ tlenu.'
+  - label: 'a) Krok 2 – Masa tlenu, która przereaguje'
+    eq: 'm_{\text{O, zużyty}} = 6 \cdot 2\ \text{g} = 12\ \text{g}'
+    op: 'Porównujemy z ilością tlenu w naczyniu ($15\ \text{g}$) i liczymy nadmiar oraz masę $\text{MgO}$'
+    why: 'Tlenu jest więcej niż potrzeba ($15\ \text{g} > 12\ \text{g}$), więc nadmiar nie wchodzi do produktu, a masę $\text{MgO}$ daje wyłącznie suma przereagowanych porcji.'
+  - label: 'a) Krok 3 – Nadmiar tlenu i masa tlenku magnezu'
+    eq: '\begin{aligned} m_{\text{O, nadmiar}} &= 15\ \text{g} - 12\ \text{g} = 3\ \text{g} \\ m_{\text{MgO}} &= 18\ \text{g} + 12\ \text{g} = 30\ \text{g} \end{aligned}'
+  - label: 'b) Masa wydzielonego gazu z prawa zachowania masy'
+    text: 'Masa substratu przed rozkładem ($80\ \text{g}$) jest równa sumie mas stałego tlenku i wydzielonego gazu:'
+    eq: 'm_{\text{gazu}} = 80\ \text{g} - 44{,}8\ \text{g} = 35{,}2\ \text{g}'
+result: 'a) Powstało **$30\ \text{g}$ tlenku magnezu**, a w nadmiarze pozostało **$3\ \text{g}$ tlenu**. b) Wydzieliło się **$35{,}2\ \text{g}$ gazu**.'
 ```
 
 ```reveal
 title: Zadanie 5 – skład procentowy i masa pierwiastka w próbce
 prompt: 'a) W siarczku żelaza(II) ($\text{FeS}$) stosunek masowy żelaza do siarki wynosi $m_{\text{Fe}} : m_{\text{S}} = 7 : 4$. Oblicz skład procentowy tego związku (z dokładnością do $0{,}1\%$). b) Tlenek żelaza(III) ($\text{Fe}_2\text{O}_3$) zawiera $70\%$ żelaza i $30\%$ tlenu. Oblicz, ile gramów żelaza i ile gramów tlenu znajduje się w $250\ \text{g}$ tego tlenku. c) Ile gramów tlenu znajduje się w $45\ \text{g}$ wody ($\text{H}_2\text{O}$), jeśli $m_{\text{H}} : m_{\text{O}} = 1 : 8$?'
 hint: 'W podpunkcie a) suma części to $11$. W podpunkcie c) podziel $45\ \text{g}$ przez $1 + 8 = 9$.'
-answer: 'a) Cały związek ma $7 + 4 = 11$ części masowych: $\% \text{Fe} = \frac{7}{11} \cdot 100\% \approx 63{,}6\%$, $\% \text{S} = \frac{4}{11} \cdot 100\% \approx 36{,}4\%$. b) $m_{\text{Fe}} = 70\% \cdot 250\ \text{g} = 0{,}7 \cdot 250\ \text{g} = 175\ \text{g}$ żelaza; $m_{\text{O}} = 250\ \text{g} - 175\ \text{g} = 75\ \text{g}$ tlenu. c) W wodzie mamy $1 + 8 = 9$ części, więc jedna część ma masę $45\ \text{g} : 9 = 5\ \text{g}$. Tlen stanowi $8$ części: $m_{\text{O}} = 8 \cdot 5\ \text{g} = 40\ \text{g}$ (a wodór $5\ \text{g}$).'
+steps:
+  - label: 'a) Krok 1 – Łączna liczba części masowych w $\text{FeS}$'
+    eq: '7 + 4 = 11\ \text{części}'
+    op: 'Obliczamy zawartość procentową żelaza ($7$ z $11$) i siarki ($4$ z $11$)'
+    why: 'Dzielimy liczbę części danego pierwiastka przez sumę wszystkich części i mnożymy przez $100\%$.'
+  - label: 'a) Krok 2 – Skład procentowy $\text{FeS}$'
+    eq: '\begin{aligned} \%\ \text{Fe} &= \frac{7}{11} \cdot 100\% \approx 63{,}6\% \\ \%\ \text{S} &= \frac{4}{11} \cdot 100\% \approx 36{,}4\% \end{aligned}'
+  - label: 'b) Krok 1 – Masa żelaza w $250\ \text{g}$ $\text{Fe}_2\text{O}_3$'
+    eq: 'm_{\text{Fe}} = 70\% \cdot 250\ \text{g}'
+    op: 'Zamieniamy $70\%$ na ułamek dziesiętny $0{,}7$ i mnożymy'
+    why: 'Procent to setna część całości ($70\% = \frac{70}{100} = 0{,}7$).'
+  - eq: 'm_{\text{Fe}} = 0{,}7 \cdot 250\ \text{g} = 175\ \text{g}'
+    op: 'Odejmujemy masę żelaza od masy całej próbki, aby znaleźć masę tlenu'
+    why: 'Tlenek żelaza(III) składa się wyłącznie z żelaza i tlenu, więc reszta z $250\ \text{g}$ to tlen.'
+  - label: 'b) Krok 2 – Masa tlenu w $250\ \text{g}$ $\text{Fe}_2\text{O}_3$'
+    eq: 'm_{\text{O}} = 250\ \text{g} - 175\ \text{g} = 75\ \text{g}'
+  - label: 'c) Krok 1 – Masa jednej części masowej w $45\ \text{g}$ wody'
+    text: 'Stosunek $m_{\text{H}} : m_{\text{O}} = 1 : 8$ oznacza łącznie $1 + 8 = 9$ równych części:'
+    eq: 'm_{1\ \text{części}} = 45\ \text{g} : 9 = 5\ \text{g}'
+    op: 'Mnożymy masę jednej części przez $8$, aby wyznaczyć masę tlenu'
+    why: 'Tlen stanowi $8$ z $9$ równych części masowych wody.'
+  - label: 'c) Krok 2 – Masa tlenu w $45\ \text{g}$ wody'
+    eq: 'm_{\text{O}} = 8 \cdot 5\ \text{g} = 40\ \text{g}'
+    note: 'Pozostałe $5\ \text{g}$ stanowi wodór ($40\ \text{g} + 5\ \text{g} = 45\ \text{g}$).'
+result: 'a) $\text{FeS}$ zawiera **$63{,}6\%$ żelaza** i **$36{,}4\%$ siarki**. b) W $250\ \text{g}$ $\text{Fe}_2\text{O}_3$ znajduje się **$175\ \text{g}$ żelaza** i **$75\ \text{g}$ tlenu**. c) W $45\ \text{g}$ wody jest **$40\ \text{g}$ tlenu**.'
 ```
 
 ```reveal
 title: Zadanie 6 – analiza tabeli pomiarów szybkości reakcji
 prompt: 'Badano szybkość reakcji magnezu z rozcieńczonym kwasem solnym metodą pomiaru czasu całkowitego zaniku wstążki magnezu o masie $0{,}2\ \text{g}$. Otrzymano wyniki: Próba 1 (wstążka, kwas $5\%$, $20^\circ\text{C}$) – $90\ \text{s}$; Próba 2 (wstążka, kwas $5\%$, $40^\circ\text{C}$) – $30\ \text{s}$; Próba 3 (opiłki magnezu, kwas $5\%$, $20^\circ\text{C}$) – $22\ \text{s}$; Próba 4 (wstążka, kwas $10\%$, $20^\circ\text{C}$) – $45\ \text{s}$. a) W której próbie reakcja przebiegła najszybciej, a w której najwolniej? b) Ile razy szybciej przebiegła reakcja w próbie 2 niż w próbie 1 i jaki czynnik o tym zdecydował? c) Które dwie próby należy porównać, aby zbadać wyłącznie wpływ stężenia kwasu? d) Przewidź, czy czas w próbie 3 byłby krótszy czy dłuższy niż $22\ \text{s}$, gdyby użyto kwasu o temperaturze $40^\circ\text{C}$ zamiast $20^\circ\text{C}$.'
 hint: 'Krótszy czas to szybsza reakcja! Aby badać wpływ stężenia, wybierz parę o identycznej temperaturze i postaci magnezu.'
-answer: 'a) Najszybciej przebiegła reakcja w **próbie 3** ($22\ \text{s}$), a najwolniej w **próbie 1** ($90\ \text{s}$). b) Ponieważ $90\ \text{s} : 30\ \text{s} = 3$, reakcja w próbie 2 przebiegła **$3$ razy szybciej** niż w próbie 1; zdecydowała o tym **wyższa temperatura** ($40^\circ\text{C}$ wobec $20^\circ\text{C}$). c) Należy porównać **próbę 1 i próbę 4** (obie mają wstążkę i $20^\circ\text{C}$, różnią się wyłącznie stężeniem kwasu: $5\%$ wobec $10\%$). d) Czas byłby **krótszy niż $22\ \text{s}$**, ponieważ podniesienie temperatury przyspiesza ruch i zderzenia drobin.'
+answer: |
+  **a) Najszybsza i najwolniejsza reakcja:** Najszybciej przebiegła reakcja w **próbie 3** ($22\ \text{s}$), a najwolniej w **próbie 1** ($90\ \text{s}$).
+
+  **b) Porównanie prób 1 i 2:** Ponieważ $90\ \text{s} : 30\ \text{s} = 3$, reakcja w próbie 2 przebiegła **$3$ razy szybciej** niż w próbie 1; zdecydowała o tym **wyższa temperatura** ($40^\circ\text{C}$ wobec $20^\circ\text{C}$).
+
+  **c) Badanie wpływu stężenia kwasu:** Należy porównać **próbę 1 i próbę 4** (obie mają wstążkę i $20^\circ\text{C}$, różnią się wyłącznie stężeniem kwasu: $5\%$ wobec $10\%$).
+
+  **d) Przewidywanie dla próby 3 w $40^\circ\text{C}$:** Czas byłby **krótszy niż $22\ \text{s}$**, ponieważ podniesienie temperatury przyspiesza ruch i zderzenia drobin.
 ```
 
 ## Część III – Sprawdź się (test końcowy)

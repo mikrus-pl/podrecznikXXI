@@ -230,13 +230,25 @@ R [g / 100 g H2O]
 
 ## Schładzanie i krystalizacja – jak wyhodować kryształy?
 
-Spójrz na strzałkę na powyższym schemacie:
+Spójrz na strzałkę na powyższym schemacie i prześledź schładzanie krok po kroku:
 
-1. W temperaturze **$60^\circ\text{C}$** przygotowujemy nasycony roztwór $\text{KNO}_3$ w $100\ \text{g}$ wody. Z tabeli wiemy, że rozpuszcza się aż **$110\ \text{g}$** tej soli.
-2. Następnie schładzamy roztwór do **$20^\circ\text{C}$**. W $20^\circ\text{C}$ w $100\ \text{g}$ wody mieści się już tylko **$32\ \text{g}$ $\text{KNO}_3$**.
-3. Co dzieje się z nadmiarem soli? Wypada z roztworu w postaci kryształów na dnie naczynia – zachodzi **krystalizacja**!
-4. Ile soli wykrystalizowało?
-   $$m_{\text{kryst}} = 110\ \text{g} - 32\ \text{g} = 78\ \text{g}\ \text{KNO}_3$$
+```derivation
+title: 'Przykład – Krystalizacja KNO₃ przy schładzaniu z 60 °C do 20 °C'
+intro: 'W $100\ \text{g}$ wody o temperaturze $60^\circ\text{C}$ przygotowujemy roztwór nasycony $\text{KNO}_3$, a następnie schładzamy go do $20^\circ\text{C}$.'
+steps:
+  - label: 'Krok 1 – Masa soli rozpuszczona w $60^\circ\text{C}$'
+    text: 'Z tabeli odczytujemy rozpuszczalność $\text{KNO}_3$ w $60^\circ\text{C}$:'
+    eq: 'm_{60^\circ\text{C}} = 110\ \text{g}'
+    op: 'Odczytujemy limit rozpuszczalności po schłodzeniu do $20^\circ\text{C}$'
+    why: 'W niższej temperaturze woda potrafi utrzymać w roztworze znacznie mniej $\text{KNO}_3$.'
+  - label: 'Krok 2 – Maksymalna masa soli w $20^\circ\text{C}$'
+    eq: 'm_{20^\circ\text{C}} = 32\ \text{g}'
+    op: 'Odejmujemy nowy limit od masy soli rozpuszczonej na początku'
+    why: 'Nadmiar, który nie mieści się już w chłodnej wodzie, wypada na dno w postaci kryształów – zachodzi **krystalizacja**.'
+  - label: 'Krok 3 – Masa wykrystalizowanej soli'
+    eq: 'm_{\text{kryst}} = 110\ \text{g} - 32\ \text{g} = 78\ \text{g}'
+result: 'Po schłodzeniu wykrystalizuje **$78\ \text{g}$ $\text{KNO}_3$**.'
+```
 
 A jak postępować, gdy wody nie jest dokładnie $100\ \text{g}$, lecz na przykład **$50\ \text{g}$** albo **$200\ \text{g}$**? Wystarczy prosta proporcja!
 
@@ -268,21 +280,48 @@ pairs:
 title: 'Zadanie 1 – siarczan(VI) miedzi(II) w 200 g wody'
 prompt: 'Do $200\ \text{g}$ wody o temperaturze $60^\circ\text{C}$ wsypano $80\ \text{g}$ bezwodnego $\text{CuSO}_4$ i dokładnie wymieszano. Korzystając z tabeli z lekcji, określ, czy powstał roztwór nienasycony, nasycony, czy nasycony z osadem.'
 hint: 'Odczytaj $R$ dla $\text{CuSO}_4$ w $60^\circ\text{C}$ (na $100\ \text{g}$ wody) i pomnóż przez $2$, ponieważ mamy $200\ \text{g}$ wody.'
-answer: 'Z tabeli: w $60^\circ\text{C}$ rozpuszczalność bezwodnego $\text{CuSO}_4$ wynosi $R = 40\ \text{g}/100\ \text{g}$ wody. W $200\ \text{g}$ wody może więc rozpuścić się maksymalnie $2 \cdot 40\ \text{g} = 80\ \text{g}$ tej soli. Ponieważ wsypano dokładnie $80\ \text{g}$, otrzymano **roztwór nasycony** (bez osadu na dnie).'
+steps:
+  - label: 'Krok 1 – Odczyt rozpuszczalności z tabeli'
+    eq: 'R(60^\circ\text{C}) = 40\ \text{g}/100\ \text{g}\ \text{wody}'
+    op: 'Przeliczamy limit na $200\ \text{g}$ wody (mnożymy przez $2$)'
+    why: 'Mamy dwa razy więcej wody niż standardowe $100\ \text{g}$, więc zmieści się dwa razy więcej soli.'
+  - label: 'Krok 2 – Maksymalna masa $\text{CuSO}_4$ w $200\ \text{g}$ wody'
+    eq: 'm_{\max} = 2 \cdot 40\ \text{g} = 80\ \text{g}'
+result: 'Wsypano dokładnie $80\ \text{g}$, czyli tyle, ile wynosi limit – otrzymano **roztwór nasycony** (bez osadu na dnie).'
 ```
 
 ```reveal
 title: 'Zadanie 2 – sól kuchenna w 50 g wody'
 prompt: 'Do $50\ \text{g}$ wody o temperaturze $20^\circ\text{C}$ wsypano $20\ \text{g}$ $\text{NaCl}$ i mieszano przez kilka minut. Jaki roztwór otrzymano? Czy na dnie zlewki zostanie osad, a jeśli tak – jaka będzie jego masa?'
 hint: 'W $20^\circ\text{C}$ w $100\ \text{g}$ wody rozpuszcza się $36{,}0\ \text{g}$ $\text{NaCl}$. Ile zmieści się w połowie tej ilości wody ($50\ \text{g}$)?'
-answer: 'W $50\ \text{g}$ wody w temperaturze $20^\circ\text{C}$ rozpuści się maksymalnie $\frac{36{,}0\ \text{g}}{2} = 18{,}0\ \text{g}$ $\text{NaCl}$. Wsypano $20\ \text{g}$, czyli więcej niż wynosi limit. Otrzymano **roztwór nasycony z osadem**, a na dnie zostanie $20{,}0\ \text{g} - 18{,}0\ \text{g} = 2{,}0\ \text{g}$ nierozpuszczonego $\text{NaCl}$.'
+steps:
+  - label: 'Krok 1 – Maksymalna masa $\text{NaCl}$ w $50\ \text{g}$ wody w $20^\circ\text{C}$'
+    text: 'W $100\ \text{g}$ wody rozpuszcza się $36{,}0\ \text{g}$ $\text{NaCl}$, więc w połowie tej ilości wody ($50\ \text{g}$):'
+    eq: 'm_{\max} = \frac{36{,}0\ \text{g}}{2} = 18{,}0\ \text{g}'
+    op: 'Porównujemy z wsypaną masą ($20{,}0\ \text{g}$) i obliczamy masę osadu'
+    why: 'Wsypano więcej niż wynosi limit ($20{,}0\ \text{g} > 18{,}0\ \text{g}$), więc nadmiar pozostanie na dnie zlewki jako nierozpuszczony osad.'
+  - label: 'Krok 2 – Masa nierozpuszczonego osadu'
+    eq: 'm_{\text{osadu}} = 20{,}0\ \text{g} - 18{,}0\ \text{g} = 2{,}0\ \text{g}'
+result: 'Otrzymano **roztwór nasycony z osadem** – na dnie zostanie **$2{,}0\ \text{g}$** nierozpuszczonego $\text{NaCl}$.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – krystalizacja azotanu(V) potasu przy oziębianiu'
 prompt: 'W $50\ \text{g}$ wody o temperaturze $80^\circ\text{C}$ sporządzono roztwór nasycony $\text{KNO}_3$, a następnie schłodzono go do temperatury $40^\circ\text{C}$. Oblicz masę $\text{KNO}_3$, która wykrystalizuje na dnie zlewki.'
 hint: 'Najpierw oblicz, ile $\text{KNO}_3$ rozpuszcza się w $50\ \text{g}$ wody w $80^\circ\text{C}$ i w $40^\circ\text{C}$, korzystając z tabeli ($169\ \text{g}$ oraz $64\ \text{g}$ na $100\ \text{g}$ wody).'
-answer: '1. W $80^\circ\text{C}$ w $50\ \text{g}$ wody rozpuszcza się $\frac{169\ \text{g}}{2} = 84{,}5\ \text{g}$ $\text{KNO}_3$. 2. W $40^\circ\text{C}$ w $50\ \text{g}$ wody zmieści się już tylko $\frac{64\ \text{g}}{2} = 32{,}0\ \text{g}$ $\text{KNO}_3$. 3. Różnica wykrystalizuje: $m_{\text{kryst}} = 84{,}5\ \text{g} - 32{,}0\ \text{g} = 52{,}5\ \text{g}$. Odpowiedź: Wykrystalizuje **$52{,}5\ \text{g}$ $\text{KNO}_3$**.'
+steps:
+  - label: 'Krok 1 – Masa $\text{KNO}_3$ rozpuszczona w $50\ \text{g}$ wody w $80^\circ\text{C}$'
+    text: 'Z tabeli dla $80^\circ\text{C}$ mamy $169\ \text{g}/100\ \text{g}$ wody, więc w $50\ \text{g}$ wody rozpuszcza się połowa:'
+    eq: 'm_{80^\circ\text{C}} = \frac{169\ \text{g}}{2} = 84{,}5\ \text{g}'
+    op: 'Przeliczamy limit dla $50\ \text{g}$ wody po schłodzeniu do $40^\circ\text{C}$'
+    why: 'Z tabeli dla $40^\circ\text{C}$ odczytujemy $64\ \text{g}/100\ \text{g}$ wody i ponownie dzielimy przez $2$.'
+  - label: 'Krok 2 – Maksymalna masa $\text{KNO}_3$ w $50\ \text{g}$ wody w $40^\circ\text{C}$'
+    eq: 'm_{40^\circ\text{C}} = \frac{64\ \text{g}}{2} = 32{,}0\ \text{g}'
+    op: 'Odejmujemy końcowy limit od początkowej masy rozpuszczonej soli'
+    why: 'Nadmiar, który nie mieści się już w $40^\circ\text{C}$, wypada na dno zlewki w postaci kryształów.'
+  - label: 'Krok 3 – Masa wykrystalizowanej soli'
+    eq: 'm_{\text{kryst}} = 84{,}5\ \text{g} - 32{,}0\ \text{g} = 52{,}5\ \text{g}'
+result: 'Na dnie zlewki wykrystalizuje **$52{,}5\ \text{g}$ $\text{KNO}_3$**.'
 ```
 
 ## Sprawdź się

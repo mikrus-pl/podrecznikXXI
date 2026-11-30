@@ -36,7 +36,7 @@ Podczas jednego spaceru szkolno-terenowego łatwo odnaleźć wszystkie kluczowe 
 | 1. Gniazdko z bolcem ochronnym (PE) | Dwa otwory robocze oraz wystający u góry metalowy bolec | Dwa otwory to przewód fazowy (L) i neutralny (N). Bolec łączy metalową obudowę podłączonego urządzenia z **przewodem ochronnym (PE)** uziemionym w budynku – w razie uszkodzenia izolacji odprowadza prąd do ziemi i natychmiast uruchamia bezpieczniki, chroniąc przed porażeniem |
 | 2. Tabliczki znamionowe urządzeń w klasie | Naklejka lub nadruk na zasilaczu, projektorze, monitorze albo czajniku (np. `230 V ~ 50 Hz`, `2000 W`, symbol dwóch kwadratów) | Podaje napięcie zasilania (prąd przemienny `~` o częstotliwości $50\ \text{Hz}$), moc $P$ oraz klasę izolacji (dwa koncentryczne kwadraty oznaczają podwójną izolację). Ze wzoru $I = P / U$ można obliczyć natężenie pobieranego prądu |
 | 3. Rozdzielnica elektryczna (zabezpieczenia) | Rząd przełączników opisanych np. `B10`, `B16` oraz szerszy moduł z przyciskiem `TEST` (widoczne przez szybkę lub z daleka przy obecności opiekuna) | **Wyłączniki nadprądowe** (`B10` do $10\ \text{A}$ dla oświetlenia, `B16` do $16\ \text{A}$ dla gniazdek) chronią przewody przed przegrzaniem i pożarem przy przeciążeniu lub zwarciu. **Wyłącznik różnicowoprądowy (RCD)** z przyciskiem `TEST` chroni życie człowieka |
-| 4. Licznik energii elektrycznej | Wyświetlacz cyfrowy (lub wirująca tarcza w starszych modelach) ze wskazaniem w jednostce `kWh` | Mierzy zużytą **energię elektryczną** w kilowatogodzinach ($1\ \text{kWh} = 1000\ \text{W} \cdot 3600\ \text{s} = 3{,}6\ \text{MJ}$), a nie chwilową moc! |
+| 4. Licznik energii elektrycznej | Wyświetlacz cyfrowy (lub wirująca tarcza w starszych modelach) ze wskazaniem w jednostce `kWh` | Mierzy zużytą **energię elektryczną** w kilowatogodzinach ($1\ \text{kWh} = 3{,}6\ \text{MJ}$, czyli moc $1000\ \text{W}$ pobierana przez $3600\ \text{s}$), a nie chwilową moc! |
 | 5. Zewnętrzna stacja transformatorowa | Budynek lub słup ze zbiornikiem z żebrami chłodzącymi oraz żółte trójkątne tablice z czarną błyskawicą | **Transformator** obniża wysokie lub średnie napięcie z linii przesyłowych (np. $15\ \text{kV}$) do napięcia sieciowego używanego w szkole i domach ($230\ \text{V} / 400\ \text{V}$). Żebra odprowadzają ciepło powstające podczas pracy |
 | 6. Linie napowietrzne i izolatory na słupach | Przewody zawieszone na słupach za pośrednictwem karbowanych, ceramicznych lub szklanych „talerzyków” | **Izolatory** nie pozwalają, by prąd popłynął po słupie do ziemi. Karbowany kształt wydłuża drogę po powierzchni w deszczu. Na duże odległości energię przesyła się pod wysokim napięciem, bo dla tej samej mocy $P = U \cdot I$ wyższe $U$ oznacza mniejszy prąd $I$ i znacznie mniejsze straty ciepła w przewodach |
 
@@ -58,7 +58,7 @@ steps:
     text: 'Na spacerze zobaczysz rozdzielnicę tylko z zewnątrz – przez szybkę albo z daleka: rząd wyłączników z opisami `B10` i `B16` oraz szerszy moduł z przyciskiem `TEST`. Ten model pokazuje, co jest w środku, dlatego niczego nie trzeba otwierać.'
     state: { czajnik: false, toster: false, mikrofalowka: false, pralka: false }
   - title: Z tabliczki do prądu
-    text: 'Tabliczka tego czajnika: `230 V ~ 50 Hz, 2300 W`. Po powrocie do klasy liczysz prąd: $I = P : U = 2300\ \text{W} : 230\ \text{V} = 10\ \text{A}$. Tyle płynie przewodem L, gdy czajnik pracuje.'
+    text: 'Tabliczka tego czajnika: `230 V ~ 50 Hz, 2300 W`. Po powrocie do klasy liczysz prąd ze wzoru $I = P : U$, czyli $2300\ \text{W} : 230\ \text{V} = 10\ \text{A}$. Tyle płynie przewodem L, gdy czajnik pracuje.'
     state: { czajnik: true, toster: false, mikrofalowka: false, pralka: false }
   - title: 'Pytanie ze spaceru: ile wytrzyma obwód?'
     text: 'Na jednym obwodzie gniazdek prądy urządzeń się sumują. Czajnik i toster to $10\ \text{A} + 5\ \text{A} = 15\ \text{A}$ – jeszcze poniżej $16\ \text{A}$, więc wyłącznik `B16` nie reaguje.'
@@ -153,14 +153,25 @@ Podczas spaceru na pewno pojawią się konkretne liczby i intrygujące obserwacj
 title: Zadanie z tabliczki znamionowej – czy dwa czajniki „wybiją korki”?
 prompt: 'Na tabliczce znamionowej czajnika elektrycznego w pokoju socjalnym widnieje napis: `230 V ~ 50 Hz, 2200 W`. Obwód gniazdek w tym pomieszczeniu zabezpiecza w rozdzielnicy wyłącznik nadprądowy `B16` (maksymalny prąd roboczy $16\ \text{A}$). Oblicz natężenie prądu pobieranego przez jeden czajnik i sprawdź, co stanie się, jeśli ktoś włączy jednocześnie dwa takie same czajniki do tego jednego obwodu.'
 hint: 'Skorzystaj ze wzoru łączącego moc elektryczną, napięcie i natężenie prądu: $P = U \cdot I$, czyli $I = \frac{P}{U}$.'
-answer: |
-  1. **Prąd jednego czajnika:**
-     $$I_1 = \frac{P}{U} = \frac{2200\ \text{W}}{230\ \text{V}} \approx \mathbf{9{,}6\ \text{A}}$$
-     Jeden czajnik pracuje bezpiecznie poniżej limitu $16\ \text{A}$.
-
-  2. **Dwa takie same czajniki włączone jednocześnie w jednym obwodzie (połączone równolegle):**
-     $$I_{\text{razem}} = 2 \cdot 9{,}6\ \text{A} \approx \mathbf{19{,}1\ \text{A}}$$
-     Łączny prąd przekracza $16\ \text{A}$! Wyłącznik nadprądowy `B16` zareaguje na przeciążenie i rozłączy obwód, zanim przewody ukryte w ścianie zdążą się niebezpiecznie rozgrzać. Właśnie dlatego urządzeń dużej mocy (czajnik, piekarnik, pralka) nie wolno podpinać razem do jednego rozgałęziacza.
+steps:
+  - label: 'Krok 1 – Prąd pobierany przez jeden czajnik'
+    eq: 'I_1 = \frac{P}{U}'
+    op: 'Podstawiamy moc $P = 2200\ \text{W}$ i napięcie sieciowe $U = 230\ \text{V}$'
+    why: 'Ze wzoru $P = U \cdot I$ wyznaczamy natężenie prądu $I$, dzieląc obie strony przez napięcie $U$.'
+  - eq: 'I_1 = \frac{2200\ \text{W}}{230\ \text{V}}'
+    op: 'Wykonujemy dzielenie (waty dzielone przez wolty dają ampery)'
+    why: 'Ponieważ $1\ \text{W} = 1\ \text{V} \cdot 1\ \text{A}$, wynik otrzymujemy bezpośrednio w amperach ($\text{A}$).'
+  - eq: 'I_1 \approx 9{,}6\ \text{A}'
+    note: 'Dokładniej $I_1 \approx 9{,}57\ \text{A}$ – jeden czajnik pracuje bezpiecznie poniżej limitu $16\ \text{A}$.'
+    op: 'Obliczamy łączny prąd dla dwóch takich samych czajników włączonych razem'
+    why: 'Urządzenia w jednym obwodzie gniazdek są połączone równolegle, więc ich moce i prądy się dodają ($P_{\text{razem}} = 2 \cdot 2200\ \text{W} = 4400\ \text{W}$).'
+  - label: 'Krok 2 – Dwa czajniki włączone jednocześnie w jednym obwodzie'
+    eq: 'I_{\text{razem}} = \frac{4400\ \text{W}}{230\ \text{V}}'
+    op: 'Dzielimy łączną moc przez napięcie i porównujemy wynik z granicą $16\ \text{A}$'
+    why: 'Liczenie z łącznej mocy unika błędu zaokrąglenia (z przybliżenia $2 \cdot 9{,}6\ \text{A}$ wychodzi bardzo bliskie $19{,}2\ \text{A}$).'
+  - eq: 'I_{\text{razem}} \approx 19{,}1\ \text{A}'
+    note: 'Porównanie z wyłącznikiem `B16`: $19{,}1\ \text{A} > 16\ \text{A}$.'
+result: 'Jeden czajnik pobiera około **$9{,}6\ \text{A}$** i pracuje bezpiecznie. Dwa takie same czajniki pobierają razem około **$19{,}1\ \text{A}$**, co przekracza limit $16\ \text{A}$ – wyłącznik nadprądowy `B16` zareaguje na przeciążenie i rozłączy obwód, zanim przewody w ścianie zdążą się niebezpiecznie rozgrzać. Dlatego urządzeń dużej mocy (czajnik, piekarnik, pralka) nie wolno podpinać razem do jednego rozgałęziacza.'
 ```
 
 ```reveal

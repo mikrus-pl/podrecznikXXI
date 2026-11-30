@@ -35,10 +35,36 @@ Dzięki temu łatwo rozmienić 1 zł na mniejsze monety:
 - $1\text{ zł} = 10 \cdot 10\text{ gr}$.
 
 Policzmy teraz skarbonkę Igora, grupując najpierw złote, a potem grosze:
-- złote: $20\text{ zł} + 2 \cdot 2\text{ zł} = 24\text{ zł}$,
-- grosze: $3 \cdot 50\text{ gr} + 4 \cdot 20\text{ gr} + 10\text{ gr} + 3 \cdot 5\text{ gr} = 150 + 80 + 10 + 15 = 255\text{ gr}$.
 
-Ponieważ $255\text{ gr} = 200\text{ gr} + 55\text{ gr} = 2\text{ zł } 55\text{ gr}$, Igor ma łącznie $24\text{ zł} + 2\text{ zł } 55\text{ gr} = \mathbf{26\text{ zł } 55\text{ gr}}$! Na komiks za 24,50 zł spokojnie wystarczy, a w kieszeni zostanie mu jeszcze **2 zł 5 gr**.
+```derivation
+title: Przykład – Liczymy zawartość skarbonki Igora
+intro: 'Najpierw dodajemy złote, potem grosze, a na końcu zamieniamy nadmiar groszy na pełne złotówki.'
+steps:
+  - label: 'Krok 1 – Liczymy złote'
+    text: 'Banknot $20\text{ zł}$ oraz dwie monety po $2\text{ zł}$:'
+    eq: '20\text{ zł} + 2 \cdot 2\text{ zł} = 24\text{ zł}'
+    op: 'Przechodzimy do monet groszowych'
+    why: 'Osobne policzenie złotych i groszy chroni przed pomyłką.'
+  - label: 'Krok 2 – Monety groszowe'
+    text: 'Trzy po $50\text{ gr}$, cztery po $20\text{ gr}$, jedna $10\text{ gr}$ i trzy po $5\text{ gr}$:'
+    eq: '3 \cdot 50 + 4 \cdot 20 + 10 + 3 \cdot 5'
+    op: 'Wykonujemy mnożenia przed dodawaniem'
+    why: 'Liczymy osobno każdy nominał: $3 \cdot 50 = 150$, $4 \cdot 20 = 80$ oraz $3 \cdot 5 = 15$.'
+  - eq: '150 + 80 + 10 + 15 = 255'
+    note: 'W skarbonce jest razem $255\text{ gr}$.'
+    op: 'Zamieniamy $255\text{ gr}$ na złote i grosze'
+    why: 'Każde $100\text{ gr}$ to $1\text{ zł}$, więc z $255\text{ gr}$ wydzielamy $200\text{ gr}$ ($2\text{ zł}$).'
+  - label: 'Krok 3 – Zamiana groszy na złote i grosze'
+    eq: '255\text{ gr} = 200\text{ gr} + 55\text{ gr}'
+    op: 'Zapisujemy $200\text{ gr}$ jako $2\text{ zł}$'
+    why: 'Ponieważ $1\text{ zł} = 100\text{ gr}$, dwie setki groszy tworzą dokładnie $2\text{ zł}$.'
+  - eq: '200\text{ gr} + 55\text{ gr} = 2\text{ zł } 55\text{ gr}'
+    op: 'Dodajemy otrzymane $2\text{ zł } 55\text{ gr}$ do wcześniejszych $24\text{ zł}$'
+    why: 'Łączymy wszystkie pieniądze ze skarbonki w jedną kwotę.'
+  - label: 'Krok 4 – Łączna kwota w skarbonce'
+    eq: '24\text{ zł} + 2\text{ zł } 55\text{ gr} = 26\text{ zł } 55\text{ gr}'
+result: 'Igor ma łącznie **$26\text{ zł } 55\text{ gr}$**! Na komiks za $24{,}50\text{ zł}$ spokojnie wystarczy, a w kieszeni zostanie mu jeszcze **$2\text{ zł } 5\text{ gr}$**.'
+```
 
 ## Zapis z przecinkiem i pułapka zera
 
@@ -112,10 +138,27 @@ text: '**0,05 zł** to tylko **5 groszy**, a **0,50 zł** (lub **0,5 zł**) to a
 
 ## Dodawanie kwot i trik kasjera przy wydawaniu reszty
 
-Gdy dodajesz dwie kwoty, na przykład **7,85 zł + 4,40 zł**, dodaj osobno złote i osobno grosze:
-- złote: $7 + 4 = 11\text{ zł}$,
-- grosze: $85 + 40 = 125\text{ gr} = 1\text{ zł } 25\text{ gr}$,
-- razem: $11\text{ zł} + 1\text{ zł } 25\text{ gr} = \mathbf{12{,}25\text{ zł}}$.
+Gdy dodajesz dwie kwoty, dodaj osobno złote i osobno grosze – zobacz, jak to działa na przykładzie $7{,}85\text{ zł} + 4{,}40\text{ zł}$:
+
+```derivation
+title: Przykład – Dodawanie kwot 7,85 zł + 4,40 zł
+intro: 'Dodajemy osobno złote i grosze, a gdy groszy uzbiera się co najmniej $100$, zamieniamy je na pełne złotówki.'
+steps:
+  - label: 'Krok 1 – Dodajemy złote'
+    eq: '7\text{ zł} + 4\text{ zł} = 11\text{ zł}'
+    op: 'Dodajemy osobno grosze'
+    why: 'Łączymy $85\text{ gr}$ oraz $40\text{ gr}$.'
+  - label: 'Krok 2 – Dodajemy grosze'
+    eq: '85\text{ gr} + 40\text{ gr} = 125\text{ gr}'
+    op: 'Zamieniamy $125\text{ gr}$ na złote i grosze'
+    why: 'Ponieważ $125\text{ gr}$ to więcej niż $100\text{ gr}$, wydzielamy $1$ pełną złotówkę ($100\text{ gr}$) i zostaje $25\text{ gr}$.'
+  - eq: '125\text{ gr} = 1\text{ zł } 25\text{ gr}'
+    op: 'Dodajemy tę złotówkę i grosze do $11\text{ zł}$'
+    why: 'Łączymy wszystkie złote i pozostałe grosze w jeden wynik.'
+  - label: 'Krok 3 – Suma końcowa'
+    eq: '11\text{ zł} + 1\text{ zł } 25\text{ gr} = 12{,}25\text{ zł}'
+result: 'Łączna kwota wynosi **$12{,}25\text{ zł}$**.'
+```
 
 A jak szybko policzyć **resztę** w sklepie bez pisemnego pożyczania? Użyj tej samej sztuczki ze skokami, którą znasz już z obliczeń zegarowych! Kasjerzy nie odejmują od 20,00 zł w dół – oni **dopełniają cenę w górę** do pełnej kwoty!
 
@@ -164,28 +207,70 @@ items:
 title: Zadanie 1 – liczymy skarbonkę Poli
 prompt: 'Pola ma w skarbonce 3 monety po 5 zł, 4 monety po 50 gr, 6 monet po 20 gr oraz 3 monety po 5 gr. Ile złotych i groszy ma Pola?'
 hint: 'Policz osobno złote z pięciozłotówek, a potem zamień wszystkie grosze na złote i grosze.'
-answer: 'Złote: $3 \cdot 5\text{ zł} = 15\text{ zł}$. Grosze: $4 \cdot 50 + 6 \cdot 20 + 3 \cdot 5 = 200 + 120 + 15 = 335\text{ gr} = 3\text{ zł } 35\text{ gr}$. Razem Pola ma $15 + 3{,}35 = \mathbf{18{,}35\text{ zł}}$.'
+steps:
+  - label: 'Krok 1 – Liczymy złote (monety po $5\text{ zł}$)'
+    eq: '3 \cdot 5\text{ zł} = 15\text{ zł}'
+    op: 'Przechodzimy do policzenia wszystkich monet groszowych'
+    why: 'Mamy $4$ monety po $50\text{ gr}$, $6$ monet po $20\text{ gr}$ oraz $3$ monety po $5\text{ gr}$.'
+  - label: 'Krok 2 – Suma groszy'
+    eq: '4 \cdot 50 + 6 \cdot 20 + 3 \cdot 5'
+    op: 'Wykonujemy mnożenia dla każdego nominału'
+    why: 'Najpierw liczymy $4 \cdot 50 = 200$, $6 \cdot 20 = 120$ oraz $3 \cdot 5 = 15$.'
+  - eq: '200 + 120 + 15 = 335'
+    note: 'Pola ma razem $335\text{ gr}$.'
+    op: 'Zamieniamy $335\text{ gr}$ na złote i grosze'
+    why: 'W $335$ groszach mieszczą się $3$ pełne setki groszy ($3\text{ zł}$) i zostaje $35\text{ gr}$.'
+  - label: 'Krok 3 – Zamiana groszy na złote i grosze'
+    eq: '335\text{ gr} = 3\text{ zł } 35\text{ gr}'
+    op: 'Dodajemy otrzymaną kwotę do $15\text{ zł}$'
+    why: 'Łączymy złote z pierwszego kroku i przeliczone grosze.'
+  - label: 'Krok 4 – Łączna kwota w skarbonce'
+    eq: '15\text{ zł} + 3{,}35\text{ zł} = 18{,}35\text{ zł}'
+result: 'Pola ma w skarbonce **$18\text{ zł } 35\text{ gr}$**, czyli **$18{,}35\text{ zł}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – reszta metodą kasjera
 prompt: 'Zakupy w księgarni kosztowały 32,45 zł. Tata Igora zapłacił banknotem 50 zł. Oblicz resztę metodą skoku do pełnej złotówki.'
 hint: 'Najpierw doskocz od 32,45 zł do 33,00 zł, a potem od 33,00 zł do 50,00 zł.'
-answer: 'Od 32,45 zł do 33,00 zł brakuje **55 gr** (bo $45 + 55 = 100$). Od 33,00 zł do 50,00 zł brakuje **17 zł**. Razem reszta wynosi **17,55 zł**.'
+steps:
+  - label: 'Krok 1 – Skok do pełnej złotówki ($33{,}00\text{ zł}$)'
+    text: 'Sprawdzamy, ile groszy brakuje od $45\text{ gr}$ do $100\text{ gr}$.'
+    eq: '100 - 45 = 55'
+    note: 'Od $32{,}45\text{ zł}$ do $33{,}00\text{ zł}$ brakuje $55\text{ gr}$ ($0{,}55\text{ zł}$).'
+    op: 'Doskakujemy pełnymi złotówkami do banknotu $50{,}00\text{ zł}$'
+    why: 'Od $33\text{ zł}$ łatwo policzyć, ile pełnych złotówek brakuje do $50\text{ zł}$.'
+  - label: 'Krok 2 – Skok pełnymi złotówkami do $50{,}00\text{ zł}$'
+    eq: '50 - 33 = 17'
+    note: 'Brakuje $17\text{ zł}$.'
+    op: 'Łączymy oba skoki w jedną resztę'
+    why: 'Suma obu skoków daje całkowitą resztę do wydania.'
+  - label: 'Krok 3 – Razem reszta'
+    eq: '17\text{ zł} + 0{,}55\text{ zł} = 17{,}55\text{ zł}'
+result: 'Reszta wynosi **$17{,}55\text{ zł}$**.'
 ```
 
 ```reveal
 title: Zadanie 3 – na ile sposobów rozmienisz złotówkę?
 prompt: 'Podaj trzy różne sposoby rozmienienia monety 1 zł wyłącznie na monety po 20 gr i po 10 gr (każdy sposób musi zawierać oba rodzaje monet).'
 hint: 'Wybierz liczbę monet 20-groszowych (1, 2, 3 albo 4), a brakującą kwotę do 100 gr uzupełnij dziesięciogroszówkami.'
-answer: |
-  Możliwe rozwiązania z użyciem obu nominałów to:
-  - $4 \cdot 20\text{ gr} + 2 \cdot 10\text{ gr} = 80 + 20 = 100\text{ gr}$,
-  - $3 \cdot 20\text{ gr} + 4 \cdot 10\text{ gr} = 60 + 40 = 100\text{ gr}$,
-  - $2 \cdot 20\text{ gr} + 6 \cdot 10\text{ gr} = 40 + 60 = 100\text{ gr}$,
-  - $1 \cdot 20\text{ gr} + 8 \cdot 10\text{ gr} = 20 + 80 = 100\text{ gr}$.
-
-  Wystarczy wybrać dowolne trzy z nich!
+intro: 'Wybieramy liczbę monet po $20\text{ gr}$ (od $4$ do $1$), a brakującą część do $100\text{ gr}$ uzupełniamy dziesięciogroszówkami:'
+steps:
+  - label: 'Sposób 1 – Cztery monety po $20\text{ gr}$ ($80\text{ gr}$) i dwie po $10\text{ gr}$ ($20\text{ gr}$)'
+    eq: '4 \cdot 20\text{ gr} + 2 \cdot 10\text{ gr} = 100\text{ gr}'
+    op: 'Zamieniamy jedną monetę $20\text{ gr}$ na dwie po $10\text{ gr}$'
+    why: 'Jedna dwudziestogroszówka ma taką samą wartość jak dwie dziesięciogroszówki, więc suma nadal wynosi $100\text{ gr}$.'
+  - label: 'Sposób 2 – Trzy monety po $20\text{ gr}$ ($60\text{ gr}$) i cztery po $10\text{ gr}$ ($40\text{ gr}$)'
+    eq: '3 \cdot 20\text{ gr} + 4 \cdot 10\text{ gr} = 100\text{ gr}'
+    op: 'Ponownie zamieniamy jedną monetę $20\text{ gr}$ na dwie po $10\text{ gr}$'
+    why: 'W ten sposób krok po kroku znajdujemy kolejny sposób rozmienienia.'
+  - label: 'Sposób 3 – Dwie monety po $20\text{ gr}$ ($40\text{ gr}$) i sześć po $10\text{ gr}$ ($60\text{ gr}$)'
+    eq: '2 \cdot 20\text{ gr} + 6 \cdot 10\text{ gr} = 100\text{ gr}'
+    op: 'Jeszcze raz zamieniamy jedną $20\text{ gr}$ na dwie po $10\text{ gr}$'
+    why: 'Sprawdzamy ostatnią możliwość z użyciem obu rodzajów monet.'
+  - label: 'Sposób 4 – Jedna moneta $20\text{ gr}$ ($20\text{ gr}$) i osiem po $10\text{ gr}$ ($80\text{ gr}$)'
+    eq: '1 \cdot 20\text{ gr} + 8 \cdot 10\text{ gr} = 100\text{ gr}'
+result: 'Istnieją dokładnie **cztery** takie sposoby – wystarczy wybrać dowolne trzy z nich!'
 ```
 
 ## Sprawdź się
@@ -211,7 +296,18 @@ questions:
         feedback: '84,50 zł to aż 8450 groszy.'
       - text: '0,845 zł'
       - text: '8,045 zł'
-    explanation: '100 gr = 1 zł, więc 845 gr = 800 gr + 45 gr = 8 zł 45 gr = 8,45 zł.'
+    explanation: |
+      Ponieważ $100\text{ gr} = 1\text{ zł}$, rozbijamy $845\text{ gr}$ na pełne setki groszy i resztę:
+
+      $$
+      845\text{ gr} = 800\text{ gr} + 45\text{ gr}
+      $$
+
+      $$
+      800\text{ gr} + 45\text{ gr} = 8\text{ zł } 45\text{ gr}
+      $$
+
+      W zapisie z przecinkiem to $8{,}45\text{ zł}$.
   - question: 'Igor kupił bułkę za 1,40 zł i sok za 3,85 zł. Zapłacił banknotem 10 zł. Ile otrzymał reszty?'
     options:
       - text: '4,75 zł'
@@ -221,7 +317,18 @@ questions:
       - text: '4,85 zł'
         feedback: 'Sprawdź skok: od 5,25 zł do 6,00 zł brakuje 75 gr, a od 6,00 zł do 10,00 zł – 4 zł.'
       - text: '5,75 zł'
-    explanation: 'Razem zakupy: $1{,}40 + 3{,}85 = 5{,}25\text{ zł}$. Reszta z 10 zł: od 5,25 do 6,00 (+0,75) i od 6,00 do 10,00 (+4,00) = 4,75 zł.'
+    explanation: |
+      Najpierw dodajemy ceny obu produktów:
+
+      $$
+      1{,}40 + 3{,}85 = 5{,}25\text{ zł}
+      $$
+
+      Następnie liczymy resztę z $10\text{ zł}$ metodą skoków (od $5{,}25\text{ zł}$ do $6{,}00\text{ zł}$ brakuje $0{,}75\text{ zł}$, a od $6{,}00\text{ zł}$ do $10{,}00\text{ zł}$ brakuje $4{,}00\text{ zł}$):
+
+      $$
+      0{,}75 + 4{,}00 = 4{,}75\text{ zł}
+      $$
   - question: 'Ile monet po 20 groszy potrzeba, aby uzbierać dokładnie 3 złote?'
     options:
       - text: '15 monet'
@@ -231,7 +338,18 @@ questions:
       - text: '30 monet'
         feedback: '30 monet po 20 gr to aż 6 zł (po 10 gr byłoby 30 monet).'
       - text: '6 monet'
-    explanation: 'Na 1 zł wchodzi 5 monet po 20 gr, więc na 3 zł potrzeba $3 \cdot 5 = 15$ monet (czyli $300 : 20 = 15$).'
+    explanation: |
+      Na $1\text{ zł}$ ($100\text{ gr}$) wchodzi $5$ monet po $20\text{ gr}$:
+
+      $$
+      100 : 20 = 5
+      $$
+
+      Na $3\text{ zł}$ potrzeba $3$ razy tyle monet:
+
+      $$
+      3 \cdot 5 = 15
+      $$
   - question: 'Która z poniższych kwot jest największa?'
     options:
       - text: '5,5 zł'

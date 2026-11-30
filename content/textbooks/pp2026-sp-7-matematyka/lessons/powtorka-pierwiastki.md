@@ -19,16 +19,16 @@ title: Pięć filarów rozdziału o pierwiastkach
 steps:
   - icon: '🟦'
     title: 'Sens pierwiastka i dokładne wartości'
-    text: '$\sqrt{a}$ to nieujemna liczba, której kwadrat daje $a$ (bok kwadratu). $\sqrt[3]{a}$ to liczba, której sześcian daje $a$ (krawędź sześcianu). Liczby mieszane zamieniamy na ułamki niewłaściwe ($\sqrt{2\frac{1}{4}} = \sqrt{\frac{9}{4}} = \frac{3}{2}$), a w dziesiętnych liczymy cyfry po przecinku ($\sqrt{0{,}04} = 0{,}2$, $\sqrt[3]{0{,}008} = 0{,}2$).'
+    text: '$\sqrt{a}$ to nieujemna liczba, której kwadrat daje $a$ (bok kwadratu). $\sqrt[3]{a}$ to liczba, której sześcian daje $a$ (krawędź sześcianu). Liczby mieszane zamieniamy na ułamki niewłaściwe (np. $2\frac{1}{4} = \frac{9}{4}$, stąd $\sqrt{\frac{9}{4}} = \frac{3}{2}$), a w dziesiętnych liczymy cyfry po przecinku ($\sqrt{0{,}04} = 0{,}2$, $\sqrt[3]{0{,}008} = 0{,}2$).'
   - icon: '❄️'
     title: 'Liczby ujemne pod pierwiastkiem'
     text: 'Pierwiastek kwadratowy z liczby ujemnej nie istnieje ($\sqrt{-9}$ nie ma wartości). Pierwiastek sześcienny z liczby ujemnej istnieje i jest ujemny ($\sqrt[3]{-27} = -3$).'
   - icon: '📏'
     title: 'Szacowanie i porównywanie'
-    text: 'Zamykamy liczbę podpierwiastkową między dwoma sąsiednimi kwadratami lub sześcianami (np. $49 < 50 < 64 \implies 7 < \sqrt{50} < 8$). Aby porównać pierwiastki, włączamy czynniki pod wspólny znak.'
+    text: 'Zamykamy liczbę podpierwiastkową między dwoma sąsiednimi kwadratami lub sześcianami (np. z nierówności $49 < 50 < 64$ wynika, że $7 < \sqrt{50} < 8$). Aby porównać pierwiastki, włączamy czynniki pod wspólny znak.'
   - icon: '🔗'
     title: 'Mnożenie, dzielenie i wielki zakaz dodawania'
-    text: 'Wolno rozbijać i łączyć iloczyn oraz iloraz pierwiastków tego samego stopnia ($\sqrt{a \cdot b} = \sqrt{a}\cdot\sqrt{b}$). **Nigdy** nie rozbijamy sumy ani różnicy: $\sqrt{9 + 16} = 5 \neq 3 + 4 = 7$!'
+    text: 'Wolno rozbijać i łączyć iloczyn oraz iloraz pierwiastków tego samego stopnia ($\sqrt{a \cdot b} = \sqrt{a}\cdot\sqrt{b}$). **Nigdy** nie rozbijamy sumy ani różnicy: dla $\sqrt{9 + 16}$ najpierw liczymy $9 + 16 = 25$ i dostajemy $\sqrt{25} = 5$, a nie $3 + 4 = 7$!'
   - icon: '✨'
     title: 'Wyłączanie, włączanie i łączenie z potęgami'
     text: 'Wyłączamy największy kwadrat lub sześcian ($\sqrt{72} = 6\sqrt{2}$, $\sqrt[3]{54} = 3\sqrt[3]{2}$), co pozwala dodawać podobne pierwiastki ($\sqrt{8} + \sqrt{18} = 5\sqrt{2}$). W długich działaniach trzymamy się drabiny kolejności działań.'
@@ -174,21 +174,85 @@ Rozwiąż każde zadanie w zeszycie, a dopiero potem odsłoń rozwiązanie i spr
 title: Zadanie 1 – dokładne pierwiastki ułamków i liczb mieszanych
 prompt: 'Oblicz bez kalkulatora: a) $\sqrt{3\frac{1}{16}}$, b) $\sqrt[3]{-0{,}027}$, c) $\sqrt{0{,}0121}$, d) $\sqrt[3]{2\frac{10}{27}}$.'
 hint: 'Liczby mieszane zamień na ułamki niewłaściwe ($3\frac{1}{16} = \frac{49}{16}$ oraz $2\frac{10}{27} = \frac{64}{27}$).'
-answer: 'a) $\sqrt{\frac{49}{16}} = \frac{7}{4} = 1\frac{3}{4}$. b) $-0{,}3$, bo $(-0{,}3)^3 = -0{,}027$. c) $0{,}11$, bo $0{,}11^2 = 0{,}0121$. d) $\sqrt[3]{\frac{64}{27}} = \frac{4}{3} = 1\frac{1}{3}$.'
+steps:
+  - label: 'Podpunkt a) – Zamieniamy liczbę mieszaną na ułamek niewłaściwy'
+    eq: '\sqrt{3\frac{1}{16}} = \sqrt{\frac{49}{16}}'
+    op: 'Pierwiastkujemy osobno licznik $49$ i mianownik $16$'
+    why: 'Mamy dokładne kwadraty: $7^2 = 49$ oraz $4^2 = 16$.'
+  - eq: '\frac{7}{4} = 1\frac{3}{4}'
+  - label: 'Podpunkt b) – Pierwiastek sześcienny z ujemnego ułamka dziesiętnego'
+    text: 'Liczba $-0{,}027$ jest ujemna i ma trzy cyfry po przecinku, a $3^3 = 27$.'
+    eq: '\sqrt[3]{-0{,}027} = -0{,}3'
+    note: 'Sprawdzenie: $(-0{,}3)^3 = -0{,}027$.'
+  - label: 'Podpunkt c) – Pierwiastek kwadratowy z ułamka dziesiętnego'
+    text: 'Ułamek $0{,}0121$ ma cztery cyfry po przecinku, więc pierwiastek ma dwie cyfry po przecinku (a $\sqrt{121} = 11$).'
+    eq: '\sqrt{0{,}0121} = 0{,}11'
+    note: 'Sprawdzenie: $0{,}11^2 = 0{,}0121$.'
+  - label: 'Podpunkt d) – Zamieniamy liczbę mieszaną na ułamek niewłaściwy'
+    eq: '\sqrt[3]{2\frac{10}{27}} = \sqrt[3]{\frac{64}{27}}'
+    op: 'Wyciągamy pierwiastek sześcienny z licznika i mianownika'
+    why: 'Znamy dokładne sześciany: $4^3 = 64$ oraz $3^3 = 27$.'
+  - eq: '\frac{4}{3} = 1\frac{1}{3}'
+result: 'Wyniki: a) **$1\frac{3}{4}$**, b) **$-0{,}3$**, c) **$0{,}11$**, d) **$1\frac{1}{3}$**.'
 ```
 
 ```reveal
 title: Zadanie 2 – szacowanie i porównywanie
 prompt: 'a) Znajdź dwie kolejne liczby całkowite, między którymi leży $\sqrt{85}$. b) Znajdź dwie kolejne liczby całkowite, między którymi leży $20 - \sqrt{60}$. c) Która liczba jest większa: $4\sqrt{5}$ czy $5\sqrt{3}$?'
 hint: 'W b) najpierw oszacuj $\sqrt{60}$ między dwiema liczbami całkowitymi. W c) włącz czynniki pod pierwiastek.'
-answer: 'a) $81 < 85 < 100 \implies \mathbf{9 < \sqrt{85} < 10}$. b) $49 < 60 < 64 \implies 7 < \sqrt{60} < 8$. Odejmując od $20$ „siedem z kawałkiem”, dostajemy „dwanaście z kawałkiem”: $\mathbf{12 < 20 - \sqrt{60} < 13}$. c) $4\sqrt{5} = \sqrt{16 \cdot 5} = \sqrt{80}$, a $5\sqrt{3} = \sqrt{25 \cdot 3} = \sqrt{75}$. Zatem **większa jest liczba $4\sqrt{5}$**.'
+steps:
+  - label: 'Podpunkt a) – Zamykamy $85$ między sąsiednimi kwadratami'
+    eq: '81 < 85 < 100'
+    op: 'Pierwiastkujemy wszystkie trzy liczby'
+    why: 'Skoro $\sqrt{81} = 9$ i $\sqrt{100} = 10$, od razu dostajemy dwie kolejne liczby całkowite.'
+  - eq: '9 < \sqrt{85} < 10'
+  - label: 'Podpunkt b) – Najpierw szacujemy $\sqrt{60}$'
+    eq: '49 < 60 < 64'
+    op: 'Wyciągamy pierwiastki kwadratowe'
+    why: 'Kwadraty $7^2 = 49$ i $8^2 = 64$ sąsiadują bezpośrednio z liczbą $60$.'
+  - eq: '7 < \sqrt{60} < 8'
+    op: 'Odejmujemy $\sqrt{60}$ („siedem z kawałkiem”) od $20$'
+    why: 'Gdy od $20$ odejmiemy trochę więcej niż $7$, ale mniej niż $8$, dostaniemy „dwanaście z kawałkiem”.'
+  - eq: '12 < 20 - \sqrt{60} < 13'
+  - label: 'Podpunkt c) – Włączamy czynnik $4$ pod pierwszy pierwiastek'
+    eq: '4\sqrt{5} = \sqrt{16 \cdot 5}'
+    op: 'Mnożymy pod pierwiastkiem'
+    why: 'Po włączeniu czynnika do kwadratu ($4^2 = 16$) porównamy same liczby pod pierwiastkami.'
+  - eq: '\sqrt{80}'
+  - label: 'Podpunkt c) – Włączamy czynnik $5$ pod drugi pierwiastek'
+    eq: '5\sqrt{3} = \sqrt{25 \cdot 3}'
+    op: 'Mnożymy pod pierwiastkiem i porównujemy z $\sqrt{80}$'
+    why: 'Ponieważ $80 > 75$, większa jest pierwsza liczba.'
+  - eq: '\sqrt{75}'
+result: 'a) **$9 < \sqrt{85} < 10$**; b) **$12 < 20 - \sqrt{60} < 13$**; c) większa jest liczba **$4\sqrt{5}$** (bo $\sqrt{80} > \sqrt{75}$).'
 ```
 
 ```reveal
 title: Zadanie 3 – upraszczanie i łączenie z potęgami
 prompt: 'Oblicz lub zapisz w najprostszej postaci: a) $\sqrt{50} + \sqrt{98} - \sqrt{18}$, b) $\frac{\sqrt{6} \cdot \sqrt{24}}{2^{-2}}$, c) $\sqrt[3]{16} + \sqrt[3]{-54}$.'
 hint: 'W a) i c) wyłącz największy czynnik przed każdy pierwiastek. W b) pamiętaj, że dzielenie przez $2^{-2} = \frac{1}{4}$ to mnożenie przez $4$.'
-answer: 'a) $5\sqrt{2} + 7\sqrt{2} - 3\sqrt{2} = \mathbf{9\sqrt{2}}$. b) $\frac{\sqrt{144}}{\frac{1}{4}} = \frac{12}{\frac{1}{4}} = 12 \cdot 4 = \mathbf{48}$. c) $2\sqrt[3]{2} + (-3\sqrt[3]{2}) = \mathbf{-\sqrt[3]{2}}$.'
+steps:
+  - label: 'Podpunkt a) – Wyłączamy czynniki przed pierwiastek'
+    text: 'Rozkładamy każdą liczbę na największy kwadrat i dwójkę: $50 = 25 \cdot 2$, $98 = 49 \cdot 2$ oraz $18 = 9 \cdot 2$.'
+    eq: '\sqrt{50} + \sqrt{98} - \sqrt{18} = 5\sqrt{2} + 7\sqrt{2} - 3\sqrt{2}'
+    op: 'Łączymy wyrazy podobne (dodajemy i odejmujemy współczynniki przy $\sqrt{2}$)'
+    why: 'Wszystkie trzy składniki mają teraz ten sam pierwiastek $\sqrt{2}$, więc liczymy $5 + 7 - 3 = 9$.'
+  - eq: '9\sqrt{2}'
+  - label: 'Podpunkt b) – Łączymy pierwiastki w liczniku i zamieniamy $2^{-2}$ na ułamek'
+    eq: '\frac{\sqrt{6} \cdot \sqrt{24}}{2^{-2}} = \frac{\sqrt{6 \cdot 24}}{\frac{1}{4}}'
+    op: 'Mnożymy pod pierwiastkiem ($6 \cdot 24 = 144$) i wyciągamy pierwiastek'
+    why: 'Liczba $144$ jest dokładnym kwadratem dwunastki ($\sqrt{144} = 12$).'
+  - eq: '\frac{12}{\frac{1}{4}}'
+    op: 'Dzielenie przez $\frac{1}{4}$ zamieniamy na mnożenie przez $4$'
+    why: 'Dzielenie przez ułamek to mnożenie przez jego odwrotność.'
+  - eq: '12 \cdot 4 = 48'
+  - label: 'Podpunkt c) – Wyłączamy sześciany przed pierwiastki sześcienne'
+    text: 'Zauważamy, że $16 = 8 \cdot 2$ (a $\sqrt[3]{8} = 2$) oraz $-54 = -27 \cdot 2$ (a $\sqrt[3]{-27} = -3$).'
+    eq: '\sqrt[3]{16} + \sqrt[3]{-54} = 2\sqrt[3]{2} + (-3\sqrt[3]{2})'
+    op: 'Dodajemy współczynniki przy $\sqrt[3]{2}$ ($2 - 3 = -1$)'
+    why: 'Oba składniki mają ten sam pierwiastek sześcienny $\sqrt[3]{2}$.'
+  - eq: '-\sqrt[3]{2}'
+result: 'Wyniki: a) **$9\sqrt{2}$**, b) **$48$**, c) **$-\sqrt[3]{2}$**.'
 ```
 
 ## Sprawdź się przed sprawdzianem
@@ -206,6 +270,18 @@ questions:
         feedback: 'Sprawdź liczbę miejsc po przecinku: $\sqrt{0{,}0144} = 0{,}12$ (a nie $1{,}2$), bo $0{,}12^2 = 0{,}0144$.'
       - text: '$-0{,}188$'
         feedback: 'Sprawdź: $0{,}12 - 0{,}20 = -0{,}08$, a nie $-0{,}188$.'
+    explanation: |
+      Obliczamy każdy pierwiastek osobno ($\sqrt{0{,}0144} = 0{,}12$ oraz $\sqrt[3]{-0{,}008} = -0{,}2$):
+
+      $$
+      \sqrt{0{,}0144} + \sqrt[3]{-0{,}008} = 0{,}12 + (-0{,}2)
+      $$
+
+      Wykonujemy odejmowanie:
+
+      $$
+      0{,}12 - 0{,}20 = -0{,}08
+      $$
   - question: 'Między jakimi kolejnymi liczbami całkowitymi leży liczba $3 + \sqrt[3]{50}$?'
     options:
       - text: 'Między $6$ a $7$'
@@ -216,16 +292,40 @@ questions:
         feedback: 'Sprawdź: $3^3 = 27 < 50$, więc $\sqrt[3]{50} > 3$, a zatem $3 + \sqrt[3]{50} > 6$.'
       - text: 'Między $7$ a $8$'
         feedback: 'Sprawdź: $4^3 = 64 > 50$, więc $\sqrt[3]{50} < 4$, a zatem $3 + \sqrt[3]{50} < 7$.'
+    explanation: |
+      Zamykamy $50$ między dwoma sąsiednimi sześcianami ($3^3 = 27$ i $4^3 = 64$):
+
+      $$
+      3 < \sqrt[3]{50} < 4
+      $$
+
+      Dodajemy $3$ do każdej strony nierówności:
+
+      $$
+      6 < 3 + \sqrt[3]{50} < 7
+      $$
   - question: 'Ile wynosi wartość wyrażenia $\frac{\sqrt{45}}{\sqrt{5}} + \sqrt{9 + 16}$?'
     options:
       - text: '$8$'
         correct: true
       - text: '$10$'
-        feedback: 'Uwaga na pułapkę dodawania pod pierwiastkiem: $\sqrt{9 + 16} = \sqrt{25} = 5$, a nie $3 + 4 = 7$! Stąd $3 + 5 = 8$.'
+        feedback: 'Uwaga na pułapkę dodawania pod pierwiastkiem: najpierw liczymy $9 + 16 = 25$, a $\sqrt{25} = 5$ (nie $3 + 4 = 7$!). Stąd $3 + 5 = 8$.'
       - text: '$14$'
-        feedback: 'Pierwszy składnik to $\sqrt{\frac{45}{5}} = \sqrt{9} = 3$ (a nie $9$), drugi to $5$.'
+        feedback: 'Pierwszy składnik to $\sqrt{\frac{45}{5}}$, czyli $\sqrt{9} = 3$ (a nie $9$), a drugi to $5$.'
       - text: '$2$'
         feedback: 'Sprawdź znak między składnikami – tu jest dodawanie: $3 + 5 = 8$.'
+    explanation: |
+      Pierwszy składnik łączymy pod jednym pierwiastkiem, a w drugim najpierw dodajemy:
+
+      $$
+      \frac{\sqrt{45}}{\sqrt{5}} + \sqrt{9 + 16} = \sqrt{9} + \sqrt{25}
+      $$
+
+      Obliczamy oba pierwiastki i dodajemy wyniki:
+
+      $$
+      3 + 5 = 8
+      $$
   - question: 'Jak wygląda wyrażenie $\sqrt{27} + \sqrt{75}$ w najprostszej postaci?'
     options:
       - text: '$8\sqrt{3}$'
@@ -236,6 +336,18 @@ questions:
         feedback: 'Dodajemy współczynniki przed pierwiastkami ($3 + 5 = 8$), a nie mnożymy ich!'
       - text: '$6\sqrt{3}$'
         feedback: 'Sprawdź: $75 = 25 \cdot 3$, więc $\sqrt{75} = 5\sqrt{3}$, a $3\sqrt{3} + 5\sqrt{3} = 8\sqrt{3}$.'
+    explanation: |
+      Wyłączamy czynniki przed oba pierwiastki ($27 = 9 \cdot 3$, $75 = 25 \cdot 3$):
+
+      $$
+      \sqrt{27} + \sqrt{75} = 3\sqrt{3} + 5\sqrt{3}
+      $$
+
+      Dodajemy współczynniki przy $\sqrt{3}$:
+
+      $$
+      3\sqrt{3} + 5\sqrt{3} = 8\sqrt{3}
+      $$
   - question: 'Ile wynosi wartość wyrażenia $\left(\frac{1}{4}\right)^{-1} - (-2)^2 + \sqrt[3]{125}$?'
     options:
       - text: '$5$'
@@ -246,6 +358,18 @@ questions:
         feedback: 'Wykładnik ujemny odwraca ułamek, nie zmienia znaku: $\left(\frac{1}{4}\right)^{-1} = 4$, nie $-4$!'
       - text: '$1$'
         feedback: 'Sprawdź sześcian: $5^3 = 125$, więc $\sqrt[3]{125} = 5$. Stąd $4 - 4 + 5 = 5$.'
+    explanation: |
+      Obliczamy po kolei każdy z trzech składników ($\left(\frac{1}{4}\right)^{-1} = 4$, $(-2)^2 = 4$, $\sqrt[3]{125} = 5$):
+
+      $$
+      \left(\frac{1}{4}\right)^{-1} - (-2)^2 + \sqrt[3]{125} = 4 - 4 + 5
+      $$
+
+      Wykonujemy odejmowanie i dodawanie:
+
+      $$
+      4 - 4 + 5 = 5
+      $$
 ```
 
 ## Podsumowanie

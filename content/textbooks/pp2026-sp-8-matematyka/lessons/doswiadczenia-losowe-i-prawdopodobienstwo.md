@@ -103,7 +103,7 @@ $$
 0 \le P(A) \le 1
 $$
 
-Prawdopodobieństwo możemy zapisywać jako ułamek zwykły (najlepiej skrócony!), ułamek dziesiętny albo procent – na przykład $\frac{1}{4} = 0{,}25 = 25\%$.
+Prawdopodobieństwo możemy zapisywać jako ułamek zwykły (najlepiej skrócony!), ułamek dziesiętny albo procent – na przykład $\frac{1}{4}$, czyli $0{,}25$ albo $25\%$.
 
 | Rodzaj zdarzenia | Wartość P(A) | Co to znaczy? | Przykład (rzut kostką sześcienną) |
 |---|---|---|---|
@@ -119,20 +119,60 @@ title: Zdarzenie dopełniające (przeciwne)
 text: 'Zdarzenie dopełniające do zdarzenia $A$ oznaczamy przez $A^\prime$ – oznacza ono, że zdarzenie $A$ **nie zaszło**. Ponieważ albo zajdzie $A$, albo nie zajdzie $A$, ich prawdopodobieństwa sumują się do jedynki: $P(A) + P(A^\prime) = 1$, czyli $P(A^\prime) = 1 - P(A)$.'
 ```
 
-Dlaczego wzór $P(A') = 1 - P(A)$ jest tak wygodny? Zobacz na przykładzie: w szkolnej loterii przygotowano **20 losów**, z czego tylko **3 są wygrywające**. Jakie jest prawdopodobieństwo, że wylosujesz los przegrywający? Zamiast liczyć wszystkie losy puste, odejmujesz od całości:
+Dlaczego wzór $P(A^\prime) = 1 - P(A)$ jest tak wygodny? Zobacz na przykładzie szkolnej loterii.
 
-$$
-P(\text{przegrana}) = 1 - P(\text{wygrana}) = 1 - \frac{3}{20} = \frac{17}{20} = 0{,}85 = 85\%
-$$
+```derivation
+title: 'Przykład – Los przegrywający przez zdarzenie dopełniające'
+intro: 'W szkolnej loterii przygotowano **20 losów**, z czego tylko **3 są wygrywające**. Obliczmy prawdopodobieństwo wylosowania losu przegrywającego.'
+steps:
+  - label: 'Krok 1 – Zapisanie wzoru na zdarzenie dopełniające'
+    eq: 'P(\text{przegrana}) = 1 - P(\text{wygrana})'
+    op: 'Podstawiamy prawdopodobieństwo wygranej $P(\text{wygrana}) = \frac{3}{20}$'
+    why: 'Zamiast liczyć wszystkie losy puste, odejmujemy od jedynki szansę na los wygrywający ($3$ spośród $20$).'
+  - label: 'Krok 2 – Podstawienie danych'
+    eq: 'P(\text{przegrana}) = 1 - \frac{3}{20}'
+    op: 'Zapisujemy $1$ jako $\frac{20}{20}$ i odejmujemy liczniki'
+    why: 'Wspólny mianownik $20$ pozwala od razu obliczyć różnicę: $20 - 3 = 17$.'
+  - label: 'Krok 3 – Wynik w postaci ułamka zwykłego'
+    eq: 'P(\text{przegrana}) = \frac{17}{20}'
+    op: 'Rozszerzamy ułamek przez $5$, aby uzyskać mianownik $100$'
+    why: 'Mianownik $100$ pozwala łatwo zapisać prawdopodobieństwo jako ułamek dziesiętny i procent.'
+  - label: 'Krok 4 – Zapis dziesiętny i procentowy'
+    eq: 'P(\text{przegrana}) = \frac{85}{100} = 0{,}85'
+    note: 'W procentach to dokładnie $85\%$.'
+result: 'Prawdopodobieństwo wylosowania losu przegrywającego wynosi $\frac{17}{20}$, czyli $0{,}85$ ($85\%$).'
+```
 
 ## Moneta, kostka i urna w praktyce
 
 ### Przykład 1: Rzut symetryczną sześcienną kostką
-Wszystkich równie prawdopodobnych wyników jest $n = 6$ ($\{1, 2, 3, 4, 5, 6\}$). Obliczmy prawdopodobieństwo kilku zdarzeń:
 
-- $A$ – wypadnie liczba **pierwsza**: wśród $\{1, 2, 3, 4, 5, 6\}$ liczby pierwsze to $2, 3, 5$ (pamiętaj, że $1$ **nie jest** liczbą pierwszą!). Zatem $m = 3$ i $P(A) = \frac{3}{6} = \frac{1}{2}$.
-- $B$ – wypadnie liczba **podzielna przez $3$**: sprzyjają wyniki $3$ i $6$, więc $m = 2$ i $P(B) = \frac{2}{6} = \frac{1}{3}$.
-- $C$ – wypadnie liczba **większa od $2$**: sprzyjają $\{3, 4, 5, 6\}$, czyli $m = 4$ i $P(C) = \frac{4}{6} = \frac{2}{3}$.
+```derivation
+title: 'Przykład 1 – Trzy zdarzenia w rzucie sześcienną kostką'
+intro: 'Wszystkich równie prawdopodobnych wyników jest $n = 6$, czyli $\{1, 2, 3, 4, 5, 6\}$. Obliczmy prawdopodobieństwo zdarzeń $A$, $B$ i $C$.'
+steps:
+  - label: 'Zdarzenie $A$ – wypadnie liczba pierwsza'
+    text: 'Liczby pierwsze na kostce to $2$, $3$ i $5$ (pamiętaj, że $1$ **nie jest** liczbą pierwszą!), więc $m = 3$.'
+    eq: 'P(A) = \frac{3}{6}'
+    op: 'Skracamy ułamek przez $3$'
+    why: 'Dzielimy licznik i mianownik przez ich wspólny dzielnik $3$, aby otrzymać ułamek nieskracalny.'
+  - eq: 'P(A) = \frac{1}{2}'
+    op: 'Przechodzimy do zdarzenia $B$ – liczba podzielna przez $3$'
+    why: 'Spośród wyników od $1$ do $6$ przez $3$ dzielą się tylko $3$ oraz $6$, więc mamy $m = 2$ wyniki sprzyjające.'
+  - label: 'Zdarzenie $B$ – wypadnie liczba podzielna przez $3$'
+    eq: 'P(B) = \frac{2}{6}'
+    op: 'Skracamy ułamek przez $2$'
+    why: 'Dzielimy licznik i mianownik przez $2$, aby uprościć wynik.'
+  - eq: 'P(B) = \frac{1}{3}'
+    op: 'Przechodzimy do zdarzenia $C$ – liczba większa od $2$'
+    why: 'Warunek spełniają cztery wyniki: $\{3, 4, 5, 6\}$, czyli $m = 4$.'
+  - label: 'Zdarzenie $C$ – wypadnie liczba większa od $2$'
+    eq: 'P(C) = \frac{4}{6}'
+    op: 'Skracamy ułamek przez $2$'
+    why: 'Zawsze zapisujemy wynik końcowy w najprostszej, skróconej postaci.'
+  - eq: 'P(C) = \frac{2}{3}'
+result: 'Otrzymujemy: $P(A) = \frac{1}{2}$, $P(B) = \frac{1}{3}$ oraz $P(C) = \frac{2}{3}$.'
+```
 
 ### Przykład 2: Losowanie jednej kuli z urny
 W nieprzezroczystym worku leżą jednakowe w dotyku kule: **4 czerwone**, **3 zielone** i **5 niebieskich**. Losujemy jedną kulę bez podglądania.
@@ -192,12 +232,38 @@ parts:
     text: 'Jedno losowanie albo seria; „↺” – od nowa.'
 ```
 
-Najpierw liczymy wszystkie kule: $n = 4 + 3 + 5 = 12$.
-- $P(\text{czerwona}) = \frac{4}{12} = \frac{1}{3}$,
-- $P(\text{zielona}) = \frac{3}{12} = \frac{1}{4} = 25\%$,
-- $P(\text{niebieska}) = \frac{5}{12}$,
-- $P(\text{nie zielona}) = 1 - P(\text{zielona}) = 1 - \frac{1}{4} = \frac{3}{4} = 75\%$ (albo bezpośrednio: $\frac{4 + 5}{12} = \frac{9}{12} = \frac{3}{4}$),
-- $P(\text{żółta}) = \frac{0}{12} = 0$ (zdarzenie niemożliwe).
+```derivation
+title: 'Przykład 2 – Losowanie jednej kuli z worka'
+intro: 'W worku leżą $4$ kule czerwone, $3$ zielone i $5$ niebieskich. Obliczmy prawdopodobieństwo wylosowania poszczególnych kolorów.'
+steps:
+  - label: 'Krok 1 – Liczba wszystkich kul'
+    eq: 'n = 4 + 3 + 5 = 12'
+    op: 'Obliczamy prawdopodobieństwo kuli czerwonej ($4$ kule z $12$)'
+    why: 'Każda z $12$ kul w worku jest osobnym, równie prawdopodobnym wynikiem elementarnym.'
+  - label: 'Krok 2 – Kula czerwona'
+    eq: 'P(\text{czerwona}) = \frac{4}{12}'
+    op: 'Skracamy ułamek przez $4$'
+    why: 'Dzielimy licznik i mianownik przez $4$, aby zapisać wynik w najprostszej postaci.'
+  - eq: 'P(\text{czerwona}) = \frac{1}{3}'
+    op: 'Obliczamy prawdopodobieństwo kuli zielonej ($3$ z $12$) i niebieskiej ($5$ z $12$)'
+    why: 'Podstawiamy liczby kul kolejnych kolorów do tego samego wzoru $\frac{m}{12}$.'
+  - label: 'Krok 3 – Kula zielona i kula niebieska'
+    eq: 'P(\text{zielona}) = \frac{3}{12} = \frac{1}{4}'
+    note: 'W procentach to $25\%$. Dla kuli niebieskiej mamy $P(\text{niebieska}) = \frac{5}{12}$ (ułamek nieskracalny).'
+    op: 'Wykorzystujemy zdarzenie dopełniające dla „nie zielona”'
+    why: 'Zamiast osobno dodawać kule czerwone i niebieskie, wystarczy odjąć szansę kuli zielonej od $1$.'
+  - label: 'Krok 4 – Kula, która nie jest zielona'
+    eq: 'P(\text{nie zielona}) = 1 - P(\text{zielona})'
+    op: 'Podstawiamy $P(\text{zielona}) = \frac{1}{4}$'
+    why: 'Znamy już to prawdopodobieństwo z poprzedniego kroku.'
+  - eq: 'P(\text{nie zielona}) = 1 - \frac{1}{4} = \frac{3}{4}'
+    note: 'W procentach to $75\%$. Bezpośrednie zliczenie daje dokładnie tyle samo: $4 + 5 = 9$ kul z $12$, czyli $\frac{9}{12} = \frac{3}{4}$.'
+    op: 'Sprawdzamy szansę wylosowania kuli żółtej'
+    why: 'W worku nie ma ani jednej kuli żółtej, więc $m = 0$.'
+  - label: 'Krok 5 – Kula żółta (zdarzenie niemożliwe)'
+    eq: 'P(\text{żółta}) = \frac{0}{12} = 0'
+result: 'Prawdopodobieństwa wynoszą: czerwona $\frac{1}{3}$, zielona $\frac{1}{4}$ ($25\%$), niebieska $\frac{5}{12}$, nie zielona $\frac{3}{4}$ ($75\%$) oraz żółta $0$.'
+```
 
 Zauważ ważny szczegół: mimo że w worku są tylko 3 kolory, szanse kolorów **nie** wynoszą po $\frac{1}{3}$! Wynikiem elementarnym nie jest „kolor”, lecz **konkretna pojedyncza kula** spośród $12$ kul.
 
@@ -294,24 +360,56 @@ items:
 title: Zadanie 1 – karteczki z numerami od 1 do 20
 prompt: 'W kapeluszu znajduje się 20 karteczek z liczbami naturalnymi od $1$ do $20$. Losujemy jedną karteczkę. Oblicz prawdopodobieństwo, że wylosowana liczba: (a) jest podzielna przez $4$, (b) NIE jest podzielna przez $4$, (c) jest liczbą dwucyfrową.'
 hint: 'Wypisz wielokrotności czwórki do 20, a w podpunkcie (b) użyj zdarzenia dopełniającego. W (c) pamiętaj, że 10 jest już liczbą dwucyfrową!'
-answer: |
-  Wszystkich równie prawdopodobnych wyników jest $n = 20$.
-  - **(a) Podzielna przez $4$:** sprzyjają liczby $\{4, 8, 12, 16, 20\}$, czyli $m = 5$. Zatem $P(A) = \frac{5}{20} = \frac{1}{4} = 25\%$.
-  - **(b) Niepodzielna przez $4$:** to zdarzenie dopełniające $A'$! Zatem $P(A') = 1 - \frac{1}{4} = \frac{3}{4} = 75\%$.
-  - **(c) Dwucyfrowa:** liczby jednocyfrowe to liczby od $1$ do $9$ (jest ich $9$), więc dwucyfrowych (od $10$ do $20$) jest $20 - 9 = 11$. Zatem $P(C) = \frac{11}{20} = 0{,}55 = 55\%$.
+intro: 'Wszystkich równie prawdopodobnych wyników elementarnych jest $n = 20$.'
+steps:
+  - label: 'Podpunkt (a) – Liczba podzielna przez $4$'
+    text: 'Wielokrotności czwórki od $1$ do $20$ to $\{4, 8, 12, 16, 20\}$, czyli $m = 5$ wyników sprzyjających.'
+    eq: 'P(A) = \frac{5}{20}'
+    op: 'Skracamy ułamek przez $5$'
+    why: 'Dzielimy licznik i mianownik przez $5$, aby otrzymać ułamek nieskracalny.'
+  - eq: 'P(A) = \frac{1}{4}'
+    note: 'W procentach to $25\%$.'
+    op: 'W podpunkcie (b) stosujemy zdarzenie dopełniające $A^\prime$'
+    why: '„Niepodzielna przez $4$” to przeciwieństwo zdarzenia $A$, więc wystarczy odjąć $P(A)$ od $1$.'
+  - label: 'Podpunkt (b) – Liczba niepodzielna przez $4$'
+    eq: 'P(A^\prime) = 1 - \frac{1}{4}'
+    op: 'Odejmujemy ułamek od jedynki ($\frac{4}{4} - \frac{1}{4}$)'
+    why: 'Całość zapisujemy jako cztery ćwiartki i zabieramy jedną z nich.'
+  - eq: 'P(A^\prime) = \frac{3}{4}'
+    note: 'W procentach to $75\%$.'
+    op: 'W podpunkcie (c) liczymy, ile karteczek ma liczby dwucyfrowe'
+    why: 'Liczb jednocyfrowych (od $1$ do $9$) jest $9$, więc dwucyfrowych (od $10$ do $20$) zostaje $20 - 9 = 11$.'
+  - label: 'Podpunkt (c) – Liczba dwucyfrowa'
+    eq: 'P(C) = \frac{11}{20}'
+    op: 'Rozszerzamy ułamek przez $5$, aby zapisać go jako ułamek dziesiętny i procent'
+    why: 'Po pomnożeniu licznika i mianownika przez $5$ dostajemy mianownik $100$.'
+  - eq: 'P(C) = \frac{55}{100} = 0{,}55'
+    note: 'W procentach to $55\%$.'
+result: '(a) $P(A) = \frac{1}{4}$ ($25\%$), (b) $P(A^\prime) = \frac{3}{4}$ ($75\%$), (c) $P(C) = \frac{11}{20}$, czyli $0{,}55$ ($55\%$).'
 ```
 
 ```reveal
 title: Zadanie 2 – zagadkowa zawartość pudełka (zadanie odwrotne)
 prompt: 'W pudełku jest **6 kul białych** i pewna liczba kul czarnych. Prawdopodobieństwo wylosowania kuli białej wynosi $\frac{2}{5}$. Ile kul czarnych znajduje się w pudełku?'
 hint: 'Oznacz liczbę kul czarnych przez $x$. Wtedy wszystkich kul jest $6 + x$, więc $\frac{6}{6 + x} = \frac{2}{5}$.'
-answer: |
-  Niech $x$ oznacza liczbę kul czarnych. Wszystkich kul jest $6 + x$. Układamy równanie: $\frac{6}{6 + x} = \frac{2}{5}$.
-
-  Możemy rozszerzyć prawy ułamek tak, by liczniki były równe: $\frac{2}{5} = \frac{6}{15}$ (albo pomnożyć na krzyż: $30 = 2(6 + x)$).
-  Zatem wszystkich kul jest $15$, czyli liczba kul czarnych to $x = 15 - 6 = 9$.
-
-  **Sprawdzenie:** $\frac{6}{6 + 9} = \frac{6}{15} = \frac{2}{5}$. Zgadza się!
+intro: 'Niech $x$ oznacza liczbę kul czarnych. Wszystkich kul w pudełku jest wtedy $6 + x$.'
+steps:
+  - label: 'Krok 1 – Ułożenie równania z prawdopodobieństwa'
+    eq: '\frac{6}{6 + x} = \frac{2}{5}'
+    op: 'Rozszerzamy prawy ułamek przez $3$, aby wyrównać liczniki'
+    why: 'Po lewej stronie w liczniku jest $6$, a po prawej $2$. Mnożąc licznik i mianownik prawego ułamka przez $3$, dostaniemy ten sam licznik $6$ (można też pomnożyć na krzyż: $30 = 2(6 + x)$).'
+  - label: 'Krok 2 – Dwa ułamki o takim samym liczniku'
+    eq: '\frac{6}{6 + x} = \frac{6}{15}'
+    op: 'Porównujemy mianowniki obu ułamków'
+    why: 'Skoro liczniki są równe, mianowniki też muszą być równe – wszystkich kul w pudełku jest więc $15$.'
+  - label: 'Krok 3 – Wyznaczenie liczby wszystkich kul'
+    eq: '6 + x = 15'
+    op: 'Odejmujemy $6$ od obu stron równania'
+    why: 'Od wszystkich $15$ kul odejmujemy $6$ kul białych, żeby otrzymać liczbę kul czarnych.'
+  - label: 'Krok 4 – Liczba kul czarnych'
+    eq: 'x = 9'
+    note: 'Sprawdzenie: wszystkich kul jest $6 + 9 = 15$, a ułamek $\frac{6}{15}$ po skróceniu przez $3$ daje dokładnie $\frac{2}{5}$.'
+result: 'W pudełku znajduje się **$9$ kul czarnych**.'
 ```
 
 ```reveal
@@ -348,7 +446,16 @@ questions:
         feedback: 'Policz jeszcze raz wszystkie kule: $5 + 4 + 6 = 15$, a kul innych niż niebieskie jest $5 + 6 = 11$.'
       - text: '$\frac{11}{14}$'
         feedback: 'Wszystkich kul w urnie jest $5 + 4 + 6 = 15$, nie $14$.'
-    explanation: 'Wszystkich kul jest $15$, z czego $4$ są niebieskie. Z wzoru na zdarzenie dopełniające: $P(\text{nie niebieska}) = 1 - \frac{4}{15} = \frac{11}{15}$.'
+    explanation: |
+      Wszystkich kul jest $5 + 4 + 6 = 15$, z czego $4$ są niebieskie. Korzystamy ze wzoru na zdarzenie dopełniające:
+
+      $$
+      P(\text{nie niebieska}) = 1 - \frac{4}{15}
+      $$
+
+      $$
+      P(\text{nie niebieska}) = \frac{11}{15}
+      $$
   - question: 'Rzucamy raz symetryczną sześcienną kostką. Jakie jest prawdopodobieństwo wyrzucenia liczby będącej dzielnikiem liczby 6?'
     options:
       - text: '$\frac{2}{3}$'
@@ -359,7 +466,18 @@ questions:
         feedback: 'Dzielniki liczby 6 to $1, 2, 3$ oraz $6$ – aż cztery wyniki z sześciu.'
       - text: '$\frac{5}{6}$'
         feedback: 'Liczby $4$ i $5$ nie dzielą liczby $6$ bez reszty.'
-    explanation: 'Dzielnikami liczby $6$ na kostce są $1, 2, 3$ i $6$, czyli $4$ wyniki z $6$. Zatem $P = \frac{4}{6} = \frac{2}{3}$.'
+    explanation: |
+      Dzielnikami liczby $6$ na kostce są $1, 2, 3$ i $6$, czyli $4$ wyniki z $6$:
+
+      $$
+      P = \frac{4}{6}
+      $$
+
+      Po skróceniu przez $2$:
+
+      $$
+      P = \frac{2}{3}
+      $$
   - question: 'Uczciwą kostką rzucono trzy razy i za każdym razem wypadła szóstka. Jakie jest prawdopodobieństwo wyrzucenia szóstki w czwartym rzucie?'
     options:
       - text: 'Dokładnie $\frac{1}{6}$'
@@ -381,7 +499,18 @@ questions:
         feedback: 'Sprawdź odejmowanie: $1 - 0{,}35 = 0{,}65$.'
       - text: '$1{,}35$'
         feedback: 'Prawdopodobieństwo nigdy nie może przekroczyć $1$!'
-    explanation: 'Ze wzoru na zdarzenie dopełniające: $P(A^\prime) = 1 - P(A) = 1 - 0{,}35 = 0{,}65$.'
+    explanation: |
+      Korzystamy ze wzoru na zdarzenie dopełniające:
+
+      $$
+      P(A^\prime) = 1 - P(A)
+      $$
+
+      Podstawiamy $P(A) = 0{,}35$:
+
+      $$
+      P(A^\prime) = 1 - 0{,}35 = 0{,}65
+      $$
 ```
 
 ## Podsumowanie
