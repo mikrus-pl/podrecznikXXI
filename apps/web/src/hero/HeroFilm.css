@@ -16,26 +16,59 @@
   max-width: none;
 }
 
-/* adres portalu: mały, na dole kadru; w pionie wyżej, nad paskiem z przyciskami i podpisem aplikacji */
+/*
+ * Adres portalu: mały, na dole kadru; w pionie wyżej, nad paskiem z przyciskami i podpisem aplikacji.
+ * Ma wyglądać jak część sceny, a nie naklejka: litery w barwach znaku marki (biel i limonka), lekko jaśniejsze
+ * u góry, z miękką poświatą jak cząstki. `--in` (0…1) to wejście – napis łapie ostrość i zbiera litery;
+ * `--pulse` (1 → 0) to rozbłysk sceny po ułożeniu rysunku. Obie wartości ustawia film, klatka po klatce.
+ */
 .film-url {
+  --in: 0;
+  --pulse: 0;
+  --track: calc(0.045em + (1 - var(--in)) * 0.22em);
   position: absolute;
   left: 0;
   right: 0;
   margin: 0;
+  /* odstęp po ostatniej literze przesuwałby napis w lewo – wyrównujemy go z przodu */
+  padding-left: var(--track);
   text-align: center;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: rgba(236, 241, 252, 0.9);
-  opacity: 0;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: var(--track);
+  opacity: var(--in);
+  filter: blur(calc((1 - var(--in)) * 0.2em));
+}
+.film-url span {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.film-url-prefix {
+  font-weight: 400;
+  background-image: linear-gradient(180deg, rgba(222, 230, 250, 0.6), rgba(168, 184, 224, 0.46));
+  filter: drop-shadow(0 0 0.5em rgba(140, 172, 255, calc(0.16 + 0.24 * var(--pulse))));
+}
+.film-url-name {
+  background-image: linear-gradient(180deg, #ffffff 22%, #c3d2f3 94%);
+  filter: drop-shadow(0 0 0.2em rgba(206, 221, 255, calc(0.46 + 0.4 * var(--pulse))))
+    drop-shadow(0 0 1.05em rgba(122, 162, 255, calc(0.3 + 0.42 * var(--pulse))));
+}
+.film-url-ending {
+  background-image: linear-gradient(180deg, #e6ff96 18%, #b3df47 94%);
+  filter: drop-shadow(0 0 0.2em rgba(205, 245, 96, calc(0.46 + 0.4 * var(--pulse))))
+    drop-shadow(0 0 1.05em rgba(168, 228, 58, calc(0.3 + 0.42 * var(--pulse))));
 }
 .film[data-format="poziom"] .film-url {
-  bottom: 4.4vh;
-  font-size: 1.5vw;
+  bottom: 4.2vh;
+  font-size: 1.32vw;
 }
 .film[data-format="pion"] .film-url {
-  bottom: 21.5vh;
-  font-size: 3.2vw;
+  bottom: 21.4vh;
+  font-size: 2.9vw;
 }
 
 .film-off {

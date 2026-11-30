@@ -107,6 +107,10 @@ npm run film -- --klatki=3,7.5,14   # zamiast filmu kadry PNG z podanych sekund 
 - W silniku służą do tego trzy metody: `setOrbit(yaw, pitch, zoom)` – obrót całej sceny wokół osi planety
   (kamera okrąża scenę, pył i niebo stoją, światło kierunkowe idzie za kamerą), `step(dt)` – jedna klatka
   o zadanym kroku czasu, `restart()` – scena od początku.
+- **Adres na dole** ma wyglądać jak część sceny, a nie naklejka: krój i barwy znaku marki (nazwa biała, końcówka
+  w limonce, przedrostek przygaszony), litery lekko jaśniejsze u góry, miękka poświata jak cząstki. Przy wejściu
+  napis łapie ostrość, a gdy rysunek się domyka i scena rozbłyska, jaśnieje też poświata napisu (`flashLevel`
+  silnika). Styl jest w `HeroFilm.css`, tekst adresu – w stałej `ADDRESS`.
 - **Postać za postacią.** Cząstki tylko dodają światło, więc nic niczego nie zasłania. Gdy scena jest obrócona
   bokiem i jedna postać staje za drugą, silnik przygasza tę tylną – inaczej oczy robota świeciłyby na głowie dziecka.
 - **Rysunki do filmu muszą być zwarte.** Przy obrocie planety rysunek ustawia się też bokiem do widza; długa fala

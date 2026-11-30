@@ -3,8 +3,11 @@ import { CosmicBackground } from "../components/CosmicBackground";
 import type { HeroEngine, Who } from "./engine";
 import "./HeroFilm.css";
 
-/** Adres pokazywany na dole kadru. */
-const ADDRESS = "www.podrecznik.online";
+/**
+ * Adres pokazywany na dole kadru, w trzech częściach: przedrostek jest przygaszony, nazwa biała, a końcówka
+ * w limonce – tak jak „Podręcznik” i „XXI” w znaku marki.
+ */
+const ADDRESS = { prefix: "www.", name: "podrecznik", ending: ".online" };
 
 /**
  * Przebieg filmu, czasy w sekundach. Scena układa się z gwiazd jak na stronie głównej, potem cała planeta robi
@@ -64,7 +67,8 @@ function camera(t: number) {
   };
 }
 
-const addressOpacity = (t: number) => smooth((t - 0.3) / 1.0);
+/** Wejście adresu (0…1): napis wyostrza się i zbiera litery, jak obraz łapiący ostrość. */
+const addressIn = (t: number) => smooth((t - 0.3) / 1.1);
 
 interface FilmApi {
   seconds: number;
@@ -108,7 +112,7 @@ export function HeroFilmPage() {
     const pose = (e: HeroEngine) => {
       const c = camera(t);
       e.setOrbit(c.yaw, c.pitch, c.zoom);
-      url.style.opacity = addressOpacity(t).toFixed(3);
+      url.style.setProperty("--in", addressIn(t).toFixed(4));
     };
     const advance = (e: HeroEngine, dt: number) => {
       const before = t;
@@ -119,6 +123,8 @@ export function HeroFilmPage() {
       for (const g of FILM.gestures) if (before < g.at && g.at <= t) e.poke(g.who);
       pose(e);
       e.step(dt);
+      // adres świeci światłem sceny: gdy rysunek się domyka i scena rozbłyska, jaśnieje też poświata napisu
+      url.style.setProperty("--pulse", e.flashLevel.toFixed(4));
     };
 
     void import("./engine")
@@ -207,7 +213,9 @@ export function HeroFilmPage() {
       <canvas ref={canvasRef} className="film-canvas" aria-hidden="true" />
       {off && <p className="film-off">Ta przeglądarka nie obsługuje WebGL – filmu nie da się tu odtworzyć.</p>}
       <p ref={urlRef} className="film-url">
-        {ADDRESS}
+        <span className="film-url-prefix">{ADDRESS.prefix}</span>
+        <span className="film-url-name">{ADDRESS.name}</span>
+        <span className="film-url-ending">{ADDRESS.ending}</span>
       </p>
     </div>
   );

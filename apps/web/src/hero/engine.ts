@@ -347,6 +347,14 @@ export class HeroEngine {
     this.draw();
   }
 
+  /**
+   * Rozbłysk po ułożeniu rysunku: 1 w chwili, gdy rysunek się domknął, potem gaśnie do 0.
+   * Dla tego, co leży poza płótnem, a ma błysnąć razem ze sceną (adres w filmie).
+   */
+  get flashLevel() {
+    return this.flash;
+  }
+
   /** Scena od początku: rozsypane gwiazdy i wejście (pierwszy rysunek z listy). */
   restart() {
     if (this.opts.reducedMotion || this.destroyed) return;
