@@ -237,11 +237,56 @@ cards:
 
 ### `reveal` — zadanie z podpowiedzią i rozwiązaniem
 
+Zadania rachunkowe i dowodowe zapisujemy z listą `steps`, tak aby **każde równanie stało w osobnej linii**, a przejścia między liniami miały przypis `op` + `why` (dymek na hover tłumaczący następną operację i logikę wyboru). Dla prostych odpowiedzi słownych można użyć samego `answer`.
+
 ```yaml
 title: Zadanie 1
-prompt: Treść zadania.
-hint: Podpowiedź (opcjonalnie).
-answer: Pełne rozwiązanie z uzasadnieniem.
+prompt: 'Rozwiąż równanie $2x + 6 = 14$.'
+hint: Najpierw przenieś liczbę bez niewiadomej na prawą stronę.
+steps:
+  - label: Krok 1 – Oddzielenie wyrazu z niewiadomą
+    eq: 2x + 6 = 14
+    op: Odejmujemy $6$ od obu stron równania
+    why: 'Chcemy, aby po lewej stronie został wyłącznie składnik zawierający niewiadomą $x$.'
+  - eq: 2x = 8
+    op: Dzielimy obie strony przez $2$
+    why: 'Dzielenie przez współczynnik przy $x$ daje samą niewiadomą po lewej stronie.'
+  - eq: x = 4
+result: 'Jedynym rozwiązaniem równania jest $x = 4$.'
+```
+
+### `derivation` — przekształcenie równania krok po kroku (z przypisami przejść na hover)
+
+Używaj zawsze w przykładach rozwiązanych i wyprowadzeniach wzorów (matematyka, fizyka, chemia), aby nigdy nie zbijać ciągu przekształceń w jedną linijkę tekstu.
+
+```yaml
+title: Wyprowadzenie wzoru krok po kroku
+intro: Krótkie wprowadzenie (opcjonalnie).
+steps:
+  - label: Krok 1 – Punkt wyjścia
+    text: Krótki komentarz (opcjonalnie).
+    eq: E_k = \frac{1}{2} m v^2
+    note: Opcjonalna uwaga pod wzorem.
+    op: Mnożymy obie strony przez $2$
+    why: 'Pozbywamy się ułamka $\frac{1}{2}$, aby łatwiej wyznaczyć prędkość $v$.'
+  - eq: 2 E_k = m v^2
+result: Końcowy wniosek (opcjonalnie).
+```
+
+### `recap` — zakładka przypomnienia wcześniejszych powiązanych pojęć
+
+Domyślnie zwinięta zakładka z kartami przypominającymi pojęcia z wcześniejszych lekcji (np. z poziomu podstawowego na poziomie rozszerzonym) i łączącymi je z nowym tematem.
+
+```yaml
+title: Zanim zaczniesz – przypomnij sobie podstawy
+prompt: Jeśli któreś z tych pojęć wymaga odświeżenia, wybierz odpowiednią kartę.
+tabs:
+  - label: Wyróżnik delta
+    text: 'Dla równania $ax^2 + bx + c = 0$ liczymy $\Delta = b^2 - 4ac$.'
+    link: /lekcja/pp2027-lo-1-matematyka-podstawowy/funkcja-kwadratowa-postac-ogolna-i-kanoniczna
+    linkLabel: Wróć do funkcji kwadratowej (klasa I)
+  - label: Jak to się łączy?
+    text: Znak wyróżnika decyduje o tym, czy wzory Viète'a mają sens w zbiorze liczb rzeczywistych.
 ```
 
 ### `callout` — ramka

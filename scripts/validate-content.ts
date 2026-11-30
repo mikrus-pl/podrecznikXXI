@@ -36,8 +36,46 @@ for (const { manifest } of store.textbooks.values()) {
 }
 
 // widżety w lekcjach: każdy blok ```quiz|fraction|… musi być poprawnym YAML-em
-const WIDGETS = ["quiz", "fraction", "flashcards", "reveal", "callout", "numberline", "timeline", "match", "order", "scene", "steps"];
+const WIDGETS = [
+  "quiz",
+  "fraction",
+  "flashcards",
+  "reveal",
+  "callout",
+  "numberline",
+  "timeline",
+  "match",
+  "order",
+  "scene",
+  "steps",
+  "derivation",
+  "recap",
+];
 const SCENES_DIR = join(root, "apps/web/src/scenes");
+
+function checkDerivationSteps(rawSteps: unknown, prefix: string): string[] {
+  const errs: string[] = [];
+  if (!Array.isArray(rawSteps) || rawSteps.length === 0) {
+    return [`${prefix}: oczekiwano niepustej listy kroków`];
+  }
+  const stringFields = ["label", "text", "eq", "note", "op", "why"] as const;
+  rawSteps.forEach((st, i) => {
+    if (!st || typeof st !== "object" || Array.isArray(st)) {
+      errs.push(`${prefix}[${i}]: oczekiwano obiektu kroku`);
+      return;
+    }
+    const obj = st as Record<string, unknown>;
+    for (const f of stringFields) {
+      if (obj[f] !== undefined && typeof obj[f] !== "string") {
+        errs.push(`${prefix}[${i}].${f}: oczekiwano napisu`);
+      }
+    }
+    if (!obj.eq && !obj.text && !obj.label) {
+      errs.push(`${prefix}[${i}]: krok musi zawierać co najmniej eq, text albo label`);
+    }
+  });
+  return errs;
+}
 
 /** Dodatkowe sprawdzenia widżetów, które odwołują się do kodu (sceny) lub mają wymagane pola. */
 function checkWidget(name: string, spec: Record<string, unknown>): string[] {
@@ -86,6 +124,48 @@ function checkWidget(name: string, spec: Record<string, unknown>): string[] {
   }
   if (name === "steps") {
     if (!Array.isArray(spec.steps) || spec.steps.length === 0) errs.push("steps: oczekiwano niepustej listy kroków");
+  }
+  if (name === "derivation") {
+    errs.push(...checkDerivationSteps(spec.steps, "steps"));
+  }
+  if (name === "reveal") {
+    if (typeof spec.prompt !== "string" || !spec.prompt.trim()) {
+      errs.push("reveal: brak treści prompt");
+    }
+    const hasAnswer = typeof spec.answer === "string" && spec.answer.trim().length > 0;
+    const hasSteps = Array.isArray(spec.steps) && spec.steps.length > 0;
+    if (!hasAnswer && !hasSteps) {
+      errs.push("reveal: wymagane jest pole answer albo niepusta lista steps");
+    }
+    if (spec.steps !== undefined) {
+      errs.push(...checkDerivationSteps(spec.steps, "reveal.steps"));
+    }
+  }
+  if (name === "recap") {
+    if (!Array.isArray(spec.tabs) || spec.tabs.length === 0) {
+      errs.push("recap: oczekiwano niepustej listy zakładek (tabs)");
+    } else {
+      (spec.tabs as Record<string, unknown>[]).forEach((t, i) => {
+        if (!t || typeof t !== "object") {
+          errs.push(`recap.tabs[${i}]: oczekiwano obiektu`);
+          return;
+        }
+        if (typeof t.label !== "string" || !t.label.trim()) errs.push(`recap.tabs[${i}]: brak label`);
+        if (typeof t.text !== "string" || !t.text.trim()) errs.push(`recap.tabs[${i}]: brak text`);
+        if (typeof t.link === "string" && t.link.startsWith("/lekcja/")) {
+          const m = /^\/lekcja\/([^/#]+)\/([^/#]+)(?:#.*)?$/.exec(t.link);
+          if (!m) {
+            errs.push(`recap.tabs[${i}]: nieprawidłowy adres lekcji ${t.link}`);
+          } else {
+            const tb = store.curatedTextbook(m[1]!);
+            const lesson = tb?.manifest.chapters.flatMap((c) => c.lessons).find((l) => l.id === m[2]!);
+            if (!lesson || !lesson.hasContent) {
+              errs.push(`recap.tabs[${i}]: docelowa lekcja ${m[1]}/${m[2]} nie istnieje lub nie ma treści`);
+            }
+          }
+        }
+      });
+    }
   }
   if (name === "match" && Array.isArray(spec.pairs)) {
     for (const p of spec.pairs as Record<string, unknown>[]) {

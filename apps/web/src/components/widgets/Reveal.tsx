@@ -1,17 +1,26 @@
 import { useState } from "react";
 import { MiniMarkdown } from "../MiniMarkdown";
+import { DerivationSteps, type DerivationStep } from "./Derivation";
 
 export interface RevealSpec {
   title?: string;
   prompt: string;
   hint?: string;
-  answer: string;
+  /** opcjonalne wprowadzenie nad krokami rozwiązania */
+  intro?: string;
+  /** rozwiązanie rozbite na linie z przypisami przejść na hover */
+  steps?: DerivationStep[];
+  /** końcowy wniosek po krokach rozwiązania */
+  result?: string;
+  /** klasyczna odpowiedź w Markdownie (lub komentarz/punktacja pod krokami) */
+  answer?: string;
 }
 
-/** Zadanie z ukrytą podpowiedzią i rozwiązaniem. */
+/** Zadanie z ukrytą podpowiedzią i rozwiązaniem (klasycznym lub rozbitym na kroki z hover-przypisami). */
 export function Reveal({ spec }: { spec: RevealSpec }) {
   const [hint, setHint] = useState(false);
   const [open, setOpen] = useState(false);
+  const hasSteps = Array.isArray(spec.steps) && spec.steps.length > 0;
   return (
     <div className="widget reveal">
       <div className="widget-label">
@@ -35,7 +44,19 @@ export function Reveal({ spec }: { spec: RevealSpec }) {
       )}
       {open && (
         <div className="reveal-box answer">
-          <MiniMarkdown text={spec.answer} />
+          {hasSteps && (
+            <DerivationSteps
+              intro={spec.intro}
+              steps={spec.steps!}
+              result={spec.result}
+              embedded
+            />
+          )}
+          {spec.answer && (
+            <div className={hasSteps ? "reveal-answer-extra" : undefined}>
+              <MiniMarkdown text={spec.answer} />
+            </div>
+          )}
         </div>
       )}
     </div>

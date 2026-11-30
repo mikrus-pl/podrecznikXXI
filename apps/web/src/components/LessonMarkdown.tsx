@@ -8,6 +8,7 @@ import { parse as parseYaml } from "yaml";
 import { slugify } from "@podrecznik/shared";
 import { GlossaryProvider, useGlossaryAnnotator } from "./GlossaryContext";
 import { Callout, type CalloutSpec } from "./widgets/Callout";
+import { Derivation, type DerivationSpec } from "./widgets/Derivation";
 import { Flashcards, type FlashcardsSpec } from "./widgets/Flashcards";
 import { Match, type MatchSpec } from "./widgets/Match";
 import { Order, type OrderSpec } from "./widgets/Order";
@@ -15,6 +16,7 @@ import { Timeline, type TimelineSpec } from "./widgets/Timeline";
 import { FractionLab, type FractionSpec } from "./widgets/FractionLab";
 import { NumberLine, type NumberLineSpec } from "./widgets/NumberLine";
 import { Quiz, type QuizSpec } from "./widgets/Quiz";
+import { Recap, type RecapSpec } from "./widgets/Recap";
 import { Reveal, type RevealSpec } from "./widgets/Reveal";
 import { Scene, type SceneSpec } from "./widgets/Scene";
 import { Steps, type StepsSpec } from "./widgets/Steps";
@@ -44,6 +46,8 @@ const WIDGETS: Record<string, (spec: never) => ReactNode> = {
   order: (s: OrderSpec) => <Order spec={s} />,
   scene: (s: SceneSpec) => <Scene spec={s} />,
   steps: (s: StepsSpec) => <Steps spec={s} />,
+  derivation: (s: DerivationSpec) => <Derivation spec={s} />,
+  recap: (s: RecapSpec) => <Recap spec={s} />,
 };
 
 export const WIDGET_NAMES = Object.keys(WIDGETS);
