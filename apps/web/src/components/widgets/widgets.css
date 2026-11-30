@@ -993,7 +993,7 @@
 .deriv-popover {
   position: fixed;
   z-index: 230;
-  width: min(420px, calc(100vw - 24px));
+  width: min(360px, calc(100vw - 24px));
   padding: 14px 16px 15px;
   border-radius: 16px;
   background: #141226;

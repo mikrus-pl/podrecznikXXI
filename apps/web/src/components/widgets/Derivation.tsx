@@ -70,7 +70,7 @@ function TransitionPill({
     const el = triggerRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const popW = Math.min(420, window.innerWidth - 24);
+    const popW = Math.min(360, window.innerWidth - 24);
     const popH = popoverRef.current?.scrollHeight ?? 200;
     const bars = [".topbar", ".lesson-bar"]
       .map((sel) => document.querySelector(sel)?.getBoundingClientRect())
@@ -79,6 +79,20 @@ function TransitionPill({
     const minTop = Math.max(12, ...bars) + 8;
     const nav = document.querySelector(".mobile-nav")?.getBoundingClientRect();
     const maxBottom = (nav && nav.height > 0 ? nav.top : window.innerHeight) - 8;
+    const accent = getComputedStyle(el).getPropertyValue("--w").trim();
+
+    // Na szerokim ekranie dokujemy dymek z prawej strony pigułki, żeby nie zasłaniał równania powyżej ani poniżej
+    const spaceRight = window.innerWidth - rect.right - 12;
+    if (window.innerWidth >= 1024 && spaceRight >= 280) {
+      const maxH = Math.max(160, maxBottom - minTop);
+      const h = Math.min(popH, maxH);
+      const left = Math.min(rect.right + 12, window.innerWidth - popW - 12);
+      const idealTop = rect.top + rect.height / 2 - h / 2;
+      const top = Math.max(minTop, Math.min(maxBottom - h, idealTop));
+      setCoords({ top, left, maxH, accent });
+      return;
+    }
+
     const spaceAbove = rect.top - 10 - minTop;
     const spaceBelow = maxBottom - (rect.bottom + 10);
     const below = spaceBelow >= popH || spaceBelow >= spaceAbove;
@@ -87,7 +101,6 @@ function TransitionPill({
     const top = below ? rect.bottom + 10 : Math.max(minTop, rect.top - 10 - h);
     const idealLeft = rect.left + rect.width / 2 - popW / 2;
     const left = Math.max(12, Math.min(window.innerWidth - popW - 12, idealLeft));
-    const accent = getComputedStyle(el).getPropertyValue("--w").trim();
     setCoords({ top, left, maxH, accent });
   }, []);
 
