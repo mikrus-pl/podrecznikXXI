@@ -167,7 +167,16 @@ text: '**Kąt liniowy kąta dwuściennego** między dwiema przecinającymi się 
 ```callout
 kind: ciekawostka
 title: Dlaczego ściana boczna jest ZAWSZE bardziej stroma niż krawędź boczna?
-text: 'Wyobraź sobie, że wspinasz się na piramidę Cheopsa na tę samą wysokość $H$. Masz dwie trasy: prosto w górę środkiem ściany (po odcinku $MS$) albo wzdłuż narożnej krawędzi (po odcinku $AS$). Ponieważ w podstawie droga do środka jest dłuższa z narożnika niż ze środka boku ($R > r$), to wspinając się po krawędzi pokonujesz tę samą wysokość $H$ na dłuższym dystansie poziomym – podejście jest więc **łagodniejsze**! Matematycznie: $\operatorname{tg}\beta = \frac{H}{r} > \frac{H}{R} = \operatorname{tg}\alpha$, więc zawsze **$\beta > \alpha$**.'
+text: |
+  Wyobraź sobie, że wspinasz się na piramidę Cheopsa na tę samą wysokość $H$. Masz dwie trasy: prosto w górę środkiem ściany (po odcinku $MS$) albo wzdłuż narożnej krawędzi (po odcinku $AS$). Ponieważ w podstawie droga do środka jest dłuższa z narożnika niż ze środka boku ($R > r$), to wspinając się po krawędzi pokonujesz tę samą wysokość $H$ na dłuższym dystansie poziomym – podejście jest więc **łagodniejsze**!
+
+  Matematycznie, ponieważ $0 < r < R$ oraz $H > 0$, iloraz z mniejszym mianownikiem jest większy:
+
+  $$
+  \frac{H}{r} > \frac{H}{R}
+  $$
+
+  Oznacza to $\operatorname{tg}\beta > \operatorname{tg}\alpha$, a dla kątów ostrych zawsze **$\beta > \alpha$**.
 ```
 
 ## Niezbędnik na maturę: dwa ostrosłupy, cztery trójkąty
@@ -209,60 +218,84 @@ done: Złota zasada opanowana – teraz przetestuj ją na konkretnych obliczenia
 ### Przykład 1: Dwa różne kąty tej samej przekątnej w graniastosłupie
 
 **Zadanie:** W graniastosłupie prawidłowym czworokątnym krawędź podstawy ma długość $a = 6$, a przekątna graniastosłupa $AC_1$ jest nachylona do płaszczyzny podstawy pod kątem $\alpha = 60^\circ$.
-a) Oblicz wysokość $H$ i długość przekątnej $D = AC_1$ tego graniastosłupa.
+a) Oblicz wysokość $H$ i długość przekątnej $D = \lvert AC_1 \rvert$ tego graniastosłupa.
 b) Oblicz sinus kąta $\gamma$ nachylenia tej przekątnej do płaszczyzny ściany bocznej $ABB_1A_1$.
 
-**Rozwiązanie:**
-
-**a) Kąt z podstawą ($\triangle ACC_1$):**
-Podstawą jest kwadrat o boku $a = 6$, więc jej przekątna (rzut odcinka $AC_1$ na podstawę) wynosi:
-
-$$
-d = a\sqrt{2} = 6\sqrt{2}
-$$
-
-W płaskim trójkącie prostokątnym $ACC_1$ (kąt prosty przy $C$, kąt $\alpha = 60^\circ$ przy $A$) odczytujemy:
-
-$$
-\operatorname{tg} 60^\circ = \frac{H}{d} \implies \sqrt{3} = \frac{H}{6\sqrt{2}} \implies H = 6\sqrt{6}
-$$
-
-$$
-\cos 60^\circ = \frac{d}{D} \implies \frac{1}{2} = \frac{6\sqrt{2}}{D} \implies D = 12\sqrt{2}
-$$
-
-Sprawdzenie z twierdzenia Pitagorasa: $(6\sqrt{2})^2 + (6\sqrt{6})^2 = 72 + 216 = 288 = (12\sqrt{2})^2$. Zgadza się!
-
-**b) Kąt ze ścianą boczną $ABB_1A_1$ ($\triangle AB_1C_1$):**
-Opuszczamy z punktu $C_1$ odcinek prostopadły do ściany $ABB_1A_1$ – trafia on w wierzchołek $B_1$. W wyciągniętym trójkącie prostokątnym $AB_1C_1$ (kąt prosty przy $B_1$) przeciwprostokątną jest przekątna $AC_1 = D = 12\sqrt{2}$, a przyprostokątną leżącą **naprzeciwko** kąta $\gamma$ jest krawędź $B_1C_1 = a = 6$:
-
-$$
-\sin\gamma = \frac{B_1C_1}{AC_1} = \frac{6}{12\sqrt{2}} = \frac{1}{2\sqrt{2}} = \frac{\sqrt{2}}{4}
-$$
-
-Zauważ, jak szybko udało się rozwiązać podpunkt (b), bez potrzeby liczenia przekątnej ściany $AB_1$!
+```derivation
+title: 'Przykład 1: Przekątna graniastosłupa – kąt z podstawą i ze ścianą boczną'
+steps:
+  - label: 'Część a) – Przekątna podstawy (rzut odcinka AC₁ na podstawę)'
+    text: 'Podstawą jest kwadrat o boku $a = 6$, więc rzutem odcinka $AC_1$ na podstawę jest przekątna $d = \lvert AC \rvert$:'
+    eq: 'd = a\sqrt{2} = 6\sqrt{2}'
+    op: 'Wyciągamy trójkąt prostokątny $ACC_1$ i zapisujemy $\operatorname{tg} 60^\circ$'
+    why: 'Kąt prosty leży przy $C$, a kąt $\alpha = 60^\circ$ przy $A$. Znamy przyprostokątną przyległą $d$ i szukamy przyprostokątnej naprzeciwko ($H$), więc używamy tangensa.'
+  - label: 'Część a) – Obliczenie wysokości H'
+    eq: '\operatorname{tg} 60^\circ = \frac{H}{d}'
+    op: 'Podstawiamy $\operatorname{tg} 60^\circ = \sqrt{3}$ oraz $d = 6\sqrt{2}$'
+    why: 'Wstawiamy dokładną wartość tangensa kąta $60^\circ$ i wyznaczoną przekątną podstawy.'
+  - eq: '\sqrt{3} = \frac{H}{6\sqrt{2}}'
+    op: 'Mnożymy obie strony przez $6\sqrt{2}$'
+    why: 'Izolujemy $H$, korzystając z własności $\sqrt{3} \cdot \sqrt{2} = \sqrt{6}$.'
+  - eq: 'H = 6\sqrt{6}'
+    op: 'W tym samym trójkącie $ACC_1$ zapisujemy $\cos 60^\circ$, aby wyznaczyć $D$'
+    why: 'Cosinus łączy znaną przyprostokątną przyległą $d$ z szukaną przeciwprostokątną $D = \lvert AC_1 \rvert$.'
+  - label: 'Część a) – Obliczenie przekątnej bryły D'
+    eq: '\cos 60^\circ = \frac{d}{D}'
+    op: 'Podstawiamy $\cos 60^\circ = \frac{1}{2}$ oraz $d = 6\sqrt{2}$'
+    why: 'Uzyskujemy równanie proporcjonalne na $D$.'
+  - eq: '\frac{1}{2} = \frac{6\sqrt{2}}{D}'
+    op: 'Mnożymy na krzyż'
+    why: 'Skoro połowa przekątnej $D$ wynosi $6\sqrt{2}$, to cała przekątna jest dwa razy dłuższa.'
+  - eq: 'D = 12\sqrt{2}'
+    note: 'Kontrola z Pitagorasa: $d^2 + H^2 = 72 + 216 = 288$ oraz $D^2 = (12\sqrt{2})^2 = 288$ – zgadza się.'
+    op: 'Przechodzimy do części b) – trójkąta prostokątnego $AB_1C_1$'
+    why: 'Odcinek prostopadły z $C_1$ na ścianę $ABB_1A_1$ trafia dokładnie w $B_1$. W trójkącie $AB_1C_1$ (kąt prosty przy $B_1$) przeciwprostokątną jest $D = 12\sqrt{2}$, a bokiem naprzeciwko kąta $\gamma$ jest krawędź $\lvert B_1C_1 \rvert = a = 6$.'
+  - label: 'Część b) – Sinus kąta ze ścianą boczną'
+    eq: '\sin\gamma = \frac{\lvert B_1C_1 \rvert}{\lvert AC_1 \rvert}'
+    op: 'Podstawiamy $\lvert B_1C_1 \rvert = 6$ oraz $\lvert AC_1 \rvert = 12\sqrt{2}$'
+    why: 'Sinus to iloraz przyprostokątnej leżącej naprzeciwko kąta przez przeciwprostokątną – nie trzeba nawet obliczać przekątnej ściany $AB_1$!'
+  - eq: '\sin\gamma = \frac{6}{12\sqrt{2}}'
+    op: 'Skracamy ułamek przez $6$'
+    why: 'Upraszczamy liczby przed usunięciem niewymierności z mianownika.'
+  - eq: '\sin\gamma = \frac{1}{2\sqrt{2}}'
+    op: 'Usuwamy niewymierność z mianownika (mnożymy przez $\frac{\sqrt{2}}{\sqrt{2}}$)'
+    why: 'Ponieważ $\sqrt{2} \cdot \sqrt{2} = 2$, w mianowniku otrzymujemy $2 \cdot 2 = 4$.'
+  - eq: '\sin\gamma = \frac{\sqrt{2}}{4}'
+result: 'a) $H = 6\sqrt{6}$ oraz $D = 12\sqrt{2}$; b) $\sin\gamma = \frac{\sqrt{2}}{4}$.'
+```
 
 ### Przykład 2: Kąt ściany bocznej kontra kąt krawędzi bocznej w tym samym ostrosłupie
 
 **Zadanie:** W ostrosłupie prawidłowym czworokątnym krawędź podstawy ma długość $a = 8$, a wysokość ostrosłupa wynosi $H = 4\sqrt{3}$. Wyznacz miarę kąta $\beta$ nachylenia ściany bocznej do podstawy oraz tangens kąta $\alpha$ nachylenia krawędzi bocznej do podstawy.
 
-**Rozwiązanie:**
-
-1. **Kąt nachylenia ściany bocznej do podstawy ($\beta$):**
-   Wyciągamy trójkąt $\triangle SOM$ z przyprostokątnymi $H = 4\sqrt{3}$ oraz $r = \frac{a}{2} = 4$:
-
-$$
-\operatorname{tg}\beta = \frac{H}{r} = \frac{4\sqrt{3}}{4} = \sqrt{3} \implies \beta = 60^\circ
-$$
-
-2. **Kąt nachylenia krawędzi bocznej do podstawy ($\alpha$):**
-   Wyciągamy drugi trójkąt – $\triangle SOA$ – z przyprostokątnymi $H = 4\sqrt{3}$ oraz $R = \frac{a\sqrt{2}}{2} = 4\sqrt{2}$:
-
-$$
-\operatorname{tg}\alpha = \frac{H}{R} = \frac{4\sqrt{3}}{4\sqrt{2}} = \frac{\sqrt{3}}{\sqrt{2}} = \frac{\sqrt{6}}{2} \approx 1{,}225
-$$
-
-Spójrz na oba wyniki razem: $\operatorname{tg}\alpha \approx 1{,}225$ (czyli $\alpha \approx 51^\circ$), natomiast $\beta = 60^\circ$. Dokładnie zgodnie z intuicją wspinaczki: ściana boczna jest wyraźnie bardziej stroma niż krawędź boczna!
+```derivation
+title: 'Przykład 2: Porównanie kąta ściany bocznej (β) i krawędzi bocznej (α)'
+steps:
+  - label: 'Krok 1 – Kąt nachylenia ściany bocznej do podstawy (β)'
+    text: 'Wyciągamy trójkąt prostokątny $\triangle SOM$ o przyprostokątnych $H = 4\sqrt{3}$ oraz $r = \frac{a}{2} = 4$.'
+    eq: '\operatorname{tg}\beta = \frac{H}{r}'
+    op: 'Podstawiamy $H = 4\sqrt{3}$ oraz $r = 4$'
+    why: 'Dla ściany bocznej przyprostokątną w podstawie jest promień okręgu wpisanego $r = \frac{a}{2}$. Obie przyprostokątne łączy tangens.'
+  - eq: '\operatorname{tg}\beta = \frac{4\sqrt{3}}{4} = \sqrt{3}'
+    op: 'Odczytujemy miarę kąta ostrego $\beta$'
+    why: 'Wśród kątów ostrych tangens równy $\sqrt{3}$ ma wyłącznie kąt $60^\circ$.'
+  - eq: '\beta = 60^\circ'
+    op: 'Wyciągamy drugi trójkąt $\triangle SOA$ dla krawędzi bocznej'
+    why: 'Dla krawędzi bocznej przyprostokątną w podstawie jest połowa przekątnej kwadratu: $R = \frac{a\sqrt{2}}{2} = 4\sqrt{2}$.'
+  - label: 'Krok 2 – Tangens kąta nachylenia krawędzi bocznej (α)'
+    eq: '\operatorname{tg}\alpha = \frac{H}{R}'
+    op: 'Podstawiamy $H = 4\sqrt{3}$ oraz $R = 4\sqrt{2}$'
+    why: 'Znamy obie przyprostokątne trójkąta $\triangle SOA$, więc znów korzystamy z tangensa.'
+  - eq: '\operatorname{tg}\alpha = \frac{4\sqrt{3}}{4\sqrt{2}}'
+    op: 'Skracamy czwórki w liczniku i mianowniku'
+    why: 'Upraszczamy ułamek przed usunięciem niewymierności.'
+  - eq: '\operatorname{tg}\alpha = \frac{\sqrt{3}}{\sqrt{2}}'
+    op: 'Usuwamy niewymierność z mianownika (mnożymy przez $\frac{\sqrt{2}}{\sqrt{2}}$)'
+    why: 'W liczniku mamy $\sqrt{3} \cdot \sqrt{2} = \sqrt{6}$, a w mianowniku $\sqrt{2} \cdot \sqrt{2} = 2$.'
+  - eq: '\operatorname{tg}\alpha = \frac{\sqrt{6}}{2} \approx 1{,}225'
+    note: 'Taki tangens odpowiada kątowi $\alpha \approx 51^\circ$.'
+result: 'Kąt nachylenia ściany bocznej wynosi $\beta = 60^\circ$, a tangens kąta krawędzi bocznej $\operatorname{tg}\alpha = \frac{\sqrt{6}}{2}$ ($\alpha \approx 51^\circ$). Zgodnie z intuicją ściana boczna jest bardziej stroma niż krawędź boczna.'
+```
 
 ## Zadania do samodzielnego sprawdzenia
 
@@ -270,28 +303,53 @@ Spójrz na oba wyniki razem: $\operatorname{tg}\alpha \approx 1{,}225$ (czyli $\
 title: 'Zadanie 1: Ostrosłup prawidłowy trójkątny'
 prompt: 'Krawędź podstawy ostrosłupa prawidłowego trójkątnego ma długość $a = 6\sqrt{3}$, a jego wysokość wynosi $H = 3$. Oblicz miarę kąta $\beta$ nachylenia ściany bocznej do podstawy oraz tangens kąta $\alpha$ nachylenia krawędzi bocznej do podstawy.'
 hint: 'Oblicz najpierw wysokość trójkąta równobocznego w podstawie: $h_p = \frac{a\sqrt{3}}{2}$. Następnie podziel ją w stosunku $2 : 1$, aby dostać $R = \frac{2}{3} h_p$ (do krawędzi bocznej) oraz $r = \frac{1}{3} h_p$ (do ściany bocznej).'
-answer: |
-  Wysokość podstawy wynosi:
-  $h_p = \frac{6\sqrt{3} \cdot \sqrt{3}}{2} = \frac{18}{2} = 9$.
-
-  Środek podstawy dzieli tę wysokość na odcinki:
-  - $r = \frac{1}{3} \cdot 9 = 3$ (dla ściany bocznej),
-  - $R = \frac{2}{3} \cdot 9 = 6$ (dla krawędzi bocznej).
-
-  Stąd:
-  - $\operatorname{tg}\beta = \frac{H}{r} = \frac{3}{3} = 1 \implies \beta = 45^\circ$,
-  - $\operatorname{tg}\alpha = \frac{H}{R} = \frac{3}{6} = \frac{1}{2}$.
+steps:
+  - label: 'Krok 1 – Wysokość podstawy'
+    eq: 'h_p = \frac{a\sqrt{3}}{2}'
+    op: 'Podstawiamy $a = 6\sqrt{3}$'
+    why: 'Podstawą jest trójkąt równoboczny, a jego wysokość posłuży do wyznaczenia odcinków $r$ i $R$.'
+  - eq: 'h_p = \frac{6\sqrt{3} \cdot \sqrt{3}}{2} = \frac{18}{2} = 9'
+    op: 'Dzielimy wysokość $h_p$ w stosunku $2 : 1$'
+    why: 'Spodek wysokości ostrosłupa prawidłowego trójkątnego leży w środku ciężkości podstawy, więc $r = \frac{1}{3} h_p$ (dla ściany bocznej) i $R = \frac{2}{3} h_p$ (dla krawędzi bocznej).'
+  - label: 'Krok 2 – Promienie okręgu wpisanego i opisanego w podstawie'
+    eq: 'r = \frac{1}{3} \cdot 9 = 3'
+    op: 'Obliczamy promień okręgu opisanego $R$'
+    why: 'Promień $R$ jest dwa razy dłuższy niż $r$.'
+  - eq: 'R = \frac{2}{3} \cdot 9 = 6'
+    op: 'Wyznaczamy $\operatorname{tg}\beta$ w trójkącie ściany bocznej $\triangle SOM$'
+    why: 'Przyprostokątnymi są wysokość $H = 3$ oraz odcinek $r = 3$.'
+  - label: 'Krok 3 – Kąt nachylenia ściany bocznej (β)'
+    eq: '\operatorname{tg}\beta = \frac{H}{r} = \frac{3}{3} = 1'
+    op: 'Odczytujemy miarę kąta ostrego $\beta$'
+    why: 'Jedynym kątem ostrym o tangensie równym $1$ jest kąt $45^\circ$.'
+  - eq: '\beta = 45^\circ'
+    op: 'Wyznaczamy $\operatorname{tg}\alpha$ w trójkącie krawędzi bocznej $\triangle SOA$'
+    why: 'Przyprostokątnymi są wysokość $H = 3$ oraz odcinek $R = 6$.'
+  - label: 'Krok 4 – Tangens kąta krawędzi bocznej (α)'
+    eq: '\operatorname{tg}\alpha = \frac{H}{R} = \frac{3}{6} = \frac{1}{2}'
+result: 'Kąt nachylenia ściany bocznej wynosi $\beta = 45^\circ$, a tangens kąta nachylenia krawędzi bocznej $\operatorname{tg}\alpha = \frac{1}{2}$.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Słynna pułapka przekątnej sześcianu'
 prompt: 'Jaki jest tangens kąta $\alpha$ nachylenia przekątnej sześcianu o krawędzi $a$ do płaszczyzny podstawy? Czy ten kąt wynosi $45^\circ$ i czy zależy od długości krawędzi $a$?'
 hint: 'Rzutem przekątnej sześcianu na podstawę NIE jest krawędź podstawy $a$, lecz przekątna kwadratowej podstawy $d = a\sqrt{2}$!'
-answer: |
-  Wyciągamy trójkąt prostokątny o przyprostokątnych $H = a$ oraz $d = a\sqrt{2}$. Wtedy:
-  $\operatorname{tg}\alpha = \frac{a}{a\sqrt{2}} = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2} \approx 0{,}707$.
-
-  Ponieważ $\operatorname{tg} 45^\circ = 1$, a $\frac{\sqrt{2}}{2} < 1$, kąt ten jest **mniejszy niż $45^\circ$** (wynosi około $35{,}3^\circ$). Krawędź $a$ się skraca, więc kąt jest taki sam w każdym sześcianie – od kostki do gry po ogromny kontener.
+steps:
+  - label: 'Krok 1 – Wyciągnięcie właściwego trójkąta prostokątnego'
+    text: 'Rzutem przekątnej sześcianu na podstawę jest przekątna kwadratu $d$, a wysokością jest krawędź boczna $H = a$:'
+    eq: 'd = a\sqrt{2}'
+    op: 'Zapisujemy $\operatorname{tg}\alpha = \frac{H}{d}$'
+    why: 'W trójkącie prostokątnym o przyprostokątnych $H = a$ i $d = a\sqrt{2}$ wysokość $H$ leży naprzeciwko szukanego kąta $\alpha$.'
+  - label: 'Krok 2 – Obliczenie tangensa kąta α'
+    eq: '\operatorname{tg}\alpha = \frac{a}{a\sqrt{2}}'
+    op: 'Skracamy ułamek przez $a$ (bo $a > 0$)'
+    why: 'Krawędź $a$ całkowicie znika z ułamka – oznacza to, że kąt nachylenia przekątnej nie zależy od wielkości sześcianu.'
+  - eq: '\operatorname{tg}\alpha = \frac{1}{\sqrt{2}}'
+    op: 'Usuwamy niewymierność z mianownika (mnożymy przez $\frac{\sqrt{2}}{\sqrt{2}}$)'
+    why: 'Zapis z wymiernym mianownikiem łatwo porównać z wartością $\operatorname{tg} 45^\circ = 1$.'
+  - eq: '\operatorname{tg}\alpha = \frac{\sqrt{2}}{2} \approx 0{,}707'
+    note: 'Ponieważ $\frac{\sqrt{2}}{2} < 1 = \operatorname{tg} 45^\circ$, kąt $\alpha$ jest mniejszy od $45^\circ$ (wynosi ok. $35{,}3^\circ$).'
+result: '$\operatorname{tg}\alpha = \frac{\sqrt{2}}{2}$. Kąt **nie wynosi $45^\circ$** (wynosi ok. $35{,}3^\circ$) i **nie zależy od długości krawędzi $a$** – jest identyczny w kostce do gry i w ogromnym kontenerze.'
 ```
 
 ## Ćwiczenie aktywne: Dopasuj właściwy odcinek w podstawie
@@ -326,10 +384,29 @@ questions:
       - text: '$45^\circ$'
         correct: true
       - text: '$30^\circ$'
-        feedback: 'Uważaj: $\operatorname{tg} 30^\circ = \frac{\sqrt{3}}{3}$ wyszłoby przy pomyleniu podstawy trójkątnej z kwadratem i wstawieniu $\frac{a}{2} = 6$ zamiast $r = \frac{1}{3} h_p = 2\sqrt{3}$ (bo $\frac{2\sqrt{3}}{6} = \frac{\sqrt{3}}{3}$).'
+        feedback: 'Uważaj: tangens $\frac{\sqrt{3}}{3}$ powstaje przy pomyleniu podstawy trójkątnej z kwadratem i wstawieniu $\frac{a}{2} = 6$ zamiast $r = 2\sqrt{3}$.'
       - text: '$60^\circ$'
-        feedback: 'Policz uważnie $h_p = \frac{12\sqrt{3}}{2} = 6\sqrt{3}$, a potem $r = \frac{1}{3} h_p = 2\sqrt{3}$. Stąd $\operatorname{tg}\beta = \frac{2\sqrt{3}}{2\sqrt{3}} = 1$.'
-    explanation: 'Wysokość podstawy to $h_p = 6\sqrt{3}$, więc $r = \frac{1}{3} h_p = 2\sqrt{3}$. Ponieważ $H = 2\sqrt{3}$, mamy $\operatorname{tg}\beta = \frac{H}{r} = 1$, czyli $\beta = 45^\circ$.'
+        feedback: 'Dla $a = 12$ mamy $h_p = 6\sqrt{3}$, więc $r = 2\sqrt{3}$. Iloraz $\frac{H}{r}$ wynosi wtedy $1$, a nie $\sqrt{3}$.'
+    explanation: |
+      Wysokość trójkąta równobocznego w podstawie wynosi:
+
+      $$
+      h_p = \frac{12\sqrt{3}}{2} = 6\sqrt{3}
+      $$
+
+      Promień okręgu wpisanego w podstawę stanowi jej jedną trzecią:
+
+      $$
+      r = \frac{1}{3} h_p = 2\sqrt{3}
+      $$
+
+      Dla $H = 2\sqrt{3}$ obliczamy tangens kąta nachylenia ściany bocznej:
+
+      $$
+      \operatorname{tg}\beta = \frac{H}{r} = \frac{2\sqrt{3}}{2\sqrt{3}} = 1
+      $$
+
+      Stąd $\beta = 45^\circ$.
   - question: 'Przekątna sześcianu o krawędzi $a$ tworzy z płaszczyzną ściany bocznej kąt $\gamma$. Ile wynosi $\sin\gamma$?'
     options:
       - text: '$\frac{\sqrt{3}}{3}$'
@@ -337,8 +414,19 @@ questions:
       - text: '$\frac{\sqrt{2}}{2}$'
         feedback: '$\frac{\sqrt{2}}{2}$ to sinus kąta $45^\circ$, jaki przekątna **ściany** tworzy z krawędzią, a nie przekątna całego sześcianu ze ścianą!'
       - text: '$\frac{1}{2}$'
-        feedback: 'Przekątna sześcianu ma długość $D = a\sqrt{3}$, a odcinek prostopadły do ściany bocznej to krawędź $a$. Zatem $\sin\gamma = \frac{a}{a\sqrt{3}} = \frac{\sqrt{3}}{3}$.'
-    explanation: 'W trójkącie prostokątnym zbudowanym z przekątnej sześcianu ($a\sqrt{3}$), przekątnej ściany bocznej ($a\sqrt{2}$) i krawędzi prostopadłej do tej ściany ($a$), naprzeciwko kąta $\gamma$ leży krawędź $a$, więc $\sin\gamma = \frac{a}{a\sqrt{3}} = \frac{\sqrt{3}}{3}$.'
+        feedback: 'Przekątna sześcianu ma długość $D = a\sqrt{3}$, a odcinek prostopadły do ściany bocznej to krawędź $a$, więc $\sin\gamma = \frac{a}{a\sqrt{3}}$.'
+    explanation: |
+      Wyciągamy trójkąt prostokątny zbudowany z przekątnej sześcianu ($a\sqrt{3}$), przekątnej ściany bocznej ($a\sqrt{2}$) i krawędzi prostopadłej do tej ściany ($a$). Naprzeciwko kąta $\gamma$ leży krawędź $a$, więc:
+
+      $$
+      \sin\gamma = \frac{a}{a\sqrt{3}}
+      $$
+
+      Po skróceniu przez $a$ i usunięciu niewymierności z mianownika otrzymujemy:
+
+      $$
+      \sin\gamma = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}
+      $$
   - question: 'Które dwa odcinki tworzą kąt dwuścienny między ścianą boczną a podstawą w ostrosłupie prawidłowym?'
     options:
       - text: 'Wysokość ściany bocznej $h_b$ oraz promień okręgu wpisanego w podstawę $r$'

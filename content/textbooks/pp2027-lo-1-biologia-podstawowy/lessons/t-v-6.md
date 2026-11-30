@@ -196,18 +196,72 @@ p = 1 - \frac{1}{R_0}
 $$
 
 Porównaj dwa przykłady:
-- **Grypa sezonowa**: jeden chory zakaża średnio ok. $2$ osoby ($R_0 \approx 2$). Aby przeciąć łańcuch zakażeń, wystarczy zablokować co najmniej połowę potencjalnych kontaktów:
-  $$p = 1 - \frac{1}{2} = 0{,}5 = 50\%$$
-  (w praktyce dla różnych sezonowych wariantów przyjmuje się ok. $50\text{–}70\%$).
-- **Odra** (jeden z najbardziej zakaźnych wirusów znanych medycynie): jeden chory potrafi zakazić średnio $12\text{–}18$ nieuodpornionych osób! Dla $R_0 = 15$ otrzymujemy:
-  $$p = 1 - \frac{1}{15} = \frac{14}{15} \approx 0{,}933 \approx 93{,}3\%$$
-  Dlatego dla utrzymania odporności populacyjnej przeciw odrze potrzeba ok. **$95\%$ wyszczepialności**. Spadek odsetka zaszczepionych choćby do $85\%$ wystarcza, aby choroba, którą niemal wyeliminowano, wróciła w postaci groźnych ognisk epidemicznych.
+
+```derivation
+title: 'Przykład 1 – Próg odporności populacyjnej dla grypy sezonowej'
+intro: 'Jeden chory na grypę sezonową zakaża średnio ok. $2$ osoby ($R_0 \approx 2$). Obliczamy minimalny próg odporności populacyjnej $p$ potrzebny do przecięcia łańcucha zakażeń.'
+steps:
+  - label: 'Krok 1 – Podstawienie liczby odtwarzania'
+    eq: 'p = 1 - \frac{1}{R_0}'
+    op: 'Podstawiamy $R_0 = 2$'
+    why: 'Aby epidemia wygasła, jeden chory może zakazić średnio mniej niż $1$ osobę. Przy $R_0 = 2$ tylko ułamek $\frac{1}{2}$ kontaktów może trafić na osoby podatne, a pozostałą część trzeba zablokować odpornością.'
+  - label: 'Krok 2 – Obliczenie ułamka populacji'
+    eq: 'p = 1 - \frac{1}{2}'
+    op: 'Odejmujemy ułamek od jedności'
+    why: 'Jedność reprezentuje całą populację ($100\%$). Odjęcie części $\frac{1}{2}$ daje minimalną część społeczeństwa, która musi być uodporniona.'
+  - eq: 'p = 0{,}5'
+    op: 'Zamieniamy ułamek dziesiętny na procenty'
+    why: 'Próg wyszczepialności wyraża się w procentach, dlatego mnożymy wynik dziesiętny przez $100\%$.'
+  - label: 'Krok 3 – Próg w procentach'
+    eq: 'p = 50\%'
+result: 'Aby przeciąć łańcuch zakażeń dla $R_0 \approx 2$, wystarczy zablokować co najmniej **$50\%$** potencjalnych kontaktów (w praktyce dla różnych sezonowych wariantów grypy przyjmuje się ok. $50\text{–}70\%$).'
+```
+
+```derivation
+title: 'Przykład 2 – Próg odporności populacyjnej dla odry'
+intro: 'Odra to jeden z najbardziej zakaźnych wirusów znanych medycynie – jeden chory potrafi zakazić średnio $12\text{–}18$ nieuodpornionych osób. Obliczamy minimalny próg $p$ dla typowej wartości $R_0 = 15$.'
+steps:
+  - label: 'Krok 1 – Podstawienie liczby odtwarzania'
+    eq: 'p = 1 - \frac{1}{R_0}'
+    op: 'Podstawiamy $R_0 = 15$'
+    why: 'Im większa podstawowa liczba odtwarzania $R_0$, tym mniejszy ułamek $\frac{1}{R_0}$ kontaktów może pozostać bez ochrony, więc próg odporności populacyjnej gwałtownie rośnie.'
+  - eq: 'p = 1 - \frac{1}{15}'
+    op: 'Sprowadzamy jedność do wspólnego mianownika $15$'
+    why: 'Zapisujemy $1$ jako $\frac{15}{15}$, aby łatwo odjąć ułamki zwykłe o tym samym mianowniku.'
+  - label: 'Krok 2 – Postać ułamka zwykłego i dziesiętnego'
+    eq: 'p = \frac{14}{15}'
+    op: 'Dzielimy licznik przez mianownik i zaokrąglamy do trzech miejsc po przecinku'
+    why: 'Ułamek $\frac{14}{15}$ ma nieskończone rozwinięcie okresowe $0{,}9333\ldots$; zaokrąglenie do części tysięcznych pozwala zapisać wynik w procentach z dokładnością do $0{,}1$ punktu procentowego.'
+  - eq: 'p \approx 0{,}933'
+    op: 'Zamieniamy ułamek dziesiętny na procenty'
+    why: 'Mnożymy wartość dziesiętną przez $100\%$, czyli przesuwamy przecinek o dwa miejsca w prawo.'
+  - label: 'Krok 3 – Próg w procentach'
+    eq: 'p \approx 93{,}3\%'
+result: 'Dla $R_0 = 15$ próg przekracza $93\%$, dlatego dla utrzymania odporności populacyjnej przeciw odrze potrzeba ok. **$95\%$ wyszczepialności**. Spadek odsetka zaszczepionych choćby do $85\%$ wystarcza, aby choroba, którą niemal wyeliminowano, wróciła w postaci groźnych ognisk epidemicznych.'
+```
 
 ```reveal
 title: 'Oblicz próg odporności populacyjnej: błonica'
 prompt: 'Dla błonicy (ciężkiej choroby bakteryjnej dróg oddechowych) podstawowa liczba odtwarzania wynosi w przybliżeniu $R_0 = 5$. Oblicz za pomocą wzoru $p = 1 - \frac{1}{R_0}$, jaki minimalny odsetek populacji musi być uodporniony, aby zatrzymać rozprzestrzenianie się epidemii.'
 hint: 'Podstaw $R_0 = 5$ do wzoru i zamień otrzymany ułamek dziesiętny na procenty.'
-answer: 'Podstawiamy $R_0 = 5$: $p = 1 - \frac{1}{5} = \frac{4}{5} = 0{,}8 = 80\%$. Aby łańcuch zakażeń błonicą wygasł, uodpornionych musi być co najmniej $80\%$ osób w populacji.'
+steps:
+  - label: 'Krok 1 – Zapisanie wzoru'
+    eq: 'p = 1 - \frac{1}{R_0}'
+    op: 'Podstawiamy $R_0 = 5$'
+    why: 'Podstawowa liczba odtwarzania $R_0$ określa, ile średnio osób zakazi jeden chory w całkowicie podatnej populacji. Dla błonicy przyjmujemy $R_0 = 5$.'
+  - label: 'Krok 2 – Obliczenie ułamka populacji'
+    eq: 'p = 1 - \frac{1}{5}'
+    op: 'Odejmujemy $\frac{1}{5}$ od $1$'
+    why: 'Zapisujemy całą populację jako $1 = \frac{5}{5}$. Po odjęciu części $\frac{1}{5}$, która może pozostać podatna, otrzymujemy minimalną część wymagającą uodpornienia.'
+  - eq: 'p = \frac{4}{5}'
+    op: 'Zamieniamy ułamek zwykły na dziesiętny'
+    why: 'Rozszerzamy ułamek przez $2$ (do $\frac{8}{10}$) albo dzielimy $4$ przez $5$, aby wygodnie przejść do zapisu procentowego.'
+  - eq: 'p = 0{,}8'
+    op: 'Wyrażamy wynik w procentach'
+    why: 'Mnożymy ułamek dziesiętny przez $100\%$, ponieważ próg odporności populacyjnej podaje się jako odsetek całej populacji.'
+  - label: 'Krok 3 – Próg w procentach'
+    eq: 'p = 80\%'
+result: 'Aby łańcuch zakażeń błonicą wygasł, uodpornionych musi być co najmniej **$80\%$ osób w populacji**.'
 ```
 
 ## Jak bada się bezpieczeństwo szczepionek i czym jest NOP?
@@ -279,9 +333,9 @@ questions:
         feedback: Gotowe przeciwciała zawiera surowica odpornościowa (odporność bierna), natomiast szczepionka pobudza odporność czynną.
       - text: Na trwałym wbudowaniu fragmentu genomu wirusa do ludzkiego DNA w jądrze komórkowym.
         feedback: Żadna stosowana szczepionka nie zmienia ludzkiego DNA w jądrze komórkowym.
-  - question: Dlaczego utrzymanie odporności populacyjnej przeciw odrze wymaga ok. 95% osób uodpornionych, podczas gdy dla grypy sezonowej próg ten jest znacznie niższy?
+  - question: 'Dlaczego utrzymanie odporności populacyjnej przeciw odrze wymaga ok. $95\%$ osób uodpornionych, podczas gdy dla grypy sezonowej próg ten jest znacznie niższy?'
     options:
-      - text: Ponieważ wirus odry ma znacznie wyższą zakaźność (R₀ ok. 12–18) niż wirus grypy (R₀ ok. 2), więc łatwiej znajduje kolejną podatną osobę.
+      - text: 'Ponieważ wirus odry ma znacznie wyższą zakaźność ($R_0$ ok. $12\text{–}18$) niż wirus grypy ($R_0$ ok. $2$), więc łatwiej znajduje kolejną podatną osobę.'
         correct: true
       - text: Ponieważ szczepionka przeciw odrze nie wywołuje powstawania komórek pamięci.
         feedback: Przeciwnie – szczepionka przeciw odrze (MMR) należy do najskuteczniejszych szczepionek i daje bardzo trwałą pamięć immunologiczną.

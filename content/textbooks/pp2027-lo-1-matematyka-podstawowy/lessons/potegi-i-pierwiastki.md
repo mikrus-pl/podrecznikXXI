@@ -88,20 +88,52 @@ title: Skąd się biorą potęgi o wykładniku zerowym, ujemnym i ułamkowym?
 steps:
   - icon: 0️⃣
     title: Wykładnik równy zero ($a^0 = 1$)
-    text: 'Spójrz na ciąg malejących potęg dwójki: $2^3 = 8$, $2^2 = 4$, $2^1 = 2$. Przy każdym kroku w dół dzielimy wynik przez $2$. Gdy zejdziemy o jeszcze jeden krok, otrzymamy $2^0 = \frac{2}{2} = 1$. Z prawa dodawania wykładników wynika dokładnie to samo: skoro $a^n \cdot a^0 = a^{n + 0} = a^n$, to liczba $a^0$ musi być równa $1$ (dla każdego $a \neq 0$).'
+    text: |
+      Spójrz na ciąg malejących potęg dwójki: $2^3 = 8$, $2^2 = 4$, $2^1 = 2$. Przy każdym kroku w dół dzielimy wynik przez $2$. Gdy zejdziemy o jeszcze jeden krok, dzielimy $2$ przez $2$ i otrzymujemy $2^0 = 1$.
+
+      Z prawa dodawania wykładników wynika dokładnie to samo: iloczyn $a^n \cdot a^0$ daje $a^{n + 0}$, czyli z powrotem $a^n$. Jedyną liczbą, przez którą można pomnożyć bez zmiany wyniku, jest $1$, więc $a^0 = 1$ (dla każdego $a \neq 0$).
   - icon: ➖
     title: Wykładnik ujemny ($a^{-n} = \frac{1}{a^n}$)
     text: 'Idźmy dalej w dół w tym samym ciągu i wciąż dzielmy przez $2$: $2^{-1} = \frac{1}{2}$, $2^{-2} = \frac{1}{4}$, $2^{-3} = \frac{1}{8}$. Zauważ kluczową rzecz: minus w wykładniku **nie zmienia znaku liczby na ujemny**, lecz **odwraca liczbę**. Zapis $2^{-3}$ daje dodatnią liczbę $\frac{1}{8}$, a nie $-8$.'
   - icon: ½
     title: Wykładnik ułamkowy ($a^{\frac{1}{n}} = \sqrt[n]{a}$)
-    text: 'Czym musi być liczba $9^{\frac{1}{2}}$, skoro chcemy zachować dodawanie wykładników? Pomnóżmy ją przez samą siebie: $9^{\frac{1}{2}} \cdot 9^{\frac{1}{2}} = 9^{\frac{1}{2} + \frac{1}{2}} = 9^1 = 9$. Jedyną dodatnią liczbą, która podniesiona do kwadratu daje $9$, jest $\sqrt{9} = 3$. Dlatego wykładnik $\frac{1}{2}$ oznacza pierwiastek kwadratowy, wykładnik $\frac{1}{3}$ oznacza pierwiastek sześcienny, a ogólnie $a^{\frac{m}{n}} = \sqrt[n]{a^m}$ (dla $a > 0$).'
+    text: 'Czym musi być liczba $9^{\frac{1}{2}}$, skoro chcemy zachować dodawanie wykładników? Gdy pomnożymy ją przez samą siebie, wykładniki dodadzą się do $1$, więc jej kwadrat wynosi $9$. Jedyną dodatnią liczbą, która podniesiona do kwadratu daje $9$, jest $\sqrt{9} = 3$. Dlatego wykładnik $\frac{1}{2}$ oznacza pierwiastek kwadratowy, wykładnik $\frac{1}{3}$ – pierwiastek sześcienny, a ogólnie $a^{\frac{m}{n}} = \sqrt[n]{a^m}$ (dla $a > 0$).'
 done: Teraz te wzory mają pełny sens!
+```
+
+```derivation
+title: 'Wyprowadzenie – Dlaczego $9^{\frac{1}{2}} = \sqrt{9}$?'
+intro: 'Pomnóżmy liczbę $9^{\frac{1}{2}}$ przez samą siebie, korzystając z prawa dodawania wykładników.'
+steps:
+  - label: 'Krok 1 – Kwadrat liczby $9^{\frac{1}{2}}$'
+    eq: '9^{\frac{1}{2}} \cdot 9^{\frac{1}{2}}'
+    op: 'Dodajemy wykładniki przy tej samej podstawie $9$'
+    why: 'Chcemy, aby prawo $a^m \cdot a^n = a^{m + n}$ obowiązywało bez wyjątków także dla wykładników ułamkowych.'
+  - eq: '9^{\frac{1}{2} + \frac{1}{2}}'
+    op: 'Obliczamy sumę ułamków w wykładniku'
+    why: 'Dwie połówki dają całość: $\frac{1}{2} + \frac{1}{2} = 1$.'
+  - eq: '9^1'
+    op: 'Zapisujemy pierwszą potęgę liczby $9$'
+    why: 'Każda liczba do potęgi pierwszej jest równa samej sobie.'
+  - eq: '9'
+result: 'Skoro kwadrat dodatniej liczby $9^{\frac{1}{2}}$ wynosi $9$, to $9^{\frac{1}{2}}$ musi być równe $\sqrt{9}$, czyli $3$.'
 ```
 
 ```callout
 kind: definicja
 title: Zestaw praw działań na potęgach
-text: 'Dla dodatnich podstaw $a, b > 0$ i dowolnych wykładników wymiernych (a także rzeczywistych) $x, y$ obowiązują te same reguły: $$a^x \cdot a^y = a^{x + y} \qquad \frac{a^x}{a^y} = a^{x - y} \qquad (a^x)^y = a^{x \cdot y}$$ $$(a \cdot b)^x = a^x \cdot b^x \qquad \left(\frac{a}{b}\right)^x = \frac{a^x}{b^x}$$ Dzięki zamianie pierwiastków na potęgi o wykładniku ułamkowym możesz liczyć z pierwiastkami dokładnie tak samo jak ze zwykłymi potęgami.'
+text: |
+  Dla dodatnich podstaw $a, b > 0$ i dowolnych wykładników wymiernych (a także rzeczywistych) $x, y$ obowiązują te same reguły:
+
+  $$
+  a^x \cdot a^y = a^{x + y} \qquad \frac{a^x}{a^y} = a^{x - y} \qquad (a^x)^y = a^{x \cdot y}
+  $$
+
+  $$
+  (a \cdot b)^x = a^x \cdot b^x \qquad \left(\frac{a}{b}\right)^x = \frac{a^x}{b^x}
+  $$
+
+  Dzięki zamianie pierwiastków na potęgi o wykładniku ułamkowym możesz liczyć z pierwiastkami dokładnie tak samo jak ze zwykłymi potęgami.
 ```
 
 ## Pierwiastki z liczb ujemnych: kiedy istnieją, a kiedy nie?
@@ -109,7 +141,7 @@ text: 'Dla dodatnich podstaw $a, b > 0$ i dowolnych wykładników wymiernych (a 
 W liceum korzystamy z pierwiastków dowolnego stopnia $n \ge 2$. Tutaj czeka ważna różnica między stopniem **parzystym** a **nieparzystym**:
 
 - **Stopień parzysty** ($\sqrt{a}$, $\sqrt[4]{a}$, $\sqrt[6]{a}$): podniesienie dowolnej liczby rzeczywistej (zarówno dodatniej, jak i ujemnej) do potęgi parzystej daje wynik **nieujemny**. Na przykład $(-2)^2 = 4$ oraz $(-2)^4 = 16$. Dlatego w zbiorze liczb rzeczywistych **nie istnieje** pierwiastek parzystego stopnia z liczby ujemnej (np. $\sqrt{-9}$ nie ma sensu w liczbach rzeczywistych). Dodatkowo sam pierwiastek parzystego stopnia z liczby nieujemnej jest zawsze nieujemny: $\sqrt{9} = 3$, a nie $\pm 3$.
-- **Stopień nieparzysty** ($\sqrt[3]{a}$, $\sqrt[5]{a}$): podniesienie liczby ujemnej do potęgi nieparzystej daje liczbę **ujemną**, bo na przykład $(-2)^3 = (-2) \cdot (-2) \cdot (-2) = -8$. Dlatego pierwiastek stopnia nieparzystego z liczby ujemnej **istnieje** i jest liczbą ujemną:
+- **Stopień nieparzysty** ($\sqrt[3]{a}$, $\sqrt[5]{a}$): podniesienie liczby ujemnej do potęgi nieparzystej daje liczbę **ujemną**, bo na przykład iloczyn $(-2) \cdot (-2) \cdot (-2)$ daje $-8$ (czyli $(-2)^3 = -8$). Dlatego pierwiastek stopnia nieparzystego z liczby ujemnej **istnieje** i jest liczbą ujemną:
 
 $$
 \sqrt[3]{-8} = -2 \qquad \text{oraz} \qquad \sqrt[5]{-32} = -2
@@ -118,33 +150,103 @@ $$
 ```callout
 kind: uwaga
 title: Najczęstszy błąd przy pierwiastkowaniu sumy
-text: 'Pierwiastek z iloczynu równa się iloczynowi pierwiastków ($\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b}$), ale ta reguła **nie działa dla dodawania ani odejmowania**! Sprawdź na prostym przykładzie: $\sqrt{9 + 16} = \sqrt{25} = 5$, podczas gdy $\sqrt{9} + \sqrt{16} = 3 + 4 = 7$. Zawsze najpierw wykonuj dodawanie lub odejmowanie pod pierwiastkiem.'
+text: 'Pierwiastek z iloczynu równa się iloczynowi pierwiastków ($\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b}$), ale ta reguła **nie działa dla dodawania ani odejmowania**! Sprawdź na prostym przykładzie: najpierw dodając pod daszkiem w $\sqrt{9 + 16}$, otrzymujemy $\sqrt{25} = 5$, podczas gdy rozdzielenie $\sqrt{9} + \sqrt{16}$ dałoby $3 + 4 = 7$. Zawsze najpierw wykonuj dodawanie lub odejmowanie pod pierwiastkiem.'
 ```
 
 ## Jak porównywać liczby zapisane potęgami i pierwiastkami?
 
-Gdy chcesz porównać na przykład liczby $4^{30}$ oraz $8^{21}$, nie mnożysz ich na kalkulatorze. Zamiast tego sprowadzasz obie liczby do **wspólnej podstawy** (tutaj $2$) albo do **wspólnego wykładnika**:
+Gdy chcesz porównać na przykład liczby $4^{30}$ oraz $8^{21}$, nie mnożysz ich na kalkulatorze. Zamiast tego sprowadzasz obie liczby do **wspólnej podstawy** (tutaj $2$) albo do **wspólnego wykładnika**.
 
-$$
-4^{30} = (2^2)^{30} = 2^{60} \qquad \text{oraz} \qquad 8^{21} = (2^3)^{21} = 2^{63}
-$$
-
-Teraz porównanie jest natychmiastowe i oczywiste: skoro $2^{60} < 2^{63}$, to $4^{30} < 8^{21}$.
+```derivation
+title: 'Przykład – Porównanie potęg $4^{30}$ oraz $8^{21}$'
+intro: 'Sprowadzimy obie liczby do wspólnej podstawy $2$, korzystając z tego, że $4 = 2^2$ oraz $8 = 2^3$.'
+steps:
+  - label: 'Krok 1 – Zamiana pierwszej liczby ($4^{30}$)'
+    eq: '4^{30} = (2^2)^{30}'
+    op: 'Mnożymy wykładniki według prawa $(a^x)^y = a^{x \cdot y}$'
+    why: 'Potęgowanie potęgi polega na pomnożeniu wykładników: $2 \cdot 30 = 60$.'
+  - eq: '4^{30} = 2^{60}'
+    op: 'Analogicznie zamieniamy drugą liczbę ($8^{21}$) na potęgę dwójki'
+    why: 'Dopiero przy jednakowej podstawie możemy bezpośrednio porównać wykładniki.'
+  - label: 'Krok 2 – Zamiana drugiej liczby ($8^{21}$)'
+    eq: '8^{21} = (2^3)^{21}'
+    op: 'Mnożymy wykładniki: $3 \cdot 21 = 63$'
+    why: 'Ponownie stosujemy prawo potęgowania potęgi $(a^x)^y = a^{x \cdot y}$.'
+  - eq: '8^{21} = 2^{63}'
+    op: 'Porównujemy wykładniki przy wspólnej podstawie $2 > 1$'
+    why: 'Dla podstawy większej od $1$ większy wykładnik daje większą liczbę, a $60 < 63$.'
+  - label: 'Krok 3 – Porównanie'
+    eq: '2^{60} < 2^{63}'
+result: 'Skoro $2^{60} < 2^{63}$, to $4^{30} < 8^{21}$.'
+```
 
 ## Ćwiczenia z rozwiązaniem
 
 ```reveal
 title: 'Zadanie 1: Zamiana na jedną potęgę dwójki'
-prompt: 'Zapisz wyrażenie $\frac{8^2 \cdot \sqrt{2}}{4^{-1}}$ w postaci jednej potęgi liczby $2$.'
+prompt: |
+  Zapisz poniższe wyrażenie w postaci jednej potęgi liczby $2$:
+
+  $$
+  \frac{8^2 \cdot \sqrt{2}}{4^{-1}}
+  $$
 hint: 'Zamień każdą liczbę na potęgę dwójki: $8 = 2^3$, $\sqrt{2} = 2^{\frac{1}{2}}$ oraz $4 = 2^2$.'
-answer: 'Mamy $8^2 = (2^3)^2 = 2^6$, $\sqrt{2} = 2^{\frac{1}{2}}$ oraz $4^{-1} = (2^2)^{-1} = 2^{-2}$. Podstawiamy do ułamka: $$\frac{2^6 \cdot 2^{\frac{1}{2}}}{2^{-2}} = \frac{2^{6 + \frac{1}{2}}}{2^{-2}} = 2^{6{,}5 - (-2)} = 2^{8{,}5} = 2^{\frac{17}{2}}$$. Zwróć uwagę na odejmowanie ujemnego wykładnika w mianowniku: $6{,}5 - (-2) = 8{,}5$.'
+steps:
+  - label: 'Krok 1 – Sprowadzenie wszystkich podstaw do liczby $2$'
+    text: 'Zapisujemy $8 = 2^3$, $\sqrt{2} = 2^{\frac{1}{2}}$ oraz $4 = 2^2$.'
+    eq: '\frac{(2^3)^2 \cdot 2^{\frac{1}{2}}}{(2^2)^{-1}}'
+    op: 'Mnożymy wykładniki w potęgach potęg: $(a^x)^y = a^{x \cdot y}$'
+    why: 'W liczniku dostajemy $3 \cdot 2 = 6$, a w mianowniku $2 \cdot (-1) = -2$.'
+  - eq: '\frac{2^6 \cdot 2^{\frac{1}{2}}}{2^{-2}}'
+    op: 'Dodajemy wykładniki w liczniku: $a^x \cdot a^y = a^{x + y}$'
+    why: 'Mnożymy potęgi o tej samej podstawie $2$, więc sumujemy ich wykładniki: $6 + \frac{1}{2} = \frac{13}{2}$.'
+  - label: 'Krok 2 – Uproszczenie licznika'
+    eq: '\frac{2^{\frac{13}{2}}}{2^{-2}}'
+    op: 'Odejmujemy wykładnik mianownika od wykładnika licznika'
+    why: 'Korzystamy z prawa $\frac{a^x}{a^y} = a^{x - y}$. Uwaga na znak: odejmowanie ujemnego wykładnika $-2$ oznacza dodanie $2$!'
+  - label: 'Krok 3 – Dzielenie potęg'
+    eq: '2^{\frac{13}{2} - (-2)}'
+    op: 'Obliczamy wykładnik: $\frac{13}{2} + 2$'
+    why: 'Zapisujemy $2 = \frac{4}{2}$ i dodajemy ułamki: $\frac{13}{2} + \frac{4}{2} = \frac{17}{2}$.'
+  - eq: '2^{\frac{17}{2}}'
+result: 'Wyrażenie zapisane jako jedna potęga dwójki ma postać $2^{\frac{17}{2}}$ (czyli $2^{8{,}5}$).'
 ```
 
 ```reveal
 title: 'Zadanie 2: Pierwiastek z liczby ujemnej i potęga ułamkowa'
-prompt: 'Oblicz wartość wyrażenia $\sqrt[3]{-27} + 16^{\frac{3}{4}} - \left(\frac{1}{3}\right)^{-2}$.'
+prompt: |
+  Oblicz wartość wyrażenia:
+
+  $$
+  \sqrt[3]{-27} + 16^{\frac{3}{4}} - \left(\frac{1}{3}\right)^{-2}
+  $$
 hint: 'Policz każdy z trzech składników osobno. Pamiętaj, że $16^{\frac{3}{4}} = (\sqrt[4]{16})^3$, co znacznie ułatwia rachunek w pamięci.'
-answer: 'Liczymy po kolei: $\sqrt[3]{-27} = -3$, ponieważ $(-3)^3 = -27$. Dalej $16^{\frac{3}{4}} = (\sqrt[4]{16})^3 = 2^3 = 8$. Trzeci składnik to $\left(\frac{1}{3}\right)^{-2} = 3^2 = 9$. Zbieramy wszystko razem: $-3 + 8 - 9 = -4$.'
+steps:
+  - label: 'Krok 1 – Pierwszy składnik: $\sqrt[3]{-27}$'
+    eq: '\sqrt[3]{-27} = -3'
+    note: 'Pierwiastek stopnia nieparzystego z liczby ujemnej istnieje, bo $(-3)^3 = -27$.'
+    op: 'Obliczamy drugi składnik: $16^{\frac{3}{4}}$'
+    why: 'Każdy składnik sumy możemy policzyć osobno, zanim wykonamy końcowe dodawanie i odejmowanie.'
+  - label: 'Krok 2 – Drugi składnik: $16^{\frac{3}{4}}$'
+    eq: '16^{\frac{3}{4}} = (\sqrt[4]{16})^3'
+    op: 'Wyciągamy najpierw pierwiastek czwartego stopnia z $16$'
+    why: 'Ponieważ $2^4 = 16$, mamy $\sqrt[4]{16} = 2$. Najpierw pierwiastkując, unikamy potęgowania dużej liczby $16^3$.'
+  - eq: '2^3 = 8'
+    op: 'Obliczamy trzeci składnik: $\left(\frac{1}{3}\right)^{-2}$'
+    why: 'Minus w wykładniku odwraca ułamek $\frac{1}{3}$ na $3$.'
+  - label: 'Krok 3 – Trzeci składnik: $\left(\frac{1}{3}\right)^{-2}$'
+    eq: '\left(\frac{1}{3}\right)^{-2} = 3^2'
+    op: 'Podnosimy $3$ do kwadratu'
+    why: 'Otrzymujemy $3^2 = 9$.'
+  - eq: '3^2 = 9'
+    op: 'Podstawiamy wszystkie trzy wyniki do początkowego wyrażenia'
+    why: 'Zastępujemy każdy składnik jego wartością, zachowując znaki dodawania i odejmowania.'
+  - label: 'Krok 4 – Końcowe dodawanie i odejmowanie'
+    eq: '-3 + 8 - 9'
+    op: 'Wykonujemy działania od lewej do prawej'
+    why: 'Najpierw $-3 + 8 = 5$, a potem $5 - 9 = -4$.'
+  - eq: '-4'
+result: 'Wartość całego wyrażenia wynosi $-4$.'
 ```
 
 ## Fiszki i sprawdzenie wiedzy
@@ -166,7 +268,7 @@ questions:
       - text: '$\frac{1}{9}$'
         correct: true
       - text: '$-9$'
-        feedback: 'Minus w wykładniku odwraca podstawę, a nie stawia minusa przed liczbą: $3^{-2} = \frac{1}{3^2} = \frac{1}{9}$.'
+        feedback: 'Minus w wykładniku odwraca podstawę, a nie stawia minusa przed liczbą: najpierw zapisujemy $\frac{1}{3^2}$, co daje $\frac{1}{9}$.'
       - text: '$-6$'
   - question: 'Ile wynosi wartość wyrażenia $8^{\frac{2}{3}}$?'
     options:

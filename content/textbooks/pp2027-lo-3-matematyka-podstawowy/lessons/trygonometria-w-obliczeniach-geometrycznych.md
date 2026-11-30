@@ -28,7 +28,7 @@ Ale zaraz – **dlaczego** ten sam wzór działa zarówno dla kąta ostrego, pro
 Każdy zna podstawowy wzór na pole trójkąta: $P = \frac{1}{2} a \cdot h$, gdzie $h$ to wysokość opuszczona na bok $a$ (lub na jego przedłużenie). Zobacz, jak wyraża się wysokość $h$ przez drugi bok $b$ i kąt $\gamma$ między bokami $a$ i $b$:
 
 - **Gdy kąt $\gamma$ jest ostry ($0^\circ < \gamma < 90^\circ$)**: wysokość $h$ leży wewnątrz trójkąta i z bokiem $b$ tworzy trójkąt prostokątny. Mamy $\frac{h}{b} = \sin\gamma$, czyli $h = b\sin\gamma$.
-- **Gdy kąt $\gamma$ jest prosty ($\gamma = 90^\circ$)**: sam bok $b$ jest wysokością! Zgadza się ze wzorem, bo $\sin 90^\circ = 1$, więc $h = b \cdot 1 = b$, a $P = \frac{1}{2}ab$.
+- **Gdy kąt $\gamma$ jest prosty ($\gamma = 90^\circ$)**: sam bok $b$ jest wysokością! Zgadza się ze wzorem, bo $\sin 90^\circ = 1$, więc $h = b$, a $P = \frac{1}{2}ab$.
 - **Gdy kąt $\gamma$ jest rozwarty ($90^\circ < \gamma < 180^\circ$)**: wysokość $h$ spada na przedłużenie boku $a$ **na zewnątrz** trójkąta! Spójrz na schemat poniżej: w zewnętrznym trójkącie prostokątnym $BDC$ kąt ostry przy wierzchołku $C$ jest **kątem przyległym** do $\gamma$, czyli ma miarę $180^\circ - \gamma$!
 
 ```text
@@ -45,13 +45,24 @@ Każdy zna podstawowy wzór na pole trójkąta: $P = \frac{1}{2} a \cdot h$, gdz
       (spodek wysokosci poza trojkatem)
 ```
 
-Dlatego w tym zewnętrznym trójkącie prostokątnym zachodzi:
-
-$$
-\frac{h}{b} = \sin(180^\circ - \gamma) \implies h = b\sin(180^\circ - \gamma)
-$$
-
-A z poprzedniej lekcji wiesz już, że dla kątów przyległych $\sin(180^\circ - \gamma) = \sin\gamma$! Wysokość wynosi więc **dokładnie $h = b\sin\gamma$** także dla kąta rozwartego! To dlatego jeden wspólny wzór działa bez żadnych wyjątków dla każdego kąta $\gamma \in (0^\circ; 180^\circ)$.
+```derivation
+title: 'Wyprowadzenie wysokości i pola dla trójkąta rozwartokątnego'
+intro: 'W zewnętrznym trójkącie prostokątnym $BDC$ kąt ostry przy wierzchołku $C$ wynosi $180^\circ - \gamma$, przyprostokątna naprzeciwko to wysokość $h$, a przeciwprostokątna to bok $b$.'
+steps:
+  - label: 'Krok 1 – Sinus kąta ostrego w trójkącie $BDC$'
+    eq: '\frac{h}{b} = \sin(180^\circ - \gamma)'
+    op: 'Mnożymy obie strony przez $b$'
+    why: 'Chcemy wyznaczyć wysokość $h$ wyrażoną przez bok $b$ i kąt.'
+  - eq: 'h = b\sin(180^\circ - \gamma)'
+    op: 'Stosujemy wzór redukcyjny $\sin(180^\circ - \gamma) = \sin\gamma$'
+    why: 'Kąty przyległe $\gamma$ oraz $180^\circ - \gamma$ mają dokładnie tę samą wartość sinusa.'
+  - eq: 'h = b\sin\gamma'
+    op: 'Podstawiamy $h = b\sin\gamma$ do wzoru $P = \frac{1}{2} a \cdot h$'
+    why: 'Otrzymujemy gotowy wzór na pole bez konieczności mierzenia wysokości poza figurą.'
+  - label: 'Krok 2 – Wzór na pole trójkąta'
+    eq: 'P = \frac{1}{2} a b \sin\gamma'
+result: 'Jeden wspólny wzór **$P = \frac{1}{2} a b \sin\gamma$** działa bez żadnych wyjątków dla każdego kąta $\gamma \in (0^\circ; 180^\circ)$.'
+```
 
 A skąd się bierze wzór na pole **równoległoboku** o bokach $a, b$ i kącie $\alpha$ między nimi? Przekątna dzieli równoległobok na **dwa przystające trójkąty** o bokach $a, b$ i kącie $\alpha$. Stąd:
 
@@ -67,29 +78,50 @@ title: Trygonometryczne wzory na pola figur
 text: 'Dla dowolnego kąta $\gamma \in (0^\circ; 180^\circ)$ między bokami o długościach $a$ i $b$: pole **trójkąta** wynosi $P = \frac{1}{2} a b \sin\gamma$, pole **równoległoboku** wynosi $P = a b \sin\alpha$, a pole **rombu** o boku $a$ i kącie wewnętrznym $\alpha$ wynosi $P = a^2 \sin\alpha$.'
 ```
 
-Wróćmy do naszego geodety z początku lekcji ($a = 40\text{ m}$, $b = 30\text{ m}$, $\gamma = 120^\circ$):
-
-$$
-P = \frac{1}{2} \cdot 40 \cdot 30 \cdot \sin 120^\circ = 600 \cdot \frac{\sqrt{3}}{2} = 300\sqrt{3}\text{ m}^2 \approx 519{,}6\text{ m}^2
-$$
-
-Bez wchodzenia do rzeki, w dwie linijki rachunków!
+```derivation
+title: 'Sprawdźmy to na liczbach: pole działki geodety'
+intro: 'Wracamy do trójkątnej działki z początku lekcji: $a = 40\text{ m}$, $b = 30\text{ m}$ oraz kąt między nimi $\gamma = 120^\circ$.'
+steps:
+  - label: 'Podstawienie danych do wzoru na pole trójkąta'
+    eq: 'P = \frac{1}{2} \cdot 40 \cdot 30 \cdot \sin 120^\circ'
+    op: 'Obliczamy $\frac{1}{2} \cdot 40 \cdot 30 = 600$ i wstawiamy $\sin 120^\circ = \frac{\sqrt{3}}{2}$'
+    why: 'Z wzoru redukcyjnego dla kąta przyległego $180^\circ - 60^\circ$ mamy $\sin 120^\circ = \sin 60^\circ$, czyli $\frac{\sqrt{3}}{2}$.'
+  - eq: 'P = 600 \cdot \frac{\sqrt{3}}{2}'
+    op: 'Skracamy $600$ przez $2$'
+    why: 'Otrzymujemy dokładny wynik z pierwiastkiem.'
+  - eq: 'P = 300\sqrt{3}\text{ m}^2'
+    op: 'Wyznaczamy przybliżenie dziesiętne ($\sqrt{3} \approx 1{,}732$)'
+    why: 'W praktyce geodezyjnej przydaje się przybliżenie wyrażone w metrach kwadratowych.'
+  - eq: 'P \approx 519{,}6\text{ m}^2'
+result: 'Pole działki wynosi dokładnie **$300\sqrt{3}\text{ m}^2$** (około **$519{,}6\text{ m}^2$**) – bez wchodzenia z miarką do rzeki!'
+```
 
 ## Skąd się bierze jedynka trygonometryczna i gdzie czyha pułapka znaku?
 
 Często w zadaniu nie znasz miary kąta w stopniach, ale znasz wartość **jednej** funkcji trygonometrycznej (na przykład wiesz, że $\sin\alpha = \frac{5}{13}$), a potrzebujesz dwóch pozostałych ($\cos\alpha$ i $\operatorname{tg}\alpha$). Do gry wchodzą dwie podstawowe **tożsamości trygonometryczne** – sprawdźmy, dlaczego działają one również dla kątów rozwartych!
 
-W układzie współrzędnych dla dowolnego punktu $P = (x, y)$ na ramieniu kąta $\alpha \in [0^\circ; 180^\circ]$ w odległości $r = \sqrt{x^2 + y^2} > 0$ zachodzi z twierdzenia Pitagorasa $x^2 + y^2 = r^2$ (nawet gdy $x < 0$, bo kwadrat liczby ujemnej i tak jest dodatni!). Podzielmy to równanie przez $r^2$:
-
-$$
-\sin^2\alpha + \cos^2\alpha = \left(\frac{y}{r}\right)^2 + \left(\frac{x}{r}\right)^2 = \frac{y^2 + x^2}{r^2} = \frac{r^2}{r^2} = 1
-$$
-
-Podobnie druga tożsamość (dla $\alpha \neq 90^\circ$, gdzie $\cos\alpha \neq 0$) powstaje ze skrócenia $r$:
-
-$$
-\frac{\sin\alpha}{\cos\alpha} = \frac{\frac{y}{r}}{\frac{x}{r}} = \frac{y}{x} = \operatorname{tg}\alpha
-$$
+```derivation
+title: 'Wyprowadzenie jedynki trygonometrycznej oraz wzoru na tangens dla α ∈ [0°; 180°]'
+intro: 'Dla dowolnego punktu $P = (x, y)$ na ramieniu kąta $\alpha \in [0^\circ; 180^\circ]$ w odległości $r = \sqrt{x^2 + y^2} > 0$ zachodzi z twierdzenia Pitagorasa $x^2 + y^2 = r^2$ (nawet gdy $x < 0$, bo kwadrat liczby ujemnej jest dodatni).'
+steps:
+  - label: 'Tożsamość 1 – Jedynka trygonometryczna'
+    text: 'Zapisujemy sumę $\sin^2\alpha + \cos^2\alpha$ za pomocą definicji $\sin\alpha = \frac{y}{r}$ i $\cos\alpha = \frac{x}{r}$:'
+    eq: '\sin^2\alpha + \cos^2\alpha = \left(\frac{y}{r}\right)^2 + \left(\frac{x}{r}\right)^2'
+    op: 'Podnosimy ułamki do kwadratu i dodajemy na wspólnej kresce ułamkowej'
+    why: 'Oba ułamki mają ten sam mianownik $r^2 > 0$.'
+  - eq: '\sin^2\alpha + \cos^2\alpha = \frac{y^2 + x^2}{r^2}'
+    op: 'Podstawiamy $y^2 + x^2 = r^2$ z twierdzenia Pitagorasa'
+    why: 'Odległość $r$ z definicji spełnia $r^2 = x^2 + y^2$ zarówno w I, jak i w II ćwiartce.'
+  - eq: '\sin^2\alpha + \cos^2\alpha = \frac{r^2}{r^2} = 1'
+    op: 'Przechodzimy do drugiej tożsamości: ilorazu $\frac{\sin\alpha}{\cos\alpha}$ dla $\alpha \neq 90^\circ$'
+    why: 'Gdy $\alpha \neq 90^\circ$, mamy $x \neq 0$, więc $\cos\alpha \neq 0$ i możemy podzielić sinus przez cosinus.'
+  - label: 'Tożsamość 2 – Związek tangensa z sinusem i cosinusem'
+    eq: '\frac{\sin\alpha}{\cos\alpha} = \frac{\frac{y}{r}}{\frac{x}{r}}'
+    op: 'Skracamy wspólny mianownik $r > 0$'
+    why: 'Dzielenie przez ułamek $\frac{x}{r}$ to mnożenie przez $\frac{r}{x}$, dzięki czemu $r$ znika.'
+  - eq: '\frac{\sin\alpha}{\cos\alpha} = \frac{y}{x} = \operatorname{tg}\alpha'
+result: 'Obie tożsamości – **$\sin^2\alpha + \cos^2\alpha = 1$** oraz **$\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$** (dla $\alpha \neq 90^\circ$) – obowiązują w całym przedziale $[0^\circ; 180^\circ]$.'
+```
 
 W klasie III pojawia się jednak **kluczowa pułapka**, której nie było w trójkącie prostokątnym! Gdy znasz $\sin\alpha$ i wyliczasz z jedynki trygonometrycznej na przykład $\cos^2\alpha = \frac{144}{169}$, to równanie kwadratowe ma **DWA** rozwiązania:
 
@@ -125,36 +157,54 @@ done: Z tą procedurą nie zgubisz żadnego znaku!
 
 ## Przykłady rozwiązane krok po kroku
 
-### Przykład 1: Wyznaczanie funkcji dla kąta rozwartego
+```derivation
+title: 'Przykład 1: Wyznaczanie funkcji dla kąta rozwartego'
+intro: 'Kąt $\alpha$ jest rozwarty i $\sin\alpha = \frac{5}{13}$. Oblicz $\cos\alpha$ oraz $\operatorname{tg}\alpha$.'
+steps:
+  - label: 'Krok 1 – Ustalenie znaków i podstawienie do jedynki trygonometrycznej'
+    text: 'Ponieważ kąt $\alpha$ jest rozwarty ($90^\circ < \alpha < 180^\circ$), wiemy od razu, że $\cos\alpha < 0$ i $\operatorname{tg}\alpha < 0$. Podstawiamy $\sin\alpha = \frac{5}{13}$:'
+    eq: '\left(\frac{5}{13}\right)^2 + \cos^2\alpha = 1'
+    op: 'Podnosimy ułamek do kwadratu'
+    why: 'Obliczamy $\frac{5^2}{13^2} = \frac{25}{169}$.'
+  - eq: '\frac{25}{169} + \cos^2\alpha = 1'
+    op: 'Odejmujemy $\frac{25}{169}$ od obu stron'
+    why: 'Zapisujemy $1$ jako $\frac{169}{169}$, aby odjąć ułamki o wspólnym mianowniku.'
+  - eq: '\cos^2\alpha = 1 - \frac{25}{169} = \frac{144}{169}'
+    op: 'Wyciągamy pierwiastek i wybieramy znak minus (II ćwiartka)'
+    why: 'Dla kąta rozwartego cosinus jest zawsze ujemny – pominięcie minusa to najczęstsza pułapka w tym zadaniu.'
+  - label: 'Krok 2 – Wartość cosinusa'
+    eq: '\cos\alpha = -\sqrt{\frac{144}{169}} = -\frac{12}{13}'
+    op: 'Obliczamy tangens ze wzoru $\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$'
+    why: 'Znamy już zarówno sinus, jak i cosinus (który jest niezerowy).'
+  - label: 'Krok 3 – Wartość tangensa'
+    eq: '\operatorname{tg}\alpha = \frac{\frac{5}{13}}{-\frac{12}{13}}'
+    op: 'Zamieniamy dzielenie ułamków na mnożenie przez odwrotność'
+    why: 'Mianowniki $13$ skracają się, a znak ilorazu pozostaje ujemny.'
+  - eq: '\operatorname{tg}\alpha = \frac{5}{13} \cdot \left(-\frac{13}{12}\right) = -\frac{5}{12}'
+result: 'Dla rozwartego kąta $\alpha$ otrzymujemy **$\cos\alpha = -\frac{12}{13}$** oraz **$\operatorname{tg}\alpha = -\frac{5}{12}$**.'
+```
 
-Kąt $\alpha$ jest rozwarty i $\sin\alpha = \frac{5}{13}$. Oblicz $\cos\alpha$ oraz $\operatorname{tg}\alpha$.
-
-1. Ponieważ kąt $\alpha$ jest rozwarty ($90^\circ < \alpha < 180^\circ$), wiemy od razu, że $\cos\alpha < 0$ i $\operatorname{tg}\alpha < 0$.
-2. Podstawiamy $\sin\alpha = \frac{5}{13}$ do jedynki trygonometrycznej:
-   $$
-   \left(\frac{5}{13}\right)^2 + \cos^2\alpha = 1 \implies \frac{25}{169} + \cos^2\alpha = 1 \implies \cos^2\alpha = 1 - \frac{25}{169} = \frac{144}{169}
-   $$
-3. Wyciągamy pierwiastek i wybieramy **znak minus** (II ćwiartka):
-   $$
-   \cos\alpha = -\sqrt{\frac{144}{169}} = -\frac{12}{13}
-   $$
-4. Obliczamy tangens ze wzoru $\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$:
-   $$
-   \operatorname{tg}\alpha = \frac{\frac{5}{13}}{-\frac{12}{13}} = \frac{5}{13} \cdot \left(-\frac{13}{12}\right) = -\frac{5}{12}
-   $$
-
-### Przykład 2: Pole i wysokość rombu z kątem rozwartym
-
-Bok rombu ma długość $a = 8\text{ cm}$, a jeden z jego kątów wewnętrznych ma miarę $150^\circ$. Oblicz pole oraz wysokość tego rombu.
-
-1. Obliczamy pole ze wzoru $P = a^2\sin\alpha$:
-   $$
-   P = 8^2 \cdot \sin 150^\circ = 64 \cdot \sin(180^\circ - 30^\circ) = 64 \cdot \sin 30^\circ = 64 \cdot \frac{1}{2} = 32\text{ cm}^2
-   $$
-2. Pole rombu można też zapisać klasycznie jako $P = a \cdot h$, skąd natychmiast wyznaczamy wysokość:
-   $$
-   32 = 8 \cdot h \implies h = 4\text{ cm}
-   $$
+```derivation
+title: 'Przykład 2: Pole i wysokość rombu z kątem rozwartym'
+intro: 'Bok rombu ma długość $a = 8\text{ cm}$, a jeden z jego kątów wewnętrznych ma miarę $150^\circ$. Oblicz pole oraz wysokość tego rombu.'
+steps:
+  - label: 'Krok 1 – Pole rombu ze wzoru $P = a^2\sin\alpha$'
+    eq: 'P = 8^2 \cdot \sin 150^\circ'
+    op: 'Podnosimy $8$ do kwadratu i redukujemy $\sin 150^\circ$'
+    why: 'Z wzoru dla kątów przyległych mamy $\sin 150^\circ = \sin(180^\circ - 30^\circ) = \sin 30^\circ$.'
+  - eq: 'P = 64 \cdot \sin 30^\circ'
+    op: 'Podstawiamy $\sin 30^\circ = \frac{1}{2}$'
+    why: 'Otrzymujemy bezpośrednią wartość pola rombu.'
+  - eq: 'P = 64 \cdot \frac{1}{2} = 32\text{ cm}^2'
+    op: 'Wyznaczamy wysokość $h$ z klasycznego wzoru $P = a \cdot h$'
+    why: 'Znamy już pole $P = 32\text{ cm}^2$ oraz długość boku $a = 8\text{ cm}$.'
+  - label: 'Krok 2 – Wyznaczenie wysokości $h$'
+    eq: '32 = 8 \cdot h'
+    op: 'Dzielimy obie strony przez $8$'
+    why: 'Wyznaczamy długość wysokości rombu.'
+  - eq: 'h = 4\text{ cm}'
+result: 'Pole rombu wynosi **$32\text{ cm}^2$**, a jego wysokość **$h = 4\text{ cm}$**.'
+```
 
 ## Pomost do geometrii analitycznej: dlaczego a = tg α?
 
@@ -162,11 +212,20 @@ W kolejnych lekcjach zajmiesz się prostymi w układzie współrzędnych zapisan
 
 Oznaczmy przez $\alpha \in [0^\circ; 180^\circ)$ kąt nachylenia prostej $y = ax + b$ do **dodatniej półosi $OX$** (mierzony przeciwnie do ruchu wskazówek zegara, od osi $OX$ w stronę górnej części prostej; dla prostych poziomych przyjmujemy $\alpha = 0^\circ$, dlatego nie dopisujemy już kąta $180^\circ$, który daje dokładnie tę samą prostą poziomą).
 
-**Skąd bierze się równość $a = \operatorname{tg}\alpha$ również dla kąta rozwartego?** Przesuńmy prostą $y = ax + b$ równolegle tak, aby przechodziła przez początek układu $(0, 0)$ – otrzymamy prostą $y = ax$ o dokładnie tym samym nachyleniu i tym samym kącie $\alpha$. Jeśli wybierzemy na niej dowolny punkt $P = (x, y)$ leżący **nad osią $OX$** ($y > 0$), to $P$ leży dokładnie na drugim ramieniu kąta $\alpha$ w naszym układzie definicyjnym, a jego skok od początku układu wynosi $\Delta x = x$ i $\Delta y = y$! Stąd:
-
-$$
-a = \frac{\Delta y}{\Delta x} = \frac{y}{x} = \operatorname{tg}\alpha \qquad (\alpha \neq 90^\circ)
-$$
+```derivation
+title: 'Skąd bierze się równość a = tg α również dla kąta rozwartego?'
+intro: 'Przesuwamy prostą $y = ax + b$ równolegle do początku układu, otrzymując $y = ax$ o tym samym kącie nachylenia $\alpha$. Wybieramy na niej dowolny punkt $P = (x, y)$ leżący nad osią $OX$ ($y > 0$).'
+steps:
+  - label: 'Współczynnik kierunkowy prostej przechodzącej przez $(0, 0)$ i $P = (x, y)$'
+    eq: 'a = \frac{\Delta y}{\Delta x} = \frac{y - 0}{x - 0}'
+    op: 'Upraszczamy iloraz (dla $\alpha \neq 90^\circ$, czyli $x \neq 0$)'
+    why: 'Skok od początku układu $(0, 0)$ do punktu $P = (x, y)$ ma przyrosty $\Delta x = x$ oraz $\Delta y = y$.'
+  - eq: 'a = \frac{y}{x}'
+    op: 'Rozpoznajemy definicję tangensa kąta $\alpha$'
+    why: 'Ponieważ punkt $P$ leży na drugim ramieniu kąta $\alpha$ nad osią $OX$, iloraz $\frac{y}{x}$ jest z definicji równy $\operatorname{tg}\alpha$ – zarówno dla kąta ostrego, jak i rozwartego!'
+  - eq: 'a = \operatorname{tg}\alpha'
+result: 'Dla każdej prostej niepionowej zachodzi **$a = \operatorname{tg}\alpha$**.'
+```
 
 Sprawdź, jak cudownie zgadzają się tu znaki z obu działów matematyki!
 - Gdy prosta **rośnie** ($a > 0$), punkt $P$ leży w I ćwiartce ($x > 0, y > 0$), więc kąt nachylenia $\alpha$ jest **ostry** ($0^\circ < \alpha < 90^\circ$) i $\operatorname{tg}\alpha > 0$.
@@ -174,10 +233,21 @@ Sprawdź, jak cudownie zgadzają się tu znaki z obu działów matematyki!
 - Gdy prosta **opada** ($a < 0$), punkt $P$ z $y > 0$ leży w II ćwiartce ($x < 0, y > 0$), więc kąt nachylenia $\alpha$ jest **rozwarty** ($90^\circ < \alpha < 180^\circ$) i $\operatorname{tg}\alpha < 0$!
 - A gdy prosta jest **pionowa** ($\alpha = 90^\circ$)? Wtedy $\operatorname{tg} 90^\circ$ **nie istnieje** – i dokładnie dlatego prostej pionowej nie da się zapisać wzorem $y = ax + b$!
 
-**Przykład 3**: Jaki jest wzór prostej przechodzącej przez punkt $(0, 5)$ i nachylonej do dodatniej półosi $OX$ pod kątem $\alpha = 120^\circ$?
-- Współczynnik kierunkowy: $a = \operatorname{tg} 120^\circ = -\operatorname{tg} 60^\circ = -\sqrt{3}$.
-- Wyraz wolny z punktu $(0, 5)$: $b = 5$.
-- Równanie prostej: $y = -\sqrt{3}\,x + 5$.
+```derivation
+title: 'Przykład 3: Równanie prostej nachylonej pod kątem rozwartym'
+intro: 'Wyznacz wzór prostej przechodzącej przez punkt $(0, 5)$ i nachylonej do dodatniej półosi $OX$ pod kątem $\alpha = 120^\circ$.'
+steps:
+  - label: 'Krok 1 – Współczynnik kierunkowy ze wzoru $a = \operatorname{tg}\alpha$'
+    eq: 'a = \operatorname{tg} 120^\circ'
+    op: 'Redukujemy kąt $120^\circ = 180^\circ - 60^\circ$'
+    why: 'Tangens kąta rozwartego jest ujemny, więc $\operatorname{tg} 120^\circ = -\operatorname{tg} 60^\circ$.'
+  - eq: 'a = -\operatorname{tg} 60^\circ = -\sqrt{3}'
+    op: 'Odczytujemy wyraz wolny $b$ z punktu $(0, 5)$'
+    why: 'Punkt $(0, 5)$ leży na osi $OY$, więc jego druga współrzędna od razu wyznacza $b = 5$.'
+  - label: 'Krok 2 – Zapisanie równania prostej'
+    eq: 'y = -\sqrt{3}\,x + 5'
+result: 'Szukana prosta ma równanie **$y = -\sqrt{3}\,x + 5$**.'
+```
 
 ## Fiszki i zadania do samodzielnego rozwiązania
 
@@ -188,28 +258,96 @@ cards:
   - { front: 'Pole równoległoboku i rombu z kątem $\alpha$', back: 'Równoległobok: $P = a b \sin\alpha$. Romb o boku $a$: $P = a^2 \sin\alpha$.' }
   - { front: 'Jedynka trygonometryczna dla $\alpha \in [0^\circ; 180^\circ]$', back: '$\sin^2\alpha + \cos^2\alpha = 1$ (prawdziwa dla każdego kąta, także rozwartego!)' }
   - { front: 'Związek tangensa z sinusem i cosinusem', back: '$\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$ (dla $\alpha \neq 90^\circ$)' }
-  - { front: 'Związek współczynnika kierunkowego prostej $y = ax + b$ z kątem nachylenia $\alpha$', back: '$a = \operatorname{tg}\alpha$ (kąt ostry $\implies a > 0$, kąt rozwarty $\implies a < 0$)' }
+  - { front: 'Związek współczynnika kierunkowego prostej $y = ax + b$ z kątem nachylenia $\alpha$', back: '$a = \operatorname{tg}\alpha$ (kąt ostry daje $a > 0$, kąt rozwarty daje $a < 0$)' }
 ```
 
 ```reveal
 title: 'Zadanie 1: Wyznaczanie sinusa i cosinusa z ujemnego tangensa'
 prompt: 'Kąt $\alpha$ jest rozwarty i spełnia warunek $\operatorname{tg}\alpha = -\frac{4}{3}$. Oblicz $\sin\alpha$ oraz $\cos\alpha$.'
 hint: 'Możesz rozwiązać układ równań $\frac{\sin\alpha}{\cos\alpha} = -\frac{4}{3}$ oraz $\sin^2\alpha + \cos^2\alpha = 1$ (pamiętając, że w II ćwiartce $\cos\alpha < 0$ i $\sin\alpha > 0$) – albo skorzystać sprytnie z definicji punktu $P = (-3, 4)$ w II ćwiartce!'
-answer: '**Metoda 1 (układ z jedynką):** Z $\frac{\sin\alpha}{\cos\alpha} = -\frac{4}{3}$ wyznaczamy $\sin\alpha = -\frac{4}{3}\cos\alpha$ i wstawiamy do jedynki: $\left(-\frac{4}{3}\cos\alpha\right)^2 + \cos^2\alpha = 1 \implies \frac{16}{9}\cos^2\alpha + \frac{9}{9}\cos^2\alpha = 1 \implies \frac{25}{9}\cos^2\alpha = 1 \implies \cos^2\alpha = \frac{9}{25}$. Ponieważ kąt $\alpha$ jest rozwarty ($\cos\alpha < 0$), mamy $\cos\alpha = -\frac{3}{5}$. Stąd $\sin\alpha = -\frac{4}{3} \cdot \left(-\frac{3}{5}\right) = \frac{4}{5}$. **Metoda 2 (z definicji):** Ponieważ kąt $\alpha \in (90^\circ; 180^\circ)$ leży nad osią $OX$, wybieramy punkt w II ćwiartce ($y > 0, x < 0$), czyli $P = (-3, 4)$ (a nie $(3, -4)$ z IV ćwiartki!), dla którego $\frac{y}{x} = -\frac{4}{3}$. Jego odległość od środka wynosi $r = \sqrt{(-3)^2 + 4^2} = 5$, skąd od razu $\sin\alpha = \frac{4}{5}$ i $\cos\alpha = -\frac{3}{5}$.'
+steps:
+  - label: 'Metoda 1 (układ z jedynką) – Wyznaczenie $\sin\alpha$ przez $\cos\alpha$'
+    text: 'Ze wzoru $\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$ otrzymujemy:'
+    eq: '\frac{\sin\alpha}{\cos\alpha} = -\frac{4}{3}'
+    op: 'Mnożymy obie strony przez $\cos\alpha$'
+    why: 'Wyrażamy $\sin\alpha$ przez $\cos\alpha$, aby móc podstawić je do jedynki trygonometrycznej.'
+  - eq: '\sin\alpha = -\frac{4}{3}\cos\alpha'
+    op: 'Podstawiamy do jedynki trygonometrycznej $\sin^2\alpha + \cos^2\alpha = 1$'
+    why: 'Otrzymujemy równanie z jedną niewiadomą $\cos^2\alpha$.'
+  - eq: '\left(-\frac{4}{3}\cos\alpha\right)^2 + \cos^2\alpha = 1'
+    op: 'Podnosimy do kwadratu i sprowadzamy do wspólnego mianownika $9$'
+    why: 'Mamy $\left(-\frac{4}{3}\right)^2 = \frac{16}{9}$, a $\cos^2\alpha = \frac{9}{9}\cos^2\alpha$.'
+  - eq: '\frac{16}{9}\cos^2\alpha + \frac{9}{9}\cos^2\alpha = 1'
+    op: 'Dodajemy wyrazy podobne po lewej stronie'
+    why: 'Sumujemy liczniki $16 + 9 = 25$.'
+  - eq: '\frac{25}{9}\cos^2\alpha = 1'
+    op: 'Mnożymy obie strony przez $\frac{9}{25}$'
+    why: 'Wyizolowujemy $\cos^2\alpha$.'
+  - eq: '\cos^2\alpha = \frac{9}{25}'
+    op: 'Wyciągamy pierwiastek ze znakiem minus (kąt rozwarty!)'
+    why: 'W II ćwiartce zachodzi $\cos\alpha < 0$, więc odrzucamy dodatni pierwiastek.'
+  - eq: '\cos\alpha = -\frac{3}{5}'
+    op: 'Wstawiamy $\cos\alpha = -\frac{3}{5}$ do wzoru $\sin\alpha = -\frac{4}{3}\cos\alpha$'
+    why: 'Obliczamy drugą szukaną funkcję – dwa minusy dadzą plus, co zgadza się ze znakiem sinusa w II ćwiartce.'
+  - eq: '\sin\alpha = -\frac{4}{3} \cdot \left(-\frac{3}{5}\right) = \frac{4}{5}'
+    op: 'Zobaczmy dla porównania szybką Metodę 2 (z definicji punktu w II ćwiartce)'
+    why: 'Dla kąta rozwartego ($x < 0, y > 0$) łatwo dobrać punkt $P = (-3, 4)$ spełniający $\frac{y}{x} = -\frac{4}{3}$ (a nie $(3, -4)$ z IV ćwiartki!).'
+  - label: 'Metoda 2 (alternatywna) – Punkt $P = (-3, 4)$ w II ćwiartce'
+    eq: 'r = \sqrt{(-3)^2 + 4^2} = \sqrt{25} = 5'
+    note: 'Stąd od razu z definicji: $\sin\alpha = \frac{y}{r} = \frac{4}{5}$ oraz $\cos\alpha = \frac{x}{r} = -\frac{3}{5}$.'
+result: 'Dla rozwartego kąta $\alpha$ mamy **$\sin\alpha = \frac{4}{5}$** oraz **$\cos\alpha = -\frac{3}{5}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Kąty równoległoboku wyznaczone z pola'
 prompt: 'Boki równoległoboku mają długości $6\text{ cm}$ i $10\text{ cm}$, a jego pole jest równe $30\sqrt{3}\text{ cm}^2$. Wyznacz miary wszystkich kątów wewnętrznych tego równoległoboku.'
 hint: 'Wstaw dane do wzoru $P = a b \sin\alpha$, aby obliczyć $\sin\alpha$. Pamiętaj, że w przedziale $(0^\circ; 180^\circ)$ sinus przyjmuje tę samą dodatnią wartość dla dwóch kątów przyległych – i dokładnie one są sąsiednimi kątami równoległoboku!'
-answer: 'Ze wzoru $P = a b \sin\alpha$ otrzymujemy: $30\sqrt{3} = 6 \cdot 10 \cdot \sin\alpha \implies 60\sin\alpha = 30\sqrt{3} \implies \sin\alpha = \frac{30\sqrt{3}}{60} = \frac{\sqrt{3}}{2}$. W przedziale $(0^\circ; 180^\circ)$ równanie $\sin\alpha = \frac{\sqrt{3}}{2}$ spełniają dwa kąty przyległe: $\alpha = 60^\circ$ oraz $\beta = 180^\circ - 60^\circ = 120^\circ$. Kąty wewnętrzne tego równoległoboku mają zatem miary $60^\circ, 120^\circ, 60^\circ, 120^\circ$.'
+steps:
+  - label: 'Krok 1 – Podstawienie danych do wzoru $P = a b \sin\alpha$'
+    eq: '30\sqrt{3} = 6 \cdot 10 \cdot \sin\alpha'
+    op: 'Mnożymy $6 \cdot 10 = 60$'
+    why: 'Upraszczamy współczynnik przy $\sin\alpha$.'
+  - eq: '60\sin\alpha = 30\sqrt{3}'
+    op: 'Dzielimy obie strony równania przez $60$'
+    why: 'Wyznaczamy dokładną wartość $\sin\alpha$.'
+  - eq: '\sin\alpha = \frac{30\sqrt{3}}{60} = \frac{\sqrt{3}}{2}'
+    op: 'Odczytujemy oba rozwiązania w przedziale $(0^\circ; 180^\circ)$'
+    why: 'W równoległoboku dwa sąsiednie kąty sumują się do $180^\circ$ (są przyległe) i mają ten sam sinus.'
+  - label: 'Krok 2 – Wyznaczenie miar kątów wewnętrznych'
+    eq: '\alpha = 60^\circ'
+    op: 'Obliczamy sąsiedni kąt rozwarty $\beta$'
+    why: 'Suma kątów przy jednym boku równoległoboku wynosi $180^\circ$.'
+  - eq: '\beta = 180^\circ - 60^\circ = 120^\circ'
+result: 'Kąty wewnętrzne tego równoległoboku mają miary **$60^\circ, 120^\circ, 60^\circ, 120^\circ$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Trapez równoramienny z kątem rozwartym'
 prompt: 'W trapezie równoramiennym podstawy mają długości $a = 12\text{ cm}$ i $b = 6\text{ cm}$, a kąt rozwarty przy krótszej podstawie ma miarę $135^\circ$. Oblicz pole tego trapezu.'
 hint: 'Suma kątów przy jednym ramieniu trapezu wynosi $180^\circ$, więc najpierw znajdź kąt ostry przy dłuższej podstawie. Następnie opuść wysokości z końców krótszej podstawy i wyznacz wysokość $h$ z trójkąta prostokątnego.'
-answer: 'Kąt ostry przy dłuższej podstawie wynosi $180^\circ - 135^\circ = 45^\circ$. Po opuszczeniu dwóch wysokości z końców krótszej podstawy na dłuższą podstawę odcinamy po obu stronach przystające trójkąty prostokątne o podstawie przy ramieniu długości $\frac{12 - 6}{2} = 3\text{ cm}$. W tym trójkącie $\operatorname{tg} 45^\circ = \frac{h}{3}$, a ponieważ $\operatorname{tg} 45^\circ = 1$, otrzymujemy $h = 3\text{ cm}$. Pole trapezu wynosi $P = \frac{a + b}{2} \cdot h = \frac{12 + 6}{2} \cdot 3 = 9 \cdot 3 = 27\text{ cm}^2$.'
+steps:
+  - label: 'Krok 1 – Kąt ostry przy dłuższej podstawie'
+    text: 'Suma kątów przy jednym ramieniu trapezu wynosi $180^\circ$, więc kąt ostry $\alpha$ ma miarę:'
+    eq: '\alpha = 180^\circ - 135^\circ = 45^\circ'
+    op: 'Opuszczamy dwie wysokości z końców krótszej podstawy i obliczamy odcinek $x$ przy ramieniu'
+    why: 'W trapezie równoramiennym po obu stronach powstają przystające trójkąty prostokątne o podstawie $x = \frac{a - b}{2}$.'
+  - label: 'Krok 2 – Podstawa bocznego trójkąta prostokątnego'
+    eq: 'x = \frac{12 - 6}{2} = 3\text{ cm}'
+    op: 'Zapisujemy tangens kąta $45^\circ$ w tym trójkącie prostokątnym'
+    why: 'Tangens łączy szukaną wysokość $h$ ze znaną przyprostokątną $x = 3\text{ cm}$.'
+  - label: 'Krok 3 – Obliczenie wysokości $h$'
+    eq: '\operatorname{tg} 45^\circ = \frac{h}{3}'
+    op: 'Podstawiamy $\operatorname{tg} 45^\circ = 1$ i mnożymy przez $3$'
+    why: 'Trójkąt prostokątny o kącie $45^\circ$ jest równoramienny, więc wysokość równa się $x$.'
+  - eq: 'h = 3\text{ cm}'
+    op: 'Obliczamy pole trapezu ze wzoru $P = \frac{a + b}{2} \cdot h$'
+    why: 'Mamy już obie podstawy ($a = 12\text{ cm}$, $b = 6\text{ cm}$) oraz wysokość $h = 3\text{ cm}$.'
+  - label: 'Krok 4 – Pole trapezu'
+    eq: 'P = \frac{12 + 6}{2} \cdot 3'
+    op: 'Upraszczamy ułamek i mnożymy'
+    why: 'Obliczamy $\frac{18}{2} = 9$, a następnie $9 \cdot 3$.'
+  - eq: 'P = 9 \cdot 3 = 27\text{ cm}^2'
+result: 'Pole tego trapezu równoramiennego wynosi **$27\text{ cm}^2$**.'
 ```
 
 ## Sprawdź się
@@ -222,19 +360,41 @@ questions:
       - text: '$20\text{ cm}^2$'
         correct: true
       - text: '$40\text{ cm}^2$'
-        feedback: 'We wzorze na pole trójkąta jest czynnik $\frac{1}{2}$: $P = \frac{1}{2} \cdot 8 \cdot 10 \cdot \sin 150^\circ = 40 \cdot \frac{1}{2} = 20\text{ cm}^2$. $40\text{ cm}^2$ byłoby polem równoległoboku.'
+        feedback: 'We wzorze na pole trójkąta jest czynnik $\frac{1}{2}$, a $\sin 150^\circ = \frac{1}{2}$, więc pole wynosi $20\text{ cm}^2$. Wynik $40\text{ cm}^2$ byłby polem równoległoboku.'
       - text: '$20\sqrt{3}\text{ cm}^2$'
-        feedback: '$\sin 150^\circ = \sin 30^\circ = \frac{1}{2}$, a nie $\frac{\sqrt{3}}{2}$.'
-    explanation: 'Stosujemy wzór $P = \frac{1}{2} a b \sin\gamma$. Ponieważ $\sin 150^\circ = \sin(180^\circ - 30^\circ) = \sin 30^\circ = \frac{1}{2}$, mamy $P = \frac{1}{2} \cdot 8 \cdot 10 \cdot \frac{1}{2} = 20\text{ cm}^2$.'
+        feedback: 'Dla kąta przyległego $\sin 150^\circ$ jest równy $\sin 30^\circ$, czyli $\frac{1}{2}$, a nie $\frac{\sqrt{3}}{2}$.'
+    explanation: |
+      Najpierw redukujemy sinus kąta rozwartego:
+
+      $$
+      \sin 150^\circ = \sin(180^\circ - 30^\circ) = \sin 30^\circ = \frac{1}{2}
+      $$
+
+      Następnie podstawiamy dane do wzoru na pole trójkąta $P = \frac{1}{2} a b \sin\gamma$:
+
+      $$
+      P = \frac{1}{2} \cdot 8 \cdot 10 \cdot \frac{1}{2} = 20\text{ cm}^2
+      $$
   - question: 'Kąt $\alpha$ jest rozwarty i $\sin\alpha = 0{,}6$. Ile wynosi $\cos\alpha$?'
     options:
       - text: '$-0{,}8$'
         correct: true
       - text: '$0{,}8$'
-        feedback: 'Z jedynki $\cos^2\alpha = 1 - 0{,}36 = 0{,}64$, ale kąt $\alpha$ jest **rozwarty** (II ćwiartka), więc jego cosinus musi być ujemny!'
+        feedback: 'Z jedynki trygonometrycznej otrzymujemy $\cos^2\alpha = 0{,}64$, ale kąt $\alpha$ jest **rozwarty** (II ćwiartka), więc jego cosinus musi być ujemny!'
       - text: '$-0{,}4$'
-        feedback: 'W jedynce trygonometrycznej występują **kwadraty**: $\cos^2\alpha = 1 - 0{,}6^2 = 1 - 0{,}36 = 0{,}64$, skąd $\cos\alpha = -0{,}8$ (a nie $1 - 0{,}6$).'
-    explanation: 'Z jedynki $\cos^2\alpha = 1 - 0{,}6^2 = 0{,}64$. Ponieważ $90^\circ < \alpha < 180^\circ$, wybieramy wartość ujemną: $\cos\alpha = -0{,}8$.'
+        feedback: 'W jedynce trygonometrycznej występują **kwadraty**: od $1$ odejmujemy $0{,}6^2 = 0{,}36$, otrzymując $\cos^2\alpha = 0{,}64$, skąd $\cos\alpha = -0{,}8$.'
+    explanation: |
+      Z jedynki trygonometrycznej obliczamy $\cos^2\alpha$:
+
+      $$
+      \cos^2\alpha = 1 - 0{,}6^2 = 1 - 0{,}36 = 0{,}64
+      $$
+
+      Ponieważ kąt jest rozwarty ($90^\circ < \alpha < 180^\circ$), wybieramy ujemny pierwiastek:
+
+      $$
+      \cos\alpha = -0{,}8
+      $$
   - question: 'Ile wynosi dokładna wartość wyrażenia $\sin^2 140^\circ + \cos^2 140^\circ$?'
     options:
       - text: '$1$'
@@ -251,13 +411,22 @@ questions:
       - text: '$\frac{\sqrt{3}}{3}$'
         feedback: 'Kąt $150^\circ$ jest rozwarty – prosta opada w dół, więc jej współczynnik kierunkowy musi być ujemny.'
       - text: '$-\sqrt{3}$'
-        feedback: '$-\sqrt{3}$ to $\operatorname{tg} 120^\circ$. Dla $150^\circ$ mamy $\operatorname{tg} 150^\circ = -\operatorname{tg} 30^\circ = -\frac{\sqrt{3}}{3}$.'
-    explanation: 'Współczynnik kierunkowy prostej wyraża się wzorem $a = \operatorname{tg}\alpha$. Dla $\alpha = 150^\circ$ otrzymujemy $a = \operatorname{tg}(180^\circ - 30^\circ) = -\operatorname{tg} 30^\circ = -\frac{\sqrt{3}}{3}$.'
+        feedback: '$-\sqrt{3}$ to $\operatorname{tg} 120^\circ$. Dla $150^\circ$ bierzemy kąt przyległy $30^\circ$ ze znakiem minus, czyli $-\frac{\sqrt{3}}{3}$.'
+    explanation: |
+      Współczynnik kierunkowy prostej wyraża się wzorem $a = \operatorname{tg}\alpha$. Dla $\alpha = 150^\circ$ stosujemy wzór redukcyjny:
+
+      $$
+      a = \operatorname{tg}(180^\circ - 30^\circ) = -\operatorname{tg} 30^\circ
+      $$
+
+      $$
+      a = -\frac{\sqrt{3}}{3}
+      $$
 ```
 
 ## Podsumowanie
 
-- Pole dowolnego trójkąta o bokach $a, b$ i kącie $\gamma$ między nimi wynosi $P = \frac{1}{2} a b \sin\gamma$ – wzór działa również dla kąta rozwartego, ponieważ wysokość spada na przedłużenie boku i wynosi $h = b\sin(180^\circ - \gamma) = b\sin\gamma$.
+- Pole dowolnego trójkąta o bokach $a, b$ i kącie $\gamma$ między nimi wynosi $P = \frac{1}{2} a b \sin\gamma$ – wzór działa również dla kąta rozwartego, ponieważ wysokość spada na przedłużenie boku i z własności kątów przyległych nadal wynosi $h = b\sin\gamma$.
 - Pole równoległoboku wyraża się wzorem $P = a b \sin\alpha$, a pole rombu wzorem $P = a^2 \sin\alpha$.
 - Tożsamości $\sin^2\alpha + \cos^2\alpha = 1$ oraz $\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$ (dla $\alpha \neq 90^\circ$) obowiązują w całym zakresie kątów od $0^\circ$ do $180^\circ$.
 - Wyznaczając brakujące funkcje z jednej danej, **zawsze** kontroluj przedział kąta: dla kąta rozwartego przy pierwiastkowaniu wybieraj $\cos\alpha < 0$ i $\operatorname{tg}\alpha < 0$, natomiast $\sin\alpha > 0$.

@@ -24,8 +24,18 @@ Ta powtórka zbiera wszystkie kluczowe narzędzia rozdziału w jednej przejrzyst
 - **Wiązanie jonowe** to silne **oddziaływanie elektrostatyczne** między przeciwnie naładowanymi jonami (kationami i anionami) ułożonymi naprzemiennie w uporządkowanej sieci krystalicznej. Stały kryształ jonowy nie przewodzi prądu, ponieważ jony są uwięzione na swoich miejscach – prąd płynie dopiero po stopieniu albo rozpuszczeniu związku w wodzie.
 - **Dysocjacja elektrolityczna pod wpływem dipoli wody:** cząsteczka wody $\text{H}_2\text{O}$ jest **dipolem elektrycznym** (przy atomie tlenu skupia się cząstkowy ładunek ujemny $\delta^-$, a przy atomach wodoru cząstkowy ładunek dodatni $\delta^+$). Dipole wody otaczają jony na powierzchni kryształu: biegunem tlenowym ($\delta^-$) zwracają się ku **kationom**, a biegunem wodorowym ($\delta^+$) ku **anionom**, odrywają je od sieci i tworzą **jony uwodnione (hydratowane)**.
 - **Zapis równania dysocjacji:** zawsze sprawdzaj bilans atomów i bilans ładunków! Przykład:
-  $$\text{Al}_2(\text{SO}_4)_3 \xrightarrow{\text{H}_2\text{O}} 2\text{Al}^{3+} + 3\text{SO}_4^{2-}$$
-  Ładunek po prawej stronie: $2 \cdot (+3) + 3 \cdot (-2) = +6 - 6 = 0$. Zgadza się!
+
+  $$
+  \text{Al}_2(\text{SO}_4)_3 \xrightarrow{\text{H}_2\text{O}} 2\text{Al}^{3+} + 3\text{SO}_4^{2-}
+  $$
+
+  Bilans ładunków po prawej stronie daje $+6$ od dwóch kationów glinu oraz $-6$ od trzech anionów siarczanowych(VI), czyli łącznie zero:
+
+  $$
+  2 \cdot (+3) + 3 \cdot (-2) = 0
+  $$
+
+  Zgadza się!
 
 ### 2. Tabela rozpuszczalności, barwy i zapis jonowy skrócony
 
@@ -111,7 +121,11 @@ text: 'Rozpisz na jony **wyłącznie substancje dobrze rozpuszczalne w wodzie (R
 
 - **Masa cząsteczkowa $M$** (w unitach $\text{u}$) to suma mas atomowych wszystkich atomów we wzorze związku chemicznego.
 - Pamiętaj o nawiasach: w $\text{Ca}_3(\text{PO}_4)_2$ indeks $2$ za nawiasem mnoży zarówno liczbę atomów fosforu ($2$), jak i tlenu ($8$).
-- Pamiętaj o **hydratach** (solach uwodnionych): kropka we wzorze np. $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ oznacza **dodanie** mas $5$ cząsteczek wody ($5 \cdot 18\ \text{u} = 90\ \text{u}$), a nie mnożenie! Dlatego $M(\text{CuSO}_4 \cdot 5\text{H}_2\text{O}) = 159{,}5\ \text{u} + 90\ \text{u} = 249{,}5\ \text{u}$.
+- Pamiętaj o **hydratach** (solach uwodnionych): kropka we wzorze np. $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ oznacza **dodanie** mas $5$ cząsteczek wody ($5 \cdot 18\ \text{u} = 90\ \text{u}$), a nie mnożenie! Dodając masę soli bezwodnej ($159{,}5\ \text{u}$) i wody krystalizacyjnej ($90\ \text{u}$), otrzymujemy:
+
+  $$
+  M(\text{CuSO}_4 \cdot 5\text{H}_2\text{O}) = 249{,}5\ \text{u}
+  $$
 
 ### 4. Stechiometria na stosunkach masowych
 
@@ -120,15 +134,24 @@ Z uzgodnionego równania reakcji odczytujesz stały **stosunek masowy** reagent�
 ### 5. Stężenie procentowe i przygotowanie roztworów
 
 $$
-c_p = \frac{m_s}{m_r} \cdot 100\%, \qquad m_r = m_s + m_{\text{rozp}}
+c_p = \frac{m_s}{m_r} \cdot 100\%
+$$
+
+$$
+m_r = m_s + m_{\text{rozp}}
 $$
 
 - $m_s$ – masa samej substancji rozpuszczonej,
 - $m_r$ – masa **całego roztworu** (substancja + rozpuszczalnik!).
 
 Z tego wzoru od razu wynikają dwa praktyczne przeliczniki do laboratorium:
+
 $$
-m_s = \frac{c_p \cdot m_r}{100\%}, \qquad m_r = \frac{m_s \cdot 100\%}{c_p}
+m_s = \frac{c_p \cdot m_r}{100\%}
+$$
+
+$$
+m_r = \frac{m_s \cdot 100\%}{c_p}
 $$
 
 ### 6. Dobór metody izolacji i wydajność syntezy W
@@ -137,7 +160,11 @@ $$
 - **Sączenie (filtracja)**: oddzielenie osadu drobnego lub galaretowatego na **zważonym wcześniej sączku** + **przemywanie małymi porcjami wody destylowanej** (usunięcie jonów widzów z roztworu macierzystego) + **suszenie do stałej masy**.
 - **Odparowanie i krystalizacja**: wydzielenie produktu **dobrze rozpuszczalnego w wodzie** (np. cytrynianu sodu).
 - **Wydajność procesu:**
-  $$W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\%$$
+
+  $$
+  W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\%
+  $$
+
   Masę teoretyczną $m_{\text{teor}}$ liczymy zawsze z masy **substratu ograniczającego**. Rzeczywista wydajność czystego, suchego produktu nie przekracza $100\%$.
 
 ```callout
@@ -183,21 +210,88 @@ Rozwiąż poniższe trzy zadania w zeszycie, a dopiero potem odsłoń rozwiązan
 title: 'Zadanie 1 – Dysocjacja, barwy i równanie jonowe skrócone (FeCl₃ + NaOH)'
 prompt: 'Zmieszano wodny roztwór chlorku żelaza(III) $\text{FeCl}_3$ z wodnym roztworem wodorotlenku sodu $\text{NaOH}$. a) Podaj barwę roztworu $\text{FeCl}_3$ przed reakcją oraz barwę i wygląd powstającego osadu. b) Napisz równania dysocjacji obu substratów. c) Zapisz równanie reakcji strąceniowej w formie cząsteczkowej oraz jonowej skróconej i wskaż jony widzowie.'
 hint: 'Sprawdź w tabeli rozpuszczalności, co powstaje z kationów $\text{Fe}^{3+}$ i anionów $\text{OH}^-$, i pamiętaj o współczynniku $3$ przy $\text{NaOH}$ oraz $\text{NaCl}$.'
-answer: 'a) Roztwór $\text{FeCl}_3$ ma barwę **żółtą / żółtobrązową** (od kationów $\text{Fe}^{3+}$). Po zmieszaniu wytrąca się **czerwonobrunatny (rdzawy), galaretowaty osad** $\text{Fe(OH)}_3$. b) Równania dysocjacji: $\text{FeCl}_3 \xrightarrow{\text{H}_2\text{O}} \text{Fe}^{3+} + 3\text{Cl}^-$ oraz $\text{NaOH} \xrightarrow{\text{H}_2\text{O}} \text{Na}^+ + \text{OH}^-$. c) Równanie cząsteczkowe: $\text{FeCl}_3 + 3\text{NaOH} \to \text{Fe(OH)}_3\downarrow + 3\text{NaCl}$. Równanie jonowe skrócone: $\text{Fe}^{3+} + 3\text{OH}^- \to \text{Fe(OH)}_3\downarrow$. Jony widzowie: $\text{Na}^+$ i $\text{Cl}^-$.'
+steps:
+  - label: 'Podpunkt a) – Barwa roztworu i wygląd osadu'
+    text: 'Roztwór $\text{FeCl}_3$ ma barwę **żółtą / żółtobrązową** (od kationów $\text{Fe}^{3+}$). Po zmieszaniu z $\text{NaOH}$ wytrąca się **czerwonobrunatny (rdzawy), galaretowaty osad** $\text{Fe(OH)}_3$.'
+    op: 'Zapisujemy równania dysocjacji obu dobrze rozpuszczalnych substratów'
+    why: 'Zarówno chlorek żelaza(III), jak i wodorotlenek sodu są dobrze rozpuszczalne w wodzie (R), więc w roztworze dysocjują na swobodne jony.'
+  - label: 'Podpunkt b) – Dysocjacja chlorku żelaza(III)'
+    eq: '\text{FeCl}_3 \xrightarrow{\text{H}_2\text{O}} \text{Fe}^{3+} + 3\text{Cl}^-'
+    note: 'Bilans ładunków: $(+3) + 3 \cdot (-1) = 0$.'
+    op: 'Zapisujemy dysocjację wodorotlenku sodu'
+    why: 'To dysocjacja $\text{NaOH}$ dostarcza anionów wodorotlenkowych $\text{OH}^-$ niezbędnych do strącenia osadu.'
+  - label: 'Podpunkt b) – Dysocjacja wodorotlenku sodu'
+    eq: '\text{NaOH} \xrightarrow{\text{H}_2\text{O}} \text{Na}^+ + \text{OH}^-'
+    op: 'Zapisujemy uzgodnione równanie cząsteczkowe reakcji strąceniowej'
+    why: 'Jeden kation $\text{Fe}^{3+}$ łączy się z trzema anionami $\text{OH}^-$ w obojętny osad $\text{Fe(OH)}_3$, stąd współczynnik $3$ przed $\text{NaOH}$ i $\text{NaCl}$.'
+  - label: 'Podpunkt c) – Równanie cząsteczkowe'
+    eq: '\text{FeCl}_3 + 3\text{NaOH} \to \text{Fe(OH)}_3\downarrow + 3\text{NaCl}'
+    op: 'Wykreślamy jony widzowie ($\text{Na}^+$ i $\text{Cl}^-$), aby uzyskać zapis jonowy skrócony'
+    why: 'Substancje rozpuszczalne ($\text{FeCl}_3$, $\text{NaOH}$, $\text{NaCl}$) rozpisujemy na jony, a osad $\text{Fe(OH)}_3$ zostawiamy w postaci cząsteczkowej. Jony $\text{Na}^+$ i $\text{Cl}^-$ nie zmieniają się w reakcji, więc ulegają skróceniu.'
+  - label: 'Podpunkt c) – Równanie jonowe skrócone'
+    eq: '\text{Fe}^{3+} + 3\text{OH}^- \to \text{Fe(OH)}_3\downarrow'
+result: 'Powstaje **czerwonobrunatny (rdzawy), galaretowaty osad $\text{Fe(OH)}_3$**, a jonami widzami są **$\text{Na}^+$ oraz $\text{Cl}^-$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2 – Stechiometria i stężenie procentowe (strącanie AgCl)'
-prompt: 'Oblicz, ile gramów $10\%$ roztworu azotanu(V) srebra(I) $\text{AgNO}_3$ potrzeba do strącenia dokładnie $2{,}87\ \text{g}$ białego osadu chlorku srebra(I) $\text{AgCl}$ w reakcji z nadmiarem roztworu $\text{NaCl}$: $\text{AgNO}_3 + \text{NaCl} \to \text{AgCl}\downarrow + \text{NaNO}_3$.'
+prompt: |
+  Oblicz, ile gramów $10\%$ roztworu azotanu(V) srebra(I) $\text{AgNO}_3$ potrzeba do strącenia dokładnie $2{,}87\ \text{g}$ białego osadu chlorku srebra(I) $\text{AgCl}$ w reakcji z nadmiarem roztworu $\text{NaCl}$:
+
+  $$
+  \text{AgNO}_3 + \text{NaCl} \to \text{AgCl}\downarrow + \text{NaNO}_3
+  $$
 hint: 'Najpierw policz $M(\text{AgNO}_3)$ i $M(\text{AgCl})$, z proporcji znajdź masę czystego $\text{AgNO}_3$ ($m_s$), a potem przelicz ją na masę $10\%$ roztworu ($m_r$).'
-answer: '1) Masy cząsteczkowe: $M(\text{AgNO}_3) = 108 + 14 + 3 \cdot 16 = 170\ \text{u}$, $M(\text{AgCl}) = 108 + 35{,}5 = 143{,}5\ \text{u}$. 2) Proporcja masowa: $170\ \text{u}$ $\text{AgNO}_3$ daje $143{,}5\ \text{u}$ $\text{AgCl}$, więc $x\ \text{g}$ $\text{AgNO}_3$ daje $2{,}87\ \text{g}$ $\text{AgCl}$. Stąd $x = \frac{170 \cdot 2{,}87\ \text{g}}{143{,}5} = 170 \cdot 0{,}02\ \text{g} = 3{,}40\ \text{g}$ czystego $\text{AgNO}_3$. 3) Przeliczenie na $10\%$ roztwór: $m_r = \frac{m_s \cdot 100\%}{c_p} = \frac{3{,}40\ \text{g} \cdot 100\%}{10\%} = 34{,}0\ \text{g}$. Odpowiedź: należy użyć **$34{,}0\ \text{g}$** roztworu $10\%$ $\text{AgNO}_3$.'
+steps:
+  - label: 'Krok 1 – Masy cząsteczkowe reagentów'
+    text: 'Współczynniki w równaniu są równe $1$. Obliczamy masę wzoru $\text{AgNO}_3$:'
+    eq: 'M(\text{AgNO}_3) = 108\ \text{u} + 14\ \text{u} + 3 \cdot 16\ \text{u} = 170\ \text{u}'
+    op: 'Obliczamy masę wzoru osadu $\text{AgCl}$'
+    why: 'Dla chloru przyjmujemy $35{,}5\ \text{u}$, aby zachować dokładność obliczeń.'
+  - eq: 'M(\text{AgCl}) = 108\ \text{u} + 35{,}5\ \text{u} = 143{,}5\ \text{u}'
+    op: 'Układamy proporcję masową dla czystego $\text{AgNO}_3$ ($m_s$)'
+    why: 'Skoro z $170\ \text{u}$ $\text{AgNO}_3$ powstaje $143{,}5\ \text{u}$ $\text{AgCl}$, to ten sam stosunek mas w gramach wyznacza masę czystej soli potrzebną na $2{,}87\ \text{g}$ osadu.'
+  - label: 'Krok 2 – Masa czystego azotanu(V) srebra(I)'
+    eq: '\frac{m_s}{2{,}87\ \text{g}} = \frac{170\ \text{g}}{143{,}5\ \text{g}}'
+    op: 'Wyznaczamy $m_s$ i skracamy ułamek $\frac{2{,}87}{143{,}5} = 0{,}0200$'
+    why: 'Liczba $2{,}87$ stanowi dokładnie dwie setne liczby $143{,}5$, co pozwala uniknąć błędów zaokrągleń.'
+  - eq: 'm_s = 170\ \text{g} \cdot 0{,}0200 = 3{,}40\ \text{g}'
+    op: 'Przeliczamy masę czystego $\text{AgNO}_3$ na masę $10\%$ roztworu'
+    why: 'Z definicji stężenia procentowego $c_p = \frac{m_s}{m_r} \cdot 100\%$ po przekształceniu względem $m_r$ otrzymujemy $m_r = \frac{m_s \cdot 100\%}{c_p}$.'
+  - label: 'Krok 3 – Przeliczenie na masę 10% roztworu'
+    eq: 'm_r = \frac{m_s \cdot 100\%}{c_p}'
+    op: 'Podstawiamy $m_s = 3{,}40\ \text{g}$ oraz $c_p = 10\%$'
+    why: 'Procenty w liczniku i mianowniku skracają się, dając bezpośrednio masę całego roztworu w gramach.'
+  - eq: 'm_r = \frac{3{,}40\ \text{g} \cdot 100\%}{10\%} = 34{,}0\ \text{g}'
+result: 'Należy użyć **$34{,}0\ \text{g}$ roztworu $10\%$ $\text{AgNO}_3$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3 – Wydajność syntezy węglanu wapnia CaCO₃'
-prompt: 'Roztwór zawierający $5{,}55\ \text{g}$ bezwodnego chlorku wapnia $\text{CaCl}_2$ ($M = 111\ \text{u}$) zmieszano z nadmiarem roztworu węglanu sodu $\text{Na}_2\text{CO}_3$: $\text{CaCl}_2 + \text{Na}_2\text{CO}_3 \to \text{CaCO}_3\downarrow + 2\text{NaCl}$. Po odsączeniu, przemyciu i wysuszeniu do stałej masy otrzymano $4{,}30\ \text{g}$ białego $\text{CaCO}_3$ ($M = 100\ \text{u}$). Oblicz masę teoretyczną produktu oraz wydajność procesu $W$.'
+prompt: |
+  Roztwór zawierający $5{,}55\ \text{g}$ bezwodnego chlorku wapnia $\text{CaCl}_2$ ($M = 111\ \text{u}$) zmieszano z nadmiarem roztworu węglanu sodu $\text{Na}_2\text{CO}_3$:
+
+  $$
+  \text{CaCl}_2 + \text{Na}_2\text{CO}_3 \to \text{CaCO}_3\downarrow + 2\text{NaCl}
+  $$
+
+  Po odsączeniu, przemyciu i wysuszeniu do stałej masy otrzymano $4{,}30\ \text{g}$ białego $\text{CaCO}_3$ ($M = 100\ \text{u}$). Oblicz masę teoretyczną produktu oraz wydajność procesu $W$.
 hint: 'Substratem ograniczającym jest $\text{CaCl}_2$ – z jego masy wyznacz $m_{\text{teor}}(\text{CaCO}_3)$, a następnie podziel $m_{\text{rzecz}}$ przez $m_{\text{teor}}$ i pomnóż przez $100\%$.'
-answer: '1) Masa teoretyczna $\text{CaCO}_3$: z $111\ \text{u}$ $\text{CaCl}_2$ powstaje $100\ \text{u}$ $\text{CaCO}_3$, więc z $5{,}55\ \text{g}$ $\text{CaCl}_2$ powstaje $m_{\text{teor}} = \frac{100 \cdot 5{,}55\ \text{g}}{111} = 100 \cdot 0{,}05\ \text{g} = 5{,}00\ \text{g}$ $\text{CaCO}_3$. 2) Wydajność procesu: $W = \frac{4{,}30\ \text{g}}{5{,}00\ \text{g}} \cdot 100\% = 86{,}0\%$. Odpowiedź: masa teoretyczna wynosi **$5{,}00\ \text{g}$**, a wydajność syntezy **$86{,}0\%$**.'
+steps:
+  - label: 'Krok 1 – Wyznaczenie masy teoretycznej CaCO₃'
+    text: 'Substratem ograniczającym jest $\text{CaCl}_2$. Z $111\ \text{u}$ $\text{CaCl}_2$ powstaje $100\ \text{u}$ $\text{CaCO}_3$, więc dla $5{,}55\ \text{g}$ chlorku wapnia układamy proporcję:'
+    eq: '\frac{m_{\text{teor}}}{5{,}55\ \text{g}} = \frac{100\ \text{g}}{111\ \text{g}}'
+    op: 'Wyznaczamy $m_{\text{teor}}$ i skracamy ułamek $\frac{5{,}55}{111} = 0{,}0500$'
+    why: 'Masa $5{,}55\ \text{g}$ to dokładnie pięć setnych masy $111\ \text{g}$, co pozwala obliczyć masę teoretyczną z trzema cyframi znaczącymi.'
+  - eq: 'm_{\text{teor}} = 100\ \text{g} \cdot 0{,}0500 = 5{,}00\ \text{g}'
+    op: 'Zapisujemy wzór na wydajność procesu $W$'
+    why: 'Wydajność porównuje masę rzeczywiście wyizolowanego, suchego osadu ($4{,}30\ \text{g}$) z maksymalną masą wynikającą ze stechiometrii ($5{,}00\ \text{g}$).'
+  - label: 'Krok 2 – Obliczenie wydajności syntezy'
+    eq: 'W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\%'
+    op: 'Podstawiamy $m_{\text{rzecz}} = 4{,}30\ \text{g}$ oraz $m_{\text{teor}} = 5{,}00\ \text{g}$'
+    why: 'Jednostki gramów skracają się w ułamku, a wynik zapisujemy z trzema cyframi znaczącymi.'
+  - eq: 'W = \frac{4{,}30\ \text{g}}{5{,}00\ \text{g}} \cdot 100\% = 86{,}0\%'
+result: 'Masa teoretyczna produktu wynosi **$5{,}00\ \text{g}$**, a wydajność syntezy **$W = 86{,}0\%$**.'
 ```
 
 ## Sprawdź się
@@ -237,7 +331,18 @@ questions:
         feedback: '$15\%$ byłoby wtedy, gdyby masa całego roztworu wynosiła $100\ \text{g}$, a nie $150\ \text{g}$.'
       - text: '9,0%'
         feedback: 'Sprawdź obliczenie: $\frac{15}{150} \cdot 100\% = \frac{1}{10} \cdot 100\%$.'
-    explanation: 'Masa całego roztworu wynosi $m_r = 15\ \text{g} + 135\ \text{g} = 150\ \text{g}$, zatem $c_p = \frac{15\ \text{g}}{150\ \text{g}} \cdot 100\% = 10{,}0\%$.'
+    explanation: |
+      Najpierw obliczamy masę całego roztworu (sól + woda):
+
+      $$
+      m_r = 15\ \text{g} + 135\ \text{g} = 150\ \text{g}
+      $$
+
+      Następnie podstawiamy do wzoru na stężenie procentowe:
+
+      $$
+      c_p = \frac{15\ \text{g}}{150\ \text{g}} \cdot 100\% = 10{,}0\%
+      $$
   - question: 'Ile wynosi masa cząsteczkowa uwodnionego siarczanu(VI) wapnia $\text{CaSO}_4 \cdot 2\text{H}_2\text{O}$ (masy atomowe: $\text{Ca} = 40\ \text{u}$, $\text{S} = 32\ \text{u}$, $\text{O} = 16\ \text{u}$, $\text{H} = 1\ \text{u}$)?'
     options:
       - text: '136 u'
@@ -248,7 +353,18 @@ questions:
         correct: true
       - text: '4896 u'
         feedback: 'Kropka we wzorze hydratu nie oznacza mnożenia mas! Dodajemy $136\ \text{u} + 36\ \text{u}$.'
-    explanation: '$M(\text{CaSO}_4 \cdot 2\text{H}_2\text{O}) = 40 + 32 + 4 \cdot 16 + 2 \cdot (2 \cdot 1 + 16) = 136 + 36 = 172\ \text{u}$.'
+    explanation: |
+      Sumujemy masę bezwodnego siarczanu(VI) wapnia oraz dwóch cząsteczek wody krystalizacyjnej:
+
+      $$
+      M(\text{CaSO}_4) = 40\ \text{u} + 32\ \text{u} + 4 \cdot 16\ \text{u} = 136\ \text{u}
+      $$
+
+      Dwie cząsteczki wody ważą $2 \cdot 18\ \text{u} = 36\ \text{u}$, więc masa całego hydratu wynosi:
+
+      $$
+      M(\text{CaSO}_4 \cdot 2\text{H}_2\text{O}) = 136\ \text{u} + 36\ \text{u} = 172\ \text{u}
+      $$
   - question: 'Która para czynności laboratoryjnych najskuteczniej chroni przed uzyskaniem fałszywej wydajności powyżej $100\%$ w syntezie osadu?'
     options:
       - text: 'Przemywanie osadu małymi porcjami wody destylowanej oraz suszenie go do stałej masy.'

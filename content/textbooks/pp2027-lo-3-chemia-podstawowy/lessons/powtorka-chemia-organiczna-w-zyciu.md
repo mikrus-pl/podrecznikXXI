@@ -109,57 +109,117 @@ Spróbuj rozwiązać każde zadanie samodzielnie na kartce, zanim otworzysz odpo
 
 ```reveal
 title: 'Zadanie 1: Wyznaczanie monomeru z fragmentu łańcucha polimeru'
-prompt: 'Dane są fragmenty łańcuchów dwóch powszechnych polimerów addycyjnych: (I) poli(chlorku winylu) (PCW): $-\text{CH}_2-\text{CHCl}-\text{CH}_2-\text{CHCl}-\text{CH}_2-\text{CHCl}-$ oraz (II) polipropylenu (PP): $-\text{CH}_2-\text{CH}(\text{CH}_3)-\text{CH}_2-\text{CH}(\text{CH}_3)-$. (a) Zapisz wzór meru dla każdego polimeru. (b) Zapisz wzór półstrukturalny oraz nazwę monomeru dla obu tworzyw. (c) Wyjaśnij, co dzieje się z wiązaniami chemicznymi podczas polimeryzacji addycyjnej i dlaczego gotowe tworzywa z PE, PP czy PCW tak trudno ulegają rozkładowi w przyrodzie.'
+prompt: |
+  Dane są fragmenty łańcuchów dwóch powszechnych polimerów addycyjnych:
+
+  (I) poli(chlorek winylu) (PCW):
+
+  $$
+  -\text{CH}_2-\text{CHCl}-\text{CH}_2-\text{CHCl}-\text{CH}_2-\text{CHCl}-
+  $$
+
+  (II) polipropylen (PP):
+
+  $$
+  -\text{CH}_2-\text{CH}(\text{CH}_3)-\text{CH}_2-\text{CH}(\text{CH}_3)-
+  $$
+
+  (a) Zapisz wzór meru dla każdego polimeru.
+  (b) Zapisz wzór półstrukturalny oraz nazwę monomeru dla obu tworzyw.
+  (c) Wyjaśnij, co dzieje się z wiązaniami chemicznymi podczas polimeryzacji addycyjnej i dlaczego gotowe tworzywa z PE, PP czy PCW tak trudno ulegają rozkładowi w przyrodzie.
 hint: 'Wytnij powtarzający się dwuwęglowy fragment łańcucha głównego, zamknij wolne końce w wiązanie podwójne $\text{C}=\text{C}$ między tymi dwoma atomami węgla.'
-answer: |
-  **(a) Wzory merów:**
-  - PCW: $-\text{CH}_2-\text{CHCl}-$ (zapis polimeru: $-[\text{CH}_2-\text{CHCl}]_n-$)
-  - PP: $-\text{CH}_2-\text{CH}(\text{CH}_3)-$ (zapis polimeru: $-[\text{CH}_2-\text{CH}(\text{CH}_3)]_n-$)
-
-  **(b) Wzory półstrukturalne i nazwy monomerów:**
-  - dla PCW: $\text{CH}_2=\text{CHCl}$ – **chloroeten** (zwyczajowo chlorek winylu)
-  - dla PP: $\text{CH}_2=\text{CH}-\text{CH}_3$ – **propen** (zwyczajowo propylen)
-
-  **(c) Mechanizm i trwałość:** W polimeryzacji addycyjnej pęka słabsza składowa wiązania podwójnego ($\text{C}=\text{C}$) w każdej cząsteczce monomeru, a w jej miejsce tworzą się nowe, pojedyncze wiązania $\text{C}-\text{C}$ łączące sąsiednie mery (bez wydzielania produktów ubocznych). Brak grup podatnych na hydrolizę oraz skrajna trwałość niepolarnych wiązań $\text{C}-\text{C}$ sprawiają, że enzymy większości mikroorganizmów nie potrafią tego łańcucha rozłożyć – dlatego odpady polimerowe zalegają w środowisku przez setki lat i wymagają selektywnej zbiórki oraz recyklingu.
+steps:
+  - label: 'Krok 1 – Mer i zapis polimeru PCW (część a)'
+    text: 'W łańcuchu (I) co dwa atomy węgla powtarza się fragment $-\text{CH}_2-\text{CHCl}-$:'
+    eq: '\left[-\text{CH}_2-\text{CHCl}-\right]_n'
+    op: 'Odzyskujemy monomer PCW przez zamknięcie wiązania podwójnego $\text{C}=\text{C}$'
+    why: 'Usuwamy nawiasy, indeks $n$ i wiązania zewnętrzne meru. Wolne wartościowości dwóch atomów węgla łańcucha głównego zamykamy między nimi w wiązanie podwójne.'
+  - label: 'Krok 2 – Monomer dla PCW (część b)'
+    eq: '\text{CH}_2=\text{CHCl}'
+    note: 'Nazwa monomeru: **chloroeten** (zwyczajowo chlorek winylu).'
+    op: 'Analogicznie wyodrębniamy mer z łańcucha polipropylenu (II)'
+    why: 'W łańcuchu (II) co drugi atom węgla szkieletu ma boczną grupę metylową $-\text{CH}_3$, którą przepisujemy bez zmian.'
+  - label: 'Krok 3 – Mer i zapis polimeru PP (część a)'
+    text: 'Powtarzającym się merem jest fragment $-\text{CH}_2-\text{CH}(\text{CH}_3)-$:'
+    eq: '\left[-\text{CH}_2-\text{CH}(\text{CH}_3)-\right]_n'
+    op: 'Odzyskujemy monomer PP przez zamknięcie wiązania podwójnego $\text{C}=\text{C}$'
+    why: 'Ponownie pracujemy wyłącznie na dwóch atomach węgla szkieletu głównego, pozostawiając grupę boczną $-\text{CH}_3$ przy drugim węglu.'
+  - label: 'Krok 4 – Monomer dla PP (część b)'
+    eq: '\text{CH}_2=\text{CH}-\text{CH}_3'
+    note: 'Nazwa monomeru: **propen** (zwyczajowo propylen).'
+    op: 'Wyjaśniamy mechanizm polimeryzacji i trwałość tworzyw (część c)'
+    why: 'Zamiana wiązań podwójnych $\text{C}=\text{C}$ na pojedyncze $\text{C}-\text{C}$ tłumaczy zarówno przebieg reakcji, jak i odporność plastiku na biodegradację.'
+  - label: 'Krok 5 – Mechanizm i trwałość w przyrodzie (część c)'
+    text: 'W polimeryzacji addycyjnej pęka słabsza składowa wiązania podwójnego ($\text{C}=\text{C}$) w każdej cząsteczce monomeru, a w jej miejsce tworzą się nowe, pojedyncze wiązania $\text{C}-\text{C}$ łączące sąsiednie mery (bez wydzielania produktów ubocznych). Brak grup podatnych na hydrolizę oraz skrajna trwałość niepolarnych wiązań $\text{C}-\text{C}$ sprawiają, że enzymy większości mikroorganizmów nie potrafią tego łańcucha rozłożyć – dlatego odpady polimerowe zalegają w środowisku przez setki lat i wymagają selektywnej zbiórki oraz recyklingu.'
+result: '**PCW:** mer $-\text{CH}_2-\text{CHCl}-$, monomer **chloroeten** ($\text{CH}_2=\text{CHCl}$). **PP:** mer $-\text{CH}_2-\text{CH}(\text{CH}_3)-$, monomer **propen** ($\text{CH}_2=\text{CH}-\text{CH}_3$). Trwałe wiązania pojedyncze $\text{C}-\text{C}$ odpowiadają za bardzo wolny rozkład tych tworzyw w przyrodzie.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Reakcja estryfikacji (ester o 5 atomach węgla)'
 prompt: 'Pewien owocowy ester o aromacie przypominającym ananasa zawiera dokładnie **5 atomów węgla** w cząsteczce i powstaje w reakcji **kwasu propanowego** z **etanolem**. (a) Zapisz pełne równanie tej reakcji z użyciem wzorów półstrukturalnych, zaznacz odwracalność reakcji, podaj nazwę otrzymanego estru i wskaż rolę stężonego $\text{H}_2\text{SO}_4$. (b) Zapisz wzór półstrukturalny oraz nazwę jednego **izomerycznego estru** (o takim samym wzorze sumarycznym $\text{C}_5\text{H}_{10}\text{O}_2$), a także podaj nazwy kwasu i alkoholu potrzebnych do jego syntezy.'
 hint: 'Kwas propanowy ma 3 atomy C ($\text{CH}_3\text{CH}_2\text{COOH}$), a etanol 2 atomy C ($\text{CH}_3\text{CH}_2\text{OH}$). Dla izomeru możesz rozdzielić 5 atomów C inaczej, np. $2 + 3$!'
-answer: |
-  **(a) Równanie reakcji otrzymywania propanianu etylu:**
-  $\text{CH}_3\text{CH}_2\text{COOH} + \text{CH}_3\text{CH}_2\text{OH} \xrightleftharpoons{\text{stęż. }\text{H}_2\text{SO}_4,\ T} \text{CH}_3\text{CH}_2\text{COOCH}_2\text{CH}_3 + \text{H}_2\text{O}$.
-  Otrzymany ester to **propanian etylu** (wzór sumaryczny $\text{C}_5\text{H}_{10}\text{O}_2$; zawiera charakterystyczną grupę estrową $-\text{COO}-$). Stężony kwas siarkowy(VI) działa jako **katalizator** (przyspiesza reakcję) oraz **środek wiążący wodę** (przesuwa równowagę w prawo, zwiększając wydajność estru).
-
-  **(b) Przykładowy izomer o wzorze $\text{C}_5\text{H}_{10}\text{O}_2$:**
-  **Etanian propylu (octan propylu):** $\text{CH}_3\text{COOCH}_2\text{CH}_2\text{CH}_3$ (aromat gruszki!). Powstaje w reakcji **kwasu octowego (etanowego)** ($\text{CH}_3\text{COOH}$) z **propan-1-olem** ($\text{CH}_3\text{CH}_2\text{CH}_2\text{OH}$). *(Inne poprawne izomery to np. butanian metylu $\text{CH}_3\text{CH}_2\text{CH}_2\text{COOCH}_3$ z kwasu butanowego i metanolu lub metanian butylu $\text{HCOOCH}_2\text{CH}_2\text{CH}_2\text{CH}_3$ z kwasu metanowego/mrówkowego i butan-1-olu).*
+steps:
+  - label: 'Krok 1 – Równanie estryfikacji dla kwasu propanowego i etanolu (część a)'
+    text: 'Kwas propanowy ($\text{CH}_3\text{CH}_2\text{COOH}$, $3$ atomy C) reaguje z etanolem ($\text{CH}_3\text{CH}_2\text{OH}$, $2$ atomy C) z odłączeniem cząsteczki wody:'
+    eq: '\text{CH}_3\text{CH}_2\text{COOH} + \text{CH}_3\text{CH}_2\text{OH} \xrightleftharpoons{\text{stęż. }\text{H}_2\text{SO}_4,\ T} \text{CH}_3\text{CH}_2\text{COOCH}_2\text{CH}_3 + \text{H}_2\text{O}'
+    note: 'Powstaje **propanian etylu** (wzór sumaryczny $\text{C}_5\text{H}_{10}\text{O}_2$, grupa estrowa $-\text{COO}-$). Stężony kwas siarkowy(VI) pełni rolę **katalizatora** (przyspiesza reakcję) oraz **środka wiążącego wodę** (przesuwa równowagę reakcji odwracalnej w prawo, zwiększając wydajność estru).'
+    op: 'Zmieniamy podział $5$ atomów węgla między kwas i alkohol, aby otrzymać izomer (część b)'
+    why: 'W propanianie etylu mamy podział $3$ atomy węgla z kwasu i $2$ z alkoholu ($3 + 2 = 5$). Zastosowanie podziału $2 + 3$ zachowuje wzór sumaryczny $\text{C}_5\text{H}_{10}\text{O}_2$, ale daje inny związek chemiczny.'
+  - label: 'Krok 2 – Synteza izomerycznego estru o wzorze $\text{C}_5\text{H}_{10}\text{O}_2$ (część b)'
+    text: 'Wybieramy **kwas octowy (etanowy)** ($\text{CH}_3\text{COOH}$, $2$ atomy C) oraz **propan-1-ol** ($\text{CH}_3\text{CH}_2\text{CH}_2\text{OH}$, $3$ atomy C):'
+    eq: '\text{CH}_3\text{COOH} + \text{CH}_3\text{CH}_2\text{CH}_2\text{OH} \xrightleftharpoons{\text{stęż. }\text{H}_2\text{SO}_4,\ T} \text{CH}_3\text{COOCH}_2\text{CH}_2\text{CH}_3 + \text{H}_2\text{O}'
+    note: 'Otrzymany izomer to **etanian propylu (octan propylu)** o aromacie gruszki. Inne poprawne izomery to np. butanian metylu ($\text{CH}_3\text{CH}_2\text{CH}_2\text{COOCH}_3$ z kwasu butanowego i metanolu) lub metanian butylu ($\text{HCOOCH}_2\text{CH}_2\text{CH}_2\text{CH}_3$ z kwasu metanowego i butan-1-olu).'
+result: '**(a)** Produktem jest **propanian etylu** ($\text{CH}_3\text{CH}_2\text{COOCH}_2\text{CH}_3$), a stężony $\text{H}_2\text{SO}_4$ przyspiesza reakcję i wiąże wodę. **(b)** Przykładowym izomerem jest **etanian propylu** ($\text{CH}_3\text{COOCH}_2\text{CH}_2\text{CH}_3$) otrzymywany z **kwasu etanowego (octowego)** i **propan-1-olu**.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Masło kontra olej roślinny oraz mydło w twardej wodzie'
 prompt: 'W kuchni stoi kostka masła (bogata w reszty kwasów palmitynowego i stearynowego) oraz butelka oliwy z oliwek (bogata w reszty kwasu oleinowego $\text{C}_{17}\text{H}_{33}\text{COOH}$). (a) Wyjaśnij na poziomie budowy cząsteczek, dlaczego w temperaturze $20^\circ\text{C}$ masło jest ciałem stałym, a oliwa cieczą. (b) Do umycia tłustej patelni użyto klasycznego mydła sodowego (stearynianu sodu $\text{C}_{17}\text{H}_{35}\text{COONa}$) w bardzo twardej wodzie studziennej bogatej w jony $\text{Ca}^{2+}$. Opisz mechanizm usuwania tłuszczu przez mydło w miękkiej wodzie, a następnie wyjaśnij, dlaczego w twardej wodzie pojawił się szarobiały osad i zapisz równanie tej reakcji w formie jonowej skróconej.'
 hint: 'W (a) porównaj prosty łańcuch nasycony z zagięciem wiązania podwójnego *cis*. W (b) pamiętaj, że jon $\text{Ca}^{2+}$ ma ładunek $2+$, więc wiąże **dwa** aniony stearynianowe!'
-answer: |
-  **(a) Stan skupienia tłuszczów:** Tłuszcze właściwe to estry glicerolu i wyższych kwasów tłuszczowych. W maśle przeważają **nasycone** reszty (np. kwasu stearynowego $\text{C}_{17}\text{H}_{35}\text{COOH}$ i palmitynowego $\text{C}_{15}\text{H}_{31}\text{COOH}$), których proste łańcuchy ciasno przylegają do siebie – powstają silne oddziaływania międzycząsteczkowe (van der Waalsa), więc tłuszcz ma wysoką temperaturę topnienia i w $20^\circ\text{C}$ jest stały. W oliwie dominują nienasycone reszty kwasu oleinowego z **wiązaniem podwójnym *cis***, które wprowadza trwałe **zagięcie** łańcucha. Zagięte cząsteczki nie mogą się ciasno upakować, oddziaływania między nimi są słabsze, a temperatura topnienia niższa – stąd stan ciekły!
-
-  **(b) Mydło i twarda woda:** W miękkiej wodzie amfifilowe aniony stearynianowe wbijają swoje niepolarne, hydrofobowe ogony ($\text{C}_{17}\text{H}_{35}-$) w kroplę tłuszczu, a polarne, hydrofilowe głowy ($-\text{COO}^-$) wystawiają na zewnątrz ku wodzie – tworząc **micele**, które odrywają brud i utrzymują go w zawiesinie. W twardej wodzie jony $\text{Ca}^{2+}$ reagują jednak z anionami mydła i strącają nierozpuszczalny osad stearynianu wapnia:
-  $2\text{C}_{17}\text{H}_{35}\text{COO}^- + \text{Ca}^{2+} \to (\text{C}_{17}\text{H}_{35}\text{COO})_2\text{Ca}\downarrow$.
-  Związane w osadzie aniony mydła nie mogą już tworzyć miceli ani piany – stąd szary nalot i słabe mycie!
+steps:
+  - label: 'Część (a) – Stan skupienia masła i oliwy'
+    text: 'Tłuszcze właściwe to estry glicerolu i wyższych kwasów tłuszczowych. W maśle przeważają **nasycone** reszty (kwasu stearynowego $\text{C}_{17}\text{H}_{35}\text{COOH}$ i palmitynowego $\text{C}_{15}\text{H}_{31}\text{COOH}$), których proste łańcuchy ciasno przylegają do siebie – powstają silne oddziaływania międzycząsteczkowe (van der Waalsa), więc tłuszcz ma wysoką temperaturę topnienia i w $20^\circ\text{C}$ jest stały. W oliwie dominują nienasycone reszty kwasu oleinowego z **wiązaniem podwójnym *cis***, które wprowadza trwałe **zagięcie** łańcucha. Zagięte cząsteczki nie mogą się ciasno upakować, oddziaływania między nimi są słabsze, a temperatura topnienia niższa – stąd stan ciekły.'
+    op: 'Przechodzimy do działania mydła w miękkiej i twardej wodzie (część b)'
+    why: 'Oprócz budowy łańcuchów tłuszczowych ważne jest zachowanie anionów mydła wobec kropel tłuszczu oraz wobec jonów obecnych w twardej wodzie.'
+  - label: 'Część (b) – Micele i strącanie osadu w twardej wodzie'
+    text: 'W miękkiej wodzie amfifilowe aniony stearynianowe wbijają swoje niepolarne, hydrofobowe ogony ($\text{C}_{17}\text{H}_{35}-$) w kroplę tłuszczu, a polarne, hydrofilowe głowy ($-\text{COO}^-$) wystawiają na zewnątrz ku wodzie – tworząc **micele**, które odrywają brud i utrzymują go w zawiesinie. W twardej wodzie jony $\text{Ca}^{2+}$ reagują jednak z anionami mydła, strącając nierozpuszczalny osad stearynianu wapnia:'
+    eq: '2\,\text{C}_{17}\text{H}_{35}\text{COO}^- + \text{Ca}^{2+} \to (\text{C}_{17}\text{H}_{35}\text{COO})_2\text{Ca}\downarrow'
+    note: 'Związane w osadzie aniony mydła nie mogą już tworzyć miceli ani piany – stąd szarobiały nalot i słabe mycie.'
+    op: 'Sprawdzamy bilans ładunków w równaniu jonowym skróconym'
+    why: 'Kation wapnia $\text{Ca}^{2+}$ ma ładunek $2+$, a pojedynczy anion stearynianowy $\text{C}_{17}\text{H}_{35}\text{COO}^-$ ma ładunek $1-$. Do powstania elektrycznie obojętnej soli potrzebne są więc dokładnie $2$ aniony na każdy jon wapnia.'
+result: 'Proste łańcuchy nasycone zapewniają masłu stan stały, a zagięcia wiązań *cis* obniżają temperaturę topnienia oliwy do stanu ciekłego. W twardej wodzie mydło traci skuteczność, ponieważ aniony stearynianowe wytrącają się jako nierozpuszczalny osad $(\text{C}_{17}\text{H}_{35}\text{COO})_2\text{Ca}\downarrow$.'
 ```
 
 ```reveal
 title: 'Zadanie 4: Analiza składu domowej apteczki i ulotki leków'
 prompt: 'Podczas przeziębienia dorosła osoba sięgnęła po cztery produkty z apteczki: (1) saszetki „GripMax” (lek OTC; w 1 saszetce: **paracetamol $750\text{ mg}$**, witamina C $60\text{ mg}$), (2) tabletki „BólStop” (lek OTC; w 1 tabletce: **paracetamol $500\text{ mg}$**), (3) kapsułki z **węglem aktywnym** $300\text{ mg}$, (4) **suplement diety** „Witamina D3 w oleju słonecznikowym”. W ciągu jednej doby ta osoba wypiła 4 saszetki „GripMax” i połknęła 3 tabletki „BólStop”. (a) Oblicz łączną dawkę dobową paracetamolu i oceń bezpieczeństwo (limit dla zdrowego dorosłego o masie powyżej $50\text{ kg}$: $4{,}0\text{ g}$/dobę) – który narząd jest szczególnie zagrożony? (b) Dlaczego nie wolno połykać kapsułek z węglem aktywnym razem z lekami na przeziębienie? (c) Wyjaśnij chemicznie, dlaczego witamina D3 jest podana w oleju, a witamina C w saszetce rozpuszczanej w wodzie, oraz czym prawnie różni się suplement (4) od leków OTC (1) i (2).'
 hint: 'Przelicz łączną masę paracetamolu w miligramach na gramy ($1\,000\text{ mg} = 1\text{ g}$). Przypomnij sobie zasadę polarności („podobne rozpuszcza się w podobnym”) i mechanizm adsorpcji.'
-answer: |
-  **(a) Bilans paracetamolu:**
-  $4 \cdot 750\text{ mg} + 3 \cdot 500\text{ mg} = 3\,000\text{ mg} + 1\,500\text{ mg} = 4\,500\text{ mg} = 4{,}5\text{ g}$.
-  Dawka dobowa została **przekroczona o $500\text{ mg}$ ($0{,}5\text{ g}$)** przez nieświadome zsumowanie tej samej substancji czynnej z dwóch różnych nazw handlowych! Najbardziej zagrożona jest **wątroba** (ryzyko ciężkiego uszkodzenia toksycznym metabolitem po wyczerpaniu glutationu – w razie przedawkowania konieczny jest pilny kontakt z lekarzem lub pogotowiem, a przed użyciem leku zawsze trzeba przeczytać ulotkę!).
-
-  **(b) Interakcja z węglem aktywnym:** Węgiel aktywny działa przez **adsorpcję** – wiąże na swojej gigantycznej porowatej powierzchni nie tylko toksyny, ale także cząsteczki innych leków, uniemożliwiając ich wchłonięcie do krwi. Należy zachować **co najmniej 2 godziny odstępu** i w razie wątpliwości poradzić się farmaceuty lub lekarza.
-
-  **(c) Polarność witamin i status prawny:** **Witamina D3** należy do grupy ADEK (cząsteczki niepolarne, rozpuszczalne w tłuszczach – olej poprawia jej wchłanianie, a nadmiar kumuluje się w organizmie z ryzykiem hiperwitaminozy, dlatego nie należy brać dużych dawek bez badań i porady lekarskiej). **Witamina C** ma wiele polarnych grup $-\text{OH}$, więc łatwo rozpuszcza się w wodzie, a jej nadmiar wydalają nerki. Produkty (1) i (2) to **leki OTC** (rejestrowane w URPL lub EMA, udowodniona skuteczność, rygorystyczna kontrola każdej serii i obowiązkowa ulotka), natomiast (4) to **suplement diety** (prawnie żywność pod nadzorem GIS – uzupełnia dietę, ale nie podlega badaniom klinicznym skuteczności jak lek).
+steps:
+  - label: 'Krok 1 – Łączna dobowa dawka paracetamolu (część a)'
+    text: 'Sumujemy masę tej samej substancji czynnej z $4$ saszetek „GripMax” (po $750\text{ mg}$) i $3$ tabletek „BólStop” (po $500\text{ mg}$):'
+    eq: 'm_{\text{paracetamol}} = 4 \cdot 750\text{ mg} + 3 \cdot 500\text{ mg}'
+    op: 'Obliczamy dawki z obu preparatów osobno'
+    why: 'Oba produkty mają różne nazwy handlowe, ale tę samą substancję czynną – dawki paracetamolu ze wszystkich przyjętych leków zawsze się sumują.'
+  - eq: 'm_{\text{paracetamol}} = 3\,000\text{ mg} + 1\,500\text{ mg}'
+    op: 'Dodajemy obie masy'
+    why: 'Wyznaczamy całkowitą przyjętą masę paracetamolu w miligramach.'
+  - eq: 'm_{\text{paracetamol}} = 4\,500\text{ mg}'
+    op: 'Przeliczamy miligramy na gramy ($1\,000\text{ mg} = 1\text{ g}$)'
+    why: 'Dobowy limit bezpieczeństwa podano w gramach ($4{,}0\text{ g}$), więc dzielimy wynik przez $1\,000$.'
+  - eq: 'm_{\text{paracetamol}} = 4{,}5\text{ g}'
+    op: 'Obliczamy przekroczenie limitu dobowego ($4{,}0\text{ g}$)'
+    why: 'Sprawdzamy, o ile przyjęta dawka przekracza górny bezpieczny próg dla zdrowego dorosłego o masie powyżej $50\text{ kg}$.'
+  - eq: '4{,}5\text{ g} - 4{,}0\text{ g} = 0{,}5\text{ g}'
+    note: 'Limit przekroczono o $0{,}5\text{ g}$ ($500\text{ mg}$). Najbardziej zagrożona jest **wątroba** (ryzyko ciężkiego uszkodzenia toksycznym metabolitem po wyczerpaniu glutationu – w razie przedawkowania konieczny jest pilny kontakt z lekarzem lub pogotowiem, a przed użyciem leku zawsze trzeba przeczytać ulotkę!).'
+    op: 'Analizujemy interakcję z węglem aktywnym (część b)'
+    why: 'Po ocenie dawki sprawdzamy, czy równoczesne przyjęcie innych preparatów z apteczki nie zaburzy wchłaniania leków.'
+  - label: 'Krok 2 – Interakcja z węglem aktywnym (część b)'
+    text: 'Węgiel aktywny działa przez **adsorpcję** – wiąże na swojej gigantycznej porowatej powierzchni nie tylko toksyny, ale także cząsteczki innych leków, uniemożliwiając ich wchłonięcie do krwi. Należy zachować **co najmniej $2$ godziny odstępu** i w razie wątpliwości poradzić się farmaceuty lub lekarza.'
+    op: 'Porównujemy rozpuszczalność witamin i status prawny preparatów (część c)'
+    why: 'Zasada „podobne rozpuszcza się w podobnym” wyjaśnia formę podania witamin, a prawo farmaceutyczne rozdziela leki OTC od suplementów diety.'
+  - label: 'Krok 3 – Polarność witamin i status prawny preparatów (część c)'
+    text: '**Witamina D3** należy do grupy ADEK (cząsteczki niepolarne, rozpuszczalne w tłuszczach – olej poprawia jej wchłanianie, a nadmiar kumuluje się w organizmie z ryzykiem hiperwitaminozy, dlatego nie należy brać dużych dawek bez badań i porady lekarskiej). **Witamina C** ma wiele polarnych grup $-\text{OH}$, więc łatwo rozpuszcza się w wodzie, a jej nadmiar wydalają nerki. Produkty (1) i (2) to **leki OTC** (rejestrowane w URPL lub EMA, udowodniona skuteczność, rygorystyczna kontrola każdej serii i obowiązkowa ulotka), natomiast (4) to **suplement diety** (prawnie żywność pod nadzorem GIS – uzupełnia dietę, ale nie podlega badaniom klinicznym skuteczności jak lek).'
+result: '**(a)** Przyjęto **$4{,}5\text{ g}$ paracetamolu** (o $500\text{ mg}$ ponad limit $4{,}0\text{ g}$); najbardziej zagrożona jest **wątroba**. **(b)** Węgiel aktywny zaadsorbowałby leki – wymagane są min. $2$ godziny odstępu. **(c)** Niepolarna witamina D3 rozpuszcza się w oleju, polarna witamina C w wodzie; produkty (1) i (2) to **leki OTC** (URPL/EMA), a (4) to **suplement diety** (GIS).'
 ```
 
 ## Sprawdź się – quiz przekrojowy

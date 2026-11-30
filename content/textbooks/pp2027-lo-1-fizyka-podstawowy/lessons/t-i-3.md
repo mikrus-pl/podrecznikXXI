@@ -31,7 +31,9 @@ title: Zapis wyniku z niepewnością pomiarową
 text: |
   Wynik pomiaru wielkości $x$ zapisujemy w postaci przedziału wokół wartości zmierzonej (lub średniej $\bar{x}$):
 
-  $$x = (\bar{x} \pm \Delta x)\ \text{jednostka}$$
+  $$
+  x = (\bar{x} \pm \Delta x)\ \text{jednostka}
+  $$
 
   Na przykład zapis $t = (1{,}4 \pm 0{,}1)\ \text{s}$ oznacza, że według naszych pomiarów rzeczywisty czas mieści się najprawdopodobniej w przedziale od $1{,}3\ \text{s}$ do $1{,}5\ \text{s}$.
 ```
@@ -185,15 +187,31 @@ $$
 \Delta x = \frac{x_{\max} - x_{\min}}{2}
 $$
 
-Prześledźmy to na konkretnym przykładzie. Zespół zmierzył pięciokrotnie czas staczania się kulki po równi:
-
-$$
-2{,}3\ \text{s}, \quad 2{,}5\ \text{s}, \quad 2{,}4\ \text{s}, \quad 2{,}6\ \text{s}, \quad 2{,}4\ \text{s}
-$$
-
-- **Średnia**: $\bar{t} = \frac{2{,}3 + 2{,}5 + 2{,}4 + 2{,}6 + 2{,}4}{5} = \frac{12{,}2}{5} = 2{,}44\ \text{s}$.
-- **Największy i najmniejszy wynik**: $t_{\max} = 2{,}6\ \text{s}$ oraz $t_{\min} = 2{,}3\ \text{s}$.
-- **Połowa rozstępu**: $\Delta t = \frac{2{,}6\ \text{s} - 2{,}3\ \text{s}}{2} = 0{,}15\ \text{s}$.
+```derivation
+title: 'Przykład – Średnia i niepewność z serii pięciu pomiarów'
+intro: 'Prześledźmy to na konkretnym przykładzie. Zespół zmierzył pięciokrotnie czas staczania się kulki po równi. Obliczmy średnią arytmetyczną $\bar{t}$ oraz niepewność metodą połowy rozstępu $\Delta t$.'
+steps:
+  - label: 'Krok 1 – Zapisanie serii pomiarów'
+    eq: 't_1 = 2{,}3\ \text{s}, \quad t_2 = 2{,}5\ \text{s}, \quad t_3 = 2{,}4\ \text{s}, \quad t_4 = 2{,}6\ \text{s}, \quad t_5 = 2{,}4\ \text{s}'
+    op: 'Obliczamy średnią arytmetyczną z pięciu pomiarów'
+    why: 'Symbol $t$ oznacza czas (od ang. *time*), a kreska nad literą ($\bar{t}$) wskazuje wartość średnią. Uśrednienie serii pomiarów ogranicza wpływ przypadkowego rozrzutu losowego.'
+  - label: 'Krok 2 – Obliczenie średniej arytmetycznej'
+    eq: '\bar{t} = \frac{2{,}3\ \text{s} + 2{,}5\ \text{s} + 2{,}4\ \text{s} + 2{,}6\ \text{s} + 2{,}4\ \text{s}}{5}'
+    op: 'Dodajemy pomiary w liczniku i dzielimy przez liczbę prób ($n = 5$)'
+    why: 'Wszystkie odczyty mają tę samą jednostkę ($\text{s}$), więc możemy je zsumować. Na tym etapie zostawiamy pełny wynik dzielenia – zaokrąglimy go dopiero po wyznaczeniu niepewności.'
+  - eq: '\bar{t} = \frac{12{,}2\ \text{s}}{5} = 2{,}44\ \text{s}'
+    op: 'Wyszukujemy najmniejszy i największy wynik w serii'
+    why: 'Metoda połowy rozstępu opiera się na skrajnych wartościach w serii: $t_{\max}$ i $t_{\min}$.'
+  - label: 'Krok 3 – Wyznaczenie połowy rozstępu'
+    eq: 't_{\max} = 2{,}6\ \text{s}, \qquad t_{\min} = 2{,}3\ \text{s}'
+    op: 'Zapisujemy wzór na połowę rozstępu $\Delta t$'
+    why: 'Symbol $\Delta t$ (czyt. *delta t*) oznacza niepewność pomiarową czasu. Różnica $t_{\max} - t_{\min}$ to cały rozstęp, więc dzielimy ją przez $2$, aby uzyskać promień przedziału niepewności.'
+  - eq: '\Delta t = \frac{t_{\max} - t_{\min}}{2}'
+    op: 'Podstawiamy skrajne wyniki i wykonujemy obliczenia'
+    why: 'Różnica skrajnych czasów wynosi $0{,}3\ \text{s}$, a jej połowa daje szukane oszacowanie niepewności w sekundach.'
+  - eq: '\Delta t = \frac{2{,}6\ \text{s} - 2{,}3\ \text{s}}{2} = 0{,}15\ \text{s}'
+result: 'Średni czas zjazdu wynosi $\bar{t} = 2{,}44\ \text{s}$, a niepewność oszacowana jako połowa rozstępu to $\Delta t = 0{,}15\ \text{s}$.'
+```
 
 Jeśli w serii wszystkie wyniki wyszły identyczne (rozstęp wynosi $0$), nie oznacza to zerowej niepewności! Wtedy jako niepewność przyjmujemy dokładność przyrządu (działkę elementarną).
 
@@ -248,14 +266,57 @@ tolerance: 0.03
 title: 'Zadanie 1: Opracuj serię pomiarów'
 prompt: 'Podczas badania zjazdu wózka z równi uzyskano cztery pomiary czasu: $3{,}12\ \text{s}$, $3{,}28\ \text{s}$, $3{,}18\ \text{s}$ oraz $3{,}22\ \text{s}$. Oblicz średnią, oszacuj niepewność metodą połowy rozstępu i zapisz wynik ze spójnym zaokrągleniem.'
 hint: 'Najpierw znajdź największą i najmniejszą wartość w serii, policz połowę ich różnicy i zaokrąglij niepewność do jednej cyfry znaczącej.'
-answer: 'Średnia arytmetyczna: $\bar{t} = \frac{3{,}12 + 3{,}28 + 3{,}18 + 3{,}22}{4} = \frac{12{,}80}{4} = 3{,}20\ \text{s}$. Największy wynik to $3{,}28\ \text{s}$, najmniejszy to $3{,}12\ \text{s}$. Połowa rozstępu: $\Delta t = \frac{3{,}28 - 3{,}12}{2} = \frac{0{,}16}{2} = 0{,}08\ \text{s}$. Niepewność ma już jedną cyfrę znaczącą na miejscu setnych, więc wynik zostawiamy z dokładnością do setnych: **$t = (3{,}20 \pm 0{,}08)\ \text{s}$** (pamiętamy o zerze na końcu $3{,}20$, bo określa rząd dokładności!).'
+steps:
+  - label: 'Krok 1 – Obliczenie średniej arytmetycznej'
+    eq: '\bar{t} = \frac{3{,}12\ \text{s} + 3{,}28\ \text{s} + 3{,}18\ \text{s} + 3{,}22\ \text{s}}{4}'
+    op: 'Sumujemy cztery pomiary i dzielimy przez ich liczbę ($n = 4$)'
+    why: 'Średnia arytmetyczna $\bar{t}$ (symbol $t$ od ang. *time*) zmniejsza wpływ przypadkowego rozrzutu losowego. Wynik zachowuje jednostkę pomiaru – sekundy ($\text{s}$).'
+  - eq: '\bar{t} = \frac{12{,}80\ \text{s}}{4} = 3{,}20\ \text{s}'
+    op: 'Wskazujemy skrajne wartości w serii pomiarowej'
+    why: 'Do oszacowania niepewności jako połowy rozstępu potrzebujemy największego ($t_{\max}$) i najmniejszego ($t_{\min}$) wyniku.'
+  - label: 'Krok 2 – Oszacowanie niepewności (połowa rozstępu)'
+    eq: 't_{\max} = 3{,}28\ \text{s}, \qquad t_{\min} = 3{,}12\ \text{s}'
+    op: 'Zapisujemy wzór na połowę rozstępu $\Delta t$'
+    why: 'Symbol $\Delta t$ (*delta t*) oznacza niepewność pomiaru czasu. Częstą pułapką jest podanie samej różnicy $t_{\max} - t_{\min}$ bez podzielenia przez $2$.'
+  - eq: '\Delta t = \frac{t_{\max} - t_{\min}}{2}'
+    op: 'Podstawiamy skrajne wyniki z jednostkami'
+    why: 'Obie wielkości są wyrażone w sekundach, więc niepewność również otrzymamy w sekundach.'
+  - eq: '\Delta t = \frac{3{,}28\ \text{s} - 3{,}12\ \text{s}}{2}'
+    op: 'Obliczamy różnicę i dzielimy przez $2$'
+    why: 'Cały rozstęp to $0{,}16\ \text{s}$, zatem jego połowa wynosi $0{,}08\ \text{s}$.'
+  - eq: '\Delta t = \frac{0{,}16\ \text{s}}{2} = 0{,}08\ \text{s}'
+    op: 'Łączymy średnią z niepewnością w spójnym zapisie'
+    why: 'Niepewność $0{,}08\ \text{s}$ ma już dokładnie jedną cyfrę znaczącą na miejscu części setnych, więc nie wymaga zaokrąglenia. Średnią zapisujemy z tą samą dokładnością – pamiętając o końcowym zerze w $3{,}20\ \text{s}$, które określa rząd dokładności.'
+  - label: 'Krok 3 – Spójny zapis wyniku'
+    eq: 't = (3{,}20 \pm 0{,}08)\ \text{s}'
+result: 'Poprawnie zapisany wynik pomiaru to $t = (3{,}20 \pm 0{,}08)\ \text{s}$ (z zachowanym zerem na końcu $3{,}20$, bo określa ono rząd dokładności).'
 ```
 
 ```reveal
 title: 'Zadanie 2: Czy kostka jest z aluminium?'
 prompt: 'Zespół wyznaczył gęstość nieznanej metalowej kostki i uzyskał wynik $\rho = (2{,}62 \pm 0{,}12)\ \text{g/cm}^3$. Tablicowa gęstość aluminium wynosi $2{,}70\ \text{g/cm}^3$, a magnezu $1{,}74\ \text{g/cm}^3$. Czy wynik jest zgodny z gęstością aluminium? Jak poprawnie zaokrąglić ten zapis do jednej cyfry znaczącej niepewności?'
 hint: 'Wyznacz przedział od $\bar{\rho} - \Delta\rho$ do $\bar{\rho} + \Delta\rho$ i sprawdź, czy leży w nim $2{,}70\ \text{g/cm}^3$.'
-answer: 'Dla zapisu $(2{,}62 \pm 0{,}12)\ \text{g/cm}^3$ przedział wynosi od $2{,}50$ do $2{,}74\ \text{g/cm}^3$. Wartość $2{,}70\ \text{g/cm}^3$ mieści się w tym przedziale, więc wynik jest **zgodny z gęstością aluminium** (a wyklucza magnez). Po zaokrągleniu niepewności $0{,}12$ w górę do jednej cyfry znaczącej otrzymujemy $\Delta\rho = 0{,}2\ \text{g/cm}^3$, zatem spójny zapis to **$(2{,}6 \pm 0{,}2)\ \text{g/cm}^3$** (przedział $2{,}4\text{–}2{,}8\ \text{g/cm}^3$ również obejmuje $2{,}70\ \text{g/cm}^3$).'
+steps:
+  - label: 'Krok 1 – Granice przedziału niepewności'
+    text: 'Dla zapisu $\rho = (2{,}62 \pm 0{,}12)\ \text{g/cm}^3$ wyznaczamy dolną i górną granicę przedziału:'
+    eq: '\rho_{\min} = 2{,}62\ \text{g/cm}^3 - 0{,}12\ \text{g/cm}^3 = 2{,}50\ \text{g/cm}^3'
+    op: 'Obliczamy górną granicę przedziału $\bar{\rho} + \Delta\rho$'
+    why: 'Grecka litera $\rho$ (*rho*) oznacza gęstość substancji – tutaj w gramach na centymetr sześcienny ($\text{g/cm}^3$). Przedział niepewności obejmuje wartości od $\bar{\rho} - \Delta\rho$ do $\bar{\rho} + \Delta\rho$.'
+  - eq: '\rho_{\max} = 2{,}62\ \text{g/cm}^3 + 0{,}12\ \text{g/cm}^3 = 2{,}74\ \text{g/cm}^3'
+    op: 'Porównujemy przedział niepewności z wartościami tablicowymi'
+    why: 'Wynik pomiaru jest zgodny z wartością tablicową wtedy, gdy wartość ta leży wewnątrz przedziału $[\rho_{\min};\ \rho_{\max}]$.'
+  - label: 'Krok 2 – Sprawdzenie zgodności z gęstością aluminium'
+    eq: '2{,}50\ \text{g/cm}^3 \le 2{,}70\ \text{g/cm}^3 \le 2{,}74\ \text{g/cm}^3'
+    note: 'Gęstość magnezu ($1{,}74\ \text{g/cm}^3$) leży daleko poza tym przedziałem.'
+    op: 'Zaokrąglamy niepewność $\Delta\rho = 0{,}12\ \text{g/cm}^3$ w górę do jednej cyfry znaczącej'
+    why: 'Niepewność zaokrąglamy w górę do jednej cyfry znaczącej, aby nie udawać większej dokładności pomiaru, niż rzeczywiście mamy: $0{,}12$ zaokrąglone w górę daje $0{,}2$.'
+  - label: 'Krok 3 – Spójne zaokrąglenie wyniku'
+    eq: '\Delta\rho \approx 0{,}2\ \text{g/cm}^3'
+    op: 'Zaokrąglamy wartość główną $\bar{\rho} = 2{,}62\ \text{g/cm}^3$ do tego samego rzędu (części dziesiątych)'
+    why: 'Skoro niepewność dotyczy już części dziesiątych, cyfra setnych nie jest wiarygodna – $2{,}62$ zaokrąglamy do $2{,}6$.'
+  - eq: '\rho = (2{,}6 \pm 0{,}2)\ \text{g/cm}^3'
+    note: 'Przedział po zaokrągleniu ($2{,}4\text{–}2{,}8\ \text{g/cm}^3$) również obejmuje $2{,}70\ \text{g/cm}^3$.'
+result: 'Wynik jest **zgodny z gęstością aluminium** (a wyklucza magnez). Poprawny, spójnie zaokrąglony zapis to $\rho = (2{,}6 \pm 0{,}2)\ \text{g/cm}^3$.'
 ```
 
 ```flashcards
@@ -300,7 +361,7 @@ questions:
       - text: '$0{,}4\ \text{cm}$'
         feedback: '$0{,}4\ \text{cm}$ to cały rozstęp ($12{,}5 - 12{,}1$). Pamiętaj o podzieleniu przez $2$!'
       - text: '$0{,}1\ \text{cm}$'
-        feedback: 'Policz jeszcze raz: $\frac{12{,}5 - 12{,}1}{2} = \frac{0{,}4}{2} = 0{,}2\ \text{cm}$.'
+        feedback: 'Rozstęp wynosi $0{,}4\ \text{cm}$ ($12{,}5\ \text{cm} - 12{,}1\ \text{cm}$), więc jego połowa to $0{,}2\ \text{cm}$.'
       - text: '$12{,}3\ \text{cm}$'
         feedback: '$12{,}3\ \text{cm}$ to wartość średnia, a nie niepewność.'
   - question: 'Zespół zmierzył czas 20 pełnych drgań wahadła ręcznym stoperem i uzyskał $t_{20} = (32{,}4 \pm 0{,}2)\ \text{s}$. Ile wynosi okres jednego drgania wraz z niepewnością?'
@@ -312,7 +373,7 @@ questions:
       - text: '$(1{,}62 \pm 0{,}2)\ \text{s}$'
         feedback: 'Niepewność także ulega dwudziestokrotnemu zmniejszeniu – właśnie dlatego mierzy się wiele drgań naraz!'
       - text: '$(0{,}62 \pm 0{,}01)\ \text{s}$'
-        feedback: 'Sprawdź dzielenie: $32{,}4 : 20 = 1{,}62\ \text{s}$.'
+        feedback: 'Sprawdź dzielenie: $32{,}4\ \text{s} : 20 = 1{,}62\ \text{s}$.'
   - question: 'Zespół A otrzymał wynik $(4{,}2 \pm 0{,}3)\ \text{J}$, a zespół B uzyskał $(4{,}8 \pm 0{,}2)\ \text{J}$. Czy te wyniki są zgodne w granicach niepewności?'
     options:
       - text: 'Nie, ponieważ przedział A to $3{,}9\text{–}4{,}5\ \text{J}$, a przedział B to $4{,}6\text{–}5{,}0\ \text{J}$ – nie nakładają się.'

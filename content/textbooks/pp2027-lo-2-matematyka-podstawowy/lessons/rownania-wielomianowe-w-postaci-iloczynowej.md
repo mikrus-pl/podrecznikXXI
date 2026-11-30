@@ -50,7 +50,9 @@ title: Własność zerowego iloczynu
 text: |
   Iloczyn dowolnej liczby czynników rzeczywistych jest równy zero **wtedy i tylko wtedy**, gdy co najmniej jeden z tych czynników jest równy zero:
 
-  $C_1 \cdot C_2 \cdot \ldots \cdot C_k = 0 \iff C_1 = 0 \text{ lub } C_2 = 0 \text{ lub } \dots \text{ lub } C_k = 0$.
+  $$
+  C_1 \cdot C_2 \cdot \ldots \cdot C_k = 0 \iff C_1 = 0 \text{ lub } C_2 = 0 \text{ lub } \dots \text{ lub } C_k = 0
+  $$
 
   **Warunek konieczny:** po prawej stronie równania **musi stać zero**, a po lewej stronie **czysty iloczyn** (żadnego luźnego dodawania ani odejmowania poza nawiasami!).
 ```
@@ -59,17 +61,36 @@ text: |
 
 Zobacz, jak błyskawicznie działa ta reguła dla czynników pierwszego stopnia (liniowych):
 
-$$
--4(x - 3)(2x + 5)(7 - x) = 0
-$$
-
-Mamy cztery czynniki: liczbę $-4$ oraz trzy nawiasy. Stała liczba $-4$ nigdy nie będzie zerem (można podzielić obie strony przez $-4$, bo $-4 \neq 0$), więc zniknie bez śladu. Zostają trzy małe równania:
-
-- $x - 3 = 0 \iff x = 3$,
-- $2x + 5 = 0 \iff 2x = -5 \iff x = -\frac{5}{2}$,
-- $7 - x = 0 \iff x = 7$.
-
-Zbiór rozwiązań równania to $x \in \left\{-\frac{5}{2},\; 3,\; 7\right\}$.
+```derivation
+title: 'Przykład 1 – Rozwiązanie równania −4(x − 3)(2x + 5)(7 − x) = 0'
+steps:
+  - label: 'Krok 1 – Usunięcie niezerowej stałej'
+    eq: '-4(x - 3)(2x + 5)(7 - x) = 0'
+    op: 'Dzielimy obie strony przez stałą $-4$'
+    why: 'Liczba $-4$ jest różna od zera, więc nigdy nie wyzeruje iloczynu. Podzielenie przez niezerową stałą upraszcza równanie bez utraty rozwiązań.'
+  - eq: '(x - 3)(2x + 5)(7 - x) = 0'
+    op: 'Stosujemy własność zerowego iloczynu'
+    why: 'Po lewej stronie mamy czysty iloczyn, a po prawej zero, więc przyrównujemy każdy nawias osobno do zera.'
+  - label: 'Krok 2 – Rozwiązanie pierwszego czynnika'
+    eq: 'x - 3 = 0'
+    op: 'Dodajemy $3$ do obu stron'
+    why: 'Izolujemy niewiadomą $x$.'
+  - eq: 'x = 3'
+  - label: 'Krok 3 – Rozwiązanie drugiego czynnika'
+    eq: '2x + 5 = 0'
+    op: 'Odejmujemy $5$ od obu stron'
+    why: 'Przenosimy wyraz wolny na prawą stronę równania.'
+  - eq: '2x = -5'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Wyznaczamy samą niewiadomą $x$.'
+  - eq: 'x = -\frac{5}{2}'
+  - label: 'Krok 4 – Rozwiązanie trzeciego czynnika'
+    eq: '7 - x = 0'
+    op: 'Dodajemy $x$ do obu stron'
+    why: 'Otrzymujemy wprost trzecie rozwiązanie równania.'
+  - eq: 'x = 7'
+result: 'Zbieramy wszystkie pierwiastki ze wszystkich czynników: $x \in \left\{-\frac{5}{2},\; 3,\; 7\right\}$.'
+```
 
 ## Śmiertelna pułapka: wyłączanie jednomianu zamiast dzielenia przez x!
 
@@ -84,29 +105,38 @@ W tym miejscu wielu uczniów wpada w najsłynniejszą pułapkę algebry szkolnej
 **STOP! Co właśnie poszło nie tak?** Podstaw $x = 0$ do oryginalnego równania:
 
 $$
-0^4 - 9 \cdot 0^2 = 0 - 0 = 0
+0^4 - 9 \cdot 0^2 = 0
 $$
 
 Liczba $0$ **jest pełnoprawnym rozwiązaniem**, a dzieląc równanie przez $x^2$, po cichu je zamordowaliśmy! Dlaczego? Bo nie wolno dzielić przez zero – dzieląc przez $x^2$, nieświadomie zakładamy, że $x^2 \neq 0$, czyli wyrzucamy $x = 0$ ze zbioru możliwych odpowiedzi.
 
 **Żelazna zasada:** nigdy nie dziel równania przez wyrażenie zawierające niewiadomą! Zamiast tego przenieś wszystko na jedną stronę i **wyłącz największy wspólny jednomian przed nawias**.
 
-```steps
-title: 'Jak bezbłędnie rozwiązać $x^4 - 9x^2 = 0$ przez wyłączenie jednomianu'
+```derivation
+title: 'Przykład 2 – Rozwiązanie równania x⁴ − 9x² = 0 przez wyłączenie jednomianu'
+intro: 'Prawa strona jest już wyzerowana. Gdyby równanie miało postać $x^4 = 9x^2$, najpierw przenosimy $9x^2$ na lewą stronę ze zmianą znaku.'
 steps:
-  - icon: 1️⃣
-    title: Upewnij się, że po prawej stronie stoi zero
-    text: 'W równaniu $x^4 - 9x^2 = 0$ prawa strona jest już wyzerowana. (Gdyby równanie miało postać $x^4 = 9x^2$, najpierw przenosimy $9x^2$ na lewo ze zmianą znaku!)'
-  - icon: 2️⃣
-    title: Wyłącz największy wspólny jednomian przed nawias
-    text: 'Oba wyrazy ($x^4$ oraz $-9x^2$) dzielą się przez $x^2$. Wyłączamy $x^2$ przed nawias: $x^2(x^2 - 9) = 0$. (Możesz to od razu sprawdzić w głowie: $x^2 \cdot x^2 = x^4$ i $x^2 \cdot (-9) = -9x^2$.)'
-  - icon: 3️⃣
-    title: Zastosuj własność zerowego iloczynu
-    text: 'Iloczyn jest równy zero, więc $x^2 = 0$ **lub** $x^2 - 9 = 0$.'
-  - icon: 4️⃣
-    title: Rozwiąż każde z małych równań i zbierz wyniki
-    text: 'Z $x^2 = 0$ mamy wyłącznie $x = 0$ (jedyną liczbą, której kwadrat wynosi zero, jest zero!). Z $x^2 - 9 = 0$ (czyli $x^2 = 9$) mamy $x = -3$ lub $x = 3$. Ostatecznie równanie ma **trzy** rozwiązania: $x \in \{-3, 0, 3\}$.'
-done: Żaden pierwiastek nie uciekł!
+  - label: 'Krok 1 – Wyłączenie wspólnego jednomianu'
+    eq: 'x^4 - 9x^2 = 0'
+    op: 'Wyłączamy największy wspólny jednomian $x^2$ przed nawias'
+    why: 'Oba wyrazy dzielą się przez $x^2$ (sprawdzenie: $x^2 \cdot x^2 = x^4$ oraz $x^2 \cdot (-9) = -9x^2$). Zamiast dzielić przez $x^2$, zamieniamy różnicę na iloczyn i nie gubimy $x = 0$.'
+  - eq: 'x^2(x^2 - 9) = 0'
+    op: 'Rozbijamy iloczyn z własności zerowego iloczynu'
+    why: 'Iloczyn jest równy zero wtedy i tylko wtedy, gdy co najmniej jeden z jego czynników jest równy zero.'
+  - label: 'Krok 2 – Pierwszy czynnik'
+    eq: 'x^2 = 0'
+    op: 'Wyznaczamy pierwiastek'
+    why: 'Jedyną liczbą rzeczywistą, której kwadrat wynosi zero, jest $0$.'
+  - eq: 'x = 0'
+  - label: 'Krok 3 – Drugi czynnik'
+    eq: 'x^2 - 9 = 0'
+    op: 'Dodajemy $9$ do obu stron równania'
+    why: 'Sprowadzamy czynnik do postaci $x^2 = a$.'
+  - eq: 'x^2 = 9'
+    op: 'Wyznaczamy obie liczby o kwadracie równym $9$'
+    why: 'Zarówno $3^2 = 9$, jak i $(-3)^2 = 9$, więc dostajemy dwa rozwiązania przeciwne.'
+  - eq: 'x = -3 \quad \text{lub} \quad x = 3'
+result: 'Równanie ma dokładnie **trzy** rozwiązania: $x \in \{-3,\; 0,\; 3\}$. Żaden pierwiastek nie uciekł!'
 ```
 
 ## Czynnik x² − a = 0: trzy oblicza kwadratu
@@ -130,7 +160,7 @@ W zbiorze liczb rzeczywistych $x^2$ jest **zawsze nieujemne** ($x^2 \ge 0$). Dla
 | **$a = 0$** | samo $x^2$ | $x^2 = 0$ | **jedno** rozwiązanie: $x = 0$ | $x^2 = 0 \iff x = 0$ |
 | **$a < 0$** | znak **plus** w nawiasie ($x^2 + 4$, $x^2 + 1$) | $x^2$ równe liczbie ujemnej | **brak** rozwiązań rzeczywistych ($\emptyset$) | $x^2 + 4 = 0 \iff x^2 = -4$ (sprzeczność!) |
 
-Zwróć uwagę na przykład $x^2 - 5 = 0$: liczba $a = 5$ nie jest kwadratem liczby całkowitej, ale wciąż jest dodatnia! Rozwiązaniami są dwie liczby niewymierne: $x = -\sqrt{5}$ oraz $x = \sqrt{5}$ (można to też zobaczyć ze wzoru na różnicę kwadratów: $x^2 - 5 = (x - \sqrt{5})(x + \sqrt{5}) = 0$).
+Zwróć uwagę na przykład $x^2 - 5 = 0$: liczba $a = 5$ nie jest kwadratem liczby całkowitej, ale wciąż jest dodatnia! Rozwiązaniami są dwie liczby niewymierne: $x = -\sqrt{5}$ oraz $x = \sqrt{5}$ (można to też zobaczyć ze wzoru na różnicę kwadratów, który daje postać iloczynową $(x - \sqrt{5})(x + \sqrt{5}) = 0$).
 
 ```callout
 kind: uwaga
@@ -139,9 +169,12 @@ text: |
   Bardzo częsty błąd: uczeń widzi równanie $(x - 3)(x^2 + 4) = 0$, dochodzi do czynnika $x^2 + 4 = 0$, widzi sprzeczność i pisze: „całe równanie nie ma rozwiązań”.
 
   **To nieprawda!** Między czynnikami stoi spójnik **LUB**:
-  $x - 3 = 0 \quad \text{lub} \quad x^2 + 4 = 0$.
 
-  Czynnik $x^2 + 4$ rzeczywiście nigdy nie będzie zerem (jest zawsze większy lub równy $4$), więc nie dorzuca żadnych rozwiązań do worka. Ale pierwszy czynnik $x - 3$ zeruje się dla $x = 3$ – sprawdź: $(3 - 3)(3^2 + 4) = 0 \cdot 13 = 0$! Zatem równanie ma **jedno rozwiązanie: $x = 3$**.
+  $$
+  x - 3 = 0 \quad \text{lub} \quad x^2 + 4 = 0
+  $$
+
+  Czynnik $x^2 + 4$ rzeczywiście nigdy nie będzie zerem (jest zawsze większy lub równy $4$), więc nie dorzuca żadnych rozwiązań do worka. Ale pierwszy czynnik $x - 3$ zeruje się dla $x = 3$ – po podstawieniu pierwszy nawias daje $0$, a cały iloczyn to $0 \cdot 13$, czyli $0$! Zatem równanie ma **jedno rozwiązanie: $x = 3$**.
 ```
 
 ## Czynnik x³ − b = 0: dlaczego trzecia potęga ZAWSZE daje jedno rozwiązanie?
@@ -156,10 +189,14 @@ gdzie $b$ jest dowolną liczbą całkowitą (a właściwie dowolną liczbą rzec
 
 ### Głębokie „dlaczego?”: potęga nieparzysta zachowuje znak!
 
-Przy drugiej potędze dwa minusy znosiły się nawzajem ($(-2)\cdot(-2) = +4$). Przy **trzeciej potędze** mamy **trzy** czynniki:
+Przy drugiej potędze dwa minusy znosiły się nawzajem ($(-2) \cdot (-2) = +4$). Przy **trzeciej potędze** mamy **trzy** czynniki: dwa pierwsze dają wynik dodatni ($+4$), a trzeci czynnik ujemny z powrotem odwraca znak:
 
 $$
-(-2)^3 = (-2) \cdot (-2) \cdot (-2) = (+4) \cdot (-2) = -8
+(-2)^3 = (+4) \cdot (-2)
+$$
+
+$$
+(-2)^3 = -8
 $$
 
 Trzeci minus zostaje! Zobacz, co to oznacza dla wszystkich liczb rzeczywistych:
@@ -167,17 +204,20 @@ Trzeci minus zostaje! Zobacz, co to oznacza dla wszystkich liczb rzeczywistych:
 - zero do sześcianu daje **zero** ($0^3 = 0$),
 - liczba ujemna do sześcianu daje liczbę **ujemną** ($(-2)^3 = -8$).
 
-Ponadto im większą liczbę $x$ wstawisz, tym większa jest wartość $x^3$ – wartości $x^3$ ściśle rosną od $-\infty$ do $+\infty$ i każdą możliwą liczbę $b$ mijają dokładnie **jeden raz**. Dlatego dla **KAŻDEJ** liczby rzeczywistej $b$ równanie $x^3 - b = 0$ ma **dokładnie jedno** rozwiązanie rzeczywiste:
+Ponadto im większą liczbę $x$ wstawisz, tym większa jest wartość $x^3$ – wartości $x^3$ ściśle rosną od $-\infty$ do $+\infty$ i każdą możliwą liczbę $b$ mijają dokładnie **jeden raz**. Dlatego dla **KAŻDEJ** liczby rzeczywistej $b$ równanie $x^3 - b = 0$ (czyli $x^3 = b$) ma **dokładnie jedno** rozwiązanie rzeczywiste:
 
 $$
-x^3 - b = 0 \iff x^3 = b \iff x = \sqrt[3]{b}
+x = \sqrt[3]{b}
 $$
 
 Zobacz cztery kluczowe przykłady (zwróć szczególną uwagę na brak znaku „$\pm$”!):
-- $x^3 - 27 = 0 \iff x^3 = 27 \iff x = \sqrt[3]{27} = 3$ (NIE $-3$, bo $(-3)^3 = -27 \neq 27$!),
-- $x^3 + 8 = 0 \iff x^3 = -8 \iff x = \sqrt[3]{-8} = -2$ (sprawdzenie: $(-2)^3 + 8 = -8 + 8 = 0$),
-- $x^3 - 5 = 0 \iff x^3 = 5 \iff x = \sqrt[3]{5}$,
-- $x^3 + 10 = 0 \iff x^3 = -10 \iff x = \sqrt[3]{-10} = -\sqrt[3]{10}$.
+
+| Równanie | Po przeniesieniu stałej | Pierwiastek trzeciego stopnia | Wynik i uwaga |
+| :--- | :--- | :--- | :--- |
+| $x^3 - 27 = 0$ | $x^3 = 27$ | $x = \sqrt[3]{27}$ | $x = 3$ (nie $-3$, bo $(-3)^3 = -27$) |
+| $x^3 + 8 = 0$ | $x^3 = -8$ | $x = \sqrt[3]{-8}$ | $x = -2$ (bo $(-2)^3 = -8$) |
+| $x^3 - 5 = 0$ | $x^3 = 5$ | $x = \sqrt[3]{5}$ | $x = \sqrt[3]{5}$ (liczba niewymierna dodatnia) |
+| $x^3 + 10 = 0$ | $x^3 = -10$ | $x = \sqrt[3]{-10}$ | $x = -\sqrt[3]{10}$ (minus można wyłączyć przed pierwiastek) |
 
 Porównaj w jednym miejscu różnicę między potęgą parzystą a nieparzystą:
 
@@ -193,59 +233,129 @@ Porównaj w jednym miejscu różnicę między potęgą parzystą a nieparzystą:
 
 Rozwiążmy równanie, które łączy wszystkie poznane elementy naraz:
 
-$$
--2x^3(3x - 6)(x^2 - 7)(x^2 + 9)(x^3 + 27) = 0
-$$
-
-Po prawej stronie mamy zero, po lewej czysty iloczyn, więc rozbijamy równanie na czynniki:
-1. Stała $-2 \neq 0$ – nie daje żadnego rozwiązania.
-2. Jednomian $x^3 = 0 \iff x = 0$ (jedyną liczbą, której dowolna potęga naturalna dodatnia daje zero, jest $0$).
-3. Czynnik liniowy $3x - 6 = 0 \iff 3x = 6 \iff x = 2$.
-4. Czynnik kwadratowy z minusem: $x^2 - 7 = 0 \iff x^2 = 7 \iff x = -\sqrt{7}$ lub $x = \sqrt{7}$.
-5. Czynnik kwadratowy z plusem: $x^2 + 9 = 0 \iff x^2 = -9$ – **brak rozwiązań rzeczywistych** (ten nawias po prostu pomijamy w dalszym zbieraniu wyników!).
-6. Czynnik sześcienny: $x^3 + 27 = 0 \iff x^3 = -27 \iff x = \sqrt[3]{-27} = -3$.
-
-Zbieramy wszystkie otrzymane liczby (najwygodniej w kolejności rosnącej):
-
-$$
-x \in \left\{-3,\; -\sqrt{7},\; 0,\; 2,\; \sqrt{7}\right\}
-$$
-
-Równanie stopnia $11$ rozwiązane bez bólu, z pełną pewnością każdego z pięciu pierwiastków!
+```derivation
+title: 'Przykład 3 – Równanie łączące wszystkie typy czynników'
+intro: 'Po prawej stronie mamy zero, a po lewej czysty iloczyn – możemy rozbić równanie na osobne czynniki (stała $-2 \neq 0$ nie daje rozwiązania).'
+steps:
+  - label: 'Równanie wyjściowe'
+    eq: '-2x^3(3x - 6)(x^2 - 7)(x^2 + 9)(x^3 + 27) = 0'
+    op: 'Dzielimy przez $-2$ i przyrównujemy każdy czynnik z niewiadomą do zera'
+    why: 'Z własności zerowego iloczynu wystarczy wyznaczyć pierwiastki każdego czynnika osobno, a następnie zsumować ich zbiory rozwiązań.'
+  - label: 'Czynnik 1 – Jednomian'
+    eq: 'x^3 = 0'
+    op: 'Wyznaczamy pierwiastek'
+    why: 'Jedyną liczbą, której dodatnia potęga naturalna daje zero, jest $0$.'
+  - eq: 'x = 0'
+  - label: 'Czynnik 2 – Nawias liniowy'
+    eq: '3x - 6 = 0'
+    op: 'Dodajemy $6$ do obu stron'
+    why: 'Przenosimy wyraz wolny na prawą stronę.'
+  - eq: '3x = 6'
+    op: 'Dzielimy obie strony przez $3$'
+    why: 'Otrzymujemy rozwiązanie czynnika liniowego.'
+  - eq: 'x = 2'
+  - label: 'Czynnik 3 – Kwadratowy z minusem'
+    eq: 'x^2 - 7 = 0'
+    op: 'Dodajemy $7$ do obu stron'
+    why: 'Sprowadzamy równanie do postaci $x^2 = a$ z dodatnią liczbą $a = 7$.'
+  - eq: 'x^2 = 7'
+    op: 'Wyznaczamy oba pierwiastki kwadratowe'
+    why: 'Ponieważ $7 > 0$, równanie ma dwa przeciwne rozwiązania niewymierne.'
+  - eq: 'x = -\sqrt{7} \quad \text{lub} \quad x = \sqrt{7}'
+  - label: 'Czynnik 4 – Kwadratowy z plusem'
+    eq: 'x^2 + 9 = 0'
+    op: 'Odejmujemy $9$ od obu stron'
+    why: 'Sprawdzamy znak liczby po prawej stronie.'
+  - eq: 'x^2 = -9'
+    note: 'Sprzeczność w zbiorze $\mathbb{R}$ ($x^2 \ge 0$). Ten nawias nie dorzuca żadnych rozwiązań – po prostu go pomijamy.'
+  - label: 'Czynnik 5 – Sześcienny'
+    eq: 'x^3 + 27 = 0'
+    op: 'Odejmujemy $27$ od obu stron'
+    why: 'Sprowadzamy równanie do postaci $x^3 = b$.'
+  - eq: 'x^3 = -27'
+    op: 'Wyciągamy pierwiastek trzeciego stopnia'
+    why: 'Potęga nieparzysta zachowuje znak ujemny: $(-3)^3 = -27$, więc istnieje dokładnie jedno rozwiązanie.'
+  - eq: 'x = \sqrt[3]{-27}'
+    op: 'Obliczamy wartość pierwiastka'
+    why: 'Pierwiastek trzeciego stopnia z $-27$ wynosi $-3$.'
+  - eq: 'x = -3'
+result: 'Zbieramy wszystkie pięć otrzymanych liczb w kolejności rosnącej: $x \in \left\{-3,\; -\sqrt{7},\; 0,\; 2,\; \sqrt{7}\right\}$. Równanie stopnia $11$ rozwiązane bez bólu!'
+```
 
 ## Poćwicz samodzielnie
 
 ```reveal
-title: Zadanie 1 – Wyłączanie jednomianu prowadzące do sześcianu
-prompt: 'Rozwiąż równanie $3x^4 - 24x = 0$.'
+title: 'Zadanie 1 – Wyłączanie jednomianu prowadzące do sześcianu'
+prompt: |
+  Rozwiąż równanie:
+
+  $$
+  3x^4 - 24x = 0
+  $$
 hint: 'Nie dziel przez $x$! Zauważ, że oba składniki dzielą się przez $3x$. Wyłącz $3x$ przed nawias, a w środku pojawi się znajome wyrażenie trzeciego stopnia.'
-answer: |
-  **Krok 1.** Wyłączamy największy wspólny jednomian $3x$ przed nawias:
-  $3x(x^3 - 8) = 0$.
-
-  **Krok 2.** Przyrównujemy każdy czynnik ze zmienną do zera:
-  $3x = 0 \quad \text{lub} \quad x^3 - 8 = 0$.
-
-  **Krok 3.** Rozwiązujemy oba równania:
-  - $3x = 0 \iff x = 0$,
-  - $x^3 = 8 \iff x = \sqrt[3]{8} = 2$.
-
-  *(Uwaga: liczba $-2$ NIE jest rozwiązaniem, bo $3(-2)^4 - 24(-2) = 48 + 48 = 96 \neq 0$!)*
-
-  **Odpowiedź:** $x = 0$ lub $x = 2$, czyli $x \in \{0, 2\}$.
+steps:
+  - label: 'Krok 1 – Wyłączenie wspólnego jednomianu'
+    eq: '3x^4 - 24x = 0'
+    op: 'Wyłączamy największy wspólny jednomian $3x$ przed nawias'
+    why: 'Nie wolno dzielić przez $x$, bo zgubilibyśmy rozwiązanie $x = 0$. Wyłączenie $3x$ tworzy czysty iloczyn z zerem po prawej stronie.'
+  - eq: '3x(x^3 - 8) = 0'
+    op: 'Stosujemy własność zerowego iloczynu'
+    why: 'Iloczyn zeruje się wtedy i tylko wtedy, gdy $3x = 0$ lub $x^3 - 8 = 0$.'
+  - label: 'Krok 2 – Pierwszy czynnik'
+    eq: '3x = 0'
+    op: 'Dzielimy obie strony przez $3$'
+    why: 'Wyznaczamy pierwiastek z wyłączonego jednomianu.'
+  - eq: 'x = 0'
+  - label: 'Krok 3 – Drugi czynnik'
+    eq: 'x^3 - 8 = 0'
+    op: 'Dodajemy $8$ do obu stron'
+    why: 'Sprowadzamy czynnik sześcienny do postaci $x^3 = b$.'
+  - eq: 'x^3 = 8'
+    op: 'Wyciągamy pierwiastek trzeciego stopnia'
+    why: 'Dla trzeciej potęgi istnieje dokładnie jedno rozwiązanie rzeczywiste ($2^3 = 8$; liczba $-2$ nie spełnia równania, bo $(-2)^3 = -8$).'
+  - eq: 'x = \sqrt[3]{8}'
+    op: 'Obliczamy wartość pierwiastka'
+    why: 'Jedynym pierwiastkiem tego czynnika jest $2$.'
+  - eq: 'x = 2'
+result: 'Rozwiązaniami równania są $x = 0$ lub $x = 2$, czyli $x \in \{0,\; 2\}$. (Uwaga: liczba $-2$ nie jest rozwiązaniem, bo po podstawieniu lewa strona wynosi $96 \neq 0$.)'
 ```
 
 ```reveal
-title: Zadanie 2 – Iloczyn trzech typów czynników
-prompt: 'Rozwiąż równanie $(x^2 - 12)(x^2 + 1)(x^3 + 1) = 0$. Jeśli w wyniku pojawia się pierwiastek, wyłącz czynnik przed znak pierwiastka.'
-hint: 'Rozbij iloczyn na trzy osobne równania. Pamiętaj, że $\sqrt{12} = \sqrt{4 \cdot 3} = 2\sqrt{3}$, oraz uważaj na znak w czynniku $x^2 + 1$ kontra $x^3 + 1$.'
-answer: |
-  Przyrównujemy kolejno każdy czynnik do zera:
-  1. $x^2 - 12 = 0 \iff x^2 = 12 \iff x = -\sqrt{12} = -2\sqrt{3}$ lub $x = \sqrt{12} = 2\sqrt{3}$.
-  2. $x^2 + 1 = 0 \iff x^2 = -1$ – brak rozwiązań rzeczywistych.
-  3. $x^3 + 1 = 0 \iff x^3 = -1 \iff x = \sqrt[3]{-1} = -1$.
+title: 'Zadanie 2 – Iloczyn trzech typów czynników'
+prompt: |
+  Rozwiąż równanie. Jeśli w wyniku pojawia się pierwiastek, wyłącz czynnik przed znak pierwiastka:
 
-  **Odpowiedź:** $x \in \{-2\sqrt{3},\; -1,\; 2\sqrt{3}\}$.
+  $$
+  (x^2 - 12)(x^2 + 1)(x^3 + 1) = 0
+  $$
+hint: 'Rozbij iloczyn na trzy osobne równania. Pamiętaj, że $\sqrt{12} = \sqrt{4 \cdot 3} = 2\sqrt{3}$, oraz uważaj na znak w czynniku $x^2 + 1$ kontra $x^3 + 1$.'
+steps:
+  - label: 'Czynnik 1 – Równanie kwadratowe z minusem'
+    eq: 'x^2 - 12 = 0'
+    op: 'Dodajemy $12$ do obu stron'
+    why: 'Liczba $12$ jest dodatnia, więc ten czynnik da dwa rozwiązania przeciwne.'
+  - eq: 'x^2 = 12'
+    op: 'Wyznaczamy oba pierwiastki kwadratowe'
+    why: 'Bierzemy zarówno pierwiastek dodatni, jak i ujemny.'
+  - eq: 'x = -\sqrt{12} \quad \text{lub} \quad x = \sqrt{12}'
+    op: 'Wyłączamy czynnik przed znak pierwiastka'
+    why: 'Ponieważ $12 = 4 \cdot 3$ oraz $\sqrt{4} = 2$, mamy $\sqrt{12} = 2\sqrt{3}$.'
+  - eq: 'x = -2\sqrt{3} \quad \text{lub} \quad x = 2\sqrt{3}'
+  - label: 'Czynnik 2 – Równanie kwadratowe z plusem'
+    eq: 'x^2 + 1 = 0'
+    op: 'Odejmujemy $1$ od obu stron'
+    why: 'Sprawdzamy, czy kwadrat liczby rzeczywistej może być ujemny.'
+  - eq: 'x^2 = -1'
+    note: 'Brak rozwiązań rzeczywistych – pomijamy ten czynnik, zachowując rozwiązania z pozostałych.'
+  - label: 'Czynnik 3 – Równanie sześcienne'
+    eq: 'x^3 + 1 = 0'
+    op: 'Odejmujemy $1$ od obu stron'
+    why: 'Sprowadzamy czynnik do postaci $x^3 = b$.'
+  - eq: 'x^3 = -1'
+    op: 'Wyciągamy pierwiastek trzeciego stopnia'
+    why: 'Nieparzysta potęga zachowuje znak minus: $(-1)^3 = -1$.'
+  - eq: 'x = -1'
+result: 'Zbiór wszystkich rozwiązań rzeczywistych to $x \in \{-2\sqrt{3},\; -1,\; 2\sqrt{3}\}$.'
 ```
 
 ## Dopasuj czynnik do jego rozwiązań
@@ -275,7 +385,18 @@ questions:
         feedback: 'Dzielenie przez jakąkolwiek potęgę niewiadomej $x$ grozi dzieleniem przez zero i gubieniem rozwiązań.'
       - text: 'Równanie $x^2 = 4$ ma tylko jedno rozwiązanie $x = 2$.'
         feedback: 'Równanie $x^2 = 4$ ma dwa rozwiązania ($-2$ i $2$), ale błąd nastąpił wcześniej – przy dzieleniu przez $x$.'
-    explanation: 'Poprawna metoda to przeniesienie na jedną stronę i wyłączenie jednomianu: $x^3 - 4x = 0 \iff x(x^2 - 4) = 0$, co daje trzy rozwiązania: $x \in \{-2, 0, 2\}$.'
+    explanation: |
+      Poprawna metoda to przeniesienie wszystkich wyrazów na jedną stronę i wyłączenie jednomianu $x$ przed nawias:
+
+      $$
+      x^3 - 4x = 0
+      $$
+
+      $$
+      x(x^2 - 4) = 0
+      $$
+
+      Stąd otrzymujemy trzy rozwiązania: $x \in \{-2, 0, 2\}$.
   - question: 'Dlaczego z równania $(x - 2)(x + 5) = 6$ NIE wolno wnioskować, że $x - 2 = 6$ lub $x + 5 = 6$?'
     options:
       - text: 'Bo wynik $6$ można uzyskać mnożąc nieskończenie wiele innych par liczb (np. $2 \cdot 3$ albo $1{,}5 \cdot 4$), w których żaden czynnik nie wynosi $6$.'
@@ -285,7 +406,7 @@ questions:
       - text: 'Bo w pierwszym nawiasie stoi $x - 2$, a w drugim $x + 5$, więc są to różne wyrażenia.'
         feedback: 'W równaniu $(x - 2)(x + 5) = 0$ nawiasy też są różne, a rozbicie działa bezbłędnie!'
       - text: 'Wolno tak wnioskować – wystarczy potem sprawdzić, czy wyniki są dodatnie.'
-        feedback: 'Sprawdź $x = 8$ (z $x - 2 = 6$): $(8 - 2)(8 + 5) = 6 \cdot 13 = 78 \neq 6$!'
+        feedback: 'Dla $x = 8$ (z równania $x - 2 = 6$) lewa strona wynosi $6 \cdot 13$, czyli $78$, a nie $6$!'
     explanation: 'Reguła rozbijania iloczynu na osobne równania działa wyłącznie dla zera po prawej stronie. Gdy po prawej stoi $6$, trzeba wymnożyć nawiasy, przenieść $6$ na lewą stronę i dopiero wtedy rozwiązywać równanie kwadratowe.'
   - question: 'Ile różnych rozwiązań rzeczywistych ma równanie $5x^2(x^2 + 16)(x^2 - 3)(x^3 + 64) = 0$?'
     options:
@@ -303,12 +424,29 @@ questions:
       - text: '$\{-2\}$'
         feedback: 'Zgubiono pierwiastek $x = 0$ pochodzący z wyłączonego jednomianu $2x^2$!'
       - text: '$\{-2, 0, 2\}$'
-        feedback: 'Sprawdź $x = 2$ w równaniu: $2 \cdot 2^5 + 16 \cdot 2^2 = 64 + 64 = 128 \neq 0$. Równanie $x^3 = -8$ ma tylko jedno rozwiązanie: $x = -2$.'
+        feedback: 'Dla $x = 2$ lewa strona wynosi $64 + 64$, czyli $128 \neq 0$. Równanie $x^3 = -8$ ma tylko jedno rozwiązanie: $x = -2$.'
       - text: '$\{-2, 0\}$'
         correct: true
       - text: '$\{0\}$'
         feedback: 'Po wyłączeniu $2x^2$ zostaje czynnik $x^3 + 8 = 0$, który ma rozwiązanie $x = -2$ (nieparzysta potęga z ujemnej liczby istnieje!).'
-    explanation: 'Wyłączamy $2x^2$ przed nawias: $2x^2(x^3 + 8) = 0$. Stąd $x^2 = 0 \iff x = 0$ lub $x^3 = -8 \iff x = -2$. Zbiór rozwiązań to $\{-2, 0\}$.'
+    explanation: |
+      Wyłączamy wspólny jednomian $2x^2$ przed nawias:
+
+      $$
+      2x^2(x^3 + 8) = 0
+      $$
+
+      Z własności zerowego iloczynu rozwiązujemy dwa proste równania:
+
+      $$
+      x^2 = 0 \iff x = 0
+      $$
+
+      $$
+      x^3 = -8 \iff x = -2
+      $$
+
+      Zbiór rozwiązań to $\{-2, 0\}$.
 ```
 
 ## Podsumowanie

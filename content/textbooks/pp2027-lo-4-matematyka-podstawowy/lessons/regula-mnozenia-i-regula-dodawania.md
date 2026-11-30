@@ -103,22 +103,29 @@ Spróbuj najpierw zobaczyć, **dlaczego naiwne jedno pudełko na końcu zawodzi*
 
 Liczba możliwości w pierwszym pudełku **zależy od tego, co wpadło do ostatniego pudełka**. Jedno mnożenie nie potrafi jednocześnie wpisać i dziewiątki, i ósemki. Wyjście z pułapki jest genialne w swojej prostocie: **rozbij zbiór szukanych liczb na dwa całkowicie rozłączne przypadki** (reguła dodawania!), a w każdym z nich zastosuj regułę mnożenia.
 
-```steps
-title: Liczby 3-cyfrowe parzyste o różnych cyfrach – bezbłędny plan
+```derivation
+title: 'Przykład – Liczby 3-cyfrowe parzyste o różnych cyfrach'
+intro: 'Rozbijamy szukany zbiór na dwa całkowicie rozłączne przypadki w zależności od tego, czy ostatnią cyfrą jest $0$.'
 steps:
-  - icon: 1️⃣
-    title: 'Przypadek I: ostatnia cyfra to $0$'
-    text: 'Do ostatniego pudełka wkładamy wyłącznie zero ($1$ możliwość). Ponieważ zero jest już zajęte, w pierwszym pudełku (setki) mamy pełne $9$ cyfr ($1$–$9$). W środkowym pudełku (dziesiątki) ze wszystkich $10$ cyfr zostały już wykorzystane dwie, więc zostaje $8$ możliwości. Łącznie: $9 \cdot 8 \cdot 1 = 72$ liczby.'
-  - icon: 2️⃣
-    title: 'Przypadek II: ostatnia cyfra to $2, 4, 6$ albo $8$'
-    text: 'Do ostatniego pudełka trafia jedna z $4$ niezerowych cyfr parzystych ($4$ możliwości). Teraz wypełniamy pierwsze pudełko (setki): nie może być zerem i nie może powtarzać cyfry z końca, więc mamy $8$ możliwości. Na koniec środkowe pudełko (dziesiątki): tu zero jest dozwolone, odpadają tylko dwie użyte już cyfry, więc ponownie mamy $8$ możliwości. Łącznie: $8 \cdot 8 \cdot 4 = 256$ liczb.'
-  - icon: ➕
-    title: 'Łączymy rozłączne przypadki (reguła dodawania)'
-    text: 'Żadna liczba nie kończy się jednocześnie zerem i inną cyfrą, więc oba zbiory są całkowicie rozłączne. Dodajemy wyniki: $72 + 256 = 328$ liczb.'
-  - icon: ✅
-    title: 'Błyskawiczny test kontrolny przez liczby nieparzyste'
-    text: 'Policzmy dla kontroli liczby 3-cyfrowe **nieparzyste** o różnych cyfrach. Ostatnia cyfra to jedna z $5$ cyfr ($1, 3, 5, 7, 9$) – nigdy nie jest zerem! Dlatego zawsze w 1. pudełku jest $8$ możliwości, a w 2. pudełku $8$ możliwości: $8 \cdot 8 \cdot 5 = 320$ liczb nieparzystych. Sprawdź sumę: $328 + 320 = 648$ – dokładnie tyle, ile wynosiła liczba wszystkich liczb 3-cyfrowych o różnych cyfrach! (Dlaczego parzystych jest o $8$ więcej niż nieparzystych? Bo $0$ może stać na końcu liczby parzystej i otwiera wtedy $9$ opcji na starcie zamiast $8$.)'
-done: Rozbicie względem zera rozwiązuje problem za każdym razem!
+  - label: 'Przypadek I – ostatnia cyfra to $0$'
+    text: 'Do ostatniego pudełka (jedności) wkładamy wyłącznie zero ($1$ możliwość). Ponieważ zero jest już zajęte, w pierwszym pudełku (setki) mamy pełne $9$ cyfr ($1$–$9$), a w środkowym (dziesiątki) zostaje $8$ pozostałych cyfr.'
+    eq: 'n_1 = 9 \cdot 8 \cdot 1 = 72'
+    op: 'Rozpatrujemy drugi, rozłączny przypadek (końcówka $2, 4, 6$ albo $8$)'
+    why: 'Gdy na końcu stoi cyfra parzysta inna niż $0$, na pierwszym miejscu odpadają aż dwie cyfry ($0$ i wybrana cyfra z końca), więc liczba możliwości na starcie spada z $9$ do $8$.'
+  - label: 'Przypadek II – ostatnia cyfra to $2, 4, 6$ albo $8$'
+    text: 'Do ostatniego pudełka trafia jedna z $4$ niezerowych cyfr parzystych ($4$ możliwości). W pierwszym pudełku (setki) nie wolno wpisać zera ani cyfry z końca ($8$ możliwości). W środkowym pudełku (dziesiątki) zero wraca do gry – odpadają tylko dwie użyte cyfry ($8$ możliwości).'
+    eq: 'n_2 = 8 \cdot 8 \cdot 4 = 256'
+    op: 'Łączymy oba rozłączne przypadki regułą dodawania'
+    why: 'Żadna liczba nie kończy się jednocześnie zerem i niezerową cyfrą parzystą, więc oba zbiory nie mają części wspólnej.'
+  - label: 'Suma obu przypadków'
+    eq: 'n = 72 + 256 = 328'
+    op: 'Wykonujemy błyskawiczny test kontrolny przez liczby nieparzyste'
+    why: 'Wszystkich liczb 3-cyfrowych o różnych cyfrach jest $648$. Suma parzystych i nieparzystych musi dać dokładnie $648$.'
+  - label: 'Test kontrolny – liczby 3-cyfrowe nieparzyste o różnych cyfrach'
+    text: 'Ostatnia cyfra to jedna z $5$ cyfr nieparzystych ($1, 3, 5, 7, 9$) – nigdy nie jest zerem, więc w pierwszym i drugim pudełku mamy zawsze po $8$ możliwości.'
+    eq: 'n_{\text{nieparz}} = 8 \cdot 8 \cdot 5 = 320'
+    note: 'Sprawdzenie sumy: $328 + 320 = 648$. Zgadza się co do jednej liczby! Parzystych jest o $8$ więcej, bo końcówka $0$ otwiera $9$ opcji na starcie zamiast $8$.'
+result: 'Istnieje $328$ liczb 3-cyfrowych parzystych o różnych cyfrach. Rozbicie względem zera rozwiązuje ten problem za każdym razem!'
 ```
 
 ```callout
@@ -135,89 +142,120 @@ text: |
 
 **Treść:** Ile istnieje liczb 3-cyfrowych podzielnych przez $5$, w których żadna cyfra się nie powtarza?
 
-**Rozwiązanie:** Liczba dzieli się przez $5$, gdy jej cyfrą jedności jest $0$ albo $5$. Cyfra $0$ ponownie pojawia się w warunku na końcu i w zakazie na początku – rozbijamy więc zadanie na dwa rozłączne przypadki:
-
-- **Przypadek I (cyfra jedności to $0$):**
-  Ostatnie pudełko: $1$ możliwość ($0$).
-  Pierwsze pudełko (setki): $9$ możliwości (dowolna z cyfr $1$–$9$).
-  Środkowe pudełko (dziesiątki): $8$ możliwości (pozostałe $8$ cyfr).
-  Liczba możliwości: $9 \cdot 8 \cdot 1 = 72$.
-- **Przypadek II (cyfra jedności to $5$):**
-  Ostatnie pudełko: $1$ możliwość ($5$).
-  Pierwsze pudełko (setki): $8$ możliwości (nie wolno wpisać ani $0$, ani już użytej cyfry $5$).
-  Środkowe pudełko (dziesiątki): $8$ możliwości (ze wszystkich $10$ cyfr odpadają tylko te dwie z pierwszego i ostatniego pudełka; zero jest tu dozwolone).
-  Liczba możliwości: $8 \cdot 8 \cdot 1 = 64$.
-
-Z reguły dodawania (przypadki są rozłączne):
-
-$$
-72 + 64 = 136
-$$
-
-**Szybkie oszacowanie kontrolne:** Co piąta liczba naturalna ($20\%$) dzieli się przez $5$, a $20\%$ z wszystkich $648$ liczb 3-cyfrowych o różnych cyfrach to ok. $130$. Wynik $136$ (ok. $21\%$) leży tuż obok i słusznie jest minimalnie większy, bo końcówka $0$ zostawia aż $9$ cyfr na początku zamiast $8$.
-
-**Odpowiedź:** Istnieje $136$ takich liczb.
+```derivation
+title: 'Przykład 1 – Liczby 3-cyfrowe podzielne przez 5 o różnych cyfrach'
+intro: 'Liczba dzieli się przez $5$, gdy jej cyfrą jedności jest $0$ albo $5$. Ponieważ cyfra $0$ pojawia się jednocześnie w warunku na końcu i w zakazie na początku, rozbijamy zliczanie na dwa rozłączne przypadki.'
+steps:
+  - label: 'Przypadek I – cyfra jedności to $0$'
+    text: 'Ostatnie pudełko: $1$ możliwość ($0$). Pierwsze pudełko (setki): $9$ możliwości (dowolna z cyfr $1$–$9$). Środkowe pudełko (dziesiątki): $8$ pozostałych cyfr.'
+    eq: 'n_1 = 9 \cdot 8 \cdot 1 = 72'
+    op: 'Rozpatrujemy drugi przypadek (cyfra jedności to $5$)'
+    why: 'Gdy na końcu stoi $5$, na miejscu setek nie wolno użyć ani zera, ani piątki, więc zamiast $9$ opcji zostaje tylko $8$.'
+  - label: 'Przypadek II – cyfra jedności to $5$'
+    text: 'Ostatnie pudełko: $1$ możliwość ($5$). Pierwsze pudełko (setki): $8$ możliwości (bez $0$ i bez $5$). Środkowe pudełko (dziesiątki): $8$ możliwości (zero wraca do gry, odpadają dwie już użyte cyfry).'
+    eq: 'n_2 = 8 \cdot 8 \cdot 1 = 64'
+    op: 'Dodajemy wyniki z obu przypadków (reguła dodawania)'
+    why: 'Żadna liczba nie może kończyć się jednocześnie cyfrą $0$ i cyfrą $5$, więc przypadki są rozłączne.'
+  - label: 'Łączna liczba możliwości'
+    eq: 'n = 72 + 64 = 136'
+    note: 'Szybkie oszacowanie kontrolne: co piąta liczba ($20\%$) dzieli się przez $5$, a $20\%$ z $648$ liczb 3-cyfrowych o różnych cyfrach to ok. $130$. Wynik $136$ (ok. $21\%$) leży tuż obok i słusznie jest minimalnie większy dzięki końcówce $0$.'
+result: 'Istnieje $136$ liczb 3-cyfrowych podzielnych przez $5$ o różnych cyfrach.'
+```
 
 ### Przykład 2: Polskie tablice rejestracyjne
 
 **Treść:** W pewnym powiecie tablica rejestracyjna zaczyna się od dwóch stałych liter oznaczających powiat (np. `KR`), a po nich następuje blok $5$ znaków: **cztery cyfry** (od $0$ do $9$, mogą się powtarzać, z zerami włącznie) oraz na samym końcu **jedna litera** wybrana z $20$ dozwolonych liter alfabetu. Ile różnych numerów rejestracyjnych można wydać w tym formacie?
-
-**Rozwiązanie:** Dwie pierwsze litery są narzucone z góry ($1$ możliwość). Pozostałe pięć pól wybieramy kolejno po sobie (spójnik „i” – reguła mnożenia):
 
 ```text
 [KR] - [ 10 ] [ 10 ] [ 10 ] [ 10 ] [ 20 ]
         cyfra  cyfra  cyfra  cyfra  litera
 ```
 
-Mnożymy liczby możliwości na kolejnych pozycjach:
-
-$$
-10 \cdot 10 \cdot 10 \cdot 10 \cdot 20 = 200\,000
-$$
-
-**Odpowiedź:** W tym formacie można wydać $200\,000$ różnych tablic rejestracyjnych.
+```derivation
+title: 'Przykład 2 – Polskie tablice rejestracyjne'
+intro: 'Dwie pierwsze litery są narzucone z góry ($1$ możliwość). Pozostałe pięć pól wybieramy kolejno po sobie (spójnik „i” – reguła mnożenia).'
+steps:
+  - label: 'Krok 1 – Liczba możliwości dla bloku czterech cyfr'
+    text: 'Każdą z czterech cyfr wybieramy niezależnie spośród $10$ cyfr (od $0$ do $9$, z powtórzeniami).'
+    eq: 'n_{\text{cyfry}} = 10 \cdot 10 \cdot 10 \cdot 10 = 10\,000'
+    op: 'Domnażamy liczbę możliwości wyboru ostatniej litery'
+    why: 'Po wyborze części cyfrowej dobieramy jedną z $20$ dozwolonych liter (kolejny etap – reguła mnożenia).'
+  - label: 'Krok 2 – Łączna liczba numerów rejestracyjnych'
+    eq: 'n = 1 \cdot 10\,000 \cdot 20 = 200\,000'
+result: 'W tym formacie można wydać $200\,000$ różnych tablic rejestracyjnych.'
+```
 
 ## Poćwicz samodzielnie
 
 ```reveal
-title: 'Zadanie 1: Liczby 4-cyfrowe nieparzyste o różnych cyfrach'
+title: 'Zadanie 1 – Liczby 4-cyfrowe nieparzyste o różnych cyfrach'
 prompt: 'Ile istnieje liczb 4-cyfrowych nieparzystych, w których wszystkie cyfry są różne?'
 hint: 'Zacznij od ostatniej cyfry (jedności). Czy zero może stać na końcu liczby nieparzystej? Zastanów się, czy w tym zadaniu w ogóle trzeba rozbijać zliczanie na przypadki.'
-answer: |
-  Cyfrą jedności liczby nieparzystej może być jedna z $5$ cyfr: $1, 3, 5, 7, 9$. Ponieważ zero nigdy nie jest cyfrą nieparzystą, w pierwszym pudełku (tysiące) zawsze odpada zero oraz wybrana cyfra jedności – zostaje więc zawsze $8$ możliwości.
-
-  Wypełniamy pudełka po kolei:
-  - ostatnie pudełko (jedności): $5$ możliwości,
-  - pierwsze pudełko (tysiące): $8$ możliwości,
-  - drugie pudełko (setki): $8$ możliwości (wraca zero, odpadają dwie już użyte cyfry),
-  - trzecie pudełko (dziesiątki): $7$ możliwości (odpadają trzy już użyte cyfry).
-
-  Z reguły mnożenia: $8 \cdot 8 \cdot 7 \cdot 5 = 2\,240$. Istnieje $2\,240$ takich liczb.
+steps:
+  - label: 'Krok 1 – Wybór ostatniej cyfry (jedności)'
+    text: 'Cyfrą jedności liczby nieparzystej może być jedna z $5$ cyfr: $1, 3, 5, 7, 9$.'
+    eq: 'k_{\text{jedności}} = 5'
+    op: 'Wypełniamy pierwsze pudełko (cyfrę tysięcy)'
+    why: 'Ponieważ zero nigdy nie jest cyfrą nieparzystą, w pierwszym pudełku zawsze odpada $0$ oraz cyfra wybrana na koniec – nie trzeba rozbijać zadania na przypadki.'
+  - label: 'Krok 2 – Wybór cyfry tysięcy'
+    text: 'Spośród $10$ cyfr wykluczamy zero oraz cyfrę stojącą już na końcu.'
+    eq: 'k_{\text{tysięcy}} = 10 - 2 = 8'
+    op: 'Wypełniamy pozostałe środkowe pudełka (setki i dziesiątki)'
+    why: 'Na środkowych pozycjach cyfra $0$ jest już dozwolona – odpadają tylko cyfry wykorzystane we wcześniejszych pudełkach.'
+  - label: 'Krok 3 – Wybór cyfry setek'
+    text: 'Na miejscu setek wraca do gry zero, a odpadają dwie już użyte cyfry.'
+    eq: 'k_{\text{setek}} = 10 - 2 = 8'
+    op: 'Przechodzimy do ostatniego pustego pudełka (cyfry dziesiątek)'
+    why: 'Z dziesięciu cyfr wykorzystaliśmy już trzy różne cyfry (jedności, tysięcy i setek).'
+  - label: 'Krok 4 – Wybór cyfry dziesiątek'
+    eq: 'k_{\text{dziesiątek}} = 10 - 3 = 7'
+    op: 'Mnożymy liczby możliwości ze wszystkich czterech pozycji'
+    why: 'Kolejne cyfry dobieramy po sobie (spójnik „i”), więc stosujemy regułę mnożenia.'
+  - label: 'Krok 5 – Obliczenie łącznej liczby możliwości'
+    eq: 'n = 8 \cdot 8 \cdot 7 \cdot 5 = 2\,240'
+result: 'Istnieje $2\,240$ liczb 4-cyfrowych nieparzystych o różnych cyfrach.'
 ```
 
 ```reveal
-title: 'Zadanie 2: Liczby z ograniczonego zestawu cyfr'
+title: 'Zadanie 2 – Liczby z ograniczonego zestawu cyfr'
 prompt: 'Ile istnieje liczb 3-cyfrowych większych od $400$ o różnych cyfrach, zbudowanych wyłącznie z cyfr ze zbioru $\{1, 2, 3, 4, 5, 6\}$?'
 hint: 'W tym zbiorze w ogóle nie ma cyfry $0$. Jakie cyfry mogą stać na miejscu setek, aby liczba była większa od $400$?'
-answer: |
-  Aby liczba 3-cyfrowa zbudowana z cyfr $\{1, 2, 3, 4, 5, 6\}$ była większa od $400$, jej cyfra setek musi wynosić $4$, $5$ albo $6$ (najmniejsza taka liczba to $412 > 400$).
-  - Pierwsze pudełko (setki): $3$ możliwości ($4, 5, 6$).
-  - Drugie pudełko (dziesiątki): $5$ możliwości (z $6$ cyfr zbioru odpada jedna już użyta).
-  - Trzecie pudełko (jedności): $4$ możliwości (odpadają dwie użyte cyfry).
-
-  Z reguły mnożenia: $3 \cdot 5 \cdot 4 = 60$. Można utworzyć $60$ takich liczb.
+steps:
+  - label: 'Krok 1 – Wybór cyfry setek'
+    text: 'Aby liczba 3-cyfrowa zbudowana z cyfr $\{1, 2, 3, 4, 5, 6\}$ była większa od $400$, jej cyfra setek musi wynosić $4$, $5$ albo $6$ (najmniejsza taka liczba to $412 > 400$).'
+    eq: 'k_{\text{setek}} = 3'
+    op: 'Wypełniamy pudełko dziesiątek bez powtórzeń'
+    why: 'W dostępnym zbiorze $6$ cyfr w ogóle nie ma zera, więc po wyborze cyfry setek zostaje dokładnie $5$ wolnych cyfr.'
+  - label: 'Krok 2 – Wybór cyfry dziesiątek'
+    eq: 'k_{\text{dziesiątek}} = 6 - 1 = 5'
+    op: 'Wypełniamy ostatnie pudełko (cyfrę jedności)'
+    why: 'Z sześciu cyfr dwie są już wykorzystane, więc zostają $4$ możliwości.'
+  - label: 'Krok 3 – Wybór cyfry jedności'
+    eq: 'k_{\text{jedności}} = 6 - 2 = 4'
+    op: 'Łączymy etapy regułą mnożenia'
+    why: 'Wybieramy kolejno trzy cyfry jednej liczby (spójnik „i”), dlatego mnożymy liczby możliwości.'
+  - label: 'Krok 4 – Obliczenie wyniku'
+    eq: 'n = 3 \cdot 5 \cdot 4 = 60'
+result: 'Można utworzyć $60$ takich liczb.'
 ```
 
 ```reveal
-title: 'Zadanie 3: Kody do domofonu o różnej długości'
+title: 'Zadanie 3 – Kody do domofonu o różnej długości'
 prompt: 'Administrator bloku pozwala ustawić kod do domofonu o długości **3 cyfr** albo **4 cyfr**. W obu wersjach kod nie może zaczynać się od zera, ale pozostałe cyfry mogą się powtarzać. Ile różnych kodów można ustawić?'
 hint: 'Kody 3-cyfrowe i 4-cyfrowe tworzą dwa całkowicie rozłączne zbiory. Policz każdy z nich regułą mnożenia, a potem połącz wyniki regułą dodawania.'
-answer: |
-  - Liczba kodów 3-cyfrowych bez zera na początku: $9 \cdot 10 \cdot 10 = 900$.
-  - Liczba kodów 4-cyfrowych bez zera na początku: $9 \cdot 10 \cdot 10 \cdot 10 = 9\,000$.
-
-  Ponieważ żaden kod nie ma jednocześnie 3 i 4 cyfr, stosujemy regułę dodawania:
-  $900 + 9\,000 = 9\,900$ możliwych kodów.
+steps:
+  - label: 'Krok 1 – Liczba kodów 3-cyfrowych'
+    text: 'Na pierwszej pozycji nie może stać zero ($9$ możliwości), a na dwóch kolejnych dozwolone jest wszystkie $10$ cyfr.'
+    eq: 'n_3 = 9 \cdot 10 \cdot 10 = 900'
+    op: 'Analogicznie wyznaczamy liczbę kodów 4-cyfrowych'
+    why: 'Kody 4-cyfrowe tworzą oddzielny przypadek, mający o jedną cyfrę więcej ($10$ dodatkowych możliwości).'
+  - label: 'Krok 2 – Liczba kodów 4-cyfrowych'
+    eq: 'n_4 = 9 \cdot 10 \cdot 10 \cdot 10 = 9\,000'
+    op: 'Łączymy oba zbiory regułą dodawania'
+    why: 'Żaden kod nie ma jednocześnie $3$ i $4$ cyfr – oba zbiory są całkowicie rozłączne.'
+  - label: 'Krok 3 – Łączna liczba kodów'
+    eq: 'n = 900 + 9\,000 = 9\,900'
+result: 'Można ustawić $9\,900$ różnych kodów do domofonu.'
 ```
 
 ## Dopasuj sytuację do strategii liczenia
@@ -258,7 +296,12 @@ questions:
         feedback: 'Sprawdź środkowe pudełka – cyfry w PIN-ie mogą się powtarzać, więc w drugim i trzecim pudełku jest po $10$ możliwości.'
       - text: '$100$'
         feedback: 'Tu łączymy cztery kolejne etapy spójnikiem „i”, więc mnożymy: $5 \cdot 10 \cdot 10 \cdot 5$.'
-    explanation: 'Pierwsza cyfra: $5$ możliwości ($0, 2, 4, 6, 8$), druga i trzecia: po $10$ możliwości, czwarta: $5$ możliwości ($1, 3, 5, 7, 9$). Razem $5 \cdot 10 \cdot 10 \cdot 5 = 2\,500$.'
+    explanation: |
+      Wyznaczamy liczbę możliwości na każdej z czterech pozycji: pierwsza cyfra to jedna z $5$ parzystych ($0, 2, 4, 6, 8$), druga i trzecia dają po $10$ możliwości, a czwarta to jedna z $5$ nieparzystych ($1, 3, 5, 7, 9$). Z reguły mnożenia:
+
+      $$
+      5 \cdot 10 \cdot 10 \cdot 5 = 2\,500
+      $$
   - question: 'W kawiarni jest $5$ rodzajów herbaty, $4$ rodzaje kawy i $3$ rodzaje ciast. Zamawiasz **jeden** ciepły napój oraz **jedno** ciasto. Ile różnych zestawów (napój + ciasto) możesz skomponować?'
     options:
       - text: '$27$'
@@ -269,7 +312,18 @@ questions:
         feedback: 'Dodanie $5 + 4 + 3 = 12$ policzyłoby wybór jednego dowolnego produktu z menu, a nie pary (napój + ciasto).'
       - text: '$23$'
         feedback: 'Najpierw dodaj rozłączne opcje napoju ($5 + 4 = 9$), a dopiero potem pomnóż przez $3$ rodzaje ciasta.'
-    explanation: 'Najpierw stosujemy regułę dodawania dla wyboru jednego napoju ($5 + 4 = 9$), a potem regułę mnożenia dla dobrania ciasta ($9 \cdot 3 = 27$).'
+    explanation: |
+      Najpierw stosujemy regułę dodawania dla wyboru jednego ciepłego napoju (herbata albo kawa):
+
+      $$
+      5 + 4 = 9
+      $$
+
+      Następnie stosujemy regułę mnożenia, aby dobrać jedno z $3$ ciast:
+
+      $$
+      9 \cdot 3 = 27
+      $$
   - question: 'Ile jest wszystkich liczb **dwucyfrowych parzystych o różnych cyfrach**?'
     options:
       - text: '$41$'
@@ -277,10 +331,31 @@ questions:
       - text: '$45$'
         feedback: '$45$ to wszystkie liczby dwucyfrowe parzyste (od $10$ do $98$). Wśród nich są jednak cztery liczby o jednakowych cyfrach: $22, 44, 66, 88$.'
       - text: '$40$'
-        feedback: 'Sprawdź oba przypadki: gdy na końcu stoi $0$, mamy $9$ liczb ($10, 20, \ldots, 90$); gdy na końcu stoi $2, 4, 6$ lub $8$, mamy $8 \cdot 4 = 32$ liczby. Razem $9 + 32 = 41$.'
+        feedback: 'Sprawdź oba przypadki: gdy na końcu stoi $0$, mamy $9$ liczb ($10, 20, \ldots, 90$), a dla końcówek $2, 4, 6, 8$ jest ich $32$ – łącznie $41$.'
       - text: '$36$'
         feedback: 'Wynik $9 \cdot 4 = 36$ pomija liczby kończące się zerem albo błędnie liczy liczbę wyborów na pierwszym miejscu.'
-    explanation: 'Przypadek I (kończy się na $0$): $9 \cdot 1 = 9$. Przypadek II (kończy się na $2, 4, 6, 8$): $8 \cdot 4 = 32$. Razem $9 + 32 = 41$. Kontrolnie: spośród $45$ parzystych liczb dwucyfrowych odrzucamy $22, 44, 66, 88$, zostaje $41$.'
+    explanation: |
+      Rozbijamy zliczanie na dwa rozłączne przypadki względem ostatniej cyfry.
+
+      Przypadek I (ostatnia cyfra to $0$):
+
+      $$
+      9 \cdot 1 = 9
+      $$
+
+      Przypadek II (ostatnia cyfra to $2, 4, 6$ lub $8$):
+
+      $$
+      8 \cdot 4 = 32
+      $$
+
+      Łączymy oba wyniki regułą dodawania:
+
+      $$
+      9 + 32 = 41
+      $$
+
+      Kontrolnie: spośród $45$ parzystych liczb dwucyfrowych odrzucamy $22, 44, 66, 88$ i zostaje dokładnie $41$ liczb.
 ```
 
 ## Podsumowanie

@@ -32,7 +32,15 @@ title: Przeliczanie kalorii, kilokalorii i dżuli
 text: |
   Związek między kaloriami a dżulami wynosi:
 
-  $$1\ \text{cal} \approx 4{,}19\ \text{J} \qquad \text{oraz} \qquad 1\ \text{kcal} = 1000\ \text{cal} \approx 4{,}19\ \text{kJ}$$
+  $$
+  1\ \text{cal} \approx 4{,}19\ \text{J}
+  $$
+
+  Dla kilokalorii ($1\ \text{kcal} = 1000\ \text{cal}$):
+
+  $$
+  1\ \text{kcal} \approx 4{,}19\ \text{kJ}
+  $$
 
   W szybkich rachunkach pamięciowych można mnożyć kilokalorie przez $4{,}2$, aby uzyskać kilodżule.
 ```
@@ -40,15 +48,27 @@ text: |
 ```callout
 kind: uwaga
 title: Pułapka potocznych „kalorii” na etykietach!
-text: 'Kiedy ktoś mówi, że dziennie potrzebuje „2000 kalorii”, ma w rzeczywistości na myśli **2000 kilokalorii** ($2000\ \text{kcal} \approx 8380\ \text{kJ} \approx 8{,}4\ \text{MJ}$)! Prawdziwe $2000\ \text{cal}$ to zaledwie $8{,}4\ \text{kJ}$ – energia małego kawałka jabłka. Na opakowaniach zawsze sprawdzaj przedrostek **kcal** i wartość w **kJ**.'
+text: 'Kiedy ktoś mówi, że dziennie potrzebuje „2000 kalorii”, ma w rzeczywistości na myśli **2000 kilokalorii** ($2000\ \text{kcal} \approx 8380\ \text{kJ}$, czyli ok. $8{,}4\ \text{MJ}$)! Prawdziwe $2000\ \text{cal}$ to zaledwie $8{,}4\ \text{kJ}$ – energia małego kawałka jabłka. Na opakowaniach zawsze sprawdzaj przedrostek **kcal** i wartość w **kJ**.'
 ```
 
 ### Jak czytać etykietę produktu?
 
-Sprawdźmy typowy baton o masie $50\ \text{g}$, na którym widnieje wartość energetyczna $1050\ \text{kJ}$ (czyli ok. $250\ \text{kcal}$). Jeśli po zjedzeniu ruszymy w trasę, to przybliżony czas „spalania” tej energii (z uwzględnieniem sprawności mięśni) wynosi:
-- **spokojny marsz** (wydatek ok. $15\ \text{kJ/min}$): $\frac{1050}{15} = 70\ \text{min}$,
-- **energiczna jazda rowerem** (ok. $30\ \text{kJ/min}$): $\frac{1050}{30} = 35\ \text{min}$,
-- **szybki bieg** (ok. $45\ \text{kJ/min}$): $\frac{1050}{45} \approx 23\ \text{min}$.
+```derivation
+title: 'Przykład – Ile minut ruchu zużywa energię czekoladowego batona?'
+intro: 'Typowy baton o masie $50\ \text{g}$ ma wartość energetyczną $E = 1050\ \text{kJ}$ (ok. $250\ \text{kcal}$). Obliczamy przybliżony czas „spalania” tej energii (z uwzględnieniem sprawności mięśni) dla trzech aktywności.'
+steps:
+  - label: 'Spokojny marsz (wydatek ok. $15\ \text{kJ/min}$)'
+    eq: 't_1 = \frac{1050\ \text{kJ}}{15\ \text{kJ/min}} = 70\ \text{min}'
+    op: 'Porównujemy z energiczną jazdą rowerem (ok. $30\ \text{kJ/min}$)'
+    why: 'Dzielimy energię batona $E$ przez tempo zużywania energii na minutę. Kilodżule się skracają, a czas $t$ (od ang. *time*) otrzymujemy w minutach.'
+  - label: 'Energiczna jazda rowerem (wydatek ok. $30\ \text{kJ/min}$)'
+    eq: 't_2 = \frac{1050\ \text{kJ}}{30\ \text{kJ/min}} = 35\ \text{min}'
+    op: 'Porównujemy z szybkim biegiem (ok. $45\ \text{kJ/min}$)'
+    why: 'Dwukrotnie większe tempo spalania energii skraca potrzebny czas dokładnie o połowę.'
+  - label: 'Szybki bieg (wydatek ok. $45\ \text{kJ/min}$)'
+    eq: 't_3 = \frac{1050\ \text{kJ}}{45\ \text{kJ/min}} \approx 23\ \text{min}'
+result: 'Energia jednego batona ($1050\ \text{kJ}$) odpowiada ok. $70\ \text{min}$ marszu, $35\ \text{min}$ energicznej jazdy na rowerze albo $23\ \text{min}$ szybkiego biegu.'
+```
 
 Zauważ, że nawet leżąc zupełnie bez ruchu, ludzki organizm zużywa około $70\text{–}90\ \text{W}$ (podstawowa przemiana materii na pracę mózgu, serca i utrzymanie $36{,}6\ ^\circ\text{C}$) – czyli świeci ciepłem mniej więcej jak dawna stuwatowa żarówka!
 
@@ -242,7 +262,15 @@ text: |
 
   To wcale nie jest perpetuum mobile! Pompa ciepła **nie tworzy** energii z niczego – ona zużywa $1\ \text{kWh}$ prądu do napędzenia sprężarki, aby **przepompować** z powietrza lub gruntu na zewnątrz dodatkowe $2\text{–}3\ \text{kWh}$ energii wewnętrznej:
 
-  $$Q_{\text{ciepłe}} = Q_{\text{zimne}} + W_{\text{prąd}} = 3\ \text{kWh} + 1\ \text{kWh} = 4\ \text{kWh}$$
+  $$
+  Q_{\text{ciepłe}} = Q_{\text{zimne}} + W_{\text{prąd}}
+  $$
+
+  Na przykład dla $Q_{\text{zimne}} = 3\ \text{kWh}$ oraz $W_{\text{prąd}} = 1\ \text{kWh}$ dom otrzymuje:
+
+  $$
+  3\ \text{kWh} + 1\ \text{kWh} = 4\ \text{kWh}
+  $$
 
   Stosunek dostarczonego ciepła do zużytej energii elektrycznej nazywamy **współczynnikiem wydajności COP** ($\text{COP} = \frac{Q_{\text{ciepłe}}}{W_{\text{prąd}}}$, zwykle $3\text{–}4$).
 ```
@@ -264,14 +292,51 @@ items:
 title: 'Zadanie 1: Posiłek w kilodżulach i minuty na rowerze'
 prompt: 'Obiad ma wartość energetyczną $600\ \text{kcal}$. a) Przelicz tę energię na kilodżule i megadżule (przyjmij $1\ \text{kcal} = 4{,}19\ \text{kJ}$). b) Ile minut energicznej jazdy rowerem (wydatek energetyczny $30\ \text{kJ/min}$) odpowiada energii tego posiłku?'
 hint: 'Pomnóż $600$ przez $4{,}19$, a wynik podziel przez $30\ \text{kJ/min}$.'
-answer: 'a) $E = 600 \cdot 4{,}19\ \text{kJ} = 2514\ \text{kJ} \approx 2{,}51\ \text{MJ}$. b) Czas jazdy: $t = \frac{2514\ \text{kJ}}{30\ \text{kJ/min}} = 83{,}8\ \text{min}$, czyli około **1 godziny i 24 minut** energicznej jazdy na rowerze!'
+steps:
+  - label: 'Część a) – Przeliczenie na kilodżule i megadżule'
+    eq: 'E = 600 \cdot 4{,}19\ \text{kJ}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Jedna kilokaloria odpowiada $4{,}19\ \text{kJ}$ energii, więc liczbę kilokalorii mnożymy przez $4{,}19$.'
+  - eq: 'E = 2514\ \text{kJ}'
+    op: 'Przeliczamy kilodżule na megadżule (dzielimy przez $1000$)'
+    why: 'Przedrostek *mega* oznacza milion dżuli, więc $1\ \text{MJ} = 1000\ \text{kJ}$.'
+  - eq: 'E \approx 2{,}51\ \text{MJ}'
+    op: 'W części b) dzielimy energię posiłku przez wydatek energetyczny jazdy rowerem ($30\ \text{kJ/min}$)'
+    why: 'Czas $t$ (od ang. *time*) otrzymamy jako iloraz całkowitej energii $E$ (w $\text{kJ}$) i tempa jej zużywania (w $\text{kJ/min}$).'
+  - label: 'Część b) – Czas energicznej jazdy na rowerze'
+    eq: 't = \frac{2514\ \text{kJ}}{30\ \text{kJ/min}}'
+    op: 'Wykonujemy dzielenie i przeliczamy wynik na godziny i minuty'
+    why: 'Kilodżule się skracają i zostają minuty; jedna godzina ma $60\ \text{min}$.'
+  - eq: 't = 83{,}8\ \text{min}'
+result: 'a) Obiad dostarcza $2514\ \text{kJ}$, czyli ok. $2{,}51\ \text{MJ}$. b) Odpowiada to $83{,}8\ \text{min}$, czyli około **1 godzinie i 24 minutom** energicznej jazdy na rowerze.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Grzejnik elektryczny czy pompa ciepła?'
 prompt: 'Do ogrzania domu w mroźny dzień potrzeba $Q = 42\ \text{kWh}$ ciepła. Oblicz, ile energii elektrycznej (w $\text{kWh}$) zużyje: a) zwykły grzejnik elektryczny (sprawność $100\%$), b) pompa ciepła pracująca tego dnia ze współczynnikiem $\text{COP} = 3{,}5$. Ile energii pompa ciepła pobrała „za darmo” z otoczenia?'
 hint: 'Dla pompy ciepła użyj $\text{COP} = \frac{Q_{\text{ciepłe}}}{W_{\text{prąd}}}$ oraz bilansu $Q_{\text{ciepłe}} = Q_{\text{zimne}} + W_{\text{prąd}}$.'
-answer: 'a) Grzejnik elektryczny zużyje dokładnie **$42\ \text{kWh}$** prądu. b) Pompa ciepła pobierze z sieci tylko $W_{\text{prąd}} = \frac{42\ \text{kWh}}{3{,}5} = 12\ \text{kWh}$ energii elektrycznej – czyli **3,5 razy mniej**! Pozostałe $Q_{\text{zimne}} = 42\ \text{kWh} - 12\ \text{kWh} = 30\ \text{kWh}$ ciepła zostało przepompowane z powietrza lub gruntu na zewnątrz domu.'
+steps:
+  - label: 'Część a) – Zwykły grzejnik elektryczny'
+    text: 'Grzejnik zamienia prąd w ciepło w stosunku $1 : 1$, więc pobiera tyle energii elektrycznej, ile oddaje ciepła:'
+    eq: 'W_{\text{grzejnik}} = 42\ \text{kWh}'
+    op: 'W części b) zapisujemy definicję współczynnika wydajności $\text{COP}$'
+    why: 'Skrót $\text{COP}$ pochodzi od ang. *Coefficient of Performance* i oznacza stosunek ciepła dostarczonego do domu ($Q_{\text{ciepłe}}$) do pracy elektrycznej sprężarki ($W_{\text{prąd}}$).'
+  - label: 'Część b) – Energia elektryczna pobrana przez pompę ciepła'
+    eq: '\text{COP} = \frac{Q_{\text{ciepłe}}}{W_{\text{prąd}}}'
+    op: 'Przekształcamy wzór względem zużytej energii elektrycznej $W_{\text{prąd}}$'
+    why: 'Mnożymy obie strony przez $W_{\text{prąd}}$, a następnie dzielimy przez $\text{COP}$, aby wyznaczyć pobór prądu z sieci.'
+  - eq: 'W_{\text{prąd}} = \frac{Q_{\text{ciepłe}}}{\text{COP}}'
+    op: 'Podstawiamy $Q_{\text{ciepłe}} = 42\ \text{kWh}$ oraz $\text{COP} = 3{,}5$'
+    why: 'Współczynnik $\text{COP}$ jest wielkością bezwymiarową, więc wynik otrzymujemy bezpośrednio w $\text{kWh}$.'
+  - eq: 'W_{\text{prąd}} = \frac{42\ \text{kWh}}{3{,}5} = 12\ \text{kWh}'
+    op: 'Wyznaczamy ciepło pobrane z otoczenia z bilansu $Q_{\text{ciepłe}} = Q_{\text{zimne}} + W_{\text{prąd}}$'
+    why: 'Zgodnie z zasadą zachowania energii brakująca część ciepła nie powstaje z niczego, lecz zostaje przepompowana z powietrza lub gruntu na zewnątrz budynku.'
+  - label: 'Ciepło pobrane z otoczenia'
+    eq: 'Q_{\text{zimne}} = Q_{\text{ciepłe}} - W_{\text{prąd}}'
+    op: 'Podstawiamy $42\ \text{kWh}$ oraz $12\ \text{kWh}$'
+    why: 'Odejmujemy energię elektryczną z sieci od całkowitego ciepła dostarczonego do domu.'
+  - eq: 'Q_{\text{zimne}} = 42\ \text{kWh} - 12\ \text{kWh} = 30\ \text{kWh}'
+result: 'a) Grzejnik elektryczny zużyje **$42\ \text{kWh}$** prądu. b) Pompa ciepła pobierze z sieci tylko **$12\ \text{kWh}$** ($3{,}5$ razy mniej), a pozostałe **$30\ \text{kWh}$** przepompuje z powietrza lub gruntu na zewnątrz domu.'
 ```
 
 ```reveal
@@ -295,7 +360,7 @@ questions:
       - text: 'Około $45\ \text{kJ}$'
         feedback: 'Kilokaloria jest ponad czterokrotnie większa od kilodżula ($1\ \text{kcal} \approx 4{,}19\ \text{kJ}$).'
       - text: 'Około $189\ \text{J}$'
-        feedback: 'Uważaj na przedrostek „kilo”: $45\ \text{kcal} \approx 189\ \text{kJ} = 189\ 000\ \text{J}$.'
+        feedback: 'Uważaj na przedrostek „kilo”: $45\ \text{kcal}$ to około $189\ \text{kJ}$, czyli aż $189\,000\ \text{J}$, a nie $189\ \text{J}$.'
   - question: 'Co się stanie ze średnią temperaturą w szczelnie zamkniętym pokoju, jeśli otworzymy na godzinę drzwi włączonej do gniazdka lodówki?'
     options:
       - text: 'Temperatura w pokoju wzrośnie, ponieważ lodówka oddaje z tyłu całe ciepło pobrane ze środka plus energię elektryczną zużytą przez sprężarkę.'
@@ -340,7 +405,7 @@ questions:
 
 ## Podsumowanie
 
-- **Wartość energetyczna** żywności i **wartość opałowa** paliw wyrażają ilość energii chemicznej uwalnianej podczas utleniania; $1\ \text{kcal} = 1000\ \text{cal} \approx 4{,}19\ \text{kJ}$.
+- **Wartość energetyczna** żywności i **wartość opałowa** paliw wyrażają ilość energii chemicznej uwalnianej podczas utleniania; $1\ \text{kcal} = 1000\ \text{cal}$ (czyli ok. $4{,}19\ \text{kJ}$).
 - Przy ocenie opłacalności paliw liczy się nie sama cena kilograma, lecz koszt jednego użytecznego megadżula (z uwzględnieniem wartości opałowej, wilgotności i sprawności urządzenia).
 - **Lodówka, klimatyzator i pompa ciepła** działają według tego samego obiegu: **parownik** (pobiera ciepło przy niskim ciśnieniu) → **sprężarka** (podnosi ciśnienie i temperaturę) → **skraplacz** (oddaje ciepło przy wysokim ciśnieniu) → **zawór rozprężny** (obniża ciśnienie).
 - Z bilansu $Q_{\text{ciepłe}} = Q_{\text{zimne}} + W_{\text{prąd}}$ wynika, że otwarta lodówka **ogrzewa** zamknięty pokój.

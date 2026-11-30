@@ -52,8 +52,10 @@ Rozłóżmy każdą literę na czynniki pierwsze, korzystając z angielskich i �
 Wartość stałej $k$ w próżni (i praktycznie w powietrzu) wynosi:
 
 $$
-k \approx 8{,}99 \cdot 10^9\text{ }\frac{\text{N} \cdot \text{m}^2}{\text{C}^2} \approx 9 \cdot 10^9\text{ }\frac{\text{N} \cdot \text{m}^2}{\text{C}^2}
+k \approx 8{,}99 \cdot 10^9\text{ }\frac{\text{N} \cdot \text{m}^2}{\text{C}^2}
 $$
+
+W obliczeniach szkolnych stosujemy wygodne zaokrąglenie $k \approx 9 \cdot 10^9\text{ }\frac{\text{N} \cdot \text{m}^2}{\text{C}^2}$.
 
 Co oznacza ta astronomicznie wielka liczba $9 \cdot 10^9$? Że gdyby udało się umieścić dwa gigantyczne ładunki po $+1\text{ C}$ w odległości $1\text{ m}$ od siebie, odpychałyby się siłą aż $9$ miliardów niutonów – mniej więcej tyle, ile waży milion samochodów osobowych!
 
@@ -84,27 +86,39 @@ Dla wody $\varepsilon_r \approx 81$! Oznacza to, że woda osłabia przyciąganie
 
 ## Głębokie „dlaczego?”: pojedynek tytanów (10³⁶ do 1!)
 
-Sprawdźmy teraz rachunkiem, ile razy siła odpychania elektrostatycznego między dwoma protonami przewyższa ich wzajemne przyciąganie grawitacyjne. Dla dwóch protonów oddalonych o dowolną odległość $r$:
+Sprawdźmy teraz rachunkiem, ile razy siła odpychania elektrostatycznego między dwoma protonami przewyższa ich wzajemne przyciąganie grawitacyjne:
 
-$$
-F_e = k \cdot \frac{e^2}{r^2}, \qquad F_g = G \cdot \frac{m_p^2}{r^2}
-$$
-
-Podzielmy $F_e$ przez $F_g$. Zauważ, jak pięknie skraca się $r^2$ – wynik **nie zależy od odległości**!
-
-$$
-\frac{F_e}{F_g} = \frac{k \cdot e^2}{G \cdot m_p^2}
-$$
-
-Podstawmy znane stałe przyrody: $k \approx 9 \cdot 10^9\text{ }\frac{\text{N}\cdot\text{m}^2}{\text{C}^2}$, $e \approx 1{,}6 \cdot 10^{-19}\text{ C}$, stałą grawitacji $G \approx 6{,}67 \cdot 10^{-11}\text{ }\frac{\text{N}\cdot\text{m}^2}{\text{kg}^2}$ (ang. *gravitational constant*) oraz masę protonu $m_p \approx 1{,}67 \cdot 10^{-27}\text{ kg}$ (ang. *mass of proton*):
-
-$$
-\begin{aligned}
-k \cdot e^2 &= 9 \cdot 10^9 \cdot (1{,}6 \cdot 10^{-19})^2 \approx 2{,}30 \cdot 10^{-28}\text{ N}\cdot\text{m}^2 \\
-G \cdot m_p^2 &= 6{,}67 \cdot 10^{-11} \cdot (1{,}67 \cdot 10^{-27})^2 \approx 1{,}86 \cdot 10^{-64}\text{ N}\cdot\text{m}^2 \\
-\frac{F_e}{F_g} &= \frac{2{,}30 \cdot 10^{-28}}{1{,}86 \cdot 10^{-64}} \approx 1{,}24 \cdot 10^{36}
-\end{aligned}
-$$
+```derivation
+title: 'Pojedynek sił – siła elektrostatyczna kontra grawitacja dla dwóch protonów'
+intro: 'Obliczmy stosunek siły odpychania elektrostatycznego $F_e$ do siły przyciągania grawitacyjnego $F_g$ dla dwóch protonów oddalonych o dowolną odległość $r$.'
+steps:
+  - label: 'Krok 1 – Zapisanie obu sił dla pary protonów'
+    text: 'Każdy proton ma ładunek elementarny $e$ oraz masę $m_p$.'
+    eq: 'F_e = k \cdot \frac{e^2}{r^2}, \qquad F_g = G \cdot \frac{m_p^2}{r^2}'
+    op: 'Dzielimy stronami siłę elektrostatyczną $F_e$ przez siłę grawitacyjną $F_g$'
+    why: 'Obie siły maleją jak $\frac{1}{r^2}$, więc przy dzieleniu kwadrat odległości całkowicie się skróci – ich stosunek w ogóle nie zależy od odległości $r$!'
+  - label: 'Krok 2 – Skrócenie kwadratu odległości $r^2$'
+    eq: '\frac{F_e}{F_g} = \frac{k \cdot e^2}{G \cdot m_p^2}'
+    op: 'Obliczamy osobno licznik $k \cdot e^2$'
+    why: 'Podstawiamy stałą Coulomba $k \approx 9 \cdot 10^9\text{ }\frac{\text{N}\cdot\text{m}^2}{\text{C}^2}$ oraz ładunek elementarny $e \approx 1{,}6 \cdot 10^{-19}\text{ C}$ (*elementary charge*).'
+  - label: 'Krok 3 – Wartość licznika (część elektrostatyczna)'
+    eq: 'k \cdot e^2 \approx 9 \cdot 10^9 \cdot (1{,}6 \cdot 10^{-19})^2\text{ N}\cdot\text{m}^2'
+    op: 'Wykonujemy potęgowanie i mnożenie'
+    why: 'Jednostki $\text{C}^2$ się skracają, a wykładnik wynosi $9 + 2 \cdot (-19) = -29$, co po przesunięciu przecinka daje $2{,}30 \cdot 10^{-28}$.'
+  - eq: 'k \cdot e^2 \approx 2{,}30 \cdot 10^{-28}\text{ N}\cdot\text{m}^2'
+    op: 'Obliczamy mianownik $G \cdot m_p^2$'
+    why: 'Podstawiamy stałą grawitacji $G \approx 6{,}67 \cdot 10^{-11}\text{ }\frac{\text{N}\cdot\text{m}^2}{\text{kg}^2}$ (*gravitational constant*) oraz masę protonu $m_p \approx 1{,}67 \cdot 10^{-27}\text{ kg}$ (*mass of proton*).'
+  - label: 'Krok 4 – Wartość mianownika (część grawitacyjna)'
+    eq: 'G \cdot m_p^2 \approx 6{,}67 \cdot 10^{-11} \cdot (1{,}67 \cdot 10^{-27})^2\text{ N}\cdot\text{m}^2'
+    op: 'Wykonujemy potęgowanie i mnożenie'
+    why: 'Jednostki $\text{kg}^2$ skracają się, a wykładnik wynosi $-11 + 2 \cdot (-27) = -65$, co po zapisaniu w notacji naukowej daje $1{,}86 \cdot 10^{-64}$.'
+  - eq: 'G \cdot m_p^2 \approx 1{,}86 \cdot 10^{-64}\text{ N}\cdot\text{m}^2'
+    op: 'Dzielimy licznik przez mianownik'
+    why: 'Jednostki $\text{N}\cdot\text{m}^2$ skracają się do liczby bezwymiarowej, a odejmowanie wykładników daje $-28 - (-64) = 36$.'
+  - label: 'Krok 5 – Stosunek obu sił'
+    eq: '\frac{F_e}{F_g} = \frac{2{,}30 \cdot 10^{-28}}{1{,}86 \cdot 10^{-64}} \approx 1{,}24 \cdot 10^{36}'
+result: 'Między dwoma protonami siła elektrostatyczna jest około **$1{,}24 \cdot 10^{36}$ razy** (ponad jeden sekstylion razy!) silniejsza od przyciągania grawitacyjnego, niezależnie od odległości $r$.'
+```
 
 Ponad **jeden sekstylion** ($10^{36}$ – jedynka z trzydziestoma sześcioma zerami!) razy silniejsza! Zatem **dlaczego na co dzień o orbitach planet, spadaniu jabłek i kształcie galaktyk decyduje grawitacja, a nie prawo Coulomba?**
 
@@ -143,65 +157,109 @@ Zanim przejdziesz do obliczeń, miej pod ręką cztery najczęściej spotykane p
 | $\text{m}$ | mili (*milli*) | $10^{-3}$ | $1\text{ mC} = 10^{-3}\text{ C}$ |
 | $\mu$ | mikro (*micro*) | $10^{-6}$ | $2\text{ }\mu\text{C} = 2 \cdot 10^{-6}\text{ C}$ |
 | $\text{n}$ | nano (*nano*) | $10^{-9}$ | $5\text{ nC} = 5 \cdot 10^{-9}\text{ C}$ |
-| $\text{c}$ | centy (*centi*) | $10^{-2}$ | $30\text{ cm} = 0{,}3\text{ m} = 3 \cdot 10^{-1}\text{ m}$ |
+| $\text{c}$ | centy (*centi*) | $10^{-2}$ | $30\text{ cm} = 0{,}3\text{ m}$ (czyli $3 \cdot 10^{-1}\text{ m}$) |
 
 ## Przykłady rozwiązane krok po kroku
 
 ### Przykład 1. Obliczanie siły z przedrostkami μC i cm
 
-Dwa małe ładunki punktowe $q_1 = +2\text{ }\mu\text{C}$ oraz $q_2 = -3\text{ }\mu\text{C}$ umieszczono w powietrzu w odległości $r = 30\text{ cm}$ od siebie. Oblicz wartość siły elektrostatycznej działającej między nimi i określ, czy ładunki się przyciągają, czy odpychają.
-
-**Rozwiązanie:**
-1. Przeliczamy dane na jednostki podstawowe układu SI:
-   - $\lvert q_1 \rvert = 2\text{ }\mu\text{C} = 2 \cdot 10^{-6}\text{ C}$,
-   - $\lvert q_2 \rvert = 3\text{ }\mu\text{C} = 3 \cdot 10^{-6}\text{ C}$,
-   - $r = 30\text{ cm} = 0{,}3\text{ m} \implies r^2 = (0{,}3\text{ m})^2 = 0{,}09\text{ m}^2 = 9 \cdot 10^{-2}\text{ m}^2$.
-2. Podstawiamy do prawa Coulomba (zwróć uwagę, jak wygodnie skraca się $9$ z licznika i mianownika!):
-
-$$
-F = k \cdot \frac{\lvert q_1 \cdot q_2 \rvert}{r^2} = 9 \cdot 10^9 \cdot \frac{2 \cdot 10^{-6} \cdot 3 \cdot 10^{-6}}{9 \cdot 10^{-2}} = \frac{6 \cdot 10^{9 - 6 - 6}}{10^{-2}} = 6 \cdot 10^{-3 - (-2)} = 6 \cdot 10^{-1}\text{ N} = 0{,}6\text{ N}
-$$
-
-3. Ładunki mają przeciwne znaki ($+$ i $-$), więc **przyciągają się** siłami o wartości $0{,}6\text{ N}$ każda.
+```derivation
+title: 'Przykład 1 – Obliczanie siły z przedrostkami μC i cm'
+intro: 'Dwa małe ładunki punktowe $q_1 = +2\text{ }\mu\text{C}$ oraz $q_2 = -3\text{ }\mu\text{C}$ umieszczono w powietrzu w odległości $r = 30\text{ cm}$ od siebie. Oblicz wartość siły elektrostatycznej działającej między nimi i określ, czy ładunki się przyciągają, czy odpychają.'
+steps:
+  - label: 'Krok 1 – Przeliczenie danych na jednostki SI'
+    text: 'Zapisujemy ładunki w kulombach ($\lvert q_1 \rvert = 2 \cdot 10^{-6}\text{ C}$, $\lvert q_2 \rvert = 3 \cdot 10^{-6}\text{ C}$), a odległość $r = 30\text{ cm}$ ($0{,}3\text{ m}$) podnosimy do kwadratu.'
+    eq: 'r^2 = (0{,}3\text{ m})^2 = 9 \cdot 10^{-2}\text{ m}^2'
+    op: 'Zapisujemy wzór prawa Coulomba'
+    why: 'Wartość siły elektrostatycznej $F$ (*force*) wyznaczamy z wartości bezwzględnych ładunków ($q$ – *quantity*); ich znaki posłużą osobno do ustalenia, czy siła przyciąga, czy odpycha.'
+  - label: 'Krok 2 – Podstawienie danych do wzoru'
+    eq: 'F = k \cdot \frac{\lvert q_1 \cdot q_2 \rvert}{r^2}'
+    op: 'Wstawiamy wartości liczbowe wraz z jednostkami'
+    why: 'Zapis $r^2 = 9 \cdot 10^{-2}\text{ m}^2$ pozwala natychmiast skrócić dziewiątkę ze stałej $k = 9 \cdot 10^9\text{ }\frac{\text{N}\cdot\text{m}^2}{\text{C}^2}$.'
+  - eq: 'F = 9 \cdot 10^9\text{ }\frac{\text{N}\cdot\text{m}^2}{\text{C}^2} \cdot \frac{2 \cdot 10^{-6}\text{ C} \cdot 3 \cdot 10^{-6}\text{ C}}{9 \cdot 10^{-2}\text{ m}^2}'
+    op: 'Skracamy $9$ oraz łączymy potęgi dziesiątki w liczniku ($9 - 6 - 6 = -3$)'
+    why: 'Jednostki $\text{m}^2$ i $\text{C}^2$ się skracają (zostają niutony $\text{N}$), a iloczyn $2 \cdot 3$ daje $6$.'
+  - label: 'Krok 3 – Uproszczenie wykładników i wynik'
+    eq: 'F = \frac{6 \cdot 10^{-3}}{10^{-2}}\text{ N}'
+    op: 'Odejmujemy wykładniki potęg ($-3 - (-2) = -1$)'
+    why: 'Dzielenie przez $10^{-2}$ odpowiada mnożeniu przez $10^2$ – uważaj na podwójny znak minus!'
+  - eq: 'F = 6 \cdot 10^{-1}\text{ N} = 0{,}6\text{ N}'
+    note: 'Ładunki mają przeciwne znaki ($+$ i $-$), więc wzajemnie się **przyciągają**.'
+result: 'Ładunki **przyciągają się** siłami o wartości $F = 0{,}6\text{ N}$ każda.'
+```
 
 ### Przykład 2. Wyznaczanie odległości między ładunkami
 
-Dwa ładunki $q_1 = +4\text{ nC}$ oraz $q_2 = +9\text{ nC}$ umieszczone w powietrzu odpychają się siłą $F = 9 \cdot 10^{-5}\text{ N}$. W jakiej odległości od siebie się znajdują?
-
-**Rozwiązanie:**
-1. Zapisujemy dane w układzie SI: $q_1 = 4 \cdot 10^{-9}\text{ C}$, $q_2 = 9 \cdot 10^{-9}\text{ C}$, $F = 9 \cdot 10^{-5}\text{ N}$.
-2. Przekształcamy prawo Coulomba $F = k \frac{\lvert q_1 q_2 \rvert}{r^2}$, aby wyznaczyć $r^2$:
-
-$$
-r^2 = \frac{k \cdot \lvert q_1 \cdot q_2 \rvert}{F}
-$$
-
-3. Podstawiamy liczby i wyciągamy pierwiastek:
-
-$$
-r^2 = \frac{9 \cdot 10^9 \cdot 4 \cdot 10^{-9} \cdot 9 \cdot 10^{-9}}{9 \cdot 10^{-5}} = \frac{36 \cdot 10^{-9}}{10^{-5}} = 36 \cdot 10^{-4}\text{ m}^2
-$$
-
-$$
-r = \sqrt{36 \cdot 10^{-4}\text{ m}^2} = 6 \cdot 10^{-2}\text{ m} = 6\text{ cm}
-$$
-
-Ładunki znajdują się w odległości $6\text{ cm}$ od siebie.
+```derivation
+title: 'Przykład 2 – Wyznaczanie odległości między ładunkami'
+intro: 'Dwa ładunki $q_1 = +4\text{ nC}$ oraz $q_2 = +9\text{ nC}$ umieszczone w powietrzu odpychają się siłą $F = 9 \cdot 10^{-5}\text{ N}$. W jakiej odległości od siebie się znajdują?'
+steps:
+  - label: 'Krok 1 – Zapisanie danych i przekształcenie wzoru'
+    text: 'Przeliczamy ładunki na kulomby: $q_1 = 4 \cdot 10^{-9}\text{ C}$ oraz $q_2 = 9 \cdot 10^{-9}\text{ C}$. Wychodzimy ze wzoru prawa Coulomba.'
+    eq: 'F = k \cdot \frac{\lvert q_1 \cdot q_2 \rvert}{r^2}'
+    op: 'Mnożymy obie strony przez $r^2$ i dzielimy przez $F$'
+    why: 'Szukana odległość $r$ (*radius*) stoi w mianowniku w drugiej potędze, więc najpierw wygodnie wyznaczamy $r^2$, a pierwiastek wyciągniemy na końcu.'
+  - eq: 'r^2 = \frac{k \cdot \lvert q_1 \cdot q_2 \rvert}{F}'
+    op: 'Podstawiamy dane liczbowe z jednostkami SI'
+    why: 'Wszystkie wielkości są w układzie SI ($\text{C}$, $\text{N}$), dzięki czemu wynik wyjdzie w metrach kwadratowych ($\text{m}^2$).'
+  - label: 'Krok 2 – Obliczenie $r^2$'
+    eq: 'r^2 = \frac{9 \cdot 10^9\text{ }\frac{\text{N}\cdot\text{m}^2}{\text{C}^2} \cdot 4 \cdot 10^{-9}\text{ C} \cdot 9 \cdot 10^{-9}\text{ C}}{9 \cdot 10^{-5}\text{ N}}'
+    op: 'Skracamy $9$ oraz łączymy potęgi w liczniku ($9 - 9 - 9 = -9$)'
+    why: 'Jedna dziewiątka skraca się z mianownikiem, zostaje $4 \cdot 9 = 36$, a jednostki $\text{N}$ i $\text{C}^2$ się znoszą.'
+  - eq: 'r^2 = \frac{36 \cdot 10^{-9}}{10^{-5}}\text{ m}^2'
+    op: 'Odejmujemy wykładniki potęg ($-9 - (-5) = -4$)'
+    why: 'Otrzymujemy parzysty wykładnik $-4$ oraz pełny kwadrat $36 = 6^2$, co ułatwi pierwiastkowanie.'
+  - eq: 'r^2 = 36 \cdot 10^{-4}\text{ m}^2'
+    op: 'Wyciągamy pierwiastek kwadratowy z obu stron'
+    why: 'Odległość $r$ jest dodatnia; pierwiastkując potęgę $10^{-4}$, dzielimy wykładnik na pół ($\sqrt{10^{-4}} = 10^{-2}$).'
+  - label: 'Krok 3 – Wyznaczenie odległości $r$'
+    eq: 'r = \sqrt{36 \cdot 10^{-4}\text{ m}^2} = 6 \cdot 10^{-2}\text{ m}'
+    note: 'W centymetrach to dokładnie $6\text{ cm}$.'
+result: 'Ładunki znajdują się w odległości $r = 6\text{ cm}$ ($0{,}06\text{ m}$) od siebie.'
+```
 
 ## Zadania do samodzielnego sprawdzenia
 
 ```reveal
 title: 'Zadanie 1: Siła odpychania w powietrzu'
 prompt: 'Dwie niewielkie naelektryzowane kulki o ładunkach $q_1 = +5\text{ }\mu\text{C}$ i $q_2 = +8\text{ }\mu\text{C}$ znajdują się w powietrzu w odległości $r = 20\text{ cm}$. Oblicz wartość siły elektrostatycznej między nimi i określ charakter oddziaływania.'
-hint: 'Zamień $20\text{ cm}$ na $0{,}2\text{ m}$ i podnieś do kwadratu: $r^2 = 0{,}04\text{ m}^2 = 4 \cdot 10^{-2}\text{ m}^2$. Nie zapomnij o zamianie $\mu\text{C}$ na $10^{-6}\text{ C}$.'
-answer: 'Podstawiamy do wzoru: $F = 9 \cdot 10^9 \cdot \frac{5 \cdot 10^{-6} \cdot 8 \cdot 10^{-6}}{4 \cdot 10^{-2}} = 9 \cdot 10^9 \cdot \frac{40 \cdot 10^{-12}}{4 \cdot 10^{-2}} = 9 \cdot 10^9 \cdot 10 \cdot 10^{-10} = 9\text{ N}$. Ponieważ oba ładunki są dodatnie, kulki **odpychają się** siłą $9\text{ N}$.'
+hint: 'Zamień $20\text{ cm}$ na $0{,}2\text{ m}$ i podnieś do kwadratu: $r^2 = 0{,}04\text{ m}^2$ (czyli $4 \cdot 10^{-2}\text{ m}^2$). Nie zapomnij o zamianie $\mu\text{C}$ na $10^{-6}\text{ C}$.'
+steps:
+  - label: 'Krok 1 – Przeliczenie danych na jednostki SI'
+    text: 'Zapisujemy ładunki jako $q_1 = 5 \cdot 10^{-6}\text{ C}$ i $q_2 = 8 \cdot 10^{-6}\text{ C}$, a odległość $r = 20\text{ cm}$ ($0{,}2\text{ m}$) podnosimy do kwadratu.'
+    eq: 'r^2 = (0{,}2\text{ m})^2 = 4 \cdot 10^{-2}\text{ m}^2'
+    op: 'Podstawiamy dane do prawa Coulomba $F = k \cdot \frac{\lvert q_1 \cdot q_2 \rvert}{r^2}$'
+    why: 'Użycie kulombów, metrów i stałej $k = 9 \cdot 10^9\text{ }\frac{\text{N}\cdot\text{m}^2}{\text{C}^2}$ gwarantuje otrzymanie siły $F$ (*force*) bezpośrednio w niutonach ($\text{N}$).'
+  - label: 'Krok 2 – Podstawienie i uproszczenie ułamka'
+    eq: 'F = 9 \cdot 10^9\text{ }\frac{\text{N}\cdot\text{m}^2}{\text{C}^2} \cdot \frac{5 \cdot 10^{-6}\text{ C} \cdot 8 \cdot 10^{-6}\text{ C}}{4 \cdot 10^{-2}\text{ m}^2}'
+    op: 'Mnożymy licznik ($5 \cdot 8 = 40$, $10^{-6} \cdot 10^{-6} = 10^{-12}$)'
+    why: 'Wyodrębnienie czynnika $40$ w liczniku pozwoli błyskawicznie skrócić go z czwórką w mianowniku.'
+  - eq: 'F = 9 \cdot 10^9 \cdot \frac{40 \cdot 10^{-12}}{4 \cdot 10^{-2}}\text{ N}'
+    op: 'Dzielimy $40$ przez $4$ oraz odejmujemy wykładniki ($-12 - (-2) = -10$)'
+    why: 'Otrzymujemy $10 \cdot 10^{-10} = 10^{-9}$, co idealnie zniesie się z $10^9$ w stałej elektrostatycznej $k$!'
+  - label: 'Krok 3 – Wynik i charakter oddziaływania'
+    eq: 'F = 9 \cdot 10^9 \cdot 10^{-9}\text{ N} = 9\text{ N}'
+    note: 'Ponieważ oba ładunki są dodatnie (jednoimienne), kulki wzajemnie się **odpychają**.'
+result: 'Kulki **odpychają się** siłą elektrostatyczną o wartości $F = 9\text{ N}$.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Jak zmieni się siła bez podstawiania stałej k?'
 prompt: 'Dwa ładunki punktowe w pewnej odległości odpychają się siłą $F_1 = 16\text{ N}$. Następnie odległość między nimi zwiększono dwukrotnie, pierwszy ładunek zwiększono trzykrotnie, a drugi zmniejszono o połowę. Ile wynosi nowa siła $F_2$?'
 hint: 'Nie musisz znać pierwotnych wartości $q_1$, $q_2$ ani $r$! Zapisz iloraz czynników: w liczniku iloczyn zmian ładunków, w mianowniku kwadrat zmiany odległości.'
-answer: 'Nowa siła to $F_2 = F_1 \cdot \frac{3 \cdot \frac{1}{2}}{2^2} = 16\text{ N} \cdot \frac{1{,}5}{4} = 16\text{ N} \cdot \frac{3}{8} = 6\text{ N}$. Mimo trzykrotnego wzrostu jednego ładunku podwojenie odległości (czterokrotny spadek!) i zmniejszenie drugiego ładunku o połowę spowodowały, że siła spadła do $6\text{ N}$.'
+steps:
+  - label: 'Krok 1 – Zapisanie ilorazu czynników zmiany'
+    text: 'Z prawa Coulomba $F \propto \frac{\lvert q_1 \cdot q_2 \rvert}{r^2}$: pierwszy ładunek mnożymy przez $3$, drugi przez $\frac{1}{2}$, a odległość przez $2$.'
+    eq: 'F_2 = F_1 \cdot \frac{3 \cdot \frac{1}{2}}{2^2}'
+    op: 'Upraszczamy ułamek w czynniku skali'
+    why: 'Dwukrotne oddalenie zmniejsza siłę aż $2^2 = 4$ razy (prawo odwrotnych kwadratów), a iloczyn ładunków zmienia się w stosunku $3 \cdot \frac{1}{2} = \frac{3}{2}$, więc $\frac{3/2}{4} = \frac{3}{8}$.'
+  - label: 'Krok 2 – Podstawienie początkowej siły $F_1 = 16\text{ N}$'
+    eq: 'F_2 = 16\text{ N} \cdot \frac{3}{8}'
+    op: 'Skracamy $16$ przez $8$ i mnożymy przez $3$'
+    why: 'Z $\frac{16}{8} = 2$ od razu dostajemy $2 \cdot 3 = 6$ bez konieczności wyznaczania początkowych ładunków i odległości.'
+  - label: 'Krok 3 – Wynik końcowy'
+    eq: 'F_2 = 6\text{ N}'
+result: 'Nowa siła odpychania wynosi $F_2 = 6\text{ N}$ – mimo trzykrotnego wzrostu jednego ładunku podwojenie odległości i zmniejszenie drugiego ładunku o połowę obniżyły siłę do $6\text{ N}$.'
 ```
 
 ## Połącz cechy z właściwym oddziaływaniem
@@ -237,7 +295,18 @@ questions:
         feedback: 'Uważaj na kwadrat odległości w mianowniku! Trzykrotny wzrost odległości zmniejsza siłę $3^2 = 9$ razy, a nie $3$ razy.'
       - text: '$108\text{ N}$'
         feedback: 'Gdy oddalamy ładunki, siła maleje, nie rośnie.'
-    explanation: 'Zgodnie z prawem Coulomba $F \propto \frac{1}{r^2}$. Zwiększenie $r$ trzykrotnie zmniejsza siłę $3^2 = 9$ razy: $F'' = \frac{36\text{ N}}{9} = 4\text{ N}$.'
+    explanation: |
+      Zgodnie z prawem Coulomba siła jest odwrotnie proporcjonalna do kwadratu odległości ($F \propto \frac{1}{r^2}$). Zwiększenie odległości $r$ trzykrotnie zmniejsza więc siłę $3^2 = 9$ razy:
+
+      $$
+      F' = \frac{36\text{ N}}{9}
+      $$
+
+      Po wykonaniu dzielenia otrzymujemy:
+
+      $$
+      F' = 4\text{ N}
+      $$
   - question: 'Ładunek $q_1 = +50\text{ nC}$ znajduje się w pobliżu ładunku $q_2 = -5\text{ nC}$. Które zdanie o siłach między nimi jest prawdziwe?'
     options:
       - text: 'Oba ładunki przyciągają się siłami o dokładnie równych wartościach i przeciwnych zwrotach.'

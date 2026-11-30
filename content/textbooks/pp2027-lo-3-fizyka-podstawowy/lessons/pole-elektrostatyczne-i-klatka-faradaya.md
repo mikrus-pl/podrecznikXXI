@@ -55,11 +55,24 @@ Sprawdźmy pochodzenie liter i jednostek w zestawieniu polsko-angielskim:
 | ładunek źródłowy | *source charge* (*Quantity*) | $Q$ | kulomb ($\text{C}$) |
 | ładunek próbny | *test charge* | $q_0$ | kulomb ($\text{C}$) |
 
-Zwróć uwagę na bardzo ważną własność: **natężenie $E$ NIE zależy od ładunku próbnego $q_0$!** Jeśli włożysz w to samo miejsce dwa razy większy ładunek próbny, to zadziała na niego dwa razy większa siła $F$, więc iloraz $F / q_0$ pozostanie identyczny. Dla pojedynczego ładunku punktowego $Q$ w próżni otrzymujemy z prawa Coulomba:
+Zwróć uwagę na bardzo ważną własność: **natężenie $E$ NIE zależy od ładunku próbnego $q_0$!** Jeśli włożysz w to samo miejsce dwa razy większy ładunek próbny, to zadziała na niego dwa razy większa siła $F$, więc iloraz $F / q_0$ pozostanie identyczny. Dla pojedynczego ładunku punktowego $Q$ w próżni otrzymujemy wzór na natężenie pola wprost z prawa Coulomba:
 
-$$
-E = \frac{F}{q_0} = \frac{k \cdot \frac{\lvert Q \rvert \cdot q_0}{r^2}}{q_0} = k \cdot \frac{\lvert Q \rvert}{r^2}
-$$
+```derivation
+title: 'Wyprowadzenie wzoru na natężenie pola ładunku punktowego'
+intro: 'Sprawdźmy, skąd wynika, że natężenie pola $E$ w odległości $r$ od ładunku źródłowego $Q$ w próżni nie zależy od ładunku próbnego $q_0$.'
+steps:
+  - label: 'Krok 1 – Definicja natężenia pola'
+    eq: 'E = \frac{F}{q_0}'
+    op: 'Podstawiamy siłę z prawa Coulomba $F = k \cdot \frac{\lvert Q \rvert \cdot q_0}{r^2}$'
+    why: 'Na dodatni ładunek próbny $q_0$ (ang. *test charge*) w odległości $r$ (*radius*) od ładunku źródłowego $Q$ (*source charge*) działa siła elektrostatyczna $F$ (*force*) opisana prawem Coulomba.'
+  - label: 'Krok 2 – Podstawienie siły Coulomba'
+    eq: 'E = \frac{k \cdot \frac{\lvert Q \rvert \cdot q_0}{r^2}}{q_0}'
+    op: 'Skracamy ładunek próbny $q_0$ w liczniku i mianowniku'
+    why: 'Ładunek próbny $q_0 > 0$ pojawia się jednocześnie w liczniku (we wzorze na siłę $F$) i w mianowniku definicji natężenia $E$ (*electric field*), więc całkowicie znika ze wzoru.'
+  - label: 'Krok 3 – Wzór końcowy'
+    eq: 'E = k \cdot \frac{\lvert Q \rvert}{r^2}'
+result: 'Natężenie pola ładunku punktowego $E$ zależy wyłącznie od ładunku źródłowego $Q$ oraz kwadratu odległości $r$, a nie od ładunku próbnego $q_0$.'
+```
 
 A jeśli w znanym polu $\vec{E}$ umieścisz dowolny ładunek $q$, siłę na niego obliczasz natychmiast jako $F = \lvert q \rvert \cdot E$. Zapamiętaj kierunek tej siły:
 - na ładunek **dodatni** ($q > 0$) siła działa **zgodnie** ze zwrotem wektora $\vec{E}$,
@@ -112,7 +125,7 @@ steps:
   - title: '3. Powstaje własne „kontrpole” metalu'
     text: 'Rozsunięte ładunki na ściankach klatki ($+$ po prawej, $-$ po lewej) wytwarzają własne, wewnętrzne pole indukcyjne $\vec{E}_{\text{ind}}$, skierowane dokładnie **przeciwnie** (w lewo) do pola zewnętrznego!'
   - title: '4. Idealna równowaga: zero w środku!'
-    text: 'Elektrony przesuwają się dokładnie do momentu, aż pole wewnętrzne w całości zniesie pole zewnętrzne. Wewnątrz pustej przestrzeni klatki wypadkowe natężenie pola wynosi **dokładnie zero**: $\vec{E}_{\text{wewn}} = \vec{E}_{\text{zewn}} + \vec{E}_{\text{ind}} = \vec{0}$!'
+    text: 'Elektrony przesuwają się dokładnie do momentu, aż pole wewnętrzne w całości zniesie pole zewnętrzne ($\vec{E}_{\text{ind}} = -\vec{E}_{\text{zewn}}$). Wewnątrz pustej przestrzeni klatki wypadkowe natężenie pola wynosi **dokładnie zero**: $\vec{E}_{\text{wewn}} = \vec{0}$!'
 done: 'Metalowa powłoka automatycznie „kasuje” zewnętrzne pole elektryczne we własnym wnętrzu.'
 ```
 
@@ -148,40 +161,62 @@ Zrozumienie pola elektrycznego i klatki Faradaya pozwala zastąpić mity skutecz
 
 ### Przykład 1. Natężenie pola i siła działająca na elektron
 
-W pewnym punkcie pola elektrostatycznego na dodatni ładunek próbny $q_0 = +2\text{ nC}$ działa siła $F = 6 \cdot 10^{-5}\text{ N}$ skierowana pionowo w górę.
-a) Oblicz wartość i określ kierunek natężenia pola $\vec{E}$ w tym punkcie.
-b) Jaką siłą i w którą stronę to samo pole zadziała na pojedynczy elektron umieszczony w tym punkcie?
-
-**Rozwiązanie:**
-a) Zamieniamy ładunek próbny na kulomby: $q_0 = 2\text{ nC} = 2 \cdot 10^{-9}\text{ C}$. Obliczamy natężenie pola ze wzoru $E = \frac{F}{q_0}$:
-
-$$
-E = \frac{6 \cdot 10^{-5}\text{ N}}{2 \cdot 10^{-9}\text{ C}} = 3 \cdot 10^{-5 - (-9)}\text{ }\frac{\text{N}}{\text{C}} = 3 \cdot 10^4\text{ }\frac{\text{N}}{\text{C}} = 30\,000\text{ }\frac{\text{N}}{\text{C}}
-$$
-
-Ponieważ ładunek próbny jest dodatni, wektor $\vec{E}$ ma ten sam zwrot co siła $\vec{F}$ – **pionowo w górę**.
-
-b) Wartość ładunku elektronu wynosi $\lvert q_e \rvert = e = 1{,}6 \cdot 10^{-19}\text{ C}$. Obliczamy wartość siły:
-
-$$
-F_e = e \cdot E = 1{,}6 \cdot 10^{-19}\text{ C} \cdot 3 \cdot 10^4\text{ }\frac{\text{N}}{\text{C}} = 4{,}8 \cdot 10^{-15}\text{ N}
-$$
-
-Ponieważ elektron ma ładunek **ujemny**, siła $\vec{F}_e$ działa **przeciwnie** do wektora $\vec{E}$, czyli **pionowo w dół**.
+```derivation
+title: 'Przykład 1 – Natężenie pola i siła działająca na elektron'
+intro: |
+  W pewnym punkcie pola elektrostatycznego na dodatni ładunek próbny $q_0 = +2\text{ nC}$ działa siła $F = 6 \cdot 10^{-5}\text{ N}$ skierowana pionowo w górę.
+  a) Oblicz wartość i określ kierunek natężenia pola $\vec{E}$ w tym punkcie.
+  b) Jaką siłą i w którą stronę to samo pole zadziała na pojedynczy elektron umieszczony w tym punkcie?
+steps:
+  - label: 'Krok 1 – Zamiana jednostki ładunku próbnego na SI'
+    text: 'Przedrostek nano ($\text{n}$) oznacza $10^{-9}$, więc ładunek $q_0 = 2\text{ nC}$ zapisujemy w kulombach.'
+    eq: 'q_0 = 2 \cdot 10^{-9}\text{ C}'
+    op: 'Zapisujemy definicję natężenia pola $E = \frac{F}{q_0}$ dla podpunktu a)'
+    why: 'Natężenie pola $E$ (od *electric field*) to stosunek siły $F$ (*force*, w niutonach $\text{N}$) do wartości dodatniego ładunku próbnego $q_0$ (*test charge*, w kulombach $\text{C}$).'
+  - label: 'Krok 2 – Podstawienie danych liczbowych (podpunkt a)'
+    eq: 'E = \frac{6 \cdot 10^{-5}\text{ N}}{2 \cdot 10^{-9}\text{ C}}'
+    op: 'Dzielimy liczby i odejmujemy wykładniki potęg dziesiątki ($-5 - (-9) = 4$)'
+    why: 'Podczas dzielenia potęg o tej samej podstawie odejmujemy wykładniki – uważaj na podwójny znak minus przy wykładniku $-9$ w mianowniku.'
+  - eq: 'E = 3 \cdot 10^4\text{ }\frac{\text{N}}{\text{C}}'
+    note: 'To dokładnie $30\,000\text{ N/C}$. Ponieważ ładunek próbny $q_0$ jest dodatni, wektor $\vec{E}$ ma ten sam zwrot co siła $\vec{F}$ – **pionowo w górę**.'
+    op: 'Przechodzimy do podpunktu b): wzór na siłę działającą na elektron $F_e = e \cdot E$'
+    why: 'Wartość siły w znanym polu wynosi $F = \lvert q \rvert \cdot E$, a wartość ładunku elektronu to ładunek elementarny $\lvert q_e \rvert = e$ (gdzie $e = 1{,}6 \cdot 10^{-19}\text{ C}$).'
+  - label: 'Krok 3 – Siła działająca na elektron (podpunkt b)'
+    eq: 'F_e = 1{,}6 \cdot 10^{-19}\text{ C} \cdot 3 \cdot 10^4\text{ }\frac{\text{N}}{\text{C}}'
+    op: 'Mnożymy współczynniki i dodajemy wykładniki potęg ($-19 + 4 = -15$)'
+    why: 'Kulomby ($\text{C}$) w liczniku i mianowniku się skracają, więc otrzymujemy wynik bezpośrednio w niutonach ($\text{N}$).'
+  - eq: 'F_e = 4{,}8 \cdot 10^{-15}\text{ N}'
+    note: 'Ponieważ elektron ma ładunek **ujemny**, siła $\vec{F}_e$ działa **przeciwnie** do wektora $\vec{E}$, czyli **pionowo w dół**.'
+result: 'a) Natężenie pola wynosi $E = 3 \cdot 10^4\text{ N/C}$ ($30\,000\text{ N/C}$) i jest skierowane pionowo w górę; b) na elektron działa siła $F_e = 4{,}8 \cdot 10^{-15}\text{ N}$ skierowana pionowo w dół.'
+```
 
 ### Przykład 2. Kiedy powietrze przestaje być izolatorem?
 
-W suchym powietrzu dochodzi do przeskoku iskry elektrycznej (przebicia powietrza), gdy natężenie pola osiągnie ok. $E = 3 \cdot 10^6\text{ N/C}$. Jaki ładunek punktowy $Q$ wytwarza tak silne pole w odległości $r = 30\text{ cm}$ od siebie?
-
-**Rozwiązanie:**
-1. Zamieniamy odległość na metry: $r = 30\text{ cm} = 0{,}3\text{ m}$, więc $r^2 = 0{,}09\text{ m}^2 = 9 \cdot 10^{-2}\text{ m}^2$.
-2. Korzystamy ze wzoru na natężenie pola ładunku punktowego $E = k \frac{\lvert Q \rvert}{r^2}$ i wyznaczamy $\lvert Q \rvert$:
-
-$$
-\lvert Q \rvert = \frac{E \cdot r^2}{k} = \frac{3 \cdot 10^6 \cdot 9 \cdot 10^{-2}}{9 \cdot 10^9} = 3 \cdot 10^{6 - 2 - 9}\text{ C} = 3 \cdot 10^{-5}\text{ C} = 30\text{ }\mu\text{C}
-$$
-
-Wystarczy zaledwie $30$ mikrokulombów skupionych w jednym punkcie, by w promieniu $30\text{ cm}$ powietrze zaczęło się jonizować!
+```derivation
+title: 'Przykład 2 – Kiedy powietrze przestaje być izolatorem?'
+intro: 'W suchym powietrzu dochodzi do przeskoku iskry elektrycznej (przebicia powietrza), gdy natężenie pola osiągnie ok. $E = 3 \cdot 10^6\text{ N/C}$. Jaki ładunek punktowy $Q$ wytwarza tak silne pole w odległości $r = 30\text{ cm}$ od siebie?'
+steps:
+  - label: 'Krok 1 – Przeliczenie odległości na metry i obliczenie $r^2$'
+    text: 'Zamieniamy odległość $r = 30\text{ cm}$ na metry ($r = 0{,}3\text{ m}$) i podnosimy do kwadratu.'
+    eq: 'r^2 = (0{,}3\text{ m})^2 = 0{,}09\text{ m}^2'
+    note: 'W notacji wykładniczej zapisujemy to jako $r^2 = 9 \cdot 10^{-2}\text{ m}^2$.'
+    op: 'Zapisujemy wzór na natężenie pola ładunku punktowego'
+    why: 'Dla ładunku punktowego w powietrzu natężenie $E$ (*electric field*) zależy od stałej elektrostatycznej $k \approx 9 \cdot 10^9\text{ }\frac{\text{N}\cdot\text{m}^2}{\text{C}^2}$, wartości ładunku źródłowego $\lvert Q \rvert$ (*quantity*) i kwadratu odległości $r$ (*radius*).'
+  - label: 'Krok 2 – Przekształcenie wzoru względem $\lvert Q \rvert$'
+    eq: 'E = k \cdot \frac{\lvert Q \rvert}{r^2}'
+    op: 'Mnożymy obie strony przez $r^2$ i dzielimy przez stałą $k$'
+    why: 'Najpierw przekształcamy wzór na symbolach, aby wyizolować szukany ładunek $\lvert Q \rvert$ i uniknąć przedwczesnego zaokrąglania.'
+  - eq: '\lvert Q \rvert = \frac{E \cdot r^2}{k}'
+    op: 'Podstawiamy dane liczbowe z jednostkami układu SI'
+    why: 'Zapis $r^2 = 9 \cdot 10^{-2}\text{ m}^2$ pozwala od razu skrócić czynnik $9$ ze stałą $k = 9 \cdot 10^9\text{ }\frac{\text{N}\cdot\text{m}^2}{\text{C}^2}$.'
+  - label: 'Krok 3 – Obliczenie wartości ładunku'
+    eq: '\lvert Q \rvert = \frac{3 \cdot 10^6\text{ }\frac{\text{N}}{\text{C}} \cdot 9 \cdot 10^{-2}\text{ m}^2}{9 \cdot 10^9\text{ }\frac{\text{N}\cdot\text{m}^2}{\text{C}^2}}'
+    op: 'Skracamy $9$ oraz łączymy potęgi dziesiątki ($6 - 2 - 9 = -5$)'
+    why: 'Jednostki $\text{N}$ i $\text{m}^2$ skracają się, a $\frac{1/\text{C}}{1/\text{C}^2} = \text{C}$, więc wynik ma jednostkę kulomba ($\text{C}$).'
+  - eq: '\lvert Q \rvert = 3 \cdot 10^{-5}\text{ C}'
+    note: 'Ponieważ $1\text{ }\mu\text{C} = 10^{-6}\text{ C}$, odpowiada to wartości $30\text{ }\mu\text{C}$.'
+result: 'Wystarczy zaledwie $\lvert Q \rvert = 3 \cdot 10^{-5}\text{ C}$ ($30\text{ }\mu\text{C}$) skupione w jednym punkcie, by w promieniu $30\text{ cm}$ powietrze zaczęło się jonizować!'
+```
 
 ## Zadania do samodzielnego sprawdzenia
 
@@ -189,14 +224,30 @@ Wystarczy zaledwie $30$ mikrokulombów skupionych w jednym punkcie, by w promien
 title: 'Zadanie 1: Ładunek ujemny w polu jednorodnym'
 prompt: 'Między dwiema równoległymi metalowymi płytami panuje jednorodne pole elektrostatyczne o natężeniu $E = 4\,000\text{ N/C}$, skierowane poziomo w prawo. W polu tym umieszczono małą kulkę o ładunku $q = -5\text{ }\mu\text{C}$. Oblicz wartość siły działającej na kulkę oraz podaj jej zwrot.'
 hint: 'Skorzystaj ze wzoru $F = \lvert q \rvert \cdot E$. Pamiętaj o zamianie $\mu\text{C}$ na $10^{-6}\text{ C}$ oraz o tym, jak znak minus wpływa na zwrot siły.'
-answer: 'Wartość siły wynosi $F = 5 \cdot 10^{-6}\text{ C} \cdot 4 \cdot 10^3\text{ N/C} = 20 \cdot 10^{-3}\text{ N} = 0{,}02\text{ N}$. Ponieważ ładunek kulki jest **ujemny**, siła działa **przeciwnie** do linii pola $\vec{E}$, czyli poziomo w **lewo**.'
+steps:
+  - label: 'Krok 1 – Zapisanie danych w jednostkach SI'
+    text: 'Przedrostek mikro ($\mu$) oznacza $10^{-6}$, a natężenie pola zapisujemy jako $E = 4 \cdot 10^3\text{ N/C}$.'
+    eq: '\lvert q \rvert = 5 \cdot 10^{-6}\text{ C}'
+    op: 'Stosujemy wzór na wartość siły w polu elektrostatycznym'
+    why: 'Z definicji natężenia $E = \frac{F}{\lvert q \rvert}$ po pomnożeniu przez $\lvert q \rvert$ otrzymujemy $F = \lvert q \rvert \cdot E$ ($F$ – *force*, $q$ – *charge*, $E$ – *electric field*). Znak ładunku pomijamy w wartości bezwzględnej, a wykorzystamy go przy wyznaczaniu zwrotu.'
+  - label: 'Krok 2 – Podstawienie danych do wzoru'
+    eq: 'F = \lvert q \rvert \cdot E'
+    op: 'Wstawiamy $\lvert q \rvert$ w kulombach oraz $E$ w $\text{N/C}$'
+    why: 'Jednostki $\text{C}$ skracają się w iloczynie, co daje siłę bezpośrednio w niutonach ($\text{N}$).'
+  - eq: 'F = 5 \cdot 10^{-6}\text{ C} \cdot 4 \cdot 10^3\text{ }\frac{\text{N}}{\text{C}}'
+    op: 'Mnożymy liczby ($5 \cdot 4 = 20$) i dodajemy wykładniki ($-6 + 3 = -3$)'
+    why: 'Otrzymujemy $20 \cdot 10^{-3}\text{ N}$, czyli dokładnie $0{,}02\text{ N}$.'
+  - label: 'Krok 3 – Wynik i zwrot siły'
+    eq: 'F = 0{,}02\text{ N}'
+    note: 'Ponieważ ładunek kulki jest **ujemny** ($q < 0$), siła działa **przeciwnie** do wektora natężenia pola $\vec{E}$, czyli poziomo w **lewo**.'
+result: 'Na kulkę działa siła elektrostatyczna o wartości $F = 0{,}02\text{ N}$ skierowana poziomo w **lewo**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Telefon w folii aluminiowej a telefon w aucie'
 prompt: 'Jeśli szczelnie owiniesz smartfon folią aluminiową i spróbujesz na niego zadzwonić z innego aparatu, połączenie nie dotrze – telefon straci zasięg. Dlaczego jednak bez problemu rozmawiasz przez telefon w samochodzie, skoro metalowe nadwozie auta też jest klatką Faradaya?'
 hint: 'Zastanów się, z czego zrobione są okna samochodu i jak ich rozmiar ma się do długości fal telefonii komórkowej (kilkanaście centymetrów).'
-answer: 'Szczelna folia aluminiowa tworzy zamkniętą klatkę Faradaya, która blokuje fale elektromagnetyczne sieci komórkowej (prądy wyindukowane w folii znoszą pole fali w środku). Samochód ma jednak duże szklane okna – są one wielokrotnie większe od długości fal telefonii komórkowej (rzędu $10\text{–}30\text{ cm}$), więc sygnał bez trudu wnika przez szyby. Mimo to ciągła metalowa rama i dach nadal skutecznie pełnią rolę klatki Faradaya wobec wyładowania piorunowego, odprowadzając prąd po zewnętrznej powierzchni karoserii.'
+answer: 'Szczelna folia aluminiowa tworzy zamkniętą klatkę Faradaya, która blokuje fale elektromagnetyczne sieci komórkowej (prądy wyindukowane w folii znoszą pole fali w środku). Samochód ma jednak duże szklane okna – są one wielokrotnie większe od długości fal telefonii komórkowej (rzędu $10$–$30\text{ cm}$), więc sygnał bez trudu wnika przez szyby. Mimo to ciągła metalowa rama i dach nadal skutecznie pełnią rolę klatki Faradaya wobec wyładowania piorunowego, odprowadzając prąd po zewnętrznej powierzchni karoserii.'
 ```
 
 ## Dopasuj sytuację w czasie burzy do fizycznego wyjaśnienia
@@ -240,7 +291,24 @@ questions:
         feedback: 'Pamiętaj o zamianie mikrokulombów na kulomby: $4\text{ }\mu\text{C} = 4 \cdot 10^{-6}\text{ C}$.'
       - text: '$625\text{ N}$'
         feedback: 'Siłę obliczamy mnożąc $F = q_0 \cdot E$, a nie dzieląc $E$ przez $q_0$.'
-    explanation: 'Ze wzoru $E = \frac{F}{q_0}$ mamy $F = q_0 \cdot E = 4 \cdot 10^{-6}\text{ C} \cdot 2{,}5 \cdot 10^3\text{ N/C} = 10 \cdot 10^{-3}\text{ N} = 0{,}01\text{ N}$.'
+    explanation: |
+      Przekształcamy definicję natężenia pola $E = \frac{F}{q_0}$ względem siły:
+
+      $$
+      F = q_0 \cdot E
+      $$
+
+      Po zamianie $4\text{ }\mu\text{C}$ na $4 \cdot 10^{-6}\text{ C}$ podstawiamy dane z jednostkami:
+
+      $$
+      F = 4 \cdot 10^{-6}\text{ C} \cdot 2{,}5 \cdot 10^3\text{ }\frac{\text{N}}{\text{C}}
+      $$
+
+      Po wykonaniu mnożenia otrzymujemy:
+
+      $$
+      F = 0{,}01\text{ N}
+      $$
   - question: 'Jak zmienia się natężenie pola elektrostatycznego $E$ w danym punkcie, jeśli włożymy tam ładunek próbny o wartości trzy razy większej?'
     options:
       - text: 'Nie zmienia się – natężenie pola jest własnością przestrzeni wytworzoną przez ładunki źródłowe, a nie przez ładunek próbny.'

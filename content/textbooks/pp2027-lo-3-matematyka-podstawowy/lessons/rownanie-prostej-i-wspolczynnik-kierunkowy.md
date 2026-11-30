@@ -25,7 +25,7 @@ Dokładnie tym samym – miarą **stromości schodów** – jest współczynnik 
 
 Prosta na płaszczyźnie to zbiór wszystkich punktów $(x, y)$, które spełniają pewien stały warunek łączący ich współrzędne. W postaci kierunkowej $y = ax + b$ występują tylko dwie liczby – i każda ma jedno, bardzo namacalne zadanie:
 
-- **Wyraz wolny $b$** to **wysokość startu** na osi pionowej $OY$. Gdy wstawisz $x = 0$, otrzymujesz $y = a \cdot 0 + b = b$, więc prosta zawsze przecina oś $OY$ dokładnie w punkcie $(0, b)$.
+- **Wyraz wolny $b$** to **wysokość startu** na osi pionowej $OY$. Gdy wstawisz $x = 0$, otrzymujesz $y = a \cdot 0 + b$, czyli $y = b$ – prosta zawsze przecina oś $OY$ dokładnie w punkcie $(0, b)$.
 - **Współczynnik kierunkowy $a$** to **stromość prostej** – mówi dokładnie, o ile zmienia się współrzędna $y$, kiedy przesuwasz się po osi $x$ o **$1$ jednostkę w prawo**.
 
 ```text
@@ -47,7 +47,24 @@ $$
 a = \frac{y_B - y_A}{x_B - x_A}
 $$
 
-Możesz to zobaczyć na dwa sposoby – obrazem i rachunkiem. **Obrazem**: prosta ma wszędzie jednakowe nachylenie; przechodząc z $A$ do $B$, pokonujesz w poziomie $\Delta x = x_B - x_A$, a w pionie $\Delta y = y_B - y_A$, więc ich iloraz to zmiana wysokości na **jeden krok w prawo** (z poprzedniego rozdziału pamiętasz też, że ten iloraz równa się $\operatorname{tg}\alpha$). **Rachunkiem**: skoro oba punkty leżą na prostej $y = ax + b$, to $y_B = a x_B + b$ oraz $y_A = a x_A + b$. Gdy odejmiesz oba równania stronami, wyraz wolny $b$ znika: $y_B - y_A = a(x_B - x_A)$, skąd od razu wynika wzór na $a$!
+Możesz to zobaczyć na dwa sposoby – obrazem i rachunkiem. **Obrazem**: prosta ma wszędzie jednakowe nachylenie; przechodząc z $A$ do $B$, pokonujesz w poziomie $\Delta x = x_B - x_A$, a w pionie $\Delta y = y_B - y_A$, więc ich iloraz to zmiana wysokości na **jeden krok w prawo** (z poprzedniego rozdziału pamiętasz też, że ten iloraz równa się $\operatorname{tg}\alpha$). **Rachunkiem** – zobacz trzy krótkie kroki wyprowadzenia:
+
+```derivation
+title: 'Wyprowadzenie wzoru na współczynnik kierunkowy a'
+intro: 'Skoro punkty $A = (x_A, y_A)$ i $B = (x_B, y_B)$ leżą na prostej $y = ax + b$, ich współrzędne spełniają oba równania:'
+steps:
+  - eq: '\begin{cases} y_B = a x_B + b \\ y_A = a x_A + b \end{cases}'
+    op: 'Odejmujemy drugie równanie od pierwszego stronami'
+    why: 'Wyraz wolny $b$ występuje w obu równaniach z tym samym znakiem, więc odejmowanie stronami natychmiast go usuwa.'
+  - eq: 'y_B - y_A = a x_B - a x_A'
+    op: 'Wyłączamy współczynnik $a$ przed nawias'
+    why: 'Chcemy wyizolować niewiadomą $a$, grupując różnicę pierwszych współrzędnych.'
+  - eq: 'y_B - y_A = a(x_B - x_A)'
+    op: 'Dzielimy obie strony przez $x_B - x_A$ (wiemy, że $x_A \neq x_B$)'
+    why: 'Ponieważ prosta nie jest pionowa, różnica $x_B - x_A$ jest różna od zera i dzielenie jest uprawnione.'
+  - eq: 'a = \frac{y_B - y_A}{x_B - x_A}'
+result: 'Współczynnik kierunkowy każdej niepionowej prostej to iloraz różnicy rzędnych przez różnicę odciętych.'
+```
 
 - Gdy $a > 0$, z każdym krokiem w prawo idziesz **w górę** (prosta rosnąca).
 - Gdy $a < 0$, z każdym krokiem w prawo schodzisz **w dół** (prosta malejąca).
@@ -104,25 +121,40 @@ steps:
 done: Gotowe – możesz teraz sprawdzać nawet współliniowość trzeciego punktu!
 ```
 
-### Przykład 1: Prosta przez dwa punkty i test współliniowości
+```derivation
+title: 'Przykład 1: Prosta przez dwa punkty i test współliniowości'
+intro: 'Wyznacz równanie prostej przechodzącej przez punkty $A = (-2, 5)$ oraz $B = (4, -7)$, a następnie sprawdź, czy punkt $C = (1, -1)$ leży na tej samej prostej (czy punkty $A, B, C$ są **współliniowe**).'
+steps:
+  - label: 'Krok 1 – Współczynnik kierunkowy prostej $AB$'
+    text: 'Pierwsze współrzędne są różne ($-2 \neq 4$), więc prosta nie jest pionowa. Obliczamy nachylenie:'
+    eq: 'a = \frac{y_B - y_A}{x_B - x_A} = \frac{-7 - 5}{4 - (-2)}'
+    op: 'Upraszczamy licznik i mianownik'
+    why: 'W mianowniku dwa minusy dają plus: $4 - (-2) = 6$.'
+  - eq: 'a = \frac{-12}{6} = -2'
+    op: 'Podstawiamy $a = -2$ oraz punkt $A = (-2, 5)$ do równania $y = ax + b$'
+    why: 'Aby wyznaczyć wyraz wolny $b$, wykorzystujemy jeden ze znanych punktów prostej.'
+  - label: 'Krok 2 – Wyznaczenie wyrazu wolnego $b$'
+    eq: '5 = -2 \cdot (-2) + b'
+    op: 'Obliczamy iloczyn $-2 \cdot (-2) = 4$'
+    why: 'Iloczyn dwóch liczb ujemnych jest dodatni.'
+  - eq: '5 = 4 + b'
+    op: 'Odejmujemy $4$ od obu stron'
+    why: 'Wyznaczamy szukaną wartość $b$.'
+  - eq: 'b = 1'
+    note: 'Szukana prosta ma równanie $y = -2x + 1$.'
+    op: 'Kontrolujemy równanie na punkcie $B = (4, -7)$'
+    why: 'Podstawienie drugiego punktu to szybka weryfikacja, czy nie wkradł się błąd rachunkowy.'
+  - label: 'Krok 3 – Kontrola na punkcie $B$'
+    eq: 'y = -2 \cdot 4 + 1 = -7 = y_B'
+    note: 'Lewa i prawa strona są równe – równanie prostej jest poprawne.'
+    op: 'Sprawdzamy, czy punkt $C = (1, -1)$ leży na prostej $y = -2x + 1$'
+    why: 'Trzy punkty są współliniowe wtedy i tylko wtedy, gdy trzeci punkt spełnia równanie prostej wyznaczonej przez dwa pierwsze.'
+  - label: 'Krok 4 – Test współliniowości dla punktu $C$'
+    eq: 'y = -2 \cdot 1 + 1 = -1 = y_C'
+result: 'Prosta $AB$ ma równanie **$y = -2x + 1$**, a ponieważ punkt $C = (1, -1)$ spełnia to równanie, **punkty $A, B, C$ są współliniowe**!'
+```
 
-Wyznacz równanie prostej przechodzącej przez punkty $A = (-2, 5)$ oraz $B = (4, -7)$, a następnie sprawdź, czy punkt $C = (1, -1)$ leży na tej samej prostej (czyli czy punkty $A, B, C$ są **współliniowe**).
-
-1. Pierwsze współrzędne są różne ($-2 \neq 4$), więc prosta nie jest pionowa. Obliczamy współczynnik kierunkowy:
-   $$
-   a = \frac{y_B - y_A}{x_B - x_A} = \frac{-7 - 5}{4 - (-2)} = \frac{-12}{6} = -2
-   $$
-2. Równanie ma postać $y = -2x + b$. Podstawiamy współrzędne punktu $A = (-2, 5)$:
-   $$
-   5 = -2 \cdot (-2) + b \implies 5 = 4 + b \implies b = 1
-   $$
-   Szukana prosta ma równanie **$y = -2x + 1$**.
-3. Kontrola na punkcie $B = (4, -7)$: $-2 \cdot 4 + 1 = -8 + 1 = -7 = y_B$. Zgadza się!
-4. Sprawdzamy, czy punkt $C = (1, -1)$ spełnia równanie $y = -2x + 1$:
-   $$
-   -2 \cdot 1 + 1 = -1 = y_C
-   $$
-   Lewa strona równa się prawej, więc **punkt $C$ leży na prostej $AB$ – punkty $A, B, C$ są współliniowe!** (Alternatywnie można policzyć nachylenie $a_{AC} = \frac{-1 - 5}{1 - (-2)} = \frac{-6}{3} = -2 = a_{AB}$ – równe nachylenia z tego samego punktu $A$ również dowodzą współliniowości; a gdyby punkty miały tę samą pierwszą współrzędną $x_A = x_B = x_C$, wszystkie trzy leżałyby na jednej prostej pionowej $x = x_A$).
+*(Alternatywnie współliniowość można sprawdzić przez porównanie nachyleń z tego samego punktu: $a_{AC} = \frac{-1 - 5}{1 - (-2)} = -2$, czyli $a_{AC} = a_{AB}$. Gdyby zaś wszystkie trzy punkty miały tę samą pierwszą współrzędną $x_A = x_B = x_C$, leżałyby wspólnie na jednej prostej pionowej $x = x_A$).*
 
 ## Punkt przecięcia dwóch prostych – geometria spotyka algebrę
 
@@ -130,20 +162,29 @@ Co to znaczy w języku współrzędnych, że dwie proste $k$ i $l$ przecinają s
 
 Dlatego szukanie punktu przecięcia dwóch prostych to dokładnie **rozwiązanie układu ich równań**.
 
-### Przykład 2: Wyznaczenie punktu przecięcia prostych
-
-Wyznacz współrzędne punktu przecięcia prostych $k\colon y = 2x - 3$ oraz $l\colon y = -x + 6$.
-
-1. Zapisujemy układ równań:
-   $$
-   \begin{cases} y = 2x - 3 \\ y = -x + 6 \end{cases}
-   $$
-2. Ponieważ oba równania mają po lewej stronie samo $y$, przyrównujemy prawe strony:
-   $$
-   2x - 3 = -x + 6 \implies 3x = 9 \implies x = 3
-   $$
-3. Podstawiamy $x = 3$ do pierwszego równania: $y = 2 \cdot 3 - 3 = 3$.
-4. Szybkie sprawdzenie w drugim równaniu: $y = -3 + 6 = 3$. Zgadza się! Proste $k$ i $l$ przecinają się w punkcie **$P = (3, 3)$**.
+```derivation
+title: 'Przykład 2: Wyznaczenie punktu przecięcia prostych'
+intro: 'Wyznacz współrzędne punktu przecięcia prostych $k\colon y = 2x - 3$ oraz $l\colon y = -x + 6$.'
+steps:
+  - label: 'Krok 1 – Zapisanie układu równań'
+    eq: '\begin{cases} y = 2x - 3 \\ y = -x + 6 \end{cases}'
+    op: 'Przyrównujemy prawe strony obu równań'
+    why: 'W obu równaniach po lewej stronie stoi samo $y$, więc dla punktu wspólnego wyrażenia $2x - 3$ oraz $-x + 6$ muszą być sobie równe.'
+  - label: 'Krok 2 – Rozwiązanie równania względem $x$'
+    eq: '2x - 3 = -x + 6'
+    op: 'Dodajemy $x$ oraz $3$ do obu stron równania'
+    why: 'Grupujemy wyrazy z niewiadomą $x$ po lewej stronie, a liczby po prawej.'
+  - eq: '3x = 9'
+    op: 'Dzielimy obie strony przez $3$'
+    why: 'Wyznaczamy pierwszą współrzędną punktu przecięcia.'
+  - eq: 'x = 3'
+    op: 'Podstawiamy $x = 3$ do pierwszego równania $y = 2x - 3$'
+    why: 'Potrzebujemy jeszcze drugiej współrzędnej $y$ punktu przecięcia.'
+  - label: 'Krok 3 – Obliczenie współrzędnej $y$ i sprawdzenie'
+    eq: 'y = 2 \cdot 3 - 3 = 3'
+    note: 'Sprawdzenie w drugim równaniu: $y = -3 + 6 = 3$. Zgadza się!'
+result: 'Proste $k$ i $l$ przecinają się w punkcie **$P = (3, 3)$**.'
+```
 
 A co się dzieje, gdy w trakcie rozwiązywania układu niewiadoma $x$ nagle znika? To nie awaria rachunków, tylko ważna informacja geometryczna!
 
@@ -156,7 +197,7 @@ A co się dzieje, gdy w trakcie rozwiązywania układu niewiadoma $x$ nagle znik
 ```callout
 kind: wskazowka
 title: Co zrobić, gdy prosta jest podana w postaci ogólnej Ax + By + C = 0?
-text: 'Czasem w zadaniu prosta jest zapisana na przykład jako $2x + 3y - 6 = 0$. Jeśli $B \neq 0$, wystarczy po prostu wyznaczyć z tego równania $y$: $3y = -2x + 6 \implies y = -\frac{2}{3}x + 2$. Od razu widzisz współczynnik kierunkowy $a = -\frac{2}{3}$ oraz wyraz wolny $b = 2$! Jeśli natomiast $B = 0$ (np. $2x - 8 = 0$), wyznaczasz $x = 4$ – to prosta pionowa.'
+text: 'Czasem w zadaniu prosta jest zapisana na przykład jako $2x + 3y - 6 = 0$. Jeśli $B \neq 0$, wystarczy wyznaczyć z tego równania $y$: najpierw przenosimy pozostałe wyrazy na drugą stronę ($3y = -2x + 6$), a potem dzielimy przez $3$, otrzymując $y = -\frac{2}{3}x + 2$. Od razu widzisz współczynnik kierunkowy $a = -\frac{2}{3}$ oraz wyraz wolny $b = 2$! Jeśli natomiast $B = 0$ (np. $2x - 8 = 0$), wyznaczasz $x = 4$ – to prosta pionowa.'
 ```
 
 ## Ćwiczenia do samodzielnego rozwiązania
@@ -175,21 +216,87 @@ pairs:
 title: 'Zadanie 1: Równanie prostej przez dwa punkty i punkty przecięcia z osiami'
 prompt: 'Wyznacz równanie prostej przechodzącej przez punkty $A = (-3, -4)$ i $B = (3, 8)$, a następnie podaj współrzędne punktów przecięcia tej prostej z osią $OX$ oraz osią $OY$.'
 hint: 'Oblicz najpierw $a = \frac{y_B - y_A}{x_B - x_A}$ (pamiętaj o podwójnych minusach!), potem wyznacz $b$. Punkt przecięcia z osią $OY$ ma $x = 0$, a punkt przecięcia z osią $OX$ ma $y = 0$.'
-answer: 'Obliczamy współczynnik kierunkowy: $a = \frac{8 - (-4)}{3 - (-3)} = \frac{12}{6} = 2$. Z punktu $B = (3, 8)$ mamy: $8 = 2 \cdot 3 + b \implies b = 2$. Równanie prostej to $y = 2x + 2$ (sprawdzenie dla $A$: $2 \cdot (-3) + 2 = -4$, zgadza się). Przecięcie z osią $OY$ ($x = 0$): punkt $(0, 2)$. Przecięcie z osią $OX$ ($y = 0$): $2x + 2 = 0 \implies x = -1$, czyli punkt $(-1, 0)$.'
+steps:
+  - label: 'Krok 1 – Współczynnik kierunkowy prostej $AB$'
+    eq: 'a = \frac{8 - (-4)}{3 - (-3)} = \frac{12}{6} = 2'
+    op: 'Podstawiamy $a = 2$ i punkt $B = (3, 8)$ do równania $y = ax + b$'
+    why: 'Wybieramy punkt $B$, ponieważ ma dodatnie współrzędne i upraszcza rachunek.'
+  - label: 'Krok 2 – Wyznaczenie wyrazu wolnego $b$'
+    eq: '8 = 2 \cdot 3 + b'
+    op: 'Obliczamy $2 \cdot 3 = 6$ i odejmujemy $6$ od obu stron'
+    why: 'Wyznaczamy niewiadomą $b$.'
+  - eq: 'b = 2'
+    note: 'Równanie prostej to $y = 2x + 2$ (sprawdzenie dla $A$: $2 \cdot (-3) + 2 = -4$, zgadza się).'
+    op: 'Odczytujemy punkt przecięcia z osią $OY$ (dla $x = 0$)'
+    why: 'Każdy punkt na osi $OY$ ma $x = 0$, więc rzędna jest równa wyrazowi wolnemu $b = 2$.'
+  - label: 'Krok 3 – Przecięcie z osią $OY$'
+    eq: 'y = 2 \cdot 0 + 2 = 2'
+    note: 'Punkt przecięcia z osią $OY$ to $(0, 2)$.'
+    op: 'Wstawiamy $y = 0$, aby znaleźć punkt przecięcia z osią $OX$'
+    why: 'Każdy punkt leżący na osi $OX$ ma drugą współrzędną równą $0$.'
+  - label: 'Krok 4 – Przecięcie z osią $OX$'
+    eq: '2x + 2 = 0'
+    op: 'Odejmujemy $2$ od obu stron i dzielimy przez $2$'
+    why: 'Rozwiązujemy równanie liniowe względem $x$.'
+  - eq: 'x = -1'
+result: 'Równanie prostej to **$y = 2x + 2$**. Przecina ona oś $OY$ w punkcie **$(0, 2)$**, a oś $OX$ w punkcie **$(-1, 0)$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Parametr zapewniający współliniowość trzech punktów'
 prompt: 'Dla jakiej wartości liczby $m$ punkty $A = (1, 2)$, $B = (3, 6)$ oraz $C = (5, m)$ leżą na jednej prostej?'
 hint: 'Wyznacz najpierw równanie prostej $AB$ (albo sam współczynnik kierunkowy $a_{AB}$), a następnie wstaw współrzędne punktu $C = (5, m)$, aby spełniał to samo równanie.'
-answer: 'Współczynnik kierunkowy prostej $AB$ wynosi $a_{AB} = \frac{6 - 2}{3 - 1} = \frac{4}{2} = 2$. Wstawiając $A = (1, 2)$ do $y = 2x + b$, dostajemy $2 = 2 \cdot 1 + b \implies b = 0$, więc prosta $AB$ ma równanie $y = 2x$. Punkt $C = (5, m)$ leży na tej prostej wtedy i tylko wtedy, gdy $m = 2 \cdot 5 = 10$. (Taki sam wynik daje zrównanie nachyleń: $\frac{m - 6}{5 - 3} = 2 \implies m - 6 = 4 \implies m = 10$.)'
+steps:
+  - label: 'Krok 1 – Współczynnik kierunkowy prostej $AB$'
+    eq: 'a_{AB} = \frac{6 - 2}{3 - 1} = \frac{4}{2} = 2'
+    op: 'Podstawiamy $a = 2$ oraz punkt $A = (1, 2)$ do $y = ax + b$'
+    why: 'Wyznaczamy pełne równanie prostej przechodzącej przez punkty $A$ i $B$.'
+  - label: 'Krok 2 – Równanie prostej $AB$'
+    eq: '2 = 2 \cdot 1 + b'
+    op: 'Odejmujemy $2$ od obu stron'
+    why: 'Wyznaczamy wyraz wolny $b$.'
+  - eq: 'b = 0'
+    note: 'Prosta $AB$ ma równanie $y = 2x$.'
+    op: 'Podstawiamy współrzędne punktu $C = (5, m)$ do równania $y = 2x$'
+    why: 'Punkt $C$ leży na prostej $AB$ wtedy i tylko wtedy, gdy jego współrzędne spełniają jej równanie.'
+  - label: 'Krok 3 – Wyznaczenie parametru $m$'
+    eq: 'm = 2 \cdot 5 = 10'
+    note: 'Ten sam wynik daje zrównanie nachyleń: z równania $\frac{m - 6}{5 - 3} = 2$ dostajemy $m - 6 = 4$, czyli $m = 10$.'
+result: 'Punkty $A, B, C$ są współliniowe dla **$m = 10$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Punkt przecięcia prostych w różnych postaciach'
 prompt: 'Wyznacz współrzędne punktu przecięcia prostej $k\colon y = \frac{1}{2}x + 1$ oraz prostej $l\colon 3x + 2y - 10 = 0$.'
 hint: 'Możesz przekształcić równanie prostej $l$ do postaci kierunkowej $y = ax + b$ i przyrównać prawe strony – albo wstawić $y = \frac{1}{2}x + 1$ wprost do równania prostej $l$ metodą podstawiania!'
-answer: 'Przekształcamy prostą $l$ do postaci kierunkowej: $2y = -3x + 10 \implies y = -\frac{3}{2}x + 5$. Przyrównujemy prawe strony równań $k$ i $l$: $\frac{1}{2}x + 1 = -\frac{3}{2}x + 5$. Przenosimy wyrazy z $x$ na lewo: $\frac{1}{2}x + \frac{3}{2}x = 5 - 1 \implies 2x = 4 \implies x = 2$. Obliczamy $y = \frac{1}{2} \cdot 2 + 1 = 2$. Sprawdzenie w równaniu prostej $l$: $3 \cdot 2 + 2 \cdot 2 - 10 = 6 + 4 - 10 = 0$. Punkt przecięcia to $P = (2, 2)$.'
+steps:
+  - label: 'Krok 1 – Przekształcenie prostej $l$ do postaci kierunkowej'
+    eq: '3x + 2y - 10 = 0'
+    op: 'Przenosimy $3x$ oraz $-10$ na prawą stronę'
+    why: 'Chcemy zostawić po lewej stronie tylko wyraz z niewiadomą $y$.'
+  - eq: '2y = -3x + 10'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Otrzymujemy postać kierunkową prostej $l$, którą łatwo zestawić z prostą $k$.'
+  - eq: 'y = -\frac{3}{2}x + 5'
+    op: 'Przyrównujemy prawe strony równań prostych $k$ i $l$'
+    why: 'W punkcie przecięcia obie proste mają tę samą wartość $y$ dla tego samego $x$.'
+  - label: 'Krok 2 – Wyznaczenie współrzędnej $x$'
+    eq: '\frac{1}{2}x + 1 = -\frac{3}{2}x + 5'
+    op: 'Przenosimy wyrazy z $x$ na lewo, a liczby na prawo'
+    why: 'Dodajemy $\frac{3}{2}x$ i odejmujemy $1$ od obu stron równania.'
+  - eq: '\frac{1}{2}x + \frac{3}{2}x = 5 - 1'
+    op: 'Redukujemy wyrazy podobne'
+    why: 'Ułamki mają wspólny mianownik $2$, więc $\frac{1}{2} + \frac{3}{2} = \frac{4}{2} = 2$.'
+  - eq: '2x = 4'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Wyznaczamy pierwszą współrzędną punktu przecięcia.'
+  - eq: 'x = 2'
+    op: 'Podstawiamy $x = 2$ do równania prostej $k$'
+    why: 'Obliczamy drugą współrzędną $y$ punktu przecięcia.'
+  - label: 'Krok 3 – Wyznaczenie współrzędnej $y$ i sprawdzenie'
+    eq: 'y = \frac{1}{2} \cdot 2 + 1 = 2'
+    note: 'Sprawdzenie w równaniu prostej $l$: $3 \cdot 2 + 2 \cdot 2 - 10 = 6 + 4 - 10 = 0$. Zgadza się!'
+result: 'Proste $k$ i $l$ przecinają się w punkcie **$P = (2, 2)$**.'
 ```
 
 ## Sprawdź się
@@ -205,16 +312,32 @@ questions:
         feedback: 'Ujemne współrzędne nie stanowią żadnego problemu dla równania $y = ax + b$. Kłopotem jest identyczna pierwsza współrzędna obu punktów ($x_A = x_B = 4$).'
       - text: 'Ponieważ jej współczynnik kierunkowy wynosi $0$.'
         feedback: 'Współczynnik kierunkowy $a = 0$ mają proste **poziome** (typu $y = 4$), które jak najbardziej pasują do wzoru $y = 0 \cdot x + 4$. Prosta pionowa $x = 4$ w ogóle nie ma współczynnika kierunkowego.'
-    explanation: 'Oba punkty mają $x = 4$, więc prosta jest pionowa: $x = 4$. Próba wyliczenia $a = \frac{5 - (-1)}{4 - 4} = \frac{6}{0}$ prowadzi do dzielenia przez zero.'
+    explanation: |
+      Oba punkty mają $x = 4$, więc prosta jest pionowa i ma równanie $x = 4$. Próba wyliczenia współczynnika kierunkowego prowadzi do dzielenia przez zero:
+
+      $$
+      a = \frac{5 - (-1)}{4 - 4} = \frac{6}{0}
+      $$
   - question: 'Ile wynosi współczynnik kierunkowy prostej przechodzącej przez punkty $A = (-1, 7)$ oraz $B = (3, -1)$?'
     options:
       - text: '$-2$'
         correct: true
       - text: '$2$'
-        feedback: 'Sprawdź znaki w liczniku i mianowniku: $a = \frac{-1 - 7}{3 - (-1)} = \frac{-8}{4} = -2$. Gdy $x$ rośnie od $-1$ do $3$, wysokość $y$ spada z $7$ do $-1$, więc prosta maleje ($a < 0$).'
+        feedback: 'Sprawdź znaki: w liczniku mamy $-1 - 7 = -8$, a w mianowniku $3 - (-1) = 4$. Iloraz wynosi $-2$ – gdy $x$ rośnie, wysokość $y$ spada, więc prosta maleje ($a < 0$).'
       - text: '$-\frac{1}{2}$'
         feedback: 'We wzorze $a = \frac{y_B - y_A}{x_B - x_A}$ w liczniku stoi różnica współrzędnych $y$ ($-8$), a w mianowniku różnica współrzędnych $x$ ($4$), a nie odwrotnie!'
-    explanation: 'Podstawiamy do wzoru: $a = \frac{-1 - 7}{3 - (-1)} = \frac{-8}{4} = -2$.'
+    explanation: |
+      Podstawiamy współrzędne punktów do wzoru na współczynnik kierunkowy:
+
+      $$
+      a = \frac{-1 - 7}{3 - (-1)}
+      $$
+
+      Po uproszczeniu licznika i mianownika otrzymujemy:
+
+      $$
+      a = \frac{-8}{4} = -2
+      $$
   - question: 'Ile punktów wspólnych mają proste o równaniach $y = 3x + 1$ oraz $y = 3x - 4$?'
     options:
       - text: 'Zero – proste są równoległe i rozłączne.'
@@ -231,8 +354,19 @@ questions:
       - text: '$(3, 0)$'
         feedback: '$(3, 0)$ to punkt przecięcia prostej $y = -2x + 6$ z osią $OX$ (czyli z prostą $y = 0$), a nie z prostą $x = 2$.'
       - text: '$(2, 10)$'
-        feedback: 'Uwaga na znak minus przy $-2x$: dla $x = 2$ mamy $y = -2 \cdot 2 + 6 = -4 + 6 = 2$.'
-    explanation: 'Każdy punkt na prostej pionowej $x = 2$ ma pierwszą współrzędną równą $2$. Podstawiamy $x = 2$ do $y = -2x + 6$ i otrzymujemy $y = -4 + 6 = 2$, czyli punkt $(2, 2)$.'
+        feedback: 'Uwaga na znak minus przy $-2x$: po podstawieniu $x = 2$ dostajesz $-4 + 6$, co daje $y = 2$.'
+    explanation: |
+      Każdy punkt na prostej pionowej $x = 2$ ma pierwszą współrzędną równą $2$. Podstawiamy $x = 2$ do równania drugiej prostej:
+
+      $$
+      y = -2 \cdot 2 + 6
+      $$
+
+      $$
+      y = -4 + 6 = 2
+      $$
+
+      Proste przecinają się w punkcie $(2, 2)$.
 ```
 
 ## Podsumowanie

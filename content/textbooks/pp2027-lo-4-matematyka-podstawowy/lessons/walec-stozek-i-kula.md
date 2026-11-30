@@ -42,8 +42,8 @@ Kiedy przetniesz walec płaszczyzną przechodzącą dokładnie przez jego oś ob
 
 Dlaczego szerokość rozłożonej etykiety wynosi dokładnie $2\pi r$? Bo zanim ją rozcięto nożyczkami, dokładnie otaczała okrąg podstawy o obwodzie $2\pi r$! Dlatego:
 - pole powierzchni bocznej: $P_b = 2\pi r H$,
-- pole powierzchni całkowitej (dwa koła podstaw plus etykieta): $P_c = 2\pi r^2 + 2\pi r H = 2\pi r(r + H)$,
-- objętość (jak w każdym „równym” słupie – pole podstawy razy wysokość): $V = P_p \cdot H = \pi r^2 H$.
+- pole powierzchni całkowitej (dwa koła podstaw plus etykieta): $P_c = 2\pi r^2 + 2\pi r H$, co po wyłączeniu wspólnego czynnika zapisujemy jako $P_c = 2\pi r(r + H)$,
+- objętość (jak w każdym „równym” słupie – pole podstawy razy wysokość): $V = \pi r^2 H$.
 
 ```callout
 kind: uwaga
@@ -81,32 +81,52 @@ $$
 
 Gdy rozcinasz papierową czapeczkę (stożek) wzdłuż jednej tworzącej $l$ i rozkładasz ją płasko na stole, każdy punkt brzegu podstawy był odległy od czubka $S$ dokładnie o $l$. Na płaskiej kartce wszystkie te punkty tworzą więc łuk **wycinka koła o promieniu $l$**.
 
-1. Gdybyśmy mieli **całe duże koło** o promieniu $l$, to jego obwód wynosiłby $2\pi l$, a jego pole wynosiłoby $\pi l^2$.
-2. Nasza rozłożona czapeczka NIE jest całym kołem – jej zaokrąglony brzeg owijał kiedyś podstawę stożka, więc długość łuku wynosi dokładnie **$2\pi r$**.
-3. Jaką częścią (jakim ułamkiem) całego dużego koła jest nasz wycinek? Dokładnie taką, jaką częścią obwodu $2\pi l$ jest łuk $2\pi r$:
+```derivation
+title: 'Wyprowadzenie wzoru na pole boczne stożka $P_b = \pi r l$ oraz kąt rozwinięcia $\gamma$'
+intro: 'Rozłożona powierzchnia boczna to wycinek koła o promieniu $l$, którego łuk ma długość równą obwodowi podstawy stożka ($2\pi r$).'
+steps:
+  - label: 'Krok 1 – Wymiary całego dużego koła o promieniu $l$'
+    text: 'Pełne koło o promieniu równym tworzącej $l$ ma pole $P_{\text{koła}} = \pi l^2$ oraz obwód:'
+    eq: 'L_{\text{koła}} = 2\pi l'
+    op: 'Obliczamy, jaką częścią pełnego koła jest nasz wycinek'
+    why: 'Dzielimy długość łuku naszego wycinka ($2\pi r$) przez obwód całego dużego koła ($2\pi l$).'
+  - label: 'Krok 2 – Ułamek pełnego koła'
+    eq: '\frac{L_{\text{łuku}}}{L_{\text{koła}}} = \frac{2\pi r}{2\pi l}'
+    op: 'Skracamy wspólny czynnik $2\pi$ w liczniku i mianowniku'
+    why: 'Czynnik $2\pi$ występuje u góry i na dole, więc stosunek zależy wyłącznie od $r$ i $l$.'
+  - eq: '\frac{2\pi r}{2\pi l} = \frac{r}{l}'
+    op: 'Mnożymy pole całego dużego koła ($\pi l^2$) przez ten ułamek'
+    why: 'Pole wycinka stanowi taką samą część pola całego koła, jaką część jego obwodu stanowi łuk wycinka.'
+  - label: 'Krok 3 – Pole powierzchni bocznej stożka'
+    eq: 'P_b = \frac{r}{l} \cdot \pi l^2'
+    op: 'Skracamy czynnik $l$ z mianownika z jednym czynnikiem z $l^2$'
+    why: 'Tworząca $l > 0$, więc możemy skrócić $\frac{l^2}{l} = l$.'
+  - eq: 'P_b = \pi r l'
+    op: 'Analogicznie wyznaczamy kąt środkowy $\gamma$ rozłożonego wycinka'
+    why: 'Skoro wycinek stanowi ułamek $\frac{r}{l}$ całego koła ($360^\circ$), jego kąt środkowy to dokładnie ta sama część kąta pełnego.'
+  - label: 'Krok 4 – Kąt środkowy $\gamma$ rozwiniętej powierzchni bocznej'
+    eq: '\gamma = \frac{r}{l} \cdot 360^\circ'
+result: 'Pole powierzchni bocznej stożka wynosi $P_b = \pi r l$, a kąt środkowy rozwiniętego wycinka to $\gamma = \frac{r}{l} \cdot 360^\circ$ – zero zgadywania i zero wkuwania na ślepo!'
+```
 
-$$
-\text{ułamek pełnego koła} = \frac{\text{długość łuku}}{\text{obwód dużego koła}} = \frac{2\pi r}{2\pi l} = \frac{r}{l}
-$$
-
-4. Teraz wystarczy pomnożyć pole całego dużego koła ($\pi l^2$) przez ten ułamek – i jedna z liter $l$ magicznie się skraca!
-
-$$
-P_b = \frac{r}{l} \cdot \pi l^2 = \pi r l
-$$
-
-To wszystko – zero zgadywania i zero wkuwania na ślepo! Przy okazji dostajesz za darmo wzór na **kąt środkowy $\gamma$** rozłożonego wycinka: skoro wycinek stanowi ułamek $\frac{r}{l}$ całego koła ($360^\circ$), to:
-
-$$
-\gamma = \frac{r}{l} \cdot 360^\circ
-$$
-
-Zauważ, jak pięknie to się zgadza z geometrią: w trójkącie prostokątnym przyprostokątna $r$ jest zawsze krótsza od przeciwprostokątnej $l$ ($r < l$), więc ułamek $\frac{r}{l}$ jest zawsze mniejszy od $1$, czyli kąt $\gamma$ jest zawsze mniejszy niż $360^\circ$! A gdy stożek ma $l = 2r$ (jego przekrój osiowy jest trójkątem równobocznym!), rozłożona powierzchnia boczna ma $\gamma = \frac{1}{2} \cdot 360^\circ = 180^\circ$ – jest dokładnym półkolem!
+Zauważ, jak pięknie to się zgadza z geometrią: w trójkącie prostokątnym przyprostokątna $r$ jest zawsze krótsza od przeciwprostokątnej $l$ ($r < l$), więc ułamek $\frac{r}{l}$ jest zawsze mniejszy od $1$, czyli kąt $\gamma$ jest zawsze mniejszy niż $360^\circ$! A gdy stożek ma $l = 2r$ (jego przekrój osiowy jest trójkątem równobocznym!), rozłożona powierzchnia boczna ma $\gamma = 180^\circ$ – jest dokładnym półkolem!
 
 Objętość stożka wynosi dokładnie tyle, ile dla ostrosłupa o tej samej podstawie kołowej $\pi r^2$ i wysokości $H$ (możesz wyobrazić sobie stożek jako ostrosłup o podstawie z miliona mikroskopijnych boków):
 
 $$
-V = \frac{1}{3} \pi r^2 H, \qquad P_c = \pi r^2 + \pi r l = \pi r(r + l)
+V = \frac{1}{3} \pi r^2 H
+$$
+
+Pole powierzchni całkowitej jest sumą pola podstawy i pola powierzchni bocznej:
+
+$$
+P_c = \pi r^2 + \pi r l
+$$
+
+Po wyłączeniu wspólnego czynnika $\pi r$ przed nawias otrzymujemy postać iloczynową:
+
+$$
+P_c = \pi r(r + l)
 $$
 
 ## Kula i słynny nagrobek Archimedesa
@@ -116,13 +136,53 @@ $$
 ```callout
 kind: definicja
 title: Pole powierzchni i objętość kuli
-text: 'Dla kuli o promieniu $R$: pole powierzchni sfery wynosi $P = 4\pi R^2$, a objętość wynosi $V = \frac{4}{3} \pi R^3$. Intuicja dla pola: powierzchnia kuli odpowiada dokładnie **czterem kołom wielkim** (gdyby obrać pomarańczę na cieniutką skórkę i ułożyć ją płasko, wypełni $4$ koła o promieniu tej pomarańczy). A skąd współczynnik $\frac{4}{3}$ w objętości? Wyobraź sobie kulę złożoną z milionów maleńkich ostrosłupów o podstawach leżących na skórce sfery i wspólnych wierzchołkach w środku kuli – każdy ma wysokość $R$, więc łączna objętość to $V = \frac{1}{3} \cdot P_{\text{sfery}} \cdot R = \frac{1}{3} \cdot 4\pi R^2 \cdot R = \frac{4}{3}\pi R^3$!'
+text: |
+  Dla kuli o promieniu $R$ pole powierzchni sfery oraz objętość wynoszą:
+
+  $$
+  P = 4\pi R^2
+  $$
+
+  $$
+  V = \frac{4}{3} \pi R^3
+  $$
+
+  **Intuicja dla pola:** powierzchnia kuli odpowiada dokładnie **czterem kołom wielkim** (gdyby obrać pomarańczę na cieniutką skórkę i ułożyć ją płasko, wypełni $4$ koła o promieniu tej pomarańczy).
+
+  **Skąd współczynnik $\frac{4}{3}$ w objętości?** Wyobraź sobie kulę złożoną z milionów maleńkich ostrosłupów o podstawach leżących na skórce sfery i wspólnych wierzchołkach w środku kuli – każdy ma wysokość $R$, więc:
+
+  $$
+  V = \frac{1}{3} \cdot P_{\text{sfery}} \cdot R
+  $$
+
+  Po podstawieniu $P_{\text{sfery}} = 4\pi R^2$:
+
+  $$
+  V = \frac{1}{3} \cdot 4\pi R^2 \cdot R = \frac{4}{3}\pi R^3
+  $$
 ```
 
 ```callout
 kind: ciekawostka
 title: Dlaczego Archimedes kazał wyryć na swoim nagrobku kulę wpisaną w walec?
-text: 'Ponad $2200$ lat temu grecki matematyk Archimedes wpisał kulę o promieniu $R$ ściśle w walec o promieniu $r = R$ i wysokości $H = 2R$. Obliczmy oba stosunki: objętość kuli to $\frac{4}{3}\pi R^3$, a objętość walca to $\pi R^2 \cdot 2R = 2\pi R^3 = \frac{6}{3}\pi R^3$, więc stosunek ich objętości wynosi dokładnie **$\frac{2}{3}$**! Jeszcze bardziej zdumiewające są pola powierzchni: pole kuli to $4\pi R^2$, a pole całkowite walca to $2\pi R^2 + 2\pi R \cdot 2R = 6\pi R^2$, więc stosunek ich pól powierzchni również wynosi dokładnie **$\frac{2}{3}$** (a pole kuli jest równe polu bocznemu tego walca!). Archimedes uznał ten podwójny stosunek $2 : 3$ za swoje najpiękniejsze odkrycie.'
+text: |
+  Ponad $2200$ lat temu grecki matematyk Archimedes wpisał kulę o promieniu $R$ ściśle w walec o promieniu $r = R$ i wysokości $H = 2R$.
+
+  Porównajmy ich **objętości** (dla kuli $V_{\text{kuli}} = \frac{4}{3}\pi R^3$):
+
+  $$
+  V_{\text{walca}} = \pi R^2 \cdot 2R = 2\pi R^3
+  $$
+
+  Ponieważ $2\pi R^3 = \frac{6}{3}\pi R^3$, stosunek objętości kuli do objętości walca wynosi dokładnie **$\frac{2}{3}$**.
+
+  Jeszcze bardziej zdumiewające są **pola powierzchni** (dla kuli $P_{\text{kuli}} = 4\pi R^2$):
+
+  $$
+  P_{c,\text{walca}} = 2\pi R^2 + 2\pi R \cdot 2R = 6\pi R^2
+  $$
+
+  Stosunek ich pól powierzchni również wynosi dokładnie **$\frac{2}{3}$** (a pole kuli jest równe polu bocznemu tego walca!). Archimedes uznał ten podwójny stosunek $2 : 3$ za swoje najpiękniejsze odkrycie.
 ```
 
 ## Porównanie trzech brył obrotowych
@@ -159,101 +219,158 @@ done: Teraz przećwicz ten schemat na dwóch pełnych przykładach!
 
 **Zadanie:** Przekątna przekroju osiowego walca ma długość $d = 12$ i jest nachylona do płaszczyzny podstawy pod kątem $\alpha = 30^\circ$. Oblicz objętość $V$ oraz pole powierzchni całkowitej $P_c$ tego walca.
 
-**Rozwiązanie:**
-
-1. Przekrój osiowy walca to prostokąt o podstawie **$2r$**, wysokości $H$ i przekątnej $d = 12$. W trójkącie prostokątnym utworzonym przez podstawę $2r$, wysokość $H$ i przekątną $12$ kąt $30^\circ$ leży przy podstawie $2r$:
-
-$$
-\sin 30^\circ = \frac{H}{12} \implies \frac{1}{2} = \frac{H}{12} \implies H = 6
-$$
-
-$$
-\cos 30^\circ = \frac{2r}{12} \implies \frac{\sqrt{3}}{2} = \frac{2r}{12} \implies 2r = 6\sqrt{3} \implies r = 3\sqrt{3}
-$$
-
-   Zwróć uwagę na ostatnie dzielenie przez $2$: długość podstawy przekroju to $2r = 6\sqrt{3}$, więc promień podstawy wynosi $r = 3\sqrt{3}$. Sprawdźmy z Pitagorasa: $(6\sqrt{3})^2 + 6^2 = 108 + 36 = 144 = 12^2$. Zgadza się!
-
-2. Obliczamy objętość walca (pamiętaj, że $(3\sqrt{3})^2 = 9 \cdot 3 = 27$):
-
-$$
-V = \pi r^2 H = \pi \cdot (3\sqrt{3})^2 \cdot 6 = \pi \cdot 27 \cdot 6 = 162\pi
-$$
-
-3. Obliczamy pole powierzchni całkowitej:
-
-$$
-P_c = 2\pi r^2 + 2\pi r H = 2\pi \cdot 27 + 2\pi \cdot 3\sqrt{3} \cdot 6 = 54\pi + 36\sqrt{3}\pi = 18\pi(3 + 2\sqrt{3})
-$$
+```derivation
+title: 'Przykład 1 – Przekątna przekroju osiowego walca'
+intro: 'Przekrój osiowy walca to prostokąt o podstawie $2r$, wysokości $H$ i przekątnej $d = 12$. W trójkącie prostokątnym utworzonym przez podstawę $2r$, wysokość $H$ i przekątną $12$ kąt $30^\circ$ leży przy podstawie $2r$.'
+steps:
+  - label: 'Krok 1 – Wysokość walca $H$'
+    eq: '\sin 30^\circ = \frac{H}{12}'
+    op: 'Podstawiamy $\sin 30^\circ = \frac{1}{2}$'
+    why: 'Wysokość $H$ leży naprzeciwko kąta $30^\circ$, dlatego wiąże ją z przeciwprostokątną $12$ funkcja sinus.'
+  - eq: '\frac{1}{2} = \frac{H}{12}'
+    op: 'Mnożymy obie strony przez $12$'
+    why: 'Wyznaczamy wysokość walca $H$.'
+  - eq: 'H = 6'
+    op: 'Wyznaczamy średnicę podstawy $2r$ za pomocą funkcji cosinus'
+    why: 'Podstawa przekroju ($2r$) leży przy kącie $30^\circ$ – łączy ją z przekątną funkcja cosinus.'
+  - label: 'Krok 2 – Promień podstawy $r$'
+    eq: '\cos 30^\circ = \frac{2r}{12}'
+    op: 'Podstawiamy $\cos 30^\circ = \frac{\sqrt{3}}{2}$'
+    why: 'Uwaga na pułapkę: szerokość przekroju osiowego to średnica $2r$, a nie sam promień $r$.'
+  - eq: '\frac{\sqrt{3}}{2} = \frac{2r}{12}'
+    op: 'Mnożymy obie strony przez $12$'
+    why: 'Wyznaczamy długość średnicy $2r$.'
+  - eq: '2r = 6\sqrt{3}'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Przechodzimy ze średnicy $2r$ na szukany promień podstawy $r$.'
+  - eq: 'r = 3\sqrt{3}'
+    note: 'Kontrola z Pitagorasa: $(6\sqrt{3})^2 + 6^2 = 108 + 36 = 144$, czyli dokładnie $12^2$.'
+    op: 'Obliczamy objętość walca ze wzoru $V = \pi r^2 H$'
+    why: 'Znamy już oba wymiary walca: $r = 3\sqrt{3}$ oraz $H = 6$.'
+  - label: 'Krok 3 – Objętość walca $V$'
+    text: 'Najpierw podnosimy promień do kwadratu: $(3\sqrt{3})^2 = 27$.'
+    eq: 'V = \pi \cdot 27 \cdot 6 = 162\pi'
+    op: 'Obliczamy pole powierzchni całkowitej ze wzoru $P_c = 2\pi r^2 + 2\pi r H$'
+    why: 'Sumujemy pola obu okrągłych podstaw ($2\pi r^2$) oraz pole powierzchni bocznej ($2\pi r H$).'
+  - label: 'Krok 4 – Pole powierzchni całkowitej $P_c$'
+    eq: 'P_c = 2\pi \cdot 27 + 2\pi \cdot 3\sqrt{3} \cdot 6'
+    op: 'Wykonujemy mnożenia w obu składnikach'
+    why: 'Upraszczamy osobno pole obu podstaw i pole powierzchni bocznej.'
+  - eq: 'P_c = 54\pi + 36\sqrt{3}\pi'
+    op: 'Wyłączamy wspólny czynnik $18\pi$ przed nawias'
+    why: 'Liczby $54$ i $36$ mają wspólny dzielnik $18$, co daje zwartą, elegancką postać wyniku.'
+  - eq: 'P_c = 18\pi(3 + 2\sqrt{3})'
+result: 'Walec ma objętość $V = 162\pi$ oraz pole powierzchni całkowitej $P_c = 18\pi(3 + 2\sqrt{3})$.'
+```
 
 ### Przykład 2: Stożek z danym kątem rozwarcia i jego rozwinięcie
 
 **Zadanie:** Kąt rozwarcia stożka wynosi $60^\circ$, a jego wysokość ma długość $H = 6\sqrt{3}$. Oblicz objętość $V$, pole powierzchni całkowitej $P_c$ oraz kąt środkowy $\gamma$ wycinka koła otrzymanego po rozwinięciu powierzchni bocznej tego stożka.
 
-**Rozwiązanie:**
-
-1. Skoro **cały** kąt rozwarcia to $2\alpha = 60^\circ$, to w połówce przekroju osiowego (trójkącie prostokątnym o bokach $r$, $H$, $l$) kąt przy wierzchołku wynosi $\alpha = 30^\circ$ (a kąt przy podstawie $\beta = 60^\circ$).
-
-2. Wyznaczamy promień $r$ i tworzącą $l$:
-
-$$
-\operatorname{tg} 30^\circ = \frac{r}{H} \implies \frac{\sqrt{3}}{3} = \frac{r}{6\sqrt{3}} \implies r = \frac{6\sqrt{3} \cdot \sqrt{3}}{3} = \frac{18}{3} = 6
-$$
-
-$$
-\sin 30^\circ = \frac{r}{l} \implies \frac{1}{2} = \frac{6}{l} \implies l = 12
-$$
-
-   Sprawdzenie z Pitagorasa: $r^2 + H^2 = 6^2 + (6\sqrt{3})^2 = 36 + 108 = 144 = 12^2 = l^2$. Zgadza się!
-
-3. Obliczamy objętość i pole całkowite:
-
-$$
-V = \frac{1}{3} \pi r^2 H = \frac{1}{3} \pi \cdot 6^2 \cdot 6\sqrt{3} = \frac{1}{3} \pi \cdot 36 \cdot 6\sqrt{3} = 72\sqrt{3}\pi
-$$
-
-$$
-P_p = \pi r^2 = 36\pi, \qquad P_b = \pi r l = \pi \cdot 6 \cdot 12 = 72\pi
-$$
-
-$$
-P_c = 36\pi + 72\pi = 108\pi
-$$
-
-4. Obliczamy kąt środkowy rozwiniętego wycinka koła:
-
-$$
-\gamma = \frac{r}{l} \cdot 360^\circ = \frac{6}{12} \cdot 360^\circ = 180^\circ
-$$
-
-   Powierzchnia boczna tego stożka po rozłożeniu na płasko jest więc idealnym **półkolem** o promieniu $12$!
+```derivation
+title: 'Przykład 2 – Stożek o kącie rozwarcia 60° i jego rozwinięcie'
+intro: 'Skoro **cały** kąt rozwarcia to $2\alpha = 60^\circ$, to w połówce przekroju osiowego (trójkącie prostokątnym o bokach $r$, $H$, $l$) kąt przy wierzchołku wynosi $\alpha = 30^\circ$ (a kąt przy podstawie $\beta = 60^\circ$).'
+steps:
+  - label: 'Krok 1 – Promień podstawy $r$'
+    eq: '\operatorname{tg} 30^\circ = \frac{r}{H}'
+    op: 'Podstawiamy $\operatorname{tg} 30^\circ = \frac{\sqrt{3}}{3}$ oraz $H = 6\sqrt{3}$'
+    why: 'Promień $r$ leży naprzeciwko kąta $\alpha = 30^\circ$, a wysokość $H$ przy tym kącie – wiąże je funkcja tangens.'
+  - eq: '\frac{\sqrt{3}}{3} = \frac{r}{6\sqrt{3}}'
+    op: 'Mnożymy obie strony przez $6\sqrt{3}$'
+    why: 'Iloczyn $\sqrt{3} \cdot \sqrt{3} = 3$ od razu skraca się z mianownikiem $3$.'
+  - eq: 'r = \frac{6\sqrt{3} \cdot \sqrt{3}}{3} = 6'
+    op: 'Wyznaczamy tworzącą stożka $l$ z funkcji sinus'
+    why: 'Promień $r$ leży naprzeciwko kąta $30^\circ$, a tworząca $l$ jest przeciwprostokątną.'
+  - label: 'Krok 2 – Tworząca stożka $l$'
+    eq: '\sin 30^\circ = \frac{r}{l}'
+    op: 'Podstawiamy $\sin 30^\circ = \frac{1}{2}$ oraz $r = 6$'
+    why: 'W trójkącie o kącie $30^\circ$ przeciwprostokątna jest dokładnie dwukrotnie dłuższa od przyprostokątnej naprzeciw tego kąta.'
+  - eq: '\frac{1}{2} = \frac{6}{l}'
+    op: 'Wyznaczamy długość tworzącej $l$'
+    why: 'Mnożymy na krzyż, otrzymując $l = 12$.'
+  - eq: 'l = 12'
+    note: 'Sprawdzenie z Pitagorasa: $6^2 + (6\sqrt{3})^2 = 36 + 108 = 144$, co jest równe $12^2$.'
+    op: 'Obliczamy objętość stożka ze wzoru $V = \frac{1}{3}\pi r^2 H$'
+    why: 'Podstawiamy wyznaczone wymiary: $r = 6$ oraz $H = 6\sqrt{3}$.'
+  - label: 'Krok 3 – Objętość stożka $V$'
+    eq: 'V = \frac{1}{3} \pi \cdot 6^2 \cdot 6\sqrt{3}'
+    op: 'Skracamy $\frac{1}{3} \cdot 36 = 12$ i mnożymy przez $6\sqrt{3}$'
+    why: 'Skrócenie ułamka przed mnożeniem upraszcza rachunki.'
+  - eq: 'V = 72\sqrt{3}\pi'
+    op: 'Obliczamy osobno pole podstawy $P_p$ i pole boczne $P_b$'
+    why: 'Pole całkowite to suma pola koła podstawy ($\pi r^2$) oraz pola powierzchni bocznej ($\pi r l$).'
+  - label: 'Krok 4 – Pole powierzchni całkowitej $P_c$'
+    text: 'Pole podstawy ($P_p = \pi r^2$):'
+    eq: 'P_p = \pi \cdot 6^2 = 36\pi'
+    op: 'Obliczamy pole powierzchni bocznej ($P_b = \pi r l$)'
+    why: 'Podstawiamy $r = 6$ oraz $l = 12$.'
+  - text: 'Pole powierzchni bocznej:'
+    eq: 'P_b = \pi \cdot 6 \cdot 12 = 72\pi'
+    op: 'Dodajemy pole podstawy i pole boczne'
+    why: 'Otrzymujemy pole powierzchni całkowitej stożka.'
+  - eq: 'P_c = 36\pi + 72\pi = 108\pi'
+    op: 'Obliczamy kąt środkowy $\gamma$ rozwiniętej powierzchni bocznej'
+    why: 'Korzystamy ze wzoru $\gamma = \frac{r}{l} \cdot 360^\circ$.'
+  - label: 'Krok 5 – Kąt środkowy rozwiniętego wycinka $\gamma$'
+    eq: '\gamma = \frac{6}{12} \cdot 360^\circ = 180^\circ'
+    note: 'Po rozłożeniu na płasko powierzchnia boczna tego stożka jest idealnym półkolem o promieniu $12$!'
+result: 'Stożek ma objętość $V = 72\sqrt{3}\pi$, pole powierzchni całkowitej $P_c = 108\pi$, a kąt środkowy jego rozwinięcia wynosi $\gamma = 180^\circ$ (półkole).'
+```
 
 ## Zadania do samodzielnego sprawdzenia
 
 ```reveal
-title: 'Zadanie 1: Od objętości kuli do jej pola powierzchni'
+title: 'Zadanie 1 – Od objętości kuli do jej pola powierzchni'
 prompt: 'Objętość kuli wynosi $V = 288\pi\text{ cm}^3$. Oblicz promień $R$ tej kuli oraz jej pole powierzchni $P$.'
 hint: 'Przyrównaj wzór $\frac{4}{3}\pi R^3$ do $288\pi$, podziel obie strony przez $\pi$, pomnóż przez $\frac{3}{4}$ i wyciągnij pierwiastek sześcienny.'
-answer: |
-  Z warunku na objętość kuli:
-  $\frac{4}{3}\pi R^3 = 288\pi \implies \frac{4}{3} R^3 = 288 \implies R^3 = 288 \cdot \frac{3}{4} = 72 \cdot 3 = 216$.
-
-  Ponieważ $6^3 = 216$, promień kuli wynosi $R = 6\text{ cm}$.
-
-  Stąd pole powierzchni kuli:
-  $P = 4\pi R^2 = 4\pi \cdot 6^2 = 144\pi\text{ cm}^2$.
+steps:
+  - label: 'Krok 1 – Równanie z objętości kuli'
+    text: 'Przyrównujemy wzór na objętość kuli $V = \frac{4}{3}\pi R^3$ do danej objętości $288\pi\text{ cm}^3$.'
+    eq: '\frac{4}{3}\pi R^3 = 288\pi'
+    op: 'Dzielimy obie strony równania przez $\pi$'
+    why: 'Liczba $\pi$ jest niezerowym wspólnym czynnikiem obu stron, więc możemy ją skrócić.'
+  - eq: '\frac{4}{3} R^3 = 288'
+    op: 'Mnożymy obie strony przez $\frac{3}{4}$'
+    why: 'Mnożenie przez odwrotność ułamka $\frac{4}{3}$ pozwala wyizolować $R^3$.'
+  - eq: 'R^3 = 288 \cdot \frac{3}{4} = 216'
+    note: 'Skracamy $288$ przez $4$ (otrzymując $72$), a następnie mnożymy $72 \cdot 3 = 216$.'
+    op: 'Wyciągamy pierwiastek sześcienny z obu stron'
+    why: 'Szukamy dodatniego promienia $R$, którego sześcian wynosi $216$ (ponieważ $6^3 = 216$).'
+  - label: 'Krok 2 – Promień kuli $R$'
+    eq: 'R = \sqrt[3]{216} = 6\text{ cm}'
+    op: 'Podstawiamy $R = 6\text{ cm}$ do wzoru na pole powierzchni kuli ($P = 4\pi R^2$)'
+    why: 'Pole sfery jest równe polu czterech kół wielkich o promieniu $R$.'
+  - label: 'Krok 3 – Pole powierzchni kuli $P$'
+    eq: 'P = 4\pi \cdot 6^2 = 144\pi\text{ cm}^2'
+result: 'Promień kuli wynosi $R = 6\text{ cm}$, a jej pole powierzchni to $P = 144\pi\text{ cm}^2$.'
 ```
 
 ```reveal
-title: 'Zadanie 2: Zwijanie wycinka koła w stożek'
+title: 'Zadanie 2 – Zwijanie wycinka koła w stożek'
 prompt: 'Z papierowej ćwiartki koła (wycinek o kącie środkowym $90^\circ$ i promieniu $12\text{ cm}$) zwinięto bez zakładki powierzchnię boczną stożka. Oblicz promień podstawy $r$ oraz wysokość $H$ otrzymanego stożka.'
 hint: 'Promień wycinka staje się tworzącą stożka ($l = 12\text{ cm}$), a długość łuku ćwiartki koła staje się obwodem podstawy stożka ($2\pi r$). Możesz też użyć od razu proporcji $\frac{r}{l} = \frac{90^\circ}{360^\circ}$.'
-answer: |
-  Promień wycinka to tworząca stożka: $l = 12\text{ cm}$.
-  Łuk ćwiartki koła stanowi $\frac{1}{4}$ obwodu dużego koła, więc:
-  $\frac{r}{l} = \frac{90^\circ}{360^\circ} = \frac{1}{4} \implies r = \frac{12}{4} = 3\text{ cm}$.
-
-  Wysokość stożka wyznaczamy z twierdzenia Pitagorasa:
-  $H = \sqrt{l^2 - r^2} = \sqrt{12^2 - 3^2} = \sqrt{144 - 9} = \sqrt{135} = 3\sqrt{15}\text{ cm}$.
+steps:
+  - label: 'Krok 1 – Proporcja dla wycinka koła'
+    text: 'Promień wycinka staje się tworzącą stożka: $l = 12\text{ cm}$. Łuk ćwiartki koła ($90^\circ$) owija obwód podstawy stożka.'
+    eq: '\frac{r}{l} = \frac{90^\circ}{360^\circ}'
+    op: 'Podstawiamy $l = 12\text{ cm}$ i skracamy ułamek po prawej stronie'
+    why: 'Kąt $90^\circ$ stanowi dokładnie $\frac{1}{4}$ kąta pełnego $360^\circ$.'
+  - eq: '\frac{r}{12} = \frac{1}{4}'
+    op: 'Mnożymy obie strony przez $12$'
+    why: 'Wyznaczamy promień podstawy $r$ zwiniętego stożka.'
+  - label: 'Krok 2 – Promień podstawy $r$'
+    eq: 'r = 3\text{ cm}'
+    op: 'Wyznaczamy wysokość stożka $H$ z twierdzenia Pitagorasa'
+    why: 'W trójkącie prostokątnym $(r, H, l)$ mamy $r^2 + H^2 = l^2$, czyli $H = \sqrt{l^2 - r^2}$.'
+  - label: 'Krok 3 – Wysokość stożka $H$'
+    eq: 'H = \sqrt{12^2 - 3^2}'
+    op: 'Podnosimy do kwadratu i odejmujemy pod pierwiastkiem'
+    why: 'Obliczamy $144 - 9 = 135$.'
+  - eq: 'H = \sqrt{135}'
+    op: 'Wyłączamy czynnik przed znak pierwiastka'
+    why: 'Rozkładamy $135 = 9 \cdot 15$, gdzie $\sqrt{9} = 3$, aby zapisać wynik w najprostszej postaci.'
+  - eq: 'H = 3\sqrt{15}\text{ cm}'
+result: 'Otrzymany stożek ma promień podstawy $r = 3\text{ cm}$ oraz wysokość $H = 3\sqrt{15}\text{ cm}$.'
 ```
 
 ## Fiszki utrwalające
@@ -263,7 +380,7 @@ title: Bryły obrotowe – kluczowe skojarzenia
 cards:
   - { front: 'Jaką figurą jest przekrój osiowy walca i jakie ma wymiary?', back: 'Prostokąt o szerokości $2r$ (średnica podstawy!) i wysokości $H$.' }
   - { front: 'Czym różni się kąt rozwarcia stożka od kąta przy wierzchołku w trójkącie $(r, H, l)$?', back: 'Kąt rozwarcia $2\alpha$ to CAŁY kąt przy wierzchołku przekroju osiowego; w trójkącie prostokątnym $(r, H, l)$ występuje jego połowa $\alpha$.' }
-  - { front: 'Dlaczego pole boczne stożka wynosi dokładnie $P_b = \pi r l$?', back: 'Rozwinięcie to wycinek koła o promieniu $l$ i łuku $2\pi r$, czyli ułamek $\frac{2\pi r}{2\pi l} = \frac{r}{l}$ całego koła $\pi l^2$: $\frac{r}{l} \cdot \pi l^2 = \pi r l$.' }
+  - { front: 'Dlaczego pole boczne stożka wynosi dokładnie $P_b = \pi r l$?', back: 'Rozwinięcie to wycinek koła o promieniu $l$ i łuku $2\pi r$, stanowiący część $\frac{r}{l}$ pełnego koła $\pi l^2$, więc jego pole wynosi $\frac{r}{l} \cdot \pi l^2 = \pi r l$.' }
   - { front: 'Jaki jest kąt środkowy $\gamma$ rozwiniętej powierzchni bocznej stożka?', back: '$\gamma = \frac{r}{l} \cdot 360^\circ$. Gdy przekrój osiowy jest trójkątem równobocznym ($l = 2r$), rozwinięcie jest półkolem ($\gamma = 180^\circ$).' }
   - { front: 'Jaki jest stosunek objętości (i pól całkowitych) kuli wpisanej w walec do tego walca?', back: 'Dokładnie $2 : 3$ (odkrycie Archimedesa: $V_{\text{kuli}} = \frac{4}{3}\pi R^3$, $V_{\text{walca}} = 2\pi R^3$; $P_{\text{kuli}} = 4\pi R^2$, $P_{c,\text{walca}} = 6\pi R^2$).' }
 ```
@@ -278,10 +395,27 @@ questions:
       - text: '$128\pi\text{ cm}^3$'
         correct: true
       - text: '$512\pi\text{ cm}^3$'
-        feedback: 'Uwaga na klasyczną pułapkę! Bok kwadratu wynosi $8\text{ cm}$, więc $H = 8\text{ cm}$, ale $2r = 8\text{ cm}$, skąd $r = 4\text{ cm}$ (a nie $8\text{ cm}$!).'
+        feedback: 'Uwaga na klasyczną pułapkę! Bok kwadratu wynosi $8\text{ cm}$, czyli tyle ma wysokość i **średnica** podstawy – zatem promień to tylko $4\text{ cm}$, a nie $8\text{ cm}$!'
       - text: '$64\pi\text{ cm}^3$'
-        feedback: 'Pole przekroju to $2r \cdot H = 64$, ale we wzorze na objętość $V = \pi r^2 H$ promień $r = 4$ podnosimy do kwadratu: $\pi \cdot 16 \cdot 8 = 128\pi$.'
-    explanation: 'Kwadrat o polu $64\text{ cm}^2$ ma bok $8\text{ cm}$. Oznacza to $H = 8\text{ cm}$ oraz $2r = 8\text{ cm} \implies r = 4\text{ cm}$. Stąd $V = \pi \cdot 4^2 \cdot 8 = 128\pi\text{ cm}^3$.'
+        feedback: 'Pole przekroju to $2r \cdot H$, natomiast w objętości walca $V = \pi r^2 H$ podnosimy promień $4\text{ cm}$ do kwadratu i mnożymy przez $\pi$ oraz wysokość $8\text{ cm}$.'
+    explanation: |
+      Kwadrat o polu $64\text{ cm}^2$ ma bok długości $8\text{ cm}$, więc wysokość walca wynosi $H = 8\text{ cm}$, a średnica podstawy:
+
+      $$
+      2r = 8\text{ cm}
+      $$
+
+      Dzielimy przez $2$, aby wyznaczyć promień podstawy:
+
+      $$
+      r = 4\text{ cm}
+      $$
+
+      Podstawiamy do wzoru na objętość walca:
+
+      $$
+      V = \pi \cdot 4^2 \cdot 8 = 128\pi\text{ cm}^3
+      $$
   - question: 'Stożek ma promień podstawy $r = 5\text{ cm}$ i wysokość $H = 12\text{ cm}$. Ile wynosi jego pole powierzchni bocznej?'
     options:
       - text: '$65\pi\text{ cm}^2$'
@@ -289,8 +423,19 @@ questions:
       - text: '$60\pi\text{ cm}^2$'
         feedback: 'Do wzoru $P_b = \pi r l$ podstawiamy **tworzącą** $l$, a nie wysokość $H = 12$! Z trójki pitagorejskiej $(5, 12, 13)$ mamy $l = 13\text{ cm}$.'
       - text: '$130\pi\text{ cm}^2$'
-        feedback: 'We wzorze na pole boczne stożka NIE ma dwójki z przodu: $P_b = \pi r l = \pi \cdot 5 \cdot 13 = 65\pi\text{ cm}^2$.'
-    explanation: 'Najpierw obliczamy tworzącą $l = \sqrt{5^2 + 12^2} = \sqrt{169} = 13\text{ cm}$, a następnie $P_b = \pi r l = \pi \cdot 5 \cdot 13 = 65\pi\text{ cm}^2$.'
+        feedback: 'We wzorze na pole boczne stożka $P_b = \pi r l$ NIE ma dwójki z przodu – dla $r = 5\text{ cm}$ i $l = 13\text{ cm}$ wynik jest dwa razy mniejszy.'
+    explanation: |
+      Najpierw obliczamy tworzącą stożka z twierdzenia Pitagorasa ($l^2 = 5^2 + 12^2 = 169$):
+
+      $$
+      l = \sqrt{169} = 13\text{ cm}
+      $$
+
+      Następnie podstawiamy $r = 5\text{ cm}$ oraz $l = 13\text{ cm}$ do wzoru na pole boczne:
+
+      $$
+      P_b = \pi \cdot 5 \cdot 13 = 65\pi\text{ cm}^2
+      $$
   - question: 'Dlaczego po rozcięciu powierzchni bocznej stożka o tworzącej $l$ i promieniu podstawy $r$ otrzymujemy pole $P_b = \pi r l$?'
     options:
       - text: 'Bo rozwinięcie jest wycinkiem koła o promieniu $l$, który stanowi ułamek $\frac{r}{l}$ pełnego koła o polu $\pi l^2$.'
@@ -299,7 +444,12 @@ questions:
         feedback: 'Rozwinięcie powierzchni bocznej stożka ma zaokrąglony brzeg – jest wycinkiem koła o promieniu $l$, a nie trójkątem o wysokości $H$.'
       - text: 'Bo rozwinięcie jest prostokątem o bokach $\pi r$ i $l$.'
         feedback: 'Prostokątem jest rozwinięcie powierzchni bocznej walca ($2\pi r \times H$), a stożek rozwija się w wycinek koła.'
-    explanation: 'Łuk wycinka ma długość równą obwodowi podstawy stożka ($2\pi r$), a pełne koło o promieniu $l$ ma obwód $2\pi l$ i pole $\pi l^2$. Stąd $P_b = \frac{2\pi r}{2\pi l} \cdot \pi l^2 = \pi r l$.'
+    explanation: |
+      Łuk wycinka ma długość równą obwodowi podstawy stożka ($2\pi r$), a pełne koło o promieniu $l$ ma obwód $2\pi l$ i pole $\pi l^2$. Stąd:
+
+      $$
+      P_b = \frac{2\pi r}{2\pi l} \cdot \pi l^2 = \pi r l
+      $$
   - question: 'Kulę wpisano ściśle w walec (jej średnica jest równa średnicy podstawy i wysokości walca). Objętość walca wynosi $90\pi\text{ cm}^3$. Ile wynosi objętość tej kuli?'
     options:
       - text: '$60\pi\text{ cm}^3$'
@@ -308,13 +458,18 @@ questions:
         feedback: 'Stosunek objętości kuli wpisanej w walec do objętości walca wynosi $\frac{2}{3}$, a nie $\frac{1}{2}$!'
       - text: '$30\pi\text{ cm}^3$'
         feedback: 'Jedną trzecią objętości walca zajmuje stożek o tej samej podstawie i wysokości, natomiast kula zajmuje dokładnie **dwie trzecie**.'
-    explanation: 'Z twierdzenia Archimedesa objętość kuli wpisanej w walec stanowi $\frac{2}{3}$ objętości tego walca, czyli $\frac{2}{3} \cdot 90\pi = 60\pi\text{ cm}^3$.'
+    explanation: |
+      Z twierdzenia Archimedesa objętość kuli wpisanej w walec stanowi dokładnie $\frac{2}{3}$ objętości tego walca:
+
+      $$
+      V_{\text{kuli}} = \frac{2}{3} \cdot 90\pi = 60\pi\text{ cm}^3
+      $$
 ```
 
 ## Podsumowanie
 
 - **Przekrój osiowy to Twoja mapa 2D:** dla walca jest to prostokąt $2r \times H$, a dla stożka – trójkąt równoramienny o podstawie $2r$, ramionach $l$, wysokości $H$ i kącie rozwarcia $2\alpha$.
-- **Rozwinięcie tłumaczy wzory bez wkuwania:** powierzchnia boczna walca rozwija się w prostokąt $2\pi r \times H$, a stożka – w wycinek koła o promieniu $l$ i ułamku $\frac{r}{l}$ pełnego koła, skąd od razu $P_b = \frac{r}{l} \cdot \pi l^2 = \pi r l$.
+- **Rozwinięcie tłumaczy wzory bez wkuwania:** powierzchnia boczna walca rozwija się w prostokąt $2\pi r \times H$, a stożka – w wycinek koła o promieniu $l$ i ułamku $\frac{r}{l}$ pełnego koła, skąd wynika wzór $P_b = \pi r l$.
 - **Uważaj na czynnik $2$:** średnica podstawy to $2r$, a kąt rozwarcia stożka to $2\alpha$ – w trójkącie prostokątnym $(r, H, l)$ zawsze bierzesz połowę obu tych wielkości.
 - **Kula** ma pole $P = 4\pi R^2$ (cztery koła wielkie) i objętość $V = \frac{4}{3}\pi R^3$.
 - **Stosunek Archimedesa $2 : 3$:** kula ściśle wpisana w walec zajmuje dokładnie $\frac{2}{3}$ jego objętości i ma dokładnie $\frac{2}{3}$ jego pola powierzchni całkowitej.

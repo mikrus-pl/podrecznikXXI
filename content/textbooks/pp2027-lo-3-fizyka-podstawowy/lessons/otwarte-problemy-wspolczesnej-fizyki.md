@@ -31,13 +31,25 @@ Czy to znaczy, że nauka poniosła porażkę? Wręcz przeciwnie! Największa si�
 
 ## Zagadka 1: Ciemna materia – galaktyki wirują za szybko!
 
-Przypomnij sobie ruch planet wokół Słońca. Planeta o masie $m$ krąży po orbicie o promieniu $r$ (od ang. *radius*) z prędkością $v$ (od ang. *velocity*), bo siła grawitacji pełni rolę siły dośrodkowej:
+Przypomnij sobie ruch planet wokół Słońca. Planeta o masie $m$ krąży po orbicie o promieniu $r$ (od ang. *radius*) z prędkością $v$ (od ang. *velocity*), bo siła grawitacji masy $M$ skupionej wewnątrz orbity (ang. *Mass*) pełni rolę siły dośrodkowej (gdzie $G$ to stała grawitacji, ang. *gravitational constant*):
 
-$$
-\frac{m v^2}{r} = G \frac{M m}{r^2} \qquad \Longrightarrow \qquad v = \sqrt{\frac{G M}{r}}
-$$
-
-gdzie $G$ to stała grawitacji (ang. *gravitational constant*), a $M$ to masa skupiona wewnątrz orbity (ang. *Mass*). Z tego wzoru wynika jasna reguła: im dalej od środka (większe $r$), tym **wolniej** krąży planeta. Merkury pędzi prawie $48\text{ km/s}$, Ziemia około $30\text{ km/s}$, a odległy Neptun zaledwie $5{,}4\text{ km/s}$.
+```derivation
+title: 'Wyprowadzenie wzoru na prędkość orbitalną'
+steps:
+  - label: 'Krok 1 – Równowaga siły dośrodkowej i siły grawitacji'
+    eq: '\frac{m v^2}{r} = G \frac{M m}{r^2}'
+    op: 'Dzielimy obie strony równania przez masę planety $m$'
+    why: 'Masa $m$ (od ang. *mass*) jest dodatnia i występuje po obu stronach równania. Jej skrócenie pokazuje, że prędkość orbitalna nie zależy od masy samej planety ani gwiazdy, lecz wyłącznie od masy $M$ wewnątrz orbity.'
+  - eq: '\frac{v^2}{r} = \frac{G M}{r^2}'
+    op: 'Mnożymy obie strony równania przez promień orbity $r$'
+    why: 'Izolujemy kwadrat prędkości $v^2$ (od ang. *velocity*). Po prawej stronie skraca się jedna potęga promienia $r$ (od ang. *radius*): $\frac{r}{r^2} = \frac{1}{r}$.'
+  - eq: 'v^2 = \frac{G M}{r}'
+    op: 'Wyciągamy pierwiastek kwadratowy z obu stron'
+    why: 'Wartość prędkości jest nieujemna ($v > 0$), dlatego wybieramy dodatni pierwiastek.'
+  - label: 'Krok 2 – Wzór na prędkość orbitalną'
+    eq: 'v = \sqrt{\frac{G M}{r}}'
+result: 'Im dalej od środka (większe $r$ przy stałej masie $M$ wewnątrz orbity), tym **wolniej** krąży planeta. Merkury pędzi prawie $48\text{ km/s}$, Ziemia około $30\text{ km/s}$, a odległy Neptun zaledwie $5{,}4\text{ km/s}$.'
+```
 
 Astronomowie spodziewali się dokładnie tego samego w galaktykach spiralnych, ponieważ większość jasnych gwiazd i świecącego gazu skupia się w centralnej części galaktyki. Jednak w latach 70. XX wieku amerykańska astronomka **Vera Rubin** (wspólnie z Kentem Fordem) zmierzyła prędkości gwiazd i obłoków wodoru w dziesiątkach galaktyk spiralnych – i zobaczyła coś, co nie miało prawa się wydarzyć.
 
@@ -148,17 +160,40 @@ Współczesne obserwatoria (takie jak Kosmiczny Teleskop Jamesa Webba czy podzie
 title: 'Zadanie 1: Rachunek Very Rubin – ile masy brakuje w galaktyce?'
 prompt: 'Gwiazda krąży wokół centrum galaktyki spiralnej w odległości $r_1 = 10\,000$ lat świetlnych z prędkością $v_1 = 220\text{ km/s}$. Gdyby cała masa galaktyki $M_1$ znajdowała się wewnątrz tej orbity (bez żadnej dodatkowej ciemnej materii na zewnątrz), z wzoru $v = \sqrt{\frac{GM}{r}}$ wynikałoby, że prędkość maleje odwrotnie proporcjonalnie do $\sqrt{r}$. Oblicz: (a) jaką prędkość $v_2$ miałaby wtedy gwiazda leżąca cztery razy dalej ($r_2 = 40\,000$ lat świetlnych), (b) ile razy większa musi być rzeczywista masa $M_2$ wewnątrz promienia $r_2$, skoro obserwacje pokazują, że tam również gwiazdy pędzą z prędkością $220\text{ km/s}$?'
 hint: 'W podpunkcie (a) zauważ, że zwiększenie $r$ czterokrotnie zwiększa mianownik pod pierwiastkiem $4$ razy, a $\sqrt{4} = 2$. W podpunkcie (b) przekształć wzór do postaci $M = \frac{v^2 r}{G}$.'
-answer: |
-  **(a) Przewidywanie bez ciemnej materii**:
-  Ponieważ $r_2 = 4 r_1$ i zakładamy stałą masę $M_1$:
-  $v_2 = \sqrt{\frac{GM_1}{4 r_1}} = \frac{1}{2}\sqrt{\frac{GM_1}{r_1}} = \frac{v_1}{2} = \frac{220\text{ km/s}}{2} = 110\text{ km/s}$.
-  Bez dodatkowej masy gwiazdy na obrzeżach powinny krążyć dwukrotnie wolniej!
-
-  **(b) Masa wynikająca z płaskiej krzywej rotacji**:
-  Z zależności $v^2 = \frac{GM}{r}$ wyznaczamy masę: $M = \frac{v^2 r}{G}$.
-  Skoro dla $r_2 = 4 r_1$ prędkość nadal wynosi $v_2 = v_1 = 220\text{ km/s}$, to:
-  $M_2 = \frac{v_1^2 \cdot (4 r_1)}{G} = 4 \cdot \frac{v_1^2 r_1}{G} = 4 M_1$.
-  Wewnątrz większej orbity musi kryć się aż **cztery razy więcej masy** niż w całym jasnym centrum – mimo że w teleskopach widać tam tylko nieliczne gwiazdy!
+steps:
+  - label: 'Podpunkt (a) – Przewidywanie bez ciemnej materii'
+    text: 'Ponieważ $r_2 = 4 r_1$ i zakładamy stałą masę $M_1$ wewnątrz orbity, podstawiamy $r_2$ do wzoru na prędkość orbitalną:'
+    eq: 'v_2 = \sqrt{\frac{G M_1}{4 r_1}}'
+    op: 'Wyłączamy czynnik $\frac{1}{4}$ przed znak pierwiastka'
+    why: 'Korzystamy z własności $\sqrt{\frac{1}{4} \cdot a} = \frac{1}{2}\sqrt{a}$. Dzięki temu w pierwiastku zostaje dokładnie wzór na prędkość $v_1$ (od ang. *velocity*), więc nie trzeba znać wartości $G$ ani $M_1$.'
+  - eq: 'v_2 = \frac{1}{2}\sqrt{\frac{G M_1}{r_1}}'
+    op: 'Zastępujemy $\sqrt{\frac{G M_1}{r_1}}$ znaną prędkością $v_1$'
+    why: 'Dla pierwszej orbity obowiązuje zależność $v_1 = \sqrt{\frac{G M_1}{r_1}}$.'
+  - eq: 'v_2 = \frac{v_1}{2}'
+    op: 'Podstawiamy $v_1 = 220\text{ km/s}$'
+    why: 'Dzielenie przez bezwymiarową liczbę $2$ zachowuje jednostkę $\text{km/s}$.'
+  - eq: 'v_2 = \frac{220\text{ km/s}}{2}'
+    op: 'Obliczamy przewidywaną prędkość $v_2$'
+    why: 'Sprawdzamy, o ile wolniej powinna poruszać się zewnętrzna gwiazda bez ciemnej materii.'
+  - eq: 'v_2 = 110\text{ km/s}'
+    note: 'Bez dodatkowej masy gwiazdy na obrzeżach powinny krążyć dwukrotnie wolniej.'
+    op: 'W podpunkcie (b) podnosimy wzór $v = \sqrt{\frac{G M}{r}}$ obustronnie do kwadratu'
+    why: 'Chcemy wyznaczyć rzeczywistą masę $M$ (ang. *Mass*) zawartą wewnątrz promienia $r$ (ang. *radius*), więc najpierw usuwamy pierwiastek.'
+  - label: 'Podpunkt (b) – Masa wynikająca z płaskiej krzywej rotacji'
+    eq: 'v^2 = \frac{G M}{r}'
+    op: 'Mnożymy obie strony przez $r$ i dzielimy przez stałą grawitacji $G$'
+    why: 'Izolujemy szukaną masę $M$ po jednej stronie równania.'
+  - eq: 'M = \frac{v^2 r}{G}'
+    op: 'Zapisujemy masę $M_2$ dla orbity $r_2 = 4 r_1$ i obserwowanej prędkości $v_2 = v_1$'
+    why: 'Z pomiarów Very Rubin wynika, że na czterokrotnie większym promieniu prędkość gwiazd nadal wynosi $220\text{ km/s}$.'
+  - eq: 'M_2 = \frac{v_1^2 \cdot (4 r_1)}{G}'
+    op: 'Wyłączamy czynnik $4$ przed ułamek'
+    why: 'Pozostały ułamek $\frac{v_1^2 r_1}{G}$ jest równy dokładnie masie $M_1$ wewnątrz mniejszej orbity.'
+  - eq: 'M_2 = 4 \cdot \frac{v_1^2 r_1}{G}'
+    op: 'Podstawiamy $M_1 = \frac{v_1^2 r_1}{G}$'
+    why: 'Wyznaczamy stosunek mas bez potrzeby przeliczania lat świetlnych na metry.'
+  - eq: 'M_2 = 4 M_1'
+result: '(a) Bez ciemnej materii zewnętrzna gwiazda krążyłaby z prędkością **$110\text{ km/s}$** (dwukrotnie wolniej). (b) Aby prędkość utrzymała się na poziomie $220\text{ km/s}$, wewnątrz większej orbity musi kryć się aż **cztery razy więcej masy** ($M_2 = 4 M_1$) niż w całym jasnym centrum – mimo że w teleskopach widać tam tylko nieliczne gwiazdy!'
 ```
 
 ```reveal

@@ -149,7 +149,22 @@ Zestawienie obu pojęć w jednej tabeli chroni przed tą pułapką na każdym sp
 title: 'Zadanie 1: Ciężarówka i mucha na autostradzie'
 prompt: 'Ciężarówka o masie $20\,000\text{ kg}$ jedzie autostradą i uderza przednią szybą w muchę o masie $0{,}1\text{ g}$. Na które ciało w chwili zderzenia działa większa siła: na muchę czy na ciężarówkę? Dlaczego skutki dla obu obiektów są tak skrajnie różne?'
 hint: 'Przypomnij sobie III zasadę Newtona o parze sił, a potem pomyśl o roli masy jako miary bezwładności.'
-answer: 'Zgodnie z III zasadą dynamiki Newtona siły działające na muchę i na ciężarówkę mają **dokładnie taką samą wartość** (i przeciwne zwroty). Skutki są skrajnie różne z powodu gigantycznej różnicy mas: ciężarówka ma masę $200\,000\,000$ razy większą niż mucha ($20\,000\text{ kg} = 20\,000\,000\text{ g}$). Ta sama niewielka siła wywołuje w bezwładnej ciężarówce niezauważalną zmianę prędkości, natomiast dla lekkiej muchy oznacza natychmiastową, niszczącą zmianę ruchu.'
+steps:
+  - label: 'Krok 1 – Porównanie sił z III zasady Newtona'
+    eq: '\vec{F}_{\text{m}} = -\vec{F}_{\text{c}}'
+    op: 'Porównujemy masy obu ciał w tej samej jednostce (gramach)'
+    why: 'Zgodnie z III zasadą dynamiki Newtona siły akcji i reakcji mają zawsze identyczną wartość i przeciwne zwroty – na muchę i ciężarówkę działa dokładnie taka sama siła.'
+  - label: 'Krok 2 – Zamiana masy ciężarówki na gramy'
+    eq: 'm_{\text{c}} = 20\,000\text{ kg}'
+    note: 'Ponieważ $1\text{ kg} = 1\,000\text{ g}$, masa ciężarówki w gramach wynosi $m_{\text{c}} = 20\,000\,000\text{ g}$.'
+    op: 'Dzielimy masę ciężarówki przez masę muchy $m_{\text{m}} = 0{,}1\text{ g}$'
+    why: 'Symbol $m$ pochodzi od ang. *mass* (masa) i stanowi miarę bezwładności. Aby wyznaczyć bezwymiarowy stosunek mas, obie wartości muszą być wyrażone w tej samej jednostce.'
+  - label: 'Krok 3 – Stosunek mas (miary bezwładności)'
+    eq: '\frac{m_{\text{c}}}{m_{\text{m}}} = \frac{20\,000\,000\text{ g}}{0{,}1\text{ g}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Gramy skracają się, a dzielenie przez $0{,}1$ odpowiada pomnożeniu przez $10$.'
+  - eq: '\frac{m_{\text{c}}}{m_{\text{m}}} = 200\,000\,000'
+result: 'Siły działające na muchę i na ciężarówkę mają **dokładnie taką samą wartość** (i przeciwne zwroty). Skutki są skrajnie różne z powodu gigantycznej różnicy mas: ciężarówka jest aż $200\,000\,000$ razy bardziej bezwładna niż mucha, więc ta sama niewielka siła wywołuje w niej niezauważalną zmianę prędkości, natomiast dla lekkiej muchy oznacza natychmiastową, niszczącą zmianę ruchu.'
 ```
 
 ```reveal

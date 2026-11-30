@@ -109,56 +109,93 @@ text: 'Gdy uczniowie widzą ujemną liczbę po prawej stronie, jak w $\lvert x +
 
 ### Przykład 1: Równanie z plusem w środku
 
-Rozwiąż równanie $\lvert x + 2 \rvert = 5$.
-
-1. Prawa strona $r = 5 > 0$ – będą dokładnie dwa rozwiązania.
-2. Zamieniamy plus na podwójny minus: $\lvert x - (-2) \rvert = 5$. Środek to $a = -2$, promień $r = 5$.
-3. Odskakujemy od $-2$ o $5$ w lewo i o $5$ w prawo:
-   - $x_1 = -2 - 5 = -7$,
-   - $x_2 = -2 + 5 = 3$.
-4. Szybkie sprawdzenie: $\lvert -7 + 2 \rvert = \lvert -5 \rvert = 5$ oraz $\lvert 3 + 2 \rvert = \lvert 5 \rvert = 5$.
-
-Odpowiedź: $x = -7$ lub $x = 3$, czyli $x \in \{-7,\, 3\}$.
+```derivation
+title: 'Przykład 1 – Rozwiązanie równania |x + 2| = 5'
+steps:
+  - label: 'Krok 1 – Zapis w postaci odległości'
+    eq: '\lvert x + 2 \rvert = 5'
+    op: 'Zamieniamy znak plus na podwójny minus'
+    why: 'Prawa strona $r = 5 > 0$, więc istnieją dokładnie dwa rozwiązania. Zapis $x - (-2)$ ujawnia ujemny środek $a = -2$.'
+  - eq: '\lvert x - (-2) \rvert = 5'
+    note: 'Odczytujemy środek $a = -2$ oraz promień $r = 5$.'
+    op: 'Odkładamy promień $r = 5$ w lewo od środka $a = -2$'
+    why: 'Szukamy pierwszego punktu leżącego dokładnie w odległości $5$ na lewo od $-2$.'
+  - label: 'Krok 2 – Wyznaczenie obu rozwiązań na osi'
+    eq: 'x_1 = -2 - 5'
+    op: 'Obliczamy $x_1$ i odkładamy promień $r = 5$ w prawo od środka'
+    why: 'Po lewej otrzymujemy $x_1 = -7$, a następnie wyznaczamy drugi punkt w odległości $5$ na prawo od $-2$.'
+  - eq: 'x_1 = -7, \qquad x_2 = -2 + 5'
+    op: 'Obliczamy drugą liczbę'
+    why: 'Suma $-2 + 5$ daje drugi pierwiastek równania.'
+  - eq: 'x_1 = -7, \qquad x_2 = 3'
+    note: 'Sprawdzenie: dla $x = -7$ mamy $\lvert -5 \rvert = 5$, a dla $x = 3$ mamy $\lvert 5 \rvert = 5$.'
+result: 'Rozwiązaniami równania są $x = -7$ lub $x = 3$, czyli $x \in \{-7,\, 3\}$.'
+```
 
 ### Przykład 2: Nierówność typu „smycz psa”
 
-Rozwiąż nierówność $\lvert x - 3 \rvert < 4$.
-
-1. Środek $a = 3$, promień $r = 4 > 0$.
-2. Granice: $3 - 4 = -1$ oraz $3 + 4 = 7$.
-3. Znak $<$ oznacza „bliżej niż $4$” (wnętrze odcinka) oraz końce otwarte.
-
-Odpowiedź: $x \in (-1;\, 7)$.
+```derivation
+title: 'Przykład 2 – Rozwiązanie nierówności |x − 3| < 4'
+steps:
+  - label: 'Krok 1 – Odczytanie środka i promienia'
+    eq: '\lvert x - 3 \rvert < 4'
+    op: 'Odczytujemy $a = 3$ oraz $r = 4 > 0$'
+    why: 'We wzorze stoi już minus, więc środkiem na osi jest $+3$, a promień wynosi $4$.'
+  - label: 'Krok 2 – Wyznaczenie granic przedziału'
+    eq: 'a - r = 3 - 4, \qquad a + r = 3 + 4'
+    op: 'Obliczamy lewą i prawą granicę'
+    why: 'Odskakujemy ze środka $3$ o $4$ jednostki w lewo i o $4$ jednostki w prawo.'
+  - eq: 'a - r = -1, \qquad a + r = 7'
+    op: 'Dobieramy obszar dla znaku ostrego $<$'
+    why: 'Znak $<$ oznacza punkty leżące bliżej niż $4$ od środka (wnętrze odcinka – „smycz psa”) z końcami otwartymi.'
+  - eq: 'x \in (-1;\, 7)'
+result: 'Zbiorem rozwiązań nierówności jest przedział otwarty $x \in (-1;\, 7)$.'
+```
 
 ### Przykład 3: Nierówność typu „strefa zakazana”
 
-Rozwiąż nierówność $\lvert x + 1 \rvert \ge 3$.
-
-1. Przepisujemy jako $\lvert x - (-1) \rvert \ge 3$. Środek $a = -1$, promień $r = 3 > 0$.
-2. Granice: $-1 - 3 = -4$ oraz $-1 + 3 = 2$.
-3. Znak $\ge$ oznacza „co najmniej w odległości $3$” (zewnętrze strefy) wraz z końcami domkniętymi.
-
-Odpowiedź: $x \in (-\infty;\, -4] \cup [2;\, +\infty)$.
+```derivation
+title: 'Przykład 3 – Rozwiązanie nierówności |x + 1| ≥ 3'
+steps:
+  - label: 'Krok 1 – Zapis w postaci z minusem'
+    eq: '\lvert x + 1 \rvert \ge 3'
+    op: 'Przepisujemy $x + 1$ jako $x - (-1)$'
+    why: 'Dzięki temu bezbłędnie odczytujemy ujemny środek $a = -1$ oraz dodatni promień $r = 3$.'
+  - eq: '\lvert x - (-1) \rvert \ge 3'
+    op: 'Wyznaczamy obie granice strefy: $a - r$ oraz $a + r$'
+    why: 'Odkładamy promień $3$ w lewo i w prawo od środka $-1$.'
+  - label: 'Krok 2 – Granice i obszar rozwiązań'
+    eq: '-1 - 3 = -4, \qquad -1 + 3 = 2'
+    op: 'Dobieramy zewnętrze odcinka z końcami domkniętymi'
+    why: 'Znak $\ge$ oznacza punkty oddalone od $-1$ o co najmniej $3$ („strefa zakazana”), włącznie z samymi granicami $-4$ i $2$.'
+  - eq: 'x \in (-\infty;\, -4] \cup [2;\, +\infty)'
+result: 'Rozwiązaniem nierówności jest suma dwóch półprostych: $x \in (-\infty;\, -4] \cup [2;\, +\infty)$.'
+```
 
 ### Przykład 4: Najpierw wyizoluj wartość bezwzględną!
 
-Rozwiąż nierówność $2\lvert x - 4 \rvert + 1 \le 7$.
-
-Zanim odczytasz środek i promień, po lewej stronie musi zostać **sama** wartość bezwzględna:
-
-$$
-\begin{aligned}
-2\lvert x - 4 \rvert + 1 &\le 7 \\
-2\lvert x - 4 \rvert &\le 6 \qquad \text{(odejmujemy } 1 \text{)} \\
-\lvert x - 4 \rvert &\le 3 \qquad \text{(dzielimy przez } 2 \text{)}
-\end{aligned}
-$$
-
-Teraz mamy środek $a = 4$, promień $r = 3$ i znak $\le$ („smycz psa” z końcami domkniętymi):
-- lewa granica: $4 - 3 = 1$,
-- prawa granica: $4 + 3 = 7$.
-
-Odpowiedź: $x \in [1;\, 7]$.
+```derivation
+title: 'Przykład 4 – Izolowanie wartości bezwzględnej w 2|x − 4| + 1 ≤ 7'
+intro: 'Zanim odczytasz środek i promień, po lewej stronie musi zostać **sama** wartość bezwzględna.'
+steps:
+  - label: 'Krok 1 – Izolowanie wartości bezwzględnej'
+    eq: '2\lvert x - 4 \rvert + 1 \le 7'
+    op: 'Odejmujemy $1$ od obu stron nierówności'
+    why: 'Pozbywamy się wyrazu wolnego $+1$, aby zbliżyć się do wyizolowania modułu.'
+  - eq: '2\lvert x - 4 \rvert \le 6'
+    op: 'Dzielimy obie strony nierówności przez $2$'
+    why: 'Ponieważ dzielimy przez liczbę dodatnią ($2 > 0$), znak nierówności $\le$ pozostaje bez zmian.'
+  - eq: '\lvert x - 4 \rvert \le 3'
+    note: 'Otrzymujemy środek $a = 4$ oraz promień $r = 3 > 0$.'
+    op: 'Wyznaczamy granice $a - r$ oraz $a + r$ na osi liczbowej'
+    why: 'Odkładamy promień $3$ w lewo i w prawo od środka $4$.'
+  - label: 'Krok 2 – Odczytanie przedziału z osi'
+    eq: '4 - 3 = 1, \qquad 4 + 3 = 7'
+    op: 'Zapisujemy przedział domknięty dla znaku $\le$'
+    why: 'Znak $\le$ wyznacza wnętrze odcinka („smycz psa”) razem z oboma końcami $1$ i $7$.'
+  - eq: 'x \in [1;\, 7]'
+result: 'Zbiorem rozwiązań nierówności jest przedział domknięty $x \in [1;\, 7]$.'
+```
 
 ```callout
 kind: uwaga
@@ -177,51 +214,66 @@ $$
 a = \frac{p + k}{2}
 $$
 
-- **Promień $r$** – to **połowa długości** całego odcinka (czyli odległość ze środka do dowolnego końca):
+- **Promień $r$** – to **połowa długości** całego odcinka (czyli odległość ze środka do dowolnego końca, równa też $k - a$):
 
 $$
-r = \frac{k - p}{2} = k - a
+r = \frac{k - p}{2}
 $$
 
 ### Przykład odwrotny 1: Przedział [−2; 8]
 
-1. Końce przedziału to $p = -2$ oraz $k = 8$.
-2. Wyznaczamy środek:
-
-$$
-a = \frac{-2 + 8}{2} = \frac{6}{2} = 3
-$$
-
-3. Wyznaczamy promień:
-
-$$
-r = \frac{8 - (-2)}{2} = \frac{10}{2} = 5
-$$
-
-(Szybka kontrola: $3 - 5 = -2$ oraz $3 + 5 = 8$ – oba końce się zgadzają!)
-
-4. Bierzemy wnętrze przedziału wraz z końcami domkniętymi, więc używamy znaku $\le$:
-
-$$
-\lvert x - 3 \rvert \le 5
-$$
+```derivation
+title: 'Przykład odwrotny 1 – Zapis przedziału [−2; 8] za pomocą wartości bezwzględnej'
+intro: 'Końce badanego przedziału to $p = -2$ oraz $k = 8$.'
+steps:
+  - label: 'Krok 1 – Wyznaczenie środka a'
+    eq: 'a = \frac{-2 + 8}{2}'
+    op: 'Obliczamy licznik i dzielimy przez $2$'
+    why: 'Środek przedziału jest średnią arytmetyczną jego końców: $-2 + 8 = 6$, a $\frac{6}{2} = 3$.'
+  - eq: 'a = 3'
+  - label: 'Krok 2 – Wyznaczenie promienia r'
+    eq: 'r = \frac{8 - (-2)}{2}'
+    op: 'Upraszczamy licznik i dzielimy przez $2$'
+    why: 'Długość odcinka wynosi $8 - (-2) = 10$, a promień to jego połowa, czyli $5$.'
+  - eq: 'r = 5'
+    note: 'Szybka kontrola: $3 - 5 = -2$ oraz $3 + 5 = 8$ – oba końce się zgadzają!'
+    op: 'Dobieramy znak nierówności dla przedziału domkniętego'
+    why: 'Bierzemy wnętrze odcinka wraz z jego końcami, dlatego używamy znaku nieostrego $\le$.'
+  - label: 'Krok 3 – Zapis nierówności'
+    eq: '\lvert x - 3 \rvert \le 5'
+result: 'Przedział $[-2; 8]$ opisuje nierówność $\lvert x - 3 \rvert \le 5$.'
+```
 
 ### Przykład odwrotny 2: Zbiór (−∞; −7) ∪ (−1; +∞)
 
-Tutaj mamy dwie zewnętrzne półproste („strefa zakazana”), a końce pustej strefy w środku to $p = -7$ i $k = -1$:
-
-1. Środek strefy: $a = \frac{-7 + (-1)}{2} = \frac{-8}{2} = -4$.
-2. Promień strefy: $r = \frac{-1 - (-7)}{2} = \frac{6}{2} = 3$ (kontrola: $-4 - 3 = -7$ oraz $-4 + 3 = -1$).
-3. Ponieważ bierzemy zewnętrze bez końców, używamy znaku $>$ oraz pamiętamy o podwójnym minusie przy $a = -4$:
-
-$$
-\lvert x - (-4) \rvert > 3 \implies \lvert x + 4 \rvert > 3
-$$
+```derivation
+title: 'Przykład odwrotny 2 – Zapis zbioru (−∞; −7) ∪ (−1; +∞)'
+intro: 'Mamy dwie zewnętrzne półproste („strefa zakazana”), a końce pustej strefy w środku to $p = -7$ oraz $k = -1$.'
+steps:
+  - label: 'Krok 1 – Środek pustej strefy'
+    eq: 'a = \frac{-7 + (-1)}{2}'
+    op: 'Obliczamy średnią arytmetyczną końców'
+    why: 'Suma $-7 + (-1)$ wynosi $-8$, a podzielona przez $2$ daje środek $a = -4$.'
+  - eq: 'a = -4'
+  - label: 'Krok 2 – Promień strefy'
+    eq: 'r = \frac{-1 - (-7)}{2}'
+    op: 'Obliczamy połowę odległości między $-7$ a $-1$'
+    why: 'Mamy $-1 - (-7) = 6$, więc połowa długości strefy wynosi $3$ (kontrola: $-4 - 3 = -7$ oraz $-4 + 3 = -1$).'
+  - eq: 'r = 3'
+    op: 'Wstawiamy $a = -4$ i $r = 3$ do wzoru ze znakiem $>$'
+    why: 'Bierzemy zewnętrze strefy bez jej końców, więc używamy znaku ostrego $>$.'
+  - label: 'Krok 3 – Zapis i uproszczenie znaku w środku'
+    eq: '\lvert x - (-4) \rvert > 3'
+    op: 'Zamieniamy podwójny minus na znak plus'
+    why: 'Odejmowanie liczby $-4$ jest równoważne dodawaniu $4$.'
+  - eq: '\lvert x + 4 \rvert > 3'
+result: 'Zbiór $(-\infty;\, -7) \cup (-1;\, +\infty)$ opisuje nierówność $\lvert x + 4 \rvert > 3$.'
+```
 
 ```callout
 kind: wskazowka
 title: Błyskawiczna metoda sprawdzenia zadania odwrotnego
-text: 'Po napisaniu własnej nierówności (np. $\lvert x + 4 \rvert > 3$) **podstaw oba końce** z treści zadania: $\lvert -7 + 4 \rvert = \lvert -3 \rvert = 3$ oraz $\lvert -1 + 4 \rvert = \lvert 3 \rvert = 3$. Jeśli dla obu końców wychodzi dokładnie promień $r$, to środek i promień masz wyznaczone bezbłędnie!'
+text: 'Po napisaniu własnej nierówności (np. $\lvert x + 4 \rvert > 3$) **podstaw oba końce** z treści zadania: dla $x = -7$ dostajesz $\lvert -3 \rvert$, czyli $3$, a dla $x = -1$ dostajesz $\lvert 3 \rvert$, czyli również $3$. Jeśli dla obu końców wychodzi dokładnie promień $r$, to środek i promień masz wyznaczone bezbłędnie!'
 ```
 
 ## Poćwicz samodzielnie
@@ -238,44 +290,89 @@ tolerance: 0.05
 ```
 
 ```reveal
-title: 'Zadanie 1: Nierówność ze znakiem plus i liczby całkowite'
-prompt: 'Rozwiąż nierówność $\lvert x + 3 \rvert < 5$ metodą geometryczną, a następnie policz, ile liczb całkowitych ją spełnia.'
+title: 'Zadanie 1 – Nierówność ze znakiem plus i liczby całkowite'
+prompt: |
+  Rozwiąż nierówność metodą geometryczną, a następnie policz, ile liczb całkowitych ją spełnia:
+
+  $$
+  \lvert x + 3 \rvert < 5
+  $$
 hint: 'Przepisz lewą stronę jako $\lvert x - (-3) \rvert < 5$. Uważaj, że końce przedziału są otwarte!'
-answer: |
-  Przepisujemy nierówność w postaci $\lvert x - (-3) \rvert < 5$. Środek to $a = -3$, promień $r = 5$.
-
-  Granice na osi:
-  - lewa granica: $-3 - 5 = -8$,
-  - prawa granica: $-3 + 5 = 2$.
-
-  Znak $<$ daje otwarte wnętrze: $x \in (-8;\, 2)$.
-
-  Liczby całkowite w przedziale $(-8;\, 2)$ to: $-7, -6, -5, -4, -3, -2, -1, 0, 1$. Jest ich dokładnie **$9$**.
+steps:
+  - label: 'Krok 1 – Odczytanie środka i promienia'
+    eq: '\lvert x + 3 \rvert < 5'
+    op: 'Zapisujemy plus jako podwójny minus'
+    why: 'Dopasowanie do wzorca $\lvert x - a \rvert < r$ pozwala bezbłędnie odczytać środek $a = -3$ oraz promień $r = 5$.'
+  - eq: '\lvert x - (-3) \rvert < 5'
+    op: 'Odkładamy promień $r = 5$ w lewo i w prawo od środka $-3$'
+    why: 'Wyznaczamy obie granice przedziału na osi liczbowej.'
+  - label: 'Krok 2 – Granice i zbiór rozwiązań'
+    eq: '-3 - 5 = -8, \qquad -3 + 5 = 2'
+    op: 'Zapisujemy przedział otwarty dla znaku $<$'
+    why: 'Znak ostry $<$ oznacza wnętrze odcinka bez punktów granicznych $-8$ i $2$.'
+  - eq: 'x \in (-8;\, 2)'
+  - label: 'Krok 3 – Zliczenie liczb całkowitych'
+    text: 'Wypisujemy wszystkie liczby całkowite leżące ściśle pomiędzy $-8$ a $2$ (bez końców):'
+    eq: '\{-7,\; -6,\; -5,\; -4,\; -3,\; -2,\; -1,\; 0,\; 1\}'
+result: 'Zbiór rozwiązań to $x \in (-8;\, 2)$. Nierówność spełnia dokładnie **$9$** liczb całkowitych.'
 ```
 
 ```reveal
-title: 'Zadanie 2: Izolowanie wartości bezwzględnej oraz przypadek brzegowy'
-prompt: 'Rozwiąż równanie $3\lvert x - 2 \rvert - 4 = 11$ oraz nierówność $\lvert x - 5 \rvert \ge -2$.'
+title: 'Zadanie 2 – Izolowanie wartości bezwzględnej oraz przypadek brzegowy'
+prompt: |
+  Rozwiąż równanie oraz nierówność:
+
+  $$
+  3\lvert x - 2 \rvert - 4 = 11 \qquad \text{oraz} \qquad \lvert x - 5 \rvert \ge -2
+  $$
 hint: 'W równaniu najpierw dodaj $4$ i podziel przez $3$. W nierówności nie rysuj promienia ujemnego – zastanów się nad znakiem lewej strony!'
-answer: |
-  **Część 1:**
-  Dodajemy $4$ do obu stron: $3\lvert x - 2 \rvert = 15$. Dzielimy przez $3$: $\lvert x - 2 \rvert = 5$.
-  Środek $a = 2$, promień $r = 5$, więc $x_1 = 2 - 5 = -3$ oraz $x_2 = 2 + 5 = 7$.
-  Sprawdzenie: $3\lvert -3 - 2 \rvert - 4 = 3 \cdot 5 - 4 = 11$ oraz $3\lvert 7 - 2 \rvert - 4 = 3 \cdot 5 - 4 = 11$. Odpowiedź: $x \in \{-3,\, 7\}$.
-
-  **Część 2:**
-  W nierówności $\lvert x - 5 \rvert \ge -2$ lewa strona jest zawsze nieujemna ($\ge 0$), więc dla każdej liczby rzeczywistej jest większa od $-2$. Odpowiedź: $x \in \mathbb{R}$.
+steps:
+  - label: 'Część 1 – Równanie'
+    eq: '3\lvert x - 2 \rvert - 4 = 11'
+    op: 'Dodajemy $4$ do obu stron równania'
+    why: 'Aby użyć interpretacji geometrycznej, musimy najpierw wyizolować samą wartość bezwzględną po lewej stronie.'
+  - eq: '3\lvert x - 2 \rvert = 15'
+    op: 'Dzielimy obie strony przez $3$'
+    why: 'Usuwamy czynnik $3$ stojący przed wartością bezwzględną.'
+  - eq: '\lvert x - 2 \rvert = 5'
+    note: 'Odczytujemy środek $a = 2$ oraz promień $r = 5 > 0$.'
+    op: 'Odkładamy promień $5$ w lewo i w prawo od punktu $2$'
+    why: 'Punkty leżące dokładnie w odległości $5$ od dwójki wyznaczają oba rozwiązania równania.'
+  - eq: 'x_1 = 2 - 5, \qquad x_2 = 2 + 5'
+    op: 'Obliczamy oba pierwiastki'
+    why: 'Dostajemy dwie liczby spełniające równanie (sprawdzenie: dla obu $\lvert x - 2 \rvert = 5$, więc $3 \cdot 5 - 4 = 11$).'
+  - eq: 'x_1 = -3, \qquad x_2 = 7'
+  - label: 'Część 2 – Nierówność z ujemną prawą stroną'
+    eq: '\lvert x - 5 \rvert \ge -2'
+    op: 'Porównujemy znak lewej strony z liczbą $-2$'
+    why: 'Wartość bezwzględna nigdy nie jest ujemna ($\lvert x - 5 \rvert \ge 0$), więc dla każdego $x \in \mathbb{R}$ jest większa niż $-2$.'
+  - eq: 'x \in \mathbb{R}'
+result: 'Równanie ma rozwiązania $x \in \{-3,\, 7\}$, natomiast nierówność spełnia każda liczba rzeczywista ($x \in \mathbb{R}$).'
 ```
 
 ```reveal
-title: 'Zadanie 3: Zapisz przedział jako nierówność z wartością bezwzględną'
+title: 'Zadanie 3 – Zapisz przedział jako nierówność z wartością bezwzględną'
 prompt: 'Zapisz przedział otwarty $(-6;\, 4)$ za pomocą jednej nierówności z wartością bezwzględną.'
 hint: 'Oblicz środek $a = \frac{-6 + 4}{2}$ oraz promień $r = \frac{4 - (-6)}{2}$. Pamiętaj o znaku plus przy ujemnym środku.'
-answer: |
-  1. Środek przedziału: $a = \frac{-6 + 4}{2} = \frac{-2}{2} = -1$.
-  2. Promień przedziału: $r = \frac{4 - (-6)}{2} = \frac{10}{2} = 5$.
-  3. Kontrola końców: $-1 - 5 = -6$ oraz $-1 + 5 = 4$.
-  4. Przedział otwarty (wnętrze bez końców) daje znak $<$: $\lvert x - (-1) \rvert < 5$, czyli **$\lvert x + 1 \rvert < 5$**.
+steps:
+  - label: 'Krok 1 – Obliczenie środka przedziału'
+    eq: 'a = \frac{-6 + 4}{2}'
+    op: 'Obliczamy średnią arytmetyczną końców $-6$ i $4$'
+    why: 'W liczniku otrzymujemy $-2$, a po podzieleniu przez $2$ dostajemy środek $a = -1$.'
+  - eq: 'a = -1'
+  - label: 'Krok 2 – Obliczenie promienia'
+    eq: 'r = \frac{4 - (-6)}{2}'
+    op: 'Obliczamy połowę długości odcinka'
+    why: 'Odległość między $-6$ a $4$ wynosi $10$, więc promień to $5$ (kontrola: $-1 - 5 = -6$ oraz $-1 + 5 = 4$).'
+  - eq: 'r = 5'
+    op: 'Zapisujemy nierówność dla wnętrza bez końców (znak $<$)'
+    why: 'Przedział otwarty oznacza punkty położone ściśle bliżej niż $5$ od środka $-1$.'
+  - label: 'Krok 3 – Zapis nierówności'
+    eq: '\lvert x - (-1) \rvert < 5'
+    op: 'Upraszczamy podwójny minus wewnątrz modułu'
+    why: 'Wyrażenie $x - (-1)$ zapisujemy krócej jako $x + 1$.'
+  - eq: '\lvert x + 1 \rvert < 5'
+result: 'Przedział otwarty $(-6;\, 4)$ opisuje nierówność $\lvert x + 1 \rvert < 5$.'
 ```
 
 ```match
@@ -302,7 +399,7 @@ questions:
       - text: 'Ponieważ liczba $4$ jest dodatnia.'
         feedback: 'Znak środka $a$ decyduje tylko o tym, gdzie stoimy na osi – o tym, czy bierzemy wnętrze, czy zewnętrze, decyduje kierunek znaku nierówności ($\ge$ kontra $\le$).'
       - text: 'Ponieważ znak $\ge$ zawsze wyklucza liczby ujemne.'
-        feedback: 'Sprawdź $x = -10$: $\lvert -10 - 4 \rvert = 14 \ge 3$ – liczby ujemne jak najbardziej spełniają tę nierówność.'
+        feedback: 'Dla $x = -10$ lewa strona wynosi $\lvert -14 \rvert$, czyli $14$, a warunek $14 \ge 3$ jest prawdziwy – liczby ujemne również spełniają tę nierówność.'
     explanation: 'Nierówność $\lvert x - 4 \rvert \ge 3$ wyznacza punkty oddalone od $4$ o co najmniej $3$, czyli $(-\infty;\, 1] \cup [7;\, +\infty)$.'
   - question: 'Rozwiązaniem nierówności $\lvert x + 5 \rvert \le 2$ jest zbiór:'
     options:
@@ -336,7 +433,24 @@ questions:
         feedback: 'Środek między $1$ a $9$ wynosi $+5$, więc w nawiasie musi stać minus: $\lvert x - 5 \rvert$.'
       - text: '$\lvert x - 4 \rvert > 5$'
         feedback: 'Sprawdź końce: $4 - 5 = -1$ oraz $4 + 5 = 9$. Środek $a$ to $\frac{1+9}{2} = 5$, a promień $r = \frac{9-1}{2} = 4$.'
-    explanation: 'Środek strefy to $a = \frac{1 + 9}{2} = 5$, a promień $r = \frac{9 - 1}{2} = 4$. Zewnętrze bez końców zapisujemy jako $\lvert x - 5 \rvert > 4$.'
+    explanation: |
+      Wyznaczamy środek pustej strefy między $1$ a $9$:
+
+      $$
+      a = \frac{1 + 9}{2} = 5
+      $$
+
+      Obliczamy promień tej strefy:
+
+      $$
+      r = \frac{9 - 1}{2} = 4
+      $$
+
+      Zewnętrze odcinka bez punktów granicznych zapisujemy ze znakiem $>$:
+
+      $$
+      \lvert x - 5 \rvert > 4
+      $$
 ```
 
 ## Podsumowanie

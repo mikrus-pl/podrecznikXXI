@@ -215,12 +215,31 @@ text: 'W 1944 roku na bezludną wyspę St. Matthew na Morzu Beringa sprowadzono 
 title: 'Zadanie rachunkowe: Ile bakterii będzie po 3 godzinach?'
 prompt: 'W świeżej kolbie z pożywką umieszczono na początku $N_0 = 500$ komórek bakterii. W panującej temperaturze populacja podwaja się dokładnie co **30 minut**, a przez pierwsze 3 godziny nie działa żaden opór środowiska. Oblicz liczbę komórek w kolbie po 3 godzinach.'
 hint: 'Policz najpierw, ile okresów podwajania po 30 minut mieści się w 3 godzinach ($t$), a potem podstaw dane do wzoru $N_t = N_0 \cdot 2^t$.'
-answer: |
-  3 godziny to 180 minut. Liczba okresów podwajania wynosi $t = 180 / 30 = 6$. Podstawiamy dane do wzoru:
-
-  $$N_6 = 500 \cdot 2^6 = 500 \cdot 64 = 32\,000$$
-
-  Po 3 godzinach w kolbie będzie **$32\,000$ komórek bakterii**.
+steps:
+  - label: 'Krok 1 – Przeliczenie czasu na minuty'
+    text: 'Czas trwania hodowli podano w godzinach, a czas jednego podwojenia w minutach ($1\ \text{godz.} = 60\ \text{min}$).'
+    eq: '3\ \text{godz.} = 180\ \text{min}'
+    op: 'Obliczamy liczbę okresów podwajania $t$'
+    why: 'Wykładnik $t$ we wzorze na wzrost wykładniczy oznacza liczbę pełnych podwojeń, a nie liczbę godzin. Aby poprawnie podzielić łączny czas przez czas jednego podwojenia ($30\ \text{min}$), obie wielkości muszą być wyrażone w tej samej jednostce.'
+  - label: 'Krok 2 – Liczba okresów podwajania'
+    eq: 't = \frac{180\ \text{min}}{30\ \text{min}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Jednostki $\text{min}$ skracają się, dzięki czemu otrzymujemy bezwymiarową liczbę pełnych podziałów populacji w ciągu $3$ godzin.'
+  - eq: 't = 6'
+    op: 'Zapisujemy wzór na wzrost wykładniczy'
+    why: 'Przez pierwsze $3$ godziny w kolbie nie działa opór środowiska, więc populacja podwaja się regularnie w każdym z $6$ okresów i spełnia założenia modelu wykładniczego.'
+  - label: 'Krok 3 – Obliczenie liczebności populacji'
+    eq: 'N_t = N_0 \cdot 2^t'
+    op: 'Podstawiamy $N_0 = 500$ oraz $t = 6$'
+    why: 'Symbol $N_0$ oznacza liczebność początkową (w chwili $t = 0$), a podstawa potęgi $2$ odpowiada podwajaniu się liczby komórek w każdym okresie.'
+  - eq: 'N_6 = 500 \cdot 2^6'
+    op: 'Obliczamy potęgę $2^6$'
+    why: 'Zgodnie z kolejnością działań najpierw podnosimy $2$ do szóstej potęgi ($2^6 = 64$), a dopiero potem mnożymy wynik przez $500$. Częsta pułapka to pomnożenie $500 \cdot 2$ przed potęgowaniem.'
+  - eq: 'N_6 = 500 \cdot 64'
+    op: 'Wykonujemy mnożenie'
+    why: 'Mnożymy liczebność początkową przez czynnik $64$, o który zwiększyła się populacja po sześciu kolejnych podwojeniach.'
+  - eq: 'N_6 = 32\,000'
+result: 'Po $3$ godzinach w kolbie będzie **$32\,000$ komórek bakterii**.'
 ```
 
 ```reveal
@@ -236,14 +255,14 @@ pairs:
   - { left: 'każda bakteria dzieli się regularnie co 20 minut w nieograniczonej pożywce', right: 'realizacja potencjału rozrodczego (wzrost wykładniczy)' }
   - { left: 'susza i brak azotu w glebie hamujące rozwój roślin', right: 'opór środowiska (czynniki abiotyczne)' }
   - { left: 'pojawienie się wilków polujących na nadmiernie rozrośnięte stado jeleni', right: 'oddziaływanie międzygatunkowe (drapieżnictwo)' }
-  - { left: 'maksymalna liczba osobników, jaką dany staw potrafi trwale utrzymać', right: 'pojemność środowiska (K)' }
+  - { left: 'maksymalna liczba osobników, jaką dany staw potrafi trwale utrzymać', right: 'pojemność środowiska ($K$)' }
 ```
 
 ```flashcards
 title: 'Kluczowe pojęcia lekcji'
 cards:
   - { front: 'Kiedy populacja rośnie według krzywej w kształcie litery J?', back: 'Gdy rozmnaża się ze stałym tempem na osobnika w idealnych warunkach: bez oporu środowiska (nieograniczone zasoby) i bez oddziaływań międzygatunkowych (drapieżników, konkurentów).' }
-  - { front: 'Co oznacza skrót N₀ oraz wykładnik t we wzorze N_t = N₀ · 2^t?', back: 'N₀ to początkowa liczebność populacji, a t to liczba pełnych okresów podwajania, jakie upłynęły od początku obserwacji.' }
+  - { front: 'Co oznacza skrót $N_0$ oraz wykładnik $t$ we wzorze $N_t = N_0 \cdot 2^t$?', back: '$N_0$ to początkowa liczebność populacji, a $t$ to liczba pełnych okresów podwajania, jakie upłynęły od początku obserwacji.' }
   - { front: 'Czym jest opór środowiska?', back: 'Zespołem wszystkich czynników abiotycznych (brak pokarmu, przestrzeni, skrajna pogoda, toksyny) i biotycznych (drapieżniki, choroby, konkurencja), które ograniczają wzrost liczebności populacji.' }
   - { front: 'Dlaczego model wzrostu wykładniczego jest użyteczny, skoro w naturze nigdy nie trwa wiecznie?', back: 'Pozwala dokładnie przewidywać początkową fazę zakwitów glonów, inwazji biologicznych, rozwoju infekcji czy hodowli mikroorganizmów – oraz pokazuje, jak szybko populacja może przekroczyć granice środowiska.' }
 ```
@@ -260,23 +279,23 @@ questions:
       - text: 'Obecność licznych drapieżników utrzymujących populację na stałym poziomie.'
         feedback: 'Drapieżniki są elementem oddziaływań międzygatunkowych i oporu środowiska – hamują wzrost, zamiast pozwalać na krzywą J.'
       - text: 'W każdym kolejnym kroku czasowym przybywa dokładnie ta sama, stała liczba nowych osobników.'
-        feedback: 'Stały przyrost bezwzględny (np. +50 osobników co dzień) to wzrost liniowy, a nie wykładniczy. We wzroście wykładniczym stały jest mnożnik (tempo na jednego osobnika), więc przyrost bezwzględny rośnie coraz szybciej.'
-  - question: 'Populacja rzęsy wodnej podwaja swoją powierzchnię co 2 dni. Jeśli dziś pokrywa dokładnie 1/4 powierzchni stawu, za ile dni pokryje cały staw?'
+        feedback: 'Stały przyrost bezwzględny (np. $+50$ osobników co dzień) to wzrost liniowy, a nie wykładniczy. We wzroście wykładniczym stały jest mnożnik (tempo na jednego osobnika), więc przyrost bezwzględny rośnie coraz szybciej.'
+  - question: 'Populacja rzęsy wodnej podwaja swoją powierzchnię co $2$ dni. Jeśli dziś pokrywa dokładnie $\frac{1}{4}$ powierzchni stawu, za ile dni pokryje cały staw?'
     options:
       - text: 'za 4 dni'
         correct: true
       - text: 'za 8 dni'
-        feedback: 'Sprawdź krok po kroku: z 1/4 po 2 dniach robi się 1/2 stawu, a po kolejnych 2 dniach (łącznie po 4 dniach) – cały staw (1).'
+        feedback: 'Sprawdź krok po kroku: z $\frac{1}{4}$ po $2$ dniach robi się $\frac{1}{2}$ stawu, a po kolejnych $2$ dniach (łącznie po $4$ dniach) – cały staw ($1$).'
       - text: 'za 6 dni'
-        feedback: 'Potrzebne są tylko dwa podwojenia (1/4 → 1/2 → 1), a każde trwa 2 dni, czyli razem 4 dni.'
+        feedback: 'Potrzebne są tylko dwa podwojenia (z $\frac{1}{4}$ do $\frac{1}{2}$, a następnie do całego stawu), a każde trwa $2$ dni, czyli razem $4$ dni.'
   - question: 'W idealnych warunkach liczebność pewnej populacji drożdży zaczyna się od 100 komórek i podwaja co 1 godzinę. Ile komórek będzie po 4 godzinach?'
     options:
       - text: '1600'
         correct: true
       - text: '400'
-        feedback: 'To wynik mnożenia 100 · 4 (wzrost liniowy). Przy podwajaniu co godzinę liczymy 100 · 2⁴ = 100 · 16 = 1600.'
+        feedback: 'To wynik mnożenia $100 \cdot 4$ (wzrost liniowy). Przy podwajaniu co godzinę przez $4$ godziny populacja rośnie $2^4 = 16$ razy, co daje $1\,600$ komórek.'
       - text: '800'
-        feedback: '800 komórek będzie już po 3 godzinach (100 → 200 → 400 → 800). Po 4. godzinie następuje jeszcze jedno podwojenie do 1600.'
+        feedback: 'Liczba $800$ komórek pojawia się już po $3$ godzinach (trzy podwojenia: $100 \cdot 2^3 = 800$). Po 4. godzinie następuje jeszcze jedno podwojenie do $1\,600$.'
   - question: 'Dlaczego na wykresie wzrostu wykładniczego krzywa staje się z czasem coraz bardziej stroma, mimo że tempo rozmnażania pojedynczego osobnika pozostaje stałe?'
     options:
       - text: 'Ponieważ z każdym krokiem jest coraz więcej osobników zdolnych do rozrodu, więc ten sam mnożnik daje coraz większą liczbę nowego potomstwa.'

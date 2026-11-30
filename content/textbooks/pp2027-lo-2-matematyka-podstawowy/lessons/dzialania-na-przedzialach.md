@@ -104,31 +104,45 @@ Zrób **test jednej liczby granicznej**: zadaj sobie dwa pytania o punkt na styk
 
 ### Przypadek 1: Wycinasz przedział z końcem domkniętym
 
-Niech $A = [-2; 6]$ oraz $B = [3; 8]$. Wyznaczamy $A \setminus B$.
-
-Sprawdzamy graniczną liczbę $3$:
-- Czy $3$ należy do zbioru $A$? **Tak**, bo $3$ leży w środku $[-2; 6]$.
-- Czy $3$ należy do wycinanego zbioru $B$? **Tak**, bo przy trójce w $B = [3; 8]$ stoi nawias domknięty!
-
-Skoro trójka należy do $B$, nożyczki ją **zabierają**. W wyniku liczby $3$ już nie ma, więc zamykamy wynik nawiasem **otwartym**:
-
-$$
-[-2; 6] \setminus [3; 8] = [-2; 3)
-$$
+```derivation
+title: 'Różnica przedziałów – przypadek 1 (koniec domknięty w B)'
+intro: 'Wyznaczamy różnicę $A \setminus B$ dla przedziałów $A = [-2; 6]$ oraz $B = [3; 8]$, stosując test liczby granicznej $3$.'
+steps:
+  - label: 'Krok 1 – Zapisanie danych przedziałów'
+    eq: 'A = [-2; 6], \quad B = [3; 8]'
+    op: 'Sprawdzamy przynależność punktu granicznego $3$ do obu zbiorów'
+    why: 'Z przedziału $A$ odcinamy wszystko, co należy do $B$, czyli liczby od $3$ w prawo. Musimy rozstrzygnąć los samej liczby $3$.'
+  - label: 'Krok 2 – Test liczby granicznej $3$'
+    eq: '3 \in [-2; 6] \quad \text{oraz} \quad 3 \in [3; 8]'
+    note: 'Trójka leży w zbiorze $A$, a jednocześnie należy do wycinanego zbioru $B$ (nawias kwadratowy).'
+    op: 'Usuwamy liczbę $3$ i zamykamy wynik nawiasem otwartym'
+    why: 'Skoro liczba $3$ należy do zbioru $B$, nożyczki różnicy $A \setminus B$ ją zabierają. W wyniku trójki już nie ma, więc przy $3$ stawiamy nawias otwarty.'
+  - label: 'Krok 3 – Zapisanie wyniku różnicy'
+    eq: '[-2; 6] \setminus [3; 8] = [-2; 3)'
+result: 'Koniec domknięty w wycinanym zbiorze $B$ zamienia się w otwarty: $A \setminus B = [-2; 3)$.'
+```
 
 ### Przypadek 2: Wycinasz przedział z końcem otwartym
 
-Zmieńmy w zbiorze $B$ tylko jeden nawias! Niech $A = [-2; 6]$, ale teraz $B = (3; 8]$. Wyznaczamy $A \setminus B$.
+Zmieńmy w zbiorze $B$ tylko jeden nawias! Niech $A = [-2; 6]$, ale teraz $B = (3; 8]$.
 
-Znów pytamy o liczbę $3$:
-- Czy $3$ należy do zbioru $A$? **Tak**.
-- Czy $3$ należy do wycinanego zbioru $B$? **Nie**, bo w $B = (3; 8]$ przy trójce stoi nawias otwarty!
-
-Czy zbiór $B$ może zabrać liczbę, której sam w sobie nie zawiera? **Nie może!** Wycinamy wszystko na prawo od trójki ($3{,}0001$, $3{,}5$, $4$ itd.), ale sama liczba $3$ pozostaje nietknięta. Dlatego w wyniku przy trójce pojawia się nawias **domknięty**:
-
-$$
-[-2; 6] \setminus (3; 8] = [-2; 3]
-$$
+```derivation
+title: 'Różnica przedziałów – przypadek 2 (koniec otwarty w B)'
+intro: 'Wyznaczamy różnicę $A \setminus B$ dla przedziałów $A = [-2; 6]$ oraz $B = (3; 8]$.'
+steps:
+  - label: 'Krok 1 – Zapisanie danych przedziałów'
+    eq: 'A = [-2; 6], \quad B = (3; 8]'
+    op: 'Sprawdzamy przynależność punktu granicznego $3$ do obu zbiorów'
+    why: 'W zbiorze $B$ zmienił się tylko nawias przy liczbie $3$ – sprawdzamy, czy $B$ może teraz tę liczbę zabrać.'
+  - label: 'Krok 2 – Test liczby granicznej $3$'
+    eq: '3 \in [-2; 6] \quad \text{oraz} \quad 3 \notin (3; 8]'
+    note: 'W $B = (3; 8]$ przy trójce stoi nawias otwarty, więc trójka nie należy do $B$.'
+    op: 'Zostawiamy liczbę $3$ w wyniku z nawiasem domkniętym'
+    why: 'Zbiór $B$ nie może zabrać liczby, której sam nie zawiera. Wycinamy wszystko na prawo od trójki ($3{,}0001$, $3{,}5$, $4$ itd.), ale sama liczba $3$ pozostaje nietknięta.'
+  - label: 'Krok 3 – Zapisanie wyniku różnicy'
+    eq: '[-2; 6] \setminus (3; 8] = [-2; 3]'
+result: 'Koniec otwarty w wycinanym zbiorze $B$ zamienia się w domknięty: $A \setminus B = [-2; 3]$.'
+```
 
 ```callout
 kind: uwaga
@@ -152,7 +166,7 @@ Rozważ przedziały $A = (-\infty; 3]$ oraz $B = [3; +\infty)$.
   Dolne pietro B:                         *======================>
 ```
 
-- **Suma** $A \cup B = (-\infty; +\infty) = \mathbb{R}$ – oba piętra pokrywają całą oś bez żadnej przerwy.
+- **Suma** $A \cup B = \mathbb{R}$ (czyli cały przedział $(-\infty; +\infty)$) – oba piętra pokrywają całą oś bez żadnej przerwy.
 - **Część wspólna** $A \cap B = \{3\}$ – jedyną wspólną liczbą jest $3$. Uwaga na zapis: pojedynczy element zapisujemy w **klamrach** $\{3\}$, a nie jako przedział $[3; 3]$.
 - **Różnica** $A \setminus B = (-\infty; 3)$ – trójka należy do $B$, więc zostaje wycięta.
 
@@ -183,17 +197,28 @@ Niech $A = [-4; 5]$ oraz $B = (0; 2]$. Tutaj cały przedział $B$ mieści się w
 
 - $A \cup B = [-4; 5]$ (mniejszy zbiór chowa się całkowicie w większym).
 - $A \cap B = (0; 2]$ (część wspólna to ten mniejszy zbiór).
-Zatem $B \setminus A = \emptyset$ (cały zbiór $B$ leży wewnątrz $A$, więc $A$ wycina go bez reszty). Natomiast $A \setminus B$ rozpada się na **dwa osobne kawałki**! Sprawdzamy oba końce cięcia:
-  - liczba $0 \in A$ i $0 \notin B$, więc $0$ **zostaje** (nawias domknięty `]`),
-  - liczba $2 \in A$ i $2 \in B$, więc $2$ **wypada** (nawias otwarty `(`).
+Zatem $B \setminus A = \emptyset$ (cały zbiór $B$ leży wewnątrz $A$, więc $A$ wycina go bez reszty). Natomiast $A \setminus B$ rozpada się na **dwa osobne kawałki**:
 
-Otrzymujemy:
-
-$$
-[-4; 5] \setminus (0; 2] = [-4; 0] \cup (2; 5]
-$$
-
-Zobacz, jak na jednym przykładzie pracują jednocześnie oba przypadki odwracania nawiasu!
+```derivation
+title: 'Przykład – Wycinanie przedziału (0; 2] ze środka [-4; 5]'
+intro: 'Sprawdzamy osobno oba końce cięcia dla $A = [-4; 5]$ i $B = (0; 2]$.'
+steps:
+  - label: 'Krok 1 – Test lewego końca cięcia ($x = 0$)'
+    eq: '0 \in [-4; 5] \quad \text{oraz} \quad 0 \notin (0; 2]'
+    op: 'Zapisujemy lewy pozostały kawałek przedziału $A$'
+    why: 'Liczba $0$ należy do $A$, ale nie należy do wycinanego zbioru $B$ (nawias otwarty), więc zero zostaje w wyniku z nawiasem domkniętym.'
+  - label: 'Krok 2 – Lewa część różnicy'
+    eq: '[-4; 0]'
+    op: 'Sprawdzamy prawy koniec cięcia ($x = 2$)'
+    why: 'Z przedziału $A$ zostaje jeszcze fragment na prawo od wyciętego kawałka – musimy sprawdzić, czy liczba $2$ należy do $B$.'
+  - label: 'Krok 3 – Test prawego końca cięcia ($x = 2$)'
+    eq: '2 \in [-4; 5] \quad \text{oraz} \quad 2 \in (0; 2]'
+    op: 'Zapisujemy prawy kawałek i łączymy oba przedziały sumą'
+    why: 'Liczba $2$ należy do wycinanego zbioru $B$ (nawias domknięty), więc zostaje usunięta – prawy fragment zaczyna się od nawiasu otwartego: $(2; 5]$.'
+  - label: 'Krok 4 – Pełny wynik różnicy'
+    eq: '[-4; 5] \setminus (0; 2] = [-4; 0] \cup (2; 5]'
+result: 'Na jednym przykładzie zadziałały jednocześnie oba przypadki odwracania nawiasu: w $0$ nawias zamknął się, a w $2$ otworzył.'
+```
 
 ## Poćwicz samodzielnie
 
@@ -203,36 +228,75 @@ Zanim zajrzysz do rozwiązania, naszkicuj na kartce oś liczbową z dwoma piętr
 title: 'Zadanie 1: Cztery działania na jednej parze przedziałów'
 prompt: 'Dane są przedziały $A = (-4; 2]$ oraz $B = (-1; 5)$. Wyznacz $A \cup B$, $A \cap B$, $A \setminus B$ oraz $B \setminus A$.'
 hint: 'Zaznacz punkty $-4, -1, 2, 5$ w kolejności rosnącej na osi. Przy różnicy $A \setminus B$ sprawdź, czy liczba $-1$ należy do $B$, a przy $B \setminus A$ sprawdź, czy liczba $2$ należy do $A$.'
-answer: |
-  - $A \cup B = (-4; 5)$ – piętra ciągną się bez przerwy od $-4$ (otwartego) do $5$ (otwartego).
-  - $A \cap B = (-1; 2]$ – oba piętra pokrywają się od $-1$ (nie należy do $B$, więc otwarte) do $2$ (należy zarówno do $A$, jak i do $B$, więc domknięte).
-  - $A \setminus B = (-4; -1]$ – odcinamy wszystko większe od $-1$; sama liczba $-1$ należy do $A$, ale **nie należy** do $B$, więc zostaje w wyniku!
-  - $B \setminus A = (2; 5)$ – odcinamy część do $2$ włącznie; liczba $2$ należy do $A$, więc wypada z $B$.
+steps:
+  - label: 'Dane na osi liczbowej'
+    eq: 'A = (-4; 2], \quad B = (-1; 5)'
+    op: 'Wyznaczamy sumę $A \cup B$ (co najmniej jedno piętro)'
+    why: 'Piętra zachodzą na siebie między $-1$ a $2$, więc ciągną się bez przerwy od otwartego $-4$ do otwartego $5$.'
+  - label: 'Krok 1 – Suma przedziałów'
+    eq: 'A \cup B = (-4; 5)'
+    op: 'Wyznaczamy część wspólną $A \cap B$ (oba piętra naraz)'
+    why: 'Oba piętra nakładają się od $-1$ do $2$. Liczba $-1$ nie należy do $B$ (nawias otwarty), a liczba $2$ należy zarówno do $A$, jak i do $B$ (nawias domknięty).'
+  - label: 'Krok 2 – Część wspólna przedziałów'
+    eq: 'A \cap B = (-1; 2]'
+    op: 'Wyznaczamy różnicę $A \setminus B$ (wycinamy $B$ z $A$)'
+    why: 'Z przedziału $A = (-4; 2]$ odcinamy wszystko większe od $-1$. Ponieważ $-1 \in A$ i $-1 \notin B$, sama liczba $-1$ nie znika i dostaje nawias domknięty.'
+  - label: 'Krok 3 – Różnica $A \setminus B$'
+    eq: 'A \setminus B = (-4; -1]'
+    op: 'Wyznaczamy różnicę $B \setminus A$ (wycinamy $A$ z $B$)'
+    why: 'Z przedziału $B = (-1; 5)$ odcinamy część do $2$ włącznie. Ponieważ $2 \in A$, liczba $2$ zostaje usunięta z $B$ (nawias otwarty).'
+  - label: 'Krok 4 – Różnica $B \setminus A$'
+    eq: 'B \setminus A = (2; 5)'
+result: 'Wyniki działań to: $A \cup B = (-4; 5)$, $A \cap B = (-1; 2]$, $A \setminus B = (-4; -1]$ oraz $B \setminus A = (2; 5)$.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Przedziały nieskończone'
 prompt: 'Dane są przedziały $A = (-\infty; 5)$ oraz $B = [1; +\infty)$. Wyznacz $A \cap B$, $A \cup B$, $A \setminus B$ oraz $B \setminus A$.'
 hint: 'Górne piętro idzie od $-\infty$ do pustego kółka w $5$, a dolne od zamalowanego kółka w $1$ w prawo do $+\infty$.'
-answer: |
-  - $A \cap B = [1; 5)$ – część wspólna zaczyna się w $1$ (należy do obu) i kończy w $5$ (nie należy do $A$).
-  - $A \cup B = \mathbb{R}$ – cała oś liczbowa jest przykryta co najmniej jednym piętrem (nawet liczba $5$ należy do $B$).
-  - $A \setminus B = (-\infty; 1)$ – liczba $1$ należy do $B$, więc zostaje usunięta z $A$.
-  - $B \setminus A = [5; +\infty)$ – liczba $5$ należy do $B$, a nie należy do $A$, więc pozostaje w wyniku!
+steps:
+  - label: 'Dane na osi liczbowej'
+    eq: 'A = (-\infty; 5), \quad B = [1; +\infty)'
+    op: 'Wyznaczamy część wspólną $A \cap B$'
+    why: 'Oba piętra pokrywają się między $1$ a $5$. Liczba $1$ należy do obu przedziałów (nawias domknięty), natomiast $5$ nie należy do $A$ (nawias otwarty).'
+  - label: 'Krok 1 – Część wspólna'
+    eq: 'A \cap B = [1; 5)'
+    op: 'Wyznaczamy sumę $A \cup B$'
+    why: 'Górne piętro biegnie w lewo do $-\infty$, a dolne w prawo do $+\infty$ i przedziały się na siebie nakładają. Nawet liczba $5$ należy do $B$, więc przykryta jest cała oś.'
+  - label: 'Krok 2 – Suma przedziałów'
+    eq: 'A \cup B = \mathbb{R}'
+    op: 'Wyznaczamy różnicę $A \setminus B$'
+    why: 'Z przedziału $A = (-\infty; 5)$ wycinamy wszystko od $1$ w prawo. Ponieważ $1 \in B$, jedynka wypada z wyniku (nawias otwarty).'
+  - label: 'Krok 3 – Różnica $A \setminus B$'
+    eq: 'A \setminus B = (-\infty; 1)'
+    op: 'Wyznaczamy różnicę $B \setminus A$'
+    why: 'Z przedziału $B = [1; +\infty)$ wycinamy wszystkie liczby mniejsze od $5$. Ponieważ $5 \in B$ i $5 \notin A$, liczba $5$ zostaje w wyniku (nawias domknięty).'
+  - label: 'Krok 4 – Różnica $B \setminus A$'
+    eq: 'B \setminus A = [5; +\infty)'
+result: 'Wyniki działań to: $A \cap B = [1; 5)$, $A \cup B = \mathbb{R}$, $A \setminus B = (-\infty; 1)$ oraz $B \setminus A = [5; +\infty)$.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Wycinanie środka i zliczanie liczb całkowitych'
 prompt: 'Dla przedziałów $A = [-3; 6]$ oraz $B = [-1; 2)$ wyznacz różnicę $A \setminus B$, a następnie wypisz wszystkie liczby całkowite należące do zbioru $A \setminus B$.'
 hint: 'Wycinasz środek z przedziału $A$, więc wynik będzie sumą dwóch przedziałów. Sprawdź osobno końce $-1$ i $2$.'
-answer: |
-  Sprawdzamy oba końce wycinanego przedziału $B = [-1; 2)$:
-  - liczba $-1$ należy do $B$, więc wylatuje – lewy kawałek to $[-3; -1)$,
-  - liczba $2$ nie należy do $B$ (ale należy do $A$), więc zostaje – prawy kawałek to $[2; 6]$.
-
-  Zatem $A \setminus B = [-3; -1) \cup [2; 6]$.
-
-  Liczby całkowite w $[-3; -1)$ to $-3$ oraz $-2$ (bez $-1$). Liczby całkowite w $[2; 6]$ to $2, 3, 4, 5, 6$. Łącznie do zbioru $A \setminus B$ należy $7$ liczb całkowitych: $\{-3, -2, 2, 3, 4, 5, 6\}$.
+steps:
+  - label: 'Krok 1 – Test lewego końca cięcia ($x = -1$)'
+    eq: '-1 \in [-3; 6] \quad \text{oraz} \quad -1 \in [-1; 2)'
+    op: 'Wyznaczamy lewą część różnicy'
+    why: 'Przedział $B$ mieści się wewnątrz $A$, więc cięcie dzieli $A$ na dwa kawałki. Liczba $-1$ należy do wycinanego zbioru $B$, zatem wypada i lewy kawałek kończy się nawiasem otwartym.'
+  - label: 'Krok 2 – Lewy kawałek i test prawego końca ($x = 2$)'
+    eq: '[-3; -1)'
+    note: 'Dla prawego końca mamy $2 \in [-3; 6]$ oraz $2 \notin [-1; 2)$.'
+    op: 'Wyznaczamy prawy kawałek i zapisujemy sumę obu przedziałów'
+    why: 'Liczba $2$ nie należy do $B$ (nawias otwarty), więc zostaje w wyniku z nawiasem domkniętym – prawy kawałek to $[2; 6]$.'
+  - label: 'Krok 3 – Różnica $A \setminus B$'
+    eq: 'A \setminus B = [-3; -1) \cup [2; 6]'
+    op: 'Wypisujemy liczby całkowite z obu przedziałów'
+    why: 'Z lewego przedziału $[-3; -1)$ bierzemy $-3$ i $-2$ (bez $-1$, bo nawias otwarty), a z prawego $[2; 6]$ liczby $2, 3, 4, 5, 6$ (oba końce domknięte).'
+  - label: 'Krok 4 – Zbiór liczb całkowitych w różnicy'
+    eq: '(A \setminus B) \cap \mathbb{Z} = \{-3, -2, 2, 3, 4, 5, 6\}'
+result: 'Różnica wynosi $A \setminus B = [-3; -1) \cup [2; 6]$. Należy do niej dokładnie $7$ liczb całkowitych: $-3, -2, 2, 3, 4, 5, 6$.'
 ```
 
 ```match

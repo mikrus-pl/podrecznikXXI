@@ -28,7 +28,7 @@ Gdyby ktoś zapytał o **tysięczną** liczbę na tej liście, czy trzeba by wyp
 - miejsce nr $3$: $2 \cdot 3 - 1 = 5$,
 - miejsce nr $n$: $a_n = 2n - 1$.
 
-Jedno krótkie wyrażenie $a_n = 2n - 1$ zamyka w sobie całą nieskończoną listę! Dla $n = 1000$ natychmiast dostajemy tysięczny wyraz: $a_{1000} = 2 \cdot 1000 - 1 = 1999$. Taki przepis to właśnie **wzór ogólny ciągu**.
+Jedno krótkie wyrażenie $a_n = 2n - 1$ zamyka w sobie całą nieskończoną listę! Dla $n = 1000$ natychmiast dostajemy tysięczny wyraz ($2 \cdot 1000 - 1 = 1999$), czyli $a_{1000} = 1999$. Taki przepis to właśnie **wzór ogólny ciągu**.
 
 ## Głębokie dlaczego: ciąg to funkcja z dziurawą dziedziną
 
@@ -92,34 +92,55 @@ Intuicyjnie ciąg jest **rosnący**, gdy idąc wzdłuż listy, w każdym kroku t
 
 **Dlaczego nie wolno oceniać monotoniczności tylko po kilku początkowych wyrazach?** Spójrz na ciąg dany wzorem $b_n = n^2 - 7n + 15$:
 
-- $b_1 = 1 - 7 + 15 = 9$,
-- $b_2 = 4 - 14 + 15 = 5$,
-- $b_3 = 9 - 21 + 15 = 3$.
+- dla $n = 1$: $1 - 7 + 15 = 9$, więc $b_1 = 9$,
+- dla $n = 2$: $4 - 14 + 15 = 5$, więc $b_2 = 5$,
+- dla $n = 3$: $9 - 21 + 15 = 3$, więc $b_3 = 3$.
 
-Po pierwszych trzech wyrazach ($9, 5, 3$) można by przysiąc, że ciąg jest malejący! Ale sprawdźmy dalej: $b_4 = 3$, $b_5 = 5$, $b_6 = 9$! Ciąg zawrócił w górę! Gdy policzymy różnicę ogólną:
+Po pierwszych trzech wyrazach ($9, 5, 3$) można by przysiąc, że ciąg jest malejący! Ale sprawdźmy dalej: $b_4 = 3$, $b_5 = 5$, $b_6 = 9$! Ciąg zawrócił w górę! Wszystko staje się jasne dopiero po obliczeniu ogólnej różnicy $b_{n+1} - b_n$:
 
-$$
-b_{n+1} - b_n = \left((n + 1)^2 - 7(n + 1) + 15\right) - (n^2 - 7n + 15) = 2n - 6
-$$
-
-wszystko staje się jasne: dla $n = 1, 2$ różnica $2n - 6$ jest ujemna, dla $n = 3$ wynosi $0$, a dla $n \ge 4$ jest dodatnia. Ciąg $b_n$ jest więc **niemonotoniczny**! Dlatego rzetelny dowód monotoniczności zawsze wymaga obliczenia $a_{n+1} - a_n$ dla ogólnego $n$.
-
-```steps
-title: 'Krok po kroku: badamy monotoniczność ciągu $a_n = \frac{3n}{n + 2}$'
+```derivation
+title: 'Przykład – Badanie różnicy bₙ₊₁ - bₙ dla ciągu bₙ = n² - 7n + 15'
+intro: 'Obliczmy różnicę dwóch kolejnych wyrazów dla dowolnego $n \in \mathbb{N}_+$.'
 steps:
-  - icon: 1️⃣
-    title: Zapisujemy wzór na wyraz następny $a_{n+1}$
-    text: 'W miejsce każdej litery $n$ wstawiamy $(n + 1)$: $a_{n+1} = \frac{3(n + 1)}{(n + 1) + 2} = \frac{3n + 3}{n + 3}$. Pamiętaj o nawiasie wokół $(n + 1)$!'
-  - icon: 2️⃣
-    title: Budujemy różnicę $a_{n+1} - a_n$ i sprowadzamy do wspólnego mianownika
-    text: 'Mamy $a_{n+1} - a_n = \frac{3n + 3}{n + 3} - \frac{3n}{n + 2} = \frac{(3n + 3)(n + 2) - 3n(n + 3)}{(n + 3)(n + 2)}$.'
-  - icon: 3️⃣
-    title: Wymnażamy i redukujemy licznik
-    text: 'W liczniku: $(3n^2 + 6n + 3n + 6) - (3n^2 + 9n) = 3n^2 + 9n + 6 - 3n^2 - 9n = 6$. Wyrazy z $n^2$ oraz $n$ pięknie się zredukowały!'
-  - icon: 4️⃣
-    title: Oceniamy znak wyniku dla każdego $n \in \mathbb{N}_+$
-    text: 'Otrzymaliśmy $a_{n+1} - a_n = \frac{6}{(n + 3)(n + 2)}$. Licznik $6 > 0$, a ponieważ $n \ge 1$, oba nawiasy w mianowniku są dodatnie ($n + 3 > 0$ i $n + 2 > 0$). Cały ułamek jest więc **zawsze dodatni** – ciąg jest ściśle rosnący!'
-done: Różnica ogólna daje stuprocentową pewność dla wszystkich nieskończenie wielu wyrazów naraz!
+  - label: 'Krok 1 – Zapisanie różnicy'
+    eq: 'b_{n+1} - b_n = \left((n + 1)^2 - 7(n + 1) + 15\right) - (n^2 - 7n + 15)'
+    op: 'Rozwijamy kwadrat sumy $(n + 1)^2 = n^2 + 2n + 1$ i opuszczamy nawiasy'
+    why: 'Pamiętamy o zmianie znaku każdego wyrazu w drugim nawiasie po minusie.'
+  - eq: 'b_{n+1} - b_n = n^2 + 2n + 1 - 7n - 7 + 15 - n^2 + 7n - 15'
+    op: 'Redukujemy wyrazy podobne'
+    why: 'Pary $n^2$ i $-n^2$, $-7n$ i $+7n$ oraz $+15$ i $-15$ znoszą się do zera, zostaje $2n + 1 - 7$.'
+  - eq: 'b_{n+1} - b_n = 2n - 6'
+result: 'Dla $n = 1, 2$ różnica $2n - 6$ jest ujemna, dla $n = 3$ wynosi $0$, a dla $n \ge 4$ jest dodatnia – ciąg $(b_n)$ jest **niemonotoniczny**!'
+```
+
+Dlatego rzetelny dowód monotoniczności zawsze wymaga obliczenia $a_{n+1} - a_n$ dla ogólnego $n$.
+
+```derivation
+title: 'Przykład – Badanie monotoniczności ciągu aₙ = 3n / (n + 2)'
+intro: 'Zbadajmy monotoniczność ciągu $a_n = \frac{3n}{n + 2}$, wyznaczając znak różnicy $a_{n+1} - a_n$ dla dowolnego $n \in \mathbb{N}_+$.'
+steps:
+  - label: 'Krok 1 – Wyznaczenie wyrazu następnego aₙ₊₁'
+    text: 'W miejsce każdej litery $n$ wstawiamy $(n + 1)$:'
+    eq: 'a_{n+1} = \frac{3(n + 1)}{(n + 1) + 2}'
+    op: 'Wymnażamy licznik i upraszczamy mianownik'
+    why: 'Pamiętamy o nawiasie wokół całego $(n + 1)$, dzięki czemu w liczniku powstaje $3n + 3$, a w mianowniku $n + 3$.'
+  - eq: 'a_{n+1} = \frac{3n + 3}{n + 3}'
+    op: 'Zapisujemy różnicę $a_{n+1} - a_n$'
+    why: 'Znak różnicy między wyrazem następnym a poprzednim rozstrzyga o monotoniczności ciągu.'
+  - label: 'Krok 2 – Sprowadzenie do wspólnego mianownika'
+    eq: 'a_{n+1} - a_n = \frac{3n + 3}{n + 3} - \frac{3n}{n + 2}'
+    op: 'Sprowadzamy oba ułamki do wspólnego mianownika $(n + 3)(n + 2)$'
+    why: 'Aby odjąć ułamki o różnych mianownikach, pierwszy rozszerzamy przez $(n + 2)$, a drugi przez $(n + 3)$.'
+  - eq: 'a_{n+1} - a_n = \frac{(3n + 3)(n + 2) - 3n(n + 3)}{(n + 3)(n + 2)}'
+    op: 'Wymnażamy nawiasy w liczniku'
+    why: 'Rozpisanie obu iloczynów pozwoli zredukować wyrazy z $n^2$ oraz $n$.'
+  - label: 'Krok 3 – Uproszczenie licznika'
+    eq: 'a_{n+1} - a_n = \frac{3n^2 + 6n + 3n + 6 - 3n^2 - 9n}{(n + 3)(n + 2)}'
+    op: 'Redukujemy wyrazy podobne w liczniku'
+    why: 'Składniki $3n^2 - 3n^2$ oraz $6n + 3n - 9n$ znoszą się do zera, więc w liczniku zostaje samo $6$.'
+  - eq: 'a_{n+1} - a_n = \frac{6}{(n + 3)(n + 2)}'
+    note: 'Licznik $6 > 0$, a ponieważ $n \ge 1$, oba czynniki w mianowniku są dodatnie ($n + 3 > 0$ i $n + 2 > 0$).'
+result: 'Różnica $a_{n+1} - a_n$ jest dodatnia dla każdego $n \in \mathbb{N}_+$, więc ciąg $(a_n)$ jest **ściśle rosnący**!'
 ```
 
 ## Wielka mapa ciągów: arytmetyczny, geometryczny czy żaden z nich?
@@ -145,21 +166,77 @@ text: 'Jeśli w każdym kroku **dodajesz (lub odejmujesz)** tę samą liczbę �
 title: 'Zadanie 1: Który wyraz ma zadaną wartość i czy liczba należy do ciągu?'
 prompt: 'Dany jest ciąg o wzorze ogólnym $a_n = n^2 - 5n - 14$. Wyznacz numer wyrazu równego $0$ oraz sprawdź, czy liczba $5$ jest wyrazem tego ciągu.'
 hint: 'Ułóż równanie $n^2 - 5n - 14 = 0$, a potem $n^2 - 5n - 14 = 5$. W obu przypadkach sprawdzaj, czy wyznaczone $n$ należy do $\mathbb{N}_+$.'
-answer: 'Dla zera: $n^2 - 5n - 14 = 0 \iff (n - 7)(n + 2) = 0$, skąd $n = 7$ lub $n = -2$. Liczbę $n = -2$ odrzucamy, bo nie należy do $\mathbb{N}_+$. Zatem wyrazem równym $0$ jest siódmy wyraz ($a_7 = 0$). Dla liczby $5$: $n^2 - 5n - 14 = 5 \iff n^2 - 5n - 19 = 0$. Wyróżnik $\Delta = (-5)^2 - 4 \cdot 1 \cdot (-19) = 25 + 76 = 101$. Ponieważ $\sqrt{101}$ nie jest liczbą całkowitą, równanie nie ma rozwiązań w $\mathbb{N}_+$ – liczba $5$ **nie jest** wyrazem tego ciągu.'
+steps:
+  - label: 'Część 1 – Szukamy wyrazu równego 0'
+    eq: 'n^2 - 5n - 14 = 0'
+    op: 'Rozkładamy trójmian na czynniki'
+    why: 'Szukamy dwóch liczb o sumie $-5$ i iloczynie $-14$; są to $-7$ oraz $+2$.'
+  - eq: '(n - 7)(n + 2) = 0'
+    op: 'Przyrównujemy każdy czynnik do zera'
+    why: 'Iloczyn wynosi zero wtedy i tylko wtedy, gdy co najmniej jeden z czynników jest równy zero.'
+  - eq: 'n = 7 \qquad \text{lub} \qquad n = -2'
+    note: 'Liczbę $n = -2$ odrzucamy, bo $-2 \notin \mathbb{N}_+$. Zostaje $n = 7$, czyli $a_7 = 0$.'
+    op: 'Przechodzimy do sprawdzenia liczby $5$ – układamy równanie $a_n = 5$'
+    why: 'Liczba $5$ należy do ciągu wtedy i tylko wtedy, gdy równanie $a_n = 5$ ma rozwiązanie w zbiorze $\mathbb{N}_+$.'
+  - label: 'Część 2 – Sprawdzamy, czy liczba 5 jest wyrazem ciągu'
+    eq: 'n^2 - 5n - 14 = 5'
+    op: 'Przenosimy $5$ na lewą stronę'
+    why: 'Sprowadzamy równanie kwadratowe do postaci ogólnej z zerem po prawej stronie.'
+  - eq: 'n^2 - 5n - 19 = 0'
+    op: 'Obliczamy wyróżnik $\Delta = b^2 - 4ac$'
+    why: 'Sprawdzamy, czy wyróżnik jest kwadratem liczby całkowitej (bez tego pierwiastki są niewymierne i nie mogą należeć do $\mathbb{N}_+$).'
+  - eq: '\Delta = (-5)^2 - 4 \cdot 1 \cdot (-19) = 25 + 76 = 101'
+    note: 'Ponieważ $\sqrt{101}$ nie jest liczbą całkowitą, równanie nie ma rozwiązań w $\mathbb{N}_+$.'
+result: 'Wyrazem równym $0$ jest siódmy wyraz ($a_7 = 0$), natomiast liczba $5$ **nie jest** wyrazem tego ciągu.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Ile wyrazów ujemnych ma ciąg?'
 prompt: 'Ile wyrazów ujemnych ma ciąg określony wzorem $b_n = 3n - 20$?'
 hint: 'Rozwiąż nierówność $3n - 20 < 0$ i wypisz wszystkie dodatnie liczby naturalne $n$, które ją spełniają.'
-answer: 'Szukamy liczb $n \in \mathbb{N}_+$, dla których $3n - 20 < 0$. Przekształcamy: $3n < 20$, czyli $n < \frac{20}{3} = 6\frac{2}{3}$. Dodatnie liczby naturalne mniejsze od $6\frac{2}{3}$ to $1, 2, 3, 4, 5, 6$. Ciąg ma więc dokładnie **$6$ wyrazów ujemnych** (dla sprawdzenia: $b_6 = -2 < 0$, natomiast $b_7 = 1 > 0$).'
+steps:
+  - label: 'Krok 1 – Ułożenie i rozwiązanie nierówności'
+    text: 'Szukamy wszystkich numerów $n \in \mathbb{N}_+$, dla których $b_n < 0$:'
+    eq: '3n - 20 < 0'
+    op: 'Dodajemy $20$ do obu stron nierówności'
+    why: 'Oddzielamy wyrażenie z niewiadomą $n$ od wyrazu wolnego.'
+  - eq: '3n < 20'
+    op: 'Dzielimy obie strony przez $3$'
+    why: 'Dzielimy przez liczbę dodatnią $3$, więc zwrot nierówności nie ulega zmianie.'
+  - eq: 'n < \frac{20}{3}'
+    op: 'Wyłączamy całości z ułamka niewłaściwego'
+    why: 'Zapis w postaci liczby mieszanej pozwala natychmiast odczytać największą pasującą liczbę naturalną.'
+  - label: 'Krok 2 – Wskazanie dodatnich liczb naturalnych'
+    eq: 'n < 6\frac{2}{3}'
+    note: 'Warunek $n \in \mathbb{N}_+$ spełniają liczby $1, 2, 3, 4, 5, 6$. Sprawdzenie graniczne: $b_6 = -2 < 0$, natomiast $b_7 = 1 > 0$.'
+result: 'Ciąg $(b_n)$ ma dokładnie **$6$ wyrazów ujemnych**.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Badanie monotoniczności z definicji'
 prompt: 'Zbadaj monotoniczność ciągu określonego wzorem $c_n = 5 - 4n$.'
 hint: 'Zapisz wzór na $c_{n+1}$, a następnie oblicz różnicę $c_{n+1} - c_n$.'
-answer: 'Obliczamy $c_{n+1} = 5 - 4(n + 1) = 5 - 4n - 4 = 1 - 4n$. Następnie znajdujemy różnicę: $c_{n+1} - c_n = (1 - 4n) - (5 - 4n) = 1 - 4n - 5 + 4n = -4$. Ponieważ $-4 < 0$ dla każdego $n \in \mathbb{N}_+$, ciąg $(c_n)$ jest **malejący** (a ponieważ różnica jest stała, jest to jednocześnie ciąg arytmetyczny).'
+steps:
+  - label: 'Krok 1 – Wyznaczenie wyrazu następnego cₙ₊₁'
+    eq: 'c_{n+1} = 5 - 4(n + 1)'
+    op: 'Wymnażamy nawias przez $-4$'
+    why: 'Pamiętamy, że czynnik $-4$ mnoży oba składniki w nawiasie $(n + 1)$.'
+  - eq: 'c_{n+1} = 5 - 4n - 4'
+    op: 'Redukujemy wyrazy wolne ($5 - 4 = 1$)'
+    why: 'Upraszczamy postać $c_{n+1}$ przed odejmowaniem wyrazu $c_n$.'
+  - eq: 'c_{n+1} = 1 - 4n'
+    op: 'Budujemy różnicę $c_{n+1} - c_n$'
+    why: 'Znak różnicy $c_{n+1} - c_n$ dla ogólnego $n$ określa monotoniczność całego ciągu.'
+  - label: 'Krok 2 – Obliczenie różnicy cₙ₊₁ - cₙ'
+    eq: 'c_{n+1} - c_n = (1 - 4n) - (5 - 4n)'
+    op: 'Opuszczamy nawiasy, zmieniając znaki w drugim nawiasie'
+    why: 'Minus przed drugim nawiasem zmienia znak obu składników: $-(5 - 4n) = -5 + 4n$.'
+  - eq: 'c_{n+1} - c_n = 1 - 4n - 5 + 4n'
+    op: 'Redukujemy wyrazy podobne'
+    why: 'Składniki $-4n$ oraz $+4n$ znoszą się do zera, a $1 - 5 = -4$.'
+  - eq: 'c_{n+1} - c_n = -4'
+    note: 'Dla każdego $n \in \mathbb{N}_+$ otrzymujemy stałą wartość ujemną ($-4 < 0$).'
+result: 'Ciąg $(c_n)$ jest **malejący** (a ponieważ różnica jest stała, jest to jednocześnie ciąg arytmetyczny o różnicy $r = -4$).'
 ```
 
 ## Rozpoznaj rodzaj ciągu
@@ -198,18 +275,42 @@ questions:
         feedback: 'Sprawdź wartość w nawiasie dla $n = 5$: $2 \cdot 5 + 1 = 11$, a nie $9$.'
       - text: '$-10$'
         feedback: 'Nie zapomnij dodać jedynki w nawiasie: $2 \cdot 5 + 1 = 11$.'
-    explanation: 'Podstawiamy $n = 5$: $a_5 = (-1)^5 \cdot (2 \cdot 5 + 1) = (-1) \cdot 11 = -11$.'
+    explanation: |
+      Podstawiamy $n = 5$ do wzoru ogólnego:
+
+      $$
+      a_5 = (-1)^5 \cdot (2 \cdot 5 + 1)
+      $$
+
+      $$
+      a_5 = (-1) \cdot 11 = -11
+      $$
   - question: 'Ile wyrazów **dodatnich** ma ciąg określony wzorem $a_n = 17 - 4n$?'
     options:
       - text: '$4$'
         correct: true
       - text: '$5$'
-        feedback: 'Sprawdź piąty wyraz: $a_5 = 17 - 4 \cdot 5 = 17 - 20 = -3$, a to już liczba ujemna!'
+        feedback: 'Sprawdź piąty wyraz: $a_5 = 17 - 20$, czyli $-3$ – to już liczba ujemna!'
       - text: '$3$'
-        feedback: 'Sprawdź czwarty wyraz: $a_4 = 17 - 4 \cdot 4 = 1 > 0$, więc czwarty wyraz też jest dodatni.'
+        feedback: 'Sprawdź czwarty wyraz: $a_4 = 17 - 16$, czyli $1 > 0$ – czwarty wyraz też jest dodatni.'
       - text: '$17$'
         feedback: 'Nie myl wartości wyrazów z ich numerami – rozwiązujemy nierówność $17 - 4n > 0$ względem $n$.'
-    explanation: 'Z nierówności $17 - 4n > 0$ dostajemy $4n < 17$, czyli $n < 4{,}25$. Pasujące liczby naturalne dodatnie to $1, 2, 3, 4$ – dokładnie $4$ wyrazy.'
+    explanation: |
+      Rozwiązujemy nierówność $a_n > 0$:
+
+      $$
+      17 - 4n > 0
+      $$
+
+      $$
+      4n < 17
+      $$
+
+      $$
+      n < 4{,}25
+      $$
+
+      Pasujące liczby naturalne dodatnie to $1, 2, 3, 4$ – dokładnie $4$ wyrazy.
   - question: 'Który z poniższych ciągów jest **niemonotoniczny**?'
     options:
       - text: '$c_n = (n - 4)^2$'

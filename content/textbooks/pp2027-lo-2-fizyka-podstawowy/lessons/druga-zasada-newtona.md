@@ -79,7 +79,26 @@ W spoczynku lub ruchu jednostajnym ciężar ciała (nacisk na wagę lub naciąg 
 ```callout
 kind: ciekawostka
 title: 'Głębokie „dlaczego?”: dlaczego młotek i piórko w próżni spadają równo?'
-text: 'Podczas misji Apollo 15 na Księżycu astronauta David Scott upuścił jednocześnie młotek geologiczny i sokole piórko – oba uderzyły o księżycowy pył w tej samej chwili! Dlaczego? Zapisz II zasadę Newtona dla swobodnego spadku bez powietrza: $a = \frac{F_{\text{g}}}{m} = \frac{m \cdot g}{m} = g$. Masa $m$ skraca się w liczniku i mianowniku! Grawitacja ciągnie młotek na przykład $1\,000$ razy mocniej niż piórko, ale młotek jest też $1\,000$ razy bardziej bezwładny, więc oba przyspieszają dokładnie tak samo.'
+text: |
+  Podczas misji Apollo 15 na Księżycu astronauta David Scott upuścił jednocześnie młotek geologiczny i sokole piórko – oba uderzyły o księżycowy pył w tej samej chwili! Dlaczego? Zapisz II zasadę Newtona dla swobodnego spadku bez oporu powietrza:
+
+  $$
+  a = \frac{F_{\text{g}}}{m}
+  $$
+
+  Po podstawieniu wzoru na siłę ciężkości $F_{\text{g}} = m \cdot g$ otrzymujemy:
+
+  $$
+  a = \frac{m \cdot g}{m}
+  $$
+
+  Masa $m$ skraca się w liczniku i mianowniku:
+
+  $$
+  a = g
+  $$
+
+  Grawitacja ciągnie młotek na przykład $1\,000$ razy mocniej niż piórko, ale młotek jest też $1\,000$ razy bardziej bezwładny, więc oba przyspieszają dokładnie tak samo.
 ```
 
 ## Jak stosować II zasadę w ruchu prostoliniowym?
@@ -106,41 +125,77 @@ done: Mam gotowy schemat rozwiązywania zadań
 
 ### Przykład 1: Samochód z oporem ruchu
 
-Samochód o masie $m = 1\,200\text{ kg}$ rusza z miejsca po prostej drodze. Silnik wytwarza siłę ciągu $F_{\text{c}}$ ($\text{c}$ od *ciąg*, ang. *driving force*) równą $3\,600\text{ N}$, a łączna siła oporów ruchu (tarcia toczenia i oporu powietrza) wynosi $F_{\text{op}} = 600\text{ N}$. Oblicz przyspieszenie samochodu oraz jego prędkość po $t = 5\text{ s}$.
-
-**Rozwiązanie:**
-1. Siła ciężkości i reakcja podłoża w pionie równoważą się. W poziomie działają dwie przeciwne siły, więc siła wypadkowa wynosi:
-   $$
-   F_{\text{w}} = F_{\text{c}} - F_{\text{op}} = 3\,600\text{ N} - 600\text{ N} = 3\,000\text{ N}
-   $$
-2. Z II zasady dynamiki Newtona obliczamy przyspieszenie:
-   $$
-   a = \frac{F_{\text{w}}}{m} = \frac{3\,000\text{ N}}{1\,200\text{ kg}} = 2{,}5\text{ m/s}^2
-   $$
-3. Samochód rusza z miejsca ($v_0 = 0$), więc po czasie $t = 5\text{ s}$ osiąga prędkość:
-   $$
-   v = a \cdot t = 2{,}5\text{ m/s}^2 \cdot 5\text{ s} = 12{,}5\text{ m/s} = 45\text{ km/h}
-   $$
+```derivation
+title: 'Przykład 1 – Samochód z oporem ruchu'
+intro: 'Samochód o masie $m = 1\,200\text{ kg}$ rusza z miejsca po prostej drodze. Silnik wytwarza siłę ciągu $F_{\text{c}}$ ($\text{c}$ od *ciąg*, ang. *driving force*) równą $3\,600\text{ N}$, a łączna siła oporów ruchu (tarcia toczenia i oporu powietrza) wynosi $F_{\text{op}} = 600\text{ N}$. Oblicz przyspieszenie samochodu oraz jego prędkość po $t = 5\text{ s}$.'
+steps:
+  - label: 'Krok 1 – Siła wypadkowa w poziomie'
+    text: 'Siła ciężkości i reakcja podłoża w pionie równoważą się. W poziomie działają dwie przeciwne siły:'
+    eq: 'F_{\text{w}} = F_{\text{c}} - F_{\text{op}}'
+    op: 'Podstawiamy siłę ciągu $F_{\text{c}} = 3\,600\text{ N}$ oraz opory $F_{\text{op}} = 600\text{ N}$'
+    why: 'Symbol $F$ pochodzi od ang. *force* (siła, jednostka niuton $\text{N}$). Ponieważ siła oporów działa przeciwnie do ciągu, ich wartości odejmujemy, aby uzyskać siłę wypadkową $F_{\text{w}}$.'
+  - eq: 'F_{\text{w}} = 3\,600\text{ N} - 600\text{ N}'
+    op: 'Obliczamy różnicę'
+    why: 'Do wzoru Newtona nigdy nie wstawiamy samej siły silnika – przyspieszenie wywołuje wyłącznie nadwyżka ponad opory ruchu.'
+  - eq: 'F_{\text{w}} = 3\,000\text{ N}'
+    op: 'Stosujemy II zasadę dynamiki Newtona'
+    why: 'Przyspieszenie $a$ (od ang. *acceleration*) jest równe ilorazowi siły wypadkowej $F_{\text{w}}$ i masy $m$ (od ang. *mass*).'
+  - label: 'Krok 2 – Przyspieszenie samochodu'
+    eq: 'a = \frac{F_{\text{w}}}{m}'
+    op: 'Podstawiamy $F_{\text{w}} = 3\,000\text{ N}$ oraz $m = 1\,200\text{ kg}$'
+    why: 'Ponieważ $1\text{ N} = 1\,\frac{\text{kg}\cdot\text{m}}{\text{s}^2}$, po podzieleniu niutonów przez kilogramy otrzymamy bezpośrednio $\text{m/s}^2$.'
+  - eq: 'a = \frac{3\,000\text{ N}}{1\,200\text{ kg}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Skracamy zera i dzielimy $30$ przez $12$, otrzymując $2{,}5$.'
+  - eq: 'a = 2{,}5\text{ m/s}^2'
+    op: 'Obliczamy prędkość po czasie $t = 5\text{ s}$'
+    why: 'Samochód rusza ze spoczynku ($v_0 = 0$), więc w ruchu jednostajnie przyspieszonym prędkość $v$ (od ang. *velocity*) jest iloczynem przyspieszenia $a$ i czasu $t$ (od ang. *time*).'
+  - label: 'Krok 3 – Prędkość po 5 sekundach'
+    eq: 'v = a \cdot t'
+    op: 'Podstawiamy $a = 2{,}5\text{ m/s}^2$ oraz $t = 5\text{ s}$'
+    why: 'Jedna sekunda z mianownika $\text{m/s}^2$ skraca się z sekundą z czasu $t$, więc jednostką wyniku jest $\text{m/s}$.'
+  - eq: 'v = 2{,}5\text{ m/s}^2 \cdot 5\text{ s}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Otrzymujemy prędkość samochodu w układzie SI.'
+  - eq: 'v = 12{,}5\text{ m/s}'
+    note: 'Po przeliczeniu na kilometry na godzinę ($\times 3{,}6$) jest to $45\text{ km/h}$.'
+result: 'Samochód przyspiesza z wartością $a = 2{,}5\text{ m/s}^2$, a po $5\text{ s}$ osiąga prędkość $v = 12{,}5\text{ m/s}$ ($45\text{ km/h}$).'
+```
 
 ### Przykład 2: Winda ruszająca w górę
 
-Kabina windy wraz z pasażerami ma masę $m = 500\text{ kg}$ i rusza pionowo w górę z przyspieszeniem $a = 1{,}2\text{ m/s}^2$. Jaką siłą $F_{\text{n}}$ ($\text{n}$ od *naciąg* liny, ang. *tension*) ciągnie ją w tej chwili lina nośna? Przyjmij $g = 9{,}8\text{ m/s}^2$.
-
-**Rozwiązanie:**
-1. Na kabinę działają w pionie dwie siły: ciężar w dół ($F_{\text{g}}$) i siła naciągu liny w górę ($F_{\text{n}}$). Obliczamy ciężar:
-   $$
-   F_{\text{g}} = m \cdot g = 500\text{ kg} \cdot 9{,}8\text{ m/s}^2 = 4\,900\text{ N}
-   $$
-2. Skoro winda przyspiesza **w górę**, siła wypadkowa musi być skierowana w górę ($F_{\text{n}} > F_{\text{g}}$):
-   $$
-   F_{\text{w}} = F_{\text{n}} - F_{\text{g}} = m \cdot a
-   $$
-3. Wyznaczamy siłę naciągu liny:
-   $$
-   F_{\text{n}} = F_{\text{g}} + m \cdot a = 4\,900\text{ N} + 500\text{ kg} \cdot 1{,}2\text{ m/s}^2 = 4\,900\text{ N} + 600\text{ N} = 5\,500\text{ N}
-   $$
-
-**Intuicja:** Lina musi wykonać dwa zadania naraz – najpierw zrównoważyć cały ciężar windy ($4\,900\text{ N}$), a ponadto dołożyć nadwyżkę $600\text{ N}$, by nadać masie $500\text{ kg}$ przyspieszenie w górę!
+```derivation
+title: 'Przykład 2 – Winda ruszająca w górę'
+intro: 'Kabina windy wraz z pasażerami ma masę $m = 500\text{ kg}$ i rusza pionowo w górę z przyspieszeniem $a = 1{,}2\text{ m/s}^2$. Jaką siłą $F_{\text{n}}$ ($\text{n}$ od *naciąg* liny, ang. *tension*) ciągnie ją w tej chwili lina nośna? Przyjmij $g = 9{,}8\text{ m/s}^2$.'
+steps:
+  - label: 'Krok 1 – Ciężar kabiny windy'
+    text: 'Na kabinę działają w pionie dwie siły: ciężar $\vec{F}_{\text{g}}$ w dół i siła naciągu liny $\vec{F}_{\text{n}}$ w górę.'
+    eq: 'F_{\text{g}} = m \cdot g'
+    op: 'Podstawiamy $m = 500\text{ kg}$ oraz $g = 9{,}8\text{ m/s}^2$'
+    why: 'Symbol $F_{\text{g}}$ oznacza siłę grawitacji (ciężar, w $\text{N}$), a $g$ to przyspieszenie grawitacyjne (od ang. *gravity*).'
+  - eq: 'F_{\text{g}} = 500\text{ kg} \cdot 9{,}8\text{ m/s}^2'
+    op: 'Wykonujemy mnożenie'
+    why: 'Iloczyn $\text{kg} \cdot \text{m/s}^2$ tworzy jednostkę siły – niuton ($\text{N}$).'
+  - eq: 'F_{\text{g}} = 4\,900\text{ N}'
+    op: 'Zapisujemy II zasadę Newtona dla przyspieszenia w górę'
+    why: 'Skoro winda przyspiesza w górę, siła wypadkowa jest skierowana w górę, więc siła naciągu musi być większa od ciężaru ($F_{\text{n}} > F_{\text{g}}$).'
+  - label: 'Krok 2 – Wyznaczenie wzoru na siłę naciągu'
+    eq: 'F_{\text{n}} - F_{\text{g}} = m \cdot a'
+    op: 'Przenosimy $F_{\text{g}}$ na prawą stronę równania'
+    why: 'Dodając $F_{\text{g}}$ do obu stron, izolujemy szukaną siłę naciągu liny $F_{\text{n}}$.'
+  - eq: 'F_{\text{n}} = F_{\text{g}} + m \cdot a'
+    op: 'Podstawiamy dane liczbowe z jednostkami'
+    why: 'Wstawiamy obliczony ciężar $F_{\text{g}} = 4\,900\text{ N}$, masę $m = 500\text{ kg}$ oraz przyspieszenie $a = 1{,}2\text{ m/s}^2$.'
+  - label: 'Krok 3 – Obliczenie siły naciągu'
+    eq: 'F_{\text{n}} = 4\,900\text{ N} + 500\text{ kg} \cdot 1{,}2\text{ m/s}^2'
+    op: 'Obliczamy nadwyżkę siły $m \cdot a$'
+    why: 'Zgodnie z kolejnością działań najpierw wykonujemy mnożenie: $500 \cdot 1{,}2 = 600\text{ N}$.'
+  - eq: 'F_{\text{n}} = 4\,900\text{ N} + 600\text{ N}'
+    op: 'Dodajemy oba składniki'
+    why: 'Łączymy siłę równoważącą ciężar z nadwyżką potrzebną do nadania przyspieszenia.'
+  - eq: 'F_{\text{n}} = 5\,500\text{ N}'
+result: 'Lina ciągnie kabinę siłą $F_{\text{n}} = 5\,500\text{ N}$. **Intuicja:** lina musi wykonać dwa zadania naraz – najpierw zrównoważyć cały ciężar windy ($4\,900\text{ N}$), a ponadto dołożyć nadwyżkę $600\text{ N}$, by nadać masie $500\text{ kg}$ przyspieszenie w górę.'
+```
 
 ## Głębokie „dlaczego?”: skoczek spadochronowy i prędkość graniczna
 
@@ -173,14 +228,62 @@ Zwróć szczególną uwagę na **Etap 4**, tuż po otwarciu czaszy spadochronu! 
 title: 'Zadanie 1: Hamowanie rowerzystki'
 prompt: 'Rowerzystka wraz z rowerem ma łączną masę $m = 70\text{ kg}$ i jedzie po prostej ścieżce z prędkością $v_0 = 10\text{ m/s}$ ($36\text{ km/h}$). Przed przejściem hamuje jednostajnie do całkowitego zatrzymania w czasie $t = 4\text{ s}$. Oblicz wartość opóźnienia oraz wartość wypadkowej siły hamującej.'
 hint: 'Najpierw oblicz wartość przyspieszenia (opóźnienia) ze wzoru $a = \frac{\Delta v}{t}$, a potem zastosuj II zasadę Newtona $F_{\text{w}} = m \cdot a$.'
-answer: 'Prędkość spada z $10\text{ m/s}$ do $0\text{ m/s}$ w czasie $4\text{ s}$, więc wartość opóźnienia wynosi $a = \frac{10\text{ m/s}}{4\text{ s}} = 2{,}5\text{ m/s}^2$. Z II zasady Newtona wypadkowa siła hamująca ma wartość $F_{\text{w}} = m \cdot a = 70\text{ kg} \cdot 2{,}5\text{ m/s}^2 = 175\text{ N}$ i jest skierowana przeciwnie do kierunku jazdy.'
+steps:
+  - label: 'Krok 1 – Wartość opóźnienia'
+    eq: 'a = \frac{\Delta v}{t}'
+    op: 'Podstawiamy wartość zmiany prędkości $\Delta v = 10\text{ m/s}$ oraz czas $t = 4\text{ s}$'
+    why: 'Prędkość $v$ (od ang. *velocity*) maleje z $10\text{ m/s}$ do $0\text{ m/s}$ w czasie $t = 4\text{ s}$ ($t$ od *time*), więc wartość zmiany prędkości wynosi $10\text{ m/s}$.'
+  - eq: 'a = \frac{10\text{ m/s}}{4\text{ s}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Podzielenie $\text{m/s}$ przez $\text{s}$ daje jednostkę przyspieszenia $\text{m/s}^2$.'
+  - eq: 'a = 2{,}5\text{ m/s}^2'
+    op: 'Obliczamy wartość wypadkowej siły hamującej z II zasady Newtona'
+    why: 'Siła wypadkowa $F_{\text{w}}$ ($F$ od ang. *force*) jest iloczynem łącznej masy $m$ (rowerzystka i rower) oraz wartości opóźnienia $a$.'
+  - label: 'Krok 2 – Wartość wypadkowej siły hamującej'
+    eq: 'F_{\text{w}} = m \cdot a'
+    op: 'Podstawiamy $m = 70\text{ kg}$ oraz $a = 2{,}5\text{ m/s}^2$'
+    why: 'Z definicji niutona $1\text{ kg} \cdot 1\text{ m/s}^2 = 1\text{ N}$.'
+  - eq: 'F_{\text{w}} = 70\text{ kg} \cdot 2{,}5\text{ m/s}^2'
+    op: 'Wykonujemy mnożenie'
+    why: 'Obliczamy wartość siły hamującej w niutonach.'
+  - eq: 'F_{\text{w}} = 175\text{ N}'
+result: 'Wartość opóźnienia wynosi $a = 2{,}5\text{ m/s}^2$, a wartość wypadkowej siły hamującej to $F_{\text{w}} = 175\text{ N}$ (wektor tej siły jest skierowany przeciwnie do kierunku jazdy).'
 ```
 
 ```reveal
 title: 'Zadanie 2: Skrzynia na podłodze z tarciem'
 prompt: 'Ciągniesz poziomo po podłodze skrzynię o masie $m = 20\text{ kg}$ stałą siłą $F = 90\text{ N}$. Siła tarcia ($\text{t}$ od *tarcie*, ang. *friction*) skrzyni o podłogę wynosi $F_{\text{t}} = 50\text{ N}$. Oblicz przyspieszenie skrzyni oraz drogę, jaką przebędzie ona ze spoczynku w ciągu $t = 3\text{ s}$.'
 hint: 'Pamiętaj o wyznaczeniu siły wypadkowej $F_{\text{w}} = F - F_{\text{t}}$, zanim podzielisz przez masę! Drogę ze spoczynku obliczysz ze wzoru $s = \frac{1}{2}at^2$.'
-answer: 'Siła wypadkowa działająca na skrzynię wynosi $F_{\text{w}} = 90\text{ N} - 50\text{ N} = 40\text{ N}$. Przyspieszenie z II zasady Newtona to $a = \frac{40\text{ N}}{20\text{ kg}} = 2\text{ m/s}^2$. W ciągu $3\text{ s}$ ze spoczynku skrzynia pokona drogę $s = \frac{1}{2} \cdot 2\text{ m/s}^2 \cdot (3\text{ s})^2 = 9\text{ m}$.'
+steps:
+  - label: 'Krok 1 – Siła wypadkowa w poziomie'
+    eq: 'F_{\text{w}} = F - F_{\text{t}}'
+    op: 'Podstawiamy siłę ciągnącą $F = 90\text{ N}$ i siłę tarcia $F_{\text{t}} = 50\text{ N}$'
+    why: 'Tarcie zawsze przeciwdziała ruchowi, więc odejmujemy je od siły ciągnącej. Pominięcie tarcia to najczęstsza pułapka w zadaniach z dynamiki!'
+  - eq: 'F_{\text{w}} = 90\text{ N} - 50\text{ N}'
+    op: 'Wykonujemy odejmowanie'
+    why: 'Wyznaczamy siłę wypadkową $F_{\text{w}}$, która rzeczywiście przyspiesza skrzynię.'
+  - eq: 'F_{\text{w}} = 40\text{ N}'
+    op: 'Stosujemy II zasadę dynamiki Newtona'
+    why: 'Przyspieszenie $a$ (ang. *acceleration*) wyznaczamy jako iloraz siły wypadkowej $F_{\text{w}}$ i masy $m$ (ang. *mass*).'
+  - label: 'Krok 2 – Przyspieszenie skrzyni'
+    eq: 'a = \frac{F_{\text{w}}}{m}'
+    op: 'Podstawiamy $F_{\text{w}} = 40\text{ N}$ oraz $m = 20\text{ kg}$'
+    why: 'Iloraz niutonów przez kilogramy daje jednostkę $\text{m/s}^2$.'
+  - eq: 'a = \frac{40\text{ N}}{20\text{ kg}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Wyznaczamy stałe przyspieszenie skrzyni.'
+  - eq: 'a = 2\text{ m/s}^2'
+    op: 'Obliczamy drogę przebytą ze spoczynku w czasie $t = 3\text{ s}$'
+    why: 'Skoro skrzynia rusza ze spoczynku ($v_0 = 0$) ze stałym przyspieszeniem $a$, droga $s$ wynosi $s = \frac{1}{2}at^2$.'
+  - label: 'Krok 3 – Droga pokonana w 3 sekundy'
+    eq: 's = \frac{1}{2} \cdot a \cdot t^2'
+    op: 'Podstawiamy $a = 2\text{ m/s}^2$ oraz $t = 3\text{ s}$'
+    why: 'Pamiętamy o podniesieniu czasu $t$ wraz z jednostką $\text{s}$ do kwadratu: $(3\text{ s})^2 = 9\text{ s}^2$.'
+  - eq: 's = \frac{1}{2} \cdot 2\text{ m/s}^2 \cdot (3\text{ s})^2'
+    op: 'Upraszczamy czynnik $\frac{1}{2} \cdot 2 = 1$ i podnosimy $3\text{ s}$ do kwadratu'
+    why: 'Jednostki $\text{s}^2$ w liczniku i mianowniku skracają się, więc wynik otrzymujemy w metrach.'
+  - eq: 's = 9\text{ m}'
+result: 'Skrzynia uzyskuje przyspieszenie $a = 2\text{ m/s}^2$ i w ciągu $3\text{ s}$ przebywa drogę $s = 9\text{ m}$.'
 ```
 
 ```order
@@ -208,7 +311,7 @@ questions:
       - text: 'Przyspieszenie wzrośnie czterokrotnie ($4a$).'
         feedback: 'Masa stoi w mianowniku wzoru $a = F_{\text{w}}/m$, nie w liczniku!'
       - text: 'Przyspieszenie zmaleje dwukrotnie ($a/2$).'
-        feedback: 'Podstaw nowe wielkości do ułamka: $a_{\text{nowe}} = \frac{2F_{\text{w}}}{2m} = \frac{F_{\text{w}}}{m} = a$.'
+        feedback: 'W ułamku $\frac{2F_{\text{w}}}{2m}$ dwójki w liczniku i mianowniku skracają się, więc przyspieszenie pozostaje równe $a$.'
     explanation: 'Z II zasady Newtona $a = \frac{F_{\text{w}}}{m}$. Jeśli licznik i mianownik pomnożymy przez $2$, dwójki się skrócą i przyspieszenie nie zmieni się.'
   - question: 'Który zapis poprawnie wyraża jednostkę $1\text{ N}$ (niuton) za pomocą podstawowych jednostek układu SI?'
     options:
@@ -218,7 +321,16 @@ questions:
         feedback: 'To jest jednostka pędu, a nie siły – w przyspieszeniu w mianowniku jest sekunda do kwadratu ($\text{s}^2$).'
       - text: '$1\,\frac{\text{kg}\cdot\text{s}^2}{\text{m}}$'
         feedback: 'Sprawdź wzór $F = m \cdot a$: mnożysz kilogram przez $\text{m/s}^2$.'
-    explanation: 'Ze wzoru $F = m \cdot a$ mamy: $[F] = 1\text{ kg} \cdot 1\,\frac{\text{m}}{\text{s}^2} = 1\,\frac{\text{kg}\cdot\text{m}}{\text{s}^2}$.'
+    explanation: |
+      Jednostkę siły wyprowadzamy z II zasady Newtona ($F = m \cdot a$), podstawiając jednostki masy ($\text{kg}$) oraz przyspieszenia ($\text{m/s}^2$):
+
+      $$
+      [F] = 1\text{ kg} \cdot 1\,\frac{\text{m}}{\text{s}^2}
+      $$
+
+      $$
+      1\text{ N} = 1\,\frac{\text{kg}\cdot\text{m}}{\text{s}^2}
+      $$
   - question: 'W pierwszej sekundzie tuż po pełnym otwarciu czaszy spadochronu skoczek gwałtownie zwalnia swój spadek. W którą stronę skierowane są wtedy: prędkość skoczka oraz siła wypadkowa działająca na niego?'
     options:
       - text: 'Prędkość skierowana jest nadal w dół, a siła wypadkowa w górę.'
@@ -236,7 +348,26 @@ questions:
         feedback: '$2\,000\text{ N}$ to sama siła wypadkowa ($m \cdot a$). Napęd musi dodatkowo pokonać $400\text{ N}$ oporów ruchu!'
       - text: '$1\,600\text{ N}$'
         feedback: 'Gdyby ciąg wynosił $1\,600\text{ N}$, to po odjęciu $400\text{ N}$ oporów zostałoby tylko $1\,200\text{ N}$ wypadkowej, co dałoby przyspieszenie $1{,}2\text{ m/s}^2$.'
-    explanation: 'Potrzebna siła wypadkowa to $F_{\text{w}} = m \cdot a = 1\,000\text{ kg} \cdot 2\text{ m/s}^2 = 2\,000\text{ N}$. Ponieważ $F_{\text{w}} = F_{\text{c}} - F_{\text{op}}$, otrzymujemy $F_{\text{c}} = 2\,000\text{ N} + 400\text{ N} = 2\,400\text{ N}$.'
+    explanation: |
+      Najpierw wyznaczamy potrzebną siłę wypadkową z II zasady Newtona ($F_{\text{w}} = m \cdot a$):
+
+      $$
+      F_{\text{w}} = 1\,000\text{ kg} \cdot 2\text{ m/s}^2
+      $$
+
+      $$
+      F_{\text{w}} = 2\,000\text{ N}
+      $$
+
+      Ponieważ $F_{\text{w}} = F_{\text{c}} - F_{\text{op}}$, siła ciągu musi zrównoważyć także opory ruchu ($F_{\text{c}} = F_{\text{w}} + F_{\text{op}}$):
+
+      $$
+      F_{\text{c}} = 2\,000\text{ N} + 400\text{ N}
+      $$
+
+      $$
+      F_{\text{c}} = 2\,400\text{ N}
+      $$
 ```
 
 ## Podsumowanie

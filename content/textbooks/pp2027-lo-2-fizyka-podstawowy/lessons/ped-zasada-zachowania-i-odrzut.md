@@ -22,7 +22,7 @@ Poznaj najpierw słowniczek polsko-angielski i pochodzenie symboli tej lekcji.
 | Pojęcie po polsku | Po angielsku | Symbol i źródło | Jednostka SI |
 |---|---|---|---|
 | Pęd | *Momentum* | $\vec{p}$ (z łac. *petere* – dążyć, lub *impetus* – pęd) | $\frac{\text{kg}\cdot\text{m}}{\text{s}} = \text{N}\cdot\text{s}$ |
-| Popęd (impuls) siły | *Impulse* | $\vec{J} = \vec{F}\cdot\Delta t = \Delta\vec{p}$ (umowny symbol, bo $I$ oznacza prąd) | $\text{N}\cdot\text{s}$ |
+| Popęd (impuls) siły | *Impulse* | $\vec{J} = \vec{F}\cdot\Delta t$ (równy $\Delta\vec{p}$; umowny symbol, bo $I$ oznacza prąd) | $\text{N}\cdot\text{s}$ |
 | Układ izolowany | *Isolated system* | $\vec{F}_{\text{zewn}} = \vec{0}$ ($\text{zewn}$ od *zewnętrzne*) | – |
 | Zderzenie niesprężyste / sprężyste | *Inelastic / Elastic collision* | – | – |
 | Zjawisko odrzutu | *Recoil* / *Jet propulsion* | – | – |
@@ -57,29 +57,63 @@ To właśnie dlatego w analizie zderzeń pęd jest prawdziwym asem w rękawie fi
 
 ## Popęd siły: jak wydłużenie czasu ratuje kości i życie?
 
-Połącz pęd z drugą zasadą dynamiki Newtona! Przypomnij sobie, że przyspieszenie to zmiana prędkości w czasie ($\vec{a} = \frac{\Delta\vec{v}}{\Delta t}$). Wstaw ten wzór do $\vec{F}_{\text{w}} = m \cdot \vec{a}$:
+Połącz pęd z drugą zasadą dynamiki Newtona!
 
-$$
-\vec{F}_{\text{w}} = m \cdot \frac{\Delta\vec{v}}{\Delta t} = \frac{\Delta(m\vec{v})}{\Delta t} = \frac{\Delta\vec{p}}{\Delta t}
-$$
+```derivation
+title: 'Wyprowadzenie – Od II zasady Newtona do popędu siły'
+intro: 'Połączmy drugą zasadę dynamiki Newtona $\vec{F}_{\text{w}} = m \cdot \vec{a}$ z definicją przyspieszenia $\vec{a} = \frac{\Delta\vec{v}}{\Delta t}$ oraz pędu $\vec{p} = m \cdot \vec{v}$.'
+steps:
+  - label: 'Krok 1 – Podstawienie definicji przyspieszenia'
+    eq: '\vec{F}_{\text{w}} = m \cdot \vec{a}'
+    op: 'Wstawiamy $\vec{a} = \frac{\Delta\vec{v}}{\Delta t}$'
+    why: 'Przyspieszenie $\vec{a}$ (od ang. *acceleration*) opisuje zmianę wektora prędkości $\Delta\vec{v}$ w przedziale czasu $\Delta t$ ($t$ od *time*).'
+  - eq: '\vec{F}_{\text{w}} = m \cdot \frac{\Delta\vec{v}}{\Delta t}'
+    op: 'Dla stałej masy $m$ włączamy ją pod znak przyrostu $\Delta$'
+    why: 'Skoro masa $m$ (od ang. *mass*) pozostaje stała, zmiana iloczynu $m\vec{v}$ jest równa $m \cdot \Delta\vec{v}$.'
+  - eq: '\vec{F}_{\text{w}} = \frac{\Delta(m\vec{v})}{\Delta t}'
+    op: 'Zastępujemy iloczyn $m\vec{v}$ symbolem pędu $\vec{p}$'
+    why: 'Z definicji $\vec{p} = m\vec{v}$ ($p$ od łac. *petere* / *impetus*). Właśnie w tej postaci Newton zapisał II zasadę dynamiki w dziele *Principia* – działa ona nawet wtedy, gdy masa ciała się zmienia (jak w rakiecie spalającej paliwo)!'
+  - label: 'Krok 2 – Siła jako szybkość zmiany pędu'
+    eq: '\vec{F}_{\text{w}} = \frac{\Delta\vec{p}}{\Delta t}'
+    op: 'Mnożymy obie strony równania przez czas działania siły $\Delta t$'
+    why: 'Przedział czasu $\Delta t > 0$ znosi mianownik po prawej stronie i pozwala wyodrębnić iloczyn siły i czasu.'
+  - label: 'Krok 3 – Popęd (impuls) siły'
+    eq: '\vec{F}_{\text{w}} \cdot \Delta t = \Delta\vec{p}'
+result: 'Iloczyn siły wypadkowej i czasu jej działania ($\vec{F}_{\text{w}} \cdot \Delta t$), czyli **popęd siły** (lub **impuls siły**, ang. *impulse*), jest zawsze równy zmianie pędu ciała $\Delta\vec{p}$. Ten niepozorny wzór ratuje codziennie tysiące ludzkich żyć!'
+```
 
-(Ciekawostka: sam Isaac Newton w swoim słynnym dziele *Principia* zapisał II zasadę dynamiki właśnie w tej postaci: siła jest równa szybkości zmiany pędu w czasie – i to ujęcie działa nawet wtedy, gdy masa ciała się zmienia, jak w rakiecie spalającej paliwo!). Pomnóż obie strony przez czas działania siły $\Delta t$:
-
-$$
-\vec{F}_{\text{w}} \cdot \Delta t = \Delta\vec{p}
-$$
-
-Iloczyn siły i czasu jej działania ($\vec{F}_{\text{w}} \cdot \Delta t$) nazywamy **popędem siły** (lub **impulsem siły**, ang. *impulse*). Ten niepozorny wzór ratuje codziennie tysiące ludzkich żyć!
-
-Wyobraź sobie kierowcę o masie $m = 70\text{ kg}$ jadącego z prędkością $20\text{ m/s}$ ($72\text{ km/h}$). W chwili zderzenia z przeszkodą prędkość musi spaść do zera – czyli wartość zmiany pędu kierowcy **musi** wynieść:
-
-$$
-\lvert \Delta p \rvert = 70\text{ kg} \cdot 20\text{ m/s} = 1\,400\,\frac{\text{kg}\cdot\text{m}}{\text{s}}
-$$
-
-Tego jednego rachunku nie zmieni żaden inżynier – zmiana pędu $\lvert \Delta p \rvert$ jest z góry ustalona! Ale można drastycznie zmienić **czas hamowania $\Delta t$**:
-- **Bez pasów i poduszki (uderzenie w twardą kierownicę):** hamowanie trwa ułamek oka, np. $\Delta t = 0{,}01\text{ s}$. Średnia siła uderzenia wynosi wtedy aż $F = \frac{1\,400}{0{,}01}\text{ N} = 140\,000\text{ N}$ – jak ciężar $14$-tonowej ciężarówki!
-- **Ze strefą zgniotu, pasem i poduszką powietrzną:** przód auta celowo się gniecie, a poduszka miękko przyjmuje ciało, wydłużając czas hamowania choćby $10$-krotnie, do $\Delta t = 0{,}1\text{ s}$. Wtedy średnia siła spada **$10$ razy**, do $F = \frac{1\,400}{0{,}1}\text{ N} = 14\,000\text{ N}$!
+```derivation
+title: 'Przykład – Jak poduszka powietrzna zmniejsza siłę uderzenia?'
+intro: 'Kierowca o masie $m = 70\text{ kg}$ jedzie z prędkością $v = 20\text{ m/s}$ ($72\text{ km/h}$). Podczas zderzenia z przeszkodą prędkość musi spaść do zera. Porównajmy średnią siłę działającą na ciało przy uderzeniu w twardą kierownicę ($\Delta t_1 = 0{,}01\text{ s}$) oraz z pasem, strefą zgniotu i poduszką powietrzną ($\Delta t_2 = 0{,}1\text{ s}$).'
+steps:
+  - label: 'Krok 1 – Ustalona wartość zmiany pędu'
+    eq: '\lvert \Delta p \rvert = m \cdot \lvert \Delta v \rvert'
+    op: 'Podstawiamy $m = 70\text{ kg}$ oraz $\lvert \Delta v \rvert = 20\text{ m/s}$'
+    why: 'Przy całkowitym wyhamowaniu z $20\text{ m/s}$ do $0$ zmiana pędu jest z góry ustalona – tego jednego rachunku nie zmieni żaden inżynier.'
+  - eq: '\lvert \Delta p \rvert = 70\text{ kg} \cdot 20\text{ m/s}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Jednostka $\frac{\text{kg}\cdot\text{m}}{\text{s}}$ jest równoważna niutonosekundzie ($\text{N}\cdot\text{s}$).'
+  - eq: '\lvert \Delta p \rvert = 1\,400\,\frac{\text{kg}\cdot\text{m}}{\text{s}}'
+    op: 'Przekształcamy związek $F \cdot \Delta t = \lvert \Delta p \rvert$ względem średniej siły $F$'
+    why: 'Dzieląc obie strony przez czas hamowania $\Delta t$, widzimy, że im dłuższe hamowanie, tym mniejsza siła uderzenia.'
+  - label: 'Krok 2 – Bez pasów i poduszki (Δt₁ = 0,01 s)'
+    eq: 'F_1 = \frac{\lvert \Delta p \rvert}{\Delta t_1}'
+    op: 'Podstawiamy $\lvert \Delta p \rvert = 1\,400\text{ N}\cdot\text{s}$ oraz $\Delta t_1 = 0{,}01\text{ s}$'
+    why: 'Twarda przeszkoda zatrzymuje ciało w ułamku oka – w zaledwie setną część sekundy.'
+  - eq: 'F_1 = \frac{1\,400\text{ N}\cdot\text{s}}{0{,}01\text{ s}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Sekundy skracają się, a dzielenie przez $0{,}01$ odpowiada pomnożeniu przez $100$.'
+  - eq: 'F_1 = 140\,000\text{ N}'
+    note: 'To siła odpowiadająca ciężarowi aż $14$-tonowej ciężarówki!'
+    op: 'Sprawdzamy wariant ze strefą zgniotu i poduszką ($\Delta t_2 = 0{,}1\text{ s}$)'
+    why: 'Przód auta celowo się gniecie, a poduszka miękko przyjmuje ciało, wydłużając czas hamowania $10$-krotnie.'
+  - label: 'Krok 3 – Ze strefą zgniotu, pasem i poduszką (Δt₂ = 0,1 s)'
+    eq: 'F_2 = \frac{1\,400\text{ N}\cdot\text{s}}{0{,}1\text{ s}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Sekundy skracają się, a dziesięciokrotnie dłuższy czas daje dziesięciokrotnie mniejszą siłę.'
+  - eq: 'F_2 = 14\,000\text{ N}'
+result: 'Przy tej samej zmianie pędu wydłużenie czasu hamowania z $0{,}01\text{ s}$ do $0{,}1\text{ s}$ obniża średnią siłę uderzenia dokładnie **$10$ razy** – z $140\,000\text{ N}$ do $14\,000\text{ N}$!'
+```
 
 Dokładnie z tego samego powodu:
 - zeskakując z murku, instynktownie **uginasz kolana** (wydłużasz $\Delta t$, zmniejszasz siłę na stawy),
@@ -92,13 +126,24 @@ Dokładnie z tego samego powodu:
 
 Wyobraź sobie dwie kule bilardowe zderzające się na gładkim stole. Zgodnie z **III zasadą Newtona** siła, jaką pierwsza kula działa na drugą ($\vec{F}_{12}$), jest w każdym ułamku sekundy dokładnie przeciwna do siły, jaką druga kula działa na pierwszą ($\vec{F}_{21} = -\vec{F}_{12}$). Co więcej, kontakt obu kul trwa dokładnie tyle samo czasu $\Delta t$!
 
-Zatem popędy obu sił są sobie równe co do wartości i przeciwne co do zwrotu:
-
-$$
-\Delta\vec{p}_1 = -\Delta\vec{p}_2 \implies \Delta\vec{p}_1 + \Delta\vec{p}_2 = \vec{0}
-$$
-
-Ile pędu straci pierwsza kula, dokładnie tyle samo zyska druga! Suma ich pędów nie może się zmienić, dopóki z zewnątrz nie wtrąci się żadna niezrównoważona siła (taki zbiór ciał nazywamy **układem izolowanym**, ang. *isolated system*).
+```derivation
+title: 'Wyprowadzenie – Zasada zachowania pędu z III zasady Newtona'
+intro: 'Połączmy III zasadę dynamiki Newtona z prawem popędu siły dla dwóch zderzających się kul.'
+steps:
+  - label: 'Krok 1 – Para sił akcji i reakcji'
+    eq: '\vec{F}_{21} = -\vec{F}_{12}'
+    op: 'Mnożymy obie strony przez ten sam czas zderzenia $\Delta t$'
+    why: 'Obie kule stykają się dokładnie przez ten sam przedział czasu $\Delta t$, więc iloczyny sił przez czas są sobie równe co do wartości i przeciwne co do zwrotu.'
+  - eq: '\vec{F}_{21} \cdot \Delta t = -\vec{F}_{12} \cdot \Delta t'
+    op: 'Zastępujemy popędy sił zmianami pędów obu kul'
+    why: 'Na mocy związku $\vec{F} \cdot \Delta t = \Delta\vec{p}$ popęd działający na pierwszą kulę daje $\Delta\vec{p}_1$, a popęd działający na drugą kulę daje $\Delta\vec{p}_2$.'
+  - label: 'Krok 2 – Równe i przeciwne zmiany pędu'
+    eq: '\Delta\vec{p}_1 = -\Delta\vec{p}_2'
+    op: 'Przenosimy $-\Delta\vec{p}_2$ na lewą stronę równania'
+    why: 'Dodając $\Delta\vec{p}_2$ do obu stron, obliczamy łączną zmianę pędu całego układu dwóch kul.'
+  - eq: '\Delta\vec{p}_1 + \Delta\vec{p}_2 = \vec{0}'
+result: 'Ile pędu straci pierwsza kula, dokładnie tyle samo zyska druga! Suma ich pędów nie może się zmienić, dopóki z zewnątrz nie wtrąci się żadna niezrównoważona siła (taki zbiór ciał nazywamy **układem izolowanym**, ang. *isolated system*).'
+```
 
 ```callout
 kind: definicja
@@ -126,40 +171,77 @@ done: Potrafię rozpisać każde zderzenie wzdłuż prostej
 
 ### Przykład 1: Sprzęganie wagonów kolejowych
 
-Wagon towarowy o masie $m_1 = 20\,000\text{ kg}$ toczy się po prostym torze z prędkością $v_1 = 3\text{ m/s}$ i uderza w stojący wagon o masie $m_2 = 10\,000\text{ kg}$. Po zderzeniu oba wagony automatycznie sprzęgają się i jadą razem. Z jaką prędkością $v$ będą się poruszać (pomijamy opory toczenia)?
-
-**Rozwiązanie:**
-1. Pęd całkowity przed zderzeniem:
-   $$
-   p_{\text{przed}} = m_1 v_1 + m_2 \cdot 0 = 20\,000\text{ kg} \cdot 3\text{ m/s} = 60\,000\,\frac{\text{kg}\cdot\text{m}}{\text{s}}
-   $$
-2. Po sprzęgnięciu wagony mają łączną masę $m_1 + m_2 = 30\,000\text{ kg}$ i wspólną prędkość $v$. Z zasady zachowania pędu:
-   $$
-   60\,000\,\frac{\text{kg}\cdot\text{m}}{\text{s}} = 30\,000\text{ kg} \cdot v \implies v = \frac{60\,000}{30\,000}\text{ m/s} = 2\text{ m/s}
-   $$
+```derivation
+title: 'Przykład 1 – Sprzęganie wagonów kolejowych'
+intro: 'Wagon towarowy o masie $m_1 = 20\,000\text{ kg}$ toczy się po prostym torze z prędkością $v_1 = 3\text{ m/s}$ i uderza w stojący wagon o masie $m_2 = 10\,000\text{ kg}$. Po zderzeniu oba wagony automatycznie sprzęgają się i jadą razem. Z jaką prędkością $v$ będą się poruszać (pomijamy opory toczenia)?'
+steps:
+  - label: 'Krok 1 – Pęd całkowity przed zderzeniem'
+    eq: 'p_{\text{przed}} = m_1 v_1 + m_2 v_2'
+    op: 'Podstawiamy dane (drugi wagon stoi, więc $v_2 = 0$)'
+    why: 'W ruchu prostoliniowym kierunek jazdy pierwszego wagonu bierzemy za dodatni ($+$). Stojący wagon nie ma pędu.'
+  - eq: 'p_{\text{przed}} = 20\,000\text{ kg} \cdot 3\text{ m/s} + 10\,000\text{ kg} \cdot 0'
+    op: 'Wykonujemy mnożenie'
+    why: 'Jednostką pędu w układzie SI jest $\frac{\text{kg}\cdot\text{m}}{\text{s}}$.'
+  - eq: 'p_{\text{przed}} = 60\,000\,\frac{\text{kg}\cdot\text{m}}{\text{s}}'
+    op: 'Zapisujemy zasadę zachowania pędu po sprzęgnięciu wagonów'
+    why: 'Po sprzęgnięciu wagony poruszają się jak jedno ciało o łącznej masie $m_1 + m_2 = 30\,000\text{ kg}$ i wspólnej prędkości $v$ ($v$ od ang. *velocity*).'
+  - label: 'Krok 2 – Wspólna prędkość po zderzeniu'
+    eq: 'p_{\text{przed}} = (m_1 + m_2) \cdot v'
+    op: 'Podstawiamy pęd całkowity i sumę mas obu wagonów'
+    why: 'Przy pominięciu oporów toczenia pęd układu w poziomie jest zachowany.'
+  - eq: '60\,000\,\frac{\text{kg}\cdot\text{m}}{\text{s}} = 30\,000\text{ kg} \cdot v'
+    op: 'Dzielimy obie strony równania przez $30\,000\text{ kg}$'
+    why: 'Wyznaczamy szukaną prędkość $v$; kilogramy w liczniku i mianowniku skracają się.'
+  - eq: 'v = \frac{60\,000\,\frac{\text{kg}\cdot\text{m}}{\text{s}}}{30\,000\text{ kg}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Masa zestawu wzrosła $1{,}5$-krotnie, więc prędkość zmalała w tym samym stosunku.'
+  - eq: 'v = 2\text{ m/s}'
+result: 'Po sprzęgnięciu oba wagony pojadą razem w tę samą stronę z prędkością $v = 2\text{ m/s}$.'
+```
 
 ### Przykład 2: Zderzenie czołowe ze znakami plus i minus
 
-Na poziomym torze powietrznym wózek A o masie $m_1 = 2\text{ kg}$ jedzie w prawo z prędkością $v_1 = +4\text{ m/s}$, a naprzeciw niego wózek B o masie $m_2 = 3\text{ kg}$ jedzie w lewo z prędkością $v_2 = -1\text{ m/s}$. Wózki zderzają się i sklejają rzepem. Dokąd i z jaką prędkością pojadą po zderzeniu?
-
-**Rozwiązanie:**
-1. Przyjmujemy zwrot w prawo za dodatni ($+$):
-   $$
-   p_{\text{przed}} = m_1 v_1 + m_2 v_2 = 2\text{ kg} \cdot 4\text{ m/s} + 3\text{ kg} \cdot (-1\text{ m/s}) = 8 - 3 = +5\,\frac{\text{kg}\cdot\text{m}}{\text{s}}
-   $$
-2. Łączna masa po sklejeniu to $m_1 + m_2 = 5\text{ kg}$:
-   $$
-   v = \frac{p_{\text{przed}}}{m_1 + m_2} = \frac{+5\,\frac{\text{kg}\cdot\text{m}}{\text{s}}}{5\text{ kg}} = +1\text{ m/s}
-   $$
-
-Wynik ma znak **plus**, więc po zderzeniu oba złączone wózki pojadą **w prawo** z prędkością $1\text{ m/s}$.
+```derivation
+title: 'Przykład 2 – Zderzenie czołowe ze znakami plus i minus'
+intro: 'Na poziomym torze powietrznym wózek A o masie $m_1 = 2\text{ kg}$ jedzie w prawo z prędkością $v_1 = +4\text{ m/s}$, a naprzeciw niego wózek B o masie $m_2 = 3\text{ kg}$ jedzie w lewo z prędkością $v_2 = -1\text{ m/s}$. Wózki zderzają się i sklejają rzepem. Dokąd i z jaką prędkością pojadą po zderzeniu?'
+steps:
+  - label: 'Krok 1 – Pęd całkowity przed zderzeniem'
+    text: 'Przyjmujemy zwrot w prawo za dodatni ($+$).'
+    eq: 'p_{\text{przed}} = m_1 v_1 + m_2 v_2'
+    op: 'Podstawiamy masy i prędkości wraz ze znakami'
+    why: 'Pęd jest wielkością wektorową – prędkość wózka B skierowana w lewo musi wejść do rachunku ze znakiem minus ($v_2 = -1\text{ m/s}$).'
+  - eq: 'p_{\text{przed}} = 2\text{ kg} \cdot (+4\text{ m/s}) + 3\text{ kg} \cdot (-1\text{ m/s})'
+    op: 'Obliczamy pędy obu wózków'
+    why: 'Wózek A wnosi $+8\,\frac{\text{kg}\cdot\text{m}}{\text{s}}$ w prawo, a wózek B wnosi $-3\,\frac{\text{kg}\cdot\text{m}}{\text{s}}$ w lewo.'
+  - eq: 'p_{\text{przed}} = 8\,\frac{\text{kg}\cdot\text{m}}{\text{s}} - 3\,\frac{\text{kg}\cdot\text{m}}{\text{s}}'
+    op: 'Wykonujemy odejmowanie'
+    why: 'Pędy skierowane w przeciwne strony częściowo się znoszą.'
+  - eq: 'p_{\text{przed}} = +5\,\frac{\text{kg}\cdot\text{m}}{\text{s}}'
+    op: 'Wyznaczamy wspólną prędkość z zasady zachowania pędu'
+    why: 'Łączna masa sklejonych wózków wynosi $m_1 + m_2 = 5\text{ kg}$, a ich wspólna prędkość spełnia $p_{\text{przed}} = (m_1 + m_2) \cdot v$.'
+  - label: 'Krok 2 – Wspólna prędkość po sklejeniu'
+    eq: 'v = \frac{p_{\text{przed}}}{m_1 + m_2}'
+    op: 'Podstawiamy pęd całkowity i sumę mas'
+    why: 'Kilogramy skracają się między licznikiem a mianownikiem, dając wynik w $\text{m/s}$.'
+  - eq: 'v = \frac{+5\,\frac{\text{kg}\cdot\text{m}}{\text{s}}}{5\text{ kg}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Znak wyniku od razu wskaże kierunek ruchu złączonych wózków.'
+  - eq: 'v = +1\text{ m/s}'
+result: 'Wynik ma znak **plus**, więc po zderzeniu oba złączone wózki pojadą **w prawo** z prędkością $1\text{ m/s}$.'
+```
 
 ## Zjawisko odrzutu: od kałamarnicy i balonika po rakiety kosmiczne
 
 A co się stanie, gdy na początku układ **spoczywa** ($\vec{p}_{\text{przed}} = \vec{0}$), a potem rozpada się na dwie części, które odpychają się od siebie siłami wewnętrznymi? Aby całkowity pęd pozostał równy zeru, obie części muszą polecieć w **przeciwnych kierunkach** z równymi co do wartości pędami!
 
 $$
-\vec{0} = m_1 \vec{v}_1 + m_2 \vec{v}_2 \implies m_1 v_1 = m_2 v_2 \quad \text{(przeciwne zwroty!)}
+\vec{0} = m_1 \vec{v}_1 + m_2 \vec{v}_2
+$$
+
+Wektorowo oznacza to $m_1 \vec{v}_1 = -m_2 \vec{v}_2$, czyli wartości obu pędów są równe (przy przeciwnych zwrotach!):
+
+$$
+m_1 v_1 = m_2 v_2
 $$
 
 To zjawisko nazywamy **odrzutem** (*recoil*). Teraz w sekundę odpowiesz redakcji *The New York Times* z 1920 roku!
@@ -184,18 +266,28 @@ Zjawisko odrzutu można spotkać zarówno w technice, jak i w naturze – ewoluc
 
 ### Przykład 3: Wyskakiwanie z łódki na pomost
 
-Osoba o masie $m_1 = 60\text{ kg}$ stoi na dziobie nieruchomej łódki o masie $m_2 = 120\text{ kg}$ na spokojnym jeziorze i wyskakuje poziomo na pomost z prędkością $v_1 = +2\text{ m/s}$. Z jaką prędkością $v_2$ łódka odpłynie od pomostu (pomijamy opór wody)?
-
-**Rozwiązanie:**
-1. Przed skokiem układ spoczywał: $p_{\text{przed}} = 0$.
-2. Z zasady zachowania pędu po skoku:
-   $$
-   0 = m_1 v_1 + m_2 v_2
-   $$
-   $$
-   0 = 60\text{ kg} \cdot 2\text{ m/s} + 120\text{ kg} \cdot v_2 \implies 120\text{ kg} \cdot v_2 = -120\,\frac{\text{kg}\cdot\text{m}}{\text{s}} \implies v_2 = -1\text{ m/s}
-   $$
-Znak minus potwierdza, że łódka odpłynie w **przeciwną stronę** (od pomostu) z prędkością o wartości $1\text{ m/s}$ (dwukrotnie mniejszą niż prędkość skoku, bo łódka jest dwukrotnie cięższa!). Dlatego wyskakując z lekkiego kajaka, łatwo wpaść do wody – lekki kajak ucieka spod stóp bardzo szybko!
+```derivation
+title: 'Przykład 3 – Wyskakiwanie z łódki na pomost'
+intro: 'Osoba o masie $m_1 = 60\text{ kg}$ stoi na dziobie nieruchomej łódki o masie $m_2 = 120\text{ kg}$ na spokojnym jeziorze i wyskakuje poziomo na pomost z prędkością $v_1 = +2\text{ m/s}$. Z jaką prędkością $v_2$ łódka odpłynie od pomostu (pomijamy opór wody)?'
+steps:
+  - label: 'Krok 1 – Zasada zachowania pędu'
+    text: 'Przed skokiem cały układ spoczywa ($p_{\text{przed}} = 0$). Zwrot skoku w stronę pomostu przyjmujemy jako dodatni ($+$).'
+    eq: '0 = m_1 v_1 + m_2 v_2'
+    op: 'Podstawiamy masy $m_1 = 60\text{ kg}$, $m_2 = 120\text{ kg}$ oraz prędkość $v_1 = +2\text{ m/s}$'
+    why: 'Bez oporu wody układ osoba–łódka jest izolowany w poziomie, więc suma pędów po skoku nadal musi wynosić zero.'
+  - eq: '0 = 60\text{ kg} \cdot 2\text{ m/s} + 120\text{ kg} \cdot v_2'
+    op: 'Obliczamy pęd osoby ($120\,\frac{\text{kg}\cdot\text{m}}{\text{s}}$) i przenosimy go na drugą stronę równania'
+    why: 'Aby wyznaczyć niewiadomą prędkość łódki $v_2$, izolujemy wyraz z $v_2$ po jednej stronie równości.'
+  - label: 'Krok 2 – Wyznaczenie prędkości odrzutu łódki'
+    eq: '120\text{ kg} \cdot v_2 = -120\,\frac{\text{kg}\cdot\text{m}}{\text{s}}'
+    op: 'Dzielimy obie strony przez masę łódki $120\text{ kg}$'
+    why: 'Kilogramy skracają się w liczniku i mianowniku, więc wynik wyjdzie w $\text{m/s}$.'
+  - eq: 'v_2 = \frac{-120\,\frac{\text{kg}\cdot\text{m}}{\text{s}}}{120\text{ kg}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Znak minus wskazuje ruch przeciwny do zwrotu skoku na pomost.'
+  - eq: 'v_2 = -1\text{ m/s}'
+result: 'Znak minus potwierdza, że łódka odpłynie w **przeciwną stronę** (od pomostu) z prędkością o wartości $1\text{ m/s}$ – dwukrotnie mniejszą niż prędkość skoku, bo łódka jest dwukrotnie cięższa. Dlatego wyskakując z lekkiego kajaka, łatwo wpaść do wody: lekki kajak ucieka spod stóp bardzo szybko!'
+```
 
 ## Poćwicz obliczenia z pędem i odrzutem
 
@@ -203,14 +295,71 @@ Znak minus potwierdza, że łódka odpłynie w **przeciwną stronę** (od pomost
 title: 'Zadanie 1: Pułapka ze znakiem – odbicie piłki od ściany'
 prompt: 'Piłka o masie $m = 0{,}5\text{ kg}$ leci poziomo w prawo z prędkością $10\text{ m/s}$, uderza prostopadle w mur i odbija się dokładnie w lewo z prędkością $8\text{ m/s}$. Oblicz wartość zmiany pędu piłki $\lvert \Delta p \rvert$.'
 hint: 'Uwaga na znaki wektorów! Jeśli prędkość w prawo zapiszesz jako $+10\text{ m/s}$, to prędkość po odbiciu w lewo wynosi $-8\text{ m/s}$. Zmiana pędu to $\Delta p = p_2 - p_1$.'
-answer: 'Pęd przed uderzeniem (w prawo): $p_1 = 0{,}5\text{ kg} \cdot (+10\text{ m/s}) = +5\,\frac{\text{kg}\cdot\text{m}}{\text{s}}$. Pęd po odbiciu (w lewo): $p_2 = 0{,}5\text{ kg} \cdot (-8\text{ m/s}) = -4\,\frac{\text{kg}\cdot\text{m}}{\text{s}}$. Zmiana pędu wynosi $\Delta p = p_2 - p_1 = (-4) - (+5) = -9\,\frac{\text{kg}\cdot\text{m}}{\text{s}}$. Wartość zmiany pędu to aż $9\,\frac{\text{kg}\cdot\text{m}}{\text{s}}$ (ściana najpierw wyhamowała piłkę z $+5$ do $0$, a potem jeszcze rozpędziła ją do $-4$ w drugą stronę!).'
+steps:
+  - label: 'Krok 1 – Pęd przed uderzeniem (zwrot w prawo = +)'
+    eq: 'p_1 = m \cdot v_1'
+    op: 'Podstawiamy $m = 0{,}5\text{ kg}$ oraz $v_1 = +10\text{ m/s}$'
+    why: 'Przyjmujemy oś skierowaną w prawo; symbol $p$ oznacza pęd (od łac. *petere* / *impetus*), a jednostką jest $\frac{\text{kg}\cdot\text{m}}{\text{s}}$.'
+  - eq: 'p_1 = 0{,}5\text{ kg} \cdot (+10\text{ m/s})'
+    op: 'Wykonujemy mnożenie'
+    why: 'Wyznaczamy pęd początkowy piłki skierowany w stronę ściany.'
+  - eq: 'p_1 = +5\,\frac{\text{kg}\cdot\text{m}}{\text{s}}'
+    op: 'Obliczamy pęd piłki po odbiciu w lewo'
+    why: 'Po odbiciu wektor prędkości zmienia zwrot na przeciwny, więc $v_2$ musi mieć znak minus.'
+  - label: 'Krok 2 – Pęd po odbiciu (zwrot w lewo = −)'
+    eq: 'p_2 = m \cdot v_2'
+    op: 'Podstawiamy $m = 0{,}5\text{ kg}$ oraz $v_2 = -8\text{ m/s}$'
+    why: 'Pominięcie znaku minus przy $v_2$ to najczęstsza pułapka w zadaniach ze zderzeniem sprężystym o ścianę!'
+  - eq: 'p_2 = 0{,}5\text{ kg} \cdot (-8\text{ m/s})'
+    op: 'Wykonujemy mnożenie'
+    why: 'Otrzymujemy pęd końcowy piłki po odbiciu.'
+  - eq: 'p_2 = -4\,\frac{\text{kg}\cdot\text{m}}{\text{s}}'
+    op: 'Obliczamy zmianę pędu $\Delta p = p_2 - p_1$'
+    why: 'Zmiana dowolnej wielkości fizycznej to zawsze wartość końcowa minus wartość początkowa.'
+  - label: 'Krok 3 – Zmiana pędu i jej wartość bezwzględna'
+    eq: '\Delta p = p_2 - p_1'
+    op: 'Podstawiamy $p_2 = -4\,\frac{\text{kg}\cdot\text{m}}{\text{s}}$ oraz $p_1 = +5\,\frac{\text{kg}\cdot\text{m}}{\text{s}}$'
+    why: 'Odejmujemy pęd początkowy od ujemnego pędu końcowego.'
+  - eq: '\Delta p = -4\,\frac{\text{kg}\cdot\text{m}}{\text{s}} - 5\,\frac{\text{kg}\cdot\text{m}}{\text{s}}'
+    op: 'Wykonujemy odejmowanie'
+    why: 'Ściana najpierw wyhamowała piłkę z $+5$ do $0$, a potem jeszcze rozpędziła ją do $-4$ w przeciwną stronę.'
+  - eq: '\Delta p = -9\,\frac{\text{kg}\cdot\text{m}}{\text{s}}'
+    op: 'Bierzemy wartość bezwzględną $\lvert \Delta p \rvert$'
+    why: 'Zadanie pyta o samą wartość zmiany pędu (bez znaku oznaczającego kierunek).'
+  - eq: '\lvert \Delta p \rvert = 9\,\frac{\text{kg}\cdot\text{m}}{\text{s}}'
+result: 'Wartość zmiany pędu piłki wynosi aż $\lvert \Delta p \rvert = 9\,\frac{\text{kg}\cdot\text{m}}{\text{s}}$, ponieważ ściana najpierw zatrzymała piłkę, a następnie nadała jej pęd w przeciwną stronę.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Rzut piłką lekarską na deskorolce'
 prompt: 'Stoisz nieruchomo na gładkiej deskorolce (Twoja łączna masa z deskorolką wynosi $m_1 = 55\text{ kg}$), trzymając ciężką piłkę lekarską o masie $m_2 = 5\text{ kg}$. Rzucasz piłkę poziomo do przodu z prędkością $v_2 = 11\text{ m/s}$. Z jaką prędkością odjedziesz na deskorolce do tyłu (pomijamy opory toczenia)?'
 hint: 'Początkowy pęd całego układu (osoba + deskorolka + piłka) wynosi zero. Zastosuj zasadę zachowania pędu.'
-answer: 'Przed rzutem $p_{\text{przed}} = 0$. Po rzucie pęd piłki w przód wynosi $p_2 = 5\text{ kg} \cdot 11\text{ m/s} = 55\,\frac{\text{kg}\cdot\text{m}}{\text{s}}$. Aby całkowity pęd pozostał równy zeru, pęd osoby na deskorolce musi wynosić $p_1 = -55\,\frac{\text{kg}\cdot\text{m}}{\text{s}}$. Stąd $v_1 = \frac{-55}{55}\text{ m/s} = -1\text{ m/s}$, czyli odjedziesz do tyłu z prędkością $1\text{ m/s}$.'
+steps:
+  - label: 'Krok 1 – Pęd piłki po rzucie (zwrot w przód = +)'
+    eq: 'p_2 = m_2 \cdot v_2'
+    op: 'Podstawiamy masę piłki $m_2 = 5\text{ kg}$ i prędkość $v_2 = +11\text{ m/s}$'
+    why: 'Kierunek rzutu piłki przyjmujemy jako dodatni; pęd to iloczyn masy $m$ (ang. *mass*) i prędkości $v$ (ang. *velocity*).'
+  - eq: 'p_2 = 5\text{ kg} \cdot 11\text{ m/s}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Wyznaczamy pęd uniesiony przez piłkę do przodu.'
+  - eq: 'p_2 = +55\,\frac{\text{kg}\cdot\text{m}}{\text{s}}'
+    op: 'Stosujemy zasadę zachowania pędu dla układu początkowo spoczywającego'
+    why: 'Przed rzutem układ był w spoczynku ($p_{\text{przed}} = 0$), więc bez oporów toczenia suma pędów po rzucie nadal musi wynosić zero.'
+  - label: 'Krok 2 – Prędkość odrzutu na deskorolce'
+    eq: 'p_1 + p_2 = 0'
+    op: 'Przenosimy $p_2$ na prawą stronę i podstawiamy $p_1 = m_1 v_1$'
+    why: 'Osoba na deskorolce musi zyskać pęd o tej samej wartości co piłka, lecz przeciwnym zwrocie.'
+  - eq: 'm_1 \cdot v_1 = -p_2'
+    op: 'Podstawiamy $m_1 = 55\text{ kg}$ oraz $p_2 = 55\,\frac{\text{kg}\cdot\text{m}}{\text{s}}$'
+    why: 'Wykorzystujemy łączną masę osoby wraz z deskorolką.'
+  - eq: '55\text{ kg} \cdot v_1 = -55\,\frac{\text{kg}\cdot\text{m}}{\text{s}}'
+    op: 'Dzielimy obie strony przez $55\text{ kg}$'
+    why: 'Kilogramy skracają się, dając szukaną prędkość $v_1$ w $\text{m/s}$.'
+  - eq: 'v_1 = \frac{-55\,\frac{\text{kg}\cdot\text{m}}{\text{s}}}{55\text{ kg}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Znak minus potwierdza odrzut do tyłu.'
+  - eq: 'v_1 = -1\text{ m/s}'
+result: 'Odjedziesz na deskorolce do tyłu (znak minus) z prędkością o wartości $1\text{ m/s}$.'
 ```
 
 ```flashcards
@@ -256,7 +405,26 @@ questions:
         feedback: 'Podziel początkowy pęd $20\,\frac{\text{kg}\cdot\text{m}}{\text{s}}$ przez sumę obu mas ($4\text{ kg} + 6\text{ kg} = 10\text{ kg}$), a nie przez samą masę $6\text{ kg}$.'
       - text: '$0\text{ m/s}$'
         feedback: 'Gdyby wózki stanęły, początkowy pęd $20\,\frac{\text{kg}\cdot\text{m}}{\text{s}}$ po prostu by zniknął – łamiąc zasadę zachowania pędu!'
-    explanation: 'Pęd przed zderzeniem wynosi $4\text{ kg} \cdot 5\text{ m/s} = 20\,\frac{\text{kg}\cdot\text{m}}{\text{s}}$. Łączna masa po sczepieniu to $4\text{ kg} + 6\text{ kg} = 10\text{ kg}$, więc $v = \frac{20}{10}\text{ m/s} = 2\text{ m/s}$.'
+    explanation: |
+      Najpierw obliczamy pęd układu przed zderzeniem ($p_{\text{przed}} = m_1 v_1$):
+
+      $$
+      p_{\text{przed}} = 4\text{ kg} \cdot 5\text{ m/s}
+      $$
+
+      $$
+      p_{\text{przed}} = 20\,\frac{\text{kg}\cdot\text{m}}{\text{s}}
+      $$
+
+      Łączna masa sczepionych wózków wynosi $m_1 + m_2 = 10\text{ kg}$. Z zasady zachowania pędu wyznaczamy wspólną prędkość:
+
+      $$
+      v = \frac{20\,\frac{\text{kg}\cdot\text{m}}{\text{s}}}{10\text{ kg}}
+      $$
+
+      $$
+      v = 2\text{ m/s}
+      $$
   - question: 'Dwa identyczne samochody o równej masie jadą dokładnie naprzeciw siebie z taką samą szybkością $15\text{ m/s}$. Co jest prawdą o ich łącznym pędzie i łącznej energii kinetycznej przed zderzeniem?'
     options:
       - text: 'Łączny pęd układu wynosi zero, natomiast łączna energia kinetyczna jest duża i dodatnia.'

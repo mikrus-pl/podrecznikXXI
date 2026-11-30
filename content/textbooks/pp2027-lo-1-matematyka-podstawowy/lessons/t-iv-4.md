@@ -22,7 +22,7 @@ W tej lekcji poznasz komplet najważniejszych własności okręgu i koła: od k�
 ```callout
 kind: wskazowka
 title: Chcesz odświeżyć pierwiastki, symbol prostopadłości albo wartość bezwzględną?
-text: 'W zadaniach o okręgach będziemy korzystać z liczby $\pi$, pierwiastków $\sqrt{2}$ i $\sqrt{3}$ oraz z odległości między promieniami zapisywanej jako $|r_1 - r_2|$. W razie potrzeby zajrzyj na minutę do lekcji [Potęgi, pierwiastki i łączenie wszystkiego w jednym wzorze](/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki) lub [Dziwne znaki i litery we wzorach: słownik języka matematyki](/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory).'
+text: 'W zadaniach o okręgach będziemy korzystać z liczby $\pi$, pierwiastków $\sqrt{2}$ i $\sqrt{3}$ oraz z odległości między promieniami zapisywanej jako $\lvert r_1 - r_2 \rvert$. W razie potrzeby zajrzyj na minutę do lekcji [Potęgi, pierwiastki i łączenie wszystkiego w jednym wzorze](/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki) lub [Dziwne znaki i litery we wzorach: słownik języka matematyki](/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory).'
 ```
 
 ## Kąt środkowy i kąt wpisany oparte na tym samym łuku
@@ -143,9 +143,11 @@ Wyobraź sobie koło samochodu jadącego po płaskiej drodze. Okrąg koła dotyk
 
 1. **Prostopadłość do promienia:** styczna jest zawsze **prostopadła do promienia** poprowadzonego do punktu styczności ($OA \perp k$, czyli $\angle OAP = 90^\circ$). Dzięki temu między środkiem okręgu $O$, punktem styczności $A$ i dowolnym punktem $P$ na stycznej zawsze tworzy się **trójkąt prostokątny**!
 2. **Twierdzenie o równych odcinkach stycznych:** jeśli z punktu $P$ leżącego na zewnątrz okręgu poprowadzisz dwie styczne dotykające okręgu w punktach $A$ i $B$, to odcinki tych stycznych są równej długości:
+
    $$
-   |PA| = |PB|
+   \lvert PA \rvert = \lvert PB \rvert
    $$
+
    Co więcej, półprosta $PO$ dzieli kąt $\angle APB$ na dwie równe połowy (jest jego dwusieczną), ponieważ trójkąty prostokątne $\triangle OAP$ i $\triangle OBP$ są przystające (mają wspólną przeciwprostokątną $OP$ i równe przyprostokątne będące promieniami $r$).
 
 ## Okręgi wpisane i opisane na wielokątach
@@ -163,7 +165,7 @@ Dla czterech najważniejszych figur geometrycznych promienie $r$ i $R$ wynikają
 | figura (bok $a$) | promień okręgu wpisanego $r$ | promień okręgu opisanego $R$ | jak to zapamiętać bez wkuwania? |
 |---|---|---|---|
 | **trójkąt prostokątny** (boki $a, b, c$) | $r = \frac{a + b - c}{2}$ | $R = \frac{c}{2}$ | przeciwprostokątna $c$ jest średnicą okręgu opisanego! |
-| **trójkąt równoboczny** ($h = \frac{a\sqrt{3}}{2}$) | $r = \frac{1}{3}h = \frac{a\sqrt{3}}{6}$ | $R = \frac{2}{3}h = \frac{a\sqrt{3}}{3}$ | środek dzieli wysokość w stosunku $2 : 1$ od wierzchołka |
+| **trójkąt równoboczny** ($h = \frac{a\sqrt{3}}{2}$) | $r = \frac{a\sqrt{3}}{6}$ (czyli $\frac{1}{3}h$) | $R = \frac{a\sqrt{3}}{3}$ (czyli $\frac{2}{3}h$) | środek dzieli wysokość w stosunku $2 : 1$ od wierzchołka |
 | **kwadrat** | $r = \frac{a}{2}$ | $R = \frac{a\sqrt{2}}{2}$ | $r$ to połowa boku, $R$ to połowa przekątnej $a\sqrt{2}$ |
 | **sześciokąt foremny** | $r = \frac{a\sqrt{3}}{2}$ | $R = a$ | dzieli się na $6$ trójkątów równobocznych o boku $a$ ($r$ to wysokość takiego trójkąta!) |
 
@@ -220,12 +222,39 @@ Cały okrąg o promieniu $r$ ma długość $L = 2\pi r$, a całe koło ma pole $
 ```callout
 kind: definicja
 title: Długość łuku i pole wycinka koła
-text: 'Dla kąta środkowego o mierze $\alpha$ (w stopniach) w kole o promieniu $r$: **długość łuku okręgu** wynosi $l = \frac{\alpha}{360^\circ} \cdot 2\pi r$, a **pole wycinka koła** wynosi $P_w = \frac{\alpha}{360^\circ} \cdot \pi r^2$.'
+text: |
+  Dla kąta środkowego o mierze $\alpha$ (w stopniach) w kole o promieniu $r$:
+
+  **Długość łuku okręgu:**
+
+  $$
+  l = \frac{\alpha}{360^\circ} \cdot 2\pi r
+  $$
+
+  **Pole wycinka koła:**
+
+  $$
+  P_w = \frac{\alpha}{360^\circ} \cdot \pi r^2
+  $$
 ```
 
-Zobacz, jak błyskawicznie działa ten wzór: dla kąta $\alpha = 60^\circ$ mamy ułamek $\frac{60^\circ}{360^\circ} = \frac{1}{6}$, więc w kole o promieniu $r = 6\ \text{cm}$:
-- długość łuku to $\frac{1}{6} \cdot 2\pi \cdot 6 = 2\pi\ \text{cm} \approx 6{,}28\ \text{cm}$,
-- pole wycinka to $\frac{1}{6} \cdot \pi \cdot 6^2 = 6\pi\ \text{cm}^2 \approx 18{,}85\ \text{cm}^2$.
+```derivation
+title: 'Przykład – Długość łuku i pole wycinka dla α = 60° i r = 6 cm'
+steps:
+  - label: 'Krok 1 – Jaką częścią koła jest wycinek?'
+    eq: '\frac{\alpha}{360^\circ} = \frac{60^\circ}{360^\circ} = \frac{1}{6}'
+    op: 'Obliczamy długość łuku jako $\frac{1}{6}$ obwodu okręgu $2\pi r$'
+    why: 'Wycinek o kącie $60^\circ$ to dokładnie szósta część całego koła, więc jego łuk ma $\frac{1}{6}$ długości całego okręgu.'
+  - label: 'Krok 2 – Długość łuku okręgu'
+    eq: 'l = \frac{1}{6} \cdot 2\pi \cdot 6 = 2\pi\ \text{cm}'
+    note: 'W przybliżeniu dziesiętnym: $l \approx 6{,}28\ \text{cm}$.'
+    op: 'Obliczamy pole wycinka jako $\frac{1}{6}$ pola koła $\pi r^2$'
+    why: 'Używamy tej samej części $\frac{1}{6}$, tym razem dla pola koła $\pi \cdot 6^2$.'
+  - label: 'Krok 3 – Pole wycinka koła'
+    eq: 'P_w = \frac{1}{6} \cdot \pi \cdot 6^2 = 6\pi\ \text{cm}^2'
+    note: 'W przybliżeniu dziesiętnym: $P_w \approx 18{,}85\ \text{cm}^2$.'
+result: 'Łuk ma długość **$2\pi\ \text{cm} \approx 6{,}28\ \text{cm}$**, a wycinek ma pole **$6\pi\ \text{cm}^2 \approx 18{,}85\ \text{cm}^2$**.'
+```
 
 ## Wzajemne położenie prostej i okręgu oraz dwóch okręgów
 
@@ -341,7 +370,7 @@ A co z **dwoma okręgami** o promieniach $r_1$ i $r_2$, których środki są odd
 ```callout
 kind: zapamietaj
 title: Prosta oś dla dwóch okręgów
-text: 'Jeśli masz dwa okręgi o promieniach $r_1 = 7$ i $r_2 = 3$, oblicz w głowie dwie liczby graniczne: różnicę $|7 - 3| = \mathbf{4}$ i sumę $7 + 3 = \mathbf{10}$. Gdy odległość środków $d$ wynosi dokładnie $4$ lub $10$, okręgi są styczne (wewnętrznie lub zewnętrznie). Między $4$ a $10$ – przecinają się. Poniżej $4$ – jeden siedzi w drugim. Powyżej $10$ – leżą zupełnie osobno!'
+text: 'Jeśli masz dwa okręgi o promieniach $r_1 = 7$ i $r_2 = 3$, oblicz w głowie dwie liczby graniczne: różnicę $\lvert 7 - 3 \rvert = \mathbf{4}$ i sumę $7 + 3 = \mathbf{10}$. Gdy odległość środków $d$ wynosi dokładnie $4$ lub $10$, okręgi są styczne (wewnętrznie lub zewnętrznie). Między $4$ a $10$ – przecinają się. Poniżej $4$ – jeden siedzi w drugim. Powyżej $10$ – leżą zupełnie osobno!'
 ```
 
 ## Ćwiczenia praktyczne
@@ -360,21 +389,67 @@ pairs:
 title: 'Zadanie 1: Kąt wpisany, średnica i styczna'
 prompt: 'Punkty $A, B, C$ leżą na okręgu o środku $O$, przy czym odcinek $AB$ jest średnicą tego okręgu. Kąt $\angle BAC$ ma miarę $34^\circ$. Oblicz miary kątów $\angle ACB$, $\angle ABC$ oraz kąta środkowego $\angle BOC$.'
 hint: 'Kąt $\angle ACB$ jest oparty na średnicy $AB$, więc ma $90^\circ$! Z sumy kątów w trójkącie policzysz $\angle ABC$, a kąt środkowy $\angle BOC$ jest oparty na tym samym łuku $BC$ co kąt wpisany $\angle BAC$.'
-answer: '1. Kąt $\angle ACB$ jest wpisany i oparty na średnicy $AB$, więc **$\angle ACB = 90^\circ$**. 2. W trójkącie prostokątnym $ABC$ mamy $\angle ABC = 180^\circ - 90^\circ - 34^\circ = \mathbf{56^\circ}$. 3. Kąt środkowy $\angle BOC$ i kąt wpisany $\angle BAC$ są oparte na tym samym łuku $BC$, więc **$\angle BOC = 2 \cdot 34^\circ = 68^\circ$**.'
+steps:
+  - label: 'Krok 1 – Kąt wpisany oparty na średnicy'
+    text: 'Kąt $\angle ACB$ jest kątem wpisanym opartym na średnicy $AB$ (półokręgu), więc jest kątem prostym:'
+    eq: '\angle ACB = 90^\circ'
+    op: 'Korzystamy z sumy kątów w trójkącie $ABC$ ($180^\circ$)'
+    why: 'Znamy już dwa kąty trójkąta ($\angle ACB = 90^\circ$ oraz $\angle BAC = 34^\circ$), więc łatwo wyznaczymy trzeci.'
+  - label: 'Krok 2 – Trzeci kąt trójkąta $ABC$'
+    eq: '\angle ABC = 180^\circ - 90^\circ - 34^\circ = 56^\circ'
+    op: 'Stosujemy twierdzenie o kącie środkowym i wpisanym na łuku $BC$'
+    why: 'Kąt środkowy $\angle BOC$ oraz kąt wpisany $\angle BAC$ są oparte na tym samym łuku $BC$, więc kąt środkowy jest dwa razy większy.'
+  - label: 'Krok 3 – Kąt środkowy $\angle BOC$'
+    eq: '\angle BOC = 2 \cdot 34^\circ = 68^\circ'
+result: 'Szukane miary kątów wynoszą: **$\angle ACB = 90^\circ$**, **$\angle ABC = 56^\circ$** oraz **$\angle BOC = 68^\circ$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Odcinek stycznej i twierdzenie Pitagorasa'
-prompt: 'Punkt $P$ leży w odległości $13\ \text{cm}$ od środka okręgu o promieniu $r = 5\ \text{cm}$. Z punktu $P$ poprowadzono dwie styczne do okręgu w punktach $A$ i $B$. Oblicz długość odcinków stycznych $|PA|$ i $|PB|$.'
-hint: 'Promień $OA$ jest prostopadły do stycznej $PA$, więc trójkąt $OAP$ jest prostokątny z przeciwprostokątną $OP = 13\ \text{cm}$.'
-answer: 'W trójkącie prostokątnym $OAP$ przeciwprostokątna ma długość $|OP| = 13\ \text{cm}$, a przyprostokątna $|OA| = 5\ \text{cm}$. Z twierdzenia Pitagorasa: $|PA|^2 + 5^2 = 13^2 \implies |PA|^2 = 169 - 25 = 144 \implies |PA| = 12\ \text{cm}$. Z twierdzenia o równych odcinkach stycznych mamy również **$|PB| = 12\ \text{cm}$**.'
+prompt: 'Punkt $P$ leży w odległości $13\ \text{cm}$ od środka okręgu o promieniu $r = 5\ \text{cm}$. Z punktu $P$ poprowadzono dwie styczne do okręgu w punktach $A$ i $B$. Oblicz długość odcinków stycznych $\lvert PA \rvert$ i $\lvert PB \rvert$.'
+hint: 'Promień $OA$ jest prostopadły do stycznej $PA$, więc trójkąt $OAP$ jest prostokątny z przeciwprostokątną $\lvert OP \rvert = 13\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Twierdzenie Pitagorasa w trójkącie prostokątnym $OAP$'
+    text: 'Promień $OA$ jest prostopadły do stycznej $PA$, więc $\lvert OP \rvert = 13\ \text{cm}$ to przeciwprostokątna, a $\lvert OA \rvert = 5\ \text{cm}$ to przyprostokątna:'
+    eq: '\lvert PA \rvert^2 + 5^2 = 13^2'
+    op: 'Obliczamy kwadraty i odejmujemy $25$ od obu stron'
+    why: 'Wyznaczamy nieznany kwadrat przyprostokątnej $\lvert PA \rvert^2$.'
+  - eq: '\lvert PA \rvert^2 = 169 - 25 = 144'
+    op: 'Wyciągamy pierwiastek kwadratowy (długość odcinka jest dodatnia)'
+    why: 'Odcinek ma dodatnią długość, więc bierzemy dodatni pierwiastek z $144$.'
+  - label: 'Krok 2 – Długości obu odcinków stycznych'
+    eq: '\lvert PA \rvert = \sqrt{144} = 12\ \text{cm}'
+    op: 'Korzystamy z twierdzenia o równych odcinkach stycznych'
+    why: 'Dwie styczne poprowadzone z jednego punktu $P$ poza okręgiem zawsze wyznaczają równe odcinki do punktów styczności.'
+  - eq: '\lvert PB \rvert = \lvert PA \rvert = 12\ \text{cm}'
+result: 'Oba odcinki stycznych mają tę samą długość: **$\lvert PA \rvert = 12\ \text{cm}$** oraz **$\lvert PB \rvert = 12\ \text{cm}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Wycinamy kawałek pizzy – łuk i pole wycinka'
 prompt: 'Pizza ma średnicę $36\ \text{cm}$ i została pokrojona na $8$ równych kawałków. Oblicz kąt środkowy jednego kawałka, długość jego brzegu (łuku) oraz jego pole powierzchni (wynik zostaw z liczbą $\pi$).'
 hint: 'Uwaga na pułapkę: średnica to $36\ \text{cm}$, więc promień wynosi połowę tej liczby, czyli $r = 18\ \text{cm}$!'
-answer: 'Promień pizzy to $r = \frac{36}{2} = 18\ \text{cm}$. Jeden kawałek to $\frac{1}{8}$ całego koła, więc jego kąt środkowy to $\alpha = \frac{360^\circ}{8} = \mathbf{45^\circ}$. Długość łuku: $l = \frac{1}{8} \cdot 2\pi \cdot 18 = \frac{36\pi}{8} = \mathbf{4{,}5\pi\ \text{cm}}$. Pole wycinka: $P_w = \frac{1}{8} \cdot \pi \cdot 18^2 = \frac{324\pi}{8} = \mathbf{40{,}5\pi\ \text{cm}^2}$.'
+steps:
+  - label: 'Krok 1 – Promień pizzy i kąt środkowy kawałka'
+    eq: 'r = \frac{36}{2} = 18\ \text{cm}'
+    op: 'Dzielimy pełny kąt $360^\circ$ przez $8$ równych kawałków'
+    why: 'Każdy z ośmiu jednakowych kawałków stanowi dokładnie $\frac{1}{8}$ całego koła.'
+  - eq: '\alpha = \frac{360^\circ}{8} = 45^\circ'
+    op: 'Obliczamy długość łuku jako $\frac{1}{8}$ obwodu okręgu $2\pi r$'
+    why: 'Ułamek $\frac{45^\circ}{360^\circ} = \frac{1}{8}$ mnożymy przez obwód koła dla $r = 18\ \text{cm}$.'
+  - label: 'Krok 2 – Długość brzegu (łuku)'
+    eq: 'l = \frac{1}{8} \cdot 2\pi \cdot 18'
+    op: 'Mnożymy w liczniku ($2 \cdot 18 = 36$) i dzielimy przez $8$'
+    why: 'Zostawiamy w wyniku dokładną liczbę $\pi$, zgodnie z treścią zadania.'
+  - eq: 'l = \frac{36\pi}{8} = 4{,}5\pi\ \text{cm}'
+    op: 'Obliczamy pole wycinka jako $\frac{1}{8}$ pola całego koła $\pi r^2$'
+    why: 'Podstawiamy $r = 18\ \text{cm}$ do wzoru $P_w = \frac{1}{8} \cdot \pi r^2$, pamiętając że $18^2 = 324$.'
+  - label: 'Krok 3 – Pole jednego kawałka (wycinka)'
+    eq: 'P_w = \frac{1}{8} \cdot \pi \cdot 18^2'
+    op: 'Obliczamy $18^2 = 324$ i dzielimy przez $8$'
+    why: 'Dzielenie $324 : 8$ daje dokładny ułamek dziesiętny $40{,}5$.'
+  - eq: 'P_w = \frac{324\pi}{8} = 40{,}5\pi\ \text{cm}^2'
+result: 'Jeden kawałek ma kąt środkowy **$45^\circ$**, brzeg o długości **$4{,}5\pi\ \text{cm}$** i pole **$40{,}5\pi\ \text{cm}^2$**.'
 ```
 
 ```flashcards
@@ -383,7 +458,7 @@ cards:
   - { front: 'Gdzie leży środek okręgu opisanego, a gdzie wpisanego w trójkąt?', back: 'Opisanego – na przecięciu **symetralnych boków**. Wpisanego – na przecięciu **dwusiecznych kątów**.' }
   - { front: 'Jaki kąt tworzy styczna z promieniem poprowadzonym do punktu styczności?', back: 'Zawsze kąt prosty **$90^\circ$**.' }
   - { front: 'Ile wynoszą promienie $r$ i $R$ w kwadracie o boku $a$?', back: 'Wpisany $r = \frac{a}{2}$, opisany $R = \frac{a\sqrt{2}}{2}$.' }
-  - { front: 'Kiedy dwa okręgi o promieniach $r_1, r_2$ i odległości środków $d$ przecinają się w dwóch punktach?', back: 'Gdy zachodzi warunek $|r_1 - r_2| < d < r_1 + r_2$.' }
+  - { front: 'Kiedy dwa okręgi o promieniach $r_1, r_2$ i odległości środków $d$ przecinają się w dwóch punktach?', back: 'Gdy zachodzi warunek $\lvert r_1 - r_2 \rvert < d < r_1 + r_2$.' }
 ```
 
 ## Sprawdź się
@@ -396,7 +471,7 @@ questions:
       - text: '$42^\circ$'
         correct: true
       - text: '$63^\circ$'
-        feedback: 'Jeśli kąt wpisany to $\alpha$, to kąt środkowy wynosi $2\alpha$. Razem $\alpha + 2\alpha = 3\alpha = 126^\circ$, więc $\alpha = 42^\circ$!'
+        feedback: 'Jeśli kąt wpisany to $\alpha$, to kąt środkowy wynosi $2\alpha$. Ich suma daje równanie $3\alpha = 126^\circ$, skąd $\alpha = 42^\circ$!'
       - text: '$84^\circ$'
         feedback: '$84^\circ$ to miara kąta *środkowego*, a pytanie dotyczy kąta wpisanego.'
   - question: 'Dwa okręgi mają promienie $r_1 = 8\ \text{cm}$ i $r_2 = 3\ \text{cm}$, a odległość między ich środkami wynosi $d = 5\ \text{cm}$. Jakie jest ich wzajemne położenie?'
@@ -404,7 +479,7 @@ questions:
       - text: 'Są styczne wewnętrznie.'
         correct: true
       - text: 'Są styczne zewnętrznie.'
-        feedback: 'Styczność zewnętrzna wymagałaby $d = r_1 + r_2 = 11\ \text{cm}$. Tutaj $d = 5 = |8 - 3|$, czyli styczność wewnętrzna.'
+        feedback: 'Styczność zewnętrzna wymagałaby $d = 11\ \text{cm}$ (suma promieni). Tutaj odległość $d = 5\ \text{cm}$ jest równa różnicy $\lvert 8 - 3 \rvert = 5\ \text{cm}$, czyli okręgi są styczne wewnętrznie.'
       - text: 'Przecinają się w dwóch punktach.'
         feedback: 'Do przecinania potrzeba $5 < d < 11$. Gdy $d$ jest dokładnie równe $5$, okręgi dotykają się w jednym punkcie (od wewnątrz).'
       - text: 'Są rozłączne wewnętrznie.'
@@ -414,7 +489,7 @@ questions:
       - text: '$8\pi\ \text{cm}$'
         correct: true
       - text: '$48\pi\ \text{cm}$'
-        feedback: '$48\pi\ \text{cm}^2$ to *pole wycinka* koła ($\frac{1}{3} \cdot \pi \cdot 12^2$). Długość łuku liczymy z obwodu: $\frac{120^\circ}{360^\circ} \cdot 2\pi \cdot 12 = \frac{1}{3} \cdot 24\pi = 8\pi\ \text{cm}$.'
+        feedback: '$48\pi\ \text{cm}^2$ to *pole wycinka* koła. Długość łuku to $\frac{1}{3}$ obwodu okręgu ($24\pi\ \text{cm}$), czyli $8\pi\ \text{cm}$.'
       - text: '$4\pi\ \text{cm}$'
         feedback: 'Pamiętaj o dwójce we wzorze na obwód okręgu: $2\pi r = 24\pi$, a $\frac{1}{3} \cdot 24\pi = 8\pi$.'
   - question: 'Trójkąt prostokątny ma przyprostokątne długości $6\ \text{cm}$ i $8\ \text{cm}$. Ile wynosi promień okręgu opisanego na tym trójkącie?'
@@ -422,23 +497,23 @@ questions:
       - text: '$5\ \text{cm}$'
         correct: true
       - text: '$10\ \text{cm}$'
-        feedback: 'Przeciwprostokątna $c = \sqrt{6^2 + 8^2} = 10\ \text{cm}$ jest **średnicą** okręgu opisanego. Promień to jej połowa: $R = 5\ \text{cm}$!'
+        feedback: 'Z twierdzenia Pitagorasa przeciwprostokątna wynosi $10\ \text{cm}$ i jest **średnicą** okręgu opisanego. Promień to jej połowa: $R = 5\ \text{cm}$!'
       - text: '$2\ \text{cm}$'
-        feedback: '$r = \frac{6 + 8 - 10}{2} = 2\ \text{cm}$ to promień okręgu *wpisanego*, a pytanie dotyczy okręgu opisanego.'
+        feedback: 'Ze wzoru $r = \frac{a + b - c}{2}$ otrzymujemy $2\ \text{cm}$ – to promień okręgu *wpisanego*, a pytanie dotyczy okręgu opisanego.'
   - question: 'Ile wynosi promień okręgu wpisanego w sześciokąt foremny o boku $a = 6\ \text{cm}$?'
     options:
       - text: '$3\sqrt{3}\ \text{cm}$'
         correct: true
       - text: '$6\ \text{cm}$'
-        feedback: '$R = a = 6\ \text{cm}$ to promień okręgu *opisanego*. Promień wpisany to wysokość jednego z sześciu trójkątów równobocznych: $r = \frac{a\sqrt{3}}{2} = 3\sqrt{3}\ \text{cm}$.'
+        feedback: '$6\ \text{cm}$ to promień okręgu *opisanego* ($R = a$). Promień wpisany to wysokość trójkąta równobocznego o boku $6\ \text{cm}$, czyli $\frac{6\sqrt{3}}{2} = 3\sqrt{3}\ \text{cm}$.'
       - text: '$3\ \text{cm}$'
-        feedback: '$r = \frac{a}{2}$ działa dla kwadratu, natomiast w sześciokącie foremnym promień wpisany wynosi $r = \frac{a\sqrt{3}}{2} = 3\sqrt{3}\ \text{cm}$.'
+        feedback: '$r = \frac{a}{2}$ działa dla kwadratu, natomiast w sześciokącie foremnym liczymy $r = \frac{a\sqrt{3}}{2}$, co dla $a = 6\ \text{cm}$ daje $3\sqrt{3}\ \text{cm}$.'
 ```
 
 ## Podsumowanie
 
 - **Kąt środkowy** jest dwa razy większy od **kąta wpisanego** opartego na tym samym łuku ($\alpha_{\text{śr}} = 2\alpha_{\text{wp}}$), a kąt wpisany oparty na **średnicy** ma zawsze **$90^\circ$**.
-- **Styczna do okręgu** jest zawsze prostopadła do promienia w punkcie styczności, a odcinki dwóch stycznych poprowadzonych z jednego punktu poza okręgiem są równej długości ($|PA| = |PB|$).
+- **Styczna do okręgu** jest zawsze prostopadła do promienia w punkcie styczności, a odcinki dwóch stycznych poprowadzonych z jednego punktu poza okręgiem są równej długości ($\lvert PA \rvert = \lvert PB \rvert$).
 - Środek okręgu **opisanego** na trójkącie to przecięcie **symetralnych boków**, a **wpisanego** – przecięcie **dwusiecznych kątów**. W trójkącie prostokątnym $R = \frac{c}{2}$, w kwadracie $r = \frac{a}{2}, R = \frac{a\sqrt{2}}{2}$, a w sześciokącie foremnym $R = a, r = \frac{a\sqrt{3}}{2}$.
 - **Długość łuku** ($l = \frac{\alpha}{360^\circ} \cdot 2\pi r$) i **pole wycinka koła** ($P_w = \frac{\alpha}{360^\circ} \cdot \pi r^2$) to po prostu ułamek pełnego obwodu i pola koła.
-- Wzajemne położenie prostej i okręgu zależy od porównania $d$ z $r$, a dwóch okręgów – od porównania odległości środków $d$ z liczbami granicznymi $|r_1 - r_2|$ oraz $r_1 + r_2$.
+- Wzajemne położenie prostej i okręgu zależy od porównania $d$ z $r$, a dwóch okręgów – od porównania odległości środków $d$ z liczbami granicznymi $\lvert r_1 - r_2 \rvert$ oraz $r_1 + r_2$.

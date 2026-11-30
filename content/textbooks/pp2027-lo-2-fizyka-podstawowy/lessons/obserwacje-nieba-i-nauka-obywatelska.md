@@ -142,14 +142,23 @@ done: 'Masz gotowy plan lokalnego projektu!'
 ```reveal
 title: 'Zadanie 1: Ile razy silniej rozprasza się niebieskie światło LED?'
 prompt: 'W parku rozważana jest wymiana lamp: wariant A emituje chłodne światło z silnym maksimum w paśmie niebieskim ($\lambda_1 = 450\text{ nm}$), a wariant B emituje ciepłe światło bursztynowe o dominującej długości fali $\lambda_2 = 600\text{ nm}$. Korzystając z prawa rozpraszania Rayleigha ($I \propto \frac{1}{\lambda^4}$), oblicz, ile razy silniej rozprasza się w czystej atmosferze światło o długości $\lambda_1$ w porównaniu ze światłem o długości $\lambda_2$. Jaką dodatkową zmianę konstrukcyjną opraw warto połączyć z wyborem barwy?'
-hint: 'Zapisz iloraz natężeń światła rozproszonego jako $\frac{I_1}{I_2} = \frac{1/\lambda_1^4}{1/\lambda_2^4} = \left(\frac{\lambda_2}{\lambda_1}\right)^4$. Najpierw uprość ułamek $\frac{600}{450}$!'
-answer: |
-  **1. Obliczenie stosunku rozpraszania Rayleigha:**
-  $\frac{I_1}{I_2} = \left(\frac{\lambda_2}{\lambda_1}\right)^4 = \left(\frac{600\text{ nm}}{450\text{ nm}}\right)^4 = \left(\frac{4}{3}\right)^4 = \frac{256}{81} \approx 3{,}16$.
-  Niebieska składowa światła z chłodnych lamp LED rozprasza się w cząsteczkach powietrza ponad **$3{,}1\text{ razy}$ silniej** (dokładnie ok. $3{,}16\text{ razy}$) niż ciepłe światło bursztynowe!
-
-  **2. Dodatkowa zmiana techniczna:**
-  Równie ważne jak barwa (poniżej $3\,000\text{ K}$) jest zastosowanie **opraw kierunkowych w pełni osłoniętych od góry** (*full cut-off*, $\text{ULOR} = 0\%$) oraz czujników ruchu lub nocnego ściemniania. Dzięki temu fotony oświetlają wyłącznie ścieżkę w parku, a nie atmosferę i korony drzew.
+hint: 'Z odwrotnej proporcjonalności $I \propto \frac{1}{\lambda^4}$ wynika stosunek $\frac{I_1}{I_2} = \left(\frac{\lambda_2}{\lambda_1}\right)^4$. Najpierw uprość ułamek $\frac{600}{450}$!'
+steps:
+  - label: 'Krok 1 – Stosunek natężeń z prawa Rayleigha'
+    eq: '\frac{I_1}{I_2} = \left(\frac{\lambda_2}{\lambda_1}\right)^4'
+    op: 'Podstawiamy długości fal $\lambda_1 = 450\text{ nm}$ i $\lambda_2 = 600\text{ nm}$'
+    why: 'Natężenie światła rozproszonego $I$ (od ang. *intensity*) jest odwrotnie proporcjonalne do czwartej potęgi długości fali $\lambda$ (od ang. *wavelength*), dlatego przy tworzeniu ilorazu $\frac{I_1}{I_2}$ długości fal zamieniają się miejscami.'
+  - eq: '\frac{I_1}{I_2} = \left(\frac{600\text{ nm}}{450\text{ nm}}\right)^4'
+    op: 'Skracamy nanometry i ułamek przez $150$'
+    why: 'Jednostki $\text{nm}$ znoszą się, a skrócenie ułamka $\frac{600}{450}$ do małych liczb $\frac{4}{3}$ znacznie ułatwia podnoszenie do czwartej potęgi.'
+  - eq: '\frac{I_1}{I_2} = \left(\frac{4}{3}\right)^4'
+    op: 'Podnosimy licznik i mianownik do czwartej potęgi'
+    why: 'Obliczamy osobno $4^4 = 256$ oraz $3^4 = 81$.'
+  - eq: '\frac{I_1}{I_2} = \frac{256}{81}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Zapis dziesiętny od razu pokazuje, ile razy silniejsze jest rozpraszanie niebieskiej składowej światła.'
+  - eq: '\frac{I_1}{I_2} \approx 3{,}16'
+result: 'Niebieska składowa światła z chłodnych lamp LED rozprasza się w czystej atmosferze ponad **$3{,}1\text{ razy}$ silniej** (ok. $3{,}16\text{ razy}$) niż ciepłe światło bursztynowe. Równie ważna jak ciepła barwa (poniżej $3\,000\text{ K}$) jest zmiana konstrukcyjna: zastosowanie **opraw kierunkowych w pełni osłoniętych od góry** (*full cut-off*, $\text{ULOR} = 0\%$) oraz czujników ruchu lub nocnego ściemniania, aby fotony oświetlały wyłącznie ścieżkę, a nie atmosferę i korony drzew.'
 ```
 
 ## Część C: Nauka obywatelska – pomóż prawdziwym astrofizykom
@@ -169,15 +178,43 @@ Warto też zwrócić uwagę na obserwacje meteorów raportowane do międzynarodo
 
 ```reveal
 title: 'Zadanie 2: Odkrycie egzoplanety metodą tranzytu (Planet Hunters)'
-prompt: 'Podczas pracy w projekcie Planet Hunters TESS zauważasz na wykresie jasności gwiazdy podobnej do Słońca (o promieniu $R_* = 700\,000\text{ km}$) powtarzający się co kilka dni spadek natężenia światła o dokładnie $1\%$ (czyli $\frac{\Delta I}{I} = 0{,}01$). Względny spadek jasności podczas tranzytu jest równy stosunkowi pola powierzchni ciemnej tarczy planety do pola powierzchni tarczy gwiazdy: $\frac{\Delta I}{I} = \frac{\pi R_p^2}{\pi R_*^2} = \frac{R_p^2}{R_*^2}$. Oblicz promień $R_p$ tej egzoplanety i porównaj go z promieniem Jowisza ($R_J \approx 70\,000\text{ km}$) oraz Ziemi ($R_Z \approx 6\,400\text{ km}$).'
-hint: 'Z równania $\frac{R_p^2}{R_*^2} = 0{,}01$ spierwiastkuj obie strony, aby otrzymać stosunek promieni $\frac{R_p}{R_*}$, a następnie pomnóż przez promień gwiazdy $R_*$.'
-answer: |
-  **1. Wyznaczenie promienia egzoplanety:**
-  Z równania $\frac{R_p^2}{R_*^2} = 0{,}01$ po spierwiastkowaniu obu stron otrzymujemy $\frac{R_p}{R_*} = \sqrt{0{,}01} = 0{,}1$.
-  Stąd promień planety wynosi: $R_p = 0{,}1 \cdot 700\,000\text{ km} = 70\,000\text{ km}$.
+prompt: |
+  Podczas pracy w projekcie Planet Hunters TESS zauważasz na wykresie jasności gwiazdy podobnej do Słońca (o promieniu $R_* = 700\,000\text{ km}$) powtarzający się co kilka dni spadek natężenia światła o dokładnie $1\%$ (czyli $\frac{\Delta I}{I} = 0{,}01$). Względny spadek jasności podczas tranzytu jest równy stosunkowi pola powierzchni ciemnej tarczy planety ($\pi R_p^2$) do pola powierzchni tarczy gwiazdy ($\pi R_*^2$), więc po skróceniu liczby $\pi$:
 
-  **2. Porównanie z planetami Układu Słonecznego:**
-  Odkryta egzoplaneta ma promień niemal identyczny z promieniem **Jowisza** (i około $11$ razy większy niż promień Ziemi). Dla porównania planeta wielkości Ziemi na tle gwiazdy rozmiarów Słońca spowodowałaby spadek jasności zaledwie o $\left(\frac{6\,400}{700\,000}\right)^2 \approx 0{,}000084$, czyli około **$0{,}0084\%$** – ponad sto razy słabszy! Właśnie dlatego gazowe olbrzymy krążące blisko swoich gwiazd najłatwiej wykryć metodą tranzytu.
+  $$
+  \frac{\Delta I}{I} = \frac{R_p^2}{R_*^2}
+  $$
+
+  Oblicz promień $R_p$ tej egzoplanety i porównaj go z promieniem Jowisza ($R_J \approx 70\,000\text{ km}$) oraz Ziemi ($R_Z \approx 6\,400\text{ km}$).
+hint: 'Z równania $\frac{R_p^2}{R_*^2} = 0{,}01$ spierwiastkuj obie strony, aby otrzymać stosunek promieni $\frac{R_p}{R_*}$, a następnie pomnóż przez promień gwiazdy $R_*$.'
+steps:
+  - label: 'Krok 1 – Stosunek promieni z głębokości tranzytu'
+    eq: '\frac{R_p^2}{R_*^2} = 0{,}01'
+    op: 'Wyciągamy pierwiastek kwadratowy z obu stron równania'
+    why: 'Promienie planety $R_p$ i gwiazdy $R_*$ ($R$ od ang. *radius*) są dodatnie, więc pierwiastkowanie daje bezpośrednio stosunek promieni.'
+  - eq: '\frac{R_p}{R_*} = \sqrt{0{,}01}'
+    op: 'Obliczamy wartość pierwiastka'
+    why: 'Ponieważ $0{,}1^2 = 0{,}01$, promień planety stanowi dokładnie $0{,}1$ (czyli $10\%$) promienia gwiazdy.'
+  - eq: '\frac{R_p}{R_*} = 0{,}1'
+    op: 'Mnożymy obie strony przez promień gwiazdy $R_*$'
+    why: 'Wyznaczamy szukany promień egzoplanety $R_p$.'
+  - label: 'Krok 2 – Promień odkrytej egzoplanety'
+    eq: 'R_p = 0{,}1 \cdot R_*'
+    op: 'Podstawiamy promień gwiazdy $R_* = 700\,000\text{ km}$'
+    why: 'Gwiazda jest podobna do Słońca, a jej promień podano w kilometrach, więc w tej samej jednostce uzyskamy promień planety.'
+  - eq: 'R_p = 0{,}1 \cdot 700\,000\text{ km}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Mnożenie przez $0{,}1$ przesuwa przecinek o jedno miejsce w lewo.'
+  - eq: 'R_p = 70\,000\text{ km}'
+    op: 'Dla porównania obliczamy spadek jasności wywołany przez planetę wielkości Ziemi'
+    why: 'Ziemia ma promień $R_Z \approx 6\,400\text{ km}$ (ok. $11$ razy mniejszy niż odkryta planeta), więc zasłoniłaby znacznie mniejszy ułamek tarczy gwiazdy.'
+  - label: 'Krok 3 – Porównanie ze spadkiem jasności dla Ziemi'
+    eq: '\frac{\Delta I_Z}{I} = \left(\frac{6\,400\text{ km}}{700\,000\text{ km}}\right)^2'
+    op: 'Obliczamy ułamek i podnosimy go do kwadratu'
+    why: 'Kilometry skracają się; iloraz wynosi ok. $0{,}00914$, a po podniesieniu do kwadratu daje ok. $0{,}000084$.'
+  - eq: '\frac{\Delta I_Z}{I} \approx 0{,}000084'
+    note: 'W procentach to zaledwie ok. $0{,}0084\%$ – ponad sto razy słabszy sygnał.'
+result: 'Odkryta egzoplaneta ma promień $R_p = 70\,000\text{ km}$ – niemal identyczny z promieniem **Jowisza** i ok. $11$ razy większy niż promień Ziemi. Planeta wielkości Ziemi wywołałaby spadek jasności zaledwie ok. **$0{,}0084\%$**, dlatego gazowe olbrzymy krążące blisko swoich gwiazd najłatwiej wykryć metodą tranzytu.'
 ```
 
 ## Zaplanuj profesjonalną sesję obserwacyjną

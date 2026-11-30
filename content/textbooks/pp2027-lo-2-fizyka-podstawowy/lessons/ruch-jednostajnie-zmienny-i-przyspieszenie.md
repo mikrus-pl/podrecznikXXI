@@ -17,8 +17,8 @@ Reklamy nowoczesnych samochodów elektrycznych chwalą się wynikiem: „od zera
 
 Sprawdźmy w metrach na sekundę:
 
-- Samochód elektryczny: $100\text{ km/h} \approx 27{,}8\text{ m/s}$ w $4\text{ s}$ $\longrightarrow$ średnio przybywa mu około $6{,}9\text{ m/s}$ w każdej sekundzie.
-- Gepard: $90\text{ km/h} = 25\text{ m/s}$ w $3\text{ s}$ $\longrightarrow$ przybywa mu aż około $8{,}3\text{ m/s}$ w każdej sekundzie!
+- Samochód elektryczny: $100\text{ km/h}$ (ok. $27{,}8\text{ m/s}$) w $4\text{ s}$ – średnio przybywa mu około $6{,}9\text{ m/s}$ w każdej sekundzie.
+- Gepard: $90\text{ km/h}$ ($25\text{ m/s}$) w $3\text{ s}$ – przybywa mu aż około $8{,}3\text{ m/s}$ w każdej sekundzie!
 
 Choć samochód osiąga wyższą prędkość końcową, to **gepard ma większe przyspieszenie** (ang. *acceleration*, symbol $\vec{a}$). Prędkość mówi, jak szybko zmieniasz **położenie**, natomiast przyspieszenie mówi o poziom wyżej – jak szybko zmieniasz samą **prędkość**.
 
@@ -51,18 +51,26 @@ title: Przyspieszenie i prędkość w ruchu jednostajnie zmiennym
 text: |
   **Przyspieszenie** (ang. *acceleration*, wektor $\vec{a}$) to stosunek zmiany prędkości $\Delta \vec{v}$ ($\Delta$ – *change*, zmiana; $\vec{v}$ – *velocity*, prędkość) do czasu $\Delta t$ (*time*), w którym ta zmiana zaszła. W ruchu wzdłuż jednej prostej (gdy pomiar czasu zaczynamy w chwili $t_0 = 0$) zapisujemy dla współrzędnych:
 
-  $a = \frac{\Delta v}{\Delta t} = \frac{v - v_0}{t}$
+  $$
+  a = \frac{\Delta v}{\Delta t}
+  $$
+
+  Czyli przy użyciu prędkości początkowej $v_0$ (*initial velocity*) w chwili $t = 0$:
+
+  $$
+  a = \frac{v - v_0}{t}
+  $$
 
   Po przekształceniu otrzymujemy wzór na prędkość w dowolnej chwili $t$:
 
-  $v(t) = v_0 + a \cdot t$
-
-  gdzie $v_0$ oznacza prędkość początkową (ang. *initial velocity*) w chwili $t = 0$.
+  $$
+  v(t) = v_0 + a \cdot t
+  $$
 ```
 
 ## Głębokie „dlaczego?”: skąd się bierze tajemnicza ½ we wzorze na drogę?
 
-Jedna z najczęstszych pułapek w kinematyce wygląda tak: ktoś myśli „skoro $s = v \cdot t$, a przy starcie z miejsca $v = a \cdot t$, to podstawię jedno do drugiego i wyjdzie $s = a \cdot t \cdot t = at^2$!”. **Błąd!** Wynik wychodzi dokładnie **dwa razy za duży**.
+Jedna z najczęstszych pułapek w kinematyce wygląda tak: ktoś myśli „skoro $s = v \cdot t$, a przy starcie z miejsca $v = a \cdot t$, to podstawię jedno do drugiego i wyjdzie $s = (a \cdot t) \cdot t$, czyli $at^2$!”. **Błąd!** Wynik wychodzi dokładnie **dwa razy za duży**.
 
 Dlaczego? Ponieważ ciało **nie jechało** z prędkością końcową $v = a \cdot t$ przez cały czas! Na starcie miało $0\text{ m/s}$, w połowie czasu miało dopiero połowę prędkości końcowej, a pełną prędkość osiągnęło dopiero w ostatnim ułamku sekundy.
 
@@ -85,19 +93,25 @@ A teraz przypomnij sobie najpotężniejsze narzędzie z poprzedniej lekcji: **dr
 
 Zobacz ten cud w trzech krokach:
 
-```steps
-title: Skąd naprawdę pochodzi wzór s = v0·t + ½at²?
+```derivation
+title: 'Wyprowadzenie: skąd naprawdę pochodzi wzór s = v₀·t + ½at²?'
+intro: 'Wyznaczmy drogę $s$ (od łac. *spatium*) w ruchu jednostajnie zmiennym wprost z pola figury pod wykresem $v(t)$.'
 steps:
-  - icon: 📐
-    title: Gdy startujesz z miejsca (v₀ = 0)
-    text: 'Wykres $v(t)$ to prosta rosnąca równomiernie od $0$ do $v = a \cdot t$. Figura pod wykresem to **trójkąt prostokątny** o podstawie $t$ i wysokości $a \cdot t$. Pole trójkąta wynosi $\frac{1}{2} \cdot \text{podstawa} \cdot \text{wysokość} = \frac{1}{2} \cdot t \cdot (a \cdot t) = \frac{1}{2}at^2$. Oto całe źródło tajemniczej $\frac{1}{2}$!'
-  - icon: 🧱
-    title: Gdy ciało ma już prędkość początkową (v₀ > 0)
-    text: 'Figura pod wykresem $v(t)$ to **trapez**. Rozcinamy go poziomo na wysokości $v_0$ na dwie proste figury: dolny **prostokąt** (droga $s_1 = v_0 \cdot t$, którą ciało przebyłoby bez przyspieszania) oraz górny **trójkąt** (dodatkowa droga $s_2 = \frac{1}{2}at^2$ zyskana dzięki przyspieszaniu).'
-  - icon: ✨
-    title: Zsumowanie obu pól daje pełny wzór
-    text: 'Łączna droga to $s = v_0 t + \frac{1}{2}at^2$. Możesz też policzyć pole tego samego trapezu jednym rzutem oka jako średnią prędkość razy czas: $s = \frac{v_0 + v}{2} \cdot t$. Oba wzory dają identyczny wynik – ponieważ prędkość zmienia się tutaj **liniowo**, jej średnia arytmetyczna $\frac{v_0 + v}{2}$ jest dokładnie równa prędkości osiągniętej w połowie czasu ruchu!'
-done: Widzę wzór na drogę w kształcie wykresu!
+  - label: 'Krok 1 – Start z miejsca ($v_0 = 0$): pole trójkąta'
+    text: 'Wykres $v(t)$ to prosta rosnąca równomiernie od $0$ do $v = a \cdot t$. Tworzy ona **trójkąt prostokątny** o podstawie $t$ i wysokości $a \cdot t$:'
+    eq: 's_{\text{trójkąt}} = \frac{1}{2} \cdot t \cdot (a \cdot t)'
+    op: 'Upraszczamy iloczyn $t \cdot t = t^2$'
+    why: 'Pole trójkąta to połowa iloczynu podstawy $t$ (*time*, $\text{s}$) i wysokości $a \cdot t$ (*acceleration* razy czas, $\text{m/s}$). Oto całe źródło tajemniczej $\frac{1}{2}$!'
+  - eq: 's_{\text{trójkąt}} = \frac{1}{2} a t^2'
+    op: 'Dodajemy dolny prostokąt, gdy ciało ma prędkość początkową $v_0 > 0$'
+    why: 'Gdy na starcie prędkość wynosi $v_0$ (*initial velocity*), figura pod wykresem $v(t)$ jest **trapezem**. Rozcinamy go poziomo na dolny prostokąt o polu $s_1 = v_0 \cdot t$ (droga bez przyspieszania) i górny trójkąt o polu $s_2 = \frac{1}{2} a t^2$.'
+  - label: 'Krok 2 – Suma pól daje pełny wzór na drogę'
+    eq: 's = v_0 t + \frac{1}{2} a t^2'
+    op: 'Zapisujemy pole tego samego trapezu przy użyciu prędkości końcowej $v$'
+    why: 'Ponieważ prędkość zmienia się **liniowo** od $v_0$ do $v$, pole trapezu o podstawach $v_0$ i $v$ oraz wysokości $t$ równa się średniej arytmetycznej prędkości pomnożonej przez czas.'
+  - label: 'Krok 3 – Równoważna postać z pola trapezu'
+    eq: 's = \frac{v_0 + v}{2} \cdot t'
+result: 'Oba wzory prowadzą zawsze do tego samego wyniku – droga w ruchu jednostajnie zmiennym to po prostu pole trójkąta albo trapezu pod wykresem $v(t)$!'
 ```
 
 ## Hamowanie, czyli ruch jednostajnie opóźniony
@@ -118,7 +132,11 @@ Skoro prędkość $\vec{v}$ i przyspieszenie $\vec{a}$ są wektorami, spójrz, c
 Podczas hamowania wektor przyspieszenia $\vec{a}$ ma **zwrot przeciwny** do wektora prędkości $\vec{v}$. W zapisie wzdłuż osi $x$ (gdy ciało jedzie w stronę dodatnią, $v_x > 0$) oznacza to ujemną współrzędną przyspieszenia $a_x < 0$. Jeśli zapisujemy samą dodatnią wartość opóźnienia $a_{\text{op}} > 0$, wzory (obowiązujące aż do chwili zatrzymania $t_{\text{ham}} = \frac{v_0}{a_{\text{op}}}$) przyjmują postać z minusem:
 
 $$
-v(t) = v_0 - a_{\text{op}} \cdot t \qquad \text{oraz} \qquad s = v_0 t - \frac{1}{2} a_{\text{op}} t^2
+v(t) = v_0 - a_{\text{op}} \cdot t
+$$
+
+$$
+s = v_0 t - \frac{1}{2} a_{\text{op}} t^2
 $$
 
 ```callout
@@ -128,7 +146,7 @@ text: |
   Podczas hamowania do zera wykres $v(t)$ jest opadającym trójkątem o wysokości $v_0$ i podstawie $t_{\text{ham}} = \frac{v_0}{a_{\text{op}}}$. Jeśli jedziesz samochodem **dwa razy szybciej** ($2v_0$) przy tym samym stanie opon i hamulców (to samo $a_{\text{op}}$), to:
 
   - czas hamowania wydłuża się **2 razy**,
-  - pole trójkąta (droga hamowania $s_{\text{ham}} = \frac{1}{2} v_0 t_{\text{ham}} = \frac{v_0^2}{2a_{\text{op}}}$) rośnie aż **$2 \cdot 2 = 4$ razy**!
+  - pole trójkąta pod wykresem ($s_{\text{ham}} = \frac{1}{2} v_0 t_{\text{ham}}$, czyli po podstawieniu czasu $s_{\text{ham}} = \frac{v_0^2}{2 a_{\text{op}}}$) rośnie aż **$4$ razy** ($2^2 = 4$)!
 
   Dlatego przekroczenie prędkości w mieście z $50\text{ km/h}$ do $100\text{ km/h}$ wydłuża samą drogę hamowania czterokrotnie.
 ```
@@ -140,13 +158,15 @@ Jednym z najsłynniejszych ruchów jednostajnie przyspieszonych w przyrodzie jes
 W pobliżu powierzchni Ziemi każde swobodnie spadające ciało – niezależnie od tego, czy jest to ciężki kamień, czy metalowa kulka – porusza się w dół ze stałym **przyspieszeniem ziemskim** (ang. *gravitational acceleration*):
 
 $$
-g \approx 9{,}81\text{ }\frac{\text{m}}{\text{s}^2} \qquad (\text{w prostych rachunkach często } g \approx 10\text{ }\frac{\text{m}}{\text{s}^2})
+g \approx 9{,}81\ \frac{\text{m}}{\text{s}^2}
 $$
 
-Co to znaczy w praktyce? Po upuszczeniu z ręki ($v_0 = 0$) z każdą sekundą spadania ciało zyskuje prawie $10\text{ m/s}$ (czyli ok. $36\text{ km/h}$!):
+(W prostych rachunkach często przyjmujemy $g \approx 10\text{ m/s}^2$.)
 
-- po $t = 1\text{ s}$: $v \approx 9{,}81\text{ m/s}$ (ok. $35\text{ km/h}$), przebyta wysokość $h = \frac{1}{2}gt^2 \approx 4{,}9\text{ m}$,
-- po $t = 2\text{ s}$: $v \approx 19{,}62\text{ m/s}$ (ok. $71\text{ km/h}$), przebyta wysokość $h = \frac{1}{2}gt^2 \approx 19{,}6\text{ m}$.
+Co to znaczy w praktyce? Po upuszczeniu z ręki ($v_0 = 0$) z każdą sekundą spadania ciało zyskuje prawie $10\text{ m/s}$ (czyli ok. $36\text{ km/h}$!), a przebytą wysokość daje wzór $h = \frac{1}{2} g t^2$:
+
+- po $t = 1\text{ s}$: $v \approx 9{,}81\text{ m/s}$ (ok. $35\text{ km/h}$), przebyta wysokość $h \approx 4{,}9\text{ m}$,
+- po $t = 2\text{ s}$: $v \approx 19{,}62\text{ m/s}$ (ok. $71\text{ km/h}$), przebyta wysokość $h \approx 19{,}6\text{ m}$.
 
 ```callout
 kind: ciekawostka
@@ -159,39 +179,48 @@ text: |
 
 ## Przykład rozwiązany krok po kroku
 
-**Problem:** Samochód jedzie prostą drogą z prędkością $v_0 = 72\text{ km/h}$. Kierowca zauważa czerwone światło i hamuje jednostajnie aż do całkowitego zatrzymania w czasie $t = 4\text{ s}$. Oblicz współrzędną przyspieszenia $a_x$ oraz drogę hamowania $s$ dwoma niezależnymi sposobami.
-
-**Rozwiązanie:**
-
-1. Zamieniamy prędkość początkową na jednostki SI ($\text{m/s}$):
-
-$$
-v_0 = \frac{72}{3{,}6}\text{ }\frac{\text{m}}{\text{s}} = 20\text{ }\frac{\text{m}}{\text{s}}
-$$
-
-2. Obliczamy przyspieszenie z definicji ($v = 0\text{ m/s}$ na końcu hamowania):
-
-$$
-a_x = \frac{v - v_0}{t} = \frac{0\text{ m/s} - 20\text{ m/s}}{4\text{ s}} = -5\text{ }\frac{\text{m}}{\text{s}^2}
-$$
-
-Znak minus informuje, że wektor przyspieszenia ma zwrot przeciwny do zwrotu prędkości (wartość opóźnienia to $5\text{ m/s}^2$, czyli co sekundę ubywa $5\text{ m/s}$).
-
-3. Obliczamy drogę hamowania na **dwa sposoby**:
-
-- **Sposób 1 (pole trójkąta pod wykresem $v(t)$):** podstawa $t = 4\text{ s}$, wysokość $v_0 = 20\text{ m/s}$:
-
-$$
-s = \frac{1}{2} \cdot 4\text{ s} \cdot 20\text{ }\frac{\text{m}}{\text{s}} = 40\text{ m}
-$$
-
-- **Sposób 2 (wzór na drogę):**
-
-$$
-s = v_0 t + \frac{1}{2} a_x t^2 = 20\text{ }\frac{\text{m}}{\text{s}} \cdot 4\text{ s} + \frac{1}{2} \cdot \left(-5\text{ }\frac{\text{m}}{\text{s}^2}\right) \cdot (4\text{ s})^2 = 80\text{ m} - 40\text{ m} = 40\text{ m}
-$$
-
-Oba sposoby prowadzą do tego samego wyniku: droga hamowania wynosi $40\text{ m}$.
+```derivation
+title: 'Przykład: Hamowanie samochodu przed czerwonym światłem'
+intro: 'Samochód jedzie prostą drogą z prędkością $v_0 = 72\text{ km/h}$. Kierowca hamuje jednostajnie aż do zatrzymania w czasie $t = 4\text{ s}$. Obliczmy współrzędną przyspieszenia $a_x$ oraz drogę hamowania $s$ dwoma niezależnymi sposobami.'
+steps:
+  - label: 'Krok 1 – Przeliczenie prędkości na jednostki SI'
+    eq: 'v_0 = \frac{72}{3{,}6}\ \frac{\text{m}}{\text{s}}'
+    op: 'Dzielimy $72$ przez $3{,}6$'
+    why: 'Czas mamy w sekundach, więc prędkość początkową $v_0$ (*initial velocity*) zamieniamy na $\text{m/s}$, korzystając z $1\text{ m/s} = 3{,}6\text{ km/h}$.'
+  - eq: 'v_0 = 20\ \frac{\text{m}}{\text{s}}'
+    op: 'Obliczamy współrzędną przyspieszenia z definicji $a_x = \frac{v - v_0}{t}$'
+    why: 'Na końcu hamowania pojazd zatrzymuje się, więc prędkość końcowa wynosi $v = 0\text{ m/s}$.'
+  - label: 'Krok 2 – Przyspieszenie podczas hamowania'
+    eq: 'a_x = \frac{v - v_0}{t}'
+    op: 'Podstawiamy $v = 0\text{ m/s}$, $v_0 = 20\text{ m/s}$ oraz $t = 4\text{ s}$'
+    why: 'Kolejność odejmowania $v - v_0$ (końcowa minus początkowa) automatycznie daje właściwy znak przyspieszenia.'
+  - eq: 'a_x = \frac{0\text{ m/s} - 20\text{ m/s}}{4\text{ s}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Otrzymujemy współrzędną przyspieszenia $a_x$ (*acceleration*) w $\text{m/s}^2$.'
+  - eq: 'a_x = -5\ \frac{\text{m}}{\text{s}^2}'
+    note: 'Znak minus informuje, że wektor przyspieszenia ma zwrot przeciwny do zwrotu prędkości – wartość opóźnienia to $5\text{ m/s}^2$ (co sekundę ubywa $5\text{ m/s}$).'
+    op: 'Obliczamy drogę hamowania Sposobem 1 – z pola trójkąta pod wykresem $v(t)$'
+    why: 'Wykres prędkości od czasu podczas hamowania do zera to trójkąt prostokątny o podstawie $t = 4\text{ s}$ i wysokości $v_0 = 20\text{ m/s}$.'
+  - label: 'Krok 3a – Droga hamowania (Sposób 1: pole trójkąta)'
+    eq: 's = \frac{1}{2} \cdot 4\text{ s} \cdot 20\ \frac{\text{m}}{\text{s}}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Sekundy skracają się i zostają metry ($\text{m}$).'
+  - eq: 's = 40\text{ m}'
+    op: 'Sprawdzamy wynik Sposobem 2 – bezpośrednio ze wzoru na drogę $s = v_0 t + \frac{1}{2} a_x t^2$'
+    why: 'Stosujemy ogólny wzór kinematyczny, pamiętając o wstawieniu ujemnej współrzędnej $a_x = -5\text{ m/s}^2$.'
+  - label: 'Krok 3b – Droga hamowania (Sposób 2: wzór kinematyczny)'
+    eq: 's = v_0 t + \frac{1}{2} a_x t^2'
+    op: 'Podstawiamy $v_0 = 20\text{ m/s}$, $a_x = -5\text{ m/s}^2$ oraz $t = 4\text{ s}$'
+    why: 'Drugi składnik będzie ujemny, ponieważ hamowanie skraca drogę względem jazdy ze stałą prędkością $v_0$.'
+  - eq: 's = 20\ \frac{\text{m}}{\text{s}} \cdot 4\text{ s} + \frac{1}{2} \cdot \left(-5\ \frac{\text{m}}{\text{s}^2}\right) \cdot (4\text{ s})^2'
+    op: 'Obliczamy osobno oba składniki ($20 \cdot 4 = 80$ oraz $\frac{1}{2} \cdot 5 \cdot 16 = 40$)'
+    why: 'Pierwszy składnik to droga bez hamowania ($80\text{ m}$), a drugi to skrócenie drogi wywołane hamowaniem ($40\text{ m}$).'
+  - eq: 's = 80\text{ m} - 40\text{ m}'
+    op: 'Wykonujemy odejmowanie'
+    why: 'Otrzymujemy końcową drogę hamowania.'
+  - eq: 's = 40\text{ m}'
+result: 'Przyspieszenie wynosi **$-5\text{ m/s}^2$** (opóźnienie $5\text{ m/s}^2$), a oba sposoby dają identyczną drogę hamowania równą **$40\text{ m}$**.'
+```
 
 ## Zadania do samodzielnego sprawdzenia
 
@@ -199,14 +228,78 @@ Oba sposoby prowadzą do tego samego wyniku: droga hamowania wynosi $40\text{ m}
 title: 'Zadanie 1: Rowerzysta włącza się do ruchu'
 prompt: 'Rowerzysta porusza się z prędkością początkową $v_0 = 4\text{ m/s}$, po czym przez $t = 5\text{ s}$ rozpędza się ze stałym przyspieszeniem $a = 1{,}2\text{ m/s}^2$. Oblicz prędkość końcową rowerzysty oraz drogę przebytą w ciągu tych $5$ sekund.'
 hint: 'Najpierw oblicz prędkość końcową ze wzoru $v = v_0 + at$. Drogę policz albo ze wzoru $s = v_0 t + \frac{1}{2}at^2$, albo jako pole trapezu $s = \frac{v_0 + v}{2} \cdot t$.'
-answer: 'Prędkość końcowa: $v = 4\text{ m/s} + 1{,}2\text{ m/s}^2 \cdot 5\text{ s} = 4\text{ m/s} + 6\text{ m/s} = 10\text{ m/s}$ ($36\text{ km/h}$). Droga ze wzoru: $s = 4 \cdot 5 + \frac{1}{2} \cdot 1{,}2 \cdot 5^2 = 20 + 0{,}6 \cdot 25 = 20 + 15 = 35\text{ m}$. Sprawdzenie polem trapezu: $s = \frac{4 + 10}{2} \cdot 5 = 7 \cdot 5 = 35\text{ m}$.'
+steps:
+  - label: 'Krok 1 – Prędkość końcowa rowerzysty'
+    eq: 'v = v_0 + a \cdot t'
+    op: 'Podstawiamy $v_0 = 4\text{ m/s}$, $a = 1{,}2\text{ m/s}^2$ oraz $t = 5\text{ s}$'
+    why: 'W ruchu jednostajnie przyspieszonym prędkość $v$ (*velocity*) rośnie liniowo o $a$ (*acceleration*) w każdej sekundzie.'
+  - eq: 'v = 4\text{ m/s} + 1{,}2\text{ m/s}^2 \cdot 5\text{ s}'
+    op: 'Najpierw mnożymy $1{,}2 \cdot 5 = 6$'
+    why: 'Zgodnie z kolejnością działań najpierw wyznaczamy przyrost prędkości $\Delta v = 6\text{ m/s}$.'
+  - eq: 'v = 4\text{ m/s} + 6\text{ m/s}'
+    op: 'Dodajemy prędkość początkową i przyrost prędkości'
+    why: 'Otrzymujemy prędkość końcową po pięciu sekundach rozpędzania.'
+  - eq: 'v = 10\text{ m/s}'
+    note: 'Po przeliczeniu na kilometry na godzinę daje to $36\text{ km/h}$ ($10 \cdot 3{,}6$).'
+    op: 'Obliczamy przebytą drogę ze wzoru $s = v_0 t + \frac{1}{2} a t^2$'
+    why: 'Droga $s$ (od łac. *spatium*, $\text{m}$) składa się z części wynikającej z prędkości początkowej ($v_0 t$) i dodatkowej drogi z rozpędzania ($\frac{1}{2} a t^2$).'
+  - label: 'Krok 2 – Droga ze wzoru kinematycznego'
+    eq: 's = v_0 t + \frac{1}{2} a t^2'
+    op: 'Podstawiamy dane liczbowe z jednostkami'
+    why: 'Pamiętamy, że do kwadratu podnosimy wyłącznie czas $t = 5\text{ s}$.'
+  - eq: 's = 4\text{ m/s} \cdot 5\text{ s} + \frac{1}{2} \cdot 1{,}2\text{ m/s}^2 \cdot (5\text{ s})^2'
+    op: 'Obliczamy oba składniki ($4 \cdot 5 = 20$ oraz $0{,}6 \cdot 25 = 15$)'
+    why: 'Pierwszy składnik to pole prostokąta pod wykresem $v(t)$, a drugi – pole górnego trójkąta.'
+  - eq: 's = 20\text{ m} + 15\text{ m}'
+    op: 'Sumujemy oba składniki'
+    why: 'Wyznaczamy całkowitą drogę rowerzysty.'
+  - eq: 's = 35\text{ m}'
+    op: 'Sprawdzamy wynik niezależnie z pola trapezu $s = \frac{v_0 + v}{2} \cdot t$'
+    why: 'Średnia arytmetyczna prędkości początkowej i końcowej pomnożona przez czas musi dać dokładnie ten sam dystans.'
+  - label: 'Krok 3 – Sprawdzenie metodą pola trapezu'
+    eq: 's = \frac{4\text{ m/s} + 10\text{ m/s}}{2} \cdot 5\text{ s}'
+    op: 'Obliczamy prędkość średnią ($7\text{ m/s}$) i mnożymy przez $5\text{ s}$'
+    why: 'Równy wynik potwierdza poprawność obu rachunków.'
+  - eq: 's = 7\text{ m/s} \cdot 5\text{ s}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Uzyskujemy ostateczne potwierdzenie wartości drogi.'
+  - eq: 's = 35\text{ m}'
+result: 'Po $5\text{ s}$ rowerzysta osiąga prędkość **$10\text{ m/s}$** ($36\text{ km/h}$) i pokonuje drogę **$35\text{ m}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Kamyk upuszczony z wieży widokowej'
 prompt: 'Z wysokiej wieży upuszczono bez prędkości początkowej mały, ciężki kamyk. Czas jego spadania do ziemi wyniósł $t = 3\text{ s}$. Pomijając opór powietrza i przyjmując $g \approx 10\text{ m/s}^2$, oblicz wysokość wieży oraz szybkość kamyka (w $\text{m/s}$ i $\text{km/h}$) tuż przed uderzeniem w ziemię.'
-hint: 'Swobodny spadek z ręki to ruch jednostajnie przyspieszony z $v_0 = 0$ oraz $a = g \approx 10\text{ m/s}^2$. Skorzystaj ze wzorów $v = g \cdot t$ i $h = \frac{1}{2} g t^2$.'
-answer: 'Prędkość tuż przed uderzeniem: $v = 10\text{ m/s}^2 \cdot 3\text{ s} = 30\text{ m/s}$, co odpowiada $30 \cdot 3{,}6 = 108\text{ km/h}$. Wysokość wieży (droga spadania): $h = \frac{1}{2} \cdot 10\text{ m/s}^2 \cdot (3\text{ s})^2 = 5 \cdot 9 = 45\text{ m}$.'
+hint: 'Swobodny spadek z ręki to ruch jednostajnie przyspieszony z $v_0 = 0$ oraz przyspieszeniem $a = g$ (przyjmujemy $g \approx 10\text{ m/s}^2$). Skorzystaj ze wzorów $v = g \cdot t$ i $h = \frac{1}{2} g t^2$.'
+steps:
+  - label: 'Krok 1 – Prędkość kamyka przed uderzeniem w ziemię'
+    eq: 'v = g \cdot t'
+    op: 'Podstawiamy $g = 10\text{ m/s}^2$ oraz $t = 3\text{ s}$'
+    why: 'W swobodnym spadku bez prędkości początkowej ($v_0 = 0$) rolę przyspieszenia $a$ pełni przyspieszenie ziemskie $g$ (*gravity*).'
+  - eq: 'v = 10\text{ m/s}^2 \cdot 3\text{ s}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Jedna sekunda w mianowniku skraca się z czasem $t$, zostawiając $\text{m/s}$.'
+  - eq: 'v = 30\text{ m/s}'
+    op: 'Przeliczamy szybkość z $\text{m/s}$ na $\text{km/h}$, mnożąc przez $3{,}6$'
+    why: 'Ponieważ $1\text{ m/s} = 3{,}6\text{ km/h}$, łatwiej wyobrazić sobie skalę tej prędkości na przykładzie jazdy samochodem.'
+  - eq: 'v = 30 \cdot 3{,}6\text{ km/h}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Otrzymujemy prędkość uderzenia w kilometrach na godzinę.'
+  - eq: 'v = 108\text{ km/h}'
+    op: 'Obliczamy wysokość wieży jako drogę spadania ze wzoru $h = \frac{1}{2} g t^2$'
+    why: 'Wysokość $h$ (*height*, $\text{m}$) odpowiada polu trójkąta pod wykresem $v(t)$ w czasie $t = 3\text{ s}$.'
+  - label: 'Krok 2 – Wysokość wieży'
+    eq: 'h = \frac{1}{2} g t^2'
+    op: 'Podstawiamy $g = 10\text{ m/s}^2$ oraz $t = 3\text{ s}$'
+    why: 'Pamiętamy o podniesieniu czasu $3\text{ s}$ do kwadratu ($3^2 = 9\text{ s}^2$).'
+  - eq: 'h = \frac{1}{2} \cdot 10\text{ m/s}^2 \cdot (3\text{ s})^2'
+    op: 'Obliczamy $\frac{1}{2} \cdot 10 = 5$ oraz $3^2 = 9$'
+    why: 'Sekundy kwadratowe w mianowniku i liczniku skracają się, zostawiając metry ($\text{m}$).'
+  - eq: 'h = 5\text{ m/s}^2 \cdot 9\text{ s}^2'
+    op: 'Wykonujemy mnożenie'
+    why: 'Wyznaczamy szukaną wysokość wieży.'
+  - eq: 'h = 45\text{ m}'
+result: 'Tuż przed uderzeniem kamyk ma szybkość **$30\text{ m/s}$** (**$108\text{ km/h}$**), a wysokość wieży wynosi **$45\text{ m}$**.'
 ```
 
 ## Połącz pojęcia i symbole ruchu zmiennego
@@ -258,10 +351,21 @@ questions:
       - text: '$a = 2\text{ m/s}^2$, $s = 24\text{ m}$'
         correct: true
       - text: '$a = 2{,}5\text{ m/s}^2$, $s = 20\text{ m}$'
-        feedback: 'Pamiętaj, że skuter nie startował od zera! Zmiana prędkości to $\Delta v = 10 - 2 = 8\text{ m/s}$, więc $a = \frac{8}{4} = 2\text{ m/s}^2$.'
+        feedback: 'Pamiętaj, że skuter nie startował od zera! Zmiana prędkości wynosi $8\text{ m/s}$ w czasie $4\text{ s}$, co daje przyspieszenie $2\text{ m/s}^2$.'
       - text: '$a = 2\text{ m/s}^2$, $s = 40\text{ m}$'
-        feedback: '$40\text{ m}$ to pole prostokąta o wysokości $10\text{ m/s}$, ale skuter nie miał tej prędkości przez cały czas – pole trapezu wynosi $\frac{2+10}{2} \cdot 4 = 24\text{ m}$.'
-    explanation: 'Przyspieszenie wynosi $a = \frac{10 - 2}{4} = 2\text{ m/s}^2$. Drogę daje pole trapezu pod wykresem $v(t)$: $s = \frac{2 + 10}{2} \cdot 4\text{ m} = 24\text{ m}$.'
+        feedback: '$40\text{ m}$ to pole prostokąta o wysokości $10\text{ m/s}$, ale skuter nie jechał tyle przez cały czas – średnia prędkość wynosi $6\text{ m/s}$, co daje pole trapezu $24\text{ m}$.'
+    explanation: |
+      Przyspieszenie wyznaczamy z przyrostu prędkości podzielonego przez czas:
+
+      $$
+      a = \frac{10\text{ m/s} - 2\text{ m/s}}{4\text{ s}} = 2\text{ m/s}^2
+      $$
+
+      Drogę daje pole trapezu pod wykresem $v(t)$:
+
+      $$
+      s = \frac{2\text{ m/s} + 10\text{ m/s}}{2} \cdot 4\text{ s} = 24\text{ m}
+      $$
 ```
 
 ## Podsumowanie

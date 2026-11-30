@@ -66,13 +66,27 @@ $$
 
 Skąd bierze się ten wzór? Jeśli jedna chora osoba kontaktuje się z liczbą osób odpowiadającą $R_0$, to aby epidemia zaczęła wygasać, może zarazić **mniej niż $1$ kolejną osobę**. Oznacza to, że wśród tych kontaktów udział osób wciąż podatnych na zakażenie musi spaść poniżej $\frac{1}{R_0}$ – pozostała część populacji, czyli co najmniej $1 - \frac{1}{R_0}$, musi być już uodporniona!
 
-Dla bardzo zaraźliwej odry $R_0$ wynosi zazwyczaj od $12$ do $18$. Dla $R_0 = 15$ otrzymujemy:
-
-$$
-p_c = 1 - \frac{1}{15} = \frac{14}{15} \approx 0{,}933 = 93{,}3\%
-$$
-
-Dlatego Światowa Organizacja Zdrowia (WHO) wyznacza bezpieczny cel wyszczepienia przeciw odrze na co najmniej $95\%$ – wystarczy spadek o kilka punktów procentowych, aby choroba wróciła w postaci lokalnych ognisk!
+```derivation
+title: 'Przykład – Próg odporności populacyjnej dla odry'
+intro: 'Dla bardzo zaraźliwej odry bazowy współczynnik reprodukcji $R_0$ wynosi zazwyczaj od $12$ do $18$. Obliczmy minimalny próg odporności populacyjnej $p_c$ dla wartości pośredniej $R_0 = 15$.'
+steps:
+  - label: 'Krok 1 – Podstawienie $R_0 = 15$ do wzoru'
+    eq: 'p_c = 1 - \frac{1}{R_0}'
+    op: 'Podstawiamy $R_0 = 15$'
+    why: 'Współczynnik $R_0$ oznacza średnią liczbę osób zakażanych przez jednego chorego w całkowicie podatnej populacji; dla odry przyjmujemy $R_0 = 15$.'
+  - eq: 'p_c = 1 - \frac{1}{15}'
+    op: 'Zapisujemy jedynkę jako $\frac{15}{15}$ i odejmujemy ułamki'
+    why: 'Ułamek $\frac{1}{15}$ to maksymalny udział osób wciąż podatnych, przy którym epidemia wygasa; pozostała część populacji musi być uodporniona.'
+  - label: 'Krok 2 – Zamiana na ułamek dziesiętny i procenty'
+    eq: 'p_c = \frac{14}{15}'
+    op: 'Dzielimy $14$ przez $15$'
+    why: 'Postać dziesiętna pozwala bezpośrednio przeliczyć wynik na procent populacji.'
+  - eq: 'p_c \approx 0{,}933'
+    op: 'Mnożymy przez $100\%$'
+    why: 'W raportach epidemiologicznych i wytycznych WHO poziom wyszczepienia podaje się w procentach.'
+  - eq: 'p_c \approx 93{,}3\%'
+result: 'Przy $R_0 = 15$ uodpornione musi być co najmniej **$93{,}3\%$ populacji**. Dlatego Światowa Organizacja Zdrowia (WHO) wyznacza bezpieczny cel wyszczepienia przeciw odrze na co najmniej **$95\%$** – wystarczy spadek o kilka punktów procentowych, aby choroba wróciła w postaci lokalnych ognisk.'
+```
 
 ```callout
 kind: uwaga
@@ -174,15 +188,39 @@ answer: |
 title: 'Zadanie 2: Policz próg odporności populacyjnej i wytłumacz go rodzicom'
 prompt: 'Projektujesz infografikę dla rodziców małych dzieci na temat odporności populacyjnej. (a) Korzystając ze wzoru $p_c = 1 - \frac{1}{R_0}$, oblicz minimalny próg uodpornienia populacji dla choroby o współczynniku reprodukcji $R_0 = 5$ oraz dla choroby bardzo zaraźliwej o $R_0 = 16$. (b) Wytłumacz prostym, empatycznym językiem (2–3 zdania), dlaczego przy chorobie o $R_0 = 16$ spadek wyszczepienia w regionie z $96\%$ do $88\%$ ma ogromne znaczenie dla noworodków.'
 hint: 'Podstaw kolejno $R_0 = 5$ i $R_0 = 16$ do wzoru $p_c = 1 - \frac{1}{R_0}$ i zamień ułamek na procenty. Następnie porównaj wyniki z liczbami $96\%$ oraz $88\%$.'
+steps:
+  - label: 'Część (a), przypadek 1 – Choroba o $R_0 = 5$'
+    text: 'Podstawiamy $R_0 = 5$ do wzoru $p_c = 1 - \frac{1}{R_0}$:'
+    eq: 'p_c = 1 - \frac{1}{5}'
+    op: 'Zapisujemy $1$ jako $\frac{5}{5}$ i odejmujemy ułamki'
+    why: 'Przy $R_0 = 5$ udział osób podatnych musi spaść poniżej $\frac{1}{5}$, więc reszta populacji musi być uodporniona.'
+  - eq: 'p_c = \frac{4}{5}'
+    op: 'Zamieniamy ułamek zwykły na dziesiętny'
+    why: 'Dzielenie $4$ przez $5$ daje dokładną wartość $0{,}80$, łatwą do wyrażenia w procentach.'
+  - eq: 'p_c = 0{,}80'
+    op: 'Mnożymy przez $100\%$'
+    why: 'Poziom wyszczepienia w komunikatach zdrowotnych podajemy w procentach.'
+  - eq: 'p_c = 80\%'
+    op: 'Przechodzimy do choroby bardzo zaraźliwej ($R_0 = 16$)'
+    why: 'Im wyższy współczynnik reprodukcji $R_0$, tym mniejszy dopuszczalny ułamek osób podatnych $\frac{1}{R_0}$ i tym wyższy wymagany próg uodpornienia.'
+  - label: 'Część (a), przypadek 2 – Choroba o $R_0 = 16$'
+    text: 'Podstawiamy $R_0 = 16$ do tego samego wzoru:'
+    eq: 'p_c = 1 - \frac{1}{16}'
+    op: 'Zapisujemy $1$ jako $\frac{16}{16}$ i odejmujemy ułamki'
+    why: 'Tylko mniej niż jedna szesnasta kontaktów osoby chorej może dotyczyć osób podatnych.'
+  - eq: 'p_c = \frac{15}{16}'
+    op: 'Dzielimy $15$ przez $16$'
+    why: 'Zamiana na ułamek dziesiętny pozwala dokładnie porównać próg z wartościami $96\%$ oraz $88\%$ z treści zadania.'
+  - eq: 'p_c = 0{,}9375'
+    op: 'Mnożymy przez $100\%$'
+    why: 'Wyrażamy wynik w procentach, aby bezpośrednio zestawić go z wyszczepialnością w regionie.'
+  - eq: 'p_c = 93{,}75\%'
+    note: 'Wyszczepialność $96\%$ leży powyżej progu ($96\% > 93{,}75\%$), natomiast spadek do $88\%$ oznacza zejście wyraźnie poniżej progu ochronnego ($88\% < 93{,}75\%$).'
+result: 'Minimalny próg odporności populacyjnej wynosi **$80\%$** dla choroby o $R_0 = 5$ oraz **$93{,}75\%$** dla choroby o $R_0 = 16$.'
 answer: |
-  **(a) Obliczenie progu odporności populacyjnej**:
-  - Dla $R_0 = 5$:
-    $p_c = 1 - \frac{1}{5} = \frac{4}{5} = 0{,}80 = 80\%$.
-  - Dla $R_0 = 16$:
-    $p_c = 1 - \frac{1}{16} = \frac{15}{16} = 0{,}9375 = 93{,}75\%$.
+  **(b) Przekaz dla rodziców bez żargonu:**
 
-  **(b) Przekaz dla rodziców bez żargonu**:
-  *„Dla bardzo zaraźliwych chorób, takich jak odra, próg ochronny wynosi niemal 94%. Gdy zaszczepionych jest 96% dzieci, wirus niemal zawsze trafia na osoby uodpornione i szybko wygasa – dzięki temu bezpieczne są także noworodki, które są jeszcze za małe na pierwszą dawkę. Kiedy jednak poziom szczepień spada do 88%, w tej tarczy pojawiają się luki, przez które wirus znów zaczyna swobodnie krążyć między nieuodpornionymi dziećmi.”*
+  *„Dla bardzo zaraźliwych chorób, takich jak odra, próg ochronny wynosi niemal $94\%$. Gdy zaszczepionych jest $96\%$ dzieci, wirus niemal zawsze trafia na osoby uodpornione i szybko wygasa – dzięki temu bezpieczne są także noworodki, które są jeszcze za małe na pierwszą dawkę. Kiedy jednak poziom szczepień spada do $88\%$, w tej tarczy pojawiają się luki, przez które wirus znów zaczyna swobodnie krążyć między nieuodpornionymi dziećmi.”*
 ```
 
 ```order
@@ -225,10 +263,27 @@ questions:
       - text: '$90\%$'
         correct: true
       - text: '$10\%$'
-        feedback: 'Wartość $\frac{1}{10} = 10\%$ to maksymalny udział osób nieuodpornionych, przy którym epidemia nie narasta – uodpornionych musi być $1 - \frac{1}{10} = 90\%$.'
+        feedback: 'Ułamek $\frac{1}{10}$ (czyli $10\%$) to maksymalny udział osób nieuodpornionych, przy którym epidemia nie narasta – uodpornionych musi być pozostałe $90\%$.'
       - text: '$50\%$'
-        feedback: 'Próg $50\%$ odpowiada chorobie o $R_0 = 2$ ($1 - \frac{1}{2} = 0{,}5$). Im bardziej zaraźliwa choroba, tym wyższy próg uodpornienia.'
-    explanation: 'Podstawiając $R_0 = 10$ do wzoru $p_c = 1 - \frac{1}{R_0}$, dostajemy $p_c = 1 - 0{,}1 = 0{,}9 = 90\%$.'
+        feedback: 'Próg $50\%$ odpowiada chorobie o $R_0 = 2$ (ponieważ $1 - \frac{1}{2} = 0{,}5$). Im bardziej zaraźliwa choroba, tym wyższy próg uodpornienia.'
+    explanation: |
+      Podstawiamy $R_0 = 10$ do wzoru na próg odporności populacyjnej:
+
+      $$
+      p_c = 1 - \frac{1}{10}
+      $$
+
+      Zamieniamy ułamek zwykły na dziesiętny i odejmujemy:
+
+      $$
+      p_c = 1 - 0{,}1
+      $$
+
+      $$
+      p_c = 0{,}9
+      $$
+
+      Po zamianie na procenty otrzymujemy próg uodpornienia równy $90\%$.
   - question: 'Jaką strategię należy przyjąć w rzetelnej kampanii informacyjnej wobec pytania odbiorców o niepożądane odczyny poszczepienne (NOP)?'
     options:
       - text: 'Otwarcie potwierdzić, że łagodne NOP (np. ból ramienia, stan podgorączkowy) są częstą oznaką pracy układu odpornościowego, a ciężkie występują bardzo rzadko, oraz zestawić ich skalę z ryzykiem powikłań samej choroby na podstawie danych WHO lub NIZP PZH.'

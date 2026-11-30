@@ -24,23 +24,23 @@ Tę samą pułapkę, tylko znacznie lepiej zamaskowaną, spotkasz w grach plansz
 Pod koniec XVIII wieku francuski matematyk Pierre-Simon Laplace sformułował **klasyczną definicję prawdopodobieństwa**:
 
 $$
-P(A) = \frac{|A|}{|\Omega|}
+P(A) = \frac{\lvert A \rvert}{\lvert \Omega \rvert}
 $$
 
 gdzie:
-- $\Omega$ (grecka wielka litera *omega*) to zbiór wszystkich możliwych wyników doświadczenia (zwany **przestrzenią zdarzeń elementarnych**), a $|\Omega|$ to liczba elementów w tym zbiorze,
-- $A$ to podzbiór wyników, które nam **sprzyjają** (zdarzenie $A$), a $|A|$ to liczba wyników sprzyjających.
+- $\Omega$ (grecka wielka litera *omega*) to zbiór wszystkich możliwych wyników doświadczenia (zwany **przestrzenią zdarzeń elementarnych**), a $\lvert \Omega \rvert$ to liczba elementów w tym zbiorze,
+- $A$ to podzbiór wyników, które nam **sprzyjają** (zdarzenie $A$), a $\lvert A \rvert$ to liczba wyników sprzyjających.
 
 Ten ułamek wygląda bardzo niewinnie, ale kryje **jeden absolutnie święty warunek**:
 
-> **Wzór $P(A) = \frac{|A|}{|\Omega|}$ działa WYŁĄCZNIE wtedy, gdy wszystkie zdarzenia elementarne w $\Omega$ są jednakowo prawdopodobne!**
+> **Wzór $P(A) = \frac{\lvert A \rvert}{\lvert \Omega \rvert}$ działa WYŁĄCZNIE wtedy, gdy wszystkie zdarzenia elementarne w $\Omega$ są jednakowo prawdopodobne!**
 
 Sprawdź, co się dzieje, gdy ten warunek zostanie złamany:
 
 1. **W losowaniu typu Lotto ($6$ z $49$)** podział na „wygram” i „nie wygram” nie składa się z dwóch równoprawnych kawałków. Wszystkich możliwych zestawów $6$ liczb spośród $49$ jest dokładnie $13\,983\,816$. Zdarzenie „wygram” to zaledwie **$1$ zestaw**, a zdarzenie „nie wygram” kryje aż **$13\,983\,815$ zestawów**. Zatem prawdziwa szansa na główną wygraną wynosi $\frac{1}{13\,983\,816}$, a nie $\frac{1}{2}$.
-2. **W rzucie dwiema kostkami** (wyobraź sobie kostkę **czerwoną** i **niebieską**) jednakowo prawdopodobne nie są sumy od $2$ do $12$, lecz **uporządkowane pary wyników** $(a, b)$, gdzie $a$ to wynik na kostce czerwonej, a $b$ – na niebieskiej. Z reguły mnożenia takich par jest $|\Omega| = 6 \cdot 6 = 36$ i każda konkretna para ma dokładnie taką samą szansę $\frac{1}{36}$.
+2. **W rzucie dwiema kostkami** (wyobraź sobie kostkę **czerwoną** i **niebieską**) jednakowo prawdopodobne nie są sumy od $2$ do $12$, lecz **uporządkowane pary wyników** $(a, b)$, gdzie $a$ to wynik na kostce czerwonej, a $b$ – na niebieskiej. Z reguły mnożenia takich par jest $6 \cdot 6 = 36$ (czyli $\lvert \Omega \rvert = 36$) i każda konkretna para ma dokładnie taką samą szansę $\frac{1}{36}$.
    - **Suma $2$** powstaje tylko na **1** sposób: $(1, 1)$. Stąd $P(\text{suma } 2) = \frac{1}{36}$.
-   - **Suma $7$** powstaje aż na **6** różnych sposobów: $(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)$. Stąd $P(\text{suma } 7) = \frac{6}{36} = \frac{1}{6}$.
+   - **Suma $7$** powstaje aż na **6** różnych sposobów: $(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)$. Stąd $P(\text{suma } 7) = \frac{6}{36}$, czyli po skróceniu $\frac{1}{6}$.
 
 Dlatego suma $7$ wypada dokładnie **sześć razy częściej** niż suma $2$!
 
@@ -52,7 +52,7 @@ text: 'W XVIII wieku słynny francuski uczony Jean le Rond d''Alembert twierdzi�
 
 ## Najważniejsze własności prawdopodobieństwa
 
-Ponieważ zdarzenie $A$ jest podzbiorem przestrzeni $\Omega$, liczba wyników sprzyjających zawsze spełnia nierówność $0 \le |A| \le |\Omega|$. Gdy podzielisz tę podwójną nierówność przez dodatnią liczbę $|\Omega|$, natychmiast otrzymujesz najważniejsze prawa prawdopodobieństwa:
+Ponieważ zdarzenie $A$ jest podzbiorem przestrzeni $\Omega$, liczba wyników sprzyjających zawsze spełnia nierówność $0 \le \lvert A \rvert \le \lvert \Omega \rvert$. Gdy podzielisz tę podwójną nierówność przez dodatnią liczbę $\lvert \Omega \rvert$, natychmiast otrzymujesz najważniejsze prawa prawdopodobieństwa:
 
 ```callout
 kind: definicja
@@ -68,7 +68,7 @@ text: |
 ```callout
 kind: wskazowka
 title: Twój osobisty wykrywacz błędów rachunkowych
-text: 'Jeśli w jakimkolwiek zadaniu z prawdopodobieństwa wyjdzie Ci wynik $P(A) = \frac{7}{5} = 1{,}4$ albo $P(A) = -0{,}2$, natychmiast zatrzymaj się! Taki wynik jest matematycznie niemożliwy – na pewno wkradł się błąd rachunkowy (np. coś policzono podwójnie, pomylono kolejność odejmowania w $1 - P(A)$ albo źle wyznaczono $\lvert \Omega \rvert$).'
+text: 'Jeśli w jakimkolwiek zadaniu z prawdopodobieństwa wyjdzie Ci wynik $P(A) = \frac{7}{5}$ (czyli $1{,}4$) albo $P(A) = -0{,}2$, natychmiast zatrzymaj się! Taki wynik jest matematycznie niemożliwy – na pewno wkradł się błąd rachunkowy (np. coś policzono podwójnie, pomylono kolejność odejmowania w $1 - P(A)$ albo źle wyznaczono $\lvert \Omega \rvert$).'
 ```
 
 ## Supermoc zdarzenia przeciwnego: hasło „co najmniej raz”
@@ -76,7 +76,13 @@ text: 'Jeśli w jakimkolwiek zadaniu z prawdopodobieństwa wyjdzie Ci wynik $P(A
 Wyobraź sobie, że całe doświadczenie to tort o wielkości $1$ (czyli $100\%$). Zdarzenie $A$ wycina z niego pewien kawałek, a reszta tortu to dokładnie zdarzenie przeciwne $A'$ (czytamy: „A prim”), czyli wszystkie wyniki, w których $A$ **nie zaszło**. Ponieważ każdy wynik należy albo do $A$, albo do $A'$ (i nigdy do obu naraz):
 
 $$
-P(A) + P(A') = 1 \quad \Longleftrightarrow \quad P(A) = 1 - P(A')
+P(A) + P(A') = 1
+$$
+
+Po przeniesieniu $P(A')$ na prawą stronę otrzymujemy wzór pozwalający liczyć zdarzenie $A$ przez jego przeciwieństwo:
+
+$$
+P(A) = 1 - P(A')
 $$
 
 Kiedy ten prosty wzór oszczędza najwięcej pracy? Zawsze wtedy, gdy w treści zadania pojawia się sformułowanie **„co najmniej raz”**, **„przynajmniej jeden”** albo **„nie więcej niż…”**. Zobacz tabelę przeciwieństw:
@@ -97,19 +103,30 @@ Gdyby to było poprawne, to przy sześciu rzutach dostalibyśmy $\frac{6}{6} = 1
 
 **Poprawne rozwiązanie przez zdarzenie przeciwne $A'$:**
 
-```steps
-title: Liczenie „co najmniej jednej szóstki” w 3 krokach
+```derivation
+title: 'Przykład 1 – Liczenie „co najmniej jednej szóstki” przez zdarzenie przeciwne'
+intro: 'Rzucamy trzykrotnie symetryczną sześcienną kostką do gry. Szukamy prawdopodobieństwa zdarzenia $A$, że **co najmniej raz** wypadnie szóstka.'
 steps:
-  - icon: 1️⃣
-    title: 'Określamy liczbę wszystkich wyników $|\Omega|$'
-    text: 'Każdy z trzech rzutów daje $6$ równoprawnych wyników. Z reguły mnożenia wszystkich uporządkowanych trójek jest $|\Omega| = 6 \cdot 6 \cdot 6 = 216$.'
-  - icon: 2️⃣
-    title: 'Opisujemy i liczymy zdarzenie przeciwne $A''$'
-    text: 'Przeciwieństwem „co najmniej raz wypadła szóstka” jest „**ani razu** nie wypadła szóstka”. W każdym z trzech rzutów mamy wtedy po $5$ dozwolonych wyników ($1, 2, 3, 4$ lub $5$). Zatem $|A''| = 5 \cdot 5 \cdot 5 = 125$, czyli $P(A'') = \frac{125}{216}$.'
-  - icon: 3️⃣
-    title: 'Odejmujemy od jedynki'
-    text: 'Skoro $P(A) = 1 - P(A'')$, otrzymujemy $P(A) = 1 - \frac{125}{216} = \frac{216 - 125}{216} = \frac{91}{216} \approx 0{,}421$ (około $42{,}1\%$).'
-done: Zamiast rozpatrywać przypadki „1 szóstka”, „2 szóstki” i „3 szóstki”, wystarczyło jedno mnożenie!
+  - label: 'Krok 1 – Liczba wszystkich wyników'
+    text: 'Każdy z trzech rzutów daje $6$ równoprawnych wyników, więc stosujemy regułę mnożenia.'
+    eq: '\lvert \Omega \rvert = 6 \cdot 6 \cdot 6 = 216'
+    op: 'Opisujemy zdarzenie przeciwne $A''$'
+    why: 'Zamiast rozpatrywać osobno przypadki „1 szóstka”, „2 szóstki” i „3 szóstki”, znacznie szybciej policzyć jedyny brakujący przypadek: zero szóstek.'
+  - label: 'Krok 2 – Liczba wyników sprzyjających zdarzeniu przeciwnemu $A''$'
+    text: 'Przeciwieństwem „co najmniej raz wypadła szóstka” jest „**ani razu** nie wypadła szóstka”. W każdym z trzech rzutów mamy wtedy po $5$ dozwolonych wyników ($1, 2, 3, 4$ lub $5$).'
+    eq: '\lvert A'' \rvert = 5 \cdot 5 \cdot 5 = 125'
+    op: 'Obliczamy prawdopodobieństwo $P(A'')$ z definicji klasycznej'
+    why: 'Wszystkie $216$ uporządkowanych trójek jest jednakowo prawdopodobnych, więc dzielimy $\lvert A'' \rvert$ przez $\lvert \Omega \rvert$.'
+  - eq: 'P(A'') = \frac{125}{216}'
+    op: 'Korzystamy ze wzoru $P(A) = 1 - P(A'')$'
+    why: 'Zdarzenia $A$ oraz $A''$ dopełniają się do całej przestrzeni $\Omega$, więc ich prawdopodobieństwa sumują się do $1$.'
+  - label: 'Krok 3 – Prawdopodobieństwo zdarzenia $A$'
+    eq: 'P(A) = 1 - \frac{125}{216}'
+    op: 'Sprowadzamy jedynkę do mianownika $216$ i odejmujemy liczniki'
+    why: 'Zapisujemy $1$ jako $\frac{216}{216}$, aby wykonać odejmowanie ułamków o tym samym mianowniku.'
+  - eq: 'P(A) = \frac{216 - 125}{216} = \frac{91}{216}'
+    note: 'W postaci dziesiętnej: $\frac{91}{216} \approx 0{,}421$ (około $42{,}1\%$).'
+result: 'Prawdopodobieństwo wyrzucenia co najmniej jednej szóstki w trzech rzutach wynosi $\frac{91}{216}$ (ok. $42{,}1\%$). Zamiast rozpatrywać trzy osobne przypadki, wystarczyło jedno mnożenie!'
 ```
 
 ## Drzewka probabilistyczne – wizualna mapa szans
@@ -138,17 +155,28 @@ Gdy doświadczenie przebiega **etap po etapie**, a szanse poszczególnych wynik�
   P(B,B) = 9/25   P(B,C) = 6/25   P(C,B) = 6/25   P(C,C) = 4/25
 ```
 
-Sprawdź najpierw sumę wszystkich końcówek drzewa (test kontrolny!):
-
-$$
-\frac{9}{25} + \frac{6}{25} + \frac{6}{25} + \frac{4}{25} = \frac{25}{25} = 1
-$$
-
-Kule różnych kolorów otrzymujemy w dwóch rozłącznych scenariuszach: $(\text{B}, \text{C})$ **albo** $(\text{C}, \text{B})$. Dodajemy ich prawdopodobieństwa:
-
-$$
-P(\text{różne kolory}) = \frac{6}{25} + \frac{6}{25} = \frac{12}{25} = 0{,}48
-$$
+```derivation
+title: 'Przykład 2 – Obliczenia z drzewka probabilistycznego'
+intro: 'Najpierw sprawdzamy sumę wszystkich końcówek drzewa (test kontrolny), a następnie wyznaczamy prawdopodobieństwo wylosowania kul różnych kolorów.'
+steps:
+  - label: 'Krok 1 – Test kontrolny wszystkich gałęzi'
+    text: 'Suma prawdopodobieństw wszystkich możliwych zakończeń doświadczenia musi być równa $1$.'
+    eq: '\frac{9}{25} + \frac{6}{25} + \frac{6}{25} + \frac{4}{25} = \frac{25}{25} = 1'
+    op: 'Wybieramy gałęzie sprzyjające zdarzeniu „różne kolory”'
+    why: 'Kule różnych kolorów otrzymujemy w dwóch rozłącznych scenariuszach: $(\text{B}, \text{C})$ oraz $(\text{C}, \text{B})$.'
+  - label: 'Krok 2 – Prawdopodobieństwa sprzyjających gałęzi'
+    text: 'Wzdłuż każdej gałęzi mnożymy prawdopodobieństwa kolejnych losowań.'
+    eq: 'P(\text{B}, \text{C}) = \frac{3}{5} \cdot \frac{2}{5} = \frac{6}{25}'
+    op: 'Analogicznie wyznaczamy drugą sprzyjającą gałąź $(\text{C}, \text{B})$'
+    why: 'Kolejność ma znaczenie: najpierw czarna i potem biała to odrębna ścieżka na drzewku.'
+  - eq: 'P(\text{C}, \text{B}) = \frac{2}{5} \cdot \frac{3}{5} = \frac{6}{25}'
+    op: 'Dodajemy prawdopodobieństwa obu rozłącznych gałęzi'
+    why: 'Scenariusze $(\text{B}, \text{C})$ albo $(\text{C}, \text{B})$ nie mogą zajść jednocześnie, więc stosujemy regułę dodawania.'
+  - label: 'Krok 3 – Prawdopodobieństwo wylosowania kul różnych kolorów'
+    eq: 'P(\text{różne kolory}) = \frac{6}{25} + \frac{6}{25} = \frac{12}{25}'
+    note: 'W zapisie dziesiętnym: $\frac{12}{25} = 0{,}48$, czyli $48\%$.'
+result: 'Prawdopodobieństwo wylosowania kul różnych kolorów wynosi $\frac{12}{25}$ (czyli $0{,}48$).'
+```
 
 ## Obalenie „błędu gracza”: dlaczego moneta nie ma pamięci?
 
@@ -162,11 +190,11 @@ Za chwilę wykonasz **szósty rzut**. Jaka jest szansa, że teraz wreszcie wypad
 
 Wiele osób odruchowo odpowiada: „Przecież to niemożliwe, żeby ciągle wypadały orły! Teraz szansa na reszkę musi być ogromna, bo statystyka musi się wyrównać!”. To słynne złudzenie psychologiczne nazywa się **błędem gracza** (ang. *gambler's fallacy*).
 
-**Co się tu naprawdę dzieje?** Moneta to kawałek stopu metalu. Nie ma mózgu, nie prowadzi notatnika i **nie pamięta** poprzednich pięciu rzutów. Przed szóstym rzutem ma nadal dokładnie jedną stronę z orłem i jedną z reszką. Prawdopodobieństwo reszki w szóstym rzucie wynosi więc **dokładnie $\frac{1}{2} = 50\%$** – ani o ułamek procenta więcej!
+**Co się tu naprawdę dzieje?** Moneta to kawałek stopu metalu. Nie ma mózgu, nie prowadzi notatnika i **nie pamięta** poprzednich pięciu rzutów. Przed szóstym rzutem ma nadal dokładnie jedną stronę z orłem i jedną z reszką. Prawdopodobieństwo reszki w szóstym rzucie wynosi więc **dokładnie $\frac{1}{2}$ (czyli $50\%$)** – ani o ułamek procenta więcej!
 
 Skąd bierze się to silne złudzenie? Z pomylenia **dwóch zupełnie różnych momentów w czasie**:
 
-- **Przed pierwszym rzutem** szansa na serię sześciu orłów z rzędu rzeczywiście jest maleńka: $\left(\frac{1}{2}\right)^6 = \frac{1}{64} \approx 1{,}56\%$.
+- **Przed pierwszym rzutem** szansa na serię sześciu orłów z rzędu rzeczywiście jest maleńka: $\left(\frac{1}{2}\right)^6 = \frac{1}{64}$ (około $1{,}56\%$).
 - **Gdy pięć orłów już wypadło**, przeszłość jest faktem. Ze wszystkich $64$ możliwych sześcioelementowych ciągów w grze zostały już tylko **dwa**: `OOOOOO` oraz `OOOOOR` – i oba mają dokładnie taką samą szansę $\frac{1}{2}$!
 
 ```callout
@@ -178,40 +206,68 @@ text: '18 sierpnia 1913 roku w kasynie w Monte Carlo kulka na ruletce zatrzymał
 ## Poćwicz samodzielnie
 
 ```reveal
-title: 'Zadanie 1: Co najmniej jedna reszka w trzech rzutach monetą'
+title: 'Zadanie 1 – Co najmniej jedna reszka w trzech rzutach monetą'
 prompt: 'Rzucamy trzykrotnie symetryczną monetą. Oblicz prawdopodobieństwo zdarzenia $A$, że wypadnie **co najmniej jedna reszka**.'
 hint: 'Zamiast wypisywać wszystkie ciągi z jedną, dwiema lub trzema reszkami, znajdź jedyny wynik, w którym reszka nie pojawia się ani razu.'
-answer: |
-  Liczba wszystkich równoprawnych trójek rzutów wynosi $|\Omega| = 2 \cdot 2 \cdot 2 = 8$.
-  Zdarzenie przeciwne $A'$ oznacza „nie wypadnie ani jedna reszka”, czyli wypadną same orły: $A' = \{(\text{O}, \text{O}, \text{O})\}$. Stąd $|A'| = 1$ oraz $P(A') = \frac{1}{8}$.
-  Zatem:
-  $P(A) = 1 - P(A') = 1 - \frac{1}{8} = \frac{7}{8} = 0{,}875$.
+steps:
+  - label: 'Krok 1 – Liczba wszystkich wyników'
+    text: 'W każdym z trzech rzutów monetą możliwe są $2$ równoprawne wyniki (orzeł lub reszka).'
+    eq: '\lvert \Omega \rvert = 2 \cdot 2 \cdot 2 = 8'
+    op: 'Przechodzimy do zdarzenia przeciwnego $A''$'
+    why: 'Zdarzenie przeciwne do „co najmniej jedna reszka” brzmi „ani jedna reszka” i składa się z zaledwie jednego wyniku.'
+  - label: 'Krok 2 – Prawdopodobieństwo zdarzenia przeciwnego $A''$'
+    text: 'Brak reszek oznacza same orły: $A'' = \{(\text{O}, \text{O}, \text{O})\}$, więc $\lvert A'' \rvert = 1$.'
+    eq: 'P(A'') = \frac{1}{8}'
+    op: 'Korzystamy ze wzoru $P(A) = 1 - P(A'')$'
+    why: 'Zdarzenie $A$ i jego przeciwieństwo $A''$ dopełniają się do $1$.'
+  - label: 'Krok 3 – Prawdopodobieństwo zdarzenia $A$'
+    eq: 'P(A) = 1 - \frac{1}{8} = \frac{7}{8}'
+    note: 'W postaci dziesiętnej: $\frac{7}{8} = 0{,}875$.'
+result: 'Prawdopodobieństwo wyrzucenia co najmniej jednej reszki wynosi $\frac{7}{8}$ (czyli $0{,}875$).'
 ```
 
 ```reveal
-title: 'Zadanie 2: Loteria ze zwracaniem losu'
+title: 'Zadanie 2 – Loteria ze zwracaniem losu'
 prompt: 'W pudełku znajduje się $10$ losów, z czego $3$ są wygrywające, a $7$ pustych. Losujemy jeden los, sprawdzamy go, **wrzucamy z powrotem** do pudełka i losujemy drugi raz. Jakie jest prawdopodobieństwo, że **co najmniej raz** trafimy los wygrywający?'
 hint: 'Najwygodniej policzyć na drzewku gałąź zdarzenia przeciwnego: „w pierwszym losowaniu pusty I w drugim losowaniu pusty”, a potem odjąć od $1$.'
-answer: |
-  W pojedynczym losowaniu prawdopodobieństwo losu pustego wynosi $\frac{7}{10}$, a wygrywającego $\frac{3}{10}$.
-  Zdarzenie przeciwne $A'$ polega na dwukrotnym wylosowaniu losu pustego:
-  $P(A') = \frac{7}{10} \cdot \frac{7}{10} = \frac{49}{100}$.
-  Zatem prawdopodobieństwo co najmniej jednej wygranej wynosi:
-  $P(A) = 1 - \frac{49}{100} = \frac{51}{100} = 0{,}51$.
+steps:
+  - label: 'Krok 1 – Prawdopodobieństwo losu pustego w jednym losowaniu'
+    text: 'Spośród $10$ losów $7$ jest pustych. Ponieważ los wraca do pudełka, w obu losowaniach szanse są identyczne.'
+    eq: 'P(\text{pusty}) = \frac{7}{10}'
+    op: 'Obliczamy prawdopodobieństwo zdarzenia przeciwnego $A''$'
+    why: 'Przeciwieństwem „co najmniej jednej wygranej” jest wylosowanie losu pustego w pierwszym **i** w drugim losowaniu.'
+  - label: 'Krok 2 – Dwukrotne wylosowanie losu pustego ($A''$)'
+    text: 'Wzdłuż jednej gałęzi drzewka mnożymy prawdopodobieństwa kolejnych etapów.'
+    eq: 'P(A'') = \frac{7}{10} \cdot \frac{7}{10} = \frac{49}{100}'
+    op: 'Odejmujemy $P(A'')$ od $1$'
+    why: 'Stosujemy zależność $P(A) = 1 - P(A'')$, aby wyznaczyć szansę na co najmniej jeden los wygrywający.'
+  - label: 'Krok 3 – Prawdopodobieństwo zdarzenia $A$'
+    eq: 'P(A) = 1 - \frac{49}{100} = \frac{51}{100}'
+    note: 'W postaci dziesiętnej: $\frac{51}{100} = 0{,}51$ (czyli $51\%$).'
+result: 'Prawdopodobieństwo trafienia co najmniej jednego losu wygrywającego wynosi $\frac{51}{100}$ (czyli $0{,}51$).'
 ```
 
 ```reveal
-title: 'Zadanie 3: Dwie kostki i suma mniejsza od 11'
+title: 'Zadanie 3 – Dwie kostki i suma mniejsza od 11'
 prompt: 'Rzucamy dwiema symetrycznymi sześciennymi kostkami do gry. Oblicz prawdopodobieństwo, że suma wyrzuconych oczek jest **mniejsza od $11$**.'
 hint: 'Liczb mniejszych od $11$ jest bardzo dużo, ale sum większych lub równych $11$ jest malutko – tylko $11$ oraz $12$! Policz najpierw zdarzenie przeciwne.'
-answer: |
-  Wszystkich równoprawnych par wyników $(a, b)$ jest $|\Omega| = 6 \cdot 6 = 36$.
-  Zdarzenie przeciwne $A'$ oznacza: „suma oczek wynosi co najmniej $11$” (czyli $11$ albo $12$).
-  Wypisujemy sprzyjające $A'$ pary:
-  - suma $11$: $(5, 6)$ oraz $(6, 5)$ – $2$ pary,
-  - suma $12$: $(6, 6)$ – $1$ para.
-  Łącznie $|A'| = 3$, więc $P(A') = \frac{3}{36} = \frac{1}{12}$.
-  Ostatecznie $P(A) = 1 - \frac{1}{12} = \frac{11}{12}$.
+steps:
+  - label: 'Krok 1 – Przestrzeń zdarzeń elementarnych'
+    text: 'Wszystkie uporządkowane pary wyników $(a, b)$ na dwóch kostkach są jednakowo prawdopodobne.'
+    eq: '\lvert \Omega \rvert = 6 \cdot 6 = 36'
+    op: 'Opisujemy zdarzenie przeciwne $A''$'
+    why: 'Zamiast zliczać dziewięć sum od $2$ do $10$, znacznie szybciej wypisać tylko wyniki o sumie co najmniej $11$ (czyli $11$ lub $12$).'
+  - label: 'Krok 2 – Pary sprzyjające zdarzeniu przeciwnemu $A''$'
+    text: 'Dla sumy $11$ mamy $2$ pary: $(5, 6)$ i $(6, 5)$, a dla sumy $12$ dokładnie $1$ parę: $(6, 6)$.'
+    eq: '\lvert A'' \rvert = 2 + 1 = 3'
+    op: 'Obliczamy prawdopodobieństwo $P(A'')$'
+    why: 'Dzielimy liczbę wyników sprzyjających zdarzeniu przeciwnemu przez wszystkie $36$ równoprawnych par.'
+  - eq: 'P(A'') = \frac{3}{36} = \frac{1}{12}'
+    op: 'Wyznaczamy $P(A) = 1 - P(A'')$'
+    why: 'Odejmujemy prawdopodobieństwo sumy co najmniej $11$ od jedynki.'
+  - label: 'Krok 3 – Prawdopodobieństwo zdarzenia $A$'
+    eq: 'P(A) = 1 - \frac{1}{12} = \frac{11}{12}'
+result: 'Prawdopodobieństwo otrzymania sumy oczek mniejszej od $11$ wynosi $\frac{11}{12}$.'
 ```
 
 ## Fiszki: najważniejsze intuicje probabilistyczne
@@ -263,7 +319,24 @@ questions:
         feedback: '$\frac{1}{32}$ to prawdopodobieństwo zdarzenia przeciwnego (samych reszek). Trzeba je jeszcze odjąć od $1$!'
       - text: '$\frac{15}{16}$'
         feedback: '$\frac{15}{16}$ to wynik dla $4$ rzutów monetą ($2^4 = 16$). Dla $5$ rzutów mamy $2^5 = 32$ możliwości.'
-    explanation: 'Wszystkich wyników jest $|\Omega| = 2^5 = 32$. Jedyny wynik bez orła to pięć reszek, więc $P(A'') = \frac{1}{32}$, a stąd $P(A) = 1 - \frac{1}{32} = \frac{31}{32}$.'
+    explanation: |
+      Wszystkich równoprawnych wyników jest:
+
+      $$
+      \lvert \Omega \rvert = 2^5 = 32
+      $$
+
+      Jedyny wynik bez orła to pięć reszek (zdarzenie przeciwne $A'$), więc:
+
+      $$
+      P(A') = \frac{1}{32}
+      $$
+
+      Odejmujemy to prawdopodobieństwo od jedynki:
+
+      $$
+      P(A) = 1 - \frac{1}{32} = \frac{31}{32}
+      $$
   - question: 'Uczciwą sześcienną kostką rzucono $4$ razy i za każdym razem wypadła szóstka. Jakie jest prawdopodobieństwo, że w **piątym rzucie** NIE wypadnie szóstka?'
     options:
       - text: 'Dokładnie $\frac{5}{6}$'
@@ -279,7 +352,7 @@ questions:
 
 ## Podsumowanie
 
-- **Definicja klasyczna** $P(A) = \frac{|A|}{|\Omega|}$ ma jeden nienaruszalny warunek: wszystkie zdarzenia elementarne w $\Omega$ muszą być **jednakowo prawdopodobne**.
+- **Definicja klasyczna** $P(A) = \frac{\lvert A \rvert}{\lvert \Omega \rvert}$ ma jeden nienaruszalny warunek: wszystkie zdarzenia elementarne w $\Omega$ muszą być **jednakowo prawdopodobne**.
 - W zadaniach z dwiema kostkami lub monetami nie myl sumy albo opisu słownego z przestrzenią $\Omega$ – rozróżniaj elementy (np. czerwona i niebieska kostka daje $36$ równoprawnych par).
 - Każde prawdopodobieństwo mieści się w przedziale $[0, 1]$ ($P(\emptyset) = 0$, $P(\Omega) = 1$).
 - Gdy widzisz sformułowanie **„co najmniej raz”**, najpierw sprawdź, czy nie lepiej policzyć **prawdopodobieństwa zdarzenia przeciwnego** („ani razu”) i zastosować wzór $P(A) = 1 - P(A')$.

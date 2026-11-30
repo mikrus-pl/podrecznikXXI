@@ -60,7 +60,18 @@ $$
 ```callout
 kind: ciekawostka
 title: 'Ile elektronów mieści się w jednym kulombie?'
-text: 'Jednostka $1\text{ C}$ (kulomb, nazwana na cześć francuskiego fizyka Charles''a Coulomba) jest w elektrostatyce gigantyczna. Żeby zebrać ładunek $-1\text{ C}$, trzeba zgromadzić aż $N = \frac{1\text{ C}}{1{,}6 \cdot 10^{-19}\text{ C}} = 6{,}25 \cdot 10^{18}$ elektronów – ponad sześć trylionów! Typowy naelektryzowany balonik nosi ładunek milion do miliarda razy mniejszy: rzędu nanokulombów ($\text{nC} = 10^{-9}\text{ C}$) albo mikrokulombów ($\mu\text{C} = 10^{-6}\text{ C}$).'
+text: |
+  Jednostka $1\text{ C}$ (kulomb, nazwana na cześć francuskiego fizyka Charles'a Coulomba) jest w elektrostatyce gigantyczna. Żeby zebrać ładunek $-1\text{ C}$, trzeba zgromadzić ponad sześć trylionów elektronów:
+
+  $$
+  N = \frac{1\text{ C}}{1{,}6 \cdot 10^{-19}\text{ C}}
+  $$
+
+  $$
+  N = 6{,}25 \cdot 10^{18}
+  $$
+
+  Typowy naelektryzowany balonik nosi ładunek milion do miliarda razy mniejszy: rzędu nanokulombów ($1\text{ nC} = 10^{-9}\text{ C}$) albo mikrokulombów ($1\text{ }\mu\text{C} = 10^{-6}\text{ C}$).
 ```
 
 ## Zasada zachowania ładunku: portfel elektronów
@@ -153,39 +164,72 @@ Z dokładnie tego samego powodu balonik przykleja się do neutralnej ściany –
 
 ## Przykłady rozwiązane krok po kroku
 
-### Przykład 1. Ile elektronów przeszło podczas tarcia?
+```derivation
+title: 'Przykład 1 – Ile elektronów przeszło podczas tarcia?'
+intro: 'Plastikowa linijka po potarciu o wełniany sweter uzyskała ładunek $q = -3{,}2\text{ nC}$. Oblicz, ile elektronów przeszło ze swetra na linijkę i jaki ładunek pozostał na swetrze (zakładamy, że wcześniej oba ciała były obojętne).'
+steps:
+  - label: 'Krok 1 – Zamiana nanokulombów na kulomby'
+    text: 'Wyrażamy ładunek linijki w podstawowej jednostce układu SI, korzystając z przelicznika $1\text{ nC} = 10^{-9}\text{ C}$:'
+    eq: 'q = -3{,}2 \cdot 10^{-9}\text{ C}'
+    note: 'Znak minus oznacza nadmiar elektronów – linijka zyskała elektrony kosztem swetra.'
+    op: 'Zapisujemy związek między ładunkiem $q$ a liczbą elektronów $N$'
+    why: 'Ładunek elektryczny $q$ (od ang. *quantity*) jest skwantowany i stanowi wielokrotność ładunku elementarnego $e = 1{,}6 \cdot 10^{-19}\text{ C}$ (od *elementary charge*).'
+  - label: 'Krok 2 – Wyznaczenie wzoru na liczbę elektronów'
+    eq: '\lvert q \rvert = N \cdot e'
+    op: 'Dzielimy obie strony równania przez $e$'
+    why: 'Liczba elektronów $N$ (od ang. *number*) jest liczbą dodatnią i bezwymiarową, dlatego używamy wartości bezwzględnej ładunku $\lvert q \rvert$.'
+  - eq: 'N = \frac{\lvert q \rvert}{e}'
+    op: 'Podstawiamy dane liczbowe wyrażone w kulombach'
+    why: 'Obie wielkości mamy w kulombach ($\text{C}$), więc jednostki skrócą się dokładnie do liczby cząstek.'
+  - label: 'Krok 3 – Obliczenie liczby elektronów'
+    eq: 'N = \frac{3{,}2 \cdot 10^{-9}\text{ C}}{1{,}6 \cdot 10^{-19}\text{ C}}'
+    op: 'Dzielimy współczynniki liczbowe i odejmujemy wykładniki potęg dziesięciu'
+    why: 'Stosujemy prawo działań na potęgach $\frac{10^a}{10^b} = 10^{a-b}$. Odejmowanie liczby ujemnej zamienia się w dodawanie: $-9 + 19 = 10$.'
+  - eq: 'N = 2 \cdot 10^{10}'
+    note: 'To dokładnie $20$ miliardów elektronów.'
+    op: 'Stosujemy zasadę zachowania ładunku dla układu linijka–sweter'
+    why: 'Przed potarciem oba ciała były obojętne ($q_{\text{całk}} = 0$). W układzie izolowanym suma ładunków po potarciu musi nadal wynosić zero.'
+  - label: 'Krok 4 – Ładunek pozostały na swetrze'
+    eq: 'q_{\text{linijka}} + q_{\text{sweter}} = 0'
+    op: 'Podstawiamy $q_{\text{linijka}} = -3{,}2\text{ nC}$ i wyznaczamy $q_{\text{sweter}}$'
+    why: 'Sweter stracił dokładnie tyle samo elektronów, ile zyskała linijka, więc uzyskał ładunek dodatni o tej samej wartości bezwzględnej.'
+  - eq: 'q_{\text{sweter}} = +3{,}2\text{ nC}'
+result: 'Ze swetra na linijkę przeszło **$2 \cdot 10^{10}$** (czyli $20$ miliardów) elektronów, a na wełnianym swetrze pozostał ładunek **$+3{,}2\text{ nC}$**.'
+```
 
-Plastikowa linijka po potarciu o wełniany sweter uzyskała ładunek $q = -3{,}2\text{ nC}$. Oblicz, ile elektronów przeszło ze swetra na linijkę i jaki ładunek pozostał na swetrze (zakładamy, że wcześniej oba ciała były obojętne).
-
-**Rozwiązanie:**
-1. Zamieniamy nanokulomby na kulomby: $1\text{ nC} = 10^{-9}\text{ C}$, więc $q = -3{,}2 \cdot 10^{-9}\text{ C}$.
-2. Ponieważ ładunek jest ujemny, linijka **zyskała** elektrony. Dzielimy wartość bezwzględną ładunku przez ładunek elementarny $e = 1{,}6 \cdot 10^{-19}\text{ C}$:
-
-$$
-N = \frac{\lvert q \rvert}{e} = \frac{3{,}2 \cdot 10^{-9}\text{ C}}{1{,}6 \cdot 10^{-19}\text{ C}} = 2 \cdot 10^{-9 - (-19)} = 2 \cdot 10^{10}
-$$
-
-3. Na linijkę przeszło $2 \cdot 10^{10}$ (czyli $20$ miliardów) elektronów.
-4. Z zasady zachowania ładunku wynika, że skoro początkowo $q_{\text{całk}} = 0$, to wełniany sweter stracił dokładnie tyle samo elektronów i ma ładunek $q_{\text{sweter}} = +3{,}2\text{ nC}$.
-
-### Przykład 2. Dwie identyczne metalowe kule po zetknięciu
-
-Dwie identyczne metalowe kule na izolujących podstawkach mają ładunki $q_1 = +6\text{ }\mu\text{C}$ oraz $q_2 = -2\text{ }\mu\text{C}$. Kule zetknięto ze sobą, a następnie rozsunięto. Jaki ładunek ma każda z kul po rozsunięciu i w którą stronę przepłynęły elektrony?
-
-**Rozwiązanie:**
-1. Z zasady zachowania ładunku obliczamy całkowity ładunek układu przed zetknięciem:
-
-$$
-q_{\text{całk}} = q_1 + q_2 = (+6\text{ }\mu\text{C}) + (-2\text{ }\mu\text{C}) = +4\text{ }\mu\text{C}
-$$
-
-2. Ponieważ obie kule są **identycznymi przewodnikami**, po zetknięciu swobodne elektrony rozpływają się symetrycznie tak, że ładunek dzieli się dokładnie po równo:
-
-$$
-q_1' = q_2' = \frac{q_{\text{całk}}}{2} = \frac{+4\text{ }\mu\text{C}}{2} = +2\text{ }\mu\text{C}
-$$
-
-3. Kula 2 zmieniła ładunek z $-2\text{ }\mu\text{C}$ na $+2\text{ }\mu\text{C}$, czyli oddała ładunek ujemny równy $-4\text{ }\mu\text{C}$. **Elektrony przepłynęły z kuli 2 na kulę 1**, zmniejszając niedobór elektronów na kuli 1 (z $+6\text{ }\mu\text{C}$ do $+2\text{ }\mu\text{C}$).
+```derivation
+title: 'Przykład 2 – Dwie identyczne metalowe kule po zetknięciu'
+intro: 'Dwie identyczne metalowe kule na izolujących podstawkach mają ładunki $q_1 = +6\text{ }\mu\text{C}$ oraz $q_2 = -2\text{ }\mu\text{C}$. Kule zetknięto ze sobą, a następnie rozsunięto. Jaki ładunek ma każda z kul po rozsunięciu i w którą stronę przepłynęły elektrony?'
+steps:
+  - label: 'Krok 1 – Całkowity ładunek układu przed zetknięciem'
+    text: 'Z zasady zachowania ładunku zapisujemy algebraiczną sumę ładunków obu kul:'
+    eq: 'q_{\text{całk}} = q_1 + q_2'
+    op: 'Podstawiamy wartości ładunków z zachowaniem ich znaków'
+    why: 'Ładunek elektryczny $q$ (tutaj w mikrokulombach, $\mu\text{C}$) dodaje się algebraicznie – znaki $+$ i $-$ oznaczają odpowiednio niedobór i nadmiar elektronów.'
+  - eq: 'q_{\text{całk}} = (+6\text{ }\mu\text{C}) + (-2\text{ }\mu\text{C})'
+    op: 'Wykonujemy dodawanie'
+    why: 'Część nadmiarowych elektronów z kuli 2 zobojętni część niedoboru elektronów na kuli 1.'
+  - eq: 'q_{\text{całk}} = +4\text{ }\mu\text{C}'
+    op: 'Dzielimy całkowity ładunek po równo między obie kule'
+    why: 'Kule są identycznymi przewodnikami, więc po zetknięciu swobodne elektrony rozpływają się symetrycznie tak, że $q_1'' = q_2''$.'
+  - label: 'Krok 2 – Podział ładunku po zetknięciu'
+    eq: 'q_1'' = \frac{q_{\text{całk}}}{2}'
+    op: 'Podstawiamy $q_{\text{całk}} = +4\text{ }\mu\text{C}$'
+    why: 'Ze względu na identyczność kul ten sam wynik dotyczy obu kul po rozsunięciu.'
+  - eq: 'q_1'' = \frac{+4\text{ }\mu\text{C}}{2}'
+    op: 'Obliczamy ładunek końcowy każdej kuli'
+    why: 'Izolujące podstawki uniemożliwiają odpływ ładunku do otoczenia.'
+  - eq: 'q_1'' = +2\text{ }\mu\text{C}, \qquad q_2'' = +2\text{ }\mu\text{C}'
+    op: 'Sprawdzamy zmianę ładunku kuli 2, aby ustalić kierunek ruchu elektronów'
+    why: 'W metalach przemieszczają się wyłącznie ujemnie naładowane elektrony. Różnica $\Delta q_2 = q_2'' - q_2$ pokaże, czy kula 2 oddała, czy przyjęła elektrony.'
+  - label: 'Krok 3 – Kierunek przepływu elektronów'
+    eq: '\Delta q_2 = (+2\text{ }\mu\text{C}) - (-2\text{ }\mu\text{C})'
+    op: 'Obliczamy zmianę ładunku kuli 2'
+    why: 'Wzrost ładunku (zmiana dodatnia) oznacza utratę ujemnych elektronów.'
+  - eq: '\Delta q_2 = +4\text{ }\mu\text{C}'
+    note: 'Kula 2 oddała ładunek ujemny równy $-4\text{ }\mu\text{C}$ na kulę 1.'
+result: 'Po rozsunięciu każda z kul ma ładunek **$+2\text{ }\mu\text{C}$**. **Elektrony przepłynęły z kuli 2 na kulę 1**, zmniejszając niedobór elektronów na kuli 1 z $+6\text{ }\mu\text{C}$ do $+2\text{ }\mu\text{C}$.'
+```
 
 ## Zadania do samodzielnego sprawdzenia
 
@@ -193,15 +237,58 @@ $$
 title: 'Zadanie 1: Szklana pałeczka i jedwab'
 prompt: 'Obojętną szklaną pałeczkę potarto o obojętną chustkę z jedwabiu. W wyniku tarcia ze szkła na jedwab przeszło $5 \cdot 10^{11}$ elektronów. Oblicz ładunek pałeczki oraz ładunek jedwabiu po potarciu. Wynik wyraź w nanokulombach ($\text{nC}$).'
 hint: 'Pomnóż liczbę elektronów $N$ przez ładunek elementarny $e = 1{,}6 \cdot 10^{-19}\text{ C}$. Pamiętaj, że utrata elektronów daje znak $+$, a ich zysk znak $-$.'
-answer: 'Wartość przeniesionego ładunku wynosi $\lvert q \rvert = N \cdot e = 5 \cdot 10^{11} \cdot 1{,}6 \cdot 10^{-19}\text{ C} = 8 \cdot 10^{-8}\text{ C} = 80 \cdot 10^{-9}\text{ C} = 80\text{ nC}$. Szkło oddało elektrony, więc ma ładunek $+80\text{ nC}$, a jedwab przyjął elektrony, więc ma ładunek $-80\text{ nC}$. Suma ładunków nadal wynosi $0$.'
+steps:
+  - label: 'Krok 1 – Wartość przeniesionego ładunku w kulombach'
+    eq: '\lvert q \rvert = N \cdot e'
+    op: 'Podstawiamy liczbę elektronów $N$ i ładunek elementarny $e$'
+    why: 'Każdy z $N = 5 \cdot 10^{11}$ elektronów (symbol $N$ od ang. *number*) przenosi ładunek o wartości $e = 1{,}6 \cdot 10^{-19}\text{ C}$ (od *elementary charge*).'
+  - eq: '\lvert q \rvert = 5 \cdot 10^{11} \cdot 1{,}6 \cdot 10^{-19}\text{ C}'
+    op: 'Mnożymy współczynniki ($5 \cdot 1{,}6$) i dodajemy wykładniki potęg dziesięciu'
+    why: 'Z prawa mnożenia potęg o tej samej podstawie dodajemy wykładniki ($11 - 19 = -8$), skąd otrzymujemy $10^{-8}$.'
+  - eq: '\lvert q \rvert = 8 \cdot 10^{-8}\text{ C}'
+    op: 'Przekształcamy potęgę do $10^{-9}\text{ C}$, aby wyrazić wynik w nanokulombach'
+    why: 'Przedrostek nano oznacza $1\text{ nC} = 10^{-9}\text{ C}$. Mnożymy $8$ przez $10$ i jednocześnie zmniejszamy wykładnik z $-8$ na $-9$, aby wartość liczby się nie zmieniła.'
+  - label: 'Krok 2 – Zamiana na nanokulomby'
+    eq: '\lvert q \rvert = 80 \cdot 10^{-9}\text{ C}'
+    op: 'Zastępujemy $10^{-9}\text{ C}$ jednostką $\text{nC}$'
+    why: 'Otrzymujemy czytelny zapis w jednostce wymaganej w treści zadania.'
+  - eq: '\lvert q \rvert = 80\text{ nC}'
+    op: 'Ustalamy znaki ładunków na obu ciałach'
+    why: 'Elektrony mają ładunek ujemny: ciało, które je oddaje (szkło), zyskuje niedobór elektronów (znak $+$), a ciało, które je przyjmuje (jedwab), zyskuje nadmiar elektronów (znak $-$).'
+result: 'Szklana pałeczka ma ładunek **$+80\text{ nC}$**, a jedwab ma ładunek **$-80\text{ nC}$**. Zgodnie z zasadą zachowania ładunku suma ładunków nadal wynosi $0$.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Dwa kolejne zetknięcia trzech metalowych kul'
 prompt: 'Dwie jednakowe metalowe kule A i B mają ładunki $q_A = -10\text{ nC}$ oraz $q_B = +4\text{ nC}$. Kule zetknięto i rozsunięto, a potem kulę A zetknięto jeszcze z trzecią, identyczną, początkowo obojętną kulą C. Jakie są końcowe ładunki wszystkich trzech kul?'
 hint: 'Zastosuj zasadę zachowania ładunku osobno dla pierwszego styku (A z B), a potem dla drugiego styku (A z C).'
-answer: |
-  Po pierwszym zetknięciu A i B ich łączny ładunek wynosi $-10\text{ nC} + 4\text{ nC} = -6\text{ nC}$, więc po rozsunięciu $q_A' = q_B' = -3\text{ nC}$. Następnie łączymy A ($-3\text{ nC}$) z obojętną kulą C ($0\text{ nC}$); suma to $-3\text{ nC}$, więc dzieli się po równo: $q_A'' = q_C'' = -1{,}5\text{ nC}$. Końcowe ładunki: $q_A = -1{,}5\text{ nC}$, $q_B = -3\text{ nC}$, $q_C = -1{,}5\text{ nC}$ (suma nadal daje $-6\text{ nC}$!).
+steps:
+  - label: 'Krok 1 – Łączny ładunek kul A i B przy pierwszym styku'
+    eq: 'q_{AB} = q_A + q_B'
+    op: 'Podstawiamy $q_A = -10\text{ nC}$ oraz $q_B = +4\text{ nC}$'
+    why: 'Zasada zachowania ładunku pozwala zsumować ładunki obu kul przed wyrównaniem; znaki $+$ i $-$ trzeba zachować.'
+  - eq: 'q_{AB} = (-10\text{ nC}) + (+4\text{ nC})'
+    op: 'Obliczamy sumę ładunków'
+    why: 'Ujemny wynik oznacza, że w parze A–B przeważa nadmiar elektronów.'
+  - eq: 'q_{AB} = -6\text{ nC}'
+    op: 'Dzielimy łączny ładunek po równo na dwie identyczne kule'
+    why: 'Ponieważ kule A i B są jednakowymi przewodnikami, ładunek dzieli się symetrycznie: $q_A'' = q_B''$.'
+  - eq: 'q_A'' = \frac{-6\text{ nC}}{2}'
+    op: 'Wyznaczamy ładunki kul A i B po pierwszym rozsunięciu'
+    why: 'Kula B nie uczestniczy już w kolejnym zetknięciu, więc jej ładunek nie ulegnie już zmianie.'
+  - eq: 'q_A'' = -3\text{ nC}, \qquad q_B'' = -3\text{ nC}'
+    op: 'Przechodzimy do drugiego styku: kula A ($-3\text{ nC}$) z obojętną kulą C ($0\text{ nC}$)'
+    why: 'Łączny ładunek nowej pary A–C jest sumą ładunku $q_A''$ i początkowego ładunku $q_C = 0\text{ nC}$.'
+  - label: 'Krok 2 – Podział ładunku między kulami A i C'
+    eq: 'q_{AC} = (-3\text{ nC}) + 0\text{ nC}'
+    op: 'Dzielimy ładunek $-3\text{ nC}$ po równo między dwie identyczne kule A i C'
+    why: 'Swobodne elektrony znów rozpływają się po równo między oba identyczne przewodniki.'
+  - eq: 'q_A'''' = \frac{-3\text{ nC}}{2}'
+    op: 'Wyznaczamy końcowe ładunki kul A i C'
+    why: 'Możemy na koniec sprawdzić bilans całkowity całego układu trzech kul.'
+  - eq: 'q_A'''' = -1{,}5\text{ nC}, \qquad q_C'''' = -1{,}5\text{ nC}'
+    note: 'Sprawdzenie bilansu: $(-1{,}5\text{ nC}) + (-3\text{ nC}) + (-1{,}5\text{ nC}) = -6\text{ nC}$ – całkowity ładunek układu został zachowany.'
+result: 'Końcowe ładunki kul wynoszą: **$q_A = -1{,}5\text{ nC}$**, **$q_B = -3\text{ nC}$** oraz **$q_C = -1{,}5\text{ nC}$**.'
 ```
 
 ## Utrwal pojęcia i terminologię angielską
@@ -253,8 +340,27 @@ questions:
       - text: '$+3\text{ }\mu\text{C}$'
         feedback: 'Dodaj ładunki ze znakami: $(+8) + (-14) = -6\text{ }\mu\text{C}$. Podzielone na dwie równe kule daje $-3\text{ }\mu\text{C}$.'
       - text: '$-11\text{ }\mu\text{C}$'
-        feedback: 'Nie odejmujemy wartości – dodajemy algebraicznie: $q_{\text{całk}} = 8 - 14 = -6\text{ }\mu\text{C}$, a potem dzielimy przez $2$.'
-    explanation: 'Zasada zachowania ładunku daje $q_{\text{całk}} = (+8\text{ }\mu\text{C}) + (-14\text{ }\mu\text{C}) = -6\text{ }\mu\text{C}$, co rozkłada się równo na obie jednakowe kule: po $-3\text{ }\mu\text{C}$.'
+        feedback: 'Nie odejmujemy wartości – dodajemy algebraicznie ze znakami (suma wynosi $-6\text{ }\mu\text{C}$), a potem dzielimy przez $2$.'
+    explanation: |
+      Z zasady zachowania ładunku obliczamy całkowity ładunek obu kul:
+
+      $$
+      q_{\text{całk}} = (+8\text{ }\mu\text{C}) + (-14\text{ }\mu\text{C})
+      $$
+
+      $$
+      q_{\text{całk}} = -6\text{ }\mu\text{C}
+      $$
+
+      Ponieważ kule są identycznymi przewodnikami, każda z nich otrzymuje połowę całkowitego ładunku:
+
+      $$
+      q' = \frac{-6\text{ }\mu\text{C}}{2}
+      $$
+
+      $$
+      q' = -3\text{ }\mu\text{C}
+      $$
 ```
 
 ## Podsumowanie

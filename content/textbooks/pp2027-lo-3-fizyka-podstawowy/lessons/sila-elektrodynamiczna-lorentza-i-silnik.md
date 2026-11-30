@@ -36,12 +36,12 @@ text: '**Siła Lorentza** $\vec{F}_L$ to siła magnetyczna działająca na pojed
 Zwróć uwagę na trzy niezwykle ważne sytuacje, w których **siła Lorentza wynosi dokładnie ZERO** ($F_L = 0$):
 1. Cząstka jest **elektrycznie obojętna** ($q = 0$, np. neutron) – pole magnetyczne jej nie „widzi”.
 2. Cząstka **spoczywa** ($v = 0$) – nieruchomy ładunek w polu magnetycznym nie doznaje żadnej siły magnetycznej!
-3. Cząstka leci **równolegle** (lub antyrównolegle) do linii pola $\vec{B}$ – wtedy kąt między $\vec{v}$ a $\vec{B}$ wynosi $0^\circ$ lub $180^\circ$ (we wzorze ogólnym występuje czynnik $\sin\alpha$, a $\sin 0^\circ = \sin 180^\circ = 0$).
+3. Cząstka leci **równolegle** (lub antyrównolegle) do linii pola $\vec{B}$ – wtedy kąt między $\vec{v}$ a $\vec{B}$ wynosi $0^\circ$ lub $180^\circ$ (we wzorze ogólnym występuje czynnik $\sin\alpha$, a $\sin 0^\circ = 0$ oraz $\sin 180^\circ = 0$).
 
 A teraz **najbardziej zadziwiająca własność siły Lorentza**: jest ona ZAWSZE **prostopadła jednocześnie do prędkości $\vec{v}$ oraz do wektora pola $\vec{B}$**!
 
 Pomyśl, co to oznacza dla ruchu cząstki:
-- Skoro siła $\vec{F}_L$ działa zawsze pod kątem $90^\circ$ do kierunku ruchu, to **nie wykonuje żadnej pracy** ($W = F \cdot s \cdot \cos 90^\circ = 0$)!
+- Skoro siła $\vec{F}_L$ działa zawsze pod kątem $90^\circ$ do kierunku ruchu, to **nie wykonuje żadnej pracy** ($W = F \cdot s \cdot \cos 90^\circ$, a ponieważ $\cos 90^\circ = 0$, praca wynosi $W = 0$)!
 - Skoro nie wykonuje pracy, to **nie zmienia energii kinetycznej cząstki – nie przyspiesza jej ani nie hamuje co do wartości prędkości**!
 - Zamiast tego działa dokładnie jak **siła dośrodkowa** (ang. *centripetal force*): stale skręca kierunek lotu cząstki, zmuszając ją do ruchu po **okręgu** (gdy wleciała prostopadle do $\vec{B}$) albo po **linii śrubowej / helisie** (gdy wleciała ukośnie)!
 
@@ -156,34 +156,47 @@ W prawdziwych silnikach zamiast jednej ramki stosuje się wiele cewek ustawionyc
 
 ### Przykład 1. Siła elektrodynamiczna działająca na przewód
 
-Prosty poziomy przewód o długości $l = 20\text{ cm}$ znajduje się całkowicie w jednorodnym polu magnetycznym o indukcji $B = 0{,}4\text{ T}$, skierowanym przed kartkę ku Tobie ($\odot$). Przez przewód płynie prąd $I = 5\text{ A}$ poziomo w prawo. Oblicz wartość siły elektrodynamicznej i określ jej zwrot.
-
-**Rozwiązanie:**
-1. Zamieniamy długość na metry: $l = 20\text{ cm} = 0{,}2\text{ m}$.
-2. Ponieważ prąd płynie w płaszczyźnie kartki (w prawo), a pole wychodzi prostopadle z kartki ($\odot$), kąt wynosi $90^\circ$. Obliczamy wartość siły:
-
-$$
-F = B \cdot I \cdot l = 0{,}4\text{ T} \cdot 5\text{ A} \cdot 0{,}2\text{ m} = 0{,}4\text{ N}
-$$
-
-3. Wyznaczamy zwrot regułą lewej dłoni:
-   - Linie pola wychodzą z kartki ku Tobie ($\odot$), więc aby „wbijały się” w **wewnętrzną** stronę lewej dłoni, odwróć wnętrze dłoni **w stronę kartki/ekranu**.
-   - Skieruj cztery wyprostowane palce **w prawo** (wzdłuż umownego prądu $I$).
-   - Odchylony kciuk wskazuje pionowo **w dół**!
-4. Na przewód działa siła elektrodynamiczna o wartości $0{,}4\text{ N}$ skierowana pionowo **w dół**.
+```derivation
+title: 'Przykład 1 – Siła elektrodynamiczna działająca na przewód'
+intro: 'Prosty poziomy przewód o długości $l = 20\text{ cm}$ znajduje się całkowicie w jednorodnym polu magnetycznym o indukcji $B = 0{,}4\text{ T}$, skierowanym przed kartkę ku Tobie ($\odot$). Przez przewód płynie prąd $I = 5\text{ A}$ poziomo w prawo. Oblicz wartość siły elektrodynamicznej i określ jej zwrot.'
+steps:
+  - label: 'Krok 1 – Zamiana długości przewodu na metry'
+    text: 'Przedrostek centy ($\text{c}$) oznacza setną część metra, więc zapisujemy długość $l$ w układzie SI.'
+    eq: 'l = 0{,}2\text{ m}'
+    op: 'Wybieramy wzór na wartość siły elektrodynamicznej dla kąta prostego'
+    why: 'Prąd płynie w płaszczyźnie kartki (w prawo), a pole $\vec{B}$ wychodzi prostopadle z kartki ($\odot$), więc kąt wynosi $90^\circ$ i stosujemy $F = B \cdot I \cdot l$ ($B$ – indukcja w teslach $\text{T}$, $I$ – natężenie prądu w amperach $\text{A}$, $l$ – *length* w metrach $\text{m}$).'
+  - label: 'Krok 2 – Podstawienie danych do wzoru'
+    eq: 'F = B \cdot I \cdot l'
+    op: 'Podstawiamy wartości liczbowe wraz z jednostkami'
+    why: 'Iloczyn jednostek $\text{T} \cdot \text{A} \cdot \text{m}$ daje dokładnie niuton ($\text{N}$).'
+  - eq: 'F = 0{,}4\text{ T} \cdot 5\text{ A} \cdot 0{,}2\text{ m} = 0{,}4\text{ N}'
+    op: 'Wyznaczamy zwrot siły za pomocą reguły lewej dłoni'
+    why: 'Wzór oblicza wyłącznie wartość siły $F$ (*force*); jej zwrot zależy od wzajemnego ustawienia wektora pola $\vec{B}$ i umownego kierunku prądu $I$.'
+  - label: 'Krok 3 – Wyznaczenie zwrotu regułą lewej dłoni'
+    text: 'Linie pola wychodzą z kartki ku Tobie ($\odot$), więc odwróć **wewnętrzną** stronę lewej dłoni w stronę kartki, aby je „łapać”. Skieruj cztery wyprostowane palce w **prawo** (wzdłuż umownego prądu $I$) – wówczas odchylony kciuk wskazuje pionowo **w dół**.'
+result: 'Na przewód działa siła elektrodynamiczna o wartości $F = 0{,}4\text{ N}$ skierowana pionowo **w dół**.'
+```
 
 ### Przykład 2. Siła Lorentza działająca na proton
 
-Proton ($q = +1{,}6 \cdot 10^{-19}\text{ C}$) wpada prostopadle w jednorodne pole magnetyczne o indukcji $B = 0{,}5\text{ T}$ z prędkością $v = 2 \cdot 10^6\text{ m/s}$. Oblicz wartość siły Lorentza działającej na ten proton.
-
-**Rozwiązanie:**
-Korzystamy ze wzoru $F_L = \lvert q \rvert \cdot v \cdot B$ (bo $\vec{v} \perp \vec{B}$):
-
-$$
-F_L = 1{,}6 \cdot 10^{-19}\text{ C} \cdot 2 \cdot 10^6\text{ }\frac{\text{m}}{\text{s}} \cdot 0{,}5\text{ T} = 1{,}6 \cdot 10^{-13}\text{ N}
-$$
-
-Choć $1{,}6 \cdot 10^{-13}\text{ N}$ brzmi jak maleńka siła, pamiętaj o znikomej masie protonu ($m_p \approx 1{,}67 \cdot 10^{-27}\text{ kg}$) – daje mu ona gigantyczne przyspieszenie dośrodkowe rzędu $10^{14}\text{ m/s}^2$, ciasno zakrzywiając jego tor!
+```derivation
+title: 'Przykład 2 – Siła Lorentza działająca na proton'
+intro: 'Proton ($q = +1{,}6 \cdot 10^{-19}\text{ C}$) wpada prostopadle w jednorodne pole magnetyczne o indukcji $B = 0{,}5\text{ T}$ z prędkością $v = 2 \cdot 10^6\text{ m/s}$. Oblicz wartość siły Lorentza działającej na ten proton.'
+steps:
+  - label: 'Krok 1 – Wzór na wartość siły Lorentza'
+    text: 'Wszystkie wielkości są podane w jednostkach SI, a prędkość jest prostopadła do linii pola ($\vec{v} \perp \vec{B}$).'
+    eq: 'F_L = \lvert q \rvert \cdot v \cdot B'
+    op: 'Podstawiamy ładunek $q$, prędkość $v$ oraz indukcję $B$'
+    why: 'Ładunek $q$ (*quantity*) w kulombach ($\text{C}$), prędkość $v$ (*velocity*) w $\text{m/s}$ i indukcja $B$ w teslach ($\text{T}$) dają siłę Lorentza $F_L$ (*Lorentz force*) w niutonach ($\text{N}$).'
+  - label: 'Krok 2 – Podstawienie danych liczbowych'
+    eq: 'F_L = 1{,}6 \cdot 10^{-19}\text{ C} \cdot 2 \cdot 10^6\text{ }\frac{\text{m}}{\text{s}} \cdot 0{,}5\text{ T}'
+    op: 'Mnożymy współczynniki ($2 \cdot 0{,}5 = 1$) i dodajemy wykładniki ($-19 + 6 = -13$)'
+    why: 'Zauważ, jak wygodnie skraca się $2 \cdot 0{,}5 = 1$, dzięki czemu wynik odczytujemy bez żmudnych rachunków.'
+  - label: 'Krok 3 – Wynik i sens fizyczny'
+    eq: 'F_L = 1{,}6 \cdot 10^{-13}\text{ N}'
+    note: 'Choć $1{,}6 \cdot 10^{-13}\text{ N}$ brzmi jak maleńka siła, przy znikomej masie protonu ($m_p \approx 1{,}67 \cdot 10^{-27}\text{ kg}$) nadaje mu ona gigantyczne przyspieszenie dośrodkowe rzędu $10^{14}\text{ m/s}^2$, ciasno zakrzywiając jego tor.'
+result: 'Na proton działa siła Lorentza o wartości $F_L = 1{,}6 \cdot 10^{-13}\text{ N}$.'
+```
 
 ## Zadania do samodzielnego sprawdzenia
 
@@ -191,7 +204,21 @@ Choć $1{,}6 \cdot 10^{-13}\text{ N}$ brzmi jak maleńka siła, pamiętaj o znik
 title: 'Zadanie 1: Jakie natężenie prądu płynie w przewodzie?'
 prompt: 'Prosty przewód o długości $l = 50\text{ cm}$ umieszczono prostopadle do linii jednorodnego pola magnetycznego o indukcji $B = 0{,}2\text{ T}$. Pole działa na przewód siłą elektrodynamiczną o wartości $F = 0{,}3\text{ N}$. Oblicz natężenie prądu $I$ płynącego w tym przewodzie.'
 hint: 'Zamień $50\text{ cm}$ na metry i przekształć wzór $F = B \cdot I \cdot l$, aby wyznaczyć $I$.'
-answer: 'Mamy $l = 0{,}5\text{ m}$. Ze wzoru $F = B \cdot I \cdot l$ otrzymujemy $I = \frac{F}{B \cdot l} = \frac{0{,}3\text{ N}}{0{,}2\text{ T} \cdot 0{,}5\text{ m}} = \frac{0{,}3}{0{,}1}\text{ A} = 3\text{ A}$.'
+steps:
+  - label: 'Krok 1 – Zamiana długości przewodu na metry'
+    eq: 'l = 50\text{ cm} = 0{,}5\text{ m}'
+    op: 'Przekształcamy wzór $F = B \cdot I \cdot l$ względem natężenia $I$'
+    why: 'Ponieważ przewód jest prostopadły do linii pola $\vec{B}$, dzielimy obie strony przez iloczyn $B \cdot l$, aby wyizolować szukane natężenie prądu $I$ (*intensity*).'
+  - label: 'Krok 2 – Wyznaczenie natężenia prądu $I$'
+    eq: 'I = \frac{F}{B \cdot l}'
+    op: 'Podstawiamy dane liczbowe w jednostkach SI'
+    why: 'Iloraz niutona ($\text{N}$) przez iloczyn tesli ($\text{T}$) i metra ($\text{m}$) daje bezpośrednio amper ($\text{A}$).'
+  - eq: 'I = \frac{0{,}3\text{ N}}{0{,}2\text{ T} \cdot 0{,}5\text{ m}}'
+    op: 'Obliczamy mianownik ($0{,}2 \cdot 0{,}5 = 0{,}1$) i wykonujemy dzielenie'
+    why: 'Dzielenie $0{,}3$ przez $0{,}1$ jest równoważne dzieleniu $3$ przez $1$.'
+  - label: 'Krok 3 – Wynik końcowy'
+    eq: 'I = \frac{0{,}3}{0{,}1}\text{ A} = 3\text{ A}'
+result: 'Przez przewód płynie prąd o natężeniu $I = 3\text{ A}$.'
 ```
 
 ```reveal
@@ -242,8 +269,25 @@ questions:
       - text: '$80\text{ N}$'
         feedback: 'Pamiętaj o zamianie centymetrów na metry: $40\text{ cm} = 0{,}4\text{ m}$!'
       - text: '$2\text{ N}$'
-        feedback: 'Pomnóż wszystkie trzy wielkości: $F = B \cdot I \cdot l = 0{,}8 \cdot 2{,}5 \cdot 0{,}4 = 0{,}8\text{ N}$.'
-    explanation: 'Po przeliczeniu $l = 0{,}4\text{ m}$ obliczamy $F = B \cdot I \cdot l = 0{,}8\text{ T} \cdot 2{,}5\text{ A} \cdot 0{,}4\text{ m} = 0{,}8\text{ N}$.'
+        feedback: 'Pomnóż wszystkie trzy wielkości ze wzoru $F = B \cdot I \cdot l$, pamiętając o zamianie $40\text{ cm}$ na $0{,}4\text{ m}$ (wynik to $0{,}8\text{ N}$).'
+    explanation: |
+      Najpierw zamieniamy długość przewodu na metry: $l = 0{,}4\text{ m}$. Następnie korzystamy ze wzoru na siłę elektrodynamiczną:
+
+      $$
+      F = B \cdot I \cdot l
+      $$
+
+      Podstawiamy dane liczbowe wraz z jednostkami:
+
+      $$
+      F = 0{,}8\text{ T} \cdot 2{,}5\text{ A} \cdot 0{,}4\text{ m}
+      $$
+
+      Po wykonaniu mnożenia otrzymujemy:
+
+      $$
+      F = 0{,}8\text{ N}
+      $$
   - question: 'Co by się stało w prostym silniku prądu stałego, gdyby zamiast przeciętego komutatora połączono ramkę ze źródłem na stałe (bez zmiany kierunku prądu)?'
     options:
       - text: 'Ramka przekręciłaby się tylko do położenia pionowego, chwilę pobujała wokół niego i zatrzymała, bo po przekroczeniu pionu siły cofałyby ją z powrotem.'

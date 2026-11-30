@@ -148,31 +148,77 @@ items:
 ```reveal
 title: 'Zadanie 1: Jak długo żyje gwiazda cztery razy cięższa od Słońca?'
 prompt: 'Przyjmij, że Słońce spędzi na ciągu głównym około $10$ miliardów lat ($10\text{ mld lat}$). Wyobraź sobie gwiazdę o masie $M = 4\,M_\odot$. Korzystając z przybliżonego związku $\frac{L}{L_\odot} \approx \left(\frac{M}{M_\odot}\right)^{3{,}5}$, oblicz, ile razy większą moc promieniowania ma ta gwiazda od Słońca i jak długo (w milionach lat) będzie świecić na ciągu głównym.'
-hint: 'Zauważ, że $4^{3{,}5} = 4^3 \cdot 4^{0{,}5} = 4^3 \cdot \sqrt{4}$. Czas życia jest proporcjonalny do ilości paliwa ($M$) podzielonej przez tempo jego zużywania ($L$).'
-answer: |
-  1. Obliczamy moc promieniowania (tempo zużywania paliwa) względem Słońca:
-     $\frac{L}{L_\odot} \approx 4^{3{,}5} = 4^3 \cdot \sqrt{4} = 64 \cdot 2 = 128$.
-     Gwiazda emituje energię około **$128$ razy szybciej** niż Słońce.
-  2. Obliczamy czas życia na ciągu głównym. Choć gwiazda ma $4$ razy więcej paliwa, zużywa je $128$ razy szybciej, więc stosunek czasu życia tej gwiazdy $t$ do czasu życia Słońca $t_\odot$ wynosi:
-     $\frac{t}{t_\odot} \approx \frac{4}{128} = \frac{1}{32}$.
-  3. Mnożymy przez czas życia Słońca:
-     $t \approx \frac{10\,000\text{ mln lat}}{32} = 312{,}5\text{ mln lat} \approx 310\text{ mln lat}$.
-  Czterokrotnie większa masa skróciła życie gwiazdy aż $32$-krotnie!
+hint: 'Rozbij potęgę $4^{3{,}5}$ na iloczyn $4^3 \cdot \sqrt{4}$. Czas życia jest proporcjonalny do ilości paliwa ($M$) podzielonej przez tempo jego zużywania ($L$).'
+steps:
+  - label: 'Krok 1 – Moc promieniowania gwiazdy względem Słońca'
+    text: 'Podstawiamy stosunek mas $\frac{M}{M_\odot} = 4$ do zależności potęgowej masa–jasność:'
+    eq: '\frac{L}{L_\odot} \approx 4^{3{,}5}'
+    op: 'Rozpisujemy wykładnik $3{,}5$ jako $3 + 0{,}5$, czyli $4^3 \cdot \sqrt{4}$'
+    why: 'Symbol $L$ oznacza jasność (moc promieniowania, ang. *Luminosity*), a $M$ masę (*Mass*). Zapisanie potęgi $4^{0{,}5}$ jako $\sqrt{4}$ pozwala obliczyć wynik w pamięci, bez kalkulatora.'
+  - eq: '\frac{L}{L_\odot} \approx 4^3 \cdot \sqrt{4}'
+    op: 'Obliczamy $4^3 = 64$ oraz $\sqrt{4} = 2$'
+    why: 'Upraszczamy oba czynniki przed wymnożeniem.'
+  - eq: '\frac{L}{L_\odot} \approx 64 \cdot 2'
+    op: 'Wykonujemy mnożenie'
+    why: 'Otrzymamy bezwymiarowy iloraz pokazujący, ile razy szybciej gwiazda zużywa paliwo wodorowe niż Słońce.'
+  - eq: '\frac{L}{L_\odot} \approx 128'
+    note: 'Gwiazda emituje energię około $128$ razy szybciej niż Słońce.'
+    op: 'Zapisujemy stosunek czasu życia gwiazdy $t$ do czasu życia Słońca $t_\odot$'
+    why: 'Czas życia na ciągu głównym $t$ (od ang. *time*) rośnie proporcjonalnie do zapasu paliwa ($M$), ale maleje odwrotnie proporcjonalnie do tempa jego spalania ($L$): $t \propto \frac{M}{L}$.'
+  - label: 'Krok 2 – Stosunek czasów życia'
+    eq: '\frac{t}{t_\odot} \approx \frac{M / M_\odot}{L / L_\odot}'
+    op: 'Podstawiamy $4$ razy większą masę i $128$ razy większą jasność'
+    why: 'Gwiazda ma $4$ razy większy bak paliwa, ale opróżnia go aż $128$ razy szybciej.'
+  - eq: '\frac{t}{t_\odot} \approx \frac{4}{128}'
+    op: 'Skracamy ułamek przez $4$'
+    why: 'Uproszczony ułamek pokazuje bezpośrednio, jaką część czasu życia Słońca gwiazda spędzi na ciągu głównym.'
+  - eq: '\frac{t}{t_\odot} \approx \frac{1}{32}'
+    op: 'Mnożymy przez czas życia Słońca $t_\odot = 10\,000\text{ mln lat}$'
+    why: 'Przeliczenie $10\text{ mld lat}$ na $10\,000\text{ mln lat}$ pozwala od razu uzyskać wynik w milionach lat.'
+  - label: 'Krok 3 – Czas życia w milionach lat'
+    eq: 't \approx \frac{10\,000\text{ mln lat}}{32}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Otrzymamy przybliżony czas świecenia gwiazdy na ciągu głównym.'
+  - eq: 't \approx 312{,}5\text{ mln lat}'
+    note: 'Po zaokrągleniu do dwóch cyfr znaczących to około $310\text{ mln lat}$.'
+result: 'Gwiazda ma około **$128$ razy większą moc promieniowania** niż Słońce i będzie świecić na ciągu głównym zaledwie około **$310\text{ mln lat}$**. Czterokrotnie większa masa skróciła życie gwiazdy aż $32$-krotnie!'
 ```
 
 ```reveal
 title: 'Zadanie 2: Jaką masę miałaby kostka cukru z materii gwiazdy neutronowej?'
-prompt: 'Typowa gwiazda neutronowa ma masę $M = 3 \cdot 10^{30}\text{ kg}$ (ok. $1{,}5$ masy Słońca) i promień zaledwie $R = 10\text{ km}$. Oblicz jej średnią gęstość $\rho = \frac{M}{V}$ (objętość kuli to $V = \frac{4}{3}\pi R^3$), a następnie wyznacz masę kawałka takiej materii o objętości kostki cukru ($V_{\text{kostki}} = 1\text{ cm}^3 = 10^{-6}\text{ m}^3$). Wynik podaj także w milionach ton.'
-hint: 'Zamień najpierw promień na metry: $R = 10\text{ km} = 10^4\text{ m}$. Pamiętaj, że $1\text{ tona} = 10^3\text{ kg}$.'
-answer: |
-  1. Zamieniamy promień na metry: $R = 10\text{ km} = 10^4\text{ m}$.
-  2. Liczymy objętość gwiazdy neutronowej:
-     $V = \frac{4}{3} \cdot 3{,}14 \cdot (10^4\text{ m})^3 \approx 4{,}19 \cdot 10^{12}\text{ m}^3$.
-  3. Liczymy średnią gęstość:
-     $\rho = \frac{M}{V} = \frac{3 \cdot 10^{30}\text{ kg}}{4{,}19 \cdot 10^{12}\text{ m}^3} \approx 7{,}16 \cdot 10^{17}\text{ kg/m}^3 \approx 7{,}2 \cdot 10^{17}\text{ kg/m}^3$.
-  4. Wyznaczamy masę jednego centymetra sześciennego takiej materii:
-     $m = \rho \cdot V_{\text{kostki}} \approx 7{,}2 \cdot 10^{17}\text{ kg/m}^3 \cdot 10^{-6}\text{ m}^3 = 7{,}2 \cdot 10^{11}\text{ kg}$.
-  5. Ponieważ $1\text{ tona} = 10^3\text{ kg}$, masa tej kostki to $7{,}2 \cdot 10^8\text{ ton}$, czyli około **$720$ milionów ton** – więcej niż łączna masa wszystkich $8$ miliardów ludzi na Ziemi (ok. $480$ milionów ton)!
+prompt: 'Typowa gwiazda neutronowa ma masę $M = 3 \cdot 10^{30}\text{ kg}$ (ok. $1{,}5$ masy Słońca) i promień zaledwie $R = 10\text{ km}$. Oblicz jej średnią gęstość $\rho = \frac{M}{V}$ (objętość kuli to $V = \frac{4}{3}\pi R^3$), a następnie wyznacz masę kawałka takiej materii o objętości kostki cukru ($V_{\text{kostki}} = 1\text{ cm}^3$, czyli $10^{-6}\text{ m}^3$). Wynik podaj także w milionach ton.'
+hint: 'Zamień najpierw promień $R = 10\text{ km}$ na metry ($10^4\text{ m}$). Pamiętaj, że $1\text{ tona} = 10^3\text{ kg}$.'
+steps:
+  - label: 'Krok 1 – Zamiana promienia na metry'
+    text: 'Wyrażamy promień gwiazdy $R = 10\text{ km}$ w podstawowej jednostce długości układu SI:'
+    eq: 'R = 10^4\text{ m}'
+    op: 'Obliczamy objętość kuli ze wzoru $V = \frac{4}{3}\pi R^3$'
+    why: 'Symbol $V$ pochodzi od ang. *Volume*, a $R$ od *Radius*. Zamiana kilometrów na metry gwarantuje, że objętość wyjdzie w $\text{m}^3$, a gęstość w jednostce SI ($\text{kg/m}^3$).'
+  - label: 'Krok 2 – Objętość gwiazdy neutronowej'
+    eq: 'V = \frac{4}{3} \cdot 3{,}14 \cdot (10^4\text{ m})^3'
+    op: 'Podnosimy potęgę do sześcianu i obliczamy iloczyn'
+    why: 'Przy potęgowaniu potęgi mnożymy wykładniki: $(10^4)^3 = 10^{12}$. Jednostkę również podnosimy do sześcianu ($\text{m}^3$).'
+  - eq: 'V \approx 4{,}19 \cdot 10^{12}\text{ m}^3'
+    op: 'Podstawiamy masę $M$ i objętość $V$ do wzoru na średnią gęstość $\rho = \frac{M}{V}$'
+    why: 'Gęstość $\rho$ (grecka litera *rho*) określa masę materii przypadającą na jeden metr sześcienny objętości.'
+  - label: 'Krok 3 – Średnia gęstość gwiazdy'
+    eq: '\rho = \frac{3 \cdot 10^{30}\text{ kg}}{4{,}19 \cdot 10^{12}\text{ m}^3}'
+    op: 'Dzielimy współczynniki i odejmujemy wykładniki potęg dziesięciu'
+    why: 'Otrzymujemy $\frac{3}{4{,}19} \approx 0{,}716$ oraz $10^{30 - 12} = 10^{18}$, co w notacji naukowej daje około $7{,}2 \cdot 10^{17}\text{ kg/m}^3$.'
+  - eq: '\rho \approx 7{,}2 \cdot 10^{17}\text{ kg/m}^3'
+    op: 'Wyznaczamy masę kostki cukru ze wzoru $m = \rho \cdot V_{\text{kostki}}$'
+    why: 'Z definicji $\rho = \frac{m}{V}$ mnożymy obie strony przez objętość kostki $V_{\text{kostki}} = 10^{-6}\text{ m}^3$. Metry sześcienne skrócą się, pozostawiając kilogramy.'
+  - label: 'Krok 4 – Masa jednego centymetra sześciennego'
+    eq: 'm \approx 7{,}2 \cdot 10^{17}\text{ kg/m}^3 \cdot 10^{-6}\text{ m}^3'
+    op: 'Dodajemy wykładniki potęg dziesięciu i skracamy $\text{m}^3$'
+    why: 'Mamy $10^{17} \cdot 10^{-6} = 10^{11}$.'
+  - eq: 'm \approx 7{,}2 \cdot 10^{11}\text{ kg}'
+    op: 'Przeliczamy kilogramy na tony, dzieląc przez $10^3\text{ kg/tona}$'
+    why: 'Jedna tona to $10^3\text{ kg}$, więc wykładnik potęgi dziesięciu maleje o $3$.'
+  - label: 'Krok 5 – Wyrażenie masy w milionach ton'
+    eq: 'm \approx 7{,}2 \cdot 10^8\text{ ton}'
+    note: 'Ponieważ milion to $10^6$, mamy $7{,}2 \cdot 10^8 = 720 \cdot 10^6$, czyli $720$ milionów ton.'
+result: 'Średnia gęstość gwiazdy neutronowej wynosi około **$7{,}2 \cdot 10^{17}\text{ kg/m}^3$**, a kostka cukru ($1\text{ cm}^3$) z takiej materii miałaby masę około **$720$ milionów ton** – więcej niż łączna masa wszystkich $8$ miliardów ludzi na Ziemi (ok. $480$ milionów ton)!'
 ```
 
 ```match

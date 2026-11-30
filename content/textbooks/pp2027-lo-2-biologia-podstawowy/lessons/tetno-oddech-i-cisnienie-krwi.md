@@ -67,13 +67,31 @@ Aby samodzielnie interpretować wyniki badań i pomiarów, musisz dokładnie wie
 
 - **Prawidłowe tętno spoczynkowe dorosłego:** **$60\text{–}80\text{ uderzeń/min}$** (za szeroki zakres fizjologiczny w spoczynku przyjmuje się też $60\text{–}100\text{ uderzeń/min}$, jednak wartości $60\text{–}80$ są najbardziej typowe dla zdrowej, spokojnej osoby).
 - **Dlaczego wytrenowany sportowiec ma niższe tętno spoczynkowe (np. $45\text{–}55\text{ uderzeń/min}$)?**
-  Spójrz na prostą zależność opisującą **pojemność minutową serca** ($Q$) – czyli objętość krwi, jaką serce musi przepompować w ciągu jednej minuty:
+  Zależy to od **pojemności minutowej serca** ($Q$) – czyli objętości krwi, jaką serce musi przepompować w ciągu jednej minuty – oraz **objętości wyrzutowej**, czyli ilości krwi wyrzucanej przez lewą komorę w jednym uderzeniu:
 
 $$
 Q = \text{tętno} \cdot \text{objętość wyrzutowa}
 $$
 
-  **Objętość wyrzutowa** to ilość krwi wyrzucana przez lewą komorę w jednym uderzeniu. U niewytrenowanego dorosłego wynosi w spoczynku ok. $70\text{ ml}$. Aby przepompować potrzebne w spoczynku ok. $5\,000\text{ ml}$ ($5\text{ l}$) krwi na minutę, jego serce musi uderzyć $\frac{5\,000}{70} \approx 71\text{ razy/min}$. Regularny trening wytrzymałościowy powiększa i wzmacnia serce: objętość wyrzutowa rośnie np. do $100\text{ ml}$ na skurcz. Wtedy do przepompowania tych samych $5\,000\text{ ml/min}$ wystarczy zaledwie $\frac{5\,000}{100} = 50\text{ uderzeń/min}$! Silniejsze serce mniej się męczy w spoczynku i ma potężną rezerwę podczas biegu.
+```derivation
+title: 'Sprawdźmy to na liczbach – skąd niższe tętno u sportowca?'
+intro: 'W spoczynku serce dorosłego człowieka musi przepompować ok. $Q = 5\,000\text{ ml/min}$ ($5\text{ l/min}$). Porównajmy wymagane tętno u osoby niewytrenowanej (objętość wyrzutowa ok. $70\text{ ml}$) i u wytrenowanego sportowca (objętość wyrzutowa ok. $100\text{ ml}$).'
+steps:
+  - label: 'Krok 1 – Przekształcenie wzoru względem tętna'
+    eq: 'Q = \text{tętno} \cdot \text{objętość wyrzutowa}'
+    op: 'Dzielimy obie strony przez objętość wyrzutową'
+    why: 'Chcemy wyznaczyć częstość skurczów (tętno) potrzebną do utrzymania stałego przepływu spoczynkowego $Q = 5\,000\text{ ml/min}$.'
+  - eq: '\text{tętno} = \frac{Q}{\text{objętość wyrzutowa}}'
+    op: 'Podstawiamy dane dla osoby niewytrenowanej ($70\text{ ml}$ na skurcz)'
+    why: 'Jednostki objętości ($\text{ml}$) skracają się w ułamku i otrzymujemy wynik w uderzeniach na minutę.'
+  - label: 'Krok 2 – Osoba niewytrenowana (70 ml na skurcz)'
+    eq: '\text{tętno}_1 = \frac{5\,000\text{ ml/min}}{70\text{ ml}} \approx 71\text{ uderzeń/min}'
+    op: 'Podstawiamy większą objętość wyrzutową sportowca ($100\text{ ml}$ na skurcz)'
+    why: 'Regularny trening wytrzymałościowy powiększa i wzmacnia serce, więc pojedynczy skurcz tłoczy znacznie większą porcję krwi.'
+  - label: 'Krok 3 – Wytrenowany sportowiec (100 ml na skurcz)'
+    eq: '\text{tętno}_2 = \frac{5\,000\text{ ml/min}}{100\text{ ml}} = 50\text{ uderzeń/min}'
+result: 'Do przepompowania tych samych $5\,000\text{ ml/min}$ wytrenowanemu sercu wystarcza zaledwie **$50\text{ uderzeń/min}$** zamiast ok. **$71\text{ uderzeń/min}$**! Silniejsze serce mniej się męczy w spoczynku i ma potężną rezerwę podczas biegu.'
+```
 
 ### 2. Częstość oddechów
 
@@ -164,25 +182,37 @@ text: 'Pojedynczy wynik $155/82\text{ mmHg}$ zmierzony tuż po szybkim biegu na 
 ```match
 title: Połącz zapis lub zjawisko z właściwą interpretacją fizjologiczną
 pairs:
-  - { left: 'ciśnienie 116/74 mmHg w spoczynku', right: 'optymalne ciśnienie tętnicze dorosłego człowieka' }
-  - { left: 'tętno 50 uderzeń/min w spoczynku u maratończyka', right: 'adaptacja treningowa wynikająca z dużej objętości wyrzutowej serca' }
-  - { left: 'wzrost stężenia CO₂ i jonów H⁺ we krwi', right: 'główny bodziec dla chemoreceptorów przyspieszający oddychanie' }
-  - { left: 'powtarzalne spoczynkowe 148/94 mmHg', right: 'wartości wskazujące na nadciśnienie tętnicze wymagające konsultacji lekarskiej' }
-  - { left: '164/76 mmHg podczas intensywnego biegu', right: 'prawidłowa odpowiedź wysiłkowa: silny wzrost skurczowego przy stabilnym rozkurczowym' }
+  - { left: 'ciśnienie $116/74\text{ mmHg}$ w spoczynku', right: 'optymalne ciśnienie tętnicze dorosłego człowieka' }
+  - { left: 'tętno $50\text{ uderzeń/min}$ w spoczynku u maratończyka', right: 'adaptacja treningowa wynikająca z dużej objętości wyrzutowej serca' }
+  - { left: 'wzrost stężenia $\text{CO}_2$ i jonów $\text{H}^+$ we krwi', right: 'główny bodziec dla chemoreceptorów przyspieszający oddychanie' }
+  - { left: 'powtarzalne spoczynkowe $148/94\text{ mmHg}$', right: 'wartości wskazujące na nadciśnienie tętnicze wymagające konsultacji lekarskiej' }
+  - { left: '$164/76\text{ mmHg}$ podczas intensywnego biegu', right: 'prawidłowa odpowiedź wysiłkowa: silny wzrost skurczowego przy stabilnym rozkurczowym' }
 ```
 
 ```reveal
 title: 'Zadanie 1: Ile litrów krwi pompuje serce w spoczynku i w biegu?'
 prompt: 'W spoczynku serce dorosłego człowieka bije z częstością $65\text{ uderzeń/min}$ i wyrzuca $75\text{ ml}$ krwi na jeden skurcz. Podczas szybkiego biegu tętno wzrasta do $160\text{ uderzeń/min}$, a objętość wyrzutowa do $110\text{ ml}$. Oblicz pojemność minutową serca (w litrach na minutę) w obu stanach oraz sprawdź, ile razy wzrósł przepływ krwi podczas biegu.'
 hint: 'Skorzystaj ze wzoru $Q = \text{tętno} \cdot \text{objętość wyrzutowa}$, a potem zamień mililitry na litry ($1\,000\text{ ml} = 1\text{ l}$).'
-answer: |
-  1. **W spoczynku:**
-     $Q_1 = 65\text{ min}^{-1} \cdot 75\text{ ml} = 4\,875\text{ ml/min} = 4{,}875\text{ l/min}$ (ok. $4{,}9\text{ l/min}$).
-  2. **Podczas biegu:**
-     $Q_2 = 160\text{ min}^{-1} \cdot 110\text{ ml} = 17\,600\text{ ml/min} = 17{,}6\text{ l/min}$.
-  3. **Ile razy wzrósł przepływ:**
-     $\frac{17{,}6}{4{,}875} \approx 3{,}61$ razy!
-  **Wniosek:** Dzięki jednoczesnemu wzrostowi tętna i objętości wyrzutowej serce potrafi zwiększyć dostawę tlenu i paliwa do pracujących mięśni ponad trzy i pół raza!
+steps:
+  - label: 'Krok 1 – Pojemność minutowa w spoczynku'
+    text: 'Podstawiamy dane spoczynkowe ($65\text{ min}^{-1}$ i $75\text{ ml}$) do wzoru $Q = \text{tętno} \cdot \text{objętość wyrzutowa}$:'
+    eq: 'Q_1 = 65\text{ min}^{-1} \cdot 75\text{ ml} = 4\,875\text{ ml/min}'
+    op: 'Zamieniamy mililitry na litry (dzielimy przez $1\,000$)'
+    why: 'W poleceniu pytamy o pojemność minutową w litrach na minutę, a $1\text{ l} = 1\,000\text{ ml}$.'
+  - eq: 'Q_1 = 4{,}875\text{ l/min}'
+    note: 'W zaokrągleniu to ok. $4{,}9\text{ l/min}$.'
+    op: 'Obliczamy pojemność minutową podczas biegu ($160\text{ min}^{-1}$ i $110\text{ ml}$)'
+    why: 'W trakcie wysiłku wzrastają jednocześnie częstość skurczów serca oraz objętość wyrzutowa pojedynczego skurczu.'
+  - label: 'Krok 2 – Pojemność minutowa podczas biegu'
+    eq: 'Q_2 = 160\text{ min}^{-1} \cdot 110\text{ ml} = 17\,600\text{ ml/min}'
+    op: 'Zamieniamy wynik na litry na minutę'
+    why: 'Dzielimy przez $1\,000$, aby obie wartości ($Q_1$ i $Q_2$) były wyrażone w tej samej jednostce ($\text{l/min}$).'
+  - eq: 'Q_2 = 17{,}6\text{ l/min}'
+    op: 'Obliczamy iloraz $\frac{Q_2}{Q_1}$'
+    why: 'Podzielenie przepływu podczas biegu przez przepływ spoczynkowy pokazuje dokładnie, ile razy wzrosła ilość pompowanej krwi.'
+  - label: 'Krok 3 – Krotność wzrostu przepływu krwi'
+    eq: '\frac{Q_2}{Q_1} = \frac{17{,}6\text{ l/min}}{4{,}875\text{ l/min}} \approx 3{,}61'
+result: 'Pojemność minutowa wzrosła z **$4{,}875\text{ l/min}$** (ok. $4{,}9\text{ l/min}$) do **$17{,}6\text{ l/min}$**, czyli około **$3{,}61$ razy**. Dzięki jednoczesnemu wzrostowi tętna i objętości wyrzutowej serce potrafi zwiększyć dostawę tlenu i paliwa do pracujących mięśni ponad trzy i pół raza!'
 ```
 
 ```reveal
@@ -199,40 +229,47 @@ title: Sprawdź się
 questions:
   - question: 'Jaki czynnik chemiczny we krwi najsilniej pobudza chemoreceptory w pniu mózgu do przyspieszenia i pogłębienia oddechu podczas wysiłku fizycznego?'
     options:
-      - text: 'Wzrost stężenia dwutlenku węgla (CO₂) i związane z nim pojawienie się dodatkowych jonów wodorowych (H⁺, spadek pH).'
+      - text: 'Wzrost stężenia dwutlenku węgla ($\text{CO}_2$) i związane z nim pojawienie się dodatkowych jonów wodorowych ($\text{H}^+$, spadek pH).'
         correct: true
-      - text: 'Gwałtowny wzrost stężenia azotu (N₂) w osoczu.'
+      - text: 'Gwałtowny wzrost stężenia azotu ($\text{N}_2$) w osoczu.'
         feedback: 'Azot z powietrza jest gazem obojętnym metabolicznie – organizm go nie zużywa ani nie produkuje w oddychaniu.'
       - text: 'Zanik cząsteczek glukozy we krwi w pierwszej sekundzie biegu.'
-        feedback: 'Ośrodek oddechowy reaguje przede wszystkim na gazy oddechowe i pH krwi (zwłaszcza CO₂/H⁺), a nie na chwilowy poziom glukozy.'
-    explanation: 'Pracujące mięśnie uwalniają duże ilości CO₂, który w reakcji z wodą podnosi stężenie jonów H⁺. Chemoreceptory natychmiast wykrywają ten sygnał i przyspieszają wentylację płuc.'
-  - question: 'Na ekranie ciśnieniomierza dorosłej osoby w spoczynku widać wynik 118/76 mmHg. Co dokładnie oznaczają obie liczby i jak zaklasyfikować ten wynik?'
+        feedback: 'Ośrodek oddechowy reaguje przede wszystkim na gazy oddechowe i pH krwi (zwłaszcza $\text{CO}_2$ i jony $\text{H}^+$), a nie na chwilowy poziom glukozy.'
+    explanation: 'Pracujące mięśnie uwalniają duże ilości $\text{CO}_2$, który w reakcji z wodą podnosi stężenie jonów $\text{H}^+$. Chemoreceptory natychmiast wykrywają ten sygnał i przyspieszają wentylację płuc.'
+  - question: 'Na ekranie ciśnieniomierza dorosłej osoby w spoczynku widać wynik $118/76\text{ mmHg}$. Co dokładnie oznaczają obie liczby i jak zaklasyfikować ten wynik?'
     options:
-      - text: '118 mmHg to ciśnienie podczas rozkurczu serca, 76 mmHg podczas skurczu; wynik oznacza nadciśnienie.'
+      - text: '$118\text{ mmHg}$ to ciśnienie podczas rozkurczu serca, $76\text{ mmHg}$ podczas skurczu; wynik oznacza nadciśnienie.'
         feedback: 'Kolejność jest odwrotna (wyższa liczba to zawsze skurczowe), a ten wynik jest znacznie poniżej progu nadciśnienia.'
-      - text: '118 mmHg to ciśnienie skurczowe (w chwili skurczu lewej komory), 76 mmHg to ciśnienie rozkurczowe (w chwili rozkurczu serca); wynik mieści się w zakresie optymalnym (< 120/80 mmHg).'
+      - text: '$118\text{ mmHg}$ to ciśnienie skurczowe (w chwili skurczu lewej komory), $76\text{ mmHg}$ to ciśnienie rozkurczowe (w chwili rozkurczu serca); wynik mieści się w zakresie optymalnym ($< 120/80\text{ mmHg}$).'
         correct: true
-      - text: '118 to liczba uderzeń serca na minutę, a 76 to liczba oddechów na minutę.'
-        feedback: 'Ciśnienie krwi wyraża się w mmHg i mierzy nacisk krwi na ściany tętnic, a nie częstość bicia serca czy oddechów.'
-    explanation: 'Pierwsza (wyższa) liczba to ciśnienie skurczowe, druga (niższa) – rozkurczowe. Wartość poniżej 120/80 mmHg u dorosłego to ciśnienie optymalne.'
-  - question: 'Dlaczego wytrenowany biegacz długodystansowy ma w spoczynku wyraźnie niższe tętno (np. 52 uderzenia/min) niż jego rówieśnik nieuprawiający sportu (np. 76 uderzeń/min)?'
+      - text: '$118$ to liczba uderzeń serca na minutę, a $76$ to liczba oddechów na minutę.'
+        feedback: 'Ciśnienie krwi wyraża się w $\text{mmHg}$ i mierzy nacisk krwi na ściany tętnic, a nie częstość bicia serca czy oddechów.'
+    explanation: 'Pierwsza (wyższa) liczba to ciśnienie skurczowe, druga (niższa) – rozkurczowe. Wartość poniżej $120/80\text{ mmHg}$ u dorosłego to ciśnienie optymalne.'
+  - question: 'Dlaczego wytrenowany biegacz długodystansowy ma w spoczynku wyraźnie niższe tętno (np. $52\text{ uderzenia/min}$) niż jego rówieśnik nieuprawiający sportu (np. $76\text{ uderzeń/min}$)?'
     options:
       - text: 'Ponieważ wytrenowane mięśnie w ogóle nie potrzebują tlenu w spoczynku.'
-        feedback: 'Wszystkie żywe tkanki potrzebują tlenu przez całą dobę – w spoczynku pojemność minutowa serca obu osób jest podobna (ok. 5 l/min).'
+        feedback: 'Wszystkie żywe tkanki potrzebują tlenu przez całą dobę – w spoczynku pojemność minutowa serca obu osób jest podobna (ok. $5\text{ l/min}$).'
       - text: 'Ponieważ regularny trening powiększa objętość wyrzutową serca – w jednym skurczu przepompowuje ono więcej krwi, więc potrzebuje mniej uderzeń na minutę.'
         correct: true
       - text: 'Ponieważ u sportowców krew krąży tylko w nogach, omijając mózg.'
         feedback: 'Mózg wymaga nieprzerwanego dopływu krwi i tlenu u każdego człowieka.'
-    explanation: 'Skoro pojemność minutowa = tętno × objętość wyrzutowa, to większa objętość wyrzutowa pozwala utrzymać tę samą dostawę krwi w spoczynku przy mniejszej liczbie uderzeń serca.'
-  - question: 'Po zakończeniu intensywnego biegu na 400 metrów zawodnik stoi już w miejscu, ale przez kolejne kilka minut nadal bardzo szybko oddycha i ma podwyższone tętno. Jakie jest biologiczne uzasadnienie tego zjawiska?'
+    explanation: |
+      Zależność między pojemnością minutową serca ($Q$), tętnem i objętością wyrzutową opisuje wzór:
+
+      $$
+      Q = \text{tętno} \cdot \text{objętość wyrzutowa}
+      $$
+
+      Większa objętość wyrzutowa pozwala utrzymać tę samą dostawę krwi w spoczynku przy mniejszej liczbie uderzeń serca na minutę.
+  - question: 'Po zakończeniu intensywnego biegu na $400\text{ metrów}$ zawodnik stoi już w miejscu, ale przez kolejne kilka minut nadal bardzo szybko oddycha i ma podwyższone tętno. Jakie jest biologiczne uzasadnienie tego zjawiska?'
     options:
       - text: 'Chemoreceptory uległy uszkodzeniu i przestały wysyłać sygnały do płuc.'
         feedback: 'Wręcz przeciwnie – chemoreceptory działają bezbłędnie, dopasowując oddech do potrzeb regeneracyjnych organizmu.'
-      - text: 'Organizm spłaca dług tlenowy: potrzebuje zwiększonej dostawy O₂ i sprawnego usuwania CO₂, aby m.in. przerobić nagromadzony mleczan w wątrobie, uzupełnić rezerwy tlenu w mięśniach i odbudować ATP.'
+      - text: 'Organizm spłaca dług tlenowy: potrzebuje zwiększonej dostawy $\text{O}_2$ i sprawnego usuwania $\text{CO}_2$, aby m.in. przerobić nagromadzony mleczan w wątrobie, uzupełnić rezerwy tlenu w mięśniach i odbudować ATP.'
         correct: true
       - text: 'Płuca gromadzą zapas powietrza w żołądku na następny trening.'
         feedback: 'Powietrze nie jest magazynowane w żołądku ani na zapas między treningami.'
-    explanation: 'Podczas intensywnego biegu część energii pochodzi z beztlenowej fermentacji. Po zatrzymaniu się organizm potrzebuje dodatkowego tlenu do usunięcia nadmiaru CO₂, metabolizmu mleczanu i przywrócenia homeostazy.'
+    explanation: 'Podczas intensywnego biegu część energii pochodzi z beztlenowej fermentacji. Po zatrzymaniu się organizm potrzebuje dodatkowego tlenu do usunięcia nadmiaru $\text{CO}_2$, metabolizmu mleczanu i przywrócenia homeostazy.'
 ```
 
 ## Podsumowanie

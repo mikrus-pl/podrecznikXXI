@@ -104,24 +104,43 @@ Sprawdź na liczbach, jak potężna potrafi być siła bezwładności podczas co
 
 ### Przykład rozwiązany: Ruszanie i awaryjne hamowanie autobusu
 
-W autobusie stoi osoba o masie $m = 60\text{ kg}$, a na gładkim stoliku leży telefon o masie $m_{\text{tel}} = 0{,}2\text{ kg}$. Oblicz wartość i określ zwrot siły bezwładności działającej w układzie autobusu:
-1. gdy autobus rusza z przystanku do przodu z przyspieszeniem $a_1 = 2\text{ m/s}^2$,
-2. gdy kierowca hamuje awaryjnie z opóźnieniem $a_2 = 8\text{ m/s}^2$.
-
-**Rozwiązanie:**
-1. Podczas ruszania wektor przyspieszenia $\vec{a}_1$ jest skierowany do przodu, więc siła bezwładności działa **do tyłu**:
-   - dla pasażera:
-     $$
-     F_{\text{b}1} = m \cdot a_1 = 60\text{ kg} \cdot 2\text{ m/s}^2 = 120\text{ N}
-     $$
-   - dla telefonu:
-     $$
-     F_{\text{b,tel}} = m_{\text{tel}} \cdot a_1 = 0{,}2\text{ kg} \cdot 2\text{ m/s}^2 = 0{,}4\text{ N}
-     $$
-2. Podczas awaryjnego hamowania wektor przyspieszenia $\vec{a}_2$ jest skierowany do tyłu, więc siła bezwładności działa **do przodu**:
-   $$
-   F_{\text{b}2} = m \cdot a_2 = 60\text{ kg} \cdot 8\text{ m/s}^2 = 480\text{ N}
-   $$
+```derivation
+title: 'Przykład rozwiązany – Ruszanie i awaryjne hamowanie autobusu'
+intro: 'W autobusie stoi osoba o masie $m = 60\text{ kg}$, a na gładkim stoliku leży telefon o masie $m_{\text{tel}} = 0{,}2\text{ kg}$. Obliczamy wartość i określamy zwrot siły bezwładności w układzie autobusu: 1) gdy autobus rusza do przodu z przyspieszeniem $a_1 = 2\text{ m/s}^2$, 2) gdy kierowca hamuje awaryjnie z opóźnieniem $a_2 = 8\text{ m/s}^2$.'
+steps:
+  - label: 'Krok 1 – Ruszanie: siła bezwładności dla pasażera'
+    text: 'Podczas ruszania przyspieszenie $\vec{a}_1$ wskazuje do przodu, więc siła bezwładności $\vec{F}_{\text{b}1}$ jest skierowana **do tyłu**. Jej wartość wyznaczamy ze wzoru:'
+    eq: 'F_{\text{b}1} = m \cdot a_1'
+    op: 'Podstawiamy masę pasażera i przyspieszenie autobusu'
+    why: 'Symbol $m$ pochodzi od ang. *mass* (masa), $a$ od *acceleration* (przyspieszenie układu), a $F_{\text{b}}$ oznacza siłę bezwładności (ang. *inertial force*). Podstawiamy $m = 60\text{ kg}$ oraz $a_1 = 2\text{ m/s}^2$.'
+  - eq: 'F_{\text{b}1} = 60\text{ kg} \cdot 2\,\frac{\text{m}}{\text{s}^2}'
+    op: 'Wykonujemy mnożenie i zapisujemy wynik w niutonach'
+    why: 'Mnożymy $60 \cdot 2 = 120$. Z definicji niutona $1\text{ N} = 1\,\frac{\text{kg} \cdot \text{m}}{\text{s}^2}$, więc iloczyn jednostek daje bezpośrednio niutony ($\text{N}$).'
+  - eq: 'F_{\text{b}1} = 120\text{ N}'
+    note: 'Zwrot: **do tyłu** (przeciwnie do przyspieszenia ruszającego autobusu).'
+    op: 'Obliczamy siłę bezwładności dla telefonu w tym samym autobusie'
+    why: 'Wszystkie przedmioty w autobusie podlegają temu samemu przyspieszeniu układu $a_1 = 2\text{ m/s}^2$ – zmienia się wyłącznie masa obiektu.'
+  - label: 'Krok 2 – Ruszanie: siła bezwładności dla telefonu'
+    eq: 'F_{\text{b,tel}} = m_{\text{tel}} \cdot a_1'
+    op: 'Podstawiamy masę telefonu $m_{\text{tel}} = 0{,}2\text{ kg}$ oraz $a_1 = 2\text{ m/s}^2$'
+    why: 'Siła bezwładności jest wprost proporcjonalna do masy ciała, więc dla lekkiego telefonu wyjdzie znacznie mniejsza.'
+  - eq: 'F_{\text{b,tel}} = 0{,}2\text{ kg} \cdot 2\,\frac{\text{m}}{\text{s}^2}'
+    op: 'Obliczamy wartość iloczynu'
+    why: 'Mnożymy $0{,}2 \cdot 2 = 0{,}4$, a jednostka $\frac{\text{kg} \cdot \text{m}}{\text{s}^2}$ to niuton ($\text{N}$).'
+  - eq: 'F_{\text{b,tel}} = 0{,}4\text{ N}'
+    note: 'Zwrot: **do tyłu**.'
+    op: 'Przechodzimy do awaryjnego hamowania ($a_2 = 8\text{ m/s}^2$)'
+    why: 'Podczas hamowania wektor przyspieszenia $\vec{a}_2$ jest skierowany do tyłu, więc siła bezwładności $\vec{F}_{\text{b}2} = -m\vec{a}_2$ działa **do przodu**.'
+  - label: 'Krok 3 – Awaryjne hamowanie: siła bezwładności dla pasażera'
+    eq: 'F_{\text{b}2} = m \cdot a_2'
+    op: 'Podstawiamy masę pasażera $m = 60\text{ kg}$ i opóźnienie $a_2 = 8\text{ m/s}^2$'
+    why: 'Opóźnienie jest cztery razy większe niż przyspieszenie przy ruszaniu, więc siła bezwładności wzrośnie czterokrotnie.'
+  - eq: 'F_{\text{b}2} = 60\text{ kg} \cdot 8\,\frac{\text{m}}{\text{s}^2}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Obliczamy $60 \cdot 8 = 480$ i zapisujemy jednostkę siły jako $\text{N}$.'
+  - eq: 'F_{\text{b}2} = 480\text{ N}'
+result: 'Podczas ruszania na pasażera działa do tyłu siła bezwładności $F_{\text{b}1} = 120\text{ N}$, a na telefon $F_{\text{b,tel}} = 0{,}4\text{ N}$. Podczas awaryjnego hamowania na pasażera działa do przodu siła $F_{\text{b}2} = 480\text{ N}$.'
+```
 
 **Wnioski z liczb:** Przy łagodnym ruszaniu czujesz szarpnięcie do tyłu o wartości $120\text{ N}$ (jakby ktoś poziomo ciągnął Cię za plecak o masie $12\text{ kg}$). Podczas awaryjnego hamowania siła bezwładności rośnie aż do $480\text{ N}$ – to ponad $80\%$ całego Twojego ciężaru ($60\text{ kg} \cdot 9{,}81\text{ m/s}^2 \approx 589\text{ N}$)! W czasie zderzenia opóźnienie bywa wielokrotnie większe, dlatego żadne ludzkie ręce nie są w stanie utrzymać ciała – przed wypadnięciem chronią wyłącznie pasy bezpieczeństwa.
 
@@ -163,7 +182,20 @@ Możesz na to spojrzeć jeszcze prościej: w układzie przyspieszającego auta �
 title: 'Zadanie 1: Walizka na kółkach w ruszającym pociągu'
 prompt: 'Pociąg rusza ze stacji po prostym torze z przyspieszeniem $a = 1{,}5\text{ m/s}^2$. Na idealnie gładkiej podłodze wagonu stoi niezabezpieczona walizka na kółkach o masie $m = 16\text{ kg}$ (pomijamy opory toczenia). Opisz zachowanie walizki z punktu widzenia osoby stojącej na peronie oraz pasażera w wagonie. Oblicz wartość siły bezwładności działającej na walizkę w układzie wagonu.'
 hint: 'Na peronie pociąg rusza pod walizką; w wagonie użyj wzoru $F_{\text{b}} = m \cdot a$.'
-answer: 'Z punktu widzenia osoby na peronie (układ inercjalny) na walizkę nie działa żadna pozioma siła, więc walizka zgodnie z I zasadą Newtona **pozostaje w miejscu** względem peronu, podczas gdy podłoga pociągu odjeżdża spod niej do przodu. Z punktu widzenia pasażera w wagonie (układ nieinercjalny) na walizkę działa skierowana **do tyłu** pozorna siła bezwładności o wartości $F_{\text{b}} = m \cdot a = 16\text{ kg} \cdot 1{,}5\text{ m/s}^2 = 24\text{ N}$, która rozpędza walizkę w stronę końca wagonu.'
+steps:
+  - label: 'Krok 1 – Opis z peronu (układ inercjalny)'
+    text: 'Na walizkę na idealnie gładkiej podłodze nie działa żadna pozioma siła. Zgodnie z I zasadą Newtona walizka **pozostaje w miejscu** względem peronu, podczas gdy podłoga pociągu odjeżdża spod niej do przodu.'
+    op: 'Przechodzimy do opisu z wnętrza wagonu (układ nieinercjalny)'
+    why: 'Ruszający pociąg ma niezerowe przyspieszenie $\vec{a}$ skierowane do przodu, więc w układzie wagonu wprowadzamy pozorną siłę bezwładności $\vec{F}_{\text{b}} = -m\vec{a}$, skierowaną **do tyłu**.'
+  - label: 'Krok 2 – Obliczamy wartość siły bezwładności w wagonie'
+    eq: 'F_{\text{b}} = m \cdot a'
+    op: 'Podstawiamy masę walizki i przyspieszenie pociągu'
+    why: 'Symbol $m$ pochodzi od ang. *mass* ($m = 16\text{ kg}$), a $a$ od *acceleration* ($a = 1{,}5\text{ m/s}^2$).'
+  - eq: 'F_{\text{b}} = 16\text{ kg} \cdot 1{,}5\,\frac{\text{m}}{\text{s}^2}'
+    op: 'Wykonujemy mnożenie i zapisujemy jednostkę w niutonach'
+    why: 'Obliczamy $16 \cdot 1{,}5 = 24$, a iloczyn jednostek $\frac{\text{kg} \cdot \text{m}}{\text{s}^2}$ daje dokładnie niuton ($\text{N}$).'
+  - eq: 'F_{\text{b}} = 24\text{ N}'
+result: 'Z punktu widzenia osoby na peronie walizka stoi w miejscu, a pociąg rusza pod nią. W układzie wagonu na walizkę działa skierowana **do tyłu** pozorna siła bezwładności o wartości $F_{\text{b}} = 24\text{ N}$, która rozpędza ją w stronę końca wagonu.'
 ```
 
 ```reveal
@@ -216,8 +248,25 @@ questions:
       - text: '$210\text{ N}$, skierowana do przodu'
         feedback: 'Wartość $210\text{ N}$ jest poprawna, ale siła bezwładności ma zawsze zwrot przeciwny do przyspieszenia układu ($\vec{F}_{\text{b}} = -m\vec{a}$), czyli do tyłu.'
       - text: '$70\text{ N}$, skierowana do tyłu'
-        feedback: 'Pomnóż masę przez przyspieszenie: $F_{\text{b}} = 70\text{ kg} \cdot 3\text{ m/s}^2 = 210\text{ N}$.'
-    explanation: 'Korzystamy ze wzoru $\vec{F}_{\text{b}} = -m\vec{a}$: wartość wynosi $70\text{ kg} \cdot 3\text{ m/s}^2 = 210\text{ N}$, a zwrot jest przeciwny do przyspieszenia samochodu, czyli do tyłu.'
+        feedback: 'Pomnóż masę $70\text{ kg}$ przez przyspieszenie $3\text{ m/s}^2$, a otrzymasz $210\text{ N}$.'
+    explanation: |
+      Korzystamy ze wzoru na siłę bezwładności w układzie nieinercjalnym:
+
+      $$
+      \vec{F}_{\text{b}} = -m\vec{a}
+      $$
+
+      Obliczamy wartość siły dla $m = 70\text{ kg}$ oraz $a = 3\text{ m/s}^2$:
+
+      $$
+      F_{\text{b}} = 70\text{ kg} \cdot 3\,\frac{\text{m}}{\text{s}^2}
+      $$
+
+      $$
+      F_{\text{b}} = 210\text{ N}
+      $$
+
+      Znak minus we wzorze oznacza zwrot przeciwny do przyspieszenia samochodu, czyli **do tyłu** (w oparcie fotela).
   - question: 'Dlaczego balonik napełniony helem w szczelnie zamkniętym, przyspieszającym do przodu samochodzie odchyla się w stronę przedniej szyby?'
     options:
       - text: 'Ponieważ gęstsze powietrze w kabinie podlega silniejszemu działaniu siły bezwładności do tyłu, więc „spływa” ku tyłowi i wypycha lżejszy hel do przodu.'

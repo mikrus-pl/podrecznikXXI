@@ -127,33 +127,75 @@ text: 'Podczas długich biegów (np. maratonów) lub wielogodzinnych wędrówek 
 
 ## Przykład obliczeniowy i zadania do sprawdzenia
 
-### Przykład: Jak ocenić stopień odwodnienia po treningu?
-
-Koszykarz ważący przed treningiem $70{,}0\text{ kg}$ zważył się ponownie po $90$ minutach gry w dusznej hali. Waga pokazała $68{,}25\text{ kg}$. Jaki procent masy ciała utracił zawodnik i co to oznacza dla jego organizmu?
-
-1. Ubytek masy ciała (głównie wody z potu):
-$$
-\Delta m = 70{,}0\text{ kg} - 68{,}25\text{ kg} = 1{,}75\text{ kg} \approx 1{,}75\text{ l wody}
-$$
-2. Procentowa utrata masy ciała:
-$$
-\frac{1{,}75\text{ kg}}{70{,}0\text{ kg}} \cdot 100\% = 2{,}5\%
-$$
-
-Utrata $2{,}5\%$ masy ciała przekracza próg $2\%$: u zawodnika wyraźnie wzrosło już tętno, spadła precyzja rzutów i wydolność. Aby skutecznie uzupełnić straty (uwzględniając dalsze wydalanie moczu), przez kolejne kilka godzin powinien stopniowo wypić około $125\text{–}150\%$ utraconej objętości płynów, czyli ok. $2{,}2\text{–}2{,}6\text{ l}$ wody z elektrolitami.
+```derivation
+title: 'Przykład – Jak ocenić stopień odwodnienia po treningu?'
+intro: 'Koszykarz ważący przed treningiem $m_0 = 70{,}0\text{ kg}$ zważył się ponownie po $90$ minutach gry w dusznej hali. Waga pokazała $m_1 = 68{,}25\text{ kg}$. Obliczmy, jaki procent masy ciała utracił zawodnik i co to oznacza dla jego organizmu.'
+steps:
+  - label: 'Krok 1 – Ubytek masy ciała'
+    text: 'Odejmujemy masę po treningu od masy początkowej:'
+    eq: '\Delta m = 70{,}0\text{ kg} - 68{,}25\text{ kg} = 1{,}75\text{ kg}'
+    note: 'Gęstość wody wynosi ok. $1\text{ kg/l}$, więc ubytek masy odpowiada objętości ok. $1{,}75\text{ l}$ utraconej wody.'
+    op: 'Obliczamy procentową utratę masy ciała $\frac{\Delta m}{m_0} \cdot 100\%$'
+    why: 'Podczas $90$-minutowego treningu niemal cały nagły spadek masy wynika z utraty wody z potem. Progi odwodnienia (np. próg $2\%$) odnosi się do masy początkowej $m_0 = 70{,}0\text{ kg}$, bo ta sama objętość potu stanowi większy ułamek zasobów wodnych u osoby lżejszej.'
+  - label: 'Krok 2 – Procentowa utrata masy ciała'
+    eq: 'p = \frac{1{,}75\text{ kg}}{70{,}0\text{ kg}} \cdot 100\%'
+    op: 'Skracamy kilogramy, dzielimy $1{,}75$ przez $70{,}0$ i mnożymy przez $100\%$'
+    why: 'Jednostki masy ($\text{kg}$) skracają się do bezwymiarowego ułamka $0{,}025$, a mnożenie przez $100\%$ zamienia go na wynik procentowy.'
+  - eq: 'p = 2{,}5\%'
+    op: 'Wyznaczamy zalecaną objętość płynów do uzupełnienia ($125\text{–}150\%$ strat)'
+    why: 'Po zakończeniu wysiłku nerki nadal wytwarzają mocz, dlatego wypicie dokładnie $1{,}75\text{ l}$ nie przywróci pełnego nawodnienia – fizjologia wysiłku zaleca uzupełnienie $125\text{–}150\%$ utraconej objętości.'
+  - label: 'Krok 3 – Zalecana objętość nawodnienia po treningu'
+    text: 'Obliczamy dolną granicę uzupełnienia ($125\%$ z $1{,}75\text{ l}$):'
+    eq: 'V_{\text{min}} = 1{,}25 \cdot 1{,}75\text{ l} \approx 2{,}2\text{ l}'
+    op: 'Obliczamy górną granicę zalecanego nawodnienia ($150\%$ strat)'
+    why: 'Przy utrzymującym się poceniu po treningu w dusznej hali zapotrzebowanie na płyny zbliża się do górnej granicy $150\%$.'
+  - eq: 'V_{\text{max}} = 1{,}50 \cdot 1{,}75\text{ l} \approx 2{,}6\text{ l}'
+result: 'Utrata **$2{,}5\%$ masy ciała** (ok. $1{,}75\text{ l}$ wody) przekracza próg $2\%$: u zawodnika wyraźnie wzrosło już tętno, spadła precyzja rzutów i wydolność. Przez kolejne kilka godzin powinien stopniowo wypić ok. **$2{,}2\text{–}2{,}6\text{ l}$** wody z elektrolitami.'
+```
 
 ```reveal
 title: 'Zadanie 1: Dlaczego rozbitek na oceanie nie może pić wody morskiej?'
 prompt: 'Woda morska zawiera około $3{,}5\%$ soli ($\text{NaCl}$), podczas gdy płyny ustrojowe człowieka odpowiadają stężeniu około $0{,}9\%\text{ NaCl}$. Wyjaśnij, korzystając z pojęcia ciśnienia osmotycznego, dlaczego picie wody morskiej nie gasi pragnienia, lecz dramatycznie przyspiesza odwodnienie.'
 hint: 'Porównaj stężenie wody morskiej ze stężeniem osocza i zastanów się, skąd organizm weźmie wodę do rozcieńczenia nadmiaru soli oraz co stanie się z komórkami.'
-answer: 'Woda morska jest silnie **hipertoniczna** (prawie cztery razy bardziej stężona niż osocze krwi!). Po jej wypiciu do krwi trafia ogromna ilość jonów $\text{Na}^+$ i $\text{Cl}^-$, więc gwałtownie rośnie ciśnienie osmotyczne osocza. Woda zaczyna uciekać przez osmozę **z wnętrza komórek do krwi**, odwadniając tkanki. Co więcej, ludzkie nerki nie potrafią wytworzyć moczu bardziej słonego niż ok. $2\%$ ($20\text{ g/l}$) – aby wydalić ok. $35\text{ g}$ soli zawartej w $1\text{ l}$ wody morskiej, muszą wydalić z moczem około $1{,}75\text{ l}$ wody! Zatem na każdy wypity litr wody morskiej organizm traci netto ok. $0{,}75\text{ l}$ własnej wody i odwadnia się jeszcze szybciej.'
+steps:
+  - label: 'Krok 1 – Porównanie stężeń i kierunek osmozy'
+    text: 'Porównujemy stężenie soli w wodzie morskiej ze stężeniem izotonicznego osocza krwi:'
+    eq: '\frac{3{,}5\%}{0{,}9\%} \approx 3{,}9'
+    note: 'Woda morska jest silnie **hipertoniczna** – niemal cztery razy bardziej stężona niż osocze krwi. Po jej wypiciu do krwi trafia duża ilość jonów $\text{Na}^+$ i $\text{Cl}^-$, rośnie ciśnienie osmotyczne osocza, a woda ucieka przez osmozę **z wnętrza komórek do krwi**, odwadniając tkanki.'
+    op: 'Obliczamy objętość moczu potrzebną do wydalenia soli z $1\text{ l}$ wody morskiej'
+    why: 'W $1\text{ l}$ wody morskiej ($3{,}5\%$) znajduje się ok. $35\text{ g}$ soli, natomiast ludzkie nerki nie potrafią wytworzyć moczu bardziej słonego niż ok. $2\%$, czyli $20\text{ g/l}$.'
+  - label: 'Krok 2 – Ilość wody zużyta przez nerki na usunięcie $35\text{ g}$ soli'
+    eq: 'V_{\text{moczu}} = \frac{35\text{ g}}{20\text{ g/l}} = 1{,}75\text{ l}'
+    op: 'Obliczamy bilans netto wody dla $1\text{ l}$ wypitej wody morskiej'
+    why: 'Aby ocenić, ile wody organizm zyskał lub stracił, od objętości wypitej wody morskiej ($1{,}00\text{ l}$) odejmujemy objętość wody wydalonej w moczu ($1{,}75\text{ l}$).'
+  - label: 'Krok 3 – Ujemny bilans wodny netto'
+    eq: '\Delta V = 1{,}00\text{ l} - 1{,}75\text{ l} = -0{,}75\text{ l}'
+result: 'Picie wody morskiej powoduje osmotyczną ucieczkę wody z komórek do zagęszczonego osocza, a na każdy wypity litr wody morskiej organizm traci netto ok. **$0{,}75\text{ l}$ własnej wody**, przez co odwodnienie gwałtownie przyspiesza.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Bilans wodny w dniu spoczynku a w dniu upalnego marszu'
 prompt: 'Dorosła osoba w spoczynku straciła w ciągu doby $1\,500\text{ ml}$ wody z moczem, $500\text{ ml}$ przez skórę, $350\text{ ml}$ z płuc i $150\text{ ml}$ z kałem. Następnego dnia wybrała się na czterogodzinną wędrówkę w pełnym słońcu, tracąc dodatkowo $3\,000\text{ ml}$ potu. Zakładając, że z pokarmu stałego i wody metabolicznej uzyskała łącznie $1\,200\text{ ml}$ wody, a nerki ograniczyły wydalanie moczu do $900\text{ ml}$ (straty przez płuca i kał bez zmian), oblicz, ile litrów płynów powinna wypić w tym upalnym dniu, aby utrzymać zerowy bilans wody.'
 hint: 'Zsumuj wszystkie straty wody w dniu wędrówki (nowy mocz + podstawowe parowanie skóry + dodatkowy pot + płuca + kał), a następnie odejmij $1\,200\text{ ml}$ z pokarmu i metabolizmu.'
-answer: 'Całkowite straty wody w dniu wędrówki: $900\text{ ml}$ (mocz) $+ 500\text{ ml}$ (skóra bazowo) $+ 3\,000\text{ ml}$ (dodatkowy pot) $+ 350\text{ ml}$ (płuca) $+ 150\text{ ml}$ (kał) $= 4\,900\text{ ml}$. Z pokarmów stałych i wody metabolicznej organizm pozyskał $1\,200\text{ ml}$. Zatem w postaci napojów należy dostarczyć: $4\,900\text{ ml} - 1\,200\text{ ml} = 3\,700\text{ ml} = \mathbf{3{,}7\text{ l}}$ płynów (z odpowiednim udziałem elektrolitów!).'
+steps:
+  - label: 'Krok 1 – Całkowite straty wody w dniu wędrówki'
+    text: 'Sumujemy ograniczoną objętość moczu, podstawowe parowanie skóry, dodatkowy pot z marszu oraz straty z płuc i kału:'
+    eq: 'V_{\text{straty}} = 900\text{ ml} + 500\text{ ml} + 3\,000\text{ ml} + 350\text{ ml} + 150\text{ ml}'
+    op: 'Dodajemy wszystkie składniki strat'
+    why: 'Dodatkowy pot ($3\,000\text{ ml}$) sumuje się z bazowym parowaniem skóry ($500\text{ ml}$), a objętość moczu została zmniejszona przez nerki do $900\text{ ml}$.'
+  - eq: 'V_{\text{straty}} = 4\,900\text{ ml}'
+    op: 'Odejmujemy wodę z pokarmów stałych i wodę metaboliczną ($1\,200\text{ ml}$)'
+    why: 'Zerowy bilans wymaga równości przychodu i strat: $V_{\text{napoje}} + V_{\text{pokarm+metab}} = V_{\text{straty}}$, więc potrzebną ilość napojów obliczamy jako różnicę.'
+  - label: 'Krok 2 – Wymagana objętość napojów'
+    eq: 'V_{\text{napoje}} = 4\,900\text{ ml} - 1\,200\text{ ml}'
+    op: 'Wykonujemy odejmowanie'
+    why: 'Obie objętości są wyrażone w mililitrach, więc można je bezpośrednio odjąć.'
+  - eq: 'V_{\text{napoje}} = 3\,700\text{ ml}'
+    op: 'Przeliczamy mililitry na litry ($1\text{ l} = 1\,000\text{ ml}$)'
+    why: 'Pytanie w zadaniu dotyczy objętości w litrach – dzielimy wynik w mililitrach przez $1\,000$.'
+  - label: 'Krok 3 – Zamiana jednostek na litry'
+    eq: 'V_{\text{napoje}} = 3{,}7\text{ l}'
+result: 'Aby utrzymać zerowy bilans wody w tym upalnym dniu, należy wypić **$3{,}7\text{ l}$ płynów** (z odpowiednim udziałem elektrolitów uzupełniających sód utracony z potem).'
 ```
 
 ```match

@@ -180,34 +180,75 @@ items:
 title: 'Zadanie 1: Bądź komputerem! Ręczna symulacja spadania i wpływ kroku Δt'
 prompt: 'Upuszczasz kamień z wysokości bez prędkości początkowej ($s_0 = 0\text{ m}$, $v_0 = 0\text{ m/s}$) bez oporu powietrza, przyjmując $g = 10\text{ m/s}^2$. Wykonaj ręcznie dwa kroki klasycznej (jawnej) metody Eulera z bardzo dużym krokiem czasowym $\Delta t = 1\text{ s}$ (używając wzorów $s_{\text{nowe}} = s + v \cdot \Delta t$ oraz $v_{\text{nowe}} = v + g \cdot \Delta t$), aby wyznaczyć przebytą drogę po $t = 2\text{ s}$. Następnie porównaj wynik komputera z dokładnym wzorem szkolnym $s = \frac{1}{2} g t^2$.'
 hint: 'W kroku 1 (od $t = 0\text{ s}$ do $t = 1\text{ s}$) do obliczenia nowej drogi podstawiasz prędkość z początku kroku ($v_0 = 0\text{ m/s}$), a dopiero potem uaktualniasz prędkość do $v_1$.'
-answer: |
-  **Stan początkowy ($t = 0\text{ s}$)**: $s_0 = 0\text{ m}$, $v_0 = 0\text{ m/s}$.
-
-  - **Krok 1 (od $0\text{ s}$ do $1\text{ s}$)**:
-    $s_1 = s_0 + v_0 \cdot \Delta t = 0 + 0 \cdot 1\text{ s} = 0\text{ m}$,
-    $v_1 = v_0 + g \cdot \Delta t = 0 + 10\text{ m/s}^2 \cdot 1\text{ s} = 10\text{ m/s}$.
-  - **Krok 2 (od $1\text{ s}$ do $2\text{ s}$)**:
-    $s_2 = s_1 + v_1 \cdot \Delta t = 0 + 10\text{ m/s} \cdot 1\text{ s} = 10\text{ m}$,
-    $v_2 = v_1 + g \cdot \Delta t = 10 + 10\text{ m/s}^2 \cdot 1\text{ s} = 20\text{ m/s}$.
-
-  **Porównanie z dokładnym prawem fizyki dla $t = 2\text{ s}$**:
-  $s_{\text{dokł}} = \frac{1}{2} g t^2 = \frac{1}{2} \cdot 10\text{ m/s}^2 \cdot (2\text{ s})^2 = 20\text{ m}$.
-
-  **Wniosek**: Zbyt duży krok $\Delta t = 1\text{ s}$ sprawił, że komputer wyliczył zaledwie $10\text{ m}$ zamiast $20\text{ m}$ (aż $50\%$ błędu!). Przy kroku $\Delta t = 0{,}5\text{ s}$ wynik rośnie już do $15\text{ m}$, a przy $\Delta t = 0{,}01\text{ s}$ wynosi $19{,}9\text{ m}$ (błąd spada do zaledwie $0{,}5\%$). To pokazuje na liczbach, dlaczego wybór małego kroku $\Delta t$ jest kluczowy!
+intro: 'Stan początkowy w chwili $t = 0\text{ s}$: droga $s_0 = 0\text{ m}$, prędkość $v_0 = 0\text{ m/s}$, przyspieszenie ziemskie $g = 10\text{ m/s}^2$, krok czasowy $\Delta t = 1\text{ s}$.'
+steps:
+  - label: 'Krok 1 – Pierwszy krok czasowy (od $0\text{ s}$ do $1\text{ s}$)'
+    text: 'W jawnej metodzie Eulera nową drogę wyznaczamy najpierw z prędkości początkowej $v_0$:'
+    eq: 's_1 = s_0 + v_0 \cdot \Delta t'
+    op: 'Podstawiamy $s_0 = 0\text{ m}$, $v_0 = 0\text{ m/s}$ oraz $\Delta t = 1\text{ s}$'
+    why: 'W klasycznej (jawnej) metodzie Eulera komputer przez cały krok $\Delta t$ (*time step*) używa starej prędkości z początku kroku ($v$ od ang. *velocity*), mimo że grawitacja od razu zaczyna rozpędzać kamień.'
+  - eq: 's_1 = 0\text{ m} + 0\text{ m/s} \cdot 1\text{ s} = 0\text{ m}'
+    op: 'Aktualizujemy prędkość na koniec pierwszej sekundy ze wzoru $v_1 = v_0 + g \cdot \Delta t$'
+    why: 'Przyspieszenie ziemskie $g$ (od ang. *gravity*, w $\text{m/s}^2$) zwiększa prędkość w każdym kroku o iloczyn $g \cdot \Delta t$ (jednostki: $\text{m/s}^2 \cdot \text{s} = \text{m/s}$).'
+  - eq: 'v_1 = 0\text{ m/s} + 10\text{ m/s}^2 \cdot 1\text{ s} = 10\text{ m/s}'
+    op: 'Przechodzimy do drugiego kroku czasowego (od $1\text{ s}$ do $2\text{ s}$)'
+    why: 'Nowy stan ($s_1 = 0\text{ m}$, $v_1 = 10\text{ m/s}$) staje się punktem startowym kolejnej klatki symulacji.'
+  - label: 'Krok 2 – Drugi krok czasowy (od $1\text{ s}$ do $2\text{ s}$)'
+    eq: 's_2 = s_1 + v_1 \cdot \Delta t'
+    op: 'Podstawiamy $s_1 = 0\text{ m}$, $v_1 = 10\text{ m/s}$ oraz $\Delta t = 1\text{ s}$'
+    why: 'Przez całą drugą sekundę komputer przesuwa kamień ze stałą prędkością $v_1 = 10\text{ m/s}$ (jednostki: $\text{m/s} \cdot \text{s} = \text{m}$).'
+  - eq: 's_2 = 0\text{ m} + 10\text{ m/s} \cdot 1\text{ s} = 10\text{ m}'
+    op: 'Aktualizujemy prędkość po dwóch sekundach: $v_2 = v_1 + g \cdot \Delta t$'
+    why: 'Wyznaczamy prędkość końcową po drugim kroku czasowym.'
+  - eq: 'v_2 = 10\text{ m/s} + 10\text{ m/s}^2 \cdot 1\text{ s} = 20\text{ m/s}'
+    op: 'Porównujemy wynik symulacji $s_2$ z dokładnym wzorem na drogę w spadku swobodnym'
+    why: 'Dokładny wzór analityczny $s = \frac{1}{2} g t^2$ uwzględnia ciągły wzrost prędkości w każdej chwili, więc pozwala ocenić błąd numeryczny dużego kroku $\Delta t$.'
+  - label: 'Krok 3 – Dokładna droga fizyczna dla $t = 2\text{ s}$'
+    eq: 's_{\text{dokł}} = \frac{1}{2} g t^2'
+    op: 'Podstawiamy $g = 10\text{ m/s}^2$ oraz $t = 2\text{ s}$'
+    why: 'Obliczamy rzeczywistą drogę przebytą przez kamień bez oporu powietrza (jednostki: $\text{m/s}^2 \cdot \text{s}^2 = \text{m}$).'
+  - eq: 's_{\text{dokł}} = \frac{1}{2} \cdot 10\text{ m/s}^2 \cdot (2\text{ s})^2 = 20\text{ m}'
+result: 'Zbyt duży krok $\Delta t = 1\text{ s}$ sprawił, że komputer wyliczył zaledwie **$10\text{ m}$** zamiast dokładnych **$20\text{ m}$** (aż $50\%$ błędu!). Przy kroku $\Delta t = 0{,}5\text{ s}$ wynik rośnie już do $15\text{ m}$, a przy $\Delta t = 0{,}01\text{ s}$ wynosi $19{,}9\text{ m}$ (błąd spada do zaledwie $0{,}5\%$). To pokazuje na liczbach, dlaczego wybór małego kroku $\Delta t$ jest kluczowy!'
 ```
 
 ```reveal
 title: 'Zadanie 2: Złap halucynację AI w symulacji zderzenia sprężystego!'
 prompt: 'Narzędzie AI wygenerowało symulację czołowego zderzenia sprężystego dwóch kulek na stole bez tarcia. Przed zderzeniem kulka A ($m_A = 2\text{ kg}$) jedzie z prędkością $v_A = 6\text{ m/s}$, a kulka B ($m_B = 4\text{ kg}$) spoczywa ($v_B = 0\text{ m/s}$). Po zderzeniu symulacja wyświetla prędkości: $v''_A = -2\text{ m/s}$ (kulka A odbiła się w tył) oraz $v''_B = 5\text{ m/s}$ (kulka B pojechała w przód). Przeprowadź test zasad zachowania pędu i energii kinetycznej i rozstrzygnij, czy kod AI jest poprawny.'
 hint: 'Oblicz całkowity pęd $p = m_A v_A + m_B v_B$ oraz całkowitą energię kinetyczną $E_k = \frac{1}{2} m_A v_A^2 + \frac{1}{2} m_B v_B^2$ przed zderzeniem i po zderzeniu.'
-answer: |
-  1. **Przed zderzeniem**:
-     - Pęd całkowity: $p_{\text{przed}} = 2\text{ kg} \cdot 6\text{ m/s} + 4\text{ kg} \cdot 0 = 12\text{ kg}\cdot\text{m/s}$.
-     - Energia kinetyczna: $E_{k,\text{przed}} = \frac{1}{2} \cdot 2\text{ kg} \cdot (6\text{ m/s})^2 + 0 = 36\text{ J}$.
-  2. **Po zderzeniu (według kodu AI)**:
-     - Pęd całkowity: $p_{\text{po}} = 2\text{ kg} \cdot (-2\text{ m/s}) + 4\text{ kg} \cdot 5\text{ m/s} = -4 + 20 = 16\text{ kg}\cdot\text{m/s}$.
-     - Energia kinetyczna: $E_{k,\text{po}} = \frac{1}{2} \cdot 2 \cdot (-2)^2 + \frac{1}{2} \cdot 4 \cdot 5^2 = 4\text{ J} + 50\text{ J} = 54\text{ J}$.
-  3. **Werdykt fizyka**: **Symulacja jest błędna!** Złamała obie wielkie zasady zachowania naraz: pęd wzrósł z $12$ do $16\text{ kg}\cdot\text{m/s}$, a energia z $36\text{ J}$ do $54\text{ J}$ (stworzyła $18\text{ J}$ energii znikąd!). Prawidłowe prędkości po idealnym zderzeniu sprężystym to $v'_A = -2\text{ m/s}$ i $v'_B = 4\text{ m/s}$ (wtedy $p_{\text{po}} = -4 + 16 = 12\text{ kg}\cdot\text{m/s}$, a $E_{k,\text{po}} = 4 + 32 = 36\text{ J}$).
+steps:
+  - label: 'Krok 1 – Całkowity pęd przed zderzeniem'
+    eq: 'p_{\text{przed}} = m_A v_A + m_B v_B'
+    op: 'Podstawiamy $m_A = 2\text{ kg}$, $v_A = 6\text{ m/s}$, $m_B = 4\text{ kg}$ oraz $v_B = 0\text{ m/s}$'
+    why: 'Pęd układu ($p = m v$, w $\text{kg}\cdot\text{m/s}$, ang. *momentum*) jest sumą pędów obu kulek. Kulka B spoczywa, więc jej pęd początkowy wynosi zero.'
+  - eq: 'p_{\text{przed}} = 2\text{ kg} \cdot 6\text{ m/s} + 4\text{ kg} \cdot 0\text{ m/s} = 12\text{ kg}\cdot\text{m/s}'
+    op: 'Obliczamy całkowitą energię kinetyczną układu przed zderzeniem'
+    why: 'W zderzeniu idealnie sprężystym musi być zachowana nie tylko suma pędów, ale także całkowita energia kinetyczna $E_k = \frac{1}{2} m v^2$ (od ang. *kinetic energy*, w dżulach $\text{J}$).'
+  - label: 'Krok 2 – Energia kinetyczna przed zderzeniem'
+    eq: 'E_{k,\text{przed}} = \frac{1}{2} m_A v_A^2 + \frac{1}{2} m_B v_B^2'
+    op: 'Podstawiamy masy i prędkości sprzed zderzenia'
+    why: 'Wyznaczamy punkt odniesienia, do którego porównamy wynik wygenerowany przez kod AI.'
+  - eq: 'E_{k,\text{przed}} = \frac{1}{2} \cdot 2\text{ kg} \cdot (6\text{ m/s})^2 + 0\text{ J} = 36\text{ J}'
+    op: 'Obliczamy całkowity pęd po zderzeniu według symulacji AI'
+    why: 'Pamiętamy o wektorowym charakterze pędu: kierunek w przód jest dodatni ($+$), więc odbicie kulki A w tył wpisujemy ze znakiem minus ($v''_A = -2\text{ m/s}$).'
+  - label: 'Krok 3 – Pęd po zderzeniu według kodu AI'
+    eq: 'p_{\text{po}} = m_A v''_A + m_B v''_B'
+    op: 'Podstawiamy $v''_A = -2\text{ m/s}$ oraz $v''_B = 5\text{ m/s}$'
+    why: 'Jeśli symulacja jest poprawna, całkowity pęd po zderzeniu musi pozostać równy $12\text{ kg}\cdot\text{m/s}$.'
+  - eq: 'p_{\text{po}} = 2\text{ kg} \cdot (-2\text{ m/s}) + 4\text{ kg} \cdot 5\text{ m/s}'
+    op: 'Wykonujemy mnożenia i sumujemy oba składniki'
+    why: 'Kulka A ma pęd ujemny ($-4\text{ kg}\cdot\text{m/s}$), a kulka B dodatni ($+20\text{ kg}\cdot\text{m/s}$).'
+  - eq: 'p_{\text{po}} = -4\text{ kg}\cdot\text{m/s} + 20\text{ kg}\cdot\text{m/s} = 16\text{ kg}\cdot\text{m/s}'
+    note: 'Pęd wzrósł z $12\text{ kg}\cdot\text{m/s}$ do $16\text{ kg}\cdot\text{m/s}$ – zasada zachowania pędu została złamana!'
+    op: 'Sprawdzamy również energię kinetyczną po zderzeniu'
+    why: 'W energii kinetycznej prędkość występuje w kwadracie, więc ujemny znak prędkości kulki A znika: $(-2)^2 = 4$.'
+  - label: 'Krok 4 – Energia kinetyczna po zderzeniu według kodu AI'
+    eq: 'E_{k,\text{po}} = \frac{1}{2} \cdot 2\text{ kg} \cdot (-2\text{ m/s})^2 + \frac{1}{2} \cdot 4\text{ kg} \cdot (5\text{ m/s})^2'
+    op: 'Obliczamy energię każdej kulki i dodajemy wyniki'
+    why: 'Dla kulki A otrzymujemy $4\text{ J}$, a dla kulki B aż $50\text{ J}$.'
+  - eq: 'E_{k,\text{po}} = 4\text{ J} + 50\text{ J} = 54\text{ J}'
+    note: 'Energia kinetyczna wzrosła z $36\text{ J}$ do $54\text{ J}$ – kod stworzył $18\text{ J}$ energii znikąd!'
+result: |
+  **Symulacja jest błędna!** Złamała obie zasady zachowania naraz: pęd wzrósł z $12\text{ kg}\cdot\text{m/s}$ do $16\text{ kg}\cdot\text{m/s}$, a energia z $36\text{ J}$ do $54\text{ J}$. Prawidłowe prędkości po idealnym zderzeniu sprężystym wynoszą $v'_A = -2\text{ m/s}$ oraz $v'_B = 4\text{ m/s}$ (wtedy pęd po zderzeniu wynosi nadal $12\text{ kg}\cdot\text{m/s}$, a energia kinetyczna dokładnie $36\text{ J}$).
 ```
 
 ## Sprawdź się
@@ -251,7 +292,7 @@ questions:
 
 ## Podsumowanie
 
-- Komputer symuluje złożone zjawiska fizyczne, dzieląc czas na małe kroki **$\Delta t$** (*time step*) i powtarzając w pętli **metodę Eulera**: siła $F \to$ przyspieszenie $a = \frac{F}{m} \to$ nowa prędkość $v \to$ nowe położenie $x$.
+- Komputer symuluje złożone zjawiska fizyczne, dzieląc czas na małe kroki **$\Delta t$** (*time step*) i powtarzając w pętli **metodę Eulera**: siła $F$ → przyspieszenie $a = \frac{F}{m}$ → nowa prędkość $v$ → nowe położenie $x$.
 - Zbyt duży krok $\Delta t$ wprowadza poważny **błąd numeryczny**, który potrafi sztucznie „produkować” lub „gubić” energię.
 - Dobra specyfikacja (prompt) dla narzędzia AI jasno podaje równania, wymusza **jednostki SI** oddzielone od pikseli i dodaje podgląd **zasad zachowania** (np. wykres energii całkowitej $E_c$).
 - Każdej symulacji wygenerowanej przez AI należy wykonać cztery testy fizyka: **kontrolę jednostek**, **przypadki graniczne**, **zasady zachowania** oraz **test zmniejszania kroku czasowego $\Delta t$**.

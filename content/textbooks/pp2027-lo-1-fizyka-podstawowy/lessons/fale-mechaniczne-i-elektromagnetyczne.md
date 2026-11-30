@@ -169,13 +169,26 @@ parts:
     text: Pręt, w którym pole elektryczne fali wprawia elektrony w drgania, zamieniając energię fali z powrotem na sygnał elektryczny.
 ```
 
-W czasie jednego okresu $T$ źródło wykonuje jedno pełne drganie, a fala przesuwa się dokładnie o jedną długość fali $\lambda$. Stąd wynika podstawowy wzór obowiązujący dla **każdej** fali (zarówno mechanicznej, jak i elektromagnetycznej):
-
-$$
-v = \frac{\lambda}{T} = \lambda \cdot f
-$$
-
-Dla fal elektromagnetycznych w próżni prędkość oznaczamy literą $c \approx 3 \cdot 10^8\text{ m/s}$, więc związek ma postać $c = \lambda \cdot f$.
+```derivation
+title: 'Wyprowadzenie wzoru na prędkość fali'
+intro: 'W czasie jednego okresu $T$ źródło wykonuje jedno pełne drganie, a fala przesuwa się dokładnie o jedną długość fali $\lambda$. Wyprowadźmy podstawowy wzór obowiązujący dla **każdej** fali (zarówno mechanicznej, jak i elektromagnetycznej).'
+steps:
+  - label: 'Krok 1 – Prędkość jako droga przez czas'
+    text: 'W jednorodnym ośrodku fala przebywa drogę $s = \lambda$ w czasie jednego okresu $t = T$:'
+    eq: 'v = \frac{\lambda}{T}'
+    op: 'Rozpisujemy ułamek jako iloczyn długości fali i odwrotności okresu'
+    why: 'Symbol $v$ pochodzi od ang. *velocity* (prędkość fali w $\text{m/s}$), $\lambda$ (*lambda*) oznacza długość fali w metrach ($\text{m}$), a $T$ (od *time*) okres w sekundach ($\text{s}$). Wyodrębnienie czynnika $\frac{1}{T}$ pozwoli wprowadzić częstotliwość.'
+  - eq: 'v = \lambda \cdot \frac{1}{T}'
+    op: 'Podstawiamy związek częstotliwości z okresem $f = \frac{1}{T}$'
+    why: 'Częstotliwość $f$ (od ang. *frequency*) jest odwrotnością okresu i wyraża się w hercach ($\text{Hz} = \text{s}^{-1}$). Jednostki zgadzają się: $\text{m} \cdot \text{Hz} = \text{m} \cdot \text{s}^{-1} = \text{m/s}$.'
+  - label: 'Krok 2 – Podstawowy wzór falowy'
+    eq: 'v = \lambda \cdot f'
+    op: 'Dla fal elektromagnetycznych w próżni oznaczamy prędkość literą $c$'
+    why: 'W próżni każda fala elektromagnetyczna biegnie z prędkością światła $c \approx 3 \cdot 10^8\ \text{m/s}$ (symbol $c$ od łac. *celeritas* – szybkość).'
+  - label: 'Przypadek szczególny – fale elektromagnetyczne w próżni'
+    eq: 'c = \lambda \cdot f'
+result: 'Dla każdej fali obowiązuje zależność $v = \lambda \cdot f$, a dla fal elektromagnetycznych w próżni związek ten przyjmuje postać $c = \lambda \cdot f$ (gdzie $c \approx 3 \cdot 10^8\ \text{m/s}$).'
+```
 
 ## Całe widmo fal elektromagnetycznych i jego wpływ na człowieka
 
@@ -269,7 +282,24 @@ text: 'Fale radiowe, mikrofale (w tym Wi-Fi i sieci komórkowe) oraz podczerwie�
 title: 'Zadanie: Długość fali stacji radiowej'
 prompt: 'Stacja radiowa nadaje na częstotliwości $f = 100\text{ MHz}$ (czyli $10^8\text{ Hz}$). Oblicz długość tej fali w powietrzu, przyjmując prędkość fali elektromagnetycznej równą $c = 3 \cdot 10^8\text{ m/s}$.'
 hint: 'Przekształć wzór $c = \lambda \cdot f$, aby wyznaczyć długość fali $\lambda$.'
-answer: 'Ze wzoru $c = \lambda \cdot f$ otrzymujemy $\lambda = \frac{c}{f} = \frac{3 \cdot 10^8\text{ m/s}}{10^8\text{ Hz}} = 3\text{ m}$. Grzbiety fali nadawanej przez taką stację radiową są oddalone od siebie o trzy metry.'
+steps:
+  - label: 'Krok 1 – Zapisanie danych w jednostkach SI'
+    eq: 'f = 100\ \text{MHz} = 10^8\ \text{Hz}, \qquad c = 3 \cdot 10^8\ \text{m/s}'
+    op: 'Zapisujemy związek między prędkością, długością i częstotliwością fali elektromagnetycznej'
+    why: 'Przedrostek mega ($\text{M}$) oznacza milion ($10^6$), więc $100\ \text{MHz} = 10^8\ \text{Hz}$. Symbol $c$ (od łac. *celeritas*) oznacza prędkość fali elektromagnetycznej w próżni, która w powietrzu ma niemal identyczną wartość.'
+  - label: 'Krok 2 – Przekształcenie wzoru względem długości fali $\lambda$'
+    eq: 'c = \lambda \cdot f'
+    op: 'Dzielimy obie strony równania przez częstotliwość $f$'
+    why: 'Szukamy długości fali $\lambda$ (*lambda*), która jest pomnożona przez częstotliwość $f$ (od ang. *frequency*). Ponieważ $f > 0$, dzielenie obu stron przez $f$ bezpiecznie wyizoluje $\lambda$.'
+  - eq: '\lambda = \frac{c}{f}'
+    op: 'Podstawiamy dane liczbowe z jednostkami'
+    why: 'Ponieważ $1\ \text{Hz} = 1\ \text{s}^{-1}$, iloraz jednostek $\frac{\text{m/s}}{\text{s}^{-1}}$ upraszcza się dokładnie do metra ($\text{m}$).'
+  - label: 'Krok 3 – Obliczenie długości fali'
+    eq: '\lambda = \frac{3 \cdot 10^8\ \text{m/s}}{10^8\ \text{Hz}}'
+    op: 'Skracamy potęgę $10^8$ w liczniku i mianowniku'
+    why: 'Identyczny czynnik $10^8$ w liczniku i mianowniku znosi się od razu, więc nie trzeba rozpisywać milionów.'
+  - eq: '\lambda = 3\ \text{m}'
+result: 'Długość fali wynosi $\lambda = 3\ \text{m}$. Grzbiety fali nadawanej przez taką stację radiową są oddalone od siebie o trzy metry.'
 ```
 
 ```match
@@ -299,7 +329,7 @@ questions:
       - text: '$2\text{ m}$'
         correct: true
       - text: '$0{,}5\text{ m}$'
-        feedback: 'Dzielimy prędkość przez częstotliwość: $\lambda = \frac{340\text{ m/s}}{170\text{ Hz}} = 2\text{ m}$.'
+        feedback: 'Dzielimy prędkość przez częstotliwość ($\lambda = \frac{v}{f}$): dzielenie $340\ \text{m/s}$ przez $170\ \text{Hz}$ daje $2\ \text{m}$.'
       - text: '$510\text{ m}$'
   - question: Które z wymienionych fal należą do promieniowania jonizującego?
     multiple: true

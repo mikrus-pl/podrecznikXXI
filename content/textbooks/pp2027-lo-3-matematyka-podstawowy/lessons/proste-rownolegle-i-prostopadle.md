@@ -36,8 +36,10 @@ Rozważmy dwie proste pochyłe (niepionowe i niepoziome), które przecinają si�
 Niech pierwsza prosta $k$ wznosi się w górę ($a_1 > 0$), a jej „schodek” ma szerokość **$p$ kroków w prawo** ($\Delta x = p > 0$) i wysokość **$q$ kroków w górę** ($\Delta y = q > 0$), np. $p = 3$ i $q = 2$. Współczynnik kierunkowy prostej $k$ wynosi:
 
 $$
-a_1 = \frac{\Delta y}{\Delta x} = \frac{q}{p} \qquad \left(\text{w przykładzie: } a_1 = \frac{2}{3}\right)
+a_1 = \frac{\Delta y}{\Delta x} = \frac{q}{p}
 $$
+
+(w naszym przykładzie $a_1 = \frac{2}{3}$).
 
 Teraz przyklej ten trójkąt prostokątny do prostej $k$ i **obróć go wokół początku układu $O = (0, 0)$ dokładnie o $90^\circ$ w lewo** (przeciwnie do ruchu wskazówek zegara)!
 
@@ -61,27 +63,50 @@ Zobacz, co stało się z każdym z boków trójkąta po obrocie o dokładnie $90
 - Kierunek **„w prawo”** ($+p$ poziomo) obrócił się o ćwierć obrotu i stał się kierunkiem **„w górę”**: nowa zmiana pionowa wynosi $\Delta y' = +p$!
 - Kierunek **„w górę”** ($+q$ pionowo) obrócił się o ćwierć obrotu i stał się kierunkiem **„w lewo”**: nowa zmiana pozioma wynosi $\Delta x' = -q$!
 
-Ponieważ obrócona przeciwprostokątna tworzy z prostą $k$ kąt dokładnie $90^\circ$ (a przez punkt $O$ przechodzi tylko jedna prosta prostopadła do $k$), jest to właśnie prosta prostopadła $l$, a jej współczynnik kierunkowy wynosi:
+Ponieważ obrócona przeciwprostokątna tworzy z prostą $k$ kąt dokładnie $90^\circ$ (a przez punkt $O$ przechodzi tylko jedna prosta prostopadła do $k$), jest to właśnie prosta prostopadła $l$. Wyznaczmy jej współczynnik kierunkowy krok po kroku:
 
-$$
-a_2 = \frac{\Delta y'}{\Delta x'} = \frac{p}{-q} = -\frac{p}{q} = -\frac{1}{a_1}
-$$
+```derivation
+title: 'Wyprowadzenie warunku a₁ · a₂ = −1 z obrotu trójkąta o 90°'
+intro: 'Dla prostej $k$ mamy $a_1 = \frac{q}{p}$, a dla obróconej o $90^\circ$ prostej $l$ przyrosty wynoszą $\Delta x'' = -q$ oraz $\Delta y'' = p$.'
+steps:
+  - label: 'Współczynnik kierunkowy prostej prostopadłej $l$'
+    eq: 'a_2 = \frac{\Delta y''}{\Delta x''}'
+    op: 'Podstawiamy przyrosty po obrocie: $\Delta y'' = p$ i $\Delta x'' = -q$'
+    why: 'Obrót o $90^\circ$ w lewo zamienia krok poziomy $+p$ w pionowy $+p$, a krok pionowy $+q$ w poziomy $-q$.'
+  - eq: 'a_2 = \frac{p}{-q} = -\frac{p}{q}'
+    note: 'W przykładzie z $p = 3$ i $q = 2$ od razu dostajemy $a_2 = -\frac{3}{2}$.'
+    op: 'Zauważamy, że $\frac{p}{q}$ to odwrotność $a_1 = \frac{q}{p}$'
+    why: 'Zamiana licznika z mianownikiem odpowiada odwrotności ułamka, a znak minus wynika ze skierowania kroku $\Delta x''$ w lewo.'
+  - eq: 'a_2 = -\frac{1}{a_1}'
+    op: 'Mnożymy obie strony równania przez $a_1$'
+    why: 'Skoro $a_1 \neq 0$, mnożenie obu stron przez $a_1$ usuwa ułamek i daje symetryczną postać warunku.'
+  - eq: 'a_1 \cdot a_2 = -1'
+result: 'Dla prostej prostopadłej do $k$ współczynnik kierunkowy jest przeciwną odwrotnością $a_1$, co daje warunek **$a_1 \cdot a_2 = -1$**.'
+```
 
-W naszym przykładzie z $p = 3$ i $q = 2$ dostajemy od razu $a_2 = -\frac{3}{2}$! Stąd natychmiast $a_1 \cdot a_2 = \frac{q}{p} \cdot \left(-\frac{p}{q}\right) = -1$.
+**A jak udowodnić tę zależność w obie strony ($\iff$) – dla dowolnych prostych niepionowych?** Z pomocą przychodzi twierdzenie Pitagorasa oraz twierdzenie odwrotne do niego! Przesuńmy proste równolegle do początku układu: $y = a_1 x$ oraz $y = a_2 x$, i wybierzmy na nich punkty dla $x = 1$: $A = (1, a_1)$ i $B = (1, a_2)$.
 
-**A jak udowodnić tę zależność w obie strony ($\iff$) – dla dowolnych prostych niepionowych?** Z pomocą przychodzi twierdzenie Pitagorasa oraz twierdzenie odwrotne do niego! Przesuńmy proste równolegle do początku układu: $y = a_1 x$ oraz $y = a_2 x$, i wybierzmy na nich punkty dla $x = 1$: $A = (1, a_1)$ i $B = (1, a_2)$. Trójkąt $AOB$ ma kąt prosty przy wierzchołku $O$ wtedy i tylko wtedy, gdy zachodzi równość Pitagorasa $\lvert OA \rvert^2 + \lvert OB \rvert^2 = \lvert AB \rvert^2$:
-
-$$
-(1^2 + a_1^2) + (1^2 + a_2^2) = (1 - 1)^2 + (a_1 - a_2)^2
-$$
-
-Rozpisując prawą stronę $(a_1 - a_2)^2 = a_1^2 - 2a_1 a_2 + a_2^2$ i redukując $a_1^2 + a_2^2$ po obu stronach, dostajemy równoważnie:
-
-$$
-2 = -2a_1 a_2 \iff a_1 \cdot a_2 = -1
-$$
-
-Oto kompletny dowód **w obie strony**: jeśli proste niepionowe są prostopadłe, musi zachodzić $a_1 \cdot a_2 = -1$, i na odwrót – gdy $a_1 \cdot a_2 = -1$, kąt między nimi ma dokładnie $90^\circ$!
+```derivation
+title: 'Dowód równoważności (⟺) z twierdzenia Pitagorasa'
+intro: 'Trójkąt $AOB$ o wierzchołkach $O = (0, 0)$, $A = (1, a_1)$ i $B = (1, a_2)$ ma kąt prosty przy wierzchołku $O$ wtedy i tylko wtedy, gdy spełnia równość Pitagorasa.'
+steps:
+  - label: 'Krok 1 – Warunek prostopadłości w trójkącie $AOB$'
+    eq: '\lvert OA \rvert^2 + \lvert OB \rvert^2 = \lvert AB \rvert^2'
+    op: 'Zapisujemy kwadraty długości ze wzoru na odległość punktów'
+    why: 'Dla $O = (0, 0)$ i $A = (1, a_1)$ mamy $\lvert OA \rvert^2 = 1^2 + a_1^2$; analogicznie zapisujemy $\lvert OB \rvert^2$ i $\lvert AB \rvert^2$.'
+  - eq: '(1^2 + a_1^2) + (1^2 + a_2^2) = (1 - 1)^2 + (a_1 - a_2)^2'
+    op: 'Upraszczamy lewą stronę i rozwijamy prawą ze wzoru skróconego mnożenia'
+    why: 'Po lewej łączymy $1^2 + 1^2 = 2$, a po prawej $(1 - 1)^2 = 0$ oraz $(a_1 - a_2)^2 = a_1^2 - 2a_1 a_2 + a_2^2$.'
+  - label: 'Krok 2 – Redukcja wyrazów podobnych'
+    eq: '2 + a_1^2 + a_2^2 = a_1^2 - 2a_1 a_2 + a_2^2'
+    op: 'Odejmujemy $a_1^2 + a_2^2$ od obu stron równania'
+    why: 'Wyrazy $a_1^2$ i $a_2^2$ pojawiają się z tym samym znakiem po obu stronach, więc znoszą się bez zmiany równoważności.'
+  - eq: '2 = -2a_1 a_2'
+    op: 'Dzielimy obie strony przez $-2$'
+    why: 'Dzielenie przez niezerową liczbę $-2$ jest przejściem równoważnym i wyznacza szukany iloczyn.'
+  - eq: 'a_1 \cdot a_2 = -1'
+result: 'Wszystkie przejścia są równoważne: jeśli proste niepionowe są prostopadłe, musi zachodzić **$a_1 \cdot a_2 = -1$**, i na odwrót – gdy $a_1 \cdot a_2 = -1$, kąt między nimi wynosi dokładnie $90^\circ$!'
+```
 
 Spójrz, jak od razu nabiera to sensu na chłopski rozum:
 1. **Dlaczego znak minus?** Bo jeśli jedna prosta pnie się w górę ($a_1 > 0$), to prosta do niej prostopadła musi opadać w dół ($a_2 < 0$) – nie da się przeciąć pod kątem prostym dwóch rosnących prostych!
@@ -100,7 +125,7 @@ text: 'Dla dwóch prostych niepionowych $k\colon y = a_1 x + b_1$ oraz $l\colon 
 ```callout
 kind: wskazowka
 title: Błyskawiczna zasada „odwróć ułamek i zmień znak”
-text: 'Aby szybko znaleźć $a_2$ prostopadłej prostej, zapisz $a_1$ jako ułamek zwykły, **odwróć go do góry nogami i zmień znak na przeciwny**: z $\frac{2}{3}$ robi się $-\frac{3}{2}$; z $-4 = -\frac{4}{1}$ robi się $+\frac{1}{4}$; z $\frac{1}{5}$ robi się $-5$; z $1$ robi się $-1$.'
+text: 'Aby szybko znaleźć $a_2$ prostopadłej prostej, zapisz $a_1$ jako ułamek zwykły, **odwróć go do góry nogami i zmień znak na przeciwny**: z $\frac{2}{3}$ robi się $-\frac{3}{2}$; z $-4$ (czyli $-\frac{4}{1}$) robi się $+\frac{1}{4}$; z $\frac{1}{5}$ robi się $-5$; z $1$ robi się $-1$.'
 ```
 
 ## Cztery klasyczne konstrukcje w układzie współrzędnych
@@ -127,56 +152,89 @@ done: Zauważ, jak pięknie wszystkie cztery sprowadzają się do tej samej idei
 
 ## Przykłady rozwiązane krok po kroku
 
-### Przykład 1: Prosta równoległa i prostopadła przez dany punkt
+```derivation
+title: 'Przykład 1: Prosta równoległa i prostopadła przez dany punkt'
+intro: 'Dana jest prosta $k\colon y = -\frac{2}{3}x + 4$ oraz punkt $P = (2, 1)$. Wyznacz równanie prostej $l$ równoległej do $k$ oraz prostej $m$ prostopadłej do $k$, przechodzących przez punkt $P$.'
+steps:
+  - label: 'Prosta równoległa $l$ – wybór nachylenia'
+    text: 'Prosta równoległa ma ten sam współczynnik kierunkowy $a_l = -\frac{2}{3}$, więc jej równanie ma postać:'
+    eq: 'y = -\frac{2}{3}x + b_l'
+    op: 'Podstawiamy współrzędne punktu $P = (2, 1)$'
+    why: 'Skoro punkt $P$ leży na prostej $l$, jego współrzędne $x = 2$ i $y = 1$ muszą spełniać jej równanie.'
+  - eq: '1 = -\frac{2}{3} \cdot 2 + b_l'
+    op: 'Mnożymy ułamek przez $2$'
+    why: 'Upraszczamy iloczyn po prawej stronie, żeby móc łatwo wyznaczyć $b_l$.'
+  - eq: '1 = -\frac{4}{3} + b_l'
+    op: 'Dodajemy $\frac{4}{3}$ do obu stron równania'
+    why: 'Przenosimy wyraz $-\frac{4}{3}$ na lewą stronę, aby wyizolować niewiadomą $b_l$.'
+  - eq: 'b_l = 1 + \frac{4}{3} = \frac{7}{3}'
+    note: 'Otrzymujemy równanie prostej równoległej: $l\colon y = -\frac{2}{3}x + \frac{7}{3}$.'
+    op: 'Wyznaczamy współczynnik kierunkowy prostej prostopadłej $m$'
+    why: 'Odwracamy ułamek $-\frac{2}{3}$ i zmieniamy znak na przeciwny (sprawdzenie: $-\frac{2}{3} \cdot \frac{3}{2} = -1$).'
+  - label: 'Prosta prostopadła $m$ – wybór nachylenia'
+    eq: 'y = \frac{3}{2}x + b_m'
+    op: 'Podstawiamy współrzędne punktu $P = (2, 1)$'
+    why: 'Wyznaczamy wyraz wolny $b_m$ tak, aby prosta $m$ przechodziła przez punkt $P$.'
+  - eq: '1 = \frac{3}{2} \cdot 2 + b_m'
+    op: 'Upraszczamy iloczyn $\frac{3}{2} \cdot 2$'
+    why: 'Dwójki w liczniku i mianowniku skracają się.'
+  - eq: '1 = 3 + b_m'
+    op: 'Odejmujemy $3$ od obu stron'
+    why: 'Wyizolowujemy wyraz wolny $b_m$.'
+  - eq: 'b_m = -2'
+result: 'Prosta równoległa ma równanie **$l\colon y = -\frac{2}{3}x + \frac{7}{3}$**, a prosta prostopadła **$m\colon y = \frac{3}{2}x - 2$**.'
+```
 
-Dana jest prosta $k\colon y = -\frac{2}{3}x + 4$ oraz punkt $P = (2, 1)$. Wyznacz równanie prostej $l$ równoległej do $k$ oraz prostej $m$ prostopadłej do $k$, przechodzących przez punkt $P$.
+```derivation
+title: 'Przykład 2: Symetralna odcinka AB i kontrola geometryczna'
+intro: 'Wyznacz równanie symetralnej odcinka o końcach $A = (-1, 2)$ oraz $B = (5, 4)$.'
+steps:
+  - label: 'Krok 1 – Środek $S$ odcinka $AB$'
+    eq: 'S = \left(\frac{-1 + 5}{2},\ \frac{2 + 4}{2}\right) = (2, 3)'
+    op: 'Obliczamy współczynnik kierunkowy prostej $AB$'
+    why: 'Symetralna musi być prostopadła do odcinka $AB$, więc potrzebujemy najpierw jego nachylenia.'
+  - label: 'Krok 2 – Współczynnik kierunkowy boku $AB$'
+    eq: 'a_{AB} = \frac{4 - 2}{5 - (-1)} = \frac{2}{6} = \frac{1}{3}'
+    op: 'Wyznaczamy współczynnik kierunkowy symetralnej $a_s$'
+    why: 'Z warunku prostopadłości $a_{AB} \cdot a_s = -1$ odwracamy $\frac{1}{3}$ i zmieniamy znak na minus.'
+  - label: 'Krok 3 – Nachylenie symetralnej'
+    eq: 'a_s = -3'
+    note: 'Sprawdzenie: $\frac{1}{3} \cdot (-3) = -1$.'
+    op: 'Podstawiamy środek $S = (2, 3)$ do równania $y = -3x + b$'
+    why: 'Symetralna przechodzi dokładnie przez środek odcinka $AB$.'
+  - label: 'Krok 4 – Wyznaczenie wyrazu wolnego $b$'
+    eq: '3 = -3 \cdot 2 + b'
+    op: 'Obliczamy iloczyn i dodajemy $6$ do obu stron'
+    why: 'Wyznaczamy $b$ z równania $3 = -6 + b$.'
+  - eq: 'b = 9'
+    note: 'Szukana symetralna ma równanie $y = -3x + 9$.'
+    op: 'Wykonujemy kontrolę geometryczną na punkcie $D = (0, 9)$ z tej prostej'
+    why: 'Każdy punkt leżący na symetralnej musi być jednakowo oddalony od końców $A$ i $B$. Punkt $D = (0, 9)$ to łatwe do sprawdzenia przecięcie z osią $OY$.'
+  - label: 'Kontrola odległości $\lvert DA \rvert$ oraz $\lvert DB \rvert$'
+    eq: '\lvert DA \rvert = \sqrt{(0 - (-1))^2 + (9 - 2)^2} = \sqrt{1 + 49} = \sqrt{50}'
+    op: 'Liczymy drugą odległość $\lvert DB \rvert$'
+    why: 'Porównamy obie odległości, aby upewnić się, że nie ma błędu rachunkowego.'
+  - eq: '\lvert DB \rvert = \sqrt{(0 - 5)^2 + (9 - 4)^2} = \sqrt{25 + 25} = \sqrt{50}'
+    note: 'Odległości są idealnie równe!'
+result: 'Symetralna odcinka $AB$ ma równanie **$y = -3x + 9$**.'
+```
 
-- **Prosta równoległa $l$**: ma ten sam współczynnik kierunkowy $a_l = -\frac{2}{3}$, więc $y = -\frac{2}{3}x + b_l$. Podstawiamy $P = (2, 1)$:
-  $$
-  1 = -\frac{2}{3} \cdot 2 + b_l \implies 1 = -\frac{4}{3} + b_l \implies b_l = 1 + \frac{4}{3} = \frac{7}{3}
-  $$
-  Stąd **$l\colon y = -\frac{2}{3}x + \frac{7}{3}$**.
-- **Prosta prostopadła $m$**: odwracamy $-\frac{2}{3}$ i zmieniamy znak: $a_m = \frac{3}{2}$ (sprawdzenie: $-\frac{2}{3} \cdot \frac{3}{2} = -1$). Równanie ma postać $y = \frac{3}{2}x + b_m$. Podstawiamy $P = (2, 1)$:
-  $$
-  1 = \frac{3}{2} \cdot 2 + b_m \implies 1 = 3 + b_m \implies b_m = -2
-  $$
-  Stąd **$m\colon y = \frac{3}{2}x - 2$**.
-
-### Przykład 2: Symetralna odcinka AB
-
-Wyznacz równanie symetralnej odcinka o końcach $A = (-1, 2)$ oraz $B = (5, 4)$.
-
-1. Wyznaczamy środek $S$ odcinka $AB$:
-   $$
-   S = \left(\frac{-1 + 5}{2},\ \frac{2 + 4}{2}\right) = (2, 3)
-   $$
-2. Obliczamy współczynnik kierunkowy prostej $AB$:
-   $$
-   a_{AB} = \frac{4 - 2}{5 - (-1)} = \frac{2}{6} = \frac{1}{3}
-   $$
-3. Symetralna jest prostopadła do $AB$, więc jej współczynnik kierunkowy wynosi $a_s = -3$ (bo $\frac{1}{3} \cdot (-3) = -1$).
-4. Prowadzimy prostą $y = -3x + b$ przez środek $S = (2, 3)$:
-   $$
-   3 = -3 \cdot 2 + b \implies 3 = -6 + b \implies b = 9
-   $$
-   Szukana symetralna ma równanie **$y = -3x + 9$**.
-
-Sprawdźmy ciekawą kontrolę geometryczną: każdy punkt leżący na symetralnej musi być jednakowo oddalony od końców $A$ i $B$! Weźmy punkt przecięcia naszej symetralnej z osią $OY$, czyli $D = (0, 9)$:
-$\lvert DA \rvert = \sqrt{(0 - (-1))^2 + (9 - 2)^2} = \sqrt{1 + 49} = \sqrt{50}$, oraz $\lvert DB \rvert = \sqrt{(0 - 5)^2 + (9 - 4)^2} = \sqrt{25 + 25} = \sqrt{50}$. Odległości są idealnie równe!
-
-### Przykład 3: Czy trójkąt ma kąt prosty?
-
-Dane są punkty $A = (0, 1)$, $B = (4, 3)$ oraz $C = (2, 7)$. Sprawdź bez liczenia długości boków, czy w trójkącie $ABC$ przy wierzchołku $B$ znajduje się kąt prosty.
-
-1. Obliczamy współczynniki kierunkowe obu boków wychodzących z wierzchołka $B$:
-   $$
-   a_{AB} = \frac{3 - 1}{4 - 0} = \frac{2}{4} = \frac{1}{2}, \qquad a_{BC} = \frac{7 - 3}{2 - 4} = \frac{4}{-2} = -2
-   $$
-2. Mnożymy oba współczynniki:
-   $$
-   a_{AB} \cdot a_{BC} = \frac{1}{2} \cdot (-2) = -1
-   $$
-   Ponieważ iloczyn wynosi $-1$, boki $AB$ i $BC$ są prostopadłe, więc **trójkąt $ABC$ jest prostokątny z kątem prostym przy wierzchołku $B$**!
+```derivation
+title: 'Przykład 3: Czy trójkąt ma kąt prosty?'
+intro: 'Dane są punkty $A = (0, 1)$, $B = (4, 3)$ oraz $C = (2, 7)$. Sprawdź bez liczenia długości boków, czy w trójkącie $ABC$ przy wierzchołku $B$ znajduje się kąt prosty.'
+steps:
+  - label: 'Krok 1 – Współczynnik kierunkowy boku $AB$'
+    eq: 'a_{AB} = \frac{3 - 1}{4 - 0} = \frac{2}{4} = \frac{1}{2}'
+    op: 'Obliczamy współczynnik kierunkowy drugiego boku wychodzącego z $B$'
+    why: 'Aby zbadać kąt przy wierzchołku $B$, potrzebujemy nachyleń obu boków spotykających się w $B$: czyli $AB$ oraz $BC$.'
+  - label: 'Krok 2 – Współczynnik kierunkowy boku $BC$'
+    eq: 'a_{BC} = \frac{7 - 3}{2 - 4} = \frac{4}{-2} = -2'
+    op: 'Mnożymy oba współczynniki kierunkowe'
+    why: 'Sprawdzamy warunek prostopadłości prostych niepionowych: $a_{AB} \cdot a_{BC} = -1$.'
+  - label: 'Krok 3 – Sprawdzenie warunku prostopadłości'
+    eq: 'a_{AB} \cdot a_{BC} = \frac{1}{2} \cdot (-2) = -1'
+result: 'Ponieważ iloczyn współczynników kierunkowych wynosi $-1$, boki $AB$ i $BC$ są prostopadłe – **trójkąt $ABC$ jest prostokątny z kątem prostym przy wierzchołku $B$**!'
+```
 
 ## Ćwiczenia do samodzielnego rozwiązania
 
@@ -194,21 +252,89 @@ pairs:
 title: 'Zadanie 1: Parametr zapewniający równoległość i prostopadłość prostych'
 prompt: 'Dane są proste $k\colon y = (2m - 1)x + 3$ oraz $l\colon y = -\frac{1}{3}x + 5$. Wyznacz wartość parametru $m$, dla której proste $k$ i $l$ są: a) równoległe, b) prostopadłe.'
 hint: 'Odczytaj współczynniki kierunkowe: $a_k = 2m - 1$ oraz $a_l = -\frac{1}{3}$. W podpunkcie a) przyrównaj $a_k = a_l$, a w podpunkcie b) rozwiąż równanie $a_k \cdot a_l = -1$.'
-answer: 'a) Warunek równoległości $a_k = a_l$: $2m - 1 = -\frac{1}{3} \implies 2m = 1 - \frac{1}{3} = \frac{2}{3} \implies m = \frac{1}{3}$. b) Warunek prostopadłości $a_k \cdot a_l = -1$: $(2m - 1) \cdot \left(-\frac{1}{3}\right) = -1$. Mnożymy obie strony przez $-3$: $2m - 1 = 3 \implies 2m = 4 \implies m = 2$. (Sprawdzenie dla $m = 2$: $a_k = 3$, a $3 \cdot \left(-\frac{1}{3}\right) = -1$.)'
+steps:
+  - label: 'Podpunkt a) – Warunek równoległości ($a_k = a_l$)'
+    eq: '2m - 1 = -\frac{1}{3}'
+    op: 'Dodajemy $1$ do obu stron równania'
+    why: 'Chcemy zostawić po lewej stronie sam wyraz $2m$, a po prawej zebrać znane liczby.'
+  - eq: '2m = 1 - \frac{1}{3} = \frac{2}{3}'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Wyznaczamy wartość parametru $m$.'
+  - eq: 'm = \frac{1}{3}'
+    op: 'Przechodzimy do podpunktu b) – zapisujemy warunek prostopadłości $a_k \cdot a_l = -1$'
+    why: 'Dwie proste niepionowe są prostopadłe wtedy i tylko wtedy, gdy iloczyn ich współczynników kierunkowych wynosi $-1$.'
+  - label: 'Podpunkt b) – Warunek prostopadłości ($a_k \cdot a_l = -1$)'
+    eq: '(2m - 1) \cdot \left(-\frac{1}{3}\right) = -1'
+    op: 'Mnożymy obie strony równania przez $-3$'
+    why: 'Usunięcie ułamka $-\frac{1}{3}$ od razu upraszcza równanie i kasuje minus po obu stronach.'
+  - eq: '2m - 1 = 3'
+    op: 'Dodajemy $1$ do obu stron'
+    why: 'Przenosimy wyraz wolny na prawą stronę równania.'
+  - eq: '2m = 4'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Wyznaczamy wartość $m$.'
+  - eq: 'm = 2'
+    note: 'Sprawdzenie dla $m = 2$: $a_k = 2 \cdot 2 - 1 = 3$, a $3 \cdot \left(-\frac{1}{3}\right) = -1$.'
+result: 'Proste $k$ i $l$ są równoległe dla **$m = \frac{1}{3}$**, a prostopadłe dla **$m = 2$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Równanie prostej zawierającej wysokość trójkąta'
 prompt: 'Wierzchołkami trójkąta są punkty $A = (-2, 1)$, $B = (4, -1)$ oraz $C = (2, 5)$. Wyznacz równanie prostej zawierającej wysokość tego trójkąta opuszczoną z wierzchołka $C$ na bok $AB$.'
 hint: 'Wysokość z wierzchołka $C$ jest prostopadła do prostej $AB$ i przechodzi przez punkt $C$. Najpierw policz $a_{AB}$, potem wyznacz $a_h = -\frac{1}{a_{AB}}$, a na końcu podstaw współrzędne punktu $C$.'
-answer: 'Obliczamy współczynnik kierunkowy boku $AB$: $a_{AB} = \frac{-1 - 1}{4 - (-2)} = \frac{-2}{6} = -\frac{1}{3}$. Prosta zawierająca wysokość jest prostopadła do $AB$, więc jej współczynnik kierunkowy wynosi $a_h = 3$ (ponieważ $-\frac{1}{3} \cdot 3 = -1$). Wysokość przechodzi przez wierzchołek $C = (2, 5)$, więc wstawiamy jego współrzędne do $y = 3x + b$: $5 = 3 \cdot 2 + b \implies b = -1$. Równanie szukanej prostej to $y = 3x - 1$.'
+steps:
+  - label: 'Krok 1 – Współczynnik kierunkowy boku $AB$'
+    eq: 'a_{AB} = \frac{-1 - 1}{4 - (-2)} = \frac{-2}{6} = -\frac{1}{3}'
+    op: 'Wyznaczamy współczynnik kierunkowy wysokości $a_h$'
+    why: 'Wysokość opuszczona na bok $AB$ jest do niego prostopadła, więc $a_{AB} \cdot a_h = -1$ (odwracamy ułamek i zmieniamy znak).'
+  - label: 'Krok 2 – Nachylenie prostej zawierającej wysokość'
+    eq: 'a_h = 3'
+    note: 'Sprawdzenie: $-\frac{1}{3} \cdot 3 = -1$. Równanie ma więc postać $y = 3x + b$.'
+    op: 'Podstawiamy współrzędne wierzchołka $C = (2, 5)$'
+    why: 'Wysokość wychodzi z wierzchołka $C$, więc punkt $C$ należy do tej prostej.'
+  - label: 'Krok 3 – Wyznaczenie wyrazu wolnego $b$'
+    eq: '5 = 3 \cdot 2 + b'
+    op: 'Obliczamy $3 \cdot 2 = 6$ i odejmujemy $6$ od obu stron'
+    why: 'Wyznaczamy szukaną wartość $b$.'
+  - eq: 'b = 5 - 6 = -1'
+result: 'Równanie prostej zawierającej wysokość opuszczoną z wierzchołka $C$ to **$y = 3x - 1$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Symetralna odcinka i punkt równoodległy na osi OX'
 prompt: 'Wyznacz równanie symetralnej odcinka o końcach $A = (1, -3)$ i $B = (5, 5)$, a następnie znajdź współrzędne punktu $P$ leżącego na osi $OX$, który jest jednakowo oddalony od punktów $A$ i $B$.'
 hint: 'Punkt jednakowo oddalony od $A$ i $B$ musi leżeć na symetralnej odcinka $AB$! Gdy wyznaczysz równanie symetralnej, wystarczy znaleźć jej punkt przecięcia z osią $OX$ (wstawiając $y = 0$).'
-answer: 'Środek odcinka $AB$: $S = \left(\frac{1 + 5}{2},\ \frac{-3 + 5}{2}\right) = (3, 1)$. Nachylenie odcinka $AB$: $a_{AB} = \frac{5 - (-3)}{5 - 1} = \frac{8}{4} = 2$. Współczynnik kierunkowy symetralnej: $a_s = -\frac{1}{2}$. Prowadzimy prostą $y = -\frac{1}{2}x + b$ przez $S = (3, 1)$: $1 = -\frac{1}{2} \cdot 3 + b \implies b = \frac{5}{2}$. Symetralna ma równanie $y = -\frac{1}{2}x + \frac{5}{2}$. Szukany punkt $P$ leży na osi $OX$ ($y = 0$): $0 = -\frac{1}{2}x + \frac{5}{2} \implies \frac{1}{2}x = \frac{5}{2} \implies x = 5$, czyli $P = (5, 0)$. (Kontrola: $\lvert PA \rvert = \sqrt{(-4)^2 + (-3)^2} = 5$ oraz $\lvert PB \rvert = \sqrt{0^2 + 5^2} = 5$!)'
+steps:
+  - label: 'Krok 1 – Środek $S$ odcinka $AB$'
+    eq: 'S = \left(\frac{1 + 5}{2},\ \frac{-3 + 5}{2}\right) = (3, 1)'
+    op: 'Obliczamy współczynnik kierunkowy prostej $AB$'
+    why: 'Aby wyznaczyć nachylenie symetralnej, potrzebujemy najpierw nachylenia samego odcinka $AB$.'
+  - label: 'Krok 2 – Nachylenie odcinka $AB$'
+    eq: 'a_{AB} = \frac{5 - (-3)}{5 - 1} = \frac{8}{4} = 2'
+    op: 'Wyznaczamy współczynnik kierunkowy symetralnej $a_s$'
+    why: 'Symetralna jest prostopadła do $AB$, więc $a_s = -\frac{1}{a_{AB}}$ (odwrotność $2$ ze znakiem minus).'
+  - label: 'Krok 3 – Nachylenie symetralnej'
+    eq: 'a_s = -\frac{1}{2}'
+    op: 'Podstawiamy środek $S = (3, 1)$ do równania $y = -\frac{1}{2}x + b$'
+    why: 'Symetralna przechodzi przez środek $S$, co pozwala jednoznacznie obliczyć wyraz wolny $b$.'
+  - label: 'Krok 4 – Wyznaczenie wyrazu wolnego $b$'
+    eq: '1 = -\frac{1}{2} \cdot 3 + b'
+    op: 'Dodajemy $\frac{3}{2}$ do obu stron równania'
+    why: 'Po prawej mamy $-\frac{3}{2} + b$, więc dodanie $\frac{3}{2}$ wyznacza $b$.'
+  - eq: 'b = 1 + \frac{3}{2} = \frac{5}{2}'
+    note: 'Symetralna ma równanie $y = -\frac{1}{2}x + \frac{5}{2}$.'
+    op: 'Wstawiamy $y = 0$, aby znaleźć punkt $P$ na osi $OX$'
+    why: 'Każdy punkt równoodległy od $A$ i $B$ leży na symetralnej, a każdy punkt na osi $OX$ ma drugą współrzędną równą $0$.'
+  - label: 'Krok 5 – Punkt przecięcia symetralnej z osią $OX$'
+    eq: '0 = -\frac{1}{2}x + \frac{5}{2}'
+    op: 'Przenosimy $\frac{1}{2}x$ na lewą stronę'
+    why: 'Pozbywamy się znaku minus przy niewiadomej $x$.'
+  - eq: '\frac{1}{2}x = \frac{5}{2}'
+    op: 'Mnożymy obie strony przez $2$'
+    why: 'Usuwamy mianowniki i otrzymujemy bezpośrednio $x$.'
+  - eq: 'x = 5'
+    note: 'Kontrola odległości dla $P = (5, 0)$: $\lvert PA \rvert = \sqrt{(-4)^2 + (-3)^2} = 5$ oraz $\lvert PB \rvert = \sqrt{0^2 + 5^2} = 5$.'
+result: 'Symetralna ma równanie **$y = -\frac{1}{2}x + \frac{5}{2}$**, a szukany punkt na osi $OX$ to **$P = (5, 0)$**.'
 ```
 
 ## Sprawdź się
@@ -221,10 +347,21 @@ questions:
       - text: 'Po obrocie krok poziomy $+p$ staje się pionowym $+p$, a krok pionowy $+q$ staje się poziomym w lewo $-q$, więc nowe nachylenie wynosi $a_2 = \frac{p}{-q} = -\frac{1}{a_1}$.'
         correct: true
       - text: 'Po obrocie o $90^\circ$ oba kroki zmieniają znak na przeciwny: $\Delta x_{\text{nowe}} = -p$ i $\Delta y_{\text{nowe}} = -q$.'
-        feedback: 'Zmiana znaków obu kroków to obrót o $180^\circ$ (ta sama prosta, bo $\frac{-q}{-p} = \frac{q}{p} = a_1$). Obrót o $90^\circ$ zamienia miejscami pion z poziomem i odwraca znak jednej ze współrzędnych!'
+        feedback: 'Zmiana znaków obu kroków to obrót o $180^\circ$ (ta sama prosta, bo minusy w ilorazie $\frac{-q}{-p}$ się skracają). Obrót o $90^\circ$ zamienia miejscami pion z poziomem i odwraca znak jednej ze współrzędnych!'
       - text: 'Ponieważ nachylenie prostej zawsze maleje dokładnie o $1$ przy każdym obrocie o $90^\circ$.'
         feedback: 'Nie odejmujemy $1$ – bierzemy **odwrotność ze znakiem minus**! Na przykład do $a_1 = 2$ prostopadłe jest $a_2 = -\frac{1}{2}$, a nie $2 - 1 = 1$.'
-    explanation: 'Obrót o $90^\circ$ zamienia przyrosty $(\Delta x, \Delta y) = (p, q)$ na $(-q, p)$, stąd $a_2 = \frac{p}{-q} = -\frac{1}{a_1}$, czyli $a_1 \cdot a_2 = -1$.'
+    explanation: |
+      Obrót o $90^\circ$ zamienia przyrosty $(\Delta x, \Delta y) = (p, q)$ na $(-q, p)$. Nowy współczynnik kierunkowy wynosi więc:
+
+      $$
+      a_2 = \frac{p}{-q} = -\frac{1}{a_1}
+      $$
+
+      Po pomnożeniu obu stron przez $a_1$ dostajemy warunek prostopadłości:
+
+      $$
+      a_1 \cdot a_2 = -1
+      $$
   - question: 'Jakie równanie ma prosta prostopadła do prostej poziomej $y = 5$, przechodząca przez punkt $P = (-2, 3)$?'
     options:
       - text: '$x = -2$'
@@ -242,7 +379,20 @@ questions:
         feedback: 'Iloczyn $\left(-\frac{1}{4}\right) \cdot (-4) = +1$, a do prostopadłości potrzebujesz $-1$! Współczynnik kierunkowy musi być dodatni: $a = 4$.'
       - text: '$y = 4x + 1$'
         feedback: 'Sprawdź punkt $P = (1, 1)$: dla $x = 1$ prosta $y = 4x + 1$ daje $y = 5 \neq 1$. Z równania $1 = 4 \cdot 1 + b$ wychodzi $b = -3$.'
-    explanation: 'Warunek prostopadłości daje $a = 4$. Z punktu $(1, 1)$ mamy $1 = 4 \cdot 1 + b \implies b = -3$, czyli $y = 4x - 3$.'
+    explanation: |
+      Z warunku prostopadłości odwracamy $-\frac{1}{4}$ i zmieniamy znak, otrzymując $a = 4$. Podstawiamy punkt $P = (1, 1)$ do $y = 4x + b$:
+
+      $$
+      1 = 4 \cdot 1 + b
+      $$
+
+      Stąd:
+
+      $$
+      b = -3
+      $$
+
+      Szukana prosta ma więc równanie $y = 4x - 3$.
   - question: 'Jak najkrócej i w pełni precyzyjnie opisać symetralną odcinka $AB$ w układzie współrzędnych?'
     options:
       - text: 'Jest to prosta prostopadła do odcinka $AB$, przechodząca przez jego środek $S$.'

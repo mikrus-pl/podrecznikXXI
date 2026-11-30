@@ -31,10 +31,23 @@ Otwórz darmowy kalkulator graficzny **Desmos** (`desmos.com/calculator`) lub **
    - Zobacz, co robi **suwak $c$**: przesuwa parabolę w pionie, bo punkt $(0, c)$ zawsze leży na osi $OY$.
    - A teraz najciekawsza obserwacja – poruszaj samym **suwakiem $b$** (przy stałych $a$ i $c$)! Wierzchołek wcale nie przesuwa się poziomo – kreśli w powietrzu **łuk odwróconej paraboli**!
 
-```callout
-kind: ciekawostka
-title: Dlaczego suwak b przesuwa wierzchołek po odwróconej paraboli?
-text: 'Możesz to od razu udowodnić algebrą! Skoro $p = -\frac{b}{2a}$, to $b = -2ap$. Podstawmy to do wzoru na $q = f(p) = ap^2 + bp + c$: dostajemy $q = ap^2 + (-2ap)p + c = -ap^2 + c$. Przy stałych $a$ i $c$ punkt wierzchołka $(p, q)$ spełnia równanie $y = -ax^2 + c$ – czyli podróżuje po dokładnym odbiciu paraboli $y = ax^2 + c$ względem poziomej prostej $y = c$ (identyczna szerokość ramion, ale odwróconych w przeciwną stronę i ze wspólnym wierzchołkiem $(0, c)$)! Wpisz w Desmosie dodatkowo `y = -a*x^2 + c` i obserwuj, jak wierzchołek jedzie idealnie po tym torze.'
+```derivation
+title: 'Ciekawostka – Dlaczego suwak b prowadzi wierzchołek po odwróconej paraboli?'
+intro: 'Przy ustalonych wartościach $a$ i $c$ wyznaczamy zależność między współrzędnymi wierzchołka $(p, q)$ paraboli $f(x) = ax^2 + bx + c$.'
+steps:
+  - label: 'Krok 1 – Wyrażenie współczynnika $b$ przez $p$'
+    eq: 'p = -\frac{b}{2a}'
+    op: 'Mnożymy obie strony przez $-2a$'
+    why: 'Chcemy wyeliminować zmieniający się parametr $b$ ze wzoru na $q$, aby powiązać $q$ bezpośrednio z $p$.'
+  - eq: 'b = -2ap'
+    op: 'Podstawiamy $b = -2ap$ do wzoru $q = f(p)$'
+    why: 'Wierzchołek $(p, q)$ leży na wykresie paraboli, więc spełnia równanie $q = ap^2 + bp + c$.'
+  - label: 'Krok 2 – Obliczenie współrzędnej $q$'
+    eq: 'q = ap^2 + (-2ap) \cdot p + c'
+    op: 'Wykonujemy mnożenie i redukujemy wyrazy podobne'
+    why: 'Iloczyn $(-2ap) \cdot p$ daje $-2ap^2$, a po dodaniu $ap^2$ zostaje $-ap^2$.'
+  - eq: 'q = -ap^2 + c'
+result: 'Punkt wierzchołka $(p, q)$ spełnia równanie $y = -ax^2 + c$ – czyli podróżuje po dokładnym odbiciu paraboli $y = ax^2 + c$ względem prostej $y = c$. Wpisz w Desmosie dodatkowo `y = -a*x^2 + c` i obserwuj, jak wierzchołek jedzie idealnie po tym torze!'
 ```
 
 ### Eksperyment 2: Sprawdzanie równań przez przecięcie dwóch wykresów
@@ -45,7 +58,27 @@ Masz trudne równanie – na przykład równanie wymierne $\frac{2x + 1}{x - 1} 
 2. Wpisz w drugim wierszu `y = 3`.
 3. Kliknij szary punkt przecięcia obu wykresów – aplikacja wyświetli $(4, 3)$. Pierwsza współrzędna tego punktu to szukane rozwiązanie: **$x = 4$**!
 
-Sprawdźmy algebraicznie: dziedzina $x \neq 1$; mnożymy przez $x - 1$: $2x + 1 = 3(x - 1) = 3x - 3 \implies x = 4 \in D$. Zgadza się co do joty!
+Sprawdźmy ten odczyt algebraicznie:
+
+```derivation
+title: 'Sprawdzenie algebraiczne równania wymiernego (2x + 1)/(x - 1) = 3'
+steps:
+  - label: 'Krok 1 – Dziedzina równania'
+    eq: 'x - 1 \neq 0'
+    note: 'Stąd $x \neq 1$, czyli $D = \mathbb{R} \setminus \{1\}$.'
+    op: 'Mnożymy obie strony równania przez mianownik $(x - 1)$'
+    why: 'W dziedzinie wyrażenie $x - 1$ jest niezerowe, więc możemy bezpiecznie pozbyć się ułamka.'
+  - label: 'Krok 2 – Rozwiązanie równania liniowego'
+    eq: '2x + 1 = 3(x - 1)'
+    op: 'Wymnażamy nawias po prawej stronie'
+    why: 'Rozdzielność mnożenia względem odejmowania pozwala uporządkować wyrazy z niewiadomą $x$.'
+  - eq: '2x + 1 = 3x - 3'
+    op: 'Odejmujemy $2x$ i dodajemy $3$ do obu stron'
+    why: 'Przenosimy wyrazy z $x$ na jedną stronę, a liczby na drugą.'
+  - eq: 'x = 4'
+    note: 'Sprawdzamy dziedzinę: $4 \in D$.'
+result: 'Rozwiązaniem jest $x = 4$ – zgadza się co do joty z punktem przecięcia $(4, 3)$ na ekranie!'
+```
 
 ### Głębokie dlaczego: gdzie kalkulator graficzny może Cię oszukać?
 
@@ -53,7 +86,7 @@ Mimo swojej szybkości komputer nie „rozumie” matematyki – wykonuje tylko 
 
 | Ograniczenie narzędzia | Konkretny przykład | Jak się obronić? |
 | :--- | :--- | :--- |
-| **Zaokrąglenia zamiast dokładnych liczb** | Dla $x^2 - 2 = 0$ wykres pokazuje $x \approx 1{,}414$, choć dokładna liczba to $\sqrt{2}$ (a $1{,}414^2 = 1{,}999396 \neq 2$). | Traktuj wykres jako sprawdzenie przybliżenia; dokładny wynik (ułamek, pierwiastek) wyznaczaj algebraicznie. |
+| **Zaokrąglenia zamiast dokładnych liczb** | Dla $x^2 - 2 = 0$ wykres pokazuje $x \approx 1{,}414$, choć dokładna liczba to $\sqrt{2}$ (kwadrat $1{,}414^2 = 1{,}999396$, a nie $2$). | Traktuj wykres jako sprawdzenie przybliżenia; dokładny wynik (ułamek, pierwiastek) wyznaczaj algebraicznie. |
 | **Niewidzialne dziury w dziedzinie** | Wpisz `h(x) = (x^2 - 4)/(x - 2)`. Ekran rysuje ciągłą prostą $y = x + 2$ – brakujący punkt dla $x = 2$ ma szerokość $0$ pikseli, więc go nie widać! | **Zawsze** ręcznie wyznaczaj dziedzinę przed patrzeniem na wykres (mianownik $\neq 0$). |
 | **Złe okno widoku (zoom)** | Miejsca zerowe paraboli leżą np. w $x = 80$ i $x = 82$, a na domyślnym ekranie $[-10; 10]$ wykres w ogóle się nie pojawia. | Policz orientacyjnie wierzchołek $p = -\frac{b}{2a}$ i dopasuj skalę obu osi. |
 
@@ -92,29 +125,44 @@ Nawet jeśli oś pionowa zaczyna się od zera, można zniekształcić wrażenie 
 
 ### Chwyt 3: Mylenie punktów procentowych (p.p.) z procentami (%)
 
-To najczęstszy błąd i jednocześnie ulubiona sztuczka nagłówków klikbajtowych. Załóżmy, że oprocentowanie lokaty wzrosło z **$4\%$** do **$6\%$**. Ile wynosi ten wzrost?
-- W **punktach procentowych** (zwykła różnica liczb wyrażonych w procentach):
-  $$
-  6\% - 4\% = 2\text{ p.p.}
-  $$
-- W **procentach** (wzrost względny w stosunku do wartości początkowej $4\%$):
-  $$
-  \frac{6 - 4}{4} \cdot 100\% = \frac{2}{4} \cdot 100\% = 50\%
-  $$
+To najczęstszy błąd i jednocześnie ulubiona sztuczka nagłówków klikbajtowych. Załóżmy, że oprocentowanie lokaty wzrosło z **$4\%$** do **$6\%$**. Porównajmy dwa sposoby opisu tej samej zmiany:
+
+```derivation
+title: 'Przykład – Wzrost oprocentowania z 4% do 6%: p.p. a procenty'
+steps:
+  - label: 'Krok 1 – Różnica w punktach procentowych (p.p.)'
+    eq: '6\% - 4\% = 2\text{ p.p.}'
+    op: 'Obliczamy wzrost względny w procentach'
+    why: 'Aby policzyć zmianę procentową, dzielimy przyrost przez wartość początkową ($4\%$), a nie odejmujemy same procenty.'
+  - label: 'Krok 2 – Iloraz zmiany i wartości początkowej'
+    eq: '\frac{6 - 4}{4} \cdot 100\% = \frac{2}{4} \cdot 100\%'
+    op: 'Skracamy ułamek i zamieniamy na procenty'
+    why: 'Przyrost $2$ stanowi dokładnie połowę wartości bazowej $4$, czyli $0{,}5 = 50\%$.'
+  - eq: '0{,}5 \cdot 100\% = 50\%'
+result: 'Wzrost z $4\%$ do $6\%$ to **$2$ punkty procentowe**, ale jednocześnie wzrost względny o **$50\%$**.'
+```
 
 Spójrz, jak łatwo tu o manipulację: napisanie „oprocentowanie wzrosło o $2\%$” jest **błędem matematycznym** (bo $4\%$ powiększone o $2\%$ z siebie daje $4{,}08\%$, a nie $6\%$!). Z kolei krzykliwy nagłówek „Oprocentowanie SKOCZYŁO O 50%!” bez podania bazy wyjściowej ($4\%$) może wywołać panikę, choć zmiana to zaledwie $2$ punkty procentowe.
 
 ### Chwyt 4: „Średnia” bez mediany (pułapka wartości odstających)
 
-Wyobraź sobie 10-osobową firmę: $9$ pracowników zarabia po $4\,000\text{ zł}$, a właściciel zarabia $44\,000\text{ zł}$. Policzmy dwie miary:
-- **Średnia arytmetyczna:**
-  $$
-  \bar{x} = \frac{9 \cdot 4\,000 + 44\,000}{10} = \frac{36\,000 + 44\,000}{10} = \frac{80\,000}{10} = 8\,000\text{ zł}
-  $$
-- **Mediana** (środkowa pensja po ustawieniu 10 osób od najmniej do najlepiej zarabiającej – średnia 5. i 6. wartości):
-  $$
-  Me = \frac{4\,000 + 4\,000}{2} = 4\,000\text{ zł}
-  $$
+Wyobraź sobie 10-osobową firmę: $9$ pracowników zarabia po $4\,000\text{ zł}$, a właściciel zarabia $44\,000\text{ zł}$. Porównajmy średnią arytmetyczną z medianą:
+
+```derivation
+title: 'Przykład – Średnia arytmetyczna a mediana w 10-osobowej firmie'
+steps:
+  - label: 'Krok 1 – Suma wszystkich dziesięciu pensji'
+    eq: '9 \cdot 4\,000 + 44\,000 = 36\,000 + 44\,000'
+    op: 'Dodajemy oba składniki i dzielimy przez liczbę osób ($10$)'
+    why: 'Średnia arytmetyczna to suma wszystkich wypłat podzielona równo na wszystkich $10$ pracowników.'
+  - label: 'Krok 2 – Średnia arytmetyczna $\bar{x}$'
+    eq: '\bar{x} = \frac{80\,000}{10} = 8\,000\text{ zł}'
+    op: 'Wyznaczamy medianę (wartość środkową)'
+    why: 'Dla parzystej liczby $10$ uporządkowanych pensji mediana to średnia 5. i 6. wartości. Ponieważ aż $9$ osób zarabia $4\,000\text{ zł}$, obie środkowe pensje wynoszą po $4\,000\text{ zł}$.'
+  - label: 'Krok 3 – Mediana $Me$'
+    eq: 'Me = \frac{4\,000 + 4\,000}{2} = 4\,000\text{ zł}'
+result: 'Średnia pensja wynosi $8\,000\text{ zł}$, ale mediana to zaledwie $4\,000\text{ zł}$ – dokładnie tyle, ile zarabia $90\%$ załogi.'
+```
 
 Reklama „U nas średnia pensja to aż $8\,000\text{ zł}$!” jest formalnie prawdziwa, ale $90\%$ pracowników dostaje dokładnie połowę tej kwoty! Jedna skrajna liczba (**wartość odstająca**) potrafi drastycznie zawyżyć średnią, ale prawie nie rusza mediany. Dlatego przy zarobkach, cenach mieszkań czy czasach oczekiwania zawsze pytaj o **medianę**.
 
@@ -149,28 +197,54 @@ done: Mini-audyt gotowy do prezentacji!
 title: Zadanie 1 – Niewidzialna dziura w Desmosie
 prompt: 'Po wpisaniu do Desmosa funkcji $f(x) = \frac{x^2 - 9}{x - 3}$ oraz stałej $y = 6$ oba wykresy wyglądają na ekranie tak, jakby przecinały się w punkcie $(3, 6)$. Rozstrzygnij algebraicznie, ile rozwiązań ma równanie $\frac{x^2 - 9}{x - 3} = 6$, i wyjaśnij, skąd wzięło się złudzenie na ekranie.'
 hint: 'Zacznij od wyznaczenia dziedziny wyrażenia po lewej stronie! Czy wolno podstawić $x = 3$?'
-answer: |
-  **Dziedzina równania:** mianownik nie może być zerem, więc $x - 3 \neq 0 \iff x \neq 3$, czyli $D = \mathbb{R} \setminus \{3\}$.
-
-  Dla każdego $x \neq 3$ możemy rozłożyć licznik ze wzoru na różnicę kwadratów i skrócić ułamek:
-  $\frac{x^2 - 9}{x - 3} = \frac{(x - 3)(x + 3)}{x - 3} = x + 3$.
-
-  Rozwiązujemy $x + 3 = 6 \implies x = 3$. Jednak liczba $x = 3$ **nie należy do dziedziny** ($3 \notin D$), więc musimy ją odrzucić!
-  **Odpowiedź:** równanie **nie ma żadnego rozwiązania** ($x \in \emptyset$). Na wykresie w punkcie $(3, 6)$ znajduje się pojedyncza „dziura” o zerowej szerokości, której ekran nie potrafi domyślnie narysować jako przerwy w linii – dopiero algebraiczna kontrola dziedziny ratuje przed błędem.
+steps:
+  - label: 'Krok 1 – Dziedzina równania'
+    eq: 'x - 3 \neq 0'
+    note: 'Stąd $x \neq 3$, czyli $D = \mathbb{R} \setminus \{3\}$.'
+    op: 'Rozkładamy licznik ze wzoru na różnicę kwadratów'
+    why: 'Wzór $a^2 - b^2 = (a - b)(a + b)$ pozwala zapisać $x^2 - 9$ jako iloczyn $(x - 3)(x + 3)$.'
+  - label: 'Krok 2 – Rozkład licznika (dla $x \neq 3$)'
+    eq: '\frac{(x - 3)(x + 3)}{x - 3} = 6'
+    op: 'Skracamy ułamek przez niezerowy czynnik $(x - 3)$'
+    why: 'W dziedzinie $x \neq 3$, więc $x - 3 \neq 0$ i możemy bezpiecznie skrócić licznik z mianownikiem.'
+  - label: 'Krok 3 – Rozwiązanie uproszczonego równania'
+    eq: 'x + 3 = 6'
+    op: 'Odejmujemy $3$ od obu stron równania'
+    why: 'Wyznaczamy jedynego kandydata na rozwiązanie.'
+  - label: 'Krok 4 – Kontrola dziedziny'
+    eq: 'x = 3'
+    note: 'Sprawdzamy warunek dziedziny: $3 \notin D$, więc odrzucamy tego kandydata jako pierwiastek obcy.'
+result: 'Równanie **nie ma żadnego rozwiązania** ($x \in \emptyset$). Na wykresie w punkcie $(3, 6)$ znajduje się pojedyncza „dziura” o zerowej szerokości, której ekran nie potrafi domyślnie narysować jako przerwy w linii – dopiero algebraiczna kontrola dziedziny ratuje przed błędem.'
 ```
 
 ```reveal
 title: Zadanie 2 – Mini-audyt reklamy kursu
 prompt: 'Reklama kursu głosi: „Zdawalność naszych kursantów wzrosła z $80\%$ do $84\%$ – to wzrost aż o $4\%$!”. Do tekstu dołączono wykres słupkowy z osią pionową zaczynającą się od $78\%$. Wskaż błąd rachunkowy w tekście, oblicz rzeczywisty wzrost procentowy (względny) oraz ustal, ile razy wyższy wydaje się nowy słupek na zmanipulowanym wykresie.'
 hint: 'Rozróżnij różnicę w punktach procentowych od wzrostu względnego $\frac{\text{zmiana}}{\text{wartość początkowa}} \cdot 100\%$. Dla słupków oblicz ich wysokości ponad uciętą podstawę $78\%$.'
-answer: |
-  1. **Błąd w opisie:** wzrost z $80\%$ do $84\%$ to wzrost o **$4$ punkty procentowe (4 p.p.)**, a nie o $4\%$.
-  2. **Rzeczywisty wzrost procentowy (względny):**
-     $\frac{84 - 80}{80} \cdot 100\% = \frac{4}{80} \cdot 100\% = 5\%$.
-  3. **Zniekształcenie optyczne na wykresie (oś ucięta na $78\%$):**
-     - wysokość pierwszego słupka nad osią: $80 - 78 = 2$ jednostki,
-     - wysokość drugiego słupka nad osią: $84 - 78 = 6$ jednostek.
-     Stosunek wysokości słupków wynosi $\frac{6}{2} = 3$. Wykres sprawia wrażenie, że zdawalność wzrosła **trzykrotnie**, choć w rzeczywistości wzrosła o zaledwie $5\%$ (z $80\%$ do $84\%$).
+steps:
+  - label: 'Krok 1 – Różnica w punktach procentowych'
+    eq: '84\% - 80\% = 4\text{ p.p.}'
+    note: 'W reklamie pomylono punkty procentowe z procentami – wzrost wynosi $4\text{ p.p.}$, a nie $4\%$.'
+    op: 'Obliczamy rzeczywisty wzrost procentowy (względny)'
+    why: 'Wzrost względny odnosimy zawsze do wartości początkowej ($80\%$), dzieląc zmianę przez bazę i mnożąc przez $100\%$.'
+  - label: 'Krok 2 – Rzeczywisty wzrost procentowy'
+    eq: '\frac{84 - 80}{80} \cdot 100\% = \frac{4}{80} \cdot 100\%'
+    op: 'Skracamy ułamek i zamieniamy na procenty'
+    why: 'Ułamek $\frac{4}{80}$ skraca się do $\frac{1}{20} = 0{,}05$, a po pomnożeniu przez $100\%$ otrzymujemy wynik w procentach.'
+  - eq: '0{,}05 \cdot 100\% = 5\%'
+    op: 'Obliczamy wysokości słupków ponad uciętą osią $78\%$'
+    why: 'Na wykresie słupkowym z uciętą osią oko porównuje wysokości słupków liczone od dolnej krawędzi ($78\%$), a nie od $0\%$.'
+  - label: 'Krok 3 – Wysokość pierwszego słupka nad osią $78\%$'
+    eq: 'h_1 = 80 - 78 = 2'
+    op: 'Obliczamy wysokość drugiego słupka nad tą samą osią'
+    why: 'Odejmujemy tę samą wartość startową osi ($78\%$) od nowego wyniku ($84\%$).'
+  - label: 'Krok 4 – Wysokość drugiego słupka nad osią $78\%$'
+    eq: 'h_2 = 84 - 78 = 6'
+    op: 'Wyznaczamy stosunek wysokości słupków'
+    why: 'Iloraz $\frac{h_2}{h_1}$ pokazuje, ile razy wyższy wydaje się nowy słupek na rysunku.'
+  - label: 'Krok 5 – Zniekształcenie optyczne'
+    eq: '\frac{h_2}{h_1} = \frac{6}{2} = 3'
+result: 'Błąd w reklamie polega na pomyleniu punktów procentowych ($4\text{ p.p.}$) z procentami. Rzeczywisty wzrost względny wynosi **$5\%$**, natomiast na wykresie uciętym na $78\%$ nowy słupek wydaje się aż **$3$ razy wyższy**.'
 ```
 
 ## Rozpoznaj pułapkę cyfrową lub medialną
@@ -193,7 +267,7 @@ questions:
   - question: 'Co zobaczysz w GeoGebrze lub Desmosie dla funkcji $f(x) = a(x - p)^2 + q$, jeśli ustawisz suwak $a$ dokładnie na $a = 0$ (przy np. $p = 2$, $q = 5$)?'
     options:
       - text: 'Pionową prostą $x = 2$, ponieważ oś symetrii przejmuje cały wykres.'
-        feedback: 'Po podstawieniu $a = 0$ otrzymujesz $f(x) = 0 \cdot (x - 2)^2 + 5 = 5$ – dla każdego $x$ wynik to $5$, czyli pozioma prosta.'
+        feedback: 'Po podstawieniu $a = 0$ cały składnik kwadratowy znika i dla każdego $x$ zostaje stała wartość $f(x) = 5$, czyli pozioma prosta.'
       - text: 'Bardzo wąską parabolę skierowaną w górę.'
         feedback: 'Im mniejsze $\lvert a \rvert$, tym parabola staje się SZERSZA, aż dla $a = 0$ całkowicie się rozprostowuje w poziomą prostą.'
       - text: 'Pusty układ współrzędnych, bo dla $a = 0$ dziedzina jest pusta.'

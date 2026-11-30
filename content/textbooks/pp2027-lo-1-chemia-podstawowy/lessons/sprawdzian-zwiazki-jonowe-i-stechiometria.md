@@ -59,49 +59,172 @@ Rozwiąż każde z siedmiu zadań samodzielnie w zeszycie przed odsłonięciem k
 title: 'Zadanie 1 (3 pkt) – Wiązanie jonowe i dysocjacja dipolowa MgCl₂'
 prompt: 'Chlorek magnezu $\text{MgCl}_2$ w stanie stałym jest izolatorem, natomiast jego wodny roztwór dobrze przewodzi prąd elektryczny. a) Wyjaśnij tę różnicę na podstawie budowy kryształu jonowego i procesu dysocjacji (1 pkt). b) Opisz, jak ustawiają się cząsteczki wody (dipole) wokół jonów $\text{Mg}^{2+}$ oraz $\text{Cl}^-$ (1 pkt). c) Napisz równanie dysocjacji elektrolitycznej $\text{MgCl}_2$ (1 pkt).'
 hint: 'Pamiętaj o ładunkach cząstkowych w cząsteczce wody ($\delta^-$ na atomie tlenu, $\delta^+$ na atomach wodoru) oraz o bilansie ładunków w równaniu.'
-answer: 'a) W stałym krysztale $\text{MgCl}_2$ kationy $\text{Mg}^{2+}$ i aniony $\text{Cl}^-$ są silnie związane elektrostatycznie w sztywnej sieci krystalicznej i nie mogą się przemieszczać. Po rozpuszczeniu w wodzie sieć ulega rozpadowi na swobodne, ruchliwe jony zdolne do przenoszenia ładunku elektrycznego (1 pkt). b) Dipole wody zwracają się biegunem ujemnym (atomem tlenu, $\delta^-$) w stronę kationów $\text{Mg}^{2+}$, natomiast biegunem dodatnim (atomami wodoru, $\delta^+$) w stronę anionów $\text{Cl}^-$ (1 pkt). c) $\text{MgCl}_2 \xrightarrow{\text{H}_2\text{O}} \text{Mg}^{2+} + 2\text{Cl}^-$ (1 pkt).'
+steps:
+  - label: 'Podpunkt (a) – Kryształ jonowy a roztwór wodny'
+    text: 'W stałym krysztale $\text{MgCl}_2$ kationy $\text{Mg}^{2+}$ i aniony $\text{Cl}^-$ są silnie związane elektrostatycznie w sztywnej sieci krystalicznej i nie mogą się przemieszczać. Po rozpuszczeniu w wodzie sieć ulega rozpadowi na swobodne, ruchliwe jony zdolne do przenoszenia ładunku elektrycznego.'
+    op: 'Określamy ustawienie dipoli wody wokół obu jonów (podpunkt b)'
+    why: 'Zgodnie z prawem przyciągania różnoimiennych ładunków każdy jon przyciąga przeciwny biegun polarnej cząsteczki wody.'
+  - label: 'Podpunkt (b) – Orientacja dipoli wody'
+    text: 'Dipole wody zwracają się biegunem ujemnym (atomem tlenu, $\delta^-$) w stronę dodatnich kationów $\text{Mg}^{2+}$, natomiast biegunem dodatnim (atomami wodoru, $\delta^+$) w stronę ujemnych anionów $\text{Cl}^-$.'
+    op: 'Zapisujemy zbilansowane równanie dysocjacji (podpunkt c)'
+    why: 'Nad strzałką umieszczamy wzór rozpuszczalnika ($\text{H}_2\text{O}$), a indeks $2$ przy chlorze zapisujemy jako współczynnik przed anionem $\text{Cl}^-$.'
+  - label: 'Podpunkt (c) – Równanie dysocjacji elektrolitycznej'
+    eq: '\text{MgCl}_2 \xrightarrow{\text{H}_2\text{O}} \text{Mg}^{2+} + 2\ \text{Cl}^-'
+    note: 'Kontrola bilansu ładunku: $(+2) + 2 \cdot (-1) = 0$.'
+result: 'Swobodne jony w roztworze zapewniają przewodnictwo; tlen ($\delta^-$) zwraca się ku $\text{Mg}^{2+}$, wodory ($\delta^+$) ku $\text{Cl}^-$, a dysocjację opisuje równanie $\text{MgCl}_2 \xrightarrow{\text{H}_2\text{O}} \text{Mg}^{2+} + 2\ \text{Cl}^-$.'
+answer: '**Punktacja (3 pkt):** po 1 pkt za każdy z podpunktów a), b) i c).'
 ```
 
 ```reveal
 title: 'Zadanie 2 (4 pkt) – Przewidywanie osadów, barw i równań jonowych skróconych'
 prompt: 'Przeanalizuj trzy doświadczenia polegające na zmieszaniu wodnych roztworów podanych soli: (1) $\text{BaCl}_2 + \text{Na}_2\text{SO}_4$, (2) $\text{Pb(NO}_3)_2 + \text{KI}$, (3) $\text{KNO}_3 + \text{NaCl}$. Dla każdego przypadku: określ, czy wytrąci się osad, podaj jego wzór i barwę oraz zapisz równanie jonowe skrócone (tam, gdzie reakcja zachodzi).'
 hint: 'Pamiętaj, że wszystkie sole sodu, potasu oraz azotany(V) są dobrze rozpuszczalne w wodzie.'
-answer: '(1) Wytrąca się **biały osad $\text{BaSO}_4$**; równanie jonowe skrócone: $\text{Ba}^{2+} + \text{SO}_4^{2-} \to \text{BaSO}_4\downarrow$ (1,5 pkt). (2) Wytrąca się **intensywnie żółty osad $\text{PbI}_2$**; równanie jonowe skrócone: $\text{Pb}^{2+} + 2\text{I}^- \to \text{PbI}_2\downarrow$ (1,5 pkt). (3) **Brak osadu – reakcja strąceniowa nie zachodzi**, ponieważ wszystkie potencjalne produkty ($\text{KCl}$ i $\text{NaNO}_3$) są dobrze rozpuszczalne w wodzie i wszystkie jony pozostają jonami widzami (1 pkt).'
+steps:
+  - label: 'Doświadczenie (1) – BaCl₂ + Na₂SO₄'
+    text: 'Po wymianie jonów powstaje nierozpuszczalny siarczan(VI) baru – wytrąca się **biały osad $\text{BaSO}_4$**.'
+    eq: '\text{Ba}^{2+} + \text{SO}_4^{2-} \rightarrow \text{BaSO}_4\downarrow'
+    note: 'Jony widzowie $\text{Na}^+$ oraz $\text{Cl}^-$ pozostają w roztworze.'
+    op: 'Analizujemy doświadczenie (2): $\text{Pb(NO}_3)_2 + \text{KI}$'
+    why: 'W tabeli rozpuszczalności sprawdzamy produkty wymiany: $\text{KNO}_3$ jest dobrze rozpuszczalny, natomiast $\text{PbI}_2$ jest trudno rozpuszczalny.'
+  - label: 'Doświadczenie (2) – Pb(NO₃)₂ + KI'
+    text: 'Wytrąca się **intensywnie żółty osad $\text{PbI}_2$**.'
+    eq: '\text{Pb}^{2+} + 2\ \text{I}^- \rightarrow \text{PbI}_2\downarrow'
+    note: 'Współczynnik $2$ przy $\text{I}^-$ wyrównuje liczbę atomów jodu i ładunek: $(+2) + 2 \cdot (-1) = 0$.'
+    op: 'Analizujemy doświadczenie (3): $\text{KNO}_3 + \text{NaCl}$'
+    why: 'Sprawdzamy rozpuszczalność obu potencjalnych produktów wymiany: $\text{KCl}$ i $\text{NaNO}_3$.'
+  - label: 'Doświadczenie (3) – KNO₃ + NaCl'
+    text: '**Brak osadu – reakcja strąceniowa nie zachodzi**, ponieważ wszystkie potencjalne produkty ($\text{KCl}$ i $\text{NaNO}_3$) są dobrze rozpuszczalne w wodzie i wszystkie jony pozostają jonami widzami.'
+result: '(1) biały osad $\text{BaSO}_4$; (2) intensywnie żółty osad $\text{PbI}_2$; (3) brak osadu – reakcja strąceniowa nie zachodzi.'
+answer: '**Punktacja (4 pkt):** po 1,5 pkt za doświadczenia (1) i (2) (wskazanie osadu, barwy i równania jonowego skróconego) oraz 1 pkt za prawidłowy wniosek z uzasadnieniem w (3).'
 ```
 
 ```reveal
 title: 'Zadanie 3 (3 pkt) – Masy cząsteczkowe i zawartość wody w hydracie'
 prompt: 'a) Oblicz masę cząsteczkową siarczanu(VI) żelaza(III) $\text{Fe}_2(\text{SO}_4)_3$ (1 pkt). b) Oblicz masę cząsteczkową uwodnionego węglanu sodu (sody krystalicznej) $\text{Na}_2\text{CO}_3 \cdot 10\text{H}_2\text{O}$ (1 pkt). c) Oblicz, jaki procent masy kryształu $\text{Na}_2\text{CO}_3 \cdot 10\text{H}_2\text{O}$ stanowi woda krystalizacyjna – wynik zaokrąglij do $0{,}1\%$ (1 pkt).'
 hint: 'W nawiasie $(\text{SO}_4)_3$ są $3$ atomy siarki i $12$ atomów tlenu, a $10\text{H}_2\text{O}$ to $10 \cdot 18\ \text{u}$.'
-answer: 'a) $M(\text{Fe}_2(\text{SO}_4)_3) = 2 \cdot 56 + 3 \cdot (32 + 4 \cdot 16) = 112 + 3 \cdot 96 = 112 + 288 = 400\ \text{u}$ (1 pkt). b) $M(\text{Na}_2\text{CO}_3) = 2 \cdot 23 + 12 + 3 \cdot 16 = 106\ \text{u}$; $M(\text{Na}_2\text{CO}_3 \cdot 10\text{H}_2\text{O}) = 106 + 10 \cdot 18 = 106 + 180 = 286\ \text{u}$ (1 pkt). c) Zawartość procentowa wody: $\%_{\text{H}_2\text{O}} = \frac{180\ \text{u}}{286\ \text{u}} \cdot 100\% \approx 62{,}9\%$ (1 pkt).'
+steps:
+  - label: 'Podpunkt (a) – Masa cząsteczkowa Fe₂(SO₄)₃'
+    eq: 'M(\text{Fe}_2(\text{SO}_4)_3) = 2 \cdot 56\ \text{u} + 3 \cdot (32\ \text{u} + 4 \cdot 16\ \text{u})'
+    op: 'Obliczamy masę jednej grupy $\text{SO}_4$ w nawiasie'
+    why: 'Indeks $3$ za nawiasem mnoży całą grupę siarczanową(VI), której masa wynosi $32\ \text{u} + 64\ \text{u} = 96\ \text{u}$.'
+  - eq: 'M(\text{Fe}_2(\text{SO}_4)_3) = 112\ \text{u} + 3 \cdot 96\ \text{u}'
+    op: 'Mnożymy i dodajemy składniki'
+    why: 'Trzy grupy $\text{SO}_4$ dają $288\ \text{u}$, a dwa atomy żelaza $112\ \text{u}$.'
+  - eq: 'M(\text{Fe}_2(\text{SO}_4)_3) = 112\ \text{u} + 288\ \text{u} = 400\ \text{u}'
+    op: 'Przechodzimy do podpunktu (b) – obliczamy masę bezwodnego $\text{Na}_2\text{CO}_3$'
+    why: 'Osobne wyznaczenie części bezwodnej i wody krystalizacyjnej od razu przygotowuje dane do podpunktu (c).'
+  - label: 'Podpunkt (b) – Część bezwodna Na₂CO₃'
+    eq: 'M(\text{Na}_2\text{CO}_3) = 2 \cdot 23\ \text{u} + 12\ \text{u} + 3 \cdot 16\ \text{u} = 106\ \text{u}'
+    op: 'Dodajemy masę $10$ cząsteczek wody krystalizacyjnej ($M(\text{H}_2\text{O}) = 18\ \text{u}$)'
+    why: 'Kropka we wzorze hydratu oznacza przyłączenie cząsteczek wody (dodawanie ich masy), a nie mnożenie masy soli przez masę wody.'
+  - label: 'Podpunkt (b) – Masa całego hydratu Na₂CO₃·10H₂O'
+    eq: 'M(\text{Na}_2\text{CO}_3 \cdot 10\text{H}_2\text{O}) = 106\ \text{u} + 10 \cdot 18\ \text{u}'
+    op: 'Sumujemy masę części bezwodnej i wody'
+    why: 'Dziesięć cząsteczek wody ma łączną masę $180\ \text{u}$.'
+  - eq: 'M(\text{Na}_2\text{CO}_3 \cdot 10\text{H}_2\text{O}) = 106\ \text{u} + 180\ \text{u} = 286\ \text{u}'
+    op: 'Wyznaczamy procentowy udział wody w hydracie (podpunkt c)'
+    why: 'Dzielimy masę samej wody ($180\ \text{u}$) przez całkowitą masę kryształu hydratu ($286\ \text{u}$) i mnożymy przez $100\%$.'
+  - label: 'Podpunkt (c) – Zawartość procentowa wody krystalizacyjnej'
+    eq: '\%_{\text{H}_2\text{O}} = \frac{180\ \text{u}}{286\ \text{u}} \cdot 100\% \approx 62{,}9\%'
+result: '(a) $M(\text{Fe}_2(\text{SO}_4)_3) = 400\ \text{u}$; (b) $M(\text{Na}_2\text{CO}_3 \cdot 10\text{H}_2\text{O}) = 286\ \text{u}$; (c) woda krystalizacyjna stanowi około **$62{,}9\%$** masy kryształu.'
+answer: '**Punktacja (3 pkt):** po 1 pkt za każdy poprawnie obliczony podpunkt a), b) i c).'
 ```
 
 ```reveal
 title: 'Zadanie 4 (4 pkt) – Stechiometria i przygotowanie 8% roztworu BaCl₂'
-prompt: 'Zaplanowano otrzymanie dokładnie $4{,}66\ \text{g}$ białego osadu siarczanu(VI) baru $\text{BaSO}_4$ w reakcji roztworu bezwodnego chlorku baru $\text{BaCl}_2$ z nadmiarem roztworu $\text{Na}_2\text{SO}_4$: $\text{BaCl}_2 + \text{Na}_2\text{SO}_4 \to \text{BaSO}_4\downarrow + 2\text{NaCl}$. a) Oblicz masy cząsteczkowe $\text{BaCl}_2$ i $\text{BaSO}_4$ (1 pkt). b) Oblicz masę bezwodnego $\text{BaCl}_2$ potrzebną do strącenia $4{,}66\ \text{g}$ $\text{BaSO}_4$ (1 pkt). c) Oblicz, ile gramów $8\%$ roztworu $\text{BaCl}_2$ należy użyć oraz ile gramów wody destylowanej trzeba dolać do odważonej soli, aby taki roztwór sporządzić (2 pkt).'
+prompt: |
+  Zaplanowano otrzymanie dokładnie $4{,}66\ \text{g}$ białego osadu siarczanu(VI) baru $\text{BaSO}_4$ w reakcji roztworu bezwodnego chlorku baru $\text{BaCl}_2$ z nadmiarem roztworu $\text{Na}_2\text{SO}_4$:
+
+  $$
+  \text{BaCl}_2 + \text{Na}_2\text{SO}_4 \rightarrow \text{BaSO}_4\downarrow + 2\ \text{NaCl}
+  $$
+
+  a) Oblicz masy cząsteczkowe $\text{BaCl}_2$ i $\text{BaSO}_4$ (1 pkt).
+  b) Oblicz masę bezwodnego $\text{BaCl}_2$ potrzebną do strącenia $4{,}66\ \text{g}$ $\text{BaSO}_4$ (1 pkt).
+  c) Oblicz, ile gramów $8\%$ roztworu $\text{BaCl}_2$ należy użyć oraz ile gramów wody destylowanej trzeba dolać do odważonej soli, aby taki roztwór sporządzić (2 pkt).
 hint: 'Zwróć uwagę na bardzo wygodny iloraz $\frac{4{,}66}{233} = 0{,}02$!'
-answer: 'a) $M(\text{BaCl}_2) = 137 + 2 \cdot 35{,}5 = 208\ \text{u}$; $M(\text{BaSO}_4) = 137 + 32 + 4 \cdot 16 = 233\ \text{u}$ (1 pkt). b) Proporcja masowa: $208\ \text{u}$ $\text{BaCl}_2$ daje $233\ \text{u}$ $\text{BaSO}_4$, więc $x = \frac{208 \cdot 4{,}66\ \text{g}}{233} = 208 \cdot 0{,}02\ \text{g} = 4{,}16\ \text{g}$ $\text{BaCl}_2$ (1 pkt). c) Masa $8\%$ roztworu: $m_r = \frac{4{,}16\ \text{g} \cdot 100\%}{8\%} = 52{,}0\ \text{g}$ (1 pkt). Masa wody destylowanej do dolania: $m_{\text{H}_2\text{O}} = 52{,}0\ \text{g} - 4{,}16\ \text{g} = 47{,}84\ \text{g}$ (1 pkt).'
+steps:
+  - label: 'Podpunkt (a) – Masy cząsteczkowe BaCl₂ i BaSO₄'
+    eq: 'M(\text{BaCl}_2) = 137\ \text{u} + 2 \cdot 35{,}5\ \text{u} = 208\ \text{u}'
+    op: 'Obliczamy masę cząsteczkową osadu $\text{BaSO}_4$'
+    why: 'Obie masy cząsteczkowe wyznaczają stosunek masowy substratu i produktu w równaniu reakcji.'
+  - eq: 'M(\text{BaSO}_4) = 137\ \text{u} + 32\ \text{u} + 4 \cdot 16\ \text{u} = 233\ \text{u}'
+    op: 'Układamy proporcję stechiometryczną (podpunkt b)'
+    why: 'Z równania wynika stosunek $1:1$ – $208\ \text{g}$ $\text{BaCl}_2$ daje teoretycznie $233\ \text{g}$ $\text{BaSO}_4$.'
+  - label: 'Podpunkt (b) – Masa bezwodnego BaCl₂'
+    eq: 'm_{\text{BaCl}_2} = \frac{208\ \text{u} \cdot 4{,}66\ \text{g}}{233\ \text{u}}'
+    op: 'Skracamy ułamek $\frac{4{,}66}{233} = 0{,}02$ i mnożymy'
+    why: 'Zauważenie dokładnego ilorazu $0{,}02$ upraszcza rachunki i eliminuje błędy zaokrąglenia.'
+  - eq: 'm_{\text{BaCl}_2} = 208 \cdot 0{,}02\ \text{g} = 4{,}16\ \text{g}'
+    op: 'Przeliczamy masę czystej soli na masę $8\%$ roztworu (podpunkt c)'
+    why: 'Z przekształconego wzoru na stężenie procentowe $m_r = \frac{m_s \cdot 100\%}{c_p}$ wyznaczamy całkowitą masę roztworu.'
+  - label: 'Podpunkt (c) – Masa 8% roztworu BaCl₂'
+    eq: 'm_r = \frac{4{,}16\ \text{g} \cdot 100\%}{8\%} = 52{,}0\ \text{g}'
+    op: 'Odejmujemy masę soli od masy całego roztworu, aby wyznaczyć masę wody'
+    why: 'Masa roztworu to suma masy soli i wody ($m_r = m_s + m_{\text{H}_2\text{O}}$).'
+  - label: 'Podpunkt (c) – Masa wody destylowanej'
+    eq: 'm_{\text{H}_2\text{O}} = 52{,}0\ \text{g} - 4{,}16\ \text{g} = 47{,}84\ \text{g}'
+result: '(a) $M(\text{BaCl}_2) = 208\ \text{u}$, $M(\text{BaSO}_4) = 233\ \text{u}$; (b) potrzeba **$4{,}16\ \text{g}$** bezwodnego $\text{BaCl}_2$; (c) masa $8\%$ roztworu wynosi **$52{,}0\ \text{g}$**, a masa wody destylowanej do dolania **$47{,}84\ \text{g}$**.'
+answer: '**Punktacja (4 pkt):** 1 pkt za podpunkt a); 1 pkt za podpunkt b); po 1 pkt za masę roztworu $m_r$ i masę wody w podpunkcie c).'
 ```
 
 ```reveal
 title: 'Zadanie 5 (4 pkt) – Synteza CuO z hydratu i wyznaczenie wydajności W'
 prompt: 'Zespół rozpuścił $4{,}99\ \text{g}$ niebieskich kryształów $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ ($M = 249{,}5\ \text{u}$) w wodzie destylowanej, dodał z lekkim nadmiarem $10\%$ roztwór $\text{NaOH}$ i ogrzewał zawiesinę aż do całkowitego przejścia osadu w czarny $\text{CuO}$ ($M = 79{,}5\ \text{u}$). Pusty, suchy sączek ważył $0{,}58\ \text{g}$, a sączek z przemytym i wysuszonym do stałej masy produktem ważył $2{,}01\ \text{g}$. a) Napisz równania obu etapów przemiany (1 pkt). b) Oblicz masę teoretyczną $\text{CuO}$ (1 pkt). c) Oblicz rzeczywistą masę otrzymanego $\text{CuO}$ oraz wydajność procesu $W$ z dokładnością do $0{,}1\%$ (2 pkt).'
 hint: 'Z jednej jednostki $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ powstaje jedna jednostka $\text{CuO}$, a $\frac{4{,}99}{249{,}5} = 0{,}02$. Nie zapomnij odjąć masy pustego sączka!'
-answer: 'a) Etap 1: $\text{CuSO}_4 + 2\text{NaOH} \to \text{Cu(OH)}_2\downarrow + \text{Na}_2\text{SO}_4$ (lub jonowo $\text{Cu}^{2+} + 2\text{OH}^- \to \text{Cu(OH)}_2\downarrow$); Etap 2: $\text{Cu(OH)}_2 \xrightarrow{T} \text{CuO}\downarrow + \text{H}_2\text{O}$ (1 pkt). b) Masa teoretyczna $\text{CuO}$: z $249{,}5\ \text{u}$ hydratu powstaje $79{,}5\ \text{u}$ $\text{CuO}$, więc z $4{,}99\ \text{g}$ powstaje $m_{\text{teor}} = \frac{79{,}5 \cdot 4{,}99\ \text{g}}{249{,}5} = 79{,}5 \cdot 0{,}02\ \text{g} = 1{,}59\ \text{g}$ (1 pkt). c) Masa rzeczywista produktu: $m_{\text{rzecz}} = 2{,}01\ \text{g} - 0{,}58\ \text{g} = 1{,}43\ \text{g}$ (1 pkt). Wydajność procesu: $W = \frac{1{,}43\ \text{g}}{1{,}59\ \text{g}} \cdot 100\% \approx 89{,}9\%$ (1 pkt).'
+steps:
+  - label: 'Podpunkt (a) – Etap 1: strącenie osadu Cu(OH)₂'
+    eq: '\text{CuSO}_4 + 2\ \text{NaOH} \rightarrow \text{Cu(OH)}_2\downarrow + \text{Na}_2\text{SO}_4'
+    note: 'Równoważnie w zapisie jonowym skróconym: $\text{Cu}^{2+} + 2\ \text{OH}^- \rightarrow \text{Cu(OH)}_2\downarrow$.'
+    op: 'Zapisujemy etap 2 – rozkład termiczny po ogrzaniu zawiesiny'
+    why: 'Po podgrzaniu niebieski wodorotlenek miedzi(II) traci wodę i przechodzi w czarny osad tlenku miedzi(II).'
+  - label: 'Podpunkt (a) – Etap 2: rozkład termiczny Cu(OH)₂'
+    eq: '\text{Cu(OH)}_2 \xrightarrow{T} \text{CuO}\downarrow + \text{H}_2\text{O}'
+    op: 'Obliczamy masę teoretyczną $\text{CuO}$ z proporcji (podpunkt b)'
+    why: 'Z jednej jednostki wzoru hydratu $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ ($249{,}5\ \text{u}$) powstaje jedna jednostka $\text{CuO}$ ($79{,}5\ \text{u}$), bo cała miedź przechodzi do osadu.'
+  - label: 'Podpunkt (b) – Masa teoretyczna CuO'
+    eq: 'm_{\text{teor}} = \frac{79{,}5\ \text{u} \cdot 4{,}99\ \text{g}}{249{,}5\ \text{u}}'
+    op: 'Skracamy iloraz $\frac{4{,}99}{249{,}5} = 0{,}02$ i mnożymy'
+    why: 'Skrócenie ułamka od razu daje dokładną wartość bez pośredniego zaokrąglania.'
+  - eq: 'm_{\text{teor}} = 79{,}5 \cdot 0{,}02\ \text{g} = 1{,}59\ \text{g}'
+    op: 'Wyznaczamy rzeczywistą masę produktu (podpunkt c)'
+    why: 'Od masy sączka z wysuszonym produktem ($2{,}01\ \text{g}$) musimy odjąć masę (tarę) pustego suchego sączka ($0{,}58\ \text{g}$).'
+  - label: 'Podpunkt (c) – Masa rzeczywista produktu'
+    eq: 'm_{\text{rzecz}} = 2{,}01\ \text{g} - 0{,}58\ \text{g} = 1{,}43\ \text{g}'
+    op: 'Podstawiamy obie masy do wzoru na wydajność procesu $W$'
+    why: 'W liczniku stoi zawsze masa rzeczywista, a w mianowniku masa teoretyczna; wynik wyrażamy w procentach z dokładnością do $0{,}1\%$.'
+  - label: 'Podpunkt (c) – Wydajność syntezy'
+    eq: 'W = \frac{1{,}43\ \text{g}}{1{,}59\ \text{g}} \cdot 100\% \approx 89{,}9\%'
+result: '(a) Równania strącenia $\text{Cu(OH)}_2$ i jego rozkładu do $\text{CuO}$; (b) $m_{\text{teor}} = 1{,}59\ \text{g}$; (c) $m_{\text{rzecz}} = 1{,}43\ \text{g}$, wydajność procesu wynosi **$W \approx 89{,}9\%$**.'
+answer: '**Punktacja (4 pkt):** 1 pkt za oba równania w a); 1 pkt za masę teoretyczną w b); 1 pkt za masę rzeczywistą (z odjęciem sączka) i 1 pkt za wydajność $W$ w c).'
 ```
 
 ```reveal
 title: 'Zadanie 6 (3 pkt) – Analiza błędów laboratoryjnych i dobór metody izolacji'
 prompt: 'Oceń dwie sytuacje z pracowni szkolnej: a) Po otrzymaniu gipsu dwuwodnego $\text{CaSO}_4 \cdot 2\text{H}_2\text{O}$ z roztworów $\text{CaCl}_2$ i $\text{Na}_2\text{SO}_4$ zespół obliczył wydajność $W = 107\%$. Podaj **dwie niezależne przyczyny laboratoryjne**, które mogły doprowadzić do tak zawyżonego wyniku (2 pkt). b) Jaką metodę rozdziału trzeba zastosować po reakcji zobojętniania kwasu cytrynowego roztworem $\text{NaOH}$, aby wyizolować stały cytrynian sodu, i dlaczego nie zadziała natychmiastowe sączenie? (1 pkt).'
 hint: 'W podpunkcie a) pomyśl o wodzie oraz o rozpuszczalnym produkcie ubocznym $\text{NaCl}$. W podpunkcie b) przypomnij sobie rozpuszczalność soli sodu w wodzie.'
-answer: 'a) Dwie niezależne przyczyny: (1) **niedosuszenie produktu** (na sączku wciąż znajdowała się uwięziona woda – nie osiągnięto stałej masy), (2) **niedokładne przemycie osadu** (na krysztalikach pozostały rozpuszczalne sole z roztworu macierzystego, przede wszystkim $\text{NaCl}$ lub nadmiar odczynnika; dopuszczalna także jako przyczyna: brak odjęcia masy pustego sączka lub błąd ważenia) (2 pkt). b) Należy zastosować **częściowe odparowanie wody i krystalizację** (następnie odsączenie kryształów i suszenie), ponieważ cytrynian sodu jest dobrze rozpuszczalny w wodzie – po samej reakcji nie tworzy osadu, więc cały roztwór przeszedłby przez bibułę (1 pkt).'
+answer: |
+  - **a)** Dwie niezależne przyczyny: (1) **niedosuszenie produktu** (na sączku wciąż znajdowała się uwięziona woda – nie osiągnięto stałej masy), (2) **niedokładne przemycie osadu** (na krysztalikach pozostały rozpuszczalne sole z roztworu macierzystego, przede wszystkim $\text{NaCl}$ lub nadmiar odczynnika; dopuszczalna także jako przyczyna: brak odjęcia masy pustego sączka lub błąd ważenia). *(2 pkt)*
+  - **b)** Należy zastosować **częściowe odparowanie wody i krystalizację** (następnie odsączenie kryształów i suszenie), ponieważ cytrynian sodu jest dobrze rozpuszczalny w wodzie – po samej reakcji nie tworzy osadu, więc cały roztwór przeszedłby przez bibułę. *(1 pkt)*
 ```
 
 ```reveal
 title: 'Zadanie 7 (3 pkt) – Rozcieńczanie roztworu w pracowni'
 prompt: 'W magazynku odczynników znajduje się $20\%$ roztwór $\text{NaOH}$, a instrukcja syntezy wymaga użycia $100\ \text{g}$ roztworu $5\%$ $\text{NaOH}$. Oblicz: a) ile gramów czystego $\text{NaOH}$ musi zawierać przygotowywany roztwór $5\%$ (1 pkt), b) ile gramów roztworu $20\%$ należy odważyć (1 pkt), c) ile gramów wody destylowanej trzeba dolać, aby otrzymać dokładnie $100\ \text{g}$ roztworu $5\%$ (1 pkt).'
 hint: 'Podczas rozcieńczania wodą masa substancji rozpuszczonej $m_s$ pozostaje dokładnie taka sama!'
-answer: 'a) Masa czystego $\text{NaOH}$ w $100\ \text{g}$ roztworu $5\%$: $m_s = \frac{5\% \cdot 100\ \text{g}}{100\%} = 5{,}0\ \text{g}$ (1 pkt). b) Masa roztworu $20\%$ zawierającego $5{,}0\ \text{g}$ $\text{NaOH}$: $m_{r,20\%} = \frac{5{,}0\ \text{g} \cdot 100\%}{20\%} = 25{,}0\ \text{g}$ (1 pkt). c) Masa wody destylowanej do dolania: $m_{\text{H}_2\text{O}} = 100\ \text{g} - 25{,}0\ \text{g} = 75{,}0\ \text{g}$ (1 pkt).'
+steps:
+  - label: 'Podpunkt (a) – Masa czystego NaOH w 100 g roztworu 5%'
+    eq: 'm_s = \frac{5\% \cdot 100\ \text{g}}{100\%} = 5{,}0\ \text{g}'
+    op: 'Obliczamy masę roztworu $20\%$ zawierającego tę samą masę $\text{NaOH}$ (podpunkt b)'
+    why: 'Dolewanie czystej wody nie zmienia masy rozpuszczonego $\text{NaOH}$ – całe $5{,}0\ \text{g}$ substancji musi pochodzić z odważonej porcji roztworu $20\%$.'
+  - label: 'Podpunkt (b) – Masa odważonego roztworu 20%'
+    eq: 'm_{r,20\%} = \frac{5{,}0\ \text{g} \cdot 100\%}{20\%} = 25{,}0\ \text{g}'
+    op: 'Obliczamy masę wody destylowanej potrzebnej do uzupełnienia roztworu do $100\ \text{g}$ (podpunkt c)'
+    why: 'Docelowa masa roztworu ($100\ \text{g}$) to suma masy roztworu wyjściowego ($25{,}0\ \text{g}$) i dolanej wody.'
+  - label: 'Podpunkt (c) – Masa wody destylowanej'
+    eq: 'm_{\text{H}_2\text{O}} = 100\ \text{g} - 25{,}0\ \text{g} = 75{,}0\ \text{g}'
+result: '(a) Roztwór zawiera **$5{,}0\ \text{g}$** czystego $\text{NaOH}$; (b) należy odważyć **$25{,}0\ \text{g}$** roztworu $20\%$ i (c) dolać **$75{,}0\ \text{g}$** wody destylowanej.'
+answer: '**Punktacja (3 pkt):** po 1 pkt za każdy poprawnie obliczony podpunkt a), b) i c).'
 ```
 
 ## Sprawdź się – Część III: Test przekrojowy (9 pkt)
@@ -158,14 +281,25 @@ questions:
   - question: 'Ile gramów wody należy dodać do $20\ \text{g}$ soli, aby otrzymać $20\%$ roztwór?'
     options:
       - text: '100 g'
-        feedback: 'Po dodaniu $100\ \text{g}$ wody masa roztworu wyniesie $120\ \text{g}$, a $c_p = \frac{20}{120} \cdot 100\% \approx 16{,}7\%$.'
+        feedback: 'Po dodaniu $100\ \text{g}$ wody masa roztworu wyniesie $120\ \text{g}$, co daje stężenie ok. $16{,}7\%$.'
       - text: '80 g'
         correct: true
       - text: '20 g'
         feedback: 'Wtedy stężenie wyniosłoby $\frac{20}{40} \cdot 100\% = 50\%$.'
       - text: '40 g'
         feedback: 'Wtedy stężenie wyniosłoby $\frac{20}{60} \cdot 100\% \approx 33{,}3\%$.'
-    explanation: 'Dla $c_p = 20\%$ i $m_s = 20\ \text{g}$ masa całego roztworu to $m_r = \frac{20 \cdot 100\%}{20\%} = 100\ \text{g}$, więc masa wody wynosi $100\ \text{g} - 20\ \text{g} = 80\ \text{g}$.'
+    explanation: |
+      Dla $c_p = 20\%$ i $m_s = 20\ \text{g}$ najpierw wyznaczamy masę całego roztworu:
+
+      $$
+      m_r = \frac{20\ \text{g} \cdot 100\%}{20\%} = 100\ \text{g}
+      $$
+
+      Następnie odejmujemy masę samej soli, aby otrzymać masę wody:
+
+      $$
+      m_{\text{wody}} = 100\ \text{g} - 20\ \text{g} = 80\ \text{g}
+      $$
   - question: 'Z równania $\text{CaCO}_3 \xrightarrow{T} \text{CaO} + \text{CO}_2\uparrow$ ($M(\text{CaCO}_3) = 100\ \text{u}$, $M(\text{CaO}) = 56\ \text{u}$) wynika, że z $25\ \text{g}$ czystego $\text{CaCO}_3$ można otrzymać teoretycznie:'
     options:
       - text: '14,0 g CaO'
@@ -198,7 +332,12 @@ questions:
         feedback: 'Odwrócono ułamek: w liczniku zawsze stoi masa rzeczywista ($3{,}40\ \text{g}$), a w mianowniku masa teoretyczna ($4{,}00\ \text{g}$).'
       - text: '80,0%'
         feedback: 'Oblicz uważnie: $\frac{3{,}40}{4{,}00} \cdot 100\% = 0{,}85 \cdot 100\%$.'
-    explanation: 'Wydajność wynosi $W = \frac{3{,}40\ \text{g}}{4{,}00\ \text{g}} \cdot 100\% = 85{,}0\%$; nadmiar drugiego odczynnika nie zmienia masy teoretycznej.'
+    explanation: |
+      Nadmiar drugiego odczynnika nie zmienia masy teoretycznej – decyduje o niej substrat ograniczający ($4{,}00\ \text{g}$):
+
+      $$
+      W = \frac{3{,}40\ \text{g}}{4{,}00\ \text{g}} \cdot 100\% = 85{,}0\%
+      $$
   - question: 'Która metoda izolacji jest właściwa, gdy chcemy wydzielić ciężki osad $\text{CuO}$ z gorącego roztworu $\text{Na}_2\text{SO}_4$ przy najmniejszych stratach i najwyższej czystości?'
     options:
       - text: 'Odparowanie całej zawiesiny do sucha w parownicy.'

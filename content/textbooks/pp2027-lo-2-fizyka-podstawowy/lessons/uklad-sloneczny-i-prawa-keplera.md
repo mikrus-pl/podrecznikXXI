@@ -146,7 +146,7 @@ Kepler wyczytał swoje prawa z danych obserwacyjnych, ale nie wiedział jeszcze,
 1. Planeta ma do pokonania **$4\text{ razy}$ dłuższą drogę** wokół Słońca.
 2. Jednocześnie znajduje się dalej od Słońca, gdzie przyciąganie grawitacyjne jest słabsze – więc sama porusza się po orbicie **$2\text{ razy}$ wolniej** (dokładnie $\sqrt{4} = 2$ razy wolniej)!
 
-Cztery razy dłuższa droga pokonywana dwa razy wolniej zajmuje $4 \cdot 2 = 8\text{ razy}$ więcej czasu! Sprawdźmy, czy pasuje to do III prawa Keplera: $T^2 = 8^2 = 64$ oraz $a^3 = 4^3 = 64$. Zgadza się idealnie!
+Cztery razy dłuższa droga pokonywana dwa razy wolniej zajmuje $8$ razy więcej czasu ($4 \cdot 2 = 8$)! Sprawdźmy zgodność z III prawem Keplera dla $T = 8$ oraz $a = 4$: kwadrat okresu wynosi $8^2 = 64$, a sześcian półosi wielkiej to $4^3 = 64$. Stosunek $\frac{T^2}{a^3}$ nadal wynosi $1$ – zgadza się idealnie!
 
 ```callout
 kind: definicja
@@ -156,32 +156,52 @@ text: 'Dla dowolnych dwóch ciał (np. dwóch planet) krążących wokół tej s
 
 ## Jak sprytnie liczyć z III prawa Keplera?
 
-W Układzie Słonecznym możemy skorzystać z rewelacyjnego triku jednostkowego. Jeśli okres obiegu $T$ wyrazimy w **latach ziemskich**, a półoś wielką $a$ w **jednostkach astronomicznych** ($\text{AU}$), to dla naszej Ziemi mamy $T_Z = 1\text{ rok}$ oraz $a_Z = 1\text{ AU}$. Wówczas stała z III prawa wynosi po prostu:
+W Układzie Słonecznym możemy skorzystać z rewelacyjnego triku jednostkowego. Jeśli okres obiegu $T$ wyrazimy w **latach ziemskich**, a półoś wielką $a$ w **jednostkach astronomicznych** ($\text{AU}$), to dla naszej Ziemi mamy $T_{\text{Z}} = 1\text{ rok}$ oraz $a_{\text{Z}} = 1\text{ AU}$. Zobaczmy, jak upraszcza to III prawo Keplera:
 
-$$
-\frac{T_Z^2}{a_Z^3} = \frac{1^2}{1^3} = 1
-$$
+```derivation
+title: 'Wyprowadzenie uproszczonej postaci III prawa Keplera'
+intro: 'Porównujemy dowolną planetę, planetoidę lub kometę krążącą wokół Słońca z Ziemią ($T_{\text{Z}} = 1\text{ rok}$, $a_{\text{Z}} = 1\text{ AU}$).'
+steps:
+  - label: 'Krok 1 – Zapisujemy proporcję III prawa Keplera'
+    eq: '\frac{T^2}{a^3} = \frac{T_{\text{Z}}^2}{a_{\text{Z}}^3}'
+    op: 'Podstawiamy wartości dla Ziemi: $T_{\text{Z}} = 1\text{ rok}$ oraz $a_{\text{Z}} = 1\text{ AU}$'
+    why: 'Symbol $T$ pochodzi od ang. *Time* (okres obiegu), a $a$ oznacza półoś wielką orbity. Z definicji jednostki astronomicznej średnia odległość Ziemi od Słońca wynosi dokładnie $1\text{ AU}$, a jej okres obiegu to $1\text{ rok}$.'
+  - eq: '\frac{T^2}{a^3} = \frac{1^2}{1^3}'
+    op: 'Obliczamy wartość ułamka po prawej stronie'
+    why: 'Zarówno $1^2$, jak i $1^3$ wynoszą $1$, więc w tych jednostkach stała Keplera dla Układu Słonecznego ma wartość liczbową równą $1$.'
+  - eq: '\frac{T^2}{a^3} = 1'
+    op: 'Mnożymy obie strony równania przez $a^3$'
+    why: 'Półoś wielka $a$ jest zawsze dodatnia ($a > 0$), więc pomnożenie obu stron przez $a^3$ usuwa mianownik i daje najprostszą postać wzoru.'
+  - eq: 'T^2 = a^3'
+result: 'Dla każdego ciała krążącego wokół Słońca zachodzi prosta zależność liczbowa $T^2 = a^3$ – pamiętaj jednak, że działa ona wyłącznie wtedy, gdy $T$ wyrazisz w **latach ziemskich**, a $a$ w **jednostkach astronomicznych** ($\text{AU}$).'
+```
 
-Dzięki temu dla każdej planety, planetoidy czy komety krążącej wokół Słońca wzór przyjmuje wyjątkowo prostą postać liczbową (pamiętaj, że działa on wyłącznie w tych konkretnych jednostkach: $T$ w latach ziemskich, a $a$ w $\text{AU}$!):
+### Przykład rozwiązany: Ile trwa jeden rok na Jowiszu?
 
-$$
-T^2 = a^3
-$$
-
-**Przykład rozwiązany: Ile trwa jeden rok na Jowiszu?**
-Średnia odległość Jowisza od Słońca wynosi $a_J \approx 5{,}2\text{ AU}$. Z trzeciego prawa Keplera dla Układu Słonecznego:
-
-$$
-T_J^2 = a_J^3 = (5{,}2)^3 = 5{,}2 \cdot 5{,}2 \cdot 5{,}2 = 140{,}608
-$$
-
-Wyciągamy pierwiastek kwadratowy:
-
-$$
-T_J = \sqrt{140{,}608} \approx 11{,}86\text{ roku ziemskiego}
-$$
-
-Jowisz potrzebuje prawie dwunastu ziemskich lat, aby wykonać zaledwie jedno okrążenie wokół Słońca!
+```derivation
+title: 'Przykład rozwiązany – Ile trwa jeden rok na Jowiszu?'
+intro: 'Średnia odległość (półoś wielka) Jowisza od Słońca wynosi $a_{\text{J}} \approx 5{,}2\text{ AU}$. Wyznaczamy okres obiegu Jowisza $T_{\text{J}}$ w latach ziemskich.'
+steps:
+  - label: 'Krok 1 – Zapisujemy III prawo Keplera dla Jowisza'
+    eq: 'T_{\text{J}}^2 = a_{\text{J}}^3'
+    op: 'Podstawiamy półoś wielką Jowisza $a_{\text{J}} = 5{,}2\text{ AU}$'
+    why: 'Jowisz krąży wokół Słońca, a półoś wielka jest podana w $\text{AU}$, więc wzór $T^2 = a^3$ da od razu wynik w latach ziemskich ($T$ od ang. *Time*).'
+  - eq: 'T_{\text{J}}^2 = (5{,}2)^3'
+    op: 'Rozpisujemy sześcian jako iloczyn'
+    why: 'Podniesienie do trzeciej potęgi oznacza trzykrotne pomnożenie liczby $5{,}2$ przez siebie.'
+  - eq: 'T_{\text{J}}^2 = 5{,}2 \cdot 5{,}2 \cdot 5{,}2'
+    op: 'Obliczamy wartość iloczynu'
+    why: 'Najpierw obliczamy $5{,}2 \cdot 5{,}2 = 27{,}04$, a następnie $27{,}04 \cdot 5{,}2 = 140{,}608$. Uwaga: to dopiero kwadrat okresu ($T_{\text{J}}^2$), a nie sam okres!'
+  - eq: 'T_{\text{J}}^2 = 140{,}608'
+    op: 'Wyciągamy obustronnie pierwiastek kwadratowy'
+    why: 'Okres obiegu $T_{\text{J}}$ jest wielkością dodatnią, więc z równania kwadratowego bierzemy pierwiastek dodatni.'
+  - label: 'Krok 2 – Wyznaczamy okres obiegu Jowisza'
+    eq: 'T_{\text{J}} = \sqrt{140{,}608}'
+    op: 'Obliczamy przybliżoną wartość pierwiastka'
+    why: 'Ponieważ $11^2 = 121$ i $12^2 = 144$, wartość pierwiastka leży tuż poniżej $12$ lat ziemskich.'
+  - eq: 'T_{\text{J}} \approx 11{,}86\text{ roku ziemskiego}'
+result: 'Jeden rok na Jowiszu trwa około $11{,}86\text{ roku ziemskiego}$ – planeta potrzebuje prawie dwunastu naszych lat, aby wykonać jedno okrążenie wokół Słońca.'
+```
 
 ```callout
 kind: uwaga
@@ -195,7 +215,23 @@ text: 'To jeden z najpopularniejszych mitów! Orbita Ziemi jest elipsą, ale bar
 title: 'Zadanie 1: Nieznana planeta o roku trwającym 27 lat'
 prompt: 'Astronomowie rozważają obiekt krążący wokół Słońca po orbicie o okresie obiegu $T = 27\text{ lat ziemskich}$. Ile jednostek astronomicznych ($\text{AU}$) wynosi półoś wielka $a$ jego orbity?'
 hint: 'Skoro obiekt krąży wokół Słońca, użyj postaci $T^2 = a^3$ (gdzie $T$ jest w latach, a $a$ w $\text{AU}$). Policz najpierw $27^2$, a potem znajdź pierwiastek sześcienny – poszukaj liczby, której sześcian daje ten wynik.'
-answer: 'Z trzeciego prawa Keplera mamy $a^3 = T^2 = 27^2 = 729$. Szukamy takiej liczby $a$, której trzecia potęga wynosi $729$. Ponieważ $9 \cdot 9 \cdot 9 = 81 \cdot 9 = 729$, otrzymujemy $a = \sqrt[3]{729} = 9\text{ AU}$ (bardzo blisko średniej odległości Saturna, która wynosi ok. $9{,}5\text{ AU}$ i daje rok trwający $29{,}5\text{ roku}$).'
+steps:
+  - label: 'Krok 1 – Zapisujemy III prawo Keplera względem półosi $a$'
+    eq: 'a^3 = T^2'
+    op: 'Podstawiamy okres obiegu $T = 27\text{ lat}$'
+    why: 'Obiekt krąży wokół Słońca, a okres $T$ (od ang. *Time*) podano w latach ziemskich, więc uproszczony wzór $T^2 = a^3$ da od razu półoś wielką $a$ w jednostkach astronomicznych ($\text{AU}$).'
+  - eq: 'a^3 = 27^2'
+    op: 'Podnosimy liczbę $27$ do kwadratu'
+    why: 'Obliczamy $27 \cdot 27 = 729$.'
+  - eq: 'a^3 = 729'
+    op: 'Wyciągamy obustronnie pierwiastek sześcienny'
+    why: 'Szukamy dodatniej liczby $a$, której trzecia potęga (sześcian) wynosi $729$.'
+  - label: 'Krok 2 – Wyznaczamy półoś wielką orbity'
+    eq: 'a = \sqrt[3]{729}'
+    op: 'Obliczamy pierwiastek sześcienny'
+    why: 'Sprawdzamy sześcian liczby $9$: najpierw $9 \cdot 9 = 81$, a następnie $81 \cdot 9 = 729$. Zatem $\sqrt[3]{729} = 9$.'
+  - eq: 'a = 9\text{ AU}'
+result: 'Półoś wielka orbity tego obiektu wynosi $a = 9\text{ AU}$ (bardzo blisko średniej odległości Saturna, która wynosi ok. $9{,}5\text{ AU}$ i daje rok trwający ok. $29{,}5\text{ roku}$).'
 ```
 
 ```reveal
@@ -263,11 +299,37 @@ questions:
       - text: '$8\text{ lat}$'
         correct: true
       - text: '$4\text{ lata}$'
-        feedback: 'Nie jest to proporcjonalność prosta! Planetoida ma $4\text{ razy}$ dłuższą orbitę, ale jednocześnie porusza się $2\text{ razy}$ wolniej, więc $T^2 = a^3 = 4^3 = 64 \Rightarrow T = 8\text{ lat}$.'
+        feedback: 'Nie jest to proporcjonalność prosta! Planetoida ma $4\text{ razy}$ dłuższą orbitę, ale jednocześnie porusza się $2\text{ razy}$ wolniej, więc jej okres obiegu rośnie aż $8\text{ razy}$.'
       - text: '$16\text{ lat}$'
         feedback: 'Pamiętaj, że $T^2 = a^3$, a nie $T = a^2$. Pierwiastek z $64$ to $8$.'
       - text: '$64\text{ lata}$'
         feedback: '$64$ to wartość $T^2$, a nie samego okresu $T$. Trzeba jeszcze wyciągnąć pierwiastek kwadratowy.'
+    explanation: |
+      Korzystamy z uproszczonej postaci III prawa Keplera dla ciał krążących wokół Słońca ($T$ w latach ziemskich, $a$ w $\text{AU}$):
+
+      $$
+      T^2 = a^3
+      $$
+
+      Podstawiamy półoś wielką $a = 4\text{ AU}$:
+
+      $$
+      T^2 = 4^3
+      $$
+
+      $$
+      T^2 = 64
+      $$
+
+      Wyciągamy pierwiastek kwadratowy:
+
+      $$
+      T = \sqrt{64}
+      $$
+
+      $$
+      T = 8\text{ lat}
+      $$
 ```
 
 ## Podsumowanie

@@ -50,7 +50,15 @@ $$
 \text{Al(OH)}_3 + 3\text{HCl} \to \text{AlCl}_3 + 3\text{H}_2\text{O}
 $$
 
-Dlaczego producenci leków często łączą $\text{Mg(OH)}_2$ i $\text{Al(OH)}_3$ w jednej tabletce lub zawiesinie? Bo ich działania niepożądane wzajemnie się równoważą: sole magnezu mają tendencję do rozluźniania stolca (działają lekko przeczyszczająco), a sole glinu – do wywoływania zaparć (u osób z chorobami nerek preparaty te wymagają jednak konsultacji lekarskiej). Z kolei popularnej sody oczyszczonej ($\text{NaHCO}_3 + \text{HCl} \to \text{NaCl} + \text{H}_2\text{O} + \text{CO}_2\uparrow$) nie poleca się do częstego leczenia zgagi: dostarcza dużych ilości jonów $\text{Na}^+$ (niekorzystnych przy nadciśnieniu), uwalnia dużo $\text{CO}_2$, a gwałtowny skok $\text{pH}$ pobudza wydzielanie hormonu gastryny i zmusza żołądek do jeszcze intensywniejszego wydzielania kwasu (tzw. efekt odbicia).
+Dlaczego producenci leków często łączą $\text{Mg(OH)}_2$ i $\text{Al(OH)}_3$ w jednej tabletce lub zawiesinie? Bo ich działania niepożądane wzajemnie się równoważą: sole magnezu mają tendencję do rozluźniania stolca (działają lekko przeczyszczająco), a sole glinu – do wywoływania zaparć (u osób z chorobami nerek preparaty te wymagają jednak konsultacji lekarskiej).
+
+Z kolei popularna soda oczyszczona (wodorowęglan sodu) również szybko reaguje z kwasem solnym:
+
+$$
+\text{NaHCO}_3 + \text{HCl} \to \text{NaCl} + \text{H}_2\text{O} + \text{CO}_2\uparrow
+$$
+
+Nie poleca się jej jednak do częstego leczenia zgagi: dostarcza dużych ilości jonów $\text{Na}^+$ (niekorzystnych przy nadciśnieniu), uwalnia dużo $\text{CO}_2$, a gwałtowny skok $\text{pH}$ pobudza wydzielanie hormonu gastryny i zmusza żołądek do jeszcze intensywniejszego wydzielania kwasu (tzw. efekt odbicia).
 
 ## 2. Węgiel aktywny – fizyczna pułapka o powierzchni stadionu
 
@@ -192,19 +200,41 @@ pairs:
 title: 'Zadanie 1: Detektyw ulotkowy – ukryte przedawkowanie'
 prompt: 'Dorosły pacjent o masie $75\text{ kg}$ z wysoką gorączką i katarem przyjął w ciągu jednej doby: 3 saszetki gorącego napoju na przeziębienie (każda zawiera $1\,000\text{ mg}$ paracetamolu i $100\text{ mg}$ witaminy C) oraz dodatkowo 3 tabletki przeciwbólowe innej marki (każda zawiera $500\text{ mg}$ paracetamolu). Oblicz łączną dobową dawkę paracetamolu, porównaj ją z maksymalną dawką dobową dla zdrowego dorosłego ($4\text{ g}$) i wskaż, który narząd jest najbardziej zagrożony.'
 hint: 'Zsumuj masę tej samej substancji czynnej ze wszystkich preparatów i przelicz miligramy na gramy ($1\,000\text{ mg} = 1\text{ g}$).'
-answer: |
-  Łączna dawka paracetamolu przyjęta w ciągu doby wynosi:
-
-  $3 \cdot 1\,000\text{ mg} + 3 \cdot 500\text{ mg} = 3\,000\text{ mg} + 1\,500\text{ mg} = 4\,500\text{ mg} = 4{,}5\text{ g}$.
-
-  Pacjent **przekroczył maksymalną bezpieczną dawkę dobową ($4{,}0\text{ g}$)** o $500\text{ mg}$, mimo że brał preparaty o zupełnie różnych nazwach handlowych! Najbardziej zagrożonym narządem jest **wątroba** – nadmiar paracetamolu wyczerpuje jej zapasy glutationu, przez co toksyczny metabolit niszczy komórki wątrobowe (w takiej sytuacji należy niezwłocznie skonsultować się z lekarzem lub pogotowiem!). Natomiast $3 \cdot 100\text{ mg} = 300\text{ mg}$ witaminy C jest bezpieczne – witamina C jest rozpuszczalna w wodzie i jej nadmiar wydalą nerki.
+steps:
+  - label: 'Krok 1 – Zsumowanie dawek paracetamolu z obu preparatów'
+    text: 'Dodajemy masę paracetamolu z $3$ saszetek (po $1\,000\text{ mg}$) i z $3$ tabletek (po $500\text{ mg}$):'
+    eq: 'm_{\text{paracetamol}} = 3 \cdot 1\,000\text{ mg} + 3 \cdot 500\text{ mg}'
+    op: 'Obliczamy dawki pochodzące z każdego preparatu osobno'
+    why: 'Dwa produkty o różnych nazwach handlowych zawierają tę samą substancję czynną, dlatego ich dawki się sumują.'
+  - eq: 'm_{\text{paracetamol}} = 3\,000\text{ mg} + 1\,500\text{ mg}'
+    op: 'Dodajemy obie porcje'
+    why: 'Łączymy masę paracetamolu z saszetek ($3\,000\text{ mg}$) i z tabletek ($1\,500\text{ mg}$), uzyskując łączną dawkę dobową w miligramach.'
+  - eq: 'm_{\text{paracetamol}} = 4\,500\text{ mg}'
+    op: 'Przeliczamy miligramy na gramy ($1\,000\text{ mg} = 1\text{ g}$)'
+    why: 'Maksymalny limit dobowy podano w gramach ($4\text{ g}$), więc dzielimy wynik przez $1\,000$, aby porównać wartości w tej samej jednostce.'
+  - label: 'Krok 2 – Przeliczenie na gramy i porównanie z limitem'
+    eq: 'm_{\text{paracetamol}} = 4{,}5\text{ g}'
+    op: 'Obliczamy przekroczenie maksymalnej dawki dobowej ($4{,}0\text{ g}$)'
+    why: 'Porównujemy przyjętą dawkę z górnym bezpiecznym limitem dla zdrowego dorosłego o masie powyżej $50\text{ kg}$.'
+  - eq: '4{,}5\text{ g} - 4{,}0\text{ g} = 0{,}5\text{ g}'
+    note: 'Przekroczenie wynosi $0{,}5\text{ g}$ ($500\text{ mg}$). Łączna dawka witaminy C to $3 \cdot 100\text{ mg} = 300\text{ mg}$ – ta ilość jest bezpieczna, ponieważ witamina C rozpuszcza się w wodzie i jej nadmiar wydalają nerki.'
+result: 'Pacjent przyjął **$4{,}5\text{ g}$ paracetamolu**, czyli **przekroczył maksymalną bezpieczną dawkę dobową ($4{,}0\text{ g}$) o $500\text{ mg}$**, mimo stosowania preparatów o różnych nazwach handlowych. Najbardziej zagrożonym narządem jest **wątroba** – nadmiar paracetamolu wyczerpuje jej zapasy glutationu, przez co toksyczny metabolit niszczy komórki wątrobowe (w takiej sytuacji należy niezwłocznie skonsultować się z lekarzem lub pogotowiem!).'
 ```
 
 ```reveal
 title: 'Zadanie 2: Zgaga, zatrucie i równania chemiczne'
 prompt: 'Dwie osoby sięgają po leki bez recepty. Osoba A ma silną zgagę i przyjmuje zawiesinę z wodorotlenkiem magnezu ($\text{Mg(OH)}_2$). Osoba B ma biegunkę po zjedzeniu nieświeżej sałatki, a jednocześnie boli ją głowa – chce połknąć razem 4 kapsułki węgla aktywnego i tabletkę ibuprofenu. (a) Zapisz równanie reakcji zachodzącej w żołądku osoby A. (b) Wyjaśnij, jaki błąd chce popełnić osoba B i jak powinna postąpić.'
 hint: 'W (a) pamiętaj o współczynniku 2 przed $\text{HCl}$ i $\text{H}_2\text{O}$. W (b) pomyśl o tym, jak działa adsorpcja.'
-answer: '**(a)** W żołądku osoby A zachodzi reakcja zobojętniania: $\text{Mg(OH)}_2 + 2\text{HCl} \to \text{MgCl}_2 + 2\text{H}_2\text{O}$. Kwas solny zostaje zużyty, więc $\text{pH}$ rośnie i pieczenie ustępuje bez wydzielania gazu $\text{CO}_2$. **(b)** Osoba B **nie powinna połykać ibuprofenu razem z węglem aktywnym**. Węgiel aktywny zaadsorbuje cząsteczki ibuprofenu na swojej porowatej powierzchni, przez co lek przeciwbólowy nie wchłonie się do krwi i nie zadziała. Między węglem aktywnym a innymi lekami trzeba zachować **co najmniej 2 godziny odstępu**, a dobór leku przy zatruciu pokarmowym (zwłaszcza gdy pojawia się odwodnienie, wymioty lub ryzyko obciążenia wątroby) należy skonsultować z lekarzem lub farmaceutą i sprawdzić w ulotce.'
+steps:
+  - label: 'Część (a) – Reakcja zobojętniania w żołądku osoby A'
+    text: 'Wodorotlenek magnezu zobojętnia kwas solny obecny w soku żołądkowym, tworząc chlorek magnezu i wodę:'
+    eq: '\text{Mg(OH)}_2 + 2\,\text{HCl} \to \text{MgCl}_2 + 2\,\text{H}_2\text{O}'
+    note: 'Kwas solny zostaje zużyty, więc $\text{pH}$ treści żołądkowej rośnie i pieczenie ustępuje – bez wydzielania gazowego $\text{CO}_2$.'
+    op: 'Sprawdzamy dobór współczynników i przechodzimy do części (b)'
+    why: 'Jedna jednostka $\text{Mg(OH)}_2$ zawiera dwie grupy wodorotlenkowe $\text{OH}^-$, dlatego wiąże dokładnie $2$ cząsteczki $\text{HCl}$, tworząc $2$ cząsteczki wody oraz chlorek dwuwartościowego magnezu ($\text{MgCl}_2$).'
+  - label: 'Część (b) – Błąd osoby B i bezpieczne postępowanie'
+    text: 'Osoba B **nie powinna połykać ibuprofenu razem z węglem aktywnym**. Węgiel aktywny działa nieselektywnie – zaadsorbuje cząsteczki ibuprofenu na swojej porowatej powierzchni tak samo jak toksyny bakteryjne, przez co lek przeciwbólowy nie wchłonie się do krwi i nie zadziała.'
+result: '**(a)** Zachodzi reakcja $\text{Mg(OH)}_2 + 2\,\text{HCl} \to \text{MgCl}_2 + 2\,\text{H}_2\text{O}$. **(b)** Między węglem aktywnym a innymi lekami trzeba zachować **co najmniej $2$ godziny odstępu**, a dobór leku przy zatruciu pokarmowym (zwłaszcza gdy pojawia się odwodnienie, wymioty lub ryzyko obciążenia wątroby) należy skonsultować z lekarzem lub farmaceutą i sprawdzić w ulotce.'
 ```
 
 ## Sprawdź się

@@ -29,11 +29,15 @@ title: Praca mechaniczna
 text: |
   Gdy stała siła o wartości $F$ działa **zgodnie z kierunkiem i zwrotem ruchu** ciała na drodze $s$, wykonuje pracę mechaniczną:
 
-  $$W = F \cdot s$$
+  $$
+  W = F \cdot s
+  $$
 
   Jednostką pracy jest **dżul** ($1\ \text{J} = 1\ \text{N} \cdot 1\ \text{m}$) – dokładnie ta sama jednostka co energii, ponieważ praca mechaniczna jest po prostu sposobem zmiany energii układu:
 
-  $$W = \Delta E$$
+  $$
+  W = \Delta E
+  $$
 ```
 
 Zobacz najpierw na modelu, kiedy siła ręki naprawdę przekazuje plecakowi energię.
@@ -99,8 +103,8 @@ parts:
 
 Teraz zagadka z plecakiem staje się krystalicznie przejrzysta! Sprawdźmy trzy zupełnie różne sytuacje z tym samym plecakiem o ciężarze $F_g \approx 100\ \text{N}$:
 
-1. **Podnoszenie plecaka z podłogi na wysokość $1\ \text{m}$**: działasz siłą w górę i plecak przemieszcza się w górę. Rośnie jego energia potencjalna o $\Delta E_p = 100\ \text{N} \cdot 1\ \text{m} = 100\ \text{J}$. Wykonana praca mechaniczna: **$W = 100\ \text{J}$**.
-2. **Trzymanie plecaka w bezruchu**: działasz siłą $100\ \text{N}$ w górę, ale przemieszczenie wynosi $s = 0\ \text{m}$. Plecak nie zyskuje ani wysokości, ani prędkości ($\Delta E = 0$). Praca mechaniczna: **$W = 100\ \text{N} \cdot 0\ \text{m} = 0\ \text{J}$**.
+1. **Podnoszenie plecaka z podłogi na wysokość $1\ \text{m}$**: działasz siłą $100\ \text{N}$ w górę i plecak przemieszcza się o $1\ \text{m}$ w górę. Jego energia potencjalna rośnie o $100\ \text{J}$ ($100\ \text{N} \cdot 1\ \text{m}$), więc wykonana praca mechaniczna wynosi **$W = 100\ \text{J}$**.
+2. **Trzymanie plecaka w bezruchu**: działasz siłą $100\ \text{N}$ w górę, ale przemieszczenie wynosi $s = 0\ \text{m}$. Plecak nie zyskuje ani wysokości, ani prędkości ($\Delta E = 0$), dlatego po pomnożeniu siły przez zerową drogę praca mechaniczna wynosi **$W = 0\ \text{J}$**.
 3. **Niesienie plecaka poziomo ze stałą prędkością**: siła Twojej ręki skierowana jest **pionowo w górę** (równoważy grawitację), a ruch odbywa się **poziomo** – czyli **prostopadle** do siły! Ani wysokość, ani prędkość plecaka się nie zmieniają ($\Delta E_p = 0$, $\Delta E_k = 0$), więc praca mechaniczna nad plecakiem wynosi **$W = 0\ \text{J}$**.
 
 **To dlaczego ręka i tak się męczy?!** Bo ludzki mięsień nie jest sztywnym stalowym hakiem. Aby utrzymać napięcie, miliony mikroskopijnych włókien mięśniowych nieustannie się kurczą i rozluźniają. Zużywają przy tym **energię chemiczną** z pożywienia i zamieniają ją niemal w całości w **ciepło** w Twoim ciele. Organizm zużywa więc energię (dlatego czujesz wysiłek i ciepło), ale żadna część tej energii nie zostaje przekazana plecakowi jako energia mechaniczna!
@@ -185,9 +189,22 @@ parts:
 
 Która z nich wykonała większą **pracę mechaniczną** przeciwko grawitacji? **Obie wykonały dokładnie taką samą pracę!** Podniosły tę samą masę na tę samą wysokość:
 
-$$
-W = \Delta E_p = mgh = 60\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 12\ \text{m} = 7200\ \text{J}
-$$
+```derivation
+title: 'Przykład – Praca wykonana podczas wchodzenia na czwarte piętro'
+intro: 'Obie osoby mają masę $m = 60\ \text{kg}$ i pokonują różnicę wysokości $h = 12\ \text{m}$ (przyjmujemy $g = 10\ \text{m/s}^2$).'
+steps:
+  - eq: 'W = \Delta E_p'
+    op: 'Wyrażamy przyrost energii potencjalnej wzorem $mgh$'
+    why: 'Praca mechaniczna $W$ (od ang. *work*) wykonana przeciwko grawitacji zamienia się w przyrost energii potencjalnej grawitacji $\Delta E_p$.'
+  - eq: 'W = m g h'
+    op: 'Podstawiamy dane liczbowe z jednostkami układu SI'
+    why: 'Masa $m = 60\ \text{kg}$, przyspieszenie ziemskie $g = 10\ \text{m/s}^2$, wysokość $h = 12\ \text{m}$.'
+  - eq: 'W = 60\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 12\ \text{m}'
+    op: 'Obliczamy iloczyn'
+    why: 'Jednostka $\text{kg} \cdot \frac{\text{m}}{\text{s}^2} \cdot \text{m}$ daje bezpośrednio dżule ($\text{J}$).'
+  - eq: 'W = 7200\ \text{J}'
+result: 'Obie osoby wykonały dokładnie taką samą pracę mechaniczną: $7200\ \text{J}$ ($7{,}2\ \text{kJ}$).'
+```
 
 Skąd więc ogromna różnica w zadyszce? Chodzi o **czas**, w jakim wykonano tę samą pracę – czyli o **tempo przekazywania energii**. W fizyce tę wielkość nazywamy **mocą** $P$.
 
@@ -197,18 +214,44 @@ title: Moc
 text: |
   **Moc** to iloraz wykonanej pracy (lub przekazanej energii) i czasu, w którym to nastąpiło:
 
-  $$P = \frac{W}{t} = \frac{\Delta E}{t}$$
+  $$
+  P = \frac{W}{t}
+  $$
+
+  Ponieważ praca jest równa zmianie energii ($W = \Delta E$), moc zapisujemy także jako:
+
+  $$
+  P = \frac{\Delta E}{t}
+  $$
 
   Podstawową jednostką mocy w układzie SI jest **wat** ($\text{W}$):
 
-  $$1\ \text{W} = 1\ \frac{\text{J}}{\text{s}}$$
+  $$
+  1\ \text{W} = 1\ \frac{\text{J}}{\text{s}}
+  $$
 
   Urządzenie o mocy $1\ \text{W}$ przekazuje $1$ dżul energii w każdej sekundzie.
 ```
 
-Policzmy moc obu osób na schodach:
-- Spokojne wejście ($30\ \text{s}$): $P_1 = \frac{7200\ \text{J}}{30\ \text{s}} = 240\ \text{W}$.
-- Sprint po schodach ($6\ \text{s}$): $P_2 = \frac{7200\ \text{J}}{6\ \text{s}} = 1200\ \text{W} = 1{,}2\ \text{kW}$.
+```derivation
+title: 'Przykład – Porównanie mocy obu osób na schodach'
+intro: 'Obie osoby wykonały tę samą pracę $W = 7200\ \text{J}$, ale pierwsza w czasie $t_1 = 30\ \text{s}$, a druga w czasie $t_2 = 6\ \text{s}$.'
+steps:
+  - label: 'Spokojne wejście ($t_1 = 30\ \text{s}$)'
+    eq: 'P_1 = \frac{7200\ \text{J}}{30\ \text{s}}'
+    op: 'Obliczamy iloraz pracy i czasu'
+    why: 'Moc $P$ (od ang. *power*) mówi, ile dżuli pracy przypada na każdą sekundę. Dżul dzielony przez sekundę daje wat ($1\ \text{W} = 1\ \text{J/s}$).'
+  - eq: 'P_1 = 240\ \text{W}'
+    op: 'Obliczamy moc przy sprincie po schodach ($t_2 = 6\ \text{s}$)'
+    why: 'Podstawiamy tę samą pracę $W = 7200\ \text{J}$, ale pięciokrotnie krótszy czas.'
+  - label: 'Sprint po schodach ($t_2 = 6\ \text{s}$)'
+    eq: 'P_2 = \frac{7200\ \text{J}}{6\ \text{s}}'
+    op: 'Obliczamy moc w watach i przeliczamy na kilowaty'
+    why: 'Ponieważ $1\ \text{kW} = 1000\ \text{W}$, wynik w watach dzielimy przez $1000$.'
+  - eq: 'P_2 = 1200\ \text{W}'
+    note: 'W kilowatach to $P_2 = 1{,}2\ \text{kW}$.'
+result: 'Biegnąca osoba osiągnęła moc $1200\ \text{W}$ ($1{,}2\ \text{kW}$), czyli **pięciokrotnie większą** niż osoba wchodząca spokojnie ($240\ \text{W}$).'
+```
 
 Biegnąca osoba osiągnęła **pięciokrotnie większą moc** – w każdej sekundzie jej mięśnie musiały dostarczyć pięć razy więcej dżuli energii!
 
@@ -235,21 +278,60 @@ text: 'Nazwa „koń mechaniczny” została wprowadzona przez Jamesa Watta w XV
 title: 'Zadanie 1: Praca przy przesuwaniu skrzyni'
 prompt: 'Przesuwając ciężką skrzynię po poziomej podłodze na odległość $s = 6\ \text{m}$, działasz stałą poziomą siłą $F = 150\ \text{N}$ zgodnie z kierunkiem ruchu. Oblicz wykonaną pracę mechaniczną. Jeśli cała operacja trwała $12\ \text{s}$, jaka była średnia moc?'
 hint: 'Najpierw policz pracę ze wzoru $W = F \cdot s$, a potem moc ze wzoru $P = \frac{W}{t}$.'
-answer: 'Praca mechaniczna: $W = 150\ \text{N} \cdot 6\ \text{m} = 900\ \text{J}$. Średnia moc: $P = \frac{900\ \text{J}}{12\ \text{s}} = 75\ \text{W}$.'
+steps:
+  - label: 'Krok 1 – Praca mechaniczna'
+    eq: 'W = F \cdot s'
+    op: 'Podstawiamy wartość siły i przebytej drogi'
+    why: 'Siła $F$ (od ang. *force*) jest stała i działa zgodnie z kierunkiem ruchu na drodze $s$, więc praca $W$ (od ang. *work*) jest ich iloczynem.'
+  - eq: 'W = 150\ \text{N} \cdot 6\ \text{m} = 900\ \text{J}'
+    op: 'Obliczamy średnią moc ze wzoru $P = \frac{W}{t}$'
+    why: 'Jednostka $\text{N} \cdot \text{m}$ to dżul ($\text{J}$). Moc $P$ (od ang. *power*) określa tempo wykonywania pracy w czasie $t$.'
+  - label: 'Krok 2 – Średnia moc'
+    eq: 'P = \frac{900\ \text{J}}{12\ \text{s}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Dżul podzielony przez sekundę daje bezpośrednio waty ($1\ \text{W} = 1\ \text{J/s}$).'
+  - eq: 'P = 75\ \text{W}'
+result: 'Wykonana praca mechaniczna wynosi $900\ \text{J}$, a średnia moc to $75\ \text{W}$.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Dźwig na placu budowy'
 prompt: 'Dźwig podnosi paletę cegieł o masie $m = 400\ \text{kg}$ ze stałą prędkością na wysokość $h = 15\ \text{m}$ (przyjmij $g = 10\ \text{m/s}^2$). a) Jaką pracę mechaniczną wykonuje dźwig? b) Ile czasu zajmie to podnoszenie, jeśli moc użyteczna silnika dźwigu wynosi $P = 6\ \text{kW}$?'
 hint: 'Zamień $6\ \text{kW}$ na waty ($6000\ \text{W}$). Ze wzoru $P = \frac{W}{t}$ wyznacz czas $t = \frac{W}{P}$.'
-answer: 'a) Praca równa się przyrostowi energii potencjalnej palety: $W = mgh = 400\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 15\ \text{m} = 60\ 000\ \text{J} = 60\ \text{kJ}$. b) Moc $P = 6\ \text{kW} = 6000\ \text{W}$, więc czas podnoszenia wynosi $t = \frac{W}{P} = \frac{60\ 000\ \text{J}}{6000\ \text{W}} = 10\ \text{s}$.'
+steps:
+  - label: 'Część a) – Praca mechaniczna dźwigu'
+    text: 'Przy podnoszeniu ze stałą prędkością cała praca zamienia się w przyrost energii potencjalnej palety ($W = \Delta E_p$):'
+    eq: 'W = m g h'
+    op: 'Podstawiamy dane liczbowe z jednostkami'
+    why: 'Ponieważ prędkość palety jest stała, energia kinetyczna się nie zmienia, a praca $W$ (od ang. *work*) równa się przyrostowi energii potencjalnej $E_p = mgh$.'
+  - eq: 'W = 400\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 15\ \text{m}'
+    op: 'Obliczamy iloczyn'
+    why: 'Jednostka $\text{kg} \cdot \frac{\text{m}}{\text{s}^2} \cdot \text{m}$ daje bezpośrednio dżule ($\text{J}$).'
+  - eq: 'W = 60\,000\ \text{J}'
+    note: 'W kilodżulach to $W = 60\ \text{kJ}$.'
+    op: 'W części b) zamieniamy moc na waty ($6\ \text{kW} = 6000\ \text{W}$) i wyznaczamy czas z $P = \frac{W}{t}$'
+    why: 'Aby jednostki się skróciły ($\text{J}$ z $\text{W} = \text{J/s}$), moc $P$ (od ang. *power*) wyrażamy w watach.'
+  - label: 'Część b) – Czas podnoszenia'
+    eq: 'P = \frac{W}{t}'
+    op: 'Mnożymy obie strony przez $t$ i dzielimy przez $P$'
+    why: 'Szukany czas $t$ (od ang. *time*) znajduje się w mianowniku, więc przekształcamy wzór, aby go wyizolować.'
+  - eq: 't = \frac{W}{P}'
+    op: 'Podstawiamy pracę $W = 60\,000\ \text{J}$ oraz moc $P = 6000\ \text{W}$'
+    why: 'Dżule w liczniku skracają się z dżulami w jednostce wata ($\text{J/s}$), dając wynik w sekundach ($\text{s}$).'
+  - eq: 't = \frac{60\,000\ \text{J}}{6000\ \text{W}} = 10\ \text{s}'
+result: 'a) Dźwig wykonuje pracę $60\ \text{kJ}$ ($60\,000\ \text{J}$). b) Podnoszenie palety zajmie $10\ \text{s}$.'
 ```
 
 ```reveal
 title: 'Doświadczenie domowe: Zmierz własną moc na schodach!'
 prompt: 'Jak w pięć minut wyznaczyć własną moc mechaniczną przy wejściu i wbiegnięciu na jedno piętro w bloku lub w szkole, używając tylko wagi, linijki i stopera w telefonie?'
 hint: 'Zmierz wysokość jednego stopnia i pomnóż przez liczbę stopni, aby uzyskać całkowitą wysokość $h$ piętra.'
-answer: '1. Sprawdź swoją masę $m$ (w kilogramach). 2. Zmierz linijką wysokość jednego stopnia (zwykle $16\text{–}18\ \text{cm}$) i pomnóż przez liczbę stopni między piętrami, by otrzymać całkowitą wysokość $h$ w metrach (zwykle ok. $3\ \text{m}$). 3. Oblicz pracę potrzebną na pokonanie piętra: $W = m \cdot 9{,}81 \cdot h$. 4. Zmierz stoperem czas spokojnego wejścia $t_1$ oraz bezpiecznego, szybkiego wbiegnięcia $t_2$. 5. Podziel $W$ przez $t_1$ i $t_2$, żeby porównać swoją moc spacerową z mocą sprintu w watach (i podziel przez $735{,}5$, by sprawdzić, ile to koni mechanicznych!).'
+answer: |
+  1. Sprawdź swoją masę $m$ (w kilogramach).
+  2. Zmierz linijką wysokość jednego stopnia (zwykle $16\text{–}18\ \text{cm}$) i pomnóż przez liczbę stopni między piętrami, by otrzymać całkowitą wysokość $h$ w metrach (zwykle ok. $3\ \text{m}$).
+  3. Oblicz pracę potrzebną na pokonanie piętra ze wzoru $W = m \cdot 9{,}81 \cdot h$.
+  4. Zmierz stoperem czas spokojnego wejścia $t_1$ oraz bezpiecznego, szybkiego wbiegnięcia $t_2$.
+  5. Podziel $W$ przez $t_1$ i $t_2$, żeby porównać swoją moc spacerową z mocą sprintu w watach (a po podzieleniu przez $735{,}5$ sprawdzisz, ile to koni mechanicznych!).
 ```
 
 ```flashcards
@@ -258,9 +340,9 @@ cards:
   - { front: 'Wzór na pracę mechaniczną (siła zgodna z ruchem)', back: '$W = F \cdot s$' }
   - { front: 'Związek pracy ze zmianą energii', back: '$W = \Delta E$' }
   - { front: 'Jednostka pracy i energii', back: 'Dżul: $1\ \text{J} = 1\ \text{N} \cdot \text{m}$' }
-  - { front: 'Wzór na moc', back: '$P = \frac{W}{t} = \frac{\Delta E}{t}$' }
+  - { front: 'Wzór na moc', back: '$P = \frac{W}{t}$ (równoważnie $P = \frac{\Delta E}{t}$)' }
   - { front: 'Jednostka mocy', back: 'Wat: $1\ \text{W} = 1\ \frac{\text{J}}{\text{s}}$ ($1\ \text{kW} = 1000\ \text{W}$)' }
-  - { front: 'Koń mechaniczny w watach', back: '$1\ \text{KM} \approx 735{,}5\ \text{W} \approx 0{,}74\ \text{kW}$' }
+  - { front: 'Koń mechaniczny w watach', back: '$1\ \text{KM} \approx 735{,}5\ \text{W}$ (czyli ok. $0{,}74\ \text{kW}$)' }
 ```
 
 ## Sprawdź się
@@ -293,7 +375,7 @@ questions:
       - text: '$200\ \text{kJ}$'
         correct: true
       - text: '$20\ \text{J}$'
-        feedback: 'Pamiętaj, że $2\ \text{kW} = 2000\ \text{W}$ i $\Delta E = P \cdot t = 2000\ \text{W} \cdot 100\ \text{s} = 200\ 000\ \text{J} = 200\ \text{kJ}$.'
+        feedback: 'Najpierw zamień moc na waty ($2\ \text{kW} = 2000\ \text{W}$), a potem pomnóż przez $100\ \text{s}$ – otrzymasz $200\,000\ \text{J}$, czyli $200\ \text{kJ}$.'
       - text: '$200\ \text{J}$'
         feedback: 'Brakuje przedrostka „kilo” – $2\ \text{kW}$ to $2000\ \text{W}$, a nie $2\ \text{W}$!'
       - text: '$0{,}02\ \text{kJ}$'
@@ -325,5 +407,5 @@ questions:
 - **Praca mechaniczna** $W = F \cdot s$ (dla siły zgodnej z ruchem) jest fizycznym sposobem przekazywania energii układowi ($W = \Delta E$). Jej jednostką jest **dżul** ($\text{J}$).
 - Gdy ciało nie przemieszcza się ($s = 0$) lub gdy siła jest prostopadła do ruchu (np. niesienie plecaka poziomo ze stałą prędkością), praca mechaniczna wynosi $0\ \text{J}$ – mimo że mięśnie zamieniają energię chemiczną w ciepło.
 - Siła skierowana przeciwnie do ruchu (np. tarcie) wykonuje **pracę ujemną**, odbierając ciału energię mechaniczną.
-- **Moc** $P = \frac{W}{t} = \frac{\Delta E}{t}$ określa tempo wykonywania pracy (przekazywania energii). Jej jednostką jest **wat** ($1\ \text{W} = 1\ \text{J/s}$), a w technice używa się też kilowatów ($1\ \text{kW} = 1000\ \text{W}$) oraz koni mechanicznych ($1\ \text{KM} \approx 735{,}5\ \text{W}$).
+- **Moc** $P = \frac{W}{t}$ (równoważnie $P = \frac{\Delta E}{t}$) określa tempo wykonywania pracy (przekazywania energii). Jej jednostką jest **wat** ($1\ \text{W} = 1\ \text{J/s}$), a w technice używa się też kilowatów ($1\ \text{kW} = 1000\ \text{W}$) oraz koni mechanicznych ($1\ \text{KM} \approx 735{,}5\ \text{W}$).
 - Ta sama praca wykonana w krótszym czasie wymaga proporcjonalnie większej mocy.

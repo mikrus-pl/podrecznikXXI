@@ -167,7 +167,7 @@ pairs:
   - { left: '$\iff$', right: 'wtedy i tylko wtedy, gdy (działa w obie strony)' }
   - { left: '$\in$', right: 'należy do zbioru' }
   - { left: '$\mathbb{R} \setminus \{0\}$', right: 'wszystkie liczby rzeczywiste oprócz zera' }
-  - { left: '$|x|$', right: 'odległość liczby $x$ od zera na osi liczbowej' }
+  - { left: '$\lvert x \rvert$', right: 'odległość liczby $x$ od zera na osi liczbowej' }
   - { left: '$\langle 1; 4)$', right: 'liczby od $1$ włącznie do $4$ bez czwórki' }
 ```
 
@@ -182,9 +182,30 @@ cards:
 
 ```reveal
 title: 'Zadanie: Przetłumacz i sprawdź'
-prompt: 'Przetłumacz na zwykły język polski zapis: $x \in (-\infty; 0) \cup \langle 4; 7\rangle$ i sprawdź, czy należą do niego liczby $-3$, $0$, $4$ oraz $7$.'
+prompt: |
+  Przetłumacz na zwykły język polski zapis:
+
+  $$
+  x \in (-\infty; 0) \cup \langle 4; 7\rangle
+  $$
+
+  Sprawdź, czy należą do niego liczby $-3$, $0$, $4$ oraz $7$.
 hint: 'Znak $\cup$ oznacza „albo” (wystarczy należeć do jednego z dwóch przedziałów). Zwróć uwagę na rodzaj nawiasów przy $0$, $4$ i $7$.'
-answer: 'Zapis oznacza: „liczba $x$ jest ostro mniejsza od zera **albo** leży między $4$ a $7$ włącznie z obiema granicami”. Sprawdzamy liczby: $-3$ **należy** (jest mniejsza od $0$); $0$ **nie należy** (przy zerze jest nawias okrągły); $4$ **należy** (nawias ostry); $7$ **należy** (nawias ostry).'
+steps:
+  - label: 'Krok 1 – Tłumaczenie zapisu na język polski'
+    eq: 'x < 0 \quad \text{lub} \quad 4 \le x \le 7'
+    note: 'Zapis oznacza: „liczba $x$ jest ostro mniejsza od zera **albo** leży między $4$ a $7$ włącznie z obiema granicami”.'
+    op: 'Sprawdzamy po kolei liczby $-3$, $0$, $4$ oraz $7$'
+    why: 'Znak sumy zbiorów $\cup$ oznacza „albo” – wystarczy, że liczba spełnia jeden z dwóch warunków.'
+  - label: 'Krok 2 – Sprawdzenie $-3$ oraz $0$'
+    eq: '-3 \in (-\infty; 0), \qquad 0 \notin (-\infty; 0)'
+    note: 'Liczba $-3$ **należy** (jest mniejsza od $0$), natomiast $0$ **nie należy**, bo przy zerze stoi nawias okrągły.'
+    op: 'Sprawdzamy krańce przedziału domkniętego $\langle 4; 7\rangle$'
+    why: 'Nawiasy ostre $\langle$ i $\rangle$ oznaczają, że obie granice należą do przedziału.'
+  - label: 'Krok 3 – Sprawdzenie $4$ oraz $7$'
+    eq: '4 \in \langle 4; 7\rangle, \qquad 7 \in \langle 4; 7\rangle'
+    note: 'Zarówno $4$, jak i $7$ **należą** do zbioru, ponieważ przy obu liczbach stoją nawiasy ostre.'
+result: 'Do podanego zbioru należą liczby $-3$, $4$ oraz $7$, natomiast liczba $0$ do niego nie należy.'
 ```
 
 ## Sprawdź się
@@ -214,12 +235,12 @@ questions:
         feedback: 'Przy $-1$ stoi nawias ostry $\langle$, więc $-1$ jak najbardziej należy do przedziału.'
       - text: '$2{,}99$'
         feedback: 'Liczba $2{,}99$ jest mniejsza od $3$ i większa od $-1$, więc należy do przedziału.'
-  - question: 'Ile wynosi $|-6| + |2|$?'
+  - question: 'Ile wynosi $\lvert -6 \rvert + \lvert 2 \rvert$?'
     options:
       - text: '$8$'
         correct: true
       - text: '$-4$'
-        feedback: 'Wartość bezwzględna mierzy odległość od zera: $|-6| = 6$ oraz $|2| = 2$, więc $6 + 2 = 8$.'
+        feedback: 'Wartość bezwzględna mierzy odległość od zera: $\lvert -6 \rvert = 6$ oraz $\lvert 2 \rvert = 2$, więc $6 + 2 = 8$.'
       - text: '$4$'
 ```
 
@@ -227,5 +248,5 @@ questions:
 
 - **Litery we wzorach** to zwykłe etykiety: zmienne ($x, y$) rezerwują miejsce na liczby, parametry ($a, b$) opisują konkretny przypadek, a indeksy dolne ($x_1, v_0$) numerują wielkości – nigdy nie są potęgami.
 - Zapis **$f(x)$** czytaj jako „wynik funkcji $f$ dla liczby $x$”, a nie mnożenie.
-- Każdy „dziwny znak” ($\neq, \le, \in, \iff, \Rightarrow, \forall, \exists, |x|, \langle a; b)$) to po prostu skrót jednego krótkiego zwrotu po polsku.
+- Każdy „dziwny znak” ($\neq, \le, \in, \iff, \Rightarrow, \forall, \exists, \lvert x \rvert, \langle a; b)$) to po prostu skrót jednego krótkiego zwrotu po polsku.
 - Możesz teraz spokojnie przejść do właściwych tematów klasy I: [Potęgi i pierwiastki](/lekcja/pp2027-lo-1-matematyka-podstawowy/potegi-i-pierwiastki), [Logarytm](/lekcja/pp2027-lo-1-matematyka-podstawowy/logarytm) lub [Funkcja i jej wykres](/lekcja/pp2027-lo-1-matematyka-podstawowy/funkcja-i-jej-wykres) – a w razie potrzeby zawsze tu wrócić!

@@ -28,13 +28,25 @@ text: 'Obowiązkowo załóż **okulary ochronne, fartuch i rękawice nitrylowe**
 Dlaczego nie można strącić $\text{CuO}$ od razu w temperaturze pokojowej? Po zmieszaniu roztworów soli miedzi(II) i wodorotlenku sodu w wodzie powstaje najpierw nietrwały termicznie wodorotlenek miedzi(II), który dopiero po ogrzaniu traci wodę i przekształca się w czarny tlenek miedzi(II).
 
 1. **Etap 1 – reakcja strąceniowa w temperaturze pokojowej:**
-   $$\text{CuSO}_4 + 2\text{NaOH} \to \text{Cu(OH)}_2\downarrow + \text{Na}_2\text{SO}_4$$
+
+   $$
+   \text{CuSO}_4 + 2\text{NaOH} \to \text{Cu(OH)}_2\downarrow + \text{Na}_2\text{SO}_4
+   $$
+
    Zapis jonowy skrócony:
-   $$\text{Cu}^{2+} + 2\text{OH}^- \to \text{Cu(OH)}_2\downarrow$$
+
+   $$
+   \text{Cu}^{2+} + 2\text{OH}^- \to \text{Cu(OH)}_2\downarrow
+   $$
+
    **Obserwacja:** po połączeniu błękitnego roztworu $\text{CuSO}_4$ z bezbarwnym roztworem $\text{NaOH}$ natychmiast pojawia się obfity, **niebieski, galaretowaty osad** $\text{Cu(OH)}_2$.
 
 2. **Etap 2 – termiczny rozkład zawiesiny:**
-   $$\text{Cu(OH)}_2 \xrightarrow{T} \text{CuO}\downarrow + \text{H}_2\text{O}$$
+
+   $$
+   \text{Cu(OH)}_2 \xrightarrow{T} \text{CuO}\downarrow + \text{H}_2\text{O}
+   $$
+
    **Obserwacja:** podczas ostrożnego ogrzewania zawiesiny w temperaturze ok. 70–90 °C (bez gwałtownego wrzenia!) niebieski galaretowaty osad stopniowo ciemnieje i zamienia się w ciężki, **czarny, drobnoziarnisty osad** $\text{CuO}$. Dodatkowa korzyść praktyczna: czarny $\text{CuO}$ opada na dno znacznie szybciej i sączy się dużo sprawniej niż galaretowaty $\text{Cu(OH)}_2$!
 
 Łącząc oba etapy i pamiętając, że w słoiku odczynnikowym mamy niebieskie kryształy pentahydratu (soli pięciowodnej) $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$, zapisujemy **sumaryczny bilans syntezy**:
@@ -47,46 +59,86 @@ $$
 
 Zanim dotkniesz wagi, wykonaj kompletne obliczenia. Przyjmujemy szkolne masy atomowe z układu okresowego: $\text{Cu} = 63{,}5\ \text{u}$, $\text{S} = 32\ \text{u}$, $\text{O} = 16\ \text{u}$, $\text{H} = 1\ \text{u}$, $\text{Na} = 23\ \text{u}$.
 
-Masy cząsteczkowe reagentów:
-- $M(\text{CuO}) = 63{,}5\ \text{u} + 16\ \text{u} = 79{,}5\ \text{u}$
-- $M(\text{CuSO}_4) = 63{,}5\ \text{u} + 32\ \text{u} + 4 \cdot 16\ \text{u} = 159{,}5\ \text{u}$
-- $M(\text{CuSO}_4 \cdot 5\text{H}_2\text{O}) = 159{,}5\ \text{u} + 5 \cdot 18\ \text{u} = 249{,}5\ \text{u}$
-- $M(\text{NaOH}) = 23\ \text{u} + 16\ \text{u} + 1\ \text{u} = 40\ \text{u}$, zatem $2 \cdot M(\text{NaOH}) = 80\ \text{u}$
+```derivation
+title: 'Obliczenie mas cząsteczkowych reagentów'
+intro: 'Wyznaczamy masy wzorów wszystkich kluczowych substancji uczestniczących w bilansie syntezy $\text{CuO}$.'
+steps:
+  - label: 'Tlenek miedzi(II) ($\text{CuO}$)'
+    eq: 'M(\text{CuO}) = 63{,}5\ \text{u} + 16\ \text{u} = 79{,}5\ \text{u}'
+    op: 'Obliczamy masę bezwodnego siarczanu(VI) miedzi(II)'
+    why: 'Dla miedzi zachowujemy połówkę ($63{,}5\ \text{u}$). Znajomość masy bezwodnego $\text{CuSO}_4$ będzie potrzebna do obliczenia stężenia procentowego roztworu.'
+  - label: 'Bezwodny siarczan(VI) miedzi(II) ($\text{CuSO}_4$)'
+    eq: 'M(\text{CuSO}_4) = 63{,}5\ \text{u} + 32\ \text{u} + 4 \cdot 16\ \text{u} = 159{,}5\ \text{u}'
+    op: 'Dodajemy masę pięciu cząsteczek wody krystalizacyjnej ($5 \cdot 18\ \text{u}$)'
+    why: 'W słoiku odczynnikowym mamy pentahydrat $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ – kropka we wzorze oznacza dodanie masy pięciu cząsteczek wody.'
+  - label: 'Pentahydrat siarczanu(VI) miedzi(II) ($\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$)'
+    eq: 'M(\text{CuSO}_4 \cdot 5\text{H}_2\text{O}) = 159{,}5\ \text{u} + 5 \cdot 18\ \text{u} = 249{,}5\ \text{u}'
+    op: 'Obliczamy masę wodorotlenku sodu z uwzględnieniem współczynnika $2$'
+    why: 'W równaniu sumarycznym na jedną jednostkę $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ przypadają dokładnie dwie jednostki $\text{NaOH}$.'
+  - label: 'Wodorotlenek sodu ($2\text{NaOH}$)'
+    eq: 'M(\text{NaOH}) = 23\ \text{u} + 16\ \text{u} + 1\ \text{u} = 40\ \text{u}'
+    op: 'Mnożymy przez współczynnik stechiometryczny $2$'
+    why: 'W proporcji masowej zawsze wstawiamy iloczyn współczynnika z równania i masy wzoru.'
+  - eq: '2 \cdot M(\text{NaOH}) = 80\ \text{u}'
+result: 'Masy do proporcji stechiometrycznych: $M(\text{CuO}) = 79{,}5\ \text{u}$, $M(\text{CuSO}_4) = 159{,}5\ \text{u}$, $M(\text{CuSO}_4 \cdot 5\text{H}_2\text{O}) = 249{,}5\ \text{u}$ oraz $2 \cdot M(\text{NaOH}) = 80\ \text{u}$.'
+```
 
 ### 1. Masa hydratu CuSO₄·5H₂O i przygotowanie 10% roztworu
 
-Chcemy otrzymać dokładnie $m_{\text{teor}}(\text{CuO}) = 2{,}00\ \text{g}$. Z równania sumarycznego wynika proporcja masowa:
-- z $249{,}5\ \text{u}$ hydratu $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ powstaje $79{,}5\ \text{u}$ $\text{CuO}$,
-- z $x\ \text{g}$ hydratu $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ powstanie $2{,}00\ \text{g}$ $\text{CuO}$.
-
-$$
-x = \frac{249{,}5 \cdot 2{,}00\ \text{g}}{79{,}5} = \frac{499{,}0}{79{,}5}\ \text{g} \approx 6{,}28\ \text{g}\ \text{CuSO}_4 \cdot 5\text{H}_2\text{O}
-$$
-
-Ile bezwodnej soli $\text{CuSO}_4$ znajduje się w tych $6{,}28\ \text{g}$ kryształów?
-$$
-m(\text{CuSO}_4) = \frac{159{,}5 \cdot 2{,}00\ \text{g}}{79{,}5} \approx 4{,}01\ \text{g}
-$$
-Pozostałe $6{,}28\ \text{g} - 4{,}01\ \text{g} = 2{,}27\ \text{g}$ w kryształach to woda krystalizacyjna! Aby sporządzić $10\%$ roztwór (w przeliczeniu na sól bezwodną $\text{CuSO}_4$), całkowita masa roztworu wynosi:
-$$
-m_r(\text{CuSO}_4) = \frac{4{,}01\ \text{g} \cdot 100\%}{10\%} = 40{,}1\ \text{g}
-$$
-Ponieważ kryształy ważą $6{,}28\ \text{g}$ (i już wnoszą część wody), dolewamy:
-$$
-m_{\text{H}_2\text{O}} = 40{,}1\ \text{g} - 6{,}28\ \text{g} = 33{,}82\ \text{g} \approx 34\ \text{cm}^3\ \text{wody destylowanej}
-$$
+```derivation
+title: 'Obliczenie masy hydratu CuSO₄·5H₂O i ilości wody do 10% roztworu'
+intro: 'Chcemy otrzymać dokładnie $m_{\text{teor}}(\text{CuO}) = 2{,}00\ \text{g}$. Z równania sumarycznego $249{,}5\ \text{u}$ hydratu $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ daje $79{,}5\ \text{u}$ $\text{CuO}$.'
+steps:
+  - label: 'Krok 1 – Proporcja masowa dla hydratu'
+    text: 'Oznaczamy przez $x$ szukaną masę kryształów $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ odpowiadającą $2{,}00\ \text{g}$ produktu:'
+    eq: '\frac{x}{2{,}00\ \text{g}} = \frac{249{,}5\ \text{u}}{79{,}5\ \text{u}}'
+    op: 'Wyznaczamy $x$, mnożąc obie strony przez $2{,}00\ \text{g}$'
+    why: 'Stosunek mas w gramach jest taki sam jak stosunek mas wzorów w unitach. W masie $249{,}5\ \text{u}$ uwzględniono już pięć cząsteczek wody krystalizacyjnej.'
+  - eq: 'x = \frac{249{,}5 \cdot 2{,}00\ \text{g}}{79{,}5} = \frac{499{,}0}{79{,}5}\ \text{g}'
+    op: 'Dzielimy i zaokrąglamy do $3$ cyfr znaczących'
+    why: 'Masa docelowa $2{,}00\ \text{g}$ ma $3$ cyfry znaczące, a waga laboratoryjna mierzy z dokładnością $0{,}01\ \text{g}$.'
+  - eq: 'x \approx 6{,}28\ \text{g}\ \text{CuSO}_4 \cdot 5\text{H}_2\text{O}'
+    op: 'Obliczamy masę bezwodnego $\text{CuSO}_4$ zawartego w tych $6{,}28\ \text{g}$ kryształów'
+    why: 'Stężenie procentowe roztworu odnosimy do soli bezwodnej $\text{CuSO}_4$ ($159{,}5\ \text{u}$), dlatego musimy wyznaczyć jej udział w odważonym hydracie.'
+  - label: 'Krok 2 – Masa bezwodnego CuSO₄ w kryształach'
+    eq: 'm(\text{CuSO}_4) = \frac{159{,}5 \cdot 2{,}00\ \text{g}}{79{,}5} \approx 4{,}01\ \text{g}'
+    note: 'Pozostałe $6{,}28\ \text{g} - 4{,}01\ \text{g} = 2{,}27\ \text{g}$ w kryształach to woda krystalizacyjna.'
+    op: 'Wyznaczamy masę całego $10\%$ roztworu ze wzoru $m_r = \frac{m_s \cdot 100\%}{c_p}$'
+    why: 'Masa soli bezwodnej ($4{,}01\ \text{g}$) ma stanowić $10\%$ masy końcowego roztworu.'
+  - label: 'Krok 3 – Całkowita masa 10% roztworu i ilość dolewanej wody'
+    eq: 'm_r(\text{CuSO}_4) = \frac{4{,}01\ \text{g} \cdot 100\%}{10\%} = 40{,}1\ \text{g}'
+    op: 'Odejmujemy całą masę kryształów hydratu ($6{,}28\ \text{g}$)'
+    why: 'Kryształy wnoszą już $2{,}27\ \text{g}$ wody krystalizacyjnej – odjęcie pełnych $6{,}28\ \text{g}$ od masy roztworu daje dokładnie masę czystej wody, którą trzeba dolać.'
+  - eq: 'm_{\text{H}_2\text{O}} = 40{,}1\ \text{g} - 6{,}28\ \text{g} = 33{,}82\ \text{g}'
+    note: 'Przy gęstości wody ok. $1\ \text{g/cm}^3$ odmierzamy w przybliżeniu **$34\ \text{cm}^3$ wody destylowanej**.'
+result: 'Odważamy **$6{,}28\ \text{g}$ hydratu $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$** i rozpuszczamy go w ok. **$34\ \text{cm}^3$ wody destylowanej**, otrzymując $10\%$ roztwór $\text{CuSO}_4$.'
+```
 
 ### 2. Masa 10% roztworu NaOH z lekkim nadmiarem
 
-Najpierw obliczamy ilość stechiometryczną czystego $\text{NaOH}$ (pamiętając o współczynniku $2$ przed $\text{NaOH}$!):
-- $80\ \text{u}$ $\text{NaOH}$ odpowiada $79{,}5\ \text{u}$ $\text{CuO}$,
-- $y\ \text{g}$ $\text{NaOH}$ odpowiada $2{,}00\ \text{g}$ $\text{CuO}$.
-
-$$
-y = \frac{80 \cdot 2{,}00\ \text{g}}{79{,}5} = \frac{160{,}0}{79{,}5}\ \text{g} \approx 2{,}01\ \text{g}\ \text{NaOH}
-$$
-
-W przeliczeniu na $10\%$ roztwór $\text{NaOH}$ ilość dokładnie stechiometryczna to $20{,}1\ \text{g}$ roztworu. Aby substrat główny ($\text{CuSO}_4$) przereagował całkowicie, planujemy **ok. $24\%$ nadmiaru** taniego i łatwego do wypłukania $\text{NaOH}$ – przygotowujemy wygodne **$25{,}0\ \text{g}$ roztworu $10\%$ $\text{NaOH}$** (odważając $2{,}50\ \text{g}$ stałego $\text{NaOH}$ i rozpuszczając go w $22{,}5\ \text{g}$, czyli ok. $22{,}5\ \text{cm}^3$, wody destylowanej).
+```derivation
+title: 'Obliczenie masy 10% roztworu NaOH z lekkim nadmiarem'
+intro: 'Najpierw obliczamy ilość stechiometryczną czystego $\text{NaOH}$ (pamiętając o współczynniku $2$: $80\ \text{u}$ $\text{NaOH}$ odpowiada $79{,}5\ \text{u}$ $\text{CuO}$), a następnie przeliczamy ją na $10\%$ roztwór i dodajemy bezpieczny nadmiar.'
+steps:
+  - label: 'Krok 1 – Proporcja masowa dla czystego NaOH'
+    text: 'Oznaczamy przez $y$ masę czystego $\text{NaOH}$ potrzebną na $2{,}00\ \text{g}$ $\text{CuO}$:'
+    eq: '\frac{y}{2{,}00\ \text{g}} = \frac{80\ \text{u}}{79{,}5\ \text{u}}'
+    op: 'Wyznaczamy $y$, mnożąc obie strony przez $2{,}00\ \text{g}$'
+    why: 'Współczynnik $2$ przed $\text{NaOH}$ oznacza, że masa wodorotlenku sodu w proporcji wynosi $2 \cdot 40\ \text{u} = 80\ \text{u}$.'
+  - eq: 'y = \frac{80 \cdot 2{,}00\ \text{g}}{79{,}5} = \frac{160{,}0}{79{,}5}\ \text{g}'
+    op: 'Wykonujemy dzielenie i zaokrąglamy do $3$ cyfr znaczących'
+    why: 'Dostosowujemy wynik do dokładności danej masy docelowej ($2{,}00\ \text{g}$).'
+  - eq: 'y \approx 2{,}01\ \text{g}\ \text{NaOH}'
+    op: 'Przeliczamy masę czystego $\text{NaOH}$ na masę $10\%$ roztworu'
+    why: 'W pracowni korzystamy z $10\%$ roztworu $\text{NaOH}$, więc stosujemy wzór $m_r = \frac{m_s \cdot 100\%}{c_p}$.'
+  - label: 'Krok 2 – Masa 10% roztworu i zaplanowanie nadmiaru'
+    eq: 'm_r(\text{NaOH})_{\text{stech}} = \frac{2{,}01\ \text{g} \cdot 100\%}{10\%} = 20{,}1\ \text{g}'
+    op: 'Dodajemy ok. $24\%$ nadmiaru roztworu $\text{NaOH}$'
+    why: 'Lekki nadmiar taniego i łatwo wypłukiwalnego $\text{NaOH}$ gwarantuje całkowite przereagowanie jonów $\text{Cu}^{2+}$ z substratu głównego ($\text{CuSO}_4$).'
+  - eq: 'm_r(\text{NaOH}) = 25{,}0\ \text{g}'
+    note: 'Aby przygotować $25{,}0\ \text{g}$ roztworu $10\%$, odważamy $2{,}50\ \text{g}$ stałego $\text{NaOH}$ i rozpuszczamy w $22{,}5\ \text{g}$ (ok. $22{,}5\ \text{cm}^3$) wody destylowanej.'
+result: 'Przygotowujemy wygodne **$25{,}0\ \text{g}$ roztworu $10\%$ $\text{NaOH}$** (z ok. $24\%$ nadmiarem wobec stechiometrycznych $20{,}1\ \text{g}$).'
+```
 
 ```callout
 kind: zapamietaj
@@ -189,10 +241,25 @@ Sprawdź na realistycznym zestawie pomiarów, jak zapisać obliczenia końcowe w
 | **Masa rzeczywista otrzymanego $\text{CuO}$** | $m_{\text{rzecz}} = m_{\text{całk}} - m_{\text{sączka}}$ | **$1{,}82\ \text{g}$** |
 | Strata masy podczas syntezy | $\Delta m = m_{\text{teor}} - m_{\text{rzecz}}$ | $0{,}18\ \text{g}$ |
 
-Obliczenie wydajności procesu $W$:
-$$
-W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\% = \frac{1{,}82\ \text{g}}{2{,}00\ \text{g}} \cdot 100\% = 91{,}0\%
-$$
+```derivation
+title: 'Obliczenie masy rzeczywistej i wydajności syntezy CuO'
+intro: 'Korzystamy z wzorcowych pomiarów z powyższej tabeli: $m_{\text{teor}} = 2{,}00\ \text{g}$, $m_{\text{sączka}} = 0{,}64\ \text{g}$ oraz $m_{\text{całk}} = 2{,}46\ \text{g}$.'
+steps:
+  - label: 'Krok 1 – Masa rzeczywista produktu (odjęcie tary sączka)'
+    eq: 'm_{\text{rzecz}} = m_{\text{całk}} - m_{\text{sączka}}'
+    op: 'Podstawiamy zmierzone masy z dokładnością $0{,}01\ \text{g}$'
+    why: 'Na wadze leży produkt razem z papierem sączka. Pominięcie odjęcia tary sączka zawyżyłoby masę otrzymanego $\text{CuO}$.'
+  - eq: 'm_{\text{rzecz}} = 2{,}46\ \text{g} - 0{,}64\ \text{g} = 1{,}82\ \text{g}'
+    note: 'Strata masy względem wartości teoretycznej wynosi $\Delta m = 0{,}18\ \text{g}$ ($2{,}00\ \text{g} - 1{,}82\ \text{g}$).'
+    op: 'Zapisujemy wzór na wydajność procesu $W$'
+    why: 'Wydajność określa, jaki procent maksymalnej masy teoretycznej udało się wyizolować jako czysty, suchy produkt.'
+  - label: 'Krok 2 – Wydajność procesu'
+    eq: 'W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\%'
+    op: 'Podstawiamy $m_{\text{rzecz}} = 1{,}82\ \text{g}$ oraz $m_{\text{teor}} = 2{,}00\ \text{g}$'
+    why: 'Jednostki gramów skracają się w ułamku, a wynik otrzymujemy bezpośrednio w procentach.'
+  - eq: 'W = \frac{1{,}82\ \text{g}}{2{,}00\ \text{g}} \cdot 100\% = 91{,}0\%'
+result: 'Otrzymano **$1{,}82\ \text{g}$ tlenku miedzi(II)**, co odpowiada wydajności procesu **$W = 91{,}0\%$**.'
+```
 
 **Jak zinterpretować wynik $91{,}0\%$?** W warunkach szkolnej pracowni to bardzo dobry rezultat! Brakujące $0{,}18\ \text{g}$ ($9{,}0\%$) to typowe, nieuniknione straty mechaniczne: cienka warstwa drobinek $\text{CuO}$ przyległa do ścianek zlewki i bagietki podczas przenoszenia na sączek, a najdrobniejsze ziarna mogły przemknąć przy zlewaniu w trakcie dekantacji.
 
@@ -203,8 +270,17 @@ Tę samą zasadę otrzymywania związku jonowego można przećwiczyć także na 
 ### Karta alternatywna A: Gips dwuwodny CaSO₄·2H₂O przez strącanie
 
 - **Równanie reakcji:**
-  $$\text{CaCl}_2 + \text{Na}_2\text{SO}_4 + 2\text{H}_2\text{O} \to \text{CaSO}_4 \cdot 2\text{H}_2\text{O}\downarrow + 2\text{NaCl}$$
-  Zapis jonowy skrócony: $\text{Ca}^{2+} + \text{SO}_4^{2-} + 2\text{H}_2\text{O} \to \text{CaSO}_4 \cdot 2\text{H}_2\text{O}\downarrow$.
+
+  $$
+  \text{CaCl}_2 + \text{Na}_2\text{SO}_4 + 2\text{H}_2\text{O} \to \text{CaSO}_4 \cdot 2\text{H}_2\text{O}\downarrow + 2\text{NaCl}
+  $$
+
+  Zapis jonowy skrócony:
+
+  $$
+  \text{Ca}^{2+} + \text{SO}_4^{2-} + 2\text{H}_2\text{O} \to \text{CaSO}_4 \cdot 2\text{H}_2\text{O}\downarrow
+  $$
+
 - **Masy cząsteczkowe:** $M(\text{CaCl}_2) = 111\ \text{u}$, $M(\text{Na}_2\text{SO}_4) = 142\ \text{u}$, $M(\text{CaSO}_4 \cdot 2\text{H}_2\text{O}) = 172\ \text{u}$.
 - **Obserwacja i metoda izolacji:** wytrąca się biały, drobnokrystaliczny osad gipsu dwuwodnego, który oddziela się przez **sączenie na zważonym sączku**.
 - **Ważna specyfika laboratoryjna:** siarczan(VI) wapnia jest solą *trudno rozpuszczalną*, ale jego rozpuszczalność w wodzie wynosi ok. $0{,}2\ \text{g}$ na $100\ \text{g}$ wody (jest zauważalnie wyższa niż dla $\text{CuO}$ czy $\text{BaSO}_4$). Dlatego używa się bardziej stężonych roztworów, osad przemywa się bardzo małymi porcjami **zimnej** wody destylowanej (aby nie rozpuścić produktu!), a suszenie prowadzi się w umiarkowanej temperaturze (40–50 °C), by nie utracić wody krystalizacyjnej.
@@ -212,7 +288,11 @@ Tę samą zasadę otrzymywania związku jonowego można przećwiczyć także na 
 ### Karta alternatywna B: Cytrynian sodu przez zobojętnienie i krystalizację
 
 - **Równanie reakcji:**
-  $$\text{H}_3\text{C}_6\text{H}_5\text{O}_7 + 3\text{NaOH} \to \text{Na}_3\text{C}_6\text{H}_5\text{O}_7 + 3\text{H}_2\text{O}$$
+
+  $$
+  \text{H}_3\text{C}_6\text{H}_5\text{O}_7 + 3\text{NaOH} \to \text{Na}_3\text{C}_6\text{H}_5\text{O}_7 + 3\text{H}_2\text{O}
+  $$
+
   (w łagodniejszym wariancie można użyć wodorowęglanu sodu $\text{NaHCO}_3$ – wtedy obserwuje się dodatkowo burzliwe wydzielanie $\text{CO}_2$).
 - **Masy cząsteczkowe:** $M(\text{H}_3\text{C}_6\text{H}_5\text{O}_7) = 192\ \text{u}$, $3 \cdot M(\text{NaOH}) = 120\ \text{u}$, $M(\text{Na}_3\text{C}_6\text{H}_5\text{O}_7) = 258\ \text{u}$ (w praktyce z wody często krystalizuje jako hydrat dwuwodny $\text{Na}_3\text{C}_6\text{H}_5\text{O}_7 \cdot 2\text{H}_2\text{O}$ o masie $294\ \text{u}$).
 - **Obserwacja i metoda izolacji:** cytrynian sodu jest **bardzo dobrze rozpuszczalny w wodzie**, więc po zmieszaniu roztworów nie powstaje żaden osad! Tutaj **nie wolno dodawać dużego nadmiaru $\text{NaOH}$**, ponieważ zanieczyściłby kryształy – zobojętnienie prowadzi się dokładnie do odczynu lekko zasadowego/obojętnego pod kontrolą papierka wskaźnikowego lub pH-metru. Następnie produkt wydziela się przez **odparowanie części wody i krystalizację** podczas studzenia.
@@ -264,7 +344,18 @@ questions:
         feedback: '$6{,}28\ \text{g}$ hydratu pozwala otrzymać $2{,}00\ \text{g}$ $\text{CuO}$ – tutaj pytamy o połowę tej masy ($1{,}00\ \text{g}$).'
       - text: 'Ok. 1,00 g'
         feedback: 'Z proporcji masowej $249{,}5 : 79{,}5$ wynika, że hydratu potrzeba ponad trzy razy więcej niż masa powstającego $\text{CuO}$.'
-    explanation: 'Z proporcji $x = \frac{249{,}5 \cdot 1{,}00\ \text{g}}{79{,}5} \approx 3{,}14\ \text{g}$ uwodnionego siarczanu(VI) miedzi(II).'
+    explanation: |
+      Układamy proporcję masową dla $1{,}00\ \text{g}$ $\text{CuO}$:
+
+      $$
+      x = \frac{249{,}5 \cdot 1{,}00\ \text{g}}{79{,}5}
+      $$
+
+      $$
+      x \approx 3{,}14\ \text{g}
+      $$
+
+      Tyle uwodnionego siarczanu(VI) miedzi(II) potrzeba teoretycznie.
   - question: 'W opisywanej syntezie $\text{CuO}$ suchy sączek ważył $0{,}64\ \text{g}$, a sączek z wysuszonym osadem $2{,}46\ \text{g}$. Przy masie teoretycznej $2{,}00\ \text{g}$ wydajność wyniosła $91{,}0\%$. Co by się stało z wyliczoną wydajnością, gdyby zapomniano odjąć masę pustego sączka?'
     options:
       - text: 'Wyszłaby poprawna wydajność 91,0%.'

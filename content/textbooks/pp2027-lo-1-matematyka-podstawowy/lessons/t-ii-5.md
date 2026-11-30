@@ -103,13 +103,22 @@ $$
 Mnożenie przez liczbę ujemną działa jak lustrzane odbicie całej osi liczbowej wokół zera – to, co było bardziej na lewo, ląduje bardziej na prawo!
 
 ### Przykład z zapisem odpowiedzi jako przedziału
-Rozwiążmy nierówność $5 - 3x \le 17$:
-1. Odejmujemy $5$ od obu stron (dodawanie i odejmowanie nigdy nie zmienia znaku nierówności):
-   $$-3x \le 12$$
-2. Dzielimy obie strony przez **ujemną** liczbę $-3$, więc znak $\le$ odwraca się na $\ge$:
-   $$x \ge -4$$
-3. Zapisujemy zbiór rozwiązań w postaci przedziału:
-   $$x \in \langle -4; +\infty)$$
+
+```derivation
+title: 'Przykład – Rozwiązywanie nierówności 5 − 3x ≤ 17'
+steps:
+  - eq: '5 - 3x \le 17'
+    op: 'Odejmujemy $5$ od obu stron nierówności'
+    why: 'Przenosimy wyraz wolny na prawą stronę, aby po lewej zostało samo wyrażenie z niewiadomą $x$. Dodawanie i odejmowanie nigdy nie zmienia znaku nierówności.'
+  - eq: '-3x \le 12'
+    op: 'Dzielimy obie strony przez liczbę ujemną $-3$'
+    why: 'Dzielenie przez liczbę ujemną działa jak lustrzane odbicie osi liczbowej – znak $\le$ musi się odwrócić na $\ge$.'
+  - eq: 'x \ge -4'
+    op: 'Zapisujemy zbiór rozwiązań jako przedział liczbowy'
+    why: 'Znak $\ge$ oznacza, że kraniec $-4$ należy do zbioru (nawias ostry $\langle$), a zbiór biegnie bez końca w prawo.'
+  - eq: 'x \in \langle -4; +\infty)'
+result: 'Zbiorem rozwiązań nierówności $5 - 3x \le 17$ jest przedział **$\langle -4; +\infty)$**.'
+```
 
 ```callout
 kind: uwaga
@@ -130,15 +139,22 @@ Zanim bez zastanowienia zaczniesz liczyć deltę, spójrz przez dwie sekundy na 
 ### Dwa sprytne skróty dla równań niepełnych
 
 1. **Brak liczby wolnej ($ax^2 + bx = 0$): wyłącz $x$ przed nawias!**
-   Przykład: $3x^2 - 12x = 0$.
-   Wyłączamy wspólny czynnik $3x$:
-   $$
-   3x(x - 4) = 0
-   $$
-   Kiedy iloczyn dwóch liczb jest równy zero? Wtedy i tylko wtedy, gdy **przynajmniej jeden z czynników jest zerem**:
-   $$
-   3x = 0 \quad \text{lub} \quad x - 4 = 0 \qquad \Longrightarrow \qquad x = 0 \quad \text{lub} \quad x = 4
-   $$
+
+```derivation
+title: 'Przykład – Niepełne równanie kwadratowe 3x² − 12x = 0'
+steps:
+  - eq: '3x^2 - 12x = 0'
+    op: 'Wyłączamy wspólny czynnik $3x$ poza nawias'
+    why: 'Zamiana sumy na iloczyn pozwala natychmiast wyznaczyć wszystkie pierwiastki bez liczenia wyróżnika $\Delta$ i bez ryzyka zgubienia $x = 0$.'
+  - eq: '3x(x - 4) = 0'
+    op: 'Przyrównujemy każdy czynnik iloczynu do zera'
+    why: 'Iloczyn dwóch liczb jest równy zero wtedy i tylko wtedy, gdy przynajmniej jeden z czynników wynosi zero.'
+  - eq: '3x = 0 \quad \text{lub} \quad x - 4 = 0'
+    op: 'Rozwiązujemy oba proste równania liniowe'
+    why: 'Pierwsze dzielimy przez $3$, a w drugim dodajemy $4$ do obu stron.'
+  - eq: 'x = 0 \quad \text{lub} \quad x = 4'
+result: 'Równanie ma dwa rozwiązania: **$x = 0$** oraz **$x = 4$**.'
+```
 
 ```callout
 kind: uwaga
@@ -147,9 +163,38 @@ text: 'Jeśli w równaniu $3x^2 - 12x = 0$ podzielisz obie strony przez $x$, otr
 ```
 
 2. **Brak wyrazu z $x$ ($ax^2 + c = 0$): przenieś liczbę lub użyj wzoru $a^2 - b^2$!**
-   - Przykład A: $x^2 - 9 = 0 \iff (x - 3)(x + 3) = 0 \iff x = -3 \text{ lub } x = 3$.
-     (Można też zapisać $x^2 = 9$, ale pamiętaj o **obu** rozwiązaniach: $-3$ oraz $3$, bo $(-3)^2 = 9$!)
-   - Przykład B: $2x^2 + 8 = 0 \iff 2x^2 = -8 \iff x^2 = -4$. Kwadrat żadnej liczby rzeczywistej nie jest ujemny, więc to równanie **nie ma rozwiązań rzeczywistych** ($x \in \emptyset$).
+
+```derivation
+title: 'Przykład A – Równanie x² − 9 = 0 (różnica kwadratów)'
+steps:
+  - eq: 'x^2 - 9 = 0'
+    op: 'Rozkładamy lewą stronę ze wzoru na różnicę kwadratów $a^2 - b^2 = (a - b)(a + b)$'
+    why: 'Rozkład na czynniki od razu pokazuje oba rozwiązania i chroni przed zapomnieniem o pierwiastku ujemnym.'
+  - eq: '(x - 3)(x + 3) = 0'
+    op: 'Przyrównujemy każdy nawias do zera'
+    why: 'Iloczyn równa się zero, gdy którykolwiek z czynników jest zerem.'
+  - eq: 'x - 3 = 0 \quad \text{lub} \quad x + 3 = 0'
+    op: 'Wyznaczamy $x$ z obu równań'
+    why: 'Można też zapisać $x^2 = 9$, pamiętając o obu rozwiązaniach, ponieważ $(-3)^2 = 9$ oraz $3^2 = 9$.'
+  - eq: 'x = 3 \quad \text{lub} \quad x = -3'
+result: 'Rozwiązaniami równania są liczby **$x = -3$** oraz **$x = 3$**.'
+```
+
+```derivation
+title: 'Przykład B – Równanie 2x² + 8 = 0 (brak rozwiązań)'
+steps:
+  - eq: '2x^2 + 8 = 0'
+    op: 'Odejmujemy $8$ od obu stron równania'
+    why: 'Przenosimy wyraz wolny na prawą stronę, aby wyznaczyć $x^2$.'
+  - eq: '2x^2 = -8'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Chcemy otrzymać samo $x^2$ po lewej stronie.'
+  - eq: 'x^2 = -4'
+    op: 'Sprawdzamy znak prawej strony'
+    why: 'Kwadrat każdej liczby rzeczywistej jest nieujemny ($x^2 \ge 0$), więc nie może być równy liczbie ujemnej $-4$.'
+  - eq: 'x \in \emptyset'
+result: 'Równanie $2x^2 + 8 = 0$ **nie ma rozwiązań rzeczywistych**.'
+```
 
 ### Pełne równanie kwadratowe i wyróżnik Δ
 
@@ -225,19 +270,28 @@ Dlaczego $\Delta$ decyduje o liczbie rozwiązań? Ponieważ we wzorze na $x$ poj
 | $\Delta = 0$ | jedno rozwiązanie (podwójne) | $x_0 = \frac{-b}{2a}$ |
 | $\Delta < 0$ | brak rozwiązań rzeczywistych | $x \in \emptyset$ |
 
-```steps
-title: 'Przykład krok po kroku: rozwiąż równanie 2x² − 5x − 3 = 0'
+```derivation
+title: 'Przykład – Rozwiązywanie równania 2x² − 5x − 3 = 0 z wyróżnikiem Δ'
 steps:
-  - icon: 1️⃣
-    title: Wypisz współczynniki wraz ze znakami
-    text: 'Upewnij się, że po prawej stronie stoi zero. Odczytujemy: $a = 2$, $b = -5$, $c = -3$. Nie gub minusów przy $b$ i $c$!'
-  - icon: 2️⃣
-    title: Oblicz wyróżnik Δ = b² − 4ac
-    text: 'Podstaw liczby ujemne w nawiasach: $\Delta = (-5)^2 - 4 \cdot 2 \cdot (-3) = 25 - (-24) = 25 + 24 = 49$. Ponieważ $\Delta > 0$, równanie ma dwa rozwiązania, a $\sqrt{\Delta} = \sqrt{49} = 7$.'
-  - icon: 3️⃣
-    title: Podstaw do wzorów na x₁ i x₂
-    text: 'Uwaga: skoro $b = -5$, to $-b = -(-5) = +5$! Liczymy: $x_1 = \frac{5 - 7}{2 \cdot 2} = \frac{-2}{4} = -\frac{1}{2}$ oraz $x_2 = \frac{5 + 7}{4} = \frac{12}{4} = 3$.'
-done: Odpowiedź to x = −½ lub x = 3!
+  - label: 'Krok 1 – Odczytanie współczynników'
+    eq: '2x^2 - 5x - 3 = 0'
+    note: 'Po prawej stronie stoi zero, więc odczytujemy: $a = 2$, $b = -5$ oraz $c = -3$.'
+    op: 'Podstawiamy współczynniki do wzoru na wyróżnik $\Delta = b^2 - 4ac$'
+    why: 'Warto wstawić liczby ujemne w nawiasach, aby nie pomylić znaków przy $b^2$ i $-4ac$.'
+  - label: 'Krok 2 – Obliczenie wyróżnika $\Delta$'
+    eq: '\Delta = (-5)^2 - 4 \cdot 2 \cdot (-3)'
+    op: 'Obliczamy potęgę $(-5)^2 = 25$ oraz iloczyn $-4 \cdot 2 \cdot (-3) = +24$'
+    why: 'Dwa minusy w iloczynie $-4 \cdot 2 \cdot (-3)$ dają znak plus.'
+  - eq: '\Delta = 25 + 24 = 49'
+    note: 'Ponieważ $\Delta > 0$, równanie ma dwa rozwiązania, a $\sqrt{\Delta} = 7$.'
+    op: 'Podstawiamy dane do wzorów na pierwiastki $x_{1,2} = \frac{-b \pm \sqrt{\Delta}}{2a}$'
+    why: 'Skoro $b = -5$, to liczba przeciwna wynosi $-b = 5$, natomiast w mianowniku mamy $2a = 4$.'
+  - label: 'Krok 3 – Wyznaczenie obu pierwiastków'
+    eq: 'x_1 = \frac{5 - 7}{4} = -\frac{1}{2}'
+    op: 'Obliczamy drugi pierwiastek z plusem przed $\sqrt{\Delta}$'
+    why: 'Drugi wzór różni się jedynie znakiem przed pierwiastkiem z delty.'
+  - eq: 'x_2 = \frac{5 + 7}{4} = 3'
+result: 'Rozwiązaniami równania $2x^2 - 5x - 3 = 0$ są liczby **$x_1 = -\frac{1}{2}$** oraz **$x_2 = 3$**.'
 ```
 
 ## Układy dwóch równań liniowych
@@ -247,34 +301,79 @@ Układ dwóch równań z dwiema niewiadomymi $x$ i $y$ to po prostu dwa warunki,
 ### 1. Metoda podstawiania
 Wybieraj ją wtedy, gdy przy którejś niewiadomej stoi sam współczynnik $1$ albo $-1$ (łatwo ją wyznaczyć bez ułamków!).
 
-Rozwiążmy układ:
-$$
-\begin{cases}
-x + 2y = 7 \\
-3x - y = 7
-\end{cases}
-$$
-Z pierwszego równania wyznaczamy $x = 7 - 2y$ i wstawiamy w miejsce $x$ w drugim równaniu:
-$$
-3(7 - 2y) - y = 7 \implies 21 - 6y - y = 7 \implies -7y = -14 \implies y = 2
-$$
-Wracamy do wzoru na $x$: $x = 7 - 2 \cdot 2 = 3$. Rozwiązanie to para $(x, y) = (3, 2)$.
+```derivation
+title: 'Przykład – Układ równań metodą podstawiania'
+intro: |
+  Rozwiążmy układ:
+
+  $$
+  \begin{cases}
+  x + 2y = 7 \\
+  3x - y = 7
+  \end{cases}
+  $$
+steps:
+  - label: 'Krok 1 – Wyznaczenie jednej niewiadomej'
+    text: 'Z pierwszego równania wyznaczamy $x$, bo stoi przy nim współczynnik $1$:'
+    eq: 'x = 7 - 2y'
+    op: 'Podstawiamy wyrażenie $7 - 2y$ w miejsce $x$ w drugim równaniu'
+    why: 'W ten sposób eliminujemy zmienną $x$ i dostajemy jedno równanie tylko z niewiadomą $y$.'
+  - label: 'Krok 2 – Rozwiązanie równania z jedną niewiadomą'
+    eq: '3(7 - 2y) - y = 7'
+    op: 'Wymnażamy nawias po lewej stronie'
+    why: 'Mnożymy $3$ przez każdy składnik w nawiasie: $3 \cdot 7 = 21$ oraz $3 \cdot (-2y) = -6y$.'
+  - eq: '21 - 6y - y = 7'
+    op: 'Redukujemy wyrazy z $y$ i przenosimy $21$ na prawą stronę'
+    why: 'Grupujemy niewiadome po lewej stronie ($-6y - y = -7y$), a liczby po prawej ($7 - 21 = -14$).'
+  - eq: '-7y = -14'
+    op: 'Dzielimy obie strony przez $-7$'
+    why: 'Wyznaczamy wartość niewiadomej $y$.'
+  - eq: 'y = 2'
+    op: 'Wracamy do wzoru $x = 7 - 2y$ i podstawiamy $y = 2$'
+    why: 'Rozwiązaniem układu jest para liczb $(x, y)$, więc musimy jeszcze obliczyć $x$.'
+  - label: 'Krok 3 – Wyznaczenie drugiej niewiadomej'
+    eq: 'x = 7 - 2 \cdot 2 = 3'
+result: 'Rozwiązaniem układu jest para liczb **$(x, y) = (3, 2)$**.'
+```
 
 ### 2. Metoda przeciwnych współczynników
 Wybieraj ją wtedy, gdy przy jednej z niewiadomych łatwo uzyskać liczby przeciwne (np. $+2y$ i $-2y$). Po dodaniu równań stronami ta niewiadoma natychmiast znika!
 
-Rozwiążmy układ:
-$$
-\begin{cases}
-2x + 3y = 13 \\
-5x - 3y = 8
-\end{cases}
-$$
-Przy $y$ mamy już $+3y$ oraz $-3y$! Dodajemy oba równania stronami:
-$$
-(2x + 5x) + (3y - 3y) = 13 + 8 \implies 7x = 21 \implies x = 3
-$$
-Podstawiamy $x = 3$ do pierwszego równania: $2 \cdot 3 + 3y = 13 \implies 3y = 7 \implies y = \frac{7}{3}$. Gdyby przeciwne współczynniki nie były gotowe od razu, wystarczy pomnożyć jedno (lub oba) równania przez odpowiednią liczbę różną od zera.
+```derivation
+title: 'Przykład – Układ równań metodą przeciwnych współczynników'
+intro: |
+  Rozwiążmy układ:
+
+  $$
+  \begin{cases}
+  2x + 3y = 13 \\
+  5x - 3y = 8
+  \end{cases}
+  $$
+steps:
+  - label: 'Krok 1 – Dodanie równań stronami'
+    text: 'Przy niewiadomej $y$ mamy już przeciwne współczynniki $+3$ oraz $-3$, więc dodajemy oba równania stronami:'
+    eq: '(2x + 5x) + (3y - 3y) = 13 + 8'
+    op: 'Redukujemy wyrazy podobne'
+    why: 'Składniki $+3y$ i $-3y$ znoszą się do zera, dzięki czemu zostaje równanie z jedną niewiadomą $x$.'
+  - eq: '7x = 21'
+    op: 'Dzielimy obie strony przez $7$'
+    why: 'Wyznaczamy dokładną wartość niewiadomej $x$.'
+  - eq: 'x = 3'
+    op: 'Podstawiamy $x = 3$ do pierwszego równania $2x + 3y = 13$'
+    why: 'Znając jedną niewiadomą, bez trudu wyznaczamy drugą z dowolnego równania układu.'
+  - label: 'Krok 2 – Wyznaczenie drugiej niewiadomej'
+    eq: '2 \cdot 3 + 3y = 13'
+    op: 'Odejmujemy $6$ od obu stron równania'
+    why: 'Po lewej zostawiamy samo $3y$, a po prawej obliczamy $13 - 6 = 7$.'
+  - eq: '3y = 7'
+    op: 'Dzielimy obie strony przez $3$'
+    why: 'Otrzymujemy dokładny wynik w postaci ułamka zwykłego.'
+  - eq: 'y = \frac{7}{3}'
+result: 'Rozwiązaniem układu jest para liczb **$(x, y) = \left(3,\ \frac{7}{3}\right)$**.'
+```
+
+Gdyby przeciwne współczynniki nie były gotowe od razu, wystarczy pomnożyć jedno (lub oba) równania przez odpowiednią liczbę różną od zera.
 
 ### Trzy możliwe zakończenia układu równań
 
@@ -350,21 +449,95 @@ pairs:
 title: 'Zadanie 1: Nierówność liniowa z nawiasem'
 prompt: 'Rozwiąż nierówność $2(x - 3) \ge 5x + 3$ i zapisz zbiór rozwiązań w postaci przedziału.'
 hint: 'Najpierw wymnóż nawias po lewej stronie, potem zbierz $x$ po lewej, a liczby po prawej. Uważaj na znak liczby, przez którą dzielisz na końcu!'
-answer: 'Mnożymy nawias: $2x - 6 \ge 5x + 3$. Przenosimy $5x$ na lewo i $-6$ na prawo: $2x - 5x \ge 3 + 6$, czyli $-3x \ge 9$. Dzielimy obie strony przez ujemną liczbę $-3$, odwracając znak nierówności: $x \le -3$. W postaci przedziału: **$x \in (-\infty; -3\rangle$**.'
+steps:
+  - label: 'Krok 1 – Usunięcie nawiasu'
+    eq: '2(x - 3) \ge 5x + 3'
+    op: 'Wymnażamy nawias po lewej stronie'
+    why: 'Z prawa rozdzielności mnożymy $2$ przez $x$ i przez $-3$, aby móc przenieść wyrazy na właściwe strony.'
+  - eq: '2x - 6 \ge 5x + 3'
+    op: 'Przenosimy $5x$ na lewą stronę i $-6$ na prawą stronę'
+    why: 'Porządkujemy nierówność tak, aby wszystkie wyrazy z niewiadomą stały po lewej, a liczby po prawej (zmieniając znaki przenoszonych wyrazów).'
+  - label: 'Krok 2 – Redukcja i dzielenie przez liczbę ujemną'
+    eq: '2x - 5x \ge 3 + 6'
+    op: 'Redukujemy wyrazy podobne po obu stronach'
+    why: 'Upraszczamy wyrażenia: $2x - 5x = -3x$ oraz $3 + 6 = 9$.'
+  - eq: '-3x \ge 9'
+    op: 'Dzielimy obie strony przez liczbę ujemną $-3$'
+    why: 'Dzielenie nierówności przez liczbę ujemną zawsze odwraca znak nierówności z $\ge$ na $\le$.'
+  - eq: 'x \le -3'
+    op: 'Zapisujemy odpowiedź w postaci przedziału'
+    why: 'Znak $\le$ oznacza wszystkie liczby mniejsze od $-3$ oraz samą liczbę $-3$ (nawias domknięty $\rangle$).'
+  - label: 'Krok 3 – Zapis przedziałowy'
+    eq: 'x \in (-\infty; -3\rangle'
+result: 'Zbiorem rozwiązań nierówności jest przedział **$x \in (-\infty; -3\rangle$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Równanie kwadratowe o wymiarach rabaty ze wstępu'
 prompt: 'Rozwiąż równanie z zagadki ze wstępu: $x(x + 2) = 24$, pamiętając, że $x$ oznacza długość boku prostokąta w metrach.'
 hint: 'Wymnóż nawias, przenieś $24$ na lewą stronę, policz $\Delta$ i na końcu sprawdź, które z rozwiązań ma sens geometryczny!'
-answer: 'Otrzymujemy $x^2 + 2x - 24 = 0$, więc $a = 1, b = 2, c = -24$. Wyróżnik: $\Delta = 2^2 - 4 \cdot 1 \cdot (-24) = 4 + 96 = 100$, stąd $\sqrt{\Delta} = 10$. Liczymy pierwiastki: $x_1 = \frac{-2 - 10}{2} = -6$ oraz $x_2 = \frac{-2 + 10}{2} = 4$. Ponieważ długość boku musi być dodatnia ($x > 0$), odrzucamy $-6$. Rabata ma wymiary **$4\ \text{m}$ na $6\ \text{m}$** ($4 \cdot 6 = 24\ \text{m}^2$).'
+steps:
+  - label: 'Krok 1 – Sprowadzenie do postaci ogólnej'
+    eq: 'x(x + 2) = 24'
+    op: 'Wymnażamy nawias i przenosimy $24$ na lewą stronę'
+    why: 'Aby zastosować wzór na wyróżnik $\Delta$, po prawej stronie równania kwadratowego musi stać zero.'
+  - eq: 'x^2 + 2x - 24 = 0'
+    note: 'Współczynniki wynoszą $a = 1$, $b = 2$ oraz $c = -24$.'
+    op: 'Obliczamy wyróżnik $\Delta = b^2 - 4ac$'
+    why: 'Wyróżnik rozstrzyga o liczbie pierwiastków i daje wartość $\sqrt{\Delta}$ potrzebną we wzorach na $x_1, x_2$.'
+  - label: 'Krok 2 – Wyróżnik i pierwiastki'
+    eq: '\Delta = 2^2 - 4 \cdot 1 \cdot (-24) = 4 + 96 = 100'
+    note: 'Ponieważ $\Delta > 0$, równanie ma dwa rozwiązania, a $\sqrt{\Delta} = 10$.'
+    op: 'Podstawiamy do wzorów $x_{1,2} = \frac{-b \pm \sqrt{\Delta}}{2a}$'
+    why: 'Obliczamy oba pierwiastki algebraiczne, a dopiero potem sprawdzamy warunek geometryczny.'
+  - eq: 'x_1 = \frac{-2 - 10}{2} = -6'
+    op: 'Obliczamy drugi pierwiastek'
+    why: 'Bierzemy znak plus przed $\sqrt{\Delta}$.'
+  - eq: 'x_2 = \frac{-2 + 10}{2} = 4'
+    op: 'Sprawdzamy sens geometryczny wyników ($x > 0$)'
+    why: 'Długość boku rabaty musi być dodatnia, więc odrzucamy $x_1 = -6$. Drugi bok ma długość $4 + 2 = 6\ \text{m}$.'
+result: 'Rabata ma wymiary **$4\ \text{m}$ na $6\ \text{m}$** (sprawdzenie: $4 \cdot 6 = 24\ \text{m}^2$).'
 ```
 
 ```reveal
 title: 'Zadanie 3: Ceny biletów w kinie (układ równań)'
 prompt: 'Rozwiąż zagadkę kinową ze wstępu: za $2$ bilety normalne ($x$) i $3$ ulgowe ($y$) zapłacono $104\ \text{zł}$, a za $1$ normalny i $2$ ulgowe $60\ \text{zł}$. Oblicz cenę każdego biletu.'
-hint: 'Zapisz układ $\begin{cases} 2x + 3y = 104 \\ x + 2y = 60 \end{cases}$ i użyj metody podstawiania (wyznacz $x$ z drugiego równania) albo pomnóż drugie równanie przez $-2$.'
-answer: 'Z drugiego równania mamy $x = 60 - 2y$. Wstawiamy do pierwszego: $2(60 - 2y) + 3y = 104 \implies 120 - 4y + 3y = 104 \implies -y = -16 \implies y = 16$. Wówczas $x = 60 - 2 \cdot 16 = 28$. Bilet normalny kosztuje **$28\ \text{zł}$**, a bilet ulgowy **$16\ \text{zł}$**. Szybkie sprawdzenie: $2 \cdot 28 + 3 \cdot 16 = 56 + 48 = 104\ \text{zł}$ – zgadza się!'
+hint: |
+  Zapisz układ:
+
+  $$
+  \begin{cases}
+  2x + 3y = 104 \\
+  x + 2y = 60
+  \end{cases}
+  $$
+
+  i użyj metody podstawiania (wyznacz $x$ z drugiego równania) albo pomnóż drugie równanie przez $-2$.
+steps:
+  - label: 'Krok 1 – Zapisanie układu równań'
+    eq: '\begin{cases} 2x + 3y = 104 \\ x + 2y = 60 \end{cases}'
+    op: 'Z drugiego równania wyznaczamy $x$'
+    why: 'Przy niewiadomej $x$ w drugim równaniu stoi współczynnik $1$, więc wyznaczymy ją bez żadnych ułamków.'
+  - eq: 'x = 60 - 2y'
+    op: 'Podstawiamy $x = 60 - 2y$ do pierwszego równania'
+    why: 'Wyeliminujemy $x$ i otrzymamy pojedyncze równanie z niewiadomą $y$.'
+  - label: 'Krok 2 – Wyznaczenie ceny biletu ulgowego ($y$)'
+    eq: '2(60 - 2y) + 3y = 104'
+    op: 'Wymnażamy nawias po lewej stronie'
+    why: 'Mnożymy $2$ przez $60$ i przez $-2y$.'
+  - eq: '120 - 4y + 3y = 104'
+    op: 'Redukujemy wyrazy z $y$ i odejmujemy $120$ od obu stron'
+    why: 'Po lewej dostajemy $-y$, a po prawej $104 - 120 = -16$.'
+  - eq: '-y = -16'
+    op: 'Mnożymy obie strony przez $-1$'
+    why: 'Zmieniamy znak po obu stronach, aby odczytać dodatnią wartość $y$.'
+  - eq: 'y = 16'
+    op: 'Obliczamy $x$ ze wzoru $x = 60 - 2y$'
+    why: 'Mając cenę biletu ulgowego, wracamy do wyznaczonego wcześniej wzoru na cenę biletu normalnego.'
+  - label: 'Krok 3 – Wyznaczenie ceny biletu normalnego ($x$)'
+    eq: 'x = 60 - 2 \cdot 16 = 28'
+    note: 'Szybkie sprawdzenie: dwa bilety normalne kosztują $56\ \text{zł}$, a trzy ulgowe $48\ \text{zł}$, czyli razem $56 + 48 = 104\ \text{zł}$ – zgadza się.'
+result: 'Bilet normalny kosztuje **$28\ \text{zł}$**, a bilet ulgowy **$16\ \text{zł}$**.'
 ```
 
 ## Sprawdź się
@@ -389,7 +562,7 @@ questions:
       - text: 'Tylko $x = 5$'
         feedback: 'Nie dziel równania przez $x$! Po wyłączeniu $2x(x - 5) = 0$ widać też rozwiązanie $x = 0$.'
       - text: '$x = -5$ lub $x = 5$'
-        feedback: 'Dla $x = -5$ mamy $2 \cdot 25 - 10 \cdot (-5) = 50 + 50 = 100 \neq 0$.'
+        feedback: 'Dla $x = -5$ lewa strona daje $50 + 50 = 100$, a nie $0$.'
       - text: 'Brak rozwiązań.'
         feedback: 'Równanie $ax^2 + bx = 0$ zawsze ma co najmniej jedno rozwiązanie równe $0$.'
   - question: 'Ile rozwiązań rzeczywistych ma równanie $x^2 - 4x + 5 = 0$?'
@@ -397,15 +570,15 @@ questions:
       - text: 'Zero (brak rozwiązań rzeczywistych).'
         correct: true
       - text: 'Jedno rozwiązanie.'
-        feedback: 'Policz wyróżnik: $\Delta = (-4)^2 - 4 \cdot 1 \cdot 5 = 16 - 20 = -4 < 0$. Ujemna delta oznacza brak rozwiązań w $\mathbb{R}$.'
+        feedback: 'Wyróżnik wynosi $\Delta = 16 - 20$, czyli $-4$. Ponieważ $\Delta < 0$, równanie nie ma rozwiązań w $\mathbb{R}$.'
       - text: 'Dwa rozwiązania.'
-        feedback: 'Zwróć uwagę na znak plus przy piątce: $\Delta = 16 - 20 = -4 < 0$, więc nie można wyciągnąć pierwiastka.'
+        feedback: 'Zwróć uwagę na znak plus przy piątce: otrzymujemy $\Delta = -4$, więc wyróżnik jest ujemny i nie można z niego wyciągnąć pierwiastka.'
   - question: 'Ile wynosi wyróżnik $\Delta$ równania $3x^2 - 2x - 1 = 0$?'
     options:
       - text: '$16$'
         correct: true
       - text: '$-8$'
-        feedback: 'Uważaj na minus przy $c = -1$: $\Delta = (-2)^2 - 4 \cdot 3 \cdot (-1) = 4 - (-12) = 4 + 12 = 16$.'
+        feedback: 'Uważaj na minus przy $c = -1$: mamy $(-2)^2 = 4$ oraz $-4 \cdot 3 \cdot (-1) = +12$, więc razem $\Delta = 16$.'
       - text: '$-16$'
         feedback: 'Kwadrat liczby $-2$ to $+4$, a $-4 \cdot 3 \cdot (-1) = +12$. Suma to $16$.'
   - question: 'Podczas rozwiązywania układu dwóch równań liniowych wszystkie niewiadome się skróciły i otrzymano równość $0 = 9$. Co to oznacza?'

@@ -102,7 +102,22 @@ title: Wyznaczanie siły wypadkowej w trzech sytuacjach
 steps:
   - icon: ➡️
     title: 'Krok 1: Jedna prosta, ten sam zwrot'
-    text: 'Gdy dwie osoby pchają zepsute auto w tę samą stronę siłami $F_1 = 200\text{ N}$ i $F_2 = 150\text{ N}$, wektory „współpracują”. Dodajemy ich wartości: $F_{\text{w}} = F_1 + F_2 = 350\text{ N}$. Kierunek i zwrot są takie same jak u obu sił.'
+    text: |
+      Gdy dwie osoby pchają zepsute auto w tę samą stronę siłami $F_1 = 200\text{ N}$ i $F_2 = 150\text{ N}$, wektory „współpracują”. Dodajemy ich wartości:
+
+      $$
+      F_{\text{w}} = F_1 + F_2
+      $$
+
+      $$
+      F_{\text{w}} = 200\text{ N} + 150\text{ N}
+      $$
+
+      $$
+      F_{\text{w}} = 350\text{ N}
+      $$
+
+      Kierunek i zwrot są takie same jak u obu sił.
   - icon: ⚖️
     title: 'Krok 2: Jedna prosta, przeciwne zwroty'
     text: 'Gdy siły ciągną w przeciwne strony (jak w przeciąganiu liny), częściowo się znoszą. Odejmujemy mniejszą wartość od większej: $F_{\text{w}} = \lvert F_1 - F_2 \rvert$, a zwrot wypadkowej jest zgodny ze zwrotem **silniejszej** siły. Jeśli $F_1 = F_2$, to $F_{\text{w}} = 0\text{ N}$ – mówimy, że **siły się równoważą**.'
@@ -134,22 +149,27 @@ Spójrz na oba sposoby składania wektorów na prostym schemacie:
 
 ### Przykład rozwiązany: Dwa holowniki w porcie
 
-Dwa holowniki ciągną ciężką barkę za pomocą lin ustawionych do siebie pod kątem prostym ($90^\circ$). Pierwszy holownik ciągnie dokładnie na wschód siłą $F_1 = 3\,000\text{ N}$, a drugi dokładnie na północ siłą $F_2 = 4\,000\text{ N}$. Wyznacz wartość siły wypadkowej działającej na barkę.
-
-**Rozwiązanie krok po kroku:**
-1. Ponieważ wektory $\vec{F}_1$ i $\vec{F}_2$ są do siebie prostopadłe, zbudowany na nich równoległobok jest **prostokątem**.
-2. Siła wypadkowa $\vec{F}_{\text{w}}$ jest przekątną tego prostokąta, czyli przeciwprostokątną trójkąta prostokątnego o przyprostokątnych $F_1$ i $F_2$.
-3. Z twierdzenia Pitagorasa obliczamy wartość siły wypadkowej:
-
-$$
-F_{\text{w}} = \sqrt{F_1^2 + F_2^2}
-$$
-
-$$
-F_{\text{w}} = \sqrt{(3\,000\text{ N})^2 + (4\,000\text{ N})^2} = \sqrt{9\,000\,000\text{ N}^2 + 16\,000\,000\text{ N}^2} = \sqrt{25\,000\,000\text{ N}^2} = 5\,000\text{ N}
-$$
-
-**Odpowiedź:** Na barkę działa siła wypadkowa o wartości $5\,000\text{ N}$, skierowana w stronę północno-wschodnią (nieco bliżej północy niż wschodu, bo holownik północny ciągnie mocniej).
+```derivation
+title: 'Przykład rozwiązany – Dwa holowniki w porcie'
+intro: 'Dwa holowniki ciągną ciężką barkę za pomocą lin ustawionych do siebie pod kątem prostym ($90^\circ$). Pierwszy ciągnie dokładnie na wschód siłą $F_1 = 3\,000\text{ N}$, a drugi dokładnie na północ siłą $F_2 = 4\,000\text{ N}$. Wyznaczamy wartość siły wypadkowej $F_{\text{w}}$ działającej na barkę.'
+steps:
+  - label: 'Krok 1 – Zapisujemy wzór dla sił prostopadłych'
+    text: 'Ponieważ wektory $\vec{F}_1$ i $\vec{F}_2$ są prostopadłe, zbudowany na nich równoległobok jest **prostokątem**. Siła wypadkowa $\vec{F}_{\text{w}}$ jest jego przekątną, czyli przeciwprostokątną trójkąta prostokątnego o przyprostokątnych $F_1$ i $F_2$:'
+    eq: 'F_{\text{w}} = \sqrt{F_1^2 + F_2^2}'
+    op: 'Podstawiamy dane liczbowe z jednostkami'
+    why: 'Symbol $F$ pochodzi od ang. *force* (siła), a indeks $\text{w}$ oznacza wypadkową (ang. *net force*). Wstawiamy $F_1 = 3\,000\text{ N}$ i $F_2 = 4\,000\text{ N}$ wraz z niutonami ($\text{N}$) pod kwadrat, aby zweryfikować poprawność jednostki wyniku.'
+  - eq: 'F_{\text{w}} = \sqrt{(3\,000\text{ N})^2 + (4\,000\text{ N})^2}'
+    op: 'Podnosimy obie wartości sił do kwadratu'
+    why: 'Zgodnie z kolejnością działań najpierw potęgujemy liczby i jednostki: $(3\,000\text{ N})^2 = 9\,000\,000\text{ N}^2$ oraz $(4\,000\text{ N})^2 = 16\,000\,000\text{ N}^2$. Pod pierwiastkiem nie wolno „opuszczać” kwadratów ani dodawać $3\,000 + 4\,000$ przed podniesieniem do potęgi.'
+  - eq: 'F_{\text{w}} = \sqrt{9\,000\,000\text{ N}^2 + 16\,000\,000\text{ N}^2}'
+    op: 'Dodajemy wyrażenia pod pierwiastkiem'
+    why: 'Oba składniki mają tę samą jednostkę $\text{N}^2$, więc możemy je zsumować: $9\,000\,000 + 16\,000\,000 = 25\,000\,000$.'
+  - eq: 'F_{\text{w}} = \sqrt{25\,000\,000\text{ N}^2}'
+    op: 'Wyciągamy pierwiastek kwadratowy z liczby i jednostki'
+    why: 'Ponieważ $5\,000^2 = 25\,000\,000$, a $\sqrt{\text{N}^2} = \text{N}$ (wartość siły jest nieujemna), otrzymujemy wynik w niutonach.'
+  - eq: 'F_{\text{w}} = 5\,000\text{ N}'
+result: 'Na barkę działa siła wypadkowa o wartości $F_{\text{w}} = 5\,000\text{ N}$, skierowana w stronę północno-wschodnią (nieco bliżej północy niż wschodu, bo holownik północny ciągnie mocniej).'
+```
 
 Zwróć uwagę na bardzo ważny wniosek matematyczny: dwie siły o wartościach $3\,000\text{ N}$ i $4\,000\text{ N}$ nigdy nie dadzą wypadkowej większej niż $7\,000\text{ N}$ (ten sam zwrot, kąt $0^\circ$) ani mniejszej niż $1\,000\text{ N}$ (przeciwne zwroty, kąt $180^\circ$). Dlaczego? W regule trójkąta długość trzeciego boku zawsze musi mieścić się między różnicą a sumą długości dwóch pozostałych boków (nierówność trójkąta), więc dla każdego kąta pośredniego wartość wypadkowej leży dokładnie pomiędzy tymi granicami!
 
@@ -177,14 +197,51 @@ text: 'Wiele osób sądzi, że skoro samolot pasażerski pędzi z prędkością 
 title: 'Zadanie 1: Przeciąganie liny'
 prompt: 'Podczas zawodów w przeciąganiu liny drużyna A ciągnie linę w lewo za pomocą dwóch zawodników działających siłami $F_1 = 320\text{ N}$ i $F_2 = 280\text{ N}$. Drużyna B ciągnie linę w prawo łączną siłą $F_3 = 550\text{ N}$. Oblicz wartość i określ zwrot siły wypadkowej działającej na linę.'
 hint: 'Najpierw zsumuj siły działające w tę samą stronę (w lewo), a potem odejmij od nich siłę skierowaną w przeciwną stronę (w prawo).'
-answer: 'Łączna siła drużyny A skierowana w lewo wynosi $F_{\text{A}} = 320\text{ N} + 280\text{ N} = 600\text{ N}$. Drużyna B ciągnie w prawo siłą $F_{\text{B}} = 550\text{ N}$. Ponieważ te dwie siły mają przeciwne zwroty, wartość wypadkowej wynosi $F_{\text{w}} = 600\text{ N} - 550\text{ N} = 50\text{ N}$, a jej zwrot jest skierowany **w lewo** (w stronę silniejszej drużyny A).'
+steps:
+  - label: 'Krok 1 – Łączna siła drużyny A (ten sam zwrot)'
+    text: 'Dwóch zawodników drużyny A ciągnie linę w lewo, więc ich wektory sił mają ten sam kierunek i zwrot – dodajemy ich wartości:'
+    eq: 'F_{\text{A}} = F_1 + F_2'
+    op: 'Podstawiamy wartości sił z jednostkami'
+    why: 'Siły działające wzdłuż jednej prostej w tę samą stronę sumują się. Symbol $F$ pochodzi od ang. *force* (siła), a podstawową jednostką siły w układzie SI jest niuton ($\text{N}$).'
+  - eq: 'F_{\text{A}} = 320\text{ N} + 280\text{ N}'
+    op: 'Obliczamy łączną siłę drużyny A'
+    why: 'Dodajemy dwie wielkości wyrażone w tych samych jednostkach ($\text{N}$).'
+  - eq: 'F_{\text{A}} = 600\text{ N}'
+    note: 'Wektor $\vec{F}_{\text{A}}$ jest skierowany w lewo.'
+    op: 'Uwzględniamy przeciwną siłę drużyny B ($F_3 = 550\text{ N}$ w prawo)'
+    why: 'Wektory $\vec{F}_{\text{A}}$ i $\vec{F}_3$ leżą na jednej prostej, ale mają przeciwne zwroty, więc częściowo się znoszą – od większej wartości odejmujemy mniejszą.'
+  - label: 'Krok 2 – Siła wypadkowa obu drużyn'
+    eq: 'F_{\text{w}} = F_{\text{A}} - F_3'
+    op: 'Podstawiamy obliczoną siłę $F_{\text{A}}$ oraz siłę $F_3$'
+    why: 'Indeks $\text{w}$ w $F_{\text{w}}$ oznacza siłę wypadkową (ang. *net force*). Ponieważ $F_{\text{A}} > F_3$, zwrot wypadkowej będzie zgodny ze zwrotem silniejszej drużyny A.'
+  - eq: 'F_{\text{w}} = 600\text{ N} - 550\text{ N}'
+    op: 'Wykonujemy odejmowanie'
+    why: 'Wyznaczamy różnicę wartości przeciwnie skierowanych sił.'
+  - eq: 'F_{\text{w}} = 50\text{ N}'
+result: 'Siła wypadkowa działająca na linę ma wartość $F_{\text{w}} = 50\text{ N}$ i jest skierowana **w lewo** (w stronę silniejszej drużyny A).'
 ```
 
 ```reveal
 title: 'Zadanie 2: Dron na bocznym wietrze'
 prompt: 'Śmigła drona wytwarzają poziomą siłę ciągu $F_1 = 6\text{ N}$ skierowaną na północ. W tej samej chwili boczny podmuch wiatru pcha drona dokładnie na zachód siłą $F_2 = 8\text{ N}$. Oblicz wartość poziomej siły wypadkowej działającej na drona i określ jej przybliżony kierunek.'
 hint: 'Północ i zachód tworzą kąt prosty ($90^\circ$). Zastosuj regułę równoległoboku (prostokąta) i twierdzenie Pitagorasa.'
-answer: 'Siły są prostopadłe, więc wartość ich wypadkowej wynosi $F_{\text{w}} = \sqrt{F_1^2 + F_2^2} = \sqrt{(6\text{ N})^2 + (8\text{ N})^2} = \sqrt{36 + 64}\text{ N} = \sqrt{100}\text{ N} = 10\text{ N}$. Siła wypadkowa jest skierowana w kierunku północno-zachodnim (nieco bardziej na zachód niż na północ, bo wiatr działa silniej).'
+steps:
+  - label: 'Krok 1 – Wzór dla dwóch sił prostopadłych'
+    text: 'Kierunki północny i zachodni są do siebie prostopadłe ($90^\circ$), więc wartość siły wypadkowej wyznaczamy z twierdzenia Pitagorasa:'
+    eq: 'F_{\text{w}} = \sqrt{F_1^2 + F_2^2}'
+    op: 'Podstawiamy dane liczbowe z jednostkami'
+    why: 'Równoległobok zbudowany na wektorach prostopadłych jest prostokątem, a wypadkowa $\vec{F}_{\text{w}}$ (ang. *net force*) jest jego przekątną. Podstawiamy $F_1 = 6\text{ N}$ oraz $F_2 = 8\text{ N}$.'
+  - eq: 'F_{\text{w}} = \sqrt{(6\text{ N})^2 + (8\text{ N})^2}'
+    op: 'Podnosimy wartości sił do kwadratu'
+    why: 'Zgodnie z kolejnością działań najpierw podnosimy do kwadratu liczby oraz jednostki: $(6\text{ N})^2 = 36\text{ N}^2$ i $(8\text{ N})^2 = 64\text{ N}^2$.'
+  - eq: 'F_{\text{w}} = \sqrt{36\text{ N}^2 + 64\text{ N}^2}'
+    op: 'Dodajemy wyrażenia pod pierwiastkiem'
+    why: 'Sumujemy kwadraty obu prostopadłych składowych: $36 + 64 = 100$ w jednostce $\text{N}^2$.'
+  - eq: 'F_{\text{w}} = \sqrt{100\text{ N}^2}'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'Ponieważ $10^2 = 100$ i $\sqrt{\text{N}^2} = \text{N}$, otrzymujemy wartość wypadkowej w niutonach.'
+  - eq: 'F_{\text{w}} = 10\text{ N}'
+result: 'Pozioma siła wypadkowa działająca na drona ma wartość $F_{\text{w}} = 10\text{ N}$ i jest skierowana w kierunku północno-zachodnim (nieco bardziej na zachód niż na północ, bo wiatr działa silniej).'
 ```
 
 ```match
@@ -222,7 +279,28 @@ questions:
         feedback: '$7\text{ N}$ to wynik dla sił o przeciwnych zwrotach wzdłuż jednej prostej.'
       - text: '$60\text{ N}$'
         feedback: 'Wartości sił nie mnożymy przez siebie; dla kąta prostego stosujemy twierdzenie Pitagorasa.'
-    explanation: 'Z reguły równoległoboku dla kąta $90^\circ$ dostajemy prostokąt, więc $F_{\text{w}} = \sqrt{5^2 + 12^2}\text{ N} = \sqrt{25 + 144}\text{ N} = \sqrt{169}\text{ N} = 13\text{ N}$.'
+    explanation: |
+      Z reguły równoległoboku dla kąta $90^\circ$ dostajemy prostokąt, więc wartość wypadkowej obliczamy z twierdzenia Pitagorasa:
+
+      $$
+      F_{\text{w}} = \sqrt{(5\text{ N})^2 + (12\text{ N})^2}
+      $$
+
+      Podnosimy obie wartości do kwadratu i dodajemy je pod pierwiastkiem:
+
+      $$
+      F_{\text{w}} = \sqrt{25\text{ N}^2 + 144\text{ N}^2}
+      $$
+
+      $$
+      F_{\text{w}} = \sqrt{169\text{ N}^2}
+      $$
+
+      Po wyciągnięciu pierwiastka otrzymujemy końcowy wynik:
+
+      $$
+      F_{\text{w}} = 13\text{ N}
+      $$
   - question: 'Dwie siły o wartościach $6\text{ N}$ i $10\text{ N}$ mogą działać na ten sam klocek pod dowolnym kątem. Której wartości ich siła wypadkowa na pewno NIE może przyjąć?'
     options:
       - text: '$3\text{ N}$'

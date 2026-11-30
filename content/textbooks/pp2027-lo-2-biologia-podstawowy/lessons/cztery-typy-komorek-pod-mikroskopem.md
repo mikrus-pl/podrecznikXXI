@@ -25,25 +25,35 @@ Przeciętna bakteria ma średnicę około $1\text{–}2\,\mu\text{m}$ (mikrometr
 
 Tajemnica tkwi w prostej geometrii: w **stosunku powierzchni ($S$) do objętości ($V$)**.
 
-Komórka pobiera pokarm oraz tlen i wyrzuca odpady wyłącznie przez swoją **powierzchnię** (błonę komórkową). Natomiast to, ile pokarmu zużywa i ile odpadów produkuje, zależy od jej **objętości** (ilości cytoplazmy). Porównajmy dwa uproszczone modele komórek w kształcie sześcianu:
+Komórka pobiera pokarm oraz tlen i wyrzuca odpady wyłącznie przez swoją **powierzchnię** (błonę komórkową). Natomiast to, ile pokarmu zużywa i ile odpadów produkuje, zależy od jej **objętości** (ilości cytoplazmy).
 
-- **Mała komórka (model bakterii)** o boku $a = 1\,\mu\text{m}$:
-  - powierzchnia: $S = 6 \cdot a^2 = 6 \cdot 1^2 = 6\,\mu\text{m}^2$,
-  - objętość: $V = a^3 = 1^3 = 1\,\mu\text{m}^3$,
-  - stosunek powierzchni do objętości:
-
-$$
-\frac{S}{V} = \frac{6\,\mu\text{m}^2}{1\,\mu\text{m}^3} = 6\,\mu\text{m}^{-1}
-$$
-
-- **Duża komórka (model eukarionta)** o boku $10$ razy dłuższym, czyli $a = 10\,\mu\text{m}$:
-  - powierzchnia: $S = 6 \cdot 10^2 = 600\,\mu\text{m}^2$ (urosła $100$ razy),
-  - objętość: $V = 10^3 = 1\,000\,\mu\text{m}^3$ (urosła aż **$1\,000$ razy**!),
-  - stosunek powierzchni do objętości:
-
-$$
-\frac{S}{V} = \frac{600\,\mu\text{m}^2}{1\,000\,\mu\text{m}^3} = 0{,}6\,\mu\text{m}^{-1}
-$$
+```derivation
+title: 'Porównanie stosunku powierzchni do objętości (S/V)'
+intro: 'Porównajmy dwa uproszczone modele komórek w kształcie sześcianu: małą komórkę (model bakterii, $a_1 = 1\,\mu\text{m}$) oraz komórkę o boku $10$ razy dłuższym (model eukarionta, $a_2 = 10\,\mu\text{m}$).'
+steps:
+  - label: 'Krok 1 – Powierzchnia i objętość małej komórki ($a_1 = 1\,\mu\text{m}$)'
+    text: 'Dla sześcianu o krawędzi $a$ pole powierzchni wynosi $S = 6a^2$, a objętość $V = a^3$.'
+    eq: 'S_1 = 6 \cdot (1\,\mu\text{m})^2 = 6\,\mu\text{m}^2'
+    op: 'Obliczamy objętość małej komórki ze wzoru $V = a^3$'
+    why: 'Sześcian ma $6$ jednakowych kwadratowych ścian (stąd $S = 6a^2$), natomiast ilość cytoplazmy we wnętrzu komórki odpowiada jego objętości ($V = a^3$).'
+  - eq: 'V_1 = (1\,\mu\text{m})^3 = 1\,\mu\text{m}^3'
+    op: 'Dzielimy powierzchnię $S_1$ przez objętość $V_1$'
+    why: 'Stosunek $\frac{S}{V}$ pokazuje, ile powierzchni błony komórkowej („okien” do wymiany substancji) przypada na każdy $1\,\mu\text{m}^3$ cytoplazmy.'
+  - eq: '\frac{S_1}{V_1} = \frac{6\,\mu\text{m}^2}{1\,\mu\text{m}^3} = 6\,\mu\text{m}^{-1}'
+    op: 'Zwiększamy krawędź $10$-krotnie ($a_2 = 10\,\mu\text{m}$) i liczymy nową powierzchnię'
+    why: 'Porównujemy model bakterii z modelem komórki eukariotycznej o dziesięciokrotnie większym wymiarze liniowym.'
+  - label: 'Krok 2 – Powierzchnia i objętość dużej komórki ($a_2 = 10\,\mu\text{m}$)'
+    eq: 'S_2 = 6 \cdot (10\,\mu\text{m})^2 = 600\,\mu\text{m}^2'
+    note: 'Powierzchnia urosła $100$ razy.'
+    op: 'Obliczamy objętość dużej komórki ze wzoru $V = a^3$'
+    why: 'Powierzchnia rośnie jak kwadrat krawędzi ($10^2 = 100$), ale objętość rośnie znacznie szybciej – jak jej sześcian ($10^3 = 1\,000$).'
+  - eq: 'V_2 = (10\,\mu\text{m})^3 = 1\,000\,\mu\text{m}^3'
+    note: 'Objętość urosła aż $1\,000$ razy!'
+    op: 'Wyznaczamy stosunek $\frac{S}{V}$ dla dużej komórki'
+    why: 'Dzielimy nową powierzchnię wymiany substancji przez nową, tysiąckrotnie większą objętość cytoplazmy.'
+  - eq: '\frac{S_2}{V_2} = \frac{600\,\mu\text{m}^2}{1\,000\,\mu\text{m}^3} = 0{,}6\,\mu\text{m}^{-1}'
+result: 'Po $10$-krotnym zwiększeniu krawędzi stosunek $\frac{S}{V}$ spadł z $6\,\mu\text{m}^{-1}$ do $0{,}6\,\mu\text{m}^{-1}$, czyli dokładnie **$10$ razy**.'
+```
 
 Zobacz, co się właśnie stało! Gdy krawędź komórki rośnie $10$-krotnie, na każdy mikrometr sześcienny wnętrza przypada **$10$ razy mniej błony „załadunkowej”**, a droga, którą cząsteczka musi pokonać dyfuzją do środka komórki, wydłuża się $10$-krotnie!
 
@@ -60,12 +70,12 @@ text: '**Komórka prokariotyczna** (np. bakteryjna) nie ma wyodrębnionego jądr
 
 ### 1. Komórka bakteryjna – minimalistyczna maszyna wyścigowa
 
-- **Co widać pod mikroskopem świetlnym:** Nawet przy dużym powiększeniu ($400\times$–$1000\times$, często z olejkiem immersyjnym) bakterie wyglądają jak drobniutkie punkty (**ziarniaki**), krótkie pałeczki (**pałeczki, laseczki**) lub spiralne niteczki (**krętki, śrubowce**). **Nie zobaczysz** w nich jądra ani organelli.
+- **Co widać pod mikroskopem świetlnym:** Nawet przy dużym powiększeniu ($400\times\text{–}1\,000\times$, często z olejkiem immersyjnym) bakterie wyglądają jak drobniutkie punkty (**ziarniaki**), krótkie pałeczki (**pałeczki, laseczki**) lub spiralne niteczki (**krętki, śrubowce**). **Nie zobaczysz** w nich jądra ani organelli.
 - **Budowa pod powierzchnią:** Komórka bakteryjna ma błonę komórkową oraz (u niemal wszystkich gatunków) wytrzymałą **ścianę komórkową z mureiny (peptydoglikanu)**, często dodatkowo osłoniętą śluzową otoczką. Wewnątrz znajduje się obszar **nukleoidu** z kolistym chromosomem (genoforem), a często także drobne koliste cząsteczki DNA zwane **plazmidami** (często niosą geny oporności na antybiotyki!). Za syntezę białek odpowiadają mniejsze niż u eukariontów **rybosomy 70S**. Enzymy oddychania tlenowego leżą bezpośrednio w błonie komórkowej (oraz jej wpukleniach), zastępując brakujące mitochondria, a u sinic fotosyntezę prowadzą błony tylakoidów.
 
 ### 2. Komórka roślinna – słoneczna cegiełka pod ciśnieniem
 
-- **Co widać pod mikroskopem świetlnym:** Bardzo wyraźna już przy powiększeniu $100\times$–$400\times$. Komórki ściśle przylegają do siebie i mają **regularny, geometryczny kształt** (prostokąty, sześciokąty) wyznaczony przez grubą, sztywną **ścianę komórkową z celulozy**. W komórkach nadziemnych natychmiast rzucają się w oczy liczne zielone, soczewkowate ziarna – **chloroplasty**. Środek dojrzałej komórki wypełnia jedna **ogromna, przezroczysta centralna wakuola** (czasem zabarwiona na fioletowo lub czerwono, np. w skórce cebuli), która spycha jądro i cytoplazmę na sam brzeg, pod ścianę.
+- **Co widać pod mikroskopem świetlnym:** Bardzo wyraźna już przy powiększeniu $100\times\text{–}400\times$. Komórki ściśle przylegają do siebie i mają **regularny, geometryczny kształt** (prostokąty, sześciokąty) wyznaczony przez grubą, sztywną **ścianę komórkową z celulozy**. W komórkach nadziemnych natychmiast rzucają się w oczy liczne zielone, soczewkowate ziarna – **chloroplasty**. Środek dojrzałej komórki wypełnia jedna **ogromna, przezroczysta centralna wakuola** (czasem zabarwiona na fioletowo lub czerwono, np. w skórce cebuli), która spycha jądro i cytoplazmę na sam brzeg, pod ścianę.
 - **Budowa pod powierzchnią:** Ma wszystkie klasyczne organelle eukariotyczne (jądro, mitochondria, siateczkę śródplazmatyczną, aparat Golgiego, **rybosomy 80S** w cytoplazmie oraz 70S w mitochondriach i chloroplastach). Materiałem zapasowym jest **skrobia** odkładana w plastydach. Zamiast typowych lizosomów enzymy trawiące przechowuje wakuola.
 
 ### 3. Komórka grzybowa – niespodziewany kuzyn zwierząt
@@ -149,7 +159,31 @@ answer: 'To **komórka grzybowa** (np. komórka drożdży). Wykluczamy: (1) **ba
 title: 'Zadanie 2: Oblicz zmianę stosunku S/V dla sześcianu o boku 20 mikrometrów'
 prompt: 'Dla komórki sześciennej o boku $a = 2\,\mu\text{m}$ oblicz stosunek powierzchni do objętości ($S/V$), a następnie porównaj go z komórką o boku $a = 20\,\mu\text{m}$. Ile razy zmalał stosunek $S/V$ po dziesięciokrotnym zwiększeniu boku?'
 hint: 'Użyj wzorów $S = 6a^2$ oraz $V = a^3$. Zauważ, że ułamek $\frac{6a^2}{a^3}$ upraszcza się do $\frac{6}{a}$!'
-answer: 'Dla $a = 2\,\mu\text{m}$: $S = 6 \cdot 4 = 24\,\mu\text{m}^2$, $V = 8\,\mu\text{m}^3$, więc $\frac{S}{V} = \frac{24}{8} = 3\,\mu\text{m}^{-1}$. Dla $a = 20\,\mu\text{m}$: $S = 6 \cdot 400 = 2\,400\,\mu\text{m}^2$, $V = 8\,000\,\mu\text{m}^3$, więc $\frac{S}{V} = \frac{2\,400}{8\,000} = 0{,}3\,\mu\text{m}^{-1}$. Po $10$-krotnym zwiększeniu boku stosunek $S/V$ **zmalał dokładnie $10$ razy**. To dlatego duże komórki nie mogą polegać wyłącznie na biernej dyfuzji przez zewnętrzną błonę.'
+steps:
+  - label: 'Krok 1 – Powierzchnia i objętość komórki o boku $a_1 = 2\,\mu\text{m}$'
+    text: 'Korzystamy ze wzoru na pole powierzchni sześcianu $S = 6a^2$:'
+    eq: 'S_1 = 6 \cdot (2\,\mu\text{m})^2 = 24\,\mu\text{m}^2'
+    op: 'Obliczamy objętość mniejszej komórki ze wzoru $V = a^3$'
+    why: 'Pole powierzchni zależy od kwadratu krawędzi ($2^2 = 4$), a objętość od jej sześcianu ($2^3 = 8$).'
+  - eq: 'V_1 = (2\,\mu\text{m})^3 = 8\,\mu\text{m}^3'
+    op: 'Dzielimy pole powierzchni $S_1$ przez objętość $V_1$'
+    why: 'Wyznaczamy początkowy stosunek $\frac{S}{V}$, aby móc go porównać z większą komórką.'
+  - eq: '\frac{S_1}{V_1} = \frac{24\,\mu\text{m}^2}{8\,\mu\text{m}^3} = 3\,\mu\text{m}^{-1}'
+    op: 'Powtarzamy rachunek dla komórki o boku $a_2 = 20\,\mu\text{m}$'
+    why: 'Krawędź wzrosła $10$-krotnie (z $2\,\mu\text{m}$ do $20\,\mu\text{m}$), sprawdzamy wpływ tego wzrostu na $\frac{S}{V}$.'
+  - label: 'Krok 2 – Powierzchnia i objętość komórki o boku $a_2 = 20\,\mu\text{m}$'
+    eq: 'S_2 = 6 \cdot (20\,\mu\text{m})^2 = 2\,400\,\mu\text{m}^2'
+    op: 'Obliczamy objętość większej komórki'
+    why: 'Powierzchnia wzrosła $100$ razy (z $24$ do $2\,400\,\mu\text{m}^2$), lecz objętość wzrośnie aż $1\,000$ razy.'
+  - eq: 'V_2 = (20\,\mu\text{m})^3 = 8\,000\,\mu\text{m}^3'
+    op: 'Wyznaczamy stosunek $\frac{S}{V}$ dla większej komórki'
+    why: 'Dzielimy nową powierzchnię błony przez nową objętość cytoplazmy.'
+  - eq: '\frac{S_2}{V_2} = \frac{2\,400\,\mu\text{m}^2}{8\,000\,\mu\text{m}^3} = 0{,}3\,\mu\text{m}^{-1}'
+    op: 'Obliczamy iloraz obu stosunków'
+    why: 'Dzielenie wartości początkowej przez końcową daje krotność spadku – potwierdza to skrócony wzór $\frac{S}{V} = \frac{6}{a}$.'
+  - label: 'Krok 3 – Porównanie wyników'
+    eq: '\frac{3\,\mu\text{m}^{-1}}{0{,}3\,\mu\text{m}^{-1}} = 10'
+result: 'Po $10$-krotnym zwiększeniu boku stosunek $S/V$ **zmalał dokładnie $10$ razy** (z $3\,\mu\text{m}^{-1}$ do $0{,}3\,\mu\text{m}^{-1}$). To dlatego duże komórki nie mogą polegać wyłącznie na biernej dyfuzji przez zewnętrzną błonę.'
 ```
 
 ```match
@@ -171,7 +205,7 @@ questions:
       - text: 'Dzięki mikroskopijnym rozmiarom mają bardzo wysoki stosunek powierzchni do objętości ($S/V$), co zapewnia błyskawiczną wymianę substancji z otoczeniem i ekspresową dyfuzję wewnątrz komórki.'
         correct: true
       - text: 'Ponieważ mają znacznie większą objętość niż komórki zwierzęce, więc gromadzą więcej zapasów.'
-        feedback: 'Jest dokładnie odwrotnie – bakterie są 10–100 razy mniejsze od komórek eukariotycznych i właśnie mały rozmiar jest źródłem ich szybkiego tempa metabolizmu.'
+        feedback: 'Jest dokładnie odwrotnie – bakterie są $10\text{–}100$ razy mniejsze od komórek eukariotycznych i właśnie mały rozmiar jest źródłem ich szybkiego tempa metabolizmu.'
       - text: 'Ponieważ ich ściana z celulozy aktywnie pompuje gotowe białka ze środowiska.'
         feedback: 'Po pierwsze, ściana bakteryjna zbudowana jest z mureiny, a nie z celulozy; po drugie, białka powstają wewnątrz komórki na rybosomach 70S.'
     explanation: 'Wysoki stosunek powierzchni do objętości sprawia, że każda cząsteczka pokarmu trafia z błony w głąb komórki bakteryjnej w ułamku milisekundy, bez konieczności budowania skomplikowanej sieci wewnętrznych organelli.'

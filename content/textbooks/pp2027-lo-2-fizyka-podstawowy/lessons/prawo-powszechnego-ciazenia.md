@@ -106,29 +106,50 @@ text: 'Duże **$G$** ($6{,}67 \cdot 10^{-11}\ \frac{\text{N}\cdot\text{m}^2}{\te
 
 W szkole od dawna korzystasz ze wzoru na siłę ciężkości (siłę grawitacji przy powierzchni) $F_g = m \cdot g$. Skąd jednak bierze się to tajemnicze $g \approx 9{,}81\text{ m/s}^2$ i dlaczego ciężka kula stalowa nie spada w próżni szybciej niż lekkie piórko? Rozłóżmy to krok po kroku!
 
-```steps
-title: Wyprowadzenie przyspieszenia grawitacyjnego $g$
+```derivation
+title: 'Wyprowadzenie przyspieszenia grawitacyjnego g'
+intro: 'Rozważmy ciało o masie $m$ puszczone w próżni tuż przy powierzchni planety o masie $M$ i promieniu $R$.'
 steps:
-  - icon: 🌍
-    title: 'Siła grawitacji na powierzchni planety'
-    text: 'Rozważmy ciało o masie $m$ leżące tuż przy powierzchni planety o masie $M$ i promieniu $R$. Odległość ciała od środka planety wynosi $r = R$, więc planeta przyciąga je siłą $F_g = G \frac{M \cdot m}{R^2}$.'
-  - icon: 🚀
-    title: 'Druga zasada dynamiki Newtona'
-    text: 'Jeśli puścimy to ciało w próżni (bez oporu powietrza), jedyną działającą na nie siłą będzie siła grawitacji $F_g$. Zgodnie z II zasadą Newtona ($a = \frac{F}{m}$) nada ona ciału przyspieszenie swobodnego spadku $g = \frac{F_g}{m}$.'
-  - icon: ✂️
-    title: 'Masa ciała $m$ skraca się!'
-    text: 'Podstawiamy wzór na siłę grawitacji do II zasady dynamiki: $g = \frac{G \frac{M \cdot m}{R^2}}{m} = \frac{G \cdot M}{R^2}$. Masa spadającego ciała $m$ całkowicie zniknęła ze wzoru!'
-  - icon: 🪶
-    title: 'Głębokie dlaczego: równowaga przyciągania i bezwładności'
-    text: 'Kula do kręgli ma $1000\text{ razy}$ większą masę niż piórko, więc Ziemia ciągnie ją $1000\text{ razy}$ większą siłą. Ale ta sama masa oznacza też $1000\text{ razy}$ większą **bezwładność** (opór przed rozpędzeniem)! Większa siła i większa bezwładność znoszą się co do joty, dlatego w próżni oba ciała przyspieszają dokładnie tak samo.'
-done: Teraz rozumiem, skąd bierze się wzór na g!
+  - label: 'Krok 1 – Siła grawitacji na powierzchni planety'
+    text: 'Odległość ciała od środka planety wynosi $r = R$, więc planeta przyciąga je siłą:'
+    eq: 'F_g = G \frac{M \cdot m}{R^2}'
+    op: 'Zapisujemy II zasadę dynamiki Newtona dla swobodnego spadku'
+    why: 'W próżni (bez oporu powietrza) jedyną działającą siłą jest siła grawitacji $F_g$ (*gravitational force*, $\text{N}$). Nadaje ona ciału o masie $m$ (*mass*, $\text{kg}$) przyspieszenie swobodnego spadku $g$ (*gravity*, $\text{m/s}^2$).'
+  - label: 'Krok 2 – Druga zasada dynamiki Newtona'
+    eq: 'g = \frac{F_g}{m}'
+    op: 'Podstawiamy wyrażenie na $F_g$ z prawa powszechnego ciążenia'
+    why: 'Łączymy wzór na źródło siły ($F_g$) ze wzorem opisującym skutek tej siły (przyspieszenie $g$).'
+  - label: 'Krok 3 – Podstawienie i skrócenie masy ciała $m$'
+    eq: 'g = \frac{G \frac{M \cdot m}{R^2}}{m}'
+    op: 'Skracamy masę spadającego ciała $m$ w liczniku i mianowniku'
+    why: 'Kula do kręgli ma $1\,000\text{ razy}$ większą masę niż piórko, więc Ziemia ciągnie ją $1\,000\text{ razy}$ większą siłą. Ta sama masa daje jednak $1\,000\text{ razy}$ większą **bezwładność** (opór przed rozpędzeniem) – oba czynniki znoszą się dokładnie!'
+  - label: 'Krok 4 – Wzór na przyspieszenie grawitacyjne'
+    eq: 'g = \frac{G \cdot M}{R^2}'
+result: 'Masa spadającego ciała $m$ całkowicie zniknęła ze wzoru – dlatego w próżni ciężki młotek i lekkie piórko spadają z dokładnie takim samym przyspieszeniem!'
 ```
 
-Sprawdźmy nasz nowy wzór dla Ziemi! Masa Ziemi wynosi $M_Z \approx 5{,}97 \cdot 10^{24}\text{ kg}$, a jej średni promień $R_Z \approx 6{,}37 \cdot 10^6\text{ m}$ ($6370\text{ km}$):
+Sprawdźmy nasz nowy wzór dla Ziemi! Masa Ziemi wynosi $M_Z \approx 5{,}97 \cdot 10^{24}\text{ kg}$, a jej średni promień $R_Z \approx 6{,}37 \cdot 10^6\text{ m}$ ($6\,370\text{ km}$):
 
-$$
-g_Z = \frac{G \cdot M_Z}{R_Z^2} = \frac{6{,}67 \cdot 10^{-11} \cdot 5{,}97 \cdot 10^{24}}{(6{,}37 \cdot 10^6)^2} \approx \frac{3{,}982 \cdot 10^{14}}{4{,}058 \cdot 10^{13}} \approx 9{,}81\ \frac{\text{m}}{\text{s}^2}
-$$
+```derivation
+title: 'Sprawdzenie na liczbach – Przyspieszenie g przy powierzchni Ziemi'
+intro: 'Podstawmy stałą grawitacji $G \approx 6{,}67 \cdot 10^{-11}\ \frac{\text{N}\cdot\text{m}^2}{\text{kg}^2}$ oraz masę i promień Ziemi do wyprowadzonego wzoru.'
+steps:
+  - label: 'Krok 1 – Wzór ogólny dla Ziemi'
+    eq: 'g_Z = \frac{G \cdot M_Z}{R_Z^2}'
+    op: 'Podstawiamy wartości liczbowe $G$, $M_Z$ oraz $R_Z$'
+    why: 'Wszystkie wielkości wyrażamy w podstawowych jednostkach SI ($\text{kg}$, $\text{m}$, $\text{N}$), aby wynik wyszedł w $\text{m/s}^2$.'
+  - label: 'Krok 2 – Podstawienie danych'
+    eq: 'g_Z = \frac{6{,}67 \cdot 10^{-11} \cdot 5{,}97 \cdot 10^{24}}{(6{,}37 \cdot 10^6)^2}\ \frac{\text{m}}{\text{s}^2}'
+    op: 'Obliczamy osobno licznik oraz kwadrat promienia w mianowniku'
+    why: 'W liczniku dodajemy wykładniki ($10^{-11} \cdot 10^{24} = 10^{13}$, a $6{,}67 \cdot 5{,}97 \approx 39{,}82$, czyli $3{,}982 \cdot 10^1$), a w mianowniku podnosimy do kwadratu zarówno $6{,}37$, jak i $10^6$.'
+  - label: 'Krok 3 – Uproszczenie licznika i mianownika'
+    eq: 'g_Z \approx \frac{3{,}982 \cdot 10^{14}}{4{,}058 \cdot 10^{13}}\ \frac{\text{m}}{\text{s}^2}'
+    op: 'Dzielimy obie liczby ($10^{14} / 10^{13} = 10$)'
+    why: 'Iloraz $3{,}982 / 4{,}058$ wynosi ok. $0{,}981$, co po pomnożeniu przez $10$ daje znaną wartość przyspieszenia ziemskiego.'
+  - label: 'Krok 4 – Wynik'
+    eq: 'g_Z \approx 9{,}81\ \frac{\text{m}}{\text{s}^2}'
+result: 'Rachunek z prawa powszechnego ciążenia odtwarza dokładnie zmierzoną doświadczalnie wartość $g_Z \approx 9{,}81\text{ m/s}^2$!'
+```
 
 Dokładnie znana nam z doświadczeń wartość $9{,}81\text{ m/s}^2$! A w 1971 roku podczas misji **Apollo 15** na pozbawionym atmosfery Księżycu astronauta David Scott upuścił jednocześnie geologiczny młotek i piórko sokoła – oba przedmioty uderzyły w księżycowy pył w dokładnie tej samej ułamkowej części sekundy.
 
@@ -140,49 +161,117 @@ text: 'Izaak Newton znał wzór $g_Z = \frac{GM_Z}{R_Z^2}$, ale miał problem: n
 
 ## Przykłady rozwiązane krok po kroku
 
-### Przykład 1: Skalowanie bez kalkulatora!
-Dwa ciała przyciągają się siłą $F = 36\text{ N}$. Jak zmieni się ta siła, jeśli masę jednego z ciał zwiększymy $2\text{ razy}$, a odległość między ich środkami zwiększymy $3\text{ razy}$?
+```derivation
+title: 'Przykład 1: Skalowanie siły grawitacji bez kalkulatora'
+intro: 'Dwa ciała przyciągają się siłą $F = 36\text{ N}$. Jak zmieni się ta siła, jeśli masę jednego z ciał zwiększymy $2\text{ razy}$, a odległość między ich środkami zwiększymy $3\text{ razy}$?'
+steps:
+  - label: 'Krok 1 – Początkowa siła przyciągania'
+    text: 'Nie potrzebujemy ani wartości $G$, ani mas w kilogramach – patrzymy bezpośrednio na strukturę wzoru:'
+    eq: 'F = G \frac{M \cdot m}{r^2}'
+    op: 'Zastępujemy $M$ przez $2M$, a odległość $r$ przez $3r$'
+    why: 'Zwiększenie jednej masy $2\text{ razy}$ mnoży licznik przez $2$, natomiast zwiększenie odległości $r$ (*radius*) $3\text{ razy}$ trafia do nawiasu podniesionego do kwadratu w mianowniku.'
+  - label: 'Krok 2 – Zapis nowej siły $F''$'
+    eq: 'F'' = G \frac{(2M) \cdot m}{(3r)^2}'
+    op: 'Podnosimy $3r$ do kwadratu i wyciągamy czynnik liczbowy przed ułamek'
+    why: 'Kwadrat odległości rośnie aż $3^2 = 9\text{ razy}$, więc cała siła jest ułamkiem $\frac{2}{9}$ pierwotnej siły $F$.'
+  - label: 'Krok 3 – Związek między $F''$ a $F$'
+    eq: 'F'' = \frac{2}{9} \cdot F'
+    op: 'Podstawiamy znaną wartość $F = 36\text{ N}$'
+    why: 'Zamiast wyliczać nieznane masy, wykorzystujemy gotową wartość początkowej siły $F$ (*force*, $\text{N}$).'
+  - eq: 'F'' = \frac{2}{9} \cdot 36\text{ N}'
+    op: 'Skracamy $36$ przez $9$ i mnożymy przez $2$'
+    why: 'Iloraz $36 / 9$ daje $4$, a $2 \cdot 4 = 8$.'
+  - label: 'Krok 4 – Nowa wartość siły'
+    eq: 'F'' = 8\text{ N}'
+result: 'Siła przyciągania zmalała z $36\text{ N}$ do **$8\text{ N}$** – kwadrat odległości w mianowniku okazał się silniejszy niż podwojenie jednej z mas.'
+```
 
-Nie potrzebujemy tu ani wartości $G$, ani mas w kilogramach! Patrzymy bezpośrednio na strukturę wzoru $F = G\frac{M \cdot m}{r^2}$:
-
-- Licznik (iloczyn mas) rośnie $2\text{ razy}$.
-- Mianownik ($r^2$) rośnie $3^2 = 9\text{ razy}$.
-
-Nowa siła wynosi więc:
-
-$$
-F' = \frac{2}{3^2} \cdot F = \frac{2}{9} \cdot 36\text{ N} = 8\text{ N}
-$$
-
-Siła zmalała z $36\text{ N}$ do $8\text{ N}$!
-
-### Przykład 2: Dlaczego ludzie nie przyklejają się do siebie grawitacyjnie?
-Oblicz siłę przyciągania grawitacyjnego między dwiema osobami o masie $60\text{ kg}$ każda, stojącymi w odległości $r = 1\text{ m}$ od siebie (traktując je w uproszczeniu jak masy punktowe).
-
-$$
-F = G \frac{m_1 \cdot m_2}{r^2} = 6{,}67 \cdot 10^{-11}\ \frac{\text{N}\cdot\text{m}^2}{\text{kg}^2} \cdot \frac{60\text{ kg} \cdot 60\text{ kg}}{(1\text{ m})^2}
-$$
-
-$$
-F = 6{,}67 \cdot 10^{-11} \cdot 3600\text{ N} \approx 2{,}4 \cdot 10^{-7}\text{ N}
-$$
-
-To zaledwie $0{,}24$ milionowej części niutona – mniej więcej ciężar jednego mikroskopijnego ziarnka pyłku! Nic dziwnego, że na co dzień nie czujemy wzajemnego przyciągania ludzi ani mebli.
+```derivation
+title: 'Przykład 2: Dlaczego ludzie nie przyklejają się do siebie grawitacyjnie?'
+intro: 'Obliczmy siłę przyciągania grawitacyjnego między dwiema osobami o masie $60\text{ kg}$ każda ($m_1 = 60\text{ kg}$, $m_2 = 60\text{ kg}$), stojącymi w odległości $r = 1\text{ m}$ od siebie (traktując je w uproszczeniu jak masy punktowe).'
+steps:
+  - label: 'Krok 1 – Wzór prawa powszechnego ciążenia'
+    eq: 'F = G \frac{m_1 \cdot m_2}{r^2}'
+    op: 'Podstawiamy $G \approx 6{,}67 \cdot 10^{-11}\ \frac{\text{N}\cdot\text{m}^2}{\text{kg}^2}$, obie masy $60\text{ kg}$ oraz $r = 1\text{ m}$'
+    why: 'Wszystkie dane są już w jednostkach SI ($\text{kg}$ i $\text{m}$), więc $\text{kg}^2$ oraz $\text{m}^2$ skrócą się z jednostką stałej $G$, zostawiając niutony ($\text{N}$).'
+  - label: 'Krok 2 – Podstawienie danych z jednostkami'
+    eq: 'F = 6{,}67 \cdot 10^{-11}\ \frac{\text{N}\cdot\text{m}^2}{\text{kg}^2} \cdot \frac{60\text{ kg} \cdot 60\text{ kg}}{(1\text{ m})^2}'
+    op: 'Obliczamy iloczyn mas ($60 \cdot 60 = 3\,600$) i skracamy jednostki'
+    why: 'Mianownik wynosi $1\text{ m}^2$, więc pozostaje pomnożyć $6{,}67 \cdot 10^{-11}$ przez $3\,600$.'
+  - eq: 'F = 6{,}67 \cdot 10^{-11} \cdot 3\,600\text{ N}'
+    op: 'Wykonujemy mnożenie i zapisujemy wynik w notacji wykładniczej'
+    why: 'Zapis $3\,600 = 3{,}6 \cdot 10^3$ daje $6{,}67 \cdot 3{,}6 \approx 24{,}0$ oraz $10^{-11} \cdot 10^3 = 10^{-8}$, czyli $2{,}4 \cdot 10^{-7}$.'
+  - label: 'Krok 3 – Wynik'
+    eq: 'F \approx 2{,}4 \cdot 10^{-7}\text{ N}'
+result: 'Siła wynosi zaledwie **$2{,}4 \cdot 10^{-7}\text{ N}$** ($0{,}24$ milionowej części niutona) – mniej więcej ciężar jednego mikroskopijnego ziarnka pyłku! Nic dziwnego, że na co dzień nie czujemy wzajemnego przyciągania ludzi ani mebli.'
+```
 
 ## Zadania z rozwiązaniem
 
 ```reveal
 title: 'Zadanie 1: Grawitacja wysoko nad Ziemią'
-prompt: 'Ile wynosi przyspieszenie grawitacyjne $g_h$ na wysokości $h = R_Z$ nad powierzchnią Ziemi (czyli ok. $6370\text{ km}$ nad ziemią)? Przyjmij przy powierzchni $g_Z = 9{,}81\text{ m/s}^2$.'
-hint: 'Uwaga na pułapkę! Odległość $r$ zawsze mierzymy od **środka** planety. Jeśli wysokość nad powierzchnią to $h = R_Z$, to odległość od środka Ziemi wynosi $r = R_Z + h = 2R_Z$.'
-answer: 'Odległość od środka Ziemi wzrosła dwukrotnie: $r = R_Z + R_Z = 2R_Z$. Zgodnie z prawem odwrotnych kwadratów przyspieszenie grawitacyjne maleje $2^2 = 4\text{ razy}$: $g_h = \frac{GM_Z}{(2R_Z)^2} = \frac{1}{4} \cdot \frac{GM_Z}{R_Z^2} = \frac{g_Z}{4} = \frac{9{,}81\text{ m/s}^2}{4} \approx 2{,}45\text{ m/s}^2$.'
+prompt: 'Ile wynosi przyspieszenie grawitacyjne $g_h$ na wysokości $h = R_Z$ nad powierzchnią Ziemi (czyli ok. $6\,370\text{ km}$ nad ziemią)? Przyjmij przy powierzchni $g_Z = 9{,}81\text{ m/s}^2$.'
+hint: 'Uwaga na pułapkę! Odległość $r$ zawsze mierzymy od **środka** planety. Jeśli wysokość nad powierzchnią to $h = R_Z$, to odległość od środka Ziemi wynosi $r = R_Z + h$, czyli $2R_Z$.'
+steps:
+  - label: 'Krok 1 – Odległość od środka Ziemi'
+    eq: 'r = R_Z + h'
+    op: 'Podstawiamy wysokość $h = R_Z$'
+    why: 'Odległość $r$ (*radius*) w prawie ciążenia zawsze liczymy od środka planety, więc do promienia Ziemi $R_Z$ dodajemy wysokość $h$ (*height*) nad powierzchnią.'
+  - eq: 'r = R_Z + R_Z'
+    op: 'Dodajemy promienie'
+    why: 'Odległość od środka Ziemi okazuje się dokładnie dwukrotnie większa niż na powierzchni.'
+  - eq: 'r = 2 R_Z'
+    op: 'Wstawiamy $r = 2 R_Z$ do wzoru na przyspieszenie grawitacyjne $g_h = \frac{G M_Z}{r^2}$'
+    why: 'Przyspieszenie grawitacyjne $g$ (*gravity*, $\text{m/s}^2$) maleje odwrotnie proporcjonalnie do kwadratu odległości od środka planety.'
+  - label: 'Krok 2 – Zastosowanie prawa odwrotnych kwadratów'
+    eq: 'g_h = \frac{G M_Z}{(2 R_Z)^2}'
+    op: 'Podnosimy wyrażenie $2 R_Z$ w nawiasie do kwadratu'
+    why: 'Ważna pułapka: podnosimy do kwadratu również liczbę $2$, uzyskując $(2 R_Z)^2 = 4 R_Z^2$.'
+  - eq: 'g_h = \frac{1}{4} \cdot \frac{G M_Z}{R_Z^2}'
+    op: 'Rozpoznajemy w ułamku $\frac{G M_Z}{R_Z^2}$ przyspieszenie przy powierzchni $g_Z$'
+    why: 'Zamiast podstawiać ogromne liczby $G$, $M_Z$ i $R_Z$, korzystamy bezpośrednio ze znanej wartości $g_Z = 9{,}81\text{ m/s}^2$.'
+  - label: 'Krok 3 – Obliczenie wartości liczbowej'
+    eq: 'g_h = \frac{g_Z}{4}'
+    op: 'Podstawiamy $g_Z = 9{,}81\text{ m/s}^2$ i dzielimy przez $4$'
+    why: 'Dwukrotne oddalenie się od środka Ziemi zmniejsza przyspieszenie grawitacyjne dokładnie $4\text{ razy}$.'
+  - eq: 'g_h = \frac{9{,}81\text{ m/s}^2}{4}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Otrzymujemy przyspieszenie grawitacyjne na wysokości $h = R_Z$.'
+  - eq: 'g_h \approx 2{,}45\text{ m/s}^2'
+result: 'Na wysokości $h = R_Z$ nad powierzchnią Ziemi przyspieszenie grawitacyjne maleje $4\text{ razy}$ i wynosi około **$2{,}45\text{ m/s}^2$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Przyspieszenie i ciężar na Księżycu'
 prompt: 'Masa Księżyca wynosi $M_K \approx 7{,}35 \cdot 10^{22}\text{ kg}$, a jego promień $R_K \approx 1{,}74 \cdot 10^6\text{ m}$. Oblicz przyspieszenie grawitacyjne $g_K$ na powierzchni Księżyca, a następnie porównaj ciężar astronauty o masie $80\text{ kg}$ na Ziemi ($g_Z = 9{,}81\text{ m/s}^2$) i na Księżycu.'
 hint: 'Użyj wzoru $g_K = \frac{GM_K}{R_K^2}$, pilnując potęg dziesiątki przy podnoszeniu $R_K$ do kwadratu: $(1{,}74 \cdot 10^6)^2 = 1{,}74^2 \cdot 10^{12}$.'
-answer: 'Obliczamy $g_K = \frac{6{,}67 \cdot 10^{-11} \cdot 7{,}35 \cdot 10^{22}}{(1{,}74 \cdot 10^6)^2} = \frac{49{,}02 \cdot 10^{11}}{3{,}028 \cdot 10^{12}} \approx 1{,}62\text{ m/s}^2$ (około sześć razy mniej niż na Ziemi!). Masa astronauty nie zmienia się i wciąż wynosi $80\text{ kg}$, ale jego ciężar spada z $Q_Z = 80 \cdot 9{,}81 \approx 785\text{ N}$ na Ziemi do zaledwie $Q_K = 80 \cdot 1{,}62 \approx 130\text{ N}$ na Księżycu.'
+steps:
+  - label: 'Krok 1 – Przyspieszenie grawitacyjne na Księżycu'
+    eq: 'g_K = \frac{G M_K}{R_K^2}'
+    op: 'Podstawiamy $G = 6{,}67 \cdot 10^{-11}\ \frac{\text{N}\cdot\text{m}^2}{\text{kg}^2}$, $M_K = 7{,}35 \cdot 10^{22}\text{ kg}$ oraz $R_K = 1{,}74 \cdot 10^6\text{ m}$'
+    why: 'Wszystkie dane mamy w podstawowych jednostkach SI, więc po skróceniu jednostek wynik otrzymamy w $\text{m/s}^2$.'
+  - eq: 'g_K = \frac{6{,}67 \cdot 10^{-11} \cdot 7{,}35 \cdot 10^{22}}{(1{,}74 \cdot 10^6)^2}\ \frac{\text{m}}{\text{s}^2}'
+    op: 'Obliczamy osobno licznik oraz kwadrat promienia w mianowniku'
+    why: 'W liczniku $6{,}67 \cdot 7{,}35 \approx 49{,}02$ i $10^{-11} \cdot 10^{22} = 10^{11}$, a w mianowniku $1{,}74^2 \approx 3{,}028$ oraz $(10^6)^2 = 10^{12}$.'
+  - eq: 'g_K \approx \frac{49{,}02 \cdot 10^{11}}{3{,}028 \cdot 10^{12}}\ \frac{\text{m}}{\text{s}^2}'
+    op: 'Dzielimy obie liczby ($10^{11} / 10^{12} = 10^{-1}$)'
+    why: 'Iloraz $49{,}02 / 3{,}028 \approx 16{,}2$, co po pomnożeniu przez $10^{-1}$ daje przyspieszenie na powierzchni Księżyca.'
+  - eq: 'g_K \approx 1{,}62\text{ m/s}^2'
+    note: 'To około sześć razy mniej niż na powierzchni Ziemi.'
+    op: 'Obliczamy ciężar astronauty na Ziemi ze wzoru $Q_Z = m \cdot g_Z$'
+    why: 'Ciężar (siła grawitacji, $\text{N}$) to iloczyn masy $m$ (*mass*, $80\text{ kg}$) i lokalnego przyspieszenia grawitacyjnego.'
+  - label: 'Krok 2 – Porównanie ciężaru na Ziemi i na Księżycu'
+    eq: 'Q_Z = 80\text{ kg} \cdot 9{,}81\text{ m/s}^2'
+    op: 'Wykonujemy mnożenie'
+    why: 'Wyznaczamy ciężar astronauty na powierzchni Ziemi.'
+  - eq: 'Q_Z \approx 785\text{ N}'
+    op: 'Obliczamy ciężar tego samego astronauty na Księżycu ($Q_K = m \cdot g_K$)'
+    why: 'Masa astronauty nie zmienia się i wciąż wynosi $80\text{ kg}$, zmienia się wyłącznie lokalne przyspieszenie grawitacyjne.'
+  - eq: 'Q_K = 80\text{ kg} \cdot 1{,}62\text{ m/s}^2'
+    op: 'Wykonujemy mnożenie'
+    why: 'Wyznaczamy ciężar astronauty na powierzchni Księżyca.'
+  - eq: 'Q_K \approx 130\text{ N}'
+result: 'Przyspieszenie na Księżycu wynosi **$1{,}62\text{ m/s}^2$** (około $6$ razy mniej niż na Ziemi). Masa astronauty pozostaje równa $80\text{ kg}$, ale jego ciężar spada z około **$785\text{ N}$** na Ziemi do zaledwie **$130\text{ N}$** na Księżycu.'
 ```
 
 ## Połącz i utrwal pojęcia
@@ -235,10 +324,21 @@ questions:
       - text: '$h = 2 R_Z$'
         correct: true
       - text: '$h = 3 R_Z$'
-        feedback: 'Jeśli $h = 3R_Z$, to odległość od środka wynosi $r = R_Z + 3R_Z = 4R_Z$, więc siła zmaleje aż $16\text{ razy}$! Żeby siła zmalała $9\text{ razy}$, odległość od środka musi wynieść $r = 3R_Z$, czyli wysokość nad powierzchnią $h = 3R_Z - R_Z = 2R_Z$.'
+        feedback: 'Dla $h = 3 R_Z$ odległość od środka wynosi aż $4 R_Z$, więc siła spada $16\text{ razy}$. Aby zmalała $9\text{ razy}$, odległość od środka musi wynieść $3 R_Z$, czyli $h = 2 R_Z$.'
       - text: '$h = 9 R_Z$'
         feedback: 'Pamiętaj o kwadracie odległości oraz o tym, że odległość liczymy od środka Ziemi ($r = R_Z + h$).'
-    explanation: 'Aby siła zmalała $9 = 3^2$ razy, odległość od środka Ziemi musi wzrosnąć $3\text{ razy}$: $r = 3R_Z$. Ponieważ $r = R_Z + h$, wysokość nad powierzchnią wynosi $h = 2R_Z$.'
+    explanation: |
+      Aby siła zmalała $9$ razy ($3^2 = 9$), odległość od środka Ziemi musi wzrosnąć $3\text{ razy}$:
+
+      $$
+      r = 3 R_Z
+      $$
+
+      Ponieważ odległość od środka to suma promienia planety i wysokości ($r = R_Z + h$), wysokość nad powierzchnią wynosi:
+
+      $$
+      h = 3 R_Z - R_Z = 2 R_Z
+      $$
   - question: 'Dlaczego w próżni ciężki kamień i lekkie piórko upuszczone z tej samej wysokości spadają dokładnie równocześnie?'
     options:
       - text: 'Bo na cięższy kamień działa proporcjonalnie większa siła grawitacji, ale ma on też proporcjonalnie większą bezwładność – masa $m$ skraca się przy obliczaniu przyspieszenia ($g = \frac{F_g}{m} = \frac{GM}{R^2}$).'

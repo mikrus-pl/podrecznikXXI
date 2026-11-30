@@ -181,21 +181,44 @@ answer: |
 title: 'Zadanie 4: Bilans wody, powierzchni i energii – farma wertykalna kontra pole uprawne'
 prompt: 'Porównaj produkcję $1\,000\text{ kg}$ świeżej sałaty w dwóch systemach: na tradycyjnym polu (zużycie wody $250\text{ l/kg}$, powierzchnia $300\text{ m}^2$, prąd do oświetlenia i klimatyzacji $0\text{ kWh}$) oraz w farmie wertykalnej z hydroponiką w obiegu zamkniętym i lampami LED (zużycie wody $15\text{ l/kg}$, powierzchnia zabudowy $25\text{ m}^2$, zużycie energii elektrycznej na oświetlenie i klimatyzację $10\text{ kWh/kg}$). (a) Oblicz całkowite zużycie wody dla $1\,000\text{ kg}$ sałaty w obu systemach oraz procentową oszczędność wody w farmie wertykalnej. (b) Oblicz całkowite zużycie energii elektrycznej i wynikającą z niego emisję $\text{CO}_2$, jeśli farma korzysta z prądu z elektrowni węglowej ($0{,}8\text{ kg }\text{CO}_2\text{/kWh}$) oraz jeśli korzysta z odnawialnych źródeł energii ($0{,}04\text{ kg }\text{CO}_2\text{/kWh}$). (c) Wyjaśnij biologicznie i energetycznie, dlaczego farmy wertykalne świetnie nadają się do sałaty i ziół, ale nie zastąpią w najbliższym czasie pól pszenicy czy ziemniaków.'
 hint: 'Pomnóż jednostkowe zużycie przez $1\,000\text{ kg}$. Procent oszczędności wody to $\frac{V_{\text{pole}} - V_{\text{farma}}}{V_{\text{pole}}} \cdot 100\%$. W (c) porównaj zawartość wody i kalorii (skrobi) w liściach sałaty oraz w ziarnach pszenicy.'
+steps:
+  - label: 'Część (a), krok 1 – Zużycie wody na tradycyjnym polu'
+    text: 'Mnożymy masę plonu ($1\,000\text{ kg}$) przez zużycie wody na kilogram na polu uprawnym:'
+    eq: 'V_{\text{pole}} = 1\,000\text{ kg} \cdot 250\text{ l/kg} = 250\,000\text{ l}'
+    note: 'To odpowiada objętości $250\text{ m}^3$ wody ($1\text{ m}^3 = 1\,000\text{ l}$).'
+    op: 'Obliczamy zużycie wody dla tej samej masy sałaty w farmie wertykalnej'
+    why: 'W hydroponice w obiegu zamkniętym para wodna z transpiracji jest odzyskiwana i wraca do pożywki, co zmniejsza zużycie jednostkowe z $250\text{ l/kg}$ do $15\text{ l/kg}$.'
+  - label: 'Część (a), krok 2 – Zużycie wody w farmie wertykalnej'
+    eq: 'V_{\text{farma}} = 1\,000\text{ kg} \cdot 15\text{ l/kg} = 15\,000\text{ l}'
+    note: 'To $15\text{ m}^3$ wody. Dodatkowo farma zajmuje $12$ razy mniejszą powierzchnię gruntu ($25\text{ m}^2$ zamiast $300\text{ m}^2$) i nie wymaga chemicznych pestycydów.'
+    op: 'Obliczamy procentową oszczędność wody względem pola uprawnego'
+    why: 'Różnicę $V_{\text{pole}} - V_{\text{farma}}$ dzielimy przez wartość wyjściową na polu ($V_{\text{pole}}$), aby określić, jaki procent wody z uprawy tradycyjnej udało się zaoszczędzić.'
+  - label: 'Część (a), krok 3 – Procentowa oszczędność wody'
+    eq: '\text{oszczędność} = \frac{250\,000\text{ l} - 15\,000\text{ l}}{250\,000\text{ l}} \cdot 100\%'
+    op: 'Wykonujemy odejmowanie w liczniku i skracamy jednostki'
+    why: 'Różnica w liczniku to objętość zaoszczędzonej wody ($235\,000\text{ l}$), a litry w liczniku i mianowniku skracają się.'
+  - eq: '\text{oszczędność} = \frac{235\,000}{250\,000} \cdot 100\%'
+    op: 'Dzielimy $235\,000$ przez $250\,000$ i mnożymy przez $100\%$'
+    why: 'Iloraz wynosi $0{,}94$, a pomnożenie przez $100\%$ zamienia ten ułamek na wynik procentowy.'
+  - eq: '\text{oszczędność} = 94\%'
+    op: 'Przechodzimy do części (b): obliczamy zużycie energii elektrycznej'
+    why: 'W zamkniętej hali bez dostępu do słońca cały proces fotosyntezy i utrzymania mikroklimatu napędzają lampy LED oraz klimatyzacja.'
+  - label: 'Część (b), krok 1 – Całkowite zużycie energii elektrycznej'
+    eq: 'E = 1\,000\text{ kg} \cdot 10\text{ kWh/kg} = 10\,000\text{ kWh}'
+    op: 'Obliczamy emisję $\text{CO}_2$ przy zasilaniu prądem z elektrowni węglowej'
+    why: 'Mnożymy całkowitą energię elektryczną $E$ przez wskaźnik emisyjności prądu z węgla ($0{,}8\text{ kg }\text{CO}_2\text{/kWh}$).'
+  - label: 'Część (b), krok 2 – Emisja $\text{CO}_2$ przy zasilaniu z węgla'
+    eq: 'm_{\text{CO}_2,\text{ węgiel}} = 10\,000\text{ kWh} \cdot 0{,}8\text{ kg/kWh} = 8\,000\text{ kg }\text{CO}_2'
+    note: 'To odpowiada $8\text{ t }\text{CO}_2$ na jedną tonę sałaty.'
+    op: 'Obliczamy emisję $\text{CO}_2$ przy zasilaniu z odnawialnych źródeł energii (OZE)'
+    why: 'Prąd z wiatru i fotowoltaiki ma wskaźnik emisji $0{,}04\text{ kg }\text{CO}_2\text{/kWh}$, czyli $20$ razy niższy niż prąd z elektrowni węglowej.'
+  - label: 'Część (b), krok 3 – Emisja $\text{CO}_2$ przy zasilaniu z OZE'
+    eq: 'm_{\text{CO}_2,\text{ OZE}} = 10\,000\text{ kWh} \cdot 0{,}04\text{ kg/kWh} = 400\text{ kg }\text{CO}_2'
+    note: 'To $0{,}4\text{ t }\text{CO}_2$ – aż **$20$ razy mniej** niż przy zasilaniu z węgla.'
+result: '**(a)** Farma wertykalna zużywa **$15\,000\text{ l}$** wody zamiast **$250\,000\text{ l}$** na polu, czyli oszczędza **$94\%$ wody**. **(b)** Całkowite zużycie prądu to **$10\,000\text{ kWh}$**, co daje **$8\,000\text{ kg }\text{CO}_2$ ($8\text{ t}$)** przy prądzie z węgla, ale tylko **$400\text{ kg }\text{CO}_2$ ($0{,}4\text{ t}$)** przy zasilaniu z OZE – ekologiczność farmy zależy krytycznie od czystego źródła energii.'
 answer: |
-  **(a) Bilans wody dla $1\,000\text{ kg}$ sałaty**:
-  - Pole uprawne: $V_{\text{pole}} = 1\,000\text{ kg} \cdot 250\text{ l/kg} = 250\,000\text{ l}$ ($250\text{ m}^3$).
-  - Farma wertykalna: $V_{\text{farma}} = 1\,000\text{ kg} \cdot 15\text{ l/kg} = 15\,000\text{ l}$ ($15\text{ m}^3$).
-  - Oszczędność wody:
-    $\frac{250\,000 - 15\,000}{250\,000} \cdot 100\% = \frac{235\,000}{250\,000} \cdot 100\% = 0{,}94 \cdot 100\% = 94\%$.
-  Dodatkowo farma zajmuje $12$ razy mniejszą powierzchnię gruntu ($25\text{ m}^2$ zamiast $300\text{ m}^2$) i nie wymaga chemicznych pestycydów.
-
-  **(b) Zużycie energii i ślad węglowy oświetlenia LED oraz klimatyzacji**:
-  - Energia elektryczna: $E = 1\,000\text{ kg} \cdot 10\text{ kWh/kg} = 10\,000\text{ kWh}$.
-  - Zasilanie z węgla: $10\,000\text{ kWh} \cdot 0{,}8\text{ kg/kWh} = 8\,000\text{ kg }\text{CO}_2$ ($8\text{ t }\text{CO}_2$).
-  - Zasilanie z OZE (wiatr/fotowoltaika): $10\,000\text{ kWh} \cdot 0{,}04\text{ kg/kWh} = 400\text{ kg }\text{CO}_2$ ($0{,}4\text{ t }\text{CO}_2$) – aż **$20$ razy mniej**!
-  Wniosek: ekologiczność farmy wertykalnej zależy krytycznie od tego, czy napędza ją czysta energia z OZE.
-
   **(c) Dlaczego sałata tak, a pszenica nie?**
+
   Liście sałaty składają się w ok. $95\%$ z wody (dostarczają zaledwie ok. $150\text{ kcal/kg}$), rosną szybko, są niskie (łatwo układać je piętrowo) i niemal cała roślina jest jadalna. Zboża takie jak pszenica czy kukurydza mają tylko ok. $12\text{–}14\%$ wody i magazynują w ziarnach ogromne ilości wysokoenergetycznej **skrobi** (ok. $3\,400\text{ kcal/kg}$ – ponad $20$ razy więcej energii chemicznej w kilogramie plonu niż sałata!). Wyprodukowanie tak dużych zapasów skrobi wymaga potężnej ilości fotonów do fotosyntezy. Na polu tę energię dostarcza bezpłatnie Słońce; w farmie wertykalnej koszt prądu dla lamp LED wielokrotnie przewyższyłby wartość samego ziarna.
 ```
 

@@ -175,9 +175,24 @@ parts:
 ```
 
 **Otrzymywanie trzech gazów w laboratorium:**
-1. Wodór (zbierany dnem do góry, $2\ \text{u} < 29\ \text{u}$): $\text{Zn} + 2\text{ HCl} \to \text{ZnCl}_2 + \text{H}_2\uparrow$
-2. Tlen (zbierany dnem do dołu lub nad wodą, $32\ \text{u} > 29\ \text{u}$): $2\text{ H}_2\text{O}_2 \xrightarrow{\text{MnO}_2} 2\text{ H}_2\text{O} + \text{O}_2\uparrow$
-3. Dwutlenek węgla (zbierany dnem do dołu, $44\ \text{u} > 29\ \text{u}$): $\text{CaCO}_3 + 2\text{ HCl} \to \text{CaCl}_2 + \text{H}_2\text{O} + \text{CO}_2\uparrow$
+
+1. Wodór (zbierany dnem do góry, $2\ \text{u} < 29\ \text{u}$):
+
+   $$
+   \text{Zn} + 2\text{ HCl} \to \text{ZnCl}_2 + \text{H}_2\uparrow
+   $$
+
+2. Tlen (zbierany dnem do dołu lub nad wodą, $32\ \text{u} > 29\ \text{u}$):
+
+   $$
+   2\text{ H}_2\text{O}_2 \xrightarrow{\text{MnO}_2} 2\text{ H}_2\text{O} + \text{O}_2\uparrow
+   $$
+
+3. Dwutlenek węgla (zbierany dnem do dołu, $44\ \text{u} > 29\ \text{u}$):
+
+   $$
+   \text{CaCO}_3 + 2\text{ HCl} \to \text{CaCl}_2 + \text{H}_2\text{O} + \text{CO}_2\uparrow
+   $$
 
 ```scene
 model: chemia/kwasne-opady-i-ocean
@@ -231,12 +246,42 @@ parts:
 ```
 
 **Chemia kwaśnych opadów i zakwaszania oceanów:**
-4. Otrzymywanie $\text{CO}_2$ z pierwiastków: $\text{C} + \text{O}_2 \to \text{CO}_2$
-5. Otrzymywanie $\text{SO}_2$ z pierwiastków: $\text{S} + \text{O}_2 \to \text{SO}_2$
-6. Reakcja $\text{CO}_2$ z wodą: $\text{CO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{CO}_3$
-7. Reakcja $\text{SO}_2$ z wodą: $\text{SO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{SO}_3$
-8. Pierwszy etap dysocjacji kwasu węglowego: $\text{H}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{HCO}_3^-$
-9. Pierwszy etap dysocjacji kwasu siarkowego(IV): $\text{H}_2\text{SO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{HSO}_3^-$
+
+4. Otrzymywanie $\text{CO}_2$ z pierwiastków:
+
+   $$
+   \text{C} + \text{O}_2 \to \text{CO}_2
+   $$
+
+5. Otrzymywanie $\text{SO}_2$ z pierwiastków:
+
+   $$
+   \text{S} + \text{O}_2 \to \text{SO}_2
+   $$
+
+6. Reakcja $\text{CO}_2$ z wodą:
+
+   $$
+   \text{CO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{CO}_3
+   $$
+
+7. Reakcja $\text{SO}_2$ z wodą:
+
+   $$
+   \text{SO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{SO}_3
+   $$
+
+8. Pierwszy etap dysocjacji kwasu węglowego:
+
+   $$
+   \text{H}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{HCO}_3^-
+   $$
+
+9. Pierwszy etap dysocjacji kwasu siarkowego(IV):
+
+   $$
+   \text{H}_2\text{SO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{HSO}_3^-
+   $$
 
 ```order
 task: Ułóż gazy w kolejności od NAJLŻEJSZEGO do NAJCIĘŻSZEGO (w tych samych warunkach ciśnienia i temperatury).
@@ -289,7 +334,7 @@ questions:
       - text: '$\text{H}_2\text{O}$ i $\text{CO}_2$'
         correct: true
       - text: '$\text{H}_2\text{O}$ i $\text{CH}_4$'
-        feedback: 'W metanie ($\text{CH}_4$) różnica elektroujemności wynosi zaledwie $\Delta E = 2{,}5 - 2{,}2 = 0{,}3$ (wiązania praktycznie niespolaryzowane).'
+        feedback: 'W metanie ($\text{CH}_4$) różnica elektroujemności wynosi zaledwie $\Delta E = 0{,}3$ (wiązania praktycznie niespolaryzowane).'
       - text: '$\text{CO}_2$ i $\text{O}_2$'
         feedback: 'W $\text{O}_2$ oba atomy są identyczne, więc $\Delta E = 0$ (wiązanie niespolaryzowane).'
   - question: 'Który gaz z listy jest niepalny, nie podtrzymuje spalania i jest ok. 1,5 razy cięższy od powietrza?'

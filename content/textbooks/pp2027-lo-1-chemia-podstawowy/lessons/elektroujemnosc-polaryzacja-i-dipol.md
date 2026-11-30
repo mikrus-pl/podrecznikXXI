@@ -100,7 +100,7 @@ Na podstawie wartości $\Delta E$ rozróżniamy dwa przypadki wiązania kowalenc
 
 1. **Wiązanie kowalencyjne niespolaryzowane** ($\Delta E = 0$, a w praktyce także bardzo małe różnice $\Delta E \le 0{,}4$):
    - Gdy łączą się dwa jednakowe atomy (jak w $\text{H}_2$, $\text{O}_2$, $\text{N}_2$), mamy dokładnie $\Delta E = 0$. Oba atomy ciągną elektrony z identyczną siłą, więc chmura elektronowa jest rozłożona idealnie symetrycznie.
-   - Gdy różnica jest minimalna – jak w wiązaniu $\text{C}-\text{H}$ w metanie ($\Delta E = 2{,}5 - 2{,}2 = 0{,}3$) – przesunięcie pary elektronowej jest tak niewielkie, że wiązanie uznaje się za praktycznie niespolaryzowane.
+   - Gdy różnica jest minimalna – jak w wiązaniu $\text{C}-\text{H}$ w metanie ($\Delta E = 0{,}3$, bo $E_{\text{C}} = 2{,}5$ i $E_{\text{H}} = 2{,}2$) – przesunięcie pary elektronowej jest tak niewielkie, że wiązanie uznaje się za praktycznie niespolaryzowane.
 
 2. **Wiązanie kowalencyjne spolaryzowane** ($0{,}4 < \Delta E < 1{,}7$):
    - Atom o **większej elektroujemności** przyciąga wspólną parę elektronową wyraźnie bliżej siebie. Ponieważ elektrony mają ładunek ujemny, po tej stronie wiązania tworzy się niewielki nadmiar ładunku ujemnego – nazywamy go **ujemnym ładunkiem cząstkowym** i oznaczamy małą grecką literą delta z minusem: **$\delta^-$**.
@@ -313,7 +313,26 @@ answer: 'Cząsteczka $\text{CH}_4$ jest **niepolarna** ($\Delta E = 0{,}3$ i sym
 title: 'Zadanie 2: Sprawdź polarność chlorowodoru (HCl) i fluorowodoru (HF)'
 prompt: 'Korzystając z tabeli Paulinga ($\text{H} = 2{,}2$, $\text{Cl} = 3{,}2$, $\text{F} = 4{,}0$), oblicz $\Delta E$ dla wiązań $\text{H}-\text{Cl}$ i $\text{H}-\text{F}$. Które z tych dwóch wiązań jest silniej spolaryzowane? Gdzie w każdej cząsteczce znajduje się biegun ujemny $\delta^-$?'
 hint: 'Im większa różnica $\Delta E$, tym silniejsza polaryzacja wiązania; $\delta^-$ zawsze leży po stronie pierwiastka o wyższej elektroujemności.'
-answer: 'Dla $\text{H}-\text{Cl}$: $\Delta E = 3{,}2 - 2{,}2 = 1{,}0$; biegun $\delta^-$ znajduje się przy **chlorze** ($\text{H}^{\delta+}-\text{Cl}^{\delta-}$). Dla $\text{H}-\text{F}$: $\Delta E = 4{,}0 - 2{,}2 = 1{,}8$; biegun $\delta^-$ znajduje się przy **fluorze** ($\text{H}^{\delta+}-\text{F}^{\delta-}$). Silniej spolaryzowane jest wiązanie $\text{H}-\text{F}$ (mimo $\Delta E = 1{,}8$, fluorowodór jako gaz tworzy cząsteczki kowalencyjne bardzo silnie spolaryzowane).'
+steps:
+  - label: 'Krok 1 – Wzór na różnicę elektroujemności'
+    text: 'Odczytujemy elektroujemności w skali Paulinga: $E_{\text{H}} = 2{,}2$, $E_{\text{Cl}} = 3{,}2$ oraz $E_{\text{F}} = 4{,}0$.'
+    eq: '\Delta E = \lvert E_1 - E_2 \rvert'
+    op: 'Podstawiamy wartości dla wiązania $\text{H}-\text{Cl}$'
+    why: 'Wartość bezwzględna gwarantuje, że różnica elektroujemności jest zawsze nieujemna, niezależnie od kolejności zapisania atomów.'
+  - label: 'Krok 2 – Polaryzacja wiązania H–Cl'
+    eq: '\Delta E_{\text{H}-\text{Cl}} = \lvert 3{,}2 - 2{,}2 \rvert = 1{,}0'
+    note: 'Chlor ma wyższą elektroujemność niż wodór ($3{,}2 > 2{,}2$), więc biegun $\delta^-$ leży przy **chlorze**: $\text{H}^{\delta+}-\text{Cl}^{\delta-}$.'
+    op: 'Analogicznie obliczamy $\Delta E$ dla wiązania $\text{H}-\text{F}$'
+    why: 'Wyznaczenie obu różnic w tej samej skali Paulinga pozwala bezpośrednio porównać stopień przesunięcia wspólnej pary elektronowej.'
+  - label: 'Krok 3 – Polaryzacja wiązania H–F'
+    eq: '\Delta E_{\text{H}-\text{F}} = \lvert 4{,}0 - 2{,}2 \rvert = 1{,}8'
+    note: 'Fluor jest bardziej elektroujemny od wodoru ($4{,}0 > 2{,}2$), więc biegun $\delta^-$ leży przy **fluorze**: $\text{H}^{\delta+}-\text{F}^{\delta-}$.'
+    op: 'Porównujemy obliczone różnice elektroujemności'
+    why: 'Im większa wartość $\Delta E$, tym silniej wspólna para elektronowa przesuwa się ku atomowi bardziej elektroujemnemu.'
+  - label: 'Krok 4 – Porównanie obu wiązań'
+    eq: '\Delta E_{\text{H}-\text{F}} > \Delta E_{\text{H}-\text{Cl}}'
+    note: 'Ponieważ $1{,}8 > 1{,}0$, silniej spolaryzowane jest wiązanie $\text{H}-\text{F}$ (mimo $\Delta E = 1{,}8$, gazowy fluorowodór tworzy cząsteczki kowalencyjne bardzo silnie spolaryzowane).'
+result: 'Dla $\text{H}-\text{Cl}$ mamy $\Delta E = 1{,}0$ ($\delta^-$ przy chlorze), a dla $\text{H}-\text{F}$ mamy $\Delta E = 1{,}8$ ($\delta^-$ przy fluorze). Silniej spolaryzowane jest wiązanie **$\text{H}-\text{F}$**.'
 ```
 
 ## Sprawdź się
@@ -334,9 +353,9 @@ questions:
       - text: '$\text{O}-\text{H}$'
         correct: true
       - text: '$\text{C}=\text{O}$'
-        feedback: 'Dla $\text{C}=\text{O}$ różnica wynosi $\Delta E = 3{,}4 - 2{,}5 = 0{,}9$, a dla $\text{O}-\text{H}$ aż $\Delta E = 3{,}4 - 2{,}2 = 1{,}2$.'
+        feedback: 'Dla $\text{C}=\text{O}$ różnica elektroujemności wynosi $0{,}9$, a dla $\text{O}-\text{H}$ aż $1{,}2$.'
       - text: '$\text{N}-\text{H}$'
-        feedback: 'Dla $\text{N}-\text{H}$ różnica wynosi $\Delta E = 3{,}0 - 2{,}2 = 0{,}8$, czyli mniej niż dla $\text{O}-\text{H}$ ($1{,}2$).'
+        feedback: 'Dla $\text{N}-\text{H}$ różnica elektroujemności wynosi $0{,}8$, czyli mniej niż dla $\text{O}-\text{H}$ ($1{,}2$).'
       - text: '$\text{C}-\text{H}$'
         feedback: 'Dla $\text{C}-\text{H}$ różnica wynosi zaledwie $0{,}3$ – to wiązanie praktycznie niespolaryzowane.'
   - question: 'Dlaczego cząsteczka $\text{CO}_2$ jest niepolarna, mimo że oba jej wiązania $\text{C}=\text{O}$ są wyraźnie spolaryzowane?'

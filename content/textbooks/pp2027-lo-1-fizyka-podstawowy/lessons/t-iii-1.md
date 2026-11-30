@@ -141,7 +141,15 @@ title: Przeliczanie skali Celsjusza i Kelvina
 text: |
   Temperaturę w kelwinach ($T$) obliczamy ze wzoru:
 
-  $$T[\text{K}] = t[^\circ\text{C}] + 273{,}15 \qquad \text{oraz} \qquad t[^\circ\text{C}] = T[\text{K}] - 273{,}15$$
+  $$
+  T[\text{K}] = t[^\circ\text{C}] + 273{,}15
+  $$
+
+  Przeliczenie w drugą stronę (z kelwinów na stopnie Celsjusza):
+
+  $$
+  t[^\circ\text{C}] = T[\text{K}] - 273{,}15
+  $$
 
   W szybkich rachunkach szkolnych często używamy zaokrąglenia $273$, np. $20\ ^\circ\text{C} \approx 293\ \text{K}$, a $100\ ^\circ\text{C} \approx 373\ \text{K}$. Uwaga na zapis: przy kelwinach **nie stawiamy kółka stopnia** – piszemy po prostu $300\ \text{K}$, a nie $300\ ^\circ\text{K}$!
 ```
@@ -252,7 +260,26 @@ pairs:
 title: 'Zadanie 1: Skala Kelvina i różnica temperatur'
 prompt: 'Powietrze w klasie ogrzało się rano od $18\ ^\circ\text{C}$ do $23\ ^\circ\text{C}$. a) Zapisz obie temperatury w skali Kelvina (z dokładnością do $0{,}01\ \text{K}$). b) Oblicz przyrost temperatury w stopniach Celsjusza i w kelwinach. c) Ile stopni Celsjusza odpowiada temperaturze ciekłego azotu wynoszącej $77\ \text{K}$?'
 hint: 'Dodaj $273{,}15$, aby przejść z $^\circ\text{C}$ na $\text{K}$, i odejmij $273{,}15$, aby wrócić na $^\circ\text{C}$.'
-answer: 'a) $T_1 = 18 + 273{,}15 = 291{,}15\ \text{K}$ oraz $T_2 = 23 + 273{,}15 = 296{,}15\ \text{K}$. b) Przyrost: $\Delta t = 23 - 18 = 5\ ^\circ\text{C}$ oraz $\Delta T = 296{,}15 - 291{,}15 = 5\ \text{K}$ – obie różnice są dokładnie równe! c) Dla ciekłego azotu: $t = 77 - 273{,}15 = -196{,}15\ ^\circ\text{C}$ (prawie dwieście stopni poniżej zera!).'
+steps:
+  - label: 'Część a) – Temperatury w skali Kelvina'
+    text: 'Dodajemy $273{,}15$ do temperatury początkowej $t_1 = 18\ ^\circ\text{C}$:'
+    eq: 'T_1 = 18 + 273{,}15 = 291{,}15\ \text{K}'
+    op: 'Przeliczamy w ten sam sposób temperaturę końcową $t_2 = 23\ ^\circ\text{C}$'
+    why: 'Temperatura bezwzględna $T$ (od ang. *temperature*) zaczyna się od zera bezwzględnego ($0\ \text{K} = -273{,}15\ ^\circ\text{C}$). Przy kelwinach nie piszemy symbolu stopnia.'
+  - eq: 'T_2 = 23 + 273{,}15 = 296{,}15\ \text{K}'
+    op: 'W części b) obliczamy przyrost temperatury w obu skalach'
+    why: 'Przyrost $\Delta t$ lub $\Delta T$ to różnica między temperaturą końcową a początkową.'
+  - label: 'Część b) – Przyrost temperatury'
+    eq: '\Delta t = 23\ ^\circ\text{C} - 18\ ^\circ\text{C} = 5\ ^\circ\text{C}'
+    op: 'Sprawdzamy ten sam przyrost w kelwinach'
+    why: 'Działka jednego kelwina ma dokładnie tę samą szerokość co jeden stopień Celsjusza, więc wartość liczbowa przyrostu musi być identyczna.'
+  - eq: '\Delta T = 296{,}15\ \text{K} - 291{,}15\ \text{K} = 5\ \text{K}'
+    note: 'Obie różnice są sobie równe ($\Delta T = \Delta t$).'
+    op: 'W części c) przeliczamy $77\ \text{K}$ na stopnie Celsjusza'
+    why: 'Aby przejść ze skali Kelvina na skalę Celsjusza, odejmujemy $273{,}15$ według wzoru $t[^\circ\text{C}] = T[\text{K}] - 273{,}15$.'
+  - label: 'Część c) – Temperatura ciekłego azotu'
+    eq: 't = 77 - 273{,}15 = -196{,}15\ ^\circ\text{C}'
+result: 'a) $T_1 = 291{,}15\ \text{K}$ oraz $T_2 = 296{,}15\ \text{K}$. b) Przyrost wynosi $5\ ^\circ\text{C}$, czyli $5\ \text{K}$. c) Ciekły azot ma temperaturę $-196{,}15\ ^\circ\text{C}$ – prawie dwieście stopni poniżej zera!'
 ```
 
 ```reveal

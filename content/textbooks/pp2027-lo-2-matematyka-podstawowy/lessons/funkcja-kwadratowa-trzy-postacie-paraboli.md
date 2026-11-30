@@ -21,18 +21,37 @@ Spójrz na te trzy wzory:
 
 Na pierwszy rzut oka wyglądają jak trzy różne funkcje. Podstawmy jednak do każdej z nich tę samą liczbę, na przykład $x = 0$:
 - w pierwszym wzorze: $2 \cdot 0^2 - 8 \cdot 0 + 6 = 6$,
-- w drugim wzorze: $2(0 - 2)^2 - 2 = 2 \cdot 4 - 2 = 6$,
-- w trzecim wzorze: $2(0 - 1)(0 - 3) = 2 \cdot 3 = 6$.
+- w drugim wzorze: $2(0 - 2)^2 - 2$ daje $2 \cdot 4 - 2 = 6$,
+- w trzecim wzorze: $2(0 - 1)(0 - 3)$ daje $2 \cdot 3 = 6$.
 
-A dla $x = 2$? Pierwszy daje $2 \cdot 4 - 16 + 6 = -2$, drugi daje $2 \cdot 0^2 - 2 = -2$, a trzeci daje $2 \cdot 1 \cdot (-1) = -2$. To nie przypadek! Jeśli w drugim i trzecim wzorze wymnożysz nawiasy, w obu przypadkach otrzymasz dokładnie $2x^2 - 8x + 6$:
+A dla $x = 2$? Pierwszy daje $2 \cdot 4 - 16 + 6 = -2$, drugi daje $2 \cdot 0^2 - 2 = -2$, a trzeci daje $2 \cdot 1 \cdot (-1) = -2$. To nie przypadek! Sprawdźmy algebraicznie, że po wymnożeniu nawiasów drugi i trzeci wzór dają dokładnie ten sam trójmian:
 
-$$
-2(x - 2)^2 - 2 = 2(x^2 - 4x + 4) - 2 = 2x^2 - 8x + 8 - 2 = 2x^2 - 8x + 6
-$$
-
-$$
-2(x - 1)(x - 3) = 2(x^2 - 4x + 3) = 2x^2 - 8x + 6
-$$
+```derivation
+title: 'Sprawdźmy algebraicznie – trzy wzory dają tę samą funkcję'
+steps:
+  - label: 'Wzór 2 (postać kanoniczna)'
+    eq: '2(x - 2)^2 - 2'
+    op: 'Rozwijamy kwadrat różnicy $(x - 2)^2$'
+    why: 'Korzystamy ze wzoru skróconego mnożenia $(a - b)^2 = a^2 - 2ab + b^2$, zachowując dwójkę przed nawiasem.'
+  - eq: '2(x^2 - 4x + 4) - 2'
+    op: 'Mnożymy nawias przez $2$'
+    why: 'Każdy z trzech wyrazów w nawiasie mnożymy osobno przez współczynnik $2$.'
+  - eq: '2x^2 - 8x + 8 - 2'
+    op: 'Redukujemy wyrazy wolne ($8 - 2 = 6$)'
+    why: 'Otrzymujemy uporządkowaną postać ogólną trójmianu.'
+  - eq: '2x^2 - 8x + 6'
+    op: 'Sprawdzamy teraz wzór 3 (postać iloczynową)'
+    why: 'Powtarzamy przekształcenie dla iloczynu dwóch nawiasów, aby porównać wyniki.'
+  - label: 'Wzór 3 (postać iloczynowa)'
+    eq: '2(x - 1)(x - 3)'
+    op: 'Wymnażamy najpierw dwa nawiasy $(x - 1)(x - 3)$'
+    why: 'Otrzymujemy $x^2 - 3x - x + 3$, czyli po redukcji $x^2 - 4x + 3$.'
+  - eq: '2(x^2 - 4x + 3)'
+    op: 'Mnożymy każdy wyraz nawiasu przez $2$'
+    why: 'Porządkujemy wynik do postaci ogólnej.'
+  - eq: '2x^2 - 8x + 6'
+result: 'Wszystkie trzy wzory przekształcają się do dokładnie tego samego trójmianu $f(x) = 2x^2 - 8x + 6$.'
+```
 
 Wszystkie trzy wzory opisują **dokładnie tę samą funkcję kwadratową** i rysują w układzie współrzędnych tę samą **parabolę**. Po co więc zapisywać ją aż na trzy sposoby?
 
@@ -68,7 +87,7 @@ Zobacz teraz, co od razu „widzi” każda z trzech postaci na naszym przykład
 | **Kanoniczna** | $f(x) = a(x - p)^2 + q$ | Zawsze | Kierunek ramion ($a$), wierzchołek $W(p, q)$, zbiór wartości |
 | **Iloczynowa** | $f(x) = a(x - x_1)(x - x_2)$ | Tylko gdy $\Delta \ge 0$ | Kierunek ramion ($a$), miejsca zerowe $x_1, x_2$ (gdy $\Delta = 0$: $a(x - x_0)^2$) |
 
-*(Gdy $\Delta = 0$, oba miejsca zerowe zbiegają się w jeden punkt $x_1 = x_2 = x_0$, więc oba nawiasy są identyczne: $f(x) = a(x - x_0)(x - x_0) = a(x - x_0)^2$. Wtedy postać iloczynowa pokrywa się z kanoniczną, w której $q = 0$.)*
+*(Gdy $\Delta = 0$, oba miejsca zerowe zbiegają się w jeden punkt $x_1 = x_2 = x_0$, więc oba nawiasy są identyczne i iloczyn $a(x - x_0)(x - x_0)$ skraca się do $f(x) = a(x - x_0)^2$. Wtedy postać iloczynowa pokrywa się z kanoniczną, w której $q = 0$.)*
 
 ```callout
 kind: zapamietaj
@@ -94,31 +113,73 @@ $$
 p = \frac{x_1 + x_2}{2}
 $$
 
-Podstawmy tu znane wzory na pierwiastki $x_1 = \frac{-b - \sqrt{\Delta}}{2a}$ oraz $x_2 = \frac{-b + \sqrt{\Delta}}{2a}$. Zobacz, co dzieje się z niewygodnymi pierwiastkami z delty:
+Podstawmy tu znane wzory na pierwiastki $x_1 = \frac{-b - \sqrt{\Delta}}{2a}$ oraz $x_2 = \frac{-b + \sqrt{\Delta}}{2a}$ i zobaczmy, jak znoszą się pierwiastki z delty:
 
-$$
-p = \frac{\frac{-b - \sqrt{\Delta}}{2a} + \frac{-b + \sqrt{\Delta}}{2a}}{2} = \frac{\frac{-2b}{2a}}{2} = \frac{-\frac{b}{a}}{2} = -\frac{b}{2a}
-$$
+```derivation
+title: 'Wyprowadzenie wzoru na p z symetrii paraboli'
+steps:
+  - label: 'Krok 1 – Podstawienie wzorów na $x_1$ i $x_2$'
+    eq: 'p = \frac{\frac{-b - \sqrt{\Delta}}{2a} + \frac{-b + \sqrt{\Delta}}{2a}}{2}'
+    op: 'Dodajemy oba ułamki w liczniku (mają wspólny mianownik $2a$)'
+    why: 'Składniki $-\sqrt{\Delta}$ oraz $+\sqrt{\Delta}$ mają przeciwne znaki, więc znoszą się całkowicie, a $-b + (-b)$ daje $-2b$.'
+  - label: 'Krok 2 – Redukcja pierwiastków z delty'
+    eq: 'p = \frac{\frac{-2b}{2a}}{2}'
+    op: 'Skracamy dwójkę w ułamku z licznika'
+    why: 'Czynnik $2$ występuje zarówno w $-2b$, jak i w mianowniku $2a$.'
+  - eq: 'p = \frac{-\frac{b}{a}}{2}'
+    op: 'Dzielimy ułamek przez $2$'
+    why: 'Podzielenie ułamka przez $2$ jest równoważne pomnożeniu jego mianownika przez $2$.'
+  - label: 'Krok 3 – Wzór końcowy na $p$'
+    eq: 'p = -\frac{b}{2a}'
+result: 'Niezależnie od wartości delty, pierwsza współrzędna wierzchołka wynosi $p = -\frac{b}{2a}$.'
+```
 
-Pierwiastki $-\sqrt{\Delta}$ i $+\sqrt{\Delta}$ znoszą się całkowicie! Sprawdźmy to na naszym pierwszym przykładzie $f(x) = 2x^2 - 8x + 6$, gdzie $x_1 = 1$ i $x_2 = 3$: środek między nimi to $\frac{1 + 3}{2} = 2$, a ze wzoru mamy $p = -\frac{-8}{2 \cdot 2} = \frac{8}{4} = 2$.
+Sprawdźmy to na naszym pierwszym przykładzie $f(x) = 2x^2 - 8x + 6$, gdzie $x_1 = 1$ i $x_2 = 3$: środek między miejscami zerowymi to $\frac{1 + 3}{2} = 2$, a ze wzoru otrzymujemy $p = -\frac{-8}{2 \cdot 2}$, czyli $\frac{8}{4} = 2$.
 
 ### 2. Dowód algebraiczny (działa nawet wtedy, gdy Δ < 0!)
 
-Rozwińmy postać kanoniczną ze wzoru skróconego mnożenia $(x - p)^2 = x^2 - 2px + p^2$:
+Ten dowód nie wymaga istnienia miejsc zerowych – opiera się na porównaniu postaci kanonicznej i ogólnej tego samego wielomianu:
 
-$$
-a(x - p)^2 + q = a(x^2 - 2px + p^2) + q = ax^2 - 2apx + (ap^2 + q)
-$$
-
-Skoro to ma być ten sam wielomian co $ax^2 + bx + c$ dla każdego $x \in \mathbb{R}$, to z równości wielomianów wynika, że współczynniki przy tych samych potęgach $x$ muszą być identyczne:
-- przy $x$: $-2ap = b \implies p = -\frac{b}{2a}$,
-- wyraz wolny: $ap^2 + q = c \implies q = c - ap^2$.
-
-Gdy podstawimy $p = -\frac{b}{2a}$ do $q = c - ap^2$:
-
-$$
-q = c - a \cdot \frac{b^2}{4a^2} = c - \frac{b^2}{4a} = \frac{4ac - b^2}{4a} = -\frac{b^2 - 4ac}{4a} = -\frac{\Delta}{4a}
-$$
+```derivation
+title: 'Dowód algebraiczny wzorów na p oraz q'
+steps:
+  - label: 'Krok 1 – Rozwinięcie postaci kanonicznej'
+    eq: 'a(x - p)^2 + q = a(x^2 - 2px + p^2) + q'
+    op: 'Mnożymy nawias przez $a$ i grupujemy wyrazy według potęg $x$'
+    why: 'Chcemy otrzymać postać ogólną, aby móc porównać współczynniki przy $x^2$, przy $x$ oraz wyraz wolny z wzorem $ax^2 + bx + c$.'
+  - eq: 'ax^2 - 2apx + (ap^2 + q)'
+    op: 'Porównujemy współczynnik przy $x$ ze wzorem $ax^2 + bx + c$'
+    why: 'Dwa wielomiany są równe dla każdego $x \in \mathbb{R}$ wtedy i tylko wtedy, gdy mają identyczne współczynniki przy tych samych potęgach $x$.'
+  - label: 'Krok 2 – Wyznaczenie $p$ ze współczynnika przy $x$'
+    eq: '-2ap = b'
+    op: 'Dzielimy obie strony przez $-2a$ (wiemy, że $a \neq 0$)'
+    why: 'Współczynnik $a$ w funkcji kwadratowej jest niezerowy, więc dzielenie jest zawsze uprawnione.'
+  - eq: 'p = -\frac{b}{2a}'
+    op: 'Porównujemy wyraz wolny, aby wyznaczyć $q$'
+    why: 'Wyraz wolny po rozwinięciu to $ap^2 + q$, a w postaci ogólnej wynosi $c$.'
+  - label: 'Krok 3 – Wyznaczenie $q$ z wyrazu wolnego'
+    eq: 'ap^2 + q = c'
+    op: 'Przenosimy $ap^2$ na prawą stronę'
+    why: 'Wyznaczamy szukaną współrzędną $q$.'
+  - eq: 'q = c - ap^2'
+    op: 'Podstawiamy wyprowadzony wzór $p = -\frac{b}{2a}$'
+    why: 'Chcemy wyrazić $q$ wyłącznie przez współczynniki $a, b, c$ postaci ogólnej.'
+  - eq: 'q = c - a \cdot \frac{b^2}{4a^2}'
+    op: 'Skracamy $a$ w drugim składniku'
+    why: 'W liczniku mamy $a$, a w mianowniku $4a^2$, więc po skróceniu zostaje $4a$.'
+  - eq: 'q = c - \frac{b^2}{4a}'
+    op: 'Sprowadzamy oba składniki do wspólnego mianownika $4a$'
+    why: 'Zapisujemy $c$ jako $\frac{4ac}{4a}$, aby połączyć oba wyrażenia w jeden ułamek.'
+  - eq: 'q = \frac{4ac - b^2}{4a}'
+    op: 'Wyłączamy znak minus przed kreskę ułamkową'
+    why: 'Zmiana kolejności odejmowania $4ac - b^2 = -(b^2 - 4ac)$ odsłania w liczniku dobrze znany wyróżnik $\Delta = b^2 - 4ac$.'
+  - eq: 'q = -\frac{b^2 - 4ac}{4a}'
+    op: 'Wstawiamy symbol wyróżnika $\Delta = b^2 - 4ac$'
+    why: 'Otrzymujemy zwięzłą, klasyczną postać wzoru na drugą współrzędną wierzchołka.'
+  - label: 'Krok 4 – Wzór końcowy na $q$'
+    eq: 'q = -\frac{\Delta}{4a}'
+result: 'Dla każdej funkcji kwadratowej (również gdy $\Delta < 0$) wierzchołek ma współrzędne $p = -\frac{b}{2a}$ oraz $q = -\frac{\Delta}{4a}$.'
+```
 
 Jest jeszcze jedna genialna droga do $q$: skoro wierzchołek $W(p, q)$ jest punktem leżącym na wykresie funkcji $f$, to jego druga współrzędna jest po prostu wartością funkcji dla argumentu $p$:
 
@@ -172,85 +233,133 @@ done: Strategia gotowa!
 
 Zapisz funkcję $f(x) = -x^2 + 6x - 5$ w postaci kanonicznej oraz iloczynowej.
 
-**Rozwiązanie:**
-
-Odczytujemy współczynniki: $a = -1$, $b = 6$, $c = -5$.
-
-1. **Postać kanoniczna:**
-   $$
-   p = -\frac{b}{2a} = -\frac{6}{2 \cdot (-1)} = -\frac{6}{-2} = 3
-   $$
-   Liczymy $q$ jako $f(3)$ (pamiętaj: $-3^2 = -(3^2) = -9$, znak minus stoi przed potęgą!):
-   $$
-   q = f(3) = -3^2 + 6 \cdot 3 - 5 = -9 + 18 - 5 = 4
-   $$
-   Wstawiamy $a = -1$, $p = 3$, $q = 4$ do wzoru $a(x - p)^2 + q$:
-   $$
-   f(x) = -(x - 3)^2 + 4
-   $$
-
-2. **Postać iloczynowa:**
-   Liczymy wyróżnik $\Delta$:
-   $$
-   \Delta = b^2 - 4ac = 6^2 - 4 \cdot (-1) \cdot (-5) = 36 - 20 = 16 > 0, \qquad \sqrt{\Delta} = 4
-   $$
-   Wyznaczamy miejsca zerowe:
-   $$
-   x_1 = \frac{-6 - 4}{2 \cdot (-1)} = \frac{-10}{-2} = 5, \qquad x_2 = \frac{-6 + 4}{2 \cdot (-1)} = \frac{-2}{-2} = 1
-   $$
-   (Zauważ kontrolnie: średnia z $1$ i $5$ to $\frac{1 + 5}{2} = 3 = p$!)
-   Wstawiamy $a = -1$, $x_1 = 1$, $x_2 = 5$ do wzoru $a(x - x_1)(x - x_2)$:
-   $$
-   f(x) = -(x - 1)(x - 5)
-   $$
-   Pamiętaj o znaku minus ($a = -1$) z przodu – bez niego ramiona byłyby odwrócone do góry!
+```derivation
+title: 'Przykład 1 – Przejście z postaci ogólnej na kanoniczną i iloczynową'
+intro: 'Odczytujemy współczynniki funkcji $f(x) = -x^2 + 6x - 5$: $a = -1$, $b = 6$, $c = -5$.'
+steps:
+  - label: 'Krok 1 – Pierwsza współrzędna wierzchołka $p$'
+    eq: 'p = -\frac{b}{2a} = -\frac{6}{2 \cdot (-1)}'
+    op: 'Obliczamy ułamek, pilnując dwóch minusów'
+    why: 'W mianowniku mamy $-2$, a minus przed ułamkiem z minusem w mianowniku daje wynik dodatni.'
+  - eq: 'p = 3'
+    op: 'Obliczamy drugą współrzędną wierzchołka jako $q = f(3)$'
+    why: 'Ponieważ $p = 3$ jest prostą liczbą całkowitą, podstawienie $x = 3$ do wzoru funkcji jest szybsze niż liczenie $-\frac{\Delta}{4a}$.'
+  - label: 'Krok 2 – Druga współrzędna wierzchołka $q$'
+    eq: 'q = f(3) = -3^2 + 6 \cdot 3 - 5'
+    note: 'Uwaga na kolejność działań: $-3^2$ oznacza $-(3^2) = -9$, bo znak minus stoi przed potęgą!'
+    op: 'Wykonujemy działania arytmetyczne'
+    why: 'Otrzymujemy $-9 + 18 - 5$, co daje $4$.'
+  - eq: 'q = 4'
+    op: 'Wstawiamy $a = -1$, $p = 3$, $q = 4$ do postaci kanonicznej'
+    why: 'Pamiętamy o zachowaniu znaku minus przed nawiasem (ponieważ $a = -1$).'
+  - label: 'Krok 3 – Postać kanoniczna'
+    eq: 'f(x) = -(x - 3)^2 + 4'
+    op: 'Przechodzimy do postaci iloczynowej – obliczamy wyróżnik $\Delta$'
+    why: 'Aby wyznaczyć miejsca zerowe, sprawdzamy najpierw znak wyróżnika $\Delta = b^2 - 4ac$.'
+  - label: 'Krok 4 – Wyróżnik $\Delta$'
+    eq: '\Delta = 6^2 - 4 \cdot (-1) \cdot (-5) = 36 - 20 = 16'
+    note: 'Ponieważ $\Delta = 16 > 0$, mamy dwa miejsca zerowe oraz $\sqrt{\Delta} = 4$.'
+    op: 'Obliczamy pierwsze miejsce zerowe $x_1$'
+    why: 'Korzystamy ze wzoru $x_{1,2} = \frac{-b \pm \sqrt{\Delta}}{2a}$, podstawiając $b = 6$, $\sqrt{\Delta} = 4$ i $2a = -2$.'
+  - label: 'Krok 5 – Miejsca zerowe'
+    eq: 'x_1 = \frac{-6 - 4}{2 \cdot (-1)} = 5'
+    op: 'Obliczamy drugie miejsce zerowe $x_2$'
+    why: 'Tym razem bierzemy znak plus przed $\sqrt{\Delta}$.'
+  - eq: 'x_2 = \frac{-6 + 4}{2 \cdot (-1)} = 1'
+    note: 'Szybka kontrola z symetrii: średnia z $1$ i $5$ wynosi $\frac{1 + 5}{2} = 3$, czyli dokładnie tyle samo co $p$!'
+    op: 'Zapisujemy postać iloczynową $f(x) = a(x - x_1)(x - x_2)$'
+    why: 'Wstawiamy $a = -1$ oraz oba miejsca zerowe $1$ i $5$. Nie wolno zgubić minusa z przodu, bo bez niego ramiona paraboli byłyby odwrócone do góry!'
+  - label: 'Krok 6 – Postać iloczynowa'
+    eq: 'f(x) = -(x - 1)(x - 5)'
+result: 'Postać kanoniczna: $f(x) = -(x - 3)^2 + 4$. Postać iloczynowa: $f(x) = -(x - 1)(x - 5)$.'
+```
 
 ### Przykład 2: Wyznaczanie wzoru z wierzchołka i punktu
 
 Wyznacz wzór w postaci ogólnej funkcji kwadratowej $f$, której wykres ma wierzchołek $W(-2, 5)$ i przechodzi przez punkt $A(0, -3)$.
 
-**Rozwiązanie:**
-
-1. Znamy wierzchołek $p = -2$, $q = 5$, więc zaczynamy od postaci kanonicznej:
-   $$
-   f(x) = a\bigl(x - (-2)\bigr)^2 + 5 = a(x + 2)^2 + 5
-   $$
-2. Punkt $A(0, -3)$ leży na wykresie, czyli $f(0) = -3$:
-   $$
-   a(0 + 2)^2 + 5 = -3 \implies 4a + 5 = -3 \implies 4a = -8 \implies a = -2
-   $$
-3. Otrzymujemy postać kanoniczną $f(x) = -2(x + 2)^2 + 5$ i zamieniamy ją na ogólną:
-   $$
-   f(x) = -2(x^2 + 4x + 4) + 5 = -2x^2 - 8x - 8 + 5 = -2x^2 - 8x - 3
-   $$
-4. Szybka kontrola: wyraz wolny to $c = -3$, więc $f(0) = -3$ – zgadza się z punktem $A(0, -3)$!
+```derivation
+title: 'Przykład 2 – Wyznaczanie wzoru z wierzchołka i punktu'
+steps:
+  - label: 'Krok 1 – Start od postaci kanonicznej'
+    text: 'Znamy współrzędne wierzchołka $p = -2$ i $q = 5$, więc podstawiamy je do $f(x) = a(x - p)^2 + q$:'
+    eq: 'f(x) = a\bigl(x - (-2)\bigr)^2 + 5'
+    op: 'Upraszczamy podwójny minus w nawiasie'
+    why: 'Odejmowanie liczby ujemnej $-2$ zamienia się w dodawanie $+2$.'
+  - eq: 'f(x) = a(x + 2)^2 + 5'
+    op: 'Podstawiamy współrzędne punktu $A(0, -3)$, czyli $f(0) = -3$'
+    why: 'Punkt $A$ leży na paraboli, więc jego współrzędne muszą spełniać wzór funkcji – to daje równanie na jedyną niewiadomą $a$.'
+  - label: 'Krok 2 – Wyznaczenie współczynnika $a$'
+    eq: 'a(0 + 2)^2 + 5 = -3'
+    op: 'Obliczamy potęgę $(0 + 2)^2 = 4$'
+    why: 'Upraszczamy równanie liniowe względem $a$.'
+  - eq: '4a + 5 = -3'
+    op: 'Odejmujemy $5$ od obu stron równania'
+    why: 'Oddzielamy wyraz z niewiadomą $a$ od wyrazów wolnych.'
+  - eq: '4a = -8'
+    op: 'Dzielimy obie strony przez $4$'
+    why: 'Wyznaczamy dokładną wartość współczynnika $a$.'
+  - eq: 'a = -2'
+    op: 'Zapisujemy postać kanoniczną i przechodzimy do ogólnej'
+    why: 'W poleceniu poproszono o postać ogólną, więc musimy rozwinąć nawias ze wzoru skróconego mnożenia.'
+  - label: 'Krok 3 – Zamiana na postać ogólną'
+    eq: 'f(x) = -2(x + 2)^2 + 5'
+    op: 'Rozwijamy kwadrat sumy $(x + 2)^2 = x^2 + 4x + 4$'
+    why: 'Zostawiamy współczynnik $-2$ przed nawiasem, aby najpierw bezpiecznie podnieść dwumian do kwadratu.'
+  - eq: 'f(x) = -2(x^2 + 4x + 4) + 5'
+    op: 'Mnożymy każdy wyraz w nawiasie przez $-2$'
+    why: 'Każdy z trzech składników dostaje znak ujemny.'
+  - eq: 'f(x) = -2x^2 - 8x - 8 + 5'
+    op: 'Redukujemy wyrazy wolne ($-8 + 5 = -3$)'
+    why: 'Otrzymujemy końcową postać ogólną.'
+  - label: 'Krok 4 – Postać ogólna'
+    eq: 'f(x) = -2x^2 - 8x - 3'
+    note: 'Szybka kontrola: wyraz wolny to $c = -3$, więc $f(0) = -3$ – zgadza się z punktem $A(0, -3)$!'
+result: 'Szukany wzór w postaci ogólnej to $f(x) = -2x^2 - 8x - 3$.'
+```
 
 ### Przykład 3: Sprytny skrót z iloczynowej do kanonicznej
 
 Funkcja kwadratowa $f$ ma miejsca zerowe $-1$ oraz $4$, a dla argumentu $2$ przyjmuje wartość $-12$. Zapisz jej wzór w postaci iloczynowej i kanonicznej.
 
-**Rozwiązanie:**
-
-1. Znamy miejsca zerowe $x_1 = -1$ i $x_2 = 4$, więc zaczynamy od postaci iloczynowej:
-   $$
-   f(x) = a\bigl(x - (-1)\bigr)(x - 4) = a(x + 1)(x - 4)
-   $$
-2. Wykorzystujemy informację $f(2) = -12$:
-   $$
-   a(2 + 1)(2 - 4) = -12 \implies a \cdot 3 \cdot (-2) = -12 \implies -6a = -12 \implies a = 2
-   $$
-   Postać iloczynowa to $f(x) = 2(x + 1)(x - 4)$.
-3. Przechodzimy do kanonicznej bez wymnażania nawiasów – z symetrii paraboli!
-   $$
-   p = \frac{-1 + 4}{2} = \frac{3}{2} = 1{,}5
-   $$
-   $$
-   q = f(1{,}5) = 2(1{,}5 + 1)(1{,}5 - 4) = 2 \cdot 2{,}5 \cdot (-2{,}5) = -12{,}5 = -\frac{25}{2}
-   $$
-   Postać kanoniczna:
-   $$
-   f(x) = 2\left(x - \frac{3}{2}\right)^2 - \frac{25}{2}
-   $$
+```derivation
+title: 'Przykład 3 – Z postaci iloczynowej do kanonicznej przez symetrię'
+steps:
+  - label: 'Krok 1 – Start od postaci iloczynowej'
+    text: 'Wstawiamy miejsca zerowe $x_1 = -1$ oraz $x_2 = 4$ do wzoru $f(x) = a(x - x_1)(x - x_2)$:'
+    eq: 'f(x) = a(x + 1)(x - 4)'
+    note: 'Zauważ, że $x - (-1) = x + 1$.'
+    op: 'Wykorzystujemy warunek $f(2) = -12$'
+    why: 'Podstawienie $x = 2$ i $f(2) = -12$ pozwala wyznaczyć jedyny nieznany parametr $a$.'
+  - label: 'Krok 2 – Wyznaczenie współczynnika $a$'
+    eq: 'a(2 + 1)(2 - 4) = -12'
+    op: 'Obliczamy wartości w nawiasach i mnożymy je'
+    why: 'Mamy $3 \cdot (-2) = -6$.'
+  - eq: '-6a = -12'
+    op: 'Dzielimy obie strony przez $-6$'
+    why: 'Otrzymujemy wartość współczynnika $a$ i gotową postać iloczynową.'
+  - eq: 'a = 2'
+    op: 'Zapisujemy postać iloczynową'
+    why: 'Mamy już wszystkie dane do pierwszej części odpowiedzi.'
+  - label: 'Krok 3 – Postać iloczynowa'
+    eq: 'f(x) = 2(x + 1)(x - 4)'
+    op: 'Wyznaczamy $p$ ze średniej miejsc zerowych'
+    why: 'Dzięki symetrii paraboli nie trzeba wymnażać nawiasów do postaci ogólnej – wierzchołek leży dokładnie pośrodku między $-1$ a $4$.'
+  - label: 'Krok 4 – Współrzędne wierzchołka $p$ i $q$'
+    eq: 'p = \frac{-1 + 4}{2} = \frac{3}{2}'
+    note: 'Czyli $p = 1{,}5$.'
+    op: 'Obliczamy $q = f(1{,}5)$ bezpośrednio z postaci iloczynowej'
+    why: 'Wstawienie $1{,}5$ do iloczynu daje bardzo łatwe mnożenie $2{,}5 \cdot (-2{,}5)$.'
+  - eq: 'q = 2(1{,}5 + 1)(1{,}5 - 4)'
+    op: 'Obliczamy wartości w nawiasach i mnożymy'
+    why: 'Najpierw obliczamy $2 \cdot 2{,}5 = 5$, a następnie $5 \cdot (-2{,}5) = -12{,}5$.'
+  - eq: 'q = -12{,}5 = -\frac{25}{2}'
+    op: 'Wstawiamy $a = 2$, $p = \frac{3}{2}$ i $q = -\frac{25}{2}$ do postaci kanonicznej'
+    why: 'Zachowujemy ten sam współczynnik $a = 2$ przed nawiasem.'
+  - label: 'Krok 5 – Postać kanoniczna'
+    eq: 'f(x) = 2\left(x - \frac{3}{2}\right)^2 - \frac{25}{2}'
+result: 'Postać iloczynowa: $f(x) = 2(x + 1)(x - 4)$. Postać kanoniczna: $f(x) = 2\left(x - \frac{3}{2}\right)^2 - \frac{25}{2}$.'
+```
 
 ## Czas na samodzielną próbę
 
@@ -258,29 +367,61 @@ Funkcja kwadratowa $f$ ma miejsca zerowe $-1$ oraz $4$, a dla argumentu $2$ przy
 title: Zadanie 1 – Pełna przemiana
 prompt: 'Zapisz funkcję kwadratową $f(x) = 3x^2 + 12x + 9$ w postaci kanonicznej oraz w postaci iloczynowej.'
 hint: 'Najpierw odczytaj $a = 3$, $b = 12$, $c = 9$. Do kanonicznej policz $p = -\frac{b}{2a}$ i $q = f(p)$. Do iloczynowej policz $\Delta$ albo przyrównaj postać kanoniczną do zera. Nie zgub trójki przed nawiasem!'
+intro: 'Odczytujemy współczynniki: $a = 3$, $b = 12$, $c = 9$.'
+steps:
+  - label: 'Krok 1 – Pierwsza współrzędna wierzchołka $p$'
+    eq: 'p = -\frac{12}{2 \cdot 3} = -2'
+    op: 'Obliczamy $q = f(-2)$'
+    why: 'Wartość funkcji w punkcie $p = -2$ daje drugą współrzędną wierzchołka paraboli.'
+  - label: 'Krok 2 – Druga współrzędna wierzchołka $q$'
+    eq: 'q = 3 \cdot (-2)^2 + 12 \cdot (-2) + 9'
+    op: 'Wykonujemy potęgowanie i mnożenie'
+    why: 'Mamy $3 \cdot 4 = 12$ oraz $12 \cdot (-2) = -24$, więc $12 - 24 + 9 = -3$.'
+  - eq: 'q = -3'
+    op: 'Zapisujemy postać kanoniczną z zachowaniem $a = 3$'
+    why: 'Podstawiamy $a = 3$, $p = -2$ (więc $x - (-2) = x + 2$) oraz $q = -3$.'
+  - label: 'Krok 3 – Postać kanoniczna'
+    eq: 'f(x) = 3(x + 2)^2 - 3'
+    op: 'Obliczamy wyróżnik $\Delta$, aby znaleźć miejsca zerowe'
+    why: 'Wyróżnik rozstrzyga, czy istnieje postać iloczynowa, i pozwala obliczyć $x_1$ oraz $x_2$.'
+  - label: 'Krok 4 – Wyróżnik $\Delta$'
+    eq: '\Delta = 12^2 - 4 \cdot 3 \cdot 9 = 144 - 108 = 36'
+    note: 'Stąd $\sqrt{\Delta} = 6$.'
+    op: 'Obliczamy pierwsze miejsce zerowe $x_1$'
+    why: 'Stosujemy wzór $x_1 = \frac{-b - \sqrt{\Delta}}{2a}$ dla $b = 12$, $\sqrt{\Delta} = 6$ i $2a = 6$.'
+  - label: 'Krok 5 – Miejsca zerowe'
+    eq: 'x_1 = \frac{-12 - 6}{6} = -3'
+    op: 'Obliczamy drugie miejsce zerowe $x_2$'
+    why: 'Bierzemy znak plus przed $\sqrt{\Delta}$.'
+  - eq: 'x_2 = \frac{-12 + 6}{6} = -1'
+    op: 'Zapisujemy postać iloczynową $f(x) = a(x - x_1)(x - x_2)$'
+    why: 'Nie wolno zgubić współczynnika $a = 3$ przed nawiasami; minusy przy pierwiastkach zamieniają się w plusy: $x - (-3) = x + 3$ oraz $x - (-1) = x + 1$.'
+  - label: 'Krok 6 – Postać iloczynowa'
+    eq: 'f(x) = 3(x + 3)(x + 1)'
+result: 'Postać kanoniczna: $f(x) = 3(x + 2)^2 - 3$. Postać iloczynowa: $f(x) = 3(x + 3)(x + 1)$.'
 answer: |
-  Mamy $a = 3$, $b = 12$, $c = 9$.
-
-  **Postać kanoniczna:**
-  - $p = -\frac{12}{2 \cdot 3} = -2$,
-  - $q = f(-2) = 3 \cdot (-2)^2 + 12 \cdot (-2) + 9 = 12 - 24 + 9 = -3$.
-  Zatem: $f(x) = 3(x + 2)^2 - 3$.
-
-  **Postać iloczynowa:**
-  - $\Delta = 12^2 - 4 \cdot 3 \cdot 9 = 144 - 108 = 36$, więc $\sqrt{\Delta} = 6$.
-  - $x_1 = \frac{-12 - 6}{6} = -3$ oraz $x_2 = \frac{-12 + 6}{6} = -1$.
-  (Można też rozwiązać $3(x + 2)^2 - 3 = 0 \iff (x + 2)^2 = 1 \iff x + 2 = 1$ lub $x + 2 = -1$, co od razu daje $x = -1$ lub $x = -3$!)
-  Zatem: $f(x) = 3(x + 3)(x + 1)$.
+  *Wskazówka alternatywna:* miejsca zerowe można też znaleźć bezpośrednio z postaci kanonicznej, rozwiązując równanie $3(x + 2)^2 - 3 = 0$, co po podzieleniu przez $3$ daje $(x + 2)^2 = 1$, a stąd $x + 2 = 1$ (czyli $x = -1$) lub $x + 2 = -1$ (czyli $x = -3$).
 ```
 
 ```reveal
 title: Zadanie 2 – Czy ta parabola ma postać iloczynową?
 prompt: 'Funkcja kwadratowa dana jest wzorem $g(x) = 2(x - 3)^2 + 5$. Rozstrzygnij bez obliczania delty, czy tę funkcję można zapisać w postaci iloczynowej, i uzasadnij odpowiedź.'
 hint: 'Zastanów się, jaka może być najmniejsza wartość wyrażenia $2(x - 3)^2 + 5$ dla dowolnego $x \in \mathbb{R}$. Czy $g(x)$ może kiedykolwiek wynieść zero?'
-answer: |
-  **Nie można** zapisać funkcji $g$ w postaci iloczynowej w zbiorze liczb rzeczywistych.
-
-  **Uzasadnienie:** dla każdego $x \in \mathbb{R}$ kwadrat $(x - 3)^2$ jest nieujemny, więc $2(x - 3)^2 \ge 0$. Po dodaniu $5$ otrzymujemy $g(x) \ge 5 > 0$ dla wszystkich liczb rzeczywistych. Wykres funkcji $g$ ma wierzchołek $W(3, 5)$ nad osią $OX$ i ramiona skierowane w górę, więc nie przecina osi $OX$ – funkcja nie ma miejsc zerowych ($\Delta < 0$), a bez nich postać iloczynowa nie istnieje.
+steps:
+  - label: 'Krok 1 – Znak kwadratu dla każdego $x \in \mathbb{R}$'
+    eq: '(x - 3)^2 \ge 0'
+    op: 'Mnożymy obie strony przez dodatnią liczbę $2$'
+    why: 'Kwadrat liczby rzeczywistej nigdy nie jest ujemny, a mnożenie nierówności przez liczbę dodatnią zachowuje jej zwrot.'
+  - eq: '2(x - 3)^2 \ge 0'
+    op: 'Dodajemy $5$ do obu stron nierówności'
+    why: 'Odtwarzamy pełny wzór funkcji $g(x)$ po lewej stronie, aby wyznaczyć jej najmniejszą możliwą wartość.'
+  - label: 'Krok 2 – Najmniejsza wartość funkcji $g$'
+    eq: 'g(x) = 2(x - 3)^2 + 5 \ge 5'
+    op: 'Porównujemy zbiór wartości funkcji z zerem'
+    why: 'Wierzchołek $W(3, 5)$ leży nad osią $OX$, a ramiona paraboli idą w górę ($a = 2 > 0$), więc wykres nigdy nie osiąga poziomu $y = 0$.'
+  - label: 'Krok 3 – Wniosek o miejscach zerowych'
+    eq: 'g(x) > 0 \quad \text{dla każdego } x \in \mathbb{R}'
+result: '**Nie można** zapisać funkcji $g$ w postaci iloczynowej w zbiorze liczb rzeczywistych – funkcja nie ma miejsc zerowych ($\Delta < 0$), a bez nich postać iloczynowa nie istnieje.'
 ```
 
 ## Które okulary założyć?
@@ -329,24 +470,62 @@ questions:
       - text: '$f(x) = (x + 3)^2 + 2$'
         feedback: 'Sprawdź znak $p$: $p = -\frac{-6}{2 \cdot 1} = 3$, więc w nawiasie stoi $(x - 3)^2$.'
       - text: '$f(x) = (x - 3)^2 + 11$'
-        feedback: 'Po rozwinięciu $(x - 3)^2 + 11 = x^2 - 6x + 9 + 11 = x^2 - 6x + 20 \neq x^2 - 6x + 11$. Zauważ, że $q = f(3) = 9 - 18 + 11 = 2$.'
+        feedback: 'Po rozwinięciu $(x - 3)^2 + 11$ daje wyraz wolny $9 + 11 = 20$, a nie $11$. Poprawną wartość $q$ daje obliczenie $f(3) = 2$.'
       - text: '$f(x) = (x - 6)^2 - 25$'
         feedback: 'Zapomniano podzielić $-b$ przez $2a$: $p = \frac{6}{2} = 3$, a nie $6$.'
       - text: '$f(x) = (x - 3)^2 + 2$'
         correct: true
-    explanation: 'Obliczamy $p = -\frac{-6}{2 \cdot 1} = 3$ oraz $q = f(3) = 3^2 - 6 \cdot 3 + 11 = 9 - 18 + 11 = 2$. Po podstawieniu do $a(x - p)^2 + q$ dostajemy $f(x) = (x - 3)^2 + 2$.'
+    explanation: |
+      Najpierw wyznaczamy pierwszą współrzędną wierzchołka:
+
+      $$
+      p = -\frac{-6}{2 \cdot 1} = 3
+      $$
+
+      Następnie obliczamy drugą współrzędną jako wartość $f(3)$:
+
+      $$
+      q = 3^2 - 6 \cdot 3 + 11 = 2
+      $$
+
+      Po podstawieniu $a = 1$, $p = 3$ i $q = 2$ do postaci kanonicznej otrzymujemy:
+
+      $$
+      f(x) = (x - 3)^2 + 2
+      $$
 
   - question: 'Wykres funkcji kwadratowej ma miejsca zerowe $2$ i $6$ oraz przecina oś $OY$ w punkcie $(0, 24)$. Ile wynosi współczynnik $a$ tej funkcji?'
     options:
       - text: '$a = -2$'
-        feedback: 'Sprawdź iloczyn dwóch liczb ujemnych: $(0 - 2)(0 - 6) = (-2) \cdot (-6) = +12$, więc $12a = 24 \implies a = 2$.'
+        feedback: 'Sprawdź iloczyn dwóch liczb ujemnych: $(-2) \cdot (-6) = 12$, skąd równanie $12a = 24$ daje dodatnie $a = 2$.'
       - text: '$a = 2$'
         correct: true
       - text: '$a = 3$'
         feedback: 'Podstaw $x = 0$ do $a(x - 2)(x - 6)$: otrzymasz $a \cdot (-2) \cdot (-6) = 12a$, a $24 : 12 = 2$.'
       - text: '$a = 24$'
         feedback: 'Liczba $24$ to wyraz wolny $c$ w postaci ogólnej, a nie współczynnik $a$ przy $x^2$.'
-    explanation: 'Zapisujemy postać iloczynową $f(x) = a(x - 2)(x - 6)$. Ponieważ $f(0) = 24$, otrzymujemy $a(0 - 2)(0 - 6) = 24 \implies 12a = 24 \implies a = 2$.'
+    explanation: |
+      Zapisujemy postać iloczynową dla miejsc zerowych $2$ i $6$:
+
+      $$
+      f(x) = a(x - 2)(x - 6)
+      $$
+
+      Wykorzystujemy warunek $f(0) = 24$:
+
+      $$
+      a(0 - 2)(0 - 6) = 24
+      $$
+
+      Mnożymy oba nawiasy i wyznaczamy $a$:
+
+      $$
+      12a = 24
+      $$
+
+      $$
+      a = 2
+      $$
 ```
 
 ## Podsumowanie

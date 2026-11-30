@@ -41,16 +41,37 @@ Sześcian rozpadł się idealnie, bez żadnej szczeliny i bez nakładania się, 
                                                  = (1/3) * Pp * H !
 ```
 
-Spójrz na tę linijkę jeszcze raz – to jedno z najpiękniejszych objawień w szkolnej matematyce:
+Spójrz na to wyprowadzenie krok po kroku – to jedno z najpiękniejszych objawień w szkolnej matematyce:
+
+```derivation
+title: 'Wyprowadzenie wzoru na objętość ostrosłupa z podziału sześcianu'
+steps:
+  - label: 'Krok 1 – Suma objętości 6 przystających ostrosłupów'
+    text: 'Sześć identycznych ostrosłupów wypełnia cały sześcian o krawędzi $a$:'
+    eq: '6 \cdot V_{\text{ostrosłupa}} = a^3'
+    op: 'Dzielimy obie strony równania przez $6$'
+    why: 'Skoro sześć przystających ostrosłupów daje objętość sześcianu $a^3$, jeden ostrosłup stanowi $\frac{1}{6}$ tej objętości.'
+  - eq: 'V_{\text{ostrosłupa}} = \frac{1}{6} a^3'
+    op: 'Rozpisujemy $\frac{1}{6} a^3$ przez pole podstawy $a^2$ i wysokość $\frac{a}{2}$'
+    why: 'Rozbijamy czynnik $\frac{1}{6} = \frac{1}{3} \cdot \frac{1}{2}$ oraz $a^3 = a^2 \cdot a$, aby wyodrębnić pole ściany sześcianu $P_p = a^2$ i wysokość $H = \frac{a}{2}$.'
+  - label: 'Krok 2 – Wyodrębnienie pola podstawy i wysokości'
+    eq: 'V_{\text{ostrosłupa}} = \frac{1}{3} \cdot a^2 \cdot \frac{a}{2}'
+    op: 'Podstawiamy $P_p = a^2$ oraz $H = \frac{a}{2}$'
+    why: 'Zapisujemy wzór w postaci uniwersalnej, niezależnej od krawędzi $a$.'
+  - eq: 'V_{\text{ostrosłupa}} = \frac{1}{3} P_p \cdot H'
+result: 'Objętość ostrosłupa wynosi dokładnie $\frac{1}{3}$ iloczynu pola podstawy i wysokości.'
+```
+
+Ten sam wynik daje drugi słynny podział sześcianu o krawędzi $a$: jeśli wybierzesz **jeden narożnik** sześcianu jako wspólny wierzchołek i połączysz go z trzema ścianami, które nie stykają się z tym narożnikiem (podłogą, tylną ścianą i prawą ścianą), sześcian rozpadnie się dokładnie na **trzy przystające ostrosłupy skośne** o podstawie $P_p = a^2$ i wysokości $H = a$:
 
 $$
-6 \cdot V_{\text{ostrosłupa}} = a^3 \implies V_{\text{ostrosłupa}} = \frac{1}{6} a^3 = \frac{1}{3} \cdot a^2 \cdot \frac{a}{2} = \frac{1}{3} P_p \cdot H
+3 \cdot V_{\text{skośnego}} = a^3
 $$
 
-Ten sam wynik daje drugi słynny podział sześcianu o krawędzi $a$: jeśli wybierzesz **jeden narożnik** sześcianu jako wspólny wierzchołek i połączysz go z trzema ścianami, które nie stykają się z tym narożnikiem (podłogą, tylną ścianą i prawą ścianą), sześcian rozpadnie się dokładnie na **trzy przystające ostrosłupy skośne** o podstawie $a^2$ i wysokości $a$:
+Dzieląc obie strony przez $3$ i zapisując $a^3 = a^2 \cdot a = P_p \cdot H$, otrzymujemy dokładnie ten sam wzór:
 
 $$
-3 \cdot V_{\text{skośnego}} = a^3 \implies V_{\text{skośnego}} = \frac{1}{3} a^2 \cdot a = \frac{1}{3} P_p \cdot H
+V_{\text{skośnego}} = \frac{1}{3} P_p \cdot H
 $$
 
 A dlaczego ten wzór działa dla **każdego** ostrosłupa – niezależnie od kształtu podstawy i tego, czy jest prosty, czy pochylony? Z powodu **zasady Cavalieriego**: wyobraź sobie wysoki stos cienkich kart do gry. Jeśli przesuniesz karty w bok, tworząc pochyloną wieżę, objętość stosu nie zmieni się ani o milimetr, ponieważ każdy poziomy przekrój na tej samej wysokości zachowuje to samo pole!
@@ -59,23 +80,33 @@ A dlaczego w 2D mamy $\frac{1}{2}$, a w 3D już $\frac{1}{3}$? W płaskim trójk
 
 ## Przekątna prostopadłościanu: twierdzenie Pitagorasa dwa razy pod rząd
 
-Skąd bierze się słynny wzór na najdłuższą przekątną prostopadłościanu (na przykład na najdłuższy kij, który zmieści się w zamkniętym pudełku o wymiarach $a$, $b$, $c$)?
+Skąd bierze się słynny wzór na najdłuższą przekątną prostopadłościanu (na przykład na najdłuższy kij, który zmieści się w zamkniętym pudełku o wymiarach $a$, $b$, $c$)? Wystarczy dwukrotnie użyć twierdzenia Pitagorasa:
 
-Wystarczy dwukrotnie użyć twierdzenia Pitagorasa:
-1. Najpierw leżymy płasko na podłodze (prostokąt $a \times b$). Przekątna podłogi $d$ spełnia warunek:
-   $$
-   d^2 = a^2 + b^2
-   $$
-2. Teraz „podnosimy się” pionowo wzdłuż wysokości $c$ do przeciwległego narożnika na suficie. Odcinki $d$ (po podłodze) i $c$ (pionowo w górę) są do siebie prostopadłe, więc przekątna prostopadłościanu $D$ jest przeciwprostokątną w nowym trójkącie prostokątnym:
-   $$
-   D^2 = d^2 + c^2 = a^2 + b^2 + c^2 \implies D = \sqrt{a^2 + b^2 + c^2}
-   $$
-
-Dla sześcianu ($a = b = c$) natychmiast dostajemy:
-
-$$
-D = \sqrt{a^2 + a^2 + a^2} = \sqrt{3a^2} = a\sqrt{3}
-$$
+```derivation
+title: 'Wyprowadzenie wzoru na przekątną prostopadłościanu i sześcianu'
+steps:
+  - label: 'Krok 1 – Przekątna podłogi (prostokąt a × b)'
+    text: 'W prostokącie podstawy o bokach $a$ i $b$ przekątna $d$ spełnia twierdzenie Pitagorasa:'
+    eq: 'd^2 = a^2 + b^2'
+    op: 'Przechodzimy do pionowego trójkąta prostokątnego z bokami $d$, $c$ i przekątną bryły $D$'
+    why: 'Krawędź pionowa $c$ jest prostopadła do całej płaszczyzny podłogi, więc tworzy kąt prosty z przekątną $d$.'
+  - label: 'Krok 2 – Przekątna prostopadłościanu D'
+    eq: 'D^2 = d^2 + c^2'
+    op: 'Podstawiamy $d^2 = a^2 + b^2$ z kroku 1'
+    why: 'Eliminujemy pomocniczą przekątną podłogi $d$, aby wyrazić $D^2$ wyłącznie przez krawędzie prostopadłościanu.'
+  - eq: 'D^2 = a^2 + b^2 + c^2'
+    op: 'Wyciągamy pierwiastek kwadratowy (ponieważ $D > 0$)'
+    why: 'Długość odcinka jest dodatnia, więc wybieramy wyłącznie pierwiastek dodatni.'
+  - eq: 'D = \sqrt{a^2 + b^2 + c^2}'
+    op: 'Podstawiamy $a = b = c$ dla przypadku szczególnego – sześcianu'
+    why: 'W sześcianie wszystkie trzy krawędzie wychodzące z jednego wierzchołka mają tę samą długość $a$.'
+  - label: 'Krok 3 – Przekątna sześcianu'
+    eq: 'D = \sqrt{a^2 + a^2 + a^2} = \sqrt{3a^2}'
+    op: 'Wyłączamy $a$ przed znak pierwiastka (bo $a > 0$)'
+    why: 'Dla dodatniej długości $a$ zachodzi $\sqrt{a^2} = a$.'
+  - eq: 'D = a\sqrt{3}'
+result: 'Przekątna prostopadłościanu wynosi $D = \sqrt{a^2 + b^2 + c^2}$, a w sześcianie upraszcza się do $D = a\sqrt{3}$.'
+```
 
 ```callout
 kind: definicja
@@ -134,130 +165,136 @@ done: Ten pięciokrokowy schemat rozwiązuje niemal każde zadanie maturalne z w
 
 **Zadanie:** Przekątna ściany bocznej graniastosłupa prawidłowego trójkątnego ma długość $d_b = 8$ i tworzy z krawędzią podstawy kąt $\alpha = 60^\circ$. Oblicz objętość $V$ oraz pole powierzchni całkowitej $P_c$ tego graniastosłupa.
 
-**Rozwiązanie:**
-
-1. Ściana boczna graniastosłupa prostego jest **prostokątem** o wymiarach $a \times H$. Przekątna tego prostokąta ($d_b = 8$) dzieli go na dwa trójkąty prostokątne. Kąt $60^\circ$ leży między przekątną a krawędzią podstawy $a$:
-
-$$
-\cos 60^\circ = \frac{a}{8} \implies \frac{1}{2} = \frac{a}{8} \implies a = 4
-$$
-
-$$
-\sin 60^\circ = \frac{H}{8} \implies \frac{\sqrt{3}}{2} = \frac{H}{8} \implies H = 4\sqrt{3}
-$$
-
-   Szybkie sprawdzenie z Pitagorasa: $a^2 + H^2 = 4^2 + (4\sqrt{3})^2 = 16 + 48 = 64 = 8^2$. Zgadza się!
-
-2. Podstawą jest trójkąt równoboczny o boku $a = 4$, więc jego pole wynosi:
-
-$$
-P_p = \frac{a^2\sqrt{3}}{4} = \frac{16\sqrt{3}}{4} = 4\sqrt{3}
-$$
-
-3. Obliczamy objętość (uwaga na mnożenie pierwiastków: $\sqrt{3} \cdot \sqrt{3} = 3$!):
-
-$$
-V = P_p \cdot H = 4\sqrt{3} \cdot 4\sqrt{3} = 16 \cdot 3 = 48
-$$
-
-4. Pole boczne tworzą $3$ przystające prostokąty o wymiarach $a \times H$:
-
-$$
-P_b = 3 \cdot a \cdot H = 3 \cdot 4 \cdot 4\sqrt{3} = 48\sqrt{3}
-$$
-
-5. Pole powierzchni całkowitej (dwie podstawy plus ściany boczne):
-
-$$
-P_c = 2 P_p + P_b = 2 \cdot 4\sqrt{3} + 48\sqrt{3} = 8\sqrt{3} + 48\sqrt{3} = 56\sqrt{3}
-$$
+```derivation
+title: 'Przykład 1: Graniastosłup prawidłowy trójkątny z kątem 60°'
+steps:
+  - label: 'Krok 1 – Krawędź podstawy a ze ściany bocznej'
+    text: 'Ściana boczna to prostokąt $a \times H$ o przekątnej $d_b = 8$. Kąt $60^\circ$ leży między przekątną a krawędzią podstawy $a$:'
+    eq: '\cos 60^\circ = \frac{a}{8}'
+    op: 'Podstawiamy $\cos 60^\circ = \frac{1}{2}$'
+    why: 'Krawędź $a$ jest przyprostokątną przyległą do kąta $60^\circ$, a przekątna $8$ to przeciwprostokątna – łączy je cosinus.'
+  - eq: '\frac{1}{2} = \frac{a}{8}'
+    op: 'Mnożymy obie strony przez $8$'
+    why: 'Wyznaczamy długość krawędzi podstawy $a$.'
+  - eq: 'a = 4'
+    op: 'Wyznaczamy wysokość $H$ z funkcji sinus w tym samym trójkącie'
+    why: 'Wysokość $H$ leży naprzeciwko kąta $60^\circ$, więc stosujemy sinus.'
+  - label: 'Krok 2 – Wysokość graniastosłupa H'
+    eq: '\sin 60^\circ = \frac{H}{8}'
+    op: 'Podstawiamy $\sin 60^\circ = \frac{\sqrt{3}}{2}$'
+    why: 'Wstawiamy dokładną wartość sinusa kąta $60^\circ$.'
+  - eq: '\frac{\sqrt{3}}{2} = \frac{H}{8}'
+    op: 'Mnożymy obie strony przez $8$'
+    why: 'Skracamy $8$ z mianownikiem $2$ i dostajemy wysokość $H$.'
+  - eq: 'H = 4\sqrt{3}'
+    note: 'Szybkie sprawdzenie z Pitagorasa: $4^2 + (4\sqrt{3})^2 = 16 + 48 = 64$, czyli dokładnie $8^2$.'
+    op: 'Obliczamy pole trójkąta równobocznego w podstawie'
+    why: 'Podstawą graniastosłupa prawidłowego trójkątnego jest trójkąt równoboczny o boku $a = 4$.'
+  - label: 'Krok 3 – Pole podstawy i objętość'
+    eq: 'P_p = \frac{a^2\sqrt{3}}{4} = \frac{16\sqrt{3}}{4} = 4\sqrt{3}'
+    op: 'Mnożymy pole podstawy przez wysokość $H$ ($V = P_p \cdot H$)'
+    why: 'Pamiętamy, że $\sqrt{3} \cdot \sqrt{3} = 3$, więc wynik będzie liczbą całkowitą.'
+  - eq: 'V = 4\sqrt{3} \cdot 4\sqrt{3} = 16 \cdot 3 = 48'
+    op: 'Obliczamy pole boczne ($3$ przystające prostokąty $a \times H$)'
+    why: 'Graniastosłup trójkątny ma $3$ jednakowe ściany boczne.'
+  - label: 'Krok 4 – Pole boczne i pole powierzchni całkowitej'
+    eq: 'P_b = 3 \cdot a \cdot H = 3 \cdot 4 \cdot 4\sqrt{3} = 48\sqrt{3}'
+    op: 'Dodajemy dwie podstawy i pole boczne ($P_c = 2P_p + P_b$)'
+    why: 'Graniastosłup ma zawsze dwie przystające podstawy – dolną i górną.'
+  - eq: 'P_c = 2 \cdot 4\sqrt{3} + 48\sqrt{3} = 8\sqrt{3} + 48\sqrt{3} = 56\sqrt{3}'
+result: 'Objętość wynosi $V = 48$, a pole powierzchni całkowitej $P_c = 56\sqrt{3}$.'
+```
 
 ### Przykład 2: Ostrosłup prawidłowy czworokątny z danym cosinusem kąta
 
 **Zadanie:** W ostrosłupie prawidłowym czworokątnym wysokość ściany bocznej ma długość $h_b = 15$, a cosinus kąta $\beta$ nachylenia ściany bocznej do podstawy wynosi $\cos\beta = \frac{3}{5}$. Oblicz objętość $V$ i pole powierzchni całkowitej $P_c$ ostrosłupa.
 
-**Rozwiązanie:**
-
-1. Wyciągamy trójkąt prostokątny ściany bocznej: przyprostokątne to $r = \frac{a}{2}$ i $H$, a przeciwprostokątną jest wysokość ściany bocznej $h_b = 15$. Kąt $\beta$ leży przy odcinku $r$:
-
-$$
-\cos\beta = \frac{r}{h_b} \implies \frac{3}{5} = \frac{r}{15} \implies r = 15 \cdot \frac{3}{5} = 9
-$$
-
-2. Skoro połowa boku kwadratu wynosi $r = 9$, to cała krawędź podstawy ma długość:
-
-$$
-a = 2r = 18
-$$
-
-3. Wysokość ostrosłupa $H$ wyznaczamy z twierdzenia Pitagorasa (albo z jedynki trygonometrycznej: $\sin\beta = \sqrt{1 - \left(\frac{3}{5}\right)^2} = \frac{4}{5}$):
-
-$$
-H = \sqrt{h_b^2 - r^2} = \sqrt{15^2 - 9^2} = \sqrt{225 - 81} = \sqrt{144} = 12
-$$
-
-4. Obliczamy pole podstawy, objętość, pole boczne i pole całkowite:
-
-$$
-P_p = a^2 = 18^2 = 324
-$$
-
-$$
-V = \frac{1}{3} P_p \cdot H = \frac{1}{3} \cdot 324 \cdot 12 = 324 \cdot 4 = 1296
-$$
-
-$$
-P_b = 4 \cdot \frac{1}{2} \cdot a \cdot h_b = 2 \cdot 18 \cdot 15 = 540
-$$
-
-$$
-P_c = P_p + P_b = 324 + 540 = 864
-$$
+```derivation
+title: 'Przykład 2: Ostrosłup prawidłowy czworokątny z danym cosinusem'
+steps:
+  - label: 'Krok 1 – Promień wpisany r i krawędź podstawy a'
+    text: 'W trójkącie prostokątnym ściany bocznej $(r, H, h_b)$ przeciwprostokątną jest $h_b = 15$, a kąt $\beta$ leży przy odcinku $r = \frac{a}{2}$:'
+    eq: '\cos\beta = \frac{r}{h_b}'
+    op: 'Podstawiamy $\cos\beta = \frac{3}{5}$ oraz $h_b = 15$'
+    why: 'Cosinus łączy znaną przeciwprostokątną $h_b$ z szukanym odcinkiem $r$ leżącym przy kącie $\beta$.'
+  - eq: '\frac{3}{5} = \frac{r}{15}'
+    op: 'Mnożymy obie strony przez $15$'
+    why: 'Wyznaczamy połowę boku kwadratowej podstawy.'
+  - eq: 'r = 15 \cdot \frac{3}{5} = 9'
+    op: 'Podwajamy $r$, aby wyznaczyć krawędź podstawy $a$'
+    why: 'W kwadracie $r = \frac{a}{2}$, więc cały bok wynosi $a = 2r$.'
+  - eq: 'a = 2r = 18'
+    op: 'Obliczamy wysokość ostrosłupa $H$ z twierdzenia Pitagorasa'
+    why: 'W trójkącie $(r, H, h_b)$ znamy już $r = 9$ i $h_b = 15$. (Alternatywnie z jedynki trygonometrycznej $\sin\beta = \frac{4}{5}$, więc $H = 15 \cdot \frac{4}{5} = 12$.)'
+  - label: 'Krok 2 – Wysokość ostrosłupa H'
+    eq: 'H = \sqrt{h_b^2 - r^2} = \sqrt{15^2 - 9^2}'
+    op: 'Obliczamy różnicę kwadratów i wyciągamy pierwiastek'
+    why: 'Różnica $225 - 81 = 144$ daje dokładny wynik całkowity.'
+  - eq: 'H = \sqrt{225 - 81} = \sqrt{144} = 12'
+    op: 'Obliczamy pole kwadratowej podstawy $P_p = a^2$'
+    why: 'Pole podstawy jest potrzebne zarówno do objętości, jak i do pola całkowitego.'
+  - label: 'Krok 3 – Pole podstawy i objętość'
+    eq: 'P_p = 18^2 = 324'
+    op: 'Stosujemy wzór na objętość ostrosłupa $V = \frac{1}{3} P_p \cdot H$'
+    why: 'Skracamy ułamek $\frac{1}{3}$ z wysokością $H = 12$ (zostaje $4$).'
+  - eq: 'V = \frac{1}{3} \cdot 324 \cdot 12 = 324 \cdot 4 = 1\,296'
+    op: 'Obliczamy pole boczne ($4$ przystające trójkąty o podstawie $a$ i wysokości $h_b$)'
+    why: 'Cztery połówki dają po prostu $2 \cdot a \cdot h_b$.'
+  - label: 'Krok 4 – Pole boczne i pole powierzchni całkowitej'
+    eq: 'P_b = 4 \cdot \frac{1}{2} \cdot 18 \cdot 15 = 540'
+    op: 'Dodajemy jedną podstawę i pole boczne ($P_c = P_p + P_b$)'
+    why: 'Ostrosłup ma dokładnie jedną podstawę.'
+  - eq: 'P_c = 324 + 540 = 864'
+result: 'Objętość ostrosłupa wynosi $V = 1\,296$, a pole powierzchni całkowitej $P_c = 864$.'
+```
 
 ### Przykład 3: Most między dwoma trójkątami – gdy dana jest krawędź boczna
 
 **Zadanie:** Krawędź boczna ostrosłupa prawidłowego czworokątnego ma długość $b = 10$ i jest nachylona do płaszczyzny podstawy pod kątem $\alpha = 45^\circ$. Oblicz objętość $V$ i pole powierzchni całkowitej $P_c$ tego ostrosłupa.
 
-**Rozwiązanie:**
-
-To jedno z najważniejszych zadań treningowych: **nie wolno** wstawiać długości krawędzi bocznej $b = 10$ jako wysokości ściany bocznej $h_b$! Zobacz, jak przejść mostem z jednego trójkąta do drugiego:
-
-1. **Trójkąt 1 (krawędź boczna: $H$, $R$, $b = 10$, kąt $\alpha = 45^\circ$):**
-
-$$
-\sin 45^\circ = \frac{H}{10} \implies H = 10 \cdot \frac{\sqrt{2}}{2} = 5\sqrt{2}
-$$
-
-$$
-\cos 45^\circ = \frac{R}{10} \implies R = 10 \cdot \frac{\sqrt{2}}{2} = 5\sqrt{2}
-$$
-
-2. W kwadracie $R = \frac{a\sqrt{2}}{2}$, więc:
-
-$$
-\frac{a\sqrt{2}}{2} = 5\sqrt{2} \implies \frac{a}{2} = 5 \implies a = 10
-$$
-
-   Zwróć uwagę na miłą niespodziankę: $a = 10$ i $b = 10$, więc każda ściana boczna jest **trójkątem równobocznym** o boku $10$!
-
-3. **Trójkąt 2 (wyznaczenie wysokości ściany bocznej $h_b$):**
-   Z twierdzenia Pitagorasa dla trójkąta $(r, H, h_b)$, gdzie $r = \frac{a}{2} = 5$:
-
-$$
-h_b = \sqrt{r^2 + H^2} = \sqrt{5^2 + (5\sqrt{2})^2} = \sqrt{25 + 50} = \sqrt{75} = 5\sqrt{3}
-$$
-
-   (Zgadza się też ze wzorem na wysokość trójkąta równobocznego o boku $10$: $\frac{10\sqrt{3}}{2} = 5\sqrt{3}$!)
-
-4. **Objętość i pole całkowite:**
-
-$$
-P_p = 10^2 = 100, \qquad V = \frac{1}{3} \cdot 100 \cdot 5\sqrt{2} = \frac{500\sqrt{2}}{3}
-$$
-
-$$
-P_b = 4 \cdot \frac{1}{2} \cdot 10 \cdot 5\sqrt{3} = 100\sqrt{3}, \qquad P_c = 100 + 100\sqrt{3} = 100(1 + \sqrt{3})
-$$
+```derivation
+title: 'Przykład 3: Przejście mostem od krawędzi bocznej do pola i objętości'
+intro: 'To jedno z najważniejszych zadań treningowych: **nie wolno** wstawiać długości krawędzi bocznej $b = 10$ jako wysokości ściany bocznej $h_b$. Przejdziemy przez dwa różne trójkąty prostokątne.'
+steps:
+  - label: 'Krok 1 – Trójkąt krawędzi bocznej (H, R, b)'
+    text: 'Kąt $\alpha = 45^\circ$ leży między krawędzią boczną $b = 10$ a połową przekątnej podstawy $R$:'
+    eq: '\sin 45^\circ = \frac{H}{10}'
+    op: 'Podstawiamy $\sin 45^\circ = \frac{\sqrt{2}}{2}$ i mnożymy przez $10$'
+    why: 'Wysokość bryły $H$ leży naprzeciwko kąta $45^\circ$, a przeciwprostokątną jest krawędź boczna $b = 10$.'
+  - eq: 'H = 10 \cdot \frac{\sqrt{2}}{2} = 5\sqrt{2}'
+    op: 'Wyznaczamy odcinek $R$ w podstawie z $\cos 45^\circ$'
+    why: 'Ponieważ $\cos 45^\circ = \sin 45^\circ = \frac{\sqrt{2}}{2}$, obie przyprostokątne są równe.'
+  - eq: 'R = 10 \cdot \frac{\sqrt{2}}{2} = 5\sqrt{2}'
+    op: 'Wyznaczamy krawędź podstawy $a$ ze wzoru $R = \frac{a\sqrt{2}}{2}$'
+    why: 'W kwadratowej podstawie odcinek $R$ jest połową przekątnej kwadratu.'
+  - label: 'Krok 2 – Krawędź podstawy a'
+    eq: '\frac{a\sqrt{2}}{2} = 5\sqrt{2}'
+    op: 'Dzielimy obie strony przez $\sqrt{2}$ i mnożymy przez $2$'
+    why: 'Czynnik $\sqrt{2}$ skraca się po obu stronach równania.'
+  - eq: 'a = 10'
+    note: 'Miła niespodzianka: $a = 10$ i $b = 10$, więc każda ściana boczna jest trójkątem równobocznym o boku $10$!'
+    op: 'Przechodzimy do trójkąta ściany bocznej $(r, H, h_b)$, gdzie $r = \frac{a}{2} = 5$'
+    why: 'Do obliczenia pola bocznego potrzebujemy wysokości ściany bocznej $h_b$, a nie krawędzi bocznej $b$.'
+  - label: 'Krok 3 – Wysokość ściany bocznej hb'
+    eq: 'h_b = \sqrt{r^2 + H^2} = \sqrt{5^2 + (5\sqrt{2})^2}'
+    op: 'Podnosimy do kwadratu i wyłączamy czynnik przed pierwiastek'
+    why: 'Otrzymujemy $\sqrt{75} = \sqrt{25 \cdot 3} = 5\sqrt{3}$. (Zgadza się ze wzorem na wysokość trójkąta równobocznego o boku $10$.)'
+  - eq: 'h_b = \sqrt{25 + 50} = \sqrt{75} = 5\sqrt{3}'
+    op: 'Obliczamy pole podstawy $P_p = a^2$'
+    why: 'Mamy już wszystkie potrzebne długości: $a = 10$, $H = 5\sqrt{2}$ i $h_b = 5\sqrt{3}$.'
+  - label: 'Krok 4 – Objętość i pole powierzchni całkowitej'
+    eq: 'P_p = 10^2 = 100'
+    op: 'Obliczamy objętość ostrosłupa $V = \frac{1}{3} P_p \cdot H$'
+    why: 'Podstawiamy pole podstawy $100$ i wysokość $5\sqrt{2}$.'
+  - eq: 'V = \frac{1}{3} \cdot 100 \cdot 5\sqrt{2} = \frac{500\sqrt{2}}{3}'
+    op: 'Obliczamy pole boczne ($4$ przystające ściany boczne)'
+    why: 'Pole jednej ściany bocznej to $\frac{1}{2} a h_b$, a ścian bocznych jest $4$.'
+  - eq: 'P_b = 4 \cdot \frac{1}{2} \cdot 10 \cdot 5\sqrt{3} = 100\sqrt{3}'
+    op: 'Dodajemy pole podstawy i pole boczne oraz wyłączamy $100$ przed nawias'
+    why: 'Wyłączenie wspólnego czynnika $100$ daje przejrzysty, uporządkowany wynik.'
+  - eq: 'P_c = 100 + 100\sqrt{3} = 100(1 + \sqrt{3})'
+result: 'Objętość ostrosłupa wynosi $V = \frac{500\sqrt{2}}{3}$, a pole powierzchni całkowitej $P_c = 100(1 + \sqrt{3})$.'
+```
 
 ## Zadania do samodzielnego sprawdzenia
 
@@ -265,32 +302,74 @@ $$
 title: 'Zadanie 1: Przekątna prostopadłościanu'
 prompt: 'Podstawa prostopadłościanu jest prostokątem o bokach $a = 3$ i $b = 4$, a przekątna całej bryły ma długość $D = 13$. Oblicz wysokość $c$, objętość $V$ oraz pole powierzchni całkowitej $P_c$ tego prostopadłościanu.'
 hint: 'Skorzystaj ze wzoru $D^2 = a^2 + b^2 + c^2$. Zauważ najpierw, że przekątna podstawy tworzy słynną trójkę pitagorejską $(3, 4, 5)$, a potem $(5, c, 13)$ to kolejna znana trójka!'
-answer: |
-  Ze wzoru na przekątną prostopadłościanu:
-  $13^2 = 3^2 + 4^2 + c^2 \implies 169 = 9 + 16 + c^2 \implies c^2 = 144 \implies c = 12$.
-
-  Stąd:
-  - objętość: $V = a \cdot b \cdot c = 3 \cdot 4 \cdot 12 = 144$,
-  - pole powierzchni całkowitej: $P_c = 2(ab + ac + bc) = 2(12 + 36 + 48) = 2 \cdot 96 = 192$.
+steps:
+  - label: 'Krok 1 – Wyznaczenie wysokości c'
+    eq: 'D^2 = a^2 + b^2 + c^2'
+    op: 'Podstawiamy $D = 13$, $a = 3$ oraz $b = 4$'
+    why: 'Wzór na przekątną prostopadłościanu bezpośrednio wiąże wszystkie trzy krawędzie z długością $D$.'
+  - eq: '13^2 = 3^2 + 4^2 + c^2'
+    op: 'Obliczamy kwadraty znanych liczb'
+    why: 'Mamy $13^2 = 169$ oraz $3^2 + 4^2 = 9 + 16 = 25$.'
+  - eq: '169 = 25 + c^2'
+    op: 'Odejmujemy $25$ od obu stron'
+    why: 'Izolujemy $c^2$ po prawej stronie.'
+  - eq: 'c^2 = 144'
+    op: 'Wyciągamy pierwiastek kwadratowy (ponieważ $c > 0$)'
+    why: 'Wysokość prostopadłościanu jest liczbą dodatnią.'
+  - eq: 'c = 12'
+    op: 'Obliczamy objętość prostopadłościanu $V = a \cdot b \cdot c$'
+    why: 'Znamy już wszystkie trzy wymiary: $3$, $4$ i $12$.'
+  - label: 'Krok 2 – Objętość i pole powierzchni całkowitej'
+    eq: 'V = 3 \cdot 4 \cdot 12 = 144'
+    op: 'Obliczamy pole całkowite $P_c = 2(ab + ac + bc)$'
+    why: 'Prostopadłościan ma trzy pary przystających ścian o polach $ab = 12$, $ac = 36$ oraz $bc = 48$.'
+  - eq: 'P_c = 2(12 + 36 + 48) = 2 \cdot 96 = 192'
+result: 'Wysokość wynosi $c = 12$, objętość $V = 144$, a pole powierzchni całkowitej $P_c = 192$.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Ostrosłup prawidłowy trójkątny z kątem 60°'
 prompt: 'Krawędź podstawy ostrosłupa prawidłowego trójkątnego ma długość $a = 6$, a jego ściana boczna jest nachylona do płaszczyzny podstawy pod kątem $\beta = 60^\circ$. Oblicz objętość $V$ i pole powierzchni całkowitej $P_c$ tego ostrosłupa.'
 hint: 'Policz wysokość podstawy $h_p = \frac{a\sqrt{3}}{2}$, weź jej jedną trzecią ($r = \frac{1}{3} h_p$), a następnie w trójkącie prostokątnym $(r, H, h_b)$ wyznacz $H$ z $\operatorname{tg} 60^\circ$ oraz $h_b$ z $\cos 60^\circ$.'
-answer: |
-  Wysokość trójkąta równobocznego w podstawie:
-  $h_p = \frac{6\sqrt{3}}{2} = 3\sqrt{3}$, więc $r = \frac{1}{3} h_p = \sqrt{3}$.
-
-  W trójkącie prostokątnym $(r, H, h_b)$ z kątem $\beta = 60^\circ$:
-  - $\operatorname{tg} 60^\circ = \frac{H}{r} \implies \sqrt{3} = \frac{H}{\sqrt{3}} \implies H = 3$,
-  - $\cos 60^\circ = \frac{r}{h_b} \implies \frac{1}{2} = \frac{\sqrt{3}}{h_b} \implies h_b = 2\sqrt{3}$.
-
-  Teraz liczymy pola i objętość:
-  - $P_p = \frac{6^2\sqrt{3}}{4} = 9\sqrt{3}$,
-  - $V = \frac{1}{3} P_p \cdot H = \frac{1}{3} \cdot 9\sqrt{3} \cdot 3 = 9\sqrt{3}$,
-  - $P_b = 3 \cdot \frac{1}{2} \cdot 6 \cdot 2\sqrt{3} = 18\sqrt{3}$,
-  - $P_c = 9\sqrt{3} + 18\sqrt{3} = 27\sqrt{3}$.
+steps:
+  - label: 'Krok 1 – Wysokość podstawy i promień wpisany r'
+    eq: 'h_p = \frac{6\sqrt{3}}{2} = 3\sqrt{3}'
+    op: 'Bierzemy jedną trzecią wysokości podstawy ($r = \frac{1}{3} h_p$)'
+    why: 'Kąt $\beta = 60^\circ$ dotyczy ściany bocznej, więc przyprostokątną w podstawie jest promień okręgu wpisanego w trójkąt równoboczny.'
+  - eq: 'r = \frac{1}{3} \cdot 3\sqrt{3} = \sqrt{3}'
+    op: 'Wyznaczamy wysokość bryły $H$ z $\operatorname{tg} 60^\circ$ w trójkącie $(r, H, h_b)$'
+    why: 'Tangens łączy znaną przyprostokątną $r = \sqrt{3}$ z szukaną wysokością $H$.'
+  - label: 'Krok 2 – Wysokość ostrosłupa H oraz wysokość ściany bocznej hb'
+    eq: '\operatorname{tg} 60^\circ = \frac{H}{r}'
+    op: 'Podstawiamy $\operatorname{tg} 60^\circ = \sqrt{3}$ oraz $r = \sqrt{3}$'
+    why: 'Otrzymujemy proste równanie na $H$.'
+  - eq: '\sqrt{3} = \frac{H}{\sqrt{3}}'
+    op: 'Mnożymy obie strony przez $\sqrt{3}$'
+    why: 'Ponieważ $\sqrt{3} \cdot \sqrt{3} = 3$, dostajemy wynik całkowity.'
+  - eq: 'H = 3'
+    op: 'Wyznaczamy wysokość ściany bocznej $h_b$ z $\cos 60^\circ$'
+    why: 'W tym samym trójkącie prostokątnym $r$ leży przy kącie $60^\circ$, a $h_b$ jest przeciwprostokątną.'
+  - eq: '\cos 60^\circ = \frac{r}{h_b}'
+    op: 'Podstawiamy $\cos 60^\circ = \frac{1}{2}$ oraz $r = \sqrt{3}$'
+    why: 'Skoro połowa wysokości $h_b$ wynosi $\sqrt{3}$, cała wysokość $h_b$ jest dwa razy większa.'
+  - eq: '\frac{1}{2} = \frac{\sqrt{3}}{h_b}'
+    op: 'Mnożymy na krzyż'
+    why: 'Wyznaczamy długość wysokości ściany bocznej $h_b$.'
+  - eq: 'h_b = 2\sqrt{3}'
+    op: 'Obliczamy pole trójkąta równobocznego w podstawie ($P_p = \frac{a^2\sqrt{3}}{4}$)'
+    why: 'Dla $a = 6$ mamy $a^2 = 36$, co dzieli się bez reszty przez $4$.'
+  - label: 'Krok 3 – Pole podstawy, objętość i pole całkowite'
+    eq: 'P_p = \frac{6^2\sqrt{3}}{4} = 9\sqrt{3}'
+    op: 'Obliczamy objętość ostrosłupa $V = \frac{1}{3} P_p \cdot H$'
+    why: 'Czynnik $\frac{1}{3}$ skraca się z wysokością $H = 3$.'
+  - eq: 'V = \frac{1}{3} \cdot 9\sqrt{3} \cdot 3 = 9\sqrt{3}'
+    op: 'Obliczamy pole boczne ($3$ ściany o podstawie $a = 6$ i wysokości $h_b = 2\sqrt{3}$)'
+    why: 'Podstawą jest trójkąt, więc ostrosłup ma dokładnie $3$ ściany boczne.'
+  - eq: 'P_b = 3 \cdot \frac{1}{2} \cdot 6 \cdot 2\sqrt{3} = 18\sqrt{3}'
+    op: 'Dodajemy pole podstawy i pole boczne ($P_c = P_p + P_b$)'
+    why: 'Sumujemy wyrazy podobne z czynnikiem $\sqrt{3}$.'
+  - eq: 'P_c = 9\sqrt{3} + 18\sqrt{3} = 27\sqrt{3}'
+result: 'Objętość ostrosłupa wynosi $V = 9\sqrt{3}$, a pole powierzchni całkowitej $P_c = 27\sqrt{3}$.'
 ```
 
 ## Ćwiczenie aktywne: Zaplanuj kolejność obliczeń
@@ -319,7 +398,18 @@ questions:
         feedback: 'Środek sześcianu leży w połowie drogi między przeciwległymi ścianami, więc wysokość każdego z $6$ ostrosłupów wynosi $H = \frac{a}{2}$, a nie $a$!'
       - text: 'Bo sześcian ma $3$ pary ścian równoległych, a w każdej parze mieści się dokładnie jeden ostrosłup.'
         feedback: 'W sześcianie jest $6$ ścian, więc w tym podziale powstaje $6$ przystających ostrosłupów, a nie $3$.'
-    explanation: 'Skoro $6$ identycznych ostrosłupów o polu podstawy $a^2$ i wysokości $\frac{a}{2}$ wypełnia cały sześcian ($a^3$), to jeden ostrosłup ma objętość $\frac{1}{6} a^3 = \frac{1}{3} a^2 \cdot \frac{a}{2} = \frac{1}{3} P_p \cdot H$.'
+    explanation: |
+      Skoro $6$ identycznych ostrosłupów o polu podstawy $P_p = a^2$ i wysokości $H = \frac{a}{2}$ wypełnia cały sześcian ($a^3$), to objętość jednego z nich wynosi:
+
+      $$
+      V = \frac{1}{6} a^3
+      $$
+
+      Rozpisując $\frac{1}{6} a^3$ przez pole podstawy i wysokość, otrzymujemy:
+
+      $$
+      V = \frac{1}{3} \cdot a^2 \cdot \frac{a}{2} = \frac{1}{3} P_p \cdot H
+      $$
   - question: 'Jaką długość ma przekątna prostopadłościanu o wymiarach $2\text{ cm} \times 3\text{ cm} \times 6\text{ cm}$?'
     options:
       - text: '$7\text{ cm}$'
@@ -327,8 +417,19 @@ questions:
       - text: '$11\text{ cm}$'
         feedback: 'Nie dodajemy samych krawędzi ($2 + 3 + 6$), lecz sumujemy ich **kwadraty** pod pierwiastkiem!'
       - text: '$\sqrt{11}\text{ cm}$'
-        feedback: 'Pamiętaj o podniesieniu każdej krawędzi do kwadratu przed dodaniem: $2^2 + 3^2 + 6^2 = 4 + 9 + 36 = 49$.'
-    explanation: 'Ze wzoru $D = \sqrt{a^2 + b^2 + c^2}$ dostajemy $D = \sqrt{2^2 + 3^2 + 6^2} = \sqrt{4 + 9 + 36} = \sqrt{49} = 7\text{ cm}$.'
+        feedback: 'Pamiętaj o podniesieniu każdej krawędzi do kwadratu przed dodaniem: $4 + 9 + 36 = 49$, a $\sqrt{49} = 7$.'
+    explanation: |
+      Ze wzoru na przekątną prostopadłościanu $D = \sqrt{a^2 + b^2 + c^2}$ podstawiamy długości krawędzi:
+
+      $$
+      D = \sqrt{2^2 + 3^2 + 6^2}
+      $$
+
+      Obliczamy sumę kwadratów i wyciągamy pierwiastek:
+
+      $$
+      D = \sqrt{4 + 9 + 36} = \sqrt{49} = 7\text{ cm}
+      $$
   - question: 'W ostrosłupie prawidłowym czworokątnym krawędź podstawy ma długość $a = 12$, a sinus kąta nachylenia ściany bocznej do podstawy wynosi $\sin\beta = \frac{4}{5}$. Ile wynosi objętość tego ostrosłupa?'
     options:
       - text: '$384$'
@@ -337,7 +438,18 @@ questions:
         feedback: 'Pamiętaj o czynniku $\frac{1}{3}$ we wzorze na objętość ostrosłupa! Wynik $1152 = 144 \cdot 8$ byłby objętością graniastosłupa.'
       - text: '$480$'
         feedback: 'Liczba $10$ to długość wysokości ściany bocznej $h_b$, a do wzoru na objętość podstawiamy wysokość całego ostrosłupa $H = 8$!'
-    explanation: 'Z jedynki trygonometrycznej $\cos\beta = \frac{3}{5}$, więc $\operatorname{tg}\beta = \frac{4}{3}$. Ponieważ $r = \frac{a}{2} = 6$, mamy $\frac{H}{6} = \frac{4}{3} \implies H = 8$. Stąd $V = \frac{1}{3} \cdot 12^2 \cdot 8 = 48 \cdot 8 = 384$.'
+    explanation: |
+      Z jedynki trygonometrycznej otrzymujemy $\cos\beta = \frac{3}{5}$, więc $\operatorname{tg}\beta = \frac{4}{3}$. Ponieważ $r = \frac{a}{2} = 6$, wyznaczamy wysokość bryły $H$:
+
+      $$
+      \frac{H}{6} = \frac{4}{3}
+      $$
+
+      Po pomnożeniu przez $6$ dostajemy $H = 8$. Obliczamy objętość ostrosłupa:
+
+      $$
+      V = \frac{1}{3} \cdot 12^2 \cdot 8 = 48 \cdot 8 = 384
+      $$
   - question: 'Który iloczyn daje pole jednej ściany bocznej ostrosłupa prawidłowego o krawędzi podstawy $a$, krawędzi bocznej $b$, wysokości bryły $H$ i wysokości ściany bocznej $h_b$?'
     options:
       - text: '$\frac{1}{2} \cdot a \cdot h_b$'
@@ -351,7 +463,7 @@ questions:
 
 ## Podsumowanie
 
-- **Skąd $\frac{1}{3}$ w ostrosłupie?** Sześcian o krawędzi $a$ dzieli się na $6$ przystających ostrosłupów o podstawie $a^2$ i wysokości $\frac{a}{2}$, więc $V = \frac{1}{6} a^3 = \frac{1}{3} a^2 \cdot \frac{a}{2} = \frac{1}{3} P_p \cdot H$.
+- **Skąd $\frac{1}{3}$ w ostrosłupie?** Sześcian o krawędzi $a$ dzieli się na $6$ przystających ostrosłupów o podstawie $P_p = a^2$ i wysokości $H = \frac{a}{2}$, więc objętość jednego ostrosłupa wynosi $\frac{1}{6} a^3$, czyli dokładnie $\frac{1}{3} P_p \cdot H$.
 - **Przekątna prostopadłościanu** to dwukrotne zastosowanie twierdzenia Pitagorasa: najpierw po podłodze ($d^2 = a^2 + b^2$), potem pionowo w górę ($D = \sqrt{a^2 + b^2 + c^2}$).
 - **W ostrosłupie uważaj na dwie częste pułapki:** w $P_c$ dodajesz tylko **jedną** podstawę ($P_c = P_p + P_b$), a do pola ściany bocznej zawsze wstawiasz wysokość ściany $h_b$, nigdy krawędź boczną $b$ ani wysokość bryły $H$.
 - **Gdy dany jest tylko $\sin\alpha$ albo $\cos\alpha$**, korzystaj z jedynki trygonometrycznej $\sin^2\alpha + \cos^2\alpha = 1$ – otrzymasz dokładne wyniki bez zaokrąglania w trakcie obliczeń.

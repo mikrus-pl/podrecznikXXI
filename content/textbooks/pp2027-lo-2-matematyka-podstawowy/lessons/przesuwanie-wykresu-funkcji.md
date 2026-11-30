@@ -24,13 +24,19 @@ $$
 h(x) = f(x - 3)
 $$
 
-Sprawdź dla godziny $17$: $h(17) = f(17 - 3) = f(14) = 20$. Szczyt pojawił się przy $x = 17$, czyli o $3$ w prawo – mimo że we wzorze stoi **minus**!
+Sprawdźmy to dla godziny $17$:
+
+$$
+h(17) = f(17 - 3)
+$$
+
+Ponieważ $17 - 3 = 14$, otrzymujemy $h(17) = f(14)$, czyli dokładnie $20^\circ\text{C}$. Szczyt pojawił się przy $x = 17$, czyli o $3$ w prawo – mimo że we wzorze stoi **minus**!
 
 ## Głębokie dlaczego: skąd bierze się „odwrotny” znak przy x?
 
 To jedna z największych zagadek w szkolnej matematyce: dlaczego $f(x) + 3$ przesuwa wykres w górę (zgodnie z plusem), a $f(x - 3)$ przesuwa wykres w prawo (na przekór minusowi)? Gdy rozłożymy to na czynniki pierwsze, okaże się, że nie ma tu żadnego kaprysu matematyków – jest czysta logika.
 
-Porównajmy funkcję wyjściową $f(x) = x^2$ z nową funkcją $g(x) = f(x - 3) = (x - 3)^2$. W funkcji $f$ najważniejszy punkt – wierzchołek paraboli – wypada tam, gdzie podnosimy do kwadratu **zero**, czyli dla $x = 0$.
+Porównajmy funkcję wyjściową $f(x) = x^2$ z nową funkcją $g(x) = f(x - 3)$, czyli $g(x) = (x - 3)^2$. W funkcji $f$ najważniejszy punkt – wierzchołek paraboli – wypada tam, gdzie podnosimy do kwadratu **zero**, czyli dla $x = 0$.
 
 Teraz zapytajmy: jaką liczbę $x$ trzeba wrzucić do nowej maszyny $g(x) = (x - 3)^2$, żeby pod kwadratem znowu pojawiło się zero?
 
@@ -42,20 +48,33 @@ Dopiero przy $x = 3$ nowa funkcja dostaje do obliczeń ten sam argument $0$, kt�
 
 | Argument w $f$ | Wartość $f(x) = x^2$ | Jaki $x$ daje tę samą wartość w $g(x) = (x - 3)^2$? | Sprawdzenie $g(x)$ |
 | :---: | :---: | :---: | :---: |
-| $-2$ | $4$ | $x = -2 + 3 = 1$ | $(1 - 3)^2 = (-2)^2 = 4$ |
-| $-1$ | $1$ | $x = -1 + 3 = 2$ | $(2 - 3)^2 = (-1)^2 = 1$ |
-| $0$ | $0$ | $x = 0 + 3 = 3$ | $(3 - 3)^2 = 0^2 = 0$ |
-| $1$ | $1$ | $x = 1 + 3 = 4$ | $(4 - 3)^2 = 1^2 = 1$ |
-| $2$ | $4$ | $x = 2 + 3 = 5$ | $(5 - 3)^2 = 2^2 = 4$ |
+| $-2$ | $4$ | $-2 + 3 = 1$ | $(1 - 3)^2 = 4$ |
+| $-1$ | $1$ | $-1 + 3 = 2$ | $(2 - 3)^2 = 1$ |
+| $0$ | $0$ | $0 + 3 = 3$ | $(3 - 3)^2 = 0$ |
+| $1$ | $1$ | $1 + 3 = 4$ | $(4 - 3)^2 = 1$ |
+| $2$ | $4$ | $2 + 3 = 5$ | $(5 - 3)^2 = 4$ |
 
 Każdy punkt wykresu $f$ powędrował o $3$ jednostki w **prawo**.
 
-A co się stanie dla $k(x) = f(x + 2) = (x + 2)^2$? Zapisz $x + 2$ jako $x - (-2)$. Aby pod kwadratem pojawiło się zero, wystarczy wrzucić $x = -2$, bo $-2 + 2 = 0$. Nowa funkcja „wyprzedza” starą o $2$ jednostki – cały jej wykres pojawia się o $2$ jednostki w **lewo**.
+A co się stanie dla $k(x) = f(x + 2)$, czyli $k(x) = (x + 2)^2$? Zapisz $x + 2$ jako $x - (-2)$. Aby pod kwadratem pojawiło się zero, wystarczy wrzucić $x = -2$, bo $-2 + 2 = 0$. Nowa funkcja „wyprzedza” starą o $2$ jednostki – cały jej wykres pojawia się o $2$ jednostki w **lewo**.
 
-```callout
-kind: ciekawostka
-title: Ukryta symetria między x i y, o której rzadko się mówi
-text: 'Tak naprawdę w przesunięciu pionowym też kryje się **minus**, tylko chowamy go po drugiej stronie znaku równości! Jeśli każdy punkt $(x_0, y_0)$ wykresu $y_0 = f(x_0)$ przesuniesz o $a$ w prawo i $b$ w górę, to nowy punkt $(x, y)$ spełnia $x = x_0 + a$ oraz $y = y_0 + b$. Stąd $x_0 = x - a$ i $y_0 = y - b$. Po podstawieniu do starego równania $y_0 = f(x_0)$ dostajesz: $y - b = f(x - a)$. Obie zmienne zachowują się identycznie – mają minus! Dopiero gdy przeniesiesz $-b$ na prawą stronę, żeby wyznaczyć $y$, minus zamienia się w plus: $y = f(x - a) + b$.'
+```derivation
+title: 'Ukryta symetria między x i y – wyprowadzenie wzoru y = f(x − a) + b'
+intro: 'Tak naprawdę w przesunięciu pionowym też kryje się minus, tylko chowamy go po drugiej stronie znaku równości! Przesuwamy każdy punkt $(x_0, y_0)$ wykresu $y_0 = f(x_0)$ o $a$ w prawo i $b$ w górę.'
+steps:
+  - label: 'Współrzędne nowego punktu'
+    eq: 'x = x_0 + a, \qquad y = y_0 + b'
+    op: 'Wyznaczamy stare współrzędne $x_0$ oraz $y_0$'
+    why: 'Znamy zależność $y_0 = f(x_0)$ dla starego punktu, więc chcemy wyrazić $x_0$ i $y_0$ przez nowe współrzędne $x$ i $y$.'
+  - eq: 'x_0 = x - a, \qquad y_0 = y - b'
+    op: 'Podstawiamy $x_0$ i $y_0$ do równania starego wykresu $y_0 = f(x_0)$'
+    why: 'Punkt $(x_0, y_0)$ leżał na wykresie funkcji $f$, więc jego współrzędne spełniają równanie $y_0 = f(x_0)$.'
+  - eq: 'y - b = f(x - a)'
+    note: 'Zauważ, że obie zmienne zachowują się identycznie – przy obu stoi znak minus!'
+    op: 'Przenosimy $-b$ na prawą stronę, aby wyznaczyć $y$'
+    why: 'Wzór funkcji zapisujemy w jawnej postaci $y = \dots$, więc dodajemy $b$ do obu stron równania.'
+  - eq: 'y = f(x - a) + b'
+result: 'Minus przy $x$ i plus przy $b$ to efekt dokładnie tej samej reguły: dopiero przeniesienie $-b$ na prawą stronę zamienia minus przy zmiennej $y$ w znak plus.'
 ```
 
 Na chłopski rozum wystarczy więc jedno rozróżnienie:
@@ -90,10 +109,13 @@ Zobacz ten ruch schematycznie na jednym punkcie kontrolnym i całym wykresie:
 ```
 
 Uwaga na zapis z minusem! Gdy masz gotowy wzór i chcesz z niego odczytać wektor $\vec{u} = [a, b]$, zawsze dopasuj wnętrze nawiasu do wzorca $(x - a)$:
-- $g(x) = f(x - 4) + 2 \implies x - 4 = x - (4)$, więc $a = 4$, $b = 2 \implies \vec{u} = [4, 2]$ ($4$ w prawo, $2$ w górę),
-- $g(x) = f(x + 4) - 5 \implies x + 4 = x - (-4)$, więc $a = -4$, $b = -5 \implies \vec{u} = [-4, -5]$ ($4$ w lewo, $5$ w dół),
-- $g(x) = f(x + 1) \implies a = -1$, $b = 0 \implies \vec{u} = [-1, 0]$ ($1$ w lewo, bez ruchu w pionie),
-- $g(x) = f(x) - 3 \implies a = 0$, $b = -3 \implies \vec{u} = [0, -3]$ (bez ruchu w poziomie, $3$ w dół).
+
+| Gotowy wzór $g(x)$ | Postać z minusem $f(x - a) + b$ | Współrzędne | Wektor $\vec{u}$ i opis ruchu |
+| :--- | :--- | :---: | :--- |
+| $g(x) = f(x - 4) + 2$ | $f(x - 4) + 2$ | $a = 4,\; b = 2$ | $\vec{u} = [4, 2]$ ($4$ w prawo, $2$ w górę) |
+| $g(x) = f(x + 4) - 5$ | $f(x - (-4)) + (-5)$ | $a = -4,\; b = -5$ | $\vec{u} = [-4, -5]$ ($4$ w lewo, $5$ w dół) |
+| $g(x) = f(x + 1)$ | $f(x - (-1)) + 0$ | $a = -1,\; b = 0$ | $\vec{u} = [-1, 0]$ ($1$ w lewo, bez ruchu w pionie) |
+| $g(x) = f(x) - 3$ | $f(x - 0) + (-3)$ | $a = 0,\; b = -3$ | $\vec{u} = [0, -3]$ (bez ruchu w poziomie, $3$ w dół) |
 
 ```steps
 title: Jak bezbłędnie naszkicować wykres y = f(x − a) + b w 4 krokach
@@ -139,92 +161,152 @@ text: 'Funkcja $f(x) = x^2$ ma dokładnie **jedno** miejsce zerowe ($x = 0$). Je
 
 Funkcja $f$ ma dziedzinę $D_f = [-2; 4]$ i zbiór wartości $ZW_f = [-1; 3]$. Jej jedyne miejsca zerowe to $-1$ i $3$, a wartość największą równą $3$ przyjmuje dla $x = 1$. Wyznacz dziedzinę, zbiór wartości oraz największą wartość funkcji $g(x) = f(x - 2) - 3$. Czy liczby $1$ i $5$ są miejscami zerowymi funkcji $g$?
 
-**Rozwiązanie:**
-
-1. Odczytujemy wektor przesunięcia z zapisu $g(x) = f(x - 2) - 3$:
-   - w nawiasie stoi $x - 2$, więc $a = 2$ (przesunięcie o $2$ w prawo),
-   - na końcu stoi $-3$, więc $b = -3$ (przesunięcie o $3$ w dół).
-   Wektor przesunięcia to $\vec{u} = [2, -3]$.
-2. **Dziedzina** (dodajemy $a = 2$ do końców przedziału):
-   $$
-   D_g = [-2 + 2;\; 4 + 2] = [0;\; 6]
-   $$
-3. **Zbiór wartości** (dodajemy $b = -3$ do końców przedziału):
-   $$
-   ZW_g = [-1 - 3;\; 3 - 3] = [-4;\; 0]
-   $$
-4. **Wartość największa**: punkt maksymalny $(1, 3)$ przesuwa się na $(1 + 2,\; 3 - 3) = (3, 0)$. Największa wartość funkcji $g$ wynosi więc $0$ i jest przyjmowana dla $x = 3$.
-5. **Miejsca zerowe**: dawne miejsca zerowe $(-1, 0)$ oraz $(3, 0)$ przeszły w punkty $(1, -3)$ i $(5, -3)$. Ponieważ ich druga współrzędna to $-3 \neq 0$, liczby $1$ i $5$ **nie są** miejscami zerowymi funkcji $g$! Za to miejscem zerowym funkcji $g$ stała się liczba $3$, bo $g(3) = f(3 - 2) - 3 = f(1) - 3 = 3 - 3 = 0$.
+```derivation
+title: 'Przykład 1 – Analiza własności przesuniętej funkcji g(x) = f(x − 2) − 3'
+steps:
+  - label: 'Krok 1 – Odczytanie wektora przesunięcia'
+    eq: 'g(x) = f(x - 2) - 3'
+    op: 'Porównujemy wzór z postacią $f(x - a) + b$'
+    why: 'W nawiasie stoi $x - 2$, więc $a = 2$ (przesunięcie o $2$ w prawo). Na końcu stoi $-3$, więc $b = -3$ (przesunięcie o $3$ w dół).'
+  - eq: '\vec{u} = [2, -3]'
+  - label: 'Krok 2 – Wyznaczenie dziedziny'
+    text: 'Dziedzina zależy wyłącznie od przesunięcia poziomego $a = 2$. Dodajemy $2$ do obu końców $D_f = [-2; 4]$:'
+    eq: 'D_g = [-2 + 2;\; 4 + 2]'
+    op: 'Obliczamy nowe końce przedziału dziedziny'
+    why: 'Każdy dozwolony argument przesuwa się wzdłuż osi $OX$ o $2$ jednostki w prawo.'
+  - eq: 'D_g = [0;\; 6]'
+  - label: 'Krok 3 – Wyznaczenie zbioru wartości'
+    text: 'Zbiór wartości zależy wyłącznie od przesunięcia pionowego $b = -3$. Odejmujemy $3$ od obu końców $ZW_f = [-1; 3]$:'
+    eq: 'ZW_g = [-1 - 3;\; 3 - 3]'
+    op: 'Obliczamy nowe końce zbioru wartości'
+    why: 'Każda wartość funkcji obniża się wzdłuż osi $OY$ o $3$ jednostki w dół.'
+  - eq: 'ZW_g = [-4;\; 0]'
+  - label: 'Krok 4 – Wartość największa'
+    text: 'Punkt maksymalny $(1, 3)$ przesuwa się o wektor $\vec{u} = [2, -3]$:'
+    eq: '(1 + 2,\; 3 - 3)'
+    op: 'Obliczamy współrzędne nowego punktu maksimum'
+    why: 'Do pierwszej współrzędnej dodajemy $a = 2$, a do drugiej dodajemy $b = -3$.'
+  - eq: '(3, 0)'
+    note: 'Największa wartość funkcji $g$ wynosi $0$ i jest przyjmowana dla $x = 3$.'
+  - label: 'Krok 5 – Sprawdzenie miejsc zerowych'
+    text: 'Dawne miejsca zerowe $(-1, 0)$ oraz $(3, 0)$ przeszły w punkty $(1, -3)$ i $(5, -3)$ – ich druga współrzędna to $-3 \neq 0$, więc $1$ i $5$ **nie są** miejscami zerowymi $g$. Sprawdźmy natomiast $x = 3$:'
+    eq: 'g(3) = f(3 - 2) - 3'
+    op: 'Obliczamy argument w nawiasie ($3 - 2 = 1$)'
+    why: 'Wiemy z treści zadania, że $f(1) = 3$.'
+  - eq: 'g(3) = f(1) - 3'
+    op: 'Podstawiamy $f(1) = 3$'
+    why: 'Wartość największa funkcji $f$ dla $x = 1$ wynosi $3$.'
+  - eq: 'g(3) = 3 - 3'
+    op: 'Wykonujemy odejmowanie'
+    why: 'Otrzymujemy $0$, co potwierdza, że punkt $(3, 0)$ leży na osi $OX$.'
+  - eq: 'g(3) = 0'
+result: 'Mamy $D_g = [0; 6]$, $ZW_g = [-4; 0]$ oraz $y_{\max} = 0$ dla $x = 3$. Liczby $1$ i $5$ nie są miejscami zerowymi funkcji $g$ – miejscem zerowym stała się natomiast liczba $3$.'
+```
 
 ### Przykład 2: Zapisywanie wzorów po przesunięciu
 
-Zapisz wzór funkcji $g$, której wykres powstaje z przesunięcia wykresu podanej funkcji $f$ o wskazany wektor $\vec{u}$:
+Zapisz wzór funkcji $g$, której wykres powstaje z przesunięcia wykresu podanej funkcji $f$ o wskazany wektor $\vec{u}$.
 
-a) $f(x) = x^2$, wektor $\vec{u} = [3, -2]$:
-Zastępujemy każde $x$ wyrażeniem $(x - 3)$, a na końcu dopisujemy $-2$:
+```derivation
+title: 'Przykład 2 – Wyznaczanie wzoru g(x) = f(x − a) + b dla trzech funkcji'
+steps:
+  - label: 'Podpunkt a) f(x) = x², wektor u = [3, −2]'
+    eq: 'g(x) = f(x - 3) - 2'
+    op: 'Wstawiamy $(x - 3)$ w miejsce $x$ we wzorze $f(x) = x^2$ i dopisujemy $-2$'
+    why: 'Pierwsza współrzędna $a = 3$ daje $x - 3$ w argumencie, a druga współrzędna $b = -2$ odejmuje $2$ od całej wartości.'
+  - eq: 'g(x) = (x - 3)^2 - 2'
+  - label: 'Podpunkt b) f(x) = |x|, wektor u = [−4, 5]'
+    eq: 'g(x) = f(x - (-4)) + 5'
+    op: 'Upraszczamy podwójny minus i wstawiamy $x + 4$ pod wartość bezwzględną'
+    why: 'Dla $a = -4$ wyrażenie $x - a$ przyjmuje postać $x - (-4)$, czyli $x + 4$, a $b = 5$ dodaje $+5$ na końcu.'
+  - eq: 'g(x) = \lvert x + 4 \rvert + 5'
+  - label: 'Podpunkt c) f(x) = 2/x, wektor u = [1, −3]'
+    eq: 'g(x) = f(x - 1) - 3'
+    op: 'Wstawiamy $(x - 1)$ w miejsce $x$ w mianowniku ułamka i odejmujemy $3$'
+    why: 'Zastępujemy każde wystąpienie $x$ wyrażeniem $(x - 1)$, zachowując strukturę ułamka.'
+  - eq: 'g(x) = \frac{2}{x - 1} - 3'
+result: 'Pamiętaj o wstawianiu $(x - a)$ w nawiasie w miejsce **każdego** wystąpienia $x$ we wzorze. W podpunkcie c) zakazany argument w dziedzinie również przesunął się o $1$ w prawo: z $D_f = \mathbb{R} \setminus \{0\}$ na $D_g = \mathbb{R} \setminus \{1\}$.'
+```
 
-$$
-g(x) = (x - 3)^2 - 2
-$$
-
-*(Uwaga praktyczna: zawsze wkładaj $(x - a)$ w nawias w miejsce **każdego** wystąpienia $x$ we wzorze! Gdyby np. $f(x) = 2x^2 - 5x$, to po przesunięciu o $[3, 0]$ dostaniesz $2(x - 3)^2 - 5(x - 3)$, a nie $2x^2 - 5x - 3$.)*
-
-b) $f(x) = \lvert x \rvert$, wektor $\vec{u} = [-4, 5]$:
-Zastępujemy $x$ wyrażeniem $x - (-4) = x + 4$, a na końcu dopisujemy $+5$:
-
-$$
-g(x) = \lvert x + 4 \rvert + 5
-$$
-
-c) $f(x) = \frac{2}{x}$, wektor $\vec{u} = [1, -3]$:
-Zastępujemy $x$ wyrażeniem $(x - 1)$, a na końcu dopisujemy $-3$:
-
-$$
-g(x) = \frac{2}{x - 1} - 3
-$$
-
-Zauważ, jak elegancko zmieniła się dziedzina w podpunkcie c): dla $f(x) = \frac{2}{x}$ nie wolno było podstawić $x = 0$ ($D_f = \mathbb{R} \setminus \{0\}$). Po przesunięciu o $1$ w prawo zakazany argument też przesunął się o $1$ w prawo – dla $g$ nie wolno podstawić $x = 1$ ($D_g = \mathbb{R} \setminus \{1\}$).
+*(Uwaga praktyczna: gdyby na przykład $f(x) = 2x^2 - 5x$, to po przesunięciu o $[3, 0]$ otrzymasz $2(x - 3)^2 - 5(x - 3)$, a nie $2x^2 - 5x - 3$.)*
 
 ### Przykład 3: Odczytywanie wektora z gotowego wzoru
 
-O jaki wektor należy przesunąć wykres funkcji $f(x) = x^2$, aby otrzymać wykres funkcji $g(x) = (x + 5)^2 - 7$?
-
-Zapisujemy wzór $g(x)$ tak, aby w nawiasie wyraźnie pojawił się minus:
-
-$$
-g(x) = (x - (-5))^2 + (-7)
-$$
-
-Stąd $a = -5$ i $b = -7$, czyli wektor przesunięcia to $\vec{u} = [-5, -7]$ (o $5$ jednostek w lewo i $7$ jednostek w dół). Sprawdźmy wierzchołek: w $f$ był w $(0, 0)$, w $g$ dla $x = -5$ mamy $g(-5) = (-5 + 5)^2 - 7 = -7$, więc nowy wierzchołek to $(-5, -7)$. Zgadza się!
+```derivation
+title: 'Przykład 3 – Odczytanie wektora przesunięcia dla g(x) = (x + 5)² − 7'
+intro: 'Szukamy wektora $\vec{u} = [a, b]$, o jaki przesunięto wykres funkcji $f(x) = x^2$, aby otrzymać wykres funkcji $g(x) = (x + 5)^2 - 7$.'
+steps:
+  - eq: 'g(x) = (x + 5)^2 - 7'
+    op: 'Zapisujemy wzór w postaci $f(x - a) + b$ z wyraźnym minusem w nawiasie'
+    why: 'Zamiana $+5$ na $-(-5)$ chroni przed błędem znaku przy odczytywaniu pierwszej współrzędnej wektora.'
+  - eq: 'g(x) = \bigl(x - (-5)\bigr)^2 + (-7)'
+    op: 'Odczytujemy współrzędne $a = -5$ oraz $b = -7$'
+    why: 'Z wzorca $f(x - a) + b$ od razu dostajemy obie współrzędne wektora przesunięcia.'
+  - eq: '\vec{u} = [-5, -7]'
+  - label: 'Kontrola na wierzchołku paraboli'
+    text: 'W funkcji $f$ wierzchołek leżał w $(0, 0)$. Sprawdzamy wartość funkcji $g$ dla $x = -5$:'
+    eq: 'g(-5) = (-5 + 5)^2 - 7'
+    op: 'Obliczamy wartość nawiasu $(-5 + 5 = 0)$'
+    why: 'Kwadrat zera wynosi $0$, więc zostaje sam wyraz wolny $-7$.'
+  - eq: 'g(-5) = -7'
+result: 'Wykres przesunięto o wektor $\vec{u} = [-5, -7]$ (o $5$ jednostek w lewo i $7$ w dół). Nowy wierzchołek to $(-5, -7)$, co potwierdza obliczenie.'
+```
 
 ## Czas na samodzielną próbę
 
 ```reveal
-title: Zadanie 1 – Własności po przesunięciu
+title: 'Zadanie 1 – Własności po przesunięciu'
 prompt: 'Funkcja $f$ ma dziedzinę $D_f = [-4; 2]$, zbiór wartości $ZW_f = [1; 6]$ i jest rosnąca w całym przedziale $[-4; 2]$. Wyznacz dziedzinę, zbiór wartości oraz przedział monotoniczności funkcji $g(x) = f(x + 3) + 2$.'
 hint: 'Zapisz $x + 3$ jako $x - (-3)$, żeby bezbłędnie odczytać pierwszą współrzędną wektora $\vec{u} = [a, b]$. Pamiętaj, co zmienia $a$, a co zmienia $b$.'
-answer: |
-  Z zapisu $g(x) = f(x - (-3)) + 2$ odczytujemy wektor przesunięcia $\vec{u} = [-3, 2]$, czyli przesunięcie o $3$ jednostki **w lewo** i $2$ jednostki **w górę**.
-
-  - **Dziedzina** (odejmujemy $3$ od obu końców $D_f$):
-    $D_g = [-4 - 3;\; 2 - 3] = [-7;\; -1]$.
-  - **Zbiór wartości** (dodajemy $2$ do obu końców $ZW_f$):
-    $ZW_g = [1 + 2;\; 6 + 2] = [3;\; 8]$.
-  - **Monotoniczność**: przesunięcie nie zmienia kształtu wykresu, więc funkcja $g$ pozostaje **rosnąca** w całej nowej dziedzinie, czyli w przedziale $[-7; -1]$.
+steps:
+  - label: 'Krok 1 – Odczytanie wektora przesunięcia'
+    eq: 'g(x) = f(x + 3) + 2'
+    op: 'Przepisujemy argument jako $x - (-3)$'
+    why: 'Dopasowanie do wzorca $f(x - a) + b$ pokazuje wyraźnie, że $a = -3$ (ruch o $3$ w lewo) oraz $b = 2$ (ruch o $2$ w górę).'
+  - eq: '\vec{u} = [-3, 2]'
+  - label: 'Krok 2 – Dziedzina funkcji g'
+    text: 'Dodajemy $a = -3$ (czyli odejmujemy $3$) od obu końców dziedziny $D_f = [-4; 2]$:'
+    eq: 'D_g = [-4 - 3;\; 2 - 3]'
+    op: 'Wykonujemy odejmowanie na końcach przedziału'
+    why: 'Przesunięcie w poziomie przesuwa dziedzinę wzdłuż osi $OX$ o $3$ jednostki w lewo.'
+  - eq: 'D_g = [-7;\; -1]'
+  - label: 'Krok 3 – Zbiór wartości funkcji g'
+    text: 'Dodajemy $b = 2$ do obu końców zbioru wartości $ZW_f = [1; 6]$:'
+    eq: 'ZW_g = [1 + 2;\; 6 + 2]'
+    op: 'Wykonujemy dodawanie na końcach przedziału'
+    why: 'Przesunięcie w pionie podnosi zbiór wartości wzdłuż osi $OY$ o $2$ jednostki w górę.'
+  - eq: 'ZW_g = [3;\; 8]'
+  - label: 'Krok 4 – Monotoniczność funkcji g'
+    text: 'Przesunięcie równoległe nie zmienia kształtu wykresu ani typu monotoniczności, lecz przesuwa przedział monotoniczności tak samo jak dziedzinę (o $a = -3$).'
+result: 'Funkcja $g$ ma dziedzinę $D_g = [-7; -1]$, zbiór wartości $ZW_g = [3; 8]$ i jest **rosnąca** w całym przedziale $[-7; -1]$.'
 ```
 
 ```reveal
-title: Zadanie 2 – Przesuwanie funkcji, która już jest przesunięta
+title: 'Zadanie 2 – Przesuwanie funkcji, która już jest przesunięta'
 prompt: 'Wykres funkcji $f(x) = x^2 - 1$ przesunięto o wektor $\vec{u} = [2, -4]$, otrzymując wykres funkcji $g$. Zapisz wzór funkcji $g$, podaj współrzędne jej wierzchołka oraz zbiór wartości.'
 hint: 'Oblicz $g(x) = f(x - 2) - 4$. W miejsce $x$ we wzorze $f(x) = x^2 - 1$ wstaw $(x - 2)$, a potem od całego wyrażenia odejmij $4$.'
-answer: |
-  Podstawiamy $(x - 2)$ w miejsce $x$ we wzorze funkcji $f$, a następnie odejmujemy $4$:
-  $g(x) = f(x - 2) - 4 = \bigl((x - 2)^2 - 1\bigr) - 4 = (x - 2)^2 - 5$.
-
-  Sprawdzenie na wierzchołku:
-  - Wykres $f(x) = x^2 - 1$ ma wierzchołek w punkcie $W_f(0, -1)$.
-  - Po przesunięciu o wektor $\vec{u} = [2, -4]$ wierzchołek trafia w punkt $W_g(0 + 2,\; -1 - 4) = W_g(2, -5)$.
-  - Ponieważ $(x - 2)^2 \ge 0$, najmniejsza wartość funkcji $g$ to $-5$, więc jej zbiór wartości to $ZW_g = [-5; +\infty)$.
+steps:
+  - label: 'Krok 1 – Wyznaczenie wzoru funkcji g'
+    eq: 'g(x) = f(x - 2) - 4'
+    op: 'Podstawiamy $(x - 2)$ w miejsce $x$ we wzorze $f(x) = x^2 - 1$'
+    why: 'Wektor $\vec{u} = [2, -4]$ wymaga zastąpienia $x$ przez $(x - 2)$ w całym wzorze funkcji $f$, a następnie odjęcia $4$ na końcu.'
+  - eq: 'g(x) = \bigl((x - 2)^2 - 1\bigr) - 4'
+    op: 'Opuszczamy zewnętrzny nawias i redukujemy wyrazy wolne'
+    why: 'Liczby $-1$ oraz $-4$ dają razem $-5$; kwadratu $(x - 2)^2$ nie trzeba rozwijać, bo od razu widać postać kanoniczną.'
+  - eq: 'g(x) = (x - 2)^2 - 5'
+  - label: 'Krok 2 – Współrzędne wierzchołka'
+    text: 'Wykres $f(x) = x^2 - 1$ ma wierzchołek $W_f(0, -1)$. Przesuwamy go o wektor $\vec{u} = [2, -4]$:'
+    eq: 'W_g(0 + 2,\; -1 - 4)'
+    op: 'Obliczamy obie współrzędne wierzchołka'
+    why: 'Każdy punkt wykresu przesuwa się według reguły $(x_0 + a,\; y_0 + b)$.'
+  - eq: 'W_g(2, -5)'
+  - label: 'Krok 3 – Zbiór wartości'
+    eq: '(x - 2)^2 \ge 0'
+    op: 'Odejmujemy $5$ od obu stron nierówności'
+    why: 'Kwadrat liczby rzeczywistej jest zawsze nieujemny, więc dodanie $-5$ wyznacza najmniejszą możliwą wartość funkcji $g$.'
+  - eq: '(x - 2)^2 - 5 \ge -5'
+    note: 'Stąd $g(x) \ge -5$ dla każdego $x \in \mathbb{R}$, czyli $ZW_g = [-5; +\infty)$.'
+result: 'Szukany wzór to $g(x) = (x - 2)^2 - 5$, wierzchołek leży w punkcie $W_g(2, -5)$, a zbiór wartości to $ZW_g = [-5; +\infty)$.'
 ```
 
 ## Połącz wzór z przesunięciem
@@ -266,19 +348,45 @@ questions:
         correct: true
       - text: '$D_g = [-1; 7]$, $ZW_g = [-1; 5]$'
         feedback: 'Oba kierunki zostały pomylone: $x + 2$ przesuwa w lewo (odejmujemy $2$ od dziedziny), a $-1$ przesuwa w dół (odejmujemy $1$ od zbioru wartości).'
-    explanation: 'Wektor przesunięcia dla $g(x) = f(x + 2) - 1$ wynosi $\vec{u} = [-2, -1]$. Dziedzinę przesuwamy o $-2$: $[-3 - 2;\; 5 - 2] = [-5; 3]$, a zbiór wartości o $-1$: $[-2 - 1;\; 4 - 1] = [-3; 3]$.'
+    explanation: |
+      Dla funkcji $g(x) = f(x + 2) - 1$ wektor przesunięcia wynosi $\vec{u} = [-2, -1]$.
+
+      Dziedzinę przesuwamy w poziomie o $a = -2$:
+
+      $$
+      D_g = [-3 - 2;\; 5 - 2] = [-5;\; 3]
+      $$
+
+      Zbiór wartości przesuwamy w pionie o $b = -1$:
+
+      $$
+      ZW_g = [-2 - 1;\; 4 - 1] = [-3;\; 3]
+      $$
 
   - question: 'Funkcja $f$ ma dokładnie jedno miejsce zerowe równe $4$. Które zdanie jest na pewno prawdziwe?'
     options:
       - text: 'Funkcja $g(x) = f(x - 3)$ ma dokładnie jedno miejsce zerowe równe $1$.'
-        feedback: 'Sprawdź podstawieniem: $g(1) = f(1 - 3) = f(-2)$, a przecież wiemy tylko, że $f(4) = 0$. Natomiast $g(7) = f(7 - 3) = f(4) = 0$.'
+        feedback: 'Dla $x = 1$ otrzymujemy $g(1) = f(-2)$, a wiemy tylko, że $f(4) = 0$. Dopiero dla $x = 7$ argumentem funkcji $f$ staje się $4$.'
       - text: 'Funkcja $h(x) = f(x) - 3$ ma dokładnie jedno miejsce zerowe równe $1$.'
         feedback: 'Przesunięcie w pionie zmienia wysokości punktów, więc nie znamy miejsc zerowych $h$ bez znajomości całego wykresu $f$.'
       - text: 'Funkcja $h(x) = f(x) + 3$ ma dokładnie jedno miejsce zerowe równe $7$.'
         feedback: 'Przesunięcie w górę o $3$ nie przesuwa miejsc zerowych w prawo – funkcja $h$ może mieć zero, jedno, dwa lub więcej miejsc zerowych.'
       - text: 'Funkcja $g(x) = f(x - 3)$ ma dokładnie jedno miejsce zerowe równe $7$.'
         correct: true
-    explanation: 'Przesunięcie czysto poziome ($b = 0$) przesuwa każdy punkt na osi $OX$ wzdłuż osi $OX$. Skoro $f(4) = 0$, to dla $g(x) = f(x - 3)$ mamy $g(7) = f(7 - 3) = f(4) = 0$.'
+    explanation: |
+      Przesunięcie czysto poziome ($b = 0$) przesuwa każdy punkt na osi $OX$ o $3$ jednostki w prawo.
+
+      Sprawdzamy wartość funkcji $g(x) = f(x - 3)$ dla $x = 7$:
+
+      $$
+      g(7) = f(7 - 3)
+      $$
+
+      Ponieważ $7 - 3 = 4$ oraz $f(4) = 0$, otrzymujemy:
+
+      $$
+      g(7) = f(4) = 0
+      $$
 
   - question: 'O jaki wektor przesunięto wykres funkcji $f(x) = \lvert x \rvert$, aby otrzymać wykres funkcji $g(x) = \lvert x + 3 \rvert - 6$?'
     options:

@@ -72,10 +72,16 @@ steps:
 done: 'Mechanizm powstawania widm atomowych opanowany!'
 ```
 
-Związek między przeskokiem elektronu a barwą fotonu zapisujemy za pomocą **warunku częstotliwości Bohra**:
+Związek między przeskokiem elektronu a barwą fotonu zapisujemy za pomocą **warunku częstotliwości Bohra**. Różnica energii między wyższym poziomem $E_m$ a niższym poziomem $E_n$ wynosi:
 
 $$
-\Delta E = E_m - E_n = h \cdot f = \frac{h \cdot c}{\lambda}
+\Delta E = E_m - E_n
+$$
+
+Energia wyemitowanego lub pochłoniętego fotonu jest dokładnie równa tej różnicy i wiąże się z częstotliwością $f$ oraz długością fali $\lambda$:
+
+$$
+\Delta E = h \cdot f = \frac{h \cdot c}{\lambda}
 $$
 
 ```callout
@@ -124,21 +130,46 @@ Zwróć uwagę na jeszcze jeden szczegół drabiny: szczeble **nie są równo od
 
 W wielkich obłokach gazu w kosmosie (takich jak Mgławica Oriona) elektrony w atomach wodoru przeskakują z poziomu $E_3 = -1{,}51\text{ eV}$ na poziom $E_2 = -3{,}40\text{ eV}$. Oblicz energię wyemitowanego fotonu w $\text{eV}$ i w $\text{J}$ oraz wyznacz jego długość fali $\lambda$. Przyjmij $h = 6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s}$, $c = 3 \cdot 10^8\text{ m/s}$, $1\text{ eV} = 1{,}6 \cdot 10^{-19}\text{ J}$.
 
-1. **Obliczamy różnicę energii poziomów (w elektronowoltach):**
-   $$
-   \Delta E = E_3 - E_2 = (-1{,}51\text{ eV}) - (-3{,}40\text{ eV}) = 1{,}89\text{ eV}
-   $$
-2. **Przeliczamy energię na dżule:**
-   $$
-   \Delta E = 1{,}89 \cdot 1{,}6 \cdot 10^{-19}\text{ J} = 3{,}024 \cdot 10^{-19}\text{ J} \approx 3{,}02 \cdot 10^{-19}\text{ J}
-   $$
-3. **Wyznaczamy długość fali $\lambda$ ze wzoru $\Delta E = \frac{h \cdot c}{\lambda}$:**
-   $$
-   \lambda = \frac{h \cdot c}{\Delta E} = \frac{6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s} \cdot 3 \cdot 10^8\text{ m/s}}{3{,}024 \cdot 10^{-19}\text{ J}} = \frac{1{,}989 \cdot 10^{-25}\text{ J}\cdot\text{m}}{3{,}024 \cdot 10^{-19}\text{ J}} \approx 6{,}58 \cdot 10^{-7}\text{ m} = 658\text{ nm}
-   $$
-   *(Przy użyciu dokładniejszych wartości stałych $h$, $c$ i $e$ otrzymuje się klasyczną wartość $656\text{ nm}$ – różnica $2\text{ nm}$ wynika z zaokrąglenia danych).*
+```derivation
+title: 'Przykład – Obliczenie barwy czerwonej linii wodoru (przejście z poziomu n = 3 na n = 2)'
+intro: 'Wyznaczmy energię $\Delta E$ oraz długość fali $\lambda$ fotonu emitowanego przy przeskoku z $E_3 = -1{,}51\text{ eV}$ na $E_2 = -3{,}40\text{ eV}$.'
+steps:
+  - label: 'Krok 1 – Różnica energii poziomów w elektronowoltach'
+    eq: '\Delta E = E_3 - E_2'
+    op: 'Podstawiamy ujemne energie obu poziomów z nawiasami'
+    why: 'Energie poziomów związanego elektronu są ujemne, dlatego pilnujemy znaków: odejmowanie liczby ujemnej oznacza dodawanie.'
+  - eq: '\Delta E = (-1{,}51\text{ eV}) - (-3{,}40\text{ eV})'
+    op: 'Wykonujemy odejmowanie ($-1{,}51 + 3{,}40$)'
+    why: 'Otrzymujemy dodatnią porcję energii (kwant przejścia), którą unosi wyemitowany foton.'
+  - eq: '\Delta E = 1{,}89\text{ eV}'
+    op: 'Przeliczamy energię z elektronowoltów na dżule, mnożąc przez $1{,}6 \cdot 10^{-19}\text{ J/eV}$'
+    why: 'Stała Plancka $h$ i prędkość światła $c$ są wyrażone w układzie SI (dżule, metry, sekundy), więc przed podstawieniem do wzoru na $\lambda$ musimy mieć $\Delta E$ w dżulach.'
+  - label: 'Krok 2 – Zamiana energii na dżule'
+    eq: '\Delta E = 1{,}89 \cdot 1{,}6 \cdot 10^{-19}\text{ J}'
+    op: 'Mnożymy $1{,}89 \cdot 1{,}6$'
+    why: 'Zachowujemy pełny wynik pośredni $3{,}024 \cdot 10^{-19}\text{ J}$ (czyli ok. $3{,}02 \cdot 10^{-19}\text{ J}$), aby uniknąć błędów zaokrąglenia w kolejnym dzieleniu.'
+  - eq: '\Delta E = 3{,}024 \cdot 10^{-19}\text{ J}'
+    op: 'Przekształcamy warunek Bohra $\Delta E = \frac{h \cdot c}{\lambda}$ względem długości fali $\lambda$'
+    why: 'Mnożymy obie strony przez $\lambda$ i dzielimy przez $\Delta E$ – im większa energia fotonu, tym krótsza długość fali.'
+  - label: 'Krok 3 – Wyznaczenie długości fali fotonu'
+    eq: '\lambda = \frac{h \cdot c}{\Delta E}'
+    op: 'Podstawiamy $h = 6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s}$, $c = 3 \cdot 10^8\text{ m/s}$ oraz $\Delta E = 3{,}024 \cdot 10^{-19}\text{ J}$'
+    why: 'Jednostki ładnie się redukują: sekundy skracają się w liczniku, a dżule w liczniku i mianowniku, zostawiając metry ($\text{m}$).'
+  - eq: '\lambda = \frac{6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s} \cdot 3 \cdot 10^8\text{ m/s}}{3{,}024 \cdot 10^{-19}\text{ J}}'
+    op: 'Obliczamy iloczyn w liczniku ($6{,}63 \cdot 3 = 19{,}89$ oraz $10^{-34} \cdot 10^8 = 10^{-26}$)'
+    why: 'Zapisanie licznika jako $1{,}989 \cdot 10^{-25}\text{ J}\cdot\text{m}$ porządkuje notację wykładniczą przed dzieleniem.'
+  - eq: '\lambda = \frac{1{,}989 \cdot 10^{-25}\text{ J}\cdot\text{m}}{3{,}024 \cdot 10^{-19}\text{ J}}'
+    op: 'Dzielimy liczby oraz odejmujemy wykładniki potęg dziesiątki ($-25 - (-19) = -6$)'
+    why: 'Iloraz $\frac{1{,}989}{3{,}024} \approx 0{,}658$, więc $0{,}658 \cdot 10^{-6}\text{ m} = 6{,}58 \cdot 10^{-7}\text{ m}$.'
+  - eq: '\lambda \approx 6{,}58 \cdot 10^{-7}\text{ m}'
+    op: 'Przeliczamy metry na nanometry ($1\text{ nm} = 10^{-9}\text{ m}$)'
+    why: 'Długości fal światła widzialnego podajemy w nanometrach: $6{,}58 \cdot 10^{-7}\text{ m} = 658 \cdot 10^{-9}\text{ m}$.'
+  - eq: '\lambda \approx 658\text{ nm}'
+    note: 'Przy użyciu dokładniejszych wartości stałych $h$, $c$ i $e$ otrzymuje się klasyczną wartość $656\text{ nm}$ – różnica $2\text{ nm}$ wynika z zaokrąglenia danych.'
+result: 'Foton ma energię **$\Delta E = 1{,}89\text{ eV}$** (ok. **$3{,}02 \cdot 10^{-19}\text{ J}$**) i długość fali około **$656\text{–}658\text{ nm}$**, co odpowiada intensywnej barwie czerwonej (linia $H_\alpha$).'
+```
 
-Długość fali około $656\text{ nm}$ odpowiada intensywnej **barwie czerwonej** (linia $H_\alpha$). To właśnie ten jeden przeskok elektronu w wodorze sprawia, że mgławice gwiazdotwórcze na zdjęciach z teleskopów jarzą się pięknym czerwono-różowym blaskiem!
+To właśnie ten jeden przeskok elektronu w wodorze sprawia, że mgławice gwiazdotwórcze na zdjęciach z teleskopów jarzą się pięknym czerwono-różowym blaskiem!
 
 ## Kod kreskowy pierwiastków: od Słońca po atmosfery egzoplanet
 
@@ -161,14 +192,55 @@ text: 'Nie trzeba teleskopu, żeby oglądać widma emisyjne. Klasyczne pomarańc
 title: 'Zadanie 1: Niebieskozielona linia wodoru'
 prompt: 'Elektron w atomie wodoru przeskakuje z poziomu $E_4 = -0{,}85\text{ eV}$ na poziom $E_2 = -3{,}40\text{ eV}$. Oblicz energię wyemitowanego fotonu w $\text{eV}$ oraz w $\text{J}$, a następnie wyznacz jego długość fali $\lambda$ w nanometrach (przyjmij $h = 6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s}$, $c = 3 \cdot 10^8\text{ m/s}$, $1\text{ eV} = 1{,}6 \cdot 10^{-19}\text{ J}$).'
 hint: 'Najpierw policz $\Delta E = E_4 - E_2$ w $\text{eV}$, zamień wynik na dżule, a potem skorzystaj z $\lambda = \frac{h \cdot c}{\Delta E}$.'
-answer: 'Różnica energii wynosi $\Delta E = (-0{,}85\text{ eV}) - (-3{,}40\text{ eV}) = 2{,}55\text{ eV}$. Przeliczamy na dżule: $\Delta E = 2{,}55 \cdot 1{,}6 \cdot 10^{-19}\text{ J} = 4{,}08 \cdot 10^{-19}\text{ J}$. Długość fali: $\lambda = \frac{6{,}63 \cdot 10^{-34} \cdot 3 \cdot 10^8}{4{,}08 \cdot 10^{-19}}\text{ m} = \frac{1{,}989 \cdot 10^{-25}}{4{,}08 \cdot 10^{-19}}\text{ m} = 4{,}875 \cdot 10^{-7}\text{ m} = 487{,}5\text{ nm} \approx 488\text{ nm}$ (z dokładniejszymi stałymi $486\text{ nm}$ – to niebieskozielona linia wodoru $H_\beta$).'
+steps:
+  - label: 'Krok 1 – Różnica energii w elektronowoltach'
+    eq: '\Delta E = E_4 - E_2'
+    op: 'Podstawiamy $E_4 = -0{,}85\text{ eV}$ oraz $E_2 = -3{,}40\text{ eV}$'
+    why: 'Foton unosi różnicę energii między wyższym a niższym szczeblem drabiny energetycznej; pamiętamy o nawiasach przy liczbach ujemnych.'
+  - eq: '\Delta E = (-0{,}85\text{ eV}) - (-3{,}40\text{ eV}) = 2{,}55\text{ eV}'
+    op: 'Przeliczamy energię z elektronowoltów na dżule'
+    why: 'Mnożymy przez $1{,}6 \cdot 10^{-19}\text{ J/eV}$, aby wyrazić energię w jednostce SI zgodnej ze stałą Plancka $h$.'
+  - label: 'Krok 2 – Zamiana energii na dżule'
+    eq: '\Delta E = 2{,}55 \cdot 1{,}6 \cdot 10^{-19}\text{ J} = 4{,}08 \cdot 10^{-19}\text{ J}'
+    op: 'Podstawiamy dane do przekształconego wzoru $\lambda = \frac{h \cdot c}{\Delta E}$'
+    why: 'Z zależności $\Delta E = \frac{h \cdot c}{\lambda}$ wyznaczamy długość fali $\lambda$ w metrach.'
+  - label: 'Krok 3 – Obliczenie długości fali'
+    eq: '\lambda = \frac{6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s} \cdot 3 \cdot 10^8\text{ m/s}}{4{,}08 \cdot 10^{-19}\text{ J}}'
+    op: 'Mnożymy stałe w liczniku ($6{,}63 \cdot 3 \cdot 10^{-26} = 1{,}989 \cdot 10^{-25}$)'
+    why: 'Upraszczamy licznik i redukujemy jednostki ($\text{J}\cdot\text{s}\cdot\text{m/s} / \text{J} = \text{m}$).'
+  - eq: '\lambda = \frac{1{,}989 \cdot 10^{-25}\text{ J}\cdot\text{m}}{4{,}08 \cdot 10^{-19}\text{ J}}'
+    op: 'Wykonujemy dzielenie i porządkujemy potęgę dziesiątki'
+    why: 'Mamy $\frac{1{,}989}{4{,}08} = 0{,}4875$ oraz $10^{-25 - (-19)} = 10^{-6}$, czyli $4{,}875 \cdot 10^{-7}\text{ m}$.'
+  - eq: '\lambda = 4{,}875 \cdot 10^{-7}\text{ m}'
+    op: 'Przeliczamy wynik na nanometry ($1\text{ nm} = 10^{-9}\text{ m}$)'
+    why: 'Przesuwamy wykładnik z $10^{-7}$ do $10^{-9}$, mnożąc liczbę przez $100$.'
+  - eq: '\lambda = 487{,}5\text{ nm} \approx 488\text{ nm}'
+    note: 'Z dokładniejszymi stałymi wychodzi $486\text{ nm}$ – to słynna niebieskozielona linia wodoru $H_\beta$.'
+result: 'Wyemitowany foton ma energię **$\Delta E = 2{,}55\text{ eV}$** (**$4{,}08 \cdot 10^{-19}\text{ J}$**) oraz długość fali **$\lambda \approx 488\text{ nm}$** (barwa niebieskozielona).'
 ```
 
 ```reveal
 title: 'Zadanie 2: Foton, który nie pasuje do drabiny'
 prompt: 'Na atom wodoru w stanie podstawowym ($E_1 = -13{,}60\text{ eV}$) pada foton o energii $E_{\text{foton}} = 11{,}00\text{ eV}$. Wiedząc, że kolejne poziomy energetyczne wodoru wynoszą $E_2 = -3{,}40\text{ eV}$ oraz $E_3 = -1{,}51\text{ eV}$, rozstrzygnij, czy ten foton zostanie pochłonięty przez atom wodoru. Uzasadnij odpowiedź liczbowo.'
 hint: 'Oblicz, ile dokładnie energii trzeba dostarczyć elektronowi ze stanu $E_1$, aby wskoczył na poziom $E_2$ albo na poziom $E_3$, i porównaj z energią padającego fotonu.'
-answer: 'Aby elektron przeskoczył z $E_1$ na $E_2$, potrzebuje dokładnie $\Delta E_{1\to 2} = (-3{,}40) - (-13{,}60) = 10{,}20\text{ eV}$. Aby przeskoczyć z $E_1$ na $E_3$, potrzebuje dokładnie $\Delta E_{1\to 3} = (-1{,}51) - (-13{,}60) = 12{,}09\text{ eV}$. Foton o energii $11{,}00\text{ eV}$ ma zbyt dużo energii na poziom $E_2$, a zbyt mało na poziom $E_3$ (i za mało do jonizacji, która wymaga $13{,}60\text{ eV}$). Ponieważ atom nie może pochłonąć „kawałka” fotonu ani zatrzymać elektronu między szczeblami, **foton $11{,}00\text{ eV}$ nie zostanie pochłonięty** i przeleci dalej.'
+steps:
+  - label: 'Krok 1 – Energia potrzebna do przeskoku na poziom n = 2'
+    eq: '\Delta E_{1\to 2} = E_2 - E_1'
+    op: 'Podstawiamy $E_2 = -3{,}40\text{ eV}$ oraz $E_1 = -13{,}60\text{ eV}$'
+    why: 'Sprawdzamy dokładny odstęp między stanem podstawowym (*ground state*) a pierwszym stanem wzbudzonym.'
+  - eq: '\Delta E_{1\to 2} = (-3{,}40\text{ eV}) - (-13{,}60\text{ eV}) = 10{,}20\text{ eV}'
+    op: 'Obliczamy energię potrzebną do przeskoku na kolejny poziom $n = 3$'
+    why: 'Padający foton ma $11{,}00\text{ eV}$, czyli więcej niż $10{,}20\text{ eV}$ – sprawdzamy więc, czy wystarczy na wyższy szczebel.'
+  - label: 'Krok 2 – Energia potrzebna do przeskoku na poziom n = 3'
+    eq: '\Delta E_{1\to 3} = E_3 - E_1'
+    op: 'Podstawiamy $E_3 = -1{,}51\text{ eV}$ oraz $E_1 = -13{,}60\text{ eV}$'
+    why: 'Wyznaczamy drugą najbliższą dozwoloną porcję energii dla absorpcji ze stanu podstawowego.'
+  - eq: '\Delta E_{1\to 3} = (-1{,}51\text{ eV}) - (-13{,}60\text{ eV}) = 12{,}09\text{ eV}'
+    op: 'Porównujemy energię fotonu $E_{\text{foton}} = 11{,}00\text{ eV}$ z obliczonymi progami oraz z energią jonizacji'
+    why: 'Atom może pochłonąć foton wyłącznie wtedy, gdy jego energia dokładnie trafia w dozwolony szczebel albo przekracza energię jonizacji ($13{,}60\text{ eV}$).'
+  - label: 'Krok 3 – Porównanie z energią padającego fotonu'
+    eq: '10{,}20\text{ eV} < 11{,}00\text{ eV} < 12{,}09\text{ eV} < 13{,}60\text{ eV}'
+result: '**Foton o energii $11{,}00\text{ eV}$ nie zostanie pochłonięty** i przeleci dalej. Ma zbyt dużo energii na poziom $E_2$, zbyt mało na poziom $E_3$ (i za mało do jonizacji), a atom nie potrafi pochłonąć „kawałka” fotonu ani zatrzymać elektronu między szczeblami.'
 ```
 
 ```order
@@ -225,10 +297,19 @@ questions:
       - text: 'Atom pochłonął foton o energii $4{,}5\text{ eV}$.'
         feedback: 'Elektron przeszedł z poziomu wyższego ($-2{,}0\text{ eV}$) na niższy ($-6{,}5\text{ eV}$), więc oddał nadwyżkę energii – nastąpiła emisja, a nie absorpcja.'
       - text: 'Atom wyemitował foton o energii $8{,}5\text{ eV}$.'
-        feedback: 'Liczymy różnicę energii, a nie sumę wartości bezwzględnych: $\Delta E = (-2{,}0\text{ eV}) - (-6{,}5\text{ eV}) = 4{,}5\text{ eV}$.'
+        feedback: 'Liczymy różnicę energii poziomów, a nie sumę wartości bezwzględnych: od $-2{,}0\text{ eV}$ odejmujemy $-6{,}5\text{ eV}$, co daje $4{,}5\text{ eV}$.'
       - text: 'Atom pochłonął foton o energii $8{,}5\text{ eV}$.'
         feedback: 'Przejście z $-2{,}0\text{ eV}$ do $-6{,}5\text{ eV}$ to spadek o $4{,}5\text{ eV}$ w dół, czyli emisja fotonu o energii $4{,}5\text{ eV}$.'
-    explanation: 'Przeskok w dół (od wyższej energii $-2{,}0\text{ eV}$ do niższej $-6{,}5\text{ eV}$) oznacza emisję fotonu o energii $\Delta E = (-2{,}0) - (-6{,}5) = 4{,}5\text{ eV}$.'
+    explanation: |
+      Przeskok w dół (z poziomu wyższego $-2{,}0\text{ eV}$ na niższy $-6{,}5\text{ eV}$) oznacza **emisję** fotonu o energii równej różnicy poziomów:
+
+      $$
+      \Delta E = E_3 - E_1
+      $$
+
+      $$
+      \Delta E = (-2{,}0\text{ eV}) - (-6{,}5\text{ eV}) = 4{,}5\text{ eV}
+      $$
   - question: 'Astronomowie analizują światło odległej gwiazdy i widzą ciągłe tło tęczy pocięte ciemnymi kreskami, których położenie idealnie pokrywa się z laboratoryjnymi liniami wodoru, helu i wapnia. Jaki wniosek mogą wyciągnąć?'
     options:
       - text: 'W zewnętrznej, chłodniejszej atmosferze tej gwiazdy występują atomy wodoru, helu i wapnia.'
@@ -247,5 +328,5 @@ questions:
 - **Widmo ciągłe** (pełna tęcza) pochodzi od gorących ciał stałych, cieczy i gęstych gazów; **widmo liniowe emisyjne** (jasne prążki) od gorących rozrzedzonych gazów, a **widmo liniowe absorpcyjne** (ciemne prążki na tęczy) powstaje po przejściu białego światła przez chłodny rozrzedzony gaz.
 - Ciemne linie absorpcyjne danego pierwiastka występują dla **dokładnie tych samych długości fal** co jego jasne linie emisyjne.
 - Ostre widma liniowe są dowodem **kwantyzacji energii atomu**: elektron zajmuje wyłącznie ściśle określone poziomy energetyczne $E_1, E_2, E_3, \dots$ (model Bohra).
-- Przeskok elektronu między dwoma poziomami wiąże się z emisją (skok w dół) lub absorpcją (skok w górę) dokładnie jednego fotonu o energii $\Delta E = E_m - E_n = h \cdot f = \frac{h \cdot c}{\lambda}$.
+- Przeskok elektronu między dwoma poziomami wiąże się z emisją (skok w dół) lub absorpcją (skok w górę) dokładnie jednego fotonu o energii $\Delta E = E_m - E_n$, powiązanej z częstotliwością i długością fali zależnością $\Delta E = h \cdot f = \frac{h \cdot c}{\lambda}$.
 - Każdy pierwiastek ma unikalny zestaw poziomów energetycznych – swój **kosmiczny kod kreskowy**, dzięki któremu spektroskopia pozwala badać skład Słońca (odkrycie helu), dalekich gwiazd, mgławic i atmosfer egzoplanet.

@@ -62,7 +62,7 @@ Zestawienie poniżej gromadzi siedem błędów, które powtarzają się co roku 
 |---|---|---|---|
 | 1 | Równanie wymierne $\frac{L(x)}{M(x)} = 0$ | Przyrównanie licznika do zera i koniec | Najpierw dziedzina $M(x) \neq 0$, potem $L(x) = 0$, na końcu odrzucenie pierwiastków spoza $D$ |
 | 2 | Logarytm $\log_a b$ | Zastosowanie wzoru $\log_a b + \log_a c = \log_a(bc)$ bez sprawdzania znaków | Kontrola $a > 0$, $a \neq 1$ oraz obu liczb logarytmowanych $b > 0$, $c > 0$ (i wspólnej podstawy przed łączeniem logarytmów!) |
-| 3 | Dzielenie przez $x$ (lub przez nawias z $x$) | Z równania $2x^2 = 12x$ dzielenie przez $x$ i wynik $x = 6$ | Przeniesienie na jedną stronę: $2x^2 - 12x = 0 \implies 2x(x - 6) = 0 \implies x = 0 \text{ lub } x = 6$ |
+| 3 | Dzielenie przez $x$ (lub przez nawias z $x$) | Z równania $2x^2 = 12x$ dzielenie przez $x$ i wynik $x = 6$ | Przeniesienie na jedną stronę i wyłączenie przed nawias: $2x(x - 6) = 0$, skąd $x = 0$ lub $x = 6$ |
 | 4 | Przesunięcie wykresu $f(x - a)$ | Minus kojarzy się z lewą stroną, więc przesunięcie w lewo | $f(x - a)$ dla $a > 0$ przesuwa wykres w **prawo**, a $f(x + a)$ w **lewo** |
 | 5 | Nierówność kwadratowa przy $a < 0$ | Odruchowe wypisanie „większe niż zero = na zewnątrz pierwiastków” | Szkic paraboli ramionami w **dół** ($\cap$): gdy istnieją dwa miejsca zerowe, wartości $\ge 0$ leżą **między** pierwiastkami |
 | 6 | Mnożnik w ciągu geometrycznym i lokacie | Pomnożenie kapitału przez $0{,}06$ zamiast przez $1{,}06$ | Wzrost o $p\%$ oznacza mnożenie przez $q = 1 + \frac{p}{100}$; po $n$ okresach mamy $K_0 \cdot q^n$ |
@@ -72,7 +72,7 @@ Zestawienie poniżej gromadzi siedem błędów, które powtarzają się co roku 
 
 **1. Dlaczego w $\log_a b + \log_a c = \log_a(bc)$ musimy sprawdzać dziedzinę przed użyciem wzoru?**
 
-Logarytm $\log_a b$ to po prostu pytanie: **„do jakiej potęgi muszę podnieść $a$, żeby dostać $b$?”**. Wzór na sumę logarytmów to lustrzane odbicie prawa działań na potęgach $a^m \cdot a^n = a^{m + n}$ (gdy mnożysz potęgi, dodajesz wykładniki). Ale uwaga: w zbiorze liczb rzeczywistych dodatnia podstawa $a > 0$ podniesiona do dowolnej potęgi zawsze daje wynik **dodatni**. Dlatego zapis $\log_2(-4)$ nie ma żadnego sensu liczbowego! Jeśli bez sprawdzenia dziedziny połączysz $\log_2(-4) + \log_2(-4)$ w $\log_2\big((-4) \cdot (-4)\big) = \log_2 16 = 4$, to z dwóch nieistniejących obiektów wyczarujesz liczbę $4$ – klasyczny błąd utraty punktów przy równaniach logarytmicznych.
+Logarytm $\log_a b$ to po prostu pytanie: **„do jakiej potęgi muszę podnieść $a$, żeby dostać $b$?”**. Wzór na sumę logarytmów to lustrzane odbicie prawa działań na potęgach $a^m \cdot a^n = a^{m + n}$ (gdy mnożysz potęgi, dodajesz wykładniki). Ale uwaga: w zbiorze liczb rzeczywistych dodatnia podstawa $a > 0$ podniesiona do dowolnej potęgi zawsze daje wynik **dodatni**. Dlatego zapis $\log_2(-4)$ nie ma żadnego sensu liczbowego! Jeśli bez sprawdzenia dziedziny połączysz $\log_2(-4) + \log_2(-4)$ w $\log_2\big((-4) \cdot (-4)\big)$, czyli $\log_2 16 = 4$, to z dwóch nieistniejących obiektów wyczarujesz liczbę $4$ – klasyczny błąd utraty punktów przy równaniach logarytmicznych.
 
 **2. Dlaczego minus w $g(x) = f(x - 3)$ przesuwa wykres w PRAWO, a nie w lewo?**
 
@@ -95,7 +95,13 @@ text: 'Możesz bezpiecznie dzielić obie strony równania wyłącznie przez wyra
 Wyobraź sobie, że wpłacasz do banku $10\,000\text{ zł}$ na rok przy oprocentowaniu $5\%$. Po roku bank dopisuje odsetki brutto: $5\%$ z $10\,000\text{ zł}$, czyli $500\text{ zł}$. Państwo nie zabiera $19\%$ z Twoich własnych $10\,000\text{ zł}$ (gdyby tak było, po roku na koncie zostałoby $0{,}81 \cdot 10\,500 = 8\,505\text{ zł}$ – stracony majątek!). Podatek dotyczy wyłącznie wypracowanego **zysku**, czyli tych $500\text{ zł}$. Z każdych $100\%$ odsetek państwo bierze $19\%$, więc dla Ciebie zostaje $100\% - 19\% = 81\%$ odsetek, czyli $0{,}81 \cdot 500 = 405\text{ zł}$. Na koncie masz $10\,405\text{ zł}$. Zauważ, że efektywna stopa netto wynosi więc $5\% \cdot 0{,}81 = 4{,}05\%$, a roczny mnożnik kapitału to:
 
 $$
-q = 1 + 0{,}81 \cdot \frac{p}{100} = 1 + 0{,}0405 = 1{,}0405
+q = 1 + 0{,}81 \cdot \frac{p}{100}
+$$
+
+Dla oprocentowania $p = 5$ daje to:
+
+$$
+q = 1 + 0{,}0405 = 1{,}0405
 $$
 
 ```callout
@@ -110,37 +116,42 @@ Zanim przejdziesz do samodzielnego treningu, przyjrzyj się zadaniu, w którym s
 
 **Treść:** Trzy liczby $(x - 2,\; x + 2,\; 3x - 2)$ w podanej kolejności tworzą ciąg geometryczny. Wyznacz wszystkie możliwe wartości $x$ oraz iloraz $q$ każdego z otrzymanych ciągów.
 
-**Rozwiązanie krok po kroku:**
-
-1. Korzystamy z własności trzech kolejnych wyrazów ciągu geometrycznego ($b^2 = a \cdot c$):
-
-$$
-(x + 2)^2 = (x - 2)(3x - 2)
-$$
-
-2. Podnosimy lewą stronę do kwadratu (wzór skróconego mnożenia!) i wymnażamy nawiasy po prawej:
-
-$$
-\begin{aligned}
-x^2 + 4x + 4 &= 3x^2 - 2x - 6x + 4 \\
-x^2 + 4x + 4 &= 3x^2 - 8x + 4
-\end{aligned}
-$$
-
-3. Przenosimy wszystkie wyrazy na jedną stronę (czwórki się znoszą!):
-
-$$
-\begin{aligned}
-0 &= 2x^2 - 12x \\
-2x(x - 6) &= 0
-\end{aligned}
-$$
-
-Tu czyhała pułapka: gdyby podzielić równanie $2x^2 = 12x$ przez $x$, zgubilibyśmy rozwiązanie $x = 0$! Wyłączenie przed nawias daje oba wyniki: $x = 0$ lub $x = 6$.
-
-4. Sprawdzamy oba przypadki (to obowiązkowe, bo samo równanie $b^2 = a \cdot c$ mogłoby wygenerować układ z zerami typu $(0,\; 0,\; 5)$, który nie jest ciągiem geometrycznym):
-   - Dla $x = 0$ otrzymujemy ciąg $(-2,\; 2,\; -2)$. Żaden wyraz nie jest zerem, a iloraz wynosi $q = \frac{2}{-2} = -1$ (sprawdzenie: $2 \cdot (-1) = -2$). To w pełni poprawny ciąg geometryczny!
-   - Dla $x = 6$ otrzymujemy ciąg $(4,\; 8,\; 16)$, którego iloraz wynosi $q = \frac{8}{4} = 2$ (sprawdzenie: $8 \cdot 2 = 16$).
+```derivation
+title: 'Przykład wspólny: ciąg geometryczny z pułapką dzielenia przez x'
+steps:
+  - label: 'Krok 1 – Własność trzech kolejnych wyrazów ciągu geometrycznego'
+    text: 'Korzystamy z zależności $b^2 = a \cdot c$:'
+    eq: '(x + 2)^2 = (x - 2)(3x - 2)'
+    op: 'Rozwijamy kwadrat sumy po lewej i wymnażamy nawiasy po prawej'
+    why: 'Po lewej używamy wzoru skróconego mnożenia $(x + 2)^2 = x^2 + 4x + 4$, a po prawej mnożymy każdy składnik przez każdy.'
+  - eq: 'x^2 + 4x + 4 = 3x^2 - 2x - 6x + 4'
+    op: 'Redukujemy wyrazy podobne po prawej stronie'
+    why: 'Łączymy $-2x - 6x = -8x$, aby uprościć równanie przed przenoszeniem.'
+  - eq: 'x^2 + 4x + 4 = 3x^2 - 8x + 4'
+    op: 'Przenosimy wszystkie wyrazy na prawą stronę'
+    why: 'Czwórki się znoszą i otrzymujemy równanie kwadratowe z zerem po jednej stronie – bez ryzyka dzielenia przez niewiadomą.'
+  - label: 'Krok 2 – Rozkład na czynniki bez dzielenia przez x'
+    eq: '2x^2 - 12x = 0'
+    op: 'Wyłączamy wspólny czynnik $2x$ przed nawias'
+    why: 'Tu czyhała pułapka nr 3! Gdyby podzielić $2x^2 = 12x$ przez $x$, zgubilibyśmy poprawne rozwiązanie $x = 0$. Wyłączenie przed nawias zachowuje oba pierwiastki.'
+  - eq: '2x(x - 6) = 0'
+    op: 'Przyrównujemy oba czynniki do zera'
+    why: 'Iloczyn jest równy zeru wtedy i tylko wtedy, gdy co najmniej jeden z jego czynników wynosi zero.'
+  - eq: 'x = 0 \quad \text{lub} \quad x = 6'
+    op: 'Sprawdzamy oba przypadki, wstawiając $x$ do ciągu $(x - 2,\; x + 2,\; 3x - 2)$'
+    why: 'Obowiązkowa kontrola: samo równanie $b^2 = a \cdot c$ mogłoby wygenerować układ z zerami typu $(0, 0, 5)$, który nie jest ciągiem geometrycznym.'
+  - label: 'Krok 3 – Weryfikacja przypadku x = 0'
+    text: 'Dla $x = 0$ otrzymujemy wyrazy $(-2,\; 2,\; -2)$ – żaden wyraz nie jest zerem:'
+    eq: 'q = \frac{2}{-2} = -1'
+    note: 'Sprawdzenie: $2 \cdot (-1) = -2$ – to w pełni poprawny ciąg geometryczny.'
+    op: 'Weryfikujemy drugi przypadek: $x = 6$'
+    why: 'Podstawiamy $x = 6$ do wszystkich trzech wyrażeń i wyznaczamy iloraz.'
+  - label: 'Krok 4 – Weryfikacja przypadku x = 6'
+    text: 'Dla $x = 6$ otrzymujemy wyrazy $(4,\; 8,\; 16)$:'
+    eq: 'q = \frac{8}{4} = 2'
+    note: 'Sprawdzenie: $8 \cdot 2 = 16$ – ciąg jest geometryczny.'
+result: 'Istnieją dwa rozwiązania: $x = 0$ (ciąg $(-2,\; 2,\; -2)$, $q = -1$) oraz $x = 6$ (ciąg $(4,\; 8,\; 16)$, $q = 2$).'
+```
 
 ## Trening maturalny: 5 przekrojowych zadań z pełnymi omówieniami
 
@@ -150,118 +161,153 @@ Rozwiąż najpierw każde z pięciu zadań na własnej kartce, a dopiero potem o
 title: 'Zadanie 1: Logarytmy i potęgi o wykładniku wymiernym'
 prompt: 'Oblicz dokładną wartość wyrażenia $A = \log_2 36 - 2\log_2 3 + \left(\frac{1}{8}\right)^{-\frac{2}{3}}$.'
 hint: 'Wciągnij dwójkę przed drugim logarytmem do wykładnika ($k\log_a b = \log_a b^k$), połącz różnicę logarytmów w jeden logarytm ilorazu, a ujemny wykładnik potęgi wykorzystaj do odwrócenia ułamka $\frac{1}{8}$.'
-answer: |
-  Rozbijmy wyrażenie na część logarytmiczną i potęgową.
-
-  **Krok 1 (logarytmy o tej samej podstawie $2$):**
-  Korzystamy ze wzoru $k \cdot \log_a b = \log_a (b^k)$, a następnie ze wzoru na różnicę logarytmów $\log_a b - \log_a c = \log_a \frac{b}{c}$:
-  $\log_2 36 - 2\log_2 3 = \log_2 36 - \log_2 (3^2) = \log_2 36 - \log_2 9 = \log_2 \frac{36}{9} = \log_2 4 = 2$
-  (bo $2^2 = 4$).
-
-  **Krok 2 (potęga o wykładniku ujemnym i ułamkowym):**
-  Minus w wykładniku odwraca podstawę ($\frac{1}{8} \to 8$), mianownik $3$ oznacza pierwiastek trzeciego stopnia, a licznik $2$ to podniesienie do kwadratu:
-  $\left(\frac{1}{8}\right)^{-\frac{2}{3}} = 8^{\frac{2}{3}} = \left(\sqrt[3]{8}\right)^2 = 2^2 = 4$.
-
-  **Krok 3 (dodanie wyników):**
-  $A = 2 + 4 = 6$.
-
-  **Odpowiedź:** $A = 6$.
+steps:
+  - label: 'Krok 1 – Część logarytmiczna (wspólna podstawa 2)'
+    eq: '\log_2 36 - 2\log_2 3'
+    op: 'Wciągamy czynnik $2$ do wykładnika ze wzoru $k \cdot \log_a b = \log_a (b^k)$'
+    why: 'Aby połączyć różnicę logarytmów w jeden logarytm ilorazu, przed oboma logarytmami musi stać współczynnik $1$.'
+  - eq: '\log_2 36 - \log_2 (3^2) = \log_2 36 - \log_2 9'
+    op: 'Stosujemy wzór na różnicę logarytmów $\log_a b - \log_a c = \log_a \frac{b}{c}$'
+    why: 'Obie liczby logarytmowane są dodatnie, a podstawa $2$ jest wspólna.'
+  - eq: '\log_2 \frac{36}{9} = \log_2 4'
+    op: 'Obliczamy wartość logarytmu'
+    why: 'Pytamy, do jakiej potęgi podnieść $2$, aby dostać $4$: zachodzi $2^2 = 4$.'
+  - eq: '\log_2 4 = 2'
+    op: 'Przechodzimy do części potęgowej wyrażenia'
+    why: 'Obliczamy osobno składnik $\left(\frac{1}{8}\right)^{-\frac{2}{3}}$.'
+  - label: 'Krok 2 – Potęga o wykładniku ujemnym i ułamkowym'
+    eq: '\left(\frac{1}{8}\right)^{-\frac{2}{3}}'
+    op: 'Pozbywamy się minusa w wykładniku, odwracając podstawę ($\frac{1}{8} \to 8$)'
+    why: 'Ujemny wykładnik oznacza odwrotność podstawy podniesioną do dodatniego wykładnika.'
+  - eq: '8^{\frac{2}{3}}'
+    op: 'Zamieniamy wykładnik ułamkowy na pierwiastek trzeciego stopnia i kwadrat'
+    why: 'Mianownik $3$ daje pierwiastek trzeciego stopnia ($\sqrt[3]{8} = 2$), a licznik $2$ podniesienie do kwadratu.'
+  - eq: '\left(\sqrt[3]{8}\right)^2 = 2^2 = 4'
+    op: 'Dodajemy oba uzyskane wyniki'
+    why: 'Łączymy część logarytmiczną i część potęgową.'
+  - label: 'Krok 3 – Suma wyników'
+    eq: 'A = 2 + 4 = 6'
+result: 'Dokładna wartość wyrażenia wynosi $A = 6$.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Równanie wymierne – podwójna pułapka dziedziny i dzielenia'
 prompt: 'Rozwiąż równanie $\frac{2x^2 - 8}{x + 2} = x - 2$.'
 hint: 'Zacznij od wyznaczenia dziedziny ($x + 2 \neq 0$). Potem pomnóż obie strony przez $(x + 2)$ albo rozłóż licznik na czynniki. Pamiętaj, aby na końcu sprawdzić, czy każdy otrzymany pierwiastek należy do dziedziny!'
-answer: |
-  **Krok 1 – Dziedzina równania:**
-  Mianownik nie może być równy zeru: $x + 2 \neq 0 \iff x \neq -2$. Zatem $D = \mathbb{R} \setminus \{-2\}$.
-
-  **Krok 2 – Przekształcenie równania:**
-  Mnożymy obie strony równania przez niezerowy w dziedzinie mianownik $(x + 2)$:
-  $2x^2 - 8 = (x - 2)(x + 2)$
-
-  Po prawej stronie rozpoznajemy wzór skróconego mnożenia $(a - b)(a + b) = a^2 - b^2$:
-  $2x^2 - 8 = x^2 - 4$
-
-  Przenosimy wszystko na lewą stronę:
-  $x^2 - 4 = 0 \implies (x - 2)(x + 2) = 0 \implies x = 2 \text{ lub } x = -2$.
-
-  *(Uwaga na drugą metodę: jeśli w liczniku wyłączysz $2$ i skrócisz $(x + 2)$ w dziedzinie $x \neq -2$, dostaniesz $2(x - 2) = x - 2$. Nie wolno teraz dzielić przez $(x - 2)$, bo zniknie rozwiązanie $x = 2$! Przeniesienie daje $2(x - 2) - (x - 2) = 0 \implies x - 2 = 0 \implies x = 2$.)*
-
-  **Krok 3 – Konfrontacja z dziedziną:**
-  - $x = -2 \notin D$ – to rozwiązanie **odrzucamy**, bo zeruje mianownik.
-  - $x = 2 \in D$ – sprawdzamy bezpośrednio: lewa strona to $\frac{2 \cdot 4 - 8}{2 + 2} = \frac{0}{4} = 0$, prawa strona to $2 - 2 = 0$. Zgadza się!
-
-  **Odpowiedź:** Jedynym rozwiązaniem równania jest $x = 2$.
+steps:
+  - label: 'Krok 1 – Dziedzina równania'
+    text: 'Mianownik ułamka nie może być równy zeru:'
+    eq: 'x + 2 \neq 0'
+    op: 'Wyznaczamy warunek na $x$'
+    why: 'Zapisanie dziedziny na starcie (pułapka nr 1) chroni przed przyjęciem pierwiastka, dla którego ułamek nie istnieje.'
+  - eq: 'x \neq -2'
+    note: 'Dziedzina równania: $D = \mathbb{R} \setminus \{-2\}$.'
+    op: 'Mnożymy obie strony równania przez mianownik $(x + 2)$'
+    why: 'W dziedzinie $D$ wyrażenie $(x + 2)$ jest niezerowe, więc mnożenie obu stron jest przekształceniem równoważnym.'
+  - label: 'Krok 2 – Przekształcenie równania'
+    eq: '2x^2 - 8 = (x - 2)(x + 2)'
+    op: 'Po prawej stronie stosujemy wzór $(a - b)(a + b) = a^2 - b^2$'
+    why: 'Rozwinięcie iloczynu pozwoli zredukować wyrazy podobne po przeniesieniu na jedną stronę.'
+  - eq: '2x^2 - 8 = x^2 - 4'
+    op: 'Przenosimy wszystkie wyrazy na lewą stronę'
+    why: 'Odejmujemy $x^2$ i dodajemy $4$ do obu stron.'
+  - eq: 'x^2 - 4 = 0'
+    op: 'Rozkładamy różnicę kwadratów na czynniki'
+    why: 'Postać iloczynowa natychmiast ujawnia wszystkich kandydatów na rozwiązania.'
+  - eq: '(x - 2)(x + 2) = 0'
+    op: 'Przyrównujemy oba czynniki do zera'
+    why: 'Iloczyn jest równy zeru, gdy co najmniej jeden czynnik wynosi zero.'
+  - label: 'Krok 3 – Kandydaci i konfrontacja z dziedziną'
+    eq: 'x = 2 \quad \text{lub} \quad x = -2'
+    note: 'Druga metoda: po wyłączeniu $2$ w liczniku i skróceniu $(x + 2)$ dla $x \neq -2$ dostajemy $2(x - 2) = x - 2$. Nie wolno dzielić przez $(x - 2)$, bo zniknęłoby $x = 2$ – po przeniesieniu otrzymujemy $x - 2 = 0$, czyli $x = 2$.'
+    op: 'Sprawdzamy przynależność obu liczb do dziedziny $D = \mathbb{R} \setminus \{-2\}$'
+    why: 'Liczba $x = -2 \notin D$ zeruje mianownik, więc ją odrzucamy. Liczba $x = 2 \in D$ spełnia równanie (lewa strona $\frac{0}{4} = 0$, prawa strona $2 - 2 = 0$).'
+result: 'Jedynym rozwiązaniem równania jest $x = 2$.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Nierówność kwadratowa przy ujemnym współczynniku a'
 prompt: 'Rozwiąż nierówność $-2x^2 + 5x + 3 \ge 0$, a następnie wypisz wszystkie liczby całkowite, które ją spełniają.'
 hint: 'Policz deltę i oba miejsca zerowe. Pamiętaj, że $a = -2 < 0$, więc parabola ma ramiona skierowane w dół!'
-answer: |
-  **Krok 1 – Wypisanie współczynników i obliczenie delty:**
-  $a = -2$, $b = 5$, $c = 3$.
-  $\Delta = b^2 - 4ac = 5^2 - 4 \cdot (-2) \cdot 3 = 25 + 24 = 49$, więc $\sqrt{\Delta} = 7$.
-
-  **Krok 2 – Miejsca zerowe:**
-  $x_1 = \frac{-5 - 7}{2 \cdot (-2)} = \frac{-12}{-4} = 3$ oraz $x_2 = \frac{-5 + 7}{2 \cdot (-2)} = \frac{2}{-4} = -\frac{1}{2}$.
-
-  **Krok 3 – Szkic paraboli i odczytanie przedziału:**
-  Współczynnik $a = -2$ jest ujemny, zatem parabola ma ramiona skierowane **w dół** ($\cap$). Wartości większe lub równe zeru (wykres nad osią $OX$ oraz na samej osi) występują **pomiędzy** miejscami zerowymi (włącznie z nimi, bo znak to $\ge$):
-  $x \in \left\langle -\frac{1}{2},\, 3 \right\rangle$.
-
-  **Krok 4 – Liczby całkowite w przedziale:**
-  Najmniejszą liczbą całkowitą większą lub równą $-\frac{1}{2}$ jest $0$ (bo $-1 < -\frac{1}{2}$), a największą jest $3$.
-  Liczby całkowite spełniające nierówność to: $0,\; 1,\; 2,\; 3$ (razem $4$ liczby).
-
-  **Odpowiedź:** $x \in \left\langle -\frac{1}{2},\, 3 \right\rangle$; liczby całkowite to $0, 1, 2, 3$.
+steps:
+  - label: 'Krok 1 – Współczynniki i wyróżnik (delta)'
+    text: 'Dla trójmianu $-2x^2 + 5x + 3$ odczytujemy $a = -2$, $b = 5$, $c = 3$:'
+    eq: '\Delta = 5^2 - 4 \cdot (-2) \cdot 3 = 25 + 24 = 49'
+    note: 'Stąd $\sqrt{\Delta} = 7$.'
+    op: 'Obliczamy pierwsze miejsce zerowe $x_1 = \frac{-b - \sqrt{\Delta}}{2a}$'
+    why: 'Ponieważ $\Delta > 0$, parabola przecina oś $OX$ w dwóch punktach. Uważamy na ujemny mianownik $2a = -4$!'
+  - label: 'Krok 2 – Miejsca zerowe'
+    eq: 'x_1 = \frac{-5 - 7}{2 \cdot (-2)} = \frac{-12}{-4} = 3'
+    op: 'Obliczamy drugie miejsce zerowe $x_2 = \frac{-b + \sqrt{\Delta}}{2a}$'
+    why: 'Bierzemy znak plus przed $\sqrt{\Delta}$.'
+  - eq: 'x_2 = \frac{-5 + 7}{2 \cdot (-2)} = \frac{2}{-4} = -\frac{1}{2}'
+    op: 'Szkicujemy parabolę ramionami w dół ($a = -2 < 0$) i odczytujemy przedział'
+    why: 'Uwaga na pułapkę nr 5! Współczynnik $a$ jest ujemny, więc ramiona paraboli są skierowane w dół ($\cap$). Wartości większe lub równe zeru leżą między miejscami zerowymi, włącznie z nimi (bo znak to $\ge$).'
+  - label: 'Krok 3 – Przedział rozwiązań i liczby całkowite'
+    eq: 'x \in \left\langle -\frac{1}{2},\, 3 \right\rangle'
+    op: 'Wypisujemy liczby całkowite należące do tego przedziału'
+    why: 'Najmniejszą liczbą całkowitą większą lub równą $-\frac{1}{2}$ jest $0$ (bo $-1 < -\frac{1}{2}$), a największą jest $3$.'
+  - eq: 'x \in \{0,\; 1,\; 2,\; 3\}'
+result: 'Rozwiązaniem nierówności jest przedział $x \in \left\langle -\frac{1}{2},\, 3 \right\rangle$; spełniają ją $4$ liczby całkowite: $0, 1, 2, 3$.'
 ```
 
 ```reveal
 title: 'Zadanie 4: Przesunięcie paraboli, postać kanoniczna i zbiór wartości'
 prompt: 'Wykres funkcji kwadratowej $f(x) = x^2 - 6x + 5$ przesunięto o $2$ jednostki w prawo i o $3$ jednostki w górę, otrzymując wykres funkcji $g$. Wyznacz wzór funkcji $g$ w postaci kanonicznej, współrzędne jej wierzchołka oraz zbiór wartości funkcji $g$.'
 hint: 'Wyznacz wierzchołek $W_f = (p, q)$ funkcji $f$, a potem przesuń go o wektor $[2, 3]$. Pamiętaj, że przesunięcie w prawo oznacza wpisanie $(x - 2)$ w miejsce $x$.'
-answer: |
-  **Krok 1 – Postać kanoniczna funkcji $f$:**
-  Dla $f(x) = x^2 - 6x + 5$ mamy $a = 1$, $b = -6$, $c = 5$.
-  Współrzędne wierzchołka $W_f = (p_f, q_f)$:
-  $p_f = \frac{-b}{2a} = \frac{6}{2} = 3$ oraz $q_f = f(3) = 3^2 - 6 \cdot 3 + 5 = 9 - 18 + 5 = -4$.
-  Stąd $f(x) = (x - 3)^2 - 4$ oraz $W_f = (3, -4)$.
-
-  **Krok 2 – Przesunięcie o $2$ w prawo i $3$ w górę:**
-  - *Sposób ze wzorem:* $g(x) = f(x - 2) + 3 = \left((x - 2) - 3\right)^2 - 4 + 3 = (x - 5)^2 - 1$.
-  - *Sposób z wierzchołkiem:* Przesuwamy punkt $W_f = (3, -4)$ o wektor $[2, 3]$, otrzymując $W_g = (3 + 2,\; -4 + 3) = (5, -1)$. Współczynnik $a = 1$ przy przesunięciu się nie zmienia, więc $g(x) = (x - 5)^2 - 1$.
-
-  **Krok 3 – Zbiór wartości funkcji $g$:**
-  Ponieważ $a = 1 > 0$, parabola ma ramiona skierowane w górę i osiąga wartość najmniejszą w wierzchołku: $y_{\min} = q_g = -1$. Zatem zbiór wartości to $ZW_g = \langle -1,\, +\infty )$.
-
-  **Odpowiedź:** $g(x) = (x - 5)^2 - 1$, wierzchołek $W_g = (5, -1)$, zbiór wartości $ZW_g = \langle -1,\, +\infty )$.
+steps:
+  - label: 'Krok 1 – Wierzchołek i postać kanoniczna funkcji f'
+    text: 'Dla $f(x) = x^2 - 6x + 5$ mamy $a = 1$, $b = -6$, $c = 5$. Obliczamy odciętą wierzchołka:'
+    eq: 'p_f = \frac{-b}{2a} = \frac{6}{2} = 3'
+    op: 'Obliczamy rzędną wierzchołka $q_f = f(3)$'
+    why: 'Podstawienie $p_f = 3$ do wzoru funkcji jest szybsze i mniej podatne na błędy znaków niż wzór z deltą.'
+  - eq: 'q_f = 3^2 - 6 \cdot 3 + 5 = 9 - 18 + 5 = -4'
+    op: 'Zapisujemy funkcję $f$ w postaci kanonicznej $a(x - p)^2 + q$'
+    why: 'Mamy $W_f = (3, -4)$ oraz $a = 1$, co ułatwia przesunięcie wykresu.'
+  - eq: 'f(x) = (x - 3)^2 - 4'
+    op: 'Przesuwamy wykres o $2$ w prawo i $3$ w górę: $g(x) = f(x - 2) + 3$'
+    why: 'Uwaga na pułapkę nr 4! Przesunięcie w prawo o $2$ to podstawienie $(x - 2)$ w miejsce $x$, a w górę o $3$ to dodanie $3$. Równoważnie: wierzchołek $W_f = (3, -4)$ przesuwa się o wektor $[2, 3]$ do punktu $W_g = (5, -1)$.'
+  - label: 'Krok 2 – Postać kanoniczna funkcji g'
+    eq: 'g(x) = \left((x - 2) - 3\right)^2 - 4 + 3'
+    op: 'Upraszczamy liczby wewnątrz i poza nawiasem'
+    why: 'Współczynnik $a = 1$ nie ulega zmianie przy przesunięciu równoległym.'
+  - eq: 'g(x) = (x - 5)^2 - 1'
+    note: 'Odczytujemy wierzchołek $W_g = (5, -1)$.'
+    op: 'Wyznaczamy zbiór wartości funkcji $g$'
+    why: 'Ponieważ $a = 1 > 0$, ramiona paraboli są skierowane w górę, więc najmniejszą wartością jest $y_{\min} = q_g = -1$.'
+  - label: 'Krok 3 – Zbiór wartości'
+    eq: 'ZW_g = \langle -1,\, +\infty )'
+result: '$g(x) = (x - 5)^2 - 1$, wierzchołek $W_g = (5, -1)$, zbiór wartości $ZW_g = \langle -1,\, +\infty )$.'
 ```
 
 ```reveal
 title: 'Zadanie 5: Lokata bankowa, procent składany i podatek od odsetek'
 prompt: 'Na dwuletnią lokatę o rocznym oprocentowaniu $5\%$ z roczną kapitalizacją odsetek wpłacono $10\,000\text{ zł}$. Po każdym roku bank nalicza odsetki i pobiera od nich $19\%$ podatku od zysków kapitałowych (w zadaniu przyjmujemy standardowy model maturalny bez pośredniego zaokrąglania kwot w trakcie trwania lokaty). Oblicz kwotę na koncie po $2$ latach (z dokładnością do $1\text{ gr}$) oraz łączny zysk netto.'
 hint: 'Najpierw policz oprocentowanie netto po jednym roku: z $5\%$ zostaje $81\%$ odsetek. Potem wyznacz mnożnik roczny $q$ i zastosuj procent składany na $2$ okresy.'
-answer: |
-  **Krok 1 – Oprocentowanie netto w jednym okresie (1 rok):**
-  Podatek $19\%$ jest pobierany wyłącznie od wypracowanych odsetek, więc po opodatkowaniu zostaje $100\% - 19\% = 81\% = 0{,}81$ odsetek.
-  Stopa netto w skali roku:
-  $p_{\text{netto}} = 5\% \cdot 0{,}81 = 4{,}05\% = 0{,}0405$.
-
-  **Krok 2 – Mnożnik kapitału (iloraz ciągu geometrycznego):**
-  Po każdym roku kapitał rośnie o $4{,}05\%$, czyli mnoży się przez:
-  $q = 1 + 0{,}0405 = 1{,}0405$.
-
-  **Krok 3 – Kapitał po $2$ latach:**
-  - Po 1. roku: $K_1 = 10\,000 \cdot 1{,}0405 = 10\,405\text{ zł}$.
-  - Po 2. roku: $K_2 = 10\,000 \cdot (1{,}0405)^2 = 10\,000 \cdot 1{,}08264025 = 10\,826{,}4025\text{ zł} \approx 10\,826{,}40\text{ zł}$.
-
-  **Krok 4 – Zysk netto i kontrola rozsądku:**
-  Zysk netto: $10\,826{,}40 - 10\,000 = 826{,}40\text{ zł}$.
-  *(Sprawdzenie zdrowego rozsądku: w 1. roku odsetki brutto to $500\text{ zł}$, podatek $95\text{ zł}$, czyli zysk netto $405\text{ zł}$; w 2. roku odsetki brutto od kwoty $10\,405\text{ zł}$ to $520{,}25\text{ zł}$, a podatek $0{,}19 \cdot 520{,}25 = 98{,}8475\text{ zł}$ daje zysk netto $421{,}4025\text{ zł}$. Razem $405 + 421{,}4025 = 826{,}4025\text{ zł} \approx 826{,}40\text{ zł}$ – co ciekawe, nawet przy bankowym zaokrągleniu podatku do $98{,}85\text{ zł}$ wyszłoby dokładnie tyle samo!)*
-
-  **Odpowiedź:** Po $2$ latach na koncie znajdzie się $10\,826{,}40\text{ zł}$, a łączny zysk netto wyniesie $826{,}40\text{ zł}$.
+steps:
+  - label: 'Krok 1 – Oprocentowanie netto w jednym okresie (1 rok)'
+    text: 'Podatek $19\%$ obejmuje wyłącznie wypracowane odsetki, więc zostaje $100\% - 19\% = 81\%$ (czyli $0{,}81$) odsetek:'
+    eq: 'p_{\text{netto}} = 5\% \cdot 0{,}81 = 4{,}05\%'
+    op: 'Wyznaczamy roczny mnożnik kapitału $q$'
+    why: 'Uwaga na pułapki nr 6 i 7! Wzrost o $4{,}05\%$ oznacza mnożenie kapitału przez $q = 1 + 0{,}0405$.'
+  - label: 'Krok 2 – Mnożnik kapitału (iloraz ciągu geometrycznego)'
+    eq: 'q = 1 + 0{,}0405 = 1{,}0405'
+    op: 'Obliczamy stan konta po 1. roku ($K_1 = K_0 \cdot q$)'
+    why: 'Po pierwszym roku dopisane zostają odsetki netto $405\text{ zł}$.'
+  - label: 'Krok 3 – Kapitał po 1. i 2. roku'
+    eq: 'K_1 = 10\,000 \cdot 1{,}0405 = 10\,405\text{ zł}'
+    op: 'Stosujemy procent składany dla $2$ okresów ($K_2 = K_0 \cdot q^2$)'
+    why: 'W drugim roku oprocentowanie nalicza się już od całej kwoty $10\,405\text{ zł}$.'
+  - eq: 'K_2 = 10\,000 \cdot (1{,}0405)^2 = 10\,000 \cdot 1{,}08264025'
+    op: 'Wymnażamy i zaokrąglamy końcowy wynik do $1\text{ gr}$'
+    why: 'Zgodnie z modelem maturalnym zaokrąglamy dopiero kwotę końcową.'
+  - eq: 'K_2 = 10\,826{,}4025\text{ zł} \approx 10\,826{,}40\text{ zł}'
+    op: 'Odejmujemy wpłacony kapitał $10\,000\text{ zł}$, aby obliczyć zysk netto'
+    why: 'Łączny zysk netto to różnica między kwotą końcową a wpłaconym kapitałem początkowym.'
+  - label: 'Krok 4 – Łączny zysk netto'
+    eq: '10\,826{,}40\text{ zł} - 10\,000\text{ zł} = 826{,}40\text{ zł}'
+    note: 'Kontrola rok po roku: w 1. roku odsetki brutto to $500\text{ zł}$, podatek $95\text{ zł}$, zysk netto $405\text{ zł}$; w 2. roku odsetki brutto od $10\,405\text{ zł}$ to $520{,}25\text{ zł}$, a podatek $98{,}8475\text{ zł}$ daje zysk netto $421{,}4025\text{ zł}$. Razem $405 + 421{,}4025 = 826{,}4025\text{ zł} \approx 826{,}40\text{ zł}$ (nawet przy bankowym zaokrągleniu podatku do $98{,}85\text{ zł}$ wynik jest taki sam).'
+result: 'Po $2$ latach na koncie znajdzie się $10\,826{,}40\text{ zł}$, a łączny zysk netto wyniesie $826{,}40\text{ zł}$.'
 ```
 
 ## Rozbrajanie pułapek: połącz sytuację z właściwą reakcją
@@ -294,7 +340,20 @@ questions:
         feedback: 'Zastosuj wzór na sumę logarytmów o tej samej podstawie: $\log_3 \left(18 \cdot \frac{3}{2}\right) = \log_3 27$, a $3^3 = 27$.'
       - text: '$\frac{39}{2}$'
         feedback: 'Przy dodawaniu logarytmów mnożymy liczby logarytmowane, a nie je dodajemy.'
-    explanation: 'Suma logarytmów o tej samej podstawie to logarytm iloczynu: $\log_3 \left(18 \cdot \frac{3}{2}\right) = \log_3 27 = 3$, ponieważ $3^3 = 27$.'
+    explanation: |
+      Suma logarytmów o tej samej podstawie jest równa logarytmowi iloczynu:
+
+      $$
+      \log_3 18 + \log_3 \frac{3}{2} = \log_3 \left(18 \cdot \frac{3}{2}\right)
+      $$
+
+      Po wymnożeniu liczb pod logarytmem otrzymujemy:
+
+      $$
+      \log_3 27 = 3
+      $$
+
+      (ponieważ $3^3 = 27$).
   - question: 'Dlaczego wykres funkcji $g(x) = (x + 4)^2 - 1$ jest przesunięty względem wykresu $f(x) = x^2$ o $4$ jednostki w **lewo** i $1$ w dół?'
     options:
       - text: 'Ponieważ znak plus przy czwórce zawsze przesuwa wykres w prawo, a minus jedynka odwraca kierunek na lewo.'

@@ -31,7 +31,26 @@ $$
 \text{C}_6\text{H}_{12}\text{O}_6 \xrightarrow{\text{enzymy drożdży}} 2\,\text{C}_2\text{H}_5\text{OH} + 2\,\text{CO}_2\uparrow
 $$
 
-Sprawdź bilans atomów! Po lewej stronie: $6\text{ C}$, $12\text{ H}$, $6\text{ O}$. Po prawej: węgiel $2\cdot 2 + 2\cdot 1 = 6$, wodór $2\cdot 6 = 12$, tlen $2\cdot 1 + 2\cdot 2 = 6$. Zgadza się co do jednego atomu!
+```derivation
+title: 'Sprawdzenie bilansu atomów w równaniu fermentacji alkoholowej'
+intro: 'Sprawdźmy krok po kroku, czy liczba atomów każdego pierwiastka po stronie substratu ($\text{C}_6\text{H}_{12}\text{O}_6$) zgadza się z liczbą atomów po stronie produktów ($2\,\text{C}_2\text{H}_5\text{OH} + 2\,\text{CO}_2$).'
+steps:
+  - label: 'Krok 1 – Atomy węgla (C)'
+    text: 'W jednej cząsteczce glukozy mamy $6$ atomów węgla. Po prawej stronie węgiel występuje zarówno w etanolu, jak i w dwutlenku węgla:'
+    eq: '2 \cdot 2 + 2 \cdot 1 = 6'
+    op: 'Przechodzimy do bilansu atomów wodoru'
+    why: 'Dwie cząsteczki etanolu ($2\,\text{C}_2\text{H}_5\text{OH}$) zawierają $4$ atomy węgla, a dwie cząsteczki $\text{CO}_2$ – kolejne $2$. Razem daje to $6$ atomów węgla, tyle samo co w glukozie.'
+  - label: 'Krok 2 – Atomy wodoru (H)'
+    text: 'W glukozie jest $12$ atomów wodoru. Po prawej stronie cały wodór znajduje się w cząsteczkach etanolu:'
+    eq: '2 \cdot (5 + 1) = 12'
+    op: 'Przechodzimy do bilansu atomów tlenu'
+    why: 'Uwaga na częstą pułapkę: w jednej cząsteczce etanolu ($\text{C}_2\text{H}_5\text{OH}$) jest $5$ atomów wodoru w grupie etylowej oraz $1$ atom wodoru w grupie $-\text{OH}$, czyli razem $6$. Pomnożone przez współczynnik $2$ daje $12$.'
+  - label: 'Krok 3 – Atomy tlenu (O)'
+    text: 'W glukozie znajduje się $6$ atomów tlenu. Po prawej stronie zliczamy tlen z etanolu oraz z dwutlenku węgla:'
+    eq: '2 \cdot 1 + 2 \cdot 2 = 6'
+    note: 'Dwie cząsteczki etanolu wnoszą $2$ atomy tlenu, a dwie cząsteczki $\text{CO}_2$ – kolejne $4$ atomy tlenu.'
+result: 'Po obu stronach równania mamy dokładnie $6$ atomów węgla, $12$ atomów wodoru i $6$ atomów tlenu – bilans zgadza się co do jednego atomu.'
+```
 
 Jak w laboratorium mieć $100\%$ pewności, że ulatniające się pęcherzyki to rzeczywiście **dwutlenek węgla**? Wystarczy skierować gaz rurką do probówki z klarowną **wodą wapienną** (roztworem wodorotlenku wapnia $\text{Ca}(\text{OH})_2$). Pod wpływem $\text{CO}_2$ wytrąca się biały, nierozpuszczalny osad węglanu wapnia i ciecz wyraźnie **mętnieje**:
 
@@ -158,19 +177,46 @@ answer: 'W temperaturze $4^\circ\text{C}$ enzymy drożdży jedynie zwolniły dzi
 title: 'Zadanie 2: Obliczenia stechiometryczne z równania fermentacji alkoholowej'
 prompt: 'Oblicz, ile gramów **etanolu** oraz ile gramów **dwutlenku węgla** powstanie teoretycznie w wyniku całkowitej fermentacji alkoholowej **$90\text{ g}$ glukozy** ($\text{C}_6\text{H}_{12}\text{O}_6$). Przyjmij masy atomowe: $m_{\text{C}} = 12\text{ u}$, $m_{\text{H}} = 1\text{ u}$, $m_{\text{O}} = 16\text{ u}$.'
 hint: 'Zapisz zbilansowane równanie reakcji, policz masy cząsteczkowe glukozy, etanolu i $\text{CO}_2$, a następnie skorzystaj z proporcji masowych (pamiętaj o współczynnikach $2$ przed produktami!).'
-answer: |
-  **Równanie reakcji:** $\text{C}_6\text{H}_{12}\text{O}_6 \xrightarrow{\text{enzymy drożdży}} 2\,\text{C}_2\text{H}_5\text{OH} + 2\,\text{CO}_2\uparrow$.
-
-  **Masy cząsteczkowe reagentów:**
-  - $m_{\text{cz}}(\text{C}_6\text{H}_{12}\text{O}_6) = 6 \cdot 12 + 12 \cdot 1 + 6 \cdot 16 = 72 + 12 + 96 = 180\text{ u}$
-  - $2 \cdot m_{\text{cz}}(\text{C}_2\text{H}_5\text{OH}) = 2 \cdot (2 \cdot 12 + 6 \cdot 1 + 16) = 2 \cdot 46 = 92\text{ u}$
-  - $2 \cdot m_{\text{cz}}(\text{CO}_2) = 2 \cdot (12 + 2 \cdot 16) = 2 \cdot 44 = 88\text{ u}$
-  *(Kontrola prawa zachowania masy: $92 + 88 = 180\text{ u}$!)*
-
-  **Proporcja dla $90\text{ g}$ glukozy** (dokładnie połowa ze $180\text{ g}$):
-  - masa etanolu: $m_{\text{etanol}} = \frac{90}{180} \cdot 92\text{ g} = 46\text{ g}$,
-  - masa dwutlenku węgla: $m_{\text{CO}_2} = \frac{90}{180} \cdot 88\text{ g} = 44\text{ g}$.
-  Teoretycznie powstanie **$46\text{ g}$ etanolu** i **$44\text{ g}$ dwutlenku węgla**.
+steps:
+  - label: 'Krok 1 – Zbilansowane równanie reakcji'
+    eq: '\text{C}_6\text{H}_{12}\text{O}_6 \xrightarrow{\text{enzymy drożdży}} 2\,\text{C}_2\text{H}_5\text{OH} + 2\,\text{CO}_2\uparrow'
+    op: 'Obliczamy masę cząsteczkową glukozy'
+    why: 'Współczynniki stechiometryczne pokazują, że z jednej cząsteczki glukozy powstają po dwie cząsteczki etanolu i dwutlenku węgla. Ten sam stosunek mas obowiązuje dla próbek wyrażonych w gramach.'
+  - label: 'Krok 2 – Masa cząsteczkowa glukozy'
+    text: 'Sumujemy masy atomowe $6$ atomów węgla, $12$ atomów wodoru i $6$ atomów tlenu:'
+    eq: 'm_{\text{cz}}(\text{C}_6\text{H}_{12}\text{O}_6) = 6 \cdot 12\text{ u} + 12 \cdot 1\text{ u} + 6 \cdot 16\text{ u}'
+    op: 'Wykonujemy mnożenie i dodawanie'
+    why: 'Otrzymujemy kolejno $72\text{ u}$ od węgla, $12\text{ u}$ od wodoru oraz $96\text{ u}$ od tlenu.'
+  - eq: 'm_{\text{cz}}(\text{C}_6\text{H}_{12}\text{O}_6) = 180\text{ u}'
+    op: 'Obliczamy łączną masę dwóch cząsteczek etanolu'
+    why: 'W równaniu przed wzorem $\text{C}_2\text{H}_5\text{OH}$ stoi współczynnik $2$, więc masę jednej cząsteczki mnożymy przez $2$. Pamiętaj, że etanol ma łącznie $6$ atomów wodoru ($5 + 1$).'
+  - label: 'Krok 3 – Łączne masy produktów z równania'
+    eq: '2 \cdot m_{\text{cz}}(\text{C}_2\text{H}_5\text{OH}) = 2 \cdot (2 \cdot 12\text{ u} + 6 \cdot 1\text{ u} + 16\text{ u})'
+    op: 'Obliczamy wartość w nawiasie i mnożymy przez $2$'
+    why: 'Jedna cząsteczka etanolu ma masę $46\text{ u}$ ($24 + 6 + 16$), więc dwie cząsteczki mają masę $2 \cdot 46\text{ u}$.'
+  - eq: '2 \cdot m_{\text{cz}}(\text{C}_2\text{H}_5\text{OH}) = 92\text{ u}'
+    op: 'Obliczamy łączną masę dwóch cząsteczek $\text{CO}_2$'
+    why: 'Przed wzorem dwutlenku węgla również stoi współczynnik stechiometryczny $2$.'
+  - eq: '2 \cdot m_{\text{cz}}(\text{CO}_2) = 2 \cdot (12\text{ u} + 2 \cdot 16\text{ u})'
+    op: 'Obliczamy wartość w nawiasie i mnożymy przez $2$'
+    why: 'Jedna cząsteczka $\text{CO}_2$ ma masę $44\text{ u}$ ($12 + 32$), więc dwie cząsteczki mają masę $2 \cdot 44\text{ u}$.'
+  - eq: '2 \cdot m_{\text{cz}}(\text{CO}_2) = 88\text{ u}'
+    note: 'Kontrola prawa zachowania masy: $92\text{ u} + 88\text{ u} = 180\text{ u}$ – suma mas produktów jest równa masie substratu.'
+    op: 'Układamy proporcję masową dla etanolu'
+    why: 'Stosunek mas w gramach jest taki sam jak stosunek mas cząsteczkowych w unitach: ze $180\text{ g}$ glukozy powstaje $92\text{ g}$ etanolu.'
+  - label: 'Krok 4 – Proporcja masowa dla $90\text{ g}$ glukozy'
+    text: 'Ze $180\text{ g}$ glukozy powstaje $92\text{ g}$ etanolu, więc z $90\text{ g}$ glukozy otrzymamy masę $m_{\text{etanol}}$:'
+    eq: 'm_{\text{etanol}} = \frac{90\text{ g}}{180\text{ g}} \cdot 92\text{ g}'
+    op: 'Skracamy ułamek $\frac{90}{180} = \frac{1}{2}$'
+    why: 'Ponieważ $90\text{ g}$ to dokładnie połowa ze $180\text{ g}$, masa każdego z produktów będzie o połowę mniejsza niż w porcji wzorcowej. Jednostki gramów w ułamku skracają się, zostawiając wynik w gramach.'
+  - eq: 'm_{\text{etanol}} = 46\text{ g}'
+    op: 'Analogicznie wyznaczamy masę dwutlenku węgla'
+    why: 'Ze $180\text{ g}$ glukozy powstaje $88\text{ g}$ $\text{CO}_2$. Wynik możemy dodatkowo skontrolować z prawa zachowania masy: $90\text{ g} - 46\text{ g} = 44\text{ g}$.'
+  - eq: 'm_{\text{CO}_2} = \frac{90\text{ g}}{180\text{ g}} \cdot 88\text{ g}'
+    op: 'Skracamy ułamek i wyznaczamy wynik'
+    why: 'Połowa z $88\text{ g}$ wynosi dokładnie $44\text{ g}$.'
+  - eq: 'm_{\text{CO}_2} = 44\text{ g}'
+result: 'Teoretycznie powstanie **$46\text{ g}$ etanolu** oraz **$44\text{ g}$ dwutlenku węgla** ($46\text{ g} + 44\text{ g} = 90\text{ g}$).'
 ```
 
 ## Sprawdź się

@@ -17,11 +17,17 @@ Wyobraź sobie wieżowiec z trzypoziomowym garażem podziemnym. Parter ma numer 
 
 Gdy zjeżdżasz windą z parteru ($0$) na poziom $-3$, winda pokonuje dokładnie **trzy kondygnacje** – tyle samo, ile przy wjeździe z parteru na $+3$. Nikt nie mówi, że winda przejechała „minus trzy piętra”. Odległość w fizyce i życiu codziennym nigdy nie jest ujemna: może być równa zero (jeśli stoisz w miejscu) albo dodatnia.
 
-Jeszcze ciekawszy przykład to zimowy termometr. W nocy było $-4^\circ\text{C}$, a w południe $+7^\circ\text{C}$. O ile stopni zmieniła się temperatura? Na osi temperatur między $-4$ a $+7$ mieści się $4$ stopnie do zera i jeszcze $7$ stopni powyżej zera, czyli razem **$11$ stopni**:
+Jeszcze ciekawszy przykład to zimowy termometr. W nocy było $-4^\circ\text{C}$, a w południe $+7^\circ\text{C}$. O ile stopni zmieniła się temperatura? Na osi temperatur między $-4$ a $+7$ mieści się $4$ stopnie do zera i jeszcze $7$ stopni powyżej zera, czyli razem **$11$ stopni** – niezależnie od kolejności odejmowania:
 
 $$
-\lvert 7 - (-4) \rvert = \lvert 11 \rvert = 11 \qquad \text{oraz} \qquad \lvert -4 - 7 \rvert = \lvert -11 \rvert = 11
+\lvert 7 - (-4) \rvert = 11
 $$
+
+$$
+\lvert -4 - 7 \rvert = 11
+$$
+
+(W pierwszym zapisie dostajemy $\lvert 11 \rvert = 11$, a w drugim $\lvert -11 \rvert = 11$.)
 
 Właśnie po to w matematyce istnieje **wartość bezwzględna** (zwana też modułem liczby) – żeby mierzyć **odległość na osi liczbowej** niezależnie od kierunku.
 
@@ -41,15 +47,19 @@ $$
 
 Cała tajemnica znika w jednej sekundzie, gdy przestaniesz czytać znak minus przed literą jako etykietę „liczba ujemna”. **Znak minus przed wyrażeniem to polecenie: „zmień znak na przeciwny”!**
 
-Sprawdź to na konkretnym podstawieniu $x = -5$:
-- Czy $-5 \ge 0$? Nie, $-5 < 0$, więc wchodzisz w dolną gałąź definicji: $\lvert x \rvert = -x$.
-- Podstawiasz $x = -5$ w miejsce litery $x$:
-
-$$
-\lvert -5 \rvert = -(-5) = +5
-$$
-
-Widzisz? Ten minus w definicji wcale nie robi z liczby czegoś ujemnego – on **odwraca znak liczby, która już była ujemna**, zamieniając ją z powrotem na dodatnią! Jeśli w pudełku o nazwie $x$ siedzi liczba $-5$, to pudełko $-x$ zawiera liczbę $+5$.
+```derivation
+title: 'Sprawdzenie definicji na liczbie x = −5'
+steps:
+  - label: 'Krok 1 – Wybór gałęzi definicji'
+    eq: '\lvert -5 \rvert'
+    op: 'Sprawdzamy znak argumentu: $-5 < 0$, więc stosujemy dolną gałąź $\lvert x \rvert = -x$'
+    why: 'Ponieważ liczba w środku jest ujemna, definicja nakazuje postawić znak minus przed całym argumentem $x = -5$.'
+  - eq: '-(-5)'
+    op: 'Wyznaczamy liczbę przeciwną do $-5$'
+    why: 'Dwa minusy znoszą się – zmiana znaku liczby ujemnej daje liczbę dodatnią.'
+  - eq: '5'
+result: 'Minus w definicji wcale nie robi z liczby czegoś ujemnego – on **odwraca znak liczby, która już była ujemna**, zamieniając ją z powrotem na dodatnią! Jeśli w pudełku $x$ siedzi $-5$, to pudełko $-x$ zawiera $+5$.'
+```
 
 ```callout
 kind: definicja
@@ -97,7 +107,7 @@ $$
 
 Teraz wszystko widać jak na dłoni: **$\lvert x + 3 \rvert$ oznacza odległość liczby $x$ od liczby $-3$**, a nie od $+3$!
 
-Możesz to błyskawicznie przetestować: odległość punktu od samego siebie musi wynosić $0$. Dla jakiego $x$ wyrażenie $\lvert x + 3 \rvert$ zeruje się? Właśnie dla $x = -3$, bo $\lvert -3 + 3 \rvert = \lvert 0 \rvert = 0$.
+Możesz to błyskawicznie przetestować: odległość punktu od samego siebie musi wynosić $0$. Dla jakiego $x$ wyrażenie $\lvert x + 3 \rvert$ zeruje się? Właśnie dla $x = -3$, ponieważ $-3 + 3 = 0$, a $\lvert 0 \rvert = 0$.
 
 | wyrażenie | zapis w postaci różnicy | interpretacja na osi liczbowej |
 |---|---|---|
@@ -135,50 +145,83 @@ Prześledźmy to na trzech konkretnych przykładach.
 
 ### Przykład 1: |√5 − 3|
 
-1. Badamy znak środka: wiemy, że $3 = \sqrt{9}$. Ponieważ $5 < 9$, zachodzi $\sqrt{5} < \sqrt{9}$, czyli $\sqrt{5} < 3$ (w przybliżeniu $\sqrt{5} \approx 2{,}24 < 3$).
-2. Skoro od mniejszej liczby odejmujemy większą, środek $\sqrt{5} - 3$ jest **ujemny**.
-3. Zmieniamy znak całego wyrażenia w środku:
-
-$$
-\lvert \sqrt{5} - 3 \rvert = -(\sqrt{5} - 3) = -\sqrt{5} + 3 = 3 - \sqrt{5}
-$$
-
-Kontrola: $3 - \sqrt{5} \approx 3 - 2{,}24 = 0{,}76 > 0$. Wynik jest dodatni – dokładnie tak, jak powinien.
+```derivation
+title: 'Przykład 1 – Opuszczanie wartości bezwzględnej |√5 − 3|'
+steps:
+  - label: 'Krok 1 – Zbadanie znaku wyrażenia w środku'
+    text: 'Zapisujemy $3$ jako pierwiastek: $3 = \sqrt{9}$. Porównujemy $\sqrt{5}$ oraz $\sqrt{9}$:'
+    eq: '\sqrt{5} < \sqrt{9}'
+    note: 'Ponieważ $\sqrt{5} < 3$, od mniejszej liczby odejmujemy większą, więc $\sqrt{5} - 3 < 0$ (w przybliżeniu $\sqrt{5} \approx 2{,}24$).'
+    op: 'Opuszczamy wartość bezwzględną ze zmianą znaku całego środka'
+    why: 'Z definicji dla ujemnego wnętrza wstawiamy minus przed nawias: $\lvert u \rvert = -u$.'
+  - label: 'Krok 2 – Opuszczenie kresek i zmiana znaków'
+    eq: '\lvert \sqrt{5} - 3 \rvert = -(\sqrt{5} - 3)'
+    op: 'Opuszczamy nawias, zmieniając znak każdego składnika'
+    why: 'Minus przed nawiasem zmienia $+\sqrt{5}$ na $-\sqrt{5}$, a $-3$ na $+3$.'
+  - eq: '-\sqrt{5} + 3'
+    op: 'Porządkujemy kolejność składników'
+    why: 'Zapis z dodatnią liczbą z przodu jest bardziej czytelny.'
+  - eq: '3 - \sqrt{5}'
+result: 'Ostatecznie $\lvert \sqrt{5} - 3 \rvert = 3 - \sqrt{5}$. Kontrola: $3 - 2{,}24 = 0{,}76 > 0$ – wynik jest dodatni, dokładnie tak, jak powinien.'
+```
 
 ### Przykład 2: |2√3 − 3|
 
-1. Włączamy dwójkę pod pierwiastek: $2\sqrt{3} = \sqrt{4 \cdot 3} = \sqrt{12}$. Z kolei $3 = \sqrt{9}$.
-2. Ponieważ $\sqrt{12} > \sqrt{9}$, wyrażenie $2\sqrt{3} - 3$ jest **dodatnie** ($\approx 3{,}46 - 3 = 0{,}46 > 0$).
-3. Opuszczamy kreski bez zmiany znaków:
-
-$$
-\lvert 2\sqrt{3} - 3 \rvert = 2\sqrt{3} - 3
-$$
+```derivation
+title: 'Przykład 2 – Opuszczanie wartości bezwzględnej |2√3 − 3|'
+steps:
+  - label: 'Krok 1 – Włączenie czynników pod pierwiastek'
+    text: 'Zamieniamy obie liczby na pojedyncze pierwiastki kwadratowe:'
+    eq: '2\sqrt{3} = \sqrt{4 \cdot 3}'
+    op: 'Obliczamy iloczyn pod pierwiastkiem i porównujemy z $3 = \sqrt{9}$'
+    why: 'Wspólna postać pierwiastków ($\sqrt{12}$ oraz $\sqrt{9}$) pozwala od razu porównać liczby pod pierwiastkami bez kalkulatora.'
+  - eq: '\sqrt{12} > \sqrt{9}'
+    note: 'Zatem $2\sqrt{3} > 3$, więc wnętrze $2\sqrt{3} - 3$ jest **dodatnie** ($\approx 3{,}46 - 3 = 0{,}46 > 0$).'
+    op: 'Opuszczamy kreski bez zmiany znaków'
+    why: 'Dla wnętrza nieujemnego zachodzi $\lvert u \rvert = u$.'
+  - label: 'Krok 2 – Zapis wyniku'
+    eq: '\lvert 2\sqrt{3} - 3 \rvert = 2\sqrt{3} - 3'
+result: 'Ponieważ wnętrze jest dodatnie, wartość bezwzględną opuszczamy bez zmian: $\lvert 2\sqrt{3} - 3 \rvert = 2\sqrt{3} - 3$.'
+```
 
 ### Przykład 3: Dwie wartości bezwzględne i minus między nimi
 
-Oblicz wyrażenie $\lvert \pi - 4 \rvert - \lvert 2 - \pi \rvert$.
-
-Wiemy, że $\pi \approx 3{,}14$. Badamy osobno znak wnętrza każdego modułu:
-- Pierwszy środek: $\pi - 4 \approx 3{,}14 - 4 = -0{,}86 < 0 \implies \lvert \pi - 4 \rvert = 4 - \pi$.
-- Drugi środek: $2 - \pi \approx 2 - 3{,}14 = -1{,}14 < 0 \implies \lvert 2 - \pi \rvert = \pi - 2$.
-
-Teraz uwaga na znak minus pomiędzy modułami! Wstawiamy oba wyniki w nawiasy okrągłe, żeby nie zgubić zmiany znaku:
-
-$$
-\begin{aligned}
-\lvert \pi - 4 \rvert - \lvert 2 - \pi \rvert &= (4 - \pi) - (\pi - 2) \\
-&= 4 - \pi - \pi + 2 \\
-&= 6 - 2\pi
-\end{aligned}
-$$
-
-Sprawdźmy wynik numerycznie: $6 - 2 \cdot 3{,}14 = -0{,}28$, a z wyjściowego wyrażenia $0{,}86 - 1{,}14 = -0{,}28$. Zwróć uwagę na bardzo pouczający fakt: **pojedyncza wartość bezwzględna nigdy nie jest ujemna, ale różnica dwóch wartości bezwzględnych jak najbardziej może być ujemna!**
+```derivation
+title: 'Przykład 3 – Uproszczenie wyrażenia |π − 4| − |2 − π|'
+intro: 'Wiemy, że $\pi \approx 3{,}14$. Badamy osobno znak wnętrza każdego modułu.'
+steps:
+  - label: 'Krok 1 – Znak pierwszego modułu'
+    eq: '\pi - 4 < 0'
+    note: 'Bo $3{,}14 - 4 = -0{,}86 < 0$, zatem zmieniamy znak wnętrza: $\lvert \pi - 4 \rvert = 4 - \pi$.'
+    op: 'Badamy znak drugiego modułu'
+    why: 'Każdą wartość bezwzględną analizujemy osobno, zanim połączymy je w jednym wyrażeniu.'
+  - label: 'Krok 2 – Znak drugiego modułu'
+    eq: '2 - \pi < 0'
+    note: 'Bo $2 - 3{,}14 = -1{,}14 < 0$, zatem tu również zmieniamy znak: $\lvert 2 - \pi \rvert = \pi - 2$.'
+    op: 'Podstawiamy oba wyniki w nawiasach okrągłych do wyjściowej różnicy'
+    why: 'Między modułami stoi minus – nawiasy okrągłe chronią przed pominięciem zmiany znaku przy drugim składniku.'
+  - label: 'Krok 3 – Podstawienie i redukcja'
+    eq: '\lvert \pi - 4 \rvert - \lvert 2 - \pi \rvert = (4 - \pi) - (\pi - 2)'
+    op: 'Opuszczamy nawiasy'
+    why: 'Minus przed drugim nawiasem zamienia $+\pi$ na $-\pi$ oraz $-2$ na $+2$.'
+  - eq: '4 - \pi - \pi + 2'
+    op: 'Redukujemy wyrazy podobne'
+    why: 'Łączymy liczby $4 + 2 = 6$ oraz $-\pi - \pi = -2\pi$.'
+  - eq: '6 - 2\pi'
+result: 'Wartość wyrażenia wynosi $6 - 2\pi$ (kontrola numeryczna: ok. $0{,}86 - 1{,}14 = -0{,}28$ oraz $6 - 2 \cdot 3{,}14 = -0{,}28$). **Pojedyncza wartość bezwzględna nigdy nie jest ujemna, ale różnica dwóch wartości bezwzględnych jak najbardziej może być ujemna!**'
+```
 
 ```callout
 kind: ciekawostka
 title: 'Tajna więź z pierwiastkiem: √(a²) = |a|'
-text: 'Ile wynosi $\sqrt{(-5)^2}$? Wielu uczniów automatycznie „skraca” pierwiastek z kwadratem i pisze $-5$. To błąd! Najpierw podnosisz do kwadratu: $(-5)^2 = 25$, a potem bierzesz pierwiastek arytmetyczny: $\sqrt{25} = 5$. Dla **każdej** liczby rzeczywistej $a$ zachodzi fundamentalna równość $\sqrt{a^2} = \lvert a \rvert$. Dzięki temu bez trudu obliczysz na przykład $\sqrt{(2 - \sqrt{7})^2} = \lvert 2 - \sqrt{7} \rvert = \sqrt{7} - 2$.'
+text: |
+  Ile wynosi $\sqrt{(-5)^2}$? Wielu uczniów automatycznie „skraca” pierwiastek z kwadratem i pisze $-5$. To błąd! Najpierw podnosisz do kwadratu: $(-5)^2 = 25$, a potem bierzesz pierwiastek arytmetyczny: $\sqrt{25} = 5$. Dla **każdej** liczby rzeczywistej $a$ zachodzi fundamentalna równość:
+
+  $$
+  \sqrt{a^2} = \lvert a \rvert
+  $$
+
+  Dzięki temu bez trudu uprościsz na przykład wyrażenie $\sqrt{(2 - \sqrt{7})^2}$: najpierw zamieniasz je na $\lvert 2 - \sqrt{7} \rvert$, a ponieważ $2 < \sqrt{7}$, zmieniasz znak wnętrza i otrzymujesz $\sqrt{7} - 2$.
 ```
 
 ## Pięć własności, które warto mieć pod ręką
@@ -187,50 +230,97 @@ Każda własność wartości bezwzględnej ma natychmiastowe uzasadnienie geomet
 
 - **Nieujemność:** $\lvert x \rvert \ge 0$, przy czym $\lvert x \rvert = 0 \iff x = 0$ (odległość jest zerowa wyłącznie wtedy, gdy punkt stoi w samym zerze).
 - **Symetria względem zera:** $\lvert -x \rvert = \lvert x \rvert$ oraz $\lvert a - b \rvert = \lvert b - a \rvert$ (droga z $a$ do $b$ ma taką samą długość jak droga z $b$ do $a$).
-- **Mnożenie:** $\lvert a \cdot b \rvert = \lvert a \rvert \cdot \lvert b \rvert$ (np. $\lvert -3 \cdot 5 \rvert = 15 = 3 \cdot 5$).
+- **Mnożenie:** $\lvert a \cdot b \rvert = \lvert a \rvert \cdot \lvert b \rvert$ (np. $\lvert -3 \cdot 5 \rvert = 15$, czyli dokładnie tyle samo co $3 \cdot 5$).
 - **Dzielenie:** $\left\lvert \frac{a}{b} \right\rvert = \frac{\lvert a \rvert}{\lvert b \rvert}$ dla $b \neq 0$.
-- **Uwaga na dodawanie!** Wartość bezwzględna sumy **nie zawsze** jest równa sumie wartości bezwzględnych. Sprawdź dla $a = 3$ i $b = -5$: $\lvert 3 + (-5) \rvert = \lvert -2 \rvert = 2$, podczas gdy $\lvert 3 \rvert + \lvert -5 \rvert = 3 + 5 = 8$. Zawsze zachodzi słynna nierówność trójkąta: $\lvert a + b \rvert \le \lvert a \rvert + \lvert b \rvert$.
+- **Uwaga na dodawanie!** Wartość bezwzględna sumy **nie zawsze** jest równa sumie wartości bezwzględnych. Sprawdź dla $a = 3$ i $b = -5$: wartość bezwzględna sumy wynosi $\lvert -2 \rvert = 2$, podczas gdy suma wartości bezwzględnych daje $3 + 5 = 8$. Zawsze zachodzi słynna nierówność trójkąta: $\lvert a + b \rvert \le \lvert a \rvert + \lvert b \rvert$.
 
 ## Poćwicz samodzielnie
 
 ```reveal
-title: 'Zadanie 1: Pierwiastek kontra liczba całkowita'
-prompt: 'Zapisz wyrażenie $\lvert 4 - \sqrt{20} \rvert$ bez znaku wartości bezwzględnej i doprowadź do najprostszej postaci.'
+title: 'Zadanie 1 – Pierwiastek kontra liczba całkowita'
+prompt: |
+  Zapisz wyrażenie bez znaku wartości bezwzględnej i doprowadź do najprostszej postaci:
+
+  $$
+  \lvert 4 - \sqrt{20} \rvert
+  $$
 hint: 'Zamień $4$ na pierwiastek: $4 = \sqrt{16}$. Porównaj $\sqrt{16}$ z $\sqrt{20}$, aby ustalić znak środka.'
-answer: |
-  Ponieważ $4 = \sqrt{16} < \sqrt{20}$, różnica $4 - \sqrt{20}$ jest liczbą **ujemną**. Zmieniamy znak całego wyrażenia w środku:
-
-  $\lvert 4 - \sqrt{20} \rvert = -(4 - \sqrt{20}) = \sqrt{20} - 4 = 2\sqrt{5} - 4$.
-
-  (Kontrola: $\sqrt{20} \approx 4{,}47$, więc wynik wynosi około $0{,}47 > 0$.)
+steps:
+  - label: 'Krok 1 – Porównanie liczb w środku'
+    eq: '4 = \sqrt{16} < \sqrt{20}'
+    note: 'Zatem różnica $4 - \sqrt{20}$ jest liczbą **ujemną**.'
+    op: 'Opuszczamy wartość bezwzględną ze zmianą znaku całego wyrażenia'
+    why: 'Dla ujemnego środka z definicji stawiamy minus przed całym nawiasem.'
+  - label: 'Krok 2 – Zmiana znaków i uproszczenie pierwiastka'
+    eq: '\lvert 4 - \sqrt{20} \rvert = -(4 - \sqrt{20})'
+    op: 'Opuszczamy nawias ze zmianą znaków'
+    why: 'Minus odwraca różnicę $4 - \sqrt{20}$ na $\sqrt{20} - 4$.'
+  - eq: '\sqrt{20} - 4'
+    op: 'Wyłączamy czynnik przed znak pierwiastka'
+    why: 'Ponieważ $20 = 4 \cdot 5$ oraz $\sqrt{4} = 2$, mamy $\sqrt{20} = 2\sqrt{5}$.'
+  - eq: '2\sqrt{5} - 4'
+result: 'Najprostsza postać wyrażenia to $2\sqrt{5} - 4$. (Kontrola: $\sqrt{20} \approx 4{,}47$, więc wynik to ok. $0{,}47 > 0$.)'
 ```
 
 ```reveal
-title: 'Zadanie 2: Suma dwóch odległości – algebra i geometria w jednym!'
-prompt: 'Oblicz wartość wyrażenia $\lvert \sqrt{10} - 3 \rvert + \lvert \sqrt{10} - 4 \rvert$.'
+title: 'Zadanie 2 – Suma dwóch odległości – algebra i geometria w jednym!'
+prompt: |
+  Oblicz wartość wyrażenia:
+
+  $$
+  \lvert \sqrt{10} - 3 \rvert + \lvert \sqrt{10} - 4 \rvert
+  $$
 hint: 'Porównaj $\sqrt{10}$ z liczbami $3 = \sqrt{9}$ oraz $4 = \sqrt{16}$. Zastanów się też, co ta suma oznacza na osi liczbowej!'
-answer: |
-  Ponieważ $\sqrt{9} < \sqrt{10} < \sqrt{16}$, mamy $3 < \sqrt{10} < 4$:
-  - pierwszy środek $\sqrt{10} - 3 > 0$, więc $\lvert \sqrt{10} - 3 \rvert = \sqrt{10} - 3$,
-  - drugi środek $\sqrt{10} - 4 < 0$, więc $\lvert \sqrt{10} - 4 \rvert = 4 - \sqrt{10}$.
-
-  Dodajemy: $(\sqrt{10} - 3) + (4 - \sqrt{10}) = 1$.
-
-  **Bonus geometryczny:** pytaliśmy o sumę odległości punktu $\sqrt{10}$ od punktu $3$ oraz od punktu $4$. Skoro punkt $\sqrt{10}$ leży **pomiędzy** $3$ a $4$, to oba odcinki razem tworzą dokładnie cały odcinek $[3; 4]$ o długości $4 - 3 = 1$!
+steps:
+  - label: 'Krok 1 – Oszacowanie położenia liczby √10'
+    eq: '\sqrt{9} < \sqrt{10} < \sqrt{16}'
+    note: 'Czyli $3 < \sqrt{10} < 4$.'
+    op: 'Ustalamy znaki obu wnętrz'
+    why: 'Skoro $\sqrt{10}$ leży pomiędzy $3$ a $4$, to pierwsza różnica jest dodatnia, a druga ujemna.'
+  - label: 'Krok 2 – Opuszczenie obu modułów'
+    eq: '\lvert \sqrt{10} - 3 \rvert = \sqrt{10} - 3'
+    note: 'Pierwsze wnętrze $\sqrt{10} - 3 > 0$, więc opuszczamy kreski bez zmiany znaku.'
+    op: 'Opuszczamy drugą wartość bezwzględną ze zmianą znaku'
+    why: 'Drugie wnętrze $\sqrt{10} - 4 < 0$, więc odwracamy kolejność w różnicy.'
+  - eq: '\lvert \sqrt{10} - 4 \rvert = 4 - \sqrt{10}'
+    op: 'Dodajemy oba uproszczone wyrażenia'
+    why: 'Wstawiamy wyniki z powrotem do wyjściowej sumy.'
+  - label: 'Krok 3 – Dodawanie i redukcja pierwiastków'
+    eq: '(\sqrt{10} - 3) + (4 - \sqrt{10})'
+    op: 'Redukujemy wyrazy przeciwne $+\sqrt{10}$ oraz $-\sqrt{10}$'
+    why: 'Pierwiastki całkowicie się znoszą, a z liczb całkowitych zostaje $-3 + 4 = 1$.'
+  - eq: '1'
+result: 'Wartość wyrażenia wynosi **$1$**. **Bonus geometryczny:** to suma odległości punktu $\sqrt{10}$ od $3$ oraz od $4$. Skoro $\sqrt{10}$ leży pomiędzy $3$ a $4$, oba odcinki tworzą dokładnie cały odcinek $[3; 4]$ o długości $4 - 3 = 1$!'
 ```
 
 ```reveal
-title: 'Zadanie 3: Opuszczanie modułów dla x z danego przedziału'
-prompt: 'Zapisz wyrażenie $\lvert x - 2 \rvert + \lvert x + 5 \rvert$ bez znaku wartości bezwzględnej, wiedząc, że $x \in (-5; 2)$.'
+title: 'Zadanie 3 – Opuszczanie modułów dla x z danego przedziału'
+prompt: |
+  Zapisz wyrażenie bez znaku wartości bezwzględnej, wiedząc, że $x \in (-5; 2)$:
+
+  $$
+  \lvert x - 2 \rvert + \lvert x + 5 \rvert
+  $$
 hint: 'Wybierz próbną liczbę z przedziału $(-5; 2)$, na przykład $x = 0$, żeby błyskawicznie sprawdzić znak każdego ze środków (albo sprawdź nierówności $-5 < x < 2$).'
-answer: |
-  Skoro $-5 < x < 2$:
-  - $x < 2 \implies x - 2 < 0$, więc $\lvert x - 2 \rvert = -(x - 2) = 2 - x$,
-  - $x > -5 \implies x + 5 > 0$, więc $\lvert x + 5 \rvert = x + 5$.
-
-  Dodajemy oba wyrażenia: $(2 - x) + (x + 5) = 7$.
-
-  Wynik w ogóle nie zależy od $x$! Geometrycznie to suma odległości punktu $x \in (-5; 2)$ od końców odcinka $[-5; 2]$ – zawsze równa całej długości tego odcinka, czyli $2 - (-5) = 7$.
+steps:
+  - label: 'Krok 1 – Znak pierwszego modułu'
+    eq: 'x < 2 \implies x - 2 < 0'
+    op: 'Opuszczamy pierwszy moduł ze zmianą znaku'
+    why: 'Skoro wnętrze $x - 2$ jest ujemne dla każdego $x$ z przedziału $(-5; 2)$, zmieniamy znak całego wyrażenia.'
+  - eq: '\lvert x - 2 \rvert = 2 - x'
+  - label: 'Krok 2 – Znak drugiego modułu'
+    eq: 'x > -5 \implies x + 5 > 0'
+    op: 'Opuszczamy drugi moduł bez zmiany znaku'
+    why: 'Dla $x > -5$ suma $x + 5$ jest ściśle dodatnia.'
+  - eq: '\lvert x + 5 \rvert = x + 5'
+    op: 'Dodajemy oba uproszczone wyrażenia'
+    why: 'Zastępujemy oba moduły w pierwotnej sumie.'
+  - label: 'Krok 3 – Redukcja niewiadomej x'
+    eq: '(2 - x) + (x + 5)'
+    op: 'Redukujemy $-x + x$ oraz dodajemy $2 + 5$'
+    why: 'Niewiadoma $x$ całkowicie znika z wyniku.'
+  - eq: '7'
+result: 'Dla każdego $x \in (-5; 2)$ wartość wyrażenia jest stała i wynosi **$7$**. Geometrycznie to suma odległości punktu $x$ od końców odcinka $[-5; 2]$, zawsze równa jego długości: $2 - (-5) = 7$.'
 ```
 
 ```match
@@ -253,12 +343,12 @@ questions:
       - text: 'Bo dla $x < 0$ wartość bezwzględna rzeczywiście bywa ujemna.'
         feedback: 'Wartość bezwzględna to odległość na osi – nigdy nie jest ujemna!'
       - text: 'Bo minus przed literą zawsze można pominąć.'
-        feedback: 'Nie wolno pomijać minusa! Dla $x = -5$ samo $x$ to $-5$, dopiero $-x = -(-5) = 5$ daje poprawny wynik.'
+        feedback: 'Nie wolno pomijać minusa! Dla $x = -5$ samo $x$ to $-5$, dopiero liczba przeciwna $-(-5)$ daje poprawny wynik $5$.'
       - text: 'Bo znak minus przed $x$ zmienia znak liczby ujemnej na przeciwny, więc dla $x < 0$ wyrażenie $-x$ jest dodatnie.'
         correct: true
       - text: 'Bo $x$ w definicji musi być większe od zera.'
         feedback: 'W dolnej gałęzi definicji wyraźnie zakładamy $x < 0$, czyli liczby ujemne.'
-    explanation: 'Jeśli $x$ jest ujemne (np. $x = -5$), to liczba przeciwna $-x = -(-5) = 5$ jest dodatnia.'
+    explanation: 'Jeśli $x$ jest ujemne (np. $x = -5$), to liczba przeciwna $-x$ wynosi $-(-5)$, czyli $5$, i jest liczbą dodatnią.'
   - question: 'Wyrażenie $\lvert x + 4 \rvert$ oznacza na osi liczbowej:'
     options:
       - text: 'odległość liczby $x$ od liczby $-4$'
@@ -280,7 +370,20 @@ questions:
         feedback: 'Wartość bezwzględna nie zamienia minusa między składnikami na plus – zmienia znak **całego** wyrażenia: $-(2 - \sqrt{6}) = \sqrt{6} - 2$.'
       - text: '$-2 - \sqrt{6}$'
         feedback: 'To liczba ujemna, a wartość bezwzględna jest zawsze nieujemna.'
-    explanation: 'Ponieważ $2 = \sqrt{4} < \sqrt{6}$, środek jest ujemny: $\lvert 2 - \sqrt{6} \rvert = -(2 - \sqrt{6}) = \sqrt{6} - 2$.'
+    explanation: |
+      Ponieważ $2 = \sqrt{4}$ oraz $\sqrt{4} < \sqrt{6}$, wyrażenie $2 - \sqrt{6}$ jest ujemne.
+
+      Opuszczamy kreski wartości bezwzględnej ze zmianą znaku całego środka:
+
+      $$
+      \lvert 2 - \sqrt{6} \rvert = -(2 - \sqrt{6})
+      $$
+
+      Po opuszczeniu nawiasu otrzymujemy:
+
+      $$
+      \lvert 2 - \sqrt{6} \rvert = \sqrt{6} - 2
+      $$
   - question: 'Ile wynosi wartość wyrażenia $\lvert \sqrt{3} - 2 \rvert + \lvert \sqrt{3} - 1 \rvert$?'
     options:
       - text: '$2\sqrt{3} - 3$'
@@ -288,16 +391,33 @@ questions:
       - text: '$3 - 2\sqrt{3}$'
         feedback: 'W drugim module $\sqrt{3} > 1$, więc $\lvert \sqrt{3} - 1 \rvert = \sqrt{3} - 1$ bez zmiany znaku.'
       - text: '$3$'
-        feedback: 'Dodaj uważnie: $(2 - \sqrt{3}) + (\sqrt{3} - 1) = 2 - 1 = 1$.'
+        feedback: 'Po zredukowaniu $-\sqrt{3}$ oraz $+\sqrt{3}$ zostaje różnica $2 - 1 = 1$.'
       - text: '$1$'
         correct: true
-    explanation: 'Mamy $1 < \sqrt{3} < 2$, stąd $\lvert \sqrt{3} - 2 \rvert = 2 - \sqrt{3}$ oraz $\lvert \sqrt{3} - 1 \rvert = \sqrt{3} - 1$. Ich suma to $(2 - \sqrt{3}) + (\sqrt{3} - 1) = 1$ (czyli długość odcinka $[1; 2]$).'
+    explanation: |
+      Ponieważ $1 < \sqrt{3} < 2$, pierwsze wnętrze jest ujemne, a drugie dodatnie:
+
+      $$
+      \lvert \sqrt{3} - 2 \rvert = 2 - \sqrt{3}
+      $$
+
+      $$
+      \lvert \sqrt{3} - 1 \rvert = \sqrt{3} - 1
+      $$
+
+      Dodajemy oba wyrażenia:
+
+      $$
+      (2 - \sqrt{3}) + (\sqrt{3} - 1) = 1
+      $$
+
+      Geometrycznie to długość całego odcinka $[1; 2]$.
 ```
 
 ## Podsumowanie
 
 - **Geometrycznie** wartość bezwzględna $\lvert x - a \rvert$ to dokładnie **odległość między liczbą $x$ a liczbą $a$** na osi liczbowej (dla $a = 0$ dostajemy $\lvert x \rvert$ – odległość od zera).
-- **W definicji przedziałowej** zapis $\lvert x \rvert = -x$ dla $x < 0$ nie oznacza liczby ujemnej, lecz **zmianę znaku liczby już ujemnej** na przeciwny (np. dla $x = -5$ mamy $-x = -(-5) = 5$).
+- **W definicji przedziałowej** zapis $\lvert x \rvert = -x$ dla $x < 0$ nie oznacza liczby ujemnej, lecz **zmianę znaku liczby już ujemnej** na przeciwny (np. dla $x = -5$ mamy $-(-5) = 5$).
 - Widząc plus wewnątrz kresek, zawsze zamień go na podwójny minus: $\lvert x + c \rvert = \lvert x - (-c) \rvert$, czyli odległość od liczby ujemnej $-c$.
 - Aby bezbłędnie opuścić wartość bezwzględną z wyrażenia (np. $\lvert \sqrt{5} - 3 \rvert$), **najpierw zbadaj znak środka**: jeśli środek jest nieujemny, zostawiasz go bez zmian; jeśli jest ujemny, zmieniasz znak każdego składnika.
 - Dla każdej liczby rzeczywistej zachodzi $\sqrt{a^2} = \lvert a \rvert$, a pojedyncza wartość bezwzględna nigdy nie daje wyniku ujemnego.

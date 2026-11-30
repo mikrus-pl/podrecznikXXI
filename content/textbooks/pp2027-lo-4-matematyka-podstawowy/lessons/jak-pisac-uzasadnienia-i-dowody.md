@@ -32,11 +32,23 @@ Aż **czterdzieści kolejnych liczb** (od $n = 0$ do $n = 39$) daje bez pudła l
 
 A potem podstawiasz **$n = 40$**:
 
-$$
-W(40) = 40^2 + 40 + 41 = 40 \cdot (40 + 1) + 41 = 40 \cdot 41 + 41 = 41 \cdot 41 = 1\,681
-$$
-
-Liczba $1\,681 = 41^2$ dzieli się przez $41$ – **nie jest liczbą pierwszą!** Cała „murowana” hipoteza rozsypuje się w drobny mak.
+```derivation
+title: 'Sprawdźmy dla n = 40: kiedy wzór Eulera zawodzi?'
+steps:
+  - label: 'Krok 1 – Podstawienie n = 40'
+    eq: 'W(40) = 40^2 + 40 + 41'
+    op: 'Wyłączamy $40$ z pierwszych dwóch składników'
+    why: 'Zamiast od razu obliczać $40^2$ i dodawać, szukamy wspólnego czynnika, aby szybciej wykryć dzielnik całej liczby.'
+  - eq: 'W(40) = 40 \cdot (40 + 1) + 41'
+    op: 'Obliczamy sumę w nawiasie ($40 + 1 = 41$)'
+    why: 'W nawiasie pojawia się czynnik $41$, identyczny z wyrazem wolnym na końcu sumy.'
+  - label: 'Krok 2 – Wyłączenie wspólnego dzielnika 41'
+    eq: 'W(40) = 40 \cdot 41 + 41'
+    op: 'Wyłączamy $41$ przed nawias'
+    why: 'Traktujemy ostatnie $41$ jako $1 \cdot 41$, więc otrzymujemy $(40 + 1) \cdot 41$.'
+  - eq: 'W(40) = 41 \cdot 41 = 41^2 = 1\,681'
+result: 'Liczba $1\,681 = 41^2$ dzieli się przez $41$ – **nie jest liczbą pierwszą!** Cała „murowana” hipoteza rozsypuje się w drobny mak.'
+```
 
 ## Głębokie „dlaczego?”: przykład nie dowodzi, kontrprzykład zabija tezę
 
@@ -69,10 +81,26 @@ Twoim celem w dowodzie nierówności jest przekształcenie jej tak, by po jednej
 kind: uwaga
 title: Najważniejsza pułapka – kierunek wnioskowania!
 text: |
-  Dlaczego w dowodzie **nie wolno** po prostu przepisać tezy, podnieść jej do kwadratu i dojść do prawdy? Spójrz na absurd:
-  $-1 = 1 \implies (-1)^2 = 1^2 \implies 1 = 1$ (prawda!).
+  Dlaczego w dowodzie **nie wolno** po prostu przepisać tezy, podnieść jej do kwadratu i dojść do prawdy? Spójrz na absurd, gdy zaczniemy od zdania fałszywego:
+
+  $$
+  -1 = 1
+  $$
+
+  Podnosimy obie strony do kwadratu (przejście jednostronne $\implies$):
+
+  $$
+  (-1)^2 = 1^2
+  $$
+
+  Otrzymujemy zdanie prawdziwe:
+
+  $$
+  1 = 1
+  $$
+
   Jeśli wyjdziesz od tezy $T$ i po drodze użyjesz jednostronnego wnioskowania ($T \implies \text{prawda}$), to niczego nie dowodzisz – bo z fałszu też da się w jedną stronę ($\implies$) wyprowadzić prawdę! Dlatego masz **dwa w 100% bezbłędne sposoby zapisu dowodu nierówności**:
-  1. **Sposób kuloodporny ($L - P$):** Zaczynasz wyłącznie od obliczenia różnicy lewej i prawej strony ($L - P = \ldots$), przekształcasz ją znakami równości aż do kwadratu lub sumy kwadratów i dopiero na końcu stwierdzasz, że $L - P \ge 0$, czyli $L \ge P$. Nigdy nie zakładasz tezy!
+  1. **Sposób kuloodporny ($L - P$):** Zaczynasz wyłącznie od obliczenia różnicy lewej i prawej strony ($L - P$), przekształcasz ją znakami równości aż do kwadratu lub sumy kwadratów i dopiero na końcu stwierdzasz, że $L - P \ge 0$, czyli $L \ge P$. Nigdy nie zakładasz tezy!
   2. **Sposób równoważności ($\iff$):** Przekształcasz tezę wyłącznie **odwracalnymi** ruchami (przenoszenie wyrazów, mnożenie lub dzielenie obu stron przez **znaną liczbę dodatnią** – nigdy przez zero ani wyrażenie o nieznanym znaku!, grupowanie), stawiasz wyraźnie znak $\iff$ i na końcu dopisujesz komentarz: *„Ponieważ przekształcenia były równoważne, a ostatnia nierówność jest prawdziwa dla wszystkich $a, b \in \mathbb{R}$, prawdziwa jest również nierówność wyjściowa”*.
 ```
 
@@ -84,19 +112,31 @@ $$
 a^2 + b^2 + 2 \ge 2a + 2b
 $$
 
-**Dowód:** Obliczamy różnicę lewej i prawej strony nierówności ($L - P$) i grupujemy wyrazy tak, aby rozpoznać wzory skróconego mnożenia $(x - 1)^2 = x^2 - 2x + 1$:
-
-$$
-L - P = a^2 + b^2 + 2 - 2a - 2b = (a^2 - 2a + 1) + (b^2 - 2b + 1) = (a - 1)^2 + (b - 1)^2
-$$
-
-Kwadrat dowolnej liczby rzeczywistej jest nieujemny, więc $(a - 1)^2 \ge 0$ oraz $(b - 1)^2 \ge 0$. Suma dwóch liczb nieujemnych jest nieujemna, zatem:
-
-$$
-L - P = (a - 1)^2 + (b - 1)^2 \ge 0 \implies a^2 + b^2 + 2 \ge 2a + 2b
-$$
-
-To kończy dowód. (Zauważ dodatkowy bonus: równość zachodzi wyłącznie wtedy, gdy jednocześnie $a = 1$ i $b = 1$!)
+```derivation
+title: 'Przykład 1: Dowód nierówności sposobem kuloodpornym L − P'
+intro: 'Zaczynamy wyłącznie od różnicy lewej i prawej strony ($L - P$) – nie zakładamy tezy – i szukamy wzorów skróconego mnożenia $(x - 1)^2 = x^2 - 2x + 1$.'
+steps:
+  - label: 'Krok 1 – Zapis różnicy stron'
+    eq: 'L - P = (a^2 + b^2 + 2) - (2a + 2b)'
+    op: 'Opuszczamy nawiasy i porządkujemy wyrazy'
+    why: 'Odejmowanie sumy $(2a + 2b)$ zmienia znak obu składników. Zestawiamy obok siebie wyrazy z $a$ oraz osobno wyrazy z $b$.'
+  - eq: 'L - P = a^2 - 2a + b^2 - 2b + 2'
+    op: 'Rozbijamy liczbę $2$ na $1 + 1$ i grupujemy wyrazy'
+    why: 'Każda z par $a^2 - 2a$ oraz $b^2 - 2b$ potrzebuje dokładnie jednej jedynki, aby domknąć pełny kwadrat różnicy.'
+  - label: 'Krok 2 – Zwinięcie w sumę kwadratów'
+    eq: 'L - P = (a^2 - 2a + 1) + (b^2 - 2b + 1)'
+    op: 'Stosujemy wzór $(x - 1)^2 = x^2 - 2x + 1$ do obu nawiasów'
+    why: 'Zwijamy oba trójmiany w kwadraty, ponieważ kwadrat dowolnej liczby rzeczywistej jest nieujemny.'
+  - eq: 'L - P = (a - 1)^2 + (b - 1)^2'
+    op: 'Oceniamy znak otrzymanej sumy kwadratów'
+    why: 'Dla dowolnych $a, b \in \mathbb{R}$ zachodzi $(a - 1)^2 \ge 0$ oraz $(b - 1)^2 \ge 0$, a suma dwóch liczb nieujemnych jest zawsze nieujemna.'
+  - label: 'Krok 3 – Przejście do tezy'
+    eq: 'L - P \ge 0'
+    op: 'Przenosimy prawą stronę $P = 2a + 2b$ na prawo'
+    why: 'Skoro różnica $L - P$ jest nieujemna, to lewa strona jest większa lub równa prawej.'
+  - eq: 'a^2 + b^2 + 2 \ge 2a + 2b'
+result: 'Nierówność jest prawdziwa dla wszystkich $a, b \in \mathbb{R}$, co kończy dowód. (Dodatkowy bonus: równość zachodzi wyłącznie wtedy, gdy jednocześnie $a = 1$ oraz $b = 1$.)'
+```
 
 ## Technika 2: Dowody podzielności (arytmetyczne)
 
@@ -112,22 +152,31 @@ Gdy masz udowodnić, że pewne wyrażenie dzieli się przez liczbę $d$ (np. $2,
 
 **Teza:** Wykaż, że dla każdej liczby całkowitej nieparzystej $n$ liczba $n^2 - 1$ jest podzielna przez $8$.
 
-```steps
-title: Dowód podzielności przez 8 w czterech krokach
+```derivation
+title: 'Przykład 2: Dowód podzielności przez 8 w czterech krokach'
 steps:
-  - icon: 1️⃣
-    title: 'Zapisujemy liczbę nieparzystą ogólnym wzorem'
-    text: 'Ponieważ $n$ jest liczbą całkowitą nieparzystą, możemy zapisać ją w postaci $n = 2k + 1$ dla pewnej liczby całkowitej $k \in \mathbb{Z}$.'
-  - icon: 2️⃣
-    title: 'Podstawiamy i upraszczamy wyrażenie'
-    text: 'Obliczamy: $n^2 - 1 = (2k + 1)^2 - 1 = (4k^2 + 4k + 1) - 1 = 4k^2 + 4k$.'
-  - icon: 3️⃣
-    title: 'Wyłączamy wspólny czynnik i odkrywamy dwie kolejne liczby'
-    text: 'Wyłączamy $4k$ przed nawias: $4k^2 + 4k = 4k(k + 1)$. Na razie widać na wierzchu tylko czwórkę – brakuje jeszcze czynnika $2$, żeby uzyskać $8$!'
-  - icon: 4️⃣
-    title: 'Zamykamy dowód argumentem o kolejnych liczbach całkowitych'
-    text: 'Liczby $k$ oraz $k + 1$ to **dwie kolejne liczby całkowite**, więc dokładnie jedna z nich jest parzysta. Zatem iloczyn $k(k + 1)$ jest podzielny przez $2$, czyli $k(k + 1) = 2m$ ($m \in \mathbb{Z}$). Stąd $n^2 - 1 = 4 \cdot 2m = 8m$, co oznacza podzielność przez $8$.'
-done: Bez kroku 4 dowód zatrzymałby się na podzielności przez 4 – to kluczowy detal!
+  - label: 'Krok 1 – Zapis liczby nieparzystej ogólnym wzorem'
+    text: 'Ponieważ $n$ jest liczbą całkowitą nieparzystą, istnieje liczba całkowita $k \in \mathbb{Z}$ taka, że:'
+    eq: 'n = 2k + 1'
+    op: 'Podstawiamy $n = 2k + 1$ do wyrażenia $n^2 - 1$'
+    why: 'Zamieniamy słowny warunek („liczba nieparzysta”) na zapis algebraiczny, na którym możemy wykonywać przekształcenia.'
+  - label: 'Krok 2 – Podstawienie i rozwinięcie kwadratu'
+    eq: 'n^2 - 1 = (2k + 1)^2 - 1'
+    op: 'Rozwijamy kwadrat sumy ze wzoru $(a + b)^2 = a^2 + 2ab + b^2$'
+    why: 'Rozwinięcie nawiasu pozwoli zredukować jedynkę z końcowym $-1$.'
+  - eq: 'n^2 - 1 = (4k^2 + 4k + 1) - 1'
+    op: 'Redukujemy wyrazy podobne ($1 - 1 = 0$)'
+    why: 'Wyrazy wolne się znoszą i zostają wyłącznie składniki zawierające czynnik $4k$.'
+  - eq: 'n^2 - 1 = 4k^2 + 4k'
+    op: 'Wyłączamy wspólny czynnik $4k$ przed nawias'
+    why: 'Rozkład na czynniki odsłania dzielniki wyrażenia. Na razie widać tylko czwórkę – szukamy jeszcze czynnika $2$, aby uzyskać $8$.'
+  - label: 'Krok 3 – Wyłączenie czynnika i odkrycie dwóch kolejnych liczb'
+    eq: 'n^2 - 1 = 4k(k + 1)'
+    op: 'Korzystamy z parzystości iloczynu dwóch kolejnych liczb: $k(k + 1) = 2m$ ($m \in \mathbb{Z}$)'
+    why: 'Liczby $k$ oraz $k + 1$ to dwie kolejne liczby całkowite, więc dokładnie jedna z nich jest parzysta. Bez tego kroku dowód zatrzymałby się na podzielności przez $4$!'
+  - label: 'Krok 4 – Postać wskazująca podzielność przez 8'
+    eq: 'n^2 - 1 = 4 \cdot 2m = 8m'
+result: 'Ponieważ $m \in \mathbb{Z}$, liczba $n^2 - 1 = 8m$ jest podzielna przez $8$ dla każdej liczby całkowitej nieparzystej $n$.'
 ```
 
 ## Technika 3: Dowody geometryczne – kąt, przystawanie, podobieństwo
@@ -135,11 +184,11 @@ done: Bez kroku 4 dowód zatrzymałby się na podzielności przez 4 – to klucz
 W dowodzie geometrycznym największy wróg to chaos. Zawsze zaczynaj od **czytelnego rysunku** z zaznaczonymi wszystkimi równymi odcinkami, kątami i prostymi równoległymi. Następnie dopasuj narzędzie do tego, co masz udowodnić:
 
 - Masz udowodnić **równość odcinków albo kątów**? Szukaj **trójkątów przystających** (cechy `BBB`, `BKB`, `KBK`) lub równych kątów (wierzchołkowych, naprzemianległych, wpisanych opartych na tym samym łuku).
-- Masz udowodnić **równość iloczynów odcinków** (np. $|PA| \cdot |PB| = |PC| \cdot |PD|$) albo **proporcję**? To prawie zawsze sygnał, by poszukać **trójkątów podobnych** z cechy **kąt–kąt (`KK`)**!
+- Masz udowodnić **równość iloczynów odcinków** (np. $\lvert PA \rvert \cdot \lvert PB \rvert = \lvert PC \rvert \cdot \lvert PD \rvert$) albo **proporcję**? To prawie zawsze sygnał, by poszukać **trójkątów podobnych** z cechy **kąt–kąt (`KK`)**!
 
 ### Przykład 3 (dowód geometryczny): Twierdzenie o dwóch przecinających się cięciwach
 
-**Teza:** Dwie różne cięciwy $AB$ i $CD$ okręgu przecinają się wewnątrz okręgu w punkcie $P$. Wykaż, że $|PA| \cdot |PB| = |PC| \cdot |PD|$.
+**Teza:** Dwie różne cięciwy $AB$ i $CD$ okręgu przecinają się wewnątrz okręgu w punkcie $P$. Wykaż, że $\lvert PA \rvert \cdot \lvert PB \rvert = \lvert PC \rvert \cdot \lvert PD \rvert$.
 
 **Szkic sytuacji** (łączymy punkt $A$ z $C$ oraz $B$ z $D$, aby utworzyć dwa trójkąty; ponieważ cięciwy przecinają się wewnątrz okręgu, punkty $C$ i $D$ leżą po przeciwnych stronach prostej $AB$, więc na okręgu leżą w kolejności cyklicznej $A, D, B, C$):
 
@@ -162,30 +211,83 @@ W dowodzie geometrycznym największy wróg to chaos. Zawsze zaczynaj od **czytel
   (punkty A, D, B, C leza na jednym okregu)
 ```
 
-**Dowód:** Ponieważ $P$ leży ściśle wewnątrz okręgu, a cięciwy są różne, punkty $P, A, C$ oraz $P, D, B$ nie leżą na jednej prostej i tworzą dwa trójkąty $\triangle PAC$ oraz $\triangle PDB$:
-
-1. Kąty przy wierzchołku $P$ są równe jako **kąty wierzchołkowe**: $\lvert \sphericalangle APC \rvert = \lvert \sphericalangle DPB \rvert$.
-2. Kąty $\sphericalangle CAP$ (czyli $\sphericalangle CAB$) oraz $\sphericalangle BDP$ (czyli $\sphericalangle CDB$) są **kątami wpisanymi opartymi na tym samym łuku $BC$** (ich wierzchołki $A$ i $D$ leżą na tym samym łuku dopełniającym okręgu), więc również są równe: $\lvert \sphericalangle CAP \rvert = \lvert \sphericalangle BDP \rvert$.
-3. Ponieważ dwa kąty jednego trójkąta są równe odpowiednim dwóm kątom drugiego trójkąta, na mocy cechy podobieństwa **kąt–kąt (`KK`)** zachodzi podobieństwo $\triangle PAC \sim \triangle PDB$ (z odpowiadającymi sobie wierzchołkami: $P \leftrightarrow P$, $A \leftrightarrow D$, $C \leftrightarrow B$).
-4. Stosunki odpowiednich boków w trójkątach podobnych są równe (wszystkie odcinki mają dodatnią długość, więc w mianownikach nie ma zera):
-
-$$
-\frac{|PA|}{|PD|} = \frac{|PC|}{|PB|}
-$$
-
-Po pomnożeniu na krzyż otrzymujemy $|PA| \cdot |PB| = |PC| \cdot |PD|$, co kończy dowód!
+```derivation
+title: 'Przykład 3: Dowód twierdzenia o przecinających się cięciwach'
+intro: 'Ponieważ punkt $P$ leży ściśle wewnątrz okręgu, a cięciwy są różne, powstają dwa trójkąty $\triangle PAC$ oraz $\triangle PDB$. Wykażemy ich podobieństwo.'
+steps:
+  - label: 'Krok 1 – Pierwsza para równych kątów'
+    text: 'Kąty przy wierzchołku $P$ są równe jako **kąty wierzchołkowe**:'
+    eq: '\lvert \sphericalangle APC \rvert = \lvert \sphericalangle DPB \rvert'
+    op: 'Szukamy drugiej pary równych kątów w tych samych trójkątach'
+    why: 'Do cechy podobieństwa kąt–kąt (`KK`) wystarczą dwie pary równych kątów.'
+  - label: 'Krok 2 – Druga para równych kątów (kąty wpisane)'
+    text: 'Kąty $\sphericalangle CAP$ (czyli $\sphericalangle CAB$) oraz $\sphericalangle BDP$ (czyli $\sphericalangle CDB$) są **kątami wpisanymi opartymi na tym samym łuku $BC$**, a ich wierzchołki $A$ i $D$ leżą na tym samym łuku dopełniającym:'
+    eq: '\lvert \sphericalangle CAP \rvert = \lvert \sphericalangle BDP \rvert'
+    op: 'Stosujemy cechę podobieństwa kąt–kąt (`KK`)'
+    why: 'Skoro dwa kąty trójkąta $\triangle PAC$ są równe odpowiednim dwóm kątom trójkąta $\triangle PDB$, trójkąty te są podobne (z odpowiadającymi sobie wierzchołkami: $P \leftrightarrow P$, $A \leftrightarrow D$, $C \leftrightarrow B$).'
+  - label: 'Krok 3 – Podobieństwo i proporcja boków'
+    eq: '\triangle PAC \sim \triangle PDB'
+    op: 'Zapisujemy równość stosunków odpowiednich boków'
+    why: 'Wszystkie odcinki mają dodatnią długość (brak zera w mianownikach). Boki leżące naprzeciwko równych kątów są proporcjonalne.'
+  - eq: '\frac{\lvert PA \rvert}{\lvert PD \rvert} = \frac{\lvert PC \rvert}{\lvert PB \rvert}'
+    op: 'Mnożymy obie strony równania przez $\lvert PD \rvert \cdot \lvert PB \rvert$ (na krzyż)'
+    why: 'Eliminujemy mianowniki, aby otrzymać postać iloczynową z tezy zadania.'
+  - label: 'Krok 4 – Otrzymanie tezy'
+    eq: '\lvert PA \rvert \cdot \lvert PB \rvert = \lvert PC \rvert \cdot \lvert PD \rvert'
+result: 'Równość iloczynów długości odcinków cięciw zachodzi, co kończy dowód.'
+```
 
 ## Technika 4: Wykryj przestępstwo – słynny fałszywy dowód, że 2 = 1
 
 Dobry matematyk nie tylko pisze własne dowody, ale potrafi też **demaskować błędy w cudzych**. Spójrz na słynny „dowód” równości $2 = 1$ i spróbuj samodzielnie namierzyć, w którym dokładnie wierszu ukryto oszustwo:
 
-1. Załóżmy, że $a = b$ (dla pewnej niezerowej liczby $a \neq 0$).
-2. Mnożymy obie strony przez $a$: $a^2 = ab$.
-3. Odejmujemy od obu stron $b^2$: $a^2 - b^2 = ab - b^2$.
-4. Rozkładamy lewą stronę ze wzoru skróconego mnożenia, a po prawej wyłączamy $b$: $(a - b)(a + b) = b(a - b)$.
-5. Dzielimy obie strony przez $(a - b)$: $a + b = b$.
-6. Skoro $a = b$, podstawiamy $b$ w miejsce $a$: $b + b = b$, czyli $2b = b$.
-7. Dzielimy obie strony przez $b$ (wolno, bo $b = a \neq 0$): $2 = 1$!
+1. Załóżmy, że dla pewnej niezerowej liczby $a \neq 0$ zachodzi:
+
+   $$
+   a = b
+   $$
+
+2. Mnożymy obie strony przez $a$:
+
+   $$
+   a^2 = ab
+   $$
+
+3. Odejmujemy od obu stron $b^2$:
+
+   $$
+   a^2 - b^2 = ab - b^2
+   $$
+
+4. Rozkładamy lewą stronę ze wzoru skróconego mnożenia, a po prawej wyłączamy $b$:
+
+   $$
+   (a - b)(a + b) = b(a - b)
+   $$
+
+5. Dzielimy obie strony przez $(a - b)$:
+
+   $$
+   a + b = b
+   $$
+
+6. Skoro $a = b$, podstawiamy $b$ w miejsce $a$:
+
+   $$
+   b + b = b
+   $$
+
+   Po redukcji wyrazów podobnych otrzymujemy:
+
+   $$
+   2b = b
+   $$
+
+7. Dzielimy obie strony przez $b$ (wolno, bo $b = a \neq 0$):
+
+   $$
+   2 = 1
+   $$
 
 **Gdzie ukryto przestępstwo?** W **kroku 5**!
 Skoro na samym początku przyjęto założenie $a = b$, to wyrażenie w nawiasie $(a - b)$ wynosi dokładnie **zero**! Dzielenie obu stron przez $(a - b)$ jest więc **zakazanym dzieleniem przez $0$**. Równość $0 \cdot (a + b) = b \cdot 0$ jest zawsze prawdziwa (daje $0 = 0$), ale skasowanie zera z obu stron pozwala „udowodnić” każdą bzdurę (np. z $0 \cdot 5 = 0 \cdot 100$ wyszłoby $5 = 100$).
@@ -207,34 +309,73 @@ text: |
 title: 'Zadanie 1: Dowód nierówności przez zwinięcie w kwadrat'
 prompt: 'Wykaż, że dla dowolnych liczb rzeczywistych $x$ i $y$ zachodzi nierówność $x^2 + 4y^2 \ge 4xy$.'
 hint: 'Oblicz różnicę $L - P = x^2 + 4y^2 - 4xy$ i przypomnij sobie wzór skróconego mnożenia $(a - b)^2 = a^2 - 2ab + b^2$.'
-answer: |
-  Obliczamy różnicę lewej i prawej strony nierówności:
-  $L - P = x^2 + 4y^2 - 4xy = x^2 - 2 \cdot x \cdot (2y) + (2y)^2 = (x - 2y)^2$.
-  Ponieważ kwadrat dowolnej liczby rzeczywistej jest nieujemny, dla wszystkich $x, y \in \mathbb{R}$ zachodzi $(x - 2y)^2 \ge 0$, czyli $L - P \ge 0$, a stąd $x^2 + 4y^2 \ge 4xy$. To kończy dowód.
+steps:
+  - label: 'Krok 1 – Zapis różnicy lewej i prawej strony'
+    eq: 'L - P = x^2 + 4y^2 - 4xy'
+    op: 'Porządkujemy składniki według wzoru $(a - b)^2$'
+    why: 'Zaczynamy wyłącznie od różnicy $L - P$, aby nie zakładać tezy. Przesuwamy wyraz $-4xy$ do środka, by rozpoznać podwójny iloczyn.'
+  - eq: 'L - P = x^2 - 4xy + 4y^2'
+    op: 'Zapisujemy ostatni składnik jako kwadrat $(2y)^2$, a środkowy jako podwójny iloczyn'
+    why: 'Wyrażenie $4y^2 = (2y)^2$, a wyraz środkowy to dokładnie $-2 \cdot x \cdot (2y)$.'
+  - label: 'Krok 2 – Zwinięcie w kwadrat różnicy'
+    eq: 'L - P = x^2 - 2 \cdot x \cdot (2y) + (2y)^2'
+    op: 'Stosujemy wzór skróconego mnożenia $a^2 - 2ab + b^2 = (a - b)^2$'
+    why: 'Dla $a = x$ oraz $b = 2y$ wyrażenie zwija się w pełny kwadrat, którego znak znamy dla wszystkich liczb rzeczywistych.'
+  - eq: 'L - P = (x - 2y)^2'
+    op: 'Korzystamy z nieujemności kwadratu liczby rzeczywistej'
+    why: 'Dla dowolnych $x, y \in \mathbb{R}$ kwadrat liczby rzeczywistej $(x - 2y)$ jest zawsze większy lub równy $0$.'
+  - label: 'Krok 3 – Przejście do tezy'
+    eq: 'L - P \ge 0'
+    op: 'Przenosimy prawą stronę $P = 4xy$ na prawo'
+    why: 'Nieujemna różnica $L - P \ge 0$ oznacza bezpośrednio, że $L \ge P$.'
+  - eq: 'x^2 + 4y^2 \ge 4xy'
+result: 'Nierówność $x^2 + 4y^2 \ge 4xy$ zachodzi dla wszystkich liczb rzeczywistych $x$ i $y$, co kończy dowód.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Dowód podzielności przez 6'
 prompt: 'Wykaż, że dla każdej liczby całkowitej $n$ liczba $n^3 - n$ jest podzielna przez $6$.'
 hint: 'Wyłącz $n$ przed nawias, a potem rozłóż $n^2 - 1$ ze wzoru na różnicę kwadratów! Co rozpoznasz w powstałym iloczynie?'
-answer: |
-  Rozkładamy wyrażenie na czynniki:
-  $n^3 - n = n(n^2 - 1) = n(n - 1)(n + 1) = (n - 1) \cdot n \cdot (n + 1)$.
-  Jest to iloczyn **trzech kolejnych liczb całkowitych**.
-  - Wśród trzech kolejnych liczb całkowitych co najmniej jedna jest parzysta (podzielna przez $2$).
-  - Dokładnie jedna z nich jest podzielna przez $3$.
-  Ponieważ $2$ i $3$ są względnie pierwsze (nie mają wspólnych dzielników większych od $1$), iloczyn $(n - 1)n(n + 1)$ jest zawsze podzielny przez $2 \cdot 3 = 6$.
+steps:
+  - label: 'Krok 1 – Rozkład wyrażenia na czynniki'
+    eq: 'n^3 - n'
+    op: 'Wyłączamy wspólny czynnik $n$ przed nawias'
+    why: 'W obu składnikach stoi zmienna $n$, więc po jej wyłączeniu odsłania się różnica kwadratów.'
+  - eq: 'n(n^2 - 1)'
+    op: 'Rozkładamy $n^2 - 1$ ze wzoru $a^2 - b^2 = (a - b)(a + b)$'
+    why: 'Ponieważ $1 = 1^2$, nawias rozkłada się na iloczyn $(n - 1)(n + 1)$.'
+  - eq: 'n(n - 1)(n + 1)'
+    op: 'Ustawiamy czynniki w kolejności rosnącej'
+    why: 'Dzięki przemienności mnożenia porządkujemy czynniki od najmniejszego do największego, aby wyraźnie zobaczyć kolejne liczby całkowite.'
+  - label: 'Krok 2 – Iloczyn trzech kolejnych liczb całkowitych'
+    eq: '(n - 1) \cdot n \cdot (n + 1)'
+    note: 'Wśród trzech kolejnych liczb całkowitych co najmniej jedna jest parzysta (podzielna przez $2$) i dokładnie jedna jest podzielna przez $3$.'
+    op: 'Łączymy podzielność przez $2$ oraz przez $3$'
+    why: 'Liczby $2$ i $3$ są względnie pierwsze (nie mają wspólnych dzielników większych od $1$), więc iloczyn podzielny jednocześnie przez $2$ i przez $3$ dzieli się przez $2 \cdot 3 = 6$.'
+result: 'Dla każdej liczby całkowitej $n$ liczba $n^3 - n = (n - 1)n(n + 1)$ jest zawsze podzielna przez $6$.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Prawda czy fałsz? Polowanie na kontrprzykład'
 prompt: 'Oceń prawdziwość zdania: *„Dla każdej liczby rzeczywistej $a$ zachodzi nierówność $a^2 \ge a$”*. Jeśli zdanie jest prawdziwe – udowodnij je; jeśli fałszywe – wskaż kontrprzykład.'
 hint: 'Nie sprawdzaj tylko liczb całkowitych! Sprawdź ułamek dodatni mniejszy od $1$, na przykład $a = \frac{1}{2}$.'
-answer: |
-  Zdanie jest **FAŁSZYWE**.
-  Wystarczy jeden kontrprzykład: weźmy $a = \frac{1}{2} \in \mathbb{R}$.
-  Wówczas $a^2 = \left(\frac{1}{2}\right)^2 = \frac{1}{4}$, natomiast $a = \frac{1}{2} = \frac{2}{4}$.
-  Ponieważ $\frac{1}{4} < \frac{2}{4}$, nierówność $a^2 \ge a$ **nie zachodzi** dla $a = \frac{1}{2}$, co natychmiast obala zdanie ogólne. *(W ogólności nierówność psuje się dla każdego $a \in (0, 1)$.)*
+steps:
+  - label: 'Krok 1 – Wybór kontrprzykładu'
+    text: 'Zdanie jest **fałszywe**. Wybieramy liczbę rzeczywistą z przedziału $(0, 1)$:'
+    eq: 'a = \frac{1}{2}'
+    op: 'Obliczamy lewą stronę nierówności ($a^2$)'
+    why: 'Dla liczb całkowitych nierówność $a^2 \ge a$ działa, ale podnoszenie do kwadratu ułamka dodatniego mniejszego od $1$ zmniejsza jego wartość.'
+  - label: 'Krok 2 – Porównanie lewej i prawej strony'
+    eq: 'a^2 = \left(\frac{1}{2}\right)^2 = \frac{1}{4}'
+    op: 'Sprowadzamy $a = \frac{1}{2}$ do wspólnego mianownika $4$'
+    why: 'Jednakowy mianownik pozwala natychmiast porównać $a^2$ i $a$.'
+  - eq: 'a = \frac{1}{2} = \frac{2}{4}'
+    op: 'Zestawiamy obie strony nierówności'
+    why: 'Jeśli choć jeden przykład łamie nierówność $a^2 \ge a$, zdanie ogólne zostaje obalone.'
+  - label: 'Krok 3 – Sprzeczność z tezą'
+    eq: '\frac{1}{4} < \frac{2}{4}'
+    note: 'Czyli dla $a = \frac{1}{2}$ zachodzi $a^2 < a$.'
+result: 'Zdanie jest **fałszywe** – pojedynczy kontrprzykład $a = \frac{1}{2}$ natychmiast je obala. *(W ogólności nierówność nie zachodzi dla każdego $a \in (0, 1)$.)*'
 ```
 
 ## Ułóż dowód w poprawnej kolejności logicznej
@@ -286,7 +427,24 @@ questions:
         feedback: 'Po przeniesieniu $6ab$ na lewą stronę zmienia znak na minus: $a^2 - 6ab + 9b^2 = (a - 3b)^2$.'
       - text: '$(a - 3b)(a + 3b) \ge 0$'
         feedback: '$(a - 3b)(a + 3b)$ daje $a^2 - 9b^2$, czyli różnicę kwadratów bez wyrazu środkowego $-6ab$.'
-    explanation: 'Różnica stron wynosi $a^2 - 6ab + 9b^2 = a^2 - 2 \cdot a \cdot (3b) + (3b)^2 = (a - 3b)^2 \ge 0$.'
+    explanation: |
+      Po przeniesieniu $6ab$ na lewą stronę otrzymujemy:
+
+      $$
+      a^2 - 6ab + 9b^2 \ge 0
+      $$
+
+      Rozpoznajemy wzór skróconego mnożenia z wyrazem $(3b)^2 = 9b^2$:
+
+      $$
+      a^2 - 2 \cdot a \cdot (3b) + (3b)^2 \ge 0
+      $$
+
+      Po zwinięciu w kwadrat różnicy dostajemy:
+
+      $$
+      (a - 3b)^2 \ge 0
+      $$
   - question: 'Dla każdej liczby całkowitej $n$ rozważamy wyrażenie $3n^2 + 3n = 3n(n + 1)$. Przez jaką **największą** z poniższych liczb to wyrażenie jest **zawsze** podzielne?'
     options:
       - text: '$6$'

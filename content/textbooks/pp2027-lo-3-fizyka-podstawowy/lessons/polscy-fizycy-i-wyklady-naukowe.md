@@ -104,7 +104,7 @@ Zbuduj prosty działający model i popraw go w co najmniej dwóch iteracjach:
 ```callout
 kind: definicja
 title: Sprawność urządzenia energetycznego (efficiency)
-text: 'Każde rzeczywiste urządzenie zamienia tylko część dostarczonej energii wejściowej $E_{\text{we}}$ w pożądaną energię użyteczną $E_{\text{uż}}$ (reszta ucieka zwykle jako ciepło w wyniku tarcia lub strat promieniowania). Tę skuteczność mierzy **sprawność** $\eta$ (grecka litera *eta*): $\eta = \frac{E_{\text{uż}}}{E_{\text{we}}} \cdot 100\% = \frac{P_{\text{uż}}}{P_{\text{we}}} \cdot 100\%$. Dla każdego rzeczywistego prototypu $\eta < 100\%$.'
+text: 'Każde rzeczywiste urządzenie zamienia tylko część dostarczonej energii wejściowej $E_{\text{we}}$ w pożądaną energię użyteczną $E_{\text{uż}}$ (reszta ucieka zwykle jako ciepło w wyniku tarcia lub strat promieniowania). Tę skuteczność mierzy **sprawność** $\eta$ (grecka litera *eta*), zapisywana przez energię jako $\eta = \frac{E_{\text{uż}}}{E_{\text{we}}} \cdot 100\%$ albo równoważnie przez moc jako $\eta = \frac{P_{\text{uż}}}{P_{\text{we}}} \cdot 100\%$. Dla każdego rzeczywistego prototypu $\eta < 100\%$.'
 ```
 
 ```callout
@@ -117,7 +117,7 @@ text: 'Nigdy nie wprowadzaj trzech poprawek jednocześnie! Zmień **tylko jeden 
 
 Sport to wielkie laboratorium zasad dynamiki i energii! Wybierz jedną dyscyplinę, nagraj krótki fragment lub przeanalizuj ogólnodostępne dane z zawodów i rozpisz łańcuch przemian energii:
 - **Skok o tyczce** (ang. *pole vault*): energia chemiczna mięśni podczas rozbiegu zamienia się w **energię kinetyczną** ($E_k = \frac{1}{2} m v^2$). W chwili wbicia tyczki energia kinetyczna magazynuje się chwilowo jako **energia potencjalna sprężystości** ($E_{\text{spr}}$) zgiętej tyczki z włókna szklanego i węglowego, a następnie niemal bez strat przechodzi w **energię potencjalną grawitacji** ($E_p = m g h$), wynosząc sportowca ponad 6 metrów nad ziemię! Dlaczego giętka tyczka bije na głowę sztywną bambusową lub aluminiową? Bo działa jak sprawna **sprężyna buforowa** – łagodnie zamienia poziomy pęd rozbiegu w wygięcie bez bolesnego szarpnięcia (pozwalając biec szybciej i trzymać tyczkę wyżej), a potem oddaje zmagazynowaną energię sprężystości w górę!
-- **Kolarstwo szosowe**: przy dużych prędkościach głównym wrogiem kolarza nie jest tarcie opon, lecz **opór aerodynamiczny powietrza** (*aerodynamic drag*). Siła oporu rośnie z kwadratem prędkości ($F_{\text{op}} \propto v^2$), a moc potrzebna do jej pokonania aż z **sześcianem prędkości** ($P \propto v^3$)! Dlatego pochylona sylwetka i jazda w peletonie oszczędzają nawet $30\text{–}40\%$ energii.
+- **Kolarstwo szosowe**: przy dużych prędkościach głównym wrogiem kolarza nie jest tarcie opon, lecz **opór aerodynamiczny powietrza** (*aerodynamic drag*). Siła oporu rośnie z kwadratem prędkości ($F_{\text{op}} \propto v^2$), a moc potrzebna do jej pokonania aż z **sześcianem prędkości** ($P \propto v^3$)! Dlatego pochylona sylwetka i jazda w peletonie oszczędzają nawet $30$–$40\%$ energii.
 - **Pływanie**: gęstość wody jest około $800$ razy większa niż gęstość powietrza, więc decydujący staje się opór hydrodynamiczny oraz zamiana pracy ramion i nóg w siłę ciągu (III zasada dynamiki Newtona).
 
 ## Słowniczek fizyka i inżyniera: polski, angielski i symbole
@@ -140,29 +140,58 @@ Sport to wielkie laboratorium zasad dynamiki i energii! Wybierz jedną dyscyplin
 title: 'Zadanie 1 (Ścieżka sportowa): Ile metrów daje sam rozbieg w skoku o tyczce?'
 prompt: 'Skoczek o tyczce rozpędza się przed odbiciem do prędkości $v = 10\text{ m/s}$ ($36\text{ km/h}$). Zakładając idealną zamianę całej energii kinetycznej rozbiegu na przyrost energii potencjalnej grawitacji ($\frac{1}{2} m v^2 = m g \Delta h$), oblicz maksymalny przyrost wysokości środka masy zawodnika $\Delta h$ (przyjmij $g = 9{,}81\text{ m/s}^2$). Następnie dodaj wysokość środka masy stojącego sportowca ($h_0 \approx 1{,}0\text{ m}$) i porównaj wynik z rekordem świata wynoszącym ponad $6{,}25\text{ m}$.'
 hint: 'Zauważ, że masa zawodnika $m$ występuje po obu stronach równania, więc się skraca! Wyznacz z równania $\Delta h = \frac{v^2}{2g}$.'
-answer: |
-  1. Z zasady zachowania energii mechanicznej:
-     $\frac{1}{2} m v^2 = m g \Delta h \implies \Delta h = \frac{v^2}{2 g}$.
-     Masa skoczka się skraca – decyduje przede wszystkim prędkość rozbiegu!
-  2. Podstawiamy dane:
-     $\Delta h = \frac{(10\text{ m/s})^2}{2 \cdot 9{,}81\text{ m/s}^2} = \frac{100}{19{,}62}\text{ m} \approx 5{,}10\text{ m}$.
-  3. Dodajemy początkową wysokość środka masy ($1{,}0\text{ m}$):
-     $h_{\text{maks}} \approx 1{,}0\text{ m} + 5{,}1\text{ m} = 6{,}1\text{ m}$.
-  Sam rozbieg wystarcza na około $6{,}1\text{ m}$! Dodatkowe kilkanaście centymetrów ponad $6{,}25\text{ m}$ mistrzowie zyskują dzięki dodatkowej pracy mięśni ramion (odpychaniu się od tyczki w górę) oraz technice wygięcia ciała w łuk, dzięki której środek masy przechodzi nawet nieznacznie poniżej samej poprzeczki!
+steps:
+  - label: 'Krok 1 – Zasada zachowania energii mechanicznej'
+    eq: '\frac{1}{2} m v^2 = m g \Delta h'
+    op: 'Dzielimy obie strony przez masę $m$ i przyspieszenie $g$'
+    why: 'Energia kinetyczna $E_k = \frac{1}{2} m v^2$ (od *kinetic energy*, $m$ – *mass*, $v$ – *velocity*) zamienia się na przyrost energii potencjalnej grawitacji $\Delta E_p = m g \Delta h$ (*potential energy*, $g$ – *gravity*, $h$ – *height*). Masa $m > 0$ występuje po obu stronach, więc całkowicie się skraca – decyduje prędkość rozbiegu!'
+  - label: 'Krok 2 – Wzór na przyrost wysokości'
+    eq: '\Delta h = \frac{v^2}{2 g}'
+    op: 'Podstawiamy dane liczbowe z jednostkami SI'
+    why: 'Prędkość rozbiegu wynosi $v = 10\text{ m/s}$, a przyspieszenie ziemskie $g = 9{,}81\text{ m/s}^2$; pamiętamy o podniesieniu prędkości wraz z jednostką do kwadratu.'
+  - eq: '\Delta h = \frac{(10\text{ m/s})^2}{2 \cdot 9{,}81\text{ m/s}^2}'
+    op: 'Wykonujemy dzielenie i upraszczamy jednostki'
+    why: 'W liczniku otrzymujemy $100\text{ m}^2/\text{s}^2$, a w mianowniku $19{,}62\text{ m/s}^2$; po skróceniu $\text{s}^2$ i jednego $\text{m}$ wynik wychodzi w metrach ($\text{m}$).'
+  - eq: '\Delta h \approx 5{,}10\text{ m}'
+    op: 'Dodajemy początkową wysokość środka masy ($h_0 \approx 1{,}0\text{ m}$)'
+    why: 'Przed odbiciem środek masy stojącego zawodnika znajduje się już około $1\text{ m}$ nad ziemią, a wyliczony przyrost $\Delta h$ dokładamy powyżej tego poziomu.'
+  - label: 'Krok 3 – Maksymalna wysokość środka masy z samego rozbiegu'
+    eq: 'h_{\text{maks}} \approx 1{,}0\text{ m} + 5{,}10\text{ m} = 6{,}10\text{ m}'
+result: 'Sam rozbieg wystarcza na około $6{,}1\text{ m}$! Dodatkowe kilkanaście centymetrów ponad rekord świata ($6{,}25\text{ m}$) mistrzowie zyskują dzięki dodatkowej pracy mięśni ramion (odpychaniu się od tyczki w górę) oraz technice wygięcia ciała w łuk, dzięki której środek masy przechodzi nawet nieznacznie poniżej samej poprzeczki.'
 ```
 
 ```reveal
 title: 'Zadanie 2 (Ścieżka inżynierska): Sprawność szkolnego kolektora słonecznego'
 prompt: 'Zespół uczniowski zbudował kolektor słoneczny o powierzchni czynnej $S = 0{,}25\text{ m}^2$. W słoneczny dzień na każdy metr kwadratowy pada promieniowanie o mocy $800\text{ W/m}^2$ (czyli moc padająca na kolektor wynosi $P_{\text{we}} = 200\text{ W}$). W ciągu $t = 10\text{ minut}$ ($600\text{ s}$) kolektor ogrzał $m = 0{,}5\text{ kg}$ wody o $\Delta T = 20\text{ K}$ (ciepło właściwe wody $c_w = 4200\text{ J/(kg}\cdot\text{K)}$). Oblicz energię wejściową $E_{\text{we}}$, energię użyteczną $Q$ przekazaną wodzie oraz sprawność $\eta$ prototypu. Zaproponuj jedną konkretną poprawkę inżynierską.'
 hint: 'Energia wejściowa to $E_{\text{we}} = P_{\text{we}} \cdot t$, a ciepło pobrane przez wodę to $Q = m \cdot c_w \cdot \Delta T$.'
-answer: |
-  1. Moc padająca na kolektor o powierzchni $S = 0{,}25\text{ m}^2$ wynosi $P_{\text{we}} = 800\text{ W/m}^2 \cdot 0{,}25\text{ m}^2 = 200\text{ W}$, więc energia promieniowania dostarczona w ciągu $600\text{ s}$ to:
-     $E_{\text{we}} = P_{\text{we}} \cdot t = 200\text{ W} \cdot 600\text{ s} = 120\,000\text{ J} = 120\text{ kJ}$.
-  2. Energia użyteczna pochłonięta przez wodę:
-     $Q = m \cdot c_w \cdot \Delta T = 0{,}5\text{ kg} \cdot 4200\text{ J/(kg}\cdot\text{K)} \cdot 20\text{ K} = 42\,000\text{ J} = 42\text{ kJ}$.
-  3. Sprawność prototypu:
-     $\eta = \frac{Q}{E_{\text{we}}} \cdot 100\% = \frac{42\,000\text{ J}}{120\,000\text{ J}} \cdot 100\% = 35\%$.
-  4. **Pomysł na optymalizację**: dołożenie izolacji termicznej (np. styropianu) od spodu i boków pudełka albo uszczelnienie przezroczystej pokrywy z folii/szyby, aby ograniczyć ucieczkę ciepła przez konwekcję i podnieść sprawność w kolejnym teście!
+steps:
+  - label: 'Krok 1 – Moc padająca na kolektor'
+    text: 'Mnożymy natężenie promieniowania słonecznego przez powierzchnię czynną kolektora $S = 0{,}25\text{ m}^2$.'
+    eq: 'P_{\text{we}} = 800\text{ }\frac{\text{W}}{\text{m}^2} \cdot 0{,}25\text{ m}^2 = 200\text{ W}'
+    op: 'Obliczamy energię wejściową dostarczoną w czasie $t = 600\text{ s}$'
+    why: 'Z definicji mocy $P = \frac{E}{t}$ (*power*, *energy*, *time*) energia dostarczona w czasie $t$ wynosi $E_{\text{we}} = P_{\text{we}} \cdot t$; zamieniamy $10\text{ min}$ na $600\text{ s}$, aby otrzymać dżule ($\text{J} = \text{W} \cdot \text{s}$).'
+  - label: 'Krok 2 – Energia wejściowa promieniowania'
+    eq: 'E_{\text{we}} = P_{\text{we}} \cdot t'
+    op: 'Podstawiamy $P_{\text{we}} = 200\text{ W}$ oraz $t = 600\text{ s}$'
+    why: 'Obie wielkości są wyrażone w podstawowych jednostkach SI, więc iloczyn daje wynik bezpośrednio w dżulach.'
+  - eq: 'E_{\text{we}} = 200\text{ W} \cdot 600\text{ s} = 120\,000\text{ J}'
+    note: 'To dokładnie $120\text{ kJ}$.'
+    op: 'Obliczamy energię użyteczną (ciepło pobrane przez wodę) ze wzoru $Q = m \cdot c_w \cdot \Delta T$'
+    why: 'Ciepło $Q$ (z łac. *quantitas*) ogrzewające wodę o masie $m$ (*mass*) o przyrost temperatury $\Delta T$ (*temperature*) zależy od ciepła właściwego $c_w = 4200\text{ J/(kg}\cdot\text{K)}$.'
+  - label: 'Krok 3 – Energia użyteczna przekazana wodzie'
+    eq: 'Q = 0{,}5\text{ kg} \cdot 4200\text{ }\frac{\text{J}}{\text{kg}\cdot\text{K}} \cdot 20\text{ K}'
+    op: 'Wykonujemy mnożenie i skracamy jednostki $\text{kg}$ oraz $\text{K}$'
+    why: 'Wygodnie pomnożyć najpierw $0{,}5 \cdot 20 = 10$, a następnie $10 \cdot 4200 = 42\,000$; w wyniku zostają dżule ($\text{J}$).'
+  - eq: 'Q = 42\,000\text{ J}'
+    note: 'To dokładnie $42\text{ kJ}$.'
+    op: 'Wyznaczamy sprawność $\eta$ jako iloraz energii użytecznej i wejściowej'
+    why: 'Sprawność $\eta$ (*efficiency*) mówi, jaki procent energii słonecznej padającej na kolektor udało się zamienić w ciepło wody.'
+  - label: 'Krok 4 – Sprawność prototypu'
+    eq: '\eta = \frac{Q}{E_{\text{we}}} \cdot 100\%'
+    op: 'Podstawiamy obliczone wartości $Q$ oraz $E_{\text{we}}$'
+    why: 'Dżule skracają się w liczniku i mianowniku, więc wynik od razu otrzymujemy w procentach.'
+  - eq: '\eta = \frac{42\,000\text{ J}}{120\,000\text{ J}} \cdot 100\% = 35\%'
+result: '$E_{\text{we}} = 120\text{ kJ}$, $Q = 42\text{ kJ}$, a sprawność prototypu wynosi $\eta = 35\%$. **Pomysł na optymalizację:** dołożenie izolacji termicznej (np. styropianu) od spodu i boków pudełka albo uszczelnienie przezroczystej pokrywy z folii lub szyby, aby ograniczyć ucieczkę ciepła przez konwekcję i podnieść sprawność w kolejnym teście.'
 ```
 
 ```match
@@ -207,12 +236,26 @@ questions:
         feedback: 'Rzetelny eksperyment inżynierski wymaga powtarzalnych pomiarów i dokumentacji.'
   - question: 'W idealnym skoku o tyczce energia kinetyczna rozbiegu zamienia się najpierw w energię sprężystości wygiętej tyczki, a potem w energię potencjalną grawitacji. Co się stanie ze skoczkiem, jeśli zwiększy prędkość rozbiegu z $8\text{ m/s}$ do $10\text{ m/s}$?'
     options:
-      - text: 'Jego energia kinetyczna (i maksymalny przyrost wysokości z rozbiegu) wzrośnie o ponad 56%, ponieważ $E_k$ zależy od kwadratu prędkości ($10^2/8^2 = 100/64 = 1{,}5625$).'
+      - text: 'Jego energia kinetyczna (i maksymalny przyrost wysokości z rozbiegu) wzrośnie o ponad 56%, ponieważ $E_k$ zależy od kwadratu prędkości ($\frac{100}{64} = 1{,}5625$).'
         correct: true
       - text: 'Jego energia kinetyczna wzrośnie dokładnie o 25%, bo prędkość wzrosła o 25%.'
         feedback: 'Energia kinetyczna wynosi $E_k = \frac{1}{2} m v^2$ – zależy od kwadratu prędkości, więc wzrost prędkości o 25% ($1{,}25$ raza) zwiększa energię $1{,}25^2 = 1{,}5625$ raza!'
       - text: 'Wysokość skoku zależy wyłącznie od masy zawodnika, a nie od prędkości rozbiegu.'
         feedback: 'W równaniu $\frac{1}{2} m v^2 = m g \Delta h$ masa się skraca, więc decyduje właśnie prędkość rozbiegu.'
+    explanation: |
+      Ponieważ energia kinetyczna rośnie z kwadratem prędkości ($E_k = \frac{1}{2} m v^2$), porównujemy kwadraty obu prędkości:
+
+      $$
+      \frac{E_{k,2}}{E_{k,1}} = \frac{v_2^2}{v_1^2}
+      $$
+
+      Po podstawieniu $v_1 = 8\text{ m/s}$ oraz $v_2 = 10\text{ m/s}$ otrzymujemy:
+
+      $$
+      \frac{E_{k,2}}{E_{k,1}} = \frac{100}{64} = 1{,}5625
+      $$
+
+      Oznacza to wzrost energii kinetycznej (i przyrostu wysokości z rozbiegu) dokładnie o $56{,}25\%$.
 ```
 
 ## Podsumowanie

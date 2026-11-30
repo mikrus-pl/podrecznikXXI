@@ -125,32 +125,63 @@ Praca wyjścia dla cynku wynosi $W_{\text{Zn}} = 4{,}30\text{ eV}$. Oblicz w dż
 Sprawdź w obu przypadkach, czy zajdzie zjawisko fotoelektryczne na płytce cynkowej, a jeśli tak – oblicz $E_{k\max}$ wybitych elektronów.
 Przyjmij: $h = 6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s}$, $c = 3 \cdot 10^8\text{ m/s}$, $1\text{ eV} = 1{,}6 \cdot 10^{-19}\text{ J}$.
 
-**Rozwiązanie (a) – światło czerwone:**
-1. Zamieniamy długość fali na metry: $\lambda_{\text{cz}} = 663\text{ nm} = 6{,}63 \cdot 10^{-7}\text{ m}$.
-2. Obliczamy energię fotonu w dżulach:
-   $$
-   E_{\text{cz}} = \frac{h \cdot c}{\lambda_{\text{cz}}} = \frac{6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s} \cdot 3 \cdot 10^8\text{ m/s}}{6{,}63 \cdot 10^{-7}\text{ m}} = 3{,}0 \cdot 10^{-19}\text{ J}
-   $$
-3. Przeliczamy na elektronowolty:
-   $$
-   E_{\text{cz}} = \frac{3{,}0 \cdot 10^{-19}\text{ J}}{1{,}6 \cdot 10^{-19}\text{ J/eV}} = 1{,}875\text{ eV} \approx 1{,}88\text{ eV}
-   $$
-4. Porównujemy z pracą wyjścia cynku: $1{,}88\text{ eV} < 4{,}30\text{ eV}$. Foton jest ponad dwukrotnie za słaby – **zjawisko fotoelektryczne nie zachodzi**.
+```derivation
+title: 'Przykład (a) – Światło czerwone na płytce cynkowej'
+intro: 'Sprawdźmy energię fotonu czerwonego o długości fali $\lambda_{\text{cz}} = 663\text{ nm}$ i porównajmy ją z pracą wyjścia cynku $W_{\text{Zn}} = 4{,}30\text{ eV}$.'
+steps:
+  - label: 'Krok 1 – Zamiana długości fali na metry'
+    eq: '\lambda_{\text{cz}} = 663\text{ nm} = 6{,}63 \cdot 10^{-7}\text{ m}'
+    op: 'Podstawiamy długość fali do wzoru na energię fotonu $E_{\text{cz}} = \frac{h \cdot c}{\lambda_{\text{cz}}}$'
+    why: 'Stała Plancka $h$ i prędkość światła $c$ (z łac. *celeritas*) są podane w układzie SI, więc $\lambda$ musimy wyrazić w metrach ($1\text{ nm} = 10^{-9}\text{ m}$).'
+  - label: 'Krok 2 – Energia fotonu w dżulach'
+    eq: 'E_{\text{cz}} = \frac{6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s} \cdot 3 \cdot 10^8\text{ m/s}}{6{,}63 \cdot 10^{-7}\text{ m}}'
+    op: 'Skracamy $6{,}63$ w liczniku i mianowniku oraz upraszczamy potęgi dziesiątki'
+    why: 'Wykładniki dają $-34 + 8 - (-7) = -19$, a sekundy i metry skracają się do czystych dżuli ($\text{J}$).'
+  - eq: 'E_{\text{cz}} = 3{,}0 \cdot 10^{-19}\text{ J}'
+    op: 'Przeliczamy energię na elektronowolty, dzieląc przez $1{,}6 \cdot 10^{-19}\text{ J/eV}$'
+    why: 'Praca wyjścia cynku $W_{\text{Zn}}$ (*work function*) jest podana w elektronowoltach, więc zamiana na $\text{eV}$ pozwoli od razu porównać obie wartości.'
+  - label: 'Krok 3 – Przeliczenie na elektronowolty'
+    eq: 'E_{\text{cz}} = \frac{3{,}0 \cdot 10^{-19}\text{ J}}{1{,}6 \cdot 10^{-19}\text{ J/eV}}'
+    op: 'Skracamy $10^{-19}$ i dzielimy $3{,}0$ przez $1{,}6$'
+    why: 'Identyczne potęgi dziesiątki w liczniku i mianowniku znoszą się, więc zostaje proste dzielenie $3{,}0 / 1{,}6 = 1{,}875$.'
+  - eq: 'E_{\text{cz}} = 1{,}875\text{ eV} \approx 1{,}88\text{ eV}'
+    op: 'Porównujemy wynik z pracą wyjścia cynku $W_{\text{Zn}} = 4{,}30\text{ eV}$'
+    why: 'Zjawisko fotoelektryczne zachodzi tylko wtedy, gdy energia pojedynczego fotonu spełnia warunek $E \ge W$.'
+  - label: 'Krok 4 – Rozstrzygnięcie dla światła czerwonego'
+    eq: '1{,}88\text{ eV} < 4{,}30\text{ eV}'
+result: 'Foton światła czerwonego ma energię **$3{,}0 \cdot 10^{-19}\text{ J}$** (**ok. $1{,}88\text{ eV}$**), czyli ponad dwukrotnie za mało, by pokonać pracę wyjścia cynku – **zjawisko fotoelektryczne nie zachodzi**.'
+```
 
-**Rozwiązanie (b) – nadfiolet (UV):**
-1. Zamieniamy długość fali na metry: $\lambda_{\text{UV}} = 250\text{ nm} = 2{,}5 \cdot 10^{-7}\text{ m}$.
-2. Obliczamy energię fotonu w dżulach:
-   $$
-   E_{\text{UV}} = \frac{6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s} \cdot 3 \cdot 10^8\text{ m/s}}{2{,}5 \cdot 10^{-7}\text{ m}} = \frac{19{,}89 \cdot 10^{-26}}{2{,}5 \cdot 10^{-7}}\text{ J} = 7{,}956 \cdot 10^{-19}\text{ J} \approx 7{,}96 \cdot 10^{-19}\text{ J}
-   $$
-3. Przeliczamy na elektronowolty:
-   $$
-   E_{\text{UV}} = \frac{7{,}956 \cdot 10^{-19}\text{ J}}{1{,}6 \cdot 10^{-19}\text{ J/eV}} \approx 4{,}97\text{ eV}
-   $$
-4. Porównujemy z pracą wyjścia cynku: $4{,}97\text{ eV} > 4{,}30\text{ eV}$ – **zjawisko zachodzi!** Maksymalna energia kinetyczna wybitych elektronów wynosi:
-   $$
-   E_{k\max} = E_{\text{UV}} - W_{\text{Zn}} = 4{,}97\text{ eV} - 4{,}30\text{ eV} = 0{,}67\text{ eV} \approx 1{,}07 \cdot 10^{-19}\text{ J}
-   $$
+```derivation
+title: 'Przykład (b) – Nadfiolet (UV) na płytce cynkowej'
+intro: 'Obliczmy energię fotonu nadfioletu o długości fali $\lambda_{\text{UV}} = 250\text{ nm}$ i sprawdźmy, z jaką energią kinetyczną wylecą elektrony.'
+steps:
+  - label: 'Krok 1 – Zamiana długości fali na metry'
+    eq: '\lambda_{\text{UV}} = 250\text{ nm} = 2{,}5 \cdot 10^{-7}\text{ m}'
+    op: 'Podstawiamy dane do wzoru $E_{\text{UV}} = \frac{h \cdot c}{\lambda_{\text{UV}}}$'
+    why: 'Zapis w metrach zapewnia zgodność jednostek ze stałymi $h$ i $c$ w układzie SI.'
+  - label: 'Krok 2 – Energia fotonu w dżulach'
+    eq: 'E_{\text{UV}} = \frac{6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s} \cdot 3 \cdot 10^8\text{ m/s}}{2{,}5 \cdot 10^{-7}\text{ m}}'
+    op: 'Mnożymy stałe w liczniku ($6{,}63 \cdot 3 = 19{,}89$ oraz $10^{-34} \cdot 10^8 = 10^{-26}$)'
+    why: 'Rozbicie obliczenia na osobne uproszczenie licznika chroni przed błędem w wykładnikach.'
+  - eq: 'E_{\text{UV}} = \frac{19{,}89 \cdot 10^{-26}}{2{,}5 \cdot 10^{-7}}\text{ J}'
+    op: 'Dzielimy $19{,}89$ przez $2{,}5$ i odejmujemy wykładniki ($-26 - (-7) = -19$)'
+    why: 'Otrzymujemy energię fotonu w dżulach ($7{,}956 \cdot 10^{-19}\text{ J} \approx 7{,}96 \cdot 10^{-19}\text{ J}$).'
+  - eq: 'E_{\text{UV}} = 7{,}956 \cdot 10^{-19}\text{ J}'
+    op: 'Przeliczamy energię na elektronowolty, dzieląc przez $1{,}6 \cdot 10^{-19}\text{ J/eV}$'
+    why: 'Porównanie z pracą wyjścia $W_{\text{Zn}} = 4{,}30\text{ eV}$ jest najwygodniejsze w elektronowoltach.'
+  - label: 'Krok 3 – Przeliczenie na elektronowolty'
+    eq: 'E_{\text{UV}} = \frac{7{,}956 \cdot 10^{-19}\text{ J}}{1{,}6 \cdot 10^{-19}\text{ J/eV}} \approx 4{,}97\text{ eV}'
+    note: 'Ponieważ $4{,}97\text{ eV} > 4{,}30\text{ eV}$, **zjawisko fotoelektryczne zachodzi!**'
+    op: 'Obliczamy maksymalną energię kinetyczną z równania Einsteina $E_{k\max} = E_{\text{UV}} - W_{\text{Zn}}$'
+    why: 'Zgodnie z zasadą zachowania energii nadwyżka energii fotonu ponad pracę wyjścia $W$ zamienia się w energię kinetyczną $E_{k\max}$ (*kinetic energy*) wybitego elektronu.'
+  - label: 'Krok 4 – Maksymalna energia kinetyczna elektronu'
+    eq: 'E_{k\max} = 4{,}97\text{ eV} - 4{,}30\text{ eV} = 0{,}67\text{ eV}'
+    op: 'Przeliczamy wynik z elektronowoltów na dżule'
+    why: 'Mnożenie przez $1{,}6 \cdot 10^{-19}\text{ J/eV}$ pozwala podać energię kinetyczną także w układzie SI.'
+  - eq: 'E_{k\max} \approx 0{,}67 \cdot 1{,}6 \cdot 10^{-19}\text{ J} \approx 1{,}07 \cdot 10^{-19}\text{ J}'
+result: 'Foton nadfioletu ma energię ok. **$7{,}96 \cdot 10^{-19}\text{ J}$** (**$4{,}97\text{ eV}$**), więc **wybija elektrony z cynku**, a ich maksymalna energia kinetyczna wynosi **$E_{k\max} = 0{,}67\text{ eV}$** (ok. $1{,}07 \cdot 10^{-19}\text{ J}$).'
+```
 
 ## Fala czy cząstka? Dualizm korpuskularno-falowy światła i materii
 
@@ -180,13 +211,25 @@ $$
 
 Trzy lata później eksperymenty potwierdziły to z pełną mocą: **wiązka elektronów przepuszczona przez cienki kryształ lub dwie wąskie szczeliny tworzy dokładnie takie same jasne i ciemne prążki interferencyjne jak wiązka lasera!** Dualizm korpuskularno-falowy dotyczy więc nie tylko światła, lecz **całej materii**.
 
-Dlaczego więc na co dzień nie widzisz, by piłka do koszykówki albo idąca osoba ulegały dyfrakcji w drzwiach? Policzymy to w pamięci: dla piłki o masie $m = 0{,}5\text{ kg}$ lecącej z prędkością $v = 10\text{ m/s}$ pęd wynosi $p = 5\text{ kg}\cdot\text{m/s}$, więc jej długość fali de Broglie'a wynosi:
+Dlaczego więc na co dzień nie widzisz, by piłka do koszykówki albo idąca osoba ulegały dyfrakcji w drzwiach? Sprawdźmy to na liczbach dla piłki o masie $m = 0{,}5\text{ kg}$ lecącej z prędkością $v = 10\text{ m/s}$:
 
-$$
-\lambda = \frac{6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s}}{5\text{ kg}\cdot\text{m/s}} \approx 1{,}3 \cdot 10^{-34}\text{ m}
-$$
+```derivation
+title: 'Sprawdźmy na liczbach – długość fali de Broglie''a dla piłki'
+intro: 'Obliczmy pęd $p$ oraz długość fali materii $\lambda$ dla piłki o masie $m = 0{,}5\text{ kg}$ poruszającej się z prędkością $v = 10\text{ m/s}$.'
+steps:
+  - label: 'Krok 1 – Obliczenie pędu piłki'
+    eq: 'p = m \cdot v'
+    op: 'Podstawiamy $m = 0{,}5\text{ kg}$ oraz $v = 10\text{ m/s}$'
+    why: 'Pęd $p$ (ang. *momentum*) jest iloczynem masy $m$ (*mass*) i prędkości $v$ (*velocity*), wyrażonym w $\text{kg}\cdot\text{m/s}$.'
+  - eq: 'p = 0{,}5\text{ kg} \cdot 10\text{ m/s} = 5\text{ kg}\cdot\text{m/s}'
+    op: 'Podstawiamy pęd $p$ i stałą Plancka $h$ do wzoru de Broglie''a $\lambda = \frac{h}{p}$'
+    why: 'Im większy pęd obiektu, tym krótsza jest jego długość fali materii $\lambda$.'
+  - label: 'Krok 2 – Długość fali materii'
+    eq: '\lambda = \frac{6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s}}{5\text{ kg}\cdot\text{m/s}} \approx 1{,}3 \cdot 10^{-34}\text{ m}'
+result: 'Długość fali de Broglie''a dla piłki wynosi zaledwie **$1{,}3 \cdot 10^{-34}\text{ m}$** – miliardy miliardów razy mniej niż rozmiar pojedynczego protonu!'
+```
 
-To miliardy miliardów razy mniej niż rozmiar pojedynczego protonu! Dla dużych obiektów efekty falowe są całkowicie niemierzalne. Natomiast dla maleńkiego **elektronu** ($m_e \approx 9{,}11 \cdot 10^{-31}\text{ kg}$) długość fali de Broglie'a jest porównywalna z rozmiarami atomów!
+Dla dużych obiektów efekty falowe są całkowicie niemierzalne. Natomiast dla maleńkiego **elektronu** ($m_e \approx 9{,}11 \cdot 10^{-31}\text{ kg}$) długość fali de Broglie'a jest porównywalna z rozmiarami atomów!
 
 ```callout
 kind: ciekawostka
@@ -200,14 +243,47 @@ text: '1. **Mikroskop elektronowy** (*electron microscope*): zwykły mikroskop o
 title: 'Zadanie 1: Foton niebieskozielony kontra cez i miedź'
 prompt: 'Oblicz w dżulach i w elektronowoltach energię fotonu światła niebieskozielonego o częstotliwości $f = 6 \cdot 10^{14}\text{ Hz}$. Następnie rozstrzygnij, czy takie światło wywoła zjawisko fotoelektryczne na płytce z cezu ($W_{\text{Cs}} = 2{,}10\text{ eV}$) oraz na płytce z miedzi ($W_{\text{Cu}} = 4{,}70\text{ eV}$). Jeśli zjawisko zajdzie, oblicz $E_{k\max}$.'
 hint: 'Użyj wzoru $E = h \cdot f$, potem podziel wynik w dżulach przez $1{,}6 \cdot 10^{-19}\text{ J/eV}$ i porównaj z pracą wyjścia obu metali.'
-answer: 'Energia fotonu w dżulach: $E = h \cdot f = 6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s} \cdot 6 \cdot 10^{14}\text{ Hz} = 3{,}978 \cdot 10^{-19}\text{ J} \approx 3{,}98 \cdot 10^{-19}\text{ J}$. W elektronowoltach: $E = \frac{3{,}978 \cdot 10^{-19}}{1{,}6 \cdot 10^{-19}}\text{ eV} \approx 2{,}49\text{ eV}$. Dla **cezu**: $2{,}49\text{ eV} > 2{,}10\text{ eV}$, więc zjawisko **zachodzi**, a $E_{k\max} = 2{,}49\text{ eV} - 2{,}10\text{ eV} = 0{,}39\text{ eV}$. Dla **miedzi**: $2{,}49\text{ eV} < 4{,}70\text{ eV}$, więc zjawisko **nie zachodzi**.'
+steps:
+  - label: 'Krok 1 – Energia fotonu w dżulach'
+    eq: 'E = h \cdot f'
+    op: 'Podstawiamy $h = 6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s}$ oraz $f = 6 \cdot 10^{14}\text{ Hz}$'
+    why: 'Energia pojedynczego fotonu zależy wyłącznie od częstotliwości fali $f$ (*frequency*, gdzie $1\text{ Hz} = 1\text{ s}^{-1}$).'
+  - eq: 'E = 6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s} \cdot 6 \cdot 10^{14}\text{ Hz}'
+    op: 'Mnożymy liczby ($6{,}63 \cdot 6 = 39{,}78$) i dodajemy wykładniki ($-34 + 14 = -20$)'
+    why: 'Przesunięcie przecinka zamienia $39{,}78 \cdot 10^{-20}\text{ J}$ na standardowy zapis $3{,}978 \cdot 10^{-19}\text{ J}$ (czyli ok. $3{,}98 \cdot 10^{-19}\text{ J}$).'
+  - eq: 'E = 3{,}978 \cdot 10^{-19}\text{ J}'
+    op: 'Przeliczamy energię na elektronowolty, dzieląc przez $1{,}6 \cdot 10^{-19}\text{ J/eV}$'
+    why: 'Prace wyjścia $W_{\text{Cs}}$ i $W_{\text{Cu}}$ (*work function*) podano w elektronowoltach, więc zamiana na $\text{eV}$ ułatwia bezpośrednie porównanie.'
+  - label: 'Krok 2 – Przeliczenie na elektronowolty'
+    eq: 'E = \frac{3{,}978 \cdot 10^{-19}\text{ J}}{1{,}6 \cdot 10^{-19}\text{ J/eV}} \approx 2{,}49\text{ eV}'
+    op: 'Porównujemy energię fotonu z pracą wyjścia cezu ($W_{\text{Cs}} = 2{,}10\text{ eV}$)'
+    why: 'Ponieważ $2{,}49\text{ eV} > 2{,}10\text{ eV}$, pojedynczy foton pokonuje próg pracy wyjścia cezu i zjawisko zachodzi.'
+  - label: 'Krok 3 – Maksymalna energia kinetyczna dla cezu'
+    eq: 'E_{k\max} = E - W_{\text{Cs}}'
+    op: 'Podstawiamy $E = 2{,}49\text{ eV}$ oraz $W_{\text{Cs}} = 2{,}10\text{ eV}$'
+    why: 'Z równania Einsteina cała nadwyżka energii fotonu ponad pracę wyjścia zamienia się w energię kinetyczną $E_{k\max}$ (*kinetic energy*) elektronu.'
+  - eq: 'E_{k\max} = 2{,}49\text{ eV} - 2{,}10\text{ eV} = 0{,}39\text{ eV}'
+    op: 'Sprawdzamy warunek progowy dla miedzi ($W_{\text{Cu}} = 4{,}70\text{ eV}$)'
+    why: 'Sprawdzamy, czy energia fotonu wystarcza do pokonania głębszej studni energetycznej miedzi.'
+  - label: 'Krok 4 – Porównanie z pracą wyjścia miedzi'
+    eq: '2{,}49\text{ eV} < 4{,}70\text{ eV}'
+result: 'Foton ma energię ok. **$3{,}98 \cdot 10^{-19}\text{ J}$** (**$2{,}49\text{ eV}$**). Dla **cezu** zjawisko **zachodzi**, a maksymalna energia kinetyczna elektronów wynosi **$E_{k\max} = 0{,}39\text{ eV}$**. Dla **miedzi** zjawisko **nie zachodzi**, bo foton ma zbyt małą energię.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Dwukrotnie mocniejsza lampa tej samej barwy'
 prompt: 'Na płytkę z cezu ($W = 2{,}10\text{ eV}$) pada światło o częstotliwości $f = 6 \cdot 10^{14}\text{ Hz}$ i wybija z niej elektrony. Co stanie się z: (a) liczbą wybijanych elektronów na sekundę, (b) maksymalną energią kinetyczną $E_{k\max}$ pojedynczego elektronu, jeśli zwiększysz moc lampy dwukrotnie, nie zmieniając barwy światła?'
 hint: 'Pamiętaj, co w obrazie fotonowym oznacza większa moc (natężenie) światła, a od czego zależy energia pojedynczego fotonu.'
-answer: '(a) Zwiększenie mocy lampy dwukrotnie przy tej samej barwie oznacza, że w każdej sekundzie na płytkę pada **dwa razy więcej fotonów**, więc liczba wybijanych elektronów na sekundę (natężenie prądu fotoelektrycznego) wzrośnie **dwukrotnie**. (b) Maksymalna energia kinetyczna $E_{k\max} = h \cdot f - W$ **nie zmieni się**, ponieważ częstotliwość $f$ (energia pojedynczego fotonu) oraz praca wyjścia $W$ pozostały takie same.'
+answer: |
+  **(a) Liczba wybijanych elektronów na sekundę:** zwiększenie mocy lampy dwukrotnie przy tej samej barwie oznacza, że w każdej sekundzie na płytkę pada **dwa razy więcej fotonów**, więc liczba wybijanych elektronów na sekundę (natężenie prądu fotoelektrycznego) wzrośnie **dwukrotnie**.
+
+  **(b) Maksymalna energia kinetyczna pojedynczego elektronu:** z równania Einsteina:
+
+  $$
+  E_{k\max} = h \cdot f - W
+  $$
+
+  Ponieważ częstotliwość $f$ (czyli energia pojedynczego fotonu $h \cdot f$) oraz praca wyjścia $W$ pozostały takie same, wartość $E_{k\max}$ **nie zmieni się**.
 ```
 
 ```flashcards
@@ -247,7 +323,22 @@ questions:
         feedback: 'Należy pomnożyć stałą Plancka przez częstotliwość: $6{,}63 \cdot 10^{-34} \cdot 10^{15} = 6{,}63 \cdot 10^{-19}\text{ J}$, a potem podzielić przez $1{,}6 \cdot 10^{-19}\text{ J/eV}$.'
       - text: '$1{,}06 \cdot 10^{-37}\text{ J}$'
         feedback: 'Nie mnożymy energii w dżulach przez ładunek elektronu – aby uzyskać $\text{eV}$, dzielimy przez $1{,}6 \cdot 10^{-19}\text{ J/eV}$.'
-    explanation: '$E = h \cdot f = 6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s} \cdot 10^{15}\text{ Hz} = 6{,}63 \cdot 10^{-19}\text{ J}$. Dzieląc przez $1{,}6 \cdot 10^{-19}\text{ J/eV}$, otrzymujemy ok. $4{,}14\text{ eV}$.'
+    explanation: |
+      Energię fotonu w dżulach obliczamy ze wzoru $E = h \cdot f$:
+
+      $$
+      E = 6{,}63 \cdot 10^{-34}\text{ J}\cdot\text{s} \cdot 10^{15}\text{ Hz}
+      $$
+
+      $$
+      E = 6{,}63 \cdot 10^{-19}\text{ J}
+      $$
+
+      Przeliczamy wynik na elektronowolty, dzieląc przez $1{,}6 \cdot 10^{-19}\text{ J/eV}$:
+
+      $$
+      E = \frac{6{,}63 \cdot 10^{-19}\text{ J}}{1{,}6 \cdot 10^{-19}\text{ J/eV}} \approx 4{,}14\text{ eV}
+      $$
   - question: 'Płytka metalowa jest oświetlana światłem fioletowym wywołującym zjawisko fotoelektryczne. Jak można zwiększyć maksymalną energię kinetyczną $E_{k\max}$ wybijanych elektronów?'
     options:
       - text: 'Zastosować promieniowanie o jeszcze większej częstotliwości (krótszej długości fali), na przykład nadfiolet.'

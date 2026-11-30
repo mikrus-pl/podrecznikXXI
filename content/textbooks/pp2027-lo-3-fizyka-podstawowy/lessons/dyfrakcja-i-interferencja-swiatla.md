@@ -30,14 +30,32 @@ Dlaczego więc dźwięk swobodnie „zagląda za róg” w pokoju, a światło b
 - Fala ugina się bardzo wyraźnie, gdy rozmiar otworu lub przeszkody jest **porównywalny z długością fali lub mniejszy** ($d \approx \lambda$ albo $d < \lambda$).
 - Gdy otwór jest wielokrotnie większy od długości fali ($d \gg \lambda$), ugięcie przy krawędziach jest minimalne i fala biegnie niemal po liniach prostych.
 
-Sprawdźmy konkretne liczby dla dźwięku i światła przy drzwiach o szerokości $d \approx 0{,}9\text{ m}$:
-
-1. **Dźwięk mowy ludzkiej** w powietrzu ($v \approx 340\text{ m/s}$) o typowej częstotliwości $f = 340\text{ Hz}$ ma długość fali:
-   $$
-   \lambda_{\text{dźwięk}} = \frac{v}{f} = \frac{340\text{ m/s}}{340\text{ Hz}} = 1\text{ m}
-   $$
-   Jeden metr to niemal dokładnie tyle samo, ile wynosi szerokość drzwi! Dlatego fala dźwiękowa silnie ugina się na framudze i bez trudu dociera za róg.
-2. **Światło widzialne** (na przykład zielone) ma długość fali około $\lambda_{\text{światło}} \approx 500\text{ nm} = 5 \cdot 10^{-7}\text{ m} = 0{,}0005\text{ mm}$. Otwór drzwi ($900\text{ mm}$) jest od niej prawie **dwa miliony razy większy**! W skali pokoju światło nie ma szans wyraźnie się ugiąć.
+```derivation
+title: 'Sprawdźmy na liczbach – dźwięk i światło przy otwartych drzwiach'
+intro: 'Porównajmy długość fali dźwięku mowy w powietrzu ($v \approx 340\text{ m/s}$, $f = 340\text{ Hz}$) oraz światła zielonego ($\lambda_{\text{światło}} \approx 500\text{ nm}$) z szerokością drzwi $d \approx 0{,}9\text{ m}$.'
+steps:
+  - label: 'Krok 1 – Długość fali dźwięku mowy'
+    eq: '\lambda_{\text{dźwięk}} = \frac{v}{f}'
+    op: 'Podstawiamy prędkość dźwięku $v$ i częstotliwość $f$'
+    why: 'Długość fali $\lambda$ (*wavelength*) to droga przebyta w czasie jednego okresu. Symbol $v$ pochodzi od ang. *velocity* (prędkość w $\text{m/s}$), a $f$ od *frequency* (częstotliwość w hercach, $1\text{ Hz} = 1\text{ s}^{-1}$).'
+  - eq: '\lambda_{\text{dźwięk}} = \frac{340\text{ m/s}}{340\text{ Hz}}'
+    op: 'Wykonujemy dzielenie i upraszczamy jednostki'
+    why: 'Iloraz jednostek $\frac{\text{m/s}}{\text{s}^{-1}}$ daje dokładnie metr ($\text{m}$).'
+  - eq: '\lambda_{\text{dźwięk}} = 1\text{ m}'
+    note: 'Szerokość drzwi ($0{,}9\text{ m}$) jest niemal równa długości fali dźwiękowej ($d \approx \lambda_{\text{dźwięk}}$), więc dźwięk silnie ugina się na framudze.'
+    op: 'Zamieniamy długość fali światła zielonego ($\lambda_{\text{światło}} \approx 500\text{ nm}$) na metry'
+    why: 'Aby porównać światło z szerokością drzwi, wyrażamy obie wielkości w tej samej jednostce. Przedrostek nano oznacza $1\text{ nm} = 10^{-9}\text{ m}$.'
+  - label: 'Krok 2 – Długość fali światła widzialnego'
+    eq: '\lambda_{\text{światło}} \approx 5 \cdot 10^{-7}\text{ m}'
+    note: 'W milimetrach jest to zaledwie $0{,}0005\text{ mm}$, podczas gdy otwór drzwi ma szerokość $900\text{ mm}$.'
+    op: 'Obliczamy stosunek szerokości drzwi $d$ do długości fali światła'
+    why: 'Bezwymiarowy iloraz $\frac{d}{\lambda_{\text{światło}}}$ pokazuje, ile długości fali mieści się w otworze. Gdy $d \gg \lambda$, ugięcie staje się niezauważalne.'
+  - eq: '\frac{d}{\lambda_{\text{światło}}} \approx \frac{0{,}9\text{ m}}{5 \cdot 10^{-7}\text{ m}}'
+    op: 'Obliczamy wartość ilorazu'
+    why: 'Metry się skracają, a podzielenie przez $10^{-7}$ odpowiada pomnożeniu przez $10^7$.'
+  - eq: '\frac{d}{\lambda_{\text{światło}}} \approx 1{,}8 \cdot 10^6'
+result: 'Fala dźwiękowa ma długość porównywalną z szerokością drzwi ($1\text{ m}$ wobec $0{,}9\text{ m}$), więc bez trudu omija framugę. Otwór drzwi jest natomiast prawie **dwa miliony razy większy** od długości fali światła zielonego ($d \gg \lambda_{\text{światło}}$), dlatego w skali pokoju światło biegnie prosto i rzuca ostry cień.'
+```
 
 Ale zmniejsz szczelinę do ułamka milimetra – na przykład zsuwając niemal do styku dwa ołówki albo kierując wiązkę lasera na ludzki włos o grubości ok. $0{,}05\text{ mm}$ – a światło natychmiast pokaże swoją falową naturę i rozleje się na boki!
 
@@ -143,27 +161,47 @@ $$
 
 Z tego wzoru wynika ważna cecha: $\sin \alpha_k = \frac{k \lambda}{d}$. Im **dłuższa fala $\lambda$**, tym większy kąt ugięcia $\alpha_k$! Dlatego na siatce dyfrakcyjnej światło białe rozszczepia się na wyraźną tęczę, w której **czerwień ($\approx 650\text{–}700\text{ nm}$) ugina się najmocniej, a fiolet ($\approx 400\text{ nm}$) najsłabiej** – dokładnie odwrotnie niż przy załamaniu w szklanym pryzmacie.
 
-#### Przykład rozwiązany: laser czerwony na płycie CD
-
-Wiązka lasera czerwonego o długości fali $\lambda = 640\text{ nm}$ pada prostopadle na płytę CD o stałej siatki $d = 1{,}6\text{ }\mu\text{m}$. Oblicz $\sin \alpha_k$ dla pierwszego i drugiego rzędu widma ($k = 1$ oraz $k = 2$) i sprawdź, czy na ekranie pojawi się prążek trzeciego rzędu ($k = 3$).
-
-- Zamieniamy wielkości na te same jednostki (mikrometry lub metry):
-  $$
-  \lambda = 640\text{ nm} = 0{,}64\text{ }\mu\text{m} = 6{,}4 \cdot 10^{-7}\text{ m}, \qquad d = 1{,}6\text{ }\mu\text{m} = 1{,}6 \cdot 10^{-6}\text{ m}
-  $$
-- Dla $k = 1$:
-  $$
-  \sin \alpha_1 = \frac{1 \cdot \lambda}{d} = \frac{0{,}64\text{ }\mu\text{m}}{1{,}6\text{ }\mu\text{m}} = 0{,}40 \implies \alpha_1 \approx 23{,}6^\circ
-  $$
-- Dla $k = 2$:
-  $$
-  \sin \alpha_2 = \frac{2 \cdot \lambda}{d} = \frac{2 \cdot 0{,}64\text{ }\mu\text{m}}{1{,}6\text{ }\mu\text{m}} = 0{,}80 \implies \alpha_2 \approx 53{,}1^\circ
-  $$
-- Dla $k = 3$:
-  $$
-  \sin \alpha_3 = \frac{3 \cdot 0{,}64\text{ }\mu\text{m}}{1{,}6\text{ }\mu\text{m}} = 1{,}20
-  $$
-  Ponieważ sinus kąta nigdy nie może przekroczyć $1$, maksimum trzeciego rzędu w ogóle nie powstanie! Na ekranie zobaczysz punkt środkowy ($k = 0$) oraz po dwa punkty po lewej i prawej stronie ($k = 1, 2$).
+```derivation
+title: 'Przykład rozwiązany – Laser czerwony na płycie CD'
+intro: 'Wiązka lasera czerwonego o długości fali $\lambda = 640\text{ nm}$ pada prostopadle na płytę CD o stałej siatki $d = 1{,}6\text{ }\mu\text{m}$. Oblicz $\sin \alpha_k$ dla pierwszego i drugiego rzędu widma ($k = 1$ oraz $k = 2$) i sprawdź, czy na ekranie pojawi się prążek trzeciego rzędu ($k = 3$).'
+steps:
+  - label: 'Krok 1 – Ujednolicenie jednostek'
+    text: 'Zamieniamy długość fali $\lambda = 640\text{ nm}$ na mikrometry, aby miała tę samą jednostkę co stała siatki $d = 1{,}6\text{ }\mu\text{m}$:'
+    eq: '\lambda = 0{,}64\text{ }\mu\text{m}'
+    note: 'Korzystamy z zależności $1\text{ }\mu\text{m} = 1000\text{ nm}$. W metrach to odpowiednio $\lambda = 6{,}4 \cdot 10^{-7}\text{ m}$ oraz $d = 1{,}6 \cdot 10^{-6}\text{ m}$.'
+    op: 'Zapisujemy równanie siatki dyfrakcyjnej'
+    why: 'Równanie siatki wiąże stałą siatki $d$ (od ang. *distance* – odstęp między rysami), kąt ugięcia $\alpha_k$, rząd widma $k$ i długość fali $\lambda$. Zgodne jednostki pozwolą skrócić $\mu\text{m}$ w ilorazie.'
+  - label: 'Krok 2 – Przekształcenie równania siatki'
+    eq: 'd \cdot \sin \alpha_k = k \cdot \lambda'
+    op: 'Dzielimy obie strony równania przez stałą siatki $d$'
+    why: 'Chcemy wyznaczyć $\sin \alpha_k$ dla kolejnych rzędów $k = 1, 2, 3$. Ponieważ $d > 0$, dzielenie przez $d$ izoluje szukany sinus.'
+  - eq: '\sin \alpha_k = \frac{k \cdot \lambda}{d}'
+    op: 'Podstawiamy $k = 1$ oraz wartości $\lambda$ i $d$'
+    why: 'Wyznaczamy najpierw kąt ugięcia dla pierwszego rzędu widma (pierwsze prążki po bokach środka).'
+  - label: 'Krok 3 – Pierwszy rząd widma ($k = 1$)'
+    eq: '\sin \alpha_1 = \frac{1 \cdot 0{,}64\text{ }\mu\text{m}}{1{,}6\text{ }\mu\text{m}}'
+    op: 'Skracamy mikrometry i wykonujemy dzielenie'
+    why: 'Funkcja sinus jest wielkością bezwymiarową, więc skrócenie jednostek stanowi kontrolę poprawności podstawienia.'
+  - eq: '\sin \alpha_1 = 0{,}40'
+    note: 'Odpowiada to kątowi ugięcia $\alpha_1 \approx 23{,}6^\circ$.'
+    op: 'Podstawiamy $k = 2$ do wzoru $\sin \alpha_k = \frac{k \cdot \lambda}{d}$'
+    why: 'Sprawdzamy położenie prążka drugiego rzędu – dla dwa razy większego $k$ wartość sinusa rośnie dwukrotnie.'
+  - label: 'Krok 4 – Drugi rząd widma ($k = 2$)'
+    eq: '\sin \alpha_2 = \frac{2 \cdot 0{,}64\text{ }\mu\text{m}}{1{,}6\text{ }\mu\text{m}}'
+    op: 'Obliczamy wartość ułamka'
+    why: 'Wynik mniejszy lub równy $1$ potwierdzi, że maksimum drugiego rzędu powstanie.'
+  - eq: '\sin \alpha_2 = 0{,}80'
+    note: 'Odpowiada to kątowi ugięcia $\alpha_2 \approx 53{,}1^\circ$.'
+    op: 'Sprawdzamy warunek dla trzeciego rzędu ($k = 3$)'
+    why: 'Maksimum rzędu $k$ istnieje tylko wtedy, gdy otrzymana wartość spełnia warunek $\sin \alpha_k \le 1$.'
+  - label: 'Krok 5 – Sprawdzenie trzeciego rzędu ($k = 3$)'
+    eq: '\sin \alpha_3 = \frac{3 \cdot 0{,}64\text{ }\mu\text{m}}{1{,}6\text{ }\mu\text{m}}'
+    op: 'Obliczamy wartość prawej strony'
+    why: 'Porównamy wynik z maksymalną możliwą wartością funkcji sinus, czyli $1$.'
+  - eq: '\sin \alpha_3 = 1{,}20'
+    note: 'Sinus kąta nigdy nie może przekroczyć $1$, więc maksimum trzeciego rzędu w ogóle nie powstanie.'
+result: 'Dla pierwszego rzędu otrzymujemy $\sin \alpha_1 = 0{,}40$ ($\alpha_1 \approx 23{,}6^\circ$), a dla drugiego $\sin \alpha_2 = 0{,}80$ ($\alpha_2 \approx 53{,}1^\circ$). Prążek trzeciego rzędu ($k = 3$) **nie powstanie**, bo $\sin \alpha_3 = 1{,}20 > 1$. Na ekranie zobaczysz punkt środkowy ($k = 0$) oraz po dwa punkty po lewej i prawej stronie ($k = 1, 2$).'
+```
 
 ### 2. Barwy baniek mydlanych i plam oleju (interferencja w cienkich warstwach)
 
@@ -186,15 +224,56 @@ Co zatem tworzy ten kolor? Obrazy z mikroskopu elektronowego zdradzają sekret: 
 ```reveal
 title: 'Zadanie 1: Jasny czy ciemny prążek?'
 prompt: 'Dwie spójne fale światła pomarańczowego o długości fali $\lambda = 600\text{ nm}$ docierają do pewnego punktu $P$ na ekranie. Fala z pierwszej szczeliny przebyła drogę dłuższą od fali z drugiej szczeliny o $\Delta r = 1{,}5\text{ }\mu\text{m}$. Oblicz, ile długości fali mieści się w tej różnicy dróg, i rozstrzygnij, czy w punkcie $P$ powstanie jasny, czy ciemny prążek.'
-hint: 'Zamień obie długości na te same jednostki (np. na nanometry: $1{,}5\text{ }\mu\text{m} = 1500\text{ nm}$) i oblicz iloraz $\frac{\Delta r}{\lambda}$.'
-answer: 'Zamieniamy różnicę dróg na nanometry: $\Delta r = 1{,}5\text{ }\mu\text{m} = 1500\text{ nm}$. Dzielimy ją przez długość fali: $\frac{\Delta r}{\lambda} = \frac{1500\text{ nm}}{600\text{ nm}} = 2{,}5 = 2 + \frac{1}{2}$. Ponieważ różnica dróg wynosi $2{,}5\lambda$ (nieparzysta wielokrotność pół długości fali), grzbiet jednej fali spotyka dolinę drugiej – zachodzi **interferencja destruktywna (wygaszenie)** i w punkcie $P$ powstaje **ciemny prążek**.'
+hint: 'Zamień obie długości na te same jednostki (np. na nanometry: $1\text{ }\mu\text{m} = 1000\text{ nm}$) i oblicz iloraz $\frac{\Delta r}{\lambda}$.'
+steps:
+  - label: 'Krok 1 – Ujednolicenie jednostek'
+    text: 'Wyrażamy różnicę dróg $\Delta r = 1{,}5\text{ }\mu\text{m}$ w nanometrach, aby zgadzała się z długością fali $\lambda = 600\text{ nm}$:'
+    eq: '\Delta r = 1500\text{ nm}'
+    note: 'Korzystamy z przelicznika $1\text{ }\mu\text{m} = 1000\text{ nm}$.'
+    op: 'Obliczamy iloraz różnicy dróg $\Delta r$ i długości fali $\lambda$'
+    why: 'Stosunek $\frac{\Delta r}{\lambda}$ (różnica dróg, ang. *path difference*, do długości fali, ang. *wavelength*) rozstrzyga, czy fale spotykają się w zgodnej fazie (liczba całkowita $k$), czy w przeciwfazie ($k + \frac{1}{2}$).'
+  - label: 'Krok 2 – Iloraz różnicy dróg i długości fali'
+    eq: '\frac{\Delta r}{\lambda} = \frac{1500\text{ nm}}{600\text{ nm}}'
+    op: 'Skracamy nanometry i wykonujemy dzielenie'
+    why: 'Jednostki się skracają, dając bezwymiarową liczbę długości fali mieszczących się w różnicy dróg.'
+  - eq: '\frac{\Delta r}{\lambda} = 2{,}5'
+    op: 'Zapisujemy wynik w postaci sumy liczby całkowitej i połowy'
+    why: 'Porównujemy wynik z warunkiem wzmocnienia ($\Delta r = k\lambda$) oraz wygaszenia ($\Delta r = (k + \frac{1}{2})\lambda$).'
+  - label: 'Krok 3 – Porównanie z warunkiem interferencji'
+    eq: '\Delta r = \left(2 + \frac{1}{2}\right)\lambda'
+    note: 'Jest to dokładnie warunek wygaszenia dla $k = 2$.'
+result: 'W różnicy dróg mieści się $2{,}5$ długości fali (nieparzysta wielokrotność pół długości fali). Grzbiet jednej fali spotyka dolinę drugiej – zachodzi **interferencja destruktywna (wygaszenie)** i w punkcie $P$ powstaje **ciemny prążek**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Płyta CD kontra płyta DVD'
 prompt: 'W pracowni oświetlono laserem zielonym ($\lambda = 532\text{ nm}$) najpierw płytę CD ($d_{\text{CD}} = 1{,}6\text{ }\mu\text{m}$), a potem płytę DVD ($d_{\text{DVD}} = 0{,}74\text{ }\mu\text{m}$) ustawione w tej samej odległości od ściany. Na której z płyt punkty pierwszego rzędu ($k = 1$) będą leżały znacznie dalej od punktu środkowego? Uzasadnij, odwołując się do wzoru siatki dyfrakcyjnej.'
 hint: 'Przyjrzyj się wzorowi $\sin \alpha_1 = \frac{\lambda}{d}$. Jak zmienia się kąt ugięcia $\alpha_1$, gdy maleje mianownik $d$?'
-answer: 'Z równania siatki dyfrakcyjnej dla pierwszego rzędu mamy $\sin \alpha_1 = \frac{\lambda}{d}$. Ponieważ płyta DVD ma ponad dwukrotnie mniejszą stałą siatki $d$ niż płyta CD ($0{,}74\text{ }\mu\text{m}$ wobec $1{,}6\text{ }\mu\text{m}$), wartość $\sin \alpha_1$ dla DVD jest ponad dwukrotnie większa ($\sin \alpha_1 \approx 0{,}72$, czyli $\alpha_1 \approx 46^\circ$, podczas gdy dla CD $\sin \alpha_1 \approx 0{,}33$, czyli $\alpha_1 \approx 19^\circ$). Dlatego na ścianie punkty ugięte od płyty **DVD** będą rozstawione znacznie szerzej.'
+steps:
+  - label: 'Krok 1 – Wzór dla pierwszego rzędu widma ($k = 1$)'
+    text: 'Z równania siatki dyfrakcyjnej $d \cdot \sin \alpha_k = k \cdot \lambda$ dla $k = 1$ wyznaczamy $\sin \alpha_1$:'
+    eq: '\sin \alpha_1 = \frac{\lambda}{d}'
+    op: 'Zamieniamy długość fali lasera $\lambda = 532\text{ nm}$ na mikrometry'
+    why: 'Stałe siatek $d$ (od ang. *distance*) podano w mikrometrach. Jednolita jednostka pozwala bezpośrednio obliczyć i porównać oba kąty ugięcia.'
+  - label: 'Krok 2 – Ujednolicenie jednostki długości fali'
+    eq: '\lambda = 0{,}532\text{ }\mu\text{m}'
+    op: 'Podstawiamy stałą siatki płyty CD ($d_{\text{CD}} = 1{,}6\text{ }\mu\text{m}$)'
+    why: 'Obliczymy sinus kąta ugięcia pierwszego rzędu dla płyty CD.'
+  - label: 'Krok 3 – Kąt ugięcia dla płyty CD'
+    eq: '\sin \alpha_{1,\text{CD}} = \frac{0{,}532\text{ }\mu\text{m}}{1{,}6\text{ }\mu\text{m}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Dla kątów ostrych większa wartość sinusa oznacza większy kąt ugięcia i szerszy rozstaw punktów na ścianie.'
+  - eq: '\sin \alpha_{1,\text{CD}} \approx 0{,}33'
+    note: 'Odpowiada to kątowi ugięcia $\alpha_{1,\text{CD}} \approx 19^\circ$.'
+    op: 'Podstawiamy stałą siatki płyty DVD ($d_{\text{DVD}} = 0{,}74\text{ }\mu\text{m}$)'
+    why: 'Płyta DVD ma ponad dwukrotnie mniejszą stałą siatki $d$ w mianowniku, więc iloraz $\frac{\lambda}{d}$ musi być ponad dwukrotnie większy.'
+  - label: 'Krok 4 – Kąt ugięcia dla płyty DVD'
+    eq: '\sin \alpha_{1,\text{DVD}} = \frac{0{,}532\text{ }\mu\text{m}}{0{,}74\text{ }\mu\text{m}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Porównamy oba otrzymane kąty ugięcia dla tej samej odległości od ściany.'
+  - eq: '\sin \alpha_{1,\text{DVD}} \approx 0{,}72'
+    note: 'Odpowiada to kątowi ugięcia $\alpha_{1,\text{DVD}} \approx 46^\circ$.'
+result: 'Punkty pierwszego rzędu będą rozstawione znacznie szerzej na ścianie dla płyty **DVD** ($\alpha_{1,\text{DVD}} \approx 46^\circ$ wobec $\alpha_{1,\text{CD}} \approx 19^\circ$), ponieważ gęstsze ścieżki oznaczają mniejszą stałą siatki $d$ w mianowniku wzoru $\sin \alpha_1 = \frac{\lambda}{d}$.'
 ```
 
 ```match
@@ -256,7 +335,20 @@ questions:
         feedback: 'Stała $d$ jest wspólna, ale w liczniku wzoru stoi długość fali $\lambda$, różna dla różnych barw.'
       - text: 'Żadna barwa się nie ugnie, ponieważ $d = 2\text{ }\mu\text{m}$ jest mniejsze niż długość fali światła.'
         feedback: 'Długość fali światła widzialnego to $0{,}4\text{–}0{,}7\text{ }\mu\text{m}$, czyli jest mniejsza od $2\text{ }\mu\text{m}$, więc ugięcie zajdzie bez przeszkód ($\sin\alpha_1 < 1$).'
-    explanation: 'Z zależności $d \sin \alpha_k = k\lambda$ wynika $\sin \alpha_1 = \frac{\lambda}{d}$: im większa długość fali $\lambda$, tym większy kąt ugięcia, stąd czerwień leży dalej od środka niż fiolet.'
+    explanation: |
+      Z równania siatki dyfrakcyjnej:
+
+      $$
+      d \cdot \sin \alpha_k = k \cdot \lambda
+      $$
+
+      dla pierwszego rzędu widma ($k = 1$) otrzymujemy:
+
+      $$
+      \sin \alpha_1 = \frac{\lambda}{d}
+      $$
+
+      Im większa długość fali $\lambda$, tym większy kąt ugięcia $\alpha_1$, stąd czerwień leży dalej od środka niż fiolet.
 ```
 
 ## Podsumowanie

@@ -183,7 +183,27 @@ pairs:
 title: 'Zadanie 1: Sprawność silnika windy'
 prompt: 'Silnik elektryczny windy pobiera z sieci $40\ \text{kJ}$ energii elektrycznej, ale tylko $34\ \text{kJ}$ zamienia na wzrost energii potencjalnej kabiny z pasażerami. Oblicz sprawność tego napędu oraz podaj, ile energii rozproszyło się w postaci ciepła i dźwięku.'
 hint: 'Użyj wzoru $\eta = \frac{E_{\text{użyteczna}}}{E_{\text{dostarczona}}} \cdot 100\%$, a energię rozproszoną znajdź jako różnicę.'
-answer: 'Sprawność wynosi: $\eta = \frac{34\ \text{kJ}}{40\ \text{kJ}} \cdot 100\% = 0{,}85 \cdot 100\% = 85\%$. Pozostała część energii nie zniknęła, lecz rozproszyła się jako ciepło (w uzwojeniach silnika, łożyskach i prowadnicach) oraz dźwięk: $E_{\text{rozpr}} = 40\ \text{kJ} - 34\ \text{kJ} = 6\ \text{kJ}$.'
+steps:
+  - label: 'Krok 1 – Wypisanie danych'
+    eq: 'E_{\text{dostarczona}} = 40\ \text{kJ}, \qquad E_{\text{użyteczna}} = 34\ \text{kJ}'
+    op: 'Zapisujemy definicję sprawności $\eta$'
+    why: 'Symbol $E$ oznacza energię (wyrażoną tu w kilodżulach: $1\ \text{kJ} = 1000\ \text{J}$), a grecka litera $\eta$ (*eta*) oznacza sprawność – czyli część dostarczonej energii, która trafia na zamierzony cel.'
+  - label: 'Krok 2 – Obliczenie sprawności silnika'
+    eq: '\eta = \frac{E_{\text{użyteczna}}}{E_{\text{dostarczona}}} \cdot 100\%'
+    op: 'Podstawiamy obie wartości energii z jednostkami'
+    why: 'Obie energie są podane w tej samej jednostce ($\text{kJ}$), więc kilodżule skrócą się w ułamku bez przeliczania na dżule. W liczniku zawsze wpisujemy energię użyteczną (mniejszą), aby sprawność nie przekroczyła $100\%$.'
+  - eq: '\eta = \frac{34\ \text{kJ}}{40\ \text{kJ}} \cdot 100\%'
+    op: 'Obliczamy iloraz $\frac{34}{40}$ i wyrażamy wynik w procentach'
+    why: 'Jednostki $\text{kJ}$ skracają się, a iloraz $\frac{34}{40} = 0{,}85$ po pomnożeniu przez $100\%$ daje sprawność w procentach.'
+  - eq: '\eta = 0{,}85 \cdot 100\% = 85\%'
+    op: 'Wyznaczamy energię rozproszoną z zasady zachowania energii'
+    why: 'Zgodnie z zasadą zachowania energii cała pobrana energia elektryczna dzieli się na energię użyteczną i energię rozproszoną: $E_{\text{dostarczona}} = E_{\text{użyteczna}} + E_{\text{rozpr}}$.'
+  - label: 'Krok 3 – Obliczenie energii rozproszonej'
+    eq: 'E_{\text{rozpr}} = E_{\text{dostarczona}} - E_{\text{użyteczna}}'
+    op: 'Podstawiamy dane liczbowe z jednostkami'
+    why: 'Różnica między energią pobraną z sieci a użytecznym wzrostem energii potencjalnej kabiny daje ilość energii zamienionej w ciepło i dźwięk.'
+  - eq: 'E_{\text{rozpr}} = 40\ \text{kJ} - 34\ \text{kJ} = 6\ \text{kJ}'
+result: 'Sprawność napędu wynosi $\eta = 85\%$. Pozostałe $E_{\text{rozpr}} = 6\ \text{kJ}$ nie zniknęło, lecz rozproszyło się jako ciepło (w uzwojeniach silnika, łożyskach i prowadnicach) oraz dźwięk.'
 ```
 
 ```reveal

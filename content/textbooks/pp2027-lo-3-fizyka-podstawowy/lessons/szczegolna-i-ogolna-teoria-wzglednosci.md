@@ -15,11 +15,23 @@ keywords: [szczególna teoria względności, prędkość światła, dylatacja cz
 
 Gdy otwierasz mapę w smartfonie, niebieska kropka pokazuje Twoje położenie z dokładnością do kilku metrów. Umożliwia to konstelacja satelitów GPS krążących na wysokości około $20\,200\text{ km}$ nad Ziemią z prędkością prawie $14\,000\text{ km/h}$. Każdy satelita wysyła sygnał radiowy z dokładnym znacznikiem czasu ze swojego zegara atomowego, a telefon oblicza odległość od satelitów, mierząc opóźnienie sygnału.
 
-Jest jednak pewien zadziwiający szczegół: inżynierowie muszą fabrycznie przestawiać tempo tykania zegarów na satelitach według równań Alberta Einsteina sprzed ponad stu lat. Bez poprawek z teorii względności zegary na orbicie rozjeżdżałyby się z zegarami na Ziemi o około $38$ mikrosekund ($38 \cdot 10^{-6}\text{ s}$) każdego dnia. Brzmi jak drobiazg? Sygnał radiowy pędzi z prędkością światła $c \approx 3 \cdot 10^8\text{ m/s}$, więc błąd odległości narastający każdej doby wyniósłby:
+Jest jednak pewien zadziwiający szczegół: inżynierowie muszą fabrycznie przestawiać tempo tykania zegarów na satelitach według równań Alberta Einsteina sprzed ponad stu lat. Bez poprawek z teorii względności zegary na orbicie rozjeżdżałyby się z zegarami na Ziemi o około $38$ mikrosekund ($38 \cdot 10^{-6}\text{ s}$) każdego dnia. Brzmi jak drobiazg? Sprawdźmy na liczbach, jaki błąd odległości narastałby każdej doby dla sygnału radiowego pędzącego z prędkością światła $c \approx 3 \cdot 10^8\text{ m/s}$:
 
-$$
-\Delta s = c \cdot \Delta t = 3 \cdot 10^8\text{ m/s} \cdot 38 \cdot 10^{-6}\text{ s} = 11\,400\text{ m} = 11{,}4\text{ km}
-$$
+```derivation
+title: 'Sprawdźmy na liczbach – dobowy błąd nawigacji GPS bez poprawek Einsteina'
+intro: 'Obliczmy, jak dużą drogę $\Delta s$ przebywa sygnał radiowy w czasie $\Delta t = 38\,\mu\text{s} = 38 \cdot 10^{-6}\text{ s}$.'
+steps:
+  - label: 'Krok 1 – Związek drogi z prędkością światła'
+    eq: '\Delta s = c \cdot \Delta t'
+    op: 'Podstawiamy $c \approx 3 \cdot 10^8\text{ m/s}$ oraz $\Delta t = 38 \cdot 10^{-6}\text{ s}$'
+    why: 'Sygnał radiowy GPS jest falą elektromagnetyczną, więc rozchodzi się z prędkością światła $c$ (z łac. *celeritas*). Czas zamieniamy z mikrosekund na sekundy ($1\,\mu\text{s} = 10^{-6}\text{ s}$), aby jednostki czasu się skróciły.'
+  - eq: '\Delta s = 3 \cdot 10^8\text{ m/s} \cdot 38 \cdot 10^{-6}\text{ s}'
+    op: 'Mnożymy liczby ($3 \cdot 38 = 114$) i dodajemy wykładniki potęg dziesiątki ($10^8 \cdot 10^{-6} = 10^2$)'
+    why: 'Rozdzielenie liczb i potęg dziesiątki upraszcza rachunek: $114 \cdot 10^2\text{ m} = 11\,400\text{ m}$.'
+  - label: 'Krok 2 – Wynik w metrach i kilometrach'
+    eq: '\Delta s = 11\,400\text{ m} = 11{,}4\text{ km}'
+result: 'Bez poprawek z teorii względności błąd położenia GPS narastałby o **$11{,}4\text{ km}$ każdego dnia**.'
+```
 
 Po jednym dniu nawigacja myliłaby się o ponad $11$ kilometrów, a po tygodniu – o prawie $80$ kilometrów! Skąd biorą się te tajemnicze $38$ mikrosekund i dlaczego czas w ogóle potrafi płynąć w różnym tempie?
 
@@ -78,16 +90,38 @@ steps:
     title: 'Dłuższa droga przy tej samej prędkości c'
     text: 'To kluczowy moment! Skoro światło biegnie po **dłuższej** ukośnej drodze z **dokładnie tą samą** prędkością $c$, to dla obserwatora na peronie jedno tyknięcie zegara w wagonie musi trwać **dłużej**: $\Delta t > \Delta t_0$. Zegar w ruchu tyka wolniej!'
   - icon: 🧮
-    title: 'Wzór z trójkąta prostokątnego'
-    text: 'Z twierdzenia Pitagorasa zapisujemy: $(c \cdot \Delta t)^2 = (c \cdot \Delta t_0)^2 + (v \cdot \Delta t)^2$. Przenosimy wyraz z $v$ na lewą stronę: $(\Delta t)^2 (c^2 - v^2) = c^2 (\Delta t_0)^2$. Dzielimy obie strony przez $c^2$, dostając $(\Delta t)^2 \left(1 - \frac{v^2}{c^2}\right) = (\Delta t_0)^2$, a po podzieleniu przez nawias i spierwiastkowaniu otrzymujemy wzór na dylatację czasu.'
+    title: 'Trójkąt prostokątny z toru światła'
+    text: 'Z punktu widzenia osoby na peronie trzy odcinki tworzą trójkąt prostokątny: pionowa przyprostokątna ma długość $h = c \cdot \Delta t_0$, pozioma przyprostokątna (przesunięcie wagonu) wynosi $v \cdot \Delta t$, a ukośna przeciwprostokątna (droga błysku) ma długość $c \cdot \Delta t$. Z twierdzenia Pitagorasa wyprowadzimy teraz ścisły wzór.'
 done: Rozumiem, skąd bierze się spowolnienie czasu
 ```
 
-Oto gotowy, ścisły wzór na **dylatację czasu** (ang. *time dilation*, z łac. *dilatare* – rozciągać):
+Wyprowadźmy krok po kroku ścisły wzór na **dylatację czasu** (ang. *time dilation*, z łac. *dilatare* – rozciągać):
 
-$$
-\Delta t = \frac{\Delta t_0}{\sqrt{1 - \frac{v^2}{c^2}}} = \gamma \cdot \Delta t_0
-$$
+```derivation
+title: 'Wyprowadzenie wzoru na dylatację czasu z twierdzenia Pitagorasa'
+intro: 'Zastosujmy twierdzenie Pitagorasa do trójkąta prostokątnego o przyprostokątnych $c \cdot \Delta t_0$ i $v \cdot \Delta t$ oraz przeciwprostokątnej $c \cdot \Delta t$.'
+steps:
+  - label: 'Krok 1 – Zapis twierdzenia Pitagorasa'
+    eq: '(c \cdot \Delta t)^2 = (c \cdot \Delta t_0)^2 + (v \cdot \Delta t)^2'
+    op: 'Podnosimy iloczyny do kwadratu i przenosimy wyraz z $v^2$ na lewą stronę'
+    why: 'Chcemy wyznaczyć czas $\Delta t$ zmierzony na peronie ($t$ od ang. *time*), dlatego gromadzimy wszystkie składniki zawierające $\Delta t$ po jednej stronie równania.'
+  - eq: 'c^2 (\Delta t)^2 - v^2 (\Delta t)^2 = c^2 (\Delta t_0)^2'
+    op: 'Wyłączamy wspólny czynnik $(\Delta t)^2$ przed nawias'
+    why: 'Wyłączenie $(\Delta t)^2$ przed nawias pozwala wyizolować szukaną wielkość w jednym miejscu.'
+  - label: 'Krok 2 – Wyizolowanie szukanej zmiennej'
+    eq: '(\Delta t)^2 (c^2 - v^2) = c^2 (\Delta t_0)^2'
+    op: 'Dzielimy obie strony równania przez $c^2$'
+    why: 'Dzielenie przez kwadrat prędkości światła $c^2$ (z łac. *celeritas*) wprowadza wygodny, bezwymiarowy stosunek $\frac{v^2}{c^2}$, który porównuje prędkość wagonu $v$ (od *velocity*) z prędkością światła.'
+  - eq: '(\Delta t)^2 \left(1 - \frac{v^2}{c^2}\right) = (\Delta t_0)^2'
+    op: 'Dzielimy obie strony przez nawias $\left(1 - \frac{v^2}{c^2}\right)$'
+    why: 'Ponieważ prędkość ciała $v$ jest mniejsza od $c$, wyrażenie $1 - \frac{v^2}{c^2}$ jest dodatnie i różne od zera, więc dzielenie jest zawsze dozwolone.'
+  - eq: '(\Delta t)^2 = \frac{(\Delta t_0)^2}{1 - \frac{v^2}{c^2}}'
+    op: 'Pierwiastkujemy obie strony równania'
+    why: 'Odstępy czasu $\Delta t$ i $\Delta t_0$ są dodatnie, więc wybieramy dodatni pierwiastek.'
+  - label: 'Krok 3 – Gotowy wzór na dylatację czasu'
+    eq: '\Delta t = \frac{\Delta t_0}{\sqrt{1 - \frac{v^2}{c^2}}} = \gamma \cdot \Delta t_0'
+result: 'Czas zmierzony przez obserwatora na peronie jest dłuższy od czasu własnego w wagonie: $\Delta t = \gamma \cdot \Delta t_0$, gdzie $\gamma = \frac{1}{\sqrt{1 - \frac{v^2}{c^2}}} > 1$.'
+```
 
 Wielkość $\gamma = \frac{1}{\sqrt{1 - \frac{v^2}{c^2}}}$ nazywamy **czynnikiem Lorentza** (ang. *Lorentz factor*). Dla każdej prędkości $v < c$ czynnik $\gamma$ jest większy od $1$. Dlaczego więc nie dostrzegamy spowolnienia czasu w pociągu czy samolocie? Bo przy prędkości samolotu $v = 300\text{ m/s}$ stosunek $\frac{v}{c}$ wynosi zaledwie $10^{-6}$, a jego kwadrat $\frac{v^2}{c^2} = 10^{-12}$! Czynnik $\gamma \approx 1{,}0000000000005$ różni się od jedynki dopiero na trzynastym miejscu po przecinku (o pół bilionowej części!). Efekt staje się wyraźny dopiero przy ułamkach prędkości światła albo w ultradokładnych zegarach atomowych.
 
@@ -99,18 +133,36 @@ text: 'Skoro ruch jednostajny jest względny, pasażer w pociągu z pełnym praw
 
 ## Skrócenie długości i twardy dowód z mionów kosmicznych
 
-Czas i przestrzeń tworzą w fizyce jedną całość, dlatego dylatacja czasu wymusza drugie niezwykłe zjawisko: **skrócenie długości** (ang. *length contraction*). Wyobraź sobie dwa słupki ustawione na Ziemi w odległości spoczynkowej $L_0$ (symbol $L$ od ang. *Length*), między którymi przelatuje rakieta z prędkością $v$. Z punktu widzenia Ziemi przelot trwa $\Delta t = \frac{L_0}{v}$. Załoga rakiety mierzy tę samą względną prędkość $v$, ale na jej własnym zegarze mija tylko krótszy czas własny $\Delta t_0 = \frac{\Delta t}{\gamma}$. Skoro odległość to prędkość razy czas, odległość między słupkami zmierzona przez załogę musi być $\gamma$-krotnie krótsza: $L = v \cdot \Delta t_0 = \frac{v \cdot \Delta t}{\gamma} = \frac{L_0}{\gamma}$.
+Czas i przestrzeń tworzą w fizyce jedną całość, dlatego dylatacja czasu wymusza drugie niezwykłe zjawisko: **skrócenie długości** (ang. *length contraction*). Wyobraź sobie dwa słupki ustawione na Ziemi w odległości spoczynkowej $L_0$ (symbol $L$ od ang. *Length*), między którymi przelatuje rakieta z prędkością $v$. Z punktu widzenia Ziemi przelot trwa $\Delta t = \frac{L_0}{v}$. Załoga rakiety mierzy tę samą względną prędkość $v$, ale na jej własnym zegarze upływa krótszy czas własny $\Delta t_0 = \frac{\Delta t}{\gamma}$. Zobaczmy, jak wynika stąd wzór na skrócenie długości:
 
-Ogólnie każdy obiekt o długości spoczynkowej $L_0$, który pędzi obok obserwatora z prędkością $v$, ma wzdłuż kierunku ruchu długość krótszą:
-
-$$
-L = L_0 \sqrt{1 - \frac{v^2}{c^2}} = \frac{L_0}{\gamma}
-$$
+```derivation
+title: 'Wyprowadzenie wzoru na skrócenie długości'
+intro: 'Wyznaczmy odległość $L$ między słupkami zmierzoną przez załogę rakiety lecącej z prędkością $v$.'
+steps:
+  - label: 'Krok 1 – Odległość z punktu widzenia załogi'
+    eq: 'L = v \cdot \Delta t_0'
+    op: 'Podstawiamy czas własny $\Delta t_0 = \frac{\Delta t}{\gamma}$'
+    why: 'Z dylatacji czasu wiemy, że czas ziemski $\Delta t$ jest $\gamma$ razy dłuższy od czasu własnego rakiety $\Delta t_0$, więc $\Delta t_0 = \frac{\Delta t}{\gamma}$.'
+  - eq: 'L = \frac{v \cdot \Delta t}{\gamma}'
+    op: 'Zastępujemy iloczyn $v \cdot \Delta t$ długością spoczynkową $L_0$'
+    why: 'W układzie Ziemi słupki spoczywają w odległości $L_0$ ($L$ od ang. *length*), więc w czasie $\Delta t$ rakieta o prędkości $v$ przebywa dokładnie drogę $v \cdot \Delta t = L_0$.'
+  - label: 'Krok 2 – Postać z czynnikiem Lorentza'
+    eq: 'L = \frac{L_0}{\gamma}'
+    op: 'Podstawiamy definicję czynnika Lorentza $\gamma = \frac{1}{\sqrt{1 - \frac{v^2}{c^2}}}$'
+    why: 'Dzielenie przez $\gamma > 1$ jest równoważne mnożeniu długości spoczynkowej $L_0$ przez ułamek $\sqrt{1 - \frac{v^2}{c^2}} < 1$.'
+  - label: 'Krok 3 – Gotowy wzór na skrócenie długości'
+    eq: 'L = L_0 \sqrt{1 - \frac{v^2}{c^2}}'
+result: 'Każdy obiekt o długości spoczynkowej $L_0$, który porusza się względem obserwatora z prędkością $v$, ma wzdłuż kierunku ruchu krótszą długość $L = \frac{L_0}{\gamma}$.'
+```
 
 Czy dylatację czasu i skrócenie długości da się zobaczyć bezpośrednio w przyrodzie? Tak – i to nad naszą głową w każdej sekundzie! Około $15\text{ km}$ nad powierzchnią Ziemi cząstki promieniowania kosmicznego zderzają się z atmosferą i wytwarzają nietrwałe cząstki elementarne zwane **mionami**. Mion w spoczynku żyje średnio zaledwie $\Delta t_0 \approx 2{,}2 \cdot 10^{-6}\text{ s}$ (dwie milionowe części sekundy). Nawet gdyby leciał niemal z prędkością światła, bez teorii względności zdążyłby przebyć średnio tylko:
 
 $$
-s_{\text{klas}} = c \cdot \Delta t_0 \approx 3 \cdot 10^8\text{ m/s} \cdot 2{,}2 \cdot 10^{-6}\text{ s} = 660\text{ m}
+s_{\text{klas}} = c \cdot \Delta t_0
+$$
+
+$$
+s_{\text{klas}} \approx 3 \cdot 10^8\text{ m/s} \cdot 2{,}2 \cdot 10^{-6}\text{ s} = 660\text{ m}
 $$
 
 Tymczasem na powierzchni Ziemi – $15\text{ km}$ niżej! – detektory rejestrują mnóstwo mionów. Jak to możliwe? Zjawisko tłumaczą dwa równoważne punkty widzenia dla szybkich mionów lecących np. z prędkością $v \approx 0{,}999\,c$ ($\gamma \approx 22$):
@@ -163,28 +215,52 @@ Ogólna teoria względności przewidziała zjawiska, które dziś obserwujemy ru
 ```reveal
 title: 'Zadanie 1: Podróż kosmiczna z prędkością 0,6 c'
 prompt: 'Rakieta przyszłości leci z prędkością $v = 0{,}6\,c$ względem Ziemi. Na zegarze wewnątrz statku upływa dokładnie $\Delta t_0 = 8\text{ lat}$. Oblicz czynnik Lorentza $\gamma$ oraz sprawdź, ile lat upłynie w tym samym czasie na Ziemi.'
-hint: 'Najpierw policz $\frac{v^2}{c^2} = (0{,}6)^2 = 0{,}36$, a potem pierwiastek z $1 - 0{,}36$.'
-answer: |
-  1. Obliczamy stosunek kwadratów prędkości: $\frac{v^2}{c^2} = (0{,}6)^2 = 0{,}36$.
-  2. Obliczamy pierwiastek ze wzoru na czynnik Lorentza: $\sqrt{1 - 0{,}36} = \sqrt{0{,}64} = 0{,}8$.
-  3. Wyznaczamy czynnik Lorentza: $\gamma = \frac{1}{0{,}8} = 1{,}25$.
-  4. Obliczamy czas na Ziemi: $\Delta t = \gamma \cdot \Delta t_0 = 1{,}25 \cdot 8\text{ lat} = 10\text{ lat}$.
-  Podczas gdy załoga rakiety postarzeje się o $8$ lat, na Ziemi minie pełne $10$ lat.
+hint: 'Najpierw oblicz stosunek $\frac{v^2}{c^2}$ dla $v = 0{,}6\,c$, a potem pierwiastek $\sqrt{1 - \frac{v^2}{c^2}}$.'
+steps:
+  - label: 'Krok 1 – Stosunek kwadratów prędkości'
+    eq: '\frac{v^2}{c^2} = \left(\frac{0{,}6\,c}{c}\right)^2'
+    op: 'Skracamy prędkość światła $c$ i podnosimy $0{,}6$ do kwadratu'
+    why: 'Prędkość rakiety $v$ (od ang. *velocity*) jest podana jako ułamek prędkości światła $c$, więc w ilorazie $\frac{v}{c}$ stała $c$ od razu się skraca.'
+  - eq: '\frac{v^2}{c^2} = (0{,}6)^2 = 0{,}36'
+    op: 'Obliczamy pierwiastek relatywistyczny $\sqrt{1 - \frac{v^2}{c^2}}$'
+    why: 'Ten pierwiastek stoi w mianowniku wzoru na czynnik Lorentza $\gamma$.'
+  - label: 'Krok 2 – Pierwiastek i czynnik Lorentza'
+    eq: '\sqrt{1 - \frac{v^2}{c^2}} = \sqrt{1 - 0{,}36}'
+    op: 'Wykonujemy odejmowanie pod pierwiastkiem i wyciągamy pierwiastek'
+    why: 'Ponieważ $1 - 0{,}36 = 0{,}64$, a $0{,}8^2 = 0{,}64$, otrzymujemy prosty ułamek dziesiętny.'
+  - eq: '\sqrt{0{,}64} = 0{,}8'
+    op: 'Podstawiamy wynik do definicji czynnika Lorentza $\gamma = \frac{1}{\sqrt{1 - \frac{v^2}{c^2}}}$'
+    why: 'Czynnik Lorentza $\gamma$ mówi, ile razy wolniej tyka zegar w ruchu dla obserwatora na Ziemi – dla $v < c$ zawsze wychodzi $\gamma > 1$.'
+  - eq: '\gamma = \frac{1}{0{,}8} = 1{,}25'
+    op: 'Obliczamy czas na Ziemi ze wzoru na dylatację czasu $\Delta t = \gamma \cdot \Delta t_0$'
+    why: 'Czas własny $\Delta t_0 = 8\text{ lat}$ (*proper time*) mierzy załoga w statku, więc czas ziemski $\Delta t$ jest $\gamma$ razy dłuższy.'
+  - label: 'Krok 3 – Czas, który upłynął na Ziemi'
+    eq: '\Delta t = 1{,}25 \cdot 8\text{ lat} = 10\text{ lat}'
+result: 'Czynnik Lorentza wynosi **$\gamma = 1{,}25$**. Podczas gdy załoga rakiety postarzeje się o $8\text{ lat}$, na Ziemi minie pełne **$10\text{ lat}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Długość i czas pędzącego statku kosmicznego'
 prompt: 'Statek kosmiczny ma w spoczynku długość własną $L_0 = 100\text{ m}$. Przelatuje obok stacji badawczej z prędkością $v = 0{,}8\,c$. Oblicz: (a) jaką długość $L$ statku zmierzą przyrządy na stacji, (b) ile sekund upłynie na stacji, gdy na zegarze pokładowym statku minie dokładnie jedna minuta ($\Delta t_0 = 60\text{ s}$).'
-hint: 'Oblicz $\sqrt{1 - (0{,}8)^2} = \sqrt{1 - 0{,}64}$. Pamiętaj: długość mnożysz przez ten pierwiastek (skraca się), a czas przez ten pierwiastek dzielisz (wydłuża się).'
-answer: |
-  1. Wyznaczamy pierwiastek relatywistyczny:
-     $\sqrt{1 - \frac{v^2}{c^2}} = \sqrt{1 - (0{,}8)^2} = \sqrt{1 - 0{,}64} = \sqrt{0{,}36} = 0{,}6$.
-  2. **(a) Skrócenie długości**:
-     $L = L_0 \cdot 0{,}6 = 100\text{ m} \cdot 0{,}6 = 60\text{ m}$.
-     Dla obserwatorów na stacji statek skrócił się wzdłuż kierunku lotu ze $100\text{ m}$ do $60\text{ m}$.
-  3. **(b) Dylatacja czasu**:
-     $\Delta t = \frac{\Delta t_0}{0{,}6} = \frac{60\text{ s}}{0{,}6} = 100\text{ s}$.
-     Jednej minucie na pokładzie statku odpowiada na stacji aż $100$ sekund!
+hint: 'Oblicz najpierw pierwiastek $\sqrt{1 - \frac{v^2}{c^2}}$ dla $v = 0{,}8\,c$. Pamiętaj: długość mnożysz przez ten pierwiastek (skraca się), a czas przez ten pierwiastek dzielisz (wydłuża się).'
+steps:
+  - label: 'Krok 1 – Pierwiastek relatywistyczny'
+    eq: '\sqrt{1 - \frac{v^2}{c^2}} = \sqrt{1 - (0{,}8)^2}'
+    op: 'Podnosimy $0{,}8$ do kwadratu i odejmujemy od jedynki'
+    why: 'Dla $v = 0{,}8\,c$ stosunek $\frac{v}{c}$ wynosi $0{,}8$, więc $(0{,}8)^2 = 0{,}64$, a $1 - 0{,}64 = 0{,}36$.'
+  - eq: '\sqrt{1 - 0{,}64} = \sqrt{0{,}36}'
+    op: 'Wyciągamy pierwiastek kwadratowy'
+    why: 'Ponieważ $0{,}6^2 = 0{,}36$, dostajemy dokładną wartość $0{,}6$, której użyjemy w obu podpunktach.'
+  - eq: '\sqrt{0{,}36} = 0{,}6'
+    op: 'Obliczamy długość statku w ruchu ze wzoru $L = L_0 \sqrt{1 - \frac{v^2}{c^2}}$'
+    why: 'W podpunkcie (a) długość własna $L_0 = 100\text{ m}$ ($L$ od ang. *length*) ulega skróceniu wzdłuż kierunku lotu, więc mnożymy ją przez liczbę mniejszą od $1$.'
+  - label: 'Krok 2 – (a) Skrócenie długości statku'
+    eq: 'L = 100\text{ m} \cdot 0{,}6 = 60\text{ m}'
+    op: 'Obliczamy czas na stacji ze wzoru na dylatację czasu $\Delta t = \frac{\Delta t_0}{\sqrt{1 - \frac{v^2}{c^2}}}$'
+    why: 'W podpunkcie (b) czas własny $\Delta t_0 = 60\text{ s}$ (*proper time*) mierzy zegar pokładowy statku, więc dla obserwatorów na stacji zegar statku tyka wolniej – dzielimy przez $0{,}6$.'
+  - label: 'Krok 3 – (b) Dylatacja czasu na stacji'
+    eq: '\Delta t = \frac{60\text{ s}}{0{,}6} = 100\text{ s}'
+result: '(a) Przyrządy na stacji zmierzą długość statku **$L = 60\text{ m}$** (skrócił się ze $100\text{ m}$). (b) Jednej minucie na pokładzie statku odpowiada na stacji aż **$\Delta t = 100\text{ s}$**.'
 ```
 
 ```match
@@ -232,9 +308,21 @@ questions:
       - text: 'Wydłuża się i wynosi $1{,}25 \cdot \Delta t_0$.'
         correct: true
       - text: 'Skraca się i wynosi $0{,}8 \cdot \Delta t_0$.'
-        feedback: 'Pamiętaj o wzorze: $\Delta t = \frac{\Delta t_0}{\sqrt{1 - v^2/c^2}} = \frac{\Delta t_0}{0{,}8} = 1{,}25 \cdot \Delta t_0$. Zegar w ruchu tyka wolniej, więc cząstka żyje dłużej.'
+        feedback: 'Zegar w ruchu tyka wolniej, więc czas życia w laboratorium wydłuża się – dzielimy $\Delta t_0$ przez $0{,}8$, a nie mnożymy.'
       - text: 'Nie zmienia się, bo $0{,}6\,c$ to za mała prędkość na efekty relatywistyczne.'
         feedback: 'Przy $60\%$ prędkości światła efekty relatywistyczne wynoszą już aż $25\%$!'
+    explanation: |
+      Korzystamy ze wzoru na dylatację czasu:
+
+      $$
+      \Delta t = \frac{\Delta t_0}{\sqrt{1 - \frac{v^2}{c^2}}}
+      $$
+
+      Podstawiamy wartość pierwiastka równą $0{,}8$:
+
+      $$
+      \Delta t = \frac{\Delta t_0}{0{,}8} = 1{,}25 \cdot \Delta t_0
+      $$
 ```
 
 ## Podsumowanie

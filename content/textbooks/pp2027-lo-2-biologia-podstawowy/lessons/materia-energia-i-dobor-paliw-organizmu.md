@@ -58,10 +58,24 @@ Odpowiedź kryje się w chemii i fizyce wody:
 2. **Pułapka wody – glikogen jest „ciężki od wody”.**
    Glikogen to rozgałęziony polimer glukozy z mnóstwem grup hydroksylowych ($-\text{OH}$), które przyciągają wodę. Każdy **$1\text{ g}$ glikogenu wiąże w komórkach około $3\text{ g}$ wody** (łącznie $4\text{ g}$ masy!). Tłuszcz jest hydrofobowy – kropelki tłuszczu w komórkach tkanki tłuszczowej (adipocytach) przechowują energię niemal **bezwodnie**.
 
-Policzmy, co to oznacza dla dorosłego szczupłego człowieka ważącego ok. $70\text{ kg}$ i mającego $12\text{ kg}$ zapasowego tłuszczu:
-- Energia w $12\text{ kg}$ ($12\,000\text{ g}$) tłuszczu: $12\,000\text{ g} \times 38\text{ kJ/g} = 456\,000\text{ kJ}$.
-- Gdyby zmagazynować tę samą energię w glikogenie ($17\text{ kJ/g}$), potrzeba by $\frac{456\,000}{17} \approx 26\,824\text{ g} \approx 26{,}8\text{ kg}$ suchego glikogenu.
-- Dodając wodę wiązaną przez glikogen ($3\text{ g}$ wody na $1\text{ g}$ glikogenu, czyli łączna masa $4\times$ większa), magazyn ważyłby aż ok. **$107\text{ kg}$**! Zamiast sprawnego biegacza człowiek ledwo podniósłby się z ziemi.
+```derivation
+title: 'Sprawdźmy to na liczbach – masa zapasu tłuszczu a masa glikogenu'
+intro: 'Policzmy, co to oznacza dla dorosłego szczupłego człowieka ważącego ok. $70\text{ kg}$ i mającego $12\text{ kg}$ ($12\,000\text{ g}$) zapasowego tłuszczu.'
+steps:
+  - label: 'Krok 1 – Energia zmagazynowana w 12 kg tłuszczu'
+    text: 'Mnożymy masę tłuszczu przez jego wartość energetyczną ($38\text{ kJ/g}$):'
+    eq: 'E = 12\,000\text{ g} \cdot 38\text{ kJ/g} = 456\,000\text{ kJ}'
+    op: 'Dzielimy energię $E$ przez wartość energetyczną glikogenu ($17\text{ kJ/g}$)'
+    why: 'Sprawdzamy, jaką masę suchego glikogenu trzeba by zgromadzić, aby zmagazynować tę samą ilość energii ($456\,000\text{ kJ}$).'
+  - label: 'Krok 2 – Masa suchego glikogenu o tej samej energii'
+    eq: 'm_{\text{suchy}} = \frac{456\,000\text{ kJ}}{17\text{ kJ/g}} \approx 26\,824\text{ g}'
+    note: 'Po przeliczeniu gramów na kilogramy otrzymujemy $m_{\text{suchy}} \approx 26{,}8\text{ kg}$.'
+    op: 'Uwzględniamy wodę wiązaną przez glikogen (mnożymy masę przez $4$)'
+    why: 'Każdy $1\text{ g}$ glikogenu wiąże w komórkach ok. $3\text{ g}$ wody, więc $1\text{ g}$ suchego paliwa daje łącznie $1\text{ g} + 3\text{ g} = 4\text{ g}$ uwodnionego zapasu.'
+  - label: 'Krok 3 – Masa uwodnionego magazynu glikogenu'
+    eq: 'm_{\text{uwodniony}} = 26{,}8\text{ kg} \cdot 4 \approx 107\text{ kg}'
+result: 'Gdyby całą energię z $12\text{ kg}$ tłuszczu zapisać w uwodnionym glikogenie, magazyn ważyłby aż ok. **$107\text{ kg}$**! Zamiast sprawnego biegacza człowiek ledwo podniósłby się z ziemi.'
+```
 
 Dlaczego więc w ogóle trzymamy glikogen (ok. $400\text{–}500\text{ g}$ u dorosłego: ok. $300\text{–}400\text{ g}$ w mięśniach i ok. $80\text{–}100\text{ g}$ w wątrobie)? **Bo tłuszcz ma dwie wady:** po pierwsze jego uwalnianie i spalanie jest wolniejsze, a po drugie **tłuszczu nie da się spalać bez tlenu**. Glikogen jest więc „paliwem turbo” – mały bak, ale gotowy do błyskawicznego zapłonu w każdych warunkach.
 
@@ -122,21 +136,19 @@ text: 'Glikogen wątrobowy ($80\text{–}100\text{ g}$) jest „bankiem publiczn
 
 ## Przykład rachunkowy krok po kroku
 
-**Problem:** Załóżmy, że dorosły biegacz ma w mięśniach i wątrobie zapas $450\text{ g}$ glikogenu. Podczas bardzo szybkiego biegu jego organizm zużywa energię w tempie ok. $3\,800\text{ kJ}$ na godzinę. Na jak długo wystarczyłaby energia z tego glikogenu, gdyby był jedynym paliwem?
-
-1. Obliczamy całkowitą energię zmagazynowaną w $450\text{ g}$ glikogenu (przyjmując $17\text{ kJ/g}$):
-
-$$
-E = 450\text{ g} \cdot 17\text{ kJ/g} = 7\,650\text{ kJ}
-$$
-
-2. Dzielimy tę energię przez godzinowe zużycie:
-
-$$
-t = \frac{7\,650\text{ kJ}}{3\,800\text{ kJ/h}} \approx 2{,}01\text{ h}
-$$
-
-**Wniosek:** Nawet gdyby biegacz spalił cały zapas glikogenu, energii wystarczyłoby zaledwie na około **2 godziny** intensywnego biegu! Właśnie dlatego maratończycy muszą umieć efektywnie spalać tłuszcze, a w trakcie biegu uzupełniają węglowodany (np. żele energetyczne lub napoje izotoniczne).
+```derivation
+title: 'Przykład – Na jak długo wystarczy zapas glikogenu?'
+intro: 'Załóżmy, że dorosły biegacz ma w mięśniach i wątrobie zapas $450\text{ g}$ glikogenu. Podczas bardzo szybkiego biegu jego organizm zużywa energię w tempie ok. $3\,800\text{ kJ}$ na godzinę. Na jak długo wystarczyłaby energia z tego glikogenu, gdyby był jedynym paliwem?'
+steps:
+  - label: 'Krok 1 – Całkowita energia zmagazynowana w glikogenie'
+    text: 'Mnożymy masę glikogenu przez wartość energetyczną węglowodanów ($17\text{ kJ/g}$):'
+    eq: 'E = 450\text{ g} \cdot 17\text{ kJ/g} = 7\,650\text{ kJ}'
+    op: 'Dzielimy energię $E$ przez godzinowe tempo jej zużycia ($3\,800\text{ kJ/h}$)'
+    why: 'Iloraz dostępnej energii i tempa jej wydatkowania daje czas w godzinach – kilodżule ($\text{kJ}$) skracają się w ułamku i zostają godziny ($\text{h}$).'
+  - label: 'Krok 2 – Czas, na jaki wystarczy zapas energii'
+    eq: 't = \frac{7\,650\text{ kJ}}{3\,800\text{ kJ/h}} \approx 2{,}01\text{ h}'
+result: 'Nawet gdyby biegacz spalił cały zapas glikogenu, energii wystarczyłoby zaledwie na około **$2$ godziny** intensywnego biegu! Właśnie dlatego maratończycy muszą umieć efektywnie spalać tłuszcze, a w trakcie biegu uzupełniają węglowodany (np. żele energetyczne lub napoje izotoniczne).'
+```
 
 ## Poćwicz w praktyce
 
@@ -153,11 +165,21 @@ pairs:
 title: 'Zadanie 1: Ile ważyłby „glikogenowy zamiennik” 1 kg tłuszczu?'
 prompt: 'Oblicz, jaką energię dostarcza $1\text{ kg}$ ($1\,000\text{ g}$) tłuszczu zapasowego ($38\text{ kJ/g}$). Następnie policz, ile ważyłby magazyn **uwodnionego glikogenu** o dokładnie takiej samej wartości energetycznej (przyjmij $17\text{ kJ/g}$ suchego glikogenu oraz $3\text{ g}$ wody wiązanej przez każdy $1\text{ g}$ glikogenu).'
 hint: 'Najpierw oblicz energię $1\,000\text{ g}$ tłuszczu, potem podziel ją przez $17\text{ kJ/g}$, a otrzymaną masę suchego glikogenu pomnóż przez $4$ ($1\text{ g}$ glikogenu $+ 3\text{ g}$ wody).'
-answer: |
-  1. Energia z $1\,000\text{ g}$ tłuszczu: $E = 1\,000\text{ g} \cdot 38\text{ kJ/g} = 38\,000\text{ kJ}$.
-  2. Masa suchego glikogenu dającego $38\,000\text{ kJ}$: $m_{\text{suchy}} = \frac{38\,000\text{ kJ}}{17\text{ kJ/g}} \approx 2\,235{,}3\text{ g} \approx 2{,}24\text{ kg}$.
-  3. Uwzględniając wodę ($3\text{ g}$ wody na $1\text{ g}$ glikogenu, czyli $4\text{ g}$ łącznie na $1\text{ g}$ suchego glikogenu): $m_{\text{uwodniony}} = 2\,235{,}3\text{ g} \cdot 4 \approx 8\,941\text{ g} \approx 8{,}94\text{ kg}$.
-  **Wniosek:** Do zmagazynowania tej samej porcji energii, którą tłuszcz mieści w **$1\text{ kg}$**, uwodniony glikogen wymaga niemal **$9\text{ kg}$** masy ciała!
+steps:
+  - label: 'Krok 1 – Energia z 1 kg tłuszczu'
+    text: 'Zamieniamy $1\text{ kg}$ na $1\,000\text{ g}$ i mnożymy przez gęstość energetyczną tłuszczu ($38\text{ kJ/g}$):'
+    eq: 'E = 1\,000\text{ g} \cdot 38\text{ kJ/g} = 38\,000\text{ kJ}'
+    op: 'Dzielimy energię $E$ przez wartość energetyczną suchego glikogenu ($17\text{ kJ/g}$)'
+    why: 'Wyznaczamy masę samego suchego glikogenu potrzebną do przechowania dokładnie $38\,000\text{ kJ}$ energii.'
+  - label: 'Krok 2 – Masa suchego glikogenu'
+    eq: 'm_{\text{suchy}} = \frac{38\,000\text{ kJ}}{17\text{ kJ/g}} \approx 2\,235{,}3\text{ g}'
+    note: 'Po zamianie gramów na kilogramy to ok. $2{,}24\text{ kg}$.'
+    op: 'Mnożymy masę suchego glikogenu przez $4$, aby uwzględnić związaną wodę'
+    why: 'Każdy $1\text{ g}$ glikogenu wiąże $3\text{ g}$ wody, więc $1\text{ g}$ suchego polimeru odpowiada $4\text{ g}$ uwodnionego zapasu ($1\text{ g} + 3\text{ g} = 4\text{ g}$).'
+  - label: 'Krok 3 – Masa uwodnionego magazynu glikogenu'
+    eq: 'm_{\text{uwodniony}} = 2\,235{,}3\text{ g} \cdot 4 \approx 8\,941\text{ g}'
+    note: 'Po przeliczeniu na kilogramy otrzymujemy $m_{\text{uwodniony}} \approx 8{,}94\text{ kg}$.'
+result: 'Do zmagazynowania tej samej porcji energii, którą tłuszcz mieści w **$1\text{ kg}$**, uwodniony glikogen wymaga ok. **$8{,}94\text{ kg}$** – czyli niemal **$9\text{ kg}$** masy ciała!'
 ```
 
 ```reveal
@@ -172,7 +194,7 @@ answer: 'Tłuszcze mają ogromny zapas energii, ale ich rozkład i utlenianie s�
 ```quiz
 title: Sprawdź się
 questions:
-  - question: 'Jaką rolę pełni tlen (O₂) w procesach energetycznych komórki człowieka?'
+  - question: 'Jaką rolę pełni tlen ($\text{O}_2$) w procesach energetycznych komórki człowieka?'
     options:
       - text: 'Jest głównym paliwem dostarczającym atomów węgla do budowy białek.'
         feedback: 'Tlen nie zawiera węgla ani nie jest paliwem – paliwem są związki organiczne z pokarmu.'
@@ -185,15 +207,15 @@ questions:
     options:
       - text: 'Ponieważ tłuszcze można spalać szybciej i bez udziału tlenu.'
         feedback: 'Jest odwrotnie – tłuszcze wymagają tlenu i uwalniają energię wolniej niż glikogen.'
-      - text: 'Ponieważ 1 g tłuszczu dostarcza ponad dwukrotnie więcej energii niż 1 g węglowodanów (ok. 38 kJ vs 17 kJ), a ponadto tłuszcz magazynuje się bezwodnie, podczas gdy glikogen wiąże ok. 3 g wody na 1 g.'
+      - text: 'Ponieważ $1\text{ g}$ tłuszczu dostarcza ponad dwukrotnie więcej energii niż $1\text{ g}$ węglowodanów (ok. $38\text{ kJ}$ vs $17\text{ kJ}$), a ponadto tłuszcz magazynuje się bezwodnie, podczas gdy glikogen wiąże ok. $3\text{ g}$ wody na $1\text{ g}$.'
         correct: true
       - text: 'Ponieważ mózg człowieka potrafi spalać wyłącznie kwasy tłuszczowe i nie korzysta z glukozy.'
         feedback: 'Podstawowym paliwem mózgu jest właśnie glukoza (a w długiej głodówce częściowo ciała ketonowe), natomiast wolne kwasy tłuszczowe nie przechodzą sprawnie przez barierę krew–mózg.'
-    explanation: 'Bezwodny magazyn tłuszczu o gęstości ok. 38 kJ/g jest niemal dziewięć razy lżejszy od uwodnionego magazynu glikogenu o tej samej zawartości energii.'
+    explanation: 'Bezwodny magazyn tłuszczu o gęstości ok. $38\text{ kJ/g}$ jest niemal dziewięć razy lżejszy od uwodnionego magazynu glikogenu o tej samej zawartości energii.'
   - question: 'Dlaczego organizm człowieka unika wykorzystywania białek jako głównego źródła energii, sięgając po nie dopiero w długiej głodówce lub skrajnym wyczerpaniu?'
     options:
       - text: 'Ponieważ białka nie zawierają żadnej energii chemicznej.'
-        feedback: '1 g białka ma wartość energetyczną ok. 17 kJ (tyle co 1 g węglowodanów), ale jego spalanie jest bardzo kosztowne biologicznie.'
+        feedback: '$1\text{ g}$ białka ma wartość energetyczną ok. $17\text{ kJ}$ (tyle co $1\text{ g}$ węglowodanów), ale jego spalanie jest bardzo kosztowne biologicznie.'
       - text: 'Ponieważ organizm nie ma osobnego magazynu zapasowego białek – spalanie białek oznacza rozkład własnych mięśni, enzymów i innych funkcjonalnych struktur ciała.'
         correct: true
       - text: 'Ponieważ białka mogą być spalane wyłącznie przez bakterie jelitowe, a nie przez komórki człowieka.'

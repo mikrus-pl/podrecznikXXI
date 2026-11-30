@@ -19,7 +19,7 @@ Władca roześmiał się, myśląc, że wystarczy worek zboża. Szybko okazało 
 
 Podobny szok daje prosty eksperyment myślowy ze zwykłą kartką papieru o grubości $0{,}1\text{ mm}$ ($10^{-7}\text{ km}$). Gdyby dało się ją składać na pół dowolnie wiele razy, grubość pliku podwajałaby się przy każdym zgięciu:
 
-- po $10$ złożeniach: $0{,}1 \cdot 2^{10}\text{ mm} = 102{,}4\text{ mm} \approx 10\text{ cm}$ (grubość grubej książki),
+- po $10$ złożeniach: $0{,}1 \cdot 2^{10}\text{ mm} = 102{,}4\text{ mm}$ (około $10\text{ cm}$ – grubość grubej książki),
 - po $20$ złożeniach: $0{,}1 \cdot 2^{20}\text{ mm} \approx 105\text{ m}$ (wysokość sporego wieżowca),
 - po $42$ złożeniach: $0{,}1 \cdot 2^{42}\text{ mm} \approx 440\,000\text{ km}$ – taki stos sięgnąłby **Księżyca**, który krąży średnio $384\,400\text{ km}$ od Ziemi!
 
@@ -44,11 +44,21 @@ Zobacz, jak dramatycznie rozjeżdżają się ich wartości, gdy $x$ rośnie:
 
 **Dlaczego funkcja wykładnicza w końcu wyprzedza każdą potęgę $x^2$, $x^3$, a nawet $x^{100}$?** Sprawdźmy, co dzieje się z wartością $f(x) = a^x$, gdy argument $x$ zwiększymy tylko o $1$:
 
-$$
-f(x + 1) = a^{x + 1} = a^x \cdot a = a \cdot f(x)
-$$
+```derivation
+title: 'Dlaczego zwiększenie x o 1 mnoży wartość funkcji przez a?'
+intro: 'Porównajmy wartość $f(x + 1)$ z wartością $f(x)$ dla funkcji wykładniczej $f(x) = a^x$.'
+steps:
+  - eq: 'f(x + 1) = a^{x + 1}'
+    op: 'Rozbijamy sumę w wykładniku z prawa $a^{m + n} = a^m \cdot a^n$'
+    why: 'Dodanie jedynki w wykładniku odpowiada pomnożeniu potęgi przez jeden dodatkowy czynnik $a^1 = a$.'
+  - eq: 'f(x + 1) = a^x \cdot a'
+    op: 'Zastępujemy $a^x$ przez $f(x)$'
+    why: 'Wyrażamy nową wartość bezpośrednio za pomocą wartości poprzedniej.'
+  - eq: 'f(x + 1) = a \cdot f(x)'
+result: 'Każdy krok w prawo o $1$ **mnoży** dotychczasową wartość funkcji przez stałą podstawę $a$.'
+```
 
-Każdy krok w prawo o $1$ **mnoży** dotychczasowy wynik przez stałą podstawę $a$. Im większy jest wynik dzisiaj, tym większy przyrost dostaje jutro! W funkcji $g(x) = x^2$ przy przejściu z $x = 10$ na $x = 11$ wynik rośnie ze $100$ do $121$ (o $21\%$), a z $x = 100$ na $x = 101$ już tylko o ok. $2\%$. Tymczasem w $f(x) = 2^x$ **każdy** kolejny krok w prawo zwiększa wynik dokładnie o $100\%$ – zawsze go podwaja!
+Im większy jest wynik dzisiaj, tym większy przyrost dostaje jutro! W funkcji $g(x) = x^2$ przy przejściu z $x = 10$ na $x = 11$ wynik rośnie ze $100$ do $121$ (o $21\%$), a z $x = 100$ na $x = 101$ już tylko o ok. $2\%$. Tymczasem w $f(x) = 2^x$ **każdy** kolejny krok w prawo zwiększa wynik dokładnie o $100\%$ – zawsze go podwaja!
 
 ```callout
 kind: definicja
@@ -73,7 +83,17 @@ Kształt wykresu funkcji $f(x) = a^x$ zależy wyłącznie od tego, czy podstawa 
 | $f(x) = 2^x$ | $\frac{1}{8}$ | $\frac{1}{4}$ | $\frac{1}{2}$ | $1$ | $2$ | $4$ | $8$ |
 | $g(x) = \left(\frac{1}{2}\right)^x$ | $8$ | $4$ | $2$ | $1$ | $\frac{1}{2}$ | $\frac{1}{4}$ | $\frac{1}{8}$ |
 
-Zauważ niesamowitą symetrię: ponieważ $\left(\frac{1}{2}\right)^x = (2^{-1})^x = 2^{-x}$, wykres funkcji $g(x) = \left(\frac{1}{2}\right)^x$ jest dokładnym **odbiciem lustrzanym** wykresu $f(x) = 2^x$ względem osi $OY$!
+Zauważ niesamowitą symetrię – ponieważ $\frac{1}{2} = 2^{-1}$, możemy zapisać:
+
+$$
+\left(\frac{1}{2}\right)^x = (2^{-1})^x
+$$
+
+$$
+\left(\frac{1}{2}\right)^x = 2^{-x}
+$$
+
+Oznacza to, że wykres funkcji $g(x) = \left(\frac{1}{2}\right)^x$ jest dokładnym **odbiciem lustrzanym** wykresu $f(x) = 2^x$ względem osi $OY$!
 
 ```text
      Wzrost wykładniczy (a > 1)               Zanik wykładniczy (0 < a < 1)
@@ -96,8 +116,8 @@ Zauważ niesamowitą symetrię: ponieważ $\left(\frac{1}{2}\right)^x = (2^{-1})
 
 Niezależnie od tego, czy wybierzesz $a = 2$, $a = 10$, czy $a = 0{,}01$, każdy wykres $f(x) = a^x$ ma trzy wspólne fundamenty:
 
-1. **Zawsze przechodzi przez punkt $(0, 1)$.** Skąd wiadomo, że $a^0 = 1$? Skoro przesunięcie o $1$ w prawo mnoży wynik przez $a$, to cofnięcie o $1$ w lewo **dzieli** wynik przez $a$. Cofając się z $x = 1$ do $x = 0$, dzielimy $a^1$ przez $a$ (co wolno zrobić, bo $a > 0$), czyli otrzymujemy $a^0 = \frac{a}{a} = 1$.
-2. **Przyjmuje wyłącznie wartości dodatnie: $Z_f = (0, +\infty)$.** Wielokrotne mnożenie lub dzielenie liczby dodatniej $a$ nigdy nie da zera ani liczby ujemnej! Dla $f(x) = 2^x$ i $x = -10$ dostajemy $2^{-10} = \frac{1}{1024} \approx 0{,}00098$ – liczba mikroskopijna, ale wciąż ściśle większa od zera. Dlatego wykres leży w całości **nad osią $OX$** i funkcja nie ma miejsc zerowych.
+1. **Zawsze przechodzi przez punkt $(0, 1)$.** Skąd wiadomo, że $a^0 = 1$? Skoro przesunięcie o $1$ w prawo mnoży wynik przez $a$, to cofnięcie o $1$ w lewo **dzieli** wynik przez $a$. Cofając się z $x = 1$ do $x = 0$, dzielimy $a^1$ przez $a$ (co wolno zrobić, bo $a > 0$), czyli dostajemy $\frac{a}{a} = 1$, a więc $a^0 = 1$.
+2. **Przyjmuje wyłącznie wartości dodatnie: $Z_f = (0, +\infty)$.** Wielokrotne mnożenie lub dzielenie liczby dodatniej $a$ nigdy nie da zera ani liczby ujemnej! Dla $f(x) = 2^x$ i $x = -10$ dostajemy $2^{-10} = \frac{1}{1024}$ (około $0{,}00098$) – liczbę mikroskopijną, ale wciąż ściśle większą od zera. Dlatego wykres leży w całości **nad osią $OX$** i funkcja nie ma miejsc zerowych.
 3. **Oś $OX$ (prosta $y = 0$) jest asymptotą poziomą.** Oznacza to, że jedno z ramion wykresu zbliża się do osi $OX$ dowolnie blisko, lecz nigdy jej nie dotyka ani nie przecina. Dla $a > 1$ wykres „przykleja się” do osi $OX$ po lewej stronie (gdy $x \to -\infty$), a dla $0 < a < 1$ – po prawej stronie (gdy $x \to +\infty$).
 
 | Własność | Przypadek $a > 1$ (np. $y = 2^x$) | Przypadek $0 < a < 1$ (np. $y = 0{,}5^x$) |
@@ -117,27 +137,34 @@ text: 'Skoro funkcja $f(x) = a^x$ jest ściśle rosnąca (dla $a > 1$) albo ści
 
 ## Proste równania wykładnicze krok po kroku
 
-Dzięki własności różnowartościowości potrafimy rozwiązywać równania, w których niewiadoma $x$ kryje się w wykładniku. Najważniejszy pomysł polega na tym, aby obie strony równania zapisać jako potęgi **tej samej podstawy**. Prześledźmy to na równaniu $4^{x - 1} = \frac{1}{8}$.
+Dzięki własności różnowartościowości potrafimy rozwiązywać równania, w których niewiadoma $x$ kryje się w wykładniku. Najważniejszy pomysł polega na tym, aby obie strony równania zapisać jako potęgi **tej samej podstawy**.
 
-```steps
-title: 'Rozwiązujemy równanie $4^{x - 1} = \frac{1}{8}$'
+```derivation
+title: 'Przykład – Rozwiązanie równania wykładniczego 4^(x - 1) = 1/8'
+intro: 'Rozwiążmy równanie $4^{x - 1} = \frac{1}{8}$, sprowadzając obie strony do wspólnej podstawy.'
 steps:
-  - icon: 🔍
-    title: Szukamy wspólnej podstawy
-    text: 'Liczby $4$ i $8$ są potęgami tej samej liczby $2$: mamy $4 = 2^2$ oraz $8 = 2^3$, więc $\frac{1}{8} = 2^{-3}$.'
-  - icon: 🔄
-    title: Przepisujemy obie strony przy podstawie $2$
-    text: 'Zastępujemy $4$ przez $2^2$, a $\frac{1}{8}$ przez $2^{-3}$: otrzymujemy $(2^2)^{x - 1} = 2^{-3}$.'
-  - icon: ⚙️
-    title: Upraszczamy potęgę potęgi
-    text: 'Korzystamy z prawa $(a^m)^n = a^{m \cdot n}$, pamiętając o nawiasie wokół całego wykładnika: $2^{2(x - 1)} = 2^{-3}$, czyli $2^{2x - 2} = 2^{-3}$.'
-  - icon: ⚖️
-    title: Porównujemy wykładniki
-    text: 'Ponieważ funkcja $f(x) = 2^x$ jest różnowartościowa, możemy opuścić jednakowe podstawy: $2x - 2 = -3$. Stąd $2x = -1$, czyli $x = -\frac{1}{2}$.'
-  - icon: ✅
-    title: Krótkie sprawdzenie
-    text: 'Podstawiamy $x = -\frac{1}{2}$ do lewej strony: $4^{-\frac{1}{2} - 1} = 4^{-\frac{3}{2}} = \frac{1}{(\sqrt{4})^3} = \frac{1}{2^3} = \frac{1}{8}$. Lewa strona równa się prawej!'
-done: Wspólna podstawa zamienia równanie wykładnicze w zwykłe równanie liniowe!
+  - label: 'Krok 1 – Wybór wspólnej podstawy'
+    text: 'Liczby $4$ i $8$ są potęgami dwójki: $4 = 2^2$ oraz $8 = 2^3$, skąd $\frac{1}{8} = 2^{-3}$.'
+    eq: '4^{x - 1} = \frac{1}{8}'
+    op: 'Zastępujemy $4$ przez $2^2$, a $\frac{1}{8}$ przez $2^{-3}$'
+    why: 'Zapisanie obu stron w tej samej podstawie $2$ umożliwi późniejsze porównanie wykładników.'
+  - label: 'Krok 2 – Uproszczenie wykładników'
+    eq: '(2^2)^{x - 1} = 2^{-3}'
+    op: 'Stosujemy prawo potęgi potęgi $(a^m)^n = a^{m \cdot n}$'
+    why: 'Mnożymy $2$ przez cały nawias $(x - 1)$ – pamiętamy, żeby pomnożyć oba składniki, otrzymując $2x - 2$.'
+  - eq: '2^{2x - 2} = 2^{-3}'
+    op: 'Opuszczamy jednakowe podstawy i porównujemy wykładniki'
+    why: 'Funkcja wykładnicza $f(x) = 2^x$ jest różnowartościowa, więc równość potęg o tej samej podstawie jest równoważna równości ich wykładników.'
+  - label: 'Krok 3 – Rozwiązanie równania liniowego'
+    eq: '2x - 2 = -3'
+    op: 'Dodajemy $2$ do obu stron równania'
+    why: 'Przenosimy wyraz wolny na prawą stronę, aby wyizolować $2x$.'
+  - eq: '2x = -1'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Wyznaczamy szukany argument $x$.'
+  - eq: 'x = -\frac{1}{2}'
+    note: 'Sprawdzenie dla lewej strony: dla $x = -\frac{1}{2}$ wykładnik wynosi $-\frac{3}{2}$, a skoro $\sqrt{4} = 2$, dostajemy $\frac{1}{2^3} = \frac{1}{8}$, czyli prawą stronę.'
+result: 'Jedynym rozwiązaniem równania jest $x = -\frac{1}{2}$ – wspólna podstawa zamienia równanie wykładnicze w zwykłe równanie liniowe!'
 ```
 
 ```callout
@@ -156,11 +183,24 @@ $$
 m(t) = m_0 \cdot \left(\frac{1}{2}\right)^{\frac{t}{T_{1/2}}}
 $$
 
-Jeśli próbka zawierała pierwotnie $80\text{ mg}$ izotopu, to po trzech okresach połowicznego rozpadu ($3 \cdot 5730 = 17\,190\text{ lat}$) zostanie:
-
-$$
-m = 80 \cdot \left(\frac{1}{2}\right)^3 = 80 \cdot \frac{1}{8} = 10\text{ mg}
-$$
+```derivation
+title: 'Przykład – Rozpad próbki 80 mg izotopu węgla ¹⁴C'
+intro: 'Obliczmy, ile izotopu pozostanie z próbki o masie początkowej $m_0 = 80\text{ mg}$ po czasie $t = 17\,190\text{ lat}$ (gdy $T_{1/2} = 5730\text{ lat}$).'
+steps:
+  - label: 'Krok 1 – Liczba okresów połowicznego rozpadu'
+    eq: '\frac{t}{T_{1/2}} = \frac{17\,190\text{ lat}}{5730\text{ lat}} = 3'
+    op: 'Podstawiamy $m_0 = 80\text{ mg}$ i wykładnik $3$ do wzoru na masę $m(t)$'
+    why: 'W ciągu $17\,190\text{ lat}$ upłyną dokładnie $3$ okresy połowicznego rozpadu ($T_{1/2}$), więc masa zmniejszy się o połowę trzykrotnie.'
+  - label: 'Krok 2 – Obliczenie pozostałej masy'
+    eq: 'm = 80\text{ mg} \cdot \left(\frac{1}{2}\right)^3'
+    op: 'Obliczamy trzecią potęgę ułamka $\frac{1}{2}$'
+    why: 'Podnosimy licznik i mianownik do sześcianu: $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$.'
+  - eq: 'm = 80\text{ mg} \cdot \frac{1}{8}'
+    op: 'Dzielimy $80$ przez $8$'
+    why: 'Po trzech okresach pozostaje jedna ósma początkowej masy próbki.'
+  - eq: 'm = 10\text{ mg}'
+result: 'Po $17\,190\text{ latach}$ w próbce pozostanie dokładnie **$10\text{ mg}$** izotopu $^{14}\text{C}$.'
+```
 
 2. **Stygnięcie gorącej kawy (prawo stygnięcia Newtona).** Różnica temperatur między filiżanką a powietrzem w pokoju maleje wykładniczo. Jeśli nadwyżka temperatury spada co $10\text{ minut}$ o $20\%$, oznacza to, że co $10\text{ minut}$ mnoży się przez $0{,}8$. Kawa stygnie najszybciej na samym początku, a potem powoli zbliża się do temperatury otoczenia – czyli nadwyżka temperatury ponad temperaturę pokoju dąży asymptotycznie do zera (im kawa jest bliżej temperatury pokoju, tym wolniej traci kolejne ułamki stopnia).
 
@@ -178,21 +218,73 @@ Spróbuj rozwiązać każde z poniższych zadań samodzielnie na kartce, zanim o
 title: 'Zadanie 1: Wyznaczanie wzoru z jednego punktu'
 prompt: 'Wykres funkcji wykładniczej $f(x) = a^x$ przechodzi przez punkt $P = \left(3, \frac{1}{27}\right)$. Wyznacz podstawę $a$, określ monotoniczność funkcji $f$ oraz oblicz $f(-2)$.'
 hint: 'Współrzędne punktu $P = (x, y)$ spełniają równanie $y = a^x$. Podstaw $x = 3$ oraz $y = \frac{1}{27}$.'
-answer: 'Podstawiamy współrzędne punktu $P$: $a^3 = \frac{1}{27}$. Ponieważ $\left(\frac{1}{3}\right)^3 = \frac{1}{27}$, otrzymujemy $a = \frac{1}{3}$. Spełniony jest warunek $0 < \frac{1}{3} < 1$, zatem funkcja $f(x) = \left(\frac{1}{3}\right)^x$ jest **malejąca** w całej dziedzinie $\mathbb{R}$. Na koniec obliczamy $f(-2) = \left(\frac{1}{3}\right)^{-2} = 3^2 = 9$.'
+steps:
+  - label: 'Krok 1 – Wyznaczenie podstawy a'
+    text: 'Podstawiamy współrzędne punktu $P = \left(3, \frac{1}{27}\right)$ do wzoru $y = a^x$ (dla $a > 0$, $a \neq 1$):'
+    eq: 'a^3 = \frac{1}{27}'
+    op: 'Zapisujemy prawą stronę jako trzecią potęgę ułamka'
+    why: 'Ponieważ $27 = 3^3$, ułamek $\frac{1}{27}$ jest równy sześcianowi liczby $\frac{1}{3}$.'
+  - eq: 'a^3 = \left(\frac{1}{3}\right)^3'
+    op: 'Wyciągamy pierwiastek trzeciego stopnia z obu stron'
+    why: 'Wykładnik $3$ jest nieparzysty, więc równanie ma dokładnie jedno rozwiązanie rzeczywiste.'
+  - eq: 'a = \frac{1}{3}'
+    note: 'Podstawa spełnia warunek $0 < \frac{1}{3} < 1$, zatem funkcja $f(x) = \left(\frac{1}{3}\right)^x$ jest **malejąca** w całej dziedzinie $\mathbb{R}$.'
+    op: 'Podstawiamy argument $x = -2$ do wyznaczonego wzoru funkcji'
+    why: 'Wyznaczamy szukaną wartość $f(-2)$.'
+  - label: 'Krok 2 – Obliczenie wartości f(-2)'
+    eq: 'f(-2) = \left(\frac{1}{3}\right)^{-2}'
+    op: 'Stosujemy definicję potęgi o wykładniku ujemnym $\left(\frac{1}{b}\right)^{-k} = b^k$'
+    why: 'Znak minus w wykładniku odwraca podstawę z $\frac{1}{3}$ na $3$.'
+  - eq: 'f(-2) = 3^2 = 9'
+result: 'Podstawa wynosi $a = \frac{1}{3}$, funkcja $f$ jest **malejąca** w $\mathbb{R}$, a $f(-2) = 9$.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Równanie z pierwiastkiem w podstawie'
 prompt: 'Rozwiąż równanie wykładnicze $9^x = 27 \cdot \sqrt{3}$.'
 hint: 'Zapisz liczby $9$, $27$ oraz $\sqrt{3}$ jako potęgi liczby $3$, a następnie dodaj wykładniki po prawej stronie.'
-answer: 'Sprowadzamy obie strony do podstawy $3$: mamy $9 = 3^2$, $27 = 3^3$ oraz $\sqrt{3} = 3^{\frac{1}{2}}$. Równanie przyjmuje postać $(3^2)^x = 3^3 \cdot 3^{\frac{1}{2}}$, czyli $3^{2x} = 3^{3 + \frac{1}{2}} = 3^{\frac{7}{2}}$. Z różnowartościowości funkcji wykładniczej porównujemy wykładniki: $2x = \frac{7}{2}$, skąd $x = \frac{7}{4} = 1{,}75$.'
+steps:
+  - label: 'Krok 1 – Sprowadzenie obu stron do podstawy 3'
+    text: 'Zapisujemy wszystkie czynniki jako potęgi trójki: $9 = 3^2$, $27 = 3^3$ oraz $\sqrt{3} = 3^{\frac{1}{2}}$.'
+    eq: '9^x = 27 \cdot \sqrt{3}'
+    op: 'Podstawiamy potęgi liczby $3$ do równania'
+    why: 'Wspólna podstawa $3$ pozwala użyć praw działań na potęgach i następnie porównać wykładniki.'
+  - eq: '(3^2)^x = 3^3 \cdot 3^{\frac{1}{2}}'
+    op: 'Po lewej mnożymy wykładniki, a po prawej je dodajemy'
+    why: 'Korzystamy z praw $(a^m)^n = a^{m \cdot n}$ oraz $a^m \cdot a^n = a^{m + n}$.'
+  - eq: '3^{2x} = 3^{3 + \frac{1}{2}}'
+    op: 'Obliczamy sumę w wykładniku prawej strony'
+    why: 'Sprowadzamy $3 + \frac{1}{2}$ do wspólnego mianownika: $\frac{6}{2} + \frac{1}{2} = \frac{7}{2}$.'
+  - eq: '3^{2x} = 3^{\frac{7}{2}}'
+    op: 'Opuszczamy jednakowe podstawy i porównujemy wykładniki'
+    why: 'Funkcja $f(x) = 3^x$ jest różnowartościowa, więc równe potęgi mają równe wykładniki.'
+  - label: 'Krok 2 – Rozwiązanie równania liniowego'
+    eq: '2x = \frac{7}{2}'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Podzielenie ułamka $\frac{7}{2}$ przez $2$ podwaja jego mianownik.'
+  - eq: 'x = \frac{7}{4} = 1{,}75'
+result: 'Rozwiązaniem równania jest $x = \frac{7}{4} = 1{,}75$.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Zanik leku w organizmie'
 prompt: 'Pacjent przyjął dawkę $400\text{ mg}$ pewnego leku. Czas połowicznego wydalania tego leku z organizmu wynosi $6\text{ godzin}$. Ile miligramów substancji czynnej pozostanie w organizmie dokładnie po jednej dobie ($24\text{ godziny}$)?'
 hint: 'Policz, ile pełnych okresów po $6\text{ godzin}$ mieści się w $24\text{ godzinach}$, a następnie użyj mnożnika $\frac{1}{2}$ w odpowiedniej potędze.'
-answer: 'W ciągu doby mija $\frac{24}{6} = 4$ okresy połowicznego zaniku. W każdym okresie ilość leku zmniejsza się dwukrotnie, więc po $24\text{ godzinach}$ pozostanie $m = 400 \cdot \left(\frac{1}{2}\right)^4 = 400 \cdot \frac{1}{16} = 25\text{ mg}$ leku.'
+steps:
+  - label: 'Krok 1 – Liczba okresów połowicznego zaniku'
+    text: 'Obliczamy, ile okresów po $T_{1/2} = 6\text{ h}$ mieści się w jednej dobie ($t = 24\text{ h}$):'
+    eq: 'k = \frac{24\text{ h}}{6\text{ h}} = 4'
+    op: 'Podstawiamy dawkę początkową $m_0 = 400\text{ mg}$ i wykładnik $k = 4$ do wzoru na zanik wykładniczy'
+    why: 'W każdym z $4$ okresów ilość leku maleje o połowę, czyli mnoży się przez $\frac{1}{2}$.'
+  - label: 'Krok 2 – Obliczenie pozostałej masy leku'
+    eq: 'm = 400\text{ mg} \cdot \left(\frac{1}{2}\right)^4'
+    op: 'Obliczamy czwartą potęgę ułamka $\frac{1}{2}$'
+    why: 'Ponieważ $2^4 = 16$, otrzymujemy $\left(\frac{1}{2}\right)^4 = \frac{1}{16}$.'
+  - eq: 'm = 400\text{ mg} \cdot \frac{1}{16}'
+    op: 'Dzielimy $400$ przez $16$'
+    why: 'Skracamy dwukrotnie przez $4$: $400 : 4 = 100$, a następnie $100 : 4 = 25$.'
+  - eq: 'm = 25\text{ mg}'
+result: 'Po jednej dobie w organizmie pozostanie dokładnie **$25\text{ mg}$** substancji czynnej.'
 ```
 
 ## Połącz wzór z własnością
@@ -237,12 +329,31 @@ questions:
       - text: '$x = -\frac{2}{3}$'
         correct: true
       - text: '$x = -\frac{3}{2}$'
-        feedback: 'Sprawdź wykładniki przy podstawie $2$: $8^x = (2^3)^x = 2^{3x}$, a $\frac{1}{4} = 2^{-2}$. Z równości $3x = -2$ dostajemy $x = -\frac{2}{3}$, nie $-\frac{3}{2}$.'
+        feedback: 'Przy podstawie $2$ mamy $8^x = 2^{3x}$ oraz $\frac{1}{4} = 2^{-2}$. Z równości $3x = -2$ dostajemy $x = -\frac{2}{3}$, nie $-\frac{3}{2}$.'
       - text: '$x = \frac{2}{3}$'
-        feedback: 'Dla dodatniego wykładnika $8^{\frac{2}{3}} = (\sqrt[3]{8})^2 = 4$, a po prawej stronie mamy odwrotność $\frac{1}{4}$, więc wykładnik musi być ujemny.'
+        feedback: 'Dla dodatniego wykładnika $\frac{2}{3}$ dostajemy $8^{\frac{2}{3}} = 4$, a po prawej stronie mamy odwrotność $\frac{1}{4}$, więc wykładnik musi być ujemny.'
       - text: 'równanie nie ma rozwiązań'
         feedback: 'Prawa strona $\frac{1}{4}$ jest dodatnia, więc równanie ma dokładnie jedno rozwiązanie.'
-    explanation: 'Sprowadzając obie strony do podstawy $2$, otrzymujemy $2^{3x} = 2^{-2}$, skąd $3x = -2$, czyli $x = -\frac{2}{3}$.'
+    explanation: |
+      Sprowadzamy obie strony równania do wspólnej podstawy $2$ (ponieważ $8 = 2^3$ oraz $\frac{1}{4} = 2^{-2}$):
+
+      $$
+      (2^3)^x = 2^{-2}
+      $$
+
+      $$
+      2^{3x} = 2^{-2}
+      $$
+
+      Z różnowartościowości funkcji wykładniczej porównujemy wykładniki:
+
+      $$
+      3x = -2
+      $$
+
+      $$
+      x = -\frac{2}{3}
+      $$
   - question: 'Liczba bakterii w hodowli podwaja się co $30\text{ minut}$. Na początku w próbce jest $500$ bakterii. Ile bakterii będzie po $2{,}5\text{ godziny}$?'
     options:
       - text: '$16\,000$'
@@ -253,7 +364,16 @@ questions:
         feedback: 'Bakterie podwajają się wykładniczo ($500 \cdot 2^5$), a nie rosną liniowo ($500 \cdot 5$).'
       - text: '$32\,000$'
         feedback: 'Wynik $32\,000 = 500 \cdot 2^6$ odpowiada $6$ okresom, czyli $3\text{ godzinom}$.'
-    explanation: 'Czas $2{,}5\text{ h} = 150\text{ min}$ to dokładnie $5$ okresów podwajania. Stąd liczba bakterii wynosi $500 \cdot 2^5 = 500 \cdot 32 = 16\,000$.'
+    explanation: |
+      Czas $2{,}5\text{ h}$ to $150\text{ minut}$, czyli dokładnie $5$ okresów podwajania po $30\text{ minut}$:
+
+      $$
+      N = 500 \cdot 2^5
+      $$
+
+      $$
+      N = 500 \cdot 32 = 16\,000
+      $$
 ```
 
 ## Podsumowanie

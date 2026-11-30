@@ -137,118 +137,150 @@ Rozwiąż każde zadanie najpierw na kartce. Zadbaj o rysunek pomocniczy i wyra�
 title: 'Zadanie 1: Trygonometria kąta rozwartego'
 prompt: 'Kąt $\alpha$ jest rozwarty ($90^\circ < \alpha < 180^\circ$) i spełnia warunek $\sin\alpha = \frac{5}{13}$. Oblicz dokładne wartości $\cos\alpha$ oraz $\operatorname{tg}\alpha$.'
 hint: 'Użyj jedynki trygonometrycznej $\sin^2\alpha + \cos^2\alpha = 1$, wybierz ujemny znak dla cosinusa w II ćwiartce, a następnie oblicz $\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$.'
-answer: |
-  **Krok 1 – Obliczenie $\cos^2\alpha$ z jedynki trygonometrycznej:**
-  - $\sin^2\alpha + \cos^2\alpha = 1$
-  - $\left(\frac{5}{13}\right)^2 + \cos^2\alpha = 1$
-  - $\frac{25}{169} + \cos^2\alpha = 1$
-  - $\cos^2\alpha = 1 - \frac{25}{169} = \frac{144}{169}$.
-
-  **Krok 2 – Dobór znaku cosinusa (II ćwiartka):**
-  Ponieważ $90^\circ < \alpha < 180^\circ$, kąt leży w II ćwiartce, w której $\cos\alpha < 0$. Zatem:
-  $\cos\alpha = -\sqrt{\frac{144}{169}} = -\frac{12}{13}$.
-
-  **Krok 3 – Obliczenie tangensa:**
-  $\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha} = \frac{\frac{5}{13}}{-\frac{12}{13}} = \frac{5}{13} \cdot \left(-\frac{13}{12}\right) = -\frac{5}{12}$.
-
-  **Odpowiedź:** $\cos\alpha = -\frac{12}{13}$ oraz $\operatorname{tg}\alpha = -\frac{5}{12}$.
+steps:
+  - label: 'Krok 1 – Wyznaczenie cos²α z jedynki trygonometrycznej'
+    eq: '\sin^2\alpha + \cos^2\alpha = 1'
+    op: 'Podstawiamy $\sin\alpha = \frac{5}{13}$'
+    why: 'Jedynka trygonometryczna pozwala wyznaczyć dokładny cosinus bez przybliżania miary kąta.'
+  - eq: '\left(\frac{5}{13}\right)^2 + \cos^2\alpha = 1'
+    op: 'Podnosimy ułamek do kwadratu'
+    why: 'Otrzymujemy $\frac{5^2}{13^2} = \frac{25}{169}$.'
+  - eq: '\frac{25}{169} + \cos^2\alpha = 1'
+    op: 'Odejmujemy $\frac{25}{169}$ od obu stron'
+    why: 'Zapisujemy $1 = \frac{169}{169}$, aby odjąć ułamki o wspólnym mianowniku.'
+  - eq: '\cos^2\alpha = 1 - \frac{25}{169} = \frac{144}{169}'
+    op: 'Wyciągamy pierwiastek i wybieramy znak ujemny (II ćwiartka)'
+    why: 'Kąt $\alpha$ jest rozwarty ($90^\circ < \alpha < 180^\circ$), czyli leży w II ćwiartce, gdzie współrzędna $x < 0$, więc $\cos\alpha < 0$.'
+  - label: 'Krok 2 – Dobór znaku cosinusa'
+    eq: '\cos\alpha = -\sqrt{\frac{144}{169}} = -\frac{12}{13}'
+    op: 'Obliczamy tangens z ilorazu $\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$'
+    why: 'Mamy już dokładne wartości obu funkcji.'
+  - label: 'Krok 3 – Obliczenie tangensa'
+    eq: '\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha} = \frac{\frac{5}{13}}{-\frac{12}{13}}'
+    op: 'Zamieniamy dzielenie ułamków na mnożenie przez odwrotność i skracamy $13$'
+    why: 'Mianowniki $13$ się skracają, a wynik jest ujemny zgodnie ze znakiem tangensa w II ćwiartce.'
+  - eq: '\operatorname{tg}\alpha = \frac{5}{13} \cdot \left(-\frac{13}{12}\right) = -\frac{5}{12}'
+result: '$\cos\alpha = -\frac{12}{13}$ oraz $\operatorname{tg}\alpha = -\frac{5}{12}$.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Prosta prostopadła i sprawdzenie przynależności punktu'
 prompt: 'Wyznacz równanie prostej $k$ prostopadłej do prostej $l\colon y = -\frac{2}{3}x + 5$ i przechodzącej przez punkt $P = (4, -1)$. Następnie sprawdź rachunkowo, czy punkt $Q = (8, 5)$ należy do prostej $k$.'
 hint: 'Wyznacz współczynnik $a_k$ z warunku $a_l \cdot a_k = -1$, wstaw współrzędne punktu $P$, aby wyliczyć $b$, a na końcu podstaw $x = 8$ do gotowego wzoru prostej $k$.'
-answer: |
-  **Krok 1 – Współczynnik kierunkowy prostej prostopadłej:**
-  Dla prostej $l$ mamy $a_l = -\frac{2}{3}$. Z warunku prostopadłości $a_l \cdot a_k = -1$:
-  $-\frac{2}{3} \cdot a_k = -1 \implies a_k = \frac{3}{2}$.
-  Równanie prostej $k$ ma więc postać $y = \frac{3}{2}x + b$.
-
-  **Krok 2 – Wyznaczenie wyrazu wolnego $b$:**
-  Punkt $P = (4, -1)$ leży na prostej $k$, więc jego współrzędne spełniają jej równanie:
-  $-1 = \frac{3}{2} \cdot 4 + b \implies -1 = 6 + b \implies b = -7$.
-  Zatem równanie prostej $k$ to $y = \frac{3}{2}x - 7$.
-
-  **Krok 3 – Sprawdzenie punktu $Q = (8, 5)$:**
-  Podstawiamy $x = 8$ do równania prostej $k$:
-  $y = \frac{3}{2} \cdot 8 - 7 = 12 - 7 = 5$.
-  Otrzymana wartość $y = 5$ zgadza się z drugą współrzędną punktu $Q$, więc punkt $Q$ należy do prostej $k$.
-
-  *(Uwaga uzupełniająca: gdyby prosta $l$ była pionowa, np. $l\colon x = 4$, to prosta prostopadła przechodząca przez $P = (4, -1)$ byłaby pozioma i miałaby równanie $y = -1$.)*
-
-  **Odpowiedź:** $k\colon y = \frac{3}{2}x - 7$; tak, punkt $Q = (8, 5)$ należy do prostej $k$.
+steps:
+  - label: 'Krok 1 – Współczynnik kierunkowy prostej prostopadłej'
+    text: 'Dla prostej $l$ mamy $a_l = -\frac{2}{3}$. Zapisujemy warunek prostopadłości prostych ukośnych:'
+    eq: 'a_l \cdot a_k = -1'
+    op: 'Podstawiamy $a_l = -\frac{2}{3}$'
+    why: 'Żadna z prostych nie jest pionowa ani pozioma, więc stosujemy warunek $a_l \cdot a_k = -1$.'
+  - eq: '-\frac{2}{3} \cdot a_k = -1'
+    op: 'Mnożymy obie strony przez $-\frac{3}{2}$'
+    why: 'Odwracamy ułamek i zmieniamy znak, aby wyznaczyć $a_k$.'
+  - eq: 'a_k = \frac{3}{2}'
+    note: 'Równanie prostej $k$ ma więc postać $y = \frac{3}{2}x + b$.'
+    op: 'Podstawiamy współrzędne punktu $P = (4, -1)$ do równania prostej $k$'
+    why: 'Punkt $P$ leży na prostej $k$, więc po wstawieniu $x = 4$ i $y = -1$ równanie musi być spełnione.'
+  - label: 'Krok 2 – Wyznaczenie wyrazu wolnego b'
+    eq: '-1 = \frac{3}{2} \cdot 4 + b'
+    op: 'Obliczamy iloczyn $\frac{3}{2} \cdot 4 = 6$'
+    why: 'Skracamy $4$ z $2$ i mnożymy $3 \cdot 2$.'
+  - eq: '-1 = 6 + b'
+    op: 'Odejmujemy $6$ od obu stron'
+    why: 'Izolujemy wyraz wolny $b$.'
+  - eq: 'b = -7'
+    note: 'Otrzymujemy równanie prostej $k\colon y = \frac{3}{2}x - 7$.'
+    op: 'Sprawdzamy punkt $Q = (8, 5)$, wstawiając $x = 8$'
+    why: 'Punkt należy do prostej wtedy i tylko wtedy, gdy obliczona wartość $y$ zgadza się z drugą współrzędną punktu.'
+  - label: 'Krok 3 – Sprawdzenie przynależności punktu Q'
+    eq: 'y = \frac{3}{2} \cdot 8 - 7 = 12 - 7 = 5'
+    note: 'Uwaga uzupełniająca: gdyby prosta $l$ była pionowa (np. $l\colon x = 4$), to prosta prostopadła przechodząca przez $P = (4, -1)$ byłaby pozioma i miałaby równanie $y = -1$.'
+result: 'Równanie prostej to $k\colon y = \frac{3}{2}x - 7$; ponieważ otrzymano $y = 5$, punkt $Q = (8, 5)$ należy do prostej $k$.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Ostrosłup prawidłowy czworokątny – wybór trójkąta prostokątnego'
 prompt: 'W ostrosłupie prawidłowym czworokątnym krawędź podstawy ma długość $a = 12\text{ cm}$, a ściana boczna jest nachylona do płaszczyzny podstawy pod kątem $60^\circ$. Oblicz objętość $V$ oraz pole powierzchni całkowitej $P_c$ tego ostrosłupa.'
 hint: 'Uwaga na wybór trójkąta! Kąt dotyczy **ściany bocznej** (nie krawędzi bocznej), więc poziomą przyprostokątną jest połowa boku podstawy $\frac{a}{2} = 6\text{ cm}$, a przeciwprostokątną wysokość ściany bocznej $h_b$.'
-answer: |
-  **Krok 1 – Wybór trójkąta prostokątnego:**
-  Podstawą jest kwadrat o boku $a = 12\text{ cm}$, więc $P_p = a^2 = 12^2 = 144\text{ cm}^2$.
-  Kąt $60^\circ$ między ścianą boczną a podstawą leży w trójkącie prostokątnym o:
-  - przyprostokątnej w podstawie równej połowie boku kwadratu: $\frac{a}{2} = 6\text{ cm}$,
-  - pionowej przyprostokątnej równej wysokości ostrosłupa $H$,
-  - przeciwprostokątnej równej wysokości ściany bocznej $h_b$.
-
-  **Krok 2 – Obliczenie $H$ oraz $h_b$ z trygonometrii:**
-  $\operatorname{tg} 60^\circ = \frac{H}{6} \implies \sqrt{3} = \frac{H}{6} \implies H = 6\sqrt{3}\text{ cm}$.
-  $\cos 60^\circ = \frac{6}{h_b} \implies \frac{1}{2} = \frac{6}{h_b} \implies h_b = 12\text{ cm}$.
-  *(Szybkie sprawdzenie z Pitagorasa: $6^2 + (6\sqrt{3})^2 = 36 + 108 = 144 = 12^2$ – idealnie!)*
-
-  **Krok 3 – Objętość $V$:**
-  $V = \frac{1}{3} P_p \cdot H = \frac{1}{3} \cdot 144 \cdot 6\sqrt{3} = 48 \cdot 6\sqrt{3} = 288\sqrt{3}\text{ cm}^3$.
-
-  **Krok 4 – Pole powierzchni całkowitej $P_c$:**
-  Powierzchnię boczną tworzą $4$ jednakowe trójkąty równoramienne o podstawie $a = 12\text{ cm}$ i wysokości $h_b = 12\text{ cm}$:
-  $P_b = 4 \cdot \frac{1}{2} \cdot 12 \cdot 12 = 288\text{ cm}^2$.
-  $P_c = P_p + P_b = 144 + 288 = 432\text{ cm}^2$.
-
-  **Odpowiedź:** $V = 288\sqrt{3}\text{ cm}^3$ oraz $P_c = 432\text{ cm}^2$.
+steps:
+  - label: 'Krok 1 – Pole podstawy i wybór trójkąta prostokątnego'
+    text: 'Podstawą jest kwadrat o boku $a = 12\text{ cm}$. Kąt $60^\circ$ między ścianą boczną a podstawą leży w trójkącie o przyprostokątnych $\frac{a}{2} = 6\text{ cm}$ oraz $H$ i przeciwprostokątnej $h_b$:'
+    eq: 'P_p = a^2 = 12^2 = 144\text{ cm}^2'
+    op: 'Wyznaczamy wysokość bryły $H$ z funkcji $\operatorname{tg} 60^\circ$'
+    why: 'Tangens łączy znaną przyprostokątną w podstawie ($\frac{a}{2} = 6\text{ cm}$) z szukaną wysokością $H$.'
+  - label: 'Krok 2 – Wysokość ostrosłupa H'
+    eq: '\operatorname{tg} 60^\circ = \frac{H}{6}'
+    op: 'Podstawiamy $\operatorname{tg} 60^\circ = \sqrt{3}$'
+    why: 'Wstawiamy dokładną wartość tangensa kąta $60^\circ$.'
+  - eq: '\sqrt{3} = \frac{H}{6}'
+    op: 'Mnożymy obie strony przez $6$'
+    why: 'Izolujemy wysokość $H$.'
+  - eq: 'H = 6\sqrt{3}\text{ cm}'
+    op: 'Wyznaczamy wysokość ściany bocznej $h_b$ z $\cos 60^\circ$'
+    why: 'Do pola bocznego potrzebujemy przeciwprostokątnej $h_b$, a cosinus łączy ją z przyprostokątną $6\text{ cm}$.'
+  - label: 'Krok 3 – Wysokość ściany bocznej hb'
+    eq: '\cos 60^\circ = \frac{6}{h_b}'
+    op: 'Podstawiamy $\cos 60^\circ = \frac{1}{2}$'
+    why: 'Połowa wysokości $h_b$ wynosi $6\text{ cm}$, więc cała wysokość jest dwa razy większa.'
+  - eq: '\frac{1}{2} = \frac{6}{h_b}'
+    op: 'Mnożymy na krzyż'
+    why: 'Wyznaczamy $h_b$.'
+  - eq: 'h_b = 12\text{ cm}'
+    note: 'Szybkie sprawdzenie z Pitagorasa: $6^2 + (6\sqrt{3})^2 = 36 + 108 = 144$, czyli dokładnie $12^2$.'
+    op: 'Obliczamy objętość ostrosłupa $V = \frac{1}{3} P_p \cdot H$'
+    why: 'Pamiętamy o czynniku $\frac{1}{3}$; skracamy $144$ z $3$ do $48$.'
+  - label: 'Krok 4 – Objętość oraz pole powierzchni całkowitej'
+    eq: 'V = \frac{1}{3} \cdot 144 \cdot 6\sqrt{3} = 48 \cdot 6\sqrt{3} = 288\sqrt{3}\text{ cm}^3'
+    op: 'Obliczamy pole boczne ($4$ jednakowe trójkąty równoramienne)'
+    why: 'Każda z $4$ ścian bocznych ma podstawę $a = 12\text{ cm}$ i wysokość $h_b = 12\text{ cm}$.'
+  - eq: 'P_b = 4 \cdot \frac{1}{2} \cdot 12 \cdot 12 = 288\text{ cm}^2'
+    op: 'Dodajemy pole podstawy i pole boczne ($P_c = P_p + P_b$)'
+    why: 'Ostrosłup ma tylko jedną podstawę.'
+  - eq: 'P_c = 144 + 288 = 432\text{ cm}^2'
+result: 'Objętość wynosi $V = 288\sqrt{3}\text{ cm}^3$, a pole powierzchni całkowitej $P_c = 432\text{ cm}^2$.'
 ```
 
 ```reveal
 title: 'Zadanie 4: Bryły podobne i prawa skali k, k², k³'
 prompt: 'Dwa stożki są podobne. Pole powierzchni całkowitej większego stożka jest równe $360\text{ cm}^2$, a mniejszego wynosi $40\text{ cm}^2$. Objętość mniejszego stożka jest równa $50\text{ cm}^3$. Oblicz skalę podobieństwa $k$ większego stożka do mniejszego oraz objętość większego stożka.'
 hint: 'Stosunek pól powierzchni brył podobnych to $k^2$, a stosunek ich objętości to $k^3$. Najpierw wyciągnij pierwiastek ze stosunku pól, żeby znaleźć $k$!'
-answer: |
-  **Krok 1 – Wyznaczenie skali podobieństwa $k$ ze stosunku pól:**
-  Pola figur i brył podobnych zmieniają się jak kwadrat skali podobieństwa:
-  $k^2 = \frac{P_2}{P_1} = \frac{360}{40} = 9$.
-  Ponieważ skala podobieństwa jest liczbą dodatnią ($k > 0$), otrzymujemy $k = \sqrt{9} = 3$.
-
-  **Krok 2 – Obliczenie objętości większego stożka:**
-  Objętości brył podobnych zmieniają się jak sześcian skali podobieństwa ($k^3$):
-  $\frac{V_2}{V_1} = k^3 = 3^3 = 27$.
-  Stąd:
-  $V_2 = 27 \cdot V_1 = 27 \cdot 50 = 1\,350\text{ cm}^3$.
-
-  *(Uwaga: nie trzeba było w ogóle znać promienia ani wysokości żadnego ze stożków – prawa skali działają dla wszystkich brył podobnych bez wyjątku!)*
-
-  **Odpowiedź:** Skala podobieństwa wynosi $k = 3$, a objętość większego stożka to $1\,350\text{ cm}^3$.
+steps:
+  - label: 'Krok 1 – Skala podobieństwa k ze stosunku pól'
+    text: 'Pola powierzchni brył podobnych zmieniają się jak kwadrat skali podobieństwa ($k^2$):'
+    eq: 'k^2 = \frac{P_2}{P_1} = \frac{360}{40} = 9'
+    op: 'Wyciągamy pierwiastek kwadratowy (bo $k > 0$)'
+    why: 'Skala podobieństwa jest zawsze liczbą dodatnią.'
+  - eq: 'k = \sqrt{9} = 3'
+    op: 'Podnosimy skalę $k$ do trzeciej potęgi dla stosunku objętości'
+    why: 'Objętość jest trójwymiarowa, więc dla brył podobnych stosunek objętości wynosi $k^3$.'
+  - label: 'Krok 2 – Stosunek objętości i objętość większego stożka'
+    eq: '\frac{V_2}{V_1} = k^3 = 3^3 = 27'
+    op: 'Mnożymy objętość mniejszego stożka $V_1 = 50\text{ cm}^3$ przez $27$'
+    why: 'Nie trzeba znać promienia ani wysokości żadnego ze stożków – prawa skali działają dla wszystkich brył podobnych.'
+  - eq: 'V_2 = 27 \cdot 50 = 1\,350\text{ cm}^3'
+result: 'Skala podobieństwa wynosi $k = 3$, a objętość większego stożka to $1\,350\text{ cm}^3$.'
 ```
 
 ```reveal
 title: 'Zadanie 5: Prawdopodobieństwo klasyczne i zdarzenie przeciwne'
 prompt: 'Rzucamy dwukrotnie symetryczną sześcienną kostką do gry. Oblicz prawdopodobieństwo zdarzenia $A$ polegającego na tym, że **co najmniej raz** wypadnie szóstka.'
 hint: 'Słowa „co najmniej raz” to sygnał dla zdarzenia przeciwnego $A''$: ani razu nie wypadnie szóstka (w obu rzutach wypadnie wynik od $1$ do $5$).'
-answer: |
-  **Krok 1 – Liczba wszystkich zdarzeń elementarnych $\lvert \Omega \rvert$:**
-  Każdy wynik zapisujemy jako uporządkowaną parę $(a, b)$, gdzie $a, b \in \{1, 2, 3, 4, 5, 6\}$.
-  Z reguły mnożenia: $\lvert \Omega \rvert = 6 \cdot 6 = 36$.
-
-  **Krok 2 – Zdarzenie przeciwne $A'$:**
-  Zdarzenie przeciwne do „co najmniej raz wypadnie $6$” to „ani w pierwszym, ani w drugim rzucie nie wypadnie $6$”.
-  W pierwszym rzucie mamy $5$ możliwości ($\{1, 2, 3, 4, 5\}$), w drugim także $5$ możliwości:
-  $\lvert A' \rvert = 5 \cdot 5 = 25$.
-  Stąd $P(A') = \frac{25}{36}$.
-
-  **Krok 3 – Obliczenie $P(A)$:**
-  $P(A) = 1 - P(A') = 1 - \frac{25}{36} = \frac{11}{36}$.
-
-  *(Dlaczego to bezpieczniejsze niż liczenie wprost? Wiele osób dodaje $6$ par z szóstką na pierwszym miejscu i $6$ par z szóstką na drugim miejscu, dostając błędnie $12$, bo liczy parę $(6, 6)$ dwa razy! Metoda zdarzenia przeciwnego eliminuje ten błąd z automatu.)*
-
-  **Odpowiedź:** $P(A) = \frac{11}{36}$.
+steps:
+  - label: 'Krok 1 – Liczba wszystkich zdarzeń elementarnych'
+    text: 'Każdy wynik to uporządkowana para $(a, b)$, gdzie $a, b \in \{1, 2, 3, 4, 5, 6\}$:'
+    eq: '\lvert \Omega \rvert = 6 \cdot 6 = 36'
+    op: 'Przechodzimy do zdarzenia przeciwnego $A''$: w żadnym rzucie nie wypadnie $6$'
+    why: 'Metoda zdarzenia przeciwnego eliminuje najczęstszy błąd podwójnego zliczenia pary $(6, 6)$ przy liczeniu wprost ($6 + 6 = 12$ zamiast $11$).'
+  - label: 'Krok 2 – Liczba i szansa wyników w zdarzeniu przeciwnym'
+    text: 'W każdym z dwóch rzutów mamy $5$ dozwolonych wyników ($\{1, 2, 3, 4, 5\}$):'
+    eq: '\lvert A'' \rvert = 5 \cdot 5 = 25'
+    op: 'Obliczamy prawdopodobieństwo $P(A'')$'
+    why: 'Dzielimy liczbę par bez szóstki przez wszystkie $36$ równoprawnych par.'
+  - eq: 'P(A'') = \frac{25}{36}'
+    op: 'Odejmujemy $P(A'')$ od $1$'
+    why: 'Zdarzenia $A$ i $A''$ są rozłączne i dopełniają się do całej przestrzeni $\Omega$.'
+  - label: 'Krok 3 – Prawdopodobieństwo zdarzenia A'
+    eq: 'P(A) = 1 - \frac{25}{36} = \frac{11}{36}'
+result: 'Szukane prawdopodobieństwo wynosi $P(A) = \frac{11}{36}$.'
 ```
 
 ## Fiszki: kluczowe wzory i ich prawdziwy sens
@@ -277,12 +309,29 @@ questions:
       - text: '$-\frac{4}{5}$'
         feedback: 'W II ćwiartce cosinus jest ujemny, ale sinus jest zawsze **dodatni** (bo punkt na ramieniu kąta leży nad osią $OX$, więc $y > 0$).'
       - text: '$\frac{2}{5}$'
-        feedback: 'Korzystamy z kwadratów: $\sin^2\alpha = 1 - \left(-\frac{3}{5}\right)^2 = 1 - \frac{9}{25} = \frac{16}{25}$, skąd $\sin\alpha = \frac{4}{5}$.'
+        feedback: 'Z jedynki trygonometrycznej dostajemy $\sin^2\alpha = 1 - \frac{9}{25} = \frac{16}{25}$, skąd $\sin\alpha = \frac{4}{5}$.'
       - text: '$\frac{4}{5}$'
         correct: true
       - text: '$\frac{16}{25}$'
         feedback: 'Liczba $\frac{16}{25}$ to $\sin^2\alpha$ – trzeba jeszcze wyciągnąć pierwiastek kwadratowy.'
-    explanation: 'Z jedynki trygonometrycznej $\sin^2\alpha = 1 - \frac{9}{25} = \frac{16}{25}$. Dla kąta rozwartego (II ćwiartka) $\sin\alpha > 0$, więc $\sin\alpha = \frac{4}{5}$.'
+    explanation: |
+      Z jedynki trygonometrycznej $\sin^2\alpha + \cos^2\alpha = 1$ wyznaczamy $\sin^2\alpha$:
+
+      $$
+      \sin^2\alpha = 1 - \left(-\frac{3}{5}\right)^2 = 1 - \frac{9}{25}
+      $$
+
+      Po odjęciu ułamków otrzymujemy:
+
+      $$
+      \sin^2\alpha = \frac{16}{25}
+      $$
+
+      Dla kąta rozwartego (II ćwiartka) zachodzi $\sin\alpha > 0$, więc:
+
+      $$
+      \sin\alpha = \frac{4}{5}
+      $$
   - question: 'Która z poniższych prostych jest prostopadła do prostej $x = 5$ i przechodzi przez punkt $P = (2, -3)$?'
     options:
       - text: '$x = 2$'
@@ -299,7 +348,7 @@ questions:
       - text: 'Zarówno pole powierzchni, jak i objętość wzrosły $2$ razy.'
         feedback: 'Skala $k = 2$ dotyczy wyłącznie długości. Pole jest dwuwymiarowe ($k^2 = 4$), a objętość trójwymiarowa ($k^3 = 8$).'
       - text: 'Pole powierzchni wzrosło $4$ razy, a objętość $6$ razy.'
-        feedback: 'Objętość mnoży się przez $k^3 = 2^3 = 2 \cdot 2 \cdot 2 = 8$, a nie przez $2 \cdot 3 = 6$.'
+        feedback: 'Objętość mnoży się przez $k^3 = 2^3 = 8$, a nie przez $2 \cdot 3 = 6$.'
       - text: 'Pole powierzchni wzrosło $8$ razy, a objętość $16$ razy.'
         feedback: 'Dla skali $k = 2$ mamy $k^2 = 4$ dla pola i $k^3 = 8$ dla objętości.'
       - text: 'Pole powierzchni wzrosło $4$ razy, a objętość $8$ razy.'
@@ -315,7 +364,24 @@ questions:
         feedback: '$\frac{9}{64}$ to szansa, że **obie** kule będą białe, a pytamy o sytuację „co najmniej jedna biała” (czyli biało-biała, biało-czarna lub czarno-biała).'
       - text: '$\frac{3}{8}$'
         feedback: '$\frac{3}{8}$ to szansa wylosowania kuli białej w jednym losowaniu, a losujemy dwukrotnie.'
-    explanation: 'Wszystkich wyników jest $\lvert \Omega \rvert = 8 \cdot 8 = 64$. Zdarzenie przeciwne $A''$ (obie kule czarne) ma $\lvert A'' \rvert = 5 \cdot 5 = 25$ wyników. Zatem $P(A) = 1 - \frac{25}{64} = \frac{39}{64}$.'
+    explanation: |
+      Wszystkich wyników losowania ze zwracaniem jest:
+
+      $$
+      \lvert \Omega \rvert = 8 \cdot 8 = 64
+      $$
+
+      Zdarzenie przeciwne $A'$ oznacza, że obie wylosowane kule są czarne:
+
+      $$
+      \lvert A' \rvert = 5 \cdot 5 = 25
+      $$
+
+      Stąd prawdopodobieństwo zdarzenia $A$ wynosi:
+
+      $$
+      P(A) = 1 - \frac{25}{64} = \frac{39}{64}
+      $$
 ```
 
 ## Podsumowanie

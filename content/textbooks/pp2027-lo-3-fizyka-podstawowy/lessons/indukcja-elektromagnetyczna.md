@@ -199,34 +199,62 @@ Magnes jest jednocześnie wypychany od dołu i trzymany od góry! Siła hamując
 
 ## Przykład rozwiązany krok po kroku
 
-**Zadanie:** Przez płaską zwojnicę o $N = 200$ zwojach i polu powierzchni przekroju $S = 20\text{ cm}^2$ przechodzi jednorodne pole magnetyczne prostopadłe do płaszczyzny zwojów ($\alpha = 0^\circ$). Indukcja pola magnetycznego rośnie jednostajnie od $B_1 = 0{,}1\text{ T}$ do $B_2 = 0{,}6\text{ T}$ w czasie $\Delta t = 0{,}05\text{ s}$. Oblicz wartość indukowanego napięcia $U_{\text{ind}}$ na końcach zwojnicy.
-
-**Rozwiązanie:**
-
-1. **Wypisz dane i zamień jednostki na układ SI** (tu bardzo często gubi się potęgi dziesięciu przy $\text{cm}^2$!):
-   - $N = 200$,
-   - $S = 20\text{ cm}^2 = 20 \cdot 10^{-4}\text{ m}^2 = 0{,}002\text{ m}^2$ (bo $1\text{ m}^2 = 100\text{ cm} \cdot 100\text{ cm} = 10\,000\text{ cm}^2$),
-   - $\Delta B = B_2 - B_1 = 0{,}6\text{ T} - 0{,}1\text{ T} = 0{,}5\text{ T}$,
-   - $\Delta t = 0{,}05\text{ s}$, $\cos 0^\circ = 1$.
-
-2. **Oblicz zmianę strumienia magnetycznego $\Delta \Phi$:**
-
-$$
-\Delta \Phi = \Delta B \cdot S \cdot \cos 0^\circ = 0{,}5\text{ T} \cdot 0{,}002\text{ m}^2 \cdot 1 = 0{,}001\text{ Wb}
-$$
-
-3. **Zastosuj prawo Faradaya:**
-
-$$
-\lvert U_{\text{ind}} \rvert = N \cdot \frac{\lvert \Delta \Phi \rvert}{\Delta t} = 200 \cdot \frac{0{,}001\text{ Wb}}{0{,}05\text{ s}} = \frac{0{,}2}{0{,}05}\text{ V} = 4\text{ V}
-$$
-
-**Odpowiedź:** Na końcach zwojnicy wyindukuje się napięcie o wartości $4\text{ V}$.
+```derivation
+title: 'Przykład – Obliczanie napięcia indukcyjnego w zwojnicy'
+intro: 'Przez płaską zwojnicę o $N = 200$ zwojach i polu powierzchni przekroju $S = 20\text{ cm}^2$ przechodzi jednorodne pole magnetyczne prostopadłe do płaszczyzny zwojów ($\alpha = 0^\circ$). Indukcja pola magnetycznego rośnie jednostajnie od $B_1 = 0{,}1\text{ T}$ do $B_2 = 0{,}6\text{ T}$ w czasie $\Delta t = 0{,}05\text{ s}$. Oblicz wartość indukowanego napięcia $U_{\text{ind}}$ na końcach zwojnicy.'
+steps:
+  - label: 'Krok 1 – Zamiana pola powierzchni na układ SI'
+    text: 'Pole powierzchni podano w centymetrach kwadratowych ($S = 20\text{ cm}^2$). Przeliczamy je na metry kwadratowe, pamiętając, że $1\text{ cm}^2 = 10^{-4}\text{ m}^2$:'
+    eq: 'S = 20 \cdot 10^{-4}\text{ m}^2'
+    op: 'Zapisujemy pole powierzchni w postaci dziesiętnej'
+    why: 'Symbol $S$ pochodzi od ang. *surface area*. Ponieważ $1\text{ Wb} = 1\text{ T} \cdot \text{m}^2$, brak zamiany $\text{cm}^2$ na $\text{m}^2$ zawyżyłby wynik aż $10\,000$ razy.'
+  - eq: 'S = 0{,}002\text{ m}^2'
+    note: 'Pozostałe dane są już w układzie SI: $N = 200$, $\Delta t = 0{,}05\text{ s}$ oraz $\cos 0^\circ = 1$.'
+    op: 'Obliczamy przyrost indukcji magnetycznej $\Delta B = B_2 - B_1$'
+    why: 'Pole powierzchni $S$ i kąt $\alpha = 0^\circ$ pozostają stałe, więc zmiana strumienia wynika wyłącznie ze wzrostu indukcji $B$ (w teslach, $\text{T}$).'
+  - label: 'Krok 2 – Zmiana indukcji magnetycznej'
+    eq: '\Delta B = 0{,}6\text{ T} - 0{,}1\text{ T}'
+    op: 'Wykonujemy odejmowanie'
+    why: 'Otrzymujemy całkowity przyrost wartości pola magnetycznego w czasie $\Delta t$.'
+  - eq: '\Delta B = 0{,}5\text{ T}'
+    op: 'Obliczamy zmianę strumienia magnetycznego ze wzoru $\Delta \Phi = \Delta B \cdot S \cdot \cos 0^\circ$'
+    why: 'Skoro $\Phi = B \cdot S \cdot \cos\alpha$, a zmienia się tylko $B$, to przyrost strumienia magnetycznego $\Delta \Phi$ jest proporcjonalny do $\Delta B$.'
+  - label: 'Krok 3 – Zmiana strumienia magnetycznego'
+    eq: '\Delta \Phi = 0{,}5\text{ T} \cdot 0{,}002\text{ m}^2 \cdot 1'
+    op: 'Wykonujemy mnożenie w weberach ($1\text{ Wb} = 1\text{ T} \cdot \text{m}^2$)'
+    why: 'Iloczyn tesli i metra kwadratowego daje dokładnie jednostkę strumienia – weber ($\text{Wb}$).'
+  - eq: '\Delta \Phi = 0{,}001\text{ Wb}'
+    op: 'Zapisujemy prawo indukcji elektromagnetycznej Faradaya'
+    why: 'Wartość średniego napięcia indukcyjnego zależy od liczby zwojów $N$ (ang. *number of turns*) i szybkości zmiany strumienia w czasie $\Delta t$ (*time*).'
+  - label: 'Krok 4 – Zastosowanie prawa Faradaya'
+    eq: '\lvert U_{\text{ind}} \rvert = N \cdot \frac{\lvert \Delta \Phi \rvert}{\Delta t}'
+    op: 'Podstawiamy dane liczbowe z jednostkami'
+    why: 'Iloraz webera i sekundy daje dokładnie wolt ($\frac{\text{Wb}}{\text{s}} = \text{V}$).'
+  - eq: '\lvert U_{\text{ind}} \rvert = 200 \cdot \frac{0{,}001\text{ Wb}}{0{,}05\text{ s}}'
+    op: 'Mnożymy w liczniku ($200 \cdot 0{,}001 = 0{,}2$)'
+    why: 'Najpierw upraszczamy iloczyn $200 \cdot 0{,}001$, co ułatwia końcowe dzielenie przez ułamek dziesiętny.'
+  - eq: '\lvert U_{\text{ind}} \rvert = \frac{0{,}2}{0{,}05}\text{ V}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Dzielenie przez $0{,}05$ odpowiada mnożeniu przez $20$ (ponieważ $0{,}05 = \frac{1}{20}$).'
+  - eq: '\lvert U_{\text{ind}} \rvert = 4\text{ V}'
+result: 'Na końcach zwojnicy wyindukuje się napięcie o wartości **$4\text{ V}$**.'
+```
 
 ```callout
 kind: wskazowka
-title: Pułapka z centymetrami kwadratowymi
-text: 'Pamiętaj, że $1\text{ cm} = 10^{-2}\text{ m}$, ale $1\text{ cm}^2 = (10^{-2}\text{ m})^2 = 10^{-4}\text{ m}^2 = 0{,}0001\text{ m}^2$. Pomylenie $10^{-2}$ z $10^{-4}$ zawyża wynik napięcia aż stukrotnie!'
+title: 'Pułapka z centymetrami kwadratowymi'
+text: |
+  Pamiętaj, że $1\text{ cm} = 10^{-2}\text{ m}$, więc dla pola powierzchni podnosimy przelicznik do kwadratu:
+
+  $$
+  1\text{ cm}^2 = (10^{-2}\text{ m})^2
+  $$
+
+  $$
+  1\text{ cm}^2 = 10^{-4}\text{ m}^2
+  $$
+
+  W zapisie dziesiętnym $1\text{ cm}^2$ to $0{,}0001\text{ m}^2$. Pomylenie $10^{-2}$ z $10^{-4}$ zawyża wynik napięcia aż stukrotnie!
 ```
 
 ## Zadania do samodzielnego sprawdzenia
@@ -235,7 +263,29 @@ text: 'Pamiętaj, że $1\text{ cm} = 10^{-2}\text{ m}$, ale $1\text{ cm}^2 = (10
 title: 'Zadanie 1: Napięcie w zwojnicy przy zanikaniu pola'
 prompt: 'Przez cewkę liczącą $N = 500$ zwojów przechodzi strumień magnetyczny, który w czasie $\Delta t = 0{,}15\text{ s}$ maleje jednostajnie z $\Phi_1 = 0{,}008\text{ Wb}$ do $\Phi_2 = 0{,}002\text{ Wb}$. Oblicz wartość średniego napięcia wyindukowanego w tej cewce.'
 hint: 'Oblicz najpierw wartość bezwzględną zmiany strumienia $\lvert \Delta \Phi \rvert = \lvert \Phi_2 - \Phi_1 \rvert$, a potem podstaw wszystkie dane do prawa Faradaya $\lvert U_{\text{ind}} \rvert = N \cdot \frac{\lvert \Delta \Phi \rvert}{\Delta t}$.'
-answer: 'Zmiana strumienia wynosi $\lvert \Delta \Phi \rvert = \lvert 0{,}002\text{ Wb} - 0{,}008\text{ Wb} \rvert = 0{,}006\text{ Wb}$. Podstawiając do prawa Faradaya, otrzymujemy $\lvert U_{\text{ind}} \rvert = 500 \cdot \frac{0{,}006\text{ Wb}}{0{,}15\text{ s}} = \frac{3}{0{,}15}\text{ V} = 20\text{ V}$.'
+steps:
+  - label: 'Krok 1 – Wartość bezwzględna zmiany strumienia'
+    eq: '\lvert \Delta \Phi \rvert = \lvert \Phi_2 - \Phi_1 \rvert'
+    op: 'Podstawiamy wartości strumienia $\Phi_1 = 0{,}008\text{ Wb}$ i $\Phi_2 = 0{,}002\text{ Wb}$'
+    why: 'Pytanie dotyczy wartości (modułu) napięcia, więc bierzemy wartość bezwzględną zmiany strumienia $\lvert \Delta \Phi \rvert$. Znak minus przy zanikaniu pola określałby jedynie kierunek prądu.'
+  - eq: '\lvert \Delta \Phi \rvert = \lvert 0{,}002\text{ Wb} - 0{,}008\text{ Wb} \rvert'
+    op: 'Obliczamy różnicę i bierzemy jej wartość bezwzględną'
+    why: 'Wartość bezwzględna z $-0{,}006\text{ Wb}$ wynosi dokładnie $0{,}006\text{ Wb}$.'
+  - eq: '\lvert \Delta \Phi \rvert = 0{,}006\text{ Wb}'
+    op: 'Zapisujemy prawo indukcji Faradaya'
+    why: 'Napięcie indukowane rośnie proporcjonalnie do liczby zwojów $N$ (ang. *number of turns*) i szybkości zmiany strumienia w czasie $\Delta t$ (*time*).'
+  - label: 'Krok 2 – Obliczenie napięcia indukcyjnego'
+    eq: '\lvert U_{\text{ind}} \rvert = N \cdot \frac{\lvert \Delta \Phi \rvert}{\Delta t}'
+    op: 'Podstawiamy dane liczbowe z jednostkami'
+    why: 'Wszystkie wielkości są w układzie SI, więc $\frac{\text{Wb}}{\text{s}}$ da wynik w woltach ($\text{V}$).'
+  - eq: '\lvert U_{\text{ind}} \rvert = 500 \cdot \frac{0{,}006\text{ Wb}}{0{,}15\text{ s}}'
+    op: 'Mnożymy $500 \cdot 0{,}006$ w liczniku'
+    why: 'Ponieważ $500 \cdot 0{,}006 = 3$, pozbywamy się małego ułamka w liczniku.'
+  - eq: '\lvert U_{\text{ind}} \rvert = \frac{3}{0{,}15}\text{ V}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Rozszerzenie ułamka przez $100$ daje proste dzielenie $\frac{300}{15} = 20$.'
+  - eq: '\lvert U_{\text{ind}} \rvert = 20\text{ V}'
+result: 'Wartość średniego napięcia wyindukowanego w cewce wynosi **$20\text{ V}$**.'
 ```
 
 ```reveal
@@ -282,7 +332,24 @@ questions:
       - text: 'Ponieważ siła grawitacji Ziemi przyciąga magnes zawsze w stronę przeciwną do zwojnicy.'
         feedback: 'Zjawisko zachodzi identycznie niezależnie od ustawienia zwojnicy względem Ziemi – za opór odpowiada pole magnetyczne prądu indukcyjnego.'
   - question: 'W pierwszym doświadczeniu wsuwasz magnes do zwojnicy w czasie $0{,}2\text{ s}$. W drugim doświadczeniu używasz zwojnicy mającej **dwa razy więcej zwojów** i wsuwasz ten sam magnes **dwa razy szybciej** (w czasie $0{,}1\text{ s}$). Jak zmieni się indukowane napięcie?'
-    explanation: 'Z prawa Faradaya $\lvert U_{\text{ind}} \rvert = N \cdot \frac{\lvert \Delta \Phi \rvert}{\Delta t}$: podwojenie $N$ mnoży wynik przez $2$, a dwukrotne skrócenie $\Delta t$ mnoży wynik przez kolejne $2$. Łącznie napięcie rośnie $2 \cdot 2 = 4$ razy.'
+    explanation: |
+      Z prawa indukcji Faradaya:
+
+      $$
+      \lvert U_{\text{ind}} \rvert = N \cdot \frac{\lvert \Delta \Phi \rvert}{\Delta t}
+      $$
+
+      Podwojenie liczby zwojów ($2N$) mnoży napięcie przez $2$, a dwukrotne skrócenie czasu ($\frac{\Delta t}{2}$ w mianowniku) mnoży wynik przez kolejne $2$:
+
+      $$
+      \lvert U_{\text{ind}}' \rvert = 2N \cdot \frac{\lvert \Delta \Phi \rvert}{\Delta t / 2}
+      $$
+
+      $$
+      \lvert U_{\text{ind}}' \rvert = 4 \cdot \lvert U_{\text{ind}} \rvert
+      $$
+
+      Łącznie indukowane napięcie wzrasta czterokrotnie.
     options:
       - text: 'Wzrośnie czterokrotnie.'
         correct: true

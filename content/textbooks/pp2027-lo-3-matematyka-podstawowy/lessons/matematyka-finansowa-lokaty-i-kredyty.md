@@ -65,23 +65,52 @@ $$
 K_{n,\text{netto}} = K_0 \cdot \left(1 + 0{,}81 \cdot \frac{p}{100 \cdot k}\right)^{k \cdot n}
 $$
 
-Sprawdźmy nasz przykład ($10\,000\text{ zł}$, $6\%$ w skali roku, $2\text{ lata}$) z uwzględnieniem podatku Belki:
-- **Kapitalizacja roczna:** w każdym roku dopisywane jest $0{,}81 \cdot 6\% = 4{,}86\%$, więc $K_{2,\text{netto}} = 10\,000 \cdot (1{,}0486)^2 \approx 10\,995{,}62\text{ zł}$ (zysk netto: $995{,}62\text{ zł}$ zamiast $1236{,}00\text{ zł}$).
-- **Kapitalizacja miesięczna:** w każdym z $24$ miesięcy dopisywane jest $0{,}81 \cdot 0{,}5\% = 0{,}405\%$, więc $K_{2,\text{netto}} = 10\,000 \cdot (1{,}00405)^{24} \approx 11\,018{,}64\text{ zł}$ (zysk netto: $1018{,}64\text{ zł}$).
+```derivation
+title: 'Przykład – Lokata 10 000 zł na 2 lata (6% p.a.) z podatkiem Belki'
+intro: 'Sprawdźmy kapitał końcowy netto dla kwoty $K_0 = 10\,000\text{ zł}$ na $n = 2\text{ lata}$ przy $p = 6\%$ w skali roku.'
+steps:
+  - label: 'Wariant 1 – Kapitalizacja roczna (k = 1)'
+    text: 'Co roku bank dopisuje $81\%$ nominalnej stopy rocznej $6\%$:'
+    eq: 'r_{\text{netto}} = 0{,}81 \cdot 6\% = 4{,}86\%'
+    op: 'Podstawiamy stopę netto $0{,}0486$ do wzoru na procent składany dla $2$ lat'
+    why: 'Kapitał rośnie dwukrotnie o czynnik $1{,}0486$.'
+  - eq: 'K_{2,\text{netto}} = 10\,000 \cdot (1{,}0486)^2 \approx 10\,995{,}62\text{ zł}'
+    note: 'Zysk netto wynosi $995{,}62\text{ zł}$ (zamiast $1236{,}00\text{ zł}$ brutto).'
+    op: 'Przechodzimy do kapitalizacji miesięcznej ($k = 12$, czyli $24$ okresy)'
+    why: 'Miesięczna stopa nominalna wynosi $\frac{6\%}{12} = 0{,}5\%$, a po podatku Belki zostaje $81\%$ tej stopy.'
+  - label: 'Wariant 2 – Kapitalizacja miesięczna (k = 12)'
+    eq: 'r_{\text{mies., netto}} = 0{,}81 \cdot 0{,}5\% = 0{,}405\%'
+    op: 'Podstawiamy czynnik $1{,}00405$ dla $k \cdot n = 24$ miesięcy'
+    why: 'Przy comiesięcznej kapitalizacji podatek pobierany jest co miesiąc, ale odsetki netto wcześniej zaczynają pracować.'
+  - eq: 'K_{2,\text{netto}} = 10\,000 \cdot (1{,}00405)^{24} \approx 11\,018{,}64\text{ zł}'
+    note: 'Zysk netto wynosi $1018{,}64\text{ zł}$ – o $23{,}02\text{ zł}$ więcej niż przy kapitalizacji rocznej.'
+result: 'Podatek Belki zabiera $19\%$ odsetek przy każdej kapitalizacji, a częstsza kapitalizacja nadal daje niewielką przewagę netto ($1018{,}64\text{ zł}$ wobec $995{,}62\text{ zł}$).'
+```
 
 ## Inflacja: dlaczego na lokacie 5% można realnie stracić?
 
-Wyobraź sobie, że dzisiaj pełny koszyk zakupów kosztuje dokładnie $1000\text{ zł}$. Zamiast go kupić, wpłacasz $1000\text{ zł}$ na roczną lokatę na **$5\%$ brutto**. Po roku:
+Wyobraź sobie, że dzisiaj pełny koszyk zakupów kosztuje dokładnie $1000\text{ zł}$. Zamiast go kupić, wpłacasz $1000\text{ zł}$ na roczną lokatę na **$5\%$ brutto**, a w tym samym roku średni poziom cen (inflacja) rośnie o **$6\%$**.
 
-1. **Zysk nominalny netto:** po podatku Belki dostajesz $0{,}81 \cdot 5\% = 4{,}05\%$, więc bank wypłaca Ci **$1040{,}50\text{ zł}$**. Na papierze masz o $40{,}50\text{ zł}$ więcej!
-2. **Wpływ inflacji:** w tym samym roku średni poziom cen (inflacja) wzrósł o **$6\%$**. Ten sam koszyk zakupów kosztuje teraz $1000 \cdot 1{,}06 = 1060\text{ zł}$!
-3. **Realna siła nabywcza:** dzielimy posiadane pieniądze przez nową cenę koszyka:
-
-$$
-\frac{1040{,}50}{1060} \approx 0{,}9816
-$$
-
-Za swoje $1040{,}50\text{ zł}$ kupisz zaledwie **$98{,}16\%$** dawnego koszyka – Twoje oszczędności straciły realnie około **$1{,}84\%$** siły nabywczej (odpowiadają kwocie $981{,}60\text{ zł}$ w ubiegłorocznych cenach)!
+```derivation
+title: 'Przykład – Roczna lokata 5% brutto kontra inflacja 6%'
+intro: 'Policzmy, jaką część dawnego koszyka zakupów kupisz za pieniądze wypłacone przez bank po roku.'
+steps:
+  - label: 'Krok 1 – Zysk nominalny netto po podatku Belki'
+    eq: 'r_{\text{netto}} = 0{,}81 \cdot 5\% = 4{,}05\%'
+    op: 'Obliczamy kwotę wypłaconą przez bank po roku'
+    why: 'Po potrąceniu $19\%$ podatku z odsetek zostaje $81\%$ z $5\%$, czyli efektywnie $4{,}05\%$.'
+  - eq: 'K_{1,\text{netto}} = 1000 \cdot 1{,}0405 = 1040{,}50\text{ zł}'
+    note: 'Na papierze masz o $40{,}50\text{ zł}$ więcej!'
+    op: 'Obliczamy nową cenę tego samego koszyka po inflacji $6\%$'
+    why: 'Wzrost cen o $6\%$ oznacza pomnożenie ubiegłorocznej ceny koszyka przez $1{,}06$.'
+  - label: 'Krok 2 – Wpływ inflacji na cenę koszyka'
+    eq: 'C_1 = 1000 \cdot 1{,}06 = 1060{,}00\text{ zł}'
+    op: 'Dzielimy posiadane pieniądze przez nową cenę koszyka'
+    why: 'Sprawdzamy realną siłę nabywczą: jaką część koszyka kupimy za wypłacone $1040{,}50\text{ zł}$.'
+  - label: 'Krok 3 – Realna siła nabywcza'
+    eq: '\frac{1040{,}50}{1060} \approx 0{,}9816'
+result: 'Za wypłacone $1040{,}50\text{ zł}$ kupisz zaledwie **$98{,}16\%$** dawnego koszyka – oszczędności straciły realnie około **$1{,}84\%$** siły nabywczej (odpowiadają kwocie $981{,}60\text{ zł}$ w ubiegłorocznych cenach)!'
+```
 
 ```callout
 kind: definicja
@@ -93,15 +122,31 @@ text: 'Jeśli stopa zwrotu netto z inwestycji wynosi $r_{\text{netto}}$, a infla
 
 ### Pułapka 1: Krzykliwy baner „7% w skali roku!”
 
-Porównajmy trzy typowe oferty na $10\,000\text{ zł}$ ulokowane na dokładnie $1\text{ rok}$ (po uwzględnieniu podatku Belki):
+Porównajmy trzy typowe oferty na $10\,000\text{ zł}$ ulokowane na dokładnie $1\text{ rok}$ (po uwzględnieniu $19\%$ podatku Belki):
 
-- **Oferta A:** $5{,}5\%$ w skali roku, kapitalizacja roczna $\implies 10\,000 \cdot (1 + 0{,}81 \cdot 0{,}055) = 10\,445{,}50\text{ zł}$ (zysk netto **$445{,}50\text{ zł}$**).
-- **Oferta B:** $5{,}4\%$ w skali roku, kapitalizacja miesięczna $\implies 10\,000 \cdot \left(1 + \frac{0{,}81 \cdot 0{,}054}{12}\right)^{12} \approx 10\,446{,}28\text{ zł}$ (zysk netto **$446{,}28\text{ zł}$**).
-- **Oferta C („Promocja 7%!”):** $7\%$ obowiązuje tylko przez pierwsze $3\text{ miesiące}$ ($\frac{3}{12}$ roku, z kapitalizacją na koniec promocji), a przez pozostałe $9\text{ miesięcy}$ oprocentowanie spada do standardowych $2\%$ (kapitalizacja na koniec okresu).
-  - Po $3$ miesiącach: $10\,000 \cdot \left(1 + 0{,}81 \cdot 0{,}07 \cdot \frac{3}{12}\right) = 10\,141{,}75\text{ zł}$.
-  - Po kolejnych $9$ miesiącach: $10\,141{,}75 \cdot \left(1 + 0{,}81 \cdot 0{,}02 \cdot \frac{9}{12}\right) \approx 10\,264{,}97\text{ zł}$ (zysk netto tylko **$264{,}97\text{ zł}$**!).
-
-Zobacz, jak zwodnicze są reklamy: **Oferta B** z niższym napisem $5{,}4\%$ minimalnie wygrywa z **Ofertą A** ($5{,}5\%$) dzięki częstszej kapitalizacji, a krzykliwa „promocja $7\%$” dała aż o ponad **$180\text{ zł}$ mniej** w skali roku (dokładnie o $181{,}31\text{ zł}$ mniej niż Oferta B)!
+```derivation
+title: 'Przykład – Porównanie trzech ofert lokat na 10 000 zł (1 rok, netto)'
+intro: 'Zestawmy Ofertę A ($5{,}5\%$ rocznie), Ofertę B ($5{,}4\%$ z kapitalizacją miesięczną) oraz Ofertę C („Promocja $7\%$!” tylko na pierwsze $3$ miesiące, potem $2\%$).'
+steps:
+  - label: 'Oferta A – 5,5% w skali roku, kapitalizacja roczna'
+    eq: 'K_A = 10\,000 \cdot (1 + 0{,}81 \cdot 0{,}055) = 10\,445{,}50\text{ zł}'
+    note: 'Zysk netto: **$445{,}50\text{ zł}$**.'
+    op: 'Sprawdzamy Ofertę B z minimalnie niższym oprocentowaniem, ale częstszą kapitalizacją'
+    why: 'Kapitalizacja miesięczna ($k = 12$) sprawia, że odsetki szybciej zaczynają pracować na kolejne odsetki.'
+  - label: 'Oferta B – 5,4% w skali roku, kapitalizacja miesięczna'
+    eq: 'K_B = 10\,000 \cdot \left(1 + \frac{0{,}81 \cdot 0{,}054}{12}\right)^{12} \approx 10\,446{,}28\text{ zł}'
+    note: 'Zysk netto: **$446{,}28\text{ zł}$** – wyższy niż w Ofercie A!'
+    op: 'Przeliczamy dwuetapową Ofertę C („Promocja 7%!”)'
+    why: 'Stawka $7\%$ działa tylko przez pierwsze $3\text{ miesiące}$ ($\frac{3}{12}$ roku, z kapitalizacją na koniec promocji), a potem oprocentowanie spada do $2\%$ na pozostałe $9\text{ miesięcy}$ ($\frac{9}{12}$ roku).'
+  - label: 'Oferta C (etap 1) – Pierwsze 3 miesiące na 7%'
+    eq: 'K_{C,1} = 10\,000 \cdot \left(1 + 0{,}81 \cdot 0{,}07 \cdot \frac{3}{12}\right) = 10\,141{,}75\text{ zł}'
+    op: 'Naliczamy odsetki za pozostałe $9\text{ miesięcy}$ według standardowej stawki $2\%$'
+    why: 'Po zakończeniu promocji powiększony kapitał pracuje już na znacznie niższym oprocentowaniu.'
+  - label: 'Oferta C (etap 2) – Pozostałe 9 miesięcy na 2%'
+    eq: 'K_{C,2} = 10\,141{,}75 \cdot \left(1 + 0{,}81 \cdot 0{,}02 \cdot \frac{9}{12}\right) \approx 10\,264{,}97\text{ zł}'
+    note: 'Zysk netto: tylko **$264{,}97\text{ zł}$**!'
+result: 'Oferta B ($5{,}4\%$) minimalnie wygrywa z Ofertą A ($5{,}5\%$) dzięki częstszej kapitalizacji, a krzykliwa „promocja $7\%$” dała aż o **$181{,}31\text{ zł}$ mniej** w skali roku niż Oferta B!'
+```
 
 ### Pułapka 2: Raty równe czy raty malejące? I gdzie kryje się ciąg arytmetyczny?
 
@@ -109,10 +154,28 @@ Każda rata kredytu składa się z dwóch części: **części kapitałowej** (s
 
 Sprawdźmy kredyt $6000\text{ zł}$ na $6\text{ miesięcy}$ przy oprocentowaniu $12\%$ rocznie (czyli $1\%$ miesięcznie):
 
-- **W ratach malejących** część kapitałowa jest stała: $\frac{6000}{6} = 1000\text{ zł}$ co miesiąc. Co miesiąc dług maleje o $1000\text{ zł}$ ($6000, 5000, 4000, 3000, 2000, 1000\text{ zł}$), więc miesięczne odsetki ($1\%$ długu) tworzą **ciąg arytmetyczny**: $60, 50, 40, 30, 20, 10\text{ zł}$!
-  - Suma odsetek ze wzoru Gaussa: $S_6 = \frac{60 + 10}{2} \cdot 6 = 210{,}00\text{ zł}$.
-  - Kolejne raty: $1060, 1050, 1040, 1030, 1020, 1010\text{ zł}$. Łącznie oddajesz **$6210{,}00\text{ zł}$**.
-- **W ratach równych** płacisz co miesiąc identyczną kwotę $1035{,}29\text{ zł}$ (wyliczaną ze wzoru na ratę równą opartego na sumie ciągu geometrycznego). Na początku większą część raty stanowią odsetki, więc sam dług maleje wolniej niż przy ratach malejących! Łączne odsetki wynoszą ok. **$211{,}74\text{ zł}$** (łącznie oddajesz ok. $6211{,}74\text{ zł}$).
+```derivation
+title: 'Przykład – Kredyt 6000 zł na 6 miesięcy w ratach malejących'
+intro: 'Policzmy koszt odsetek oraz łączną spłatę kredytu $6000\text{ zł}$ przy stopie $1\%$ miesięcznie w wariancie rat malejących.'
+steps:
+  - label: 'Krok 1 – Stała część kapitałowa raty'
+    eq: 'R_{\text{kap}} = \frac{6000\text{ zł}}{6} = 1000\text{ zł}'
+    op: 'Wyznaczamy miesięczne odsetki ($1\%$ od malejącego co miesiąc długu)'
+    why: 'Dług spada co miesiąc o $1000\text{ zł}$ ($6000, 5000, 4000, 3000, 2000, 1000\text{ zł}$), więc kolejne części odsetkowe tworzą ciąg arytmetyczny.'
+  - label: 'Krok 2 – Ciąg arytmetyczny odsetek'
+    eq: '60\text{ zł},\quad 50\text{ zł},\quad 40\text{ zł},\quad 30\text{ zł},\quad 20\text{ zł},\quad 10\text{ zł}'
+    op: 'Sumujemy odsetki pierwszym wzorem Gaussa $S_n = \frac{a_1 + a_n}{2} \cdot n$'
+    why: 'Znamy pierwszą ($60\text{ zł}$) i ostatnią ($10\text{ zł}$) część odsetkową oraz liczbę miesięcy ($n = 6$).'
+  - label: 'Krok 3 – Suma odsetek'
+    eq: 'S_6 = \frac{60 + 10}{2} \cdot 6 = 210{,}00\text{ zł}'
+    op: 'Dodajemy sumę odsetek do pożyczonego kapitału'
+    why: 'Kolejne pełne raty wynoszą $1060, 1050, 1040, 1030, 1020, 1010\text{ zł}$.'
+  - label: 'Krok 4 – Łączna kwota do spłaty'
+    eq: 'K_{\text{razem}} = 6000 + 210 = 6210{,}00\text{ zł}'
+result: 'W ratach malejących łączne odsetki wynoszą **$210{,}00\text{ zł}$**, a całkowita spłata to **$6210{,}00\text{ zł}$**.'
+```
+
+Dla porównania **w ratach równych** płacisz co miesiąc identyczną kwotę $1035{,}29\text{ zł}$ (wyliczaną ze wzoru na ratę równą opartego na sumie ciągu geometrycznego). Na początku większą część raty stanowią odsetki, więc sam dług maleje wolniej niż przy ratach malejących! Łączne odsetki wynoszą ok. **$211{,}74\text{ zł}$** (łącznie oddajesz ok. $6211{,}74\text{ zł}$).
 
 Przy krótkiej pożyczce różnica wynosi zaledwie $1{,}74\text{ zł}$, ale przy długim **kredycie hipotecznym** skala staje się ogromna! Dla kredytu $300\,000\text{ zł}$ na $20\text{ lat}$ ($240\text{ miesięcy}$) przy oprocentowaniu $6\%$ w skali roku:
 - **Raty równe:** stała rata $2149{,}29\text{ zł}$, łączne odsetki ok. **$215\,830\text{ zł}$**.
@@ -152,21 +215,70 @@ done: Umiejętność policzenia własnych finansów chroni przed kosztownymi dec
 title: 'Zadanie 1: Lokata z kapitalizacją półroczną – brutto i netto'
 prompt: 'Wpłacono $5000\text{ zł}$ na $2\text{ lata}$ na lokatę oprocentowaną $4\%$ w skali roku z kapitalizacją półroczną. Oblicz stan konta po $2\text{ latach}$: a) bez uwzględniania podatku, b) z uwzględnieniem $19\%$ podatku Belki pobieranego przy każdej kapitalizacji.'
 hint: 'W ciągu $2\text{ lat}$ przy kapitalizacji półrocznej ($k = 2$) nastąpią $4$ kapitalizacje. Stopa w jednym półroczu to $\frac{4\%}{2} = 2\%$.'
-answer: 'Mamy $K_0 = 5000\text{ zł}$, $k = 2$, $n = 2$, czyli $k \cdot n = 4$ okresy, a stopa półroczna wynosi $2\% = 0{,}02$. a) Bez podatku: $K_2 = 5000 \cdot (1{,}02)^4 \approx 5000 \cdot 1{,}08243216 \approx 5412{,}16\text{ zł}$ (odsetki $412{,}16\text{ zł}$). b) Z podatkiem Belki: w każdym półroczu dopisywane jest $0{,}81 \cdot 0{,}02 = 0{,}0162$, więc $K_{2,\text{netto}} = 5000 \cdot (1{,}0162)^4 \approx 5331{,}96\text{ zł}$ (zysk netto $331{,}96\text{ zł}$).'
+steps:
+  - label: 'Krok 1 – Ustalenie liczby okresów i stopy półrocznej'
+    text: 'Dla $n = 2\text{ lat}$ i kapitalizacji półrocznej ($k = 2$) mamy $k \cdot n = 4$ okresy, a stopa półroczna wynosi połowę stopy rocznej:'
+    eq: 'r_{\text{półr.}} = \frac{4\%}{2} = 2\%'
+    op: 'Obliczamy kapitał końcowy brutto dla $K_0 = 5000\text{ zł}$, $r_{\text{półr.}} = 0{,}02$ i $4$ okresów'
+    why: 'W każdym półroczu kapitał mnoży się przez czynnik $1 + 0{,}02 = 1{,}02$.'
+  - label: 'Podpunkt a) – Stan konta bez podatku'
+    eq: 'K_2 = 5000 \cdot (1{,}02)^4'
+    op: 'Obliczamy $(1{,}02)^4 \approx 1{,}08243216$ i mnożymy przez $5000$'
+    why: 'Zaokrąglenie do pełnych groszy wykonujemy dopiero na samym końcu rachunku.'
+  - eq: 'K_2 \approx 5412{,}16\text{ zł}'
+    note: 'Wypracowane odsetki brutto wynoszą $412{,}16\text{ zł}$.'
+    op: 'Przechodzimy do podpunktu b) – wyznaczamy półroczną stopę netto po podatku Belki'
+    why: 'Bank pobiera $19\%$ podatku wyłącznie od odsetek przy każdej kapitalizacji, więc zostaje $81\%$ stopy półrocznej.'
+  - label: 'Podpunkt b) – Stan konta z podatkiem Belki'
+    eq: 'r_{\text{półr., netto}} = 0{,}81 \cdot 0{,}02 = 0{,}0162'
+    op: 'Podstawiamy stopę netto do wzoru na procent składany dla $4$ półroczy'
+    why: 'W każdym półroczu kapitał rośnie o $1{,}62\%$, czyli mnoży się przez $1{,}0162$.'
+  - eq: 'K_{2,\text{netto}} = 5000 \cdot (1{,}0162)^4'
+    op: 'Obliczamy wartość potęgi i mnożymy przez $5000$'
+    why: 'Zaokrąglamy końcowy wynik do pełnych groszy.'
+  - eq: 'K_{2,\text{netto}} \approx 5331{,}96\text{ zł}'
+    note: 'Zysk netto wynosi $331{,}96\text{ zł}$.'
+result: 'Po $2\text{ latach}$ stan konta wyniesie: a) **$5412{,}16\text{ zł}$** bez podatku, b) **$5331{,}96\text{ zł}$** po uwzględnieniu podatku Belki.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Lokata 6% kontra inflacja 4%'
 prompt: 'Wpłacono $20\,000\text{ zł}$ na roczną lokatę oprocentowaną $6\%$ w skali roku (z podatkiem Belki $19\%$). W tym samym roku inflacja wyniosła $4\%$. Oblicz kwotę wypłaconą przez bank oraz jej realną siłę nabywczą wyrażoną w cenach sprzed roku.'
 hint: 'Najpierw policz odsetki netto ($81\%$ z $6\%$), a następnie podziel końcową kwotę przez $1{,}04$.'
-answer: 'Odsetki brutto wynoszą $20\,000 \cdot 0{,}06 = 1200\text{ zł}$. Po potrąceniu $19\%$ podatku zostaje $0{,}81 \cdot 1200 = 972\text{ zł}$, więc bank wypłaca $20\,972\text{ zł}$ (efektywnie $4{,}86\%$ netto). Aby znaleźć realną siłę nabywczą przy inflacji $4\%$, dzielimy przez $1{,}04$: $\frac{20\,972}{1{,}04} \approx 20\,165{,}38\text{ zł}$. Realny wzrost siły nabywczej wyniósł zaledwie ok. $0{,}83\%$ (a nie naiwne $6\% - 4\% = 2\%$!).'
+steps:
+  - label: 'Krok 1 – Odsetki brutto i netto'
+    eq: 'O_{\text{brutto}} = 20\,000 \cdot 0{,}06 = 1200\text{ zł}'
+    op: 'Uwzględniamy $19\%$ podatku Belki (zostaje $81\%$ odsetek)'
+    why: 'Podatek od zysków kapitałowych nalicza się wyłącznie od odsetek ($1200\text{ zł}$), nigdy od wpłaconego kapitału.'
+  - eq: 'O_{\text{netto}} = 0{,}81 \cdot 1200 = 972\text{ zł}'
+    op: 'Dodajemy odsetki netto do wpłaconego kapitału $20\,000\text{ zł}$'
+    why: 'Wyznaczamy pełną kwotę, jaką bank przeleje po zakończeniu rocznej lokaty (efektywne $4{,}86\%$ netto).'
+  - label: 'Krok 2 – Kwota wypłacona przez bank'
+    eq: 'K_{1,\text{netto}} = 20\,000 + 972 = 20\,972\text{ zł}'
+    op: 'Dzielimy wypłaconą kwotę przez czynnik inflacji $1 + i = 1{,}04$'
+    why: 'Ceny wzrosły o $4\%$, więc podzielenie przez $1{,}04$ przelicza końcową kwotę na ceny sprzed roku.'
+  - label: 'Krok 3 – Realna siła nabywcza'
+    eq: 'K_{\text{real}} = \frac{20\,972}{1{,}04} \approx 20\,165{,}38\text{ zł}'
+    note: 'Realny wzrost siły nabywczej wyniósł zaledwie ok. $0{,}83\%$ (a nie naiwne $6\% - 4\% = 2\%$!).'
+result: 'Bank wypłaci **$20\,972\text{ zł}$**, co odpowiada realnej sile nabywczej około **$20\,165{,}38\text{ zł}$** w cenach sprzed roku.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Ukryty koszt „rat 0%” z prowizją'
 prompt: 'Sklep sprzedaje smartfon za $3000\text{ zł}$. Oferuje zakup w „$10$ ratach $0\%$”, ale dolicza jednorazową prowizję przygotowawczą $300\text{ zł}$, rozłożoną równo na wszystkie raty (klient płaci $10$ rat po $330\text{ zł}$). O ile procent wyższa jest całkowita kwota spłaty od ceny gotówkowej? Dlaczego taki kredyt nie jest darmowy?'
 hint: 'Porównaj całkowitą sumę $10$ rat z ceną początkową $3000\text{ zł}$.'
-answer: 'Całkowita kwota do zapłaty wynosi $10 \cdot 330 = 3300\text{ zł}$, czyli o $300\text{ zł}$ więcej niż cena gotówkowa – koszt stanowi $\frac{300}{3000} = 10\%$ ceny telefonu. Taki zakup wcale nie jest darmowy: mimo napisu „$0\%$ oprocentowania” prowizja pełni rolę ukrytych odsetek (a ponieważ z miesiąca na miesiąc zadłużenie spada i średnio przez $10$ miesięcy pożyczasz tylko nieco ponad połowę początkowej kwoty, w skali roku odpowiada to wysokiemu RRSO wynoszącemu ok. $23{,}5\%$!).'
+steps:
+  - label: 'Krok 1 – Całkowita kwota spłaty'
+    eq: 'S = 10 \cdot 330\text{ zł} = 3300\text{ zł}'
+    op: 'Odejmujemy cenę gotówkową $3000\text{ zł}$, aby wyznaczyć koszt kredytu'
+    why: 'Różnica między sumą wszystkich rat a ceną gotówkową to rzeczywista dopłata klienta.'
+  - eq: '\Delta K = 3300\text{ zł} - 3000\text{ zł} = 300\text{ zł}'
+    op: 'Dzielimy koszt kredytu przez cenę gotówkową i zamieniamy na procenty'
+    why: 'Sprawdzamy, o jaki procent całkowita kwota spłaty przekracza cenę przy płatności od razu.'
+  - label: 'Krok 2 – Procentowy koszt względem ceny gotówkowej'
+    eq: '\frac{300}{3000} = \frac{1}{10} = 10\%'
+    note: 'Mimo napisu „$0\%$ oprocentowania” prowizja pełni rolę ukrytych odsetek. Ponieważ z miesiąca na miesiąc dług spada i średnio przez $10$ miesięcy pożyczasz tylko nieco ponad połowę początkowej kwoty, w skali roku odpowiada to wysokiemu RRSO ok. $23{,}5\%$!'
+result: 'Całkowita kwota spłaty ($3300\text{ zł}$) jest o **$10\%$** wyższa od ceny gotówkowej – zakup nie jest darmowy, bo prowizja stanowi ukryty koszt kredytu.'
 ```
 
 ## Połącz pojęcie finansowe z jego sensem
@@ -196,7 +308,20 @@ questions:
         feedback: 'Wykładnik to łączna liczba wszystkich kapitalizacji: w $3$ latach po $4$ kwartały mamy $3 \cdot 4 = 12$ okresów, nie $3$.'
       - text: '$10\,000 \cdot (1{,}08)^3$'
         feedback: 'To wzór dla kapitalizacji rocznej ($k = 1$), a w zadaniu kapitalizacja jest kwartalna ($k = 4$).'
-    explanation: 'Przy kapitalizacji kwartalnej ($k = 4$) stopa w jednym okresie wynosi $\frac{8\%}{4} = 2\% = 0{,}02$, a liczba okresów w $3\text{ latach}$ wynosi $4 \cdot 3 = 12$.'
+    explanation: |
+      Przy kapitalizacji kwartalnej ($k = 4$) dzielimy stopę roczną na $4$ równe części:
+
+      $$
+      r_{\text{kw.}} = \frac{8\%}{4} = 2\%
+      $$
+
+      Liczba wszystkich kapitalizacji w ciągu $3\text{ lat}$ wynosi:
+
+      $$
+      k \cdot n = 4 \cdot 3 = 12
+      $$
+
+      Stąd kapitał końcowy to $10\,000 \cdot (1{,}02)^{12}$.
   - question: 'Lokata przyniosła $500\text{ zł}$ odsetek brutto z wpłaconych $10\,000\text{ zł}$. Ile wyniesie podatek Belki ($19\%$) i ile pieniędzy łącznie wypłaci bank?'
     options:
       - text: 'Podatek wyniesie $95\text{ zł}$, a bank wypłaci $10\,405\text{ zł}$.'
@@ -207,7 +332,24 @@ questions:
         feedback: 'Oblicz uważnie $19\%$ z $500\text{ zł}$: $0{,}19 \cdot 500 = 95\text{ zł}$, nie $190\text{ zł}$.'
       - text: 'Podatek wyniesie $95\text{ zł}$, a bank wypłaci $405\text{ zł}$.'
         feedback: 'Bank oddaje zarówno wpłacony kapitał ($10\,000\text{ zł}$), jak i zysk netto ($405\text{ zł}$), czyli łącznie $10\,405\text{ zł}$.'
-    explanation: 'Podatek to $0{,}19 \cdot 500 = 95\text{ zł}$. Zysk netto wynosi $500 - 95 = 405\text{ zł}$, więc łączna wypłata to $10\,000 + 405 = 10\,405\text{ zł}$.'
+    explanation: |
+      Podatek Belki naliczamy wyłącznie od odsetek ($500\text{ zł}$):
+
+      $$
+      0{,}19 \cdot 500\text{ zł} = 95\text{ zł}
+      $$
+
+      Zysk netto po potrąceniu podatku wynosi:
+
+      $$
+      500\text{ zł} - 95\text{ zł} = 405\text{ zł}
+      $$
+
+      Bank zwraca wpłacony kapitał wraz z zyskiem netto:
+
+      $$
+      10\,000\text{ zł} + 405\text{ zł} = 10\,405\text{ zł}
+      $$
   - question: 'Dlaczego roczna lokata oprocentowana na $5\%$ (brutto) w roku, w którym inflacja wyniosła $6\%$, oznacza **realną stratę**?'
     options:
       - text: 'Ponieważ ceny towarów wzrosły szybciej ($6\%$) niż saldo na koncie po podatku ($4{,}05\%$), więc za wypłacone pieniądze kupimy mniej towarów niż rok wcześniej.'

@@ -94,13 +94,33 @@ title: Deficyt masy i skala energii jądrowej
 text: 'Jeżeli w przemianie jądrowej łączna masa produktów jest mniejsza od łącznej masy substratów o ubytek $\Delta m$, to wydziela się energia równa $\Delta E = \Delta m \cdot c^2$. Choć w reakcjach jądrowych w energię zamienia się zaledwie ułamek procenta masy paliwa (ok. $0{,}1\%$ przy rozszczepieniu i ok. $0{,}7\%$ przy syntezie wodoru w hel), potężny czynnik $c^2$ sprawia, że na jednostkę masy uwalniają się **miliony razy większe porcje energii** niż podczas spalania paliw kopalnych.'
 ```
 
-Zobacz to na liczbach. Gdyby w dowolnej reakcji jądrowej zniknął zaledwie **jeden gram** masy ($\Delta m = 1\ \text{g} = 0{,}001\ \text{kg}$), wyzwolona energia wyniosłaby:
-
-$$
-\Delta E = 0{,}001\ \text{kg} \cdot \left(3 \cdot 10^8\ \frac{\text{m}}{\text{s}}\right)^2 = 9 \cdot 10^{13}\ \text{J} = 25\,000\,000\ \text{kWh}
-$$
-
-To wystarczyłoby na zasilenie prądem około **dziesięciu tysięcy mieszkań przez cały rok**!
+```derivation
+title: 'Przykład – Ile energii kryje się w jednym gramie masy?'
+intro: 'Sprawdźmy na liczbach, jaka energia wyzwoliłaby się, gdyby w reakcji jądrowej ubytek masy wyniósł zaledwie $\Delta m = 1\ \text{g}$.'
+steps:
+  - label: 'Krok 1 – Zamiana masy na jednostki układu SI'
+    eq: '\Delta m = 1\ \text{g} = 0{,}001\ \text{kg}'
+    note: 'W notacji naukowej: $\Delta m = 10^{-3}\ \text{kg}$.'
+    op: 'Zapisujemy wzór Einsteina na energię z deficytu masy'
+    why: 'Aby otrzymać energię $\Delta E$ (od *energy*) w dżulach ($\text{J}$), musimy wyrazić masę $\Delta m$ (od *mass*) w kilogramach ($\text{kg}$), a prędkość światła $c$ (z łac. *celeritas* – szybkość) w $\text{m/s}$, ponieważ $1\ \text{J} = 1\ \text{kg} \cdot \frac{\text{m}^2}{\text{s}^2}$.'
+  - label: 'Krok 2 – Obliczenie energii w dżulach'
+    eq: '\Delta E = \Delta m \cdot c^2'
+    op: 'Podstawiamy $\Delta m = 10^{-3}\ \text{kg}$ oraz $c \approx 3 \cdot 10^8\ \text{m/s}$'
+    why: 'Prędkość światła $c$ podnosimy w całości do kwadratu – zarówno czynnik liczbowy ($3^2 = 9$), jak i potęgę dziesiątki ($(10^8)^2 = 10^{16}$).'
+  - eq: '\Delta E = 10^{-3}\ \text{kg} \cdot \left(3 \cdot 10^8\ \frac{\text{m}}{\text{s}}\right)^2'
+    op: 'Wykonujemy potęgowanie i mnożymy potęgi dziesiątki ($10^{-3} \cdot 10^{16} = 10^{13}$)'
+    why: 'Przy mnożeniu potęg tej samej podstawy wykładniki dodajemy ($-3 + 16 = 13$), a iloczyn jednostek $\text{kg} \cdot \frac{\text{m}^2}{\text{s}^2}$ daje dżul ($\text{J}$).'
+  - eq: '\Delta E = 9 \cdot 10^{13}\ \text{J}'
+    op: 'Przeliczamy dżule na kilowatogodziny, dzieląc przez $3{,}6 \cdot 10^6\ \text{J/kWh}$'
+    why: 'Jedna kilowatogodzina to praca mocy $1000\ \text{W}$ w czasie $3600\ \text{s}$, czyli $1\ \text{kWh} = 3{,}6 \cdot 10^6\ \text{J}$. Przeliczenie na $\text{kWh}$ pozwala odnieść wynik do zużycia prądu w mieszkaniu.'
+  - label: 'Krok 3 – Przeliczenie wyniku na kilowatogodziny'
+    eq: '\Delta E = \frac{9 \cdot 10^{13}\ \text{J}}{3{,}6 \cdot 10^6\ \text{J/kWh}}'
+    op: 'Dzielimy $9$ przez $3{,}6$ (otrzymujemy $2{,}5$) oraz odejmujemy wykładniki potęg ($13 - 6 = 7$)'
+    why: 'Jednostki $\text{J}$ skracają się, zostawiając kilowatogodziny ($\text{kWh}$). Notacja naukowa ułatwia dzielenie ogromnych liczb bez ryzyka pomyłki w liczbie zer.'
+  - eq: '\Delta E = 2{,}5 \cdot 10^7\ \text{kWh}'
+    note: 'W zapisie dziesiętnym to dokładnie $25\,000\,000\ \text{kWh}$ ($25$ milionów kilowatogodzin).'
+result: 'Zamiana zaledwie jednego grama masy w energię wyzwala **$9 \cdot 10^{13}\ \text{J}$**, czyli **$25\,000\,000\ \text{kWh}$** – tyle wystarczyłoby na zasilenie prądem około **dziesięciu tysięcy mieszkań przez cały rok**!'
+```
 
 ## Rozszczepienie jąder i jak naprawdę działa elektrownia jądrowa
 
@@ -379,7 +399,29 @@ pairs:
 title: 'Zadanie 1: Ile prądu kryje się w dwóch miligramach masy?'
 prompt: 'W pewnym procesie jądrowym łączny ubytek (deficyt) masy wyniósł zaledwie $\Delta m = 2\ \text{mg}$ ($2 \cdot 10^{-6}\ \text{kg}$). Oblicz wydzieloną energię $\Delta E$ w dżulach oraz przelicz ją na kilowatogodziny. Przyjmij $c = 3 \cdot 10^8\ \text{m/s}$ oraz $1\ \text{kWh} = 3{,}6 \cdot 10^6\ \text{J}$.'
 hint: 'Podstaw dane do wzoru $\Delta E = \Delta m \cdot c^2$, a otrzymany wynik w dżulach podziel przez $3{,}6 \cdot 10^6\ \text{J/kWh}$.'
-answer: '1. Obliczamy energię w dżulach: $\Delta E = 2 \cdot 10^{-6}\ \text{kg} \cdot \left(3 \cdot 10^8\ \frac{\text{m}}{\text{s}}\right)^2 = 2 \cdot 10^{-6} \cdot 9 \cdot 10^{16}\ \text{J} = 1{,}8 \cdot 10^{11}\ \text{J}$ (czyli $180\ \text{GJ}$). 2. Przeliczamy na kilowatogodziny: $E = \frac{1{,}8 \cdot 10^{11}\ \text{J}}{3{,}6 \cdot 10^6\ \text{J/kWh}} = 50\,000\ \text{kWh}$. Zaledwie dwa miligramy zamienionej masy to tyle energii, ile zużywa około $20$ mieszkań przez cały rok!'
+steps:
+  - label: 'Krok 1 – Zapisanie danych w jednostkach układu SI'
+    eq: '\Delta m = 2\ \text{mg} = 2 \cdot 10^{-6}\ \text{kg}'
+    note: 'Prędkość światła $c = 3 \cdot 10^8\ \text{m/s}$, przelicznik $1\ \text{kWh} = 3{,}6 \cdot 10^6\ \text{J}$.'
+    op: 'Podstawiamy dane do wzoru Einsteina $\Delta E = \Delta m \cdot c^2$'
+    why: 'Jeden miligram to milionowa część kilograma ($1\ \text{mg} = 10^{-6}\ \text{kg}$). Wyrażenie ubytku masy $\Delta m$ (od *mass*) w kilogramach i prędkości światła $c$ (od *celeritas*) w $\text{m/s}$ daje energię $\Delta E$ (od *energy*) w dżulach ($\text{J}$).'
+  - label: 'Krok 2 – Obliczenie wydzielonej energii w dżulach'
+    eq: '\Delta E = 2 \cdot 10^{-6}\ \text{kg} \cdot \left(3 \cdot 10^8\ \frac{\text{m}}{\text{s}}\right)^2'
+    op: 'Podnosimy prędkość światła do kwadratu'
+    why: 'Kwadrat obejmuje czynnik liczbowy ($3^2 = 9$), potęgę dziesiątki ($(10^8)^2 = 10^{16}$) oraz jednostki ($\frac{\text{m}^2}{\text{s}^2}$).'
+  - eq: '\Delta E = 2 \cdot 10^{-6} \cdot 9 \cdot 10^{16}\ \text{J}'
+    op: 'Mnożymy współczynniki ($2 \cdot 9 = 18$) i dodajemy wykładniki potęg ($-6 + 16 = 10$)'
+    why: 'Jednostka $\text{kg} \cdot \frac{\text{m}^2}{\text{s}^2}$ to dżul ($\text{J}$). Wynik $18 \cdot 10^{10}\ \text{J}$ zapisujemy w notacji naukowej jako $1{,}8 \cdot 10^{11}\ \text{J}$.'
+  - eq: '\Delta E = 1{,}8 \cdot 10^{11}\ \text{J}'
+    note: 'To dokładnie $180\ \text{GJ}$ ($180$ gigadżuli).'
+    op: 'Przeliczamy energię z dżuli na kilowatogodziny'
+    why: 'Ponieważ $1\ \text{kWh} = 3{,}6 \cdot 10^6\ \text{J}$, dzielimy energię w dżulach przez liczbę dżuli przypadającą na jedną kilowatogodzinę.'
+  - label: 'Krok 3 – Przeliczenie wyniku na kilowatogodziny'
+    eq: '\Delta E = \frac{1{,}8 \cdot 10^{11}\ \text{J}}{3{,}6 \cdot 10^6\ \text{J/kWh}}'
+    op: 'Dzielimy $1{,}8$ przez $3{,}6$ (otrzymujemy $0{,}5$) oraz odejmujemy wykładniki ($11 - 6 = 5$)'
+    why: 'Jednostki $\text{J}$ skracają się, zostawiając kilowatogodziny ($\text{kWh}$). Następnie zamieniamy $0{,}5 \cdot 10^5$ na zwykłą liczbę $50\,000$.'
+  - eq: '\Delta E = 0{,}5 \cdot 10^5\ \text{kWh} = 50\,000\ \text{kWh}'
+result: 'Wydzielona energia wynosi **$1{,}8 \cdot 10^{11}\ \text{J}$** ($180\ \text{GJ}$), czyli **$50\,000\ \text{kWh}$**. Zaledwie dwa miligramy zamienionej masy to tyle energii, ile zużywa około $20$ mieszkań przez cały rok!'
 ```
 
 ```reveal
@@ -394,12 +436,12 @@ answer: 'Uran-235 najskuteczniej pochłania **powolne** neutrony, spowalniane pr
 ```quiz
 title: Sprawdź się
 questions:
-  - question: Co fizycznie oznacza wzór Alberta Einsteina E = mc² w kontekście energetyki jądrowej?
+  - question: 'Co fizycznie oznacza wzór Alberta Einsteina $E = mc^2$ w kontekście energetyki jądrowej?'
     options:
       - text: Masa jest skoncentrowaną formą energii, więc nawet mikroskopijny ubytek masy w reakcji jądrowej uwalnia ogromną ilość energii.
         correct: true
       - text: Aby uzyskać energię jądrową, trzeba rozpędzić uran do prędkości światła.
-        feedback: Prędkość światła c pełni we wzorze rolę stałego przelicznika jednostek między masą a energią; paliwo w reaktorze pozostaje w spoczynku.
+        feedback: 'Prędkość światła $c$ pełni we wzorze rolę stałego przelicznika jednostek między masą a energią; paliwo w reaktorze pozostaje w spoczynku.'
       - text: W reakcjach chemicznych, takich jak spalanie węgla, uwalnia się tyle samo energii na gram paliwa co w reakcjach jądrowych.
         feedback: Reakcje jądrowe uwalniają miliony razy więcej energii z tej samej masy niż spalanie węgla.
   - question: Jaką funkcję w reaktorze jądrowym pełnią pręty regulacyjne (wykonane np. z boru lub kadmu)?

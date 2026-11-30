@@ -82,7 +82,20 @@ Wyrób sobie nawyk **szacowania z głowy** przed naciśnięciem `=`:
 ```callout
 kind: ciekawostka
 title: Sprytna sztuczka na kalkulatorze prostym
-text: 'Na zwykłym kalkulatorze prostym nie ma przycisku potęgi ani pierwiastka czwartego stopnia, ale jest pierwiastek kwadratowy $\sqrt{\phantom{x}}$. Ponieważ dla każdej liczby nieujemnej $x \ge 0$ zachodzi $\sqrt{\sqrt{x}} = \left(x^{\frac{1}{2}}\right)^{\frac{1}{2}} = x^{\frac{1}{4}} = \sqrt[4]{x}$, dwukrotne naciśnięcie przycisku $\sqrt{\phantom{x}}$ oblicza **pierwiastek czwartego stopnia**! Sprawdź na liczbie $81$: pierwszy klik daje $9$, drugi klik daje $3$ – i faktycznie $3^4 = 81$!'
+text: |
+  Na zwykłym kalkulatorze prostym nie ma przycisku potęgi ani pierwiastka czwartego stopnia, ale jest pierwiastek kwadratowy $\sqrt{\phantom{x}}$. Dla każdej liczby nieujemnej $x \ge 0$ dwukrotne pierwiastkowanie daje:
+
+  $$
+  \sqrt{\sqrt{x}} = \left(x^{\frac{1}{2}}\right)^{\frac{1}{2}}
+  $$
+
+  Po pomnożeniu wykładników ($\frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$) otrzymujemy:
+
+  $$
+  x^{\frac{1}{4}} = \sqrt[4]{x}
+  $$
+
+  Zatem dwukrotne naciśnięcie przycisku $\sqrt{\phantom{x}}$ oblicza **pierwiastek czwartego stopnia**! Sprawdź na liczbie $81$: pierwszy klik daje $9$, drugi klik daje $3$ – i faktycznie $3^4 = 81$.
 ```
 
 ## Część B: Spotkanie z matematyką poza szkolną ławką (projekt)
@@ -147,10 +160,30 @@ Zobacz różnicę między pustym streszczeniem a prawdziwą refleksją:
 title: 'Zadanie 1: Diagnoza trzech wpisów na kalkulatorze naukowym'
 prompt: 'Chcesz policzyć wartości trzech wyrażeń: (a) $(-5)^2$, (b) $8^{\frac{2}{3}}$, (c) $\sin 30^\circ$. Na kalkulatorze naukowym (ustawionym przypadkiem w trybie `RAD`) wpisano kolejno: `-5^2`, `8^2/3` oraz `sin(30)`. Przewidź, jakie błędne wyniki wyświetli ekran, i napisz, jak poprawić każdy z trzech wpisów.'
 hint: 'Przypomnij sobie priorytet potęgowania nad znakiem minus, kolejność dzielenia w wykładniku oraz różnicę między stopniami (`DEG`) a radianami (`RAD`).'
-answer: |
-  - **(a) Wpis `-5^2`** daje **`-25`**, bo kalkulator najpierw liczy $5^2 = 25$, a potem dopisuje minus. **Poprawny wpis:** `(-5)^2`, co daje `25`.
-  - **(b) Wpis `8^2/3`** daje $\frac{64}{3} \approx$ **`21.333...`**, bo najpierw liczy $8^2$, a potem dzieli przez $3$. **Poprawny wpis:** `8^(2/3)`, co daje dokładnie `4`.
-  - **(c) Wpis `sin(30)` w trybie `RAD`** daje około **`-0.988`**, bo liczy sinus $30$ radianów. **Poprawa:** przełączyć kalkulator na tryb **`DEG`** i ponownie wpisać `sin(30)`, uzyskując dokładnie `0.5`.
+steps:
+  - label: 'Podpunkt a) – Brak nawiasu wokół liczby ujemnej'
+    text: 'Wpis `-5^2` kalkulator oblicza jako minus przed kwadratem piątki:'
+    eq: '-5^2 = -(5^2) = -25'
+    op: 'Poprawiamy wpis, biorąc liczbę ujemną w nawias: `(-5)^2`'
+    why: 'Potęgowanie ma wyższy priorytet niż znak minus stojący z przodu. Nawias sprawia, że podnosimy do kwadratu całą liczbę $-5$.'
+  - eq: '(-5)^2 = (-5) \cdot (-5) = 25'
+    op: 'Przechodzimy do podpunktu b) – brak nawiasu w wykładniku'
+    why: 'W zapisie liniowym `8^2/3` kalkulator wykonuje potęgowanie przed dzieleniem.'
+  - label: 'Podpunkt b) – Dzielenie po potęgowaniu zamiast w wykładniku'
+    text: 'Wpis `8^2/3` maszyna odczytuje jako potęgę $8^2$ podzieloną przez $3$:'
+    eq: '\frac{8^2}{3} = \frac{64}{3} \approx 21{,}333'
+    op: 'Poprawiamy wpis, otaczając ułamek w wykładniku nawiasem: `8^(2/3)`'
+    why: 'Nawias wymusza traktowanie całego ułamka $\frac{2}{3}$ jako wykładnika potęgi.'
+  - eq: '8^{\frac{2}{3}} = \left(\sqrt[3]{8}\right)^2 = 2^2 = 4'
+    op: 'Przechodzimy do podpunktu c) – tryb `RAD` kontra `DEG`'
+    why: 'W trybie radianów (`RAD`) argument `30` oznacza $30$ radianów, a nie $30^\circ$.'
+  - label: 'Podpunkt c) – Błędna jednostka kąta'
+    text: 'W trybie `RAD` wpis `sin(30)` daje wynik dla $30$ radianów:'
+    eq: '\sin(30\text{ rad}) \approx -0{,}988'
+    op: 'Przełączamy kalkulator na tryb stopni (`DEG`) i wpisujemy `sin(30)`'
+    why: 'W trybie `DEG` kalkulator liczy sinus kąta wyrażonego w stopniach.'
+  - eq: '\sin 30^\circ = 0{,}5'
+result: 'Poprawne wpisy i wyniki: (a) `(-5)^2` daje $25$; (b) `8^(2/3)` daje $4$; (c) w trybie `DEG` wpis `sin(30)` daje $0{,}5$.'
 ```
 
 ```reveal
@@ -159,9 +192,25 @@ prompt: |
   1. Na ekranie kalkulatora naukowego pojawił się wynik `2.5E-5`. Zapisz tę liczbę jako zwykły ułamek dziesiętny oraz nieskracalny ułamek zwykły.
   2. Oszacuj w głowie wartość wyrażenia $\frac{198 \cdot 51}{202}$ i bez użycia kalkulatora wskaż, który z trzech wyników z ekranu jest poprawny, a które dwa są ewidentnymi literówkami: `4.999`, `49.99`, `499.9`.
 hint: 'W (1) pamiętaj, że `E-5` oznacza mnożenie przez $10^{-5}$. W (2) zamień $198$ i $202$ w pamięci na $200$, a $51$ na $50$.'
-answer: |
-  1. Zapis `2.5E-5` oznacza $2{,}5 \cdot 10^{-5}$. Przesuwamy przecinek o $5$ miejsc w lewo: $0{,}000025$. Jako ułamek zwykły: $\frac{25}{1\,000\,000} = \frac{1}{40\,000}$.
-  2. Szacowanie z głowy: $198 \approx 200$, $202 \approx 200$, $51 \approx 50$. Zatem $\frac{198 \cdot 51}{202} \approx \frac{200 \cdot 50}{200} = 50$. Poprawny wynik z ekranu to **`49.99`** (dokładniej $49{,}990099\ldots$). Wyniki `4.999` i `499.9` różnią się od szacowania aż dziesięciokrotnie, więc są ewidentnymi błędami wprowadzania.
+steps:
+  - label: 'Część 1 – Zapis liczby 2.5E-5 jako ułamka dziesiętnego i zwykłego'
+    text: 'Symbol `E-5` oznacza mnożenie przez $10^{-5}$:'
+    eq: '2{,}5 \cdot 10^{-5}'
+    op: 'Przesuwamy przecinek o $5$ miejsc w lewo'
+    why: 'Ujemny wykładnik $-5$ oznacza pięciokrotne podzielenie przez $10$.'
+  - eq: '0{,}000025'
+    op: 'Zapisujemy ułamek dziesiętny w postaci ułamka zwykłego i skracamy przez $25$'
+    why: 'Sześć cyfr po przecinku oznacza mianownik $1\,000\,000$, a $1\,000\,000 : 25 = 40\,000$.'
+  - eq: '\frac{25}{1\,000\,000} = \frac{1}{40\,000}'
+    op: 'Przechodzimy do części 2 – szybkiego szacowania z głowy'
+    why: 'Zastępujemy liczby w pamięci bliskimi wartościami okrągłymi: $198 \approx 200$, $202 \approx 200$ oraz $51 \approx 50$.'
+  - label: 'Część 2 – Szacowanie rzędu wielkości'
+    eq: '\frac{198 \cdot 51}{202} \approx \frac{200 \cdot 50}{200}'
+    op: 'Skracamy $200$ w liczniku i mianowniku'
+    why: 'Jedno szybkie uproszczenie od razu pokazuje rząd wielkości wyniku.'
+  - eq: '\frac{200 \cdot 50}{200} = 50'
+    note: 'Dokładna wartość to $49{,}990099\ldots$. Wyniki `4.999` i `499.9` odbiegają dziesięciokrotnie, więc są ewidentnymi literówkami.'
+result: '1) `2.5E-5` to $0{,}000025 = \frac{1}{40\,000}$; 2) Poprawny wynik z ekranu to `49.99`.'
 ```
 
 ## Połącz ekran kalkulatora z diagnozą
@@ -191,7 +240,18 @@ questions:
         feedback: 'Nawias w `(-4)^2` obejmuje minus, więc kalkulator oblicza $(-4) \cdot (-4) = 16$.'
       - text: 'Pierwszy wpis da `16`, a drugi `-16`.'
         feedback: 'Dokładnie odwrotnie! To nawiasy sprawiają, że podnosimy do potęgi liczbę ujemną $-4$.'
-    explanation: 'Potęgowanie wiąże silniej niż znak minus przed liczbą, dlatego `-4^2 = -(4^2) = -16`, natomiast `(-4)^2 = (-4) · (-4) = 16`.'
+    explanation: |
+      Potęgowanie wiąże silniej niż znak minus przed liczbą. Bez nawiasu kalkulator oblicza:
+
+      $$
+      -4^2 = -(4^2) = -16
+      $$
+
+      Z nawiasem podnosimy do kwadratu całą liczbę ujemną:
+
+      $$
+      (-4)^2 = (-4) \cdot (-4) = 16
+      $$
   - question: 'Chcesz policzyć $\cos 60^\circ$ na kalkulatorze naukowym. Wpisujesz `cos(60)`, ale na ekranie pojawia się `-0.95241298...`. Jaka jest przyczyna?'
     options:
       - text: 'Kalkulator jest ustawiony w trybie radianów (`RAD`) zamiast stopni (`DEG`), więc obliczył cosinus kąta $60$ radianów.'
@@ -210,10 +270,21 @@ questions:
       - text: '$4\,800$'
         feedback: '$4\,800$ to zapis `4.8E3` (z dodatnim wykładnikiem $+3$). Minus przy wykładniku przesuwa przecinek w lewo!'
       - text: '$0{,}00048$'
-        feedback: 'Policz przesunięcia przecinka dla $10^{-3}$: $4{,}8 \to 0{,}48 \to 0{,}048 \to 0{,}0048$ (trzy miejsca w lewo, nie cztery!).'
+        feedback: 'Dla $10^{-3}$ przesuwamy przecinek dokładnie o $3$ miejsca w lewo – z $4{,}8$ otrzymujemy $0{,}0048$, nie $0{,}00048$!'
       - text: '$-14{,}4$'
         feedback: 'Litera `E` nie oznacza mnożenia przez $-3$, lecz mnożenie przez potęgę dziesiątki $10^{-3}$.'
-    explanation: 'Zapis `4.8E-3` to skrót notacji naukowej $4{,}8 \cdot 10^{-3} = \frac{4{,}8}{1\,000} = 0{,}0048$.'
+    explanation: |
+      Zapis `4.8E-3` to skrót notacji naukowej:
+
+      $$
+      4{,}8 \cdot 10^{-3} = \frac{4{,}8}{1\,000}
+      $$
+
+      Po przesunięciu przecinka o $3$ miejsca w lewo dostajemy:
+
+      $$
+      0{,}0048
+      $$
   - question: 'Która z poniższych strategii najlepiej spełnia cel **notatki refleksyjnej** po spotkaniu lub wykładzie popularnonaukowym z matematyki?'
     options:
       - text: 'Wyjaśnienie własnymi słowami jednej zaskakującej idei z wykładu, połączenie jej z poznanym w szkole pojęciem oraz sformułowanie własnego pytania na przyszłość.'

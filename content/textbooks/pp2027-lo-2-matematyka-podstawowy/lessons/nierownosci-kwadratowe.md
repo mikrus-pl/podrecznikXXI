@@ -27,7 +27,7 @@ $$
 
 Liczba $-5$ spełnia nierówność, podobnie jak $-4$, $-10$ czy $-100$, a wszystkie te liczby tajemniczo **zniknęły** z odpowiedzi $x > 3$! Skąd wziął się ten błąd? Z faktu, że $\sqrt{x^2} = \lvert x \rvert$, a nie samo $x$ – po spierwiastkowaniu dostajesz nierówność $\lvert x \rvert > 3$, która obejmuje także liczby ujemne leżące dalej niż $3$ od zera.
 
-Podobna katastrofa zdarza się przy nierówności $x^2 - 4x < 0$, gdy ktoś podzieli obie strony przez $x$ i napisze $x - 4 < 0 \implies x < 4$. Nie wolno dzielić nierówności przez niewiadomą $x$, bo nie wiesz, czy $x$ jest dodatnie (znak zostaje), ujemne (znak musi się odwrócić!), czy równe zero (dzielenie zakazane!). Dla $x = -2$ dostajemy $(-2)^2 - 4 \cdot (-2) = 4 + 8 = 12$, co wcale nie jest mniejsze od zera!
+Podobna katastrofa zdarza się przy nierówności $x^2 - 4x < 0$, gdy ktoś podzieli obie strony przez $x$ i napisze $x - 4 < 0$, czyli $x < 4$. Nie wolno dzielić nierówności przez niewiadomą $x$, bo nie wiesz, czy $x$ jest dodatnie (znak zostaje), ujemne (znak musi się odwrócić!), czy równe zero (dzielenie zakazane!). Dla $x = -2$ dostajemy $(-2)^2 - 4 \cdot (-2)$, co daje $4 + 8 = 12$, a ta liczba wcale nie jest mniejsza od zera!
 
 Jak rozwiązywać nierówności kwadratowe tak, żeby **nigdy** nie zgubić żadnego przedziału i nie zgadywać znaków? Wystarczy spojrzeć na nie oczami geometrii.
 
@@ -123,12 +123,12 @@ text: 'To prawda dla **równania** kwadratowego ($ax^2 + bx + c = 0$ przy $\Delt
    $$
    Natomiast ostra nierówność $(x - 3)^2 < 0$ nie ma żadnych rozwiązań: $x \in \emptyset$.
 
-3. **$x^2 + 5 < 0$** – tutaj $\Delta = 0^2 - 4 \cdot 1 \cdot 5 = -20 < 0$ i $a = 1 > 0$. Cała parabola wisi na wysokości co najmniej $5$ nad osią $OX$, więc nigdy nie schodzi poniżej zera:
+3. **$x^2 + 5 < 0$** – tutaj $a = 1 > 0$, a wyróżnik wynosi $\Delta = 0^2 - 4 \cdot 1 \cdot 5 = -20$ (czyli $\Delta < 0$). Cała parabola wisi na wysokości co najmniej $5$ nad osią $OX$, więc nigdy nie schodzi poniżej zera:
    $$
    x \in \emptyset \quad \text{(brak rozwiązań)}
    $$
 
-4. **$-x^2 + 2x - 5 < 0$** – tutaj $\Delta = 2^2 - 4 \cdot (-1) \cdot (-5) = 4 - 20 = -16 < 0$ i $a = -1 < 0$. Cała parabola leży ściśle **pod** osią $OX$, a pytanie brzmi właśnie „gdzie jest $< 0$?” – wszędzie!
+4. **$-x^2 + 2x - 5 < 0$** – tutaj $a = -1 < 0$, a wyróżnik wynosi $\Delta = 4 - 20 = -16$ (ponieważ $2^2 - 4 \cdot (-1) \cdot (-5) = -16 < 0$). Cała parabola leży ściśle **pod** osią $OX$, a pytanie brzmi właśnie „gdzie jest $< 0$?” – wszędzie!
    $$
    x \in \mathbb{R}
    $$
@@ -139,83 +139,123 @@ text: 'To prawda dla **równania** kwadratowego ($ax^2 + bx + c = 0$ przy $\Delt
 
 Rozwiąż nierówność $2x^2 - 5x - 3 \le 0$.
 
-**Rozwiązanie:**
-
-1. Po prawej stronie jest już zero. Mamy $a = 2 > 0$, $b = -5$, $c = -3$.
-2. Wyznaczamy miejsca zerowe:
-   $$
-   \Delta = (-5)^2 - 4 \cdot 2 \cdot (-3) = 25 + 24 = 49, \qquad \sqrt{\Delta} = 7
-   $$
-   $$
-   x_1 = \frac{5 - 7}{2 \cdot 2} = \frac{-2}{4} = -\frac{1}{2}, \qquad x_2 = \frac{5 + 7}{2 \cdot 2} = \frac{12}{4} = 3
-   $$
-3. Szkic: ramiona w górę ($a = 2 > 0$), miejsca zerowe $-\frac{1}{2}$ i $3$ z **kółkami zamalowanymi** (bo znak $\le$). Szukamy fragmentu POD osią lub na osi – to „brzuch” paraboli między pierwiastkami.
-4. Odczytujemy rozwiązanie:
-   $$
-   x \in \left[-\frac{1}{2};\; 3\right]
-   $$
-   Szybka kontrola dla $x = 0 \in \left[-\frac{1}{2}; 3\right]$: $2 \cdot 0^2 - 5 \cdot 0 - 3 = -3 \le 0$ – zgadza się!
+```derivation
+title: 'Przykład 1 – Rozwiązanie nierówności 2x² - 5x - 3 ≤ 0'
+intro: 'Po prawej stronie jest już zero, a współczynniki wynoszą $a = 2 > 0$, $b = -5$, $c = -3$.'
+steps:
+  - label: 'Krok 1 – Wyróżnik $\Delta$'
+    eq: '\Delta = (-5)^2 - 4 \cdot 2 \cdot (-3) = 25 + 24 = 49'
+    note: 'Ponieważ $\Delta > 0$, mamy dwa miejsca zerowe oraz $\sqrt{\Delta} = 7$.'
+    op: 'Obliczamy pierwsze miejsce zerowe $x_1$'
+    why: 'Wyznaczamy punkty przecięcia paraboli z osią $OX$ ze wzoru $x_{1,2} = \frac{-b \pm \sqrt{\Delta}}{2a}$.'
+  - label: 'Krok 2 – Miejsca zerowe paraboli'
+    eq: 'x_1 = \frac{5 - 7}{2 \cdot 2} = -\frac{1}{2}'
+    op: 'Obliczamy drugie miejsce zerowe $x_2$'
+    why: 'Bierzemy znak plus przed $\sqrt{\Delta}$.'
+  - eq: 'x_2 = \frac{5 + 7}{2 \cdot 2} = 3'
+    op: 'Szkicujemy parabolę i odczytujemy przedział z osi $OX$'
+    why: 'Ramiona idą w górę ($a = 2 > 0$), a znak $\le$ oznacza kółka zamalowane w miejscach zerowych i wybór części leżącej pod osią lub na osi – między pierwiastkami.'
+  - label: 'Krok 3 – Zbiór rozwiązań'
+    eq: 'x \in \left[-\frac{1}{2};\; 3\right]'
+    note: 'Szybka kontrola dla $x = 0 \in \left[-\frac{1}{2}; 3\right]$: podstawiając $0$, dostajemy $-3 \le 0$ – zgadza się!'
+result: 'Rozwiązaniem nierówności jest przedział domknięty $x \in \left[-\frac{1}{2};\; 3\right]$.'
+```
 
 ### Przykład 2: Ramiona w dół i porządkowanie nierówności
 
 Rozwiąż nierówność $-x^2 + 4x > 3$.
 
-**Rozwiązanie:**
+```derivation
+title: 'Przykład 2 – Rozwiązanie nierówności -x² + 4x > 3'
+steps:
+  - label: 'Krok 1 – Zero po prawej stronie'
+    eq: '-x^2 + 4x > 3'
+    op: 'Przenosimy $3$ na lewą stronę'
+    why: 'Aby porównać wykres paraboli z osią $OX$ ($y = 0$), po prawej stronie nierówności musi stać zero.'
+  - eq: '-x^2 + 4x - 3 > 0'
+    note: 'Odczytujemy współczynniki: $a = -1 < 0$, $b = 4$, $c = -3$.'
+    op: 'Obliczamy wyróżnik $\Delta$'
+    why: 'Sprawdzamy, w ilu punktach parabola przecina oś $OX$.'
+  - label: 'Krok 2 – Wyróżnik $\Delta$'
+    eq: '\Delta = 4^2 - 4 \cdot (-1) \cdot (-3) = 16 - 12 = 4'
+    note: 'Stąd $\sqrt{\Delta} = 2$.'
+    op: 'Obliczamy pierwsze miejsce zerowe $x_1$'
+    why: 'Podstawiamy $b = 4$, $\sqrt{\Delta} = 2$ oraz $2a = -2$ do wzoru na pierwiastki.'
+  - label: 'Krok 3 – Miejsca zerowe paraboli'
+    eq: 'x_1 = \frac{-4 - 2}{2 \cdot (-1)} = 3'
+    op: 'Obliczamy drugie miejsce zerowe $x_2$'
+    why: 'Bierzemy znak plus przed $\sqrt{\Delta}$.'
+  - eq: 'x_2 = \frac{-4 + 2}{2 \cdot (-1)} = 1'
+    op: 'Szkicujemy parabolę z ramionami w dół i odczytujemy zbiór rozwiązań'
+    why: 'Ponieważ $a = -1 < 0$, ramiona idą w dół, a ostry znak $>$ daje kółka otwarte w $1$ i $3$. Wybrzuszenie paraboli wisi nad osią $OX$ dokładnie między $1$ a $3$.'
+  - label: 'Krok 4 – Zbiór rozwiązań'
+    eq: 'x \in (1;\; 3)'
+    note: 'Kontrola dla $x = 2 \in (1; 3)$: lewa strona daje $-2^2 + 4 \cdot 2 = 4$, a $4 > 3$ – zgadza się!'
+result: 'Rozwiązaniem nierówności jest przedział otwarty $x \in (1;\; 3)$.'
+```
 
-1. Przerzucamy $3$ na lewą stronę:
-   $$
-   -x^2 + 4x - 3 > 0
-   $$
-2. Mamy $a = -1 < 0$, $b = 4$, $c = -3$. Liczymy miejsca zerowe:
-   $$
-   \Delta = 4^2 - 4 \cdot (-1) \cdot (-3) = 16 - 12 = 4, \qquad \sqrt{\Delta} = 2
-   $$
-   $$
-   x_1 = \frac{-4 - 2}{2 \cdot (-1)} = \frac{-6}{-2} = 3, \qquad x_2 = \frac{-4 + 2}{2 \cdot (-1)} = \frac{-2}{-2} = 1
-   $$
-3. Szkic: ramiona skierowane **w dół** ($a = -1 < 0$), kółka **otwarte** (bo ostry znak $>$) w punktach $1$ i $3$. Wybrzuszenie paraboli wisi NAD osią $OX$ między $1$ a $3$:
-   $$
-   x \in (1;\; 3)
-   $$
-   Kontrola dla $x = 2 \in (1; 3)$: $-2^2 + 4 \cdot 2 = -4 + 8 = 4 > 3$ – zgadza się!
-   *(Wskazówka: jeśli wolisz zawsze rysować ramiona w górę, pomnóż $-x^2 + 4x - 3 > 0$ obustronnie przez $-1$ i odwróć znak: $x^2 - 4x + 3 < 0$. Szukasz wtedy części POD osią dla ramion w górę i dostajesz ten sam przedział $(1; 3)$!)*
+*(Wskazówka: jeśli wolisz zawsze rysować ramiona w górę, pomnóż $-x^2 + 4x - 3 > 0$ obustronnie przez $-1$ i odwróć znak nierówności: dostaniesz $x^2 - 4x + 3 < 0$. Szukasz wtedy części pod osią dla ramion w górę i otrzymujesz dokładnie ten sam przedział $(1; 3)$!)*
 
 ### Przykład 3: Szybki rozkład bez delty (i zakaz dzielenia przez x!)
 
 Rozwiąż nierówność $3x^2 \ge 12x$.
 
-**Rozwiązanie:**
-
-Nie dzielimy przez $x$! Przenosimy $12x$ na lewą stronę i wyłączamy wspólny czynnik przed nawias:
-
-$$
-3x^2 - 12x \ge 0 \iff 3x(x - 4) \ge 0
-$$
-
-Miejsca zerowe odczytujemy natychmiast: $3x = 0 \implies x_1 = 0$ oraz $x - 4 = 0 \implies x_2 = 4$.
-Ramiona idą w górę ($a = 3 > 0$), kółka są zamalowane ($\ge$), a my szukamy części NAD osią lub na osi (zewnętrzne skrzydła):
-
-$$
-x \in (-\infty;\; 0] \cup [4;\; +\infty)
-$$
-
-Kontrola: dla $x = 5$ mamy $3 \cdot 25 = 75 \ge 60$ (zgadza się), a dla $x = 1$ spoza zbioru $3 \cdot 1 = 3 \not\ge 12$ (również zgodnie z oczekiwaniami).
+```derivation
+title: 'Przykład 3 – Rozwiązanie nierówności 3x² ≥ 12x bez delty'
+steps:
+  - label: 'Krok 1 – Przeniesienie wszystkich wyrazów na lewą stronę'
+    eq: '3x^2 - 12x \ge 0'
+    op: 'Wyłączamy wspólny czynnik $3x$ przed nawias'
+    why: 'Nie wolno dzielić nierówności przez niewiadomą $x$! Rozkład na czynniki natychmiast odsłania oba miejsca zerowe bez liczenia delty.'
+  - label: 'Krok 2 – Postać iloczynowa'
+    eq: '3x(x - 4) \ge 0'
+    op: 'Przyrównujemy pierwszy czynnik do zera ($3x = 0$)'
+    why: 'Iloczyn wynosi zero, gdy co najmniej jeden z jego czynników wynosi zero.'
+  - label: 'Krok 3 – Miejsca zerowe paraboli'
+    eq: 'x_1 = 0'
+    op: 'Przyrównujemy drugi czynnik do zera ($x - 4 = 0$)'
+    why: 'Dodając $4$ do obu stron, otrzymujemy drugie miejsce zerowe.'
+  - eq: 'x_2 = 4'
+    op: 'Szkicujemy parabolę i odczytujemy przedziały'
+    why: 'Ramiona idą w górę ($a = 3 > 0$), znak $\ge$ daje kółka zamalowane, a część nad osią lub na osi tworzą dwa zewnętrzne skrzydła.'
+  - label: 'Krok 4 – Zbiór rozwiązań'
+    eq: 'x \in (-\infty;\; 0] \cup [4;\; +\infty)'
+    note: 'Kontrola: dla $x = 5$ mamy $75 \ge 60$ (prawda), a dla $x = 1$ spoza zbioru mamy $3 \ge 12$ (fałsz).'
+result: 'Rozwiązaniem nierówności jest suma dwóch przedziałów: $x \in (-\infty;\; 0] \cup [4;\; +\infty)$.'
+```
 
 ### Przykład 4: Dwa przypadki szczególne
 
-a) Rozwiąż $4x^2 - 12x + 9 \le 0$.
-Rozpoznajemy wzór skróconego mnożenia $(2x - 3)^2 \le 0$ (lub liczymy $\Delta = (-12)^2 - 4 \cdot 4 \cdot 9 = 144 - 144 = 0$, $x_0 = \frac{12}{8} = \frac{3}{2}$). Parabola ma ramiona w górę i dotyka osi $OX$ tylko w punkcie $\frac{3}{2}$, nigdzie nie schodzi pod oś. Stąd jedynym rozwiązaniem jest:
+```derivation
+title: 'Przykład 4a – Przypadek szczególny Δ = 0: 4x² - 12x + 9 ≤ 0'
+steps:
+  - label: 'Krok 1 – Rozpoznanie wzoru skróconego mnożenia'
+    eq: '4x^2 - 12x + 9 \le 0'
+    op: 'Zwijamy lewą stronę w kwadrat różnicy'
+    why: 'Mamy $(2x)^2 - 2 \cdot 2x \cdot 3 + 3^2$, więc od razu widzimy kwadrat $(2x - 3)^2$ (alternatywnie: $\Delta = 144 - 144 = 0$ i $x_0 = \frac{12}{8} = \frac{3}{2}$).'
+  - label: 'Krok 2 – Postać z kwadratem'
+    eq: '(2x - 3)^2 \le 0'
+    op: 'Sprawdzamy położenie paraboli na osi $OX$'
+    why: 'Parabola ma ramiona w górę ($a = 4 > 0$) i tylko dotyka osi $OX$ w punkcie $x_0 = \frac{3}{2}$. Nigdzie nie schodzi pod oś, więc jedyną szansą na spełnienie warunku $\le 0$ jest sama równość z zerem.'
+  - label: 'Krok 3 – Jedyne rozwiązanie'
+    eq: '2x - 3 = 0'
+    op: 'Wyznaczamy $x$'
+    why: 'Dodajemy $3$ i dzielimy przez $2$.'
+  - eq: 'x = \frac{3}{2}'
+result: 'Zbiór rozwiązań jest jednoelementowy: $x \in \left\{\frac{3}{2}\right\}$.'
+```
 
-$$
-x = \frac{3}{2} \quad \left(\text{zbiór rozwiązań: } \left\{\frac{3}{2}\right\}\right)
-$$
-
-b) Rozwiąż $-2x^2 + 4x - 7 < 0$.
-Liczymy wyróżnik: $\Delta = 4^2 - 4 \cdot (-2) \cdot (-7) = 16 - 56 = -40 < 0$. Brak miejsc zerowych, a ponieważ $a = -2 < 0$, cała parabola leży ściśle pod osią $OX$. Warunek $< 0$ zachodzi dla każdego $x$:
-
-$$
-x \in \mathbb{R}
-$$
+```derivation
+title: 'Przykład 4b – Przypadek szczególny Δ < 0: -2x² + 4x - 7 < 0'
+steps:
+  - label: 'Krok 1 – Obliczenie wyróżnika $\Delta$'
+    eq: '\Delta = 4^2 - 4 \cdot (-2) \cdot (-7) = 16 - 56 = -40'
+    op: 'Analizujemy położenie paraboli względem osi $OX$'
+    why: 'Ponieważ $\Delta = -40 < 0$, parabola nie ma miejsc zerowych. Współczynnik $a = -2 < 0$ oznacza ramiona w dół, więc cały wykres leży ściśle pod osią $OX$.'
+  - label: 'Krok 2 – Odczyt zbioru rozwiązań'
+    eq: 'x \in \mathbb{R}'
+result: 'Warunek $< 0$ zachodzi dla każdej liczby rzeczywistej: $x \in \mathbb{R}$.'
+```
 
 ## Czas na samodzielną próbę
 
@@ -223,29 +263,59 @@ $$
 title: Zadanie 1 – Najpierw uporządkuj, potem narysuj
 prompt: 'Rozwiąż nierówność kwadratową $x(x - 2) < 8$.'
 hint: 'Wymnóż nawias po lewej stronie i przenieś $8$ na lewo, aby po prawej stronie otrzymać zero. Zwróć uwagę na rodzaj kółek przy ostrym znaku $<$.'
-answer: |
-  Przekształcamy nierówność do postaci z zerem po prawej stronie:
-  $x^2 - 2x < 8 \iff x^2 - 2x - 8 < 0$.
-
-  Wyznaczamy miejsca zerowe trójmianu $f(x) = x^2 - 2x - 8$:
-  - $\Delta = (-2)^2 - 4 \cdot 1 \cdot (-8) = 4 + 32 = 36$, więc $\sqrt{\Delta} = 6$,
-  - $x_1 = \frac{2 - 6}{2} = -2$, $x_2 = \frac{2 + 6}{2} = 4$.
-
-  Ramiona paraboli skierowane są w górę ($a = 1 > 0$), a znak nierówności to $<$ (szukamy części ściśle POD osią, kółka otwarte).
-  **Odpowiedź:** $x \in (-2; 4)$.
+steps:
+  - label: 'Krok 1 – Wymnożenie nawiasu'
+    eq: 'x^2 - 2x < 8'
+    op: 'Przenosimy $8$ na lewą stronę nierówności'
+    why: 'Aby odczytać znak trójmianu z wykresu paraboli, po prawej stronie musi stać zero.'
+  - label: 'Krok 2 – Postać uporządkowana'
+    eq: 'x^2 - 2x - 8 < 0'
+    note: 'Współczynniki wynoszą $a = 1 > 0$, $b = -2$, $c = -8$.'
+    op: 'Obliczamy wyróżnik $\Delta = b^2 - 4ac$'
+    why: 'Wyznaczamy miejsca zerowe trójmianu $f(x) = x^2 - 2x - 8$.'
+  - label: 'Krok 3 – Wyróżnik $\Delta$'
+    eq: '\Delta = (-2)^2 - 4 \cdot 1 \cdot (-8) = 4 + 32 = 36'
+    note: 'Stąd $\sqrt{\Delta} = 6$.'
+    op: 'Obliczamy pierwsze miejsce zerowe $x_1$'
+    why: 'Stosujemy wzór na pierwiastki dla $b = -2$, $\sqrt{\Delta} = 6$ i $2a = 2$.'
+  - label: 'Krok 4 – Miejsca zerowe paraboli'
+    eq: 'x_1 = \frac{2 - 6}{2} = -2'
+    op: 'Obliczamy drugie miejsce zerowe $x_2$'
+    why: 'Bierzemy znak plus przed $\sqrt{\Delta}$.'
+  - eq: 'x_2 = \frac{2 + 6}{2} = 4'
+    op: 'Szkicujemy parabolę i odczytujemy przedział pod osią $OX$'
+    why: 'Ramiona idą w górę ($a = 1 > 0$), a ostry znak $<$ wymaga kółek otwartych i wyboru części leżącej ściśle pod osią – pomiędzy pierwiastkami.'
+  - label: 'Krok 5 – Zbiór rozwiązań'
+    eq: 'x \in (-2;\; 4)'
+result: 'Rozwiązaniem nierówności jest przedział otwarty $x \in (-2;\; 4)$.'
 ```
 
 ```reveal
 title: Zadanie 2 – Cztery warianty tej samej pułapki
 prompt: 'Dla funkcji $f(x) = -(x + 2)^2$ rozwiąż wszystkie cztery nierówności: a) $-(x + 2)^2 < 0$, b) $-(x + 2)^2 \le 0$, c) $-(x + 2)^2 > 0$, d) $-(x + 2)^2 \ge 0$.'
 hint: 'Narysuj jedną wspólną parabolę: ma ramiona w dół ($a = -1 < 0$) i dotyka osi $OX$ w jednym punkcie $x_0 = -2$. Potem dla każdego podpunktu spójrz na ten rysunek!'
-answer: |
-  Parabola $y = -(x + 2)^2$ ma ramiona skierowane **w dół** ($a = -1 < 0$) i jedno miejsce zerowe (punkt styczności z osią $OX$) w $x_0 = -2$. Wszędzie poza punktem $x = -2$ wykres leży pod osią $OX$.
-
-  - **a) $-(x + 2)^2 < 0$:** ściśle pod osią – wszystkie liczby z wyjątkiem punktu styczności, czyli $x \in \mathbb{R} \setminus \{-2\}$.
-  - **b) $-(x + 2)^2 \le 0$:** pod osią lub na osi – każda liczba rzeczywista, czyli $x \in \mathbb{R}$.
-  - **c) $-(x + 2)^2 > 0$:** ściśle nad osią – parabola nigdzie nie wchodzi nad oś, czyli $x \in \emptyset$ (brak rozwiązań).
-  - **d) $-(x + 2)^2 \ge 0$:** nad osią lub na osi – jedyny punkt leżący na osi to $x = -2$, czyli $x \in \{-2\}$.
+steps:
+  - label: 'Analiza wspólnego wykresu'
+    text: 'Parabola $y = -(x + 2)^2$ ma ramiona skierowane w dół ($a = -1 < 0$) i jedno miejsce zerowe (punkt styczności z osią $OX$):'
+    eq: 'x_0 = -2'
+    note: 'Wszędzie poza punktem $x = -2$ wykres leży ściśle pod osią $OX$.'
+    op: 'Podpunkt a): szukamy wartości ściśle ujemnych ($< 0$)'
+    why: 'Ściśle pod osią leżą wszystkie punkty paraboli z wyjątkiem samego wierzchołka stycznego do osi ($x = -2$).'
+  - label: 'Podpunkt a) $-(x + 2)^2 < 0$'
+    eq: 'x \in \mathbb{R} \setminus \{-2\}'
+    op: 'Podpunkt b): dopuszczamy także zero ($\le 0$)'
+    why: 'Skoro punkt styczności $x = -2$ również spełnia warunek $\le 0$, do rozwiązania trafia już każda liczba rzeczywista.'
+  - label: 'Podpunkt b) $-(x + 2)^2 \le 0$'
+    eq: 'x \in \mathbb{R}'
+    op: 'Podpunkt c): szukamy wartości ściśle dodatnich ($> 0$)'
+    why: 'Parabola nigdzie nie wznosi się nad oś $OX$, więc żaden argument nie daje wartości dodatniej.'
+  - label: 'Podpunkt c) $-(x + 2)^2 > 0$'
+    eq: 'x \in \emptyset'
+    op: 'Podpunkt d): dopuszczamy zero przy warunku $\ge 0$'
+    why: 'Wartości dodatnich nie ma, ale dokładnie dla $x = -2$ wartość funkcji wynosi $0$, co spełnia nierówność nieostrą $\ge 0$.'
+  - label: 'Podpunkt d) $-(x + 2)^2 \ge 0$'
+    eq: 'x \in \{-2\}'
+result: 'Odpowiedzi: a) $x \in \mathbb{R} \setminus \{-2\}$, b) $x \in \mathbb{R}$, c) $x \in \emptyset$, d) $x \in \{-2\}$.'
 ```
 
 ## Trening na przypadkach szczególnych
@@ -299,7 +369,28 @@ questions:
         correct: true
       - text: '$x \in [-4; 2]$'
         feedback: 'Sprawdź znaki pierwiastków: dla $x = 4$ mamy $-16 + 8 + 8 = 0$, a dla $x = -2$ mamy $-4 - 4 + 8 = 0$. Miejsca zerowe to $-2$ i $4$.'
-    explanation: 'Liczymy $\Delta = 2^2 - 4(-1)(8) = 36$, $\sqrt{\Delta} = 6$, skąd $x_1 = \frac{-2 - 6}{-2} = 4$ oraz $x_2 = \frac{-2 + 6}{-2} = -2$. Ramiona idą w dół ($a = -1 < 0$), więc wartości nieujemne ($\ge 0$) leżą między miejscami zerowymi wraz z nimi: $x \in [-2; 4]$.'
+    explanation: |
+      Najpierw obliczamy wyróżnik $\Delta$:
+
+      $$
+      \Delta = 2^2 - 4 \cdot (-1) \cdot 8 = 36
+      $$
+
+      Stąd $\sqrt{\Delta} = 6$, więc wyznaczamy oba miejsca zerowe:
+
+      $$
+      x_1 = \frac{-2 - 6}{-2} = 4
+      $$
+
+      $$
+      x_2 = \frac{-2 + 6}{-2} = -2
+      $$
+
+      Ramiona paraboli idą w dół ($a = -1 < 0$), dlatego wartości nieujemne ($\ge 0$) leżą między miejscami zerowymi wraz z nimi:
+
+      $$
+      x \in [-2;\; 4]
+      $$
 
   - question: 'Ile liczb całkowitych spełnia nierówność $x^2 - 5x < 0$?'
     options:

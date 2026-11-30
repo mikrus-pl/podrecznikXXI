@@ -42,10 +42,16 @@ $$
 a_{\text{d}} = \frac{v^2}{r}
 $$
 
-A skoro ciało ma przyspieszenie $\vec{a}_{\text{d}}$, to zgodnie z II zasadą dynamiki Newtona ($\vec{F}_{\text{w}} = m \cdot \vec{a}$) musi działać na nie niezrównoważona siła skierowana dokładnie tak samo jak to przyspieszenie – **do środka okręgu**! Wstawiamy $a_{\text{d}}$ do II zasady Newtona i dostajemy wzór na **siłę dośrodkową**:
+A skoro ciało ma przyspieszenie $\vec{a}_{\text{d}}$, to zgodnie z II zasadą dynamiki Newtona ($\vec{F}_{\text{w}} = m \cdot \vec{a}$) musi działać na nie niezrównoważona siła skierowana dokładnie tak samo jak to przyspieszenie – **do środka okręgu**:
 
 $$
-F_{\text{d}} = m \cdot a_{\text{d}} = \frac{m \cdot v^2}{r}
+F_{\text{d}} = m \cdot a_{\text{d}}
+$$
+
+Podstawiając $a_{\text{d}} = \frac{v^2}{r}$, dostajemy wzór na **siłę dośrodkową**:
+
+$$
+F_{\text{d}} = \frac{m \cdot v^2}{r}
 $$
 
 Teraz najważniejsze odczarowanie w całej mechanice – zrozum to **na chłopski rozum**!
@@ -105,34 +111,56 @@ steps:
 done: Rozumiem rolę masy, promienia i kwadratu prędkości
 ```
 
-### Przykład 1: Samochód wjeżdża w zakręt dwa razy szybciej
+```derivation
+title: 'Przykład 1: Samochód wjeżdża w zakręt dwa razy szybciej'
+intro: 'Samochód o masie $m = 1\,200\text{ kg}$ pokonuje poziomy zakręt o promieniu $r = 50\text{ m}$. Obliczmy wartość siły tarcia (pełniącej rolę siły dośrodkowej) przy prędkości $v_1 = 10\text{ m/s}$ ($36\text{ km/h}$) oraz po podwojeniu prędkości do $v_2 = 20\text{ m/s}$ ($72\text{ km/h}$).'
+steps:
+  - label: 'Krok 1 – Siła dośrodkowa dla $v_1 = 10\text{ m/s}$'
+    eq: 'F_{\text{d}1} = \frac{m \cdot v_1^2}{r}'
+    op: 'Podstawiamy $m = 1\,200\text{ kg}$, $v_1 = 10\text{ m/s}$ oraz $r = 50\text{ m}$'
+    why: 'We wzorze na siłę dośrodkową $F_{\text{d}}$ (*centripetal force*, $\text{N}$) występują masa $m$ (*mass*), prędkość $v$ (*velocity*) podniesiona do kwadratu oraz promień zakrętu $r$ (*radius*).'
+  - eq: 'F_{\text{d}1} = \frac{1\,200\text{ kg} \cdot (10\text{ m/s})^2}{50\text{ m}}'
+    op: 'Obliczamy $10^2 = 100$ i upraszczamy jednostki do niutonów ($\text{N}$)'
+    why: 'Kwadrat prędkości ma jednostkę $\text{m}^2/\text{s}^2$; po skróceniu jednego metra z mianownikiem zostaje $\text{kg}\cdot\text{m/s}^2 = \text{N}$.'
+  - eq: 'F_{\text{d}1} = \frac{1\,200 \cdot 100}{50}\text{ N}'
+    op: 'Skracamy $100 / 50 = 2$ i mnożymy przez $1\,200$'
+    why: 'Otrzymujemy siłę tarcia potrzebną przy prędkości $36\text{ km/h}$.'
+  - eq: 'F_{\text{d}1} = 2\,400\text{ N}'
+    op: 'Powtarzamy rachunek dla podwojonej prędkości $v_2 = 20\text{ m/s}$'
+    why: 'Ponieważ prędkość stoi w kwadracie ($v^2$), jej podwojenie zwiększy wymaganą siłę aż czterokrotnie.'
+  - label: 'Krok 2 – Siła dośrodkowa dla $v_2 = 20\text{ m/s}$'
+    eq: 'F_{\text{d}2} = \frac{1\,200\text{ kg} \cdot (20\text{ m/s})^2}{50\text{ m}}'
+    op: 'Obliczamy $20^2 = 400$ i porządkujemy ułamek'
+    why: 'Zamiast $100$ w liczniku pojawia się aż $400$.'
+  - eq: 'F_{\text{d}2} = \frac{1\,200 \cdot 400}{50}\text{ N}'
+    op: 'Dzielimy $400$ przez $50$ ($8$) i mnożymy przez $1\,200$'
+    why: 'Wyznaczamy nową wymaganą siłę tarcia opon o asfalt.'
+  - eq: 'F_{\text{d}2} = 9\,600\text{ N}'
+result: 'Prędkość wzrosła $2\times$, a wymagana przyczepność podskoczyła aż **$4\times$** – z **$2\,400\text{ N}$** do **$9\,600\text{ N}$**!'
+```
 
-Samochód o masie $m = 1\,200\text{ kg}$ pokonuje poziomy zakręt o promieniu $r = 50\text{ m}$. Oblicz wartość siły tarcia (pełniącej rolę siły dośrodkowej) potrzebnej do utrzymania toru jazdy przy prędkości:
-1. $v_1 = 10\text{ m/s}$ ($36\text{ km/h}$),
-2. $v_2 = 20\text{ m/s}$ ($72\text{ km/h}$).
+**Wnioski z życia:** Na idealnie suchym asfalcie opony takiego auta mogą wygenerować maksymalnie około $9\,500\text{–}10\,000\text{ N}$ tarcia – więc przy $72\text{ km/h}$ jedziesz na absolutnej granicy poślizgu. A gdy spadnie deszcz lub pojawi się lód, maksymalne tarcie spada nawet poniżej $1\,500\text{ N}$: wówczas nawet przy $36\text{ km/h}$ tarcie nie udźwignie etatu siły dośrodkowej i samochód wyleci z zakrętu po stycznej!
 
-**Rozwiązanie:**
-1. Dla $v_1 = 10\text{ m/s}$:
-   $$
-   F_{\text{d}1} = \frac{m \cdot v_1^2}{r} = \frac{1\,200\text{ kg} \cdot (10\text{ m/s})^2}{50\text{ m}} = \frac{1\,200 \cdot 100}{50}\text{ N} = 2\,400\text{ N}
-   $$
-2. Dla $v_2 = 20\text{ m/s}$:
-   $$
-   F_{\text{d}2} = \frac{m \cdot v_2^2}{r} = \frac{1\,200\text{ kg} \cdot (20\text{ m/s})^2}{50\text{ m}} = \frac{1\,200 \cdot 400}{50}\text{ N} = 9\,600\text{ N}
-   $$
-
-**Wnioski z życia:** Prędkość wzrosła $2\times$, a wymagana przyczepność podskoczyła aż $4\times$ (z $2\,400\text{ N}$ do $9\,600\text{ N}$)! Na idealnie suchym asfalcie opony takiego auta mogą wygenerować maksymalnie około $9\,500\text{–}10\,000\text{ N}$ tarcia – więc przy $72\text{ km/h}$ jedziesz na absolutnej granicy poślizgu. A gdy spadnie deszcz lub pojawi się lód, maksymalne tarcie spada nawet poniżej $1\,500\text{ N}$: wówczas nawet przy $36\text{ km/h}$ tarcie nie udźwignie etatu siły dośrodkowej i samochód wyleci z zakrętu po stycznej!
-
-### Przykład 2: Ciężarek wirujący na sznurku
-
-Ciężarek o masie $m = 0{,}5\text{ kg}$ ślizga się bez tarcia po gładkim poziomym stole, przywiązany do sznurka o długości $r = 0{,}8\text{ m}$, i porusza się po okręgu ze stałą szybkością $v = 4\text{ m/s}$. Jaką siłą napięty jest sznurek?
-
-**Rozwiązanie:**
-Rolę siły dośrodkowej pełni tutaj siła napięcia sznurka:
-
-$$
-F_{\text{d}} = \frac{0{,}5\text{ kg} \cdot (4\text{ m/s})^2}{0{,}8\text{ m}} = \frac{0{,}5 \cdot 16}{0{,}8}\text{ N} = \frac{8}{0{,}8}\text{ N} = 10\text{ N}
-$$
+```derivation
+title: 'Przykład 2: Ciężarek wirujący na sznurku'
+intro: 'Ciężarek o masie $m = 0{,}5\text{ kg}$ ślizga się bez tarcia po gładkim poziomym stole, przywiązany do sznurka o długości $r = 0{,}8\text{ m}$, z szybkością $v = 4\text{ m/s}$. Obliczmy siłę napięcia sznurka.'
+steps:
+  - label: 'Krok 1 – Identyfikacja siły i wzór'
+    text: 'Rolę siły dośrodkowej pełni tutaj siła napięcia sznurka:'
+    eq: 'F_{\text{d}} = \frac{m \cdot v^2}{r}'
+    op: 'Podstawiamy $m = 0{,}5\text{ kg}$, $v = 4\text{ m/s}$ oraz promień okręgu $r = 0{,}8\text{ m}$'
+    why: 'Długość napiętego sznurka wyznacza dokładnie promień toru $r$ (*radius*), a wszystkie dane są już w jednostkach SI.'
+  - label: 'Krok 2 – Podstawienie danych liczbowych'
+    eq: 'F_{\text{d}} = \frac{0{,}5\text{ kg} \cdot (4\text{ m/s})^2}{0{,}8\text{ m}}'
+    op: 'Podnosimy prędkość do kwadratu ($4^2 = 16$) i mnożymy w liczniku'
+    why: 'Iloczyn $0{,}5 \cdot 16$ daje $8$, a jednostki upraszczają się do niutonów ($\text{N}$).'
+  - eq: 'F_{\text{d}} = \frac{8}{0{,}8}\text{ N}'
+    op: 'Dzielimy $8$ przez $0{,}8$'
+    why: 'Dzielenie przez $0{,}8$ to to samo co dzielenie $80$ przez $8$.'
+  - label: 'Krok 3 – Wartość siły napięcia'
+    eq: 'F_{\text{d}} = 10\text{ N}'
+result: 'Sznurek musi wytrzymać napięcie równe **$10\text{ N}$**.'
+```
 
 ## A co z „siłą odśrodkową”? Powrót do układów nieinercjalnych
 
@@ -164,14 +192,51 @@ text: 'Bęben pralki kręci się z prędkością ponad $1\,000$ obrotów na minu
 title: 'Zadanie 1: Rzut młotem lekkoatletycznym'
 prompt: 'Podczas treningu rzutu młotem zawodnik rozpędza młot o masie $m = 6\text{ kg}$ po poziomym okręgu o promieniu $r = 1{,}5\text{ m}$ do prędkości $v = 20\text{ m/s}$. Jaką siłą (w przybliżeniu) musi ciągnąć stalową linkę tuż przed wypuszczeniem młota? Do ciężaru jakiej masy na Ziemi można porównać tę siłę?'
 hint: 'Rolę siły dośrodkowej pełni tu naciąg stalowej linki. Wstaw dane do $F_{\text{d}} = \frac{mv^2}{r}$, a potem podziel wynik przez $g \approx 9{,}8\text{ m/s}^2$.'
-answer: 'Siła dośrodkowa (naciąg linki) wynosi $F_{\text{d}} = \frac{6\text{ kg} \cdot (20\text{ m/s})^2}{1{,}5\text{ m}} = \frac{6 \cdot 400}{1{,}5}\text{ N} = \frac{2\,400}{1{,}5}\text{ N} = 1\,600\text{ N}$. Odpowiada to ciężarowi przedmiotu o masie ponad $160\text{ kg}$ ($1\,600 / 9{,}8 \approx 163\text{ kg}$)! Dlatego zawodnik musi się mocno odchylać do tyłu, aby utrzymać równowagę.'
+steps:
+  - label: 'Krok 1 – Siła naciągu stalowej linki'
+    text: 'Rolę siły dośrodkowej pełni tutaj naciąg linki:'
+    eq: 'F_{\text{d}} = \frac{m \cdot v^2}{r}'
+    op: 'Podstawiamy $m = 6\text{ kg}$, $v = 20\text{ m/s}$ oraz $r = 1{,}5\text{ m}$'
+    why: 'Masa $m$ (*mass*), prędkość liniowa $v$ (*velocity*) i promień toru $r$ (*radius*) są podane w podstawowych jednostkach SI, więc wynik otrzymamy w niutonach ($\text{N}$).'
+  - eq: 'F_{\text{d}} = \frac{6\text{ kg} \cdot (20\text{ m/s})^2}{1{,}5\text{ m}}'
+    op: 'Podnosimy prędkość do kwadratu ($20^2 = 400$) i mnożymy w liczniku'
+    why: 'Otrzymujemy $6 \cdot 400 = 2\,400$, a jednostki upraszczają się do $\text{kg}\cdot\text{m/s}^2 = \text{N}$.'
+  - eq: 'F_{\text{d}} = \frac{2\,400}{1{,}5}\text{ N}'
+    op: 'Dzielimy $2\,400$ przez $1{,}5$'
+    why: 'Dzielenie przez $1{,}5 = \frac{3}{2}$ odpowiada pomnożeniu przez $\frac{2}{3}$, co daje $1\,600\text{ N}$.'
+  - eq: 'F_{\text{d}} = 1\,600\text{ N}'
+    op: 'Przeliczamy tę siłę na odpowiadającą jej masę na Ziemi ($m_{\text{odp}} = \frac{F_{\text{d}}}{g}$)'
+    why: 'Ze wzoru na ciężar $F_g = m g$ wyznaczamy, jaka masa wywierałaby taki sam nacisk pod wpływem ziemskiej grawitacji ($g \approx 9{,}8\text{ m/s}^2$).'
+  - label: 'Krok 2 – Porównanie z ciężarem na Ziemi'
+    eq: 'm_{\text{odp}} = \frac{1\,600\text{ N}}{9{,}8\text{ m/s}^2}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Jednostka $\frac{\text{N}}{\text{m/s}^2}$ daje kilogramy ($\text{kg}$).'
+  - eq: 'm_{\text{odp}} \approx 163\text{ kg}'
+result: 'Zawodnik musi ciągnąć linkę siłą aż **$1\,600\text{ N}$** – odpowiada to ciężarowi przedmiotu o masie ponad **$160\text{ kg}$** (ok. $163\text{ kg}$)! Dlatego miotacz musi mocno odchylać się do tyłu, aby utrzymać równowagę.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Dwa różne zakręty motocykla'
 prompt: 'Motocykl pokonuje płaski zakręt A o promieniu $r$ z prędkością $v$, a następnie wjeżdża w łagodniejszy zakręt B o dwa razy większym promieniu ($2r$), ale jedzie na nim dwa razy szybciej ($2v$). Jak zmieni się potrzebna siła dośrodkowa na zakręcie B w porównaniu z zakrętem A?'
 hint: 'Zapisz wzór na $F_{\text{B}}$, podstawiając $2v$ w miejsce $v$ (pamiętaj o nawiasie przed podniesieniem do kwadratu!) oraz $2r$ w miejsce $r$.'
-answer: 'Na zakręcie A potrzebna siła wynosi $F_{\text{A}} = \frac{mv^2}{r}$. Na zakręcie B podstawiamy $2v$ oraz $2r$: $F_{\text{B}} = \frac{m(2v)^2}{2r} = \frac{4mv^2}{2r} = 2 \cdot \frac{mv^2}{r} = 2 F_{\text{A}}$. Mimo dwukrotnie łagodniejszego zakrętu potrzebna siła dośrodkowa **wzrośnie dwukrotnie**, bo kwadrat prędkości „wygrywa” z większym promieniem!'
+steps:
+  - label: 'Krok 1 – Siła dośrodkowa na zakręcie A'
+    eq: 'F_{\text{A}} = \frac{m v^2}{r}'
+    op: 'Zapisujemy siłę $F_{\text{B}}$ na zakręcie B, podstawiając $2v$ oraz $2r$'
+    why: 'Masa motocykla $m$ (*mass*) pozostaje taka sama, natomiast prędkość $v$ (*velocity*) i promień zakrętu $r$ (*radius*) podwajają się.'
+  - label: 'Krok 2 – Podstawienie parametrów zakrętu B'
+    eq: 'F_{\text{B}} = \frac{m (2v)^2}{2r}'
+    op: 'Podnosimy całe wyrażenie $2v$ w nawiasie do kwadratu'
+    why: 'Kluczowy moment: podnosimy do kwadratu zarówno liczbę $2$, jak i symbol $v$, więc $(2v)^2 = 4 v^2$.'
+  - eq: 'F_{\text{B}} = \frac{4 m v^2}{2r}'
+    op: 'Skracamy ułamek $\frac{4}{2} = 2$ i wyodrębniamy czynnik $\frac{m v^2}{r}$'
+    why: 'Pozwala to bezpośrednio porównać nową siłę $F_{\text{B}}$ ze starą siłą $F_{\text{A}}$.'
+  - eq: 'F_{\text{B}} = 2 \cdot \frac{m v^2}{r}'
+    op: 'Zastępujemy $\frac{m v^2}{r}$ przez $F_{\text{A}}$'
+    why: 'Uzyskujemy dokładną krotność zmiany siły dośrodkowej.'
+  - label: 'Krok 3 – Porównanie obu sił'
+    eq: 'F_{\text{B}} = 2 F_{\text{A}}'
+result: 'Mimo dwukrotnie łagodniejszego zakrętu potrzebna siła dośrodkowa **wzrośnie dwukrotnie** ($F_{\text{B}} = 2 F_{\text{A}}$), ponieważ kwadrat prędkości „wygrywa” z większym promieniem!'
 ```
 
 ```match
@@ -226,10 +291,25 @@ questions:
       - text: '$4\text{ N}$'
         feedback: 'Prawdopodobnie nie podniesiono prędkości do kwadratu: $6^2 = 36$, a nie $6$!'
       - text: '$12\text{ N}$'
-        feedback: 'Sprawdź podstawienie do wzoru $F_{\text{d}} = \frac{2 \cdot 6^2}{3} = \frac{2 \cdot 36}{3} = 24\text{ N}$.'
+        feedback: 'Sprawdź kwadrat prędkości i dzielenie: $6^2$ wynosi $36$, więc po pomnożeniu przez $2\text{ kg}$ i podzieleniu przez $3\text{ m}$ otrzymamy $24\text{ N}$.'
       - text: '$72\text{ N}$'
         feedback: '$72$ to sam licznik ($2 \cdot 36$) – trzeba go jeszcze podzielić przez promień $r = 3\text{ m}$.'
-    explanation: 'Podstawiamy do wzoru: $F_{\text{d}} = \frac{m v^2}{r} = \frac{2\text{ kg} \cdot (6\text{ m/s})^2}{3\text{ m}} = \frac{2 \cdot 36}{3}\text{ N} = 24\text{ N}$.'
+    explanation: |
+      Podstawiamy dane do wzoru na siłę dośrodkową:
+
+      $$
+      F_{\text{d}} = \frac{m v^2}{r}
+      $$
+
+      $$
+      F_{\text{d}} = \frac{2\text{ kg} \cdot (6\text{ m/s})^2}{3\text{ m}}
+      $$
+
+      Po podniesieniu prędkości do kwadratu ($6^2 = 36$) otrzymujemy:
+
+      $$
+      F_{\text{d}} = \frac{2 \cdot 36}{3}\text{ N} = 24\text{ N}
+      $$
 ```
 
 ## Podsumowanie

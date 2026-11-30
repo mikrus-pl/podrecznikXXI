@@ -54,7 +54,13 @@ A dlaczego ta zasada działa dla **każdego** kształtu – kul, stożków, rze�
 ```callout
 kind: definicja
 title: Prawa podobieństwa brył w skali k > 0
-text: 'Jeśli bryła $B_2$ jest podobna do bryły $B_1$ w skali $k$ (każdy odcinek w $B_2$ jest $k$ razy większy niż odpowiadający mu odcinek w $B_1$), to: stosunek długości i obwodów wynosi $\frac{d_2}{d_1} = k$, stosunek pól powierzchni i pól przekrojów wynosi $\frac{P_2}{P_1} = k^2$, a stosunek objętości (i mas przy tym samym materiale) wynosi $\frac{V_2}{V_1} = k^3$. W drugą stronę: znając stosunek pól, wyznaczasz skalę $k = \sqrt{\frac{P_2}{P_1}}$, a znając stosunek objętości – wyznaczasz $k = \sqrt[3]{\frac{V_2}{V_1}}$.'
+text: |
+  Jeśli bryła $B_2$ jest podobna do bryły $B_1$ w skali $k$ (każdy odcinek w $B_2$ jest $k$ razy większy niż odpowiadający mu odcinek w $B_1$), to:
+  - stosunek długości i obwodów wynosi $\frac{d_2}{d_1} = k$,
+  - stosunek pól powierzchni i pól przekrojów wynosi $\frac{P_2}{P_1} = k^2$,
+  - stosunek objętości (i mas przy tym samym materiale) wynosi $\frac{V_2}{V_1} = k^3$.
+
+  W drugą stronę: znając stosunek pól, wyznaczasz skalę $k = \sqrt{\frac{P_2}{P_1}}$, a znając stosunek objętości – wyznaczasz $k = \sqrt[3]{\frac{V_2}{V_1}}$.
 ```
 
 ## Jak skala k, k² i k³ rządzi makietami, zwierzętami i Twoją kuchnią
@@ -75,9 +81,11 @@ Teraz zobacz trzy niesamowite konsekwencje tego prawa w prawdziwym świecie:
 1. **Makieta w skali $1 : 10$:** model budynku jest tylko $10$ razy niższy od oryginału, ale do jego pomalowania wystarczy **$100$ razy mniej farby**, a wykonany z tego samego betonu ważyłby aż **$1000$ razy mniej**!
 2. **Katastrofa 20-metrowej mrówki:** powiększenie centymetrowej mrówki do $20\text{ m}$ to skala $k = 2000$. Masa mrówki (objętość) rośnie $2000^3 = 8\,000\,000\,000$ (**$8$ miliardów**) razy! Tymczasem wytrzymałość nóg zależy od **pola ich przekroju poprzecznego** (tak jak wytrzymałość liny lub słupa), więc rośnie tylko $2000^2 = 4\,000\,000$ (**$4$ miliony**) razy. Nacisk na każdy milimetr kwadratowy nogi wzrasta aż **$2000$ razy**! Dlatego prawdziwe wielkie zwierzęta – słonie i dinozaury – mają nogi grube jak kolumny, a maleńkie owady mogą mieć odnóża cienkie jak włos.
 3. **Dlaczego ryjówka je bez przerwy, a słoń ma gigantyczne uszy-chłodnice?** Ciepło powstaje w **objętości** ciała (w komórkach, więc rośnie jak $k^3$), ale ucieka na zewnątrz przez **powierzchnię** skóry (rośnie jak $k^2$). Spójrz na stosunek powierzchni do objętości:
+
    $$
    \frac{\text{powierzchnia}}{\text{objętość}} \propto \frac{k^2}{k^3} = \frac{1}{k}
    $$
+
    Im mniejsze zwierzę, tym ma **ogromną powierzchnię w stosunku do swojej małej masy** – maleńka ryjówka lub mysz traci ciepło błyskawicznie, więc musi jeść niemal nieustannie, żeby nie zamarznąć! Z kolei wielki słoń afrykański ma tak małą powierzchnię w stosunku do ogromnej masy, że grozi mu przegrzanie – dlatego ewolucja wyposażyła go w olbrzymie, cienkie i bogato ukrwione uszy, które działają jak wielkie radiatory zwiększające powierzchnię oddawania ciepła bez dokładania dużej objętości!
 
 ```callout
@@ -112,111 +120,128 @@ done: Ten most $V \to k \to P$ pojawia się niemal w każdym arkuszu maturalnym!
 
 **Zadanie:** Dwa podobne ostrosłupy mają objętości $V_1 = 16\text{ cm}^3$ oraz $V_2 = 54\text{ cm}^3$. Pole powierzchni całkowitej mniejszego ostrosłupa wynosi $P_1 = 36\text{ cm}^2$. Oblicz pole powierzchni całkowitej $P_2$ większego ostrosłupa.
 
-**Rozwiązanie:**
-
-1. Zapisujemy stosunek objętości i skracamy ułamek, zanim wyciągniemy pierwiastek sześcienny (to genialny trik – $16$ i $54$ nie są sześcianami, ale po skróceniu przez $2$ pojawiają się idealne sześciany $8$ i $27$!):
-
-$$
-k^3 = \frac{V_2}{V_1} = \frac{54}{16} = \frac{27}{8}
-$$
-
-2. Wyznaczamy skalę podobieństwa $k$:
-
-$$
-k = \sqrt[3]{\frac{27}{8}} = \frac{3}{2} = 1{,}5
-$$
-
-3. Obliczamy stosunek pól ($k^2$) i szukane pole $P_2$:
-
-$$
-k^2 = \left(\frac{3}{2}\right)^2 = \frac{9}{4}
-$$
-
-$$
-P_2 = k^2 \cdot P_1 = \frac{9}{4} \cdot 36 = 9 \cdot 9 = 81\text{ cm}^2
-$$
+```derivation
+title: 'Przykład 1 – Przejście z objętości na pole powierzchni ($V \to k \to P$)'
+intro: 'Najpierw ze stosunku objętości wyznaczamy liniową skalę podobieństwa $k$, a dopiero potem podnosimy ją do kwadratu, aby obliczyć pole $P_2$.'
+steps:
+  - label: 'Krok 1 – Stosunek objętości ($k^3$)'
+    text: 'Zapisujemy iloraz objętości większego i mniejszego ostrosłupa.'
+    eq: 'k^3 = \frac{54}{16}'
+    op: 'Skracamy ułamek przez $2$'
+    why: 'Liczby $54$ i $16$ nie są pełnymi sześcianami, ale po skróceniu przez $2$ pojawiają się idealne sześciany: $27 = 3^3$ oraz $8 = 2^3$.'
+  - eq: 'k^3 = \frac{27}{8}'
+    op: 'Wyciągamy pierwiastek sześcienny z obu stron'
+    why: 'Skoro objętości mają się do siebie jak $k^3$, to skalę liniową $k$ otrzymujemy przez pierwiastkowanie trzeciego stopnia.'
+  - label: 'Krok 2 – Skala liniowa $k$'
+    eq: 'k = \sqrt[3]{\frac{27}{8}} = \frac{3}{2}'
+    note: 'W postaci dziesiętnej: $k = 1{,}5$.'
+    op: 'Podnosimy skalę $k$ do kwadratu, aby uzyskać stosunek pól'
+    why: 'Pola powierzchni brył podobnych rosną proporcjonalnie do kwadratu skali podobieństwa ($k^2$).'
+  - label: 'Krok 3 – Stosunek pól ($k^2$) i szukane pole $P_2$'
+    eq: 'k^2 = \left(\frac{3}{2}\right)^2 = \frac{9}{4}'
+    op: 'Mnożymy pole mniejszego ostrosłupa ($P_1 = 36\text{ cm}^2$) przez $k^2$'
+    why: 'Z proporcji $\frac{P_2}{P_1} = k^2$ wynika bezpośrednio $P_2 = k^2 \cdot P_1$.'
+  - eq: 'P_2 = \frac{9}{4} \cdot 36\text{ cm}^2 = 81\text{ cm}^2'
+    note: 'Skracamy $36$ przez $4$, otrzymując $9 \cdot 9 = 81$.'
+result: 'Pole powierzchni całkowitej większego ostrosłupa wynosi $P_2 = 81\text{ cm}^2$.'
+```
 
 ### Przykład 2: Prototyp rzeźby i gotowy pomnik z brązu
 
 **Zadanie:** Rzeźbiarz wykonał z brązu mały prototyp figurki ważący $1{,}2\text{ kg}$ i zużył na jego polakierowanie $40\text{ ml}$ lakieru. Gotowy pomnik ma być podobny do prototypu, a jego pole powierzchni ma być $25$ razy większe. Ile lakieru (tej samej grubości warstwy) potrzeba na pomnik i ile będzie on ważył (odlany z tego samego brązu)?
 
-**Rozwiązanie:**
-
-1. Znamy stosunek pól powierzchni: $k^2 = 25$. Stąd skala liniowa to:
-
-$$
-k = \sqrt{25} = 5
-$$
-
-   Pomnik będzie więc $5$ razy wyższy od prototypu.
-
-2. **Ilość lakieru** pokrywa powierzchnię, więc rośnie proporcjonalnie do pola ($k^2 = 25$):
-
-$$
-\text{lakier} = 25 \cdot 40\text{ ml} = 1000\text{ ml} = 1\text{ l}
-$$
-
-3. **Masa pomnika** (ten sam brąz $\implies$ ta sama gęstość) rośnie proporcjonalnie do objętości ($k^3 = 5^3 = 125$):
-
-$$
-m_2 = 125 \cdot 1{,}2\text{ kg} = 150\text{ kg}
-$$
-
-Zauważ ten kontrast: pomnik jest tylko $5$ razy wyższy, wymaga $25$ razy więcej lakieru, ale do jego podniesienia nie wystarczy już jedna osoba – waży aż $150\text{ kg}$!
+```derivation
+title: 'Przykład 2 – Prototyp rzeźby i gotowy pomnik z brązu'
+intro: 'Wiemy, że pole powierzchni pomnika jest $25$ razy większe ($k^2 = 25$). Wyznaczamy ilość lakieru oraz masę odlewu.'
+steps:
+  - label: 'Krok 1 – Wyznaczenie skali liniowej $k$'
+    text: 'Znamy stosunek pól powierzchni obu brył podobnych.'
+    eq: 'k^2 = 25'
+    op: 'Wyciągamy pierwiastek kwadratowy (skala $k > 0$)'
+    why: 'Pierwiastek ze stosunku pól daje skalę liniową, która pokazuje, ile razy wyższy będzie pomnik.'
+  - eq: 'k = \sqrt{25} = 5'
+    note: 'Gotowy pomnik będzie dokładnie $5$ razy wyższy od prototypu.'
+    op: 'Obliczamy ilość lakieru za pomocą stosunku pól $k^2$'
+    why: 'Lakier o tej samej grubości warstwy pokrywa powierzchnię, więc jego ilość rośnie proporcjonalnie do pola ($k^2 = 25$).'
+  - label: 'Krok 2 – Ilość lakieru (skalowanie pola $k^2$)'
+    eq: 'V_{\text{lakier}} = 25 \cdot 40\text{ ml} = 1000\text{ ml}'
+    note: 'Po przeliczeniu na litry: $1000\text{ ml} = 1\text{ l}$.'
+    op: 'Obliczamy mnożnik objętości i masy ($k^3$)'
+    why: 'Pomnik jest odlany z tego samego brązu (ta sama gęstość), więc jego masa rośnie dokładnie tak jak objętość – czyli $k^3$ razy.'
+  - label: 'Krok 3 – Masa pomnika (skalowanie objętości $k^3$)'
+    eq: 'k^3 = 5^3 = 125'
+    op: 'Mnożymy masę prototypu ($1{,}2\text{ kg}$) przez $125$'
+    why: 'Objętość i masa rosną aż $125$-krotnie.'
+  - eq: 'm_2 = 125 \cdot 1{,}2\text{ kg} = 150\text{ kg}'
+result: 'Na pomnik potrzeba $1\text{ l}$ lakieru, a gotowa rzeźba waży aż **$150\text{ kg}$** – jest tylko $5$ razy wyższa, ale $125$ razy cięższa!'
+```
 
 ### Przykład 3: Przekrój ostrosłupa w połowie wysokości – klasyk maturalny!
 
 **Zadanie:** Ostrosłup przecięto płaszczyzną równoległą do podstawy dokładnie w połowie jego wysokości. Jaką część objętości całego ostrosłupa stanowi dolna część (ostrosłup ścięty)?
 
-**Rozwiązanie:**
-
-1. Odcięty u góry mały ostrosłup jest podobny do całego ostrosłupa – wszystkie jego wymiary (wysokość, krawędzie podstawy i krawędzie boczne) są dwa razy mniejsze, czyli skala wynosi $k = \frac{1}{2}$.
-2. Objętość górnego małego ostrosłupa stanowi więc:
-
-$$
-V_{\text{góra}} = k^3 \cdot V = \left(\frac{1}{2}\right)^3 \cdot V = \frac{1}{8} V
-$$
-
-3. Cała reszta należy do dolnej części:
-
-$$
-V_{\text{dół}} = V - \frac{1}{8} V = \frac{7}{8} V = 87{,}5\%\, V
-$$
-
-Aż $87{,}5\%$ objętości ostrosłupa mieści się w jego dolnej połowie wysokości, a górna połowa to zaledwie jedna ósma!
+```derivation
+title: 'Przykład 3 – Przekrój ostrosłupa w połowie wysokości'
+intro: 'Odcięty u góry mały ostrosłup jest podobny do całego ostrosłupa (wszystkie jego wymiary są dwa razy mniejsze).'
+steps:
+  - label: 'Krok 1 – Skala podobieństwa górnej części'
+    eq: 'k = \frac{1}{2}'
+    op: 'Podnosimy skalę do sześcianu, aby wyznaczyć objętość górnej części'
+    why: 'Objętości brył podobnych mają się do siebie jak trzecia potęga skali liniowej ($k^3$).'
+  - label: 'Krok 2 – Objętość górnego małego ostrosłupa'
+    eq: 'V_{\text{góra}} = \left(\frac{1}{2}\right)^3 \cdot V'
+    op: 'Obliczamy trzecią potęgę ułamka $\frac{1}{2}$'
+    why: 'Podnosimy do potęgi trzeciej licznik ($1^3 = 1$) i mianownik ($2^3 = 8$).'
+  - eq: 'V_{\text{góra}} = \frac{1}{8} V'
+    op: 'Odejmujemy objętość górnej części od objętości całego ostrosłupa'
+    why: 'Cała bryła składa się z górnego małego ostrosłupa oraz dolnego ostrosłupa ściętego.'
+  - label: 'Krok 3 – Objętość dolnej części'
+    eq: 'V_{\text{dół}} = V - \frac{1}{8} V = \frac{7}{8} V'
+    note: 'W procentach: $\frac{7}{8} = 0{,}875$, czyli $87{,}5\%$ całej objętości.'
+result: 'Aż **$\frac{7}{8}$ ($87{,}5\%$)** objętości ostrosłupa mieści się w jego dolnej połowie wysokości, a górna połowa to zaledwie jedna ósma!'
+```
 
 ## Zadania do samodzielnego sprawdzenia
 
 ```reveal
-title: 'Zadanie 1: Zmiana procentowa w sześcianie'
+title: 'Zadanie 1 – Zmiana procentowa w sześcianie'
 prompt: 'Pole powierzchni całkowitej sześcianu zwiększyło się o $44\%$. O ile procent zwiększyła się długość jego krawędzi, a o ile procent wzrosła jego objętość?'
 hint: 'Wzrost pola o $44\%$ oznacza, że nowe pole stanowi $1{,}44$ starego pola, czyli $k^2 = 1{,}44$. Wyznacz $k$, a potem $k^3$.'
-answer: |
-  Skoro $k^2 = 1 + 0{,}44 = 1{,}44$, to skala liniowa wynosi:
-  $k = \sqrt{1{,}44} = 1{,}2$.
-
-  Oznacza to, że długość krawędzi zwiększyła się o **$20\%$**.
-
-  Objętość wzrosła $k^3$ razy:
-  $k^3 = 1{,}2^3 = 1{,}728$.
-
-  Zatem objętość sześcianu wzrosła aż o **$72{,}8\%$**.
+steps:
+  - label: 'Krok 1 – Zapisanie stosunku pól ($k^2$)'
+    text: 'Wzrost pola o $44\%$ oznacza, że nowe pole wynosi $100\% + 44\% = 144\%$ pola początkowego.'
+    eq: 'k^2 = 1{,}44'
+    op: 'Wyciągamy pierwiastek kwadratowy, aby znaleźć skalę liniową $k$'
+    why: 'Ponieważ wszystkie sześciany są do siebie podobne i $k > 0$, długość krawędzi rośnie dokładnie $k = \sqrt{k^2}$ razy.'
+  - label: 'Krok 2 – Zmiana długości krawędzi'
+    eq: 'k = \sqrt{1{,}44} = 1{,}2'
+    note: 'Skala $k = 1{,}2$ odpowiada $120\%$ długości początkowej, czyli wzrostowi krawędzi o $20\%$.'
+    op: 'Podnosimy skalę $k = 1{,}2$ do trzeciej potęgi'
+    why: 'Objętość bryły podobnej skaluje się z sześcianem skali liniowej ($k^3$).'
+  - label: 'Krok 3 – Zmiana objętości ($k^3$)'
+    eq: 'k^3 = 1{,}2^3 = 1{,}728'
+    note: 'Mnożnik $1{,}728$ oznacza $172{,}8\%$ objętości początkowej, czyli wzrost o $72{,}8\%$.'
+result: 'Długość krawędzi zwiększyła się o **$20\%$**, a objętość sześcianu wzrosła aż o **$72{,}8\%$**.'
 ```
 
 ```reveal
-title: 'Zadanie 2: Stożkowy kieliszek napełniony do 2/3 wysokości'
+title: 'Zadanie 2 – Stożkowy kieliszek napełniony do 2/3 wysokości'
 prompt: 'Kieliszek w kształcie stożka (czubkiem w dół) mieści po brzegi $270\text{ ml}$ soku. Nalano do niego soku do $\frac{2}{3}$ jego wysokości. Ile mililitrów soku znajduje się w kieliszku?'
 hint: 'Stożek utworzony przez sok jest podobny do całego stożka kieliszka w skali $k = \frac{2}{3}$. Policz $k^3$!'
-answer: |
-  Skala podobieństwa stożka soku do całego kieliszka wynosi $k = \frac{2}{3}$.
-
-  Stosunek objętości wynosi:
-  $k^3 = \left(\frac{2}{3}\right)^3 = \frac{8}{27}$.
-
-  Ilość soku w kieliszku:
-  $V_{\text{soku}} = \frac{8}{27} \cdot 270\text{ ml} = 8 \cdot 10\text{ ml} = 80\text{ ml}$.
-
-  Choć kieliszek wygląda na napełniony w dwóch trzecich wysokości, w środku jest **mniej niż jedna trzecia** całej pojemności!
+steps:
+  - label: 'Krok 1 – Skala podobieństwa stożka soku'
+    text: 'Powierzchnia płynu jest równoległa do podstawy kieliszka, więc stożek utworzony przez sok jest podobny do całego kieliszka.'
+    eq: 'k = \frac{2}{3}'
+    op: 'Podnosimy skalę do sześcianu, aby wyznaczyć stosunek objętości'
+    why: 'Objętość brył podobnych rośnie (lub maleje) proporcjonalnie do $k^3$.'
+  - label: 'Krok 2 – Stosunek objętości ($k^3$)'
+    eq: 'k^3 = \left(\frac{2}{3}\right)^3 = \frac{8}{27}'
+    op: 'Mnożymy pełną pojemność kieliszka ($270\text{ ml}$) przez $k^3$'
+    why: 'Otrzymujemy dokładną ilość soku znajdującą się w kieliszku.'
+  - label: 'Krok 3 – Ilość soku w kieliszku'
+    eq: 'V_{\text{soku}} = \frac{8}{27} \cdot 270\text{ ml} = 80\text{ ml}'
+    note: 'Po skróceniu $270$ przez $27$ dostajemy $8 \cdot 10\text{ ml} = 80\text{ ml}$.'
+result: 'W kieliszku znajduje się **$80\text{ ml}$** soku – choć sięga do dwóch trzecich wysokości, w środku jest mniej niż jedna trzecia całej pojemności!'
 ```
 
 ## Ćwiczenie aktywne: Dopasuj skalę do skutku
@@ -242,7 +267,7 @@ questions:
       - text: '$100$ razy mniej farby i $1000$ razy mniej waży'
         correct: true
       - text: '$10$ razy mniej farby i $100$ razy mniej waży'
-        feedback: 'Farba pokrywa powierzchnię (2D $\implies 10^2 = 100$ razy mniej), a masa zależy od objętości (3D $\implies 10^3 = 1000$ razy mniej).'
+        feedback: 'Farba pokrywa powierzchnię (2D – $10^2 = 100$ razy mniej), a masa zależy od objętości (3D – $10^3 = 1000$ razy mniej).'
       - text: '$100$ razy mniej farby i $100$ razy mniej waży'
         feedback: 'Powierzchnia skaluje się z kwadratem ($10^2 = 100$), ale objętość i masa z **sześcianem** ($10^3 = 1000$)!'
     explanation: 'Dla skali liniowej $1 : 10$ pola maleją $10^2 = 100$ razy, a objętości i masy (dla tego samego materiału) maleją $10^3 = 1000$ razy.'
@@ -253,8 +278,25 @@ questions:
       - text: '$2 : 3$'
         feedback: '$2 : 3$ to skala liniowa $k = \sqrt[3]{\frac{8}{27}}$ (stosunek wysokości i promieni). Aby otrzymać stosunek pól, trzeba ją jeszcze podnieść do kwadratu!'
       - text: '$64 : 729$'
-        feedback: 'Nie podnosimy stosunku objętości do kwadratu – najpierw wracamy przez pierwiastek sześcienny do skali $k = \frac{2}{3}$, a dopiero potem liczymy $k^2 = \frac{4}{9}$.'
-    explanation: 'Z równości $k^3 = \frac{8}{27}$ mamy $k = \frac{2}{3}$, więc stosunek pól powierzchni wynosi $k^2 = \left(\frac{2}{3}\right)^2 = \frac{4}{9}$.'
+        feedback: 'Nie podnosimy stosunku objętości do kwadratu – najpierw przez pierwiastek sześcienny wyznaczamy skalę liniową $k$, a dopiero potem podnosimy ją do kwadratu.'
+    explanation: |
+      Z danych o stosunku objętości zapisujemy trzecią potęgę skali podobieństwa:
+
+      $$
+      k^3 = \frac{8}{27}
+      $$
+
+      Wyciągamy pierwiastek sześcienny, aby wyznaczyć skalę liniową:
+
+      $$
+      k = \sqrt[3]{\frac{8}{27}} = \frac{2}{3}
+      $$
+
+      Stosunek pól powierzchni jest równy kwadratowi skali:
+
+      $$
+      k^2 = \left(\frac{2}{3}\right)^2 = \frac{4}{9}
+      $$
   - question: 'Dlaczego według prawa kwadratu i sześcianu 20-metrowa mrówka powiększona proporcjonalnie ze zwykłej mrówki załamałaby się pod własnym ciężarem?'
     options:
       - text: 'Bo jej masa rośnie z sześcianem skali ($k^3$), a wytrzymałość nóg zależy od pola ich przekroju i rośnie tylko z kwadratem skali ($k^2$).'
@@ -272,7 +314,20 @@ questions:
         feedback: 'Dwukrotnie większy promień ($k = 2$) nie oznacza dwukrotnie większej objętości – kula rośnie w trzech wymiarach naraz!'
       - text: '$4$'
         feedback: '$2^2 = 4$ to stosunek pól powierzchni obu kul. Do przetopienia metalu liczy się **objętość**, która rośnie $2^3 = 8$ razy.'
-    explanation: 'Wszystkie kule są do siebie podobne. Skala promieni to $k = \frac{6}{3} = 2$, więc objętość dużej kuli jest $2^3 = 8$ razy większa od objętości małej kulki.'
+    explanation: |
+      Wszystkie kule są do siebie podobne. Obliczamy skalę promieni:
+
+      $$
+      k = \frac{6}{3} = 2
+      $$
+
+      Stosunek objętości wynosi $k^3$:
+
+      $$
+      k^3 = 2^3 = 8
+      $$
+
+      Objętość dużej kuli jest więc $8$ razy większa od objętości małej kulki.
 ```
 
 ## Podsumowanie
@@ -280,5 +335,5 @@ questions:
 - **Prawo kwadratu i sześcianu ($k$, $k^2$, $k^3$):** gdy wszystkie wymiary bryły mnożysz przez $k$, to długości i obwody rosną $k$ razy, pola powierzchni (farba, skóra, blacha) $k^2$ razy, a objętości i masy (dla tego samego materiału) aż $k^3$ razy.
 - **Most przez skalę $k$:** żeby przejść od stosunku objętości do stosunku pól (lub odwrotnie), zawsze najpierw oblicz skalę liniową ($k = \sqrt[3]{V_2/V_1}$ albo $k = \sqrt{P_2/P_1}$), a dopiero potem podnieś ją do szukanej potęgi.
 - **Przekrój równoległy do podstawy w ostrosłupie i stożku:** górna odcięta bryła jest zawsze podobna do całej bryły, więc już w połowie wysokości kryje tylko $\frac{1}{8}$ objętości (a dolna połowa aż $\frac{7}{8}$!).
-- **Zmiany procentowe:** zwiększenie wszystkich wymiarów o $p\%$ to skala $k = 1 + \frac{p}{100}$ (np. $+20\% \implies k = 1{,}2 \implies P$ rośnie o $44\%$, a $V$ o $72{,}8\%$).
+- **Zmiany procentowe:** zwiększenie wszystkich wymiarów o $p\%$ to skala $k = 1 + \frac{p}{100}$ (np. przy wzroście wymiarów o $20\%$ mamy $k = 1{,}2$, więc pole rośnie o $44\%$, a objętość aż o $72{,}8\%$).
 - **Przyroda i inżynieria:** stosunek powierzchni do objętości maleje jak $\frac{1}{k}$ – dlatego małe ssaki błyskawicznie tracą ciepło, wielkie zwierzęta muszą mieć grube nogi i radiatory ciepła, a makieta $1:10$ waży aż $1000$ razy mniej niż oryginał.

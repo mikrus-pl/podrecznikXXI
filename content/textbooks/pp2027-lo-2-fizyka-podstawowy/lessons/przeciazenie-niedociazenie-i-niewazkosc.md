@@ -15,15 +15,40 @@ keywords: [przeciążenie, niedociążenie, nieważkość, mikrograwitacja, sił
 
 Jeśli zapytasz dziesięć przypadkowych osób, dlaczego astronauci na pokładzie Międzynarodowej Stacji Kosmicznej (ISS) swobodnie unoszą się w powietrzu, dziewięć odpowie bez wahania: „Bo w kosmosie nie ma grawitacji!”.
 
-Sprawdźmy to twierdzenie za pomocą prostego rachunku z poprzednich lekcji! Stacja ISS krąży na wysokości zaledwie $h = 400\text{ km}$ nad powierzchnią Ziemi, podczas gdy promień Ziemi wynosi $R_Z \approx 6370\text{ km}$. Odległość ISS od środka Ziemi to $r = 6370\text{ km} + 400\text{ km} = 6770\text{ km}$. Ile wynosi przyspieszenie grawitacyjne Ziemi na pokładzie ISS w porównaniu z wartością na gruncie ($g_0 = 9{,}81\text{ m/s}^2$)?
+Sprawdźmy to twierdzenie za pomocą prostego rachunku z poprzednich lekcji! Stacja ISS krąży na wysokości zaledwie $h = 400\text{ km}$ nad powierzchnią Ziemi, podczas gdy promień Ziemi wynosi $R_Z \approx 6\,370\text{ km}$.
 
-$$
-\frac{g_{\text{ISS}}}{g_0} = \left(\frac{R_Z}{R_Z + h}\right)^2 = \left(\frac{6370}{6770}\right)^2 \approx 0{,}8853 \approx 89\%
-$$
-
-$$
-g_{\text{ISS}} = \left(\frac{6370}{6770}\right)^2 \cdot 9{,}81\ \frac{\text{m}}{\text{s}^2} \approx 0{,}8853 \cdot 9{,}81\ \frac{\text{m}}{\text{s}^2} \approx 8{,}69\ \frac{\text{m}}{\text{s}^2}
-$$
+```derivation
+title: 'Sprawdzenie rachunkiem: jak silna jest grawitacja na pokładzie ISS?'
+intro: 'Porównajmy przyspieszenie grawitacyjne $g_{\text{ISS}}$ na wysokości $h = 400\text{ km}$ z wartością na powierzchni Ziemi ($g_0 = 9{,}81\text{ m/s}^2$).'
+steps:
+  - label: 'Krok 1 – Odległość stacji ISS od środka Ziemi'
+    eq: 'r = R_Z + h'
+    op: 'Podstawiamy $R_Z = 6\,370\text{ km}$ oraz $h = 400\text{ km}$'
+    why: 'W prawie powszechnego ciążenia odległość $r$ (*radius*) zawsze mierzymy od **środka** planety, a nie od jej powierzchni.'
+  - eq: 'r = 6\,370\text{ km} + 400\text{ km}'
+    op: 'Dodajemy oba odcinki'
+    why: 'Otrzymujemy promień orbity stacji ISS mierzony od środka Ziemi.'
+  - eq: 'r = 6\,770\text{ km}'
+    op: 'Wyznaczamy stosunek przyspieszeń $\frac{g_{\text{ISS}}}{g_0}$ z prawa odwrotnych kwadratów'
+    why: 'Ponieważ $g = \frac{G M_Z}{r^2}$, w ilorazie $\frac{g_{\text{ISS}}}{g_0}$ stała $G$ i masa Ziemi $M_Z$ skracają się, zostaje sam kwadrat stosunku promieni.'
+  - label: 'Krok 2 – Stosunek przyspieszeń grawitacyjnych'
+    eq: '\frac{g_{\text{ISS}}}{g_0} = \left(\frac{R_Z}{r}\right)^2'
+    op: 'Podstawiamy $R_Z = 6\,370\text{ km}$ oraz $r = 6\,770\text{ km}$'
+    why: 'Kilometry w liczniku i mianowniku skracają się, więc nie musimy przeliczać promieni na metry.'
+  - eq: '\frac{g_{\text{ISS}}}{g_0} = \left(\frac{6\,370}{6\,770}\right)^2'
+    op: 'Obliczamy wartość ułamka i podnosimy go do kwadratu'
+    why: 'Iloraz wynosi ok. $0{,}9409$, a jego kwadrat daje ułamek ziemskiego przyspieszenia na orbicie ISS.'
+  - eq: '\frac{g_{\text{ISS}}}{g_0} \approx 0{,}8853'
+    note: 'Czyli aż około **$89\%$** ziemskiego przyciągania!'
+    op: 'Mnożymy uzyskany ułamek przez $g_0 = 9{,}81\text{ m/s}^2$'
+    why: 'Wyznaczamy konkretną wartość przyspieszenia grawitacyjnego $g_{\text{ISS}}$ (*gravity*) na wysokości stacji.'
+  - label: 'Krok 3 – Wartość przyspieszenia grawitacyjnego na ISS'
+    eq: 'g_{\text{ISS}} \approx 0{,}8853 \cdot 9{,}81\ \frac{\text{m}}{\text{s}^2}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Otrzymujemy lokalne przyspieszenie grawitacyjne w $\text{m/s}^2$.'
+  - eq: 'g_{\text{ISS}} \approx 8{,}69\ \frac{\text{m}}{\text{s}^2}'
+result: 'Na wysokości $400\text{ km}$ przyspieszenie grawitacyjne wynosi około **$8{,}69\text{ m/s}^2$** – aż **$89\%$** wartości przy powierzchni Ziemi!'
+```
 
 **Na Międzynarodowej Stacji Kosmicznej grawitacja Ziemi wcale nie wynosi zero – ma aż około $89\%$ swojej siły przy ziemi!** Zresztą wiesz już z poprzedniej lekcji, że gdyby grawitacja tam zniknęła, cała stacja w ułamku sekundy odleciałaby po linii prostej w głąb kosmosu! Dlaczego więc astronauci, krople wody i upuszczone długopisy szybują na ISS w stanie całkowitej **nieważkości**?
 
@@ -78,19 +103,56 @@ title: Co pokazuje waga podczas podróży windą?
 steps:
   - icon: ⬆️
     title: 'Winda rusza w górę (przyspieszenie w górę) – PRZECIĄŻENIE'
-    text: 'Aby rozpędzić Cię w górę z przyspieszeniem $a$, podłoga musi nie tylko zrównoważyć Twój ciężar $mg$, ale jeszcze pchnąć Cię mocniej o $ma$. Z II zasady Newtona: $F_N - mg = ma \Rightarrow F_N = m(g + a)$. Czujesz, jakby coś wciskało Cię w podłogę, kolana lekko się uginają, a wskazówka wagi idzie w górę!'
+    text: |
+      Aby rozpędzić Cię w górę z przyspieszeniem $a$, podłoga musi nie tylko zrównoważyć Twój ciężar $mg$, ale jeszcze pchnąć Cię mocniej o $ma$. Z II zasady Newtona zapisujemy:
+
+      $$
+      F_N - mg = ma
+      $$
+
+      Po przeniesieniu $mg$ na prawą stronę otrzymujemy:
+
+      $$
+      F_N = m(g + a)
+      $$
+
+      Czujesz, jakby coś wciskało Cię w podłogę, kolana lekko się uginają, a wskazówka wagi idzie w górę!
   - icon: ➖
     title: 'Winda jedzie w górę ze STAŁĄ prędkością ($a = 0$) – stan normalny'
     text: 'Gdy winda skończy przyspieszać i jedzie już równomiernie, przyspieszenie wynosi $a = 0$. Siły znów się równoważą: $F_N = mg$. Mimo że pędzisz wysoko w górę, nie odczuwasz żadnego przeciążenia – waga wraca do normalnego wyniku!'
   - icon: ⬇️
     title: 'Winda hamuje przed górnym piętrem (przyspieszenie w dół!) – NIEDOCIĄŻENIE'
-    text: 'Winda wciąż jedzie w górę, ale zwalnia – więc jej wektor przyspieszenia skierowany jest **w dół**! Podłoga nie musi już tak mocno Cię podpierać: $mg - F_N = ma \Rightarrow F_N = m(g - a)$. Czujesz charakterystyczne „łaskotanie w żołądku” i lekkość, a waga pokazuje mniej niż zwykle.'
+    text: |
+      Winda wciąż jedzie w górę, ale zwalnia – więc jej wektor przyspieszenia skierowany jest **w dół**! Podłoga nie musi już tak mocno Cię podpierać, co z II zasady Newtona daje:
+
+      $$
+      mg - F_N = ma
+      $$
+
+      Po wyznaczeniu siły nacisku $F_N$ dostajemy:
+
+      $$
+      F_N = m(g - a)
+      $$
+
+      Czujesz charakterystyczne „łaskotanie w żołądku” i lekkość, a waga pokazuje mniej niż zwykle.
   - icon: 🛑
     title: 'Winda jedzie w dół i hamuje przed parterem (przyspieszenie w górę!) – PRZECIĄŻENIE'
     text: 'Podchwytliwy moment! Winda porusza się w dół, ale hamuje – a hamowanie ruchu w dół oznacza przyspieszenie skierowane **w górę**. Podłoga musi Cię wyhamować, więc znowu pcha mocniej: $F_N = m(g + a)$. Czujesz krótkie przeciążenie tuż przed zatrzymaniem!'
   - icon: 🛰️
     title: 'Swobodny spadek ($a = g$ w dół) – NIEWAŻKOŚĆ'
-    text: 'Gdyby kabina (albo specjalny samolot w locie parabolicznym „Zero-G”) spadała swobodnie z przyspieszeniem $a = g$, to $F_N = m(g - g) = 0$. I Ty, i podłoga, i waga spadacie dokładnie w tym samym tempie – nikt na nikogo nie naciska! Dokładnie tak samo spada na orbicie stacja ISS razem z astronautami.'
+    text: |
+      Gdyby kabina (albo specjalny samolot w locie parabolicznym „Zero-G”) spadała swobodnie z przyspieszeniem $a = g$, siła nacisku spadłaby do zera:
+
+      $$
+      F_N = m(g - g)
+      $$
+
+      $$
+      F_N = 0
+      $$
+
+      I Ty, i podłoga, i waga spadacie dokładnie w tym samym tempie – nikt na nikogo nie naciska! Dokładnie tak samo spada na orbicie stacja ISS razem z astronautami.
 done: Rozumiem, dlaczego decyduje przyspieszenie, a nie kierunek jazdy!
 ```
 
@@ -107,7 +169,7 @@ text: |
 
 Teraz wszystkie klocki idealnie wskakują na miejsce! Jak wiesz z poprzedniej lekcji, stacja ISS pędzi z prędkością $7{,}67\text{ km/s}$ i **nieustannie spada swobodnie** ku Ziemi, lecz krzywizna planety równie szybko „ucieka” pod nią.
 
-W każdej sekundzie i stacja ISS, i astronauta wewnątrz niej, i kropla soku przed jego twarzą mają dokładnie takie samo przyspieszenie dośrodkowe równe lokalnemu przyspieszeniu grawitacyjnemu ($a = g_{\text{ISS}} \approx 8{,}69\text{ m/s}^2$). Skoro wszystkie obiekty spadają razem w identycznym rytmie, stacja w ogóle nie naciska na stopy astronauty ($F_N = 0$). **Nieważkość na orbicie to nie brak grawitacji, lecz nieustanny, wspólny spadek swobodny!**
+W każdej sekundzie i stacja ISS, i astronauta wewnątrz niej, i kropla soku przed jego twarzą mają dokładnie takie samo przyspieszenie dośrodkowe równe lokalnemu przyspieszeniu grawitacyjnemu ($a = g_{\text{ISS}}$, czyli ok. $8{,}69\text{ m/s}^2$). Skoro wszystkie obiekty spadają razem w identycznym rytmie, stacja w ogóle nie naciska na stopy astronauty ($F_N = 0$). **Nieważkość na orbicie to nie brak grawitacji, lecz nieustanny, wspólny spadek swobodny!**
 
 ```callout
 kind: ciekawostka
@@ -117,40 +179,96 @@ text: 'Na wysokości $400\text{ km}$ wciąż istnieją śladowe ilości rozrzedz
 
 ## Przykłady obliczeniowe i zadania
 
-### Przykład rozwiązany: Waga w szybkiej windzie
-Osoba o masie $m = 60\text{ kg}$ stoi na wadze łazienkowej w windzie, która rusza pionowo w górę z przyspieszeniem $a = 2\text{ m/s}^2$. Przyjmij $g = 9{,}81\text{ m/s}^2$. Oblicz siłę nacisku $F_N$, wskazanie wagi w kilogramach oraz współczynnik przeciążenia $n$.
-
-1. **Ciężar spoczynkowy:**
-   $$
-   F_g = m \cdot g = 60\text{ kg} \cdot 9{,}81\ \frac{\text{m}}{\text{s}^2} = 588{,}6\text{ N}
-   $$
-2. **Siła nacisku na wagę (przyspieszenie w górę $\Rightarrow$ dodajemy):**
-   $$
-   F_N = m \cdot (g + a) = 60\text{ kg} \cdot (9{,}81 + 2)\ \frac{\text{m}}{\text{s}^2} = 60 \cdot 11{,}81\text{ N} = 708{,}6\text{ N}
-   $$
-3. **Co pokaże wyświetlacz wagi (wyskalowany w kilogramach przez podzielenie siły przez $9{,}81$)?**
-   $$
-   m_{\text{pozorne}} = \frac{F_N}{g} = \frac{708{,}6\text{ N}}{9{,}81\text{ m/s}^2} \approx 72{,}2\text{ kg}
-   $$
-4. **Współczynnik przeciążenia:**
-   $$
-   n = \frac{F_N}{F_g} = \frac{g + a}{g} = \frac{11{,}81}{9{,}81} \approx 1{,}20
-   $$
-
-Przez te dwie sekundy ruszania winda wytwarza łagodne przeciążenie około **$1{,}2g$**, więc waga chwilowo pokazuje o ponad $12\text{ kg}$ więcej!
+```derivation
+title: 'Przykład rozwiązany: Waga w szybkiej windzie'
+intro: 'Osoba o masie $m = 60\text{ kg}$ stoi na wadze łazienkowej w windzie ruszającej pionowo w górę z przyspieszeniem $a = 2\text{ m/s}^2$ ($g = 9{,}81\text{ m/s}^2$). Obliczmy siłę nacisku $F_N$, wskazanie wagi w kilogramach oraz współczynnik przeciążenia $n$.'
+steps:
+  - label: 'Krok 1 – Ciężar spoczynkowy $F_g$'
+    eq: 'F_g = m \cdot g'
+    op: 'Podstawiamy masę $m = 60\text{ kg}$ i przyspieszenie $g = 9{,}81\text{ m/s}^2$'
+    why: 'Ciężar spoczynkowy $F_g$ (*gravitational force*, $\text{N}$) stanowi punkt odniesienia – tyle waga wskazuje, gdy winda stoi.'
+  - eq: 'F_g = 60\text{ kg} \cdot 9{,}81\ \frac{\text{m}}{\text{s}^2}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Otrzymujemy siłę ciężkości w niutonach ($\text{kg}\cdot\text{m/s}^2 = \text{N}$).'
+  - eq: 'F_g = 588{,}6\text{ N}'
+    op: 'Zapisujemy wzór na siłę nacisku $F_N$ przy przyspieszeniu skierowanym w górę'
+    why: 'Gdy wektor przyspieszenia $\vec{a}$ (*acceleration*) celuje w górę, podłoga musi zrównoważyć ciężar i dodatkowo nadać przyspieszenie $a$, więc sumujemy $g + a$.'
+  - label: 'Krok 2 – Siła nacisku na wagę $F_N$'
+    eq: 'F_N = m \cdot (g + a)'
+    op: 'Podstawiamy $m = 60\text{ kg}$, $g = 9{,}81\text{ m/s}^2$ oraz $a = 2\text{ m/s}^2$'
+    why: 'W nawiasie dodajemy przyspieszenia o zgodnych wkładach do siły nacisku.'
+  - eq: 'F_N = 60\text{ kg} \cdot (9{,}81 + 2)\ \frac{\text{m}}{\text{s}^2}'
+    op: 'Obliczamy sumę w nawiasie ($11{,}81\text{ m/s}^2$) i mnożymy przez $60\text{ kg}$'
+    why: 'Otrzymujemy rzeczywistą siłę reakcji podłoża $F_N$ (*normal force*), jaką rejestruje sprężyna wagi.'
+  - eq: 'F_N = 708{,}6\text{ N}'
+    op: 'Przeliczamy siłę nacisku na wskazanie wyświetlacza wagi w kilogramach'
+    why: 'Waga łazienkowa jest wyskalowana dla spoczynku na Ziemi – po prostu dzieli zmierzoną siłę nacisku $F_N$ przez $g = 9{,}81\text{ m/s}^2$.'
+  - label: 'Krok 3 – Masa pozorna na wyświetlaczu wagi'
+    eq: 'm_{\text{pozorne}} = \frac{F_N}{g}'
+    op: 'Podstawiamy $F_N = 708{,}6\text{ N}$ oraz $g = 9{,}81\text{ m/s}^2$'
+    why: 'Jednostka $\frac{\text{N}}{\text{m/s}^2}$ daje kilogramy ($\text{kg}$).'
+  - eq: 'm_{\text{pozorne}} = \frac{708{,}6\text{ N}}{9{,}81\text{ m/s}^2}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Wyznaczamy wynik, który chwilowo pojawi się na ekranie wagi.'
+  - eq: 'm_{\text{pozorne}} \approx 72{,}2\text{ kg}'
+    op: 'Obliczamy bezwymiarowy współczynnik przeciążenia $n = \frac{F_N}{F_g}$'
+    why: 'Współczynnik przeciążenia $n$ pokazuje, ile razy odczuwany nacisk jest większy od normalnego ciężaru – po skróceniu masy $m$ z ułamka $\frac{m(g + a)}{mg}$ zostaje samo $\frac{g + a}{g}$.'
+  - label: 'Krok 4 – Współczynnik przeciążenia $n$'
+    eq: 'n = \frac{g + a}{g}'
+    op: 'Podstawiamy $g + a = 11{,}81\text{ m/s}^2$ oraz $g = 9{,}81\text{ m/s}^2$'
+    why: 'Jednostki $\text{m/s}^2$ w liczniku i mianowniku skracają się, więc $n$ jest czystą liczbą.'
+  - eq: 'n = \frac{11{,}81}{9{,}81}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Otrzymujemy krotność normalnego ciężaru odczuwaną przez pasażera.'
+  - eq: 'n \approx 1{,}20'
+result: 'Przez czas ruszania winda wytwarza łagodne przeciążenie około **$1{,}2g$** ($F_N = 708{,}6\text{ N}$), więc waga chwilowo pokazuje około **$72{,}2\text{ kg}$** – o ponad $12\text{ kg}$ więcej niż w spoczynku!'
+```
 
 ```reveal
 title: 'Zadanie 1: Pułapka przy starcie rakiety!'
 prompt: 'Rakieta kosmiczna startuje pionowo w górę z przyspieszeniem $a = 3g$ (czyli $a = 29{,}43\text{ m/s}^2$). Jakie przeciążenie (w jednostkach $g$) odczuwa astronauta o masie $m = 75\text{ kg}$ i z jaką siłą $F_N$ naciska na niego fotel?'
 hint: 'Uważaj na podchwytliwą jedynkę! Nawet gdy rakieta stoi na wyrzutni ($a = 0$), fotel naciska z siłą $1g$. Gdy rakieta przyspiesza w górę z $a = 3g$, do $1g$ od grawitacji dodajemy jeszcze $3g$ od przyspieszenia!'
-answer: 'Siła nacisku fotela wynosi $F_N = m(g + a) = m(g + 3g) = 4mg$. Astronauta doświadcza więc przeciążenia aż **$4g$** (cztery razy większego niż normalny ciężar, a nie $3g$!). Wartość siły nacisku: $F_N = 4 \cdot 75\text{ kg} \cdot 9{,}81\text{ m/s}^2 = 2943\text{ N}$ – jakby na piersi astronauty położono dokładnie $225\text{ kg}$ dodatkowego obciążenia!'
+steps:
+  - label: 'Krok 1 – Wyrażenie siły nacisku fotela $F_N$'
+    eq: 'F_N = m (g + a)'
+    op: 'Podstawiamy przyspieszenie startowe rakiety $a = 3g$'
+    why: 'Ponieważ przyspieszenie jest skierowane pionowo w górę, fotel musi zarówno zrównoważyć ciężar $mg$, jak i nadać astronaucie przyspieszenie $3g$.'
+  - eq: 'F_N = m (g + 3g)'
+    op: 'Dodajemy składniki w nawiasie'
+    why: 'Razem dostajemy czterokrotność normalnego ciężaru $mg$ (*gravitational force*), a nie trzykrotność!'
+  - eq: 'F_N = 4 m g'
+    note: 'Współczynnik przeciążenia $\frac{F_N}{mg}$ wynosi $4$, czyli astronauta odczuwa przeciążenie **$4g$**.'
+    op: 'Podstawiamy masę $m = 75\text{ kg}$ oraz $g = 9{,}81\text{ m/s}^2$'
+    why: 'Wyznaczamy konkretną wartość siły nacisku fotela $F_N$ (*normal force*) w niutonach.'
+  - label: 'Krok 2 – Wartość siły nacisku fotela'
+    eq: 'F_N = 4 \cdot 75\text{ kg} \cdot 9{,}81\text{ m/s}^2'
+    op: 'Wykonujemy mnożenie ($4 \cdot 75 = 300$, a następnie $300 \cdot 9{,}81$)'
+    why: 'Jednostka $\text{kg}\cdot\text{m/s}^2$ daje dokładnie niutony ($\text{N}$).'
+  - eq: 'F_N = 2\,943\text{ N}'
+    note: 'To dokładnie tyle, jakby na piersi astronauty położono $225\text{ kg}$ dodatkowego obciążenia (poza jego własnym ciężarem $75\text{ kg}$).'
+result: 'Astronauta doświadcza przeciążenia aż **$4g$** (a nie $3g$!), a fotel naciska na niego siłą **$2\,943\text{ N}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Hamowanie windy jadącej w górę'
 prompt: 'Winda jedzie w górę i przed ostatnim piętrem hamuje z opóźnieniem $a = 2{,}5\text{ m/s}^2$. Czy pasażer o masie $m = 50\text{ kg}$ odczuwa w tym momencie przeciążenie czy niedociążenie? Oblicz siłę nacisku pasażera na podłogę ($g = 9{,}81\text{ m/s}^2$).'
 hint: 'Skoro winda jedzie w górę i zwalnia, wektor jej przyspieszenia zwrócony jest przeciwnie do ruchu, czyli **w dół**.'
-answer: 'Przyspieszenie jest skierowane w dół, więc pasażer doświadcza **niedociążenia**. Siła nacisku wynosi $F_N = m(g - a) = 50\text{ kg} \cdot (9{,}81 - 2{,}5)\text{ m/s}^2 = 50 \cdot 7{,}31\text{ N} = 365{,}5\text{ N}$ (zamiast normalnych $490{,}5\text{ N}$).'
+steps:
+  - label: 'Krok 1 – Ustalenie kierunku przyspieszenia i stanu'
+    text: 'Winda porusza się w górę i hamuje, więc wektor przyspieszenia $\vec{a}$ jest skierowany **w dół** (przeciwnie do prędkości). Oznacza to **niedociążenie** i wzór z minusem:'
+    eq: 'F_N = m (g - a)'
+    op: 'Podstawiamy $m = 50\text{ kg}$, $g = 9{,}81\text{ m/s}^2$ oraz $a = 2{,}5\text{ m/s}^2$'
+    why: 'Podłoga ustępuje nieco pod stopami pasażera, więc siła nacisku $F_N$ (*normal force*, $\text{N}$) jest mniejsza od spoczynkowego ciężaru $F_g = m g$.'
+  - label: 'Krok 2 – Obliczenie siły nacisku'
+    eq: 'F_N = 50\text{ kg} \cdot (9{,}81 - 2{,}5)\text{ m/s}^2'
+    op: 'Obliczamy różnicę w nawiasie ($9{,}81 - 2{,}5 = 7{,}31$)'
+    why: 'Efektywne przyspieszenie wywołujące nacisk na podłogę spada z $9{,}81\text{ m/s}^2$ do $7{,}31\text{ m/s}^2$.'
+  - eq: 'F_N = 50\text{ kg} \cdot 7{,}31\text{ m/s}^2'
+    op: 'Mnożymy $50$ przez $7{,}31$'
+    why: 'Otrzymujemy siłę nacisku w niutonach ($\text{kg}\cdot\text{m/s}^2 = \text{N}$).'
+  - eq: 'F_N = 365{,}5\text{ N}'
+    note: 'Dla porównania w spoczynku ciężar tego pasażera ($F_g = m g$) wynosi $490{,}5\text{ N}$.'
+result: 'Pasażer doświadcza **niedociążenia**, a siła jego nacisku na podłogę spada do **$365{,}5\text{ N}$** (zamiast normalnych $490{,}5\text{ N}$).'
 ```
 
 ## Co przeciążenia i długotrwała nieważkość robią z ludzkim ciałem?
@@ -222,10 +340,29 @@ questions:
       - text: '$3g$'
         correct: true
       - text: '$2g$'
-        feedback: 'Pamiętaj o ciężarze własnym $1g$! Ze wzoru $F_N = m(g + a) = m(g + 2g) = 3mg$, więc fotel naciska z siłą $3\text{ razy}$ większą niż w spoczynku.'
+        feedback: 'Pamiętaj o ciężarze własnym $1g$! Przy przyspieszeniu $a = 2g$ w górę fotel musi zrównoważyć ciężar $mg$ i dodać $2mg$, więc naciska z siłą $3mg$.'
       - text: '$1g$'
         feedback: '$1g$ panuje wtedy, gdy rakieta stoi nieruchomo lub porusza się ze stałą prędkością.'
-    explanation: 'Współczynnik przeciążenia przy starcie pionowo w górę wynosi $n = \frac{g + a}{g} = 1 + \frac{a}{g}$. Dla $a = 2g$ daje to $n = 1 + 2 = 3$, czyli przeciążenie $3g$.'
+    explanation: |
+      Współczynnik przeciążenia przy starcie pionowo w górę wyznaczamy ze wzoru:
+
+      $$
+      n = \frac{g + a}{g}
+      $$
+
+      Po rozbiciu ułamka na sumę otrzymujemy:
+
+      $$
+      n = 1 + \frac{a}{g}
+      $$
+
+      Dla przyspieszenia $a = 2g$ daje to:
+
+      $$
+      n = 1 + 2 = 3
+      $$
+
+      Astronauta odczuwa więc przeciążenie $3g$.
   - question: 'Które z poniższych zdań POPRAWNIE opisuje sposób ochrony organizmu przed skutkami przeciążeń lub nieważkości?'
     options:
       - text: 'Kombinezon anty-G uciska nogi i brzuch pilota, aby zapobiec odpływowi krwi z mózgu podczas dużych przeciążeń.'
@@ -240,6 +377,6 @@ questions:
 
 - **Na orbicie grawitacja nie znika!** Na wysokości stacji ISS ($400\text{ km}$) przyciąganie Ziemi ma aż około **$89\%$** swojej wartości na gruncie.
 - Człowiek nie czuje samej grawitacji, lecz **siłę nacisku (reakcji podłoża) $F_N$** – waga łazienkowa mierzy właśnie $F_N$, a nie $F_g = mg$.
-- O wystąpieniu **przeciążenia** ($F_N = m(g+a) > mg$), **niedociążenia** ($F_N = m(g-a) < mg$) lub **nieważkości** ($F_N = 0$) decyduje **wektor przyspieszenia** (a nie kierunek ruchu!).
+- O wystąpieniu **przeciążenia** ($F_N = m(g + a)$, większej od $mg$), **niedociążenia** ($F_N = m(g - a)$, mniejszej od $mg$) lub **nieważkości** ($F_N = 0$) decyduje **wektor przyspieszenia** (a nie kierunek ruchu!).
 - **Nieważkość** na orbicie wynika ze wspólnego, nieustannego **swobodnego spadku** stacji i astronautów w polu grawitacyjnym Ziemi.
 - Silne przeciążenia powodują **odpływ krwi z mózgu** (chronią przed tym kombinezony anty-G i półleżąca pozycja w fotelu), a długotrwała nieważkość wywołuje **przesunięcie płynów ku głowie, zanik mięśni i odwapnienie kości**, czemu astronauci zapobiegają dwiema godzinami codziennego treningu oporowego na ISS.

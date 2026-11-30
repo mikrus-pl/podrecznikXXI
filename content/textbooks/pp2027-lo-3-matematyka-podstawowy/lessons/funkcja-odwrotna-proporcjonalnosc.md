@@ -51,7 +51,7 @@ Oczywiście nie wolno dzielić przez zero – stąd dziedzina $D_f = \mathbb{R} 
 
 Właśnie ta przepaść sprawia, że prosta $x = 0$ (oś $OY$) jest **asymptotą pionową** hiperboli. Z kolei gdy $\lvert x \rvert$ staje się ogromne (np. $x = 10\,000$ albo $x = -10\,000$), ułamek $\frac{a}{x}$ kurczy się niemal do zera, ale nigdy go nie osiąga (bo licznik $a \neq 0$). Dlatego prosta $y = 0$ (oś $OX$) jest **asymptotą poziomą**, a zbiór wartości wynosi $Z_f = \mathbb{R} \setminus \{0\}$.
 
-A dlaczego w definicji wymagamy $a \neq 0$? Gdyby $a = 0$, mielibyśmy $f(x) = \frac{0}{x} = 0$ dla każdego $x \neq 0$. Wykres zamieniłby się wtedy w poziomą prostą z dziurą w punkcie $(0, 0)$ – zwykłą funkcję stałą, a nie hiperbolę!
+A dlaczego w definicji wymagamy $a \neq 0$? Gdyby $a = 0$, mielibyśmy $f(x) = \frac{0}{x}$, czyli wartość stale równą $0$ dla każdego $x \neq 0$. Wykres zamieniłby się wtedy w poziomą prostą z dziurą w punkcie $(0, 0)$ – zwykłą funkcję stałą, a nie hiperbolę!
 
 ### 2. Dlaczego gałęzie leżą w I i III albo w II i IV ćwiartce?
 
@@ -76,7 +76,7 @@ Nie trzeba uczyć się tej zasady na pamięć – wystarczy równanie $x \cdot y
                  * |                                | *
 ```
 
-Zauważ jeszcze jedną elegancką cechę: jeśli punkt $(x, y)$ leży na hiperboli, to punkt $(-x, -y)$ też na niej leży (bo $(-x) \cdot (-y) = x \cdot y = a$). Oznacza to, że każda hiperbola $f(x) = \frac{a}{x}$ jest **środkowo symetryczna względem początku układu $(0, 0)$**.
+Zauważ jeszcze jedną elegancką cechę: jeśli punkt $(x, y)$ leży na hiperboli, to punkt $(-x, -y)$ też na niej leży, ponieważ iloczyn $(-x) \cdot (-y)$ daje z powrotem $x \cdot y$, czyli $a$. Oznacza to, że każda hiperbola $f(x) = \frac{a}{x}$ jest **środkowo symetryczna względem początku układu $(0, 0)$**.
 
 ## Słynna pułapka: czy hiperbola jest malejąca w całej dziedzinie?
 
@@ -115,24 +115,29 @@ Wzór $y = \frac{a}{x}$ pojawia się nieustannie w naukach przyrodniczych, ponie
 
 ## Jak rozwiązywać zadania z odwrotnej proporcjonalności?
 
-Wielu uczniów próbuje rozwiązywać zadania o pompach, pracownikach czy prędkości za pomocą „proporcji na krzyż” – i wpada w pułapkę, bo proporcja na krzyż działa dla proporcjonalności **prostej**, nie odwrotnej! Zamiast zgadywać, korzystaj z niezawodnej metody **stałego iloczynu**. Zobaczmy ją na przykładzie: *Sześć identycznych pomp opróżnia zbiornik w $10\text{ godzin}$. W jakim czasie opróżnią go $4$ takie same pompy?*
+Wielu uczniów próbuje rozwiązywać zadania o pompach, pracownikach czy prędkości za pomocą „proporcji na krzyż” – i wpada w pułapkę, bo proporcja na krzyż działa dla proporcjonalności **prostej**, nie odwrotnej! Zamiast zgadywać, korzystaj z niezawodnej metody **stałego iloczynu**.
 
-```steps
-title: Metoda stałego iloczynu – 6 pomp i 10 godzin
+```derivation
+title: 'Przykład – Metoda stałego iloczynu (6 pomp i 10 godzin)'
+intro: 'Sześć identycznych pomp opróżnia zbiornik w $10\text{ godzin}$. Obliczmy, w jakim czasie opróżnią go $4$ takie same pompy.'
 steps:
-  - icon: 🧠
-    title: Test logiczny (prosta czy odwrotna?)
-    text: 'Zastanów się: jeśli pomp będzie **mniej** (z $6$ spadnie do $4$), to praca zajmie **więcej** czasu czy mniej? Oczywiście więcej! Jedno maleje, drugie rośnie – to odwrotna proporcjonalność.'
-  - icon: ✖️
-    title: Obliczamy stały iloczyn $a = x \cdot y$
-    text: 'Mnożymy liczbę pomp przez czas pracy: $a = 6 \cdot 10 = 60\text{ pompo-godzin}$. Tyle łącznie „pracy pomp” wymaga ten zbiornik (jedna pompa pracowałaby sama $60\text{ godzin}$).'
-  - icon: ➗
-    title: Dzielimy stałą przez nową wartość
-    text: 'Dla $4$ pomp czas musi spełniać warunek $4 \cdot t = 60$. Stąd $t = \frac{60}{4} = 15\text{ godzin}$.'
-  - icon: ✅
-    title: Szybka weryfikacja sensu
-    text: 'Liczba pomp zmalała z $6$ do $4$ (zostały $\frac{2}{3}$ pomp), więc czas wydłużył się z $10$ do $15\text{ godzin}$ (wzrósł $\frac{3}{2}$ raza). Wszystko się zgadza!'
-done: Stały iloczyn całkowicie eliminuje pomyłki z proporcją na krzyż!
+  - label: 'Krok 1 – Test logiczny (prosta czy odwrotna?)'
+    text: 'Gdy liczba pomp **maleje** (z $6$ do $4$), czas opróżniania musi **wzrosnąć**. Jedno maleje, drugie rośnie – to odwrotna proporcjonalność, w której iloczyn liczby pomp $n$ i czasu $t$ jest stały:'
+    eq: 'n \cdot t = a'
+    op: 'Podstawiamy dane początkowe: $n_1 = 6$ pomp oraz $t_1 = 10\text{ h}$'
+    why: 'Wyznaczamy stały iloczyn $a$, czyli łączną pracę pomp potrzebną do opróżnienia całego zbiornika.'
+  - label: 'Krok 2 – Obliczenie stałego iloczynu'
+    eq: 'a = 6 \cdot 10 = 60\text{ pompo-godzin}'
+    note: 'Tyle łącznie pracy wymaga zbiornik – jedna pompa pracowałaby nad nim sama $60\text{ godzin}$.'
+    op: 'Zapisujemy warunek stałego iloczynu dla $n_2 = 4$ pomp'
+    why: 'Dla tego samego zbiornika iloczyn nowej liczby pomp i nowego czasu $t_2$ również musi być równy $60$.'
+  - label: 'Krok 3 – Wyznaczenie nowego czasu'
+    eq: '4 \cdot t_2 = 60'
+    op: 'Dzielimy obie strony równania przez $4$'
+    why: 'Wyznaczamy szukany czas pracy czterech pomp.'
+  - eq: 't_2 = \frac{60}{4} = 15\text{ h}'
+    note: 'Weryfikacja sensu: zostały $\frac{2}{3}$ pomp, więc czas wydłużył się $\frac{3}{2}$ raza (z $10\text{ h}$ do $15\text{ h}$).'
+result: 'Cztery identyczne pompy opróżnią zbiornik w **$15\text{ godzin}$** – metoda stałego iloczynu całkowicie eliminuje pomyłki z proporcją na krzyż!'
 ```
 
 ```callout
@@ -147,21 +152,68 @@ text: 'Jeśli $1$ murarz stawia mur w $10\text{ dni}$, to $10$ murarzy może go 
 title: 'Zadanie 1: Wyznaczanie wzoru hiperboli i jej własności'
 prompt: 'Wykres funkcji $f(x) = \frac{a}{x}$ przechodzi przez punkt $A = (-4, 3)$. Wyznacz współczynnik $a$, podaj ćwiartki układu współrzędnych, w których leży wykres, oraz oblicz $f(6)$.'
 hint: 'Dla każdego punktu $(x, y)$ na hiperboli zachodzi $a = x \cdot y$. Znak liczby $a$ od razu zdradza ćwiartki.'
-answer: 'Obliczamy współczynnik ze stałego iloczynu: $a = (-4) \cdot 3 = -12$, więc wzór funkcji to $f(x) = \frac{-12}{x}$. Ponieważ $a = -12 < 0$, obie gałęzie hiperboli leżą w **II i IV ćwiartce**. Wartość funkcji dla argumentu $6$ wynosi $f(6) = \frac{-12}{6} = -2$.'
+steps:
+  - label: 'Krok 1 – Wyznaczenie współczynnika a'
+    text: 'Dla każdego punktu $(x, y)$ na hiperboli $y = \frac{a}{x}$ iloczyn współrzędnych jest równy $a$:'
+    eq: 'a = x \cdot y'
+    op: 'Podstawiamy współrzędne punktu $A = (-4, 3)$'
+    why: 'Punkt $A$ leży na wykresie, więc $x = -4$ i $y = 3$ spełniają równanie hiperboli.'
+  - eq: 'a = (-4) \cdot 3 = -12'
+    op: 'Zapisujemy wzór funkcji i określamy ćwiartki na podstawie znaku $a$'
+    why: 'Gdy $a < 0$, iloczyn $x \cdot y$ jest ujemny, więc $x$ i $y$ muszą mieć przeciwne znaki.'
+  - label: 'Krok 2 – Wzór funkcji i położenie wykresu'
+    eq: 'f(x) = \frac{-12}{x}'
+    note: 'Ponieważ $a = -12 < 0$, obie gałęzie hiperboli leżą w **II i IV ćwiartce** układu współrzędnych.'
+    op: 'Podstawiamy argument $x = 6$ do otrzymanego wzoru'
+    why: 'Obliczamy szukaną wartość $f(6)$.'
+  - label: 'Krok 3 – Obliczenie wartości f(6)'
+    eq: 'f(6) = \frac{-12}{6} = -2'
+result: 'Współczynnik wynosi $a = -12$ (wzór $f(x) = \frac{-12}{x}$), wykres leży w **II i IV ćwiartce**, a wartość $f(6) = -2$.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Prawo Boyle''a–Mariotte''a w laboratorium'
 prompt: 'Powietrze zamknięte w szczelnym cylindrze z tłokiem zajmuje objętość $V_1 = 6\text{ dm}^3$ pod ciśnieniem $p_1 = 100\text{ kPa}$. Jakie będzie ciśnienie $p_2$, jeśli w stałej temperaturze ściśniemy powietrze do objętości $V_2 = 2{,}5\text{ dm}^3$?'
 hint: 'W przemianie izotermicznej iloczyn ciśnienia i objętości jest stały: $p_1 \cdot V_1 = p_2 \cdot V_2$.'
-answer: 'Z prawa Boyle''a–Mariotte''a mamy $p_1 \cdot V_1 = 100 \cdot 6 = 600\text{ kPa}\cdot\text{dm}^3$. Dla nowej objętości $V_2 = 2{,}5\text{ dm}^3$ zachodzi $p_2 \cdot 2{,}5 = 600$, skąd $p_2 = \frac{600}{2{,}5} = \frac{6000}{25} = 240\text{ kPa}$. Ciśnienie wzrosło do $240\text{ kPa}$.'
+steps:
+  - label: 'Krok 1 – Zapisanie stałego iloczynu z prawa Boyle''a–Mariotte''a'
+    eq: 'p_1 \cdot V_1 = p_2 \cdot V_2'
+    op: 'Podstawiamy dane z jednostkami: $p_1 = 100\text{ kPa}$, $V_1 = 6\text{ dm}^3$ oraz $V_2 = 2{,}5\text{ dm}^3$'
+    why: 'W stałej temperaturze iloczyn ciśnienia $p$ (od ang. *pressure*, w $\text{kPa}$) i objętości $V$ (od ang. *volume*, w $\text{dm}^3$) gazu pozostaje stały.'
+  - eq: '100\text{ kPa} \cdot 6\text{ dm}^3 = p_2 \cdot 2{,}5\text{ dm}^3'
+    op: 'Obliczamy stały iloczyn po lewej stronie'
+    why: 'Otrzymujemy stałą wartość $600\text{ kPa}\cdot\text{dm}^3$.'
+  - eq: 'p_2 \cdot 2{,}5\text{ dm}^3 = 600\text{ kPa}\cdot\text{dm}^3'
+    op: 'Dzielimy obie strony przez $2{,}5\text{ dm}^3$'
+    why: 'Wyznaczamy szukane ciśnienie $p_2$; jednostki $\text{dm}^3$ skracają się i zostają kilopaskale ($\text{kPa}$).'
+  - label: 'Krok 2 – Obliczenie nowego ciśnienia p₂'
+    eq: 'p_2 = \frac{600}{2{,}5}\text{ kPa}'
+    op: 'Rozszerzamy ułamek przez $10$, aby usunąć przecinek z mianownika'
+    why: 'Dzielenie liczb całkowitych $\frac{6000}{25}$ pozwala szybciej i bezpieczniej uzyskać wynik.'
+  - eq: 'p_2 = \frac{6000}{25}\text{ kPa} = 240\text{ kPa}'
+result: 'Po ściśnięciu powietrza do objętości $2{,}5\text{ dm}^3$ ciśnienie wzrośnie do **$240\text{ kPa}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Uważne czytanie – dodatkowi pracownicy'
 prompt: 'Ekipa $5$ malarzy maluje halę sportową w $12\text{ dni}$. Ilu **dodatkowych** malarzy o takiej samej wydajności trzeba zatrudnić, aby pomalować tę halę w $10\text{ dni}$?'
 hint: 'Najpierw oblicz łączną liczbę malarzy potrzebnych na $10\text{ dni}$ ze stałego iloczynu, a dopiero potem odejmij $5$ obecnych pracowników.'
-answer: 'Stały iloczyn pracy wynosi $a = 5 \cdot 12 = 60\text{ osobodni}$. Aby zakończyć malowanie w $10\text{ dni}$, potrzeba łącznie $n = \frac{60}{10} = 6$ malarzy. Ponieważ pracuje już $5$ osób, należy zatrudnić $6 - 5 = 1$ dodatkowego malarza.'
+steps:
+  - label: 'Krok 1 – Obliczenie stałego iloczynu pracy'
+    text: 'Liczba malarzy $n$ i czas pracy $t$ są odwrotnie proporcjonalne ($n \cdot t = a$):'
+    eq: 'a = 5 \cdot 12 = 60\text{ osobodni}'
+    op: 'Układamy warunek stałego iloczynu dla nowego czasu $t_2 = 10\text{ dni}$'
+    why: 'Ta sama hala wymaga łącznie $60\text{ osobodni}$ pracy niezależnie od wielkości ekipy.'
+  - label: 'Krok 2 – Wyznaczenie łącznej liczby malarzy'
+    eq: 'n_2 \cdot 10 = 60'
+    op: 'Dzielimy obie strony przez $10$'
+    why: 'Wyznaczamy całkowitą liczbę malarzy potrzebnych do wykonania pracy w $10\text{ dni}$.'
+  - eq: 'n_2 = \frac{60}{10} = 6'
+    op: 'Odejmujemy $5$ malarzy, którzy już pracują w ekipie'
+    why: 'Pytanie dotyczy liczby **dodatkowych** malarzy, a nie całego zespołu – to najczęstsza pułapka w zadaniach tekstowych!'
+  - label: 'Krok 3 – Liczba dodatkowych pracowników'
+    eq: '\Delta n = 6 - 5 = 1'
+result: 'Aby pomalować halę w $10\text{ dni}$, należy zatrudnić **$1$ dodatkowego malarza**.'
 ```
 
 ## Dopasuj pojęcie do własności
@@ -186,7 +238,7 @@ questions:
       - text: 'Funkcja jest malejąca w przedziale $(-\infty, 0)$ i malejąca w przedziale $(0, +\infty)$, ale nie jest malejąca w całej swojej dziedzinie.'
         correct: true
       - text: 'Funkcja jest malejąca w całej swojej dziedzinie $\mathbb{R} \setminus \{0\}$.'
-        feedback: 'To klasyczna pułapka! Sprawdź argumenty $-1 < 1$: mamy $f(-1) = -4 < 4 = f(1)$, więc na całej dziedzinie warunek funkcji malejącej nie zachodzi.'
+        feedback: 'To klasyczna pułapka! Dla $-1 < 1$ mamy $f(-1) = -4$ oraz $f(1) = 4$, więc $f(-1) < f(1)$ – warunek funkcji malejącej nie zachodzi.'
       - text: 'Funkcja ma jedno miejsce zerowe w punkcie $x = 0$.'
         feedback: 'Liczba $0$ nie należy do dziedziny, a ułamek $\frac{4}{x}$ nigdy nie przyjmuje wartości $0$.'
       - text: 'Wykres funkcji leży w II i IV ćwiartce.'
@@ -197,12 +249,19 @@ questions:
       - text: 'w II i IV ćwiartce'
         correct: true
       - text: 'w I i III ćwiartce'
-        feedback: 'Sprawdź znak współczynnika: $a = 2 \cdot (-5) = -10 < 0$. Dla ujemnego $a$ gałęzie leżą w ćwiartkach o przeciwnych znakach współrzędnych.'
+        feedback: 'Sprawdź znak współczynnika: iloczyn $2 \cdot (-5)$ daje $a = -10 < 0$. Dla ujemnego $a$ gałęzie leżą w ćwiartkach o przeciwnych znakach współrzędnych.'
       - text: 'tylko w IV ćwiartce'
         feedback: 'Każda hiperbola $f(x) = \frac{a}{x}$ ($a \neq 0$) określona na $\mathbb{R} \setminus \{0\}$ składa się z dwóch symetrycznych gałęzi w dwóch przeciwległych ćwiartkach.'
       - text: 'w I i IV ćwiartce'
         feedback: 'W I ćwiartce iloczyn $x \cdot y$ jest dodatni, a w IV ujemny – nie mogą jednocześnie spełniać warunku $x \cdot y = -10$.'
-    explanation: 'Współczynnik proporcjonalności wynosi $a = 2 \cdot (-5) = -10 < 0$, dlatego gałęzie hiperboli leżą w II i IV ćwiartce.'
+    explanation: |
+      Obliczamy współczynnik proporcjonalności ze stałego iloczynu:
+
+      $$
+      a = 2 \cdot (-5) = -10
+      $$
+
+      Ponieważ $a < 0$, gałęzie hiperboli leżą w II i IV ćwiartce układu współrzędnych.
   - question: 'Z jaką średnią prędkością musi jechać pociąg, aby pokonać trasę długości $360\text{ km}$ w czasie $2\text{ godziny i } 15\text{ minut}$?'
     options:
       - text: '$160\text{ km/h}$'
@@ -210,10 +269,25 @@ questions:
       - text: '$167\text{ km/h}$'
         feedback: 'Uważaj przy zamianie minut na godziny! $15\text{ minut}$ to $\frac{15}{60} = 0{,}25\text{ godziny}$, a nie $0{,}15\text{ godziny}$.'
       - text: '$144\text{ km/h}$'
-        feedback: 'Sprawdź dzielenie: $2\text{ h } 15\text{ min} = 2{,}25\text{ h} = \frac{9}{4}\text{ h}$, więc $v = 360 : \frac{9}{4} = 360 \cdot \frac{4}{9} = 160\text{ km/h}$.'
+        feedback: 'Sprawdź dzielenie przez ułamek: czas to $\frac{9}{4}\text{ h}$, więc mnożymy $360 \cdot \frac{4}{9}$, co daje $160\text{ km/h}$.'
       - text: '$180\text{ km/h}$'
         feedback: 'Z prędkością $180\text{ km/h}$ pociąg przejechałby $360\text{ km}$ w równe $2\text{ godziny}$.'
-    explanation: 'Zamieniamy czas na godziny: $t = 2{,}25\text{ h} = \frac{9}{4}\text{ h}$. Ze wzoru $v = \frac{s}{t}$ otrzymujemy $v = \frac{360}{\frac{9}{4}} = 360 \cdot \frac{4}{9} = 160\text{ km/h}$.'
+    explanation: |
+      Zamieniamy $2\text{ godziny i } 15\text{ minut}$ na ułamek godziny ($15\text{ min} = \frac{1}{4}\text{ h}$):
+
+      $$
+      t = 2\frac{1}{4}\text{ h} = \frac{9}{4}\text{ h}
+      $$
+
+      Korzystamy ze wzoru na średnią prędkość $v = \frac{s}{t}$:
+
+      $$
+      v = \frac{360\text{ km}}{\frac{9}{4}\text{ h}}
+      $$
+
+      $$
+      v = 360 \cdot \frac{4}{9}\text{ km/h} = 160\text{ km/h}
+      $$
   - question: 'Dodatnie wielkości $x$ i $y$ są odwrotnie proporcjonalne. Jeżeli wielkość $x$ wzrośnie czterokrotnie, to wielkość $y$:'
     options:
       - text: 'zmaleje czterokrotnie (stanie się $4$ razy mniejsza).'

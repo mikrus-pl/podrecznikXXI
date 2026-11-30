@@ -84,7 +84,7 @@ questions:
       - text: '$\text{C}=\text{O}$'
         correct: true
       - text: '$\text{O}-\text{H}$'
-        feedback: 'Dla $\text{O}-\text{H}$ różnica elektroujemności wynosi $\Delta E = 3{,}4 - 2{,}2 = 1{,}2$, a nie $0{,}9$.'
+        feedback: 'Dla $\text{O}-\text{H}$ różnica elektroujemności wynosi $3{,}4 - 2{,}2 = 1{,}2$, a nie $0{,}9$.'
       - text: '$\text{O}=\text{O}$'
         feedback: 'Dla $\text{O}=\text{O}$ różnica wynosi $\Delta E = 0$, więc nie ma ładunków cząstkowych.'
   - question: '8. Które zdanie najdokładniej wyjaśnia, dlaczego cząsteczka wody ($\text{H}_2\text{O}$) jest dipolem elektrycznym?'
@@ -132,9 +132,32 @@ answer: |
 title: 'Zadanie 2 (2 pkt) – Powłoki i elektrony walencyjne'
 prompt: 'Korzystając z układu okresowego: (a) zapisz powłokowe konfiguracje elektronowe atomów azotu ($\text{N}$), siarki ($\text{S}$) oraz argonu ($\text{Ar}$); (b) podaj liczbę elektronów walencyjnych dla atomów magnezu ($\text{Mg}$, grupa 2) i bromu ($\text{Br}$, grupa 17) oraz wskaż, który z wymienionych pierwiastków ($\text{N, S, Ar, Mg, Br}$) ma taki sam układ elektronów na powłoce walencyjnej jak neon ($\text{Ne}$).'
 hint: 'Dla $\text{N}$, $\text{S}$, $\text{Ar}$ sprawdź numer okresu i liczbę atomową $Z$; dla grup 13–17 odejmij $10$ od numeru grupy.'
-answer: |
-  - **(a)** Konfiguracje powłokowe: $\text{N}: \text{K}^2\text{L}^5$, $\text{S}: \text{K}^2\text{L}^8\text{M}^6$, $\text{Ar}: \text{K}^2\text{L}^8\text{M}^8$. *(1 pkt za wszystkie trzy bezbłędne zapisy)*
-  - **(b)** Elektrony walencyjne: $\text{Mg}$ (grupa 2) – **$2$**, $\text{Br}$ (grupa 17) – **$7$**. Taki sam trwały oktet elektronowy na powłoce walencyjnej ($8$ elektronów) jak neon ma **argon ($\text{Ar}$)**. *(1 pkt za oba odczyty i wskazanie $\text{Ar}$)*
+steps:
+  - label: 'Podpunkt (a) – Azot (N, Z = 7, 2. okres)'
+    eq: '\text{N}:\ \text{K}^2\text{L}^5'
+    note: 'Kontrola: $2 + 5 = 7$.'
+    op: 'Zapisujemy konfigurację siarki ($Z = 16$, 3. okres)'
+    why: 'Zapełniamy kolejne powłoki: $2$ elektrony na $\text{K}$, $8$ na $\text{L}$, a pozostałe $16 - 10 = 6$ trafiają na $\text{M}$.'
+  - label: 'Podpunkt (a) – Siarka (S, Z = 16, 3. okres)'
+    eq: '\text{S}:\ \text{K}^2\text{L}^8\text{M}^6'
+    note: 'Kontrola: $2 + 8 + 6 = 16$.'
+    op: 'Zapisujemy konfigurację argonu ($Z = 18$, 3. okres)'
+    why: 'Argon ma o $2$ elektrony więcej niż siarka, więc na zewnętrznej powłoce $\text{M}$ uzyskuje pełny oktet ($8$ elektronów).'
+  - label: 'Podpunkt (a) – Argon (Ar, Z = 18, 3. okres)'
+    eq: '\text{Ar}:\ \text{K}^2\text{L}^8\text{M}^8'
+    note: 'Kontrola: $2 + 8 + 8 = 18$.'
+    op: 'Odczytujemy liczbę elektronów walencyjnych dla $\text{Mg}$ i $\text{Br}$ (podpunkt b)'
+    why: 'Dla grup 1 i 2 liczba elektronów walencyjnych jest równa numerowi grupy, natomiast dla grup 13–17 odejmujemy $10$ od numeru grupy.'
+  - label: 'Podpunkt (b) – Elektrony walencyjne Mg (grupa 2) i Br (grupa 17)'
+    text: 'Magnez ($\text{Mg}$, grupa 2) ma **$2$ elektrony walencyjne**. Dla bromu ($\text{Br}$, grupa 17):'
+    eq: '17 - 10 = 7'
+    note: 'Brom ma $7$ elektronów walencyjnych.'
+    op: 'Porównujemy powłokę walencyjną z neonem ($\text{Ne}: \text{K}^2\text{L}^8$)'
+    why: 'Neon ma trwały oktet ($8$ elektronów walencyjnych). Spośród podanych pierwiastków dokładnie $8$ elektronów na zewnętrznej powłoce ma wyłącznie argon.'
+  - label: 'Podpunkt (b) – Układ jak u neonu'
+    text: 'Taki sam trwały oktet elektronowy na powłoce walencyjnej ($8$ elektronów) jak neon ma **argon ($\text{Ar}$)**.'
+result: '(a) $\text{N}: \text{K}^2\text{L}^5$, $\text{S}: \text{K}^2\text{L}^8\text{M}^6$, $\text{Ar}: \text{K}^2\text{L}^8\text{M}^8$; (b) $\text{Mg}$ – $2$, $\text{Br}$ – $7$, układ oktetowy jak neon ma **argon ($\text{Ar}$)**.'
+answer: '**Punktacja (2 pkt):** 1 pkt za wszystkie trzy bezbłędne konfiguracje w (a); 1 pkt za oba odczyty liczby elektronów walencyjnych i wskazanie $\text{Ar}$ w (b).'
 ```
 
 ```reveal
@@ -155,39 +178,97 @@ answer: |
 title: 'Zadanie 4 (3 pkt) – Polaryzacja wiązań kontra polarność cząsteczki'
 prompt: 'Dane są elektroujemności w skali Paulinga: $\text{H} = 2{,}2$, $\text{C} = 2{,}5$, $\text{O} = 3{,}4$. (a) Oblicz różnicę elektroujemności $\Delta E$ dla wiązania $\text{O}-\text{H}$ w wodzie oraz wiązania $\text{C}=\text{O}$ w dwutlenku węgla i określ rodzaj obu wiązań. (b) Zapisz ładunki cząstkowe $\delta^+$ i $\delta^-$ przy odpowiednich atomach w obu wiązaniach. (c) Wyjaśnij, dlaczego cząsteczka $\text{H}_2\text{O}$ jest dipolem elektrycznym, a cząsteczka $\text{CO}_2$ jest niepolarna.'
 hint: 'W punkcie (c) odwołaj się zarówno do obecności wolnych par na atomie centralnym, jak i do kształtu przestrzennego obu cząsteczek ($104{,}5^\circ$ vs $180^\circ$).'
-answer: |
-  - **(a)** Dla $\text{O}-\text{H}$: $\Delta E = 3{,}4 - 2{,}2 = 1{,}2$; dla $\text{C}=\text{O}$: $\Delta E = 3{,}4 - 2{,}5 = 0{,}9$. Oba wiązania są **kowalencyjne spolaryzowane**. *(1 pkt)*
-  - **(b)** Rozkład ładunków cząstkowych: $\text{O}^{\delta-}-\text{H}^{\delta+}$ oraz $\text{C}^{\delta+}=\text{O}^{\delta-}$ (w obu przypadkach tlen ma większą elektroujemność, więc zyskuje $\delta^-$). *(1 pkt)*
-  - **(c)** W $\text{H}_2\text{O}$ dwie wolne pary na atomie tlenu wymuszają **kształt kątowy** (ok. $104{,}5^\circ$), więc przesunięcia ładunków w obu wiązaniach $\text{O}-\text{H}$ sumują się – powstaje biegun $\delta^-$ przy tlenie i $\delta^+$ przy wodorach (cząsteczka jest **dipolem**). W $\text{CO}_2$ brak wolnych par na węglu daje **kształt liniowy** ($180^\circ$) – dwa jednakowe przesunięcia ładunku ku tlenom działają w przeciwnych kierunkach i wzajemnie się znoszą (cząsteczka jest **niepolarna**). *(1 pkt)*
+steps:
+  - label: 'Podpunkt (a) – Wiązanie O–H w wodzie'
+    eq: '\Delta E_{\text{O-H}} = 3{,}4 - 2{,}2 = 1{,}2'
+    note: 'Wartość mieści się w przedziale $0{,}4 < \Delta E < 1{,}7$ – jest to wiązanie **kowalencyjne spolaryzowane**.'
+    op: 'Obliczamy różnicę elektroujemności dla wiązania $\text{C}=\text{O}$'
+    why: 'Odejmujemy elektroujemność węgla ($2{,}5$) od większej elektroujemności tlenu ($3{,}4$).'
+  - label: 'Podpunkt (a) – Wiązanie C=O w dwutlenku węgla'
+    eq: '\Delta E_{\text{C=O}} = 3{,}4 - 2{,}5 = 0{,}9'
+    note: 'To wiązanie również jest **kowalencyjne spolaryzowane**.'
+    op: 'Wyznaczamy ładunki cząstkowe $\delta^+$ i $\delta^-$ w obu wiązaniach (podpunkt b)'
+    why: 'Wspólna para elektronowa przesuwa się zawsze w stronę atomu o większej elektroujemności, który zyskuje ładunek cząstkowy $\delta^-$.'
+  - label: 'Podpunkt (b) – Rozkład ładunków cząstkowych'
+    eq: '\text{O}^{\delta-}-\text{H}^{\delta+}'
+    note: 'W wiązaniu $\text{O}-\text{H}$ tlen ($3{,}4$) jest bardziej elektroujemny od wodoru ($2{,}2$).'
+    op: 'Zapisujemy ładunki cząstkowe dla wiązania $\text{C}=\text{O}$'
+    why: 'Tlen ($3{,}4$) ma również większą elektroujemność niż węgiel ($2{,}5$), więc i tu otrzymuje ładunek $\delta^-$.'
+  - eq: '\text{C}^{\delta+}=\text{O}^{\delta-}'
+    op: 'Analizujemy geometrię obu cząsteczek (podpunkt c)'
+    why: 'Sama polaryzacja wiązań nie wystarcza – o tym, czy cała cząsteczka jest dipolem, decyduje jej kształt przestrzenny.'
+  - label: 'Podpunkt (c) – Kształt przestrzenny a polarność cząsteczki'
+    text: 'W $\text{H}_2\text{O}$ dwie wolne pary na atomie tlenu wymuszają **kształt kątowy** (ok. $104{,}5^\circ$), więc przesunięcia ładunków w obu wiązaniach $\text{O}-\text{H}$ sumują się – powstaje biegun $\delta^-$ przy tlenie i $\delta^+$ przy wodorach (cząsteczka jest **dipolem**). W $\text{CO}_2$ brak wolnych par na węglu daje **kształt liniowy** ($180^\circ$) – dwa jednakowe przesunięcia ładunku ku tlenom działają w przeciwnych kierunkach i wzajemnie się znoszą (cząsteczka jest **niepolarna**).'
+result: '(a) $\Delta E_{\text{O-H}} = 1{,}2$ oraz $\Delta E_{\text{C=O}} = 0{,}9$ (oba wiązania kowalencyjne spolaryzowane); (b) $\text{O}^{\delta-}-\text{H}^{\delta+}$ oraz $\text{C}^{\delta+}=\text{O}^{\delta-}$; (c) $\text{H}_2\text{O}$ jest **dipolem**, a $\text{CO}_2$ jest **niepolarna**.'
+answer: '**Punktacja (3 pkt):** po 1 pkt za każdy z podpunktów (a), (b) i (c).'
 ```
 
 ```reveal
 title: 'Zadanie 5 (3 pkt) – Laboratorium: trzy nieopisane gazy'
 prompt: 'Na stole stoją trzy probówki zawierające gazy: $\text{H}_2$, $\text{O}_2$ i $\text{CO}_2$. (a) Ustal, który gaz należy zbierać w probówce odwróconej dnem do góry, a które dnem do dołu, uzasadniając odpowiedź porównaniem z masą powietrza ($M_{\text{pow}} \approx 29\ \text{u}$). (b) Opisz wynik próby z łuczywkiem dla każdego z trzech gazów oraz wskaż próbę chemiczną odróżniającą $\text{CO}_2$ od innych niepalnych gazów. (c) Zapisz równanie reakcji laboratoryjnego otrzymywania wodoru lub tlenu (do wyboru).'
 hint: 'Porównaj masy cząsteczkowe: $\text{H}_2 = 2\ \text{u}$, $\text{O}_2 = 32\ \text{u}$, $\text{CO}_2 = 44\ \text{u}$. Przy równaniu tlenu nie zapomnij o katalizatorze nad strzałką!'
-answer: |
-  - **(a)** $\text{H}_2$ ($2\ \text{u} \ll 29\ \text{u}$, ok. $14{,}5\times$ lżejszy od powietrza) zbieramy **dnem do góry**. $\text{O}_2$ ($32\ \text{u} > 29\ \text{u}$) oraz $\text{CO}_2$ ($44\ \text{u} > 29\ \text{u}$) są cięższe od powietrza, więc zbieramy je **dnem do dołu** ($\text{O}_2$ można też zbierać nad wodą). *(1 pkt)*
-  - **(b)** $\text{H}_2$ (palny): płonące łuczywko wywołuje charakterystyczne **„szczeknięcie”**; $\text{O}_2$ (niepalny, podtrzymuje spalanie): **żarzące się łuczywko zapala się jasnym płomieniem**; $\text{CO}_2$ (niepalny, nie podtrzymuje spalania): **płonące łuczywko natychmiast gaśnie**. Pewną próbą na $\text{CO}_2$ jest **mętnienie klarownej wody wapiennej** ($\text{Ca(OH)}_2$). *(1 pkt)*
-  - **(c)** Poprawne równanie do wyboru: $\text{Zn} + 2\text{ HCl} \to \text{ZnCl}_2 + \text{H}_2\uparrow$ **albo** $2\text{ H}_2\text{O}_2 \xrightarrow{\text{MnO}_2} 2\text{ H}_2\text{O} + \text{O}_2\uparrow$. *(1 pkt)*
+steps:
+  - label: 'Podpunkt (a) – Porównanie mas cząsteczkowych z masą powietrza'
+    text: 'Porównujemy masy cząsteczkowe gazów ze średnią masą powietrza ($M_{\text{pow}} \approx 29\ \text{u}$):'
+    eq: 'M(\text{H}_2) = 2\ \text{u} \ll 29\ \text{u}'
+    note: 'Wodór jest ok. $14{,}5$ razy lżejszy od powietrza, więc unosi się do góry – zbieramy go **dnem do góry**.'
+    op: 'Sprawdzamy masy tlenu i dwutlenku węgla'
+    why: 'Gazy cięższe od powietrza opadają na dno probówki, wypierając powietrze ku górze.'
+  - eq: 'M(\text{O}_2) = 32\ \text{u} > 29\ \text{u}, \qquad M(\text{CO}_2) = 44\ \text{u} > 29\ \text{u}'
+    note: 'Oba gazy są cięższe od powietrza, więc zbieramy je **dnem do dołu** ($\text{O}_2$ można też zbierać nad wodą).'
+    op: 'Określamy wyniki prób identyfikacyjnych (podpunkt b)'
+    why: 'Łuczywko rozróżnia palność i podtrzymywanie spalania, a woda wapienna stanowi specyficzną próbę chemiczną dla $\text{CO}_2$.'
+  - label: 'Podpunkt (b) – Próba z łuczywkiem i wodą wapienną'
+    text: 'W **wodorze ($\text{H}_2$, palny)** płonące łuczywko wywołuje charakterystyczne **„szczeknięcie”**; w **tlenie ($\text{O}_2$, niepalny, podtrzymuje spalanie)** żarzące się łuczywko **zapala się jasnym płomieniem**; w **dwutlenku węgla ($\text{CO}_2$, niepalny, nie podtrzymuje spalania)** płonące łuczywko **natychmiast gaśnie**. Pewną próbą na $\text{CO}_2$ jest **białe mętnienie klarownej wody wapiennej** ($\text{Ca(OH)}_2$).'
+    op: 'Zapisujemy równanie otrzymywania wodoru lub tlenu (podpunkt c)'
+    why: 'Wystarczy jedno poprawnie zbilansowane równanie: reakcja cynku z kwasem solnym (wodór) albo katalityczny rozkład $\text{H}_2\text{O}_2$ wobec $\text{MnO}_2$ (tlen).'
+  - label: 'Podpunkt (c) – Wariant 1: otrzymywanie wodoru'
+    eq: '\text{Zn} + 2\ \text{HCl} \rightarrow \text{ZnCl}_2 + \text{H}_2\uparrow'
+    note: 'Albo równoważnie wariant 2 – otrzymywanie tlenu:'
+  - label: 'Podpunkt (c) – Wariant 2: otrzymywanie tlenu'
+    eq: '2\ \text{H}_2\text{O}_2 \xrightarrow{\text{MnO}_2} 2\ \text{H}_2\text{O} + \text{O}_2\uparrow'
+result: '(a) $\text{H}_2$ – dnem do góry, $\text{O}_2$ i $\text{CO}_2$ – dnem do dołu; (b) próby z łuczywkiem oraz mętnienie wody wapiennej dla $\text{CO}_2$; (c) jedno z dwóch powyższych zbilansowanych równań.'
+answer: '**Punktacja (3 pkt):** po 1 pkt za każdy z podpunktów (a), (b) i (c).'
 ```
 
 ```reveal
 title: 'Zadanie 6 (3 pkt) – Ciąg przemian siarki w atmosferze'
 prompt: 'Spalanie zasiarczonego węgla jest jedną z przyczyn kwaśnych opadów. Zapisz kolejno trzy równania reakcji: (a) otrzymywanie dwutlenku siarki z pierwiastków, (b) reakcję $\text{SO}_2$ z wodą, (c) pierwszy etap dysocjacji powstającego kwasu. Nazwij powstający kwas i oba jony z równania (c).'
 hint: 'W równaniu (b) użyj strzałki odwracalnej $\rightleftharpoons$; w równaniu (c) odłącz tylko jeden kation $\text{H}^+$.'
-answer: |
-  - **(a)** $\text{S} + \text{O}_2 \to \text{SO}_2$ *(1 pkt)*
-  - **(b)** $\text{SO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{SO}_3$ – powstaje **kwas siarkowy(IV)**. *(1 pkt)*
-  - **(c)** $\text{H}_2\text{SO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{HSO}_3^-$ – powstają **kation wodorowy** ($\text{H}^+$) i **anion wodorosiarczanowy(IV)** ($\text{HSO}_3^-$). *(1 pkt)*
+steps:
+  - label: 'Podpunkt (a) – Otrzymywanie dwutlenku siarki z pierwiastków'
+    eq: '\text{S} + \text{O}_2 \rightarrow \text{SO}_2'
+    op: 'Zapisujemy reakcję tlenku kwasowego $\text{SO}_2$ z wodą (podpunkt b)'
+    why: 'Dwutlenek siarki rozpuszcza się w wodzie deszczowej i reaguje z nią odwracalnie, tworząc słaby kwas tlenowy.'
+  - label: 'Podpunkt (b) – Reakcja SO₂ z wodą'
+    eq: '\text{SO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{SO}_3'
+    note: 'Powstaje **kwas siarkowy(IV)**.'
+    op: 'Zapisujemy pierwszy etap dysocjacji kwasu siarkowego(IV) (podpunkt c)'
+    why: 'Kwas dwuprotonowy dysocjuje stopniowo – w pierwszym etapie odłącza jeden kation wodorowy $\text{H}^+$.'
+  - label: 'Podpunkt (c) – Pierwszy etap dysocjacji'
+    eq: '\text{H}_2\text{SO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{HSO}_3^-'
+    note: 'Powstają **kation wodorowy** ($\text{H}^+$) oraz **anion wodorosiarczanowy(IV)** ($\text{HSO}_3^-$).'
+result: 'Produktami kolejnych etapów są $\text{SO}_2$, **kwas siarkowy(IV)** ($\text{H}_2\text{SO}_3$) oraz jony: **kation wodorowy** ($\text{H}^+$) i **anion wodorosiarczanowy(IV)** ($\text{HSO}_3^-$).'
+answer: '**Punktacja (3 pkt):** 1 pkt za równanie (a); 1 pkt za równanie (b) z nazwą kwasu; 1 pkt za równanie (c) z poprawnymi nazwami obu jonów.'
 ```
 
 ```reveal
 title: 'Zadanie 7 (2 pkt) – Zakwaszanie oceanów a rafy koralowe'
 prompt: '(a) Zapisz równanie reakcji dwutlenku węgla z wodą oraz równanie pierwszego etapu dysocjacji powstałego kwasu. (b) Wyjaśnij, w jaki sposób pochłanianie antropogenicznego $\text{CO}_2$ przez oceany zagraża rafom koralowym i mięczakom, mimo że woda morska nadal ma odczyn lekko zasadowy ($\text{pH} \approx 8{,}1$).'
 hint: 'Powiąż rosnące stężenie jonów $\text{H}^+$ z jonami węglanowymi i budową szkieletów z $\text{CaCO}_3$.'
-answer: |
-  - **(a)** $\text{CO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{CO}_3$ oraz $\text{H}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{HCO}_3^-$. *(1 pkt za oba równania)*
-  - **(b)** Rozpuszczany $\text{CO}_2$ obniża pH oceanów (z ok. $8{,}2$ do $8{,}1$, co w skali logarytmicznej oznacza wzrost stężenia $\text{H}^+$ o ok. 26–30%). Nadmiarowe jony $\text{H}^+$ wiążą obecne w wodzie morskiej jony węglanowe ($\text{CO}_3^{2-}$), zmniejszając ich dostępność dla koralowców i mięczaków, które potrzebują ich do budowania twardych szkieletów i muszli z węglanu wapnia ($\text{CaCO}_3$). *(1 pkt)*
+steps:
+  - label: 'Podpunkt (a) – Reakcja CO₂ z wodą'
+    eq: '\text{CO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{CO}_3'
+    op: 'Zapisujemy pierwszy etap dysocjacji kwasu węglowego'
+    why: 'W pierwszym etapie cząsteczka $\text{H}_2\text{CO}_3$ odłącza jeden kation $\text{H}^+$, tworząc anion wodorowęglanowy $\text{HCO}_3^-$.'
+  - label: 'Podpunkt (a) – Pierwszy etap dysocjacji'
+    eq: '\text{H}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{HCO}_3^-'
+    op: 'Wyjaśniamy wpływ nadmiarowych jonów $\text{H}^+$ na organizmy morskie (podpunkt b)'
+    why: 'Skala $\text{pH}$ jest logarytmiczna – niewielki spadek $\text{pH}$ oznacza znaczny wzrost stężenia jonów $\text{H}^+$, które reagują z jonami węglanowymi.'
+  - label: 'Podpunkt (b) – Zagrożenie dla raf koralowych i mięczaków'
+    text: 'Rozpuszczany $\text{CO}_2$ obniża $\text{pH}$ oceanów (z ok. $8{,}2$ do $8{,}1$, co w skali logarytmicznej oznacza wzrost stężenia $\text{H}^+$ o ok. $26$–$30\%$). Nadmiarowe jony $\text{H}^+$ wiążą obecne w wodzie morskiej jony węglanowe ($\text{CO}_3^{2-}$), zmniejszając ich dostępność dla koralowców i mięczaków, które potrzebują ich do budowania twardych szkieletów i muszli z węglanu wapnia ($\text{CaCO}_3$).'
+result: 'Pochłanianie $\text{CO}_2$ zwiększa stężenie jonów $\text{H}^+$, które wiążą jony $\text{CO}_3^{2-}$ i utrudniają budowę szkieletów z $\text{CaCO}_3$.'
+answer: '**Punktacja (2 pkt):** 1 pkt za oba poprawne równania w (a); 1 pkt za poprawne wyjaśnienie mechanizmu w (b).'
 ```
 
 ```reveal

@@ -29,7 +29,9 @@ title: Energia kinetyczna
 text: |
   Energia kinetyczna ciała o masie $m$ poruszającego się z prędkością $v$ wynosi:
 
-  $$E_k = \frac{m v^2}{2}$$
+  $$
+  E_k = \frac{m v^2}{2}
+  $$
 
   Gdy masę podstawiamy w kilogramach ($\text{kg}$), a prędkość w metrach na sekundę ($\text{m/s}$), wynik otrzymujemy w **dżulach** ($\text{J}$): $1\ \text{J} = 1\ \text{kg}\cdot\frac{\text{m}^2}{\text{s}^2}$.
 ```
@@ -48,7 +50,7 @@ Ten sam mechanizm działa w drugą stronę podczas hamowania. Zobacz, jak błysk
 ```callout
 kind: wskazowka
 title: Nie zapomnij o zamianie km/h na m/s!
-text: 'Najczęstszy błąd w zadaniach z energii kinetycznej to wstawienie prędkości w $\text{km/h}$ wprost do wzoru. Zawsze najpierw zamieniaj $\text{km/h}$ na $\text{m/s}$, dzieląc przez $3{,}6$: na przykład $72\ \text{km/h} = \frac{72}{3{,}6}\ \text{m/s} = 20\ \text{m/s}$, a $54\ \text{km/h} = 15\ \text{m/s}$.'
+text: 'Najczęstszy błąd w zadaniach z energii kinetycznej to wstawienie prędkości w $\text{km/h}$ wprost do wzoru. Zawsze najpierw zamieniaj $\text{km/h}$ na $\text{m/s}$, dzieląc przez $3{,}6$ – na przykład $72\ \text{km/h}$ po podzieleniu przez $3{,}6$ daje $20\ \text{m/s}$, a $54\ \text{km/h}$ odpowiada $15\ \text{m/s}$.'
 ```
 
 ## Energia potencjalna grawitacji i poziom odniesienia
@@ -61,7 +63,9 @@ title: Energia potencjalna grawitacji
 text: |
   Energia potencjalna grawitacji ciała o masie $m$ znajdującego się na wysokości $h$ nad wybranym poziomem odniesienia wynosi:
 
-  $$E_p = m g h$$
+  $$
+  E_p = m g h
+  $$
 
   gdzie $g$ to przyspieszenie ziemskie ($g \approx 9{,}81\ \text{m/s}^2$; w szybkich obliczeniach szkolnych często przyjmuje się $g \approx 10\ \text{m/s}^2$).
 ```
@@ -118,10 +122,22 @@ parts:
     text: '$E_p + E_k + E_{\text{rozpr}}$ = suma (w kilodżulach). Przesuń poziom odniesienia: pierwsza liczba i suma zmienią się o tyle samo.'
 ```
 
-Wyobraź sobie doniczkę o masie $2\ \text{kg}$ stojącą na parapecie na trzecim piętrze ($1\ \text{m}$ nad podłogą pokoju i $10\ \text{m}$ nad trawnikiem przed blokiem). Przyjmując dla prostoty $g = 10\ \text{m/s}^2$:
-- względem samego parapetu ($h = 0\ \text{m}$): $E_p = 0\ \text{J}$,
-- względem podłogi w pokoju ($h = 1\ \text{m}$): $E_p = 2\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 1\ \text{m} = 20\ \text{J}$,
-- względem trawnika przed blokiem ($h = 10\ \text{m}$): $E_p = 2\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 10\ \text{m} = 200\ \text{J}$.
+```derivation
+title: 'Przykład – Energia potencjalna doniczki względem różnych poziomów odniesienia'
+intro: 'Doniczka o masie $m = 2\ \text{kg}$ stoi na parapecie na trzecim piętrze ($1\ \text{m}$ nad podłogą pokoju i $10\ \text{m}$ nad trawnikiem przed blokiem). Przyjmujemy dla prostoty $g = 10\ \text{m/s}^2$.'
+steps:
+  - label: 'Względem samego parapetu ($h = 0\ \text{m}$)'
+    eq: 'E_p = 2\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 0\ \text{m} = 0\ \text{J}'
+    op: 'Przesuwamy poziom odniesienia na podłogę pokoju ($h = 1\ \text{m}$)'
+    why: 'Gdy umowne zero ustawimy dokładnie tam, gdzie stoi ciało, wysokość $h$ (od ang. *height*) jest zerowa, więc energia potencjalna $E_p$ (od ang. *potential energy*) również wynosi zero.'
+  - label: 'Względem podłogi w pokoju ($h = 1\ \text{m}$)'
+    eq: 'E_p = 2\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 1\ \text{m} = 20\ \text{J}'
+    op: 'Przesuwamy poziom odniesienia na trawnik przed blokiem ($h = 10\ \text{m}$)'
+    why: 'Doniczka się nie poruszyła, ale jej wysokość mierzona od podłogi wynosi $1\ \text{m}$. Jednostka $\text{kg} \cdot \frac{\text{m}}{\text{s}^2} \cdot \text{m}$ daje bezpośrednio dżule ($\text{J}$).'
+  - label: 'Względem trawnika przed blokiem ($h = 10\ \text{m}$)'
+    eq: 'E_p = 2\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 10\ \text{m} = 200\ \text{J}'
+result: 'Dla tej samej nieruchomej doniczki otrzymaliśmy trzy różne wartości: $0\ \text{J}$, $20\ \text{J}$ oraz $200\ \text{J}$.'
+```
 
 Który z tych trzech wyników jest „prawdziwy”? **Wszystkie trzy są całkowicie poprawne!** Wartość samej $E_p$ zależy od wybranego **poziomu odniesienia** (czyli miejsca, w którym umawiamy się na $h = 0$). W fizyce liczy się bowiem **zmiana energii potencjalnej** $\Delta E_p = m g \Delta h$. Jeśli doniczka spadnie z parapetu na podłogę pokoju (o $1\ \text{m}$ w dół), to niezależnie od tego, czy zero ustawimy na parapecie, podłodze czy na poziomie morza, jej energia potencjalna zmaleje dokładnie o $20\ \text{J}$ – i właśnie te $20\ \text{J}$ zamieni się w energię kinetyczną!
 
@@ -199,17 +215,30 @@ parts:
     text: '$E_p + E_k + E_{\text{rozpr}}$. Nie zmienia się w czasie jazdy.'
 ```
 
-Sprawdźmy, co wynika z zasady zachowania energii, gdy opory powietrza i tarcie są pomijalnie małe. Załóżmy, że wagonik lub kamień startuje z bezruchu z wysokości $h$. Na górze ma wyłącznie energię potencjalną $mgh$, a na dole ($h = 0$) wyłącznie energię kinetyczną $\frac{mv^2}{2}$. Zapiszmy równość:
+Sprawdźmy, co wynika z zasady zachowania energii, gdy opory powietrza i tarcie są pomijalnie małe.
 
-$$
-m g h = \frac{m v^2}{2}
-$$
-
-Spójrz uważnie na obie strony równania – po obu stronach stoi masa $m$, więc **można ją skrócić**! Po pomnożeniu przez $2$ i spierwiastkowaniu dostajemy niezwykle elegancki wzór:
-
-$$
-v = \sqrt{2 g h}
-$$
+```derivation
+title: 'Wyprowadzenie – Prędkość ciała spadającego lub zjeżdżającego bez oporów'
+intro: 'Wagonik lub kamień o masie $m$ startuje z bezruchu z wysokości $h$. Poziom odniesienia ($h = 0$) wybieramy na dole zjazdu.'
+steps:
+  - label: 'Krok 1 – Bilans energii mechanicznej'
+    text: 'Bez oporów ruchu cała początkowa energia potencjalna zamienia się na dole w energię kinetyczną:'
+    eq: 'E_p = E_k'
+    op: 'Podstawiamy wzory na energię potencjalną i kinetyczną'
+    why: 'Na starcie ciało nie porusza się ($v = 0$), więc ma wyłącznie energię potencjalną $E_p = mgh$ ($h$ od ang. *height*). Na dole ($h = 0$) zostaje tylko energia kinetyczna $E_k = \frac{mv^2}{2}$ ($v$ od ang. *velocity*).'
+  - eq: 'm g h = \frac{m v^2}{2}'
+    op: 'Dzielimy obie strony równania przez masę $m$'
+    why: 'Masa $m$ (od ang. *mass*) jest dodatnia ($m > 0$) i występuje jako czynnik po obu stronach, więc się skraca. Już tutaj widać, że końcowa prędkość nie zależy od masy ciała.'
+  - label: 'Krok 2 – Wyznaczenie prędkości $v$'
+    eq: 'g h = \frac{v^2}{2}'
+    op: 'Mnożymy obie strony przez $2$'
+    why: 'Pozbywamy się ułamka po prawej stronie, aby wyizolować kwadrat prędkości $v^2$.'
+  - eq: 'v^2 = 2 g h'
+    op: 'Wyciągamy pierwiastek kwadratowy z obu stron'
+    why: 'Szukamy wartości prędkości, która jest nieujemna ($v \ge 0$), dlatego wybieramy pierwiastek dodatni.'
+  - eq: 'v = \sqrt{2 g h}'
+result: 'W idealnych warunkach (bez oporów) prędkość na dole wynosi $v = \sqrt{2gh}$.'
+```
 
 Co mówi ten wzór? W idealnych warunkach (bez oporów) prędkość na dole zjazdu albo na końcu spadania **nie zależy od masy ciała ani od kształtu toru**, lecz wyłącznie od różnicy wysokości $h$! Zarówno pusty, jak i pełny pasażerów wagonik rollercoastera rozpędzi się na dole zjazdu do tej samej prędkości (choć pełny wagonik będzie miał większą energię kinetyczną, bo ma większą masę).
 
@@ -236,21 +265,78 @@ pairs:
 title: 'Zadanie 1: Energia kinetyczna rowerzysty i efekt podwojenia prędkości'
 prompt: 'Rowerzysta wraz z rowerem ma masę $m = 80\ \text{kg}$ i jedzie z prędkością $v_1 = 18\ \text{km/h}$. Oblicz jego energię kinetyczną. Następnie sprawdź, ile wyniesie energia kinetyczna po rozpędzeniu się na zjeździe do $v_2 = 36\ \text{km/h}$.'
 hint: 'Zamień najpierw obie prędkości na $\text{m/s}$, dzieląc przez $3{,}6$, a potem użyj wzoru $E_k = \frac{mv^2}{2}$.'
-answer: 'Zamiana jednostek: $v_1 = \frac{18}{3{,}6} = 5\ \text{m/s}$ oraz $v_2 = \frac{36}{3{,}6} = 10\ \text{m/s}$. Dla $v_1$: $E_{k1} = \frac{80\ \text{kg} \cdot (5\ \text{m/s})^2}{2} = \frac{80 \cdot 25}{2} = 1000\ \text{J} = 1\ \text{kJ}$. Dla $v_2$: $E_{k2} = \frac{80\ \text{kg} \cdot (10\ \text{m/s})^2}{2} = \frac{80 \cdot 100}{2} = 4000\ \text{J} = 4\ \text{kJ}$. Prędkość wzrosła $2$ razy, a energia kinetyczna aż **$4$ razy**!'
+steps:
+  - label: 'Krok 1 – Zamiana prędkości na jednostki układu SI'
+    text: 'Przeliczamy pierwszą prędkość z $\text{km/h}$ na $\text{m/s}$:'
+    eq: 'v_1 = \frac{18}{3{,}6}\ \text{m/s} = 5\ \text{m/s}'
+    op: 'Przeliczamy w ten sam sposób drugą prędkość $v_2 = 36\ \text{km/h}$'
+    why: 'Wzór na energię kinetyczną daje wynik w dżulach ($\text{J}$) tylko dla masy $m$ w kilogramach i prędkości $v$ (od ang. *velocity*) w $\text{m/s}$. Ponieważ $1\ \text{m/s} = 3{,}6\ \text{km/h}$, dzielimy przez $3{,}6$.'
+  - eq: 'v_2 = \frac{36}{3{,}6}\ \text{m/s} = 10\ \text{m/s}'
+    op: 'Podstawiamy $m = 80\ \text{kg}$ i $v_1 = 5\ \text{m/s}$ do wzoru $E_k = \frac{mv^2}{2}$'
+    why: 'Do kwadratu podnosimy wyłącznie prędkość wraz z jej jednostką ($\text{m}^2/\text{s}^2$).'
+  - label: 'Krok 2 – Energia kinetyczna dla $v_1 = 5\ \text{m/s}$'
+    eq: 'E_{k1} = \frac{80\ \text{kg} \cdot (5\ \text{m/s})^2}{2}'
+    op: 'Obliczamy potęgę ($5^2 = 25$) i dzielimy przez $2$'
+    why: 'Jednostka $\text{kg} \cdot \frac{\text{m}^2}{\text{s}^2}$ to dżul ($\text{J}$), a $1000\ \text{J} = 1\ \text{kJ}$.'
+  - eq: 'E_{k1} = 1000\ \text{J}'
+    note: 'W kilodżulach to $E_{k1} = 1\ \text{kJ}$.'
+    op: 'Obliczamy energię kinetyczną dla dwukrotnie większej prędkości $v_2 = 10\ \text{m/s}$'
+    why: 'Ponownie korzystamy ze wzoru $E_k = \frac{mv^2}{2}$ dla tej samej masy $m = 80\ \text{kg}$.'
+  - label: 'Krok 3 – Energia kinetyczna dla $v_2 = 10\ \text{m/s}$'
+    eq: 'E_{k2} = \frac{80\ \text{kg} \cdot (10\ \text{m/s})^2}{2}'
+    op: 'Wykonujemy potęgowanie ($10^2 = 100$) i dzielenie'
+    why: 'Dwukrotnie większa prędkość po podniesieniu do kwadratu daje czterokrotnie większy czynnik ($2^2 = 4$).'
+  - eq: 'E_{k2} = 4000\ \text{J}'
+    note: 'W kilodżulach to $E_{k2} = 4\ \text{kJ}$.'
+result: 'Dla $18\ \text{km/h}$ energia wynosi $1\ \text{kJ}$, a dla $36\ \text{km/h}$ już $4\ \text{kJ}$. Prędkość wzrosła $2$ razy, a energia kinetyczna aż **$4$ razy**!'
 ```
 
 ```reveal
 title: 'Zadanie 2: Zjazd kolejką górską – teoria i rzeczywistość'
 prompt: 'Wagonik kolejki górskiej o masie $m = 500\ \text{kg}$ rusza niemal z bezruchu ze szczytu o wysokości $h = 20\ \text{m}$ (przyjmij $g = 10\ \text{m/s}^2$). a) Jaką prędkość osiągnąłby na dole ($h = 0$), gdyby nie było żadnych oporów ruchu? b) W rzeczywistości zmierzono na dole prędkość $v_{\text{rzecz}} = 18\ \text{m/s}$. Ile energii rozproszyło się podczas zjazdu na ciepło i dźwięk?'
 hint: 'W punkcie a) użyj wzoru $v = \sqrt{2gh}$. W punkcie b) porównaj początkową energię potencjalną z rzeczywistą energią kinetyczną na dole.'
-answer: 'a) Bez oporów: $v = \sqrt{2gh} = \sqrt{2 \cdot 10\ \text{m/s}^2 \cdot 20\ \text{m}} = \sqrt{400\ \text{m}^2/\text{s}^2} = 20\ \text{m/s}$ (czyli $72\ \text{km/h}$). b) Energia początkowa na górze: $E_p = mgh = 500 \cdot 10 \cdot 20 = 100\ 000\ \text{J} = 100\ \text{kJ}$. Rzeczywista energia kinetyczna na dole: $E_k = \frac{500 \cdot 18^2}{2} = 250 \cdot 324 = 81\ 000\ \text{J} = 81\ \text{kJ}$. Energia rozproszona przez tarcie i opór powietrza: $E_{\text{rozpr}} = 100\ \text{kJ} - 81\ \text{kJ} = 19\ \text{kJ}$ (19% początkowej energii).'
+steps:
+  - label: 'Część a) – Prędkość bez oporów ruchu'
+    text: 'Korzystamy ze wzoru $v = \sqrt{2gh}$ i podstawiamy dane:'
+    eq: 'v = \sqrt{2 \cdot 10\ \text{m/s}^2 \cdot 20\ \text{m}}'
+    op: 'Obliczamy iloczyn pod pierwiastkiem i pierwiastkujemy'
+    why: 'Bez oporów masa wagonika skraca się w bilansie energii. Jednostka pod pierwiastkiem to $\text{m}^2/\text{s}^2$, więc po spierwiastkowaniu dostajemy $\text{m/s}$.'
+  - eq: 'v = \sqrt{400\ \text{m}^2/\text{s}^2} = 20\ \text{m/s}'
+    note: 'Po pomnożeniu przez $3{,}6$ odpowiada to prędkości $72\ \text{km/h}$.'
+    op: 'W części b) obliczamy początkową energię potencjalną na szczycie ($E_p = mgh$)'
+    why: 'Aby policzyć straty na tarcie i opór powietrza, musimy znać całkowity początkowy zapas energii na górze zjazdu.'
+  - label: 'Część b) – Energia początkowa i rzeczywista energia końcowa'
+    eq: 'E_p = 500\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 20\ \text{m} = 100\,000\ \text{J}'
+    note: 'W kilodżulach to $E_p = 100\ \text{kJ}$.'
+    op: 'Obliczamy rzeczywistą energię kinetyczną na dole dla $v_{\text{rzecz}} = 18\ \text{m/s}$'
+    why: 'Podstawiamy zmierzoną prędkość do wzoru $E_k = \frac{mv^2}{2}$ ($E_k$ od ang. *kinetic energy*).'
+  - eq: 'E_k = \frac{500\ \text{kg} \cdot (18\ \text{m/s})^2}{2}'
+    op: 'Wyznaczamy $18^2 = 324$ i obliczamy wynik ($250 \cdot 324$)'
+    why: 'Najpierw skracamy $\frac{500}{2} = 250$, a potem mnożymy przez $324$, co ułatwia rachunek.'
+  - eq: 'E_k = 81\,000\ \text{J}'
+    note: 'W kilodżulach to $E_k = 81\ \text{kJ}$.'
+    op: 'Obliczamy energię rozproszoną z bilansu $E_{\text{rozpr}} = E_p - E_k$'
+    why: 'Zgodnie z zasadą zachowania energii brakująca część energii mechanicznej nie zniknęła, lecz zamieniła się w ciepło i dźwięk.'
+  - eq: 'E_{\text{rozpr}} = 100\ \text{kJ} - 81\ \text{kJ} = 19\ \text{kJ}'
+result: 'a) Bez oporów wagonik osiągnąłby $20\ \text{m/s}$ ($72\ \text{km/h}$). b) Tarcie i opór powietrza rozproszyły $19\ \text{kJ}$, czyli $19\%$ początkowej energii.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Ile energii ma woda w elektrowni wodnej?'
 prompt: 'W małej elektrowni wodnej każdej sekundy z wysokości $h = 30\ \text{m}$ spada na turbinę $m = 500\ \text{kg}$ wody (przyjmij $g = 10\ \text{m/s}^2$). Oblicz zmianę energii potencjalnej tej porcji wody.'
 hint: 'Podstaw dane do wzoru $\Delta E_p = m g \Delta h$.'
-answer: '$\Delta E_p = 500\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 30\ \text{m} = 150\ 000\ \text{J} = 150\ \text{kJ}$. Ponieważ tyle energii dostarcza woda w każdej sekundzie, odpowiada to strumieniowi energii $150\ \text{kW}$ (część z tego zostanie oczywiście rozproszona w rurociągu i turbinie).'
+steps:
+  - label: 'Krok 1 – Wzór na zmianę energii potencjalnej'
+    eq: '\Delta E_p = m g \Delta h'
+    op: 'Podstawiamy masę wody, przyspieszenie ziemskie i różnicę wysokości'
+    why: 'Symbol $\Delta$ oznacza zmianę wielkości. Woda opada o $\Delta h = 30\ \text{m}$, więc jej energia potencjalna $E_p$ (od ang. *potential energy*) maleje dokładnie o $mg\Delta h$.'
+  - label: 'Krok 2 – Podstawienie danych i wynik'
+    eq: '\Delta E_p = 500\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 30\ \text{m}'
+    op: 'Obliczamy iloczyn w dżulach i zamieniamy na kilodżule'
+    why: 'Jednostka $\text{kg} \cdot \frac{\text{m}}{\text{s}^2} \cdot \text{m}$ daje dżule ($\text{J}$), a $1000\ \text{J} = 1\ \text{kJ}$.'
+  - eq: '\Delta E_p = 150\,000\ \text{J}'
+    note: 'Czyli $\Delta E_p = 150\ \text{kJ}$.'
+result: 'Zmiana energii potencjalnej wynosi $150\ \text{kJ}$. Ponieważ tyle energii dostarcza woda w każdej sekundzie, odpowiada to strumieniowi energii $150\ \text{kW}$ (część zostanie rozproszona w rurociągu i turbinie).'
 ```
 
 ## Sprawdź się
@@ -283,11 +369,11 @@ questions:
       - text: 'Obie dokładnie taką samą: $10\ \text{m/s}$.'
         correct: true
       - text: 'Cięższa kulka będzie miała prędkość cztery razy większą.'
-        feedback: 'W równaniu $mgh = \frac{mv^2}{2}$ masa się skraca, więc $v = \sqrt{2gh} = \sqrt{2 \cdot 10 \cdot 5} = 10\ \text{m/s}$ dla obu kulek!'
+        feedback: 'W równaniu $mgh = \frac{mv^2}{2}$ masa się skraca, więc prędkość na dole zależy wyłącznie od wysokości i wynosi $10\ \text{m/s}$ dla obu kulek!'
       - text: 'Cięższa kulka będzie miała prędkość dwa razy większą.'
         feedback: 'Cięższa kulka ma $4$ razy większą energię kinetyczną, ale dokładnie taką samą prędkość!'
       - text: 'Obie osiągną $50\ \text{m/s}$.'
-        feedback: 'Pamiętaj o pierwiastku: $v = \sqrt{2 \cdot 10 \cdot 5} = \sqrt{100} = 10\ \text{m/s}$.'
+        feedback: 'Pamiętaj o pierwiastku ze wzoru $v = \sqrt{2gh}$ – z iloczynu $2 \cdot 10 \cdot 5$ (czyli $100$) dostajemy $10\ \text{m/s}$.'
   - question: 'Dlaczego w kolejce górskiej bez napędu na trasie każde kolejne wzniesienie musi być niższe od pierwszego szczytu startowego?'
     options:
       - text: 'Ponieważ tarcie i opór powietrza ciągle rozpraszają część energii mechanicznej w ciepło, więc nie starczy jej na powrót na pierwotną wysokość.'
@@ -303,11 +389,11 @@ questions:
       - text: '$25\ \text{J}$'
         correct: true
       - text: '$50\ \text{J}$'
-        feedback: 'Pamiętaj o podzieleniu przez $2$ we wzorze: $E_k = \frac{0{,}5 \cdot 10^2}{2} = \frac{50}{2} = 25\ \text{J}$.'
+        feedback: 'We wzorze $E_k = \frac{mv^2}{2}$ trzeba jeszcze podzielić przez $2$ – połowa z $0{,}5 \cdot 100\ \text{J}$ to $25\ \text{J}$.'
       - text: '$5\ \text{J}$'
         feedback: 'Pamiętaj o podniesieniu prędkości do kwadratu: $10^2 = 100$.'
       - text: '$2{,}5\ \text{J}$'
-        feedback: 'Sprawdź rachunek: $0{,}5 \cdot 100 / 2 = 25\ \text{J}$.'
+        feedback: 'Sprawdź rachunek: połowa iloczynu $0{,}5 \cdot 100\ \text{J}$ wynosi $25\ \text{J}$.'
 ```
 
 ## Podsumowanie

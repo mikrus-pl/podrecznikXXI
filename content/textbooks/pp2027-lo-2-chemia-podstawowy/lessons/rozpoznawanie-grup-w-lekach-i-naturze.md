@@ -169,14 +169,44 @@ Pozostały jeszcze dwa znaki rozpoznawcze, których nie widzieliśmy w powyższy
 title: 'Sprawa nr 5: Halotan – wziewny lek z sali operacyjnej'
 prompt: 'Halotan jest lekiem stosowanym w anestezjologii do znieczulenia ogólnego. Jego wzór półstrukturalny to $\text{CF}_3-\text{CHBrCl}$. (a) Narysuj w zeszycie jego wzór strukturalny i sprawdź czterowartościowość obu atomów węgla. (b) Wskaż wszystkie podstawniki halogenowe w tej cząsteczce. (c) Zapisz wzór sumaryczny halotanu.'
 hint: 'Każdy halogen ($\text{F, Cl, Br}$) jest jednowartościowy – dokładnie tak samo jak atom wodoru!'
-answer: '(a) Pierwszy atom węgla jest połączony z drugim atomem węgla oraz z trzema atomami fluoru ($\text{F}_3\text{C}-$: $1 + 3 = 4$ wiązania). Drugi atom węgla jest połączony z pierwszym atomem węgla, jednym wodorem, jednym bromem i jednym chlorem ($-\text{CHBrCl}$: $1 + 1 + 1 + 1 = 4$ wiązania). (b) Cząsteczka zawiera aż trzy różne rodzaje podstawników halogenowych: **trzy podstawniki fluorowe ($-\text{F}$)**, **jeden chlorowy ($-\text{Cl}$)** i **jeden bromowy ($-\text{Br}$)**. (c) Wzór sumaryczny (z pierwiastkami po $\text{C}$ i $\text{H}$ w kolejności alfabetycznej): **$\text{C}_2\text{HBrClF}_3$**.'
+steps:
+  - label: 'Krok 1 (a) – Sprawdzenie wiązań pierwszego atomu węgla (C1)'
+    text: 'Pierwszy atom węgla ($\text{F}_3\text{C}-$) tworzy $1$ wiązanie z drugim atomem węgla oraz $3$ wiązania z atomami fluoru:'
+    eq: 'W(\text{C}1) = 1 + 3 = 4'
+    op: 'Sprawdzamy liczbę wiązań drugiego atomu węgla (C2)'
+    why: 'Każdy atom halogenu ($\text{F}, \text{Cl}, \text{Br}$) tworzy dokładnie jedno wiązanie pojedyncze, tak samo jak atom wodoru.'
+  - label: 'Krok 2 (a) – Sprawdzenie wiązań drugiego atomu węgla (C2)'
+    text: 'Drugi atom węgla ($-\text{CHBrCl}$) łączy się z pierwszym atomem węgla, jednym wodorem, jednym bromem i jednym chlorem:'
+    eq: 'W(\text{C}2) = 1 + 1 + 1 + 1 = 4'
+    note: 'Oba atomy węgla spełniają zasadę czterowartościowości.'
+    op: 'Wypisujemy wszystkie podstawniki halogenowe'
+    why: 'Wskazujemy wszystkie atomy z $17.$ grupy układu okresowego połączone ze szkieletem węglowym.'
+  - label: 'Krok 3 (b) – Identyfikacja podstawników halogenowych'
+    text: 'Cząsteczka halotanu zawiera aż trzy różne rodzaje podstawników halogenowych:'
+    eq: '3 \times (-\text{F}), \quad 1 \times (-\text{Cl}), \quad 1 \times (-\text{Br})'
+    op: 'Zestawiamy wszystkie atomy we wzór sumaryczny'
+    why: 'We wzorze sumarycznym związku organicznego po atomach $\text{C}$ i $\text{H}$ zapisujemy pozostałe pierwiastki w kolejności alfabetycznej ($\text{Br}, \text{Cl}, \text{F}$).'
+  - label: 'Krok 4 (c) – Wzór sumaryczny halotanu'
+    text: 'Zliczamy atomy w cząsteczce $\text{CF}_3-\text{CHBrCl}$ ($2$ atomy $\text{C}$, $1$ atom $\text{H}$, $1$ atom $\text{Br}$, $1$ atom $\text{Cl}$ oraz $3$ atomy $\text{F}$):'
+    eq: '\text{C}_2\text{HBrClF}_3'
+result: '**(a)** Oba atomy węgla tworzą dokładnie po $4$ wiązania; **(b)** podstawniki halogenowe to trzy podstawniki fluorowe ($-\text{F}$), jeden chlorowy ($-\text{Cl}$) i jeden bromowy ($-\text{Br}$); **(c)** wzór sumaryczny halotanu to **$\text{C}_2\text{HBrClF}_3$**.'
 ```
 
 ```reveal
 title: 'Sprawa nr 6: Falkarinol – tajna broń marchewki przeciw grzybom'
 prompt: 'W korzeniu marchewki i pietruszki oprócz beta-karotenu występuje naturalny związek ochronny zwany **falkarinolem**: $\text{CH}_2=\text{CH}-\text{CH(OH)}-\text{C}\equiv\text{C}-\text{C}\equiv\text{C}-\text{CH}_2-\text{CH}=\text{CH}-(\text{CH}_2)_6-\text{CH}_3$. Wypisz WSZYSTKIE rodzaje wiązań wielokrotnych i grup funkcyjnych obecne w tej cząsteczce oraz oceń, czy dobrze rozpuszcza się w wodzie.'
 hint: 'Policz wiązania podwójne $\text{C}=\text{C}$, wiązania potrójne $\text{C}\equiv\text{C}$, grupy polarne oraz całkowitą liczbę atomów węgla ($17$).'
-answer: 'W cząsteczce falkarinolu występują: **dwa wiązania podwójne ($\text{C}=\text{C}$)**, **dwa wiązania potrójne ($\text{C}\equiv\text{C}$)** oraz **jedna grupa hydroksylowa ($-\text{OH}$)**. Ponieważ na potężny, $17$-węglowy łańcuch węglowodorowy przypada tylko jedna grupa $-\text{OH}$, dominuje charakter niepolarny – falkarinol jest **praktycznie nierozpuszczalny w wodzie**, a dobrze rozpuszcza się w tłuszczach i rozpuszczalnikach organicznych.'
+steps:
+  - label: 'Krok 1 – Wskazanie wiązań wielokrotnych i grup funkcyjnych'
+    text: 'Skanujemy łańcuch falkarinolu od lewej do prawej i wyróżniamy wszystkie aktywne fragmenty:'
+    eq: '\underbrace{\text{CH}_2=\text{CH}}_{\text{C}=\text{C}}-\text{CH}(\underbrace{\text{OH}}_{-\text{OH}})-\underbrace{\text{C}\equiv\text{C}}_{\text{C}\equiv\text{C}}-\underbrace{\text{C}\equiv\text{C}}_{\text{C}\equiv\text{C}}-\text{CH}_2-\underbrace{\text{CH}=\text{CH}}_{\text{C}=\text{C}}-(\text{CH}_2)_6-\text{CH}_3'
+    note: 'Wykrywamy: **$2$ wiązania podwójne ($\text{C}=\text{C}$)**, **$2$ wiązania potrójne ($\text{C}\equiv\text{C}$)** oraz **$1$ grupę hydroksylową ($-\text{OH}$)**.'
+    op: 'Oceniamy bilans polarności cząsteczki'
+    why: 'Wiązania wielokrotne $\text{C}=\text{C}$ i $\text{C}\equiv\text{C}$ łączą identyczne atomy węgla ($\Delta E = 0{,}00$), więc są niepolarne i nie zwiększają rozpuszczalności w wodzie.'
+  - label: 'Krok 2 – Stosunek grup polarnych do długości łańcucha'
+    eq: '\frac{1\text{ grupa } (-\text{OH})}{17\text{ atomów C}}'
+    note: 'Potężny, $17$-węglowy łańcuch niepolarny całkowicie dominuje nad pojedynczą grupą $-\text{OH}$.'
+result: 'W cząsteczce falkarinolu występują: **$2$ wiązania podwójne ($\text{C}=\text{C}$)**, **$2$ wiązania potrójne ($\text{C}\equiv\text{C}$)** oraz **$1$ grupa hydroksylowa ($-\text{OH}$)**. Falkarinol jest **praktycznie nierozpuszczalny w wodzie**, a dobrze rozpuszcza się w tłuszczach i rozpuszczalnikach organicznych.'
 ```
 
 ```match

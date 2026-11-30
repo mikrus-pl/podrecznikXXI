@@ -30,17 +30,46 @@ text: 'Jeśli zastanawiasz się, dlaczego $3x$ to mnożenie, albo jak działają
 
 Wstawianie liczb dodatnich do wyrażenia zazwyczaj idzie gładko. Schody zaczynają się wtedy, gdy zmienna jest **ujemna**, np. $x = -3$. Zobacz, jak jedna para nawiasów zmienia cały wynik!
 
-Obliczmy wartość trzech podobnych wyrażeń dla $x = -3$:
-1. $x^2 = (-3)^2 = (-3) \cdot (-3) = \mathbf{9}$
-2. $-x^2 = -\left((-3)^2\right) = -(9) = \mathbf{-9}$ (najpierw potęgowanie, dopiero potem minus stojący przed potęgą!)
-3. $2x^2 - 5x + 1 = 2 \cdot (-3)^2 - 5 \cdot (-3) + 1 = 2 \cdot 9 - (-15) + 1 = 18 + 15 + 1 = \mathbf{34}$
+```derivation
+title: 'Przykład – Różnica między x² a −x² dla x = −3'
+intro: 'Porównajmy wartość dwóch bliźniaczych wyrażeń po podstawieniu liczby ujemnej $x = -3$.'
+steps:
+  - label: 'Wyrażenie $x^2$'
+    eq: 'x^2 = (-3)^2'
+    op: 'Mnożymy liczbę $-3$ przez samą siebie'
+    why: 'Znak minus znajduje się wewnątrz nawiasu, więc podlega potęgowaniu. Iloczyn dwóch liczb ujemnych jest dodatni.'
+  - eq: '(-3) \cdot (-3) = 9'
+  - label: 'Wyrażenie $-x^2$'
+    eq: '-x^2 = -\left((-3)^2\right)'
+    op: 'Najpierw wykonujemy potęgowanie, a minus dopisujemy na końcu'
+    why: 'Zgodnie z kolejnością działań potęgowanie ma pierwszeństwo przed znakiem minus stojącym przed potęgą.'
+  - eq: '-(9) = -9'
+result: 'Dla $x = -3$ mamy $x^2 = 9$, natomiast $-x^2 = -9$. Jedna para nawiasów zmienia znak wyniku.'
+```
 
-Zauważ, co się stało w trzecim przykładzie przy wyrazie $-5x$: odejmowanie liczby ujemnej $-15$ zamieniło się w **dodawanie** $+15$. Gdyby pominąć nawias wokół $-3$, łatwo byłoby pomylić znaki i napisać $18 - 15 + 1 = 4$.
+```derivation
+title: 'Przykład – Wartość wyrażenia 2x² − 5x + 1 dla x = −3'
+steps:
+  - eq: '2x^2 - 5x + 1'
+    op: 'Podstawiamy $x = -3$ w nawiasach'
+    why: 'Wstawienie liczby ujemnej w nawias chroni przed błędami ze znakami przy potęgowaniu i mnożeniu.'
+  - eq: '2 \cdot (-3)^2 - 5 \cdot (-3) + 1'
+    op: 'Najpierw obliczamy potęgę $(-3)^2 = 9$'
+    why: 'Potęgowanie wykonujemy przed mnożeniem, dodawaniem i odejmowaniem.'
+  - eq: '2 \cdot 9 - 5 \cdot (-3) + 1'
+    op: 'Wykonujemy oba mnożenia'
+    why: 'Otrzymujemy $2 \cdot 9 = 18$ oraz $5 \cdot (-3) = -15$; zachowanie nawiasu przy $-15$ pozwala uniknąć pomyłki ze znakiem.'
+  - eq: '18 - (-15) + 1'
+    op: 'Zamieniamy odejmowanie liczby ujemnej na dodawanie i sumujemy'
+    why: 'Odejmowanie $-15$ to dodawanie $+15$. Gdyby pominąć nawias wokół $-3$, łatwo byłoby błędnie policzyć $18 - 15 + 1 = 4$.'
+  - eq: '18 + 15 + 1 = 34'
+result: 'Wartość wyrażenia $2x^2 - 5x + 1$ dla $x = -3$ wynosi **$34$**.'
+```
 
 ```callout
 kind: zapamietaj
 title: Żelazna zasada podstawiania
-text: 'Gdy podstawiasz **liczbę ujemną** (albo ułamek) w miejsce litery, **zawsze bierz ją w nawias**! Na przykład w wyrażeniu $a^2 - 3a$ dla $a = -2$ pisz od razu $(-2)^2 - 3 \cdot (-2) = 4 + 6 = 10$. Ten jeden nawyk eliminuje większość błędów rachunkowych w całej szkole średniej.'
+text: 'Gdy podstawiasz **liczbę ujemną** (albo ułamek) w miejsce litery, **zawsze bierz ją w nawias**! Na przykład w wyrażeniu $a^2 - 3a$ dla $a = -2$ zapisz najpierw $(-2)^2 - 3 \cdot (-2)$, co daje $4 + 6$, czyli $10$. Ten jeden nawyk eliminuje większość błędów rachunkowych w całej szkole średniej.'
 ```
 
 ## Sprawdzanie rozwiązań bez rozwiązywania równania
@@ -50,37 +79,86 @@ W zadaniach z liceum (i na maturze!) często nie musisz w ogóle rozwiązywać s
 Jak to zrobić błyskawicznie? Policz osobno **lewą stronę ($L$)** i **prawą stronę ($P$)**, podstawiając podane liczby, a potem porównaj wyniki.
 
 ### Przykład 1: Sprawdzanie w równaniu i nierówności
-Czy liczba $x = -2$ spełnia równanie $x^3 + 5x = -18$?
-- $L = (-2)^3 + 5 \cdot (-2) = -8 + (-10) = -18$
-- $P = -18$
-Ponieważ $L = P$, odpowiedź brzmi: **tak, liczba $-2$ jest rozwiązaniem tego równania**.
 
-A czy $x = -2$ spełnia nierówność $4 - 3x < 9$?
-- $L = 4 - 3 \cdot (-2) = 4 + 6 = 10$
-- $P = 9$
-Czy $10 < 9$? **Nie!** Zatem $-2$ **nie spełnia** tej nierówności.
+```derivation
+title: 'Przykład 1a – Czy x = −2 spełnia równanie x³ + 5x = −18?'
+steps:
+  - label: 'Obliczenie lewej strony ($L$)'
+    eq: 'L = (-2)^3 + 5 \cdot (-2)'
+    op: 'Obliczamy trzecią potęgę i iloczyn'
+    why: 'Liczba ujemna podniesiona do nieparzystej potęgi daje wynik ujemny: $(-2)^3 = -8$, a $5 \cdot (-2) = -10$.'
+  - eq: 'L = -8 + (-10)'
+    op: 'Dodajemy dwie liczby ujemne'
+    why: 'Dodajemy wartości i zachowujemy znak minus.'
+  - eq: 'L = -18'
+    op: 'Porównujemy lewą stronę z prawą stroną $P = -18$'
+    why: 'Liczba jest rozwiązaniem równania dokładnie wtedy, gdy po podstawieniu zachodzi równość $L = P$.'
+  - label: 'Porównanie stron'
+    eq: 'L = P \quad (-18 = -18)'
+result: '**Tak**, liczba $x = -2$ jest rozwiązaniem równania $x^3 + 5x = -18$.'
+```
+
+```derivation
+title: 'Przykład 1b – Czy x = −2 spełnia nierówność 4 − 3x < 9?'
+steps:
+  - label: 'Obliczenie lewej strony ($L$)'
+    eq: 'L = 4 - 3 \cdot (-2)'
+    op: 'Wykonujemy mnożenie $-3 \cdot (-2) = +6$'
+    why: 'Iloczyn dwóch liczb ujemnych jest dodatni, więc odejmowanie $3 \cdot (-2)$ zamienia się w dodawanie $6$.'
+  - eq: 'L = 4 + 6 = 10'
+    op: 'Porównujemy wynik z prawą stroną $P = 9$'
+    why: 'Sprawdzamy, czy otrzymana nierówność liczbowa $L < P$ jest prawdziwa.'
+  - label: 'Sprawdzenie warunku nierówności'
+    eq: '10 < 9 \quad (\text{fałsz})'
+result: '**Nie**, liczba $x = -2$ nie spełnia nierówności $4 - 3x < 9$.'
+```
 
 ### Przykład 2: Sprawdzanie pary liczb w układzie równań
 Aby para liczb $(x, y)$ była rozwiązaniem układu dwóch równań, musi spełniać **oba równania jednocześnie**. Jeśli zawiedzie choćby w jednym – para **nie jest** rozwiązaniem układu!
 
-Sprawdźmy, czy para $(x, y) = (2, -3)$ spełnia układ:
-$$
-\begin{cases}
-3x + y = 3 \\
-x - 2y = 5
-\end{cases}
-$$
-- Pierwsze równanie: $L_1 = 3 \cdot 2 + (-3) = 6 - 3 = 3 = P_1$. Zgadza się!
-- Drugie równanie: $L_2 = 2 - 2 \cdot (-3) = 2 + 6 = 8 \neq 5 = P_2$. Nie zgadza się!
+```derivation
+title: 'Przykład 2 – Sprawdzanie pary (2, −3) w układzie równań'
+intro: |
+  Sprawdźmy, czy para $(x, y) = (2, -3)$ spełnia układ:
 
-Wniosek: para $(2, -3)$ **nie jest** rozwiązaniem tego układu, mimo że spełnia pierwsze równanie.
+  $$
+  \begin{cases}
+  3x + y = 3 \\
+  x - 2y = 5
+  \end{cases}
+  $$
+steps:
+  - label: 'Pierwsze równanie ($3x + y = 3$)'
+    eq: 'L_1 = 3 \cdot 2 + (-3)'
+    op: 'Mnożymy i dodajemy liczby'
+    why: 'Podstawiamy $x = 2$ oraz $y = -3$ w nawiasie, aby pilnować znaku.'
+  - eq: 'L_1 = 6 - 3 = 3'
+    note: 'Prawa strona wynosi $P_1 = 3$, czyli $L_1 = P_1$ – pierwsze równanie jest spełnione.'
+    op: 'Sprawdzamy drugie równanie dla tej samej pary $(2, -3)$'
+    why: 'Spełnienie jednego równania nie wystarcza – para musi spełniać oba równania naraz.'
+  - label: 'Drugie równanie ($x - 2y = 5$)'
+    eq: 'L_2 = 2 - 2 \cdot (-3)'
+    op: 'Wykonujemy mnożenie $-2 \cdot (-3) = +6$'
+    why: 'Odejmowanie iloczynu z liczbą ujemną zmienia znak na plus.'
+  - eq: 'L_2 = 2 + 6 = 8'
+    op: 'Porównujemy lewą stronę z prawą stroną $P_2 = 5$'
+    why: 'Sprawdzamy, czy drugie równanie również daje równość prawdziwą.'
+  - eq: 'L_2 \neq P_2 \quad (8 \neq 5)'
+result: 'Para $(2, -3)$ **nie jest** rozwiązaniem tego układu, mimo że spełnia pierwsze równanie.'
+```
 
 ## Wyłączanie jednomianu poza nawias – czyli mnożenie „do tyłu”
 
 Pamiętasz prawo rozdzielności mnożenia względem dodawania? Kiedy mnożysz jednomian przez sumę w nawiasie, mnożysz go przez każdy składnik po kolei:
 
 $$
-3x^2(2x - 3) = 3x^2 \cdot 2x - 3x^2 \cdot 3 = 6x^3 - 9x^2
+3x^2(2x - 3) = 3x^2 \cdot 2x - 3x^2 \cdot 3
+$$
+
+Po wykonaniu obu iloczynów otrzymujemy:
+
+$$
+3x^2(2x - 3) = 6x^3 - 9x^2
 $$
 
 **Wyłączanie jednomianu poza nawias** to dokładnie ta sama operacja, tylko wykonana **w odwrotną stronę**: widzisz sumę $6x^3 - 9x^2$ i pytasz: *„Co wspólnego siedzi w obu wyrazach, żeby dało się to wyciągnąć przed nawias?”* (czyli zapisać wyrażenie jako iloczyn!).
@@ -239,10 +317,33 @@ parts:
     text: 'Wymnażamy wspólny czynnik przez każdy wyraz nawiasu – musi wrócić dokładnie suma z początku.'
 ```
 
-Spójrzmy jeszcze na dwa wzorcowe przykłady z wieloma zmiennymi i trzema składnikami:
-- $10a^2b - 15ab^2 = 5ab(2a - 3b)$ (NWD z $10$ i $15$ to $5$; z $a^2$ i $a$ najniższa potęga to $a$; z $b$ i $b^2$ najniższa to $b$).
-- $8x^4 - 4x^3 + 12x^2 = 4x^2(2x^2 - x + 3)$ (sprawdzenie: $4x^2 \cdot 2x^2 = 8x^4$, $4x^2 \cdot (-x) = -4x^3$, $4x^2 \cdot 3 = 12x^2$).
-- Czasem wygodnie jest wyłączyć również **znak minus**, np. $-5x - 10 = -5(x + 2)$. Pamiętaj wtedy, że przy wyłączaniu minusa przed nawias znaki wszystkich wyrazów w środku się odwracają!
+Spójrzmy jeszcze na wzorcowe przykłady z wieloma zmiennymi i trzema składnikami:
+
+```derivation
+title: 'Przykład – Wyłączanie jednomianu przy dwóch zmiennych i trzech składnikach'
+steps:
+  - label: 'Wyrażenie z dwiema zmiennymi'
+    eq: '10a^2b - 15ab^2'
+    op: 'Wyznaczamy wspólny czynnik: $\text{NWD}(10, 15) = 5$ oraz najniższe potęgi $a$ i $b$'
+    why: 'Z $a^2$ i $a$ możemy wyłączyć $a$, a z $b$ i $b^2$ – zmienną $b$. Największy wspólny jednomian to $5ab$.'
+  - eq: '5ab(2a - 3b)'
+    note: 'Dzielenie wyrazów: $\frac{10a^2b}{5ab} = 2a$ oraz $\frac{-15ab^2}{5ab} = -3b$.'
+  - label: 'Wyrażenie z trzema składnikami'
+    eq: '8x^4 - 4x^3 + 12x^2'
+    op: 'Wyznaczamy wspólny czynnik $4x^2$ i dzielimy przez niego każdy składnik'
+    why: '$\text{NWD}(8, 4, 12) = 4$, a najniższa potęga zmiennej $x$ w sumie to $x^2$.'
+  - eq: '4x^2(2x^2 - x + 3)'
+    note: 'Sprawdzenie przez wymnożenie: $4x^2 \cdot 2x^2 = 8x^4$, $4x^2 \cdot (-x) = -4x^3$ oraz $4x^2 \cdot 3 = 12x^2$.'
+result: 'Schemat jest zawsze ten sam: NWD współczynników razy wspólne zmienne w najniższej potędze, a potem sprawdzenie przez wymnożenie.'
+```
+
+Czasem wygodnie jest wyłączyć również **znak minus**, na przykład:
+
+$$
+-5x - 10 = -5(x + 2)
+$$
+
+Pamiętaj wtedy, że przy wyłączaniu minusa przed nawias znaki wszystkich wyrazów w środku się odwracają!
 
 ## Ćwiczenia i fiszki
 
@@ -260,21 +361,72 @@ pairs:
 title: 'Zadanie 1: Wartość liczbowa dla ujemnych danych'
 prompt: 'Oblicz wartość wyrażenia $3x^2 - 2xy + y^2$ dla $x = -2$ oraz $y = -5$.'
 hint: 'Wstaw każdą liczbę ujemną w osobnym nawiasie i pilnuj kolejności: najpierw potęgi, potem mnożenia, na końcu dodawanie i odejmowanie.'
-answer: 'Podstawiamy w nawiasach: $3 \cdot (-2)^2 - 2 \cdot (-2) \cdot (-5) + (-5)^2$. Obliczamy potęgi i iloczyn: $(-2)^2 = 4$, $(-5)^2 = 25$, a $2 \cdot (-2) \cdot (-5) = 20$. Podstawiamy wyniki: $3 \cdot 4 - 20 + 25 = 12 - 20 + 25 = 17$. Wartość wyrażenia wynosi **$17$**.'
+steps:
+  - label: 'Krok 1 – Podstawienie w nawiasach'
+    eq: '3x^2 - 2xy + y^2'
+    op: 'Wstawiamy $x = -2$ oraz $y = -5$ w nawiasach'
+    why: 'Nawiasy wokół liczb ujemnych gwarantują poprawne potęgowanie i mnożenie znaków.'
+  - eq: '3 \cdot (-2)^2 - 2 \cdot (-2) \cdot (-5) + (-5)^2'
+    op: 'Najpierw obliczamy potęgi: $(-2)^2 = 4$ oraz $(-5)^2 = 25$'
+    why: 'Potęgowanie wykonujemy przed mnożeniem i dodawaniem. Kwadrat każdej liczby ujemnej jest dodatni.'
+  - label: 'Krok 2 – Mnożenia i dodawanie'
+    eq: '3 \cdot 4 - 2 \cdot (-2) \cdot (-5) + 25'
+    op: 'Obliczamy iloczyny $3 \cdot 4 = 12$ oraz $2 \cdot (-2) \cdot (-5) = 20$'
+    why: 'W środkowym wyrazie $(-2) \cdot (-5) = +10$, więc po pomnożeniu przez $2$ dostajemy $+20$, a przed całym wyrazem stoi minus.'
+  - eq: '12 - 20 + 25'
+    op: 'Wykonujemy odejmowanie i dodawanie od lewej do prawej'
+    why: 'Najpierw $12 - 20 = -8$, a następnie $-8 + 25 = 17$.'
+  - eq: '17'
+result: 'Wartość wyrażenia wynosi **$17$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Sprawdzanie pary liczb w układzie równań'
-prompt: 'Sprawdź (bez rozwiązywania układu), czy para liczb $(x, y) = (-1, 4)$ spełnia układ równań: $\begin{cases} 2x + y = 2 \\ 5x + 2y = 3 \end{cases}$'
+prompt: |
+  Sprawdź (bez rozwiązywania układu), czy para liczb $(x, y) = (-1, 4)$ spełnia układ równań:
+
+  $$
+  \begin{cases}
+  2x + y = 2 \\
+  5x + 2y = 3
+  \end{cases}
+  $$
 hint: 'Podstaw $x = -1$ oraz $y = 4$ osobno do pierwszego i osobno do drugiego równania.'
-answer: 'Pierwsze równanie: $L_1 = 2 \cdot (-1) + 4 = -2 + 4 = 2$, a $P_1 = 2$ (zgadza się!). Drugie równanie: $L_2 = 5 \cdot (-1) + 2 \cdot 4 = -5 + 8 = 3$, a $P_2 = 3$ (też się zgadza!). Ponieważ oba równania są prawdziwe jednocześnie, para $(-1, 4)$ **jest rozwiązaniem** tego układu.'
+steps:
+  - label: 'Krok 1 – Pierwsze równanie ($2x + y = 2$)'
+    eq: 'L_1 = 2 \cdot (-1) + 4'
+    op: 'Obliczamy wartość lewej strony'
+    why: 'Mnożymy $2 \cdot (-1) = -2$ i dodajemy $4$.'
+  - eq: 'L_1 = -2 + 4 = 2'
+    note: 'Prawa strona wynosi $P_1 = 2$, więc $L_1 = P_1$ – pierwsze równanie jest spełnione.'
+    op: 'Sprawdzamy drugie równanie dla pary $(-1, 4)$'
+    why: 'Para liczb spełnia układ tylko wtedy, gdy spełnia jednocześnie oba równania.'
+  - label: 'Krok 2 – Drugie równanie ($5x + 2y = 3$)'
+    eq: 'L_2 = 5 \cdot (-1) + 2 \cdot 4'
+    op: 'Obliczamy iloczyny i sumujemy'
+    why: 'Otrzymujemy $5 \cdot (-1) = -5$ oraz $2 \cdot 4 = 8$.'
+  - eq: 'L_2 = -5 + 8 = 3'
+    note: 'Prawa strona wynosi $P_2 = 3$, więc $L_2 = P_2$ – drugie równanie również jest spełnione.'
+result: 'Ponieważ oba równania są prawdziwe jednocześnie, para $(-1, 4)$ **jest rozwiązaniem** tego układu.'
 ```
 
 ```reveal
-title: 'Zadanie 3: Wyłączanie jednomianu z ułamkiem w głowie i sprawdzenie'
+title: 'Zadanie 3: Wyłączanie jednomianu i sprawdzenie'
 prompt: 'Wyłącz możliwie największy wspólny jednomian poza nawias z wyrażenia $18a^3b^2 - 12a^2b^3 + 6a^2b^2$.'
 hint: 'Znajdź NWD liczb $18, 12, 6$ oraz najniższą potęgę $a$ i najniższą potęgę $b$ występującą we wszystkich trzech wyrazach.'
-answer: 'NWD liczb $18, 12, 6$ to $6$. Najniższa potęga litery $a$ to $a^2$, a litery $b$ to $b^2$. Wyłączamy więc $6a^2b^2$: $18a^3b^2 - 12a^2b^3 + 6a^2b^2 = 6a^2b^2(3a - 2b + 1)$. Nie zapomnij o $+1$ na końcu nawiasu! Szybkie wymnożenie potwierdza, że wszystkie trzy składniki wracają dokładnie na swoje miejsce.'
+steps:
+  - label: 'Krok 1 – Wyznaczenie największego wspólnego jednomianu'
+    eq: '18a^3b^2 - 12a^2b^3 + 6a^2b^2'
+    op: 'Szukamy NWD współczynników ($18, 12, 6$) oraz najniższych potęg liter $a$ i $b$'
+    why: '$\text{NWD}(18, 12, 6) = 6$, najniższa potęga $a$ to $a^2$, a najniższa potęga $b$ to $b^2$. Wspólny czynnik wynosi więc $6a^2b^2$.'
+  - label: 'Krok 2 – Podzielenie każdego składnika przez $6a^2b^2$'
+    eq: '6a^2b^2 \cdot 3a - 6a^2b^2 \cdot 2b + 6a^2b^2 \cdot 1'
+    op: 'Wyłączamy $6a^2b^2$ przed nawias'
+    why: 'Trzeci wyraz jest równy całemu wyłączanemu czynnikowi, więc w nawiasie zostaje $+1$, a nie zero.'
+  - label: 'Krok 3 – Postać iloczynowa'
+    eq: '6a^2b^2(3a - 2b + 1)'
+    note: 'Sprawdzenie przez wymnożenie potwierdza, że odzyskujemy wszystkie trzy początkowe składniki.'
+result: 'Po wyłączeniu największego wspólnego jednomianu otrzymujemy **$6a^2b^2(3a - 2b + 1)$**.'
 ```
 
 ```flashcards
@@ -296,7 +448,7 @@ questions:
       - text: '$-21$'
         correct: true
       - text: '$-3$'
-        feedback: 'Uwaga na pierwszy wyraz: $-x^2$ dla $x = -3$ to $-((-3)^2) = -9$, a nie $+9$. Dalej $-9 + 4 \cdot (-3) = -9 - 12 = -21$.'
+        feedback: 'Uwaga na pierwszy wyraz: dla $x = -3$ mamy $-x^2 = -9$, a nie $+9$. Drugi wyraz to $4 \cdot (-3) = -12$, więc suma wynosi $-21$.'
       - text: '$3$'
         feedback: 'Sprawdź oba znaki: $-(-3)^2 = -9$, a $4 \cdot (-3) = -12$. Razem $-9 - 12 = -21$.'
       - text: '$21$'
@@ -316,11 +468,11 @@ questions:
       - text: '$(2, 3)$'
         correct: true
       - text: '$(3, 2)$'
-        feedback: 'Pierwsze równanie działa ($3 + 2 = 5$), ale w drugim $2 \cdot 3 - 2 = 4 \neq 1$.'
+        feedback: 'Pierwsze równanie działa ($3 + 2 = 5$), ale w drugim lewa strona daje $2 \cdot 3 - 2 = 4$, a nie $1$.'
       - text: '$(1, 4)$'
-        feedback: 'Pierwsze równanie działa ($1 + 4 = 5$), ale w drugim $2 \cdot 1 - 4 = -2 \neq 1$.'
+        feedback: 'Pierwsze równanie działa ($1 + 4 = 5$), ale w drugim lewa strona daje $2 \cdot 1 - 4 = -2$, a nie $1$.'
       - text: '$(0, 5)$'
-        feedback: 'W drugim równaniu $2 \cdot 0 - 5 = -5 \neq 1$.'
+        feedback: 'W drugim równaniu lewa strona wynosi $2 \cdot 0 - 5 = -5$, więc nie równa się $1$.'
   - question: 'Co otrzymasz po wyłączeniu czynnika $-2a$ poza nawias z wyrażenia $-6a^2 + 4a$?'
     options:
       - text: '$-2a(3a - 2)$'
@@ -336,12 +488,12 @@ questions:
       - text: 'Tak, ponieważ lewa strona wynosi $14$, a $14 < 15$.'
         feedback: 'W nierówności stoi znak większości $>$, a nie mniejszości $<$!'
       - text: 'Nie, ponieważ lewa strona wynosi $-10$.'
-        feedback: 'Uwaga na znaki: $2 - 3 \cdot (-4) = 2 - (-12) = 2 + 12 = 14$.'
+        feedback: 'Uwaga na znaki: iloczyn $-3 \cdot (-4)$ wynosi $+12$, więc lewa strona to $2 + 12 = 14$.'
 ```
 
 ## Podsumowanie
 
-- Obliczając wartość liczbową wyrażenia dla liczby ujemnej, **zawsze wstawiaj ją w nawias** – odróżniaj $x^2 = (-3)^2 = 9$ od $-x^2 = -9$.
+- Obliczając wartość liczbową wyrażenia dla liczby ujemnej, **zawsze wstawiaj ją w nawias** – odróżniaj $(-3)^2 = 9$ od $-(-3)^2 = -9$.
 - Aby sprawdzić, czy liczba (lub para liczb) jest rozwiązaniem równania, nierówności albo układu, wystarczy policzyć osobno lewą i prawą stronę – bez rozwiązywania równania. W układzie muszą być spełnione **wszystkie** równania jednocześnie.
 - Wyłączanie jednomianu poza nawias to odwrotność mnożenia nawiasu: wybieramy **NWD współczynników** oraz **najniższe potęgi wspólnych zmiennych**.
 - Gdy cały składnik jest równy wyłączonemu czynnikowi, w nawiasie zawsze zostaje **$1$** (lub $-1$).

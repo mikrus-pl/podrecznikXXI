@@ -115,11 +115,25 @@ Na czarnym tle białe (klasa 1) i jasnoszare (klasa 2) koraliki świecą jak lat
 | **F1** | $3$ | $12$ | $35$ | $32$ | $18$ | $100$ | $3{,}50$ |
 | **F5** | $0$ | $3$ | $15$ | $38$ | $44$ | $100$ | $4{,}23$ |
 
-Sprawdź obliczenie średniej dla pokolenia $F_5$:
-
-$$
-\bar{x}_{F_5} = \frac{1 \cdot 0 + 2 \cdot 3 + 3 \cdot 15 + 4 \cdot 38 + 5 \cdot 44}{100} = \frac{0 + 6 + 45 + 152 + 220}{100} = \frac{423}{100} = 4{,}23
-$$
+```derivation
+title: 'Obliczenie średniej wartości cechy dla pokolenia F5'
+intro: 'Sprawdź obliczenie średniej ważonej dla pokolenia $F_5$ na podstawie liczebności z tabeli ($n_1 = 0$, $n_2 = 3$, $n_3 = 15$, $n_4 = 38$, $n_5 = 44$ oraz $N = 100$):'
+steps:
+  - label: 'Krok 1 – Podstawienie liczebności klas do wzoru'
+    eq: '\bar{x}_{F_5} = \frac{1 \cdot 0 + 2 \cdot 3 + 3 \cdot 15 + 4 \cdot 38 + 5 \cdot 44}{100}'
+    op: 'Obliczamy kolejne iloczyny w liczniku'
+    why: 'Każdą wartość klasy (od $1$ do $5$) mnożymy przez liczbę osobników w tej klasie, aby uwzględnić jej udział (wagę) w całej populacji.'
+  - label: 'Krok 2 – Wyniki mnożenia w liczniku'
+    eq: '\bar{x}_{F_5} = \frac{0 + 6 + 45 + 152 + 220}{100}'
+    op: 'Sumujemy wszystkie składniki w liczniku'
+    why: 'Dodanie wszystkich iloczynów daje łączną sumę wartości cechy dla stu osobników populacji.'
+  - label: 'Krok 3 – Suma w liczniku i zapis dziesiętny'
+    eq: '\bar{x}_{F_5} = \frac{423}{100}'
+    op: 'Dzielimy licznik przez $N = 100$'
+    why: 'Dzielenie przez $100$ przesuwa przecinek dziesiętny o dwa miejsca w lewo i daje średnią wartość cechy.'
+  - eq: '\bar{x}_{F_5} = 4{,}23'
+result: 'Średnia wartość cechy wzrosła z $3{,}00$ w pokoleniu $P$ do **$4{,}23$** w pokoleniu $F_5$, co wyraźnie potwierdza przesunięcie rozkładu w stronę ciemniejszego ubarwienia.'
+```
 
 A tak przesunęła się krzywa rozkładu z pokolenia P do F5:
 
@@ -220,8 +234,28 @@ text: 'Aby bezbłędnie rozpoznać rodzaj doboru na wykresie rozkładu cechy, sp
 ```reveal
 title: 'Zadanie 1: Policz średnią i rozpoznaj rodzaj doboru'
 prompt: 'W populacji $100$ chrząszczy badano długość odnóży w skali od $1$ (bardzo krótkie) do $5$ (bardzo długie). W pokoleniu P rozkład wynosił $[10, 20, 40, 20, 10]$ (średnia $3{,}00$). Po czterech pokoleniach zmian klimatu uzyskano rozkład $[35, 35, 20, 8, 2]$. Oblicz nową średnią długość odnóży i określ, jaki rodzaj doboru zadziałał na tę populację.'
-hint: 'Pomnóż numer każdej klasy (1, 2, 3, 4, 5) przez liczbę chrząszczy w tej klasie, zsumuj iloczyny i podziel wynik przez $100$. Sprawdź, w którą stronę przesunął się szczyt wykresu.'
-answer: 'Obliczamy średnią ważoną: $\bar{x} = \frac{1 \cdot 35 + 2 \cdot 35 + 3 \cdot 20 + 4 \cdot 8 + 5 \cdot 2}{100} = \frac{35 + 70 + 60 + 32 + 10}{100} = \frac{207}{100} = 2{,}07$. Średnia przesunęła się wyraźnie w lewo (z $3{,}00$ do $2{,}07$), ponieważ przewagę uzyskały osobniki z jednego skrajnego końca rozkładu (o krótkich odnóżach). To **dobór kierunkowy**.'
+hint: 'Pomnóż numer każdej klasy ($1, 2, 3, 4, 5$) przez liczbę chrząszczy w tej klasie, zsumuj iloczyny i podziel wynik przez $100$. Sprawdź, w którą stronę przesunął się szczyt wykresu.'
+steps:
+  - label: 'Krok 1 – Wzór na średnią ważoną'
+    text: 'Dla pięciu klas cechy i liczebności populacji $N = 100$ stosujemy wzór:'
+    eq: '\bar{x} = \frac{1 \cdot n_1 + 2 \cdot n_2 + 3 \cdot n_3 + 4 \cdot n_4 + 5 \cdot n_5}{N}'
+    op: 'Podstawiamy liczebności nowego rozkładu $[35, 35, 20, 8, 2]$ oraz $N = 100$'
+    why: 'Każdą klasę długości odnóży mnożymy przez liczbę chrząszczy, które do niej należą ($35 + 35 + 20 + 8 + 2 = 100$).'
+  - label: 'Krok 2 – Podstawienie danych'
+    eq: '\bar{x} = \frac{1 \cdot 35 + 2 \cdot 35 + 3 \cdot 20 + 4 \cdot 8 + 5 \cdot 2}{100}'
+    op: 'Obliczamy kolejne iloczyny w liczniku'
+    why: 'Zgodnie z kolejnością działań najpierw wykonujemy mnożenia dla każdej klasy z osobna.'
+  - eq: '\bar{x} = \frac{35 + 70 + 60 + 32 + 10}{100}'
+    op: 'Dodajemy wszystkie składniki w liczniku'
+    why: 'Wyznaczamy łączną sumę punktów cechy dla wszystkich $100$ chrząszczy.'
+  - label: 'Krok 3 – Wyznaczenie średniej'
+    eq: '\bar{x} = \frac{207}{100}'
+    op: 'Zapisujemy ułamek w postaci dziesiętnej'
+    why: 'Dzielenie przez $100$ daje dokładną wartość średniej w nowej populacji.'
+  - eq: '\bar{x} = 2{,}07'
+    op: 'Porównujemy nową średnią ($2{,}07$) ze średnią wyjściową ($3{,}00$)'
+    why: 'Jednostronne przesunięcie średniej i szczytu rozkładu w stronę jednej ze skrajności (tu: krótkich odnóży) jednoznacznie wskazuje rodzaj doboru.'
+result: 'Nowa średnia wynosi **$\bar{x} = 2{,}07$**. Przesunęła się wyraźnie w lewo (z $3{,}00$ do $2{,}07$), ponieważ przewagę uzyskały osobniki z jednego skrajnego końca rozkładu (o krótkich odnóżach). To **dobór kierunkowy**.'
 ```
 
 ```reveal
@@ -254,7 +288,7 @@ questions:
       - text: 'Ciemna sadza wywołała u wszystkich motyli identyczną, celową mutację dającą czarne skrzydła.'
         feedback: 'Mutacje zachodzą losowo, a nie w odpowiedzi na potrzebę organizmu. Dobór naturalny działa dopiero na istniejącej zmienności genetycznej.'
     explanation: 'Dobór naturalny nie przeprogramowuje pojedynczego osobnika. Zmienia częstość wariantów genów w populacji dzięki różnicy w przeżywalności i sukcesie rozrodczym.'
-  - question: 'W badanej populacji jaszczurek średnia długość ogona wynosiła $10{,}0\text{ cm}$ zarówno w pokoleniu P, jak i w pokoleniu F10. Czy na podstawie samej średniej można stwierdzić, że dobór naturalny nie działał na długość ogona?'
+  - question: 'W badanej populacji jaszczurek średnia długość ogona wynosiła $10{,}0\text{ cm}$ zarówno w pokoleniu $P$, jak i w pokoleniu $F_{10}$. Czy na podstawie samej średniej można stwierdzić, że dobór naturalny nie działał na długość ogona?'
     options:
       - text: 'Nie, ponieważ zarówno dobór stabilizujący, jak i rozrywający mogą utrzymywać stałą średnią, a jednocześnie radykalnie zmieniać szerokość lub liczbę szczytów rozkładu.'
         correct: true

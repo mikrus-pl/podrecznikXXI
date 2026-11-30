@@ -18,7 +18,7 @@ Zapis $2^5$ składa się z dwóch liczb o bardzo konkretnych rolach:
 - duża liczba na dole ($2$) to **podstawa** – mówi, **co** mnożymy,
 - mała liczba u góry ($5$) to **wykładnik** – dla liczb naturalnych mówi, **ile razy** mnożymy podstawę przez samą siebie.
 
-Zatem $2^5 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32$. Bardzo częsty odruch w pośpiechu to pomnożenie $2 \cdot 5 = 10$ – to najprostszy błąd do wyłapania, jeśli zawsze przeczytasz sobie $2^5$ jako „pięć dwójek pomnożonych przez siebie”.
+Zatem $2^5$ to iloczyn pięciu dwójek ($2 \cdot 2 \cdot 2 \cdot 2 \cdot 2$), czyli $32$. Bardzo częsty odruch w pośpiechu to pomnożenie $2 \cdot 5 = 10$ – to najprostszy błąd do wyłapania, jeśli zawsze przeczytasz sobie $2^5$ jako „pięć dwójek pomnożonych przez siebie”.
 
 Warto też mieć pod ręką trzy krótkie zasady, które w liceum pojawiają się bez przerwy (ich pełne wyjaśnienie znajdziesz w lekcji [Potęgi i pierwiastki: od mnożenia do wykładników ułamkowych](/lekcja/pp2027-lo-1-matematyka-podstawowy/potegi-i-pierwiastki)):
 
@@ -85,10 +85,33 @@ Te dwa zapisy wyglądają niemal identycznie, ale dają **przeciwne wyniki**! Dl
 
 Zasada jest absolutnie żelazna: **wykładnik działa wyłącznie na to, co stoi bezpośrednio przed nim.**
 
-- W zapisie **$(-2)^2$** bezpośrednio przed dwójką u góry stoi **cały nawias**. Podnosimy więc do kwadratu całą liczbę ujemną razem z minusem:
-  $$(-2)^2 = (-2) \cdot (-2) = +4$$
-- W zapisie **$-2^2$** bezpośrednio przed dwójką u góry stoi **tylko sama cyfra $2$**, bez minusa! Minus czeka z przodu tak jak w zapisie $-(2^2)$:
-  $$-2^2 = -(2 \cdot 2) = -4$$
+- W zapisie **$(-2)^2$** bezpośrednio przed dwójką u góry stoi **cały nawias**. Podnosimy więc do kwadratu całą liczbę ujemną razem z minusem – iloczyn $(-2) \cdot (-2)$ daje $+4$.
+- W zapisie **$-2^2$** bezpośrednio przed dwójką u góry stoi **tylko sama cyfra $2$**, bez minusa! Minus czeka z przodu tak jak w zapisie $-(2^2)$ – najpierw liczymy $2 \cdot 2 = 4$, a dopiero potem dopisujemy minus, otrzymując $-4$.
+
+```derivation
+title: 'Porównanie krok po kroku – $(-2)^2$ kontra $-2^2$'
+intro: 'Zobaczmy w osobnych liniach, dlaczego jeden nawias całkowicie zmienia znak wyniku.'
+steps:
+  - label: 'Przypadek 1 – Minus w nawiasie: $(-2)^2$'
+    eq: '(-2)^2'
+    op: 'Rozpisujemy kwadrat całego nawiasu jako iloczyn'
+    why: 'Wykładnik $2$ stoi bezpośrednio za nawiasem, więc podnosimy do kwadratu całą liczbę $-2$.'
+  - eq: '(-2) \cdot (-2)'
+    op: 'Mnożymy dwie liczby ujemne'
+    why: 'Iloczyn dwóch liczb ujemnych jest zawsze dodatni.'
+  - eq: '4'
+    op: 'Porównujemy z zapisem bez nawiasu: $-2^2$'
+    why: 'W drugim zapisie przed wykładnikiem stoi sama dwójka – minus leży poza zasięgiem potęgi.'
+  - label: 'Przypadek 2 – Minus przed potęgą: $-2^2$'
+    eq: '-2^2'
+    op: 'Zapisujemy jawnie, na co działa wykładnik'
+    why: 'Najpierw potęgujemy samą liczbę $2$, a minus czeka z przodu na gotowy wynik.'
+  - eq: '-(2 \cdot 2)'
+    op: 'Obliczamy iloczyn w nawiasie i zostawiamy minus przed nim'
+    why: 'Otrzymujemy $2 \cdot 2 = 4$, więc po dopisaniu minusa wynik wynosi $-4$.'
+  - eq: '-4'
+result: 'Te dwa zapisy dają przeciwne wyniki: $(-2)^2 = 4$, natomiast $-2^2 = -4$.'
+```
 
 ```scene
 model: matematyka/kolejnosc-dzialan
@@ -149,26 +172,32 @@ Kiedy widzisz długi, skomplikowany zapis z ułamkiem, nawiasem, potęgą i pier
 
 Zobaczmy to na żywo na przykładzie, który na pierwszy rzut oka wygląda groźnie:
 
-$$
-\frac{3 \cdot (5 - 2)^2 - \sqrt{9 + 16}}{-2^2 + 9}
-$$
-
-```steps
-title: 'Metoda cebuli: rozplątujemy złożone wyrażenie krok po kroku'
+```derivation
+title: 'Przykład – Metoda cebuli: rozplątujemy złożone wyrażenie krok po kroku'
+intro: 'Obierzmy to wyrażenie warstwa po warstwie – od najbardziej wewnętrznych działań na zewnątrz.'
 steps:
-  - icon: 🧅
-    title: 'Warstwa 1: środki wszystkich „paczek” (nawiasy i wnętrze pierwiastka)'
-    text: 'W nawiasie mamy $5 - 2 = 3$. Pod daszkiem pierwiastka mamy $9 + 16 = 25$. Nasze wyrażenie robi się od razu prostsze: $$\frac{3 \cdot 3^2 - \sqrt{25}}{-2^2 + 9}$$.'
-  - icon: ⚡
-    title: 'Warstwa 2: potęgi i pierwiastki (uwaga na znak przy $-2^2$!)'
-    text: 'Liczymy wszystkie potęgi i pierwiastki: $3^2 = 9$, $\sqrt{25} = 5$, a w mianowniku $-2^2 = -4$ (brak nawiasu!). Podstawiamy wyniki: $$\frac{3 \cdot 9 - 5}{-4 + 9}$$.'
-  - icon: ✖️
-    title: 'Warstwa 3: mnożenie i dzielenie wewnątrz licznika oraz mianownika'
-    text: 'W liczniku mnożymy przed odejmowaniem: $3 \cdot 9 = 27$. Mamy teraz: $$\frac{27 - 5}{-4 + 9}$$.'
-  - icon: ➕
-    title: 'Warstwa 4: dodawanie, odejmowanie i na samym końcu dzielenie przez kreskę'
-    text: 'Licznik daje $27 - 5 = 22$, a mianownik daje $-4 + 9 = 5$. Wynik to $\frac{22}{5} = 4\frac{2}{5} = 4{,}4$. Bez żadnej paniki!'
-done: Metoda cebuli działa na każdy wzór!
+  - label: 'Punkt wyjścia'
+    eq: '\frac{3 \cdot (5 - 2)^2 - \sqrt{9 + 16}}{-2^2 + 9}'
+    op: 'Warstwa 1: obliczamy wnętrze nawiasu i działanie pod pierwiastkiem'
+    why: 'Nawias oraz daszek pierwiastka działają jak zamknięte paczki – najpierw liczymy $5 - 2 = 3$ oraz $9 + 16 = 25$.'
+  - label: 'Warstwa 1 – Środki wszystkich „paczek”'
+    eq: '\frac{3 \cdot 3^2 - \sqrt{25}}{-2^2 + 9}'
+    op: 'Warstwa 2: obliczamy potęgi i pierwiastek (uwaga na znak przy $-2^2$!)'
+    why: 'Mamy $3^2 = 9$ oraz $\sqrt{25} = 5$. W mianowniku przed wykładnikiem stoi sama dwójka bez nawiasu, więc $-2^2 = -4$.'
+  - label: 'Warstwa 2 – Potęgi i pierwiastki'
+    eq: '\frac{3 \cdot 9 - 5}{-4 + 9}'
+    op: 'Warstwa 3: wykonujemy mnożenie w liczniku'
+    why: 'Mnożenie $3 \cdot 9 = 27$ ma wyższy priorytet niż odejmowanie.'
+  - label: 'Warstwa 3 – Mnożenie wewnątrz licznika'
+    eq: '\frac{27 - 5}{-4 + 9}'
+    op: 'Warstwa 4: obliczamy osobno cały licznik i cały mianownik'
+    why: 'Kreska ułamkowa to ukryty nawias – najpierw liczymy górę ($27 - 5 = 22$) oraz dół ($-4 + 9 = 5$).'
+  - label: 'Warstwa 4 – Licznik i mianownik'
+    eq: '\frac{22}{5}'
+    op: 'Zapisujemy ułamek jako liczbę dziesiętną'
+    why: 'Po podzieleniu $22$ przez $5$ otrzymujemy $4\frac{2}{5}$, czyli dokładnie $4{,}4$.'
+  - eq: '4{,}4'
+result: 'Wartość wyrażenia wynosi $\frac{22}{5}$ (czyli $4\frac{2}{5}$ lub $4{,}4$). Metoda cebuli działa na każdy wzór bez żadnej paniki!'
 ```
 
 Te same warstwy możesz obejrzeć jako pudełka, które po kolei zamieniają się w liczby.
@@ -232,10 +261,10 @@ Mnożenie i dzielenie świetnie dogadują się z potęgami i pierwiastkami: $(a 
 
 Gdy kiedykolwiek zawahasz się na sprawdzianie, czy coś wolno rozdzielić, zrób **3-sekundowy test na liczbach $3$ i $4$**:
 
-| pokusa (BŁĄD!) | test na liczbach $3$ i $4$ | wniosek |
+| pokusa (BŁĄD!) | test na prostych liczbach | wniosek |
 |---|---|---|
-| $(a + b)^2 \stackrel{?}{=} a^2 + b^2$ | $(3 + 4)^2 = 7^2 = 49$, ale $3^2 + 4^2 = 9 + 16 = 25$ ($49 \neq 25$) | **Nie wolno!** Zawsze policz nawias albo użyj wzoru skróconego mnożenia $(a + b)^2 = a^2 + 2ab + b^2$. |
-| $\sqrt{a + b} \stackrel{?}{=} \sqrt{a} + \sqrt{b}$ | $\sqrt{9 + 16} = \sqrt{25} = 5$, ale $\sqrt{9} + \sqrt{16} = 3 + 4 = 7$ ($5 \neq 7$) | **Nie wolno!** Najpierw dodaj liczby pod pierwiastkiem. |
+| $(a + b)^2 \stackrel{?}{=} a^2 + b^2$ | dla $3$ i $4$: $(3 + 4)^2$ to $7^2 = 49$, ale $3^2 + 4^2$ to $9 + 16 = 25$ ($49 \neq 25$) | **Nie wolno!** Zawsze policz nawias albo użyj wzoru skróconego mnożenia $(a + b)^2 = a^2 + 2ab + b^2$. |
+| $\sqrt{a + b} \stackrel{?}{=} \sqrt{a} + \sqrt{b}$ | dla $9$ i $16$: $\sqrt{9 + 16}$ to $\sqrt{25} = 5$, ale $\sqrt{9} + \sqrt{16}$ to $3 + 4 = 7$ ($5 \neq 7$) | **Nie wolno!** Najpierw dodaj liczby pod pierwiastkiem. |
 
 ```callout
 kind: wskazowka
@@ -248,17 +277,42 @@ text: 'Jeśli podczas zadania nie masz pewności, czy jakieś przekształcenie z
 ```flashcards
 title: Szybki przegląd podstaw
 cards:
-  - { front: 'Czym różni się $(-3)^2$ od $-3^2$?', back: '$(-3)^2 = (-3) \cdot (-3) = 9$, natomiast $-3^2 = -(3 \cdot 3) = -9$.' }
-  - { front: 'Czy $\sqrt{9 + 16}$ równa się $\sqrt{9} + \sqrt{16}$?', back: 'Nie! $\sqrt{9 + 16} = \sqrt{25} = 5$, a $\sqrt{9} + \sqrt{16} = 3 + 4 = 7$.' }
+  - { front: 'Czym różni się $(-3)^2$ od $-3^2$?', back: 'W $(-3)^2$ mnożymy $(-3) \cdot (-3)$, co daje $9$. W $-3^2$ minus czeka przed kwadratem $3^2 = 9$, więc wynik to $-9$.' }
+  - { front: 'Czy $\sqrt{9 + 16}$ równa się $\sqrt{9} + \sqrt{16}$?', back: 'Nie! Najpierw dodajemy pod daszkiem: $\sqrt{9 + 16}$ to $\sqrt{25} = 5$, natomiast $\sqrt{9} + \sqrt{16}$ daje $3 + 4 = 7$.' }
   - { front: 'Co robi minus w wykładniku, np. $5^{-1}$?', back: 'Odwraca liczbę: $5^{-1} = \frac{1}{5}$. Nie zmienia znaku wyniku na ujemny!' }
   - { front: 'W jakiej kolejności liczymy wyrażenie z ułamkiem, nawiasem, potęgą i mnożeniem?', back: 'Od środka na zewnątrz: wnętrza nawiasów i pierwiastków → potęgi i pierwiastki → mnożenie i dzielenie → dodawanie i odejmowanie → na końcu kreska ułamkowa.' }
 ```
 
 ```reveal
 title: 'Zadanie: Rozplącz metodą cebuli'
-prompt: 'Oblicz wartość wyrażenia $2 \cdot (-3)^2 - 3^2 + \sqrt{100 - 36}$.'
+prompt: |
+  Oblicz wartość wyrażenia:
+
+  $$
+  2 \cdot (-3)^2 - 3^2 + \sqrt{100 - 36}
+  $$
 hint: 'Zwróć uwagę na różnicę między $(-3)^2$ a $-3^2$ oraz policz najpierw odejmowanie pod pierwiastkiem.'
-answer: 'Krok 1 (wnętrze pierwiastka): $100 - 36 = 64$. Krok 2 (potęgi i pierwiastek): $(-3)^2 = 9$, $3^2 = 9$ (minus stoi przed nią), $\sqrt{64} = 8$. Otrzymujemy $2 \cdot 9 - 9 + 8$. Krok 3 (mnożenie): $18 - 9 + 8$. Krok 4 (od lewej do prawej): $9 + 8 = 17$.'
+steps:
+  - label: 'Krok 1 – Wnętrze pierwiastka'
+    eq: '2 \cdot (-3)^2 - 3^2 + \sqrt{100 - 36}'
+    op: 'Obliczamy działanie pod znakiem pierwiastka'
+    why: 'Daszek pierwiastka działa jak ukryty nawias – najpierw musimy policzyć odejmowanie $100 - 36 = 64$.'
+  - eq: '2 \cdot (-3)^2 - 3^2 + \sqrt{64}'
+    op: 'Obliczamy potęgi i pierwiastek'
+    why: 'Z nawiasem mamy $(-3)^2 = 9$, bez nawiasu sama potęga to $3^2 = 9$ (minus stoi przed nią), a $\sqrt{64} = 8$.'
+  - label: 'Krok 2 – Potęgi i pierwiastek'
+    eq: '2 \cdot 9 - 9 + 8'
+    op: 'Wykonujemy mnożenie przed odejmowaniem i dodawaniem'
+    why: 'Mnożenie $2 \cdot 9 = 18$ ma wyższy priorytet niż dodawanie i odejmowanie.'
+  - label: 'Krok 3 – Mnożenie'
+    eq: '18 - 9 + 8'
+    op: 'Liczymy odejmowanie i dodawanie od lewej do prawej'
+    why: 'Najpierw wykonujemy $18 - 9 = 9$, a dopiero potem dodajemy $8$.'
+  - eq: '9 + 8'
+    op: 'Obliczamy sumę końcową'
+    why: 'Otrzymujemy ostateczną wartość wyrażenia.'
+  - eq: '17'
+result: 'Wartość wyrażenia wynosi $17$.'
 ```
 
 ## Sprawdź się
@@ -285,7 +339,7 @@ questions:
       - text: '$5$'
         correct: true
       - text: '$7$'
-        feedback: 'Nie wolno osobno znosić pierwiastka i kwadratów w dodawaniu! Najpierw liczymy środek: $3^2 + 4^2 = 9 + 16 = 25$, a potem $\sqrt{25} = 5$.'
+        feedback: 'Nie wolno osobno znosić pierwiastka i kwadratów w dodawaniu! Najpierw liczymy środek: $9 + 16 = 25$, a potem $\sqrt{25} = 5$.'
       - text: '$25$'
   - question: 'Ile wynosi $2 + 3 \cdot 2^3$?'
     options:

@@ -28,7 +28,13 @@ Zestawmy ze sobą dwa kluczowe wzory z nauki o prądzie elektrycznym:
 1. **Moc przesyłana** z elektrowni do miasta:
 
 $$
-P = U \cdot I \qquad \implies \qquad I = \frac{P}{U}
+P = U \cdot I
+$$
+
+Przekształcając ten wzór względem natężenia prądu $I$, otrzymujemy:
+
+$$
+I = \frac{P}{U}
 $$
 
 2. **Moc tracona na grzanie drutów** (prawo Joule'a–Lenza):
@@ -41,47 +47,50 @@ Spójrz uważnie na ten drugi wzór: **straty ciepła nie zależą wprost od nap
 
 ### Liczbowy eksperyment: dwa sposoby przesłania 1 MW mocy
 
-Załóżmy, że niewielka elektrownia przesyła do miasteczka moc $P = 1\text{ MW} = 1\,000\,000\text{ W}$ (tyle, ile pobiera około $500$ włączonych naraz czajników elektrycznych) linią przesyłową o całkowitym oporze przewodów $R = 2\ \Omega$. Porównajmy dwa warianty – w drugim podnosimy napięcie dokładnie **$100$ razy**:
+Załóżmy, że niewielka elektrownia przesyła do miasteczka moc $P = 1\text{ MW}$ ($1\,000\,000\text{ W}$, czyli tyle, ile pobiera około $500$ włączonych naraz czajników elektrycznych) linią przesyłową o całkowitym oporze przewodów $R = 2\ \Omega$. Porównajmy dwa warianty – w drugim podnosimy napięcie dokładnie **$100$ razy**:
 
-**Wariant A: niskie napięcie przesyłowe $U_{\text{A}} = 2\text{ kV} = 2\,000\text{ V}$**
+```derivation
+title: 'Porównanie strat przesyłowych dla napięcia 2 kV oraz 200 kV'
+intro: 'Przesyłamy tę samą moc $P = 1\,000\,000\text{ W}$ linią o oporze $R = 2\ \Omega$ w dwóch wariantach napięcia: $U_{\text{A}} = 2\,000\text{ V}$ oraz $U_{\text{B}} = 200\,000\text{ V}$.'
+steps:
+  - label: 'Wariant A (niskie napięcie 2 kV) – natężenie prądu'
+    eq: 'I_{\text{A}} = \frac{P}{U_{\text{A}}}'
+    op: 'Podstawiamy $P = 1\,000\,000\text{ W}$ oraz $U_{\text{A}} = 2\,000\text{ V}$'
+    why: 'Z definicji mocy elektrycznej $P = U \cdot I$ ($P$ od ang. *power*) obliczamy prąd $I$ (w amperach $\text{A}$), jaki musi popłynąć w linii przy niskim napięciu.'
+  - eq: 'I_{\text{A}} = \frac{1\,000\,000\text{ W}}{2\,000\text{ V}} = 500\text{ A}'
+    op: 'Obliczamy straty cieplne ze wzoru $P_{\text{strat,A}} = I_{\text{A}}^2 \cdot R$'
+    why: 'Prawo Joule''a–Lenza wiąże moc wydzielanego ciepła z oporem przewodów $R$ (od ang. *resistance*, w omach $\Omega$) oraz kwadratem natężenia prądu.'
+  - label: 'Wariant A – straty cieplne w przewodach'
+    eq: 'P_{\text{strat,A}} = (500\text{ A})^2 \cdot 2\ \Omega'
+    op: 'Podnosimy $500$ do kwadratu ($250\,000$) i mnożymy przez $2$'
+    why: 'Jednostka $\text{A}^2 \cdot \Omega$ daje dokładnie wat ($\text{W}$), czyli moc traconą na ogrzewanie powietrza.'
+  - eq: 'P_{\text{strat,A}} = 500\,000\text{ W} = 500\text{ kW}'
+    note: 'Katastrofa! Aż **$50\%$ całej wyprodukowanej mocy** ucieka w powietrze jako ciepło.'
+    op: 'Podnosimy napięcie $100$ razy (do $U_{\text{B}} = 200\,000\text{ V}$) i obliczamy nowy prąd'
+    why: 'Sprawdzamy wariant B dla dokładnie tej samej mocy $P = 1\text{ MW}$ i tych samych przewodów ($R = 2\ \Omega$).'
+  - label: 'Wariant B (wysokie napięcie 200 kV) – natężenie prądu'
+    eq: 'I_{\text{B}} = \frac{P}{U_{\text{B}}} = \frac{1\,000\,000\text{ W}}{200\,000\text{ V}}'
+    op: 'Skracamy zera i dzielimy $10$ przez $2$'
+    why: 'Sto razy wyższe napięcie pozwala przesłać tę samą moc przy sto razy mniejszym natężeniu prądu.'
+  - eq: 'I_{\text{B}} = 5\text{ A}'
+    op: 'Obliczamy straty cieplne dla nowego prądu $I_{\text{B}} = 5\text{ A}$'
+    why: 'Podstawiamy sto razy mniejsze natężenie do tego samego prawa $P_{\text{strat}} = I^2 \cdot R$.'
+  - label: 'Wariant B – straty cieplne w przewodach'
+    eq: 'P_{\text{strat,B}} = (5\text{ A})^2 \cdot 2\ \Omega'
+    op: 'Obliczamy $5^2 = 25$ i mnożymy przez opór $2\ \Omega$'
+    why: 'Kwadrat małego prądu daje wielokrotnie mniejszą stratę ciepła.'
+  - eq: 'P_{\text{strat,B}} = 50\text{ W}'
+    note: 'Zamiast $500\,000\text{ W}$ tracimy zaledwie **$50\text{ W}$** (tyle, ile pobiera jedna stara żarówka) – to tylko $0{,}005\%$ przesyłanej mocy!'
+    op: 'Porównujemy straty mocy w obu wariantach, obliczając ich iloraz'
+    why: 'Dzielenie $P_{\text{strat,A}}$ przez $P_{\text{strat,B}}$ pokazuje bezpośrednio skalę zysku z podniesienia napięcia.'
+  - label: 'Porównanie obu wariantów'
+    eq: '\frac{P_{\text{strat,A}}}{P_{\text{strat,B}}} = \frac{500\,000\text{ W}}{50\text{ W}} = 10\,000'
+result: 'Podniesienie napięcia **$100$ razy** zmniejszyło natężenie prądu $100$ razy, a straty ciepła spadły aż **$100^2 = 10\,000$ razy**!'
+```
 
-Najpierw obliczamy potrzebne natężenie prądu:
+A przy próbie przesłania $1\text{ MW}$ pod domowym napięciem $230\text{ V}$ potrzebny byłby prąd ponad $4300\text{ A}$ – na linii o oporze $2\ \Omega$ to wręcz fizycznie niemożliwe, a przewody błyskawicznie by się przegrzały i stopiły!
 
-$$
-I_{\text{A}} = \frac{P}{U_{\text{A}}} = \frac{1\,000\,000\text{ W}}{2\,000\text{ V}} = 500\text{ A}
-$$
-
-Teraz obliczamy straty cieplne w przewodach o oporze $R = 2\ \Omega$:
-
-$$
-P_{\text{strat,A}} = I_{\text{A}}^2 \cdot R = (500\text{ A})^2 \cdot 2\ \Omega = 250\,000 \cdot 2\text{ W} = 500\,000\text{ W} = 500\text{ kW}
-$$
-
-Katastrofa! **Aż połowa całej wyprodukowanej energii ($50\%$)** marnuje się po drodze na podgrzewanie powietrza i ptaków siedzących na drutach! (A przy próbie przesłania $1\text{ MW}$ pod domowym napięciem $230\text{ V}$ potrzebny byłby prąd ponad $4300\text{ A}$ – na linii o oporze $2\ \Omega$ to wręcz fizycznie niemożliwe, a przewody błyskawicznie by się przegrzały i stopiły!).
-
-**Wariant B: podnosimy napięcie $100$ razy, do $U_{\text{B}} = 200\text{ kV} = 200\,000\text{ V}$**
-
-Potrzebne natężenie prądu maleje dokładnie $100$ razy:
-
-$$
-I_{\text{B}} = \frac{P}{U_{\text{B}}} = \frac{1\,000\,000\text{ W}}{200\,000\text{ V}} = 5\text{ A}
-$$
-
-Straty cieplne w dokładnie tych samych drutach ($R = 2\ \Omega$) wynoszą teraz:
-
-$$
-P_{\text{strat,B}} = I_{\text{B}}^2 \cdot R = (5\text{ A})^2 \cdot 2\ \Omega = 25 \cdot 2\text{ W} = 50\text{ W}
-$$
-
-Szokujący rezultat! Zamiast marnować $500\,000\text{ W}$, tracimy zaledwie **$50\text{ W}$** (tyle, ile pobiera jedna stara żarówka) – to zaledwie $0{,}005\%$ przesyłanej mocy!
-
-Porównaj oba wyniki:
-
-$$
-\frac{P_{\text{strat,A}}}{P_{\text{strat,B}}} = \frac{500\,000\text{ W}}{50\text{ W}} = 10\,000
-$$
-
-**Podniesienie napięcia $100$ razy zmniejszyło prąd $100$ razy, a straty ciepła ($I^2 \cdot R$) spadły aż $100^2 = 10\,000$ razy!** W ogólności: jeśli podniesiesz napięcie $k$ razy przy tej samej przesyłanej mocy, straty w kablach maleją **$k^2$ razy**. Co więcej, skoro przez przewody płynie $100$ razy mniejszy prąd, druty mogą być znacznie cieńsze i lżejsze, co oszczędza tysiące ton metalu!
+W ogólności: jeśli podniesiesz napięcie $k$ razy przy tej samej przesyłanej mocy, straty w kablach maleją **$k^2$ razy**. Co więcej, skoro przez przewody płynie $100$ razy mniejszy prąd, druty mogą być znacznie cieńsze i lżejsze, co oszczędza tysiące ton metalu!
 
 ```callout
 kind: ciekawostka
@@ -151,7 +160,13 @@ Pokrojenie rdzenia na cienkie blaszki oddzielone warstwą izolacji (tzw. **rdze�
 Wyobraź sobie, że podłączasz akumulator samochodowy ($12\text{ V DC}$) do uzwojenia pierwotnego transformatora. Przez cewkę popłynie prąd stały, który wytworzy w rdzeniu **stałe, nieruchome pole magnetyczne**. A co mówi prawo indukcji Faradaya dla stałego strumienia ($\Delta \Phi = 0$)?
 
 $$
-U_2 = n_2 \cdot \frac{\Delta \Phi}{\Delta t} = n_2 \cdot \frac{0}{\Delta t} = 0\text{ V}
+U_2 = n_2 \cdot \frac{\Delta \Phi}{\Delta t}
+$$
+
+Ponieważ strumień magnetyczny w rdzeniu się nie zmienia ($\Delta \Phi = 0$), otrzymujemy:
+
+$$
+U_2 = n_2 \cdot \frac{0}{\Delta t} = 0\text{ V}
 $$
 
 Na uzwojeniu wtórnym napięcie pojawi się jedynie na ułamek sekundy w momencie stykania i odłączania przewodów akumulatora – a przez cały pozostały czas na wyjściu będzie **dokładnie zero woltów**! (Co gorsza, bez zmiennego pola nie powstaje w cewce pierwotnej przeciwdziałające napięcie samoindukcji, więc przez gruby drut pierwotny może popłynąć bardzo duży prąd i po prostu ją spalić!).
@@ -176,17 +191,27 @@ $$
 \frac{U_1}{U_2} = \frac{n_1}{n_2}
 $$
 
-A co z natężeniem prądu? Tu natychmiast wkracza **zasada zachowania energii**! Transformator NIE jest magicznym generatorem – nie potrafi stworzyć ani jednego dodatkowego wata mocy. Dla **transformatora idealnego** (czyli takiego, w którym pomijamy minimalne straty ciepła, $\eta = 100\%$) moc oddawana na uzwojeniu wtórnym musi być dokładnie równa mocy pobieranej przez uzwojenie pierwotne:
+A co z natężeniem prądu? Tu natychmiast wkracza **zasada zachowania energii**! Transformator NIE jest magicznym generatorem – nie potrafi stworzyć ani jednego dodatkowego wata mocy. Dla **transformatora idealnego** (czyli takiego, w którym pomijamy minimalne straty ciepła, $\eta = 100\%$) moc oddawana na uzwojeniu wtórnym musi być dokładnie równa mocy pobieranej przez uzwojenie pierwotne. Zobaczmy, jak wynika stąd związek między natężeniami prądu:
 
-$$
-P_1 = P_2 \qquad \implies \qquad U_1 \cdot I_1 = U_2 \cdot I_2
-$$
-
-Przekształćmy tę równość do postaci proporcji:
-
-$$
-\frac{I_2}{I_1} = \frac{U_1}{U_2} = \frac{n_1}{n_2}
-$$
+```derivation
+title: 'Wyprowadzenie zależności natężeń prądu w transformatorze idealnym'
+intro: 'Wyjdźmy z równości mocy po stronie pierwotnej ($P_1$) i wtórnej ($P_2$) oraz z równania przekładni.'
+steps:
+  - label: 'Krok 1 – Bilans mocy (zasada zachowania energii)'
+    eq: 'P_1 = P_2'
+    op: 'Zastępujemy moc iloczynem napięcia i natężenia ($P = U \cdot I$)'
+    why: 'Moc elektryczna $P$ (od ang. *power*, w watach $\text{W}$) jest równa iloczynowi napięcia skutecznego $U$ (w $\text{V}$) i natężenia prądu $I$ (w $\text{A}$).'
+  - eq: 'U_1 \cdot I_1 = U_2 \cdot I_2'
+    op: 'Dzielimy obie strony równania przez iloczyn $U_2 \cdot I_1$'
+    why: 'Chcemy zgrupować napięcia po jednej stronie, a natężenia po drugiej, aby porównać je z równaniem przekładni.'
+  - label: 'Krok 2 – Proporcja napięć i natężeń'
+    eq: '\frac{U_1}{U_2} = \frac{I_2}{I_1}'
+    op: 'Łączymy ten wynik z równaniem przekładni zwojowej $\frac{U_1}{U_2} = \frac{n_1}{n_2}$'
+    why: 'Stosunek liczby zwojów określa bezpośrednio stosunek napięć, a jednocześnie odwrotny stosunek natężeń prądu.'
+  - label: 'Krok 3 – Pełna zależność dla transformatora idealnego'
+    eq: '\frac{I_2}{I_1} = \frac{U_1}{U_2} = \frac{n_1}{n_2}'
+result: 'W transformatorze idealnym natężenie prądu zmienia się **odwrotnie** niż napięcie: ile razy napięcie rośnie, tyle razy natężenie maleje.'
+```
 
 ```callout
 kind: definicja
@@ -228,35 +253,39 @@ a) liczbę zwojów uzwojenia wtórnego $n_2$,
 b) moc elektryczną $P_2$ pobieraną przez dzwonek,
 c) natężenie prądu $I_1$ płynącego w uzwojeniu pierwotnym (pobieranego z sieci).
 
-**Rozwiązanie:**
-
-1. **Liczba zwojów wtórnych $n_2$:** obliczmy najpierw, ile razy transformator obniża napięcie:
-
-$$
-\frac{U_1}{U_2} = \frac{230\text{ V}}{11{,}5\text{ V}} = 20
-$$
-
-Z równania przekładni $\frac{U_1}{U_2} = \frac{n_1}{n_2}$ wynika, że uzwojenie wtórne musi mieć dokładnie $20$ razy mniej zwojów niż pierwotne:
-
-$$
-n_2 = \frac{n_1}{20} = \frac{1600}{20} = 80\text{ zwojów}
-$$
-
-2. **Moc dzwonka $P_2$:**
-
-$$
-P_2 = U_2 \cdot I_2 = 11{,}5\text{ V} \cdot 0{,}8\text{ A} = 9{,}2\text{ W}
-$$
-
-3. **Natężenie prądu pierwotnego $I_1$:** skoro transformator jest idealny ($U_1 \cdot I_1 = U_2 \cdot I_2$), napięcie zmalało $20$ razy, więc prąd wtórny jest $20$ razy większy niż pierwotny (czyli prąd pierwotny jest $20$ razy mniejszy):
-
-$$
-I_1 = \frac{I_2}{20} = \frac{0{,}8\text{ A}}{20} = 0{,}04\text{ A} = 40\text{ mA}
-$$
-
-Sprawdźmy bilans mocy po stronie pierwotnej: $P_1 = U_1 \cdot I_1 = 230\text{ V} \cdot 0{,}04\text{ A} = 9{,}2\text{ W} = P_2$. Rachunek zgadza się co do joty!
-
-**Odpowiedź:** $n_2 = 80$ zwojów, $P_2 = 9{,}2\text{ W}$, $I_1 = 0{,}04\text{ A}$ ($40\text{ mA}$).
+```derivation
+title: 'Przykład – Obliczenia dla transformatora dzwonkowego'
+intro: 'Dane: $U_1 = 230\text{ V}$, $U_2 = 11{,}5\text{ V}$, $n_1 = 1600$, $I_2 = 0{,}8\text{ A}$ (transformator idealny).'
+steps:
+  - label: 'Krok 1 – (a) Przekładnia napięciowa'
+    eq: '\frac{U_1}{U_2} = \frac{230\text{ V}}{11{,}5\text{ V}}'
+    op: 'Dzielimy $230$ przez $11{,}5$, aby sprawdzić, ile razy transformator obniża napięcie'
+    why: 'Stosunek napięć $U_1 / U_2$ jest bezwymiarowy (wolty się skracają) i wyznacza przekładnię zwojową transformatora.'
+  - eq: '\frac{U_1}{U_2} = 20'
+    op: 'Z równania przekładni $\frac{U_1}{U_2} = \frac{n_1}{n_2}$ wyznaczamy liczbę zwojów wtórnych $n_2$'
+    why: 'Skoro napięcie maleje $20$ razy, uzwojenie wtórne musi mieć dokładnie $20$ razy mniej zwojów niż pierwotne.'
+  - eq: 'n_2 = \frac{n_1}{20} = \frac{1600}{20}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Otrzymujemy całkowitą liczbę pętli drutu na uzwojeniu wtórnym.'
+  - eq: 'n_2 = 80\text{ zwojów}'
+    op: 'Przechodzimy do podpunktu (b) i obliczamy moc dzwonka ze wzoru $P_2 = U_2 \cdot I_2$'
+    why: 'Moc elektryczna $P$ (*power*, w watach $\text{W}$) to iloczyn napięcia i natężenia po tej samej (wtórnej) stronie transformatora.'
+  - label: 'Krok 2 – (b) Moc elektryczna dzwonka'
+    eq: 'P_2 = 11{,}5\text{ V} \cdot 0{,}8\text{ A} = 9{,}2\text{ W}'
+    op: 'W podpunkcie (c) wyznaczamy prąd pierwotny $I_1$ z bilansu mocy ($U_1 \cdot I_1 = U_2 \cdot I_2$)'
+    why: 'Skoro napięcie zmalało $20$ razy, natężenie prądu wtórnego jest $20$ razy większe niż pierwotnego – więc prąd pierwotny $I_1$ jest $20$ razy mniejszy od $I_2$.'
+  - label: 'Krok 3 – (c) Natężenie prądu w uzwojeniu pierwotnym'
+    eq: 'I_1 = \frac{I_2}{20} = \frac{0{,}8\text{ A}}{20}'
+    op: 'Dzielimy $0{,}8\text{ A}$ przez $20$ i przeliczamy wynik na miliampery'
+    why: 'Zamiana na miliampery ($1\text{ A} = 1000\text{ mA}$) pozwala łatwo ocenić, jak niewielki prąd pobiera dzwonek z sieci domowej.'
+  - eq: 'I_1 = 0{,}04\text{ A} = 40\text{ mA}'
+    op: 'Sprawdzamy poprawność obliczeń przez bilans mocy po stronie pierwotnej'
+    why: 'W transformatorze idealnym moc wejściowa $P_1 = U_1 \cdot I_1$ musi być dokładnie równa mocy wyjściowej $P_2$.'
+  - label: 'Krok 4 – Sprawdzenie bilansu mocy'
+    eq: 'P_1 = 230\text{ V} \cdot 0{,}04\text{ A} = 9{,}2\text{ W}'
+    note: 'Otrzymaliśmy $P_1 = P_2 = 9{,}2\text{ W}$ – rachunek zgadza się co do joty!'
+result: 'Szukane wartości wynoszą: **$n_2 = 80$ zwojów**, **$P_2 = 9{,}2\text{ W}$** oraz **$I_1 = 0{,}04\text{ A}$ ($40\text{ mA}$)**.'
+```
 
 ## Zadania do samodzielnego sprawdzenia
 
@@ -264,14 +293,59 @@ Sprawdźmy bilans mocy po stronie pierwotnej: $P_1 = U_1 \cdot I_1 = 230\text{ V
 title: 'Zadanie 1: Transformator w spawarce elektrycznej'
 prompt: 'Transformator w spawarce ma na uzwojeniu pierwotnym (podłączonym do sieci $U_1 = 230\text{ V}$) $n_1 = 920$ zwojów, a na uzwojeniu wtórnym $n_2 = 184$ zwoje. Podczas spawania spawarka pobiera z sieci prąd o natężeniu $I_1 = 16\text{ A}$. Przyjmując, że transformator jest idealny, oblicz napięcie wtórne $U_2$ oraz natężenie prądu spawania $I_2$.'
 hint: 'Oblicz najpierw stosunek zwojów $\frac{n_1}{n_2}$. Tyle samo razy zmaleje napięcie i tyle samo razy wzrośnie natężenie prądu!'
-answer: 'Stosunek zwojów wynosi $\frac{n_1}{n_2} = \frac{920}{184} = 5$. Transformator obniża więc napięcie pięciokrotnie: $U_2 = \frac{230\text{ V}}{5} = 46\text{ V}$. Z bilansu mocy idealnego transformatora ($U_1 I_1 = U_2 I_2$) natężenie prądu rośnie pięciokrotnie: $I_2 = 5 \cdot 16\text{ A} = 80\text{ A}$. Sprawdzenie mocy: $P_1 = 230\text{ V} \cdot 16\text{ A} = 3680\text{ W}$ oraz $P_2 = 46\text{ V} \cdot 80\text{ A} = 3680\text{ W}$.'
+steps:
+  - label: 'Krok 1 – Przekładnia zwojowa'
+    eq: 'k = \frac{n_1}{n_2} = \frac{920}{184}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Stosunek liczby zwojów $k$ (*turns ratio*) mówi, ile razy transformator obniża napięcie (ponieważ $n_2 < n_1$).'
+  - eq: 'k = 5'
+    op: 'Z równania przekładni $\frac{U_1}{U_2} = 5$ wyznaczamy napięcie wtórne $U_2$'
+    why: 'Transformator obniżający zmniejsza napięcie pięciokrotnie względem napięcia sieciowego $U_1 = 230\text{ V}$.'
+  - label: 'Krok 2 – Napięcie wtórne'
+    eq: 'U_2 = \frac{U_1}{5} = \frac{230\text{ V}}{5}'
+    op: 'Obliczamy iloraz'
+    why: 'Otrzymujemy bezpieczne, niższe napięcie robocze spawarki (w woltach $\text{V}$).'
+  - eq: 'U_2 = 46\text{ V}'
+    op: 'Z bilansu mocy $U_1 \cdot I_1 = U_2 \cdot I_2$ wyznaczamy natężenie prądu spawania $I_2$'
+    why: 'Transformator nie tworzy energii – skoro obniża napięcie $5$ razy, musi jednocześnie $5$ razy zwiększyć natężenie prądu.'
+  - label: 'Krok 3 – Natężenie prądu spawania'
+    eq: 'I_2 = 5 \cdot I_1 = 5 \cdot 16\text{ A}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Uzyskujemy duży prąd (w amperach $\text{A}$), zdolny do szybkiego topienia elektrody i stali.'
+  - eq: 'I_2 = 80\text{ A}'
+    op: 'Sprawdzamy bilans mocy po obu stronach transformatora'
+    why: 'Porównanie $P_1 = U_1 \cdot I_1$ oraz $P_2 = U_2 \cdot I_2$ pozwala błyskawicznie wykryć ewentualną pomyłkę rachunkową.'
+  - label: 'Krok 4 – Sprawdzenie mocy'
+    eq: 'P_1 = 230\text{ V} \cdot 16\text{ A} = 3680\text{ W}'
+    op: 'Obliczamy moc po stronie wtórnej'
+    why: 'W idealnym transformatorze oba wyniki muszą być identyczne.'
+  - eq: 'P_2 = 46\text{ V} \cdot 80\text{ A} = 3680\text{ W}'
+result: 'Napięcie wtórne wynosi **$U_2 = 46\text{ V}$**, a natężenie prądu spawania **$I_2 = 80\text{ A}$** (przy zachowaniu stałej mocy $3680\text{ W}$).'
 ```
 
 ```reveal
 title: 'Zadanie 2: Modernizacja linii ze 110 kV na 220 kV'
 prompt: 'Energetycy modernizują linię przesyłową o oporze $R$: podnoszą jej napięcie ze $110\text{ kV}$ do $220\text{ kV}$, przesyłając dokładnie tę samą moc $P$ co wcześniej. Ile razy zmniejszą się straty cieplne w przewodach tej linii?'
 hint: 'Sprawdź najpierw ze wzoru $P = U \cdot I$, jak zmieni się natężenie prądu $I$, a potem podstaw nowe natężenie do wzoru na moc strat $P_{\text{strat}} = I^2 \cdot R$.'
-answer: 'Napięcie wzrosło dwukrotnie ($\frac{220\text{ kV}}{110\text{ kV}} = 2$). Aby przy dwukrotnie wyższym napięciu przesyłać tę samą moc $P = U \cdot I$, natężenie prądu musi zmaleć **dwukrotnie** ($I_2 = \frac{I_1}{2}$). Ponieważ moc strat jest proporcjonalna do kwadratu natężenia ($P_{\text{strat}} = I^2 \cdot R$), straty ciepła spadają $2^2 = 4$ razy (czterokrotnie)!'
+steps:
+  - label: 'Krok 1 – Krotność wzrostu napięcia'
+    eq: '\frac{U_2}{U_1} = \frac{220\text{ kV}}{110\text{ kV}} = 2'
+    note: 'Stąd $U_2 = 2 U_1$.'
+    op: 'Porównujemy przesyłaną moc przed modernizacją i po niej: $U_1 \cdot I_1 = U_2 \cdot I_2$'
+    why: 'Linia przesyła tę samą moc $P = U \cdot I$ ($P$ od ang. *power*), więc wzrost napięcia musi zostać skompensowany spadkiem natężenia prądu.'
+  - label: 'Krok 2 – Zmiana natężenia prądu w linii'
+    eq: 'U_1 \cdot I_1 = 2 U_1 \cdot I_2'
+    op: 'Dzielimy obie strony równania przez $2 U_1$'
+    why: 'Skracamy niezerowe napięcie $U_1$ i wyznaczamy nowe natężenie $I_2$ w zależności od pierwotnego $I_1$.'
+  - eq: 'I_2 = \frac{I_1}{2}'
+    op: 'Podstawiamy $I_2 = \frac{I_1}{2}$ do wzoru na moc strat cieplnych $P_{\text{strat}} = I^2 \cdot R$'
+    why: 'Opór przewodów $R$ (*resistance*) nie zmienił się, ale straty ciepła zależą od **kwadratu** natężenia prądu.'
+  - label: 'Krok 3 – Nowa moc strat w przewodach'
+    eq: 'P_{\text{strat},2} = I_2^2 \cdot R = \left(\frac{I_1}{2}\right)^2 \cdot R'
+    op: 'Podnosimy ułamek do kwadratu'
+    why: 'Kwadrat mianownika wynosi $2^2 = 4$, więc przed wyrażeniem $I_1^2 \cdot R$ pojawia się czynnik $\frac{1}{4}$.'
+  - eq: 'P_{\text{strat},2} = \frac{1}{4} I_1^2 \cdot R = \frac{1}{4} P_{\text{strat},1}'
+result: 'Dwukrotne podniesienie napięcia zmniejsza natężenie prądu dwukrotnie, dzięki czemu straty cieplne w przewodach maleją **$2^2 = 4$ razy (czterokrotnie)**!'
 ```
 
 ## Sprawdź się
@@ -319,7 +393,7 @@ questions:
 
 ## Podsumowanie
 
-- **Dlaczego przesyłamy prąd pod ogromnym napięciem ($110\text{–}400\text{ kV}$)?** Ponieważ przy tej samej przesyłanej mocy $P = U \cdot I$ podniesienie napięcia $k$ razy zmniejsza prąd $k$ razy, a straty cieplne w przewodach ($P_{\text{strat}} = I^2 \cdot R$) spadają aż **$k^2$ razy** (np. $100$ razy wyższe napięcie = $10\,000$ razy mniejsze straty!).
+- **Dlaczego przesyłamy prąd pod ogromnym napięciem ($110\text{–}400\text{ kV}$)?** Ponieważ przy tej samej przesyłanej mocy $P = U \cdot I$ podniesienie napięcia $k$ razy zmniejsza prąd $k$ razy, a straty cieplne w przewodach ($P_{\text{strat}} = I^2 \cdot R$) spadają aż **$k^2$ razy** (np. $100$ razy wyższe napięcie oznacza $10\,000$ razy mniejsze straty!).
 - **Transformator** przekształca napięcie prądu przemiennego bez żadnych ruchomych części dzięki zjawisku indukcji elektromagnetycznej: zmienny prąd w uzwojeniu pierwotnym wytwarza w rdzeniu zmienny strumień magnetyczny, który indukuje napięcie w uzwojeniu wtórnym.
 - **Rdzeń ferromagnetyczny** składa się z cienkich, izolowanych blaszek, żeby przeciąć drogi **prądów wirowych** (*eddy currents*) i zmniejszyć straty ciepła (dzięki temu transformatory osiągają sprawność $98\text{–}99\%$).
 - **Transformator nie działa na prąd stały (DC)**, ponieważ stały prąd tworzy stałe pole magnetyczne ($\Delta \Phi = 0$), więc w uzwojeniu wtórnym nie indukuje się żadne napięcie.

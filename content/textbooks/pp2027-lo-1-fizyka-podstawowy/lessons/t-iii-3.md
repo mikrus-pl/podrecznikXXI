@@ -27,7 +27,15 @@ title: Ciepło właściwe
 text: |
   **Ciepło właściwe** $c$ danej substancji określa, ile ciepła trzeba dostarczyć $1\ \text{kg}$ tej substancji, aby podnieść jej temperaturę o $1\ \text{K}$ (czyli o $1\ ^\circ\text{C}$):
 
-  $$Q = m \cdot c \cdot \Delta T \qquad \Longleftrightarrow \qquad c = \frac{Q}{m \cdot \Delta T}$$
+  $$
+  Q = m \cdot c \cdot \Delta T
+  $$
+
+  Po przekształceniu względem ciepła właściwego $c$:
+
+  $$
+  c = \frac{Q}{m \cdot \Delta T}
+  $$
 
   Jednostką ciepła właściwego w układzie SI jest $\frac{\text{J}}{\text{kg}\cdot\text{K}}$ (równoważnie $\frac{\text{J}}{\text{kg}\cdot{^\circ\text{C}}}$).
 ```
@@ -72,14 +80,28 @@ title: Zawsze odejmuj niższą temperaturę od wyższej!
 text: 'W bilansie cieplnym obie wartości ciepła zapisujemy jako liczby dodatnie: dla ciała stygnącego bierzemy $\Delta T_{\text{odd}} = t_1 - t_k$, a dla ogrzewającego się $\Delta T_{\text{pob}} = t_k - t_2$. Dzięki temu unikniesz pomyłek ze znakami minus.'
 ```
 
-**Przykład liczbowy**: Do $0{,}2\ \text{kg}$ wody o temperaturze $t_2 = 20\ ^\circ\text{C}$ wrzucono metalową śrubę o masie $m_{\text{met}} = 0{,}2\ \text{kg}$ rozgrzaną do $t_1 = 90\ ^\circ\text{C}$. Temperatura wyrównała się na $t_k = 26{,}8\ ^\circ\text{C}$. Sprawdźmy, z jakiego metalu zrobiono śrubę:
-
-- Ciepło pobrane przez wodę: $Q_{\text{pob}} = 0{,}2\ \text{kg} \cdot 4200\ \frac{\text{J}}{\text{kg}\cdot\text{K}} \cdot (26{,}8 - 20)\ \text{K} = 840 \cdot 6{,}8 = 5712\ \text{J}$.
-- Tyle samo ciepła oddał metal, stygnąc o $90 - 26{,}8 = 63{,}2\ \text{K}$, więc:
-$$
-c_{\text{met}} = \frac{5712\ \text{J}}{0{,}2\ \text{kg} \cdot 63{,}2\ \text{K}} \approx 452\ \frac{\text{J}}{\text{kg}\cdot\text{K}}
-$$
-Spoglądamy do tabeli: wynik idealnie pasuje do **stali / żelaza** ($450\ \text{J/(kg}\cdot\text{K)}$)!
+```derivation
+title: 'Przykład – Wyznaczenie ciepła właściwego metalowej śruby'
+intro: 'Do $m_w = 0{,}2\ \text{kg}$ wody o temperaturze $t_2 = 20\ ^\circ\text{C}$ ($c_w = 4200\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$) wrzucono metalową śrubę o masie $m_{\text{met}} = 0{,}2\ \text{kg}$ rozgrzaną do $t_1 = 90\ ^\circ\text{C}$. Temperatura wyrównała się na $t_k = 26{,}8\ ^\circ\text{C}$.'
+steps:
+  - label: 'Krok 1 – Ciepło pobrane przez wodę'
+    text: 'Woda ogrzała się z $20\ ^\circ\text{C}$ do $26{,}8\ ^\circ\text{C}$, czyli o $\Delta T_w = 6{,}8\ \text{K}$:'
+    eq: 'Q_{\text{pob}} = m_w \cdot c_w \cdot (t_k - t_2)'
+    op: 'Podstawiamy dane liczbowe dla wody'
+    why: 'Symbol $Q$ (od ang. *quantity of heat*) oznacza przekazaną energię cieplną, a $c$ (od ang. *specific heat capacity*) to ciepło właściwe. Przyrost temperatury w kelwinach i w stopniach Celsjusza jest liczbowo identyczny.'
+  - eq: 'Q_{\text{pob}} = 0{,}2\ \text{kg} \cdot 4200\ \frac{\text{J}}{\text{kg}\cdot\text{K}} \cdot 6{,}8\ \text{K}'
+    op: 'Obliczamy iloczyn ($0{,}2 \cdot 4200 = 840$, następnie $840 \cdot 6{,}8$)'
+    why: 'Kilogramy i kelwiny skracają się, więc wynik otrzymujemy bezpośrednio w dżulach ($\text{J}$).'
+  - eq: 'Q_{\text{pob}} = 5712\ \text{J}'
+    op: 'Z bilansu cieplnego $Q_{\text{odd}} = Q_{\text{pob}}$ wyznaczamy ciepło właściwe metalu $c_{\text{met}}$'
+    why: 'W izolowanym kalorymetrze dokładnie tyle samo ciepła oddała metalowa śruba, stygnąc z $90\ ^\circ\text{C}$ do $26{,}8\ ^\circ\text{C}$ (spadek o $\Delta T_{\text{met}} = 63{,}2\ \text{K}$).'
+  - label: 'Krok 2 – Ciepło właściwe metalu'
+    eq: 'c_{\text{met}} = \frac{Q_{\text{odd}}}{m_{\text{met}} \cdot (t_1 - t_k)}'
+    op: 'Podstawiamy $Q_{\text{odd}} = 5712\ \text{J}$, $m_{\text{met}} = 0{,}2\ \text{kg}$ i $\Delta T_{\text{met}} = 63{,}2\ \text{K}$'
+    why: 'Dzielimy oddane ciepło przez masę próbki i jej zmianę temperatury, aby otrzymać energię przypadającą na $1\ \text{kg}$ i $1\ \text{K}$.'
+  - eq: 'c_{\text{met}} = \frac{5712\ \text{J}}{0{,}2\ \text{kg} \cdot 63{,}2\ \text{K}} \approx 452\ \frac{\text{J}}{\text{kg}\cdot\text{K}}'
+result: 'Spoglądamy do tabeli: wynik ok. $452\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$ idealnie pasuje do **stali / żelaza** ($450\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$)!'
+```
 
 ## Przemiany stanów skupienia i zagadka „zastygłego” termometru
 
@@ -171,13 +193,21 @@ Pamiętasz z poprzedniej lekcji, że temperatura mierzy wyłącznie średnią **
 kind: definicja
 title: Ciepło topnienia i ciepło parowania
 text: |
-  Ilość ciepła potrzebna do stopienia (w temperaturze topnienia) lub odparowania (w temperaturze wrzenia) substancji o masie $m$ wynosi:
+  Ilość ciepła potrzebna do stopienia (w temperaturze topnienia) substancji o masie $m$ wynosi:
 
-  $$Q = m \cdot L_t \qquad \text{oraz} \qquad Q = m \cdot L_p$$
+  $$
+  Q = m \cdot L_t
+  $$
+
+  Ilość ciepła potrzebna do odparowania (w temperaturze wrzenia) substancji o masie $m$ wynosi:
+
+  $$
+  Q = m \cdot L_p
+  $$
 
   Dla wody pod normalnym ciśnieniem:
-  - **ciepło topnienia lodu**: $L_t \approx 334\ 000\ \frac{\text{J}}{\text{kg}} = 334\ \text{kJ/kg}$,
-  - **ciepło parowania wody (w $100\ ^\circ\text{C}$)**: $L_p \approx 2\ 260\ 000\ \frac{\text{J}}{\text{kg}} = 2260\ \text{kJ/kg}$.
+  - **ciepło topnienia lodu**: $L_t \approx 334\,000\ \frac{\text{J}}{\text{kg}}$ (czyli $334\ \text{kJ/kg}$),
+  - **ciepło parowania wody (w $100\ ^\circ\text{C}$)**: $L_p \approx 2\,260\,000\ \frac{\text{J}}{\text{kg}}$ (czyli $2260\ \text{kJ/kg}$).
 
   Podczas krzepnięcia i skraplania substancja **oddaje** otoczeniu dokładnie takie same ilości energii!
 ```
@@ -211,21 +241,78 @@ items:
 title: 'Zadanie 1: Zagotowanie wody na herbatę'
 prompt: 'W czajniku elektrycznym o mocy $P = 2000\ \text{W}$ znajduje się $m = 1\ \text{kg}$ wody o temperaturze początkowej $t_1 = 20\ ^\circ\text{C}$ ($c_w = 4200\ \text{J/(kg}\cdot\text{K)}$). a) Ile ciepła trzeba dostarczyć wodzie, aby doprowadzić ją do wrzenia ($100\ ^\circ\text{C}$)? b) Ile czasu to zajmie, jeśli pominiemy straty ciepła do otoczenia?'
 hint: 'Oblicz $Q = m \cdot c_w \cdot \Delta T$, a następnie wyznacz czas z relacji $t = \frac{Q}{P}$.'
-answer: 'a) Przyrost temperatury: $\Delta T = 100 - 20 = 80\ \text{K}$. Potrzebne ciepło: $Q = 1\ \text{kg} \cdot 4200\ \frac{\text{J}}{\text{kg}\cdot\text{K}} \cdot 80\ \text{K} = 336\ 000\ \text{J} = 336\ \text{kJ}$. b) Czas grzania: $t = \frac{336\ 000\ \text{J}}{2000\ \text{W}} = 168\ \text{s} = 2\ \text{min}\ 48\ \text{s}$. (W praktyce czajnik potrzebuje nieco ponad 3 minuty, bo nagrzewa też obudowę i traci część ciepła do powietrza).'
+steps:
+  - label: 'Część a) – Przyrost temperatury i potrzebne ciepło'
+    text: 'Obliczamy przyrost temperatury wody od $20\ ^\circ\text{C}$ do $100\ ^\circ\text{C}$:'
+    eq: '\Delta T = 100\ ^\circ\text{C} - 20\ ^\circ\text{C} = 80\ \text{K}'
+    op: 'Podstawiamy dane do wzoru $Q = m \cdot c_w \cdot \Delta T$'
+    why: 'Różnica temperatur w stopniach Celsjusza i w kelwinach ma tę samą wartość liczbową ($\Delta T = \Delta t$). Symbol $Q$ (od ang. *quantity of heat*) oznacza ciepło, a $c_w$ to ciepło właściwe wody.'
+  - eq: 'Q = 1\ \text{kg} \cdot 4200\ \frac{\text{J}}{\text{kg}\cdot\text{K}} \cdot 80\ \text{K}'
+    op: 'Obliczamy iloczyn'
+    why: 'Kilogramy i kelwiny się skracają, dając energię cieplną w dżulach ($\text{J}$).'
+  - eq: 'Q = 336\,000\ \text{J}'
+    note: 'W kilodżulach to $Q = 336\ \text{kJ}$.'
+    op: 'W części b) wyznaczamy czas grzania ze związku mocy z energią ($P = \frac{Q}{t}$)'
+    why: 'Moc $P$ (od ang. *power*) oznacza liczbę dżuli przekazywanych w każdej sekundzie ($1\ \text{W} = 1\ \text{J/s}$), więc czas wynosi $t = \frac{Q}{P}$.'
+  - label: 'Część b) – Czas zagotowania wody'
+    eq: 't = \frac{336\,000\ \text{J}}{2000\ \text{W}}'
+    op: 'Wykonujemy dzielenie i przeliczamy sekundy na minuty'
+    why: 'Dżule podzielone przez waty ($\text{J/s}$) dają sekundy ($\text{s}$), a $1\ \text{min} = 60\ \text{s}$.'
+  - eq: 't = 168\ \text{s}'
+    note: 'Czyli $2\ \text{min}\ 48\ \text{s}$ (ponieważ $2 \cdot 60\ \text{s} + 48\ \text{s} = 168\ \text{s}$).'
+result: 'a) Wodzie trzeba dostarczyć $336\ \text{kJ}$ ciepła. b) Bez strat ciepła potrwa to $168\ \text{s}$, czyli $2\ \text{min}\ 48\ \text{s}$ (w praktyce nieco ponad $3$ minuty, bo nagrzewa się też obudowa i część ciepła ucieka do powietrza).'
 ```
 
 ```reveal
 title: 'Zadanie 2: Bilans cieplny – mieszanie zimnej i gorącej wody'
 prompt: 'Do termosu wlano $0{,}3\ \text{kg}$ gorącej wody o temperaturze $80\ ^\circ\text{C}$ i dolano $0{,}2\ \text{kg}$ zimnej wody o temperaturze $20\ ^\circ\text{C}$. Zakładając brak strat ciepła, oblicz końcową temperaturę mieszaniny $t_k$.'
 hint: 'Zapisz bilans cieplny $m_1 c_w (t_1 - t_k) = m_2 c_w (t_k - t_2)$. Zauważ, że $c_w$ występuje po obu stronach i skraca się!'
-answer: 'Po skróceniu $c_w$ dostajemy: $0{,}3 \cdot (80 - t_k) = 0{,}2 \cdot (t_k - 20)$. Wymnażamy nawiasy: $24 - 0{,}3 t_k = 0{,}2 t_k - 4$. Przenosimy wyrazy z $t_k$ na jedną stronę: $28 = 0{,}5 t_k$, stąd **$t_k = 56\ ^\circ\text{C}$**. (Wynik jest bliżej $80\ ^\circ\text{C}$ niż $20\ ^\circ\text{C}$, bo gorącej wody było więcej – świetny test intuicji!).'
+steps:
+  - label: 'Krok 1 – Zapisanie bilansu cieplnego'
+    text: 'Ciepło oddane przez wodę gorącą równa się ciepłu pobranemu przez wodę zimną:'
+    eq: 'm_1 \cdot c_w \cdot (t_1 - t_k) = m_2 \cdot c_w \cdot (t_k - t_2)'
+    op: 'Dzielimy obie strony równania przez ciepło właściwe wody $c_w$'
+    why: 'Obie porcje to ta sama substancja (woda), więc niezerowy czynnik $c_w$ występuje po obu stronach i skraca się. W obu nawiasach odejmujemy temperaturę niższą od wyższej, by uniknąć pomyłek ze znakami.'
+  - eq: 'm_1 (t_1 - t_k) = m_2 (t_k - t_2)'
+    op: 'Podstawiamy masy ($m_1 = 0{,}3\ \text{kg}$, $m_2 = 0{,}2\ \text{kg}$) oraz temperatury ($80\ ^\circ\text{C}$ i $20\ ^\circ\text{C}$)'
+    why: 'Jednostka masy ($\text{kg}$) stoi po obu stronach równania, więc się skraca, a szukaną temperaturę $t_k$ otrzymamy w stopniach Celsjusza.'
+  - label: 'Krok 2 – Rozwiązanie równania względem $t_k$'
+    eq: '0{,}3 \cdot (80 - t_k) = 0{,}2 \cdot (t_k - 20)'
+    op: 'Wymnażamy oba nawiasy'
+    why: 'Rozwijamy iloczyny, aby uwolnić niewiadomą $t_k$ z nawiasów.'
+  - eq: '24 - 0{,}3\,t_k = 0{,}2\,t_k - 4'
+    op: 'Dodajemy obustronnie $0{,}3\,t_k$ oraz $4$'
+    why: 'Przenosimy wszystkie wyrazy z $t_k$ na prawą stronę ($0{,}2\,t_k + 0{,}3\,t_k = 0{,}5\,t_k$), a liczby na lewą ($24 + 4 = 28$).'
+  - eq: '28 = 0{,}5\,t_k'
+    op: 'Dzielimy obie strony przez $0{,}5$ (czyli mnożymy przez $2$)'
+    why: 'Wyznaczamy szukaną temperaturę końcową $t_k$.'
+  - eq: 't_k = 56\ ^\circ\text{C}'
+result: 'Końcowa temperatura mieszaniny wynosi **$56\ ^\circ\text{C}$** (wynik leży bliżej $80\ ^\circ\text{C}$ niż $20\ ^\circ\text{C}$, bo gorącej wody było więcej – świetny test intuicji!).'
 ```
 
 ```reveal
 title: 'Zadanie 3: Ile energii pochłania topnienie lodu w napoju?'
 prompt: 'Oblicz całkowitą ilość ciepła potrzebną do stopienia $m = 0{,}5\ \text{kg}$ lodu o temperaturze $0\ ^\circ\text{C}$ ($L_t = 334\ \text{kJ/kg}$) i ogrzania powstałej z niego wody do $20\ ^\circ\text{C}$ ($c_w = 4{,}2\ \text{kJ/(kg}\cdot\text{K)}$).'
 hint: 'Zadanie składa się z dwóch etapów: $Q_1 = m \cdot L_t$ (topnienie bez zmiany temperatury) oraz $Q_2 = m \cdot c_w \cdot \Delta T$ (ogrzewanie wody).'
-answer: 'Etap 1 (topnienie): $Q_1 = 0{,}5\ \text{kg} \cdot 334\ \text{kJ/kg} = 167\ \text{kJ}$. Etap 2 (ogrzewanie wody o $20\ \text{K}$): $Q_2 = 0{,}5\ \text{kg} \cdot 4{,}2\ \text{kJ/(kg}\cdot\text{K)} \cdot 20\ \text{K} = 42\ \text{kJ}$. Razem: $Q = 167\ \text{kJ} + 42\ \text{kJ} = 209\ \text{kJ}$. Zauważ, że samo topnienie lodu pochłania aż czterokrotnie więcej ciepła niż późniejsze ogrzanie zimnej wody o $20\ ^\circ\text{C}$ – właśnie dlatego kostki lodu tak świetnie chłodzą napoje!'
+steps:
+  - label: 'Etap 1 – Topnienie lodu w temperaturze $0\ ^\circ\text{C}$'
+    text: 'Korzystamy ze wzoru na ciepło topnienia $Q_1 = m \cdot L_t$:'
+    eq: 'Q_1 = 0{,}5\ \text{kg} \cdot 334\ \text{kJ/kg}'
+    op: 'Obliczamy ciepło topnienia $Q_1$'
+    why: 'Podczas topnienia temperatura pozostaje stała ($0\ ^\circ\text{C}$), a dostarczona energia $Q_1$ rozbija sieć krystaliczną lodu ($L_t$ od ang. *latent heat* – ciepło utajone). Kilogramy się skracają i wynik wychodzi w $\text{kJ}$.'
+  - eq: 'Q_1 = 167\ \text{kJ}'
+    op: 'Obliczamy ciepło $Q_2$ potrzebne na ogrzanie powstałej wody od $0\ ^\circ\text{C}$ do $20\ ^\circ\text{C}$'
+    why: 'Po całkowitym stopieniu lodu mamy $0{,}5\ \text{kg}$ ciekłej wody o temperaturze $0\ ^\circ\text{C}$, którą ogrzewamy o $\Delta T = 20\ \text{K}$ według wzoru $Q_2 = m \cdot c_w \cdot \Delta T$.'
+  - label: 'Etap 2 – Ogrzewanie powstałej wody'
+    eq: 'Q_2 = 0{,}5\ \text{kg} \cdot 4{,}2\ \frac{\text{kJ}}{\text{kg}\cdot\text{K}} \cdot 20\ \text{K}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Ciepło właściwe podano w $\text{kJ/(kg}\cdot\text{K)}$, więc wynik również wyjdzie w kilodżulach – w tej samej jednostce co $Q_1$.'
+  - eq: 'Q_2 = 42\ \text{kJ}'
+    op: 'Sumujemy ciepło pobrane w obu etapach ($Q = Q_1 + Q_2$)'
+    why: 'Oba procesy zachodzą kolejno po sobie, więc całkowita ilość energii jest sumą obu porcji ciepła.'
+  - label: 'Etap 3 – Całkowite ciepło'
+    eq: 'Q = 167\ \text{kJ} + 42\ \text{kJ} = 209\ \text{kJ}'
+result: 'Całkowite ciepło wynosi **$209\ \text{kJ}$**. Samo topnienie lodu ($167\ \text{kJ}$) pochłania niemal czterokrotnie więcej ciepła niż późniejsze ogrzanie zimnej wody o $20\ ^\circ\text{C}$ ($42\ \text{kJ}$) – właśnie dlatego kostki lodu tak świetnie chłodzą napoje!'
 ```
 
 ## Sprawdź się
@@ -258,9 +345,9 @@ questions:
       - text: '$2000\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$'
         correct: true
       - text: '$2\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$'
-        feedback: 'Pamiętaj o zamianie kilodżuli na dżule: $40\ \text{kJ} = 40\ 000\ \text{J}$, stąd $c = \frac{40\ 000}{2 \cdot 10} = 2000\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$.'
+        feedback: 'Najpierw zamień kilodżule na dżule ($40\ \text{kJ} = 40\,000\ \text{J}$), a potem podziel przez $2\ \text{kg} \cdot 10\ \text{K}$ – wynik to $2000\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$.'
       - text: '$800\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$'
-        feedback: 'Użyj wzoru $c = \frac{Q}{m \cdot \Delta T} = \frac{40\ 000\ \text{J}}{2\ \text{kg} \cdot 10\ \text{K}} = 2000\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$.'
+        feedback: 'Ze wzoru $c = \frac{Q}{m \cdot \Delta T}$ podziel $40\,000\ \text{J}$ przez iloczyn $2\ \text{kg} \cdot 10\ \text{K}$, co daje $2000\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$.'
       - text: '$4000\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$'
         feedback: 'Nie zapomnij podzielić przez masę $m = 2\ \text{kg}$.'
   - question: 'Które przemiany stanów skupienia wymagają **dostarczenia** (pobrania) ciepła z otoczenia?'

@@ -120,10 +120,27 @@ Jeśli najpierw policzysz środek nawiasu, od razu widzisz poprawny wynik: $4 - 
 Znak **minus przed nawiasem oznacza mnożenie całego nawiasu przez $-1$**:
 
 $$
--(x - 1) = (-1) \cdot (x - 1) = -x + 1
+-(x - 1) = -x + 1
 $$
 
-Sprawdźmy to na liczbach z góry: $10 - (4 - 1) = 10 - 4 + 1 = 7$. Zgadza się co do joty! Gdyby ktoś zmienił znak tylko pierwszej liczbie i napisał $10 - 4 - 1$, dostałby błędny wynik $5$.
+```derivation
+title: 'Sprawdźmy to na liczbach – opuszczanie nawiasu z minusem'
+intro: 'Sprawdźmy na przykładzie $10 - (4 - 1)$, że opuszczenie nawiasu daje dokładnie ten sam wynik co wcześniejsze policzenie środka ($10 - 3 = 7$).'
+steps:
+  - label: 'Krok 1 – Minus jako mnożenie przez $-1$'
+    eq: '10 - (4 - 1)'
+    op: 'Zapisujemy minus przed nawiasem jako mnożenie całej zawartości przez $-1$'
+    why: 'Znak minus dotyczy całego nawiasu $(4 - 1)$, a nie tylko pierwszej liczby $4$.'
+  - eq: '10 + (-1) \cdot (4 - 1)'
+    op: 'Mnożymy każdy składnik w nawiasie przez $-1$'
+    why: 'Mnożenie przez $-1$ zmienia znak każdego wyrazu w środku na przeciwny: $4$ zamienia się w $-4$, a $-1$ w $+1$.'
+  - label: 'Krok 2 – Obliczenie po opuszczeniu nawiasu'
+    eq: '10 - 4 + 1'
+    op: 'Wykonujemy odejmowanie i dodawanie od lewej do prawej'
+    why: 'Najpierw $10 - 4 = 6$, a potem $6 + 1 = 7$.'
+  - eq: '7'
+result: 'Wynik $7$ zgadza się co do joty! Gdyby zmienić znak tylko pierwszej liczbie ($10 - 4 - 1$), otrzymalibyśmy błędny wynik $5$.'
+```
 
 ```scene
 model: matematyka/kolejnosc-dzialan
@@ -182,14 +199,29 @@ $$
 
 Nie ma tu napisanych nawiasów, ale długa kreska ułamkowa **działa dokładnie jak nawias wokół całego licznika i całego mianownika**:
 
-$$
-\frac{6 + 4}{2} = (6 + 4) : 2 = 10 : 2 = 5
-$$
+```derivation
+title: 'Przykład – Kreska ułamkowa jako ukryty nawias'
+intro: 'Obliczmy wartość ułamka $\frac{6 + 4}{2}$, zapisując jawnie ukryty nawias w liczniku.'
+steps:
+  - label: 'Krok 1 – Ujawnienie nawiasu'
+    eq: '\frac{6 + 4}{2}'
+    op: 'Zapisujemy dzielenie całego licznika przez mianownik'
+    why: 'Długa kreska ułamkowa obejmuje całą górę naraz – najpierw trzeba policzyć cały licznik, zanim podzielimy przez $2$.'
+  - eq: '(6 + 4) : 2'
+    op: 'Obliczamy sumę wewnątrz nawiasu'
+    why: 'Działanie w nawiasie ma wyższy priorytet niż dzielenie: $6 + 4 = 10$.'
+  - label: 'Krok 2 – Dzielenie'
+    eq: '10 : 2'
+    op: 'Dzielimy wynik licznika przez $2$'
+    why: 'Po obliczeniu całej góry możemy wykonać dzielenie przez mianownik.'
+  - eq: '5'
+result: 'Wartość ułamka wynosi $5$.'
+```
 
 Właśnie dlatego **NIE WOLNO** skracać pojedynczego składnika w dodawaniu ani odejmowaniu! Jeśli ktoś „skróci” $6$ z $2$ i dostanie $3 + 4 = 7$, popełnia poważny błąd, bo podzielił przez $2$ tylko szóstkę, a czwórkę zostawił bez dzielenia.
 
-- **W mnożeniu skracać wolno:** $\frac{6 \cdot 4}{2} = 3 \cdot 4 = 12$ (tutaj cała góra to jedna paczka iloczynu).
-- **W dodawaniu dzielisz KAŻDY składnik:** $\frac{6 + 4}{2} = \frac{6}{2} + \frac{4}{2} = 3 + 2 = 5$.
+- **W mnożeniu skracać wolno:** w ułamku $\frac{6 \cdot 4}{2}$ cała góra to jedna paczka iloczynu, więc skrócenie $6$ przez $2$ daje $3 \cdot 4 = 12$.
+- **W dodawaniu dzielisz KAŻDY składnik:** ułamek $\frac{6 + 4}{2}$ rozbija się na sumę $\frac{6}{2} + \frac{4}{2}$, czyli $3 + 2 = 5$.
 
 ```scene
 model: matematyka/kolejnosc-dzialan
@@ -234,10 +266,10 @@ Ułamek $\frac{a}{b}$ oznacza dwie rzeczy naraz: **kawałki całości** (mianown
 
 | działanie | jak liczymy | dlaczego to działa | przykład |
 |---|---|---|---|
-| **dodawanie i odejmowanie** | sprowadzamy do **wspólnego mianownika**, potem dodajemy lub odejmujemy same liczniki | nie dodasz bezpośrednio ćwiartek do trzecich części, bo mają różne rozmiary – musisz pociąć je na jednakowe kawałki | $\frac{1}{2} + \frac{1}{3} = \frac{3}{6} + \frac{2}{6} = \frac{5}{6}$ |
+| **dodawanie i odejmowanie** | sprowadzamy do **wspólnego mianownika**, potem dodajemy lub odejmujemy same liczniki | nie dodasz bezpośrednio ćwiartek do trzecich części, bo mają różne rozmiary – musisz pociąć je na jednakowe kawałki | $\frac{1}{2} + \frac{1}{3}$: po sprowadzeniu do mianownika $6$ mamy $\frac{3}{6} + \frac{2}{6} = \frac{5}{6}$ |
 | **mnożenie** | licznik razy licznik, mianownik razy mianownik (warto najpierw skrócić na krzyż) | $\frac{1}{2} \cdot \frac{1}{3}$ to po prostu połowa z jednej trzeciej, czyli jedna szósta | $\frac{2}{3} \cdot \frac{3}{5} = \frac{2}{5}$ |
-| **dzielenie** | mnożymy pierwszy ułamek przez **odwrotność** drugiego | pytanie $6 : \frac{1}{2}$ znaczy: „ile połówek zmieści się w $6$ całościach?” – mieści się ich $6 \cdot 2 = 12$! | $\frac{3}{4} : \frac{3}{8} = \frac{3}{4} \cdot \frac{8}{3} = 2$ |
-| **liczba całkowita z ułamkiem** | zapisz liczbę $k$ jako $\frac{k}{1}$ | każda liczba całkowita to ułamek o mianowniku $1$ | $5 \cdot \frac{2}{3} = \frac{5}{1} \cdot \frac{2}{3} = \frac{10}{3}$ |
+| **dzielenie** | mnożymy pierwszy ułamek przez **odwrotność** drugiego | pytanie $6 : \frac{1}{2}$ znaczy: „ile połówek zmieści się w $6$ całościach?” – mieści się ich $6 \cdot 2 = 12$! | $\frac{3}{4} : \frac{3}{8}$: zamieniamy na iloczyn $\frac{3}{4} \cdot \frac{8}{3} = 2$ |
+| **liczba całkowita z ułamkiem** | zapisz liczbę $k$ jako $\frac{k}{1}$ | każda liczba całkowita to ułamek o mianowniku $1$ | $5 \cdot \frac{2}{3}$: zapisujemy jako $\frac{5}{1} \cdot \frac{2}{3} = \frac{10}{3}$ |
 
 ## Ćwiczenia na rozbrojenie pułapek
 
@@ -254,14 +286,60 @@ pairs:
 title: 'Zadanie 1: Opuszczanie nawiasu z minusem i liczbą'
 prompt: 'Uprość wyrażenie $5x - 2(x - 3) - (4 - x)$.'
 hint: 'Zwróć uwagę na oba minusy przed nawiasami: w pierwszym mnożysz cały nawias przez $-2$, a w drugim przez $-1$.'
-answer: 'Rozpisujemy krok po kroku: $-2(x - 3) = -2x + 6$ oraz $-(4 - x) = -4 + x$. Podstawiamy wszystko do jednego wiersza: $5x - 2x + 6 - 4 + x$. Teraz łączymy wyrazy z $x$ osobno ($5x - 2x + x = 4x$) oraz liczby osobno ($6 - 4 = 2$). Ostateczny wynik to **$4x + 2$**.'
+steps:
+  - label: 'Krok 1 – Punkt wyjścia'
+    eq: '5x - 2(x - 3) - (4 - x)'
+    op: 'Opuszczamy pierwszy nawias, mnożąc każdy jego wyraz przez $-2$'
+    why: 'Mnożymy $-2 \cdot x = -2x$ oraz $-2 \cdot (-3) = +6$ (minus razy minus daje plus).'
+  - eq: '5x - 2x + 6 - (4 - x)'
+    op: 'Opuszczamy drugi nawias ze znakiem minus przed nim'
+    why: 'Minus przed nawiasem działa jak mnożenie przez $-1$ i zmienia znak każdego wyrazu w środku: $4$ na $-4$, a $-x$ na $+x$.'
+  - label: 'Krok 2 – Redukcja wyrazów podobnych'
+    eq: '5x - 2x + 6 - 4 + x'
+    op: 'Grupujemy osobno wyrazy z $x$ i osobno same liczby'
+    why: 'Łączymy ze sobą wyłącznie wyrazy tego samego rodzaju: składniki z $x$ razem i liczby razem.'
+  - eq: '(5x - 2x + x) + (6 - 4)'
+    op: 'Obliczamy obie sumy w nawiasach'
+    why: 'Dla wyrazów z $x$ mamy $5 - 2 + 1 = 4$, a dla liczb $6 - 4 = 2$.'
+  - label: 'Krok 3 – Wynik końcowy'
+    eq: '4x + 2'
+result: 'Po uproszczeniu wyrażenie ma postać **$4x + 2$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Ułamek z działaniami na górze i na dole'
-prompt: 'Oblicz wartość wyrażenia $\frac{18 - 3 \cdot 4}{1 + \frac{1}{2}}$.'
+prompt: |
+  Oblicz wartość wyrażenia:
+
+  $$
+  \frac{18 - 3 \cdot 4}{1 + \frac{1}{2}}
+  $$
 hint: 'Policz osobno licznik (pamiętając o kolejności działań!) i osobno mianownik (sprowadzając do wspólnego mianownika), a na końcu podziel licznik przez mianownik.'
-answer: 'Licznik: najpierw mnożenie $3 \cdot 4 = 12$, potem odejmowanie $18 - 12 = 6$. Mianownik: $1 + \frac{1}{2} = \frac{2}{2} + \frac{1}{2} = \frac{3}{2}$. Na koniec dzielimy licznik przez mianownik: $6 : \frac{3}{2} = 6 \cdot \frac{2}{3} = 4$.'
+steps:
+  - label: 'Krok 1 – Obliczenie licznika'
+    text: 'Kreska ułamkowa oddziela cały licznik od mianownika. W liczniku wykonujemy najpierw mnożenie.'
+    eq: '18 - 3 \cdot 4 = 18 - 12'
+    op: 'Wykonujemy odejmowanie w liczniku'
+    why: 'Mnożenie $3 \cdot 4 = 12$ ma wyższy priorytet niż odejmowanie.'
+  - eq: '18 - 12 = 6'
+    op: 'Przechodzimy do obliczenia mianownika $1 + \frac{1}{2}$'
+    why: 'Zanim podzielimy przez kreskę ułamkową, musimy obliczyć osobno cały licznik i cały mianownik.'
+  - label: 'Krok 2 – Obliczenie mianownika'
+    eq: '1 + \frac{1}{2} = \frac{2}{2} + \frac{1}{2}'
+    op: 'Dodajemy liczniki przy wspólnym mianowniku $2$'
+    why: 'Zapisujemy jedynkę jako $\frac{2}{2}$, aby dodać ułamki o takim samym mianowniku.'
+  - eq: '\frac{2}{2} + \frac{1}{2} = \frac{3}{2}'
+    op: 'Dzielimy gotowy licznik przez gotowy mianownik'
+    why: 'Kreska ułamkowa oznacza dzielenie całej góry ($6$) przez cały dół ($\frac{3}{2}$).'
+  - label: 'Krok 3 – Dzielenie przez ułamek'
+    eq: '6 : \frac{3}{2}'
+    op: 'Zamieniamy dzielenie na mnożenie przez odwrotność $\frac{2}{3}$'
+    why: 'Dzielenie przez ułamek polega na pomnożeniu przez jego odwrotność.'
+  - eq: '6 \cdot \frac{2}{3}'
+    op: 'Skracamy $6$ z $3$ i mnożymy'
+    why: 'Po podzieleniu $6$ przez $3$ dostajemy $2$, a $2 \cdot 2 = 4$.'
+  - eq: '4'
+result: 'Wartość całego wyrażenia wynosi $4$.'
 ```
 
 ## Sprawdź się
@@ -297,7 +375,7 @@ questions:
       - text: '$\frac{3}{2}$ (czyli $1{,}5$)'
         correct: true
       - text: '$\frac{8}{75}$'
-        feedback: 'Tak byłoby przy mnożeniu. Przy dzieleniu mnożymy przez odwrotność drugiego ułamka: $\frac{2}{5} \cdot \frac{15}{4} = \frac{30}{20} = \frac{3}{2}$.'
+        feedback: 'Tak byłoby przy mnożeniu. Przy dzieleniu mnożymy przez odwrotność drugiego ułamka: $\frac{2}{5} \cdot \frac{15}{4}$, co po skróceniu daje $\frac{3}{2}$.'
       - text: '$\frac{2}{3}$'
 ```
 

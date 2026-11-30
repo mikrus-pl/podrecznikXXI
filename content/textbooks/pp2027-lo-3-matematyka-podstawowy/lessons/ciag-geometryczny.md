@@ -45,11 +45,24 @@ Skąd wykładnik $(n - 1)$ we wzorze $a_n = a_1 \cdot q^{n-1}$? Z dokładnie tej
          1. krok          2. krok          3. krok          (n-1). krok
 ```
 
-Stąd również błyskawiczny „przeskok”: jeśli znasz $a_2 = 6$ oraz $a_5 = 48$, to między drugim a piątym wyrazem są dokładnie $5 - 2 = 3$ mnożenia przez $q$:
+Stąd również błyskawiczny „przeskok” między dwoma dowolnymi wyrazami ciągu – sprawdźmy go na przykładzie.
 
-$$
-\frac{a_5}{a_2} = q^3 \implies q^3 = \frac{48}{6} = 8 \implies q = 2
-$$
+```derivation
+title: 'Przykład – Wyznaczanie ilorazu q metodą przeskoku (a₂ = 6, a₅ = 48)'
+intro: 'Wyznaczmy iloraz $q$ ciągu geometrycznego, w którym $a_2 = 6$ oraz $a_5 = 48$.'
+steps:
+  - eq: '\frac{a_5}{a_2} = q^{5 - 2}'
+    op: 'Obliczamy różnicę indeksów i podstawiamy $a_2 = 6$ oraz $a_5 = 48$'
+    why: 'Między drugim a piątym wyrazem zachodzą dokładnie $5 - 2 = 3$ mnożenia przez iloraz $q$.'
+  - eq: 'q^3 = \frac{48}{6}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Upraszczamy prawą stronę równania: $48 : 6 = 8$.'
+  - eq: 'q^3 = 8'
+    op: 'Wyciągamy pierwiastek trzeciego stopnia z obu stron'
+    why: 'Wykładnik $3$ jest nieparzysty, więc równanie ma dokładnie jedno rozwiązanie rzeczywiste.'
+  - eq: 'q = 2'
+result: 'Iloraz tego ciągu geometrycznego wynosi $q = 2$.'
+```
 
 ```callout
 kind: uwaga
@@ -61,25 +74,29 @@ text: 'Gdy różnica numerów jest nieparzysta (np. $q^3 = 8$), istnieje jedno r
 
 Wzór na sumę $n$ początkowych wyrazów ciągu geometrycznego wygląda w tablicach jak zaklęcie, które łatwo pomylić. Tymczasem jego wyprowadzenie to jedna z najpiękniejszych i najkrótszych sztuczek w całej szkolnej matematyce – działa jak przewracający się rząd kostek domina!
 
-```steps
-title: Wyprowadzenie wzoru na sumę Sₙ – efekt domina
+```derivation
+title: 'Wyprowadzenie wzoru na sumę Sₙ – efekt domina'
+intro: 'Wyprowadźmy wzór na sumę $n$ początkowych wyrazów $S_n = a_1 + a_2 + \dots + a_n$ ciągu geometrycznego.'
 steps:
-  - icon: ✍️
-    title: Rozpisujemy sumę $S_n$ przy pomocy $a_1$ i $q$
-    text: 'Mamy $S_n = a_1 + a_1 q + a_1 q^2 + \dots + a_1 q^{n-2} + a_1 q^{n-1}$.'
-  - icon: ✖️
-    title: Mnożymy całe równanie obustronnie przez $q$
-    text: 'Każdy składnik zyskuje o jeden czynnik $q$ więcej: $q \cdot S_n = a_1 q + a_1 q^2 + a_1 q^3 + \dots + a_1 q^{n-1} + a_1 q^n$. Zauważ, że oba wiersze mają niemal identyczny środek!'
-  - icon: 💥
-    title: Odejmujemy drugi wiersz od pierwszego – środek znika!
-    text: 'Gdy liczymy $S_n - q \cdot S_n$, wyrazy $a_1 q$, $a_1 q^2$, aż po $a_1 q^{n-1}$ redukują się parami jak kostki domina! Zostaje tylko **pierwszy** wyraz z góry ($a_1$) i **ostatni** z dołu ($-a_1 q^n$): $S_n - q S_n = a_1 - a_1 q^n$.'
-  - icon: 🧩
-    title: Wyłączamy wspólne czynniki przed nawias
-    text: 'Po lewej wyciągamy $S_n$, a po prawej $a_1$: otrzymujemy $S_n(1 - q) = a_1(1 - q^n)$.'
-  - icon: ⚠️
-    title: Dzielimy przez $(1 - q)$ i pilnujemy warunku $q \neq 1$!
-    text: 'Jeśli $q \neq 1$, wolno podzielić przez $(1 - q)$, co daje słynny wzór $S_n = a_1 \cdot \frac{1 - q^n}{1 - q}$. A co dla $q = 1$? Wtedy dzielić nie wolno, ale wszystkie $n$ wyrazów jest równe $a_1$, więc suma to po prostu $S_n = n \cdot a_1$!'
-done: Teraz nigdy nie pomylisz wykładnika $n$ z $n - 1$ we wzorze na sumę!
+  - label: 'Krok 1 – Rozpisanie sumy za pomocą a₁ i q'
+    eq: 'S_n = a_1 + a_1 q + a_1 q^2 + \dots + a_1 q^{n-2} + a_1 q^{n-1}'
+    op: 'Mnożymy obie strony równania przez iloraz $q$'
+    why: 'Każdy składnik zyska o jeden czynnik $q$ więcej, dzięki czemu oba wiersze będą miały niemal identyczny środek.'
+  - label: 'Krok 2 – Suma pomnożona przez q'
+    eq: 'q \cdot S_n = a_1 q + a_1 q^2 + a_1 q^3 + \dots + a_1 q^{n-1} + a_1 q^n'
+    op: 'Odejmujemy drugie równanie od pierwszego stronami'
+    why: 'Wszystkie środkowe składniki ($a_1 q, a_1 q^2, \dots, a_1 q^{n-1}$) redukują się parami jak kostki domina! Zostaje wyłącznie pierwszy wyraz z góry ($a_1$) oraz ostatni z dołu ($-a_1 q^n$).'
+  - label: 'Krok 3 – Redukcja środka'
+    eq: 'S_n - q \cdot S_n = a_1 - a_1 q^n'
+    op: 'Wyłączamy wspólne czynniki przed nawias ($S_n$ po lewej, $a_1$ po prawej)'
+    why: 'Zebranie $S_n$ w jednym czynniku pozwala w kolejnym kroku wyznaczyć samą sumę $S_n$.'
+  - eq: 'S_n(1 - q) = a_1(1 - q^n)'
+    op: 'Dla $q \neq 1$ dzielimy obie strony przez $(1 - q)$'
+    why: 'Wolno podzielić przez $(1 - q)$ tylko wtedy, gdy $1 - q \neq 0$, czyli $q \neq 1$. Gdy $q = 1$, wszystkie $n$ wyrazów jest równe $a_1$, więc suma wynosi po prostu $S_n = n \cdot a_1$.'
+  - label: 'Krok 4 – Wzór końcowy (dla q ≠ 1)'
+    eq: 'S_n = a_1 \cdot \frac{1 - q^n}{1 - q}'
+    note: 'Dla $q = 1$ nie wolno dzielić przez zero – wtedy ciąg jest stały i $S_n = n \cdot a_1$.'
+result: 'Teraz nigdy nie pomylisz wykładnika $n$ we wzorze na sumę $S_n$ z wykładnikiem $n - 1$ we wzorze ogólnym $a_n$!'
 ```
 
 ```callout
@@ -109,17 +126,22 @@ Spójrz szczególnie na czwarty wiersz: ciąg $-16, -8, -4, -2, -1, \dots$ ma u�
 
 ## Skąd nazwa „ciąg geometryczny”? Średnia geometryczna
 
-Weź trzy kolejne niezerowe wyrazy ciągu geometrycznego: $a$, $b$, $c$. Lewy sąsiad powstaje z podziału $b$ przez $q$ ($a = \frac{b}{q}$), a prawy z pomnożenia $b$ przez $q$ ($c = b \cdot q$). Pomnóżmy obu sąsiadów:
+Weź trzy kolejne niezerowe wyrazy ciągu geometrycznego: $a$, $b$, $c$. Lewy sąsiad powstaje przez podzielenie $b$ przez $q$, a prawy przez pomnożenie $b$ przez $q$.
 
-$$
-a \cdot c = \frac{b}{q} \cdot (b \cdot q) = b^2
-$$
-
-Iloraz $q$ skraca się idealnie! Zatem dla każdych trzech kolejnych wyrazów $(a, b, c)$ ciągu geometrycznego zachodzi:
-
-$$
-b^2 = a \cdot c
-$$
+```derivation
+title: 'Wyprowadzenie – Zależność między trzema kolejnymi wyrazami'
+intro: 'Pokażmy, jak wyraz środkowy $b$ zależy od sąsiadów $a$ i $c$ dla niezerowego ilorazu $q \neq 0$.'
+steps:
+  - label: 'Krok 1 – Zapis sąsiadów przez b i q'
+    eq: 'a = \frac{b}{q} \qquad \text{oraz} \qquad c = b \cdot q'
+    op: 'Mnożymy oba równania stronami'
+    why: 'W jednym wyrażeniu $q$ znajduje się w mianowniku, a w drugim w liczniku – pomnożenie stronami pozwoli całkowicie wyeliminować iloraz $q$.'
+  - eq: 'a \cdot c = \frac{b}{q} \cdot (b \cdot q)'
+    op: 'Skracamy iloraz $q$ w liczniku i mianowniku'
+    why: 'Ponieważ $q \neq 0$, czynnik $q$ skraca się idealnie, a po prawej stronie zostaje iloczyn $b \cdot b$.'
+  - eq: 'b^2 = a \cdot c'
+result: 'Dla każdych trzech kolejnych wyrazów $(a, b, c)$ ciągu geometrycznego kwadrat wyrazu środkowego jest równy iloczynowi jego sąsiadów: $b^2 = a \cdot c$.'
+```
 
 W drugą stronę pamiętaj o ważnym warunku: równanie $b^2 = a \cdot c$ gwarantuje, że liczby $a, b, c$ tworzą ciąg geometryczny (o wyrazach niezerowych) dopiero wtedy, gdy wszystkie trzy są różne od zera ($a, b, c \neq 0$). Gdyby było wśród nich zero (np. $0, 0, 5$), równość $0^2 = 0 \cdot 5$ zachodzi, ale taki układ nie tworzy ciągu geometrycznego!
 
@@ -131,21 +153,89 @@ Jeśli wyrazy są dodatnie, możemy spierwiastkować obie strony i zapisać $b =
 title: 'Zadanie 1: Wyznaczanie q, a₁ oraz sumy S₅'
 prompt: 'W ciągu geometrycznym trzeci wyraz wynosi $a_3 = 12$, a szósty wyraz wynosi $a_6 = 96$. Wyznacz iloraz $q$, pierwszy wyraz $a_1$ oraz sumę pięciu początkowych wyrazów $S_5$.'
 hint: 'Skorzystaj z przeskoku $\frac{a_6}{a_3} = q^{6-3} = q^3$.'
-answer: 'Obliczamy $q^3 = \frac{a_6}{a_3} = \frac{96}{12} = 8$, skąd $q = 2$. Następnie ze wzoru $a_3 = a_1 \cdot q^2$ dostajemy $12 = a_1 \cdot 4$, czyli $a_1 = 3$. Sumę pięciu wyrazów obliczamy ze wzoru $S_5 = 3 \cdot \frac{2^5 - 1}{2 - 1} = 3 \cdot (32 - 1) = 3 \cdot 31 = 93$. (Dla szybkiego sprawdzenia: $3 + 6 + 12 + 24 + 48 = 93$.)'
+steps:
+  - label: 'Krok 1 – Wyznaczenie ilorazu q'
+    eq: '\frac{a_6}{a_3} = q^{6 - 3}'
+    op: 'Podstawiamy $a_3 = 12$ oraz $a_6 = 96$ i obliczamy wykładnik $6 - 3$'
+    why: 'Między trzecim a szóstym wyrazem wykonujemy dokładnie $3$ mnożenia przez $q$.'
+  - eq: 'q^3 = \frac{96}{12}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Upraszczamy prawą stronę równania: $96 : 12 = 8$.'
+  - eq: 'q^3 = 8'
+    op: 'Wyciągamy pierwiastek trzeciego stopnia'
+    why: 'Wykładnik $3$ jest nieparzysty, więc istnieje dokładnie jedna liczba rzeczywista spełniająca to równanie.'
+  - eq: 'q = 2'
+    op: 'Stosujemy wzór ogólny dla trzeciego wyrazu: $a_3 = a_1 \cdot q^2$'
+    why: 'Znamy $a_3 = 12$ oraz $q = 2$, więc możemy od razu wyznaczyć $a_1$.'
+  - label: 'Krok 2 – Wyznaczenie pierwszego wyrazu a₁'
+    eq: '12 = a_1 \cdot 2^2'
+    op: 'Obliczamy $2^2 = 4$ i dzielimy obie strony przez $4$'
+    why: 'Wyznaczamy pierwszy wyraz ciągu $a_1$.'
+  - eq: 'a_1 = 3'
+    op: 'Podstawiamy $a_1 = 3$, $q = 2$ i $n = 5$ do wzoru $S_n = a_1 \cdot \frac{q^n - 1}{q - 1}$'
+    why: 'Dla $q > 1$ wygodniej użyć postaci z $(q - 1)$ w mianowniku, aby nie operować na liczbach ujemnych.'
+  - label: 'Krok 3 – Obliczenie sumy S₅'
+    eq: 'S_5 = 3 \cdot \frac{2^5 - 1}{2 - 1}'
+    op: 'Obliczamy $2^5 = 32$ oraz mianownik $2 - 1 = 1$'
+    why: 'Dzielenie przez $1$ nie zmienia licznika, więc zostaje $3 \cdot (32 - 1)$.'
+  - eq: 'S_5 = 3 \cdot 31'
+    op: 'Wykonujemy mnożenie'
+    why: 'Szybkie sprawdzenie ręczne przez dodanie wyrazów: $3 + 6 + 12 + 24 + 48 = 93$.'
+  - eq: 'S_5 = 93'
+result: 'Iloraz wynosi $q = 2$, pierwszy wyraz $a_1 = 3$, a suma pięciu początkowych wyrazów $S_5 = 93$.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Suma ciągu naprzemiennego z ułamkowym q'
 prompt: 'Oblicz sumę pierwszych sześciu wyrazów ciągu geometrycznego, w którym $a_1 = 4$ oraz $q = -\frac{1}{2}$.'
 hint: 'Uważaj na znaki w potędze $\left(-\frac{1}{2}\right)^6$ oraz w mianowniku $1 - \left(-\frac{1}{2}\right)$!'
-answer: 'Podstawiamy dane do wzoru $S_6 = a_1 \cdot \frac{1 - q^6}{1 - q}$: najpierw obliczamy $\left(-\frac{1}{2}\right)^6 = \frac{1}{64}$ (parzysty wykładnik daje plus) oraz mianownik $1 - \left(-\frac{1}{2}\right) = 1 + \frac{1}{2} = \frac{3}{2}$. Otrzymujemy $S_6 = 4 \cdot \frac{1 - \frac{1}{64}}{\frac{3}{2}} = 4 \cdot \frac{63}{64} \cdot \frac{2}{3} = \frac{8 \cdot 63}{64 \cdot 3} = \frac{21}{8} = 2{,}625$.'
+steps:
+  - label: 'Krok 1 – Podstawienie do wzoru na sumę'
+    text: 'Ponieważ $q = -\frac{1}{2} \neq 1$, podstawiamy $a_1 = 4$, $q = -\frac{1}{2}$ oraz $n = 6$ do wzoru $S_n = a_1 \cdot \frac{1 - q^n}{1 - q}$:'
+    eq: 'S_6 = 4 \cdot \frac{1 - \left(-\frac{1}{2}\right)^6}{1 - \left(-\frac{1}{2}\right)}'
+    op: 'Obliczamy potęgę w liczniku i różnicę w mianowniku'
+    why: 'Wykładnik $6$ jest parzysty, więc $\left(-\frac{1}{2}\right)^6 = \frac{1}{64}$, a w mianowniku odjęcie liczby ujemnej zamienia się w dodawanie: $1 + \frac{1}{2} = \frac{3}{2}$.'
+  - label: 'Krok 2 – Uproszczenie ułamka piętrowego'
+    eq: 'S_6 = 4 \cdot \frac{1 - \frac{1}{64}}{\frac{3}{2}}'
+    op: 'Odejmujemy ułamki w liczniku ($1 - \frac{1}{64} = \frac{63}{64}$)'
+    why: 'Zapisujemy $1$ jako $\frac{64}{64}$, aby wykonać odejmowanie w liczniku.'
+  - eq: 'S_6 = 4 \cdot \frac{\frac{63}{64}}{\frac{3}{2}}'
+    op: 'Zamieniamy dzielenie przez $\frac{3}{2}$ na mnożenie przez odwrotność $\frac{2}{3}$'
+    why: 'Pozbywamy się ułamka piętrowego i przygotowujemy wyrażenie do skracania.'
+  - eq: 'S_6 = 4 \cdot \frac{63}{64} \cdot \frac{2}{3}'
+    op: 'Skracamy $4 \cdot 2 = 8$ z $64$ oraz $63$ z $3$'
+    why: 'Skrócenie przed mnożeniem daje od razu $\frac{21}{8}$ bez rachunków na dużych liczbach.'
+  - eq: 'S_6 = \frac{21}{8} = 2{,}625'
+result: 'Suma pierwszych sześciu wyrazów tego ciągu wynosi $S_6 = \frac{21}{8} = 2{,}625$.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Dwa możliwe rozwiązania przy parzystym przeskoku'
 prompt: 'W ciągu geometrycznym drugi wyraz wynosi $a_2 = 10$, a czwarty wyraz wynosi $a_4 = 40$. Podaj wszystkie możliwe wzory ogólne tego ciągu.'
 hint: 'Z równości $q^2 = \frac{a_4}{a_2}$ otrzymasz dwie różne wartości ilorazu $q$ – dla każdej z nich wyznacz osobny wyraz $a_1$.'
-answer: 'Mamy $q^2 = \frac{a_4}{a_2} = \frac{40}{10} = 4$, skąd $q = 2$ lub $q = -2$. Dla $q = 2$: $a_1 = \frac{a_2}{q} = \frac{10}{2} = 5$, więc $a_n = 5 \cdot 2^{n-1}$ (wyrazy: $5, 10, 20, 40, \dots$). Dla $q = -2$: $a_1 = \frac{10}{-2} = -5$, więc $a_n = -5 \cdot (-2)^{n-1}$ (wyrazy: $-5, 10, -20, 40, \dots$). Oba ciągi spełniają warunki zadania!'
+steps:
+  - label: 'Krok 1 – Wyznaczenie możliwych wartości ilorazu q'
+    eq: '\frac{a_4}{a_2} = q^{4 - 2}'
+    op: 'Podstawiamy $a_2 = 10$ oraz $a_4 = 40$'
+    why: 'Od drugiego do czwartego wyrazu zachodzą dokładnie $4 - 2 = 2$ mnożenia przez $q$.'
+  - eq: 'q^2 = \frac{40}{10}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Otrzymujemy proste równanie kwadratowe $q^2 = 4$.'
+  - eq: 'q^2 = 4'
+    op: 'Wyznaczamy oba pierwiastki równania'
+    why: 'Wykładnik $2$ jest parzysty, a treść zadania nie wyklucza ujemnego ilorazu – musimy uwzględnić zarówno $q = 2$, jak i $q = -2$!'
+  - eq: 'q = 2 \qquad \text{lub} \qquad q = -2'
+    op: 'Rozpatrujemy przypadek pierwszy ($q = 2$) i obliczamy $a_1 = \frac{a_2}{q}$'
+    why: 'Skoro $a_2 = a_1 \cdot q$, cofnięcie się o jeden krok oznacza podzielenie przez $q$.'
+  - label: 'Krok 2 – Przypadek pierwszy: q = 2'
+    eq: 'a_1 = \frac{10}{2} = 5'
+    note: 'Pierwszy wzór ogólny to $a_n = 5 \cdot 2^{n-1}$ (wyrazy: $5, 10, 20, 40, \dots$).'
+    op: 'Rozpatrujemy przypadek drugi ($q = -2$) i ponownie obliczamy $a_1 = \frac{a_2}{q}$'
+    why: 'Dla ujemnego ilorazu pierwszy wyraz ma przeciwny znak, by drugi wyraz $a_2 = a_1 \cdot (-2)$ nadal wynosił $+10$.'
+  - label: 'Krok 3 – Przypadek drugi: q = -2'
+    eq: 'a_1 = \frac{10}{-2} = -5'
+    note: 'Drugi wzór ogólny to $a_n = -5 \cdot (-2)^{n-1}$ (wyrazy: $-5, 10, -20, 40, \dots$).'
+result: 'Warunki zadania spełniają dwa ciągi geometryczne: $a_n = 5 \cdot 2^{n-1}$ oraz $a_n = -5 \cdot (-2)^{n-1}$.'
 ```
 
 ## Dopasuj dane do zachowania ciągu
@@ -172,7 +262,7 @@ questions:
       - text: 'Ponieważ dla $q = 1$ ciąg nie jest ciągiem geometrycznym.'
         feedback: 'Ciąg stały (o wyrazach niezerowych) jak najbardziej jest ciągiem geometrycznym o ilorazie $q = 1$!'
       - text: 'Ponieważ dla $q = 1$ suma zawsze wynosi zero.'
-        feedback: 'Jeśli $a_1 = 5$ i $q = 1$, to $S_4 = 5 + 5 + 5 + 5 = 20 \neq 0$.'
+        feedback: 'Jeśli $a_1 = 5$ i $q = 1$, to suma czterech wyrazów wynosi $4 \cdot 5 = 20$ (nie zero).'
     explanation: 'Równanie $S_n(1 - q) = a_1(1 - q^n)$ można podzielić przez $(1 - q)$ tylko wtedy, gdy $q \neq 1$. Dla $q = 1$ dodajemy $n$ identycznych liczb $a_1$, co daje $S_n = n \cdot a_1$.'
   - question: 'Jaki jest ciąg geometryczny o pierwszym wyrazie $a_1 = -8$ oraz ilorazie $q = \frac{1}{2}$?'
     options:
@@ -190,12 +280,25 @@ questions:
       - text: '$364$'
         correct: true
       - text: '$363$'
-        feedback: 'Nie zgub pierwszego wyrazu $1$! Ze wzoru: $S_6 = 1 \cdot \frac{3^6 - 1}{3 - 1} = \frac{729 - 1}{2} = 364$.'
+        feedback: 'Nie zgub pierwszego wyrazu $1$! W liczniku mamy $3^6 - 1 = 728$, a po podzieleniu przez $2$ wychodzi $364$.'
       - text: '$728$'
-        feedback: 'Zapomniano podzielić przez mianownik $q - 1 = 3 - 1 = 2$!'
+        feedback: 'Zapomniano podzielić przez mianownik $q - 1$, który tutaj wynosi $2$!'
       - text: '$121$'
         feedback: 'Liczba $121$ to suma tylko pięciu pierwszych wyrazów ($1 + 3 + 9 + 27 + 81$). Tutaj składników jest $6$.'
-    explanation: 'To suma $6$ wyrazów ciągu geometrycznego o $a_1 = 1$ i $q = 3$: $S_6 = 1 \cdot \frac{3^6 - 1}{3 - 1} = \frac{729 - 1}{2} = \frac{728}{2} = 364$.'
+    explanation: |
+      To suma $6$ wyrazów ciągu geometrycznego o $a_1 = 1$ oraz $q = 3$:
+
+      $$
+      S_6 = 1 \cdot \frac{3^6 - 1}{3 - 1}
+      $$
+
+      $$
+      S_6 = \frac{729 - 1}{2}
+      $$
+
+      $$
+      S_6 = \frac{728}{2} = 364
+      $$
   - question: 'Liczby $4$, $x$, $9$ są trzema kolejnymi wyrazami ciągu geometrycznego. Wszystkie możliwe wartości liczby $x$ to:'
     options:
       - text: '$x = 6$ lub $x = -6$'
@@ -206,7 +309,18 @@ questions:
         feedback: 'Liczba $6{,}5 = \frac{4 + 9}{2}$ to średnia arytmetyczna, a tu mamy ciąg geometryczny ($x^2 = 4 \cdot 9$).'
       - text: '$x = 36$'
         feedback: 'Liczba $36$ to $x^2$, należy jeszcze wyciągnąć pierwiastek (pamiętając o obu znakach!).'
-    explanation: 'Z własności trzech kolejnych wyrazów $x^2 = 4 \cdot 9 = 36$, skąd $x = 6$ (ciąg rosnący o $q = \frac{3}{2}$) lub $x = -6$ (ciąg naprzemienny o $q = -\frac{3}{2}$).'
+    explanation: |
+      Z własności trzech kolejnych wyrazów ciągu geometrycznego:
+
+      $$
+      x^2 = 4 \cdot 9
+      $$
+
+      $$
+      x^2 = 36
+      $$
+
+      Stąd $x = 6$ (ciąg rosnący o $q = \frac{3}{2}$) lub $x = -6$ (ciąg naprzemienny o $q = -\frac{3}{2}$).
 ```
 
 ## Podsumowanie

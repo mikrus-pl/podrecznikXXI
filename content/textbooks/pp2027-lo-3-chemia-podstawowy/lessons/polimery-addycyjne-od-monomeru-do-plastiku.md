@@ -79,17 +79,27 @@ steps:
     text: 'Każdy z dwóch atomów węgla łańcucha głównego ma teraz tylko 3 wiązania, więc zamykają one swoje „wolne ręce” między sobą! Otrzymujesz monomer: $\text{CH}_2=\text{CHCl}$ (chloroeten, czyli chlorek winylu).'
   - icon: ✅
     title: 'Krok 4: Kontrola czterowartościowości węgla'
-    text: 'Policz wiązania przy każdym atomie węgla w monomerze: pierwszy ma $2$ z wodorem + $2$ podwójne $= 4$; drugi ma $1$ z wodorem + $1$ z chlorem + $2$ podwójne $= 4$. Jeśli coś się nie zgadza, sprawdź, czy nie brakuje żadnego podstawnika!'
+    text: 'Policz wiązania przy każdym atomie węgla w monomerze: pierwszy tworzy $2 + 2 = 4$ wiązania ($2$ z wodorem i $2$ w wiązaniu podwójnym), a drugi tworzy $1 + 1 + 2 = 4$ wiązania ($1$ z wodorem, $1$ z chlorem i $2$ w wiązaniu podwójnym). Jeśli suma jest inna niż $4$, sprawdź, czy nie brakuje żadnego podstawnika!'
 done: Teraz odczytasz monomer z każdego polimeru addycyjnego!
 ```
 
-Sprawdźmy ten sam algorytm na bardziej „kosmicznym” przykładzie – **PMMA** (pleksi), którego mer ma aż dwa różne podstawniki przy drugim atomie węgla:
-
-$$
-\left[-\text{CH}_2-\text{C}(\text{CH}_3)(\text{COOCH}_3)-\right]_n \quad \Longrightarrow \quad \text{monomer: } \text{CH}_2=\text{C}(\text{CH}_3)\text{COOCH}_3
-$$
-
-Widzisz? Zawsze pracujesz wyłącznie na **dwóch atomach węgla z głównego łańcucha**, a boczne podstawniki (choćby były wielkie jak pierścień benzenowy albo grupa estrowa) przepisujesz bez żadnych zmian!
+```derivation
+title: 'Przykład – Wyznaczenie monomeru dla PMMA (pleksi)'
+intro: 'Sprawdźmy ten sam algorytm na bardziej rozbudowanym przykładzie – **PMMA** (pleksi), którego mer ma aż dwa różne podstawniki boczne przy drugim atomie węgla: grupę metylową ($-\text{CH}_3$) oraz grupę estrową ($-\text{COOCH}_3$).'
+steps:
+  - label: 'Krok 1 – Wzór polimeru z wyodrębnionym merem'
+    eq: '\left[-\text{CH}_2-\text{C}(\text{CH}_3)(\text{COOCH}_3)-\right]_n'
+    op: 'Usuwamy nawiasy kwadratowe, literę $n$ i wiązania zewnętrzne'
+    why: 'Zawsze pracujemy wyłącznie na dwóch atomach węgla z głównego łańcucha – boczne podstawniki (nawet rozbudowane, jak grupa estrowa czy pierścień benzenowy) przepisujemy bez żadnych zmian.'
+  - label: 'Krok 2 – Sam mer z otwartymi końcami'
+    eq: '\cdot\text{CH}_2-\text{C}(\text{CH}_3)(\text{COOCH}_3)\cdot'
+    op: 'Zamykamy wolne końce w wiązanie podwójne $\text{C}=\text{C}$'
+    why: 'Każdy z dwóch atomów węgla łańcucha głównego ma teraz tylko $3$ wiązania. Połączenie ich drugim wiązaniem między sobą przywraca czterowartościowość węgla.'
+  - label: 'Krok 3 – Wzór monomeru (metakrylan metylu)'
+    eq: '\text{CH}_2=\text{C}(\text{CH}_3)\text{COOCH}_3'
+    note: 'Kontrola wartościowości węgla: pierwszy węgiel tworzy $2 + 2 = 4$ wiązania, a drugi ma $2$ wiązania z pierwszym węglem oraz po $1$ wiązaniu z grupami $-\text{CH}_3$ i $-\text{COOCH}_3$, czyli także $4$.'
+result: 'Monomerem potrzebnym do otrzymania pleksi (PMMA) jest **metakrylan metylu** o wzorze $\text{CH}_2=\text{C}(\text{CH}_3)\text{COOCH}_3$.'
+```
 
 ## Wielka szóstka polimerów addycyjnych: jak podstawnik zmienia wszystko?
 
@@ -149,27 +159,54 @@ pairs:
 
 ```reveal
 title: 'Zadanie 1: Odzyskaj monomer ze wzoru nieznanego polimeru'
-prompt: 'Poniżej zapisano fragment łańcucha polimeru addycyjnego stosowanego do produkcji włókien syntetycznych przypominających wełnę (poli(akrylonitrylu)): $-\text{CH}_2-\text{CH}(\text{CN})-\text{CH}_2-\text{CH}(\text{CN})-\text{CH}_2-\text{CH}(\text{CN})-$. (a) Zapisz wzór polimeru w nawiasach kwadratowych z zaznaczonym merem. (b) Zapisz wzór półstrukturalny monomeru.'
-hint: 'Znajdź powtarzający się dwuwęglowy fragment łańcucha głównego, a potem zamknij jego zewnętrzne wiązania w wiązanie podwójne $\text{C}=\text{C}$.'
-answer: |
-  **(a) Wzór polimeru (mer w nawiasie):** $[-\text{CH}_2-\text{CH}(\text{CN})-]_n$. Powtarzającym się merem jest fragment $-\text{CH}_2-\text{CH}(\text{CN})-$.
+prompt: |
+  Poniżej zapisano fragment łańcucha polimeru addycyjnego stosowanego do produkcji włókien syntetycznych przypominających wełnę (poli(akrylonitrylu)):
 
-  **(b) Wzór monomeru (akrylonitryl):** $\text{CH}_2=\text{CH}-\text{CN}$.
-  *(Kontrola: oba atomy węgla z wiązania podwójnego mają po $4$ wiązania – zgadza się!)*
+  $$
+  -\text{CH}_2-\text{CH}(\text{CN})-\text{CH}_2-\text{CH}(\text{CN})-\text{CH}_2-\text{CH}(\text{CN})-
+  $$
+
+  (a) Zapisz wzór polimeru w nawiasach kwadratowych z zaznaczonym merem.
+  (b) Zapisz wzór półstrukturalny monomeru.
+hint: 'Znajdź powtarzający się dwuwęglowy fragment łańcucha głównego, a potem zamknij jego zewnętrzne wiązania w wiązanie podwójne $\text{C}=\text{C}$.'
+steps:
+  - label: 'Krok 1 – Wyodrębnienie powtarzającego się meru'
+    text: 'W łańcuchu głównym co dwa atomy węgla powtarza się identyczny fragment z boczną grupą $-\text{CN}$:'
+    eq: '-\text{CH}_2-\text{CH}(\text{CN})-'
+    op: 'Ujmujemy mer w nawias kwadratowy i dopisujemy indeks $n$'
+    why: 'Indeks $n$ (stopień polimeryzacji) oznacza liczbę takich samych merów połączonych w jeden długi łańcuch polimeru.'
+  - label: 'Krok 2 – Wzór polimeru (część a)'
+    eq: '\left[-\text{CH}_2-\text{CH}(\text{CN})-\right]_n'
+    op: 'Usuwamy nawiasy, indeks $n$ oraz wiązania zewnętrzne i zamykamy je w wiązanie podwójne $\text{C}=\text{C}$'
+    why: 'W polimeryzacji addycyjnej łańcuch powstaje przez otwarcie wiązania podwójnego w monomerze – cofając ten proces, odtwarzamy wiązanie $\text{C}=\text{C}$ między dwoma atomami węgla szkieletu, a grupę boczną $-\text{CN}$ przepisujemy bez zmian.'
+  - label: 'Krok 3 – Wzór monomeru (część b)'
+    eq: '\text{CH}_2=\text{CH}-\text{CN}'
+    note: 'Kontrola czterowartościowości: pierwszy węgiel tworzy $2 + 2 = 4$ wiązania, a drugi $2 + 1 + 1 = 4$ wiązania – zgadza się.'
+result: '**(a)** Wzór polimeru to $\left[-\text{CH}_2-\text{CH}(\text{CN})-\right]_n$ (mer: $-\text{CH}_2-\text{CH}(\text{CN})-$). **(b)** Wzór monomeru (akrylonitrylu) to $\text{CH}_2=\text{CH}-\text{CN}$.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Ile cząsteczek etenu wchodzi w jedną makrocząsteczkę PE?'
 prompt: 'Średnia masa cząsteczkowa pewnego gatunku polietylenu wynosi $M_{\text{PE}} = 140\,000\text{ u}$. Oblicz średni stopień polimeryzacji $n$ tego polimeru (czyli liczbę merów w jednym łańcuchu). Przyjmij masy atomowe: $m_{\text{C}} = 12\text{ u}$, $m_{\text{H}} = 1\text{ u}$.'
 hint: 'Najpierw oblicz masę jednego meru $-\text{CH}_2-\text{CH}_2-$ (jest taka sama jak masa cząsteczki monomeru $\text{C}_2\text{H}_4$, bo w polimeryzacji addycyjnej nic się nie odłącza!), a potem podziel masę polimeru przez masę meru.'
-answer: |
-  **Krok 1:** Masa jednego meru $-\text{CH}_2-\text{CH}_2-$:
-  $M_{\text{mer}} = 2 \cdot 12\text{ u} + 4 \cdot 1\text{ u} = 28\text{ u}$.
-
-  **Krok 2:** Stopień polimeryzacji $n$:
-  $n = \frac{140\,000\text{ u}}{28\text{ u}} = 5000$.
-
-  Jedna makrocząsteczka tego polietylenu powstała z połączenia średnio **$5000$ cząsteczek gazowego etenu** (czyli zawiera aż $10\,000$ atomów węgla w łańcuchu!).
+steps:
+  - label: 'Krok 1 – Masa jednego meru polietylenu'
+    text: 'Mer $-\text{CH}_2-\text{CH}_2-$ składa się z $2$ atomów węgla i $4$ atomów wodoru (dokładnie tyle samo co cząsteczka etenu $\text{C}_2\text{H}_4$):'
+    eq: 'M_{\text{mer}} = 2 \cdot 12\text{ u} + 4 \cdot 1\text{ u}'
+    op: 'Obliczamy sumę mas atomowych'
+    why: 'W polimeryzacji addycyjnej nie odłącza się żaden produkt uboczny, dlatego masa pojedynczego meru jest równa masie cząsteczkowej monomeru.'
+  - eq: 'M_{\text{mer}} = 28\text{ u}'
+    op: 'Zapisujemy wzór na średni stopień polimeryzacji $n$'
+    why: 'Cała makrocząsteczka zawiera $n$ identycznych merów, czyli $M_{\text{PE}} = n \cdot M_{\text{mer}}$. Dzieląc obie strony przez $M_{\text{mer}}$, wyznaczamy $n$.'
+  - label: 'Krok 2 – Obliczenie stopnia polimeryzacji'
+    eq: 'n = \frac{M_{\text{PE}}}{M_{\text{mer}}}'
+    op: 'Podstawiamy dane liczbowe z jednostkami'
+    why: 'Dzielimy średnią masę całego łańcucha ($140\,000\text{ u}$) przez masę jednego meru ($28\text{ u}$). Jednostki $\text{u}$ skracają się, dając bezwymiarową liczbę merów.'
+  - eq: 'n = \frac{140\,000\text{ u}}{28\text{ u}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Ponieważ $140 : 28 = 5$, iloraz $140\,000$ przez $28$ wynosi dokładnie $5\,000$.'
+  - eq: 'n = 5\,000'
+result: 'Średni stopień polimeryzacji wynosi **$n = 5\,000$**. Jedna makrocząsteczka tego polietylenu powstała z połączenia średnio **$5\,000$ cząsteczek gazowego etenu** (czyli zawiera aż $10\,000$ atomów węgla w łańcuchu!).'
 ```
 
 ## Sprawdź się

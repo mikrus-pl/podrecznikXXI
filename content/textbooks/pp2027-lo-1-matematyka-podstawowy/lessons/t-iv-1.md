@@ -103,14 +103,26 @@ To samo dzieje się w **każdej** figurze płaskiej – w tym w każdym trójką
 - **obwód** (suma boków) rośnie **$k$ razy**: $\text{Obw}' = k \cdot \text{Obw}$,
 - natomiast **pole** rośnie aż **$k^2$ razy**:
 
-$$
-P' = \frac{1}{2} \cdot (k \cdot a) \cdot (k \cdot h) = k^2 \cdot \left(\frac{1}{2} a h\right) = k^2 \cdot P
-$$
+```derivation
+title: 'Wyprowadzenie wzoru na pole trójkąta podobnego w skali k'
+steps:
+  - eq: 'P'' = \frac{1}{2} \cdot a'' \cdot h'''
+    op: 'Podstawiamy przeskalowane wymiary: $a'' = k \cdot a$ oraz $h'' = k \cdot h$'
+    why: 'W figurze podobnej w skali $k$ każdy odcinek – zarówno podstawa, jak i wysokość – rośnie dokładnie $k$ razy.'
+  - eq: 'P'' = \frac{1}{2} \cdot (k \cdot a) \cdot (k \cdot h)'
+    op: 'Wyłączamy iloczyn $k \cdot k = k^2$ przed wyrażenie na pole wyjściowego trójkąta'
+    why: 'Korzystamy z przemienności i łączności mnożenia, aby wydzielić znany wzór $P = \frac{1}{2}ah$.'
+  - eq: 'P'' = k^2 \cdot \left(\frac{1}{2} a h\right)'
+    op: 'Zastępujemy $\frac{1}{2}ah$ polem $P$ pierwszego trójkąta'
+    why: 'Dzięki temu otrzymujemy uniwersalny związek między polami dowolnych figur podobnych.'
+  - eq: 'P'' = k^2 \cdot P'
+result: 'Pole figury podobnej w skali $k$ jest **$k^2$ razy** większe (lub mniejsze) od pola oryginału.'
+```
 
 ```callout
 kind: ciekawostka
 title: Paradoks pizzerii – jak nie przepłacić za pizzę?
-text: 'Pizzeria sprzedaje pizzę o średnicy $20\ \text{cm}$ za $25\ \text{zł}$ oraz dużą pizzę o średnicy $40\ \text{cm}$ za $55\ \text{zł}$. Średnica wzrosła $k = 2$ razy, a cena tylko nieco ponad dwukrotnie. Ile razy więcej pizzy dostajesz? Koła są zawsze figurami podobnymi, więc powierzchnia rośnie **$k^2 = 2^2 = 4$ razy**! Jedna duża pizza $40\ \text{cm}$ to tyle samo jedzenia co **cztery** małe pizze $20\ \text{cm}$ (które kosztowałyby $100\ \text{zł}$).'
+text: 'Pizzeria sprzedaje pizzę o średnicy $20\ \text{cm}$ za $25\ \text{zł}$ oraz dużą pizzę o średnicy $40\ \text{cm}$ za $55\ \text{zł}$. Średnica wzrosła $k = 2$ razy, a cena tylko nieco ponad dwukrotnie. Ile razy więcej pizzy dostajesz? Koła są zawsze figurami podobnymi, więc powierzchnia rośnie **$k^2 = 4$ razy** (bo $2^2 = 4$)! Jedna duża pizza $40\ \text{cm}$ to tyle samo jedzenia co **cztery** małe pizze $20\ \text{cm}$ (które kosztowałyby $100\ \text{zł}$).'
 ```
 
 ## Trzy klasyczne sytuacje z zadań
@@ -178,24 +190,51 @@ Według przekazu historycznego grecki uczony Tales z Miletu zmierzył wysokość
 
 Ponieważ Słońce jest niezwykle daleko, jego promienie padają na Ziemię równolegle. Dlatego słupek i jego cień tworzą z promieniem słonecznym trójkąt prostokątny **podobny (cecha KK!)** do trójkąta utworzonego przez drzewo i cień drzewa.
 
-Przykład: słupek o wysokości $1{,}5\ \text{m}$ rzuca cień długości $2\ \text{m}$. W tej samej chwili pobliskie drzewo rzuca cień długości $12\ \text{m}$. Jaka jest wysokość $H$ drzewa?
-- Skala podobieństwa cieni (i całych trójkątów) wynosi $k = \frac{12}{2} = 6$.
-- Zatem drzewo jest $6$ razy wyższe od słupka:
-$$
-\frac{H}{1{,}5} = \frac{12}{2} \implies H = 1{,}5 \cdot 6 = 9\ \text{m}
-$$
+```derivation
+title: 'Przykład – Wyznaczanie wysokości drzewa z długości cienia'
+intro: 'Słupek o wysokości $1{,}5\ \text{m}$ rzuca cień długości $2\ \text{m}$. W tej samej chwili pobliskie drzewo rzuca cień długości $12\ \text{m}$. Obliczmy wysokość $H$ drzewa.'
+steps:
+  - label: 'Krok 1 – Wyznaczenie skali podobieństwa z cieni'
+    eq: 'k = \frac{12}{2} = 6'
+    op: 'Układamy proporcję odpowiadających sobie wysokości i cieni'
+    why: 'Oba trójkąty prostokątne są podobne z cechy KK, więc drzewo jest dokładnie $k = 6$ razy wyższe od słupka.'
+  - label: 'Krok 2 – Wyznaczenie wysokości drzewa'
+    eq: '\frac{H}{1{,}5} = \frac{12}{2}'
+    op: 'Mnożymy obie strony przez $1{,}5$'
+    why: 'Izolujemy szukaną wysokość $H$ po lewej stronie równania.'
+  - eq: 'H = 1{,}5 \cdot 6 = 9\ \text{m}'
+result: 'Drzewo ma wysokość **$9\ \text{m}$**.'
+```
 
 ### 2. Skala mapy (odległość kontra powierzchnia)
-Mapa turystyczna w skali $1 : 50\,000$ oznacza, że $1\ \text{cm}$ na mapie odpowiada $50\,000\ \text{cm} = 500\ \text{m} = 0{,}5\ \text{km}$ w terenie.
-- Droga o długości $4\ \text{cm}$ na mapie ma w terenie $4 \cdot 0{,}5\ \text{km} = 2\ \text{km}$.
-- A jezioro o powierzchni $4\ \text{cm}^2$ na tej samej mapie? Skoro $1\ \text{cm}$ odpowiada $0{,}5\ \text{km}$, to **$1\ \text{cm}^2$** odpowiada $(0{,}5\ \text{km})^2 = \mathbf{0{,}25\ \text{km}^2}$! Zatem jezioro ma w terenie powierzchnię $4 \cdot 0{,}25 = 1\ \text{km}^2$ (a nie $2\ \text{km}^2$!).
+
+```derivation
+title: 'Przykład – Odległość i powierzchnia na mapie w skali 1 : 50 000'
+intro: 'Sprawdźmy, jakim wymiarom w terenie odpowiadają droga o długości $4\ \text{cm}$ oraz jezioro o powierzchni $4\ \text{cm}^2$ na mapie w skali $1 : 50\,000$.'
+steps:
+  - label: 'Krok 1 – Przeliczenie skali dla długości'
+    eq: '1\ \text{cm na mapie} \leftrightarrow 50\,000\ \text{cm w terenie}'
+    op: 'Zamieniamy centymetry na metry, a następnie na kilometry'
+    why: '$1\ \text{m} = 100\ \text{cm}$, więc $50\,000\ \text{cm} = 500\ \text{m}$, a $500\ \text{m} = 0{,}5\ \text{km}$.'
+  - eq: '1\ \text{cm na mapie} \leftrightarrow 0{,}5\ \text{km w terenie}'
+    op: 'Obliczamy długość drogi o długości $4\ \text{cm}$ na mapie'
+    why: 'Długości przeliczamy liniowo – mnożymy przez $0{,}5\ \text{km}$.'
+  - label: 'Krok 2 – Długość drogi w terenie'
+    eq: '4 \cdot 0{,}5\ \text{km} = 2\ \text{km}'
+  - label: 'Krok 3 – Przeliczenie skali dla powierzchni'
+    eq: '1\ \text{cm}^2\ \text{na mapie} \leftrightarrow (0{,}5\ \text{km})^2 = 0{,}25\ \text{km}^2\ \text{w terenie}'
+    op: 'Obliczamy powierzchnię jeziora o polu $4\ \text{cm}^2$ na mapie'
+    why: 'Powierzchnia rośnie z kwadratem skali, więc $1\ \text{cm}^2$ odpowiada $(0{,}5\ \text{km})^2 = 0{,}25\ \text{km}^2$, a nie $0{,}5\ \text{km}^2$.'
+  - eq: '4 \cdot 0{,}25\ \text{km}^2 = 1\ \text{km}^2'
+result: 'Droga ma w terenie długość **$2\ \text{km}$**, natomiast jezioro ma powierzchnię **$1\ \text{km}^2$** (a nie $2\ \text{km}^2$!).'
+```
 
 ### 3. Trójkąty podobne w trapezie
 Narysuj dowolny trapez o równoległych podstawach $AB$ i $CD$, a następnie poprowadź obie jego przekątne, które przecinają się w punkcie $S$. Powstają dwa trójkąty: dolny $\triangle ABS$ i górny $\triangle CDS$.
 - Kąty przy wierzchołku $S$ są **kątami wierzchołkowymi**, więc są równe.
 - Ponieważ podstawy $AB \parallel CD$, kąty $\angle SAB$ i $\angle SCD$ są **kątami naprzemianległymi**, więc też są równe.
 
-Na mocy cechy **KK** trójkąty $\triangle ABS$ i $\triangle CDS$ są **zawsze podobne**! Skala podobieństwa jest od razu równa stosunkowi długości podstaw: $k = \frac{|AB|}{|CD|}$. Dzięki temu błyskawicznie wyznaczasz fragmenty przekątnych oraz stosunek pól tych dwóch trójkątów ($\frac{P_{ABS}}{P_{CDS}} = k^2$).
+Na mocy cechy **KK** trójkąty $\triangle ABS$ i $\triangle CDS$ są **zawsze podobne**! Skala podobieństwa jest od razu równa stosunkowi długości podstaw: $k = \frac{\lvert AB \rvert}{\lvert CD \rvert}$. Dzięki temu błyskawicznie wyznaczasz fragmenty przekątnych oraz stosunek pól tych dwóch trójkątów ($\frac{P_{ABS}}{P_{CDS}} = k^2$).
 
 ```steps
 title: Plan rozwiązywania każdego zadania z podobieństwa
@@ -228,21 +267,64 @@ pairs:
 title: 'Zadanie 1: Wysokość latarni z cienia'
 prompt: 'Osoba o wzroście $1{,}8\ \text{m}$ stoi w słoneczny dzień obok latarni i rzuca cień długości $2{,}4\ \text{m}$. W tym samym momencie cień latarni ma długość $10\ \text{m}$. Oblicz wysokość latarni.'
 hint: 'Ułóż proporcję: stosunek wysokości latarni do wzrostu osoby równa się stosunkowi długości ich cieni.'
-answer: 'Oznaczmy wysokość latarni przez $H$. Z podobieństwa trójkątów prostokątnych (cecha KK) mamy: $\frac{H}{1{,}8} = \frac{10}{2{,}4}$. Mnożymy obie strony przez $1{,}8$: $H = \frac{10 \cdot 1{,}8}{2{,}4} = \frac{18}{2{,}4} = \frac{180}{24} = 7{,}5\ \text{m}$. Latarnia ma wysokość **$7{,}5\ \text{m}$**.'
+steps:
+  - label: 'Krok 1 – Ułożenie proporcji z podobieństwa (cecha KK)'
+    text: 'Oznaczmy wysokość latarni przez $H$. Ponieważ promienie słoneczne padają równolegle, oba trójkąty prostokątne są podobne:'
+    eq: '\frac{H}{1{,}8} = \frac{10}{2{,}4}'
+    op: 'Mnożymy obie strony przez $1{,}8$'
+    why: 'Wyznaczamy szukaną wysokość $H$ z proporcji.'
+  - label: 'Krok 2 – Obliczenie wysokości $H$'
+    eq: 'H = \frac{10 \cdot 1{,}8}{2{,}4}'
+    op: 'Mnożymy w liczniku ($10 \cdot 1{,}8 = 18$)'
+    why: 'Pozbywamy się ułamka dziesiętnego w liczniku.'
+  - eq: 'H = \frac{18}{2{,}4}'
+    op: 'Rozszerzamy ułamek przez $10$, aby usunąć przecinek z mianownika'
+    why: 'Dzielenie liczb całkowitych $\frac{180}{24}$ jest łatwiejsze do skrócenia bez kalkulatora.'
+  - eq: 'H = \frac{180}{24} = 7{,}5\ \text{m}'
+result: 'Latarnia ma wysokość **$7{,}5\ \text{m}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Pola i obwody trójkątów podobnych'
 prompt: 'Trójkąt $T_1$ ma obwód $20\ \text{cm}$ i pole $18\ \text{cm}^2$. Trójkąt $T_2$ jest do niego podobny, a jego pole wynosi $50\ \text{cm}^2$. Oblicz obwód trójkąta $T_2$.'
 hint: 'Ze stosunku pól $\frac{P_2}{P_1}$ wyznacz najpierw $k^2$, potem spierwiastkuj, aby dostać skalę $k$, i dopiero wtedy pomnóż obwód przez $k$.'
-answer: 'Stosunek pól jest równy kwadratowi skali podobieństwa: $k^2 = \frac{P_2}{P_1} = \frac{50}{18} = \frac{25}{9}$. Ponieważ skala jest dodatnia ($k > 0$), wyciągamy pierwiastek: $k = \sqrt{\frac{25}{9}} = \frac{5}{3}$. Obwód rośnie $k$ razy, więc: $\text{Obw}_2 = \frac{5}{3} \cdot 20 = \frac{100}{3} = 33\frac{1}{3}\ \text{cm}$.'
+steps:
+  - label: 'Krok 1 – Wyznaczenie kwadratu skali podobieństwa'
+    text: 'Stosunek pól figur podobnych jest równy kwadratowi skali podobieństwa $k^2$:'
+    eq: 'k^2 = \frac{P_2}{P_1} = \frac{50}{18}'
+    op: 'Skracamy ułamek przez $2$'
+    why: 'Otrzymujemy ułamek, którego licznik i mianownik są pełnymi kwadratami ($25 = 5^2$, $9 = 3^2$).'
+  - eq: 'k^2 = \frac{25}{9}'
+    op: 'Wyciągamy pierwiastek kwadratowy (pamiętając, że skala $k > 0$)'
+    why: 'Do obliczenia obwodu potrzebujemy samej skali podobieństwa $k$, a nie jej kwadratu $k^2$.'
+  - label: 'Krok 2 – Wyznaczenie skali podobieństwa $k$'
+    eq: 'k = \sqrt{\frac{25}{9}} = \frac{5}{3}'
+    op: 'Mnożymy obwód trójkąta $T_1$ przez skalę $k$'
+    why: 'Obwody figur podobnych zmieniają się dokładnie w skali $k$ (w przeciwieństwie do pól, które zmieniają się w skali $k^2$).'
+  - label: 'Krok 3 – Obliczenie obwodu trójkąta $T_2$'
+    eq: '\text{Obw}_2 = \frac{5}{3} \cdot 20 = \frac{100}{3}\ \text{cm}'
+    op: 'Wyłączamy całości z ułamka niewłaściwego'
+    why: 'Zapis jako liczba mieszana ułatwia odczytanie długości w centymetrach.'
+  - eq: '\text{Obw}_2 = 33\frac{1}{3}\ \text{cm}'
+result: 'Obwód trójkąta $T_2$ wynosi **$33\frac{1}{3}\ \text{cm}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Przekątne w trapezie'
-prompt: 'W trapezie $ABCD$ podstawy mają długości $|AB| = 12\ \text{cm}$ oraz $|CD| = 4\ \text{cm}$. Przekątne przecinają się w punkcie $S$, a pole trójkąta $CDS$ wynosi $5\ \text{cm}^2$. Oblicz pole trójkąta $ABS$.'
+prompt: 'W trapezie $ABCD$ podstawy mają długości $\lvert AB \rvert = 12\ \text{cm}$ oraz $\lvert CD \rvert = 4\ \text{cm}$. Przekątne przecinają się w punkcie $S$, a pole trójkąta $CDS$ wynosi $5\ \text{cm}^2$. Oblicz pole trójkąta $ABS$.'
 hint: 'Trójkąty $ABS$ i $CDS$ są podobne (cecha KK). Znajdź skalę podobieństwa ze stosunku podstaw, a potem podnieś ją do kwadratu!'
-answer: 'Skala podobieństwa trójkąta $ABS$ do trójkąta $CDS$ wynosi $k = \frac{|AB|}{|CD|} = \frac{12}{4} = 3$. Zatem pole trójkąta $ABS$ jest $k^2 = 3^2 = 9$ razy większe od pola trójkąta $CDS$: $P_{ABS} = 9 \cdot 5 = 45\ \text{cm}^2$.'
+steps:
+  - label: 'Krok 1 – Skala podobieństwa trójkątów $\triangle ABS$ i $\triangle CDS$'
+    text: 'Ponieważ podstawy $AB$ i $CD$ są równoległe, trójkąty $\triangle ABS$ i $\triangle CDS$ są podobne (cecha KK), a ich skala podobieństwa to stosunek podstaw:'
+    eq: 'k = \frac{\lvert AB \rvert}{\lvert CD \rvert} = \frac{12}{4} = 3'
+    op: 'Podnosimy skalę podobieństwa do kwadratu'
+    why: 'Pytanie dotyczy pola trójkąta, a stosunek pól figur podobnych jest równy $k^2$, nie $k$.'
+  - label: 'Krok 2 – Stosunek pól i obliczenie pola $\triangle ABS$'
+    eq: 'k^2 = 3^2 = 9'
+    op: 'Mnożymy pole trójkąta $CDS$ przez $k^2 = 9$'
+    why: 'Trójkąt $ABS$ ma boki $3$ razy dłuższe niż trójkąt $CDS$, więc jego pole jest $9$ razy większe.'
+  - eq: 'P_{ABS} = 9 \cdot 5\ \text{cm}^2 = 45\ \text{cm}^2'
+result: 'Pole trójkąta $ABS$ wynosi **$45\ \text{cm}^2$**.'
 ```
 
 ## Sprawdź się
@@ -255,9 +337,9 @@ questions:
       - text: '$20$'
         correct: true
       - text: '$14$'
-        feedback: 'W podobieństwie boki się **mnoży** przez skalę, a nie dodaje tę samą liczbę ($+6$)! Skala to $k = \frac{10}{4} = 2{,}5$, więc najdłuższy bok to $8 \cdot 2{,}5 = 20$.'
+        feedback: 'W podobieństwie boki się **mnoży** przez skalę, a nie dodaje tę samą liczbę ($+6$)! Skala wynosi $\frac{10}{4} = 2{,}5$, więc najdłuższy bok to $8 \cdot 2{,}5 = 20$.'
       - text: '$16$'
-        feedback: 'Policz dokładnie skalę z najkrótszych boków: $k = \frac{10}{4} = 2{,}5$. Teraz pomnóż $8 \cdot 2{,}5 = 20$.'
+        feedback: 'Policz dokładnie skalę z najkrótszych boków: $\frac{10}{4} = 2{,}5$. Teraz pomnóż $8 \cdot 2{,}5 = 20$.'
       - text: '$18$'
         feedback: 'Najkrótszy bok wzrósł $2{,}5$ razy, więc najdłuższy również musi wzrosnąć $2{,}5$ razy: $8 \cdot 2{,}5 = 20$.'
   - question: 'Jeśli wszystkie boki trójkąta zwiększymy $5$ razy, to jego pole:'
@@ -265,7 +347,7 @@ questions:
       - text: 'wzrośnie $25$ razy.'
         correct: true
       - text: 'wzrośnie $5$ razy.'
-        feedback: '$5$ razy wzrośnie obwód, natomiast pole rośnie z kwadratem skali: $k^2 = 5^2 = 25$.'
+        feedback: '$5$ razy wzrośnie obwód, natomiast pole rośnie z kwadratem skali, czyli $5^2 = 25$ razy.'
       - text: 'wzrośnie $10$ razy.'
         feedback: 'Podnosimy skalę do kwadratu ($5^2 = 25$), a nie mnożymy przez $2$.'
   - question: 'Która para trójkątów NA PEWNO jest podobna?'
@@ -289,9 +371,9 @@ questions:
       - text: '$12\ \text{ha}$'
         correct: true
       - text: '$6\ \text{ha}$'
-        feedback: '$1\ \text{cm}$ na mapie to $20\,000\ \text{cm} = 200\ \text{m}$. Zatem $1\ \text{cm}^2$ to $200\ \text{m} \cdot 200\ \text{m} = 40\,000\ \text{m}^2 = 4\ \text{ha}$. Dla $3\ \text{cm}^2$ mamy $3 \cdot 4 = 12\ \text{ha}$.'
+        feedback: '$1\ \text{cm}$ na mapie to $200\ \text{m}$ w terenie, więc $1\ \text{cm}^2$ odpowiada polu $40\,000\ \text{m}^2$, czyli $4\ \text{ha}$. Dla $3\ \text{cm}^2$ dostajemy $3 \cdot 4 = 12\ \text{ha}$.'
       - text: '$0{,}6\ \text{ha}$'
-        feedback: 'Pamiętaj, że przy powierzchni skalę trzeba podnieść do kwadratu: $1\ \text{cm}^2$ odpowiada $(200\ \text{m})^2 = 40\,000\ \text{m}^2 = 4\ \text{ha}$.'
+        feedback: 'Pamiętaj, że przy powierzchni skalę trzeba podnieść do kwadratu: $1\ \text{cm}^2$ odpowiada polu $(200\ \text{m})^2 = 40\,000\ \text{m}^2$, czyli $4\ \text{ha}$.'
 ```
 
 ## Podsumowanie

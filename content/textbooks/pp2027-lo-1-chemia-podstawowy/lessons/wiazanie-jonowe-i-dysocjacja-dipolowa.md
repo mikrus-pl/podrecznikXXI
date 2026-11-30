@@ -44,7 +44,7 @@ Jak silne jest to przyciąganie? W fizyce opisuje je prawo Coulomba, które w ch
 ```callout
 kind: uwaga
 title: 'Różnica elektroujemności – wskazówka, nie sztywne prawo'
-text: 'Jako szybką wskazówkę pomocniczą przyjmuje się w skali Paulinga próg $\Delta E \ge 1{,}7$ – dla chlorku sodu wynosi ona $\Delta E = 3{,}16 - 0{,}93 = 2{,}23$. Warto jednak pamiętać, że nie ma ostrej granicy między wiązaniem silnie spolaryzowanym a jonowym: na przykład fluorowodór $\text{HF}$ ma $\Delta E \approx 1{,}78$, a mimo to tworzy pojedyncze cząsteczki kowalencyjne. O jonowej naturze związku decydują przede wszystkim jego struktura krystaliczna i właściwości.'
+text: 'Jako szybką wskazówkę pomocniczą przyjmuje się w skali Paulinga próg $\Delta E \ge 1{,}7$ – dla chlorku sodu różnica ta wynosi $3{,}16 - 0{,}93 = 2{,}23$. Warto jednak pamiętać, że nie ma ostrej granicy między wiązaniem silnie spolaryzowanym a jonowym: na przykład fluorowodór $\text{HF}$ ma $\Delta E \approx 1{,}78$, a mimo to tworzy pojedyncze cząsteczki kowalencyjne. O jonowej naturze związku decydują przede wszystkim jego struktura krystaliczna i właściwości.'
 ```
 
 ### Dlaczego w soli kuchennej nie ma „cząsteczek” NaCl?
@@ -215,7 +215,7 @@ Przeanalizuj dokładnie poniższe zestawienie najważniejszych rozpuszczalnych s
 | Chlorek żelaza(III) | $\text{FeCl}_3 \xrightarrow{\text{H}_2\text{O}} \text{Fe}^{3+} + 3\ \text{Cl}^-$ | $(+3) + 3 \cdot (-1) = 0$ |
 | Węglan sodu | $\text{Na}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} 2\ \text{Na}^+ + \text{CO}_3^{2-}$ | $2 \cdot (+1) + (-2) = 0$ |
 | Azotan(V) wapnia | $\text{Ca(NO}_3)_2 \xrightarrow{\text{H}_2\text{O}} \text{Ca}^{2+} + 2\ \text{NO}_3^-$ | $(+2) + 2 \cdot (-1) = 0$ |
-| Siarczan(VI) glinu | $\text{Al}_2(\text{SO}_4)_3 \xrightarrow{\text{H}_2\text{O}} 2\ \text{Al}^{3+} + 3\ \text{SO}_4^{2-}$ | $2 \cdot (+3) + 3 \cdot (-2) = +6 - 6 = 0$ |
+| Siarczan(VI) glinu | $\text{Al}_2(\text{SO}_4)_3 \xrightarrow{\text{H}_2\text{O}} 2\ \text{Al}^{3+} + 3\ \text{SO}_4^{2-}$ | $2 \cdot (+3) + 3 \cdot (-2) = 0$ |
 | Wodorotlenek sodu | $\text{NaOH} \xrightarrow{\text{H}_2\text{O}} \text{Na}^+ + \text{OH}^-$ | $(+1) + (-1) = 0$ |
 | Wodorotlenek baru | $\text{Ba(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Ba}^{2+} + 2\ \text{OH}^-$ | $(+2) + 2 \cdot (-1) = 0$ |
 
@@ -251,7 +251,21 @@ pairs:
 title: 'Zadanie 1: Zapisz równania dysocjacji i sprawdź bilans ładunku'
 prompt: 'Zapisz równania dysocjacji elektrolitycznej w wodzie dla: a) chlorku magnezu ($\text{MgCl}_2$), b) fosforanu(V) potasu ($\text{K}_3\text{PO}_4$), c) siarczanu(VI) żelaza(III) ($\text{Fe}_2(\text{SO}_4)_3$).'
 hint: 'Pamiętaj, że aniony wieloatomowe ($\text{PO}_4^{3-}$, $\text{SO}_4^{2-}$) przechodzą do roztworu w całości, a suma ładunków po prawej stronie musi wynosić zero.'
-answer: 'a) $\text{MgCl}_2 \xrightarrow{\text{H}_2\text{O}} \text{Mg}^{2+} + 2\ \text{Cl}^-$ (ładunek: $+2 + 2 \cdot (-1) = 0$); b) $\text{K}_3\text{PO}_4 \xrightarrow{\text{H}_2\text{O}} 3\ \text{K}^+ + \text{PO}_4^{3-}$ (ładunek: $3 \cdot (+1) + (-3) = 0$); c) $\text{Fe}_2(\text{SO}_4)_3 \xrightarrow{\text{H}_2\text{O}} 2\ \text{Fe}^{3+} + 3\ \text{SO}_4^{2-}$ (ładunek: $2 \cdot (+3) + 3 \cdot (-2) = 0$).'
+steps:
+  - label: 'Podpunkt (a) – Chlorek magnezu (MgCl₂)'
+    eq: '\text{MgCl}_2 \xrightarrow{\text{H}_2\text{O}} \text{Mg}^{2+} + 2\ \text{Cl}^-'
+    note: 'Bilans ładunku: $(+2) + 2 \cdot (-1) = 0$.'
+    op: 'Zapisujemy dysocjację fosforanu(V) potasu ($\text{K}_3\text{PO}_4$)'
+    why: 'Indeks $3$ przy potasie zamieniamy we współczynnik przed $\text{K}^+$, a wieloatomowy anion $\text{PO}_4^{3-}$ przechodzi do roztworu w całości.'
+  - label: 'Podpunkt (b) – Fosforan(V) potasu (K₃PO₄)'
+    eq: '\text{K}_3\text{PO}_4 \xrightarrow{\text{H}_2\text{O}} 3\ \text{K}^+ + \text{PO}_4^{3-}'
+    note: 'Bilans ładunku: $3 \cdot (+1) + (-3) = 0$.'
+    op: 'Zapisujemy dysocjację siarczanu(VI) żelaza(III) ($\text{Fe}_2(\text{SO}_4)_3$)'
+    why: 'Trzy aniony $\text{SO}_4^{2-}$ wnoszą ładunek $-6$, więc dwa kationy żelaza muszą mieć ładunek $+3$ każdy ($\text{Fe}^{3+}$), aby całość była elektrycznie obojętna.'
+  - label: 'Podpunkt (c) – Siarczan(VI) żelaza(III) (Fe₂(SO₄)₃)'
+    eq: '\text{Fe}_2(\text{SO}_4)_3 \xrightarrow{\text{H}_2\text{O}} 2\ \text{Fe}^{3+} + 3\ \text{SO}_4^{2-}'
+    note: 'Bilans ładunku: $2 \cdot (+3) + 3 \cdot (-2) = 0$.'
+result: 'Wszystkie trzy równania spełniają zarówno bilans atomów, jak i bilans ładunku (suma ładunków wynosi $0$).'
 ```
 
 ```reveal
@@ -324,7 +338,14 @@ questions:
         correct: true
       - text: '$6$ jonów: trzy $\text{Fe}^+$ i trzy $\text{Cl}^-$'
         feedback: 'W $\text{FeCl}_3$ na jeden jon żelaza przypadają trzy jony chlorkowe.'
-    explanation: 'Zgodnie z równaniem $\text{FeCl}_3 \xrightarrow{\text{H}_2\text{O}} \text{Fe}^{3+} + 3\ \text{Cl}^-$ z jednej jednostki powstaje $1 + 3 = 4$ jony.'
+    explanation: |
+      Równanie dysocjacji chlorku żelaza(III) ma postać:
+
+      $$
+      \text{FeCl}_3 \xrightarrow{\text{H}_2\text{O}} \text{Fe}^{3+} + 3\ \text{Cl}^-
+      $$
+
+      Z jednej jednostki wzoru powstają więc $1 + 3 = 4$ jony.
 ```
 
 ## Podsumowanie

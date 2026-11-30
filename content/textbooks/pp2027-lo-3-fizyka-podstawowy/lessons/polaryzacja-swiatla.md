@@ -106,10 +106,28 @@ steps:
 done: 'Rozumiem działanie polaryzatorów skrzyżowanych!'
 ```
 
-```callout
-kind: ciekawostka
-title: 'Zagadka trzech polaryzatorów: jak dołożenie przeszkody rozjaśnia czerń?'
-text: 'Ustaw dwa polaryzatory skrzyżowane pod kątem $90^\circ$ – nie przechodzi przez nie żadne światło. Teraz wsuń **pomiędzy** nie trzeci polaryzator ustawiony skośnie pod kątem $45^\circ$. Zamiast zrobić się jeszcze ciemniej, układ nagle staje się **półprzezroczysty**! Dlaczego? Światło zza pierwszego filtru (pionowe) ma niezerową składową wzdłuż osi filtru środkowego ($45^\circ$), więc przechodzi przez niego z natężeniem $I_1 \cos^2 45^\circ = \frac{1}{2} I_1$, ale teraz drga już pod kątem $45^\circ$. A fala drgająca pod kątem $45^\circ$ ma z kolei niezerową składową poziomą, więc przechodzi też przez trzeci filtr z końcowym natężeniem $\frac{1}{2} I_1 \cos^2 45^\circ = \frac{1}{4} I_1$! Środkowy filtr nie „tworzy” światła, lecz wymusza nowy kierunek polaryzacji.'
+```derivation
+title: 'Zagadka trzech polaryzatorów – jak dołożenie przeszkody rozjaśnia czerń?'
+intro: 'Ustaw dwa polaryzatory skrzyżowane pod kątem $90^\circ$ (pionowy i poziomy) – nie przechodzi przez nie żadne światło. Teraz wsuń **pomiędzy** nie trzeci polaryzator ustawiony skośnie pod kątem $45^\circ$. Zamiast zrobić się jeszcze ciemniej, układ nagle staje się **półprzezroczysty**! Sprawdźmy za pomocą prawa Malusa, jaką część natężenia $I_1$ (zza pierwszego, pionowego filtru) przepuści cały układ.'
+steps:
+  - label: 'Krok 1 – Przejście przez filtr środkowy (kąt $45^\circ$)'
+    text: 'Światło zza pierwszego filtru drga pionowo i trafia na filtr środkowy ustawiony pod kątem $\alpha = 45^\circ$:'
+    eq: 'I_2 = I_1 \cos^2 45^\circ'
+    op: 'Podstawiamy $\cos^2 45^\circ = \frac{1}{2}$'
+    why: 'Symbol $I$ oznacza natężenie światła (ang. *intensity*, jednostka $\text{W/m}^2$). Pionowy wektor pola $\vec{E}$ ma niezerową składową wzdłuż osi $45^\circ$, dlatego połowa natężenia przechodzi dalej.'
+  - eq: 'I_2 = \frac{1}{2} I_1'
+    note: 'Fala wychodząca ze środkowego filtru drga już w nowym kierunku – pod kątem $45^\circ$.'
+    op: 'Stosujemy prawo Malusa dla trzeciego filtru (poziomego)'
+    why: 'Między kierunkiem drgań za środkowym filtrem ($45^\circ$) a osią ostatniego, poziomego filtru ($90^\circ$) kąt wynosi ponownie $45^\circ$. Fala ma więc niezerową składową poziomą.'
+  - label: 'Krok 2 – Przejście przez trzeci filtr (poziomy)'
+    eq: 'I_3 = I_2 \cos^2 45^\circ'
+    op: 'Podstawiamy $I_2 = \frac{1}{2} I_1$ oraz $\cos^2 45^\circ = \frac{1}{2}$'
+    why: 'Ostatni filtr przepuszcza połowę natężenia docierającego z filtru środkowego.'
+  - eq: 'I_3 = \frac{1}{2} I_1 \cdot \frac{1}{2}'
+    op: 'Mnożymy ułamki'
+    why: 'Otrzymujemy końcowe natężenie światła przechodzącego przez wszystkie trzy filtry.'
+  - eq: 'I_3 = \frac{1}{4} I_1'
+result: 'Przez układ trzech polaryzatorów przechodzi **jedna czwarta ($25\%$)** natężenia światła zza pierwszego filtru ($I_3 = \frac{1}{4} I_1$). Środkowy filtr nie „tworzy” światła, lecz wymusza nowy kierunek polaryzacji.'
 ```
 
 ## Okulary, ekrany LCD, kino 3D i ukryte naprężenia
@@ -225,7 +243,26 @@ questions:
         feedback: 'Każde przejście pod kątem $45^\circ$ redukuje natężenie o czynnik $\cos^2 45^\circ = \frac{1}{2}$, więc łącznie przejdzie $\frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$.'
       - text: 'Układ stanie się jeszcze ciemniejszy, bo doszła dodatkowa przeszkoda.'
         feedback: 'Ciemniej niż zero być nie może – a środkowy filtr ustawiony skośnie otwiera drogę części światła.'
-    explanation: 'Środkowy filtr przepuszcza składową równoległą do swojej osi ($45^\circ$), co daje $I_2 = \frac{1}{2} I_1$, a z tego trzeci filtr przepuszcza kolejną połowę: $I_3 = \frac{1}{4} I_1$.'
+    explanation: |
+      Środkowy filtr ustawiony pod kątem $45^\circ$ przepuszcza składową równoległą do swojej osi i zmienia kierunek polaryzacji światła na $45^\circ$:
+
+      $$
+      I_2 = I_1 \cos^2 45^\circ
+      $$
+
+      $$
+      I_2 = \frac{1}{2} I_1
+      $$
+
+      Trzeci filtr (poziomy, ustawiony pod kątem $45^\circ$ względem środkowego) przepuszcza kolejną połowę:
+
+      $$
+      I_3 = \frac{1}{2} I_1 \cdot \cos^2 45^\circ
+      $$
+
+      $$
+      I_3 = \frac{1}{4} I_1
+      $$
 ```
 
 ## Podsumowanie

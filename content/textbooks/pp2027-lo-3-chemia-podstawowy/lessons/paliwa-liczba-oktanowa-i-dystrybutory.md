@@ -186,12 +186,25 @@ answer: |
 title: 'Zadanie 2: Obliczenia na dystrybutorze E10'
 prompt: 'Do baku samochodu zatankowano dokładnie $45\text{ dm}^3$ (litrów) benzyny **95 E10**, w której rzeczywista zawartość bioetanolu wynosi maksymalną dopuszczalną wartość dla tej etykiety. Ile litrów bioetanolu znajduje się w zatankowanym paliwie? I dlaczego dla silnika z zapłonem iskrowym dodatek bioetanolu nie obniża, lecz pomaga utrzymać wysoką liczbę oktanową?'
 hint: 'E10 oznacza maksymalnie $10\%$ objętościowo bioetanolu. Pamiętaj o liczbie oktanowej czystego etanolu.'
-answer: |
-  **Obliczenie objętości bioetanolu:**
-  $10\%$ z $45\text{ dm}^3$ to:
-  $V_{\text{etanol}} = 0{,}10 \cdot 45\text{ dm}^3 = 4{,}5\text{ dm}^3$ (czyli $4{,}5\text{ litra}$ bioetanolu i $40{,}5\text{ litra}$ bazowej benzyny).
-
-  **Wpływ na liczbę oktanową:** Czysty etanol sam ma liczbę oktanową przekraczającą $100$ (wysoka odporność na przedwczesny samozapłon), więc jego dodatek nie pogarsza odporności paliwa na spalanie stukowe, a wręcz pomaga ją podnieść.
+steps:
+  - label: 'Krok 1 – Zapis zależności z etykiety E10'
+    text: 'Etykieta **E10** oznacza maksymalny udział objętościowy bioetanolu równy $10\%$ całkowitej objętości paliwa $V_{\text{paliwo}} = 45\text{ dm}^3$:'
+    eq: 'V_{\text{etanol}} = 10\% \cdot V_{\text{paliwo}}'
+    op: 'Zamieniamy procent na ułamek dziesiętny i podstawiamy dane'
+    why: 'Udział $10\%$ odpowiada ułamkowi dziesiętnemu $0{,}10$, a $1\text{ dm}^3$ to dokładnie $1\text{ litr}$, dzięki czemu możemy bezpośrednio obliczyć objętość bioetanolu.'
+  - eq: 'V_{\text{etanol}} = 0{,}10 \cdot 45\text{ dm}^3'
+    op: 'Wykonujemy mnożenie'
+    why: 'Pomnożenie przez $0{,}10$ przesuwa przecinek o jedno miejsce w lewo.'
+  - eq: 'V_{\text{etanol}} = 4{,}5\text{ dm}^3'
+    op: 'Obliczamy objętość bazowej benzyny w baku'
+    why: 'Pozostałą część z $45\text{ dm}^3$ paliwa stanowi bazowa mieszanina węglowodorów, więc odejmujemy objętość bioetanolu od objętości całkowitej.'
+  - label: 'Krok 2 – Objętość benzyny bazowej i wpływ na liczbę oktanową'
+    eq: 'V_{\text{benzyna}} = 45\text{ dm}^3 - 4{,}5\text{ dm}^3'
+    op: 'Wykonujemy odejmowanie'
+    why: 'Otrzymujemy dokładną objętość bazowej benzyny.'
+  - eq: 'V_{\text{benzyna}} = 40{,}5\text{ dm}^3'
+    note: '**Wpływ na liczbę oktanową:** czysty etanol ma liczbę oktanową przekraczającą $100$ (wysoka odporność na przedwczesny samozapłon), więc jego dodatek nie pogarsza odporności paliwa na spalanie stukowe, a wręcz pomaga ją podnieść.'
+result: 'W zatankowanym paliwie znajduje się **$4{,}5\text{ dm}^3$ ($4{,}5\text{ litra}$) bioetanolu** oraz $40{,}5\text{ litra}$ bazowej benzyny, a wysoka liczba oktanowa etanolu ($\text{LO} > 100$) sprzyja utrzymaniu odporności mieszanki na spalanie stukowe.'
 ```
 
 ## Sprawdź się

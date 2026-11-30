@@ -111,16 +111,16 @@ Każde ciało o temperaturze wyższej od zera absolutnego wysyła fale elektroma
 title: Od ciepłego człowieka do białej gwiazdy
 steps:
   - icon: 🌡️
-    title: Ciało człowieka i powierzchnia Ziemi (ok. $15\text{–}37^\circ\text{C}$)
-    text: Przy temperaturach pokojowych materia świeci niemal wyłącznie w **podczerwieni** (fale o długości około $10\,\mu\text{m}$). Nasze oczy tego światła nie widzą, ale natychmiast rejestruje je kamera termowizyjna albo termometr bezdotykowy.
+    title: 'Ciało człowieka i powierzchnia Ziemi (ok. $15\text{–}37^\circ\text{C}$)'
+    text: 'Przy temperaturach pokojowych materia świeci niemal wyłącznie w **podczerwieni** (fale o długości około $10\,\mu\text{m}$). Nasze oczy tego światła nie widzą, ale natychmiast rejestruje je kamera termowizyjna albo termometr bezdotykowy.'
   - icon: 🔥
-    title: Rozgrzany metal lub żar (ok. $600\text{–}1000^\circ\text{C}$)
+    title: 'Rozgrzany metal lub żar (ok. $600\text{–}1000^\circ\text{C}$)'
     text: W miarę wzrostu temperatury widmo przesuwa się ku krótszym falom i zaczyna zahaczać o **czerwień** w paśmie widzialnym. Dlatego rozgrzana płyta kuchenki najpierw grzeje niewidocznie w podczerwieni, a potem zaczyna świecić na ciemnoczerwono.
   - icon: ☀️
-    title: Powierzchnia Słońca (ok. $5500^\circ\text{C}$)
+    title: 'Powierzchnia Słońca (ok. $5500^\circ\text{C}$)'
     text: Słońce jest tak gorące, że najwięcej energii wysyła w **świetle widzialnym** (z maksimum w barwie żółtozielonej, co w sumie widzimy jako białe światło) oraz w bliskiej podczerwieni i nadfiolecie.
   - icon: ⭐
-    title: Gorętsze gwiazdy (ponad $10\,000^\circ\text{C}$)
+    title: 'Gorętsze gwiazdy (ponad $10\,000^\circ\text{C}$)'
     text: Jeszcze gorętsze gwiazdy, takie jak Syriusz czy Rigel, przesuwają maksimum promieniowania w stronę błękitu i nadfioletu. Dzięki temu astronomowie wyznaczają temperaturę odległych gwiazd wyłącznie z analizy ich widma, bez zbliżania się do nich.
 done: Zależność jest jasna!
 ```
@@ -155,7 +155,7 @@ steps:
     text: Cząsteczki **gazów cieplarnianych** w atmosferze pochłaniają znaczną część tej podczerwieni. Następnie same wypromieniowują ją we wszystkich kierunkach, a więc zarówno w górę (w kosmos), jak i **z powrotem w dół**, ku powierzchni Ziemi.
   - icon: ⚖️
     title: Równowaga radiacyjna
-    text: Planeta utrzymuje stałą temperaturę wtedy, gdy ilość energii pochłanianej ze Słońca równa się ilości energii uciekającej z atmosfery w kosmos. Dzięki dodatkowej porcji podczerwieni wracającej z atmosfery powierzchnia Ziemi ustala swoją równowagę na przyjaznych $+15^\circ\text{C}$ zamiast $-18^\circ\text{C}$.
+    text: 'Planeta utrzymuje stałą temperaturę wtedy, gdy ilość energii pochłanianej ze Słońca równa się ilości energii uciekającej z atmosfery w kosmos. Dzięki dodatkowej porcji podczerwieni wracającej z atmosfery powierzchnia Ziemi ustala swoją równowagę na przyjaznych $+15^\circ\text{C}$ zamiast $-18^\circ\text{C}$.'
 done: Rozumiem mechanizm!
 ```
 
@@ -215,7 +215,7 @@ questions:
       - text: natężenie i widmo promieniowania podczerwonego wysyłanego przez skórę
         correct: true
       - text: temperaturę powietrza pomiędzy czołem a termometrem
-        feedback: Gdyby mierzył powietrze, wskazywałby temperaturę pokoju (około $21^\circ\text{C}$), a nie $36{,}6^\circ\text{C}$.
+        feedback: 'Gdyby mierzył powietrze, wskazywałby temperaturę pokoju (około $21^\circ\text{C}$), a nie $36{,}6^\circ\text{C}$.'
       - text: odbicie czerwonej wiązki lasera od skóry
         feedback: Czerwona kropka to jedynie celownik optyczny; wiele termometrów bezdotykowych w ogóle jej nie ma.
   - question: Co dzieje się z równowagą radiacyjną Ziemi, gdy rośnie stężenie dwutlenku węgla w atmosferze?

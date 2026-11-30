@@ -96,13 +96,13 @@ steps:
     title: Położenie równowagi
     text: To miejsce, w którym ciało pozostaje w spoczynku, gdy nic go nie porusza. Dla wahadła jest to pionowe zwisanie dokładnie w dół, a dla struny gitary jest to linia prosta przed jej szarpnięciem.
   - icon: 📏
-    title: Amplituda ($A$)
+    title: 'Amplituda ($A$)'
     text: 'To największe wychylenie ciała od położenia równowagi. Jeśli huśtawka wychyla się raz na $1{,}5\text{ m}$ w przód, a raz na $1{,}5\text{ m}$ w tył, to jej amplituda wynosi właśnie $1{,}5\text{ m}$, a nie $3\text{ m}$.'
   - icon: ⏱️
-    title: Okres drgań ($T$)
+    title: 'Okres drgań ($T$)'
     text: 'To czas trwania **jednego pełnego drgania**, czyli powrotu ciała do tego samego położenia i w tym samym kierunku ruchu. Jeśli ciężarek wahadła startuje ze skrajnego prawego punktu, to jedno pełne drganie kończy się dopiero wtedy, gdy poleci w lewo i wróci z powrotem w prawo.'
   - icon: 🔁
-    title: Częstotliwość ($f$)
+    title: 'Częstotliwość ($f$)'
     text: 'To liczba pełnych drgań wykonanych w ciągu jednej sekundy. Jednostką częstotliwości jest **herc** ($\text{Hz}$): częstotliwość $1\text{ Hz}$ oznacza jedno pełne drganie na sekundę, a $440\text{ Hz}$ (dźwięk „a” z kamertonu) oznacza 440 drgań w każdej sekundzie.'
 done: Rozumiem wszystkie cztery pojęcia
 ```
@@ -113,18 +113,32 @@ title: Związek okresu i częstotliwości
 text: |
   Okres $T$ i częstotliwość $f$ są swoimi odwrotnościami:
 
-  $$f = \frac{1}{T} \qquad \text{oraz} \qquad T = \frac{1}{f}$$
+  $$
+  f = \frac{1}{T} \qquad \text{oraz} \qquad T = \frac{1}{f}
+  $$
 
   Im krócej trwa jedno drganie, tym więcej drgań mieści się w jednej sekundzie.
 ```
 
-Przykład rachunkowy pomaga od razu poczuć te liczby. Jeżeli serce bije z okresem $T = 0{,}8\text{ s}$ (jedno uderzenie trwa $0{,}8$ sekundy), to jego częstotliwość wynosi:
-
-$$
-f = \frac{1}{0{,}8\text{ s}} = 1{,}25\text{ Hz}
-$$
-
-Oznacza to średnio $1{,}25$ uderzenia w ciągu jednej sekundy, czyli $75$ uderzeń na minutę.
+```derivation
+title: 'Przykład – Częstotliwość bicia serca'
+intro: 'Przykład rachunkowy pomaga od razu poczuć te liczby. Serce bije z okresem $T = 0{,}8\ \text{s}$ (jedno uderzenie trwa $0{,}8\ \text{s}$). Obliczmy częstotliwość jego bicia w hercach oraz liczbę uderzeń na minutę.'
+steps:
+  - label: 'Krok 1 – Zależność częstotliwości od okresu'
+    eq: 'f = \frac{1}{T}'
+    op: 'Podstawiamy okres $T = 0{,}8\ \text{s}$'
+    why: 'Symbol $f$ pochodzi od ang. *frequency* (częstotliwość), a $T$ od *time* (okres drgań – czas jednego pełnego cyklu). Im krótszy okres, tym więcej uderzeń mieści się w jednej sekundzie.'
+  - label: 'Krok 2 – Obliczenie częstotliwości w hercach'
+    eq: 'f = \frac{1}{0{,}8\ \text{s}}'
+    op: 'Wykonujemy dzielenie i zapisujemy wynik w hercach'
+    why: 'Odwrotnością sekundy ($\text{s}^{-1}$) jest herc ($\text{Hz}$): $1\ \text{Hz} = 1\ \text{s}^{-1}$, czyli jedno pełne drganie na sekundę.'
+  - eq: 'f = 1{,}25\ \text{Hz}'
+    op: 'Przeliczamy liczbę uderzeń z jednej sekundy na jedną minutę ($60\ \text{s}$)'
+    why: 'Skoro w ciągu jednej sekundy serce wykonuje średnio $1{,}25$ uderzenia, to w ciągu $60\ \text{s}$ wykona ich $60$ razy więcej.'
+  - label: 'Krok 3 – Liczba uderzeń na minutę'
+    eq: 'N = 1{,}25\ \text{s}^{-1} \cdot 60\ \text{s} = 75'
+result: 'Częstotliwość bicia serca wynosi $f = 1{,}25\ \text{Hz}$, co oznacza średnio $1{,}25$ uderzenia w ciągu jednej sekundy, czyli $75$ uderzeń na minutę.'
+```
 
 ## Od czego zależy okres drgań wahadła?
 
@@ -181,7 +195,14 @@ parts:
 ```callout
 kind: ciekawostka
 title: Dlaczego okres zależy od pierwiastka z długości?
-text: 'Dla małych wychyleń okres wahadła opisuje wzór $T = 2\pi\sqrt{\frac{l}{g}}$, gdzie $l$ to długość nici, a $g \approx 9{,}81\text{ m/s}^2$ to przyspieszenie ziemskie. Zauważ, że we wzorze w ogóle nie ma masy $m$. Żeby okres wzrósł dwukrotnie, długość nici trzeba zwiększyć aż **czterokrotnie**, bo $\sqrt{4} = 2$.'
+text: |
+  Dla małych wychyleń okres wahadła opisuje wzór:
+
+  $$
+  T = 2\pi\sqrt{\frac{l}{g}}
+  $$
+
+  gdzie $l$ to długość nici, a $g \approx 9{,}81\ \text{m/s}^2$ to przyspieszenie ziemskie. Zauważ, że we wzorze w ogóle nie ma masy $m$. Żeby okres wzrósł dwukrotnie, długość nici trzeba zwiększyć aż **czterokrotnie**, bo $\sqrt{4} = 2$.
 ```
 
 ## Zadania z rozwiązaniem
@@ -190,14 +211,48 @@ text: 'Dla małych wychyleń okres wahadła opisuje wzór $T = 2\pi\sqrt{\frac{l
 title: 'Zadanie 1: Wahadło w zegarze'
 prompt: 'Wahadło starego zegara ściennego wykonuje 30 pełnych drgań w ciągu dokładnie jednej minuty. Oblicz okres i częstotliwość tych drgań.'
 hint: 'Najpierw zamień minutę na sekundy. Okres to czas podzielony przez liczbę pełnych drgań.'
-answer: 'Jedna minuta to $60\text{ s}$. Okres jednego pełnego drgania wynosi $T = \frac{60\text{ s}}{30} = 2\text{ s}$. Częstotliwość jest odwrotnością okresu, więc $f = \frac{1}{2\text{ s}} = 0{,}5\text{ Hz}$. Wahadło wykonuje pół pełnego drgania na sekundę (czyli jedno tyknięcie w jedną stronę trwa dokładnie sekundę).'
+steps:
+  - label: 'Krok 1 – Zapisanie danych i zamiana czasu na sekundy'
+    eq: 'n = 30, \qquad t = 1\ \text{min} = 60\ \text{s}'
+    op: 'Zapisujemy wzór na okres drgań $T$'
+    why: 'Okres $T$ (od ang. *time*) to czas jednego pełnego drgania wyrażony w sekundach ($\text{s}$). Gdy znamy całkowity czas $t$ wykonania $n$ jednakowych drgań, dzielimy $t$ przez $n$.'
+  - label: 'Krok 2 – Obliczenie okresu drgań'
+    eq: 'T = \frac{t}{n}'
+    op: 'Podstawiamy dane liczbowe z jednostkami'
+    why: 'Wstawiamy czas przeliczony na sekundy ($t = 60\ \text{s}$), dzięki czemu otrzymamy okres od razu w podstawowej jednostce układu SI.'
+  - eq: 'T = \frac{60\ \text{s}}{30} = 2\ \text{s}'
+    op: 'Korzystamy ze związku częstotliwości z okresem $f = \frac{1}{T}$'
+    why: 'Częstotliwość $f$ (od ang. *frequency*) oznacza liczbę pełnych drgań w jednej sekundzie i jest odwrotnością okresu $T$.'
+  - label: 'Krok 3 – Obliczenie częstotliwości drgań'
+    eq: 'f = \frac{1}{T}'
+    op: 'Podstawiamy obliczony okres $T = 2\ \text{s}$'
+    why: 'Odwrotność sekundy to herc: $\frac{1}{\text{s}} = \text{Hz}$, więc podstawienie okresu w sekundach daje wynik w hercach.'
+  - eq: 'f = \frac{1}{2\ \text{s}} = 0{,}5\ \text{Hz}'
+result: 'Okres drgań wahadła wynosi $T = 2\ \text{s}$, a częstotliwość $f = 0{,}5\ \text{Hz}$. Wahadło wykonuje pół pełnego drgania na sekundę (czyli jedno tyknięcie w jedną stronę trwa dokładnie sekundę).'
 ```
 
 ```reveal
 title: 'Zadanie 2: Drgania struny i droga punktu'
 prompt: 'Środek napiętej struny gitarowej drga z amplitudą $A = 2\text{ mm}$ i częstotliwością $f = 250\text{ Hz}$. Jaką całkowitą drogę przebywa ten punkt w czasie jednego pełnego drgania, a ile trwa to jedno drganie?'
 hint: 'W czasie jednego pełnego drgania punkt wychyla się ze środka w jedną stronę (droga $A$), wraca do środka (druga droga $A$), wychyla się w drugą stronę (trzecia droga $A$) i wraca do środka (czwarta droga $A$).'
-answer: 'W czasie jednego pełnego okresu punkt pokonuje czterokrotność amplitudy: $s = 4 \cdot A = 4 \cdot 2\text{ mm} = 8\text{ mm}$. Czas trwania jednego drgania to okres $T = \frac{1}{f} = \frac{1}{250\text{ Hz}} = 0{,}004\text{ s}$, czyli $4\text{ ms}$ (cztery tysięczne sekundy).'
+steps:
+  - label: 'Krok 1 – Droga przebyta w czasie jednego pełnego drgania'
+    text: 'W jednym pełnym cyklu punkt pokonuje czterokrotność amplitudy $A$ (od środka do jednego skrajnego położenia, z powrotem, w drugą stronę i znów do środka):'
+    eq: 's = 4 \cdot A'
+    op: 'Podstawiamy amplitudę $A = 2\ \text{mm}$'
+    why: 'Symbol $s$ oznacza drogę (od łac. *spatium*), a $A$ amplitudę (od ang. *amplitude*), czyli maksymalne wychylenie od położenia równowagi. Częstą pułapką jest przyjęcie $s = 2A$, co odpowiada tylko połowie pełnego drgania.'
+  - eq: 's = 4 \cdot 2\ \text{mm} = 8\ \text{mm}'
+    op: 'Przechodzimy do obliczenia okresu drgań ze wzoru $T = \frac{1}{f}$'
+    why: 'Czas trwania jednego pełnego drgania to okres $T$ (od ang. *time*). Jest on odwrotnością częstotliwości $f$ (od ang. *frequency*), wyrażonej w hercach ($\text{Hz} = \text{s}^{-1}$).'
+  - label: 'Krok 2 – Czas trwania jednego drgania (okres)'
+    eq: 'T = \frac{1}{f}'
+    op: 'Podstawiamy częstotliwość $f = 250\ \text{Hz}$'
+    why: 'Ponieważ $1\ \text{Hz} = 1\ \text{s}^{-1}$, odwrotność herca daje wynik bezpośrednio w sekundach ($\text{s}$).'
+  - eq: 'T = \frac{1}{250\ \text{Hz}} = 0{,}004\ \text{s}'
+    op: 'Przeliczamy wynik na milisekundy ($1\ \text{s} = 1000\ \text{ms}$)'
+    why: 'Dla bardzo krótkich czasów wygodniej podać wynik w milisekundach ($\text{ms}$), mnożąc wartość w sekundach przez $1000$.'
+  - eq: 'T = 4\ \text{ms}'
+result: 'W czasie jednego pełnego drgania punkt pokonuje drogę $s = 8\ \text{mm}$, a jedno drganie trwa $T = 0{,}004\ \text{s}$, czyli $4\ \text{ms}$ (cztery tysięczne sekundy).'
 ```
 
 ## Sprawdź się
@@ -232,7 +287,7 @@ questions:
       - text: '$50\text{ Hz}$'
         correct: true
       - text: '$20\text{ Hz}$'
-        feedback: 'Policz odwrotność: $f = \frac{1}{0{,}02} = \frac{100}{2} = 50\text{ Hz}$.'
+        feedback: 'Częstotliwość to odwrotność okresu: dzielenie $1$ przez $0{,}02\ \text{s}$ daje $50\ \text{Hz}$.'
       - text: '$0{,}5\text{ Hz}$'
 ```
 

@@ -117,12 +117,39 @@ Zobacz, jak butan ($\text{C}_4\text{H}_{10}$) wygląda we wzorze szkieletowym �
        /    \/
 ```
 
-Sprawdźmy liczbę ukrytych atomów wodoru w każdym punkcie tego zygzaka:
-- **C1 (lewy koniec):** wychodzi z niego $1$ kreska $\to$ brakuje $4 - 1 = 3$ wiązań $\to$ to grupa **$\text{CH}_3$**.
-- **C2 (górne załamanie):** wychodzą $2$ kreski $\to$ brakuje $4 - 2 = 2$ wiązań $\to$ to grupa **$\text{CH}_2$**.
-- **C3 (dolne załamanie):** wychodzą $2$ kreski $\to$ brakuje $4 - 2 = 2$ wiązań $\to$ to grupa **$\text{CH}_2$**.
-- **C4 (prawy koniec):** wychodzi $1$ kreska $\to$ brakuje $4 - 1 = 3$ wiązań $\to$ to grupa **$\text{CH}_3$**.
-- Razem: $4$ atomy $\text{C}$ oraz $3 + 2 + 2 + 3 = 10$ atomów $\text{H}$ $\to$ $\text{C}_4\text{H}_{10}$!
+```derivation
+title: 'Sprawdźmy liczbę ukrytych atomów wodoru w butanie'
+intro: 'Dla każdego wierzchołka i wolnego końca zygzaka odejmujemy liczbę narysowanych kresek od $4$ (czterowartościowość węgla):'
+steps:
+  - label: 'Węgiel C1 (lewy koniec)'
+    text: 'Z lewego końca wychodzi $1$ kreska:'
+    eq: 'N_{\text{H}}(\text{C}1) = 4 - 1 = 3'
+    note: 'Otrzymujemy końcową grupę $\text{CH}_3-$.'
+    op: 'Przechodzimy do górnego załamania (C2)'
+    why: 'Każdy węgiel tworzy dokładnie $4$ wiązania, więc wolny koniec pojedynczego odcinka ma zawsze $3$ ukryte atomy wodoru.'
+  - label: 'Węgiel C2 (górne załamanie)'
+    text: 'Z górnego załamania wychodzą $2$ kreski:'
+    eq: 'N_{\text{H}}(\text{C}2) = 4 - 2 = 2'
+    note: 'Otrzymujemy grupę $-\text{CH}_2-$.'
+    op: 'Przechodzimy do dolnego załamania (C3)'
+    why: 'Zwykłe załamanie łańcucha łączy się z dwoma sąsiednimi węglami, pozostawiając miejsce na dokładnie $2$ atomy wodoru.'
+  - label: 'Węgiel C3 (dolne załamanie)'
+    text: 'Z dolnego załamania wychodzą $2$ kreski:'
+    eq: 'N_{\text{H}}(\text{C}3) = 4 - 2 = 2'
+    note: 'Otrzymujemy drugą grupę $-\text{CH}_2-$.'
+    op: 'Przechodzimy do prawego końca (C4)'
+    why: 'Prawy koniec łamanej ma tylko jedno wiązanie do sąsiedniego węgla, identycznie jak lewy koniec.'
+  - label: 'Węgiel C4 (prawy koniec)'
+    text: 'Z prawego końca wychodzi $1$ kreska:'
+    eq: 'N_{\text{H}}(\text{C}4) = 4 - 1 = 3'
+    note: 'Otrzymujemy końcową grupę $-\text{CH}_3$.'
+    op: 'Sumujemy wszystkie atomy węgla i wodoru'
+    why: 'Zliczenie atomów z wszystkich czterech punktów łamanej daje od razu wzór sumaryczny cząsteczki.'
+  - label: 'Suma atomów w cząsteczce'
+    text: 'Łącznie mamy $4$ atomy węgla ($N_{\text{C}} = 4$), a liczba atomów wodoru wynosi:'
+    eq: 'N_{\text{H}} = 3 + 2 + 2 + 3 = 10'
+result: 'Odczytujemy wzór półstrukturalny $\text{CH}_3-\text{CH}_2-\text{CH}_2-\text{CH}_3$ oraz wzór sumaryczny **$\text{C}_4\text{H}_{10}$**.'
+```
 
 ```callout
 kind: uwaga
@@ -165,9 +192,23 @@ We wzorze szkieletowym sześć atomów węgla połączonych w pierścień tworzy
        \___/                    CH2 - CH2
 ```
 
-- **Liczba $\text{C}$:** sześciokąt ma $6$ wierzchołków $\to$ **$6$ atomów węgla**.
-- **Liczba $\text{H}$:** z każdego wierzchołka wychodzą dokładnie $2$ wiązania do sąsiednich węgli, więc przy każdym węglu brakuje $4 - 2 = 2$ atomów wodoru. Łącznie: $6 \cdot 2 = 12$ atomów wodoru.
-- **Wzór sumaryczny:** $\text{C}_6\text{H}_{12}$.
+```derivation
+title: 'Przykład 1 – Wyznaczenie wzoru sumarycznego cykloheksanu'
+steps:
+  - label: 'Krok 1 – Liczba atomów węgla'
+    text: 'Sześciokąt foremny ma $6$ wierzchołków (brak heteroatomów):'
+    eq: 'N_{\text{C}} = 6'
+    op: 'Obliczamy liczbę ukrytych atomów wodoru przy jednym wierzchołku'
+    why: 'Z każdego wierzchołka sześciokąta wychodzą dokładnie $2$ wiązania pojedyncze do sąsiednich atomów węgla.'
+  - label: 'Krok 2 – Wodory przy jednym atomie węgla'
+    eq: 'N_{\text{H}}(\text{na } 1\,\text{C}) = 4 - 2 = 2'
+    note: 'Każdy wierzchołek pierścienia odpowiada grupie $-\text{CH}_2-$.'
+    op: 'Mnożymy przez liczbę wszystkich wierzchołków pierścienia'
+    why: 'Wszystkie $6$ wierzchołków sześciokąta jest równocennych, więc łączna liczba atomów wodoru to iloczyn $6$ i $2$.'
+  - label: 'Krok 3 – Łączna liczba atomów wodoru'
+    eq: 'N_{\text{H}} = 6 \cdot 2 = 12'
+result: 'Wzór sumaryczny cykloheksanu to **$\text{C}_6\text{H}_{12}$**.'
+```
 
 ### Przykład 2: Łańcuch z wiązaniem podwójnym i chlorem
 Odczytajmy wzór półstrukturalny i sumaryczny z poniższego schematu szkieletowego (zwróć uwagę na podwójną kreskę i atom chloru na prawym końcu!):
@@ -183,23 +224,64 @@ Odczytajmy wzór półstrukturalny i sumaryczny z poniższego schematu szkieleto
             C3
 ```
 
-Rozpiszmy każdy atom węgla po kolei:
-- **C1 (lewy dolny koniec z wiązaniem podwójnym):** wychodzą $2$ kreski $\to$ $4 - 2 = 2$ wodory ($\text{CH}_2=$).
-- **C2 (górne załamanie):** $2$ kreski w lewo + $1$ kreska w prawo = $3$ kreski $\to$ $4 - 3 = 1$ wodór ($=\text{CH}-$).
-- **C3 (dolne załamanie przed chlorem):** $1$ kreska do C2 + $1$ kreska do $\text{Cl}$ = $2$ kreski $\to$ $4 - 2 = 2$ wodory ($-\text{CH}_2-$).
-- **Prawy koniec:** ma symbol **$\text{Cl}$** – to NIE jest węgiel, lecz $1$ atom chloru połączony z C3!
-- **Wzór półstrukturalny:** $\text{CH}_2=\text{CH}-\text{CH}_2-\text{Cl}$.
-- **Wzór sumaryczny:** $\text{C}$: $3$, $\text{H}$: $2 + 1 + 2 = 5$, $\text{Cl}$: $1$ $\to$ **$\text{C}_3\text{H}_5\text{Cl}$**.
+```derivation
+title: 'Przykład 2 – Odczytanie wzoru z wiązaniem podwójnym i chlorem'
+intro: 'Rozpiszmy liczbę ukrytych atomów wodoru dla każdego atomu węgla po kolei:'
+steps:
+  - label: 'Krok 1 – Węgiel C1 (lewy dolny koniec)'
+    text: 'Z węgla $\text{C}1$ wychodzi wiązanie podwójne ($2$ kreski):'
+    eq: 'N_{\text{H}}(\text{C}1) = 4 - 2 = 2'
+    note: 'Otrzymujemy fragment $\text{CH}_2=$.'
+    op: 'Analizujemy górne załamanie (C2)'
+    why: 'Wiązanie podwójne liczy się jako $2$ wiązania, dlatego przy końcowym węglu $\text{C}1$ zostają tylko $2$ wolne wiązania dla wodoru.'
+  - label: 'Krok 2 – Węgiel C2 (górne załamanie)'
+    text: 'Węgiel $\text{C}2$ ma $2$ kreski w lewo (wiązanie podwójne) oraz $1$ kreskę w prawo (razem $3$ wiązania):'
+    eq: 'N_{\text{H}}(\text{C}2) = 4 - (2 + 1) = 1'
+    note: 'Otrzymujemy fragment $=\text{CH}-$.'
+    op: 'Analizujemy dolne załamanie przed chlorem (C3)'
+    why: 'Do czterech wiązań atomu węgla wliczamy zarówno wiązania z sąsiednimi węglami, jak i wiązanie z heteroatomem ($\text{Cl}$).'
+  - label: 'Krok 3 – Węgiel C3 oraz atom chloru'
+    text: 'Węgiel $\text{C}3$ tworzy $1$ wiązanie z $\text{C}2$ oraz $1$ wiązanie z atomem $\text{Cl}$ (razem $2$ wiązania):'
+    eq: 'N_{\text{H}}(\text{C}3) = 4 - (1 + 1) = 2'
+    note: 'Otrzymujemy fragment $-\text{CH}_2-\text{Cl}$. Prawy koniec z symbolem **$\text{Cl}$** nie jest atomem węgla, lecz pojedynczym atomem chloru!'
+    op: 'Składamy odczytane fragmenty we wzór półstrukturalny'
+    why: 'Łączymy kolejne grupy od lewej do prawej w takiej kolejności, w jakiej występują w szkielecie.'
+  - label: 'Krok 4 – Wzór półstrukturalny'
+    eq: '\text{CH}_2=\text{CH}-\text{CH}_2-\text{Cl}'
+    op: 'Sumujemy wszystkie atomy węgla, wodoru i chloru'
+    why: 'Mamy $3$ atomy węgla ($N_{\text{C}} = 3$) i $1$ atom chloru ($N_{\text{Cl}} = 1$); pozostaje zsumować wodory z trzech grup.'
+  - label: 'Krok 5 – Łączna liczba atomów wodoru'
+    eq: 'N_{\text{H}} = 2 + 1 + 2 = 5'
+result: 'Wzór półstrukturalny to **$\text{CH}_2=\text{CH}-\text{CH}_2-\text{Cl}$**, a wzór sumaryczny to **$\text{C}_3\text{H}_5\text{Cl}$**.'
+```
 
 ### Przykład 3: Z modelu przestrzennego do wszystkich czterech wzorów
 Wyobraź sobie model kulkowo-pręcikowy cząsteczki zbudowanej z **trzech czarnych kulek** (węgiel) połączonych pojedynczymi pręcikami w łańcuch, przy czym do środkowej czarnej kulki doczepiona jest **czerwona kulka** (tlen) połączona z jedną **białą kulką** (wodór), a wszystkie pozostałe wolne otwory w czarnych kulkach wypełnione są białymi kulkami.
 
-- **Analiza modelu:**
-  - Lewy węgiel ma $1$ wiązanie z węglem środkowym $\to$ potrzebuje $3$ białych kulek ($\text{CH}_3$).
-  - Środkowy węgiel ma $2$ wiązania z sąsiednimi węglami i $1$ z tlenem ($-\text{OH}$) $\to$ potrzebuje $1$ białej kulki ($\text{CH}$).
-  - Prawy węgiel ma $1$ wiązanie z węglem środkowym $\to$ potrzebuje $3$ białych kulek ($\text{CH}_3$).
-- **Wzór półstrukturalny:** $\text{CH}_3-\text{CH}(\text{OH})-\text{CH}_3$.
-- **Wzór sumaryczny:** $\text{C}$: $3$, $\text{H}$: $3 + 1 + 3 + 1\text{ (z grupy OH)} = 8$, $\text{O}$: $1$ $\to$ **$\text{C}_3\text{H}_8\text{O}$**.
+```derivation
+title: 'Przykład 3 – Od modelu przestrzennego do wzoru półstrukturalnego i sumarycznego'
+steps:
+  - label: 'Krok 1 – Skrajne atomy węgla (lewy C1 i prawy C3)'
+    text: 'Każdy ze skrajnych atomów węgla tworzy $1$ wiązanie z węglem środkowym:'
+    eq: 'N_{\text{H}}(\text{C}1) = 4 - 1 = 3'
+    note: 'Analogicznie dla prawego węgla ($N_{\text{H}}(\text{C}3) = 3$) – oba skrajne węgle potrzebują po $3$ białe kulki (grupy $-\text{CH}_3$).'
+    op: 'Sprawdzamy środkowy atom węgla (C2)'
+    why: 'Środkowa czarna kulka łączy się z dwoma sąsiednimi węglami oraz z czerwoną kulką tlenu (grupą $-\text{OH}$).'
+  - label: 'Krok 2 – Środkowy atom węgla (C2)'
+    text: 'Z węgla środkowego wychodzą $2$ wiązania do sąsiednich węgli i $1$ wiązanie do tlenu:'
+    eq: 'N_{\text{H}}(\text{C}2) = 4 - (2 + 1) = 1'
+    note: 'Środkowy węgiel potrzebuje $1$ białej kulki, tworząc fragment $-\text{CH}(\text{OH})-$.'
+    op: 'Zapisujemy wzór półstrukturalny'
+    why: 'Łączymy obie skrajne grupy metylowe ze środkową grupą $-\text{CH}(\text{OH})-$.'
+  - label: 'Krok 3 – Wzór półstrukturalny'
+    eq: '\text{CH}_3-\text{CH}(\text{OH})-\text{CH}_3'
+    op: 'Sumujemy wszystkie atomy wodoru (wraz z wodorem przy tlenie)'
+    why: 'Mamy $N_{\text{C}} = 3$ oraz $N_{\text{O}} = 1$. Najczęstsza pułapka to pominięcie białej kulki wodoru przyłączonej do czerwonej kulki tlenu w grupie $-\text{OH}$.'
+  - label: 'Krok 4 – Łączna liczba atomów wodoru'
+    eq: 'N_{\text{H}} = 3 + 1 + 3 + 1 = 8'
+result: 'Wzór półstrukturalny to **$\text{CH}_3-\text{CH}(\text{OH})-\text{CH}_3$**, a wzór sumaryczny to **$\text{C}_3\text{H}_8\text{O}$**.'
+```
+
 - **Wzór szkieletowy:**
 
 ```text
@@ -240,20 +322,64 @@ prompt: |
   2. Zapisz wzór półstrukturalny tej cząsteczki.
   3. Oblicz wzór sumaryczny (pamiętaj o wodorze w grupie $-\text{OH}$!).
 hint: 'Policz kolejno punkty zygzaka od lewego do prawego końca: lewy koniec (C1), pierwszy szczyt z doczepionym OH (C2), dołek (C3), drugi szczyt (C4) i prawy koniec (C5). Przy każdym odejmij liczbę kresek od 4.'
-answer: |
-  1. Zygzak ma **$5$ atomów węgla** (kreska zakończona literami `OH` nie dodaje węgla).
-  2. Liczba wodorów przy kolejnych węglach: C1 ($1$ kreska $\to \text{CH}_3$), C2 ($3$ kreski $\to \text{CH}$ z grupą $-\text{OH}$), C3 ($2$ kreski $\to \text{CH}_2$), C4 ($2$ kreski $\to \text{CH}_2$), C5 ($1$ kreska $\to \text{CH}_3$). Wzór półstrukturalny: **$\text{CH}_3-\text{CH}(\text{OH})-\text{CH}_2-\text{CH}_2-\text{CH}_3$**.
-  3. Wzór sumaryczny: $\text{C}$ = $5$; $\text{H}$ = $3 + 1 + 2 + 2 + 3 + 1\text{ (w grupie OH)} = 12$; $\text{O}$ = $1$ $\to$ **$\text{C}_5\text{H}_{12}\text{O}$**.
+steps:
+  - label: 'Krok 1 – Liczba atomów węgla w zygzaku'
+    text: 'Zliczamy wolne końce i załamania zygzaka (kreska zakończona symbolem `OH` nie dodaje węgla):'
+    eq: 'N_{\text{C}} = 5'
+    op: 'Obliczamy liczbę wodorów przy końcach łańcucha (C1 i C5)'
+    why: 'Przy każdym atomie węgla odejmujemy liczbę wychodzących z niego kresek od $4$.'
+  - label: 'Krok 2 – Węgle końcowe (C1 i C5)'
+    text: 'Z lewego końca ($\text{C}1$) i prawego końca ($\text{C}5$) wychodzi po $1$ wiązaniu:'
+    eq: 'N_{\text{H}}(\text{C}1) = 4 - 1 = 3'
+    note: 'Analogicznie $N_{\text{H}}(\text{C}5) = 3$, więc oba końce tworzą grupy $-\text{CH}_3$.'
+    op: 'Sprawdzamy pierwszy szczyt (C2) z doczepioną grupą $-\text{OH}$'
+    why: 'Z węgla $\text{C}2$ wychodzą aż $3$ kreski: do $\text{C}1$, do $\text{C}3$ oraz pionowo do grupy $-\text{OH}$.'
+  - label: 'Krok 3 – Węgiel C2 (z grupą hydroksylową)'
+    eq: 'N_{\text{H}}(\text{C}2) = 4 - 3 = 1'
+    note: 'Otrzymujemy fragment $-\text{CH}(\text{OH})-$.'
+    op: 'Sprawdzamy pozostałe załamania (C3 i C4)'
+    why: 'Oba wewnętrzne załamania łączą się wyłącznie z dwoma sąsiednimi atomami węgla.'
+  - label: 'Krok 4 – Węgle wewnętrzne (C3 i C4)'
+    eq: 'N_{\text{H}}(\text{C}3) = 4 - 2 = 2'
+    note: 'Analogicznie $N_{\text{H}}(\text{C}4) = 2$, więc otrzymujemy dwie grupy $-\text{CH}_2-$.'
+    op: 'Składamy wszystkie grupy we wzór półstrukturalny'
+    why: 'Zapisujemy odczytane grupy po kolei od $\text{C}1$ do $\text{C}5$.'
+  - label: 'Krok 5 – Wzór półstrukturalny'
+    eq: '\text{CH}_3-\text{CH}(\text{OH})-\text{CH}_2-\text{CH}_2-\text{CH}_3'
+    op: 'Sumujemy wszystkie atomy wodoru (łącznie z wodorem w grupie $-\text{OH}$)'
+    why: 'Mamy $N_{\text{C}} = 5$ i $N_{\text{O}} = 1$; kluczowe jest doliczenie $1$ atomu wodoru zapisanego jawnie w grupie $-\text{OH}$.'
+  - label: 'Krok 6 – Łączna liczba atomów wodoru'
+    eq: 'N_{\text{H}} = 3 + 1 + 2 + 2 + 3 + 1 = 12'
+result: '**(1)** Zygzak tworzy **$5$ atomów węgla**; **(2)** wzór półstrukturalny: **$\text{CH}_3-\text{CH}(\text{OH})-\text{CH}_2-\text{CH}_2-\text{CH}_3$**; **(3)** wzór sumaryczny: **$\text{C}_5\text{H}_{12}\text{O}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Wykryj błędy w zapisach z kartkówki'
 prompt: 'Podczas kartkówki ktoś zapisał trzy wzory półstrukturalne: (A) $\text{CH}_3-\text{CH}_2=\text{CH}_2$, (B) $\text{CH}_3-\text{O}-\text{CH}_3$, (C) $\text{CH}_3-\text{CH}(\text{Cl})_2-\text{CH}_3$. Tylko jeden z nich jest zgodny z założeniami teorii strukturalnej! Wskaż poprawny wzór i wyjaśnij dokładnie, jaki błąd kryje się w dwóch pozostałych.'
 hint: 'Przy każdym atomie węgla zsumuj wszystkie jego wiązania: z sąsiednimi węglami, z atomami wodoru oraz z chlorem. Pamiętaj, że wiązanie podwójne liczy się jako 2.'
-answer: |
-  Poprawny jest wyłącznie wzór **(B) $\text{CH}_3-\text{O}-\text{CH}_3$** – oba węgle mają po $4$ wiązania ($3$ z wodorami + $1$ z tlenem), a tlen ma dokładnie $2$ wiązania.
-  - Błąd w **(A)** $\text{CH}_3-\text{CH}_2=\text{CH}_2$: środkowy atom węgla ma $1$ wiązanie z lewym węglem + $2$ z prawym węglem + $2$ z wodorami = **$5$ wiązań**! To niemożliwe – poprawnie powinno być $\text{CH}_3-\text{CH}=\text{CH}_2$.
-  - Błąd w **(C)** $\text{CH}_3-\text{CH}(\text{Cl})_2-\text{CH}_3$: środkowy atom węgla ma $2$ wiązania z sąsiednimi węglami + $1$ z wodorem + $2$ z dwoma atomami chloru = **$5$ wiązań**! Poprawnie bez tego jednego wodoru: $\text{CH}_3-\text{C}(\text{Cl})_2-\text{CH}_3$.
+steps:
+  - label: 'Krok 1 – Kontrola wzoru (A)'
+    text: 'Liczymy wiązania środkowego atomu węgla ($\text{C}2$) we wzorze $\text{CH}_3-\text{CH}_2=\text{CH}_2$ ($1$ z lewym węglem, $2$ z prawym węglem i $2$ z wodorami):'
+    eq: 'W(\text{C}2) = 1 + 2 + 2 = 5'
+    note: 'Błąd! Atom węgla może tworzyć wyłącznie $4$ wiązania ($5 \neq 4$). Poprawny zapis to $\text{CH}_3-\text{CH}=\text{CH}_2$.'
+    op: 'Sprawdzamy wartościowość atomów we wzorze (B)'
+    why: 'Zgodnie z teorią strukturalną każdy atom węgla musi mieć dokładnie $4$ wiązania, a atom tlenu dokładnie $2$.'
+  - label: 'Krok 2 – Kontrola atomów węgla we wzorze (B)'
+    text: 'We wzorze $\text{CH}_3-\text{O}-\text{CH}_3$ każdy z dwóch atomów węgla tworzy $3$ wiązania z wodorami i $1$ wiązanie z tlenem:'
+    eq: 'W(\text{C}) = 3 + 1 = 4'
+    op: 'Sprawdzamy liczbę wiązań atomu tlenu we wzorze (B)'
+    why: 'Tlen w związkach organicznych jest zawsze dwuwartościowy.'
+  - label: 'Krok 3 – Kontrola atomu tlenu we wzorze (B)'
+    text: 'Tlen łączy się pojedynczo z lewym i z prawym atomem węgla:'
+    eq: 'W(\text{O}) = 1 + 1 = 2'
+    note: 'Wzór **(B)** jest w pełni zgodny z teorią strukturalną.'
+    op: 'Dla pełnego sprawdzenia kontrolujemy wzór (C)'
+    why: 'Weryfikujemy środkowy atom węgla, do którego dopisano zarówno wodór, jak i dwa atomy chloru.'
+  - label: 'Krok 4 – Kontrola wzoru (C)'
+    text: 'Liczymy wiązania środkowego atomu węgla ($\text{C}2$) we wzorze $\text{CH}_3-\text{CH}(\text{Cl})_2-\text{CH}_3$ ($2$ z sąsiednimi węglami, $1$ z wodorem i $2$ z dwoma atomami chloru):'
+    eq: 'W(\text{C}2) = 2 + 1 + 2 = 5'
+    note: 'Błąd! Ponownie $5$ wiązań zamiast $4$. Poprawny zapis (bez nadmiarowego wodoru) to $\text{CH}_3-\text{C}(\text{Cl})_2-\text{CH}_3$.'
+result: 'Poprawny jest wyłącznie wzór **(B) $\text{CH}_3-\text{O}-\text{CH}_3$**. W zapisach **(A)** i **(C)** środkowy atom węgla tworzy błędnie $5$ wiązań zamiast $4$.'
 ```
 
 ## Sprawdź się

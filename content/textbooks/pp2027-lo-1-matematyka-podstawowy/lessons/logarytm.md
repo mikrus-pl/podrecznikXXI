@@ -101,7 +101,14 @@ steps:
     text: 'Pytamy, jaką liczbę trzeba podnieść do trzeciej potęgi, żeby dostać $8$. To **pierwiastkowanie**: $\sqrt[3]{8} = 2$.'
   - icon: 🔍
     title: 'Zakrywamy wykładnik: $2^? = 8$'
-    text: 'Pytamy, **do której potęgi** trzeba podnieść podstawę $2$, żeby otrzymać $8$. Właśnie to pytanie zapisujemy jako **logarytm**: $$\log_2 8 = 3$$. Czytamy: „logarytm przy podstawie $2$ z liczby $8$ jest równy $3$”.'
+    text: |
+      Pytamy, **do której potęgi** trzeba podnieść podstawę $2$, żeby otrzymać $8$. Właśnie to pytanie zapisujemy jako **logarytm**:
+
+      $$
+      \log_2 8 = 3
+      $$
+
+      Czytamy: „logarytm przy podstawie $2$ z liczby $8$ jest równy $3$”.
   - title: Najprostsza intuicja
     text: '**Logarytm to po prostu szukany wykładnik.** Kiedy widzisz zapis $\log_a b$, natychmiast tłumacz go sobie w myślach na pytanie: „Do jakiej potęgi muszę podnieść $a$, żeby dostać $b$?”'
 done: To naprawdę aż takie proste!
@@ -110,7 +117,14 @@ done: To naprawdę aż takie proste!
 ```callout
 kind: definicja
 title: Definicja logarytmu
-text: 'Dla podstawy $a > 0$, $a \neq 1$ oraz liczby logarytmowanej $b > 0$ zapisujemy: $$\log_a b = c \iff a^c = b$$. Logarytm dziesiętny (przy podstawie $10$) często zapisuje się krótko bez podstawy: zamiast $\log_{10} 1000$ piszemy po prostu $\log 1000 = 3$.'
+text: |
+  Dla podstawy $a > 0$, $a \neq 1$ oraz liczby logarytmowanej $b > 0$ zapisujemy:
+
+  $$
+  \log_a b = c \iff a^c = b
+  $$
+
+  Logarytm dziesiętny (przy podstawie $10$) często zapisuje się krótko bez podstawy: zamiast $\log_{10} 1000$ piszemy po prostu $\log 1000 = 3$.
 ```
 
 ## Dlaczego w definicji są warunki a > 0, a ≠ 1 oraz b > 0?
@@ -131,8 +145,27 @@ Sprawdź na konkretnych przykładach, jak płynnie definicja logarytmu łączy s
 | $\log_5 1$ | Do jakiej potęgi podnieść $5$, żeby dostać $1$? | $0$ | $5^0 = 1$ (dla każdej podstawy $\log_a 1 = 0$) |
 | $\log_7 7$ | Do jakiej potęgi podnieść $7$, żeby dostać $7$? | $1$ | $7^1 = 7$ (dla każdej podstawy $\log_a a = 1$) |
 | $\log_3 \frac{1}{9}$ | Do jakiej potęgi podnieść $3$, żeby dostać $\frac{1}{9}$? | $-2$ | $3^{-2} = \frac{1}{9}$ |
-| $\log_4 2$ | Do jakiej potęgi podnieść $4$, żeby dostać $2$? | $\frac{1}{2}$ | $4^{\frac{1}{2}} = \sqrt{4} = 2$ |
-| $\log_2 \sqrt[3]{4}$ | Do jakiej potęgi podnieść $2$, żeby dostać $2^{\frac{2}{3}}$? | $\frac{2}{3}$ | $\sqrt[3]{4} = \sqrt[3]{2^2} = 2^{\frac{2}{3}}$ |
+| $\log_4 2$ | Do jakiej potęgi podnieść $4$, żeby dostać $2$? | $\frac{1}{2}$ | $\sqrt{4} = 2$, czyli $4^{\frac{1}{2}} = 2$ |
+| $\log_2 \sqrt[3]{4}$ | Do jakiej potęgi podnieść $2$, żeby dostać $2^{\frac{2}{3}}$? | $\frac{2}{3}$ | $2^{\frac{2}{3}} = \sqrt[3]{4}$ (zobacz kroki poniżej) |
+
+```derivation
+title: 'Przykład – Jak obliczyć logarytm z pierwiastka ($\log_2 \sqrt[3]{4}$)?'
+intro: 'Gdy w liczbie logarytmowanej pojawia się pierwiastek, zamieniamy ją na potęgę o tej samej podstawie co podstawa logarytmu.'
+steps:
+  - label: 'Krok 1 – Zapisanie liczby $4$ jako potęgi dwójki'
+    eq: '\sqrt[3]{4}'
+    op: 'Podstawiamy $4 = 2^2$'
+    why: 'Podstawą logarytmu jest $2$, więc chcemy wyrazić liczbę logarytmowaną wyłącznie jako potęgę dwójki.'
+  - eq: '\sqrt[3]{2^2}'
+    op: 'Zamieniamy pierwiastek na wykładnik ułamkowy'
+    why: 'Korzystamy ze wzoru $\sqrt[n]{a^m} = a^{\frac{m}{n}}$ – stopień pierwiastka trafia do mianownika wykładnika.'
+  - eq: '2^{\frac{2}{3}}'
+    op: 'Odczytujemy wynik logarytmu bezpośrednio z definicji'
+    why: 'Pytanie „do jakiej potęgi podnieść $2$, aby dostać $2^{\frac{2}{3}}$?” ma teraz natychmiastową odpowiedź.'
+  - label: 'Krok 2 – Wynik'
+    eq: '\log_2 \sqrt[3]{4} = \frac{2}{3}'
+result: 'Wartość wyrażenia $\log_2 \sqrt[3]{4}$ wynosi $\frac{2}{3}$.'
+```
 
 ## Gdzie leży logarytm na osi liczbowej?
 
@@ -162,14 +195,38 @@ tolerance: 0.05
 title: 'Zadanie 1: Szukanie liczby logarytmowanej'
 prompt: 'Dla jakiej liczby $x$ prawdziwa jest równość $\log_3 x = -2$?'
 hint: 'Zamień zapis logarytmiczny na równoważny zapis potęgowy zgodnie z definicją $\log_a b = c \iff a^c = b$.'
-answer: 'Równość $\log_3 x = -2$ oznacza dokładnie tyle, co $3^{-2} = x$. Stąd $x = \frac{1}{3^2} = \frac{1}{9}$.'
+steps:
+  - label: 'Krok 1 – Zastosowanie definicji logarytmu'
+    eq: '\log_3 x = -2'
+    op: 'Zamieniamy równanie logarytmiczne na zapis potęgowy'
+    why: 'Z definicji $\log_a b = c \iff a^c = b$ podstawa $3$ podniesiona do wykładnika $-2$ daje liczbę logarytmowaną $x$.'
+  - eq: 'x = 3^{-2}'
+    op: 'Stosujemy definicję potęgi o wykładniku ujemnym $a^{-n} = \frac{1}{a^n}$'
+    why: 'Minus w wykładniku odwraca podstawę, a nie zmienia znaku liczby na ujemny.'
+  - label: 'Krok 2 – Obliczenie potęgi'
+    eq: 'x = \frac{1}{3^2}'
+    op: 'Obliczamy $3^2$ w mianowniku'
+    why: 'Kwadrat trójki wynosi $9$.'
+  - eq: 'x = \frac{1}{9}'
+result: 'Szukaną liczbą jest $x = \frac{1}{9}$ (spełnia warunek $x > 0$ z definicji logarytmu).'
 ```
 
 ```reveal
 title: 'Zadanie 2: Szacowanie między kolejnymi liczbami całkowitymi'
 prompt: 'Między jakimi dwiema kolejnymi liczbami całkowitymi leży liczba $\log_2 50$?'
 hint: 'Wypisz kolejne potęgi liczby $2$ i znajdź dwie sąsiednie, pomiędzy którymi mieści się liczba $50$.'
-answer: 'Sprawdzamy kolejne potęgi dwójki: $2^5 = 32$ oraz $2^6 = 64$. Ponieważ $32 < 50 < 64$, szukany wykładnik musi leżeć między $5$ a $6$. Zatem $5 < \log_2 50 < 6$.'
+steps:
+  - label: 'Krok 1 – Sąsiednie potęgi dwójki'
+    text: 'Szukamy dwóch kolejnych potęg podstawy $2$, pomiędzy którymi leży liczba $50$.'
+    eq: '2^5 = 32 \quad \text{oraz} \quad 2^6 = 64'
+    op: 'Zapisujemy podwójną nierówność dla liczby $50$'
+    why: 'Ponieważ $32 < 50 < 64$, szukany wykładnik musi leżeć między $5$ a $6$.'
+  - label: 'Krok 2 – Przejście do logarytmów'
+    eq: '2^5 < 50 < 2^6'
+    op: 'Odczytujemy oszacowanie dla $\log_2 50$'
+    why: 'Dla podstawy $2 > 1$ większa liczba logarytmowana oznacza większy logarytm, więc zwrot nierówności pozostaje ten sam.'
+  - eq: '5 < \log_2 50 < 6'
+result: 'Liczba $\log_2 50$ leży między kolejnymi liczbami całkowitymi $5$ oraz $6$.'
 ```
 
 ## Fiszki i sprawdzenie wiedzy
@@ -198,7 +255,7 @@ questions:
       - text: '$-3$'
         correct: true
       - text: '$3$'
-        feedback: '$10^3 = 1000$, natomiast $0{,}001 = \frac{1}{1000} = 10^{-3}$, więc logarytm wynosi $-3$.'
+        feedback: '$10^3 = 1000$, natomiast $0{,}001$ to jedna tysięczna, czyli $10^{-3}$, więc logarytm wynosi $-3$.'
       - text: '$\frac{1}{3}$'
   - question: 'Który z poniższych zapisów **nie ma sensu** w zbiorze liczb rzeczywistych?'
     options:
@@ -214,7 +271,7 @@ questions:
       - text: '$\frac{1}{3}$'
         correct: true
       - text: '$3$'
-        feedback: '$8^3 = 512$, a nie $2$. Zauważ, że $2 = \sqrt[3]{8} = 8^{\frac{1}{3}}$, więc $\log_8 2 = \frac{1}{3}$.'
+        feedback: '$8^3 = 512$, a nie $2$. Pierwiastek sześcienny z $8$ wynosi $2$, czyli $8^{\frac{1}{3}} = 2$, więc $\log_8 2 = \frac{1}{3}$.'
       - text: '$-3$'
 ```
 

@@ -23,7 +23,13 @@ $$
 Każda cyfra stoi przy kolejnej potędze dziesiątki. A teraz zrób jeden śmiały krok: zamiast sztywnej liczby $10$ wstaw w to miejsce zmienną $x$, pod którą możesz podstawić dowolną liczbę rzeczywistą:
 
 $$
-W(x) = 4x^3 + 5x^2 + 0x + 7 = 4x^3 + 5x^2 + 7
+W(x) = 4x^3 + 5x^2 + 0x + 7
+$$
+
+Po pominięciu wyrazu z zerowym współczynnikiem zapisujemy go krócej:
+
+$$
+W(x) = 4x^3 + 5x^2 + 7
 $$
 
 Właśnie na Twoich oczach powstał **wielomian**! Wielomian to w gruncie rzeczy „uogólniona liczba” w systemie pozycyjnym, tylko zamiast sztywnej bazy $10$ bazą jest dowolne $x$, a zamiast samych cyfr od $0$ do $9$ przed potęgami mogą stać dowolne liczby rzeczywiste (także ujemne, ułamkowe czy z pierwiastkami).
@@ -62,7 +68,9 @@ title: Wielomian jednej zmiennej i jego budowa
 text: |
   **Wielomianem jednej zmiennej $x$** nazywamy wyrażenie, które po uporządkowaniu ma postać:
 
-  $W(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0$
+  $$
+  W(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0
+  $$
 
   gdzie wykładnik $n$ jest liczbą naturalną (wliczając zero: $n \in \{0, 1, 2, \dots\}$), a liczby $a_n, a_{n-1}, \dots, a_1, a_0 \in \mathbb{R}$ to **współczynniki wielomianu**. Liczba $a_0$ (bez $x$) nazywa się **wyrazem wolnym**.
 
@@ -80,20 +88,26 @@ Po co w ogóle wprowadzono pojęcie **stopnia wielomianu**? Wyobraź sobie, że 
 Dla dużych $x$ **najwyższa potęga dominuje całą resztę** – to ona rządzi zachowaniem wielomianu. Właśnie ten najwyższy wykładnik (przy niezerowym współczynniku!) nazywamy **stopniem wielomianu** i oznaczamy symbolem $\text{st}(W)$.
 
 - Dla wielomianu jednej zmiennej $W(x) = -2x^5 + 9x^2 - 1$ stopień wynosi $\text{st}(W) = 5$.
-- Dla wielomianu stałego niezerowego, np. $C(x) = 7 = 7x^0$, stopień wynosi $\text{st}(C) = 0$.
+- Dla wielomianu stałego niezerowego, np. $C(x) = 7$ (czyli $7x^0$), stopień wynosi $\text{st}(C) = 0$.
 - Wielomianowi zerowemu $Z(x) = 0$ **nie przypisuje się stopnia** (bo każdy jego współczynnik jest zerem i nie istnieje „najwyższa niezerowa potęga”).
 - A jak wyznaczyć stopień **wielomianu wielu zmiennych**? Najpierw obliczasz stopień każdego jednomianu, **dodając wykładniki wszystkich jego zmiennych**, a potem wybierasz największą z tych sum. Na przykład w wielomianie $P(x, y) = 4x^3 - 7x^2y^2 + 5xy - 3$:
   - wyraz $4x^3$ ma stopień $3$,
   - wyraz $-7x^2y^2$ ma stopień $2 + 2 = 4$,
   - wyraz $5xy = 5x^1y^1$ ma stopień $1 + 1 = 2$,
   - wyraz $-3$ ma stopień $0$.
-  Zatem stopień całego wielomianu $P(x, y)$ wynosi $4$. Dlaczego dodajemy wykładniki? Bo jeśli jednocześnie powiększysz $x$ oraz $y$ dwukrotnie, to wyraz $x^2y^2$ urośnie $2^2 \cdot 2^2 = 2^{2+2} = 16$ razy – dokładnie tak samo jak $x^4$!
+  Zatem stopień całego wielomianu $P(x, y)$ wynosi $4$. Dlaczego dodajemy wykładniki? Bo jeśli jednocześnie powiększysz $x$ oraz $y$ dwukrotnie, to wyraz $x^2y^2$ urośnie $2^2 \cdot 2^2 = 2^{2+2}$, czyli $16$ razy – dokładnie tak samo jak $x^4$!
 
 ### Dlaczego przy mnożeniu stopnie się DODAJĄ, a przy dodawaniu mogą spaść?
 
 Spójrz na różnicę między dodawaniem a mnożeniem dwóch wielomianów:
 
-1. **Dodawanie i odejmowanie:** łączysz ze sobą wyłącznie wyrazy z tą samą potęgą (jak banknoty stuzłotowe ze stuzłotowymi, a dziesięciozłotowe z dziesięciozłotowymi). Gdy dodasz $3x^4 + 5x^4$, dostaniesz $8x^4$ – potęga $x^4$ **nie zmienia się** w $x^8$! Co więcej, najwyższe wyrazy mogą mieć przeciwne znaki i całkowicie się znieść, na przykład $(3x^4 + 2x^2 - 1) + (-3x^4 + 5x + 6) = 2x^2 + 5x + 5$. Dodaliśmy dwa wielomiany stopnia $4$, a wynik ma stopień zaledwie $2$! Zatem stopień sumy lub różnicy jest **co najwyżej** równy większemu ze stopni składników.
+1. **Dodawanie i odejmowanie:** łączysz ze sobą wyłącznie wyrazy z tą samą potęgą (jak banknoty stuzłotowe ze stuzłotowymi, a dziesięciozłotowe z dziesięciozłotowymi). Gdy dodasz $3x^4 + 5x^4$, dostaniesz $8x^4$ – potęga $x^4$ **nie zmienia się** w $x^8$! Co więcej, najwyższe wyrazy mogą mieć przeciwne znaki i całkowicie się znieść:
+
+   $$
+   (3x^4 + 2x^2 - 1) + (-3x^4 + 5x + 6) = 2x^2 + 5x + 5
+   $$
+
+   Dodaliśmy dwa wielomiany stopnia $4$, a wynik ma stopień zaledwie $2$! Zatem stopień sumy lub różnicy jest **co najwyżej** równy większemu ze stopni składników.
 
 2. **Mnożenie:** tu każdy wyraz pierwszego wielomianu mnoży się przez każdy wyraz drugiego. Najwyższa potęga pierwszego wielomianu ($a_m x^m$) spotyka najwyższą potęgę drugiego ($b_n x^n$). Z praw działań na potęgach mamy $a_m x^m \cdot b_n x^n = (a_m \cdot b_n)\,x^{m + n}$. Żadna inna para wyrazów nie da już tak wysokiej potęgi, więc ten składnik nie ma się z czym zredukować. Ponieważ $a_m \neq 0$ i $b_n \neq 0$, ich iloczyn też jest niezerowy. Dlatego dla dwóch niezerowych wielomianów zachodzi żelazna reguła:
 
@@ -107,33 +121,42 @@ Jeśli mnożysz wielomian stopnia $3$ przez wielomian stopnia $2$, wynik **zawsz
 
 Dodawanie wielomianów opiera się na **redukcji wyrazów podobnych**. Dwa jednomiany są **podobne** wtedy i tylko wtedy, gdy mają **identyczną część literową** (te same zmienne w dokładnie tych samych potęgach):
 
-- $5x^2y$ oraz $-8x^2y$ **są podobne** $\Rightarrow 5x^2y - 8x^2y = -3x^2y$.
+- $5x^2y$ oraz $-8x^2y$ **są podobne**, więc możemy je zredukować: $5x^2y - 8x^2y = -3x^2y$.
 - $5x^2y$ oraz $5xy^2$ **NIE są podobne** – w pierwszym do kwadratu podniesione jest $x$, w drugim $y$. Nie wolno ich łączyć w jeden wyraz!
 
 Najczęstszy błąd w całej algebrze pojawia się przy **odejmowaniu wielomianów**. Jeśli masz policzyć $W(x) - Q(x)$, to cały wielomian $Q(x)$ **musi** wylądować w nawiasie. Znak minus przed nawiasem to skrót od mnożenia przez $(-1)$:
 
 $$
--(a + b - c) = (-1)\cdot(a + b - c) = -a - b + c
+-(a + b - c) = (-1) \cdot (a + b - c)
+$$
+
+Po wymnożeniu każdego wyrazu przez $-1$ zmienia się znak każdego składnika:
+
+$$
+-(a + b - c) = -a - b + c
 $$
 
 Minus przed nawiasem **zmienia znak każdego wyrazu w środku**, a nie tylko pierwszego! Prześledź to krok po kroku na konkretnym przykładzie.
 
-```steps
-title: 'Odejmowanie wielomianów bez błędów znakowych: $W(x) - Q(x)$'
+```derivation
+title: 'Przykład – Odejmowanie wielomianów bez błędów znakowych: W(x) - Q(x)'
+intro: 'Dane są wielomiany $W(x) = 2x^3 - 5x^2 + x - 4$ oraz $Q(x) = 2x^3 + 3x^2 - 6x + 2$. Obliczamy różnicę $W(x) - Q(x)$.'
 steps:
-  - icon: 1️⃣
-    title: Zapisz oba wielomiany w nawiasach
-    text: 'Dane są $W(x) = 2x^3 - 5x^2 + x - 4$ oraz $Q(x) = 2x^3 + 3x^2 - 6x + 2$. Zapisujemy różnicę z nawiasami: $(2x^3 - 5x^2 + x - 4) - (2x^3 + 3x^2 - 6x + 2)$.'
-  - icon: 2️⃣
-    title: Opuść nawiasy, pilnując minusa!
-    text: 'Pierwszy nawias po prostu zdejmujemy. Przed drugim stoi minus, więc **wszystkie cztery znaki** w środku odwracają się na przeciwne: $2x^3 - 5x^2 + x - 4 - 2x^3 - 3x^2 + 6x - 2$.'
-  - icon: 3️⃣
-    title: Pogrupuj wyrazy podobne od najwyższej potęgi
-    text: 'Zbieramy razem te same potęgi $x$: $(2x^3 - 2x^3) + (-5x^2 - 3x^2) + (x + 6x) + (-4 - 2)$.'
-  - icon: 4️⃣
-    title: Wykonaj redukcję i odczytaj stopień wyniku
-    text: 'Otrzymujemy $0x^3 - 8x^2 + 7x - 6 = -8x^2 + 7x - 6$. Zwróć uwagę: wyrazy z $x^3$ całkowicie się zredukowały, więc stopień spadł z $3$ do $2$!'
-done: Minus rozbrojony!
+  - label: 'Krok 1 – Zapisanie obu wielomianów w nawiasach'
+    eq: 'W(x) - Q(x) = (2x^3 - 5x^2 + x - 4) - (2x^3 + 3x^2 - 6x + 2)'
+    op: 'Opuszczamy nawiasy, pamiętając o minusie przed drugim z nich'
+    why: 'Pierwszy nawias zdejmujemy bez zmian. Przed drugim stoi znak minus, więc wszystkie cztery wyrazy w środku zmieniają znak na przeciwny.'
+  - label: 'Krok 2 – Opuszczenie nawiasów'
+    eq: '2x^3 - 5x^2 + x - 4 - 2x^3 - 3x^2 + 6x - 2'
+    op: 'Grupujemy wyrazy podobne od najwyższej potęgi'
+    why: 'Zebranie obok siebie jednomianów o tej samej potędze $x$ ułatwia bezpieczne dodanie ich współczynników.'
+  - label: 'Krok 3 – Grupowanie wyrazów podobnych'
+    eq: '(2x^3 - 2x^3) + (-5x^2 - 3x^2) + (x + 6x) + (-4 - 2)'
+    op: 'Wykonujemy redukcję w każdym nawiasie'
+    why: 'Wyrazy z $x^3$ mają przeciwne współczynniki ($2 - 2 = 0$), więc całkowicie się znoszą.'
+  - label: 'Krok 4 – Uproszczenie wyniku'
+    eq: 'W(x) - Q(x) = -8x^2 + 7x - 6'
+result: 'Różnica wynosi $W(x) - Q(x) = -8x^2 + 7x - 6$. Zwróć uwagę: wyrazy z $x^3$ się zredukowały, więc stopień spadł z $3$ do $2$!'
 ```
 
 ## Mnożenie wielomianów: metoda prostokąta, która nie gubi wyrazów
@@ -160,35 +183,49 @@ Pierwszy czynnik ma $2$ wyrazy, drugi ma $3$ wyrazy, więc rysujemy prostokąt $
    -y     |   -x^2y   |  -3xy^2   |   +y^3
 ```
 
-Spójrz, jak elegancko wypełniła się każda kratka:
-- górny wiersz (mnożymy przez $2x$): $2x \cdot x^2 = 2x^3$, $2x \cdot 3xy = 6x^2y$, $2x \cdot (-y^2) = -2xy^2$,
-- dolny wiersz (mnożymy przez $-y$): $(-y) \cdot x^2 = -x^2y$, $(-y) \cdot 3xy = -3xy^2$, $(-y) \cdot (-y^2) = +y^3$.
+A teraz najlepsza sztuczka tej metody: **wyrazy podobne leżą na skosach (przekątnych) tabelki!** Prześledź zbieranie wyników ze wszystkich sześciu kratek:
 
-A teraz najlepsza sztuczka tej metody: **wyrazy podobne leżą na skosach (przekątnych) tabelki!**
-- lewy górny róg: $2x^3$,
-- pierwsza przekątna ($x^2y$): $6x^2y - x^2y = 5x^2y$,
-- druga przekątna ($xy^2$): $-2xy^2 - 3xy^2 = -5xy^2$,
-- prawy dolny róg: $+y^3$.
-
-Zapisujemy gotowy wynik:
-
-$$
-(2x - y)(x^2 + 3xy - y^2) = 2x^3 + 5x^2y - 5xy^2 + y^3
-$$
-
-Zauważ jeszcze jedną rzecz: w tym przykładzie wszystkie wyrazy wyniku mają stopień $3$ (sprawdź: $x^3 \to 3$, $x^2y \to 2+1=3$, $xy^2 \to 1+2=3$, $y^3 \to 3$), a stopień całego iloczynu wynosi $1 + 2 = 3$ – dokładnie zgodnie z regułą dodawania stopni!
+```derivation
+title: 'Przykład – Mnożenie wielomianów dwóch zmiennych z tabelki'
+intro: 'Sumujemy wyrazy z obu wierszy tabelki i redukujemy przekątne wyrazów podobnych.'
+steps:
+  - label: 'Krok 1 – Wypisanie wszystkich sześciu iloczynów z tabelki'
+    text: 'Górny wiersz mnożyliśmy przez $2x$, a dolny przez $-y$:'
+    eq: '(2x - y)(x^2 + 3xy - y^2) = 2x^3 + 6x^2y - 2xy^2 - x^2y - 3xy^2 + y^3'
+    op: 'Grupujemy wyrazy podobne z przekątnych tabelki'
+    why: 'Wyrazy z $x^2y$ oraz wyrazy z $xy^2$ leżą na sąsiednich skosach siatki – zebranie ich razem chroni przed pomyłką znakową.'
+  - label: 'Krok 2 – Grupowanie przekątnych'
+    eq: '2x^3 + (6x^2y - x^2y) + (-2xy^2 - 3xy^2) + y^3'
+    op: 'Redukujemy wyrazy podobne'
+    why: 'Dodajemy współczynniki w nawiasach: $6 - 1 = 5$ przy $x^2y$ oraz $-2 - 3 = -5$ przy $xy^2$.'
+  - label: 'Krok 3 – Gotowy wynik po redukcji'
+    eq: '(2x - y)(x^2 + 3xy - y^2) = 2x^3 + 5x^2y - 5xy^2 + y^3'
+result: 'Wszystkie cztery wyrazy wyniku mają stopień $3$ (dla $x^3$ to $3$, dla $x^2y$ to $2 + 1 = 3$, dla $xy^2$ to $1 + 2 = 3$, dla $y^3$ to $3$). Stopień iloczynu wynosi $1 + 2 = 3$ – dokładnie zgodnie z regułą dodawania stopni!'
+```
 
 ```callout
 kind: wskazowka
 title: Szybki detektor błędów – test jedynki i dwójki!
-text: |
-  Skąd mieć pewność, że podczas mnożenia nie wkradł się błąd ze znakiem? Wstaw konkretne, małe liczby za zmienne do **wyrażenia początkowego** oraz do **wyniku**!
+text: 'Skąd mieć pewność, że podczas mnożenia nie wkradł się błąd ze znakiem? Wstaw konkretne, małe liczby za zmienne do **wyrażenia początkowego** oraz do **wyniku**. Taki 15-sekundowy test na sprawdzianie potrafi uratować pełną punktację.'
+```
 
-  Sprawdźmy nasz przykład $(2x - y)(x^2 + 3xy - y^2) = 2x^3 + 5x^2y - 5xy^2 + y^3$ dla $x = 2$ i $y = 3$:
-  - Przed wymnożeniem: $(2\cdot 2 - 3)(2^2 + 3\cdot 2\cdot 3 - 3^2) = (1)(4 + 18 - 9) = 1 \cdot 13 = 13$.
-  - W naszym wyniku: $2\cdot 2^3 + 5\cdot 2^2\cdot 3 - 5\cdot 2\cdot 3^2 + 3^3 = 16 + 60 - 90 + 27 = 13$.
-
-  Oba wyniki są identyczne ($13 = 13$)! Taki 15-sekundowy test na sprawdzianie potrafi uratować pełną punktację.
+```derivation
+title: 'Sprawdźmy wynik na liczbach: test dla x = 2 i y = 3'
+intro: 'Porównujemy wartość wyrażenia przed wymnożeniem i wartość otrzymanego wielomianu dla $x = 2$ oraz $y = 3$.'
+steps:
+  - label: 'Krok 1 – Wartość iloczynu przed wymnożeniem'
+    eq: '(2 \cdot 2 - 3)(2^2 + 3 \cdot 2 \cdot 3 - 3^2)'
+    op: 'Obliczamy zawartość obu nawiasów'
+    why: 'W pierwszym nawiasie mamy $4 - 3 = 1$, a w drugim $4 + 18 - 9 = 13$.'
+  - eq: '1 \cdot 13 = 13'
+    op: 'Podstawiamy te same liczby do otrzymanego wyniku'
+    why: 'Jeśli przekształcenie było poprawne, druga strona równości musi dać dokładnie tę samą liczbę $13$.'
+  - label: 'Krok 2 – Wartość wyniku po wymnożeniu'
+    eq: '2 \cdot 2^3 + 5 \cdot 2^2 \cdot 3 - 5 \cdot 2 \cdot 3^2 + 3^3'
+    op: 'Obliczamy potęgi i iloczyny w każdym wyrazie'
+    why: 'Kolejno otrzymujemy: $2 \cdot 8 = 16$, $5 \cdot 4 \cdot 3 = 60$, $-5 \cdot 2 \cdot 9 = -90$ oraz $3^3 = 27$.'
+  - eq: '16 + 60 - 90 + 27 = 13'
+result: 'Oba wyniki są identyczne ($13 = 13$), co potwierdza poprawność mnożenia.'
 ```
 
 ## Poćwicz samodzielnie
@@ -199,37 +236,56 @@ Spróbuj rozwiązać dwa zadania na kartce (korzystając z tabelki mnożenia!), 
 title: Zadanie 1 – Mnożenie i odejmowanie wielomianów jednej zmiennej
 prompt: 'Dane są wielomiany $P(x) = 3x^2 - 2x + 1$ oraz $Q(x) = x - 4$. Oblicz $P(x) \cdot Q(x) - (3x^3 - 10x^2)$ i podaj stopień otrzymanego wielomianu.'
 hint: 'Najpierw policz iloczyn $(3x^2 - 2x + 1)(x - 4)$ w tabelce $2 \times 3$. Następnie odejmij nawias $(3x^3 - 10x^2)$, pamiętając o zmianie obu znaków w środku.'
-answer: |
-  **Krok 1.** Mnożymy $P(x) \cdot Q(x) = (3x^2 - 2x + 1)(x - 4)$:
-  - wiersz dla $x$: $3x^3$, $-2x^2$, $+x$,
-  - wiersz dla $-4$: $-12x^2$, $+8x$, $-4$.
-
-  Po redukcji wyrazów podobnych:
-  $P(x) \cdot Q(x) = 3x^3 - 14x^2 + 9x - 4$.
-
-  **Krok 2.** Odejmujemy $(3x^3 - 10x^2)$ i zmieniamy znaki za minusem:
-  $(3x^3 - 14x^2 + 9x - 4) - (3x^3 - 10x^2) = 3x^3 - 14x^2 + 9x - 4 - 3x^3 + 10x^2 = -4x^2 + 9x - 4$.
-
-  **Odpowiedź:** Otrzymany wielomian to $-4x^2 + 9x - 4$, a jego stopień wynosi **$2$** (wyrazy z $x^3$ się zredukowały).
+steps:
+  - label: 'Krok 1 – Mnożenie $P(x) \cdot Q(x)$ w tabelce'
+    text: 'Wiersz dla $x$ daje $3x^3$, $-2x^2$, $+x$, a wiersz dla $-4$ daje $-12x^2$, $+8x$, $-4$:'
+    eq: '(3x^2 - 2x + 1)(x - 4) = 3x^3 - 2x^2 + x - 12x^2 + 8x - 4'
+    op: 'Redukujemy wyrazy podobne w iloczynie'
+    why: 'Łączymy wyrazy z $x^2$ ($-2x^2 - 12x^2 = -14x^2$) oraz wyrazy z $x$ ($x + 8x = 9x$).'
+  - eq: 'P(x) \cdot Q(x) = 3x^3 - 14x^2 + 9x - 4'
+    op: 'Zapisujemy odejmowanie wielomianu $(3x^3 - 10x^2)$'
+    why: 'Cały odejmowany wielomian ujmujemy w nawias, aby minus zmienił znak każdego jego wyrazu.'
+  - label: 'Krok 2 – Odejmowanie drugiego wielomianu'
+    eq: '(3x^3 - 14x^2 + 9x - 4) - (3x^3 - 10x^2)'
+    op: 'Opuszczamy nawiasy, odwracając znaki za minusem'
+    why: 'Minus przed nawiasem zmienia $+3x^3$ na $-3x^3$ oraz $-10x^2$ na $+10x^2$.'
+  - eq: '3x^3 - 14x^2 + 9x - 4 - 3x^3 + 10x^2'
+    op: 'Redukujemy wyrazy podobne'
+    why: 'Wyrazy z $x^3$ znoszą się ($3x^3 - 3x^3 = 0$), a dla $x^2$ mamy $-14x^2 + 10x^2 = -4x^2$.'
+  - label: 'Krok 3 – Wynik końcowy'
+    eq: '-4x^2 + 9x - 4'
+result: 'Otrzymany wielomian to $-4x^2 + 9x - 4$, a jego stopień wynosi **$2$** (ponieważ wyrazy z $x^3$ się zredukowały).'
 ```
 
 ```reveal
 title: Zadanie 2 – Wielomian dwóch zmiennych metodą prostokąta
 prompt: 'Wykonaj mnożenie $(x - 3y)(2x + y - 1)$, zredukuj wyrazy podobne i podaj stopień otrzymanego wielomianu.'
 hint: 'Narysuj tabelkę $2 \times 3$: w wierszach wpisz $x$ oraz $-3y$, a w kolumnach $2x$, $+y$ oraz $-1$. Uważaj na znak przy $(-3y) \cdot (-1)$.'
-answer: |
-  **Wiersz dla $x$:**
-  $x \cdot 2x = 2x^2$, $\quad x \cdot y = xy$, $\quad x \cdot (-1) = -x$.
-
-  **Wiersz dla $-3y$:**
-  $(-3y) \cdot 2x = -6xy$, $\quad (-3y) \cdot y = -3y^2$, $\quad (-3y) \cdot (-1) = +3y$.
-
-  **Sumujemy wszystkie 6 kratek i redukujemy wyrazy podobne ($xy - 6xy = -5xy$):**
-  $(x - 3y)(2x + y - 1) = 2x^2 - 5xy - 3y^2 - x + 3y$.
-
-  **Stopień wielomianu:** wyrazy $2x^2$, $-5xy$ oraz $-3y^2$ mają stopień $2$, natomiast $-x$ i $3y$ mają stopień $1$. Stopień całego wielomianu wynosi **$2$**.
-
-  *(Szybki test dla $x = 2, y = 1$: $(2 - 3)(4 + 1 - 1) = -4$ oraz $2\cdot 4 - 5\cdot 2\cdot 1 - 3\cdot 1 - 2 + 3 = 8 - 10 - 3 - 2 + 3 = -4$. Zgadza się!)*
+steps:
+  - label: 'Krok 1 – Wiersz dla $x$ w tabelce mnożenia'
+    eq: 'x \cdot (2x + y - 1) = 2x^2 + xy - x'
+    op: 'Obliczamy wiersz dla $-3y$'
+    why: 'Mnożymy każdy wyraz drugiego nawiasu przez $-3y$, pamiętając, że iloczyn dwóch liczb ujemnych daje plus: $(-3y) \cdot (-1) = +3y$.'
+  - label: 'Krok 2 – Wiersz dla $-3y$ w tabelce mnożenia'
+    eq: '(-3y) \cdot (2x + y - 1) = -6xy - 3y^2 + 3y'
+    op: 'Dodajemy wszystkie sześć kratek z obu wierszy'
+    why: 'Iloczyn całych wielomianów to suma pól wszystkich kratek prostokąta mnożenia.'
+  - label: 'Krok 3 – Zsumowanie wszystkich sześciu wyrazów'
+    eq: '2x^2 + xy - x - 6xy - 3y^2 + 3y'
+    op: 'Redukujemy wyrazy podobne'
+    why: 'Jedyną parą wyrazów podobnych są $xy$ oraz $-6xy$, co po zredukowaniu daje $-5xy$.'
+  - label: 'Krok 4 – Uporządkowany wynik'
+    eq: '(x - 3y)(2x + y - 1) = 2x^2 - 5xy - 3y^2 - x + 3y'
+    note: 'Wyrazy $2x^2$, $-5xy$ i $-3y^2$ mają stopień $2$, a wyrazy $-x$ i $3y$ mają stopień $1$.'
+    op: 'Wykonujemy szybki test liczbowy dla $x = 2$ i $y = 1$'
+    why: 'Podstawienie małych liczb do iloczynu i do wyniku w kilka sekund wykrywa ewentualny błąd znakowy.'
+  - label: 'Krok 5 – Test kontrolny ($x = 2$, $y = 1$)'
+    text: 'Przed wymnożeniem:'
+    eq: '(2 - 3)(4 + 1 - 1) = (-1) \cdot 4 = -4'
+    op: 'Sprawdzamy wartość wyniku dla $x = 2$ i $y = 1$'
+    why: 'Jeśli wynik jest poprawny, również musi dać $-4$.'
+  - eq: '2 \cdot 4 - 5 \cdot 2 \cdot 1 - 3 \cdot 1 - 2 + 3 = -4'
+result: 'Wynik mnożenia to $2x^2 - 5xy - 3y^2 - x + 3y$, a stopień tego wielomianu wynosi **$2$**.'
 ```
 
 ## Trening rozpoznawania i stopni
@@ -278,10 +334,27 @@ questions:
       - text: '$2x^2 + 4x + 4$'
         correct: true
       - text: '$2x^2 - 10x + 4$'
-        feedback: 'Sprawdź znak przy wyrazie z $x$: mamy $-3x - (-7x) = -3x + 7x = +4x$.'
+        feedback: 'Sprawdź znak przy wyrazie z $x$: odejmując $-7x$, dodajemy $7x$, więc $-3x + 7x = 4x$.'
       - text: '$2x^2 + 4x + 6$'
         feedback: 'Sprawdź wyraz wolny: $5 - (+1) = 4$, a nie $6$.'
-    explanation: '$(4x^2 - 3x + 5) - (2x^2 - 7x + 1) = 4x^2 - 3x + 5 - 2x^2 + 7x - 1 = 2x^2 + 4x + 4$.'
+    explanation: |
+      Zapisujemy różnicę z nawiasem wokół całego wielomianu $Q(x)$:
+
+      $$
+      (4x^2 - 3x + 5) - (2x^2 - 7x + 1)
+      $$
+
+      Opuszczamy drugi nawias, zmieniając znak każdego wyrazu w środku:
+
+      $$
+      4x^2 - 3x + 5 - 2x^2 + 7x - 1
+      $$
+
+      Po redukcji wyrazów podobnych otrzymujemy:
+
+      $$
+      2x^2 + 4x + 4
+      $$
   - question: 'Jaki współczynnik stoi przy wyrazie $xy$ po wymnożeniu i zredukowaniu wyrażenia $(3x - 2y)(x + 5y)$?'
     options:
       - text: '$17$'

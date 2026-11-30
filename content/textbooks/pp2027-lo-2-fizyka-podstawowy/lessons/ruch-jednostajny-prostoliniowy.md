@@ -32,9 +32,9 @@ Połączenie obu warunków oznacza jedno krótkie zdanie w języku wektorów: **
 
 Spójrz na wielkości występujące w opisie tego ruchu i ich językowe korzenie:
 
-- **prędkość** – ang. *velocity* $\to$ symbol $v$ (lub wektorowo $\vec{v}$), jednostka $\text{m/s}$,
+- **prędkość** – ang. *velocity*, symbol $v$ (lub wektorowo $\vec{v}$), jednostka $\text{m/s}$,
 - **droga** – ang. *distance*, symbol $s$ pochodzi od łacińskiego *spatium* (przestrzeń, odcinek drogi), jednostka $\text{m}$,
-- **czas** – ang. *time* $\to$ symbol $t$, jednostka $\text{s}$.
+- **czas** – ang. *time*, symbol $t$, jednostka $\text{s}$.
 
 ```callout
 kind: definicja
@@ -42,7 +42,11 @@ title: Prędkość i droga w ruchu jednostajnym prostoliniowym
 text: |
   W ruchu jednostajnym prostoliniowym iloraz przebytej drogi $s$ i czasu jej trwania $t$ jest stały i równy wartości prędkości $v$:
 
-  $v = \frac{s}{t}$ oraz po przekształceniu $s = v \cdot t$ i $t = \frac{s}{v}$.
+  $$
+  v = \frac{s}{t}
+  $$
+
+  Po przekształceniu otrzymujemy wzory na drogę i czas: $s = v \cdot t$ oraz $t = \frac{s}{v}$.
 
   Fizyczny sens prędkości $v = 8\text{ m/s}$ brzmi: **w każdą pojedynczą sekundę ciało pokonuje dokładnie $8$ metrów**.
 ```
@@ -64,10 +68,16 @@ Cała tajemnica znika, kiedy spojrzysz na **jednostki na osiach wykresu**:
 - Oś pionowa nie jest wyrażona w centymetrach, tylko w metrach na sekundę ($\frac{\text{m}}{\text{s}}$).
 - Oś pozioma nie jest wyrażona w centymetrach, tylko w sekundach ($\text{s}$).
 
-Kiedy obliczasz „pole prostokąta” pod poziomą linią $v = \text{const}$, mnożysz jego „wysokość” ($v$) przez „szerokość” ($t$). Zobacz, co dzieje się wtedy z jednostkami:
+Kiedy obliczasz „pole prostokąta” pod poziomą linią $v = \text{const}$, mnożysz jego „wysokość” ($v$) przez „szerokość” ($t$):
 
 $$
-\text{Pole} = v \cdot t \qquad \longrightarrow \qquad \frac{\text{m}}{\text{s}} \cdot \text{s} = \text{m}
+\text{Pole} = v \cdot t
+$$
+
+Sprawdźmy teraz iloczyn jednostek obu osi:
+
+$$
+\frac{\text{m}}{\text{s}} \cdot \text{s} = \text{m}
 $$
 
 Sekundy w mianowniku i liczniku **skracają się**, zostawiając czyste metry!
@@ -134,33 +144,52 @@ Zauważ ważną cechę prawdziwych danych laboratoryjnych: przy $20\text{ cm}$ s
 
 ## Przykład rozwiązany krok po kroku
 
-**Problem:** Pociąg podmiejski na prostym odcinku toru jedzie przez pierwsze $30\text{ s}$ ze stałą prędkością $v_1 = 20\text{ m/s}$. Następnie wjeżdża w strefę ograniczenia prędkości i przez kolejne $20\text{ s}$ porusza się ze stałą prędkością $v_2 = 15\text{ m/s}$. Oblicz całkowitą drogę pociągu metodą pola pod wykresem $v(t)$ oraz jego prędkość średnią na całym odcinku.
-
-**Rozwiązanie:**
-
-1. Wyobraź sobie wykres $v(t)$ – tworzą go dwa przylegające prostokąty (wyższy o szerokości $30\text{ s}$ i niższy o szerokości $20\text{ s}$). Obliczamy pole każdego z nich:
-
-$$
-s_1 = v_1 \cdot t_1 = 20\text{ }\frac{\text{m}}{\text{s}} \cdot 30\text{ s} = 600\text{ m}
-$$
-
-$$
-s_2 = v_2 \cdot t_2 = 15\text{ }\frac{\text{m}}{\text{s}} \cdot 20\text{ s} = 300\text{ m}
-$$
-
-2. Sumujemy oba pola, aby otrzymać całkowitą drogę:
-
-$$
-s = s_1 + s_2 = 600\text{ m} + 300\text{ m} = 900\text{ m}
-$$
-
-3. Prędkość średnia (ściślej szybkość średnia, ang. *average speed*, oznaczana $v_{\text{śr}}$ – w ruchu prostoliniowym w jedną stronę równa wartości średniej prędkości) to **całkowita droga podzielona przez całkowity czas** ($t = 30\text{ s} + 20\text{ s} = 50\text{ s}$):
-
-$$
-v_{\text{śr}} = \frac{s}{t} = \frac{900\text{ m}}{50\text{ s}} = 18\text{ }\frac{\text{m}}{\text{s}}
-$$
-
-Zwróć uwagę na bardzo pouczający szczegół: średnia prędkość wyszła $18\text{ m/s}$, a **nie** średnia arytmetyczna $\frac{20 + 15}{2} = 17{,}5\text{ m/s}$! Dlaczego? Ponieważ pociąg jechał dłużej z większą prędkością ($30\text{ s}$ wobec $20\text{ s}$), więc to ona miała większy „wpływ” na wynik.
+```derivation
+title: 'Przykład: Pociąg podmiejski w strefie ograniczenia prędkości'
+intro: 'Pociąg jedzie przez $t_1 = 30\text{ s}$ ze stałą prędkością $v_1 = 20\text{ m/s}$, a następnie przez $t_2 = 20\text{ s}$ ze stałą prędkością $v_2 = 15\text{ m/s}$. Obliczmy całkowitą drogę pociągu metodą pola pod wykresem $v(t)$ oraz jego prędkość średnią $v_{\text{śr}}$.'
+steps:
+  - label: 'Krok 1 – Pole pierwszego prostokąta na wykresie $v(t)$'
+    text: 'Wykres $v(t)$ tworzą dwa przylegające prostokąty (wyższy o szerokości $30\text{ s}$ i niższy o szerokości $20\text{ s}$). Liczymy najpierw drogę $s_1$:'
+    eq: 's_1 = v_1 \cdot t_1'
+    op: 'Podstawiamy $v_1 = 20\text{ m/s}$ oraz $t_1 = 30\text{ s}$'
+    why: 'W ruchu jednostajnym droga $s$ (od łac. *spatium*, $\text{m}$) równa się iloczynowi prędkości $v$ (*velocity*, $\text{m/s}$) i czasu $t$ (*time*, $\text{s}$).'
+  - eq: 's_1 = 20\ \frac{\text{m}}{\text{s}} \cdot 30\text{ s}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Sekundy skracają się i otrzymujemy długość pierwszego etapu w metrach.'
+  - eq: 's_1 = 600\text{ m}'
+    op: 'Obliczamy pole drugiego prostokąta dla strefy ograniczenia prędkości'
+    why: 'W drugim etapie prędkość spada do $v_2 = 15\text{ m/s}$ na czas $t_2 = 20\text{ s}$.'
+  - label: 'Krok 2 – Pole drugiego prostokąta na wykresie $v(t)$'
+    eq: 's_2 = v_2 \cdot t_2'
+    op: 'Podstawiamy $v_2 = 15\text{ m/s}$ oraz $t_2 = 20\text{ s}$'
+    why: 'Wyznaczamy odległość pokonaną w drugim odcinku ruchu.'
+  - eq: 's_2 = 15\ \frac{\text{m}}{\text{s}} \cdot 20\text{ s}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Otrzymujemy drogę $s_2$ w metrach.'
+  - eq: 's_2 = 300\text{ m}'
+    op: 'Sumujemy oba pola, aby otrzymać całkowitą drogę $s$'
+    why: 'Łączna droga na wykresie $v(t)$ to suma pól wszystkich etapów.'
+  - label: 'Krok 3 – Całkowita droga i całkowity czas'
+    eq: 's = s_1 + s_2'
+    op: 'Podstawiamy $s_1 = 600\text{ m}$ oraz $s_2 = 300\text{ m}$'
+    why: 'Dodajemy długości obu odcinków toru.'
+  - eq: 's = 600\text{ m} + 300\text{ m}'
+    op: 'Obliczamy sumę i wyznaczamy całkowity czas $t = t_1 + t_2$'
+    why: 'Aby policzyć szybkość średnią (*average speed*), potrzebujemy zarówno całkowitej drogi $s$, jak i całkowitego czasu trwania podróży.'
+  - eq: 's = 900\text{ m}'
+    note: 'Całkowity czas ruchu wynosi $t = 30\text{ s} + 20\text{ s}$, czyli $50\text{ s}$.'
+    op: 'Dzielimy całkowitą drogę przez całkowity czas ($v_{\text{śr}} = \frac{s}{t}$)'
+    why: 'Prędkość średnia (w ruchu prostoliniowym w jedną stronę równa szybkości średniej) to zawsze iloraz całej drogi i całego czasu – nie wolno bezmyślnie uśredniać prędkości arytmetycznie!'
+  - label: 'Krok 4 – Prędkość średnia na całym odcinku'
+    eq: 'v_{\text{śr}} = \frac{s}{t}'
+    op: 'Podstawiamy $s = 900\text{ m}$ oraz $t = 50\text{ s}$'
+    why: 'Wyznaczamy średnią prędkość podróży w $\text{m/s}$.'
+  - eq: 'v_{\text{śr}} = \frac{900\text{ m}}{50\text{ s}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Skracamy zera i dzielimy $90$ przez $5$.'
+  - eq: 'v_{\text{śr}} = 18\ \frac{\text{m}}{\text{s}}'
+result: 'Całkowita droga wynosi **$900\text{ m}$**, a prędkość średnia **$18\text{ m/s}$** – czyli **nie** średnia arytmetyczna $17{,}5\text{ m/s}$, ponieważ pociąg jechał dłużej z większą prędkością ($30\text{ s}$ wobec $20\text{ s}$)!'
+```
 
 ## Zadania do samodzielnego sprawdzenia
 
@@ -168,14 +197,82 @@ Zwróć uwagę na bardzo pouczający szczegół: średnia prędkość wyszła $1
 title: 'Zadanie 1: Droga rowerzystki z trzech etapów na wykresie v(t)'
 prompt: 'Rowerzystka jedzie ścieżką prostoliniową: od $t = 0\text{ s}$ do $t = 10\text{ s}$ ze stałą prędkością $6\text{ m/s}$, od $10\text{ s}$ do $15\text{ s}$ stoi na czerwonym świetle ($v = 0\text{ m/s}$), a od $15\text{ s}$ do $25\text{ s}$ jedzie ze stałą prędkością $8\text{ m/s}$. Oblicz całkowitą przebytą drogę (jako pole pod wykresem) oraz prędkość średnią na całym $25$-sekundowym odcinku.'
 hint: 'Policz pole każdego z trzech przedziałów czasu oddzielnie (dla postoju pole wynosi zero). Pamiętaj, że do całkowitego czasu wlicza się również $5\text{ s}$ postoju na światłach!'
-answer: 'Etap 1 ($10\text{ s}$): $s_1 = 6\text{ m/s} \cdot 10\text{ s} = 60\text{ m}$. Etap 2 (postój $5\text{ s}$): $s_2 = 0\text{ m/s} \cdot 5\text{ s} = 0\text{ m}$. Etap 3 ($25\text{ s} - 15\text{ s} = 10\text{ s}$): $s_3 = 8\text{ m/s} \cdot 10\text{ s} = 80\text{ m}$. Łączna droga to $s = 60\text{ m} + 0\text{ m} + 80\text{ m} = 140\text{ m}$. Prędkość średnia w całym czasie $25\text{ s}$ wynosi $v_{\text{śr}} = \frac{140\text{ m}}{25\text{ s}} = 5{,}6\text{ m/s}$.'
+steps:
+  - label: 'Krok 1 – Droga w etapie 1 ($t_1 = 10\text{ s}$)'
+    eq: 's_1 = 6\text{ m/s} \cdot 10\text{ s}'
+    op: 'Obliczamy pole pierwszego prostokąta pod wykresem $v(t)$'
+    why: 'W ruchu ze stałą prędkością $v_1$ (*velocity*) droga $s_1$ (*spatium*) to iloczyn prędkości i czasu trwania etapu.'
+  - eq: 's_1 = 60\text{ m}'
+    op: 'Sprawdzamy drogę podczas $5$-sekundowego postoju na światłach'
+    why: 'W przedziale od $10\text{ s}$ do $15\text{ s}$ prędkość wynosi zero, więc wykres leży na osi czasu i pole wynosi $0$.'
+  - label: 'Krok 2 – Droga w etapie 2 (postój $t_2 = 5\text{ s}$)'
+    eq: 's_2 = 0\text{ m/s} \cdot 5\text{ s}'
+    op: 'Zapisujemy wynik etapu 2 i wyznaczamy czas etapu 3 ($25\text{ s} - 15\text{ s} = 10\text{ s}$)'
+    why: 'W trzecim przedziale (od $15\text{ s}$ do $25\text{ s}$) szerokość prostokąta to $10\text{ s}$, a wysokość wynosi $8\text{ m/s}$.'
+  - eq: 's_2 = 0\text{ m}'
+    op: 'Obliczamy drogę w etapie 3'
+    why: 'Mnożymy prędkość $8\text{ m/s}$ przez czas trwania trzeciego etapu ($10\text{ s}$).'
+  - label: 'Krok 3 – Droga w etapie 3 ($t_3 = 10\text{ s}$)'
+    eq: 's_3 = 8\text{ m/s} \cdot 10\text{ s}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Otrzymujemy długość ostatniego odcinka trasy.'
+  - eq: 's_3 = 80\text{ m}'
+    op: 'Sumujemy drogi ze wszystkich trzech etapów'
+    why: 'Całkowita droga to suma pól prostokątów pod całym wykresem $v(t)$.'
+  - label: 'Krok 4 – Całkowita droga i prędkość średnia'
+    eq: 's = 60\text{ m} + 0\text{ m} + 80\text{ m}'
+    op: 'Dodajemy odcinki drogi'
+    why: 'Uzyskujemy łączną drogę przebytą w ciągu $25\text{ s}$.'
+  - eq: 's = 140\text{ m}'
+    op: 'Dzielimy całkowitą drogę przez całkowity czas $t_{\text{całk}} = 25\text{ s}$'
+    why: 'Kluczowa zasada: do całkowitego czasu w definicji prędkości średniej ($v_{\text{śr}} = \frac{s}{t_{\text{całk}}}$) **wliczamy** także $5\text{ s}$ postoju na światłach!'
+  - eq: 'v_{\text{śr}} = \frac{140\text{ m}}{25\text{ s}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Otrzymujemy prędkość średnią na całym odcinku w $\text{m/s}$.'
+  - eq: 'v_{\text{śr}} = 5{,}6\text{ m/s}'
+result: 'Rowerzystka przebyła łącznie **$140\text{ m}$**, a jej prędkość średnia (z uwzględnieniem postoju) wyniosła **$5{,}6\text{ m/s}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Względność ruchu na dwóch torach'
 prompt: 'Po sąsiednich, równoległych torach jadą pociąg ekspresowy ($108\text{ km/h}$) oraz pociąg towarowy ($72\text{ km/h}$) o długości $400\text{ m}$. Oblicz wartość prędkości względnej ekspresu względem towarowego oraz czas, przez jaki pasażerka przy oknie ekspresu mija cały pociąg towarowy, gdy oba pociągi jadą: a) w tę samą stronę, b) naprzeciw siebie.'
 hint: 'Zamień najpierw obie prędkości na $\text{m/s}$ (podziel przez $3{,}6$). Gdy pociągi jadą w tę samą stronę, prędkości się odejmują; gdy jadą naprzeciw siebie – dodają.'
-answer: 'Przeliczamy: $108\text{ km/h} = 30\text{ m/s}$ oraz $72\text{ km/h} = 20\text{ m/s}$. a) Jadąc w tę samą stronę, ekspres wyprzedza towarowy z prędkością względną $v_{\text{wzgl}} = 30\text{ m/s} - 20\text{ m/s} = 10\text{ m/s}$ ($36\text{ km/h}$). Minięcie $400\text{ m}$ trwa $t = \frac{400\text{ m}}{10\text{ m/s}} = 40\text{ s}$. b) Jadąc naprzeciw siebie, pociągi mijają się z prędkością względną $v_{\text{wzgl}} = 30\text{ m/s} + 20\text{ m/s} = 50\text{ m/s}$ ($180\text{ km/h}$). Wtedy pasażerka mija cały pociąg towarowy w zaledwie $t = \frac{400\text{ m}}{50\text{ m/s}} = 8\text{ s}$!'
+steps:
+  - label: 'Krok 1 – Przeliczenie prędkości na jednostki SI'
+    text: 'Dzielimy obie prędkości w $\text{km/h}$ przez $3{,}6$, aby uzgodnić jednostki z długością pociągu ($400\text{ m}$):'
+    eq: 'v_1 = \frac{108}{3{,}6}\text{ m/s} = 30\text{ m/s}'
+    op: 'Przeliczamy również prędkość pociągu towarowego ($72\text{ km/h}$)'
+    why: 'Ponieważ $1\text{ m/s} = 3{,}6\text{ km/h}$, podział przez $3{,}6$ zamienia obie prędkości na metry na sekundę.'
+  - eq: 'v_2 = \frac{72}{3{,}6}\text{ m/s} = 20\text{ m/s}'
+    op: 'Wyznaczamy prędkość względną dla przypadku (a) – jazda w tę samą stronę'
+    why: 'Gdy oba pociągi jadą w tym samym kierunku, z punktu widzenia pociągu towarowego ekspres wyprzedza go z różnicą prędkości $v_{\text{wzgl}} = v_1 - v_2$.'
+  - label: 'a) Pociągi jadą w tę samą stronę'
+    eq: 'v_{\text{wzgl}} = 30\text{ m/s} - 20\text{ m/s}'
+    op: 'Obliczamy różnicę prędkości'
+    why: 'Wyznaczamy względną szybkość mijania wagonów pociągu towarowego.'
+  - eq: 'v_{\text{wzgl}} = 10\text{ m/s}'
+    note: 'Odpowiada to $36\text{ km/h}$.'
+    op: 'Obliczamy czas mijania $400\text{ m}$ ze wzoru $t_a = \frac{s}{v_{\text{wzgl}}}$'
+    why: 'W układzie odniesienia pociągu towarowego pasażerka musi pokonać dokładnie jego długość $s = 400\text{ m}$ z prędkością względną $10\text{ m/s}$.'
+  - eq: 't_a = \frac{400\text{ m}}{10\text{ m/s}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Metry skracają się i zostaje czas w sekundach.'
+  - eq: 't_a = 40\text{ s}'
+    op: 'Wyznaczamy prędkość względną dla przypadku (b) – jazda naprzeciw siebie'
+    why: 'Gdy pociągi jadą w przeciwne strony, zbliżają się do siebie z sumą obu prędkości ($v_{\text{wzgl}} = v_1 + v_2$).'
+  - label: 'b) Pociągi jadą naprzeciw siebie'
+    eq: 'v_{\text{wzgl}} = 30\text{ m/s} + 20\text{ m/s}'
+    op: 'Obliczamy sumę prędkości'
+    why: 'Prędkość względna rośnie aż pięciokrotnie względem poprzedniego przypadku.'
+  - eq: 'v_{\text{wzgl}} = 50\text{ m/s}'
+    note: 'Odpowiada to aż $180\text{ km/h}$!'
+    op: 'Obliczamy czas mijania pociągu towarowego ($t_b = \frac{s}{v_{\text{wzgl}}}$)'
+    why: 'Ten sam odcinek $400\text{ m}$ mija teraz z pięciokrotnie większą szybkością względną.'
+  - eq: 't_b = \frac{400\text{ m}}{50\text{ m/s}}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Otrzymujemy czas mijania w sekundach.'
+  - eq: 't_b = 8\text{ s}'
+result: 'a) Przy jeździe w tę samą stronę prędkość względna wynosi **$10\text{ m/s}$** ($36\text{ km/h}$), a mijanie trwa **$40\text{ s}$**. b) Przy jeździe naprzeciw siebie prędkość względna to **$50\text{ m/s}$** ($180\text{ km/h}$), a mijanie trwa zaledwie **$8\text{ s}$**!'
 ```
 
 ## Fiszki: język i intuicje ruchu jednostajnego
@@ -218,10 +315,21 @@ questions:
       - text: '$180\text{ m}$'
         correct: true
       - text: '$240\text{ m}$'
-        feedback: 'Uwaga na szerokość prostokąta! Przedział trwa od $5\text{ s}$ do $20\text{ s}$, czyli $\Delta t = 20\text{ s} - 5\text{ s} = 15\text{ s}$, a nie $20\text{ s}$.'
+        feedback: 'Uwaga na szerokość prostokąta! Przedział od $5\text{ s}$ do $20\text{ s}$ trwa tylko $15\text{ s}$, a nie $20\text{ s}$.'
       - text: '$0\text{ m}$, bo linia jest pozioma'
         feedback: 'Pozioma linia oznacza spoczynek na wykresie $s(t)$, a nie na wykresie $v(t)$! Tu prędkość cały czas wynosi $12\text{ m/s}$.'
-    explanation: 'Szerokość prostokąta wynosi $\Delta t = 20\text{ s} - 5\text{ s} = 15\text{ s}$, a wysokość $v = 12\text{ m/s}$. Pole daje drogę $s = 12\text{ m/s} \cdot 15\text{ s} = 180\text{ m}$.'
+    explanation: |
+      Szerokość prostokąta pod wykresem $v(t)$ wynosi:
+
+      $$
+      \Delta t = 20\text{ s} - 5\text{ s} = 15\text{ s}
+      $$
+
+      Przy wysokości $v = 12\text{ m/s}$ pole prostokąta daje przebytą drogę:
+
+      $$
+      s = 12\text{ m/s} \cdot 15\text{ s} = 180\text{ m}
+      $$
   - question: 'Na wspólnym wykresie $s(t)$ narysowano dwie półproste wychodzące z punktu $(0, 0)$ dla biegacza A i biegacza B. Linia biegacza A biegnie wyraźnie bardziej stromo w górę niż linia biegacza B. Co z tego wynika?'
     options:
       - text: 'Biegacz A porusza się z większą stałą prędkością niż biegacz B.'

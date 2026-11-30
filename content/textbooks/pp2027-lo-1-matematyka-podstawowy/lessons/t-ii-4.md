@@ -13,10 +13,10 @@ keywords: [wzory skróconego mnożenia, kwadrat sumy, kwadrat różnicy, różni
 
 ## Zagadka powiększonego tarasu – największy grzech liceum
 
-Wyobraź sobie kwadratowy taras o boku $a = 3\ \text{m}$. Jego pole to $3^2 = 9\ \text{m}^2$. Postanawiasz go powiększyć i dokładasz z dwóch prostopadłych stron po $b = 2\ \text{m}$. Nowy taras nadal jest kwadratem, a jego bok ma długość $a + b = 3 + 2 = 5\ \text{m}$.
+Wyobraź sobie kwadratowy taras o boku $a = 3\ \text{m}$. Jego pole to $3^2 = 9\ \text{m}^2$. Postanawiasz go powiększyć i dokładasz z dwóch prostopadłych stron po $b = 2\ \text{m}$. Nowy taras nadal jest kwadratem, a jego bok ma długość $a + b$, czyli $3 + 2 = 5\ \text{m}$.
 
 Ile wynosi pole nowego tarasu? Oczywiście $5^2 = 25\ \text{m}^2$.
-A teraz policz sumę samych kwadratów: $a^2 + b^2 = 3^2 + 2^2 = 9 + 4 = 13\ \text{m}^2$.
+A teraz policz sumę samych kwadratów $a^2 + b^2$: z $3^2 = 9\ \text{m}^2$ oraz $2^2 = 4\ \text{m}^2$ dostajemy zaledwie $9 + 4 = 13\ \text{m}^2$.
 
 Chwila! **Gdzie zniknęło $12\ \text{m}^2$ tarasu?!**
 
@@ -80,7 +80,7 @@ Razem te cztery części dają dokładnie $9 + 6 + 6 + 4 = 25\ \text{m}^2$. Wła
 ```callout
 kind: uwaga
 title: Najczęstszy błąd w całym liceum – rozbrojony raz na zawsze
-text: 'Zapamiętaj obrazek czterech kawałków tarasu: **$(a + b)^2 \neq a^2 + b^2$** (dla $a, b \neq 0$). Gdy podnosisz sumę lub różnicę do kwadratu, ZAWSZE pojawia się podwojony iloczyn $2ab$! Sprawdź choćby na $(1 + 1)^2 = 2^2 = 4$, podczas gdy $1^2 + 1^2 = 2$.'
+text: 'Zapamiętaj obrazek czterech kawałków tarasu: **$(a + b)^2 \neq a^2 + b^2$** (dla $a, b \neq 0$). Gdy podnosisz sumę lub różnicę do kwadratu, ZAWSZE pojawia się podwojony iloczyn $2ab$! Sprawdź choćby dla $a = 1$ i $b = 1$: kwadrat sumy wynosi $(1 + 1)^2 = 4$, podczas gdy suma kwadratów to $1^2 + 1^2 = 2$.'
 ```
 
 ```callout
@@ -96,7 +96,26 @@ Wszystkie trzy wzory wynikają ze zwykłego mnożenia nawiasu przez nawias – p
 ```callout
 kind: definicja
 title: Trzy podstawowe wzory skróconego mnożenia
-text: 'Dla dowolnych liczb rzeczywistych $a$ i $b$ zachodzą trzy kluczowe równości: **kwadrat sumy** $(a + b)^2 = a^2 + 2ab + b^2$, **kwadrat różnicy** $(a - b)^2 = a^2 - 2ab + b^2$ oraz **różnica kwadratów** $a^2 - b^2 = (a - b)(a + b)$.'
+text: |
+  Dla dowolnych liczb rzeczywistych $a$ i $b$ zachodzą trzy kluczowe równości:
+
+  **Kwadrat sumy:**
+
+  $$
+  (a + b)^2 = a^2 + 2ab + b^2
+  $$
+
+  **Kwadrat różnicy:**
+
+  $$
+  (a - b)^2 = a^2 - 2ab + b^2
+  $$
+
+  **Różnica kwadratów:**
+
+  $$
+  a^2 - b^2 = (a - b)(a + b)
+  $$
 ```
 
 ```scene
@@ -157,44 +176,129 @@ parts:
     text: 'Przechodzisz nimi przez kolejne cięcia – tak samo działa suwak „Etap”.'
 ```
 
-Dlaczego działa trzeci wzór? Wymnóż nawiasy na próbę:
-$$
-(a - b)(a + b) = a^2 + ab - ba - b^2 = a^2 - b^2
-$$
-Środkowe wyrazy $+ab$ i $-ab$ mają przeciwne znaki, więc **kasują się dokładnie do zera**! Zwróć też uwagę, że w kwadracie różnicy znak minus stoi **tylko przed $2ab$**, natomiast przy $b^2$ ZAWSZE jest **plus**, ponieważ $(-b)^2 = +b^2$.
+Dlaczego działa trzeci wzór? Sprawdźmy to przez bezpośrednie wymnożenie nawiasów:
+
+```derivation
+title: 'Wyprowadzenie wzoru na różnicę kwadratów'
+steps:
+  - eq: '(a - b)(a + b)'
+    op: 'Wymnażamy każdy wyraz pierwszego nawiasu przez każdy wyraz drugiego'
+    why: 'Korzystamy z prawa rozdzielności mnożenia względem dodawania i odejmowania.'
+  - eq: 'a^2 + ab - ba - b^2'
+    op: 'Redukujemy wyrazy podobne $+ab$ oraz $-ba$'
+    why: 'Mnożenie jest przemienne ($ba = ab$), więc wyrazy $+ab$ i $-ab$ mają przeciwne znaki i znoszą się dokładnie do zera.'
+  - eq: 'a^2 - b^2'
+result: 'Dla dowolnych liczb rzeczywistych $a$ i $b$ zachodzi $(a - b)(a + b) = a^2 - b^2$.'
+```
+
+Zwróć też uwagę, że w kwadracie różnicy znak minus stoi **tylko przed $2ab$**, natomiast przy $b^2$ ZAWSZE jest **plus**, ponieważ $(-b)^2 = +b^2$.
 
 ### Uwaga na współczynniki przy literach!
 Kiedy w miejsce $a$ lub $b$ wstawiasz cały jednomian, np. $3x$, podnoś do kwadratu **i liczbę, i literę**:
-$$
-(3x - 5)^2 = (3x)^2 - 2 \cdot 3x \cdot 5 + 5^2 = \mathbf{9}x^2 - 30x + 25
-$$
-Częsta pomyłka to napisanie $3x^2$ zamiast $9x^2$. Nawias wokół $(3x)^2$ chroni przed tym błędem.
+
+```derivation
+title: 'Przykład – Kwadrat różnicy ze współczynnikiem przy zmiennej'
+steps:
+  - eq: '(3x - 5)^2'
+    op: 'Stosujemy wzór $(a - b)^2 = a^2 - 2ab + b^2$ dla $a = 3x$ i $b = 5$'
+    why: 'Bierzemy cały jednomian $3x$ w nawias, aby do kwadratu podnieść zarówno liczbę $3$, jak i literę $x$.'
+  - eq: '(3x)^2 - 2 \cdot 3x \cdot 5 + 5^2'
+    op: 'Obliczamy potęgi i podwojony iloczyn'
+    why: 'Podnosimy do kwadratu osobno liczbę i zmienną: $(3x)^2 = 9x^2$, a dalej $2 \cdot 3x \cdot 5 = 30x$ oraz $5^2 = 25$.'
+  - eq: '9x^2 - 30x + 25'
+result: 'Częsta pomyłka to napisanie $3x^2$ zamiast $9x^2$ – nawias wokół $(3x)^2$ chroni przed tym błędem.'
+```
 
 ## Cztery supermoce wzorów skróconego mnożenia
 
 Wzory skróconego mnożenia to nie sztuka dla sztuki. Działają w **obie strony** (od lewej do prawej: **rozwijanie**, od prawej do lewej: **zwijanie / rozkład na czynniki**) i dają cztery konkretne korzyści.
 
 ### 1. Szybkie rachunki w pamięci (bez kalkulatora!)
-- Ile wynosi $99^2$? Zamiast mnożyć pisemnie $99 \cdot 99$, zapisz $99 = 100 - 1$:
-  $$
-  99^2 = (100 - 1)^2 = 100^2 - 2 \cdot 100 \cdot 1 + 1^2 = 10\,000 - 200 + 1 = 9\,801
-  $$
-- Ile wynosi $102^2$? To $(100 + 2)^2 = 10\,000 + 400 + 4 = 10\,404$.
-- Ile wynosi $47 \cdot 53$? Obie liczby leżą w tej samej odległości $3$ od okrągłej pięćdziesiątki!
-  $$
-  47 \cdot 53 = (50 - 3)(50 + 3) = 50^2 - 3^2 = 2\,500 - 9 = 2\,491
-  $$
+
+```derivation
+title: 'Przykład – Obliczanie 99² oraz 102² w pamięci'
+steps:
+  - label: 'Obliczanie $99^2$'
+    eq: '99^2 = (100 - 1)^2'
+    op: 'Rozwijamy ze wzoru na kwadrat różnicy $(a - b)^2 = a^2 - 2ab + b^2$'
+    why: 'Liczba $100$ podnosi się do kwadratu w ułamku sekundy, co eliminuje mnożenie pisemne.'
+  - eq: '100^2 - 2 \cdot 100 \cdot 1 + 1^2'
+    op: 'Obliczamy każdy składnik'
+    why: 'Otrzymujemy okrągłe liczby łatwe do zsumowania w pamięci.'
+  - eq: '10\,000 - 200 + 1 = 9\,801'
+  - label: 'Analogicznie dla $102^2$'
+    eq: '102^2 = (100 + 2)^2'
+    op: 'Rozwijamy ze wzoru na kwadrat sumy $(a + b)^2 = a^2 + 2ab + b^2$'
+    why: 'Zapisanie $102$ jako $100 + 2$ ponownie pozwala liczyć na okrągłych liczbach.'
+  - eq: '10\,000 + 400 + 4 = 10\,404'
+result: 'Otrzymujemy $99^2 = 9\,801$ oraz $102^2 = 10\,404$ – bez kalkulatora i bez mnożenia pisemnego.'
+```
+
+```derivation
+title: 'Przykład – Iloczyn 47 · 53 ze wzoru na różnicę kwadratów'
+intro: 'Obie liczby leżą w tej samej odległości $3$ od okrągłej pięćdziesiątki.'
+steps:
+  - eq: '47 \cdot 53 = (50 - 3)(50 + 3)'
+    op: 'Zwijamy iloczyn ze wzoru $(a - b)(a + b) = a^2 - b^2$'
+    why: 'Gdy czynniki są symetrycznie oddalone od okrągłej liczby $50$, iloczyn zamienia się w różnicę dwóch prostych kwadratów.'
+  - eq: '50^2 - 3^2'
+    op: 'Obliczamy kwadraty i odejmujemy'
+    why: '$50^2 = 2\,500$ oraz $3^2 = 9$, co łatwo odjąć w pamięci.'
+  - eq: '2\,500 - 9 = 2\,491'
+result: 'Iloczyn $47 \cdot 53$ wynosi **$2\,491$**.'
+```
 
 ### 2. Błyskawiczna praca z pierwiastkami
 Wzory skróconego mnożenia świetnie „rozpuszczają” pierwiastki, bo $(\sqrt{a})^2 = a$:
-- $(\sqrt{3} + \sqrt{2})^2 = (\sqrt{3})^2 + 2\sqrt{3}\cdot\sqrt{2} + (\sqrt{2})^2 = 3 + 2\sqrt{6} + 2 = 5 + 2\sqrt{6}$
-- $(\sqrt{7} - 2)(\sqrt{7} + 2) = (\sqrt{7})^2 - 2^2 = 7 - 4 = 3$ (z dwóch liczb niewymiernych dostaliśmy czystą liczbę całkowitą!)
+
+```derivation
+title: 'Przykład – Upraszczanie wyrażeń z pierwiastkami'
+steps:
+  - label: 'Kwadrat sumy z pierwiastkami'
+    eq: '(\sqrt{3} + \sqrt{2})^2'
+    op: 'Stosujemy wzór $(a + b)^2 = a^2 + 2ab + b^2$'
+    why: 'Podnosimy oba pierwiastki do kwadratu i pamiętamy o podwojonym iloczynie $2\sqrt{3} \cdot \sqrt{2}$.'
+  - eq: '(\sqrt{3})^2 + 2\sqrt{3}\cdot\sqrt{2} + (\sqrt{2})^2'
+    op: 'Upraszczamy kwadraty pierwiastków i iloczyn $\sqrt{3} \cdot \sqrt{2} = \sqrt{6}$'
+    why: 'Z definicji pierwiastka $(\sqrt{3})^2 = 3$ oraz $(\sqrt{2})^2 = 2$.'
+  - eq: '3 + 2\sqrt{6} + 2'
+    op: 'Redukujemy wyrazy wymierne $3 + 2$'
+    why: 'Możemy dodać do siebie liczby całkowite; składnik $2\sqrt{6}$ pozostaje osobno.'
+  - eq: '5 + 2\sqrt{6}'
+  - label: 'Iloczyn sumy i różnicy z pierwiastkiem'
+    eq: '(\sqrt{7} - 2)(\sqrt{7} + 2)'
+    op: 'Stosujemy wzór $(a - b)(a + b) = a^2 - b^2$'
+    why: 'W tym wzorze środkowe wyrazy z pierwiastkiem znoszą się całkowicie.'
+  - eq: '(\sqrt{7})^2 - 2^2'
+    op: 'Obliczamy kwadraty i odejmujemy'
+    why: 'Kwadrat pierwiastka daje liczbę całkowitą: $(\sqrt{7})^2 = 7$.'
+  - eq: '7 - 4 = 3'
+result: 'W drugim przykładzie z iloczynu dwóch liczb niewymiernych otrzymaliśmy czystą liczbę całkowitą $3$.'
+```
 
 Tę drugą sztuczkę wykorzystujemy do **usuwania niewymierności z mianownika** ułamka. Jeśli w mianowniku stoi $\sqrt{3} - 1$, mnożymy licznik i mianownik przez wyrażenie sprzężone $\sqrt{3} + 1$:
 
-$$
-\frac{4}{\sqrt{3} - 1} = \frac{4(\sqrt{3} + 1)}{(\sqrt{3} - 1)(\sqrt{3} + 1)} = \frac{4(\sqrt{3} + 1)}{3 - 1} = \frac{4(\sqrt{3} + 1)}{2} = 2(\sqrt{3} + 1) = 2\sqrt{3} + 2
-$$
+```derivation
+title: 'Przykład – Usuwanie niewymierności z mianownika'
+steps:
+  - eq: '\frac{4}{\sqrt{3} - 1}'
+    op: 'Mnożymy licznik i mianownik przez wyrażenie sprzężone $\sqrt{3} + 1$'
+    why: 'Pomnożenie licznika i mianownika przez tę samą niezerową liczbę nie zmienia wartości ułamka, a w mianowniku tworzy iloczyn $(a - b)(a + b)$.'
+  - eq: '\frac{4(\sqrt{3} + 1)}{(\sqrt{3} - 1)(\sqrt{3} + 1)}'
+    op: 'W mianowniku stosujemy wzór $(a - b)(a + b) = a^2 - b^2$'
+    why: 'Pierwiastek w mianowniku podniesiony do kwadratu znika: $(\sqrt{3})^2 - 1^2 = 3 - 1$.'
+  - eq: '\frac{4(\sqrt{3} + 1)}{3 - 1}'
+    op: 'Obliczamy różnicę w mianowniku'
+    why: 'Mianownik upraszcza się do liczby całkowitej $2$.'
+  - eq: '\frac{4(\sqrt{3} + 1)}{2}'
+    op: 'Skracamy czynnik $4$ w liczniku z mianownikiem $2$'
+    why: 'Zamiast wcześniej wymnażać nawias w liczniku, zostawiliśmy czynnik $4$ przed nawiasem – dzięki temu od razu widzimy skracanie.'
+  - eq: '2(\sqrt{3} + 1)'
+    op: 'Wymnażamy nawias'
+    why: 'Otrzymujemy najprostszą postać bez ułamka i bez nawiasów.'
+  - eq: '2\sqrt{3} + 2'
+result: 'Po usunięciu niewymierności z mianownika otrzymujemy $\frac{4}{\sqrt{3} - 1} = 2\sqrt{3} + 2$.'
+```
 
 ### 3. Rozkład na czynniki (wzory „od tyłu”)
 To najważniejsze zastosowanie wzorów w równaniach i funkcjach. Szukasz wtedy w wyrażeniu kwadratów:
@@ -214,11 +318,20 @@ text: 'W zbiorze liczb rzeczywistych wyrażenia $x^2 + 9$ (sumy kwadratów z plu
 ```
 
 ### 4. Łączenie wyłączania przed nawias ze wzorem
-Czasem na pierwszy rzut oka nie widać czystych kwadratów, np. w wyrażeniu $2x^2 - 18$. Ale wystarczy najpierw wyłączyć wspólny czynnik $2$:
-$$
-2x^2 - 18 = 2(x^2 - 9) = 2(x - 3)(x + 3)
-$$
-Zawsze sprawdzaj najpierw, czy da się coś wyłączyć przed nawias – to otwiera drogę do wzoru!
+Czasem na pierwszy rzut oka nie widać czystych kwadratów, np. w wyrażeniu $2x^2 - 18$. Wystarczy jednak najpierw wyłączyć wspólny czynnik:
+
+```derivation
+title: 'Przykład – Rozkład wyrażenia 2x² − 18 na czynniki'
+steps:
+  - eq: '2x^2 - 18'
+    op: 'Wyłączamy wspólny czynnik $2$ poza nawias'
+    why: 'Liczby $2$ i $18$ nie są kwadratami liczb całkowitych, ale po wyłączeniu dwójki w nawiasie pojawia się czysta różnica kwadratów.'
+  - eq: '2(x^2 - 9)'
+    op: 'Rozkładamy $x^2 - 9 = x^2 - 3^2$ ze wzoru na różnicę kwadratów'
+    why: 'Wzór $a^2 - b^2 = (a - b)(a + b)$ rozbija wyrażenie w nawiasie na dwa czynniki liniowe.'
+  - eq: '2(x - 3)(x + 3)'
+result: 'Zawsze sprawdzaj najpierw, czy da się coś wyłączyć przed nawias – często otwiera to drogę do wzoru skróconego mnożenia.'
+```
 
 ## Ćwiczenia praktyczne
 
@@ -236,21 +349,78 @@ pairs:
 title: 'Zadanie 1: Liczenie bez kalkulatora'
 prompt: 'Oblicz w pamięci, korzystając ze wzorów skróconego mnożenia: a) $98^2$, b) $35^2 - 25^2$.'
 hint: 'W a) zapisz $98 = 100 - 2$. W b) użyj wzoru na różnicę kwadratów $a^2 - b^2 = (a - b)(a + b)$!'
-answer: 'a) $98^2 = (100 - 2)^2 = 100^2 - 2 \cdot 100 \cdot 2 + 2^2 = 10\,000 - 400 + 4 = \mathbf{9\,604}$. b) $35^2 - 25^2 = (35 - 25)(35 + 25) = 10 \cdot 60 = \mathbf{600}$. Zauważ, jak niesamowicie szybki jest podpunkt b – zero potęgowania!'
+steps:
+  - label: 'Podpunkt a – Obliczanie $98^2$'
+    eq: '98^2 = (100 - 2)^2'
+    op: 'Stosujemy wzór na kwadrat różnicy $(a - b)^2 = a^2 - 2ab + b^2$'
+    why: 'Liczba $98$ leży tuż obok $100$, więc zamiana na $(100 - 2)^2$ pozwala wykonać całe obliczenie w pamięci.'
+  - eq: '100^2 - 2 \cdot 100 \cdot 2 + 2^2'
+    op: 'Obliczamy potęgi i iloczyn'
+    why: 'Mamy $100^2 = 10\,000$, $2 \cdot 100 \cdot 2 = 400$ oraz $2^2 = 4$.'
+  - eq: '10\,000 - 400 + 4 = 9\,604'
+  - label: 'Podpunkt b – Obliczanie $35^2 - 25^2$'
+    eq: '35^2 - 25^2'
+    op: 'Stosujemy wzór na różnicę kwadratów $a^2 - b^2 = (a - b)(a + b)$'
+    why: 'Zamiast podnosić dwie dwucyfrowe liczby do kwadratu, zamieniamy różnicę kwadratów na prosty iloczyn.'
+  - eq: '(35 - 25)(35 + 25)'
+    op: 'Obliczamy wartości w nawiasach i mnożymy'
+    why: 'W obu nawiasach dostajemy okrągłe liczby: $10$ oraz $60$.'
+  - eq: '10 \cdot 60 = 600'
+result: 'Wyniki to: a) **$9\,604$**, b) **$600$**. W podpunkcie b) wzór na różnicę kwadratów pozwolił całkowicie uniknąć potęgowania.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Uproszczenie wyrażenia z pierwiastkami'
 prompt: 'Oblicz wartość wyrażenia $(2\sqrt{3} - 1)^2 + (2 + \sqrt{3})(2 - \sqrt{3})$.'
 hint: 'Pierwszy człon rozwiń ze wzoru na kwadrat różnicy (pamiętaj, że $(2\sqrt{3})^2 = 4 \cdot 3 = 12$), a drugi ze wzoru na różnicę kwadratów.'
-answer: 'Liczymy oba człony osobno: $(2\sqrt{3} - 1)^2 = (2\sqrt{3})^2 - 2 \cdot 2\sqrt{3} \cdot 1 + 1^2 = 12 - 4\sqrt{3} + 1 = 13 - 4\sqrt{3}$. Drugi człon: $(2 + \sqrt{3})(2 - \sqrt{3}) = 2^2 - (\sqrt{3})^2 = 4 - 3 = 1$. Dodajemy wyniki: $13 - 4\sqrt{3} + 1 = \mathbf{14 - 4\sqrt{3}}$.'
+steps:
+  - label: 'Krok 1 – Rozwinięcie pierwszego członu'
+    eq: '(2\sqrt{3} - 1)^2'
+    op: 'Stosujemy wzór $(a - b)^2 = a^2 - 2ab + b^2$ dla $a = 2\sqrt{3}$ i $b = 1$'
+    why: 'Cały iloczyn $2\sqrt{3}$ ujmujemy w nawias, aby do kwadratu podnieść i dwójkę, i pierwiastek.'
+  - eq: '(2\sqrt{3})^2 - 2 \cdot 2\sqrt{3} \cdot 1 + 1^2'
+    op: 'Obliczamy potęgi i iloczyn'
+    why: 'Podnosimy do kwadratu osobno czynnik $2$ ($2^2 = 4$) i pierwiastek ($(\sqrt{3})^2 = 3$), więc $(2\sqrt{3})^2 = 12$.'
+  - eq: '12 - 4\sqrt{3} + 1 = 13 - 4\sqrt{3}'
+    op: 'Przechodzimy do drugiego członu wyrażenia'
+    why: 'Licząc oba człony osobno, łatwiej uniknąć błędów ze znakami.'
+  - label: 'Krok 2 – Obliczenie drugiego członu'
+    eq: '(2 + \sqrt{3})(2 - \sqrt{3})'
+    op: 'Stosujemy wzór $(a + b)(a - b) = a^2 - b^2$'
+    why: 'Jest to iloczyn sumy i różnicy tych samych liczb, więc pierwiastki się znoszą.'
+  - eq: '2^2 - (\sqrt{3})^2'
+    op: 'Obliczamy różnicę kwadratów'
+    why: 'Mamy $2^2 = 4$ oraz $(\sqrt{3})^2 = 3$.'
+  - eq: '4 - 3 = 1'
+    op: 'Dodajemy uproszczone wartości obu członów'
+    why: 'W wyjściowym wyrażeniu między członami stoi znak dodawania.'
+  - label: 'Krok 3 – Suma obu wyników'
+    eq: '(13 - 4\sqrt{3}) + 1 = 14 - 4\sqrt{3}'
+result: 'Wartość całego wyrażenia wynosi **$14 - 4\sqrt{3}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Rozkład na czynniki w dwóch krokach'
 prompt: 'Rozłóż wyrażenie $3x^2 - 75$ na czynniki, a następnie zwiń wyrażenie $x^2 - 14x + 49$ do kwadratu różnicy.'
 hint: 'W pierwszym wyrażeniu najpierw wyłącz przed nawias liczbę $3$. W drugim sprawdź, czy $49 = 7^2$ oraz $14x = 2 \cdot x \cdot 7$.'
-answer: 'Pierwsze: $3x^2 - 75 = 3(x^2 - 25) = \mathbf{3(x - 5)(x + 5)}$. Drugie: $x^2 - 14x + 49 = x^2 - 2 \cdot x \cdot 7 + 7^2 = \mathbf{(x - 7)^2}$.'
+steps:
+  - label: 'Część 1 – Rozkład wyrażenia $3x^2 - 75$'
+    eq: '3x^2 - 75'
+    op: 'Wyłączamy wspólny czynnik $3$ przed nawias'
+    why: 'Po wyłączeniu trójki w nawiasie powstaje czysta różnica kwadratów $x^2 - 25$.'
+  - eq: '3(x^2 - 25)'
+    op: 'Stosujemy wzór na różnicę kwadratów dla $x^2 - 5^2$'
+    why: 'Każdą różnicę kwadratów $a^2 - b^2$ rozkładamy jako $(a - b)(a + b)$.'
+  - eq: '3(x - 5)(x + 5)'
+  - label: 'Część 2 – Zwinięcie wyrażenia $x^2 - 14x + 49$'
+    eq: 'x^2 - 14x + 49'
+    op: 'Rozpoznajemy składniki wzoru $a^2 - 2ab + b^2$'
+    why: 'Widzimy kwadrat $x^2$, kwadrat $49 = 7^2$ oraz środkowy wyraz $-14x = -2 \cdot x \cdot 7$.'
+  - eq: 'x^2 - 2 \cdot x \cdot 7 + 7^2'
+    op: 'Zwijamy do kwadratu różnicy $(a - b)^2$'
+    why: 'Przy wyrazie $2ab$ stoi minus, więc w nawiasie również wpisujemy minus.'
+  - eq: '(x - 7)^2'
+result: 'Otrzymujemy **$3(x - 5)(x + 5)$** oraz **$(x - 7)^2$**.'
 ```
 
 ```flashcards
@@ -258,7 +428,7 @@ title: Fiszki ze wzorów skróconego mnożenia
 cards:
   - { front: 'Jaki znak stoi przed $b^2$ we wzorze na $(a - b)^2$?', back: 'Zawsze **plus**: $(a - b)^2 = a^2 - 2ab + b^2$, ponieważ $(-b)^2 = +b^2$.' }
   - { front: 'Ile wynosi $(4x)^2$?', back: '$16x^2$ – do kwadratu podnosimy zarówno liczbę $4$, jak i literę $x$.' }
-  - { front: 'Przez co pomnożyć licznik i mianownik ułamka $\frac{1}{\sqrt{5} + 2}$, aby usunąć niewymierność?', back: 'Przez $\sqrt{5} - 2$. W mianowniku dostaniemy $(\sqrt{5})^2 - 2^2 = 5 - 4 = 1$.' }
+  - { front: 'Przez co pomnożyć licznik i mianownik ułamka $\frac{1}{\sqrt{5} + 2}$, aby usunąć niewymierność?', back: 'Przez $\sqrt{5} - 2$. W mianowniku dostaniemy $(\sqrt{5})^2 - 2^2$, czyli $5 - 4 = 1$.' }
   - { front: 'Jak zapisać $x^2 - 5$ jako iloczyn (z użyciem pierwiastka)?', back: '$(x - \sqrt{5})(x + \sqrt{5})$, bo $5 = (\sqrt{5})^2$.' }
 ```
 
@@ -274,7 +444,7 @@ questions:
       - text: '$9x^2 + 4$'
         feedback: 'Zaginęły dwa prostokąty ze środka! Brakuje podwojonego iloczynu $2 \cdot 3x \cdot 2 = 12x$.'
       - text: '$3x^2 + 12x + 4$'
-        feedback: 'Pamiętaj, że $(3x)^2 = 3^2 \cdot x^2 = 9x^2$, a nie $3x^2$.'
+        feedback: 'Pamiętaj, że do kwadratu podnosimy cały iloczyn: $3^2 = 9$, więc $(3x)^2 = 9x^2$, a nie $3x^2$.'
       - text: '$9x^2 + 6x + 4$'
         feedback: 'We wzorze jest **podwojony** iloczyn: $2 \cdot 3x \cdot 2 = 12x$, a nie pojedyncze $6x$.'
   - question: 'Ile wynosi $(\sqrt{6} - \sqrt{2})^2$?'
@@ -282,11 +452,11 @@ questions:
       - text: '$8 - 4\sqrt{3}$'
         correct: true
       - text: '$4$'
-        feedback: 'Pamiętaj o środkowym wyrazie! Mamy $6 - 2\sqrt{12} + 2 = 8 - 2 \cdot 2\sqrt{3} = 8 - 4\sqrt{3}$.'
+        feedback: 'Pamiętaj o środkowym wyrazie $-2\sqrt{12}$! Po zsumowaniu $6 + 2 = 8$ i uproszczeniu $2\sqrt{12} = 4\sqrt{3}$ dostajemy $8 - 4\sqrt{3}$.'
       - text: '$4 - 2\sqrt{12}$'
-        feedback: 'Przed drugim kwadratem stoi plus: $(\sqrt{6})^2 + (\sqrt{2})^2 = 6 + 2 = 8$, a nie $6 - 2 = 4$.'
+        feedback: 'Przed drugim kwadratem stoi plus, więc dodajemy $(\sqrt{6})^2 + (\sqrt{2})^2$, co daje $6 + 2 = 8$, a nie $4$.'
       - text: '$8 - 2\sqrt{3}$'
-        feedback: 'Skoro $\sqrt{12} = \sqrt{4 \cdot 3} = 2\sqrt{3}$, to $2\sqrt{12} = 4\sqrt{3}$.'
+        feedback: 'Ponieważ $\sqrt{12} = 2\sqrt{3}$, to po pomnożeniu przez $2$ dostajemy $2\sqrt{12} = 4\sqrt{3}$.'
   - question: 'Który rozkład wyrażenia $25x^2 - 1$ na czynniki jest poprawny?'
     options:
       - text: '$(5x - 1)(5x + 1)$'
@@ -302,7 +472,7 @@ questions:
       - text: '$3\,599$'
         correct: true
       - text: '$3\,601$'
-        feedback: '$(60 - 1)(60 + 1) = 60^2 - 1^2 = 3\,600 - 1 = 3\,599$ (z minusem, nie z plusem!).'
+        feedback: 'Ze wzoru na różnicę kwadratów dostajemy $60^2 - 1^2$, czyli $3\,600 - 1 = 3\,599$ (z minusem, nie z plusem!).'
       - text: '$3\,598$'
         feedback: 'Kwadrat jedynki to $1$, więc od $3\,600$ odejmujemy $1$, a nie $2$.'
   - question: 'Jaką postać ma wyrażenie $x^2 - 8x + 16$ po zwinięciu ze wzoru?'

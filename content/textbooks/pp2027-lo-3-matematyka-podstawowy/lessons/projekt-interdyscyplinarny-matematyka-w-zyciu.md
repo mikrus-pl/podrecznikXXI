@@ -97,16 +97,42 @@ text: 'Każdy solidny raport z modelowania składa się z czterech filarów: **1
 - funkcja odwrotnej proporcjonalności $t(v) = \frac{s}{v}$ opisująca czas lotu na trasie długości $s$ przy średniej prędkości $v$.
 
 **Zadania dla zespołu:**
-1. Obliczcie łączną długość zamkniętej pętli $B \to P_1 \to P_2 \to P_3 \to B$. Sprawdźmy pierwszy rachunek:
-   $$
-   \lvert BP_1 \rvert = \sqrt{3^2 + 4^2} = 5\text{ km}, \quad \lvert P_1 P_2 \rvert = 6\text{ km}, \quad \lvert P_2 P_3 \rvert = \sqrt{(-3)^2 + (-4)^2} = 5\text{ km}, \quad \lvert P_3 B \rvert = 6\text{ km}
-   $$
-   Łącznie to **$22\text{ km}$** – dron nie wróci do bazy na jednej baterii ($22 > 20$)!
+1. Obliczcie łączną długość zamkniętej pętli $B \to P_1 \to P_2 \to P_3 \to B$ i sprawdźcie, czy dron wróci do bazy na jednej baterii (poniżej zobaczcie szczegółowy rachunek startowy).
 2. Zbadajcie dwa rozwiązania inżynierskie w GeoGebrze:
-   - **Wariant 1 (dwa osobne kursy z bazy):** kurs $B \to P_1 \to P_3 \to B$ ($5 + 5 + 6 = 16\text{ km}$) oraz kurs $B \to P_2 \to B$ ($2\sqrt{9^2 + 4^2} = 2\sqrt{97} \approx 19{,}7\text{ km}$). Oceńcie ryzyko zapasu zaledwie $0{,}3\text{ km}$!
+   - **Wariant 1 (dwa osobne kursy z bazy):** kurs $B \to P_1 \to P_3 \to B$ o długości $16\text{ km}$ oraz kurs $B \to P_2 \to B$ o długości $2\sqrt{97}\text{ km}$ (ok. $19{,}7\text{ km}$). Oceńcie ryzyko zapasu zaledwie $0{,}3\text{ km}$!
    - **Wariant 2 (stacja ładowania w środku odcinka $P_1 P_2$):** w punkcie $S = (6, 4)$ dron wymienia baterię – pierwszy etap $B \to P_1 \to S$ ma $8\text{ km}$, a drugi etap $S \to P_2 \to P_3 \to B$ ma $14\text{ km}$.
-   - **Dodatkowa analiza korytarzy lotu (prosta i prostopadłość):** wyznaczcie równanie prostej wyznaczającej korytarz $P_1 P_2$ ($y = 4$) oraz korytarz powrotny $P_1 P_3$ ($y = -\frac{4}{3}x + 8$), a następnie wyznaczcie najkrótsze drogi dolotu z bazy $B(0, 0)$ z warunku prostopadłości: do $P_1 P_2$ prowadzi prosta pionowa $x = 0$ (odcinek $4\text{ km}$), a do $P_1 P_3$ prosta $y = \frac{3}{4}x$, która przecina korytarz w punkcie $(3{,}84;\ 2{,}88)$ w odległości $\sqrt{3{,}84^2 + 2{,}88^2} = 4{,}8\text{ km}$ od bazy!
+   - **Dodatkowa analiza korytarzy lotu (prosta i prostopadłość):** wyznaczcie równanie prostej wyznaczającej korytarz $P_1 P_2$ ($y = 4$) oraz korytarz powrotny $P_1 P_3$ ($y = -\frac{4}{3}x + 8$), a następnie wyznaczcie najkrótsze drogi dolotu z bazy $B = (0, 0)$ z warunku prostopadłości: do $P_1 P_2$ prowadzi prosta pionowa $x = 0$ (odcinek $4\text{ km}$), a do $P_1 P_3$ prosta $y = \frac{3}{4}x$, która przecina korytarz w punkcie $(3{,}84;\ 2{,}88)$ w odległości $4{,}8\text{ km}$ od bazy!
 3. Zbudujcie wykres funkcji $t(v) = \frac{22}{v}$ dla prędkości $v \in [20; 80]\text{ km/h}$ i przedyskutujcie **ograniczenia modelu** (wiatr czołowy, ciężar paczki, omijanie budynków i stref lotniczych, czas wymiany baterii na stacji $S$, większe zużycie energii przy dużych prędkościach).
+
+```derivation
+title: 'Sprawdźmy to na liczbach: długość zamkniętej pętli oraz wariantu z dwoma kursami'
+intro: 'Obliczamy kolejno długości odcinków pętli $B \to P_1 \to P_2 \to P_3 \to B$ oraz długość dłuższego kursu z Wariantu 1.'
+steps:
+  - label: 'Odcinek $B P_1$ z bazy $(0, 0)$ do $(3, 4)$'
+    eq: '\lvert BP_1 \rvert = \sqrt{(3 - 0)^2 + (4 - 0)^2} = \sqrt{9 + 16} = 5\text{ km}'
+    op: 'Obliczamy długość poziomego odcinka $P_1 P_2$'
+    why: 'Punkty $P_1 = (3, 4)$ i $P_2 = (9, 4)$ mają taką samą drugą współrzędną, więc ich odległość to po prostu różnica współrzędnych $x$.'
+  - label: 'Odcinek $P_1 P_2$'
+    eq: '\lvert P_1 P_2 \rvert = 9 - 3 = 6\text{ km}'
+    op: 'Obliczamy długość odcinka $P_2 P_3$'
+    why: 'Stosujemy wzór na odległość między $P_2 = (9, 4)$ oraz $P_3 = (6, 0)$.'
+  - label: 'Odcinek $P_2 P_3$'
+    eq: '\lvert P_2 P_3 \rvert = \sqrt{(6 - 9)^2 + (0 - 4)^2} = \sqrt{(-3)^2 + (-4)^2} = 5\text{ km}'
+    op: 'Obliczamy powrót $P_3 B$ oraz sumę całej pętli'
+    why: 'Punkt $P_3 = (6, 0)$ leży na osi $OX$ w odległości $6\text{ km}$ od bazy $(0, 0)$.'
+  - label: 'Łączna długość zamkniętej pętli'
+    eq: 'L = 5 + 6 + 5 + 6 = 22\text{ km}'
+    note: 'Ponieważ $22\text{ km} > 20\text{ km}$, dron nie wróci do bazy na jednej baterii.'
+    op: 'Sprawdzamy długość kursu $B \to P_2 \to B$ w Wariancie 1'
+    why: 'W Wariancie 1 dron leci osobno do najdalszej przychodni $P_2 = (9, 4)$ i wraca prosto do bazy, więc pokonuje $2 \cdot \lvert BP_2 \rvert$.'
+  - label: 'Kurs $B \to P_2 \to B$'
+    eq: '2\lvert BP_2 \rvert = 2\sqrt{9^2 + 4^2} = 2\sqrt{97}'
+    op: 'Wyznaczamy przybliżenie dziesiętne'
+    why: 'Aby porównać trasę z zasięgiem baterii $20\text{ km}$, przybliżamy $\sqrt{97} \approx 9{,}85$.'
+  - eq: '2\sqrt{97} \approx 19{,}7\text{ km}'
+    note: 'Kurs $B \to P_1 \to P_3 \to B$ ma $5 + 5 + 6 = 16\text{ km}$, a kurs $B \to P_2 \to B$ zostawia zaledwie $0{,}3\text{ km}$ zapasu.'
+result: 'Zamknięta pętla ma **$22\text{ km}$** i przekracza zasięg baterii ($20\text{ km}$). Wariant 1 mieści się teoretycznie w limicie ($16\text{ km}$ oraz ok. $19{,}7\text{ km}$), ale margines bezpieczeństwa $0{,}3\text{ km}$ jest ryzykowny w realnych warunkach pogodowych.'
+```
 
 ### Ścieżka B (Biologia i media społecznościowe): Wzrost wykładniczy a sufit rzeczywistości
 
@@ -117,13 +143,37 @@ text: 'Każdy solidny raport z modelowania składa się z czterech filarów: **1
 - ciąg geometryczny $a_n = 5 \cdot 2^n$ dla pełnych godzin $n = 0, 1, 2, \dots$
 
 **Zadania dla zespołu:**
-1. W arkuszu kalkulacyjnym policzcie wartości $N(t)$ dla $t = 0, 1, 2, \dots, 10$ i narysujcie wykres. Wyznaczcie, między którymi godzinami model przewiduje przekroczenie liczby $600$ uczniów szkoły ($N(6) = 5 \cdot 64 = 320$, a $N(7) = 5 \cdot 128 = 640$ – następuje to w trakcie 7. godziny!).
-2. **Test granic modelu:** obliczcie w arkuszu, co ten sam wzór przewiduje po jednej dobie ($t = 24$):
-   $$
-   N(24) = 5 \cdot 2^{24} = 5 \cdot 16\,777\,216 = 83\,886\,080
-   $$
-   Model „twierdzi”, że po $24$ godzinach szkolną wiadomość zna ponad $83\text{ miliony}$ osób – ponad dwukrotnie więcej niż cała ludność Polski!
-3. Wyjaśnijcie **dlaczego** model wykładniczy świetnie działa na początku, ale zawodzi później: gdy większość osób już zna wiadomość (albo gdy bakteriom kończy się pożywka i przestrzeń), tempo przyrostu musi zwolnić i wykres spłaszcza się przy „suficie” populacji (tzw. krzywa w kształcie litery S). Zaproponujcie poprawkę w arkuszu: mnożenie godzinowego przyrostu przez ułamek pozostałych niepoinformowanych osób, czyli schemat $N_{t+1} = N_t + N_t\left(1 - \frac{N_t}{600}\right)$, i porównajcie oba wykresy!
+1. W arkuszu kalkulacyjnym policzcie wartości $N(t)$ dla $t = 0, 1, 2, \dots, 10$ i narysujcie wykres. Wyznaczcie, między którymi godzinami model przewiduje przekroczenie liczby $600$ uczniów szkoły.
+2. **Test granic modelu:** obliczcie w arkuszu, co ten sam wzór przewiduje po jednej dobie ($t = 24$), i porównajcie ten wynik z liczbą ludności Polski.
+3. Wyjaśnijcie **dlaczego** model wykładniczy świetnie działa na początku, ale zawodzi później: gdy większość osób już zna wiadomość (albo gdy bakteriom kończy się pożywka i przestrzeń), tempo przyrostu musi zwolnić i wykres spłaszcza się przy „suficie” populacji (tzw. krzywa w kształcie litery S). Zaproponujcie poprawkę w arkuszu: mnożenie godzinowego przyrostu przez ułamek pozostałych niepoinformowanych osób, czyli schemat:
+
+$$
+N_{t+1} = N_t + N_t\left(1 - \frac{N_t}{600}\right)
+$$
+
+Następnie porównajcie oba wykresy!
+
+```derivation
+title: 'Sprawdźmy to na liczbach: kiedy model wykładniczy przekracza granice rzeczywistości?'
+intro: 'Sprawdzamy wartości modelu $N(t) = 5 \cdot 2^t$ po $6$, $7$ oraz $24$ godzinach.'
+steps:
+  - label: 'Po 6 godzinach ($t = 6$)'
+    eq: 'N(6) = 5 \cdot 2^6 = 5 \cdot 64 = 320'
+    note: 'Po $6$ godzinach wiadomość zna $320$ osób – wciąż mniej niż $600$ uczniów szkoły.'
+    op: 'Sprawdzamy kolejną godzinę ($t = 7$)'
+    why: 'Każda kolejna godzina podwaja wynik, więc w następnym kroku przekroczymy liczebność całej szkoły.'
+  - label: 'Po 7 godzinach ($t = 7$)'
+    eq: 'N(7) = 5 \cdot 2^7 = 5 \cdot 128 = 640'
+    note: 'Ponieważ $320 < 600 < 640$, próg $600$ uczniów zostaje przekroczony w trakcie **7. godziny**.'
+    op: 'Wykonujemy test granicy modelu dla pełnej doby ($t = 24$)'
+    why: 'Wstawienie skrajnego argumentu szybko pokazuje, czy wzór przestaje opisywać zamkniętą populację.'
+  - label: 'Po jednej dobie ($t = 24$)'
+    eq: 'N(24) = 5 \cdot 2^{24}'
+    op: 'Obliczamy potęgę $2^{24}$'
+    why: 'Wiemy, że $2^{10} = 1\,024$, więc $2^{24} = 2^4 \cdot (2^{10})^2 = 16\,777\,216$.'
+  - eq: 'N(24) = 5 \cdot 16\,777\,216 = 83\,886\,080'
+result: 'Model przekracza liczbę $600$ uczniów w trakcie **7. godziny**, a po $24$ godzinach „twierdzi”, że szkolną wiadomość zna ponad **$83$ miliony** osób – ponad dwukrotnie więcej niż cała ludność Polski!'
+```
 
 ### Ścieżka C (Ekonomia i energetyka): Kiedy naprawdę zwrócą się panele fotowoltaiczne?
 
@@ -134,13 +184,33 @@ text: 'Każdy solidny raport z modelowania składa się z czterech filarów: **1
 - model z ciągiem geometrycznym: suma $n$ wyrazów ciągu geometrycznego $S_n = a_1 \cdot \frac{q^n - 1}{q - 1}$ dla $q \neq 1$ (np. gdy ceny prądu rosną o $5\%$ rocznie, czyli $q = 1{,}05$, albo gdy panele tracą $1\%$ sprawności rocznie, czyli $q = 0{,}99$).
 
 **Zadania dla zespołu:**
-1. W modelu prostym obliczcie czas zwrotu: $n = \frac{24\,000}{3\,200} = 7{,}5\text{ roku}$. Narysujcie krzywą $T(x) = \frac{24\,000}{x}$ dla $x \in [2\,000; 5\,000]\text{ zł}$ i sprawdźcie, jak bardzo skraca się czas zwrotu przy wyższych cenach energii.
-2. W arkuszu kalkulacyjnym zbudujcie tabelę dla modelu z $5\%$ rocznym wzrostem cen prądu ($q = 1{,}05$):
-   $$
-   S_6 = 3\,200 \cdot \frac{1{,}05^6 - 1}{0{,}05} \approx 21\,766\text{ zł}, \qquad S_7 = 3\,200 \cdot \frac{1{,}05^7 - 1}{0{,}05} \approx 26\,054\text{ zł}
-   $$
-   Przy drożejącym prądzie inwestycja zwraca się już w trakcie **7. roku**!
+1. W modelu prostym obliczcie czas zwrotu dla oszczędności $3\,200\text{ zł}$ rocznie. Narysujcie krzywą $T(x) = \frac{24\,000}{x}$ dla $x \in [2\,000; 5\,000]\text{ zł}$ i sprawdźcie, jak bardzo skraca się czas zwrotu przy wyższych cenach energii.
+2. W arkuszu kalkulacyjnym zbudujcie tabelę dla modelu z $5\%$ rocznym wzrostem cen prądu ($q = 1{,}05$) i porównajcie sumy oszczędności po $6$ oraz $7$ latach z kosztem $24\,000\text{ zł}$.
 3. Uwzględnijcie **realistyczne ograniczenia**: koszt wymiany falownika po $10$–$12$ latach (np. $4\,500\text{ zł}$), zmienność pogody między latami, spadek sprawności paneli oraz porównanie z alternatywą – wpłatą $24\,000\text{ zł}$ na lokatę oprocentowaną na $5\%$ w skali roku z procentem składanym i $19\%$ podatkiem Belki od odsetek!
+
+```derivation
+title: 'Sprawdźmy to na liczbach: czas zwrotu fotowoltaiki w modelu prostym i z drożejącym prądem'
+intro: 'Porównujemy moment zwrotu inwestycji $K_0 = 24\,000\text{ zł}$ przy stałych cenach prądu oraz przy wzroście cen o $5\%$ rocznie ($q = 1{,}05$).'
+steps:
+  - label: 'Model prosty (stała oszczędność $3\,200\text{ zł}$ rocznie)'
+    eq: 'n = \frac{24\,000}{3\,200} = 7{,}5\text{ roku}'
+    op: 'Przechodzimy do modelu z $5\%$ wzrostem cen prądu ($q = 1{,}05$) i liczymy sumę po $6$ latach'
+    why: 'Stosujemy wzór na sumę $n$ wyrazów ciągu geometrycznego $S_n = a_1 \cdot \frac{q^n - 1}{q - 1}$ dla $a_1 = 3\,200$ oraz $q = 1{,}05$.'
+  - label: 'Łączne oszczędności po 6 latach ($q = 1{,}05$)'
+    eq: 'S_6 = 3\,200 \cdot \frac{1{,}05^6 - 1}{1{,}05 - 1}'
+    op: 'Wykonujemy obliczenie przybliżone'
+    why: 'W mianowniku mamy $0{,}05$, a wartość $1{,}05^6 \approx 1{,}3401$ odczytujemy z kalkulatora lub arkusza.'
+  - eq: 'S_6 \approx 21\,766\text{ zł}'
+    note: 'Po $6$ latach wciąż brakuje ok. $2\,234\text{ zł}$ do zwrotu $24\,000\text{ zł}$.'
+    op: 'Obliczamy łączne oszczędności po $7$ latach'
+    why: 'Sprawdzamy, czy po kolejnym roku suma oszczędności przekroczy koszt początkowy $24\,000\text{ zł}$.'
+  - label: 'Łączne oszczędności po 7 latach ($q = 1{,}05$)'
+    eq: 'S_7 = 3\,200 \cdot \frac{1{,}05^7 - 1}{0{,}05}'
+    op: 'Wyznaczamy wynik przybliżony'
+    why: 'Podstawiamy $1{,}05^7 \approx 1{,}4071$ i dzielimy różnicę przez $0{,}05$.'
+  - eq: 'S_7 \approx 26\,054\text{ zł}'
+result: 'W modelu prostym instalacja zwraca się po **$7{,}5$ roku**, natomiast przy $5\%$ rocznym wzroście cen prądu – już w trakcie **7. roku** ($S_6 < 24\,000 < S_7$).'
+```
 
 ## Narzędzia cyfrowe i kryteria samooceny projektu
 
@@ -166,14 +236,52 @@ items:
 title: 'Mini-zadanie 1: Bilans fotowoltaiki z uwzględnieniem wymiany falownika'
 prompt: 'Instalacja fotowoltaiczna kosztuje $21\,000\text{ zł}$ i w modelu uproszczonym przynosi stałą oszczędność $3\,000\text{ zł}$ rocznie. a) Po ilu latach inwestycja zwróci się w modelu prostym? b) Po $10$ latach trzeba wymienić falownik za $4\,500\text{ zł}$. Oblicz całkowity bilans finansowy (zysk netto) po $12$ latach eksploatacji.'
 hint: 'W podpunkcie a) rozwiąż równanie $3\,000 \cdot n = 21\,000$. W podpunkcie b) policz łączne oszczędności po $12$ latach i odejmij wszystkie poniesione koszty (zakup instalacji oraz nowy falownik).'
-answer: 'a) Z równania $3\,000 \cdot n = 21\,000$ otrzymujemy $n = \frac{21\,000}{3\,000} = 7\text{ lat}$. b) Łączne oszczędności po $12$ latach: $12 \cdot 3\,000 = 36\,000\text{ zł}$. Łączne koszty: $21\,000 + 4\,500 = 25\,500\text{ zł}$. Zysk netto po $12$ latach wynosi $36\,000 - 25\,500 = 10\,500\text{ zł}$. (Uwaga krytyczna: model nie uwzględnia inflacji ani wartości pieniądza w czasie!)'
+steps:
+  - label: 'Podpunkt a) – Równanie czasu zwrotu'
+    text: 'Przyrównujemy sumę oszczędności po $n$ latach do kosztu początkowego:'
+    eq: '3\,000 \cdot n = 21\,000'
+    op: 'Dzielimy obie strony przez $3\,000$'
+    why: 'W modelu prostym oszczędności rosną liniowo o $3\,000\text{ zł}$ każdego roku. Podzielenie przez roczną oszczędność wyznacza liczbę lat $n$.'
+  - eq: 'n = \frac{21\,000}{3\,000}'
+    op: 'Skracamy ułamek'
+    why: 'Dzielimy licznik i mianownik przez $1\,000$, a następnie obliczamy $21 : 3$.'
+  - eq: 'n = 7\text{ lat}'
+    op: 'Przechodzimy do podpunktu b) – obliczamy łączne oszczędności po $12$ latach'
+    why: 'Aby policzyć zysk netto po $12$ latach, najpierw wyznaczamy całkowitą sumę zaoszczędzonych rachunków za prąd.'
+  - label: 'Podpunkt b) – Łączne oszczędności po 12 latach'
+    eq: 'O_{12} = 12 \cdot 3\,000 = 36\,000\text{ zł}'
+    op: 'Sumujemy wszystkie poniesione koszty'
+    why: 'Po $10$ latach pojawia się dodatkowy wydatek na wymianę falownika ($4\,500\text{ zł}$), który musimy dodać do ceny zakupu ($21\,000\text{ zł}$).'
+  - label: 'Łączne koszty inwestycji'
+    eq: 'K_{\text{łącznie}} = 21\,000 + 4\,500 = 25\,500\text{ zł}'
+    op: 'Odejmujemy łączne koszty od łącznych oszczędności'
+    why: 'Zysk netto to różnica między łącznymi oszczędnościami a całkowitymi wydatkami poniesionymi w tym okresie.'
+  - label: 'Zysk netto po 12 latach'
+    eq: 'Z_{\text{netto}} = 36\,000 - 25\,500 = 10\,500\text{ zł}'
+result: 'a) W modelu prostym inwestycja zwróci się po **$7$ latach**. b) Zysk netto po $12$ latach eksploatacji wynosi **$10\,500\text{ zł}$**.'
+answer: '*Uwaga krytyczna:* ten uproszczony model nie uwzględnia inflacji ani wartości pieniądza w czasie.'
 ```
 
 ```reveal
 title: 'Mini-zadanie 2: Granica stosowalności modelu wykładniczego w stawie'
 prompt: 'Powierzchnia małego stawu może pomieścić maksymalnie $10\,000$ roślin rzęsy wodnej. Na początku ($t = 0$) w stawie jest $100$ roślin, a ich liczba podwaja się każdego dnia zgodnie ze wzorem $N(t) = 100 \cdot 2^t$. a) W trakcie którego dnia staw zostanie całkowicie zapełniony? b) Jaką liczbę podaje wzór dla $t = 10$ dni i jaki wniosek płynie stąd dla oceny tego modelu?'
 hint: 'Oblicz kolejne potęgi dwójki: $2^6 = 64$, $2^7 = 128$, $2^{10} = 1\,024$ i pomnóż je przez $100$. Porównaj wynik z pojemnością stawu $10\,000$.'
-answer: 'a) Dla $t = 6$ dni mamy $N(6) = 100 \cdot 64 = 6\,400 < 10\,000$, a dla $t = 7$ dni już $N(7) = 100 \cdot 128 = 12\,800 > 10\,000$. Staw zapełni się więc w trakcie **7. dnia**. b) Dla $t = 10$ wzór daje $N(10) = 100 \cdot 1\,024 = 102\,400$ roślin – ponad dziesięciokrotnie więcej niż fizyczna pojemność stawu! Wniosek: model wykładniczy dobrze opisuje wyłącznie pierwsze $6$ dni wzrostu; potem ograniczenie przestrzeni całkowicie go unieważnia.'
+steps:
+  - label: 'Podpunkt a) – Stan po 6 dniach ($t = 6$)'
+    text: 'Podstawiamy $t = 6$ do wzoru $N(t) = 100 \cdot 2^t$:'
+    eq: 'N(6) = 100 \cdot 2^6 = 100 \cdot 64 = 6\,400'
+    note: 'Ponieważ $6\,400 < 10\,000$, po sześciu pełnych dniach staw nie jest jeszcze w pełni zapełniony.'
+    op: 'Sprawdzamy stan po $7$ dniach ($t = 7$)'
+    why: 'Szukamy pierwszego dnia, w którym liczba roślin przekroczy pojemność stawu równą $10\,000$.'
+  - label: 'Stan po 7 dniach ($t = 7$)'
+    eq: 'N(7) = 100 \cdot 2^7 = 100 \cdot 128 = 12\,800'
+    note: 'Ponieważ $12\,800 > 10\,000$, staw zapełnia się w trakcie **7. dnia**.'
+    op: 'Przechodzimy do podpunktu b) – sprawdzamy prognozę dla $t = 10$ dni'
+    why: 'Wstawienie czasu wykraczającego poza moment zapełnienia pozwala ocenić granice stosowalności modelu wykładniczego.'
+  - label: 'Podpunkt b) – Prognoza wzoru dla $t = 10$'
+    eq: 'N(10) = 100 \cdot 2^{10} = 100 \cdot 1\,024 = 102\,400'
+    note: 'Wynik ponad dziesięciokrotnie przekracza fizyczną pojemność stawu ($10\,000$ roślin).'
+result: 'a) Staw zostanie całkowicie zapełniony w trakcie **7. dnia**. b) Dla $t = 10$ wzór daje **$102\,400$ roślin** – model wykładniczy dobrze opisuje wyłącznie pierwsze $6$ dni wzrostu, a później ograniczenie przestrzeni całkowicie go unieważnia.'
 ```
 
 ## Sprawdź się
@@ -198,7 +306,18 @@ questions:
         feedback: 'Przy wzroście prędkości czas przejazdu maleje, a ich iloczyn pozostaje stały: $v \cdot t = 120$. To definicja odwrotnej proporcjonalności, nie funkcji wykładniczej.'
       - text: 'Funkcja liniowa rosnąca: $t(v) = 120v$.'
         feedback: 'Gdy jedziesz szybciej, czas podróży spada, a nie rośnie! Skoro $s = v \cdot t$, to $t = \frac{120}{v}$.'
-    explanation: 'Stała droga $s = v \cdot t = 120$ oznacza stały iloczyn zmiennych – czyli odwrotną proporcjonalność $t(v) = \frac{120}{v}$ dla $v > 0$.'
+    explanation: |
+      Droga jest stała i wynosi $120\text{ km}$, więc iloczyn prędkości i czasu pozostaje stały:
+
+      $$
+      v \cdot t = 120
+      $$
+
+      Po podzieleniu obu stron przez $v > 0$ otrzymujemy odwrotną proporcjonalność:
+
+      $$
+      t(v) = \frac{120}{v}
+      $$
   - question: 'Dlaczego model wykładniczy wzrostu populacji (np. $N(t) = N_0 \cdot 2^t$) zawodzi w długim horyzoncie czasowym w zamkniętym środowisku?'
     options:
       - text: 'Ponieważ zakłada nieograniczone podwajanie, podczas gdy w naturze zawsze wyczerpują się zasoby (przestrzeń, pokarm, podatni odbiorcy).'

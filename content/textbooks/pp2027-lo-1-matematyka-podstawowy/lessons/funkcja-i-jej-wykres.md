@@ -156,7 +156,7 @@ Wykresem każdej funkcji liniowej jest **linia prosta**, a obie liczby we wzorze
   - gdy $a > 0$, prosta wznosi się w górę (funkcja jest **rosnąca**),
   - gdy $a < 0$, prosta opada w dół (funkcja jest **malejąca**),
   - gdy $a = 0$, prosta jest pozioma (funkcja jest **stała**, $f(x) = b$).
-- **Wyraz wolny $b$** to wartość początkowa dla $x = 0$, ponieważ $f(0) = a \cdot 0 + b = b$. Na wykresie jest to dokładnie punkt przecięcia prostej z pionową osią $y$: punkt $(0, b)$.
+- **Wyraz wolny $b$** to wartość początkowa dla $x = 0$, ponieważ po podstawieniu $x = 0$ składnik $a \cdot 0$ znika i zostaje $f(0) = b$. Na wykresie jest to dokładnie punkt przecięcia prostej z pionową osią $y$: punkt $(0, b)$.
 
 ```scene
 model: matematyka/wykres-funkcji
@@ -228,7 +228,30 @@ Od razu widać bez rysowania, co znaczą obie liczby: $b = 4$ to koszt na samym 
 ```callout
 kind: wskazowka
 title: Jak błyskawicznie znaleźć miejsce zerowe funkcji liniowej?
-text: 'Wystarczy rozwiązać równanie $ax + b = 0$. Dla $a \neq 0$ otrzymujemy dokładnie jedno miejsce zerowe: $$x_0 = -\frac{b}{a}$$. Przykładowo dla funkcji $f(x) = 2x - 6$ rozwiązujemy $2x - 6 = 0$, skąd $x_0 = 3$. Wykres tej prostej przecina oś $y$ w punkcie $(0, -6)$, a oś $x$ w punkcie $(3, 0)$.'
+text: |
+  Wystarczy rozwiązać równanie $ax + b = 0$. Dla $a \neq 0$ otrzymujemy dokładnie jedno miejsce zerowe:
+
+  $$
+  x_0 = -\frac{b}{a}
+  $$
+
+  Wykres przecina wtedy oś $x$ w punkcie $(x_0, 0)$, a oś $y$ w punkcie $(0, b)$.
+```
+
+```derivation
+title: 'Przykład – Wyznaczenie miejsca zerowego funkcji liniowej'
+intro: 'Wyznaczmy miejsce zerowe funkcji $f(x) = 2x - 6$ oraz punkty przecięcia jej wykresu z osiami układu współrzędnych.'
+steps:
+  - label: 'Krok 1 – Zapisanie warunku miejsca zerowego'
+    eq: '2x - 6 = 0'
+    op: 'Dodajemy $6$ do obu stron równania'
+    why: 'Miejsce zerowe to argument $x$, dla którego wartość funkcji wynosi $0$. Oddzielamy wyraz z niewiadomą od liczby.'
+  - eq: '2x = 6'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Dzielenie przez niezerowy współczynnik kierunkowy $a = 2$ wyznacza sam argument $x$.'
+  - label: 'Krok 2 – Wynik'
+    eq: 'x_0 = 3'
+result: 'Miejscem zerowym jest liczba $x_0 = 3$. Wykres tej prostej przecina oś $y$ w punkcie $(0, -6)$, a oś $x$ w punkcie $(3, 0)$.'
 ```
 
 ## Dopasuj pojęcia i rozwiąż zadania
@@ -246,14 +269,62 @@ pairs:
 title: 'Zadanie 1: Wyznaczenie wzoru funkcji liniowej z dwóch punktów'
 prompt: 'Wykres pewnej funkcji liniowej $f(x) = ax + b$ przechodzi przez punkty $A = (0, 5)$ oraz $B = (2, 1)$. Wyznacz wzór tej funkcji, jej miejsce zerowe oraz określ, czy jest rosnąca, czy malejąca.'
 hint: 'Punkt $A = (0, 5)$ od razu daje wyraz wolny $b$. Następnie wstaw współrzędne punktu $B$ do wzoru, aby wyliczyć współczynnik $a$.'
-answer: 'Ponieważ wykres przechodzi przez $(0, 5)$, wiemy od razu, że $b = 5$. Wzór ma postać $f(x) = ax + 5$. Podstawiamy współrzędne punktu $B = (2, 1)$: $1 = 2a + 5$, skąd $2a = -4$, czyli $a = -2$. Szukany wzór to $f(x) = -2x + 5$. Ponieważ $a = -2 < 0$, funkcja jest **malejąca**. Jej miejsce zerowe wyznaczamy z równania $-2x + 5 = 0$, skąd $x_0 = 2{,}5$.'
+steps:
+  - label: 'Krok 1 – Odczytanie wyrazu wolnego $b$'
+    text: 'Punkt $A = (0, 5)$ leży na osi $y$, więc dla $x = 0$ mamy $f(0) = 5$.'
+    eq: 'b = 5'
+    op: 'Podstawiamy $b = 5$ do ogólnego wzoru $f(x) = ax + b$'
+    why: 'Wyraz wolny $b$ to wartość funkcji dla $x = 0$. Dzięki temu we wzorze zostaje już tylko jedna niewiadoma – współczynnik kierunkowy $a$.'
+  - eq: 'f(x) = ax + 5'
+    op: 'Podstawiamy współrzędne punktu $B = (2, 1)$'
+    why: 'Skoro punkt $B$ należy do wykresu, wstawienie $x = 2$ oraz $f(2) = 1$ daje prawdziwą równość.'
+  - label: 'Krok 2 – Obliczenie współczynnika kierunkowego $a$'
+    eq: '1 = 2a + 5'
+    op: 'Odejmujemy $5$ od obu stron równania'
+    why: 'Oddzielamy wyraz z niewiadomą $a$ od wyrazu wolnego.'
+  - eq: '-4 = 2a'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Wyznaczamy współczynnik kierunkowy $a$, który określa nachylenie i monotoniczność prostej.'
+  - eq: 'a = -2'
+    note: 'Szukany wzór funkcji to $f(x) = -2x + 5$. Ponieważ $a = -2 < 0$, funkcja jest **malejąca**.'
+    op: 'Przyrównujemy wzór funkcji do zera, aby znaleźć miejsce zerowe'
+    why: 'Miejsce zerowe to argument $x_0$, dla którego wykres przecina oś $x$, czyli $f(x_0) = 0$.'
+  - label: 'Krok 3 – Wyznaczenie miejsca zerowego'
+    eq: '-2x + 5 = 0'
+    op: 'Dodajemy $2x$ do obu stron równania'
+    why: 'Przeniesienie $-2x$ na prawą stronę daje dodatni współczynnik przy $x$, co zmniejsza ryzyko błędu ze znakiem.'
+  - eq: '5 = 2x'
+    op: 'Dzielimy obie strony przez $2$'
+    why: 'Otrzymujemy dokładną wartość miejsca zerowego.'
+  - eq: 'x_0 = 2{,}5'
+result: 'Szukany wzór funkcji to $f(x) = -2x + 5$. Ponieważ $a = -2 < 0$, funkcja jest **malejąca**, a jej miejsce zerowe wynosi $x_0 = 2{,}5$.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Zbiornik z wodą'
 prompt: 'W zbiorniku znajduje się $120\text{ litrów}$ wody. Po otwarciu zaworu co minutę wypływa z niego dokładnie $15\text{ litrów}$ wody. Zapisz wzór funkcji $V(t)$ opisującej objętość wody po $t$ minutach, podaj dziedzinę wynikającą z treści zadania i oblicz, po ilu minutach zbiornik będzie pusty.'
 hint: 'Objętość maleje o $15$ w każdej minucie, więc współczynnik kierunkowy jest ujemny. Pamiętaj, że czas nie może być ujemny, a objętość wody nie może spaść poniżej zera.'
-answer: 'Wzór funkcji to $V(t) = -15t + 120$. Zbiornik będzie pusty, gdy $V(t) = 0$, czyli $-15t + 120 = 0$, skąd $t = 8\text{ minut}$ (jest to miejsce zerowe funkcji). Ponieważ proces trwa od otwarcia zaworu ($t = 0$) aż do opróżnienia zbiornika ($t = 8$), dziedziną funkcji w tym modelu jest przedział domknięty $D = \langle 0; 8 \rangle$, a zbiorem wartości jest przedział $\langle 0; 120 \rangle$.'
+steps:
+  - label: 'Krok 1 – Zapisanie wzoru funkcji'
+    text: 'Objętość początkowa w chwili $t = 0$ wynosi $120\text{ litrów}$, a w każdej minucie ubywa $15\text{ litrów}$ ($a = -15$).'
+    eq: 'V(t) = -15t + 120'
+    op: 'Przyrównujemy objętość $V(t)$ do zera'
+    why: 'Pusty zbiornik oznacza objętość równą $0$, więc szukamy miejsca zerowego funkcji $V(t)$.'
+  - label: 'Krok 2 – Czas opróżnienia zbiornika'
+    eq: '-15t + 120 = 0'
+    op: 'Dodajemy $15t$ do obu stron równania'
+    why: 'Oddzielamy wyraz z niewiadomą $t$ i pozbywamy się minusa przy zmiennej.'
+  - eq: '120 = 15t'
+    op: 'Dzielimy obie strony przez $15$'
+    why: 'Obliczamy liczbę minut potrzebną do wypłynięcia całych $120\text{ litrów}$ wody.'
+  - eq: 't = 8'
+    note: 'Po $8\text{ minutach}$ zbiornik jest pusty i proces się kończy.'
+    op: 'Wyznaczamy dziedzinę i zbiór wartości z warunków zadania'
+    why: 'Czas nie może być ujemny ($t \ge 0$), a objętość wody nie może spaść poniżej zera ($t \le 8$).'
+  - label: 'Krok 3 – Dziedzina modelu'
+    eq: 'D = \langle 0; 8 \rangle'
+    note: 'W tym przedziale objętość wody zmienia się od $120\text{ litrów}$ do $0$, więc zbiór wartości to $ZW = \langle 0; 120 \rangle$.'
+result: 'Wzór funkcji to $V(t) = -15t + 120$, zbiornik będzie pusty po $8\text{ minutach}$, dziedzina wynosi $D = \langle 0; 8 \rangle$, a zbiór wartości $ZW = \langle 0; 120 \rangle$.'
 ```
 
 ## Sprawdź się
@@ -274,7 +345,7 @@ questions:
       - text: '$3$ (przyjmowana dla argumentu $x = 4$)'
         correct: true
       - text: '$4$'
-        feedback: '$4$ to argument na osi $x$, dla którego funkcja osiąga maksimum. Sama wartość funkcji wynosi $f(4) = 2 \cdot 4 - 5 = 3$.'
+        feedback: '$4$ to argument na osi $x$, dla którego funkcja osiąga maksimum. Po podstawieniu $x = 4$ otrzymujemy wartość $f(4) = 3$.'
       - text: '$-7$'
         feedback: '$-7$ to wartość najmniejsza na tym przedziale ($f(-1) = -7$).'
   - question: 'Dla jakich argumentów funkcja liniowa $f(x) = 2x - 6$ przyjmuje wartości dodatnie ($f(x) > 0$)?'

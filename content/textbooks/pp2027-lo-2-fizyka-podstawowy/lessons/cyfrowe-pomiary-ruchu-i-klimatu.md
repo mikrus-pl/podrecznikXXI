@@ -99,31 +99,52 @@ done: 'Masz gotowy schemat laboratorium!'
 
 ### Przykład rozwiązany: przyspieszenie windy
 
-Zespół uczniów położył smartfon na płaskiej podłodze windy i włączył rejestrację przyspieszenia liniowego (po odjęciu $g$) podczas pięciu przejazdów z parteru na 3. piętro. Odczytane maksymalne przyspieszenia przy ruszaniu w górę wyniosły:
+```derivation
+title: 'Przykład rozwiązany – Przyspieszenie windy'
+intro: |
+  Zespół uczniów położył smartfon na płaskiej podłodze windy i włączył rejestrację przyspieszenia liniowego (po odjęciu $g$) podczas pięciu przejazdów z parteru na 3. piętro. Odczytane maksymalne przyspieszenia przy ruszaniu w górę wyniosły:
 
-$$
-a_1 = 0{,}82\text{ m/s}^2,\quad a_2 = 0{,}76\text{ m/s}^2,\quad a_3 = 0{,}85\text{ m/s}^2,\quad a_4 = 0{,}79\text{ m/s}^2,\quad a_5 = 0{,}78\text{ m/s}^2
-$$
-
-1. **Obliczamy średnią arytmetyczną:**
-
-$$
-\bar{a} = \frac{0{,}82 + 0{,}76 + 0{,}85 + 0{,}79 + 0{,}78}{5}\text{ m/s}^2 = \frac{4{,}00}{5}\text{ m/s}^2 = 0{,}80\text{ m/s}^2
-$$
-
-2. **Szacujemy niepewność (połowa rozstępu):** Największa wartość to $a_{\max} = 0{,}85\text{ m/s}^2$, a najmniejsza $a_{\min} = 0{,}76\text{ m/s}^2$:
-
-$$
-\Delta a = \frac{0{,}85 - 0{,}76}{2}\text{ m/s}^2 = \frac{0{,}09}{2}\text{ m/s}^2 = 0{,}045\text{ m/s}^2 \approx 0{,}05\text{ m/s}^2
-$$
-
-3. **Zapisujemy wynik końcowy i niepewność względną:**
-
-$$
-a = (0{,}80 \pm 0{,}05)\text{ m/s}^2, \qquad \frac{\Delta a}{\bar{a}} = \frac{0{,}05}{0{,}80} = 0{,}0625 \approx 6\%
-$$
-
-Wniosek fizyczny: przyspieszenie windy podczas komfortowego rozruchu stanowi mniej niż $10\%$ przyspieszenia ziemskiego $g$, więc odczuwane przeciążenie jest łagodne (ok. $1{,}08g$).
+  $$
+  a_1 = 0{,}82\text{ m/s}^2,\quad a_2 = 0{,}76\text{ m/s}^2,\quad a_3 = 0{,}85\text{ m/s}^2,\quad a_4 = 0{,}79\text{ m/s}^2,\quad a_5 = 0{,}78\text{ m/s}^2
+  $$
+steps:
+  - label: 'Krok 1 – Średnia arytmetyczna serii pomiarów'
+    eq: '\bar{a} = \frac{a_1 + a_2 + a_3 + a_4 + a_5}{5}'
+    op: 'Podstawiamy pięć zmierzonych wartości przyspieszenia'
+    why: 'Symbol $a$ pochodzi od ang. *acceleration* (przyspieszenie, jednostka $\text{m/s}^2$), a kreska nad literą ($\bar{a}$) oznacza średnią arytmetyczną z całej serii. Uśrednianie zmniejsza wpływ losowych drgań kabiny.'
+  - eq: '\bar{a} = \frac{0{,}82 + 0{,}76 + 0{,}85 + 0{,}79 + 0{,}78}{5}\text{ m/s}^2'
+    op: 'Sumujemy wyniki w liczniku'
+    why: 'Wszystkie pięć pomiarów wyrażono w tej samej jednostce $\text{m/s}^2$, więc możemy je bezpośrednio dodać.'
+  - eq: '\bar{a} = \frac{4{,}00\text{ m/s}^2}{5}'
+    op: 'Dzielimy sumę przez liczbę pomiarów $n = 5$'
+    why: 'Dzielenie przez liczbę niezależnych prób daje najlepsze przybliżenie szukanej wartości przyspieszenia.'
+  - eq: '\bar{a} = 0{,}80\text{ m/s}^2'
+    op: 'Wyznaczamy niepewność metodą połowy rozstępu'
+    why: 'Z serii wybieramy wartość największą $a_{\max} = 0{,}85\text{ m/s}^2$ i najmniejszą $a_{\min} = 0{,}76\text{ m/s}^2$, aby oszacować rozrzut wyników.'
+  - label: 'Krok 2 – Niepewność pomiarowa (połowa rozstępu)'
+    eq: '\Delta a = \frac{a_{\max} - a_{\min}}{2}'
+    op: 'Podstawiamy $a_{\max} = 0{,}85\text{ m/s}^2$ oraz $a_{\min} = 0{,}76\text{ m/s}^2$'
+    why: 'Symbol $\Delta a$ oznacza niepewność bezwzględną przyspieszenia (w $\text{m/s}^2$). Połowa rozstępu pozwala szybko oszacować rozrzut serii w szkolnym laboratorium.'
+  - eq: '\Delta a = \frac{0{,}85\text{ m/s}^2 - 0{,}76\text{ m/s}^2}{2}'
+    op: 'Odejmujemy wartości skrajne'
+    why: 'Różnica między najwyższym a najniższym wynikiem (rozstęp) wynosi $0{,}09\text{ m/s}^2$.'
+  - eq: '\Delta a = \frac{0{,}09\text{ m/s}^2}{2}'
+    op: 'Dzielimy rozstęp przez $2$'
+    why: 'Połowa rozstępu wyznacza symetryczny przedział wokół średniej.'
+  - eq: '\Delta a = 0{,}045\text{ m/s}^2'
+    op: 'Zaokrąglamy niepewność do jednej cyfry znaczącej'
+    why: 'Niepewność pomiarową zaokrąglamy do $1$ cyfry znaczącej (tutaj do części setnych), a średnią $\bar{a} = 0{,}80\text{ m/s}^2$ zapisujemy do tego samego miejsca po przecinku.'
+  - eq: '\Delta a \approx 0{,}05\text{ m/s}^2'
+    op: 'Obliczamy niepewność względną pomiaru'
+    why: 'Iloraz $\frac{\Delta a}{\bar{a}}$ informuje, jaki ułamek średniego wyniku stanowi niepewność, co ułatwia ocenę jakości doświadczenia.'
+  - label: 'Krok 3 – Niepewność względna i zapis końcowy'
+    eq: '\frac{\Delta a}{\bar{a}} = \frac{0{,}05\text{ m/s}^2}{0{,}80\text{ m/s}^2}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Jednostki $\text{m/s}^2$ w liczniku i mianowniku skracają się, więc niepewność względna jest liczbą bezwymiarową.'
+  - eq: '\frac{\Delta a}{\bar{a}} = 0{,}0625'
+    note: 'Po zamianie na procenty niepewność względna wynosi ok. $6\%$.'
+result: 'Wynik końcowy zapisujemy jako $a = (0{,}80 \pm 0{,}05)\text{ m/s}^2$ (niepewność względna ok. $6\%$). Wniosek fizyczny: przyspieszenie windy podczas komfortowego rozruchu stanowi mniej niż $10\%$ przyspieszenia ziemskiego $g$, więc odczuwane przeciążenie jest łagodne (ok. $1{,}08g$).'
+```
 
 ```callout
 kind: uwaga
@@ -135,17 +156,43 @@ text: 'Jeśli niepewność wynosi $\Delta a = 0{,}05\text{ m/s}^2$, to już drug
 title: 'Zadanie laboratoryjne 1: Wyznaczanie przyspieszenia g ze spadku swobodnego'
 prompt: 'Zespół badawczy badał swobodny spadek smartfona z wysokości $h = 1{,}20\text{ m}$ na gruby materac gimnastyczny. Z wykresu akcelerometru odczytano czas trwania stanu nieważkości (gdy odczyt spadał w okolice $0\text{ m/s}^2$) w pięciu próbach: $0{,}48\text{ s}$, $0{,}51\text{ s}$, $0{,}49\text{ s}$, $0{,}52\text{ s}$ oraz $0{,}50\text{ s}$. Oblicz: (a) średni czas spadku $\bar{t}$ i jego niepewność $\Delta t$ metodą połowy rozstępu, (b) doświadczalną wartość przyspieszenia ziemskiego ze wzoru $g = \frac{2h}{\bar{t}^2}$ i oceń, czy wynik jest wiarygodny.'
 hint: 'W ruchu jednostajnie przyspieszonym bez prędkości początkowej droga wynosi $h = \frac{1}{2}gt^2$, skąd $g = \frac{2h}{t^2}$. Najpierw zsumuj pięć czasów, podziel przez $5$, a niepewność policz jako $\frac{t_{\max} - t_{\min}}{2}$.'
-answer: |
-  **a) Średni czas spadku i niepewność:**
-  Suma pomiarów: $0{,}48 + 0{,}51 + 0{,}49 + 0{,}52 + 0{,}50 = 2{,}50\text{ s}$.
-  Średnia arytmetyczna: $\bar{t} = \frac{2{,}50\text{ s}}{5} = 0{,}50\text{ s}$.
-  Połowa rozstępu: $\Delta t = \frac{0{,}52 - 0{,}48}{2}\text{ s} = \frac{0{,}04}{2}\text{ s} = 0{,}02\text{ s}$.
-  Zapis wyniku: $t = (0{,}50 \pm 0{,}02)\text{ s}$.
-
-  **b) Wyznaczenie przyspieszenia ziemskiego $g$:**
-  $g = \frac{2h}{\bar{t}^2} = \frac{2 \cdot 1{,}20\text{ m}}{(0{,}50\text{ s})^2} = \frac{2{,}40\text{ m}}{0{,}25\text{ s}^2} = 9{,}60\text{ m/s}^2$.
-
-  **Ocena wiarygodności:** Różnica względem wartości tablicowej $9{,}81\text{ m/s}^2$ wynosi zaledwie ok. $2\%$ i mieści się w granicach niepewności pomiaru czasu (wystarczy czas krótszy o $0{,}005\text{ s}$, by otrzymać $g \approx 9{,}80\text{ m/s}^2$). Główne źródła rozbieżności to moment puszczenia telefonu z ręki, niepewność pomiaru wysokości $h$ oraz opór powietrza.
+steps:
+  - label: 'Krok 1 – Średni czas spadku (podpunkt a)'
+    eq: '\bar{t} = \frac{t_1 + t_2 + t_3 + t_4 + t_5}{5}'
+    op: 'Podstawiamy pięć zmierzonych czasów lotu'
+    why: 'Symbol $t$ pochodzi od ang. *time* (czas, jednostka $\text{s}$). Średnia arytmetyczna $\bar{t}$ z pięciu niezależnych rzutów ogranicza wpływ przypadkowych błędów.'
+  - eq: '\bar{t} = \frac{0{,}48\text{ s} + 0{,}51\text{ s} + 0{,}49\text{ s} + 0{,}52\text{ s} + 0{,}50\text{ s}}{5}'
+    op: 'Sumujemy wyniki w liczniku'
+    why: 'Suma pięciu czasów wynosi dokładnie $2{,}50\text{ s}$.'
+  - eq: '\bar{t} = \frac{2{,}50\text{ s}}{5}'
+    op: 'Dzielimy sumę przez $5$'
+    why: 'Otrzymujemy średni czas spadku z zachowaniem dwóch miejsc po przecinku.'
+  - eq: '\bar{t} = 0{,}50\text{ s}'
+    op: 'Szacujemy niepewność czasu metodą połowy rozstępu'
+    why: 'Wybieramy najdłuższy czas $t_{\max} = 0{,}52\text{ s}$ i najkrótszy $t_{\min} = 0{,}48\text{ s}$ z serii.'
+  - label: 'Krok 2 – Niepewność pomiaru czasu'
+    eq: '\Delta t = \frac{t_{\max} - t_{\min}}{2}'
+    op: 'Podstawiamy wartości skrajne $t_{\max}$ oraz $t_{\min}$'
+    why: 'Różnica $t_{\max} - t_{\min}$ to rozstęp serii; jego połowa daje szkolne oszacowanie niepewności $\Delta t$.'
+  - eq: '\Delta t = \frac{0{,}52\text{ s} - 0{,}48\text{ s}}{2}'
+    op: 'Odejmujemy i dzielimy przez $2$'
+    why: 'Rozstęp wynosi $0{,}04\text{ s}$, więc jego połowa to $0{,}02\text{ s}$ (jedna cyfra znacząca, rząd części setnych – zgodny z zapisem $\bar{t} = 0{,}50\text{ s}$).'
+  - eq: '\Delta t = 0{,}02\text{ s}'
+    note: 'Stąd pełny zapis czasu spadku: $t = (0{,}50 \pm 0{,}02)\text{ s}$.'
+    op: 'Przechodzimy do obliczenia przyspieszenia ziemskiego $g$'
+    why: 'Z równania drogi w spadku swobodnym $h = \frac{1}{2}gt^2$ ($h$ od ang. *height*, $g$ od *gravity*) wynika wzór $g = \frac{2h}{\bar{t}^2}$.'
+  - label: 'Krok 3 – Wyznaczenie przyspieszenia ziemskiego g (podpunkt b)'
+    eq: 'g = \frac{2h}{\bar{t}^2}'
+    op: 'Podstawiamy wysokość $h = 1{,}20\text{ m}$ oraz średni czas $\bar{t} = 0{,}50\text{ s}$'
+    why: 'Obie wielkości są już w podstawowych jednostkach układu SI ($\text{m}$ i $\text{s}$), więc wynik wyjdzie w $\text{m/s}^2$.'
+  - eq: 'g = \frac{2 \cdot 1{,}20\text{ m}}{(0{,}50\text{ s})^2}'
+    op: 'Mnożymy w liczniku i podnosimy czas do kwadratu w mianowniku'
+    why: 'W mianowniku podnosimy do kwadratu zarówno liczbę $0{,}50$, jak i jednostkę $\text{s}$, uzyskując $0{,}25\text{ s}^2$ – częstą pułapką jest zapomnienie o kwadracie przy czasie.'
+  - eq: 'g = \frac{2{,}40\text{ m}}{0{,}25\text{ s}^2}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Dzielenie przez $0{,}25$ odpowiada pomnożeniu przez $4$.'
+  - eq: 'g = 9{,}60\text{ m/s}^2'
+result: '**a)** $t = (0{,}50 \pm 0{,}02)\text{ s}$. **b)** $g = 9{,}60\text{ m/s}^2$. Wynik jest wiarygodny: różnica względem wartości tablicowej $9{,}81\text{ m/s}^2$ wynosi zaledwie ok. $2\%$ i mieści się w granicach niepewności pomiaru czasu (wystarczy czas krótszy o $0{,}005\text{ s}$, by otrzymać $g \approx 9{,}80\text{ m/s}^2$). Główne źródła rozbieżności to moment puszczenia telefonu z ręki, niepewność pomiaru wysokości $h$ oraz opór powietrza.'
 ```
 
 ## Ścieżka B: Pogoda a klimat na twardych danych
@@ -185,13 +232,40 @@ Sprawdź, jak działa średnia krocząca na konkretnym przykładzie. Poniżej po
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Liczba dni upalnych | $14$ | $18$ | $10$ | $13$ | $15$ | $19$ | $23$ |
 
-Obliczmy kolejne **5-letnie średnie kroczące**:
-
-- **Okno 2018–2022:** $\frac{14 + 18 + 10 + 13 + 15}{5} = \frac{70}{5} = 14{,}0$ dnia
-- **Okno 2019–2023:** $\frac{18 + 10 + 13 + 15 + 19}{5} = \frac{75}{5} = 15{,}0$ dnia
-- **Okno 2020–2024:** $\frac{10 + 13 + 15 + 19 + 23}{5} = \frac{80}{5} = 16{,}0$ dnia
-
-Zauważ, jak działa ten filtr: choć w roku 2020 nastąpił wyraźny spadek do $10$ dni (chłodniejsze lato), średnia krocząca przesunęła się płynnie w górę ($14{,}0 \to 15{,}0 \to 16{,}0$).
+```derivation
+title: 'Przykład – Obliczanie 5-letniej średniej kroczącej'
+intro: 'Policzmy kolejne 5-letnie średnie kroczące liczby dni upalnych ($T_{\max} \ge 30^\circ\text{C}$) z powyższej tabeli, przesuwając okno za każdym razem o jeden rok w przód.'
+steps:
+  - label: 'Krok 1 – Okno 2018–2022'
+    eq: '\bar{N}_{2018\text{–}2022} = \frac{14 + 18 + 10 + 13 + 15}{5}'
+    op: 'Sumujemy pięć pierwszych wartości ($70$) i dzielimy przez $5$'
+    why: 'Dla pierwszego okna bierzemy pięć kolejnych lat 2018–2022 ($N$ od ang. *number* – liczba dni upalnych) i obliczamy ich średnią arytmetyczną.'
+  - eq: '\bar{N}_{2018\text{–}2022} = \frac{70}{5}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Otrzymujemy średnią roczną liczbę dni upalnych dla pierwszego pięcioletniego okna.'
+  - eq: '\bar{N}_{2018\text{–}2022} = 14{,}0\text{ dnia}'
+    op: 'Przesuwamy 5-letnie okno o jeden rok w przód (na lata 2019–2023)'
+    why: 'Odrzucamy najstarszy rok 2018 ($14$ dni) i dopisujemy kolejny rok 2023 ($19$ dni), zachowując stałą szerokość okna równą $5$ lat.'
+  - label: 'Krok 2 – Okno 2019–2023'
+    eq: '\bar{N}_{2019\text{–}2023} = \frac{18 + 10 + 13 + 15 + 19}{5}'
+    op: 'Sumujemy wartości w drugim oknie ($75$) i dzielimy przez $5$'
+    why: 'Rok 2023 miał o $5$ dni upalnych więcej niż odrzucony rok 2018, więc średnia w oknie wzrośnie dokładnie o $1{,}0$ dnia.'
+  - eq: '\bar{N}_{2019\text{–}2023} = \frac{75}{5}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Wyznaczamy drugą wartość średniej kroczącej.'
+  - eq: '\bar{N}_{2019\text{–}2023} = 15{,}0\text{ dnia}'
+    op: 'Przesuwamy okno o kolejny rok (na lata 2020–2024)'
+    why: 'Odrzucamy rok 2019 ($18$ dni) i dopisujemy rok 2024 ($23$ dni).'
+  - label: 'Krok 3 – Okno 2020–2024'
+    eq: '\bar{N}_{2020\text{–}2024} = \frac{10 + 13 + 15 + 19 + 23}{5}'
+    op: 'Sumujemy wartości w trzecim oknie ($80$) i dzielimy przez $5$'
+    why: 'Chłodniejszy rok 2020 ($10$ dni) nadal znajduje się w oknie, ale wyższe wartości z kolejnych lat podnoszą średnią.'
+  - eq: '\bar{N}_{2020\text{–}2024} = \frac{80}{5}'
+    op: 'Wykonujemy dzielenie'
+    why: 'Otrzymujemy trzecią wartość 5-letniej średniej kroczącej.'
+  - eq: '\bar{N}_{2020\text{–}2024} = 16{,}0\text{ dnia}'
+result: 'Zauważ, jak działa ten filtr: choć w roku 2020 nastąpił wyraźny spadek do $10$ dni (chłodniejsze lato), 5-letnia średnia krocząca przesunęła się płynnie w górę: $14{,}0 \to 15{,}0 \to 16{,}0$ dnia.'
+```
 
 ```callout
 kind: wskazowka
@@ -210,13 +284,29 @@ Fizyka klimatu przekłada się wprost na codzienne decyzje w mieście i na wsi:
 title: 'Zadanie laboratoryjne 2: Średnia krocząca i weryfikacja argumentu'
 prompt: 'Na lokalnej stacji meteorologicznej zarejestrowano w sześciu kolejnych latach następujące średnie temperatury lata (VI–VIII): rok 1: $18{,}2^\circ\text{C}$, rok 2: $19{,}4^\circ\text{C}$, rok 3: $18{,}0^\circ\text{C}$, rok 4: $19{,}6^\circ\text{C}$, rok 5: $19{,}8^\circ\text{C}$, rok 6: $20{,}6^\circ\text{C}$. Oblicz dwie kolejne 5-letnie średnie kroczące (dla lat 1–5 oraz 2–6), a następnie oceń stwierdzenie: „W roku 3 było chłodniej niż w roku 1, więc klimat w naszej gminie się nie ociepla”.'
 hint: 'Dla lat 1–5 dodaj pięć pierwszych temperatur i podziel przez $5$. Dla lat 2–6 odrzuć pierwszy pomiar ($18{,}2^\circ\text{C}$) i dopisz szósty ($20{,}6^\circ\text{C}$). Pamiętaj też o minimalnej długości serii do pełnej oceny klimatu!'
-answer: |
-  **1. Obliczenie 5-letnich średnich kroczących:**
-  - Lata 1–5: $\bar{T}_{1\text{–}5} = \frac{18{,}2 + 19{,}4 + 18{,}0 + 19{,}6 + 19{,}8}{5} = \frac{95{,}0}{5} = 19{,}0^\circ\text{C}$.
-  - Lata 2–6: $\bar{T}_{2\text{–}6} = \frac{19{,}4 + 18{,}0 + 19{,}6 + 19{,}8 + 20{,}6}{5} = \frac{97{,}4}{5} = 19{,}48^\circ\text{C} \approx 19{,}5^\circ\text{C}$.
-
-  **2. Ocena stwierdzenia:**
-  Argument jest błędny z dwóch powodów. Po pierwsze, pojedynczy chłodniejszy sezon (rok 3) to naturalne **wahanie pogodowe**, a nie dowód na brak trendu – w tym samym okresie 5-letnia średnia krocząca wzrosła o $0{,}5^\circ\text{C}$. Po drugie, zarówno do potwierdzenia, jak i do obalenia trendu klimatycznego nie wystarcza porównanie dwóch wybranych lat ani nawet 6-letnia seria – rzetelna analiza klimatyczna wymaga porównania danych z co najmniej **30 lat**.
+steps:
+  - label: 'Krok 1 – Średnia krocząca dla lat 1–5'
+    eq: '\bar{T}_{1\text{–}5} = \frac{18{,}2 + 19{,}4 + 18{,}0 + 19{,}6 + 19{,}8}{5}\,^\circ\text{C}'
+    op: 'Sumujemy pięć pierwszych temperatur w liczniku'
+    why: 'Symbol $T$ pochodzi od ang. *temperature* (temperatura, tutaj w stopniach Celsjusza $^\circ\text{C}$). Do pierwszego 5-letniego okna włączamy lata 1–5.'
+  - eq: '\bar{T}_{1\text{–}5} = \frac{95{,}0^\circ\text{C}}{5}'
+    op: 'Dzielimy sumę przez $5$'
+    why: 'Otrzymujemy średnią temperaturę lata dla pierwszego pięciolecia.'
+  - eq: '\bar{T}_{1\text{–}5} = 19{,}0^\circ\text{C}'
+    op: 'Przesuwamy 5-letnie okno na lata 2–6'
+    why: 'Odrzucamy rok 1 ($18{,}2^\circ\text{C}$) i dopisujemy rok 6 ($20{,}6^\circ\text{C}$), aby porównać sąsiednie 5-letnie średnie.'
+  - label: 'Krok 2 – Średnia krocząca dla lat 2–6'
+    eq: '\bar{T}_{2\text{–}6} = \frac{19{,}4 + 18{,}0 + 19{,}6 + 19{,}8 + 20{,}6}{5}\,^\circ\text{C}'
+    op: 'Sumujemy pięć temperatur w drugim oknie'
+    why: 'Suma wzrosła o $20{,}6 - 18{,}2 = 2{,}4^\circ\text{C}$, z $95{,}0^\circ\text{C}$ do $97{,}4^\circ\text{C}$.'
+  - eq: '\bar{T}_{2\text{–}6} = \frac{97{,}4^\circ\text{C}}{5}'
+    op: 'Dzielimy sumę przez $5$'
+    why: 'Wyznaczamy dokładną wartość drugiej średniej kroczącej.'
+  - eq: '\bar{T}_{2\text{–}6} = 19{,}48^\circ\text{C}'
+    op: 'Zaokrąglamy do jednego miejsca po przecinku (jak w danych wejściowych)'
+    why: 'Dane z tabeli podano z dokładnością do $0{,}1^\circ\text{C}$, więc końcową średnią warto zaokrąglić do tego samego rzędu.'
+  - eq: '\bar{T}_{2\text{–}6} \approx 19{,}5^\circ\text{C}'
+result: 'Średnie kroczące wynoszą $\bar{T}_{1\text{–}5} = 19{,}0^\circ\text{C}$ oraz $\bar{T}_{2\text{–}6} \approx 19{,}5^\circ\text{C}$. Stwierdzenie z zadania jest błędne z dwóch powodów. Po pierwsze, pojedynczy chłodniejszy sezon (rok 3) to naturalne **wahanie pogodowe**, a nie dowód na brak trendu – w tym samym okresie 5-letnia średnia krocząca wzrosła o $0{,}5^\circ\text{C}$. Po drugie, do potwierdzenia albo obalenia trendu klimatycznego nie wystarcza porównanie dwóch lat ani nawet 6-letnia seria – rzetelna analiza klimatu wymaga co najmniej **30 lat** danych.'
 ```
 
 ## Połącz angielskie i polskie pojęcia warsztatu badacza
@@ -258,7 +348,28 @@ questions:
         feedback: 'Liczba miejsc po przecinku w średniej ($1{,}40$) musi zgadzać się z rzędem zaokrąglonej niepewności ($0{,}04$).'
       - text: '$a = (1{,}400 \pm 0{,}04)\text{ m/s}^2$'
         feedback: 'Trzecia cyfra po przecinku to fałszywa dokładność – już druga cyfra po przecinku ma niepewność $\pm 4$.'
-    explanation: 'Średnia wynosi $\bar{a} = \frac{1{,}42 + 1{,}36 + 1{,}44 + 1{,}38}{4} = \frac{5{,}60}{4} = 1{,}40\text{ m/s}^2$, a połowa rozstępu to $\Delta a = \frac{1{,}44 - 1{,}36}{2} = 0{,}04\text{ m/s}^2$. Obie liczby zapisujemy do drugiego miejsca po przecinku.'
+    explanation: |
+      Najpierw obliczamy średnią arytmetyczną z czterech pomiarów (ich suma wynosi $5{,}60\text{ m/s}^2$):
+
+      $$
+      \bar{a} = \frac{1{,}42 + 1{,}36 + 1{,}44 + 1{,}38}{4}\text{ m/s}^2
+      $$
+
+      $$
+      \bar{a} = 1{,}40\text{ m/s}^2
+      $$
+
+      Następnie wyznaczamy połowę rozstępu (różnica skrajnych wyników wynosi $0{,}08\text{ m/s}^2$):
+
+      $$
+      \Delta a = \frac{1{,}44 - 1{,}36}{2}\text{ m/s}^2
+      $$
+
+      $$
+      \Delta a = 0{,}04\text{ m/s}^2
+      $$
+
+      Obie liczby zapisujemy do drugiego miejsca po przecinku.
   - question: 'Dlaczego w analizie wieloletnich danych ze stacji meteorologicznej często nakłada się na wykres średnią kroczącą (np. 5-letnią lub 10-letnią)?'
     options:
       - text: 'Aby usunąć ze zbioru wszystkie lata, które nie pasują do założonej hipotezy.'

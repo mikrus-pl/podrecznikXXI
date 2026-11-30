@@ -77,25 +77,63 @@ Wzór na moc elektryczną wcale nie wymaga wkuwania na pamięć – wystarczy pr
 
 Jeśli pomnożysz ilość energii przypadającej na jeden kulomb przez liczbę kulombów przepływających w ciągu sekundy, kulomby się skracają i dostajesz liczbę **dżuli na sekundę**:
 
-$$
-1\ \text{V} \cdot 1\ \text{A} = 1\ \frac{\text{J}}{\text{C}} \cdot 1\ \frac{\text{C}}{\text{s}} = 1\ \frac{\text{J}}{\text{s}} = 1\ \text{W}
-$$
+```derivation
+title: 'Wyprowadzenie – Skąd z iloczynu wolta i ampera bierze się wat?'
+intro: 'Sprawdzamy, jaką jednostkę otrzymamy, mnożąc jednostkę napięcia ($1\ \text{V}$) przez jednostkę natężenia prądu ($1\ \text{A}$).'
+steps:
+  - eq: '1\ \text{V} \cdot 1\ \text{A}'
+    op: 'Zastępujemy wolt i amper ich definicjami w układzie SI'
+    why: 'Wolt to energia przypadająca na jeden kulomb ładunku ($1\ \text{V} = 1\ \frac{\text{J}}{\text{C}}$), a amper to ładunek przepływający w ciągu jednej sekundy ($1\ \text{A} = 1\ \frac{\text{C}}{\text{s}}$).'
+  - eq: '1\ \frac{\text{J}}{\text{C}} \cdot 1\ \frac{\text{C}}{\text{s}}'
+    op: 'Skracamy kulomby ($\text{C}$) w liczniku i mianowniku'
+    why: 'Jednostka ładunku występuje jednocześnie w mianowniku pierwszego ułamka i w liczniku drugiego.'
+  - eq: '1\ \frac{\text{J}}{\text{s}}'
+    op: 'Zapisujemy dżul na sekundę jako wat ($\text{W}$)'
+    why: 'Liczba dżuli energii przekazywanej w każdej sekundzie to definicja wata – podstawowej jednostki mocy $P$ (od ang. *power*).'
+  - eq: '1\ \text{W}'
+result: 'Iloczyn $1\ \text{V} \cdot 1\ \text{A}$ daje dokładnie $1\ \text{W}$, skąd wynika wzór na moc elektryczną $P = U \cdot I$.'
+```
 
 A ilość energii przekazywanej (zamienianej w ciepło, światło lub pracę mechaniczną) w ciągu jednej sekundy to właśnie **moc**!
 
 ```callout
 kind: definicja
 title: Moc elektryczna i energia elektryczna
-text: '**Moc elektryczna** odbiornika równa się iloczynowi napięcia na jego zaciskach i natężenia prądu płynącego przez ten odbiornik: $P = U \cdot I$. Jednostką mocy jest **wat** ($1\ \text{W} = 1\ \text{J/s}$). **Energia elektryczna** zamieniona w urządzeniu podczas pracy ze stałą mocą $P$ przez czas $t$ wynosi $E = P \cdot t = U \cdot I \cdot t$.'
+text: |
+  **Moc elektryczna** odbiornika równa się iloczynowi napięcia na jego zaciskach i natężenia prądu płynącego przez ten odbiornik:
+
+  $$
+  P = U \cdot I
+  $$
+
+  Jednostką mocy jest **wat** ($1\ \text{W} = 1\ \text{J/s}$). **Energia elektryczna** zamieniona w urządzeniu podczas pracy ze stałą mocą $P$ przez czas $t$ wynosi:
+
+  $$
+  E = P \cdot t
+  $$
+
+  a po podstawieniu $P = U \cdot I$:
+
+  $$
+  E = U \cdot I \cdot t
+  $$
 ```
 
-Sprawdź to na szybkim przykładzie z codzienności. Nowoczesna ładowarka szybkiego ładowania podaje do smartfona napięcie $U = 9\ \text{V}$ przy natężeniu prądu $I = 2\ \text{A}$. Jej moc wynosi:
+```derivation
+title: 'Przykład – Moc ładowarki szybkiego ładowania'
+intro: 'Nowoczesna ładowarka podaje do smartfona napięcie $U = 9\ \text{V}$ przy natężeniu prądu $I = 2\ \text{A}$.'
+steps:
+  - eq: 'P = U \cdot I'
+    op: 'Podstawiamy napięcie $U$ oraz natężenie prądu $I$'
+    why: 'Moc elektryczna $P$ (od ang. *power*) jest iloczynem napięcia na wyjściu ładowarki i natężenia prądu $I$ (od ang. *intensity*).'
+  - eq: 'P = 9\ \text{V} \cdot 2\ \text{A}'
+    op: 'Wykonujemy mnożenie'
+    why: 'Iloczyn wolta i ampera daje bezpośrednio waty ($1\ \text{V} \cdot 1\ \text{A} = 1\ \text{W}$).'
+  - eq: 'P = 18\ \text{W}'
+result: 'Moc ładowarki wynosi $18\ \text{W}$, co oznacza, że w każdej sekundzie przekazuje ona układowi ładowania $18\ \text{J}$ energii.'
+```
 
-$$
-P = U \cdot I = 9\ \text{V} \cdot 2\ \text{A} = 18\ \text{W}
-$$
-
-Oznacza to, że w każdej sekundzie ładowarka przekazuje do układu ładowania telefonu $18\ \text{J}$ energii (większość trafia do akumulatora jako energia chemiczna, a drobna część zamienia się w ciepło – dlatego ładowarka robi się lekko ciepła).
+Większość tej energii trafia do akumulatora jako energia chemiczna, a drobna część zamienia się w ciepło – dlatego ładowarka robi się lekko ciepła.
 
 ## Dlaczego rachunek za prąd jest w kilowatogodzinach (kWh), a nie w dżulach?
 
@@ -103,11 +141,22 @@ W układzie SI podstawową jednostką energii jest **dżul** ($1\ \text{J} = 1\ 
 
 Gdyby elektrownia rozliczała mieszkanie w dżulach, przeciętny miesięczny rachunek wynosiłby około **$900\,000\,000\ \text{J}$** (dziewięćset milionów dżuli!). Łatwo o pomyłkę w zerach, dlatego w energetyce stosuje się wygodniejszą, większą jednostkę energii: **kilowatogodzinę ($\text{kWh}$)**.
 
-Jedna kilowatogodzina to energia zużyta przez urządzenie o mocy $1\ \text{kW}$ ($1000\ \text{W}$) działające przez $1\ \text{h}$ ($3600\ \text{s}$). Stąd natychmiast otrzymujemy dokładny przelicznik:
-
-$$
-1\ \text{kWh} = 1\ \text{kW} \cdot 1\ \text{h} = 1000\ \text{W} \cdot 3600\ \text{s} = 3\,600\,000\ \text{J} = 3{,}6\ \text{MJ}
-$$
+```derivation
+title: 'Wyprowadzenie – Ile dżuli kryje się w $1\ \text{kWh}$?'
+intro: 'Jedna kilowatogodzina to energia zużyta przez urządzenie o mocy $1\ \text{kW}$ w czasie $1\ \text{h}$.'
+steps:
+  - eq: '1\ \text{kWh} = 1\ \text{kW} \cdot 1\ \text{h}'
+    op: 'Zamieniamy kilowat na waty oraz godzinę na sekundy'
+    why: 'Aby przejść na dżule (układ SI), zamieniamy obie jednostki na podstawowe: $1\ \text{kW} = 1000\ \text{W}$ oraz $1\ \text{h} = 3600\ \text{s}$.'
+  - eq: '1\ \text{kWh} = 1000\ \text{W} \cdot 3600\ \text{s}'
+    op: 'Mnożymy wartości liczbowe ($1000 \cdot 3600$)'
+    why: 'Ponieważ $1\ \text{W} = 1\ \text{J/s}$, iloczyn wata i sekundy daje dokładnie dżul ($1\ \text{W} \cdot 1\ \text{s} = 1\ \text{J}$).'
+  - eq: '1\ \text{kWh} = 3\,600\,000\ \text{J}'
+    op: 'Zapisujemy wynik w megadżulach (dzielimy przez milion)'
+    why: 'Przedrostek *mega* ($\text{M}$) oznacza milion ($1\ \text{MJ} = 1\,000\,000\ \text{J}$), co upraszcza zapis z wieloma zerami.'
+  - eq: '1\ \text{kWh} = 3{,}6\ \text{MJ}'
+result: 'Dokładny przelicznik wynosi $1\ \text{kWh} = 3\,600\,000\ \text{J}$, czyli $3{,}6\ \text{MJ}$.'
+```
 
 ```callout
 kind: uwaga
@@ -206,7 +255,7 @@ steps:
     text: 'Odczytaj moc z tabliczki znamionowej i podziel ją przez $1000$. Przykład: $1800\ \text{W} = 1{,}8\ \text{kW}$, a $9\ \text{W} = 0{,}009\ \text{kW}$.'
   - icon: 2️⃣
     title: Wyraź czas pracy w godzinach
-    text: 'Jeśli czas podano w minutach, podziel go przez $60$. Przykład: $15\ \text{min} = \frac{15}{60}\ \text{h} = 0{,}25\ \text{h}$.'
+    text: 'Jeśli czas podano w minutach, podziel go przez $60$. Przykład: $15\ \text{min}$ po podzieleniu przez $60$ daje $0{,}25\ \text{h}$.'
   - icon: 3️⃣
     title: Oblicz energię w kilowatogodzinach
     text: 'Pomnóż moc w kilowatach przez czas w godzinach: $E = P\ [\text{kW}] \cdot t\ [\text{h}]$.'
@@ -238,22 +287,59 @@ text: 'Nowe etykiety energetyczne (od A do G) zlikwidowały mylące oznaczenia t
 title: 'Zadanie 1: Suszenie włosów w kWh, MJ i złotówkach'
 prompt: 'Suszarka do włosów o mocy znamionowej $1800\ \text{W}$ pracowała bez przerwy przez $15\ \text{minut}$. Oblicz zużytą energię elektryczną w kilowatogodzinach oraz w megadżulach, a także koszt tego suszenia przy cenie $1\ \text{zł/kWh}$.'
 hint: 'Zamień $1800\ \text{W}$ na kilowaty, a $15\ \text{min}$ na ułamek godziny. Pamiętaj, że $1\ \text{kWh} = 3{,}6\ \text{MJ}$.'
-answer: '1. Zamiana jednostek: $P = 1800\ \text{W} = 1{,}8\ \text{kW}$, $t = 15\ \text{min} = 0{,}25\ \text{h}$. 2. Energia w kilowatogodzinach: $E = P \cdot t = 1{,}8\ \text{kW} \cdot 0{,}25\ \text{h} = 0{,}45\ \text{kWh}$. 3. Energia w megadżulach: $E = 0{,}45 \cdot 3{,}6\ \text{MJ} = 1{,}62\ \text{MJ}$ (sprawdzenie: $1800\ \text{W} \cdot 900\ \text{s} = 1\,620\,000\ \text{J} = 1{,}62\ \text{MJ}$). 4. Koszt: $0{,}45\ \text{kWh} \cdot 1\ \text{zł/kWh} = 0{,}45\ \text{zł}$ (45 groszy).'
+steps:
+  - label: 'Krok 1 – Zamiana mocy na kilowaty i czasu na godziny'
+    text: 'Zamieniamy moc suszarki z watów na kilowaty (dzielimy przez $1000$):'
+    eq: 'P = \frac{1800}{1000}\ \text{kW} = 1{,}8\ \text{kW}'
+    op: 'Zamieniamy czas z minut na godziny (dzielimy przez $60$)'
+    why: 'Aby otrzymać energię od razu w kilowatogodzinach ($\text{kWh}$), moc $P$ (od ang. *power*) wyrażamy w $\text{kW}$, a czas $t$ (od ang. *time*) w godzinach ($\text{h}$).'
+  - eq: 't = \frac{15}{60}\ \text{h} = 0{,}25\ \text{h}'
+    op: 'Obliczamy energię elektryczną ze wzoru $E = P \cdot t$'
+    why: 'Mnożymy moc w kilowatach przez czas w godzinach, otrzymując wynik bezpośrednio w $\text{kWh}$.'
+  - label: 'Krok 2 – Energia w kilowatogodzinach'
+    eq: 'E = 1{,}8\ \text{kW} \cdot 0{,}25\ \text{h} = 0{,}45\ \text{kWh}'
+    op: 'Przeliczamy kilowatogodziny na megadżule (mnożymy przez $3{,}6$)'
+    why: 'Każda kilowatogodzina odpowiada dokładnie $3{,}6\ \text{MJ}$ ($1000\ \text{W} \cdot 3600\ \text{s}$).'
+  - label: 'Krok 3 – Energia w megadżulach'
+    eq: 'E = 0{,}45 \cdot 3{,}6\ \text{MJ} = 1{,}62\ \text{MJ}'
+    note: 'Sprawdzenie w jednostkach SI: $1800\ \text{W} \cdot 900\ \text{s}$ daje $1\,620\,000\ \text{J}$, czyli również $1{,}62\ \text{MJ}$.'
+    op: 'Obliczamy koszt suszenia przy cenie $1\ \text{zł/kWh}$'
+    why: 'Mnożymy zużycie energii w kilowatogodzinach przez stawkę za jedną kilowatogodzinę.'
+  - label: 'Krok 4 – Koszt zużytej energii'
+    eq: 'K = 0{,}45\ \text{kWh} \cdot 1\ \text{zł/kWh} = 0{,}45\ \text{zł}'
+result: 'Suszarka zużyła $0{,}45\ \text{kWh}$ ($1{,}62\ \text{MJ}$) energii elektrycznej, a koszt tego suszenia wynosi **$0{,}45\ \text{zł}$** ($45$ groszy).'
 ```
 
 ```reveal
 title: 'Zadanie 2: Ile oszczędza wymiana żarówek na LED w ciągu roku?'
 prompt: 'W pokoju tradycyjna żarówka o mocy $60\ \text{W}$ świeci średnio $4\ \text{godziny}$ dziennie przez cały rok ($365\ \text{dni}$). Oblicz, ile pieniędzy zaoszczędzisz w ciągu roku, zastępując ją żarówką LED o mocy $9\ \text{W}$ (przyjmij cenę $1\ \text{zł/kWh}$). Ile wyniesie oszczędność dla całego mieszkania z $10$ takimi lampami?'
 hint: 'Najwygodniej policzyć najpierw różnicę mocy $\Delta P = 60\ \text{W} - 9\ \text{W}$, zamienić ją na kilowaty i pomnożyć przez całkowity roczny czas świecenia.'
-answer: '1. Roczny czas świecenia: $t = 4\ \text{h/dzień} \cdot 365\ \text{dni} = 1460\ \text{h}$. 2. Różnica mocy: $\Delta P = 60\ \text{W} - 9\ \text{W} = 51\ \text{W} = 0{,}051\ \text{kW}$. 3. Zaoszczędzona energia na jednej żarówce: $\Delta E = 0{,}051\ \text{kW} \cdot 1460\ \text{h} = 74{,}46\ \text{kWh}$. 4. Roczna oszczędność to **$74{,}46\ \text{zł}$** na jednej żarówce (czyli zwraca się ona już po kilku tygodniach!), a dla $10$ takich punktów świetlnych aż **$744{,}60\ \text{zł}$** każdego roku.'
+steps:
+  - label: 'Krok 1 – Całkowity roczny czas świecenia'
+    eq: 't = 4\ \text{h/dzień} \cdot 365\ \text{dni} = 1460\ \text{h}'
+    op: 'Obliczamy różnicę mocy $\Delta P$ między żarówką tradycyjną a LED'
+    why: 'Zamiast liczyć osobno koszty obu żarówek, szybciej od razu wyznaczyć moc zaoszczędzoną w każdej godzinie świecenia.'
+  - label: 'Krok 2 – Oszczędność mocy na jednej lampie'
+    eq: '\Delta P = 60\ \text{W} - 9\ \text{W} = 51\ \text{W}'
+    op: 'Zamieniamy różnicę mocy z watów na kilowaty (dzielimy przez $1000$)'
+    why: 'Moc w kilowatach pomnożona przez czas w godzinach da wynik od razu w kilowatogodzinach ($\text{kWh}$).'
+  - eq: '\Delta P = 0{,}051\ \text{kW}'
+    op: 'Obliczamy roczną oszczędność energii ze wzoru $\Delta E = \Delta P \cdot t$'
+    why: 'Iloczyn zaoszczędzonej mocy $\Delta P$ i czasu świecenia $t$ określa ilość energii, której nie pobierzemy z sieci w ciągu roku.'
+  - label: 'Krok 3 – Zaoszczędzona energia i pieniądze w ciągu roku'
+    eq: '\Delta E = 0{,}051\ \text{kW} \cdot 1460\ \text{h} = 74{,}46\ \text{kWh}'
+    op: 'Przeliczamy energię na koszt przy cenie $1\ \text{zł/kWh}$ i mnożymy przez $10$ lamp'
+    why: 'Dla jednej lampy każda kilowatogodzina to $1\ \text{zł}$ (czyli $74{,}46\ \text{zł}$ rocznie), a dla $10$ identycznych punktów świetlnych oszczędność jest dziesięciokrotnie większa.'
+  - eq: 'K_{10} = 10 \cdot 74{,}46\ \text{zł} = 744{,}60\ \text{zł}'
+result: 'Roczna oszczędność na jednej żarówce to **$74{,}46\ \text{zł}$** (zakup LED zwraca się już po kilku tygodniach!), a dla $10$ lamp aż **$744{,}60\ \text{zł}$** każdego roku.'
 ```
 
 ```flashcards
 title: Szybkie powtórzenie wzorów i jednostek
 cards:
   - { front: 'Wzór na moc elektryczną $P$', back: '$P = U \cdot I$ (napięcie razy natężenie prądu; jednostka: wat, $\text{W}$)' }
-  - { front: 'Wzór na energię elektryczną $E$', back: '$E = P \cdot t = U \cdot I \cdot t$ (jednostki: dżul $\text{J}$ lub kilowatogodzina $\text{kWh}$)' }
-  - { front: 'Ile dżuli ma $1\ \text{kWh}$?', back: '$1\ \text{kWh} = 1000\ \text{W} \cdot 3600\ \text{s} = 3\,600\,000\ \text{J} = 3{,}6\ \text{MJ}$' }
+  - { front: 'Wzór na energię elektryczną $E$', back: '$E = P \cdot t$ oraz $E = U \cdot I \cdot t$ (jednostki: dżul $\text{J}$ lub kilowatogodzina $\text{kWh}$)' }
+  - { front: 'Ile dżuli ma $1\ \text{kWh}$?', back: '$1\ \text{kWh} = 3\,600\,000\ \text{J}$, czyli dokładnie $3{,}6\ \text{MJ}$ (ponieważ $1000\ \text{W} \cdot 3600\ \text{s}$)' }
   - { front: 'Dlaczego lodówka o mocy $150\ \text{W}$ nie zużywa $3{,}6\ \text{kWh}$ dziennie?', back: 'Ponieważ ma termostat – jej sprężarka włącza się okresowo tylko wtedy, gdy temperatura w środku lekko wzrośnie.' }
 ```
 
@@ -275,7 +361,7 @@ questions:
       - text: '7 200 000 J (czyli 7,2 MJ)'
         correct: true
       - text: '2000 J'
-        feedback: 'Zapomniano o przeliczeniu godziny na $3600\ \text{s}$: $1\ \text{kWh} = 1000\ \text{W} \cdot 3600\ \text{s} = 3{,}6\ \text{MJ}$.'
+        feedback: 'Pamiętaj, że $1\ \text{h} = 3600\ \text{s}$, więc jedna kilowatogodzina to $3{,}6\ \text{MJ}$, a dwie to $7{,}2\ \text{MJ}$.'
       - text: '72 000 J'
         feedback: 'Sprawdź liczbę zer: $2 \cdot 1000\ \text{W} \cdot 3600\ \text{s} = 7\,200\,000\ \text{J}$.'
   - question: Które zdanie poprawnie odróżnia kilowat (kW) od kilowatogodziny (kWh)?
@@ -301,13 +387,13 @@ questions:
       - text: '60 kWh'
         feedback: 'Minuty trzeba zamienić na godziny ($30\ \text{min} = 0{,}5\ \text{h}$), a waty na kilowaty ($2000\ \text{W} = 2\ \text{kW}$).'
       - text: '4 kWh'
-        feedback: 'Zostało wykonane dzielenie zamiast mnożenia: $E = 2\ \text{kW} \cdot 0{,}5\ \text{h} = 1\ \text{kWh}$.'
+        feedback: 'Zostało wykonane dzielenie zamiast mnożenia – iloczyn $2\ \text{kW} \cdot 0{,}5\ \text{h}$ wynosi dokładnie $1\ \text{kWh}$.'
 ```
 
 ## Podsumowanie
 
 - **Moc elektryczna** określa tempo zamiany energii elektrycznej na inne formy energii i wynosi $P = U \cdot I$ (w watach, $1\ \text{W} = 1\ \text{J/s}$).
-- **Energia elektryczna** zużyta przez odbiornik zależy zarówno od jego mocy, jak i od czasu pracy: $E = P \cdot t = U \cdot I \cdot t$.
-- Na rachunkach za prąd energię podaje się w **kilowatogodzinach**, ponieważ dżul jest zbyt małą jednostką do skali domowej: $1\ \text{kWh} = 1000\ \text{W} \cdot 3600\ \text{s} = 3\,600\,000\ \text{J} = 3{,}6\ \text{MJ}$.
+- **Energia elektryczna** zużyta przez odbiornik zależy zarówno od jego mocy, jak i od czasu pracy: $E = P \cdot t$ (czyli $E = U \cdot I \cdot t$).
+- Na rachunkach za prąd energię podaje się w **kilowatogodzinach**, ponieważ dżul jest zbyt małą jednostką do skali domowej: $1\ \text{kWh} = 3\,600\,000\ \text{J}$ (czyli dokładnie $3{,}6\ \text{MJ}$).
 - Odczytując **tabliczkę znamionową**, pamiętaj, że urządzenia z termostatem (np. lodówka) pracują okresowo, a urządzenia o małej mocy działające bez przerwy (np. router czy tryb *standby*) mogą w skali miesiąca zużyć zaskakująco dużo energii.
 - Największe, oparte na fizyce oszczędności energii w domu przynoszą: rozsądne podgrzewanie wody (czajnik, pralka), oświetlenie LED, właściwe ustawienie lodówki oraz wybór urządzeń o wysokiej klasie energetycznej.
