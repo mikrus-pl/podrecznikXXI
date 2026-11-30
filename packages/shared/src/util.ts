@@ -1,4 +1,4 @@
-import type { Level, RequirementItem, RequirementSection, SchoolId, StageId } from "./schemas.js";
+import type { Level, RequirementItem, RequirementSection, SchoolId, StageId, Textbook } from "./schemas.js";
 
 /** Etap edukacyjny wynikający z klasy. */
 export function stageOf(school: SchoolId, grade: number): StageId {
@@ -47,6 +47,15 @@ export function textbookId(p: {
   if (p.level) parts.push(p.level);
   if (p.variant) parts.push(slugify(p.variant));
   return parts.join("-");
+}
+
+/** Publiczny adres spisu treści, z rozróżnieniem poziomu i wariantu przedmiotu. */
+export function textbookPath(book: Pick<Textbook, "versionId" | "school" | "grade" | "subjectId" | "level" | "variant">): string {
+  const query = new URLSearchParams();
+  if (book.level) query.set("level", book.level);
+  if (book.variant) query.set("variant", book.variant);
+  const path = `/podrecznik/${book.versionId}/${book.school}/${book.grade}/${encodeURIComponent(book.subjectId)}`;
+  return query.size ? `${path}?${query}` : path;
 }
 
 export function slugify(input: string): string {

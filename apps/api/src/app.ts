@@ -5,6 +5,7 @@ import Fastify, { type FastifyServerOptions } from "fastify";
 import { registerApiCache } from "./cache.js";
 import type { ContentStore } from "./content/store.js";
 import { registerRoutes } from "./routes.js";
+import { registerSitemap } from "./sitemap.js";
 
 export interface AppOptions extends FastifyServerOptions {
   dev?: boolean;
@@ -22,5 +23,6 @@ export async function buildApp(getStore: () => ContentStore, opts: AppOptions = 
   await app.register(compress, { threshold: 1024 });
   registerApiCache(app, getStore, codeId);
   registerRoutes(app, getStore);
+  registerSitemap(app, getStore);
   return app;
 }

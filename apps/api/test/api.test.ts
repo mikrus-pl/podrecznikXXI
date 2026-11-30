@@ -93,6 +93,21 @@ describe("generator spisu treści", () => {
 describe("API", () => {
   const appP = buildApp(() => store, { logger: false });
 
+  it("podaje robotom mapę rzeczywistych stron pod publiczną domeną", async () => {
+    const app = await appP;
+    const robots = await app.inject("/robots.txt");
+    expect(robots.statusCode).toBe(200);
+    expect(robots.headers["content-type"]).toContain("text/plain");
+    expect(robots.body).toContain("Sitemap: https://www.podrecznik.online/sitemap.xml");
+
+    const sitemap = await app.inject({ url: "/sitemap.xml", headers: { host: "preview.example" } });
+    expect(sitemap.statusCode).toBe(200);
+    expect(sitemap.headers["content-type"]).toContain("application/xml");
+    expect(sitemap.body).toContain("<loc>https://www.podrecznik.online/podrecznik/pp2025/sp/5/historia</loc>");
+    expect(sitemap.body).toContain("<loc>https://www.podrecznik.online/lekcja/pp2025-sp-5-historia/feudalizm</loc>");
+    expect(sitemap.body).not.toMatch(/preview\.example|rycerze|\/api\//);
+  });
+
   it("GET /api/catalog", async () => {
     const app = await appP;
     const res = await app.inject("/api/catalog");

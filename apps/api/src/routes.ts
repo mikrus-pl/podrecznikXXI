@@ -6,6 +6,7 @@ import {
   SchoolIdSchema,
   StageIdSchema,
   textbookId,
+  textbookPath,
   type CatalogResponse,
   type GlossaryResponse,
   type ImplementationResponse,
@@ -115,13 +116,6 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
    */
   app.get("/api/map", async (): Promise<MapResponse> => {
     const store = getStore();
-    const tocHref = (versionId: string, school: string, grade: number, subjectId: string, level: string | null, variant: string | null) => {
-      const q = new URLSearchParams();
-      if (level) q.set("level", level);
-      if (variant) q.set("variant", variant);
-      const qs = q.toString();
-      return `/podrecznik/${versionId}/${school}/${grade}/${subjectId}${qs ? `?${qs}` : ""}`;
-    };
     const order = new Map(store.subjects.map((x, i) => [x.id, i]));
     const versions = store.versions.map((ver) => {
       const totals = { cells: 0, withLessons: 0, withPlan: 0, sketches: 0, missing: 0, lessonsWithContent: 0, lessonsWithScene: 0, textbooks: 0 };
@@ -138,9 +132,10 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
             for (const o of group) {
               const level = o.level ?? null;
               const variant = o.variant ?? null;
-              const id = textbookId({ versionId: ver.versionId, school: sch.id, grade, subjectId: o.subjectId, level, variant });
+              const book = { versionId: ver.versionId, school: sch.id, grade, subjectId: o.subjectId, level, variant };
+              const id = textbookId(book);
               const tb = store.textbooks.get(id);
-              const href = tocHref(ver.versionId, sch.id, grade, o.subjectId, level, variant);
+              const href = textbookPath(book);
               if (tb && !textbooks.some((t) => t.id === id)) {
                 const lessons = tb.manifest.chapters.flatMap((c) => c.lessons);
                 textbooks.push({

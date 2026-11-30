@@ -43,13 +43,17 @@ function precompress(): Plugin {
   };
 }
 
+const apiProxy = { target: "http://127.0.0.1:4000", changeOrigin: true };
+
 export default defineConfig({
   plugins: [react(), precompress()],
   server: {
     port: Number(process.env.PORT ?? 5273),
     strictPort: true,
     proxy: {
-      "/api": { target: "http://127.0.0.1:4000", changeOrigin: true },
+      "/api": apiProxy,
+      "/robots.txt": apiProxy,
+      "/sitemap.xml": apiProxy,
     },
   },
   build: {
