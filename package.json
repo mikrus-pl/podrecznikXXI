@@ -19,7 +19,8 @@
     "content:import": "tsx scripts/import-knowledge.ts",
     "content:validate": "tsx scripts/validate-content.ts",
     "content:new-textbook": "tsx scripts/new-textbook.ts",
-    "check:bundle": "tsx scripts/check-bundle.ts"
+    "check:bundle": "tsx scripts/check-bundle.ts",
+    "film": "node scripts/film.mjs"
   },
   "engines": {
     "node": ">=22"

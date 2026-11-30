@@ -26,7 +26,13 @@ const withSuspense = (C: LazyExoticComponent<ComponentType>) => (
   </Suspense>
 );
 
+// Film ze sceną otwarcia (do nagrań, `npm run film`) – tylko w trybie deweloperskim; do builda nie trafia.
+const devRoutes = import.meta.env.DEV
+  ? [{ path: "/film", element: withSuspense(lazy(() => import("./hero/HeroFilm").then((m) => ({ default: m.HeroFilmPage })))) }]
+  : [];
+
 export const router = createBrowserRouter([
+  ...devRoutes,
   {
     element: <Layout />,
     children: [

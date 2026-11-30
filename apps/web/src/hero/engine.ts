@@ -191,6 +191,10 @@ export class HeroEngine {
   private dragPitch = 0;
   private dragVel = 0;
   private dragging = false;
+  /** obrót całej sceny wokół osi planety, pochylenie i oddalenie kamery – ustawiane z zewnątrz (film) */
+  private orbitYaw = 0;
+  private orbitPitch = 0;
+  private orbitZoom = 1;
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -318,6 +322,49 @@ export class HeroEngine {
     if (!this.world || this.opts.reducedMotion || this.destroyed || this.introT < 1 || this.act[who] >= 0) return;
     this.poseLayer(who);
     this.act[who] = 0;
+    this.kick();
+  }
+
+  /**
+   * Obrót całej sceny wokół osi planety (rad), dodatkowe pochylenie kamery (rad) i jej oddalenie (1 = zwykły kadr).
+   * Kamera okrąża scenę, a pył w tle zostaje na miejscu – na ekranie obraca się więc sama planeta z postaciami,
+   * książką i rysunkiem. Światło kierunkowe idzie za kamerą, żeby rysunek nie gasł oglądany od tyłu.
+   * Nowe ustawienie widać od następnej klatki.
+   */
+  setOrbit(yaw: number, pitch = 0, zoom = 1) {
+    this.orbitYaw = yaw;
+    this.orbitPitch = pitch;
+    this.orbitZoom = zoom;
+  }
+
+  /**
+   * Jedna klatka o zadanym kroku czasu – do nagrań klatka po klatce. Własna pętla silnika ma wtedy stać
+   * (`setVisible(false)`), a czas przesuwa ten, kto nagrywa: wynik nie zależy od szybkości sprzętu.
+   */
+  step(dt: number) {
+    if (this.destroyed) return;
+    this.update(dt);
+    this.draw();
+  }
+
+  /** Scena od początku: rozsypane gwiazdy i wejście (pierwszy rysunek z listy). */
+  restart() {
+    if (this.opts.reducedMotion || this.destroyed) return;
+    window.clearTimeout(this.idle);
+    this.t = 0;
+    this.introT = 0;
+    this.from = -1;
+    this.to = 0;
+    this.morph = 0;
+    this.morphing = true;
+    this.hold = HOLD;
+    this.pending = null;
+    this.flash = 0;
+    this.act = { kid: -1, robot: -1 };
+    this.dragYaw = 0;
+    this.dragPitch = 0;
+    this.dragVel = 0;
+    this.opts.onForm(0, false);
     this.kick();
   }
 
@@ -571,20 +618,27 @@ export class HeroEngine {
     const world = this.world;
     const ext = world ? VIEW_TOP + this.floor : 2 * (this.opts.frame?.halfH ?? FIGURE_HALF);
     const halfW = world ? VIEW_HALF_W : (this.opts.frame?.halfW ?? FIGURE_HALF);
-    const dist = Math.max((ext * H) / st.h, (2 * halfW * H) / st.w) / (2 * TAN);
+    const dist = (Math.max((ext * H) / st.h, (2 * halfW * H) / st.w) / (2 * TAN)) * this.orbitZoom;
     const target: V3 = world ? [0, (VIEW_TOP - this.floor) / 2, 0] : [0, 0, 0];
-    const yaw = -this.camX * 0.075;
-    const pitch = Math.asin((world ? -0.14 : 0.5) / dist) + this.camY * 0.035;
-    const eye: V3 = [
-      target[0] + dist * Math.sin(yaw) * Math.cos(pitch),
-      target[1] + dist * Math.sin(pitch),
-      target[2] + dist * Math.cos(yaw) * Math.cos(pitch),
-    ];
-    const cam = lookAt(eye, target, [0, 1, 0]);
+    const pitch = Math.asin((world ? -0.14 : 0.5) / dist) + this.camY * 0.035 + this.orbitPitch;
     const aspect = W / H;
     const shiftX = (st.x + st.w / 2 - W / 2) / (W / 2);
     const shiftY = -(st.y + st.h / 2 - H / 2) / (H / 2);
-    const viewProj = lensShift(mul4(perspective(FOV, aspect, 0.2, 400), cam.view), shiftX, shiftY);
+    const lens = perspective(FOV, aspect, 0.2, 400);
+    const view = (yaw: number) => {
+      const eye: V3 = [
+        target[0] + dist * Math.sin(yaw) * Math.cos(pitch),
+        target[1] + dist * Math.sin(pitch),
+        target[2] + dist * Math.cos(yaw) * Math.cos(pitch),
+      ];
+      const cam = lookAt(eye, target, [0, 1, 0]);
+      return { eye, cam, viewProj: lensShift(mul4(lens, cam.view), shiftX, shiftY) };
+    };
+    const sway = -this.camX * 0.075;
+    const orbit = this.orbitYaw;
+    const { eye, cam, viewProj } = view(sway + orbit);
+    // pył zostaje w układzie nieruchomej kamery: gdy scena się obraca, tło stoi
+    const still = orbit ? view(sway) : null;
 
     const hPx = H * this.dpr;
     const uPx = hPx / (2 * TAN);
@@ -599,7 +653,8 @@ export class HeroEngine {
     // gesty postaci po kliknięciu i prostokąty, w które trzeba trafić
     const kidG = this.act.kid >= 0 ? kidGesture(this.act.kid) : null;
     const robotG = this.act.robot >= 0 ? robotGesture(this.act.robot) : null;
-    if (world) {
+    if (orbit) this.hit = null;
+    else if (world) {
       const m = viewProj;
       const toCss = (p: V3): [number, number] => {
         const w = m[3]! * p[0] + m[7]! * p[1] + m[11]! * p[2] + m[15]!;
@@ -668,7 +723,10 @@ export class HeroEngine {
     gl.uniform1f(pu.uFocus!, dist);
     gl.uniform1f(pu.uSize!, size);
     gl.uniform1f(pu.uMinPx!, 1.3);
-    gl.uniform3f(pu.uKey!, -0.42, 0.74, 0.52);
+    // światło kierunkowe trzyma się kamery: przy obrocie sceny rysunek jest oświetlony tak samo jak od frontu
+    const kc = Math.cos(orbit);
+    const ks = Math.sin(orbit);
+    gl.uniform3f(pu.uKey!, -0.42 * kc + 0.52 * ks, 0.74, 0.42 * ks + 0.52 * kc);
     gl.uniform3fv(pu.uWrapSize!, DUST_BOX.size);
     gl.uniform3f(pu.uDrift!, 0.05, 0.012, 0.03);
 
@@ -727,7 +785,15 @@ export class HeroEngine {
 
     const s = this.stageLayers;
     const lit = beamIn * (1 + 0.3 * this.flash);
+    if (still) {
+      gl.uniformMatrix4fv(pu.uViewProj!, false, still.viewProj);
+      gl.uniform3fv(pu.uCam!, still.eye);
+    }
     layer(s.dust, s.dust, { gain: world ? 0.5 : 0.32, aperture: 0.2, wrap: true, sizeMul: 1.15 });
+    if (still) {
+      gl.uniformMatrix4fv(pu.uViewProj!, false, viewProj);
+      gl.uniform3fv(pu.uCam!, eye);
+    }
     if (s.ground) layer(s.ground, s.ground, { gain: 0.5, light: 2.4 * lit, falloff: 0.55 });
     if (s.beam) layer(s.beam, s.beam, { gain: (0.3 + 0.5 * busy) * beamIn, pulse: 0.5 });
     if (s.book) layer(s.book, s.book, { gain: 0.16 + 0.26 * beamIn, intro: stageIn, sizeMul: 0.8 });
@@ -756,8 +822,14 @@ export class HeroEngine {
         spread: 0.3,
       });
     };
-    if (s.kid) actor("kid", s.kid, WORLD.kidX, kidG, 0.66, this.flash * 0.5);
-    if (s.robot) actor("robot", s.robot, WORLD.robotX, robotG, 0.44, 0);
+    // Scena obrócona bokiem: jedna postać staje za drugą. Cząstki tylko dodają światło, więc tylna prześwitywałaby
+    // przez przednią (oczy robota na głowie dziecka) – przygaszamy ją tym mocniej, im bardziej jest zasłonięta.
+    const turn = sway + orbit;
+    const apart = Math.abs(Math.cos(turn)) * (WORLD.robotX - WORLD.kidX);
+    const covered = 0.08 + 0.92 * smooth(0.16, 0.62, apart);
+    const seen = (x: number) => (x * Math.sin(turn) < 0 ? covered : 1);
+    if (s.kid) actor("kid", s.kid, WORLD.kidX, kidG, 0.66 * seen(WORLD.kidX), this.flash * 0.5);
+    if (s.robot) actor("robot", s.robot, WORLD.robotX, robotG, 0.44 * seen(WORLD.robotX), 0);
 
     const drag = mul3(rotX(this.dragPitch), rotY(this.dragYaw));
     const forms = this.forms;

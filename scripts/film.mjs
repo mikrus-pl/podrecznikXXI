@@ -1,0 +1,239 @@
+#!/usr/bin/env node
+/**
+ * Nagrywa scenę otwarcia jako krótki film na media społecznościowe: poziomy 1920×1080 i pionowy 1080×1920.
+ *
+ *   npm run dev                         # w drugim oknie – skrypt nagrywa stronę /film z serwera deweloperskiego
+ *   npm run film                        # oba formaty → filmy/podrecznik-xxi-poziom.mp4 i …-pion.mp4
+ *   npm run film -- pion                # tylko pionowy
+ *   npm run film -- --klatki=3,7.5,14   # zamiast filmu: kadry PNG z podanych sekund (szybki podgląd)
+ *
+ * Opcje: --url=http://localhost:5273  --out=filmy  --crf=15 (mniej = lepsza jakość i większy plik)
+ *        --rysunki=dna,neuron,atom (inne rysunki nad książką niż ustawione w filmie – do prób)
+ *
+ * Jak to działa: Chrome bez okna otwiera /film?nagranie, a skrypt przesuwa film klatka po klatce
+ * (`window.__film.frame()`), robi zrzut każdej klatki i podaje go prosto do ffmpeg. Czas filmu nie zależy więc
+ * od szybkości sprzętu – każda klatka jest policzona dokładnie. Przebieg filmu (czasy, rysunki, obrót) ustawia się
+ * w `apps/web/src/hero/HeroFilm.tsx`.
+ *
+ * Wymaga: Google Chrome (inna ścieżka: zmienna CHROME) i ffmpeg. Chrome pracuje na karcie graficznej; naraz działa
+ * jedna przeglądarka, a po zakończeniu (także po błędzie) skrypt po sobie sprząta.
+ */
+import { execFileSync, spawn } from "node:child_process";
+import { once } from "node:events";
+import { existsSync, mkdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const FORMATS = { poziom: [1920, 1080], pion: [1080, 1920] };
+
+const args = process.argv.slice(2);
+const opt = (name, fallback) => args.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
+const wanted = args.filter((a) => !a.startsWith("--"));
+const unknown = wanted.filter((a) => !(a in FORMATS));
+if (unknown.length) {
+  console.error(`Nieznany format: ${unknown.join(", ")}. Do wyboru: ${Object.keys(FORMATS).join(", ")}.`);
+  process.exit(1);
+}
+const formats = wanted.length ? wanted : Object.keys(FORMATS);
+const base = opt("url", "http://localhost:5273").replace(/\/$/, "");
+const outDir = resolve(opt("out", "filmy"));
+const crf = opt("crf", "15");
+const figures = opt("rysunki", "");
+const stills = opt("klatki", "")
+  .split(",")
+  .map((x) => Number(x.trim().replace(",", ".")))
+  .filter((x) => Number.isFinite(x) && x > 0);
+const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const fail = (text, code = 1) => {
+  console.error(text);
+  process.exit(code);
+};
+
+/* ───────────── zanim ruszymy: serwer, Chrome, ffmpeg ───────────── */
+
+try {
+  const res = await fetch(`${base}/film`);
+  if (!res.ok) throw new Error(String(res.status));
+} catch {
+  fail(`Nie widzę portalu pod ${base}. Uruchom najpierw \`npm run dev\` (albo podaj --url=…).`);
+}
+if (!existsSync(CHROME)) fail(`Nie znalazłem Chrome: ${CHROME}. Podaj ścieżkę w zmiennej CHROME.`);
+if (!stills.length) {
+  try {
+    execFileSync("ffmpeg", ["-version"], { stdio: "ignore" });
+  } catch {
+    fail("Do złożenia filmu potrzebny jest ffmpeg (np. `brew install ffmpeg`).");
+  }
+}
+
+/* ───────────── Chrome bez okna, na karcie graficznej ───────────── */
+
+const profile = join(tmpdir(), "podrecznik-film-chrome");
+const lock = join(tmpdir(), "podrecznik-film.lock");
+// sierota po przerwanym nagraniu (ten sam profil) – najpierw sprzątamy
+try {
+  execFileSync("pkill", ["-9", "-f", `--user-data-dir=${profile}`], { stdio: "ignore" });
+} catch {}
+rmSync(lock, { recursive: true, force: true });
+rmSync(profile, { recursive: true, force: true });
+mkdirSync(lock);
+mkdirSync(outDir, { recursive: true });
+
+const port = 9300 + Math.floor(Math.random() * 400);
+const chrome = spawn(
+  CHROME,
+  [
+    "--headless=new",
+    "--use-angle=metal",
+    "--enable-gpu",
+    "--ignore-gpu-blocklist",
+    "--hide-scrollbars",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--force-color-profile=srgb",
+    `--user-data-dir=${profile}`,
+    `--remote-debugging-port=${port}`,
+    "--window-size=1920,1080",
+    "about:blank",
+  ],
+  { stdio: "ignore" },
+);
+let ffmpeg = null;
+const cleanup = () => {
+  try {
+    chrome.kill("SIGKILL");
+  } catch {}
+  try {
+    ffmpeg?.kill("SIGKILL");
+  } catch {}
+  // Chrome jeszcze przez chwilę dopisuje pliki do profilu – usuwamy z ponowieniem i bez przerywania wyjścia
+  for (const dir of [lock, profile]) {
+    try {
+      rmSync(dir, { recursive: true, force: true, maxRetries: 8, retryDelay: 120 });
+    } catch {}
+  }
+};
+process.on("exit", cleanup);
+process.on("SIGINT", () => process.exit(130));
+process.on("SIGTERM", () => process.exit(143));
+const hard = setTimeout(() => fail("Przekroczony limit czasu nagrania (25 min) – przerywam.", 2), 25 * 60 * 1000);
+
+let target;
+for (let i = 0; i < 80 && !target; i++) {
+  await sleep(150);
+  try {
+    target = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find((t) => t.type === "page");
+  } catch {}
+}
+if (!target) fail("Chrome nie wystartował.", 3);
+
+const ws = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((r) => ws.addEventListener("open", r, { once: true }));
+let seq = 0;
+const pending = new Map();
+ws.addEventListener("message", (e) => {
+  const m = JSON.parse(e.data);
+  if (m.id && pending.has(m.id)) {
+    pending.get(m.id)(m);
+    pending.delete(m.id);
+  }
+});
+const send = (method, params = {}) =>
+  new Promise((done) => {
+    const id = ++seq;
+    pending.set(id, done);
+    ws.send(JSON.stringify({ id, method, params }));
+  });
+/** Wyrażenie JS na stronie; czeka na obietnicę i zwraca wartość. */
+const page = async (expression) => {
+  const r = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
+  if (r.result?.exceptionDetails) throw new Error(`Błąd na stronie: ${JSON.stringify(r.result.exceptionDetails).slice(0, 400)}`);
+  return r.result?.result?.value;
+};
+const shot = async () => Buffer.from((await send("Page.captureScreenshot", { format: "png", optimizeForSpeed: true })).result.data, "base64");
+
+await send("Page.enable");
+
+/* ───────────── nagranie ───────────── */
+
+for (const format of formats) {
+  const [width, height] = FORMATS[format];
+  await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
+  await send("Page.navigate", { url: `${base}/film?nagranie${figures ? `&rysunki=${encodeURIComponent(figures)}` : ""}` });
+  let ready = false;
+  for (let i = 0; i < 300 && !ready; i++) {
+    await sleep(100);
+    ready = await page("Boolean(window.__film && window.__film.ready)").catch(() => false);
+  }
+  if (!ready) fail(`Strona /film nie zgłosiła gotowości (${format}). Czy serwer działa w trybie deweloperskim?`, 4);
+  const { frames, fps, seconds } = await page("({ frames: __film.frames, fps: __film.fps, seconds: __film.seconds })");
+
+  if (stills.length) {
+    // podgląd: przesuwamy film bez zrzutów i zapisujemy tylko wybrane klatki
+    const dir = join(outDir, "klatki");
+    mkdirSync(dir, { recursive: true });
+    let at = 0;
+    for (const s of [...stills].sort((a, b) => a - b)) {
+      const frame = Math.min(frames, Math.max(1, Math.round(s * fps)));
+      if (frame - at > 1) await page(`(async () => { for (let i = 0; i < ${frame - at - 1}; i++) await __film.frame(false); })()`);
+      if (frame > at) await page("__film.frame()");
+      at = frame;
+      const file = join(dir, `${format}-${s.toFixed(2).padStart(5, "0")}s.png`);
+      writeFileSync(file, await shot());
+      console.log("kadr", file);
+    }
+    continue;
+  }
+
+  const file = join(outDir, `podrecznik-xxi-${format}.mp4`);
+  console.log(`${format}: ${width}×${height}, ${seconds} s, ${fps} kl./s (${frames} klatek) → ${file}`);
+  ffmpeg = spawn(
+    "ffmpeg",
+    [
+      "-y", "-loglevel", "error",
+      "-f", "image2pipe", "-framerate", String(fps), "-c:v", "png", "-i", "-",
+      // zrzuty są w sRGB; film ma mieć barwy BT.709 w zakresie telewizyjnym – tak czytają go odtwarzacze i serwisy
+      "-vf", "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p",
+      "-c:v", "libx264", "-preset", "slow", "-crf", crf, "-profile:v", "high", "-level:v", "4.2",
+      "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv",
+      "-movflags", "+faststart", "-an", file,
+    ],
+    { stdio: ["pipe", "inherit", "inherit"] },
+  );
+  const encoder = ffmpeg;
+  let encoderDown = false;
+  encoder.on("exit", () => (encoderDown = true));
+  encoder.stdin.on("error", () => (encoderDown = true));
+
+  const started = Date.now();
+  let previous = null;
+  let repeats = 0;
+  for (let i = 0; i < frames; i++) {
+    if (encoderDown) fail("ffmpeg zakończył pracę przed końcem nagrania.", 5);
+    await page("__film.frame()");
+    let png = await shot();
+    // dwie klatki nigdy nie są identyczne (cząstki migoczą); taki sam zrzut znaczy, że ekran nie zdążył się odświeżyć
+    for (let again = 0; again < 4 && previous && png.equals(previous); again++) {
+      repeats++;
+      await page("new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))");
+      png = await shot();
+    }
+    previous = png;
+    if (!encoder.stdin.write(png)) await once(encoder.stdin, "drain");
+    if ((i + 1) % 120 === 0 || i + 1 === frames) {
+      const perFrame = (Date.now() - started) / (i + 1);
+      console.log(`  ${String(i + 1).padStart(4)}/${frames} klatek · ${perFrame.toFixed(0)} ms/klatkę`);
+    }
+  }
+  encoder.stdin.end();
+  const [code] = await once(encoder, "exit");
+  ffmpeg = null;
+  if (code !== 0) fail(`ffmpeg zakończył się błędem (${code}).`, 5);
+  console.log(`  gotowe: ${(statSync(file).size / 1e6).toFixed(1)} MB${repeats ? ` · powtórzonych zrzutów: ${repeats}` : ""}`);
+}
+
+clearTimeout(hard);
+ws.close();
+process.exit(0);

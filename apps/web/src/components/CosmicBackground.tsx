@@ -8,8 +8,11 @@ import { gauss, mulberry32 } from "../hero/math";
  * Rysowane raz (i ponownie tylko po zmianie szerokości okna), potem nic się nie rusza – zero kosztu w czasie
  * czytania. Układ jest zawsze ten sam (stałe ziarno losowości): to „nasze” niebo, nie szum.
  * W kolumnie treści gwiazdy są przygaszone, żeby nie przeszkadzały w czytaniu; pełną jasność mają na marginesach.
+ *
+ * `even` – jednolita jasność gwiazd w całym kadrze (0…1), bez przygaszania kolumny treści: kadr bez tekstu
+ * (film ze sceną otwarcia).
  */
-export function CosmicBackground({ quiet = false }: { quiet?: boolean }) {
+export function CosmicBackground({ quiet = false, even }: { quiet?: boolean; even?: number }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -25,7 +28,7 @@ export function CosmicBackground({ quiet = false }: { quiet?: boolean }) {
       if (w === lastW && h <= lastH + 4) return;
       lastW = w;
       lastH = Math.max(h, Math.round(h * 1.12));
-      drawSky(canvas, w, lastH);
+      drawSky(canvas, w, lastH, even);
     };
     paint();
     const onResize = () => {
@@ -37,7 +40,7 @@ export function CosmicBackground({ quiet = false }: { quiet?: boolean }) {
       window.clearTimeout(timer);
       window.removeEventListener("resize", onResize);
     };
-  }, []);
+  }, [even]);
 
   return (
     <div className={`cosmos${quiet ? " is-quiet" : ""}`} aria-hidden="true">
@@ -76,8 +79,10 @@ const TINTS: [number, number, number][] = [
   [255, 214, 176],
 ];
 
-function drawSky(canvas: HTMLCanvasElement, w: number, h: number) {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+function drawSky(canvas: HTMLCanvasElement, w: number, h: number, even?: number) {
+  // Kadr filmu zawsze w podwójnej rozdzielczości: nakładające się poświaty pasa zostawiają przy gęstości 1 regularny
+  // wzór co drugi piksel (rozpraszanie gradientów sumuje się), a zmniejszenie obrazu go uśrednia.
+  const dpr = even !== undefined ? 2 : Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.round(w * dpr);
   canvas.height = Math.round(h * dpr);
   canvas.style.width = `${w}px`;
@@ -91,6 +96,7 @@ function drawSky(canvas: HTMLCanvasElement, w: number, h: number) {
   // kolumna treści (do 1240 px na środku): tam gwiazdy przygaszamy
   const colHalf = Math.min(620, w / 2);
   const dim = (x: number) => {
+    if (even !== undefined) return even;
     const t = Math.max(0, Math.min(1, (Math.abs(x - w / 2) - colHalf + 70) / 190));
     return 0.34 + 0.66 * t * t * (3 - 2 * t);
   };

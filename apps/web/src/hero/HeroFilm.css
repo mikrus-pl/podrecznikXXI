@@ -1,0 +1,50 @@
+/* Film ze sceną otwarcia (strona /film, tylko tryb deweloperski): sam kadr, bez paska i treści portalu. */
+
+.film {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.film-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* adres portalu: mały, na dole kadru; w pionie wyżej, nad paskiem z przyciskami i podpisem aplikacji */
+.film-url {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: rgba(236, 241, 252, 0.9);
+  opacity: 0;
+}
+.film[data-format="poziom"] .film-url {
+  bottom: 4.4vh;
+  font-size: 1.5vw;
+}
+.film[data-format="pion"] .film-url {
+  bottom: 21.5vh;
+  font-size: 3.2vw;
+}
+
+.film-off {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+}

@@ -12,6 +12,9 @@ coverage/
 .turbo/
 .eslintcache
 
+# --- nagrania sceny otwarcia (npm run film) ---
+filmy/
+
 # --- środowisko / sekrety ---
 .env
 .env.*

@@ -20,6 +20,7 @@ Scena jest napisana w **czystym WebGL 1, bez three.js** – strona startowa ma z
 | `engine.ts` | pętla, kamera, przemiany, jakość dopasowana do sprzętu, obracanie rysunku |
 | `math.ts` | wektory, macierze, powtarzalny generator liczb losowych |
 | `HomeHero.tsx`, `.css` | komponent strony: tytuł, pole sceny, podpis, przełączniki |
+| `HeroFilm.tsx`, `.css` | ta sama scena jako film do nagrania (strona `/film`, tylko tryb deweloperski) |
 | `ParticleFigure.tsx`, `.css` | rysunek z cząstek do lekcji (ten sam silnik, tryb `figure`) |
 
 ## Jak dodać rysunek
@@ -82,6 +83,34 @@ Ten sam silnik rysuje ilustracje w lekcjach – sam kształt, bez planety i post
 
 Gotowe: `chemia/atom-z-czastek`, `biologia/dna-z-czastek`, `biologia/neuron-z-czastek`, `fizyka/fala-z-czastek`,
 `fizyka/magnes-z-czastek`, `fizyka/galaktyki-z-czastek`, `biologia/krwinki-z-czastek`, `biologia/chromosomy-z-czastek`.
+
+## Film ze sceny otwarcia
+
+Tę samą scenę da się nagrać jako krótki film na media społecznościowe: sama scena na środku kadru, jeden obrót
+całej planety, cztery rysunki (po jednym z każdego przedmiotu), na końcu podskok dziecka i piruet robota, a na dole
+adres portalu.
+
+```bash
+npm run dev                         # film nagrywa się ze strony /film serwera deweloperskiego
+npm run film                        # filmy/podrecznik-xxi-poziom.mp4 (1920×1080) i …-pion.mp4 (1080×1920)
+npm run film -- pion                # tylko jeden format
+npm run film -- --klatki=3,7.5,14   # zamiast filmu kadry PNG z podanych sekund – szybki podgląd po zmianie
+```
+
+- `HeroFilm.tsx` – strona `/film` (tylko tryb deweloperski, do builda nie trafia) i **przebieg filmu** w stałej
+  `FILM`: długość, rysunki, chwile przemian, obrót, gesty. Otwarta w przeglądarce odtwarza film w pętli; kadr
+  dopasowuje się do okna (poziomy albo pionowy). W pionie adres stoi wyżej, bo dół kadru zasłaniają w aplikacjach
+  przyciski i podpis.
+- `scripts/film.mjs` – nagranie. Chrome bez okna otwiera `/film?nagranie`, a skrypt przesuwa film **klatka po klatce**
+  (`window.__film.frame()`), robi zrzut i podaje go do ffmpeg. Czas filmu nie zależy od szybkości sprzętu.
+  Wymaga Chrome i ffmpeg; folder `filmy/` nie jest wersjonowany.
+- W silniku służą do tego trzy metody: `setOrbit(yaw, pitch, zoom)` – obrót całej sceny wokół osi planety
+  (kamera okrąża scenę, pył i niebo stoją, światło kierunkowe idzie za kamerą), `step(dt)` – jedna klatka
+  o zadanym kroku czasu, `restart()` – scena od początku.
+- **Postać za postacią.** Cząstki tylko dodają światło, więc nic niczego nie zasłania. Gdy scena jest obrócona
+  bokiem i jedna postać staje za drugą, silnik przygasza tę tylną – inaczej oczy robota świeciłyby na głowie dziecka.
+- **Rysunki do filmu muszą być zwarte.** Przy obrocie planety rysunek ustawia się też bokiem do widza; długa fala
+  wychodzi wtedy poza pionowy kadr. Stąd w filmie atom, DNA, magnes i ostrosłup.
 
 ## Zasady
 
