@@ -409,6 +409,12 @@ export function TocPage() {
             {plural(withContent, "lekcja gotowa", "lekcje gotowe", "lekcji gotowych")}, {data.requirements.total}{" "}
             {plural(data.requirements.total, "wymaganie", "wymagania", "wymagań")})
           </p>
+          {(tb.withoutLesson ?? []).map((w, i) => (
+            // wymagania celowo bez własnej lekcji – nauczyciel widzi które i dlaczego (nie obniżają pokrycia)
+            <p key={i} className="toc-teacher-note">
+              Bez osobnej lekcji: {w.codes.length} {plural(w.codes.length, "wymaganie", "wymagania", "wymagań")} ({w.codes.join(", ")}). {w.reason}
+            </p>
+          ))}
           <div className="row wrap" style={{ gap: 10 }}>
             <Link to={curriculumHref} className="btn btn-sm">
               Podstawa programowa <span className="arrow">→</span>

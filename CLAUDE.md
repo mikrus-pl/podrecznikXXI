@@ -36,7 +36,11 @@ npm run check:bundle         # po buildzie: sceny SVG i strona startowa nie ład
   pod `<html data-shell="app">`, reszta portalu ma stały ciemny wygląd. Kolory w stylach widżetów bierz z żetonów (`var(--…)`).
 - `apps/web/src/components/subject-icons/` — animowane ikony przedmiotów (`icons/<id-przedmiotu>.tsx` + `.css`, rejestracja
   automatyczna; zasady w `README.md`, przegląd na `/podreczniki/ikony`). Nowy przedmiot z lekcjami = nowa ikona.
-- `apps/web/src/pages/Library.tsx` — wejście ucznia `/podreczniki`: wybór klasy i półka przedmiotów.
+- `apps/web/src/pages/Library.tsx` — wejście ucznia `/podreczniki`: wybór klasy i półka przedmiotów. Klasa dostaje podręczniki
+  do podstawy, która obowiązuje ją w bieżącym roku szkolnym (`lib/library.ts`: `listClasses`, `coverageOf`); tej samej logiki
+  używają mapa na stronie głównej, spis tematów i wyszukiwarka. Nie wybieraj wersji podstawy „po liczbie lekcji”.
+- Ten sam przedmiot i klasa mogą mieć dwa podręczniki: do podstawy obecnej i do nadchodzącej (np. `pp2025-sp-7-fizyka`
+  i `pp2026-sp-7-fizyka`). Poprawka lekcji istniejącej w obu trafia do obu. Opis: `docs/PRZENIESIENIE_LEKCJI_2026-12.md`.
 - Ruch w interfejsie ma być szybki, ale miękki: treść rozwijaj przez `components/Collapse.tsx` (`Collapse`, `Disclosure`)
   zamiast `{open && …}` i `<details>`, a przełączniki segmentowe rób komponentem `components/Segmented.tsx`.
 - `apps/web/src/scenes/<przedmiot>/<nazwa>.scene.tsx` — sceny 3D/SVG (rejestracja automatyczna); zestaw w `scenes/kit/`,

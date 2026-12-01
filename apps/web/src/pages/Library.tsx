@@ -352,7 +352,12 @@ export function LibraryPage() {
                 {info.versions.map((v) => (
                   <button key={v.versionId} aria-pressed={v === active} onClick={() => chooseVersion(v.versionId)}>
                     {versionWord(v)}
-                    {(v.inForce || v.since) && <small> · {v.inForce ? year : `od ${shortYear(v.since!)}`}</small>}
+                    {(v.inForce || v.since) && (
+                      <small>
+                        <span className="lib-version-sep"> · </span>
+                        {v.inForce ? year : `od ${shortYear(v.since!)}`}
+                      </small>
+                    )}
                   </button>
                 ))}
               </Segmented>

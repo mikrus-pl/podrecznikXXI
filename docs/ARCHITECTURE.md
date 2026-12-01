@@ -52,19 +52,19 @@ ImplementationMatrix                ← content/catalog/implementation-matrix.js
 | `GET /api/map` | mapa projektu: każda podstawa × szkoła × klasa × przedmiot ze stanem (lekcje / rozkład / szkic z podstawy / brak danych), liczbą lekcji i lekcji ze sceną (`lessonsWithScene` – treść lekcji zawiera blok ` ```scene `); w `totals` także liczba podręczników |
 | `GET /api/offerings?versionId&school&grade` | przedmioty dostępne w konfiguracji (poziomy, warianty, liczba wymagań) |
 | `GET /api/curricula/:versionId/:school/:subjectId?level&variant` | zestaw wymagań (z rozwiązanym dziedziczeniem) |
-| `GET /api/toc/:versionId/:school/:grade/:subjectId?level&variant` | spis treści: podręcznik opracowany albo szkic z podstawy + indeks wymagań + pokrycie (liczone z planu wszystkich opracowanych podręczników etapu – `gradeCoverage` w `content/toc.ts`) |
+| `GET /api/toc/:versionId/:school/:grade/:subjectId?level&variant` | spis treści: podręcznik opracowany albo szkic z podstawy + indeks wymagań + pokrycie (liczone z planu wszystkich opracowanych podręczników etapu – `gradeCoverage` w `content/toc.ts`: brak przypada klasie, która uczy najbliższej grupy wymagań; kody z `withoutLesson` w `textbook.json` nie są brakiem) |
 | `GET /api/lessons/:textbookId/:lessonId` | lekcja (frontmatter, Markdown, wymagania, poprzednia/następna) |
-| `GET /api/search?q=` | wyszukiwarka: przedmioty, tematy lekcji, wymagania |
+| `GET /api/search?q=` | wyszukiwarka: przedmioty, tematy lekcji, wymagania; wynik-lekcja podaje klasę i podstawę (`curriculum`: obecna / nowa), lekcje z podręczników obowiązujących w bieżącym roku szkolnym idą pierwsze |
 
 ## Portal — trasy
 
 | trasa | widok |
 |---|---|
-| `/` | strona główna: scena otwarcia (`hero/`), próbka lekcji z tezą i wymaganiem podstawy (`components/HomeDemo.tsx`), „Otwórz podręcznik” – przełącznik szkoła podstawowa / liceum i mapa pokrycia (`components/CoverageMap.tsx`), manifest, tabela przedmiotów |
+| `/` | strona główna: scena otwarcia (`hero/`), próbka lekcji z tezą i wymaganiem podstawy (`components/HomeDemo.tsx`), „Otwórz podręcznik” – przełącznik szkoła podstawowa / liceum i mapa pokrycia (`components/CoverageMap.tsx`; każda klasa ze swoją podstawą z bieżącego roku szkolnego), manifest, tabela przedmiotów. Licznik lekcji w otwarciu liczy podręczniki bieżącego roku (`coverageOf`), nie wszystkie – lekcje przeniesione między podstawami liczą się raz |
 | `/nauka?v&s&g&subject&level&variant` | moduł nauczania (sekwencja startowa) — stan w adresie URL |
-| `/podreczniki`, `/podreczniki/:s/:g` | wejście ucznia: wybór klasy, potem półka przedmiotów z animowanymi ikonami, postępem i gotowością materiału; w liceum przełącznik „Podstawa / Rozszerzenie” (`pages/Library.tsx`, `lib/library.ts`) |
+| `/podreczniki`, `/podreczniki/:s/:g?podstawa` | wejście ucznia: wybór klasy, potem półka przedmiotów z animowanymi ikonami, postępem i gotowością materiału; w liceum przełącznik „Podstawa / Rozszerzenie” (`pages/Library.tsx`, `lib/library.ts`). Półka pokazuje podręczniki do podstawy, która obowiązuje klasę w bieżącym roku szkolnym (macierz wdrażania + data); gdy klasa ma lekcje także do innej podstawy, nad półką jest przełącznik „Podstawa programowa: Obecna / Nowa” (`?podstawa=pp2026`) |
 | `/podreczniki/ikony` | strona robocza: przegląd ikon przedmiotów (`?only=`, `?t=` zatrzymuje animacje) |
-| `/podrecznik/:v/:s/:g/:subject?level&variant` | interaktywny spis treści: lista + mapa wiedzy, postęp, gotowość materiału; kody wymagań i pokrycie podstawy w „Widoku nauczyciela” |
+| `/podrecznik/:v/:s/:g/:subject?level&variant` | interaktywny spis treści: lista + mapa wiedzy, postęp, gotowość materiału; kody wymagań i pokrycie podstawy w „Widoku nauczyciela”. Mówi, do której podstawy jest podręcznik (obecna / nowa od roku…), i odsyła do odpowiednika w drugiej |
 | `/lekcja/:textbookId/:lessonId` | lekcja w arkuszach (część po części albo cała), menu boczne z częściami lekcji, oznaczanie ukończenia; wymagania pod „Dla nauczyciela i rodzica” |
 | `/podstawa/:v/:s/:subject?level&variant&code` | przeglądarka podstawy programowej |
 | `/wersje` | kalkulator „która podstawa obowiązuje” + macierz wdrażania + karty wersji |

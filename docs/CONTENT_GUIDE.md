@@ -52,6 +52,9 @@ Szkielet jest **punktem wyjścia**, nie gotowym rozkładem. Zespół przedmiotow
   "updated": "2026-11-27",
   "authors": ["…"],
   "description": "…",
+  "withoutLesson": [                      // opcjonalnie: wymagania celowo bez własnej lekcji (patrz niżej)
+    { "codes": ["kl4-6.I.1", "kl4-6.I.2"], "reason": "Materiał klasy IV dotychczasowej podstawy…" }
+  ],
   "chapters": [
     {
       "id": "ulamki-zwykle", "title": "Ułamki zwykłe", "summary": "…",
@@ -72,6 +75,16 @@ Szkielet jest **punktem wyjścia**, nie gotowym rozkładem. Zespół przedmiotow
 ```
 
 Identyfikatory (`id`) — małe litery, cyfry, myślniki, bez polskich znaków. Nie zmieniaj `id` opublikowanych lekcji (psuje linki i postęp uczniów).
+
+**`withoutLesson`** — wymagania etapu, które w tym cyklu podręczników celowo nie mają własnej lekcji: materiał klasy,
+której cykl nie obejmuje (np. klasa IV dotychczasowej podstawy), albo umiejętności przekrojowe ćwiczone we wszystkich
+lekcjach. Portal pokazuje uczniowi „Materiał klasy: gotowy w X%” – bez tego wpisu takie wymagania wyglądałyby jak brakujące
+lekcje. Wpis w jednym podręczniku działa dla całego cyklu (ten sam etap, przedmiot i zakres); kod grupy obejmuje jej
+podpunkty; `reason` jest obowiązkowy. Nie wpisuj tu wymagań, do których lekcja ma dopiero powstać.
+
+**Dwie podstawy naraz.** Ten sam przedmiot i klasa mogą mieć dwa podręczniki: do podstawy obowiązującej klasę dziś
+i do nadchodzącej (`pp2025-sp-7-fizyka` i `pp2026-sp-7-fizyka`). To osobne podręczniki z własnymi kodami wymagań, wersją
+i dziennikiem zmian. Poprawka treści lekcji, która istnieje w obu, powinna trafić do obu plików.
 
 ## 4. Lekcja: `lessons/<id>.md`
 

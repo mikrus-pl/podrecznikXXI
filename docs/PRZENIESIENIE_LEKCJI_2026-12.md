@@ -168,6 +168,27 @@ Każdy podręcznik ma w `CHANGELOG.md` listę nowych lekcji i wątpliwości mery
 to materiał klasy IV starej podstawy. Obecni uczniowie kl. V–VI przerobili go w kl. IV, a kl. IV uczy się już według nowej
 podstawy (`pp2026-sp-4-matematyka`). W fizyce LO kody `I.x` to umiejętności przekrojowe, realizowane we wszystkich lekcjach.
 
+## Włączenie do portalu (1 grudnia 2026)
+
+Podręczniki obecnej podstawy są na `main` i w nowej ramie portalu:
+
+- **Półka klasy** pokazuje podręczniki do podstawy, która obowiązuje klasę w bieżącym roku szkolnym (2026/27: klasa IV –
+  PP 2026, klasy V–VIII – PP 2025, liceum – PP 2026). Podręczniki do podstawy nadchodzącej włącza przełącznik
+  „Podstawa programowa: Obecna / Nowa” nad półką. Tak samo działają mapa na stronie głównej, spis tematów (mówi, do której
+  podstawy jest podręcznik, i odsyła do odpowiednika) i wyszukiwarka.
+- **Gotowość materiału klasy** („gotowy w X%”) jest liczona z planu podręczników całego etapu. Brakujące wymaganie
+  obciąża klasę, która uczy najbliższej grupy wymagań – dlatego brak zoologii widać w klasie VI, a nie w V.
+- **`withoutLesson`** w `textbook.json` zapisuje wymagania celowo bez własnej lekcji: materiał klasy IV w matematyce
+  (`pp2025-sp-5-matematyka`) i umiejętności przekrojowe w fizyce licealnej (`pp2026-lo-1-fizyka-podstawowy`).
+  Nie obniżają wskaźnika gotowości.
+- W wymaganiach fizyki licealnej (pp2024) przypis o wymaganiach fakultatywnych był wczytany jako wymaganie `II.G1` –
+  usunięty w `knowledge/structured/` i po imporcie.
+- Sześć nowych scen dostało poprawki po przeglądzie na zrzutach (wpisy w dziennikach zmian podręczników).
+
+Wskaźniki po włączeniu: komplet mają wszystkie podręczniki matematyki, fizyka SP kl. VIII i LO kl. 1–3, biologia SP
+kl. V, VII i VIII oraz chemia SP kl. VII. Braki: biologia SP kl. VI – 36%, fizyka SP kl. VII – 81%, chemia SP kl. VIII – 83%,
+biologia LO – 30–59%, chemia LO – 39–57%. To działy opisane niżej.
+
 ## Co jeszcze trzeba dorobić – całe działy (do decyzji)
 
 Tu nie brakuje pojedynczych lekcji, tylko całych działów podstawy. Każdy taki dział to nowy rozdział (albo kilka)
