@@ -99,6 +99,10 @@ npm run film -- --tylko-social      # bez nagrywania: same wersje do serwisów z
 npm run film -- --petla             # wersja zapętlona: …-poziom-petla.mp4 i …-pion-petla.mp4 (opis niżej)
 ```
 
+Jest też dłuższy **film o projekcie** (`npm run film -- --promo`): ta scena na otwarcie i zakończenie, a między
+nimi mapa gotowych podręczników i dwie lekcje z prawdziwymi panelami w ruchu. Ma własny folder i opis:
+`../film/README.md`.
+
 Każdy format powstaje w dwóch plikach: `podrecznik-xxi-<format>.mp4` to pełna jakość (60 kl./s, ok. 30 Mb/s, bez
 dźwięku – do montażu i archiwum), a `…-social.mp4` to wersja do wrzucenia na Facebooka, X i LinkedIna (30 kl./s,
 ok. 8 Mb/s, czyli kilkanaście MB, z cichą ścieżką dźwięku). Pełna jakość bywa dla serwisów za ciężka: LinkedIn
@@ -114,6 +118,8 @@ przyjmuje strumień do 25–30 Mb/s, a Facebook zaleca 30 kl./s.
 - W silniku służą do tego trzy metody: `setOrbit(yaw, pitch, zoom)` – obrót całej sceny wokół osi planety
   (kamera okrąża scenę, pył i niebo stoją, światło kierunkowe idzie za kamerą), `step(dt)` – jedna klatka
   o zadanym kroku czasu (`step(dt, false)` liczy stan bez rysowania), `restart()` – scena od początku.
+  Opcja `quality: 1` narzuca pełną liczbę cząstek bez względu na rozmiar okna – potrzebuje jej film o projekcie,
+  którego kadr jest mały w pikselach CSS (silnik wziąłby go za telefon).
 - **Adres na dole** ma wyglądać jak część sceny, a nie naklejka: krój i barwy znaku marki (nazwa biała, końcówka
   w limonce, przedrostek przygaszony), litery lekko jaśniejsze u góry, miękka poświata jak cząstki. Przy wejściu
   napis łapie ostrość, a gdy rysunek się domyka i scena rozbłyska, jaśnieje też poświata napisu (`flashLevel`

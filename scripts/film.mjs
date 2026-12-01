@@ -8,6 +8,7 @@
  *   npm run film -- --klatki=3,7.5,14   # zamiast filmu: kadry PNG z podanych sekund (szybki podgląd)
  *   npm run film -- --tylko-social      # bez nagrywania: same wersje do serwisów z gotowych plików
  *   npm run film -- --petla             # wersja zapętlona → filmy/podrecznik-xxi-poziom-petla.mp4 i …-pion-petla.mp4
+ *   npm run film -- --promo             # film o projekcie → filmy/podrecznik-xxi-promo-poziom.mp4 i …-promo-pion.mp4
  *
  * Każdy format powstaje w dwóch plikach:
  *   podrecznik-xxi-<format>.mp4         – pełna jakość (60 kl./s, bez dźwięku): do montażu i archiwum
@@ -20,13 +21,18 @@
  * jedną klatkę (pierwszą następnego obiegu) i porównuje ją z pierwszą klatką filmu. Opcje `--klatki`
  * i `--tylko-social` działają z `--petla` tak samo; kadr z sekundy dłuższej niż pętla pochodzi z następnego obiegu.
  *
+ * Film o projekcie (`--promo`, pliki z `-promo-` w nazwie) to osobna strona, `/film/promo`: scena otwarcia, mapa
+ * gotowych podręczników, dwie lekcje z prawdziwymi panelami w ruchu i adres. Nagrywa się tak samo, klatka po klatce;
+ * różni się tylko kadrem (`PROMO_VIEW`). Opis: `apps/web/src/film/README.md`. Opcje `--klatki` i `--tylko-social`
+ * działają z `--promo` tak samo.
+ *
  * Opcje: --url=http://localhost:5273  --out=filmy  --crf=15 (mniej = lepsza jakość i większy plik)
  *        --rysunki=dna,neuron,atom (inne rysunki nad książką niż ustawione w filmie – do prób)
  *
  * Jak to działa: Chrome bez okna otwiera /film?nagranie, a skrypt przesuwa film klatka po klatce
  * (`window.__film.frame()`), robi zrzut każdej klatki i podaje go prosto do ffmpeg. Czas filmu nie zależy więc
  * od szybkości sprzętu – każda klatka jest policzona dokładnie. Przebieg filmu (czasy, rysunki, obrót) ustawia się
- * w `apps/web/src/hero/HeroFilm.tsx`.
+ * w `apps/web/src/hero/HeroFilm.tsx`, a filmu o projekcie – w `apps/web/src/film/PromoFilm.tsx`.
  *
  * Wymaga: Google Chrome (inna ścieżka: zmienna CHROME) i ffmpeg. Chrome pracuje na karcie graficznej; naraz działa
  * jedna przeglądarka, a po zakończeniu (także po błędzie) skrypt po sobie sprząta.
@@ -38,6 +44,12 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 const FORMATS = { poziom: [1920, 1080], pion: [1080, 1920] };
+/**
+ * Film o projekcie pokazuje prawdziwe panele lekcji, a te mają swoje rozmiary w pikselach CSS. Dlatego jego kadr
+ * jest mniejszy (szerokość, wysokość), a zagęszczony (trzecia liczba) – jak ekran laptopa i telefonu. Na filmie
+ * wychodzi z tego to samo 1920×1080 i 1080×1920, tylko panele są duże i czytelne.
+ */
+const PROMO_VIEW = { poziom: [1280, 720, 1.5], pion: [540, 960, 2] };
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => args.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
@@ -49,8 +61,15 @@ if (unknown.length) {
 }
 const formats = wanted.length ? wanted : Object.keys(FORMATS);
 const looped = args.includes("--petla");
-/** Nazwa pliku bez rozszerzenia: podrecznik-xxi-poziom, podrecznik-xxi-pion-petla… */
-const nameOf = (format) => `podrecznik-xxi-${format}${looped ? "-petla" : ""}`;
+const promo = args.includes("--promo");
+if (promo && looped) {
+  console.error("Film o projekcie nie ma wersji zapętlonej – wybierz --promo albo --petla.");
+  process.exit(1);
+}
+/** Nazwa pliku bez rozszerzenia: podrecznik-xxi-poziom, podrecznik-xxi-pion-petla, podrecznik-xxi-promo-poziom… */
+const nameOf = (format) => `podrecznik-xxi-${promo ? "promo-" : ""}${format}${looped ? "-petla" : ""}`;
+/** Strona, którą nagrywamy. */
+const pagePath = promo ? "/film/promo?nagranie" : `/film?nagranie${looped ? "&petla" : ""}`;
 const base = opt("url", "http://localhost:5273").replace(/\/$/, "");
 const outDir = resolve(opt("out", "filmy"));
 const crf = opt("crf", "15");
@@ -129,7 +148,7 @@ if (args.includes("--tylko-social")) {
   needFfmpeg();
   for (const format of formats) {
     const master = join(outDir, `${nameOf(format)}.mp4`);
-    if (!existsSync(master)) fail(`Nie ma pliku ${master} – najpierw nagraj film: npm run film -- ${format}${looped ? " --petla" : ""}`);
+    if (!existsSync(master)) fail(`Nie ma pliku ${master} – najpierw nagraj film: npm run film -- ${format}${looped ? " --petla" : ""}${promo ? " --promo" : ""}`);
     console.log(`${format}:`);
     social(master);
   }
@@ -197,7 +216,9 @@ const cleanup = () => {
 process.on("exit", cleanup);
 process.on("SIGINT", () => process.exit(130));
 process.on("SIGTERM", () => process.exit(143));
-const hard = setTimeout(() => fail("Przekroczony limit czasu nagrania (25 min) – przerywam.", 2), 25 * 60 * 1000);
+// film o projekcie jest dłuższy i liczy sceny 3D – dostaje więcej czasu
+const limit = promo ? 60 : 25;
+const hard = setTimeout(() => fail(`Przekroczony limit czasu nagrania (${limit} min) – przerywam.`, 2), limit * 60 * 1000);
 
 let target;
 for (let i = 0; i < 80 && !target; i++) {
@@ -239,14 +260,19 @@ await send("Page.enable");
 
 for (const format of formats) {
   const [width, height] = FORMATS[format];
-  await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
-  await send("Page.navigate", { url: `${base}/film?nagranie${looped ? "&petla" : ""}${figures ? `&rysunki=${encodeURIComponent(figures)}` : ""}` });
+  const [viewW, viewH, density] = promo ? PROMO_VIEW[format] : [width, height, 1];
+  await send("Emulation.setDeviceMetricsOverride", { width: viewW, height: viewH, deviceScaleFactor: density, mobile: false });
+  await send("Page.navigate", { url: `${base}${pagePath}${figures ? `&rysunki=${encodeURIComponent(figures)}` : ""}` });
   let ready = false;
-  for (let i = 0; i < 300 && !ready; i++) {
+  // film o projekcie wczytuje dwie sceny lekcji i je rozgrzewa – czekamy na niego dłużej
+  for (let i = 0; i < (promo ? 900 : 300) && !ready; i++) {
     await sleep(100);
     ready = await page("Boolean(window.__film && window.__film.ready)").catch(() => false);
   }
-  if (!ready) fail(`Strona /film nie zgłosiła gotowości (${format}). Czy serwer działa w trybie deweloperskim?`, 4);
+  if (!ready) {
+    const why = await page("document.querySelector('.film-off')?.textContent ?? ''").catch(() => "");
+    fail(`Strona filmu nie zgłosiła gotowości (${format}). ${why || "Czy serwer działa w trybie deweloperskim?"}`, 4);
+  }
   const { frames, fps, seconds } = await page("({ frames: __film.frames, fps: __film.fps, seconds: __film.seconds })");
 
   if (stills.length) {
@@ -260,7 +286,7 @@ for (const format of formats) {
       if (frame - at > 1) await page(`(async () => { for (let i = 0; i < ${frame - at - 1}; i++) await __film.frame(false); })()`);
       if (frame > at) await page("__film.frame()");
       at = frame;
-      const file = join(dir, `${looped ? "petla-" : ""}${format}-${s.toFixed(2).padStart(5, "0")}s.png`);
+      const file = join(dir, `${looped ? "petla-" : ""}${promo ? "promo-" : ""}${format}-${s.toFixed(2).padStart(5, "0")}s.png`);
       writeFileSync(file, await shot());
       console.log("kadr", file);
     }
@@ -268,7 +294,7 @@ for (const format of formats) {
   }
 
   const file = join(outDir, `${nameOf(format)}.mp4`);
-  console.log(`${format}${looped ? ", pętla" : ""}: ${width}×${height}, ${seconds} s, ${fps} kl./s (${frames} klatek) → ${file}`);
+  console.log(`${format}${looped ? ", pętla" : ""}${promo ? ", film o projekcie" : ""}: ${width}×${height}, ${seconds} s, ${fps} kl./s (${frames} klatek) → ${file}`);
   ffmpeg = spawn(
     "ffmpeg",
     [
@@ -294,7 +320,8 @@ for (const format of formats) {
   const nextFrame = async () => {
     await page("__film.frame()");
     let png = await shot();
-    // dwie klatki nigdy nie są identyczne (cząstki migoczą); taki sam zrzut znaczy, że ekran nie zdążył się odświeżyć
+    // dwie klatki nigdy nie są identyczne (cząstki migoczą, a film o projekcie ma w rogu znacznik klatki);
+    // taki sam zrzut znaczy, że ekran nie zdążył się odświeżyć
     for (let again = 0; again < 4 && previous && png.equals(previous); again++) {
       repeats++;
       await page("new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))");

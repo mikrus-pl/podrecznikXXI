@@ -102,6 +102,7 @@ docs/           ARCHITECTURE.md, CONTENT_GUIDE.md, ROADMAP.md, FEEDBACK.md, dzie
 | `npm run content:new-textbook -- pp2026 sp 4 matematyka` | zakłada podręcznik ze szkieletem z podstawy |
 | `npm run typecheck` / `npm test` / `npm run build` | jakość i build |
 | `npm run film` | nagrywa scenę otwarcia jako film (poziomy 1920×1080 i pionowy 1080×1920) do `filmy/` – pełna jakość i lżejsza wersja `-social` do serwisów; z `-- --petla` wersja zapętlona, bez początku i końca; opis: `apps/web/src/hero/README.md` |
+| `npm run film -- --promo` | nagrywa krótki film o projekcie: scena otwarcia, mapa gotowych podręczników, dwie lekcje z prawdziwymi panelami w ruchu i adres; opis: `apps/web/src/film/README.md` |
 
 ## Wersjonowanie
 

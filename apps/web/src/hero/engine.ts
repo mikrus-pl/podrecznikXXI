@@ -56,6 +56,11 @@ export interface HeroEngineOptions {
    * powtarzać co okres ten, kto steruje sceną (`HeroFilm.tsx`).
    */
   loopSeconds?: number;
+  /**
+   * Jakość narzucona z zewnątrz (1 = pełna liczba cząstek), zamiast dobieranej do okna i sprzętu. Potrzebna filmowi:
+   * jego kadr bywa mały w pikselach CSS, a gęsty w pikselach ekranu – silnik wziąłby go za telefon i narysował połowę.
+   */
+  quality?: number;
 }
 
 const FOV = (28 * Math.PI) / 180;
@@ -225,7 +230,7 @@ export class HeroEngine {
     const coarse = window.matchMedia("(pointer: coarse)").matches;
     const small = Math.min(window.innerWidth, window.innerHeight) < 700;
     const weak = (navigator.hardwareConcurrency ?? 8) <= 4;
-    this.quality = coarse || small ? 0.5 : weak ? 0.65 : 1;
+    this.quality = opts.quality ?? (coarse || small ? 0.5 : weak ? 0.65 : 1);
     this.built = this.quality;
     const count = (k: keyof typeof COUNTS) => this.count(k);
     this.dprCap = this.quality < 1 ? 1.75 : 2;

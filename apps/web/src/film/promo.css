@@ -1,0 +1,710 @@
+/*
+ * Film o projekcie (strona /film/promo, tylko tryb deweloperski). Kadr ma stały rozmiar w pikselach CSS:
+ * poziomy 1280×720 albo pionowy 540×960 – nagranie zagęszcza go do 1920×1080 i 1080×1920.
+ *
+ * Nic tu nie animuje się samo. Każda część filmu dostaje co klatkę dwie liczby: `--o` (widoczność 0…1) i `--t`
+ * (sekundy od jej początku), a elementy z atrybutem `data-in` wchodzą, gdy `--t` minie ich `--at`. Dzięki temu
+ * klatka zależy tylko od czasu filmu i nagranie wychodzi zawsze takie samo.
+ */
+
+.promo-part {
+  --o: 0;
+  --t: -9;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: var(--o);
+  pointer-events: none;
+}
+.promo [data-in] {
+  --u: clamp(0, calc((var(--t) - var(--at, 0)) / var(--dur, 0.55)), 1);
+  --e: calc(var(--u) * var(--u) * (3 - 2 * var(--u)));
+  opacity: var(--e);
+  translate: 0 calc((1 - var(--e)) * var(--rise, 10px));
+}
+.promo-eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+/* ───── 1. otwarcie: zdanie pod sceną ───── */
+
+.promo-idea {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  padding: 0 6vw;
+  text-align: center;
+  text-wrap: balance;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  /* zdanie leży na ciemnej stronie planety, ale tuż obok świecą cząstki – ciemna otoczka trzyma kontrast */
+  text-shadow:
+    0 0 0.5em rgba(5, 6, 13, 0.95),
+    0 0 1.4em rgba(5, 6, 13, 0.85);
+}
+.promo[data-format="poziom"] .promo-idea {
+  bottom: 5.6vh;
+  font-size: 2.55vw;
+}
+.promo[data-format="pion"] .promo-idea {
+  bottom: 19.2vh;
+  font-size: 5.3vw;
+}
+
+/* ───── 2. mapa: co już jest ───── */
+
+.promo-map {
+  display: flex;
+  flex-direction: column;
+}
+.promo-map-head {
+  display: grid;
+  gap: 8px;
+}
+.promo-map h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: var(--text);
+}
+.promo-map h2 i {
+  font-style: normal;
+  color: var(--dim);
+}
+.promo-count {
+  display: inline-block;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--lime);
+}
+.promo-map-sub {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.promo-boards {
+  display: grid;
+  align-items: start;
+}
+.promo-map-foot {
+  margin: 0;
+  letter-spacing: 0.02em;
+  color: var(--dim);
+}
+.promo-board {
+  --rise: 14px;
+  display: grid;
+  gap: var(--gap);
+  border-radius: 20px;
+  border: 1px solid transparent;
+  background: var(--panel-bg);
+  box-shadow: var(--panel-shadow);
+}
+.promo-board-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.promo-board-head strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.promo-board-head span {
+  color: var(--dim);
+  white-space: nowrap;
+}
+.promo-grid-head {
+  display: grid;
+  grid-template-columns: var(--w-name) repeat(var(--n), minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: end;
+}
+.promo-board--lo .promo-grid-head {
+  grid-template-columns: var(--w-name) var(--w-level) repeat(var(--n), minmax(0, 1fr));
+}
+.promo-board--lo .promo-grid-head > span:first-child {
+  grid-column: span 2;
+}
+.promo-grid-corner {
+  align-self: end;
+  justify-self: end;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+}
+.promo-grade {
+  display: grid;
+  justify-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.promo-grade small {
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+}
+.promo-row {
+  display: grid;
+  grid-template-columns: var(--w-name) minmax(0, 1fr);
+  gap: var(--gap);
+  padding-top: var(--gap);
+  border-top: 1px solid var(--border);
+}
+.promo-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.promo-name strong {
+  font-weight: 650;
+}
+.promo-sym {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--el);
+  background: color-mix(in srgb, var(--el) 12%, #10121c);
+  border: 1px solid color-mix(in srgb, var(--el) 42%, transparent);
+}
+.promo-lines {
+  display: grid;
+  gap: var(--gap);
+}
+.promo-line {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: var(--gap);
+}
+.promo-board--lo .promo-line {
+  grid-template-columns: var(--w-level) repeat(var(--n), minmax(0, 1fr));
+}
+.promo-level {
+  align-self: center;
+  color: var(--muted);
+}
+.promo-cell {
+  --rise: 6px;
+  --dur: 0.4;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  text-align: center;
+}
+.promo-cell.is-ready {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--el) 17%, #151726), color-mix(in srgb, var(--el) 7%, #0d0f18));
+  border-color: color-mix(in srgb, var(--el) 40%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.promo-cell.is-ready strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.promo-cell.is-ready small {
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+.promo-cell.is-plan {
+  border: 1px dashed rgba(255, 255, 255, 0.17);
+}
+/*
+ * Pod koniec mapa wskazuje dwie lekcje, do których film zaraz zajrzy: ich pola dostają obwódkę (`--pick-at` –
+ * kiedy), a pozostałe przygasają. Dzięki temu mapa nie stoi nieruchomo, a widz wie, skąd są obie lekcje.
+ */
+.promo-map {
+  --dim: clamp(0, calc((var(--t) - 4.1) / 0.6), 1);
+}
+.promo-cell.is-ready:not([data-pick]) {
+  opacity: calc(var(--e) * (1 - 0.5 * var(--dim)));
+}
+.promo-cell[data-pick] {
+  --p: clamp(0, calc((var(--t) - var(--pick-at)) / 0.4), 1);
+  outline: calc(var(--p) * 2px) solid var(--lime);
+  outline-offset: 2px;
+}
+.promo-cell.is-none::after {
+  content: "";
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.promo[data-format="poziom"] .promo-map {
+  --gap: 9px;
+  --w-name: 168px;
+  --w-level: 96px;
+  padding: 50px 56px 0;
+  gap: 26px;
+}
+.promo[data-format="poziom"] .promo-map h2 {
+  font-size: 42px;
+}
+.promo[data-format="poziom"] .promo-map-sub {
+  font-size: 18px;
+}
+.promo[data-format="poziom"] .promo-boards {
+  grid-template-columns: 5fr 4.9fr;
+  gap: 22px;
+}
+.promo[data-format="poziom"] .promo-board {
+  padding: 18px 20px 20px;
+}
+.promo[data-format="poziom"] .promo-board-head strong {
+  font-size: 20px;
+}
+.promo[data-format="poziom"] .promo-board-head span {
+  font-size: 11.5px;
+}
+.promo[data-format="poziom"] .promo-grade {
+  font-size: 18px;
+}
+.promo[data-format="poziom"] .promo-grade small {
+  font-size: 10.5px;
+}
+/* w poziomie każda kolumna ma własny napis „klasa”; w wąskim kadrze pionowym wystarcza jeden, przed numerami */
+.promo[data-format="poziom"] .promo-grid-corner {
+  visibility: hidden;
+}
+.promo[data-format="poziom"] .promo-name strong {
+  font-size: 16px;
+}
+.promo[data-format="poziom"] .promo-sym {
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+}
+.promo[data-format="poziom"] .promo-level {
+  font-size: 11.5px;
+}
+.promo[data-format="poziom"] .promo-cell {
+  min-height: 52px;
+}
+/* liceum ma o jeden wiersz więcej (dwa zakresy matematyki) – pola szkoły podstawowej są wyższe, tablice równe */
+.promo[data-format="poziom"] .promo-board--sp .promo-cell {
+  min-height: 67px;
+}
+.promo[data-format="poziom"] .promo-map-foot {
+  font-size: 11.5px;
+}
+.promo[data-format="pion"] .promo-map-foot {
+  font-size: 9.5px;
+}
+.promo[data-format="poziom"] .promo-cell.is-ready strong {
+  font-size: 19px;
+}
+.promo[data-format="poziom"] .promo-cell.is-ready small {
+  font-size: 10px;
+}
+
+.promo[data-format="pion"] .promo-map {
+  --gap: 5px;
+  --w-name: 122px;
+  --w-level: 76px;
+  padding: 146px 20px 0;
+  gap: 12px;
+}
+.promo[data-format="pion"] .promo-map-head {
+  gap: 6px;
+}
+.promo[data-format="pion"] .promo-map h2 {
+  font-size: 25px;
+}
+.promo[data-format="pion"] .promo-map-sub {
+  font-size: 14.5px;
+}
+/* przedmioty widać w wierszach tabeli – w wąskim kadrze nie powtarzamy ich w zdaniu */
+.promo[data-format="pion"] .promo-map-subjects {
+  display: none;
+}
+.promo[data-format="pion"] .promo-boards {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.promo[data-format="pion"] .promo-board {
+  padding: 10px 12px 11px;
+  border-radius: 16px;
+}
+.promo[data-format="pion"] .promo-board-head strong {
+  font-size: 15.5px;
+}
+.promo[data-format="pion"] .promo-board-head span {
+  font-size: 10px;
+}
+.promo[data-format="pion"] .promo-grid-corner {
+  padding-right: 6px;
+  font-size: 9.5px;
+}
+.promo[data-format="pion"] .promo-grade {
+  font-size: 13.5px;
+}
+.promo[data-format="pion"] .promo-grade small {
+  display: none;
+}
+.promo[data-format="pion"] .promo-name {
+  gap: 8px;
+}
+.promo[data-format="pion"] .promo-name strong {
+  font-size: 13.5px;
+}
+.promo[data-format="pion"] .promo-sym {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  font-size: 10px;
+}
+.promo[data-format="pion"] .promo-level {
+  font-size: 10px;
+}
+.promo[data-format="pion"] .promo-cell {
+  min-height: 31px;
+  border-radius: 9px;
+}
+.promo[data-format="pion"] .promo-cell.is-ready strong {
+  font-size: 14px;
+}
+.promo[data-format="pion"] .promo-cell.is-ready small {
+  display: none;
+}
+
+/* ───── 3. wymaganie z podstawy ───── */
+
+.promo-need {
+  display: grid;
+  place-items: center;
+}
+.promo-need-card {
+  display: grid;
+  justify-items: start;
+}
+.promo-need-label {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.promo-need blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.26;
+  letter-spacing: -0.012em;
+  color: var(--text);
+  text-wrap: pretty;
+}
+.promo-need blockquote {
+  color: #a9a7bf;
+}
+.promo-need mark {
+  background: none;
+  color: var(--text);
+}
+.promo-need-src {
+  margin: 0;
+  color: var(--dim);
+}
+.promo-need-next {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  border-top: 1px solid var(--border);
+  width: 100%;
+}
+.promo-need-next span {
+  color: var(--muted);
+}
+.promo-need-next strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--lime);
+}
+.promo[data-format="poziom"] .promo-need-card {
+  width: 900px;
+  gap: 14px;
+}
+.promo[data-format="poziom"] .promo-need-label {
+  font-size: 19px;
+}
+.promo[data-format="poziom"] .promo-need blockquote {
+  font-size: 40px;
+}
+.promo[data-format="poziom"] .promo-need-src {
+  font-size: 12.5px;
+}
+.promo[data-format="poziom"] .promo-need-next {
+  margin-top: 16px;
+  padding-top: 20px;
+}
+.promo[data-format="poziom"] .promo-need-next span {
+  font-size: 16px;
+}
+.promo[data-format="poziom"] .promo-need-next strong {
+  font-size: 26px;
+}
+.promo[data-format="pion"] .promo-need-card {
+  width: 468px;
+  gap: 12px;
+}
+.promo[data-format="pion"] .promo-need-label {
+  font-size: 16px;
+}
+.promo[data-format="pion"] .promo-need blockquote {
+  font-size: 28px;
+}
+.promo[data-format="pion"] .promo-need-src {
+  font-size: 11px;
+}
+.promo[data-format="pion"] .promo-need-next {
+  margin-top: 12px;
+  padding-top: 16px;
+}
+.promo[data-format="pion"] .promo-need-next span {
+  font-size: 14px;
+}
+.promo[data-format="pion"] .promo-need-next strong {
+  font-size: 21px;
+}
+
+/* ───── 4. lekcja: prawdziwy panel sceny ───── */
+
+.promo-lesson-head {
+  position: absolute;
+  display: grid;
+  gap: 6px;
+}
+/* przy lekcji napis nad tytułem ma barwę przedmiotu – tę samą na karcie wymagania i nad panelem */
+.promo-need .promo-eyebrow,
+.promo-lesson-head .promo-eyebrow {
+  color: var(--el);
+}
+.promo-lesson-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text);
+}
+.promo-lesson-body {
+  position: absolute;
+}
+.promo .promo-lesson-body .widget.scene-widget {
+  margin: 0;
+}
+/* w filmie nikt nie włączy pełnego ekranu – przycisk tylko zabierałby miejsce */
+.promo .scene-fs {
+  display: none;
+}
+/* sam model z kontrolkami: pole opisu byłoby w tym kadrze puste */
+.promo .promo-lesson.is-bare .scene-panel {
+  display: none;
+}
+.promo[data-format="poziom"] .promo-lesson-head {
+  left: 44px;
+  top: 26px;
+}
+.promo[data-format="poziom"] .promo-lesson-head h2 {
+  font-size: 27px;
+}
+.promo[data-format="poziom"] .promo-lesson-body {
+  left: 40px;
+  right: 40px;
+  top: 96px;
+}
+.promo[data-format="pion"] .promo-lesson-head {
+  left: 22px;
+  right: 22px;
+  top: 146px;
+}
+.promo[data-format="pion"] .promo-lesson-head h2 {
+  font-size: 22px;
+}
+.promo[data-format="pion"] .promo-lesson-body {
+  left: 12px;
+  right: 12px;
+  top: 212px;
+}
+
+/* ───── 5. zakończenie: znak, adres, jedno zdanie ───── */
+
+.promo-brand {
+  margin: 0;
+  display: flex;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.92;
+}
+.promo-brand span:first-child {
+  letter-spacing: -0.045em;
+  color: var(--text);
+}
+.promo-brand span:last-child {
+  letter-spacing: -0.055em;
+  color: var(--lime);
+}
+.promo-open {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+}
+.promo .promo-sign .film-url {
+  position: static;
+  bottom: auto;
+}
+.promo[data-format="poziom"] .promo-sign {
+  position: absolute;
+  left: 6.4vw;
+  top: 50%;
+  translate: 0 -54%;
+  display: grid;
+  justify-items: start;
+}
+.promo[data-format="poziom"] .promo-brand {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.promo[data-format="poziom"] .promo-brand span:first-child {
+  font-size: 5.5vw;
+}
+.promo[data-format="poziom"] .promo-brand span:last-child {
+  font-size: 6.5vw;
+}
+.promo[data-format="poziom"] .promo-sign .film-url {
+  margin-top: 4.6vh;
+  padding-left: 0;
+  text-align: left;
+  font-size: 2.2vw;
+}
+.promo[data-format="poziom"] .promo-open {
+  margin-top: 1.6vh;
+  font-size: 1.9vw;
+}
+.promo[data-format="pion"] .promo-sign {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 15.4vh;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.promo[data-format="pion"] .promo-brand {
+  align-items: baseline;
+  gap: 0.22em;
+}
+.promo[data-format="pion"] .promo-brand span:first-child {
+  font-size: 7.4vw;
+}
+.promo[data-format="pion"] .promo-brand span:last-child {
+  font-size: 8.4vw;
+}
+.promo[data-format="pion"] .promo-sign .film-url {
+  margin-top: 1.5vh;
+  font-size: 4.3vw;
+}
+.promo[data-format="pion"] .promo-open {
+  margin-top: 0.9vh;
+  font-size: 3.7vw;
+}
+
+/* ───── wskaźnik: kursor w kadrze poziomym, ślad palca w pionowym ───── */
+
+.promo-pointer {
+  --shown: 0;
+  --press: 0;
+  --ring: 0;
+  --ring-on: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 30;
+  opacity: var(--shown);
+  pointer-events: none;
+}
+.promo-pointer-arrow {
+  position: absolute;
+  left: -4.9px;
+  top: -2.7px;
+  /* portal ogranicza rysunki do szerokości pojemnika, a pojemnik wskaźnika ma szerokość zero */
+  max-width: none;
+  overflow: visible;
+  fill: #fff;
+  stroke: #0b0b12;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+  transform-origin: 4.9px 2.7px;
+  scale: calc(1 - 0.12 * var(--press));
+}
+.promo-pointer-ring {
+  position: absolute;
+  left: -23px;
+  top: -23px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--lime);
+  opacity: calc(var(--ring-on) * (1 - var(--ring)) * 0.9);
+  scale: calc(0.25 + 0.75 * var(--ring));
+}
+.promo-pointer-touch {
+  display: none;
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, calc(0.24 + 0.3 * var(--press)));
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+  /* palec, który akurat nie dotyka ekranu, jest ledwo zaznaczony – nie zasłania tego, co pod nim */
+  opacity: calc(0.42 + 0.58 * var(--press));
+  scale: calc(1 - 0.16 * var(--press));
+}
+.promo[data-format="pion"] .promo-pointer-arrow {
+  display: none;
+}
+.promo[data-format="pion"] .promo-pointer-touch {
+  display: block;
+}
+
+/* znacznik klatki – patrz PromoFilm.tsx */
+.promo-tick {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 2px;
+  height: 2px;
+  z-index: 40;
+  background: rgb(6, 6, 12);
+}
