@@ -95,6 +95,9 @@ done
 
 ## Odłożone z rundy jakości (2026-11-29)
 
+Sprawy, które czekają na decyzję autora (brakujące działy, wybór podstawy na półce, licznik lekcji, strona główna),
+są zebrane osobno: [DO_DECYZJI.md](DO_DECYZJI.md).
+
 Rzeczy, które działają, ale można je dopracować przy recenzji z nauczycielem:
 
 - Sceny: napisy 11–12 px na telefonie (część scen biologii i matematyki); nowe sceny `wykres-liniowy` (droga–czas)
@@ -147,6 +150,10 @@ Rzeczy, które działają, ale można je dopracować przy recenzji z nauczyciele
   obejmuje m = 1 (brak paraboli); `twierdzenie-sinusow…` – „Wiesz z podstawówki” o środku okręgu opisanego na trójkącie
   prostokątnym; `ciagi-rekurencyjne…` – mętne zdanie o aₙ „po 36 miesiącach”; `dzielenie-z-reszta…` – różna kolejność
   czynników (4·5 + 3 i 7·(−8) + 3); `trygonometria-w-zadaniach…` – stereometria bez sceny (przykład ma nieregularną podstawę).
+- Podręczniki obecnej podstawy (2026-12-01), po włączeniu do `main`: 56 nowych scen obejrzano na zrzutach tylko
+  w pierwszym kroku przewodnika (jasny motyw, szeroki ekran; cztery także w ciemnym) – zostają dalsze kroki, tryb
+  „Odkrywaj”, telefon i przeciąganie. 91 dopisanych lekcji przeszło korektę językową na gałęzi, po scaleniu nie były
+  czytane ponownie. Przełącznik podstawy, spis tematów i półkę sprawdzono przy 320–1440 px.
 
 ## Co obowiązuje kiedy (macierz wdrażania)
 

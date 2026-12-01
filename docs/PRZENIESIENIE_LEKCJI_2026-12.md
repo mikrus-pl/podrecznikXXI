@@ -191,6 +191,8 @@ biologia LO – 30–59%, chemia LO – 39–57%. To działy opisane niżej.
 
 ## Co jeszcze trzeba dorobić – całe działy (do decyzji)
 
+Krótka lista tych decyzji (razem z innymi otwartymi sprawami portalu): [DO_DECYZJI.md](DO_DECYZJI.md).
+
 Tu nie brakuje pojedynczych lekcji, tylko całych działów podstawy. Każdy taki dział to nowy rozdział (albo kilka)
 z powtórką i sprawdzianem. Propozycje lekcji poniżej są szkicem: kolejność i podział mogą się zmienić przy pisaniu.
 
