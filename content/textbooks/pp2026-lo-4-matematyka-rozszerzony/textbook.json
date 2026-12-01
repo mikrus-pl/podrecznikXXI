@@ -1,0 +1,278 @@
+{
+  "id": "pp2026-lo-4-matematyka-rozszerzony",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 4,
+  "subjectId": "matematyka",
+  "level": "rozszerzony",
+  "variant": null,
+  "title": "Matematyka – poziom rozszerzony",
+  "subtitle": "Klasa IV liceum – rachunek różniczkowy, przekroje brył, kombinatoryka i prawdopodobieństwo warunkowe, zakres rozszerzony, podstawa programowa 2026",
+  "version": "0.2.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół redakcyjny Podręcznika XXI"
+  ],
+  "description": "Dodatki zakresu rozszerzonego klasy IV: granice i ciągłość funkcji, własność Darboux, pochodna i jej zastosowania (styczna, monotoniczność, optymalizacja), twierdzenie o trzech prostopadłych i przekroje graniastosłupów i ostrosłupów, permutacje, wariacje i kombinacje, prawdopodobieństwo warunkowe i całkowite, schemat Bernoullego oraz powtórki i próbny arkusz maturalny.",
+  "chapters": [
+    {
+      "id": "granice-funkcji-i-pochodna",
+      "title": "Granice funkcji i rachunek różniczkowy",
+      "summary": "Granice funkcji i granice jednostronne, ciągłość i własność Darboux, definicja i interpretacje pochodnej, reguły różniczkowania, styczna, monotoniczność, ekstrema i optymalizacja.",
+      "sections": [
+        "XIII",
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "granice-funkcji-i-granice-jednostronne",
+          "title": "Granice funkcji i granice jednostronne: co dzieje się tuż obok punktu?",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XIII.1"
+          ]
+        },
+        {
+          "id": "ciaglosc-i-wlasnosc-darboux",
+          "title": "Ciągłość funkcji i własność Darboux: dlaczego miejsce zerowe musi istnieć",
+          "summary": "Funkcja ciągła w punkcie i na przedziale, zmiana znaku na końcach przedziału domkniętego, metoda połowienia i kontrprzykłady bez ciągłości.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XIII.2"
+          ]
+        },
+        {
+          "id": "pochodna-funkcji-sens-geometryczny-i-fizyczny",
+          "title": "Pochodna funkcji: jak prędkość chwilowa i nachylenie stycznej są tym samym pojęciem?",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XIII.3"
+          ]
+        },
+        {
+          "id": "reguly-rozniczkowania-i-funkcja-zlozona",
+          "title": "Reguły liczenia pochodnych: funkcja potęgowa, suma, iloczyn, iloraz i funkcja złożona",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.2",
+            "XIII.4"
+          ]
+        },
+        {
+          "id": "styczna-monotonicznosc-i-ekstrema-funkcji",
+          "title": "Równanie stycznej, badanie monotoniczności funkcji i ekstrema z użyciem pochodnej",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XIII.3",
+            "XIII.5"
+          ]
+        },
+        {
+          "id": "optymalizacja-z-pochodna",
+          "title": "Zadania optymalizacyjne z pochodną: od modelu do weryfikacji ekstremum",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XIII.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "przekroje-bryl-w-stereometrii",
+      "title": "Prostopadłość w przestrzeni i przekroje brył",
+      "summary": "Prosta prostopadła do płaszczyzny i twierdzenie o trzech prostopadłych, wyznaczanie przekrojów sześcianu, graniastosłupów i ostrosłupów prawidłowych oraz obliczanie ich pól z trygonometrią.",
+      "sections": [
+        "X"
+      ],
+      "lessons": [
+        {
+          "id": "twierdzenie-o-trzech-prostopadlych",
+          "title": "Prosta prostopadła do płaszczyzny i twierdzenie o trzech prostopadłych",
+          "summary": "Kryterium prostopadłości prostej do płaszczyzny, rzut i pochyła, twierdzenie o trzech prostopadłych z dowodem oraz kąt nachylenia ściany bocznej ostrosłupa.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.1"
+          ]
+        },
+        {
+          "id": "przekroje-graniastoslupow-prostych",
+          "title": "Przekroje graniastosłupów prostych: jak rozpoznać figurę przekroju i obliczyć jej pole?",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.2"
+          ]
+        },
+        {
+          "id": "przekroje-ostroslupow-prawidlowych",
+          "title": "Przekroje ostrosłupów prawidłowych: przekroje osiowe, ukośne i trójkąty pomocnicze",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kombinatoryka-i-regula-bayesa",
+      "title": "Kombinatoryka rozszerzona, prawdopodobieństwo warunkowe i reguła Bayesa",
+      "summary": "Permutacje, wariacje, kombinacje i symbol Newtona, prawdopodobieństwo warunkowe, prawdopodobieństwo całkowite, reguła Bayesa i schemat Bernoullego.",
+      "sections": [
+        "XI",
+        "XII",
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "kombinatoryka-strategie-zliczania-i-symbol-newtona",
+          "title": "Kombinatoryczne strategie zliczania: permutacje, wariacje, kombinacje i symbol Newtona",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.4",
+            "XI.1",
+            "XI.2"
+          ]
+        },
+        {
+          "id": "prawdopodobienstwo-warunkowe-i-niezaleznosc",
+          "title": "Prawdopodobieństwo warunkowe i niezależność zdarzeń: jak nowa wiedza zmienia szanse?",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XII.1"
+          ]
+        },
+        {
+          "id": "schemat-bernoullego",
+          "title": "Schemat Bernoullego: k sukcesów w n niezależnych próbach",
+          "summary": "Próby Bernoullego, drzewo i liczba ścieżek z k sukcesami, wzór C(n, k)·pᵏ·qⁿ⁻ᵏ oraz zdarzenia „co najmniej” i „co najwyżej” przez zdarzenie przeciwne.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XII.2"
+          ]
+        },
+        {
+          "id": "prawdopodobienstwo-calkowite-i-regula-bayesa",
+          "title": "Prawdopodobieństwo całkowite i reguła Bayesa: dlaczego intuicja myli się przy testach medycznych?",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XII.1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "powtorka-matura-rozszerzona",
+      "title": "Powtórka przed maturą rozszerzoną",
+      "summary": "Dwie powtórki przekrojowe zakresu rozszerzonego oraz próbny arkusz maturalny z omówieniami.",
+      "sections": [
+        "II",
+        "III",
+        "VI",
+        "VII",
+        "VIII",
+        "IX",
+        "X",
+        "XI",
+        "XII",
+        "XIII"
+      ],
+      "lessons": [
+        {
+          "id": "powtorka-matura-rozszerzona-cz1-algebra-funkcje-analiza",
+          "title": "Powtórka przed maturą rozszerzoną cz. 1: algebra, parametr, granice, szeregi i pochodne",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 60,
+          "requirements": [
+            "II.1",
+            "II.3",
+            "II.5",
+            "III.1",
+            "III.2",
+            "III.3",
+            "III.5",
+            "VI.1",
+            "VI.2",
+            "XIII.1",
+            "XIII.3",
+            "XIII.4",
+            "XIII.5",
+            "XIII.6"
+          ]
+        },
+        {
+          "id": "powtorka-matura-rozszerzona-cz2-trygonometria-geometria-bayes",
+          "title": "Powtórka przed maturą rozszerzoną cz. 2: trygonometria, geometria, przekroje, kombinatoryka i Bayes",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 60,
+          "requirements": [
+            "VII.1",
+            "VII.4",
+            "VII.5",
+            "VII.6",
+            "VII.7",
+            "VIII.1",
+            "VIII.2",
+            "IX.1",
+            "IX.3",
+            "IX.4",
+            "X.2",
+            "XI.1",
+            "XI.2",
+            "XII.1"
+          ]
+        },
+        {
+          "id": "probny-arkusz-maturalny-rozszerzony",
+          "title": "Próbny arkusz maturalny z matematyki (poziom rozszerzony) z pełnymi omówieniami",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 90,
+          "requirements": [
+            "II.5",
+            "III.1",
+            "III.2",
+            "III.3",
+            "III.5",
+            "VI.2",
+            "VII.6",
+            "IX.1",
+            "IX.4",
+            "X.2",
+            "XI.1",
+            "XII.1",
+            "XIII.3",
+            "XIII.6"
+          ]
+        }
+      ]
+    }
+  ]
+}

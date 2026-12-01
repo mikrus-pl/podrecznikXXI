@@ -1,0 +1,212 @@
+{
+  "id": "pp2026-lo-3-matematyka-rozszerzony",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 3,
+  "subjectId": "matematyka",
+  "level": "rozszerzony",
+  "variant": null,
+  "title": "Matematyka – poziom rozszerzony",
+  "subtitle": "Klasa III liceum – trygonometria, granice ciągów i geometria analityczna, zakres rozszerzony, podstawa programowa 2026",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół redakcyjny Podręcznika XXI"
+  ],
+  "description": "Dodatki zakresu rozszerzonego klasy III: radiany, wykresy i wzory trygonometryczne, równania trygonometryczne, twierdzenie sinusów i rozwiązywanie trójkątów, czworokąty wpisane i opisane, granice ciągów i szereg geometryczny, prosta, okrąg i wektory w układzie współrzędnych oraz powtórka.",
+  "chapters": [
+    {
+      "id": "trygonometria-rozszerzona",
+      "title": "Trygonometria rozszerzona: radiany, funkcje, tożsamości i równania",
+      "summary": "Miara łukowa, funkcje trygonometryczne dowolnego kąta, wykresy i okresowość, wzory redukcyjne, wzory na sumę i kąt podwojony oraz równania trygonometryczne.",
+      "sections": [
+        "VII"
+      ],
+      "lessons": [
+        {
+          "id": "radiany-i-funkcje-dowolnego-kata",
+          "title": "Miara łukowa kąta (radiany) i funkcje trygonometryczne dowolnego kąta",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.1"
+          ]
+        },
+        {
+          "id": "wykresy-okresowosc-i-wzory-redukcyjne",
+          "title": "Wykresy sinusa, cosinusa i tangensa, okresowość i wzory redukcyjne bez kucia",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.2",
+            "VII.3",
+            "VII.4"
+          ]
+        },
+        {
+          "id": "wzory-na-sume-roznice-i-kat-podwojony",
+          "title": "Wzory na sinus, cosinus i tangens sumy, różnicy oraz kąta podwojonego",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.5"
+          ]
+        },
+        {
+          "id": "rownania-trygonometryczne-krok-po-kroku",
+          "title": "Równania trygonometryczne: jak zapisać nieskończenie wiele rozwiązań bez gubienia serii?",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.5",
+            "VII.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planimetria-z-trygonometria",
+      "title": "Planimetria zaawansowana z trygonometrią",
+      "summary": "Twierdzenie sinusów i cosinusów, rozwiązywanie trójkątów, czworokąty wpisane w okrąg i opisane na okręgu.",
+      "sections": [
+        "VII",
+        "VIII"
+      ],
+      "lessons": [
+        {
+          "id": "twierdzenie-sinusow-i-cosinusow",
+          "title": "Twierdzenie sinusów, twierdzenie cosinusów i twierdzenie odwrotne do Pitagorasa",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.7",
+            "VII.8"
+          ]
+        },
+        {
+          "id": "czworokaty-wpisane-i-opisane-na-okregu",
+          "title": "Czworokąty wpisane w okrąg i opisane na okręgu: warunki kątowe i bokowe",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.1"
+          ]
+        },
+        {
+          "id": "trygonometria-w-zadaniach-geometrycznych-rozszerzonych",
+          "title": "Trygonometria w polach figur, długościach odcinków i objętościach brył",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.7",
+            "VII.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "granice-ciagow-i-szereg-geometryczny",
+      "title": "Granice ciągów i szereg geometryczny",
+      "summary": "Granica ciągu, arytmetyka granic i symbole nieoznaczone oraz zbieżność i suma szeregu geometrycznego.",
+      "sections": [
+        "VI"
+      ],
+      "lessons": [
+        {
+          "id": "granica-ciagu-i-arytmetyka-granic",
+          "title": "Granica ciągu i arytmetyka granic: dlaczego 1/n dąży do zera i jak opanować symbole nieoznaczone?",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.1"
+          ]
+        },
+        {
+          "id": "szereg-geometryczny-zbieznosc-i-suma",
+          "title": "Szereg geometryczny i znak sumy Σ: kiedy nieskończona suma daje skończoną liczbę?",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geometria-analityczna-wektory-i-powtorka-lo3",
+      "title": "Geometria analityczna, wektory i powtórka klasy III",
+      "summary": "Równanie ogólne prostej i prosta prostopadła, równanie okręgu i punkty wspólne, wektory oraz przekrojowa powtórka.",
+      "sections": [
+        "IX",
+        "VI",
+        "VII",
+        "VIII"
+      ],
+      "lessons": [
+        {
+          "id": "rownanie-ogolne-prostej-i-odleglosc-punktu",
+          "title": "Równanie ogólne prostej Ax + By + C = 0 i odległość punktu od prostej",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.4"
+          ]
+        },
+        {
+          "id": "rownanie-okregu-i-wzajemne-polozenie",
+          "title": "Równanie okręgu oraz wzajemne położenie prostej i okręgu i dwóch okręgów",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.1",
+            "IX.2",
+            "IX.4"
+          ]
+        },
+        {
+          "id": "wektory-na-plaszczyznie-geometrycznie-i-analitycznie",
+          "title": "Wektory na płaszczyźnie: współrzędne, długość, dodawanie i mnożenie przez liczbę",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.3"
+          ]
+        },
+        {
+          "id": "powtorka-matematyka-rozszerzona-lo3",
+          "title": "Powtórka i sprawdzian klasy III: trygonometria, planimetria, granice, szeregi, okrąg i wektory",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.1",
+            "VI.2",
+            "VII.1",
+            "VII.4",
+            "VII.5",
+            "VII.6",
+            "VII.7",
+            "VIII.1",
+            "IX.1",
+            "IX.2",
+            "IX.3",
+            "IX.4"
+          ]
+        }
+      ]
+    }
+  ]
+}

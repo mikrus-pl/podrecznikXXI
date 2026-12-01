@@ -1,0 +1,283 @@
+{
+  "id": "pp2026-lo-1-matematyka-podstawowy",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 1,
+  "subjectId": "matematyka",
+  "level": "podstawowy",
+  "variant": null,
+  "title": "Matematyka",
+  "subtitle": "Klasa I liceum – liczby, funkcje, algebra i geometria płaska, zakres podstawowy, podstawa programowa 2026",
+  "version": "0.2.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Powtórka działań i zapisu matematycznego, potęgi, pierwiastki, logarytm, przedziały i średnie, funkcja i funkcja liniowa, wyrażenia algebraiczne, równania i nierówności (także sprzeczne i tożsamościowe), układy równań, czworokąty i twierdzenie Talesa, podobieństwo trójkątów, trygonometria kąta ostrego oraz okrąg i koło.",
+  "chapters": [
+    {
+      "id": "absolutne-podstawy",
+      "title": "Absolutne podstawy: działania, nawiasy i znaki we wzorach",
+      "summary": "Powrót do fundamentów: kolejność działań, minus przed nawiasem, ułamki, potęgi i pierwiastki oraz słownik symboli we wzorach.",
+      "sections": [
+        "I",
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "podstawy-nawiasy-i-kolejnosc",
+          "title": "Nawiasy, kolejność działań i ułamki bez paniki",
+          "summary": "Skąd wynika kolejność działań, jak działa minus przed nawiasem, ukryty nawias w kresce ułamkowej i cztery działania na ułamkach.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 40,
+          "requirements": [
+            "I.1"
+          ]
+        },
+        {
+          "id": "podstawy-potegi-i-pierwiastki",
+          "title": "Potęgi, pierwiastki i łączenie wszystkiego w jednym wzorze",
+          "summary": "Pułapka (−2)² kontra −2², pierwiastek jako odwrotne pytanie oraz metoda cebuli do spokojnego rozplątywania długich wyrażeń.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 40,
+          "requirements": [
+            "I.1",
+            "I.3",
+            "I.4"
+          ]
+        },
+        {
+          "id": "podstawy-znaki-i-wzory",
+          "title": "Dziwne znaki i litery we wzorach: słownik języka matematyki",
+          "summary": "Zmienna a parametr, indeksy dolne, zapis f(x) oraz tłumaczenie wszystkich symboli (∈, ⇔, ⇒, ∀, ∃, |x|, przedziały) na zwykły polski.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 40,
+          "requirements": [
+            "I.6",
+            "V.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "liczby-rzeczywiste",
+      "title": "Liczby, potęgi i logarytmy",
+      "summary": "Potęgi o wykładnikach całkowitych i wymiernych, pierwiastki dowolnego stopnia, logarytm, przedziały liczbowe oraz średnie i mediana.",
+      "sections": [
+        "I",
+        "XII"
+      ],
+      "lessons": [
+        {
+          "id": "potegi-i-pierwiastki",
+          "title": "Potęgi i pierwiastki: od mnożenia do wykładników ułamkowych",
+          "summary": "Dlaczego a⁰ = 1, a⁻ⁿ = 1/aⁿ oraz a^(m/n) = ⁿ√(aᵐ); pierwiastki stopnia nieparzystego z liczb ujemnych i porównywanie potęg.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.3",
+            "I.4",
+            "I.5"
+          ]
+        },
+        {
+          "id": "logarytm",
+          "title": "Logarytm: odwrotne pytanie o potęgę",
+          "summary": "Skale logarytmiczne, definicja logarytmu jako szukanego wykładnika, założenia i rachunki na osi liczbowej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.9"
+          ]
+        },
+        {
+          "id": "t-i-5",
+          "title": "Przedziały liczbowe na osi liczbowej",
+          "summary": "Przedziały otwarte, domknięte, półotwarte i nieograniczone, zapis nierówności podwójnych oraz ćwiczenia na osi liczbowej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.6"
+          ]
+        },
+        {
+          "id": "t-i-11",
+          "title": "Średnia, mediana i pułapki w statystyce",
+          "summary": "Średnia arytmetyczna, ważona i mediana, wpływ wartości odstających oraz rozpoznawanie manipulacji na wykresach.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XII.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funkcje-podstawy",
+      "title": "Funkcje i ich wykresy",
+      "summary": "Funkcja jako zależność, odczytywanie własności z wykresu oraz funkcja liniowa i jej współczynniki.",
+      "sections": [
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "funkcja-i-jej-wykres",
+          "title": "Funkcja i jej wykres: jak czytać zależność jak mapę?",
+          "summary": "Dziedzina, zbiór wartości, miejsca zerowe, monotoniczność i funkcja liniowa f(x) = ax + b.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.1",
+            "V.3",
+            "V.4",
+            "V.5",
+            "V.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wyrazenia-rownania-uklady",
+      "title": "Wyrażenia algebraiczne, równania i układy",
+      "summary": "Wartość wyrażenia, wyłączanie jednomianu przed nawias, wzory skróconego mnożenia, nierówności liniowe, równania i nierówności sprzeczne i tożsamościowe, równania kwadratowe i układy równań liniowych.",
+      "sections": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "lessons": [
+        {
+          "id": "t-ii-1",
+          "title": "Wyrażenia algebraiczne i wyłączanie jednomianu poza nawias",
+          "summary": "Wartości wyrażeń algebraicznych, podstawianie liczb ujemnych, sprawdzanie rozwiązań oraz wyłączanie wspólnego czynnika przed nawias.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.3"
+          ]
+        },
+        {
+          "id": "t-ii-4",
+          "title": "Wzory skróconego mnożenia",
+          "summary": "Wzory na (a + b)², (a − b)² oraz a² − b² z geometrycznym sensem pola kwadratu i zastosowaniem do rozkładu na czynniki.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.1"
+          ]
+        },
+        {
+          "id": "t-ii-5",
+          "title": "Równania kwadratowe, nierówności liniowe i układy równań",
+          "summary": "Nierówności liniowe z odwracaniem znaku, równania kwadratowe niepełne i z wyróżnikiem Δ oraz układy równań liniowych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.3",
+            "III.4",
+            "IV.1",
+            "IV.2"
+          ]
+        },
+        {
+          "id": "rownania-sprzeczne-i-tozsamosciowe",
+          "title": "Równania i nierówności sprzeczne i tożsamościowe",
+          "summary": "Gdy x znika z równania: zbiór pusty albo wszystkie liczby, proste równoległe i pokrywające się, nierówności bez rozwiązań i spełnione zawsze, równanie z parametrem.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geometria-i-trygonometria",
+      "title": "Geometria płaska i trygonometria kąta ostrego",
+      "summary": "Kąty i przekątne czworokątów, twierdzenie Talesa, trójkąty podobne, sinus, cosinus i tangens kąta ostrego oraz własności okręgu i koła.",
+      "sections": [
+        "VII",
+        "VIII"
+      ],
+      "lessons": [
+        {
+          "id": "katy-i-przekatne-czworokatow",
+          "title": "Kąty i przekątne w prostokątach, równoległobokach, rombach i trapezach",
+          "summary": "Kąty przy jednym boku, przekątne dzielące się na połowy, prostopadłe przekątne rombu i trapez równoramienny – w rachunkach i uzasadnieniach.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.4"
+          ]
+        },
+        {
+          "id": "t-iv-1",
+          "title": "Trójkąty podobne w zadaniach",
+          "summary": "Cechy podobieństwa KK, BBB i BKB, skala podobieństwa k, skala pól k² oraz praktyczne pomiary z cienia.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.8",
+            "VIII.9"
+          ]
+        },
+        {
+          "id": "twierdzenie-talesa",
+          "title": "Twierdzenie Talesa",
+          "summary": "Proste równoległe tną ramiona kąta w tej samej proporcji: odcinki na ramionach, odcinki na prostych równoległych, układ klepsydry i zastosowania w pomiarach.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.7"
+          ]
+        },
+        {
+          "id": "t-iv-2",
+          "title": "Sinus, cosinus i tangens kąta ostrego",
+          "summary": "Stosunki boków w trójkącie prostokątnym, jedynka trygonometryczna, związek tg α = sin α / cos α oraz wartości dla 30°, 45° i 60°.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.1",
+            "VII.2",
+            "VII.4"
+          ]
+        },
+        {
+          "id": "t-iv-4",
+          "title": "Okrąg: kąty wpisane, styczne, łuki i wycinki koła",
+          "summary": "Kąt wpisany i środkowy, styczna prostopadła do promienia, okręgi wpisane i opisane, długość łuku, pole wycinka i położenie okręgów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.1",
+            "VIII.3",
+            "VIII.5",
+            "VIII.6",
+            "VIII.10"
+          ]
+        }
+      ]
+    }
+  ]
+}

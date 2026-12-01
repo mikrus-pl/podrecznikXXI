@@ -1,0 +1,270 @@
+{
+  "id": "pp2026-lo-2-fizyka-podstawowy",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 2,
+  "subjectId": "fizyka",
+  "level": "podstawowy",
+  "variant": null,
+  "title": "Fizyka",
+  "subtitle": "Klasa II liceum – zakres podstawowy: opis ruchu, dynamika, grawitacja i astronomia, podstawa programowa 2026",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podręcznik fizyki dla klasy II liceum w zakresie podstawowym (4 rozdziały, 17 lekcji): opis ruchu i wykresy, siły i zasady dynamiki Newtona, grawitacja, ruch satelitów i budowa Wszechświata oraz pomiary cyfrowe z powtórką.",
+  "chapters": [
+    {
+      "id": "ruch-i-jego-jezyk",
+      "title": "Ruch i jego język",
+      "summary": "Wielkości skalarne i wektorowe, jednostki i przedrostki, ruch jednostajny i jednostajnie zmienny, wykresy ruchu z danych pomiarowych oraz ruch jednostajny po okręgu.",
+      "sections": [
+        "I",
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "skalary-wektory-i-przedrostki",
+          "title": "Skalary, wektory i przedrostki SI: jak fizyka zapisuje kierunek i skalę?",
+          "summary": "Różnica między skalarem a wektorem, angielskie źródła symboli fizycznych oraz sprawne przeliczanie jednostek i przedrostków SI.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.5",
+            "II.1",
+            "II.2"
+          ]
+        },
+        {
+          "id": "ruch-jednostajny-prostoliniowy",
+          "title": "Ruch jednostajny prostoliniowy i pole pod wykresem v(t)",
+          "summary": "Stała prędkość, wykresy s(t) i v(t) oraz dlaczego pole pod wykresem prędkości jest równe przebytej drodze.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.3"
+          ]
+        },
+        {
+          "id": "ruch-jednostajnie-zmienny-i-przyspieszenie",
+          "title": "Ruch jednostajnie zmienny: co naprawdę robi przyspieszenie?",
+          "summary": "Sens fizyczny przyspieszenia a = Δv/Δt, ruch przyspieszony i opóźniony, pole trapezu i trójkąta pod wykresem v(t) oraz swobodny spadek.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.2",
+            "II.3"
+          ]
+        },
+        {
+          "id": "wykresy-ruchu-i-dane-pomiarowe",
+          "title": "Jak czytać historię ruchu z wykresów x(t), v(t) i a(t)?",
+          "summary": "Analiza ruchu wieloetapowego na podstawie danych pomiarowych i spójnych wykresów położenia, prędkości i przyspieszenia od czasu.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.3",
+            "I.7",
+            "I.11",
+            "I.12"
+          ]
+        },
+        {
+          "id": "ruch-jednostajny-po-okregu",
+          "title": "Ruch po okręgu: okres T, częstotliwość f i prędkość liniowa",
+          "summary": "Dlaczego ciało jadące po okręgu ze stałą szybkością wciąż przyspiesza oraz jak obliczać T, f i prędkość liniową v = 2πr/T.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sily-i-dynamika",
+      "title": "Siły i zasady dynamiki Newtona",
+      "summary": "Siła jako wektor i siła wypadkowa, trzy zasady dynamiki, opory ruchu, układy inercjalne i nieinercjalne oraz siła dośrodkowa.",
+      "sections": [
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "sila-jako-wektor-i-wypadkowa",
+          "title": "Siła jako wektor: skutki działania sił i wypadkowa",
+          "summary": "Skutki statyczne i dynamiczne siły, dodawanie wektorów sił wzdłuż jednej prostej oraz metodą równoległoboku i trójkąta.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.5",
+            "II.6"
+          ]
+        },
+        {
+          "id": "pierwsza-i-trzecia-zasada-newtona",
+          "title": "I i III zasada Newtona: bezwładność i pary oddziaływań",
+          "summary": "Dlaczego do ruchu ze stałą prędkością nie trzeba siły oraz dlaczego siły akcji i reakcji nigdy się nie równoważą.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6"
+          ]
+        },
+        {
+          "id": "uklady-inercjalne-i-sila-bezwladnosci",
+          "title": "Dlaczego w hamującym autobusie lecisz do przodu? Układy nieinercjalne",
+          "summary": "Różnica między układem inercjalnym i nieinercjalnym, pozorna siła bezwładności i jak wyjaśnić to samo zdarzenie z dwóch perspektyw.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.9",
+            "II.11.a"
+          ]
+        },
+        {
+          "id": "druga-zasada-newtona",
+          "title": "II zasada Newtona (F = ma): silnik całej mechaniki",
+          "summary": "Zależność przyspieszenia od siły wypadkowej i masy, opór ruchu, siła ciężkości i obliczenia w ruchu prostoliniowym.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6",
+            "II.7"
+          ]
+        },
+        {
+          "id": "sila-dosrodkowa",
+          "title": "Siła dośrodkowa: dlaczego zakręt nie wymaga „siły odśrodkowej”?",
+          "summary": "Siła dośrodkowa jako rola pełniona przez tarcie, napięcie linki czy grawitację oraz zależność od masy, prędkości i promienia zakrętu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.8",
+            "II.11.b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grawitacja-i-kosmos",
+      "title": "Grawitacja i Kosmos",
+      "summary": "Od Ptolemeusza i Kopernika do Keplera, prawo powszechnego ciążenia, ruch satelitów, przeciążenie i nieważkość oraz budowa i ewolucja Wszechświata.",
+      "sections": [
+        "I",
+        "III"
+      ],
+      "lessons": [
+        {
+          "id": "uklad-sloneczny-i-prawa-keplera",
+          "title": "Od Ptolemeusza i Kopernika do praw Keplera",
+          "summary": "Jak zmieniało się nasze rozumienie Układu Słonecznego oraz dlaczego planety przyspieszają w pobliżu Słońca (trzy prawa Keplera).",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.16",
+            "III.4"
+          ]
+        },
+        {
+          "id": "prawo-powszechnego-ciazenia",
+          "title": "Prawo powszechnego ciążenia: jabłko Newtona i Księżyc",
+          "summary": "Wzór Newtona F = GMm/r², znaczenie stałej grawitacji G, prawo odwrotnych kwadratów oraz związek z przyspieszeniem g.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.1"
+          ]
+        },
+        {
+          "id": "orbity-i-pierwsza-predkosc-kosmiczna",
+          "title": "Jak satelita spada i nigdy nie trafia w Ziemię? Prędkość orbitalna",
+          "summary": "Grawitacja w roli siły dośrodkowej, wyprowadzenie prędkości orbitalnej i pierwszej prędkości kosmicznej oraz orbita geostacjonarna.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.2"
+          ]
+        },
+        {
+          "id": "przeciazenie-niedociazenie-i-niewazkosc",
+          "title": "Przeciążenie, niedociążenie i nieważkość: co czuje ciało w windzie i na ISS?",
+          "summary": "Dlaczego na orbicie grawitacja wcale nie znika, różnica między ciężarem a siłą nacisku oraz skutki nieważkości i przeciążeń dla organizmu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.3"
+          ]
+        },
+        {
+          "id": "obiekty-kosmiczne-i-ewolucja-wszechswiata",
+          "title": "Od komet po gromady galaktyk: budowa, badanie i ewolucja Wszechświata",
+          "summary": "Przegląd obiektów astronomicznych, Wielki Wybuch, rozszerzanie się Wszechświata oraz współczesne teleskopy i detektory fal grawitacyjnych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.4",
+            "III.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "warsztat-badacza-lo2",
+      "title": "Warsztat badacza i powtórka",
+      "summary": "Pomiary cyfrowymi czujnikami smartfona ze średnią i niepewnością oraz powtórka z opisu ruchu, dynamiki i grawitacji.",
+      "sections": [
+        "I",
+        "II",
+        "III"
+      ],
+      "lessons": [
+        {
+          "id": "cyfrowe-pomiary-ruchu-i-klimatu",
+          "title": "Cyfrowe czujniki w ruchu oraz dane pogodowe i klimatyczne",
+          "summary": "Rejestracja ruchu smartfonem i czujnikami cyfrowymi oraz opracowanie lokalnych danych pogodowych i trendów klimatycznych.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.9",
+            "I.11",
+            "I.12"
+          ]
+        },
+        {
+          "id": "powtorka-mechanika-i-grawitacja",
+          "title": "Powtórka i sprawdzian: ruch, dynamika Newtona i grawitacja",
+          "summary": "Syntetyczna powtórka wzorów z angielskim słowniczkiem symboli oraz zadania problemowe łączące kinematykę, dynamikę i kosmonautykę.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.3",
+            "II.6",
+            "II.8",
+            "III.1",
+            "III.2"
+          ]
+        }
+      ]
+    }
+  ]
+}

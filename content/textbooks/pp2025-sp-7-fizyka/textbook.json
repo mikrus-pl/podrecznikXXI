@@ -1,0 +1,562 @@
+{
+  "id": "pp2025-sp-7-fizyka",
+  "versionId": "pp2025",
+  "school": "sp",
+  "grade": 7,
+  "subjectId": "fizyka",
+  "level": null,
+  "variant": null,
+  "title": "Fizyka",
+  "subtitle": "Klasa VII – badanie zjawisk, ruch i siły, energia, ciśnienie, podstawa programowa 2025",
+  "version": "0.2.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podręcznik fizyki dla klasy VII (6 rozdziałów): jak fizyk bada świat (pomiar, niepewność, notatka), tabele i wykresy, ruch i jego wykresy, siły i trzy zasady dynamiki, praca, moc i energia, masa, gęstość i siły międzycząsteczkowe oraz ciśnienie i prawo Archimedesa.",
+  "chapters": [
+    {
+      "id": "jak-fizyk-bada-swiat",
+      "title": "Jak fizyk bada świat",
+      "summary": "Droga badacza krok po kroku: obserwacja, pytanie, hipoteza, doświadczenie, pomiar z niepewnością i cyframi znaczącymi, notatka i wniosek.",
+      "sections": [
+        "I"
+      ],
+      "lessons": [
+        {
+          "id": "fizyka-wokol-nas",
+          "title": "Fizyka wokół nas: patrzę i pytam",
+          "summary": "Zjawiska w zwykłym pokoju. Obserwacja i pytanie badawcze.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2"
+          ]
+        },
+        {
+          "id": "hipoteza-spadanie",
+          "title": "Hipoteza: czy cięższe spada szybciej?",
+          "summary": "Ryzykowna hipoteza i jej sprawdzenie: spadanie ciał w powietrzu i w próżni.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2",
+            "II.16"
+          ]
+        },
+        {
+          "id": "jedna-zmiana-naraz",
+          "title": "Doświadczenie: zmieniam jedną rzecz naraz",
+          "summary": "Od czego zależy rytm wahadła? Zmienne w doświadczeniu i uczciwe porównanie.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2",
+            "I.3",
+            "VIII.8.a"
+          ]
+        },
+        {
+          "id": "przyrzady-pomiarowe",
+          "title": "Pomiar: liczba, jednostka i przyrząd",
+          "summary": "Wielkości fizyczne, jednostki i przyrządy: linijka, stoper, termometr, waga, menzurka, siłomierz, miernik.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.4",
+            "I.7"
+          ]
+        },
+        {
+          "id": "zakres-i-dzialka",
+          "title": "Jak odczytać przyrząd? Zakres i działka elementarna",
+          "summary": "Zakres, działka elementarna, menisk i błąd paralaksy. Pomiar objętości kamienia.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.4",
+            "I.5"
+          ]
+        },
+        {
+          "id": "niepewnosc-pomiaru",
+          "title": "Każdy pomiar jest trochę niedokładny",
+          "summary": "Seria pomiarów, rozrzut wyników, średnia. Skąd biorą się niedokładności i jak je zmniejszać.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.5"
+          ]
+        },
+        {
+          "id": "cyfry-znaczace",
+          "title": "Ile cyfr w wyniku? Cyfry znaczące i zaokrąglanie",
+          "summary": "Które cyfry liczby są znaczące, jak zaokrąglić wynik do zadanej liczby cyfr znaczących i ile cyfr zostawić w wyniku obliczeń.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.6"
+          ]
+        },
+        {
+          "id": "notatka-z-doswiadczenia",
+          "title": "Notatka z doświadczenia: od pytania do wniosku",
+          "summary": "Badamy stygnięcie herbaty i zapisujemy notatkę: pytanie, hipoteza, przebieg, wyniki, wniosek.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.3",
+            "I.4"
+          ]
+        },
+        {
+          "id": "powtorka-droga-badacza",
+          "title": "Powtórka: droga badacza",
+          "summary": "Porządkujemy etapy badania i ćwiczymy na nowych przykładach.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2",
+            "I.3",
+            "I.4",
+            "I.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dane-tabele-wykresy",
+      "title": "Dane mówią: tabele i wykresy",
+      "summary": "Porządkowanie wyników w tabelach, rysowanie i odczytywanie wykresów, dane z innych źródeł oraz własne badanie i pokaz.",
+      "sections": [
+        "I"
+      ],
+      "lessons": [
+        {
+          "id": "tabela-pomiarow",
+          "title": "Tabela: porządek w wynikach",
+          "summary": "Jak zbudować tabelę pomiarów: nagłówki, jednostki, kolejność.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1"
+          ]
+        },
+        {
+          "id": "wykres-z-pomiarow",
+          "title": "Rysujemy wykres z pomiarów",
+          "summary": "Osie, skala, punkty pomiarowe i linia – od tabeli do wykresu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.8"
+          ]
+        },
+        {
+          "id": "zmiana-i-tempo",
+          "title": "Wykres mówi: o ile i jak szybko?",
+          "summary": "Odczytujemy z wykresu zmianę wielkości i tempo zmiany (np. o ile stopni na minutę).",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.8"
+          ]
+        },
+        {
+          "id": "dane-z-innych-zrodel",
+          "title": "Dane z innych źródeł: pogoda, klimat, sport",
+          "summary": "Analizujemy cudze dane: skąd pochodzą, czy są wiarygodne, co z nich wynika.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1"
+          ]
+        },
+        {
+          "id": "laboratorium-badanie-od-a-do-z",
+          "title": "Laboratorium: nasze badanie od pytania do wniosku",
+          "summary": "Grupy wybierają problem (np. tempo rozładowania baterii, prędkość przepływu) i przeprowadzają całe badanie.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2",
+            "I.3",
+            "I.4",
+            "I.5"
+          ]
+        },
+        {
+          "id": "projekt-moje-zjawisko",
+          "title": "Projekt: zjawisko, które mnie zaciekawiło",
+          "summary": "Każda osoba lub grupa przygotowuje doświadczenie pokazowe i opowiada o swoim zjawisku.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2",
+            "I.4",
+            "I.9"
+          ]
+        },
+        {
+          "id": "sprawdzian-jak-badamy",
+          "title": "Sprawdzian: jak badamy świat",
+          "summary": "Sprawdzian umiejętności badawczych z działu 1.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.2",
+            "I.3",
+            "I.4",
+            "I.5",
+            "I.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruch-i-sily",
+      "title": "Ruch i siły",
+      "summary": "Względność ruchu, tor i droga, siła jako oddziaływanie, siła wypadkowa, siłomierz, masa a ciężar, ruch jednostajny i jednostajnie zmienny, odczyt z wykresów i pomiar prędkości, trzy zasady dynamiki i spadek swobodny.",
+      "sections": [
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "wzglednosc-ruchu",
+          "title": "Ruch jest względny: układ odniesienia, tor i droga",
+          "summary": "Ruch względem ciała odniesienia, statek Galileusza i wentyl roweru – tor i droga zależą od układu odniesienia; przeliczanie sekund, minut i godzin.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.1",
+            "II.2",
+            "II.3"
+          ]
+        },
+        {
+          "id": "t-3-1",
+          "title": "Siły wokół nas: ciężkość, tarcie, opór, nacisk, wypór i siły bez dotyku",
+          "summary": "Czym jest siła jako oddziaływanie, jakie wywołuje skutki oraz przegląd siedmiu rodzajów sił w codzienności.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.10",
+            "II.11"
+          ]
+        },
+        {
+          "id": "t-3-2",
+          "title": "Siła wypadkowa i równowaga sił",
+          "summary": "Wyznaczanie siły wypadkowej wzdłuż jednej prostej oraz warunek równowagi sił w spoczynku i w ruchu jednostajnym.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.12"
+          ]
+        },
+        {
+          "id": "t-3-3",
+          "title": "Siłomierz: jak zmierzyć siłę w niutonach?",
+          "summary": "Budowa i odczyt siłomierza, zakres i działka elementarna, pomiar ciężaru oraz siły tarcia.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.18.c"
+          ]
+        },
+        {
+          "id": "t-3-4",
+          "title": "Masa a ciężar: ile ważysz na Ziemi i na Księżycu?",
+          "summary": "Różnica między niezmienną masą w kilogramach a ciężarem w niutonach oraz obliczenia ze wzoru Fg = m · g.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.17"
+          ]
+        },
+        {
+          "id": "t-3-5",
+          "title": "Bezwładność i wzajemność: I i III zasada dynamiki Newtona",
+          "summary": "Dlaczego ciało w ruchu nie potrzebuje stałego pchania oraz dlaczego siły zawsze występują w parach na dwóch różnych ciałach.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.13",
+            "II.14",
+            "II.18.a"
+          ]
+        },
+        {
+          "id": "t-3-6",
+          "title": "Prędkość, droga, czas i przyspieszenie",
+          "summary": "Ruch jednostajny prostoliniowy, przeliczanie m/s i km/h oraz przyspieszenie jako tempo zmiany prędkości.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.4",
+            "II.5",
+            "II.7",
+            "II.8"
+          ]
+        },
+        {
+          "id": "wykresy-ruchu",
+          "title": "Czytamy wykresy ruchu: prędkość, droga i przyspieszenie",
+          "summary": "Prędkość z wykresu s(t), droga jako pole prostokąta pod wykresem v(t), rysowanie wykresów z opisu ruchu oraz zmiana prędkości i przyspieszenie z wykresu v(t).",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6",
+            "II.9"
+          ]
+        },
+        {
+          "id": "pomiar-predkosci",
+          "title": "Doświadczenie: wyznaczamy prędkość z pomiaru drogi i czasu",
+          "summary": "Pomiar prędkości marszu przymiarem i stoperem (albo z nagrania wideo): plan, seria pomiarów, średnia, niepewność i wniosek.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.18.b",
+            "II.4"
+          ]
+        },
+        {
+          "id": "t-3-7",
+          "title": "Siła zmienia ruch: II zasada dynamiki Newtona",
+          "summary": "Zależność przyspieszenia od siły wypadkowej i masy (a = Fw / m), definicja 1 N i zadania obliczeniowe.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.15",
+            "II.18.a"
+          ]
+        },
+        {
+          "id": "t-3-p1-2",
+          "title": "Spadek swobodny: rozpędzanie przez grawitację",
+          "summary": "Spadek swobodny jako ruch jednostajnie przyspieszony z przyspieszeniem g i dlaczego masa nie przyspiesza spadania w próżni.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "praca-moc-energia",
+      "title": "Praca, moc i energia",
+      "summary": "Praca mechaniczna, formy energii i ich przemiany, zasada zachowania energii, obliczanie energii kinetycznej i potencjalnej oraz moc.",
+      "sections": [
+        "III"
+      ],
+      "lessons": [
+        {
+          "id": "t-3-8",
+          "title": "Praca mechaniczna: kiedy siła naprawdę wykonuje pracę?",
+          "summary": "Praca jako przekazywanie energii (W = F · s), jednostka 1 J oraz dlaczego trzymanie ciężaru w bezruchu daje 0 J pracy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.1"
+          ]
+        },
+        {
+          "id": "t-3-9",
+          "title": "Formy energii w przyrodzie i w urządzeniach",
+          "summary": "Energia kinetyczna, potencjalna grawitacji i sprężystości, cieplna, fal i elektryczna oraz łańcuchy ich przemian.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.3"
+          ]
+        },
+        {
+          "id": "t-3-10",
+          "title": "Zasada zachowania energii: nic nie ginie",
+          "summary": "Jakościowa księgowość energii, dlaczego huśtawka się zatrzymuje (rozpraszanie w ciepło) i dlaczego nie istnieje perpetuum mobile.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.5"
+          ]
+        },
+        {
+          "id": "t-3-p1-6",
+          "title": "Obliczamy energię kinetyczną i potencjalną grawitacji",
+          "summary": "Obliczenia Ek = mv²/2 i ΔEp = mgΔh, rola kwadratu prędkości w drodze hamowania i przemiany energii.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.3",
+            "III.4"
+          ]
+        },
+        {
+          "id": "t-3-p1-7",
+          "title": "Moc: jak szybko płynie energia?",
+          "summary": "Moc jako tempo wykonywania pracy i przekazywania energii (P = W / t), waty, kilowaty i proste zadania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wlasciwosci-materii",
+      "title": "Właściwości materii: masa, gęstość, siły międzycząsteczkowe",
+      "summary": "Masa i gęstość substancji, gęstość w różnych stanach skupienia, wyznaczanie gęstości ciał stałych oraz przyciąganie cząsteczek: spójność, przyleganie, napięcie powierzchniowe i menisk.",
+      "sections": [
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "masa-i-gestosc",
+          "title": "Masa i gęstość: kilogram żelaza czy kilogram pierza?",
+          "summary": "Jednostki masy i gęstości, gęstość jako cecha substancji, różnice gęstości w stanach skupienia i obliczenia ze związku ρ = m : V.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.1",
+            "V.2"
+          ]
+        },
+        {
+          "id": "wyznaczanie-gestosci",
+          "title": "Doświadczenie: wyznaczamy gęstość ciała stałego",
+          "summary": "Gęstość prostopadłościanu z wagi i przymiaru oraz kamienia z wagi i cylindra miarowego; rozpoznawanie substancji z tabeli gęstości.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.9.a",
+            "V.2"
+          ]
+        },
+        {
+          "id": "sily-miedzyczasteczkowe",
+          "title": "Cząsteczki się przyciągają: krople, menisk i napięcie powierzchniowe",
+          "summary": "Spójność i przyleganie, napięcie powierzchniowe i kształt kropel, menisk wklęsły i wypukły, włoskowatość – przykłady z codziennego życia.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cisnienie-i-plywanie",
+      "title": "Ciśnienie i pływanie ciał",
+      "summary": "Ciśnienie i jego jednostki, ciśnienie hydrostatyczne i prawo Pascala z pokazami, ciśnienie atmosferyczne oraz siła wyporu i prawo Archimedesa.",
+      "sections": [
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "t-3-p1-3",
+          "title": "Ciśnienie: dlaczego narty nie zapadają się w śniegu?",
+          "summary": "Związek ciśnienia, siły nacisku i pola powierzchni (p = F / S), paskale i przeliczanie jednostek pola.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.3",
+            "I.7"
+          ]
+        },
+        {
+          "id": "t-3-p1-4",
+          "title": "Ciśnienie w przyrodzie, technice i naszym ciele",
+          "summary": "Zwiększanie i zmniejszanie ciśnienia w narzędziach, przyrodzie i maszynach, ciśnienie w cieczach i podnośniki hydrauliczne.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.3",
+            "V.5",
+            "V.6"
+          ]
+        },
+        {
+          "id": "pokazy-cisnienia-cieczy",
+          "title": "Pokazy: prawo Pascala i ciśnienie w głębi cieczy",
+          "summary": "Kula Pascala, strumień z butelki i sonda z manometrem: ciśnienie rozchodzi się jednakowo w całej cieczy i rośnie z wysokością słupa cieczy.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.9.d",
+            "V.5",
+            "V.6"
+          ]
+        },
+        {
+          "id": "t-3-p1-5",
+          "title": "Ocean powietrza nad nami: ciśnienie atmosferyczne",
+          "summary": "Doświadczenia dowodzące ciśnienia atmosferycznego (szklanka z kartką, słomka, przyssawka, półkule magdeburskie) i barometr.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.4",
+            "V.9.b"
+          ]
+        },
+        {
+          "id": "t-3-p1-1",
+          "title": "Dlaczego statek pływa? Prawo Archimedesa",
+          "summary": "Siła wyporu równa ciężarowi wypartej cieczy, warunki pływania i tonięcia oraz okręty podwodne i balony.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.7",
+            "V.9.e"
+          ]
+        }
+      ]
+    }
+  ]
+}

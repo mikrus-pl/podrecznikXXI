@@ -1,0 +1,242 @@
+{
+  "id": "pp2026-lo-1-biologia-podstawowy",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 1,
+  "subjectId": "biologia",
+  "level": "podstawowy",
+  "variant": null,
+  "title": "Biologia",
+  "subtitle": "Klasa I liceum, zakres podstawowy – ewolucja, regulacja, ekologia, odporność i rozmnażanie, podstawa programowa 2026",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podręcznik biologii dla klasy I liceum w zakresie podstawowym (5 rozdziałów): mechanizmy ewolucji i dobór naturalny, regulacja nerwowa i hormonalna z krążeniem i oddychaniem, ekologia i wpływ człowieka na środowisko, odporność oraz rozmnażanie i zdrowie reprodukcyjne.",
+  "chapters": [
+    {
+      "id": "ewolucja-i-dobor",
+      "title": "Ewolucja i dobór naturalny",
+      "summary": "Gatunek jako izolowana pula genowa, specjacja, rodzaje doboru naturalnego, lekooporność bakterii jako ewolucja na naszych oczach oraz wpływ kryzysu klimatycznego na wymieranie gatunków.",
+      "sections": [
+        "IX",
+        "XI"
+      ],
+      "lessons": [
+        {
+          "id": "gatunek-i-dobor-naturalny",
+          "title": "Skąd się biorą gatunki? Izolacja i dobór naturalny",
+          "summary": "Biologiczna koncepcja gatunku, izolacja geograficzna, dobór naturalny a sztuczny oraz cztery typy doboru.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.4",
+            "IX.6",
+            "IX.7"
+          ]
+        },
+        {
+          "id": "lekoopornosc-bakterii",
+          "title": "Lekooporność bakterii: ewolucja na naszych oczach",
+          "summary": "Bakterie a wirusy, dlaczego antybiotyki nie działają na wirusy oraz jak dobór naturalny tworzy szczepy oporne.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.3",
+            "IX.4",
+            "IX.5"
+          ]
+        },
+        {
+          "id": "t-i-5",
+          "title": "Kryzys klimatyczny a tempo wymierania gatunków",
+          "summary": "Dlaczego obecne tempo ocieplenia wyprzedza adaptację ewolucyjną i migrację gatunków oraz jak prowadzi do utraty bioróżnorodności.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XI.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "komunikacja-i-regulacja",
+      "title": "Komunikacja i regulacja w organizmie człowieka",
+      "summary": "Synapsa i neuroprzekaźniki, sprzężenie zwrotne ujemne w regulacji hormonów tarczycy, łuk odruchowy i odruchy oraz transport gazów i substancji przez krew i limfę.",
+      "sections": [
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "synapsa-uklad-nagrody-hormony",
+          "title": "Synapsa, układ nagrody i sprzężenie zwrotne hormonów",
+          "summary": "Przekazywanie sygnału w synapsie, dopamina i mechanizm uzależnień oraz biologiczny termostat hormonów tarczycy i nadnerczy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.7.2",
+            "V.6.2",
+            "V.7.11"
+          ]
+        },
+        {
+          "id": "t-iv-3",
+          "title": "Łuk odruchowy i odruchy w codziennych czynnościach",
+          "summary": "Pięć elementów łuku odruchowego, szybka ścieżka przez rdzeń kręgowy oraz porównanie odruchów bezwarunkowych i warunkowych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.7.3",
+            "V.7.4"
+          ]
+        },
+        {
+          "id": "t-iv-5",
+          "title": "Transport gazów i substancji we krwi oraz limfie",
+          "summary": "Współdziałanie ruchów oddechowych, pracy serca, obiegu krwi oraz limfy w transporcie tlenu, CO₂, składników pokarmowych, hormonów i zbędnych metabolitów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.4.2",
+            "V.4.3",
+            "V.4.6",
+            "V.4.8",
+            "V.4.11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ekologia-i-srodowisko",
+      "title": "Ekologia i wpływ człowieka na środowisko",
+      "summary": "Zależności pokarmowe, przepływ energii i obieg materii, bioindykacja, wpływ człowieka na różnorodność biologiczną i zrównoważony rozwój.",
+      "sections": [
+        "X",
+        "XI"
+      ],
+      "lessons": [
+        {
+          "id": "t-ii-2",
+          "title": "Struktura troficzna i stabilność ekosystemu",
+          "summary": "Producenci, konsumenci, destruenci, sieci pokarmowe, reguła 10%, gatunki kluczowe i kaskady troficzne.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.11",
+            "X.12"
+          ]
+        },
+        {
+          "id": "t-ii-3",
+          "title": "Wpływ człowieka na ekosystemy, gatunki wskaźnikowe i zrównoważony rozwój",
+          "summary": "Ekosystemy naturalne, półnaturalne i antropogeniczne, bioindykacja porostowa i wodna oraz lokalne działania na rzecz zrównoważonego rozwoju.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.4",
+            "XI.3",
+            "XI.7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "odpornosc-czlowieka",
+      "title": "Odporność człowieka",
+      "summary": "Bariery nieswoiste, odporność czynna i bierna, pamięć immunologiczna, szczepienia, alergie i choroby autoimmunologiczne.",
+      "sections": [
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "t-v-3",
+          "title": "Naturalne bariery ochronne i pamięć immunologiczna",
+          "summary": "Nieswoiste bariery organizmu, weryfikacja metod wspierania odporności, odporność czynna i bierna oraz rola komórek pamięci.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.3.1",
+            "V.3.2"
+          ]
+        },
+        {
+          "id": "t-v-6",
+          "title": "Jak działają szczepionki i odporność populacyjna",
+          "summary": "Trening pamięci immunologicznej, mechanizm odporności zbiorowiskowej oraz fakty naukowe o składzie szczepionek i NOP kontra dezinformacja.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.3.2"
+          ]
+        },
+        {
+          "id": "t-v-8",
+          "title": "Alergie i choroby autoimmunologiczne",
+          "summary": "Nadwrażliwość na alergeny i czytanie etykiet, łuszczyca, Hashimoto, cukrzyca typu 1A i RZS oraz codzienne wsparcie osób chorych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.3.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rozmnazanie-czlowieka",
+      "title": "Rozmnażanie i zdrowie reprodukcyjne",
+      "summary": "Cykl menstruacyjny i jego regulacja hormonalna, zapłodnienie, ciąża i badania prenatalne, antykoncepcja hormonalna i profilaktyka chorób przenoszonych drogą płciową.",
+      "sections": [
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "t-vi-1",
+          "title": "Cykl menstruacyjny i jego regulacja hormonalna",
+          "summary": "Współpraca FSH, LH, estrogenów i progesteronu, przemiany w jajniku i endometrium oraz ich znaczenie dla zdrowia i samopoczucia.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.10.2"
+          ]
+        },
+        {
+          "id": "t-vi-2",
+          "title": "Zapłodnienie, ciąża, badania prenatalne i połóg",
+          "summary": "Od zapłodnienia i implantacji przez trzy trymestry ciąży, rolę badań prenatalnych i fazy porodu aż po połóg i wsparcie bliskich.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.10.4"
+          ]
+        },
+        {
+          "id": "t-vi-3",
+          "title": "Metody regulacji urodzeń i profilaktyka chorób przenoszonych drogą płciową",
+          "summary": "Mechanizmy, skuteczność i działania niepożądane metod regulacji urodzeń oraz drogi zakażenia, badania profilaktyczne i szczepienia chroniące przed STI.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.10.3",
+            "V.10.6"
+          ]
+        }
+      ]
+    }
+  ]
+}

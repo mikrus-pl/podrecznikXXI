@@ -1,0 +1,587 @@
+{
+  "id": "pp2025-sp-8-fizyka",
+  "versionId": "pp2025",
+  "school": "sp",
+  "grade": 8,
+  "subjectId": "fizyka",
+  "level": null,
+  "variant": null,
+  "title": "Fizyka",
+  "subtitle": "Klasa VIII – elektryczność, magnetyzm, fale, dźwięk i światło, podstawa programowa 2025",
+  "version": "0.2.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podręcznik fizyki dla klasy VIII (7 rozdziałów): ładunek, elektroskop i indukcja, magnetyzm z elektromagnesem i silnikiem, prąd elektryczny, przewodniki i izolatory, domowa sieć, drgania, fale i dźwięk, światło (cień, odbicie, zwierciadła, załamanie, soczewki, wady wzroku, rozszczepienie), fale elektromagnetyczne oraz doświadczenia i projekty.",
+  "chapters": [
+    {
+      "id": "ladunek-pole-magnes",
+      "title": "Ładunek i pole elektryczne",
+      "summary": "Elektryzowanie przez potarcie, dotyk i indukcję, oddziaływanie ładunków, pole elektryczne, elektroskop i ładunek elementarny.",
+      "sections": [
+        "VI"
+      ],
+      "lessons": [
+        {
+          "id": "ladunek-i-pole",
+          "title": "Siła bez dotyku: ładunek i jego pole",
+          "summary": "Dwa rodzaje ładunku i pole elektryczne – mapa pchnięć w pustej przestrzeni.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.1",
+            "VI.2",
+            "VI.15.b"
+          ]
+        },
+        {
+          "id": "elektroskop",
+          "title": "Dotyk przenosi ładunek: elektroskop i ładunek elementarny",
+          "summary": "Elektryzowanie przez dotyk, budowa i działanie elektroskopu, ładunek jako wielokrotność ładunku elementarnego i jednostka 1 C.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.1",
+            "VI.5",
+            "VI.6",
+            "VI.15.a"
+          ]
+        },
+        {
+          "id": "indukcja-elektrostatyczna",
+          "title": "Ładunek bez dotykania: indukcja elektrostatyczna",
+          "summary": "Naelektryzowane ciało przesuwa elektrony w metalu na odległość: przyciąganie ciał obojętnych, elektryzowanie przez indukcję i rozpoznawanie znaku ładunku elektroskopem.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.4",
+            "VI.5",
+            "VI.15.a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "magnetyzm",
+      "title": "Magnetyzm",
+      "summary": "Magnesy i kompas, pole magnetyczne prądu, materiały magnetyczne, elektromagnes i silnik elektryczny.",
+      "sections": [
+        "VII"
+      ],
+      "lessons": [
+        {
+          "id": "magnes-kompas-prad",
+          "title": "Magnes, kompas i prąd: pole magnetyczne",
+          "summary": "Kompas jako próbnik pola magnesu. Prąd, czyli ładunki w ruchu, też wytwarza pole magnetyczne.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.1",
+            "VII.2",
+            "VII.4",
+            "VII.7.a",
+            "VII.7.b"
+          ]
+        },
+        {
+          "id": "magnes-i-zelazo",
+          "title": "Magnes i żelazo: materiały magnetyczne",
+          "summary": "Które materiały przyciąga magnes, jak namagnesowuje żelazo, magnes chwilowy i trwały oraz zastosowania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.3"
+          ]
+        },
+        {
+          "id": "elektromagnes",
+          "title": "Elektromagnes: magnes, który można wyłączyć",
+          "summary": "Zwojnica z rdzeniem, bieguny z reguły prawej dłoni, od czego zależy siła elektromagnesu, oddziaływanie z magnesem i zastosowania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.5"
+          ]
+        },
+        {
+          "id": "silnik-elektryczny",
+          "title": "Silnik elektryczny: magnesy, które się gonią",
+          "summary": "Elektromagnes na osi między magnesami, rola komutatora i przemiana energii elektrycznej w mechaniczną.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.6",
+            "VII.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prad-elektryczny",
+      "title": "Prąd elektryczny",
+      "summary": "Prąd w metalu, przewodniki i izolatory, obwód i przemiany energii, schematy, napięcie i natężenie, opór i prawo Ohma, domowa sieć i bezpieczeństwo.",
+      "sections": [
+        "VI"
+      ],
+      "lessons": [
+        {
+          "id": "co-plynie-w-przewodzie",
+          "title": "Co płynie w przewodzie? Metal od środka",
+          "summary": "Jony, swobodne elektrony i pole elektryczne w przewodzie. Elektrony suną wolniej niż ślimak, a żarówka świeci od razu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.3",
+            "VI.7"
+          ]
+        },
+        {
+          "id": "kto-niesie-energie",
+          "title": "Obwód: elektrony krążą, a energia?",
+          "summary": "Elektrony krążą w kółko i się nie zużywają. Energię z baterii do żarówki niesie pole wokół przewodów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.7",
+            "VI.11"
+          ]
+        },
+        {
+          "id": "t-4-2",
+          "title": "Budujemy obwody elektryczne i badamy skutki przepływu prądu",
+          "summary": "Elementy obwodu, połączenia szeregowe i równoległe, zwarcie oraz cieplne, magnetyczne, świetlne i chemiczne skutki prądu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.11",
+            "VI.13",
+            "VI.15.d"
+          ]
+        },
+        {
+          "id": "t-4-3",
+          "title": "Napięcie, natężenie i miernik uniwersalny",
+          "summary": "Wolt i amper, schematy z miernikami oraz dlaczego woltomierz wpinamy równolegle, a amperomierz szeregowo.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.8",
+            "VI.9",
+            "VI.13",
+            "VI.15.d"
+          ]
+        },
+        {
+          "id": "przewodnik-czy-izolator",
+          "title": "Przewodnik czy izolator? Badamy to w obwodzie",
+          "summary": "Badanie w obwodzie z żarówką i amperomierzem, które substancje przewodzą prąd; elektrony w metalu i jony w wodzie z solą.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.3",
+            "VI.15.c"
+          ]
+        },
+        {
+          "id": "t-4-p1-1",
+          "title": "Opornik, żarówka i dioda: jak prąd zależy od napięcia?",
+          "summary": "Badanie zależności I(U): liniowy opornik (prawo Ohma), rozgrzewający się żarnik żarówki i jednokierunkowa dioda LED.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.12",
+            "VI.15.e"
+          ]
+        },
+        {
+          "id": "t-4-4",
+          "title": "Domowa sieć elektryczna: bezpiecznie i oszczędnie",
+          "summary": "Przewody L, N i uziemienie PE, wyłącznik nadprądowy i różnicowoprądowy RCD, zasady bezpieczeństwa i oszczędzanie prądu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.10",
+            "VI.14"
+          ]
+        },
+        {
+          "id": "t-4-p1-2",
+          "title": "Próbnik napięcia: bezpieczne sprawdzanie gniazdka",
+          "summary": "Jak działa próbnik z neonówką i dużym opornikiem, odróżnianie fazy od zera oraz zasady bezpiecznego testu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.12",
+            "VI.14"
+          ]
+        },
+        {
+          "id": "t-p1-2-f",
+          "title": "Spacer badawczy: rzeczywista instalacja elektryczna",
+          "summary": "Bezpieczne rozpoznawanie rozdzielnicy, bezpieczników, wyłącznika RCD, licznika kWh i tabliczek znamionowych pod opieką nauczyciela.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.10",
+            "VI.14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drgania-fale-dzwiek",
+      "title": "Drgania, fale i dźwięk",
+      "summary": "Ruch drgający, okres i częstotliwość, fala mechaniczna, długość i prędkość fali, dźwięk, jego wysokość i głośność.",
+      "sections": [
+        "VIII"
+      ],
+      "lessons": [
+        {
+          "id": "drgania-okres-czestotliwosc",
+          "title": "Tam i z powrotem: drgania, okres i częstotliwość",
+          "summary": "Ruch drgający, okres i częstotliwość; obliczenia z f = 1/T.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.1",
+            "VIII.2",
+            "VIII.8.a"
+          ]
+        },
+        {
+          "id": "fala-na-sznurze",
+          "title": "Fala na sznurze: drganie, które wędruje",
+          "summary": "Jak powstaje fala mechaniczna i co się w niej przemieszcza (a co nie).",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.3"
+          ]
+        },
+        {
+          "id": "dlugosc-i-predkosc-fali",
+          "title": "Długość fali i jej prędkość",
+          "summary": "Długość fali, prędkość, okres i częstotliwość – obliczenia dla fal na sznurze, na wodzie i dźwięku.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.4"
+          ]
+        },
+        {
+          "id": "dzwiek-drgania-powietrza",
+          "title": "Dźwięk: drgania, które słyszymy",
+          "summary": "Źródła dźwięku, zagęszczenia i rozrzedzenia powietrza, dźwięk potrzebuje ośrodka.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.5"
+          ]
+        },
+        {
+          "id": "wysokosc-dzwieku",
+          "title": "Wysoki czy niski? Wysokość dźwięku",
+          "summary": "Wysokość dźwięku a częstotliwość: struny, kamerton, butelki z wodą.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.6",
+            "VIII.7",
+            "VIII.8.b"
+          ]
+        },
+        {
+          "id": "powtorka-fale-dzwiek",
+          "title": "Powtórka: drgania, fale i dźwięk",
+          "summary": "Porządkujemy pojęcia i ćwiczymy obliczenia.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.1",
+            "VIII.3",
+            "VIII.4",
+            "VIII.5",
+            "VIII.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swiatlo",
+      "title": "Światło: cienie, lustra, soczewki i barwy",
+      "summary": "Prostoliniowe rozchodzenie się światła, cień i półcień, prawo odbicia, odbicie rozproszone, zwierciadła płaskie i kuliste, camera obscura, załamanie światła, soczewki, wady wzroku i rozszczepienie światła.",
+      "sections": [
+        "IX"
+      ],
+      "lessons": [
+        {
+          "id": "swiatlo-biegnie-prosto",
+          "title": "Dlaczego widzimy? Światło biegnie prosto",
+          "summary": "Źródła światła, promień, widzenie dzięki światłu docierającemu do oka.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.1",
+            "IX.12.a"
+          ]
+        },
+        {
+          "id": "cien-i-polcien",
+          "title": "Cień i półcień",
+          "summary": "Cień i półcień za przeszkodą; gdzie jest źródło światła?",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.1"
+          ]
+        },
+        {
+          "id": "prawo-odbicia",
+          "title": "Odbicie światła: kąt padania i kąt odbicia",
+          "summary": "Doświadczalne odkrycie prawa odbicia i jego zastosowania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.2"
+          ]
+        },
+        {
+          "id": "odbicie-gladkie-chropowate",
+          "title": "Lustro czy kartka? Odbicie od powierzchni gładkiej i chropowatej",
+          "summary": "Odbicie zwierciadlane i rozproszone; dlaczego kartka nie jest lustrem.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.3"
+          ]
+        },
+        {
+          "id": "obraz-w-lustrze",
+          "title": "Jak powstaje obraz w lustrze?",
+          "summary": "Bieg promieni i obraz pozorny w zwierciadle płaskim.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.5",
+            "IX.12.a"
+          ]
+        },
+        {
+          "id": "zwierciadla-kuliste",
+          "title": "Zwierciadła wklęsłe i wypukłe",
+          "summary": "Odbicie od powierzchni kulistej, ognisko i ogniskowa, bieg promieni z punktu w zwierciadle płaskim, wklęsłym i wypukłym oraz zastosowania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.2",
+            "IX.4"
+          ]
+        },
+        {
+          "id": "camera-obscura",
+          "title": "Camera obscura: pudełko, które rysuje światłem",
+          "summary": "Budujemy kamerę otworkową i rysujemy bieg promieni.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.1"
+          ]
+        },
+        {
+          "id": "zalamanie-swiatla",
+          "title": "Złamana łyżeczka: załamanie światła",
+          "summary": "Załamanie światła na granicy powietrza i wody – doświadczenia i jakościowe prawo załamania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.6",
+            "IX.12.a"
+          ]
+        },
+        {
+          "id": "soczewki",
+          "title": "Soczewki skupiające i rozpraszające",
+          "summary": "Bieg promieni równoległych przez soczewki, ognisko i ogniskowa, konstrukcja obrazu i lupa.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.7",
+            "IX.12.a"
+          ]
+        },
+        {
+          "id": "wady-wzroku",
+          "title": "Krótkowzroczność i dalekowzroczność: soczewki w okularach",
+          "summary": "Oko jako układ soczewek, akomodacja, krótkowzroczność i dalekowzroczność oraz ich korekcja soczewkami rozpraszającymi i skupiającymi.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.8"
+          ]
+        },
+        {
+          "id": "rozszczepienie-swiatla",
+          "title": "Światło białe i barwy tęczy: rozszczepienie w pryzmacie",
+          "summary": "Światło białe jako mieszanina barw, widmo z pryzmatu, jednobarwne światło lasera i powstawanie tęczy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.9",
+            "IX.10",
+            "IX.12.b"
+          ]
+        },
+        {
+          "id": "powtorka-swiatlo",
+          "title": "Powtórka: światło",
+          "summary": "Porządkujemy wiadomości o świetle.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.1",
+            "IX.2",
+            "IX.3",
+            "IX.5",
+            "IX.6"
+          ]
+        },
+        {
+          "id": "sprawdzian-fale-swiatlo",
+          "title": "Sprawdzian: fale, dźwięk i światło",
+          "summary": "Sprawdzian z działu 2.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.1",
+            "VIII.3",
+            "VIII.4",
+            "VIII.5",
+            "VIII.6",
+            "IX.1",
+            "IX.2",
+            "IX.3",
+            "IX.5",
+            "IX.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fale-elektromagnetyczne",
+      "title": "Fale elektromagnetyczne",
+      "summary": "Światło jako fala elektromagnetyczna oraz rodzaje fal elektromagnetycznych – od radiowych po gamma – i ich zastosowania.",
+      "sections": [
+        "IX"
+      ],
+      "lessons": [
+        {
+          "id": "skad-sie-bierze-swiatlo",
+          "title": "Potrząśnij ładunkiem: skąd się bierze światło",
+          "summary": "Drgający ładunek wysyła w pole zmarszczkę, która biegnie z prędkością światła. To jest fala elektromagnetyczna.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.11"
+          ]
+        },
+        {
+          "id": "swiatlo-ktorego-nie-widac",
+          "title": "Światło, którego nie widać: rodzina fal elektromagnetycznych",
+          "summary": "Fale radiowe, mikrofale, podczerwień, światło widzialne, nadfiolet, promieniowanie rentgenowskie i gamma różnią się tylko częstotliwością.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doswiadczenia-i-projekty",
+      "title": "Doświadczenia i projekty",
+      "summary": "Własne badanie od pytania do wniosku, doświadczenie pokazowe i projekt z obliczeniami zużycia energii.",
+      "sections": [
+        "I"
+      ],
+      "lessons": [
+        {
+          "id": "t-p1-1",
+          "title": "Laboratorium badawcze: własny problem od pytania do wniosku",
+          "summary": "Przewodnik zespołowego badania od wyboru problemu i hipotezy przez pomiary z kontrolą zmiennych aż po analizę niepewności i wnioski.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2",
+            "I.3",
+            "I.4",
+            "I.5"
+          ]
+        },
+        {
+          "id": "t-p1-2-a",
+          "title": "Doświadczenie pokazowe: zjawisko fizyczne na żywo",
+          "summary": "Jak zaplanować, bezpiecznie przetestować i poprowadzić na forum klasy angażujący pokaz fizyczny z hipotezami publiczności.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.4",
+            "I.9"
+          ]
+        },
+        {
+          "id": "t-p1-2-b",
+          "title": "Projekt interdyscyplinarny: fizyka w codziennym życiu",
+          "summary": "Rozwiązywanie realnych problemów łączących fizykę z matematyką i ekologią: audyt energetyczny, bezpieczna jazda rowerem, izolacja cieplna.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.10",
+            "III.4"
+          ]
+        }
+      ]
+    }
+  ]
+}

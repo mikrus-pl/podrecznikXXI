@@ -1,0 +1,165 @@
+{
+  "id": "pp2026-lo-3-biologia-podstawowy",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 3,
+  "subjectId": "biologia",
+  "level": "podstawowy",
+  "variant": null,
+  "title": "Biologia",
+  "subtitle": "Klasa III liceum, zakres podstawowy – homeostaza, wydalanie i biotechnologia tradycyjna, podstawa programowa 2026",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podręcznik biologii dla klasy III liceum w zakresie podstawowym (3 rozdziały): termoregulacja i osmoregulacja, praca nerek i hormonalna regulacja tworzenia moczu, biotechnologia tradycyjna (fermentacja, oczyszczanie ścieków, biodegradacja) oraz powtórka.",
+  "chapters": [
+    {
+      "id": "homeostaza-czlowieka",
+      "title": "Homeostaza – termoregulacja i gospodarka wodna",
+      "summary": "Struktury termoregulacji i aklimatyzacja, ciśnienie osmotyczne płynów ustrojowych i bilans wody, praca nefronu oraz wazopresyna i aldosteron.",
+      "sections": [
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "termoregulacja-i-struktury-regulacji-temperatury",
+          "title": "Termostat w głowie: jak podwzgórze, skóra, naczynia krwionośne i mięśnie utrzymują 36,6°C?",
+          "summary": "Lokalizacja i współdziałanie termoreceptorów, podwzgórza, naczyń skórnych, gruczołów potowych i mięśni szkieletowych w utrzymaniu stałej temperatury.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.1.5",
+            "V.9.1"
+          ]
+        },
+        {
+          "id": "adaptacja-termiczna-i-rytm-dobowy",
+          "title": "Adaptacja termiczna i rytm dobowy temperatury: dlaczego nad ranem jest Ci chłodniej, a wieczorem cieplej?",
+          "summary": "Mechanizmy aklimatyzacji do upału i chłodu, fizjologiczny rytm dobowy temperatury wewnętrznej oraz czynniki zaburzające ten rytm.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.1.5"
+          ]
+        },
+        {
+          "id": "cisnienie-osmotyczne-i-bilans-wody",
+          "title": "Ciśnienie osmotyczne płynów ustrojowych i bilans wody: jak ciało broni się przed odwodnieniem?",
+          "summary": "Znaczenie stałego ciśnienia osmotycznego dla komórek, bilans przychodu i strat wody oraz skuteczne nawadnianie w upale i podczas wysiłku.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.1.5"
+          ]
+        },
+        {
+          "id": "nerka-filtracja-resorpcja-i-wplyw-soli",
+          "title": "Nerka z bliska: filtracja, resorpcja oraz dlaczego nadmiar soli i brak wody przeciążają nefrony?",
+          "summary": "Przebieg filtracji kłębuszkowej i resorpcji zwrotnej w nefronie oraz skutki diety bogatej w sód i przewlekłego niedoboru wody.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.5.1",
+            "V.5.2",
+            "V.5.3"
+          ]
+        },
+        {
+          "id": "wazopresyna-i-aldosteron-sterowanie-nerkami",
+          "title": "Wazopresyna (ADH) i aldosteron: jak hormony sterują zagęszczaniem moczu i ciśnieniem osmotycznym krwi?",
+          "summary": "Mechanizm działania wazopresyny na akwaporyny i aldosteronu na resorpcję sodu oraz ich wpływ na objętość moczu, ciśnienie osmotyczne i częstość mikcji.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.5.3",
+            "V.1.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biotechnologia-tradycyjna",
+      "title": "Biotechnologia tradycyjna – mikroorganizmy w służbie człowieka",
+      "summary": "Fermentacja w żywności i przemyśle, doświadczenie z drożdżami (temperatura i stężenie cukru), bioreaktory, kompostowanie, oczyszczanie ścieków i bioremediacja.",
+      "sections": [
+        "VIII",
+        "III",
+        "II",
+        "X"
+      ],
+      "lessons": [
+        {
+          "id": "fermentacja-w-kuchni-i-przemysle",
+          "title": "Mikroorganizmy w służbie kuchni i przemysłu: fermentacja w żywności, kiszonkach i piekarnictwie",
+          "summary": "Rola bakterii fermentacji mlekowej i drożdży w przetwarzaniu żywności, dlaczego kiszonki nie pleśnieją oraz przemysłowe zastosowania fermentacji.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.1",
+            "VIII.2",
+            "III.3.2"
+          ]
+        },
+        {
+          "id": "eksperyment-fermentacji-drozdzy",
+          "title": "Laboratorium: jak temperatura i stężenie cukru zmieniają tempo fermentacji drożdży?",
+          "summary": "Projektowanie, przeprowadzenie i interpretacja eksperymentu z fermentacją drożdży w zmiennych warunkach termicznych i osmotycznych.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.2.3",
+            "II.4"
+          ]
+        },
+        {
+          "id": "bioreaktory-bioremediacja-i-biopaliwa",
+          "title": "Mikroorganizmy sprzątają planetę: bioreaktory, kompostowanie, bioremediacja i biopaliwa kontra paliwa kopalne",
+          "summary": "Rola mikroorganizmów w obiegu materii, bioreaktorach, oczyszczaniu ścieków, bioremediacji gleb oraz rzetelne porównanie biopaliw z paliwami kopalnymi.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.2",
+            "X.12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "powtorka-bio-lo3",
+      "title": "Powtórka",
+      "summary": "Powtórka klasy III: homeostaza, nerki, hormony gospodarki wodnej i biotechnologia.",
+      "sections": [
+        "V",
+        "VIII"
+      ],
+      "lessons": [
+        {
+          "id": "powtorka-homeostaza-i-biotechnologia",
+          "title": "Wielka powtórka: homeostaza, nerki, hormony wodne i biotechnologia XXI wieku",
+          "summary": "Syntetyczne podsumowanie klasy III z zadaniami łączącymi fizjologię homeostazy ze współczesną biotechnologią.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.1.5",
+            "V.5.1",
+            "V.5.3",
+            "V.9.1",
+            "VIII.2"
+          ]
+        }
+      ]
+    }
+  ]
+}

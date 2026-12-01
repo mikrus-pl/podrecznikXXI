@@ -1,0 +1,331 @@
+{
+  "id": "pp2025-sp-5-biologia",
+  "versionId": "pp2025",
+  "school": "sp",
+  "grade": 5,
+  "subjectId": "biologia",
+  "level": null,
+  "variant": null,
+  "title": "Biologia",
+  "subtitle": "Klasa V – komórka, systematyka i świat roślin, podstawa programowa 2025",
+  "version": "0.2.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podręcznik biologii dla klasy V (3 rozdziały): metoda naukowa, mikroskop i budowa komórki, porównanie komórek różnych organizmów i poziomy budowy organizmu, nazwy gatunków, czynności życiowe i fotosynteza, pięć królestw, wirusy, bakterie, grzyby i porosty oraz mchy, paprocie, rośliny nasienne, rodzime drzewa i kiełkowanie nasion.",
+  "chapters": [
+    {
+      "id": "komorka",
+      "title": "Komórka – cegiełka życia",
+      "summary": "Jak pracuje biolog, mikroskop i pierwszy preparat, budowa komórki, teoria komórkowa, komórki bakterii, roślin, grzybów i zwierząt oraz droga od komórki do organizmu.",
+      "sections": [
+        "I"
+      ],
+      "lessons": [
+        {
+          "id": "jak-pracuje-biolog",
+          "title": "Jak pracuje biolog? Pytanie, hipoteza, eksperyment",
+          "summary": "Metoda naukowa na przykładzie doświadczenia z drożdżami: próba badawcza i kontrolna, zmienna, wniosek.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.5"
+          ]
+        },
+        {
+          "id": "mikroskop",
+          "title": "Mikroskop – okno do niewidzialnego świata",
+          "summary": "Budowa mikroskopu optycznego, droga światła, powiększenie; od Leeuwenhoeka do dziś.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2"
+          ]
+        },
+        {
+          "id": "pierwszy-preparat",
+          "title": "Pierwszy preparat: komórki z Twojego policzka",
+          "summary": "Jak przygotować preparat świeży, wybarwić go i ustawić ostrość; obserwacja komórek nabłonka.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2"
+          ]
+        },
+        {
+          "id": "komorka-czlowieka",
+          "title": "Zajrzyj do wnętrza komórki",
+          "summary": "Błona komórkowa, cytozol, jądro i inne organelle komórki człowieka oraz ich zadania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2"
+          ]
+        },
+        {
+          "id": "teoria-komorkowa",
+          "title": "Wszystko, co żyje, składa się z komórek",
+          "summary": "Założenia teorii komórkowej, historia odkryć, podział komórki.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2"
+          ]
+        },
+        {
+          "id": "komorki-roznych-organizmow",
+          "title": "Komórki roślin, grzybów i bakterii",
+          "summary": "Porównanie czterech typów komórek: co je łączy, a co różni.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2",
+            "I.3"
+          ]
+        },
+        {
+          "id": "od-komorki-do-organizmu",
+          "title": "Jedna komórka czy miliardy? Od komórki do organizmu",
+          "summary": "Czynności życiowe jednokomórkowca i poziomy organizacji organizmu wielokomórkowego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.6"
+          ]
+        },
+        {
+          "id": "powtorka-komorka",
+          "title": "Powtórka: komórka pod lupą",
+          "summary": "Zebranie wiadomości o mikroskopie, budowie komórek, teorii komórkowej i poziomach organizacji przed sprawdzianem.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.2",
+            "I.3",
+            "I.5"
+          ]
+        },
+        {
+          "id": "sprawdzian-komorka",
+          "title": "Sprawdzian: komórka",
+          "summary": "Sprawdzian przekrojowy z rozdziału o metodzie naukowej, mikroskopie, budowie czterech typów komórek i poziomach organizacji.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.2",
+            "I.3",
+            "I.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "krolestwa-wirusy-bakterie-grzyby",
+      "title": "Systematyka, wirusy, bakterie i grzyby",
+      "summary": "Dwuimienne nazwy gatunków, czynności życiowe i fotosynteza, pięć królestw i cechy, po których przypisujemy do nich organizmy, wirusy jako bezkomórkowe formy materii, budowa, czynności życiowe i znaczenie bakterii oraz grzyby i porosty.",
+      "sections": [
+        "I",
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "systematyka-i-fotosynteza",
+          "title": "Imiona gatunków i moc fotosyntezy",
+          "summary": "Dwuimienne nazewnictwo Karola Linneusza, samożywność i cudzożywność oraz rola fotosyntezy w podtrzymywaniu życia i klimatu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.1.1",
+            "I.4",
+            "I.6"
+          ]
+        },
+        {
+          "id": "krolestwa-organizmow",
+          "title": "Pięć królestw – do której grupy należy organizm?",
+          "summary": "Od królestwa do gatunku, pięć królestw i klucz: jądro, chloroplasty, ściana komórkowa i liczba komórek.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.1.2",
+            "II.1.1"
+          ]
+        },
+        {
+          "id": "wirusy",
+          "title": "Wirusy – na granicy życia",
+          "summary": "Budowa wirusa, dlaczego nie jest organizmem, namnażanie w komórce oraz drogi zakażenia i ochrona przed grypą, ospą wietrzną, różyczką, świnką, odrą i AIDS.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.2.1",
+            "II.2.2"
+          ]
+        },
+        {
+          "id": "bakterie-gdzie-i-jak-zyja",
+          "title": "Bakterie – gdzie żyją i jak żyją?",
+          "summary": "Miejsca występowania i kształty bakterii, odżywianie, oddychanie, rozmnażanie przez podział i przetrwalniki.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.3.1",
+            "II.3.2"
+          ]
+        },
+        {
+          "id": "znaczenie-bakterii",
+          "title": "Bakterie pożyteczne i chorobotwórcze",
+          "summary": "Bakterie w obiegu materii i w służbie człowieka oraz drogi zakażenia i profilaktyka gruźlicy, boreliozy, tężca i salmonellozy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.3.4",
+            "II.3.3"
+          ]
+        },
+        {
+          "id": "grzyby-budowa-i-srodowisko",
+          "title": "Grzyby – ani rośliny, ani zwierzęta",
+          "summary": "Grzybnia, strzępki i owocnik, cechy grzybów, grzyby jedno- i wielokomórkowe oraz środowiska życia grzybów i porostów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.5.1",
+            "II.5.2",
+            "II.5.3"
+          ]
+        },
+        {
+          "id": "zycie-i-znaczenie-grzybow",
+          "title": "Jak żyją grzyby i do czego są potrzebne?",
+          "summary": "Odżywianie i oddychanie grzybów, mikoryza i porosty, znaczenie grzybów w przyrodzie i dla człowieka, porosty jako wskaźnik czystości powietrza.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.5.4",
+            "II.5.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systematyka-i-rosliny",
+      "title": "Rośliny – od mchów do drzew liściastych",
+      "summary": "Mchy, paprocie, skrzypy i widłaki – budowa i rozpoznawanie, rośliny nagonasienne i rodzime drzewa iglaste, laboratorium z sosną i jabłonią, formy roślin okrytonasiennych i rodzime drzewa liściaste, rozsiewanie nasion oraz doświadczenie z kiełkowaniem.",
+      "sections": [
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "mchy-paprocie-i-nasienne",
+          "title": "Od mchów i paproci do roślin nasiennych",
+          "summary": "Rozpoznawanie mchów, paproci, roślin nagonasiennych i okrytonasiennych oraz ich znaczenie dla wody, gleby i klimatu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.4.1.a",
+            "II.4.2.a",
+            "II.4.2.c",
+            "II.4.3.a",
+            "II.4.4.g"
+          ]
+        },
+        {
+          "id": "rozpoznawanie-mchow-i-paprociowych",
+          "title": "Atlas: rozpoznaj mech, paproć, skrzyp i widłak",
+          "summary": "Cechy mchów i trzech grup paprociowych oraz klucz do rozpoznawania nieznanej rośliny zarodnikowej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.4.1.b",
+            "II.4.2.b"
+          ]
+        },
+        {
+          "id": "drzewa-iglaste",
+          "title": "Sosna, świerk, jodła… Nasze drzewa iglaste",
+          "summary": "Rozpoznawanie sosny, świerka, jodły, modrzewia, cisa i jałowca po igłach i szyszkach oraz znaczenie roślin nagonasiennych w przyrodzie i dla człowieka.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.4.3.b",
+            "II.4.3.c"
+          ]
+        },
+        {
+          "id": "laboratorium-nagonasienne-okrytonasienne",
+          "title": "Laboratorium: sosna i jabłoń pod lupą",
+          "summary": "Obserwacje makroskopowe szyszek, igieł, liści, kwiatów i owoców roślin nagonasiennych i okrytonasiennych.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.4.3.a",
+            "II.4.4.b",
+            "II.4.4.c",
+            "II.4.5"
+          ]
+        },
+        {
+          "id": "formy-roslin-i-drzewa-lisciaste",
+          "title": "Zielne, krzewinki, krzewy i drzewa. Nasze drzewa liściaste",
+          "summary": "Formy roślin okrytonasiennych oraz rozpoznawanie dębu, klonu, lipy, brzozy, buka, olchy i jesionu po liściach, owocach i korze.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.4.4.a",
+            "II.4.4.f"
+          ]
+        },
+        {
+          "id": "rozprzestrzenianie-nasion",
+          "title": "Jak podróżują nasiona?",
+          "summary": "Dlaczego rośliny rozsiewają nasiona daleko i jak pomagają im w tym wiatr, zwierzęta, woda i budowa owoców.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.4.4.e"
+          ]
+        },
+        {
+          "id": "kielkowanie-nasion",
+          "title": "Doświadczenie: co jest potrzebne do kiełkowania nasion?",
+          "summary": "Planowanie i przeprowadzenie doświadczenia z fasolą: wpływ wody, światła i temperatury na kiełkowanie, wnioski i co zrobić, gdy wynik wyjdzie inaczej.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.4.4.d"
+          ]
+        }
+      ]
+    }
+  ]
+}

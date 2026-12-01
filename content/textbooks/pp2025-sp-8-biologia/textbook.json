@@ -1,0 +1,342 @@
+{
+  "id": "pp2025-sp-8-biologia",
+  "versionId": "pp2025",
+  "school": "sp",
+  "grade": 8,
+  "subjectId": "biologia",
+  "level": null,
+  "variant": null,
+  "title": "Biologia",
+  "subtitle": "Klasa VIII – genetyka, ewolucja, ekologia i ochrona przyrody, podstawa programowa 2025",
+  "version": "0.2.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podręcznik biologii dla klasy VIII (3 rozdziały): DNA i jego replikacja, mutacje, nowotwory, krzyżówki jednogenowe, grupy krwi, dziedziczenie płci i ewolucja z miejscem człowieka wśród zwierząt, ekologia populacji i ekosystemów oraz różnorodność biologiczna i formy jej ochrony, gatunki inwazyjne i wpływ człowieka na klimat.",
+  "chapters": [
+    {
+      "id": "dziedzicznosc-i-ewolucja",
+      "title": "Dziedziczność, zmienność i ewolucja",
+      "summary": "DNA, replikacja i mutacje, nowotwory, pierwsze prawo Mendla, dziedziczenie grup krwi, dziedziczenie płci i choroby genetyczne, dobór naturalny i sztuczny, wymieranie gatunków oraz człowiek wśród zwierząt.",
+      "sections": [
+        "V",
+        "VI",
+        "VIII"
+      ],
+      "lessons": [
+        {
+          "id": "dna-instrukcja-zycia",
+          "title": "DNA i mutacje: wspólny język wszystkich komórek",
+          "summary": "Rola DNA w komórkach wszystkich organizmów, czym są mutacje oraz jak odróżnić zmienność genetyczną od środowiskowej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.1",
+            "V.9"
+          ]
+        },
+        {
+          "id": "replikacja-dna",
+          "title": "Replikacja DNA – jak komórka kopiuje instrukcję",
+          "summary": "Komplementarność nici, przebieg replikacji DNA, znaczenie budowy podwójnej helisy i kopiowania DNA przed podziałem komórki.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.2"
+          ]
+        },
+        {
+          "id": "nowotwory",
+          "title": "Nowotwory – gdy komórki dzielą się bez kontroli",
+          "summary": "Nowotwór jako skutek niekontrolowanych podziałów, guz i przerzuty, czynniki sprzyjające nowotworom oraz profilaktyka i badania przesiewowe.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.5"
+          ]
+        },
+        {
+          "id": "mendel-i-krzyzowki",
+          "title": "Pierwsze prawo Mendla: geny, allele i krzyżówki",
+          "summary": "Badania Gregora Mendla, pojęcia genu, allelu dominującego i recesywnego, genotypu, fenotypu, homozygoty i heterozygoty oraz krzyżówki jednogenowe.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.6"
+          ]
+        },
+        {
+          "id": "dziedziczenie-grup-krwi",
+          "title": "Dziedziczenie grup krwi",
+          "summary": "Allele wielokrotne i kodominacja w układzie AB0, dziedziczenie czynnika Rh i krzyżówki grup krwi.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.8"
+          ]
+        },
+        {
+          "id": "dziedziczenie-plci-i-choroby",
+          "title": "Dziedziczenie płci, choroby genetyczne i poradnictwo",
+          "summary": "Chromosomy X i Y w dziedziczeniu płci człowieka, mutacje a hemofilia i mukowiscydoza oraz rola poradnictwa genetycznego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.3",
+            "V.7",
+            "V.10"
+          ]
+        },
+        {
+          "id": "ewolucja-i-dobor-naturalny",
+          "title": "Ewolucja i dobór naturalny: Darwin, Wallace i dowody",
+          "summary": "Znaczenie ewolucji, dowody ewolucji oraz jak dobór naturalny krok po kroku kształtuje różnorodność gatunków.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.1",
+            "VI.2"
+          ]
+        },
+        {
+          "id": "dobor-sztuczny-i-wymieranie",
+          "title": "Dobór sztuczny i tempo współczesnego wymierania gatunków",
+          "summary": "Różnice między doborem naturalnym a sztucznym oraz przyczyny i skutki gwałtownej utraty różnorodności biologicznej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.2",
+            "VIII.2",
+            "VIII.3"
+          ]
+        },
+        {
+          "id": "czlowiek-wsrod-zwierzat",
+          "title": "Człowiek wśród zwierząt: co nas łączy, a co wyróżnia",
+          "summary": "Podobieństwa budowy i czynności życiowych człowieka do innych ssaków oraz swoiste cechy naszego gatunku.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.3"
+          ]
+        },
+        {
+          "id": "powtorka-genetyka-i-ewolucja",
+          "title": "Powtórka: dziedziczność, zmienność i ewolucja",
+          "summary": "Porządkujemy pojęcia genetyki, ćwiczymy krzyżówki i łączymy mutacje z doborem naturalnym.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.1",
+            "V.6",
+            "V.7",
+            "V.9",
+            "V.10",
+            "VI.1",
+            "VI.2",
+            "VIII.2"
+          ]
+        },
+        {
+          "id": "sprawdzian-genetyka-i-ewolucja",
+          "title": "Sprawdzian: dziedziczność, zmienność i ewolucja",
+          "summary": "Zestaw zadań sprawdzających z działu o dziedziczności, zmienności i ewolucji.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.1",
+            "V.6",
+            "V.7",
+            "V.9",
+            "VI.1",
+            "VI.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ekologia-sieci-zycia",
+      "title": "Ekologia – jak organizmy żyją razem",
+      "summary": "Ekosystem i oddziaływania między organizmami, cechy populacji, zakres tolerancji i gatunki wskaźnikowe, obieg materii, przepływ energii i sieci troficzne.",
+      "sections": [
+        "VII"
+      ],
+      "lessons": [
+        {
+          "id": "ekosystem-i-oddzialywania",
+          "title": "Sąsiedzi w ekosystemie: walka i współpraca",
+          "summary": "Gatunek, populacja, biocenoza, biotop i ekosystem; oddziaływania antagonistyczne i nieantagonistyczne między organizmami.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.1",
+            "VII.3",
+            "VII.4"
+          ]
+        },
+        {
+          "id": "cechy-populacji-i-prognozy",
+          "title": "Portret populacji: jak przewidzieć jej przyszłość",
+          "summary": "Liczebność, rozmieszczenie, struktura płciowa i wiekowa, rozrodczość i śmiertelność jako klucz do oceny stanu populacji.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.2"
+          ]
+        },
+        {
+          "id": "tolerancja-i-gatunki-wskaznikowe",
+          "title": "Zakres tolerancji i gatunki wskaźnikowe",
+          "summary": "Jak zmiany czynników nieożywionych działają na organizmy i w jaki sposób bioindykatory mówią o czystości środowiska.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.7"
+          ]
+        },
+        {
+          "id": "obieg-materii-i-sieci-troficzne",
+          "title": "Kto kogo zjada: obieg materii, energia i sieci troficzne",
+          "summary": "Producenci, konsumenci i destruenci, sieci troficzne w lesie i oceanie z udziałem człowieka oraz skutki zniknięcia gatunku.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.5",
+            "VII.6"
+          ]
+        },
+        {
+          "id": "powtorka-i-sprawdzian-ekologia",
+          "title": "Powtórka i sprawdzian: ekologia",
+          "summary": "Podsumowanie i sprawdzian z oddziaływań ekologicznych, cech populacji, tolerancji i sieci troficznych.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.1",
+            "VII.2",
+            "VII.3",
+            "VII.4",
+            "VII.5",
+            "VII.6",
+            "VII.7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ochrona-przyrody-i-klimat",
+      "title": "Ochrona przyrody i klimatu",
+      "summary": "Trzy poziomy różnorodności biologicznej, formy ochrony przyrody w Polsce, gatunki inwazyjne i plastik, ślad węglowy i wodny, powodzie błyskawiczne oraz zależność człowieka od przyrody.",
+      "sections": [
+        "VII",
+        "VIII"
+      ],
+      "lessons": [
+        {
+          "id": "poziomy-roznorodnosci-biologicznej",
+          "title": "Różnorodność biologiczna i jej trzy poziomy",
+          "summary": "Różnorodność genetyczna, gatunkowa i ekosystemowa – przykłady i znaczenie każdego poziomu dla przetrwania organizmów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.1"
+          ]
+        },
+        {
+          "id": "formy-ochrony-przyrody-w-polsce",
+          "title": "Formy ochrony przyrody w Polsce i ochrona czynna",
+          "summary": "Parki narodowe, rezerwaty, pomniki przyrody, ochrona gatunkowa oraz korytarze ekologiczne, budki lęgowe i czynne utrzymanie siedlisk.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.3",
+            "VIII.4"
+          ]
+        },
+        {
+          "id": "gatunki-inwazyjne-i-plastik",
+          "title": "Gatunki inwazyjne i problem plastiku",
+          "summary": "Różnica między gatunkiem zawleczonym a inwazyjnym, zagrożenia ze strony plastiku oraz skuteczne sposoby przeciwdziałania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.9",
+            "VIII.2"
+          ]
+        },
+        {
+          "id": "slad-weglowy-i-wodny",
+          "title": "Laboratorium: obliczamy własny ślad węglowy i wodny",
+          "summary": "Praktyczne obliczenia śladu węglowego i śladu wodnego, analiza codziennych wyborów oraz współodpowiedzialność za klimat.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.8",
+            "VII.9"
+          ]
+        },
+        {
+          "id": "powodzie-blyskawiczne-i-spacer",
+          "title": "Powodzie błyskawiczne i spacer po błękitno-zielonej infrastrukturze",
+          "summary": "Przyczyny i skutki powodzi błyskawicznych, rola retencji miejskiej oraz plan spaceru badawczego w okolicy szkoły.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.9"
+          ]
+        },
+        {
+          "id": "czlowiek-przyroda-i-debata",
+          "title": "Człowiek i przyroda: aktualna wiedza, projekt i debata",
+          "summary": "Zależność człowieka od przyrody, potrzeba aktualizowania wiedzy o klimacie, debata różnych grup społecznych i lokalny projekt ekologiczny.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.3",
+            "VII.8",
+            "VII.9"
+          ]
+        },
+        {
+          "id": "sprawdzian-ochrona-przyrody",
+          "title": "Powtórka i sprawdzian: ochrona przyrody i klimatu",
+          "summary": "Podsumowanie i sprawdzian z form ochrony przyrody, klimatu, gatunków inwazyjnych, plastiku oraz śladu węglowego i wodnego.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.8",
+            "VII.9",
+            "VIII.2",
+            "VIII.3",
+            "VIII.4"
+          ]
+        }
+      ]
+    }
+  ]
+}

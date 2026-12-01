@@ -1,0 +1,764 @@
+{
+  "id": "pp2025-sp-7-chemia",
+  "versionId": "pp2025",
+  "school": "sp",
+  "grade": 7,
+  "subjectId": "chemia",
+  "level": null,
+  "variant": null,
+  "title": "Chemia",
+  "subtitle": "Klasa VII – pracownia, atom, wartościowość, reakcje, wodór i roztwory, podstawa programowa 2025",
+  "version": "0.2.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podręcznik chemii dla klasy VII (7 rozdziałów): bezpieczna pracownia, gęstość i rozdzielanie mieszanin, budowa atomu, powłoki elektronowe i układ okresowy, wiązania chemiczne, elektroujemność, jony i wartościowość, równania reakcji, mieszanina a związek chemiczny, reakcje egzo- i endotermiczne, powietrze, gazy szlachetne i ozon, spalanie, korozja i wodór, roztwory wodne i rozpuszczalność.",
+  "chapters": [
+    {
+      "id": "chemia-i-laboratorium",
+      "title": "Chemia wokół nas i bezpieczne laboratorium",
+      "summary": "Zasady BHP i piktogramy, szkło i sprzęt laboratoryjny, masa, objętość i gęstość, opis doświadczenia oraz pierwsze laboratorium: rozdzielanie mieszaniny soli i piasku.",
+      "sections": [
+        "I",
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "bezpieczenstwo-i-piktogramy",
+          "title": "Bezpieczeństwo w pracowni, piktogramy i karty charakterystyki",
+          "summary": "Zasady BHP w laboratorium, rozpoznawanie piktogramów zagrożeń na odczynnikach i produktach domowych, czytanie kart charakterystyki i reakcja na zagrożenie.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2"
+          ]
+        },
+        {
+          "id": "szklo-i-sprzet-laboratoryjny",
+          "title": "Poznajemy pracownię: szkło i sprzęt laboratoryjny",
+          "summary": "Rozpoznawanie i zastosowania 26 naczyń, przyrządów i akcesoriów szkolnej pracowni chemicznej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2",
+            "I.6"
+          ]
+        },
+        {
+          "id": "masa-objetosc-gestosc",
+          "title": "Masa, objętość i gęstość – obliczenia w pracowni",
+          "summary": "Pomiar masy i objętości, jednostki, gęstość jako masa jednego centymetra sześciennego oraz wyznaczanie gęstości metalu metodą zanurzenia.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.10"
+          ]
+        },
+        {
+          "id": "jak-opisac-doswiadczenie",
+          "title": "Jak zaplanować, opisać i udokumentować doświadczenie",
+          "summary": "Elementy opisu doświadczenia i eksperymentu (hipoteza, zmienna niezależna i zależna), tworzenie instrukcji i prowadzenie dziennika laboratoryjnego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "V.3"
+          ]
+        },
+        {
+          "id": "laboratorium-pierwsze-badanie",
+          "title": "Laboratorium: moje pierwsze doświadczenie i raport",
+          "summary": "Przeprowadzenie rozdziału mieszaniny zgodnie z instrukcją, zapis obserwacji w dzienniku i opracowanie raportu z wnioskami.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.5",
+            "I.6",
+            "I.2",
+            "V.3"
+          ]
+        },
+        {
+          "id": "powtorka-chemia-i-laboratorium",
+          "title": "Powtórka: chemia i pracownia laboratoryjna",
+          "summary": "Utrwalenie historii chemii, weryfikacji źródeł, BHP, piktogramów, sprzętu oraz zasad projektowania doświadczeń.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.2",
+            "I.6"
+          ]
+        },
+        {
+          "id": "sprawdzian-chemia-i-laboratorium",
+          "title": "Sprawdzian: chemia i bezpieczne laboratorium",
+          "summary": "Sprawdzian z działów o roli chemii i pracy w pracowni chemicznej.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.2",
+            "I.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atom-i-uklad-okresowy",
+      "title": "Atom, jądro i układ okresowy",
+      "summary": "Protony, neutrony i elektrony, atomy, cząsteczki i jony, liczba atomowa i masowa, izotopy i ich zastosowania, powłoki elektronowe oraz układ okresowy z podziałem na metale i niemetale.",
+      "sections": [
+        "II",
+        "I"
+      ],
+      "lessons": [
+        {
+          "id": "budowa-atomu-i-czastki",
+          "title": "Wnętrze atomu: jądro i chmura elektronowa",
+          "summary": "Atom jako układ elektrycznie obojętny, budowa jądra (protony, neutrony), chmura elektronowa oraz ładunki cząstek subatomowych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.3"
+          ]
+        },
+        {
+          "id": "atom-czasteczka-jon",
+          "title": "Atom, cząsteczka, kation i anion – rozpoznajemy drobiny",
+          "summary": "Klasyfikacja drobin na podstawie budowy i ładunku elektrycznego: atomy, cząsteczki, kationy i aniony.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.7",
+            "II.10"
+          ]
+        },
+        {
+          "id": "izotopy-i-zapis-jadra",
+          "title": "Liczba atomowa, masowa i izotopy",
+          "summary": "Ustalanie liczby protonów i neutronów na podstawie zapisu jądra oraz porównywanie jąder izotopów i różnych pierwiastków.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.1",
+            "II.3",
+            "II.4"
+          ]
+        },
+        {
+          "id": "reakcje-jadrowe-a-chemiczne",
+          "title": "Reakcja jądrowa a reakcja chemiczna",
+          "summary": "Czym przemiana jądrowa różni się od reakcji chemicznej, gdzie zachodzi w przyrodzie i jak korzysta z niej człowiek.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.4"
+          ]
+        },
+        {
+          "id": "uklad-okresowy-mapa-pierwiastkow",
+          "title": "Układ okresowy: mapa wszystkich pierwiastków",
+          "summary": "Porządek według rosnącej liczby atomowej, grupy i okresy oraz odczytywanie kluczowych informacji o pierwiastkach.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.5",
+            "II.2",
+            "I.8"
+          ]
+        },
+        {
+          "id": "powloki-elektronowe-i-grupy",
+          "title": "Powłoki elektronowe: dlaczego pierwiastki jednej grupy są do siebie podobne",
+          "summary": "Powłoki K, L, M i N, elektrony walencyjne odczytane z układu okresowego, podobieństwo pierwiastków jednej grupy i zmiana właściwości w okresie od metali do niemetali.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6",
+            "II.2"
+          ]
+        },
+        {
+          "id": "jak-czytac-uklad-okresowy-cwiczenia",
+          "title": "Warsztat: szyfr układu okresowego i budowa drobin",
+          "summary": "Ćwiczenia praktyczne z układem okresowym, określaniem protonów, neutronów, elektronów, jonów i izotopów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.2",
+            "II.3",
+            "II.4",
+            "II.5",
+            "II.10"
+          ]
+        },
+        {
+          "id": "powtorka-atom-i-uklad",
+          "title": "Powtórka: atom, jony i układ okresowy",
+          "summary": "Porządkujemy wiadomości o budowie atomu, drobinach, izotopach, reakcjach jądrowych i układzie okresowym.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.8",
+            "II.1",
+            "II.2",
+            "II.3",
+            "II.4",
+            "II.5",
+            "II.7",
+            "II.10"
+          ]
+        },
+        {
+          "id": "sprawdzian-atom-i-uklad",
+          "title": "Sprawdzian: budowa atomu i układ okresowy",
+          "summary": "Sprawdzian z pierwszej części działu o budowie materii.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.8",
+            "II.1",
+            "II.2",
+            "II.3",
+            "II.4",
+            "II.5",
+            "II.7",
+            "II.10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "czasteczki-krysztaly-wartosciowosc",
+      "title": "Cząsteczki, kryształy i wartościowość",
+      "summary": "Wzory sumaryczne, modele cząsteczek, wiązanie kowalencyjne, elektroujemność i rodzaje wiązań, kryształy molekularne i jonowe, wzory związków jonowych, wartościowość, nazwy tlenków i innych związków dwupierwiastkowych oraz wzory strukturalne.",
+      "sections": [
+        "II",
+        "I",
+        "VIII",
+        "IX"
+      ],
+      "lessons": [
+        {
+          "id": "czasteczki-wzory-i-stosunki",
+          "title": "Cząsteczki: jak czytać wzory i stosunki liczbowe atomów",
+          "summary": "Cząsteczka jako obojętny zespół atomów połączonych w określonej kolejności; określanie pierwiastków i stosunków liczbowych ze wzoru.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.7",
+            "I.9"
+          ]
+        },
+        {
+          "id": "wiazanie-kowalencyjne",
+          "title": "Wspólna para elektronów: wiązanie kowalencyjne",
+          "summary": "Rola elektronów walencyjnych w łączeniu się atomów, oktet i dublet, wspólne pary elektronów, wiązania pojedyncze, podwójne i potrójne oraz wzory kropkowe prostych cząsteczek.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.8"
+          ]
+        },
+        {
+          "id": "modele-czasteczek-i-krysztaly-molekularne",
+          "title": "Modele cząsteczek i kryształy molekularne",
+          "summary": "Budowanie i analiza modeli prostych cząsteczek oraz budowa kryształów molekularnych na przykładzie lodu i cukru.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.9",
+            "II.11",
+            "I.3",
+            "I.4"
+          ]
+        },
+        {
+          "id": "elektroujemnosc-i-rodzaje-wiazan",
+          "title": "Elektroujemność: wiązanie niespolaryzowane, spolaryzowane i jonowe",
+          "summary": "Elektroujemność i jej zmiany w układzie okresowym, różnica elektroujemności, wiązanie kowalencyjne niespolaryzowane i spolaryzowane oraz wiązanie jonowe jako przejście elektronów od metalu do niemetalu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.8"
+          ]
+        },
+        {
+          "id": "krysztal-jonowy-soli",
+          "title": "Kryształ jonowy: dlaczego sól kuchenna nie ma cząsteczek",
+          "summary": "Sieć krystaliczna NaCl jako regularny układ kationów i anionów oraz różnica między kryształem jonowym a molekularnym.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.10",
+            "II.11"
+          ]
+        },
+        {
+          "id": "wzory-zwiazkow-jonowych",
+          "title": "Wzory związków jonowych: układanka ładunków",
+          "summary": "Zapisywanie wzoru sumarycznego związku jonowego na podstawie jonów oraz rozpoznawanie jonów tworzących związek dwupierwiastkowy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.10"
+          ]
+        },
+        {
+          "id": "wartosciowosc-pierwiastkow",
+          "title": "Wartościowość: ile połączeń tworzy atom?",
+          "summary": "Czym jest wartościowość w cząsteczce i w jonie prostym oraz wartościowości pierwiastków grup 1, 2, 13, 17, a także C, O, N, P i S.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.12"
+          ]
+        },
+        {
+          "id": "wzory-i-nazwy-dwupierwiastkowe",
+          "title": "Wzory i nazwy związków dwupierwiastkowych",
+          "summary": "Ustalanie wzorów i nazw związków dwupierwiastkowych oraz odczytywanie wartościowości ze wzoru sumarycznego i strukturalnego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.13",
+            "II.12"
+          ]
+        },
+        {
+          "id": "wzory-strukturalne-proste",
+          "title": "Rysujemy wzory strukturalne: proste cząsteczki",
+          "summary": "Jak zamienić wartościowość na kreski wiązań w cząsteczkach H₂, N₂, O₂, Cl₂, NH₃, H₂O, HCl, CO, CO₂ i SO₂.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.9"
+          ]
+        },
+        {
+          "id": "wzory-strukturalne-kwasy-i-wegiel",
+          "title": "Wzory strukturalne kwasów i łańcuchów węglowych",
+          "summary": "Rysowanie wzorów strukturalnych kwasów tlenowych (H₂SO₄, HNO₃, H₂CO₃, H₃PO₄) oraz alkanów, alkoholi i kwasu octowego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.9",
+            "II.12",
+            "VIII.2",
+            "IX.1",
+            "IX.4"
+          ]
+        },
+        {
+          "id": "laboratorium-modele-czasteczek",
+          "title": "Laboratorium: budujemy modele cząsteczek i kryształów",
+          "summary": "Praktyczne warsztaty modelowania cząsteczek i kryształu NaCl oraz porównywanie modeli ze wzorami strukturalnymi.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.9",
+            "II.10"
+          ]
+        },
+        {
+          "id": "powtorka-czasteczki-i-wartosciowosc",
+          "title": "Powtórka: cząsteczki, kryształy i wartościowość",
+          "summary": "Zestawienie wzorów, nazw, modeli, kryształów i wzorów strukturalnych przed sprawdzianem.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.9",
+            "II.7",
+            "II.9",
+            "II.10",
+            "II.11",
+            "II.12",
+            "II.13",
+            "VIII.2",
+            "IX.1"
+          ]
+        },
+        {
+          "id": "sprawdzian-czasteczki-i-wartosciowosc",
+          "title": "Sprawdzian: cząsteczki, kryształy i wartościowość",
+          "summary": "Sprawdzian z drugiej części działu o budowie materii.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.9",
+            "II.7",
+            "II.9",
+            "II.10",
+            "II.11",
+            "II.12",
+            "II.13",
+            "IX.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reakcje-chemiczne",
+      "title": "Reakcje chemiczne – równania i prawo zachowania masy",
+      "summary": "Zjawisko fizyczne a reakcja chemiczna, mieszanina a związek chemiczny, substraty i produkty, zapisywanie, bilansowanie, odczytywanie i modelowanie równań, katalizator, prawo zachowania masy oraz reakcje egzotermiczne i endotermiczne.",
+      "sections": [
+        "III",
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "schemat-slowny-i-substraty",
+          "title": "Reakcja chemiczna: substraty, produkty i schemat słowny",
+          "summary": "Odróżnianie reakcji chemicznej od zjawiska fizycznego i zapisywanie słownych schematów przemian.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.1",
+            "III.2"
+          ]
+        },
+        {
+          "id": "mieszanina-a-zwiazek-chemiczny",
+          "title": "Mieszanina, związek chemiczny, pierwiastek: żelazo i siarka",
+          "summary": "Doświadczenie z żelazem i siarką przed reakcją i po niej oraz różnice między pierwiastkiem, związkiem chemicznym i mieszaniną: skład, właściwości i sposób rozdzielania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.7"
+          ]
+        },
+        {
+          "id": "bilansowanie-rownan-chemicznych",
+          "title": "Równania reakcji i bilansowanie współczynników",
+          "summary": "Zapisywanie cząsteczkowych równań reakcji chemicznych i dobieranie współczynników stechiometrycznych krok po kroku.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.2"
+          ]
+        },
+        {
+          "id": "odczytywanie-rownan-i-katalizator",
+          "title": "Jak czytać równanie reakcji i kim jest katalizator?",
+          "summary": "Odczytywanie nazw drobin i stosunków liczbowych z równania reakcji oraz rola katalizatora.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.2",
+            "III.4",
+            "II.7"
+          ]
+        },
+        {
+          "id": "modele-reakcji-chemicznych",
+          "title": "Modele reakcji: przestawiamy klocki atomów",
+          "summary": "Budowanie modeli cząsteczek substratów i produktów ilustrujących równanie reakcji chemicznej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.2",
+            "II.9"
+          ]
+        },
+        {
+          "id": "prawo-zachowania-masy-i-stalosci-skladu",
+          "title": "Laboratorium: prawo zachowania masy i prawo stałości składu",
+          "summary": "Doświadczenia w naczyniu zamkniętym potwierdzające prawo zachowania masy oraz stały stosunek masowy pierwiastków w związku.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.2",
+            "III.1"
+          ]
+        },
+        {
+          "id": "reakcje-egzotermiczne-i-endotermiczne",
+          "title": "Reakcje egzotermiczne i endotermiczne",
+          "summary": "Reakcje, które oddają energię otoczeniu, i reakcje, które ją pobierają: pomiar temperatury, przykłady z laboratorium i z życia oraz energia wiązań jako przyczyna efektu cieplnego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.3"
+          ]
+        },
+        {
+          "id": "powtorka-reakcje-chemiczne",
+          "title": "Powtórka: równania, masa i szybkość reakcji",
+          "summary": "Zbiór zadań utrwalających z bilansowania równań, praw ilościowych i szybkości reakcji.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.1",
+            "III.2",
+            "III.4",
+            "II.7",
+            "II.9"
+          ]
+        },
+        {
+          "id": "sprawdzian-reakcje-chemiczne",
+          "title": "Sprawdzian: reakcje chemiczne",
+          "summary": "Sprawdzian umiejętności z działu o reakcjach chemicznych.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.1",
+            "III.2",
+            "III.4",
+            "II.7",
+            "II.9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "powietrze",
+      "title": "Powietrze i jego składniki",
+      "summary": "Powietrze jako mieszanina gazów: doświadczenie z watą stalową, skład i właściwości składników, gazy szlachetne i ich zastosowania oraz ozon w stratosferze i dziura ozonowa.",
+      "sections": [
+        "IV"
+      ],
+      "lessons": [
+        {
+          "id": "powietrze-mieszanina-gazow",
+          "title": "Powietrze – mieszanina gazów",
+          "summary": "Doświadczenie potwierdzające, że powietrze jest mieszaniną, skład powietrza oraz właściwości azotu, tlenu, argonu, tlenku węgla(IV) i pary wodnej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.5"
+          ]
+        },
+        {
+          "id": "gazy-szlachetne",
+          "title": "Gazy szlachetne: hel, neon, argon i reszta rodziny",
+          "summary": "Właściwości fizyczne gazów szlachetnych, pełna powłoka elektronowa jako przyczyna ich bierności oraz zastosowania helu, neonu, argonu, kryptonu i ksenonu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.6"
+          ]
+        },
+        {
+          "id": "ozon-i-dziura-ozonowa",
+          "title": "Ozon: tarcza przed promieniowaniem UV i dziura ozonowa",
+          "summary": "Rola ozonu w stratosferze, niszczenie ozonu przez chlor z freonów, skutki spadku jego stężenia oraz protokół montrealski i odbudowa warstwy ozonowej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.2.b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spalanie-tlenki-i-wodor",
+      "title": "Spalanie, tlenki, korozja i wodór",
+      "summary": "Spalanie siarki i węgla przy różnym dostępie tlenu, tlenki SO₂, CO i CO₂, rdzewienie żelaza i ochrona przed korozją, otrzymywanie i właściwości wodoru oraz wodór jako nośnik energii.",
+      "sections": [
+        "IV"
+      ],
+      "lessons": [
+        {
+          "id": "spalanie-wegla-i-siarki",
+          "title": "Laboratorium: spalanie węgla i siarki – jak powstają SO₂, CO i CO₂",
+          "summary": "Doświadczenia spalania siarki i węgla w różnym dostępie tlenu oraz równania powstawania SO₂, CO i CO₂.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.1",
+            "IV.2.a",
+            "IV.3"
+          ]
+        },
+        {
+          "id": "korozja-zelaza",
+          "title": "Rdzewienie żelaza i jak je powstrzymać",
+          "summary": "Doświadczenie z gwoździami w różnych warunkach, korozja i rdza, czynniki przyspieszające rdzewienie oraz sposoby zabezpieczania przedmiotów z żelaza.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.2.c"
+          ]
+        },
+        {
+          "id": "laboratorium-wodor",
+          "title": "Laboratorium: otrzymywanie i właściwości wodoru",
+          "summary": "Otrzymywanie wodoru, badanie jego właściwości fizycznych i chemicznych oraz równania elektrolizy wody i spalania wodoru.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.4"
+          ]
+        },
+        {
+          "id": "wodor-nosnik-energii-przyszlosci",
+          "title": "Wodór jako nośnik energii: szanse i wyzwania",
+          "summary": "Metody otrzymywania i magazynowania wodoru oraz bilans zalet i wad gospodarki wodorowej dla klimatu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roztwory-wodne",
+      "title": "Roztwory wodne i rozpuszczalność",
+      "summary": "Model drobinowy roztworu, stężenie procentowe, rozcieńczanie i zatężanie, krzywe rozpuszczalności, wyznaczanie rozpuszczalności w laboratorium i przeliczanie obu wielkości.",
+      "sections": [
+        "V",
+        "I"
+      ],
+      "lessons": [
+        {
+          "id": "model-drobinowy-roztworu",
+          "title": "Co dzieje się w szklance? Model drobinowy roztworu",
+          "summary": "Powstawanie wodnego roztworu cukru i etanolu oraz rozcieńczanie na poziomie drobin.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.4",
+            "V.1"
+          ]
+        },
+        {
+          "id": "stezenie-procentowe-podstawy",
+          "title": "Stężenie procentowe: ile substancji w stu gramach roztworu",
+          "summary": "Masa substancji, masa rozpuszczalnika, masa roztworu i obliczanie stężenia procentowego na codziennych przykładach.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.6"
+          ]
+        },
+        {
+          "id": "rozcienczanie-i-zatezanie",
+          "title": "Rozcieńczanie i zatężanie roztworów – obliczenia krok po kroku",
+          "summary": "Jak zmienia się stężenie po dolaniu lub odparowaniu wody albo dosypaniu substancji rozpuszczonej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.6"
+          ]
+        },
+        {
+          "id": "laboratorium-sporzadzanie-roztworu",
+          "title": "Laboratorium: sporządzamy roztwór o zadanym stężeniu",
+          "summary": "Praktyczne przygotowanie roztworu wodnego o określonym stężeniu procentowym z użyciem wagi i cylindra miarowego.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.6"
+          ]
+        },
+        {
+          "id": "rozpuszczalnosc-i-wykresy",
+          "title": "Rozpuszczalność i jej krzywe: nasycony czy nienasycony?",
+          "summary": "Sporządzanie i odczytywanie wykresu zależności rozpuszczalności od temperatury oraz rozpoznawanie typu roztworu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.4",
+            "V.5"
+          ]
+        },
+        {
+          "id": "laboratorium-wyznaczanie-rozpuszczalnosci",
+          "title": "Laboratorium: wyznaczamy rozpuszczalność soli i szukamy błędów",
+          "summary": "Doświadczalne wyznaczanie rozpuszczalności substancji stałej, porównanie z literaturą i analiza źródeł błędów pomiarowych.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.2",
+            "V.4",
+            "V.5"
+          ]
+        },
+        {
+          "id": "stezenie-a-rozpuszczalnosc",
+          "title": "Przeliczanie rozpuszczalności na stężenie procentowe i odwrotnie",
+          "summary": "Związek między rozpuszczalnością a stężeniem procentowym roztworu nasyconego i obliczanie mas w porcji roztworu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.5",
+            "V.6"
+          ]
+        },
+        {
+          "id": "powtorka-i-sprawdzian-roztwory",
+          "title": "Powtórka i sprawdzian: roztwory wodne",
+          "summary": "Utrwalenie i sprawdzian z modelu drobinowego, stężenia procentowego oraz krzywych rozpuszczalności.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.4",
+            "V.1",
+            "V.2",
+            "V.4",
+            "V.5",
+            "V.6"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "id": "pp2026-lo-3-matematyka-podstawowy",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 3,
+  "subjectId": "matematyka",
+  "level": "podstawowy",
+  "variant": null,
+  "title": "Matematyka",
+  "subtitle": "Klasa III liceum – funkcja wykładnicza, ciągi, trygonometria i geometria analityczna, zakres podstawowy, podstawa programowa 2026",
+  "version": "0.2.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Funkcja wykładnicza i odwrotna proporcjonalność, ciągi liczbowe (także rekurencyjne), ciąg arytmetyczny i geometryczny z procentem składanym, trygonometria kątów od 0° do 180° z twierdzeniem cosinusów oraz geometria analityczna punktów, prostych i okręgów; na końcu powtórka.",
+  "chapters": [
+    {
+      "id": "funkcja-wykladnicza-i-hiperbola",
+      "title": "Funkcja wykładnicza i odwrotna proporcjonalność",
+      "summary": "Wykres i własności funkcji wykładniczej, wzrost i zanik wykładniczy oraz hiperbola f(x) = a/x w zastosowaniach.",
+      "sections": [
+        "V",
+        "I"
+      ],
+      "lessons": [
+        {
+          "id": "funkcja-wykladnicza",
+          "title": "Funkcja wykładnicza f(x) = aˣ: wzrost lawinowy, rozpad promieniotwórczy i granica podwajania",
+          "summary": "Własności i wykres funkcji wykładniczej dla a > 1 oraz 0 < a < 1, asymptota pozioma i modelowanie realnych procesów wzrostu oraz zaniku.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.5",
+            "V.14"
+          ]
+        },
+        {
+          "id": "funkcja-odwrotna-proporcjonalnosc",
+          "title": "Funkcja f(x) = a/x (hiperbola): gdy jedno rośnie dwa razy, drugie maleje o połowę",
+          "summary": "Wykres hiperboli w ćwiartkach układu współrzędnych, dziedzina x ≠ 0, stały iloczyn x·y = a oraz zastosowania w fizyce, pracy zespołowej i ekonomii.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ciagi-i-finanse",
+      "title": "Ciągi liczbowe i matematyka finansowa",
+      "summary": "Wzór ogólny i rekurencyjny ciągu, monotoniczność, ciąg arytmetyczny i geometryczny, zadania z ciągami oraz procent składany, lokaty i kredyty.",
+      "sections": [
+        "VI",
+        "I"
+      ],
+      "lessons": [
+        {
+          "id": "ciag-liczbowy-i-wzor-ogolny",
+          "title": "Ciągi liczbowe i wzór ogólny: jak zapisać nieskończoną listę liczb jednym przepisem?",
+          "summary": "Indeksy naturalne n, obliczanie wyrazów ze wzoru ogólnego, badanie monotoniczności ciągu oraz odróżnianie ciągów arytmetycznych i geometrycznych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.1",
+            "VI.3",
+            "VI.4"
+          ]
+        },
+        {
+          "id": "ciag-arytmetyczny",
+          "title": "Ciąg arytmetyczny: stały krok r, wzór na n-ty wyraz i sprytna sztuczka Gaussa na sumę",
+          "summary": "Wyprowadzenie wzoru aₙ = a₁ + (n − 1)r i sumy Sₙ z metody parowania Gaussa oraz średnia arytmetyczna sąsiadów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.4",
+            "VI.5"
+          ]
+        },
+        {
+          "id": "ciag-geometryczny",
+          "title": "Ciąg geometryczny: stały mnożnik q, wzór na n-ty wyraz i suma n wyrazów",
+          "summary": "Wyprowadzenie wzoru aₙ = a₁ · qⁿ⁻¹ oraz wzoru na sumę Sₙ przez sprytne mnożenie przez q i odejmowanie, a także średnia geometryczna.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.3",
+            "VI.4",
+            "VI.6"
+          ]
+        },
+        {
+          "id": "zadania-z-ciagami-i-wlasnosci",
+          "title": "Ciągi w zadaniach: trzy kolejne wyrazy, monotoniczność i zadania tekstowe",
+          "summary": "Wykorzystanie własności trzech kolejnych wyrazów (b = (a+c)/2 i b² = ac) oraz rozwiązywanie zadań z ratami, premiami i wzrostem wielkości.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.5",
+            "VI.6",
+            "VI.7"
+          ]
+        },
+        {
+          "id": "ciagi-rekurencyjne-i-monotonicznosc",
+          "title": "Ciągi określone rekurencyjnie, ciąg jako funkcja i badanie monotoniczności",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.1",
+            "VI.2",
+            "VI.3"
+          ]
+        },
+        {
+          "id": "matematyka-finansowa-lokaty-i-kredyty",
+          "title": "Projekt finansowy: procent składany, lokaty, inflacja i porównywanie ofert bankowych",
+          "summary": "Procent składany jako ciąg geometryczny, kapitalizacja roczna i kwartalna, podatek Belki, realna stopa zwrotu przy inflacji oraz analiza rzeczywistych ofert.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.8",
+            "VI.6",
+            "VI.7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trygonometria-0-180",
+      "title": "Trygonometria kątów od 0° do 180°",
+      "summary": "Sinus, cosinus i tangens kąta rozwartego, jedynka trygonometryczna, pola figur z sinusem kąta oraz twierdzenie cosinusów i rozpoznawanie rodzaju trójkąta.",
+      "sections": [
+        "VII",
+        "VIII"
+      ],
+      "lessons": [
+        {
+          "id": "trygonometria-kata-rozwartego",
+          "title": "Sinus, cosinus i tangens dla kątów od 0° do 180°: dlaczego cosinus kąta rozwartego jest ujemny?",
+          "summary": "Definicja w układzie współrzędnych za pomocą punktu P(x, y) na ramieniu kąta, wzory redukcyjne dla 180° − α oraz znaki w I i II ćwiartce.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.1",
+            "VII.2"
+          ]
+        },
+        {
+          "id": "trygonometria-w-obliczeniach-geometrycznych",
+          "title": "Trygonometria w polu trójkąta, równoległoboku i tożsamościach z jedynką trygonometryczną",
+          "summary": "Wzór na pole trójkąta P = ½ab sin γ i równoległoboku, wyznaczanie pozostałych funkcji z jednej danej dla kątów ostrych i rozwartych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.2",
+            "VII.3",
+            "VIII.12"
+          ]
+        },
+        {
+          "id": "twierdzenie-cosinusow-i-rodzaje-trojkatow",
+          "title": "Twierdzenie cosinusów i rozpoznawanie rodzaju trójkąta",
+          "summary": "Naprzeciw większego kąta dłuższy bok, twierdzenie cosinusów jako Pitagoras dla każdego trójkąta oraz rozpoznawanie trójkąta ostro-, prosto- i rozwartokątnego z długości boków.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geometria-analityczna",
+      "title": "Geometria analityczna na płaszczyźnie",
+      "summary": "Symetrie i odległość punktów, równanie kierunkowe prostej, proste równoległe i prostopadłe, równanie okręgu oraz powtórka klasy III.",
+      "sections": [
+        "IX",
+        "IV",
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "symetrie-odleglosc-i-srodek-odcinka",
+          "title": "Symetrie w układzie współrzędnych, odległość dwóch punktów i środek odcinka",
+          "summary": "Odbicia względem osi OX, OY i początku układu (0, 0), wzór na odległość z twierdzenia Pitagorasa oraz środek odcinka jako średnia współrzędnych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.3",
+            "IX.5"
+          ]
+        },
+        {
+          "id": "rownanie-prostej-i-wspolczynnik-kierunkowy",
+          "title": "Równanie prostej y = ax + b oraz x = a: prosta przez dwa punkty i punkt przecięcia",
+          "summary": "Sens geometryczny współczynników a i b, dlaczego proste pionowe zapisujemy x = a, wyznaczanie prostej przez dwa punkty i rozwiązywanie układów równań.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.1",
+            "V.6",
+            "IX.1",
+            "IX.2"
+          ]
+        },
+        {
+          "id": "proste-rownolegle-i-prostopadle",
+          "title": "Proste równoległe i prostopadłe: dlaczego iloczyn współczynników kierunkowych daje −1?",
+          "summary": "Geometryczny dowód warunku a₁ · a₂ = −1 przez obrót trójkąta o 90° oraz znajdowanie prostych równoległych, prostopadłych, wysokości i symetralnych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.1",
+            "IX.2"
+          ]
+        },
+        {
+          "id": "rownanie-okregu",
+          "title": "Równanie okręgu (x − a)² + (y − b)² = r²",
+          "summary": "Okrąg jako zbiór punktów odległych o r od środka, równanie z twierdzenia Pitagorasa, odczytywanie środka i promienia, punkty na okręgu, wewnątrz i na zewnątrz oraz przecięcia z osiami.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.4"
+          ]
+        },
+        {
+          "id": "powtorka-matematyka-lo3",
+          "title": "Powtórka i sprawdzian: funkcje, ciągi, trygonometria 0°–180° i geometria analityczna",
+          "summary": "Kompleksowa powtórka klasy III łącząca ciągi, funkcje wykładnicze i hiperbolę z trygonometrią i geometrią analityczną.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.8",
+            "V.13",
+            "V.14",
+            "VI.5",
+            "VI.6",
+            "VI.7",
+            "VII.1",
+            "VII.2",
+            "VII.3",
+            "IX.2",
+            "IX.3"
+          ]
+        }
+      ]
+    }
+  ]
+}

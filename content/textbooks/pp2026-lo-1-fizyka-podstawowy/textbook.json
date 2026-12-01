@@ -1,0 +1,370 @@
+{
+  "id": "pp2026-lo-1-fizyka-podstawowy",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 1,
+  "subjectId": "fizyka",
+  "level": "podstawowy",
+  "variant": null,
+  "title": "Fizyka",
+  "subtitle": "Klasa I liceum – zakres podstawowy: drgania i fale, energia, ciepło, prąd i fizyka jądrowa, podstawa programowa 2026",
+  "version": "0.2.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podręcznik fizyki dla klasy I liceum w zakresie podstawowym (6 rozdziałów, 24 lekcje): drgania, prawo Hooke'a, rezonans i fale, doświadczenie i niepewność pomiaru, energia mechaniczna, praca i moc, zjawiska cieplne z rozszerzalnością cieplną, obwody elektryczne, ogniwa, półprzewodniki i dioda, domowa sieć oraz fizyka jądrowa z czasem połowicznego rozpadu i zastosowaniami promieniotwórczości.",
+  "chapters": [
+    {
+      "id": "drgania-fale-i-energia",
+      "title": "Drgania, fale i promieniowanie",
+      "summary": "Ruch drgający ciężarka na sprężynie i wahadła, prawo Hooke'a, energia drgań i rezonans, fale mechaniczne i elektromagnetyczne oraz zależność promieniowania ciał od temperatury na przykładzie efektu cieplarnianego.",
+      "sections": [
+        "IV",
+        "IX",
+        "X"
+      ],
+      "lessons": [
+        {
+          "id": "drgania-okres-czestotliwosc",
+          "title": "Drgania: amplituda, okres i częstotliwość",
+          "summary": "Opis ruchu drgającego, związek f = 1/T oraz badanie okresu wahadła na modelu 3D.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.2"
+          ]
+        },
+        {
+          "id": "sila-sprezystosci-i-okres-drgan",
+          "title": "Siła sprężystości i prawo Hooke'a. Od czego zależy okres drgań ciężarka?",
+          "summary": "Prawo Hooke'a i współczynnik sprężystości z pomiaru i wykresu F(x) oraz doświadczenie: jak okres drgań ciężarka na sprężynie zależy od jego masy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.1",
+            "IV.5.a"
+          ]
+        },
+        {
+          "id": "energia-drgan-i-rezonans",
+          "title": "Energia w ruchu drgającym i rezonans mechaniczny",
+          "summary": "Przemiany energii kinetycznej i potencjalnej w drganiach, drgania tłumione i wymuszone oraz rezonans mechaniczny pokazany na wahadłach Bartona.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.3",
+            "IV.4",
+            "IV.5.b"
+          ]
+        },
+        {
+          "id": "fale-mechaniczne-i-elektromagnetyczne",
+          "title": "Fale mechaniczne i elektromagnetyczne",
+          "summary": "Porównanie fal w ośrodku i fal w polu elektromagnetycznym, wzór v = λ·f oraz widmo fal i ich wpływ na człowieka.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.6"
+          ]
+        },
+        {
+          "id": "efekt-cieplarniany",
+          "title": "Efekt cieplarniany i promieniowanie ciał",
+          "summary": "Temperatura a widmo emisji, selektywna przepuszczalność atmosfery, równowaga radiacyjna Ziemi i termometr bezdotykowy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wstep-do-dociekania-naukowego",
+      "title": "Doświadczenie, pomiar i niepewność",
+      "summary": "Czynniki istotne i nieistotne, planowanie doświadczenia i dobór przyrządów, średnia z serii pomiarów, niepewność pomiaru i zaokrąglanie wyniku.",
+      "sections": [
+        "I"
+      ],
+      "lessons": [
+        {
+          "id": "t-i-2",
+          "title": "Projektowanie doświadczenia: czynniki istotne i nieistotne",
+          "summary": "Planowanie badania zespołowego, rozdzielanie czynników istotnych od nieistotnych, kontrola zmiennych i dobór przyrządów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.9",
+            "I.14"
+          ]
+        },
+        {
+          "id": "t-i-3",
+          "title": "Niepewności pomiarowe i wiarygodność wyników",
+          "summary": "Źródła niepewności, szacowanie niepewności z podziałki i rozrzutu serii, spójne zaokrąglanie wyników oraz ocena rzetelności.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.11",
+            "I.12",
+            "I.13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energia-i-ruch",
+      "title": "Energia mechaniczna, praca i moc",
+      "summary": "Formy energii i zasada jej zachowania, energia kinetyczna i potencjalna grawitacji, praca mechaniczna i moc.",
+      "sections": [
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "t-ii-1",
+          "title": "Formy energii i zasada jej zachowania",
+          "summary": "Energia jako waluta przemian przyrody, przegląd form energii, zasada zachowania energii oraz zjawisko jej rozpraszania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.10"
+          ]
+        },
+        {
+          "id": "t-ii-2",
+          "title": "Energia kinetyczna i potencjalna grawitacji",
+          "summary": "Wzory na energię kinetyczną i potencjalną, rola kwadratu prędkości w drodze hamowania oraz przemiany energii mechanicznej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.10"
+          ]
+        },
+        {
+          "id": "t-ii-4",
+          "title": "Praca i moc w fizyce",
+          "summary": "Praca jako sposób przekazywania energii, różnica między pracą fizyczną a wysiłkiem mięśni oraz moc jako tempo przekazywania energii.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energia-w-zjawiskach-cieplnych",
+      "title": "Energia w zjawiskach cieplnych",
+      "summary": "Energia wewnętrzna, ciepło i temperatura, ciepło właściwe i ciepło przemian fazowych, rozszerzalność cieplna, szczególne własności wody oraz bilans energii w lodówce i pompie ciepła.",
+      "sections": [
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "t-iii-1",
+          "title": "Energia wewnętrzna, ciepło i skale temperatur",
+          "summary": "Rozróżnienie temperatury, energii wewnętrznej i ciepła, skale Celsjusza i Kelvina oraz przewodnictwo, konwekcja i promieniowanie.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.2",
+            "V.3"
+          ]
+        },
+        {
+          "id": "rozszerzalnosc-cieplna",
+          "title": "Rozszerzalność cieplna ciał stałych, cieczy i gazów",
+          "summary": "Dlaczego ciała rosną w cieple, wzór na rozszerzalność liniową, rozszerzalność cieczy i gazów, skutki w technice i pokaz z kulką i pierścieniem.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.1",
+            "V.6.b"
+          ]
+        },
+        {
+          "id": "t-iii-3",
+          "title": "Ciepło właściwe i przemiany stanów skupienia",
+          "summary": "Ciepło właściwe i bilans cieplny, płaskie odcinki krzywej grzania oraz ciepło topnienia i parowania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.4",
+            "V.5",
+            "V.6.a"
+          ]
+        },
+        {
+          "id": "t-iii-5",
+          "title": "Wartość energetyczna, lodówka i pompa ciepła",
+          "summary": "Dżule i kilokalorie na etykietach żywności, porównanie paliw oraz obieg czynnika chłodniczego w lodówce, klimatyzatorze i pompie ciepła.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.2",
+            "V.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energia-elektryczna",
+      "title": "Prąd elektryczny",
+      "summary": "Obwody szeregowe i równoległe, prawo Ohma i I prawo Kirchhoffa, ogniwa połączone szeregowo, metale i półprzewodniki, dioda, moc i energia elektryczna, dane znamionowe urządzeń oraz domowa sieć i bezpieczeństwo.",
+      "sections": [
+        "VII"
+      ],
+      "lessons": [
+        {
+          "id": "t-iv-1",
+          "title": "Obwody szeregowe i równoległe, pomiary napięcia i prądu",
+          "summary": "Połączenia szeregowe i równoległe odbiorników, opór elektryczny oraz zasady poprawnego wpinania amperomierza i woltomierza.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.1",
+            "VII.3",
+            "VII.4"
+          ]
+        },
+        {
+          "id": "ogniwa-szeregowo-i-prawo-kirchhoffa",
+          "title": "Ogniwa połączone szeregowo i I prawo Kirchhoffa w doświadczeniu",
+          "summary": "Napięcie jako energia na ładunek, dodawanie napięć ogniw połączonych szeregowo i zasada zachowania energii oraz pomiarowe sprawdzenie I prawa Kirchhoffa.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.7",
+            "VII.9.a",
+            "VII.9.b"
+          ]
+        },
+        {
+          "id": "opor-metali-i-polprzewodnikow",
+          "title": "Metale i półprzewodniki. Jak opór zależy od temperatury?",
+          "summary": "Elektrony swobodne w metalu, elektrony i dziury w półprzewodniku oraz przeciwna zależność oporu od temperatury; termometry oporowe i termistory (wymaganie fakultatywne).",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.2"
+          ]
+        },
+        {
+          "id": "dioda-polprzewodnikowa",
+          "title": "Dioda półprzewodnikowa: zawór dla prądu, prostownik i źródło światła",
+          "summary": "Złącze p–n, kierunek przewodzenia i zaporowy, prostownik jedno- i dwupołówkowy oraz dioda świecąca w pokazie z prądem stałym i przemiennym.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.8",
+            "VII.9.c"
+          ]
+        },
+        {
+          "id": "t-iv-2",
+          "title": "Moc i energia elektryczna: dżule i kilowatogodziny",
+          "summary": "Wzory na moc i energię elektryczną, przeliczenie 1 kWh = 3,6 MJ, czytanie tabliczek znamionowych i oszczędzanie prądu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.1",
+            "VII.6"
+          ]
+        },
+        {
+          "id": "t-iv-3",
+          "title": "Domowa sieć elektryczna i bezpieczeństwo",
+          "summary": "Równoległe gniazdka 230 V, przewody L, N i uziemienie PE, wyłącznik nadprądowy i różnicowoprądowy RCD oraz bezpieczne nawyki.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fizyka-jadrowa",
+      "title": "Fizyka jądrowa",
+      "summary": "Skład jądra i izotopy, promieniowanie jądrowe i rozpady, czas połowicznego rozpadu, zastosowania w medycynie i technice, deficyt masy i energia spoczynkowa, rozszczepienie, elektrownie jądrowe i synteza w gwiazdach.",
+      "sections": [
+        "XI"
+      ],
+      "lessons": [
+        {
+          "id": "t-vi-3",
+          "title": "Jądro atomowe, izotopy i promieniowanie jądrowe",
+          "summary": "Liczba atomowa i masowa, izotopy, właściwości i przenikliwość promieniowania α, β⁻ i γ oraz zasada zachowania nukleonów i ładunku.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XI.1",
+            "XI.2",
+            "XI.3",
+            "XI.4",
+            "XI.7"
+          ]
+        },
+        {
+          "id": "czas-polowicznego-rozpadu",
+          "title": "Rozpad promieniotwórczy i czas połowicznego rozpadu",
+          "summary": "Przypadkowy rozpad pojedynczego jądra i prawo rozpadu wielu jąder, czas połowicznego rozpadu, aktywność oraz datowanie radiowęglowe.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XI.5"
+          ]
+        },
+        {
+          "id": "zastosowania-promieniotworczosci",
+          "title": "Promieniotwórczość w medycynie i technice",
+          "summary": "Dobór izotopu do zadania, diagnostyka i leczenie izotopami, sterylizacja, czujniki dymu, grubościomierze, defektoskopia i datowanie (wymaganie fakultatywne).",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XI.8"
+          ]
+        },
+        {
+          "id": "t-vi-6",
+          "title": "Równoważność masy i energii, elektrownie jądrowe i synteza w gwiazdach",
+          "summary": "Wzór E = mc² i deficyt masy, reakcja rozszczepienia w elektrowni jądrowej, fakty o bezpieczeństwie oraz synteza termojądrowa w gwiazdach i na Ziemi.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XI.6",
+            "XI.9",
+            "XI.10",
+            "XI.11"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "id": "pp2026-lo-3-fizyka-podstawowy",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 3,
+  "subjectId": "fizyka",
+  "level": "podstawowy",
+  "variant": null,
+  "title": "Fizyka",
+  "subtitle": "Klasa III liceum – zakres podstawowy: elektromagnetyzm, światło, fizyka atomowa i gwiazdy, podstawa programowa 2026",
+  "version": "0.2.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podręcznik fizyki dla klasy III liceum w zakresie podstawowym (5 rozdziałów, 21 lekcji): elektrostatyka z kondensatorem i magnetyzm, indukcja elektromagnetyczna i prąd przemienny, rozchodzenie się fal, efekt Dopplera i światłowód, falowa i kwantowa natura światła z rozpraszaniem, ewolucja gwiazd, polskie odkrycia w fizyce oraz powtórka.",
+  "chapters": [
+    {
+      "id": "elektrostatyka-i-magnetyzm",
+      "title": "Elektrostatyka i magnetyzm",
+      "summary": "Zasada zachowania ładunku, prawo Coulomba, pole elektryczne i klatka Faradaya, kondensator, magnesy i pole magnetyczne, pole wokół przewodników z prądem, siła elektrodynamiczna i siła Lorentza.",
+      "sections": [
+        "VI",
+        "VIII"
+      ],
+      "lessons": [
+        {
+          "id": "elektryzowanie-i-zachowanie-ladunku",
+          "title": "Elektryzowanie ciał i zasada zachowania ładunku: dokąd uciekają elektrony?",
+          "summary": "Elektryzowanie przez tarcie, dotyk i indukcję oraz dlaczego ładunek nie powstaje znikąd, lecz tylko zmienia właściciela.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.1"
+          ]
+        },
+        {
+          "id": "prawo-coulomba-i-grawitacja",
+          "title": "Prawo Coulomba kontra grawitacja: dwie wielkie siły przyrody",
+          "summary": "Wzór Coulomba F = kq₁q₂/r², podobieństwa i dramatyczne różnice między siłą elektryczną a grawitacją oraz obliczenia.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.2"
+          ]
+        },
+        {
+          "id": "pole-elektrostatyczne-i-klatka-faradaya",
+          "title": "Pole elektrostatyczne, linie pola i klatka Faradaya w czasie burzy",
+          "summary": "Czym jest pole w przestrzeni, jak czytać mapę linii pola elektrycznego oraz dlaczego metalowe nadwozie samochodu chroni przed piorunem.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.3",
+            "VI.5.a"
+          ]
+        },
+        {
+          "id": "kondensator-i-energia",
+          "title": "Kondensator: magazyn ładunku i energii",
+          "summary": "Dwie przeciwnie naładowane okładki i napięcie między nimi, pojemność, energia ½CU² oraz rozładowanie kondensatora przez diodę, lampę błyskową i iskrę.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.4",
+            "VI.5.b"
+          ]
+        },
+        {
+          "id": "magnesy-i-pole-magnetyczne",
+          "title": "Skąd bierze się magnetyzm? Magnesy, materiały magnetyczne i linie pola B",
+          "summary": "Domeny magnetyczne, ferromagnetyki, paramagnetyki i diamagnetyki, dlaczego nie można odciąć bieguna N od S oraz obraz linii pola B.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.1",
+            "VIII.3",
+            "VIII.7.a"
+          ]
+        },
+        {
+          "id": "prad-wytwarza-pole-magnetyczne",
+          "title": "Prąd elektryczny jako źródło pola magnetycznego i reguła prawej dłoni",
+          "summary": "Doświadczenie Oersteda, pole wokół przewodu prostoliniowego i zwojnicy (elektromagnesu) oraz pewne stosowanie reguły prawej dłoni.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.1"
+          ]
+        },
+        {
+          "id": "sila-elektrodynamiczna-lorentza-i-silnik",
+          "title": "Siła elektrodynamiczna, siła Lorentza i zasada działania silnika elektrycznego",
+          "summary": "Dlaczego pole magnetyczne odchyla poruszające się ładunki prostopadle do ruchu, zorze polarne, głośnik i budowa silnika prądu stałego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "indukcja-i-prad-przemienny",
+      "title": "Indukcja elektromagnetyczna i prąd przemienny",
+      "summary": "Indukcja elektromagnetyczna i reguła Lenza, prądnica i cechy prądu przemiennego, transformator i przesył energii.",
+      "sections": [
+        "VIII"
+      ],
+      "lessons": [
+        {
+          "id": "indukcja-elektromagnetyczna",
+          "title": "Indukcja elektromagnetyczna: jak ruch magnesu rodzi prąd?",
+          "summary": "Odkrycie Faradaya, dlaczego liczy się zmiana pola w czasie, reguła Lenza jako wyraz zasady zachowania energii oraz kuchenki indukcyjne.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.4",
+            "VIII.7.b"
+          ]
+        },
+        {
+          "id": "pradnica-i-prad-przemienny",
+          "title": "Prądnica i prąd przemienny (AC): dlaczego w gniazdku mamy 50 Hz?",
+          "summary": "Budowa i zasada działania prądnicy, wykres sinusoidalny napięcia przemiennego, różnica między AC i DC oraz wartość skuteczna 230 V.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.4",
+            "VIII.5"
+          ]
+        },
+        {
+          "id": "transformator-i-przesyl-energii",
+          "title": "Transformator i linie wysokiego napięcia: jak prąd dociera do domu bez wielkich strat?",
+          "summary": "Zasada działania transformatora, przekładnia zwojowa U₁/U₂ = n₁/n₂, dlaczego transformator nie działa na prąd stały i skąd biorą się straty I²R.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fale-i-ich-rozchodzenie",
+      "title": "Fale i ich rozchodzenie się",
+      "summary": "Powierzchnie falowe i promienie fal na wodzie i w powietrzu, efekt Dopplera oraz odbicie i załamanie światła na granicy ośrodków, całkowite wewnętrzne odbicie i światłowód.",
+      "sections": [
+        "IX"
+      ],
+      "lessons": [
+        {
+          "id": "powierzchnie-falowe-i-promienie",
+          "title": "Jak rozchodzą się fale? Powierzchnie falowe i promienie na wodzie i w powietrzu",
+          "summary": "Fala kolista, kulista i płaska, czoło fali i promienie, słabnięcie fali z odległością oraz załamanie fali na płyciźnie.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.1"
+          ]
+        },
+        {
+          "id": "efekt-dopplera",
+          "title": "Efekt Dopplera: dlaczego syrena karetki zmienia ton, gdy nas mija?",
+          "summary": "Grzbiety fali przed i za poruszającym się źródłem, częstotliwość słyszana przez obserwatora, przesunięcie linii w widmach gwiazd oraz radar i ultrasonografia dopplerowska.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.4"
+          ]
+        },
+        {
+          "id": "odbicie-zalamanie-i-swiatlowod",
+          "title": "Odbicie i załamanie naraz: całkowite wewnętrzne odbicie i światłowód",
+          "summary": "Jak światło dzieli się na granicy ośrodków, prawo załamania, kąt graniczny, całkowite wewnętrzne odbicie oraz budowa i działanie światłowodu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "natura-swiatla-i-materii",
+      "title": "Falowa i kwantowa natura światła",
+      "summary": "Polaryzacja, dyfrakcja, interferencja i rozpraszanie światła, fotony i zjawisko fotoelektryczne oraz widma emisyjne i absorpcyjne atomów.",
+      "sections": [
+        "IX",
+        "X"
+      ],
+      "lessons": [
+        {
+          "id": "polaryzacja-swiatla",
+          "title": "Polaryzacja światła: jak działają okulary przeciwsłoneczne i ekrany LCD?",
+          "summary": "Dlaczego polaryzacja dowodzi poprzecznej natury fali elektromagnetycznej, jak działają polaryzatory skrzyżowane i odblaski na mokrej jezdni.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.6",
+            "IX.9.a"
+          ]
+        },
+        {
+          "id": "dyfrakcja-i-interferencja-swiatla",
+          "title": "Dyfrakcja i interferencja: kiedy światło + światło daje ciemność?",
+          "summary": "Uginanie i nakładanie się fal, doświadczenie Younga, barwy baniek mydlanych i płyt CD oraz siatka dyfrakcyjna.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.2",
+            "IX.3",
+            "IX.7",
+            "IX.8"
+          ]
+        },
+        {
+          "id": "rozpraszanie-swiatla",
+          "title": "Rozpraszanie światła: dlaczego niebo jest niebieskie, a zachód Słońca czerwony?",
+          "summary": "Jak drobiny ośrodka rozpraszają światło, doświadczenie z wodą i odrobiną mleka oraz barwy nieba, zachodzącego Słońca i chmur.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.9.b"
+          ]
+        },
+        {
+          "id": "zjawisko-fotoelektryczne-i-fotony",
+          "title": "Dualizm korpuskularno-falowy, fotony i zjawisko fotoelektryczne",
+          "summary": "Dlaczego samo natężenie czerwonego światła nie wyrwie elektronu z cynku, energia fotonu E = hf i dualna natura promieniowania oraz materii.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.2",
+            "X.5"
+          ]
+        },
+        {
+          "id": "widma-liniowe-i-kwantyzacja-atomu",
+          "title": "Widma emisyjne i absorpcyjne: skąd znamy skład odległych gwiazd?",
+          "summary": "Skwantowane poziomy energetyczne atomu, linie emisyjne i absorpcyjne jako kosmiczne kody kreskowe pierwiastków oraz analiza światła gwiazd.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.3",
+            "X.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wspolczesny-wszechswiat",
+      "title": "Gwiazdy, historia odkryć i powtórka",
+      "summary": "Ewolucja gwiazd i synteza termojądrowa, polskie odkrycia w fizyce z projektem o przemianach energii oraz powtórka całego roku.",
+      "sections": [
+        "XI",
+        "I"
+      ],
+      "lessons": [
+        {
+          "id": "ewolucja-gwiazd",
+          "title": "Życie i śmierć gwiazd: od obłoku pyłu do białego karła, gwiazdy neutronowej i czarnej dziury",
+          "summary": "Walka grawitacji z ciśnieniem promieniowania, ścieżki ewolucji gwiazd mało- i wielkomasywnych, supernowe oraz pochodzenie pierwiastków w nas.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XI.11",
+            "XI.12"
+          ]
+        },
+        {
+          "id": "polscy-fizycy-i-wyklady-naukowe",
+          "title": "Polskie odkrycia fizyczne, prototypy i spotkania z nauką",
+          "summary": "Inscenizacje doświadczeń polskich naukowców (Skłodowska-Curie, Olszewski i Wróblewski, Smoluchowski, Wolszczan), wykłady naukowe i projekty inżynierskie.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.16",
+            "II.10"
+          ]
+        },
+        {
+          "id": "powtorka-elektromagnetyzm-kwanty-kosmos",
+          "title": "Wielka powtórka: elektromagnetyzm, światło kwantowe i współczesny Wszechświat",
+          "summary": "Podsumowanie wielkich idei fizyki klasy III, słowniczek polsko-angielski symboli i zestaw zadań przekrojowych.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.2",
+            "VIII.2",
+            "VIII.4",
+            "VIII.6",
+            "IX.3",
+            "X.2",
+            "X.4",
+            "XI.12"
+          ]
+        }
+      ]
+    }
+  ]
+}

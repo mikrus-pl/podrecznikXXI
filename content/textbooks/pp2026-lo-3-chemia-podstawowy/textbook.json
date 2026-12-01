@@ -1,0 +1,238 @@
+{
+  "id": "pp2026-lo-3-chemia-podstawowy",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 3,
+  "subjectId": "chemia",
+  "level": "podstawowy",
+  "variant": null,
+  "title": "Chemia",
+  "subtitle": "Klasa III liceum, zakres podstawowy – chemia organiczna w życiu codziennym, podstawa programowa 2026",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podręcznik chemii dla klasy III liceum (4 rozdziały): paliwa i polimery addycyjne, alkohole, fermentacja i kwasy karboksylowe, estry, tłuszcze i mydła oraz leki, używki i odpowiedzialność w rozwoju chemii.",
+  "chapters": [
+    {
+      "id": "paliwa-i-polimery",
+      "title": "Paliwa i polimery",
+      "summary": "Destylacja ropy naftowej, liczba oktanowa i biokomponenty paliw, polimery addycyjne oraz tworzywa sztuczne i ich wpływ na środowisko.",
+      "sections": [
+        "XIII",
+        "XXII"
+      ],
+      "lessons": [
+        {
+          "id": "paliwa-liczba-oktanowa-i-dystrybutory",
+          "title": "LPG, benzyna, olej napędowy i biokomponenty: co kryje się za etykietą E10, B7 i liczbą oktanową?",
+          "summary": "Destylacja ropy naftowej, spalanie stukowe i sens liczby oktanowej, biokomponenty oraz czytanie oznaczeń na stacji paliw.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XIII.7",
+            "XIII.8"
+          ]
+        },
+        {
+          "id": "polimery-addycyjne-od-monomeru-do-plastiku",
+          "title": "Polimery addycyjne (PE, PP, PCW, PTFE, PS, PMMA): jak z małych monomerów powstają gigantyczne łańcuchy?",
+          "summary": "Mechanizm polimeryzacji addycyjnej, rozpoznawanie meru i zapisywanie wzoru monomeru oraz związek budowy sześciu najważniejszych tworzyw z ich zastosowaniami.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XIII.4",
+            "XIII.5"
+          ]
+        },
+        {
+          "id": "tworzywa-sztuczne-i-srodowisko",
+          "title": "Drugie życie polimerów: recykling, mikroplastik i wybory materiałowe z głową",
+          "summary": "Dlaczego polimery są tak trwałe chemicznie, jak działają recykling mechaniczny i chemiczny oraz jak świadomie ograniczać odpady tworzyw.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XIII.5",
+            "XXII.2",
+            "XXII.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alkohole-fermentacja-i-kwasy",
+      "title": "Alkohole, fermentacja i kwasy karboksylowe",
+      "summary": "Budowa, właściwości, toksyczność i zastosowania alkoholi, fermentacja alkoholowa i mlekowa w kuchni i przemyśle oraz kwasy karboksylowe od mrówkowego po tłuszczowe.",
+      "sections": [
+        "XIV",
+        "XVI",
+        "XXI"
+      ],
+      "lessons": [
+        {
+          "id": "alkohole-w-zyciu-i-toksycznosc",
+          "title": "Od metanolu po glicerol: jak jedna grupa –OH lub jeden atom węgla zmienia truciznę w krem do rąk?",
+          "summary": "Porównanie budowy, właściwości fizycznych, toksyczności i zastosowań metanolu, etanolu, propan-1-olu, propan-2-olu, etano-1,2-diolu i glicerolu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XIV.3",
+            "XIV.5",
+            "XXI.1"
+          ]
+        },
+        {
+          "id": "laboratorium-fermentacji-alkoholowej-i-mlekowej",
+          "title": "Laboratorium fermentacji alkoholowej i mlekowej: jak mikroorganizmy przetwarzają cukry?",
+          "summary": "Samodzielne badanie fermentacji w warunkach szkolnych, substraty, produkty i warunki procesu oraz rola fermentacji w przemyśle spożywczym i kuchni.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XIV.5",
+            "XXI.4"
+          ]
+        },
+        {
+          "id": "kwasy-karboksylowe-i-tluszczowe",
+          "title": "Od kwasu mrówkowego i octowego po kwasy tłuszczowe: budowa, właściwości i rola w codzienności",
+          "summary": "Porównanie kwasów mrówkowego, octowego, propanowego, szczawiowego, palmitynowego, stearynowego i oleinowego – dlaczego krótkie pachną ostro i mieszają się z wodą, a długie tworzą woski i oleje.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XVI.1",
+            "XVI.3",
+            "XVI.6.a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estry-tluszcze-i-mydla",
+      "title": "Estry, tłuszcze i chemia czystości",
+      "summary": "Estryfikacja i zapachy estrów, budowa tłuszczów stałych i ciekłych oraz mydła jako substancje powierzchniowo czynne i ich zachowanie w twardej wodzie.",
+      "sections": [
+        "XVII"
+      ],
+      "lessons": [
+        {
+          "id": "estry-zapachy-natury-i-reakcja-estryfikacji",
+          "title": "Estry – skąd biorą się zapachy owoców i jak zapisać reakcję estryfikacji?",
+          "summary": "Równania otrzymywania estrów do 5 atomów węgla, rola katalizatora kwasowego oraz właściwości i zastosowania estrów w przemyśle spożywczym i kosmetycznym.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XVII.1",
+            "XVII.2",
+            "XVII.5.b"
+          ]
+        },
+        {
+          "id": "tluszcze-wlasciwe-i-wiazania-podwojne",
+          "title": "Tłuszcze właściwe: dlaczego olej roślinny jest ciekły, a masło i smalec stałe?",
+          "summary": "Budowa triacylogliceroli z kwasami palmitynowym, stearynowym i oleinowym oraz molekularne wyjaśnienie, jak zagięcie wiązania podwójnego cis decyduje o stanie skupienia.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XVII.4",
+            "XVII.5.b"
+          ]
+        },
+        {
+          "id": "mydla-surfaktanty-i-twarda-woda",
+          "title": "Laboratorium i projekt mydlarski: jak mydło rozpuszcza tłuszcz w wodzie i dlaczego przegrywa z twardą wodą?",
+          "summary": "Budowa amfifilowa mydła, tworzenie miceli, samodzielne otrzymywanie i badanie mydła oraz reakcja z jonami wapnia i magnezu w twardej wodzie.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XVII.3",
+            "XVII.5.a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leki-uzywki-i-etyka",
+      "title": "Leki, używki, etyka nauki i wielka powtórka",
+      "summary": "Działanie popularnych leków, substancje psychoaktywne w używkach, korzyści i zagrożenia odkryć chemicznych oraz powtórka całego roku.",
+      "sections": [
+        "XXI",
+        "XXII"
+      ],
+      "lessons": [
+        {
+          "id": "leki-i-czytanie-ulotek",
+          "title": "Chemia w domowej apteczce: jak działają leki na zgagę, węgiel aktywny, witaminy i leki przeciwbólowe?",
+          "summary": "Różne mechanizmy działania leków (zobojętnianie kwasu, adsorpcja, hamowanie enzymów) oraz świadome czytanie składu, dawkowania i działań niepożądanych na ulotkach.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XXI.1",
+            "XXI.2"
+          ]
+        },
+        {
+          "id": "uzywki-etanol-nikotyna-kofeina",
+          "title": "Etanol, nikotyna i kofeina pod lupą chemii: fakty naukowe kontra reklama i mity",
+          "summary": "Jak etanol, nikotyna i kofeina oddziałują z receptorami w mózgu, krótko- i długoterminowe skutki zdrowotne oraz odróżnianie badań naukowych od marketingu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XXI.1",
+            "XXI.3"
+          ]
+        },
+        {
+          "id": "wielcy-chemicy-i-etyka-odkryc",
+          "title": "Wielcy chemicy i dwa oblicza odkryć: korzyści, zagrożenia i odpowiedzialność nauki",
+          "summary": "Biografie i dylematy etyczne w historii chemii (m.in. Haber i Bosch, Skłodowska-Curie, Midgley, Franklin) – jak to samo odkrycie może ratować i niszczyć.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XXII.2",
+            "XXII.4"
+          ]
+        },
+        {
+          "id": "powtorka-chemia-organiczna-w-zyciu",
+          "title": "Wielka powtórka: paliwa, polimery, alkohole, estry, tłuszcze, mydła i leki",
+          "summary": "Przekrojowe podsumowanie chemii organicznej w życiu człowieka z zadaniami problemowymi i sprawdzianem końcowym.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XIII.4",
+            "XIII.5",
+            "XIII.7",
+            "XIII.8",
+            "XIV.3",
+            "XIV.5",
+            "XVI.1",
+            "XVI.6.a",
+            "XVII.2",
+            "XVII.3",
+            "XVII.4",
+            "XVII.5.a",
+            "XVII.5.b",
+            "XXI.1",
+            "XXI.2",
+            "XXI.3"
+          ]
+        }
+      ]
+    }
+  ]
+}
