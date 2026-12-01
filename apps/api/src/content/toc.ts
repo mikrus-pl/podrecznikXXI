@@ -125,38 +125,50 @@ function leavesOf(sections: RequirementSection[]): { code: string; sectionCode: 
  * działy po swojemu (fizyka w liceum: kl. 1 – działy I–VI, kl. 2 – VII–IX), więc liczone nim pokrycie bywało zerowe
  * mimo kompletu lekcji. Dlatego w przedmiocie sekwencyjnym zakres klasy wynika z planu podręczników:
  * - wymaganie, które obejmuje lekcja tej klasy, należy do tej klasy i jest pokryte;
- * - wymaganie, którego nie obejmuje żadna lekcja, jest brakiem klasy realizującej najwięcej z jego działu,
- *   a gdy działu nie tknął żaden podręcznik – klasy, której przypada z podziału proporcjonalnego.
+ * - wymaganie, którego nie obejmuje żadna lekcja, jest brakiem klasy realizującej najwięcej z jego najbliższego
+ *   otoczenia: najpierw patrzymy na grupę, w której stoi (np. II.6 „świat zwierząt”), potem na coraz szersze, na końcu
+ *   na cały dział – tak brakująca zoologia obciąża klasę, która uczy o zwierzętach, a nie tę, która ma resztę działu II;
+ * - gdy działu nie tknął żaden podręcznik – jest brakiem klasy, której przypada z podziału proporcjonalnego.
  * W przedmiocie spiralnym każda klasa realizuje wszystkie działy, więc zakres zostaje taki jak w szkicu.
  *
  * `lessonCodes`: kody wymagań z lekcji z treścią – osobno dla każdej klasy etapu, która ma opracowany podręcznik.
+ * `withoutLesson`: kody, które w tym cyklu celowo nie mają własnej lekcji (`withoutLesson` w `textbook.json`) –
+ * nie są brakiem żadnej klasy.
  */
 export function gradeCoverage(
   set: RequirementSet,
   grade: number,
   subject: Subject | null,
   lessonCodes: Map<number, Set<string>>,
+  withoutLesson: ReadonlySet<string> = new Set(),
 ): { total: number; covered: number } {
   const cites = (g: number, path: string[]) => {
     const codes = lessonCodes.get(g);
     return codes ? path.some((c) => codes.has(c)) : false;
   };
+  const exempt = (path: string[]) => path.some((c) => withoutLesson.has(c));
   const sketch = leavesOf(sectionsForGrade(set, grade, subject));
 
   const spiral = subject?.distribution !== "sequential" || set.stage === "sp-1-3";
-  if (spiral) return { total: sketch.length, covered: sketch.filter((l) => cites(grade, l.path)).length };
+  if (spiral) {
+    const scope = sketch.filter((l) => cites(grade, l.path) || !exempt(l.path));
+    return { total: scope.length, covered: scope.filter((l) => cites(grade, l.path)).length };
+  }
 
   const all = leavesOf(set.sections);
   const grades = [...lessonCodes.keys()].sort((a, b) => a - b);
-  // ile wymagań każdego działu obejmują lekcje poszczególnych klas
+  // otoczenie wymagania od najbliższego: grupy, w których stoi (od najgłębszej), na końcu cały dział
+  const around = (l: { sectionCode: string; path: string[] }) => [...l.path.slice(0, -1).reverse(), `§${l.sectionCode}`];
+  // ile wymagań każdej grupy i każdego działu obejmują lekcje poszczególnych klas
   const share = new Map<string, Map<number, number>>();
   for (const l of all)
     for (const g of grades)
-      if (cites(g, l.path)) {
-        const m = share.get(l.sectionCode) ?? new Map<number, number>();
-        m.set(g, (m.get(g) ?? 0) + 1);
-        share.set(l.sectionCode, m);
-      }
+      if (cites(g, l.path))
+        for (const key of around(l)) {
+          const m = share.get(key) ?? new Map<number, number>();
+          m.set(g, (m.get(g) ?? 0) + 1);
+          share.set(key, m);
+        }
   const inSketch = new Set(sketch.map((l) => l.code));
 
   let covered = 0;
@@ -167,7 +179,10 @@ export function gradeCoverage(
       continue;
     }
     if (grades.some((g) => cites(g, l.path))) continue; // obejmuje je inna klasa
-    const owners = share.get(l.sectionCode);
+    if (exempt(l.path)) continue; // celowo bez własnej lekcji
+    const owners = around(l)
+      .map((key) => share.get(key))
+      .find(Boolean);
     if (owners) {
       // przy remisie brak przypada młodszej klasie
       let best = grades[0]!;
@@ -263,6 +278,7 @@ export function generateTextbook(p: {
           : subject?.distribution === "sequential" && sections.length < set.sections.length
             ? "Działy podstawy rozłożono na klasy proporcjonalnie do liczby wymagań — to propozycja do weryfikacji przez zespół przedmiotowy."
             : "Rozdziały odpowiadają działom podstawy programowej, tematy — wymaganiom szczegółowym. Do weryfikacji przez zespół przedmiotowy.",
+    withoutLesson: [],
     chapters,
   };
 }

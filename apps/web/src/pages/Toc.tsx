@@ -17,10 +17,10 @@ import { AppFrame, BookCard } from "../components/shell/AppFrame";
 import { SubjectIcon } from "../components/subject-icons/SubjectIcon";
 import { KnowledgeMap } from "../components/KnowledgeMap";
 import { ProgressRing } from "../components/ProgressRing";
-import { ApiError, useProjectMap, useToc } from "../lib/api";
+import { ApiError, useToc } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
 import { LESSON_STATUS } from "../lib/labels";
-import { LEVEL_SHORT, levelsOf } from "../lib/library";
+import { LEVEL_SHORT, findClass, levelsOf, shelfHref, shortYear, textbookIn, useClasses } from "../lib/library";
 import { useLastLesson, useProgress } from "../lib/progress";
 import "./Toc.css";
 
@@ -122,7 +122,7 @@ export function TocPage() {
   const toc = useToc({ versionId, school, grade, subjectId, level, variant });
   const { isDone, toggle } = useProgress();
   const lastLesson = useLastLesson();
-  const projectMap = useProjectMap();
+  const { schools: classes, map: projectMap } = useClasses();
   const [view, setView] = useState<"lista" | "mapa">("lista");
   const [filter, setFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState<LessonStatus | "all">("all");
@@ -238,7 +238,17 @@ export function TocPage() {
   };
 
   const allOpen = open.size >= tb.chapters.length;
-  const levels = levelsOf(projectMap.data, { versionId: tb.versionId, school: tb.school, grade: tb.grade, subjectId: tb.subjectId });
+  const levels = levelsOf(projectMap, { versionId: tb.versionId, school: tb.school, grade: tb.grade, subjectId: tb.subjectId });
+  // do której podstawy jest ten podręcznik i czy ta klasa ma go też do innej (obecnej albo nowej)
+  const cls = findClass(classes, { school: tb.school, grade: tb.grade });
+  const mine = cls?.versions.find((v) => v.versionId === tb.versionId);
+  const twins = (cls?.versions ?? []).flatMap((v) => {
+    if (v.versionId === tb.versionId) return [];
+    const book = textbookIn(projectMap, { versionId: v.versionId, school: tb.school, grade: tb.grade, subjectId: tb.subjectId, level });
+    return book ? [{ v, book }] : [];
+  });
+  const schoolYear = shortYear(classes.find((s) => s.school === tb.school)?.year ?? "");
+  const className = gradeLabel(tb.school, tb.grade);
   const sub = [school && grade ? gradeLabel(school, grade) : "", levelLabel(level)].filter(Boolean).join(" · ");
   const resume = lastLesson && lastLesson.textbookId === tb.id ? lastLesson : null;
   const firstLesson = lessons.find((l) => l.hasContent);
@@ -250,7 +260,15 @@ export function TocPage() {
 
   const side = (
     <>
-      <BookCard subjectId={tb.subjectId} name={subject?.name ?? tb.title} sub={sub} done={doneLessons} total={totalLessons} to="" current />
+      <BookCard
+        subjectId={tb.subjectId}
+        name={subject?.name ?? tb.title}
+        sub={mine && !mine.inForce && mine.since ? `${sub} · nowa podstawa` : sub}
+        done={doneLessons}
+        total={totalLessons}
+        to=""
+        current
+      />
       <div className="side-section">
         <p className="side-kicker">Rozdziały</p>
         <ol className="path">
@@ -279,7 +297,7 @@ export function TocPage() {
   );
 
   return (
-    <AppFrame color={color} side={side} bar={{ where: sub, now: tb.title }} library={`/podreczniki/${tb.school}/${tb.grade}`}>
+    <AppFrame color={color} side={side} bar={{ where: sub, now: tb.title }} library={shelfHref(classes, { school: tb.school, grade: tb.grade }, tb.versionId)}>
     <div className="toc" data-teacher={teacher || undefined}>
 
       <header className="toc-hero">
@@ -309,6 +327,29 @@ export function TocPage() {
                 {level === "rozszerzony" ? "Tematy ponad podstawę – ucz się ich razem z nią." : "Obowiązuje wszystkich."}
               </span>
             </div>
+          )}
+          {((mine && !mine.inForce) || twins.length > 0) && (
+            <p className={`toc-version${mine && !mine.inForce ? " is-other" : ""}`}>
+              {mine && (
+                <span>
+                  {mine.inForce
+                    ? `Podręcznik do obecnej podstawy programowej (rok szkolny ${schoolYear}).`
+                    : mine.since
+                      ? `Podręcznik do nowej podstawy programowej${mine.draft ? " – na razie to projekt" : ""}. ${className[0]!.toUpperCase()}${className.slice(1)} zacznie się z niej uczyć w roku szkolnym ${shortYear(mine.since)}.`
+                      : `Podręcznik do podstawy programowej ${mine.shortName}.`}
+                </span>
+              )}
+              {twins.map(({ v, book }) => (
+                <Link key={v.versionId} to={book.href}>
+                  {v.inForce
+                    ? "Otwórz podręcznik do obecnej podstawy"
+                    : v.since
+                      ? `Zobacz podręcznik do nowej podstawy (od ${shortYear(v.since)})`
+                      : `Zobacz podręcznik do podstawy ${v.shortName}`}{" "}
+                  →
+                </Link>
+              ))}
+            </p>
           )}
           {tb.description && <p className="toc-desc">{tb.description}</p>}
           <div className="row wrap" style={{ gap: 10, marginTop: 8 }}>

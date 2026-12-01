@@ -8,13 +8,19 @@
   "variant": null,
   "title": "Fizyka",
   "subtitle": "Klasa I liceum – zakres podstawowy: drgania i fale, energia, ciepło, prąd i fizyka jądrowa, podstawa programowa 2026",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "status": "w-budowie",
   "updated": "2026-12-01",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
   "description": "Podręcznik fizyki dla klasy I liceum w zakresie podstawowym (6 rozdziałów, 24 lekcje): drgania, prawo Hooke'a, rezonans i fale, doświadczenie i niepewność pomiaru, energia mechaniczna, praca i moc, zjawiska cieplne z rozszerzalnością cieplną, obwody elektryczne, ogniwa, półprzewodniki i dioda, domowa sieć oraz fizyka jądrowa z czasem połowicznego rozpadu i zastosowaniami promieniotwórczości.",
+  "withoutLesson": [
+    {
+      "codes": ["I.2", "I.3", "I.4", "I.6", "I.8", "I.10", "I.15"],
+      "reason": "Umiejętności przekrojowe: korzystanie z tablic i karty wzorów, szacowanie i obliczenia z kalkulatorem, tabele i wykresy, bezpieczeństwo doświadczeń, czytanie tekstów popularnonaukowych. Ćwiczą je lekcje wszystkich działów, więc nie mają osobnej lekcji."
+    }
+  ],
   "chapters": [
     {
       "id": "drgania-fale-i-energia",

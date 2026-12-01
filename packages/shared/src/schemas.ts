@@ -260,6 +260,12 @@ export const TextbookSchema = z.object({
   updated: z.string(),
   authors: z.array(z.string()).default([]),
   description: z.string().default(""),
+  /**
+   * Wymagania etapu, które w tym cyklu podręczników celowo nie mają własnej lekcji – np. materiał klasy, której cykl
+   * nie obejmuje, albo umiejętności przekrojowe ćwiczone we wszystkich lekcjach. Nie liczą się jako brak w gotowości
+   * materiału. Kod grupy obejmuje jej podpunkty. Wpis w jednym podręczniku działa dla całego cyklu (etap, przedmiot, zakres).
+   */
+  withoutLesson: z.array(z.object({ codes: z.array(z.string()).min(1), reason: z.string().min(1) })).default([]),
   chapters: z.array(TextbookChapterSchema),
 });
 export type Textbook = z.infer<typeof TextbookSchema>;

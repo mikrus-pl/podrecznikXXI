@@ -6,6 +6,11 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.1] – 2026-12-01
+
+### Zmieniono
+- `withoutLesson`: 15 wymagań z materiału klasy IV dotychczasowej podstawy (kl4-6.I.1–I.5, II.1–II.3, II.5, IV.1, IV.2, IV.5, VII.1, VII.3, VIII.5) jest oznaczonych jako celowo bez własnej lekcji – nie obniżają już wskaźnika gotowości materiału klas V i VI.
+
 ## [0.2.0] – 2026-12-01
 
 ### Dodano

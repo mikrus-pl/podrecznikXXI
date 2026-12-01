@@ -6,6 +6,11 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.1] – 2026-12-01
+
+### Zmieniono
+- `withoutLesson`: 7 wymagań przekrojowych (I.2, I.3, I.4, I.6, I.8, I.10, I.15) jest oznaczonych jako celowo bez własnej lekcji – ćwiczą je lekcje wszystkich działów. Nie obniżają już wskaźnika gotowości materiału klas 1–3.
+
 ## [0.2.0] – 2026-12-01
 
 ### Dodano

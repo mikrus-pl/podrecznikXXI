@@ -45,6 +45,49 @@
   }
 }
 
+/* ───── podstawa programowa klasy – przełącznik tylko wtedy, gdy klasa ma lekcje do dwóch podstaw ───── */
+
+.lib-version {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 0 clamp(4px, 1.4vw, 16px);
+  margin-top: -4px;
+}
+.lib-version-label {
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.lib-version .segmented button {
+  height: 36px;
+  white-space: nowrap;
+}
+.lib-version small {
+  font-size: 12.5px;
+  font-weight: 500;
+  opacity: 0.78;
+}
+.lib-version-note {
+  flex-basis: 100%;
+  max-width: 62ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+@media (max-width: 380px) {
+  .lib-version .segmented button {
+    padding-inline: 10px;
+    font-size: 13.5px;
+  }
+  .lib-version small {
+    font-size: 11.5px;
+  }
+}
+
 /* ───── wybór klasy ───── */
 
 .lib-group {

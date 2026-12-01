@@ -1,26 +1,48 @@
 import { Segmented } from "../components/Segmented";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
 import { gradeLabel, plural, toRoman, type Level, type SchoolId, type Subject } from "@podrecznik/shared";
 import { Disclosure } from "../components/Collapse";
 import { AppFrame } from "../components/shell/AppFrame";
 import { SubjectIcon } from "../components/subject-icons/SubjectIcon";
-import { useCatalog, useProjectMap, useToc } from "../lib/api";
+import { useCatalog, useToc } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
-import { LEVEL_SHORT, classHref, listClasses, rememberClass, rememberedClass, shelfOf, type ClassRef, type SchoolClasses, type ShelfBook } from "../lib/library";
+import {
+  LEVEL_SHORT,
+  classHref,
+  findClass,
+  rememberClass,
+  rememberedClass,
+  shelfOf,
+  shortYear,
+  useClasses,
+  versionWord,
+  type ClassInfo,
+  type ClassRef,
+  type SchoolClasses,
+  type ShelfBook,
+} from "../lib/library";
 import { useLastLesson, useProgress } from "../lib/progress";
 import "./Library.css";
 
 /**
  * Wejście do nauki: najpierw klasa, potem półka z przedmiotami tej klasy. W liceum przedmiot może mieć dwa zakresy –
  * przełącznik „Podstawa / Rozszerzenie” jest na karcie przedmiotu. Wybraną klasę pamiętamy na urządzeniu.
+ *
+ * Półka pokazuje podręczniki do podstawy programowej, która w tym roku szkolnym obowiązuje daną klasę. Jeśli klasa ma
+ * też lekcje do innej podstawy (nowej, która obejmie ją w kolejnych latach), nad półką jest przełącznik – wybór siedzi
+ * w adresie (`?podstawa=pp2026`), więc da się go podać dalej.
  */
 
 const gradeNo = (school: SchoolId, grade: number) => (school === "sp" ? toRoman(grade) : String(grade));
 const sameClass = (a: ClassRef | null, b: ClassRef) => a?.school === b.school && a.grade === b.grade;
 
+/** Odsyłacz do klasy; wybraną (niedomyślną) podstawę zabiera ze sobą, jeśli tamta klasa też ma do niej lekcje. */
+const hrefFor = (c: ClassInfo, wanted: string | null) =>
+  classHref(c, wanted && c.versions[0]!.versionId !== wanted && c.versions.some((v) => v.versionId === wanted) ? wanted : null);
+
 /** Wybór klasy w menu bocznym: dwa rzędy „kafelków” z numerami klas. */
-function ClassChips({ schools, current }: { schools: SchoolClasses[]; current: ClassRef | null }) {
+function ClassChips({ schools, current, wanted }: { schools: SchoolClasses[]; current: ClassRef | null; wanted: string | null }) {
   return (
     <>
       {schools.map((s) => (
@@ -30,7 +52,7 @@ function ClassChips({ schools, current }: { schools: SchoolClasses[]; current: C
             {s.classes.map((c) => (
               <Link
                 key={c.grade}
-                to={classHref(c)}
+                to={hrefFor(c, wanted)}
                 className="class-chip"
                 aria-current={sameClass(current, c) ? "page" : undefined}
                 aria-label={gradeLabel(c.school, c.grade)}
@@ -202,10 +224,10 @@ function BookTile({ book, subject, cls, versionId, featured }: { book: ShelfBook
 
 export function LibraryPage() {
   const params = useParams();
-  const map = useProjectMap();
+  const [search, setSearch] = useSearchParams();
+  const { schools, map, loading } = useClasses();
   const { data: catalog } = useCatalog();
   const last = useLastLesson();
-  const schools = useMemo(() => listClasses(map.data), [map.data]);
   const subjects = useMemo(() => new Map((catalog?.subjects ?? []).map((s) => [s.id, s])), [catalog]);
 
   const current: ClassRef | null =
@@ -216,8 +238,15 @@ export function LibraryPage() {
   }, [current?.school, current?.grade]);
 
   const school = current ? schools.find((s) => s.school === current.school) : undefined;
-  const info = school?.classes.find((c) => c.grade === current?.grade);
-  const shelf = useMemo(() => (current ? shelfOf(schools, current) : { ready: [], upcoming: [] }), [schools, current?.school, current?.grade]);
+  const info = findClass(schools, current);
+  // podstawa: z adresu, a bez niego ta, która obowiązuje klasę w tym roku szkolnym
+  const wanted = search.get("podstawa");
+  const active = info?.versions.find((v) => v.versionId === wanted) ?? info?.versions[0];
+  const chooseVersion = (versionId: string) => setSearch(versionId === info?.versions[0]?.versionId ? {} : { podstawa: versionId }, { replace: true });
+  const shelf = useMemo(
+    () => (current ? shelfOf(map, current, active?.versionId) : { ready: [], upcoming: [] }),
+    [map, current?.school, current?.grade, active?.versionId],
+  );
   const title = current ? gradeLabel(current.school, current.grade) : "Podręczniki";
   useDocumentTitle(current ? `${title[0]!.toUpperCase()}${title.slice(1)} – podręczniki` : "Podręczniki");
 
@@ -235,12 +264,21 @@ export function LibraryPage() {
   );
   const side = (
     <>
-      <ClassChips schools={schools} current={current} />
+      <ClassChips schools={schools} current={current} wanted={wanted} />
       {resume}
     </>
   );
 
-  const body = map.isLoading ? (
+  const year = school ? shortYear(school.year) : "";
+  const versionNote = !active
+    ? null
+    : active.inForce
+      ? `W roku szkolnym ${year} ${title} uczy się według tej podstawy.`
+      : active.since
+        ? `Według tej podstawy ${title} będzie się uczyć od roku szkolnego ${shortYear(active.since)}.${active.draft ? " To na razie projekt – może się jeszcze zmienić." : ""}`
+        : null;
+
+  const body = loading ? (
     <div className="lib">
       <div className="skeleton" style={{ height: 180 }} />
       <div className="skeleton" style={{ height: 420 }} />
@@ -285,8 +323,8 @@ export function LibraryPage() {
         <p className="lib-over">{school?.name ?? (current.school === "sp" ? "Szkoła podstawowa" : "Liceum ogólnokształcące")}</p>
         <h1>{`${title[0]!.toUpperCase()}${title.slice(1)}`}</h1>
         <p className="lib-lead">
-          {info
-            ? `Wybierz przedmiot: ${info.subjects} ${plural(info.subjects, "podręcznik", "podręczniki", "podręczników")}, ${info.lessons} ${plural(info.lessons, "temat", "tematy", "tematów")}.`
+          {active
+            ? `Wybierz przedmiot: ${active.subjects} ${plural(active.subjects, "podręcznik", "podręczniki", "podręczników")}, ${active.lessons} ${plural(active.lessons, "temat", "tematy", "tematów")}.`
             : "W tej klasie nie ma jeszcze lekcji."}
         </p>
         {/* telefon i tablet: menu boczne jest w szufladzie, więc zmiana klasy stoi też tutaj */}
@@ -294,7 +332,7 @@ export function LibraryPage() {
           {schools.map((s) => (
             <span key={s.school} className="class-chips">
               {s.classes.map((c) => (
-                <Link key={c.grade} to={classHref(c)} className="class-chip" aria-current={sameClass(current, c) ? "page" : undefined} aria-label={gradeLabel(c.school, c.grade)}>
+                <Link key={c.grade} to={hrefFor(c, wanted)} className="class-chip" aria-current={sameClass(current, c) ? "page" : undefined} aria-label={gradeLabel(c.school, c.grade)}>
                   {gradeNo(c.school, c.grade)}
                 </Link>
               ))}
@@ -303,15 +341,36 @@ export function LibraryPage() {
         </nav>
       </header>
 
-      {shelf.ready.length > 0 ? (
+      {info && active && (info.versions.length > 1 || !active.inForce) && (
+        <div className="lib-version">
+          {info.versions.length > 1 && (
+            <>
+              <span className="lib-version-label" id="lib-version-label">
+                Podstawa programowa
+              </span>
+              <Segmented role="group" aria-labelledby="lib-version-label">
+                {info.versions.map((v) => (
+                  <button key={v.versionId} aria-pressed={v === active} onClick={() => chooseVersion(v.versionId)}>
+                    {versionWord(v)}
+                    {(v.inForce || v.since) && <small> · {v.inForce ? year : `od ${shortYear(v.since!)}`}</small>}
+                  </button>
+                ))}
+              </Segmented>
+            </>
+          )}
+          {versionNote && <p className="lib-version-note">{versionNote}</p>}
+        </div>
+      )}
+
+      {shelf.ready.length > 0 && active ? (
         <ul className="lib-books">
           {shelf.ready.map((b) => (
             <BookTile
-              key={`${current.school}-${current.grade}-${b.subjectId}`}
+              key={`${current.school}-${current.grade}-${active.versionId}-${b.subjectId}`}
               book={b}
               subject={subjects.get(b.subjectId)}
               cls={current}
-              versionId={school!.version.versionId}
+              versionId={active.versionId}
               featured={shelf.ready.length === 1}
             />
           ))}
@@ -322,7 +381,7 @@ export function LibraryPage() {
 
       {shelf.upcoming.length > 0 && (
         <Disclosure
-          key={`${current.school}-${current.grade}`}
+          key={`${current.school}-${current.grade}-${active?.versionId}`}
           className="lib-upcoming"
           defaultOpen={shelf.ready.length <= 2}
           summary={`W przygotowaniu: ${shelf.upcoming.length} ${plural(shelf.upcoming.length, "przedmiot", "przedmioty", "przedmiotów")}`}

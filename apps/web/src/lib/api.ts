@@ -51,7 +51,7 @@ export const useGlossary = () =>
   useQuery({ queryKey: ["glossary"], queryFn: () => get<GlossaryResponse>("/api/glossary"), staleTime: 300_000 });
 
 export const useImplementation = () =>
-  useQuery({ queryKey: ["implementation"], queryFn: () => get<ImplementationResponse>("/api/implementation") });
+  useQuery({ queryKey: ["implementation"], queryFn: () => get<ImplementationResponse>("/api/implementation"), staleTime: 300_000 });
 
 export const useProjectMap = () =>
   useQuery({ queryKey: ["map"], queryFn: () => get<MapResponse>("/api/map"), staleTime: 60_000 });

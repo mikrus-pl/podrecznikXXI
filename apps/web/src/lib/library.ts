@@ -1,8 +1,14 @@
-import type { Level, MapCell, MapResponse, MapTextbookRef, MapVersion, SchoolId } from "@podrecznik/shared";
+import type { ImplementationResponse, Level, MapCell, MapResponse, MapTextbookRef, MapVersion, SchoolId } from "@podrecznik/shared";
+import { useMemo } from "react";
+import { useImplementation, useProjectMap } from "./api";
+import { currentSchoolYear } from "./labels";
 
 /**
  * Wejście do nauki od strony ucznia: klasa → przedmioty tej klasy → zakres (podstawa / rozszerzenie).
- * Uczeń nie wybiera wersji podstawy programowej – dla każdej szkoły bierzemy tę, w której projekt ma najwięcej lekcji.
+ * Podstawę programową wybieramy za ucznia: tę, która w bieżącym roku szkolnym obowiązuje jego klasę. Reformy wchodzą
+ * rocznikami, więc sąsiednie klasy mogą uczyć się według różnych podstaw (2026/27: klasa IV – nowa, klasy V–VIII –
+ * dotychczasowa). Gdy klasa ma lekcje także do innej podstawy (np. nowej, która obejmie ją za rok), półka pozwala
+ * się na nią przełączyć.
  */
 
 export interface ClassRef {
@@ -10,8 +16,25 @@ export interface ClassRef {
   grade: number;
 }
 
-export interface ClassInfo extends ClassRef {
+/** Podstawa programowa, do której klasa ma lekcje. */
+export interface ClassVersion {
+  versionId: string;
+  shortName: string;
+  /** obowiązuje tę klasę w bieżącym roku szkolnym */
+  inForce: boolean;
+  /** rok szkolny, od którego ta podstawa obejmie tę klasę (gdy jeszcze jej nie obowiązuje), np. "2027/2028" */
+  since: string | null;
+  /** podstawa jest dopiero projektem – nie ma jeszcze rozporządzenia */
+  draft: boolean;
   /** przedmioty, które w tej klasie mają lekcje */
+  subjects: number;
+  lessons: number;
+}
+
+export interface ClassInfo extends ClassRef {
+  /** podstawy z lekcjami dla tej klasy; pierwsza jest domyślna (obowiązująca w tym roku szkolnym, jeśli ma lekcje) */
+  versions: ClassVersion[];
+  /** liczby dla podstawy domyślnej */
   subjects: number;
   lessons: number;
 }
@@ -19,7 +42,8 @@ export interface ClassInfo extends ClassRef {
 export interface SchoolClasses {
   school: SchoolId;
   name: string;
-  version: MapVersion;
+  /** bieżący rok szkolny, np. "2026/2027" */
+  year: string;
   classes: ClassInfo[];
 }
 
@@ -35,37 +59,75 @@ export interface ShelfBook {
 const LEVEL_ORDER: (Level | null)[] = [null, "podstawowy", "rozszerzony"];
 const byLevel = (a: Level | null, b: Level | null) => LEVEL_ORDER.indexOf(a) - LEVEL_ORDER.indexOf(b);
 const withLessons = (c: MapCell) => c.status === "lekcje" && !c.outOfScope;
+const schoolOf = (v: MapVersion, school: SchoolId) => v.schools.find((x) => x.school === school);
 
-function lessonsIn(version: MapVersion, school: SchoolId): number {
-  const s = version.schools.find((x) => x.school === school);
-  if (!s) return 0;
-  return s.rows.filter((r) => !r.outOfScope).reduce((n, r) => n + r.cells.filter(withLessons).reduce((m, c) => m + c.lessonsWithContent, 0), 0);
-}
+/** "2027/2028" → "2027/28" */
+export const shortYear = (y: string) => y.replace(/^(\d{4})\/\d{2}(\d{2})$/, "$1/$2");
 
-/** Szkoły i klasy, w których są już lekcje. */
-export function listClasses(map: MapResponse | undefined): SchoolClasses[] {
+/** Szkoły i klasy, w których są już lekcje – z podstawą obowiązującą klasę w roku szkolnym `year`. */
+export function listClasses(map: MapResponse | undefined, impl: ImplementationResponse | undefined, year = currentSchoolYear()): SchoolClasses[] {
   if (!map) return [];
+  const later = (impl?.schoolYears ?? []).filter((y) => y > year).sort();
+  const versionFor = (y: string, school: SchoolId, grade: number) => impl?.matrix?.[y]?.[school]?.[String(grade)];
   const out: SchoolClasses[] = [];
   for (const school of ["sp", "lo"] as SchoolId[]) {
-    // przy remisie wygrywa nowsza podstawa (wersje przychodzą od najstarszej)
-    const version = [...map.versions].reverse().reduce<MapVersion | null>((best, v) => (!best || lessonsIn(v, school) > lessonsIn(best, school) ? v : best), null);
-    const data = version?.schools.find((x) => x.school === school);
-    if (!version || !data) continue;
-    const rows = data.rows.filter((r) => !r.outOfScope);
-    const classes = data.grades
-      .map((grade) => {
-        const cells = rows.flatMap((r) => r.cells.filter((c) => c.grade === grade && withLessons(c)));
-        return { school, grade, subjects: cells.length, lessons: cells.reduce((n, c) => n + c.lessonsWithContent, 0) };
-      })
-      .filter((c) => c.subjects > 0);
-    if (classes.length > 0) out.push({ school, name: data.name, version, classes });
+    // wersje przychodzą od najstarszej; przy równych szansach wygrywa nowsza
+    const sources = [...map.versions].reverse().flatMap((v) => {
+      const data = schoolOf(v, school);
+      return data ? [{ v, data }] : [];
+    });
+    const grades = [...new Set(sources.flatMap((s) => s.data.grades))].sort((a, b) => a - b);
+    const classes: ClassInfo[] = [];
+    for (const grade of grades) {
+      const versions: ClassVersion[] = [];
+      for (const { v, data } of sources) {
+        const cells = data.rows.filter((r) => !r.outOfScope).flatMap((r) => r.cells.filter((c) => c.grade === grade && withLessons(c)));
+        if (cells.length === 0) continue;
+        const inForce = versionFor(year, school, grade) === v.versionId;
+        versions.push({
+          versionId: v.versionId,
+          shortName: v.shortName,
+          inForce,
+          since: inForce ? null : (later.find((y) => versionFor(y, school, grade) === v.versionId) ?? null),
+          draft: v.status === "projekt",
+          subjects: cells.length,
+          lessons: cells.reduce((n, c) => n + c.lessonsWithContent, 0),
+        });
+      }
+      if (versions.length === 0) continue;
+      // obowiązująca → nadchodzące (od najbliższej) → pozostałe (więcej lekcji wyżej)
+      const rank = (x: ClassVersion) => (x.inForce ? 0 : x.since ? 1 : 2);
+      versions.sort((a, b) => rank(a) - rank(b) || (a.since ?? "").localeCompare(b.since ?? "") || b.lessons - a.lessons);
+      classes.push({ school, grade, versions, subjects: versions[0]!.subjects, lessons: versions[0]!.lessons });
+    }
+    if (classes.length > 0) out.push({ school, name: sources[0]!.data.name, year, classes });
   }
   return out;
 }
 
-/** Półka klasy: przedmioty z lekcjami i (osobno) nazwy przedmiotów, które są dopiero w przygotowaniu. */
-export function shelfOf(schools: SchoolClasses[], ref: ClassRef): { ready: ShelfBook[]; upcoming: { subjectId: string; name: string }[] } {
-  const data = schools.find((s) => s.school === ref.school)?.version.schools.find((x) => x.school === ref.school);
+/** Klasy z lekcjami i ich podstawy programowe – z mapy projektu i harmonogramu wdrażania podstaw. */
+export function useClasses() {
+  const map = useProjectMap();
+  const impl = useImplementation();
+  const schools = useMemo(() => listClasses(map.data, impl.data), [map.data, impl.data]);
+  return { schools, map: map.data, loading: map.isLoading || impl.isLoading };
+}
+
+/** Klasa z listy (albo nic, gdy nie ma w niej lekcji). */
+export const findClass = (schools: SchoolClasses[], ref: ClassRef | null) =>
+  ref ? schools.find((s) => s.school === ref.school)?.classes.find((c) => c.grade === ref.grade) : undefined;
+
+/** Krótka nazwa podstawy z punktu widzenia klasy: obecna (obowiązuje w tym roku), nowa (od roku…) albo nazwa z katalogu. */
+export function versionWord(v: ClassVersion): string {
+  if (v.inForce) return "Obecna";
+  if (v.since) return v.draft ? "Nowa (projekt)" : "Nowa";
+  return v.shortName;
+}
+
+/** Półka klasy w danej podstawie: przedmioty z lekcjami i (osobno) nazwy przedmiotów, które są dopiero w przygotowaniu. */
+export function shelfOf(map: MapResponse | undefined, ref: ClassRef, versionId: string | undefined): { ready: ShelfBook[]; upcoming: { subjectId: string; name: string }[] } {
+  const version = map?.versions.find((v) => v.versionId === versionId);
+  const data = version && schoolOf(version, ref.school);
   const ready: ShelfBook[] = [];
   const upcoming: { subjectId: string; name: string }[] = [];
   for (const row of data?.rows ?? []) {
@@ -81,6 +143,14 @@ export function shelfOf(schools: SchoolClasses[], ref: ClassRef): { ready: Shelf
     ready.push({ subjectId: row.subjectId, name: row.name, levels, textbooks });
   }
   return { ready, upcoming };
+}
+
+/** Podręcznik tego samego przedmiotu i klasy w innej podstawie (ten sam zakres, a gdy go nie ma – pierwszy z lekcjami). */
+export function textbookIn(map: MapResponse | undefined, p: { versionId: string; school: SchoolId; grade: number; subjectId: string; level: Level | null }): MapTextbookRef | null {
+  const version = map?.versions.find((v) => v.versionId === p.versionId);
+  const cell = version && schoolOf(version, p.school)?.rows.find((r) => r.subjectId === p.subjectId)?.cells.find((c) => c.grade === p.grade);
+  const books = (cell?.textbooks ?? []).filter((t) => t.lessonsWithContent > 0).sort((a, b) => byLevel(a.level, b.level));
+  return books.find((t) => t.level === p.level) ?? books[0] ?? null;
 }
 
 /** Zakresy przedmiotu w danej klasie i podstawie – do przełącznika w spisie tematów. */
@@ -118,4 +188,12 @@ export function rememberedClass(): ClassRef | null {
   }
 }
 
-export const classHref = (ref: ClassRef | null) => (ref ? `/podreczniki/${ref.school}/${ref.grade}` : "/podreczniki");
+/** Półka, z której pochodzi podręcznik: jeśli jest do innej podstawy niż domyślna dla klasy, adres ją wskazuje. */
+export function shelfHref(schools: SchoolClasses[], ref: ClassRef, versionId: string): string {
+  const cls = findClass(schools, ref);
+  return classHref(ref, cls && cls.versions[0]!.versionId !== versionId && cls.versions.some((v) => v.versionId === versionId) ? versionId : null);
+}
+
+/** Adres półki klasy; `versionId` tylko wtedy, gdy ma się otworzyć inna podstawa niż domyślna. */
+export const classHref = (ref: ClassRef | null, versionId?: string | null) =>
+  ref ? `/podreczniki/${ref.school}/${ref.grade}${versionId ? `?podstawa=${versionId}` : ""}` : "/podreczniki";

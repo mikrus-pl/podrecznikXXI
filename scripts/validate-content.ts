@@ -33,6 +33,9 @@ for (const { manifest } of store.textbooks.values()) {
     for (const l of ch.lessons)
       for (const c of l.requirements)
         if (!codes.has(c)) issues.push({ file: `textbooks/${manifest.id}`, message: `lekcja ${l.id}: nieznany kod wymagania ${c}` });
+  for (const w of manifest.withoutLesson)
+    for (const c of w.codes)
+      if (!codes.has(c)) issues.push({ file: `textbooks/${manifest.id}`, message: `withoutLesson: nieznany kod wymagania ${c}` });
 }
 
 // widżety w lekcjach: każdy blok ```quiz|fraction|… musi być poprawnym YAML-em

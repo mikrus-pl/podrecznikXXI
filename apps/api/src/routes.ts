@@ -349,14 +349,17 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
       const manifest = curated.manifest;
       // pokrycie liczymy z planu wszystkich opracowanych podręczników etapu (ten sam przedmiot, zakres i wariant)
       const lessonCodes = new Map<number, Set<string>>();
+      // wymagania, które cykl celowo zostawia bez własnej lekcji – wpis w dowolnym podręczniku cyklu działa dla wszystkich klas
+      const withoutLesson = new Set<string>();
       for (const g of resolved?.set.grades ?? [grade]) {
         const sibling = g === grade ? curated : store.curatedTextbook(textbookId({ versionId, school, grade: g, subjectId, level, variant }));
         if (!sibling) continue;
         const codes = new Set<string>();
         for (const ch of sibling.manifest.chapters) for (const l of ch.lessons) if (l.hasContent) for (const c of l.requirements) codes.add(c);
         lessonCodes.set(g, codes);
+        for (const w of sibling.manifest.withoutLesson) for (const c of w.codes) withoutLesson.add(c);
       }
-      const coverage = resolved ? gradeCoverage(resolved.set, grade, subject, lessonCodes) : { total: 0, covered: 0 };
+      const coverage = resolved ? gradeCoverage(resolved.set, grade, subject, lessonCodes, withoutLesson) : { total: 0, covered: 0 };
       return {
         textbook: manifest,
         origin: "curated",

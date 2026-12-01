@@ -96,6 +96,30 @@ describe("generator spisu treści", () => {
     expect(gradeCoverage(set, 1, subject, new Map([[1, new Set(["B.1"])], [2, new Set(["B.2", "B.3"])]]))).toEqual({ total: 4, covered: 1 });
   });
 
+  it("brak przypisuje klasie, która uczy najbliższej grupy wymagań, i pomija wymagania celowo bez lekcji", () => {
+    const item = (code: string) => ({ code, text: code });
+    const group = (code: string, n: number) => ({ code, text: "grupa", items: Array.from({ length: n }, (_, i) => item(`${code}.${i + 1}`)) });
+    const set = {
+      ...store.resolveSet("pp2024", "sp", "historia", null, null)!.set,
+      grades: [1, 2],
+      // dział A: grupę A.1 realizuje klasa 1 (cała), z grupy A.2 klasa 2 ma jedno wymaganie z czterech
+      sections: [{ code: "A", title: "A", items: [group("A.1", 5), group("A.2", 4), item("A.3")] }],
+    };
+    const subject = store.subject("historia");
+    const lessons = new Map([
+      [1, new Set(["A.1"])],
+      [2, new Set(["A.2.1"])],
+    ]);
+    // braki A.2.2–A.2.4 stoją w grupie klasy 2, choć większość działu A ma klasa 1; A.3 nie ma grupy – decyduje dział
+    expect(gradeCoverage(set, 1, subject, lessons)).toEqual({ total: 6, covered: 5 });
+    expect(gradeCoverage(set, 2, subject, lessons)).toEqual({ total: 4, covered: 1 });
+    // wymagania oznaczone w podręczniku jako „bez własnej lekcji” nie są brakiem żadnej klasy (kod grupy obejmuje podpunkty)
+    const without = new Set(["A.3", "A.2.4"]);
+    expect(gradeCoverage(set, 1, subject, lessons, without)).toEqual({ total: 5, covered: 5 });
+    expect(gradeCoverage(set, 2, subject, lessons, without)).toEqual({ total: 3, covered: 1 });
+    expect(gradeCoverage(set, 2, subject, lessons, new Set(["A.2"]))).toEqual({ total: 1, covered: 1 });
+  });
+
   it("porządkuje tytuły działów", () => {
     expect(cleanTitle("liczby –")).toBe("Liczby");
     expect(cleanTitle("  ")).toBe("Wprowadzenie");

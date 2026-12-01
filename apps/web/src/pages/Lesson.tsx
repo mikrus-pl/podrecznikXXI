@@ -9,6 +9,7 @@ import { AppFrame, BookCard, ICON } from "../components/shell/AppFrame";
 import { ApiError, useCatalog, useLesson, useToc } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
 import { LESSON_STATUS } from "../lib/labels";
+import { findClass, shelfHref, useClasses } from "../lib/library";
 import { recordLastLesson, useProgress } from "../lib/progress";
 import "./Lesson.css";
 
@@ -77,6 +78,7 @@ export function LessonPage() {
   const progressRef = useRef<HTMLDivElement>(null);
   const [spy, setSpy] = useState(0);
   const parts = textbookId ? parseTextbookId(textbookId) : null;
+  const { schools: classes } = useClasses();
   const subject = catalog?.subjects.find((s) => s.id === parts?.subjectId);
   const color = subject?.color ?? "#c6ff3d";
   const young = parts?.school === "sp" && Number(parts.grade) <= 6;
@@ -162,11 +164,20 @@ export function LessonPage() {
   const lessonNo = chapter ? chapter.lessons.findIndex((l) => l.id === lessonId) + 1 : 0;
   const total = chapters ? chapters.reduce((n, c) => n + c.lessons.length, 0) : 0;
 
+  // podręcznik do podstawy, która tej klasy jeszcze nie obowiązuje, jest w menu podpisany – żeby nie pomylić go z obecnym
+  const classRef = parts ? { school: parts.school as SchoolId, grade: Number(parts.grade) } : null;
+  const bookVersion = parts ? findClass(classes, classRef)?.versions.find((v) => v.versionId === parts.versionId) : undefined;
   const book = (
     <BookCard
       subjectId={parts?.subjectId ?? ""}
       name={subject?.name ?? "Podręcznik"}
-      sub={parts ? [gradeLabel(parts.school as SchoolId, Number(parts.grade)), levelLabel(parts.level as Level | null)].filter(Boolean).join(" · ") : ""}
+      sub={
+        parts
+          ? [gradeLabel(parts.school as SchoolId, Number(parts.grade)), levelLabel(parts.level as Level | null), bookVersion && !bookVersion.inForce && bookVersion.since ? "nowa podstawa" : ""]
+              .filter(Boolean)
+              .join(" · ")
+          : ""
+      }
       done={textbookId ? countDone(textbookId) : 0}
       total={total}
       to={backHref}
@@ -179,7 +190,7 @@ export function LessonPage() {
     </Link>
   );
   const frame = (side: ReactNode, bar: { where: string; now: string }, children: ReactNode) => (
-    <AppFrame color={color} side={side} bar={bar} library={parts ? `/podreczniki/${parts.school}/${parts.grade}` : undefined}>
+    <AppFrame color={color} side={side} bar={bar} library={parts && classRef ? shelfHref(classes, classRef, parts.versionId) : undefined}>
       {children}
     </AppFrame>
   );

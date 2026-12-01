@@ -8,13 +8,19 @@
   "variant": null,
   "title": "Matematyka",
   "subtitle": "Klasa V – podzielność, ułamki, figury, pola i bryły, podstawa programowa 2025",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "status": "w-budowie",
   "updated": "2026-12-01",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
   "description": "Podzielność i liczby pierwsze, działania na ułamkach zwykłych i dziesiętnych, kąty, trójkąty i czworokąty, pola wielokątów, liczby całkowite, pierwsze procenty i równania, prędkość oraz prostopadłościany i ich objętość.",
+  "withoutLesson": [
+    {
+      "codes": ["kl4-6.I.1", "kl4-6.I.2", "kl4-6.I.3", "kl4-6.I.4", "kl4-6.I.5", "kl4-6.II.1", "kl4-6.II.2", "kl4-6.II.3", "kl4-6.II.5", "kl4-6.IV.1", "kl4-6.IV.2", "kl4-6.IV.5", "kl4-6.VII.1", "kl4-6.VII.3", "kl4-6.VIII.5"],
+      "reason": "Materiał klasy IV dotychczasowej podstawy (liczby naturalne, rachunek pisemny, pojęcie ułamka, podstawowe figury). Dzisiejsze klasy V i VI przerobiły go w klasie IV, a obecna klasa IV uczy się już według nowej podstawy."
+    }
+  ],
   "chapters": [
     {
       "id": "podzielnosc-i-liczby-pierwsze",
