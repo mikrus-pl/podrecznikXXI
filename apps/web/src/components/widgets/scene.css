@@ -40,10 +40,27 @@
   background: var(--text);
   color: var(--on-text, #0b0b12);
 }
+/* powiększenie na pełny ekran: przycisk z podpisem, w kolorze przedmiotu – ma być widać, że scena to potrafi */
 .scene-fs {
-  width: 36px;
-  padding: 0;
-  justify-content: center;
+  gap: 7px;
+  padding: 0 13px 0 11px;
+  border-color: color-mix(in srgb, var(--w) 46%, transparent);
+  background: color-mix(in srgb, var(--w) 13%, transparent);
+  color: var(--w);
+  font-weight: 650;
+}
+.scene-fs:hover {
+  border-color: var(--w);
+  background: color-mix(in srgb, var(--w) 22%, transparent);
+  color: var(--w);
+}
+@container (max-width: 430px) {
+  .scene-fs {
+    padding: 0 10px;
+  }
+  .scene-fs span {
+    display: none;
+  }
 }
 
 .scene-layout {
@@ -58,13 +75,19 @@
     grid-template-columns: minmax(0, 1fr) 290px;
   }
 }
+@container (min-width: 1180px) {
+  .scene-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 18px;
+  }
+}
 
 .scene-stage {
   position: relative;
   /* wysokość z YAML-u (`height`), ale na wąskim ekranie nie więcej niż szerokość – bez pustych pasów nad i pod modelem */
   height: min(var(--stage-h, 440px), 104cqi);
   min-height: 280px;
-  max-height: 72vh;
+  max-height: 76vh;
   border-radius: 20px;
   overflow: hidden;
   background:
@@ -73,6 +96,12 @@
     #08081a;
   border: 1px solid var(--border);
   isolation: isolate;
+}
+/* obok panelu: im szersza karta, tym wyższa scena (proporcje ok. 16:10), ale nie niższa, niż chciał autor */
+@container (min-width: 780px) {
+  .scene-stage {
+    height: clamp(var(--stage-h, 440px), calc((100cqi - 340px) * 0.62), 640px);
+  }
 }
 .scene-stage::after {
   /* delikatna winieta */
@@ -90,6 +119,10 @@
 }
 .scene-canvas canvas {
   touch-action: none;
+}
+/* podpisy i odczyty nad modelem 3D (HTML przypięty do punktu sceny) rosną razem ze sceną */
+.scene-canvas > div > div:not(:has(> canvas)) > div {
+  zoom: var(--scene-ui, 1);
 }
 .scene-loading,
 .scene-fallback {
@@ -135,14 +168,34 @@
   z-index: 40;
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: calc(11px * var(--scene-ui, 1));
   letter-spacing: 0.06em;
-  color: var(--dim);
+  color: var(--muted);
   pointer-events: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   padding: 0 12px;
+  transition: opacity 0.5s;
+}
+/* podpowiedź siedzi w pigułce (czyta się także na tle modelu) i znika po pierwszym obrocie albo przybliżeniu */
+.scene-gesture-hint > span {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(8, 8, 26, 0.62);
+}
+.scene-gesture-hint.is-used {
+  opacity: 0;
+}
+/* z myszą: podpowiedź pojawia się dopiero po najechaniu na model – w spoczynku nie zasłania rysunku */
+@media (hover: hover) and (pointer: fine) {
+  .scene-gesture-hint {
+    opacity: 0;
+  }
+  .scene-canvas:hover > .scene-gesture-hint:not(.is-used) {
+    opacity: 1;
+  }
 }
 .scene-gesture-hint .hint-touch {
   display: none;
@@ -443,6 +496,32 @@
 .scene-widget.is-fullscreen .scene-stage {
   max-height: none;
   height: 100%;
+}
+/* na pełnym ekranie rośnie nie tylko model: szerszy panel, większe pismo opisu i kroków */
+.scene-widget.is-fullscreen {
+  padding: clamp(14px, 1.8vw, 26px);
+  gap: 14px;
+}
+@container (min-width: 780px) {
+  .scene-widget.is-fullscreen .scene-layout {
+    grid-template-columns: minmax(0, 1fr) clamp(320px, 27cqi, 440px);
+    gap: clamp(16px, 1.8cqi, 26px);
+  }
+}
+.scene-widget.is-fullscreen .scene-caption {
+  font-size: clamp(15px, 1.15vw, 18px);
+}
+.scene-widget.is-fullscreen .scene-step-title,
+.scene-widget.is-fullscreen .scene-info h4 {
+  font-size: clamp(20px, 1.75vw, 27px);
+}
+.scene-widget.is-fullscreen .scene-step-text,
+.scene-widget.is-fullscreen .scene-info {
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.6;
+}
+.scene-widget.is-fullscreen .scene-parts button {
+  font-size: clamp(14.5px, 1.1vw, 17px);
 }
 
 /* ───── sceny SVG ───── */

@@ -44,8 +44,8 @@ const readoutBase: CSSProperties = {
   background: "rgba(9, 8, 26, 0.72)",
   backdropFilter: "blur(6px)",
   borderRadius: 10,
-  padding: "4px 9px 5px",
-  lineHeight: 1.15,
+  padding: "5px 10px 6px",
+  lineHeight: 1.2,
   textAlign: "center",
   boxShadow: "0 6px 20px rgba(0,0,0,0.35)",
 };
@@ -101,16 +101,16 @@ export function Readout({ position, label, value, color = C.lime, small, dim }: 
           ...readoutBase,
           border: `1px solid ${color}66`,
           opacity: dim ? 0.6 : 1,
-          fontSize: small ? 11 : 13,
-          padding: small ? "2px 7px 3px" : readoutBase.padding,
+          fontSize: small ? 12 : 14,
+          padding: small ? "3px 8px 4px" : readoutBase.padding,
         }}
       >
         {label && (
-          <div style={{ fontSize: small ? 9 : 10, letterSpacing: "0.08em", textTransform: "uppercase", color: `${color}`, opacity: 0.85 }}>
+          <div style={{ fontSize: small ? 10.5 : 11.5, letterSpacing: "0.06em", textTransform: "uppercase", color: `${color}`, opacity: 0.9 }}>
             {label}
           </div>
         )}
-        <div style={{ fontWeight: 600, fontSize: small ? 12 : 16, color: dim ? "#cfd0ff" : "#ffffff" }}>{value}</div>
+        <div style={{ fontWeight: 600, fontSize: small ? 14 : 18, color: dim ? "#cfd0ff" : "#ffffff" }}>{value}</div>
       </div>
     </Html>
   );

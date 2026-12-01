@@ -1,8 +1,10 @@
+import { Segmented } from "../components/Segmented";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { gradeLabel, levelLabel, plural, type Level, type SchoolId } from "@podrecznik/shared";
 import { LessonScope, Prose, splitLesson, type LessonPart } from "../components/LessonMarkdown";
 import { MiniMarkdown } from "../components/MiniMarkdown";
+import { Disclosure } from "../components/Collapse";
 import { AppFrame, BookCard, ICON } from "../components/shell/AppFrame";
 import { ApiError, useCatalog, useLesson, useToc } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
@@ -272,14 +274,14 @@ export function LessonPage() {
   );
 
   const viewSwitch = n > 1 && (
-    <div className="segmented lesson-view" role="group" aria-label="Sposób czytania">
+    <Segmented className="segmented lesson-view" role="group" aria-label="Sposób czytania">
       <button aria-pressed={view === "czesci"} onClick={() => switchView("czesci")}>
         Część po części
       </button>
       <button aria-pressed={view === "calosc"} onClick={() => switchView("calosc")}>
         Cała lekcja
       </button>
-    </div>
+    </Segmented>
   );
 
   const doneButton = (label: string) => (
@@ -441,8 +443,7 @@ export function LessonPage() {
           )}
           {(data.requirements.length > 0 || fm.keywords.length > 0) && (
             // dla ucznia to szum – zostaje pod ręką nauczyciela i rodzica, zwinięte
-            <details className="lesson-about">
-              <summary>Dla nauczyciela i rodzica: podstawa programowa</summary>
+            <Disclosure className="lesson-about" summary="Dla nauczyciela i rodzica: podstawa programowa">
               <div className="lesson-about-body">
                 <p className="row wrap" style={{ gap: 8 }}>
                   <span className={`pill ${st.cls}`}>
@@ -467,7 +468,7 @@ export function LessonPage() {
                   </ul>
                 )}
               </div>
-            </details>
+            </Disclosure>
           )}
         </footer>
       )}

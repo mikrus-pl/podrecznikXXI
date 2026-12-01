@@ -1,6 +1,8 @@
+import { Segmented } from "../components/Segmented";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Link, useParams } from "react-router";
 import { gradeLabel, plural, toRoman, type Level, type SchoolId, type Subject } from "@podrecznik/shared";
+import { Disclosure } from "../components/Collapse";
 import { AppFrame } from "../components/shell/AppFrame";
 import { SubjectIcon } from "../components/subject-icons/SubjectIcon";
 import { useCatalog, useProjectMap, useToc } from "../lib/api";
@@ -128,7 +130,7 @@ function BookTile({ book, subject, cls, versionId, featured }: { book: ShelfBook
     <p className="lib-book-note">zakres {named[0]}</p>
   ) : named.length > 1 && (
     <div className="lib-levels">
-      <div className="segmented" role="group" aria-label={`Zakres – ${book.name}`}>
+      <Segmented role="group" aria-label={`Zakres – ${book.name}`}>
         {named.map((l) => {
           const has = book.textbooks.some((t) => t.level === l);
           return (
@@ -138,7 +140,7 @@ function BookTile({ book, subject, cls, versionId, featured }: { book: ShelfBook
             </button>
           );
         })}
-      </div>
+      </Segmented>
       <p className="lib-book-note">{level === "rozszerzony" ? "Tematy ponad podstawę – ucz się ich razem z nią." : "Obowiązuje wszystkich."}</p>
     </div>
   );
@@ -319,10 +321,12 @@ export function LibraryPage() {
       )}
 
       {shelf.upcoming.length > 0 && (
-        <details className="lib-upcoming" open={shelf.ready.length <= 2}>
-          <summary>
-            W przygotowaniu: {shelf.upcoming.length} {plural(shelf.upcoming.length, "przedmiot", "przedmioty", "przedmiotów")}
-          </summary>
+        <Disclosure
+          key={`${current.school}-${current.grade}`}
+          className="lib-upcoming"
+          defaultOpen={shelf.ready.length <= 2}
+          summary={`W przygotowaniu: ${shelf.upcoming.length} ${plural(shelf.upcoming.length, "przedmiot", "przedmioty", "przedmiotów")}`}
+        >
           <ul>
             {shelf.upcoming.map((u) => (
               <li key={u.subjectId}>
@@ -331,7 +335,7 @@ export function LibraryPage() {
               </li>
             ))}
           </ul>
-        </details>
+        </Disclosure>
       )}
       <p className="lib-foot">
         <Link to="/podreczniki">← Wszystkie klasy</Link>

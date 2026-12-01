@@ -1,3 +1,4 @@
+import { Segmented } from "../Segmented";
 import { Component, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { MiniMarkdown } from "../MiniMarkdown";
 import { getScene } from "../../scenes/registry";
@@ -78,13 +79,13 @@ function Controls({
           return (
             <div key={c.id} className="scene-choice" role="group" aria-label={c.label}>
               <span className="scene-control-label">{c.label}</span>
-              <div className="segmented">
+              <Segmented>
                 {(c.options ?? []).map((o) => (
                   <button key={String(o.value)} aria-pressed={v === o.value} onClick={() => set(c.id, o.value)}>
                     {o.label}
                   </button>
                 ))}
-              </div>
+              </Segmented>
             </div>
           );
         const num = typeof v === "number" ? v : Number(v ?? 0);
@@ -191,6 +192,20 @@ export function Scene({ spec }: { spec: SceneSpec }) {
     if (id && mode === "steps" && hasParts) setMode("explore");
   };
 
+  // Podpisy i odczyty nad modelem 3D to zwykły HTML o stałej wielkości – na dużej scenie (szeroki ekran, pełny ekran)
+  // byłyby drobne. Podajemy stylom skalę względem sceny wyjściowej 700 × 440 px.
+  const stageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      const k = Math.min(el.clientWidth / 700, el.clientHeight / 440);
+      el.style.setProperty("--scene-ui", String(Math.round(Math.min(2, Math.max(1, k)) * 100) / 100));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   useEffect(() => {
     const on = () => setFullscreen(document.fullscreenElement === rootRef.current);
     document.addEventListener("fullscreenchange", on);
@@ -238,7 +253,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
         </div>
         <div className="row" style={{ gap: 6 }}>
           {hasSteps && hasParts && (
-            <div className="segmented scene-tabs" role="tablist" aria-label="Tryb pracy z modelem">
+            <Segmented className="segmented scene-tabs" role="tablist" aria-label="Tryb pracy z modelem">
               <button role="tab" aria-selected={mode === "steps"} onClick={() => setMode("steps")}>
                 Krok po kroku
               </button>
@@ -252,15 +267,18 @@ export function Scene({ spec }: { spec: SceneSpec }) {
               >
                 Odkrywaj
               </button>
-            </div>
+            </Segmented>
           )}
           <button
             className="btn btn-sm scene-fs"
             onClick={() => (fullscreen ? document.exitFullscreen() : rootRef.current?.requestFullscreen?.())}
-            aria-label={fullscreen ? "Zamknij pełny ekran" : "Pełny ekran"}
-            title={fullscreen ? "Zamknij pełny ekran" : "Pełny ekran"}
+            aria-label={fullscreen ? "Zamknij pełny ekran" : "Powiększ na pełny ekran"}
+            title={fullscreen ? "Zamknij pełny ekran (Esc)" : "Powiększ na pełny ekran"}
           >
-            {fullscreen ? "✕" : "⛶"}
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {fullscreen ? <path d="M7.5 3v4.5H3M12.5 3v4.5H17M7.5 17v-4.5H3M12.5 17v-4.5H17" /> : <path d="M3 7.5V3h4.5M17 7.5V3h-4.5M3 12.5V17h4.5M17 12.5V17h-4.5" />}
+            </svg>
+            <span>{fullscreen ? "Zamknij" : "Powiększ"}</span>
           </button>
         </div>
       </div>
@@ -272,7 +290,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
 
       <div className="scene-layout">
         <div className="scene-main">
-          <div className="scene-stage" style={{ "--stage-h": `${spec.height ?? 440}px` } as CSSProperties}>
+          <div ref={stageRef} className="scene-stage" style={{ "--stage-h": `${spec.height ?? 440}px` } as CSSProperties}>
             <SceneContext.Provider value={ctx}>
               <SceneBoundary>
                 <Suspense fallback={<div className="scene-loading">wczytuję model…</div>}>

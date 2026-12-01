@@ -37,6 +37,8 @@ npm run check:bundle         # po buildzie: sceny SVG i strona startowa nie ład
 - `apps/web/src/components/subject-icons/` — animowane ikony przedmiotów (`icons/<id-przedmiotu>.tsx` + `.css`, rejestracja
   automatyczna; zasady w `README.md`, przegląd na `/podreczniki/ikony`). Nowy przedmiot z lekcjami = nowa ikona.
 - `apps/web/src/pages/Library.tsx` — wejście ucznia `/podreczniki`: wybór klasy i półka przedmiotów.
+- Ruch w interfejsie ma być szybki, ale miękki: treść rozwijaj przez `components/Collapse.tsx` (`Collapse`, `Disclosure`)
+  zamiast `{open && …}` i `<details>`, a przełączniki segmentowe rób komponentem `components/Segmented.tsx`.
 - `apps/web/src/scenes/<przedmiot>/<nazwa>.scene.tsx` — sceny 3D/SVG (rejestracja automatyczna); zestaw w `scenes/kit/`,
   instrukcja w `apps/web/src/scenes/README.md`, przykłady na stronie `/pracownia`.
 - `apps/web/src/hero/` — scena otwarcia strony głównej (czysty WebGL, bez three.js; instrukcja w `hero/README.md`).

@@ -1,3 +1,4 @@
+import { Segmented } from "../components/Segmented";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import {
@@ -11,6 +12,7 @@ import {
   type TextbookChapter,
   type TextbookLesson,
 } from "@podrecznik/shared";
+import { Collapse } from "../components/Collapse";
 import { AppFrame, BookCard } from "../components/shell/AppFrame";
 import { SubjectIcon } from "../components/subject-icons/SubjectIcon";
 import { KnowledgeMap } from "../components/KnowledgeMap";
@@ -290,7 +292,7 @@ export function TocPage() {
           {levels.length > 1 && (
             // liceum: ten sam przedmiot w dwóch zakresach – przełącznik prowadzi do drugiego podręcznika
             <div className="toc-levels">
-              <div className="segmented" role="group" aria-label="Zakres">
+              <Segmented role="group" aria-label="Zakres">
                 {levels.map((l) =>
                   l.textbook ? (
                     <Link key={l.level} to={l.textbook.href} aria-current={l.level === level ? "page" : undefined}>
@@ -302,7 +304,7 @@ export function TocPage() {
                     </span>
                   ),
                 )}
-              </div>
+              </Segmented>
               <span className="toc-levels-note">
                 {level === "rozszerzony" ? "Tematy ponad podstawę – ucz się ich razem z nią." : "Obowiązuje wszystkich."}
               </span>
@@ -345,7 +347,7 @@ export function TocPage() {
         </div>
       </header>
 
-      {teacher && (
+      <Collapse open={teacher}>
         <section className="toc-teacher" aria-label="Informacje dla nauczyciela">
           <div className="row wrap" style={{ gap: 8 }}>
             <span className={`pill ${data.origin === "curated" ? "lime" : "sun"}`}>
@@ -375,7 +377,7 @@ export function TocPage() {
             </Link>
           </div>
         </section>
-      )}
+      </Collapse>
 
       {data.version?.status === "projekt" && (
         <div className="toc-notice">
@@ -385,14 +387,14 @@ export function TocPage() {
       {data.notice && <div className="toc-notice">{data.notice}</div>}
 
       <div className="toc-toolbar">
-        <div className="segmented" role="group" aria-label="Widok">
+        <Segmented role="group" aria-label="Widok">
           <button aria-pressed={view === "lista"} onClick={() => setView("lista")}>
             ☰ Lista
           </button>
           <button aria-pressed={view === "mapa"} onClick={() => setView("mapa")}>
             ✦ Mapa wiedzy
           </button>
-        </div>
+        </Segmented>
         {view === "lista" && (
           <>
             <input
@@ -464,7 +466,7 @@ export function TocPage() {
                     ⌄
                   </span>
                 </button>
-                {isOpen && (
+                <Collapse open={isOpen}>
                   <ol className="lessons">
                     {ls.map(({ l, li }) => {
                       const done = isDone(tb.id, l.id);
@@ -498,7 +500,7 @@ export function TocPage() {
                       );
                     })}
                   </ol>
-                )}
+                </Collapse>
               </li>
             );
           })}

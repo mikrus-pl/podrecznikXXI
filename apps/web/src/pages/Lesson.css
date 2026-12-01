@@ -192,6 +192,18 @@
   max-width: var(--col);
   margin-inline: auto;
 }
+/* Scena wychodzi poza arkusz na boki, gdy okno ma miejsce (szeroki ekran, zwinięte menu): animacja potrzebuje
+   przestrzeni, a arkusze z tekstem zostają wąskie i równe. Szerokość liczona z okna, bo kolumna lekcji jest węższa. */
+@media (min-width: 1021px) {
+  .sheet > .prose > .scene-widget {
+    --wide: max(100%, min(1380px, 100vw - var(--side-w) - 2 * var(--side-gap) - 2 * clamp(14px, 2vw, 36px) - 14px));
+    width: var(--wide);
+    max-width: none;
+    margin-inline: calc((100% - var(--wide)) / 2);
+    /* karta leży „na” arkuszu – stąd cień, którego zwykłe widżety nie mają */
+    box-shadow: var(--sheet-shadow);
+  }
+}
 /* scena interaktywna zajmuje całą szerokość arkusza, reszta treści zostaje w kolumnie */
 .sheet > .prose:has(> .scene-widget) {
   max-width: none;
@@ -203,6 +215,17 @@
 /* tekst ma krótszy wiersz niż widżety, ale tę samą lewą krawędź */
 .sheet .prose > :not(.widget, .table-wrap, .code-block, .katex-display) {
   padding-right: max(0px, min(100%, var(--col)) - var(--measure));
+}
+
+/* część po części: nowa część wsuwa się miękko zamiast podmieniać się skokiem */
+.lesson[data-view="czesci"] .sheet.part {
+  animation: sheet-in 0.36s var(--ease-out);
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
 }
 
 .part-head {
@@ -422,14 +445,8 @@
   color: var(--muted);
   font-size: 14px;
 }
-.lesson-about summary {
-  cursor: pointer;
+.lesson-about .disclosure-summary {
   padding: 12px 16px;
-  font-weight: 600;
-  border-radius: inherit;
-}
-.lesson-about summary:hover {
-  color: var(--text);
 }
 .lesson-about-body {
   display: flex;

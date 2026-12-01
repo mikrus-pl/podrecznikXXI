@@ -1,3 +1,4 @@
+import { Collapse } from "../Collapse";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { MiniMarkdown } from "../MiniMarkdown";
@@ -282,13 +283,15 @@ function TransitionPill({
           </span>
         )}
       </div>
-      {why && showInline && (
-        <div className="deriv-why-inline" id={inlineId}>
-          <span className="deriv-why-eyebrow">Dlaczego tak?</span>
-          <div className="deriv-why-body">
-            <MiniMarkdown text={why} />
+      {why && (
+        <Collapse open={showInline} gap={8}>
+          <div className="deriv-why-inline" id={inlineId}>
+            <span className="deriv-why-eyebrow">Dlaczego tak?</span>
+            <div className="deriv-why-body">
+              <MiniMarkdown text={why} />
+            </div>
           </div>
-        </div>
+        </Collapse>
       )}
       {why && open && !showInline &&
         createPortal(

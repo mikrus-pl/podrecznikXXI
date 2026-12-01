@@ -132,7 +132,10 @@ function CameraRig({
   maxDistance,
   camera,
   target,
+  onUsed,
 }: {
+  /** uczeń obrócił albo przybliżył model – podpowiedź gestów nie jest już potrzebna */
+  onUsed?: () => void;
   autoRotate: number;
   spin: boolean;
   swing: number;
@@ -160,21 +163,63 @@ function CameraRig({
 
   useEffect(() => {
     if (!controls) return;
-    // Kółko myszy przybliża dopiero po kliknięciu/przeciągnięciu modelu – wcześniej przewija stronę.
-    // Po wyjechaniu kursorem poza scenę znowu przewija. Gest dwoma palcami działa zawsze.
+    // Kółko myszy przybliża model, gdy uczeń najechał na niego kursorem (poruszył myszą nad sceną) albo go kliknął
+    // i zaczyna nowy ruch kółkiem. Gdy strona jest właśnie przewijana, a scena tylko wjeżdża pod nieruchomy kursor,
+    // kółko dalej przewija stronę – inaczej każda scena po drodze „łapałaby” przewijanie.
+    // Po zjechaniu kursorem ze sceny kółko znowu przewija stronę. Gest dwoma palcami na ekranie dotykowym działa zawsze.
     const el = gl.domElement;
-    controls.mouseButtons.wheel = 0; // ACTION.NONE
-    const wake = () => {
+    const NONE = 0;
+    const DOLLY = 16;
+    controls.mouseButtons.wheel = NONE;
+    let armed = false; // kursor świadomie nad sceną
+    let lastWheel = 0;
+    let gesture: "zoom" | "page" = "page";
+    let px = NaN;
+    let py = NaN;
+    const calm = () => {
       idle.current = -4;
       sway.current = null;
-      controls.mouseButtons.wheel = 16; // ACTION.DOLLY
+      onUsed?.();
     };
-    const sleep = () => (controls.mouseButtons.wheel = 0);
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      // po przewinięciu strony przeglądarka wysyła „sztuczny” ruch bez zmiany położenia – on się nie liczy
+      if (e.clientX === px && e.clientY === py) return;
+      const first = Number.isNaN(px);
+      px = e.clientX;
+      py = e.clientY;
+      if (!first) armed = true;
+    };
+    const onLeave = () => {
+      armed = false;
+      px = py = NaN;
+      controls.mouseButtons.wheel = NONE;
+    };
+    const onWheel = (e: WheelEvent) => {
+      const now = performance.now();
+      const over = e.target === el;
+      // nowy ruch kółkiem (po przerwie) decyduje, co robimy; w trakcie ruchu nie zmieniamy zdania
+      if (now - lastWheel > 260) {
+        gesture = over && armed ? "zoom" : "page";
+        if (gesture === "zoom") calm();
+      }
+      lastWheel = now;
+      controls.mouseButtons.wheel = gesture === "zoom" && over ? DOLLY : NONE;
+    };
+    const wake = () => {
+      calm();
+      armed = true;
+    };
     controls.addEventListener("controlstart", wake);
-    el?.addEventListener("pointerleave", sleep);
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+    // na oknie i w fazie przechwytywania: ustawiamy tryb, zanim kółko obsłuży kamera
+    window.addEventListener("wheel", onWheel, { capture: true, passive: true });
     return () => {
       controls.removeEventListener("controlstart", wake);
-      el?.removeEventListener("pointerleave", sleep);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("wheel", onWheel, { capture: true });
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [controls]);
@@ -289,6 +334,7 @@ export function SceneCanvas({
 }: SceneCanvasProps) {
   const { ref, mounted, visible } = useNearViewport<HTMLDivElement>();
   const scene = useScene();
+  const [used, setUsed] = useState(false);
   const speed = autoRotate === true ? 0.3 : autoRotate || 0;
   return (
     <div ref={ref} className="scene-canvas">
@@ -322,6 +368,7 @@ export function SceneCanvas({
             maxDistance={maxDistance}
             camera={camera}
             target={target}
+            onUsed={() => setUsed(true)}
           />
           <MarkerProjector />
           <WhenConnected>
@@ -329,9 +376,9 @@ export function SceneCanvas({
           </WhenConnected>
         </Canvas>
       )}
-      <div className="scene-gesture-hint" aria-hidden="true">
+      <div className={`scene-gesture-hint${used ? " is-used" : ""}`} aria-hidden="true">
         <span className="hint-mouse">
-          {gestureHint?.mouse ?? (lockRotation ? "kliknij i kręć kółkiem – przybliż" : "przeciągnij – obróć · kliknij i kręć kółkiem – przybliż")}
+          {gestureHint?.mouse ?? (lockRotation ? "kółko myszy – przybliż" : "przeciągnij – obróć · kółko myszy – przybliż")}
         </span>
         <span className="hint-touch">{gestureHint?.touch ?? (lockRotation ? "dwa palce – przybliż" : "przesuń palcem – obróć · dwa palce – przybliż")}</span>
       </div>

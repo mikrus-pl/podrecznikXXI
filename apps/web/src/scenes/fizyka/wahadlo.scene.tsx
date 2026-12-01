@@ -343,7 +343,7 @@ function Model() {
           small
         />
       )}
-      <LiveReadout position={[0.95, PIVOT_Y + 0.1, 0]} label="okres T = czas ÷ wahnięcia" get={measured} color={C.lime} />
+      <LiveReadout position={[0.95, PIVOT_Y + 0.1, 0]} label="okres T = czas : liczba wahnięć" get={measured} color={C.lime} />
       <Readout position={[-0.25, 0.08, 0.5]} label="długość · masa" value={`${fmt(L * 100, 0)} cm · ${fmt(mass, 0)} g`} color={C.blue} small />
       {showRef && <Readout position={[0.55, PIVOT_Y - 0.55, REF_Z]} label="wzorzec" value={`T = ${fmt(pendulumPeriod(REF_L, REF_A), 2)} s`} color={C.cyan} small dim />}
     </>

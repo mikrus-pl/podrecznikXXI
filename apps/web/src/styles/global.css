@@ -858,6 +858,118 @@ select.input option {
   color: #0b0b12;
 }
 
+/* „suwak” przełącznika (komponent Segmented): podświetlenie jedzie do wybranej opcji */
+[data-thumb] {
+  position: relative;
+  isolation: isolate;
+}
+[data-thumb]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: var(--thumb-w, 0);
+  height: var(--thumb-h, 0);
+  transform: translate(var(--thumb-x, 0), var(--thumb-y, 0));
+  border-radius: var(--thumb-radius, 999px);
+  background: var(--thumb-bg, var(--text));
+  box-shadow: var(--thumb-shadow, none);
+  opacity: var(--thumb-on, 0);
+  pointer-events: none;
+}
+[data-thumb][data-ready]::before {
+  transition: transform 0.3s var(--ease-out), width 0.3s var(--ease-out), height 0.3s var(--ease-out), opacity 0.2s;
+}
+/* tło wybranej opcji daje suwak, nie sam przycisk */
+[data-thumb] > :is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"]) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ───── rozwijanie treści (Collapse) ───── */
+
+.collapse {
+  /* łagodniejsza krzywa niż --ease-out: duży blok nie „wyskakuje” w pierwszych klatkach */
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.28s cubic-bezier(0.5, 0, 0.6, 1), visibility 0s linear 0.28s;
+}
+.collapse.is-open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.36s var(--ease-soft), visibility 0s;
+}
+.collapse-inner {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.collapse.is-open > .collapse-inner {
+  opacity: 1;
+  transition: opacity 0.3s 0.05s;
+}
+.collapse.is-settled > .collapse-inner {
+  overflow: visible;
+}
+/* blok w rodzicu z `gap`: zwinięty nie zostawia pustego odstępu, rozwinięty ma go nad treścią */
+.collapse {
+  margin-top: calc(-1 * var(--collapse-gap, 0px));
+}
+.collapse-body {
+  padding-top: var(--collapse-gap, 0px);
+}
+
+.disclosure-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  border-radius: inherit;
+  transition: color 0.15s;
+}
+.disclosure-summary:hover {
+  color: var(--text);
+}
+.disclosure-caret {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 2px 0 3px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.26s var(--ease-out);
+}
+.disclosure.is-open > .disclosure-summary > .disclosure-caret {
+  transform: rotate(45deg);
+}
+
+/* natywne <details> na starszych stronach: miękkie otwieranie tam, gdzie przeglądarka to umie */
+@supports (interpolate-size: allow-keywords) {
+  details {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: block-size 0.3s var(--ease-out), opacity 0.25s, content-visibility 0.3s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
 /* ───── mikroanimacje ───── */
 
 /* dymki i okna pojawiają się krótkim „wyskokiem” (bez przesuwania treści strony) */

@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router";
 import { classHref, rememberedClass } from "../../lib/library";
 import { useTheme } from "../../lib/theme";
 import { Logo } from "../Logo";
+import { Segmented } from "../Segmented";
 import { SubjectIcon } from "../subject-icons/SubjectIcon";
 import { useShell } from "./ShellContext";
 import "./shell.css";
@@ -167,7 +168,7 @@ export function AppFrame({
             <span>Szukaj</span>
             <kbd className="side-kbd">⌘K</kbd>
           </button>
-          <div className="theme-switch" role="group" aria-label="Motyw">
+          <Segmented className="theme-switch" role="group" aria-label="Motyw">
             <button aria-pressed={theme === "light"} onClick={() => setTheme("light")} data-tip="Jasny motyw">
               {ICON.sun}
               <span>Jasny</span>
@@ -176,7 +177,7 @@ export function AppFrame({
               {ICON.moon}
               <span>Ciemny</span>
             </button>
-          </div>
+          </Segmented>
         </div>
       </aside>
       {tip && (

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Collapse } from "../Collapse";
 import { MiniMarkdown } from "../MiniMarkdown";
 import { DerivationSteps, WidgetTitle, type DerivationPart, type DerivationStep } from "./Derivation";
 
@@ -43,12 +44,14 @@ export function Reveal({ spec }: { spec: RevealSpec }) {
           {open ? "Ukryj rozwiązanie" : "Pokaż rozwiązanie"}
         </button>
       </div>
-      {hint && spec.hint && (
-        <div className="reveal-box hint">
-          <MiniMarkdown text={spec.hint} />
-        </div>
+      {spec.hint && (
+        <Collapse open={hint} gap={14}>
+          <div className="reveal-box hint">
+            <MiniMarkdown text={spec.hint} />
+          </div>
+        </Collapse>
       )}
-      {open && (
+      <Collapse open={open} gap={14}>
         <div className="reveal-box answer">
           {hasSteps && (
             <DerivationSteps
@@ -67,7 +70,7 @@ export function Reveal({ spec }: { spec: RevealSpec }) {
             </div>
           )}
         </div>
-      )}
+      </Collapse>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { Segmented } from "../components/Segmented";
 import { useMemo, type CSSProperties } from "react";
 import { Link, useSearchParams } from "react-router";
 import { gradeLabel, plural, toRoman, type MapCell, type MapRow, type MapSchool, type MapVersion, type SchoolId, type Subject } from "@podrecznik/shared";
@@ -358,7 +359,7 @@ export function MapPage() {
           <section className="pmap-section" aria-labelledby="pm-mapa">
             <h2 id="pm-mapa">Mapa: przedmioty i klasy</h2>
             <div className="pmap-controls">
-              <div className="segmented pmap-versions" role="group" aria-label="Podstawa programowa">
+              <Segmented className="segmented pmap-versions" role="group" aria-label="Podstawa programowa">
                 {versions.map((v) => (
                   <button
                     key={v.versionId}
@@ -371,14 +372,14 @@ export function MapPage() {
                     {v.totals.withLessons > 0 && <span className="pmap-badge">{v.totals.withLessons}</span>}
                   </button>
                 ))}
-              </div>
-              <div className="segmented" role="group" aria-label="Szkoła">
+              </Segmented>
+              <Segmented role="group" aria-label="Szkoła">
                 {(version?.schools ?? []).map((s) => (
                   <button key={s.school} aria-pressed={s.school === school?.school} onClick={() => set({ s: s.school })}>
                     {s.school === "sp" ? "Szkoła podstawowa" : "Liceum"}
                   </button>
                 ))}
-              </div>
+              </Segmented>
               <button
                 className={`pm-toggle${onlyContent ? " is-on" : ""}`}
                 onClick={() => set({ tylko: onlyContent ? null : "1" })}

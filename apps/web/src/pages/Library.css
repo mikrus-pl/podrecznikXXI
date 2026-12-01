@@ -419,14 +419,8 @@
   color: var(--muted);
   font-size: 14px;
 }
-.lib-upcoming summary {
-  cursor: pointer;
+.lib-upcoming .disclosure-summary {
   padding: 13px 18px;
-  font-weight: 600;
-  border-radius: inherit;
-}
-.lib-upcoming summary:hover {
-  color: var(--text);
 }
 .lib-upcoming ul {
   list-style: none;

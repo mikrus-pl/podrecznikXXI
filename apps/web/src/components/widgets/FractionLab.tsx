@@ -1,3 +1,4 @@
+import { Segmented } from "../Segmented";
 import { useMemo, useState } from "react";
 import { MiniMarkdown } from "../MiniMarkdown";
 
@@ -110,14 +111,14 @@ export function FractionLab({ spec }: { spec: FractionSpec }) {
             </label>
           )}
           <div className="row wrap" style={{ gap: 8 }}>
-            <div className="segmented" role="group" aria-label="Kształt">
+            <Segmented role="group" aria-label="Kształt">
               <button aria-pressed={shape === "circle"} onClick={() => setShape("circle")}>
                 koło
               </button>
               <button aria-pressed={shape === "bar"} onClick={() => setShape("bar")}>
                 pasek
               </button>
-            </div>
+            </Segmented>
             {num > 0 && (
               <button className="btn btn-sm btn-ghost" onClick={() => setFilled(new Set())}>
                 Wyczyść

@@ -184,6 +184,12 @@ html[data-shell="app"][data-theme="light"] .tinted {
   --el: color-mix(in oklab, var(--subject, #c6ff3d) 46%, #1d2032);
 }
 
+/* zmiana motywu: krótkie przenikanie całej strony */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
 /* ───── rama ───── */
 
 .app {
@@ -299,6 +305,9 @@ html[data-shell="app"][data-theme="light"] .tinted {
   padding: 3px;
   border-radius: 13px;
   background: var(--surface-2);
+  --thumb-bg: var(--sheet);
+  --thumb-radius: 10px;
+  --thumb-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), 0 0 0 1px var(--border);
 }
 .theme-switch button {
   display: flex;

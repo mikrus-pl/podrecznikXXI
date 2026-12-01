@@ -53,7 +53,10 @@ export function useTheme(): [Theme, (next: Theme) => void] {
     } catch {
       /* tryb prywatny – motyw zostaje do końca wizyty */
     }
-    apply(next);
+    // miękkie przenikanie zamiast błysku – tam, gdzie przeglądarka umie (View Transitions) i ruch nie jest ograniczony
+    const doc = document as Document & { startViewTransition?: (update: () => void) => unknown };
+    if (doc.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) doc.startViewTransition(() => apply(next));
+    else apply(next);
   }, []);
   return [theme, set];
 }

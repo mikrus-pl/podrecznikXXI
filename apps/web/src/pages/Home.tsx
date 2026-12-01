@@ -1,3 +1,4 @@
+import { Segmented } from "../components/Segmented";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import type { Subject } from "@podrecznik/shared";
@@ -214,7 +215,7 @@ export function HomePage() {
               </p>
             </div>
             <div className="aux-actions">
-              <div className="segmented" role="group" aria-label="Zakres tabeli przedmiotów">
+              <Segmented role="group" aria-label="Zakres tabeli przedmiotów">
                 <button
                   type="button"
                   aria-pressed={!showAllSubjects}
@@ -229,7 +230,7 @@ export function HomePage() {
                 >
                   Wszystkie ({subjects.length || 52})
                 </button>
-              </div>
+              </Segmented>
               <Link to="/nauka" className="btn btn-sm hero-btn-rect">
                 Konfigurator krok po kroku →
               </Link>
