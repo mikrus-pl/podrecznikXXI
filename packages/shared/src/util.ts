@@ -28,6 +28,12 @@ export function gradeLabel(school: SchoolId, grade: number): string {
   return school === "sp" ? `klasa ${toRoman(grade)}` : `klasa ${grade}`;
 }
 
+/** Rok szkolny zaczyna się 1 września: listopad 2026 → "2026/2027". */
+export function schoolYearOf(d: Date = new Date()): string {
+  const y = d.getFullYear();
+  return d.getMonth() >= 8 ? `${y}/${y + 1}` : `${y - 1}/${y}`;
+}
+
 export function levelLabel(level: Level | null | undefined): string {
   if (level === "podstawowy") return "zakres podstawowy";
   if (level === "rozszerzony") return "zakres rozszerzony";

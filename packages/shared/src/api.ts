@@ -136,6 +136,13 @@ export interface SearchHit {
   subjectId?: string;
   level?: Level | null;
   code?: string;
+  /** lekcja: klasa podręcznika */
+  grade?: number;
+  /**
+   * lekcja: do której podstawy jest podręcznik z punktu widzenia tej klasy – „obecna” obowiązuje ją w bieżącym roku
+   * szkolnym, „nowa” obejmie ją w kolejnych latach; null, gdy nie da się tego ustalić
+   */
+  curriculum?: "obecna" | "nowa" | null;
   href: string;
 }
 

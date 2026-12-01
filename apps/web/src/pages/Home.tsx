@@ -10,6 +10,7 @@ import { MANIFEST } from "../content/manifest";
 import { HomeHero } from "../hero/HomeHero";
 import { useCatalog } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
+import { coverageOf, useClasses } from "../lib/library";
 import { useLastLesson } from "../lib/progress";
 import "./Home.css";
 
@@ -37,6 +38,13 @@ export function HomePage() {
   useDocumentTitle(undefined);
   const { data } = useCatalog();
   const lastLesson = useLastLesson();
+  // Liczby w otwarciu: lekcje z podręczników, z których klasy korzystają w tym roku szkolnym. Te same lekcje
+  // przeniesione do podręczników drugiej podstawy liczymy raz, więc nie bierzemy sumy ze wszystkich podręczników.
+  const { schools: classList, map } = useClasses();
+  const today = useMemo(() => {
+    const views = (["sp", "lo"] as const).flatMap((s) => coverageOf(map, classList, s) ?? []);
+    return views.length > 0 ? { lessons: views.reduce((n, v) => n + v.lessons, 0), scenes: views.reduce((n, v) => n + v.scenes, 0) } : null;
+  }, [map, classList]);
 
   const [markedSubject, setMarkedSubject] = useState<string | null>(null);
   const [showAllSubjects, setShowAllSubjects] = useState(false);
@@ -60,7 +68,7 @@ export function HomePage() {
   return (
     <div className="home">
       {/* ───── 1. Otwarcie: żywa scena (dziecko, robot, książka i rysunki z lekcji) pod tytułem ───── */}
-      <HomeHero lessons={data ? data.stats.lessonsWithContent : 609} scenes={data ? data.stats.lessonsWithScene : 564} subjects={subjectById} />
+      <HomeHero lessons={today?.lessons ?? 810} scenes={today?.scenes ?? 762} subjects={subjectById} />
 
       {/* ───── 2. Powrót do ostatnio otwartej lekcji (wyłącznie lokalnie, tylko gdy istnieje) ───── */}
       {lastLesson && (
@@ -166,7 +174,7 @@ export function HomePage() {
                   Trudne pojęcia zaczynają się od interaktywnej sceny, którą można obrócić, pokroić albo sprawdzić
                   suwakiem. Wzór pojawia się dopiero wtedy, gdy wiesz już, co właściwie opisuje.
                 </p>
-                <Link to="/lekcja/pp2026-sp-7-fizyka/ladunek-i-pole" className="principles-link">
+                <Link to="/lekcja/pp2025-sp-8-fizyka/ladunek-i-pole" className="principles-link">
                   Zobacz na przykładzie: Siła bez dotyku – ładunek i jego pole →
                 </Link>
               </div>
@@ -179,7 +187,7 @@ export function HomePage() {
                   Pojęcia elementarne mają w tekście kropkowane podkreślenie z prostym wyjaśnieniem „Co to właściwie
                   znaczy?” na najechanie, a w matematyce licealnej czeka bezpieczny rozdział absolutnych podstaw.
                 </p>
-                <Link to="/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc" className="principles-link">
+                <Link to="/lekcja/pp2026-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc" className="principles-link">
                   Zobacz: Nawiasy, kolejność działań i ułamki bez paniki →
                 </Link>
               </div>

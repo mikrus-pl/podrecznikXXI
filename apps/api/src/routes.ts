@@ -2,8 +2,10 @@ import type { FastifyInstance } from "fastify";
 import {
   countRequirements,
   flattenRequirements,
+  gradeLabel,
   LevelSchema,
   SchoolIdSchema,
+  schoolYearOf,
   StageIdSchema,
   textbookId,
   textbookPath,
@@ -18,6 +20,7 @@ import {
   type MapTextbookRef,
   type OfferingsResponse,
   type RequirementSetResponse,
+  type SchoolId,
   type SearchHit,
   type SearchResponse,
   type SubjectOffer,
@@ -443,6 +446,14 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
       return stems.every((st) => t.includes(st));
     };
     const hits: SearchHit[] = [];
+    // ta sama lekcja bywa w podręcznikach dwóch podstaw – wynik mówi, do której należy, a obowiązująca idzie pierwsza
+    const year = schoolYearOf();
+    const laterYears = (store.matrix?.schoolYears ?? []).filter((y) => y > year);
+    const curriculumOf = (versionId: string, school: SchoolId, grade: number): SearchHit["curriculum"] => {
+      const at = (y: string) => store.matrix?.matrix[y]?.[school]?.[String(grade)];
+      if (at(year) === versionId) return "obecna";
+      return laterYears.some((y) => at(y) === versionId) ? "nowa" : null;
+    };
 
     for (const s of store.subjects) {
       if (matchText(s.name))
@@ -450,17 +461,21 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
     }
     for (const t of store.textbooks.values()) {
       const m = t.manifest;
+      const curriculum = curriculumOf(m.versionId, m.school, m.grade);
+      const book = `${m.title}, ${gradeLabel(m.school, m.grade)}${m.school === "lo" ? " liceum" : ""}${curriculum === "nowa" ? " (nowa podstawa)" : ""}`;
       for (const c of m.chapters)
         for (const l of c.lessons)
           if (matchText(l.title) || (l.summary && matchText(l.summary)))
             hits.push({
               kind: "lesson",
               title: l.title,
-              snippet: l.summary ? `${m.title} · ${l.summary}` : `${m.title} · ${c.title}`,
+              snippet: `${book} · ${l.summary ?? c.title}`,
               versionId: m.versionId,
               school: m.school,
               subjectId: m.subjectId,
               level: m.level,
+              grade: m.grade,
+              curriculum,
               href: l.hasContent
                 ? `/lekcja/${m.id}/${l.id}`
                 : `/podrecznik/${m.versionId}/${m.school}/${m.grade}/${m.subjectId}${m.level ? `?level=${m.level}` : ""}#${l.id}`,
@@ -489,7 +504,8 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
       }
     }
     const rank = { subject: 0, lesson: 1, requirement: 2 } as const;
-    hits.sort((a, b) => rank[a.kind] - rank[b.kind]);
+    const late = (h: SearchHit) => (h.kind === "lesson" && h.curriculum !== "obecna" ? 1 : 0);
+    hits.sort((a, b) => rank[a.kind] - rank[b.kind] || late(a) - late(b));
     return { q, hits: hits.slice(0, 80) };
   });
 }

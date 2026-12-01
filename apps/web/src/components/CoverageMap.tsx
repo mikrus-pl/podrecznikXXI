@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
-import { plural, toRoman, type Level, type MapCell, type MapResponse, type MapRow, type MapSchool, type MapVersion, type SchoolId, type Subject } from "@podrecznik/shared";
-import { useProjectMap } from "../lib/api";
+import { plural, toRoman, type Level, type MapCell, type SchoolId, type Subject } from "@podrecznik/shared";
 import { subjectTint } from "../lib/color";
+import { coverageOf, shortYear, useClasses, type CoverageView } from "../lib/library";
 import { useLastLesson, useProgress } from "../lib/progress";
 import "./CoverageMap.css";
 
@@ -12,45 +12,38 @@ import "./CoverageMap.css";
  * „w przygotowaniu” otwiera spis tematów z podstawy programowej, kreska znaczy, że w tej klasie przedmiotu nie ma.
  * W liceum każdy przedmiot ma dwa wiersze: zakres podstawowy i rozszerzony.
  *
- * Dane pochodzą z tej samej mapy co strona `/mapa`; pokazujemy tę wersję podstawy, do której w danej szkole
- * powstały podręczniki (dziś: nowa podstawa SP 2026 i projekt dla liceów 2027).
+ * Dane pochodzą z tej samej mapy co strona `/mapa`. Każda klasa pokazuje podręczniki do podstawy, która obowiązuje
+ * ją w bieżącym roku szkolnym (2026/27: klasa IV – nowa podstawa, klasy V–VIII i liceum – dotychczasowa); podręczniki
+ * do nowej podstawy dla kolejnych roczników są na półce klasy.
  */
 
 const SUBJECT_ORDER = ["matematyka", "fizyka", "chemia", "biologia"];
 const STORE_KEY = "pxxi.szkola";
 
-/** Od kiedy i gdzie obowiązuje podstawa, do której piszemy – jedno zdanie pod przełącznikiem. */
-const VERSION_NOTE: Record<string, string> = {
-  pp2026: "Mapa pokazuje nową podstawę programową: od września 2026 r. obowiązuje w klasach I i IV, a co roku obejmuje kolejne.",
-  pp2027: "Mapa pokazuje nową podstawę dla liceów – na razie to projekt, który ma wejść we wrześniu 2027 r., począwszy od klasy 1.",
-};
+const gradeName = (school: SchoolId, g: number) => (school === "sp" ? toRoman(g) : String(g));
 
-interface Line {
-  level: Level | null;
-  cells: (MapCell | null)[];
-}
-interface SubjectRows {
-  row: MapRow;
-  lines: Line[];
+/** „klasa IV”, „klasy V–VIII” albo „klasy 1, 3” – z czasownikiem w dobrej liczbie. */
+function classes(school: SchoolId, grades: number[], verb: [string, string]): string {
+  const names = grades.map((g) => gradeName(school, g));
+  const run = grades.every((g, i) => i === 0 || g === grades[i - 1]! + 1);
+  if (names.length === 1) return `klasa ${names[0]} ${verb[0]}`;
+  return `klasy ${run ? `${names[0]}–${names[names.length - 1]}` : names.join(", ")} ${verb[1]}`;
 }
 
-function pick(map: MapResponse | undefined, school: SchoolId): { version: MapVersion; data: MapSchool } | null {
-  let best: { version: MapVersion; data: MapSchool; lessons: number } | null = null;
-  for (const version of map?.versions ?? []) {
-    const data = version.schools.find((s) => s.school === school);
-    if (!data) continue;
-    const lessons = data.rows.reduce((sum, r) => sum + r.cells.reduce((x, c) => x + c.lessonsWithContent, 0), 0);
-    if (!best || lessons >= best.lessons) best = { version, data, lessons };
-  }
-  return best && best.lessons > 0 ? best : null;
+/** Jedno zdanie pod przełącznikiem: z której podstawy są podręczniki na mapie. */
+function versionNote(view: CoverageView): string {
+  const year = shortYear(view.year);
+  const [newer, ...older] = view.byVersion;
+  if (!newer || older.length === 0) return `Mapa pokazuje podręczniki do podstawy programowej, która obowiązuje w roku szkolnym ${year}.`;
+  const rest = older.flatMap((v) => v.grades).sort((a, b) => a - b);
+  return `W roku szkolnym ${year} ${classes(view.school, newer.grades, ["uczy się", "uczą się"])} według nowej podstawy programowej, a ${classes(view.school, rest, ["", ""]).trim()} – według dotychczasowej. Mapa pokazuje każdej klasie jej podręczniki.`;
 }
 
 const order = (id: string) => (SUBJECT_ORDER.indexOf(id) === -1 ? 99 : SUBJECT_ORDER.indexOf(id));
-const gradeName = (school: SchoolId, g: number) => (school === "sp" ? toRoman(g) : String(g));
 const lessonsOf = (cell: MapCell, level: Level | null) => cell.textbooks.filter((t) => t.level === level).reduce((x, t) => x + t.lessonsWithContent, 0);
 
 export function CoverageMap({ subjects, highlight }: { subjects: Map<string, Subject>; highlight?: string | null }) {
-  const { data: map } = useProjectMap();
+  const { schools: classList, map } = useClasses();
   const { countDone } = useProgress();
   const last = useLastLesson();
   const [school, setSchool] = useState<SchoolId>("sp");
@@ -76,33 +69,18 @@ export function CoverageMap({ subjects, highlight }: { subjects: Map<string, Sub
     }
   };
 
-  const views = useMemo(() => ({ sp: pick(map, "sp"), lo: pick(map, "lo") }), [map]);
+  const views = useMemo(() => ({ sp: coverageOf(map, classList, "sp"), lo: coverageOf(map, classList, "lo") }), [map, classList]);
   const view = views[school];
-
-  const { rows, grades, planned } = useMemo(() => {
-    if (!view) return { rows: [] as SubjectRows[], grades: [] as number[], planned: 0 };
-    const inPlan = view.data.rows.filter((r) => !r.outOfScope);
-    const ready = inPlan.filter((r) => r.cells.some((c) => c.status === "lekcje")).sort((a, b) => order(a.subjectId) - order(b.subjectId));
-    const grades = view.data.grades.filter((g) => ready.some((r) => r.cells.some((c) => c.grade === g)));
-    const rows = ready.map((row): SubjectRows => {
-      const levels = school === "lo" ? (["podstawowy", "rozszerzony"] as Level[]).filter((l) => row.cells.some((c) => c.levels.includes(l))) : [null];
-      return {
-        row,
-        lines: levels.map((level) => ({ level, cells: grades.map((g) => row.cells.find((c) => c.grade === g && c.levels.includes(level)) ?? null) })),
-      };
-    });
-    return { rows, grades, planned: inPlan.length - ready.length };
-  }, [view, school]);
+  const rows = useMemo(() => [...(view?.rows ?? [])].sort((a, b) => order(a.subjectId) - order(b.subjectId)), [view]);
+  const grades = view?.grades ?? [];
+  const planned = view?.planned ?? 0;
 
   const summary = (s: SchoolId) => {
     const v = views[s];
-    if (!v) return "";
-    const books = v.data.rows.flatMap((r) => r.cells.flatMap((c) => c.textbooks.filter((t) => t.lessonsWithContent > 0)));
-    const gs = v.data.grades.filter((g) => v.data.rows.some((r) => r.cells.some((c) => c.grade === g && c.status === "lekcje")));
-    if (gs.length === 0) return "";
-    const first = gradeName(s, gs[0]!);
-    const lastG = gradeName(s, gs[gs.length - 1]!);
-    return `${gs.length === 1 ? `klasa ${first}` : `klasy ${first}–${lastG}`} · ${books.length} ${plural(books.length, "podręcznik", "podręczniki", "podręczników")}`;
+    if (!v || v.grades.length === 0) return "";
+    const first = gradeName(s, v.grades[0]!.grade);
+    const lastG = gradeName(s, v.grades[v.grades.length - 1]!.grade);
+    return `${v.grades.length === 1 ? `klasa ${first}` : `klasy ${first}–${lastG}`} · ${v.books} ${plural(v.books, "podręcznik", "podręczniki", "podręczników")}`;
   };
 
   return (
@@ -120,11 +98,13 @@ export function CoverageMap({ subjects, highlight }: { subjects: Map<string, Sub
         <>
           <div className="cov-meta">
             <div className="cov-notes">
-              <p className="muted">{VERSION_NOTE[view.version.versionId] ?? `Mapa pokazuje podstawę programową ${view.version.shortName}.`}</p>
-              <p className="cov-bridge">
-                Uczysz się jeszcze według dotychczasowej podstawy? Wiele tematów jest wspólnych, ale część wypada w innej
-                klasie – szukaj po nazwie zagadnienia. <Link to="/wersje">Sprawdź swoją klasę →</Link>
-              </p>
+              <p className="muted">{versionNote(view)}</p>
+              {view.hasOther && (
+                <p className="cov-bridge">
+                  Podręczniki do nowej podstawy dla kolejnych roczników są na półce klasy – przełącznik „Podstawa
+                  programowa”. <Link to="/wersje">Która podstawa obowiązuje którą klasę? →</Link>
+                </p>
+              )}
             </div>
             <ul className="cov-legend mono" aria-label="Legenda mapy">
               <li>
@@ -144,15 +124,16 @@ export function CoverageMap({ subjects, highlight }: { subjects: Map<string, Sub
           <div className={`cov cov--${school}`} role="group" aria-label={`Mapa pokrycia: ${school === "sp" ? "szkoła podstawowa" : "liceum"}`} style={{ "--n": grades.length } as CSSProperties}>
             <div className="cov-head" aria-hidden="true">
               <span className="cov-corner mono">{school === "lo" ? "przedmiot i zakres" : "przedmiot"}</span>
-              {grades.map((g) => (
-                <span key={g} className="cov-grade">
+              {grades.map(({ grade }) => (
+                <span key={grade} className="cov-grade">
                   <small className="mono">klasa</small>
-                  {gradeName(school, g)}
+                  {gradeName(school, grade)}
                 </span>
               ))}
             </div>
 
-            {rows.map(({ row, lines }) => {
+            {rows.map((row) => {
+              const { lines } = row;
               const subj = subjects.get(row.subjectId);
               return (
                 <div
@@ -169,17 +150,18 @@ export function CoverageMap({ subjects, highlight }: { subjects: Map<string, Sub
                       <span className="cov-level mono" aria-hidden="true">
                         {line.level ? (line.level === "podstawowy" ? "podstawa" : "rozszerzenie") : ""}
                       </span>
-                      {line.cells.map((cell, i) => {
-                        const g = grades[i]!;
+                      {line.cells.map((at, i) => {
+                        const g = grades[i]!.grade;
+                        const cell = at?.cell;
                         const where = `${row.name}, klasa ${gradeName(school, g)}${line.level ? `, zakres ${line.level}` : ""}`;
-                        if (!cell)
+                        if (!at || !cell)
                           return (
                             <span key={g} className="cov-cell is-none" aria-hidden="true" title="W tej klasie nie ma tego przedmiotu w tym zakresie">
                               <i />
                             </span>
                           );
                         const n = lessonsOf(cell, line.level);
-                        const href = line.level ? `/podrecznik/${view.version.versionId}/${school}/${g}/${row.subjectId}?level=${line.level}` : (cell.href ?? "#");
+                        const href = line.level ? `/podrecznik/${at.versionId}/${school}/${g}/${row.subjectId}?level=${line.level}` : (cell.href ?? "#");
                         if (n === 0)
                           return (
                             <Link key={g} to={href} className="cov-cell is-plan" aria-label={`${where}: w przygotowaniu – zobacz tematy z podstawy programowej`} title="W przygotowaniu – zobacz tematy z podstawy programowej">
@@ -209,8 +191,8 @@ export function CoverageMap({ subjects, highlight }: { subjects: Map<string, Sub
           <div className="cov-foot">
             <p className="muted">
               {school === "lo"
-                ? "W projekcie nowej podstawy klasa 1 to wspólny rok w zakresie podstawowym, a rozszerzenia zaczynają się od klasy 2. Zakres podstawowy to wspólny program dla wszystkich; rozszerzony sięga głębiej i przygotowuje do rozszerzonej matury."
-                : "W nowej podstawie fizyka, chemia i biologia zaczynają się w klasie VII. Dla klas I–III nie przygotowujemy lekcji."}{" "}
+                ? "Zakres podstawowy to wspólny program dla wszystkich; rozszerzony sięga głębiej i przygotowuje do rozszerzonej matury."
+                : "Dla klas I–III nie przygotowujemy lekcji."}{" "}
               {planned > 0 && `Kolejne przedmioty (${planned}) dołączą później.`}
             </p>
             <div className="cov-foot-links">

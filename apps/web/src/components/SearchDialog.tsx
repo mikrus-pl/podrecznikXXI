@@ -118,9 +118,12 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                 <span className="search-hit-title">{h.title}</span>
                 <span className="search-hit-snippet">{h.snippet}</span>
               </span>
-              <span className="dim mono search-hit-meta">
-                {VERSION_LABEL(h.versionId)} {h.school?.toUpperCase()}
-              </span>
+              {/* lekcja mówi o klasie i podstawie w opisie; kolumna z wersją zostaje dla wymagań podstawy */}
+              {h.kind === "requirement" && (
+                <span className="dim mono search-hit-meta">
+                  {VERSION_LABEL(h.versionId)} {h.school?.toUpperCase()}
+                </span>
+              )}
             </button>
           ))}
         </div>

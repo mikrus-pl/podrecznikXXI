@@ -1,4 +1,4 @@
-import type { LessonStatus, StageId } from "@podrecznik/shared";
+import { schoolYearOf, type LessonStatus, type StageId } from "@podrecznik/shared";
 
 /** pp2026 → "2026" – rok do dużych cyfr w interfejsie. */
 export const versionYear = (versionId: string) => versionId.replace(/^pp/, "");
@@ -11,10 +11,7 @@ export function stageLabel(stage: StageId): string {
 }
 
 /** Rok szkolny zaczyna się 1 września: listopad 2026 → "2026/2027". */
-export function currentSchoolYear(d = new Date()): string {
-  const y = d.getFullYear();
-  return d.getMonth() >= 8 ? `${y}/${y + 1}` : `${y - 1}/${y}`;
-}
+export const currentSchoolYear = schoolYearOf;
 
 const VARIANTS: Record<string, string> = {
   "II.1": "pierwszy język obcy",

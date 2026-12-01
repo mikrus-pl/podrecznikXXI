@@ -146,8 +146,8 @@ function WaveSample() {
 
       <Requirement
         source="podstawa programowa · fizyka, klasy VII–VIII"
-        text="Uczeń wyjaśnia, że światło widzialne jest jednym z rodzajów fal elektromagnetycznych, podaje przykłady zastosowania fal elektromagnetycznych i zjawisk, w których one występują."
-        href="/lekcja/pp2026-sp-7-fizyka/swiatlo-ktorego-nie-widac"
+        text="Uczeń wymienia rodzaje fal elektromagnetycznych: radiowe, mikrofale, promieniowanie podczerwone, światło widzialne, promieniowanie nadfioletowe, rentgenowskie i gamma; wskazuje przykłady ich zastosowania."
+        href="/lekcja/pp2025-sp-8-fizyka/swiatlo-ktorego-nie-widac"
       />
     </div>
   );

@@ -153,6 +153,93 @@ export function textbookIn(map: MapResponse | undefined, p: { versionId: string;
   return books.find((t) => t.level === p.level) ?? books[0] ?? null;
 }
 
+/* ───── mapa pokrycia: co jest gotowe dla uczniów w tym roku szkolnym ───── */
+
+export interface CoverageRow {
+  subjectId: string;
+  name: string;
+  /** szkoła podstawowa: jeden wiersz; liceum: po wierszu na zakres */
+  lines: { level: Level | null; cells: ({ cell: MapCell; versionId: string } | null)[] }[];
+}
+
+export interface CoverageView {
+  school: SchoolId;
+  year: string;
+  /** klasy z lekcjami – każda z podstawą, z której pochodzą jej podręczniki */
+  grades: { grade: number; versionId: string }[];
+  /** przedmioty, które mają lekcje choć w jednej klasie */
+  rows: CoverageRow[];
+  /** przedmioty z planu projektu, które nie mają jeszcze żadnej lekcji */
+  planned: number;
+  books: number;
+  lessons: number;
+  /** lekcje ze sceną interaktywną */
+  scenes: number;
+  /** klasy pogrupowane według podstawy, od najnowszej – do zdania objaśniającego mapę */
+  byVersion: { versionId: string; grades: number[] }[];
+  /** któraś klasa ma lekcje także do innej podstawy (np. nowej, która obejmie ją później) */
+  hasOther: boolean;
+}
+
+/** Mapa szkoły złożona z podręczników, z których klasy korzystają w bieżącym roku (każda klasa ze swoją podstawą). */
+export function coverageOf(map: MapResponse | undefined, schools: SchoolClasses[], school: SchoolId): CoverageView | null {
+  const sc = schools.find((s) => s.school === school);
+  if (!map || !sc) return null;
+  const grades = sc.classes.map((c) => ({ grade: c.grade, versionId: c.versions[0]!.versionId }));
+  const subjects = new Map<string, { name: string; ready: boolean; cells: Map<number, { cell: MapCell; versionId: string }> }>();
+  let books = 0;
+  let lessons = 0;
+  let scenes = 0;
+  for (const { grade, versionId } of grades) {
+    const version = map.versions.find((v) => v.versionId === versionId);
+    for (const row of (version && schoolOf(version, school)?.rows) ?? []) {
+      if (row.outOfScope) continue;
+      const s = subjects.get(row.subjectId) ?? { name: row.name, ready: false, cells: new Map() };
+      subjects.set(row.subjectId, s);
+      const cell = row.cells.find((c) => c.grade === grade && !c.outOfScope);
+      if (!cell) continue;
+      s.cells.set(grade, { cell, versionId });
+      if (!withLessons(cell)) continue;
+      s.ready = true;
+      for (const t of cell.textbooks)
+        if (t.lessonsWithContent > 0) {
+          books++;
+          lessons += t.lessonsWithContent;
+          scenes += t.lessonsWithScene;
+        }
+    }
+  }
+  const ready = [...subjects].filter(([, s]) => s.ready);
+  const rows = ready.map(([subjectId, s]): CoverageRow => {
+    const offered = (level: Level | null) => [...s.cells.values()].some((x) => x.cell.levels.includes(level));
+    const levels: (Level | null)[] = school === "lo" ? (["podstawowy", "rozszerzony"] as Level[]).filter(offered) : [null];
+    return {
+      subjectId,
+      name: s.name,
+      lines: levels.map((level) => ({
+        level,
+        cells: grades.map(({ grade }) => {
+          const x = s.cells.get(grade);
+          return x && x.cell.levels.includes(level) ? x : null;
+        }),
+      })),
+    };
+  });
+  const versionIds = [...new Set(grades.map((g) => g.versionId))].sort().reverse();
+  return {
+    school,
+    year: sc.year,
+    grades,
+    rows,
+    planned: subjects.size - ready.length,
+    books,
+    lessons,
+    scenes,
+    byVersion: versionIds.map((versionId) => ({ versionId, grades: grades.filter((g) => g.versionId === versionId).map((g) => g.grade) })),
+    hasOther: sc.classes.some((c) => c.versions.length > 1),
+  };
+}
+
 /** Zakresy przedmiotu w danej klasie i podstawie – do przełącznika w spisie tematów. */
 export function levelsOf(map: MapResponse | undefined, p: { versionId: string; school: SchoolId; grade: number; subjectId: string }) {
   const cell = map?.versions
