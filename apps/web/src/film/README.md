@@ -1,8 +1,9 @@
 # Film o projekcie
 
-Krótki film (ok. 42 s), który pokazuje projekt od początku do końca:
+Krótki film (ok. 44 s), który pokazuje projekt od początku do końca:
 
-1. **otwarcie** – scena z cząstek ze strony głównej i jedno zdanie o tym, po co to wszystko,
+1. **otwarcie** – scena z cząstek ze strony głównej i zdanie autora o tym, po co to wszystko, złożone jak tytuł
+   (kilka wierszy o różnej wadze, które wchodzą słowo po słowie), a nie jak napis lektora,
 2. **co już jest** – mapa gotowych podręczników: przedmioty, klasy i liczba lekcji,
 3. **dwie lekcje** – najpierw wymaganie z podstawy programowej, potem panel lekcji w ruchu: prostsza scena
    (ułamek jako pizza, klasa IV) i bardziej złożona (wnętrze komórki, klasa VII),
@@ -37,7 +38,7 @@ Każdy format powstaje w dwóch plikach, tak jak film ze sceny otwarcia (`../her
 ## Pliki
 
 - `PromoFilm.tsx` – strona `/film/promo` (tylko tryb deweloperski, do builda nie trafia). Na górze pliku jest
-  wszystko, co się zmienia najczęściej: części filmu i ich czasy (`PROMO`), zdanie otwarcia (`IDEA`), lekcje
+  wszystko, co się zmienia najczęściej: części filmu i ich czasy (`PROMO`), zdanie otwarcia (`STATEMENT`), lekcje
   (`LESSONS`) i choreografia wskaźnika (`pizza`, `cell`).
 - `promo.css` – wygląd części. Nic nie animuje się samo: każda część dostaje co klatkę `--o` (widoczność)
   i `--t` (sekundy od jej początku), a element z `data-in` wchodzi, gdy `--t` minie jego `--at`.
@@ -79,8 +80,9 @@ zaczyna się zawsze z tego samego stanu scen.
 - **Inna lekcja.** Wpis w `LESSONS` (podręcznik, lekcja, model sceny, sedno wymagania do wyróżnienia) i generator
   w `CHOREOGRAPHY`. Elementy panelu wskazuje się selektorami CSS widżetu (`.scene-slider input`,
   `.scene-step-nav .btn-primary`, `.scene-canvas canvas`).
-- **Teksty.** `IDEA` (otwarcie), nagłówek mapy w `MapPart`, karta wymagania w `NeedPart`, zakończenie na dole
-  `PromoFilmPage`.
+- **Teksty.** `STATEMENT` (zdanie otwarcia: wiersze, ich rodzaj i chwila wejścia; barwy i kroje w `promo.css`,
+  klasy `promo-say-*`), nagłówek mapy w `MapPart`, karta wymagania w `NeedPart`, zakończenie na dole
+  `PromoFilmPage`. W poziomie napisy stoją po lewej, a scena po prawej – tak samo na początku i na końcu.
 - Po zmianie: `npm run film -- --promo --klatki=…` w obu formatach i przegląd kadrów.
 
 ## Ograniczenia

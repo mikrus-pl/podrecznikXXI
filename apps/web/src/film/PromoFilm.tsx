@@ -36,7 +36,7 @@ export const PROMO = {
   fps: 60,
   fade: 0.32,
   parts: [
-    ["opening", 5.8],
+    ["opening", 7.6],
     ["map", 6.8],
     ["need-1", 3.4],
     ["lesson-1", 8.2],
@@ -49,7 +49,7 @@ export const PROMO = {
     lead: 0.9,
     figures: ["atom", "dna"],
     /** atom stoi chwilę ułożony i dopiero wtedy zmienia się w DNA */
-    morphAt: 3.2,
+    morphAt: 4.3,
     morphSeconds: 2,
   },
   ending: {
@@ -63,8 +63,21 @@ export const PROMO = {
 
 type PartId = "opening" | "map" | "need-1" | "lesson-1" | "need-2" | "lesson-2" | "ending";
 
-/** Zdanie otwarcia – po co to wszystko; nazwa projektu pada dopiero na końcu. */
-const IDEA = "Łatwiej zrozumieć to, co można zobaczyć i poruszyć.";
+/**
+ * Zdanie otwarcia – słowa autora; nazwa projektu pada dopiero na końcu. Jest złożone jak tytuł, a nie jak napis
+ * lektora: cztery wiersze o różnej wadze, które wchodzą po kolei, słowo po słowie (`at` – kiedy zaczyna wiersz,
+ * w sekundach). Barwy są wzięte ze sceny: limonka to technologia (światła robota), ciepłe światło to człowiek.
+ */
+const STATEMENT: { text: string; kind: "lead" | "main" | "close"; at: number; tech?: string }[] = [
+  { text: "Jeśli technologia ma coś dać,", kind: "lead", at: 1.0, tech: "technologia" },
+  { text: "niech da wiedzę", kind: "main", at: 2.0 },
+  { text: "i zrozumienie", kind: "main", at: 2.55 },
+  { text: "naszym dzieciom.", kind: "close", at: 3.35 },
+];
+/** odstęp między kolejnymi słowami wiersza (s) */
+const WORD_STEP = 0.11;
+/** słowa pomocnicze w grubych wierszach – przygaszone, żeby wybrzmiały rzeczowniki: wiedzę, zrozumienie */
+const SOFT_WORDS = new Set(["niech", "da", "i"]);
 const ADDRESS = { prefix: "www.", name: "podrecznik", ending: ".online" };
 
 type Format = "poziom" | "pion";
@@ -102,9 +115,9 @@ const LESSONS: FilmLesson[] = [
     where: "matematyka · klasa IV",
     excerptFrom: null,
     mark: "część danej całości za pomocą ułamka",
-    // Tryb „Odkrywaj”: kamera zostaje w kadrze początkowym, a film pokazuje to, co w tej scenie najprostsze – suwaki.
-    // Bez numerowanych znaczników (zasłaniałyby podpis ułamka); w kadrze pionowym także bez przewodnika i listy
-    // elementów – zostaje model i suwaki.
+    // Tryb „Odkrywaj”: film pokazuje to, co w tej scenie najprostsze – suwaki. Bez numerowanych znaczników
+    // (w filmie liczy się sam model); w kadrze pionowym także bez przewodnika i listy elementów – zostaje model
+    // i suwaki.
     adapt: (spec, format) => ({
       ...spec,
       start: "explore",
@@ -569,20 +582,21 @@ export function PromoFilmPage() {
         });
         engine = e;
 
-        /** pole sceny otwarcia: `side` – scena po prawej, obok napisów (zakończenie w kadrze poziomym) */
-        const place = (side: boolean) => {
+        /**
+         * Pole sceny otwarcia – takie samo na początku i na końcu filmu. W poziomie scena stoi po prawej, a po lewej
+         * jest miejsce na napisy (zdanie otwarcia, potem znak i adres); w pionie scena jest na środku, napisy pod nią.
+         */
+        const place = () => {
           const W = root.clientWidth;
           const H = root.clientHeight;
-          if (H > W) e.resize(W, H, { x: W * 0.055, y: H * 0.12, w: W * 0.89, h: H * 0.7 }, 1.02);
-          else if (side) e.resize(W, H, { x: W * 0.4, y: H * 0.03, w: W * 0.6, h: H * 0.94 }, 0.8);
-          else e.resize(W, H, { x: 0, y: H * 0.02, w: W, h: H * 0.95 }, 0.8);
+          if (H > W) e.resize(W, H, { x: W * 0.055, y: H * 0.075, w: W * 0.89, h: H * 0.69 }, 1.02);
+          else e.resize(W, H, { x: W * 0.4, y: H * 0.03, w: W * 0.6, h: H * 0.94 }, 0.8);
         };
 
         const ending = partOf("ending");
         const opening = partOf("opening");
         let frame = 0;
         let heroT = 0;
-        let sided = false;
         let morphed = false;
 
         /** scena otwarcia w chwili t filmu: liczy się tylko wtedy, gdy ją widać */
@@ -596,10 +610,6 @@ export function PromoFilmPage() {
             e.setOrbit(cam.yaw, cam.pitch, cam.zoom);
             e.step(dt);
           } else if (u >= 0) {
-            if (!sided) {
-              sided = true;
-              place(true);
-            }
             // pierwszy rysunek wraca nad książkę; gdy się domknie, scena rozbłyska, a z nią adres
             if (!morphed) {
               morphed = true;
@@ -613,6 +623,8 @@ export function PromoFilmPage() {
           canvas.style.opacity = Math.max(shown(opening, t), shown(ending, t)).toFixed(4);
           url.style.setProperty("--in", smooth((u - 0.9) / 1.1).toFixed(4));
           url.style.setProperty("--pulse", e.flashLevel.toFixed(4));
+          // zdanie otwarcia świeci światłem sceny tak samo jak adres: jaśnieje, gdy rysunek się domyka
+          opening.el?.style.setProperty("--pulse", e.flashLevel.toFixed(4));
         };
 
         /** wszystko, co zależy tylko od czasu filmu: widoczność części i ich czas lokalny */
@@ -649,7 +661,7 @@ export function PromoFilmPage() {
         };
 
         // ── przygotowanie: czcionki, sceny lekcji wczytane i rozgrzane ──
-        place(false);
+        place();
         await document.fonts.ready;
         // (`.scene-fallback` wewnątrz <canvas> to zwykła treść zastępcza płótna, nie błąd – stąd selektor dziecka)
         const sceneCanvas = (l: HTMLElement) => l.querySelector<HTMLCanvasElement>(".scene-canvas canvas");
@@ -768,8 +780,21 @@ export function PromoFilmPage() {
       <canvas ref={canvasRef} className="film-canvas" aria-hidden="true" />
 
       <section className="promo-part promo-opening" data-part="opening">
-        <p className="promo-idea" data-in style={at(1.3, { "--dur": "0.9" } as CSSProperties)}>
-          {IDEA}
+        <p className="promo-say">
+          {STATEMENT.map((line) => (
+            <span key={line.text} className={`promo-say-line promo-say-${line.kind}`}>
+              {line.text.split(" ").map((word, i) => (
+                <span key={i}>
+                  <span
+                    className={`promo-say-word${line.tech && word.startsWith(line.tech) ? " is-tech" : ""}${line.kind === "main" && SOFT_WORDS.has(word) ? " is-soft" : ""}`}
+                    style={at(line.at + i * WORD_STEP)}
+                  >
+                    {word}
+                  </span>{" "}
+                </span>
+              ))}
+            </span>
+          ))}
         </p>
       </section>
 
