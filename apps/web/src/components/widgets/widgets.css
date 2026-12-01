@@ -3,7 +3,7 @@
 .prose {
   font-size: clamp(16.5px, 2.2vw, 18px);
   line-height: 1.7;
-  color: #e4e2f0;
+  color: var(--prose, #e4e2f0);
   overflow-wrap: break-word;
 }
 .prose > * + * {
@@ -74,7 +74,7 @@
 .prose .code-block {
   padding: 18px;
   border-radius: var(--radius);
-  background: #0b0a17;
+  background: var(--code-bg, #0b0a17);
   border: 1px solid var(--border);
   overflow-x: auto;
   font-size: 14px;
@@ -240,7 +240,7 @@
 }
 .quiz-option.is-correct .quiz-letter {
   background: var(--mint);
-  color: #06130d;
+  color: var(--on-accent, #06130d);
 }
 .quiz-option.is-wrong {
   border-color: var(--danger);
@@ -249,7 +249,7 @@
 }
 .quiz-option.is-wrong .quiz-letter {
   background: var(--danger);
-  color: #1a0408;
+  color: var(--on-accent, #1a0408);
 }
 @keyframes shake {
   25% {
@@ -326,8 +326,8 @@
   height: auto;
 }
 .fraction-slice {
-  fill: rgba(255, 255, 255, 0.04);
-  stroke: color-mix(in srgb, var(--w) 70%, white);
+  fill: var(--surface);
+  stroke: color-mix(in srgb, var(--w) 70%, var(--text));
   stroke-width: 1.5;
   cursor: pointer;
   transition: fill 0.25s;
@@ -344,7 +344,7 @@
 .fraction-slice:focus-visible {
   outline: none;
   stroke-width: 3;
-  stroke: #fff;
+  stroke: var(--text);
 }
 .fraction-bar {
   display: flex;
@@ -352,12 +352,12 @@
   height: 64px;
   border-radius: 12px;
   overflow: hidden;
-  border: 1.5px solid color-mix(in srgb, var(--w) 70%, white);
+  border: 1.5px solid color-mix(in srgb, var(--w) 70%, var(--text));
 }
 .fraction-cell {
   flex: 1;
-  border-right: 1.5px solid color-mix(in srgb, var(--w) 70%, white);
-  background: rgba(255, 255, 255, 0.04);
+  border-right: 1.5px solid color-mix(in srgb, var(--w) 70%, var(--text));
+  background: var(--surface);
   transition: background 0.25s;
 }
 .fraction-cell:last-child {
@@ -440,7 +440,7 @@
   transition: transform 0.6s var(--ease-out);
 }
 .flashcard-face.front {
-  background: linear-gradient(160deg, color-mix(in srgb, var(--w) 8%, transparent), rgba(255, 255, 255, 0.04));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--w) 8%, transparent), var(--surface));
   border: 1px solid color-mix(in srgb, var(--w) 28%, transparent);
 }
 .flashcard-tag {
@@ -561,15 +561,15 @@
   touch-action: none;
 }
 .nl-axis {
-  stroke: rgba(255, 255, 255, 0.6);
+  stroke: color-mix(in srgb, var(--text) 60%, transparent);
   stroke-width: 2;
 }
 .nl-tick {
-  stroke: rgba(255, 255, 255, 0.35);
+  stroke: color-mix(in srgb, var(--text) 35%, transparent);
   stroke-width: 1.5;
 }
 .nl-tick.major {
-  stroke: rgba(255, 255, 255, 0.85);
+  stroke: color-mix(in srgb, var(--text) 85%, transparent);
   stroke-width: 2.2;
 }
 .nl-label {
@@ -813,7 +813,7 @@
 .deriv-step-card {
   padding: 12px 16px;
   border-radius: 13px;
-  background: rgba(255, 255, 255, 0.032);
+  background: var(--surface);
   border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -822,7 +822,7 @@
 }
 
 .deriv-flow.is-embedded .deriv-step-card {
-  background: rgba(9, 12, 20, 0.45);
+  background: var(--embed-bg, rgba(9, 12, 20, 0.45));
 }
 
 .deriv-step-label {
@@ -836,7 +836,7 @@
 .deriv-step-text {
   font-size: 15px;
   line-height: 1.55;
-  color: #e4e2f0;
+  color: var(--prose, #e4e2f0);
 }
 
 .deriv-step-text p + p {
@@ -927,7 +927,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--w, var(--lime)) 9%, var(--bg-2));
   border: 1px solid color-mix(in srgb, var(--w, var(--lime)) 32%, var(--border));
-  color: #e9e8f5;
+  color: var(--text);
   font-size: 13.5px;
   line-height: 1.35;
   text-align: left;
@@ -976,11 +976,11 @@
   margin-left: 28px;
   padding: 10px 13px;
   border-radius: 11px;
-  background: rgba(255, 255, 255, 0.038);
+  background: var(--surface);
   border-left: 2.5px solid color-mix(in srgb, var(--w, var(--lime)) 72%, transparent);
   font-size: 14px;
   line-height: 1.52;
-  color: #dddbf0;
+  color: var(--prose, #dddbf0);
 }
 
 .deriv-why-eyebrow {
@@ -1007,7 +1007,7 @@
   width: min(360px, calc(100vw - 24px));
   padding: 14px 16px 15px;
   border-radius: 16px;
-  background: #141226;
+  background: var(--pop-bg, #141226);
   border: 1px solid color-mix(in srgb, var(--w, var(--lime)) 44%, var(--border-strong));
   box-shadow:
     0 24px 60px -16px rgba(0, 0, 0, 0.88),
@@ -1046,7 +1046,7 @@
 }
 
 .deriv-popover-body {
-  color: #e4e2f0;
+  color: var(--prose, #e4e2f0);
 }
 
 .deriv-popover-body p {
@@ -1103,7 +1103,7 @@
   padding: 14px 16px 16px;
   border-radius: 14px;
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--surface);
 }
 
 .deriv-part-head {
@@ -1354,11 +1354,11 @@
 .recap-panel {
   padding: 14px 16px;
   border-radius: 13px;
-  background: rgba(255, 255, 255, 0.032);
+  background: var(--surface);
   border: 1px solid var(--border);
   font-size: 15px;
   line-height: 1.6;
-  color: #e4e2f0;
+  color: var(--prose, #e4e2f0);
 }
 
 .recap-panel p + p {

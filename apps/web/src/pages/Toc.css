@@ -1,5 +1,7 @@
 .toc {
-  padding: 28px 0 80px;
+  width: min(clamp(960px, 62vw, 1100px), 100% - 2 * clamp(10px, 3vw, 40px));
+  margin-inline: auto;
+  padding: clamp(18px, 3.2vw, 40px) 0 80px;
 }
 
 .crumbs {
@@ -17,95 +19,139 @@
   color: var(--text);
 }
 
-/* ───── nagłówek podręcznika ───── */
+/* ───── nagłówek podręcznika ─────
+   Stoi na tle (bez ramki): nazwa, jedno główne działanie i postęp. Reszta to widok nauczyciela. */
 
 .toc-hero {
-  position: relative;
   display: grid;
-  grid-template-columns: 180px 1fr auto;
-  gap: 32px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(20px, 4vw, 56px);
   align-items: center;
-  padding: 32px;
-  overflow: hidden;
-}
-.toc-hero > .element {
-  width: 180px;
-}
-.toc-hero-glow {
-  position: absolute;
-  inset: -40% -10% auto auto;
-  width: 60%;
-  height: 160%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--el) 9%, transparent), transparent);
-  pointer-events: none;
+  padding: clamp(6px, 2vw, 26px) clamp(4px, 1.4vw, 16px) clamp(10px, 2vw, 22px);
 }
 .toc-hero-main {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
 }
-.toc-hero h1 {
-  font-size: clamp(32px, 5vw, 68px);
-  letter-spacing: -0.04em;
+.toc-over {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--el);
 }
-.toc-sub {
-  font-weight: 500;
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--text);
-  opacity: 0.85;
+.toc-hero h1 {
+  font-size: clamp(34px, 4.6vw, 60px);
+  font-weight: 650;
+  letter-spacing: -0.026em;
+  line-height: 1.04;
 }
 .toc-desc {
   max-width: 62ch;
-  font-size: 14.5px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--muted);
 }
-.toc-stats {
-  position: relative;
+.toc-resume {
+  height: auto;
+  min-height: 56px;
+  max-width: 100%;
+  padding: 8px 22px 8px 24px;
+  gap: 16px;
+  white-space: normal;
+  text-align: left;
+}
+.toc-resume-text {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  min-width: 0;
+  line-height: 1.25;
+}
+.toc-resume-text span {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+.toc-resume-text strong {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 600;
 }
 .toc-stat {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
+  padding: 16px 22px 16px 16px;
+  border-radius: 24px;
+  border: 1px solid transparent;
+  background: var(--sheet-fill) padding-box, var(--sheet-rim) border-box;
+  box-shadow: var(--sheet-shadow);
 }
 .toc-stat > span {
   display: flex;
   flex-direction: column;
-  font-size: 13px;
-  max-width: 190px;
+  gap: 2px;
+  font-size: 13.5px;
 }
 .toc-stat strong {
-  font-size: 14.5px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
 }
-@media (max-width: 1060px) {
+@media (max-width: 760px) {
   .toc-hero {
-    grid-template-columns: 120px 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
-  .toc-hero > .element {
-    width: 120px;
-  }
-  .toc-stats {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    flex-wrap: wrap;
+  .toc-stat {
+    justify-self: start;
   }
 }
-@media (max-width: 620px) {
-  .toc-hero {
-    grid-template-columns: 1fr;
-    gap: 22px;
-    padding: 20px;
-  }
-  .toc-hero > .element {
-    display: none;
-  }
-  .toc-stats {
-    gap: 14px 22px;
-  }
+
+.toc-teacher {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px dashed var(--border-strong);
+  color: var(--muted);
+  font-size: 14px;
+}
+.toc-teacher strong {
+  color: var(--text);
+}
+.toc-teacher-toggle {
+  margin-left: auto;
+  gap: 9px;
+}
+.toc-switch {
+  position: relative;
+  width: 30px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--surface-3);
+  transition: background 0.2s;
+}
+.toc-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--sheet);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s var(--ease-out);
+}
+.toc-teacher-toggle[aria-pressed="true"] .toc-switch {
+  background: var(--el);
+}
+.toc-teacher-toggle[aria-pressed="true"] .toc-switch::after {
+  transform: translateX(12px);
 }
 
 .toc-notice {
@@ -162,15 +208,18 @@
   gap: 10px;
 }
 .chapter {
-  border-radius: var(--radius);
+  border-radius: 24px;
   border: 1px solid transparent;
-  background: var(--panel-bg);
+  background: var(--sheet-fill) padding-box, var(--sheet-rim) border-box;
+  box-shadow: var(--sheet-shadow);
   overflow: hidden;
-  transition: border-color 0.25s, background 0.25s;
-  box-shadow: var(--panel-shadow);
+  /* kotwica rozdziału z menu bocznego nie chowa się pod krawędzią okna */
+  scroll-margin-top: 16px;
 }
-.chapter.is-open {
-  border-color: var(--border-strong);
+@media (max-width: 1020px) {
+  .chapter {
+    scroll-margin-top: 70px;
+  }
 }
 .chapter-head {
   width: 100%;
@@ -182,17 +231,22 @@
   text-align: left;
 }
 .chapter-no {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: var(--surface-2);
+  color: var(--muted);
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 34px;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.3);
-  min-width: 2.2ch;
+  font-weight: 600;
+  font-size: 19px;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
 }
 .chapter.is-open .chapter-no {
-  color: color-mix(in srgb, var(--el) 85%, var(--text));
-  -webkit-text-stroke: 0;
+  background: color-mix(in srgb, var(--el) 13%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--el) 34%, transparent);
+  color: var(--el);
 }
 .chapter-title {
   display: flex;
@@ -203,7 +257,7 @@
 .chapter-title strong {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.25;
   overflow-wrap: break-word;
   hyphens: auto;
@@ -214,7 +268,7 @@
 .chapter-bar {
   height: 6px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-2);
   overflow: hidden;
 }
 .chapter-bar span {
@@ -239,8 +293,9 @@
     padding: 14px 14px 14px 16px;
   }
   .chapter-no {
-    font-size: 24px;
-    min-width: 1.9ch;
+    width: 40px;
+    height: 40px;
+    font-size: 17px;
   }
   .chapter-title strong {
     font-size: 16px;
@@ -265,9 +320,13 @@
   grid-template-columns: auto minmax(0, 1fr) auto auto auto;
   align-items: center;
   gap: 14px;
-  padding: 8px 10px;
+  padding: 9px 10px;
   border-radius: 14px;
   transition: background 0.2s;
+}
+/* widok ucznia: zaznaczenie, temat, strzałka */
+.toc:not([data-teacher]) .lesson-row {
+  grid-template-columns: auto minmax(0, 1fr) auto;
 }
 .lesson-row:hover {
   background: var(--surface-2);
@@ -281,7 +340,7 @@
   place-items: center;
   font-size: 13px;
   font-weight: 800;
-  color: #0b0b12;
+  color: var(--on-accent, #0b0b12);
   transition: background 0.2s, border-color 0.2s, transform 0.3s var(--ease-spring);
 }
 .lesson-check:hover {
@@ -309,17 +368,18 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.35;
 }
 .lesson-row.has-content .lesson-title {
-  font-weight: 600;
+  font-weight: 560;
 }
 .lesson-row.is-done .lesson-title {
   color: var(--muted);
 }
 .lesson-summary {
-  font-size: 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
   color: var(--dim);
   font-weight: 400;
 }
@@ -347,7 +407,7 @@
 .lesson-row:hover .lesson-go {
   background: var(--el);
   border-color: var(--el);
-  color: #0b0b12;
+  color: var(--on-accent, #0b0b12);
 }
 .lesson-row:hover .lesson-go {
   transform: translateX(3px);
@@ -386,7 +446,7 @@
   position: fixed;
   inset: 0;
   z-index: 150;
-  background: rgba(3, 3, 8, 0.5);
+  background: var(--scrim, rgba(3, 3, 8, 0.5));
   backdrop-filter: blur(3px);
   animation: fadeIn 0.2s;
 }
@@ -402,7 +462,7 @@
   flex-direction: column;
   gap: 16px;
   overflow-y: auto;
-  background: rgba(14, 13, 28, 0.96);
+  background: var(--pop-bg, rgba(14, 13, 28, 0.96));
   animation: slideIn 0.35s var(--ease-out);
 }
 @keyframes slideIn {

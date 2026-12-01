@@ -1,91 +1,357 @@
-.lesson-page {
-  padding-bottom: 60px;
+/* Strona lekcji w nowej powłoce: nagłówek na tle, części lekcji jako osobne arkusze, na końcu nawigacja.
+   Wszystko trzyma się jednej środkowej kolumny; szersze są tylko sceny interaktywne. */
+
+.lesson {
+  /* kolumna treści i szerokość wiersza tekstu */
+  --col: 760px;
+  --measure: 760px;
+  --sheet-pad: clamp(18px, 3.6vw, 48px);
+  width: min(clamp(960px, 62vw, 1100px), 100% - 2 * clamp(10px, 3vw, 40px));
+  margin-inline: auto;
+  padding: clamp(18px, 3.2vw, 40px) 0 88px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vw, 22px);
 }
+/* klasy IV–VI: większe pismo, krótszy wiersz, więcej powietrza */
+.lesson[data-wiek="mlodsi"] {
+  --measure: 660px;
+}
+
 .reading-progress {
   position: fixed;
-  top: 68px;
-  left: 0;
+  top: 0;
+  left: calc(var(--side-w) + 2 * var(--side-gap));
   right: 0;
   height: 3px;
   z-index: 49;
   background: var(--el);
   transform-origin: 0 50%;
+  transition: transform 0.3s var(--ease-out);
 }
-@media (max-width: 760px) {
-  .reading-progress {
-    top: 60px;
-  }
-}
-.lesson-grid {
-  display: grid;
-  grid-template-columns: 264px minmax(0, 1fr);
-  gap: 48px;
-  /* kolumna nawigacji ma wysokość całej lekcji – inaczej panel nie zostaje przy przewijaniu (sticky) */
-  padding-top: clamp(16px, 3vw, 28px);
+.lesson[data-view="calosc"] .reading-progress {
+  transition: none;
 }
 @media (max-width: 1020px) {
-  .lesson-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-  .lesson-side {
-    display: none;
+  .reading-progress {
+    left: 0;
+    top: 56px;
+    z-index: 51;
   }
 }
-.lesson-article {
-  /* tekst ma wygodną szerokość 760 px, a sceny interaktywne zajmują całą kolumnę */
-  max-width: 884px;
-  min-width: 0;
+
+/* wszystko poza arkuszami trzyma lewą krawędź kolumny treści */
+.lesson > :not(.sheet, .reading-progress) {
+  width: min(var(--col), 100% - 2 * var(--sheet-pad));
+  margin-inline: auto;
 }
-.lesson-article > :not(.prose),
-.lesson-article .prose > :not(.scene-widget) {
-  max-width: 760px;
-}
+
+/* ───── nagłówek lekcji ───── */
+
 .lesson-hero {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 18px 0 8px;
-  margin-bottom: 26px;
+  gap: 16px;
+  padding: clamp(6px, 2vw, 26px) 0 clamp(6px, 1.2vw, 14px);
 }
-.lesson-hero h1 {
-  font-size: clamp(30px, 5.4vw, 64px);
-  letter-spacing: -0.04em;
-  line-height: 1.02;
+.lesson-over {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
 }
-.lesson-symbol {
-  display: inline-grid;
-  place-items: center;
-  height: 26px;
-  padding: 0 9px;
-  border-radius: 8px;
-  background: var(--el);
-  color: #0b0b12;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 13px;
-}
-.lesson-goals {
-  padding: clamp(14px, 3vw, 18px) clamp(16px, 3.5vw, 22px);
-  border-radius: var(--radius);
-  border: 1px solid transparent;
-  background: var(--panel-bg);
-  box-shadow: var(--panel-shadow);
-}
-.lesson-goals ul {
-  margin: 8px 0 0;
-  padding-left: 20px;
-}
-.lesson-goals li::marker {
+.lesson-over a {
   color: var(--el);
 }
-.lesson-footer {
-  margin-top: 64px;
-  padding-top: 32px;
-  border-top: 1px solid var(--border);
+.lesson-over a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lesson-hero h1 {
+  font-size: clamp(30px, 4vw, 50px);
+  font-weight: 650;
+  letter-spacing: -0.024em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.lesson-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.lesson-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.lesson-view {
+  margin-left: auto;
+}
+.lesson-view button {
+  height: 32px;
+}
+.lesson-goals {
+  padding: clamp(14px, 2.4vw, 20px) clamp(16px, 2.8vw, 24px);
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--el) 20%, transparent);
+  background: color-mix(in srgb, var(--el) 7%, transparent);
+}
+.lesson-goals-label {
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--el);
+}
+.lesson-goals ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  color: var(--prose);
+  font-size: 16.5px;
+  line-height: 1.5;
+}
+.lesson-goals li {
+  position: relative;
+  padding-left: 28px;
+}
+.lesson-goals li::before {
+  /* znaczek „do zdobycia” */
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.32em;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--el) 70%, transparent);
+}
+
+/* część po części: nad arkuszem zostaje tylko wąski pasek z tytułem lekcji */
+.lesson-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.lesson-strip-title {
+  min-width: 0;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lesson-strip-title:hover {
+  color: var(--text);
+}
+.lesson-strip-all {
+  flex: none;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+}
+.lesson-strip-all:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* ───── arkusz ───── */
+
+.sheet {
+  border-radius: clamp(20px, 2.6vw, 30px);
+  border: 1px solid transparent;
+  background: var(--sheet-fill) padding-box, var(--sheet-rim) border-box;
+  box-shadow: var(--sheet-shadow);
+  padding: var(--sheet-pad);
+  min-width: 0;
+  /* kotwica części nie chowa się pod górną krawędzią okna (ani pod paskiem na telefonie) */
+  scroll-margin-top: 20px;
+}
+@media (max-width: 1020px) {
+  .sheet {
+    scroll-margin-top: 72px;
+  }
+}
+.sheet > * {
+  max-width: var(--col);
+  margin-inline: auto;
+}
+/* scena interaktywna zajmuje całą szerokość arkusza, reszta treści zostaje w kolumnie */
+.sheet > .prose:has(> .scene-widget) {
+  max-width: none;
+}
+.sheet > .prose:has(> .scene-widget) > :not(.scene-widget) {
+  max-width: var(--col);
+  margin-inline: auto;
+}
+/* tekst ma krótszy wiersz niż widżety, ale tę samą lewą krawędź */
+.sheet .prose > :not(.widget, .table-wrap, .code-block, .katex-display) {
+  padding-right: max(0px, min(100%, var(--col)) - var(--measure));
+}
+
+.part-head {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 18px);
+  margin-bottom: clamp(16px, 2vw, 24px);
+}
+.part-no {
+  flex: none;
+  width: clamp(40px, 4.4vw, 50px);
+  height: clamp(40px, 4.4vw, 50px);
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--el) 13%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--el) 34%, transparent);
+  color: var(--el);
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 600;
+}
+.part-title {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 4px;
+}
+.part-title h2 {
+  font-size: clamp(22px, 2.5vw, 31px);
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.part-title h2 p {
+  display: inline;
+}
+.part-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.beads {
+  display: inline-flex;
+  gap: 5px;
+}
+.beads i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--surface-3);
+}
+.beads i.is-past {
+  background: color-mix(in srgb, var(--el) 55%, transparent);
+}
+.beads i.is-current {
+  width: 20px;
+  border-radius: 99px;
+  background: var(--el);
+}
+
+.part-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: clamp(24px, 3.4vw, 44px);
+  padding-top: clamp(16px, 2.2vw, 24px);
+  border-top: 1px solid var(--border);
+}
+.part-next {
+  height: auto;
+  min-height: 56px;
+  max-width: min(100%, 460px);
+  padding: 8px 22px 8px 24px;
+  gap: 16px;
+  white-space: normal;
+  text-align: left;
+}
+.part-next-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+.part-next-text span {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+.part-next-text strong {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 600;
+}
+.part-next .arrow {
+  font-size: 20px;
+}
+
+/* ───── typografia treści w powłoce ───── */
+
+.lesson .prose {
+  color: var(--prose);
+  font-size: clamp(16.5px, 1.25vw, 18px);
+  line-height: 1.72;
+}
+.lesson[data-wiek="mlodsi"] .prose {
+  font-family: var(--font-display);
+  font-weight: 350;
+  font-size: clamp(17.5px, 1.36vw, 19.5px);
+  line-height: 1.78;
+  letter-spacing: 0.002em;
+}
+.lesson[data-wiek="mlodsi"] .prose > * + * {
+  margin-top: 1.2em;
+}
+.lesson[data-wiek="mlodsi"] .prose strong {
+  font-weight: 600;
+}
+.lesson .prose h3 {
+  font-size: clamp(18.5px, 1.7vw, 22px);
+  margin-top: 1.9em;
+}
+.lesson .prose > :first-child {
+  margin-top: 0;
+}
+.lesson .widget {
+  margin: 1.8em 0;
+}
+.lesson .widget-label {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+}
+
+/* ───── stopka lekcji ───── */
+
+.lesson-footer {
+  margin-top: clamp(12px, 2vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
   align-items: flex-start;
 }
 .lesson-nav {
@@ -99,28 +365,28 @@
   flex-direction: column;
   gap: 6px;
   padding: 18px 20px;
-  border-radius: var(--radius);
+  border-radius: 20px;
   border: 1px solid transparent;
-  background: var(--panel-bg);
+  background: var(--sheet-fill) padding-box, var(--sheet-rim) border-box;
+  box-shadow: var(--sheet-shadow);
   font-size: 13px;
-  transition: border-color 0.2s, transform 0.3s var(--ease-spring);
-  box-shadow: var(--panel-shadow);
+  transition: box-shadow 0.2s;
 }
 .lesson-nav-card strong {
-  font-size: 15px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
 }
 .lesson-nav-card:hover {
-  border-color: color-mix(in srgb, var(--el) 50%, transparent);
-  transform: translateY(-2px);
+  box-shadow: var(--sheet-shadow), 0 0 0 1.5px color-mix(in srgb, var(--el) 50%, transparent);
 }
 .lesson-nav-card.is-upcoming {
   opacity: 0.58;
-  border-style: dashed;
   cursor: default;
 }
 .lesson-nav-card.is-upcoming:hover {
-  border-color: var(--border);
-  transform: none;
+  box-shadow: var(--sheet-shadow);
 }
 .lesson-nav-card.next {
   grid-column: 2;
@@ -134,26 +400,42 @@
     grid-column: auto;
     text-align: left;
   }
+  .part-nav {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .part-nav > span:empty {
+    display: none;
+  }
+  .part-next {
+    max-width: none;
+    justify-content: space-between;
+  }
+  .lesson-view {
+    margin-left: 0;
+  }
 }
-.lesson-side-inner {
-  position: sticky;
-  top: 92px;
-  max-height: calc(100vh - 108px);
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  padding: 4px 4px 24px 0;
+.lesson-about {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
 }
-.side-box {
-  padding: 18px;
-  border-radius: var(--radius);
-  border: 1px solid transparent;
-  background: var(--panel-bg);
+.lesson-about summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  font-weight: 600;
+  border-radius: inherit;
+}
+.lesson-about summary:hover {
+  color: var(--text);
+}
+.lesson-about-body {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  box-shadow: var(--panel-shadow);
+  gap: 14px;
+  padding: 4px 16px 16px;
 }
 .side-reqs {
   list-style: none;
@@ -172,265 +454,4 @@
 }
 .side-reqs .code-chip {
   flex: none;
-}
-
-/* ───── nawigacja lekcji (po lewej; na telefonie w szufladzie) ───── */
-
-.lnav {
-  display: flex;
-  flex-direction: column;
-  font-size: 14px;
-  line-height: 1.4;
-}
-.lnav-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  align-self: flex-start;
-  padding: 7px 12px 7px 8px;
-  border-radius: 10px;
-  color: var(--text);
-  font-weight: 600;
-  transition: background 0.2s;
-}
-.lnav-back:hover {
-  background: var(--surface-2);
-}
-.lnav-book {
-  margin: 2px 0 0 8px;
-  font-size: 12.5px;
-  color: var(--dim);
-}
-.lnav-chapter {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 20px 0 8px;
-  padding: 16px 8px 0;
-  border-top: 1px solid var(--border);
-}
-.lnav-chapter strong {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 15px;
-  line-height: 1.3;
-}
-.lnav-chapter-no {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
-.lnav-lessons {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-.lnav-lesson {
-  display: grid;
-  grid-template-columns: 22px minmax(0, 1fr);
-  gap: 8px;
-  align-items: baseline;
-  padding: 7px 8px;
-  border-radius: 10px;
-  color: var(--muted);
-  transition: background 0.15s, color 0.15s;
-}
-a.lnav-lesson:hover {
-  background: var(--surface);
-  color: var(--text);
-}
-.lnav-lesson.is-upcoming {
-  opacity: 0.5;
-  cursor: default;
-}
-.lnav-no {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--dim);
-  text-align: right;
-}
-.lnav-no.is-done {
-  color: var(--el);
-}
-.is-current > .lnav-lesson {
-  background: var(--surface-2);
-  color: var(--text);
-  font-weight: 600;
-  box-shadow: inset 2px 0 0 var(--el);
-}
-.is-current > .lnav-lesson .lnav-no {
-  color: var(--text);
-}
-.lnav-headings {
-  list-style: none;
-  margin: 4px 0 8px 30px;
-  padding: 0 0 0 10px;
-  border-left: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  font-size: 13.5px;
-}
-.lnav-headings a {
-  display: block;
-  padding: 4px 8px;
-  border-radius: 8px;
-  color: var(--muted);
-  transition: color 0.15s, background 0.15s;
-}
-.lnav-headings a:hover {
-  color: var(--text);
-  background: var(--surface);
-}
-.lnav-headings a.is-active {
-  color: var(--text);
-  font-weight: 600;
-  background: var(--surface);
-}
-.lnav-others {
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-}
-.lnav-others summary {
-  cursor: pointer;
-  padding: 6px 8px;
-  color: var(--muted);
-  font-weight: 600;
-  font-size: 13.5px;
-}
-.lnav-others summary:hover {
-  color: var(--text);
-}
-.lnav-others ol {
-  list-style: none;
-  margin: 4px 0 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-.lnav-others a {
-  display: block;
-  padding: 6px 8px;
-  border-radius: 8px;
-  color: var(--muted);
-  font-size: 13.5px;
-}
-.lnav-others a:hover {
-  background: var(--surface);
-  color: var(--text);
-}
-.lnav-others .lnav-chapter-no {
-  margin-right: 4px;
-}
-
-/* pasek na telefonie i tablecie: gdzie jestem + otwarcie spisu */
-.lesson-bar {
-  display: none;
-}
-@media (max-width: 1020px) {
-  .lesson-bar {
-    display: block;
-    position: sticky;
-    top: 68px;
-    z-index: 40;
-    background: rgba(8, 8, 14, 0.9);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-  }
-}
-@media (max-width: 760px) {
-  .lesson-bar {
-    top: 60px;
-  }
-}
-.lesson-bar-btn {
-  width: min(var(--page-w), 100% - 2 * var(--gutter));
-  margin-inline: auto;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  padding: 6px 0;
-  text-align: left;
-  color: var(--text);
-}
-.lesson-bar-btn svg {
-  flex: none;
-  color: var(--muted);
-}
-.lesson-bar-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.25;
-}
-.lesson-bar-where {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
-.lesson-bar-now {
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* szuflada ze spisem (telefon, tablet) */
-.lnav-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 150;
-  background: rgba(3, 3, 8, 0.55);
-}
-.lnav-sheet {
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  width: min(380px, 88vw);
-  padding: calc(20px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  background: #101019;
-  border-right: 1px solid var(--border);
-}
-.lnav-close {
-  position: absolute;
-  top: calc(14px + env(safe-area-inset-top));
-  right: 14px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--surface-2);
-  color: var(--text);
-}
-.lnav-sheet .lnav-back {
-  margin-right: 48px;
-}
-
-/* kotwice części lekcji nie chowają się pod paskami (html ma już scroll-padding-top: 96px na górny pasek) */
-@media (max-width: 1020px) {
-  .lesson-page .prose :is(h2, h3) {
-    scroll-margin-top: 40px;
-  }
-}
-
-/* podstawa programowa i słowa kluczowe – na końcu lekcji */
-.lesson-meta {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: 12px;
 }

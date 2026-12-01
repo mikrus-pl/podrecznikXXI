@@ -1,0 +1,729 @@
+/* ─────────────────────────────────────────────────────────────
+   Powłoka nauki (spis tematów, lekcja) – koncept „lekki układ”
+   · dwa motywy: noc (spokojniejsza niż „Kosmos wiedzy”) i dzień (ciepły papier)
+   · pływające menu boczne zamiast górnego paska i drzewka jak w dokumentacji
+   · treść leży na arkuszach; tło widać tylko wokół nich
+   Tokeny działają wyłącznie pod <html data-shell="app">, reszta portalu zostaje bez zmian.
+   ───────────────────────────────────────────────────────────── */
+
+/* ───── noc ───── */
+html[data-shell="app"],
+html[data-shell="app"] .scene-stage {
+  --bg: #0c0e14;
+  --bg-2: #11131b;
+  --sheet: #151821;
+  --sheet-2: #1b1f2b;
+  --pop-bg: #1d212e;
+  --surface: rgba(255, 255, 255, 0.042);
+  --surface-2: rgba(255, 255, 255, 0.072);
+  --surface-3: rgba(255, 255, 255, 0.12);
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  /* tekst nie jest biały, tło nie jest czarne: kontrast ok. 13:1 zamiast 18:1 */
+  --text: #e9eaf1;
+  --prose: #d2d5e0;
+  --muted: #a5a9bb;
+  --dim: #8a8ea3;
+
+  --lime: #c5ee5a;
+  --violet: #9d8cf5;
+  --pink: #ec7aa2;
+  --cyan: #6fcde6;
+  --sun: #ecc35a;
+  --mint: #5fd3a3;
+  --danger: #ef6b7d;
+  /* wypełnienie akcentem (główny przycisk) i tekst na nim – takie same w obu motywach */
+  --accent-fill: #c8f257;
+  --on-accent-fill: #1a2407;
+  /* tekst na wypełnieniu kolorem akcentu / przedmiotu / statusu oraz na wypełnieniu kolorem tekstu */
+  --on-accent: #10150a;
+  --on-text: #10121a;
+  /* kolor przedmiotu: w nocy rozjaśniony, w dzień przyciemniony do czytelnego atramentu */
+  --el: color-mix(in oklab, var(--subject, #c6ff3d) 80%, #d4d2e2);
+  --w: var(--el);
+}
+html[data-shell="app"] {
+  --backdrop: radial-gradient(1200px 760px at 8% -12%, #171b2c 0%, transparent 62%), radial-gradient(900px 640px at 104% 108%, #14182a 0%, transparent 58%), #0c0e14;
+  --sheet-fill: linear-gradient(180deg, #171a24 0%, #141720 100%);
+  --sheet-rim: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.055) 38%, rgba(255, 255, 255, 0.04));
+  --sheet-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 28px 60px -38px rgba(0, 0, 0, 0.9);
+  /* widżet w arkuszu: spokojna karta bez własnego cienia */
+  --panel-fill: linear-gradient(180deg, #1c202c 0%, #1a1e29 100%);
+  --panel-rim: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.055));
+  --panel-bloom: linear-gradient(transparent, transparent);
+  --panel-bg: var(--panel-bloom) padding-box, var(--panel-fill) padding-box, var(--panel-rim) border-box;
+  --panel-shadow: none;
+  --panel-lift: 0 14px 28px -20px rgba(0, 0, 0, 0.8);
+  --scrim: rgba(6, 8, 14, 0.58);
+  --code-bg: #11131b;
+  --embed-bg: rgba(9, 12, 20, 0.32);
+
+  --font-brand: "Unbounded", "Arial Black", system-ui, sans-serif;
+  /* nagłówki i interfejs: Lexend – krój projektowany pod płynność czytania, łagodniejszy niż Unbounded */
+  --font-display: "Lexend Variable", "Inter Variable", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+/* ───── dzień ───── */
+html[data-shell="app"][data-theme="light"] {
+  --bg: #f0ede5;
+  --bg-2: #f6f3ec;
+  --sheet: #fffdf9;
+  --sheet-2: #f7f4ed;
+  --pop-bg: #fffdf9;
+  --surface: rgba(38, 40, 66, 0.04);
+  --surface-2: rgba(38, 40, 66, 0.07);
+  --surface-3: rgba(38, 40, 66, 0.12);
+  --border: rgba(38, 40, 66, 0.12);
+  --border-strong: rgba(38, 40, 66, 0.3);
+  --text: #1d2032;
+  --prose: #2b2f45;
+  --muted: #545970;
+  --dim: #666b82;
+
+  --lime: #47690a;
+  --violet: #5d4bc4;
+  --pink: #b83a6b;
+  --cyan: #0e7a96;
+  --sun: #99650a;
+  --mint: #1b8559;
+  --danger: #c43d52;
+  --on-accent: #ffffff;
+  --on-text: #fffdf9;
+  --el: color-mix(in oklab, var(--subject, #c6ff3d) 46%, #1d2032);
+
+  --backdrop: radial-gradient(1200px 760px at 6% -14%, #fbf9f4 0%, transparent 62%), radial-gradient(900px 640px at 104% 108%, #e8e6ef 0%, transparent 58%), #f0ede5;
+  --sheet-fill: linear-gradient(180deg, #fffefb 0%, #fffcf7 100%);
+  --sheet-rim: linear-gradient(180deg, rgba(38, 40, 66, 0.07), rgba(38, 40, 66, 0.12));
+  --sheet-shadow: 0 1px 2px rgba(38, 40, 66, 0.05), 0 22px 44px -30px rgba(38, 40, 66, 0.3);
+  --panel-fill: linear-gradient(180deg, #f8f5ee 0%, #f5f2ea 100%);
+  --panel-rim: linear-gradient(180deg, rgba(38, 40, 66, 0.09), rgba(38, 40, 66, 0.13));
+  --panel-lift: 0 12px 24px -18px rgba(38, 40, 66, 0.35);
+  --scrim: rgba(30, 32, 50, 0.32);
+  --code-bg: #f3f0e8;
+  --embed-bg: rgba(255, 255, 255, 0.62);
+  color-scheme: light;
+}
+
+html[data-shell="app"] body {
+  background: var(--bg);
+}
+html[data-shell="app"] .cosmos {
+  background: var(--backdrop);
+}
+/* gwiazdy zostają tylko w nocy i tylko jako cichy akcent wokół arkuszy */
+html[data-shell="app"] .cosmos canvas {
+  opacity: 0.34;
+}
+html[data-shell="app"][data-theme="light"] .cosmos canvas {
+  display: none;
+}
+html[data-shell="app"] :is(h1, h2, h3, h4) {
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.16;
+}
+html[data-shell="app"] .logo {
+  font-family: var(--font-brand);
+}
+html[data-shell="app"] ::selection {
+  background: color-mix(in srgb, var(--accent-fill) 78%, transparent);
+  color: var(--on-accent-fill);
+}
+html[data-shell="app"] .btn-primary {
+  --btn-bg: var(--accent-fill);
+  --btn-fg: var(--on-accent-fill);
+}
+html[data-shell="app"][data-theme="light"] .btn-primary {
+  border-color: color-mix(in srgb, var(--accent-fill) 62%, #4d6212);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 8px 16px -12px rgba(60, 84, 8, 0.6);
+}
+html[data-shell="app"] .segmented button[aria-pressed="true"] {
+  color: var(--on-text);
+}
+html[data-shell="app"] .tip[data-tip]:hover::after,
+html[data-shell="app"] .tip[data-tip]:focus-visible::after {
+  background: var(--pop-bg);
+}
+html[data-shell="app"][data-theme="light"] select.input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23545970' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+}
+html[data-shell="app"] select.input option {
+  background: var(--pop-bg);
+}
+
+/* ───── rama ───── */
+
+.app {
+  --side-w: 304px;
+  --side-gap: 12px;
+  min-height: 100vh;
+}
+.app-main {
+  min-height: 100vh;
+  padding-left: calc(var(--side-w) + 2 * var(--side-gap));
+  transition: padding-left 0.3s var(--ease-out);
+}
+
+.side {
+  position: fixed;
+  top: var(--side-gap);
+  bottom: var(--side-gap);
+  left: var(--side-gap);
+  z-index: 60;
+  width: var(--side-w);
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px;
+  border: 1px solid transparent;
+  background: var(--sheet-fill) padding-box, var(--sheet-rim) border-box;
+  box-shadow: var(--sheet-shadow);
+  transition: width 0.3s var(--ease-out);
+}
+.side-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 64px;
+  padding: 14px 12px 8px 16px;
+}
+.side .logo {
+  font-size: 15.5px;
+  min-width: 0;
+}
+.side-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: var(--dim);
+  transition: background 0.15s, color 0.15s;
+}
+.side-icon:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.side-close {
+  display: none;
+}
+.side-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 6px 12px 18px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-3) transparent;
+}
+.side-foot {
+  flex: none;
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--border);
+}
+.side-tool {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 14.5px;
+  font-weight: 550;
+  text-align: left;
+  transition: background 0.15s, color 0.15s;
+}
+.side-tool svg {
+  flex: none;
+}
+.side-tool:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.side-kbd {
+  margin-left: auto;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.theme-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 8px;
+  padding: 3px;
+  border-radius: 13px;
+  background: var(--surface-2);
+}
+.theme-switch button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: color 0.15s, background 0.2s;
+}
+.theme-switch button:hover {
+  color: var(--text);
+}
+.theme-switch button[aria-pressed="true"] {
+  background: var(--sheet);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), 0 0 0 1px var(--border);
+}
+
+.side-tip {
+  position: fixed;
+  z-index: 70;
+  transform: translateY(-50%);
+  max-width: 260px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--on-text);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.3;
+  pointer-events: none;
+  animation: pop-in 0.12s var(--ease-out);
+}
+
+/* ───── karta podręcznika ───── */
+
+.book-card {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--el) 18%, transparent);
+  background: color-mix(in srgb, var(--el) 8%, var(--surface));
+  transition: border-color 0.2s, background 0.2s;
+}
+a.book-card:hover {
+  border-color: color-mix(in srgb, var(--el) 42%, transparent);
+  background: color-mix(in srgb, var(--el) 12%, var(--surface));
+}
+.book-tile {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--el);
+  color: var(--on-accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15.5px;
+  letter-spacing: -0.01em;
+}
+.book-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+.book-text strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15.5px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.book-text span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.book-go {
+  font-size: 20px;
+  line-height: 1;
+  color: var(--dim);
+  transition: transform 0.2s var(--ease-out), color 0.2s;
+}
+a.book-card:hover .book-go {
+  color: var(--text);
+  transform: translateX(2px);
+}
+.book-progress {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.book-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.book-bar span {
+  display: block;
+  height: 100%;
+  min-width: 6px;
+  border-radius: inherit;
+  background: var(--el);
+  transition: width 0.5s var(--ease-out);
+}
+
+/* ───── części menu wspólne dla lekcji i spisu ───── */
+
+.side-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.side-kicker {
+  padding: 0 6px;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.side-title {
+  padding: 0 6px;
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--text);
+}
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 14.5px;
+  font-weight: 550;
+  transition: background 0.15s, color 0.15s;
+}
+.side-link:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.side-link svg {
+  flex: none;
+}
+
+/* przełącznik tematu: ‹ temat 1 z 9 › */
+.side-pager {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 34px;
+  align-items: center;
+  padding: 3px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+}
+.side-pager b {
+  color: var(--text);
+  font-weight: 650;
+}
+.side-pager :is(a, span.side-pager-off) {
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text);
+  transition: background 0.15s;
+}
+.side-pager a:hover {
+  background: var(--sheet);
+  box-shadow: 0 0 0 1px var(--border);
+}
+.side-pager .side-pager-off {
+  color: var(--dim);
+  opacity: 0.4;
+}
+
+/* ścieżka: części lekcji albo rozdziały – kółka połączone linią */
+.path {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.path li {
+  position: relative;
+}
+.path li + li::before {
+  /* odcinek linii od poprzedniego kółka do tego */
+  content: "";
+  position: absolute;
+  left: 20.5px;
+  top: -13px;
+  width: 2px;
+  height: 26px;
+  border-radius: 2px;
+  background: var(--surface-3);
+}
+.path li:is(.is-past, .is-current) + li::before,
+.path li.is-past::before,
+.path li.is-current::before {
+  background: color-mix(in srgb, var(--el) 62%, transparent);
+}
+.path li.is-past + li:not(.is-past, .is-current)::before,
+.path li.is-current + li::before {
+  background: var(--surface-3);
+}
+.path-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 6px 10px 6px 8px;
+  border-radius: 13px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.3;
+  text-align: left;
+  width: 100%;
+  transition: background 0.15s, color 0.15s;
+}
+:is(a, button).path-item:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+.path-node {
+  position: relative;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 1.5px var(--border-strong);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.is-past > .path-item .path-node {
+  background: color-mix(in srgb, var(--el) 24%, var(--sheet));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--el) 60%, transparent);
+  color: var(--text);
+}
+.is-current > .path-item {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 620;
+}
+.is-current > .path-item .path-node {
+  background: var(--el);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--el) 20%, transparent);
+  color: var(--on-accent);
+}
+.path-label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.path-item.is-upcoming {
+  opacity: 0.55;
+}
+.path-meta {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dim);
+}
+
+/* ───── menu zwinięte do listwy (tylko na dużym ekranie) ───── */
+@media (min-width: 1021px) {
+  .app[data-side="rail"] {
+    --side-w: 72px;
+  }
+  .app[data-side="rail"] .side-head {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 16px 0 4px;
+  }
+  .app[data-side="rail"] :is(.logo-word, .side-tool span, .side-kbd, .theme-switch span, .book-text, .book-go, .book-progress, .path-label, .side-kicker, .side-title, .side-link span, .side-pager) {
+    display: none;
+  }
+  .app[data-side="rail"] .side-body {
+    align-items: center;
+    padding-inline: 0;
+    scrollbar-width: none;
+  }
+  .app[data-side="rail"] .side-section {
+    align-items: center;
+  }
+  .app[data-side="rail"] .book-card {
+    display: block;
+    padding: 5px;
+    border-radius: 18px;
+  }
+  .app[data-side="rail"] .path-item {
+    grid-template-columns: 26px;
+    width: 44px;
+    padding: 6px 9px;
+    justify-content: center;
+  }
+  .app[data-side="rail"] .path li + li::before {
+    left: 21px;
+  }
+  .app[data-side="rail"] .side-link {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .app[data-side="rail"] .side-foot {
+    justify-items: center;
+    padding-inline: 0;
+  }
+  .app[data-side="rail"] .side-tool {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .app[data-side="rail"] .theme-switch {
+    grid-template-columns: 1fr;
+    width: 44px;
+  }
+}
+
+/* ───── telefon i tablet: pasek u góry, menu w szufladzie ───── */
+.app-bar {
+  display: none;
+}
+@media (max-width: 1020px) {
+  .app {
+    --side-w: 0px;
+    --side-gap: 0px;
+  }
+  .app-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 56px;
+    padding: 0 6px;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  }
+  .app-bar-btn {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: var(--muted);
+  }
+  .app-bar-btn:active {
+    background: var(--surface-2);
+  }
+  .app-bar-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+  .app-bar-where {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .app-bar-now {
+    font-size: 14.5px;
+    font-weight: 620;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .side {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 160;
+    width: min(344px, 88vw);
+    border-radius: 0 26px 26px 0;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    transform: translateX(-104%);
+    visibility: hidden;
+    transition: transform 0.3s var(--ease-out), visibility 0s 0.3s;
+  }
+  .app[data-drawer="open"] .side {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .side-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: var(--scrim);
+    animation: scrim-in 0.2s;
+  }
+  .side-toggle,
+  .side-tip,
+  .side-kbd {
+    display: none;
+  }
+  .side-close {
+    display: grid;
+  }
+}
+@keyframes scrim-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* dymki i okna w dziennym motywie: lekki cień zamiast czarnej plamy */
+html[data-shell="app"][data-theme="light"] :is(.deriv-popover, .term-popover, .search-panel, .drawer) {
+  box-shadow: 0 1px 2px rgba(38, 40, 66, 0.08), 0 24px 48px -20px rgba(38, 40, 66, 0.38);
+}

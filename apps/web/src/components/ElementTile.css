@@ -54,7 +54,7 @@ button.element:hover {
 }
 .el-badges .mini.new {
   background: var(--lime);
-  color: #0b0b12;
+  color: var(--on-accent-fill, #0b0b12);
 }
 .el-symbol {
   grid-row: 2;
