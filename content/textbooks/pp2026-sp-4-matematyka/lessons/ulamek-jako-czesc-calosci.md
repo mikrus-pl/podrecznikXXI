@@ -44,20 +44,16 @@ controls:
 steps:
   - title: Całość
     text: 'Cała, niepokrojona pizza – to **całość**. Zapisujemy ją jako 1.'
-    focus: calosc
-    state: { d: 1, n: 0 }
+    state: { d: 1, n: 0, ulamek: false }
   - title: Mianownik
     text: 'Kroimy pizzę na **4 równe** kawałki. Liczba kawałków, czyli 4, trafia **pod kreskę** – to **mianownik**.'
-    focus: calosc
-    state: { d: 4, n: 0 }
+    state: { d: 4, n: 0, akcent: mianownik }
   - title: Licznik
     text: 'Ola bierze **1** kawałek. Liczba wziętych kawałków trafia **nad kreskę** – to **licznik**: $\frac{1}{4}$.'
-    focus: wziete
-    state: { d: 4, n: 1 }
+    state: { d: 4, n: 1, akcent: licznik }
   - title: Trzy czwarte
     text: 'Trzy kawałki z czterech to $\frac{3}{4}$ – trzy czwarte pizzy. Został jeden kawałek, czyli $\frac{1}{4}$.'
-    focus: wziete
-    state: { d: 4, n: 3 }
+    state: { d: 4, n: 3, akcent: licznik }
   - title: Cała pizza
     text: 'Wszystkie 4 kawałki to $\frac{4}{4}$ – cała pizza. Gdy licznik jest równy mianownikowi, ułamek to **1**.'
     state: { d: 4, n: 4 }

@@ -6,6 +6,13 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.6.2] – 2026-12-01
+
+### Poprawiono
+- „Ułamek – część całości”, scena z pizzą: w każdym kroku przewodnika widać całą pizzę, wzięte kawałki i zapis ułamka. Wcześniej w krokach 2–4 kamera podlatywała do brzegu deski albo do miejsca, w którym wzięty kawałek był przed obrotem pizzy – pizza była ucięta, wziętego kawałka nie było w kadrze, a reszta modelu przygasała. Kroki nie przestawiają już kamery (bez `focus`), a liczbę, o której mówi krok, wyróżnia `akcent` (licznik albo mianownik).
+- Ta sama scena, krok „Całość”: bez zapisu ułamka – pokazywał „0/1, zero całych” obok zdania „zapisujemy ją jako 1”.
+- Ta sama scena: zapis ułamka stoi nad tylnym brzegiem deski i odsuwa się, gdy kawałki wychodzą do tyłu, więc nie zachodzi na pizzę (na telefonie zachodził); w trybie „Odkrywaj” znacznik pozostałych kawałków nie zasłania podpisu słownego.
+
 ## [0.6.1] – 2026-11-30
 
 ### Zmieniono
