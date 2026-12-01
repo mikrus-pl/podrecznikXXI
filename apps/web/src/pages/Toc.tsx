@@ -14,9 +14,10 @@ import {
 import { AppFrame, BookCard } from "../components/shell/AppFrame";
 import { KnowledgeMap } from "../components/KnowledgeMap";
 import { ProgressRing } from "../components/ProgressRing";
-import { ApiError, useToc } from "../lib/api";
+import { ApiError, useProjectMap, useToc } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
 import { LESSON_STATUS } from "../lib/labels";
+import { LEVEL_SHORT, levelsOf } from "../lib/library";
 import { useLastLesson, useProgress } from "../lib/progress";
 import "./Toc.css";
 
@@ -118,6 +119,7 @@ export function TocPage() {
   const toc = useToc({ versionId, school, grade, subjectId, level, variant });
   const { isDone, toggle } = useProgress();
   const lastLesson = useLastLesson();
+  const projectMap = useProjectMap();
   const [view, setView] = useState<"lista" | "mapa">("lista");
   const [filter, setFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState<LessonStatus | "all">("all");
@@ -231,6 +233,7 @@ export function TocPage() {
   };
 
   const allOpen = open.size >= tb.chapters.length;
+  const levels = levelsOf(projectMap.data, { versionId: tb.versionId, school: tb.school, grade: tb.grade, subjectId: tb.subjectId });
   const sub = [school && grade ? gradeLabel(school, grade) : "", levelLabel(level)].filter(Boolean).join(" · ");
   const resume = lastLesson && lastLesson.textbookId === tb.id ? lastLesson : null;
   const firstLesson = lessons.find((l) => l.hasContent);
@@ -242,13 +245,13 @@ export function TocPage() {
 
   const side = (
     <>
-      <BookCard symbol={subject?.symbol ?? "?"} name={tb.title} sub={sub} done={doneLessons} total={totalLessons} to="" current />
+      <BookCard symbol={subject?.symbol ?? "?"} name={subject?.name ?? tb.title} sub={sub} done={doneLessons} total={totalLessons} to="" current />
       <div className="side-section">
         <p className="side-kicker">Rozdziały</p>
         <ol className="path">
           {tb.chapters.map((c, i) => {
             const chDone = c.lessons.filter((l) => isDone(tb.id, l.id)).length;
-            const state = chDone === c.lessons.length && chDone > 0 ? "is-past" : chDone > 0 ? "is-current" : undefined;
+            const state = chDone === c.lessons.length && chDone > 0 ? "is-past" : chDone > 0 ? "is-started" : undefined;
             return (
               <li key={c.id} className={state}>
                 <button className="path-item" onClick={() => openChapter(c.id)} data-tip={`${i + 1}. ${c.title}`}>
@@ -271,7 +274,7 @@ export function TocPage() {
   );
 
   return (
-    <AppFrame color={color} side={side} bar={{ where: sub, now: tb.title }}>
+    <AppFrame color={color} side={side} bar={{ where: sub, now: tb.title }} library={`/podreczniki/${tb.school}/${tb.grade}`}>
     <div className="toc" data-teacher={teacher || undefined}>
 
       <header className="toc-hero">
@@ -279,7 +282,28 @@ export function TocPage() {
           <p className="toc-over">
             {sub} · {school === "sp" ? "szkoła podstawowa" : "liceum ogólnokształcące"}
           </p>
-          <h1>{tb.title}</h1>
+          <h1>{subject?.name ?? tb.title}</h1>
+          {levels.length > 1 && (
+            // liceum: ten sam przedmiot w dwóch zakresach – przełącznik prowadzi do drugiego podręcznika
+            <div className="toc-levels">
+              <div className="segmented" role="group" aria-label="Zakres">
+                {levels.map((l) =>
+                  l.textbook ? (
+                    <Link key={l.level} to={l.textbook.href} aria-current={l.level === level ? "page" : undefined}>
+                      {LEVEL_SHORT[l.level]}
+                    </Link>
+                  ) : (
+                    <span key={l.level} className="is-off" title="W przygotowaniu">
+                      {LEVEL_SHORT[l.level]} · wkrótce
+                    </span>
+                  ),
+                )}
+              </div>
+              <span className="toc-levels-note">
+                {level === "rozszerzony" ? "Tematy ponad zakres podstawowy – ucz się ich razem z podstawą." : "To, co obowiązuje wszystkich."}
+              </span>
+            </div>
+          )}
           {tb.description && <p className="toc-desc">{tb.description}</p>}
           <div className="row wrap" style={{ gap: 10, marginTop: 8 }}>
             {resume ? (

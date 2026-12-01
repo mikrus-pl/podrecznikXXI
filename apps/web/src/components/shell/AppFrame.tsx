@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
+import { classHref, rememberedClass } from "../../lib/library";
 import { useTheme } from "../../lib/theme";
 import { Logo } from "../Logo";
 import { useShell } from "./ShellContext";
@@ -67,6 +68,7 @@ export function AppFrame({
   side,
   color,
   bar,
+  library,
   children,
 }: {
   /** Zawartość menu bocznego – między znakiem a narzędziami. */
@@ -75,6 +77,8 @@ export function AppFrame({
   color?: string;
   /** Pasek na telefonie: gdzie jestem (drobnym pismem) i co teraz czytam. */
   bar: { where: string; now: string };
+  /** Dokąd prowadzi „Wszystkie podręczniki” – półka klasy bieżącego podręcznika; domyślnie zapamiętana klasa ucznia. */
+  library?: string;
   children: ReactNode;
 }) {
   const [mode, setMode] = useState<SideMode>(initialMode);
@@ -153,7 +157,7 @@ export function AppFrame({
         </div>
         <div className="side-body">{side}</div>
         <div className="side-foot">
-          <Link to="/mapa" className="side-tool" data-tip="Wszystkie podręczniki">
+          <Link to={library ?? classHref(rememberedClass())} className="side-tool" data-tip="Wszystkie podręczniki">
             {ICON.books}
             <span>Wszystkie podręczniki</span>
           </Link>

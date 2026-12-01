@@ -15,7 +15,7 @@
           var t = localStorage.getItem("pxxi:theme");
           if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
           d.dataset.theme = t;
-          if (/^\/(lekcja|podrecznik)\//.test(location.pathname)) d.dataset.shell = "app";
+          if (/^\/(lekcja\/|podrecznik\/|podreczniki(\/|$))/.test(location.pathname)) d.dataset.shell = "app";
         } catch (e) {}
       })();
     </script>

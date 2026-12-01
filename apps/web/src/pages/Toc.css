@@ -52,6 +52,16 @@
   line-height: 1.6;
   color: var(--muted);
 }
+.toc-levels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.toc-levels-note {
+  font-size: 13.5px;
+  color: var(--dim);
+}
 .toc-resume {
   height: auto;
   min-height: 56px;

@@ -5,8 +5,8 @@ import { Logo } from "./Logo";
 import { SearchDialog } from "./SearchDialog";
 import { ShellContext } from "./shell/ShellContext";
 
-/** Widoki nauki (spis tematów, lekcja) mają własną powłokę z menu bocznym – bez górnego paska i stopki. */
-const APP_ROUTE = /^\/(lekcja|podrecznik)\//;
+/** Widoki nauki (wybór klasy, spis tematów, lekcja) mają własną powłokę z menu bocznym – bez górnego paska i stopki. */
+const APP_ROUTE = /^\/(lekcja\/|podrecznik\/|podreczniki(\/|$))/;
 
 const icon = (children: ReactNode) => (
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -51,7 +51,7 @@ const ICONS = {
 
 const NAV = [
   // podręczniki i mapa są główną drogą do nauki; konfigurator zostaje dostępny jako narzędzie pomocnicze
-  { to: "/mapa", label: "Podręczniki", short: "Książki", icon: ICONS.books, also: ["/podrecznik/", "/lekcja/"] },
+  { to: "/podreczniki", label: "Podręczniki", short: "Książki", icon: ICONS.books, also: ["/podrecznik/", "/lekcja/", "/mapa"] },
   { to: "/o-projekcie", label: "Manifest", short: "Manifest", icon: ICONS.manifest, also: [] as string[] },
   { to: "/wersje", label: "Podstawy programowe", short: "Podstawy", icon: ICONS.curricula, also: ["/podstawa/"] },
   { to: "/nauka", label: "Konfigurator", short: "Wybór", icon: ICONS.picker, also: [] as string[] },

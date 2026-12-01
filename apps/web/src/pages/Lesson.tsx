@@ -177,7 +177,7 @@ export function LessonPage() {
     </Link>
   );
   const frame = (side: ReactNode, bar: { where: string; now: string }, children: ReactNode) => (
-    <AppFrame color={color} side={side} bar={bar}>
+    <AppFrame color={color} side={side} bar={bar} library={parts ? `/podreczniki/${parts.school}/${parts.grade}` : undefined}>
       {children}
     </AppFrame>
   );

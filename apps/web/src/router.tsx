@@ -4,6 +4,7 @@ import { Layout } from "./components/Layout";
 import { AboutPage } from "./pages/About";
 import { HomePage } from "./pages/Home";
 import { LearnPage } from "./pages/Learn";
+import { LibraryPage } from "./pages/Library";
 import { NotFoundPage } from "./pages/NotFound";
 import { TocPage } from "./pages/Toc";
 
@@ -42,6 +43,8 @@ export const router = createBrowserRouter([
     children: [
       { path: "/", element: <HomePage /> },
       { path: "/nauka", element: <LearnPage /> },
+      { path: "/podreczniki", element: <LibraryPage /> },
+      { path: "/podreczniki/:school/:grade", element: <LibraryPage /> },
       { path: "/podrecznik/:versionId/:school/:grade/:subjectId", element: <TocPage /> },
       { path: "/lekcja/:textbookId/:lessonId", element: withSuspense(LessonPage) },
       { path: "/podstawa/:versionId/:school/:subjectId", element: withSuspense(CurriculumPage) },
