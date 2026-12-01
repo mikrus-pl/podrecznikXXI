@@ -1,0 +1,38 @@
+/* dwa uderzenia na pętlę: linia tętna rysuje się od lewej, serce kurczy się, gdy rysik mija ząbek; potem pauza */
+.si-edukacja-dla-bezpieczenstwa-tetno {
+  stroke-dasharray: 1 1;
+  animation: si-edukacja-dla-bezpieczenstwa-tetno 6s linear infinite;
+}
+@keyframes si-edukacja-dla-bezpieczenstwa-tetno {
+  0%, 4% { stroke-dashoffset: 0; opacity: 1; }
+  7% { stroke-dashoffset: 0; opacity: 0; }
+  8% { stroke-dashoffset: 1; opacity: 1; }
+  30%, 34% { stroke-dashoffset: 0; opacity: 1; }
+  37% { stroke-dashoffset: 0; opacity: 0; }
+  38% { stroke-dashoffset: 1; opacity: 1; }
+  60%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+.si-edukacja-dla-bezpieczenstwa-kropka {
+  animation: si-edukacja-dla-bezpieczenstwa-kropka 6s linear infinite;
+}
+@keyframes si-edukacja-dla-bezpieczenstwa-kropka {
+  0%, 4% { opacity: 1; }
+  7%, 29% { opacity: 0; }
+  31%, 34% { opacity: 1; }
+  37%, 59% { opacity: 0; }
+  61%, 100% { opacity: 1; }
+}
+.si-edukacja-dla-bezpieczenstwa-serce {
+  transform-origin: 24px 25px;
+  animation: si-edukacja-dla-bezpieczenstwa-serce 6s ease-in-out infinite;
+}
+@keyframes si-edukacja-dla-bezpieczenstwa-serce {
+  0%, 15% { transform: scale(1); }
+  18% { transform: scale(0.94); }
+  20% { transform: scale(1.06); }
+  24% { transform: scale(1); }
+  45% { transform: scale(1); }
+  48% { transform: scale(0.94); }
+  50% { transform: scale(1.06); }
+  54%, 100% { transform: scale(1); }
+}

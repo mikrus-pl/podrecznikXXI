@@ -1,0 +1,10 @@
+/* miejsca na sali mają siłę drugiego planu; fala rozjaśnia je od lewej do prawej, potem spokój */
+.si-wiedza-o-spoleczenstwie-miejsce {
+  opacity: 0.42;
+  animation: si-wiedza-o-spoleczenstwie-miejsce 7s ease-in-out infinite;
+}
+@keyframes si-wiedza-o-spoleczenstwie-miejsce {
+  0% { opacity: 0.42; }
+  8% { opacity: 1; }
+  24%, 100% { opacity: 0.42; }
+}

@@ -1,0 +1,54 @@
+/* struny drgają w poprzek (krótkie, gasnące drganie), kolejno od lewej do prawej co 0,42 s, potem cisza;
+   końce struny chowają się pod poprzeczką i pudłem, więc przesunięcie w bok czyta się jak drganie */
+.si-historia-muzyki-s0 {
+  animation: si-historia-muzyki-s0 7s linear infinite;
+}
+@keyframes si-historia-muzyki-s0 {
+  0%, 10% { transform: translateX(0); }
+  11% { transform: translateX(0.9px); }
+  12% { transform: translateX(-0.75px); }
+  13% { transform: translateX(0.55px); }
+  14% { transform: translateX(-0.4px); }
+  15% { transform: translateX(0.25px); }
+  16% { transform: translateX(-0.1px); }
+  17%, 100% { transform: translateX(0); }
+}
+.si-historia-muzyki-s1 {
+  animation: si-historia-muzyki-s1 7s linear infinite;
+}
+@keyframes si-historia-muzyki-s1 {
+  0%, 16% { transform: translateX(0); }
+  17% { transform: translateX(0.9px); }
+  18% { transform: translateX(-0.75px); }
+  19% { transform: translateX(0.55px); }
+  20% { transform: translateX(-0.4px); }
+  21% { transform: translateX(0.25px); }
+  22% { transform: translateX(-0.1px); }
+  23%, 100% { transform: translateX(0); }
+}
+.si-historia-muzyki-s2 {
+  animation: si-historia-muzyki-s2 7s linear infinite;
+}
+@keyframes si-historia-muzyki-s2 {
+  0%, 22% { transform: translateX(0); }
+  23% { transform: translateX(0.9px); }
+  24% { transform: translateX(-0.75px); }
+  25% { transform: translateX(0.55px); }
+  26% { transform: translateX(-0.4px); }
+  27% { transform: translateX(0.25px); }
+  28% { transform: translateX(-0.1px); }
+  29%, 100% { transform: translateX(0); }
+}
+.si-historia-muzyki-s3 {
+  animation: si-historia-muzyki-s3 7s linear infinite;
+}
+@keyframes si-historia-muzyki-s3 {
+  0%, 28% { transform: translateX(0); }
+  29% { transform: translateX(0.9px); }
+  30% { transform: translateX(-0.75px); }
+  31% { transform: translateX(0.55px); }
+  32% { transform: translateX(-0.4px); }
+  33% { transform: translateX(0.25px); }
+  34% { transform: translateX(-0.1px); }
+  35%, 100% { transform: translateX(0); }
+}

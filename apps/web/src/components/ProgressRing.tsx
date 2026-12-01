@@ -16,7 +16,7 @@ export function ProgressRing({
   const v = Math.max(0, Math.min(1, value));
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={label ?? `${Math.round(v * 100)}%`}>
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(255,255,255,.1)" strokeWidth={stroke} />
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--surface-3, rgba(255,255,255,.1))" strokeWidth={stroke} />
       <circle
         cx={size / 2}
         cy={size / 2}

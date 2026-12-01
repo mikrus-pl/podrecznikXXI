@@ -1,0 +1,17 @@
+/* oba szewrony przygasają do siły drugiego planu, potem rozjaśniają się kolejno: dolny, górny */
+.si-ksztalcenie-obronne-dolny {
+  animation: si-ksztalcenie-obronne-dolny 6s ease-in-out infinite;
+}
+.si-ksztalcenie-obronne-gorny {
+  animation: si-ksztalcenie-obronne-gorny 6s ease-in-out infinite;
+}
+@keyframes si-ksztalcenie-obronne-dolny {
+  0%, 6% { opacity: 1; }
+  16%, 30% { opacity: 0.42; }
+  40%, 100% { opacity: 1; }
+}
+@keyframes si-ksztalcenie-obronne-gorny {
+  0%, 6% { opacity: 1; }
+  16%, 44% { opacity: 0.42; }
+  54%, 100% { opacity: 1; }
+}

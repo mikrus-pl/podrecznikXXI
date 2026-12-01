@@ -1,0 +1,16 @@
+/* dron wisi w powietrzu: wolno unosi się i opada */
+.si-bezzalogowe-statki-powietrzne-dron {
+  animation: si-bezzalogowe-statki-powietrzne-dron 2.6s ease-in-out infinite alternate;
+}
+@keyframes si-bezzalogowe-statki-powietrzne-dron {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2px); }
+}
+/* śmigło widziane z boku: obrót łopat to zwężanie i rozszerzanie elipsy */
+.si-bezzalogowe-statki-powietrzne-smiglo {
+  animation: si-bezzalogowe-statki-powietrzne-smiglo 0.9s ease-in-out infinite;
+}
+@keyframes si-bezzalogowe-statki-powietrzne-smiglo {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.2); }
+}

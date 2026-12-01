@@ -1,0 +1,52 @@
+/* liście gasną do siły drugiego planu, potem fala rozjaśnia je od dołu ku górze (co 0,32 s), na koniec spoczynek;
+   transform-origin 0 0 to nasada liścia (liść ma własny układ współrzędnych) */
+.si-jezyk-lacinski-l0 {
+  transform-origin: 0 0;
+  animation: si-jezyk-lacinski-l0 8s ease-in-out infinite;
+}
+@keyframes si-jezyk-lacinski-l0 {
+  0% { opacity: 1; transform: scale(1); }
+  8%, 15% { opacity: 0.42; transform: scale(1); }
+  19% { opacity: 1; transform: scale(1.18); }
+  25%, 100% { opacity: 1; transform: scale(1); }
+}
+.si-jezyk-lacinski-l1 {
+  transform-origin: 0 0;
+  animation: si-jezyk-lacinski-l1 8s ease-in-out infinite;
+}
+@keyframes si-jezyk-lacinski-l1 {
+  0% { opacity: 1; transform: scale(1); }
+  8%, 19% { opacity: 0.42; transform: scale(1); }
+  23% { opacity: 1; transform: scale(1.18); }
+  29%, 100% { opacity: 1; transform: scale(1); }
+}
+.si-jezyk-lacinski-l2 {
+  transform-origin: 0 0;
+  animation: si-jezyk-lacinski-l2 8s ease-in-out infinite;
+}
+@keyframes si-jezyk-lacinski-l2 {
+  0% { opacity: 1; transform: scale(1); }
+  8%, 23% { opacity: 0.42; transform: scale(1); }
+  27% { opacity: 1; transform: scale(1.18); }
+  33%, 100% { opacity: 1; transform: scale(1); }
+}
+.si-jezyk-lacinski-l3 {
+  transform-origin: 0 0;
+  animation: si-jezyk-lacinski-l3 8s ease-in-out infinite;
+}
+@keyframes si-jezyk-lacinski-l3 {
+  0% { opacity: 1; transform: scale(1); }
+  8%, 27% { opacity: 0.42; transform: scale(1); }
+  31% { opacity: 1; transform: scale(1.18); }
+  37%, 100% { opacity: 1; transform: scale(1); }
+}
+.si-jezyk-lacinski-l4 {
+  transform-origin: 0 0;
+  animation: si-jezyk-lacinski-l4 8s ease-in-out infinite;
+}
+@keyframes si-jezyk-lacinski-l4 {
+  0% { opacity: 1; transform: scale(1); }
+  8%, 31% { opacity: 0.42; transform: scale(1); }
+  35% { opacity: 1; transform: scale(1.18); }
+  41%, 100% { opacity: 1; transform: scale(1); }
+}

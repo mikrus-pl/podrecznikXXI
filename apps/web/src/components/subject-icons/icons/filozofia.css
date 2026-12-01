@@ -1,0 +1,21 @@
+/* każdy krąg rozchodzi się i gaśnie, potem odradza się przy kamyku i wraca na swoje miejsce; drugi startuje później */
+.si-filozofia-krag1,
+.si-filozofia-krag2 {
+  transform-origin: 24px 36px;
+  animation: si-filozofia-krag1 6s ease-in-out infinite;
+}
+.si-filozofia-krag2 {
+  animation-name: si-filozofia-krag2;
+}
+@keyframes si-filozofia-krag1 {
+  0%, 6% { transform: scale(1); opacity: 1; animation-timing-function: ease-out; }
+  34% { transform: scale(1.45); opacity: 0; }
+  35% { transform: scale(0.4); opacity: 0; }
+  60%, 100% { transform: scale(1); opacity: 1; }
+}
+@keyframes si-filozofia-krag2 {
+  0%, 18% { transform: scale(1); opacity: 1; animation-timing-function: ease-out; }
+  46% { transform: scale(1.2); opacity: 0; }
+  47% { transform: scale(0.5); opacity: 0; }
+  74%, 100% { transform: scale(1); opacity: 1; }
+}

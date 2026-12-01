@@ -1,0 +1,25 @@
+/* bąbelki: każdy w swoim oknie pętli unosi się do lustra (y = 29), gaśnie i po cichu wraca na dno */
+.si-chemia-b1 { animation: si-chemia-b1 6s ease-in infinite; }
+.si-chemia-b2 { animation: si-chemia-b2 6s ease-in infinite; }
+.si-chemia-b3 { animation: si-chemia-b3 6s ease-in infinite; }
+@keyframes si-chemia-b1 {
+  0% { transform: translateY(0); opacity: 1; }
+  20% { transform: translateY(-6px); opacity: 1; }
+  26% { transform: translateY(-7.5px); opacity: 0; }
+  27% { transform: translateY(0); opacity: 0; }
+  38%, 100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes si-chemia-b2 {
+  0%, 32% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-4px); opacity: 1; }
+  56% { transform: translateY(-5.5px); opacity: 0; }
+  57% { transform: translateY(0); opacity: 0; }
+  68%, 100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes si-chemia-b3 {
+  0%, 60% { transform: translateY(0); opacity: 1; }
+  80% { transform: translateY(-6.5px); opacity: 1; }
+  86% { transform: translateY(-8px); opacity: 0; }
+  87% { transform: translateY(0); opacity: 0; }
+  98%, 100% { transform: translateY(0); opacity: 1; }
+}

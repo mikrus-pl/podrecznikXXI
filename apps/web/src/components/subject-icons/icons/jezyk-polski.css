@@ -1,0 +1,31 @@
+/* linia pisma: znika, rysuje się od nowa od lewej do prawej, potem spoczynek z gotową linią */
+.si-jezyk-polski-linia {
+  stroke-dasharray: 1 2;
+  animation: si-jezyk-polski-linia 7s linear infinite;
+}
+@keyframes si-jezyk-polski-linia {
+  0% { stroke-dashoffset: 0; opacity: 1; }
+  9% { stroke-dashoffset: 0; opacity: 0; }
+  10% { stroke-dashoffset: 1.1; opacity: 0; }
+  11% { stroke-dashoffset: 1.1; opacity: 1; }
+  15% { stroke-dashoffset: 1.05; }
+  55%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+/* pióro: unosi się, wraca na początek linii i prowadzi jej koniec po fali (góra, dół, góra, dół) */
+.si-jezyk-polski-pioro {
+  animation: si-jezyk-polski-pioro 7s linear infinite;
+}
+@keyframes si-jezyk-polski-pioro {
+  0% { transform: translate(0, 0); animation-timing-function: ease-out; }
+  4% { transform: translate(0, -2px); animation-timing-function: ease-in-out; }
+  12% { transform: translate(-18px, -2px); animation-timing-function: ease-in; }
+  15% { transform: translate(-18px, 0); }
+  20% { transform: translate(-15.75px, -3px); }
+  25% { transform: translate(-13.5px, 0); }
+  30% { transform: translate(-11.25px, 3px); }
+  35% { transform: translate(-9px, 0); }
+  40% { transform: translate(-6.75px, -3px); }
+  45% { transform: translate(-4.5px, 0); }
+  50% { transform: translate(-2.25px, 3px); }
+  55%, 100% { transform: translate(0, 0); }
+}

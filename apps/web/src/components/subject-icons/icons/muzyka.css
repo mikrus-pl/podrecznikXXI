@@ -1,0 +1,17 @@
+/* ósemki i ćwierćnuta unoszą się na zmianę – jak dwa dźwięki melodii; potem pauza */
+.si-muzyka-osemki {
+  animation: si-muzyka-osemki 6s ease-in-out infinite;
+}
+.si-muzyka-cwiercnuta {
+  animation: si-muzyka-cwiercnuta 6s ease-in-out infinite;
+}
+@keyframes si-muzyka-osemki {
+  0%, 6% { transform: translateY(0); }
+  20% { transform: translateY(-2.5px); }
+  36%, 100% { transform: translateY(0); }
+}
+@keyframes si-muzyka-cwiercnuta {
+  0%, 28% { transform: translateY(0); }
+  42% { transform: translateY(-2.5px); }
+  58%, 100% { transform: translateY(0); }
+}

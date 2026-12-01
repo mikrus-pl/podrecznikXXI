@@ -38,7 +38,7 @@
 }
 .scene-tabs button[aria-selected="true"] {
   background: var(--text);
-  color: #0b0b12;
+  color: var(--on-text, #0b0b12);
 }
 .scene-fs {
   width: 36px;
@@ -229,7 +229,7 @@
 .scene-marker.is-active .scene-marker-dot {
   transform: scale(1.18);
   background: var(--w, var(--lime));
-  color: #0b0b12;
+  color: var(--on-accent, #0b0b12);
 }
 .scene-marker-name {
   max-width: 0;
@@ -319,7 +319,7 @@
   color: var(--text);
 }
 .scene-step-text {
-  color: #e6e3fa;
+  color: var(--prose, #e6e3fa);
   font-size: 15.5px;
   flex: 1;
 }
@@ -382,7 +382,7 @@
   height: 24px;
   border-radius: 50%;
   background: var(--w);
-  color: #0b0b12;
+  color: var(--on-accent, #0b0b12);
   font: 700 12px/1 var(--font-body);
 }
 .scene-parts {
@@ -426,14 +426,14 @@
 }
 .scene-parts button.is-active .scene-part-n {
   background: var(--w);
-  color: #0b0b12;
+  color: var(--on-accent, #0b0b12);
 }
 
 /* pełny ekran */
 .scene-widget.is-fullscreen {
   margin: 0;
   border-radius: 0;
-  background: #07061a;
+  background: var(--sheet, #07061a);
   height: 100vh;
 }
 .scene-widget.is-fullscreen .scene-layout {
@@ -725,7 +725,7 @@
 }
 .scene-toggle.is-on .scene-toggle-knob::after {
   transform: translateX(12px);
-  background: #0b0b12;
+  background: var(--on-accent, #0b0b12);
 }
 .scene-choice {
   display: flex;

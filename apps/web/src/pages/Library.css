@@ -1,0 +1,463 @@
+/* Wejście do nauki: wybór klasy i półka przedmiotów. Ta sama kolumna i te same arkusze co w spisie tematów. */
+
+.lib {
+  width: min(clamp(960px, 62vw, 1100px), 100% - 2 * clamp(10px, 3vw, 40px));
+  margin-inline: auto;
+  padding: clamp(18px, 3.2vw, 40px) 0 80px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.4vw, 28px);
+}
+.lib-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(6px, 2vw, 26px) clamp(4px, 1.4vw, 16px) 0;
+}
+.lib-over {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--el);
+}
+.lib-hero h1 {
+  font-size: clamp(34px, 4.6vw, 60px);
+  font-weight: 650;
+  letter-spacing: -0.026em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.lib-lead {
+  max-width: 58ch;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+  color: var(--muted);
+}
+/* zmiana klasy w treści – tylko gdy menu boczne jest schowane w szufladzie */
+.lib-switch {
+  display: none;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 6px;
+}
+@media (max-width: 1020px) {
+  .lib-switch {
+    display: flex;
+  }
+}
+
+/* ───── wybór klasy ───── */
+
+.lib-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lib-group-title {
+  padding: 0 clamp(4px, 1.4vw, 16px);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.lib-grades {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 12px;
+}
+.lib-grade {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  padding: 18px 20px 18px 18px;
+  border-radius: 24px;
+  border: 1px solid transparent;
+  background: var(--sheet-fill) padding-box, var(--sheet-rim) border-box;
+  box-shadow: var(--sheet-shadow);
+  transition: box-shadow 0.2s;
+}
+.lib-grade:hover,
+.lib-grade:focus-visible {
+  box-shadow: var(--sheet-shadow), 0 0 0 1.5px color-mix(in srgb, var(--el) 55%, transparent);
+}
+.lib-grade-no {
+  flex: none;
+  min-width: 64px;
+  height: 64px;
+  padding: 0 10px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--el) 13%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--el) 34%, transparent);
+  color: var(--el);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background 0.2s, color 0.2s;
+}
+.lib-grade:hover .lib-grade-no,
+.lib-grade.is-mine .lib-grade-no {
+  background: var(--el);
+  color: var(--on-accent);
+}
+.lib-grade-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.lib-grade-text strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+}
+.lib-grade-text strong::first-letter {
+  text-transform: uppercase;
+}
+.lib-grade-text span {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.lib-grade-mine {
+  position: absolute;
+  top: -9px;
+  right: 16px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: var(--accent-fill);
+  color: var(--on-accent-fill);
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+/* ───── półka przedmiotów ───── */
+
+.lib-books {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 14px;
+}
+.lib-book {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 262px;
+  padding: 20px 22px 18px;
+  border-radius: 26px;
+  border: 1px solid transparent;
+  /* kolor przedmiotu rozlewa się z rogu karty – jak światło padające na okładkę */
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--el) 15%, transparent), transparent 62%) padding-box,
+    var(--sheet-fill) padding-box,
+    var(--sheet-rim) border-box;
+  box-shadow: var(--sheet-shadow);
+  transition: box-shadow 0.2s;
+}
+.lib-book:hover,
+.lib-book:focus-within {
+  box-shadow: var(--sheet-shadow), 0 0 0 1.5px color-mix(in srgb, var(--el) 55%, transparent);
+}
+.lib-book-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.lib-book-icon {
+  /* rysunek ma własny margines w płótnie – dosuwamy go do krawędzi tekstu */
+  margin: -4px 0 0 -5px;
+}
+.lib-book-go {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--dim);
+  font-weight: 700;
+  transition: background 0.2s, color 0.2s, transform 0.25s var(--ease-out);
+}
+.lib-book:hover .lib-book-go,
+.lib-book:focus-within .lib-book-go {
+  background: var(--el);
+  color: var(--on-accent);
+  transform: translateX(3px);
+}
+.lib-book h2 {
+  font-size: clamp(22px, 1.9vw, 26px);
+  letter-spacing: -0.016em;
+}
+/* cała karta jest odsyłaczem; przełącznik zakresu leży nad nim */
+.lib-book-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.lib-book-link:focus-visible {
+  outline: none;
+}
+.lib-book-tag {
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+/* dół karty: zakres, postęp, gotowość materiału */
+.lib-book-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+.lib-levels {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+.lib-levels .segmented button {
+  height: 34px;
+}
+.lib-levels .segmented button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.lib-levels small {
+  font-size: 12px;
+  font-weight: 500;
+}
+.lib-book-note {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--dim);
+}
+
+.shelf-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.shelf-bar {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+}
+.shelf-bar-ready {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--el) 22%, var(--surface-3));
+  overflow: hidden;
+  transition: width 0.5s var(--ease-out);
+}
+.shelf-bar-ready > span {
+  display: block;
+  height: 100%;
+  min-width: 8px;
+  border-radius: inherit;
+  background: var(--el);
+  transition: width 0.5s var(--ease-out);
+}
+/* motyw jasny: pasek postępu w tym samym żywym kolorze co ikona */
+@supports (color: oklch(from red l c h)) {
+  html[data-theme="light"] .shelf-bar-ready > span {
+    background: oklch(from var(--subject, #c6ff3d) min(l, 0.62) c h);
+  }
+  html[data-theme="light"] .shelf-bar-ready {
+    background: color-mix(in srgb, oklch(from var(--subject, #c6ff3d) min(l, 0.62) c h) 24%, var(--surface-3));
+  }
+}
+/* lekcje, których jeszcze nie ma: ukośne kreski zamiast pełnego toru */
+.shelf-bar-todo {
+  flex: 1;
+  min-width: 10px;
+  border-radius: 99px;
+  background: repeating-linear-gradient(-55deg, color-mix(in srgb, var(--muted) 62%, transparent) 0 1.5px, transparent 1.5px 5px);
+}
+.shelf-facts {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.shelf-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.shelf-facts dt {
+  color: var(--muted);
+}
+.shelf-facts dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+.shelf-facts > div + div dd {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* telefon: ikona obok nazwy, żeby karta nie zajmowała całego ekranu */
+@media (max-width: 560px) {
+  .lib-book:not(.is-featured) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 4px;
+    align-items: center;
+    min-height: 0;
+    padding: 16px 18px 18px;
+  }
+  .lib-book:not(.is-featured) .lib-book-top {
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+  .lib-book:not(.is-featured) .lib-book-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 0 0 -4px;
+  }
+  .lib-book:not(.is-featured) .lib-book-go {
+    display: none;
+  }
+  .lib-book:not(.is-featured) h2 {
+    align-self: end;
+  }
+  .lib-book:not(.is-featured) .lib-book-tag {
+    align-self: start;
+  }
+  .lib-book:not(.is-featured) .lib-book-foot {
+    grid-column: 1 / -1;
+    padding-top: 14px;
+  }
+}
+
+/* jedyny podręcznik klasy: szeroka karta z głównym przyciskiem */
+.lib-book.is-featured {
+  grid-column: 1 / -1;
+  min-height: 0;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 28px);
+  padding: clamp(20px, 2.8vw, 32px);
+}
+.is-featured .lib-book-icon {
+  margin: 0;
+}
+.lib-book-main {
+  flex: 1 1 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.is-featured h2 {
+  font-size: clamp(26px, 2.8vw, 36px);
+}
+.is-featured .shelf-meter {
+  max-width: 440px;
+  margin-top: 10px;
+}
+.is-featured .lib-levels {
+  margin-top: 4px;
+}
+.lib-book-cta {
+  position: relative;
+  z-index: 1;
+  height: auto;
+  min-height: 56px;
+  max-width: 100%;
+  padding: 8px 22px 8px 24px;
+  gap: 16px;
+  white-space: normal;
+  text-align: left;
+}
+.lib-book-cta-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+.lib-book-cta-text span {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+.lib-book-cta-text strong {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 600;
+}
+
+.lib-upcoming {
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+}
+.lib-upcoming summary {
+  cursor: pointer;
+  padding: 13px 18px;
+  font-weight: 600;
+  border-radius: inherit;
+}
+.lib-upcoming summary:hover {
+  color: var(--text);
+}
+.lib-upcoming ul {
+  list-style: none;
+  margin: 0;
+  padding: 2px 16px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lib-upcoming li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 8px;
+  border-radius: 99px;
+  background: var(--surface);
+  font-size: 13.5px;
+}
+/* przedmioty bez lekcji: ikona nieruchoma i bez koloru przedmiotu */
+.lib-upcoming .si {
+  --si-ink: var(--muted);
+}
+.lib-foot {
+  padding: 0 clamp(4px, 1.4vw, 16px);
+  font-size: 14px;
+  color: var(--dim);
+}
+.lib-foot a {
+  color: var(--muted);
+  font-weight: 600;
+}
+.lib-foot a:hover {
+  color: var(--text);
+}

@@ -1,8 +1,12 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { NavLink, Outlet, ScrollRestoration, useLocation } from "react-router";
 import { CosmicBackground } from "./CosmicBackground";
 import { Logo } from "./Logo";
 import { SearchDialog } from "./SearchDialog";
+import { ShellContext } from "./shell/ShellContext";
+
+/** Widoki nauki (wybór klasy, spis tematów, lekcja) mają własną powłokę z menu bocznym – bez górnego paska i stopki. */
+const APP_ROUTE = /^\/(lekcja\/|podrecznik\/|podreczniki(\/|$))/;
 
 const icon = (children: ReactNode) => (
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -47,7 +51,7 @@ const ICONS = {
 
 const NAV = [
   // podręczniki i mapa są główną drogą do nauki; konfigurator zostaje dostępny jako narzędzie pomocnicze
-  { to: "/mapa", label: "Podręczniki", short: "Książki", icon: ICONS.books, also: ["/podrecznik/", "/lekcja/"] },
+  { to: "/podreczniki", label: "Podręczniki", short: "Książki", icon: ICONS.books, also: ["/podrecznik/", "/lekcja/", "/mapa"] },
   { to: "/o-projekcie", label: "Manifest", short: "Manifest", icon: ICONS.manifest, also: [] as string[] },
   { to: "/wersje", label: "Podstawy programowe", short: "Podstawy", icon: ICONS.curricula, also: ["/podstawa/"] },
   { to: "/nauka", label: "Konfigurator", short: "Wybór", icon: ICONS.picker, also: [] as string[] },
@@ -95,6 +99,30 @@ export function Layout() {
     window.addEventListener("resize", toActive);
     return () => window.removeEventListener("resize", toActive);
   }, [location.pathname, toActive]);
+
+  const isApp = APP_ROUTE.test(location.pathname);
+  // <html data-shell="app"> włącza tokeny nowej powłoki (dwa motywy); pierwszy raz ustawia je skrypt w index.html
+  useLayoutEffect(() => {
+    if (isApp) document.documentElement.dataset.shell = "app";
+    else delete document.documentElement.dataset.shell;
+  }, [isApp]);
+  const shell = useMemo(() => ({ openSearch: () => setSearchOpen(true) }), []);
+
+  if (isApp) {
+    return (
+      <ShellContext.Provider value={shell}>
+        <a href="#main" className="sr-only">
+          Przejdź do treści
+        </a>
+        <CosmicBackground quiet />
+        <main id="main">
+          <Outlet />
+        </main>
+        <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
+        <ScrollRestoration />
+      </ShellContext.Provider>
+    );
+  }
 
   const mobileItems = [{ to: "/", short: "Start", icon: ICONS.start, also: [] as string[], end: true }, ...NAV.map((n) => ({ ...n, end: false }))];
   const mobileActive = mobileItems.findIndex((n) => (n.end ? location.pathname === "/" : location.pathname.startsWith(n.to) || inSection(n.also)));

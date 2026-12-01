@@ -1,0 +1,13 @@
+.si-fizyka-tor {
+  stroke-dasharray: 0.1 4.4;
+}
+/* ease-in-out + alternate: kulka zwalnia przy wychyleniu i pędzi przez środek, jak prawdziwe wahadło */
+.si-fizyka-wahadlo {
+  transform-origin: 24px 7px;
+  transform: rotate(26deg);
+  animation: si-fizyka-wahadlo 2.2s ease-in-out infinite alternate;
+}
+@keyframes si-fizyka-wahadlo {
+  from { transform: rotate(26deg); }
+  to { transform: rotate(-26deg); }
+}

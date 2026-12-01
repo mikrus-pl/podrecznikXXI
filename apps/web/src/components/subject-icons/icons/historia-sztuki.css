@@ -1,0 +1,10 @@
+/* słońce krąży wokół punktu pod wzgórzami (24, 32), więc idzie łukiem: od lewej przez szczyt w prawo i z powrotem */
+.si-historia-sztuki-slonce {
+  transform-origin: 24px 32px;
+  transform: rotate(-34deg);
+  animation: si-historia-sztuki-slonce 5s ease-in-out infinite alternate;
+}
+@keyframes si-historia-sztuki-slonce {
+  from { transform: rotate(-34deg); }
+  to { transform: rotate(34deg); }
+}

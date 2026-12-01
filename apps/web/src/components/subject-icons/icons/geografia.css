@@ -1,0 +1,26 @@
+/* łuk południka: scaleX od 1 (prawy brzeg) do −1 (lewy brzeg) jak cos kąta; skok −1 → 1 dzieje się na obrysie kuli,
+   więc go nie widać. Zamiast scaleX(0) jest 0,001 – przy macierzy osobliwej przeglądarka w ogóle nie rysuje elementu.
+   Cztery łuki co 45°; ujemne opóźnienie ustawia fazę zgodną ze stanem bazowym (dwa łuki widać w środku kuli). */
+.si-geografia-poludnik {
+  transform-origin: 24px 21px;
+  animation: si-geografia-poludnik 12s linear infinite;
+}
+.si-geografia-p1 { transform: scaleX(0.924); animation-delay: -1.5s; }
+.si-geografia-p2 { transform: scaleX(0.383); animation-delay: -4.5s; }
+.si-geografia-p3 { transform: scaleX(-0.383); animation-delay: -7.5s; }
+.si-geografia-p4 { transform: scaleX(-0.924); animation-delay: -10.5s; }
+@keyframes si-geografia-poludnik {
+  0% { transform: scaleX(1); }
+  8.333% { transform: scaleX(0.966); }
+  16.667% { transform: scaleX(0.866); }
+  25% { transform: scaleX(0.707); }
+  33.333% { transform: scaleX(0.5); }
+  41.667% { transform: scaleX(0.259); }
+  50% { transform: scaleX(0.001); }
+  58.333% { transform: scaleX(-0.259); }
+  66.667% { transform: scaleX(-0.5); }
+  75% { transform: scaleX(-0.707); }
+  83.333% { transform: scaleX(-0.866); }
+  91.667% { transform: scaleX(-0.966); }
+  100% { transform: scaleX(-1); }
+}

@@ -1,0 +1,8 @@
+/* przesunięcie o jeden okres (20) – klatka końcowa wygląda tak samo jak początkowa, więc pętla nie skacze */
+.si-biologia-wzor {
+  animation: si-biologia-wzor 8s linear infinite;
+}
+@keyframes si-biologia-wzor {
+  from { transform: translateY(0); }
+  to { transform: translateY(20px); }
+}

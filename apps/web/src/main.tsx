@@ -2,6 +2,7 @@ import "@fontsource/unbounded/400.css";
 import "@fontsource/unbounded/600.css";
 import "@fontsource/unbounded/800.css";
 import "@fontsource-variable/inter";
+import "@fontsource-variable/lexend";
 import "@fontsource-variable/jetbrains-mono";
 import "@fontsource-variable/newsreader/opsz.css";
 import "@fontsource-variable/newsreader/opsz-italic.css";

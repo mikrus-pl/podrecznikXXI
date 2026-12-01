@@ -1,0 +1,23 @@
+/* wydarzenia z przeszłości są przygaszone; fala rozjaśnia je po kolei – od najdawniejszego do najbliższego */
+.si-hit-wpis {
+  opacity: 0.5;
+  animation: si-hit-wpis 7s ease-in-out infinite;
+}
+.si-hit-2 { animation-delay: 0.8s; }
+.si-hit-3 { animation-delay: 1.6s; }
+@keyframes si-hit-wpis {
+  0%, 6% { opacity: 0.5; }
+  16%, 22% { opacity: 1; }
+  36%, 100% { opacity: 0.5; }
+}
+/* „teraz”: pierścień raz się rozchodzi i gaśnie, gdy fala do niego dotrze */
+.si-hit-fala {
+  opacity: 0;
+  transform-origin: 37px 26px;
+  animation: si-hit-fala 7s ease-out infinite;
+}
+@keyframes si-hit-fala {
+  0%, 44% { opacity: 0; transform: scale(1); }
+  46% { opacity: 0.9; transform: scale(1); }
+  68%, 100% { opacity: 0; transform: scale(1.36); }
+}

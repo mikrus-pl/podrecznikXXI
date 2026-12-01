@@ -173,6 +173,66 @@ export const LessonMarkdown = memo(function LessonMarkdown({
   );
 });
 
+/**
+ * Lekcja pocięta na części (każdy nagłówek `##` zaczyna nową). Strona lekcji pokazuje części jako osobne arkusze –
+ * wszystkie naraz albo po jednej – więc każda część jest renderowana osobno, a nagłówek rysuje sama strona.
+ */
+export interface LessonPart {
+  id: string;
+  title: string;
+  /** Markdown części bez wiersza nagłówka. */
+  body: string;
+  /** Kotwice wewnątrz części (nagłówki `###`) – po nich znajdujemy część, do której prowadzi odsyłacz. */
+  anchors: string[];
+}
+
+export function splitLesson(markdown: string): { intro: string; parts: LessonPart[] } {
+  const intro: string[] = [];
+  const parts: (LessonPart & { lines: string[] })[] = [];
+  let inFence = false;
+  for (const line of markdown.split("\n")) {
+    if (line.startsWith("```")) inFence = !inFence;
+    if (!inFence && line.startsWith("## ")) {
+      const title = line.slice(3).trim();
+      parts.push({ id: slugify(title.replace(/[*_`]/g, "")), title, body: "", anchors: [], lines: [] });
+      continue;
+    }
+    const part = parts[parts.length - 1];
+    if (!part) {
+      intro.push(line);
+      continue;
+    }
+    if (!inFence && line.startsWith("### ")) part.anchors.push(slugify(line.slice(4).replace(/[*_`]/g, "").trim()));
+    part.lines.push(line);
+  }
+  return {
+    intro: intro.join("\n").trim(),
+    parts: parts.map(({ lines, ...part }) => ({ ...part, body: lines.join("\n").trim() })),
+  };
+}
+
+/** Kontekst lekcji (słownik pojęć) dla treści składanej z kilku bloków `Prose`. */
+export function LessonScope({
+  subjectId,
+  currentHref,
+  accentColor,
+  children,
+}: {
+  subjectId?: string;
+  currentHref?: string;
+  accentColor?: string;
+  children: ReactNode;
+}) {
+  return (
+    <GlossaryProvider subjectId={subjectId} currentHref={currentHref} accentColor={accentColor}>
+      {children}
+    </GlossaryProvider>
+  );
+}
+
+/** Jeden blok treści lekcji; zapamiętany, więc przewijanie strony nie renderuje go od nowa. */
+export const Prose = memo(LessonProse);
+
 /** Nagłówki h2 do bocznego spisu lekcji. */
 export function extractHeadings(markdown: string): { id: string; text: string }[] {
   const out: { id: string; text: string }[] = [];

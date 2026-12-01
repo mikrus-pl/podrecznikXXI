@@ -11,15 +11,16 @@ import {
   type TextbookChapter,
   type TextbookLesson,
 } from "@podrecznik/shared";
-import { ElementTile } from "../components/ElementTile";
+import { AppFrame, BookCard } from "../components/shell/AppFrame";
+import { SubjectIcon } from "../components/subject-icons/SubjectIcon";
 import { KnowledgeMap } from "../components/KnowledgeMap";
 import { ProgressRing } from "../components/ProgressRing";
-import { ApiError, useToc } from "../lib/api";
+import { ApiError, useProjectMap, useToc } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
-import { LESSON_STATUS, versionYear } from "../lib/labels";
-import { useProgress } from "../lib/progress";
+import { LESSON_STATUS } from "../lib/labels";
+import { LEVEL_SHORT, levelsOf } from "../lib/library";
+import { useLastLesson, useProgress } from "../lib/progress";
 import "./Toc.css";
-import { subjectTint } from "../lib/color";
 
 const norm = (s: string) =>
   s
@@ -60,7 +61,7 @@ function LessonDrawer(props: {
   }, [props]);
   return (
     <div className="drawer-overlay" onMouseDown={props.onClose}>
-      <aside className="drawer glass" style={{ "--el": subjectTint(color) } as CSSProperties} onMouseDown={(e) => e.stopPropagation()} aria-label="Szczegóły tematu">
+      <aside className="drawer glass" onMouseDown={(e) => e.stopPropagation()} aria-label="Szczegóły tematu">
         <button className="drawer-close" onClick={props.onClose} aria-label="Zamknij">
           ✕
         </button>
@@ -118,11 +119,30 @@ export function TocPage() {
 
   const toc = useToc({ versionId, school, grade, subjectId, level, variant });
   const { isDone, toggle } = useProgress();
+  const lastLesson = useLastLesson();
+  const projectMap = useProjectMap();
   const [view, setView] = useState<"lista" | "mapa">("lista");
   const [filter, setFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState<LessonStatus | "all">("all");
   const [open, setOpen] = useState<Set<string>>(new Set());
   const [drawer, setDrawer] = useState<{ lesson: TextbookLesson; chapter: TextbookChapter } | null>(null);
+  // Uczeń widzi tematy i swój postęp. Kody wymagań, statusy lekcji i pokrycie podstawy to widok nauczyciela – na życzenie.
+  const [teacher, setTeacherState] = useState(() => {
+    try {
+      return localStorage.getItem("pxxi:toc-teacher") === "1";
+    } catch {
+      return false;
+    }
+  });
+  const setTeacher = (on: boolean) => {
+    setTeacherState(on);
+    if (!on) setStatusFilter("all");
+    try {
+      localStorage.setItem("pxxi:toc-teacher", on ? "1" : "0");
+    } catch {
+      /* zostaje do końca wizyty */
+    }
+  };
 
   const data = toc.data;
   const tb = data?.textbook;
@@ -162,18 +182,21 @@ export function TocPage() {
 
   if (toc.isLoading) {
     return (
-      <div className="page toc">
-        <div className="skeleton" style={{ height: 260, marginTop: 40 }} />
-        <div className="skeleton" style={{ height: 420, marginTop: 20 }} />
-      </div>
+      <AppFrame side={null} bar={{ where: "podręcznik", now: "Wczytuję spis tematów…" }}>
+        <div className="toc">
+          <div className="skeleton" style={{ height: 260 }} />
+          <div className="skeleton" style={{ height: 420, marginTop: 20 }} />
+        </div>
+      </AppFrame>
     );
   }
 
   if (toc.error || !data || !tb) {
     const notice = toc.error instanceof ApiError ? toc.error.notice : undefined;
     return (
-      <div className="page toc">
-        <div className="empty" style={{ marginTop: 60 }}>
+      <AppFrame side={null} bar={{ where: "podręcznik", now: "Ten podręcznik jeszcze nie wystartował" }}>
+      <div className="toc">
+        <div className="empty" style={{ marginTop: 40 }}>
           <h2 style={{ fontSize: 28, marginBottom: 12 }}>Ten podręcznik jeszcze nie wystartował</h2>
           <p>{notice ?? "Nie udało się wczytać spisu treści."}</p>
           <p style={{ marginTop: 20 }}>
@@ -183,6 +206,7 @@ export function TocPage() {
           </p>
         </div>
       </div>
+      </AppFrame>
     );
   }
 
@@ -191,6 +215,8 @@ export function TocPage() {
   const doneLessons = lessons.filter((l) => isDone(tb.id, l.id)).length;
   const withContent = lessons.filter((l) => l.hasContent).length;
   const coverage = data.requirements.total ? data.requirements.covered / data.requirements.total : 0;
+  // gotowość materiału dla ucznia: ta sama liczba co pokrycie podstawy; zero przy istniejących lekcjach znaczy „nie wiadomo”
+  const readyPct = data.requirements.covered > 0 ? Math.min(100, Math.round(coverage * 100)) : null;
   const learnBack = `/nauka?${new URLSearchParams({
     v: tb.versionId,
     s: tb.school,
@@ -210,23 +236,117 @@ export function TocPage() {
   };
 
   const allOpen = open.size >= tb.chapters.length;
+  const levels = levelsOf(projectMap.data, { versionId: tb.versionId, school: tb.school, grade: tb.grade, subjectId: tb.subjectId });
+  const sub = [school && grade ? gradeLabel(school, grade) : "", levelLabel(level)].filter(Boolean).join(" · ");
+  const resume = lastLesson && lastLesson.textbookId === tb.id ? lastLesson : null;
+  const firstLesson = lessons.find((l) => l.hasContent);
+  const openChapter = (id: string) => {
+    setView("lista");
+    setOpen((prev) => new Set(prev).add(id));
+    window.setTimeout(() => document.getElementById(`ch-${id}`)?.scrollIntoView({ block: "start" }), 60);
+  };
+
+  const side = (
+    <>
+      <BookCard subjectId={tb.subjectId} name={subject?.name ?? tb.title} sub={sub} done={doneLessons} total={totalLessons} to="" current />
+      <div className="side-section">
+        <p className="side-kicker">Rozdziały</p>
+        <ol className="path">
+          {tb.chapters.map((c, i) => {
+            const chDone = c.lessons.filter((l) => isDone(tb.id, l.id)).length;
+            const state = chDone === c.lessons.length && chDone > 0 ? "is-past" : chDone > 0 ? "is-started" : undefined;
+            return (
+              <li key={c.id} className={state}>
+                <button className="path-item" onClick={() => openChapter(c.id)} data-tip={`${i + 1}. ${c.title}`}>
+                  <span className="path-node" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span className="path-label">
+                    {c.title}
+                    <span className="path-meta">
+                      {chDone > 0 ? `${chDone} z ${c.lessons.length}` : `${c.lessons.length} ${plural(c.lessons.length, "temat", "tematy", "tematów")}`}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </>
+  );
 
   return (
-    <div className="page toc" style={{ "--el": subjectTint(color) } as CSSProperties}>
-      <nav className="crumbs" aria-label="Ścieżka nawigacji">
-        <Link to="/nauka">Nauka</Link>
-        <span>/</span>
-        <Link to={learnBack}>
-          PP {versionYear(tb.versionId)} · {school?.toUpperCase()} · {school && grade ? gradeLabel(school, grade) : ""}
-        </Link>
-        <span>/</span>
-        <span aria-current="page">{tb.title}</span>
-      </nav>
+    <AppFrame color={color} side={side} bar={{ where: sub, now: tb.title }} library={`/podreczniki/${tb.school}/${tb.grade}`}>
+    <div className="toc" data-teacher={teacher || undefined}>
 
-      <header className="toc-hero glass">
-        <div className="toc-hero-glow" />
-        {subject && <ElementTile subject={subject} size="lg" as="div" number={tb.grade} mass={`v${tb.version}`} />}
+      <header className="toc-hero">
         <div className="toc-hero-main">
+          <SubjectIcon subjectId={tb.subjectId} size={84} className="toc-icon" />
+          <p className="toc-over">
+            {sub} · {school === "sp" ? "szkoła podstawowa" : "liceum ogólnokształcące"}
+          </p>
+          <h1>{subject?.name ?? tb.title}</h1>
+          {levels.length > 1 && (
+            // liceum: ten sam przedmiot w dwóch zakresach – przełącznik prowadzi do drugiego podręcznika
+            <div className="toc-levels">
+              <div className="segmented" role="group" aria-label="Zakres">
+                {levels.map((l) =>
+                  l.textbook ? (
+                    <Link key={l.level} to={l.textbook.href} aria-current={l.level === level ? "page" : undefined}>
+                      {LEVEL_SHORT[l.level]}
+                    </Link>
+                  ) : (
+                    <span key={l.level} className="is-off" title="W przygotowaniu">
+                      {LEVEL_SHORT[l.level]} · wkrótce
+                    </span>
+                  ),
+                )}
+              </div>
+              <span className="toc-levels-note">
+                {level === "rozszerzony" ? "Tematy ponad podstawę – ucz się ich razem z nią." : "Obowiązuje wszystkich."}
+              </span>
+            </div>
+          )}
+          {tb.description && <p className="toc-desc">{tb.description}</p>}
+          <div className="row wrap" style={{ gap: 10, marginTop: 8 }}>
+            {resume ? (
+              <Link to={resume.href} className="btn btn-primary toc-resume">
+                <span className="toc-resume-text">
+                  <span>Wróć do lekcji</span>
+                  <strong>{resume.title}</strong>
+                </span>
+                <span className="arrow">→</span>
+              </Link>
+            ) : (
+              firstLesson && (
+                <Link to={`/lekcja/${tb.id}/${firstLesson.id}`} className="btn btn-primary">
+                  Zacznij od początku <span className="arrow">→</span>
+                </Link>
+              )
+            )}
+          </div>
+        </div>
+        <div className="toc-stats">
+          <div className="toc-stat">
+            <ProgressRing value={totalLessons ? doneLessons / totalLessons : 0} size={92} stroke={8} color="var(--el)" label="Twój postęp" />
+            <span>
+              <strong>Twój postęp</strong>
+              <span className="muted">
+                {doneLessons} z {totalLessons} {plural(totalLessons, "tematu", "tematów", "tematów")}
+              </span>
+              {readyPct !== null && readyPct < 100 && (
+                <span className="toc-ready" title="Tyle wymagań podstawy programowej dla tej klasy obejmują gotowe lekcje. Reszta jest w przygotowaniu.">
+                  materiał klasy gotowy w {readyPct}%
+                </span>
+              )}
+            </span>
+          </div>
+        </div>
+      </header>
+
+      {teacher && (
+        <section className="toc-teacher" aria-label="Informacje dla nauczyciela">
           <div className="row wrap" style={{ gap: 8 }}>
             <span className={`pill ${data.origin === "curated" ? "lime" : "sun"}`}>
               <span className="dot" />
@@ -239,14 +359,14 @@ export function TocPage() {
                 wymagania z {data.requirements.resolvedFrom.replace("pp", "PP ")}
               </span>
             )}
+            <span className="pill">wersja {tb.version}</span>
           </div>
-          <h1>{tb.title}</h1>
-          <p className="toc-sub">
-            {school && grade ? gradeLabel(school, grade) : ""} · {school === "sp" ? "szkoła podstawowa" : "liceum ogólnokształcące"} ·{" "}
-            {data.version?.name ?? tb.versionId}
+          <p>
+            {data.version?.name ?? tb.versionId} · pokrycie podstawy: <strong>{Math.round(coverage * 100)}%</strong> ({withContent}{" "}
+            {plural(withContent, "lekcja gotowa", "lekcje gotowe", "lekcji gotowych")}, {data.requirements.total}{" "}
+            {plural(data.requirements.total, "wymaganie", "wymagania", "wymagań")})
           </p>
-          {tb.description && <p className="muted toc-desc">{tb.description}</p>}
-          <div className="row wrap" style={{ gap: 10, marginTop: 6 }}>
+          <div className="row wrap" style={{ gap: 10 }}>
             <Link to={curriculumHref} className="btn btn-sm">
               Podstawa programowa <span className="arrow">→</span>
             </Link>
@@ -254,29 +374,8 @@ export function TocPage() {
               Zmień wybór
             </Link>
           </div>
-        </div>
-        <div className="toc-stats">
-          <div className="toc-stat">
-            <ProgressRing value={totalLessons ? doneLessons / totalLessons : 0} size={84} color={subjectTint(color)} label="Twój postęp" />
-            <span>
-              <strong>Twój postęp</strong>
-              <span className="muted">
-                {doneLessons}/{totalLessons} {plural(totalLessons, "temat", "tematy", "tematów")}
-              </span>
-            </span>
-          </div>
-          <div className="toc-stat">
-            <ProgressRing value={coverage} size={84} color="var(--muted)" label="Pokrycie podstawy" />
-            <span>
-              <strong>Pokrycie podstawy</strong>
-              <span className="muted">
-                {withContent} {plural(withContent, "lekcja gotowa", "lekcje gotowe", "lekcji gotowych")} · {data.requirements.total}{" "}
-                {plural(data.requirements.total, "wymaganie", "wymagania", "wymagań")}
-              </span>
-            </span>
-          </div>
-        </div>
-      </header>
+        </section>
+      )}
 
       {data.version?.status === "projekt" && (
         <div className="toc-notice">
@@ -298,29 +397,29 @@ export function TocPage() {
           <>
             <input
               className="input grow"
-              placeholder="Filtruj tematy, wymagania, kody…"
+              placeholder={teacher ? "Filtruj tematy, wymagania, kody…" : "Szukaj tematu…"}
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               aria-label="Filtruj"
             />
-            <select
-              className="input"
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value as LessonStatus | "all")}
-              aria-label="Status"
-            >
-              <option value="all">każdy status</option>
-              {Object.entries(LESSON_STATUS).map(([k, v]) => (
-                <option key={k} value={k}>
-                  {v.label}
-                </option>
-              ))}
-            </select>
+            {teacher && (
+              <select className="input" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as LessonStatus | "all")} aria-label="Status">
+                <option value="all">każdy status</option>
+                {Object.entries(LESSON_STATUS).map(([k, v]) => (
+                  <option key={k} value={k}>
+                    {v.label}
+                  </option>
+                ))}
+              </select>
+            )}
             <button className="btn btn-sm" onClick={() => setOpen(allOpen ? new Set() : new Set(tb.chapters.map((c) => c.id)))}>
               {allOpen ? "Zwiń wszystko" : "Rozwiń wszystko"}
             </button>
           </>
         )}
+        <button className="btn btn-sm btn-ghost toc-teacher-toggle" aria-pressed={teacher} onClick={() => setTeacher(!teacher)}>
+          <span className="toc-switch" aria-hidden="true" /> Widok nauczyciela
+        </button>
       </div>
 
       {view === "mapa" ? (
@@ -337,7 +436,7 @@ export function TocPage() {
             const isOpen = open.has(chapter.id) || Boolean(filter) || statusFilter !== "all";
             const chDone = chapter.lessons.filter((l) => isDone(tb.id, l.id)).length;
             return (
-              <li key={chapter.id} className={`chapter${isOpen ? " is-open" : ""}`}>
+              <li key={chapter.id} id={`ch-${chapter.id}`} className={`chapter${isOpen ? " is-open" : ""}`}>
                 <button
                   className="chapter-head"
                   aria-expanded={isOpen}
@@ -350,12 +449,12 @@ export function TocPage() {
                     })
                   }
                 >
-                  <span className="chapter-no">{String(ci + 1).padStart(2, "0")}</span>
+                  <span className="chapter-no">{ci + 1}</span>
                   <span className="chapter-title">
                     <strong>{chapter.title}</strong>
                     <span className="muted">
                       {chapter.lessons.length} {plural(chapter.lessons.length, "temat", "tematy", "tematów")}
-                      {chapter.sections.length > 0 && <> · dział {chapter.sections.join(", ")}</>}
+                      {teacher && chapter.sections.length > 0 && <> · dział {chapter.sections.join(", ")}</>}
                     </span>
                   </span>
                   <span className="chapter-bar" aria-hidden="true">
@@ -388,8 +487,8 @@ export function TocPage() {
                               {l.summary && <span className="lesson-summary">{l.summary}</span>}
                             </span>
                           </button>
-                          <RequirementChips codes={l.requirements} index={data.requirements.index} color={color} />
-                          <span className={`pill ${LESSON_STATUS[l.status].cls}`}>{LESSON_STATUS[l.status].label}</span>
+                          {teacher && <RequirementChips codes={l.requirements} index={data.requirements.index} color="var(--el)" />}
+                          {teacher && <span className={`pill ${LESSON_STATUS[l.status].cls}`}>{LESSON_STATUS[l.status].label}</span>}
                           {l.hasContent && (
                             <Link to={`/lekcja/${tb.id}/${l.id}`} className="lesson-go" aria-label="Otwórz lekcję">
                               →
@@ -414,11 +513,12 @@ export function TocPage() {
           chapterNo={tb.chapters.indexOf(drawer.chapter) + 1}
           lessonNo={drawer.chapter.lessons.indexOf(drawer.lesson) + 1}
           index={data.requirements.index}
-          color={color}
+          color="var(--el)"
           textbookId={tb.id}
           onClose={() => setDrawer(null)}
         />
       )}
     </div>
+    </AppFrame>
   );
 }

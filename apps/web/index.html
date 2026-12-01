@@ -7,6 +7,18 @@
     <meta name="description" content="Podręcznik XXI – darmowy, otwarty i interaktywny podręcznik dla szkoły podstawowej i liceum. Bez logowania, zgodny z polską podstawą programową." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Podręcznik XXI</title>
+    <script>
+      // Motyw i rodzaj powłoki ustawiamy przed pierwszym malowaniem strony – bez mignięcia ciemnego tła w jasnym motywie.
+      (function () {
+        try {
+          var d = document.documentElement;
+          var t = localStorage.getItem("pxxi:theme");
+          if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          d.dataset.theme = t;
+          if (/^\/(lekcja\/|podrecznik\/|podreczniki(\/|$))/.test(location.pathname)) d.dataset.shell = "app";
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,0 +1,30 @@
+/* stan bazowy: wejście i warstwa ukryta jako obrysy, wyjście wypełnione */
+.si-technologie-przelomowe-w1,
+.si-technologie-przelomowe-w2 {
+  opacity: 0;
+}
+/* sygnał: wyjście gaśnie, potem co ok. 0,5 s zapala się kolejna warstwa; wejście i ukryta gasną na końcu */
+.si-technologie-przelomowe-w1 {
+  animation: si-technologie-przelomowe-w1 6s ease-in-out infinite;
+}
+.si-technologie-przelomowe-w2 {
+  animation: si-technologie-przelomowe-w2 6s ease-in-out infinite;
+}
+.si-technologie-przelomowe-w3 {
+  animation: si-technologie-przelomowe-w3 6s ease-in-out infinite;
+}
+@keyframes si-technologie-przelomowe-w1 {
+  0%, 12% { opacity: 0; }
+  17%, 40% { opacity: 1; }
+  48%, 100% { opacity: 0; }
+}
+@keyframes si-technologie-przelomowe-w2 {
+  0%, 20% { opacity: 0; }
+  25%, 44% { opacity: 1; }
+  52%, 100% { opacity: 0; }
+}
+@keyframes si-technologie-przelomowe-w3 {
+  0%, 2% { opacity: 1; }
+  8%, 28% { opacity: 0; }
+  33%, 100% { opacity: 1; }
+}
