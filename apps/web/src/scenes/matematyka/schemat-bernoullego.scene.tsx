@@ -21,6 +21,9 @@ import { Label } from "./trygonometria-trojkata-wspolne";
 import { clamp, indeks, num } from "./wykladnicza-hiperbola-i-ciagi-wspolne";
 
 const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b));
+/** „z 1 sukcesem”, „z 3 sukcesami” */
+const zSukcesami = (k: number) => (k === 1 ? "z 1 sukcesem" : `z ${k} sukcesami`);
+
 function C(n: number, k: number): number {
   if (k < 0 || k > n) return 0;
   let r = 1;
@@ -105,7 +108,8 @@ export default function SchematBernoullego() {
         let s = 0;
         for (let b = 0; b < L; b++) if (((i >> (L - 1 - b)) & 1) === 0) s++;
         const x = tree.x + ((i + 0.5) / ile) * tree.w;
-        const y = tree.y + 10 + (L / n) * (tree.h - 34);
+        // liście kończą się wyżej niż ramka drzewa: pod nimi stoją ich liczby i zdanie o podświetlonych ścieżkach
+        const y = tree.y + 10 + (L / n) * (tree.h - 50);
         row.push({ x, y, s });
       }
       poziomy.push(row);
@@ -214,7 +218,7 @@ export default function SchematBernoullego() {
               {`drzewo miałoby 2${sup(n)} = ${2 ** n} ścieżek`}
             </text>
             <text x={tree.x + tree.w / 2} y={tree.y + tree.h / 2 + 2} textAnchor="middle" fontSize={fs} fill={P.text} fontFamily={FONT}>
-              {`ścieżek z ${k} sukcesami: C(${n}, ${k}) = ${C(n, k)}`}
+              {`ścieżek ${zSukcesami(k)}: C(${n}, ${k}) = ${C(n, k)}`}
             </text>
           </g>
         )}
@@ -247,7 +251,7 @@ export default function SchematBernoullego() {
             ))}
             <text x={tree.x + tree.w / 2} y={tree.y + tree.h + 6} textAnchor="middle" fontSize={fs - 1} fill={P.accent} fontWeight={600} fontFamily={FONT}>
               {zakres === "dokladnie"
-                ? `ścieżki z ${k} sukcesami: ${C(n, k)}, każda ma p${sup(k)}q${sup(n - k)}`
+                ? `ścieżki ${zSukcesami(k)}: ${C(n, k)}, każda ma p${sup(k)}q${sup(n - k)}`
                 : `podświetlone ścieżki: ${liczbaSciezek} z ${2 ** n}`}
             </text>
           </g>

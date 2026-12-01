@@ -10,6 +10,7 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 
 ### Zmieniono
 - `withoutLesson`: 7 wymagań przekrojowych (I.2, I.3, I.4, I.6, I.8, I.10, I.15) jest oznaczonych jako celowo bez własnej lekcji – ćwiczą je lekcje wszystkich działów. Nie obniżają już wskaźnika gotowości materiału klas 1–3.
+- Scena `fizyka/rozszerzalnosc-cieplna`: podpis działki „0,01 mm” przeniesiony na środek tarczy czujnika – nie nachodzi na liczby 40–60.
 
 ## [0.2.0] – 2026-12-01
 

@@ -6,6 +6,11 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.1] – 2026-12-01
+
+### Poprawiono
+- Scena `fizyka/kondensator`: podpis „żarówka” stoi nad żarówką i nie nachodzi na pasek energii kondensatora.
+
 ## [0.2.0] – 2026-12-01
 
 ### Dodano

@@ -6,6 +6,11 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.1] – 2026-12-01
+
+### Poprawiono
+- Scena `biologia/bakterie-podzial` (lekcja „bakterie-gdzie-i-jak-zyja”): podpis krętków mieści się w ramce („spiralne, np. w boreliozie”).
+
 ## [0.2.0] – 2026-12-01
 
 ### Dodano

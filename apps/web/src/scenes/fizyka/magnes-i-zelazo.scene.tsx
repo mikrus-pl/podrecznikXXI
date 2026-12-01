@@ -108,8 +108,17 @@ export default function MagnesIZelazo() {
 
   /* ── magnesiki ── */
   const baza = useMemo(() => {
+    // Kierunki losujemy parami przeciwnych sobie: bez magnesu pola magnesików znoszą się wtedy dokładnie (M = 0).
+    // Przy dwunastu zupełnie losowych kierunkach średnia wychodziła ok. 0,3 i podpis twierdził, że sztabka,
+    // która jeszcze nie spotkała magnesu, „jest magnesem”.
     const r = seeded(7);
-    return Array.from({ length: KOLUMNY * WIERSZE }, () => r() * Math.PI * 2);
+    const pary = Array.from({ length: (KOLUMNY * WIERSZE) / 2 }, () => r() * Math.PI * 2);
+    const wszystkie = [...pary, ...pary.map((a) => a + Math.PI)];
+    for (let i = wszystkie.length - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      [wszystkie[i], wszystkie[j]] = [wszystkie[j]!, wszystkie[i]!];
+    }
+    return wszystkie;
   }, []);
   const pozycje = useMemo(
     () =>

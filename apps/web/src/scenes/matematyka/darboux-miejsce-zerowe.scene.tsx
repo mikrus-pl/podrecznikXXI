@@ -131,7 +131,8 @@ export default function DarbouxMiejsceZerowe() {
   const wzorW = F.wzor.length;
   const top = (narrow ? 8 : 10) + (wzorW + 2) * rowH;
   const dol = narrow ? 52 : 46;
-  const box = { x: narrow ? 12 : 16, y: top + 4, w: 0, h: 0 };
+  // odstęp pod nagłówkiem: strzałka osi y i jej podpis wystają ponad wykres i nachodziły na ostatni wiersz
+  const box = { x: narrow ? 12 : 16, y: top + 16, w: 0, h: 0 };
   box.w = W - box.x - (narrow ? 22 : 28);
   box.h = H - box.y - dol - 8;
   const o = osie(box, xmin, xmax, ymin, ymax, false);

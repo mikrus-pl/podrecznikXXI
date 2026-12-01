@@ -314,7 +314,8 @@ export default function Kondensator() {
         {jasnosc > 0.01 && <circle cx={cx} cy={yBot} r={20 + 34 * jasnosc} fill={`url(#kond-blask-${uid})`} opacity={jasnosc} />}
         <circle cx={cx} cy={yBot} r={16} fill={jasnosc > 0.01 ? F.light : F.ink} fillOpacity={jasnosc > 0.01 ? 0.25 + 0.6 * jasnosc : 1} stroke={rozladowanie ? wireOn : wireOff} strokeWidth={2.2} />
         <path d={`M${cx - 17},${yBot} L${cx - 7},${yBot} L${cx - 4},${yBot - 6} L${cx},${yBot + 6} L${cx + 4},${yBot - 6} L${cx + 7},${yBot} L${cx + 17},${yBot}`} fill="none" stroke={jasnosc > 0.05 ? F.light : F.muted} strokeWidth={1.8} />
-        <text x={cx} y={yBot + 36} textAnchor="middle" fontFamily={FONT} fontSize={14} fill={F.muted}>
+        {/* podpis nad żarówką, wewnątrz obwodu – pod spodem stoją paski energii */}
+        <text x={cx} y={yBot - 26} textAnchor="middle" fontFamily={FONT} fontSize={14} fill={F.muted}>
           żarówka
         </text>
       </SvgPart>

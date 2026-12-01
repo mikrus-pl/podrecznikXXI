@@ -254,7 +254,7 @@ function Pret({ W }: { W: number }) {
         })}
         <line x1={mcx} y1={mcy} x2={mcx + Math.sin(aMala) * (mr - 2)} y2={mcy - Math.cos(aMala) * (mr - 2)} stroke={F.text} strokeWidth={1.6} strokeLinecap="round" />
         {!narrow && (
-          <text x={cxD} y={cy + R * 0.42} textAnchor="middle" fontSize={13} fill={F.dim} fontFamily={FONT}>
+          <text x={cxD} y={cy + 17} textAnchor="middle" fontSize={11} fill={F.dim} fontFamily={FONT}>
             0,01 mm
           </text>
         )}

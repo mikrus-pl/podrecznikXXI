@@ -6,6 +6,11 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.1] – 2026-12-01
+
+### Poprawiono
+- Scena `fizyka/magnes-i-zelazo`: kierunki domen bez magnesu znoszą się dokładnie. Wcześniej przypadkowy układ dawał namagnesowanie ok. 0,3 i podpis twierdził, że sztabka żelaza, która nie spotkała magnesu (krok 1) albo od której magnes zabrano (krok 4), „jest magnesem” – wbrew tekstowi lekcji.
+
 ## [0.2.0] – 2026-12-01
 
 ### Dodano

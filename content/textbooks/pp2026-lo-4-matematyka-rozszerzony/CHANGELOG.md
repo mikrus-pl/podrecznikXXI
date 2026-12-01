@@ -6,6 +6,12 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.1] – 2026-12-01
+
+### Poprawiono
+- Scena `matematyka/schemat-bernoullego`: zdanie o podświetlonych ścieżkach nie zasłania liczb pod liśćmi drzewa; poprawna odmiana („z 1 sukcesem”).
+- Scena `matematyka/darboux-miejsce-zerowe`: wniosek nad wykresem nie nachodzi na strzałkę osi y.
+
 ## [0.2.0] – 2026-12-01
 
 ### Dodano

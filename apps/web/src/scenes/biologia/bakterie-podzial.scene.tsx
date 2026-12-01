@@ -128,7 +128,7 @@ function Ksztalty() {
         <Przecinek x={110} y={456} rot={8} />
         <Przecinek x={210} y={450} rot={-28} />
       </Panel>
-      <Panel id="kretki" x={306} y={308} nazwa="krętki" przyklad="spiralne, np. bakterie boreliozy">
+      <Panel id="kretki" x={306} y={308} nazwa="krętki" przyklad="spiralne, np. w boreliozie">
         <Kretek x={450} y={372} rot={-8} />
         <Kretek x={430} y={448} rot={10} />
       </Panel>
