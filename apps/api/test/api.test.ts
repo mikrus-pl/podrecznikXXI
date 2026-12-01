@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import type { GlossaryResponse, LessonResponse, MapResponse, OfferingsResponse, RequirementSetResponse, SearchResponse, TocResponse } from "@podrecznik/shared";
 import { buildApp } from "../src/app.js";
 import { ContentStore } from "../src/content/store.js";
-import { cleanTitle, generateTextbook, lessonTitleFromRequirement, sectionsForGrade } from "../src/content/toc.js";
+import { cleanTitle, generateTextbook, gradeCoverage, lessonTitleFromRequirement, sectionsForGrade } from "../src/content/toc.js";
 
 const FIXTURES = join(dirname(fileURLToPath(import.meta.url)), "fixtures/content");
 let store: ContentStore;
@@ -68,6 +68,32 @@ describe("generator spisu treści", () => {
     };
     const subject = store.subject("historia");
     expect([4, 5, 6, 7, 8].map((g) => sectionsForGrade(set, g, subject).map((s) => s.code))).toEqual([["A"], ["B"], ["C"], ["D"], ["E"]]);
+  });
+
+  it("liczy pokrycie klasy z planu opracowanych podręczników, nie z podziału proporcjonalnego", () => {
+    const item = (code: string) => ({ code, text: code });
+    const set = {
+      ...store.resolveSet("pp2024", "sp", "historia", null, null)!.set,
+      grades: [1, 2],
+      sections: [
+        { code: "A", title: "A", items: [item("A.1"), item("A.2"), item("A.3")] },
+        { code: "B", title: "B", items: [item("B.1"), item("B.2"), item("B.3")] },
+        { code: "C", title: "C", items: [{ code: "C.1", text: "grupa", items: [item("C.1.a"), item("C.1.b")] }] },
+        { code: "D", title: "D", items: [item("D.1"), item("D.2")] },
+      ],
+    };
+    const subject = store.subject("historia");
+    // podręcznik kl. 1 realizuje dział B, a kl. 2 – działy A i C (odwrotnie niż podział proporcjonalny); działu D nie ma nikt
+    const lessons = new Map([
+      [1, new Set(["B.1", "B.2"])],
+      [2, new Set(["A.1", "C.1"])],
+    ]);
+    // kl. 1: B.1 i B.2 pokryte, brak B.3
+    expect(gradeCoverage(set, 1, subject, lessons)).toEqual({ total: 3, covered: 2 });
+    // kl. 2: A.1 oraz oba podpunkty grupy C.1 pokryte; braki A.2, A.3 i – z podziału proporcjonalnego – cały dział D
+    expect(gradeCoverage(set, 2, subject, lessons)).toEqual({ total: 7, covered: 3 });
+    // wymaganie zrealizowane w innej klasie (B.2, B.3) nie jest brakiem kl. 1; brakiem jest nietknięty dział A ze szkicu
+    expect(gradeCoverage(set, 1, subject, new Map([[1, new Set(["B.1"])], [2, new Set(["B.2", "B.3"])]]))).toEqual({ total: 4, covered: 1 });
   });
 
   it("porządkuje tytuły działów", () => {

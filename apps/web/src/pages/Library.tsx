@@ -50,8 +50,8 @@ function levelKey(ref: ClassRef, subjectId: string) {
 
 /**
  * Postęp ucznia i gotowość materiału na jednym pasku: pełny kolor – ukończone tematy, jasny – gotowe lekcje,
- * kreskowany koniec – część materiału klasy, do której lekcji jeszcze nie ma. Gdy podręcznik będzie kompletny,
- * kreskowana część i drugi wiersz znikną same.
+ * kreskowany koniec – część materiału klasy, do której lekcji jeszcze nie ma. Przy komplecie kreskowana część znika,
+ * a drugi wiersz mówi „komplet”.
  */
 function ShelfMeter({ done, lessons, ready, loading }: { done: number; lessons: number; ready: number | null; loading?: boolean }) {
   const pct = loading || ready === null ? null : Math.min(100, Math.round(ready * 100));
@@ -74,12 +74,18 @@ function ShelfMeter({ done, lessons, ready, loading }: { done: number; lessons: 
             {done} z {lessons} {plural(lessons, "tematu", "tematów", "tematów")}
           </dd>
         </div>
-        {!complete && (
-          <div title={pct === null ? undefined : "Tyle wymagań podstawy programowej dla tej klasy obejmują gotowe lekcje. Reszta jest w przygotowaniu."}>
-            <dt>Materiał klasy</dt>
-            <dd>{loading ? "…" : pct === null ? "w budowie" : `gotowy w ${pct}%`}</dd>
-          </div>
-        )}
+        <div
+          title={
+            pct === null
+              ? undefined
+              : complete
+                ? "Gotowe lekcje obejmują wszystkie wymagania podstawy programowej dla tej klasy."
+                : "Tyle wymagań podstawy programowej dla tej klasy obejmują gotowe lekcje. Reszta jest w przygotowaniu."
+          }
+        >
+          <dt>Materiał klasy</dt>
+          <dd>{loading ? "…" : pct === null ? "w budowie" : complete ? "komplet" : `gotowy w ${pct}%`}</dd>
+        </div>
       </dl>
     </div>
   );
@@ -117,7 +123,10 @@ function BookTile({ book, subject, cls, versionId, featured }: { book: ShelfBook
   const req = toc.data?.requirements;
   const ready = req && req.total > 0 && req.covered > 0 ? req.covered / req.total : null;
 
-  const levelSwitch = named.length > 1 && (
+  const levelSwitch = named.length === 1 ? (
+    // liceum, klasa z jednym zakresem: bez przełącznika, ale z podpisem, którego zakresu jest podręcznik
+    <p className="lib-book-note">zakres {named[0]}</p>
+  ) : named.length > 1 && (
     <div className="lib-levels">
       <div className="segmented" role="group" aria-label={`Zakres – ${book.name}`}>
         {named.map((l) => {

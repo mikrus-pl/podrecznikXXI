@@ -103,6 +103,81 @@ export function sectionsForGrade(set: RequirementSet, grade: number, subject: Su
     .filter((s) => s.items.length > 0 || Boolean(s.intro));
 }
 
+/** Wymagania-liście (bez nagłówków grup) z kodami nadrzędnych grup – lekcja wskazująca grupę obejmuje jej podpunkty. */
+function leavesOf(sections: RequirementSection[]): { code: string; sectionCode: string; path: string[] }[] {
+  const out: { code: string; sectionCode: string; path: string[] }[] = [];
+  const walk = (items: RequirementItem[] | undefined, sectionCode: string, above: string[]) => {
+    for (const it of items ?? []) {
+      const path = [...above, it.code];
+      if (it.items && it.items.length > 0) walk(it.items, sectionCode, path);
+      else out.push({ code: it.code, sectionCode, path });
+    }
+  };
+  for (const s of sections) walk(s.items, s.code, []);
+  return out;
+}
+
+/**
+ * Pokrycie wymagań klasy przez gotowe lekcje (ile materiału klasy jest gotowe).
+ *
+ * Podstawa programowa opisuje wymagania dla całego etapu (np. klasy VII–VIII albo całe liceum), nie dla klasy.
+ * Podział proporcjonalny z `sectionsForGrade` wystarcza do szkicu spisu treści, ale opracowane podręczniki układają
+ * działy po swojemu (fizyka w liceum: kl. 1 – działy I–VI, kl. 2 – VII–IX), więc liczone nim pokrycie bywało zerowe
+ * mimo kompletu lekcji. Dlatego w przedmiocie sekwencyjnym zakres klasy wynika z planu podręczników:
+ * - wymaganie, które obejmuje lekcja tej klasy, należy do tej klasy i jest pokryte;
+ * - wymaganie, którego nie obejmuje żadna lekcja, jest brakiem klasy realizującej najwięcej z jego działu,
+ *   a gdy działu nie tknął żaden podręcznik – klasy, której przypada z podziału proporcjonalnego.
+ * W przedmiocie spiralnym każda klasa realizuje wszystkie działy, więc zakres zostaje taki jak w szkicu.
+ *
+ * `lessonCodes`: kody wymagań z lekcji z treścią – osobno dla każdej klasy etapu, która ma opracowany podręcznik.
+ */
+export function gradeCoverage(
+  set: RequirementSet,
+  grade: number,
+  subject: Subject | null,
+  lessonCodes: Map<number, Set<string>>,
+): { total: number; covered: number } {
+  const cites = (g: number, path: string[]) => {
+    const codes = lessonCodes.get(g);
+    return codes ? path.some((c) => codes.has(c)) : false;
+  };
+  const sketch = leavesOf(sectionsForGrade(set, grade, subject));
+
+  const spiral = subject?.distribution !== "sequential" || set.stage === "sp-1-3";
+  if (spiral) return { total: sketch.length, covered: sketch.filter((l) => cites(grade, l.path)).length };
+
+  const all = leavesOf(set.sections);
+  const grades = [...lessonCodes.keys()].sort((a, b) => a - b);
+  // ile wymagań każdego działu obejmują lekcje poszczególnych klas
+  const share = new Map<string, Map<number, number>>();
+  for (const l of all)
+    for (const g of grades)
+      if (cites(g, l.path)) {
+        const m = share.get(l.sectionCode) ?? new Map<number, number>();
+        m.set(g, (m.get(g) ?? 0) + 1);
+        share.set(l.sectionCode, m);
+      }
+  const inSketch = new Set(sketch.map((l) => l.code));
+
+  let covered = 0;
+  let missing = 0;
+  for (const l of all) {
+    if (cites(grade, l.path)) {
+      covered++;
+      continue;
+    }
+    if (grades.some((g) => cites(g, l.path))) continue; // obejmuje je inna klasa
+    const owners = share.get(l.sectionCode);
+    if (owners) {
+      // przy remisie brak przypada młodszej klasie
+      let best = grades[0]!;
+      for (const g of grades) if ((owners.get(g) ?? 0) > (owners.get(best) ?? 0)) best = g;
+      if (best === grade) missing++;
+    } else if (inSketch.has(l.code)) missing++;
+  }
+  return { total: covered + missing, covered };
+}
+
 /** Tytuł działu z PDF bywa zakończony myślnikiem lub kropką — porządkujemy. */
 export function cleanTitle(title: string, fallback = "Wprowadzenie"): string {
   const t = title.replace(/\s+/g, " ").replace(/[\s–—\-.:;,]+$/u, "").trim();

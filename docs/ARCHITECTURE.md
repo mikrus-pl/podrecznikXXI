@@ -52,7 +52,7 @@ ImplementationMatrix                ← content/catalog/implementation-matrix.js
 | `GET /api/map` | mapa projektu: każda podstawa × szkoła × klasa × przedmiot ze stanem (lekcje / rozkład / szkic z podstawy / brak danych), liczbą lekcji i lekcji ze sceną (`lessonsWithScene` – treść lekcji zawiera blok ` ```scene `); w `totals` także liczba podręczników |
 | `GET /api/offerings?versionId&school&grade` | przedmioty dostępne w konfiguracji (poziomy, warianty, liczba wymagań) |
 | `GET /api/curricula/:versionId/:school/:subjectId?level&variant` | zestaw wymagań (z rozwiązanym dziedziczeniem) |
-| `GET /api/toc/:versionId/:school/:grade/:subjectId?level&variant` | spis treści: podręcznik opracowany albo szkic z podstawy + indeks wymagań + pokrycie |
+| `GET /api/toc/:versionId/:school/:grade/:subjectId?level&variant` | spis treści: podręcznik opracowany albo szkic z podstawy + indeks wymagań + pokrycie (liczone z planu wszystkich opracowanych podręczników etapu – `gradeCoverage` w `content/toc.ts`) |
 | `GET /api/lessons/:textbookId/:lessonId` | lekcja (frontmatter, Markdown, wymagania, poprzednia/następna) |
 | `GET /api/search?q=` | wyszukiwarka: przedmioty, tematy lekcji, wymagania |
 
@@ -62,12 +62,19 @@ ImplementationMatrix                ← content/catalog/implementation-matrix.js
 |---|---|
 | `/` | strona główna: scena otwarcia (`hero/`), próbka lekcji z tezą i wymaganiem podstawy (`components/HomeDemo.tsx`), „Otwórz podręcznik” – przełącznik szkoła podstawowa / liceum i mapa pokrycia (`components/CoverageMap.tsx`), manifest, tabela przedmiotów |
 | `/nauka?v&s&g&subject&level&variant` | moduł nauczania (sekwencja startowa) — stan w adresie URL |
-| `/podrecznik/:v/:s/:g/:subject?level&variant` | interaktywny spis treści: lista + mapa wiedzy, postęp, pokrycie podstawy |
-| `/lekcja/:textbookId/:lessonId` | lekcja z widżetami, boczny spis, wymagania, oznaczanie ukończenia |
+| `/podreczniki`, `/podreczniki/:s/:g` | wejście ucznia: wybór klasy, potem półka przedmiotów z animowanymi ikonami, postępem i gotowością materiału; w liceum przełącznik „Podstawa / Rozszerzenie” (`pages/Library.tsx`, `lib/library.ts`) |
+| `/podreczniki/ikony` | strona robocza: przegląd ikon przedmiotów (`?only=`, `?t=` zatrzymuje animacje) |
+| `/podrecznik/:v/:s/:g/:subject?level&variant` | interaktywny spis treści: lista + mapa wiedzy, postęp, gotowość materiału; kody wymagań i pokrycie podstawy w „Widoku nauczyciela” |
+| `/lekcja/:textbookId/:lessonId` | lekcja w arkuszach (część po części albo cała), menu boczne z częściami lekcji, oznaczanie ukończenia; wymagania pod „Dla nauczyciela i rodzica” |
 | `/podstawa/:v/:s/:subject?level&variant&code` | przeglądarka podstawy programowej |
 | `/wersje` | kalkulator „która podstawa obowiązuje” + macierz wdrażania + karty wersji |
 
-Postęp ucznia jest na razie tylko w `localStorage` (bez kont, bez danych osobowych).
+Widoki nauki (`/podreczniki…`, `/podrecznik/…`, `/lekcja/…`) mają własną ramę: `components/shell/AppFrame.tsx` – pływające menu boczne
+(zwijane do listwy, na telefonie szuflada) i motyw jasny albo ciemny. Żetony motywu działają pod `<html data-shell="app" data-theme>`
+(`components/shell/shell.css`, `lib/theme.ts`; atrybuty ustawia skrypt w `index.html` jeszcze przed pierwszym rysowaniem).
+Pozostałe strony zachowują ciemny wygląd z górnym paskiem.
+
+Postęp ucznia, wybrana klasa, zakres i motyw są na razie tylko w `localStorage` (bez kont, bez danych osobowych).
 
 ## Ładowanie i pamięć podręczna
 

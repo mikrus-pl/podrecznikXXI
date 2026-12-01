@@ -25,7 +25,7 @@ import {
 } from "@podrecznik/shared";
 import { z } from "zod";
 import type { ContentStore } from "./content/store.js";
-import { generateTextbook, sectionsForGrade } from "./content/toc.js";
+import { generateTextbook, gradeCoverage } from "./content/toc.js";
 
 const normalize = (s: string) =>
   s
@@ -347,15 +347,16 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
 
     if (curated) {
       const manifest = curated.manifest;
-      const scopeCodes = resolved
-        ? new Set(
-            flattenRequirements(sectionsForGrade(resolved.set, grade, subject))
-              .map((r) => r.code),
-          )
-        : new Set<string>();
-      const covered = new Set<string>();
-      for (const ch of manifest.chapters)
-        for (const l of ch.lessons) if (l.hasContent) for (const c of l.requirements) if (scopeCodes.has(c)) covered.add(c);
+      // pokrycie liczymy z planu wszystkich opracowanych podręczników etapu (ten sam przedmiot, zakres i wariant)
+      const lessonCodes = new Map<number, Set<string>>();
+      for (const g of resolved?.set.grades ?? [grade]) {
+        const sibling = g === grade ? curated : store.curatedTextbook(textbookId({ versionId, school, grade: g, subjectId, level, variant }));
+        if (!sibling) continue;
+        const codes = new Set<string>();
+        for (const ch of sibling.manifest.chapters) for (const l of ch.lessons) if (l.hasContent) for (const c of l.requirements) codes.add(c);
+        lessonCodes.set(g, codes);
+      }
+      const coverage = resolved ? gradeCoverage(resolved.set, grade, subject, lessonCodes) : { total: 0, covered: 0 };
       return {
         textbook: manifest,
         origin: "curated",
@@ -364,8 +365,8 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
         requirements: {
           available: Boolean(resolved),
           resolvedFrom: resolved?.resolvedFrom ?? null,
-          total: scopeCodes.size,
-          covered: covered.size,
+          total: coverage.total,
+          covered: coverage.covered,
           index,
         },
         notice: resolved ? null : "Podręcznik istnieje, ale baza wiedzy nie ma jeszcze wymagań tej podstawy — powiązania z wymaganiami pokażą się po imporcie.",

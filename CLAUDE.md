@@ -32,6 +32,11 @@ npm run check:bundle         # po buildzie: sceny SVG i strona startowa nie ład
 - `packages/shared/src/schemas.ts` — schematy zod: jedno źródło prawdy dla formatu treści.
 - `apps/api/src/content/store.ts` — ładowanie treści; `toc.ts` — szkice spisów treści z podstawy; `routes.ts` — API.
 - `apps/web/src/components/widgets/` — widżety lekcji; rejestr w `LessonMarkdown.tsx`.
+- `apps/web/src/components/shell/` — rama widoków nauki (menu boczne, motyw jasny i ciemny); żetony motywu działają tylko
+  pod `<html data-shell="app">`, reszta portalu ma stały ciemny wygląd. Kolory w stylach widżetów bierz z żetonów (`var(--…)`).
+- `apps/web/src/components/subject-icons/` — animowane ikony przedmiotów (`icons/<id-przedmiotu>.tsx` + `.css`, rejestracja
+  automatyczna; zasady w `README.md`, przegląd na `/podreczniki/ikony`). Nowy przedmiot z lekcjami = nowa ikona.
+- `apps/web/src/pages/Library.tsx` — wejście ucznia `/podreczniki`: wybór klasy i półka przedmiotów.
 - `apps/web/src/scenes/<przedmiot>/<nazwa>.scene.tsx` — sceny 3D/SVG (rejestracja automatyczna); zestaw w `scenes/kit/`,
   instrukcja w `apps/web/src/scenes/README.md`, przykłady na stronie `/pracownia`.
 - `apps/web/src/hero/` — scena otwarcia strony głównej (czysty WebGL, bez three.js; instrukcja w `hero/README.md`).

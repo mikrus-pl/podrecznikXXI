@@ -335,9 +335,9 @@ export function TocPage() {
               <span className="muted">
                 {doneLessons} z {totalLessons} {plural(totalLessons, "tematu", "tematów", "tematów")}
               </span>
-              {readyPct !== null && readyPct < 100 && (
-                <span className="toc-ready" title="Tyle wymagań podstawy programowej dla tej klasy obejmują gotowe lekcje. Reszta jest w przygotowaniu.">
-                  materiał klasy gotowy w {readyPct}%
+              {readyPct !== null && (
+                <span className="toc-ready" title="Jaką część wymagań podstawy programowej dla tej klasy obejmują gotowe lekcje.">
+                  {readyPct < 100 ? `materiał klasy gotowy w ${readyPct}%` : "materiał klasy: komplet"}
                 </span>
               )}
             </span>
