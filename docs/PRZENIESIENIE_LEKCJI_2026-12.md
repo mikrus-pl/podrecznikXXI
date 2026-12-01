@@ -141,15 +141,117 @@ Razem: 613 lekcji przeniesionych, 70 pominiętych.
 - `pp2027-lo-3-fizyka-podstawowy/otwarte-problemy-wspolczesnej-fizyki` „Ciemna materia, ciemna energia i grawitacja kwantowa: granice naszej wiedzy” – Ciemna materia, ciemna energia, grawitacja kwantowa i ocena wiarygodności źródeł to treści nowej podstawy; rozszerzanie Wszechświata (III.5) pojawia się tylko stycznie i realizuje je lekcja o obiektach kosmicznych w kl. II.
 - `pp2027-lo-3-fizyka-podstawowy/symulacje-zjawisk-fizycznych-z-ai` „Projektowanie symulacji zjawisk fizycznych z pomocą narzędzi cyfrowych i AI” – Projekt tworzenia symulacji zjawisk z pomocą narzędzi AI – doświadczenie edukacyjne nowej podstawy bez odpowiednika w obecnej podstawie.
 
-## Luki – wymagania obecnej podstawy bez lekcji
+## Uzupełnienie luk (1 grudnia 2026)
 
-Do uzupełnienia nowymi lekcjami w podręcznikach obecnej podstawy.
+Po przeniesieniu policzono wymagania obecnej podstawy, których nie realizuje żadna lekcja. Tam, gdzie brakowało
+pojedynczych tematów, dopisano nowe lekcje (91) i sceny (56). Wszystkie mają status `szkic` i przeszły korektę językową.
+Każdy podręcznik ma w `CHANGELOG.md` listę nowych lekcji i wątpliwości merytoryczne do sprawdzenia.
 
-- **SP – matematyka**: Kl. 5–6: brak lekcji o systemie rzymskim (kl4-6.I.5), porównywaniu różnicowym i ilorazowym liczb naturalnych (II.5) i wyznaczaniu całości z danej części (IV.13) – w nowej podstawie część z tego jest w kl. IV. Kl. 7: żadna przeniesiona lekcja kl. 7 nie omawia osobno kątów wierzchołkowych, prostych równoległych z kątami odpowiadającymi i naprzemianległymi (kl7-8.VIII.1–3; są tylko w lekcjach kl. 5 i 6) ani nierówności trójkąta (VIII.5). Brakuje też zbiorów liczb na osi (x ≥ 1,5; kl7-8.X.1), środka odcinka w układzie współrzędnych (X.4 – tylko jedno zadanie), punktów kratowych na prostej AB (X.6) oraz tworzenia diagramów kołowych (XIII.2).
-- **SP – biologia**: Kl. V: brak lekcji o wirusach (II.2.1), bakteriach (II.3.1, II.3.2, II.3.4), grzybach i porostach (cały II.5), o królestwach (II.1.2) oraz o fermentacji i doświadczeniach z fotosyntezą (I.4), kiełkowaniem nasion (II.4.4.d), rozsiewaniem nasion (II.4.4.e) i rodzimymi drzewami (II.4.3.b, II.4.4.f); drogi szerzenia się chorób wirusowych i bakteryjnych (II.2.2, II.3.3) pokrywa dopiero lekcja w kl. VII. Kl. VI: grupy bezkręgowców i gromady kręgowców mają tylko po jednej lekcji przeglądowej – brakuje środowisk, trybu życia, rozmnażania, rozwoju i znaczenia (punkty a, c–e w II.6.2–II.6.12) oraz wpływu człowieka na różnorodność kręgowców (II.6.13.c). Kl. VII: brak układu odpornościowego poza szczepieniami (węzły chłonne, odporność wrodzona i nabyta, alergia, AIDS – III.5.1, III.5.2, III.5.5, III.5.6), pomiaru ciśnienia tętniczego (III.4.5), doświadczenia z wykrywaniem CO₂ i pary wodnej w wydychanym powietrzu (III.6.3) i analizy ulotek leków (IV.2 tylko w części o suplementach); choroby układu krążenia i oddechowego (III.4.7, III.6.5) są tylko wzmiankowane. Kl. VIII: brak replikacji DNA (V.2), mitozy i mejozy (V.4 tylko zapowiedziane w kl. VII), nowotworów (V.5), dziedziczenia grup krwi (V.8), zespołu Downa (V.10), poziomów różnorodności biologicznej (VIII.1) oraz zasobów odnawialnych i nieodnawialnych (VII.8 tylko częściowo).
-- **SP – chemia**: Kl. VII: brak lekcji o właściwościach substancji codziennego użytku i obliczeniach z gęstością (I.1, I.10), stanach skupienia i różnicy mieszanina–związek chemiczny (I.3, I.7), powłokach elektronowych, elektroujemności, rodzajach wiązań i właściwościach związków kowalencyjnych i jonowych (II.2, II.6, II.8, II.11 – tylko częściowo), reakcjach egzo- i endotermicznych (III.3) oraz o otrzymywaniu tlenu, składzie powietrza, gazach szlachetnych, ozonie i korozji (IV.1, IV.2.b, IV.2.c, IV.5, IV.6); z V.1 brakuje koloidów i zawiesin. Kl. VIII: brak otrzymywania wodorotlenków i kwasów (VI.2), dysocjacji soli i reakcji strąceniowych (VII.4, VII.5), alkenów, alkinów i polietylenu (VIII.5–VIII.8), glicerolu, kwasów karboksylowych i estrów (IX.3–IX.6) oraz prawie całego działu X (kwasy tłuszczowe, tłuszcze, aminokwasy, białka, cukry – jest tylko denaturacja białka etanolem).
-- **SP – fizyka**: W kl. VII żadna lekcja nie realizuje działu IV (zjawiska cieplne: temperatura i skale, energia wewnętrzna i ciepło, przewodnictwo, konwekcja, zmiany stanów skupienia) ani V.1–V.2, V.9.a (masa i gęstość, wyznaczanie gęstości) i V.8 (siły międzycząsteczkowe, napięcie powierzchniowe); brakuje też II.1–II.2 (względność ruchu, tor i droga), ilościowego odczytu z wykresów ruchu (II.6, II.9) i I.6 (cyfry znaczące). W kl. VIII nie ma lekcji o elektroskopie, indukcji elektrostatycznej i ładunku elementarnym (VI.4–VI.6), o elektromagnesie i silniku elektrycznym (VII.3, VII.5, VII.6), o zwierciadłach sferycznych (IX.2 w części, IX.4), soczewkach i wadach wzroku (IX.7–IX.8) ani o rozszczepieniu światła w pryzmacie i laserze (IX.9–IX.10).
-- **LO – matematyka**: Zakres podstawowy: twierdzenie cosinusów i rozpoznawanie rodzaju trójkąta (VII.3, VIII.2), równanie okręgu i postać ogólna prostej (IX.4, IX.2), funkcja logarytmiczna (V.14), mnożenie i dzielenie wyrażeń wymiernych (II.4) oraz twierdzenie Talesa (VIII.7) są w przeniesionych lekcjach tylko w podręcznikach rozszerzonych – uczeń zakresu P ich nie dostanie. Brak też lekcji P o własnościach kątów i przekątnych czworokątów (VIII.4), o dominancie (XII.2) i o logarytmach o dowolnej (nienaturalnej) podstawie (część I.9). Zakres rozszerzony: brak schematu Bernoullego (XII.2), własności Darboux (XIII.2), dowodzenia monotoniczności funkcji (V.3) oraz wzorów aⁿ − bⁿ i (a ± b)ⁿ (część II.5); dla klasy I nie ma źródła, więc nie powstaje pp2026-lo-1-matematyka-rozszerzony.
-- **LO – biologia**: Żadna przeniesiona lekcja nie pokrywa działów I (chemizm życia), IV (podziały komórkowe), VI (ekspresja informacji genetycznej) i VII (genetyka klasyczna) ani większości działu VIII (inżynieria genetyczna, GMO, PCR, terapia genowa – VIII.3–VIII.10). Z budowy człowieka brakuje m.in. tkanek (V.1.1), trawienia i budowy przewodu pokarmowego (V.2.2, V.2.4, V.2.6, V.2.8–V.2.11), budowy układu oddechowego i automatyzmu serca (V.4.1, V.4.9), gruczołów dokrewnych, stresu, wzrostu i tarczycy (V.6.1, V.6.4–V.6.6), impulsu nerwowego, mózgu, zmysłów i snu (V.7.1, V.7.5–V.7.10, V.7.12), układu ruchu (V.8) oraz V.3.4–V.3.5, V.5.4–V.5.5, V.9.2, V.10.1, V.10.5, V.10.7. Nie są też pokryte II.5 w części jądra komórkowego, enzymy (III.2.1–III.2.2), źródła wiedzy o ewolucji i antropogeneza (IX.1–IX.2, IX.9–IX.10), czynniki i nisza ekologiczna, cechy populacji i zależności międzygatunkowe (X.2–X.3, X.5–X.10) oraz XI.1–XI.2 i XI.4–XI.6.
-- **LO – chemia**: W kl. I bez pokrycia zostają m.in.: mol, objętość molowa gazów i wzór empiryczny (I.1, I.3–I.4), podpowłoki i bloki s, p (II.1–II.2), wiązania σ i π oraz alotropia węgla (III.3, III.6), cały dział IV (kinetyka i energetyka reakcji), pH, stopień dysocjacji i odczyn roztworów soli (VI.2–VI.4), stężenie molowe (V.2), systematyka i nazewnictwo związków nieorganicznych (VII.1–VII.2, VII.5–VII.6, VII.8, VII.10), bilans elektronowy (VIII.4), SEM i korozja (IX.3, IX.5), pasywacja i reakcje niemetali (X.3, X.5) oraz cały dział XI. W chemii organicznej brakuje reakcji węglowodorów (XIII.1–XIII.3), reakcji alkoholi i fenoli (XIV.2, XIV.4), aldehydów i ketonów (XV), otrzymywania i reakcji kwasów karboksylowych (XVI.2, XVI.4–XVI.5), hydroksykwasów (XVI.6.b), amin, aminokwasów, białek i cukrów (XVIII–XX), klasyfikacji reakcji organicznych (XII.5) oraz gleby (XXII.1) i środków czystości (XXI.5).
-- **LO – fizyka**: Kl. I: brak prawa Hooke'a (IV.1), przemian energii w ruchu drgającym (IV.3), rezonansu (IV.4, IV.5.b), rozszerzalności cieplnej (V.1, V.6.b) i wprost zapisanej I zasady termodynamiki (V.3), a w prądzie – metali i półprzewodników (VII.2), łączenia ogniw (VII.7, VII.9.b) i diody (VII.8, VII.9.c); w fizyce jądrowej brak czasu połowicznego rozpadu (XI.5) i zastosowań promieniotwórczości (XI.8). Kl. III: brak kondensatora (VI.4, VI.5.b) oraz z optyki – powierzchni falowych (IX.1), efektu Dopplera (IX.4), odbicia i załamania światła ze światłowodem (IX.5) i rozpraszania światła (IX.9.b). Kl. II pokrywa działy II i III niemal w całości; zasadę zachowania pędu pominięto, bo jest tylko w zakresie rozszerzonym.
+| Podręcznik | Nowe lekcje | Nowe rozdziały i najważniejsze tematy |
+|---|---|---|
+| `pp2025-sp-5-matematyka` | 1 | obliczanie całości z danej części |
+| `pp2025-sp-6-matematyka` | 1 | długości krawędzi graniastosłupa |
+| `pp2025-sp-7-matematyka` | 8 | kąty wierzchołkowe, proste równoległe, kąty w trójkącie, nierówność trójkąta, zbiory na osi, środek odcinka i punkty kratowe, diagram kołowy, rozwiązanie zadania jako wyrażenie |
+| `pp2025-sp-5-biologia` | 11 | rozdział „Systematyka, wirusy, bakterie i grzyby”; mchy i paprociowe, drzewa iglaste i liściaste, rozsiewanie nasion, kiełkowanie |
+| `pp2025-sp-7-biologia` | 5 | układ limfatyczny i odporność, alergia i AIDS, ciśnienie krwi, choroby układu oddechowego, wydychane powietrze |
+| `pp2025-sp-8-biologia` | 4 | replikacja DNA, nowotwory, grupy krwi, poziomy różnorodności |
+| `pp2025-sp-7-chemia` | 10 | rozdział „Powietrze i jego składniki”; gęstość, powłoki i grupy, wiązania i elektroujemność, mieszanina a związek, egzo- i endotermiczne, korozja |
+| `pp2025-sp-8-chemia` | 10 | rozdziały „Paliwa i węglowodory” oraz „Alkohole, kwasy karboksylowe i estry”; otrzymywanie wodorotlenków i kwasów, dysocjacja soli, strącanie |
+| `pp2025-sp-7-fizyka` | 8 | rozdział „Właściwości materii”; cyfry znaczące, względność ruchu, wykresy ruchu, pomiar prędkości, pokazy ciśnienia cieczy |
+| `pp2025-sp-8-fizyka` | 10 | rozdział „Magnetyzm”; elektroskop i indukcja, przewodniki i izolatory, zwierciadła, soczewki, wady wzroku, rozszczepienie |
+| `pp2026-lo-1/2/3-matematyka-podstawowy` | 6 | równania sprzeczne i tożsamościowe, czworokąty, Tales, wyrażenia wymierne, twierdzenie cosinusów, równanie okręgu |
+| `pp2026-lo-2/4-matematyka-rozszerzony` | 4 | dowodzenie monotoniczności, trzy prostopadłe, schemat Bernoullego, własność Darboux |
+| `pp2026-lo-1-fizyka-podstawowy` | 8 | prawo Hooke'a, energia drgań i rezonans, rozszerzalność cieplna, ogniwa i Kirchhoff, półprzewodniki, dioda, połowiczny rozpad, zastosowania promieniotwórczości |
+| `pp2026-lo-3-fizyka-podstawowy` | 5 | rozdział „Fale i ich rozchodzenie się”; kondensator, Doppler, światłowód, rozpraszanie |
+
+**Celowo bez lekcji** – SP matematyka `kl4-6.I.1–I.5`, `II.1–II.3`, `II.5`, `IV.1`, `IV.2`, `IV.5`, `VII.1`, `VII.3`, `VIII.5`:
+to materiał klasy IV starej podstawy. Obecni uczniowie kl. V–VI przerobili go w kl. IV, a kl. IV uczy się już według nowej
+podstawy (`pp2026-sp-4-matematyka`). W fizyce LO kody `I.x` to umiejętności przekrojowe, realizowane we wszystkich lekcjach.
+
+## Co jeszcze trzeba dorobić – całe działy (do decyzji)
+
+Tu nie brakuje pojedynczych lekcji, tylko całych działów podstawy. Każdy taki dział to nowy rozdział (albo kilka)
+z powtórką i sprawdzianem. Propozycje lekcji poniżej są szkicem: kolejność i podział mogą się zmienić przy pisaniu.
+
+### SP – fizyka kl. VII: dział IV „Zjawiska cieplne” (ok. 6 lekcji + powtórka i sprawdzian)
+
+1. Temperatura i równowaga termiczna; skale Celsjusza i Kelvina (IV.1, IV.2).
+2. Energia wewnętrzna: praca i ciepło; temperatura a ruch cząsteczek (IV.3, IV.4, IV.8.c).
+3. Przewodnictwo cieplne i izolacja (IV.5, IV.8.b).
+4. Konwekcja w cieczach i gazach (IV.6, V.9.c – część o konwekcji).
+5. Topnienie i krzepnięcie (IV.7, IV.8.a).
+6. Parowanie, wrzenie, skraplanie, sublimacja i resublimacja (IV.7, IV.8.a).
+
+### SP – biologia kl. VI: przegląd zwierząt (ok. 10 lekcji + 2 powtórki i sprawdziany)
+
+Dziś kl. VI ma tkanki i trzy lekcje przeglądowe. Według starej podstawy kl. VI to przede wszystkim grupy zwierząt:
+środowisko i tryb życia, budowa, rozmnażanie i rozwój, znaczenie.
+
+1. Płazińce i nicienie wolno żyjące (II.6.2.a–b, II.6.3.a–b).
+2. Pierścienice (II.6.4.a, c).
+3. Stawonogi: skorupiaki, owady, pajęczaki (II.6.5.a, c) – dwie lekcje.
+4. Mięczaki: ślimaki, małże, głowonogi (II.6.6.a, c).
+5. Ryby (II.6.8.a, c, d).
+6. Płazy (II.6.9.a, c, d).
+7. Gady (II.6.10.a, c, d).
+8. Ptaki (II.6.11.a, b, d, e).
+9. Ssaki (II.6.12.a, b, d, e).
+10. Człowiek a różnorodność kręgowców (II.6.13.c).
+
+### SP – chemia kl. VIII: dział X „Substancje chemiczne o znaczeniu biologicznym” (ok. 5 lekcji + powtórka i sprawdzian)
+
+Dziś jest tylko doświadczenie z denaturacją białka (X.6).
+
+1. Kwasy tłuszczowe nasycone i nienasycone (X.1, X.2).
+2. Tłuszcze – estry glicerolu i kwasów tłuszczowych (X.3).
+3. Aminokwasy i białka (X.4, X.5).
+4. Cukry proste i dwucukry: glukoza, fruktoza, sacharoza (X.7).
+5. Skrobia i celuloza; wykrywanie skrobi jodem (X.7, X.8).
+
+### Liceum – biologia, zakres podstawowy (ok. 55 lekcji)
+
+Przeniesione lekcje (38) pokrywają ewolucję, część człowieka, odporność, rozmnażanie, komórkę i biotechnologię tradycyjną.
+Bez lekcji zostaje mniej więcej połowa podstawy – to praca na skalę nowego podręcznika:
+
+- **I. Chemizm życia** (5): pierwiastki i woda; cukry; białka; lipidy; DNA i RNA.
+- **III. Metabolizm** (2): anabolizm i katabolizm; enzymy i kataliza.
+- **IV. Podziały komórkowe** (4): DNA w jądrze i cykl komórkowy; replikacja; mitoza i mejoza; apoptoza.
+- **V. Organizm człowieka** (ok. 20): tkanki; przewód pokarmowy, trawienie i wchłanianie; żywienie i jego zaburzenia;
+  transplantologia i konflikt serologiczny; budowa układu oddechowego; naczynia i automatyzm serca; badanie moczu i dializa;
+  gruczoły dokrewne, stres, wzrost i tarczyca; impuls nerwowy; mózg, rdzeń i układ autonomiczny; receptory, oko i ucho;
+  smak, węch i sen; choroby układu nerwowego; szkielet; mięśnie i ruch; doping; skóra i witamina D; układ rozrodczy
+  i jego choroby; ontogeneza.
+- **VI. Ekspresja informacji genetycznej** (4): kariotyp i gen; transkrypcja i obróbka; kod genetyczny i translacja; regulacja.
+- **VII. Genetyka klasyczna i zmienność** (7): krzyżówki; typy dziedziczenia; płeć i cechy sprzężone; rodowody; zmienność;
+  mutacje; choroby genetyczne, mutageny i nowotwory.
+- **VIII. Biotechnologia molekularna** (4): PCR i elektroforeza; GMO; poradnictwo i terapia genowa; etyka.
+- **IX. Ewolucja** (2): źródła wiedzy i drzewa filogenetyczne; pochodzenie człowieka.
+- **X. Ekologia** (4): nisza i tolerancja; populacja; zależności nieantagonistyczne i konkurencja; drapieżnictwo,
+  pasożytnictwo, roślinożerność.
+- **XI. Różnorodność biologiczna** (2): typy i czynniki geograficzne; ochrona (restytucja, Natura 2000, CITES).
+
+### Liceum – chemia, zakres podstawowy (ok. 40 lekcji)
+
+Przeniesione lekcje (48) pokrywają budowę atomu, wiązania, roztwory, redoks, ogniwa i część chemii organicznej.
+Bez lekcji zostają:
+
+- **Obliczenia chemiczne** (2): mol i stała Avogadra; wzór empiryczny i rzeczywisty.
+- **Budowa materii** (3): bloki s i p; wiązania σ i π; alotropia węgla.
+- **IV. Kinetyka i energetyka** (3): szybkość reakcji; energia aktywacji i katalizator; entalpia.
+- **Roztwory i odczyn** (4): układy homo- i heterogeniczne, emulsje; stopień dysocjacji; pH; odczyn roztworów soli.
+- **Systematyka związków nieorganicznych** (4): klasyfikacja i nazewnictwo; charakter tlenków i wodorków;
+  wodorotlenki amfoteryczne; podział kwasów.
+- **Redoks, metale, niemetale** (5): bilans elektronowy; SEM ogniwa; korozja elektrochemiczna; pasywacja glinu;
+  reakcje niemetali.
+- **XI. Chemia wokół nas** (4): krzemionka i szkło; skały wapienne i twardość wody; gips i hydraty; nawozy.
+- **Chemia organiczna** (ok. 13): typy reakcji organicznych; reakcje alkanów; reakcje alkenów i alkinów; alkohole i fenole;
+  aldehydy i ketony (2); otrzymywanie i reakcje kwasów karboksylowych; hydroksykwasy; aminy; aminokwasy i peptydy;
+  białka; cukry proste; skrobia i celuloza.
+- **Chemia w życiu** (2): środki czystości; gleba.
+
+### Podręczniki, których nie ma wcale
+
+- **Liceum, zakres rozszerzony – biologia, chemia, fizyka:** w podręcznikach nadchodzącej podstawy nie było źródła,
+  więc nie powstał żaden podręcznik. To osobne, duże zadanie (każdy przedmiot to kilkadziesiąt lekcji ponad zakres podstawowy).
+- **Matematyka rozszerzona kl. I:** wszystkie wymagania rozszerzone są rozłożone na podręczniki kl. II–IV, więc to nie luka
+  w wymaganiach – najwyżej kwestia rozkładu materiału.

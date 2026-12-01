@@ -6,6 +6,34 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-12-01
+
+### Dodano
+- 10 nowych lekcji do wymagań obecnej podstawy, których nie pokrywała żadna przeniesiona lekcja (status `szkic`, po korekcie językowej):
+  - „Laboratorium: jak otrzymać wodorotlenek i kwas” (`otrzymywanie-wodorotlenkow-i-kwasow`, VI.2) – rozdział „Kwasy, wodorotlenki, pH i sole”.
+  - „Sole w wodzie: dysocjacja elektrolityczna soli” (`dysocjacja-soli`, VII.4) – rozdział „Kwasy, wodorotlenki, pH i sole”.
+  - „Reakcje strąceniowe i tabela rozpuszczalności” (`reakcje-straceniowe`, VII.5) – rozdział „Kwasy, wodorotlenki, pH i sole”.
+  - „Alkeny i alkiny: wiązanie podwójne i potrójne” (`alkeny-i-alkiny`, VIII.1, VIII.5) – rozdział „Paliwa i węglowodory”.
+  - „Eten i etyn: spalanie, przyłączanie bromu i zastosowania” (`eten-i-etyn`, VIII.6, VIII.8) – rozdział „Paliwa i węglowodory”.
+  - „Polietylen: od etenu do folii” (`polietylen`, VIII.7) – rozdział „Paliwa i węglowodory”.
+  - „Glicerol – alkohol z trzema grupami –OH” (`glicerol`, IX.3) – rozdział „Alkohole, kwasy karboksylowe i estry”.
+  - „Kwasy karboksylowe: od mrówek do octu” (`kwasy-karboksylowe`, IX.4) – rozdział „Alkohole, kwasy karboksylowe i estry”.
+  - „Kwas octowy: właściwości i reakcje” (`kwas-octowy`, IX.5) – rozdział „Alkohole, kwasy karboksylowe i estry”.
+  - „Estry: kwas spotyka alkohol” (`estry`, IX.6) – rozdział „Alkohole, kwasy karboksylowe i estry”.
+- Nowe rozdziały: „Paliwa i węglowodory”, „Alkohole, kwasy karboksylowe i estry”.
+- Nowe sceny: `chemia/alkeny-i-alkiny`, `chemia/dysocjacja-soli`, `chemia/otrzymywanie-wodorotlenkow-i-kwasow`, `chemia/woda-bromowa`.
+
+### Zmieniono
+- Opis podręcznika i opisy rozdziałów uzupełnione o nowe tematy.
+- Do rozdziału „Paliwa i węglowodory” przeniesiono lekcje: `paliwa-kopalne-i-destylacja-ropy`, `klimat-katalizatory-i-oze`, `alkany-budowa-i-modele`, `spalanie-alkanow`.
+- Do rozdziału „Alkohole, kwasy karboksylowe i estry” przeniesiono lekcje: `alkohole-metanol-i-etanol`, `toksycznosc-metanolu-i-etanolu`, `powtorka-paliwa-i-energia`, `sprawdzian-paliwa-i-energia`.
+- Rozdział „Paliwa, węglowodory i alkohole” podzielono – jego lekcje są w nowych rozdziałach.
+
+### Do sprawdzenia
+- `reakcje-straceniowe`: tabela rozpuszczalności bez kolumny Mg²⁺; węglany Cu, Al i Fe(III) oznaczone „–”.
+- `estry`: „octan pentylu – zapach gruszek i bananów” (ściśle: octan izopentylu) – uproszczenie.
+- Powtórka i sprawdzian rozdziałów nie obejmują jeszcze nowych lekcji.
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

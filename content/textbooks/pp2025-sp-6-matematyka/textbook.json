@@ -8,7 +8,7 @@
   "variant": null,
   "title": "Matematyka",
   "subtitle": "Klasa VI – liczby wymierne, procenty, algebra, figury i bryły, podstawa programowa 2025",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-12-01",
   "authors": [
@@ -528,7 +528,7 @@
     {
       "id": "bryly-przestrzenne-kl6",
       "title": "Bryły przestrzenne – siatki, pole powierzchni i objętość",
-      "summary": "Graniastosłupy, ostrosłupy i bryły obrotowe, siatki i modele, pole powierzchni i objętość prostopadłościanów oraz brył złożonych w litrach i metrach sześciennych.",
+      "summary": "Graniastosłupy, ostrosłupy i bryły obrotowe, długości krawędzi graniastosłupa, siatki i modele, pole powierzchni i objętość prostopadłościanów oraz brył złożonych w litrach i metrach sześciennych.",
       "sections": [
         "kl4-6.X",
         "kl4-6.XI"
@@ -544,6 +544,17 @@
           "requirements": [
             "kl4-6.X.1",
             "kl4-6.X.2"
+          ]
+        },
+        {
+          "id": "krawedzie-graniastoslupa",
+          "title": "Długości krawędzi graniastosłupa – ile drutu na szkielet?",
+          "summary": "Które krawędzie graniastosłupa są równe, ile wynosi suma ich długości i jak z tej sumy wyznaczyć jedną krawędź.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.X.5"
           ]
         },
         {

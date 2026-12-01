@@ -8,18 +8,18 @@
   "variant": null,
   "title": "Chemia",
   "subtitle": "Klasa VII – pracownia, atom, wartościowość, reakcje, wodór i roztwory, podstawa programowa 2025",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-12-01",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Podręcznik chemii dla klasy VII (6 rozdziałów): bezpieczna pracownia i rozdzielanie mieszanin, budowa atomu i układ okresowy, cząsteczki, jony i wartościowość, równania reakcji, spalanie węgla i siarki oraz wodór, roztwory wodne i rozpuszczalność.",
+  "description": "Podręcznik chemii dla klasy VII (7 rozdziałów): bezpieczna pracownia, gęstość i rozdzielanie mieszanin, budowa atomu, powłoki elektronowe i układ okresowy, wiązania chemiczne, elektroujemność, jony i wartościowość, równania reakcji, mieszanina a związek chemiczny, reakcje egzo- i endotermiczne, powietrze, gazy szlachetne i ozon, spalanie, korozja i wodór, roztwory wodne i rozpuszczalność.",
   "chapters": [
     {
       "id": "chemia-i-laboratorium",
       "title": "Chemia wokół nas i bezpieczne laboratorium",
-      "summary": "Zasady BHP i piktogramy, szkło i sprzęt laboratoryjny, opis doświadczenia oraz pierwsze laboratorium: rozdzielanie mieszaniny soli i piasku.",
+      "summary": "Zasady BHP i piktogramy, szkło i sprzęt laboratoryjny, masa, objętość i gęstość, opis doświadczenia oraz pierwsze laboratorium: rozdzielanie mieszaniny soli i piasku.",
       "sections": [
         "I",
         "V"
@@ -46,6 +46,17 @@
           "requirements": [
             "I.2",
             "I.6"
+          ]
+        },
+        {
+          "id": "masa-objetosc-gestosc",
+          "title": "Masa, objętość i gęstość – obliczenia w pracowni",
+          "summary": "Pomiar masy i objętości, jednostki, gęstość jako masa jednego centymetra sześciennego oraz wyznaczanie gęstości metalu metodą zanurzenia.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.10"
           ]
         },
         {
@@ -105,7 +116,7 @@
     {
       "id": "atom-i-uklad-okresowy",
       "title": "Atom, jądro i układ okresowy",
-      "summary": "Protony, neutrony i elektrony, atomy, cząsteczki i jony, liczba atomowa i masowa, izotopy i ich zastosowania oraz układ okresowy z podziałem na metale i niemetale.",
+      "summary": "Protony, neutrony i elektrony, atomy, cząsteczki i jony, liczba atomowa i masowa, izotopy i ich zastosowania, powłoki elektronowe oraz układ okresowy z podziałem na metale i niemetale.",
       "sections": [
         "II",
         "I"
@@ -172,6 +183,18 @@
           ]
         },
         {
+          "id": "powloki-elektronowe-i-grupy",
+          "title": "Powłoki elektronowe: dlaczego pierwiastki jednej grupy są do siebie podobne",
+          "summary": "Powłoki K, L, M i N, elektrony walencyjne odczytane z układu okresowego, podobieństwo pierwiastków jednej grupy i zmiana właściwości w okresie od metali do niemetali.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6",
+            "II.2"
+          ]
+        },
+        {
           "id": "jak-czytac-uklad-okresowy-cwiczenia",
           "title": "Warsztat: szyfr układu okresowego i budowa drobin",
           "summary": "Ćwiczenia praktyczne z układem okresowym, określaniem protonów, neutronów, elektronów, jonów i izotopów.",
@@ -227,7 +250,7 @@
     {
       "id": "czasteczki-krysztaly-wartosciowosc",
       "title": "Cząsteczki, kryształy i wartościowość",
-      "summary": "Wzory sumaryczne, modele cząsteczek, kryształy molekularne i jonowe, wzory związków jonowych, wartościowość, nazwy tlenków i innych związków dwupierwiastkowych oraz wzory strukturalne.",
+      "summary": "Wzory sumaryczne, modele cząsteczek, wiązanie kowalencyjne, elektroujemność i rodzaje wiązań, kryształy molekularne i jonowe, wzory związków jonowych, wartościowość, nazwy tlenków i innych związków dwupierwiastkowych oraz wzory strukturalne.",
       "sections": [
         "II",
         "I",
@@ -248,6 +271,17 @@
           ]
         },
         {
+          "id": "wiazanie-kowalencyjne",
+          "title": "Wspólna para elektronów: wiązanie kowalencyjne",
+          "summary": "Rola elektronów walencyjnych w łączeniu się atomów, oktet i dublet, wspólne pary elektronów, wiązania pojedyncze, podwójne i potrójne oraz wzory kropkowe prostych cząsteczek.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.8"
+          ]
+        },
+        {
           "id": "modele-czasteczek-i-krysztaly-molekularne",
           "title": "Modele cząsteczek i kryształy molekularne",
           "summary": "Budowanie i analiza modeli prostych cząsteczek oraz budowa kryształów molekularnych na przykładzie lodu i cukru.",
@@ -259,6 +293,17 @@
             "II.11",
             "I.3",
             "I.4"
+          ]
+        },
+        {
+          "id": "elektroujemnosc-i-rodzaje-wiazan",
+          "title": "Elektroujemność: wiązanie niespolaryzowane, spolaryzowane i jonowe",
+          "summary": "Elektroujemność i jej zmiany w układzie okresowym, różnica elektroujemności, wiązanie kowalencyjne niespolaryzowane i spolaryzowane oraz wiązanie jonowe jako przejście elektronów od metalu do niemetalu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.8"
           ]
         },
         {
@@ -387,7 +432,7 @@
     {
       "id": "reakcje-chemiczne",
       "title": "Reakcje chemiczne – równania i prawo zachowania masy",
-      "summary": "Zjawisko fizyczne a reakcja chemiczna, substraty i produkty, zapisywanie, bilansowanie, odczytywanie i modelowanie równań, katalizator oraz prawo zachowania masy.",
+      "summary": "Zjawisko fizyczne a reakcja chemiczna, mieszanina a związek chemiczny, substraty i produkty, zapisywanie, bilansowanie, odczytywanie i modelowanie równań, katalizator, prawo zachowania masy oraz reakcje egzotermiczne i endotermiczne.",
       "sections": [
         "III",
         "II"
@@ -403,6 +448,17 @@
           "requirements": [
             "III.1",
             "III.2"
+          ]
+        },
+        {
+          "id": "mieszanina-a-zwiazek-chemiczny",
+          "title": "Mieszanina, związek chemiczny, pierwiastek: żelazo i siarka",
+          "summary": "Doświadczenie z żelazem i siarką przed reakcją i po niej oraz różnice między pierwiastkiem, związkiem chemicznym i mieszaniną: skład, właściwości i sposób rozdzielania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.7"
           ]
         },
         {
@@ -454,6 +510,17 @@
           ]
         },
         {
+          "id": "reakcje-egzotermiczne-i-endotermiczne",
+          "title": "Reakcje egzotermiczne i endotermiczne",
+          "summary": "Reakcje, które oddają energię otoczeniu, i reakcje, które ją pobierają: pomiar temperatury, przykłady z laboratorium i z życia oraz energia wiązań jako przyczyna efektu cieplnego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.3"
+          ]
+        },
+        {
           "id": "powtorka-reakcje-chemiczne",
           "title": "Powtórka: równania, masa i szybkość reakcji",
           "summary": "Zbiór zadań utrwalających z bilansowania równań, praw ilościowych i szybkości reakcji.",
@@ -486,9 +553,52 @@
       ]
     },
     {
+      "id": "powietrze",
+      "title": "Powietrze i jego składniki",
+      "summary": "Powietrze jako mieszanina gazów: doświadczenie z watą stalową, skład i właściwości składników, gazy szlachetne i ich zastosowania oraz ozon w stratosferze i dziura ozonowa.",
+      "sections": [
+        "IV"
+      ],
+      "lessons": [
+        {
+          "id": "powietrze-mieszanina-gazow",
+          "title": "Powietrze – mieszanina gazów",
+          "summary": "Doświadczenie potwierdzające, że powietrze jest mieszaniną, skład powietrza oraz właściwości azotu, tlenu, argonu, tlenku węgla(IV) i pary wodnej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.5"
+          ]
+        },
+        {
+          "id": "gazy-szlachetne",
+          "title": "Gazy szlachetne: hel, neon, argon i reszta rodziny",
+          "summary": "Właściwości fizyczne gazów szlachetnych, pełna powłoka elektronowa jako przyczyna ich bierności oraz zastosowania helu, neonu, argonu, kryptonu i ksenonu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.6"
+          ]
+        },
+        {
+          "id": "ozon-i-dziura-ozonowa",
+          "title": "Ozon: tarcza przed promieniowaniem UV i dziura ozonowa",
+          "summary": "Rola ozonu w stratosferze, niszczenie ozonu przez chlor z freonów, skutki spadku jego stężenia oraz protokół montrealski i odbudowa warstwy ozonowej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.2.b"
+          ]
+        }
+      ]
+    },
+    {
       "id": "spalanie-tlenki-i-wodor",
-      "title": "Spalanie, tlenki węgla i siarki oraz wodór",
-      "summary": "Spalanie siarki i węgla przy różnym dostępie tlenu, tlenki SO₂, CO i CO₂, otrzymywanie i właściwości wodoru oraz wodór jako nośnik energii.",
+      "title": "Spalanie, tlenki, korozja i wodór",
+      "summary": "Spalanie siarki i węgla przy różnym dostępie tlenu, tlenki SO₂, CO i CO₂, rdzewienie żelaza i ochrona przed korozją, otrzymywanie i właściwości wodoru oraz wodór jako nośnik energii.",
       "sections": [
         "IV"
       ],
@@ -504,6 +614,17 @@
             "IV.1",
             "IV.2.a",
             "IV.3"
+          ]
+        },
+        {
+          "id": "korozja-zelaza",
+          "title": "Rdzewienie żelaza i jak je powstrzymać",
+          "summary": "Doświadczenie z gwoździami w różnych warunkach, korozja i rdza, czynniki przyspieszające rdzewienie oraz sposoby zabezpieczania przedmiotów z żelaza.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.2.c"
           ]
         },
         {

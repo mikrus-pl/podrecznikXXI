@@ -8,18 +8,18 @@
   "variant": null,
   "title": "Biologia",
   "subtitle": "Klasa VIII – genetyka, ewolucja, ekologia i ochrona przyrody, podstawa programowa 2025",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-12-01",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Podręcznik biologii dla klasy VIII (3 rozdziały): DNA, mutacje, krzyżówki jednogenowe, dziedziczenie płci i ewolucja z miejscem człowieka wśród zwierząt, ekologia populacji i ekosystemów oraz formy ochrony przyrody, gatunki inwazyjne i wpływ człowieka na klimat.",
+  "description": "Podręcznik biologii dla klasy VIII (3 rozdziały): DNA i jego replikacja, mutacje, nowotwory, krzyżówki jednogenowe, grupy krwi, dziedziczenie płci i ewolucja z miejscem człowieka wśród zwierząt, ekologia populacji i ekosystemów oraz różnorodność biologiczna i formy jej ochrony, gatunki inwazyjne i wpływ człowieka na klimat.",
   "chapters": [
     {
       "id": "dziedzicznosc-i-ewolucja",
       "title": "Dziedziczność, zmienność i ewolucja",
-      "summary": "DNA i mutacje, pierwsze prawo Mendla, dziedziczenie płci i choroby genetyczne, dobór naturalny i sztuczny, wymieranie gatunków oraz człowiek wśród zwierząt.",
+      "summary": "DNA, replikacja i mutacje, nowotwory, pierwsze prawo Mendla, dziedziczenie grup krwi, dziedziczenie płci i choroby genetyczne, dobór naturalny i sztuczny, wymieranie gatunków oraz człowiek wśród zwierząt.",
       "sections": [
         "V",
         "VI",
@@ -39,6 +39,28 @@
           ]
         },
         {
+          "id": "replikacja-dna",
+          "title": "Replikacja DNA – jak komórka kopiuje instrukcję",
+          "summary": "Komplementarność nici, przebieg replikacji DNA, znaczenie budowy podwójnej helisy i kopiowania DNA przed podziałem komórki.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.2"
+          ]
+        },
+        {
+          "id": "nowotwory",
+          "title": "Nowotwory – gdy komórki dzielą się bez kontroli",
+          "summary": "Nowotwór jako skutek niekontrolowanych podziałów, guz i przerzuty, czynniki sprzyjające nowotworom oraz profilaktyka i badania przesiewowe.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.5"
+          ]
+        },
+        {
           "id": "mendel-i-krzyzowki",
           "title": "Pierwsze prawo Mendla: geny, allele i krzyżówki",
           "summary": "Badania Gregora Mendla, pojęcia genu, allelu dominującego i recesywnego, genotypu, fenotypu, homozygoty i heterozygoty oraz krzyżówki jednogenowe.",
@@ -47,6 +69,17 @@
           "minutes": 45,
           "requirements": [
             "V.6"
+          ]
+        },
+        {
+          "id": "dziedziczenie-grup-krwi",
+          "title": "Dziedziczenie grup krwi",
+          "summary": "Allele wielokrotne i kodominacja w układzie AB0, dziedziczenie czynnika Rh i krzyżówki grup krwi.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.8"
           ]
         },
         {
@@ -211,12 +244,23 @@
     {
       "id": "ochrona-przyrody-i-klimat",
       "title": "Ochrona przyrody i klimatu",
-      "summary": "Formy ochrony przyrody w Polsce, gatunki inwazyjne i plastik, ślad węglowy i wodny, powodzie błyskawiczne oraz zależność człowieka od przyrody.",
+      "summary": "Trzy poziomy różnorodności biologicznej, formy ochrony przyrody w Polsce, gatunki inwazyjne i plastik, ślad węglowy i wodny, powodzie błyskawiczne oraz zależność człowieka od przyrody.",
       "sections": [
         "VII",
         "VIII"
       ],
       "lessons": [
+        {
+          "id": "poziomy-roznorodnosci-biologicznej",
+          "title": "Różnorodność biologiczna i jej trzy poziomy",
+          "summary": "Różnorodność genetyczna, gatunkowa i ekosystemowa – przykłady i znaczenie każdego poziomu dla przetrwania organizmów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.1"
+          ]
+        },
         {
           "id": "formy-ochrony-przyrody-w-polsce",
           "title": "Formy ochrony przyrody w Polsce i ochrona czynna",

@@ -8,7 +8,7 @@
   "variant": null,
   "title": "Matematyka",
   "subtitle": "Klasa V – podzielność, ułamki, figury, pola i bryły, podstawa programowa 2025",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-12-01",
   "authors": [
@@ -113,7 +113,7 @@
     {
       "id": "ulamki-zwykle-dzialania",
       "title": "Ułamki zwykłe – wszystkie działania",
-      "summary": "Skracanie, rozszerzanie, wspólny mianownik, dodawanie, odejmowanie, mnożenie, dzielenie oraz potęgi ułamków zwykłych.",
+      "summary": "Skracanie, rozszerzanie, wspólny mianownik, dodawanie, odejmowanie, mnożenie, dzielenie , potęgi ułamków zwykłych oraz obliczanie całości z danej części.",
       "sections": [
         "kl4-6.IV",
         "kl4-6.V",
@@ -187,6 +187,17 @@
           "requirements": [
             "kl4-6.V.4",
             "kl4-6.V.5"
+          ]
+        },
+        {
+          "id": "calosc-z-danej-czesci",
+          "title": "Obliczanie całości, gdy znamy jej część",
+          "summary": "Dwie piąte klasy to 10 osób – ile osób liczy klasa? Od znanej części przez jedną część do całości, krócej: dzielenie przez ułamek.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.IV.13"
           ]
         },
         {

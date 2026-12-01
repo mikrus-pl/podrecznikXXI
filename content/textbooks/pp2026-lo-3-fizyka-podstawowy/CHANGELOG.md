@@ -6,6 +6,26 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-12-01
+
+### Dodano
+- 5 nowych lekcji do wymagań obecnej podstawy, których nie pokrywała żadna przeniesiona lekcja (status `szkic`, po korekcie językowej):
+  - „Kondensator: magazyn ładunku i energii” (`kondensator-i-energia`, VI.4, VI.5.b) – rozdział „Elektrostatyka i magnetyzm”.
+  - „Jak rozchodzą się fale? Powierzchnie falowe i promienie na wodzie i w powietrzu” (`powierzchnie-falowe-i-promienie`, IX.1) – rozdział „Fale i ich rozchodzenie się”.
+  - „Efekt Dopplera: dlaczego syrena karetki zmienia ton, gdy nas mija?” (`efekt-dopplera`, IX.4) – rozdział „Fale i ich rozchodzenie się”.
+  - „Odbicie i załamanie naraz: całkowite wewnętrzne odbicie i światłowód” (`odbicie-zalamanie-i-swiatlowod`, IX.5) – rozdział „Fale i ich rozchodzenie się”.
+  - „Rozpraszanie światła: dlaczego niebo jest niebieskie, a zachód Słońca czerwony?” (`rozpraszanie-swiatla`, IX.9.b) – rozdział „Falowa i kwantowa natura światła”.
+- Nowy rozdział: „Fale i ich rozchodzenie się”.
+- Nowe sceny: `fizyka/efekt-dopplera`, `fizyka/kondensator`, `fizyka/powierzchnie-falowe`, `fizyka/rozpraszanie-swiatla`, `fizyka/swiatlowod`.
+
+### Zmieniono
+- Opis podręcznika i opisy rozdziałów uzupełnione o nowe tematy.
+
+### Do sprawdzenia
+- `powierzchnie-falowe-i-promienie`: prędkości fal na wodzie są orientacyjne.
+- `kondensator-i-energia`: typowe wartości lampy błyskowej i defibrylatora, daty odkryć Kleista i Musschenbroeka – sprawdzić.
+- `rozpraszanie-swiatla`: barwy nieba w modelu sceny są przybliżone.
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

@@ -6,6 +6,28 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-12-01
+
+### Dodano
+- 8 nowych lekcji do wymagań obecnej podstawy, których nie pokrywała żadna przeniesiona lekcja (status `szkic`, po korekcie językowej):
+  - „Siła sprężystości i prawo Hooke'a. Od czego zależy okres drgań ciężarka?” (`sila-sprezystosci-i-okres-drgan`, IV.1, IV.5.a) – rozdział „Drgania, fale i promieniowanie”.
+  - „Energia w ruchu drgającym i rezonans mechaniczny” (`energia-drgan-i-rezonans`, IV.3, IV.4, IV.5.b) – rozdział „Drgania, fale i promieniowanie”.
+  - „Rozszerzalność cieplna ciał stałych, cieczy i gazów” (`rozszerzalnosc-cieplna`, V.1, V.6.b) – rozdział „Energia w zjawiskach cieplnych”.
+  - „Ogniwa połączone szeregowo i I prawo Kirchhoffa w doświadczeniu” (`ogniwa-szeregowo-i-prawo-kirchhoffa`, VII.7, VII.9.a, VII.9.b) – rozdział „Prąd elektryczny”.
+  - „Metale i półprzewodniki. Jak opór zależy od temperatury?” (`opor-metali-i-polprzewodnikow`, VII.2) – rozdział „Prąd elektryczny”.
+  - „Dioda półprzewodnikowa: zawór dla prądu, prostownik i źródło światła” (`dioda-polprzewodnikowa`, VII.8, VII.9.c) – rozdział „Prąd elektryczny”.
+  - „Rozpad promieniotwórczy i czas połowicznego rozpadu” (`czas-polowicznego-rozpadu`, XI.5) – rozdział „Fizyka jądrowa”.
+  - „Promieniotwórczość w medycynie i technice” (`zastosowania-promieniotworczosci`, XI.8) – rozdział „Fizyka jądrowa”.
+- Nowe sceny: `fizyka/dioda-i-prostownik`, `fizyka/drgania-i-rezonans`, `fizyka/ogniwa-szeregowo`, `fizyka/opor-a-temperatura`, `fizyka/polowiczny-rozpad`, `fizyka/rozszerzalnosc-cieplna`, `fizyka/sprezyna-i-ciezarek`.
+
+### Zmieniono
+- Opis podręcznika i opisy rozdziałów uzupełnione o nowe tematy.
+
+### Do sprawdzenia
+- `energia-drgan-i-rezonans`: daty kładki Millennium i masa tłumika w Taipei 101 – sprawdzić.
+- `opor-metali-i-polprzewodnikow` (wymaganie fakultatywne): „krzem przewodzi ok. sto miliardów razy gorzej niż miedź” to szacunek, dane termistora modelowe.
+- `zastosowania-promieniotworczosci` (wymaganie fakultatywne): dawki w badaniach izotopowych i zasięg elektronów jodu-131 – sprawdzić.
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

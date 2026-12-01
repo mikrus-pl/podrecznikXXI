@@ -13,7 +13,8 @@
 import { useEffect, useState } from "react";
 import { B } from "./svg-wspolne";
 
-export type Tryb = "gen" | "plec" | "muko" | "hemo";
+/** "ab0" i "rh" (grupy krwi: allele Iᴬ, Iᴮ, i oraz D, d) dopisał zespół b78 – dawne tryby działają bez zmian. */
+export type Tryb = "gen" | "plec" | "muko" | "hemo" | "ab0" | "rh";
 
 export interface Allel {
   /** litera podstawowa: A, a, X, Y */
@@ -42,10 +43,33 @@ const AL = {
   Y: { base: "Y", rank: 2, color: KOL.y },
   XH: { base: "X", sup: "H", rank: 0, color: KOL.prawidlowy },
   Xh: { base: "X", sup: "h", rank: 1, color: KOL.mutacja },
+  // grupy krwi – kolory jak antygeny w scenie `grupy-krwi` (A żółty, B błękitny, D fioletowy)
+  IA: { base: "I", sup: "A", rank: 0, color: KOL.zolty },
+  IB: { base: "I", sup: "B", rank: 1, color: KOL.prawidlowy },
+  i0: { base: "i", rank: 2, color: B.muted },
+  D: { base: "D", rank: 0, color: KOL.y },
+  d: { base: "d", rank: 1, color: B.muted },
 } satisfies Record<string, Allel>;
+
+/** Kolory grup krwi w polach szachownicy. */
+const GRUPA_KOL = { A: KOL.zolty, B: KOL.prawidlowy, AB: "#aaca9a", "0": B.muted } as const;
+
+/** Allel grupy krwi z litery zapisu rodzica: „A” → Iᴬ, „B” → Iᴮ, „O” / „0” → i. */
+const allelAB0 = (c: string): Allel => (c === "A" ? AL.IA : c === "B" ? AL.IB : AL.i0);
 
 /** Genotyp rodzica. `kto`: "ojciec" (gamety u góry) albo "matka" (gamety z boku). */
 export function rodzic(tryb: Tryb, kto: "ojciec" | "matka", v: string): [Allel, Allel] {
+  if (tryb === "ab0") {
+    // zapis: "AA", "AO", "BB", "BO", "AB", "OO" (O = allel i); inny zapis – Iᴬi
+    const s = v.toUpperCase().replace(/0/g, "O");
+    if (!/^[ABO]{2}$/.test(s)) return [AL.IA, AL.i0];
+    return uporzadkuj(allelAB0(s[0]!), allelAB0(s[1]!));
+  }
+  if (tryb === "rh") {
+    // zapis: "DD", "Dd", "dd" (także "AA", "Aa", "aa" – liczy się, ile jest wielkich liter)
+    const wielkie = [...v].filter((c) => c !== c.toLowerCase()).length;
+    return wielkie >= 2 ? [AL.D, AL.D] : wielkie === 1 ? [AL.D, AL.d] : [AL.d, AL.d];
+  }
   if (tryb === "plec") return kto === "matka" ? [AL.X, AL.X] : [AL.X, AL.Y];
   if (tryb === "hemo") {
     if (kto === "matka") return v === "HH" ? [AL.XH, AL.XH] : v === "hh" ? [AL.Xh, AL.Xh] : [AL.XH, AL.Xh];
@@ -57,7 +81,8 @@ export function rodzic(tryb: Tryb, kto: "ojciec" | "matka", v: string): [Allel, 
 }
 
 /** Zapis tekstowy allelu / genotypu (indeksy górne jako znaki Unicode). */
-export const napisAllelu = (a: Allel) => a.base + (a.sup === "H" ? "ᴴ" : a.sup === "h" ? "ʰ" : "");
+export const napisAllelu = (a: Allel) =>
+  a.base + (a.sup === "H" ? "ᴴ" : a.sup === "h" ? "ʰ" : a.sup === "A" ? "ᴬ" : a.sup === "B" ? "ᴮ" : "");
 export const napisGenotypu = (g: Allel[]) => g.map(napisAllelu).join("");
 
 /** Para alleli w kolejności zapisu: wielka litera pierwsza, X przed Y. */
@@ -84,7 +109,22 @@ export interface Opis {
   color: string;
 }
 
+/** Grupa krwi układu AB0 z genotypu: Iᴬ i Iᴮ są kodominujące, i – recesywny. */
+export function grupaAB0(g: Allel[]): "A" | "B" | "AB" | "0" {
+  const a = g.some((x) => x.sup === "A");
+  const b = g.some((x) => x.sup === "B");
+  return a && b ? "AB" : a ? "A" : b ? "B" : "0";
+}
+
 export function opisPola(tryb: Tryb, g: [Allel, Allel]): Opis {
+  if (tryb === "ab0") {
+    const gr = grupaAB0(g);
+    return { klasa: gr, wiersze: [`grupa ${gr}`], color: GRUPA_KOL[gr] };
+  }
+  if (tryb === "rh") {
+    const plus = g.some((x) => x.base === "D");
+    return plus ? { klasa: "rh+", wiersze: ["Rh+"], color: KOL.y } : { klasa: "rh-", wiersze: ["Rh−"], color: B.muted };
+  }
   const rec = g.filter((a) => a.rank === 1).length;
   const maY = g.some((a) => a.base === "Y");
   if (tryb === "plec") return maY ? { klasa: "chlopiec", wiersze: ["chłopiec"], color: KOL.y } : { klasa: "dziewczynka", wiersze: ["dziewczynka"], color: KOL.prawidlowy };
@@ -123,6 +163,16 @@ export function stosunekGenotypow(pola: Pole[]): string {
 export function licznik(tryb: Tryb, pola: Pole[]): [string, string][] {
   const ile = (klasa: string) => pola.filter((p) => opisPola(tryb, p.genotyp).klasa === klasa).length;
   const out: [string, string][] = [["Genotypy:", stosunekGenotypow(pola)]];
+  if (tryb === "ab0") {
+    const grupy = (["A", "B", "AB", "0"] as const).filter((k) => ile(k) > 0);
+    out.push(["Grupy krwi:", grupy.map((k) => `${k} – ${pct(ile(k), 4)}`).join(", ")]);
+    return out;
+  }
+  if (tryb === "rh") {
+    const p = ile("rh+");
+    out.push(["Czynnik Rh:", !p ? "wszystkie Rh− (100%)" : p === 4 ? "wszystkie Rh+ (100%)" : `Rh+ – ${pct(p, 4)}, Rh− – ${pct(4 - p, 4)}`]);
+    return out;
+  }
   if (tryb === "gen") {
     const z = ile("zolte");
     const g = ile("zielone");

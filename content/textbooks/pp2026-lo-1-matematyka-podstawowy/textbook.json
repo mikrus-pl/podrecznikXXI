@@ -8,13 +8,13 @@
   "variant": null,
   "title": "Matematyka",
   "subtitle": "Klasa I liceum – liczby, funkcje, algebra i geometria płaska, zakres podstawowy, podstawa programowa 2026",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-12-01",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Powtórka działań i zapisu matematycznego, potęgi, pierwiastki, logarytm, przedziały i średnie, funkcja i funkcja liniowa, wyrażenia algebraiczne, równania i układy równań, podobieństwo trójkątów, trygonometria kąta ostrego oraz okrąg i koło.",
+  "description": "Powtórka działań i zapisu matematycznego, potęgi, pierwiastki, logarytm, przedziały i średnie, funkcja i funkcja liniowa, wyrażenia algebraiczne, równania i nierówności (także sprzeczne i tożsamościowe), układy równań, czworokąty i twierdzenie Talesa, podobieństwo trójkątów, trygonometria kąta ostrego oraz okrąg i koło.",
   "chapters": [
     {
       "id": "absolutne-podstawy",
@@ -150,7 +150,7 @@
     {
       "id": "wyrazenia-rownania-uklady",
       "title": "Wyrażenia algebraiczne, równania i układy",
-      "summary": "Wartość wyrażenia, wyłączanie jednomianu przed nawias, wzory skróconego mnożenia, nierówności liniowe, równania kwadratowe i układy równań liniowych.",
+      "summary": "Wartość wyrażenia, wyłączanie jednomianu przed nawias, wzory skróconego mnożenia, nierówności liniowe, równania i nierówności sprzeczne i tożsamościowe, równania kwadratowe i układy równań liniowych.",
       "sections": [
         "II",
         "III",
@@ -192,18 +192,40 @@
             "IV.1",
             "IV.2"
           ]
+        },
+        {
+          "id": "rownania-sprzeczne-i-tozsamosciowe",
+          "title": "Równania i nierówności sprzeczne i tożsamościowe",
+          "summary": "Gdy x znika z równania: zbiór pusty albo wszystkie liczby, proste równoległe i pokrywające się, nierówności bez rozwiązań i spełnione zawsze, równanie z parametrem.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.2"
+          ]
         }
       ]
     },
     {
       "id": "geometria-i-trygonometria",
       "title": "Geometria płaska i trygonometria kąta ostrego",
-      "summary": "Trójkąty podobne, sinus, cosinus i tangens kąta ostrego oraz własności okręgu i koła.",
+      "summary": "Kąty i przekątne czworokątów, twierdzenie Talesa, trójkąty podobne, sinus, cosinus i tangens kąta ostrego oraz własności okręgu i koła.",
       "sections": [
         "VII",
         "VIII"
       ],
       "lessons": [
+        {
+          "id": "katy-i-przekatne-czworokatow",
+          "title": "Kąty i przekątne w prostokątach, równoległobokach, rombach i trapezach",
+          "summary": "Kąty przy jednym boku, przekątne dzielące się na połowy, prostopadłe przekątne rombu i trapez równoramienny – w rachunkach i uzasadnieniach.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.4"
+          ]
+        },
         {
           "id": "t-iv-1",
           "title": "Trójkąty podobne w zadaniach",
@@ -214,6 +236,17 @@
           "requirements": [
             "VIII.8",
             "VIII.9"
+          ]
+        },
+        {
+          "id": "twierdzenie-talesa",
+          "title": "Twierdzenie Talesa",
+          "summary": "Proste równoległe tną ramiona kąta w tej samej proporcji: odcinki na ramionach, odcinki na prostych równoległych, układ klepsydry i zastosowania w pomiarach.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.7"
           ]
         },
         {

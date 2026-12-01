@@ -6,6 +6,34 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-12-01
+
+### Dodano
+- 10 nowych lekcji do wymagań obecnej podstawy, których nie pokrywała żadna przeniesiona lekcja (status `szkic`, po korekcie językowej):
+  - „Dotyk przenosi ładunek: elektroskop i ładunek elementarny” (`elektroskop`, VI.1, VI.5, VI.6, VI.15.a) – rozdział „Ładunek i pole elektryczne”.
+  - „Ładunek bez dotykania: indukcja elektrostatyczna” (`indukcja-elektrostatyczna`, VI.4, VI.5, VI.15.a) – rozdział „Ładunek i pole elektryczne”.
+  - „Magnes i żelazo: materiały magnetyczne” (`magnes-i-zelazo`, VII.3) – rozdział „Magnetyzm”.
+  - „Elektromagnes: magnes, który można wyłączyć” (`elektromagnes`, VII.5) – rozdział „Magnetyzm”.
+  - „Silnik elektryczny: magnesy, które się gonią” (`silnik-elektryczny`, VII.6, VII.5) – rozdział „Magnetyzm”.
+  - „Przewodnik czy izolator? Badamy to w obwodzie” (`przewodnik-czy-izolator`, VI.3, VI.15.c) – rozdział „Prąd elektryczny”.
+  - „Zwierciadła wklęsłe i wypukłe” (`zwierciadla-kuliste`, IX.2, IX.4) – rozdział „Światło: cienie, lustra, soczewki i barwy”.
+  - „Soczewki skupiające i rozpraszające” (`soczewki`, IX.7, IX.12.a) – rozdział „Światło: cienie, lustra, soczewki i barwy”.
+  - „Krótkowzroczność i dalekowzroczność: soczewki w okularach” (`wady-wzroku`, IX.8) – rozdział „Światło: cienie, lustra, soczewki i barwy”.
+  - „Światło białe i barwy tęczy: rozszczepienie w pryzmacie” (`rozszczepienie-swiatla`, IX.9, IX.10, IX.12.b) – rozdział „Światło: cienie, lustra, soczewki i barwy”.
+- Nowy rozdział: „Magnetyzm”.
+- Nowe sceny: `fizyka/elektromagnes`, `fizyka/elektroskop`, `fizyka/magnes-i-zelazo`, `fizyka/pryzmat`, `fizyka/przewodnik-czy-izolator`, `fizyka/soczewki`, `fizyka/zwierciadla-kuliste`.
+
+### Zmieniono
+- Opis podręcznika i opisy rozdziałów uzupełnione o nowe tematy.
+- Tytuł rozdziału „Ładunek, pole i magnes” → „Ładunek i pole elektryczne”.
+- Do rozdziału „Magnetyzm” przeniesiono lekcje: `magnes-kompas-prad`.
+- Tytuł rozdziału „Światło: cienie, lustra i załamanie” → „Światło: cienie, lustra, soczewki i barwy”.
+
+### Do sprawdzenia
+- `magnes-i-zelazo`: monety 1, 2 i 5 gr od 2014 r. ze stali pokrytej mosiądzem – sprawdzić.
+- `elektroskop`: ładunek potartego balonu (rząd 10⁻⁷ C) i pioruna (ok. 15 C) – wartości orientacyjne.
+- Powtórka i sprawdzian rozdziałów nie obejmują jeszcze nowych lekcji.
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

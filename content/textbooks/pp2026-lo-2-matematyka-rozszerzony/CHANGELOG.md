@@ -6,6 +6,19 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-12-01
+
+### Dodano
+- 1 nowa lekcja do wymagań obecnej podstawy, których nie pokrywała żadna przeniesiona lekcja (status `szkic`, po korekcie językowej):
+  - „Dowodzenie monotoniczności funkcji zadanej wzorem” (`dowodzenie-monotonicznosci-funkcji`, V.3) – rozdział „Wzory sześcianów, wyrażenia wymierne i wielomiany”.
+- Nowe sceny: `matematyka/monotonicznosc-z-definicji`.
+
+### Zmieniono
+- Opis podręcznika i opisy rozdziałów uzupełnione o nowe tematy.
+
+### Do sprawdzenia
+- Rozdział `szesciany-wymierne-i-wielomiany` dostał dział V w `sections` (dowodzenie monotoniczności opiera się na działaniach na wyrażeniach wymiernych).
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

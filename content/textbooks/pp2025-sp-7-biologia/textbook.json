@@ -8,13 +8,13 @@
   "variant": null,
   "title": "Biologia",
   "subtitle": "Klasa VII – organizm człowieka i zdrowie, podstawa programowa 2025",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-12-01",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Podręcznik biologii dla klasy VII (5 rozdziałów): organizm człowieka jako całość, odżywianie, oddychanie, krążenie i ruch, układ nerwowy i zmysły, homeostaza ze skórą, nerkami i hormonami oraz rozmnażanie, dojrzewanie, choroby zakaźne i profilaktyka.",
+  "description": "Podręcznik biologii dla klasy VII (5 rozdziałów): organizm człowieka jako całość, odżywianie, oddychanie, krążenie (z pomiarem ciśnienia) i ruch, układ nerwowy i zmysły, homeostaza ze skórą, nerkami i hormonami oraz rozmnażanie, dojrzewanie, choroby zakaźne, odporność, alergia i profilaktyka.",
   "chapters": [
     {
       "id": "organizm-czlowieka",
@@ -53,7 +53,7 @@
     {
       "id": "pokarm-tlen-ruch",
       "title": "Pokarm, tlen i ruch",
-      "summary": "Składniki pokarmu, droga pokarmu i trawienie, układ oddechowy, serce i naczynia, oddychanie komórkowe, wysiłek, szkielet, mięśnie i stawy oraz mity o jedzeniu.",
+      "summary": "Składniki pokarmu, droga pokarmu i trawienie, układ oddechowy i jego choroby, serce i naczynia, ciśnienie krwi, oddychanie komórkowe, wysiłek, szkielet, mięśnie i stawy oraz mity o jedzeniu.",
       "sections": [
         "III",
         "I",
@@ -134,6 +134,28 @@
           ]
         },
         {
+          "id": "co-jest-w-wydychanym-powietrzu",
+          "title": "Laboratorium: co jest w wydychanym powietrzu?",
+          "summary": "Doświadczenie z próbą kontrolną: woda wapienna wykrywa dwutlenek węgla, a zimne lusterko – parę wodną w wydychanym powietrzu.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.6.3"
+          ]
+        },
+        {
+          "id": "choroby-ukladu-oddechowego",
+          "title": "Choroby układu oddechowego i ich profilaktyka",
+          "summary": "Angina, gruźlica i rak płuca – przyczyny, objawy, drogi szerzenia się i zasady profilaktyki.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.6.5"
+          ]
+        },
+        {
           "id": "wysilek-tetno-oddech",
           "title": "Laboratorium: wysiłek, tętno i oddechy",
           "summary": "Badanie zmian tętna, częstości oddechów i wysycenia krwi tlenem pod wpływem aktywności fizycznej.",
@@ -143,6 +165,18 @@
           "requirements": [
             "III.4.6",
             "III.4.8"
+          ]
+        },
+        {
+          "id": "cisnienie-krwi-i-zdrowe-serce",
+          "title": "Ciśnienie krwi i zdrowe serce",
+          "summary": "Ciśnienie skurczowe i rozkurczowe, zasady prawidłowego pomiaru ciśnieniomierzem oraz miażdżyca, nadciśnienie, zawał serca i ich profilaktyka.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.4.5",
+            "III.4.7"
           ]
         },
         {
@@ -459,7 +493,7 @@
     {
       "id": "rozwoj-i-zdrowie",
       "title": "Rozmnażanie, dojrzewanie i zdrowie",
-      "summary": "Narządy rozrodcze, dojrzewanie, cykl miesiączkowy, gamety, ciąża, choroby zakaźne i szczepienia, przeszczepy i krwiodawstwo, profilaktyka, zaburzenia odżywiania, substancje psychoaktywne i stres.",
+      "summary": "Narządy rozrodcze, dojrzewanie, cykl miesiączkowy, gamety, ciąża, choroby zakaźne, układ limfatyczny i odporność, szczepienia, alergia i AIDS, przeszczepy i krwiodawstwo, profilaktyka, zaburzenia odżywiania, substancje psychoaktywne i stres.",
       "sections": [
         "III",
         "II",
@@ -542,6 +576,18 @@
           ]
         },
         {
+          "id": "uklad-limfatyczny-i-odpornosc",
+          "title": "Układ limfatyczny i rodzaje odporności",
+          "summary": "Limfa, naczynia i węzły chłonne, migdałki, grasica i śledziona oraz odporność wrodzona i nabyta, czynna i bierna, naturalna i sztuczna.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.5.1",
+            "III.5.2"
+          ]
+        },
+        {
           "id": "epidemie-i-szczepienia",
           "title": "Epidemie i szczepienia",
           "summary": "Zagrożenia epidemiczne (grypa, COVID-19), rola szczepień, izolacji i badań naukowych w zdrowiu publicznym.",
@@ -551,6 +597,18 @@
           "requirements": [
             "III.5.3",
             "II.2.2"
+          ]
+        },
+        {
+          "id": "alergia-i-aids",
+          "title": "Gdy odporność zawodzi – alergia i AIDS",
+          "summary": "Alergia jako nadwrażliwość układu odpornościowego na alergen oraz AIDS jako niedobór odporności wywołany przez HIV – drogi zakażenia i profilaktyka.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.5.5",
+            "III.5.6"
           ]
         },
         {

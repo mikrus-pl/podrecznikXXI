@@ -6,6 +6,22 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-12-01
+
+### Dodano
+- 3 nowe lekcje do wymagań obecnej podstawy, których nie pokrywała żadna przeniesiona lekcja (status `szkic`, po korekcie językowej):
+  - „Ciągłość funkcji i własność Darboux: dlaczego miejsce zerowe musi istnieć” (`ciaglosc-i-wlasnosc-darboux`, XIII.2) – rozdział „Granice funkcji i rachunek różniczkowy”.
+  - „Prosta prostopadła do płaszczyzny i twierdzenie o trzech prostopadłych” (`twierdzenie-o-trzech-prostopadlych`, X.1) – rozdział „Prostopadłość w przestrzeni i przekroje brył”.
+  - „Schemat Bernoullego: k sukcesów w n niezależnych próbach” (`schemat-bernoullego`, XII.2) – rozdział „Kombinatoryka rozszerzona, prawdopodobieństwo warunkowe i reguła Bayesa”.
+- Nowe sceny: `matematyka/darboux-miejsce-zerowe`, `matematyka/schemat-bernoullego`, `matematyka/trzy-prostopadle`.
+
+### Zmieniono
+- Opis podręcznika i opisy rozdziałów uzupełnione o nowe tematy.
+- Tytuł rozdziału „Przekroje graniastosłupów i ostrosłupów” → „Prostopadłość w przestrzeni i przekroje brył”.
+
+### Do sprawdzenia
+- Ciągłość funkcji definiuje dopiero lekcja o własności Darboux.
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

@@ -8,18 +8,18 @@
   "variant": null,
   "title": "Fizyka",
   "subtitle": "Klasa VII – badanie zjawisk, ruch i siły, energia, ciśnienie, podstawa programowa 2025",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-12-01",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Podręcznik fizyki dla klasy VII (5 rozdziałów): jak fizyk bada świat (pomiar, niepewność, notatka), tabele i wykresy, ruch i siły z trzema zasadami dynamiki, praca, moc i energia oraz ciśnienie i prawo Archimedesa.",
+  "description": "Podręcznik fizyki dla klasy VII (6 rozdziałów): jak fizyk bada świat (pomiar, niepewność, notatka), tabele i wykresy, ruch i jego wykresy, siły i trzy zasady dynamiki, praca, moc i energia, masa, gęstość i siły międzycząsteczkowe oraz ciśnienie i prawo Archimedesa.",
   "chapters": [
     {
       "id": "jak-fizyk-bada-swiat",
       "title": "Jak fizyk bada świat",
-      "summary": "Droga badacza krok po kroku: obserwacja, pytanie, hipoteza, doświadczenie, pomiar z niepewnością, notatka i wniosek.",
+      "summary": "Droga badacza krok po kroku: obserwacja, pytanie, hipoteza, doświadczenie, pomiar z niepewnością i cyframi znaczącymi, notatka i wniosek.",
       "sections": [
         "I"
       ],
@@ -93,6 +93,17 @@
           "minutes": 45,
           "requirements": [
             "I.5"
+          ]
+        },
+        {
+          "id": "cyfry-znaczace",
+          "title": "Ile cyfr w wyniku? Cyfry znaczące i zaokrąglanie",
+          "summary": "Które cyfry liczby są znaczące, jak zaokrąglić wynik do zadanej liczby cyfr znaczących i ile cyfr zostawić w wyniku obliczeń.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.6"
           ]
         },
         {
@@ -225,11 +236,24 @@
     {
       "id": "ruch-i-sily",
       "title": "Ruch i siły",
-      "summary": "Siła jako oddziaływanie, siła wypadkowa, siłomierz, masa a ciężar, ruch jednostajny i jednostajnie zmienny, trzy zasady dynamiki i spadek swobodny.",
+      "summary": "Względność ruchu, tor i droga, siła jako oddziaływanie, siła wypadkowa, siłomierz, masa a ciężar, ruch jednostajny i jednostajnie zmienny, odczyt z wykresów i pomiar prędkości, trzy zasady dynamiki i spadek swobodny.",
       "sections": [
         "II"
       ],
       "lessons": [
+        {
+          "id": "wzglednosc-ruchu",
+          "title": "Ruch jest względny: układ odniesienia, tor i droga",
+          "summary": "Ruch względem ciała odniesienia, statek Galileusza i wentyl roweru – tor i droga zależą od układu odniesienia; przeliczanie sekund, minut i godzin.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.1",
+            "II.2",
+            "II.3"
+          ]
+        },
         {
           "id": "t-3-1",
           "title": "Siły wokół nas: ciężkość, tarcie, opór, nacisk, wypór i siły bez dotyku",
@@ -300,6 +324,30 @@
             "II.5",
             "II.7",
             "II.8"
+          ]
+        },
+        {
+          "id": "wykresy-ruchu",
+          "title": "Czytamy wykresy ruchu: prędkość, droga i przyspieszenie",
+          "summary": "Prędkość z wykresu s(t), droga jako pole prostokąta pod wykresem v(t), rysowanie wykresów z opisu ruchu oraz zmiana prędkości i przyspieszenie z wykresu v(t).",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6",
+            "II.9"
+          ]
+        },
+        {
+          "id": "pomiar-predkosci",
+          "title": "Doświadczenie: wyznaczamy prędkość z pomiaru drogi i czasu",
+          "summary": "Pomiar prędkości marszu przymiarem i stoperem (albo z nagrania wideo): plan, seria pomiarów, średnia, niepewność i wniosek.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.18.b",
+            "II.4"
           ]
         },
         {
@@ -394,9 +442,54 @@
       ]
     },
     {
+      "id": "wlasciwosci-materii",
+      "title": "Właściwości materii: masa, gęstość, siły międzycząsteczkowe",
+      "summary": "Masa i gęstość substancji, gęstość w różnych stanach skupienia, wyznaczanie gęstości ciał stałych oraz przyciąganie cząsteczek: spójność, przyleganie, napięcie powierzchniowe i menisk.",
+      "sections": [
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "masa-i-gestosc",
+          "title": "Masa i gęstość: kilogram żelaza czy kilogram pierza?",
+          "summary": "Jednostki masy i gęstości, gęstość jako cecha substancji, różnice gęstości w stanach skupienia i obliczenia ze związku ρ = m : V.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.1",
+            "V.2"
+          ]
+        },
+        {
+          "id": "wyznaczanie-gestosci",
+          "title": "Doświadczenie: wyznaczamy gęstość ciała stałego",
+          "summary": "Gęstość prostopadłościanu z wagi i przymiaru oraz kamienia z wagi i cylindra miarowego; rozpoznawanie substancji z tabeli gęstości.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.9.a",
+            "V.2"
+          ]
+        },
+        {
+          "id": "sily-miedzyczasteczkowe",
+          "title": "Cząsteczki się przyciągają: krople, menisk i napięcie powierzchniowe",
+          "summary": "Spójność i przyleganie, napięcie powierzchniowe i kształt kropel, menisk wklęsły i wypukły, włoskowatość – przykłady z codziennego życia.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.8"
+          ]
+        }
+      ]
+    },
+    {
       "id": "cisnienie-i-plywanie",
       "title": "Ciśnienie i pływanie ciał",
-      "summary": "Ciśnienie i jego jednostki, ciśnienie hydrostatyczne i prawo Pascala, ciśnienie atmosferyczne oraz siła wyporu i prawo Archimedesa.",
+      "summary": "Ciśnienie i jego jednostki, ciśnienie hydrostatyczne i prawo Pascala z pokazami, ciśnienie atmosferyczne oraz siła wyporu i prawo Archimedesa.",
       "sections": [
         "V"
       ],
@@ -422,6 +515,19 @@
           "minutes": 45,
           "requirements": [
             "V.3",
+            "V.5",
+            "V.6"
+          ]
+        },
+        {
+          "id": "pokazy-cisnienia-cieczy",
+          "title": "Pokazy: prawo Pascala i ciśnienie w głębi cieczy",
+          "summary": "Kula Pascala, strumień z butelki i sonda z manometrem: ciśnienie rozchodzi się jednakowo w całej cieczy i rośnie z wysokością słupa cieczy.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.9.d",
             "V.5",
             "V.6"
           ]

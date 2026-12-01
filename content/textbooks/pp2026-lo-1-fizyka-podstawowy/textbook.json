@@ -8,18 +8,18 @@
   "variant": null,
   "title": "Fizyka",
   "subtitle": "Klasa I liceum – zakres podstawowy: drgania i fale, energia, ciepło, prąd i fizyka jądrowa, podstawa programowa 2026",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-12-01",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Podręcznik fizyki dla klasy I liceum w zakresie podstawowym (6 rozdziałów, 16 lekcji): drgania i fale, doświadczenie i niepewność pomiaru, energia mechaniczna, praca i moc, zjawiska cieplne, obwody elektryczne i domowa sieć oraz fizyka jądrowa.",
+  "description": "Podręcznik fizyki dla klasy I liceum w zakresie podstawowym (6 rozdziałów, 24 lekcje): drgania, prawo Hooke'a, rezonans i fale, doświadczenie i niepewność pomiaru, energia mechaniczna, praca i moc, zjawiska cieplne z rozszerzalnością cieplną, obwody elektryczne, ogniwa, półprzewodniki i dioda, domowa sieć oraz fizyka jądrowa z czasem połowicznego rozpadu i zastosowaniami promieniotwórczości.",
   "chapters": [
     {
       "id": "drgania-fale-i-energia",
       "title": "Drgania, fale i promieniowanie",
-      "summary": "Ruch drgający ciężarka na sprężynie i wahadła, fale mechaniczne i elektromagnetyczne oraz zależność promieniowania ciał od temperatury na przykładzie efektu cieplarnianego.",
+      "summary": "Ruch drgający ciężarka na sprężynie i wahadła, prawo Hooke'a, energia drgań i rezonans, fale mechaniczne i elektromagnetyczne oraz zależność promieniowania ciał od temperatury na przykładzie efektu cieplarnianego.",
       "sections": [
         "IV",
         "IX",
@@ -35,6 +35,31 @@
           "minutes": 45,
           "requirements": [
             "IV.2"
+          ]
+        },
+        {
+          "id": "sila-sprezystosci-i-okres-drgan",
+          "title": "Siła sprężystości i prawo Hooke'a. Od czego zależy okres drgań ciężarka?",
+          "summary": "Prawo Hooke'a i współczynnik sprężystości z pomiaru i wykresu F(x) oraz doświadczenie: jak okres drgań ciężarka na sprężynie zależy od jego masy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.1",
+            "IV.5.a"
+          ]
+        },
+        {
+          "id": "energia-drgan-i-rezonans",
+          "title": "Energia w ruchu drgającym i rezonans mechaniczny",
+          "summary": "Przemiany energii kinetycznej i potencjalnej w drganiach, drgania tłumione i wymuszone oraz rezonans mechaniczny pokazany na wahadłach Bartona.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.3",
+            "IV.4",
+            "IV.5.b"
           ]
         },
         {
@@ -142,7 +167,7 @@
     {
       "id": "energia-w-zjawiskach-cieplnych",
       "title": "Energia w zjawiskach cieplnych",
-      "summary": "Energia wewnętrzna, ciepło i temperatura, ciepło właściwe i ciepło przemian fazowych, szczególne własności wody oraz bilans energii w lodówce i pompie ciepła.",
+      "summary": "Energia wewnętrzna, ciepło i temperatura, ciepło właściwe i ciepło przemian fazowych, rozszerzalność cieplna, szczególne własności wody oraz bilans energii w lodówce i pompie ciepła.",
       "sections": [
         "V"
       ],
@@ -157,6 +182,18 @@
           "requirements": [
             "V.2",
             "V.3"
+          ]
+        },
+        {
+          "id": "rozszerzalnosc-cieplna",
+          "title": "Rozszerzalność cieplna ciał stałych, cieczy i gazów",
+          "summary": "Dlaczego ciała rosną w cieple, wzór na rozszerzalność liniową, rozszerzalność cieczy i gazów, skutki w technice i pokaz z kulką i pierścieniem.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.1",
+            "V.6.b"
           ]
         },
         {
@@ -189,7 +226,7 @@
     {
       "id": "energia-elektryczna",
       "title": "Prąd elektryczny",
-      "summary": "Obwody szeregowe i równoległe, prawo Ohma i I prawo Kirchhoffa, moc i energia elektryczna, dane znamionowe urządzeń oraz domowa sieć i bezpieczeństwo.",
+      "summary": "Obwody szeregowe i równoległe, prawo Ohma i I prawo Kirchhoffa, ogniwa połączone szeregowo, metale i półprzewodniki, dioda, moc i energia elektryczna, dane znamionowe urządzeń oraz domowa sieć i bezpieczeństwo.",
       "sections": [
         "VII"
       ],
@@ -205,6 +242,42 @@
             "VII.1",
             "VII.3",
             "VII.4"
+          ]
+        },
+        {
+          "id": "ogniwa-szeregowo-i-prawo-kirchhoffa",
+          "title": "Ogniwa połączone szeregowo i I prawo Kirchhoffa w doświadczeniu",
+          "summary": "Napięcie jako energia na ładunek, dodawanie napięć ogniw połączonych szeregowo i zasada zachowania energii oraz pomiarowe sprawdzenie I prawa Kirchhoffa.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.7",
+            "VII.9.a",
+            "VII.9.b"
+          ]
+        },
+        {
+          "id": "opor-metali-i-polprzewodnikow",
+          "title": "Metale i półprzewodniki. Jak opór zależy od temperatury?",
+          "summary": "Elektrony swobodne w metalu, elektrony i dziury w półprzewodniku oraz przeciwna zależność oporu od temperatury; termometry oporowe i termistory (wymaganie fakultatywne).",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.2"
+          ]
+        },
+        {
+          "id": "dioda-polprzewodnikowa",
+          "title": "Dioda półprzewodnikowa: zawór dla prądu, prostownik i źródło światła",
+          "summary": "Złącze p–n, kierunek przewodzenia i zaporowy, prostownik jedno- i dwupołówkowy oraz dioda świecąca w pokazie z prądem stałym i przemiennym.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.8",
+            "VII.9.c"
           ]
         },
         {
@@ -235,7 +308,7 @@
     {
       "id": "fizyka-jadrowa",
       "title": "Fizyka jądrowa",
-      "summary": "Skład jądra i izotopy, promieniowanie jądrowe i rozpady, deficyt masy i energia spoczynkowa, rozszczepienie, elektrownie jądrowe i synteza w gwiazdach.",
+      "summary": "Skład jądra i izotopy, promieniowanie jądrowe i rozpady, czas połowicznego rozpadu, zastosowania w medycynie i technice, deficyt masy i energia spoczynkowa, rozszczepienie, elektrownie jądrowe i synteza w gwiazdach.",
       "sections": [
         "XI"
       ],
@@ -253,6 +326,28 @@
             "XI.3",
             "XI.4",
             "XI.7"
+          ]
+        },
+        {
+          "id": "czas-polowicznego-rozpadu",
+          "title": "Rozpad promieniotwórczy i czas połowicznego rozpadu",
+          "summary": "Przypadkowy rozpad pojedynczego jądra i prawo rozpadu wielu jąder, czas połowicznego rozpadu, aktywność oraz datowanie radiowęglowe.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XI.5"
+          ]
+        },
+        {
+          "id": "zastosowania-promieniotworczosci",
+          "title": "Promieniotwórczość w medycynie i technice",
+          "summary": "Dobór izotopu do zadania, diagnostyka i leczenie izotopami, sterylizacja, czujniki dymu, grubościomierze, defektoskopia i datowanie (wymaganie fakultatywne).",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XI.8"
           ]
         },
         {

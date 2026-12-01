@@ -8,13 +8,13 @@
   "variant": null,
   "title": "Matematyka",
   "subtitle": "Klasa VII – procenty, potęgi, pierwiastki, algebra i geometria, podstawa programowa 2025",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-12-01",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Procenty i proporcjonalność, potęgi i notacja wykładnicza, pierwiastki, wyrażenia algebraiczne i równania, układ współrzędnych, symetrie, przystawanie trójkątów i wielokąty foremne oraz dane, wykresy i średnia arytmetyczna.",
+  "description": "Procenty i proporcjonalność, potęgi i notacja wykładnicza, pierwiastki, wyrażenia algebraiczne i równania, oś liczbowa i układ współrzędnych, kąty i proste równoległe, nierówność trójkąta, symetrie, przystawanie trójkątów i wielokąty foremne oraz dane, wykresy, diagramy kołowe i średnia arytmetyczna.",
   "chapters": [
     {
       "id": "procenty-finanse-i-proporcjonalnosc",
@@ -322,7 +322,7 @@
     {
       "id": "wyrazenia-algebraiczne-kl7",
       "title": "Wyrażenia algebraiczne i przekształcanie wzorów",
-      "summary": "Wyrażenia z jedną i dwiema zmiennymi, jednomiany i redukcja wyrazów podobnych, nawiasy z minusem, mnożenie sum oraz wyznaczanie wielkości ze wzorów.",
+      "summary": "Wyrażenia z jedną i dwiema zmiennymi, jednomiany i redukcja wyrazów podobnych, nawiasy z minusem, mnożenie sum, zapisywanie rozwiązań zadań wyrażeniami oraz wyznaczanie wielkości ze wzorów.",
       "sections": [
         "kl7-8.III",
         "kl7-8.IV",
@@ -384,6 +384,17 @@
           "minutes": 45,
           "requirements": [
             "kl7-8.IV.4"
+          ]
+        },
+        {
+          "id": "rozwiazanie-zadania-jako-wyrazenie",
+          "title": "Rozwiązanie zadania zapisane wyrażeniem algebraicznym",
+          "summary": "Kasztany Bartka i Grzesia z podstawy programowej: historia krok po kroku w tabeli, odpowiedź jako wyrażenie, upraszczanie i sprawdzenie.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.III.4"
           ]
         },
         {
@@ -507,13 +518,24 @@
     },
     {
       "id": "uklad-wspolrzednych-kl7",
-      "title": "Układ współrzędnych",
-      "summary": "Punkty kratowe we wszystkich ćwiartkach, długości odcinków równoległych do osi oraz pola i obwody wielokątów o wierzchołkach w punktach kratowych.",
+      "title": "Oś liczbowa i układ współrzędnych",
+      "summary": "Zbiory liczb na osi liczbowej, punkty kratowe we wszystkich ćwiartkach, długości odcinków równoległych do osi pola i obwody wielokątów o wierzchołkach w punktach kratowych oraz środek odcinka i punkty kratowe na prostej.",
       "sections": [
         "kl7-8.X",
         "kl7-8.IX"
       ],
       "lessons": [
+        {
+          "id": "zbiory-liczb-na-osi",
+          "title": "Zbiory liczb na osi liczbowej",
+          "summary": "Zaznaczanie na osi liczb spełniających warunek typu x ≥ 1,5 albo x < −3/4: liczba graniczna, kółko pełne lub puste i półprosta.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.X.1"
+          ]
+        },
         {
           "id": "uklad-wspolrzednych",
           "title": "Układ współrzędnych – adres każdego punktu",
@@ -552,19 +574,76 @@
             "kl7-8.X.3",
             "kl7-8.IX.2"
           ]
+        },
+        {
+          "id": "srodek-odcinka-i-punkty-kratowe",
+          "title": "Środek odcinka i punkty kratowe na prostej",
+          "summary": "Środek odcinka jako pół schodka i średnia współrzędnych, drugi koniec z danego środka oraz punkty kratowe na prostej przez dwa punkty kratowe.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.X.4",
+            "kl7-8.X.6"
+          ]
         }
       ]
     },
     {
       "id": "geometria-plaska-kl7",
-      "title": "Geometria płaska – symetrie, przystawanie i wielokąty",
-      "summary": "Symetralna odcinka i dwusieczna kąta, symetria osiowa i środkowa (także w architekturze), cechy przystawania trójkątów i pierwsze dowody oraz wielokąty foremne.",
+      "title": "Geometria płaska – kąty, trójkąty, symetrie i wielokąty",
+      "summary": "Kąty wierzchołkowe, proste równoległe i kąty przy siecznej, kąty w trójkącie i nierówność trójkąta, symetralna odcinka i dwusieczna kąta, symetria osiowa i środkowa (także w architekturze), cechy przystawania trójkątów i pierwsze dowody oraz wielokąty foremne.",
       "sections": [
         "kl7-8.XV",
         "kl7-8.VIII",
         "kl7-8.IX"
       ],
       "lessons": [
+        {
+          "id": "katy-wierzcholkowe-twierdzenie",
+          "title": "Kąty wierzchołkowe są równe – twierdzenie i jego dowód",
+          "summary": "Z sumy kątów przyległych wynika równość kątów wierzchołkowych: założenie, teza, dowód i obliczenia kątów także z równaniem.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.VIII.1"
+          ]
+        },
+        {
+          "id": "proste-rownolegle-i-katy",
+          "title": "Dwie proste na płaszczyźnie. Kąty odpowiadające i naprzemianległe",
+          "summary": "Proste przecinające się, prostopadłe i równoległe; dlaczego przy prostych równoległych kąty odpowiadające i naprzemianległe są równe i jak z tego korzystać.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.VIII.2",
+            "kl7-8.VIII.3"
+          ]
+        },
+        {
+          "id": "katy-w-trojkacie-obliczenia",
+          "title": "Kąty w trójkącie – obliczenia z uzasadnieniem",
+          "summary": "Dowód sumy kątów trójkąta, kąt zewnętrzny, trójkąt równoramienny i zadania wieloetapowe z podaniem powodu każdego kroku.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.VIII.6"
+          ]
+        },
+        {
+          "id": "nierownosc-trojkata",
+          "title": "Nierówność trójkąta – kiedy droga na skróty jest najkrótsza",
+          "summary": "AB + BC ≥ AC i kiedy zachodzi równość, sprawdzanie, czy z trzech odcinków powstanie trójkąt, oraz przedział dla trzeciego boku.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.VIII.5"
+          ]
+        },
         {
           "id": "symetralna-odcinka-i-dwusieczna-kata",
           "title": "Symetralna odcinka i dwusieczna kąta",
@@ -650,7 +729,7 @@
     {
       "id": "statystyka-i-dane-kl7",
       "title": "Dane, wykresy i średnia arytmetyczna",
-      "summary": "Czytanie wykresów zmian w czasie, średnia arytmetyczna (a obok niej mediana), własne badanie danych oraz uczciwe i zmanipulowane wykresy.",
+      "summary": "Czytanie wykresów zmian w czasie, rysowanie diagramu kołowego, średnia arytmetyczna (a obok niej mediana), własne badanie danych oraz uczciwe i zmanipulowane wykresy.",
       "sections": [
         "kl7-8.XIII"
       ],
@@ -664,6 +743,17 @@
           "minutes": 45,
           "requirements": [
             "kl7-8.XIII.1"
+          ]
+        },
+        {
+          "id": "diagram-kolowy-krok-po-kroku",
+          "title": "Diagram kołowy – od danych do wycinków koła",
+          "summary": "Od tabeli liczebności przez procenty do kątów środkowych: rysowanie diagramu kołowego kątomierzem i dobór rodzaju diagramu do danych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XIII.2"
           ]
         },
         {

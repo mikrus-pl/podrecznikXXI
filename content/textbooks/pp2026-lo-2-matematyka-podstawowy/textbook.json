@@ -8,13 +8,13 @@
   "variant": null,
   "title": "Matematyka",
   "subtitle": "Klasa II liceum – wartość bezwzględna, logarytmy, wielomiany i funkcja kwadratowa, zakres podstawowy, podstawa programowa 2026",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-12-01",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Działania na przedziałach, wartość bezwzględna, prawa działań na logarytmach, wielomiany i równania wymierne, przesuwanie wykresów i funkcja kwadratowa z nierównościami i optymalizacją, dowody podzielności i punkty szczególne trójkąta oraz powtórka.",
+  "description": "Działania na przedziałach, wartość bezwzględna, prawa działań na logarytmach, wielomiany, działania na wyrażeniach wymiernych i równania wymierne, przesuwanie wykresów i funkcja kwadratowa z nierównościami i optymalizacją, dowody podzielności i punkty szczególne trójkąta oraz powtórka.",
   "chapters": [
     {
       "id": "przedzialy-wartosc-bezwzgledna-logarytmy",
@@ -74,7 +74,7 @@
     {
       "id": "wielomiany-i-rownania-wymierne",
       "title": "Wielomiany i równania wymierne",
-      "summary": "Działania na wielomianach, równania wielomianowe w postaci iloczynowej oraz równania wymierne z dziedziną.",
+      "summary": "Działania na wielomianach, równania wielomianowe w postaci iloczynowej, mnożenie i dzielenie wyrażeń wymiernych oraz równania wymierne z dziedziną.",
       "sections": [
         "II",
         "III"
@@ -101,6 +101,17 @@
           "requirements": [
             "II.3",
             "III.5"
+          ]
+        },
+        {
+          "id": "mnozenie-i-dzielenie-wyrazen-wymiernych",
+          "title": "Mnożenie i dzielenie wyrażeń wymiernych",
+          "summary": "Dziedzina wyrażenia wymiernego, skracanie tylko czynników, mnożenie i dzielenie przez odwrotność z warunkiem na licznik dzielnika.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.4"
           ]
         },
         {

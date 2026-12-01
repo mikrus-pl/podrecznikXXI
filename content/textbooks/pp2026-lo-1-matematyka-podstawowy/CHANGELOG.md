@@ -6,6 +6,18 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-12-01
+
+### Dodano
+- 3 nowe lekcje do wymagań obecnej podstawy, których nie pokrywała żadna przeniesiona lekcja (status `szkic`, po korekcie językowej):
+  - „Równania i nierówności sprzeczne i tożsamościowe” (`rownania-sprzeczne-i-tozsamosciowe`, III.2) – rozdział „Wyrażenia algebraiczne, równania i układy”.
+  - „Kąty i przekątne w prostokątach, równoległobokach, rombach i trapezach” (`katy-i-przekatne-czworokatow`, VIII.4) – rozdział „Geometria płaska i trygonometria kąta ostrego”.
+  - „Twierdzenie Talesa” (`twierdzenie-talesa`, VIII.7) – rozdział „Geometria płaska i trygonometria kąta ostrego”.
+- Nowe sceny: `matematyka/rownanie-obie-strony`.
+
+### Zmieniono
+- Opis podręcznika i opisy rozdziałów uzupełnione o nowe tematy.
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

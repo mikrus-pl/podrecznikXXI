@@ -8,18 +8,18 @@
   "variant": null,
   "title": "Matematyka – poziom rozszerzony",
   "subtitle": "Klasa IV liceum – rachunek różniczkowy, przekroje brył, kombinatoryka i prawdopodobieństwo warunkowe, zakres rozszerzony, podstawa programowa 2026",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-12-01",
   "authors": [
     "Zespół redakcyjny Podręcznika XXI"
   ],
-  "description": "Dodatki zakresu rozszerzonego klasy IV: granice funkcji, pochodna i jej zastosowania (styczna, monotoniczność, optymalizacja), przekroje graniastosłupów i ostrosłupów, permutacje, wariacje i kombinacje, prawdopodobieństwo warunkowe i całkowite oraz powtórki i próbny arkusz maturalny.",
+  "description": "Dodatki zakresu rozszerzonego klasy IV: granice i ciągłość funkcji, własność Darboux, pochodna i jej zastosowania (styczna, monotoniczność, optymalizacja), twierdzenie o trzech prostopadłych i przekroje graniastosłupów i ostrosłupów, permutacje, wariacje i kombinacje, prawdopodobieństwo warunkowe i całkowite, schemat Bernoullego oraz powtórki i próbny arkusz maturalny.",
   "chapters": [
     {
       "id": "granice-funkcji-i-pochodna",
       "title": "Granice funkcji i rachunek różniczkowy",
-      "summary": "Granice funkcji i granice jednostronne, definicja i interpretacje pochodnej, reguły różniczkowania, styczna, monotoniczność, ekstrema i optymalizacja.",
+      "summary": "Granice funkcji i granice jednostronne, ciągłość i własność Darboux, definicja i interpretacje pochodnej, reguły różniczkowania, styczna, monotoniczność, ekstrema i optymalizacja.",
       "sections": [
         "XIII",
         "V"
@@ -33,6 +33,17 @@
           "minutes": 45,
           "requirements": [
             "XIII.1"
+          ]
+        },
+        {
+          "id": "ciaglosc-i-wlasnosc-darboux",
+          "title": "Ciągłość funkcji i własność Darboux: dlaczego miejsce zerowe musi istnieć",
+          "summary": "Funkcja ciągła w punkcie i na przedziale, zmiana znaku na końcach przedziału domkniętego, metoda połowienia i kontrprzykłady bez ciągłości.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XIII.2"
           ]
         },
         {
@@ -81,12 +92,23 @@
     },
     {
       "id": "przekroje-bryl-w-stereometrii",
-      "title": "Przekroje graniastosłupów i ostrosłupów",
-      "summary": "Wyznaczanie przekrojów sześcianu, graniastosłupów i ostrosłupów prawidłowych oraz obliczanie ich pól z trygonometrią.",
+      "title": "Prostopadłość w przestrzeni i przekroje brył",
+      "summary": "Prosta prostopadła do płaszczyzny i twierdzenie o trzech prostopadłych, wyznaczanie przekrojów sześcianu, graniastosłupów i ostrosłupów prawidłowych oraz obliczanie ich pól z trygonometrią.",
       "sections": [
         "X"
       ],
       "lessons": [
+        {
+          "id": "twierdzenie-o-trzech-prostopadlych",
+          "title": "Prosta prostopadła do płaszczyzny i twierdzenie o trzech prostopadłych",
+          "summary": "Kryterium prostopadłości prostej do płaszczyzny, rzut i pochyła, twierdzenie o trzech prostopadłych z dowodem oraz kąt nachylenia ściany bocznej ostrosłupa.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.1"
+          ]
+        },
         {
           "id": "przekroje-graniastoslupow-prostych",
           "title": "Przekroje graniastosłupów prostych: jak rozpoznać figurę przekroju i obliczyć jej pole?",
@@ -112,7 +134,7 @@
     {
       "id": "kombinatoryka-i-regula-bayesa",
       "title": "Kombinatoryka rozszerzona, prawdopodobieństwo warunkowe i reguła Bayesa",
-      "summary": "Permutacje, wariacje, kombinacje i symbol Newtona, prawdopodobieństwo warunkowe, prawdopodobieństwo całkowite i reguła Bayesa.",
+      "summary": "Permutacje, wariacje, kombinacje i symbol Newtona, prawdopodobieństwo warunkowe, prawdopodobieństwo całkowite, reguła Bayesa i schemat Bernoullego.",
       "sections": [
         "XI",
         "XII",
@@ -139,6 +161,17 @@
           "minutes": 45,
           "requirements": [
             "XII.1"
+          ]
+        },
+        {
+          "id": "schemat-bernoullego",
+          "title": "Schemat Bernoullego: k sukcesów w n niezależnych próbach",
+          "summary": "Próby Bernoullego, drzewo i liczba ścieżek z k sukcesami, wzór C(n, k)·pᵏ·qⁿ⁻ᵏ oraz zdarzenia „co najmniej” i „co najwyżej” przez zdarzenie przeciwne.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XII.2"
           ]
         },
         {

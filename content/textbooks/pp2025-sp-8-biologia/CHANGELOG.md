@@ -6,6 +6,24 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-12-01
+
+### Dodano
+- 4 nowe lekcje do wymagań obecnej podstawy, których nie pokrywała żadna przeniesiona lekcja (status `szkic`, po korekcie językowej):
+  - „Replikacja DNA – jak komórka kopiuje instrukcję” (`replikacja-dna`, V.2) – rozdział „Dziedziczność, zmienność i ewolucja”.
+  - „Nowotwory – gdy komórki dzielą się bez kontroli” (`nowotwory`, V.5) – rozdział „Dziedziczność, zmienność i ewolucja”.
+  - „Dziedziczenie grup krwi” (`dziedziczenie-grup-krwi`, V.8) – rozdział „Dziedziczność, zmienność i ewolucja”.
+  - „Różnorodność biologiczna i jej trzy poziomy” (`poziomy-roznorodnosci-biologicznej`, VIII.1) – rozdział „Ochrona przyrody i klimatu”.
+- Nowe sceny: `biologia/guz-nowotworowy`, `biologia/poziomy-roznorodnosci`, `biologia/replikacja-dna`.
+
+### Zmieniono
+- Opis podręcznika i opisy rozdziałów uzupełnione o nowe tematy.
+
+### Do sprawdzenia
+- `poziomy-roznorodnosci-biologicznej`: głód w Irlandii 1845–1849 i „około miliona” zmarłych, żubry od 12 zwierząt – sprawdzić.
+- `nowotwory`: „guz 1 cm – ok. miliarda komórek” to przybliżenie.
+- `dziedziczenie-grup-krwi`: czynnik Rh uproszczony do pary alleli D/d.
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

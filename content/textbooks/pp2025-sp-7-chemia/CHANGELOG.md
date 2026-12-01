@@ -6,6 +6,34 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-12-01
+
+### Dodano
+- 10 nowych lekcji do wymagań obecnej podstawy, których nie pokrywała żadna przeniesiona lekcja (status `szkic`, po korekcie językowej):
+  - „Masa, objętość i gęstość – obliczenia w pracowni” (`masa-objetosc-gestosc`, I.10) – rozdział „Chemia wokół nas i bezpieczne laboratorium”.
+  - „Powłoki elektronowe: dlaczego pierwiastki jednej grupy są do siebie podobne” (`powloki-elektronowe-i-grupy`, II.6, II.2) – rozdział „Atom, jądro i układ okresowy”.
+  - „Wspólna para elektronów: wiązanie kowalencyjne” (`wiazanie-kowalencyjne`, II.8) – rozdział „Cząsteczki, kryształy i wartościowość”.
+  - „Elektroujemność: wiązanie niespolaryzowane, spolaryzowane i jonowe” (`elektroujemnosc-i-rodzaje-wiazan`, II.8) – rozdział „Cząsteczki, kryształy i wartościowość”.
+  - „Mieszanina, związek chemiczny, pierwiastek: żelazo i siarka” (`mieszanina-a-zwiazek-chemiczny`, I.7) – rozdział „Reakcje chemiczne – równania i prawo zachowania masy”.
+  - „Reakcje egzotermiczne i endotermiczne” (`reakcje-egzotermiczne-i-endotermiczne`, III.3) – rozdział „Reakcje chemiczne – równania i prawo zachowania masy”.
+  - „Powietrze – mieszanina gazów” (`powietrze-mieszanina-gazow`, IV.5) – rozdział „Powietrze i jego składniki”.
+  - „Gazy szlachetne: hel, neon, argon i reszta rodziny” (`gazy-szlachetne`, IV.6) – rozdział „Powietrze i jego składniki”.
+  - „Ozon: tarcza przed promieniowaniem UV i dziura ozonowa” (`ozon-i-dziura-ozonowa`, IV.2.b) – rozdział „Powietrze i jego składniki”.
+  - „Rdzewienie żelaza i jak je powstrzymać” (`korozja-zelaza`, IV.2.c) – rozdział „Spalanie, tlenki, korozja i wodór”.
+- Nowy rozdział: „Powietrze i jego składniki”.
+- Nowe sceny: `chemia/egzo-i-endo`, `chemia/gestosc-masa-objetosc`, `chemia/ozon-tarcza`, `chemia/rdzewienie-zelaza`, `chemia/rodziny-pierwiastkow`, `chemia/zelazo-i-siarka`.
+
+### Zmieniono
+- Opis podręcznika i opisy rozdziałów uzupełnione o nowe tematy.
+- Tytuł rozdziału „Spalanie, tlenki węgla i siarki oraz wodór” → „Spalanie, tlenki, korozja i wodór”.
+
+### Do sprawdzenia
+- `reakcje-egzotermiczne-i-endotermiczne`: temperatury w przykładowym pomiarze to szacunki – sprawdzić w pracowni.
+- `elektroujemnosc-i-rodzaje-wiazan`: elektroujemności z jednym miejscem po przecinku (scena `uklad-okresowy` pokazuje dwa).
+- `mieszanina-a-zwiazek-chemiczny`: „magnes nie przyciąga FeS” – ujęcie podręcznikowe (lekcja wyjaśnia, że nadmiar żelaza bywa przyciągany).
+- `ozon-i-dziura-ozonowa`: zależność UV-B od ilości ozonu w scenie jest umowna.
+- Pojęcie „trudno rozpuszczalny” używane jak w podstawie (ogólnie, także dla substancji oznaczonych w tabeli literą N).
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

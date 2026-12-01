@@ -6,6 +6,30 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-12-01
+
+### Dodano
+- 8 nowych lekcji do wymagań obecnej podstawy, których nie pokrywała żadna przeniesiona lekcja (status `szkic`, po korekcie językowej):
+  - „Ile cyfr w wyniku? Cyfry znaczące i zaokrąglanie” (`cyfry-znaczace`, I.6) – rozdział „Jak fizyk bada świat”.
+  - „Ruch jest względny: układ odniesienia, tor i droga” (`wzglednosc-ruchu`, II.1, II.2, II.3) – rozdział „Ruch i siły”.
+  - „Czytamy wykresy ruchu: prędkość, droga i przyspieszenie” (`wykresy-ruchu`, II.6, II.9) – rozdział „Ruch i siły”.
+  - „Doświadczenie: wyznaczamy prędkość z pomiaru drogi i czasu” (`pomiar-predkosci`, II.18.b, II.4) – rozdział „Ruch i siły”.
+  - „Masa i gęstość: kilogram żelaza czy kilogram pierza?” (`masa-i-gestosc`, V.1, V.2) – rozdział „Właściwości materii: masa, gęstość, siły międzycząsteczkowe”.
+  - „Doświadczenie: wyznaczamy gęstość ciała stałego” (`wyznaczanie-gestosci`, V.9.a, V.2) – rozdział „Właściwości materii: masa, gęstość, siły międzycząsteczkowe”.
+  - „Cząsteczki się przyciągają: krople, menisk i napięcie powierzchniowe” (`sily-miedzyczasteczkowe`, V.8) – rozdział „Właściwości materii: masa, gęstość, siły międzycząsteczkowe”.
+  - „Pokazy: prawo Pascala i ciśnienie w głębi cieczy” (`pokazy-cisnienia-cieczy`, V.9.d, V.5, V.6) – rozdział „Ciśnienie i pływanie ciał”.
+- Nowy rozdział: „Właściwości materii: masa, gęstość, siły międzycząsteczkowe”.
+- Nowe sceny: `fizyka/gestosc`, `fizyka/pokazy-cisnienia-cieczy`, `fizyka/sily-miedzyczasteczkowe`, `fizyka/wykres-ruchu-odczyt`, `fizyka/wzglednosc-ruchu`.
+
+### Zmieniono
+- Opis podręcznika i opisy rozdziałów uzupełnione o nowe tematy.
+
+### Do sprawdzenia
+- `sily-miedzyczasteczkowe`: kąty zwilżania w scenie są umowne.
+- `masa-i-gestosc`: gęstości przybliżone (sosna ok. 0,5 g/cm³, lód 920 kg/m³, para wodna 0,6 kg/m³ w 100 °C).
+- Wymaganie V.9.c (pokaz konwekcji i napięcia powierzchniowego) czeka na lekcję o konwekcji z działu IV.
+- Powtórka i sprawdzian rozdziałów nie obejmują jeszcze nowych lekcji.
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

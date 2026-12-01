@@ -6,6 +6,24 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-12-01
+
+### Dodano
+- 5 nowych lekcji do wymagań obecnej podstawy, których nie pokrywała żadna przeniesiona lekcja (status `szkic`, po korekcie językowej):
+  - „Laboratorium: co jest w wydychanym powietrzu?” (`co-jest-w-wydychanym-powietrzu`, III.6.3) – rozdział „Pokarm, tlen i ruch”.
+  - „Choroby układu oddechowego i ich profilaktyka” (`choroby-ukladu-oddechowego`, III.6.5) – rozdział „Pokarm, tlen i ruch”.
+  - „Ciśnienie krwi i zdrowe serce” (`cisnienie-krwi-i-zdrowe-serce`, III.4.5, III.4.7) – rozdział „Pokarm, tlen i ruch”.
+  - „Układ limfatyczny i rodzaje odporności” (`uklad-limfatyczny-i-odpornosc`, III.5.1, III.5.2) – rozdział „Rozmnażanie, dojrzewanie i zdrowie”.
+  - „Gdy odporność zawodzi – alergia i AIDS” (`alergia-i-aids`, III.5.5, III.5.6) – rozdział „Rozmnażanie, dojrzewanie i zdrowie”.
+- Nowe sceny: `biologia/pomiar-cisnienia`, `biologia/uklad-limfatyczny`.
+
+### Zmieniono
+- Opis podręcznika i opisy rozdziałów uzupełnione o nowe tematy.
+
+### Do sprawdzenia
+- `cisnienie-krwi-i-zdrowe-serce`: kategorie ciśnienia u dorosłych uproszczone (wytyczne ESC 2024 dzielą je trochę inaczej).
+- `choroby-ukladu-oddechowego`: angina „często paciorkowcowa”, leczenie gruźlicy „zwykle około pół roku” – sprawdzić.
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

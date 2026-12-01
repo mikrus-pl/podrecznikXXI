@@ -11,12 +11,17 @@
  *   ojciec  ("Aa")   – genotyp rodzica u góry: "AA" | "Aa" | "aa"; w trybie "hemo": "HY" | "hY"; w "plec" stały XY,
  *   matka   ("Aa")   – genotyp rodzica z lewej: "AA" | "Aa" | "aa"; w trybie "hemo": "HH" | "Hh" | "hh"; w "plec" stały XX,
  *   pokaz   (3)      – ile widać: 0 – sami rodzice, 1 – gamety, 2 – wypełniona szachownica, 3 – także licznik.
+ * Tryby grup krwi (dopisał zespół b78; dawne tryby bez zmian):
+ *   tryb "ab0" – allele Iᴬ, Iᴮ (kodominujące) i i (recesywny); ojciec/matka: "AA" | "AO" | "BB" | "BO" | "AB" | "OO"
+ *                (O = allel i), w polach grupa krwi A, B, AB albo 0;
+ *   tryb "rh"  – allele D (Rh+, dominujący) i d (Rh−); ojciec/matka: "DD" | "Dd" | "dd".
+ *   Przy grupach krwi podpis rodzica podaje też jego grupę („tata, AB”).
  * Animacja (ok. 1,6 s) rusza tylko po zmianie rodziców, trybu albo etapu i sama staje.
  */
 import type { ReactNode } from "react";
 import { SvgPart, SvgStage, smooth, useScene, useSceneValue } from "../kit";
 import { B, FONT, clamp, lerp } from "./svg-wspolne";
-import { krzyzuj, licznik, napisGenotypu, opisPola, rodzic, useJedenPrzebieg, type Allel, type Tryb } from "./krzyzowka-mendla-wspolne";
+import { krzyzuj, licznik, napisGenotypu, opisPola, rodzic, uporzadkuj, useJedenPrzebieg, type Allel, type Tryb } from "./krzyzowka-mendla-wspolne";
 
 const VB_W = 520;
 const VB_H = 552;
@@ -37,7 +42,7 @@ const TOP_CHIP = { x: GX + CW - 80, y: 4, w: 160, h: 62 };
 /* rodzic „z boku” stoi w lewym górnym rogu, nad swoimi gametami */
 const LEFT_CHIP = { x: 4, y: 72, w: 134, h: 64 };
 
-const TRYBY: Tryb[] = ["gen", "plec", "muko", "hemo"];
+const TRYBY: Tryb[] = ["gen", "plec", "muko", "hemo", "ab0", "rh"];
 
 /** szerokość allelu w zapisie (jednostki viewBox) */
 const szer = (a: Allel, fs: number) => fs * (0.68 + (a.sup ? 0.42 : 0));
@@ -97,8 +102,11 @@ export default function KrzyzowkaMendla() {
   const filled = pokaz < 2 ? 0 : smooth(clamp((t - 0.82) / 0.18, 0, 1));
 
   const czlowiek = tryb !== "gen";
-  const nazwaO = czlowiek ? "tata" : "rodzic 1";
-  const nazwaM = czlowiek ? "mama" : "rodzic 2";
+  const krew = tryb === "ab0" || tryb === "rh";
+  // przy grupach krwi podpis rodzica podaje też jego grupę, np. „tata, AB”
+  const grupaRodzica = (g: [Allel, Allel]) => opisPola(tryb, uporzadkuj(g[0], g[1])).wiersze[0]!.replace("grupa ", "");
+  const nazwaO = krew ? `tata, ${grupaRodzica(ojciec)}` : czlowiek ? "tata" : "rodzic 1";
+  const nazwaM = krew ? `mama, ${grupaRodzica(matka)}` : czlowiek ? "mama" : "rodzic 2";
   const fsChip = tryb === "hemo" ? 27 : 30;
 
   const topChipC = { x: TOP_CHIP.x + TOP_CHIP.w / 2, y: TOP_CHIP.y + 44 };

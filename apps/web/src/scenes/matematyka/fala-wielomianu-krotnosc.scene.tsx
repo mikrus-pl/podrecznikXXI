@@ -27,7 +27,8 @@
  *             "wymierna" (x − 2)(x + 2)/(x + 1) ≥ 0, "mianownik" (x − 3)/(x + 1) > 0;
  *   bezout:   "przyklad1" 2x³ − 5x² + 7 (a = 2, R = 3), "kandydaci" x³ − 2x² − 5x + 6, "parametr" x³ − 2x² + mx − 5 (`m`);
  *   wymierne: "dziurka" (x² − 4)/(x − 2), "szesciany" (x³ − 8)/(x² − 4), "dzielenie" (przykład 2 z lekcji),
- *             "odejmowanie" (przykład 3 z lekcji).
+ *             "odejmowanie" (przykład 3 z lekcji); dla lekcji LO 2 (zakres podstawowy, zespół mlo):
+ *             "mnozenie-p" (x² − 1)/(3x) · 6x²/(x + 1) = 2x(x − 1), "dzielenie-p" (x² − 4)/(x² + 3x) : (x − 2)/(x + 3).
  *
  * Elementy (id → YAML `parts`):
  *   wspólne: "wzor", "wykres", "os";
@@ -168,6 +169,30 @@ const WYMIERNE: Record<string, Wymierne> = {
     upr: [["x + 2", "x(x + 1)"]],
     x: [-4, 4],
     y: [-5, 5],
+  },
+  // zespół mlo – lekcja LO 2 (zakres podstawowy) „Mnożenie i dzielenie wyrażeń wymiernych”
+  "mnozenie-p": {
+    F: { a: 2, lin: [{ r: 0, k: 1 }, { r: 1, k: 1 }], wykl: [0, -1] },
+    oryg: [["x² − 1", "3x"], "·", ["6x²", "x + 1"]],
+    upr: ["2x(x − 1)"],
+    x: [-3, 4],
+    y: [-2, 8],
+    zrodla: [
+      { t: "mianownik 3x", v: [0] },
+      { t: "mianownik x + 1", v: [-1] },
+    ],
+  },
+  "dzielenie-p": {
+    F: { a: 1, lin: [{ r: -2, k: 1 }, { r: 0, k: 1, mian: true }], wykl: [-3, 2] },
+    oryg: [["x² − 4", "x² + 3x"], ":", ["x − 2", "x + 3"]],
+    upr: [["x + 2", "x"]],
+    x: [-6, 5],
+    y: [-5, 6],
+    zrodla: [
+      { t: "mianownik x(x + 3)", v: [0, -3] },
+      { t: "mianownik x + 3", v: [-3] },
+      { t: "licznik dzielnika x − 2", v: [2], pulapka: true },
+    ],
   },
 };
 

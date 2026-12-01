@@ -6,6 +6,15 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-12-01
+
+### Dodano
+- 1 nowa lekcja do wymagań obecnej podstawy, których nie pokrywała żadna przeniesiona lekcja (status `szkic`, po korekcie językowej):
+  - „Długości krawędzi graniastosłupa – ile drutu na szkielet?” (`krawedzie-graniastoslupa`, kl4-6.X.5) – rozdział „Bryły przestrzenne – siatki, pole powierzchni i objętość”.
+
+### Zmieniono
+- Opis podręcznika i opisy rozdziałów uzupełnione o nowe tematy.
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

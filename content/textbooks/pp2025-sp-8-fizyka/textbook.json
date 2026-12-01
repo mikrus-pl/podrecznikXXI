@@ -8,21 +8,20 @@
   "variant": null,
   "title": "Fizyka",
   "subtitle": "Klasa VIII – elektryczność, magnetyzm, fale, dźwięk i światło, podstawa programowa 2025",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-12-01",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Podręcznik fizyki dla klasy VIII (6 rozdziałów): ładunek i magnes, prąd elektryczny i domowa sieć, drgania, fale i dźwięk, światło (cień, odbicie, lustro, załamanie), fale elektromagnetyczne oraz doświadczenia i projekty.",
+  "description": "Podręcznik fizyki dla klasy VIII (7 rozdziałów): ładunek, elektroskop i indukcja, magnetyzm z elektromagnesem i silnikiem, prąd elektryczny, przewodniki i izolatory, domowa sieć, drgania, fale i dźwięk, światło (cień, odbicie, zwierciadła, załamanie, soczewki, wady wzroku, rozszczepienie), fale elektromagnetyczne oraz doświadczenia i projekty.",
   "chapters": [
     {
       "id": "ladunek-pole-magnes",
-      "title": "Ładunek, pole i magnes",
-      "summary": "Elektryzowanie i oddziaływanie ładunków, pole elektryczne, magnesy i kompas oraz odkrycie Oersteda.",
+      "title": "Ładunek i pole elektryczne",
+      "summary": "Elektryzowanie przez potarcie, dotyk i indukcję, oddziaływanie ładunków, pole elektryczne, elektroskop i ładunek elementarny.",
       "sections": [
-        "VI",
-        "VII"
+        "VI"
       ],
       "lessons": [
         {
@@ -39,6 +38,43 @@
           ]
         },
         {
+          "id": "elektroskop",
+          "title": "Dotyk przenosi ładunek: elektroskop i ładunek elementarny",
+          "summary": "Elektryzowanie przez dotyk, budowa i działanie elektroskopu, ładunek jako wielokrotność ładunku elementarnego i jednostka 1 C.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.1",
+            "VI.5",
+            "VI.6",
+            "VI.15.a"
+          ]
+        },
+        {
+          "id": "indukcja-elektrostatyczna",
+          "title": "Ładunek bez dotykania: indukcja elektrostatyczna",
+          "summary": "Naelektryzowane ciało przesuwa elektrony w metalu na odległość: przyciąganie ciał obojętnych, elektryzowanie przez indukcję i rozpoznawanie znaku ładunku elektroskopem.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.4",
+            "VI.5",
+            "VI.15.a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "magnetyzm",
+      "title": "Magnetyzm",
+      "summary": "Magnesy i kompas, pole magnetyczne prądu, materiały magnetyczne, elektromagnes i silnik elektryczny.",
+      "sections": [
+        "VII"
+      ],
+      "lessons": [
+        {
           "id": "magnes-kompas-prad",
           "title": "Magnes, kompas i prąd: pole magnetyczne",
           "summary": "Kompas jako próbnik pola magnesu. Prąd, czyli ładunki w ruchu, też wytwarza pole magnetyczne.",
@@ -52,13 +88,47 @@
             "VII.7.a",
             "VII.7.b"
           ]
+        },
+        {
+          "id": "magnes-i-zelazo",
+          "title": "Magnes i żelazo: materiały magnetyczne",
+          "summary": "Które materiały przyciąga magnes, jak namagnesowuje żelazo, magnes chwilowy i trwały oraz zastosowania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.3"
+          ]
+        },
+        {
+          "id": "elektromagnes",
+          "title": "Elektromagnes: magnes, który można wyłączyć",
+          "summary": "Zwojnica z rdzeniem, bieguny z reguły prawej dłoni, od czego zależy siła elektromagnesu, oddziaływanie z magnesem i zastosowania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.5"
+          ]
+        },
+        {
+          "id": "silnik-elektryczny",
+          "title": "Silnik elektryczny: magnesy, które się gonią",
+          "summary": "Elektromagnes na osi między magnesami, rola komutatora i przemiana energii elektrycznej w mechaniczną.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.6",
+            "VII.5"
+          ]
         }
       ]
     },
     {
       "id": "prad-elektryczny",
       "title": "Prąd elektryczny",
-      "summary": "Prąd w metalu, obwód i przemiany energii, schematy, napięcie i natężenie, opór i prawo Ohma, domowa sieć i bezpieczeństwo.",
+      "summary": "Prąd w metalu, przewodniki i izolatory, obwód i przemiany energii, schematy, napięcie i natężenie, opór i prawo Ohma, domowa sieć i bezpieczeństwo.",
       "sections": [
         "VI"
       ],
@@ -112,6 +182,18 @@
             "VI.9",
             "VI.13",
             "VI.15.d"
+          ]
+        },
+        {
+          "id": "przewodnik-czy-izolator",
+          "title": "Przewodnik czy izolator? Badamy to w obwodzie",
+          "summary": "Badanie w obwodzie z żarówką i amperomierzem, które substancje przewodzą prąd; elektrony w metalu i jony w wodzie z solą.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.3",
+            "VI.15.c"
           ]
         },
         {
@@ -250,8 +332,8 @@
     },
     {
       "id": "swiatlo",
-      "title": "Światło: cienie, lustra i załamanie",
-      "summary": "Prostoliniowe rozchodzenie się światła, cień i półcień, prawo odbicia, odbicie rozproszone, obraz w lustrze płaskim, camera obscura i załamanie światła.",
+      "title": "Światło: cienie, lustra, soczewki i barwy",
+      "summary": "Prostoliniowe rozchodzenie się światła, cień i półcień, prawo odbicia, odbicie rozproszone, zwierciadła płaskie i kuliste, camera obscura, załamanie światła, soczewki, wady wzroku i rozszczepienie światła.",
       "sections": [
         "IX"
       ],
@@ -314,6 +396,18 @@
           ]
         },
         {
+          "id": "zwierciadla-kuliste",
+          "title": "Zwierciadła wklęsłe i wypukłe",
+          "summary": "Odbicie od powierzchni kulistej, ognisko i ogniskowa, bieg promieni z punktu w zwierciadle płaskim, wklęsłym i wypukłym oraz zastosowania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.2",
+            "IX.4"
+          ]
+        },
+        {
           "id": "camera-obscura",
           "title": "Camera obscura: pudełko, które rysuje światłem",
           "summary": "Budujemy kamerę otworkową i rysujemy bieg promieni.",
@@ -334,6 +428,42 @@
           "requirements": [
             "IX.6",
             "IX.12.a"
+          ]
+        },
+        {
+          "id": "soczewki",
+          "title": "Soczewki skupiające i rozpraszające",
+          "summary": "Bieg promieni równoległych przez soczewki, ognisko i ogniskowa, konstrukcja obrazu i lupa.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.7",
+            "IX.12.a"
+          ]
+        },
+        {
+          "id": "wady-wzroku",
+          "title": "Krótkowzroczność i dalekowzroczność: soczewki w okularach",
+          "summary": "Oko jako układ soczewek, akomodacja, krótkowzroczność i dalekowzroczność oraz ich korekcja soczewkami rozpraszającymi i skupiającymi.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.8"
+          ]
+        },
+        {
+          "id": "rozszczepienie-swiatla",
+          "title": "Światło białe i barwy tęczy: rozszczepienie w pryzmacie",
+          "summary": "Światło białe jako mieszanina barw, widmo z pryzmatu, jednobarwne światło lasera i powstawanie tęczy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.9",
+            "IX.10",
+            "IX.12.b"
           ]
         },
         {

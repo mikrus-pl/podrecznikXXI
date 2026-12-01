@@ -8,18 +8,18 @@
   "variant": null,
   "title": "Chemia",
   "subtitle": "Klasa VIII – kwasy, wodorotlenki, sole, węglowodory i alkohole, podstawa programowa 2025",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-12-01",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Podręcznik chemii dla klasy VIII (2 rozdziały): kwasy, wodorotlenki, dysocjacja, skala pH, zobojętnianie i sole oraz paliwa kopalne, skutki ich spalania, alkany, metanol i etanol.",
+  "description": "Podręcznik chemii dla klasy VIII (3 rozdziały): kwasy, wodorotlenki, dysocjacja, skala pH, zobojętnianie i sole, paliwa kopalne i skutki ich spalania, alkany, alkeny i alkiny, polietylen oraz alkohole, kwasy karboksylowe i estry.",
   "chapters": [
     {
       "id": "kwasy-wodorotlenki-sole",
       "title": "Kwasy, wodorotlenki, pH i sole",
-      "summary": "Wzory i nazwy kwasów i wodorotlenków, zasady, dysocjacja elektrolityczna, skala pH i wskaźniki, zastosowania, budowa i nazwy soli, reakcja zobojętniania oraz najważniejsze sole wokół nas.",
+      "summary": "Wzory i nazwy kwasów i wodorotlenków, zasady, ich otrzymywanie w pracowni, dysocjacja elektrolityczna, skala pH i wskaźniki, zastosowania, budowa i nazwy soli, dysocjacja soli, reakcja zobojętniania, reakcje strąceniowe oraz najważniejsze sole wokół nas.",
       "sections": [
         "VI",
         "VII"
@@ -74,6 +74,17 @@
           ]
         },
         {
+          "id": "otrzymywanie-wodorotlenkow-i-kwasow",
+          "title": "Laboratorium: jak otrzymać wodorotlenek i kwas",
+          "summary": "Pięć doświadczeń: wodorotlenki z metalu, z tlenku metalu albo z soli i zasady oraz kwasy beztlenowe i tlenowe, z równaniami reakcji.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.2"
+          ]
+        },
+        {
           "id": "zastosowania-kwasow-i-wodorotlenkow",
           "title": "Kwasy i wodorotlenki w praktyce: od kuchni do przemysłu",
           "summary": "Praktyczne zastosowania sześciu omawianych kwasów oraz wodorotlenków NaOH, Ca(OH)₂ i Mg(OH)₂.",
@@ -96,6 +107,17 @@
           ]
         },
         {
+          "id": "dysocjacja-soli",
+          "title": "Sole w wodzie: dysocjacja elektrolityczna soli",
+          "summary": "Rozpad soli rozpuszczalnych na kationy metalu i aniony reszty kwasowej oraz zapis równań dysocjacji soli.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.4"
+          ]
+        },
+        {
           "id": "laboratorium-reakcja-zobojetniania",
           "title": "Laboratorium: reakcja zobojętniania – kwas spotyka zasadę",
           "summary": "Przebieg reakcji zobojętniania ze wskaźnikiem oraz cząsteczkowe równania reakcji pięciu kwasów z wodorotlenkami.",
@@ -105,6 +127,17 @@
           "requirements": [
             "VII.1",
             "VII.3"
+          ]
+        },
+        {
+          "id": "reakcje-straceniowe",
+          "title": "Reakcje strąceniowe i tabela rozpuszczalności",
+          "summary": "Przewidywanie osadów z tabeli rozpuszczalności, doświadczenia strąceniowe i równania w formie cząsteczkowej, jonowej i jonowej skróconej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.5"
           ]
         },
         {
@@ -161,16 +194,14 @@
       ]
     },
     {
-      "id": "paliwa-weglowodory-alkohole",
-      "title": "Paliwa, węglowodory i alkohole",
-      "summary": "Paliwa kopalne i destylacja ropy, skutki spalania paliw dla środowiska i klimatu, alkany i ich spalanie, metanol i etanol – budowa, spalanie i działanie na organizm.",
+      "id": "paliwa-i-weglowodory",
+      "title": "Paliwa i węglowodory",
+      "summary": "Paliwa kopalne i destylacja ropy, skutki spalania paliw dla środowiska i klimatu, alkany, alkeny i alkiny, eten i etyn oraz polimeryzacja etenu.",
       "sections": [
         "VIII",
-        "IX",
         "I",
         "IV",
-        "VI",
-        "X"
+        "VI"
       ],
       "lessons": [
         {
@@ -224,6 +255,54 @@
           ]
         },
         {
+          "id": "alkeny-i-alkiny",
+          "title": "Alkeny i alkiny: wiązanie podwójne i potrójne",
+          "summary": "Węglowodory nienasycone: wiązanie podwójne i potrójne, wzory ogólne, nazwy oraz wzory strukturalne i półstrukturalne do czterech atomów węgla.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.1",
+            "VIII.5"
+          ]
+        },
+        {
+          "id": "eten-i-etyn",
+          "title": "Eten i etyn: spalanie, przyłączanie bromu i zastosowania",
+          "summary": "Właściwości, spalanie i przyłączanie bromu przez eten i etyn, doświadczenie odróżniające węglowodory nasycone od nienasyconych oraz zastosowania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.6",
+            "VIII.8"
+          ]
+        },
+        {
+          "id": "polietylen",
+          "title": "Polietylen: od etenu do folii",
+          "summary": "Polimeryzacja etenu, właściwości i zastosowania polietylenu oraz postępowanie z jego odpadami.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alkohole-kwasy-i-estry",
+      "title": "Alkohole, kwasy karboksylowe i estry",
+      "summary": "Metanol, etanol i glicerol, kwasy karboksylowe i kwas octowy, estry – budowa, właściwości, reakcje i zastosowania; na koniec powtórka i sprawdzian z paliw, węglowodorów i ich pochodnych.",
+      "sections": [
+        "IX",
+        "X",
+        "VIII",
+        "IV"
+      ],
+      "lessons": [
+        {
           "id": "alkohole-metanol-i-etanol",
           "title": "Alkohole: metanol i etanol – budowa, palność i biopaliwa",
           "summary": "Budowa i modele metanolu i etanolu, badanie palności, równania spalania oraz rola alkoholi jako biopaliw dla klimatu.",
@@ -245,6 +324,50 @@
           "requirements": [
             "IX.2",
             "X.6"
+          ]
+        },
+        {
+          "id": "glicerol",
+          "title": "Glicerol – alkohol z trzema grupami –OH",
+          "summary": "Alkohole mono- i polihydroksylowe, wzór glicerolu, badanie jego właściwości fizycznych i zastosowania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.3"
+          ]
+        },
+        {
+          "id": "kwasy-karboksylowe",
+          "title": "Kwasy karboksylowe: od mrówek do octu",
+          "summary": "Kwasy organiczne w przyrodzie, grupa karboksylowa oraz wzory i nazwy kwasów monokarboksylowych do czterech atomów węgla.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.4"
+          ]
+        },
+        {
+          "id": "kwas-octowy",
+          "title": "Kwas octowy: właściwości i reakcje",
+          "summary": "Badanie kwasu octowego: odczyn, dysocjacja oraz reakcje z metalami, tlenkami metali i wodorotlenkami, w których powstają octany.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.5"
+          ]
+        },
+        {
+          "id": "estry",
+          "title": "Estry: kwas spotyka alkohol",
+          "summary": "Reakcje kwasów metanowego i etanowego z metanolem i etanolem, nazwy estrów, otrzymywanie octanu etylu oraz właściwości i zastosowania estrów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.6"
           ]
         },
         {

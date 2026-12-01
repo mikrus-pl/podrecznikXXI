@@ -6,6 +6,15 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-12-01
+
+### Dodano
+- 1 nowa lekcja do wymagań obecnej podstawy, których nie pokrywała żadna przeniesiona lekcja (status `szkic`, po korekcie językowej):
+  - „Mnożenie i dzielenie wyrażeń wymiernych” (`mnozenie-i-dzielenie-wyrazen-wymiernych`, II.4) – rozdział „Wielomiany i równania wymierne”.
+
+### Zmieniono
+- Opis podręcznika i opisy rozdziałów uzupełnione o nowe tematy.
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

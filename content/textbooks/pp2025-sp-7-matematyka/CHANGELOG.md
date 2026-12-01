@@ -6,6 +6,28 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-12-01
+
+### Dodano
+- 8 nowych lekcji do wymagań obecnej podstawy, których nie pokrywała żadna przeniesiona lekcja (status `szkic`, po korekcie językowej):
+  - „Rozwiązanie zadania zapisane wyrażeniem algebraicznym” (`rozwiazanie-zadania-jako-wyrazenie`, kl7-8.III.4) – rozdział „Wyrażenia algebraiczne i przekształcanie wzorów”.
+  - „Zbiory liczb na osi liczbowej” (`zbiory-liczb-na-osi`, kl7-8.X.1) – rozdział „Oś liczbowa i układ współrzędnych”.
+  - „Środek odcinka i punkty kratowe na prostej” (`srodek-odcinka-i-punkty-kratowe`, kl7-8.X.4, kl7-8.X.6) – rozdział „Oś liczbowa i układ współrzędnych”.
+  - „Kąty wierzchołkowe są równe – twierdzenie i jego dowód” (`katy-wierzcholkowe-twierdzenie`, kl7-8.VIII.1) – rozdział „Geometria płaska – kąty, trójkąty, symetrie i wielokąty”.
+  - „Dwie proste na płaszczyźnie. Kąty odpowiadające i naprzemianległe” (`proste-rownolegle-i-katy`, kl7-8.VIII.2, kl7-8.VIII.3) – rozdział „Geometria płaska – kąty, trójkąty, symetrie i wielokąty”.
+  - „Kąty w trójkącie – obliczenia z uzasadnieniem” (`katy-w-trojkacie-obliczenia`, kl7-8.VIII.6) – rozdział „Geometria płaska – kąty, trójkąty, symetrie i wielokąty”.
+  - „Nierówność trójkąta – kiedy droga na skróty jest najkrótsza” (`nierownosc-trojkata`, kl7-8.VIII.5) – rozdział „Geometria płaska – kąty, trójkąty, symetrie i wielokąty”.
+  - „Diagram kołowy – od danych do wycinków koła” (`diagram-kolowy-krok-po-kroku`, kl7-8.XIII.2) – rozdział „Dane, wykresy i średnia arytmetyczna”.
+- Nowe sceny: `matematyka/diagram-kolowy`, `matematyka/odcinek-na-kracie`, `matematyka/zakret-miedzy-rownoleglymi`, `matematyka/zbior-na-osi`.
+
+### Zmieniono
+- Opis podręcznika i opisy rozdziałów uzupełnione o nowe tematy.
+- Tytuł rozdziału „Układ współrzędnych” → „Oś liczbowa i układ współrzędnych”.
+- Tytuł rozdziału „Geometria płaska – symetrie, przystawanie i wielokąty” → „Geometria płaska – kąty, trójkąty, symetrie i wielokąty”.
+
+### Do sprawdzenia
+- `proste-rownolegle-i-katy`: przyjęto, że proste pokrywające się też zaliczamy do równoległych – część podręczników tej umowy nie stosuje.
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

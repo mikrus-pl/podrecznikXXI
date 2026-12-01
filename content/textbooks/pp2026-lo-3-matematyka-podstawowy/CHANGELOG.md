@@ -6,6 +6,17 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-12-01
+
+### Dodano
+- 2 nowe lekcje do wymagań obecnej podstawy, których nie pokrywała żadna przeniesiona lekcja (status `szkic`, po korekcie językowej):
+  - „Twierdzenie cosinusów i rozpoznawanie rodzaju trójkąta” (`twierdzenie-cosinusow-i-rodzaje-trojkatow`, VIII.2) – rozdział „Trygonometria kątów od 0° do 180°”.
+  - „Równanie okręgu (x − a)² + (y − b)² = r²” (`rownanie-okregu`, IX.4) – rozdział „Geometria analityczna na płaszczyźnie”.
+- Nowe sceny: `matematyka/okrag-rownanie`.
+
+### Zmieniono
+- Opis podręcznika i opisy rozdziałów uzupełnione o nowe tematy.
+
 ## [0.1.0] – 2026-12-01
 
 ### Dodano

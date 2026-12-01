@@ -8,13 +8,13 @@
   "variant": null,
   "title": "Matematyka",
   "subtitle": "Klasa III liceum – funkcja wykładnicza, ciągi, trygonometria i geometria analityczna, zakres podstawowy, podstawa programowa 2026",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-12-01",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Funkcja wykładnicza i odwrotna proporcjonalność, ciągi liczbowe (także rekurencyjne), ciąg arytmetyczny i geometryczny z procentem składanym, trygonometria kątów od 0° do 180° oraz geometria analityczna punktów i prostych; na końcu powtórka.",
+  "description": "Funkcja wykładnicza i odwrotna proporcjonalność, ciągi liczbowe (także rekurencyjne), ciąg arytmetyczny i geometryczny z procentem składanym, trygonometria kątów od 0° do 180° z twierdzeniem cosinusów oraz geometria analityczna punktów, prostych i okręgów; na końcu powtórka.",
   "chapters": [
     {
       "id": "funkcja-wykladnicza-i-hiperbola",
@@ -140,7 +140,7 @@
     {
       "id": "trygonometria-0-180",
       "title": "Trygonometria kątów od 0° do 180°",
-      "summary": "Sinus, cosinus i tangens kąta rozwartego, jedynka trygonometryczna i pola figur z sinusem kąta.",
+      "summary": "Sinus, cosinus i tangens kąta rozwartego, jedynka trygonometryczna, pola figur z sinusem kąta oraz twierdzenie cosinusów i rozpoznawanie rodzaju trójkąta.",
       "sections": [
         "VII",
         "VIII"
@@ -170,13 +170,24 @@
             "VII.3",
             "VIII.12"
           ]
+        },
+        {
+          "id": "twierdzenie-cosinusow-i-rodzaje-trojkatow",
+          "title": "Twierdzenie cosinusów i rozpoznawanie rodzaju trójkąta",
+          "summary": "Naprzeciw większego kąta dłuższy bok, twierdzenie cosinusów jako Pitagoras dla każdego trójkąta oraz rozpoznawanie trójkąta ostro-, prosto- i rozwartokątnego z długości boków.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.2"
+          ]
         }
       ]
     },
     {
       "id": "geometria-analityczna",
       "title": "Geometria analityczna na płaszczyźnie",
-      "summary": "Symetrie i odległość punktów, równanie kierunkowe prostej, proste równoległe i prostopadłe oraz powtórka klasy III.",
+      "summary": "Symetrie i odległość punktów, równanie kierunkowe prostej, proste równoległe i prostopadłe, równanie okręgu oraz powtórka klasy III.",
       "sections": [
         "IX",
         "IV",
@@ -219,6 +230,17 @@
           "requirements": [
             "IX.1",
             "IX.2"
+          ]
+        },
+        {
+          "id": "rownanie-okregu",
+          "title": "Równanie okręgu (x − a)² + (y − b)² = r²",
+          "summary": "Okrąg jako zbiór punktów odległych o r od środka, równanie z twierdzenia Pitagorasa, odczytywanie środka i promienia, punkty na okręgu, wewnątrz i na zewnątrz oraz przecięcia z osiami.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.4"
           ]
         },
         {

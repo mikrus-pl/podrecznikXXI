@@ -8,18 +8,18 @@
   "variant": null,
   "title": "Fizyka",
   "subtitle": "Klasa III liceum – zakres podstawowy: elektromagnetyzm, światło, fizyka atomowa i gwiazdy, podstawa programowa 2026",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-12-01",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Podręcznik fizyki dla klasy III liceum w zakresie podstawowym (4 rozdziały, 16 lekcji): elektrostatyka i magnetyzm, indukcja elektromagnetyczna i prąd przemienny, falowa i kwantowa natura światła, ewolucja gwiazd, polskie odkrycia w fizyce oraz powtórka.",
+  "description": "Podręcznik fizyki dla klasy III liceum w zakresie podstawowym (5 rozdziałów, 21 lekcji): elektrostatyka z kondensatorem i magnetyzm, indukcja elektromagnetyczna i prąd przemienny, rozchodzenie się fal, efekt Dopplera i światłowód, falowa i kwantowa natura światła z rozpraszaniem, ewolucja gwiazd, polskie odkrycia w fizyce oraz powtórka.",
   "chapters": [
     {
       "id": "elektrostatyka-i-magnetyzm",
       "title": "Elektrostatyka i magnetyzm",
-      "summary": "Zasada zachowania ładunku, prawo Coulomba, pole elektryczne i klatka Faradaya, magnesy i pole magnetyczne, pole wokół przewodników z prądem, siła elektrodynamiczna i siła Lorentza.",
+      "summary": "Zasada zachowania ładunku, prawo Coulomba, pole elektryczne i klatka Faradaya, kondensator, magnesy i pole magnetyczne, pole wokół przewodników z prądem, siła elektrodynamiczna i siła Lorentza.",
       "sections": [
         "VI",
         "VIII"
@@ -57,6 +57,18 @@
           "requirements": [
             "VI.3",
             "VI.5.a"
+          ]
+        },
+        {
+          "id": "kondensator-i-energia",
+          "title": "Kondensator: magazyn ładunku i energii",
+          "summary": "Dwie przeciwnie naładowane okładki i napięcie między nimi, pojemność, energia ½CU² oraz rozładowanie kondensatora przez diodę, lampę błyskową i iskrę.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.4",
+            "VI.5.b"
           ]
         },
         {
@@ -142,9 +154,52 @@
       ]
     },
     {
+      "id": "fale-i-ich-rozchodzenie",
+      "title": "Fale i ich rozchodzenie się",
+      "summary": "Powierzchnie falowe i promienie fal na wodzie i w powietrzu, efekt Dopplera oraz odbicie i załamanie światła na granicy ośrodków, całkowite wewnętrzne odbicie i światłowód.",
+      "sections": [
+        "IX"
+      ],
+      "lessons": [
+        {
+          "id": "powierzchnie-falowe-i-promienie",
+          "title": "Jak rozchodzą się fale? Powierzchnie falowe i promienie na wodzie i w powietrzu",
+          "summary": "Fala kolista, kulista i płaska, czoło fali i promienie, słabnięcie fali z odległością oraz załamanie fali na płyciźnie.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.1"
+          ]
+        },
+        {
+          "id": "efekt-dopplera",
+          "title": "Efekt Dopplera: dlaczego syrena karetki zmienia ton, gdy nas mija?",
+          "summary": "Grzbiety fali przed i za poruszającym się źródłem, częstotliwość słyszana przez obserwatora, przesunięcie linii w widmach gwiazd oraz radar i ultrasonografia dopplerowska.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.4"
+          ]
+        },
+        {
+          "id": "odbicie-zalamanie-i-swiatlowod",
+          "title": "Odbicie i załamanie naraz: całkowite wewnętrzne odbicie i światłowód",
+          "summary": "Jak światło dzieli się na granicy ośrodków, prawo załamania, kąt graniczny, całkowite wewnętrzne odbicie oraz budowa i działanie światłowodu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.5"
+          ]
+        }
+      ]
+    },
+    {
       "id": "natura-swiatla-i-materii",
       "title": "Falowa i kwantowa natura światła",
-      "summary": "Polaryzacja, dyfrakcja i interferencja światła, fotony i zjawisko fotoelektryczne oraz widma emisyjne i absorpcyjne atomów.",
+      "summary": "Polaryzacja, dyfrakcja, interferencja i rozpraszanie światła, fotony i zjawisko fotoelektryczne oraz widma emisyjne i absorpcyjne atomów.",
       "sections": [
         "IX",
         "X"
@@ -174,6 +229,17 @@
             "IX.3",
             "IX.7",
             "IX.8"
+          ]
+        },
+        {
+          "id": "rozpraszanie-swiatla",
+          "title": "Rozpraszanie światła: dlaczego niebo jest niebieskie, a zachód Słońca czerwony?",
+          "summary": "Jak drobiny ośrodka rozpraszają światło, doświadczenie z wodą i odrobiną mleka oraz barwy nieba, zachodzącego Słońca i chmur.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.9.b"
           ]
         },
         {

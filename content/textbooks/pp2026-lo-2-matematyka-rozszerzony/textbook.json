@@ -8,13 +8,13 @@
   "variant": null,
   "title": "Matematyka – poziom rozszerzony",
   "subtitle": "Klasa II liceum – wielomiany, parametr, wartość bezwzględna i twierdzenie Talesa, zakres rozszerzony, podstawa programowa 2026",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-12-01",
   "authors": [
     "Zespół redakcyjny Podręcznika XXI"
   ],
-  "description": "Dodatki zakresu rozszerzonego klasy II: funkcja logarytmiczna i symetrie wykresów, wzory sześcianów, wyrażenia wymierne, dzielenie i rozkład wielomianów, wzory Viète'a, równania z parametrem i z wartością bezwzględną, równania sprowadzalne do kwadratowych, twierdzenie odwrotne do twierdzenia Talesa oraz powtórka.",
+  "description": "Dodatki zakresu rozszerzonego klasy II: funkcja logarytmiczna i symetrie wykresów, wzory sześcianów, wyrażenia wymierne, dowodzenie monotoniczności funkcji, dzielenie i rozkład wielomianów, wzory Viète'a, równania z parametrem i z wartością bezwzględną, równania sprowadzalne do kwadratowych, twierdzenie odwrotne do twierdzenia Talesa oraz powtórka.",
   "chapters": [
     {
       "id": "funkcja-logarytmiczna-i-symetrie",
@@ -39,10 +39,11 @@
     {
       "id": "szesciany-wymierne-i-wielomiany",
       "title": "Wzory sześcianów, wyrażenia wymierne i wielomiany",
-      "summary": "Wzory skróconego mnożenia stopnia trzeciego, działania na wyrażeniach wymiernych, dzielenie wielomianu przez dwumian, pierwiastki całkowite oraz równania i nierówności wielomianowe i wymierne.",
+      "summary": "Wzory skróconego mnożenia stopnia trzeciego, działania na wyrażeniach wymiernych, dowodzenie monotoniczności funkcji, dzielenie wielomianu przez dwumian, pierwiastki całkowite oraz równania i nierówności wielomianowe i wymierne.",
       "sections": [
         "II",
-        "III"
+        "III",
+        "V"
       ],
       "lessons": [
         {
@@ -63,6 +64,17 @@
           "minutes": 45,
           "requirements": [
             "II.6"
+          ]
+        },
+        {
+          "id": "dowodzenie-monotonicznosci-funkcji",
+          "title": "Dowodzenie monotoniczności funkcji zadanej wzorem",
+          "summary": "Definicja z dowolnymi x₁ < x₂, znak różnicy f(x₂) − f(x₁) rozłożonej na czynniki, dowód dla f(x) = (x − 1)/(x + 2) i pułapka sumy przedziałów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.3"
           ]
         },
         {
