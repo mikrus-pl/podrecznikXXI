@@ -43,7 +43,8 @@ function precompress(): Plugin {
   };
 }
 
-const apiProxy = { target: "http://127.0.0.1:4000", changeOrigin: true };
+// API_URL – inne API niż domyślne (np. drugi zestaw serwerów w osobnym worktree, gdy :4000 i :5273 są zajęte)
+const apiProxy = { target: process.env.API_URL ?? "http://127.0.0.1:4000", changeOrigin: true };
 
 export default defineConfig({
   plugins: [react(), precompress()],

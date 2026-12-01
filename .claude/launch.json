@@ -14,6 +14,18 @@
       "port": 5273
     },
     {
+      "name": "api-worktree",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["PORT=4001", "npm", "run", "dev:api"],
+      "port": 4001
+    },
+    {
+      "name": "web-worktree",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["PORT=5274", "API_URL=http://127.0.0.1:4001", "npm", "run", "dev:web"],
+      "port": 5274
+    },
+    {
       "name": "prod",
       "runtimeExecutable": "env",
       "runtimeArgs": ["NODE_ENV=production", "PORT=4180", "node", "apps/api/dist/server.js"],
