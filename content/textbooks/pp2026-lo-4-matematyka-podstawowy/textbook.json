@@ -1,0 +1,243 @@
+{
+  "id": "pp2026-lo-4-matematyka-podstawowy",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 4,
+  "subjectId": "matematyka",
+  "level": "podstawowy",
+  "variant": null,
+  "title": "Matematyka",
+  "subtitle": "Klasa IV liceum – stereometria, kombinatoryka, prawdopodobieństwo i powtórka maturalna, zakres podstawowy, podstawa programowa 2026",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Kąty w bryłach, pola i objętości graniastosłupów, ostrosłupów i brył obrotowych, bryły podobne, reguła mnożenia i dodawania, prawdopodobieństwo klasyczne, pisanie dowodów, dwie powtórki maturalne i próbny arkusz.",
+  "chapters": [
+    {
+      "id": "stereometria",
+      "title": "Stereometria – kąty, pola, objętości i skalowanie",
+      "summary": "Kąty między odcinkami i płaszczyznami, pola i objętości wielościanów i brył obrotowych, skala k, k² i k³ oraz zadania praktyczne.",
+      "sections": [
+        "X",
+        "VIII"
+      ],
+      "lessons": [
+        {
+          "id": "katy-w-graniastoslupach-i-ostroslupach",
+          "title": "Kąty w przestrzeni 3D: kąt między odcinkami, odcinkiem i ścianą oraz ścianą boczną i podstawą",
+          "summary": "Jak bezbłędnie wskazać właściwy trójkąt prostokątny w graniastosłupie prostym i ostrosłupie prawidłowym oraz uniknąć typowych błędów widzenia przestrzennego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.1",
+            "X.2",
+            "X.3"
+          ]
+        },
+        {
+          "id": "pola-i-objetosci-graniastoslupow-i-ostroslupow",
+          "title": "Graniastosłupy i ostrosłupy z trygonometrią: przekątne, pola powierzchni i objętości",
+          "summary": "Obliczanie pól powierzchni i objętości wielościanów z wykorzystaniem sinusa, cosinusa, tangensa oraz twierdzenia Pitagorasa.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.3",
+            "X.5"
+          ]
+        },
+        {
+          "id": "walec-stozek-i-kula",
+          "title": "Bryły obrotowe – walec, stożek i kula: kąty w przekroju osiowym, pola i objętości",
+          "summary": "Przekrój osiowy walca i stożka, kąt nachylenia tworzącej do podstawy, rozwinięcie powierzchni bocznej oraz pole i objętość kuli.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.4",
+            "X.5"
+          ]
+        },
+        {
+          "id": "skalowanie-obwodow-pol-i-objetosci",
+          "title": "Skala k, k² i k³: dlaczego dwukrotnie większa bryła waży aż osiem razy więcej?",
+          "summary": "Zależności między długościami, obwodami, polami i objętościami w figurach oraz bryłach podobnych – od makiet architektonicznych po biologię wielkich zwierząt.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.9",
+            "X.6"
+          ]
+        },
+        {
+          "id": "stereometria-w-zadaniach-praktycznych",
+          "title": "Stereometria w architekturze, opakowaniach i inżynierii: zadania wieloetapowe",
+          "summary": "Rozwiązywanie realnych problemów przestrzennych – dobór pojemności, dachy, silosy, namioty i zużycie materiałów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.5",
+            "X.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kombinatoryka-i-prawdopodobienstwo",
+      "title": "Kombinatoryka i prawdopodobieństwo",
+      "summary": "Reguła mnożenia i dodawania, prawdopodobieństwo klasyczne, zdarzenie przeciwne i zadania z kostkami, kartami i losowaniem.",
+      "sections": [
+        "XI",
+        "XII"
+      ],
+      "lessons": [
+        {
+          "id": "regula-mnozenia-i-regula-dodawania",
+          "title": "Jak liczyć bez wypisywania wszystkiego? Reguła mnożenia, reguła dodawania i kody PIN",
+          "summary": "Kiedy mnożyć („i”), a kiedy dodawać („lub”), zliczanie liczb z ograniczeniami (bez zera na początku, podzielne, o różnych cyfrach) bez bezmyślnego wkuwania wzorów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XI.1",
+            "XI.2"
+          ]
+        },
+        {
+          "id": "prawdopodobienstwo-klasyczne",
+          "title": "Prawdopodobieństwo klasyczne: kiedy szanse są naprawdę równe, zdarzenie przeciwne i drzewka",
+          "summary": "Przestrzeń zdarzeń elementarnych Ω, własności 0 ≤ P(A) ≤ 1, potęga zdarzenia przeciwnego P(A') = 1 − P(A) oraz dlaczego błąd gracza nie działa.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XII.1"
+          ]
+        },
+        {
+          "id": "kombinatoryka-i-szanse-w-zadaniach",
+          "title": "Zliczanie i prawdopodobieństwo w zadaniach z kostkami, kartami i losowaniem bez zwracania",
+          "summary": "Strategie tablicowe i drzewkowe dla dwóch rzutów kostką, losowania ze zwracaniem i bez zwracania oraz zadań maturalnych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XI.1",
+            "XI.2",
+            "XII.1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uzasadnianie-twierdzen",
+      "title": "Uzasadnianie twierdzeń",
+      "summary": "Przykład a dowód, dowody nierówności, podzielności i dowody geometryczne krok po kroku.",
+      "sections": [
+        "I",
+        "VIII"
+      ],
+      "lessons": [
+        {
+          "id": "jak-pisac-uzasadnienia-i-dowody",
+          "title": "Sztuka uzasadniania: jak krok po kroku napisać bezbłędny dowód algebraiczny, arytmetyczny i geometryczny?",
+          "summary": "Dlaczego przykład nie jest dowodem (ale kontrprzykład obala tezę!), dowody z nierówności przez zwinięcie w kwadrat, dowody podzielności i dowody geometryczne.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2",
+            "VIII.11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "powtorka-maturalna",
+      "title": "Wielka powtórka przed maturą podstawową",
+      "summary": "Dwie powtórki przekrojowe (algebra, funkcje i ciągi; geometria i prawdopodobieństwo) oraz próbny arkusz z omówieniami.",
+      "sections": [
+        "I",
+        "III",
+        "V",
+        "VI",
+        "VII",
+        "IX",
+        "X",
+        "XI",
+        "XII"
+      ],
+      "lessons": [
+        {
+          "id": "powtorka-maturalna-algebra-funkcje-ciagi",
+          "title": "Powtórka maturalna cz. 1: liczby, logarytmy, równania, funkcje i ciągi",
+          "summary": "Najważniejsze schematy, pułapki i zadania maturalne z potęg, logarytmów, wartości bezwzględnej, równań, funkcji i ciągów.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.7",
+            "I.8",
+            "I.9",
+            "III.1",
+            "III.4",
+            "III.5",
+            "V.8",
+            "V.12",
+            "VI.5",
+            "VI.6"
+          ]
+        },
+        {
+          "id": "powtorka-maturalna-geometria-i-prawdopodobienstwo",
+          "title": "Powtórka maturalna cz. 2: trygonometria, geometria analityczna, stereometria i prawdopodobieństwo",
+          "summary": "Najważniejsze twierdzenia, strategie rysunkowe i zadania z trygonometrii, prostych, brył, skali podobieństwa i prawdopodobieństwa.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.1",
+            "VIII.9",
+            "IX.2",
+            "X.3",
+            "X.4",
+            "X.6",
+            "XII.1"
+          ]
+        },
+        {
+          "id": "probny-arkusz-maturalny-podstawowy",
+          "title": "Próbny arkusz maturalny z matematyki (poziom podstawowy) z pełnymi omówieniami",
+          "summary": "Kompletny zestaw zadań zamkniętych i otwartych (w tym dowód, optymalizacja, stereometria i prawdopodobieństwo) z rozwiązaniami krok po kroku.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 90,
+          "requirements": [
+            "I.2",
+            "I.7",
+            "I.9",
+            "III.1",
+            "III.5",
+            "V.10",
+            "V.11",
+            "VI.5",
+            "VI.6",
+            "VII.1",
+            "VII.2",
+            "IX.2",
+            "X.4",
+            "X.5",
+            "XI.2",
+            "XII.1"
+          ]
+        }
+      ]
+    }
+  ]
+}

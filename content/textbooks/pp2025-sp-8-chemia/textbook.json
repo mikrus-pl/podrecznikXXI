@@ -1,0 +1,294 @@
+{
+  "id": "pp2025-sp-8-chemia",
+  "versionId": "pp2025",
+  "school": "sp",
+  "grade": 8,
+  "subjectId": "chemia",
+  "level": null,
+  "variant": null,
+  "title": "Chemia",
+  "subtitle": "Klasa VIII – kwasy, wodorotlenki, sole, węglowodory i alkohole, podstawa programowa 2025",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podręcznik chemii dla klasy VIII (2 rozdziały): kwasy, wodorotlenki, dysocjacja, skala pH, zobojętnianie i sole oraz paliwa kopalne, skutki ich spalania, alkany, metanol i etanol.",
+  "chapters": [
+    {
+      "id": "kwasy-wodorotlenki-sole",
+      "title": "Kwasy, wodorotlenki, pH i sole",
+      "summary": "Wzory i nazwy kwasów i wodorotlenków, zasady, dysocjacja elektrolityczna, skala pH i wskaźniki, zastosowania, budowa i nazwy soli, reakcja zobojętniania oraz najważniejsze sole wokół nas.",
+      "sections": [
+        "VI",
+        "VII"
+      ],
+      "lessons": [
+        {
+          "id": "kwasy-wzory-nazwy-modele",
+          "title": "Sześć najważniejszych kwasów: wzory, nazwy i modele",
+          "summary": "Wzory, nazwy i modele HNO₃, H₂SO₄, H₂CO₃, H₃PO₄, CH₃COOH oraz chlorowodoru i kwasu chlorowodorowego HCl(aq).",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.1"
+          ]
+        },
+        {
+          "id": "wodorotlenki-i-zasady",
+          "title": "Wodorotlenki i zasady: związki jonowe metali",
+          "summary": "Budowa jonowa wodorotlenków, pisanie wzorów i nazw oraz zasady jako wodne roztwory wodorotlenków metali 1. i 2. grupy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.1",
+            "VI.4"
+          ]
+        },
+        {
+          "id": "dysocjacja-kwasow-i-zasad",
+          "title": "Dysocjacja elektrolityczna: skąd biorą się jony H⁺ i OH⁻",
+          "summary": "Skąd wynika odczyn kwasowy i zasadowy roztworu wodnego oraz jednoetapowe równania dysocjacji kwasów i zasad.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.4",
+            "VI.6"
+          ]
+        },
+        {
+          "id": "laboratorium-skala-ph-i-wskazniki",
+          "title": "Laboratorium: skala pH i wskaźniki w domowych produktach",
+          "summary": "Badanie odczynu codziennych produktów papierkiem uniwersalnym i wskaźnikami kwasowo-zasadowymi oraz interpretacja skali pH.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.5",
+            "VI.6",
+            "VI.7"
+          ]
+        },
+        {
+          "id": "zastosowania-kwasow-i-wodorotlenkow",
+          "title": "Kwasy i wodorotlenki w praktyce: od kuchni do przemysłu",
+          "summary": "Praktyczne zastosowania sześciu omawianych kwasów oraz wodorotlenków NaOH, Ca(OH)₂ i Mg(OH)₂.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.3"
+          ]
+        },
+        {
+          "id": "sole-budowa-wzory-nazwy",
+          "title": "Sole: kation metalu spotyka anion reszty kwasowej",
+          "summary": "Budowa jonowa soli, układanie wzorów sumarycznych na podstawie nazwy oraz nazywanie soli na podstawie wzoru.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.2"
+          ]
+        },
+        {
+          "id": "laboratorium-reakcja-zobojetniania",
+          "title": "Laboratorium: reakcja zobojętniania – kwas spotyka zasadę",
+          "summary": "Przebieg reakcji zobojętniania ze wskaźnikiem oraz cząsteczkowe równania reakcji pięciu kwasów z wodorotlenkami.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.1",
+            "VII.3"
+          ]
+        },
+        {
+          "id": "zastosowania-soli-wokol-nas",
+          "title": "Dziewięć soli, które zbudowały nasz świat",
+          "summary": "Zastosowania soli NaCl, CaCl₂, KNO₃, CaSO₄, MgSO₄, Na₂CO₃, CaCO₃, Na₃PO₄ i Ca₃(PO₄)₂ w codzienności, medycynie i przemyśle.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.6"
+          ]
+        },
+        {
+          "id": "powtorka-kwasy-wodorotlenki-sole",
+          "title": "Powtórka: kwasy, wodorotlenki, pH i sole",
+          "summary": "Utrwalenie wzorów, dysocjacji, skali pH, reakcji zobojętniania i zastosowań związków nieorganicznych.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.1",
+            "VI.3",
+            "VI.4",
+            "VI.5",
+            "VI.6",
+            "VI.7",
+            "VII.1",
+            "VII.2",
+            "VII.3",
+            "VII.6"
+          ]
+        },
+        {
+          "id": "sprawdzian-kwasy-wodorotlenki-sole",
+          "title": "Sprawdzian: kwasy, wodorotlenki i sole",
+          "summary": "Sprawdzian z działu o kwasach, wodorotlenkach, odczynie pH i solach.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.1",
+            "VI.3",
+            "VI.4",
+            "VI.5",
+            "VI.6",
+            "VI.7",
+            "VII.1",
+            "VII.2",
+            "VII.3",
+            "VII.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paliwa-weglowodory-alkohole",
+      "title": "Paliwa, węglowodory i alkohole",
+      "summary": "Paliwa kopalne i destylacja ropy, skutki spalania paliw dla środowiska i klimatu, alkany i ich spalanie, metanol i etanol – budowa, spalanie i działanie na organizm.",
+      "sections": [
+        "VIII",
+        "IX",
+        "I",
+        "IV",
+        "VI",
+        "X"
+      ],
+      "lessons": [
+        {
+          "id": "paliwa-kopalne-i-destylacja-ropy",
+          "title": "Paliwa kopalne i destylacja ropy naftowej",
+          "summary": "Węgle kopalne, ropa i gaz ziemny, destylacja jako metoda rozdziału mieszanin oraz właściwości i zastosowania frakcji ropy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.9",
+            "I.6"
+          ]
+        },
+        {
+          "id": "klimat-katalizatory-i-oze",
+          "title": "Paliwa kopalne, smog, klimat i rola katalizatorów",
+          "summary": "Wpływ emisji CO, CO₂, SO₂ i pyłów na klimat i zdrowie, rola katalizatorów w autach i elektrowniach oraz źródła odnawialne.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.9",
+            "IV.7",
+            "IV.3",
+            "VI.8"
+          ]
+        },
+        {
+          "id": "alkany-budowa-i-modele",
+          "title": "Alkany: metan, etan, propan i butan",
+          "summary": "Wzory sumaryczne, wzory strukturalne, modele i nazwy czterech prostołańcuchowych alkanów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.1",
+            "VIII.2",
+            "VIII.3"
+          ]
+        },
+        {
+          "id": "spalanie-alkanow",
+          "title": "Spalanie całkowite i niecałkowite alkanów",
+          "summary": "Równania spalania metanu, etanu, propanu i butanu przy różnym dostępie tlenu oraz rozpoznawanie produktów reakcji.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.4"
+          ]
+        },
+        {
+          "id": "alkohole-metanol-i-etanol",
+          "title": "Alkohole: metanol i etanol – budowa, palność i biopaliwa",
+          "summary": "Budowa i modele metanolu i etanolu, badanie palności, równania spalania oraz rola alkoholi jako biopaliw dla klimatu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.1",
+            "IX.2"
+          ]
+        },
+        {
+          "id": "toksycznosc-metanolu-i-etanolu",
+          "title": "Laboratorium: wpływ etanolu na białko i toksyczność alkoholi",
+          "summary": "Doświadczenie z działaniem etanolu na materiał biologiczny, silna toksyczność metanolu i skutki spożywania alkoholu.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.2",
+            "X.6"
+          ]
+        },
+        {
+          "id": "powtorka-paliwa-i-energia",
+          "title": "Powtórka: paliwa, węglowodory, alkohole i wodór",
+          "summary": "Porządkujemy wiadomości o ropie naftowej, spalaniu, alkanach, alkoholach, energii i wodorze.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.9",
+            "IV.7",
+            "VIII.1",
+            "VIII.2",
+            "VIII.4",
+            "IX.1",
+            "IX.2",
+            "X.6",
+            "IV.1",
+            "IV.3",
+            "IV.4"
+          ]
+        },
+        {
+          "id": "sprawdzian-paliwa-i-energia",
+          "title": "Sprawdzian: paliwa i energia przyszłości",
+          "summary": "Sprawdzian z działu o paliwach kopalnych, alkanach, alkoholach i wodorze.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.9",
+            "I.6",
+            "VIII.2",
+            "VIII.4",
+            "IX.1",
+            "IX.2",
+            "X.6",
+            "IV.1",
+            "IV.3",
+            "IV.4"
+          ]
+        }
+      ]
+    }
+  ]
+}

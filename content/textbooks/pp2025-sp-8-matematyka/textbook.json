@@ -1,0 +1,522 @@
+{
+  "id": "pp2025-sp-8-matematyka",
+  "versionId": "pp2025",
+  "school": "sp",
+  "grade": 8,
+  "subjectId": "matematyka",
+  "level": null,
+  "variant": null,
+  "title": "Matematyka",
+  "subtitle": "Klasa VIII – Pitagoras, koło, bryły, prawdopodobieństwo i powtórka, podstawa programowa 2025",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Twierdzenie Pitagorasa, długość okręgu i pole koła, graniastosłupy i ostrosłupy, doświadczenia losowe i prawdopodobieństwo oraz dowodzenie i powtórka przed egzaminem ósmoklasisty.",
+  "chapters": [
+    {
+      "id": "twierdzenie-pitagorasa",
+      "title": "Twierdzenie Pitagorasa i trójkąty szczególne",
+      "summary": "Twierdzenie Pitagorasa, trójkąty prostokątne w figurach i układzie współrzędnych, trójkąty 45°–45°–90° i 30°–60°–90° oraz modelowanie obiektów rzeczywistych.",
+      "sections": [
+        "kl7-8.VIII",
+        "kl7-8.IX",
+        "kl7-8.X"
+      ],
+      "lessons": [
+        {
+          "id": "pitagoras-skad-ten-wzor",
+          "title": "Twierdzenie Pitagorasa: skąd się bierze a² + b² = c²?",
+          "summary": "Dowód układankowy twierdzenia Pitagorasa, obliczanie przeciwprostokątnej i przyprostokątnej oraz twierdzenie odwrotne.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.VIII.7"
+          ]
+        },
+        {
+          "id": "pitagoras-w-figurach-i-ukladzie",
+          "title": "Pitagoras w czworokątach, trójkątach i układzie współrzędnych",
+          "summary": "Dostrzeganie ukrytych trójkątów prostokątnych w trapezach, rombach, trójkątach równoramiennych oraz obliczanie długości odcinków skośnych w układzie współrzędnych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.VIII.7",
+            "kl7-8.IX.2",
+            "kl7-8.X.5"
+          ]
+        },
+        {
+          "id": "trojkat-45-45-90-przekatna-kwadratu",
+          "title": "Trójkąt 45°–45°–90° i przekątna kwadratu",
+          "summary": "Zależności między bokami trójkąta prostokątnego równoramiennego oraz szybkie przechodzenie między bokiem i przekątną kwadratu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.VIII.7",
+            "kl7-8.IX.2"
+          ]
+        },
+        {
+          "id": "trojkat-30-60-90-polowa-rownobocznego",
+          "title": "Trójkąt 30°–60°–90° i wysokość trójkąta równobocznego",
+          "summary": "Połowa trójkąta równobocznego jako klucz do kątów 30° i 60°, wzór na wysokość i pole trójkąta równobocznego bez kucia.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.VIII.7",
+            "kl7-8.IX.2"
+          ]
+        },
+        {
+          "id": "pitagoras-w-praktyce-i-modelowaniu",
+          "title": "Pitagoras w świecie realnym: drabina, dach, ekran i najkrótsza droga",
+          "summary": "Modelowanie geometryczne rzeczywistych obiektów i sytuacji za pomocą trójkątów prostokątnych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.VIII.7"
+          ]
+        },
+        {
+          "id": "powtorka-pitagoras-i-trojkaty",
+          "title": "Powtórka: twierdzenie Pitagorasa i trójkąty szczególne",
+          "summary": "Porządkujemy wszystkie zastosowania twierdzenia Pitagorasa oraz trójkątów 45°–45°–90° i 30°–60°–90°.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.VIII.7",
+            "kl7-8.IX.2"
+          ]
+        },
+        {
+          "id": "sprawdzian-pitagoras-i-trojkaty",
+          "title": "Sprawdzian: twierdzenie Pitagorasa i trójkąty szczególne",
+          "summary": "Sprawdzian z twierdzenia Pitagorasa, trójkątów szczególnych i zadań praktycznych.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.VIII.7",
+            "kl7-8.IX.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kolo-i-okrag-kl8",
+      "title": "Liczba π, długość okręgu i pole koła",
+      "summary": "Liczba π, długość okręgu, pole koła i pierścienia, zadania odwrotne oraz okrągłe obiekty z codzienności.",
+      "sections": [
+        "kl7-8.XIV"
+      ],
+      "lessons": [
+        {
+          "id": "liczba-pi-i-dlugosc-okregu",
+          "title": "Tajemnica liczby π i długość okręgu",
+          "summary": "Czym jest stała π, jak obliczać długość okręgu i łuku oraz jak z obwodu wyznaczyć promień.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XIV.1",
+            "kl7-8.XIV.2"
+          ]
+        },
+        {
+          "id": "pole-kola-i-pierscienia",
+          "title": "Pole koła, wycinka i pierścienia – skąd się bierze πr²?",
+          "summary": "Intuicyjne wyprowadzenie wzoru na pole koła, obliczanie pól figur z częściami kół oraz wyznaczanie promienia z pola.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XIV.3",
+            "kl7-8.XIV.4"
+          ]
+        },
+        {
+          "id": "kolo-i-okrag-w-realnych-obiektach",
+          "title": "Rower, pizza i bieżnia: koło i okrąg w praktyce",
+          "summary": "Porównywanie opłacalności rozmiarów pizzy, droga koła roweru i modelowanie realnych obiektów o kształtach zaokrąglonych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XIV.1",
+            "kl7-8.XIV.3"
+          ]
+        },
+        {
+          "id": "powtorka-kolo-i-okrag",
+          "title": "Powtórka: długość okręgu i pole koła",
+          "summary": "Utrwalenie obliczeń z liczbą π, zadań odwrotnych i figur złożonych z części kół.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XIV.1",
+            "kl7-8.XIV.2",
+            "kl7-8.XIV.3",
+            "kl7-8.XIV.4"
+          ]
+        },
+        {
+          "id": "sprawdzian-kolo-i-okrag",
+          "title": "Sprawdzian: koło i okrąg",
+          "summary": "Sprawdzian umiejętności z długości okręgu, pola koła i modelowania.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XIV.1",
+            "kl7-8.XIV.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graniastoslupy-kl8",
+      "title": "Graniastosłupy proste i prawidłowe",
+      "summary": "Graniastosłupy proste i prawidłowe, przekątne brył, pole powierzchni, objętość oraz zadania z twierdzeniem Pitagorasa.",
+      "sections": [
+        "kl7-8.XI"
+      ],
+      "lessons": [
+        {
+          "id": "graniastoslupy-proste-i-prawidlowe",
+          "title": "Graniastosłupy proste i prawidłowe: budowa i przekątne",
+          "summary": "Czym różni się graniastosłup prosty od prawidłowego oraz jak znajdować długości przekątnych ścian i całej bryły.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XI.1",
+            "kl7-8.VIII.7"
+          ]
+        },
+        {
+          "id": "pole-powierzchni-graniastoslupow",
+          "title": "Pole powierzchni graniastosłupów trójkątnych, czworokątnych i sześciokątnych",
+          "summary": "Obliczanie pola podstawy, pola bocznego i pola całkowitego z siatki i ze wzorów, z wykorzystaniem trójkątów równobocznych i sześciokąta foremnego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XI.2"
+          ]
+        },
+        {
+          "id": "objetosc-graniastoslupow-w-praktyce",
+          "title": "Objętość graniastosłupów: baseny, opakowania i jednostki pojemności",
+          "summary": "Stosowanie wzoru V = Pₚ · H w zadaniach praktycznych, modelach architektonicznych i zadaniach odwrotnych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XI.2"
+          ]
+        },
+        {
+          "id": "graniastoslupy-zadania-z-pitagorasem",
+          "title": "Warsztat: graniastosłupy z Pitagorasem i trójkątami szczególnymi",
+          "summary": "Wielokrokowe zadania łączące kąty nachylenia przekątnych, twierdzenie Pitagorasa, pole powierzchni i objętość.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XI.2",
+            "kl7-8.VIII.7"
+          ]
+        },
+        {
+          "id": "powtorka-graniastoslupy",
+          "title": "Powtórka: graniastosłupy proste i prawidłowe",
+          "summary": "Utrwalenie własności, przekątnych, pól powierzchni i objętości graniastosłupów.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XI.1",
+            "kl7-8.XI.2"
+          ]
+        },
+        {
+          "id": "sprawdzian-graniastoslupy",
+          "title": "Sprawdzian: graniastosłupy",
+          "summary": "Sprawdzian z graniastosłupów prostych i prawidłowych.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XI.1",
+            "kl7-8.XI.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ostroslupy-kl8",
+      "title": "Ostrosłupy prawidłowe",
+      "summary": "Ostrosłupy prawidłowe, wysokość bryły i wysokość ściany bocznej, trójkąty prostokątne wewnątrz ostrosłupa, pole powierzchni i objętość.",
+      "sections": [
+        "kl7-8.XI"
+      ],
+      "lessons": [
+        {
+          "id": "ostroslupy-prawidlowe-i-ich-wysokosci",
+          "title": "Ostrosłupy prawidłowe: wysokość bryły kontra wysokość ściany bocznej",
+          "summary": "Rozpoznawanie ostrosłupów prawidłowych (czworokątnego, trójkątnego i sześciokątnego) oraz wskazywanie obu wysokości bez pomyłek.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XI.1"
+          ]
+        },
+        {
+          "id": "trojkaty-prostokatne-w-ostroslupie",
+          "title": "Ukryte trójkąty prostokątne wewnątrz ostrosłupa",
+          "summary": "Wyznaczanie brakujących odcinków (wysokości bryły, wysokości ściany bocznej, krawędzi bocznej) dzięki twierdzeniu Pitagorasa.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XI.3",
+            "kl7-8.VIII.7"
+          ]
+        },
+        {
+          "id": "pole-powierzchni-ostroslupow",
+          "title": "Pole powierzchni ostrosłupów prawidłowych",
+          "summary": "Obliczanie pola podstawy i sumy pól trójkątnych ścian bocznych z siatki i obliczeń pomocniczych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XI.3"
+          ]
+        },
+        {
+          "id": "objetosc-ostroslupow-skad-jedna-trzecia",
+          "title": "Objętość ostrosłupów: skąd we wzorze bierze się jedna trzecia?",
+          "summary": "Intuicyjne zrozumienie V = ⅓ Pₚ · H, obliczenia objętości piramid i dachów oraz projekt analizy brył w architekturze.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XI.3"
+          ]
+        },
+        {
+          "id": "powtorka-ostroslupy",
+          "title": "Powtórka: ostrosłupy prawidłowe",
+          "summary": "Porządkujemy wysokości, przekroje z Pitagorasem, pola powierzchni i objętości ostrosłupów.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XI.1",
+            "kl7-8.XI.3"
+          ]
+        },
+        {
+          "id": "sprawdzian-ostroslupy",
+          "title": "Sprawdzian: ostrosłupy",
+          "summary": "Sprawdzian umiejętności z ostrosłupów prawidłowych.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XI.1",
+            "kl7-8.XI.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prawdopodobienstwo-kl8",
+      "title": "Doświadczenia losowe i prawdopodobieństwo",
+      "summary": "Rzut monetą i kostką, losowanie kul, obliczanie prawdopodobieństwa oraz wypisywanie wszystkich wyników w tabelce.",
+      "sections": [
+        "kl7-8.XII"
+      ],
+      "lessons": [
+        {
+          "id": "doswiadczenia-losowe-i-prawdopodobienstwo",
+          "title": "Doświadczenia losowe i prawdopodobieństwo: rzut kostką, monetą i kule",
+          "summary": "Intuicja szansy, zdarzenia pewne i niemożliwe oraz obliczanie prawdopodobieństwa klasycznego z przedziału od 0 do 1.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XII.2"
+          ]
+        },
+        {
+          "id": "dwa-rzuty-i-tabelka-mozliwosci",
+          "title": "Dwa rzuty i losowanie kul: tabelka możliwości w akcji",
+          "summary": "Analiza dwukrotnego rzutu monetą i kostką oraz prostego losowania kul ze zwracaniem i bez zwracania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XII.1",
+            "kl7-8.XII.2"
+          ]
+        },
+        {
+          "id": "powtorka-prawdopodobienstwo",
+          "title": "Powtórka: reguła mnożenia i prawdopodobieństwo",
+          "summary": "Utrwalenie zliczania par i obliczania prawdopodobieństwa w doświadczeniach jedno- i dwuetapowych.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XII.1",
+            "kl7-8.XII.2"
+          ]
+        },
+        {
+          "id": "sprawdzian-prawdopodobienstwo",
+          "title": "Sprawdzian: kombinatoryka i prawdopodobieństwo",
+          "summary": "Sprawdzian z reguły mnożenia i prawdopodobieństwa zdarzeń.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XII.1",
+            "kl7-8.XII.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dowody-i-powtorka-przed-egzaminem",
+      "title": "Dowodzenie i powtórka przed egzaminem ósmoklasisty",
+      "summary": "Krótkie dowody algebraiczne i geometryczne, przekrojowe powtórki działów klas VII–VIII oraz próbny egzamin ósmoklasisty.",
+      "sections": [
+        "kl7-8.VIII",
+        "kl7-8.I",
+        "kl7-8.II",
+        "kl7-8.IV",
+        "kl7-8.V",
+        "kl7-8.VI",
+        "kl7-8.VII",
+        "kl7-8.XI",
+        "kl7-8.XII",
+        "kl7-8.XIII",
+        "kl7-8.XIV"
+      ],
+      "lessons": [
+        {
+          "id": "dowody-algebraiczne-i-geometryczne",
+          "title": "Jak napisać przekonujący dowód matematyczny?",
+          "summary": "Uzasadnianie podzielności za pomocą algebry, krótkie dowody geometryczne, twierdzenie odwrotne, kontrprzykład i dowód nie wprost.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.VIII.8"
+          ]
+        },
+        {
+          "id": "powtorka-egzamin-liczby-potegi-pierwiastki",
+          "title": "Powtórka przed egzaminem: liczby, procenty, potęgi i pierwiastki",
+          "summary": "Przekrojowy trening procentów, finansów, proporcjonalności, potęg z wykładnikami ujemnymi, notacji i pierwiastków.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.V.2",
+            "kl7-8.V.3",
+            "kl7-8.V.4",
+            "kl7-8.V.5",
+            "kl7-8.VII.3",
+            "kl7-8.I.2",
+            "kl7-8.I.3",
+            "kl7-8.I.4",
+            "kl7-8.I.5",
+            "kl7-8.II.4",
+            "kl7-8.II.5"
+          ]
+        },
+        {
+          "id": "powtorka-egzamin-algebra-i-rownania",
+          "title": "Powtórka przed egzaminem: algebra, wzory i równania",
+          "summary": "Przekrojowy trening wyrażeń algebraicznych, mnożenia nawiasów, przekształcania wzorów oraz zadań tekstowych z równaniami.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.IV.2",
+            "kl7-8.IV.4",
+            "kl7-8.VI.2",
+            "kl7-8.VI.3",
+            "kl7-8.VI.4",
+            "kl7-8.VI.5"
+          ]
+        },
+        {
+          "id": "powtorka-egzamin-geometria-plaska-i-bryly",
+          "title": "Powtórka przed egzaminem: geometria płaska, koło i bryły",
+          "summary": "Przekrojowy trening symetrii, przystawania, Pitagorasa, trójkątów szczególnych, koła, układu współrzędnych, graniastosłupów i ostrosłupów.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.VIII.4",
+            "kl7-8.VIII.7",
+            "kl7-8.X.5",
+            "kl7-8.XI.2",
+            "kl7-8.XI.3",
+            "kl7-8.XIV.1",
+            "kl7-8.XIV.3",
+            "kl7-8.XV.3"
+          ]
+        },
+        {
+          "id": "powtorka-egzamin-dane-i-prawdopodobienstwo",
+          "title": "Powtórka przed egzaminem: dane, wykresy i prawdopodobieństwo",
+          "summary": "Przekrojowy trening wykresów ekonomicznych, średniej, mediany, reguły mnożenia, prawdopodobieństwa i zadania interdyscyplinarnego.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.XIII.1",
+            "kl7-8.XIII.3",
+            "kl7-8.XII.2"
+          ]
+        },
+        {
+          "id": "probny-egzamin-osmoklasisty",
+          "title": "Próbny egzamin ósmoklasisty z matematyki",
+          "summary": "Pełny arkusz egzaminacyjny z zadaniami zamkniętymi i otwartymi, kluczem odpowiedzi oraz planem ostatniego szlifu.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl7-8.V.5",
+            "kl7-8.I.2",
+            "kl7-8.II.5",
+            "kl7-8.VI.3",
+            "kl7-8.VI.4",
+            "kl7-8.VIII.7",
+            "kl7-8.XI.2",
+            "kl7-8.XIII.3",
+            "kl7-8.XIV.3",
+            "kl7-8.XII.2"
+          ]
+        }
+      ]
+    }
+  ]
+}

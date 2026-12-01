@@ -1,0 +1,190 @@
+{
+  "id": "pp2025-sp-5-biologia",
+  "versionId": "pp2025",
+  "school": "sp",
+  "grade": 5,
+  "subjectId": "biologia",
+  "level": null,
+  "variant": null,
+  "title": "Biologia",
+  "subtitle": "Klasa V – komórka, systematyka i świat roślin, podstawa programowa 2025",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podręcznik biologii dla klasy V (2 rozdziały): metoda naukowa, mikroskop i budowa komórki, porównanie komórek różnych organizmów i poziomy budowy organizmu, a potem nazwy gatunków, czynności życiowe, fotosynteza oraz mchy, paprocie i rośliny nasienne.",
+  "chapters": [
+    {
+      "id": "komorka",
+      "title": "Komórka – cegiełka życia",
+      "summary": "Jak pracuje biolog, mikroskop i pierwszy preparat, budowa komórki, teoria komórkowa, komórki bakterii, roślin, grzybów i zwierząt oraz droga od komórki do organizmu.",
+      "sections": [
+        "I"
+      ],
+      "lessons": [
+        {
+          "id": "jak-pracuje-biolog",
+          "title": "Jak pracuje biolog? Pytanie, hipoteza, eksperyment",
+          "summary": "Metoda naukowa na przykładzie doświadczenia z drożdżami: próba badawcza i kontrolna, zmienna, wniosek.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.5"
+          ]
+        },
+        {
+          "id": "mikroskop",
+          "title": "Mikroskop – okno do niewidzialnego świata",
+          "summary": "Budowa mikroskopu optycznego, droga światła, powiększenie; od Leeuwenhoeka do dziś.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2"
+          ]
+        },
+        {
+          "id": "pierwszy-preparat",
+          "title": "Pierwszy preparat: komórki z Twojego policzka",
+          "summary": "Jak przygotować preparat świeży, wybarwić go i ustawić ostrość; obserwacja komórek nabłonka.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2"
+          ]
+        },
+        {
+          "id": "komorka-czlowieka",
+          "title": "Zajrzyj do wnętrza komórki",
+          "summary": "Błona komórkowa, cytozol, jądro i inne organelle komórki człowieka oraz ich zadania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2"
+          ]
+        },
+        {
+          "id": "teoria-komorkowa",
+          "title": "Wszystko, co żyje, składa się z komórek",
+          "summary": "Założenia teorii komórkowej, historia odkryć, podział komórki.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2"
+          ]
+        },
+        {
+          "id": "komorki-roznych-organizmow",
+          "title": "Komórki roślin, grzybów i bakterii",
+          "summary": "Porównanie czterech typów komórek: co je łączy, a co różni.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2",
+            "I.3"
+          ]
+        },
+        {
+          "id": "od-komorki-do-organizmu",
+          "title": "Jedna komórka czy miliardy? Od komórki do organizmu",
+          "summary": "Czynności życiowe jednokomórkowca i poziomy organizacji organizmu wielokomórkowego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.6"
+          ]
+        },
+        {
+          "id": "powtorka-komorka",
+          "title": "Powtórka: komórka pod lupą",
+          "summary": "Zebranie wiadomości o mikroskopie, budowie komórek, teorii komórkowej i poziomach organizacji przed sprawdzianem.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.2",
+            "I.3",
+            "I.5"
+          ]
+        },
+        {
+          "id": "sprawdzian-komorka",
+          "title": "Sprawdzian: komórka",
+          "summary": "Sprawdzian przekrojowy z rozdziału o metodzie naukowej, mikroskopie, budowie czterech typów komórek i poziomach organizacji.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.2",
+            "I.3",
+            "I.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systematyka-i-rosliny",
+      "title": "Systematyka, fotosynteza i rośliny",
+      "summary": "Dwuimienne nazwy gatunków, czynności życiowe i fotosynteza, mchy, paprocie, rośliny nagonasienne i okrytonasienne oraz laboratorium z sosną i jabłonią.",
+      "sections": [
+        "I",
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "systematyka-i-fotosynteza",
+          "title": "Imiona gatunków i moc fotosyntezy",
+          "summary": "Dwuimienne nazewnictwo Karola Linneusza, samożywność i cudzożywność oraz rola fotosyntezy w podtrzymywaniu życia i klimatu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.1.1",
+            "I.4",
+            "I.6"
+          ]
+        },
+        {
+          "id": "mchy-paprocie-i-nasienne",
+          "title": "Od mchów i paproci do roślin nasiennych",
+          "summary": "Rozpoznawanie mchów, paproci, roślin nagonasiennych i okrytonasiennych oraz ich znaczenie dla wody, gleby i klimatu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.4.1.a",
+            "II.4.2.a",
+            "II.4.2.c",
+            "II.4.3.a",
+            "II.4.4.g"
+          ]
+        },
+        {
+          "id": "laboratorium-nagonasienne-okrytonasienne",
+          "title": "Laboratorium: sosna i jabłoń pod lupą",
+          "summary": "Obserwacje makroskopowe szyszek, igieł, liści, kwiatów i owoców roślin nagonasiennych i okrytonasiennych.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.4.3.a",
+            "II.4.4.b",
+            "II.4.4.c",
+            "II.4.5"
+          ]
+        }
+      ]
+    }
+  ]
+}

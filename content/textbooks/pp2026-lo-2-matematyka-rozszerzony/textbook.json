@@ -1,0 +1,187 @@
+{
+  "id": "pp2026-lo-2-matematyka-rozszerzony",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 2,
+  "subjectId": "matematyka",
+  "level": "rozszerzony",
+  "variant": null,
+  "title": "Matematyka – poziom rozszerzony",
+  "subtitle": "Klasa II liceum – wielomiany, parametr, wartość bezwzględna i twierdzenie Talesa, zakres rozszerzony, podstawa programowa 2026",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół redakcyjny Podręcznika XXI"
+  ],
+  "description": "Dodatki zakresu rozszerzonego klasy II: funkcja logarytmiczna i symetrie wykresów, wzory sześcianów, wyrażenia wymierne, dzielenie i rozkład wielomianów, wzory Viète'a, równania z parametrem i z wartością bezwzględną, równania sprowadzalne do kwadratowych, twierdzenie odwrotne do twierdzenia Talesa oraz powtórka.",
+  "chapters": [
+    {
+      "id": "funkcja-logarytmiczna-i-symetrie",
+      "title": "Funkcja logarytmiczna i symetrie wykresów",
+      "summary": "Wykres funkcji logarytmicznej oraz wykresy y = −f(x) i y = f(−x).",
+      "sections": [
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "funkcja-logarytmiczna-i-symetrie-wykresow",
+          "title": "Funkcja logarytmiczna oraz symetrie wykresów y = −f(x) i y = f(−x)",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "szesciany-wymierne-i-wielomiany",
+      "title": "Wzory sześcianów, wyrażenia wymierne i wielomiany",
+      "summary": "Wzory skróconego mnożenia stopnia trzeciego, działania na wyrażeniach wymiernych, dzielenie wielomianu przez dwumian, pierwiastki całkowite oraz równania i nierówności wielomianowe i wymierne.",
+      "sections": [
+        "II",
+        "III"
+      ],
+      "lessons": [
+        {
+          "id": "wzory-skroconego-mnozenia-szesciany",
+          "title": "Wzory skróconego mnożenia stopnia trzeciego: (a ± b)³ oraz a³ ± b³ bez zgadywania znaków",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.5"
+          ]
+        },
+        {
+          "id": "dzialania-na-wyrazeniach-wymiernych",
+          "title": "Działania na wyrażeniach wymiernych: dziedzina, skracanie i wspólny mianownik",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6"
+          ]
+        },
+        {
+          "id": "dzielenie-wielomianu-twierdzenie-bezouta-i-reszta",
+          "title": "Dzielenie wielomianu przez (x − a), twierdzenie o reszcie i twierdzenie Bézouta",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.1",
+            "II.3"
+          ]
+        },
+        {
+          "id": "rozklad-wielomianow-rownania-i-nierownosci",
+          "title": "Pierwiastki całkowite, rozkład wielomianów oraz równania i nierówności wielomianowe i wymierne",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.2",
+            "II.3",
+            "III.1",
+            "III.2",
+            "III.7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "viete-parametr-wartosc-bezwzgledna-uklady",
+      "title": "Wzory Viète'a, parametr, wartość bezwzględna i równania sprowadzalne",
+      "summary": "Wzory Viète'a, równania i nierówności z parametrem, z dwiema wartościami bezwzględnymi oraz równania sprowadzalne do kwadratowych.",
+      "sections": [
+        "III"
+      ],
+      "lessons": [
+        {
+          "id": "wzory-vieta-w-rownaniach-kwadratowych",
+          "title": "Wzory Viète'a: jak znać sumę i iloczyn pierwiastków bez wyliczania samych pierwiastków?",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.3"
+          ]
+        },
+        {
+          "id": "rownania-i-nierownosci-z-parametrem",
+          "title": "Równania i nierówności z parametrem: wszystkie przypadki bez jednego przeoczenia",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.3",
+            "III.5"
+          ]
+        },
+        {
+          "id": "dwie-wartosci-bezwzgledne-przedzialy",
+          "title": "Równania i nierówności z dwiema wartościami bezwzględnymi: metoda przedziałów krok po kroku",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.4"
+          ]
+        },
+        {
+          "id": "rownania-sprowadzalne-podstawieniem-i-uklady-kwadratowe",
+          "title": "Równania sprowadzalne podstawieniem i układy równań prowadzące do równania kwadratowego",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tales-i-powtorka-lo2",
+      "title": "Twierdzenie odwrotne do twierdzenia Talesa i powtórka klasy II",
+      "summary": "Twierdzenie Talesa i twierdzenie do niego odwrotne oraz przekrojowa powtórka zakresu rozszerzonego klasy II.",
+      "sections": [
+        "VIII",
+        "II",
+        "III"
+      ],
+      "lessons": [
+        {
+          "id": "twierdzenie-talesa-i-odwrotne",
+          "title": "Twierdzenie Talesa i twierdzenie odwrotne: proporcje odcinków między prostymi równoległymi",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VIII.2"
+          ]
+        },
+        {
+          "id": "powtorka-matematyka-rozszerzona-lo2",
+          "title": "Powtórka i sprawdzian klasy II: logarytmy, wielomiany, Viète, parametr, moduły i planimetria",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.1",
+            "II.2",
+            "II.5",
+            "III.1",
+            "III.3",
+            "III.4",
+            "III.5",
+            "III.6",
+            "VIII.2"
+          ]
+        }
+      ]
+    }
+  ]
+}

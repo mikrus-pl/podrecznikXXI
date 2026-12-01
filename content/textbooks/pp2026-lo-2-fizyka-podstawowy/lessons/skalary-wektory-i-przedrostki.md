@@ -1,0 +1,555 @@
+---
+title: "Skalary, wektory i przedrostki SI: jak fizyka zapisuje kierunek i skalę?"
+requirements: ["I.1", "I.5", "II.1", "II.2"]
+minutes: 45
+status: szkic
+goals:
+  - rozróżnisz wielkości skalarne i wektorowe oraz podasz ich przykłady z fizyki i codziennego życia,
+  - wyjaśnisz różnicę między drogą a przemieszczeniem oraz między szybkością a prędkością,
+  - powiążesz symbole fizyczne z ich angielskimi i łacińskimi źródłami,
+  - przeliczysz jednostki z przedrostkami SI od nano do tera oraz zamienisz km/h na m/s i odwrotnie.
+keywords: [skalar, wektor, droga, przemieszczenie, prędkość, symbole fizyczne, przedrostki SI, przeliczanie jednostek]
+---
+
+## Dwa samochody po 50 km/h – dlaczego sama liczba nie wystarcza?
+
+Wyobraź sobie dwa identyczne samochody, z których każdy ma na prędkościomierzu dokładnie $50\text{ km/h}$. Czy na podstawie tej jednej informacji da się przewidzieć, co wydarzy się za kilka sekund?
+
+Wcale nie! Zobacz trzy zupełnie różne scenariusze dla dokładnie tych samych liczb:
+
+- Jeśli auta jadą **naprzeciw siebie** tym samym pasem, zbliżają się do siebie ze względną szybkością aż $100\text{ km/h}$ – zderzenie czołowe byłoby bardzo groźne.
+- Jeśli jadą **jeden za drugim** w tę samą stronę, odległość między nimi w ogóle się nie zmienia – z perspektywy pierwszego kierowcy drugie auto „stoi w miejscu”.
+- Jeśli rozjeżdżają się ze skrzyżowania w **prostopadłych kierunkach**, za minutę w ogóle nie będą się widzieć.
+
+To pokazuje fundament opisu przyrody: dla części wielkości fizycznych wystarczy **sama liczba z jednostką**, ale dla innych brak informacji o **kierunku i zwrocie** sprawia, że opis zdarzenia jest po prostu niepełny.
+
+## Skalar i wektor – na chłopski rozum i w języku fizyki
+
+Kiedy rano sprawdzasz prognozę pogody i widzisz $21^\circ\text{C}$, nie pytasz: „a w którą stronę jest dzisiaj 21 stopni – na północ czy w lewo?”. Temperatura nie ma kierunku. Podobnie masa plecaka ($4\text{ kg}$), czas trwania przerwy ($10\text{ min}$) czy pojemność butelki ($1{,}5\text{ l}$). Takie wielkości fizyka nazywa **skalarami** (ang. *scalar*, od łac. *scala* – drabina, podziałka na skali).
+
+Inaczej jest z ruchem i siłami. Jeśli powiesz komuś na lekcji WF-u: „pchnij skrzynię siłą $200\text{ N}$”, od razu usłyszysz pytanie: „w którą stronę?!”. Takie wielkości – wymagające nie tylko liczby, lecz także ustawienia w przestrzeni – nazywamy **wektorami** (ang. *vector*, od łac. *vehere* – nieść, przesuwać). Wektor rysujemy jako **strzałkę** i oznaczamy małą strzałką nad literą, na przykład $\vec{v}$ albo $\vec{F}$.
+
+```text
+  poczatek wektora                            grot pokazuje ZWROT
+  (np. punkt przylozenia sily)                (w prawo czy w lewo)
+       o========================================>
+       |<-------- dlugosc = WARTOSC ----------->|
+       . . . . . . . . . . . . . . . . . . . . . . .  prosta = KIERUNEK
+```
+
+Zobacz te cechy na prawdziwych strzałkach sił – zanim nazwiemy je po kolei.
+
+```scene
+model: fizyka/sily-wokol-nas
+title: 'Strzałka wektora: punkt przyłożenia, kierunek, zwrot, wartość'
+caption: 'Kliknij strzałkę siły: kropka pokaże punkt przyłożenia, przerywana prosta – kierunek, a karta u góry – zwrot i wartość. Długości strzałek są proporcjonalne do wartości sił, ale w każdej sytuacji skala jest inna (pasek w legendzie). Kolory strzałek są umowne; przyjmujemy $g = 10\ \text{N/kg}$.'
+height: 460
+params: { sytuacja: stol }
+controls:
+  - id: sytuacja
+    label: Sytuacja
+    type: choice
+    options:
+      - { value: stol, label: Książka }
+      - { value: sanki, label: Sanki }
+      - { value: spadochron, label: Spadochron }
+steps:
+  - title: Strzałka gdzieś się zaczyna
+    text: 'Książka o masie $1\ \text{kg}$ leży na stole. Ziemia przyciąga ją siłą ciężkości. Strzałka zaczyna się w środku książki – kropka to **punkt przyłożenia** siły.'
+    state: { sytuacja: stol }
+    focus: ciezkosc
+  - title: Kierunek to prosta, zwrot to grot
+    text: 'Przerywana linia przechodząca przez strzałkę to **kierunek** – tutaj pionowy. Grot pokazuje **zwrot**: w dół. Długość strzałki odpowiada **wartości** $10\ \text{N}$. Dopiero te informacje razem opisują wektor $\vec{F}$.'
+    state: { sytuacja: stol }
+    focus: ciezkosc
+  - title: Ta sama wartość, przeciwny zwrot
+    text: 'Blat wypycha książkę w górę siłą sprężystości podłoża: też $10\ \text{N}$ i też kierunek pionowy. Zmienił się tylko zwrot – i to już **inny wektor**. Sama liczba „$10\ \text{N}$” nie odróżniłaby tych dwóch sił.'
+    state: { sytuacja: stol }
+    focus: sprezystosc
+  - title: Dłuższa strzałka – większa wartość
+    text: 'Sanki z bagażem ($15\ \text{kg}$) ciągnie w prawo sznurek siłą $30\ \text{N}$. Kierunek: poziomy, zwrot: w prawo. Pionowe strzałki ($150\ \text{N}$) są pięć razy dłuższe, bo ich wartość jest pięć razy większa.'
+    state: { sytuacja: sanki }
+    focus: ciag
+  - title: Jedna prosta, dwa zwroty
+    text: 'Tarcie śniegu ma tę samą wartość co ciąg sznurka ($30\ \text{N}$) i ten sam kierunek poziomy, ale zwrot w lewo. To sytuacja jak z dwoma samochodami z początku lekcji: liczby jednakowe, wektory różne.'
+    state: { sytuacja: sanki }
+    focus: tarcie
+  - title: Twoja kolej
+    text: 'Skoczek ze spadochronem ma masę $80\ \text{kg}$ – to skalar, więc nie ma strzałki. Kliknij każdą z sił, które na niego działają, i odczytaj cztery cechy: punkt przyłożenia, kierunek, zwrot i wartość.'
+    state: { sytuacja: spadochron }
+parts:
+  - id: ciezkosc
+    name: Siła ciężkości
+    text: 'Punkt przyłożenia: środek ciała. Kierunek pionowy, zwrot w dół. Wartość: ok. $10\ \text{N}$ na każdy kilogram masy.'
+  - id: sprezystosc
+    name: Siła sprężystości podłoża
+    text: 'Podłoże wypycha ciało prostopadle do swojej powierzchni – tu pionowo w górę. Strzałka zaczyna się na powierzchni styku.'
+  - id: nacisk
+    name: Siła nacisku
+    text: 'Działa na stół, a nie na książkę – jej punkt przyłożenia leży na blacie. Ten sam kierunek i ta sama wartość co siła sprężystości, ale inne ciało i przeciwny zwrot.'
+  - id: ciag
+    name: Siła ciągu sznurka
+    text: 'Punkt przyłożenia tam, gdzie sznurek jest przywiązany do sanek. Kierunek poziomy, zwrot w prawo, wartość $30\ \text{N}$.'
+  - id: tarcie
+    name: Siła tarcia
+    text: 'Ten sam kierunek co ciąg, zwrot przeciwny do ruchu sanek (w lewo), wartość $30\ \text{N}$.'
+  - id: opor
+    name: Siła oporu powietrza
+    text: 'Działa na czaszę spadochronu pionowo w górę – przeciwnie do ruchu skoczka. Wartość $800\ \text{N}$.'
+  - id: legenda
+    name: Skala strzałek
+    text: 'Pasek „skala” mówi, ilu niutonom odpowiada dana długość strzałki. Bez skali z długości nie odczytasz wartości.'
+```
+
+W języku potocznym słowa „kierunek” i „zwrot” często mieszamy, ale w fizyce każde z nich znaczy co innego:
+
+- **Kierunek** to po prostu **prosta**, wzdłuż której leży wektor (na przykład kierunek poziomy albo kierunek wschód–zachód).
+- **Zwrot** wskazuje, w którą z **dwóch** stron wzdłuż tej prostej pokazuje grot strzałki (na przykład w prawo albo w lewo; na wschód albo na zachód).
+- **Wartość (długość)** wektora to liczba z jednostką, która mówi, „jak dużo” tej wielkości jest – zapisujemy ją bez strzałki ($v$) albo w kreskach wartości bezwzględnej ($\lvert \vec{v} \rvert$).
+
+```callout
+kind: definicja
+title: Wielkość skalarna i wielkość wektorowa
+text: |
+  **Wielkość skalarna (skalar)** jest w pełni określona przez jedną liczbę i jednostkę (np. czas $t$, masa $m$, temperatura $T$, droga $s$, praca $W$, energia $E$, moc $P$).
+
+  **Wielkość wektorowa (wektor)** oprócz wartości liczbowej z jednostką ma określony **kierunek** i **zwrot**, a w przypadku siły również **punkt przyłożenia** (np. przemieszczenie $\Delta \vec{r}$, prędkość $\vec{v}$, przyspieszenie $\vec{a}$, siła $\vec{F}$, pęd $\vec{p}$).
+```
+
+## Głębokie „dlaczego?”: droga to nie przemieszczenie, a szybkość to nie prędkość
+
+Wyobraź sobie bieżnię lekkoatletyczną o obwodzie $400\text{ m}$. Zawodniczka startuje z linii mety, robi pełne okrążenie i zatrzymuje się dokładnie w tym samym miejscu, z którego wyruszyła.
+
+Ile przebiegła? Zegarek sportowy i zmęczone nogi mówią jasno: **$400\text{ m}$**. To jest **droga** (ang. *distance*, symbol $s$) – całkowita długość toru, jaki pokonało ciało, mierzona „po śladach stóp”. Droga jest **skalarem** i podczas ruchu może tylko rosnąć.
+
+A jak daleko od linii startu znalazła się zawodniczka na koniec biegu? Dokładnie **$0\text{ m}$**! Strzałka łącząca punkt początkowy z punktem końcowym skurczyła się do punktu. Ta właśnie strzałka – od startu prosto do mety „w linii prostej”, niezależnie od zakrętów po drodze – nazywa się **przemieszczeniem** (ang. *displacement*, symbol $\Delta \vec{r}$, gdzie grecka litera $\Delta$ oznacza **zmianę**, a $\vec{r}$ od ang. *radius vector* oznacza wektor położenia).
+
+Zobacz jeszcze mocniejszy przykład z miasta. Idziesz $300\text{ m}$ prosto na wschód, a potem skręcasz pod kątem prostym i idziesz $400\text{ m}$ na północ:
+
+```text
+                          META
+                           ^
+                         / |
+       przemieszczenie  /  |  400 m (na polnoc)
+         |Delta r|     /   |
+         = 500 m      /    |
+                     /     |
+               START ------>
+                 300 m (na wschod)
+```
+
+```derivation
+title: 'Przykład – Droga i przemieszczenie na trasie z zakrętem'
+intro: 'Dane: najpierw $s_1 = 300\text{ m}$ na wschód, potem $s_2 = 400\text{ m}$ na północ (zakręt pod kątem prostym). Szukane: przebyta droga $s$ i wartość przemieszczenia $\lvert \Delta \vec{r} \rvert$.'
+idea: 'Droga jest skalarem – to długość całej trasy, jak wskazanie licznika kilometrów, więc odcinki po prostu dodajemy. Przemieszczenie jest wektorem – strzałką od startu prosto do mety. Tu ta strzałka jest przeciwprostokątną trójkąta prostokątnego, więc jej długość liczymy z twierdzenia Pitagorasa.'
+parts:
+  - label: 'a) droga $s$'
+    task: 's = s_1 + s_2'
+    steps:
+      - eq: 's = 300\text{ m} + 400\text{ m}'
+        op: 'Dodajemy długości odcinków'
+        why: 'Droga nie ma kierunku: zakręt niczego nie odejmuje, każdy przebyty metr się liczy. Oba odcinki są w metrach, więc dodajemy same liczby.'
+    final: 's = 700\text{ m}'
+  - label: 'b) przemieszczenie $\lvert \Delta \vec{r} \rvert$'
+    task: '\lvert \Delta \vec{r} \rvert = \sqrt{s_1^2 + s_2^2}'
+    steps:
+      - eq: '\lvert \Delta \vec{r} \rvert = \sqrt{(300\text{ m})^2 + (400\text{ m})^2}'
+        op: 'Podnosimy do kwadratu: $300^2 = 90\,000$, $400^2 = 160\,000$'
+        why: 'Odcinek na wschód i odcinek na północ to przyprostokątne, a strzałka start–meta – przeciwprostokątna. Kolejność działań: najpierw kwadraty, potem dodawanie – nie wolno dodać $300 + 400$ przed potęgowaniem. Metr razy metr daje $\text{m}^2$.'
+      - eq: '\lvert \Delta \vec{r} \rvert = \sqrt{90\,000\text{ m}^2 + 160\,000\text{ m}^2}'
+        op: 'Dodajemy pod pierwiastkiem'
+      - eq: '\lvert \Delta \vec{r} \rvert = \sqrt{250\,000\text{ m}^2}'
+        op: 'Pierwiastkujemy: $500^2 = 250\,000$'
+        why: 'Pierwiastek odwraca potęgowanie: szukamy liczby, która pomnożona przez siebie daje $250\,000$. Z jednostki: $\sqrt{\text{m}^2} = \text{m}$ – wynik jest długością.'
+    final: '\lvert \Delta \vec{r} \rvert = 500\text{ m}'
+result: 'Przebyta droga wynosi $s = 700\text{ m}$, natomiast wartość przemieszczenia to $\lvert \Delta \vec{r} \rvert = 500\text{ m}$ – jest krótsza od drogi, bo prowadzi w linii prostej ze startu do mety.'
+```
+
+Kierunek i zwrot przemieszczenia prowadzą ukośnie ze startu do mety (w stronę północno-wschodnią, nieco bardziej na północ niż na wschód). Dokładnie z tej samej przyczyny fizyka (szczególnie wyraźnie widać to w języku angielskim!) rozróżnia dwie bliskie sobie nazwy:
+
+- **Szybkość** (ang. *speed*, skalar) – mówi tylko, jak szybko przybywa drogi (szybkość chwilową wskazuje prędkościomierz w samochodzie, np. $50\text{ km/h}$).
+- **Prędkość** (ang. *velocity*, wektor $\vec{v}$) – mówi, jak szybko **i w którą stronę** zmienia się położenie ciała, na przykład $50\text{ km/h}$ na północ.
+
+Widać to świetnie na przykładzie biegaczki na $400$-metrowej bieżni: jeśli przebiegła okrążenie w $50\text{ s}$, jej **szybkość średnia** (droga podzielona przez czas) wynosiła $8\text{ m/s}$, ale **wektorowa prędkość średnia** (przemieszczenie podzielone przez czas) za pełne okrążenie wynosi $0\text{ m/s}$, bo wróciła do punktu startu! Kiedy ciało jedzie prosto w jedną stronę bez zawracania, długość przemieszczenia jest równa drodze, a wartość prędkości jest równa szybkości. Gdy jednak tor zakręca albo ciało zawraca, różnica między skalarem a wektorem staje się kluczowa.
+
+## Skąd się biorą litery we wzorach? Słownik polsko-angielski
+
+Czasem uczniowie mają wrażenie, że symbole w fizyce ktoś wylosował z kapelusza: dlaczego praca to $W$, moc to $P$, siła to $F$, a droga to $s$? Żadnego przypadku tu nie ma! Prawie wszystkie symbole pochodzą od pierwszych liter **angielskich** lub **łacińskich** nazw wielkości. Gdy poznasz to pochodzenie, wzory przestają być szyfrem do wykucia – zaczynają same podpowiadać, co oznaczają.
+
+| Wielkość (polski) | Nazwa angielska / źródło | Symbol | Rodzaj | Podstawowa jednostka SI |
+| --- | --- | --- | --- | --- |
+| droga | *distance* (symbol od łac. *spatium* – przestrzeń) | $s$ | skalar | metr ($\text{m}$) |
+| przemieszczenie | *displacement* ($\Delta$ – zmiana, $\vec{r}$ od *radius vector*) | $\Delta \vec{r}$ | wektor | metr ($\text{m}$) |
+| czas | *time* | $t$ | skalar | sekunda ($\text{s}$) |
+| okres | *period* (symbol od *Time* – jeden pełny cykl) | $T$ | skalar | sekunda ($\text{s}$) |
+| częstotliwość | *frequency* | $f$ | skalar | herc ($\text{Hz} = \frac{1}{\text{s}}$) |
+| prędkość | *velocity* (wartość: *speed*) | $\vec{v}$ | wektor | metr na sekundę ($\text{m/s}$) |
+| przyspieszenie | *acceleration* | $\vec{a}$ | wektor | metr na sekundę kwadrat ($\text{m/s}^2$) |
+| masa | *mass* | $m$ | skalar | kilogram ($\text{kg}$) |
+| siła | *force* | $\vec{F}$ | wektor | niuton ($\text{N}$, od I. Newtona) |
+| pęd | *momentum* (symbol od łac. *petere / impetus*) | $\vec{p}$ | wektor | $\text{kg} \cdot \text{m/s}$ |
+| praca | *work* | $W$ | skalar | dżul ($\text{J}$, od J. Joule'a) |
+| energia | *energy* | $E$ | skalar | dżul ($\text{J}$) |
+| moc | *power* | $P$ | skalar | wat ($\text{W}$, od J. Watta) |
+
+Spójrz, jak logicznie to się układa: w języku polskim słowo „praca” zaczyna się na „p”, ale litera $P$ w fizyce była już zajęta przez *Power* (moc), a małe $p$ przez *impetus* (pęd), więc pracę zapisujemy jako $W$ od *Work*. Zwracaj też uwagę na krój pisma: pochylona litera $W$ oznacza wielkość fizyczną (pracę), natomiast prosta litera $\text{W}$ po liczbie oznacza jednostkę mocy (wat), a $T$ w termodynamice oznacza również temperaturę (*Temperature*).
+
+## Skala Wszechświata: przedrostki SI od nano do tera
+
+Fizyka opisuje zarówno wnętrze pojedynczej komórki, jak i odległości między planetami. Gdyby wszystko zapisywać w gołych metrach lub bajtach, szybko utonęlibyśmy w zerach: średnica wirusa grypy to około $0{,}0000001\text{ m}$, a pojemność dużego dysku to $2\,000\,000\,000\,000\text{ B}$. Jedno pominięte zero oznacza dziesięciokrotny błąd!
+
+Dlatego Międzynarodowy Układ Jednostek Miar **SI** (fr. *Système International*) wprowadza **przedrostki** zastępujące kolejne potęgi dziesiątki. Zauważ, że główne przedrostki naukowe przeskakują regularnie **co trzy zera** (o czynnik $10^3 = 1000$).
+
+```scene
+model: fizyka/skala-kosmosu
+title: 'Giga, tera i dalej: przedrostki na kosmicznej linijce'
+caption: 'Odległości są w skali, kropki ciał – powiększone (scena podaje, ile razy). Wszystkie planety stoją umownie na jednej linii. Linijka na dole pokazuje okrągłą długość i tę samą długość w kilometrach. Liczby zaokrąglone: $1\ \text{j.a.} \approx 150\ \text{mln km}$.'
+height: 440
+params: { widok: ziemia, wspolna: false }
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    options:
+      - { value: ziemia, label: Ziemia i Słońce }
+      - { value: uklad, label: Układ Słoneczny }
+      - { value: sasiedzi, label: najbliższa gwiazda }
+steps:
+  - title: Ziemia–Słońce w metrach
+    text: 'Od Ziemi do Słońca jest ok. $150\ \text{mln km}$. Kilometr to $10^3\ \text{m}$, więc w metrach to $150\,000\,000\,000\ \text{m} = 150 \cdot 10^{9}\ \text{m}$. Dziewięć zer zastępuje przedrostek **giga**: $150\ \text{Gm}$.'
+    state: { widok: ziemia, wspolna: false }
+    focus: odleglosc
+  - title: Kamera odjeżdża – potrzeba tery
+    text: 'Neptun krąży $30$ razy dalej od Słońca niż Ziemia: $30 \cdot 150\ \text{Gm} = 4500\ \text{Gm}$. Tysiąc gigametrów to jeden terametr, więc to $4{,}5\ \text{Tm}$. Jowisz: $5{,}2 \cdot 150\ \text{Gm} = 780\ \text{Gm}$.'
+    state: { widok: uklad, wspolna: false }
+  - title: Do najbliższej gwiazdy
+    text: 'Proxima Centauri: ok. $40\ \text{bln km} = 40 \cdot 10^{12}\ \text{km} = 40 \cdot 10^{15}\ \text{m}$, czyli $40\,000\ \text{Tm}$. Nawet tera przestaje być wygodna – dlatego astronomowie biorą większą jednostkę: rok świetlny.'
+    state: { widok: sasiedzi, wspolna: false }
+    focus: proxima
+  - title: Twoja kolej
+    text: 'Wróć do widoku Układu Słonecznego i odczytaj z linijki długość w kilometrach. Zapisz ją w metrach jako potęgę dziesiątki, a potem z przedrostkiem giga albo tera.'
+    state: { widok: uklad, wspolna: false }
+    focus: linijka
+parts:
+  - id: slonce
+    name: Słońce
+    text: 'Punkt, od którego liczymy odległości planet.'
+  - id: odleglosc
+    name: Jednostka astronomiczna
+    text: 'Średnia odległość Ziemi od Słońca: $1\ \text{j.a.} \approx 150\ \text{mln km} = 150\ \text{Gm}$.'
+  - id: linijka
+    name: Linijka
+    text: 'Okrągła długość w bieżącym widoku: w j.a. albo latach świetlnych i w kilometrach. Zmienia się, gdy kamera odjeżdża.'
+  - id: planety-skaliste
+    name: Planety skaliste
+    text: 'Merkury, Wenus, Ziemia i Mars – wszystkie bliżej niż $230\ \text{Gm}$ od Słońca.'
+  - id: olbrzymy
+    name: Planety olbrzymy
+    text: 'Jowisz, Saturn, Uran i Neptun. Ich odległości od Słońca wygodnie zapisać w terametrach: od ok. $0{,}78\ \text{Tm}$ do $4{,}5\ \text{Tm}$.'
+  - id: proxima
+    name: Proxima Centauri
+    text: 'Najbliższa gwiazda poza Słońcem: $4{,}2$ roku świetlnego, czyli ok. $40\ \text{bln km}$.'
+```
+
+| Przedrostek | Symbol | Mnożnik | Potęga $10$ | Realny przykład ze świata i techniki |
+| --- | --- | --- | --- | --- |
+| **tera** | $\text{T}$ | $1\,000\,000\,000\,000$ | $10^{12}$ | dysk $2\text{ TB}$; odległość Saturna od Słońca ok. $1{,}4\text{ Tm}$ |
+| **giga** | $\text{G}$ | $1\,000\,000\,000$ | $10^{9}$ | pamięć RAM $16\text{ GB}$; dystans Ziemia–Słońce ok. $150\text{ Gm}$ |
+| **mega** | $\text{M}$ | $1\,000\,000$ | $10^{6}$ | moc turbiny wiatrowej $5\text{ MW}$; radio FM $100\text{ MHz}$ |
+| **kilo** | $\text{k}$ | $1000$ | $10^{3}$ | droga $1\text{ km} = 1000\text{ m}$; masa $1\text{ kg} = 1000\text{ g}$ |
+| **hekto** | $\text{h}$ | $100$ | $10^{2}$ | ciśnienie atmosferyczne $1013\text{ hPa}$ |
+| *(jednostka)* | – | $1$ | $10^{0}$ | $1\text{ m}$, $1\text{ s}$, $1\text{ g}$, $1\text{ Hz}$ |
+| **decy** | $\text{d}$ | $0{,}1$ | $10^{-1}$ | $1\text{ dm} = 10\text{ cm}$ (sześcian $1\text{ dm}^3$ to dokładnie $1$ litr) |
+| **centy** | $\text{c}$ | $0{,}01$ | $10^{-2}$ | zeszyt ma szerokość ok. $15\text{ cm}$ |
+| **mili** | $\text{m}$ | $0{,}001$ | $10^{-3}$ | grubość karty płatniczej ok. $0{,}8\text{ mm}$ |
+| **mikro** | $\mu$ | $0{,}000001$ | $10^{-6}$ | grubość ludzkiego włosa ok. $50\text{ }\mu\text{m}$–$80\text{ }\mu\text{m}$ |
+| **nano** | $\text{n}$ | $0{,}000000001$ | $10^{-9}$ | wirus grypy ok. $100\text{ nm}$; światło widzialne $400\text{ nm}$–$700\text{ nm}$ |
+
+```callout
+kind: uwaga
+title: Wielkość liter ma miliardowe znaczenie!
+text: |
+  Małe **$\text{m}$** to **mili** ($10^{-3}$), a wielkie **$\text{M}$** to **mega** ($10^{6}$). Różnica między $1\text{ mW}$ (miliwatem) a $1\text{ MW}$ (megawatem) to aż **miliard razy** ($10^9$)! Podobnie małe $\text{k}$ oznacza kilo ($10^3$), natomiast wielkie $\text{K}$ to jednostka temperatury – kelwin.
+
+  Uważaj też przy jednostkach pola i objętości: skoro $1\text{ m} = 100\text{ cm}$, to kwadrat o boku $1\text{ m}$ ma pole $100\text{ cm} \cdot 100\text{ cm} = 10\,000\text{ cm}^2$, a nie $100\text{ cm}^2$!
+```
+
+## Skąd naprawdę bierze się liczba 3,6 przy zamianie km/h i m/s?
+
+Wiele osób zapamiętuje na pamięć: „mnożyć albo dzielić przez $3{,}6$”, a na sprawdzianie gorączkowo zgaduje, w którą stronę podzielić, a w którą pomnożyć. Zrozumienie, **skąd** bierze się $3{,}6$, likwiduje ten problem raz na zawsze.
+
+```scene
+model: fizyka/ruch-wykresy
+title: 'Ta sama jazda w m/s i w km/h'
+caption: 'Auto jedzie ze stałą prędkością i co sekundę zostawia ślad. Nad drogą ta sama prędkość jest zapisana w $\text{m/s}$ i w $\text{km/h}$. Pojazd jest narysowany umownie. Przycisk w scenie uruchamia i zatrzymuje przejazd.'
+height: 460
+params: { ruch: jednostajny, v: 10, czas: 5, vmax: 30, odstepy: true, rachunek: brak }
+controls:
+  - { id: v, label: Prędkość, type: slider, min: 10, max: 30, step: 10, value: 10, unit: m/s }
+  - id: rachunek
+    label: Rachunek
+    type: choice
+    value: brak
+    options: [{ value: brak, label: ukryty }, { value: kmh, label: 'm/s na km/h' }]
+steps:
+  - title: Dziesięć metrów w każdej sekundzie
+    text: 'Auto jedzie z prędkością $10\ \text{m/s}$: co sekundę nowy ślad pojawia się $10\ \text{m}$ dalej. Po $5\ \text{s}$ ma za sobą $50\ \text{m}$.'
+    state: { v: 10, czas: 5, odstepy: true, rachunek: brak, graj: true }
+  - title: A po godzinie?
+    text: 'Godzina ma $3600\ \text{s}$, więc przy tej prędkości auto przejechałoby $3600 \cdot 10\ \text{m} = 36\,000\ \text{m} = 36\ \text{km}$. Stąd $10\ \text{m/s} = 36\ \text{km/h}$: liczba przy $\text{km/h}$ jest $3{,}6$ razy większa.'
+    state: { v: 10, czas: 5, odstepy: true, rachunek: kmh, graj: true }
+  - title: Gepard z przykładu
+    text: 'Przy $30\ \text{m/s}$ ślady leżą co $30\ \text{m}$, a rachunek daje $30 \cdot 3{,}6 = 108\ \text{km/h}$ – tyle co gepard w sprincie.'
+    state: { v: 30, czas: 5, odstepy: true, rachunek: kmh, graj: true }
+  - title: W drugą stronę
+    text: 'Scena pokazuje $20\ \text{m/s} = 72\ \text{km/h}$. Wracasz dzieleniem: $72 : 3{,}6 = 20$. Liczba przy $\text{m/s}$ musi wyjść mniejsza, bo w sekundę auto pokonuje mniej metrów niż kilometrów w godzinę.'
+    state: { v: 20, czas: 5, odstepy: true, rachunek: kmh, graj: true }
+  - title: Twoja kolej
+    text: 'Ustaw suwakiem inną prędkość i uruchom przejazd. Sprawdź na kalkulatorze, że iloraz liczby przy $\text{km/h}$ i liczby przy $\text{m/s}$ zawsze wynosi $3{,}6$.'
+    state: { v: 10, czas: 5, odstepy: true, rachunek: kmh, graj: false }
+parts:
+  - id: pojazd
+    name: Auto
+    text: 'Jedzie po prostej ze stałą prędkością. Napis nad drogą podaje ją w $\text{m/s}$ i w $\text{km/h}$.'
+  - id: slady
+    name: Ślady co sekundę
+    text: 'Odstęp między sąsiednimi śladami to droga przebyta w jednej sekundzie – liczba metrów równa liczbie przy $\text{m/s}$.'
+  - id: wykres-s
+    name: Wykres s(t)
+    text: 'Droga od czasu – przy stałej prędkości linia prosta.'
+  - id: wykres-v
+    name: Wykres v(t)
+    text: 'Prędkość od czasu – pozioma linia na wysokości odpowiadającej prędkości w $\text{m/s}$.'
+  - id: rachunek
+    name: Przeliczenie
+    text: 'Prędkość w $\text{m/s}$ pomnożona przez $3{,}6$ daje prędkość w $\text{km/h}$.'
+```
+
+```derivation
+title: 'Wyprowadzenie przelicznika km/h ↔ m/s'
+task: '1\,\frac{\text{m}}{\text{s}} = 3{,}6\,\frac{\text{km}}{\text{h}}'
+idea: 'Jednostki traktujemy jak liczby w ułamku: kilometr zamieniamy na $1\,000$ metrów (kilo = tysiąc), a godzinę na sekundy. Potem skracamy ułamek tak, żeby po jednej stronie została jedynka.'
+steps:
+  - eq: '1\,\frac{\text{km}}{\text{h}} = \frac{1\text{ km}}{1\text{ h}}'
+    op: 'Zamieniamy: $1\text{ km} = 1\,000\text{ m}$, $1\text{ h} = 60 \cdot 60\text{ s}$'
+    why: 'Przedrostek **kilo** oznacza tysiąc. Godzina ma $60$ minut, a każda minuta ma $60$ sekund.'
+  - eq: '1\,\frac{\text{km}}{\text{h}} = \frac{1\,000\text{ m}}{60 \cdot 60\text{ s}} = \frac{1\,000\text{ m}}{3\,600\text{ s}}'
+    op: 'Skracamy ułamek przez $100$'
+    why: 'Dzielenie licznika i mianownika przez tę samą liczbę nie zmienia wartości ułamka – jak $\frac{2}{4} = \frac{1}{2}$.'
+  - eq: '1\,\frac{\text{km}}{\text{h}} = \frac{10}{36}\,\frac{\text{m}}{\text{s}}'
+    op: 'Dzielimy licznik i mianownik przez $10$'
+    why: 'Chcemy jedynki w liczniku. Ponieważ $\frac{36}{10} = 3{,}6$, właśnie stąd – ze skrócenia $\frac{3\,600}{1\,000}$ – pochodzi liczba $3{,}6$.'
+  - eq: '1\,\frac{\text{km}}{\text{h}} = \frac{1}{3{,}6}\,\frac{\text{m}}{\text{s}}'
+    op: 'Mnożymy obie strony przez $3{,}6$'
+    why: 'Jak na wadze szalkowej: to samo działanie po obu stronach zachowuje równość. Sprawdzenie zdrowym rozsądkiem: przy $1\text{ m/s}$ w każdej sekundzie pokonujesz $1\text{ m}$, więc w godzinę ($3\,600\text{ s}$) – $3\,600\text{ m}$, czyli $3{,}6\text{ km}$.'
+final: '1\,\frac{\text{m}}{\text{s}} = 3{,}6\,\frac{\text{km}}{\text{h}}'
+result: 'Liczba przy $\text{km/h}$ jest zawsze **$3{,}6$ razy większa** niż przy $\text{m/s}$: z $\text{km/h}$ na $\text{m/s}$ dzielimy przez $3{,}6$, a z $\text{m/s}$ na $\text{km/h}$ mnożymy przez $3{,}6$. Zapamiętaj kotwicę: **$36\text{ km/h} = 10\text{ m/s}$** (tempo sprintera na $100\text{ m}$).'
+```
+
+### Przykład rozwiązany krok po kroku
+
+```derivation
+title: 'Przykład rozwiązany – Gepard kontra piłka tenisowa'
+intro: 'Dane: gepard w sprincie $v_{\text{geparda}} = 108\text{ km/h}$, piłka tenisowa po silnym serwisie $v_{\text{piłki}} = 55\text{ m/s}$. Szukane: obie szybkości w tych samych jednostkach – żeby je uczciwie porównać.'
+idea: 'Liczb z różnymi jednostkami nie porównujemy wprost – najpierw sprowadzamy je do jednej jednostki. Korzystamy z przelicznika $1\text{ m/s} = 3{,}6\text{ km/h}$: z $\text{km/h}$ na $\text{m/s}$ dzielimy przez $3{,}6$, z $\text{m/s}$ na $\text{km/h}$ mnożymy przez $3{,}6$.'
+parts:
+  - label: 'a) gepard w $\text{m/s}$'
+    task: 'v_{\text{geparda}} = \frac{108}{3{,}6}\,\frac{\text{m}}{\text{s}}'
+    steps:
+      - eq: 'v_{\text{geparda}} = \frac{3 \cdot 36}{3{,}6}\,\frac{\text{m}}{\text{s}}'
+        op: 'Skracamy: $\frac{36}{3{,}6} = 10$'
+        why: 'Rozkładamy $108 = 3 \cdot 36$, bo pamiętamy kotwicę $36\text{ km/h} = 10\text{ m/s}$. Gepard biegnie $3$ razy szybciej niż $36\text{ km/h}$, więc w $\text{m/s}$ ma też $3$ razy więcej niż $10$. Liczba w $\text{m/s}$ wychodzi mniejsza, bo metr na sekundę to większa jednostka szybkości niż kilometr na godzinę.'
+      - eq: 'v_{\text{geparda}} = 3 \cdot 10\,\frac{\text{m}}{\text{s}}'
+    final: 'v_{\text{geparda}} = 30\,\frac{\text{m}}{\text{s}}'
+  - label: 'b) piłka w $\text{km/h}$'
+    task: 'v_{\text{piłki}} = 55 \cdot 3{,}6\,\frac{\text{km}}{\text{h}}'
+    steps:
+      - eq: 'v_{\text{piłki}} = (55 \cdot 3 + 55 \cdot 0{,}6)\,\frac{\text{km}}{\text{h}}'
+        op: 'Mnożymy w pamięci: $55 \cdot 3 = 165$, $55 \cdot 0{,}6 = 33$'
+        why: 'Każdy $1\text{ m/s}$ to $3{,}6\text{ km/h}$, więc $55\text{ m/s}$ to $55$ razy po $3{,}6\text{ km/h}$. Mnożenie rozkładamy na dwa łatwe, bo $3{,}6 = 3 + 0{,}6$ (rozdzielność mnożenia względem dodawania).'
+      - eq: 'v_{\text{piłki}} = (165 + 33)\,\frac{\text{km}}{\text{h}}'
+    final: 'v_{\text{piłki}} = 198\,\frac{\text{km}}{\text{h}}'
+result: 'Piłka tenisowa ($55\text{ m/s}$, czyli $198\text{ km/h}$) leci niemal dwukrotnie szybciej niż biegnący gepard ($30\text{ m/s}$, czyli $108\text{ km/h}$).'
+```
+
+## Ćwiczenia do samodzielnego sprawdzenia
+
+```reveal
+title: 'Zadanie 1: Lot drona nad parkiem'
+prompt: 'Dron wystartował z ławki, poleciał $60\text{ m}$ prosto na północ, a następnie skręcił o $90^\circ$ i poleciał $80\text{ m}$ na wschód. Oblicz przebytą przez drona drogę oraz wartość jego przemieszczenia względem ławki.'
+hint: 'Droga to suma obu odcinków. Przemieszczenie to odcinek łączący start bezpośrednio z punktem końcowym – wykorzystaj twierdzenie Pitagorasa.'
+idea: 'Droga (skalar) to długość całego toru lotu – odcinki dodajemy. Przemieszczenie (wektor) to strzałka od ławki prosto do drona; kierunki północny i wschodni są prostopadłe, więc ta strzałka jest przeciwprostokątną trójkąta prostokątnego.'
+parts:
+  - label: 'a) droga $s$'
+    task: 's = s_1 + s_2'
+    steps:
+      - eq: 's = 60\text{ m} + 80\text{ m}'
+        op: 'Dodajemy długości odcinków'
+        why: 'Zakręt o $90^\circ$ nie skraca toru – dron naprawdę przeleciał oba odcinki.'
+    final: 's = 140\text{ m}'
+  - label: 'b) przemieszczenie $\lvert \Delta \vec{r} \rvert$'
+    task: '\lvert \Delta \vec{r} \rvert = \sqrt{s_1^2 + s_2^2}'
+    steps:
+      - eq: '\lvert \Delta \vec{r} \rvert = \sqrt{(60\text{ m})^2 + (80\text{ m})^2}'
+        op: 'Podnosimy do kwadratu: $60^2 = 3\,600$, $80^2 = 6\,400$'
+        why: 'Twierdzenie Pitagorasa: kwadrat przeciwprostokątnej to suma kwadratów przyprostokątnych. Najpierw kwadraty, potem dodawanie; metr razy metr daje $\text{m}^2$.'
+      - eq: '\lvert \Delta \vec{r} \rvert = \sqrt{3\,600\text{ m}^2 + 6\,400\text{ m}^2}'
+        op: 'Dodajemy pod pierwiastkiem'
+      - eq: '\lvert \Delta \vec{r} \rvert = \sqrt{10\,000\text{ m}^2}'
+        op: 'Pierwiastkujemy: $100^2 = 10\,000$'
+        why: 'Pierwiastek odwraca potęgowanie, a $\sqrt{\text{m}^2} = \text{m}$ – wynik jest długością w metrach.'
+    final: '\lvert \Delta \vec{r} \rvert = 100\text{ m}'
+result: 'Dron przebył drogę $s = 140\text{ m}$, a wartość jego przemieszczenia wynosi $\lvert \Delta \vec{r} \rvert = 100\text{ m}$ (w stronę północno-wschodnią, nieco bardziej na wschód niż na północ).'
+```
+
+```reveal
+title: 'Zadanie 2: Laser i szybki pociąg – zabawa ze skalą'
+prompt: 'Zielony wskaźnik laserowy emituje światło o długości fali $532\text{ nm}$, a pociąg dużych prędkości jedzie z szybkością $216\text{ km/h}$. Zapisz długość fali w metrach i mikrometrach, a szybkość pociągu przelicz na $\text{m/s}$.'
+hint: 'Pamiętaj, że $1\text{ nm} = 10^{-9}\text{ m}$, a $1\text{ }\mu\text{m} = 1000\text{ nm}$. Aby zamienić $\text{km/h}$ na $\text{m/s}$, podziel przez $3{,}6$.'
+idea: 'Przedrostek to skrót mnożnika: nano ($\text{n}$) $= 10^{-9}$, mikro ($\mu$) $= 10^{-6}$. Zamiana jednostki to wstawienie mnożnika w miejsce przedrostka. Szybkość z $\text{km/h}$ na $\text{m/s}$ dzielimy przez $3{,}6$.'
+parts:
+  - label: 'a) długość fali w metrach'
+    task: '\lambda = 532\text{ nm}'
+    steps:
+      - eq: '\lambda = 532 \cdot 10^{-9}\text{ m}'
+        op: 'Zapisujemy $532 = 5{,}32 \cdot 10^2$'
+        why: 'Nano oznacza miliardową część: $1\text{ nm} = 10^{-9}\text{ m}$, więc $532\text{ nm}$ to $532$ takich części metra. W notacji wykładniczej przed potęgą dziesiątki stoi liczba od $1$ do $10$ – przecinek przesuwamy o dwa miejsca w lewo, więc dokładamy czynnik $10^2$.'
+      - eq: '\lambda = 5{,}32 \cdot 10^2 \cdot 10^{-9}\text{ m}'
+        op: 'Mnożymy potęgi: dodajemy wykładniki $2 + (-9) = -7$'
+        why: 'Potęgi o tej samej podstawie mnożymy, dodając wykładniki: $10^2 \cdot 10^{-9}$ to sto razy miliardowa część, czyli $10^{-7}$.'
+    final: '\lambda = 5{,}32 \cdot 10^{-7}\text{ m}'
+  - label: 'b) długość fali w mikrometrach'
+    task: '\lambda = 532\text{ nm}'
+    steps:
+      - eq: '\lambda = \frac{532}{1\,000}\,\mu\text{m}'
+        op: 'Dzielimy przez $1\,000$: przecinek o trzy miejsca w lewo'
+        why: 'Mikro to $10^{-6}$, a nano $10^{-9}$ – mikrometr jest $1\,000$ razy większy od nanometra. Im większa jednostka, tym mniej razy mieści się w tej samej długości, więc liczba maleje $1\,000$ razy.'
+    final: '\lambda = 0{,}532\,\mu\text{m}'
+  - label: 'c) szybkość pociągu w $\text{m/s}$'
+    task: 'v = \frac{216}{3{,}6}\,\frac{\text{m}}{\text{s}}'
+    steps:
+      - eq: 'v = \frac{2\,160}{36}\,\frac{\text{m}}{\text{s}}'
+        op: 'Dzielimy: $2\,160 : 36 = 60$'
+        why: 'Licznik i mianownik pomnożyliśmy przez $10$ – ułamek się nie zmienia, a znika przecinek. Liczba przy $\text{m/s}$ jest $3{,}6$ razy mniejsza niż przy $\text{km/h}$, bo $1\text{ m/s} = 3{,}6\text{ km/h}$.'
+    final: 'v = 60\,\frac{\text{m}}{\text{s}}'
+result: 'Długość fali lasera wynosi $5{,}32 \cdot 10^{-7}\text{ m}$, czyli $0{,}532\,\mu\text{m}$, a pociąg jedzie z szybkością $v = 60\text{ m/s}$ (w każdą sekundę mija odległość dłuższą niż połowa boiska piłkarskiego!).'
+```
+
+## Słownik symboli i przedrostków – poćwicz w parach
+
+```match
+title: Połącz symbol lub przedrostek z jego pochodzeniem i znaczeniem
+pairs:
+  - { left: 'Symbol pracy $W$', right: 'ang. Work – wielkość skalarna w dżulach' }
+  - { left: 'Symbol siły $\vec{F}$', right: 'ang. Force – wielkość wektorowa w niutonach' }
+  - { left: 'Symbol przyspieszenia $\vec{a}$', right: 'ang. Acceleration – wielkość wektorowa w $\text{m/s}^2$' }
+  - { left: 'Symbol okresu $T$', right: 'od ang. Time – czas jednego pełnego cyklu' }
+  - { left: 'Przedrostek mikro ($\mu$)', right: 'mnożnik $10^{-6}$, np. grubość włosa ok. $60\text{ }\mu\text{m}$' }
+  - { left: 'Przedrostek giga ($\text{G}$)', right: 'mnożnik $10^{9}$, czyli miliard razy więcej' }
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: 'Dwa samochody jadą z szybkością $50\text{ km/h}$, ale w przeciwnych zwrotach wzdłuż tej samej prostej drogi. Które zdanie jest prawdziwe?'
+    options:
+      - text: 'Mają różne prędkości (wektory $\vec{v}$), choć takie same szybkości (wartości $v$).'
+        correct: true
+      - text: 'Mają dokładnie takie same prędkości, bo wskazania ich prędkościomierzy są identyczne.'
+        feedback: 'Prędkościomierz pokazuje tylko wartość (szybkość). Prędkość jest wektorem – przeciwny zwrot oznacza inny wektor prędkości.'
+      - text: 'Oba samochody mają prędkość równą zero, bo ich zwroty się znoszą.'
+        feedback: 'Zwroty dwóch różnych ciał nie znoszą ich indywidualnych prędkości – przeciwnie, auta zbliżają się lub oddalają względem siebie z szybkością $100\text{ km/h}$.'
+    explanation: 'Wektor jest określony przez wartość, kierunek i zwrot. Zmiana samego zwrotu oznacza już inny wektor prędkości.'
+  - question: 'Biegacz przebiegł prostą alejką $300\text{ m}$ na wschód, po czym natychmiast zawrócił i przebiegł $100\text{ m}$ na zachód. Ile wynoszą jego droga i wartość przemieszczenia?'
+    options:
+      - text: 'droga $400\text{ m}$, przemieszczenie $200\text{ m}$ na wschód'
+        correct: true
+      - text: 'droga $200\text{ m}$, przemieszczenie $400\text{ m}$ na wschód'
+        feedback: 'Odwrotnie! Droga zawsze rośnie i sumuje wszystkie przebyte odcinki ($300\text{ m} + 100\text{ m}$), a przemieszczenie mierzy tylko końcową odległość od startu.'
+      - text: 'droga $400\text{ m}$, przemieszczenie $400\text{ m}$ na wschód'
+        feedback: 'Przemieszczenie byłoby równe drodze tylko wtedy, gdyby biegacz cały czas biegł w jedną stronę bez zawracania.'
+    explanation: |
+      Droga sumuje długość całej przebytej trasy:
+
+      $$
+      s = 300\text{ m} + 100\text{ m}
+      $$
+
+      $$
+      s = 400\text{ m}
+      $$
+
+      Przemieszczenie zależy wyłącznie od końcowego położenia względem startu (po zawróceniu o $100\text{ m}$):
+
+      $$
+      \lvert \Delta \vec{r} \rvert = 300\text{ m} - 100\text{ m}
+      $$
+
+      $$
+      \lvert \Delta \vec{r} \rvert = 200\text{ m}
+      $$
+
+      Biegacz znajduje się więc $200\text{ m}$ na wschód od startu.
+  - question: 'Procesor w laptopie pracuje z częstotliwością $3{,}2\text{ GHz}$. Ile to megaherców ($\text{MHz}$)?'
+    options:
+      - text: '$3200\text{ MHz}$'
+        correct: true
+      - text: '$320\text{ MHz}$'
+        feedback: 'Między przedrostkami mega ($10^6$) i giga ($10^9$) jest skok o trzy zera ($10^3 = 1000$), a nie o dwa.'
+      - text: '$0{,}0032\text{ MHz}$'
+        feedback: 'Megaherc jest mniejszą jednostką niż gigaherc, więc w megahercach musi wyjść liczba większa, a nie mniejsza.'
+    explanation: |
+      Porównujemy przedrostki giga ($10^9$) i mega ($10^6$). Jeden gigaherc to tysiąc megaherców:
+
+      $$
+      1\text{ GHz} = 10^9\text{ Hz}
+      $$
+
+      $$
+      1\text{ GHz} = 1000 \cdot 10^6\text{ Hz}
+      $$
+
+      $$
+      1\text{ GHz} = 1000\text{ MHz}
+      $$
+
+      Dlatego częstotliwość procesora mnożymy przez $1000$:
+
+      $$
+      3{,}2\text{ GHz} = 3{,}2 \cdot 1000\text{ MHz}
+      $$
+
+      $$
+      3{,}2\text{ GHz} = 3200\text{ MHz}
+      $$
+  - question: 'Rowerzystka na zjeździe osiągnęła szybkość $15\text{ m/s}$. Ile to wynosi w $\text{km/h}$?'
+    options:
+      - text: '$54\text{ km/h}$'
+        correct: true
+      - text: '$4{,}17\text{ km/h}$'
+        feedback: 'Tu nastąpiło dzielenie przez $3{,}6$ zamiast mnożenia. Pamiętaj kotwicę: $10\text{ m/s} = 36\text{ km/h}$, więc $15\text{ m/s}$ musi dać ponad $36\text{ km/h}$!'
+      - text: '$150\text{ km/h}$'
+        feedback: 'Przelicznik z $\text{m/s}$ na $\text{km/h}$ wynosi $3{,}6$, a nie $10$.'
+    explanation: |
+      Aby zamienić $\text{m/s}$ na $\text{km/h}$, mnożymy wartość liczbową przez $3{,}6$:
+
+      $$
+      v = 15 \cdot 3{,}6\,\frac{\text{km}}{\text{h}}
+      $$
+
+      $$
+      v = 54\,\frac{\text{km}}{\text{h}}
+      $$
+
+      Można to też sprawdzić wprost z definicji: w ciągu godziny ($3600\text{ s}$) rowerzystka pokonałaby $15\text{ m/s} \cdot 3600\text{ s} = 54\,000\text{ m}$, czyli dokładnie $54\text{ km}$.
+```
+
+## Podsumowanie
+
+- **Skalar** (*scalar*) to wielkość opisana samą liczbą i jednostką (np. czas $t$, masa $m$, droga $s$, praca $W$), a **wektor** (*vector*) ma dodatkowo **kierunek** i **zwrot** (np. przemieszczenie $\Delta \vec{r}$, prędkość $\vec{v}$, przyspieszenie $\vec{a}$, siła $\vec{F}$).
+- **Droga** (*distance*, $s$) to długość całej przebytej trasy, natomiast **przemieszczenie** (*displacement*, $\Delta \vec{r}$) to wektor prowadzący prosto z punktu startu do punktu końcowego.
+- Symbole fizyczne nie są przypadkowe – wynikają z nazw angielskich i łacińskich (*Work* $\to W$, *Force* $\to F$, *Velocity* $\to v$, *Acceleration* $\to a$, *Power* $\to P$, *Time* $\to t, T$).
+- **Przedrostki SI** pozwalają zapisywać skale od nanometrów ($10^{-9}$) do terabajtów i terametrów ($10^{12}$) bez gubienia się w zerach; pamiętaj o rozróżnianiu wielkości liter ($\text{m} \neq \text{M}$).
+- Przelicznik $3{,}6$ między $\text{km/h}$ i $\text{m/s}$ wynika wprost z ułamka $\frac{1000\text{ m}}{3600\text{ s}} = \frac{1}{3{,}6}\text{ m/s}$ – dlatego liczba przy $\text{km/h}$ jest zawsze $3{,}6$ razy większa niż przy $\text{m/s}$ ($36\text{ km/h} = 10\text{ m/s}$).

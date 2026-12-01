@@ -1,0 +1,458 @@
+{
+  "id": "pp2026-lo-1-chemia-podstawowy",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 1,
+  "subjectId": "chemia",
+  "level": "podstawowy",
+  "variant": null,
+  "title": "Chemia",
+  "subtitle": "Klasa I liceum, zakres podstawowy – atom, wiązania, związki jonowe, metale i ogniwa, podstawa programowa 2026",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podręcznik chemii dla klasy I liceum (4 rozdziały): modele atomu, skład powietrza, konfiguracje powłokowe i wiązania kowalencyjne, chemia atmosfery, związki jonowe, reakcje strąceniowe, obliczenia stechiometryczne i roztwory oraz metale, stopnie utlenienia, reakcje redoks i ogniwa galwaniczne.",
+  "chapters": [
+    {
+      "id": "budowa-atomu-modele",
+      "title": "Budowa atomu: od kulki Daltona do orbitali",
+      "summary": "Jak kolejne doświadczenia zmieniały obraz atomu – od Daltona, Thomsona i Rutherforda przez powłoki Bohra do modelu kwantowo-mechanicznego z orbitalami.",
+      "sections": [
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "ewolucja-modeli-atomu",
+          "title": "Jak zmienia się paradygmat: pięć modeli atomu",
+          "summary": "Metoda naukowa i rewizja teorii w historii atomu: Dalton, Thomson, Rutherford, model powłokowy i współczesny model kwantowo-mechaniczny.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "powietrze-wiazania-i-srodowisko",
+      "title": "Powietrze i jego składniki – od atomu do chemii środowiska",
+      "summary": "Skład powietrza, konfiguracje powłokowe i elektrony walencyjne, wiązanie kowalencyjne, elektroujemność i dipol wody, gazy otrzymywane w pracowni, kwaśne opady oraz pyły zawieszone.",
+      "sections": [
+        "II",
+        "III",
+        "IV",
+        "VI",
+        "VII",
+        "XXII"
+      ],
+      "lessons": [
+        {
+          "id": "sklad-powietrza-i-konfiguracje",
+          "title": "Skład powietrza i powłoki elektronowe jego pierwiastków",
+          "summary": "Składniki główne, śladowe i zanieczyszczenia powietrza, konfiguracje powłokowe H, He, C, N, O, Ne, S, Ar oraz elektrony walencyjne w grupach 1, 2 i 13–17.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.1",
+            "II.3",
+            "XXII.2"
+          ]
+        },
+        {
+          "id": "wiazanie-kowalencyjne-i-wzory-elektronowe",
+          "title": "Wiązanie kowalencyjne, gazy szlachetne i wzory elektronowe",
+          "summary": "Uwspólnianie par elektronowych, niska reaktywność gazów szlachetnych oraz wzory elektronowe H₂, N₂, O₂, H₂O, CO₂ i CH₄ z wolnymi parami.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.1",
+            "III.2"
+          ]
+        },
+        {
+          "id": "elektroujemnosc-polaryzacja-i-dipol",
+          "title": "Elektroujemność, polaryzacja wiązań i woda jako dipol",
+          "summary": "Skala Paulinga, polaryzacja wiązań kowalencyjnych oraz budowa cząsteczki wody jako dipola elektrycznego w porównaniu z liniowym CO₂.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.1",
+            "III.4"
+          ]
+        },
+        {
+          "id": "laboratorium-gazy-powietrza",
+          "title": "Laboratorium: otrzymujemy i porównujemy H₂, O₂ i CO₂",
+          "summary": "Doświadczalne otrzymywanie wodoru, tlenu i dwutlenku węgla, badanie ich palności oraz gęstości względem powietrza.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.2",
+            "VII.9",
+            "VII.11"
+          ]
+        },
+        {
+          "id": "kwasne-opady-i-zakwaszanie-oceanow",
+          "title": "CO₂, SO₂ i tlenki azotu: kwaśne opady i zakwaszanie oceanów",
+          "summary": "Źródła emisji CO₂, SO₂, NO i NO₂, mechanizm kwaśnych opadów i zakwaszania oceanów oraz równania powstawania i pierwszego etapu dysocjacji kwasów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.1",
+            "VII.3",
+            "VII.4",
+            "XXII.2"
+          ]
+        },
+        {
+          "id": "pyly-pm-i-monitoring-powietrza",
+          "title": "Pyły PM10 i PM2,5 oraz projekt monitoringu powietrza i klimatu",
+          "summary": "Zanieczyszczenia pyłowe naturalne i antropogeniczne, znaczenie PM10 i PM2,5 oraz plan badań jakości lokalnego powietrza i historycznych danych CO₂.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XXII.2",
+            "XXII.3"
+          ]
+        },
+        {
+          "id": "powtorka-powietrze-i-wiazania",
+          "title": "Powtórka: powietrze, wiązania kowalencyjne i chemia środowiska",
+          "summary": "Utrwalenie konfiguracji elektronowych, wzorów elektronowych, polarności cząsteczek, gazów oraz chemii atmosfery.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.1",
+            "II.3",
+            "III.1",
+            "III.2",
+            "III.4",
+            "IV.2",
+            "VI.1",
+            "VII.3",
+            "VII.4",
+            "VII.9",
+            "VII.11",
+            "XXII.2",
+            "XXII.3"
+          ]
+        },
+        {
+          "id": "sprawdzian-powietrze-i-wiazania",
+          "title": "Sprawdzian: powietrze i chemia środowiska",
+          "summary": "Zestaw zadań sprawdzających z całego działu o powietrzu, wiązaniach kowalencyjnych i chemii środowiska.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.1",
+            "II.3",
+            "III.1",
+            "III.2",
+            "III.4",
+            "IV.2",
+            "VI.1",
+            "VII.3",
+            "VII.4",
+            "VII.9",
+            "VII.11",
+            "XXII.2",
+            "XXII.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zwiazki-jonowe-i-stechiometria",
+      "title": "Związki jonowe – roztwory, strącanie osadów i stechiometria",
+      "summary": "Wiązanie jonowe i dysocjacja, reakcje strąceniowe z tabelą rozpuszczalności, masa cząsteczkowa i obliczenia stechiometryczne, stężenie procentowe, rozdzielanie mieszanin i wieloetapowa synteza związku jonowego.",
+      "sections": [
+        "I",
+        "III",
+        "V",
+        "VI",
+        "VII"
+      ],
+      "lessons": [
+        {
+          "id": "wiazanie-jonowe-i-dysocjacja-dipolowa",
+          "title": "Wiązanie jonowe i rola wody jako dipola w dysocjacji",
+          "summary": "Oddziaływanie elektrostatyczne między jonami, model dysocjacji z udziałem dipoli wody oraz równania dysocjacji związków jonowych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.1",
+            "III.5",
+            "VI.1"
+          ]
+        },
+        {
+          "id": "tabela-rozpuszczalnosci-i-stracanie",
+          "title": "Reakcje strąceniowe: tabela rozpuszczalności i barwy osadów",
+          "summary": "Przewidywanie wytrącania osadów z tabeli rozpuszczalności i tabeli barw jonów oraz zapis równań strąceniowych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.5"
+          ]
+        },
+        {
+          "id": "laboratorium-stracanie-osadow",
+          "title": "Laboratorium: badamy reakcje strąceniowe w probówkach",
+          "summary": "Doświadczenia strącania charakterystycznych osadów związków jonowych, opis ich barwy i wyglądu oraz analiza równań reakcji.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VI.5",
+            "VII.7"
+          ]
+        },
+        {
+          "id": "masa-atomowa-czasteczkowa-i-stechiometria",
+          "title": "Masa atomowa, masa cząsteczkowa i obliczenia stechiometryczne",
+          "summary": "Obliczanie mas cząsteczkowych z układu okresowego oraz wyznaczanie mas substratów potrzebnych do otrzymania zadanej masy produktu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2",
+            "I.3",
+            "I.5"
+          ]
+        },
+        {
+          "id": "stezenie-procentowe-i-wydajnosc",
+          "title": "Roztwory do syntezy i wydajność reakcji chemicznej",
+          "summary": "Obliczenia do przygotowania roztworów o zadanym stężeniu procentowym oraz wyznaczanie i interpretacja wydajności procesu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.2",
+            "V.3"
+          ]
+        },
+        {
+          "id": "planowanie-syntezy-i-rozdzial-mieszanin",
+          "title": "Planowanie wieloetapowej syntezy i izolacja produktu",
+          "summary": "Analiza etapów procedury laboratoryjnej oraz dobór metody rozdziału mieszaniny poreakcyjnej: dekantacja, sączenie i odparowanie.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.4",
+            "V.5"
+          ]
+        },
+        {
+          "id": "laboratorium-otrzymywanie-zwiazku-jonowego",
+          "title": "Laboratorium: wieloetapowe otrzymywanie związku jonowego i wydajność",
+          "summary": "Przeprowadzenie syntezy związku jonowego (np. CuO lub CaSO₄·2H₂O), izolacja produktu, obliczenie wydajności i opracowanie raportu.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.3",
+            "V.5",
+            "VII.3",
+            "VII.7"
+          ]
+        },
+        {
+          "id": "powtorka-zwiazki-jonowe-i-stechiometria",
+          "title": "Powtórka: związki jonowe, osady, stechiometria i wydajność",
+          "summary": "Utrwalenie dysocjacji dipolowej, tabeli rozpuszczalności, obliczeń masowych, stężeniowych i wydajności syntezy.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2",
+            "I.3",
+            "I.5",
+            "III.1",
+            "III.5",
+            "V.2",
+            "V.3",
+            "V.4",
+            "V.5",
+            "VI.1",
+            "VI.5",
+            "VII.3",
+            "VII.7"
+          ]
+        },
+        {
+          "id": "sprawdzian-zwiazki-jonowe-i-stechiometria",
+          "title": "Sprawdzian: związki jonowe i stechiometria",
+          "summary": "Sprawdzian z działu o wiązaniu jonowym, reakcjach strąceniowych, stechiometrii i wydajności procesu.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.2",
+            "I.3",
+            "I.5",
+            "III.1",
+            "III.5",
+            "V.2",
+            "V.3",
+            "V.4",
+            "V.5",
+            "VI.1",
+            "VI.5",
+            "VII.3",
+            "VII.7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metale-redoks-i-ogniwa",
+      "title": "Budowa metali, reakcje redoks i ogniwa jako źródła prądu",
+      "summary": "Metale, niemetale i metaloidy w układzie okresowym, wiązanie metaliczne, jony proste i stopnie utlenienia, aktywność metali wobec kwasu oraz ogniwo Volty i historia źródeł prądu.",
+      "sections": [
+        "II",
+        "III",
+        "VII",
+        "VIII",
+        "IX",
+        "X"
+      ],
+      "lessons": [
+        {
+          "id": "metale-niemetale-metaloidy-i-trendy",
+          "title": "Metale, niemetale i metaloidy – trendy w układzie okresowym",
+          "summary": "Klasyfikacja pierwiastków oraz tendencje zmian właściwości fizycznych i chemicznych w grupach i okresach układu okresowego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.3",
+            "X.1"
+          ]
+        },
+        {
+          "id": "wiazanie-metaliczne-i-przewodnictwo",
+          "title": "Wiązanie metaliczne i tajemnica przewodnictwa metali",
+          "summary": "Model swobodnych elektronów i kationów metalu jako wyjaśnienie przewodnictwa elektrycznego, cieplnego, połysku i kowalności metali.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.1",
+            "III.5",
+            "X.2"
+          ]
+        },
+        {
+          "id": "jony-proste-i-stopien-utlenienia",
+          "title": "Jony proste, reguła oktetu i stopień utlenienia",
+          "summary": "Tworzenie jonów prostych grup 1, 2, 16 i 17, określanie stopnia utlenienia pierwiastków i jonów oraz pojęcia utleniania, redukcji, utleniacza i reduktora.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.1",
+            "VIII.1",
+            "VIII.3"
+          ]
+        },
+        {
+          "id": "laboratorium-aktywnosc-metali-i-szereg",
+          "title": "Laboratorium: aktywność Cu, Zn i Mg wobec kwasu i szereg elektrochemiczny",
+          "summary": "Badanie reakcji miedzi, cynku i magnezu z kwasem solnym, interpretacja w szeregu elektrochemicznym oraz równania w formie jonowej skróconej.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "VII.9",
+            "VIII.2",
+            "IX.1",
+            "X.4"
+          ]
+        },
+        {
+          "id": "laboratorium-ogniwo-volty",
+          "title": "Laboratorium: budujemy ogniwo Volty – jak chemia daje prąd",
+          "summary": "Konstrukcja i badanie ogniwa Volty, kierunek przepływu elektronów i jonów, równania reakcji elektrodowych oraz równanie sumaryczne.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.1",
+            "IX.2"
+          ]
+        },
+        {
+          "id": "projekt-wystawa-ogniw-historycznych",
+          "title": "Projekt: interaktywny model ogniwa Volty i historia ogniw",
+          "summary": "Przygotowanie modelu wystawowego ogniwa Volty oraz porównanie historycznych i współczesnych ogniw galwanicznych.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.1",
+            "IX.4"
+          ]
+        },
+        {
+          "id": "powtorka-metale-i-ogniwa",
+          "title": "Powtórka: metale, stopnie utlenienia, redoks i ogniwa galwaniczne",
+          "summary": "Utrwalenie trendów okresowych, wiązania metalicznego, stopni utlenienia, szeregu elektrochemicznego i zasady działania ogniwa.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.3",
+            "III.1",
+            "VII.9",
+            "VIII.1",
+            "VIII.2",
+            "VIII.3",
+            "IX.1",
+            "IX.2",
+            "X.1",
+            "X.2",
+            "X.4"
+          ]
+        },
+        {
+          "id": "sprawdzian-metale-i-ogniwa",
+          "title": "Sprawdzian: budowa metali i ogniwa jako źródła prądu",
+          "summary": "Sprawdzian z działu o metalach, reakcjach redoks, szeregu elektrochemicznym i ogniwie Volty.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.3",
+            "III.1",
+            "VII.9",
+            "VIII.1",
+            "VIII.2",
+            "VIII.3",
+            "IX.1",
+            "IX.2",
+            "X.1",
+            "X.2",
+            "X.4"
+          ]
+        }
+      ]
+    }
+  ]
+}

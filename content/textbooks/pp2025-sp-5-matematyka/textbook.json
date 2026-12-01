@@ -1,0 +1,753 @@
+{
+  "id": "pp2025-sp-5-matematyka",
+  "versionId": "pp2025",
+  "school": "sp",
+  "grade": 5,
+  "subjectId": "matematyka",
+  "level": null,
+  "variant": null,
+  "title": "Matematyka",
+  "subtitle": "Klasa V – podzielność, ułamki, figury, pola i bryły, podstawa programowa 2025",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podzielność i liczby pierwsze, działania na ułamkach zwykłych i dziesiętnych, kąty, trójkąty i czworokąty, pola wielokątów, liczby całkowite, pierwsze procenty i równania, prędkość oraz prostopadłościany i ich objętość.",
+  "chapters": [
+    {
+      "id": "podzielnosc-i-liczby-pierwsze",
+      "title": "Podzielność i liczby pierwsze",
+      "summary": "Dzielniki i wielokrotności, szybkie testy podzielności, liczby pierwsze, rozkład na czynniki pierwsze oraz NWD i NWW w praktycznych zagadkach.",
+      "sections": [
+        "kl4-6.II"
+      ],
+      "lessons": [
+        {
+          "id": "dzialania-i-kolejnosc-powtorka",
+          "title": "Powtórka na start: działania, potęgi i kolejność działań",
+          "summary": "Sprytne rachowanie w pamięci, kwadraty i sześciany liczb oraz nawiasy i hierarchia działań.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.II.4",
+            "kl4-6.II.8",
+            "kl4-6.II.9"
+          ]
+        },
+        {
+          "id": "dzielniki-i-wielokrotnosci",
+          "title": "Dzielniki i wielokrotności liczb",
+          "summary": "Jakie liczby dzielą daną liczbę bez reszty, jak znajdować wszystkie dzielniki parami i po co są wielokrotności.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.II.12"
+          ]
+        },
+        {
+          "id": "cechy-podzielnosci",
+          "title": "Cechy podzielności przez 2, 3, 4, 5, 9 i 10",
+          "summary": "Jak bez dzielenia błyskawicznie sprawdzić podzielność – i dlaczego suma cyfr naprawdę działa dla 3 i 9.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.II.6"
+          ]
+        },
+        {
+          "id": "liczby-pierwsze-i-zlozone",
+          "title": "Liczby pierwsze i złożone – cegiełki wszystkich liczb",
+          "summary": "Dlaczego 1 nie jest liczbą pierwszą, jak działa sito Eratostenesa i jak odróżnić liczbę pierwszą od złożonej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.II.7",
+            "kl4-6.II.12"
+          ]
+        },
+        {
+          "id": "rozklad-na-czynniki-pierwsze",
+          "title": "Rozkład liczby na czynniki pierwsze",
+          "summary": "Drzewko rozkładu i pionowa kreska: każdą liczbę złożoną da się rozłożyć na liczby pierwsze w jeden sposób.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.II.14"
+          ]
+        },
+        {
+          "id": "nwd-i-nww",
+          "title": "NWD i NWW – wspólne dzielniki i wspólne wielokrotności",
+          "summary": "Kiedy dwa autobusy znów odjadą razem i jak pociąć sznurki na największe równe kawałki bez odpadów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.II.11"
+          ]
+        },
+        {
+          "id": "powtorka-podzielnosc",
+          "title": "Powtórka i sprawdzian: podzielność i liczby pierwsze",
+          "summary": "Podsumowanie całego rozdziału, fiszki i zadania mieszane przed sprawdzianem.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.II.6",
+            "kl4-6.II.7",
+            "kl4-6.II.11",
+            "kl4-6.II.12",
+            "kl4-6.II.14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ulamki-zwykle-dzialania",
+      "title": "Ułamki zwykłe – wszystkie działania",
+      "summary": "Skracanie, rozszerzanie, wspólny mianownik, dodawanie, odejmowanie, mnożenie, dzielenie oraz potęgi ułamków zwykłych.",
+      "sections": [
+        "kl4-6.IV",
+        "kl4-6.V",
+        "kl4-6.XIV"
+      ],
+      "lessons": [
+        {
+          "id": "skracanie-i-rozszerzanie",
+          "title": "Skracanie i rozszerzanie ułamków zwykłych",
+          "summary": "Ten sam kawałek pizzy pocięty drobniej albo grubiej: ułamki nieskracalne i rola NWD.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.IV.3"
+          ]
+        },
+        {
+          "id": "wspolny-mianownik-i-porownywanie",
+          "title": "Wspólny mianownik i porównywanie ułamków",
+          "summary": "Jak porównać 3/4 i 5/6 bez zgadywania: wspólny mianownik, NWW i sprytne porównywanie z połową.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.IV.4",
+            "kl4-6.IV.12"
+          ]
+        },
+        {
+          "id": "dodawanie-ulamkow-rozne-mianowniki",
+          "title": "Dodawanie i odejmowanie ułamków o różnych mianownikach",
+          "summary": "Dlaczego nie wolno dodawać mianowników, jak dodawać liczby mieszane i jak pożyczać całość przy odejmowaniu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.V.1",
+            "kl4-6.V.3"
+          ]
+        },
+        {
+          "id": "mnozenie-ulamkow",
+          "title": "Mnożenie ułamków zwykłych i liczb mieszanych",
+          "summary": "Ułamek z ułamka na siatce prostokąta, skracanie przed mnożeniem i zamiana liczb mieszanych na niewłaściwe.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.V.1"
+          ]
+        },
+        {
+          "id": "odwrotnosc-i-dzielenie-ulamkow",
+          "title": "Odwrotność i dzielenie ułamków zwykłych",
+          "summary": "Dlaczego dzielenie przez ułamek to mnożenie przez jego odwrotność – obrazowe wyjaśnienie zamiast regułki na pamięć.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.V.1"
+          ]
+        },
+        {
+          "id": "ulamek-liczby-i-potegi-ulamkow",
+          "title": "Ułamek danej liczby i potęgi ułamków",
+          "summary": "Jak policzyć 3/5 ze 120 zł, ile to (2/3)² i dlaczego kwadrat ułamka właściwego jest mniejszy niż sam ułamek.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.V.4",
+            "kl4-6.V.5"
+          ]
+        },
+        {
+          "id": "zadania-z-ulamkami-zwyklymi",
+          "title": "Zadania tekstowe z ułamkami zwykłymi",
+          "summary": "Rysunek paskowy, kolejność działań w ułamkach i rozwiązywanie wieloetapowych zadań z życia.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.V.1",
+            "kl4-6.V.4",
+            "kl4-6.XIV.2",
+            "kl4-6.XIV.4"
+          ]
+        },
+        {
+          "id": "powtorka-ulamki-zwykle-5",
+          "title": "Powtórka i sprawdzian: działania na ułamkach zwykłych",
+          "summary": "Zestaw fiszek, dopasowywań i zadań sprawdzających wszystkie działania na ułamkach zwykłych.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.IV.3",
+            "kl4-6.IV.4",
+            "kl4-6.IV.12",
+            "kl4-6.V.1",
+            "kl4-6.V.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ulamki-dziesietne-dzialania",
+      "title": "Ułamki dziesiętne – mnożenie, dzielenie i zakupy",
+      "summary": "Pełne rachunki na ułamkach dziesiętnych, zamiana ułamków zwykłych na dziesiętne (także okresowe), zaokrąglanie i szacowanie przy codziennych zakupach.",
+      "sections": [
+        "kl4-6.IV",
+        "kl4-6.V",
+        "kl4-6.II"
+      ],
+      "lessons": [
+        {
+          "id": "ulamki-dziesietne-rozszerzenie",
+          "title": "Tysięczne, oś liczbowa i wyrażenia dwumianowane",
+          "summary": "Jak czytać liczby z trzema cyframi po przecinku, porównywać je i zapisywać kilometry, kilogramy i złote z przecinkiem.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.IV.6",
+            "kl4-6.IV.7",
+            "kl4-6.IV.12",
+            "kl4-6.XII.7"
+          ]
+        },
+        {
+          "id": "dodawanie-i-odejmowanie-dziesietnych",
+          "title": "Dodawanie i odejmowanie ułamków dziesiętnych",
+          "summary": "Zasada „przecinek pod przecinkiem”, dopisywanie zer pomocniczych i porównywanie różnicowe.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.V.2",
+            "kl4-6.V.3"
+          ]
+        },
+        {
+          "id": "mnozenie-dziesietnych-przez-10-100",
+          "title": "Mnożenie i dzielenie przez 10, 100 i 1000",
+          "summary": "Dlaczego przesuwanie przecinka w prawo lub w lewo działa – i co robić, gdy brakuje cyfr.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.V.2",
+            "kl4-6.XII.6",
+            "kl4-6.XII.7"
+          ]
+        },
+        {
+          "id": "mnozenie-ulamkow-dziesietnych",
+          "title": "Mnożenie i potęgowanie ułamków dziesiętnych",
+          "summary": "Jak liczyć cyfry po przecinku w iloczynie, szacować rząd wielkości i podnosić ułamki dziesiętne do kwadratu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.V.2",
+            "kl4-6.V.5"
+          ]
+        },
+        {
+          "id": "dzielenie-ulamkow-dziesietnych",
+          "title": "Dzielenie ułamków dziesiętnych",
+          "summary": "Dzielenie przez liczbę naturalną i trik z przesuwaniem przecinka w obu liczbach przy dzieleniu przez ułamek dziesiętny.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.V.2"
+          ]
+        },
+        {
+          "id": "zamiana-ulamkow-i-okresowe",
+          "title": "Zamiana ułamków i rozwinięcia okresowe",
+          "summary": "Które ułamki zwykłe mają skończony zapis dziesiętny, a które ciągną się w nieskończoność jak 1/3 = 0,(3).",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.IV.8",
+            "kl4-6.IV.9",
+            "kl4-6.IV.10"
+          ]
+        },
+        {
+          "id": "zaokraglanie-szacowanie-i-zakupy",
+          "title": "Zaokrąglanie, szacowanie i porównywanie ofert w sklepie",
+          "summary": "Zaokrąglanie do części dziesiątych i setnych, cena za kilogram oraz porównywanie promocji i wymiany walut.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.IV.11",
+            "kl4-6.II.10",
+            "kl4-6.XIV.6"
+          ]
+        },
+        {
+          "id": "powtorka-dziesietne-5",
+          "title": "Powtórka i sprawdzian: ułamki dziesiętne",
+          "summary": "Przegląd wszystkich czterech działań, zamian, zaokrągleń i zadań z rachunkami ze sklepu.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.IV.8",
+            "kl4-6.IV.9",
+            "kl4-6.IV.11",
+            "kl4-6.V.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "katy-trojkaty-czworokaty",
+      "title": "Kąty, trójkąty i czworokąty",
+      "summary": "Kątomierz, kąty przyległe i wierzchołkowe, rodzaje i kąty trójkątów, równoległobok, romb, trapez oraz osie symetrii figur.",
+      "sections": [
+        "kl4-6.VIII",
+        "kl4-6.IX",
+        "kl4-6.XI"
+      ],
+      "lessons": [
+        {
+          "id": "mierzenie-i-rysowanie-katow",
+          "title": "Mierzenie i rysowanie kątów kątomierzem",
+          "summary": "Jak przyłożyć kątomierz, wybrać właściwą skalę i nie pomylić 60° ze 120°.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.VIII.1",
+            "kl4-6.VIII.2",
+            "kl4-6.VIII.3",
+            "kl4-6.VIII.4"
+          ]
+        },
+        {
+          "id": "katy-przylegle-i-wierzcholkowe",
+          "title": "Kąty przyległe, wierzchołkowe, odpowiadające i naprzemianległe",
+          "summary": "Jak z jednego zmierzonego kąta od razu wyliczyć wszystkie pozostałe przy przecinających się prostych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.VIII.6"
+          ]
+        },
+        {
+          "id": "trojkaty-rodzaje-i-nierownosc",
+          "title": "Trójkąty: rodzaje i kiedy da się zbudować trójkąt",
+          "summary": "Podział trójkątów według boków i kątów oraz nierówność trójkąta – dlaczego z patyków 2, 3 i 6 cm nic nie złożysz.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.IX.1",
+            "kl4-6.IX.2"
+          ]
+        },
+        {
+          "id": "suma-katow-w-trojkacie",
+          "title": "Suma kątów w trójkącie i trójkąt równoramienny",
+          "summary": "Dlaczego kąty każdego trójkąta składają się w kąt półpełny 180° i jak obliczać kąty w trójkącie równoramiennym.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.IX.3",
+            "kl4-6.IX.8",
+            "kl4-6.XI.1"
+          ]
+        },
+        {
+          "id": "rownoleglobok-i-romb",
+          "title": "Równoległobok i romb",
+          "summary": "Boki równoległe, przekątne, kąty przy jednym boku i rodzina czworokątów – dlaczego każdy kwadrat jest rombem.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.IX.4",
+            "kl4-6.IX.5",
+            "kl4-6.XI.2"
+          ]
+        },
+        {
+          "id": "trapez-i-suma-katow-czworokata",
+          "title": "Trapez i suma kątów w czworokącie",
+          "summary": "Trapez dowolny, równoramienny i prostokątny oraz dlaczego suma kątów każdego czworokąta to 360°.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.IX.4",
+            "kl4-6.IX.5",
+            "kl4-6.XI.1"
+          ]
+        },
+        {
+          "id": "osie-symetrii-figur",
+          "title": "Figury osiowosymetryczne i osie symetrii",
+          "summary": "Lustrzane odbicie, składanie kartki na pół oraz ile osi symetrii mają prostokąt, romb, kwadrat i koło.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.IX.5"
+          ]
+        },
+        {
+          "id": "powtorka-figury-5",
+          "title": "Powtórka i sprawdzian: kąty, trójkąty i czworokąty",
+          "summary": "Zadania z kątami, rozpoznawanie figur, nierówność trójkąta i symetria w jednym miejscu.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.VIII.2",
+            "kl4-6.VIII.6",
+            "kl4-6.IX.1",
+            "kl4-6.IX.3",
+            "kl4-6.IX.4",
+            "kl4-6.IX.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pola-wielokatow",
+      "title": "Pola wielokątów i jednostki pola",
+      "summary": "Wysokości w figurach, wyprowadzanie pól równoległoboku, rombu, trójkąta i trapezu bez wkuwania na ślepo oraz ary i hektary.",
+      "sections": [
+        "kl4-6.XI",
+        "kl4-6.VII"
+      ],
+      "lessons": [
+        {
+          "id": "wysokosci-w-figurach",
+          "title": "Wysokości w trójkącie, równoległoboku i trapezie",
+          "summary": "Czym naprawdę jest wysokość (zawsze pod kątem prostym!), kiedy spada poza bok i jak ją narysować ekierką.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.VII.5"
+          ]
+        },
+        {
+          "id": "pole-rownolegloboku-i-rombu",
+          "title": "Pole równoległoboku i pole rombu",
+          "summary": "Przecinamy równoległobok i składamy w prostokąt – oraz drugi wzór na pole rombu z przekątnych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.XI.3"
+          ]
+        },
+        {
+          "id": "pole-trojkata",
+          "title": "Pole trójkąta",
+          "summary": "Dlaczego każdy trójkąt to dokładnie połowa równoległoboku – i dlaczego dzielenie przez 2 jest w tym wzorze oczywiste.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.XI.3"
+          ]
+        },
+        {
+          "id": "pole-trapezu",
+          "title": "Pole trapezu",
+          "summary": "Dwa identyczne trapezy złożone razem tworzą równoległobok: stąd prosty wzór na pole trapezu.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.XI.3"
+          ]
+        },
+        {
+          "id": "jednostki-pola-ary-hektary",
+          "title": "Jednostki pola: od mm² do arów, hektarów i km²",
+          "summary": "Dlaczego 1 m² to 10 000 cm², a nie 100 – oraz jak duże są ar i hektar w codziennych przykładach.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.XI.4",
+            "kl4-6.XI.3"
+          ]
+        },
+        {
+          "id": "pola-figur-zlozonych-5",
+          "title": "Pola figur złożonych: dzielenie i dopełnianie",
+          "summary": "Jak policzyć pole działki lub pokoju o nietypowym kształcie, tnąc go na znane wielokąty albo odejmując braki.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.XI.5",
+            "kl4-6.XI.3"
+          ]
+        },
+        {
+          "id": "powtorka-pola-5",
+          "title": "Powtórka i sprawdzian: pola wielokątów",
+          "summary": "Zestawienie wszystkich wzorów na pola z ich obrazowym sensem, przeliczanie jednostek i zadania mieszane.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.VII.5",
+            "kl4-6.XI.3",
+            "kl4-6.XI.4",
+            "kl4-6.XI.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "liczby-calkowite",
+      "title": "Liczby całkowite",
+      "summary": "Liczby poniżej zera w temperaturach, wysokościach i finansach, porównywanie liczb całkowitych, odległość na osi i proste rachunki.",
+      "sections": [
+        "kl4-6.III"
+      ],
+      "lessons": [
+        {
+          "id": "liczby-ujemne-wokol-nas",
+          "title": "Liczby ujemne wokół nas i na osi liczbowej",
+          "summary": "Termometr, piętra podziemne, depresja i liczby przeciwne – rozszerzamy oś liczbową w lewo od zera.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.III.1",
+            "kl4-6.III.2",
+            "kl4-6.XII.5"
+          ]
+        },
+        {
+          "id": "porownywanie-i-odleglosc-na-osi",
+          "title": "Porównywanie liczb całkowitych i odległość na osi",
+          "summary": "Dlaczego −2 jest większe od −10 oraz jak szybko policzyć różnicę temperatur między −7 °C a +5 °C.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.III.2",
+            "kl4-6.III.4"
+          ]
+        },
+        {
+          "id": "dodawanie-i-odejmowanie-calkowitych",
+          "title": "Proste rachunki na liczbach całkowitych",
+          "summary": "Skoki po osi, dług i gotówka oraz dlaczego odjęcie długu (odejmowanie liczby ujemnej) powiększa wynik.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.III.5"
+          ]
+        },
+        {
+          "id": "powtorka-calkowite-5",
+          "title": "Powtórka: liczby całkowite i układ współrzędnych",
+          "summary": "Zadania na osi, rachunki z temperaturą i czasem oraz odczytywanie punktów w układzie współrzędnych.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.III.2",
+            "kl4-6.III.4",
+            "kl4-6.III.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "procenty-algebra-i-predkosc",
+      "title": "Procenty, pierwsze równania i prędkość",
+      "summary": "Intuicja procentów w codziennych sytuacjach, opisywanie zależności literami, proste równania oraz droga, prędkość i czas.",
+      "sections": [
+        "kl4-6.XII",
+        "kl4-6.VI"
+      ],
+      "lessons": [
+        {
+          "id": "co-to-jest-procent",
+          "title": "Co to jest procent? 100%, 50%, 25%, 10% i 1%",
+          "summary": "Procent to po prostu setna część całości: jak zamieniać proste procenty na ułamki w pamięci.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.XII.1"
+          ]
+        },
+        {
+          "id": "procent-danej-liczby",
+          "title": "Obliczanie procentu danej wielkości",
+          "summary": "Rabaty w sklepie, bateria telefonu i skład soku: jak szybko liczyć 10%, 20%, 25% czy 15% z dowolnej kwoty.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.XII.2"
+          ]
+        },
+        {
+          "id": "wyrazenia-algebraiczne-wstep",
+          "title": "Litery zamiast liczb: pierwsze wyrażenia algebraiczne",
+          "summary": "Po co matematycy piszą x zamiast pustego kwadracika, jak czytać wzory i podstawiać liczby.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.VI.1",
+            "kl4-6.VI.2"
+          ]
+        },
+        {
+          "id": "proste-rownania",
+          "title": "Układanie i rozwiązywanie prostych równań",
+          "summary": "Równanie jak waga szalkowa: co zrobisz z jedną stroną, zrób też z drugą – i zawsze sprawdź wynik.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.VI.2",
+            "kl4-6.VI.3"
+          ]
+        },
+        {
+          "id": "predkosc-droga-czas",
+          "title": "Prędkość, droga i czas w codziennych podróżach",
+          "summary": "Co naprawdę znaczy 60 km/h i 10 m/s, jak obliczać drogę, czas i prędkość bez mylenia jednostek.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.XII.9"
+          ]
+        },
+        {
+          "id": "powtorka-procenty-i-rownania",
+          "title": "Powtórka: procenty, równania i prędkość",
+          "summary": "Zadania praktyczne łączące obniżki cen, układanie prostych równań i planowanie podróży.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.XII.1",
+            "kl4-6.XII.2",
+            "kl4-6.XII.9",
+            "kl4-6.VI.2",
+            "kl4-6.VI.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bryly-i-objetosc",
+      "title": "Bryły i objętość",
+      "summary": "Graniastosłupy, ostrosłupy i bryły obrotowe, siatki, pole powierzchni i objętość prostopadłościanu, litry i metry sześcienne oraz powtórka roczna.",
+      "sections": [
+        "kl4-6.X",
+        "kl4-6.XI"
+      ],
+      "lessons": [
+        {
+          "id": "graniastoslupy-i-ostroslupy",
+          "title": "Graniastosłupy, ostrosłupy i bryły obrotowe",
+          "summary": "Podstawy, ściany boczne, wierzchołki, krawędzie i siatki graniastosłupów prostych oraz ostrosłupów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.X.1",
+            "kl4-6.X.2",
+            "kl4-6.X.3",
+            "kl4-6.X.4"
+          ]
+        },
+        {
+          "id": "pole-powierzchni-prostopadloscianu",
+          "title": "Pole powierzchni prostopadłościanu",
+          "summary": "Ile papieru potrzeba na owinięcie prezentu? Rozkładamy prostopadłościan na trzy pary jednakowych ścian.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.XI.6"
+          ]
+        },
+        {
+          "id": "objetosc-prostopadloscianu",
+          "title": "Objętość prostopadłościanu, brył złożonych i litry",
+          "summary": "Ile kostek 1 cm³ zmieści się w pudełku, dlaczego 1 dm³ = 1 litr oraz objętość brył sklejonych z prostopadłościanów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.XI.6",
+            "kl4-6.XI.7"
+          ]
+        },
+        {
+          "id": "wielka-powtorka-klasy-5",
+          "title": "Wielka powtórka i sprawdzian roczny klasy V",
+          "summary": "Przekrojowe zadania ze wszystkich ośmiu rozdziałów – sprawdź, co już masz w małym palcu przed klasą VI.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.II.11",
+            "kl4-6.V.1",
+            "kl4-6.V.2",
+            "kl4-6.IX.3",
+            "kl4-6.XI.3",
+            "kl4-6.XI.6",
+            "kl4-6.XII.2"
+          ]
+        }
+      ]
+    }
+  ]
+}

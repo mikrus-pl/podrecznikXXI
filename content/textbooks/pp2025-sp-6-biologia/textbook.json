@@ -1,0 +1,152 @@
+{
+  "id": "pp2025-sp-6-biologia",
+  "versionId": "pp2025",
+  "school": "sp",
+  "grade": 6,
+  "subjectId": "biologia",
+  "level": null,
+  "variant": null,
+  "title": "Biologia",
+  "subtitle": "Klasa VI – tkanki zwierzęce, bezkręgowce i kręgowce, podstawa programowa 2025",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podręcznik biologii dla klasy VI (2 rozdziały): tkanki zwierzęce na przykładzie organizmu człowieka z laboratorium mikroskopowym oraz rozpoznawanie bezkręgowców, pasożyty wewnętrzne i gromady kręgowców.",
+  "chapters": [
+    {
+      "id": "tkanki-zwierzece",
+      "title": "Tkanki zwierzęce",
+      "summary": "Nabłonek, tkanki mięśniowe, kość, chrząstka i tkanka tłuszczowa, krew, tkanka nerwowa oraz laboratorium rozpoznawania tkanek pod mikroskopem.",
+      "sections": [
+        "II",
+        "III"
+      ],
+      "lessons": [
+        {
+          "id": "tkanka-nablonkowa",
+          "title": "Nabłonek – żywa powłoka ciała",
+          "summary": "Ściśle ułożone komórki nabłonka jednowarstwowego i wielowarstwowego oraz ich funkcje ochronne, transportowe i wydzielnicze.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.1"
+          ]
+        },
+        {
+          "id": "tkanki-miesniowe",
+          "title": "Tkanki mięśniowe – komórki, które się kurczą",
+          "summary": "Jak kurczą się włókna mięśniowe i czym różnią się tkanki: szkieletowa, gładka oraz poprzecznie prążkowana serca.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.1"
+          ]
+        },
+        {
+          "id": "kosc-chrzastka-tluszcz",
+          "title": "Kość, chrząstka i tłuszcz – tkanki łączne",
+          "summary": "Rola substancji międzykomórkowej w tkankach łącznych: twarda kość, sprężysta chrząstka i zapasowa tkanka tłuszczowa.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.1"
+          ]
+        },
+        {
+          "id": "krew",
+          "title": "Krew – tkanka, która płynie",
+          "summary": "Płynna tkanka łączna pod mikroskopem: osocze, erytrocyty, leukocyty, płytki krwi i mechanizm krzepnięcia.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.1",
+            "III.4.3"
+          ]
+        },
+        {
+          "id": "tkanka-nerwowa",
+          "title": "Tkanka nerwowa – przewody sygnałów",
+          "summary": "Budowa neuronu (dendryty, ciało, akson z osłonką mielinową, synapsa), droga impulsu i rola komórek glejowych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.1"
+          ]
+        },
+        {
+          "id": "tkanki-pod-mikroskopem",
+          "title": "Laboratorium: rozpoznaj tkankę pod mikroskopem",
+          "summary": "Klucz detektywistyczny do rozpoznawania siedmiu tkanek człowieka pod mikroskopem i zasady dokumentowania obserwacji.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roznorodnosc-zwierzat",
+      "title": "Bezkręgowce i kręgowce",
+      "summary": "Rozpoznawanie pierścienic, stawonogów i mięczaków, tasiemiec, owsik i glista z profilaktyką oraz pięć gromad kręgowców i stałocieplność.",
+      "sections": [
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "bezkregowce-rozpoznawanie",
+          "title": "Bezkręgowce wokół nas: pierścienice, stawonogi i mięczaki",
+          "summary": "Cechy morfologiczne i rozpoznawanie pierścienic, skorupiaków, owadów, pajęczaków, ślimaków i małży.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.4.b",
+            "II.6.5.b",
+            "II.6.6.b",
+            "II.6.7"
+          ]
+        },
+        {
+          "id": "pasozyty-wewnetrzne-i-profilaktyka",
+          "title": "Pasożyty bez tajemnic: tasiemiec, owsik i glista ludzka",
+          "summary": "Przystosowania tasiemca nieuzbrojonego, owsika i glisty ludzkiej do pasożytnictwa oraz skuteczna profilaktyka zakażeń.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.2.c",
+            "II.6.2.d",
+            "II.6.3.c"
+          ]
+        },
+        {
+          "id": "kregowce-zmienno-i-stalocieplne",
+          "title": "Kręgowce: ryby, płazy, gady, ptaki i ssaki",
+          "summary": "Rozpoznawanie pięciu gromad kręgowców na podstawie budowy ciała oraz podział na zmiennocieplne i stałocieplne.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.13.a",
+            "II.6.13.b",
+            "II.6.8.b",
+            "II.6.9.b",
+            "II.6.10.b",
+            "II.6.11.c",
+            "II.6.12.c"
+          ]
+        }
+      ]
+    }
+  ]
+}

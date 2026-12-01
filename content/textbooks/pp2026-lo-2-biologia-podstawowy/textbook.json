@@ -1,0 +1,257 @@
+{
+  "id": "pp2026-lo-2-biologia-podstawowy",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 2,
+  "subjectId": "biologia",
+  "level": "podstawowy",
+  "variant": null,
+  "title": "Biologia",
+  "subtitle": "Klasa II liceum, zakres podstawowy – dobór naturalny, komórka, energia i metabolizm człowieka, podstawa programowa 2026",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podręcznik biologii dla klasy II liceum w zakresie podstawowym (4 rozdziały): modelowanie doboru naturalnego i kierunki ewolucji, budowa komórki, błona i osmoza, ATP i oddychanie komórkowe, odżywianie, wątroba i odporność nieswoista oraz spacer badawczy i powtórka.",
+  "chapters": [
+    {
+      "id": "ewolucja-w-dzialaniu",
+      "title": "Ewolucja w działaniu",
+      "summary": "Modelowanie doboru kierunkowego, stabilizującego i różnicującego oraz konwergencja i dywergencja.",
+      "sections": [
+        "IX"
+      ],
+      "lessons": [
+        {
+          "id": "modelowanie-doboru-naturalnego",
+          "title": "Modelowanie doboru naturalnego: jak zmienia się rozkład cechy w populacji?",
+          "summary": "Symulacja doboru kierunkowego, stabilizującego i rozrywającego na wykresach rozkładu cech oraz formułowanie wniosków ewolucyjnych.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.4"
+          ]
+        },
+        {
+          "id": "ewolucja-zbiezna-rozbiezna-i-rownolegla",
+          "title": "Ewolucja zbieżna, rozbieżna i równoległa: dlaczego skrzydło nietoperza i ptaka to co innego niż skrzydło motyla?",
+          "summary": "Rozróżnienie struktur homologicznych i analogicznych oraz mechanizmy konwergencji, dywergencji i ewolucji równoległej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "komorka-fabryka-zycia",
+      "title": "Komórka – fabryka materii i energii",
+      "summary": "Rozpoznawanie komórek i ich elementów pod mikroskopem, błona biologiczna i transport, laboratorium osmozy, plastydy oraz retikulum endoplazmatyczne i aparat Golgiego.",
+      "sections": [
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "cztery-typy-komorek-pod-mikroskopem",
+          "title": "Komórka bakteryjna, roślinna, grzybowa i zwierzęca: jak je odróżnić pod mikroskopem?",
+          "summary": "Porównanie budowy i funkcjonowania czterech planów komórkowych oraz rozpoznawanie ich cech diagnostycznych na obrazach mikroskopowych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.1"
+          ]
+        },
+        {
+          "id": "blona-biologiczna-bariera-dynamiczna",
+          "title": "Błona biologiczna: dlaczego nie jest sztywnym murem, lecz płynną mozaiką z bramkami?",
+          "summary": "Dwulipidowa warstwa fosfolipidów, cholesterol, białka kanałowe i nośnikowe oraz selektywna przepuszczalność w zmieniającym się środowisku.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.2",
+            "II.3"
+          ]
+        },
+        {
+          "id": "plazmoliza-deplazmoliza-i-osmoza-w-zywnosci",
+          "title": "Laboratorium osmozy: plazmoliza, deplazmoliza i dlaczego sól oraz cukier konserwują jedzenie?",
+          "summary": "Planowanie i interpretacja obserwacji mikroskopowych plazmolizy i deplazmolizy w komórkach roślinnych oraz wykorzystanie osmozy w przetwórstwie żywności.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.4"
+          ]
+        },
+        {
+          "id": "plastydy-i-wplyw-swiatla",
+          "title": "Plastydy i światło: dlaczego bulwa ziemniaka zielenieje, pomidor czerwienieje, a siewka w ciemności blednie?",
+          "summary": "Klasyfikacja plastydów (chloroplasty, chromoplasty, leukoplasty, etioplasty) oraz doświadczalne badanie ich przekształceń pod wpływem światła.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.1"
+          ]
+        },
+        {
+          "id": "retikulum-aparat-golgiego-i-ruch-cytoplazmy",
+          "title": "Linia produkcyjna komórki: retikulum endoplazmatyczne, aparat Golgiego, cytozol i ruch cytoplazmy",
+          "summary": "Współpraca siateczki szorstkiej, gładkiej i aparatu Golgiego w modyfikacji i pakowaniu białek oraz obserwacja ruchu cytoplazmy jako dowodu życia komórki.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.1",
+            "II.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mikrobiota-i-metabolizm",
+      "title": "Mikrobiota, stan zapalny i metabolizm człowieka",
+      "summary": "Mikrobiom jelitowy, stan zapalny jako odporność nieswoista, składniki pokarmowe i paliwa organizmu, ATP, oddychanie tlenowe i fermentacja mleczanowa, rola wątroby oraz tętno, oddech i ciśnienie krwi.",
+      "sections": [
+        "III",
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "mikrobiota-jelitowa-prebiotyki-i-probiotyki",
+          "title": "Mikrobiota jelitowa: jak biliony bakterii wspierają odporność i jak mądrze stosować prebiotyki oraz probiotyki?",
+          "summary": "Funkcje ochronne, metaboliczne i immunologiczne mikrobioty jelitowej oraz zasady rozsądnego przyjmowania probiotyków i prebiotyków.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.2.5"
+          ]
+        },
+        {
+          "id": "stan-zapalny-mechanizm-i-objawy",
+          "title": "Stan zapalny: dlaczego zranione miejsce puchnie, czerwienieje, boli i jest gorące?",
+          "summary": "Komórkowy i naczyniowy mechanizm odpowiedzi zapalnej, pięć klasycznych objawów stanu zapalnego oraz różnica między zapaleniem ostrym a przewlekłym.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.3.1",
+            "V.3.3"
+          ]
+        },
+        {
+          "id": "materia-energia-i-dobor-paliw-organizmu",
+          "title": "Paliwa organizmu człowieka: jak ciało wybiera między glukozą, glikogenem, tłuszczem a białkiem?",
+          "summary": "Pozyskiwanie materii i energii, funkcje składników pokarmowych i tlenu oraz zmiana priorytetów paliwowych w spoczynku, sprincie, biegu długim i głodówce.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.2.1",
+            "III.3.1",
+            "III.3.4",
+            "V.6.3"
+          ]
+        },
+        {
+          "id": "atp-oddychanie-tlenowe-i-fermentacja",
+          "title": "ATP – uniwersalna waluta energetyczna komórki: oddychanie tlenowe kontra fermentacja mleczanowa",
+          "summary": "Cykl ATP ↔ ADP jako naładowana sprężyna chemiczna oraz porównanie substratów, produktów i wydajności energetycznej oddychania tlenowego i fermentacji mleczanowej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.1.2",
+            "III.3.1",
+            "III.3.2",
+            "III.3.3"
+          ]
+        },
+        {
+          "id": "watroba-centrum-metabolizmu-i-profilaktyka",
+          "title": "Wątroba – główne laboratorium organizmu: dieta, używki oraz profilaktyka stłuszczenia i WZW",
+          "summary": "Rola wątroby w regulacji glikemii, detoksykacji i produkcji żółci, skutki nadmiaru fruktozy i alkoholu oraz profilaktyka stłuszczenia wątroby i WZW.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.2.7",
+            "V.2.3",
+            "V.6.3"
+          ]
+        },
+        {
+          "id": "tetno-oddech-i-cisnienie-krwi",
+          "title": "Tętno, oddech i ciśnienie krwi: jak czytać sygnały zapotrzebowania energetycznego organizmu?",
+          "summary": "Interpretacja spoczynkowych i wysiłkowych wartości tętna, częstości oddechów i ciśnienia tętniczego u dorosłych w powiązaniu z metabolizmem komórek.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.1.4",
+            "V.1.5",
+            "V.4.10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "badania-terenowe-i-powtorka-bio-lo2",
+      "title": "Spacer badawczy i powtórka",
+      "summary": "Obserwacje terenowe wpływu człowieka na środowisko w okolicy szkoły oraz powtórka klasy II.",
+      "sections": [
+        "X",
+        "XI",
+        "IX",
+        "II",
+        "III",
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "spacer-badawczy-antropopresja-i-przystosowania",
+          "title": "Spacer badawczy: przystosowania organizmów i ślady antropopresji w Twojej okolicy",
+          "summary": "Przewodnik po inwentaryzacji przyrodniczej w najbliższym otoczeniu szkoły, rozpoznawaniu przystosowań i planowaniu działań ograniczających antropopresję.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XI.3",
+            "X.1"
+          ]
+        },
+        {
+          "id": "powtorka-komorka-i-metabolizm",
+          "title": "Powtórka i sprawdzian: ewolucja, budowa komórki, mikrobiota i metabolizm człowieka",
+          "summary": "Przekrojowe podsumowanie biologii klasy II oraz zestaw zadań łączących strukturę komórkową z fizjologią człowieka.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IX.4",
+            "IX.8",
+            "II.2",
+            "II.3",
+            "II.4",
+            "III.1.2",
+            "III.3.1",
+            "III.3.2",
+            "III.3.3",
+            "III.3.4",
+            "V.2.5",
+            "V.2.7",
+            "V.3.1"
+          ]
+        }
+      ]
+    }
+  ]
+}

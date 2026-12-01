@@ -1,0 +1,153 @@
+{
+  "id": "pp2026-lo-2-chemia-podstawowy",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 2,
+  "subjectId": "chemia",
+  "level": "podstawowy",
+  "variant": null,
+  "title": "Chemia",
+  "subtitle": "Klasa II liceum, zakres podstawowy – wstęp do chemii organicznej, podstawa programowa 2026",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-12-01",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podręcznik chemii dla klasy II liceum (2 rozdziały): wzory związków organicznych, grupy funkcyjne i klasy związków, nazewnictwo systematyczne, izomeria konstytucyjna oraz polarność, wiązania wodorowe i rozpuszczalność związków organicznych.",
+  "chapters": [
+    {
+      "id": "architektura-czasteczek-wegla",
+      "title": "Architektura cząsteczek węgla",
+      "summary": "Wzory sumaryczne, strukturalne, półstrukturalne i szkieletowe, grupy funkcyjne i klasy związków organicznych, nazewnictwo systematyczne oraz izomeria konstytucyjna.",
+      "sections": [
+        "XII",
+        "XIII"
+      ],
+      "lessons": [
+        {
+          "id": "teoria-strukturalna-i-wzory-organiczne",
+          "title": "Dlaczego węgiel buduje miliony związków? Teoria strukturalna i cztery rodzaje wzorów",
+          "summary": "Czterowartościowość węgla, łańcuchy i pierścienie oraz sprawne przechodzenie między wzorem sumarycznym, strukturalnym, półstrukturalnym i szkieletowym.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XII.1"
+          ]
+        },
+        {
+          "id": "grupy-funkcyjne-i-klasy-zwiazkow",
+          "title": "Grupy funkcyjne i klasy związków: jak rozpoznać charakter cząsteczki na pierwszy rzut oka?",
+          "summary": "Wiązania wielokrotne, pierścień benzenowy, podstawniki halogenowe oraz grupy hydroksylowa, karboksylowa i estrowa jako znaki rozpoznawcze klas związków.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XII.1",
+            "XIII.6"
+          ]
+        },
+        {
+          "id": "nazewnictwo-systematyczne-i-zwyczajowe",
+          "title": "Język chemii organicznej: nazwy systematyczne IUPAC i 11 nazw zwyczajowych, które trzeba znać",
+          "summary": "Systematyczne nazywanie łańcuchów do 8 atomów węgla z podstawnikami i grupami funkcyjnymi oraz 11 kluczowych nazw zwyczajowych z życia codziennego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XII.1"
+          ]
+        },
+        {
+          "id": "izomeria-konstytucyjna",
+          "title": "Te same atomy, zupełnie inne substancje: izomery konstytucyjne",
+          "summary": "Dlaczego ten sam wzór sumaryczny może opisywać dwie zupełnie różne cząsteczki o innych temperaturach wrzenia i właściwościach – izomeria szkieletowa, położenia i grup funkcyjnych.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XII.2",
+            "XII.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polarnosc-i-rozpuszczalnosc",
+      "title": "Polarność, rozpuszczalność i cząsteczki z natury",
+      "summary": "Fragmenty polarne i niepolarne cząsteczek, wiązania wodorowe i siły van der Waalsa, laboratorium rozpuszczalności, rozpoznawanie grup funkcyjnych w lekach i związkach naturalnych oraz powtórka działu.",
+      "sections": [
+        "III",
+        "XII",
+        "XXI"
+      ],
+      "lessons": [
+        {
+          "id": "fragmenty-polarne-i-niepolarne",
+          "title": "Dwie twarze cząsteczki: fragmenty polarne (–OH, –COOH) i niepolarne łańcuchy węglowodorowe",
+          "summary": "Jak rozkład ładunku w grupach –OH i –COOH oraz w łańcuchach C–H decyduje o oddziaływaniach z wodą i tłuszczami.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.4",
+            "XII.4"
+          ]
+        },
+        {
+          "id": "laboratorium-rozpuszczalnosci-organicznej",
+          "title": "Podobne rozpuszcza podobne: laboratorium rozpuszczalności w wodzie i benzynie ekstrakcyjnej",
+          "summary": "Stawianie hipotez i doświadczalne badanie rozpuszczalności glukozy, sacharozy, kwasu cytrynowego, heksanu, ksylenu i mentolu w wodzie i rozpuszczalniku niepolarnym.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.4",
+            "XII.4"
+          ]
+        },
+        {
+          "id": "wiazania-wodorowe-i-wlasciwosci-fizyczne",
+          "title": "Skąd się biorą temperatury wrzenia, zapach i lepkość związków organicznych?",
+          "summary": "Jak wiązania wodorowe i siły międzycząsteczkowe tłumaczą różnice między gazowym etanem, ciekłym etanolem a lepkim glicerolem.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.4",
+            "XII.4"
+          ]
+        },
+        {
+          "id": "rozpoznawanie-grup-w-lekach-i-naturze",
+          "title": "Detektyw cząsteczek: rozpoznawanie pierścieni, wiązań i grup funkcyjnych w lekach oraz naturze",
+          "summary": "Czytanie wzorów szkieletowych aspiryny, ibuprofenu, witaminy C, mentolu i kofeiny bez strachu przed dużymi cząsteczkami.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "XII.1",
+            "XII.4",
+            "XXI.2"
+          ]
+        },
+        {
+          "id": "powtorka-wstep-do-chemii-organicznej",
+          "title": "Powtórka i sprawdzian: wzory, izomery, nazewnictwo i rozpuszczalność związków organicznych",
+          "summary": "Syntetyczne podsumowanie architektury cząsteczek organicznych oraz zestaw zadań sprawdzających przed klasą III.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.4",
+            "XII.1",
+            "XII.2",
+            "XII.3",
+            "XII.4"
+          ]
+        }
+      ]
+    }
+  ]
+}
