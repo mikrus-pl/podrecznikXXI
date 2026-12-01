@@ -1,0 +1,19 @@
+/* żeton zatrzymuje się w każdym węźle (ease-in-out między klatkami); powrót na start – przez wygaszenie, nie skok */
+.si-informatyka-zeton {
+  animation: si-informatyka-zeton 9s ease-in-out infinite;
+}
+@keyframes si-informatyka-zeton {
+  0%, 6% { transform: translate(0, 0); opacity: 1; }
+  14% { transform: translate(0, 14px); opacity: 1; }
+  20% { transform: translate(-12px, 14px); opacity: 1; }
+  27%, 37% { transform: translate(-12px, 28px); opacity: 1; }
+  41% { transform: translate(-12px, 28px); opacity: 0; }
+  42% { transform: translate(0, 0); opacity: 0; }
+  46%, 52% { transform: translate(0, 0); opacity: 1; }
+  60% { transform: translate(0, 14px); opacity: 1; }
+  66% { transform: translate(12px, 14px); opacity: 1; }
+  73%, 83% { transform: translate(12px, 28px); opacity: 1; }
+  87% { transform: translate(12px, 28px); opacity: 0; }
+  88% { transform: translate(0, 0); opacity: 0; }
+  92%, 100% { transform: translate(0, 0); opacity: 1; }
+}

@@ -12,6 +12,7 @@ import {
   type TextbookLesson,
 } from "@podrecznik/shared";
 import { AppFrame, BookCard } from "../components/shell/AppFrame";
+import { SubjectIcon } from "../components/subject-icons/SubjectIcon";
 import { KnowledgeMap } from "../components/KnowledgeMap";
 import { ProgressRing } from "../components/ProgressRing";
 import { ApiError, useProjectMap, useToc } from "../lib/api";
@@ -214,6 +215,8 @@ export function TocPage() {
   const doneLessons = lessons.filter((l) => isDone(tb.id, l.id)).length;
   const withContent = lessons.filter((l) => l.hasContent).length;
   const coverage = data.requirements.total ? data.requirements.covered / data.requirements.total : 0;
+  // gotowość materiału dla ucznia: ta sama liczba co pokrycie podstawy; zero przy istniejących lekcjach znaczy „nie wiadomo”
+  const readyPct = data.requirements.covered > 0 ? Math.min(100, Math.round(coverage * 100)) : null;
   const learnBack = `/nauka?${new URLSearchParams({
     v: tb.versionId,
     s: tb.school,
@@ -245,7 +248,7 @@ export function TocPage() {
 
   const side = (
     <>
-      <BookCard symbol={subject?.symbol ?? "?"} name={subject?.name ?? tb.title} sub={sub} done={doneLessons} total={totalLessons} to="" current />
+      <BookCard subjectId={tb.subjectId} name={subject?.name ?? tb.title} sub={sub} done={doneLessons} total={totalLessons} to="" current />
       <div className="side-section">
         <p className="side-kicker">Rozdziały</p>
         <ol className="path">
@@ -279,6 +282,7 @@ export function TocPage() {
 
       <header className="toc-hero">
         <div className="toc-hero-main">
+          <SubjectIcon subjectId={tb.subjectId} size={84} className="toc-icon" />
           <p className="toc-over">
             {sub} · {school === "sp" ? "szkoła podstawowa" : "liceum ogólnokształcące"}
           </p>
@@ -300,7 +304,7 @@ export function TocPage() {
                 )}
               </div>
               <span className="toc-levels-note">
-                {level === "rozszerzony" ? "Tematy ponad zakres podstawowy – ucz się ich razem z podstawą." : "To, co obowiązuje wszystkich."}
+                {level === "rozszerzony" ? "Tematy ponad podstawę – ucz się ich razem z nią." : "Obowiązuje wszystkich."}
               </span>
             </div>
           )}
@@ -331,6 +335,11 @@ export function TocPage() {
               <span className="muted">
                 {doneLessons} z {totalLessons} {plural(totalLessons, "tematu", "tematów", "tematów")}
               </span>
+              {readyPct !== null && readyPct < 100 && (
+                <span className="toc-ready" title="Tyle wymagań podstawy programowej dla tej klasy obejmują gotowe lekcje. Reszta jest w przygotowaniu.">
+                  materiał klasy gotowy w {readyPct}%
+                </span>
+              )}
             </span>
           </div>
         </div>

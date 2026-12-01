@@ -1,0 +1,43 @@
+/* górny piasek kurczy się ku przewężeniu, dolny rośnie od dna; potem cała klepsydra obraca się o 180° */
+.si-historia-gora {
+  transform-origin: 24px 24px;
+  animation: si-historia-gora 8s infinite;
+}
+@keyframes si-historia-gora {
+  0%, 6% { transform: scale(1); animation-timing-function: linear; }
+  62%, 100% { transform: scale(0); }
+}
+.si-historia-dol {
+  transform-origin: 24px 38px;
+  transform: scale(0);
+  animation: si-historia-dol 8s infinite;
+}
+@keyframes si-historia-dol {
+  0%, 6% { transform: scale(0); animation-timing-function: linear; }
+  62%, 100% { transform: scale(1); }
+}
+.si-historia-klepsydra {
+  transform-origin: 24px 24px;
+  animation: si-historia-klepsydra 8s ease-in-out infinite;
+}
+@keyframes si-historia-klepsydra {
+  0%, 70% { transform: rotate(0deg); }
+  90%, 100% { transform: rotate(180deg); }
+}
+/* strużka: ziarna spadają (przesunięcie kreskowania), znika na czas obrotu */
+.si-historia-struga {
+  animation: si-historia-struga 8s ease-in-out infinite;
+}
+@keyframes si-historia-struga {
+  0%, 60% { opacity: 1; }
+  64%, 93% { opacity: 0; }
+  97%, 100% { opacity: 1; }
+}
+.si-historia-ziarna {
+  stroke-dasharray: 1.5 2.5;
+  animation: si-historia-ziarna 0.5s linear infinite;
+}
+@keyframes si-historia-ziarna {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -4; }
+}

@@ -1,0 +1,42 @@
+/* słupki chowają się do podstawy, rosną po kolei, potem rysuje się strzałka trendu; chwila spoczynku */
+.si-biznes-i-zarzadzanie-slupek {
+  transform-origin: 24px 41px;
+  animation: 7s ease-in-out infinite;
+}
+.si-biznes-i-zarzadzanie-s1 { animation-name: si-biznes-i-zarzadzanie-s1; }
+.si-biznes-i-zarzadzanie-s2 { animation-name: si-biznes-i-zarzadzanie-s2; }
+.si-biznes-i-zarzadzanie-s3 { animation-name: si-biznes-i-zarzadzanie-s3; }
+@keyframes si-biznes-i-zarzadzanie-s1 {
+  0%, 8% { transform: scaleY(1); }
+  16%, 20% { transform: scaleY(0.2); }
+  32%, 100% { transform: scaleY(1); }
+}
+@keyframes si-biznes-i-zarzadzanie-s2 {
+  0%, 8% { transform: scaleY(1); }
+  16%, 28% { transform: scaleY(0.2); }
+  40%, 100% { transform: scaleY(1); }
+}
+@keyframes si-biznes-i-zarzadzanie-s3 {
+  0%, 8% { transform: scaleY(1); }
+  16%, 36% { transform: scaleY(0.2); }
+  48%, 100% { transform: scaleY(1); }
+}
+.si-biznes-i-zarzadzanie-trend {
+  stroke-dasharray: 1 1;
+  animation: si-biznes-i-zarzadzanie-trend 7s ease-in-out infinite;
+}
+@keyframes si-biznes-i-zarzadzanie-trend {
+  0%, 8% { stroke-dashoffset: 0; opacity: 1; }
+  14% { stroke-dashoffset: 0; opacity: 0; }
+  15%, 47% { stroke-dashoffset: 1; opacity: 0; }
+  48% { stroke-dashoffset: 1; opacity: 1; }
+  66%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+.si-biznes-i-zarzadzanie-grot {
+  animation: si-biznes-i-zarzadzanie-grot 7s ease-in-out infinite;
+}
+@keyframes si-biznes-i-zarzadzanie-grot {
+  0%, 8% { opacity: 1; }
+  14%, 64% { opacity: 0; }
+  70%, 100% { opacity: 1; }
+}

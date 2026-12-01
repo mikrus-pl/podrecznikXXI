@@ -1,0 +1,12 @@
+/* obrót wokół środka chmury punktów (25,4; 24): wychylenie, przechył w drugą stronę, mały powrót i spoczynek */
+.si-analiza-prosta {
+  transform-origin: 25.4px 24px;
+  animation: si-analiza-prosta 8s ease-in-out infinite;
+}
+@keyframes si-analiza-prosta {
+  0%, 10% { transform: rotate(0deg); }
+  26% { transform: rotate(14deg); }
+  46% { transform: rotate(-11deg); }
+  60% { transform: rotate(4deg); }
+  70%, 100% { transform: rotate(0deg); }
+}

@@ -1,0 +1,59 @@
+/* Strona robocza: przegląd ikon przedmiotów w kilku wielkościach. */
+.icons-page {
+  width: min(1180px, 100% - 2 * clamp(10px, 3vw, 40px));
+  margin-inline: auto;
+  padding: clamp(18px, 3.2vw, 40px) 0 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.icons-page h1 {
+  font-size: clamp(28px, 3.4vw, 40px);
+  letter-spacing: -0.02em;
+}
+.icons-page header p {
+  margin-top: 6px;
+  color: var(--muted);
+}
+.icons-page header a {
+  color: var(--el);
+  font-weight: 600;
+}
+.icons-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+}
+.icons-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 18px;
+  border-radius: 22px;
+  border: 1px solid transparent;
+  background: var(--sheet-fill) padding-box, var(--sheet-rim) border-box;
+  box-shadow: var(--sheet-shadow);
+}
+.icons-card[data-missing] {
+  opacity: 0.5;
+}
+.icons-sizes {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 6px 0 8px;
+}
+.icons-card strong {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.icons-card small {
+  font-size: 12px;
+  color: var(--dim);
+}

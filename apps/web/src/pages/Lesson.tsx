@@ -162,7 +162,7 @@ export function LessonPage() {
 
   const book = (
     <BookCard
-      symbol={subject?.symbol ?? "?"}
+      subjectId={parts?.subjectId ?? ""}
       name={subject?.name ?? "Podręcznik"}
       sub={parts ? [gradeLabel(parts.school as SchoolId, Number(parts.grade)), levelLabel(parts.level as Level | null)].filter(Boolean).join(" · ") : ""}
       done={textbookId ? countDone(textbookId) : 0}

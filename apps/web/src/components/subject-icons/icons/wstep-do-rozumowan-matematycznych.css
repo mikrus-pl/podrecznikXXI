@@ -1,0 +1,17 @@
+/* stan bazowy: wypełniona tylko część wspólna; potem kolejno: zbiór A → część wspólna → zbiór B → część wspólna */
+.si-venn-a,
+.si-venn-b {
+  opacity: 0;
+}
+.si-venn-a { animation: si-venn-a 9s ease-in-out infinite; }
+.si-venn-b { animation: si-venn-b 9s ease-in-out infinite; }
+@keyframes si-venn-a {
+  0%, 10% { opacity: 0; }
+  18%, 34% { opacity: 1; }
+  42%, 100% { opacity: 0; }
+}
+@keyframes si-venn-b {
+  0%, 52% { opacity: 0; }
+  60%, 76% { opacity: 1; }
+  84%, 100% { opacity: 0; }
+}

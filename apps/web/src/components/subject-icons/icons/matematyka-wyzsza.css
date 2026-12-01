@@ -1,0 +1,15 @@
+/* prostokąty kolejno chowają się do osi x i kolejno z niej wyrastają (scaleY wokół y = 40).
+   Dodatnie opóźnienia: przed startem widać stan bazowy. */
+.si-mw-slupek {
+  transform-origin: 24px 40px;
+  animation: si-mw-slupek 8s ease-in-out infinite;
+}
+.si-mw-2 { animation-delay: 0.35s; }
+.si-mw-3 { animation-delay: 0.7s; }
+.si-mw-4 { animation-delay: 1.05s; }
+.si-mw-5 { animation-delay: 1.4s; }
+@keyframes si-mw-slupek {
+  0%, 12% { transform: scaleY(1); }
+  20%, 30% { transform: scaleY(0.001); }
+  42%, 100% { transform: scaleY(1); }
+}

@@ -1,0 +1,10 @@
+/* kawałek odsuwa się wzdłuż swojej osi (30° nad poziomem), chwilę czeka i wraca na miejsce */
+.si-matematyka-kawalek {
+  stroke: currentColor;
+  animation: si-matematyka-kawalek 7s ease-in-out infinite;
+}
+@keyframes si-matematyka-kawalek {
+  0%, 18% { transform: translate(0, 0); }
+  36%, 64% { transform: translate(4.8px, -2.8px); }
+  82%, 100% { transform: translate(0, 0); }
+}

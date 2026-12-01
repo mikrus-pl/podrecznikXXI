@@ -1,0 +1,56 @@
+/* Ikony przedmiotów: wspólna paleta i sterowanie ruchem. Rysunki i ich animacje są w icons/<id>.tsx + .css. */
+
+.si {
+  flex: none;
+  display: block;
+  overflow: visible;
+  /* jeden kolor – akcent przedmiotu; odcienie niżej to ten sam kolor o różnej sile */
+  color: var(--si-ink, var(--el));
+}
+/* Motyw jasny: kreska ikony ma być żywa, nie zgaszona jak tekst w kolorze przedmiotu – zostawiamy barwę i nasycenie,
+   a tylko przyciemniamy do czytelnej jasności. Starsze przeglądarki dostają mieszankę z granatem. */
+html[data-shell="app"][data-theme="light"] .si {
+  color: var(--si-ink, color-mix(in oklab, var(--subject, #c6ff3d) 60%, #1d2032));
+}
+@supports (color: oklch(from red l c h)) {
+  html[data-shell="app"][data-theme="light"] .si {
+    color: var(--si-ink, oklch(from var(--subject, #c6ff3d) min(l, 0.62) c h));
+  }
+}
+/* delikatna plama koloru (wypełnienie bez obrysu) */
+.si .si-soft {
+  fill: color-mix(in srgb, currentColor 20%, transparent);
+  stroke: none;
+}
+/* pełne wypełnienie kolorem przedmiotu */
+.si .si-fill {
+  fill: currentColor;
+  stroke: none;
+}
+/* linie drugiego planu */
+.si .si-dim {
+  stroke-opacity: 0.42;
+}
+.si .si-fill.si-dim {
+  fill-opacity: 0.42;
+}
+/* szczegół narysowany na pełnym wypełnieniu */
+.si .si-on {
+  stroke: var(--on-accent, #10150a);
+}
+.si .si-thin {
+  stroke-width: 1.5;
+}
+
+/* ruch: element nadrzędny może go wstrzymać przez --si-play: paused */
+.si * {
+  animation-play-state: var(--si-play, running);
+}
+.si[data-motion="still"] * {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .si * {
+    animation: none !important;
+  }
+}

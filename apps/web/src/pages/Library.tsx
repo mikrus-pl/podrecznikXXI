@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Link, useParams } from "react-router";
 import { gradeLabel, plural, toRoman, type Level, type SchoolId, type Subject } from "@podrecznik/shared";
 import { AppFrame } from "../components/shell/AppFrame";
-import { useCatalog, useProjectMap } from "../lib/api";
+import { SubjectIcon } from "../components/subject-icons/SubjectIcon";
+import { useCatalog, useProjectMap, useToc } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
 import { LEVEL_SHORT, classHref, listClasses, rememberClass, rememberedClass, shelfOf, type ClassRef, type SchoolClasses, type ShelfBook } from "../lib/library";
 import { useLastLesson, useProgress } from "../lib/progress";
@@ -47,8 +48,45 @@ function levelKey(ref: ClassRef, subjectId: string) {
   return `pxxi:zakres:${ref.school}-${ref.grade}-${subjectId}`;
 }
 
-/** Karta przedmiotu na półce: symbol, nazwa, zakres (liceum), postęp. Cała karta prowadzi do spisu tematów. */
-function BookTile({ book, subject, cls, featured }: { book: ShelfBook; subject?: Subject; cls: ClassRef; featured?: boolean }) {
+/**
+ * Postęp ucznia i gotowość materiału na jednym pasku: pełny kolor – ukończone tematy, jasny – gotowe lekcje,
+ * kreskowany koniec – część materiału klasy, do której lekcji jeszcze nie ma. Gdy podręcznik będzie kompletny,
+ * kreskowana część i drugi wiersz znikną same.
+ */
+function ShelfMeter({ done, lessons, ready, loading }: { done: number; lessons: number; ready: number | null; loading?: boolean }) {
+  const pct = loading || ready === null ? null : Math.min(100, Math.round(ready * 100));
+  const complete = pct === 100;
+  // kreskowany koniec ma być widoczny także przy 97% – dlatego jasna część nie dochodzi do końca toru
+  // gdy nie wiadomo, ile materiału jest gotowe („w budowie”), kreskowany koniec ma stałą długość – jest znakiem, nie miarą
+  const readyWidth = complete ? 100 : pct === null ? 78 : Math.min(90, Math.max(14, pct));
+  return (
+    <div className="shelf-meter">
+      <div className="shelf-bar" aria-hidden="true">
+        <span className="shelf-bar-ready" style={{ width: `${readyWidth}%` }}>
+          {done > 0 && <span style={{ width: `${(done / Math.max(1, lessons)) * 100}%` }} />}
+        </span>
+        {readyWidth < 100 && <span className="shelf-bar-todo" />}
+      </div>
+      <dl className="shelf-facts">
+        <div>
+          <dt>Twój postęp</dt>
+          <dd>
+            {done} z {lessons} {plural(lessons, "tematu", "tematów", "tematów")}
+          </dd>
+        </div>
+        {!complete && (
+          <div title={pct === null ? undefined : "Tyle wymagań podstawy programowej dla tej klasy obejmują gotowe lekcje. Reszta jest w przygotowaniu."}>
+            <dt>Materiał klasy</dt>
+            <dd>{loading ? "…" : pct === null ? "w budowie" : `gotowy w ${pct}%`}</dd>
+          </div>
+        )}
+      </dl>
+    </div>
+  );
+}
+
+/** Karta przedmiotu na półce: animowana ikona, nazwa, a pod spodem zakres (liceum), postęp ucznia i gotowość materiału. */
+function BookTile({ book, subject, cls, versionId, featured }: { book: ShelfBook; subject?: Subject; cls: ClassRef; versionId: string; featured?: boolean }) {
   const { countDone } = useProgress();
   const last = useLastLesson();
   const [level, setLevelState] = useState<Level | null>(() => {
@@ -73,32 +111,35 @@ function BookTile({ book, subject, cls, featured }: { book: ShelfBook; subject?:
   const named = book.levels.filter((l): l is Level => l !== null);
   const resume = last && last.textbookId === tb.id ? last : null;
 
-  const levelSwitch =
-    named.length > 1 ? (
-      <div className="lib-levels">
-        <div className="segmented" role="group" aria-label={`Zakres – ${book.name}`}>
-          {named.map((l) => {
-            const has = book.textbooks.some((t) => t.level === l);
-            return (
-              <button key={l} aria-pressed={level === l} disabled={!has} onClick={() => setLevel(l)} title={has ? undefined : "W przygotowaniu"}>
-                {LEVEL_SHORT[l]}
-                {!has && <small> · wkrótce</small>}
-              </button>
-            );
-          })}
-        </div>
-        <p className="lib-book-note">{level === "rozszerzony" ? "Tematy ponad zakres podstawowy – ucz się ich razem z podstawą." : "To, co obowiązuje wszystkich."}</p>
+  // Gotowość materiału: jaką część wymagań podstawy dla tej klasy obejmują lekcje z treścią. Liczy to spis tematów
+  // (ten sam, który otworzy się po kliknięciu karty). Zero przy istniejących lekcjach znaczy „nie wiadomo”, nie „nic”.
+  const toc = useToc({ versionId, school: cls.school, grade: cls.grade, subjectId: book.subjectId, level: tb.level, variant: tb.variant });
+  const req = toc.data?.requirements;
+  const ready = req && req.total > 0 && req.covered > 0 ? req.covered / req.total : null;
+
+  const levelSwitch = named.length > 1 && (
+    <div className="lib-levels">
+      <div className="segmented" role="group" aria-label={`Zakres – ${book.name}`}>
+        {named.map((l) => {
+          const has = book.textbooks.some((t) => t.level === l);
+          return (
+            <button key={l} aria-pressed={level === l} disabled={!has} onClick={() => setLevel(l)} title={has ? undefined : "W przygotowaniu"}>
+              {LEVEL_SHORT[l]}
+              {!has && <small> · wkrótce</small>}
+            </button>
+          );
+        })}
       </div>
-    ) : (
-      named.length === 1 && <p className="lib-book-note">zakres {named[0]}</p>
-    );
+      <p className="lib-book-note">{level === "rozszerzony" ? "Tematy ponad podstawę – ucz się ich razem z nią." : "Obowiązuje wszystkich."}</p>
+    </div>
+  );
+  const meter = <ShelfMeter done={done} lessons={tb.lessonsWithContent} ready={ready} loading={toc.isLoading} />;
+  const style = { "--subject": subject?.color } as CSSProperties;
 
   if (featured)
     return (
-      <li className="lib-book is-featured tinted" style={{ "--subject": subject?.color } as CSSProperties}>
-        <span className="lib-book-tile" aria-hidden="true">
-          {subject?.symbol ?? "?"}
-        </span>
+      <li className="lib-book is-featured tinted" style={style}>
+        <SubjectIcon subjectId={book.subjectId} size={124} className="lib-book-icon" />
         <div className="lib-book-main">
           <h2>
             <Link to={tb.href} className="lib-book-link">
@@ -107,14 +148,7 @@ function BookTile({ book, subject, cls, featured }: { book: ShelfBook; subject?:
           </h2>
           {subject?.tagline && <p className="lib-book-tag">{subject.tagline}</p>}
           {levelSwitch}
-          <span className="book-progress">
-            <span className="book-bar" aria-hidden="true">
-              <span style={{ width: `${(done / Math.max(1, tb.lessonsWithContent)) * 100}%` }} />
-            </span>
-            <span>
-              {done} z {tb.lessonsWithContent} {plural(tb.lessonsWithContent, "tematu", "tematów", "tematów")}
-            </span>
-          </span>
+          {meter}
         </div>
         <Link to={resume?.href ?? tb.href} className="btn btn-primary lib-book-cta">
           {resume ? (
@@ -133,13 +167,11 @@ function BookTile({ book, subject, cls, featured }: { book: ShelfBook; subject?:
     );
 
   return (
-    <li className="lib-book tinted" style={{ "--subject": subject?.color } as CSSProperties}>
+    <li className="lib-book tinted" style={style}>
       <div className="lib-book-top">
-        <span className="lib-book-tile" aria-hidden="true">
-          {subject?.symbol ?? "?"}
-        </span>
-        <span className="lib-book-count">
-          {tb.lessonsWithContent} {plural(tb.lessonsWithContent, "temat", "tematy", "tematów")}
+        <SubjectIcon subjectId={book.subjectId} size={84} className="lib-book-icon" />
+        <span className="lib-book-go" aria-hidden="true">
+          →
         </span>
       </div>
       <h2>
@@ -149,18 +181,9 @@ function BookTile({ book, subject, cls, featured }: { book: ShelfBook; subject?:
       </h2>
       {subject?.tagline && <p className="lib-book-tag">{subject.tagline}</p>}
 
-      {levelSwitch}
-
       <div className="lib-book-foot">
-        <span className="book-progress">
-          <span className="book-bar" aria-hidden="true">
-            <span style={{ width: `${(done / Math.max(1, tb.lessonsWithContent)) * 100}%` }} />
-          </span>
-          <span>{done > 0 ? `${done} z ${tb.lessonsWithContent}` : "zacznij"}</span>
-        </span>
-        <span className="lib-book-go" aria-hidden="true">
-          →
-        </span>
+        {levelSwitch}
+        {meter}
       </div>
     </li>
   );
@@ -277,6 +300,7 @@ export function LibraryPage() {
               book={b}
               subject={subjects.get(b.subjectId)}
               cls={current}
+              versionId={school!.version.versionId}
               featured={shelf.ready.length === 1}
             />
           ))}
@@ -293,9 +317,7 @@ export function LibraryPage() {
           <ul>
             {shelf.upcoming.map((u) => (
               <li key={u.subjectId}>
-                <span className="lib-upcoming-symbol" aria-hidden="true">
-                  {subjects.get(u.subjectId)?.symbol ?? "·"}
-                </span>
+                <SubjectIcon subjectId={u.subjectId} size={30} still />
                 {u.name}
               </li>
             ))}

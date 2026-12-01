@@ -1,0 +1,45 @@
+/* kolumny znikają, a potem wyrastają od podstawy jedna po drugiej (co 0,49 s); tympanon i stopnie stoją */
+.si-jezyk-lacinski-i-kultura-antyczna-k0 {
+  transform-origin: 12px 36.5px;
+  animation: si-jezyk-lacinski-i-kultura-antyczna-k0 7s ease-in-out infinite;
+}
+@keyframes si-jezyk-lacinski-i-kultura-antyczna-k0 {
+  0% { opacity: 1; transform: scaleY(1); }
+  8% { opacity: 0; transform: scaleY(1); }
+  9% { opacity: 0; transform: scaleY(0); }
+  10%, 16% { opacity: 1; transform: scaleY(0); }
+  28%, 100% { opacity: 1; transform: scaleY(1); }
+}
+.si-jezyk-lacinski-i-kultura-antyczna-k1 {
+  transform-origin: 20px 36.5px;
+  animation: si-jezyk-lacinski-i-kultura-antyczna-k1 7s ease-in-out infinite;
+}
+@keyframes si-jezyk-lacinski-i-kultura-antyczna-k1 {
+  0% { opacity: 1; transform: scaleY(1); }
+  8% { opacity: 0; transform: scaleY(1); }
+  9% { opacity: 0; transform: scaleY(0); }
+  10%, 23% { opacity: 1; transform: scaleY(0); }
+  35%, 100% { opacity: 1; transform: scaleY(1); }
+}
+.si-jezyk-lacinski-i-kultura-antyczna-k2 {
+  transform-origin: 28px 36.5px;
+  animation: si-jezyk-lacinski-i-kultura-antyczna-k2 7s ease-in-out infinite;
+}
+@keyframes si-jezyk-lacinski-i-kultura-antyczna-k2 {
+  0% { opacity: 1; transform: scaleY(1); }
+  8% { opacity: 0; transform: scaleY(1); }
+  9% { opacity: 0; transform: scaleY(0); }
+  10%, 30% { opacity: 1; transform: scaleY(0); }
+  42%, 100% { opacity: 1; transform: scaleY(1); }
+}
+.si-jezyk-lacinski-i-kultura-antyczna-k3 {
+  transform-origin: 36px 36.5px;
+  animation: si-jezyk-lacinski-i-kultura-antyczna-k3 7s ease-in-out infinite;
+}
+@keyframes si-jezyk-lacinski-i-kultura-antyczna-k3 {
+  0% { opacity: 1; transform: scaleY(1); }
+  8% { opacity: 0; transform: scaleY(1); }
+  9% { opacity: 0; transform: scaleY(0); }
+  10%, 37% { opacity: 1; transform: scaleY(0); }
+  49%, 100% { opacity: 1; transform: scaleY(1); }
+}

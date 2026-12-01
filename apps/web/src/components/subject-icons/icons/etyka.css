@@ -1,0 +1,28 @@
+/* belka obraca się wokół osi (24, 12); szalki obracają się przeciwnie wokół punktów zawieszenia, więc zostają poziomo */
+.si-etyka-belka {
+  transform-origin: 24px 12px;
+  animation: si-etyka-belka 7s ease-in-out infinite;
+}
+@keyframes si-etyka-belka {
+  0%, 12% { transform: rotate(0deg); }
+  30% { transform: rotate(-7deg); }
+  52% { transform: rotate(6deg); }
+  70% { transform: rotate(-2deg); }
+  82%, 100% { transform: rotate(0deg); }
+}
+.si-etyka-szalka {
+  animation: si-etyka-szalka 7s ease-in-out infinite;
+}
+.si-etyka-szalka-l {
+  transform-origin: 11px 12px;
+}
+.si-etyka-szalka-p {
+  transform-origin: 37px 12px;
+}
+@keyframes si-etyka-szalka {
+  0%, 12% { transform: rotate(0deg); }
+  30% { transform: rotate(7deg); }
+  52% { transform: rotate(-6deg); }
+  70% { transform: rotate(2deg); }
+  82%, 100% { transform: rotate(0deg); }
+}

@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router";
 import { classHref, rememberedClass } from "../../lib/library";
 import { useTheme } from "../../lib/theme";
 import { Logo } from "../Logo";
+import { SubjectIcon } from "../subject-icons/SubjectIcon";
 import { useShell } from "./ShellContext";
 import "./shell.css";
 
@@ -191,7 +192,7 @@ export function AppFrame({
 
 /** Karta podręcznika na górze menu: przedmiot, klasa i postęp; prowadzi do spisu tematów. */
 export function BookCard({
-  symbol,
+  subjectId,
   name,
   sub,
   done,
@@ -199,7 +200,7 @@ export function BookCard({
   to,
   current,
 }: {
-  symbol: string;
+  subjectId: string;
   name: string;
   sub: string;
   done: number;
@@ -210,9 +211,7 @@ export function BookCard({
 }) {
   const body = (
     <>
-      <span className="book-tile" aria-hidden="true">
-        {symbol}
-      </span>
+      <SubjectIcon subjectId={subjectId} size={44} still className="book-tile" />
       <span className="book-text">
         <strong>{name}</strong>
         <span>{sub}</span>
