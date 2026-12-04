@@ -6,6 +6,23 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.3.0] – 2026-12-04
+
+### Dodano
+- Nowy rozdział „Zjawiska cieplne” – 8 lekcji domykających wszystkie brakujące wymagania obecnej podstawy dla klasy VII (status `szkic`, po pełnej recenzji merytorycznej i językowej Carbon High; bez wykraczania poza podstawę `pp2025` o ciepło właściwe i ciepło przemian fazowych):
+  - „Temperatura, równowaga termiczna oraz skale Celsjusza i Kelvina” (`temperatura-i-skale-temperatur`, IV.1, IV.2) – ze sceną `fizyka/temperatura-i-energia-wewnetrzna` (tryb `skale`).
+  - „Energia wewnętrzna: jak praca i ciepło rozpędzają cząsteczki?” (`energia-wewnetrzna-praca-i-cieplo`, IV.3, IV.4, IV.8.c) – ze sceną `fizyka/temperatura-i-energia-wewnetrzna` (tryb `kubek-jezioro`).
+  - „Przewodnictwo cieplne i izolacja: dlaczego płytki wydają się zimniejsze od dywanu?” (`przewodnictwo-cieplne-i-izolacja`, IV.5, IV.8.b, laboratorium) – ze sceną `fizyka/temperatura-i-energia-wewnetrzna` (tryb `plytka-dywanik`).
+  - „Konwekcja: dlaczego grzejnik stoi pod oknem, a klimatyzator pod sufitem?” (`konwekcja-w-cieczach-i-gazach`, IV.6, V.9.c, laboratorium – obejmuje pokazy konwekcji i napięcia powierzchniowego).
+  - „Topnienie i krzepnięcie: dlaczego termometr zastyga w topniejącym lodzie?” (`topnienie-i-krzepniecie`, IV.7, IV.8.a) – ze sceną `fizyka/krzywa-grzania` (opisaną w pełni jakościowo pod zakres SP VII).
+  - „Parowanie, wrzenie, skraplanie, sublimacja i resublimacja” (`parowanie-wrzenie-skraplanie-sublimacja`, IV.7, IV.8.a).
+  - „Powtórka: zjawiska cieplne” (`powtorka-zjawiska-cieplne`, IV.1–IV.8.c, V.9.c).
+  - „Sprawdzian: zjawiska cieplne” (`sprawdzian-zjawiska-cieplne`, IV.1–IV.7).
+
+### Zmieniono
+- Opis podręcznika rozszerzony o rozdział „Zjawiska cieplne”.
+- Zamknięto uwagę z 0.2.0 dotyczącą wymagania V.9.c – realizuje je laboratorium `konwekcja-w-cieczach-i-gazach` w powiązaniu z `sily-miedzyczasteczkowe`.
+
 ## [0.2.0] – 2026-12-01
 
 ### Dodano

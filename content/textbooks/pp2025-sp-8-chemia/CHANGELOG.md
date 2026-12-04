@@ -6,6 +6,21 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.3.0] – 2026-12-04
+
+### Dodano
+- Nowy rozdział „Substancje chemiczne o znaczeniu biologicznym” – 7 lekcji domykających wszystkie brakujące wymagania działu X obecnej podstawy dla klasy VIII (status `szkic`, po pełnej recenzji merytorycznej i językowej Carbon High):
+  - „Kwasy tłuszczowe: palmitynowy, stearynowy i oleinowy” (`wyzsze-kwasy-karboksylowe-tluszczowe`, X.1, X.2).
+  - „Tłuszcze – estry glicerolu i kwasów tłuszczowych” (`tluszcze-estry-glicerolu`, X.3) – ze sceną `chemia/cis-tluszcze-i-micele-mydla` (tryb `upakowanie`).
+  - „Aminokwasy i białka: od glicyny do wiązania peptydowego” (`aminokwasy-i-bialka`, X.4, X.5, X.6 – obejmuje też różnicę między odwracalną koagulacją/wysalaniem a denaturacją oraz wykrywanie białek stężonym kwasem azotowym(V)).
+  - „Cukry proste i dwucukry: glukoza, fruktoza i sacharoza” (`cukry-proste-i-dwucukry`, X.7).
+  - „Laboratorium: skrobia, celuloza i wykrywanie skrobi jodem” (`wielocukry-skrobia-celuloza-i-proba-jodowa`, X.7, X.8).
+  - „Powtórka: tłuszcze, aminokwasy, białka i cukry” (`powtorka-substancje-biologiczne`, X.1–X.8).
+  - „Sprawdzian: substancje o znaczeniu biologicznym” (`sprawdzian-substancje-biologiczne`, X.1–X.8).
+
+### Zmieniono
+- Opis podręcznika rozszerzony o rozdział „Substancje chemiczne o znaczeniu biologicznym”.
+
 ## [0.2.0] – 2026-12-01
 
 ### Dodano

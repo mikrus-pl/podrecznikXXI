@@ -7,14 +7,14 @@
   "level": null,
   "variant": null,
   "title": "Biologia",
-  "subtitle": "Klasa VI – tkanki zwierzęce, bezkręgowce i kręgowce, podstawa programowa 2025",
-  "version": "0.1.0",
+  "subtitle": "Klasa VI – tkanki zwierzęce, przegląd bezkręgowców i kręgowców, podstawa programowa 2025",
+  "version": "0.2.0",
   "status": "w-budowie",
-  "updated": "2026-12-01",
+  "updated": "2026-12-04",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Podręcznik biologii dla klasy VI (2 rozdziały): tkanki zwierzęce na przykładzie organizmu człowieka z laboratorium mikroskopowym oraz rozpoznawanie bezkręgowców, pasożyty wewnętrzne i gromady kręgowców.",
+  "description": "Podręcznik biologii dla klasy VI (3 rozdziały): tkanki zwierzęce z laboratorium mikroskopowym, przegląd bezkręgowców (płazińce, nicienie, pierścienice, stawonogi i mięczaki wraz z pasożytami) oraz przegląd kręgowców (ryby, płazy, gady, ptaki, ssaki i wpływ człowieka na różnorodność zwierząt).",
   "chapters": [
     {
       "id": "tkanki-zwierzece",
@@ -95,9 +95,9 @@
       ]
     },
     {
-      "id": "roznorodnosc-zwierzat",
-      "title": "Bezkręgowce i kręgowce",
-      "summary": "Rozpoznawanie pierścienic, stawonogów i mięczaków, tasiemiec, owsik i glista z profilaktyką oraz pięć gromad kręgowców i stałocieplność.",
+      "id": "bezkregowce",
+      "title": "Bezkręgowce – od płazińców do mięczaków",
+      "summary": "Przegląd najważniejszych grup bezkręgowców: płazińce i nicienie (wolno żyjące i pasożyty), pierścienice, skorupiaki, pajęczaki, owady i mięczaki, a także klucz rozpoznawania, powtórka i sprawdzian.",
       "sections": [
         "II"
       ],
@@ -117,6 +117,20 @@
           ]
         },
         {
+          "id": "plazince-i-nicienie",
+          "title": "Płazińce i nicienie: spłaszczone i obłe ciała bez odnóży",
+          "summary": "Środowiska, tryb życia oraz cechy wspólne płazińców (np. wypławek, tasiemiec) i nicieni (np. węgorek, glista, owsik).",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.2.a",
+            "II.6.2.b",
+            "II.6.3.a",
+            "II.6.3.b"
+          ]
+        },
+        {
           "id": "pasozyty-wewnetrzne-i-profilaktyka",
           "title": "Pasożyty bez tajemnic: tasiemiec, owsik i glista ludzka",
           "summary": "Przystosowania tasiemca nieuzbrojonego, owsika i glisty ludzkiej do pasożytnictwa oraz skuteczna profilaktyka zakażeń.",
@@ -129,6 +143,111 @@
             "II.6.3.c"
           ]
         },
+        {
+          "id": "pierscienice-skaposzczety-i-pijawki",
+          "title": "Pierścienice: skąposzczety i pijawki w glebie i wodzie",
+          "summary": "Środowisko życia, budowa segmentowanego ciała, przystosowania dżdżownicy i pijawki do trybu życia oraz znaczenie pierścienic w przyrodzie i dla człowieka.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.4.a",
+            "II.6.4.c"
+          ]
+        },
+        {
+          "id": "stawonogi-skorupiaki-i-pajeczaki",
+          "title": "Stawonogi cz. 1: skorupiaki i pajęczaki",
+          "summary": "Środowiska, budowa ciała, przystosowania do życia w wodzie i na lądzie oraz znaczenie skorupiaków i pajęczaków w przyrodzie i dla człowieka.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.5.a",
+            "II.6.5.c"
+          ]
+        },
+        {
+          "id": "stawonogi-owady-mistrzowie-przystosowan",
+          "title": "Stawonogi cz. 2: owady – mistrzowie przystosowań",
+          "summary": "Cechy adaptacyjne owadów (skrzydła, tchawki, różne aparaty gębowe i odnóża) pozwalające opanować wszystkie środowiska oraz ich rola w przyrodzie i gospodarce.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.5.a",
+            "II.6.5.c"
+          ]
+        },
+        {
+          "id": "mieczaki-slimaki-malze-glowonogi",
+          "title": "Mięczaki: ślimaki, małże i głowonogi",
+          "summary": "Środowiska, budowa ciała i tryb życia ślimaków, małży i głowonogów (ośmiornice, kałamarnice) oraz znaczenie mięczaków w przyrodzie i dla człowieka.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.6.a",
+            "II.6.6.c"
+          ]
+        },
+        {
+          "id": "powtorka-bezkregowce",
+          "title": "Powtórka: przegląd bezkręgowców",
+          "summary": "Porównanie budowy, środowisk, przystosowań i znaczenia płazińców, nicieni, pierścienic, stawonogów i mięczaków.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.2.a",
+            "II.6.2.b",
+            "II.6.2.c",
+            "II.6.2.d",
+            "II.6.3.a",
+            "II.6.3.b",
+            "II.6.3.c",
+            "II.6.4.a",
+            "II.6.4.b",
+            "II.6.4.c",
+            "II.6.5.a",
+            "II.6.5.b",
+            "II.6.5.c",
+            "II.6.6.a",
+            "II.6.6.b",
+            "II.6.6.c",
+            "II.6.7"
+          ]
+        },
+        {
+          "id": "sprawdzian-bezkregowce",
+          "title": "Sprawdzian: bezkręgowce",
+          "summary": "Sprawdzian z rozdziału o płazińcach, nicieniach, pierścienicach, stawonogach i mięczakach.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.2.a",
+            "II.6.2.b",
+            "II.6.3.a",
+            "II.6.3.b",
+            "II.6.4.a",
+            "II.6.4.c",
+            "II.6.5.a",
+            "II.6.5.c",
+            "II.6.6.a",
+            "II.6.6.c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kregowce",
+      "title": "Kręgowce – od ryb do ssaków",
+      "summary": "Pięć gromad kręgowców: ryby kostnoszkieletowe, płazy, gady, ptaki i ssaki łożyskowe – budowa, przystosowania, rozmnażanie, rozwój, znaczenie oraz wpływ człowieka na ich różnorodność.",
+      "sections": [
+        "II"
+      ],
+      "lessons": [
         {
           "id": "kregowce-zmienno-i-stalocieplne",
           "title": "Kręgowce: ryby, płazy, gady, ptaki i ssaki",
@@ -144,6 +263,140 @@
             "II.6.10.b",
             "II.6.11.c",
             "II.6.12.c"
+          ]
+        },
+        {
+          "id": "ryby-kostnoszkieletowe",
+          "title": "Ryby kostnoszkieletowe: mistrzowie życia w wodzie",
+          "summary": "Cechy wspólne ryb i ich przystosowania do środowiska wodnego (płetwy, skrzela, łuski, pęcherz pławny, linia boczna), tarło i rozwój oraz znaczenie ryb.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.8.a",
+            "II.6.8.c",
+            "II.6.8.d"
+          ]
+        },
+        {
+          "id": "plazy-zycie-na-granicy-dwoch-swiatow",
+          "title": "Płazy bezogonowe i ogoniaste: życie na granicy wody i lądu",
+          "summary": "Przystosowania płazów do wody i lądu, rozmnażanie w wodzie, rozwój z przeobrażeniem (kijanka → dorosły płaz) oraz rola i ochrona płazów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.9.a",
+            "II.6.9.c",
+            "II.6.9.d"
+          ]
+        },
+        {
+          "id": "gady-podboj-ladu",
+          "title": "Gady: pierwsi prawdziwi zdobywcy suchego lądu",
+          "summary": "Cechy wspólne gadów i ich przystosowania do życia na lądzie (sucha skóra z łuskami, płuca, jaja w osłonkach i zapłodnienie wewnętrzne), rozwój prosty oraz znaczenie gadów.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.10.a",
+            "II.6.10.c",
+            "II.6.10.d"
+          ]
+        },
+        {
+          "id": "ptaki-mistrzowie-przestworzy",
+          "title": "Ptaki: pióra, skrzydła i mistrzostwo lotu",
+          "summary": "Różnorodność środowisk, dziobów i nóg ptaków, przystosowania do lotu, rozmnażanie (jajo, gniazdowniki i zagniazdowniki) oraz znaczenie ptaków.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.11.a",
+            "II.6.11.b",
+            "II.6.11.d",
+            "II.6.11.e"
+          ]
+        },
+        {
+          "id": "ssaki-lozyskowe",
+          "title": "Ssaki łożyskowe: futro, mleko i opieka nad potomstwem",
+          "summary": "Różnorodność środowisk i budowy ssaków (od nietoperza do wieloryba), ich cechy wspólne, żyworodność z łożyskiem i karmienie mlekiem oraz znaczenie w przyrodzie i dla człowieka.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.12.a",
+            "II.6.12.b",
+            "II.6.12.d",
+            "II.6.12.e"
+          ]
+        },
+        {
+          "id": "czlowiek-a-roznorodnosc-kregowcow",
+          "title": "Człowiek a różnorodność kręgowców: zagrożenia i ochrona",
+          "summary": "Przykłady negatywnego i pozytywnego wpływu człowieka na ryby, płazy, gady, ptaki i ssaki – od fragmentacji siedlisk po przepławki, korytarze ekologiczne i restytucję gatunków.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.13.c"
+          ]
+        },
+        {
+          "id": "powtorka-kregowce",
+          "title": "Powtórka: przegląd kręgowców",
+          "summary": "Porównanie pięciu gromad kręgowców: pokrycie ciała, oddychanie, ciepłota, rozmnażanie i rozwój oraz ochrona ich różnorodności.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.8.a",
+            "II.6.8.b",
+            "II.6.8.c",
+            "II.6.8.d",
+            "II.6.9.a",
+            "II.6.9.b",
+            "II.6.9.c",
+            "II.6.9.d",
+            "II.6.10.a",
+            "II.6.10.b",
+            "II.6.10.c",
+            "II.6.10.d",
+            "II.6.11.a",
+            "II.6.11.b",
+            "II.6.11.c",
+            "II.6.11.d",
+            "II.6.11.e",
+            "II.6.12.a",
+            "II.6.12.b",
+            "II.6.12.c",
+            "II.6.12.d",
+            "II.6.12.e",
+            "II.6.13.a",
+            "II.6.13.b",
+            "II.6.13.c"
+          ]
+        },
+        {
+          "id": "sprawdzian-kregowce",
+          "title": "Sprawdzian: kręgowce",
+          "summary": "Sprawdzian z rozdziału o rybach, płazach, gadach, ptakach, ssakach i wpływie człowieka na ich różnorodność.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "II.6.8.a",
+            "II.6.8.c",
+            "II.6.9.a",
+            "II.6.9.c",
+            "II.6.10.a",
+            "II.6.10.c",
+            "II.6.11.b",
+            "II.6.11.d",
+            "II.6.12.b",
+            "II.6.12.d",
+            "II.6.13.c"
           ]
         }
       ]

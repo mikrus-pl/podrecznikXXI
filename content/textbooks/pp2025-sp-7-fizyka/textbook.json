@@ -7,14 +7,14 @@
   "level": null,
   "variant": null,
   "title": "Fizyka",
-  "subtitle": "Klasa VII – badanie zjawisk, ruch i siły, energia, ciśnienie, podstawa programowa 2025",
-  "version": "0.2.0",
+  "subtitle": "Klasa VII – badanie zjawisk, ruch i siły, energia, zjawiska cieplne, ciśnienie, podstawa programowa 2025",
+  "version": "0.3.0",
   "status": "w-budowie",
-  "updated": "2026-12-01",
+  "updated": "2026-12-04",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Podręcznik fizyki dla klasy VII (6 rozdziałów): jak fizyk bada świat (pomiar, niepewność, notatka), tabele i wykresy, ruch i jego wykresy, siły i trzy zasady dynamiki, praca, moc i energia, masa, gęstość i siły międzycząsteczkowe oraz ciśnienie i prawo Archimedesa.",
+  "description": "Podręcznik fizyki dla klasy VII (7 rozdziałów): jak fizyk bada świat (pomiar, niepewność, notatka), tabele i wykresy, ruch i jego wykresy, siły i trzy zasady dynamiki, praca, moc i energia, zjawiska cieplne (temperatura, energia wewnętrzna, przewodnictwo, konwekcja i przemiany stanów skupienia), masa, gęstość i siły międzycząsteczkowe oraz ciśnienie i prawo Archimedesa.",
   "chapters": [
     {
       "id": "jak-fizyk-bada-swiat",
@@ -554,6 +554,128 @@
           "requirements": [
             "V.7",
             "V.9.e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zjawiska-cieplne",
+      "title": "Zjawiska cieplne",
+      "summary": "Temperatura i równowaga termiczna, skale Celsjusza i Kelvina, energia wewnętrzna zmieniana pracą i ciepłem, przewodnictwo cieplne i izolacja, konwekcja oraz przemiany stanów skupienia wraz z pokazami, powtórką i sprawdzianem.",
+      "sections": [
+        "IV",
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "temperatura-i-skale-temperatur",
+          "title": "Temperatura, równowaga termiczna oraz skale Celsjusza i Kelvina",
+          "summary": "Czym jest temperatura i stan równowagi termicznej, skąd wzięło się zero bezwzględne i jak przeliczać stopnie Celsjusza na kelwiny i odwrotnie.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.1",
+            "IV.2"
+          ]
+        },
+        {
+          "id": "energia-wewnetrzna-praca-i-cieplo",
+          "title": "Energia wewnętrzna: jak praca i ciepło rozpędzają cząsteczki?",
+          "summary": "Związek temperatury ze średnią energią kinetyczną chaotycznego ruchu cząsteczek, różnica między temperaturą a energią wewnętrzną oraz jej zmiana przez pracę i ciepło.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.3",
+            "IV.4",
+            "IV.8.c"
+          ]
+        },
+        {
+          "id": "przewodnictwo-cieplne-i-izolacja",
+          "title": "Przewodnictwo cieplne i izolacja: dlaczego płytki wydają się zimniejsze od dywanu?",
+          "summary": "Jak ciepło wędruje przez ciała stałe, doświadczenie porównujące przewodniki i izolatory oraz rola powietrza w izolacji cieplnej w przyrodzie i w domu.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.5",
+            "IV.8.b"
+          ]
+        },
+        {
+          "id": "konwekcja-w-cieczach-i-gazach",
+          "title": "Konwekcja: dlaczego grzejnik stoi pod oknem, a klimatyzator pod sufitem?",
+          "summary": "Ruch cieczy i gazów wywołany różnicą gęstości i siłą wyporu, pokazy konwekcji i napięcia powierzchniowego oraz bryza morska i prądy wznoszące.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.6",
+            "V.9.c"
+          ]
+        },
+        {
+          "id": "topnienie-i-krzepniecie",
+          "title": "Topnienie i krzepnięcie: dlaczego termometr zastyga w topniejącym lodzie?",
+          "summary": "Zmiana stanu stałego w ciekły i odwrotnie, pokaz topnienia lodu i wyjaśnienie, dlaczego podczas topnienia temperatura pozostaje stała mimo dostarczania ciepła.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.7",
+            "IV.8.a"
+          ]
+        },
+        {
+          "id": "parowanie-wrzenie-skraplanie-sublimacja",
+          "title": "Parowanie, wrzenie, skraplanie, sublimacja i resublimacja",
+          "summary": "Różnica między parowaniem a wrzeniem, stała temperatura podczas wrzenia, pokazy wrzenia i skraplania oraz bezpośrednie przejścia między ciałem stałym a gazem.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.7",
+            "IV.8.a"
+          ]
+        },
+        {
+          "id": "powtorka-zjawiska-cieplne",
+          "title": "Powtórka: zjawiska cieplne",
+          "summary": "Uporządkowanie pojęć działu: skale temperatur, energia wewnętrzna, przewodnictwo, konwekcja oraz sześć przemian stanów skupienia.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.1",
+            "IV.2",
+            "IV.3",
+            "IV.4",
+            "IV.5",
+            "IV.6",
+            "IV.7",
+            "IV.8.a",
+            "IV.8.b",
+            "IV.8.c",
+            "V.9.c"
+          ]
+        },
+        {
+          "id": "sprawdzian-zjawiska-cieplne",
+          "title": "Sprawdzian: zjawiska cieplne",
+          "summary": "Sprawdzian z działu o temperaturze, energii wewnętrznej, sposobach przekazywania ciepła i zmianach stanów skupienia.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.1",
+            "IV.2",
+            "IV.3",
+            "IV.4",
+            "IV.5",
+            "IV.6",
+            "IV.7"
           ]
         }
       ]

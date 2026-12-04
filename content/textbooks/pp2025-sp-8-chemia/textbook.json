@@ -7,14 +7,14 @@
   "level": null,
   "variant": null,
   "title": "Chemia",
-  "subtitle": "Klasa VIII – kwasy, wodorotlenki, sole, węglowodory i alkohole, podstawa programowa 2025",
-  "version": "0.2.0",
+  "subtitle": "Klasa VIII – kwasy, wodorotlenki, sole, węglowodory, pochodne i substancje biologiczne, podstawa programowa 2025",
+  "version": "0.3.0",
   "status": "w-budowie",
-  "updated": "2026-12-01",
+  "updated": "2026-12-04",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Podręcznik chemii dla klasy VIII (3 rozdziały): kwasy, wodorotlenki, dysocjacja, skala pH, zobojętnianie i sole, paliwa kopalne i skutki ich spalania, alkany, alkeny i alkiny, polietylen oraz alkohole, kwasy karboksylowe i estry.",
+  "description": "Podręcznik chemii dla klasy VIII (4 rozdziały): kwasy, wodorotlenki, dysocjacja, skala pH, zobojętnianie i sole, paliwa kopalne i węglowodory, alkohole, kwasy karboksylowe i estry oraz substancje chemiczne o znaczeniu biologicznym (wyższe kwasy tłuszczowe, tłuszcze, aminokwasy, białka i cukry).",
   "chapters": [
     {
       "id": "kwasy-wodorotlenki-sole",
@@ -409,6 +409,111 @@
             "IV.1",
             "IV.3",
             "IV.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "substancje-o-znaczeniu-biologicznym",
+      "title": "Substancje chemiczne o znaczeniu biologicznym",
+      "summary": "Wyższe kwasy tłuszczowe nasycone i nienasycone, tłuszcze jako estry glicerolu, aminokwasy i kondensacja glicyny, białka oraz cukry proste, dwucukry i wielocukry z laboratorium wykrywania skrobi, powtórką i sprawdzianem.",
+      "sections": [
+        "X"
+      ],
+      "lessons": [
+        {
+          "id": "wyzsze-kwasy-karboksylowe-tluszczowe",
+          "title": "Kwasy tłuszczowe: palmitynowy, stearynowy i oleinowy",
+          "summary": "Nazwy i wzory półstrukturalne wyższych kwasów monokarboksylowych, ich właściwości fizyczne i chemiczne oraz doświadczenie odróżniające kwas nienasycony od nasyconego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.1",
+            "X.2"
+          ]
+        },
+        {
+          "id": "tluszcze-estry-glicerolu",
+          "title": "Tłuszcze – estry glicerolu i kwasów tłuszczowych",
+          "summary": "Budowa tłuszczów, ich podział według pochodzenia, stanu skupienia i charakteru chemicznego, właściwości, znaczenie oraz doświadczenie odróżniające olej od tłuszczu nasyconego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.3"
+          ]
+        },
+        {
+          "id": "aminokwasy-i-bialka",
+          "title": "Aminokwasy i białka: od glicyny do wiązania peptydowego",
+          "summary": "Budowa i właściwości glicyny, kondensacja dwóch cząsteczek glicyny, skład pierwiastkowy i właściwości białek, różnica między koagulacją a denaturacją oraz wykrywanie białek stężonym HNO₃.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.4",
+            "X.5",
+            "X.6"
+          ]
+        },
+        {
+          "id": "cukry-proste-i-dwucukry",
+          "title": "Cukry proste i dwucukry: glukoza, fruktoza i sacharoza",
+          "summary": "Pierwiastki budujące węglowodany, klasyfikacja cukrów oraz budowa, właściwości fizyczne, znaczenie i zastosowania glukozy, fruktozy i sacharozy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.7"
+          ]
+        },
+        {
+          "id": "wielocukry-skrobia-celuloza-i-proba-jodowa",
+          "title": "Laboratorium: skrobia, celuloza i wykrywanie skrobi jodem",
+          "summary": "Budowa, właściwości i rola skrobi oraz celulozy, a także projektowanie i przeprowadzenie doświadczenia wykrywającego skrobię roztworem jodu w KI w żywności.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.7",
+            "X.8"
+          ]
+        },
+        {
+          "id": "powtorka-substancje-biologiczne",
+          "title": "Powtórka: tłuszcze, aminokwasy, białka i cukry",
+          "summary": "Porównanie budowy, składu pierwiastkowego, doświadczeń rozpoznawczych i biologicznej roli wszystkich poznanych związków organicznych.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.1",
+            "X.2",
+            "X.3",
+            "X.4",
+            "X.5",
+            "X.6",
+            "X.7",
+            "X.8"
+          ]
+        },
+        {
+          "id": "sprawdzian-substancje-biologiczne",
+          "title": "Sprawdzian: substancje o znaczeniu biologicznym",
+          "summary": "Sprawdzian z działu o wyższych kwasach tłuszczowych, tłuszczach, aminokwasach, białkach i cukrach.",
+          "kind": "sprawdzian",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "X.1",
+            "X.2",
+            "X.3",
+            "X.4",
+            "X.5",
+            "X.6",
+            "X.7",
+            "X.8"
           ]
         }
       ]
