@@ -41,6 +41,61 @@ Oba te zjawiska – letni chłód mokrej skóry i zimowe schnięcie prania – m
 
 **Parowanie** to przechodzenie cieczy w gaz (parę), które zachodzi wyłącznie na powierzchni cieczy i w każdej temperaturze, w której substancja jest ciekła. Ale dlaczego parująca woda na skórze albo pot tak skutecznie chłodzą nasze ciało? Zajrzyj w głąb cieczy krok po kroku.
 
+```scene
+model: fizyka/parowanie-wrzenie-sublimacja
+title: Parowanie w skali cząsteczek
+caption: 'Woda w ogromnym powiększeniu. Kółka to cząsteczki, ogonek pokazuje, jak szybko się poruszają (im dłuższy, tym szybciej); najszybsze są pomarańczowe. Termometr pokazuje temperaturę początkową. Cząsteczek jest tylko kilkadziesiąt, dlatego spadek średniej energii jest mocno przesadzony, a liczba odrywających się cząsteczek – umowna. Przebieg trwa kilka sekund; przycisk w scenie zatrzymuje go i uruchamia od nowa.'
+height: 480
+start: steps
+markers: false
+params: { temperatura: 20, otoczenie: spokoj }
+controls:
+  - { id: temperatura, label: Temperatura wody, type: slider, min: 20, max: 90, step: 10, value: 20, unit: "°C" }
+  - id: otoczenie
+    label: Nad wodą
+    type: choice
+    value: spokoj
+    options: [{ value: spokoj, label: spokojne powietrze }, { value: wiatr, label: wiatr }]
+steps:
+  - title: Cząsteczki o różnych szybkościach
+    text: 'Woda ma $20\ ^\circ\text{C}$. Ogonek każdej cząsteczki pokazuje, jak szybko się porusza. Cząsteczki nie poruszają się jednakowo: większość ma szybkość zbliżoną do średniej, a nieliczne – pomarańczowe – są znacznie szybsze.'
+    state: { temperatura: 20, otoczenie: spokoj }
+  - title: Odrywają się najszybsze i tylko z powierzchni
+    text: 'Cząsteczkę przy powierzchni sąsiedzi przyciągają w głąb wody. Oderwać się może tylko taka, która ma bardzo dużą energię kinetyczną. Szybka cząsteczka z głębi musi najpierw dotrzeć do powierzchni, bo ze wszystkich stron otaczają ją sąsiedzi. To jest **parowanie**.'
+    state: { temperatura: 20, otoczenie: spokoj }
+  - title: W cieplejszej wodzie paruje więcej
+    text: 'W $60\ ^\circ\text{C}$ cząsteczki poruszają się średnio szybciej, więc więcej z nich ma energię wystarczającą do oderwania się. Nad wodą zbiera się para, a część jej cząsteczek trafia z powrotem do wody.'
+    state: { temperatura: 60, otoczenie: spokoj }
+  - title: Średnia energia pozostałych spada
+    text: 'Spójrz na pasek pod zlewką. Kreska to średnia energia kinetyczna cząsteczek na początku. Po oderwaniu się najszybszych średnia energia cząsteczek, które zostały w wodzie, jest mniejsza. Mniejsza średnia energia kinetyczna to niższa temperatura – parowanie ochładza wodę.'
+    state: { temperatura: 60, otoczenie: spokoj }
+  - title: Wiatr przyspiesza parowanie
+    text: 'Wiatr zabiera parę znad powierzchni, więc żadna cząsteczka nie wraca do wody. Pasek średniej energii spada bardziej niż w spokojnym powietrzu. Dlatego na wietrze mokra skóra marznie mocniej.'
+    state: { temperatura: 60, otoczenie: wiatr }
+  - title: Twoja kolej
+    text: 'Ustaw $40\ ^\circ\text{C}$ i porównaj spokojne powietrze z wiatrem. Po zakończeniu przebiegu odczytaj, ile cząsteczek zostało w wodzie. Kiedy jest ich mniej i dlaczego?'
+    state: { temperatura: 40, otoczenie: spokoj }
+parts:
+  - id: woda
+    name: Woda w zlewce
+    text: 'Ciecz w ogromnym powiększeniu. Cząsteczki są blisko siebie i przyciągają się nawzajem.'
+  - id: szybkie
+    name: Najszybsze cząsteczki
+    text: 'Cząsteczki o największej energii kinetycznej. Tylko one mogą pokonać przyciąganie sąsiadów i oderwać się od cieczy.'
+  - id: powierzchnia
+    name: Powierzchnia wody
+    text: 'Granica wody i powietrza. Parowanie zachodzi wyłącznie tutaj.'
+  - id: para
+    name: Para wodna
+    text: 'Cząsteczki, które oderwały się od cieczy. W spokojnym powietrzu część z nich wraca do wody.'
+  - id: srednia
+    name: Średnia energia cząsteczek w wodzie
+    text: 'Średnia energia kinetyczna cząsteczek, które zostały w cieczy. Kreska pokazuje wartość z początku. Im mniejsza średnia, tym niższa temperatura wody.'
+  - id: termometr
+    name: Termometr
+    text: 'Temperatura wody na początku przebiegu.'
+```
+
 ```steps
 title: Dlaczego parowanie ochładza ciecz?
 steps:
@@ -77,6 +132,64 @@ text: 'Parowanie zachodzi **w każdej temperaturze**, w której istnieje ciecz, 
 ```
 
 ## Parowanie a wrzenie – dwie twarze tej samej przemiany
+
+```scene
+model: fizyka/parowanie-wrzenie-sublimacja
+title: Parowanie, wrzenie i skraplanie na zimnej płytce
+caption: 'Ta sama woda w ogromnym powiększeniu. Płyta pod zlewką grzeje dopiero w $100\ ^\circ\text{C}$ – wtedy w całej objętości wody powstają pęcherzyki pary (ciemne kółka). Liczby cząsteczek i ich szybkości są umowne.'
+height: 480
+start: steps
+markers: false
+params: { temperatura: 80, otoczenie: spokoj }
+controls:
+  - { id: temperatura, label: Temperatura wody, type: slider, min: 20, max: 100, step: 10, value: 80, unit: "°C" }
+  - id: otoczenie
+    label: Nad wodą
+    type: choice
+    value: spokoj
+    options: [{ value: spokoj, label: spokojne powietrze }, { value: pokrywka, label: zimna płytka }]
+steps:
+  - title: Gorąca woda paruje z powierzchni
+    text: 'Woda ma $80\ ^\circ\text{C}$. Paruje szybciej niż w $20\ ^\circ\text{C}$, ale nadal tylko z powierzchni. W głębi wody nie ma pęcherzyków.'
+    state: { temperatura: 80, otoczenie: spokoj }
+  - title: W 100 °C woda wrze
+    text: 'Płyta grzewcza dostarcza ciepło, a w całej objętości wody powstają pęcherzyki pary. Rosną, unoszą się i pękają na powierzchni. To jest **wrzenie**.'
+    state: { temperatura: 100, otoczenie: spokoj }
+  - title: Temperatura stoi w miejscu
+    text: 'Płyta grzeje bez przerwy, a pasek średniej energii ani nie rośnie, ani nie spada. Termometr pokazuje wciąż $100\ ^\circ\text{C}$. Całe dostarczane ciepło idzie na odrywanie cząsteczek od siebie, a nie na przyspieszanie ich ruchu.'
+    state: { temperatura: 100, otoczenie: spokoj }
+  - title: Skraplanie na zimnej płytce
+    text: 'Nad zlewką trzymamy zimną płytkę. Cząsteczki pary uderzają w nią, oddają jej część energii i zwalniają. Przyciąganie znów łączy je w krople – to **skraplanie**. Pomarańczowe strzałki pokazują ciepło oddawane płytce.'
+    state: { temperatura: 100, otoczenie: pokrywka }
+  - title: Twoja kolej
+    text: 'Ustaw $60\ ^\circ\text{C}$ i zimną płytkę. Czy krople powstają także wtedy, gdy woda nie wrze? Skąd biorą się cząsteczki, które się skraplają?'
+    state: { temperatura: 80, otoczenie: spokoj }
+parts:
+  - id: woda
+    name: Woda w zlewce
+    text: 'Ciecz w ogromnym powiększeniu. Cząsteczki są blisko siebie i przyciągają się nawzajem.'
+  - id: powierzchnia
+    name: Powierzchnia wody
+    text: 'Parowanie zachodzi tylko tutaj – w każdej temperaturze.'
+  - id: pecherzyki
+    name: Pęcherzyki pary
+    text: 'Powstają w całej objętości wody dopiero w temperaturze wrzenia. W środku są cząsteczki pary.'
+  - id: plyta
+    name: Płyta grzewcza
+    text: 'Dostarcza ciepło. Podczas wrzenia całe to ciepło idzie na odrywanie cząsteczek od siebie, więc temperatura wody nie rośnie.'
+  - id: pokrywka
+    name: Zimna płytka
+    text: 'Szklana płytka nad zlewką. Cząsteczki pary oddają jej energię i ją ogrzewają.'
+  - id: krople
+    name: Krople
+    text: 'Skroplona para. Cząsteczki znów są blisko siebie i przyciągają się jak w cieczy.'
+  - id: srednia
+    name: Średnia energia cząsteczek w wodzie
+    text: 'Podczas wrzenia stoi w miejscu – tak jak temperatura.'
+  - id: termometr
+    name: Termometr
+    text: 'Temperatura wody. Podczas wrzenia pod normalnym ciśnieniem pokazuje $100\ ^\circ\text{C}$.'
+```
 
 Gdy stawiasz garnek z wodą na kuchence, woda paruje z powierzchni przez cały czas – najpierw powoli, potem coraz szybciej. Jednak w temperaturze $100\ ^\circ\text{C}$ (pod normalnym ciśnieniem atmosferycznym) zachodzi gwałtowna zmiana: w głębi wody zaczynają masowo powstawać pęcherzyki pary wodnej, które szybko rosną, unoszą się w górę i pękają na powierzchni. To **wrzenie**.
 
@@ -173,6 +286,76 @@ text: '**Sublimacja** to bezpośrednia zmiana stanu stałego w gazowy (z pomini�
 ```
 
 ## Pełna mapa sześciu przemian stanów skupienia
+
+```scene
+model: fizyka/przemiany-stanow-skupienia
+title: Sześć przemian między trzema stanami skupienia
+caption: 'Trzy okna pokazują tę samą substancję w ogromnym powiększeniu. Strzałki górne prowadzą ku większej swobodzie cząsteczek, dolne – z powrotem ku porządkowi. Przemianę wybierzesz pod rysunkiem albo klikając strzałkę.'
+height: 460
+start: steps
+markers: false
+params: { przemiana: "", cieplo: false, nazwy: true }
+controls:
+  - id: przemiana
+    label: Przemiana
+    type: choice
+    value: ""
+    options:
+      - { value: topnienie, label: topnienie }
+      - { value: krzepniecie, label: krzepnięcie }
+      - { value: parowanie, label: parowanie i wrzenie }
+      - { value: skraplanie, label: skraplanie }
+      - { value: sublimacja, label: sublimacja }
+      - { value: resublimacja, label: resublimacja }
+  - { id: cieplo, label: 'Pokaż, kiedy substancja pobiera, a kiedy oddaje ciepło', type: toggle, value: false }
+steps:
+  - title: Trzy stany, sześć dróg
+    text: 'W ciele stałym cząsteczki drgają w uporządkowanej sieci, w cieczy są blisko siebie, ale bez porządku, a w gazie są daleko od siebie i szybko lecą. Każda strzałka to jedna przemiana stanu skupienia.'
+    state: { przemiana: "", cieplo: false }
+  - title: Topnienie
+    text: 'Z ciała stałego w ciecz. Cząsteczki opuszczają swoje miejsca w sieci i zaczynają przesuwać się obok siebie. Trzeba przy tym rozerwać wiązania, więc substancja **pobiera ciepło**.'
+    state: { przemiana: topnienie, cieplo: true }
+  - title: Parowanie i wrzenie
+    text: 'Z cieczy w gaz. Cząsteczki pokonują przyciąganie sąsiadów i oddalają się od siebie – substancja **pobiera ciepło**.'
+    state: { przemiana: parowanie, cieplo: true }
+  - title: Sublimacja
+    text: 'Z ciała stałego od razu w gaz, z pominięciem cieczy – tak schnie zamarznięte pranie. Cząsteczki odrywają się wprost z kryształu, więc substancja także **pobiera ciepło**.'
+    state: { przemiana: sublimacja, cieplo: true }
+  - title: Skraplanie
+    text: 'Droga powrotna: z gazu w ciecz. Cząsteczki pary zbliżają się i znów się przyciągają, a substancja **oddaje ciepło** – jak para na zimnej płytce w pokazie.'
+    state: { przemiana: skraplanie, cieplo: true }
+  - title: Twoja kolej
+    text: 'Zostały krzepnięcie i resublimacja. Zanim włączysz barwy ciepła, przewidź: czy te przemiany pobierają ciepło, czy je oddają? Wybierz każdą z nich i sprawdź przełącznikiem.'
+    state: { przemiana: "", cieplo: false }
+parts:
+  - id: stale
+    name: Ciało stałe
+    text: 'Cząsteczki ułożone w sieć, drgają wokół stałych miejsc.'
+  - id: ciecz
+    name: Ciecz
+    text: 'Cząsteczki blisko siebie, bez porządku – przesuwają się obok siebie.'
+  - id: gaz
+    name: Gaz
+    text: 'Cząsteczki daleko od siebie, szybko lecą i zderzają się.'
+  - id: topnienie
+    name: Topnienie
+    text: 'Ciało stałe → ciecz. Pobiera ciepło.'
+  - id: krzepniecie
+    name: Krzepnięcie
+    text: 'Ciecz → ciało stałe. Oddaje ciepło.'
+  - id: parowanie
+    name: Parowanie i wrzenie
+    text: 'Ciecz → gaz. Pobiera ciepło.'
+  - id: skraplanie
+    name: Skraplanie
+    text: 'Gaz → ciecz. Oddaje ciepło.'
+  - id: sublimacja
+    name: Sublimacja
+    text: 'Ciało stałe → gaz, z pominięciem cieczy. Pobiera ciepło.'
+  - id: resublimacja
+    name: Resublimacja
+    text: 'Gaz → ciało stałe, z pominięciem cieczy. Oddaje ciepło.'
+```
 
 Masz już w ręku cały komplet. Zestawmy wszystkie sześć przemian stanów skupienia w jednej przejrzystej tabeli – świetnie nadaje się do powtórki przed sprawdzianem.
 

@@ -186,7 +186,8 @@ Podręczniki obecnej podstawy są na `main` i w nowej ramie portalu:
 - Sześć nowych scen dostało poprawki po przeglądzie na zrzutach (wpisy w dziennikach zmian podręczników).
 
 Wskaźniki po włączeniu: komplet mają wszystkie podręczniki matematyki, fizyka SP kl. VIII i LO kl. 1–3, biologia SP
-kl. V, VII i VIII oraz chemia SP kl. VII. Braki: biologia SP kl. VI – 36%, fizyka SP kl. VII – 81%, chemia SP kl. VIII – 83%,
+kl. V, VII i VIII oraz chemia SP kl. VII. Braki 1 grudnia: biologia SP kl. VI – 36%, fizyka SP kl. VII – 81%, chemia SP kl. VIII – 83%
+(te trzy uzupełniono 4 grudnia – zob. niżej),
 biologia LO – 30–59%, chemia LO – 39–57%. To działy opisane niżej.
 
 ## Co jeszcze trzeba dorobić – całe działy (do decyzji)
@@ -196,40 +197,21 @@ Krótka lista tych decyzji (razem z innymi otwartymi sprawami portalu): [DO_DECY
 Tu nie brakuje pojedynczych lekcji, tylko całych działów podstawy. Każdy taki dział to nowy rozdział (albo kilka)
 z powtórką i sprawdzianem. Propozycje lekcji poniżej są szkicem: kolejność i podział mogą się zmienić przy pisaniu.
 
-### SP – fizyka kl. VII: dział IV „Zjawiska cieplne” (ok. 6 lekcji + powtórka i sprawdzian)
+### Szkoła podstawowa – dopisane 4 grudnia 2026
 
-1. Temperatura i równowaga termiczna; skale Celsjusza i Kelvina (IV.1, IV.2).
-2. Energia wewnętrzna: praca i ciepło; temperatura a ruch cząsteczek (IV.3, IV.4, IV.8.c).
-3. Przewodnictwo cieplne i izolacja (IV.5, IV.8.b).
-4. Konwekcja w cieczach i gazach (IV.6, V.9.c – część o konwekcji).
-5. Topnienie i krzepnięcie (IV.7, IV.8.a).
-6. Parowanie, wrzenie, skraplanie, sublimacja i resublimacja (IV.7, IV.8.a).
+Trzy działy, które stały tu jako braki, są gotowe (30 lekcji, każda poza sprawdzianami ze sceną interaktywną):
 
-### SP – biologia kl. VI: przegląd zwierząt (ok. 10 lekcji + 2 powtórki i sprawdziany)
+- **Fizyka kl. VII, „Zjawiska cieplne”** – 8 lekcji (temperatura i skale, energia wewnętrzna, przewodnictwo i izolacja,
+  konwekcja, topnienie i krzepnięcie, parowanie i wrzenie, powtórka, sprawdzian); 58 z 58 wymagań klasy.
+- **Biologia kl. VI, przegląd zwierząt** – 15 lekcji (płazińce i nicienie, pierścienice, stawonogi w dwóch częściach,
+  mięczaki, ryby, płazy, gady, ptaki, ssaki, człowiek a różnorodność kręgowców, dwie powtórki i dwa sprawdziany);
+  44 z 44 wymagań.
+- **Chemia kl. VIII, dział X „Substancje chemiczne o znaczeniu biologicznym”** – 7 lekcji (kwasy tłuszczowe, tłuszcze,
+  aminokwasy i białka, cukry proste i dwucukry, skrobia i celuloza, powtórka, sprawdzian); 42 z 42 wymagań.
 
-Dziś kl. VI ma tkanki i trzy lekcje przeglądowe. Według starej podstawy kl. VI to przede wszystkim grupy zwierząt:
-środowisko i tryb życia, budowa, rozmnażanie i rozwój, znaczenie.
-
-1. Płazińce i nicienie wolno żyjące (II.6.2.a–b, II.6.3.a–b).
-2. Pierścienice (II.6.4.a, c).
-3. Stawonogi: skorupiaki, owady, pajęczaki (II.6.5.a, c) – dwie lekcje.
-4. Mięczaki: ślimaki, małże, głowonogi (II.6.6.a, c).
-5. Ryby (II.6.8.a, c, d).
-6. Płazy (II.6.9.a, c, d).
-7. Gady (II.6.10.a, c, d).
-8. Ptaki (II.6.11.a, b, d, e).
-9. Ssaki (II.6.12.a, b, d, e).
-10. Człowiek a różnorodność kręgowców (II.6.13.c).
-
-### SP – chemia kl. VIII: dział X „Substancje chemiczne o znaczeniu biologicznym” (ok. 5 lekcji + powtórka i sprawdzian)
-
-Dziś jest tylko doświadczenie z denaturacją białka (X.6).
-
-1. Kwasy tłuszczowe nasycone i nienasycone (X.1, X.2).
-2. Tłuszcze – estry glicerolu i kwasów tłuszczowych (X.3).
-3. Aminokwasy i białka (X.4, X.5).
-4. Cukry proste i dwucukry: glukoza, fruktoza, sacharoza (X.7).
-5. Skrobia i celuloza; wykrywanie skrobi jodem (X.7, X.8).
+Lekcje napisał Neon, sceny dołożyły zespoły scen (30 nowych scen, lista w dziennikach zmian trzech podręczników
+i w [ANIMACJE-SP-OBECNA-UZUPELNIENIE.md](ANIMACJE-SP-OBECNA-UZUPELNIENIE.md)). Szkoła podstawowa ma dzięki temu komplet
+wymagań w matematyce, fizyce, biologii i chemii. Do decyzji zostaje liceum:
 
 ### Liceum – biologia, zakres podstawowy (ok. 55 lekcji)
 

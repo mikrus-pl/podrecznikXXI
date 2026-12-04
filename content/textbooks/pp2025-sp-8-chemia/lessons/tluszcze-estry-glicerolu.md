@@ -35,6 +35,63 @@ tabs:
 
 W [lekcji o estrach](/lekcja/pp2025-sp-8-chemia/estry) kwas octowy łączył się z etanolem – alkohol miał jedną grupę $-\text{OH}$, więc przyłączał jedną cząsteczkę kwasu i powstawała jedna cząsteczka wody.
 
+```scene
+model: chemia/tluszcz-z-glicerolu-i-kwasow
+title: Glicerol + 3 cząsteczki kwasu → tłuszcz + 3 cząsteczki wody
+caption: 'Ten sam schemat co we wzorze poniżej, narysowany atomami: węgiel ciemny, tlen czerwony, wodór jasny. Długi łańcuch kwasu jest skrócony do zygzaka, bez atomów wodoru. Przesuwaj suwak etapów.'
+height: 500
+markers: false
+params: { kwas: stearynowy, etap: 0 }
+controls:
+  - id: kwas
+    label: Kwas tłuszczowy
+    type: choice
+    options: [{ value: stearynowy, label: stearynowy }, { value: oleinowy, label: oleinowy }]
+  - { id: etap, label: Etap, type: slider, min: 0, max: 2, step: 1, value: 0 }
+steps:
+  - title: Glicerol i trzy cząsteczki kwasu
+    text: 'Z lewej glicerol: trzy atomy węgla i przy każdym grupa $-\text{OH}$. Z prawej trzy cząsteczki kwasu stearynowego – każda ma grupę $-\text{COOH}$ i długi łańcuch $\text{C}_{17}\text{H}_{35}-$.'
+    state: { kwas: stearynowy, etap: 0 }
+  - title: Co odejdzie jako woda?
+    text: 'Tak jak w estryfikacji kwasu octowego z etanolem: od kwasu odchodzi grupa $-\text{OH}$, a od alkoholu – atom wodoru. Tu dzieje się to w trzech miejscach.'
+    state: { kwas: stearynowy, etap: 1 }
+    focus: odchodzi
+  - title: Trzy wiązania estrowe
+    text: 'Atom węgla każdej grupy $-\text{CO}-$ łączy się z atomem tlenu glicerolu. Powstają trzy wiązania estrowe i jedna duża cząsteczka tłuszczu – tristearynian glicerolu.'
+    state: { kwas: stearynowy, etap: 2 }
+    focus: wiazanie-estrowe
+  - title: Trzy cząsteczki wody
+    text: 'Każde połączenie daje jedną cząsteczkę wody, razem $3\,\text{H}_2\text{O}$. W skrócie: glicerol + 3 cząsteczki kwasu → tłuszcz + 3 cząsteczki wody.'
+    state: { kwas: stearynowy, etap: 2 }
+    focus: woda
+  - title: Tłuszcz nienasycony
+    text: 'Z glicerolu i trzech cząsteczek kwasu oleinowego powstaje trioleinian glicerolu. Budowa jest taka sama, inny jest tylko łańcuch: limonkowy odcinek to wiązanie podwójne $\text{C}=\text{C}$ w każdej reszcie kwasu.'
+    state: { kwas: oleinowy, etap: 2 }
+    focus: kwasy
+  - title: Twoja kolej
+    text: 'Przesuń suwak przez wszystkie etapy dla kwasu oleinowego. Ile cząsteczek wody powstaje i ile wiązań estrowych ma jedna cząsteczka tłuszczu?'
+    state: { kwas: oleinowy, etap: 0 }
+parts:
+  - id: glicerol
+    name: Glicerol
+    text: 'Alkohol z trzema grupami $-\text{OH}$ – po jednej przy każdym atomie węgla.'
+  - id: kwasy
+    name: Trzy cząsteczki kwasu tłuszczowego
+    text: 'Grupa $-\text{COOH}$ i długi łańcuch węglowodorowy. W kwasie oleinowym w połowie łańcucha jest wiązanie podwójne.'
+  - id: odchodzi
+    name: Atomy, które odchodzą
+    text: 'Atom H z grupy $-\text{OH}$ glicerolu i grupa $-\text{OH}$ kwasu. W każdym rzędzie tworzą jedną cząsteczkę wody.'
+  - id: woda
+    name: Woda
+    text: 'Trzy cząsteczki $\text{H}_2\text{O}$ – po jednej z każdego połączenia glicerolu z kwasem.'
+  - id: wiazanie-estrowe
+    name: Wiązania estrowe
+    text: 'Fragmenty $-\text{O}-\text{CO}-$ łączące resztę glicerolu z trzema resztami kwasów tłuszczowych.'
+  - id: rownanie
+    name: Zapis słowny
+    text: 'Glicerol + 3 cząsteczki kwasu tłuszczowego → tłuszcz + 3 cząsteczki wody.'
+```
+
 **Glicerol ma aż trzy grupy $-\text{OH}$**. Dlatego jedna cząsteczka glicerolu może połączyć się jednocześnie z **trzema cząsteczkami wyższych kwasów tłuszczowych**. W każdym z trzech miejsc od kwasu odchodzi grupa $-\text{OH}$, a od glicerolu atom wodoru – razem powstają **trzy cząsteczki wody** oraz jedna duża cząsteczka tłuszczu z trzema wiązaniami estrowymi:
 
 $$
@@ -114,7 +171,7 @@ title: Proste łańcuchy i łańcuchy z kolankiem
 caption: 'Przesuwaj suwak temperatury. Na rysunku widać same długie łańcuchy reszt kwasów tłuszczowych (bez glicerolu i atomów wodoru). Żółte kropki oznaczają miejsca bliskiego styku między sąsiednimi łańcuchami.'
 height: 520
 markers: false
-params: { widok: upakowanie, przyklad: tluszcz }
+params: { widok: upakowanie, przyklad: tluszcz, etykiety: sp }
 controls:
   - { id: temperatura, label: Temperatura, type: slider, min: -20, max: 100, step: 1, value: 20, unit: "°C" }
 steps:

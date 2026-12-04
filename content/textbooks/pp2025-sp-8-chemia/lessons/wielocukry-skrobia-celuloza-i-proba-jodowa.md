@@ -106,6 +106,76 @@ Dlaczego nie używamy po prostu czystego jodu rozpuszczonego w zwykłej wodzie? 
 
 ### Co naprawdę dzieje się z jodem i skrobią?
 
+```scene
+model: chemia/proba-jodowa-skrobia
+title: Próba jodowa na spodeczku i w lupie
+caption: 'Wybierz próbkę z tabeli doświadczenia i dodaj kroplę płynu Lugola (roztworu jodu w wodnym roztworze KI). Lupa pokazuje kilka cząsteczek – kształty są uproszczone i nie w skali.'
+height: 500
+markers: false
+params: { probka: ziemniak, etap: 0, wniosek: true }
+controls:
+  - id: probka
+    label: Próbka
+    type: choice
+    options:
+      - { value: ziemniak, label: ziemniak }
+      - { value: chleb, label: chleb }
+      - { value: maka, label: mąka }
+      - { value: ryz, label: ryż }
+      - { value: jablko, label: jabłko }
+      - { value: cukier, label: cukier }
+      - { value: maslo, label: masło }
+      - { value: bialko, label: białko jaja }
+      - { value: twarog, label: twaróg }
+      - { value: wata, label: wata }
+      - { value: woda, label: woda (kontrola) }
+steps:
+  - title: Płyn Lugola na ziemniaku
+    text: 'Na spodeczku plasterek ziemniaka, nad nim zakraplacz z żółtobrunatnym płynem Lugola. Naciśnij **Dodaj płyn Lugola** i obserwuj barwę kropli.'
+    state: { probka: ziemniak, etap: 0, wniosek: true }
+  - title: Barwa granatowoczarna
+    text: 'Kropla ciemnieje do granatowoczarnej. Wynik jest dodatni: w ziemniaku jest skrobia.'
+    state: { probka: ziemniak, etap: 1, wniosek: true }
+    focus: plama
+  - title: Jod we wnętrzu spirali
+    text: 'W lupie łańcuch skrobi zwinięty w spiralę. Cząsteczki jodu wsuwają się do jej wnętrza i układają w rzędzie. Tak ułożony jod inaczej pochłania światło – dlatego widać granatową barwę.'
+    state: { probka: ziemniak, etap: 1, wniosek: true }
+    focus: jod
+  - title: 'Wata: celuloza bez tunelu'
+    text: 'Wata bawełniana to prawie czysta celuloza. Jej łańcuchy są proste i leżą ciasno obok siebie – jod nie ma gdzie się wsunąć. Barwa zostaje żółtobrunatna.'
+    state: { probka: wata, etap: 1, wniosek: true }
+    focus: celuloza
+  - title: Próba kontrolna
+    text: 'Na samej wodzie płyn Lugola zachowuje swoją wyjściową, żółtobrunatną barwę. Z nią porównujemy barwę na każdej próbce.'
+    state: { probka: woda, etap: 1, wniosek: true }
+    focus: plama
+  - title: Twoja kolej
+    text: 'Sprawdź kolejno pozostałe próbki z tabeli: chleb, mąkę, ryż, jabłko, cukier, masło, białko jaja i twaróg. Przed każdym naciśnięciem przycisku przewidź wynik.'
+    state: { probka: jablko, etap: 0, wniosek: true }
+parts:
+  - id: probka
+    name: Badana próbka
+    text: 'Produkt z tabeli doświadczenia, na białym spodeczku – na białym tle łatwo porównać barwy.'
+  - id: zakraplacz
+    name: Płyn Lugola
+    text: 'Roztwór jodu $\text{I}_2$ w wodnym roztworze jodku potasu $\text{KI}$. Ma barwę żółtobrunatną.'
+  - id: plama
+    name: Kropla na próbce
+    text: 'Granatowoczarna – w próbce jest skrobia. Żółtobrunatna – skrobi nie ma.'
+  - id: skrobia
+    name: Łańcuch skrobi
+    text: 'Reszty glukozy połączone w łańcuch zwinięty w spiralę. W jej wnętrzu jest wąski tunel.'
+  - id: celuloza
+    name: Łańcuchy celulozy
+    text: 'Proste, nierozgałęzione łańcuchy; co drugie ogniwo jest obrócone. Leżą ciasno obok siebie – nie tworzą tunelu.'
+  - id: jod
+    name: Cząsteczki jodu
+    text: 'Cząsteczka $\text{I}_2$ to dwa atomy jodu. W skrobi wsuwają się do wnętrza spirali, w innych próbkach zostają wolne.'
+  - id: wynik
+    name: Wynik próby
+    text: 'Porównanie barwy przed i po dodaniu płynu Lugola oraz wniosek: wynik dodatni albo ujemny.'
+```
+
 Gdy kropla brunatnego płynu Lugola dotknie produktu ze skrobią, niemal natychmiast pojawia się intensywna, **ciemnogranatowa (granatowoczarna)** barwa. Skąd bierze się tak spektakularna zmiana koloru?
 
 Pamiętasz, że łańcuchy skrobi zwijają się w **spiralę (helisę)**? Wnętrze takiej spirali tworzy mikroskopijny, pusty tunel o idealnej średnicy! Cząsteczki jodu **wślizgują się do środka tego spiralnego tunelu jak koraliki wkładane do cienkiej rurki**. Ustawione w równym rzędzie wewnątrz spirali skrobi zaczynają zupełnie inaczej pochłaniać światło – i dlatego nasze oczy widzą głęboki, ciemnogranatowy kolor!

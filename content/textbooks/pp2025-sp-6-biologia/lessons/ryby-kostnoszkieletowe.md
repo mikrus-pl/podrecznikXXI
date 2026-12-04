@@ -15,6 +15,71 @@ keywords: [ryby kostnoszkieletowe, skrzela, pokrywy skrzelowe, łuski, śluz, p�
 
 Oto zagadka, która potrafi zaskoczyć nawet dorosłych: w jednym litrze powietrza znajduje się około **30 razy więcej tlenu** niż w jednym litrze wody w jeziorze! A mimo to okoń albo karp wyjęty z wody na brzeg zaczyna rozpaczliwie otwierać pysk i w ciągu kilku minut dusi się. Jak to możliwe, skoro wokół niego jest przecież całe morze tlenu?
 
+Zanim przeczytasz odpowiedź, zobacz, co dzieje się ze skrzelami ryby w wodzie i na powietrzu.
+
+```scene
+model: biologia/ryba-skrzela
+title: 'Skrzela w wodzie i na powietrzu'
+caption: 'U góry głowa okonia: przez pokrywę skrzelową widać skrzela. U dołu jeden łuk skrzelowy w powiększeniu. Rysunek jest uproszczony – prawdziwy łuk ma setki listków, tu jest ich 13. Białe kropki to tlen.'
+height: 480
+start: steps
+controls:
+  - id: srodowisko
+    label: Ryba jest
+    type: choice
+    value: woda
+    options:
+      - { value: woda, label: w wodzie }
+      - { value: powietrze, label: na powietrzu }
+steps:
+  - title: 'Skrzela pod pokrywą'
+    text: 'Po bokach głowy, pod twardą **pokrywą skrzelową**, leżą **skrzela**. Na rysunku widać je przez pokrywę jak na prześwietleniu. Lupa pokazuje jeden łuk skrzelowy w powiększeniu.'
+    focus: skrzela
+    state: { srodowisko: woda, faza: 0 }
+  - title: 'Listki skrzelowe w wodzie'
+    text: 'Z łuku wyrastają cienkie, gęsto ukrwione **listki skrzelowe**. W wodzie każdy listek jest rozłożony osobno i woda opływa go z obu stron. Tlen rozpuszczony w wodzie (białe kropki) dociera do całej powierzchni listków.'
+    focus: listki-skrzelowe
+    state: { srodowisko: woda, faza: 0 }
+  - title: 'Pysk otwarty: woda wpływa'
+    text: 'Ryba otwiera pysk i zasysa porcję wody. Pokrywy skrzelowe przylegają wtedy do ciała.'
+    state: { srodowisko: woda, faza: 1 }
+  - title: 'Pokrywa uchylona: woda wypływa'
+    text: 'Ryba zamyka pysk i uchyla pokrywy. Woda przepływa między listkami skrzelowymi i wypływa spod pokryw. Kliknij **Pompuj**, żeby zobaczyć oba ruchy po kolei.'
+    state: { srodowisko: woda, faza: 2 }
+  - title: 'Ryba na powietrzu'
+    text: 'Bez podparcia wody listki zapadają się i sklejają w jedną mokrą wiązkę. Tlenu jest wokół około 30 razy więcej niż w wodzie, ale styka się z nim tylko zewnętrzna powierzchnia wiązki.'
+    state: { srodowisko: powietrze, faza: 0 }
+  - title: 'Powierzchnia wymiany gazowej'
+    text: 'Pasek pod rysunkiem pokazuje, jaka część powierzchni listków może pobierać tlen. W wodzie – cała. Na powietrzu zostaje niewielka część, a listki dodatkowo wysychają. Dlatego ryba się dusi, choć tlenu jest pod dostatkiem.'
+    focus: powierzchnia
+    state: { srodowisko: powietrze, faza: 0 }
+  - title: 'Twoja kolej'
+    text: 'Przełączaj **w wodzie** i **na powietrzu** i obserwuj listki oraz pasek. Na powietrzu kliknij **Pompuj**: czy ruchy pyska i pokryw pomogą rybie?'
+    state: { srodowisko: woda, faza: 0 }
+parts:
+  - id: pysk
+    name: Pysk
+    text: 'Otwarty pysk zasysa wodę. Gdy ryba go zamyka, woda może odpłynąć tylko przez skrzela.'
+  - id: pokrywa-skrzelowa
+    name: Pokrywa skrzelowa (wieczko)
+    text: 'Twarda, ruchoma płytka z boku głowy. Osłania delikatne skrzela, a uchylona wypuszcza wodę, która przez nie przepłynęła.'
+  - id: skrzela
+    name: Skrzela
+    text: 'Leżą pod pokrywami skrzelowymi, po obu stronach głowy. Czerwony kolor to krew, która płynie w listkach skrzelowych.'
+  - id: luk-skrzelowy
+    name: Łuk skrzelowy
+    text: 'Kostne rusztowanie skrzeli. Wyrastają z niego listki skrzelowe.'
+  - id: listki-skrzelowe
+    name: Listki skrzelowe
+    text: 'Cienkie, delikatne i gęsto ukrwione. Przez ich powierzchnię tlen przenika z wody do krwi. Na powietrzu sklejają się ze sobą.'
+  - id: tlen
+    name: Tlen
+    text: 'Białe kropki. W wodzie tlenu jest mało, więc ryba potrzebuje dużej powierzchni, żeby go wyłapać. W powietrzu jest go około 30 razy więcej – tyle razy więcej jest kropek.'
+  - id: powierzchnia
+    name: Powierzchnia wymiany gazowej
+    text: 'Część powierzchni listków, która styka się z wodą albo z powietrzem i może pobierać tlen. Liczba jest policzona z rysunku: jest umowna, ale pokazuje skalę straty.'
+```
+
 Odpowiedź kryje się w budowie **skrzeli**. Skrzela ryby składają się z tysięcy cieniutkich, bardzo delikatnych i gęsto ukrwionych **listków skrzelowych**. Wyobraź sobie miękki pędzelek malarski albo puszek z ptasiego piórka zanurzony w szklance wody – w wodzie każdy włosek swobodnie się rozkłada i obmywa go prąd wody niosący rozpuszczony tlen.
 
 Kiedy jednak wyjmiesz mokry pędzelek na powietrze, wszystkie włoski natychmiast sklejają się w jeden cienki, zbity sopel. Dokładnie to samo dzieje się z listkami skrzelowymi ryby! Bez podparcia wody delikatne listki natychmiast zapadają się i sklejają w jedną mokrą bryłę. Ryba traci niemal całą powierzchnię wymiany gazowej, a powietrze dodatkowo wysusza nabłonek skrzeli (tlen przenika do krwi dopiero po rozpuszczeniu w warstwie wody) – ryba szybko się więc dusi.
@@ -24,6 +89,83 @@ Ta jedna obserwacja pokazuje, jak doskonale ryby są dopasowane do podwodnego ś
 ## Jak pokonać opór wody? Przystosowania ryb
 
 Spróbuj przebiec kilka metrów po pas w wodzie w basenie. Od razu poczujesz, jak mocno woda hamuje każdy ruch! Nie ma w tym nic dziwnego: **woda jest około 800 razy gęstsza od powietrza**. Aby sprawnie pływać, oddychać, czuć otoczenie i utrzymywać się na wybranej głębokości w tak gęstym środowisku, ryby kostnoszkieletowe wykształciły zestaw wyjątkowych przystosowań.
+
+```scene
+model: biologia/ryba-przystosowania
+title: 'Okoń: przystosowania do życia w wodzie'
+caption: 'Okoń z boku, w toni wodnej. Pęcherz pławny widać w obrysie ciała jak na prześwietleniu. Przyciski pod rysunkiem zmieniają ilość gazu w pęcherzu. Model uproszczony, kolory umowne.'
+height: 480
+start: steps
+controls:
+  - id: gaz
+    label: Gaz w pęcherzu pławnym
+    type: choice
+    value: rownowaga
+    options:
+      - { value: mniej, label: mniej }
+      - { value: rownowaga, label: w sam raz }
+      - { value: wiecej, label: więcej }
+steps:
+  - title: 'Opływowy kształt ciała'
+    text: 'Ciało okonia zwęża się z przodu i z tyłu, a głowa przechodzi w tułów bez szyi. Woda opływa taki **wrzecionowaty kształt** gładko, prawie bez wirów, które hamowałyby ruch.'
+    focus: ksztalt-ciala
+    state: { gaz: rownowaga }
+  - title: 'Łuski jak dachówki'
+    text: 'Każda **łuska** zachodzi na następną, a jej wolny brzeg jest zwrócony ku ogonowi. Woda płynie od pyska do ogona, więc ześlizguje się po łuskach i ich nie podważa. Skórę pokrywa też **śluz**, który zmniejsza tarcie.'
+    focus: luski
+    state: { gaz: rownowaga }
+  - title: 'Pokrywa skrzelowa'
+    text: 'Twarda **pokrywa skrzelowa** osłania delikatne skrzela – widać je pod nią jak na prześwietleniu. Jej ruchy przepychają wodę przez skrzela także wtedy, gdy ryba stoi w miejscu.'
+    focus: pokrywa-skrzelowa
+    state: { gaz: rownowaga }
+  - title: 'Pęcherz pławny: więcej gazu'
+    text: 'W jamie ciała leży **pęcherz pławny** wypełniony gazem. Gdy gazu przybywa, pęcherz się powiększa. Masa ryby prawie się nie zmienia, ale ciało zajmuje więcej miejsca: staje się mniej gęste niż woda i się unosi.'
+    state: { gaz: wiecej, zaznacz: pecherz-plawny }
+  - title: 'Pęcherz pławny: mniej gazu'
+    text: 'Gdy gazu ubywa, pęcherz się kurczy. Ciało zajmuje mniej miejsca przy tej samej masie, więc jest gęstsze niż woda i opada.'
+    state: { gaz: mniej, zaznacz: pecherz-plawny }
+  - title: 'W sam raz: ryba wisi w toni'
+    text: 'Przy odpowiedniej ilości gazu ciało jest tak samo gęste jak woda. Ryba nie unosi się i nie opada – utrzymuje głębokość bez machania płetwami.'
+    state: { gaz: rownowaga, zaznacz: pecherz-plawny }
+  - title: 'Linia boczna'
+    text: 'Wzdłuż boku biegnie rząd drobnych otworków – **linia boczna**. Otworki prowadzą do kanału z receptorami, które wyczuwają drgania i ruch wody. Dzięki nim ryba omija przeszkody w mętnej wodzie i wyczuwa inne zwierzęta.'
+    focus: linia-boczna
+    state: { gaz: rownowaga }
+  - title: 'Twoja kolej'
+    text: 'Kliknij **więcej**, a gdy ryba zbliży się do powierzchni – **w sam raz**. Czy potrafisz zatrzymać ją tuż pod powierzchnią, a potem tuż nad dnem? Na koniec przejdź do **Odkrywaj** i obejrzyj wszystkie elementy.'
+    state: { gaz: rownowaga }
+parts:
+  - id: ksztalt-ciala
+    name: Opływowy kształt ciała
+    text: 'Wrzecionowate ciało zwęża się z przodu i z tyłu. Głowa łączy się z tułowiem bez szyi, więc woda opływa rybę gładko.'
+  - id: luski
+    name: Łuski i śluz
+    text: 'Cienkie, kostne łuski zachodzą na siebie jak dachówki – od głowy ku ogonowi. Śluz na skórze zmniejsza tarcie o wodę i chroni przed bakteriami, grzybami i pasożytami.'
+  - id: pokrywa-skrzelowa
+    name: Pokrywa skrzelowa i skrzela
+    text: 'Twarda, ruchoma pokrywa (wieczko) osłania skrzela. Ruchy pyska i pokryw działają jak pompka, która przepycha wodę przez listki skrzelowe.'
+  - id: pecherz-plawny
+    name: Pęcherz pławny
+    text: 'Narząd wypełniony gazem. Więcej gazu – ryba się unosi, mniej – opada. Dzięki niemu ryba utrzymuje głębokość bez wysiłku.'
+  - id: linia-boczna
+    name: Linia boczna
+    text: 'Narząd zmysłu: rząd otworków wzdłuż obu boków ciała. Odbiera drgania, prądy i zmiany ciśnienia wody.'
+  - id: pletwy-piersiowe
+    name: Płetwy piersiowe (parzyste)
+    text: 'Po bokach ciała, tuż za pokrywami skrzelowymi. Sterowanie, hamowanie, równowaga i powolne manewry.'
+  - id: pletwy-brzuszne
+    name: Płetwy brzuszne (parzyste)
+    text: 'Na spodzie ciała, dalej ku tyłowi niż piersiowe. Pomagają utrzymać równowagę, skręcać i zatrzymywać się.'
+  - id: pletwa-grzbietowa
+    name: Płetwa grzbietowa (nieparzysta)
+    text: 'Na grzbiecie – okoń ma dwie. Stabilizator: nie pozwala rybie przewrócić się na bok.'
+  - id: pletwa-ogonowa
+    name: Płetwa ogonowa (nieparzysta)
+    text: 'Na końcu ogona. Główny napęd: ruchy ogona na boki odpychają wodę i pchają rybę do przodu.'
+  - id: pletwa-odbytowa
+    name: Płetwa odbytowa (nieparzysta)
+    text: 'Na spodzie ciała, między odbytem a płetwą ogonową. Dodatkowy stabilizator przy szybkim pływaniu.'
+```
 
 Odkryj je krok po kroku – każde z nich rozwiązuje konkretny problem podwodnego życia.
 
@@ -70,6 +212,56 @@ Zamiast nóg ryby mają **płetwy** – fałdy skóry rozpięte na kostnych prom
 - **płetwy parzyste** – występują parami (po jednej z prawej i lewej strony ciała); odpowiadają kończynom kręgowców lądowych,
 - **płetwy nieparzyste** – ustawione są pojedynczo (w jednym rzędzie) wzdłuż środkowej płaszczyzny ciała (na grzbiecie, ogonie i od spodu).
 
+```scene
+model: biologia/ryba-przystosowania
+title: 'Płetwy okonia: parzyste i nieparzyste'
+caption: 'Ten sam okoń co wcześniej. Płetwy, o których mowa w kroku, są wyróżnione kolorem. Z boku widać po jednej płetwie z każdej pary.'
+height: 460
+start: steps
+params: { pecherz: false }
+steps:
+  - title: 'Płetwy parzyste'
+    text: '**Płetwy parzyste** rosną parami: jedna z lewej, druga z prawej strony ciała. Okoń ma dwie takie pary – **piersiowe** i **brzuszne**.'
+    state: { zaznacz: parzyste, napis: 'płetwy parzyste|piersiowe i brzuszne' }
+  - title: 'Płetwy piersiowe'
+    text: 'Leżą po bokach ciała, tuż za pokrywami skrzelowymi. Służą do sterowania, hamowania i powolnego manewrowania – ryba potrafi dzięki nim nawet się cofać.'
+    focus: pletwy-piersiowe
+    state: { zaznacz: '', napis: 'płetwy piersiowe|stery i hamulce' }
+  - title: 'Płetwy brzuszne'
+    text: 'Wyrastają na spodzie ciała, nieco dalej ku tyłowi niż piersiowe. Pomagają utrzymać równowagę, skręcać i zatrzymywać się.'
+    focus: pletwy-brzuszne
+    state: { zaznacz: '', napis: 'płetwy brzuszne|równowaga i skręty' }
+  - title: 'Płetwy nieparzyste'
+    text: '**Płetwy nieparzyste** stoją pojedynczo, w jednej linii wzdłuż środka ciała: na grzbiecie, na końcu ogona i od spodu.'
+    state: { zaznacz: nieparzyste, napis: 'płetwy nieparzyste|grzbietowa, ogonowa i odbytowa' }
+  - title: 'Płetwa ogonowa: napęd'
+    text: 'Znajduje się na samym końcu ogona. Silne ruchy ogona na boki odpychają wodę i pchają rybę do przodu – to **główny napęd**.'
+    focus: pletwa-ogonowa
+    state: { zaznacz: '', napis: 'płetwa ogonowa|główny napęd' }
+  - title: 'Grzbietowa i odbytowa: stabilizatory'
+    text: 'Płetwa **grzbietowa** (u okonia są dwie) i **odbytowa** (na spodzie ciała, między odbytem a płetwą ogonową) działają jak kil żaglówki: nie pozwalają rybie przewrócić się na bok.'
+    state: { zaznacz: 'pletwa-grzbietowa,pletwa-odbytowa', napis: 'grzbietowa i odbytowa|stabilizatory' }
+  - title: 'Twoja kolej'
+    text: 'Przejdź do **Odkrywaj** i klikaj płetwy. Zanim przeczytasz opis, odpowiedz: parzysta czy nieparzysta? Napęd, ster czy stabilizator?'
+    state: { zaznacz: '', napis: '' }
+parts:
+  - id: pletwy-piersiowe
+    name: Płetwy piersiowe
+    text: '**Parzyste.** Po bokach ciała, tuż za pokrywami skrzelowymi. Sterowanie kierunkiem, hamowanie, równowaga i powolne manewry.'
+  - id: pletwy-brzuszne
+    name: Płetwy brzuszne
+    text: '**Parzyste.** Na spodzie ciała, dalej ku tyłowi niż piersiowe. Równowaga, skręcanie, zanurzanie i zatrzymywanie się.'
+  - id: pletwa-grzbietowa
+    name: Płetwa grzbietowa
+    text: '**Nieparzysta.** Na grzbiecie; u okonia dwie, jedna za drugą. Stabilizator – działa jak kil żaglówki.'
+  - id: pletwa-ogonowa
+    name: Płetwa ogonowa
+    text: '**Nieparzysta.** Na samym końcu ogona. Główny napęd, pomaga też w gwałtownych zwrotach.'
+  - id: pletwa-odbytowa
+    name: Płetwa odbytowa
+    text: '**Nieparzysta.** Na spodzie ciała, między odbytem a płetwą ogonową. Dodatkowy stabilizator.'
+```
+
 | grupa płetw | nazwa płetwy | położenie | główna rola podczas pływania |
 |---|---|---|---|
 | **parzyste** | **piersiowe** | po bokach ciała, tuż za pokrywami skrzelowymi | sterowanie kierunkiem (w boki, w górę i w dół), hamowanie, utrzymywanie równowagi, powolne manewrowanie (a nawet cofanie!) |
@@ -96,6 +288,61 @@ Dla wielu ryb tarło wiąże się z jednymi z najbardziej niesamowitych podróż
 ### Jak przebiega rozmnażanie i rozwój?
 
 U niemal wszystkich ryb kostnoszkieletowych zachodzi **zapłodnienie zewnętrzne** w wodzie. Samica składa w wodzie jaja zwane **ikrą** (otoczone cienką, miękką osłonką bez twardej skorupki), a płynący obok samiec natychmiast polewa je białawym płynem z milionami plemników zwanym **mleczem**. Komórki rozrodcze łączą się w toni wodnej, poza ciałem samicy.
+
+```scene
+model: biologia/ryba-rozwoj
+title: 'Od ikry do dorosłej ryby'
+caption: 'Cztery etapy rozwoju ryby kostnoszkieletowej. Rysunki nie są w jednej skali – przy każdym podano przybliżoną wielkość (dla okonia). Suwak zmienia zapas w woreczku żółtkowym larwy.'
+height: 500
+start: steps
+markers: false
+controls:
+  - { id: zoltko, label: Zapas w woreczku żółtkowym, type: slider, min: 0, max: 100, step: 10, value: 100, unit: "%" }
+steps:
+  - title: 'Ikra'
+    text: 'Zapłodnione jajo otacza cienka, miękka osłonka. W środku rozwija się zarodek, owinięty wokół kuli **żółtka** – zapasu pokarmu. Tlen przenika do niego wprost z wody.'
+    focus: ikra
+    state: { zoltko: 100 }
+  - title: 'Larwa z woreczkiem żółtkowym'
+    text: 'Po wykluciu rybka jest prawie przezroczysta i nie ma jeszcze łusek ani osobnych płetw. Pod brzuchem nosi **woreczek żółtkowy** – resztę zapasu z jaja.'
+    focus: larwa
+    state: { zoltko: 100 }
+  - title: 'Zapas maleje'
+    text: 'Larwa rośnie, a składniki odżywcze czerpie z woreczka, więc woreczek jest coraz mniejszy. Przesuń suwak i zobacz, jak się kurczy.'
+    focus: woreczek-zoltkowy
+    state: { zoltko: 40 }
+  - title: 'Woreczek wchłonięty'
+    text: 'Zapas się skończył. Od tej chwili młoda ryba musi zdobywać pokarm z wody, na przykład drobny plankton.'
+    focus: larwa
+    state: { zoltko: 0 }
+  - title: 'Narybek'
+    text: 'Młoda ryba ma już ukształtowane płetwy i łuski. Wygląda jak miniatura dorosłej. Zmiany były stopniowe – bez tak gruntownej przebudowy ciała, jaką poznasz u płazów.'
+    focus: narybek
+    state: { zoltko: 0 }
+  - title: 'Dorosła ryba'
+    text: 'Po kilku miesiącach albo latach – zależnie od gatunku – ryba dojrzewa i może przystąpić do tarła. Cykl zaczyna się od nowa.'
+    focus: dorosla-ryba
+    state: { zoltko: 0 }
+  - title: 'Twoja kolej'
+    text: 'Porównaj larwę i narybek. Co zniknęło, a co się pojawiło? Ustaw suwak tak, żeby w woreczku została połowa zapasu.'
+    state: { zoltko: 100 }
+parts:
+  - id: ikra
+    name: Zapłodnione jajo (ikra)
+    text: 'Jajo w miękkiej osłonce, bez twardej skorupki. Zarodek korzysta z żółtka, a tlen pobiera z otaczającej wody.'
+  - id: larwa
+    name: Larwa (wylęg)
+    text: 'Prawie przezroczysta rybka tuż po wykluciu. Zamiast osobnych płetw ma jeden fałd skóry wokół ciała.'
+  - id: woreczek-zoltkowy
+    name: Woreczek żółtkowy
+    text: 'Zapas pokarmu pod brzuchem larwy. Wystarcza do czasu, aż larwa podrośnie i zacznie zdobywać pokarm.'
+  - id: narybek
+    name: Narybek
+    text: 'Młoda ryba po wchłonięciu woreczka żółtkowego. Ma płetwy i łuski, zdobywa pokarm bez pomocy zapasu z jaja.'
+  - id: dorosla-ryba
+    name: Dorosła ryba
+    text: 'Osobnik dojrzały – może przystąpić do tarła.'
+```
 
 Rozwój większości ryb kostnoszkieletowych przebiega w czterech wyraźnych etapach – ze stadium **larwy** (wylęgu), lecz bez tak gruntownej przebudowy ciała jak przeobrażenie u płazów:
 

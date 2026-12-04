@@ -34,6 +34,98 @@ Zwróć uwagę na skład pierwiastkowy: kwasy tłuszczowe, tłuszcze oraz wszyst
 | **Dwucukry (disacharydy)** | $\text{C}$, $\text{H}$, $\text{O}$ | Dwie połączone reszty cukrów prostych (po odłączeniu $\text{H}_2\text{O}$). **Sacharoza** ($\text{C}_{12}\text{H}_{22}\text{O}_{11}$) = reszta glukozy + reszta fruktozy. | Białe kryształy, słodki smak, świetna rozpuszczalność w wodzie, odczyn obojętny, roztwór nie przewodzi prądu; przy ogrzewaniu karmelizuje, a potem zwęgla się. | Cukier spożywczy (z buraków cukrowych i trzciny cukrowej); słodzenie, konserwowanie przetworów (dżemy, syropy). |
 | **Wielocukry (polisacharydy)** | $\text{C}$, $\text{H}$, $\text{O}$ | Setki i tysiące reszt glukozowych: $(\text{C}_6\text{H}_{10}\text{O}_5)_n$. **Skrobia** – łańcuchy spiralne i rozgałęzione; **celuloza** – proste, sztywne włókna. | Bez słodkiego smaku, nierozpuszczalne w zimnej wodzie. Skrobia w gorącej wodzie tworzy **kleik** i barwi się z jodem na granatowo; celuloza nie tworzy kleiku i nie reaguje z jodem. | Skrobia: zapas energii u roślin i źródło energii dla człowieka (zagęstniki, krochmal, kleje). Celuloza: ściany komórkowe roślin, **błonnik** w diecie, papier, bawełna, drewno. |
 
+## Przypomnij sobie w obrazie
+
+Dwa doświadczenia, które najczęściej wracają na sprawdzianie. W każdym kroku najpierw odpowiedz na pytanie, a dopiero potem przejdź dalej.
+
+```scene
+model: chemia/kwasy-tluszczowe-woda-bromowa
+title: 'Przypomnij: woda bromowa i kwasy tłuszczowe'
+caption: 'Probówka 1 – sama woda bromowa (próba kontrolna), 2 – kwas oleinowy, 3 – kwas stearynowy. Lupa pokazuje środek łańcucha jednego kwasu.'
+height: 500
+markers: false
+params: { lupa: oleinowy, nasycony: stearynowy, etap: 0, wniosek: false }
+controls:
+  - id: lupa
+    label: Lupa
+    type: choice
+    options: [{ value: oleinowy, label: probówka 2 }, { value: nasycony, label: probówka 3 }]
+steps:
+  - title: Która probówka się odbarwi?
+    text: 'Do wody bromowej w probówce 2 dodajemy kwas oleinowy, a w probówce 3 – kwas stearynowy. Odpowiedz, zanim naciśniesz **Dodaj kwasy**.'
+    state: { lupa: oleinowy, etap: 0, wniosek: false }
+  - title: Sprawdź
+    text: 'Odbarwia się tylko probówka 2. Kwas oleinowy ma w łańcuchu wiązanie $\text{C}=\text{C}$: jedna kreska się otwiera i przyłączają się dwa atomy bromu.'
+    state: { lupa: oleinowy, etap: 1, wniosek: true }
+    focus: wiazanie-podwojne
+  - title: Dlaczego kwas stearynowy nie reaguje?
+    text: 'Spójrz w lupie na środek łańcucha kwasu stearynowego. Dlaczego brom nie ma się gdzie przyłączyć?'
+    state: { lupa: nasycony, etap: 0, wniosek: false }
+  - title: Sprawdź
+    text: 'Każdy atom węgla w łańcuchu ma już cztery wiązania pojedyncze. Cząsteczka $\text{Br}_2$ odbija się, a barwa wody bromowej zostaje.'
+    state: { lupa: nasycony, etap: 1, wniosek: true }
+    focus: lancuch
+parts:
+  - id: probowka-oleinowy
+    name: Probówka 2 – kwas oleinowy
+    text: 'Kwas nienasycony – odbarwia wodę bromową.'
+  - id: probowka-nasycony
+    name: Probówka 3 – kwas stearynowy
+    text: 'Kwas nasycony – barwa wody bromowej się nie zmienia.'
+  - id: wiazanie-podwojne
+    name: Wiązanie podwójne C=C
+    text: 'Miejsce, w którym przyłącza się brom.'
+  - id: lancuch
+    name: Środek łańcucha
+    text: 'Atomy węgla i wodoru; małe liczby to numery atomów węgla liczone od węgla grupy $-\text{COOH}$.'
+```
+
+```scene
+model: chemia/bialko-wysalanie-i-denaturacja
+title: 'Przypomnij: wysalanie i denaturacja'
+caption: 'Probówka z roztworem białka jaja i lupa: cząsteczki białka (koraliki) i cząsteczki wody (niebieskie kropki). Model umowny.'
+height: 500
+markers: false
+params: { odczynnik: nacl, etap: 0, wniosek: true }
+controls:
+  - id: odczynnik
+    label: Odczynnik
+    type: choice
+    options: [{ value: nacl, label: roztwór NaCl }, { value: etanol, label: etanol }]
+  - { id: etap, label: Etap, type: slider, min: 0, max: 2, step: 1, value: 0 }
+steps:
+  - title: Co chroni cząsteczki białka?
+    text: 'Przyjrzyj się cząsteczkom białka w wodzie. Co je otacza i dlaczego nie sklejają się ze sobą?'
+    state: { odczynnik: nacl, etap: 0, wniosek: true }
+  - title: Sprawdź
+    text: 'Każdą cząsteczkę otacza otoczka wodna. Oddziela ona cząsteczki białka od siebie.'
+    state: { odczynnik: nacl, etap: 0, wniosek: true }
+    focus: otoczka
+  - title: Co zrobi stężony roztwór NaCl?
+    text: 'Dodajemy stężony roztwór $\text{NaCl}$. Co stanie się z otoczką wodną, a co z kształtem cząsteczek? Po dolaniu dużej ilości wody – co z osadem?'
+    state: { odczynnik: nacl, etap: 0, wniosek: true }
+  - title: Sprawdź
+    text: 'Jony soli zabierają wodę z otoczek i cząsteczki zlepiają się w osad, ale zachowują kształt. Po dolaniu wody otoczki wracają i osad się rozpuszcza – wysalanie jest odwracalne. Przesuń suwak przez etapy $1$ i $2$, żeby to zobaczyć.'
+    state: { odczynnik: nacl, etap: 2, wniosek: true }
+  - title: A po etanolu?
+    text: 'Białko ścięte etanolem zalewamy dużą ilością wody. Czy osad zniknie?'
+    state: { odczynnik: etanol, etap: 2, wniosek: false }
+  - title: Sprawdź
+    text: 'Nie. Łańcuchy są rozwinięte i splątane, a woda nie przywraca ich kształtu. Denaturacja jest nieodwracalna.'
+    state: { odczynnik: etanol, etap: 2, wniosek: true }
+    focus: bialko
+parts:
+  - id: otoczka
+    name: Otoczka wodna
+    text: 'Cząsteczki wody wokół cząsteczki białka.'
+  - id: bialko
+    name: Cząsteczki białka
+    text: 'Zwinięte – białko działa; rozwinięte i splątane – zdenaturowane.'
+  - id: osad
+    name: Osad
+    text: 'Zlepione albo ścięte cząsteczki białka.'
+```
+
 ## Białka pod lupą: koagulacja odwracalna, denaturacja i próba ze stężonym kwasem azotowym(V)
 
 Właściwości białek to jedno z ulubionych zagadnień na sprawdzianach – szczególnie różnica między dwoma procesami, w których roztwór białka jaja mętnieje i wytrąca biały osad. Dlaczego jeden z nich można cofnąć zwykłą wodą, a drugiego nie?

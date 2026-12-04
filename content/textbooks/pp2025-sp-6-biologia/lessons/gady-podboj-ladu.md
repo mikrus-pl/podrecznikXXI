@@ -57,6 +57,79 @@ W Polsce nie występują w naturze – to wielkie, egzotyczne gady drapieżne tr
 
 Aby na stałe opuścić staw i przetrwać w suchym słońcu, gady musiały rozwiązać cztery wielkie problemy: jak nie stracić wody ze skóry, jak wydajnie oddychać bez pomocy skóry, jak sprawnie biegać po twardym lub sypkim podłożu oraz jak rozmnażać się z dala od wody.
 
+Najpierw zobacz każde z tych rozwiązań na rysunku – obok tego, jak z tym samym problemem radzi sobie płaz.
+
+```scene
+model: biologia/gad-przystosowania-do-ladu
+title: 'Cztery problemy lądu i cztery rozwiązania gada'
+caption: 'U góry jaszczurka zwinka (płuca widać jak na prześwietleniu), niżej porównanie z żabą. Wybierz przystosowanie przyciskiem albo kliknij skórę, płuca, nogi lub jaja jaszczurki. Rysunki są schematyczne, nie w skali.'
+height: 500
+start: steps
+markers: false
+controls:
+  - id: pokaz
+    label: Przystosowanie
+    type: choice
+    value: skora
+    options:
+      - { value: skora, label: skóra }
+      - { value: pluca, label: płuca }
+      - { value: konczyny, label: kończyny }
+      - { value: jajo, label: jajo }
+steps:
+  - title: 'Problem pierwszy: wysychanie'
+    text: 'Na lądzie woda z ciała paruje. Skóra żaby jest cienka i wilgotna – woda przechodzi przez nią bez przeszkód (niebieskie strzałki). Skórę jaszczurki okrywają **rogowe łuski** ułożone jak dachówki. Woda pod nimi zostaje.'
+    state: { pokaz: skora }
+  - title: 'Problem drugi: tlen'
+    text: 'Przez szczelną, suchą skórę nie przejdzie też tlen, więc gad oddycha **tylko płucami**. Płuco żaby to prosty worek. Płuco jaszczurki dzielą **przegrody**: ściana, przez którą tlen przenika do krwi, jest dzięki nim na tym rysunku około trzy razy dłuższa. Pokazują to paski pod płucami.'
+    state: { pokaz: pluca }
+  - title: 'Problem trzeci: twarde podłoże'
+    text: 'Palce żaby łączy błona pławna, dobra do pływania. Palce jaszczurki są wolne i zakończone **pazurami**, które zaczepiają się o korę, skałę i piasek.'
+    state: { pokaz: konczyny }
+  - title: 'Problem czwarty: rozmnażanie bez stawu'
+    text: 'Skrzek żaby ma tylko galaretowatą osłonkę, więc poza wodą wysycha. Jaszczurka składa na lądzie **jaja w skórzastej skorupce**. U góry jaja leżą w dołku w piasku, a w ramce jedno z nich jest przecięte.'
+    state: { pokaz: jajo }
+  - title: 'Własny basen w jaju'
+    text: 'Zarodek leży w **owodni** – woreczku wypełnionym płynem. Płyn chroni go przed wyschnięciem i wstrząsami, tak jak woda stawu chroni kijankę.'
+    state: { pokaz: jajo }
+    focus: owodnia
+  - title: 'Zapas pokarmu'
+    text: 'Żółty woreczek to **żółtko** – zapas pokarmu, z którego zarodek buduje ciało. Starcza go aż do wyklucia, dlatego z jaja wychodzi od razu mała jaszczurka, a nie larwa. To **rozwój prosty**.'
+    state: { pokaz: jajo }
+    focus: zoltko
+  - title: 'Twoja kolej'
+    text: 'Przełączaj przystosowania przyciskami pod rysunkiem. Przy każdym powiedz, jaki problem lądu rozwiązuje i czego brakuje płazowi po lewej stronie.'
+    state: { pokaz: skora }
+parts:
+  - id: skora
+    name: Skóra z rogowymi łuskami
+    text: '**Sucha i gruba**, bez gruczołów śluzowych. Rogowe łuski zachodzą na siebie i nie przepuszczają wody. Rogowa warstwa nie rośnie, więc gad co pewien czas ją zrzuca – to **linienie**.'
+  - id: pluca
+    name: Płuca
+    text: 'Podzielone **przegrodami** (gąbczaste) – mają dużo większą powierzchnię wymiany gazowej niż workowate płuca płaza. Powietrze wciągają ruchy klatki piersiowej.'
+  - id: konczyny
+    name: Kończyny z pazurami
+    text: 'Dwie pary nóg rozstawionych po bokach tułowia. Palce kończą się **pazurami** – ułatwiają wspinanie się, bieganie po piasku i kopanie dołków na jaja.'
+  - id: jajo
+    name: Jaja składane na lądzie
+    text: 'Samica zakopuje je w ciepłym piasku albo w ziemi. Zapłodnienie jest **wewnętrzne**, więc plemniki nie potrzebują wody stawu.'
+  - id: skorupka
+    name: Skorupka
+    text: 'U jaszczurek i węży **skórzasta**, u żółwi i krokodyli twarda, wapienna. Chroni wnętrze jaja przed wyschnięciem.'
+  - id: owodnia
+    name: Owodnia
+    text: 'Błona, która tworzy wokół zarodka woreczek z płynem – „prywatny mały basen” wewnątrz jaja.'
+  - id: zoltko
+    name: Żółtko
+    text: 'Zapas pokarmu dla zarodka na cały czas rozwoju w jaju.'
+  - id: zarodek
+    name: Zarodek
+    text: 'Rozwija się w jaju bez stadium larwy. Wykluwa się jako mała jaszczurka, która oddycha płucami i od razu żyje na lądzie.'
+  - id: plaz
+    name: Płaz dla porównania
+    text: 'Żaba: cienka, wilgotna skóra, workowate płuca i oddychanie przez skórę, palce bez pazurów, skrzek składany do wody. Każda z tych cech wiąże płaza z wilgocią.'
+```
+
 Odkryj krok po kroku wszystkie cztery rozwiązania!
 
 ```steps

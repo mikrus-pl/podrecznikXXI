@@ -39,6 +39,71 @@ Spójrz na całą różnorodność bezkręgowców w jednym miejscu – zauważ, 
 | **Mięczaki – małże** | worek trzewiowy, noga w kształcie klina, płaszcz (**brak głowy!**) | brak stawowych nóg i brak czułków; 1 klinowata noga | **dwuklapowa muszla**, brak głowy, filtrowanie wody przez **syfony** i skrzela | szczeżuja wielka, skójka, omułek, ostryga, perłopław | naturalne filtry rzek i jezior, biomonitoring wody pitnej, owoce morza, **perły** i masa perłowa |
 | **Mięczaki – głowonogi** | duża głowa z oczami, worek trzewiowy, płaszcz (brak zewnętrznej muszli, oprócz łodzika) | noga przekształcona w **8 ramion (lub 8 ramion i 2 macki) z przyssawkami** i **lejek** | **napęd odrzutowy**, rogowy dziób, szybki kamuflaż, **gruczoł czernidłowy** | ośmiornica, kałamarnica, mątwa, łodzik | aktywne morskie drapieżniki, ważne ogniwo sieci pokarmowych oceanów, owoce morza |
 
+## Przypomnij sobie w obrazie
+
+Trzy gromady stawonogów różnią się liczbą części ciała, odnóży i czułków. Najpierw policz je na rysunku, dopiero potem odsłoń liczby.
+
+```scene
+model: biologia/stawonogi-plan-budowy
+title: 'Skorupiak, pajęczak czy owad? Policz i sprawdź'
+caption: 'Trzy stawonogi widziane z góry, głową w lewo. W krokach „Przypomnij” liczniki są zakryte – policz na rysunku i dopiero wtedy przejdź dalej. Przełącznik „Pokaż liczby” odsłania liczniki w każdej chwili.'
+height: 500
+start: steps
+markers: false
+params: { zwierze: rak, liczby: false }
+controls:
+  - id: zwierze
+    label: Zwierzę
+    type: choice
+    value: rak
+    options:
+      - { value: rak, label: rak }
+      - { value: pajak, label: pająk }
+      - { value: owad, label: pszczoła }
+  - { id: liczby, label: Pokaż liczby, type: toggle, value: false }
+steps:
+  - title: 'Przypomnij: rak szlachetny'
+    text: 'Policz na rysunku części ciała, pary odnóży krocznych i pary czułków. Do której gromady stawonogów należy rak?'
+    state: { zwierze: rak, liczby: false }
+  - title: 'Sprawdź: skorupiak'
+    text: '**2 części ciała** (głowotułów i odwłok), **5 par odnóży** krocznych – pierwsza para to szczypce – i **2 pary czułków**. Rak jest **skorupiakiem**.'
+    focus: czulki
+    state: { zwierze: rak, liczby: true }
+  - title: 'Przypomnij: krzyżak ogrodowy'
+    text: 'Policz to samo u pająka. Przyjrzyj się krótkim wyrostkom z przodu głowotułowia: czy to czułki?'
+    state: { zwierze: pajak, liczby: false }
+  - title: 'Sprawdź: pajęczak'
+    text: '**2 części ciała**, **4 pary odnóży** i **brak czułków**. Krótkie wyrostki z przodu to **nogogłaszczki**. Krzyżak jest **pajęczakiem**.'
+    focus: nogoglaszczki
+    state: { zwierze: pajak, liczby: true }
+  - title: 'Przypomnij: pszczoła miodna'
+    text: 'Policz części ciała, pary odnóży, pary czułków i pary skrzydeł. Z której części ciała wyrastają nogi?'
+    state: { zwierze: owad, liczby: false }
+  - title: 'Sprawdź: owad'
+    text: '**3 części ciała** (głowa, tułów, odwłok), **3 pary odnóży** – wszystkie na tułowiu – **1 para czułków** i **2 pary skrzydeł**. Pszczoła jest **owadem**.'
+    focus: odnoza
+    state: { zwierze: owad, liczby: true }
+  - title: 'Twoja kolej'
+    text: 'Przełączaj zwierzęta w menu i porównaj liczniki. Który jeden licznik wystarczy, żeby odróżnić skorupiaka, pajęczaka i owada?'
+    state: { zwierze: rak, liczby: true }
+parts:
+  - id: cialo
+    name: Części ciała
+    text: 'Skorupiaki i pajęczaki mają głowotułów i odwłok, owady – głowę, tułów i odwłok.'
+  - id: odnoza
+    name: Odnóża kroczne
+    text: 'Skorupiaki (rak) – 5 par, pajęczaki – 4 pary, owady – 3 pary na tułowiu.'
+  - id: czulki
+    name: Czułki
+    text: 'Skorupiaki – 2 pary, owady – 1 para, pajęczaki – brak.'
+  - id: skrzydla
+    name: Skrzydła
+    text: 'Spośród stawonogów mają je tylko owady, zwykle 2 pary.'
+  - id: nogoglaszczki
+    name: Nogogłaszczki pająka
+    text: 'Krótkie odnóża z przodu głowotułowia. Często mylone z czułkami.'
+```
+
 ## Szybki klucz detektywistyczny – trzy pytania, które rozwiązują każdą zagadkę
 
 Na sprawdzianie lub podczas wycieczki trafiasz na nieznanego bezkręgowca. Nie zgaduj – zadaj kolejno trzy proste pytania!

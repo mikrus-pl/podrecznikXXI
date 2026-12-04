@@ -14,7 +14,8 @@
  *    "kwas" – kwas stearynowy ok. 70 °C, kwas oleinowy ok. 13–14 °C.
  *    Elementy: "lancuch-nasycony", "lancuch-cis", "kolanko", "styki", "termometr".
  *    Klucze: przyklad ("tluszcz"), temperatura (20, °C; −20…100), uwodornienie (false), liczby (true – pokaż liczbę
- *    styków i kropki; false – do kroku z pytaniem).
+ *    styków i kropki; false – do kroku z pytaniem), etykiety ("lo" – domyślnie; "sp" – szkoła podstawowa: na skali
+ *    temperatury „nienasycony” zamiast „cis”, bez terminu spoza klasy VIII; dodane przez zespół C8).
  *
  * 2. "micela" – jak mydło zamyka tłuszcz i dlaczego przegrywa z twardą wodą. 14 anionów stearynianowych
  *    (głowa –COO⁻ niebieska z minusem, ogon – zygzak), 14 kationów Na⁺, kropelka tłuszczu. `etap` 0: aniony wolne
@@ -110,6 +111,7 @@ function Upakowanie() {
   const T = clamp(Number(useSceneValue("temperatura", 20)) || 0, -20, 100);
   const uwod = useSceneValue<unknown>("uwodornienie", false) === true;
   const liczby = useSceneValue<unknown>("liczby", true) !== false;
+  const sp = String(useSceneValue("etykiety", "lo")) === "sp";
   const dane = DANE[przyklad];
   const ttDol = uwod ? dane.gora.tt : dane.dol.tt;
   const cieczG = T > dane.gora.tt;
@@ -193,7 +195,7 @@ function Upakowanie() {
         ))}
         {(
           [
-            [ttDol, uwod ? "" : "cis"],
+            [ttDol, uwod ? "" : sp ? "nienasycony" : "cis"],
             [dane.gora.tt, "nasycony"],
           ] as const
         ).map(([t, napis], k) =>

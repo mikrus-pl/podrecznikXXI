@@ -6,6 +6,21 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.4.0] – 2026-12-04
+
+### Dodano
+- Sceny interaktywne w rozdziale „Substancje chemiczne o znaczeniu biologicznym” – sześć nowych scen (SVG) i 8 nowych osadzeń; każda lekcja poza sprawdzianem ma teraz scenę:
+  - `chemia/kwasy-tluszczowe-woda-bromowa` – trzy probówki z wodą bromową i środek łańcucha kwasu w powiększeniu: w kwasie oleinowym brom przyłącza się do wiązania podwójnego, w nasyconym nie reaguje – lekcja `wyzsze-kwasy-karboksylowe-tluszczowe` i powtórka.
+  - `chemia/tluszcz-z-glicerolu-i-kwasow` – glicerol i trzy cząsteczki kwasu tłuszczowego łączą się w tłuszcz i trzy cząsteczki wody – lekcja `tluszcze-estry-glicerolu`.
+  - `chemia/kondensacja-glicyny` – dwie cząsteczki glicyny, odejście wody, wiązanie peptydowe i licznik atomów – lekcja `aminokwasy-i-bialka`.
+  - `chemia/bialko-wysalanie-i-denaturacja` – roztwór białka i cztery odczynniki: wysalanie cofa się po dolaniu wody, denaturacja nie – lekcja `aminokwasy-i-bialka` i powtórka.
+  - `chemia/sacharoza-z-glukozy-i-fruktozy` – połączenie dwóch cukrów prostych z rachunkiem atomów C, H, O – lekcja `cukry-proste-i-dwucukry`.
+  - `chemia/proba-jodowa-skrobia` – jedenaście próbek z tabeli doświadczenia, kropla płynu Lugola i budowa skrobi oraz celulozy w powiększeniu – lekcja `wielocukry-skrobia-celuloza-i-proba-jodowa`.
+- „Powtórka: tłuszcze, aminokwasy, białka i cukry” – sekcja „Przypomnij sobie w obrazie” (dwie sceny).
+
+### Zmieniono
+- Scena `chemia/cis-tluszcze-i-micele-mydla` (powstała dla liceum) dostała opcjonalny parametr `etykiety`; w lekcji `tluszcze-estry-glicerolu` (`etykiety: sp`) skala temperatury mówi „nienasycony” zamiast „cis”. Lekcje liceum działają jak dotąd.
+
 ## [0.3.0] – 2026-12-04
 
 ### Dodano

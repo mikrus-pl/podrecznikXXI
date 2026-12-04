@@ -39,6 +39,73 @@ text: 'Niektórym osobom wydaje się, że gdy egzotyczny żółw albo rybka wyro
 
 Świadomość zagrożeń doprowadziła do stworzenia konkretnych, świetnie działających rozwiązań inżynierskich, prawnych i przyrodniczych. Zobacz, jak na niemal każde z powyższych zagrożeń ludzie znaleźli skuteczną odpowiedź!
 
+Zacznij od jednego przykładu: wiosennej wędrówki ropuch przez ruchliwą drogę.
+
+```scene
+model: biologia/plaz-przejscie-dla-zwierzat
+title: 'Ropuchy na drodze: płotek i tunel'
+caption: 'Widok z góry: las, w którym ropuchy zimowały, droga i staw, w którym odbywają gody. Liczby ropuch, samochodów i prędkości są umowne – scena pokazuje kierunek zmian, nie prawdziwe dane.'
+height: 480
+start: steps
+markers: false
+controls:
+  - id: ochrona
+    label: Ochrona
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: bez ochrony }
+      - { value: plotek-tunel, label: płotek i tunel }
+steps:
+  - title: 'Wiosenna wędrówka'
+    text: 'Wczesną wiosną ropuchy wychodzą z leśnych zimowisk i wędrują do stawu, w którym odbywają gody i składają skrzek. Na ich drodze leży ruchliwa jezdnia.'
+    focus: ropuchy
+    state: { ochrona: brak, chwila: 0 }
+  - title: 'Bez ochrony'
+    text: 'Kliknij **Odtwórz**. Ropucha idzie powoli, więc długo zostaje na pasie ruchu. Kierowca jej nie zauważa – większość zwierząt ginie pod kołami, zanim dotrze do stawu.'
+    state: { ochrona: brak, chwila: 0 }
+  - title: 'Płotek naprowadzający'
+    text: 'Wzdłuż drogi stoi niski **płotek**. Ropucha nie potrafi go przeskoczyć, więc idzie wzdłuż niego.'
+    focus: plotek
+    state: { ochrona: plotek-tunel, chwila: 5 }
+  - title: 'Tunel pod jezdnią'
+    text: 'Płotek prowadzi ropuchy do **tunelu (przepustu) pod jezdnią**. Przechodzą pod samochodami i wychodzą po drugiej stronie drogi.'
+    focus: tunel
+    state: { ochrona: plotek-tunel, chwila: 9 }
+  - title: 'Wszystkie w stawie'
+    text: 'Droga jest dłuższa, ale bezpieczna: do stawu dociera każda ropucha, a samochody jeżdżą jak wcześniej.'
+    focus: licznik
+    state: { ochrona: plotek-tunel, chwila: 16 }
+  - title: 'Twoja kolej'
+    text: 'Odtwórz wędrówkę w obu wariantach i porównaj liczniki. Pomyśl: co stałoby się z ropuchami, gdyby przy drodze stał sam płotek, bez tunelu?'
+    state: { ochrona: brak, chwila: 0 }
+parts:
+  - id: zimowisko
+    name: Las – zimowisko
+    text: 'Tu ropuchy przezimowały w odrętwieniu, zakopane w ziemi i ściółce.'
+  - id: ropuchy
+    name: Ropuchy szare
+    text: 'Wiosną wędrują do wody na gody. Poruszają się powoli i nie omijają samochodów.'
+  - id: droga
+    name: Droga
+    text: 'Przecina trasę wędrówki. Każde przejście przez jezdnię to dla ropuchy kilka sekund na pasie ruchu.'
+  - id: samochody
+    name: Samochody
+    text: 'Jadą wiele razy szybciej niż ropucha, a kierowca w nocy rzadko ją dostrzega.'
+  - id: plotek
+    name: Płotek naprowadzający
+    text: 'Niska ścianka wzdłuż drogi. Zatrzymuje płazy i prowadzi je do tunelu.'
+  - id: tunel
+    name: Tunel (przepust)
+    text: 'Przejście pod jezdnią. Płazy przechodzą nim bezpiecznie na drugą stronę drogi.'
+  - id: staw
+    name: Staw
+    text: 'Miejsce godów i składania skrzeku. Bez dotarcia do wody ropuchy się nie rozmnożą.'
+  - id: licznik
+    name: Liczniki
+    text: 'Ile ropuch dotarło do stawu, a ile zginęło na jezdni – liczy to model w scenie.'
+```
+
 - **Przepławki dla ryb:** obok zapór i tam na rzekach buduje się specjalne kanały boczne lub „wodne schodki” ze spokojnymi progami o słabszym nurcie. Dzięki przepławkom wędrowne łososie, trocie i inne ryby omijają betonową zaporę i docierają do swoich tarlisk w górnym biegu rzeki!
 - **Płotki ochronne, tunele i wiosenne akcje ratowania płazów:** wzdłuż ruchliwych dróg przecinających wiosenne trasy migracji żab, ropuch i traszek montuje się niskie zapory (płotki), które prowadzą wędrujące zwierzęta do bezpiecznych **tuneli (przepustów) pod jezdnią**. Tam, gdzie tuneli jeszcze nie ma, przyrodnicy i wolontariusze rozstawiają tymczasowe płotki z wkopanymi wiaderkami i każdego ranka bezpiecznie przenoszą płazy na drugą stronę drogi!
 - **Zielone mosty (ekodukty) i korytarze ekologiczne:** nad autostradami i drogami ekspresowymi buduje się szerokie wiadukty pokryte ziemią, trawą, krzewami i drzewami (oraz szerokie przejścia pod mostami). Takie **ekodukty** ponownie łączą rozcięte lasy w spójne **korytarze ekologiczne** – sarny, jelenie, łosie, wilki i rysie przechodzą nimi spokojnie nad pędzącymi autami, a ich populacje nie zostają od siebie odcięte!
@@ -73,24 +140,24 @@ title: Ochrona czynna w praktyce – łąka bez koszenia i z koszeniem
 caption: 'Podmokła łąka przy skraju lasu. Kliknij Odtwarzaj i zobacz, co dzieje się przez 20 lat z ptakami gniazdującymi na ziemi i roślinami łąkowymi.'
 height: 470
 start: steps
-params: { widok: sukcesja, koszenie: false, lata: 0 }
+params: { widok: sukcesja }
 steps:
   - title: Otwarta łąka pełna ptaków
-    text: 'Przez lata rolnicy kosili tę łąkę raz w roku po sezonie lęgowym. Wśród traw gniazdują ptaki łąkowe (np. czajki, derkacze, wodniczki) i kwitną światłolubne storczyki.'
-    state: { koszenie: false, lata: 0, odtwarzaj: false }
+    text: 'Przez lata rolnicy kosili tę łąkę raz w roku, po sezonie lęgowym. Wśród traw gniazdują ptaki łąkowe (np. czajki, derkacze, wodniczki) i kwitną światłolubne storczyki.'
+    state: { koszenie: true, lata: 0 }
   - title: Gdy przestajemy kosić
     text: 'Od skraju lasu wkraczają krzewy i siewki drzew. Pod nimi robi się coraz ciemniej, a otwarta przestrzeń znika.'
     focus: krzewy
-    state: { koszenie: false, lata: 7, odtwarzaj: false }
+    state: { koszenie: false, lata: 7 }
   - title: Po dwudziestu latach bez opieki
-    text: 'Łąka zarosła lasem. Ptaki łąkowe straciły miejsce do zakładania gniazd i musiały się wynieść.'
-    state: { koszenie: false, lata: 20, odtwarzaj: false }
+    text: 'Łąka zarosła krzewami i młodymi drzewami. Ptaki łąkowe straciły miejsce do zakładania gniazd. Takie stopniowe zarastanie, w którym jedne zbiorowiska roślin zastępują inne, biolodzy nazywają **sukcesją**.'
+    state: { koszenie: false, lata: 20 }
   - title: Ochrona czynna ratuje ptaki łąkowe
     text: 'Ta sama łąka koszona raz w roku (dopiero po wyjściu piskląt z gniazd!). Krzewy nie zarastają polany, więc ptaki wracają co wiosnę.'
-    state: { koszenie: true, lata: 20, odtwarzaj: false }
+    state: { koszenie: true, lata: 20 }
   - title: Twoja kolej
-    text: 'Włącz **Odtwarzaj** z koszeniem i bez koszenia. Dlaczego dla ochrony części kręgowców nie wystarczy samo ogrodzenie terenu?'
-    state: { koszenie: false, lata: 0, odtwarzaj: false }
+    text: 'Kliknij **Odtwarzaj** przy wyłączonym koszeniu, a potem przy włączonym. Dlaczego dla ochrony części kręgowców nie wystarczy samo ogrodzenie terenu?'
+    state: { koszenie: false, lata: 0 }
 parts:
   - id: laka
     name: Otwarta łąka

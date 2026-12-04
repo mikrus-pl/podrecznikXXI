@@ -6,6 +6,24 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.4.0] – 2026-12-04
+
+### Dodano
+- Sceny interaktywne w rozdziale „Zjawiska cieplne” – sześć nowych scen (SVG) i 11 nowych osadzeń; każda lekcja poza sprawdzianem ma teraz scenę:
+  - `fizyka/konwekcja-prady` – jedna porcja wody w podgrzewanej zlewce: ogrzewa się, rozszerza, ma mniejszą gęstość i unosi się, po ochłodzeniu opada (pętla konwekcyjna, siły, cząsteczki w powiększeniu) – lekcja `konwekcja-w-cieczach-i-gazach`.
+  - `fizyka/konwekcja-w-pokoju` – obieg powietrza w pokoju przy czterech ustawieniach grzejnika i klimatyzatora – ta sama lekcja; obok istniejąca scena `fizyka/sily-miedzyczasteczkowe` do pokazu napięcia powierzchniowego.
+  - `fizyka/parowanie-wrzenie-sublimacja` – cząsteczki wody w naczyniu: parowanie z powierzchni i ochładzanie się cieczy, wiatr, wrzenie w całej objętości, skraplanie na zimnej płytce – dwa osadzenia w lekcji `parowanie-wrzenie-skraplanie-sublimacja`.
+  - `fizyka/przemiany-stanow-skupienia` – sześć przemian z kierunkiem pobierania i oddawania ciepła – lekcja o parowaniu i powtórka.
+  - `fizyka/rownowaga-termiczna` – dwa klocki o różnych temperaturach wyrównują je; między nimi nic, styropian albo próżnia – lekcje `temperatura-i-skale-temperatur`, `przewodnictwo-cieplne-i-izolacja` i powtórka.
+  - `fizyka/praca-i-cieplo` – ta sama zmiana energii wewnętrznej przez pracę i przez ciepło – lekcja `energia-wewnetrzna-praca-i-cieplo`.
+- „Powtórka: zjawiska cieplne” – sekcja „Przypomnij sobie w obrazie” (dwie sceny, kroki pytanie → odpowiedź).
+
+### Zmieniono
+- Sceny `fizyka/krzywa-grzania` i `fizyka/temperatura-i-energia-wewnetrzna` (powstały dla liceum) dostały opcjonalny parametr `jakosciowo`, który chowa wzory i wielkości spoza klasy VII (ciepło właściwe, ciepło przemiany); ustawiony w lekcjach `topnienie-i-krzepniecie` i `energia-wewnetrzna-praca-i-cieplo`. Lekcje liceum działają jak dotąd.
+
+### Poprawiono
+- `powtorka-zjawiska-cieplne`: temperatura skóry stopy ujednolicona z lekcją o przewodnictwie (ok. 34 °C zamiast 36,6 °C).
+
 ## [0.3.0] – 2026-12-04
 
 ### Dodano

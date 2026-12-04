@@ -67,3 +67,47 @@ Zestaw lekkich, klikalnych tablic anatomiczno-adaptacyjnych SVG (wspólny styl z
    - `gad`: 4 lądowe „tarcze” (suche łuski, gąbczaste płuca, zapłodnienie wewnętrzne, jajo z owodnią i skorupką).
    - `ptak`: przełącznik dziobów i nóg + przekrój kości pneumatycznej, grzebienia na mostku, lotek/puchu i worków powietrznych.
    - `ssak`: różnorodność kończyn (wilk, kret, nietoperz, delfin) + przekrój skóry (włosy, gruczoły potowe i mlekowe) oraz schemat odżywiania płodu przez łożysko i pępowinę.
+
+---
+
+## 5. Wykonanie (4 grudnia 2026)
+
+Sceny są gotowe i osadzone: 30 nowych scen SVG, 59 osadzeń w 26 lekcjach (sprawdziany bez scen). Sceny wielotrybowe
+z tego briefu zostały rozbite na osobne pliki – jedna scena pokazuje jedną rzecz. Nazwy, które faktycznie powstały:
+
+| Lekcja | Sceny (`model`) |
+|---|---|
+| `temperatura-i-skale-temperatur` | `fizyka/rownowaga-termiczna` (nowa), `fizyka/temperatura-i-energia-wewnetrzna` |
+| `energia-wewnetrzna-praca-i-cieplo` | `fizyka/temperatura-i-energia-wewnetrzna` (`jakosciowo: true`), `fizyka/praca-i-cieplo` (nowa) |
+| `przewodnictwo-cieplne-i-izolacja` | `fizyka/temperatura-i-energia-wewnetrzna`, `fizyka/rownowaga-termiczna` |
+| `konwekcja-w-cieczach-i-gazach` | `fizyka/konwekcja-prady` (nowa), `fizyka/konwekcja-w-pokoju` (nowa), `fizyka/sily-miedzyczasteczkowe` |
+| `topnienie-i-krzepniecie` | `fizyka/krzywa-grzania` (`jakosciowo: true`) |
+| `parowanie-wrzenie-skraplanie-sublimacja` | `fizyka/parowanie-wrzenie-sublimacja` (nowa, dwa osadzenia), `fizyka/przemiany-stanow-skupienia` (nowa) |
+| `powtorka-zjawiska-cieplne` | `fizyka/rownowaga-termiczna`, `fizyka/przemiany-stanow-skupienia` |
+| `wyzsze-kwasy-karboksylowe-tluszczowe` | `chemia/kwasy-tluszczowe-woda-bromowa` (nowa) |
+| `tluszcze-estry-glicerolu` | `chemia/tluszcz-z-glicerolu-i-kwasow` (nowa), `chemia/cis-tluszcze-i-micele-mydla` (`etykiety: sp`) |
+| `aminokwasy-i-bialka` | `chemia/kondensacja-glicyny` (nowa), `chemia/bialko-wysalanie-i-denaturacja` (nowa) |
+| `cukry-proste-i-dwucukry` | `chemia/sacharoza-z-glukozy-i-fruktozy` (nowa) |
+| `wielocukry-skrobia-celuloza-i-proba-jodowa` | `chemia/proba-jodowa-skrobia` (nowa) |
+| `powtorka-substancje-biologiczne` | `chemia/kwasy-tluszczowe-woda-bromowa`, `chemia/bialko-wysalanie-i-denaturacja` |
+| `plazince-i-nicienie` | `biologia/plazince-i-nicienie-budowa` (nowa, dwa osadzenia), `biologia/tlen-a-grubosc-ciala` (nowa) |
+| `pierscienice-skaposzczety-i-pijawki` | `biologia/pierscienice-budowa-i-ruch` (nowa, dwa osadzenia), `biologia/tlen-a-grubosc-ciala` |
+| `stawonogi-skorupiaki-i-pajeczaki` | `biologia/stawonogi-plan-budowy` (nowa, dwa osadzenia) |
+| `stawonogi-owady-mistrzowie-przystosowan` | `biologia/stawonogi-plan-budowy`, `biologia/owad-tchawki`, `biologia/owad-przystosowania`, `biologia/owad-przeobrazenie` (trzy nowe) |
+| `mieczaki-slimaki-malze-glowonogi` | `biologia/mieczaki-trzy-gromady` (nowa, trzy osadzenia) |
+| `powtorka-bezkregowce` | `biologia/stawonogi-plan-budowy` |
+| `ryby-kostnoszkieletowe` | `biologia/ryba-skrzela`, `biologia/ryba-przystosowania` (dwa osadzenia), `biologia/ryba-rozwoj` (trzy nowe) |
+| `plazy-zycie-na-granicy-dwoch-swiatow` | `biologia/plaz-skora`, `biologia/plaz-przeobrazenie` (dwie nowe) |
+| `gady-podboj-ladu` | `biologia/gad-przystosowania-do-ladu` (nowa) |
+| `ptaki-mistrzowie-przestworzy` | `biologia/ptak-dzioby-i-nogi` (nowa), `biologia/ptak-przystosowania-do-lotu` (nowa, cztery osadzenia) |
+| `ssaki-lozyskowe` | `biologia/ssak-cechy-i-konczyny` (nowa, dwa osadzenia), `biologia/ciaza-i-lozysko` |
+| `czlowiek-a-roznorodnosc-kregowcow` | `biologia/plaz-przejscie-dla-zwierzat` (nowa), `biologia/gatunki-inwazyjne` |
+| `powtorka-kregowce` | `biologia/klucz-zwierzat`, `biologia/zmienno-stalocieplne` |
+
+Sceny `fizyka/krzywa-grzania`, `fizyka/temperatura-i-energia-wewnetrzna` i `chemia/cis-tluszcze-i-micele-mydla` powstały
+dla liceum. Dostały opcjonalne parametry (`jakosciowo`, `etykiety`), które w lekcjach szkoły podstawowej chowają
+wzory, wielkości i terminy spoza klasy; bez tych parametrów działają jak dotąd.
+
+Co zostało do rundy testów na końcu: tryb „Odkrywaj”, ograniczenie ruchu i ciemny motyw portalu w nowych scenach;
+napisy w scenach na telefonie mają ok. 11–12 px (cel to 13 px); wątki bez obrazu – przewodzenie ciepła w łyżeczce
+(drgania cząsteczek, elektrony swobodne), przepławki i przejścia nad drogą dla dużych zwierząt.

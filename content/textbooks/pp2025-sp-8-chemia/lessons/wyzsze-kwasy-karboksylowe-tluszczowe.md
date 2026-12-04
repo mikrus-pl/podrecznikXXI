@@ -178,6 +178,72 @@ steps:
 done: 'Zapisz obserwacje i sformułuj wniosek.'
 ```
 
+```scene
+model: chemia/kwasy-tluszczowe-woda-bromowa
+title: Woda bromowa i trzy probówki
+caption: 'Probówki jak w doświadczeniu: 1 – sama woda bromowa (próba kontrolna), 2 – kwas oleinowy, 3 – kwas nasycony. Pod probówkami lupa pokazuje środek łańcucha jednego kwasu (atomy węgla 8–11, licząc od węgla grupy –COOH). Rysunek jest płaski i umowny – w probówce są miliardy cząsteczek.'
+height: 500
+markers: false
+params: { lupa: oleinowy, nasycony: stearynowy, etap: 0, wniosek: true }
+controls:
+  - id: lupa
+    label: Lupa
+    type: choice
+    options: [{ value: oleinowy, label: probówka 2 }, { value: nasycony, label: probówka 3 }]
+  - id: nasycony
+    label: Kwas nasycony
+    type: choice
+    options: [{ value: stearynowy, label: stearynowy }, { value: palmitynowy, label: palmitynowy }]
+steps:
+  - title: Trzy probówki z wodą bromową
+    text: 'W każdej probówce jest pomarańczowobrunatna woda bromowa. Do probówki 2 trafi kwas oleinowy, do probówki 3 – kwas stearynowy, a probówka 1 zostaje bez dodatku. Przewidź, która probówka się odbarwi, i naciśnij **Dodaj kwasy**.'
+    state: { lupa: oleinowy, nasycony: stearynowy, etap: 0, wniosek: false }
+  - title: Wiązanie podwójne się otwiera
+    text: 'W lupie środek łańcucha kwasu oleinowego. Cząsteczka $\text{Br}_2$ podchodzi do wiązania $\text{C}=\text{C}$ między 9. a 10. atomem węgla. Jedna z dwóch kresek się otwiera, a każdy atom bromu łączy się z jednym atomem węgla.'
+    state: { lupa: oleinowy, nasycony: stearynowy, etap: 1, wniosek: true }
+    focus: wiazanie-podwojne
+  - title: Brom znika z roztworu
+    text: 'Barwę nadawał roztworowi brom. Teraz jest częścią bezbarwnego produktu, dlatego probówka 2 się odbarwia. Probówki 1 i 3 zostają pomarańczowobrunatne.'
+    state: { lupa: oleinowy, nasycony: stearynowy, etap: 1, wniosek: true }
+    focus: probowka-oleinowy
+  - title: W kwasie stearynowym nie ma wolnego miejsca
+    text: 'W łańcuchu kwasu stearynowego każdy atom węgla ma już cztery wiązania pojedyncze (to grupy $-\text{CH}_2-$). Brom nie ma się do czego przyłączyć: cząsteczka $\text{Br}_2$ odbija się, a barwa zostaje.'
+    state: { lupa: nasycony, nasycony: stearynowy, etap: 1, wniosek: true }
+    focus: lancuch
+  - title: Równanie reakcji przyłączania
+    text: 'Zapis grupowy: $\text{C}_{17}\text{H}_{33}\text{COOH} + \text{Br}_2 \longrightarrow \text{C}_{17}\text{H}_{33}\text{Br}_2\text{COOH}$. Z dwóch substratów powstaje jeden produkt – tak jak w przyłączaniu bromu do etenu.'
+    state: { lupa: oleinowy, nasycony: stearynowy, etap: 1, wniosek: true }
+    focus: rownanie
+  - title: Twoja kolej
+    text: 'Wybierz kwas palmitynowy i lupę na probówce 3, a potem powtórz doświadczenie. Czy wynik w probówce 3 się zmieni? Sprawdź w lupie, ile atomów wodoru ma każdy atom węgla.'
+    state: { lupa: nasycony, nasycony: palmitynowy, etap: 0, wniosek: true }
+parts:
+  - id: probowka-kontrolna
+    name: Probówka 1 – próba kontrolna
+    text: 'Sama woda bromowa. Z jej barwą porównujemy dwie pozostałe probówki.'
+  - id: probowka-oleinowy
+    name: Probówka 2 – kwas oleinowy
+    text: 'Żółtawa, oleista warstwa kwasu na powierzchni. Kwas oleinowy przyłącza brom, więc woda bromowa się odbarwia.'
+  - id: probowka-nasycony
+    name: Probówka 3 – kwas nasycony
+    text: 'Kwas stearynowy albo palmitynowy (stopiony). Same wiązania pojedyncze – barwa się nie zmienia.'
+  - id: zakraplacz
+    name: Zakraplacz
+    text: 'Wprowadza kwasy do probówek 2 i 3.'
+  - id: lancuch
+    name: Środek łańcucha
+    text: 'Atomy węgla (ciemne) i wodoru (jasne). Małe liczby to numery atomów węgla liczone od węgla grupy $-\text{COOH}$. Resztę łańcucha pokazuje wzór nad lupą.'
+  - id: wiazanie-podwojne
+    name: Wiązanie podwójne C=C
+    text: 'Tylko w kwasie oleinowym, między 9. a 10. atomem węgla. W reakcji jedna kreska się otwiera i robi miejsce dla dwóch atomów bromu.'
+  - id: brom
+    name: Brom
+    text: 'Cząsteczka $\text{Br}_2$ to dwa atomy bromu. W reakcji przyłączania rozdziela się, a każdy atom bromu łączy się z jednym atomem węgla.'
+  - id: rownanie
+    name: Równanie, obserwacja i wniosek
+    text: 'Równanie w zapisie grupowym, jak w lekcji. Odbarwienie wody bromowej oznacza wiązanie podwójne w łańcuchu.'
+```
+
 ### Obserwacje i wniosek
 
 | Probówka | Zawartość | Obserwacja (woda bromowa) | Obserwacja (roztwór $\text{KMnO}_4$) |

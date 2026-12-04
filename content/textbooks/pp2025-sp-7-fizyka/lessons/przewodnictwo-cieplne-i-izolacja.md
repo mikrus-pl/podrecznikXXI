@@ -177,6 +177,56 @@ W domu, kuchni i technice raz potrzebujemy materiału, który **błyskawicznie p
 
 Zastanawiasz się czasem, co wspólnego mają zimowa kurtka puchowa, gęste futro lisa polarnego, biały styropian na murze domu, wełna mineralna na poddaszu i okna z trzema szybami? Wszystkie te rzeczy wykorzystują ten sam genialny trik przyrody i inżynierii: **więżą w sobie nieruchome powietrze!**
 
+```scene
+model: fizyka/rownowaga-termiczna
+title: Ciepłe i chłodne ciało oddzielone izolatorem
+caption: 'Dwa jednakowe klocki wymieniają ciepło tylko ze sobą. Między nimi może nie być niczego, może być płytka styropianu albo szczelina z próżnią, jak w termosie. Promieniowanie cieplne pomijamy, czas jest umowny.'
+height: 470
+start: steps
+markers: false
+params: { tA: 60, tB: 20, czas: 0, przegroda: brak, zagadka: false, odtwarzaj: false }
+controls:
+  - id: przegroda
+    label: Między klockami
+    type: choice
+    value: brak
+    options: [{ value: brak, label: nic – stykają się }, { value: izolator, label: styropian }, { value: proznia, label: próżnia }]
+  - { id: czas, label: Czas od zetknięcia, type: slider, min: 0, max: 120, step: 2, value: 0, unit: s }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+steps:
+  - title: Klocki stykają się bezpośrednio
+    text: 'A ma na początku $60\ ^\circ\text{C}$, B – $20\ ^\circ\text{C}$. Po $30\ \text{s}$ bezpośredniego styku różnica temperatur zmalała z $40\ ^\circ\text{C}$ do $10\ ^\circ\text{C}$: A ma $45\ ^\circ\text{C}$, a B – $35\ ^\circ\text{C}$.'
+    state: { przegroda: brak, czas: 30, odtwarzaj: false }
+  - title: Wkładamy styropian
+    text: 'Między klockami jest płytka styropianu – plastikowe pęcherzyki z uwięzionym, nieruchomym powietrzem. Po tych samych $30\ \text{s}$ A ma jeszcze $56\ ^\circ\text{C}$, a B – $24\ ^\circ\text{C}$. Ciepło płynie, ale znacznie wolniej.'
+    state: { przegroda: izolator, czas: 30, odtwarzaj: false }
+  - title: Izolator spowalnia, a nie zatrzymuje
+    text: 'Nawet po $120\ \text{s}$ temperatury są jeszcze daleko od siebie: $48\ ^\circ\text{C}$ i $32\ ^\circ\text{C}$. Styropian nie zatrzymuje ciepła całkowicie – tylko spowalnia jego przepływ.'
+    state: { przegroda: izolator, czas: 120, odtwarzaj: false }
+  - title: Próżnia jak w termosie
+    text: 'W szczelinie z próżnią prawie nie ma cząsteczek, które mogłyby przekazywać sobie drgania. Przewodnictwo przez tę szczelinę nie zachodzi, więc temperatury klocków się nie zmieniają.'
+    state: { przegroda: proznia, czas: 120, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Porównaj na wykresie klocki bez przegrody i ze styropianem. Odczytaj, po ilu sekundach różnica temperatur zmalała do połowy, czyli do $20\ ^\circ\text{C}$. Ile razy dłużej trwa to ze styropianem?'
+    state: { przegroda: brak, czas: 0, odtwarzaj: false }
+parts:
+  - id: cialo-a
+    name: Klocek A
+    text: 'Cieplejszy klocek. Kółka to cząsteczki – im wyższa temperatura, tym mocniej drgają.'
+  - id: cialo-b
+    name: Klocek B
+    text: 'Taki sam klocek, na początku chłodniejszy.'
+  - id: przegroda
+    name: Warstwa między klockami
+    text: 'Styropian spowalnia przepływ ciepła (nieruchome powietrze w pęcherzykach słabo przewodzi ciepło). Przez próżnię przewodnictwo w ogóle nie zachodzi.'
+  - id: przeplyw
+    name: Przepływ ciepła
+    text: 'Kierunek przepływu ciepła – od cieplejszego do chłodniejszego. Im szybciej płynie ciepło, tym grubsza strzałka.'
+  - id: wykres
+    name: Wykres temperatur
+    text: 'Linia ciągła – temperatura A, kropkowana – temperatura B. Im wolniej płynie ciepło, tym wolniej linie się do siebie zbliżają.'
+```
+
 Dlaczego powietrze tak słabo przewodzi ciepło? Z lekcji o [masie i gęstości](/lekcja/pp2025-sp-7-fizyka/masa-i-gestosc) wiesz już, że w gazach cząsteczki są rozrzucone **bardzo daleko od siebie** – ponad dziesięć razy dalej niż w cieczach czy ciałach stałych. W tej samej objętości powietrza znajduje się około tysiąc razy mniej cząsteczek niż w wodzie czy w metalu, a do tego brak tu elektronów swobodnych i ścisłych wiązań między sąsiadami – dlatego przekazywanie energii od cząsteczki do cząsteczki idzie wyjątkowo wolno!
 
 Jest jednak jeden warunek: to powietrze musi być **nieruchome**. Gdyby mogło swobodnie krążyć i płynąć (jak wiatr albo unoszące się prądy ciepłego powietrza – zjawisko konwekcji, które poznasz na następnej lekcji), szybko zabrałoby ciepło ze sobą! Dlatego najlepsze izolatory dzielą powietrze na miliony maleńkich, zamkniętych kieszonek:

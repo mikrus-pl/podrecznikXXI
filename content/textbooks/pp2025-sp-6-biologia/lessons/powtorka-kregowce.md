@@ -48,6 +48,110 @@ steps:
 done: 'Cała mapa rozdziału za Tobą – czas porównać pięć gromad obok siebie!'
 ```
 
+## Przypomnij sobie w obrazie
+
+W każdej parze kroków najpierw odpowiedz w myślach na pytanie, a dopiero potem przejdź dalej i sprawdź odpowiedź na rysunku.
+
+```scene
+model: biologia/klucz-zwierzat
+title: 'Pierwsze pytanie detektywa: co pokrywa skórę?'
+caption: 'Pięć okazów z pięciu gromad kręgowców. Cecha, o którą pyta klucz, świeci na rysunkach. Rysunki są schematyczne, nie w skali.'
+height: 470
+start: steps
+params: { start: pokrycie }
+controls:
+  - id: okaz
+    label: Okaz
+    type: choice
+    value: auto
+    options:
+      - { value: auto, label: cały klucz }
+      - { value: okon, label: okoń }
+      - { value: zaba, label: żaba }
+      - { value: jaszczurka, label: jaszczurka }
+      - { value: wrobel, label: wróbel }
+      - { value: wilk, label: wilk }
+steps:
+  - title: 'Przypomnij: naga skóra'
+    text: 'Spójrz na pokrycie skóry pięciu okazów. Które zwierzę ma **nagą, wilgotną skórę bez łusek** i do jakiej gromady należy?'
+    state: { okaz: auto, sciezka: '' }
+  - title: 'Sprawdź'
+    text: 'To **żaba** – **płaz**. Przez jej cienką, wilgotną skórę przenika tlen, dlatego płazy trzymają się wilgotnych miejsc.'
+    state: { okaz: auto, sciezka: naga }
+  - title: 'Przypomnij: cztery nogi, dwie gromady'
+    text: 'Żaba i jaszczurka mają po cztery kończyny. Po czym poznasz, że jaszczurka należy do innej gromady?'
+    state: { okaz: auto, sciezka: '' }
+  - title: 'Sprawdź'
+    text: 'Jaszczurka ma **suchą skórę z rogowymi łuskami** i pazury na palcach – to **gad**. Sucha skóra chroni przed utratą wody, ale nie przepuszcza tlenu, więc gad oddycha wyłącznie płucami.'
+    state: { okaz: auto, sciezka: suche-luski }
+  - title: 'Przypomnij: pióra i włosy'
+    text: 'Które dwa okazy są **stałocieplne** i co pokrywa ich skórę?'
+    state: { okaz: auto, sciezka: '' }
+  - title: 'Sprawdź'
+    text: '**Wróbel** ma **pióra** – to ptak. **Wilk** ma **włosy (sierść)** – to ssak (sprawdzisz to, klikając „Wstecz” i odpowiedź „włosy (sierść)”). Pióra i sierść zatrzymują ciepło, które ptaki i ssaki same wytwarzają.'
+    state: { okaz: auto, sciezka: piora }
+  - title: 'Twoja kolej'
+    text: 'Oznacz okaz samodzielnie, odpowiadając na pytania klucza. Nazwa zwierzęcia pojawi się dopiero na końcu. W menu **Okaz** wybierzesz inne zwierzę.'
+    state: { okaz: jaszczurka, sciezka: '' }
+parts:
+  - id: okaz
+    name: Rysunki okazów
+    text: 'Przedstawiciele pięciu gromad: okoń, żaba, jaszczurka, wróbel i wilk. Świeci cecha, o którą pyta klucz.'
+  - id: pytanie
+    name: Pytanie klucza
+    text: 'Pytanie o jedną widoczną cechę i przyciski z odpowiedziami. „Wstecz” cofa ostatnią odpowiedź.'
+  - id: wynik
+    name: Gromada
+    text: 'Nazwa gromady, jej cechy rozpoznawcze, zmienno- albo stałocieplność i przykłady.'
+```
+
+```scene
+model: biologia/zmienno-stalocieplne
+title: 'Zmiennocieplna jaszczurka i stałocieplna sikorka'
+caption: 'Model uproszczony z lekcji o zmienno- i stałocieplności: jaszczurka zwinka i sikorka bogatka ważą podobnie, energia jest w jednostkach umownych. Wartości są zakryte – przycisk „Pokaż” w scenie je odsłania.'
+height: 470
+start: steps
+controls:
+  - { id: otoczenie, label: Temperatura otoczenia, type: slider, min: -10, max: 35, step: 1, value: 4, unit: "°C" }
+  - { id: slonce, label: Słońce, type: toggle, value: false }
+  - id: wykres
+    label: Wykres
+    type: choice
+    value: temperatura
+    options:
+      - { value: temperatura, label: temperatura ciała }
+      - { value: energia, label: zużycie energii }
+steps:
+  - title: 'Przypomnij: chłodny poranek'
+    text: 'Na dworze są **4 °C**, słońce jeszcze nie świeci. Jaką temperaturę ciała ma jaszczurka, a jaką sikorka? Która z nich może być teraz aktywna?'
+    state: { otoczenie: 4, slonce: false, wykres: temperatura, ukryj: true }
+  - title: 'Sprawdź'
+    text: 'Jaszczurka ma w ciele tyle, ile otoczenie – **4 °C** – i jest odrętwiała. Sikorka ma **41 °C** i jest aktywna: ciepło wytwarza sama w oddychaniu komórkowym.'
+    state: { otoczenie: 4, slonce: false, wykres: temperatura, ukryj: false }
+  - title: 'Przypomnij: rachunek za ogrzewanie'
+    text: 'Ciepłe popołudnie, **25 °C** i słońce. Które zwierzę zużywa na dobę więcej energii, czyli musi zjeść więcej pokarmu?'
+    state: { otoczenie: 25, slonce: true, wykres: energia, ukryj: true }
+  - title: 'Sprawdź'
+    text: 'Sikorka – **kilka razy więcej** niż jaszczurka, choć jaszczurka grzeje się na słońcu. Stałocieplność kosztuje: ptak spala pokarm, żeby utrzymać ok. 41 °C.'
+    state: { otoczenie: 25, slonce: true, wykres: energia, ukryj: false }
+  - title: 'Twoja kolej'
+    text: 'Ustaw mróz (**−10 °C**). Najpierw przewidź, co stanie się z każdym zwierzęciem i z jego zużyciem energii, a potem kliknij **Pokaż**.'
+    state: { otoczenie: -10, slonce: false, wykres: energia, ukryj: true }
+parts:
+  - id: jaszczurka
+    name: Jaszczurka zwinka
+    text: 'Gad – zwierzę **zmiennocieplne**. Temperatura ciała zależy od otoczenia.'
+  - id: sikorka
+    name: Sikorka bogatka
+    text: 'Ptak – zwierzę **stałocieplne**. Utrzymuje ok. 41 °C niezależnie od pogody.'
+  - id: slonce
+    name: Słońce
+    text: 'Źródło ciepła z zewnątrz – dla jaszczurki sposób na ogrzanie ciała.'
+  - id: wykres
+    name: Wykres
+    text: 'Temperatura ciała albo zużycie energii na dobę w zależności od temperatury otoczenia.'
+```
+
 ## Wielka tabela porównawcza pięciu gromad kręgowców
 
 Ta tabela to najlepsze kompendium przed sprawdzianem. Nie ucz się jej na pamięć jak listy przypadkowych haseł – czytaj ją **wiersz po wierszu i kolumna po kolumnie**, zwracając uwagę, jak jedna cecha wymusza drugą (na przykład sucha skóra gadów chroni przed wysychaniem, ale uniemożliwia oddychanie skórne, więc płuca muszą pracować znacznie wydajniej).

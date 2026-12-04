@@ -60,6 +60,70 @@ Czy wszystkie skorupiaki żyją w wodzie? Nie! Pod wilgotnymi kamieniami, korą 
 
 Przyjrzyj się **rakowi szlachetnemu (rzecznemu)** – to żywy podręcznik przystosowań do życia w wodzie:
 
+```scene
+model: biologia/stawonogi-plan-budowy
+title: 'Plan budowy raka szlachetnego'
+caption: 'Rak widziany z góry, głową w lewo. Kliknij część ciała albo licznik pod rysunkiem – na rysunku zaświeci, a pary odnóży i czułków dostaną numery. Skrzela leżą pod pancerzem, więc widać je jak na prześwietleniu. Rysunek jest uproszczony: krótkie czułki raka są w rzeczywistości rozwidlone, a drobne odnóża pod odwłokiem pominięto.'
+height: 500
+start: steps
+markers: false
+params: { zwierze: rak }
+controls:
+  - id: zwierze
+    label: Zwierzę
+    type: choice
+    value: rak
+    options:
+      - { value: rak, label: rak }
+      - { value: pajak, label: pająk }
+  - { id: liczby, label: Pokaż liczby, type: toggle, value: true }
+steps:
+  - title: 'Dwie części ciała'
+    text: 'Ciało raka ma **dwie części**. Z przodu leży **głowotułów** – głowa zrośnięta z tułowiem pod jednym gładkim pancerzem. Za nim ciągnie się **odwłok** z ruchomych członów.'
+    focus: cialo
+    state: { zwierze: rak, liczby: true }
+  - title: 'Pięć par odnóży krocznych'
+    text: 'Policz odnóża po jednej stronie ciała: jest ich **pięć**. Rak ma więc **5 par** odnóży krocznych, czyli 10 nóg, i wszystkie wyrastają z głowotułowia. Pierwsza para to **szczypce** do chwytania pokarmu i obrony.'
+    focus: odnoza
+    state: { zwierze: rak, liczby: true }
+  - title: 'Odcinki połączone stawami'
+    text: 'Każde odnóże składa się ze sztywnych odcinków. Tam, gdzie odcinki się stykają, są ruchome **stawy** – stąd nazwa **stawonogi**. Mięśnie wewnątrz pancerza zginają odnóże w stawach.'
+    focus: odnoza
+    state: { zwierze: rak, liczby: true }
+  - title: 'Dwie pary czułków'
+    text: 'Z przodu głowotułowia wyrastają **2 pary czułków**: krótsza i bardzo długa. To narządy dotyku i węchu – w mętnej wodzie wyczuwają zapach pokarmu i drgania wody.'
+    focus: czulki
+    state: { zwierze: rak, liczby: true }
+  - title: 'Skrzela pod pancerzem'
+    text: 'Pod bocznymi osłonami pancerza głowotułowia leżą pierzaste **skrzela**. Opływa je woda, a tlen w niej rozpuszczony przechodzi przez ich cienkie ścianki do ciała raka.'
+    focus: oddychanie
+    state: { zwierze: rak, liczby: true }
+  - title: 'Płetwa ogonowa'
+    text: 'Odwłok kończy się szeroką, wachlarzowatą **płetwą ogonową**. Gdy mięśnie gwałtownie podwijają odwłok pod ciało, płetwa odpycha wodę do przodu, a rak przesuwa się szarpnięciem do tyłu.'
+    focus: pletwa-ogonowa
+    state: { zwierze: rak, liczby: true }
+  - title: 'Twoja kolej'
+    text: 'Na rysunku jest teraz pająk, a liczniki są zakryte. Policz jego części ciała, pary odnóży i pary czułków. Potem włącz **Pokaż liczby** i sprawdź wynik.'
+    state: { zwierze: pajak, liczby: false }
+parts:
+  - id: cialo
+    name: Głowotułów i odwłok
+    text: 'Dwie części ciała skorupiaka. Głowotułów okrywa jeden pancerz wzmocniony solami wapnia, odwłok składa się z ruchomych członów.'
+  - id: odnoza
+    name: Odnóża kroczne
+    text: 'Pięć par, wszystkie na głowotułowiu. Pierwsza para to szczypce. Każde odnóże ma odcinki połączone stawami.'
+  - id: czulki
+    name: Czułki
+    text: 'Dwie pary: krótsza i bardzo długa. Narządy dotyku i węchu. Krótkie czułki raka są rozwidlone – rysunek tego nie pokazuje.'
+  - id: oddychanie
+    name: Skrzela
+    text: 'Leżą pod bocznymi osłonami pancerza głowotułowia. Pobierają tlen rozpuszczony w wodzie.'
+  - id: pletwa-ogonowa
+    name: Płetwa ogonowa
+    text: 'Wachlarz na końcu odwłoka. Gwałtowne podwinięcie odwłoka z płetwą odpycha wodę do przodu, a rak ucieka do tyłu.'
+```
+
+
 - **Podział ciała na głowotułów i odwłok.** Głowa zrosła się z tułowiem w solidny, jednolity **głowotułów**, przykryty gładkim pancerzem; za nim ciągnie się elastyczny, segmentowany **odwłok**.
 - **Pancerz wzmocniony solami wapnia.** Dlaczego krab i homar mają skorupę twardą prawie jak kamień, a lądowy pająk – znacznie cieńszą? Bo **woda unosi ciało siłą wyporu**! Na lądzie tak ciężka, wapienna zbroja przygniotłaby niewielkie zwierzę do ziemi, natomiast w wodzie chroni znakomicie przed drapieżnymi rybami, nie utrudniając chodzenia po dnie!
 - **Dwie pary czułków.** Jedna para jest krótsza, a druga – bardzo długa, sięgająca daleko przed zwierzę. Są niezwykle czułymi **narządami dotyku i węchu**: w mętnej wodzie lub w nocy, gdzie oczy niewiele widzą, czułki wyczuwają zapach pokarmu i drgania zbliżającego się wroga!
@@ -81,6 +145,73 @@ W przeciwieństwie do skorupiaków, **pajęczaki** to niemal wyłącznie **miesz
 ### Budowa i przystosowania pajęczaków
 
 Co pozwoliło pajęczakom tak znakomicie opanować suchy ląd?
+
+```scene
+model: biologia/stawonogi-plan-budowy
+title: 'Plan budowy krzyżaka ogrodowego'
+caption: 'Pająk widziany z góry, głową w lewo. Kliknij część ciała albo licznik pod rysunkiem – na rysunku zaświeci. Płucotchawki leżą od spodu odwłoka, więc widać je jak na prześwietleniu. Menu „Zwierzę” pozwala porównać pająka z rakiem.'
+height: 500
+start: steps
+markers: false
+params: { zwierze: pajak }
+controls:
+  - id: zwierze
+    label: Zwierzę
+    type: choice
+    value: pajak
+    options:
+      - { value: rak, label: rak }
+      - { value: pajak, label: pająk }
+  - { id: liczby, label: Pokaż liczby, type: toggle, value: true }
+steps:
+  - title: 'Głowotułów i odwłok'
+    text: 'Pająk, tak jak rak, ma **dwie części ciała**: mały **głowotułów** i duży, miękki **odwłok**. Jasny krzyż na odwłoku dał nazwę krzyżakowi.'
+    focus: cialo
+    state: { zwierze: pajak, liczby: true }
+  - title: 'Cztery pary odnóży'
+    text: 'Z głowotułowia wyrastają po **4 odnóża** z każdej strony – razem **4 pary**, czyli 8 nóg. Na odwłoku nóg nie ma.'
+    focus: odnoza
+    state: { zwierze: pajak, liczby: true }
+  - title: 'Nogogłaszczki to nie czułki'
+    text: 'Krótkie „nóżki” z przodu to **nogogłaszczki**. Pająk dotyka nimi podłoża i przytrzymuje zdobycz. Licznik czułków pokazuje **0** – pająk nie ma czułków.'
+    focus: nogoglaszczki
+    state: { zwierze: pajak, liczby: true }
+  - title: 'Szczękoczułki z jadem'
+    text: 'Na samym przodzie leżą **szczękoczułki** zakończone ostrymi pazurkami. Łączą się z gruczołami jadowymi: pazurkami pająk wprowadza do ciała ofiary jad, który ją paraliżuje.'
+    focus: szczekoczulki
+    state: { zwierze: pajak, liczby: true }
+  - title: 'Płucotchawki w odwłoku'
+    text: 'W przedniej części odwłoka, od spodu, leżą **płucotchawki** – cienkie blaszki ułożone jak kartki książki. Powietrze dochodzi do nich tylko wąską szczeliną, więc z ich wilgotnej powierzchni paruje mało wody.'
+    focus: oddychanie
+    state: { zwierze: pajak, liczby: true }
+  - title: 'Kądziołki przędne'
+    text: 'Na końcu odwłoka są **kądziołki przędne**. Wypływa z nich płynne białko, które podczas wyciągania krzepnie w nić pajęczą.'
+    focus: kadziolki
+    state: { zwierze: pajak, liczby: true }
+  - title: 'Twoja kolej'
+    text: 'Liczniki są zakryte. Przełączaj w menu **rak** i **pająk** i dla każdego policz części ciała, pary odnóży i pary czułków. Potem włącz **Pokaż liczby** i sprawdź, czym te dwa zwierzęta się różnią.'
+    state: { zwierze: rak, liczby: false }
+parts:
+  - id: cialo
+    name: Głowotułów i odwłok
+    text: 'Dwie części ciała pajęczaka. U kosarzy, kleszczy i innych roztoczy zlewają się w jedną bryłę.'
+  - id: odnoza
+    name: Odnóża kroczne
+    text: 'Cztery pary, wszystkie na głowotułowiu. Pokrywają je czułe włoski, które odbierają drgania nici sieci.'
+  - id: nogoglaszczki
+    name: Nogogłaszczki
+    text: 'Para krótkich odnóży przed nogami. Służą do dotyku i przytrzymywania zdobyczy. U skorpiona to wielkie szczypce.'
+  - id: szczekoczulki
+    name: Szczękoczułki
+    text: 'Narządy gębowe zakończone pazurkami, połączone z gruczołami jadowymi.'
+  - id: oddychanie
+    name: Płucotchawki
+    text: 'Blaszki ułożone jak kartki książki, ukryte w odwłoku. Pobierają tlen z powietrza przy małej utracie wody.'
+  - id: kadziolki
+    name: Kądziołki przędne
+    text: 'Na końcu odwłoka. Wytwarzają nić pajęczą, z której pająk plecie sieć łowną i kokony na jaja.'
+```
+
 
 - **Podział ciała na głowotułów i odwłok** (u kosarzy, kleszczy i innych roztoczy granica między nimi zanikła, tworząc jedną owalną bryłę).
 - **4 pary odnóży krocznych** (razem **8 nóg**) oraz **całkowity brak czułków** (i brak skrzydeł!). Skąd więc pająk wie, że w sieć wpadła mucha? Jego nogi są pokryte setkami czułych włosków odbierających najmniejsze drgania nici pajęczej, a z przodu głowotułowia ma zwykle kilka par oczu prostych.

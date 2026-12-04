@@ -40,6 +40,62 @@ Co mają wspólnego wszystkie pierścienice, które dziś poznasz?
 - **Zamknięty układ krwionośny.** W przeciwieństwie do płazińców i nicieni, pierścienice mają **krew** płynącą bez przerwy w zamkniętej sieci naczyń krwionośnych (napędzają ją tętniące, grubsze naczynia w przedniej części ciała). Dlaczego to taki przełom? Bo krew odbiera tlen spod wilgotnej skóry i błyskawicznie rozwozi go do wszystkich, nawet najgłębszych mięśni – dlatego pierścienice mogą mieć grube, umięśnione ciało!
 - **Oddychanie całą powierzchnią wilgotnej skóry.** Pod cieniutkim nabłonkiem biegnie gęsta sieć drobnych naczyń włosowatych – gaz przenika tu z wilgotnej powierzchni prosto do krwi.
 
+```scene
+model: biologia/pierscienice-budowa-i-ruch
+title: 'Jak pełza dżdżownica?'
+caption: 'Dżdżownica ziemna z boku w tunelu w glebie, przód po lewej. Wysunięte szczecinki zaznaczono jasną zielenią. Naprawdę ciało ma ok. 150 pierścieni, na rysunku jest ich 32; tempo ruchu umowne.'
+height: 500
+markers: false
+start: steps
+params: { zwierze: dzdzownica }
+controls:
+  - { id: chwila, label: Chwila fali skurczów, type: slider, min: 0, max: 1, step: 0.05, value: 0 }
+steps:
+  - title: 'Ciało z pierścieni'
+    text: '**Dżdżownica ziemna** w tunelu w glebie, przód po lewej. Ciało składa się z wielu podobnych **pierścieni (segmentów)**.'
+    state: { chwila: 0, koniec: false }
+    focus: segmenty
+  - title: 'Zaostrzony przód i siodełko'
+    text: 'Przód ciała jest zwężony i zaostrzony – działa jak klin, który rozpycha grudki gleby. Jaśniejsze, gładkie zgrubienie nieco dalej to **siodełko**.'
+    state: { chwila: 0, koniec: false }
+    focus: siodelko
+  - title: 'Dwie warstwy mięśni'
+    text: 'Pod rysunkiem są zbliżenia jednego segmentu. Gdy kurczą się **mięśnie okrężne**, płyn w segmencie przesuwa się wzdłuż ciała i segment staje się cienki i długi. Gdy kurczą się **mięśnie podłużne**, segment robi się gruby i krótki.'
+    state: { chwila: 0, koniec: false }
+  - title: 'Zakotwiczenie tyłu'
+    text: 'Tylne segmenty są grube i krótkie: wypełniają tunel, a ich **szczecinki** wbijają się w ściankę. Przednie segmenty są cienkie i długie, więc przód wsuwa się dalej w tunel.'
+    state: { chwila: 0, koniec: false }
+    focus: szczecinki
+  - title: 'Zakotwiczenie przodu'
+    text: 'Teraz grube i krótkie są przednie segmenty – ich szczecinki trzymają ściankę tunelu. Za nimi kolejne segmenty skracają się i podciągają tył ciała do przodu.'
+    state: { chwila: 0.5, koniec: false }
+  - title: 'Fala skurczów'
+    text: 'Naciśnij **Pełzaj**. Fala skurczów biegnie od przodu ku tyłowi ciała. Porównaj położenie przodu z kreską „start” i z kamykami w glebie.'
+    state: { chwila: 0, koniec: false }
+  - title: 'Twoja kolej'
+    text: 'Zatrzymaj ruch przyciskiem w dowolnej chwili albo przesuń suwak **Chwila fali skurczów**. Wskaż segmenty, które trzymają się tunelu. Są cienkie czy grube?'
+    state: { chwila: 0.25, koniec: false }
+parts:
+  - id: segmenty
+    name: Pierścienie (segmenty)
+    text: 'Liczne, podobne pierścienie. Każdy ma własną komorę z płynem i własne mięśnie, więc może być w tej samej chwili cienki albo gruby niezależnie od sąsiadów.'
+  - id: przod
+    name: Zaostrzony przód
+    text: 'Zwężony przedni koniec działa jak klin i rozpycha grudki gleby. Na spodzie pierwszego segmentu leży otwór gębowy.'
+  - id: siodelko
+    name: Siodełko
+    text: 'Jaśniejsze, gładkie zgrubienie obejmujące kilka segmentów. Wydziela śluzową mufkę, z której powstaje kokon na jaja.'
+  - id: szczecinki
+    name: Szczecinki
+    text: 'Po kilka krótkich, sztywnych szczecinek na prawie każdym segmencie. Wysunięte z grubego segmentu wbijają się w ściankę tunelu i nie pozwalają ciału się cofnąć.'
+  - id: miesnie-okrezne
+    name: Mięśnie okrężne
+    text: 'Opasują segment. Gdy się kurczą, ściskają płyn w segmencie – segment staje się cienki i długi.'
+  - id: miesnie-podluzne
+    name: Mięśnie podłużne
+    text: 'Biegną wzdłuż ciała. Gdy się kurczą, segment staje się gruby i krótki i wypełnia tunel.'
+```
+
 ```steps
 title: 'Jak dżdżownica pełza bez ani jednej nogi?'
 steps:
@@ -58,6 +114,50 @@ steps:
 done: 'Hydraulika w akcji – zero kości, maksimum siły!'
 ```
 
+Wróć jeszcze do zamkniętego układu krwionośnego i sprawdź, dlaczego pozwala pierścienicom mieć grube ciało.
+
+```scene
+model: biologia/tlen-a-grubosc-ciala
+title: 'Krew rozwozi tlen w głąb ciała'
+caption: 'Model: przekrój ciała zbudowanego zawsze z 90 komórek. Tlen wnika przez powierzchnię ciała i dociera na niewielką głębokość; naczynia krwionośne niosą go dalej. Zasięg tlenu, wielkość komórek i układ naczyń są umowne.'
+height: 480
+start: steps
+controls:
+  - { id: grubosc, label: Grubość ciała, type: slider, min: 1, max: 10, step: 1, value: 10 }
+  - { id: krew, label: Układ krwionośny, type: toggle, value: false }
+steps:
+  - title: 'Grube ciało bez krwi'
+    text: 'Przekrój obłego, grubego ciała – takiego jak u dżdżownicy. Bez krwi tlen z powierzchni ciała nie sięga do środka: 31 z 90 komórek zostaje bez tlenu.'
+    state: { grubosc: 10, krew: false }
+  - title: 'Naczynia krwionośne'
+    text: 'Teraz w ciele płynie krew w zamkniętych **naczyniach krwionośnych**. Krew odbiera tlen tuż pod skórą i rozwozi go w głąb ciała, do komórek leżących przy naczyniach.'
+    state: { grubosc: 10, krew: true }
+    focus: naczynia
+  - title: 'Tlen w całym ciele'
+    text: 'Z krwią tlen dostają wszystkie 90 komórek. Dlatego pierścienice mogą mieć grube, umięśnione ciało, a płazińce bez krwi muszą być płaskie.'
+    state: { grubosc: 10, krew: true }
+    focus: licznik
+  - title: 'Twoja kolej'
+    text: 'Włączaj i wyłączaj **Układ krwionośny** przy różnych grubościach ciała. Przy których grubościach krew nie zmienia wyniku?'
+    state: { grubosc: 10, krew: false }
+parts:
+  - id: powierzchnia
+    name: Powierzchnia ciała
+    text: 'Wilgotna skóra. Tlen z otoczenia rozpuszcza się w warstwie wilgoci i przenika do ciała.'
+  - id: zasieg
+    name: Zasięg tlenu
+    text: 'Głębokość, na jaką tlen dociera od powierzchni ciała bez pomocy krwi.'
+  - id: komorki
+    name: Komórki ciała
+    text: 'Niebieskie mają tlen, szare – nie. Liczba komórek jest zawsze ta sama.'
+  - id: naczynia
+    name: Naczynia krwionośne
+    text: 'Zamknięta sieć naczyń. Krew odbiera tlen pod skórą i rozwozi go do komórek w głębi ciała. Widać je po włączeniu układu krwionośnego.'
+  - id: licznik
+    name: Wynik
+    text: 'Ile z 90 komórek dostaje tlen przy wybranej grubości ciała.'
+```
+
 ## Skąposzczety – podziemni inżynierowie na przykładzie dżdżownicy ziemnej
 
 **Skąposzczety** to gromada pierścienic, której najbardziej znanym przedstawicielem jest **dżdżownica ziemna** (*Lumbricus terrestris*). Żyje w wilgotnej, żyznej glebie – na łąkach, w ogrodach, parkach i lasach liściastych. Odżywia się martwymi, rozkładającymi się szczątkami roślinnymi (opadłymi liśćmi, kawałkami korzeni), które wciąga nocą do swoich norek i połyka wraz z grudkami ziemi.
@@ -74,6 +174,53 @@ Każdy detal w budowie dżdżownicy odpowiada precyzyjnie jej podziemnemu trybow
 Drugą ważną grupą pierścienic są **pijawki**. Zamieszkują głównie **wody słodkie** – zarośnięte stawy, jeziora, starorzecza i wolno płynące rzeki (w wilgotnych lasach tropikalnych spotyka się także pijawki lądowe).
 
 Wiele gatunków, z najsłynniejszą **pijawką lekarską** (*Hirudo medicinalis*) na czele, to **pasożyty zewnętrzne** żywiące się krwią kręgowców – ryb, płazów, ptaków wodnych, a także ssaków i ludzi. Warto jednak obalić popularny mit: nie wszystkie pijawki piją krew! W polskich stawach bardzo pospolita jest duża, ciemna **pijawka końska**, która mimo budzącej respekt nazwy jest **drapieżnikiem** – nie atakuje koni ani ludzi, lecz poluje na ślimaki, kijanki, larwy owadów i mniejsze pierścienice!
+
+```scene
+model: biologia/pierscienice-budowa-i-ruch
+title: 'Pijawka lekarska: przyssawki i kroczenie'
+caption: 'U góry pijawka widziana z góry (przednia przyssawka leży na spodzie ciała, dlatego narysowano ją przerywaną linią), u dołu – z boku na dnie zbiornika. Przyssawkę przyczepioną do dna zaznaczono jasną zielenią. Tempo ruchu umowne.'
+height: 500
+markers: false
+start: steps
+controls:
+  - id: zwierze
+    label: Zwierzę
+    type: choice
+    value: pijawka
+    options:
+      - { value: pijawka, label: pijawka lekarska }
+      - { value: dzdzownica, label: dżdżownica ziemna }
+steps:
+  - title: 'Spłaszczone ciało'
+    text: 'U góry **pijawka lekarska** widziana z góry: wydłużone, **spłaszczone** ciało z wielu drobnych pierścieni, z rdzawymi pasami na grzbiecie.'
+    state: { zwierze: pijawka, koniec: false }
+    focus: cialo-pijawki
+  - title: 'Bez szczecinek'
+    text: 'Na ciele pijawki nie ma **szczecinek**. W wodzie stawiałyby opór, a przy przyczepianiu do gładkiej skóry ofiary by przeszkadzały. Porównaj z dżdżownicą w menu **Zwierzę**.'
+    state: { zwierze: pijawka, koniec: false }
+  - title: 'Dwie przyssawki'
+    text: 'Na końcach ciała są dwie **przyssawki**. **Tylna** jest większa – nią pijawka mocno się kotwiczy. W głębi mniejszej, **przedniej** leży otwór gębowy z trzema szczękami.'
+    state: { zwierze: pijawka, koniec: false }
+  - title: 'Krok: przód do przodu'
+    text: 'Naciśnij **Krocz** i obserwuj widok z boku. Tylna przyssawka trzyma dno, a ciało wyciąga się do przodu.'
+    state: { zwierze: pijawka, koniec: false }
+  - title: 'Krok: tył do przodu'
+    text: 'Przednia przyssawka przysysa się do dna, a tylna się odrywa. Ciało kurczy się w pętlę i tylna przyssawka staje tuż za przednią. Przyssawki trzymają na zmianę.'
+    state: { zwierze: pijawka, koniec: true }
+  - title: 'Twoja kolej'
+    text: 'Naciśnij **Krocz** i zatrzymaj ruch, gdy ciało jest wygięte w pętlę. Która przyssawka trzyma wtedy dno? Co trzyma podłoże u pełzającej dżdżownicy?'
+    state: { zwierze: pijawka, koniec: false }
+parts:
+  - id: cialo-pijawki
+    name: Spłaszczone ciało
+    text: 'Wydłużone, spłaszczone grzbietobrzusznie, z wielu drobnych pierścieni, bez szczecinek. Giętkie jak wstęga – ułatwia faliste pływanie i przyleganie do skóry żywiciela.'
+  - id: przyssawka-przednia
+    name: Przednia przyssawka
+    text: 'Mniejsza, na przednim końcu ciała. W jej głębi leży otwór gębowy z trzema drobnymi szczękami do nacinania skóry.'
+  - id: przyssawka-tylna
+    name: Tylna przyssawka
+    text: 'Większa, na tylnym końcu ciała. Służy do mocnego przyczepienia się do rośliny, dna albo ciała żywiciela.'
+```
 
 Przyjrzyj się genialnym przystosowaniom **pijawki lekarskiej** do życia w wodzie i pasożytnictwa zewnętrznego:
 

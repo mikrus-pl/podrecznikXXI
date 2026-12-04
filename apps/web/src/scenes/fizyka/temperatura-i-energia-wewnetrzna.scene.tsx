@@ -8,7 +8,8 @@
  *    jezioro ma jej ok. 3 mld razy więcej.
  *    Elementy: "kubek", "jezioro", "srednia-ek", "energia-wewnetrzna".
  *    Stan: tKubek (°C, domyślnie 100), tJezioro (°C, domyślnie 10), pokaz (1 = tylko temperatura, 2 = też energia
- *    wewnętrzna), odtwarzaj (ruch bez końca).
+ *    wewnętrzna), odtwarzaj (ruch bez końca), jakosciowo (true: wersja dla szkoły podstawowej – bez znaku
+ *    proporcjonalności, bez ilorazu średnich energii „× 1,32” i bez liczb cząsteczek w zapisie 10²⁴; domyślnie false).
  * 2. "plytka-dywanik" – stopa (skóra 34 °C) na płytce i na dywaniku o tej samej temperaturze (21 °C).
  *    Model styku dwóch ciał: temperatura skóry przy styku t_s = (e₁·34 + e₂·t)/(e₁ + e₂), strumień ciepła
  *    ∝ e₁e₂/(e₁ + e₂)·(34 − t), gdzie e = √(kρc) – „chłonność cieplna” (typowe wartości: skóra 1100,
@@ -61,6 +62,7 @@ export default function TemperaturaIEnergiaWewnetrzna() {
   const tKubek = clamp(Number(useSceneValue("tKubek", 100)), 0, 100);
   const tJezioro = clamp(Number(useSceneValue("tJezioro", 10)), 0, 100);
   const pokaz = Number(useSceneValue("pokaz", 2)) || 2;
+  const jakosciowo = !!useSceneValue("jakosciowo", false);
   const tPodloga = clamp(Number(useSceneValue("tPodloga", 21)), 0, T_SKORA);
   const stopa = useSceneValue<unknown>("stopa", true) !== false;
   const tRaw = Number(useSceneValue("t", 20));
@@ -123,6 +125,7 @@ export default function TemperaturaIEnergiaWewnetrzna() {
             tKubek={tKubek}
             tJezioro={tJezioro}
             pokaz={pokaz}
+            jakosciowo={jakosciowo}
           />
         )}
       </g>
@@ -219,7 +222,8 @@ function KubekJezioro({
   tKubek,
   tJezioro,
   pokaz,
-}: Kol & { tKubek: number; tJezioro: number; pokaz: number }) {
+  jakosciowo,
+}: Kol & { tKubek: number; tJezioro: number; pokaz: number; jakosciowo: boolean }) {
   const pK = useCzasteczki(12, 3);
   const pJ = useCzasteczki(narrow ? 40 : 56, 11);
   const TKk = tKubek + 273.15;
@@ -291,7 +295,7 @@ function KubekJezioro({
           fill={F.muted}
           pointerEvents="none"
         >
-          {narrow
+          {narrow || jakosciowo
             ? "250 g wody"
             : `250 g wody · ok. ${fm(nK / 1e24, 0)}·10²⁴ cząsteczek`}
         </text>
@@ -336,7 +340,7 @@ function KubekJezioro({
           fill={F.muted}
           pointerEvents="none"
         >
-          {narrow
+          {narrow || jakosciowo
             ? "ok. 1 mld kg wody"
             : `ok. 1 mld kg wody · ok. ${fm(nJ / 1e34, 0)}·10³⁴ cząsteczek`}
         </text>
@@ -347,7 +351,9 @@ function KubekJezioro({
           <text x={colA} y={yEk} fontSize={fsS} fill={F.muted}>
             {narrow
               ? "średnia Eₖ jednej cząsteczki (temperatura)"
-              : "średnia Eₖ jednej cząsteczki – to mierzy temperatura (∝ T w kelwinach)"}
+              : jakosciowo
+                ? "średnia Eₖ jednej cząsteczki – to mierzy temperatura"
+                : "średnia Eₖ jednej cząsteczki – to mierzy temperatura (∝ T w kelwinach)"}
           </text>
           {[
             { x: colA, T: TKk, tc: tKubek },
@@ -391,6 +397,8 @@ function KubekJezioro({
           >
             {TKk === TKj
               ? "równo"
+              : jakosciowo
+                ? `${TKk > TKj ? "kubek" : "jezioro"}: większa`
               : narrow
                 ? `${TKk > TKj ? "kubek" : "jezioro"} ×${fm(Math.max(TKk, TKj) / Math.min(TKk, TKj), 2)}`
                 : TKk > TKj

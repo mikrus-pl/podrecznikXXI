@@ -23,6 +23,74 @@ Skąd wziął się ten spektakularny sukces ewolucyjny? Tajemnica kryje się w i
 
 Jak pamiętasz z lekcji [Bezkręgowce wokół nas](/lekcja/pp2025-sp-6-biologia/bezkregowce-rozpoznawanie), wszystkie stawonogi mają członowane odnóża i zewnętrzny pancerz chitynowy. Ciało owada jest jednak podzielone niezwykle przejrzyście na **trzy wyraźne odcinki**, a każdy z nich ma swoją specjalizację:
 
+```scene
+model: biologia/stawonogi-plan-budowy
+title: 'Plan budowy owada na przykładzie pszczoły miodnej'
+caption: 'Pszczoła widziana z góry, głową w lewo. Kliknij część ciała albo licznik pod rysunkiem – na rysunku zaświeci, a pary odnóży, czułków i skrzydeł dostaną numery. Menu „Zwierzę” pozwala porównać owada z rakiem i pająkiem. Aparat gębowy leży od spodu głowy, więc z góry go nie widać.'
+height: 500
+start: steps
+markers: false
+params: { zwierze: owad }
+controls:
+  - id: zwierze
+    label: Zwierzę
+    type: choice
+    value: owad
+    options:
+      - { value: owad, label: pszczoła }
+      - { value: pajak, label: pająk }
+      - { value: rak, label: rak }
+  - { id: liczby, label: Pokaż liczby, type: toggle, value: true }
+steps:
+  - title: 'Trzy części ciała'
+    text: 'Ciało pszczoły dzieli się na **trzy części**: **głowę**, **tułów** i **odwłok**. Przerywane linie pokazują granice między nimi.'
+    focus: cialo
+    state: { zwierze: owad, liczby: true }
+  - title: 'Głowa: jedna para czułków'
+    text: 'Z głowy wyrasta **1 para czułków**. Owad wyczuwa nimi zapachy, dotyk i drgania powietrza.'
+    focus: czulki
+    state: { zwierze: owad, liczby: true }
+  - title: 'Głowa: oczy złożone'
+    text: 'Po bokach głowy leżą duże **oczy złożone**. Każde składa się z wielu maleńkich oczek – **fasetek** – ułożonych jak plaster miodu.'
+    focus: oczy
+    state: { zwierze: owad, liczby: true }
+  - title: 'Tułów: trzy pary odnóży'
+    text: 'Wszystkie odnóża wyrastają z **tułowia**: po trzy z każdej strony, czyli **3 pary** – 6 nóg. Na odwłoku dorosłego owada nóg nie ma.'
+    focus: odnoza
+    state: { zwierze: owad, liczby: true }
+  - title: 'Tułów: dwie pary skrzydeł'
+    text: 'Z tułowia wyrastają też **2 pary skrzydeł**: większe przednie i mniejsze tylne. Skrzydła i nogi poruszają mięśnie, które wypełniają tułów.'
+    focus: skrzydla
+    state: { zwierze: owad, liczby: true }
+  - title: 'Przetchlinki na bokach ciała'
+    text: 'Wzdłuż boków tułowia i odwłoka leży rząd maleńkich otworków – **przetchlinek**. Przez nie powietrze wchodzi do ciała owada.'
+    focus: oddychanie
+    state: { zwierze: owad, liczby: true }
+  - title: 'Twoja kolej'
+    text: 'Liczniki są zakryte. Wybierz w menu **pająk**, a potem **rak**. Dla każdego policz części ciała, pary odnóży, czułków i skrzydeł, a potem włącz **Pokaż liczby**. Która cecha od razu odróżnia owada?'
+    state: { zwierze: owad, liczby: false }
+parts:
+  - id: cialo
+    name: Głowa, tułów i odwłok
+    text: 'Trzy części ciała owada. Głowa to centrum zmysłów i pobierania pokarmu, tułów – ruchu, odwłok mieści większość narządów wewnętrznych.'
+  - id: czulki
+    name: Czułki
+    text: 'Jedna para na głowie. Wyczuwają zapachy, dotyk i drgania powietrza.'
+  - id: oczy
+    name: Oczy złożone
+    text: 'Zbudowane z wielu fasetek. Dają obraz mozaikowy, ale szybko wykrywają ruch.'
+  - id: odnoza
+    name: Odnóża
+    text: 'Trzy pary, wszystkie na tułowiu. Każde ma odcinki połączone stawami. U pszczoły tylna para zbiera pyłek.'
+  - id: skrzydla
+    name: Skrzydła
+    text: 'Dwie pary na tułowiu. U muchówek druga para jest zredukowana do przezmianek, a pchły i wszy nie mają skrzydeł.'
+  - id: oddychanie
+    name: Przetchlinki
+    text: 'Otworki oddechowe na bokach tułowia i odwłoka. Od każdej w głąb ciała biegnie tchawka.'
+```
+
+
 - **Głowa – centrum zmysłów i pobierania pokarmu.** Znajduje się tu **1 para czułków** (wyczuwają zapachy, dotyk, drgania powietrza, a u niektórych owadów także temperaturę), duże **oczy złożone** oraz **aparat gębowy** dopasowany do rodzaju pożywienia. Oczy złożone składają się z setek, a u ważki nawet z kilkudziesięciu tysięcy maleńkich pojedynczych oczek (zwanych **fasetkami**), ułożonych jak plaster miodu. Taki obraz jest mozaikowy, ale za to błyskawicznie wykrywa najmniejszy ruch – właśnie dlatego tak trudno pacnąć muchę!
 - **Tułów – silnik napędowy.** Z tułowia zawsze wyrastają **3 pary odnóży** (czyli dokładnie **6 nóg**!) oraz u większości owadów **2 pary skrzydeł**. Natura lubi jednak wyjątki: u muchówek (np. muchy domowej i komara) druga para skrzydeł uległa skróceniu do maleńkich buławek zwanych **przezmiankami**, które działają w locie jak żyroskop i pomagają utrzymać równowagę. Z kolei pasożyty żyjące w sierści lub włosach (jak **pchły** i **wszy**) czy robotnice mrówek w ogóle nie mają skrzydeł, bo przeszkadzałyby im w przeciskaniu się w ciasnych szczelinach.
 - **Odwłok – magazyn i fabryka.** Mieści większość układu pokarmowego, narządy wydalnicze oraz rozrodcze. Na odwłoku dorosłych owadów nie ma nóg, a wzdłuż boków tułowia i odwłoka biegnie rząd maleńkich otworków oddechowych zwanych **przetchlinkami**. U części gatunków na końcu odwłoka znajduje się żądło (u samic pszczół i os) albo pokładełko do składania jaj w ziemi czy korze drzew (u pasikonika).
@@ -58,6 +126,56 @@ steps:
 done: 'Pięć tajemnic sukcesu owadów odkryte!'
 ```
 
+Jak tlen dociera tchawkami do mięśni, zobaczysz na pszczole.
+
+```scene
+model: biologia/owad-tchawki
+title: 'Tchawki pszczoły – tlen prosto do mięśni'
+caption: 'Pszczoła widziana z góry jak na prześwietleniu. Białe kropki to tlen – umowny znak, bo cząsteczek nie widać. Kliknij „Wpuść powietrze” albo przesuń suwak. Prawdziwych rozgałęzień tchawek jest wielokrotnie więcej, a liczba przetchlinek jest uproszczona.'
+height: 480
+start: steps
+markers: false
+controls:
+  - { id: postep, label: Droga tlenu, type: slider, min: 0, max: 1, step: 0.05, value: 0 }
+steps:
+  - title: 'Przetchlinki'
+    text: 'Na bokach tułowia i odwłoka leżą **przetchlinki** – maleńkie otworki, przez które powietrze wchodzi do ciała.'
+    focus: przetchlinki
+    state: { postep: 0 }
+  - title: 'Sieć tchawek'
+    text: 'Od każdej przetchlinki w głąb ciała biegnie **tchawka**. Rozgałęzia się na coraz cieńsze rurki, które docierają do wszystkich narządów.'
+    focus: tchawki
+    state: { postep: 0 }
+  - title: 'Tlen wędruje rurkami'
+    text: 'Tlen z powietrza wchodzi przetchlinkami i przesuwa się w powietrzu wypełniającym tchawki – coraz głębiej, aż do najcieńszych końców rurek.'
+    state: { postep: 0.45 }
+  - title: 'Najwięcej rurek przy mięśniach skrzydeł'
+    text: 'W tułowiu leżą duże **mięśnie skrzydeł**. Dochodzi do nich najwięcej tchawek, bo zużywają najwięcej tlenu – poruszają skrzydłami setki razy na sekundę.'
+    focus: miesnie
+    state: { postep: 1 }
+  - title: 'Bez udziału krwi'
+    text: 'Lupa pokazuje koniec najcieńszej tchawki. Dotyka on **komórek mięśnia**, więc tlen przechodzi z rurki prosto do komórek. Krew nie musi go przenosić.'
+    focus: komorki
+    state: { postep: 1 }
+  - title: 'Twoja kolej'
+    text: 'Kliknij **Wpuść powietrze** i śledź jedną białą kropkę od przetchlinki do komórki mięśnia. Ile naczyń krwionośnych mija po drodze?'
+    state: { postep: 0 }
+parts:
+  - id: przetchlinki
+    name: Przetchlinki
+    text: 'Otworki oddechowe w rzędzie na bokach tułowia i odwłoka. Owad może je zamykać, co ogranicza utratę wody.'
+  - id: tchawki
+    name: Tchawki
+    text: 'Rozgałęzione rurki wypełnione powietrzem. Doprowadzają tlen do wszystkich narządów.'
+  - id: miesnie
+    name: Mięśnie skrzydeł
+    text: 'Wypełniają tułów. Pracują najciężej, dlatego oplata je najgęstsza sieć tchawek.'
+  - id: komorki
+    name: Komórki mięśnia
+    text: 'Najcieńsze końce tchawek dotykają komórek. Tlen przechodzi do nich wprost, bez udziału krwi.'
+```
+
+
 ```callout
 kind: ciekawostka
 title: 'Dlaczego nie istnieją chrząszcze wielkości psa?'
@@ -67,6 +185,62 @@ text: 'Ten sam układ tchawek, który daje małym owadom niesamowitą szybkość
 ## „Sztućce” i „buty” na miarę – aparaty gębowe i odnóża
 
 Na jednej łące obok siebie żyją chrząszcze, motyle, komary, muchy i pszczoły. Wszystkie są owadami, ale każda grupa korzysta z innego „stołu”, ponieważ ich aparaty gębowe działają jak inne narzędzia.
+
+```scene
+model: biologia/owad-przystosowania
+title: 'Pięć aparatów gębowych'
+caption: 'Każdy aparat gębowy jest pokazany na owadzie z lekcji, przy pokarmie, który ten owad pobiera. Aparat świeci limonką. Wybierz typ w menu i kliknij „Pokaż pobieranie pokarmu”. Głowy owadów są ogromnie powiększone względem kwiatów i skóry; u komara pominięto pochewkę, która osłania kłujkę.'
+height: 500
+start: steps
+markers: false
+controls:
+  - id: aparat
+    label: Aparat gębowy
+    type: choice
+    value: gryzacy
+    options:
+      - { value: gryzacy, label: gryzący }
+      - { value: ssacy, label: ssący }
+      - { value: klujaco-ssacy, label: kłująco-ssący }
+      - { value: lizacy, label: liżący }
+      - { value: gryzaco-lizacy, label: gryząco-liżący }
+steps:
+  - title: 'Gryzący: żuwaczki jak obcęgi'
+    text: 'Głowa konika polnego od przodu. Pod wargą górną leżą dwie twarde **żuwaczki** z ząbkami. Zamykają się ku sobie jak szczęki obcęgów i odcinają kawałek liścia. Kliknij **Pokaż pobieranie pokarmu**.'
+    state: { aparat: gryzacy, koniec: false, postep: 0 }
+  - title: 'Ssący: zwijana trąbka'
+    text: 'Bielinek kapustnik ma **trąbkę** – długą, elastyczną rurkę. W spoczynku jest zwinięta w spiralę pod głową. Przy kwiecie rozwija się, sięga do nektaru na dnie kwiatu i wysysa go jak słomka.'
+    state: { aparat: ssacy, koniec: false, postep: 0 }
+  - title: 'Kłująco-ssący: kłujka'
+    text: 'Samica komara przebija skórę cienką, ostrą **kłujką** aż do naczynia z krwią. Kanalikiem we wnętrzu kłujki wysysa krew.'
+    state: { aparat: klujaco-ssacy, koniec: true, postep: 0 }
+  - title: 'Liżący: poduszeczka'
+    text: 'Mucha domowa nie ma żuwaczek, więc nie odgryzie kawałka cukru. Opuszcza na niego **poduszeczkę** i zwilża go śliną (niebieskie kropki). Cukier rozpuszcza się w ślinie, a mucha zlizuje powstały płyn.'
+    state: { aparat: lizacy, koniec: false, postep: 0.5 }
+  - title: 'Gryząco-liżący: dwa narzędzia'
+    text: 'Pszczoła miodna ma oba narzędzia. **Żuwaczkami** formuje wosk, a **języczek** wysuwa się z pochewki i zlizuje nektar z dna kwiatu.'
+    state: { aparat: gryzaco-lizacy, koniec: true, postep: 0 }
+  - title: 'Twoja kolej'
+    text: 'Wybieraj w menu kolejne aparaty i uruchamiaj pobieranie pokarmu. Które owady pobierają pokarm stały, a które płynny? Dlaczego motyl nie zje liścia?'
+    state: { aparat: gryzacy, koniec: false, postep: 0 }
+parts:
+  - id: gryzacy
+    name: Aparat gryzący
+    text: 'Mocne żuwaczki odcinają i rozdrabniają stały pokarm. Mają go chrząszcze, konik polny, pasikonik, mrówka i ważka.'
+  - id: ssacy
+    name: Aparat ssący
+    text: 'Zwijana trąbka do picia nektaru. Mają go motyle, np. bielinek kapustnik i paź królowej.'
+  - id: klujaco-ssacy
+    name: Aparat kłująco-ssący
+    text: 'Kłujka przebija skórę albo tkankę rośliny i wysysa krew lub soki. Mają go samica komara, mszyca i pluskwa.'
+  - id: lizacy
+    name: Aparat liżący
+    text: 'Gąbczasta poduszeczka zwilża pokarm śliną i zlizuje powstały płyn. Ma go mucha domowa.'
+  - id: gryzaco-lizacy
+    name: Aparat gryząco-liżący
+    text: 'Żuwaczki do wosku i języczek do nektaru. Ma go pszczoła miodna i trzmiel.'
+```
+
 
 | typ aparatu gębowego | budowa i sposób działania | przykłady owadów |
 |---|---|---|
@@ -90,6 +264,58 @@ Podobnie różnorodne są **odnóża** owadów. Zawsze jest ich 6, ale kształt 
 ## Od jaja do dorosłego – dwa rodzaje przeobrażenia
 
 Gdy z jaja wykluwa się młoda jaszczurka, wygląda jak miniatura swoich rodziców. U owadów często bywa inaczej – młode osobniki przechodzą **przeobrażenie**, czyli głęboką zmianę wyglądu w trakcie dorastania. Wyróżniamy jego dwa główne typy:
+
+```scene
+model: biologia/owad-przeobrazenie
+title: 'Przeobrażenie zupełne i niezupełne'
+caption: 'U góry rozwój bielinka kapustnika, u dołu – pasikonika; etapy obu owadów stoją obok siebie w kolumnach. Kliknij „Odtwórz rozwój”, żeby zobaczyć etapy po kolei. Jaja i młode larwy są powiększone, a długość etapów nie jest w skali.'
+height: 500
+start: steps
+markers: false
+controls:
+  - id: rzad
+    label: Pokaż
+    type: choice
+    value: oba
+    options:
+      - { value: oba, label: oba rodzaje }
+      - { value: zupelne, label: zupełne }
+      - { value: niezupelne, label: niezupełne }
+steps:
+  - title: 'Jajo'
+    text: 'Oba owady zaczynają życie jako **jajo**. Bielinek składa jaja na liściu kapusty, a pasikonik – pokładełkiem w ziemi.'
+    state: { rzad: oba, etap: 0 }
+  - title: 'Larwa'
+    text: 'Z jaja wykluwa się **larwa**. Gąsienica bielinka wcale nie przypomina motyla: nie ma skrzydeł i gryzie liście. Młody pasikonik wygląda jak mały dorosły, tylko bez skrzydeł.'
+    state: { rzad: oba, etap: 1 }
+  - title: 'Poczwarka albo kolejne linienia'
+    text: 'Gąsienica zamienia się w nieruchomą **poczwarkę**. W jej wnętrzu narządy larwy są rozkładane, a z powstałych składników powstają skrzydła, odnóża i trąbka motyla. Larwa pasikonika tego etapu nie ma: rośnie, linieje i po każdym linieniu ma większe zawiązki skrzydeł.'
+    state: { rzad: oba, etap: 2 }
+  - title: 'Owad dorosły'
+    text: 'Z poczwarki wychodzi **dorosły motyl** ze skrzydłami i ssącą trąbką. Pasikonik po ostatnim linieniu ma pełne skrzydła i może się rozmnażać.'
+    state: { rzad: oba, etap: 3 }
+  - title: 'Najważniejsza różnica: poczwarka'
+    text: 'Przeobrażenie zupełne ma **4 etapy**: jajo, larwa, poczwarka, owad dorosły. Niezupełne ma **3 etapy** – w kolumnie poczwarki jest puste pole.'
+    focus: poczwarka
+    state: { rzad: oba, etap: -1 }
+  - title: 'Twoja kolej'
+    text: 'Kliknij **Odtwórz rozwój** i obserwuj znacznik na osiach czasu. Larwą chrabąszcza jest biały pędrak, a w rozwoju chrabąszcza występuje poczwarka. Który rząd pasuje do jego rozwoju?'
+    state: { rzad: oba, etap: -1 }
+parts:
+  - id: jajo
+    name: Jajo
+    text: 'Pierwszy etap obu rodzajów przeobrażenia. Bielinek składa jaja na liściach kapusty, pasikonik – w ziemi.'
+  - id: larwa
+    name: Larwa
+    text: 'Je i rośnie, linieje. Gąsienica nie przypomina motyla, a larwa pasikonika wygląda jak dorosły bez skrzydeł.'
+  - id: poczwarka
+    name: Poczwarka
+    text: 'Nieruchomy etap przeobrażenia zupełnego, w którym ciało larwy jest przebudowywane. W przeobrażeniu niezupełnym go nie ma.'
+  - id: dorosly
+    name: Owad dorosły
+    text: 'Ma w pełni rozwinięte skrzydła i może się rozmnażać.'
+```
+
 
 1. **Przeobrażenie zupełne** (występuje m.in. u **motyli, chrząszczy, pszczół, mrówek i much**).
    Przebiega w czterech wyraźnych etapach: **jajo → larwa → poczwarka → owad dorosły**.

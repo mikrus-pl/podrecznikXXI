@@ -51,6 +51,110 @@ steps:
 done: Mapa uporządkowana!
 ```
 
+## Przypomnij sobie w obrazie
+
+Dwa obrazy z rozdziału: przepływ ciepła między stykającymi się ciałami i mapa przemian stanów skupienia. W każdym kroku najpierw odpowiedz w myślach, a dopiero potem przejdź dalej.
+
+```scene
+model: fizyka/rownowaga-termiczna
+title: Dwa klocki wyrównują temperatury
+caption: 'Dwa jednakowe klocki z tej samej substancji wymieniają ciepło tylko ze sobą. Kółka to cząsteczki – im wyższa temperatura, tym mocniej drgają (drgania narysowano z przesadą). Czas jest umowny.'
+height: 470
+start: steps
+markers: false
+params: { tA: 60, tB: 20, czas: 0, przegroda: brak, zagadka: true, odtwarzaj: false }
+controls:
+  - { id: tA, label: Temperatura początkowa A, type: slider, min: 0, max: 100, step: 5, value: 60, unit: "°C" }
+  - { id: tB, label: Temperatura początkowa B, type: slider, min: 0, max: 100, step: 5, value: 20, unit: "°C" }
+  - { id: czas, label: Czas od zetknięcia, type: slider, min: 0, max: 120, step: 2, value: 0, unit: s }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+steps:
+  - title: Przypomnij sobie – kierunek
+    text: 'Klocek A ma $60\ ^\circ\text{C}$, klocek B – $20\ ^\circ\text{C}$. Właśnie się zetknęły. W którą stronę popłynie ciepło?'
+    state: { tA: 60, tB: 20, czas: 0, zagadka: true, odtwarzaj: false }
+  - title: Sprawdź
+    text: 'Ciepło płynie od cieplejszego A do chłodniejszego B. Szybciej drgające cząsteczki A przekazują na styku energię wolniejszym cząsteczkom B: temperatura A maleje, a temperatura B rośnie.'
+    state: { tA: 60, tB: 20, czas: 14, zagadka: true, odtwarzaj: false }
+  - title: Przypomnij sobie – koniec przepływu
+    text: 'Klocki są jednakowe. Jaką temperaturę będą miały na końcu i kiedy wypadkowy przepływ ciepła ustanie?'
+    state: { tA: 60, tB: 20, czas: 14, zagadka: true, odtwarzaj: false }
+  - title: Sprawdź
+    text: 'Oba klocki mają $40\ ^\circ\text{C}$ – to **równowaga termiczna**. Cząsteczki nadal wymieniają energię, ale tyle samo w każdą stronę, więc temperatury już się nie zmieniają.'
+    state: { tA: 60, tB: 20, czas: 120, zagadka: true, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Teraz A ma $20\ ^\circ\text{C}$, a B – $80\ ^\circ\text{C}$. Przewidź kierunek przepływu ciepła i temperaturę końcową, a potem włącz odtwarzanie i sprawdź.'
+    state: { tA: 20, tB: 80, czas: 0, zagadka: true, odtwarzaj: false }
+parts:
+  - id: cialo-a
+    name: Klocek A
+    text: 'Kółka to cząsteczki. Im wyższa temperatura, tym mocniej drgają.'
+  - id: cialo-b
+    name: Klocek B
+    text: 'Taki sam klocek z tej samej substancji, na początku o innej temperaturze.'
+  - id: przeplyw
+    name: Przepływ ciepła
+    text: 'Strzałka pokazuje kierunek przepływu ciepła – zawsze od cieplejszego do chłodniejszego. Im większa różnica temperatur, tym grubsza strzałka.'
+  - id: wykres
+    name: Wykres temperatur
+    text: 'Temperatura obu klocków w kolejnych sekundach. Linie zbliżają się do siebie najszybciej na początku, gdy różnica temperatur jest największa.'
+```
+
+```scene
+model: fizyka/przemiany-stanow-skupienia
+title: Mapa sześciu przemian
+caption: 'Trzy okna pokazują tę samą substancję w ogromnym powiększeniu: ciało stałe, ciecz i gaz. Każda strzałka to jedna przemiana stanu skupienia.'
+height: 460
+start: steps
+markers: false
+params: { przemiana: "", cieplo: false, nazwy: false }
+controls:
+  - { id: nazwy, label: Pokaż nazwy przemian, type: toggle, value: false }
+steps:
+  - title: Przypomnij sobie – nazwy
+    text: 'Sześć strzałek, sześć przemian – na razie bez nazw. Nazwij każdą z nich, zaczynając od górnych.'
+    state: { przemiana: "", cieplo: false, nazwy: false }
+  - title: Sprawdź
+    text: 'Górą, w prawo: topnienie, parowanie i wrzenie, sublimacja. Dołem, w lewo: krzepnięcie, skraplanie, resublimacja.'
+    state: { przemiana: "", cieplo: false, nazwy: true }
+  - title: Przypomnij sobie – ciepło
+    text: 'Szron na szybie to resublimacja: para wodna zamienia się od razu w lód. Czy substancja pobiera wtedy ciepło, czy je oddaje? Pomyśl, co dzieje się z wiązaniami między cząsteczkami.'
+    state: { przemiana: resublimacja, cieplo: false, nazwy: true }
+  - title: Sprawdź
+    text: 'Oddaje. Cząsteczki pary łączą się w uporządkowany kryształ, powstają wiązania, a energia przechodzi do otoczenia – do zimnej szyby i powietrza.'
+    state: { przemiana: resublimacja, cieplo: true, nazwy: true }
+  - title: Twoja kolej
+    text: 'Kliknij po kolei pozostałe strzałki. Przy każdej powiedz, czy substancja pobiera, czy oddaje ciepło, i podaj przykład z kuchni z początku lekcji.'
+    state: { przemiana: "", cieplo: false, nazwy: true }
+parts:
+  - id: stale
+    name: Ciało stałe
+    text: 'Cząsteczki ułożone w sieć, drgają wokół stałych miejsc.'
+  - id: ciecz
+    name: Ciecz
+    text: 'Cząsteczki blisko siebie, bez porządku – przesuwają się obok siebie.'
+  - id: gaz
+    name: Gaz
+    text: 'Cząsteczki daleko od siebie, szybko lecą i zderzają się.'
+  - id: topnienie
+    name: Topnienie
+    text: 'Ciało stałe → ciecz.'
+  - id: krzepniecie
+    name: Krzepnięcie
+    text: 'Ciecz → ciało stałe.'
+  - id: parowanie
+    name: Parowanie i wrzenie
+    text: 'Ciecz → gaz.'
+  - id: skraplanie
+    name: Skraplanie
+    text: 'Gaz → ciecz.'
+  - id: sublimacja
+    name: Sublimacja
+    text: 'Ciało stałe → gaz, z pominięciem cieczy.'
+  - id: resublimacja
+    name: Resublimacja
+    text: 'Gaz → ciało stałe, z pominięciem cieczy.'
+```
+
 ## Temperatura, energia wewnętrzna i ciepło
 
 W codziennych rozmowach te trzy słowa często się mieszają, ale w fizyce każde z nich oznacza coś zupełnie innego. Jeśli wiesz, co dokładnie dzieje się z cząsteczkami, nigdy ich nie pomylisz.
@@ -136,7 +240,7 @@ text: 'Gdy coś wydaje się w dotyku „zimne” albo „ciepłe”, zapytaj naj
 - **Mit 1: „Sweter i kurtka puchowa grzeją.”**
   **Jak jest naprawdę:** Sweter nie jest piecykiem i sam nie wytwarza żadnego ciepła. Jego włókna zatrzymują warstewki nieruchomego powietrza – świetnego **izolatora cieplnego**. Sweter po prostu **spowalnia ucieczkę ciepła z Twojego ciała** do chłodnego otoczenia. Z dokładnie tego samego powodu gruby koc owinięty wokół bryły lodu **spowalnia jej topnienie**, bo blokuje dopływ ciepła z zewnątrz!
 - **Mit 2: „Płytki w łazience mają niższą temperaturę niż dywanik obok nich.”**
-  **Jak jest naprawdę:** Jeśli oba przedmioty leżą w tym samym pomieszczeniu wystarczająco długo, osiągają **równowagę termiczną** z powietrzem i mają **dokładnie taką samą temperaturę** (np. $21\ ^\circ\text{C}$). Płytki wydają się lodowate, bo ceramika znacznie lepiej przewodzi ciepło niż puszysty dywan z powietrzem między włóknami – dlatego płytki **dużo szybciej odbierają ciepło** z Twojej cieplejszej stopy ($36{,}6\ ^\circ\text{C}$).
+  **Jak jest naprawdę:** Jeśli oba przedmioty leżą w tym samym pomieszczeniu wystarczająco długo, osiągają **równowagę termiczną** z powietrzem i mają **dokładnie taką samą temperaturę** (np. $21\ ^\circ\text{C}$). Płytki wydają się lodowate, bo ceramika znacznie lepiej przewodzi ciepło niż puszysty dywan z powietrzem między włóknami – dlatego płytki **dużo szybciej odbierają ciepło** z Twojej cieplejszej stopy (skóra ma ok. $34\ ^\circ\text{C}$).
 - **Mit 3: „Podczas wrzenia woda robi się coraz gorętsza, im mocniej odkręcimy palnik.”**
   **Jak jest naprawdę:** Przy normalnym ciśnieniu czysta woda wrze w stałej temperaturze **$100\ ^\circ\text{C}$**. Większy płomień nie podniesie jej temperatury ani o jeden stopień – sprawi tylko, że woda będzie **wrzeć gwałtowniej i szybciej wyparuje**, bo cała dodatkowa energia idzie na zrywanie wiązań między cząsteczkami cieczy i zamianę wody w parę.
 - **Mit 4: „Ciepło samo z siebie leci do góry.”**

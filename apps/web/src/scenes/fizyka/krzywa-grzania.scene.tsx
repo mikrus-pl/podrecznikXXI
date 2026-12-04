@@ -15,7 +15,10 @@
  *   q          – dostarczone ciepło w kJ (0 … ok. 3075 przy t₀ = −10 °C),
  *   zakres     – "calosc" (oś Q do końca) | "poczatek" (oś Q 0–1000 kJ: lepiej widać lód i wodę),
  *   odtwarzaj  – palnik o stałej mocy: scena sama zwiększa q (oś Q jest wtedy też osią czasu),
- *   t0         – temperatura początkowa lodu w °C (domyślnie −10).
+ *   t0         – temperatura początkowa lodu w °C (domyślnie −10),
+ *   jakosciowo – true: wersja dla szkoły podstawowej (bez ciepła właściwego i ciepła przemiany) – znikają długości
+ *                odcinków w kJ (21, 334, 420, 2260) i kreska „334 kJ topnienia”, oś jest podpisana słowami, a wskaźnik
+ *                energii wiązań mówi tylko „rośnie” / „bez zmian”. Domyślnie false (dawny wygląd).
  */
 import { useMemo } from "react";
 import { SvgPart, SvgStage, seeded, useScene, useSceneValue } from "../kit";
@@ -89,6 +92,7 @@ export default function KrzywaGrzania() {
   const qTot = G[4];
   const q = clamp(Number(useSceneValue("q", 0)) || 0, 0, qTot);
   const zakres = String(useSceneValue("zakres", "calosc"));
+  const jakosciowo = !!useSceneValue("jakosciowo", false);
   const playing = useAutoplayValue("odtwarzaj", "q", q, { min: 0, max: Math.round(qTot), inc: zakres === "poczatek" ? 10 : 30, ms: 80 });
   const burst = useBurst(`${q}|${zakres}|${scene.step}`, 4, scene.motion > 0);
   const t = useAnimTime((playing || burst) && scene.motion > 0);
@@ -279,10 +283,10 @@ export default function KrzywaGrzania() {
               </g>
             ))}
             <text x={gx1} y={gy1 - 8} textAnchor="end" fontSize={fsS} fill={F.muted}>
-              Q [kJ]
+              {jakosciowo ? "dostarczone ciepło [kJ]" : "Q [kJ]"}
             </text>
             {/* długości odcinków */}
-            {segs.map((s, i) => {
+            {!jakosciowo && segs.map((s, i) => {
               const a = X(s.a);
               const b = X(Math.min(s.b, qView));
               if (s.a >= qView) return null;
@@ -311,7 +315,9 @@ export default function KrzywaGrzania() {
               </g>
             )}
             <text x={gx0 + 58} y={gy0 - 16} fontSize={fs} fontWeight={600} fill={F.text}>
-              {`Q = ${fm(q, 0)} kJ · t = ${fm(S.T, S.T % 1 === 0 ? 0 : 1)} °C${poza ? " (poza osią →)" : ""}`}
+              {jakosciowo
+                ? `ciepło: ${fm(q, 0)} kJ · temperatura: ${fm(S.T, S.T % 1 === 0 ? 0 : 1)} °C${poza ? " →" : ""}`
+                : `Q = ${fm(q, 0)} kJ · t = ${fm(S.T, S.T % 1 === 0 ? 0 : 1)} °C${poza ? " (poza osią →)" : ""}`}
             </text>
           </g>
         </SvgPart>
@@ -393,11 +399,11 @@ export default function KrzywaGrzania() {
             <rect x={bx0} y={by2 + 10} width={Math.max(S.qBonds > 0 ? 4 : 0, bw * fracB)} height={16} rx={8} fill={F.accent} />
             <line x1={bx0 + (bw * L_T) / (L_T + L_P)} y1={by2 + 6} x2={bx0 + (bw * L_T) / (L_T + L_P)} y2={by2 + 30} stroke={F.text} strokeOpacity={0.5} strokeWidth={1.5} />
             <text x={bx0} y={by2 + 48} fontSize={fs} fontWeight={600} fill={F.accent}>
-              {`${fm(S.qBonds, 0)} kJ`}
+              {jakosciowo ? (naPolce ? "rośnie" : "bez zmian") : `${fm(S.qBonds, 0)} kJ`}
             </text>
             {!narrow && (
               <text x={bx1} y={by2 + 48} textAnchor="end" fontSize={fsS} fill={F.muted}>
-                {`kreska: ${L_T} kJ topnienia`}
+                {jakosciowo ? "kreska: cały lód stopiony" : `kreska: ${L_T} kJ topnienia`}
               </text>
             )}
           </g>

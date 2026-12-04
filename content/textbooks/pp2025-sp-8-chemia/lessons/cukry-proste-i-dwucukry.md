@@ -92,6 +92,57 @@ Sacharoza jest **dwucukrem**, który powstaje w roślinach przez połączenie je
 
 Dlaczego wzór sacharozy to $\text{C}_{12}\text{H}_{22}\text{O}_{11}$, a nie $\text{C}_{12}\text{H}_{24}\text{O}_{12}$? Zobacz to krok po kroku w bilansie atomów!
 
+```scene
+model: chemia/sacharoza-z-glukozy-i-fruktozy
+title: Glukoza + fruktoza → sacharoza + woda
+caption: 'Pierścienie cukrów narysowane schematycznie: glukoza ma pierścień sześciokątny, fruktoza – pięciokątny. Z wielu grup –OH pokazane są tylko te dwie, które biorą udział w reakcji. Licznik na dole liczy wszystkie atomy.'
+height: 500
+markers: false
+params: { etap: 0 }
+controls:
+  - { id: etap, label: Etap, type: slider, min: 0, max: 2, step: 1, value: 0 }
+steps:
+  - title: Dwa cukry proste
+    text: 'Z lewej cząsteczka glukozy, z prawej cząsteczka fruktozy. Obie mają wzór $\text{C}_6\text{H}_{12}\text{O}_6$ – w liczniku jest po $6$ atomów C, $12$ atomów H i $6$ atomów O.'
+    state: { etap: 0 }
+  - title: Które atomy odejdą?
+    text: 'Glukoza oddaje grupę $-\text{OH}$, a fruktoza – atom $\text{H}$ z własnej grupy $-\text{OH}$. Z tych trzech atomów powstanie cząsteczka wody.'
+    state: { etap: 1 }
+  - title: Pierścienie łączy mostek tlenowy
+    text: 'Woda odchodzi, a pierścienie łączą się przez atom tlenu (mostek $-\text{O}-$). Z dwóch cząsteczek cukrów prostych powstała jedna cząsteczka dwucukru – sacharozy.'
+    state: { etap: 2 }
+    focus: mostek
+  - title: Skąd wzór C₁₂H₂₂O₁₁?
+    text: 'Glukoza i fruktoza mają razem $12$ atomów C, $24$ atomy H i $12$ atomów O. Odejmujemy jedną cząsteczkę wody ($2$ atomy H i $1$ atom O) i zostaje $\text{C}_{12}\text{H}_{22}\text{O}_{11}$. Atomy węgla nie odchodzą.'
+    state: { etap: 2 }
+    focus: licznik
+  - title: Twoja kolej
+    text: 'Zanim przesuniesz suwak, policz w pamięci: ile atomów wodoru i ile atomów tlenu ma cząsteczka sacharozy? Sprawdź wynik w liczniku na etapie $2$.'
+    state: { etap: 0 }
+parts:
+  - id: glukoza
+    name: Glukoza
+    text: 'Cukier gronowy, $\text{C}_6\text{H}_{12}\text{O}_6$. Pierścień z pięcioma grupami $-\text{OH}$ (na rysunku tylko jedna).'
+  - id: fruktoza
+    name: Fruktoza
+    text: 'Cukier owocowy, też $\text{C}_6\text{H}_{12}\text{O}_6$ – izomer glukozy o innym ułożeniu atomów.'
+  - id: oh-glukozy
+    name: Grupa –OH glukozy
+    text: 'Odłącza się od glukozy i staje się częścią cząsteczki wody.'
+  - id: h-fruktozy
+    name: Atom H fruktozy
+    text: 'Atom wodoru z grupy $-\text{OH}$ fruktozy. Łączy się z grupą $-\text{OH}$ glukozy w wodę.'
+  - id: woda
+    name: Cząsteczka wody
+    text: 'Jedna cząsteczka $\text{H}_2\text{O}$ – dlatego sacharoza ma o $2$ atomy H i $1$ atom O mniej niż glukoza i fruktoza razem.'
+  - id: mostek
+    name: Mostek tlenowy
+    text: 'Atom tlenu, który został po fruktozie, łączy teraz oba pierścienie w jedną cząsteczkę sacharozy.'
+  - id: licznik
+    name: Licznik atomów
+    text: 'Bilans z lekcji: glukoza + fruktoza = razem; razem − woda = sacharoza.'
+```
+
 ```derivation
 title: Skąd się bierze wzór sacharozy? Bilans atomów
 task: '\text{C}_6\text{H}_{12}\text{O}_6\ (\text{glukoza}) + \text{C}_6\text{H}_{12}\text{O}_6\ (\text{fruktoza}) \longrightarrow\ ? + \text{H}_2\text{O}'

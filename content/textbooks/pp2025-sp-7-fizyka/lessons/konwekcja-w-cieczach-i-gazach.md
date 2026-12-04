@@ -41,6 +41,73 @@ Za tym wszystkim kryje się jeden sposób przekazywania ciepła w cieczach i gaz
 
 Często słyszy się skrót myślowy: „ciepło idzie do góry”. W fizyce to za mało – samo ciepło nie ma skrzydeł ani ciężaru. W górę wędruje **ogrzana materia**, czyli cieplejsza porcja gazu lub cieczy (w fizyce ciecze i gazy nazywamy wspólnie **płynami**). Dlaczego? Odkryj cały łańcuch przyczyn i skutków krok po kroku.
 
+Najpierw zobacz to na jednej porcji wody w zlewce podgrzewanej od dołu – takie doświadczenie opisujemy też w dalszej części lekcji.
+
+```scene
+model: fizyka/konwekcja-prady
+title: Jedna porcja wody w podgrzewanej zlewce
+caption: 'Kółko to jedna porcja wody, a fioletowa smuga – barwnik, który ta porcja niesie ze sobą. W ramce po prawej widać cząsteczki porcji w powiększeniu; linia przerywana pokazuje objętość takiej samej masy wody obok. Rozszerzanie się wody narysowano z ogromną przesadą, czas jest umowny.'
+height: 460
+start: steps
+markers: false
+params: { czas: 0, palnik: lewo, sily: true, odtwarzaj: false }
+controls:
+  - { id: czas, label: Czas od zapalenia palnika, type: slider, min: 0, max: 40, step: 0.5, value: 0, unit: s }
+  - { id: odtwarzaj, label: Palnik zapalony (odtwarzaj), type: toggle, value: false }
+  - id: palnik
+    label: Palnik stoi
+    type: choice
+    value: lewo
+    options: [{ value: lewo, label: pod lewą ścianką }, { value: prawo, label: pod prawą ścianką }]
+steps:
+  - title: Zimna woda i kryształek barwnika
+    text: 'Zlewka z zimną wodą stoi na siatce nad zgaszonym palnikiem. Na dnie, przy lewej ściance, leży kryształek barwnika. Kółko to jedna porcja wody tuż nad nim. Ma taką samą temperaturę jak woda wokół, więc siła wyporu $F_w$ równoważy jej ciężar $F_g$ i porcja pozostaje w miejscu.'
+    state: { czas: 0, palnik: lewo, odtwarzaj: false }
+  - title: Porcja się ogrzewa
+    text: 'Płomień ogrzewa dno pod barwnikiem. Cząsteczki porcji poruszają się szybciej i odsuwają od siebie: **ta sama masa** zajmuje **większą objętość**, więc **gęstość maleje**. W ramce po prawej porównaj porcję z linią przerywaną.'
+    state: { czas: 6, palnik: lewo, odtwarzaj: false }
+  - title: Siła wyporu jest większa od ciężaru
+    text: 'Chłodniejsza, gęstsza woda wokół wypiera rzadszą porcję w górę: $F_w > F_g$. Porcja unosi się i niesie ze sobą barwnik – stąd fioletowa smuga nad płomieniem.'
+    state: { czas: 12, palnik: lewo, odtwarzaj: false }
+  - title: Przy powierzchni porcja stygnie
+    text: 'Pod powierzchnią porcja płynie w stronę chłodniejszej ścianki i oddaje ciepło wodzie wokół. Jej cząsteczki zwalniają i zbliżają się do siebie: objętość maleje, a gęstość rośnie.'
+    state: { czas: 22, palnik: lewo, odtwarzaj: false }
+  - title: Chłodna porcja opada
+    text: 'Teraz porcja jest gęstsza niż woda pod nią: $F_w < F_g$. Opada wzdłuż chłodnej ścianki, a przy dnie przesuwa się w miejsce wody, która właśnie unosi się nad płomieniem.'
+    state: { czas: 30, palnik: lewo, odtwarzaj: false }
+  - title: Pętla się zamyka
+    text: 'Porcja wraca nad płomień i ogrzewa się ponownie. Taki zamknięty obieg to **prąd konwekcyjny**. Krąży w nim cała woda w zlewce, dlatego barwnik po chwili zabarwia ją w całości.'
+    state: { czas: 40, palnik: lewo, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Przestaw palnik pod prawą ściankę. Zanim włączysz odtwarzanie, przewidź: przy której ściance smuga popłynie w górę, a przy której w dół?'
+    state: { czas: 0, palnik: prawo, odtwarzaj: false }
+parts:
+  - id: zlewka
+    name: Zlewka z wodą
+    text: 'Szklane naczynie żaroodporne z zimną wodą. Stoi na siatce, która rozprasza ciepło płomienia.'
+  - id: palnik
+    name: Palnik
+    text: 'Mały płomień ustawiony dokładnie pod miejscem, w którym leży barwnik. Ogrzewa tylko fragment dna.'
+  - id: barwnik
+    name: Barwnik
+    text: 'Kryształek nadmanganianu potasu i smuga, którą zostawia. Czysta woda jest przezroczysta – barwnik porusza się razem z nią i pokazuje tor prądu konwekcyjnego.'
+  - id: porcja
+    name: Porcja wody
+    text: 'Niewielka ilość wody, którą śledzimy. Ogrzana jest większa i pomarańczowa, chłodna – mniejsza i niebieska. Jej masa się nie zmienia.'
+  - id: sila-wyporu
+    name: Siła wyporu
+    text: '$F_w$ – woda wokół wypiera porcję w górę. Ta siła jest tym większa, im większą objętość zajmuje porcja.'
+  - id: sila-ciezkosci
+    name: Siła ciężkości
+    text: '$F_g$ – ciężar porcji. Nie zmienia się, bo masa porcji jest stała.'
+  - id: lupa
+    name: Porcja w powiększeniu
+    text: 'Szesnaście kółek to cząsteczki porcji (naprawdę jest ich niewyobrażalnie więcej). Linia przerywana pokazuje, ile miejsca zajmuje taka sama masa wody z otoczenia.'
+  - id: bilans
+    name: Porównanie z wodą wokół
+    text: 'Masa porcji jest stała. Gdy objętość rośnie, gęstość $\rho = \frac{m}{V}$ maleje – i odwrotnie. Od gęstości zależy, która siła jest większa.'
+```
+
 ```steps
 title: Jak powstaje prąd konwekcyjny?
 steps:
@@ -104,6 +171,62 @@ text: 'W **ciałach stałych** ciepło wędruje przez przewodnictwo, bez przemie
 
 Kiedy już wiesz, że cieplejszy płyn unosi się w górę, a chłodniejszy opada w dół, wiele codziennych rozwiązań i zjawisk pogodowych układa się w jedną spójną całość.
 
+```scene
+model: fizyka/konwekcja-w-pokoju
+title: Grzejnik i klimatyzator w przekroju pokoju
+caption: 'Kółka to porcje powietrza o tej samej masie: ogrzane są większe i pomarańczowe (rzadsze), schłodzone – mniejsze i niebieskie (gęstsze). Temperatury to wartości przykładowe, a różnice rozmiarów porcji narysowano z dużą przesadą.'
+height: 460
+start: steps
+markers: false
+params: { urzadzenie: grzejnik-dol, odtwarzaj: false }
+controls:
+  - id: urzadzenie
+    label: W pokoju jest
+    type: choice
+    value: grzejnik-dol
+    options:
+      - { value: grzejnik-dol, label: grzejnik pod oknem }
+      - { value: grzejnik-gora, label: grzejnik pod sufitem }
+      - { value: klima-gora, label: klimatyzator pod sufitem }
+      - { value: klima-dol, label: klimatyzator przy podłodze }
+  - { id: odtwarzaj, label: Ruch powietrza bez przerwy, type: toggle, value: false }
+steps:
+  - title: Grzejnik pod oknem
+    text: 'Jest zima. Powietrze przy grzejniku ogrzewa się i rozszerza. Ma teraz mniejszą gęstość, więc chłodniejsze powietrze wypiera je pod sufit. Tam ciepłe powietrze rozchodzi się po pokoju, stygnie, opada i przy podłodze wraca do grzejnika.'
+    state: { urzadzenie: grzejnik-dol }
+  - title: W całym pokoju jest podobnie ciepło
+    text: 'Obieg stale miesza powietrze. Termometr pod sufitem pokazuje $22\ ^\circ\text{C}$, a przy podłodze $20\ ^\circ\text{C}$. Grzejnik ogrzewa też chłodne powietrze, które opada wzdłuż zimnej szyby, zanim rozejdzie się ono po pokoju.'
+    state: { urzadzenie: grzejnik-dol }
+  - title: A gdyby grzejnik wisiał pod sufitem?
+    text: 'Ogrzane powietrze jest już na samej górze i nie ma dokąd się unieść. Chłodne, gęstsze powietrze zostaje na dole, bo nic go stamtąd nie wypiera. Pod sufitem jest $27\ ^\circ\text{C}$, a przy podłodze tylko $15\ ^\circ\text{C}$.'
+    state: { urzadzenie: grzejnik-gora }
+  - title: Klimatyzator pod sufitem
+    text: 'Jest lato. Schłodzone powietrze ma większą gęstość niż powietrze wokół, więc opada. Wypiera przy tym cieplejsze powietrze w górę – prosto do klimatyzatora. Znów krąży całe powietrze w pokoju.'
+    state: { urzadzenie: klima-gora }
+  - title: Twoja kolej
+    text: 'Zanim wybierzesz „klimatyzator przy podłodze”, przewidź: gdzie zostanie chłodne powietrze i jak duża będzie różnica temperatur między sufitem a podłogą?'
+    state: { urzadzenie: klima-gora }
+parts:
+  - id: urzadzenie
+    name: Grzejnik albo klimatyzator
+    text: 'Grzejnik ogrzewa powietrze obok siebie, klimatyzator je ochładza. O tym, czy ruszy obieg w całym pokoju, decyduje wysokość, na której działa urządzenie.'
+  - id: okno
+    name: Okno
+    text: 'Zimą szyba jest chłodna: powietrze przy niej oddaje ciepło, gęstnieje i opada. Grzejnik pod oknem od razu je ogrzewa.'
+  - id: porcje
+    name: Porcje powietrza
+    text: 'Każde kółko to niewielka porcja powietrza o tej samej masie. Ogrzana zajmuje większą objętość (ma mniejszą gęstość), schłodzona – mniejszą (ma większą gęstość).'
+  - id: obieg
+    name: Kierunek obiegu
+    text: 'Strzałki pokazują prąd konwekcyjny: cieplejsze powietrze płynie w górę, chłodniejsze w dół. Gdy obiegu nie ma, linia przerywana oddziela warstwę ciepłą od chłodnej.'
+  - id: sufit
+    name: Termometr pod sufitem
+    text: 'Temperatura powietrza tuż pod sufitem (wartość przykładowa).'
+  - id: podloga
+    name: Termometr przy podłodze
+    text: 'Temperatura powietrza tuż przy podłodze (wartość przykładowa).'
+```
+
 - **Grzejnik pod oknem:** powietrze stykające się z chłodną szybą oddaje jej ciepło, gęstnieje i opada w dół. Trafia prosto na grzejnik pod oknem, ogrzewa się, unosi ku sufitowi i rozchodzi po całym pokoju. W ten sposób grzejnik zatrzymuje zimny powiew od okna i uruchamia stały obieg powietrza w całym pomieszczeniu.
 - **Grzałka na dnie czajnika:** podgrzewa najniższą warstwę wody. Ta zmniejsza gęstość i unosi się w górę, a na jej miejsce opada zimna woda z góry – w kilka minut ogrzewa się cała zawartość czajnika.
 - **Klimatyzator pod sufitem i zamrażalnik u góry lodówki:** schłodzone powietrze staje się gęstsze i samo opada w dół. Wypycha przy tym cieplejsze powietrze do góry, prosto ku urządzeniu chłodzącemu.
@@ -158,6 +281,48 @@ text: 'Pracę z palnikiem spirytusowym lub gorącą płytą grzewczą prowadzi n
 ## Pokaz 2: napięcie powierzchniowe i kropla detergentu
 
 W laboratorium dotyczącym cieczy warto zbadać jeszcze jedno zaskakujące zjawisko, które znasz już z lekcji [Cząsteczki się przyciągają](/lekcja/pp2025-sp-7-fizyka/sily-miedzyczasteczkowe). Tam wyjaśniliśmy, że cząsteczki wody silnie się przyciągają (działają **siły spójności**), przez co powierzchnia wody zachowuje się jak cienka, napięta błona – to **napięcie powierzchniowe**. Zobaczmy je na własne oczy w dwóch prostych pokazach.
+
+```scene
+model: fizyka/sily-miedzyczasteczkowe
+title: 'Przypomnienie: skąd się bierze „błona” na powierzchni wody?'
+caption: 'Kulki to cząsteczki wody w ogromnym powiększeniu (układ uproszczony). Żółte strzałki to przyciąganie przez najbliższych sąsiadów, różowa – ich wypadkowa.'
+height: 420
+params: { tryb: czasteczki, wybrana: srodek, blona: false }
+controls:
+  - { id: blona, label: Pokaż warstwę powierzchniową, type: toggle, value: false }
+steps:
+  - title: W głębi wody
+    text: 'Cząsteczkę w głębi sąsiedzi przyciągają ze wszystkich stron jednakowo. Siły się równoważą, więc wypadkowa jest bliska zeru.'
+    state: { wybrana: srodek, blona: false }
+    focus: srodek
+  - title: Na powierzchni
+    text: 'Cząsteczka na powierzchni ma sąsiadów tylko z boków i od dołu. Wypadkowa przyciągania jest zwrócona w głąb wody.'
+    state: { wybrana: powierzchnia, blona: false }
+    focus: wypadkowa
+  - title: Napięta warstwa
+    text: 'Tak samo jest z każdą cząsteczką powierzchni. Dlatego cała warstwa powierzchniowa zachowuje się jak napięta, sprężysta błona. To na niej oprze się stalowy spinacz w doświadczeniu 2A.'
+    state: { wybrana: powierzchnia, blona: true }
+    focus: blona
+  - title: Zanim zaczniesz pokaz
+    text: 'W doświadczeniu 2A dotkniesz wody wykałaczką z płynem do naczyń. Zastanów się: co musiałoby się stać z przyciąganiem między cząsteczkami wody, żeby błona przestała utrzymywać spinacz?'
+    state: { wybrana: powierzchnia, blona: true }
+parts:
+  - id: srodek
+    name: Cząsteczka w głębi
+    text: 'Otoczona sąsiadami ze wszystkich stron. Przyciąganie się równoważy.'
+  - id: powierzchnia
+    name: Cząsteczka na powierzchni
+    text: 'Ma sąsiadów tylko z boków i od dołu. Wypadkowa jest zwrócona w głąb cieczy.'
+  - id: sily
+    name: Przyciąganie sąsiadów
+    text: 'Każda żółta strzałka to przyciąganie przez jednego najbliższego sąsiada (siły spójności).'
+  - id: wypadkowa
+    name: Wypadkowa
+    text: 'Suma wszystkich sił przyciągania działających na wybraną cząsteczkę.'
+  - id: blona
+    name: Warstwa powierzchniowa
+    text: 'Cząsteczki powierzchni przyciągane w głąb wody. Razem zachowują się jak napięta błona – to napięcie powierzchniowe.'
+```
 
 ### Doświadczenie 2A: stalowy spinacz na powierzchni wody
 

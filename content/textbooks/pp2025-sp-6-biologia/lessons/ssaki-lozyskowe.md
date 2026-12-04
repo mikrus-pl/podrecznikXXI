@@ -19,6 +19,59 @@ A jednak biologowie zaliczają całą trójkę do dokładnie jednej gromady krę
 
 ## Mistrzowie każdego środowiska – różnorodność budowy ssaków
 
+```scene
+model: biologia/ssak-cechy-i-konczyny
+title: 'Te same kości, cztery różne kończyny'
+caption: 'U góry wybrany ssak z kośćmi kończyny przedniej widocznymi jak na prześwietleniu, u dołu cztery kończyny obok siebie. Ta sama kość ma u każdego zwierzęcia ten sam kolor. Rysunki są schematyczne: zwierzęta nie są w jednej skali, a liczba kostek w palcach jest uproszczona.'
+height: 500
+start: steps
+markers: false
+params: { widok: konczyny }
+controls:
+  - id: zwierze
+    label: Ssak
+    type: choice
+    value: wilk
+    options:
+      - { value: wilk, label: wilk }
+      - { value: kret, label: kret }
+      - { value: nietoperz, label: nietoperz }
+      - { value: delfin, label: delfin }
+steps:
+  - title: 'Wilk – kończyna do biegu'
+    text: 'Kończyna przednia ma trzy odcinki: **ramię** z jedną kością, **przedramię** z dwiema kośćmi i **dłoń** z nadgarstkiem i palcami. Wilk stąpa na palcach, a długie kości dłoni stoją prawie pionowo. Noga jest przez to długa i każdy krok sięga daleko.'
+    state: { zwierze: wilk }
+  - title: 'Kret – kończyna do kopania'
+    text: 'Te same kości są u kreta krótkie i grube, a kość ramienia jest bardzo szeroka. Szeroka dłoń z krótkimi palcami i wielkimi **pazurami** jest wywinięta na zewnątrz. Działa jak łopata, która odgarnia ziemię na boki.'
+    state: { zwierze: kret }
+  - title: 'Nietoperz – kończyna do lotu'
+    text: 'U nietoperza przedramię jest długie, a cztery palce są **bardzo wydłużone**. Rozpinają cienką **błonę lotną** jak druty parasola. Krótki kciuk z pazurem zostaje wolny.'
+    state: { zwierze: nietoperz }
+    focus: dlon
+  - title: 'Delfin – kończyna do pływania'
+    text: 'U delfina kości ramienia i przedramienia są krótkie i płaskie, a całą kończynę okrywa skóra – powstaje **płetwa piersiowa**. Palce zbudowane są z wielu drobnych kostek, które usztywniają płetwę.'
+    state: { zwierze: delfin }
+  - title: 'Jeden plan budowy'
+    text: 'Porównaj cztery kończyny na dole. U każdego zwierzęcia jest jedna kość ramienia, dwie kości przedramienia i dłoń z palcami. Różnią się tylko długość, grubość i kształt kości – dlatego ta sama kończyna służy do biegu, kopania, lotu albo pływania.'
+    state: { zwierze: wilk }
+  - title: 'Twoja kolej'
+    text: 'Klikaj kończyny na dole. Znajdź zwierzę, które ma najdłuższe palce, i zwierzę, które ma w palcach najwięcej drobnych kostek. Wyjaśnij, do czego każdemu z nich to służy.'
+    state: { zwierze: wilk }
+parts:
+  - id: ramie
+    name: Ramię
+    text: 'Najbliższy tułowia odcinek kończyny – jedna kość. U kreta krótka i bardzo szeroka, u nietoperza długa i smukła.'
+  - id: przedramie
+    name: Przedramię
+    text: 'Środkowy odcinek kończyny – dwie kości leżące obok siebie.'
+  - id: dlon
+    name: Dłoń z palcami
+    text: 'Kości nadgarstka, dłoni i palców. Tu kończyny różnią się najbardziej: palce są łopatą kreta, rusztowaniem skrzydła nietoperza i szkieletem płetwy delfina.'
+  - id: sylwetka
+    name: Sylwetka zwierzęcia
+    text: 'Kształt ciała też pasuje do środowiska: wilk ma długie nogi, kret walcowate ciało, nietoperz błonę lotną, a delfin opływowe ciało bez tylnych kończyn.'
+```
+
 Ssaki spotkać można od gorących pustyń po mroźną Arktykę, a także pod ziemią, w koronach drzew, w powietrzu i w głębinach mórz. Ten sam zestaw narządów – cztery kończyny, skóra z włosami i płuca – przekształcił się u różnych gatunków w zadziwiająco różne „narzędzia”:
 
 - **Na lądzie (bieganie, skakanie, obrona):** **wilk** ma długie, wytrzymałe nogi z pazurami przystosowane do wielokilometrowego biegu za zdobyczą; **sarna** porusza się lekko i sprężyście na smukłych nogach zakończonych **racicami** (a **koń** pędzi na nogach zakończonych pojedynczym twardym **kopytem**); **zając** odpycha się potężnymi tylnymi kończynami, wykonując wielometrowe susy; a **jeż** biega na krótkich łapkach, chroniąc grzbiet pancerzem z ostrych kolców.
@@ -41,6 +94,69 @@ Ssaki spotkać można od gorących pustyń po mroźną Arktykę, a także pod zi
 Mimo tak wielkiej różnorodności kształtów wszystkie ssaki łączą wyraźne cechy budowy, które wyróżniają je spośród pozostałych gromad kręgowców.
 
 ### 1. Skóra pokryta włosami i jej wytwory
+
+```scene
+model: biologia/ssak-cechy-i-konczyny
+title: 'Przekrój skóry ssaka'
+caption: 'Schematyczny przekrój skóry: nad nią włosy, pod nią warstwa tłuszczu. Wybierz element przyciskiem albo kliknij go na rysunku. Gruczoły nie są w skali – gruczoł mlekowy jest w rzeczywistości dużo większy od pozostałych i u samca nie wytwarza mleka.'
+height: 500
+start: steps
+markers: false
+params: { widok: skora }
+controls:
+  - id: pokaz
+    label: Element skóry
+    type: choice
+    value: wlos
+    options:
+      - { value: wlos, label: włosy }
+      - { value: gruczol-lojowy, label: gruczoł łojowy }
+      - { value: gruczol-potowy, label: gruczoł potowy }
+      - { value: gruczol-zapachowy, label: gruczoł zapachowy }
+      - { value: gruczol-mlekowy, label: gruczoł mlekowy }
+      - { value: tluszcz, label: tłuszcz }
+steps:
+  - title: 'Włosy'
+    text: 'Każdy **włos** wyrasta z mieszka w głębi skóry. Między gęstymi włosami futra zostaje warstwa ogrzanego, nieruchomego powietrza. Powietrze słabo przewodzi ciepło, więc ciało wolniej się wychładza.'
+    state: { pokaz: wlos }
+  - title: 'Gruczoł łojowy'
+    text: 'Przy włosie leży **gruczoł łojowy**. Wydziela tłusty łój do mieszka włosa. Łój pokrywa włos i skórę, dzięki czemu futro jest elastyczne i wolniej nasiąka wodą.'
+    state: { pokaz: gruczol-lojowy }
+  - title: 'Gruczoł potowy'
+    text: '**Gruczoł potowy** to długa, zwinięta rurka. Wodnisty pot płynie nią na powierzchnię skóry i tam paruje. Do parowania potrzebne jest ciepło, które woda zabiera ze skóry – ciało się ochładza.'
+    state: { pokaz: gruczol-potowy }
+  - title: 'Gruczoł zapachowy'
+    text: '**Gruczoł zapachowy** wydziela substancje o silnym zapachu. Zwierzę oznacza nimi swoje terytorium, a członkowie stada rozpoznają się po zapachu. Skunks i tchórz odstraszają nimi drapieżniki.'
+    state: { pokaz: gruczol-zapachowy }
+  - title: 'Gruczoł mlekowy'
+    text: '**Gruczoł mlekowy** wytwarza mleko. Przewody prowadzą je do brodawki, z której ssie młode. Takich gruczołów nie ma żadna inna gromada kręgowców – od nich pochodzi nazwa „ssaki”.'
+    state: { pokaz: gruczol-mlekowy }
+  - title: 'Warstwa tłuszczu'
+    text: 'Pod skórą leży **warstwa tłuszczu**. Tłuszcz też słabo przewodzi ciepło. Delfiny i wieloryby mają prawie nagą skórę, a przed zimnem wody chroni je właśnie gruba warstwa tłuszczu.'
+    state: { pokaz: tluszcz }
+  - title: 'Twoja kolej'
+    text: 'Klikaj elementy przekroju. Wskaż dwa, które chronią przed zimnem, jeden, który chłodzi ciało, i jeden, który występuje tylko u ssaków.'
+    state: { pokaz: wlos }
+parts:
+  - id: wlos
+    name: Włos
+    text: 'Wytwór naskórka. Gęste włosy tworzą futro, które zatrzymuje przy skórze warstwę ciepłego powietrza.'
+  - id: gruczol-lojowy
+    name: Gruczoł łojowy
+    text: 'Wydziela łój, który natłuszcza włosy i skórę.'
+  - id: gruczol-potowy
+    name: Gruczoł potowy
+    text: 'Wydziela pot. Parujący pot chłodzi ciało.'
+  - id: gruczol-zapachowy
+    name: Gruczoł zapachowy
+    text: 'Wydziela substancje zapachowe: znaki terytorium, sygnały dla stada, u niektórych gatunków – obronę.'
+  - id: gruczol-mlekowy
+    name: Gruczoł mlekowy
+    text: 'Wytwarza mleko, którym samica karmi młode. Występuje tylko u ssaków.'
+  - id: tluszcz
+    name: Warstwa tłuszczu
+    text: 'Leży pod skórą. Chroni przed utratą ciepła i jest zapasem energii.'
+```
 
 Większość ssaków ma skórę okrytą **włosami** tworzącymi **futro (sierść)**. Podobnie jak pióra ptaków, gęste włosy zatrzymują tuż przy skórze warstwę ogrzanego powietrza, które bardzo słabo przewodzi ciepło. To bezcenna izolacja dla **stałocieplnego** ciała! Jak pamiętasz z [lekcji o kręgowcach zmienno- i stałocieplnych](/lekcja/pp2025-sp-6-biologia/kregowce-zmienno-i-stalocieplne), utrzymanie stałej temperatury (zwykle ok. 36–39 °C) kosztuje dużo energii – futro pozwala zaoszczędzić sporo „paliwa”! U waleni (delfinów i wielorybów) włosy występują tylko szczątkowo (np. u młodych przy pysku), ponieważ w wodzie gładka skóra stawia mniejszy opór (a przy głębokim nurkowaniu ciśnienie wody wyciskałoby powietrze spomiędzy włosów), więc rolę cieplnej kołdry przejęła gruba warstwa tłuszczu podskórnego.
 
@@ -82,6 +198,50 @@ text: '**Ssaki** to kręgowce **stałocieplne** o skórze pokrytej zwykle **wło
 ## Rozmnażanie i rozwój ssaków łożyskowych
 
 U ssaków zachodzi **zapłodnienie wewnętrzne**, a niemal wszystkie gatunki są **żyworodne**. Zamiast składać jaja w środowisku zewnętrznym, gdzie zagrażają im chłód i drapieżniki, samica ssaka łożyskowego chroni rozwijający się zarodek wewnątrz własnego ciała – w mięśniowym narządzie zwanym **macicą**. Zobacz krok po kroku, jak ten niezwykły system działa!
+
+Łożysko łączy rozwijający się płód z matką. Tak wygląda w ogromnym powiększeniu miejsce, w którym krew matki spotyka się z krwią płodu.
+
+```scene
+model: biologia/ciaza-i-lozysko
+title: 'Co przenika przez łożysko?'
+caption: 'Schemat bardzo małego fragmentu łożyska, bez zachowania skali: naczynie z krwią matki u góry, naczynie z krwią płodu u dołu. Kropki i sześciokąty to cząsteczki, nie ich prawdziwe rozmiary. Przełączniki pod schematem włączają kolejne substancje.'
+height: 480
+start: steps
+params: { widok: lozysko, tlen: false, glukoza: false, igg: false, etanol: false, nikotyna: false, bakterie: false }
+controls:
+  - { id: tlen, label: 'Tlen i dwutlenek węgla', type: toggle, value: false }
+  - { id: glukoza, label: 'Składniki odżywcze (glukoza)', type: toggle, value: false }
+steps:
+  - title: 'Dwie krwie obok siebie'
+    text: 'Górne naczynie niesie **krew matki**, dolne – **krew płodu**, która pępowiną płynie do płodu i z powrotem. Krwinki płyną każde swoim naczyniem.'
+    state: { tlen: false, glukoza: false }
+  - title: 'Cienka bariera'
+    text: 'Oba naczynia oddziela cienka **bariera**. Krew matki i krew płodu **nie mieszają się**. To ważne, bo mogą mieć różne grupy krwi, a wysokie ciśnienie krwi matki uszkodziłoby delikatne naczynia płodu.'
+    state: { tlen: false, glukoza: false }
+    focus: bariera
+  - title: 'Tlen i dwutlenek węgla'
+    text: 'Płód w macicy nie oddycha płucami. **Tlen** przenika przez barierę z krwi matki do krwi płodu, a **dwutlenek węgla** płodu – w drugą stronę.'
+    state: { tlen: true, glukoza: false }
+  - title: 'Składniki odżywcze'
+    text: 'Tą samą drogą płód dostaje **składniki odżywcze**, na przykład cukier glukozę. Z nich buduje ciało i czerpie energię.'
+    state: { tlen: false, glukoza: true }
+  - title: 'Twoja kolej'
+    text: 'Włącz oba przełączniki. Powiedz, co płynie od matki do płodu, co od płodu do matki i co zostaje w swoim naczyniu.'
+    state: { tlen: false, glukoza: false }
+parts:
+  - id: krew-matki
+    name: Krew matki
+    text: 'Przynosi do łożyska tlen i składniki odżywcze. Krwinki matki zostają w jej naczyniach.'
+  - id: bariera
+    name: Bariera
+    text: 'Cienka warstwa między krwią matki a krwią płodu. Przenikają przez nią potrzebne substancje, ale krew się nie miesza.'
+  - id: krew-plodu
+    name: Krew płodu
+    text: 'Płynie naczyniami pępowiny do płodu i z powrotem. Zabiera tlen i pokarm, oddaje dwutlenek węgla.'
+  - id: substancje
+    name: Co przechodzi przez barierę
+    text: 'Lista włączonych substancji i krwinek. Krwinki zostają w swoim naczyniu.'
+```
 
 ```steps
 title: 'Od zarodka do samodzielności – rozwój ssaka łożyskowego'
@@ -166,7 +326,7 @@ questions:
       - text: 'Posiadanie czterech kończyn krocznych zakończonych kopytami.'
         feedback: 'Kopyta ma tylko część ssaków (np. koń, sarna), a u delfinów tylne kończyny zanikły, zaś przednie są płetwami.'
       - text: 'Zdolność do oddychania zarówno płucami, jak i wilgotną skórą.'
-        feedback: 'Przez skórę oddychają płazy – ssaki oddychają wyłącznie płucami pęcherzykowatymi.'
+        feedback: 'Przez skórę oddychają płazy – ssaki oddychają wyłącznie płucami pęcherzykowymi.'
       - text: 'Obecność gruczołów mlekowych i karmienie młodych mlekiem.'
         correct: true
       - text: 'Pokrycie całego ciała grubym, gęstym futrem przez całe życie.'
@@ -194,7 +354,7 @@ questions:
       - text: 'Ma cienką błonę lotną rozpiętą między wydłużonymi palcami i orientuje się w przestrzeni dzięki echolokacji.'
         correct: true
     explanation: 'Skrzydła nietoperza tworzy błona lotna rozpięta na wydłużonych palcach dłoni, a wysyłanie i odbieranie echa ultradźwięków (echolokacja) pozwala mu bezbłędnie namierzać owady w ciemności.'
-  - question: 'Który narząd występuje **wyłącznie u ssaków** i działa jak tłok napędzający wdech oraz wydech w płucach pęcherzykowatych?'
+  - question: 'Który narząd występuje **wyłącznie u ssaków** i działa jak tłok napędzający wdech oraz wydech w płucach pęcherzykowych?'
     options:
       - text: 'Worki powietrzne.'
         feedback: 'Worki powietrzne są charakterystyczne dla ptaków.'

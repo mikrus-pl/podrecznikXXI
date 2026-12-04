@@ -154,6 +154,13 @@ Rzeczy, które działają, ale można je dopracować przy recenzji z nauczyciele
   w pierwszym kroku przewodnika (jasny motyw, szeroki ekran; cztery także w ciemnym) – zostają dalsze kroki, tryb
   „Odkrywaj”, telefon i przeciąganie. 91 dopisanych lekcji przeszło korektę językową na gałęzi, po scaleniu nie były
   czytane ponownie. Przełącznik podstawy, spis tematów i półkę sprawdzono przy 320–1440 px.
+- Działy dopisane 4 grudnia (fizyka kl. VII „Zjawiska cieplne”, chemia kl. VIII dział X, biologia kl. VI – zwierzęta;
+  30 lekcji Neona, 30 nowych scen): każde osadzenie obejrzano na zrzucie przy 1280 px (dwa kroki) i 375 px (jeden krok),
+  konsola bez błędów. Nie sprawdzano trybu „Odkrywaj”, ograniczenia ruchu, ciemnego motywu, pauzy w połowie animacji
+  ani przeciągania. Napisy w nowych scenach mają na telefonie ok. 11–12 px. Teksty lekcji przeszły tylko przegląd
+  „przy okazji” (błędy merytoryczne i formy rodzajowe); zostały personifikacje i nadmiar wykrzykników w tekstach Neona
+  („przyroda rozwałkowała je jak naleśnik”, „genialny wynalazek”, „ucieczka cząsteczek”) – do korekty językowej.
+  Wątki bez obrazu: przewodzenie ciepła w łyżeczce, przepławki i przejścia dla dużych zwierząt.
 
 ## Co obowiązuje kiedy (macierz wdrażania)
 

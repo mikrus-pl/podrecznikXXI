@@ -51,6 +51,70 @@ Poruszanie się, widzenie i oddychanie w wodzie wymaga zupełnie innych rozwiąz
 
 Skoro dorosła żaba albo salamandra ma już płuca i cztery nogi, to dlaczego nigdy nie spotkasz jej na gorącej, suchej pustyni, a nawet w słoneczne południe na łące płazy chowają się w wilgotnej trawie lub pod kamieniami? Odpowiedź kryje się w budowie ich płuc i skóry!
 
+```scene
+model: biologia/plaz-skora
+title: 'Skóra płaza pod lupą: wilgotna i sucha'
+caption: 'Przekrój przez skórę żaby, bardzo powiększony. Białe kropki to cząsteczki tlenu, niebieskie krople – woda. Kolor krwi umowny: czerwona – bogata w tlen, fioletowa – uboga w tlen. Liczby cząsteczek umowne.'
+height: 480
+start: steps
+markers: false
+controls:
+  - id: skora
+    label: Skóra
+    type: choice
+    value: wilgotna
+    options:
+      - { value: wilgotna, label: wilgotna }
+      - { value: sucha, label: sucha }
+steps:
+  - title: 'Cienka, naga skóra'
+    text: 'Tak wygląda skóra żaby w przekroju. Ma tylko kilka warstw komórek i **nie ma łusek**. Tuż pod nią biegną cienkie **naczynia krwionośne**.'
+    focus: skora
+    state: { skora: wilgotna }
+  - title: 'Warstewka śluzu'
+    text: 'Skórę pokrywa cienka warstewka **śluzu**. Tlen z powietrza najpierw **rozpuszcza się w śluzie** – dopiero wtedy może wędrować dalej.'
+    focus: sluz
+    state: { skora: wilgotna }
+  - title: 'Droga tlenu do krwi'
+    text: 'Kliknij **Odtwórz**. Rozpuszczony tlen przechodzi przez cienką skórę do naczyń krwionośnych, a krew rozprowadza go po ciele. To **oddychanie skórne**.'
+    state: { skora: wilgotna }
+  - title: 'Skąd się bierze śluz?'
+    text: 'Śluz wytwarzają **gruczoły śluzowe** ukryte w skórze. Ich przewody otwierają się na powierzchni, więc warstewka śluzu stale się odnawia.'
+    focus: gruczol
+    state: { skora: wilgotna }
+  - title: 'Sucha skóra'
+    text: 'W suchym, gorącym powietrzu śluz wyparował. Tlen nie ma się w czym rozpuścić i nie przechodzi przez skórę, a krew ubożeje w tlen. Przez cienką skórę paruje przy tym dużo wody – płaz się **odwadnia i dusi**.'
+    state: { skora: sucha }
+  - title: 'Twoja kolej'
+    text: 'Przełączaj skórę między **wilgotną** a **suchą** i porównaj liczniki pod rysunkiem. Wyjaśnij, dlaczego w słoneczne południe żaba chowa się w wilgotnej trawie albo pod kamieniem.'
+    state: { skora: wilgotna }
+parts:
+  - id: powietrze
+    name: Powietrze
+    text: 'Źródło tlenu. Tlenu w powietrzu wokół płaza nie brakuje – trudność polega na tym, żeby przeszedł przez skórę.'
+  - id: tlen
+    name: Cząsteczki tlenu
+    text: 'Przez skórę przechodzi tylko tlen rozpuszczony w śluzie. Na suchej powierzchni cząsteczki się odbijają.'
+  - id: sluz
+    name: Warstewka śluzu
+    text: 'Cienka, wilgotna warstwa na skórze. Rozpuszcza się w niej tlen; śluz zmniejsza też tarcie podczas pływania.'
+  - id: skora
+    name: Naga skóra
+    text: 'Cienka, bez łusek, łatwo przepuszcza gazy i wodę. Dlatego płaz może przez nią oddychać, ale łatwo też traci wodę.'
+  - id: gruczol
+    name: Gruczoł śluzowy
+    text: 'Wytwarza śluz, który przewodem wydostaje się na powierzchnię skóry.'
+  - id: naczynia
+    name: Naczynia krwionośne
+    text: 'Gęsta sieć cienkich naczyń tuż pod skórą. Krew odbiera z nich tlen i rozprowadza go po ciele.'
+  - id: woda
+    name: Parująca woda
+    text: 'Przez cienką skórę z ciała płaza ucieka woda. Gdy skóra jest sucha, ucieka jej bardzo dużo.'
+  - id: licznik
+    name: Liczniki
+    text: 'Ile cząsteczek tlenu z rysunku doszło do krwi i czy płaz traci dużo wody.'
+```
+
 ```steps
 title: 'Dlaczego sucha skóra oznacza dla płaza śmiertelne zagrożenie?'
 steps:
@@ -98,6 +162,76 @@ Z jaja wykluwa się nie mała żabka, lecz zupełnie niepodobna do rodziców lar
 kind: definicja
 title: 'Przeobrażenie (rozwój złożony)'
 text: '**Przeobrażenie** to taki sposób rozwoju zwierzęcia, w którym z jaja wykluwa się **larwa** różniąca się budową, sposobem oddychania i trybem życia od osobnika dorosłego, a następnie stopniowo przekształca się w postać dorosłą.'
+```
+
+```scene
+model: biologia/plaz-przeobrazenie
+title: 'Od skrzeku do żaby: przeobrażenie'
+caption: 'Przekrój stawu z brzegiem. Przesuwaj suwak albo klikaj kółka nad rysunkiem. Skrzela (czerwone) i płuca (jasne) widać w obrysie ciała jak na prześwietleniu. Rysunki nie są w jednej skali.'
+height: 500
+start: steps
+markers: false
+controls:
+  - { id: etap, label: Etap rozwoju, type: slider, min: 1, max: 6, step: 1, value: 1 }
+steps:
+  - title: 'Skrzek w wodzie'
+    text: 'Jaja żaby leżą w wodzie. Każde otacza tylko miękka, galaretowata osłonka – bez skorupki. Ciemna kulka w środku to rozwijający się zarodek.'
+    focus: skrzek
+    state: { etap: 1 }
+  - title: 'Kijanka: ogon i skrzela'
+    text: 'Z jaja wykluwa się **kijanka** – larwa niepodobna do żaby. Nie ma nóg i pływa dzięki ogonowi z płetwą. Oddycha pierzastymi **skrzelami zewnętrznymi**, które wystają po bokach głowy.'
+    focus: skrzela
+    state: { etap: 2 }
+  - title: 'Najpierw tylne kończyny'
+    text: 'U nasady ogona wyrastają **tylne kończyny**. Skrzela zewnętrzne zarosły fałdem skóry: kijanka oddycha teraz **skrzelami wewnętrznymi** (czerwone łuki w obrysie ciała).'
+    focus: konczyny-tylne
+    state: { etap: 3 }
+  - title: 'Potem przednie kończyny'
+    text: 'Pojawiają się **przednie kończyny**. W tułowiu rozwijają się **płuca** (jasna plama), więc kijanka coraz częściej podpływa do powierzchni po powietrze.'
+    focus: konczyny-przednie
+    state: { etap: 4 }
+  - title: 'Ogon się wchłania'
+    text: 'Skrzela zanikły, a ogon jest coraz krótszy. Nie odpada: organizm rozkłada jego tkanki i zużywa je podczas przebudowy ciała. Młoda żabka wychodzi na brzeg.'
+    focus: ogon
+    state: { etap: 5 }
+  - title: 'Żaba na lądzie'
+    text: 'Po ogonie nie ma śladu. Żaba oddycha **płucami** i przez cienką, **wilgotną skórę**, a zamiast glonów zjada owady. Do wody wróci, żeby złożyć skrzek.'
+    state: { etap: 6 }
+  - title: 'Dwa sposoby życia'
+    text: 'Karta pod rysunkiem pokazuje etap 2: woda, skrzela, glony. Kliknij kółko **6** i porównaj. Zmieniło się miejsce życia, narząd wymiany gazowej i pokarm – na tym polega **przeobrażenie**.'
+    focus: karta
+    state: { etap: 2 }
+  - title: 'Twoja kolej'
+    text: 'Kliknij **Odtwarzaj** i obejrzyj cały rozwój. Zatrzymaj odtwarzanie na etapie, na którym kijanka ma już cztery kończyny, ale wciąż oddycha skrzelami. Który to etap?'
+    state: { etap: 1 }
+parts:
+  - id: skrzek
+    name: Skrzek
+    text: 'Jaja płazów w galaretowatych osłonkach, bez twardej skorupki. Poza wodą szybko by wyschły.'
+  - id: ogon
+    name: Ogon z płetwą
+    text: 'Napęd kijanki. Podczas przeobrażenia skraca się i wchłania – jego tkanki służą organizmowi jako zapas.'
+  - id: skrzela
+    name: Skrzela
+    text: 'Narząd wymiany gazowej kijanki. Najpierw pierzaste skrzela zewnętrzne po bokach głowy, potem skrzela wewnętrzne pod fałdem skóry. Zanikają, gdy rozwiną się płuca.'
+  - id: linia-boczna
+    name: Linia boczna
+    text: 'Rząd receptorów wzdłuż boku ciała kijanki. Wyczuwa drgania wody – tak jak u ryb.'
+  - id: konczyny-tylne
+    name: Kończyny tylne
+    text: 'Wyrastają jako pierwsze. U dorosłej żaby są długie i umięśnione – służą do skoków i pływania.'
+  - id: konczyny-przednie
+    name: Kończyny przednie
+    text: 'Pojawiają się po tylnych. U dorosłej żaby amortyzują lądowanie po skoku.'
+  - id: pluca
+    name: Płuca
+    text: 'Proste, workowate. Rozwijają się u starszej kijanki; u żaby pobierają tlen z powietrza.'
+  - id: skora
+    name: Naga, wilgotna skóra
+    text: 'Cienka i pokryta śluzem. Tlen rozpuszcza się w warstewce śluzu i przenika przez skórę do krwi.'
+  - id: karta
+    name: Karta etapu
+    text: 'Gdzie zwierzę żyje, czym oddycha i czym się żywi na wybranym etapie.'
 ```
 
 Przyjrzyj się, jak bardzo **kijanka żaby przypomina małą rybkę** – to żywy ślad wodnych przodków wszystkich kręgowców lądowych!

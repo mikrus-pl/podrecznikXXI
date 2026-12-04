@@ -77,6 +77,67 @@ Wyobraź sobie, że każda cząsteczka aminokwasu to klocek, który z jednej str
 
 Taką reakcję, w której dwie mniejsze cząsteczki łączą się w większą z odłączeniem małej cząsteczki (najczęściej wody $\text{H}_2\text{O}$), nazywamy **reakcją kondensacji**. Prześledź ją krok po kroku!
 
+```scene
+model: chemia/kondensacja-glicyny
+title: Dwie cząsteczki glicyny łączą się w dipeptyd
+caption: 'Wzór z kulek, płasko jak wzór strukturalny: węgiel ciemny, wodór jasny, azot niebieski, tlen czerwony. Przesuwaj suwak etapów i patrz na licznik atomów pod rysunkiem.'
+height: 500
+markers: false
+params: { etap: 0 }
+controls:
+  - { id: etap, label: Etap, type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: Dwie cząsteczki glicyny
+    text: 'Każda cząsteczka glicyny ma z lewej grupę aminową $-\text{NH}_2$ (z atomem azotu), a z prawej grupę karboksylową $-\text{COOH}$. Grupa karboksylowa pierwszej cząsteczki stoi naprzeciw grupy aminowej drugiej.'
+    state: { etap: 0 }
+  - title: Co odejdzie jako woda?
+    text: 'Obwiedzione atomy się odłączą: grupa $-\text{OH}$ z grupy karboksylowej pierwszej cząsteczki i jeden atom $\text{H}$ z grupy aminowej drugiej. Razem tworzą cząsteczkę $\text{H}_2\text{O}$.'
+    state: { etap: 1 }
+  - title: Powstaje wiązanie peptydowe
+    text: 'Woda odchodzi, a atom węgla grupy $-\text{CO}-$ łączy się bezpośrednio z atomem azotu grupy $-\text{NH}-$. Fragment $-\text{CO}-\text{NH}-$ w ramce to wiązanie peptydowe. Powstał dipeptyd.'
+    state: { etap: 2 }
+    focus: wiazanie-peptydowe
+  - title: Policz atomy
+    text: 'Przed reakcją są $4$ atomy C, $10$ H, $2$ N i $4$ O. Po reakcji dipeptyd i woda mają razem tyle samo: $8 + 2$ atomy H i $3 + 1$ atomy O. Atomy się nie zmieniły – zmieniły się tylko połączenia między nimi.'
+    state: { etap: 2 }
+    focus: licznik
+  - title: Dwa wolne końce
+    text: 'Dipeptyd nadal ma z lewej wolną grupę $-\text{NH}_2$, a z prawej wolną grupę $-\text{COOH}$. Do każdego z tych końców może się dołączyć kolejny aminokwas.'
+    state: { etap: 2 }
+  - title: Od dipeptydu do białka
+    text: 'Tak samo dołączają się następne aminokwasy. Powstaje długi łańcuch – w białku setki reszt aminokwasowych połączonych wiązaniami peptydowymi. Gotowy łańcuch zwija się w ściśle określony kształt.'
+    state: { etap: 3 }
+    focus: lancuch
+  - title: Twoja kolej
+    text: 'Przesuń suwak od etapu $0$ do $2$ i wskaż trzy atomy, które tworzą cząsteczkę wody. Z której cząsteczki glicyny pochodzi atom tlenu tej wody?'
+    state: { etap: 0 }
+parts:
+  - id: grupa-aminowa
+    name: Grupa aminowa
+    text: '$-\text{NH}_2$ – grupa o charakterze zasadowym. Atom azotu (niebieski) i dwa atomy wodoru.'
+  - id: grupa-karboksylowa
+    name: Grupa karboksylowa
+    text: '$-\text{COOH}$ – grupa o charakterze kwasowym: atom węgla, tlen połączony wiązaniem podwójnym i grupa $-\text{OH}$.'
+  - id: oh
+    name: Grupa –OH z grupy karboksylowej
+    text: 'Odłącza się od pierwszej cząsteczki glicyny i staje się częścią cząsteczki wody.'
+  - id: h-aminowy
+    name: Atom H z grupy aminowej
+    text: 'Jeden z dwóch atomów wodoru grupy $-\text{NH}_2$ drugiej cząsteczki. Łączy się z grupą $-\text{OH}$ w wodę.'
+  - id: woda
+    name: Cząsteczka wody
+    text: 'Produkt uboczny kondensacji: jedna cząsteczka $\text{H}_2\text{O}$ na każde nowe wiązanie peptydowe.'
+  - id: wiazanie-peptydowe
+    name: Wiązanie peptydowe
+    text: 'Fragment $-\text{CO}-\text{NH}-$: atom węgla grupy $-\text{CO}-$ połączony z atomem azotu. Łączy reszty aminokwasów w peptydach i białkach.'
+  - id: lancuch
+    name: Łańcuch białka
+    text: 'Koraliki to reszty aminokwasów, kropki między nimi – wiązania peptydowe. Prawdziwe białko ma setki takich reszt.'
+  - id: licznik
+    name: Licznik atomów
+    text: 'Liczba atomów każdego pierwiastka przed reakcją i po niej. W reakcji chemicznej atomy nie znikają i nie powstają.'
+```
+
 ```derivation
 title: Kondensacja dwóch cząsteczek glicyny
 task: '\text{NH}_2-\text{CH}_2-\text{COOH} + \text{NH}_2-\text{CH}_2-\text{COOH} \longrightarrow\ ?'
@@ -146,6 +207,69 @@ Ponieważ białka różnią się długością łańcuchów, składem aminokwasow
 ## Ścinanie i wykrywanie białek: koagulacja, denaturacja i próba ze stężonym kwasem azotowym(V)
 
 W [laboratorium o wpływie etanolu na białko](/lekcja/pp2025-sp-8-chemia/toksycznosc-metanolu-i-etanolu) można było zobaczyć na własne oczy, jak alkohol ścina białko jaja kurzego już w temperaturze pokojowej. Warto jednak dokładnie odróżnić **dwa różne procesy wytrącania białka z roztworu**:
+
+```scene
+model: chemia/bialko-wysalanie-i-denaturacja
+title: Wysalanie czy denaturacja?
+caption: 'Z lewej probówka z roztworem białka jaja, z prawej lupa: trzy cząsteczki białka (koraliki to reszty aminokwasów) i cząsteczki wody (niebieskie kropki). Model jest umowny – w probówce są miliardy cząsteczek, a każda ma setki reszt.'
+height: 500
+markers: false
+params: { odczynnik: nacl, etap: 0, wniosek: true }
+controls:
+  - id: odczynnik
+    label: Odczynnik
+    type: choice
+    options: [{ value: nacl, label: roztwór NaCl }, { value: etanol, label: etanol }, { value: cuso4, label: roztwór CuSO₄ }, { value: hno3, label: stężony HNO₃ }]
+  - { id: etap, label: Etap, type: slider, min: 0, max: 2, step: 1, value: 0 }
+steps:
+  - title: Białko jaja w wodzie
+    text: 'Każda cząsteczka białka jest zwinięta w swój kształt i otoczona warstewką cząsteczek wody – otoczką wodną. Dzięki niej cząsteczki nie sklejają się ze sobą.'
+    state: { odczynnik: nacl, etap: 0, wniosek: true }
+    focus: otoczka
+  - title: Dodajemy stężony roztwór NaCl
+    text: 'Jony $\text{Na}^+$ i $\text{Cl}^-$ przyciągają cząsteczki wody i zabierają je z otoczek. Cząsteczki białka zbliżają się i zlepiają – wytrąca się biały osad. Kształt każdej cząsteczki zostaje taki sam.'
+    state: { odczynnik: nacl, etap: 1, wniosek: true }
+  - title: Dolewamy dużo wody
+    text: 'Do probówki z osadem dolewamy dużo wody. Co stanie się z osadem? Przewidź, zanim przejdziesz dalej.'
+    state: { odczynnik: nacl, etap: 2, wniosek: false }
+  - title: Wysalanie jest odwracalne
+    text: 'Stężenie soli spada, cząsteczki wody znów otaczają białko, a osad się rozpuszcza. To koagulacja odwracalna, czyli wysalanie.'
+    state: { odczynnik: nacl, etap: 2, wniosek: true }
+    focus: bialko
+  - title: 'Etanol: łańcuchy się rozwijają'
+    text: 'Etanol rozrywa oddziaływania, które utrzymują zwinięcie łańcucha. Łańcuchy rozwijają się, plączą ze sobą i ścinają w grudki.'
+    state: { odczynnik: etanol, etap: 1, wniosek: true }
+    focus: bialko
+  - title: Woda już nie pomoże
+    text: 'Po dolaniu wody łańcuchy zostają splątane, a osad się nie rozpuszcza. Denaturacja jest nieodwracalna – białko traci swoją funkcję.'
+    state: { odczynnik: etanol, etap: 2, wniosek: true }
+  - title: Stężony HNO₃ wykrywa białko
+    text: 'Stężony roztwór $\text{HNO}_3$ też denaturuje białko, a ścięte białko barwi się na żółto. Po tej żółtej barwie rozpoznaje się białko w produktach spożywczych.'
+    state: { odczynnik: hno3, etap: 1, wniosek: true }
+    focus: probowka
+  - title: Twoja kolej
+    text: 'Wybierz roztwór $\text{CuSO}_4$ i przesuń suwak do etapu $2$. Czy sól metalu ciężkiego działa tak samo jak $\text{NaCl}$?'
+    state: { odczynnik: cuso4, etap: 0, wniosek: true }
+parts:
+  - id: probowka
+    name: Probówka z białkiem jaja
+    text: 'Roztwór koloidalny białka jaja. Po dodaniu odczynnika mętnieje, a na dnie zbiera się osad.'
+  - id: osad
+    name: Osad
+    text: 'Zlepione albo ścięte cząsteczki białka. Po stężonym $\text{HNO}_3$ – żółty.'
+  - id: bialko
+    name: Cząsteczki białka
+    text: 'Łańcuchy reszt aminokwasów. Zwinięte w określony kształt – białko działa; rozwinięte i splątane – białko jest zdenaturowane.'
+  - id: otoczka
+    name: Otoczka wodna
+    text: 'Cząsteczki wody przyciągane przez cząsteczkę białka. Oddzielają cząsteczki białka od siebie.'
+  - id: odczynnik-drobiny
+    name: Drobiny odczynnika
+    text: 'Jony $\text{Na}^+$ i $\text{Cl}^-$, cząsteczki etanolu, jony $\text{Cu}^{2+}$ albo cząsteczki $\text{HNO}_3$ – zależnie od wybranego odczynnika.'
+  - id: opis
+    name: Co widać w lupie
+    text: 'Opis stanu cząsteczek i wniosek: proces odwracalny albo nieodwracalny.'
+```
 
 | Proces | Co wywołuje ten proces? | Co dzieje się z cząsteczką białka? | Czy można cofnąć zmianę, dolewając wody? |
 |---|---|---|---|

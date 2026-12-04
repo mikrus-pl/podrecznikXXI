@@ -30,6 +30,52 @@ Co ciekawe, nie wszystkie ptaki korzystają dziś ze skrzydeł do latania. Niekt
 
 Wystarczy uważnie spojrzeć na **kształt dzioba** i **budowę nóg** nieznanego ptaka, żeby od razu odgadnąć, czym się żywi i gdzie spędza większość dnia. Dlaczego? Ponieważ dziób zastępuje ptakowi ręce i narzędzia kuchenne, a nogi muszą pewnie trzymać się konkretnego podłoża – gałęzi, błota, wody albo śliskiej zdobyczy!
 
+```scene
+model: biologia/ptak-dzioby-i-nogi
+title: 'Dziób i noga pięciu ptaków'
+caption: 'Wybierz ptaka przyciskiem. Po lewej dziób, po prawej noga, pod rysunkami kształt i zadanie. Rysunki są schematyczne, głowy i nogi nie są w jednej skali.'
+height: 500
+start: steps
+markers: false
+controls:
+  - id: ptak
+    label: Ptak
+    type: choice
+    value: wrobel
+    options:
+      - { value: wrobel, label: wróbel }
+      - { value: sikora, label: sikora bogatka }
+      - { value: jastrzab, label: jastrząb }
+      - { value: kaczka, label: kaczka krzyżówka }
+      - { value: bocian, label: bocian biały }
+steps:
+  - title: 'Wróbel: dziób do nasion'
+    text: 'Krótki, **gruby, stożkowaty** dziób działa jak dziadek do orzechów – rozłupuje twarde łupiny nasion. Noga jest **chwytna**: trzy palce obejmują gałąź z przodu, a czwarty, **przeciwstawny**, z tyłu.'
+    state: { ptak: wrobel }
+  - title: 'Sikora bogatka: dziób jak pęseta'
+    text: '**Cienki, spiczasty** dziób sięga w szpary kory i wyciąga z nich owady i larwy. Noga jest chwytna, tak jak u wróbla – oba ptaki przysiadają na gałęziach.'
+    state: { ptak: sikora }
+  - title: 'Jastrząb: hak i szpony'
+    text: 'Mocny, **hakowato zakrzywiony** dziób rozrywa mięso na kawałki. Silne palce kończą się **szponami** – ostrymi, zakrzywionymi pazurami, które chwytają i przytrzymują zdobycz.'
+    state: { ptak: jastrzab }
+  - title: 'Kaczka krzyżówka: sitko i wiosła'
+    text: 'Szeroki, **płaski dziób** ma na brzegach drobne rogowe **blaszki** (to nie zęby). Kaczka nabiera wody z mułem, woda wypływa między blaszkami, a drobne rośliny i zwierzęta zostają w dziobie. Palce spina **błona pławna**: rozłożona stopa odpycha wodę jak wiosło.'
+    state: { ptak: kaczka }
+  - title: 'Bocian biały: szczypce i szczudła'
+    text: '**Długi, prosty, ostry** dziób chwyta jak szczypce żaby, drobne ryby i owady. **Długie, cienkie nogi** pozwalają brodzić po płytkiej wodzie i mokrej łące tak, że pióra zostają suche.'
+    state: { ptak: bocian }
+  - title: 'Twoja kolej'
+    text: 'Wybierz dowolnego ptaka i zasłoń dłonią podpisy pod rysunkami. Powiedz, czym ten ptak się żywi i po jakim podłożu się porusza, a potem sprawdź.'
+    state: { ptak: wrobel }
+parts:
+  - id: dziob
+    name: Dziób
+    text: 'Lekki, **rogowy, bez zębów**. Zastępuje ptakowi ręce i narzędzia, dlatego jego kształt odpowiada rodzajowi pokarmu.'
+  - id: noga
+    name: Noga
+    text: 'Jej budowa odpowiada podłożu, na którym ptak spędza dzień: gałęzi, wodzie, błotu albo śliskiej zdobyczy.'
+```
+
 | tryb życia i środowisko | kształt dzioba i jego zadanie | budowa nóg i jej zadanie | przykłady ptaków |
 |---|---|---|---|
 | **ziarnojady** (lasy, parki, pola) | krótki, **stożkowaty i gruby** – działa jak dziadek do orzechów, rozłupując twarde łupiny nasion | **chwytne** z trzema palcami do przodu i **jednym palcem przeciwstawnym** do tyłu – pewnie obejmują gałęzie | wróbel, grubodziób, zięba |
@@ -56,6 +102,62 @@ Przyjrzyj się, jak genialnie budowa każdego ptaka realizuje te trzy zadania!
 
 ### 1. Pióra – wynalazek, którego nie ma żadna inna grupa zwierząt
 
+```scene
+model: biologia/ptak-przystosowania-do-lotu
+title: 'Pióra gołębia'
+caption: 'Gołąb w locie widziany od spodu. W ramce trzy rodzaje piór w powiększeniu. Kliknij pióra na ptaku albo wybierz rodzaj przyciskiem. Rysunek schematyczny.'
+height: 500
+start: steps
+markers: false
+params: { pokaz: piora }
+controls:
+  - id: pioro
+    label: Pióra
+    type: choice
+    value: wszystkie
+    options:
+      - { value: wszystkie, label: wszystkie }
+      - { value: lotki, label: lotki }
+      - { value: sterowki, label: sterówki }
+      - { value: puch, label: puch }
+steps:
+  - title: 'Ciało okryte piórami'
+    text: 'Tak wygląda lecący gołąb, gdy patrzysz na niego z dołu. Całe ciało okrywają **pióra konturowe**. Leżą jedno na drugim jak dachówki i nadają ptakowi gładki, opływowy kształt.'
+    state: { pioro: wszystkie }
+  - title: 'Lotki'
+    text: 'Długie, sprężyste pióra na skrzydłach to **lotki**. Rozłożone tworzą szeroką powierzchnię, na której skrzydło opiera się o powietrze.'
+    state: { pioro: lotki }
+  - title: 'Sterówki'
+    text: 'Pióra ogona to **sterówki**. Ptak rozkłada je i przechyla, gdy zmienia kierunek lotu, a przed lądowaniem rozpościera szeroko, żeby wyhamować.'
+    state: { pioro: sterowki }
+  - title: 'Puch'
+    text: 'Pod piórami konturowymi, tuż przy skórze, leży **puch**. Luźne promyki pióra puchowego nie sczepiają się w gładką powierzchnię. Zatrzymują między sobą powietrze, a nieruchome powietrze słabo przewodzi ciepło.'
+    state: { pioro: puch }
+  - title: 'Gruczoł kuprowy'
+    text: 'U nasady ogona, po stronie grzbietu, leży **gruczoł kuprowy** (tu zaznaczony jak na prześwietleniu). Ptak nabiera dziobem jego tłustą wydzielinę i rozprowadza ją po piórach. Po natłuszczonych piórach woda spływa.'
+    state: { pioro: wszystkie }
+    focus: kuprowy
+  - title: 'Twoja kolej'
+    text: 'Wybieraj rodzaje piór przyciskami. Przy każdym powiedz, do czego służy: do utrzymania ptaka w powietrzu, do sterowania czy do ochrony przed zimnem.'
+    state: { pioro: wszystkie }
+parts:
+  - id: konturowe
+    name: Pióra konturowe
+    text: 'Sztywniejsze pióra na zewnątrz ciała, ułożone dachówkowato. Drobne haczyki sczepiają ich promienie w gładką powierzchnię. Należą do nich także lotki i sterówki.'
+  - id: lotki
+    name: Lotki
+    text: 'Długie pióra konturowe na skrzydłach. Tworzą główną **powierzchnię nośną**.'
+  - id: sterowki
+    name: Sterówki
+    text: 'Mocne pióra konturowe w ogonie. Służą do **sterowania**, utrzymywania równowagi i hamowania przed lądowaniem.'
+  - id: puch
+    name: Pióra puchowe
+    text: 'Miękkie pióra przy skórze. Zatrzymują warstwę powietrza i chronią stałocieplne ciało przed zimnem.'
+  - id: kuprowy
+    name: Gruczoł kuprowy
+    text: 'Wytwarza tłustą wydzielinę do natłuszczania piór. Dzięki niej pióra nie nasiąkają wodą.'
+```
+
 Ciało ptaków pokrywają **pióra** – niezwykle lekkie i sprężyste wytwory zrogowaciałego naskórka. Żadne ryby, płazy, gady ani ssaki nie mają piór! W upierzeniu jednego ptaka współpracują ze sobą różne ich rodzaje:
 
 - **Pióra puchowe** – miękkie, puszyste, położone tuż przy skórze. Ich delikatne promyki zatrzymują wokół ciała warstwę nieruchomego powietrza. Ponieważ powietrze bardzo słabo przewodzi ciepło, puch działa jak najlepsza kurtka termiczna i chroni stałocieplne ciało ptaka przed mrozem oraz lodowatym wiatrem na dużych wysokościach.
@@ -67,9 +169,101 @@ Skóra ptaków jest cienka, sucha i prawie pozbawiona gruczołów – z jednym n
 
 ### 2. Skrzydła i potężny napęd na grzebieniu mostka
 
+```scene
+model: biologia/ptak-przystosowania-do-lotu
+title: 'Mięśnie piersiowe i grzebień mostka'
+caption: 'U góry prześwietlony gołąb widziany od spodu, w ramce przekrój przez klatkę piersiową (widok od przodu). Przyciskiem ustaw skrzydła w górze albo w dole. Rysunek schematyczny.'
+height: 500
+start: steps
+markers: false
+params: { pokaz: miesnie }
+controls:
+  - id: mach
+    label: Skrzydła
+    type: choice
+    value: gora
+    options:
+      - { value: gora, label: w górze }
+      - { value: dol, label: w dole }
+steps:
+  - title: 'Skrzydło to kończyna przednia'
+    text: 'Na prześwietlonym rysunku widać kości skrzydła: ramię, przedramię i dłoń. Pośrodku piersi leżą duże **mięśnie piersiowe**.'
+    state: { mach: gora }
+  - title: 'Mostek z grzebieniem'
+    text: 'Jasna linia pośrodku piersi to **grzebień** – wysoka kostna listwa na mostku. W przekroju (ramka) sterczy w dół jak kil statku. Do jego obu boków przyczepia się mięsień.'
+    state: { mach: gora }
+    focus: grzebien
+  - title: 'Skurcz: skrzydła w dół'
+    text: 'Mięsień piersiowy jednym końcem trzyma się grzebienia, drugim – kości ramienia. Gdy się kurczy, robi się krótszy i grubszy i **ściąga skrzydło w dół**. Tak powstaje uderzenie skrzydeł, które napędza lot.'
+    state: { mach: dol }
+  - title: 'Po co grzebień?'
+    text: 'Duży mięsień potrzebuje dużej powierzchni kości, do której może się przyczepić. Daje ją właśnie grzebień. U dobrze latających ptaków mięśnie piersiowe to nawet jedna czwarta masy ciała.'
+    state: { mach: dol }
+    focus: grzebien
+  - title: 'Twoja kolej'
+    text: 'Przełączaj skrzydła w górę i w dół i obserwuj kształt mięśnia w ramce. Wyjaśnij, dlaczego u strusia, który nie lata, grzebień zanikł.'
+    state: { mach: gora }
+parts:
+  - id: grzebien
+    name: Grzebień mostka
+    text: 'Wysoka kostna listwa na mostku. Daje dużą powierzchnię przyczepu dla mięśni piersiowych.'
+  - id: miesnie
+    name: Mięśnie piersiowe
+    text: 'Poruszają skrzydłami. U dobrze latających ptaków stanowią nawet jedną czwartą masy ciała.'
+  - id: skrzydlo
+    name: Kości skrzydła
+    text: 'Skrzydło to przekształcona kończyna przednia: ramię, przedramię (dwie kości) i dłoń z resztkami palców.'
+```
+
 Kończyny przednie ptaków przekształciły się w **skrzydła** – podczas lotu ich wyprofilowany kształt sprawia, że powietrze opływa je w sposób wytwarzający siłę nośną unoszącą ptaka w górę. Samo skrzydło potrzebuje jednak potężnego napędu! Poruszają nim ogromne **mięśnie piersiowe** (u dobrze latających ptaków stanowią one nawet jedną czwartą masy całego ciała!). Aby tak silne mięśnie miały mocne oparcie, kość na piersi ptaka – **mostek** – jest zaopatrzona w wysoki kostny **grzebień** (wygląda trochę jak kil statku). U nielotnych strusi ten grzebień zanikł, bo nie potrzebują mięśni do machania skrzydłami.
 
 ### 3. Lekki szkielet i zero zbędnego balastu
+
+```scene
+model: biologia/ptak-przystosowania-do-lotu
+title: 'Lekki szkielet i żołądek zamiast zębów'
+caption: 'U góry prześwietlony gołąb widziany od spodu. W ramce powiększenie: kość skrzydła w przekroju albo żołądek mięśniowy. Rysunek schematyczny.'
+height: 500
+start: steps
+markers: false
+params: { pokaz: szkielet }
+controls:
+  - id: lupa
+    label: W ramce
+    type: choice
+    value: kosc
+    options:
+      - { value: kosc, label: kość skrzydła }
+      - { value: zoladek, label: żołądek mięśniowy }
+steps:
+  - title: 'Kość pusta w środku'
+    text: 'Zaznaczone kości skrzydła są **pneumatyczne**: w środku mają powietrze. W ramce taka kość jest przecięta wzdłuż i w poprzek.'
+    state: { lupa: kosc }
+  - title: 'Beleczki jak kratownica'
+    text: 'Pusta rurka łatwo by się złamała. Wnętrze kości spinają cienkie **beleczki** ułożone na krzyż, tak jak pręty w przęśle mostu. Dzięki nim kość jest lekka, a wytrzymuje machanie skrzydłami.'
+    state: { lupa: kosc }
+    focus: kosci
+  - title: 'Dziób bez zębów'
+    text: 'Szczęki pełne zębów byłyby ciężkie i obciążałyby przód ciała. Ptak ma zamiast nich lekki, rogowy **dziób**.'
+    state: { lupa: kosc }
+    focus: dziob
+  - title: 'Żołądek zamiast zębów'
+    text: 'Pokarm rozdrabnia **żołądek mięśniowy**. Leży w środku tułowia, blisko środka ciężkości. Jego grube, umięśnione ściany ściskają ziarna, a połknięte kamyki rozcierają je jak żarna.'
+    state: { lupa: zoladek }
+  - title: 'Twoja kolej'
+    text: 'Kliknij kość skrzydła, dziób i żołądek. Przy każdym elemencie powiedz, w jaki sposób zmniejsza masę ciała albo przesuwa ciężar bliżej środka.'
+    state: { lupa: kosc }
+parts:
+  - id: kosci
+    name: Kości pneumatyczne
+    text: 'Puste w środku, wypełnione powietrzem i wzmocnione siecią kostnych **beleczek**. Lekkie i wytrzymałe.'
+  - id: dziob
+    name: Dziób
+    text: 'Lekki, rogowy, **bez zębów**. Nie obciąża przodu ciała.'
+  - id: zoladek
+    name: Żołądek mięśniowy
+    text: 'Silnie umięśniony, często z połkniętymi kamykami. Rozciera twardy pokarm, czyli wykonuje pracę zębów.'
+```
 
 Każdy gram ma znaczenie, dlatego ewolucja „odchudziła” ciało ptaka w trzech miejscach naraz:
 
@@ -78,6 +272,54 @@ Każdy gram ma znaczenie, dlatego ewolucja „odchudziła” ciało ptaka w trze
 - **Brak pęcherza moczowego** – woda jest ciężka, więc prawie wszystkie ptaki (latające) nie mają pęcherza moczowego i nie gromadzą płynnego moczu! Gęsty mocz wydalają od razu razem z kałem, dzięki czemu nie wożą w powietrzu zbędnego balastu.
 
 ### 4. Płuca z workami powietrznymi i stałocieplność
+
+```scene
+model: biologia/ptak-przystosowania-do-lotu
+title: 'Worki powietrzne: świeże powietrze przy wdechu i przy wydechu'
+caption: 'U góry płuca (różowe) i worki powietrzne (niebieskie) w ciele gołębia. W ramce schemat przepływu: jasnozielona strzałka to świeże powietrze, szara – zużyte. Schemat jest uproszczony.'
+height: 500
+start: steps
+markers: false
+params: { pokaz: oddychanie }
+controls:
+  - id: oddech
+    label: Faza oddechu
+    type: choice
+    value: wdech
+    options:
+      - { value: wdech, label: wdech }
+      - { value: wydech, label: wydech }
+steps:
+  - title: 'Płuca i worki'
+    text: 'Płuca ptaka łączą się z cienkościennymi **workami powietrznymi**, które wypełniają wolne miejsca w tułowiu. W workach nie ma wymiany gazowej – pracują jak miechy.'
+    state: { oddech: wdech }
+  - title: 'Wdech'
+    text: 'Świeże powietrze płynie tchawicą. Część trafia od razu do płuc, a część napełnia **tylne worki**. Powietrze, które już przeszło przez płuca, przesuwa się do przednich worków.'
+    state: { oddech: wdech }
+  - title: 'Wydech'
+    text: 'Tylne worki się ściskają i **przepychają zapas świeżego powietrza przez płuca**. Zużyte powietrze z przednich worków wychodzi tchawicą na zewnątrz.'
+    state: { oddech: wydech }
+  - title: 'Świeże powietrze w obu fazach'
+    text: 'Jasnozielona strzałka przechodzi przez płuca i przy wdechu, i przy wydechu. Krew odbiera więc tlen bez przerwy, a pracujące mięśnie skrzydeł potrzebują go bardzo dużo.'
+    state: { oddech: wdech }
+    focus: pluca
+  - title: 'Twoja kolej'
+    text: 'Przełączaj wdech i wydech. Prześledź drogę porcji powietrza, która przy wdechu trafiła do tylnych worków. W której fazie dotrze do płuc?'
+    state: { oddech: wdech }
+parts:
+  - id: tchawica
+    name: Tchawica
+    text: 'Rurka, którą powietrze płynie od dzioba w głąb ciała i z powrotem.'
+  - id: pluca
+    name: Płuca
+    text: 'Tylko tutaj tlen przechodzi z powietrza do krwi. Powietrze przepływa przez nie zawsze w tę samą stronę.'
+  - id: worki-tylne
+    name: Tylne worki powietrzne
+    text: 'Podczas wdechu napełniają się świeżym powietrzem. Podczas wydechu wypychają je do płuc.'
+  - id: worki-przednie
+    name: Przednie worki powietrzne
+    text: 'Zbierają powietrze, które przeszło już przez płuca, i przy wydechu oddają je do tchawicy.'
+```
 
 Mięśnie poruszające skrzydłami pracują w szaleńczym tempie i potrzebują ogromnej ilości tlenu do uwalniania energii w komórkach. Zwykłe płuca mogłyby nie nadążyć z jego dostarczaniem! Dlatego u ptaków **płuca są połączone z systemem cienkościennych worków powietrznych** (niektóre sięgają nawet do wnętrza kości pneumatycznych!).
 

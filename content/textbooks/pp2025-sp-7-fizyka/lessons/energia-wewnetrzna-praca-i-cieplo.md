@@ -84,7 +84,7 @@ title: Kubek wrzątku i jezioro
 caption: 'Kropki to cząsteczki wody, ogonek pokazuje drogę z ostatniej chwili (im dłuższy, tym szybciej). Narysowano ich tylko kilkadziesiąt, a ruch jest bardzo spowolniony. Jezioro w modelu – ok. 1 mld kg wody.'
 height: 470
 start: steps
-params: { tryb: kubek-jezioro, tKubek: 100, tJezioro: 10, pokaz: 2, odtwarzaj: false }
+params: { tryb: kubek-jezioro, tKubek: 100, tJezioro: 10, pokaz: 2, odtwarzaj: false, jakosciowo: true }
 controls:
   - { id: tKubek, label: Temperatura w kubku, type: slider, min: 0, max: 100, step: 1, value: 100, unit: "°C" }
   - { id: tJezioro, label: Temperatura jeziora, type: slider, min: 0, max: 100, step: 1, value: 10, unit: "°C" }
@@ -152,6 +152,51 @@ Zestawmy wszystkie trzy pojęcia obok siebie w jednej tabeli, żeby nigdy ich ni
 ## Dwa sposoby zmiany energii wewnętrznej
 
 Skoro wiemy już, że ogrzanie ciała oznacza zwiększenie jego energii wewnętrznej i rozpędzenie chaotycznego ruchu jego cząsteczek, pojawia się kluczowe pytanie: **na jakie sposoby można zmienić energię wewnętrzną ciała?**
+
+```scene
+model: fizyka/praca-i-cieplo
+title: Ciepło i praca – dwie drogi do tej samej energii
+caption: 'Dwa jednakowe cylindry z tą samą ilością powietrza o temperaturze $20\ ^\circ\text{C}$. Lewe powietrze dostaje energię jako ciepło od gorącego dna, prawe – jako pracę siły, która wciska tłok. Kropki to cząsteczki powietrza; jest ich tylko kilkanaście, ruch jest spowolniony, a różnice szybkości narysowano z przesadą.'
+height: 480
+start: steps
+markers: false
+params: { energia: 0, odtwarzaj: false }
+controls:
+  - { id: energia, label: Dostarczona energia, type: slider, min: 0, max: 10, step: 0.5, value: 0, unit: J }
+  - { id: odtwarzaj, label: Ruch cząsteczek bez przerwy, type: toggle, value: false }
+steps:
+  - title: Dwa jednakowe cylindry
+    text: 'W obu cylindrach jest tyle samo powietrza o temperaturze $20\ ^\circ\text{C}$. Kropki to cząsteczki powietrza, a ogonek pokazuje drogę z ostatniej chwili – im dłuższy, tym szybciej leci cząsteczka.'
+    state: { energia: 0 }
+  - title: 'Sposób pierwszy: ciepło'
+    text: 'W lewym cylindrze tłok jest zablokowany, a pod dnem pali się płomień. Gorące dno przekazuje powietrzu $5\ \text{J}$ energii w postaci **ciepła**. Cząsteczki poruszają się szybciej, a temperatura rośnie do $48\ ^\circ\text{C}$.'
+    state: { energia: 5 }
+  - title: 'Sposób drugi: praca'
+    text: 'W prawym cylindrze nie ma płomienia. Siła wciska tłok i ściska powietrze – wykonuje nad nim **pracę** równą $5\ \text{J}$. Poruszający się tłok odbija uderzające w niego cząsteczki tak, że odlatują szybciej. Temperatura rośnie tak samo – do $48\ ^\circ\text{C}$.'
+    state: { energia: 5 }
+  - title: Ten sam skutek
+    text: 'Dwa razy więcej energii – i w obu cylindrach ta sama, wyższa temperatura: $76\ ^\circ\text{C}$. Energia wewnętrzna obu porcji powietrza wzrosła o $10\ \text{J}$, niezależnie od tego, czy dostały ją jako ciepło, czy jako pracę.'
+    state: { energia: 10 }
+  - title: Twoja kolej
+    text: 'Ustaw suwak na dowolną wartość. Czy patrząc tylko na cząsteczki w jednym cylindrze, da się rozpoznać, w jaki sposób powietrze dostało energię? Który cylinder przypomina pompkę rowerową?'
+    state: { energia: 2 }
+parts:
+  - id: gaz-cieplo
+    name: Powietrze ogrzewane
+    text: 'Tłok jest zablokowany, więc nic nie wykonuje pracy. Energia dopływa jako ciepło od gorącego dna.'
+  - id: gaz-praca
+    name: Powietrze ściskane
+    text: 'Nie ma płomienia. Energia dopływa jako praca siły, która przesuwa tłok i ściska powietrze.'
+  - id: plomien
+    name: Płomień
+    text: 'Ogrzewa dno cylindra. Gorące dno przekazuje energię cząsteczkom powietrza w postaci ciepła.'
+  - id: tlok
+    name: Tłok
+    text: 'W lewym cylindrze zablokowany, w prawym wciskany siłą. Przesuwający się tłok odbija cząsteczki tak, że odlatują szybciej.'
+  - id: bilans
+    name: Temperatura i energia wewnętrzna
+    text: 'W obu cylindrach rosną tak samo, gdy dostarczono tyle samo energii.'
+```
 
 Fizyka daje prostą, elegancką odpowiedź – są dokładnie **dwa sposoby**:
 1. **Przekazanie ciepła ($Q$)** – zetknięcie ciała z innym ciałem o innej temperaturze, ruch ogrzanych cieczy lub gazów albo promieniowanie cieplne (np. ze Słońca). Gdy ciało pobiera ciepło, jego energia wewnętrzna rośnie; gdy oddaje ciepło chłodniejszemu otoczeniu – maleje.

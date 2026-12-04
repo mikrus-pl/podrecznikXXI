@@ -31,6 +31,64 @@ tabs:
 
 Sama nazwa **płazińce** zdradza ich największy sekret: to zwierzęta o ciele **silnie spłaszczonym grzbietobrzusznie** – wyglądają jak delikatny listek, cienka taśma albo długa wstążka.
 
+```scene
+model: biologia/plazince-i-nicienie-budowa
+title: 'Wypławek biały z góry i w przekroju'
+caption: 'Wypławek widziany z góry, a pod nim przekrój poprzeczny ciała w miejscu przerywanej kreski. Pokarm – żółte kropki, niestrawione resztki – szare. Rysunek schematyczny, wypławek ma 1–2 cm długości; tempo karmienia umowne.'
+height: 500
+markers: false
+start: steps
+params: { zwierze: wyplawek }
+controls:
+  - { id: symetria, label: Oś symetrii, type: toggle, value: false }
+steps:
+  - title: 'Płaski jak listek'
+    text: 'Tak wygląda **wypławek biały** z góry: płaskie, lekko prześwitujące ciało. Pod spodem widać **przekrój poprzeczny** – ciało przecięte w poprzek w miejscu przerywanej kreski. Jest cienkie jak kartka.'
+    state: { symetria: false, koniec: false }
+    focus: cialo-plazinca
+  - title: 'Przód z plamkami ocznymi'
+    text: 'Z przodu ciała leżą dwie ciemne **plamki oczne**. Wypławek ma wyraźny przód i tył, stronę grzbietową i brzuszną.'
+    state: { symetria: false, koniec: false }
+    focus: plamki-oczne
+  - title: 'Symetria dwuboczna'
+    text: 'Kreska wzdłuż ciała dzieli wypławka na dwie lustrzane połowy – prawą i lewą. To **symetria dwuboczna**.'
+    state: { symetria: true, koniec: false }
+  - title: 'Rzęski na spodzie'
+    text: 'Przekrój pokazuje, że spód ciała pokrywają drobne **rzęski**. Razem z mięśniami i warstwą śluzu pozwalają wypławkowi płynnie się ślizgać.'
+    state: { symetria: false, koniec: false }
+    focus: rzeski
+  - title: 'Rozgałęzione jelito'
+    text: '**Jelito** rozgałęzia się po całym ciele: jedna odnoga biegnie do przodu, dwie do tyłu, a od nich odchodzą liczne odgałęzienia. W przekroju widać je jako rząd owalnych otworów pod powierzchnią ciała.'
+    state: { symetria: false, koniec: false }
+    focus: jelito-plazinca
+  - title: 'Jeden otwór'
+    text: 'Przewód pokarmowy ma tylko **jeden otwór** – gębowy. U wypławka leży on na spodzie ciała, mniej więcej w połowie długości.'
+    state: { symetria: false, koniec: false }
+    focus: otwor-plazinca
+  - title: 'Nakarm wypławka'
+    text: 'Naciśnij **Nakarm**. Pokarm wchodzi jedynym otworem, a jelito rozprowadza go do odgałęzień. Niestrawione resztki wracają tą samą drogą, więc następna porcja musi czekać.'
+    state: { symetria: false, koniec: false }
+  - title: 'Twoja kolej'
+    text: 'Znajdź odgałęzienie jelita, które leży najdalej od otworu gębowego. Którędy muszą przejść resztki pokarmu z tego miejsca, zanim opuszczą ciało?'
+    state: { symetria: false, koniec: false }
+parts:
+  - id: cialo-plazinca
+    name: Płaskie ciało
+    text: 'Silnie spłaszczone grzbietobrzusznie. W przekroju jest bardzo cienkie, więc każda komórka leży blisko powierzchni ciała.'
+  - id: plamki-oczne
+    name: Plamki oczne
+    text: 'Dwie ciemne plamki z przodu ciała. Odróżniają światło od cienia.'
+  - id: jelito-plazinca
+    name: Rozgałęzione jelito
+    text: 'Odnogi i odgałęzienia jelita docierają w pobliże każdej komórki i dostarczają jej strawiony pokarm – bez pośrednictwa krwi.'
+  - id: otwor-plazinca
+    name: Jedyny otwór
+    text: 'Otwór gębowy na spodzie ciała. Tędy wchodzi pokarm i tędy wychodzą niestrawione resztki – wypławek nie ma odbytu.'
+  - id: rzeski
+    name: Rzęski
+    text: 'Mikroskopijne wypustki na spodzie ciała. Ich ruch pomaga wypławkowi ślizgać się po warstwie śluzu.'
+```
+
 ### Gdzie żyją i jak zdobywają pokarm?
 
 Płazińce podzieliły się na dwie bardzo różne „drużyny”:
@@ -39,6 +97,48 @@ Płazińce podzieliły się na dwie bardzo różne „drużyny”:
 - **Pasożyty wewnętrzne** – zasiedlają wnętrze ciał kręgowców i ludzi, pobierając pokarm kosztem swojego żywiciela. Należą tu m.in. **motylica wątrobowa** (ma kształt małego, płaskiego listka i żyje w przewodach żółciowych wątroby m.in. owiec i bydła) oraz wielometrowe **tasiemiec uzbrojony** i **tasiemiec nieuzbrojony** (wstążkowate pasożyty jelita cienkiego człowieka).
 
 ### Cechy wspólne płazińców – i głębokie „dlaczego?”
+
+```scene
+model: biologia/tlen-a-grubosc-ciala
+title: 'Tlen a grubość ciała'
+caption: 'Model: przekrój ciała zbudowanego zawsze z 90 komórek. Tlen wnika tylko przez powierzchnię ciała i dociera na niewielką głębokość. Zasięg tlenu i wielkość komórek są umowne.'
+height: 480
+start: steps
+controls:
+  - { id: grubosc, label: Grubość ciała, type: slider, min: 1, max: 10, step: 1, value: 1 }
+steps:
+  - title: 'Przekrój płaskiego ciała'
+    text: 'Tak wygląda przekrój ciała płaskiego jak u wypławka. Każde kółko to komórka – jest ich 90. Płaziniec nie ma krwi ani skrzeli, więc tlen z wody wnika tylko przez **powierzchnię ciała**.'
+    state: { grubosc: 1 }
+    focus: powierzchnia
+  - title: 'Zasięg tlenu'
+    text: 'Tlen przenika z komórki do komórki powoli i dociera tylko na niewielką głębokość – pokazuje ją strzałka **zasięg tlenu**. W płaskim ciele żadna komórka nie leży głębiej, więc tlen mają wszystkie.'
+    state: { grubosc: 1 }
+    focus: zasieg
+  - title: 'Grubsze ciało'
+    text: 'Komórek jest tyle samo, ale ciało jest grubsze. Środek leży teraz dalej od powierzchni, niż sięga tlen: szare komórki w środku zostały bez tlenu.'
+    state: { grubosc: 6 }
+  - title: 'Ciało obłe jak wałek'
+    text: 'W obłym ciele bez tlenu zostaje 31 z 90 komórek. Zwierzę bez układu krwionośnego i narządów oddechowych nie mogłoby mieć takiego ciała.'
+    state: { grubosc: 10 }
+    focus: licznik
+  - title: 'Twoja kolej'
+    text: 'Przesuwaj suwak **Grubość ciała** od 1 w górę. Przy jakiej najmniejszej grubości pojawia się pierwsza komórka bez tlenu?'
+    state: { grubosc: 1 }
+parts:
+  - id: powierzchnia
+    name: Powierzchnia ciała
+    text: 'Cienki, wilgotny nabłonek. Tylko tędy tlen z wody wnika do ciała płazińca.'
+  - id: zasieg
+    name: Zasięg tlenu
+    text: 'Głębokość, na jaką tlen dociera od powierzchni ciała. W modelu jest stała – nie zależy od kształtu ciała.'
+  - id: komorki
+    name: Komórki ciała
+    text: 'Niebieskie mają tlen, szare – nie. Liczba komórek się nie zmienia, zmienia się tylko kształt ciała.'
+  - id: licznik
+    name: Wynik
+    text: 'Ile z 90 komórek dostaje tlen przy wybranej grubości ciała.'
+```
 
 Wszystkie płazińce łączy kilka kluczowych cech budowy:
 
@@ -85,10 +185,84 @@ Nicienie podbiły niemal każde środowisko na Ziemi – od lodów Antarktydy i 
 
 ### Cechy wspólne nicieni – i głębokie „dlaczego?”
 
+```scene
+model: biologia/plazince-i-nicienie-budowa
+title: 'Płaziniec i nicień – dwa plany budowy'
+caption: 'U góry wypławek biały, u dołu glista ludzka, obok każdego przekrój poprzeczny w miejscu przerywanej kreski. Zwierzęta nie w skali: glista ma 15–35 cm i na rysunku jest skrócona. Tempo karmienia umowne.'
+height: 500
+markers: false
+start: steps
+controls:
+  - id: zwierze
+    label: Widok
+    type: choice
+    value: oba
+    options:
+      - { value: oba, label: oba zwierzęta }
+      - { value: wyplawek, label: wypławek }
+      - { value: glista, label: glista }
+steps:
+  - title: 'Wstążka i nitka'
+    text: 'U góry **wypławek** (płaziniec), u dołu **glista ludzka** (nicień). Obok każdego zwierzęcia jest jego przekrój poprzeczny: u wypławka płaski, u glisty **okrągły**.'
+    state: { zwierze: oba, koniec: false }
+  - title: 'Gładkie, obłe ciało'
+    text: 'Ciało glisty jest wydłużone, zwężone na obu końcach i **nieczłonowane** – gładkie, bez pierścieni.'
+    state: { zwierze: glista, koniec: false }
+    focus: cialo-nicienia
+  - title: 'Oskórek'
+    text: 'Całe ciało okrywa sprężysty **oskórek**. Chroni przed wysychaniem i otarciami, a u pasożytów także przed sokami trawiennymi żywiciela.'
+    state: { zwierze: glista, koniec: false }
+    focus: oskorek
+  - title: 'Płyn i mięśnie podłużne'
+    text: 'Pod oskórkiem leżą wyłącznie **mięśnie podłużne**. Wnętrze wypełnia **płyn** pod wysokim ciśnieniem, który rozpiera oskórek od środka – to szkielet hydrauliczny. Ciemne pasma w przekroju to miejsca bez mięśni.'
+    state: { zwierze: glista, koniec: false }
+  - title: 'Dwa otwory'
+    text: 'Przewód pokarmowy to prosta rurka od **otworu gębowego** z przodu do **odbytu** tuż przed końcem ciała. To **drożny przewód pokarmowy**.'
+    state: { zwierze: glista, koniec: false }
+    focus: jelito-nicienia
+  - title: 'Porównaj karmienie'
+    text: 'Naciśnij **Nakarm** i śledź oba zwierzęta. U wypławka porcja wchodzi i wraca tym samym otworem, a dopiero potem może wejść następna. U glisty porcje idą jedna za drugą w jedną stronę.'
+    state: { zwierze: oba, koniec: false }
+  - title: 'Twoja kolej'
+    text: 'Po zakończonym karmieniu porównaj liczniki porcji. Dlaczego glista przyjęła w tym samym czasie więcej porcji niż wypławek? Wyjaśnij to budową przewodu pokarmowego.'
+    state: { zwierze: oba, koniec: false }
+parts:
+  - id: cialo-plazinca
+    name: Ciało płazińca
+    text: 'Płaskie jak listek, w przekroju cienkie i owalne.'
+  - id: jelito-plazinca
+    name: Jelito płazińca
+    text: 'Rozgałęzione, ślepo zakończone – bez odbytu.'
+  - id: otwor-plazinca
+    name: Otwór gębowy płazińca
+    text: 'Jedyny otwór przewodu pokarmowego: wejście dla pokarmu i wyjście dla resztek.'
+  - id: cialo-nicienia
+    name: Ciało nicienia
+    text: 'Obłe, wydłużone, zwężone na obu końcach i nieczłonowane.'
+  - id: oskorek
+    name: Oskórek
+    text: 'Sprężysta, nieożywiona warstwa okrywająca całe ciało nicienia. Chroni przed wysychaniem, otarciami i sokami trawiennymi żywiciela.'
+  - id: miesnie-podluzne
+    name: Mięśnie podłużne
+    text: 'Jedyne mięśnie pod oskórkiem nicienia. Kurczą się na zmianę po obu bokach ciała i wyginają je w kształt litery S.'
+  - id: plyn
+    name: Płyn
+    text: 'Wypełnia wnętrze ciała pod wysokim ciśnieniem i rozpiera oskórek – działa jak szkielet hydrauliczny.'
+  - id: jelito-nicienia
+    name: Przewód pokarmowy nicienia
+    text: 'Prosta rurka biegnąca przez całe ciało – drożny przewód pokarmowy.'
+  - id: otwor-gebowy
+    name: Otwór gębowy
+    text: 'Na przednim końcu ciała. Tędy pokarm wchodzi do przewodu pokarmowego.'
+  - id: odbyt
+    name: Odbyt
+    text: 'Tuż przed tylnym końcem ciała. Tędy niestrawione resztki opuszczają ciało.'
+```
+
 Choć nicień i płaziniec nie mają nóg, w budowie różnią się jak nitka od wstążki:
 
 1. **Ciało obłe, wydłużone i zwężone na obu końcach.** Gdyby przekroić nicienia w poprzek, jego przekrój jest **okrągły** (walcowaty), jak kawałek gładkiego drutu, nitki lub zaostrzonej z obu stron igły. Ciało nicieni jest całkowicie **nieczłonowane** – gładkie, bez żadnych pierścieni ani członów (tym łatwo odróżnisz dużą glistę od dżdżownicy!).
-2. **Elastyczny, niezwykle odporny oskórek.** Całe ciało nicienia okrywa sprężysta, nieożywiona warstwa ochronna – **oskórek**. Dlaczego to tak genialny wynalazek? W glebie chroni drobnego nicienia przed wysychaniem i otarciami o ostre ziarenka piasku. U pasożytów jelitowych działa zaś jak chemiczna tarcza: **zabezpiecza ciało przed kwasem żołądkowym i sokami trawiennymi żywiciela**, dzięki czemu pasożyt nie zostaje strawiony! Dodatkowo wnętrze nicienia wypełnia płyn pod wysokim ciśnieniem, który rozpiera oskórek od środka niczym woda napompowany wąż ogrodowy – to **szkielet hydrauliczny**. Ponieważ nicienie mają pod oskórkiem wyłącznie mięśnie podłużne (nie mają mięśni okrężnych), naprzemienne skurcze po obu bokach ciała wyginają je w szybkie, wijące ruchy w kształt litery „S”.
+2. **Elastyczny, niezwykle odporny oskórek.** Całe ciało nicienia okrywa sprężysta, nieożywiona warstwa ochronna – **oskórek**. Dlaczego to tak genialny wynalazek? W glebie chroni drobnego nicienia przed wysychaniem i otarciami o ostre ziarenka piasku. U pasożytów jelitowych działa zaś jak chemiczna tarcza: **zabezpiecza ciało przed kwasem żołądkowym i sokami trawiennymi żywiciela**, dzięki czemu pasożyt nie zostaje strawiony! Dodatkowo wnętrze nicienia wypełnia płyn pod wysokim ciśnieniem, który rozpiera oskórek od środka niczym wąż ogrodowy napompowany wodą – to **szkielet hydrauliczny**. Ponieważ nicienie mają pod oskórkiem wyłącznie mięśnie podłużne (nie mają mięśni okrężnych), naprzemienne skurcze po obu bokach ciała wyginają je w szybkie, wijące ruchy w kształt litery „S”.
 3. **Brak odnóży** – podobnie jak płazińce, nicienie nie mają żadnych nóg, czułków ani skrzydeł.
 4. **Drożny przewód pokarmowy.** To ogromna różnica w porównaniu z płazińcami! Przewód pokarmowy nicienia ma kształt prostej rurki biegnącej przez całą długość ciała: zaczyna się **otworem gębowym** z przodu, a kończy **otworem odbytowym** z tyłu. Dlaczego drożny przewód działa sprawniej niż ślepy worek? Ponieważ pokarm porusza się cały czas w jednym kierunku – jak na taśmie produkcyjnej! Nowy posiłek nie miesza się z niestrawionymi resztkami, więc zwierzę może jeść niemal bez przerwy i wydajniej pobierać składniki odżywcze.
 

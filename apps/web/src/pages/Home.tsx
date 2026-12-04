@@ -68,7 +68,7 @@ export function HomePage() {
   return (
     <div className="home">
       {/* ───── 1. Otwarcie: żywa scena (dziecko, robot, książka i rysunki z lekcji) pod tytułem ───── */}
-      <HomeHero lessons={today?.lessons ?? 810} scenes={today?.scenes ?? 762} subjects={subjectById} />
+      <HomeHero lessons={today?.lessons ?? 840} scenes={today?.scenes ?? 788} subjects={subjectById} />
 
       {/* ───── 2. Powrót do ostatnio otwartej lekcji (wyłącznie lokalnie, tylko gdy istnieje) ───── */}
       {lastLesson && (

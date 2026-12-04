@@ -124,10 +124,10 @@ Przejdź przez interaktywny model, który łączy wykres temperatury z podgląde
 ```scene
 model: fizyka/krzywa-grzania
 title: Co dzieje się z temperaturą podczas ogrzewania lodu i wody?
-caption: 'Palnik grzeje równomiernie przez cały czas, więc im dalej w prawo na osi poziomej, tym więcej ciepła dostarczono. Okno po prawej pokazuje spowolniony ruch kilkudziesięciu cząsteczek wody.'
+caption: 'Palnik grzeje równomiernie przez cały czas, więc im dalej w prawo na osi poziomej, tym więcej ciepła dostarczono. Okno po prawej pokazuje spowolniony ruch kilkudziesięciu cząsteczek wody. W modelu ogrzewamy 1 kg lodu.'
 height: 480
 start: steps
-params: { q: 0, zakres: poczatek, odtwarzaj: false }
+params: { q: 0, zakres: poczatek, odtwarzaj: false, jakosciowo: true }
 controls:
   - { id: q, label: Dostarczone ciepło, type: slider, min: 0, max: 3075, step: 5, value: 0, unit: kJ }
   - id: zakres

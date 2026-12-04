@@ -22,6 +22,75 @@ Choć trudno w to uwierzyć, wszystkie trzy należą do tego samego typu zwierz�
 
 ## Wspólny plan budowy mięczaków – miękkie ciało i wapienna osłona
 
+```scene
+model: biologia/mieczaki-trzy-gromady
+title: 'Jeden plan budowy w trzech kształtach'
+caption: 'Ślimak winniczek, szczeżuja wielka i ośmiornica „jak na prześwietleniu”. Ta sama część ciała ma u wszystkich trzech ten sam kolor. Rysunki schematyczne, nie w skali; narządy wewnętrzne uproszczone.'
+height: 500
+markers: false
+start: steps
+controls:
+  - id: zwierze
+    label: Zwierzę
+    type: choice
+    value: slimak
+    options:
+      - { value: slimak, label: ślimak }
+      - { value: malz, label: małż }
+      - { value: glowonog, label: głowonóg }
+steps:
+  - title: 'Ślimak winniczek od środka'
+    text: 'Tak wygląda **ślimak winniczek** z boku, jak na prześwietleniu. Każda część wspólnego planu budowy ma swój kolor – ten sam u ślimaka, małża i głowonoga. Kolory objaśnia legenda pod rysunkiem.'
+    state: { zwierze: slimak }
+  - title: 'Głowa'
+    text: 'Fioletowa **głowa** ma dwie pary czułków. Na końcach dłuższych są oczy, krótsze służą do dotyku i węchu. Na spodzie głowy leży otwór gębowy z tarką.'
+    state: { zwierze: slimak }
+    focus: glowa
+  - title: 'Noga'
+    text: 'Pomarańczowa **noga** to szeroka, płaska podeszwa. Przesuwają się po niej fale drobnych skurczów, a gruczoły w nodze wydzielają śluz.'
+    state: { zwierze: slimak }
+    focus: noga
+  - title: 'Worek trzewiowy'
+    text: 'Różowy **worek trzewiowy** mieści serce, jelito, nerki i narządy rozrodcze. U ślimaka jest skręcony razem z muszlą.'
+    state: { zwierze: slimak }
+    focus: worek-trzewiowy
+  - title: 'Płaszcz i muszla'
+    text: 'Zielony **płaszcz** okrywa worek trzewiowy i wydziela **muszlę**. W ostatnim skręcie muszli gęsto ukrwiona ściana jamy płaszczowej działa jak **płuco** – powietrze dostaje się do niej przez otwór oddechowy.'
+    state: { zwierze: slimak }
+    focus: plaszcz
+  - title: 'Ten sam plan u małża'
+    text: 'Jedna połówka muszli **szczeżui** jest zdjęta. Są noga w kształcie klina, worek trzewiowy i płaszcz wyścielający muszlę od środka. **Głowy nie ma** – został tylko otwór gębowy.'
+    state: { zwierze: malz }
+  - title: 'Ten sam plan u ośmiornicy'
+    text: 'U **ośmiornicy** pomarańczowa noga zmieniła się w **8 ramion z przyssawkami** i **lejek**. Płaszcz jest grubym, umięśnionym workiem, a muszli nie ma wcale.'
+    state: { zwierze: glowonog }
+  - title: 'Twoja kolej'
+    text: 'Przełączaj zwierzęta w menu **Zwierzę** i za każdym razem znajdź zielony płaszcz. U którego z trzech zwierząt płaszcz nie wytwarza muszli?'
+    state: { zwierze: slimak }
+parts:
+  - id: glowa
+    name: Głowa
+    text: 'Mieści otwór gębowy i narządy zmysłów. Ślimak ma głowę z dwiema parami czułków, ośmiornica – dużą głowę z wielkimi oczami. Małż głowy nie ma.'
+  - id: noga
+    name: Noga
+    text: 'Umięśniony narząd ruchu. U ślimaka to szeroka podeszwa, u małża – klin do zakopywania się, u ośmiornicy – ramiona z przyssawkami i lejek.'
+  - id: worek-trzewiowy
+    name: Worek trzewiowy
+    text: 'Miękka część ciała z najważniejszymi narządami wewnętrznymi: sercem, jelitem, nerkami i narządami rozrodczymi.'
+  - id: plaszcz
+    name: Płaszcz
+    text: 'Fałd skórny okrywający worek trzewiowy. Między nim a resztą ciała leży jama płaszczowa ze skrzelami albo płucem. Komórki płaszcza wydzielają muszlę.'
+  - id: muszla
+    name: Muszla
+    text: 'Wapienna osłona wytworzona przez płaszcz. Ślimak ma jedną, spiralnie skręconą muszlę, małż – dwie połówki, ośmiornica nie ma muszli.'
+  - id: skrzela
+    name: Skrzela
+    text: 'Narząd oddechowy małży i głowonogów, ukryty w jamie płaszczowej. Wybierz małża albo ośmiornicę, żeby je zobaczyć.'
+  - id: syfony
+    name: Syfony
+    text: 'Dwa otwory utworzone z tyłu ciała małża przez brzegi płaszcza: dolnym (wpustowym) woda wpływa, górnym (wypustowym) wypływa.'
+```
+
 Mimo ogromnych różnic w wyglądzie ciało mięczaków opiera się na jednym wspólnym projekcie. Jest **miękkie, nieczłonowane i pokryte wilgotnym śluzem**, a w typowym planie wyróżnia się w nim cztery części:
 
 - **Głowa** – mieści otwór gębowy oraz narządy zmysłów (oczy i czułki). Jest świetnie rozwinięta u ślimaków i głowonogów, natomiast **u małży uległa całkowitemu zanikowi**!
@@ -51,6 +120,63 @@ W obrębie mięczaków poznasz dziś trzy wielkie gromady: **ślimaki**, **mał�
 
 ### 2. Małże – bezgłowe filtry wodnego dna
 
+```scene
+model: biologia/mieczaki-trzy-gromady
+title: 'Jak małż filtruje wodę?'
+caption: 'Szczeżuja z boku, lewa połówka muszli zdjęta. Niebieskie kropki to woda, żółte – drobiny pokarmu. Tempo przepływu i liczba drobin są umowne.'
+height: 500
+markers: false
+start: steps
+params: { zwierze: malz }
+controls:
+  - { id: podpisy, label: Podpisy, type: toggle, value: true }
+steps:
+  - title: 'Dwa syfony'
+    text: 'Z tyłu ciała (po prawej) brzegi płaszcza tworzą dwa **syfony**: dolny – **wpustowy**, górny – **wypustowy**.'
+    focus: syfony
+  - title: 'Skrzela'
+    text: 'W jamie płaszczowej wiszą duże **skrzela**. Pokrywają je miliony rzęsek, które poruszają się bez przerwy i napędzają przepływ wody.'
+    focus: skrzela
+  - title: 'Woda wpływa'
+    text: 'Naciśnij **Filtruj**. Woda z drobinami pokarmu wpływa syfonem wpustowym, płynie pod skrzelami i przeciska się przez nie. Przy tym oddaje tlen do krwi.'
+    state: { koniec: false }
+  - title: 'Pokarm zostaje na skrzelach'
+    text: 'Śledź żółte drobiny (gdy ruch stoi, naciśnij **Filtruj**). Lepki śluz na skrzelach je zatrzymuje, a rzęski przesuwają wzdłuż dolnego brzegu skrzeli aż do **otworu gębowego**.'
+    state: { koniec: false }
+  - title: 'Woda wypływa bez pokarmu'
+    text: 'Woda, z której skrzela odcedziły pokarm, wypływa syfonem wypustowym. Licznik pod rysunkiem pokazuje, ile drobin dotarło do otworu gębowego.'
+    state: { koniec: true }
+  - title: 'Dlaczego małż nie ma głowy?'
+    text: 'Pokarm sam przypływa z wodą, więc małż nie musi go wypatrywać ani gonić. Oczy, czułki i tarka nie byłyby mu potrzebne – ma tylko otwór gębowy.'
+    state: { koniec: true }
+    focus: glowa
+  - title: 'Twoja kolej'
+    text: 'Naciśnij **Filtruj** jeszcze raz i śledź jedną żółtą drobinę. Wymień po kolei, przez co przechodzi – od wejścia do małża aż do otworu gębowego.'
+    state: { koniec: false }
+parts:
+  - id: syfony
+    name: Syfony
+    text: 'Dwa otwory utworzone przez brzegi płaszcza. Syfonem wpustowym (dolnym) woda wpływa, syfonem wypustowym (górnym) wypływa.'
+  - id: skrzela
+    name: Skrzela
+    text: 'Duże, pokryte rzęskami i śluzem płaty w jamie płaszczowej. Pobierają tlen z wody i zatrzymują drobiny pokarmu.'
+  - id: glowa
+    name: Otwór gębowy (głowy brak)
+    text: 'Małż nie ma głowy. Drobiny pokarmu zatrzymane na skrzelach trafiają prosto do otworu gębowego.'
+  - id: noga
+    name: Noga
+    text: 'Klin, który małż wysuwa przez szczelinę między połówkami muszli, wbija w dno i wciąga za nim resztę ciała.'
+  - id: plaszcz
+    name: Płaszcz
+    text: 'Wyściela obie połówki muszli od środka i wydziela muszlę. Z tyłu jego brzegi tworzą syfony.'
+  - id: muszla
+    name: Muszla
+    text: 'Dwie połówki połączone na grzbiecie więzadłem. Zamykają je dwa mięśnie zwieracze (brązowe owale).'
+  - id: worek-trzewiowy
+    name: Worek trzewiowy
+    text: 'Mieści serce, jelito, nerki i narządy rozrodcze.'
+```
+
 Małże są **wyłącznie wodne** – nigdy nie wyszły na ląd. W polskich rzekach i jeziorach żyją **szczeżuja wielka** oraz **skójka**, w Bałtyku i innych morzach **omułki**, a w bardziej słonych wodach morskich również **ostrygi**.
 
 - **Muszla:** składa się z **dwóch połówek (klap)** połączonych na grzbiecie elastycznym więzadłem i zamykanych za pomocą bardzo mocnych **mięśni zwieraczy**. Gdy drapieżnik próbuje rozchylić skorupki, mięśnie zwieracze zaciskają muszlę jak imadło, a gdy się rozluźniają – elastyczne więzadło samo lekko uchyla klapy, żeby małż mógł pobierać wodę.
@@ -67,6 +193,57 @@ Głowonogi (**ośmiornica**, **kałamarnica**, **mątwa**, **łodzik**) to **wy�
   1. Wieniec silnych **ramion (macek) z przyssawkami** wokół głowy (8 ramion u ośmiornicy, a 8 ramion i 2 dłuższe macki – razem 10 – u kałamarnicy i mątwy) – służą do chwytania krabów, ryb i krewetek oraz wkładania ich do otworu gębowego uzbrojonego w twardy, **rogowy dziób** przypominający dziób papugi!
   2. Mięśniowy **lejek** pod głową – służy do błyskawicznego **napędu odrzutowego**.
 - **Zmysły, kamuflaż i zasłona dymna:** głowonogi oddychają **skrzelami** i mają znakomicie rozwinięty **układ nerwowy** (mózg stopniem złożoności dorównuje układowi nerwowemu części kręgowców!) oraz wielkie **oczy**, które budową i ostrością widzenia zadziwiająco przypominają oczy kręgowców. Ich skóra kryje tysiące komórek barwnikowych sterowanych przez układ nerwowy – dzięki temu ośmiornica i mątwa w ułamku sekundy zlewają się z kolorem i fakturą rafy czy piasku! A gdy kamuflaż zawiedzie, do akcji wkracza **gruczoł czernidłowy**.
+
+```scene
+model: biologia/mieczaki-trzy-gromady
+title: 'Napęd odrzutowy ośmiornicy'
+caption: 'Ośmiornica z boku, jak na prześwietleniu. Przycisk „Odrzut” pokazuje drogę wody: do jamy płaszczowej i na zewnątrz przez lejek. Ruch i tempo są umowne.'
+height: 500
+markers: false
+start: steps
+params: { zwierze: glowonog }
+controls:
+  - { id: czernidlo, label: Gruczoł czernidłowy, type: toggle, value: false }
+steps:
+  - title: 'Ośmiornica z boku'
+    text: 'Za głową leży **płaszcz** – gruby, umięśniony worek. W środku są worek trzewiowy i **jama płaszczowa** ze **skrzelami**. Pod głową wystaje **lejek**.'
+    state: { czernidlo: false, koniec: false }
+  - title: 'Ramiona i lejek z nogi'
+    text: 'Pomarańczowe są **ramiona** i **lejek** – obie te części powstały z nogi. Ośmiornica ma 8 ramion z przyssawkami.'
+    state: { czernidlo: false, koniec: false }
+    focus: noga
+  - title: 'Nabranie wody'
+    text: 'Naciśnij **Odrzut**. Najpierw mięśnie płaszcza się rozluźniają: płaszcz się rozszerza, a woda wpływa szczeliną przy głowie do jamy płaszczowej i opływa skrzela.'
+    state: { czernidlo: false, koniec: false }
+  - title: 'Strzał przez lejek'
+    text: 'Potem mięśnie płaszcza gwałtownie się kurczą. Szczelina przy głowie się zamyka, więc woda ma tylko jedno wyjście – wąski lejek. Strumień leci w prawo, a ośmiornica rusza w przeciwną stronę.'
+    state: { czernidlo: false, koniec: true }
+  - title: 'Chmura z gruczołu czernidłowego'
+    text: 'Razem z wodą ośmiornica może wyrzucić przez lejek ciemną ciecz z **gruczołu czernidłowego**. Chmura zostaje w miejscu i zasłania odpływające zwierzę.'
+    state: { czernidlo: true, koniec: true }
+  - title: 'Twoja kolej'
+    text: 'Naciśnij **Odrzut** z wyłączonym, a potem z włączonym **gruczołem czernidłowym**. W którą stronę płynie woda, a w którą zwierzę? Co widzi drapieżnik, który płynie od prawej?'
+    state: { czernidlo: false, koniec: false }
+parts:
+  - id: plaszcz
+    name: Płaszcz
+    text: 'Gruby, umięśniony worek. Gdy mięśnie się rozluźniają, jama płaszczowa nabiera wody; gdy się kurczą, wyrzucają ją przez lejek.'
+  - id: noga
+    name: Ramiona i lejek
+    text: 'Przekształcona noga: 8 ramion z przyssawkami do chwytania zdobyczy i lejek do napędu odrzutowego.'
+  - id: glowa
+    name: Głowa
+    text: 'Duża głowa z wielkimi oczami. Mieści otwór gębowy z rogowym dziobem i bardzo rozwinięty układ nerwowy.'
+  - id: skrzela
+    name: Skrzela
+    text: 'Leżą w jamie płaszczowej. Woda, która do niej wpływa, opływa skrzela i oddaje im tlen.'
+  - id: worek-trzewiowy
+    name: Worek trzewiowy
+    text: 'Mieści narządy wewnętrzne, a w nim gruczoł czernidłowy z przewodem prowadzącym do lejka.'
+  - id: muszla
+    name: Muszla
+    text: 'Ośmiornica nie ma muszli – ani zewnętrznej, ani wewnętrznej płytki.'
+```
 
 ```steps
 title: 'Jak ucieka ośmiornica? Napęd odrzutowy i zasłona dymna krok po kroku'

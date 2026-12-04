@@ -46,6 +46,50 @@ Na co dzień mówimy, że zupa jest gorąca, woda w jeziorze chłodna, a lód zi
 
 Co kryje się za tym głębiej, w skali niewidocznych gołym okiem drobin? Każde ciało składa się z miliardów miliardów cząsteczek, które bez przerwy znajdują się w nieuporządkowanym, chaotycznym ruchu. Im wyższa jest temperatura ciała, tym szybciej i gwałtowniej poruszają się średnio jego cząsteczki. Szczegółowo zajmiemy się tym na następnej lekcji, ale już teraz ta jedna myśl pomoże zrozumieć wszystko, co dzieje się przy styku ciał.
 
+```scene
+model: fizyka/rownowaga-termiczna
+title: Dwa stykające się ciała
+caption: 'Dwa jednakowe klocki z tej samej substancji wymieniają ciepło tylko ze sobą (otoczenie pomijamy). Kółka to cząsteczki – im wyższa temperatura, tym mocniej drgają (drgania narysowano z przesadą). Czas jest umowny.'
+height: 470
+start: steps
+markers: false
+params: { tA: 60, tB: 20, czas: 0, przegroda: brak, zagadka: false, odtwarzaj: false }
+controls:
+  - { id: tA, label: Temperatura początkowa A, type: slider, min: 0, max: 100, step: 5, value: 60, unit: "°C" }
+  - { id: tB, label: Temperatura początkowa B, type: slider, min: 0, max: 100, step: 5, value: 20, unit: "°C" }
+  - { id: czas, label: Czas od zetknięcia, type: slider, min: 0, max: 120, step: 2, value: 0, unit: s }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+steps:
+  - title: Ciało cieplejsze i chłodniejsze
+    text: 'Dwa jednakowe klocki właśnie się zetknęły. A ma $60\ ^\circ\text{C}$, B – $20\ ^\circ\text{C}$. Kółka to cząsteczki: w cieplejszym klocku drgają mocniej.'
+    state: { tA: 60, tB: 20, czas: 0, zagadka: false, odtwarzaj: false }
+  - title: Ciepło płynie od A do B
+    text: 'Na styku szybciej drgające cząsteczki A uderzają w wolniejsze cząsteczki B i przekazują im część energii. Ciepło płynie od ciała o wyższej temperaturze do ciała o niższej temperaturze: po $10\ \text{s}$ A ma $53\ ^\circ\text{C}$, a B – $27\ ^\circ\text{C}$.'
+    state: { tA: 60, tB: 20, czas: 10, zagadka: false, odtwarzaj: false }
+  - title: Coraz wolniej
+    text: 'Im mniejsza różnica temperatur, tym cieńsza strzałka – ciepło płynie coraz wolniej. Na wykresie linie obu temperatur zbliżają się do siebie.'
+    state: { tA: 60, tB: 20, czas: 40, zagadka: false, odtwarzaj: false }
+  - title: Równowaga termiczna
+    text: 'Oba klocki mają $40\ ^\circ\text{C}$. To **równowaga termiczna**. Dwie cienkie strzałki oznaczają, że cząsteczki nadal wymieniają energię, ale tyle samo w każdą stronę – wypadkowy przepływ ciepła wynosi zero.'
+    state: { tA: 60, tB: 20, czas: 120, zagadka: false, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Teraz A ma $20\ ^\circ\text{C}$, a B – $80\ ^\circ\text{C}$. Przewidź, w którą stronę popłynie ciepło i jaką temperaturę osiągną klocki. Włącz odtwarzanie i sprawdź.'
+    state: { tA: 20, tB: 80, czas: 0, zagadka: true, odtwarzaj: false }
+parts:
+  - id: cialo-a
+    name: Klocek A
+    text: 'Kółka to cząsteczki. Im wyższa temperatura, tym mocniej drgają.'
+  - id: cialo-b
+    name: Klocek B
+    text: 'Taki sam klocek z tej samej substancji, na początku o innej temperaturze.'
+  - id: przeplyw
+    name: Przepływ ciepła
+    text: 'Kierunek przepływu ciepła – zawsze od ciała cieplejszego do chłodniejszego. Im większa różnica temperatur, tym grubsza strzałka.'
+  - id: wykres
+    name: Wykres temperatur
+    text: 'Linia ciągła – temperatura A, kropkowana – temperatura B. Zbliżają się do siebie najszybciej na początku.'
+```
+
 Co następuje, gdy postawisz kubek gorącej herbaty na kuchennym stole albo włożysz zimną metalową łyżeczkę do gorącego kakao?
 - Cząsteczki gorącego napoju mają średnio większą energię ruchu niż drgające atomy chłodnej łyżeczki.
 - W miejscu styku szybsze cząsteczki uderzają w wolniejsze i przekazują im część swojej energii. Mówimy wtedy, że między ciałami przepływa energia w postaci **ciepła** – zawsze samorzutnie **od ciała o wyższej temperaturze do ciała o niższej temperaturze** (samo z siebie, bez udziału maszyn takich jak lodówka).
@@ -170,6 +214,9 @@ parts:
   - id: znacznik
     name: Znacznik temperatury
     text: 'Pokazuje tę samą temperaturę na obu osiach: $T = t + 273{,}15$.'
+  - id: roznica
+    name: Różnica temperatur
+    text: 'Widoczna po włączeniu przełącznika. Ten sam odcinek na obu osiach: $\Delta t = 50\ ^\circ\text{C}$ i $\Delta T = 50\ \text{K}$.'
 ```
 
 ## Przeliczanie między skalami i różnica temperatur
