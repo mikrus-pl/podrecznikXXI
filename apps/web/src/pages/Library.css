@@ -110,6 +110,64 @@
   line-height: 1.04;
   text-wrap: balance;
 }
+.lib-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+.lib-pin-controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.lib-pin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 99px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.lib-pin-btn:hover {
+  border-color: color-mix(in srgb, var(--el) 55%, transparent);
+  background: color-mix(in srgb, var(--el) 10%, var(--surface));
+  color: var(--text);
+}
+.lib-pin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--el) 16%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--el) 38%, transparent);
+  color: var(--el);
+  font-size: 13.5px;
+  font-weight: 650;
+}
+.lib-pin-clear {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dim);
+  transition: color 0.15s, background 0.15s;
+}
+.lib-pin-clear:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
 .lib-lead {
   max-width: 66ch;
   font-size: clamp(15.5px, 1.25vw, 17.5px);
@@ -157,7 +215,14 @@
   flex-direction: column;
   gap: 10px;
 }
+.lib-resume-wrap {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
 .lib-resume {
+  flex: 1;
+  min-width: 0;
   display: grid;
   grid-template-columns: 38px minmax(0, 1fr) auto;
   align-items: center;
@@ -168,6 +233,23 @@
   background: var(--sheet-fill) padding-box, var(--sheet-rim) border-box;
   box-shadow: var(--sheet-shadow);
   transition: box-shadow 0.2s;
+}
+.lib-resume-clear {
+  flex: none;
+  width: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--dim);
+  font-size: 13px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.lib-resume-clear:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--text);
 }
 .lib-resume:hover,
 .lib-resume:focus-visible {
@@ -258,8 +340,9 @@
   border-color: color-mix(in srgb, var(--el) 58%, transparent);
   background: color-mix(in srgb, var(--el) 16%, var(--sheet));
 }
-.lib-mine-shelf-btn {
-  padding: 0 8px;
+.lib-mine-shelf-btn,
+.lib-mine-unpin-btn {
+  padding: 0 9px;
   height: 32px;
   font-size: 13px;
   font-weight: 600;
@@ -267,9 +350,13 @@
   border-radius: 99px;
   transition: color 0.15s, background 0.15s;
 }
-.lib-mine-shelf-btn:hover {
+.lib-mine-shelf-btn:hover,
+.lib-mine-unpin-btn:hover {
   color: var(--text);
   background: var(--surface-2);
+}
+.lib-mine-unpin-btn {
+  color: var(--dim);
 }
 
 /* ───── podświetlony przedmiot z wyszukiwarki ───── */

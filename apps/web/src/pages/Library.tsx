@@ -13,13 +13,16 @@ import {
   classHref,
   coverageOf,
   findClass,
+  pinClass,
   rememberCatalogMode,
   rememberClass,
   rememberedCatalogMode,
   rememberedClass,
   shelfOf,
   shortYear,
+  unpinClass,
   useClasses,
+  usePinnedClass,
   versionWord,
   type ClassInfo,
   type ClassRef,
@@ -28,18 +31,18 @@ import {
   type SchoolClasses,
   type ShelfBook,
 } from "../lib/library";
-import { useLastLesson, useProgress } from "../lib/progress";
+import { clearLastLesson, useLastLesson, useProgress } from "../lib/progress";
 import "./Library.css";
 
 /**
  * Katalog podręczników (/podreczniki) z dwoma równorzędnymi trybami:
  * 1. „Wszystkie podręczniki” – pełna siatka przedmioty × klasy (na telefonie karty przedmiotów z pigułkami klas),
- *    z 1-klikowym wejściem do dowolnego podręcznika oraz paskiem powrotu do ostatniej lekcji i ostatniej klasy.
- * 2. „Moja klasa” (/podreczniki/:school/:grade) – skupiona półka jednej klasy z bogatymi kartami przedmiotów
+ *    z 1-klikowym wejściem do dowolnego podręcznika.
+ * 2. „Widok klasy” (/podreczniki/:school/:grade) – skupiona półka wybranej klasy z bogatymi kartami przedmiotów
  *    i paskiem szybkiego przełączania klas widocznym zawsze u góry.
  *
- * Otwarcie lekcji lub klasy zapamiętuje klasę ucznia, ale NIE zamyka katalogu w jednej klasie;
- * preferencję „Moja klasa” zapisuje dopiero świadome kliknięcie przełącznika trybu.
+ * Użytkownik może (ale nie musi) świadomie przypiąć wybraną klasę na tym urządzeniu bez konta
+ * („Zapamiętaj jako moją klasę”) oraz w każdej chwili ją zmienić albo odłączyć.
  */
 
 const SUBJECT_ORDER = ["matematyka", "fizyka", "chemia", "biologia"];
@@ -505,9 +508,10 @@ export function LibraryPage() {
 
   const current: ClassRef | null =
     (params.school === "sp" || params.school === "lo") && params.grade ? { school: params.school, grade: Number(params.grade) } : null;
-  const mine = useMemo(() => rememberedClass(), [params.school, params.grade]);
+  const pinned = usePinnedClass();
+  const visited = useMemo(() => rememberedClass(), [params.school, params.grade]);
 
-  // zapisujemy klasę w historii (do paska „Wróć do nauki” i szybkich pigułek), ale NIE zmieniamy trybu katalogu
+  // zapisujemy ostatnio odwiedzoną klasę tylko jako wygodny punkt startu dla „Widoku klasy” – nigdy jako „moją klasę”
   useEffect(() => {
     if (current) rememberClass(current);
   }, [current?.school, current?.grade]);
@@ -519,16 +523,17 @@ export function LibraryPage() {
   const [basis, setBasis] = useState<CoverageBasis>(search.get("podstawa") === "nowa" ? "next" : "current");
   const [groupBucket, setGroupBucket] = useState<GroupBucket>("all");
 
-  // jeśli użytkownik wcześniej świadomie przełączył katalog na tryb „Moja klasa” i wchodzi na czyste /podreczniki,
-  // przenosimy go prosto na półkę jego klasy (ale ?widok=wszystkie lub ?przedmiot= zawsze otwiera pełny przegląd)
+  // automatyczne otwarcie klasy na czystym /podreczniki wyłącznie wtedy, gdy użytkownik JAWNIE przypiął klasę
+  // ORAZ świadomie wybrał „Widok klasy” jako preferowany tryb
   const preferredMode = rememberedCatalogMode();
-  const shouldAutoOpenClass = !current && !explicitAll && !focusedSubject && !urlStage && preferredMode === "klasa" && Boolean(mine);
+  const shouldAutoOpenClass = !current && !explicitAll && !focusedSubject && !urlStage && preferredMode === "klasa" && Boolean(pinned);
 
   const fallbackClass: ClassRef = useMemo(() => {
-    if (mine && findClass(schools, mine)) return mine;
+    if (pinned && findClass(schools, pinned)) return pinned;
+    if (visited && findClass(schools, visited)) return visited;
     const first = schools[0]?.classes[0];
     return first ? { school: first.school, grade: first.grade } : { school: "sp", grade: 4 };
-  }, [mine, schools]);
+  }, [pinned, visited, schools]);
 
   const switchToAll = () => {
     rememberCatalogMode("wszystkie");
@@ -559,11 +564,11 @@ export function LibraryPage() {
   const totalReadyBooks = (spView?.books ?? 0) + (loView?.books ?? 0);
   const totalReadyLessons = (spView?.lessons ?? 0) + (loView?.lessons ?? 0);
 
-  // pasek szybkiego wejścia w przedmioty zapamiętanej klasy (w trybie „Wszystkie podręczniki”)
-  const mineInfo = useMemo(() => findClass(schools, mine), [schools, mine]);
-  const mineShelf = useMemo(
-    () => (mine && mineInfo ? shelfOf(map, mine, mineInfo.versions[0]?.versionId) : { ready: [], upcoming: [] }),
-    [map, mine, mineInfo],
+  // pasek szybkiego wejścia w przedmioty TYLKO dla jawnie przypiętej przez użytkownika klasy
+  const pinnedInfo = useMemo(() => findClass(schools, pinned), [schools, pinned]);
+  const pinnedShelf = useMemo(
+    () => (pinned && pinnedInfo ? shelfOf(map, pinned, pinnedInfo.versions[0]?.versionId) : { ready: [], upcoming: [] }),
+    [map, pinned, pinnedInfo],
   );
 
   // grupy przedmiotowe aktywują się automatycznie, gdy w katalogu będzie ponad 6 przedmiotów
@@ -583,8 +588,8 @@ export function LibraryPage() {
   const title = current ? gradeLabel(current.school, current.grade) : "Podręczniki";
   useDocumentTitle(current ? `${title[0]!.toUpperCase()}${title.slice(1)} – podręczniki` : "Podręczniki");
 
-  if (shouldAutoOpenClass && mine) {
-    return <Navigate to={classHref(mine)} replace />;
+  if (shouldAutoOpenClass && pinned) {
+    return <Navigate to={classHref(pinned)} replace />;
   }
 
   const side = (
@@ -608,7 +613,7 @@ export function LibraryPage() {
         ? `Według tej podstawy ${title} będzie się uczyć od roku szkolnego ${shortYear(active.since)}.${active.draft ? " To na razie projekt – może się jeszcze zmienić." : ""}`
         : null;
 
-  const classLabelForToggle = current ? shortClassTag(current) : mine ? shortClassTag(mine) : null;
+  const isCurrentPinned = Boolean(current && pinned && sameClass(current, pinned));
 
   const topBar = (
     <div className="lib-topbar">
@@ -617,7 +622,7 @@ export function LibraryPage() {
           Wszystkie podręczniki
         </button>
         <button type="button" aria-pressed={Boolean(current)} onClick={() => switchToClass()}>
-          Moja klasa{classLabelForToggle ? ` (${classLabelForToggle})` : ""}
+          Widok klasy
         </button>
       </Segmented>
       <button type="button" className="lib-search-btn" onClick={openSearch} aria-label="Szukaj lekcji i tematów (Ctrl+K)">
@@ -644,33 +649,46 @@ export function LibraryPage() {
         <h1>Podręczniki</h1>
         <p className="lib-lead">
           {totalReadyBooks > 0
-            ? `Dziś gotowe: ${totalReadyBooks} ${plural(totalReadyBooks, "podręcznik", "podręczniki", "podręczników")} i ${totalReadyLessons} ${plural(totalReadyLessons, "lekcja", "lekcje", "lekcji")}. Kliknij liczbę lekcji, żeby otworzyć przedmiot, albo numer klasy, żeby przejść na jej półkę.`
+            ? `Dziś gotowe: ${totalReadyBooks} ${plural(totalReadyBooks, "podręcznik", "podręczniki", "podręczników")} i ${totalReadyLessons} ${plural(totalReadyLessons, "lekcja", "lekcje", "lekcji")}. Kliknij liczbę lekcji, żeby otworzyć przedmiot, albo numer klasy, żeby przejść do jej widoku.`
             : "Wybierz dowolny przedmiot i klasę, żeby otworzyć spis tematów."}
         </p>
       </header>
 
-      {(last || (mine && mineShelf.ready.length > 0)) && (
-        <section className="lib-personal" aria-label="Szybki powrót do nauki">
+      {(last || (pinned && pinnedShelf.ready.length > 0)) && (
+        <section className="lib-personal" aria-label="Skróty zapisane na tym urządzeniu">
           {last && (
-            <Link to={last.href} className="lib-resume">
-              <span className="lib-resume-icon" aria-hidden="true">
-                {ICON.play}
-              </span>
-              <span className="lib-resume-text">
-                <span>Wróć do nauki</span>
-                <strong>{last.title}</strong>
-                <small>{last.bookLabel}</small>
-              </span>
-              <span className="lib-resume-go" aria-hidden="true">
-                Otwórz →
-              </span>
-            </Link>
+            <div className="lib-resume-wrap">
+              <Link to={last.href} className="lib-resume">
+                <span className="lib-resume-icon" aria-hidden="true">
+                  {ICON.play}
+                </span>
+                <span className="lib-resume-text">
+                  <span>Ostatnio czytana</span>
+                  <strong>{last.title}</strong>
+                  <small>{last.bookLabel}</small>
+                </span>
+                <span className="lib-resume-go" aria-hidden="true">
+                  Otwórz →
+                </span>
+              </Link>
+              <button
+                type="button"
+                className="lib-resume-clear"
+                onClick={clearLastLesson}
+                aria-label="Wyczyść ostatnio czytaną lekcję"
+                title="Ukryj ten skrót"
+              >
+                ✕
+              </button>
+            </div>
           )}
-          {mine && mineShelf.ready.length > 0 && (
+          {pinned && pinnedShelf.ready.length > 0 && (
             <div className="lib-mine-strip">
-              <span className="lib-mine-label">Twoja klasa ({gradeLabel(mine.school, mine.grade)}):</span>
+              <span className="lib-mine-label">
+                ★ Moja klasa ({gradeLabel(pinned.school, pinned.grade)}):
+              </span>
               <div className="lib-mine-pills">
-                {mineShelf.ready.map((b) => {
+                {pinnedShelf.ready.map((b) => {
                   const sObj = subjects.get(b.subjectId);
                   return (
                     <Link
@@ -684,8 +702,11 @@ export function LibraryPage() {
                     </Link>
                   );
                 })}
-                <button type="button" className="lib-mine-shelf-btn" onClick={() => switchToClass(mine)}>
-                  Półka klasy →
+                <button type="button" className="lib-mine-shelf-btn" onClick={() => switchToClass(pinned)}>
+                  Zmień klasę
+                </button>
+                <button type="button" className="lib-mine-unpin-btn" onClick={unpinClass} title="Usuwa zapamiętaną klasę z tej przeglądarki">
+                  Odłącz
                 </button>
               </div>
             </div>
@@ -794,7 +815,37 @@ export function LibraryPage() {
 
       <header className="lib-hero is-compact">
         <p className="lib-over">{school?.name ?? (current.school === "sp" ? "Szkoła podstawowa" : "Liceum ogólnokształcące")}</p>
-        <h1>{`${title[0]!.toUpperCase()}${title.slice(1)}`}</h1>
+        <div className="lib-title-row">
+          <h1>{`${title[0]!.toUpperCase()}${title.slice(1)}`}</h1>
+          <div className="lib-pin-controls">
+            {isCurrentPinned ? (
+              <>
+                <span className="lib-pin-badge" title="Zapisano wyłącznie w tej przeglądarce, bez konta">
+                  ★ Moja klasa
+                </span>
+                <button type="button" className="lib-pin-clear" onClick={unpinClass}>
+                  Odłącz
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className="lib-pin-btn"
+                  onClick={() => pinClass(current)}
+                  title="Zapisuje skrót do tej klasy wyłącznie lokalnie w przeglądarce (bez konta). Możesz w każdej chwili odłączyć."
+                >
+                  {pinned ? `☆ Ustaw jako moją klasę (zamiast ${shortClassTag(pinned)})` : "☆ Zapamiętaj jako moją klasę"}
+                </button>
+                {pinned && (
+                  <button type="button" className="lib-pin-clear" onClick={unpinClass}>
+                    Odłącz ({shortClassTag(pinned)})
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+        </div>
         <p className="lib-lead">
           {active
             ? `${active.subjects} ${plural(active.subjects, "podręcznik", "podręczniki", "podręczników")}, ${active.lessons} ${plural(active.lessons, "temat", "tematy", "tematów")} – wybierz przedmiot.`

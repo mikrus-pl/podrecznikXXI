@@ -97,6 +97,16 @@ export function recordLastLesson(entry: Omit<LastLesson, "at">) {
   lastListeners.forEach((l) => l());
 }
 
+export function clearLastLesson() {
+  lastCache = null;
+  try {
+    localStorage.removeItem(LAST_KEY);
+  } catch {
+    /* tryb prywatny */
+  }
+  lastListeners.forEach((l) => l());
+}
+
 function subscribeLast(cb: () => void) {
   lastListeners.add(cb);
   const onStorage = (e: StorageEvent) => {
