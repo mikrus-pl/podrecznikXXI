@@ -162,8 +162,11 @@ export interface CoverageRow {
   lines: { level: Level | null; cells: ({ cell: MapCell; versionId: string } | null)[] }[];
 }
 
+export type CoverageBasis = "current" | "next";
+
 export interface CoverageView {
   school: SchoolId;
+  basis: CoverageBasis;
   year: string;
   /** klasy z lekcjami – każda z podstawą, z której pochodzą jej podręczniki */
   grades: { grade: number; versionId: string }[];
@@ -179,13 +182,24 @@ export interface CoverageView {
   byVersion: { versionId: string; grades: number[] }[];
   /** któraś klasa ma lekcje także do innej podstawy (np. nowej, która obejmie ją później) */
   hasOther: boolean;
+  /** najwcześniejszy rok wejścia nowej podstawy dla tej szkoły (np. "2027/2028"), jeśli jest */
+  nextSince: string | null;
+  /** czy nowa podstawa dla tej szkoły jest projektem */
+  nextDraft: boolean;
 }
 
-/** Mapa szkoły złożona z podręczników, z których klasy korzystają w bieżącym roku (każda klasa ze swoją podstawą). */
-export function coverageOf(map: MapResponse | undefined, schools: SchoolClasses[], school: SchoolId): CoverageView | null {
+/** Mapa szkoły złożona z podręczników bieżącej („current”) albo nowej („next”) podstawy programowej. */
+export function coverageOf(map: MapResponse | undefined, schools: SchoolClasses[], school: SchoolId, basis: CoverageBasis = "current"): CoverageView | null {
   const sc = schools.find((s) => s.school === school);
   if (!map || !sc) return null;
-  const grades = sc.classes.map((c) => ({ grade: c.grade, versionId: c.versions[0]!.versionId }));
+  const pickVersion = (c: ClassInfo) => {
+    if (basis === "next") return c.versions.find((v) => !v.inForce && v.since) ?? c.versions[0]!;
+    return c.versions[0]!;
+  };
+  const grades = sc.classes.map((c) => ({ grade: c.grade, versionId: pickVersion(c).versionId }));
+  const nextVersions = sc.classes.map((c) => c.versions.find((v) => !v.inForce && v.since)).filter((v): v is ClassVersion => Boolean(v));
+  const nextSince = nextVersions.map((v) => v.since!).sort()[0] ?? null;
+  const nextDraft = nextVersions.some((v) => v.draft);
   const subjects = new Map<string, { name: string; ready: boolean; cells: Map<number, { cell: MapCell; versionId: string }> }>();
   let books = 0;
   let lessons = 0;
@@ -228,6 +242,7 @@ export function coverageOf(map: MapResponse | undefined, schools: SchoolClasses[
   const versionIds = [...new Set(grades.map((g) => g.versionId))].sort().reverse();
   return {
     school,
+    basis,
     year: sc.year,
     grades,
     rows,
@@ -237,6 +252,8 @@ export function coverageOf(map: MapResponse | undefined, schools: SchoolClasses[
     scenes,
     byVersion: versionIds.map((versionId) => ({ versionId, grades: grades.filter((g) => g.versionId === versionId).map((g) => g.grade) })),
     hasOther: sc.classes.some((c) => c.versions.length > 1),
+    nextSince,
+    nextDraft,
   };
 }
 

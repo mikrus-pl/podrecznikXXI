@@ -2,8 +2,9 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
 import { plural, toRoman, type Level, type MapCell, type SchoolId, type Subject } from "@podrecznik/shared";
 import { subjectTint } from "../lib/color";
-import { coverageOf, shortYear, useClasses, type CoverageView } from "../lib/library";
+import { coverageOf, shortYear, useClasses, type CoverageBasis, type CoverageView } from "../lib/library";
 import { useLastLesson, useProgress } from "../lib/progress";
+import { Segmented } from "./Segmented";
 import "./CoverageMap.css";
 
 /**
@@ -33,6 +34,13 @@ function classes(school: SchoolId, grades: number[], verb: [string, string]): st
 /** Jedno zdanie pod przełącznikiem: z której podstawy są podręczniki na mapie. */
 function versionNote(view: CoverageView): string {
   const year = shortYear(view.year);
+  if (view.basis === "next") {
+    if (view.school === "lo") {
+      const since = view.nextSince ? `od roku szkolnego ${shortYear(view.nextSince)}` : "dla kolejnych roczników";
+      return `Podręczniki do nowej podstawy programowej (${since}${view.nextDraft ? ", na razie projekt – może się jeszcze zmienić" : ""}). Klasa 1 to wspólny rok bazowy, a rozszerzenie zaczyna się od klasy 2.`;
+    }
+    return "Podręczniki do nowej podstawy programowej (reforma 2026) – wchodzi rocznikami, zaczynając od klasy IV.";
+  }
   const [newer, ...older] = view.byVersion;
   if (!newer || older.length === 0) return `Mapa pokazuje podręczniki do podstawy programowej, która obowiązuje w roku szkolnym ${year}.`;
   const rest = older.flatMap((v) => v.grades).sort((a, b) => a - b);
@@ -47,6 +55,7 @@ export function CoverageMap({ subjects, highlight }: { subjects: Map<string, Sub
   const { countDone } = useProgress();
   const last = useLastLesson();
   const [school, setSchool] = useState<SchoolId>("sp");
+  const [basis, setBasis] = useState<CoverageBasis>("current");
 
   // zapamiętany wybór, a przy pierwszej wizycie – szkoła ostatnio otwartej lekcji
   useEffect(() => {
@@ -69,7 +78,10 @@ export function CoverageMap({ subjects, highlight }: { subjects: Map<string, Sub
     }
   };
 
-  const views = useMemo(() => ({ sp: coverageOf(map, classList, "sp"), lo: coverageOf(map, classList, "lo") }), [map, classList]);
+  const views = useMemo(
+    () => ({ sp: coverageOf(map, classList, "sp", basis), lo: coverageOf(map, classList, "lo", basis) }),
+    [map, classList, basis],
+  );
   const view = views[school];
   const rows = useMemo(() => [...(view?.rows ?? [])].sort((a, b) => order(a.subjectId) - order(b.subjectId)), [view]);
   const grades = view?.grades ?? [];
@@ -96,15 +108,29 @@ export function CoverageMap({ subjects, highlight }: { subjects: Map<string, Sub
 
       {view && (
         <>
+          {view.hasOther && (
+            <div className="cov-basis">
+              <span className="cov-basis-label mono" id="cov-basis-label">
+                Podstawa programowa
+              </span>
+              <Segmented role="group" aria-labelledby="cov-basis-label">
+                <button type="button" aria-pressed={basis === "current"} onClick={() => setBasis("current")}>
+                  Obecna <small>· {shortYear(view.year)}</small>
+                </button>
+                <button type="button" aria-pressed={basis === "next"} onClick={() => setBasis("next")}>
+                  {view.nextDraft ? "Nowa (projekt)" : "Nowa"}
+                  {view.nextSince && <small> · od {shortYear(view.nextSince)}</small>}
+                </button>
+              </Segmented>
+            </div>
+          )}
+
           <div className="cov-meta">
             <div className="cov-notes">
-              <p className="muted">{versionNote(view)}</p>
-              {view.hasOther && (
-                <p className="cov-bridge">
-                  Podręczniki do nowej podstawy dla kolejnych roczników są na półce klasy – przełącznik „Podstawa
-                  programowa”. <Link to="/wersje">Która podstawa obowiązuje którą klasę? →</Link>
-                </p>
-              )}
+              <p className="muted">
+                {versionNote(view)}{" "}
+                <Link to="/wersje">Która podstawa obowiązuje którą klasę? →</Link>
+              </p>
             </div>
             <ul className="cov-legend mono" aria-label="Legenda mapy">
               <li>

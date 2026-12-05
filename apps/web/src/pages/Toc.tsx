@@ -318,7 +318,8 @@ export function TocPage() {
                     </Link>
                   ) : (
                     <span key={l.level} className="is-off" title="W przygotowaniu">
-                      {LEVEL_SHORT[l.level]} · wkrótce
+                      <span>{LEVEL_SHORT[l.level]}</span>
+                      <small>wkrótce</small>
                     </span>
                   ),
                 )}

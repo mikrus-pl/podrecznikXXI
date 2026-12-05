@@ -1,0 +1,97 @@
+/**
+ * Główne kamienie milowe i większe pakiety zmian w projekcie Podręcznik XXI.
+ *
+ * Aby dopisać nową zmianę, dodaj jeden obiekt na POCZĄTKU tablicy `PROJECT_UPDATES`
+ * (najnowsze wpisy na górze). Domyślnie na stronie głównej widać 3 ostatnie wiersze,
+ * reszta rozwija się kliknięciem.
+ */
+
+export type UpdateKind = "milestone" | "content" | "platform";
+
+export interface ProjectUpdate {
+  id: string;
+  /** Data w formacie ISO (atrybut dateTime). */
+  date: string;
+  /** Krótka etykieta daty wyświetlana przy wpisie. */
+  dateLabel: string;
+  /** Rodzaj wpisu: milestone = kamień milowy, content = pakiet lekcji, platform = zmiana portalu. */
+  kind: UpdateKind;
+  /** Zwięzły tytuł zmiany. */
+  title: string;
+  /** Krótkie dopowiedzenie w jednej linii (bez długich akapitów). */
+  note: string;
+  /** Opcjonalny odnośnik wewnętrzny (np. "#podreczniki" lub "/podreczniki"). */
+  href?: string;
+  linkLabel?: string;
+}
+
+export const UPDATE_KIND_LABEL: Record<UpdateKind, string> = {
+  milestone: "Kamień milowy",
+  content: "Pakiet lekcji",
+  platform: "Portal",
+};
+
+export const PROJECT_UPDATES: ProjectUpdate[] = [
+  {
+    id: "2026-12-05-matematyka-rozszerzona-lo1",
+    date: "2026-12-05",
+    dateLabel: "5 gru 2026",
+    kind: "milestone",
+    title: "Matematyka rozszerzona w liceum (kl. 1–4) kompletna",
+    note: "12 lekcji klasy 1, kurs nierówności i zakładki przypomnień",
+    href: "/podreczniki/lo/1",
+    linkLabel: "Klasa 1 →",
+  },
+  {
+    id: "2026-12-04-sp-komplet",
+    date: "2026-12-04",
+    dateLabel: "4 gru 2026",
+    kind: "milestone",
+    title: "Obecna szkoła podstawowa (kl. IV–VIII) gotowa w 100%",
+    note: "3 ostatnie działy (biologia VI, fizyka VII, chemia VIII) i 30 nowych scen",
+    href: "#podreczniki",
+    linkLabel: "Mapa →",
+  },
+  {
+    id: "2026-12-01-obecna-podstawa-i-nowy-uklad",
+    date: "2026-12-01",
+    dateLabel: "1 gru 2026",
+    kind: "milestone",
+    title: "Podręczniki obecnej podstawy i nowy wygląd nauki",
+    note: "28 podręczników na ten rok, półka klas, motyw jasny i ciemny",
+    href: "/podreczniki",
+    linkLabel: "Półka →",
+  },
+  {
+    id: "2026-11-30-liceum-i-rozszerzenie",
+    date: "2026-11-30",
+    dateLabel: "30 lis 2026",
+    kind: "content",
+    title: "Liceum podstawowe (PP 2027) i matematyka rozszerzona",
+    note: "klasy II–IV, ponad 170 scen i rozwiązania krok po kroku",
+  },
+  {
+    id: "2026-11-29-sp-nowa-podstawa-komplet",
+    date: "2026-11-29",
+    dateLabel: "29 lis 2026",
+    kind: "content",
+    title: "Szkoła podstawowa nowej podstawy (kl. IV–VIII)",
+    note: "matematyka VI–VIII, biologia VII–VIII, fizyka VIII, chemia VII–VIII i I LO",
+  },
+  {
+    id: "2026-11-28-pierwsze-pelne-roczniki",
+    date: "2026-11-28",
+    dateLabel: "28 lis 2026",
+    kind: "content",
+    title: "Pierwsze pełne roczniki i słownik pojęć",
+    note: "matematyka kl. IV–V, fizyka kl. VII oraz bazowe przedmioty klasy I LO",
+  },
+  {
+    id: "2026-11-27-start-projektu",
+    date: "2026-11-27",
+    dateLabel: "27 lis 2026",
+    kind: "milestone",
+    title: "Start projektu Podręcznik XXI",
+    note: "portal, baza podstaw 2024–2027, silnik scen 3D/SVG i pierwsze rozdziały",
+  },
+];

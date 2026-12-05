@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import { gradeLabel, plural, toRoman, type Level, type SchoolId, type Subject } from "@podrecznik/shared";
 import { Disclosure } from "../components/Collapse";
-import { AppFrame } from "../components/shell/AppFrame";
+import { AppFrame, ICON } from "../components/shell/AppFrame";
 import { SubjectIcon } from "../components/subject-icons/SubjectIcon";
 import { useCatalog, useToc } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
@@ -157,8 +157,8 @@ function BookTile({ book, subject, cls, versionId, featured }: { book: ShelfBook
           const has = book.textbooks.some((t) => t.level === l);
           return (
             <button key={l} aria-pressed={level === l} disabled={!has} onClick={() => setLevel(l)} title={has ? undefined : "W przygotowaniu"}>
-              {LEVEL_SHORT[l]}
-              {!has && <small> · wkrótce</small>}
+              <span>{LEVEL_SHORT[l]}</span>
+              {!has && <small>wkrótce</small>}
             </button>
           );
         })}
@@ -250,24 +250,7 @@ export function LibraryPage() {
   const title = current ? gradeLabel(current.school, current.grade) : "Podręczniki";
   useDocumentTitle(current ? `${title[0]!.toUpperCase()}${title.slice(1)} – podręczniki` : "Podręczniki");
 
-  const resume = last && (
-    <Link to={last.href} className="side-resume" data-tip={`Wróć do lekcji: ${last.title}`}>
-      <span className="side-resume-icon" aria-hidden="true">
-        ↩
-      </span>
-      <span className="side-resume-text">
-        <span>Ostatnio</span>
-        <strong>{last.title}</strong>
-        <small>{last.bookLabel}</small>
-      </span>
-    </Link>
-  );
-  const side = (
-    <>
-      <ClassChips schools={schools} current={current} wanted={wanted} />
-      {resume}
-    </>
-  );
+  const side = <ClassChips schools={schools} current={current} wanted={wanted} />;
 
   const year = school ? shortYear(school.year) : "";
   const versionNote = !active
@@ -290,6 +273,21 @@ export function LibraryPage() {
         <h1>W której jesteś klasie?</h1>
         <p className="lib-lead">Wybierz klasę – zobaczysz swoje przedmioty. Wybór zapamiętamy na tym urządzeniu, bez konta.</p>
       </header>
+      {last && (
+        <Link to={last.href} className="lib-resume">
+          <span className="lib-resume-icon" aria-hidden="true">
+            {ICON.play}
+          </span>
+          <span className="lib-resume-text">
+            <span>Kontynuuj ostatnią lekcję</span>
+            <strong>{last.title}</strong>
+            <small>{last.bookLabel}</small>
+          </span>
+          <span className="lib-resume-go" aria-hidden="true">
+            Otwórz →
+          </span>
+        </Link>
+      )}
       {schools.map((s) => (
         <section key={s.school} className="lib-group">
           <h2 className="lib-group-title">{s.name}</h2>
@@ -306,7 +304,7 @@ export function LibraryPage() {
                       {c.subjects} {plural(c.subjects, "przedmiot", "przedmioty", "przedmiotów")} · {c.lessons} {plural(c.lessons, "temat", "tematy", "tematów")}
                     </span>
                   </span>
-                  {sameClass(mine, c) && <span className="lib-grade-mine">Twoja klasa</span>}
+                  {sameClass(mine, c) && <span className="lib-grade-mine">Ostatnio tutaj</span>}
                 </Link>
               </li>
             ))}
@@ -410,7 +408,12 @@ export function LibraryPage() {
   );
 
   return (
-    <AppFrame side={side} bar={{ where: current ? (school?.name ?? "podręczniki") : "Podręcznik XXI", now: current ? `${title[0]!.toUpperCase()}${title.slice(1)}` : "Wybierz klasę" }}>
+    <AppFrame
+      side={side}
+      library={current ? "/podreczniki" : "/"}
+      libraryLabel={current ? "Wszystkie klasy" : "Strona główna"}
+      bar={{ where: current ? (school?.name ?? "podręczniki") : "Podręcznik XXI", now: current ? `${title[0]!.toUpperCase()}${title.slice(1)}` : "Wybierz klasę" }}
+    >
       {body}
     </AppFrame>
   );

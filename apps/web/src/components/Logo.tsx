@@ -60,7 +60,7 @@ export function Logo() {
   }, []);
 
   return (
-    <Link to="/" className="logo" aria-label="Podręcznik XXI – strona główna">
+    <Link to="/" className="logo" aria-label="Podręcznik XXI – strona główna" data-tip="Strona główna">
       <span className={`logo-mark${intro ? " is-intro" : ""}`} aria-hidden="true">
         <svg viewBox="0 0 40 40" focusable="false">
           {SKY.map(([x, y, r], i) => (

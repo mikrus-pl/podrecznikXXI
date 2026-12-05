@@ -72,15 +72,34 @@
 }
 .cov-notes {
   display: grid;
-  gap: 4px;
-  max-width: 70ch;
+  gap: 10px;
+  max-width: 74ch;
+}
+.cov-basis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.cov-basis-label {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.cov-basis .segmented button {
+  height: 32px;
+  padding: 0 13px;
+  font-size: 13px;
+}
+.cov-basis .segmented small {
+  font-size: 11.5px;
+  font-weight: 500;
+  opacity: 0.78;
 }
 .cov-notes p {
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.55;
-}
-.cov-bridge {
-  color: var(--dim);
 }
 .cov-meta a,
 .cov-foot-links a {

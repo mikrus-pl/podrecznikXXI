@@ -64,6 +64,7 @@ export const ICON = {
   menu: svg(<path d="M4 7h16M4 12h16M4 17h10" />, 22),
   list: svg(<path d="M8.5 7h11M8.5 12h11M8.5 17h11M4.4 7h.1M4.4 12h.1M4.4 17h.1" />),
   close: svg(<path d="M6 6l12 12M18 6 6 18" />),
+  play: svg(<polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none" />, 16),
 };
 
 export function AppFrame({
@@ -71,6 +72,7 @@ export function AppFrame({
   color,
   bar,
   library,
+  libraryLabel,
   children,
 }: {
   /** Zawartość menu bocznego – między znakiem a narzędziami. */
@@ -79,8 +81,10 @@ export function AppFrame({
   color?: string;
   /** Pasek na telefonie: gdzie jestem (drobnym pismem) i co teraz czytam. */
   bar: { where: string; now: string };
-  /** Dokąd prowadzi „Wszystkie podręczniki” – półka klasy bieżącego podręcznika; domyślnie zapamiętana klasa ucznia. */
+  /** Dokąd prowadzi odsyłacz z ikoną książki – półka klasy bieżącego podręcznika albo wszystkie klasy. */
   library?: string;
+  /** Etykieta odsyłacza z ikoną książki (domyślnie „Wszystkie podręczniki”). */
+  libraryLabel?: string;
   children: ReactNode;
 }) {
   const [mode, setMode] = useState<SideMode>(initialMode);
@@ -159,9 +163,9 @@ export function AppFrame({
         </div>
         <div className="side-body">{side}</div>
         <div className="side-foot">
-          <Link to={library ?? classHref(rememberedClass())} className="side-tool" data-tip="Wszystkie podręczniki">
+          <Link to={library ?? classHref(rememberedClass())} className="side-tool" data-tip={libraryLabel ?? "Wszystkie podręczniki"}>
             {ICON.books}
-            <span>Wszystkie podręczniki</span>
+            <span>{libraryLabel ?? "Wszystkie podręczniki"}</span>
           </Link>
           <button className="side-tool" onClick={openSearch} data-tip="Szukaj (⌘K)">
             {ICON.search}

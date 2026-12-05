@@ -635,60 +635,6 @@ a.book-card:hover .book-go {
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--el) 20%, transparent);
 }
 
-/* „ostatnio otwierana lekcja” w menu */
-.side-resume {
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
-  align-items: center;
-  gap: 12px;
-  margin-top: auto;
-  padding: 12px;
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  transition: border-color 0.2s, background 0.2s;
-}
-.side-resume:hover {
-  border-color: color-mix(in srgb, var(--el) 42%, transparent);
-  background: var(--surface-2);
-}
-.side-resume-icon {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--el) 14%, transparent);
-  color: var(--el);
-  font-size: 17px;
-  font-weight: 700;
-}
-.side-resume-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.3;
-}
-.side-resume-text span {
-  font-size: 11.5px;
-  font-weight: 650;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
-.side-resume-text strong {
-  font-size: 14.5px;
-  font-weight: 620;
-  color: var(--text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.side-resume-text small {
-  font-size: 12.5px;
-  color: var(--muted);
-}
-
 /* ───── menu zwinięte do listwy (tylko na dużym ekranie) ───── */
 @media (min-width: 1021px) {
   .app[data-side="rail"] {
@@ -740,15 +686,6 @@ a.book-card:hover .book-go {
     min-width: 0;
     padding: 0;
     font-size: 13.5px;
-  }
-  .app[data-side="rail"] .side-resume {
-    display: block;
-    padding: 4px;
-    border: 0;
-    background: none;
-  }
-  .app[data-side="rail"] .side-resume-text {
-    display: none;
   }
   .app[data-side="rail"] .side-foot {
     justify-items: center;

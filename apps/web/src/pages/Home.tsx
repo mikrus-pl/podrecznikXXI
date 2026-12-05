@@ -6,6 +6,7 @@ import { CoverageMap } from "../components/CoverageMap";
 import { ElementTile } from "../components/ElementTile";
 import { HomeDemo } from "../components/HomeDemo";
 import { ManifestAuthor } from "../components/ManifestAuthor";
+import { ProjectUpdates } from "../components/ProjectUpdates";
 import { MANIFEST } from "../content/manifest";
 import { HomeHero } from "../hero/HomeHero";
 import { useCatalog } from "../lib/api";
@@ -68,7 +69,7 @@ export function HomePage() {
   return (
     <div className="home">
       {/* ───── 1. Otwarcie: żywa scena (dziecko, robot, książka i rysunki z lekcji) pod tytułem ───── */}
-      <HomeHero lessons={today?.lessons ?? 840} scenes={today?.scenes ?? 788} subjects={subjectById} />
+      <HomeHero lessons={today?.lessons ?? 852} scenes={today?.scenes ?? 800} subjects={subjectById} />
 
       {/* ───── 2. Powrót do ostatnio otwartej lekcji (wyłącznie lokalnie, tylko gdy istnieje) ───── */}
       {lastLesson && (
@@ -85,6 +86,9 @@ export function HomePage() {
           </div>
         </section>
       )}
+
+      {/* ───── 2b. Dziennik głównych zmian i kamieni milowych projektu ───── */}
+      <ProjectUpdates />
 
       {/* ───── 3. Próbka lekcji: teza → rysunek → wymaganie podstawy; obok – co dostaje uczeń ───── */}
       <section className="try-section" aria-labelledby="zobacz">
