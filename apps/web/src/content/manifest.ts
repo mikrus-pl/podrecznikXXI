@@ -45,6 +45,10 @@ export const MANIFEST = {
     name: "Michał S. Wasążnik",
     role: "autor projektu",
     photo: "/autor.jpg",
+    links: [
+      { id: "linkedin" as const, label: "LinkedIn", href: "https://www.linkedin.com/in/michalwasaznik/" },
+      { id: "facebook" as const, label: "Facebook", href: "https://www.facebook.com/profile.php?id=1658412788" },
+    ],
   },
   closingHeading: "Jedyna miara sukcesu",
   closingLead: "Jeśli ten projekt pomoże choć jednemu dziecku powiedzieć:",
