@@ -193,7 +193,7 @@ html[data-shell="app"][data-theme="light"] .tinted {
 /* ───── rama ───── */
 
 .app {
-  --side-w: 304px;
+  --side-w: clamp(264px, 21vw, 296px);
   --side-gap: 12px;
   min-height: 100vh;
 }
@@ -289,6 +289,14 @@ html[data-shell="app"][data-theme="light"] .tinted {
   background: var(--surface-2);
   color: var(--text);
 }
+.side-tool[aria-current="page"] {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 620;
+}
+.side-tool[aria-current="page"] svg {
+  color: var(--el);
+}
 .side-kbd {
   margin-left: auto;
   padding: 2px 6px;
@@ -346,13 +354,13 @@ html[data-shell="app"][data-theme="light"] .tinted {
   animation: pop-in 0.12s var(--ease-out);
 }
 
-/* ───── karta podręcznika ───── */
+/* ───── karta podręcznika (powrót do spisu tematów) ───── */
 
 .book-card {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
+  grid-template-columns: 42px minmax(0, 1fr);
   align-items: center;
-  gap: 4px 12px;
+  gap: 6px 12px;
   padding: 12px;
   border-radius: 18px;
   border: 1px solid color-mix(in srgb, var(--el) 18%, transparent);
@@ -360,12 +368,31 @@ html[data-shell="app"][data-theme="light"] .tinted {
   transition: border-color 0.2s, background 0.2s;
 }
 a.book-card:hover {
-  border-color: color-mix(in srgb, var(--el) 42%, transparent);
-  background: color-mix(in srgb, var(--el) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--el) 44%, transparent);
+  background: color-mix(in srgb, var(--el) 13%, var(--surface));
+}
+.book-back-row {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--el);
+  margin-bottom: 2px;
+}
+.book-back-arrow {
+  display: inline-block;
+  transition: transform 0.2s var(--ease-out);
+}
+a.book-card:hover .book-back-arrow {
+  transform: translateX(-3px);
 }
 .book-tile {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
 }
 .book-text {
   display: flex;
@@ -386,15 +413,168 @@ a.book-card:hover {
   font-size: 13px;
   color: var(--muted);
 }
-.book-go {
-  font-size: 20px;
-  line-height: 1;
-  color: var(--dim);
-  transition: transform 0.2s var(--ease-out), color 0.2s;
-}
-a.book-card:hover .book-go {
+
+/* ───── przycisk powrotu na górze menu bocznego ───── */
+
+.side-back {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 0 11px;
+  border-radius: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
   color: var(--text);
-  transform: translateX(2px);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s;
+}
+.side-back svg {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.2s var(--ease-out), color 0.15s;
+}
+.side-back:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+.side-back:hover svg {
+  color: var(--text);
+  transform: translateX(-2px);
+}
+
+/* ───── lista przedmiotów klasy w menu bocznym (widok Spisu tematów) ───── */
+
+.side-subjects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.side-subj-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.side-subj-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px 6px 8px;
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 14.5px;
+  font-weight: 550;
+  transition: background 0.15s, color 0.15s;
+}
+.side-subj-link:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.side-subj-item.is-active > .side-subj-link {
+  background: color-mix(in srgb, var(--el) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--el) 26%, transparent);
+  color: var(--text);
+  font-weight: 640;
+}
+.side-subj-icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+.side-subj-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.side-subj-count {
+  flex: none;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--dim);
+}
+.side-subj-chapters {
+  list-style: none;
+  margin: 2px 0 6px 18px;
+  padding: 0 0 0 12px;
+  border-left: 1.5px solid color-mix(in srgb, var(--el) 32%, var(--border));
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.side-subj-ch {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 9px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.32;
+  color: var(--muted);
+  transition: background 0.15s, color 0.15s;
+}
+.side-subj-ch:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.side-subj-ch-no {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--dim);
+  min-width: 1.4em;
+}
+.side-subj-ch.is-done .side-subj-ch-no {
+  color: var(--el);
+}
+
+/* ───── okruszki nad główną treścią (Spis tematów) ───── */
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 0 clamp(4px, 1.4vw, 16px);
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--dim);
+}
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  margin: -4px 0;
+  border-radius: 9px;
+  color: var(--muted);
+  transition: background 0.15s, color 0.15s;
+}
+.breadcrumbs a:first-child {
+  margin-left: -9px;
+}
+.breadcrumbs a:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.breadcrumbs-sep {
+  color: var(--dim);
+  opacity: 0.6;
+  user-select: none;
+}
+.breadcrumbs-cur {
+  color: var(--text);
+  font-weight: 620;
+  padding: 4px 2px;
 }
 .book-progress {
   grid-column: 1 / -1;
@@ -604,12 +784,18 @@ a.book-card:hover .book-go {
   color: var(--dim);
 }
 
-/* wybór klasy: rząd kafelków z numerami */
+/* wybór klasy: równy rząd kafelków z numerami (5 kolumn mieści klasy IV–VIII bez sierot w drugim wierszu) */
 .class-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   padding: 0 4px;
+}
+.side .class-chips {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  padding: 0 2px;
 }
 .class-chip {
   min-width: 46px;
@@ -625,6 +811,13 @@ a.book-card:hover .book-go {
   font-weight: 600;
   transition: background 0.15s, color 0.15s, box-shadow 0.15s;
 }
+.side .class-chip {
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  border-radius: 12px;
+  font-size: 14px;
+}
 .class-chip:hover {
   background: var(--surface-3);
   color: var(--text);
@@ -636,7 +829,7 @@ a.book-card:hover .book-go {
 }
 
 /* ───── menu zwinięte do listwy (tylko na dużym ekranie) ───── */
-@media (min-width: 1021px) {
+@media (min-width: 1024px) {
   .app[data-side="rail"] {
     --side-w: 72px;
   }
@@ -646,7 +839,7 @@ a.book-card:hover .book-go {
     gap: 6px;
     padding: 16px 0 4px;
   }
-  .app[data-side="rail"] .side :is(.logo-word, .side-tool span, .side-kbd, .theme-switch span, .book-text, .book-go, .book-progress, .path-label, .side-kicker, .side-title, .side-link span, .side-pager) {
+  .app[data-side="rail"] .side :is(.logo-word, .side-tool span, .side-kbd, .theme-switch span, .book-text, .book-back-row, .book-progress, .path-label, .side-kicker, .side-title, .side-link span, .side-pager, .side-back span, .side-subj-name, .side-subj-count, .side-subj-chapters) {
     display: none;
   }
   .app[data-side="rail"] .side-body {
@@ -656,6 +849,18 @@ a.book-card:hover .book-go {
   }
   .app[data-side="rail"] .side-section {
     align-items: center;
+  }
+  .app[data-side="rail"] .side-back {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .app[data-side="rail"] .side-subj-link {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
   }
   .app[data-side="rail"] .side .book-card {
     display: block;
@@ -678,6 +883,7 @@ a.book-card:hover .book-go {
     justify-content: center;
   }
   .app[data-side="rail"] .side .class-chips {
+    display: flex;
     flex-direction: column;
     padding: 0;
   }
@@ -707,7 +913,7 @@ a.book-card:hover .book-go {
 .app-bar {
   display: none;
 }
-@media (max-width: 1020px) {
+@media (max-width: 1023px) {
   .app {
     --side-w: 0px;
     --side-gap: 0px;
@@ -718,22 +924,25 @@ a.book-card:hover .book-go {
     z-index: 50;
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
     height: 56px;
     padding: 0 6px;
-    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
     border-bottom: 1px solid var(--border);
     backdrop-filter: blur(14px) saturate(1.2);
     -webkit-backdrop-filter: blur(14px) saturate(1.2);
   }
   .app-bar-btn {
     flex: none;
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     display: grid;
     place-items: center;
     border-radius: 12px;
     color: var(--muted);
+  }
+  .app-bar-back {
+    color: var(--text);
   }
   .app-bar-btn:active {
     background: var(--surface-2);

@@ -222,8 +222,8 @@ export function CoverageMap({ subjects, highlight }: { subjects: Map<string, Sub
               {planned > 0 && `Kolejne przedmioty (${planned}) dołączą później.`}
             </p>
             <div className="cov-foot-links">
-              <Link to="/mapa">Pełna mapa projektu →</Link>
-              <Link to="/nauka">Wybierz krok po kroku →</Link>
+              <Link to="/podreczniki">Wszystkie podręczniki i wyszukiwarka →</Link>
+              <Link to="/mapa">Stan prac projektu →</Link>
             </div>
           </div>
         </>

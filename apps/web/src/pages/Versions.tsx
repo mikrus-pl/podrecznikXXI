@@ -86,8 +86,15 @@ export function VersionsPage() {
                 <span className="muted">
                   w roku {calcYear}, {calcSchool === "sp" ? `klasa ${toRoman(calcGrade)} SP` : `klasa ${calcGrade} LO`}
                 </span>
-                <Link to={`/nauka?v=${calcVersion}&s=${calcSchool}&g=${calcGrade}`} className="timeline-link">
-                  Przejdź do przedmiotów →
+                <Link
+                  to={
+                    calcSchool === "sp" && calcGrade < 4
+                      ? `/nauka?v=${calcVersion}&s=${calcSchool}&g=${calcGrade}`
+                      : `/podreczniki/${calcSchool}/${calcGrade}?podstawa=${calcVersion}`
+                  }
+                  className="timeline-link"
+                >
+                  Otwórz podręczniki tej klasy →
                 </Link>
               </span>
             </>

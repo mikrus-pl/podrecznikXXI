@@ -216,6 +216,9 @@ describe("API", () => {
     expect(body.origin).toBe("curated");
     expect(body.requirements.covered).toBe(1);
     expect(body.requirements.index["II.1"]).toBe("opisuje feudalizm");
+    const [feudalizm, rycerze] = body.textbook.chapters[0]!.lessons;
+    expect(feudalizm?.hasScene).toBe(true);
+    expect(rycerze?.hasScene).toBe(false);
   });
 
   it("GET /api/toc — szkic generowany", async () => {
@@ -248,10 +251,20 @@ describe("API", () => {
     expect(body.contentRevision).toBeTruthy();
   });
 
-  it("GET /api/search — bez polskich znaków", async () => {
+  it("GET /api/search — bez polskich znaków, po rozdziałach i przedmiotach", async () => {
     const app = await appP;
-    const body = (await app.inject("/api/search?q=sredniowiecze")).json<SearchResponse>();
-    expect(body.hits.length).toBe(0);
+    const empty = (await app.inject("/api/search?q=nieistniejacafraza")).json<SearchResponse>();
+    expect(empty.hits.length).toBe(0);
+    // tytuł rozdziału („Średniowiecze”) również znajduje lekcje bez polskich znaków
+    const byChapter = (await app.inject("/api/search?q=sredniowiecze")).json<SearchResponse>();
+    expect(byChapter.hits.length).toBeGreaterThan(0);
+    expect(byChapter.hits[0]?.kind).toBe("lesson");
+    expect(byChapter.hits[0]?.hasContent).toBe(true);
+    expect(byChapter.hits[0]?.hasScene).toBe(true);
+    // przedmiot z gotowymi lekcjami prowadzi do katalogu podręczników
+    const bySubject = (await app.inject("/api/search?q=historia")).json<SearchResponse>();
+    expect(bySubject.hits[0]?.kind).toBe("subject");
+    expect(bySubject.hits[0]?.href).toBe("/podreczniki?przedmiot=historia");
     const b2 = (await app.inject("/api/search?q=powstania")).json<SearchResponse>();
     expect(b2.hits.some((h) => h.code === "IV.2")).toBe(true);
     const b3 = (await app.inject("/api/search?q=drabina")).json<SearchResponse>();

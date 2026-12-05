@@ -467,6 +467,14 @@ p {
     display: none;
   }
 }
+@media (max-width: 760px) {
+  .search-trigger {
+    padding: 0 11px;
+  }
+  .search-trigger .kbd {
+    display: none;
+  }
+}
 .nav-short {
   display: none;
 }
@@ -496,8 +504,9 @@ p {
   /* dolny pasek jak w aplikacjach: ikona i podpis, wskaźnik bieżącej sekcji przesuwa się u góry */
   .mobile-nav {
     --i: 0;
+    --n: 4;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
     position: fixed;
     left: 0;
     right: 0;
@@ -541,7 +550,7 @@ p {
     position: absolute;
     top: -1px;
     left: 6px;
-    width: calc((100% - 12px) / 5);
+    width: calc((100% - 12px) / var(--n));
     height: 2px;
     transform: translateX(calc(var(--i) * 100%));
     background: linear-gradient(var(--lime), var(--lime)) center / 30px 2px no-repeat;
@@ -881,8 +890,8 @@ select.input option {
 [data-thumb][data-ready]::before {
   transition: transform 0.3s var(--ease-out), width 0.3s var(--ease-out), height 0.3s var(--ease-out), opacity 0.2s;
 }
-/* tło wybranej opcji daje suwak, nie sam przycisk */
-[data-thumb] > :is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"]) {
+/* tło wybranej opcji daje suwak, ale dopiero gdy ma zmierzoną szerokość (ochrona przed niewidocznym tekstem) */
+[data-thumb="on"] > :is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"]) {
   background: transparent !important;
   box-shadow: none !important;
 }

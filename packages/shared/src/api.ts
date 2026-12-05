@@ -143,6 +143,10 @@ export interface SearchHit {
    * szkolnym, „nowa” obejmie ją w kolejnych latach; null, gdy nie da się tego ustalić
    */
   curriculum?: "obecna" | "nowa" | null;
+  /** lekcja: czy ma opracowaną treść */
+  hasContent?: boolean;
+  /** lekcja: czy ma interaktywną scenę */
+  hasScene?: boolean;
   href: string;
 }
 

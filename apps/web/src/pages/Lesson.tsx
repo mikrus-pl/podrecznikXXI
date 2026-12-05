@@ -9,7 +9,7 @@ import { AppFrame, BookCard, ICON } from "../components/shell/AppFrame";
 import { ApiError, useCatalog, useLesson, useToc } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
 import { LESSON_STATUS } from "../lib/labels";
-import { findClass, shelfHref, useClasses } from "../lib/library";
+import { findClass, rememberClass, useClasses } from "../lib/library";
 import { recordLastLesson, useProgress } from "../lib/progress";
 import "./Lesson.css";
 
@@ -122,7 +122,8 @@ export function LessonPage() {
   useEffect(() => {
     if (!data || !textbookId || !lessonId) return;
     recordLastLesson({ textbookId, lessonId, title: data.frontmatter.title, bookLabel, href: `/lekcja/${textbookId}/${lessonId}` });
-  }, [data, textbookId, lessonId, bookLabel]);
+    if (parts) rememberClass({ school: parts.school as SchoolId, grade: Number(parts.grade) });
+  }, [data, textbookId, lessonId, bookLabel, parts?.school, parts?.grade]);
 
   useEffect(() => {
     // Pasek postępu ustawiamy wprost w DOM, a stan Reacta zmieniamy tylko, gdy zmienia się bieżąca część lekcji —
@@ -183,14 +184,8 @@ export function LessonPage() {
       to={backHref}
     />
   );
-  const allTopics = (
-    <Link className="side-link" to={backHref} data-tip="Wszystkie tematy">
-      {ICON.list}
-      <span>Wszystkie tematy</span>
-    </Link>
-  );
   const frame = (side: ReactNode, bar: { where: string; now: string }, children: ReactNode) => (
-    <AppFrame color={color} side={side} bar={bar} library={parts && classRef ? shelfHref(classes, classRef, parts.versionId) : undefined}>
+    <AppFrame color={color} side={side} bar={bar} back={{ to: backHref, label: `Wróć do spisu tematów: ${subject?.name ?? "Podręcznik"}` }}>
       {children}
     </AppFrame>
   );
@@ -207,10 +202,7 @@ export function LessonPage() {
   }
   if (lesson.error || !data) {
     return frame(
-      <>
-        {book}
-        {allTopics}
-      </>,
+      book,
       { where: bookLabel, now: "Tej lekcji jeszcze nie ma" },
       <div className="lesson">
         <div className="empty" style={{ marginTop: 40 }}>
@@ -280,7 +272,6 @@ export function LessonPage() {
         <p className="side-title">{fm.title}</p>
         {n > 0 && <PartsPath parts={sections} active={active} />}
       </div>
-      {allTopics}
     </>
   );
 
@@ -360,17 +351,34 @@ export function LessonPage() {
     <div className="lesson" data-wiek={young ? "mlodsi" : "starsi"} data-view={paged ? "czesci" : "calosc"}>
       <div className="reading-progress" ref={progressRef} style={{ transform: "scaleX(0)" }} aria-hidden="true" />
 
+      <nav className="lesson-context" aria-label="Powrót do spisu tematów">
+        <Link to={backHref} className="lesson-back-link">
+          {ICON.back}
+          <span>
+            {subject?.name ?? "Podręcznik"}
+            {chapter ? ` · Rozdział ${chapterIndex + 1}: ${chapter.title}` : parts ? ` · ${gradeLabel(parts.school as SchoolId, Number(parts.grade))}` : ""}
+          </span>
+        </Link>
+        {first ? (
+          chapter && (
+            <span className="lesson-context-meta">
+              temat {lessonNo} z {chapter.lessons.length}
+            </span>
+          )
+        ) : (
+          <span className="lesson-context-right">
+            <span className="lesson-context-meta">
+              część {active + 1} z {n}
+            </span>
+            <button type="button" className="lesson-strip-all" onClick={() => switchView("calosc")}>
+              Pokaż całą lekcję
+            </button>
+          </span>
+        )}
+      </nav>
+
       {first ? (
         <header className="lesson-hero">
-          <p className="lesson-over">
-            <Link to={backHref}>{bookLabel}</Link>
-            {chapter && (
-              <>
-                <span aria-hidden="true"> · </span>
-                rozdział {chapterIndex + 1}, temat {lessonNo}
-              </>
-            )}
-          </p>
           <h1>{fm.title}</h1>
           <div className="lesson-tools">
             {fm.minutes && <span className="lesson-chip">ok. {fm.minutes} min</span>}
@@ -399,9 +407,6 @@ export function LessonPage() {
           <Link to={`#${sections[0]!.id}`} className="lesson-strip-title">
             {fm.title}
           </Link>
-          <button className="lesson-strip-all" onClick={() => switchView("calosc")}>
-            Pokaż całą lekcję
-          </button>
         </div>
       )}
 

@@ -271,9 +271,12 @@ export function levelsOf(map: MapResponse | undefined, p: { versionId: string; s
 
 export const LEVEL_SHORT: Record<Level, string> = { podstawowy: "Podstawa", rozszerzony: "Rozszerzenie" };
 
-/* ───── zapamiętana klasa ucznia (lokalnie, bez konta) ───── */
+/* ───── zapamiętana klasa ucznia i preferowany tryb katalogu (lokalnie, bez konta) ───── */
 
 const CLASS_KEY = "pxxi:klasa";
+const CATALOG_MODE_KEY = "pxxi:katalog-widok";
+
+export type CatalogMode = "wszystkie" | "klasa";
 
 export function rememberClass(ref: ClassRef) {
   try {
@@ -289,6 +292,26 @@ export function rememberedClass(): ClassRef | null {
     return m ? { school: m[1] as SchoolId, grade: Number(m[2]) } : null;
   } catch {
     return null;
+  }
+}
+
+/**
+ * Świadoma preferencja widoku strony /podreczniki: „wszystkie” (siatka) albo „klasa” (półka jednej klasy).
+ * Samo otwarcie lekcji lub klasy NIE zmienia tej preferencji – ustawia ją wyłącznie przełącznik trybu.
+ */
+export function rememberedCatalogMode(): CatalogMode {
+  try {
+    return localStorage.getItem(CATALOG_MODE_KEY) === "klasa" ? "klasa" : "wszystkie";
+  } catch {
+    return "wszystkie";
+  }
+}
+
+export function rememberCatalogMode(mode: CatalogMode) {
+  try {
+    localStorage.setItem(CATALOG_MODE_KEY, mode);
+  } catch {
+    /* tryb prywatny */
   }
 }
 

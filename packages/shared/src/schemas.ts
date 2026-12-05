@@ -231,6 +231,8 @@ export const TextbookLessonSchema = z.object({
   requirements: z.array(z.string()).default([]),
   /** true, jeżeli istnieje plik lekcji `lessons/<id>.md` */
   hasContent: z.boolean().default(false),
+  /** true, jeżeli lekcja zawiera interaktywną scenę (blok ```scene) */
+  hasScene: z.boolean().optional(),
 });
 export type TextbookLesson = z.infer<typeof TextbookLessonSchema>;
 

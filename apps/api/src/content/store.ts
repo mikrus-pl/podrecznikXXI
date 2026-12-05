@@ -45,10 +45,26 @@ interface TextbookEntry {
   dir: string;
   /** id lekcji, których treść zawiera blok ```scene (scena interaktywna) */
   sceneLessons: Set<string>;
+  /** słowa kluczowe z frontmatter lekcji (do wyszukiwarki) */
+  lessonKeywords: Map<string, string[]>;
 }
 
 /** Lekcja „ma scenę”, gdy jej treść zawiera blok widżetu ```scene. */
 const SCENE_BLOCK = /^```scene\b/m;
+
+/** Szybki odczyt samych słów kluczowych z nagłówka frontmatter bez parsowania całej treści lekcji. */
+function extractFrontmatterKeywords(raw: string): string[] {
+  if (!raw.startsWith("---")) return [];
+  const end = raw.indexOf("\n---", 3);
+  if (end === -1) return [];
+  try {
+    const parsed = matter(raw.slice(0, end + 4));
+    const kw = (parsed.data as Record<string, unknown>).keywords;
+    return Array.isArray(kw) ? kw.filter((x): x is string => typeof x === "string" && x.trim().length > 0) : [];
+  } catch {
+    return [];
+  }
+}
 
 export interface ResolvedSet {
   set: RequirementSet;
@@ -155,17 +171,25 @@ export class ContentStore {
         this.issues.push({ file: relative(this.root, file), message: `id "${manifest.id}" ≠ nazwa katalogu "${id}"` });
       }
       const sceneLessons = new Set<string>();
+      const lessonKeywords = new Map<string, string[]>();
       for (const ch of manifest.chapters) {
         for (const lesson of ch.lessons) {
           const lf = join(dir, "lessons", `${lesson.id}.md`);
           lesson.hasContent = existsSync(lf);
+          lesson.hasScene = false;
           if (!lesson.hasContent) continue;
           const text = readFileSync(lf);
           hash.update(text);
-          if (SCENE_BLOCK.test(text.toString("utf8"))) sceneLessons.add(lesson.id);
+          const str = text.toString("utf8");
+          if (SCENE_BLOCK.test(str)) {
+            sceneLessons.add(lesson.id);
+            lesson.hasScene = true;
+          }
+          const kw = extractFrontmatterKeywords(str);
+          if (kw.length > 0) lessonKeywords.set(lesson.id, kw);
         }
       }
-      this.textbooks.set(manifest.id, { manifest, dir, sceneLessons });
+      this.textbooks.set(manifest.id, { manifest, dir, sceneLessons, lessonKeywords });
     }
 
     this.revision = hash.digest("hex").slice(0, 10);

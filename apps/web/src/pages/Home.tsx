@@ -222,8 +222,7 @@ export function HomePage() {
               <h2 id="tabela-przedmiotow">Tabela przedmiotów</h2>
               <p className="muted aux-sub">
                 Pomocniczy przegląd przedmiotów z polskich podstaw programowych. Cztery przedmioty ścisłe z limonkowym
-                znacznikiem mają już kompletne podręczniki; pozostałe otwierają podgląd wymagań w konfiguratorze krok po
-                kroku.
+                znacznikiem mają już gotowe podręczniki; pozostałe pozwalają podejrzeć wymagania z podstawy programowej.
               </p>
             </div>
             <div className="aux-actions">
@@ -243,8 +242,8 @@ export function HomePage() {
                   Wszystkie ({subjects.length || 52})
                 </button>
               </Segmented>
-              <Link to="/nauka" className="btn btn-sm hero-btn-rect">
-                Konfigurator krok po kroku →
+              <Link to="/podreczniki" className="btn btn-sm hero-btn-rect">
+                Wszystkie podręczniki →
               </Link>
             </div>
           </div>
@@ -290,16 +289,16 @@ export function HomePage() {
           <div>
             <h2>Gotowe do nauki – bez zakładania konta.</h2>
             <p className="muted">
-              Twój postęp w lekcjach zapisuje się wyłącznie lokalnie w przeglądarce. Jeśli chcesz sprawdzić konkretny
-              rocznik reformy, zawsze masz pod ręką konfigurator krok po kroku.
+              Twój postęp w lekcjach zapisuje się wyłącznie lokalnie w przeglądarce. Jeśli chcesz sprawdzić, która
+              podstawa programowa obowiązuje dany rocznik, zajrzyj do harmonogramu podstaw.
             </p>
           </div>
           <div className="closing-actions">
-            <a href="#podreczniki" className="btn btn-primary hero-btn-rect">
-              Wybierz podręcznik ↑
-            </a>
-            <Link to="/nauka" className="btn hero-btn-rect">
-              Konfigurator krok po kroku
+            <Link to="/podreczniki" className="btn btn-primary hero-btn-rect">
+              Wszystkie podręczniki →
+            </Link>
+            <Link to="/wersje" className="btn hero-btn-rect">
+              Podstawy programowe
             </Link>
           </div>
         </div>

@@ -455,32 +455,76 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
       return laterYears.some((y) => at(y) === versionId) ? "nowa" : null;
     };
 
-    for (const s of store.subjects) {
-      if (matchText(s.name))
-        hits.push({ kind: "subject", title: s.name, snippet: s.tagline, subjectId: s.id, href: `/nauka?subject=${s.id}` });
+    const readySubjects = new Set<string>();
+    for (const t of store.textbooks.values()) {
+      if (t.manifest.chapters.some((c) => c.lessons.some((l) => l.hasContent))) {
+        readySubjects.add(t.manifest.subjectId);
+      }
     }
+
+    for (const s of store.subjects) {
+      if (matchText(s.name)) {
+        const hasReady = readySubjects.has(s.id);
+        hits.push({
+          kind: "subject",
+          title: s.name,
+          snippet: s.tagline,
+          subjectId: s.id,
+          hasContent: hasReady,
+          href: hasReady ? `/podreczniki?przedmiot=${s.id}` : `/nauka?subject=${s.id}`,
+        });
+      }
+    }
+
+    // Zbieramy pasujące lekcje i usuwamy duplikaty tej samej lekcji w obecnej oraz nowej podstawie programowej:
+    // obowiązująca w tym roku szkolnym zawsze wygrywa; lekcja wyłącznie z nowej podstawy nadal pojawia się na liście.
+    const lessonHits: SearchHit[] = [];
+    const seenLessons = new Map<string, number>();
     for (const t of store.textbooks.values()) {
       const m = t.manifest;
       const curriculum = curriculumOf(m.versionId, m.school, m.grade);
-      const book = `${m.title}, ${gradeLabel(m.school, m.grade)}${m.school === "lo" ? " liceum" : ""}${curriculum === "nowa" ? " (nowa podstawa)" : ""}`;
-      for (const c of m.chapters)
-        for (const l of c.lessons)
-          if (matchText(l.title) || (l.summary && matchText(l.summary)))
-            hits.push({
-              kind: "lesson",
-              title: l.title,
-              snippet: `${book} · ${l.summary ?? c.title}`,
-              versionId: m.versionId,
-              school: m.school,
-              subjectId: m.subjectId,
-              level: m.level,
-              grade: m.grade,
-              curriculum,
-              href: l.hasContent
-                ? `/lekcja/${m.id}/${l.id}`
-                : `/podrecznik/${m.versionId}/${m.school}/${m.grade}/${m.subjectId}${m.level ? `?level=${m.level}` : ""}#${l.id}`,
-            });
+      const book = `${m.title}, ${gradeLabel(m.school, m.grade)}${m.school === "lo" ? " liceum" : ""}${m.level === "rozszerzony" ? " (rozszerzenie)" : ""}${curriculum === "nowa" ? " · nowa podstawa" : ""}`;
+      for (const c of m.chapters) {
+        const chapterMatch = matchText(c.title);
+        for (const l of c.lessons) {
+          const keywords = t.lessonKeywords.get(l.id) ?? [];
+          const hit =
+            matchText(l.title) ||
+            (l.summary ? matchText(l.summary) : false) ||
+            chapterMatch ||
+            (keywords.length > 0 && matchText(keywords.join(" ")));
+          if (!hit) continue;
+          const item: SearchHit = {
+            kind: "lesson",
+            title: l.title,
+            snippet: `${book} · ${l.summary ?? c.title}`,
+            versionId: m.versionId,
+            school: m.school,
+            subjectId: m.subjectId,
+            level: m.level,
+            grade: m.grade,
+            curriculum,
+            hasContent: l.hasContent,
+            hasScene: t.sceneLessons.has(l.id),
+            href: l.hasContent
+              ? `/lekcja/${m.id}/${l.id}`
+              : `/podrecznik/${m.versionId}/${m.school}/${m.grade}/${m.subjectId}${m.level ? `?level=${m.level}` : ""}#${l.id}`,
+          };
+          const dedupKey = `${m.school}|${m.grade}|${m.subjectId}|${m.level ?? ""}|${l.id}`;
+          const prevIdx = seenLessons.get(dedupKey);
+          if (prevIdx === undefined) {
+            seenLessons.set(dedupKey, lessonHits.length);
+            lessonHits.push(item);
+          } else {
+            const prev = lessonHits[prevIdx]!;
+            const prevScore = (prev.curriculum === "obecna" ? 4 : 0) + (prev.hasContent ? 2 : 0);
+            const curScore = (item.curriculum === "obecna" ? 4 : 0) + (item.hasContent ? 2 : 0);
+            if (curScore > prevScore) lessonHits[prevIdx] = item;
+          }
+        }
+      }
     }
+    hits.push(...lessonHits);
     for (const set of store.sets.values()) {
       for (const r of flattenRequirements(set.sections)) {
         if (hits.length > 120) break;
@@ -504,8 +548,9 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
       }
     }
     const rank = { subject: 0, lesson: 1, requirement: 2 } as const;
+    const readyFirst = (h: SearchHit) => (h.kind === "requirement" ? 0 : h.hasContent ? 0 : 1);
     const late = (h: SearchHit) => (h.kind === "lesson" && h.curriculum !== "obecna" ? 1 : 0);
-    hits.sort((a, b) => rank[a.kind] - rank[b.kind] || late(a) - late(b));
+    hits.sort((a, b) => rank[a.kind] - rank[b.kind] || readyFirst(a) - readyFirst(b) || late(a) - late(b));
     return { q, hits: hits.slice(0, 80) };
   });
 }

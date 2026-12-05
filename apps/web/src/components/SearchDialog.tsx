@@ -77,7 +77,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="np. ułamki, fotosynteza, Mickiewicz, prawo Ohma…"
+            placeholder="Szukaj: ułamki, prawo Ohma…"
             aria-label="Szukaj"
             onKeyDown={(e) => {
               if (e.key === "Escape") onClose();
@@ -92,7 +92,10 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
               if (e.key === "Enter") go(hits[active]);
             }}
           />
-          <span className="kbd">Esc</span>
+          <span className="kbd search-esc">Esc</span>
+          <button type="button" className="search-close" onClick={onClose} aria-label="Zamknij wyszukiwarkę">
+            ✕
+          </button>
         </div>
         <div className="search-results" role="listbox">
           {q.trim().length < 2 && (
@@ -109,13 +112,17 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
               key={`${h.href}-${i}`}
               role="option"
               aria-selected={i === active}
-              className={`search-hit${i === active ? " active" : ""}`}
+              className={`search-hit${i === active ? " active" : ""}${h.kind === "lesson" && h.hasContent === false ? " is-upcoming" : ""}`}
               onMouseEnter={() => setActive(i)}
               onClick={() => go(h)}
             >
               <span className={`pill ${h.kind === "lesson" ? "lime" : h.kind === "subject" ? "pink" : "cyan"}`}>{KIND_LABEL[h.kind]}</span>
               <span className="search-hit-body">
-                <span className="search-hit-title">{h.title}</span>
+                <span className="search-hit-title">
+                  {h.title}
+                  {h.hasScene && <span className="search-hit-tag">Symulacja</span>}
+                  {h.kind === "lesson" && h.hasContent === false && <span className="search-hit-tag is-plan">W przygotowaniu</span>}
+                </span>
                 <span className="search-hit-snippet">{h.snippet}</span>
               </span>
               {/* lekcja mówi o klasie i podstawie w opisie; kolumna z wersją zostaje dla wymagań podstawy */}

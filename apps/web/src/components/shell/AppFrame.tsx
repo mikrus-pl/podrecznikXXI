@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
-import { classHref, rememberedClass } from "../../lib/library";
 import { useTheme } from "../../lib/theme";
 import { Logo } from "../Logo";
 import { Segmented } from "../Segmented";
@@ -9,9 +8,10 @@ import { useShell } from "./ShellContext";
 import "./shell.css";
 
 /**
- * Rama widoków nauki: pływające menu boczne (pełne albo zwinięte do wąskiej listwy), a obok treść.
- * Na telefonie i tablecie menu chowa się do szuflady, a u góry zostaje wąski pasek „gdzie jestem”.
- * Zawartość menu (podręcznik, części lekcji, rozdziały) podaje strona – rama dokłada znak, narzędzia i motyw.
+ * Rama widoków nauki: pływające menu boczne (pełne albo zwinięte ręcznie do wąskiej listwy), a obok treść.
+ * Na telefonie i tablecie (poniżej 1024 px) menu chowa się do szuflady, a u góry zostaje pasek nawigacji:
+ * powrót o poziom wyżej, kontekst miejsca, szybkie szukanie i przycisk menu.
+ * Stopka menu bocznego jest stała na każdym ekranie nauki: Wszystkie podręczniki, Szukaj, Motyw.
  */
 
 const SIDE_KEY = "pxxi:side";
@@ -24,8 +24,8 @@ function initialMode(): SideMode {
   } catch {
     /* brak dostępu do pamięci – bierzemy domyślne */
   }
-  // na węższym ekranie (np. okno na pół laptopa) treść potrzebuje miejsca bardziej niż menu
-  return window.matchMedia("(min-width: 1240px)").matches ? "full" : "rail";
+  // pełne menu już od 1024 px (typowy laptop i okno obok siebie); zwinięcie do listwy pozostaje wyborem użytkownika
+  return "full";
 }
 
 const svg = (children: ReactNode, size = 20) => (
@@ -35,6 +35,7 @@ const svg = (children: ReactNode, size = 20) => (
 );
 
 export const ICON = {
+  back: svg(<path d="M19 12H5M11 6l-6 6 6 6" />, 19),
   books: svg(
     <>
       <path d="M3 6.4c3-1.2 6-1.1 9 .6 3-1.7 6-1.8 9-.6v11.2c-3-1.2-6-1.1-9 .6-3-1.7-6-1.8-9-.6z" />
@@ -65,26 +66,27 @@ export const ICON = {
   list: svg(<path d="M8.5 7h11M8.5 12h11M8.5 17h11M4.4 7h.1M4.4 12h.1M4.4 17h.1" />),
   close: svg(<path d="M6 6l12 12M18 6 6 18" />),
   play: svg(<polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none" />, 16),
+  spark: svg(<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" />, 14),
 };
 
 export function AppFrame({
   side,
   color,
   bar,
-  library,
-  libraryLabel,
+  back,
+  inCatalog,
   children,
 }: {
-  /** Zawartość menu bocznego – między znakiem a narzędziami. */
+  /** Zawartość menu bocznego – między znakiem a stałą stopką narzędzi. */
   side: ReactNode;
   /** Kolor przedmiotu z katalogu; akcent `--el` wylicza z niego arkusz stylów, osobno dla każdego motywu. */
   color?: string;
-  /** Pasek na telefonie: gdzie jestem (drobnym pismem) i co teraz czytam. */
+  /** Pasek na telefonie i tablecie: gdzie jestem (drobnym pismem) i bieżący tytuł. */
   bar: { where: string; now: string };
-  /** Dokąd prowadzi odsyłacz z ikoną książki – półka klasy bieżącego podręcznika albo wszystkie klasy. */
-  library?: string;
-  /** Etykieta odsyłacza z ikoną książki (domyślnie „Wszystkie podręczniki”). */
-  libraryLabel?: string;
+  /** Powrót o jeden poziom wyżej na pasku mobilnym (Lekcja → Spis tematów → Półka klasy → Wszystkie podręczniki). */
+  back?: { to: string; label: string };
+  /** Aktywne podświetlenie pozycji „Wszystkie podręczniki” w stopce menu. */
+  inCatalog?: boolean;
   children: ReactNode;
 }) {
   const [mode, setMode] = useState<SideMode>(initialMode);
@@ -103,7 +105,7 @@ export function AppFrame({
     };
   }, [color]);
 
-  useEffect(() => setDrawer(false), [location.pathname, location.hash]);
+  useEffect(() => setDrawer(false), [location.pathname, location.hash, location.search]);
   useEffect(() => {
     if (!drawer) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setDrawer(false);
@@ -134,24 +136,32 @@ export function AppFrame({
     setTip({ text: el.dataset.tip ?? "", top: r.top + r.height / 2, left: sideBox.right + 10 });
   };
 
-  const other = theme === "light" ? "dark" : "light";
   return (
     <div className="app" data-side={mode} data-drawer={drawer ? "open" : undefined}>
       <header className="app-bar">
-        <button className="app-bar-btn" onClick={() => setDrawer(true)} aria-expanded={drawer} aria-haspopup="dialog" aria-label="Otwórz menu">
-          {ICON.menu}
-        </button>
+        {back ? (
+          <Link to={back.to} className="app-bar-btn app-bar-back" aria-label={back.label} title={back.label}>
+            {ICON.back}
+          </Link>
+        ) : (
+          <Link to="/" className="app-bar-btn" aria-label="Podręcznik XXI – strona główna" title="Strona główna">
+            {ICON.books}
+          </Link>
+        )}
         <span className="app-bar-text">
           <span className="app-bar-where">{bar.where}</span>
           <span className="app-bar-now">{bar.now}</span>
         </span>
-        <button className="app-bar-btn" onClick={() => setTheme(other)} aria-label={other === "light" ? "Włącz jasny motyw" : "Włącz ciemny motyw"}>
-          {theme === "light" ? ICON.moon : ICON.sun}
+        <button className="app-bar-btn" onClick={openSearch} aria-label="Szukaj lekcji i tematów">
+          {ICON.search}
+        </button>
+        <button className="app-bar-btn" onClick={() => setDrawer(true)} aria-expanded={drawer} aria-haspopup="dialog" aria-label="Otwórz menu">
+          {ICON.menu}
         </button>
       </header>
 
       {drawer && <div className="side-scrim" onClick={() => setDrawer(false)} />}
-      <aside className="side" aria-label="Menu podręcznika" onMouseOver={onOver} onMouseLeave={() => setTip(null)}>
+      <aside className="side" aria-label="Menu nawigacyjne" onMouseOver={onOver} onMouseLeave={() => setTip(null)}>
         <div className="side-head">
           <Logo />
           <button className="side-icon side-toggle" onClick={toggleMode} aria-label={mode === "full" ? "Zwiń menu" : "Rozwiń menu"} data-tip="Rozwiń menu">
@@ -163,9 +173,9 @@ export function AppFrame({
         </div>
         <div className="side-body">{side}</div>
         <div className="side-foot">
-          <Link to={library ?? classHref(rememberedClass())} className="side-tool" data-tip={libraryLabel ?? "Wszystkie podręczniki"}>
+          <Link to="/podreczniki?widok=wszystkie" className="side-tool" aria-current={inCatalog ? "page" : undefined} data-tip="Wszystkie podręczniki">
             {ICON.books}
-            <span>{libraryLabel ?? "Wszystkie podręczniki"}</span>
+            <span>Wszystkie podręczniki</span>
           </Link>
           <button className="side-tool" onClick={openSearch} data-tip="Szukaj (⌘K)">
             {ICON.search}
@@ -195,7 +205,7 @@ export function AppFrame({
   );
 }
 
-/** Karta podręcznika na górze menu: przedmiot, klasa i postęp; prowadzi do spisu tematów. */
+/** Karta podręcznika na górze menu lekcji: jednoznaczny powrót do spisu tematów z postępem. */
 export function BookCard({
   subjectId,
   name,
@@ -216,16 +226,19 @@ export function BookCard({
 }) {
   const body = (
     <>
-      <SubjectIcon subjectId={subjectId} size={44} still className="book-tile" />
+      {!current && (
+        <span className="book-back-row">
+          <span className="book-back-arrow" aria-hidden="true">
+            ←
+          </span>
+          <span>Spis tematów</span>
+        </span>
+      )}
+      <SubjectIcon subjectId={subjectId} size={42} still className="book-tile" />
       <span className="book-text">
         <strong>{name}</strong>
         <span>{sub}</span>
       </span>
-      {!current && (
-        <span className="book-go" aria-hidden="true">
-          ›
-        </span>
-      )}
       {total > 0 && (
         <span className="book-progress">
           <span className="book-bar" aria-hidden="true">
@@ -238,13 +251,13 @@ export function BookCard({
       )}
     </>
   );
-  const tip = `${name} · ${sub}${current ? "" : " – spis tematów"}`;
+  const tip = current ? `${name} · ${sub}` : `← ${name} · spis tematów`;
   return current ? (
     <div className="book-card" data-tip={tip}>
       {body}
     </div>
   ) : (
-    <Link className="book-card" to={to} data-tip={tip} aria-label={`${name}, ${sub} – spis tematów`}>
+    <Link className="book-card is-back" to={to} data-tip={tip} aria-label={`Wróć do spisu tematów: ${name}, ${sub}`}>
       {body}
     </Link>
   );

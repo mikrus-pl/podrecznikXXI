@@ -50,11 +50,10 @@ const ICONS = {
 };
 
 const NAV = [
-  // podręczniki i mapa są główną drogą do nauki; konfigurator zostaje dostępny jako narzędzie pomocnicze
-  { to: "/podreczniki", label: "Podręczniki", short: "Książki", icon: ICONS.books, also: ["/podrecznik/", "/lekcja/", "/mapa"] },
+  // trzy czyste pozycje – żadna nie musi zmieniać nazwy ani skracać się do „Książek”
+  { to: "/podreczniki", label: "Podręczniki", short: "Podręczniki", icon: ICONS.books, also: ["/podrecznik/", "/lekcja/", "/mapa", "/nauka"] },
   { to: "/o-projekcie", label: "Manifest", short: "Manifest", icon: ICONS.manifest, also: [] as string[] },
   { to: "/wersje", label: "Podstawy programowe", short: "Podstawy", icon: ICONS.curricula, also: ["/podstawa/"] },
-  { to: "/nauka", label: "Konfigurator", short: "Wybór", icon: ICONS.picker, also: [] as string[] },
 ];
 
 export function Layout() {
@@ -176,7 +175,7 @@ export function Layout() {
           </button>
         </div>
       </header>
-      <nav className="mobile-nav" aria-label="Nawigacja mobilna" style={{ "--i": mobileActive } as CSSProperties} data-active={mobileActive >= 0}>
+      <nav className="mobile-nav" aria-label="Nawigacja mobilna" style={{ "--i": mobileActive, "--n": mobileItems.length } as CSSProperties} data-active={mobileActive >= 0}>
         <span className="mobile-nav-ink" aria-hidden="true" />
         {mobileItems.map((n, i) => (
           <NavLink key={n.to} to={n.to} end={n.end} className={() => (i === mobileActive ? "active" : undefined)}>
@@ -197,10 +196,10 @@ export function Layout() {
             <p>Darmowy, interaktywny podręcznik po polsku · bez logowania · SP kl. I–VIII · LO kl. 1–4</p>
           </div>
           <div className="row wrap footer-links" style={{ gap: 20 }}>
-            <NavLink to="/mapa">Podręczniki i mapa</NavLink>
+            <NavLink to="/podreczniki">Podręczniki</NavLink>
             <NavLink to="/o-projekcie">Manifest</NavLink>
             <NavLink to="/wersje">Podstawy programowe</NavLink>
-            <NavLink to="/nauka">Konfigurator krok po kroku</NavLink>
+            <NavLink to="/mapa">Stan prac projektu</NavLink>
           </div>
         </div>
       </footer>

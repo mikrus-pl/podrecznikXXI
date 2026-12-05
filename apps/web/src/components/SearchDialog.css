@@ -66,6 +66,9 @@
 .search-hit.active {
   background: var(--surface-2);
 }
+.search-hit.is-upcoming {
+  opacity: 0.7;
+}
 .search-hit-body {
   flex: 1;
   min-width: 0;
@@ -74,8 +77,26 @@
   gap: 2px;
 }
 .search-hit-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
   font-weight: 600;
   font-size: 14.5px;
+}
+.search-hit-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--el, var(--lime)) 14%, transparent);
+  color: var(--el, var(--lime));
+  font-size: 11px;
+  font-weight: 620;
+}
+.search-hit-tag.is-plan {
+  background: var(--surface-2);
+  color: var(--dim);
 }
 .search-hit-snippet {
   color: var(--muted);
@@ -88,6 +109,16 @@
   flex: none;
   font-size: 11px;
 }
+.search-close {
+  display: none;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 14px;
+}
 /* telefon: wyniki bez kolumny z wersją podstawy – tytuł potrzebuje miejsca */
 @media (max-width: 560px) {
   .search-overlay {
@@ -95,6 +126,19 @@
   }
   .search-panel {
     max-height: calc(100vh - 24px);
+  }
+  .search-input-row {
+    padding: 12px 14px;
+  }
+  .search-input-row input {
+    font-size: 16px;
+  }
+  .search-esc {
+    display: none;
+  }
+  .search-close {
+    display: grid;
+    place-items: center;
   }
   .search-hit {
     gap: 10px;
