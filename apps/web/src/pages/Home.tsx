@@ -54,6 +54,8 @@ export function HomePage() {
   const subjectById = useMemo(() => new Map<string, Subject>(subjects.map((s) => [s.id, s])), [subjects]);
   const readySubjectIds = useMemo(() => new Set((data?.textbooks ?? []).map((tb) => tb.subjectId)), [data?.textbooks]);
 
+  const inPlanCount = useMemo(() => subjects.filter((s) => !s.outOfScope).length, [subjects]);
+
   // pełny układ: przedmioty poza planem portalu idą na koniec, wyszarzone i nieklikalne
   const tableSubjects = useMemo(
     () => (showAllSubjects ? [...subjects].sort((a, b) => Number(Boolean(a.outOfScope)) - Number(Boolean(b.outOfScope))) : subjects.filter((s) => !s.outOfScope)),
@@ -221,8 +223,8 @@ export function HomePage() {
             <div>
               <h2 id="tabela-przedmiotow">Tabela przedmiotów</h2>
               <p className="muted aux-sub">
-                Pomocniczy przegląd przedmiotów z polskich podstaw programowych. Cztery przedmioty ścisłe z limonkowym
-                znacznikiem mają już gotowe podręczniki; pozostałe pozwalają podejrzeć wymagania z podstawy programowej.
+                Przegląd przedmiotów z polskich podstaw programowych. Wyróżnione przedmioty ze znacznikiem „gotowe” mają
+                już opracowane podręczniki; przygaszone są jeszcze w planach (po kliknięciu zobaczysz wymagania z podstawy).
               </p>
             </div>
             <div className="aux-actions">
@@ -232,7 +234,7 @@ export function HomePage() {
                   aria-pressed={!showAllSubjects}
                   onClick={() => setShowAllSubjects(false)}
                 >
-                  W planie projektu
+                  W planie projektu{inPlanCount > 0 ? ` (${inPlanCount})` : ""}
                 </button>
                 <button
                   type="button"
@@ -265,7 +267,7 @@ export function HomePage() {
                   </button>
                 );
               }
-              // przedmiot poza planem portalu: widoczny w pełnym układzie, ale wyłączony
+              // przedmiot poza planem portalu: widoczny wyłącznie w widoku „Wszystkie”, wyłączony
               if (s.outOfScope) {
                 return (
                   <div key={s.id} className="periodic-link is-out" title={`${s.name} – poza planem portalu`} aria-disabled="true">
@@ -274,7 +276,12 @@ export function HomePage() {
                 );
               }
               return (
-                <Link key={s.id} to={`/nauka?subject=${s.id}`} className="periodic-link" title={`${s.name} – ${s.tagline} (otwórz w konfiguratorze)`}>
+                <Link
+                  key={s.id}
+                  to={`/nauka?subject=${s.id}`}
+                  className="periodic-link periodic-planned"
+                  title={`${s.name} – w planie projektu (kliknij, aby zobaczyć wymagania podstawy)`}
+                >
                   <ElementTile subject={s} number={i + 1} size="sm" as="div" />
                 </Link>
               );

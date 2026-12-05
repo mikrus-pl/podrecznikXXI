@@ -409,12 +409,49 @@
 }
 
 .periodic-ready .element {
-  border-color: color-mix(in srgb, var(--lime) 38%, var(--border));
-  background: #10131d;
+  border-color: color-mix(in srgb, var(--lime) 44%, var(--border));
+  background:
+    radial-gradient(100% 80% at 0% 0%, color-mix(in srgb, var(--el) 13%, transparent), transparent 65%) padding-box,
+    var(--panel-fill) padding-box,
+    linear-gradient(150deg, color-mix(in srgb, var(--lime) 50%, transparent), color-mix(in srgb, var(--el) 26%, var(--border))) border-box;
+}
+
+/* przedmioty w planie, ale jeszcze bez opracowanych lekcji: wyraźnie przygaszone, żeby nie wyglądały jak gotowe */
+.periodic-planned .element {
+  opacity: 0.54;
+  border: 1px dashed var(--border);
+  background: rgba(14, 15, 24, 0.55);
+  box-shadow: none;
+  transition: opacity 0.22s var(--ease-out), border-color 0.22s, background 0.22s, transform 0.25s var(--ease-spring);
+}
+.periodic-planned .el-symbol {
+  color: color-mix(in oklab, var(--el) 28%, var(--muted));
+  transition: color 0.22s var(--ease-out);
+}
+.periodic-planned .el-name {
+  color: var(--muted);
+  transition: color 0.22s var(--ease-out);
+}
+.periodic-planned:hover .element {
+  opacity: 0.9;
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--el) 48%, var(--border-strong));
+  background: var(--panel-bg);
+}
+.periodic-planned:hover .el-symbol {
+  color: color-mix(in oklab, var(--el) 60%, #cfcde0);
+}
+.periodic-planned:hover .el-name {
+  color: var(--text);
 }
 
 .periodic-link.is-out {
   cursor: not-allowed;
+}
+.periodic-link.is-out .element {
+  opacity: 0.26;
+  filter: grayscale(0.95);
+  box-shadow: none;
 }
 .periodic-link.is-out:hover {
   transform: none;
