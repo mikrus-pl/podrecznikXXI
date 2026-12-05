@@ -1,6 +1,6 @@
 import { Segmented } from "../components/Segmented";
-import { useMemo, useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useLocation } from "react-router";
 import type { Subject } from "@podrecznik/shared";
 import { CoverageMap } from "../components/CoverageMap";
 import { ElementTile } from "../components/ElementTile";
@@ -47,8 +47,17 @@ export function HomePage() {
     return views.length > 0 ? { lessons: views.reduce((n, v) => n + v.lessons, 0), scenes: views.reduce((n, v) => n + v.scenes, 0) } : null;
   }, [map, classList]);
 
-  const [markedSubject, setMarkedSubject] = useState<string | null>(null);
+  const location = useLocation();
   const [showAllSubjects, setShowAllSubjects] = useState(false);
+
+  useEffect(() => {
+    if (!location.hash) return;
+    const id = location.hash.slice(1);
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [location.hash]);
 
   const subjects = data?.subjects ?? [];
   const subjectById = useMemo(() => new Map<string, Subject>(subjects.map((s) => [s.id, s])), [subjects]);
@@ -61,12 +70,6 @@ export function HomePage() {
     () => (showAllSubjects ? [...subjects].sort((a, b) => Number(Boolean(a.outOfScope)) - Number(Boolean(b.outOfScope))) : subjects.filter((s) => !s.outOfScope)),
     [subjects, showAllSubjects],
   );
-
-  // kliknięcie gotowego przedmiotu w tabeli na dole prowadzi do mapy i zaznacza jego wiersz
-  const jumpToSubjectShelf = (subjectId: string) => {
-    setMarkedSubject(subjectId);
-    document.getElementById("podreczniki")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
 
   return (
     <div className="home">
@@ -128,7 +131,7 @@ export function HomePage() {
               podręcznik, resztę wciąż dopisujemy.
             </p>
           </div>
-          <CoverageMap subjects={subjectById} highlight={markedSubject} />
+          <CoverageMap subjects={subjectById} />
         </div>
       </section>
 
@@ -256,15 +259,14 @@ export function HomePage() {
               const badge = hasBooks ? <span className="mini new">gotowe</span> : undefined;
               if (hasBooks) {
                 return (
-                  <button
+                  <Link
                     key={s.id}
-                    type="button"
+                    to={`/przedmiot/${s.id}`}
                     className="periodic-link periodic-ready"
-                    title={`${s.name} – kliknij, żeby zobaczyć gotowe podręczniki`}
-                    onClick={() => jumpToSubjectShelf(s.id)}
+                    title={`${s.name} – wybierz podstawę i klasę (gotowe podręczniki)`}
                   >
                     <ElementTile subject={s} number={i + 1} size="sm" as="div" badges={badge} />
-                  </button>
+                  </Link>
                 );
               }
               // przedmiot poza planem portalu: widoczny wyłącznie w widoku „Wszystkie”, wyłączony
@@ -278,9 +280,9 @@ export function HomePage() {
               return (
                 <Link
                   key={s.id}
-                  to={`/nauka?subject=${s.id}`}
+                  to={`/przedmiot/${s.id}`}
                   className="periodic-link periodic-planned"
-                  title={`${s.name} – w planie projektu (kliknij, aby zobaczyć wymagania podstawy)`}
+                  title={`${s.name} – w planie projektu (zobacz dostępne klasy i wymagania podstawy)`}
                 >
                   <ElementTile subject={s} number={i + 1} size="sm" as="div" />
                 </Link>

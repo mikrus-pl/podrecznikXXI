@@ -294,7 +294,9 @@ export function TocPage() {
   // Lista przedmiotów bieżącej klasy w menu bocznym (z rozwiniętymi kotwicami rozdziałów pod aktywnym przedmiotem):
   // użytkownik w Spisie tematów cały czas widzi listę przedmiotów swojej klasy i przełącza się 1 kliknięciem.
   const classShelf = shelfOf(projectMap, { school: tb.school, grade: tb.grade }, tb.versionId);
-  const siblingSubjects = classShelf.ready.some((b) => b.subjectId === tb.subjectId)
+  const isOnClassShelf = classShelf.ready.some((b) => b.subjectId === tb.subjectId);
+  const subjectPageUrl = `/przedmiot/${tb.subjectId}`;
+  const siblingSubjects = isOnClassShelf
     ? classShelf.ready
     : [
         {
@@ -306,11 +308,15 @@ export function TocPage() {
         ...classShelf.ready,
       ];
 
+  const backHref = isOnClassShelf ? classShelfUrl : subjectPageUrl;
+  const backText = isOnClassShelf ? `Półka: ${className}` : `${subject?.name ?? tb.title} (klasy)`;
+  const backLabel = isOnClassShelf ? `Wróć do przedmiotów: ${className}` : `Wróć do wyboru klas: ${subject?.name ?? tb.title}`;
+
   const side = (
     <>
-      <Link to={classShelfUrl} className="side-back" data-tip={`Wróć na półkę: ${className}`}>
+      <Link to={backHref} className="side-back" data-tip={backLabel}>
         {ICON.back}
-        <span>Półka: {className}</span>
+        <span>{backText}</span>
       </Link>
 
       <div className="side-section">
@@ -375,7 +381,7 @@ export function TocPage() {
       side={side}
       catalogHref={catalogUrl}
       bar={{ where: sub, now: subject?.name ?? tb.title }}
-      back={{ to: classShelfUrl, label: `Wróć do przedmiotów: ${className}` }}
+      back={{ to: backHref, label: backLabel }}
     >
       <div key={tb.id} className="toc view-enter" data-teacher={teacher || undefined}>
         <nav className="breadcrumbs" aria-label="Ścieżka nawigacji">
@@ -383,15 +389,27 @@ export function TocPage() {
           <span className="breadcrumbs-sep" aria-hidden="true">
             ›
           </span>
-          <Link to={classShelfUrl}>
-            {classNameCap} ({tb.school === "sp" ? "SP" : "LO"})
-          </Link>
-          <span className="breadcrumbs-sep" aria-hidden="true">
-            ›
-          </span>
-          <span className="breadcrumbs-cur" aria-current="page">
-            {subject?.name ?? tb.title}
-          </span>
+          {isOnClassShelf ? (
+            <>
+              <Link to={classShelfUrl}>
+                {classNameCap} ({tb.school === "sp" ? "SP" : "LO"})
+              </Link>
+              <span className="breadcrumbs-sep" aria-hidden="true">
+                ›
+              </span>
+              <Link to={subjectPageUrl}>{subject?.name ?? tb.title}</Link>
+            </>
+          ) : (
+            <>
+              <Link to={subjectPageUrl}>{subject?.name ?? tb.title}</Link>
+              <span className="breadcrumbs-sep" aria-hidden="true">
+                ›
+              </span>
+              <span className="breadcrumbs-cur" aria-current="page">
+                {classNameCap} ({tb.school === "sp" ? "SP" : "LO"})
+              </span>
+            </>
+          )}
         </nav>
 
         <header className="toc-hero">

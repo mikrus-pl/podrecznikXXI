@@ -12,6 +12,7 @@ import { TocPage } from "./pages/Toc";
 // Ciężkie widoki (Markdown, KaTeX) ładujemy dopiero, gdy są potrzebne.
 const LessonPage = lazy(() => import("./pages/Lesson").then((m) => ({ default: m.LessonPage })));
 const CurriculumPage = lazy(() => import("./pages/Curriculum").then((m) => ({ default: m.CurriculumPage })));
+const SubjectPage = lazy(() => import("./pages/Subject").then((m) => ({ default: m.SubjectPage })));
 const WorkshopPage = lazy(() => import("./pages/Workshop").then((m) => ({ default: m.WorkshopPage })));
 const MapPage = lazy(() => import("./pages/Map").then((m) => ({ default: m.MapPage })));
 const VersionsPage = lazy(() => import("./pages/Versions").then((m) => ({ default: m.VersionsPage })));
@@ -47,6 +48,7 @@ export const router = createBrowserRouter([
       { path: "/podreczniki", element: <LibraryPage /> },
       { path: "/podreczniki/ikony", element: <IconGalleryPage /> },
       { path: "/podreczniki/:school/:grade", element: <LibraryPage /> },
+      { path: "/przedmiot/:subjectId", element: withSuspense(SubjectPage) },
       { path: "/podrecznik/:versionId/:school/:grade/:subjectId", element: <TocPage /> },
       { path: "/lekcja/:textbookId/:lessonId", element: withSuspense(LessonPage) },
       { path: "/podstawa/:versionId/:school/:subjectId", element: withSuspense(CurriculumPage) },

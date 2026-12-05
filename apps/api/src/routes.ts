@@ -471,7 +471,7 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
           snippet: s.tagline,
           subjectId: s.id,
           hasContent: hasReady,
-          href: hasReady ? `/podreczniki?przedmiot=${s.id}` : `/nauka?subject=${s.id}`,
+          href: hasReady ? `/podreczniki?przedmiot=${s.id}` : `/przedmiot/${s.id}`,
         });
       }
     }

@@ -51,7 +51,7 @@ const ICONS = {
 
 const NAV = [
   // trzy czyste pozycje – żadna nie musi zmieniać nazwy ani skracać się do „Książek”
-  { to: "/podreczniki", label: "Podręczniki", short: "Podręczniki", icon: ICONS.books, also: ["/podrecznik/", "/lekcja/", "/mapa", "/nauka"] },
+  { to: "/podreczniki", label: "Podręczniki", short: "Podręczniki", icon: ICONS.books, also: ["/podrecznik/", "/przedmiot/", "/lekcja/", "/mapa", "/nauka"] },
   { to: "/o-projekcie", label: "Manifest", short: "Manifest", icon: ICONS.manifest, also: [] as string[] },
   { to: "/wersje", label: "Podstawy programowe", short: "Podstawy", icon: ICONS.curricula, also: ["/podstawa/"] },
 ];
