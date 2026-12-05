@@ -575,24 +575,93 @@ export function LibraryPage() {
 
   const year = shortYear(school?.year ?? spView?.year ?? loView?.year ?? "");
   const catalogHref = basis === "next" ? "/podreczniki?podstawa=nowa" : "/podreczniki";
+  const [moreBasisOpen, setMoreBasisOpen] = useState(false);
+
+  useEffect(() => {
+    setMoreBasisOpen(false);
+  }, [current?.school, current?.grade]);
+
+  // Etykiety podstawy programowej: zawsze rok na górze i dopisek w nawiasie pod spodem („(obecna)”, „(nowa)” / „(projekt)”).
+  // W widoku klasy pokazujemy dokładny rok podstawy dla tej klasy (np. 2025 / 2026 albo 2026 / 2027);
+  // w widoku „Wszystkie podręczniki” – rok szkolny bieżący (2026/27) i nadchodzący (2027/28+).
+  const curVer = info?.versions[0];
+  const nextVer = info?.versions.find((v) => !v.inForce && v.since);
+  const extraVersions = (info?.versions ?? []).slice(2);
+  const currentYearLabel = current && curVer ? curVer.versionId.replace("pp", "") : year || "2026/27";
+  const nextYearLabel = current && nextVer ? nextVer.versionId.replace("pp", "") : spView?.nextSince || loView?.nextSince ? `${shortYear((spView?.nextSince ?? loView?.nextSince)!)}+` : "2027+";
+  const nextSubLabel = current && nextVer ? (nextVer.draft ? "(projekt)" : "(nowa)") : "(nowa)";
+  const hasOnlyOneInClass = Boolean(current && info && info.versions.length <= 1);
+  const isCurrentActive = current && curVer ? active?.versionId === curVer.versionId : basis === "current";
+  const isNextActive = current && nextVer ? active?.versionId === nextVer.versionId : basis === "next";
+  const isExtraActive = Boolean(current && active && active.versionId !== curVer?.versionId && active.versionId !== nextVer?.versionId);
 
   // Jedna, stała zawartość menu bocznego zarówno w „Wszystkich podręcznikach”, jak i w widoku klasy:
-  // Podstawa programowa (Obecna / Nowa) → Szkoła podstawowa (IV–VIII) → Liceum (1–4)
+  // Podstawa programowa (rok + (obecna) / nadchodząca + miejsce na przycisk „więcej” przy >2 podstawach) → Klasy
   const side = (
     <>
       <div className="side-section side-basis-section">
         <p className="side-kicker" id="side-basis-label">
           Podstawa programowa
         </p>
-        <Segmented className="side-basis-switch" role="group" aria-labelledby="side-basis-label">
-          <button type="button" aria-pressed={basis === "current"} onClick={() => setBasis("current")}>
-            Obecna
-          </button>
-          <button type="button" aria-pressed={basis === "next"} onClick={() => setBasis("next")}>
-            Nowa
-          </button>
-        </Segmented>
-        <p className="side-basis-note">{basis === "current" ? `Obowiązująca teraz (${year})` : "Nadchodząca (SP reforma, LO projekt)"}</p>
+        <div className="side-basis-row">
+          <Segmented className="side-basis-switch" role="group" aria-labelledby="side-basis-label">
+            <button type="button" aria-pressed={isCurrentActive} onClick={() => setBasis("current")}>
+              <strong>{currentYearLabel}</strong>
+              <small>(obecna)</small>
+            </button>
+            <button
+              type="button"
+              aria-pressed={isNextActive}
+              disabled={hasOnlyOneInClass}
+              title={hasOnlyOneInClass ? `${title[0]!.toUpperCase()}${title.slice(1)} uczy się już według nowej podstawy programowej.` : undefined}
+              onClick={() => setBasis("next")}
+            >
+              <strong>{hasOnlyOneInClass ? "—" : nextYearLabel}</strong>
+              <small>{hasOnlyOneInClass ? "(brak innej)" : nextSubLabel}</small>
+            </button>
+          </Segmented>
+          {extraVersions.length > 0 && (
+            <button
+              type="button"
+              className={`side-basis-more${isExtraActive ? " is-active" : ""}`}
+              onClick={() => setMoreBasisOpen((v) => !v)}
+              aria-expanded={moreBasisOpen}
+              aria-label="Więcej wersji podstawy programowej"
+              title="Więcej wersji podstawy programowej"
+            >
+              {ICON.more}
+            </button>
+          )}
+        </div>
+        {extraVersions.length > 0 && (
+          <Collapse open={moreBasisOpen}>
+            <div className="side-basis-extra">
+              {(info?.versions ?? []).map((v) => (
+                <button
+                  key={v.versionId}
+                  type="button"
+                  className="side-basis-extra-item"
+                  aria-pressed={active?.versionId === v.versionId}
+                  onClick={() => {
+                    setSearch(
+                      (prev) => {
+                        const p = new URLSearchParams(prev);
+                        if (v.inForce) p.delete("podstawa");
+                        else p.set("podstawa", v.versionId);
+                        return p;
+                      },
+                      { replace: true },
+                    );
+                    setMoreBasisOpen(false);
+                  }}
+                >
+                  <strong>{v.versionId.replace("pp", "")}</strong>
+                  <span>{v.inForce ? "(obecna)" : v.draft ? "(projekt)" : v.since ? `od ${shortYear(v.since)}` : v.shortName}</span>
+                </button>
+              ))}
+            </div>
+          </Collapse>
+        )}
       </div>
       <ClassChips schools={schools} current={current} basis={basis} />
     </>
@@ -604,11 +673,13 @@ export function LibraryPage() {
     <div className="lib-compact-basis">
       <span className="lib-compact-label">Podstawa</span>
       <Segmented role="group" aria-label="Podstawa programowa">
-        <button type="button" aria-pressed={basis === "current"} onClick={() => setBasis("current")}>
-          Obecna ({year})
+        <button type="button" aria-pressed={isCurrentActive} onClick={() => setBasis("current")}>
+          <strong>{currentYearLabel}</strong>
+          <small>(obecna)</small>
         </button>
-        <button type="button" aria-pressed={basis === "next"} onClick={() => setBasis("next")}>
-          Nowa
+        <button type="button" aria-pressed={isNextActive} disabled={hasOnlyOneInClass} onClick={() => setBasis("next")}>
+          <strong>{hasOnlyOneInClass ? "—" : nextYearLabel}</strong>
+          <small>{hasOnlyOneInClass ? "(brak innej)" : nextSubLabel}</small>
         </button>
       </Segmented>
     </div>
@@ -764,7 +835,7 @@ export function LibraryPage() {
       />
 
       <p className="lib-foot">
-        Nie wiesz, która podstawa programowa obowiązuje dany rocznik? <Link to="/wersje">Sprawdź harmonogram podstaw →</Link>
+        Nie wiesz, która podstawa programowa obowiązuje dany rocznik? <Link to="/wersje#kalkulator">Sprawdź w kalkulatorze podstaw →</Link>
       </p>
     </div>
   ) : (

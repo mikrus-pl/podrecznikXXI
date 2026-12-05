@@ -71,6 +71,21 @@ export const ICON = {
     </>,
     16,
   ),
+  compass: svg(
+    <>
+      <circle cx="12" cy="12" r="8.6" />
+      <polygon points="15.6 8.4 13.7 13.7 8.4 15.6 10.3 10.3 15.6 8.4" />
+    </>,
+    17,
+  ),
+  more: svg(
+    <>
+      <circle cx="6" cy="12" r="1.5" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+      <circle cx="18" cy="12" r="1.5" fill="currentColor" stroke="none" />
+    </>,
+    18,
+  ),
   sun: svg(
     <>
       <circle cx="12" cy="12" r="4.2" />
@@ -217,6 +232,10 @@ export function AppFrame({
             <span>Szukaj</span>
             <kbd className="side-kbd">⌘K</kbd>
           </button>
+          <Link to="/wersje#kalkulator" className="side-help-link" data-tip="Jaka podstawa mnie obowiązuje?">
+            {ICON.compass}
+            <span>Jaka podstawa mnie obowiązuje?</span>
+          </Link>
           <div className="side-about-links" aria-label="O projekcie">
             <Link to="/o-projekcie" className="side-meta-link" data-tip="Manifest projektu">
               {ICON.manifest}

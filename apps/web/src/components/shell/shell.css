@@ -386,38 +386,114 @@ html[data-shell="app"][data-theme="light"] .tinted {
   transform: scale(0.97);
 }
 
-/* przełącznik podstawy programowej w menu bocznym */
+.side-help-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  padding: 5px 10px;
+  border-radius: 11px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 560;
+  line-height: 1.25;
+  transition: background 0.18s var(--ease-out), color 0.18s, transform 0.16s var(--ease-out);
+}
+.side-help-link svg {
+  flex: none;
+  color: var(--el);
+  opacity: 0.85;
+  transition: transform 0.3s var(--ease-spring), opacity 0.18s;
+}
+.side-help-link:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.side-help-link:hover svg {
+  opacity: 1;
+  transform: rotate(22deg) scale(1.06);
+}
+.side-help-link:active {
+  transform: scale(0.98);
+}
+
+/* przełącznik podstawy programowej w menu bocznym (rok + etykieta pod spodem, miejsce na przycisk „więcej” przy >2 podstawach) */
+.side-basis-row {
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+}
 .side-basis-switch {
+  flex: 1;
+  min-width: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
   padding: 3px;
-  border-radius: 13px;
+  border-radius: 14px;
   background: var(--surface-2);
   --thumb-bg: var(--sheet);
-  --thumb-radius: 10px;
+  --thumb-radius: 11px;
   --thumb-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), 0 0 0 1px var(--border);
 }
 .side-basis-switch button {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 33px;
-  border-radius: 10px;
+  gap: 1px;
+  min-height: 44px;
+  padding: 4px 6px;
+  border-radius: 11px;
   color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
+  line-height: 1.15;
   transition: color 0.18s, transform 0.15s;
 }
-.side-basis-switch button:hover {
+.side-basis-switch button strong {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 650;
+}
+.side-basis-switch button small {
+  font-size: 11px;
+  font-weight: 550;
+  opacity: 0.78;
+}
+.side-basis-switch button:hover:not(:disabled) {
   color: var(--text);
 }
-.side-basis-switch button:active {
+.side-basis-switch button:active:not(:disabled) {
   transform: scale(0.97);
+}
+.side-basis-switch button:disabled {
+  opacity: 0.48;
+  cursor: default;
 }
 .side-basis-switch button[aria-pressed="true"] {
   background: var(--sheet);
   color: var(--text);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), 0 0 0 1px var(--border);
+}
+.side-basis-more {
+  flex: none;
+  width: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--muted);
+  transition: background 0.18s, color 0.18s, transform 0.16s;
+}
+.side-basis-more:hover {
+  background: var(--surface-3);
+  color: var(--text);
+}
+.side-basis-more.is-active {
+  background: var(--sheet);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), 0 0 0 1px color-mix(in srgb, var(--el) 45%, var(--border));
+}
+.side-basis-more:active {
+  transform: scale(0.94);
 }
 .side-basis-note {
   padding: 0 6px;
@@ -972,8 +1048,14 @@ a.book-card:hover .book-back-arrow {
     gap: 6px;
     padding: 16px 0 4px;
   }
-  .app[data-side="rail"] .side :is(.logo-word, .side-nav-item span, .side-tool span, .side-kbd, .side-meta-link span, .side-basis-section, .theme-switch span, .book-text, .book-back-row, .book-progress, .path-label, .side-kicker, .side-title, .side-link span, .side-pager, .side-back span, .side-subj-name, .side-subj-count, .side-subj-chapters) {
+  .app[data-side="rail"] .side :is(.logo-word, .side-nav-item span, .side-tool span, .side-kbd, .side-help-link span, .side-meta-link span, .side-basis-section, .theme-switch span, .book-text, .book-back-row, .book-progress, .path-label, .side-kicker, .side-title, .side-link span, .side-pager, .side-back span, .side-subj-name, .side-subj-count, .side-subj-chapters) {
     display: none;
+  }
+  .app[data-side="rail"] .side-help-link {
+    width: 44px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
   }
   .app[data-side="rail"] .side-primary {
     align-items: center;
