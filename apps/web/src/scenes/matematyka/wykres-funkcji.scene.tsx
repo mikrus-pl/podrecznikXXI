@@ -25,6 +25,16 @@
  * `porownaj` – druga funkcja log_b x o podstawie `porownaj` (fiolet), np. 10 – kontrprzykład z laboratorium.
  * `srodek` – x środka kadru (domyślnie 3; przy odbiciach względem OY np. 0,5).
  * Elementy: "wykres", "obraz", "asymptota", "punkt-1-0", "punkt-a-1", "punkt", "dziedzina", "drugi", "os-x", "os-y".
+ *
+ * Dodatkowa wartość `funkcja: "pierwiastek"` (zespół M1c, LO 1 rozsz. „przeksztalcenia-wykresow-i-zlozenia-funkcji”;
+ * pozostałe wartości działają bez zmian): wykres f(x) = √x (biały) i trzy punkty z lekcji (0, 0), (1, 1), (4, 2).
+ * Obraz (akcent): y = sy · √(sx · (x − p)) + q – `odbicie` ("brak" | "ox" | "oy" | "oba", jak wyżej), przesunięcie
+ * poziome `p` i pionowe `q`. Każdy punkt (x, y) jedzie do (p + sx·x, sy·y + q) – przejście animowane, strzałki od
+ * punktów do ich obrazów, obrazy podpisane współrzędnymi. Dziedzina obrazu – niebieski pas na osi x, zbiór wartości –
+ * fioletowy pas na osi y, oba też w zapisie pod wykresem. `odbicie0`, `p0`, `q0` – poprzedni etap ciągu przekształceń
+ * (przerywany wykres): strzałki biegną wtedy od jego punktów, a nie od punktów f (etapy przykładu z lekcji).
+ * `srodek` – x środka kadru (domyślnie 0). Elementy: "wykres", "obraz", "poprzedni", "punkty", "dziedzina",
+ * "zbior-wartosci", "os-x", "os-y".
  */
 import { useMemo, useRef, type PointerEvent } from "react";
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
@@ -863,7 +873,320 @@ function WykresLogarytmu() {
   );
 }
 
+/* ═════════════════════════ pierwiastek kwadratowy: odbicia i przesunięcia (zespół M1c) ═════════════════════════ */
+
+type Odb = { sx: number; sy: number };
+const odbicieZnaki = (o: string): Odb => ({ sx: o === "oy" || o === "oba" ? -1 : 1, sy: o === "ox" || o === "oba" ? -1 : 1 });
+/** y = −√(−x + 4) + 2, √(x − 3), √x … */
+function wzorPierwiastka(sx: number, sy: number, p: number, q: number): string {
+  const pz = Math.abs(p) < 1e-9 ? "" : `${(sx === -1 ? p > 0 : p < 0) ? " + " : " − "}${liczba(Math.abs(p))}`;
+  const inner = `${sx === -1 ? "−x" : "x"}${pz}`;
+  const pierw = inner === "x" ? "√x" : `√(${inner})`;
+  const qz = Math.abs(q) < 1e-9 ? "" : `${q > 0 ? " + " : " − "}${liczba(Math.abs(q))}`;
+  return `${sy === -1 ? "−" : ""}${pierw}${qz}`;
+}
+const PUNKTY_PIERW: [number, number][] = [
+  [0, 0],
+  [1, 1],
+  [4, 2],
+];
+
+function WykresPierwiastka() {
+  const scene = useScene();
+  const odb = String(useSceneValue("odbicie", "brak"));
+  const pIn = Number(useSceneValue("p", 0)) || 0;
+  const qIn = Number(useSceneValue("q", 0)) || 0;
+  const odb0In = useSceneValue<unknown>("odbicie0", null);
+  const p0 = Number(useSceneValue("p0", 0)) || 0;
+  const q0 = Number(useSceneValue("q0", 0)) || 0;
+  const xcIn = Number(useSceneValue("srodek", 0));
+  const [svgRef, size] = useElementSize<SVGSVGElement>();
+  const W = viewWidth(size, LH, 360, 960);
+  const narrow = W < 640;
+  // większe litery, gdy płótno jest mniejsze od viewBox (telefon): ok. 13 px na ekranie
+  const fz = Math.max(1, Math.min(1.55, 0.95 / (size.w ? size.w / W : 1)));
+  const { sx: sxT, sy: syT } = odbicieZnaki(odb);
+  const tw = useTween([sxT, syT, pIn, qIn], 3.2, scene.motion !== 0);
+  const sx = tw[0] ?? sxT;
+  const sy = tw[1] ?? syT;
+  const p = tw[2] ?? pIn;
+  const q = tw[3] ?? qIn;
+  const jestObraz = sxT !== 1 || syT !== 1 || Math.abs(pIn) > 1e-9 || Math.abs(qIn) > 1e-9 || Math.abs(sx - 1) > 1e-3 || Math.abs(sy - 1) > 1e-3 || Math.abs(p) > 1e-3 || Math.abs(q) > 1e-3;
+  const pop = odb0In === null || odb0In === undefined || odb0In === "" ? null : { ...odbicieZnaki(String(odb0In)), p: p0, q: q0 };
+
+  /* ── układ: te same jednostki na obu osiach ── */
+  const L = 16;
+  const R = W - 16;
+  const T = narrow ? 92 : 78;
+  const B = LH - (narrow ? 70 : 56);
+  const pw = R - L;
+  const ph = B - T;
+  const unit = Math.min(pw / 17, ph / 9);
+  const xc = Number.isFinite(xcIn) ? xcIn : 0;
+  const xr: [number, number] = [xc - pw / unit / 2, xc + pw / unit / 2];
+  const yr: [number, number] = [-ph / unit / 2, ph / unit / 2];
+  const X = (v: number) => L + ((v - xr[0]) / (xr[1] - xr[0])) * pw;
+  const Y = (v: number) => B - ((v - yr[0]) / (yr[1] - yr[0])) * ph;
+  const x0 = X(0);
+  const y0 = Y(0);
+  const clampY = (v: number) => Math.max(yr[0] - 2, Math.min(yr[1] + 2, v));
+  const wKadrze = ([u, v]: [number, number]) => u >= xr[0] && u <= xr[1] && v >= yr[0] && v <= yr[1];
+
+  // próbki √x: gęściej przy zerze (pionowa styczna w początku)
+  const probki: [number, number][] = [];
+  const xMax = Math.max(Math.abs(xr[0]), Math.abs(xr[1])) + Math.abs(pIn) + Math.abs(p0) + 2;
+  for (let i = 0; i <= 220; i++) {
+    const x = xMax * (i / 220) ** 2;
+    probki.push([x, Math.sqrt(x)]);
+  }
+  const sciezka = (map: (q: [number, number]) => [number, number]) =>
+    probki
+      .map((pt, i) => {
+        const [u, v] = map(pt);
+        return `${i ? "L" : "M"}${X(u).toFixed(1)},${Y(clampY(v)).toFixed(1)}`;
+      })
+      .join("");
+  const naObraz = (pt: [number, number]): [number, number] => [p + sx * pt[0], sy * pt[1] + q];
+  const naObrazDocelowy = (pt: [number, number]): [number, number] => [pIn + sxT * pt[0], syT * pt[1] + qIn];
+  const naPoprzedni = (pt: [number, number]): [number, number] => (pop ? [pop.p + pop.sx * pt[0], pop.sy * pt[1] + pop.q] : pt);
+  const dF = sciezka((pt) => pt);
+  const dG = sciezka(naObraz);
+  const dPop = pop ? sciezka(naPoprzedni) : "";
+
+  /* ── siatka ── */
+  const xt: number[] = [];
+  for (let v = Math.ceil(xr[0]); v <= xr[1]; v++) if (v !== 0) xt.push(v);
+  const yt: number[] = [];
+  for (let v = Math.ceil(yr[0]); v <= yr[1]; v++) if (v !== 0) yt.push(v);
+  const labelEvery = unit < 26 * fz ? 2 : 1;
+
+  /* ── dziedzina i zbiór wartości tego, co jest teraz „obrazem” ── */
+  const sxD = jestObraz ? sxT : 1;
+  const syD = jestObraz ? syT : 1;
+  const pD = jestObraz ? pIn : 0;
+  const qD = jestObraz ? qIn : 0;
+  const dziedzTxt = sxD === -1 ? `(−∞; ${liczba(pD)}]` : `[${liczba(pD)}; +∞)`;
+  const zwTxt = syD === -1 ? `(−∞; ${liczba(qD)}]` : `[${liczba(qD)}; +∞)`;
+  const dPas: [number, number] = sxD === -1 ? [X(xr[0]), X(pD)] : [X(pD), X(xr[1])];
+  const zwPas: [number, number] = syD === -1 ? [Y(qD), Y(yr[0])] : [Y(yr[1]), Y(qD)];
+
+  const fsF = narrow ? 18 * fz : 21;
+  const fsP = 15 * fz;
+  const wzorObrazu = wzorPierwiastka(sxT, syT, pIn, qIn);
+  const punktTxt2 = ([u, v]: [number, number]) => `(${liczba(u)}, ${liczba(v)})`;
+  /*
+   * Podpisy punktów: dla każdego punktu sprawdzamy kilka miejsc wokół niego (w bok, nad, pod) i bierzemy to, które
+   * najmniej nachodzi na wykresy, strzałki, podpisy osi i wcześniej położone podpisy (liczone w pikselach viewBox).
+   */
+  const przeszkody: [number, number][] = [];
+  const dodajSciezke = (map: (q: [number, number]) => [number, number]) => {
+    for (let i = 0; i < probki.length; i += 2) {
+      const [u, v] = map(probki[i]!);
+      if (u >= xr[0] && u <= xr[1] && v >= yr[0] && v <= yr[1]) przeszkody.push([X(u), Y(v)]);
+    }
+  };
+  dodajSciezke((q) => q);
+  if (jestObraz) dodajSciezke(naObrazDocelowy);
+  if (pop) dodajSciezke(naPoprzedni);
+  const etykiety = jestObraz ? PUNKTY_PIERW.map(naObrazDocelowy) : PUNKTY_PIERW;
+  const zrodla = PUNKTY_PIERW.map((pt) => (pop ? naPoprzedni(pt) : pt));
+  for (let i = 0; i < 3; i++) {
+    const a = zrodla[i]!;
+    const b = jestObraz ? etykiety[i]! : a;
+    for (let k = 0; k <= 12; k++) przeszkody.push([X(a[0] + ((b[0] - a[0]) * k) / 12), Y(a[1] + ((b[1] - a[1]) * k) / 12)]);
+    przeszkody.push([X(PUNKTY_PIERW[i]![0]), Y(PUNKTY_PIERW[i]![1])], [X(b[0]), Y(b[1])]);
+  }
+  const zajete: { x0: number; x1: number; y0: number; y1: number }[] = [];
+  const kara = (bx: { x0: number; x1: number; y0: number; y1: number }) => {
+    let k = 0;
+    for (const [px, py] of przeszkody) if (px > bx.x0 - 3 && px < bx.x1 + 3 && py > bx.y0 - 3 && py < bx.y1 + 3) k += 1;
+    for (const z of zajete) if (bx.x0 < z.x1 && bx.x1 > z.x0 && bx.y0 < z.y1 && bx.y1 > z.y0) k += 50;
+    // podpisy liczb pod osią x i z lewej strony osi y
+    if (bx.y1 > y0 + 2 && bx.y0 < y0 + 20 * fz) k += 6;
+    if (bx.x1 > x0 - 30 * fz && bx.x0 < x0 + 2) k += 6;
+    if (bx.x0 < L || bx.x1 > R || bx.y0 < T || bx.y1 > B) k += 100;
+    return k;
+  };
+  const ulozone = etykiety.map((pt) => {
+    const t = punktTxt2(pt);
+    const w = t.length * fsP * 0.55;
+    const h = fsP;
+    const px = X(pt[0]);
+    const py = Y(pt[1]);
+    const kandydaci = [
+      { dx: -11, dy: -12, a: "end" as const },
+      { dx: 11, dy: -12, a: "start" as const },
+      { dx: 11, dy: 12 + h * 0.7, a: "start" as const },
+      { dx: -11, dy: 12 + h * 0.7, a: "end" as const },
+      { dx: 14, dy: h * 0.35, a: "start" as const },
+      { dx: -14, dy: h * 0.35, a: "end" as const },
+    ];
+    let best = kandydaci[0]!;
+    let bestK = Infinity;
+    for (const c of kandydaci) {
+      const x0b = c.a === "end" ? px + c.dx - w : px + c.dx;
+      const box = { x0: x0b, x1: x0b + w, y0: py + c.dy - h * 0.8, y1: py + c.dy + h * 0.2 };
+      const k = kara(box);
+      if (k < bestK) {
+        bestK = k;
+        best = c;
+      }
+    }
+    const x0b = best.a === "end" ? px + best.dx - w : px + best.dx;
+    zajete.push({ x0: x0b, x1: x0b + w, y0: py + best.dy - h * 0.8, y1: py + best.dy + h * 0.2 });
+    return { pt, t, x: px + best.dx, y: py + best.dy, a: best.a };
+  });
+
+  return (
+    <SvgStage ref={svgRef} viewBox={`0 0 ${W} ${LH}`} role="img" aria-label={`Wykres funkcji f(x) = √x${jestObraz ? ` i wykres y = ${wzorObrazu}` : ""}`}>
+      <defs>
+        <clipPath id="wf-pierw-plot">
+          <rect x={L} y={T} width={pw} height={ph} />
+        </clipPath>
+        <marker id="wf-pierw-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 Z" fill={P.accent} />
+        </marker>
+      </defs>
+
+      {/* wzory */}
+      <text x={narrow ? W / 2 : 20} y={34} textAnchor={narrow ? "middle" : "start"} fontSize={fsF} fontWeight={700} fill={P.text} fontFamily={FONT} pointerEvents="none">
+        f(x) = √x
+        {!narrow && jestObraz && (
+          <tspan fill={P.accent} dx={28}>
+            y = {wzorObrazu}
+          </tspan>
+        )}
+      </text>
+      {narrow && jestObraz && (
+        <text x={W / 2} y={64} textAnchor="middle" fontSize={fsF} fontWeight={700} fill={P.accent} fontFamily={FONT} pointerEvents="none">
+          y = {wzorObrazu}
+        </text>
+      )}
+      {!narrow && pop && (
+        <text x={20} y={60} fontSize={14} fill={P.muted} fontFamily={FONT} pointerEvents="none">
+          przerywany: poprzedni etap y = {wzorPierwiastka(pop.sx, pop.sy, pop.p, pop.q)}
+        </text>
+      )}
+
+      {/* siatka */}
+      <g clipPath="url(#wf-pierw-plot)" pointerEvents="none">
+        {xt.map((v) => (
+          <line key={`gx${v}`} x1={X(v)} x2={X(v)} y1={T} y2={B} stroke={P.grid} />
+        ))}
+        {yt.map((v) => (
+          <line key={`gy${v}`} x1={L} x2={R} y1={Y(v)} y2={Y(v)} stroke={P.grid} />
+        ))}
+      </g>
+
+      {/* dziedzina (pas na osi x) i zbiór wartości (pas na osi y) */}
+      <SvgPart id="dziedzina" anchor={[Math.max(L + 24, Math.min(R - 24, (dPas[0] + dPas[1]) / 2)), y0 + 34]}>
+        <line x1={Math.max(L, dPas[0])} x2={Math.min(R, dPas[1])} y1={y0} y2={y0} stroke={P.x} strokeWidth={8} opacity={0.45} pointerEvents="none" />
+      </SvgPart>
+      <SvgPart id="zbior-wartosci" anchor={[x0 - 30, Math.max(T + 20, Math.min(B - 20, (zwPas[0] + zwPas[1]) / 2))]}>
+        <line x1={x0} x2={x0} y1={Math.max(T, zwPas[0])} y2={Math.min(B, zwPas[1])} stroke={P.y} strokeWidth={8} opacity={0.5} pointerEvents="none" />
+      </SvgPart>
+
+      {/* osie */}
+      <SvgPart id="os-x" anchor={[R - 16, y0 - 30]}>
+        <g pointerEvents="none">
+          <line x1={L} x2={R} y1={y0} y2={y0} stroke={P.line} strokeWidth={2} />
+          {xt.map((v) =>
+            v % labelEvery === 0 ? (
+              <g key={v}>
+                <line x1={X(v)} x2={X(v)} y1={y0 - 4} y2={y0 + 4} stroke={P.line} />
+                <text x={X(v)} y={y0 + 18 * fz} textAnchor="middle" fontSize={13 * fz} fill={P.muted} fontFamily={FONT}>
+                  {liczba(v)}
+                </text>
+              </g>
+            ) : null,
+          )}
+        </g>
+      </SvgPart>
+      <SvgPart id="os-y" anchor={[x0 + 26, T + 12]}>
+        <g pointerEvents="none">
+          <line x1={x0} x2={x0} y1={T} y2={B} stroke={P.line} strokeWidth={2} />
+          {yt.map((v) =>
+            v % labelEvery === 0 ? (
+              <text key={v} x={x0 - 6} y={Y(v) + 5} textAnchor="end" fontSize={13 * fz} fill={P.dim} fontFamily={FONT}>
+                {liczba(v)}
+              </text>
+            ) : null,
+          )}
+        </g>
+      </SvgPart>
+
+      {/* poprzedni etap (przerywany) */}
+      {pop && (
+        <SvgPart id="poprzedni" anchor={[X(naPoprzedni([4, 2])[0]) + (pop.sx === 1 ? 30 : -30), Y(clampY(naPoprzedni([4, 2])[1])) + 26]}>
+          <g clipPath="url(#wf-pierw-plot)">
+            <path d={dPop} fill="none" stroke={P.muted} strokeWidth={2.6} strokeDasharray="8 6" strokeLinejoin="round" />
+          </g>
+        </SvgPart>
+      )}
+
+      {/* wykres f */}
+      <SvgPart id="wykres" anchor={[X(Math.min(xr[1] - 1, 6)), Y(clampY(Math.sqrt(Math.min(xr[1] - 1, 6)))) - 28]}>
+        <g clipPath="url(#wf-pierw-plot)">
+          <path d={dF} fill="none" stroke={P.text} strokeWidth={3.5} strokeLinejoin="round" opacity={jestObraz ? 0.6 : 1} />
+          <path d={dF} fill="none" stroke="transparent" strokeWidth={20} />
+        </g>
+      </SvgPart>
+
+      {/* obraz */}
+      {jestObraz && (
+        <SvgPart id="obraz" anchor={[X(naObraz([6, Math.sqrt(6)])[0]), Y(clampY(naObraz([6, Math.sqrt(6)])[1])) + (sy > 0 ? -28 : 28)]}>
+          <g clipPath="url(#wf-pierw-plot)">
+            <path d={dG} fill="none" stroke={P.accent} strokeWidth={3.5} strokeLinejoin="round" />
+            <path d={dG} fill="none" stroke="transparent" strokeWidth={20} />
+          </g>
+        </SvgPart>
+      )}
+
+      {/* trzy punkty z lekcji i ich obrazy */}
+      <SvgPart id="punkty" anchor={[X(naObraz([1, 1])[0]) + 30, Y(clampY(naObraz([1, 1])[1])) + (sy > 0 ? 30 : -30)]}>
+        <g pointerEvents="none">
+          {PUNKTY_PIERW.map((pt, i) => {
+            const zrodlo = pop ? naPoprzedni(pt) : pt;
+            const cel = naObraz(pt);
+            const celD = naObrazDocelowy(pt);
+            const rusza = Math.hypot(zrodlo[0] - celD[0], zrodlo[1] - celD[1]) > 1e-6;
+            return (
+              <g key={i}>
+                <circle cx={X(pt[0])} cy={Y(pt[1])} r={6} fill={P.text} stroke="#0b0a17" strokeWidth={2} opacity={jestObraz ? 0.7 : 1} />
+                {pop && wKadrze(zrodlo) && <circle cx={X(zrodlo[0])} cy={Y(zrodlo[1])} r={5.5} fill="#0b0a17" stroke={P.muted} strokeWidth={2.2} />}
+                {jestObraz && rusza && (
+                  <line x1={X(zrodlo[0])} y1={Y(clampY(zrodlo[1]))} x2={X(cel[0])} y2={Y(clampY(cel[1]))} stroke={P.accent} strokeWidth={1.8} strokeDasharray="5 5" markerEnd="url(#wf-pierw-arr)" opacity={0.85} />
+                )}
+                {jestObraz && wKadrze(cel) && <circle cx={X(cel[0])} cy={Y(cel[1])} r={7.5} fill={P.accent} stroke="#0b0a17" strokeWidth={2.2} />}
+              </g>
+            );
+          })}
+          {ulozone.map((e, i) =>
+            wKadrze(e.pt) ? (
+              <text key={i} x={e.x} y={e.y} textAnchor={e.a} fontSize={fsP} fontWeight={700} fill={jestObraz ? P.accent : P.text} fontFamily={FONT} stroke="#0b0a17" strokeWidth={4} paintOrder="stroke">
+                {e.t}
+              </text>
+            ) : null,
+          )}
+        </g>
+      </SvgPart>
+
+      {/* zapis pod wykresem */}
+      <text x={W / 2} y={LH - (narrow ? 38 : 22)} textAnchor="middle" fontSize={narrow ? 14 * fz : 16} fontWeight={600} fill={P.muted} fontFamily={FONT} pointerEvents="none">
+        <tspan fill={P.x}>D = {dziedzTxt}</tspan>
+        {"   ·   "}
+        <tspan fill={P.y}>ZW = {zwTxt}</tspan>
+      </text>
+      {narrow && pop && (
+        <text x={W / 2} y={LH - 12} textAnchor="middle" fontSize={12.5 * fz} fill={P.muted} fontFamily={FONT} pointerEvents="none">
+          przerywany: y = {wzorPierwiastka(pop.sx, pop.sy, pop.p, pop.q)}
+        </text>
+      )}
+    </SvgStage>
+  );
+}
+
 export default function WykresFunkcji() {
   const funkcja = String(useSceneValue("funkcja", "doba"));
-  return funkcja === "logarytm" ? <WykresLogarytmu /> : <WykresDobaLiniowa />;
+  return funkcja === "logarytm" ? <WykresLogarytmu /> : funkcja === "pierwiastek" ? <WykresPierwiastka /> : <WykresDobaLiniowa />;
 }

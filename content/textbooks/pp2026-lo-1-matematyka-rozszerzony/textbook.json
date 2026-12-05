@@ -1,0 +1,216 @@
+{
+  "id": "pp2026-lo-1-matematyka-rozszerzony",
+  "versionId": "pp2026",
+  "school": "lo",
+  "grade": 1,
+  "subjectId": "matematyka",
+  "level": "rozszerzony",
+  "variant": null,
+  "title": "Matematyka – poziom rozszerzony",
+  "subtitle": "Klasa I liceum – logarytmy, wzory wyższych stopni, nierówności krok po kroku, parametr, układy i złożenia funkcji, zakres rozszerzony, podstawa programowa 2026",
+  "version": "0.2.0",
+  "status": "w-budowie",
+  "updated": "2026-12-05",
+  "authors": [
+    "Zespół redakcyjny Podręcznika XXI"
+  ],
+  "description": "Fundamenty zakresu rozszerzonego klasy I liceum z naciskiem na zrozumiałość bez skrótów myślowych i z kontekstowymi zakładkami przypomnienia z zakresu podstawowego: zamiana podstawy logarytmu, dowodzenie nierówności algebraicznych, wzory skróconego mnożenia wyższych stopni i dwumian Newtona, pełny kurs nierówności (wartość bezwzględna, wielomiany, wyrażenia wymierne, parametr liniowy i kwadratowy ze wzorami Viète'a), równania dwukwadratowe, układy równań z okręgami, symetrie wykresów oraz złożenia funkcji.",
+  "chapters": [
+    {
+      "id": "liczby-logarytmy-i-dowodzenie-nierownosci",
+      "title": "Liczby rzeczywiste, logarytmy i dowodzenie nierówności",
+      "summary": "Zamiana podstawy logarytmu z pełną kontrolą założeń oraz algebraiczne dowodzenie nierówności metodą różnicy i zwijania do kwadratu.",
+      "sections": [
+        "I",
+        "II",
+        "III"
+      ],
+      "lessons": [
+        {
+          "id": "zamiana-podstawy-logarytmu",
+          "title": "Zamiana podstawy logarytmu: jak przeliczać różne podstawy na jedną wspólną?",
+          "summary": "Wyprowadzenie wzoru na zamianę podstawy logarytmu, odwrotność logarytmu, skracanie iloczynów logarytmów oraz założenia przy każdym kroku.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "V.1"
+          ]
+        },
+        {
+          "id": "dowodzenie-nierownosci-algebraicznych",
+          "title": "Dowodzenie nierówności algebraicznych: zwijanie do kwadratu i nierówność między średnimi",
+          "summary": "Dlaczego przykład nie jest dowodem, metoda różnicy A − B ≥ 0, zwijanie do kwadratu (a − b)² ≥ 0 oraz dowody nierówności ze średnią arytmetyczną i geometryczną.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "II.5",
+            "III.1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wzory-wyzszych-stopni-i-dwumian-newtona",
+      "title": "Wzory skróconego mnożenia wyższych stopni i dwumian Newtona",
+      "summary": "Sześciany sumy i różnicy, rozkład a³ ± b³ oraz aⁿ − bⁿ, trójkąt Pascala, symbol Newtona i wzór dwumianowy dla (a ± b)ⁿ.",
+      "sections": [
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "wzory-skroconego-mnozenia-wyzszych-stopni",
+          "title": "Wzory skróconego mnożenia wyższych stopni: (a ± b)³, a³ ± b³ oraz aⁿ − bⁿ bez zgadywania znaków",
+          "summary": "Wyprowadzenie wzorów stopnia trzeciego i uogólnienia na aⁿ − bⁿ, usuwanie niewymierności z pierwiastkiem sześciennym oraz rozkład wyrażeń na czynniki.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "II.5"
+          ]
+        },
+        {
+          "id": "trojkat-pascala-i-dwumian-newtona",
+          "title": "Trójkąt Pascala, symbol Newtona i wzór dwumianowy dla (a ± b)ⁿ",
+          "summary": "Własności współczynnika dwumianowego, budowa trójkąta Pascala, rozwijanie potęg dwumianu i wyznaczanie wskazanego wyrazu bez rozwijania całości.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "II.4",
+            "II.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nierownosci-krok-po-kroku",
+      "title": "Nierówności rozszerzone krok po kroku",
+      "summary": "Systematyczny kurs nierówności: wartość bezwzględna metodą przedziałów, nierówności wielomianowe z krotnością pierwiastków, nierówności wymierne bez pułapki mianownika oraz nierówności liniowe i kwadratowe z parametrem.",
+      "sections": [
+        "II",
+        "III"
+      ],
+      "lessons": [
+        {
+          "id": "nierownosci-z-wartoscia-bezwzgledna-metoda-przedzialow",
+          "title": "Nierówności z wartością bezwzględną: definicja, interpretacja i metoda przedziałów krok po kroku",
+          "summary": "Kiedy wystarczy interpretacja geometryczna, jak dzielić oś na strefy znaków, dlaczego w strefie bierzemy część wspólną, a na końcu sumę rozwiązań.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "III.4"
+          ]
+        },
+        {
+          "id": "nierownosci-wielomianowe-krok-po-kroku",
+          "title": "Nierówności wielomianowe krok po kroku: rozkład na czynniki, krotność pierwiastka i wykres znaków",
+          "summary": "Przenoszenie na jedną stronę, wyłączanie czynnika i grupowanie, znak współczynnika wiodącego, odbicie przy parzystej krotności oraz pułapka punktów izolowanych.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "II.2",
+            "III.1"
+          ]
+        },
+        {
+          "id": "nierownosci-wymierne-i-pulapka-mianownika",
+          "title": "Nierówności wymierne i pułapka mianownika: dziedzina, sprowadzanie do zera i zamiana ilorazu na iloczyn",
+          "summary": "Dlaczego nie wolno mnożyć nierówności przez mianownik, wspólny mianownik przy dodawaniu i odejmowaniu ułamków, zamiana ilorazu na iloczyn oraz konfrontacja z dziedziną.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "II.6",
+            "III.2",
+            "III.7"
+          ]
+        },
+        {
+          "id": "nierownosci-i-rownania-liniowe-z-parametrem",
+          "title": "Nierówności i równania liniowe z parametrem: dzielenie przez wyrażenie z parametrem bez gubienia przypadków",
+          "summary": "Rola niewiadomej i parametru, pełny podział osi parametru na trzy obszary znaków A(m) > 0, A(m) < 0 i A(m) = 0 oraz nierówności tożsamościowe i sprzeczne.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "III.5"
+          ]
+        },
+        {
+          "id": "nierownosci-kwadratowe-z-parametrem-i-znaki-pierwiastkow",
+          "title": "Nierówności kwadratowe z parametrem, wyróżnik i wzory Viète'a w badaniu znaków pierwiastków",
+          "summary": "Obowiązkowe sprawdzenie przypadku liniowego a(m) = 0, warunek stałego znaku paraboli dla każdego x oraz tłumaczenie warunków na znaki pierwiastków za pomocą wzorów Viète'a.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "III.3",
+            "III.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uklady-przeksztalcenia-i-powtorka-lo1",
+      "title": "Układy równań, przekształcenia funkcji i powtórka klasy I",
+      "summary": "Równania dwukwadratowe, układy równań liniowo-kwadratowych i dwóch okręgów, symetrie wykresów, złożenia funkcji oraz przekrojowa powtórka klasy I.",
+      "sections": [
+        "III",
+        "IV",
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "uklady-rownan-liniowo-kwadratowych-i-okregow",
+          "title": "Równania dwukwadratowe oraz układy równań liniowo-kwadratowych i okręgów",
+          "summary": "Podstawienie t = x² z warunkiem t ≥ 0, metoda podstawiania w układach prostej i paraboli oraz odejmowanie równań w układach dwóch okręgów.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "III.6"
+          ]
+        },
+        {
+          "id": "przeksztalcenia-wykresow-i-zlozenia-funkcji",
+          "title": "Symetrie wykresów y = −f(x) i y = f(−x) oraz złożenia funkcji g(f(x))",
+          "summary": "Symetria osiowa względem osi OX i osi OY, łączenie przekształceń z przesunięciami, kolejność działania w złożeniu funkcji oraz wyznaczanie dziedziny złożenia.",
+          "kind": "lekcja",
+          "status": "recenzja",
+          "minutes": 45,
+          "requirements": [
+            "V.1",
+            "V.2"
+          ]
+        },
+        {
+          "id": "powtorka-i-sprawdzian-matematyka-rozszerzona-lo1",
+          "title": "Powtórka i sprawdzian klasy I: logarytmy, wzory wyższych stopni, nierówności, parametr i złożenia",
+          "summary": "Mapa diagnostyczna najczęstszych błędów w nierównościach i algebrze, zestaw zadań otwartych krok po kroku oraz sprawdzian z całego materiału klasy I.",
+          "kind": "powtorka",
+          "status": "recenzja",
+          "minutes": 50,
+          "requirements": [
+            "II.2",
+            "II.4",
+            "II.5",
+            "II.6",
+            "III.1",
+            "III.2",
+            "III.3",
+            "III.4",
+            "III.5",
+            "III.6",
+            "III.7",
+            "V.1",
+            "V.2"
+          ]
+        }
+      ]
+    }
+  ]
+}

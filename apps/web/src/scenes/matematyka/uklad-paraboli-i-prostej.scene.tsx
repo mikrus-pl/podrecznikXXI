@@ -14,15 +14,24 @@
  *   ma równanie W(x) = tᵢ; prosta w zakazanym pasie (t < 0 dla x², √x, |x|; t < −9/4 dla x² − 3x; t = 0 dla 1/x)
  *   nie trafia w nic – to jest powód odrzucenia. `etap`: 0 – równanie i wykres bloku, 1 – proste t₁, t₂
  *   (✓ / ✗), 2 – rozwiązania x na osi i zapis. `sonda: true` – dodatkowa prosta t = `t` (suwak) z liczbą rozwiązań.
+ * Tryb "okregi" (zespół M1c, LO 1 rozsz. „uklady-rownan-liniowo-kwadratowych-i-okregow”; pozostałe tryby bez zmian):
+ *   dwa okręgi (1) o środku (a1, b1) i promieniu r1 (biały) oraz (2) o środku (a2, b2) i promieniu r2 (fiolet),
+ *   u góry ich równania w postaci x² + y² + Dx + Ey = F. `etap`: 0 – same okręgi (w panelu środki i promienie),
+ *   1 – równanie (1) − (2): kwadraty znikają, zostaje prosta (skrócona przez wspólny dzielnik), narysowana –
+ *   przechodzi przez punkty wspólne okręgów; 2 – podstawienie prostej do (1), Δ i pary (x, y) przy punktach.
+ *   Okręgi współśrodkowe: po odjęciu zostaje 0 = liczba (sprzeczność albo tożsamość) – prostej nie ma.
  *
  * Elementy (id → YAML `parts`):
  *   uklad: "krzywa", "prosta", "punkty", "rachunek";
- *   podstawienie: "wykres-t", "zakazane", "proste-t", "rozwiazania-x", "sonda", "rachunek".
+ *   podstawienie: "wykres-t", "zakazane", "proste-t", "rozwiazania-x", "sonda", "rachunek";
+ *   okregi: "okrag-1", "okrag-2", "prosta", "punkty", "rachunek".
  * Stan (`params` / `state` / `controls`): tryb ("uklad" | "podstawienie");
  *   uklad: krzywa ("parabola" | "okrag" | "hiperbola"), pa, pb, pc, r, k, ma (nachylenie prostej), n (wyraz wolny
  *   prostej; przeciąganie zmienia go przez setValue – w lekcji `n` musi być suwakiem `controls`), xmin, xmax,
  *   ymin, ymax (kadr – rozszerza się tak, żeby jednostki były równe), krok (dokładność przeciągania, 0,5);
- *   podstawienie: blok, ta, tb, tc, etap (0–2), sonda (bool), t (wartość sondy).
+ *   podstawienie: blok, ta, tb, tc, etap (0–2), sonda (bool), t (wartość sondy);
+ *   okregi: a1, b1, r1, a2, b2, r2 (domyślnie przykład z lekcji: (1, 2), 2 i (3, 4), 2), etap (0–2), xmin, xmax,
+ *   ymin, ymax (kadr, równe jednostki).
  */
 import type { RefObject } from "react";
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
@@ -150,6 +159,17 @@ function Podstawienie({ W, wide, fz, svgRef }: { W: number; wide: boolean; fz: n
     if (v !== tS) scene.setValue("t", v);
   });
   const sondaXs = B0.xz(tS).filter((x) => B0.ok(x));
+  // podpis sondy: w najszerszej luce między punktami wspólnymi (nie na wykresie); pod prostą, gdy prosta leży tuż pod osią x
+  const sondaTxt = `t = ${liczba(tS)}: ${sondaXs.length === 0 ? "brak x" : sondaXs.length === 1 ? "jedno x" : "dwa x"}`;
+  const sondaLab = (() => {
+    const ys = Y(tS) - Y(0) > 0 && Y(tS) - Y(0) < 36 ? Y(tS) + 21 * fz * 0.85 : Y(tS) - 8;
+    const xsPx = sondaXs.filter((x) => x >= xmin && x <= xmax).map(X).sort((a, b) => a - b);
+    if (!xsPx.length) return { x: L + 46, y: ys, anchor: "start" as const };
+    const brzegi = [L + 40, ...xsPx, R];
+    let best = 0;
+    for (let i = 1; i < brzegi.length - 1; i++) if (brzegi[i + 1]! - brzegi[i]! > brzegi[best + 1]! - brzegi[best]!) best = i;
+    return { x: (brzegi[best]! + brzegi[best + 1]!) / 2, y: ys, anchor: "middle" as const };
+  })();
 
   // panel
   type Row = { t: string; c: string; bold?: boolean };
@@ -265,8 +285,8 @@ function Podstawienie({ W, wide, fz, svgRef }: { W: number; wide: boolean; fz: n
       {sonda && (
         <SvgPart id="sonda" anchor={[L + 24, Y(tS) + 26]}>
           <line x1={L} x2={R} y1={Y(tS)} y2={Y(tS)} stroke={P.x} strokeWidth={2.2} strokeDasharray="10 5" />
-          <text x={L + 46} y={Y(tS) - 8} fontSize={14 * fz} fontWeight={700} fill={P.x} fontFamily={FONT} stroke={TLO} strokeWidth={4} paintOrder="stroke" pointerEvents="none">
-            t = {liczba(tS)}: {sondaXs.length === 0 ? "brak x" : sondaXs.length === 1 ? "jedno x" : "dwa x"}
+          <text x={sondaLab.x} y={sondaLab.y} textAnchor={sondaLab.anchor} fontSize={14 * fz} fontWeight={700} fill={P.x} fontFamily={FONT} stroke={TLO} strokeWidth={4} paintOrder="stroke" pointerEvents="none">
+            {sondaTxt}
           </text>
           {sondaXs.filter((x) => x >= xmin && x <= xmax).map((x, i) => (
             <circle key={i} cx={X(x)} cy={Y(tS)} r={6} fill={TLO} stroke={P.x} strokeWidth={2.5} pointerEvents="none" />
@@ -493,15 +513,295 @@ function Uklad({ W, wide, fz, svgRef }: { W: number; wide: boolean; fz: number; 
   );
 }
 
+/* ───────────────────────── tryb „okregi” (zespół M1c) ───────────────────────── */
+
+/** Okrąg o środku (a, b) i promieniu r w postaci x² + y² + Dx + Ey = F. */
+function okragOgolny(a: number, b: number, r: number) {
+  const D = -2 * a;
+  const E = -2 * b;
+  const F = r * r - a * a - b * b;
+  const parts = ["x² + y²"];
+  const term = (k: number, s: string) => {
+    if (Math.abs(k) < 1e-12) return;
+    parts.push(`${k < 0 ? "−" : "+"} ${Math.abs(k) === 1 ? "" : liczba(Math.abs(k))}${s}`);
+  };
+  term(D, "x");
+  term(E, "y");
+  return { D, E, F, t: `${parts.join(" ")} = ${liczba(F)}` };
+}
+
+/** Lewa strona Ax + By (bez zerowych wyrazów). */
+function liniowa(A: number, B: number): string {
+  const out: string[] = [];
+  const term = (k: number, s: string) => {
+    if (Math.abs(k) < 1e-12) return;
+    const abs = Math.abs(k);
+    const body = `${abs === 1 ? "" : liczba(abs)}${s}`;
+    out.push(out.length ? `${k < 0 ? "−" : "+"} ${body}` : `${k < 0 ? "−" : ""}${body}`);
+  };
+  term(A, "x");
+  term(B, "y");
+  return out.length ? out.join(" ") : "0";
+}
+
+function UkladOkregow({ W, wide, fz }: { W: number; wide: boolean; fz: number }) {
+  const a1 = num(useSceneValue("a1", 1), 1);
+  const b1 = num(useSceneValue("b1", 2), 2);
+  const r1 = Math.max(0.25, num(useSceneValue("r1", 2), 2));
+  const a2 = num(useSceneValue("a2", 3), 3);
+  const b2 = num(useSceneValue("b2", 4), 4);
+  const r2 = Math.max(0.25, num(useSceneValue("r2", 2), 2));
+  const etap = Math.max(0, Math.min(2, Math.round(num(useSceneValue("etap", 2), 2))));
+  const xmin0 = num(useSceneValue("xmin", -2.5), -2.5);
+  const xmax0 = num(useSceneValue("xmax", 8.5), 8.5);
+  const ymin0 = num(useSceneValue("ymin", -1.5), -1.5);
+  const ymax0 = num(useSceneValue("ymax", 9.5), 9.5);
+
+  const o1 = okragOgolny(a1, b1, r1);
+  const o2 = okragOgolny(a2, b2, r2);
+  // (1) − (2): Ax + By = C
+  let A = o1.D - o2.D;
+  let B = o1.E - o2.E;
+  let C = o1.F - o2.F;
+  const surowe = `${liniowa(A, B)} = ${liczba(C)}`;
+  const wspolsrodkowe = Math.abs(A) < 1e-9 && Math.abs(B) < 1e-9;
+  if (!wspolsrodkowe) {
+    if (A < 0 || (Math.abs(A) < 1e-12 && B < 0)) {
+      A = -A;
+      B = -B;
+      C = -C;
+    }
+    if (calk(A) && calk(B) && calk(C)) {
+      const g = gcd(gcd(Math.round(A), Math.round(B)), Math.round(C));
+      if (g > 1) {
+        A /= g;
+        B /= g;
+        C /= g;
+      }
+    }
+  }
+  const prostaTxt = wspolsrodkowe ? "" : `${liniowa(A, B)} = ${liczba(C)}`;
+
+  // podstawienie prostej do (1)
+  let qa = 0;
+  let qb = 0;
+  let qc = 0;
+  let zmienna = "x";
+  let podstTxt = "";
+  if (!wspolsrodkowe) {
+    if (Math.abs(B) > 1e-12) {
+      qa = A * A + B * B;
+      qb = -2 * A * C + o1.D * B * B - o1.E * A * B;
+      qc = C * C + o1.E * B * C - o1.F * B * B;
+      podstTxt = prostaZapis(-A / B, C / B);
+    } else {
+      const x0 = C / A;
+      zmienna = "y";
+      qa = 1;
+      qb = o1.E;
+      qc = x0 * x0 + o1.D * x0 - o1.F;
+      podstTxt = `x = ${ulamekKrotko(x0)}`;
+    }
+    if (qa < 0) {
+      qa = -qa;
+      qb = -qb;
+      qc = -qc;
+    }
+    if (calk(qa) && calk(qb) && calk(qc)) {
+      const g = gcd(gcd(Math.round(qa), Math.round(qb)), Math.round(qc));
+      if (g > 1) {
+        qa /= g;
+        qb /= g;
+        qc /= g;
+      }
+    }
+  }
+  const { xs: rozw, delta } = wspolsrodkowe ? { xs: [] as number[], delta: null } : pierwiastki(qa, qb, qc);
+  const pary: [number, number][] = wspolsrodkowe ? [] : rozw.map((v) => (Math.abs(B) > 1e-12 ? [v, (C - A * v) / B] : [C / A, v]));
+
+  // panel – wiersz z dwiema częściami łamie się na dwa, gdy w wąskim kadrze litery byłyby za drobne
+  const panelX = wide ? W - 300 : 16;
+  const panelW = wide ? 286 : W - 32;
+  const fsRow = wide ? 16 : 14.5 * fz;
+  const rowFs = (t: string) => Math.min(fsRow, panelW / Math.max(1, t.length * 0.55));
+  const rows: { t: string; c: string; bold?: boolean }[] = [];
+  const wiersz = (czesci: string[], c: string, bold = true) => {
+    const razem = czesci.join(" ");
+    if (czesci.length < 2 || rowFs(razem) >= fsRow * 0.86) rows.push({ t: razem, c, bold });
+    else czesci.forEach((t, i) => rows.push({ t, c, bold: bold && i === 0 }));
+  };
+  if (etap === 0) {
+    wiersz([`(1): środek (${liczba(a1)}, ${liczba(b1)}), r = ${liczba(r1)}`], P.text);
+    wiersz([`(2): środek (${liczba(a2)}, ${liczba(b2)}), r = ${liczba(r2)}`], P.y);
+  } else if (wspolsrodkowe) {
+    const sprz = Math.abs(C) > 1e-9;
+    wiersz([`(1) − (2):  0 = ${liczba(C)}`], P.warn);
+    wiersz(sprz ? ["sprzeczność – wspólny środek,", "brak punktów wspólnych"] : ["tożsamość – to ten sam okrąg"], P.warn, false);
+  } else {
+    wiersz(surowe !== prostaTxt ? [`(1) − (2): ${surowe}`, `→ ${prostaTxt}`] : [`(1) − (2): ${surowe}`], P.x);
+    if (etap >= 2) {
+      wiersz([`${podstTxt} do (1):`, `${trojmian(qa, qb, qc, zmienna)} = 0`], P.text);
+      if (delta !== null) {
+        const zero = Math.abs(delta) < 1e-9;
+        const c = zero ? P.y : delta > 0 ? P.accent : P.warn;
+        const d = `Δ = ${liczba(qb * qb)} − ${qa * qc < 0 ? `(${liczba(4 * qa * qc)})` : liczba(4 * qa * qc)} = ${liczba(delta, 2)}`;
+        const rodz = zero ? "→ jeden punkt wspólny" : delta > 0 ? "> 0 → dwa punkty wspólne" : "< 0 → brak punktów wspólnych";
+        if (wide) {
+          rows.push({ t: d, c, bold: true });
+          rows.push({ t: `Δ ${rodz}`, c });
+        } else wiersz([d, `Δ ${rodz}`], c);
+      }
+      if (pary.length) wiersz([pary.map(([u, v]) => para(u, v)).join(" i ")], P.accent);
+    }
+  }
+  const rowH = wide ? 30 : rows.length > 4 ? 21 : 23;
+
+  // kadr o równych jednostkach
+  const L = wide ? 30 : 16;
+  const R = wide ? W - 320 : W - 18;
+  const T = wide ? 84 : 80;
+  const Bp = wide ? H - 30 : 334 - Math.max(0, rows.length - 5) * rowH; // przy wielu wierszach rysunek jest niższy
+  const py0 = wide ? 112 : Bp + 33;
+  const pw = R - L;
+  const ph = Bp - T;
+  const s = Math.min(pw / (xmax0 - xmin0), ph / (ymax0 - ymin0));
+  const cx = (xmin0 + xmax0) / 2;
+  const cy = (ymin0 + ymax0) / 2;
+  const xmin = cx - pw / (2 * s);
+  const xmax = cx + pw / (2 * s);
+  const ymin = cy - ph / (2 * s);
+  const ymax = cy + ph / (2 * s);
+  const X = (v: number) => L + (v - xmin) * s;
+  const Y = (v: number) => Bp - (v - ymin) * s;
+  const fs = 13 * fz;
+  const lab = krokPodpisow(xmax - xmin, pw, 26 * fz);
+  const grid = lab >= 5 ? lab / 5 : 1;
+
+  // odcinek prostej w kadrze
+  let lin: [number, number, number, number] | null = null;
+  if (!wspolsrodkowe) {
+    if (Math.abs(B) > 1e-12) lin = [xmin, (C - A * xmin) / B, xmax, (C - A * xmax) / B];
+    else lin = [C / A, ymin, C / A, ymax];
+  }
+  // podpis prostej: przy końcu, który leży w kadrze najwyżej po lewej
+  let linLab: [number, number] | null = null;
+  if (lin) {
+    const pts: [number, number][] = [];
+    for (let i = 0; i <= 40; i++) {
+      const t = i / 40;
+      const px = lin[0] + (lin[2] - lin[0]) * t;
+      const py = lin[1] + (lin[3] - lin[1]) * t;
+      if (px >= xmin && px <= xmax && py >= ymin && py <= ymax) pts.push([px, py]);
+    }
+    if (pts.length) {
+      const k = pts.reduce((m, p) => (p[1] > m[1] ? p : m), pts[0]!);
+      linLab = [X(k[0]), Y(k[1])];
+    }
+  }
+
+
+  const glowaFs = (t: string) => Math.min(wide ? 21 : 20, (W - 30) / Math.max(1, t.length * 0.58));
+  const h1 = `(1)  ${o1.t}`;
+  const h2 = `(2)  ${o2.t}`;
+  // podpisy okręgów: (1) z lewej, (2) z prawej – z dala od osi i od punktów wspólnych
+  const e1: [number, number] = [X(a1 - r1) - 8, Y(b1) + 6 * fz];
+  const e2: [number, number] = [X(a2 + r2) + 8, Y(b2) + 6 * fz];
+
+  return (
+    <>
+      <text x={18} y={32} fontSize={glowaFs(h1)} fontWeight={700} fill={P.text} fontFamily={FONT_DISPLAY} pointerEvents="none">
+        {h1}
+      </text>
+      <text x={18} y={62} fontSize={glowaFs(h2)} fontWeight={700} fill={P.y} fontFamily={FONT_DISPLAY} pointerEvents="none">
+        {h2}
+      </text>
+      <defs>
+        <clipPath id="upp-o">
+          <rect x={L} y={T - 4} width={pw} height={ph + 8} />
+        </clipPath>
+      </defs>
+      <Osie L={L} R={R} T={T} B={Bp} X={X} Y={Y} xmin={xmin} xmax={xmax} ymin={ymin} ymax={ymax} dx={grid} dy={grid} lx={lab} ly={lab} fs={fs} />
+
+      <SvgPart id="okrag-1" anchor={[Math.max(L + 14, e1[0] - 6), Math.min(Bp - 14, e1[1] + 30)]}>
+        <g clipPath="url(#upp-o)">
+          <circle cx={X(a1)} cy={Y(b1)} r={r1 * s} fill={P.text} fillOpacity={0.04} stroke={P.text} strokeWidth={3.2} />
+          <circle cx={X(a1)} cy={Y(b1)} r={4} fill={P.text} />
+        </g>
+        <text x={e1[0]} y={e1[1]} textAnchor="end" fontSize={15 * fz} fontWeight={700} fill={P.text} fontFamily={FONT} stroke={TLO} strokeWidth={4} paintOrder="stroke" pointerEvents="none">
+          (1)
+        </text>
+      </SvgPart>
+      <SvgPart id="okrag-2" anchor={[Math.min(R - 14, e2[0] + 6), Math.max(T + 14, e2[1] - 30)]}>
+        <g clipPath="url(#upp-o)">
+          <circle cx={X(a2)} cy={Y(b2)} r={r2 * s} fill={P.y} fillOpacity={0.05} stroke={P.y} strokeWidth={3.2} />
+          <circle cx={X(a2)} cy={Y(b2)} r={4} fill={P.y} />
+        </g>
+        {e2[0] < R - 30 * fz && e2[1] > T + 10 && e2[1] < Bp && (
+          <text x={e2[0]} y={e2[1]} textAnchor="start" fontSize={15 * fz} fontWeight={700} fill={P.y} fontFamily={FONT} stroke={TLO} strokeWidth={4} paintOrder="stroke" pointerEvents="none">
+            (2)
+          </text>
+        )}
+      </SvgPart>
+
+      {etap >= 1 && lin && (
+        <SvgPart id="prosta" anchor={linLab ? [Math.min(R - 16, linLab[0] + 26), Math.max(T + 16, linLab[1] + 22)] : undefined}>
+          <g clipPath="url(#upp-o)">
+            <line x1={X(lin[0])} y1={Y(lin[1])} x2={X(lin[2])} y2={Y(lin[3])} stroke={P.x} strokeWidth={3} />
+            <line x1={X(lin[0])} y1={Y(lin[1])} x2={X(lin[2])} y2={Y(lin[3])} stroke="transparent" strokeWidth={18} />
+          </g>
+          {linLab && (
+            <text x={Math.min(R - 6, linLab[0] + 10)} y={Math.max(T + 18, linLab[1] + 18)} textAnchor={linLab[0] + 10 > R - 120 ? "end" : "start"} fontSize={15 * fz} fontWeight={700} fill={P.x} fontFamily={FONT} stroke={TLO} strokeWidth={4} paintOrder="stroke" pointerEvents="none">
+              {prostaTxt}
+            </text>
+          )}
+        </SvgPart>
+      )}
+
+      {etap >= 2 && (
+        <SvgPart id="punkty" anchor={pary.length ? [X(pary[pary.length - 1]![0]) + 24, Y(pary[pary.length - 1]![1]) + 26] : [X(a1) + 30, Y(b1) - 30]}>
+          {pary
+            .filter(([u, v]) => u >= xmin && u <= xmax && v >= ymin && v <= ymax)
+            .map(([u, v], i) => {
+              const prawo = u >= (a1 + a2) / 2 + 1e-9 ? true : u < (a1 + a2) / 2 - 1e-9 ? false : v < (b1 + b2) / 2;
+              return (
+                <g key={i} pointerEvents="none">
+                  <circle cx={X(u)} cy={Y(v)} r={8} fill={P.accent} stroke={TLO} strokeWidth={2.2} />
+                  <text x={X(u) + (prawo ? 13 : -13)} y={Y(v) + 5 * fz} textAnchor={prawo ? "start" : "end"} fontSize={15 * fz} fontWeight={700} fill={P.accent} fontFamily={FONT} stroke={TLO} strokeWidth={5} paintOrder="stroke">
+                    {para(u, v)}
+                  </text>
+                </g>
+              );
+            })}
+        </SvgPart>
+      )}
+
+      <SvgPart id="rachunek" anchor={[panelX + panelW - 12, py0 - 24]}>
+        <rect x={panelX - 6} y={py0 - rowH + 2} width={panelW} height={rows.length * rowH + 4} fill="transparent" />
+        {rows.map((rw, i) => (
+          <text key={i} x={panelX} y={py0 + i * rowH} fontSize={rowFs(rw.t)} fontWeight={rw.bold ? 700 : 600} fill={rw.c} fontFamily={FONT} pointerEvents="none" style={{ fontVariantNumeric: "tabular-nums" }}>
+            {rw.t}
+          </text>
+        ))}
+      </SvgPart>
+    </>
+  );
+}
+
 export default function UkladParaboliIProstej() {
-  const tryb = String(useSceneValue("tryb", "uklad")) === "podstawienie" ? "podstawienie" : "uklad";
+  const trybIn = String(useSceneValue("tryb", "uklad"));
+  const tryb = trybIn === "podstawienie" || trybIn === "okregi" ? trybIn : "uklad";
   const [svgRef, size] = useElementSize<SVGSVGElement>();
   const W = viewWidth(size, H, 360, 980);
   const wide = W >= 720;
   const fz = wide ? 1 : 1.3;
   return (
-    <SvgStage ref={svgRef} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={tryb === "uklad" ? "Układ równań: krzywa i prosta w układzie współrzędnych" : "Podstawienie: wykres bloku t i proste t = t₁, t = t₂"}>
-      {tryb === "uklad" ? <Uklad W={W} wide={wide} fz={fz} svgRef={svgRef} /> : <Podstawienie W={W} wide={wide} fz={fz} svgRef={svgRef} />}
+    <SvgStage
+      ref={svgRef}
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={tryb === "uklad" ? "Układ równań: krzywa i prosta w układzie współrzędnych" : tryb === "okregi" ? "Układ dwóch okręgów i prosta z odjęcia ich równań" : "Podstawienie: wykres bloku t i proste t = t₁, t = t₂"}
+    >
+      {tryb === "uklad" ? <Uklad W={W} wide={wide} fz={fz} svgRef={svgRef} /> : tryb === "okregi" ? <UkladOkregow W={W} wide={wide} fz={fz} /> : <Podstawienie W={W} wide={wide} fz={fz} svgRef={svgRef} />}
     </SvgStage>
   );
 }

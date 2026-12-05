@@ -6,6 +6,12 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.2] – 2026-12-05
+
+### Zmieniono
+- Lekcje `ciaglosc-i-wlasnosc-darboux`, `twierdzenie-o-trzech-prostopadlych` oraz `schemat-bernoullego`: dodano otwierające i kontekstowe zakładki przypomnienia (`recap`) odsyłające do tematów źródłowych, doprecyzowano założenia i pośrednie kroki dowodów oraz zróżnicowano układ odpowiedzi w quizach (po recenzji Carbon High).
+- Scena `trojkat-pascala-i-wybory`: nagłówki kolumn „skład” i „ustawienia na podium” nie nachodzą na siebie, a wiersz drogi na telefonie nie zasłania przycisku.
+
 ## [0.2.1] – 2026-12-01
 
 ### Poprawiono

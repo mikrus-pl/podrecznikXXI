@@ -161,6 +161,14 @@ Rzeczy, które działają, ale można je dopracować przy recenzji z nauczyciele
   „przy okazji” (błędy merytoryczne i formy rodzajowe); zostały personifikacje i nadmiar wykrzykników w tekstach Neona
   („przyroda rozwałkowała je jak naleśnik”, „genialny wynalazek”, „ucieczka cząsteczek”) – do korekty językowej.
   Wątki bez obrazu: przewodzenie ciepła w łyżeczce, przepławki i przejścia dla dużych zwierząt.
+- Matematyka rozszerzona LO kl. 1 (2026-12-05; 12 lekcji Neona, 4 nowe sceny, 8 rozszerzonych): każde osadzenie obejrzano
+  na zrzutach przy 1280 i 375 px. Nie sprawdzano trybu „Odkrywaj”, ograniczenia ruchu, ciemnego motywu, przeciągania
+  i układu po „Powiększ”. Napisy w scenach z wykresami mają na telefonie ok. 11–12 px. Do dopracowania: `kwadrat-wzorow`
+  ma w scenie własne przyciski „◀ Wstecz / Dalej ▶” (etapy), które mylą się z nawigacją przewodnika; trójkąt Pascala na telefonie jest gęsty (droga
+  przecina liczby); przy $A(m) = 0$ w `nierownosc-liniowa-z-parametrem` prosta zlewa się z osią x. Na telefonie w trybie `roznica` sceny 3D
+  `szescian-sumy-klocki` wynik nad rozsuniętymi blokami bywa ucięty u góry. Sporne w tekstach:
+  pytanie 2 quizu w `przeksztalcenia-wykresow-i-zlozenia-funkcji` używa funkcji logarytmicznej (klasa 2), zakładka
+  przypomnienia tej lekcji prowadzi do lekcji klasy 2; lekcja o układach deklaruje tylko wymaganie III.6.
 
 ## Co obowiązuje kiedy (macierz wdrażania)
 

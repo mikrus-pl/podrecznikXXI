@@ -14,14 +14,22 @@
  *   przycisk „następna droga” w scenie przechodzi po wszystkich C(n, k) drogach. Kliknięcie pola ustawia `n` i `k`
  *   (wtedy oba muszą być w `controls`).
  *
+ * Opcjonalny parametr widoku "trojkat" (dopisany przez zespół M1a, LO 1 rozsz. „trojkat-pascala-i-dwumian-newtona”):
+ * - `dwumian` (bool, domyślnie false – wszystko jak wyżej): droga czytana jako wybór liter z kolejnych nawiasów
+ *   (a + b)(a + b)…(a + b) – krok w lewo to „a”, w prawo to „b” (znaczki a/b na odcinkach drogi, podpowiedź przy
+ *   wierzchołku, obok wiersza n napis (a + b)ⁿ). Panel: wyraz C(n, k)·a^(n−k)·b^k, droga jako iloczyn liter,
+ *   przy `rodzice` – „ostatni nawias daje b albo a”.
+ * - `suma` (bool, domyślnie false): wiersz n obrysowany, w panelu suma wiersza = 2ⁿ (liczba wszystkich dróg).
+ *   Element "wiersz".
+ *
  * Elementy (id → YAML `parts`): wybory – "delegacje", "ustawienia", "licznik", "z-ania", "bez-ani";
- *   trojkat – "trojkat", "pole", "rodzice", "lustro", "droga", "wzor", "przycisk".
+ *   trojkat – "trojkat", "pole", "rodzice", "lustro", "droga", "wzor", "przycisk", "wiersz".
  * Stan (`params` / `state` / `controls`): widok, n, k, kolejnosc (bool), ania (bool), wiersze (2–10),
- *   rodzice (bool), symetria (bool), drogi (bool).
+ *   rodzice (bool), symetria (bool), drogi (bool), dwumian (bool), suma (bool).
  */
 import { useEffect, useState, type ReactNode } from "react";
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
-import { FONT, P, liczba, useElementSize, viewWidth } from "./plansza";
+import { FONT, P, liczba, sup, useElementSize, viewWidth } from "./plansza";
 
 const IMIONA = ["Ania", "Bartek", "Celina", "Dawid", "Ewa", "Franek"];
 const LITERY = ["A", "B", "C", "D", "E", "F"];
@@ -42,6 +50,11 @@ function newton(n: number, k: number): number {
   return Math.round(r);
 }
 const silnia = (k: number): number => (k <= 1 ? 1 : k * silnia(k - 1));
+/** Jednomian a^(n−k)·b^k zapisany z cyframi górnymi: a³b², a⁵, ab, b, 1. */
+function jednomian(n: number, k: number): string {
+  const pot = (lit: string, e: number) => (e === 0 ? "" : e === 1 ? lit : `${lit}${sup(e)}`);
+  return pot("a", n - k) + pot("b", k) || "1";
+}
 
 /** Wszystkie k-elementowe podzbiory {0…n−1} w porządku leksykograficznym. */
 function podzbiory(n: number, k: number): number[][] {
@@ -187,7 +200,7 @@ function Wybory({ W, VH }: { W: number; VH: number }) {
   const naglowek = (
     <g fontFamily={FONT} fontSize={14} fill={P.muted}>
       <text x={listX} y={18}>
-        {kompakt ? "skład" : `skład (${k} z ${n})`}
+        {kompakt || permX0 - listX < 98 ? "skład" : `skład (${k} z ${n})`}
       </text>
       <text x={permX0} y={18}>
         {kompakt ? `podia (${k}! = ${kf})` : `ustawienia na podium (${k}! = ${kf})`}
@@ -340,11 +353,13 @@ function Trojkat({ W, VH }: { W: number; VH: number }) {
   const symetria = bool(useSceneValue<unknown>("symetria", false), false);
   const drogi = bool(useSceneValue<unknown>("drogi", false), false);
   const ania = bool(useSceneValue<unknown>("ania", false), false);
+  const dwumian = bool(useSceneValue<unknown>("dwumian", false), false);
+  const suma = bool(useSceneValue<unknown>("suma", false), false);
   const [nrDrogi, setNrDrogi] = useState(0);
   useEffect(() => setNrDrogi(0), [n, k, scene.step]);
 
   const wide = W >= 680;
-  const panelH = wide ? 0 : drogi ? 112 : 84;
+  const panelH = wide ? 0 : drogi ? 124 : 84; // przy drodze: wiersz drogi nad przyciskiem, nie na nim
   const triW = wide ? W * 0.6 : W - 16;
   const triX = wide ? 10 : 8;
   const cw = Math.min(54, triW / (N + 1));
@@ -364,7 +379,9 @@ function Trojkat({ W, VH }: { W: number; VH: number }) {
     const last = punktyDrogi[punktyDrogi.length - 1]!;
     punktyDrogi.push({ r: s + 1, i: last.i + (prawo.has(s) ? 1 : 0) });
   }
-  const kodDrogi = Array.from({ length: n }, (_, s) => (prawo.has(s) ? "P" : "L")).join(" ");
+  const kodDrogi = dwumian
+    ? Array.from({ length: n }, (_, s) => (prawo.has(s) ? "b" : "a")).join(" · ")
+    : Array.from({ length: n }, (_, s) => (prawo.has(s) ? "P" : "L")).join(" ");
   const naDrodze = new Set(punktyDrogi.map((p) => `${p.r}-${p.i}`));
 
   const pola: ReactNode[] = [];
@@ -439,6 +456,32 @@ function Trojkat({ W, VH }: { W: number; VH: number }) {
     });
     sciezka = <polyline points={pts.join(" ")} fill="none" stroke={P.accent} strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" strokeOpacity={0.85} pointerEvents="none" />;
   }
+  /* dwumian: na każdym odcinku drogi litera wzięta z kolejnego nawiasu (w lewo „a”, w prawo „b”) */
+  const fsZn = Math.max(11, Math.min(13, cw * 0.26));
+  const znaczki: ReactNode[] = [];
+  if (drogi && dwumian && n > 0)
+    for (let s = 0; s < n; s++) {
+      const p1 = pos(punktyDrogi[s]!.r, punktyDrogi[s]!.i);
+      const b = prawo.has(s);
+      // znaczek w dolnym rogu pola, którym droga z niego wychodzi – nie zasłania liczb w polach
+      const mx = p1.x + (b ? 1 : -1) * cw * 0.36;
+      const my = p1.y + ch;
+      znaczki.push(
+        <g key={s} pointerEvents="none">
+          <circle cx={mx} cy={my} r={fsZn * 0.68} fill="#0b0a17" stroke={b ? C_LEWY : C_PRAWY} strokeWidth={1.6} />
+          <text x={mx} y={my} dy="0.34em" textAnchor="middle" fontSize={fsZn} fontWeight={700} fill={b ? C_LEWY : C_PRAWY} fontFamily={FONT}>
+            {b ? "b" : "a"}
+          </text>
+        </g>,
+      );
+    }
+  /* dwumian: podpowiedź przy wierzchołku i napis (a + b)ⁿ obok wiersza n */
+  const fsDw = Math.max(12, Math.min(15, cw * 0.3));
+  const apex = pos(0, 0);
+  const rowL = pos(n, 0);
+  const napisWiersza = n === 1 ? "(a + b)" : `(a + b)${sup(n)}`;
+  const napisX = rowL.x - cw * 0.52 - 8;
+  const zmiesciSie = napisX - napisWiersza.length * fsDw * 0.52 > 2;
 
   /* ── panel ── */
   const px = wide ? W * 0.63 : 12;
@@ -452,7 +495,25 @@ function Trojkat({ W, VH }: { W: number; VH: number }) {
       fs: fsW,
       part: "wzor",
     });
-  else linie.push({ items: [{ n, k, fill: P.accent }, { t: ` = ${wart}` }], fs: fsW, part: "wzor" });
+  else if (dwumian) {
+    const jd = jednomian(n, k);
+    linie.push({ items: [{ n, k, fill: P.accent }, { t: jd === "1" ? ` = ${wart}` : ` ${jd} = ${wart === 1 ? "" : wart}${jd}` }], fs: fsW, part: "wzor" });
+  } else linie.push({ items: [{ n, k, fill: P.accent }, { t: ` = ${wart}` }], fs: fsW, part: "wzor" });
+  if (rodzice && dwumian)
+    linie.push({
+      items: [
+        { t: "ostatni nawias: ", fill: P.muted },
+        { t: `b → ${newton(n - 1, k - 1)}`, fill: C_LEWY },
+        { t: "  ·  ", fill: P.muted },
+        { t: `a → ${newton(n - 1, k)}`, fill: C_PRAWY },
+      ],
+      fs: wide ? 16 : 14,
+      part: "rodzice",
+    });
+  if (suma) {
+    const wiersz = Array.from({ length: n + 1 }, (_, i) => newton(n, i));
+    linie.push({ items: [{ t: `${wiersz.join(" + ")} = ${liczba(2 ** n, 0)} = 2${sup(n)}` }], fs: wide ? 17 : 14, part: "wiersz" });
+  }
   if (rodzice && ania)
     linie.push({
       items: [
@@ -465,7 +526,11 @@ function Trojkat({ W, VH }: { W: number; VH: number }) {
     });
   if (symetria && n - k !== k) linie.push({ items: [{ n, k }, { t: " = " }, { n, k: n - k }, { t: ` (wybrać ${k} = zostawić ${n - k})` }], fs: wide ? 17 : 14, part: "lustro" });
   if (drogi)
-    linie.push({ items: [{ t: `droga ${ileDrog ? (nrDrogi % ileDrog) + 1 : 0} z ${liczba(ileDrog, 0)}: ${kodDrogi || "—"}` }], fs: wide ? 17 : 14, part: "droga" });
+    linie.push({
+      items: [{ t: `droga ${ileDrog ? (nrDrogi % ileDrog) + 1 : 0} z ${liczba(ileDrog, 0)}: ${kodDrogi || "—"}${dwumian && n > 0 ? ` = ${jednomian(n, k)}` : ""}` }],
+      fs: wide ? 17 : 14,
+      part: "droga",
+    });
 
   let ly = wide ? VH / 2 - linie.length * 22 - (drogi ? 26 : 0) + 10 : VH - panelH + 24;
   const panel = linie.map((l, i) => {
@@ -499,6 +564,38 @@ function Trojkat({ W, VH }: { W: number; VH: number }) {
       <SvgPart id="trojkat" anchor={[pos(N, 0).x - cw * 0.2, pos(N, 0).y - 8]}>
         <g>{pola}</g>
       </SvgPart>
+      {znaczki.length > 0 && <g>{znaczki}</g>}
+      {dwumian && (
+        <g pointerEvents="none" fontFamily={FONT} fontSize={fsDw} fontWeight={700}>
+          <text x={apex.x - cw * 0.5 - 4} y={apex.y + ch * 0.95} textAnchor="end" fill={C_PRAWY}>
+            a ↙
+          </text>
+          <text x={apex.x + cw * 0.5 + 4} y={apex.y + ch * 0.95} textAnchor="start" fill={C_LEWY}>
+            ↘ b
+          </text>
+          {zmiesciSie && (
+            <text x={napisX} y={rowL.y + ch / 2} dy="0.35em" textAnchor="end" fill={P.muted} fontWeight={600}>
+              {napisWiersza}
+            </text>
+          )}
+        </g>
+      )}
+      {suma && (
+        <SvgPart id="wiersz" anchor={[pos(n, n).x + cw * 0.6, pos(n, n).y + ch / 2]}>
+          <rect
+            x={pos(n, 0).x - cw * 0.52}
+            y={pos(n, 0).y - 3}
+            width={n * cw + cw * 1.04}
+            height={ch + 6}
+            rx={(ch + 6) * 0.35}
+            fill="none"
+            stroke={P.accent}
+            strokeWidth={2}
+            strokeDasharray="6 4"
+            pointerEvents="none"
+          />
+        </SvgPart>
+      )}
       <SvgPart id="pole" anchor={[sel.x + cw * 0.5, sel.y - 4]}>
         <rect x={sel.x - cw * 0.44} y={sel.y} width={cw * 0.88} height={ch} rx={ch * 0.3} fill="none" stroke={P.accent} strokeWidth={2.4} pointerEvents="none" />
       </SvgPart>

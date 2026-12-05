@@ -13,14 +13,26 @@ keywords: [schemat Bernoullego, próba Bernoullego, sukces, porażka, niezależn
 
 ## Test na chybił trafił
 
-Test ma $4$ pytania zamknięte, każde z czterema odpowiedziami, z których jedna jest poprawna. Ktoś nie przygotował się i zaznacza odpowiedzi losowo. Jaka jest szansa, że trafi **dokładnie dwie** poprawne? A **co najmniej jedną**?
+Test ma $4$ pytania zamknięte, każde z czterema odpowiedziami, z których dokładnie jedna jest poprawna. Rozwiązujesz test bez przygotowania i zaznaczasz wszystkie odpowiedzi losowo. Jaka jest szansa, że trafisz **dokładnie dwie** poprawne odpowiedzi? A **co najmniej jedną**?
 
 Każde pytanie to osobna, taka sama próba: trafienie z prawdopodobieństwem $\frac{1}{4}$, pudło z prawdopodobieństwem $\frac{3}{4}$. Wynik jednego pytania nie wpływa na inne. Takie powtarzane próby mają własną nazwę i własny wzór.
 
-```callout
-kind: wskazowka
-title: Na czym się opieramy
-text: 'Potrzebne będą symbol Newtona $\binom{n}{k}$ i mnożenie prawdopodobieństw zdarzeń niezależnych. Przypomnisz je sobie w lekcjach [Kombinatoryka: strategie zliczania i symbol Newtona](/lekcja/pp2026-lo-4-matematyka-rozszerzony/kombinatoryka-strategie-zliczania-i-symbol-newtona) oraz [Prawdopodobieństwo warunkowe i niezależność zdarzeń](/lekcja/pp2026-lo-4-matematyka-rozszerzony/prawdopodobienstwo-warunkowe-i-niezaleznosc).'
+```recap
+title: Zanim zaczniesz – odśwież kombinacje, niezależność i zdarzenie przeciwne
+prompt: Wzór Bernoullego łączy zliczanie wyborów za pomocą symbolu Newtona, mnożenie prawdopodobieństw zdarzeń niezależnych oraz metodę zdarzenia przeciwnego. Rozwiń potrzebną kartę.
+tabs:
+  - label: Symbol Newtona i kombinacje
+    text: 'Liczba sposobów wyboru $k$-elementowego podzbioru spośród $n$ różnych elementów (gdy kolejność wyboru nie ma znaczenia) wyraża się symbolem Newtona $\binom{n}{k} = \frac{n!}{k!(n - k)!}$ dla $0 \le k \le n$. W schemacie Bernoullego liczba $\binom{n}{k}$ zlicza dokładnie wszystkie ścieżki drzewa zawierające $k$ sukcesów w $n$ próbach.'
+    link: /lekcja/pp2026-lo-4-matematyka-rozszerzony/kombinatoryka-strategie-zliczania-i-symbol-newtona
+    linkLabel: Otwórz lekcję o kombinatoryce i symbolu Newtona
+  - label: Niezależność zdarzeń i mnożenie szans
+    text: 'Dwa zdarzenia $A$ i $B$ są niezależne, gdy zajście jednego zdarzenia nie zmienia prawdopodobieństwa zajścia drugiego – wówczas prawdopodobieństwo ich części wspólnej obliczasz jako iloczyn $P(A \cap B) = P(A) \cdot P(B)$. Tę samą regułę mnożenia stosujesz wzdłuż każdej ścieżki drzewa złożonej z $n$ niezależnych prób Bernoullego.'
+    link: /lekcja/pp2026-lo-4-matematyka-rozszerzony/prawdopodobienstwo-warunkowe-i-niezaleznosc
+    linkLabel: Otwórz lekcję o prawdopodobieństwie warunkowym i niezależności
+  - label: 'Zdarzenie przeciwne $P(A'') = 1 - P(A)$'
+    text: 'Zdarzenie przeciwne $A''$ zachodzi dokładnie wtedy, gdy zdarzenie $A$ nie zachodzi, a suma prawdopodobieństw obu zdarzeń jest równa $1$, skąd $P(A) = 1 - P(A'')$. W zadaniach ze schematem Bernoullego zdarzeniem przeciwnym do „co najmniej jeden sukces” jest zdarzenie „zero sukcesów”, czyli same porażki we wszystkich $n$ próbach.'
+    link: /lekcja/pp2026-lo-4-matematyka-podstawowy/prawdopodobienstwo-klasyczne
+    linkLabel: Otwórz lekcję o prawdopodobieństwie klasycznym
 ```
 
 ## Próba Bernoullego i schemat Bernoullego
@@ -29,9 +41,9 @@ text: 'Potrzebne będą symbol Newtona $\binom{n}{k}$ i mnożenie prawdopodobie�
 kind: definicja
 title: Próba i schemat Bernoullego
 text: |
-  **Próba Bernoullego** to doświadczenie o dwóch możliwych wynikach: **sukces** z prawdopodobieństwem $p$ i **porażka** z prawdopodobieństwem $q = 1 - p$.
+  **Próba Bernoullego** to doświadczenie o dwóch możliwych wynikach: **sukces** z prawdopodobieństwem $p$ ($0 < p < 1$) oraz **porażka** z prawdopodobieństwem $q = 1 - p$.
 
-  **Schemat Bernoullego** to $n$ **niezależnych** powtórzeń tej samej próby Bernoullego – z tym samym $p$ w każdym powtórzeniu. Liczbę sukcesów w $n$ próbach oznaczamy $S_n$.
+  **Schemat Bernoullego** to $n$ ($n \ge 1$) **niezależnych** powtórzeń tej samej próby Bernoullego – z tym samym prawdopodobieństwem sukcesu $p$ w każdym powtórzeniu. Liczbę sukcesów w $n$ próbach oznaczamy $S_n$.
 ```
 
 „Sukces” to tylko nazwa wyniku, który liczymy – może nim być trafienie, szóstka na kostce albo wadliwa żarówka. Ważne są dwa założenia: próby są niezależne, a $p$ się nie zmienia.
@@ -111,26 +123,41 @@ text: |
 ```steps
 title: Dlaczego właśnie tak
 steps:
-  - text: 'Weź jedną ustaloną ścieżkę z $k$ sukcesami, np. najpierw $k$ sukcesów, potem $n - k$ porażek.'
-  - text: 'Próby są niezależne, więc prawdopodobieństwo całej ścieżki to iloczyn: $k$ razy $p$ i $n - k$ razy $q$, czyli $p^k q^{n-k}$.'
-  - text: 'Każda inna ścieżka z $k$ sukcesami ma te same czynniki, tylko w innej kolejności – i ten sam iloczyn.'
+  - text: 'Weź jedną ustaloną ścieżkę z $k$ sukcesami, np. najpierw $k$ sukcesów, a potem $n - k$ porażek.'
+  - text: 'Próby są niezależne, więc prawdopodobieństwo całej ścieżki to iloczyn $k$ czynników równych $p$ oraz $n - k$ czynników równych $q$, czyli $p^k q^{n-k}$.'
+  - text: 'Każda inna ścieżka z $k$ sukcesami ma te same czynniki, tylko w innej kolejności – więc ma ten sam iloczyn prawdopodobieństw $p^k q^{n-k}$.'
   - text: 'Różnych ścieżek z $k$ sukcesami jest tyle, ile sposobów wyboru $k$ prób spośród $n$: $\binom{n}{k}$.'
   - title: Wniosek
-    text: 'Ścieżki to zdarzenia rozłączne, więc ich prawdopodobieństwa dodajemy: $\binom{n}{k}$ razy $p^kq^{n-k}$.'
+    text: 'Poszczególne ścieżki to zdarzenia rozłączne, więc ich prawdopodobieństwa dodajemy: $\binom{n}{k}$ razy $p^kq^{n-k}$.'
 done: Rozumiem
 ```
 
 ## Przykłady
 
+```recap
+title: Szybkie własności symbolu Newtona i zdarzenie przeciwne przed obliczeniami
+prompt: 'Przed rachunkami ze wzoru Bernoullego warto mieć pod ręką skrótowe własności symbolu $\binom{n}{k}$ oraz regułę przejścia do zdarzenia przeciwnego. Rozwiń potrzebną kartę.'
+tabs:
+  - label: 'Własności symbolu $\binom{n}{k}$ i symetria'
+    text: 'Dla dowolnej liczby naturalnej $n \ge 1$ zachodzą własności oszczędzające rozpisywanie silni: $\binom{n}{0} = 1$, $\binom{n}{n} = 1$, $\binom{n}{1} = n$ oraz $\binom{n}{n - 1} = n$. Dzięki regule symetrii $\binom{n}{k} = \binom{n}{n - k}$ wybór $k$ prób na sukcesy daje tyle samo możliwości co wybór $n - k$ prób na porażki – na przykład $\binom{5}{4} = \binom{5}{1} = 5$.'
+    link: /lekcja/pp2026-lo-1-matematyka-rozszerzony/trojkat-pascala-i-dwumian-newtona
+    linkLabel: Otwórz lekcję o trójkącie Pascala i dwumianie Newtona
+  - label: Skrót dla „co najmniej jednego sukcesu”
+    text: 'Zdarzenie $S_n \ge 1$ („co najmniej jeden sukces w $n$ próbach”) obejmuje przypadki $k = 1, 2, \ldots, n$, natomiast jego zdarzeniem przeciwnym jest pojedynczy przypadek $S_n = 0$ („zero sukcesów”, czyli same porażki). Ponieważ $\binom{n}{0} = 1$ oraz $p^0 = 1$ (dla $p > 0$), otrzymujesz $P(S_n = 0) = \binom{n}{0} p^0 q^n = q^n$, skąd $P(S_n \ge 1) = 1 - q^n$.'
+    link: /lekcja/pp2026-lo-4-matematyka-podstawowy/prawdopodobienstwo-klasyczne
+    linkLabel: Otwórz lekcję o prawdopodobieństwie klasycznym
+```
+
 ```derivation
 title: Przykład 1 – dwie szóstki w pięciu rzutach
 task: 'P(S_5 = 2), \quad p = \frac{1}{6}'
-idea: 'Pięć rzutów kostką to pięć niezależnych prób. Sukces to szóstka: $p = \frac{1}{6}$, $q = \frac{5}{6}$.'
+idea: 'Pięć rzutów kostką to pięć niezależnych prób. Sukces to wyrzucenie szóstki: $p = \frac{1}{6}$, $q = 1 - \frac{1}{6} = \frac{5}{6}$.'
 steps:
   - eq: 'P(S_5 = 2) = \binom{5}{2} \cdot \left(\frac{1}{6}\right)^2 \cdot \left(\frac{5}{6}\right)^3'
-    op: 'Liczymy: $\binom{5}{2} = 10$'
+    op: 'Obliczamy symbol Newtona $\binom{5}{2} = 10$ i potęgi ułamków'
+    why: '$\binom{5}{2} = \frac{5 \cdot 4}{2} = 10$, $\left(\frac{1}{6}\right)^2 = \frac{1}{36}$ oraz $\left(\frac{5}{6}\right)^3 = \frac{125}{216}$.'
   - eq: '= 10 \cdot \frac{1}{36} \cdot \frac{125}{216} = \frac{1250}{7776}'
-    op: 'Skracamy przez $2$'
+    op: 'Skracamy licznik i mianownik przez $2$'
   - eq: '= \frac{625}{3888}'
 final: 'P(S_5 = 2) = \frac{625}{3888} \approx 0{,}16'
 ```
@@ -139,54 +166,75 @@ final: 'P(S_5 = 2) = \frac{625}{3888} \approx 0{,}16'
 title: Przykład 2 – zakład kawalera de Méré
 intro: 'W XVII wieku francuski hazardzista, kawaler de Méré, zakładał się, że w czterech rzutach kostką wypadnie co najmniej jedna szóstka. Czy ten zakład był korzystny?'
 task: 'P(S_4 \ge 1), \quad p = \frac{1}{6}'
-idea: '„Co najmniej jedna” to cztery przypadki: $1, 2, 3$ albo $4$ szóstki. Zdarzenie przeciwne to tylko jeden przypadek: zero szóstek.'
+idea: '„Co najmniej jedna szóstka” to cztery przypadki: $1, 2, 3$ albo $4$ szóstki. Zdarzenie przeciwne obejmuje tylko jeden przypadek: zero szóstek ($S_4 = 0$).'
 steps:
   - eq: 'P(S_4 \ge 1) = 1 - P(S_4 = 0)'
-    op: 'Zero sukcesów: $\binom{4}{0} = 1$ i same porażki'
+    op: 'Stosujemy wzór Bernoullego dla $k = 0$'
+    why: 'Dla $k = 0$ zachodzi $\binom{4}{0} = 1$ oraz $\left(\frac{1}{6}\right)^0 = 1$, więc w iloczynie zostają same porażki: $\left(\frac{5}{6}\right)^4$.'
   - eq: '= 1 - \left(\frac{5}{6}\right)^4 = 1 - \frac{625}{1296}'
-  - eq: '= \frac{671}{1296}'
+    op: 'Sprowadzamy do wspólnego mianownika $1296$'
+  - eq: '= \frac{1296 - 625}{1296} = \frac{671}{1296}'
 final: 'P(S_4 \ge 1) = \frac{671}{1296} \approx 0{,}52'
-result: 'Prawdopodobieństwo jest trochę większe od $\frac{1}{2}$ – zakład był korzystny dla de Méré, ale tylko nieznacznie.'
+result: 'Prawdopodobieństwo jest nieco większe od $\frac{1}{2}$ – zakład był korzystny dla kawalera de Méré, choć przewaga była niewielka.'
 ```
 
 ```callout
 kind: zapamietaj
 title: Co najmniej i co najwyżej
 text: |
-  - $P(S_n \ge 1) = 1 - q^n$ – zawsze przez zdarzenie przeciwne.
-  - $P(S_n \ge k)$ i $P(S_n \le k)$ to sumy kilku wyrazów $P(S_n = j)$. Gdy składników jest dużo, policz zdarzenie przeciwne: $P(S_n \ge k) = 1 - P(S_n \le k - 1)$.
+  - $P(S_n \ge 1) = 1 - q^n$ – najwygodniej obliczać przez zdarzenie przeciwne (zero sukcesów).
+  - $P(S_n \ge k)$ i $P(S_n \le k)$ to sumy prawdopodobieństw $P(S_n = j)$. Gdy składników jest dużo, oblicz zdarzenie przeciwne: $P(S_n \ge k) = 1 - P(S_n \le k - 1)$ dla $1 \le k \le n$ oraz $P(S_n \le k) = 1 - P(S_n \ge k + 1)$ dla $0 \le k \le n - 1$.
 ```
 
 ```callout
 kind: uwaga
 title: Kiedy to NIE jest schemat Bernoullego
-text: 'Losujesz trzy kule **bez zwracania** z urny z $2$ białymi i $3$ czarnymi kulami. Szansa na białą kulę w drugim losowaniu zależy od wyniku pierwszego – próby nie są niezależne, a $p$ się zmienia. Wzoru Bernoullego tu nie stosujemy. Gdy losujemy **ze zwracaniem**, warunki są spełnione.'
+text: 'Losujesz trzy kule **bez zwracania** z urny zawierającej $2$ białe i $3$ czarne kule. Szansa na białą kulę w drugim losowaniu zależy od wyniku pierwszego losowania ($\frac{1}{4}$ po wylosowaniu białej kuli, a $\frac{1}{2}$ po wylosowaniu czarnej) – próby nie są niezależne, więc wzoru Bernoullego nie stosujemy. Gdy losujemy **ze zwracaniem**, po każdym losowaniu skład urny wraca do stanu początkowego i warunki schematu są spełnione.'
 ```
 
 ## Ćwiczenia
 
+```recap
+title: 'Przypomnienie przed ćwiczeniami: logarytmowanie nierówności'
+prompt: 'W zadaniach o minimalnej liczbie prób musisz rozwiązać nierówność z niewiadomą w wykładniku. Rozwiń kartę, jeśli chcesz przypomnieć własności logarytmów i zmianę zwrotu nierówności.'
+tabs:
+  - label: Logarytm liczby mniejszej od 1 i zmiana zwrotu
+    text: 'Dla podstawy $10 > 1$ funkcja $y = \log x$ jest rosnąca, a dla każdego $a > 0$ zachodzi $\log(a^n) = n \cdot \log a$. Jeśli jednak $0 < a < 1$, to $\log a < 0$ – dlatego przy dzieleniu obu stron nierówności przez $\log a$ odwracasz znak nierówności na przeciwny.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/logarytm
+    linkLabel: Otwórz lekcję o logarytmach
+  - label: Dzielenie nierówności przez liczbę ujemną
+    text: 'Gdy mnożysz lub dzielisz obie strony nierówności przez liczbę ujemną (na przykład przez $\log\frac{5}{6} < 0$), znak $<$ zmienia się na $>$, a znak $>$ na $<$. Przed podzieleniem zawsze sprawdź znak liczby, przez którą dzielisz.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-ii-5
+    linkLabel: Otwórz lekcję o nierównościach liniowych
+```
+
 ```reveal
 title: Zadanie 1 – trzy orły
 prompt: 'Rzucamy $6$ razy symetryczną monetą. Oblicz prawdopodobieństwo, że orzeł wypadnie dokładnie $3$ razy.'
-idea: 'Sześć niezależnych prób z $p = q = \frac{1}{2}$. Każda ścieżka ma prawdopodobieństwo $\left(\frac{1}{2}\right)^6$.'
+idea: 'Sześć niezależnych prób z $p = q = \frac{1}{2}$. Każda ścieżka ma prawdopodobieństwo $\left(\frac{1}{2}\right)^6 = \frac{1}{64}$.'
 steps:
   - eq: 'P(S_6 = 3) = \binom{6}{3} \cdot \left(\frac{1}{2}\right)^3 \cdot \left(\frac{1}{2}\right)^3'
-    op: '$\binom{6}{3} = 20$'
-  - eq: '= \frac{20}{64}'
+    op: 'Obliczamy $\binom{6}{3} = 20$ i łączymy potęgi $\left(\frac{1}{2}\right)^6 = \frac{1}{64}$'
+    why: '$\binom{6}{3} = \frac{6 \cdot 5 \cdot 4}{1 \cdot 2 \cdot 3} = 20$, a $\left(\frac{1}{2}\right)^3 \cdot \left(\frac{1}{2}\right)^3 = \left(\frac{1}{2}\right)^6 = \frac{1}{64}$.'
+  - eq: '= 20 \cdot \frac{1}{64} = \frac{20}{64}'
+    op: 'Skracamy licznik i mianownik przez $4$'
 final: 'P(S_6 = 3) = \frac{5}{16}'
 ```
 
 ```reveal
 title: Zadanie 2 – strzelec
 prompt: 'Strzelec trafia do celu z prawdopodobieństwem $0{,}8$, niezależnie przy każdym strzale. Oddaje $5$ strzałów. Oblicz prawdopodobieństwo, że trafi co najmniej $4$ razy.'
-hint: '„Co najmniej $4$” to $4$ albo $5$ trafień.'
-idea: 'Dodajemy dwa przypadki: dokładnie $4$ i dokładnie $5$ trafień; $p = 0{,}8$, $q = 0{,}2$.'
+hint: '„Co najmniej $4$” to dokładnie $4$ albo dokładnie $5$ trafień.'
+idea: 'Zdarzenia „$4$ trafienia” i „$5$ trafień” są rozłączne, więc dodajemy oba prawdopodobieństwa; $p = 0{,}8$, $q = 1 - 0{,}8 = 0{,}2$.'
 steps:
-  - eq: 'P(S_5 = 4) = \binom{5}{4} \cdot 0{,}8^4 \cdot 0{,}2 = 5 \cdot 0{,}4096 \cdot 0{,}2 = 0{,}4096'
-    op: 'Pięć trafień'
-  - eq: 'P(S_5 = 5) = 0{,}8^5 = 0{,}32768'
-    op: 'Dodajemy'
-  - eq: '0{,}4096 + 0{,}32768 = 0{,}73728'
+  - eq: 'P(S_5 \ge 4) = P(S_5 = 4) + P(S_5 = 5)'
+    op: 'Obliczamy $P(S_5 = 4)$ ze wzoru Bernoullego'
+  - eq: '\begin{gathered} P(S_5 = 4) = \binom{5}{4} \cdot 0{,}8^4 \cdot 0{,}2 \\ = 5 \cdot 0{,}4096 \cdot 0{,}2 = 0{,}4096 \end{gathered}'
+    op: 'Obliczamy $P(S_5 = 5)$ (wszystkie pięć strzałów celnych)'
+    why: 'Ponieważ $\binom{5}{5} = 1$ oraz $0{,}2^0 = 1$, wzór upraszcza się do $0{,}8^5$. Ponadto $5 \cdot 0{,}2 = 1$, więc $P(S_5 = 4) = 0{,}4096$.'
+  - eq: 'P(S_5 = 5) = \binom{5}{5} \cdot 0{,}8^5 \cdot 0{,}2^0 = 0{,}8^5 = 0{,}32768'
+    op: 'Dodajemy prawdopodobieństwa obu rozłącznych zdarzeń'
+  - eq: 'P(S_5 \ge 4) = 0{,}4096 + 0{,}32768 = 0{,}73728'
 final: 'P(S_5 \ge 4) = 0{,}73728'
 ```
 
@@ -194,16 +242,19 @@ final: 'P(S_5 \ge 4) = 0{,}73728'
 title: Zadanie 3 – ile rzutów?
 prompt: 'Ile co najmniej razy trzeba rzucić kostką, aby prawdopodobieństwo wyrzucenia co najmniej jednej szóstki było większe od $0{,}9$?'
 hint: 'Zapisz $P(S_n \ge 1)$ przez zdarzenie przeciwne.'
-idea: 'Szukamy najmniejszego $n$, dla którego $1 - \left(\frac{5}{6}\right)^n > 0{,}9$, czyli $\left(\frac{5}{6}\right)^n < 0{,}1$. Logarytmujemy obie strony.'
+idea: 'Korzystamy z $P(S_n \ge 1) = 1 - \left(\frac{5}{6}\right)^n$ i rozwiązujemy nierówność z niewiadomą $n$ w wykładniku za pomocą logarytmu dziesiętnego.'
 steps:
+  - eq: '1 - \left(\frac{5}{6}\right)^n > 0{,}9 \iff \left(\frac{5}{6}\right)^n < 0{,}1'
+    op: 'Logarytmujemy obie strony (logarytm dziesiętny)'
+    why: 'Funkcja $y = \log x$ jest rosnąca, więc zachowuje znak nierówności, a wykładnik $n$ przechodzi przed logarytm: $\log\left(\left(\frac{5}{6}\right)^n\right) = n \cdot \log\frac{5}{6}$.'
   - eq: 'n \cdot \log\frac{5}{6} < \log 0{,}1'
-    op: 'Dzielimy przez $\log\frac{5}{6}$ – liczbę ujemną, więc znak się odwraca'
-    why: '$\frac{5}{6} < 1$, więc $\log\frac{5}{6} < 0$.'
+    op: 'Dzielimy obie strony przez $\log\frac{5}{6}$'
+    why: 'Ponieważ $\frac{5}{6} < 1$, zachodzi $\log\frac{5}{6} < 0$. Dzielenie przez liczbę ujemną odwraca znak nierówności z $<$ na $>$.'
   - eq: 'n > \frac{\log 0{,}1}{\log \frac{5}{6}} \approx 12{,}6'
-    op: 'Sprawdzamy sąsiednie liczby całkowite'
-  - eq: '\left(\frac{5}{6}\right)^{12} \approx 0{,}112, \qquad \left(\frac{5}{6}\right)^{13} \approx 0{,}093'
+    op: 'Sprawdzamy sąsiednie liczby całkowite $n = 12$ i $n = 13$'
+  - eq: '\begin{gathered} \left(\frac{5}{6}\right)^{12} \approx 0{,}112 \implies P(S_{12} \ge 1) \approx 0{,}888 < 0{,}9 \\ \left(\frac{5}{6}\right)^{13} \approx 0{,}093 \implies P(S_{13} \ge 1) \approx 0{,}907 > 0{,}9 \end{gathered}'
 final: 'n = 13'
-result: 'Dopiero przy $13$ rzutach szansa na co najmniej jedną szóstkę przekracza $90\%$.'
+result: 'Dopiero od $13$ rzutów szansa na wyrzucenie co najmniej jednej szóstki przekracza $90\%$.'
 ```
 
 ## Sprawdź się
@@ -213,55 +264,55 @@ title: Schemat Bernoullego
 questions:
   - question: 'Które doświadczenie jest schematem Bernoullego?'
     options:
+      - text: 'losowanie $3$ kart z talii bez zwracania; sukces – as'
+        feedback: 'Bez zwracania prawdopodobieństwo wylosowania asa zmienia się po każdym losowaniu i zależy od wcześniejszych wyników.'
       - text: '$10$ rzutów kostką; sukces – wyrzucenie szóstki'
         correct: true
-        feedback: 'Rzuty są niezależne, a $p = \frac{1}{6}$ w każdym rzucie.'
-      - text: 'losowanie $3$ kart z talii bez zwracania; sukces – as'
-        feedback: 'Bez zwracania szansa na asa zmienia się po każdym losowaniu.'
+        feedback: 'Rzuty są niezależne, a prawdopodobieństwo sukcesu $p = \frac{1}{6}$ jest takie samo w każdym rzucie.'
       - text: 'jeden rzut monetą'
-        feedback: 'To pojedyncza próba Bernoullego. Schemat to $n$ jej powtórzeń.'
+        feedback: 'To pojedyncza próba Bernoullego. Schemat Bernoullego to $n$ niezależnych powtórzeń próby.'
   - question: 'Moneta symetryczna, $3$ rzuty. Jakie jest prawdopodobieństwo dokładnie jednego orła?'
     options:
       - text: '$\frac{3}{8}$'
         correct: true
-        feedback: '$\binom{3}{1} \cdot \left(\frac{1}{2}\right)^3 = \frac{3}{8}$.'
+        feedback: '$\binom{3}{1} \cdot \left(\frac{1}{2}\right)^1 \cdot \left(\frac{1}{2}\right)^2 = 3 \cdot \frac{1}{8} = \frac{3}{8}$.'
       - text: '$\frac{1}{8}$'
-        feedback: 'To prawdopodobieństwo jednej ścieżki. Ścieżek z jednym orłem są trzy.'
+        feedback: '$\frac{1}{8}$ to prawdopodobieństwo jednej ścieżki, a ścieżek z dokładnie jednym orłem są trzy.'
       - text: '$\frac{1}{3}$'
-        feedback: 'Liczba orłów od $0$ do $3$ to cztery wyniki, ale nie są jednakowo prawdopodobne.'
+        feedback: 'Możliwe liczby orłów ($0, 1, 2, 3$) nie mają jednakowych prawdopodobieństw.'
   - question: 'Ile ścieżek drzewa dla $5$ prób ma dokładnie $2$ sukcesy?'
     options:
+      - text: '$5$'
+        feedback: '$5 = \binom{5}{1}$ to liczba ścieżek z jednym sukcesem. Dla dwóch sukcesów wybierasz dwie próby spośród pięciu.'
+      - text: '$32$'
+        feedback: '$32 = 2^5$ to liczba wszystkich możliwych ścieżek w drzewie dla pięciu prób.'
       - text: '$10$'
         correct: true
-        feedback: '$\binom{5}{2} = 10$ – tyle jest sposobów wyboru dwóch prób spośród pięciu.'
-      - text: '$5$'
-        feedback: 'Pięć ścieżek ma jeden sukces: $\binom{5}{1} = 5$. Dla dwóch sukcesów wybierasz dwie próby.'
-      - text: '$32$'
-        feedback: '$32 = 2^5$ to liczba wszystkich ścieżek.'
+        feedback: '$\binom{5}{2} = \frac{5 \cdot 4}{2} = 10$ – tyle jest sposobów wyboru dwóch prób spośród pięciu.'
   - question: 'Prawdopodobieństwo co najmniej jednego sukcesu w $n$ próbach to:'
     options:
+      - text: '$n \cdot p$'
+        feedback: 'Dla dużych $n$ iloczyn $n \cdot p$ przekracza $1$, więc nie może oznaczać prawdopodobieństwa.'
+      - text: '$p^n$'
+        feedback: '$p^n$ to prawdopodobieństwo, że **wszystkie** $n$ prób kończy się sukcesem.'
       - text: '$1 - q^n$'
         correct: true
-        feedback: 'Zdarzenie przeciwne to same porażki – prawdopodobieństwo $q^n$.'
-      - text: '$n \cdot p$'
-        feedback: 'Dla dużych $n$ to wyrażenie przekracza $1$, więc nie może być prawdopodobieństwem.'
-      - text: '$p^n$'
-        feedback: 'To prawdopodobieństwo, że **wszystkie** próby kończą się sukcesem.'
+        feedback: 'Zdarzenie przeciwne do „co najmniej jednego sukcesu” to same porażki – o prawdopodobieństwie $q^n$.'
   - question: 'Dla $p = 0{,}1$ i $n = 2$ prawdopodobieństwo dwóch sukcesów wynosi:'
     options:
+      - text: '$0{,}2$'
+        feedback: 'Prawdopodobieństwa niezależnych prób mnożymy ($0{,}1 \cdot 0{,}1$), a nie dodajemy ($0{,}1 + 0{,}1$).'
       - text: '$0{,}01$'
         correct: true
-        feedback: '$\binom{2}{2} \cdot 0{,}1^2 \cdot 0{,}9^0 = 0{,}01$.'
-      - text: '$0{,}2$'
-        feedback: 'Prawdopodobieństwa niezależnych prób mnożymy, a nie dodajemy.'
+        feedback: '$\binom{2}{2} \cdot 0{,}1^2 \cdot 0{,}9^0 = 1 \cdot 0{,}01 \cdot 1 = 0{,}01$.'
       - text: '$0{,}18$'
-        feedback: 'To prawdopodobieństwo dokładnie jednego sukcesu: $2 \cdot 0{,}1 \cdot 0{,}9$.'
+        feedback: '$0{,}18 = 2 \cdot 0{,}1 \cdot 0{,}9$ to prawdopodobieństwo dokładnie jednego sukcesu.'
 ```
 
 ## Podsumowanie
 
-- Schemat Bernoullego to $n$ niezależnych powtórzeń próby o dwóch wynikach, z tym samym prawdopodobieństwem sukcesu $p$.
+- Schemat Bernoullego to $n$ niezależnych powtórzeń próby o dwóch wynikach (sukces, porażka), z tym samym prawdopodobieństwem sukcesu $p$ ($0 < p < 1$) w każdej próbie.
 - Każda ścieżka z $k$ sukcesami ma prawdopodobieństwo $p^kq^{n-k}$, a takich ścieżek jest $\binom{n}{k}$.
-- Wzór: $P(S_n = k) = \binom{n}{k} p^k q^{n-k}$.
-- „Co najmniej” i „co najwyżej” to sumy wyrazów; często szybciej policzyć zdarzenie przeciwne, np. $P(S_n \ge 1) = 1 - q^n$.
-- Losowanie bez zwracania nie jest schematem Bernoullego – próby nie są niezależne.
+- Wzór Bernoullego: $P(S_n = k) = \binom{n}{k} p^k q^{n-k}$, gdzie $q = 1 - p$.
+- Prawdopodobieństwa zdarzeń „co najmniej” i „co najwyżej” to sumy kilku wyrazów; gdy składników jest dużo, szybciej obliczyć zdarzenie przeciwne, np. $P(S_n \ge 1) = 1 - q^n$.
+- Losowanie bez zwracania nie jest schematem Bernoullego – próby nie są niezależne i prawdopodobieństwo sukcesu zmienia się w kolejnych próbach.

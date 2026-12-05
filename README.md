@@ -10,10 +10,10 @@ na polskich podstawach programowych **2024–2027** i wersjonowane w Git jak opr
 - **Przeglądarka podstawy programowej** i **macierz wdrażania** reform (która podstawa obowiązuje w której klasie).
 - **Baza wiedzy** (`knowledge/`) — rozporządzenia MEN, teksty, dane strukturalne, notatki o reformie „Kompas Jutra”, ramowe plany, egzaminy CKE.
 
-## Stan (2026-12-04)
+## Stan (2026-12-05)
 
-**55 podręczników, 1523 lekcje, 1432 z nich ze sceną interaktywną** (437 scen w `apps/web/src/scenes/`). Lekcji o różnej
-treści jest 910: 613 występuje w dwóch podręcznikach – do podstawy obowiązującej dziś i do nadchodzącej – z kodami
+**56 podręczników, 1535 lekcji, 1444 z nich ze sceną interaktywną** (441 scen w `apps/web/src/scenes/`). Lekcji o różnej
+treści jest 922: 613 występuje w dwóch podręcznikach – do podstawy obowiązującej dziś i do nadchodzącej – z kodami
 wymagań każdej z nich (opis przenosin: [docs/PRZENIESIENIE_LEKCJI_2026-12.md](docs/PRZENIESIENIE_LEKCJI_2026-12.md)).
 Bez sceny są celowo tylko sprawdziany, próbny egzamin ósmoklasisty i próbne arkusze maturalne.
 
@@ -53,6 +53,7 @@ lekcje obejmują wszystkie wymagania klasy; procent – jaką ich część.
 | Chemia, LO kl. 1, podstawa (PP 2026) | 26 – 57% wymagań klasy | 23 |
 | Chemia, LO kl. 2, podstawa (PP 2026) | 9 – 39% wymagań klasy | 9 |
 | Chemia, LO kl. 3, podstawa (PP 2026) | 13 – 42% wymagań klasy | 13 |
+| Matematyka, LO kl. 1, rozszerzenie (PP 2026) | 12 – komplet | 12 |
 | Matematyka, LO kl. 2, rozszerzenie (PP 2026) | 12 – komplet | 12 |
 | Matematyka, LO kl. 3, rozszerzenie (PP 2026) | 13 – komplet | 13 |
 | Matematyka, LO kl. 4, rozszerzenie (PP 2026) | 16 – komplet | 15 |

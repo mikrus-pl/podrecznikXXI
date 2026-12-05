@@ -234,7 +234,8 @@ function Model() {
   const xa1 = -S / 2 + (roznica ? a - b : a) * U;
   const xb1 = S / 2;
   // podpis nad modelem: nad najwyższym klockiem (w różnicy na etapie 1 nad odlatującym narożnikiem b³)
-  const top = (roznica ? (etap === 2 ? (a - b) * U : etap === 1 ? S + GAP * 2.2 : S) : S + (etap >= 1 ? GAP : 0)) + 0.75;
+  // nad płaską płytą (różnica, etap 2) wynik stoi wyżej – inaczej nachodzi na podpisy klocków (a², ab, b²)
+  const top = (roznica ? (etap === 2 ? (a - b) * U : etap === 1 ? S + GAP * 2.2 : S) : S + (etap >= 1 ? GAP : 0)) + (roznica && etap === 2 ? 1.45 : 0.75);
 
   const V = { a3: a ** 3, a2b: a * a * b, ab2: a * b * b, b3: b ** 3 };
 

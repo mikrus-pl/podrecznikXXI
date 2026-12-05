@@ -15,7 +15,8 @@
  * Elementy (id → YAML `parts`): prosta-1, prosta-2, punkt-wspolny, rachunek, osie (uklad); punkty, lustro (lustro);
  * nierownosc, punkt-probny, polprosta, kraniec (nierownosc).
  * Stan: tryb ("uklad" | "lustro" | "nierownosc"), a1, b1, c1, a2, b2, c2 (liczby), etap (0–2),
- * przyklad ("5-3x<=17" | "3x<=-12" | "4-2x<10" | "2(x-3)>=5x+3"), x (punkt próbny).
+ * przyklad ("5-3x<=17" | "3x<=-12" | "4-2x<10" | "2(x-3)>=5x+3" | "-2x>6" | "3x>6" – dwa ostatnie: zespół M1b,
+ * LO 1 rozszerzony), x (punkt próbny).
  */
 import { useRef, type PointerEvent, type RefObject } from "react";
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
@@ -55,6 +56,9 @@ const PRZYKLADY: Record<string, { tekst: string; p1: number; q1: number; znak: Z
   "3x<=-12": { tekst: "3x ≤ −12", p1: 3, q1: 0, znak: "<=", p2: 0, q2: -12, krok1: "" },
   "4-2x<10": { tekst: "4 − 2x < 10", p1: -2, q1: 4, znak: "<", p2: 0, q2: 10, krok1: "| − 4" },
   "2(x-3)>=5x+3": { tekst: "2(x − 3) ≥ 5x + 3", p1: 2, q1: -6, znak: ">=", p2: 5, q2: 3, krok1: "| − 5x + 6" },
+  // zespół M1b – LO 1 rozszerzony: (m − 2)x > 6 dla m = 0 i m = 5
+  "-2x>6": { tekst: "−2x > 6", p1: -2, q1: 0, znak: ">", p2: 0, q2: 6, krok1: "" },
+  "3x>6": { tekst: "3x > 6", p1: 3, q1: 0, znak: ">", p2: 0, q2: 6, krok1: "" },
 };
 const ZN: Record<Znak, string> = { "<": "<", "<=": "≤", ">": ">", ">=": "≥" };
 const FLIP: Record<Znak, Znak> = { "<": ">", "<=": ">=", ">": "<", ">=": "<=" };
@@ -444,7 +448,9 @@ function Nierownosc({ W, narrow, etap, svg }: { W: number; narrow: boolean; etap
 
   const y0 = narrow ? 330 : 320;
   const rows: { t: string; note?: string; c: string; nc?: string }[] = [{ t: ex.tekst, c: P.text }];
-  if (etap >= 1) rows.push({ t: `${wspX(Pc)} ${ZN[ex.znak]} ${liczba(Qc)}`, note: ex.krok1, c: P.text, nc: P.muted });
+  // etap 1 (wyrazy z x na lewo) pomijamy, gdy nic nie zmienia – np. „3x ≤ −12” albo „−2x > 6” (bez powtórzonego wiersza)
+  const wiersz1 = `${wspX(Pc)} ${ZN[ex.znak]} ${liczba(Qc)}`;
+  if (etap >= 1 && !(ex.krok1 === "" && wiersz1 === ex.tekst)) rows.push({ t: wiersz1, note: ex.krok1, c: P.text, nc: P.muted });
   if (etap >= 2)
     rows.push({
       t: `x ${ZN[zKon]} ${ulamek(kr)}`,

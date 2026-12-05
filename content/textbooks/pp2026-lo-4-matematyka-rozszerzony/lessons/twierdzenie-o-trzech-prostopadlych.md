@@ -13,19 +13,31 @@ keywords: [prosta prostopadła do płaszczyzny, rzut prostokątny, pochyła, twi
 
 ## Maszt i krawężnik
 
-Na płaskim placu stoi pionowy maszt. Przez plac biegnie prosty krawężnik. Najkrótsza droga od stopy masztu do krawężnika biegnie wzdłuż odcinka prostopadłego do krawężnika. Ten odcinek kończy się w punkcie $A$.
+Na płaskim placu stoi pionowy maszt. Przez plac, w pewnej odległości od stopy masztu, biegnie prosty krawężnik. Najkrótsza droga od stopy masztu do krawężnika prowadzi wzdłuż odcinka prostopadłego do krawężnika, który kończy się w punkcie $A$.
 
-Teraz napnij linę od szczytu masztu do punktu $A$. Czy lina też jest prostopadła do krawężnika? Wygląda na to, że tak – ale lina nie leży na placu, tylko biegnie ukośnie w powietrzu. Na tej lekcji udowodnisz, że odpowiedź brzmi „tak”, i zobaczysz, do czego to się przydaje w bryłach.
+Teraz napnij linę od szczytu masztu do punktu $A$. Czy lina też jest prostopadła do krawężnika? Wygląda na to, że tak – choć lina nie leży na placu, tylko biegnie ukośnie w powietrzu. Na tej lekcji udowodnisz, że odpowiedź brzmi „tak”, i zobaczysz, jak ta zależność pozwala wyznaczać kąty oraz odległości w bryłach.
 
-```callout
-kind: wskazowka
-title: Na czym się opieramy
-text: 'Kąt nachylenia odcinka i ściany do podstawy znasz z lekcji [Kąty w graniastosłupach i ostrosłupach](/lekcja/pp2026-lo-4-matematyka-podstawowy/katy-w-graniastoslupach-i-ostroslupach). Tam przyjmowaliśmy kilka faktów bez dowodu – teraz je uzasadnimy.'
+```recap
+title: Zanim zaczniesz – odśwież kąty w bryłach i trygonometrię
+prompt: Twierdzenie o trzech prostopadłych porządkuje uzasadnienia dotyczące kątów w ostrosłupach i graniastosłupach oraz prowadzi wprost do obliczeń w trójkątach prostokątnych. Rozwiń potrzebną kartę.
+tabs:
+  - label: Kąty w graniastosłupach i ostrosłupach
+    text: 'Kąt między prostą ukośną a płaszczyzną to kąt ostry między tą prostą a jej rzutem prostokątnym na daną płaszczyznę (gdy prosta jest prostopadła do płaszczyzny, kąt wynosi $90^\circ$, a gdy jest do niej równoległa lub w niej leży – $0^\circ$). Kąt dwuścienny między ścianą boczną a podstawą mierzymy między dwiema półprostymi (jedną leżącą w ścianie bocznej, drugą w podstawie) wychodzącymi z jednego punktu krawędzi podstawy i prostopadłymi do tej krawędzi. Na tej lekcji udowodnisz, dlaczego w ostrosłupie prawidłowym te dwie półproste spotykają się w środku krawędzi podstawy.'
+    link: /lekcja/pp2026-lo-4-matematyka-podstawowy/katy-w-graniastoslupach-i-ostroslupach
+    linkLabel: Otwórz lekcję o kątach w graniastosłupach i ostrosłupach
+  - label: Sinus, cosinus i tangens w trójkącie prostokątnym
+    text: 'Dla kąta ostrego $\alpha$ w trójkącie prostokątnym o przyprostokątnej naprzeciwległej $a$, przyprostokątnej przyległej $b$ i przeciwprostokątnej $c$ zachodzą wzory: $\sin \alpha = \frac{a}{c}$, $\cos \alpha = \frac{b}{c}$ oraz $\operatorname{tg} \alpha = \frac{a}{b}$. W zadaniach ze stereometrii najpierw wskazujesz trójkąt prostokątny zawierający wysokość bryły, a dopiero potem zapisujesz odpowiedni stosunek długości boków.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-iv-2
+    linkLabel: Otwórz lekcję o trygonometrii kąta ostrego
+  - label: Jak pisać dowody geometryczne
+    text: 'Poprawny dowód geometryczny zaczyna się od wyraźnego wypisania założeń (na przykład prostopadłości prostej do płaszczyzny lub własności podstawy bryły) i w każdym kroku podaje twierdzenie, z którego wynika kolejny wniosek. Zamiast ogólnikowego stwierdzenia, że dwa odcinki wyglądają na prostopadłe, wskazujesz dwie przecinające się proste, do których dana prosta jest prostopadła.'
+    link: /lekcja/pp2026-lo-4-matematyka-podstawowy/jak-pisac-uzasadnienia-i-dowody
+    linkLabel: Otwórz lekcję o pisaniu uzasadnień i dowodów
 ```
 
 ## Prosta prostopadła do płaszczyzny
 
-Maszt jest prostopadły do placu. Co to właściwie znaczy? Maszt tworzy kąt prosty z każdą prostą narysowaną na placu – zarówno z tą, która przechodzi przez jego stopę, jak i z każdą inną (wtedy mierzymy kąt między kierunkami prostych).
+Maszt jest prostopadły do placu. Co to właściwie znaczy? Maszt tworzy kąt prosty z każdą prostą narysowaną na placu – zarówno z tą, która przechodzi przez jego stopę, jak i z każdą inną prostą płaszczyzny (dla prostych skośnych jest to kąt między prostymi równoległymi do nich i przecinającymi się w jednym punkcie).
 
 ```callout
 kind: definicja
@@ -33,7 +45,7 @@ title: Prosta prostopadła do płaszczyzny
 text: |
   Prosta $l$ jest **prostopadła do płaszczyzny** $\pi$ ($l \perp \pi$), gdy jest prostopadła do każdej prostej leżącej w tej płaszczyźnie.
 
-  Punkt $P'$, w którym prosta prostopadła do $\pi$ przechodząca przez $P$ przebija płaszczyznę, to **rzut prostokątny** punktu $P$ na $\pi$. Długość $|PP'|$ to odległość punktu $P$ od płaszczyzny.
+  Punkt $P'$, w którym prosta prostopadła do $\pi$ przechodząca przez $P$ przecina płaszczyznę $\pi$, to **rzut prostokątny** punktu $P$ na $\pi$. Dla punktu $P \notin \pi$ długość $|PP'|$ to odległość punktu $P$ od płaszczyzny $\pi$ (gdy $P \in \pi$, rzutem jest sam punkt $P$, a odległość wynosi $0$).
 ```
 
 Sprawdzanie „każdej prostej” byłoby niewykonalne. Na szczęście wystarczą dwie.
@@ -44,7 +56,7 @@ title: Kryterium prostopadłości prostej do płaszczyzny
 text: 'Jeżeli prosta jest prostopadła do **dwóch przecinających się** prostych płaszczyzny, to jest prostopadła do tej płaszczyzny.'
 ```
 
-Tak sprawdza się pion słupka na budowie: przykłada się ekierkę z dwóch różnych stron. Jedna ekierka nie wystarcza – słupek może być prostopadły do jednej prostej, a mimo to przechylony w drugą stronę.
+Tak sprawdza się pion słupka na budowie: przykłada się ekierkę w dwóch różnych, nierównoległych kierunkach. Jedna ekierka nie wystarcza – słupek może być prostopadły do jednej prostej, a mimo to przechylony w bok.
 
 ## Rzut i pochyła
 
@@ -83,7 +95,7 @@ steps:
     focus: katy
     state: { etap: 3, t: 1.5, proste: false, sigma: false, obrot: 25 }
   - title: Płaszczyzna σ
-    text: 'Pionowa płaszczyzna $\sigma$ zawiera maszt $PP''$, rzut $P''A$ i pochyłą $PA$. Dla $X = A$ prosta $k$ przebija ją pod kątem prostym – to klucz do dowodu.'
+    text: 'Pionowa płaszczyzna $\sigma$ zawiera maszt $PP''$, rzut $P''A$ i pochyłą $PA$. Dla $X = A$ prosta $k$ przebija płaszczyznę $\sigma$ pod kątem prostym – i ta prostopadłość jest kluczem do dowodu.'
     focus: sigma
     state: { etap: 3, t: 0, proste: false, sigma: true, obrot: 60 }
 parts:
@@ -120,7 +132,7 @@ parts:
 kind: definicja
 title: Twierdzenie o trzech prostopadłych
 text: |
-  Niech $PP' \perp \pi$, gdzie $P' \in \pi$, i niech prosta $k$ leży w płaszczyźnie $\pi$. Dla punktu $A \in k$, $A \neq P'$:
+  Niech punkt $P$ leży poza płaszczyzną $\pi$ ($P \notin \pi$), niech $PP' \perp \pi$, gdzie $P' \in \pi$, i niech prosta $k$ leży w płaszczyźnie $\pi$. Dla punktu $A \in k$, $A \neq P'$:
 
   $$
   P'A \perp k \iff PA \perp k
@@ -134,20 +146,20 @@ Nazwa pochodzi od trzech par prostopadłych: $PP' \perp \pi$, $P'A \perp k$ i $P
 ```steps
 title: Dowód
 steps:
-  - text: 'Załóż, że $P''A \perp k$. Prosta $PP''$ jest prostopadła do płaszczyzny $\pi$, a $k$ leży w $\pi$ – więc także $PP'' \perp k$.'
-  - text: 'Proste $PP''$ i $P''A$ przecinają się w punkcie $P''$ i wyznaczają płaszczyznę $\sigma$.'
-  - text: 'Prosta $k$ jest prostopadła do dwóch przecinających się prostych płaszczyzny $\sigma$. Z kryterium: $k \perp \sigma$.'
-  - text: 'Pochyła $PA$ leży w płaszczyźnie $\sigma$, bo $P$ i $A$ do niej należą. Prosta prostopadła do płaszczyzny jest prostopadła do każdej prostej tej płaszczyzny: $k \perp PA$.'
+  - text: 'Załóż, że $P''A \perp k$. Ponieważ prosta $PP''$ jest prostopadła do płaszczyzny $\pi$, a prosta $k$ leży w $\pi$, z definicji prostopadłości prostej do płaszczyzny wynika, że $PP'' \perp k$.'
+  - text: 'Proste $PP''$ i $P''A$ przecinają się w punkcie $P''$; ponieważ $P \notin \pi$ oraz $A \neq P''$, punkty $P$, $P''$ i $A$ nie leżą na jednej prostej i wyznaczają dokładnie jedną płaszczyznę $\sigma$.'
+  - text: 'Prosta $k$ jest prostopadła do dwóch przecinających się prostych $PP''$ i $P''A$ płaszczyzny $\sigma$. Z kryterium prostopadłości prostej do płaszczyzny wynika, że $k \perp \sigma$.'
+  - text: 'Pochyła $PA$ leży w płaszczyźnie $\sigma$, bo punkty $P$ i $A$ do niej należą. Z definicji prostopadłości prostej do płaszczyzny zachodzi $k \perp PA$, czyli $PA \perp k$.'
   - title: Twierdzenie odwrotne
-    text: 'Gdy $PA \perp k$, rozumujemy tak samo: $k$ jest prostopadła do $PP''$ i do $PA$, więc do płaszczyzny $\sigma$, a stąd do leżącego w niej rzutu $P''A$.'
+    text: 'Gdy $PA \perp k$, prosta $k$ jest prostopadła do dwóch przecinających się w punkcie $P$ prostych $PP''$ oraz $PA$ płaszczyzny $\sigma$. Z kryterium wynika $k \perp \sigma$, a ponieważ rzut $P''A$ leży w $\sigma$, otrzymujemy $P''A \perp k$.'
 done: Rozumiem
 ```
 
-Wracamy do masztu. Jeśli maszt ma $12\ \text{m}$, a jego stopa jest $5\ \text{m}$ od krawężnika, to lina do punktu $A$ jest prostopadła do krawężnika i ma długość $\sqrt{12^2 + 5^2} = 13\ \text{m}$ – trójkąt $PP'A$ jest prostokątny, bo $PP' \perp P'A$. To jest **odległość szczytu masztu od krawężnika**: najkrótszy odcinek od punktu do prostej w przestrzeni.
+Wracamy do masztu. Jeśli maszt ma $12\ \text{m}$, a jego stopa znajduje się $5\ \text{m}$ od krawężnika, to lina napięta do punktu $A$ jest prostopadła do krawężnika i ma długość $\sqrt{12^2 + 5^2} = 13\ \text{m}$, ponieważ trójkąt $PP'A$ jest prostokątny przy wierzchołku $P'$ ($PP' \perp P'A$). Liczba $|PA| = 13\ \text{m}$ jest **odległością szczytu masztu od krawężnika** – odcinek $PA$ jest najkrótszym odcinkiem łączącym punkt $P$ z prostą $k$ w przestrzeni.
 
 ## Zastosowanie: nachylenie ściany bocznej ostrosłupa
 
-Kąt nachylenia ściany bocznej do podstawy to kąt między dwiema półprostymi, które wychodzą z jednego punktu krawędzi podstawy i są **prostopadłe do tej krawędzi** – jedna leży w ścianie, druga w podstawie. W ostrosłupie prawidłowym czworokątnym bierzemy środek $M$ krawędzi $BC$. Odcinek $OM$ łączy środek podstawy ze środkiem boku kwadratu, więc $OM \perp BC$. Wysokość $SO$ jest prostopadła do podstawy. Z twierdzenia o trzech prostopadłych $SM \perp BC$ – a więc kąt $SMO$ jest szukanym kątem.
+Kąt nachylenia ściany bocznej do podstawy to kąt dwuścienny między dwiema półprostymi, które wychodzą z jednego punktu krawędzi podstawy i są **prostopadłe do tej krawędzi** – jedna półprosta leży w ścianie bocznej, a druga w podstawie. W ostrosłupie prawidłowym czworokątnym wysokość $SO$ jest prostopadła do podstawy i pada na środek $O$ kwadratu $ABCD$. Bierzemy środek $M$ krawędzi $BC$. Ponieważ trójkąt $OBC$ jest równoramienny ($|OB| = |OC|$), odcinek $OM$ łączący $O$ ze środkiem $M$ boku $BC$ jest prostopadły do $BC$ ($OM \perp BC$). Z twierdzenia o trzech prostopadłych wynika wtedy $SM \perp BC$ – a więc kąt $SMO$ jest szukanym kątem nachylenia ściany bocznej do podstawy.
 
 ```scene
 model: matematyka/trzy-prostopadle
@@ -172,7 +184,7 @@ steps:
     focus: kat-sciany
     state: { t: 0, obrot: 55 }
   - title: Poza środkiem krawędzi
-    text: 'Przesuń $M$ poza środek. Odcinek $OM$ przestaje być prostopadły do $BC$ – i $SM$ też. Kąt $SMO$ nie mierzy wtedy nachylenia ściany.'
+    text: 'Przesuń $M$ poza środek. Odcinek $OM$ przestaje być prostopadły do $BC$, a z twierdzenia odwrotnego do twierdzenia o trzech prostopadłych odcinek $SM$ również nie jest już prostopadły do $BC$. Kąt $SMO$ nie mierzy wtedy nachylenia ściany.'
     focus: katy
     state: { t: 1.5, obrot: 35 }
 parts:
@@ -199,56 +211,95 @@ parts:
     text: 'Kąt nachylenia ściany bocznej do podstawy.'
 ```
 
+```recap
+title: 'Przypomnienie przed obliczeniami: kwadrat i trójkąt równoboczny w podstawie'
+prompt: W zadaniach o ostrosłupach i sześcianach rzutem wysokości na podstawę jest środek figury podstawy, a długości odcinków w podstawie wyznaczasz ze znanych własności kwadratu i trójkąta równobocznego. Rozwiń potrzebną kartę.
+tabs:
+  - label: 'Kwadrat: przekątna i odległość środka od boku'
+    text: 'W kwadracie o boku długości $a$ przekątne mają długość $d = a\sqrt{2}$, są do siebie prostopadłe i dzielą się na połowy w środku symetrii $O$. Odległość środka kwadratu $O$ od dowolnego boku (długość odcinka $OM$, gdzie $M$ jest środkiem boku) wynosi $\frac{a}{2}$, a odległość środka $O$ od wierzchołka wynosi $\frac{a\sqrt{2}}{2}$.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/katy-i-przekatne-czworokatow
+    linkLabel: Otwórz lekcję o kątach i przekątnych czworokątów
+  - label: Trójkąt równoboczny w podstawie bryły
+    text: 'W trójkącie równobocznym o boku długości $a$ każda wysokość ma długość $h = \frac{a\sqrt{3}}{2}$ i pokrywa się ze środkową oraz symetralną boku. Środek $O$ podstawy (punkt przecięcia wysokości) dzieli każdą wysokość w stosunku $2 : 1$ licząc od wierzchołka – odległość środka $O$ od boku wynosi $\frac{1}{3}h = \frac{a\sqrt{3}}{6}$, a odległość środka $O$ od wierzchołka wynosi $\frac{2}{3}h = \frac{a\sqrt{3}}{3}$.'
+    link: /lekcja/pp2026-lo-4-matematyka-podstawowy/katy-w-graniastoslupach-i-ostroslupach
+    linkLabel: Otwórz lekcję o kątach w graniastosłupach i ostrosłupach
+```
+
 ```derivation
 title: Przykład 1 – ostrosłup prawidłowy czworokątny
 intro: 'Krawędź podstawy ostrosłupa prawidłowego czworokątnego ma długość $10$, a wysokość ostrosłupa $12$. Oblicz wysokość ściany bocznej i tangens kąta nachylenia ściany bocznej do podstawy.'
-task: '|OM| = 5, \quad |SO| = 12'
-idea: '$M$ – środek krawędzi $BC$. $OM \perp BC$, więc z twierdzenia o trzech prostopadłych $SM \perp BC$. Trójkąt $SOM$ jest prostokątny (kąt prosty przy $O$).'
+task: 'a = 10, \quad |SO| = 12'
+idea: '$M$ – środek krawędzi $BC$. Ponieważ $OM \perp BC$, z twierdzenia o trzech prostopadłych wynika $SM \perp BC$ ($SM$ jest wysokością ściany bocznej). Trójkąt $SOM$ jest prostokątny przy wierzchołku $O$.'
 steps:
-  - eq: '|SM|^2 = |SO|^2 + |OM|^2 = 144 + 25 = 169'
-    op: 'Wyciągamy pierwiastek'
+  - eq: '|OM| = \frac{a}{2} = \frac{10}{2} = 5'
+    op: 'Stosujemy twierdzenie Pitagorasa w trójkącie $SOM$'
+    why: 'Odległość środka kwadratu $O$ od boku $BC$ wynosi połowę długości boku kwadratu. Ponieważ $SO \perp (ABCD)$, mamy $SO \perp OM$.'
+  - eq: '|SM|^2 = |SO|^2 + |OM|^2 = 12^2 + 5^2 = 144 + 25 = 169'
+    op: 'Wyciągamy pierwiastek ($|SM| > 0$)'
   - eq: '|SM| = 13'
-    op: 'Tangens kąta przy $M$ w trójkącie $SOM$'
+    op: 'Obliczamy tangens kąta nachylenia przy wierzchołku $M$'
   - eq: '\operatorname{tg} \sphericalangle SMO = \frac{|SO|}{|OM|} = \frac{12}{5}'
 final: '|SM| = 13, \quad \operatorname{tg} \sphericalangle SMO = \frac{12}{5}'
-result: 'Pole ściany bocznej to $\frac{1}{2} \cdot 10 \cdot 13 = 65$ – wysokość ściany jest potrzebna i tutaj.'
+result: 'Pole jednej ściany bocznej wynosi $\frac{1}{2} \cdot 10 \cdot 13 = 65$, więc obliczona wysokość $SM$ jest potrzebna także przy obliczaniu pola powierzchni bocznej ostrosłupa.'
 ```
 
 ```derivation
 title: Przykład 2 – przekątne w sześcianie
 intro: 'W sześcianie $ABCDA''B''C''D''$ (podstawa $ABCD$, krawędzie boczne $AA''$, $BB''$, $CC''$, $DD''$) wykaż, że przekątna sześcianu $BD''$ jest prostopadła do przekątnej podstawy $AC$.'
 task: 'BD'' \perp AC'
-idea: 'Rzutem punktu $D''$ na płaszczyznę podstawy jest $D$, bo $DD'' \perp ABCD$. Rzutem pochyłej $BD''$ jest więc przekątna $BD$.'
+idea: 'Krawędź $DD''$ jest prostopadła do płaszczyzny podstawy $ABCD$, więc rzutem prostokątnym punktu $D''$ jest $D$, a rzutem pochyłej $BD''$ jest przekątna podstawy $BD$.'
 steps:
+  - eq: 'DD'' \perp (ABCD), \quad \text{rzutem } BD'' \text{ na } (ABCD) \text{ jest } BD'
+    op: 'Korzystamy z własności przekątnych kwadratu $ABCD$'
   - eq: 'BD \perp AC'
-    op: 'Przekątne kwadratu są prostopadłe; stosujemy twierdzenie o trzech prostopadłych'
-    why: 'Prosta $AC$ leży w płaszczyźnie podstawy i jest prostopadła do rzutu $BD$ pochyłej $BD''$.'
+    op: 'Stosujemy twierdzenie o trzech prostopadłych dla prostej $AC \subset (ABCD)$'
+    why: 'Prosta $AC$ leży w płaszczyźnie podstawy $ABCD$ i jest prostopadła do rzutu $BD$ pochyłej $BD''$ (przy czym $B \neq D$).'
   - eq: 'BD'' \perp AC'
 final: 'BD'' \perp AC'
 ```
 
 ## Ćwiczenia
 
+```recap
+title: 'Przypomnienie przed ćwiczeniami: twierdzenie odwrotne i trójkąty prostokątne'
+prompt: 'W zadaniach na dowodzenie i obliczenia w bryłach często przechodzisz od prostopadłości pochyłej do prostopadłości jej rzutu oraz korzystasz z twierdzenia Pitagorasa. Rozwiń kartę, jeśli chcesz to przypomnieć.'
+tabs:
+  - label: Kąty i rzuty w ostrosłupach i sześcianach
+    text: 'W sześcianie każda krawędź boczna jest prostopadła do płaszczyzny podstawy, więc rzutem przekątnej bryły na podstawę jest przekątna kwadratu podstawy. W ostrosłupie prawidłowym czworokątnym ściana boczna jest trójkątem równoramiennym – jej wysokość $SM$ spada na środek $M$ krawędzi podstawy.'
+    link: /lekcja/pp2026-lo-4-matematyka-podstawowy/katy-w-graniastoslupach-i-ostroslupach
+    linkLabel: Otwórz lekcję o kątach w graniastosłupach i ostrosłupach
+  - label: Twierdzenie odwrotne i cosinus kąta ostrego
+    text: 'Jeśli w ostrosłupie prawidłowym znasz wysokość ściany bocznej $SM \perp BC$ oraz wysokość bryły $SO \perp (ABCD)$, to z twierdzenia odwrotnego do twierdzenia o trzech prostopadłych wynika $OM \perp BC$. Wtedy w trójkącie prostokątnym $SOM$ zachodzi $\cos \sphericalangle SMO = \frac{|OM|}{|SM|}$.'
+    link: /lekcja/pp2026-lo-1-matematyka-podstawowy/t-iv-2
+    linkLabel: Otwórz lekcję o trygonometrii kąta ostrego
+```
+
 ```reveal
 title: Zadanie 1 – odległość punktu od prostej
 prompt: 'Punkt $P$ leży w odległości $8$ od płaszczyzny $\pi$, a jego rzut prostokątny na $\pi$ to $P''$. Prosta $k$ leży w $\pi$, a odległość punktu $P''$ od prostej $k$ wynosi $6$. Oblicz odległość punktu $P$ od prostej $k$.'
 hint: 'Niech $A$ będzie spodkiem prostopadłej z $P''$ na $k$. Co wiesz o odcinku $PA$?'
-idea: 'Z twierdzenia o trzech prostopadłych $PA \perp k$, więc $|PA|$ jest odległością $P$ od $k$. Trójkąt $PP''A$ jest prostokątny z kątem prostym przy $P''$.'
+idea: 'Z twierdzenia o trzech prostopadłych $PA \perp k$, więc długość $|PA|$ jest odległością punktu $P$ od prostej $k$. Trójkąt $PP''A$ jest prostokątny z kątem prostym przy $P''$.'
 steps:
-  - eq: '|PA|^2 = 8^2 + 6^2 = 100'
-    op: 'Wyciągamy pierwiastek'
+  - eq: 'P''A \perp k \implies PA \perp k'
+    op: 'Stosujemy twierdzenie Pitagorasa w trójkącie prostokątnym $PP''A$'
+    why: 'Ponieważ $PP'' \perp \pi$, $k \subset \pi$ oraz $P''A \perp k$ (z $|P''A| = 6 > 0$, więc $A \neq P''$), z twierdzenia o trzech prostopadłych mamy $PA \perp k$. Ponadto $PP'' \perp P''A$, bo $P''A$ leży w $\pi$.'
+  - eq: '|PA|^2 = |PP''|^2 + |P''A|^2 = 8^2 + 6^2 = 64 + 36 = 100'
+    op: 'Wyciągamy pierwiastek ($|PA| > 0$)'
   - eq: '|PA| = 10'
 final: 'd(P, k) = 10'
 ```
 
 ```reveal
 title: Zadanie 2 – sześcian
-prompt: 'W sześcianie $ABCDA''B''C''D''$ wykaż, że przekątna sześcianu $A''C$ jest prostopadła do przekątnej podstawy $BD$.'
+prompt: 'W sześcianie $ABCDA''B''C''D''$ (podstawa $ABCD$, krawędzie boczne $AA''$, $BB''$, $CC''$, $DD''$) wykaż, że przekątna sześcianu $A''C$ jest prostopadła do przekątnej podstawy $BD$.'
 hint: 'Znajdź rzut odcinka $A''C$ na płaszczyznę podstawy $ABCD$.'
-idea: 'Krawędź $AA''$ jest prostopadła do podstawy, więc rzutem $A''$ jest $A$, a rzutem pochyłej $A''C$ – przekątna $AC$.'
+idea: 'Krawędź $AA''$ jest prostopadła do podstawy $ABCD$, więc rzutem punktu $A''$ jest $A$, a rzutem pochyłej $A''C$ na podstawę jest przekątna $AC$.'
 steps:
+  - eq: 'AA'' \perp (ABCD), \quad \text{rzutem } A''C \text{ na } (ABCD) \text{ jest } AC'
+    op: 'Przekątne kwadratu $ABCD$ są prostopadłe'
   - eq: 'AC \perp BD'
-    op: 'Twierdzenie o trzech prostopadłych dla prostej $BD$ leżącej w podstawie'
+    op: 'Stosujemy twierdzenie o trzech prostopadłych dla prostej $BD \subset (ABCD)$'
+    why: 'Prosta $BD$ leży w płaszczyźnie podstawy $ABCD$ i jest prostopadła do rzutu $AC$ pochyłej $A''C$ ($A \neq C$).'
   - eq: 'A''C \perp BD'
 final: 'A''C \perp BD'
 ```
@@ -257,11 +308,16 @@ final: 'A''C \perp BD'
 title: Zadanie 3 – ostrosłup o danej wysokości ściany
 prompt: 'W ostrosłupie prawidłowym czworokątnym krawędź podstawy ma długość $8$, a wysokość ściany bocznej $5$. Oblicz wysokość ostrosłupa i cosinus kąta nachylenia ściany bocznej do podstawy.'
 hint: 'Spodek wysokości ściany bocznej to środek krawędzi podstawy. Dlaczego?'
-idea: 'Ściana boczna jest trójkątem równoramiennym, więc jej wysokość $SM$ trafia w środek $M$ krawędzi. Z twierdzenia odwrotnego do twierdzenia o trzech prostopadłych $OM \perp BC$, a $|OM| = 4$. Trójkąt $SOM$ jest prostokątny.'
+idea: 'Ściana boczna $SBC$ jest trójkątem równoramiennym ($|SB| = |SC|$), więc jej wysokość $SM$ trafia w środek $M$ krawędzi $BC$. Z twierdzenia odwrotnego do twierdzenia o trzech prostopadłych mamy $OM \perp BC$.'
 steps:
-  - eq: '|SO|^2 = |SM|^2 - |OM|^2 = 25 - 16 = 9'
-    op: 'Wyciągamy pierwiastek; cosinus kąta przy $M$'
-  - eq: '|SO| = 3, \quad \cos \sphericalangle SMO = \frac{|OM|}{|SM|} = \frac{4}{5}'
+  - eq: 'SM \perp BC \implies OM \perp BC, \qquad |OM| = \frac{8}{2} = 4'
+    op: 'Stosujemy twierdzenie Pitagorasa w trójkącie prostokątnym $SOM$'
+    why: 'Wysokość $SO$ jest prostopadła do podstawy $ABCD$, a pochyła $SM$ jest prostopadła do $BC \subset (ABCD)$, więc z twierdzenia odwrotnego rzut $OM$ spełnia $OM \perp BC$. Odległość środka kwadratu $O$ od boku $BC$ to połowa boku.'
+  - eq: '|SO|^2 = |SM|^2 - |OM|^2 = 5^2 - 4^2 = 25 - 16 = 9'
+    op: 'Wyciągamy pierwiastek ($|SO| > 0$)'
+  - eq: '|SO| = 3'
+    op: 'Obliczamy cosinus kąta nachylenia $\sphericalangle SMO$ w trójkącie $SOM$'
+  - eq: '\cos \sphericalangle SMO = \frac{|OM|}{|SM|} = \frac{4}{5}'
 final: '|SO| = 3, \quad \cos \sphericalangle SMO = \frac{4}{5}'
 ```
 
@@ -272,55 +328,55 @@ title: Trzy prostopadłe
 questions:
   - question: 'Kiedy prosta jest prostopadła do płaszczyzny?'
     options:
+      - text: 'gdy jest prostopadła do jednej prostej tej płaszczyzny'
+        feedback: 'Prostopadłość do jednej prostej nie wystarcza – słupek może być wtedy przechylony w bok.'
+      - text: 'gdy jest prostopadła do dwóch równoległych prostych tej płaszczyzny'
+        feedback: 'Dwie równoległe proste wyznaczają tylko jeden kierunek – to za mało, aby ustalić prostopadłość do całej płaszczyzny.'
       - text: 'gdy jest prostopadła do dwóch przecinających się prostych tej płaszczyzny'
         correct: true
-        feedback: 'To kryterium – wynika z niego prostopadłość do każdej prostej płaszczyzny.'
-      - text: 'gdy jest prostopadła do jednej prostej tej płaszczyzny'
-        feedback: 'Słupek może być prostopadły do jednej prostej, a przechylony w drugą stronę.'
-      - text: 'gdy jest prostopadła do dwóch równoległych prostych tej płaszczyzny'
-        feedback: 'Dwie równoległe proste wyznaczają tylko jeden kierunek – to tak, jakby była jedna.'
-  - question: '$PP'' \perp \pi$, prosta $k$ leży w $\pi$, $A \in k$ i $P''A \perp k$. Co z tego wynika?'
+        feedback: 'To kryterium prostopadłości prostej do płaszczyzny – wynika z niego prostopadłość do każdej prostej tej płaszczyzny.'
+  - question: 'Punkt $P$ leży poza płaszczyzną $\pi$, $PP'' \perp \pi$ ($P'' \in \pi$), prosta $k$ leży w $\pi$, $A \in k$, $A \neq P''$ i $P''A \perp k$. Co z tego wynika?'
     options:
+      - text: '$PA \perp \pi$'
+        feedback: 'Do płaszczyzny $\pi$ jest prostopadły odcinek $PP''$, a nie pochyła $PA$.'
       - text: '$PA \perp k$'
         correct: true
-        feedback: 'To twierdzenie o trzech prostopadłych.'
-      - text: '$PA \perp \pi$'
-        feedback: 'Do płaszczyzny jest prostopadła $PP''$, a nie pochyła $PA$.'
+        feedback: 'Tak – to wprost teza twierdzenia o trzech prostopadłych.'
       - text: '$PA \parallel k$'
-        feedback: 'Pochyła $PA$ przecina prostą $k$ w punkcie $A$.'
-  - question: 'Maszt ma $9\ \text{m}$, a jego stopa jest $12\ \text{m}$ od prostego krawężnika. Jaka jest odległość szczytu masztu od krawężnika?'
+        feedback: 'Pochyła $PA$ ma z prostą $k$ wspólny punkt $A$, więc nie może być do niej równoległa.'
+  - question: 'Maszt ma $9\ \text{m}$, a jego stopa znajduje się $12\ \text{m}$ od prostego krawężnika. Jaka jest odległość szczytu masztu od krawężnika?'
     options:
+      - text: '$21\ \text{m}$'
+        feedback: 'Długości odcinków nie sumujemy – maszt, odległość jego stopy od krawężnika i odcinek do szczytu tworzą trójkąt prostokątny.'
       - text: '$15\ \text{m}$'
         correct: true
-        feedback: '$\sqrt{9^2 + 12^2} = \sqrt{225} = 15$.'
-      - text: '$21\ \text{m}$'
-        feedback: 'Długości się nie dodaje – to boki trójkąta prostokątnego.'
+        feedback: 'Z twierdzenia o trzech prostopadłych i twierdzenia Pitagorasa: $\sqrt{9^2 + 12^2} = \sqrt{81 + 144} = \sqrt{225} = 15\ \text{m}$.'
       - text: '$12\ \text{m}$'
-        feedback: 'To odległość stopy masztu, a nie szczytu.'
+        feedback: '$12\ \text{m}$ to odległość stopy masztu od krawężnika, a nie jego szczytu (przeciwprostokątna jest dłuższa od przyprostokątnych).'
   - question: 'W ostrosłupie prawidłowym czworokątnym $SABCD$ punkt $O$ to środek podstawy, a $M$ – środek krawędzi $BC$. Kąt nachylenia ściany $SBC$ do podstawy to kąt:'
     options:
+      - text: '$SBO$'
+        feedback: 'Kąt $SBO$ jest kątem nachylenia krawędzi bocznej $SB$ do podstawy, a nie ściany bocznej.'
+      - text: '$SMB$'
+        feedback: 'Kąt $SMB$ jest kątem prostym leżącym w ścianie bocznej $SBC$, a nie między ścianą a podstawą.'
       - text: '$SMO$'
         correct: true
-        feedback: '$OM \perp BC$ i $SM \perp BC$ – oba ramiona są prostopadłe do krawędzi.'
-      - text: '$SBO$'
-        feedback: 'To kąt nachylenia krawędzi bocznej $SB$ do podstawy.'
-      - text: '$SMB$'
-        feedback: 'Ten kąt jest prosty – leży w ścianie bocznej, a nie między ścianą a podstawą.'
-  - question: 'Pochyła $PX$ nie jest prostopadła do prostej $k$ leżącej w płaszczyźnie $\pi$. Co wiesz o jej rzucie $P''X$?'
+        feedback: 'Zarówno $OM \perp BC$ (w podstawie), jak i $SM \perp BC$ (w ścianie bocznej), więc $\sphericalangle SMO$ jest szukanym kątem dwuściennym.'
+  - question: 'Punkt $P$ leży poza płaszczyzną $\pi$, jego rzut na $\pi$ to $P''$, a punkt $X \neq P''$ leży na prostej $k \subset \pi$. Pochyła $PX$ nie jest prostopadła do prostej $k$. Co wiesz o jej rzucie $P''X$?'
     options:
       - text: 'też nie jest prostopadły do $k$'
         correct: true
-        feedback: 'Z twierdzenia odwrotnego: gdyby rzut był prostopadły, pochyła też by była.'
+        feedback: 'Gdyby rzut $P''X$ był prostopadły do $k$, to z twierdzenia o trzech prostopadłych pochyła $PX$ również musiałaby być prostopadła do $k$.'
       - text: 'jest prostopadły do $k$'
-        feedback: 'Wtedy z twierdzenia o trzech prostopadłych pochyła byłaby prostopadła do $k$.'
+        feedback: 'Wtedy z twierdzenia o trzech prostopadłych pochyła $PX$ byłaby prostopadła do prostej $k$ – wbrew założeniu.'
       - text: 'nie da się tego ustalić'
-        feedback: 'Twierdzenie działa w obie strony – rzut i pochyła są prostopadłe do $k$ jednocześnie.'
+        feedback: 'Twierdzenie o trzech prostopadłych działa w obie strony: rzut i pochyła są prostopadłe do $k$ jednocześnie.'
 ```
 
 ## Podsumowanie
 
-- Prosta jest prostopadła do płaszczyzny, gdy jest prostopadła do każdej prostej tej płaszczyzny. Wystarczy sprawdzić dwie przecinające się proste.
-- Twierdzenie o trzech prostopadłych: prosta $k$ leżąca w płaszczyźnie jest prostopadła do rzutu pochyłej wtedy i tylko wtedy, gdy jest prostopadła do samej pochyłej.
-- Dowód: $k$ jest prostopadła do dwóch przecinających się prostych płaszczyzny $\sigma$ (prostopadłej i rzutu albo prostopadłej i pochyłej), więc do całej $\sigma$.
-- W ostrosłupie prawidłowym czworokątnym kąt nachylenia ściany bocznej do podstawy to kąt $SMO$, gdzie $M$ jest środkiem krawędzi podstawy.
-- Odległość punktu $P$ od prostej $k$ w przestrzeni liczymy z trójkąta prostokątnego $PP'A$: $|PA|^2 = |PP'|^2 + |P'A|^2$.
+- Prosta jest prostopadła do płaszczyzny, gdy jest prostopadła do każdej prostej tej płaszczyzny. Aby to sprawdzić, wystarczy wykazać prostopadłość do dwóch przecinających się prostych tej płaszczyzny.
+- Twierdzenie o trzech prostopadłych: dla punktu $P \notin \pi$ (o rzucie $P'$) i prostej $k \subset \pi$ ($A \in k$, $A \neq P'$) zachodzi równoważność $P'A \perp k \iff PA \perp k$.
+- Dowód: prosta $k$ jest prostopadła do dwóch przecinających się prostych płaszczyzny $\sigma$ (prostej $PP'$ i rzutu $P'A$ albo prostej $PP'$ i pochyłej $PA$), więc z kryterium wynika $k \perp \sigma$.
+- W ostrosłupie prawidłowym czworokątnym kąt nachylenia ściany bocznej $SBC$ do podstawy to kąt $SMO$, gdzie $O$ to środek podstawy, a $M$ to środek krawędzi $BC$.
+- Odległość punktu $P \notin \pi$ od prostej $k \subset \pi$ liczymy z trójkąta prostokątnego $PP'A$ (gdzie $P'$ jest rzutem $P$ na $\pi$, a $P'A \perp k$): $|PA|^2 = |PP'|^2 + |P'A|^2$.

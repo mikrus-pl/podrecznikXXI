@@ -19,7 +19,8 @@
  *   dziedzina: "rownanie", "dziurki", "na-krzyz", "kandydaci", "obcy", "rozwiazanie", "przyciski".
  * Stan (`params` / `state` / `controls`):
  *   tryb ("czynniki" | "potega" | "dziedzina"), etap, rownanie (czynniki: "potwor" | "liniowe" | "x4-9x2" |
- *   "pusty-nawias" | "wszystko"; dziedzina: "rowerzysta" | "kwadratowe" | "obcy" | "zero-ok" | "zero-obcy"),
+ *   "pusty-nawias" | "wszystko"; dziedzina: "rowerzysta" | "kwadratowe" | "obcy" | "zero-ok" | "zero-obcy" |
+ *   "wspolny-czynnik" – (x − 3)(x + 2)/((x − 3)(x − 1)) = 0, LO 1 rozszerzony, zespół M1b),
  *   stopien (2 | 3), a (prawa strona w trybie „potega”).
  * Przyciski sceny (i klik w wiersz czynnika) przestawiają `etap` przez setValue – w lekcji `etap` musi być
  * kontrolką `controls`, inaczej przestawiony etap „przykleiłby się” do kolejnych kroków.
@@ -174,6 +175,23 @@ const WYMIERNE: Record<string, Wymierne> = {
     kand: [{ v: 3, t: "3" }],
     od: -4,
     do: 5,
+  },
+  // zespół M1b – LO 1 rozszerzony „Nierówności wymierne i pułapka mianownika” (przykład wprowadzający)
+  "wspolny-czynnik": {
+    zapis: "(x − 3)(x + 2)/((x − 3)(x − 1)) = 0",
+    zm: "x",
+    mian: [
+      { t: "x − 3", zero: 3, tz: "3" },
+      { t: "x − 1", zero: 1, tz: "1" },
+    ],
+    krzyz: ["ułamek = 0 ⇔ licznik = 0", "(x − 3)(x + 2) = 0"],
+    kand: [
+      { v: -2, t: "−2" },
+      { v: 3, t: "3" },
+    ],
+    // wąski zakres: podpisy „mianownik = 0” nad 1 i 3 nie mogą na siebie wejść
+    od: -2.5,
+    do: 4,
   },
 };
 

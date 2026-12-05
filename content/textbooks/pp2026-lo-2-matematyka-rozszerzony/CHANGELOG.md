@@ -6,6 +6,12 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.1] – 2026-12-05
+
+### Zmieniono
+- Lekcja `dowodzenie-monotonicznosci-funkcji`: dodano otwierającą i kontekstowe zakładki przypomnienia (`recap`) odsyłające do podstaw, rozbito skróty algebraiczne w wyprowadzeniach oraz zróżnicowano odpowiedzi i doprecyzowano podpowiedzi w quizie (po recenzji Carbon High).
+- Scena `uklad-paraboli-i-prostej` (tryb podstawienia): podpis poziomej prostej nie nachodzi już na wykres i liczby osi.
+
 ## [0.2.0] – 2026-12-01
 
 ### Dodano

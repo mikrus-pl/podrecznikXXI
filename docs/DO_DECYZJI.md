@@ -3,11 +3,13 @@
 Sprawy odłożone, które czekają na rozstrzygnięcie. Każda mówi, jak jest teraz i co jest do wyboru.
 Po decyzji punkt znika z listy, a ustalenie trafia tam, gdzie go szukamy przy pracy (kod, `CONTENT_GUIDE`, `ROADMAP`).
 
-Stan na 4 grudnia 2026.
+Stan na 5 grudnia 2026.
 
 ## Treść: czego brakuje w podręcznikach obecnej podstawy
 
-**Szkoła podstawowa (kl. IV–VIII, wszystkie 4 przedmioty przyrodniczo-matematyczne) jest już w 100% gotowa** – 4 grudnia 2026 dopisano trzy ostatnie brakujące działy (przegląd bezkręgowców i kręgowców w biologii kl. VI, „Zjawiska cieplne” w fizyce kl. VII oraz „Substancje chemiczne o znaczeniu biologicznym” w chemii kl. VIII).
+**Szkoła podstawowa (kl. IV–VIII, wszystkie 4 przedmioty przyrodniczo-matematyczne) jest w 100% gotowa** – 4 grudnia 2026 dopisano trzy ostatnie brakujące działy (przegląd bezkręgowców i kręgowców w biologii kl. VI, „Zjawiska cieplne” w fizyce kl. VII oraz „Substancje chemiczne o znaczeniu biologicznym” w chemii kl. VIII).
+
+**Matematyka rozszerzona w liceum (kl. 1–4) jest również kompletna** – 5 grudnia 2026 dopisano pełny podręcznik klasy 1 (12 lekcji w 4 rozdziałach z kursem nierówności krok po kroku oraz kontekstowymi zakładkami przypomnienia odsyłającymi do podstaw w całym cyklu kl. 1–4).
 
 Do decyzji zostały wyłącznie duże braki w liceum obecnej podstawy (szkice w [PRZENIESIENIE_LEKCJI_2026-12.md](PRZENIESIENIE_LEKCJI_2026-12.md), część „Co jeszcze trzeba dorobić”):
 
@@ -19,11 +21,7 @@ Do decyzji zostały wyłącznie duże braki w liceum obecnej podstawy (szkice w 
 
 **Do wyboru:** które działy liceum dopisujemy i w jakiej kolejności (każdy punkt 1–3 to praca na skalę kilku rozdziałów lub całych podręczników).
 
-**4. Matematyka rozszerzona w klasie 1 liceum.** Osobnego podręcznika nie ma, bo wszystkie wymagania rozszerzone są
-rozłożone na klasy 2–4. To nie luka w wymaganiach, tylko pytanie o rozkład materiału: zostawić tak czy przesunąć
-część tematów do klasy 1.
-
-**5. Wymagania celowo bez własnej lekcji.** Dwa podręczniki mają wpis `withoutLesson`, który wyłącza wymagania
+**4. Wymagania celowo bez własnej lekcji.** Dwa podręczniki mają wpis `withoutLesson`, który wyłącza wymagania
 ze wskaźnika gotowości:
 
 - matematyka SP kl. V – 15 wymagań z materiału klasy IV (podstawa łączy klasy IV–VI, a klasa IV uczy się już z nowej);

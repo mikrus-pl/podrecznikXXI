@@ -25,6 +25,9 @@
  * Przykłady (`przyklad`):
  *   znaki:    "zysk" (x − 1)(x + 2)(x − 3) > 0, "krotnosc" x(x − 1)²(x + 2) ≤ 0, "rownanie4" x(x − 2)(x − 3)(x + 3) = 0,
  *             "wymierna" (x − 2)(x + 2)/(x + 1) ≥ 0, "mianownik" (x − 3)/(x + 1) > 0;
+ *             dla LO 1 rozszerzonego (zespół M1b): "x3-4x" x(x − 2)(x + 2) > 0, "izolowany" x²(x − 1)(x − 4) ≤ 0
+ *             (punkt izolowany 0), "ukryty-minus" −(x − 3)(x + 2)²(x − 1) ≥ 0 (czyli (3 − x)(x + 2)²(x − 1));
+ *             bez `znak` znak współczynnika wiodącego bierze się z przykładu;
  *   bezout:   "przyklad1" 2x³ − 5x² + 7 (a = 2, R = 3), "kandydaci" x³ − 2x² − 5x + 6, "parametr" x³ − 2x² + mx − 5 (`m`);
  *   wymierne: "dziurka" (x² − 4)/(x − 2), "szesciany" (x³ − 8)/(x² − 4), "dzielenie" (przykład 2 z lekcji),
  *             "odejmowanie" (przykład 3 z lekcji); dla lekcji LO 2 (zakres podstawowy, zespół mlo):
@@ -113,6 +116,10 @@ const ZNAKI: Record<string, { F: Fn; nier: Nier }> = {
   rownanie4: { F: { a: 1, lin: [{ r: 0, k: 1 }, { r: 2, k: 1 }, { r: 3, k: 1 }, { r: -3, k: 1 }] }, nier: "=" },
   wymierna: { F: { a: 1, lin: [{ r: 2, k: 1 }, { r: -2, k: 1 }, { r: -1, k: 1, mian: true }] }, nier: "≥" },
   mianownik: { F: { a: 1, lin: [{ r: 3, k: 1 }, { r: -1, k: 1, mian: true }] }, nier: ">" },
+  // zespół M1b – LO 1 rozszerzony „Nierówności wielomianowe krok po kroku”
+  "x3-4x": { F: { a: 1, lin: [{ r: 0, k: 1 }, { r: 2, k: 1 }, { r: -2, k: 1 }] }, nier: ">" },
+  izolowany: { F: { a: 1, lin: [{ r: 0, k: 2 }, { r: 1, k: 1 }, { r: 4, k: 1 }] }, nier: "≤" },
+  "ukryty-minus": { F: { a: -1, lin: [{ r: 3, k: 1 }, { r: -2, k: 2 }, { r: 1, k: 1 }] }, nier: "≥" },
 };
 
 interface Wielomian {
@@ -387,7 +394,7 @@ export default function FalaWielomianuKrotnosc() {
   const tryb = trybRaw === "bezout" || trybRaw === "wymierne" ? trybRaw : "znaki";
   const przyklad = String(useSceneValue("przyklad", tryb === "bezout" ? "przyklad1" : tryb === "wymierne" ? "dziurka" : "krotnosc"));
   const kIn = [useSceneValue("k1", 0), useSceneValue("k2", 0), useSceneValue("k3", 0), useSceneValue("k4", 0)].map((v) => Math.round(Number(v) || 0));
-  const znakIn = String(useSceneValue("znak", "+"));
+  const znakIn = String(useSceneValue("znak", ""));
   const nierIn = String(useSceneValue("nierownosc", ""));
   const aIn = Number(useSceneValue("a", 2));
   const m = Number(useSceneValue("m", -12));
@@ -401,7 +408,8 @@ export default function FalaWielomianuKrotnosc() {
   /* ── funkcja trybu „znaki” (z krotnościami i znakiem z kontrolek) ── */
   const zn = ZNAKI[przyklad] ?? ZNAKI.krotnosc!;
   const Fz: Fn = {
-    a: (znakIn === "−" || znakIn === "-" ? -1 : 1) * Math.abs(zn.F.a),
+    // bez `znak` – znak współczynnika wiodącego z przykładu (dotąd wszystkie miały a > 0)
+    a: (znakIn === "−" || znakIn === "-" ? -1 : znakIn === "+" ? 1 : Math.sign(zn.F.a) || 1) * Math.abs(zn.F.a),
     lin: zn.F.lin.map((c, i) => ({ ...c, k: kIn[i]! >= 1 ? Math.min(4, kIn[i]!) : c.k })),
   };
   const nier: Nier = ([">", "≥", "<", "≤", "=", "brak"] as const).includes(nierIn as Nier) ? (nierIn as Nier) : zn.nier;

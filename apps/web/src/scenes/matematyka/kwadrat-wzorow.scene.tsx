@@ -10,14 +10,19 @@
  *   3 – oddajemy b² raz; zostaje kwadrat (a − b)², więc (a − b)² = a² − 2ab + b².
  * - „roznica-kwadratow” – a² − b²: etap 0 – kwadrat a² z kwadratem b² w rogu, 1 – wycinamy b² (zostaje „L”),
  *   2 – dolny pasek (a − b)×b obraca się i dosuwa z prawej: prostokąt (a + b)×(a − b).
+ * - „srednie” (dopisany przez zespół M1a, LO 1 rozsz. „dowodzenie-nierownosci-algebraicznych”) – ten sam kwadrat
+ *   o boku a + b pocięty na dwa sposoby: etap 0 – zwykłe cięcie a² + 2ab + b²; etap 1 – cztery prostokąty a × b
+ *   ułożone „wiatraczkiem” (wsuwają się z zewnątrz), w środku kwadratowa dziura o boku |a − b|, więc
+ *   (a + b)² = 4ab + (a − b)²; etap 2 – stąd nierówności a² + b² ≥ 2ab oraz (a + b)/2 ≥ √(ab), równość tylko
+ *   dla a = b (dziura znika). Działa dla dowolnych a, b ≥ 1 (także b ≥ a).
  * Wszystkie pola liczone z suwaków a i b; kratka jednostkowa w każdym kawałku pozwala je policzyć.
  * Dla trybów z różnicą rysunek wymaga b < a (inaczej scena prosi o zmniejszenie b).
  *
  * Kolory: a² – niebieski, b² – fioletowy, prostokąty ab – akcent (limonka), pułapka/błąd – róż.
  *
  * Elementy (id → YAML `parts`): kwadrat-a, kwadrat-b, prostokaty-ab, boki, wzor, dziury (tryb „suma” z błędem),
- * kwadrat-roznicy (tryb „roznica”), pasek (tryb „roznica-kwadratow”), przyciski.
- * Stan: tryb ("suma" | "roznica" | "roznica-kwadratow"), a, b (liczby), etap (0–3), blad (bool).
+ * kwadrat-roznicy (tryb „roznica”; w trybie „srednie” – dziura (a − b)²), pasek (tryb „roznica-kwadratow”), przyciski.
+ * Stan: tryb ("suma" | "roznica" | "roznica-kwadratow" | "srednie"), a, b (liczby), etap (0–3), blad (bool).
  */
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
 import { FONT, FONT_DISPLAY, P, liczba, useElementSize, viewWidth } from "./plansza";
@@ -26,7 +31,7 @@ import { useTween } from "./wspolne-2d";
 const H = 480;
 const GAP = 0.7; // odstęp (w jednostkach) między kawałkami odsuniętymi na bok
 
-type Tryb = "suma" | "roznica" | "roznica-kwadratow";
+type Tryb = "suma" | "roznica" | "roznica-kwadratow" | "srednie";
 
 /** Kawałek w jednostkach: środek (cx, cy), wymiary (w, h) przed obrotem, obrót (stopnie), widoczność. */
 type Slot = { cx: number; cy: number; w: number; h: number; rot: number; op: number };
@@ -34,12 +39,13 @@ const slot = (x: number, y: number, w: number, h: number, op = 1, rot = 0): Slot
 const HIDDEN: Slot = { cx: 0, cy: 0, w: 0, h: 0, rot: 0, op: 0 };
 const N_SLOTS = 4;
 
-const MAX_ETAP: Record<Tryb, number> = { suma: 1, roznica: 3, "roznica-kwadratow": 2 };
+const MAX_ETAP: Record<Tryb, number> = { suma: 1, roznica: 3, "roznica-kwadratow": 2, srednie: 2 };
+const N_SLOTS_SREDNIE = 9; // 4 kawałki zwykłego cięcia + 4 prostokąty „wiatraczka” + dziura
 
 export default function KwadratWzorow() {
   const scene = useScene();
   const trybRaw = String(useSceneValue("tryb", "suma"));
-  const tryb: Tryb = trybRaw === "roznica" || trybRaw === "roznica-kwadratow" ? trybRaw : "suma";
+  const tryb: Tryb = trybRaw === "roznica" || trybRaw === "roznica-kwadratow" || trybRaw === "srednie" ? trybRaw : "suma";
   const a = Math.max(1, Math.round(Number(useSceneValue("a", 3))));
   const b = Math.max(1, Math.round(Number(useSceneValue("b", 2))));
   const etapRaw = Math.round(Number(useSceneValue("etap", 1)));
@@ -48,7 +54,8 @@ export default function KwadratWzorow() {
   const [svgRef, size] = useElementSize<SVGSVGElement>();
   const W = viewWidth(size, H, 360, 960);
   const narrow = W < 640;
-  const niemozliwe = tryb !== "suma" && b >= a;
+  const niemozliwe = (tryb === "roznica" || tryb === "roznica-kwadratow") && b >= a;
+  const nSlots = tryb === "srednie" ? N_SLOTS_SREDNIE : N_SLOTS;
 
   /* ── obszar rysunku i panel wzorów ── */
   const box = narrow
@@ -77,6 +84,24 @@ export default function KwadratWzorow() {
       etap >= 2 ? slot(0, a + GAP, d, b) : slot(0, d, d, b), // dolny pasek – część, która naprawdę była
       etap >= 2 ? slot(d, a + GAP, b, b) : slot(d, d, b, b, 0), // róg dolnego paska – już wycięty (odjęty drugi raz)
     ];
+  } else if (tryb === "srednie") {
+    ext = { w: a + b, h: a + b };
+    const zwykle = etap === 0 ? 1 : 0;
+    const wiatrak = etap >= 1 ? 1 : 0;
+    const g = etap >= 1 ? 0 : 0.5; // prostokąty wsuwają się z zewnątrz
+    const lo = Math.min(a, b);
+    const d = Math.abs(a - b);
+    slots = [
+      slot(0, 0, a, a, zwykle), // a²
+      slot(a, a, b, b, zwykle), // b²
+      slot(a, 0, b, a, zwykle), // prawy pasek ab
+      slot(0, a, a, b, zwykle), // dolny pasek ab
+      slot(0, -g, a, b, wiatrak), // wiatraczek: góra (a × b)
+      slot(a + g, 0, b, a, wiatrak), // prawo (b × a)
+      slot(b, a + g, a, b, wiatrak), // dół (a × b)
+      slot(-g, b, b, a, wiatrak), // lewo (b × a)
+      slot(lo, lo, d, d, wiatrak), // dziura (a − b)²
+    ];
   } else {
     const d = a - b;
     ext = { w: a + b, h: a + GAP * 0.5 };
@@ -88,7 +113,7 @@ export default function KwadratWzorow() {
     ];
   }
   if (niemozliwe) slots = slots.map(() => HIDDEN);
-  while (slots.length < N_SLOTS) slots.push(HIDDEN);
+  while (slots.length < nSlots) slots.push(HIDDEN);
 
   const unitT = Math.min(box.w / ext.w, box.h / ext.h, narrow ? 46 : 64);
   const oxT = box.x + (box.w - ext.w * unitT) / 2;
@@ -98,7 +123,7 @@ export default function KwadratWzorow() {
   const u = cur[0]!;
   const ox = cur[1]!;
   const oy = cur[2]!;
-  const S = Array.from({ length: N_SLOTS }, (_, i) => {
+  const S = Array.from({ length: nSlots }, (_, i) => {
     const o = 3 + i * 6;
     return { cx: cur[o]!, cy: cur[o + 1]!, w: cur[o + 2]!, h: cur[o + 3]!, rot: cur[o + 4]!, op: Math.max(0, Math.min(1, cur[o + 5]!)) };
   });
@@ -209,6 +234,28 @@ export default function KwadratWzorow() {
         rows.push([{ t: "a²", c: P.x }, { t: " − " }, { t: "2ab", c: P.accent }, { t: " + " }, { t: "b²", c: P.y }]);
         rows.push([{ t: `= ${n(A2)} − ${n(2 * AB)} + ${n(B2)} = ${n(A2 - 2 * AB + B2)}` }]);
       }
+    }
+  } else if (tryb === "srednie") {
+    title = etap === 0 ? "(a + b)²" : etap === 1 ? "4ab + (a − b)²" : "(a + b)² ≥ 4ab";
+    const D2 = (a - b) ** 2;
+    const S2 = (a + b) ** 2;
+    if (etap <= 1) rows.push([{ t: `(${n(a)} + ${n(b)})² = ${n(a + b)}² = ${n(S2)}` }]);
+    if (etap === 0) {
+      rows.push([{ t: "a²", c: P.x }, { t: " + " }, { t: "2ab", c: P.accent }, { t: " + " }, { t: "b²", c: P.y }]);
+      rows.push([{ t: "= " }, { t: n(A2), c: P.x }, { t: " + " }, { t: n(AB), c: P.accent }, { t: " + " }, { t: n(AB), c: P.accent }, { t: " + " }, { t: n(B2), c: P.y }, { t: ` = ${n(S2)}` }]);
+    } else if (etap === 1) {
+      rows.push([{ t: "4ab", c: P.accent }, { t: " + " }, { t: "(a − b)²" }]);
+      rows.push([{ t: "= " }, { t: `4 · ${n(AB)}`, c: P.accent }, { t: ` + ${n(Math.abs(a - b))}² = ${n(4 * AB)} + ${n(D2)} = ${n(S2)}` }]);
+    } else {
+      const am = (a + b) / 2;
+      const gm = Math.sqrt(AB);
+      const gmT = Number.isInteger(gm) ? n(gm) : `√${n(AB)} ≈ ${liczba(gm, 2)}`;
+      const rel = a === b ? "=" : ">";
+      const og = a === b ? "=" : "≥";
+      rows.push([{ t: a === b ? "a = b: dziury nie ma, więc" : `dziura: (a − b)² = ${n(D2)} > 0, więc`, c: P.muted }]);
+      rows.push([{ t: `(a + b)² ${og} ` }, { t: "4ab", c: P.accent }, { t: `:  ${n(S2)} ${rel} ${n(4 * AB)}`, c: P.muted }]);
+      rows.push([{ t: "a²", c: P.x }, { t: " + " }, { t: "b²", c: P.y }, { t: ` ${og} ` }, { t: "2ab", c: P.accent }, { t: `:  ${n(A2 + B2)} ${rel} ${n(2 * AB)}`, c: P.muted }]);
+      rows.push([{ t: `(a + b)/2 ${og} √(ab)` }, { t: `:  ${liczba(am, 1)} ${rel} ${gmT}`, c: P.muted }]);
     }
   } else {
     title = "a² − b²";
@@ -422,6 +469,73 @@ export default function KwadratWzorow() {
           )}
         </>
       )}
+
+      {/* ── tryb „srednie”: ten sam kwadrat (a + b)² pocięty na dwa sposoby ── */}
+      {tryb === "srednie" &&
+        (() => {
+          const [z0, z1, z2, z3, w0, w1, w2, w3, dz] = S as (typeof S)[0][];
+          const lo = Math.min(a, b);
+          const d = Math.abs(a - b);
+          const abOpts = { label: "ab", value: `${n(a)}·${n(b)} = ${n(AB)}` };
+          return (
+            <>
+              <rect x={PX(0)} y={PY(0)} width={(a + b) * u} height={(a + b) * u} rx={3} fill="none" stroke={P.faint} strokeWidth={2} strokeDasharray="6 6" pointerEvents="none" />
+              <SvgPart id="kwadrat-a" anchor={[PX(a / 2), PY(a / 2) - 30]}>
+                {piece(z0!, P.x, { label: "a²", value: `${n(a)}·${n(a)} = ${n(A2)}` })}
+              </SvgPart>
+              <SvgPart id="kwadrat-b" anchor={[PX(a + b) + 4, PY(a + b) + 4]}>
+                {piece(z1!, P.y, { label: "b²", value: n(B2) })}
+              </SvgPart>
+              <SvgPart id="prostokaty-ab" anchor={etap === 0 ? [PX(a + b / 2), PY(0) - 4] : [PX(a / 2), PY(0) - 4]}>
+                {piece(z2!, P.accent, abOpts)}
+                {piece(z3!, P.accent, abOpts)}
+                {piece(w0!, P.accent, abOpts)}
+                {piece(w1!, P.accent, abOpts)}
+                {piece(w2!, P.accent, abOpts)}
+                {piece(w3!, P.accent, abOpts)}
+              </SvgPart>
+              <SvgPart id="kwadrat-roznicy" anchor={[PX(lo + d / 2) + 22, PY(lo + d / 2) - 22]}>
+                {piece(dz!, P.text, { stroke: P.text, strokeW: etap === 2 ? 3.5 : 2.2 })}
+                {(() => {
+                  // podpis dziury własnym rozmiarem – napis „(a − b)²” bywa szerszy niż mała dziura
+                  const bok = dz!.w * u;
+                  if (dz!.op < 0.05 || bok < 54) return null;
+                  const fs = Math.max(13, Math.min(narrow ? 22 : 20, bok / 5.2));
+                  const dwie = bok >= fs * 2.9;
+                  const cx = PX(dz!.cx);
+                  const cy = PY(dz!.cy);
+                  return (
+                    <g opacity={dz!.op} pointerEvents="none" fontFamily={FONT} textAnchor="middle">
+                      <text x={cx} y={cy + (dwie ? -fs * 0.2 : fs * 0.36)} fontSize={fs} fontWeight={700} fill={P.text}>
+                        (a − b)²
+                      </text>
+                      {dwie && (
+                        <text x={cx} y={cy + fs * 1.0} fontSize={fs * 0.85} fontWeight={600} fill={P.muted}>
+                          {`= ${n(d * d)}`}
+                        </text>
+                      )}
+                    </g>
+                  );
+                })()}
+              </SvgPart>
+              <SvgPart id="boki" anchor={[PX(0) - 26, PY(0) - 26]}>
+                {dim(PX(0), PX(a), PY(0) - 14, lab("a", a), P.x)}
+                {dim(PX(a), PX(a + b), PY(0) - 14, lab("b", b), P.y)}
+                {etap === 0 ? (
+                  <>
+                    {dim(PY(0), PY(a), PX(0) - 12, n(a), P.x, true)}
+                    {dim(PY(a), PY(a + b), PX(0) - 12, n(b), P.y, true)}
+                  </>
+                ) : (
+                  <>
+                    {dim(PY(0), PY(b), PX(0) - 12, n(b), P.y, true)}
+                    {dim(PY(b), PY(a + b), PX(0) - 12, n(a), P.x, true)}
+                  </>
+                )}
+              </SvgPart>
+            </>
+          );
+        })()}
 
       {/* ── panel wzorów ── */}
       <SvgPart id="wzor" anchor={narrow ? [W - 30, panel.y + 12] : [panel.x + panel.w - 16, panel.y - 18]}>
