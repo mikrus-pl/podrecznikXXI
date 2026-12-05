@@ -8,10 +8,11 @@ import { useShell } from "./ShellContext";
 import "./shell.css";
 
 /**
- * Rama widoków nauki: pływające menu boczne (pełne albo zwinięte ręcznie do wąskiej listwy), a obok treść.
- * Na telefonie i tablecie (poniżej 1024 px) menu chowa się do szuflady, a u góry zostaje pasek nawigacji:
- * powrót o poziom wyżej, kontekst miejsca, szybkie szukanie i przycisk menu.
- * Stopka menu bocznego jest stała na każdym ekranie nauki: Wszystkie podręczniki, Szukaj, Motyw.
+ * Rama widoków nauki: pływające menu boczne o stałej, niezmiennej strukturze:
+ * – u góry zawsze: Logo, „Strona główna”, „Wszystkie podręczniki”;
+ * – w środku: kontekst (w katalogu: podstawa programowa i klasy; w przedmiocie: przedmioty klasy i rozdziały; w lekcji: spis i części);
+ * – na dole zawsze: „Szukaj”, linki „Manifest” i „O autorze” oraz motyw „Jasny / Ciemny”.
+ * Na telefonie i tablecie (< 1024 px) menu chowa się do szuflady, a u góry zostaje pasek powrotu i szukania.
  */
 
 const SIDE_KEY = "pxxi:side";
@@ -24,7 +25,6 @@ function initialMode(): SideMode {
   } catch {
     /* brak dostępu do pamięci – bierzemy domyślne */
   }
-  // pełne menu już od 1024 px (typowy laptop i okno obok siebie); zwinięcie do listwy pozostaje wyborem użytkownika
   return "full";
 }
 
@@ -35,18 +35,41 @@ const svg = (children: ReactNode, size = 20) => (
 );
 
 export const ICON = {
+  home: svg(
+    <>
+      <path d="M3.5 10.8 12 4l8.5 6.8" />
+      <path d="M5.8 9.4V19a1.4 1.4 0 0 0 1.4 1.4h9.6a1.4 1.4 0 0 0 1.4-1.4V9.4" />
+    </>,
+    19,
+  ),
   back: svg(<path d="M19 12H5M11 6l-6 6 6 6" />, 19),
   books: svg(
     <>
       <path d="M3 6.4c3-1.2 6-1.1 9 .6 3-1.7 6-1.8 9-.6v11.2c-3-1.2-6-1.1-9 .6-3-1.7-6-1.8-9-.6z" />
       <path d="M12 7v11.2" />
     </>,
+    19,
   ),
   search: svg(
     <>
       <circle cx="11" cy="11" r="6.6" />
       <path d="m20 20-4.2-4.2" />
     </>,
+    19,
+  ),
+  manifest: svg(
+    <>
+      <path d="M5 19c6.4-1 11.4-6 14-14-8.2 1.2-13 6.2-14 14z" />
+      <path d="M5 19l6-6" />
+    </>,
+    16,
+  ),
+  author: svg(
+    <>
+      <circle cx="12" cy="8.5" r="3.4" />
+      <path d="M5.5 19.2c1.2-3.2 3.8-4.7 6.5-4.7s5.3 1.5 6.5 4.7" />
+    </>,
+    16,
   ),
   sun: svg(
     <>
@@ -75,18 +98,21 @@ export function AppFrame({
   bar,
   back,
   inCatalog,
+  catalogHref = "/podreczniki",
   children,
 }: {
-  /** Zawartość menu bocznego – między znakiem a stałą stopką narzędzi. */
+  /** Kontekstowa zawartość menu bocznego (pod stałymi odsyłaczami „Strona główna” i „Wszystkie podręczniki”). */
   side: ReactNode;
   /** Kolor przedmiotu z katalogu; akcent `--el` wylicza z niego arkusz stylów, osobno dla każdego motywu. */
   color?: string;
   /** Pasek na telefonie i tablecie: gdzie jestem (drobnym pismem) i bieżący tytuł. */
   bar: { where: string; now: string };
-  /** Powrót o jeden poziom wyżej na pasku mobilnym (Lekcja → Spis tematów → Półka klasy → Wszystkie podręczniki). */
+  /** Powrót o jeden poziom wyżej na pasku mobilnym. */
   back?: { to: string; label: string };
-  /** Aktywne podświetlenie pozycji „Wszystkie podręczniki” w stopce menu. */
+  /** Aktywne podświetlenie pozycji „Wszystkie podręczniki” u góry menu. */
   inCatalog?: boolean;
+  /** Adres odsyłacza „Wszystkie podręczniki” (np. z zachowaną wybraną podstawą programową). */
+  catalogHref?: string;
   children: ReactNode;
 }) {
   const [mode, setMode] = useState<SideMode>(initialMode);
@@ -144,8 +170,8 @@ export function AppFrame({
             {ICON.back}
           </Link>
         ) : (
-          <Link to="/" className="app-bar-btn" aria-label="Podręcznik XXI – strona główna" title="Strona główna">
-            {ICON.books}
+          <Link to="/" className="app-bar-btn" aria-label="Strona główna" title="Strona główna">
+            {ICON.home}
           </Link>
         )}
         <span className="app-bar-text">
@@ -171,17 +197,36 @@ export function AppFrame({
             {ICON.close}
           </button>
         </div>
-        <div className="side-body">{side}</div>
-        <div className="side-foot">
-          <Link to="/podreczniki?widok=wszystkie" className="side-tool" aria-current={inCatalog ? "page" : undefined} data-tip="Wszystkie podręczniki">
+
+        <nav className="side-primary" aria-label="Główna nawigacja">
+          <Link to="/" className="side-nav-item" data-tip="Strona główna">
+            {ICON.home}
+            <span>Strona główna</span>
+          </Link>
+          <Link to={catalogHref} className="side-nav-item" aria-current={inCatalog ? "page" : undefined} data-tip="Wszystkie podręczniki">
             {ICON.books}
             <span>Wszystkie podręczniki</span>
           </Link>
+        </nav>
+
+        <div className="side-body">{side}</div>
+
+        <div className="side-foot">
           <button className="side-tool" onClick={openSearch} data-tip="Szukaj (⌘K)">
             {ICON.search}
             <span>Szukaj</span>
             <kbd className="side-kbd">⌘K</kbd>
           </button>
+          <div className="side-about-links" aria-label="O projekcie">
+            <Link to="/o-projekcie" className="side-meta-link" data-tip="Manifest projektu">
+              {ICON.manifest}
+              <span>Manifest</span>
+            </Link>
+            <Link to="/o-projekcie#autor" className="side-meta-link" data-tip="O autorze">
+              {ICON.author}
+              <span>O autorze</span>
+            </Link>
+          </div>
           <Segmented className="theme-switch" role="group" aria-label="Motyw">
             <button aria-pressed={theme === "light"} onClick={() => setTheme("light")} data-tip="Jasny motyw">
               {ICON.sun}

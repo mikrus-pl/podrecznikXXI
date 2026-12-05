@@ -1,6 +1,7 @@
 /* Podpis pod manifestem: okrągłe zdjęcie, kilka zdań od autora i nazwisko. */
 
 .author {
+  scroll-margin-top: 96px;
   margin: clamp(28px, 4vw, 44px) 0 0;
   padding-top: clamp(22px, 3vw, 32px);
   border-top: 1px solid var(--border);
@@ -62,6 +63,7 @@
 }
 @media (max-width: 520px) {
   .author {
+  scroll-margin-top: 96px;
     grid-template-columns: minmax(0, 1fr);
     justify-items: start;
   }

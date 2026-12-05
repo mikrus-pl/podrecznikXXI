@@ -1,4 +1,5 @@
-import { Link } from "react-router";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router";
 import { plural } from "@podrecznik/shared";
 import { ManifestAuthor } from "../components/ManifestAuthor";
 import { MANIFEST } from "../content/manifest";
@@ -10,6 +11,14 @@ export function AboutPage() {
   useDocumentTitle("Manifest projektu");
   const { data } = useCatalog();
   const { data: glossary } = useGlossary();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash !== "#autor") return;
+    const go = () => document.getElementById("autor")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const t = window.setTimeout(go, 80);
+    return () => window.clearTimeout(t);
+  }, [location.hash]);
 
   return (
     <div className="page about-page">
@@ -69,11 +78,11 @@ export function AboutPage() {
         )}
 
         <div className="about-actions">
-          <Link to="/mapa" className="btn btn-primary">
-            Zobacz podręczniki i mapę <span className="arrow">→</span>
+          <Link to="/podreczniki" className="btn btn-primary">
+            Wszystkie podręczniki <span className="arrow">→</span>
           </Link>
-          <Link to="/nauka" className="btn">
-            Konfigurator krok po kroku
+          <Link to="/wersje" className="btn">
+            Podstawy programowe
           </Link>
           <Link to="/pracownia" className="btn btn-ghost">
             Pracownia widżetów

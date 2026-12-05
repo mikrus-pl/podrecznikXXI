@@ -248,13 +248,59 @@ html[data-shell="app"][data-theme="light"] .tinted {
 .side-close {
   display: none;
 }
+
+/* stały blok górnej nawigacji: „Strona główna” i „Wszystkie podręczniki” zawsze w tym samym miejscu */
+.side-primary {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 2px 12px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.side-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 39px;
+  padding: 0 10px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 560;
+  transition: background 0.18s var(--ease-out), color 0.18s, transform 0.16s var(--ease-out);
+}
+.side-nav-item svg {
+  flex: none;
+  transition: transform 0.24s var(--ease-spring), color 0.18s;
+}
+.side-nav-item:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.side-nav-item:hover svg {
+  transform: scale(1.08);
+}
+.side-nav-item:active {
+  transform: scale(0.98);
+}
+.side-nav-item[aria-current="page"] {
+  background: color-mix(in srgb, var(--el) 13%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--el) 28%, transparent);
+  color: var(--text);
+  font-weight: 640;
+}
+.side-nav-item[aria-current="page"] svg {
+  color: var(--el);
+}
+
 .side-body {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 6px 12px 18px;
+  gap: 18px;
+  padding: 12px 12px 18px;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -264,30 +310,37 @@ html[data-shell="app"][data-theme="light"] .tinted {
 .side-foot {
   flex: none;
   display: grid;
-  gap: 2px;
+  gap: 4px;
   padding: 10px 12px 12px;
   border-top: 1px solid var(--border);
 }
 .side-tool {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   width: 100%;
-  height: 40px;
+  height: 39px;
   padding: 0 10px;
   border-radius: 12px;
   color: var(--muted);
-  font-size: 14.5px;
-  font-weight: 550;
+  font-size: 14px;
+  font-weight: 560;
   text-align: left;
-  transition: background 0.15s, color 0.15s;
+  transition: background 0.18s var(--ease-out), color 0.18s, transform 0.16s var(--ease-out);
 }
 .side-tool svg {
   flex: none;
+  transition: transform 0.25s var(--ease-spring);
 }
 .side-tool:hover {
   background: var(--surface-2);
   color: var(--text);
+}
+.side-tool:hover svg {
+  transform: scale(1.1) rotate(-7deg);
+}
+.side-tool:active {
+  transform: scale(0.98);
 }
 .side-tool[aria-current="page"] {
   background: var(--surface-2);
@@ -296,6 +349,82 @@ html[data-shell="app"][data-theme="light"] .tinted {
 }
 .side-tool[aria-current="page"] svg {
   color: var(--el);
+}
+.side-about-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 2px;
+}
+.side-meta-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 10px;
+  color: var(--dim);
+  font-size: 13px;
+  font-weight: 560;
+  transition: background 0.18s var(--ease-out), color 0.18s, transform 0.16s var(--ease-out);
+}
+.side-meta-link svg {
+  flex: none;
+  opacity: 0.85;
+  transition: transform 0.24s var(--ease-spring), opacity 0.18s;
+}
+.side-meta-link:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.side-meta-link:hover svg {
+  opacity: 1;
+  transform: translateY(-1px) scale(1.06);
+}
+.side-meta-link:active {
+  transform: scale(0.97);
+}
+
+/* przełącznik podstawy programowej w menu bocznym */
+.side-basis-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  --thumb-bg: var(--sheet);
+  --thumb-radius: 10px;
+  --thumb-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), 0 0 0 1px var(--border);
+}
+.side-basis-switch button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 33px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.18s, transform 0.15s;
+}
+.side-basis-switch button:hover {
+  color: var(--text);
+}
+.side-basis-switch button:active {
+  transform: scale(0.97);
+}
+.side-basis-switch button[aria-pressed="true"] {
+  background: var(--sheet);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), 0 0 0 1px var(--border);
+}
+.side-basis-note {
+  padding: 0 6px;
+  margin-top: -4px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--dim);
 }
 .side-kbd {
   margin-left: auto;
@@ -809,7 +938,7 @@ a.book-card:hover .book-back-arrow {
   font-family: var(--font-display);
   font-size: 15px;
   font-weight: 600;
-  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  transition: background 0.18s var(--ease-out), color 0.18s, box-shadow 0.24s var(--ease-out), transform 0.2s var(--ease-spring);
 }
 .side .class-chip {
   min-width: 0;
@@ -821,11 +950,15 @@ a.book-card:hover .book-back-arrow {
 .class-chip:hover {
   background: var(--surface-3);
   color: var(--text);
+  transform: translateY(-1px);
+}
+.class-chip:active {
+  transform: scale(0.94);
 }
 .class-chip[aria-current="page"] {
   background: var(--el);
   color: var(--on-accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--el) 20%, transparent);
+  box-shadow: 0 0 0 3.5px color-mix(in srgb, var(--el) 22%, transparent);
 }
 
 /* ───── menu zwinięte do listwy (tylko na dużym ekranie) ───── */
@@ -839,8 +972,27 @@ a.book-card:hover .book-back-arrow {
     gap: 6px;
     padding: 16px 0 4px;
   }
-  .app[data-side="rail"] .side :is(.logo-word, .side-tool span, .side-kbd, .theme-switch span, .book-text, .book-back-row, .book-progress, .path-label, .side-kicker, .side-title, .side-link span, .side-pager, .side-back span, .side-subj-name, .side-subj-count, .side-subj-chapters) {
+  .app[data-side="rail"] .side :is(.logo-word, .side-nav-item span, .side-tool span, .side-kbd, .side-meta-link span, .side-basis-section, .theme-switch span, .book-text, .book-back-row, .book-progress, .path-label, .side-kicker, .side-title, .side-link span, .side-pager, .side-back span, .side-subj-name, .side-subj-count, .side-subj-chapters) {
     display: none;
+  }
+  .app[data-side="rail"] .side-primary {
+    align-items: center;
+    padding-inline: 0;
+  }
+  .app[data-side="rail"] .side-nav-item {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .app[data-side="rail"] .side-about-links {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .app[data-side="rail"] .side-meta-link {
+    width: 44px;
+    height: 36px;
+    padding: 0;
   }
   .app[data-side="rail"] .side-body {
     align-items: center;
@@ -1006,6 +1158,34 @@ a.book-card:hover .book-back-arrow {
 @keyframes scrim-in {
   from {
     opacity: 0;
+  }
+}
+
+/* ───── wspólne animacje wejścia widoków i mikroanimacje ───── */
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+.view-enter {
+  animation: view-in 0.28s var(--ease-out) both;
+}
+.stagger-item {
+  animation: card-in 0.32s var(--ease-out) both;
+  animation-delay: calc(min(var(--i, 0), 8) * 32ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .view-enter,
+  .stagger-item {
+    animation: none !important;
   }
 }
 

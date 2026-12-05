@@ -20,7 +20,7 @@ import { SubjectIcon } from "../components/subject-icons/SubjectIcon";
 import { ApiError, useCatalog, useToc } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
 import { LESSON_STATUS } from "../lib/labels";
-import { LEVEL_SHORT, findClass, levelsOf, rememberCatalogMode, shelfHref, shelfOf, shortYear, textbookIn, useClasses } from "../lib/library";
+import { LEVEL_SHORT, findClass, levelsOf, shelfHref, shelfOf, shortYear, textbookIn, useClasses } from "../lib/library";
 import { useLastLesson, useProgress } from "../lib/progress";
 import "./Toc.css";
 
@@ -214,7 +214,7 @@ export function TocPage() {
 
   if (toc.isLoading) {
     return (
-      <AppFrame side={null} bar={{ where: "Podręcznik", now: "Wczytuję spis tematów…" }} back={{ to: "/podreczniki?widok=wszystkie", label: "Wszystkie podręczniki" }}>
+      <AppFrame side={null} bar={{ where: "Podręcznik", now: "Wczytuję spis tematów…" }} back={{ to: "/podreczniki", label: "Wszystkie podręczniki" }}>
         <div className="toc">
           <div className="skeleton" style={{ height: 260 }} />
           <div className="skeleton" style={{ height: 420, marginTop: 20 }} />
@@ -229,14 +229,14 @@ export function TocPage() {
       <AppFrame
         side={null}
         bar={{ where: "Podręcznik", now: "Ten podręcznik jeszcze nie wystartował" }}
-        back={{ to: "/podreczniki?widok=wszystkie", label: "Wszystkie podręczniki" }}
+        back={{ to: "/podreczniki", label: "Wszystkie podręczniki" }}
       >
         <div className="toc">
           <div className="empty" style={{ marginTop: 40 }}>
             <h2 style={{ fontSize: 28, marginBottom: 12 }}>Ten podręcznik jeszcze nie wystartował</h2>
             <p>{notice ?? "Nie udało się wczytać spisu treści."}</p>
             <p style={{ marginTop: 20 }}>
-              <Link to="/podreczniki?widok=wszystkie" className="btn">
+              <Link to="/podreczniki" className="btn">
                 ← Wszystkie podręczniki
               </Link>
             </p>
@@ -366,18 +366,20 @@ export function TocPage() {
     </>
   );
 
+  const isOtherBasis = Boolean(mine && !mine.inForce);
+  const catalogUrl = isOtherBasis ? "/podreczniki?podstawa=nowa" : "/podreczniki";
+
   return (
     <AppFrame
       color={color}
       side={side}
+      catalogHref={catalogUrl}
       bar={{ where: sub, now: subject?.name ?? tb.title }}
       back={{ to: classShelfUrl, label: `Wróć do przedmiotów: ${className}` }}
     >
-      <div className="toc" data-teacher={teacher || undefined}>
+      <div key={tb.id} className="toc view-enter" data-teacher={teacher || undefined}>
         <nav className="breadcrumbs" aria-label="Ścieżka nawigacji">
-          <Link to="/podreczniki?widok=wszystkie" onClick={() => rememberCatalogMode("wszystkie")}>
-            Podręczniki
-          </Link>
+          <Link to={catalogUrl}>Podręczniki</Link>
           <span className="breadcrumbs-sep" aria-hidden="true">
             ›
           </span>

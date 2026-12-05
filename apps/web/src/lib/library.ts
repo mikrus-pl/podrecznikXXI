@@ -1,5 +1,5 @@
 import type { ImplementationResponse, Level, MapCell, MapResponse, MapTextbookRef, MapVersion, SchoolId } from "@podrecznik/shared";
-import { useMemo, useSyncExternalStore } from "react";
+import { useMemo } from "react";
 import { useImplementation, useProjectMap } from "./api";
 import { currentSchoolYear } from "./labels";
 
@@ -271,116 +271,15 @@ export function levelsOf(map: MapResponse | undefined, p: { versionId: string; s
 
 export const LEVEL_SHORT: Record<Level, string> = { podstawowy: "Podstawa", rozszerzony: "Rozszerzenie" };
 
-/* ───── ostatnio odwiedzona klasa, jawnie przypięta „moja klasa” i tryb katalogu (lokalnie, bez konta) ───── */
+/* ───── pomocnicze adresy klas i podstaw ───── */
 
-const CLASS_KEY = "pxxi:klasa";
-const PINNED_CLASS_KEY = "pxxi:moja-klasa";
-const CATALOG_MODE_KEY = "pxxi:katalog-widok";
-
-export type CatalogMode = "wszystkie" | "klasa";
-
-function parseClassRef(raw: string | null): ClassRef | null {
-  const m = /^(sp|lo)-(\d)$/.exec(raw ?? "");
-  return m ? { school: m[1] as SchoolId, grade: Number(m[2]) } : null;
-}
-
-/** Ostatnio oglądana klasa (wyłącznie jako podpowiedź, od której klasy zacząć w „Widoku klasy” – nigdy nie udaje „mojej klasy”). */
-export function rememberClass(ref: ClassRef) {
-  try {
-    localStorage.setItem(CLASS_KEY, `${ref.school}-${ref.grade}`);
-  } catch {
-    /* tryb prywatny – wybór zostaje do końca wizyty */
-  }
-}
-
-export function rememberedClass(): ClassRef | null {
-  try {
-    return parseClassRef(localStorage.getItem(CLASS_KEY));
-  } catch {
-    return null;
-  }
-}
-
-/** Jawnie przypięta przez użytkownika „moja klasa” (zapisywana wyłącznie po kliknięciu przycisku, zawsze do odłączenia). */
-const pinnedListeners = new Set<() => void>();
-let pinnedCache: ClassRef | null | undefined;
-
-function readPinnedClass(): ClassRef | null {
-  if (pinnedCache !== undefined) return pinnedCache;
-  try {
-    pinnedCache = parseClassRef(localStorage.getItem(PINNED_CLASS_KEY));
-  } catch {
-    pinnedCache = null;
-  }
-  return pinnedCache;
-}
-
-export function pinClass(ref: ClassRef) {
-  pinnedCache = ref;
-  try {
-    localStorage.setItem(PINNED_CLASS_KEY, `${ref.school}-${ref.grade}`);
-  } catch {
-    /* tryb prywatny */
-  }
-  pinnedListeners.forEach((l) => l());
-}
-
-export function unpinClass() {
-  pinnedCache = null;
-  try {
-    localStorage.removeItem(PINNED_CLASS_KEY);
-    localStorage.removeItem(CATALOG_MODE_KEY);
-  } catch {
-    /* tryb prywatny */
-  }
-  pinnedListeners.forEach((l) => l());
-}
-
-function subscribePinned(cb: () => void) {
-  pinnedListeners.add(cb);
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === PINNED_CLASS_KEY) {
-      pinnedCache = undefined;
-      cb();
-    }
-  };
-  window.addEventListener("storage", onStorage);
-  return () => {
-    pinnedListeners.delete(cb);
-    window.removeEventListener("storage", onStorage);
-  };
-}
-
-export function usePinnedClass(): ClassRef | null {
-  return useSyncExternalStore(subscribePinned, readPinnedClass, () => null);
-}
-
-/**
- * Świadoma preferencja widoku strony /podreczniki: „wszystkie” (siatka) albo „klasa” (widok klasy).
- * Samo otwarcie lekcji lub klasy NIE zmienia tej preferencji – ustawia ją wyłącznie przełącznik trybu.
- */
-export function rememberedCatalogMode(): CatalogMode {
-  try {
-    return localStorage.getItem(CATALOG_MODE_KEY) === "klasa" ? "klasa" : "wszystkie";
-  } catch {
-    return "wszystkie";
-  }
-}
-
-export function rememberCatalogMode(mode: CatalogMode) {
-  try {
-    localStorage.setItem(CATALOG_MODE_KEY, mode);
-  } catch {
-    /* tryb prywatny */
-  }
-}
-
-/** Półka, z której pochodzi podręcznik: jeśli jest do innej podstawy niż domyślna dla klasy, adres ją wskazuje. */
+/** Półka, z której pochodzi podręcznik: jeśli jest do innej podstawy niż domyślna dla klasy, adres wskazuje „nowa”. */
 export function shelfHref(schools: SchoolClasses[], ref: ClassRef, versionId: string): string {
   const cls = findClass(schools, ref);
-  return classHref(ref, cls && cls.versions[0]!.versionId !== versionId && cls.versions.some((v) => v.versionId === versionId) ? versionId : null);
+  const isOther = Boolean(cls && cls.versions[0]!.versionId !== versionId && cls.versions.some((v) => v.versionId === versionId));
+  return classHref(ref, isOther ? "nowa" : null);
 }
 
-/** Adres półki klasy; `versionId` tylko wtedy, gdy ma się otworzyć inna podstawa niż domyślna. */
-export const classHref = (ref: ClassRef | null, versionId?: string | null) =>
-  ref ? `/podreczniki/${ref.school}/${ref.grade}${versionId ? `?podstawa=${versionId}` : ""}` : "/podreczniki";
+/** Adres widoku klasy; `basisOrVersion` tylko wtedy, gdy ma się otworzyć inna podstawa niż domyślna. */
+export const classHref = (ref: ClassRef | null, basisOrVersion?: string | null) =>
+  ref ? `/podreczniki/${ref.school}/${ref.grade}${basisOrVersion ? `?podstawa=${basisOrVersion}` : ""}` : "/podreczniki";

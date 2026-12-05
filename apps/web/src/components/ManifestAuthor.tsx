@@ -8,7 +8,7 @@ import "./ManifestAuthor.css";
 export function ManifestAuthor() {
   const a = MANIFEST.author;
   return (
-    <figure className="author">
+    <figure id="autor" className="author">
       <img className="author-photo" src={a.photo} alt={`${a.name}, ${a.role}`} width={120} height={120} loading="lazy" decoding="async" />
       <figcaption className="author-body">
         <p className="author-eyebrow mono">{a.eyebrow}</p>

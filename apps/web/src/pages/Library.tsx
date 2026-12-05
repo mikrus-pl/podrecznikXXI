@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { gradeLabel, plural, toRoman, type Level, type MapCell, type SchoolId, type Subject, type SubjectGroup } from "@podrecznik/shared";
-import { Disclosure } from "../components/Collapse";
+import { Collapse, Disclosure } from "../components/Collapse";
 import { Segmented } from "../components/Segmented";
 import { AppFrame, ICON } from "../components/shell/AppFrame";
-import { useShell } from "../components/shell/ShellContext";
 import { SubjectIcon } from "../components/subject-icons/SubjectIcon";
 import { useCatalog, useToc } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
@@ -13,17 +12,9 @@ import {
   classHref,
   coverageOf,
   findClass,
-  pinClass,
-  rememberCatalogMode,
-  rememberClass,
-  rememberedCatalogMode,
-  rememberedClass,
   shelfOf,
   shortYear,
-  unpinClass,
   useClasses,
-  usePinnedClass,
-  versionWord,
   type ClassInfo,
   type ClassRef,
   type CoverageBasis,
@@ -35,14 +26,10 @@ import { clearLastLesson, useLastLesson, useProgress } from "../lib/progress";
 import "./Library.css";
 
 /**
- * Katalog podręczników (/podreczniki) z dwoma równorzędnymi trybami:
- * 1. „Wszystkie podręczniki” – pełna siatka przedmioty × klasy (na telefonie karty przedmiotów z pigułkami klas),
- *    z 1-klikowym wejściem do dowolnego podręcznika.
- * 2. „Widok klasy” (/podreczniki/:school/:grade) – skupiona półka wybranej klasy z bogatymi kartami przedmiotów
- *    i paskiem szybkiego przełączania klas widocznym zawsze u góry.
- *
- * Użytkownik może (ale nie musi) świadomie przypiąć wybraną klasę na tym urządzeniu bez konta
- * („Zapamiętaj jako moją klasę”) oraz w każdej chwili ją zmienić albo odłączyć.
+ * Katalog podręczników (/podreczniki oraz /podreczniki/:school/:grade).
+ * Jedna stała struktura menu bocznego (zero dublowania i zero znikających przycisków):
+ *   Strona główna → Wszystkie podręczniki → Podstawa programowa (Obecna / Nowa) → Klasy (SP IV–VIII, LO 1–4).
+ * Wejście z linku „Podręczniki” na stronie głównej zawsze otwiera „Wszystkie podręczniki” z podstawą obowiązującą teraz.
  */
 
 const SUBJECT_ORDER = ["matematyka", "fizyka", "chemia", "biologia"];
@@ -71,15 +58,12 @@ function bucketOf(group: SubjectGroup | undefined): Exclude<GroupBucket, "all"> 
 
 const gradeNo = (school: SchoolId, grade: number) => (school === "sp" ? toRoman(grade) : String(grade));
 const sameClass = (a: ClassRef | null, b: ClassRef) => a?.school === b.school && a.grade === b.grade;
-const shortClassTag = (ref: ClassRef) => (ref.school === "sp" ? toRoman(ref.grade) : `LO ${ref.grade}`);
 const lessonsOf = (cell: MapCell, level: Level | null) => cell.textbooks.filter((t) => t.level === level).reduce((x, t) => x + t.lessonsWithContent, 0);
 
-/** Odsyłacz do klasy; wybraną (niedomyślną) podstawę zabiera ze sobą, jeśli tamta klasa też ma do niej lekcje. */
-const hrefFor = (c: ClassInfo, wanted: string | null) =>
-  classHref(c, wanted && c.versions[0]!.versionId !== wanted && c.versions.some((v) => v.versionId === wanted) ? wanted : null);
+const classUrl = (c: ClassRef, basis: CoverageBasis) => classHref(c, basis === "next" ? "nowa" : null);
 
-/** Wybór klasy w menu bocznym: dwa rzędy kafelków z numerami klas. */
-function ClassChips({ schools, current, wanted }: { schools: SchoolClasses[]; current: ClassRef | null; wanted: string | null }) {
+/** Wybór klasy w menu bocznym: SP IV–VIII i LO 1–4 w równych rzędach. */
+function ClassChips({ schools, current, basis }: { schools: SchoolClasses[]; current: ClassRef | null; basis: CoverageBasis }) {
   return (
     <>
       {schools.map((s) => (
@@ -89,7 +73,7 @@ function ClassChips({ schools, current, wanted }: { schools: SchoolClasses[]; cu
             {s.classes.map((c) => (
               <Link
                 key={c.grade}
-                to={hrefFor(c, wanted)}
+                to={classUrl(c, basis)}
                 className="class-chip"
                 aria-current={sameClass(current, c) ? "page" : undefined}
                 aria-label={gradeLabel(c.school, c.grade)}
@@ -109,10 +93,7 @@ function levelKey(ref: ClassRef, subjectId: string) {
   return `pxxi:zakres:${ref.school}-${ref.grade}-${subjectId}`;
 }
 
-/**
- * Postęp ucznia i gotowość materiału na jednym pasku: pełny kolor – ukończone tematy, jasny – gotowe lekcje,
- * kreskowany koniec – część materiału klasy, do której lekcji jeszcze nie ma.
- */
+/** Postęp ucznia i gotowość materiału klasy na jednym pasku. */
 function ShelfMeter({ done, lessons, ready, loading }: { done: number; lessons: number; ready: number | null; loading?: boolean }) {
   const pct = loading || ready === null ? null : Math.min(100, Math.round(ready * 100));
   const complete = pct === 100;
@@ -149,8 +130,22 @@ function ShelfMeter({ done, lessons, ready, loading }: { done: number; lessons: 
   );
 }
 
-/** Karta przedmiotu na półce klasy: animowana ikona, nazwa, zakres (LO), postęp ucznia i gotowość materiału. */
-function BookTile({ book, subject, cls, versionId, featured }: { book: ShelfBook; subject?: Subject; cls: ClassRef; versionId: string; featured?: boolean }) {
+/** Karta przedmiotu w widoku klasy: animowana ikona, nazwa, zakres (LO), postęp ucznia i gotowość materiału. */
+function BookTile({
+  book,
+  subject,
+  cls,
+  versionId,
+  featured,
+  index,
+}: {
+  book: ShelfBook;
+  subject?: Subject;
+  cls: ClassRef;
+  versionId: string;
+  featured?: boolean;
+  index: number;
+}) {
   const { countDone } = useProgress();
   const last = useLastLesson();
   const [level, setLevelState] = useState<Level | null>(() => {
@@ -198,11 +193,11 @@ function BookTile({ book, subject, cls, versionId, featured }: { book: ShelfBook
     </div>
   );
   const meter = <ShelfMeter done={done} lessons={tb.lessonsWithContent} ready={ready} loading={toc.isLoading} />;
-  const style = { "--subject": subject?.color } as CSSProperties;
+  const style = { "--subject": subject?.color, "--i": index } as CSSProperties;
 
   if (featured)
     return (
-      <li className="lib-book is-featured tinted" style={style}>
+      <li className="lib-book is-featured tinted stagger-item" style={style}>
         <SubjectIcon subjectId={book.subjectId} size={124} className="lib-book-icon" />
         <div className="lib-book-main">
           <h2>
@@ -231,7 +226,7 @@ function BookTile({ book, subject, cls, versionId, featured }: { book: ShelfBook
     );
 
   return (
-    <li className="lib-book tinted" style={style}>
+    <li className="lib-book tinted stagger-item" style={style}>
       <div className="lib-book-top">
         <SubjectIcon subjectId={book.subjectId} size={84} className="lib-book-icon" />
         <span className="lib-book-go" aria-hidden="true">
@@ -253,7 +248,7 @@ function BookTile({ book, subject, cls, versionId, featured }: { book: ShelfBook
   );
 }
 
-/** Siatka jednego etapu (SP lub LO) w trybie „Wszystkie podręczniki” – wersja desktopowa. */
+/** Siatka jednego etapu (SP lub LO) w widoku „Wszystkie podręczniki” – wersja desktopowa. */
 function CatalogMatrix({
   view,
   subjects,
@@ -265,7 +260,7 @@ function CatalogMatrix({
   subjects: Map<string, Subject>;
   focusedSubject: string | null;
   groupBucket: GroupBucket;
-  onPickGrade: (ref: ClassRef, versionId?: string) => void;
+  onPickGrade: (ref: ClassRef) => void;
 }) {
   const { countDone } = useProgress();
   const rows = useMemo(() => {
@@ -307,20 +302,21 @@ function CatalogMatrix({
       </header>
 
       <div
-        className={`cat-grid${isLo ? " is-lo" : ""}`}
+        key={`${view.school}-${view.basis}`}
+        className={`cat-grid view-enter${isLo ? " is-lo" : ""}`}
         style={{ "--n": view.grades.length } as CSSProperties}
         role="group"
         aria-label={`Podręczniki: ${isLo ? "liceum" : "szkoła podstawowa"}`}
       >
         <div className="cat-grid-head">
           <span className="cat-corner">{isLo ? "przedmiot i zakres" : "przedmiot"}</span>
-          {view.grades.map(({ grade, versionId }) => (
+          {view.grades.map(({ grade }) => (
             <button
               key={grade}
               type="button"
               className="cat-grade-btn"
-              onClick={() => onPickGrade({ school: view.school, grade }, view.basis === "next" ? versionId : undefined)}
-              title={`Otwórz półkę: ${gradeLabel(view.school, grade)}`}
+              onClick={() => onPickGrade({ school: view.school, grade })}
+              title={`Otwórz przedmioty: ${gradeLabel(view.school, grade)}`}
             >
               <small>klasa</small>
               <strong>{gradeNo(view.school, grade)}</strong>
@@ -393,7 +389,7 @@ function CatalogMatrix({
   );
 }
 
-/** Widok mobilny trybu „Wszystkie podręczniki”: karty przedmiotów z dużymi pigułkami klas (bez poziomego przewijania). */
+/** Widok mobilny „Wszystkie podręczniki”: karty przedmiotów z pigułkami klas (bez poziomego przewijania). */
 function CatalogMobileCards({
   spView,
   loView,
@@ -462,12 +458,12 @@ function CatalogMobileCards({
 
   return (
     <div className="cat-mobile">
-      {subjectIds.map((subjectId) => {
+      {subjectIds.map((subjectId, idx) => {
         const subj = subjects.get(subjectId);
         const spRow = stageFilter !== "lo" ? spView?.rows.find((r) => r.subjectId === subjectId) : undefined;
         const loRow = stageFilter !== "sp" ? loView?.rows.find((r) => r.subjectId === subjectId) : undefined;
         return (
-          <article key={subjectId} className="cat-m-card tinted" style={{ "--subject": subj?.color } as CSSProperties}>
+          <article key={subjectId} className="cat-m-card tinted stagger-item" style={{ "--subject": subj?.color, "--i": idx } as CSSProperties}>
             <header className="cat-m-head">
               <SubjectIcon subjectId={subjectId} size={42} still />
               <div>
@@ -496,11 +492,24 @@ function CatalogMobileCards({
   );
 }
 
+/** Wyznacza aktywną wersję podstawy dla danej klasy na podstawie wybranego trybu („current” vs „next”) lub jawnego versionId z linku. */
+function resolveClassVersion(info: ClassInfo | undefined, rawParam: string | null): { basis: CoverageBasis; version: ClassInfo["versions"][number] | undefined } {
+  if (!info) return { basis: rawParam === "nowa" ? "next" : "current", version: undefined };
+  if (rawParam === "nowa") {
+    const nextV = info.versions.find((v) => !v.inForce && v.since) ?? info.versions[0];
+    return { basis: "next", version: nextV };
+  }
+  if (rawParam) {
+    const direct = info.versions.find((v) => v.versionId === rawParam);
+    if (direct) return { basis: direct.inForce ? "current" : "next", version: direct };
+  }
+  return { basis: "current", version: info.versions[0] };
+}
+
 export function LibraryPage() {
   const params = useParams();
   const [search, setSearch] = useSearchParams();
   const navigate = useNavigate();
-  const { openSearch } = useShell();
   const { schools, map, loading } = useClasses();
   const { data: catalog } = useCatalog();
   const last = useLastLesson();
@@ -508,68 +517,44 @@ export function LibraryPage() {
 
   const current: ClassRef | null =
     (params.school === "sp" || params.school === "lo") && params.grade ? { school: params.school, grade: Number(params.grade) } : null;
-  const pinned = usePinnedClass();
-  const visited = useMemo(() => rememberedClass(), [params.school, params.grade]);
 
-  // zapisujemy ostatnio odwiedzoną klasę tylko jako wygodny punkt startu dla „Widoku klasy” – nigdy jako „moją klasę”
+  // zmiana widoku katalogu / klasy zawsze otwiera stronę od samej góry
   useEffect(() => {
-    if (current) rememberClass(current);
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [current?.school, current?.grade]);
 
-  const explicitAll = search.get("widok") === "wszystkie";
   const focusedSubject = search.get("przedmiot");
   const urlStage = search.get("szkola");
+  const rawBasis = search.get("podstawa");
   const [stageFilter, setStageFilter] = useState<StageFilter>(urlStage === "sp" || urlStage === "lo" ? urlStage : "all");
-  const [basis, setBasis] = useState<CoverageBasis>(search.get("podstawa") === "nowa" ? "next" : "current");
   const [groupBucket, setGroupBucket] = useState<GroupBucket>("all");
-
-  // automatyczne otwarcie klasy na czystym /podreczniki wyłącznie wtedy, gdy użytkownik JAWNIE przypiął klasę
-  // ORAZ świadomie wybrał „Widok klasy” jako preferowany tryb
-  const preferredMode = rememberedCatalogMode();
-  const shouldAutoOpenClass = !current && !explicitAll && !focusedSubject && !urlStage && preferredMode === "klasa" && Boolean(pinned);
-
-  const fallbackClass: ClassRef = useMemo(() => {
-    if (pinned && findClass(schools, pinned)) return pinned;
-    if (visited && findClass(schools, visited)) return visited;
-    const first = schools[0]?.classes[0];
-    return first ? { school: first.school, grade: first.grade } : { school: "sp", grade: 4 };
-  }, [pinned, visited, schools]);
-
-  const switchToAll = () => {
-    rememberCatalogMode("wszystkie");
-    if (current) navigate("/podreczniki?widok=wszystkie");
-    else if (focusedSubject) setSearch({}, { replace: true });
-  };
-
-  const switchToClass = (ref?: ClassRef, versionId?: string) => {
-    rememberCatalogMode("klasa");
-    const target = ref ?? current ?? fallbackClass;
-    navigate(classHref(target, versionId));
-  };
 
   const school = current ? schools.find((s) => s.school === current.school) : undefined;
   const info = findClass(schools, current);
-  const wanted = search.get("podstawa");
-  const active = info?.versions.find((v) => v.versionId === wanted) ?? info?.versions[0];
-  const chooseVersion = (versionId: string) => setSearch(versionId === info?.versions[0]?.versionId ? {} : { podstawa: versionId }, { replace: true });
+  const { basis, version: active } = current ? resolveClassVersion(info, rawBasis) : { basis: (rawBasis === "nowa" ? "next" : "current") as CoverageBasis, version: undefined };
+
+  const setBasis = (next: CoverageBasis) => {
+    setSearch(
+      (prev) => {
+        const p = new URLSearchParams(prev);
+        if (next === "current") p.delete("podstawa");
+        else p.set("podstawa", "nowa");
+        return p;
+      },
+      { replace: true },
+    );
+  };
+
   const shelf = useMemo(
     () => (current ? shelfOf(map, current, active?.versionId) : { ready: [], upcoming: [] }),
     [map, current?.school, current?.grade, active?.versionId],
   );
 
-  // dane do trybu „Wszystkie podręczniki”
+  // dane do widoku „Wszystkie podręczniki”
   const spView = useMemo(() => coverageOf(map, schools, "sp", basis), [map, schools, basis]);
   const loView = useMemo(() => coverageOf(map, schools, "lo", basis), [map, schools, basis]);
-  const hasOtherBasis = Boolean(spView?.hasOther || loView?.hasOther);
   const totalReadyBooks = (spView?.books ?? 0) + (loView?.books ?? 0);
   const totalReadyLessons = (spView?.lessons ?? 0) + (loView?.lessons ?? 0);
-
-  // pasek szybkiego wejścia w przedmioty TYLKO dla jawnie przypiętej przez użytkownika klasy
-  const pinnedInfo = useMemo(() => findClass(schools, pinned), [schools, pinned]);
-  const pinnedShelf = useMemo(
-    () => (pinned && pinnedInfo ? shelfOf(map, pinned, pinnedInfo.versions[0]?.versionId) : { ready: [], upcoming: [] }),
-    [map, pinned, pinnedInfo],
-  );
 
   // grupy przedmiotowe aktywują się automatycznie, gdy w katalogu będzie ponad 6 przedmiotów
   const allReadySubjectIds = useMemo(() => {
@@ -588,142 +573,122 @@ export function LibraryPage() {
   const title = current ? gradeLabel(current.school, current.grade) : "Podręczniki";
   useDocumentTitle(current ? `${title[0]!.toUpperCase()}${title.slice(1)} – podręczniki` : "Podręczniki");
 
-  if (shouldAutoOpenClass && pinned) {
-    return <Navigate to={classHref(pinned)} replace />;
-  }
+  const year = shortYear(school?.year ?? spView?.year ?? loView?.year ?? "");
+  const catalogHref = basis === "next" ? "/podreczniki?podstawa=nowa" : "/podreczniki";
 
+  // Jedna, stała zawartość menu bocznego zarówno w „Wszystkich podręcznikach”, jak i w widoku klasy:
+  // Podstawa programowa (Obecna / Nowa) → Szkoła podstawowa (IV–VIII) → Liceum (1–4)
   const side = (
     <>
-      {current && (
-        <Link to="/podreczniki?widok=wszystkie" className="side-back" onClick={() => rememberCatalogMode("wszystkie")} data-tip="Wszystkie podręczniki">
-          {ICON.back}
-          <span>Wszystkie podręczniki</span>
-        </Link>
-      )}
-      <ClassChips schools={schools} current={current} wanted={current ? wanted : null} />
+      <div className="side-section side-basis-section">
+        <p className="side-kicker" id="side-basis-label">
+          Podstawa programowa
+        </p>
+        <Segmented className="side-basis-switch" role="group" aria-labelledby="side-basis-label">
+          <button type="button" aria-pressed={basis === "current"} onClick={() => setBasis("current")}>
+            Obecna
+          </button>
+          <button type="button" aria-pressed={basis === "next"} onClick={() => setBasis("next")}>
+            Nowa
+          </button>
+        </Segmented>
+        <p className="side-basis-note">{basis === "current" ? `Obowiązująca teraz (${year})` : "Nadchodząca (SP reforma, LO projekt)"}</p>
+      </div>
+      <ClassChips schools={schools} current={current} basis={basis} />
     </>
   );
 
-  const year = school ? shortYear(school.year) : shortYear(spView?.year ?? loView?.year ?? "");
-  const versionNote = !active
-    ? null
-    : active.inForce
-      ? `W roku szkolnym ${year} ${title} uczy się według tej podstawy.`
-      : active.since
-        ? `Według tej podstawy ${title} będzie się uczyć od roku szkolnego ${shortYear(active.since)}.${active.draft ? " To na razie projekt – może się jeszcze zmienić." : ""}`
-        : null;
-
-  const isCurrentPinned = Boolean(current && pinned && sameClass(current, pinned));
-
-  const topBar = (
-    <div className="lib-topbar">
-      <Segmented className="segmented lib-mode-switch" role="group" aria-label="Tryb widoku podręczników">
-        <button type="button" aria-pressed={!current} onClick={switchToAll}>
-          Wszystkie podręczniki
+  // Przełącznik podstawy w głównej treści widoczny WYŁĄCZNIE na mobile (<1024 px) lub przy zwiniętym menu (rail),
+  // żeby na komputerze nie dublować przełącznika z menu bocznego.
+  const compactBasisSwitch = (
+    <div className="lib-compact-basis">
+      <span className="lib-compact-label">Podstawa</span>
+      <Segmented role="group" aria-label="Podstawa programowa">
+        <button type="button" aria-pressed={basis === "current"} onClick={() => setBasis("current")}>
+          Obecna ({year})
         </button>
-        <button type="button" aria-pressed={Boolean(current)} onClick={() => switchToClass()}>
-          Widok klasy
+        <button type="button" aria-pressed={basis === "next"} onClick={() => setBasis("next")}>
+          Nowa
         </button>
       </Segmented>
-      <button type="button" className="lib-search-btn" onClick={openSearch} aria-label="Szukaj lekcji i tematów (Ctrl+K)">
-        {ICON.search}
-        <span>Szukaj lekcji lub tematu…</span>
-        <kbd>⌘K</kbd>
-      </button>
     </div>
   );
 
   const focusedSubjObj = focusedSubject ? subjects.get(focusedSubject) : undefined;
 
+  // Wyjaśnienie w widoku klasy, gdy wybrano „Nowa podstawa”
+  const classNextNote = !current || basis !== "next" || !active
+    ? null
+    : active.inForce
+      ? `${title[0]!.toUpperCase()}${title.slice(1)} już w roku szkolnym ${year} uczy się według nowej podstawy programowej – widzisz więc jej obowiązujące podręczniki.`
+      : active.since
+        ? `Podgląd nowej podstawy programowej – ${title} zacznie się z niej uczyć od roku szkolnego ${shortYear(active.since)}${active.draft ? " (na razie to projekt – może się jeszcze zmienić)" : ""}.`
+        : "Podgląd nowej podstawy programowej.";
+
   const body = loading ? (
     <div className="lib">
-      {topBar}
-      <div className="skeleton" style={{ height: 140 }} />
+      <div className="skeleton" style={{ height: 110 }} />
       <div className="skeleton" style={{ height: 420 }} />
     </div>
   ) : !current ? (
-    <div className="lib">
-      {topBar}
-
+    <div key="catalog-all" className="lib view-enter">
       <header className="lib-hero is-compact">
         <h1>Podręczniki</h1>
         <p className="lib-lead">
           {totalReadyBooks > 0
-            ? `Dziś gotowe: ${totalReadyBooks} ${plural(totalReadyBooks, "podręcznik", "podręczniki", "podręczników")} i ${totalReadyLessons} ${plural(totalReadyLessons, "lekcja", "lekcje", "lekcji")}. Kliknij liczbę lekcji, żeby otworzyć przedmiot, albo numer klasy, żeby przejść do jej widoku.`
+            ? `Dziś gotowe: ${totalReadyBooks} ${plural(totalReadyBooks, "podręcznik", "podręczniki", "podręczników")} i ${totalReadyLessons} ${plural(totalReadyLessons, "lekcja", "lekcje", "lekcji")}. Kliknij liczbę lekcji, żeby otworzyć przedmiot, albo wybierz klasę.`
             : "Wybierz dowolny przedmiot i klasę, żeby otworzyć spis tematów."}
         </p>
       </header>
 
-      {(last || (pinned && pinnedShelf.ready.length > 0)) && (
-        <section className="lib-personal" aria-label="Skróty zapisane na tym urządzeniu">
-          {last && (
-            <div className="lib-resume-wrap">
-              <Link to={last.href} className="lib-resume">
-                <span className="lib-resume-icon" aria-hidden="true">
-                  {ICON.play}
-                </span>
-                <span className="lib-resume-text">
-                  <span>Ostatnio czytana</span>
-                  <strong>{last.title}</strong>
-                  <small>{last.bookLabel}</small>
-                </span>
-                <span className="lib-resume-go" aria-hidden="true">
-                  Otwórz →
-                </span>
-              </Link>
-              <button
-                type="button"
-                className="lib-resume-clear"
-                onClick={clearLastLesson}
-                aria-label="Wyczyść ostatnio czytaną lekcję"
-                title="Ukryj ten skrót"
-              >
-                ✕
-              </button>
-            </div>
-          )}
-          {pinned && pinnedShelf.ready.length > 0 && (
-            <div className="lib-mine-strip">
-              <span className="lib-mine-label">
-                ★ Moja klasa ({gradeLabel(pinned.school, pinned.grade)}):
+      <Collapse open={Boolean(last)}>
+        {last && (
+          <div className="lib-resume-wrap">
+            <Link to={last.href} className="lib-resume">
+              <span className="lib-resume-icon" aria-hidden="true">
+                {ICON.play}
               </span>
-              <div className="lib-mine-pills">
-                {pinnedShelf.ready.map((b) => {
-                  const sObj = subjects.get(b.subjectId);
-                  return (
-                    <Link
-                      key={b.subjectId}
-                      to={b.textbooks[0]!.href}
-                      className="lib-mine-pill tinted"
-                      style={{ "--subject": sObj?.color } as CSSProperties}
-                    >
-                      <SubjectIcon subjectId={b.subjectId} size={20} still />
-                      <span>{b.name}</span>
-                    </Link>
-                  );
-                })}
-                <button type="button" className="lib-mine-shelf-btn" onClick={() => switchToClass(pinned)}>
-                  Zmień klasę
-                </button>
-                <button type="button" className="lib-mine-unpin-btn" onClick={unpinClass} title="Usuwa zapamiętaną klasę z tej przeglądarki">
-                  Odłącz
-                </button>
-              </div>
-            </div>
-          )}
-        </section>
-      )}
+              <span className="lib-resume-text">
+                <span>Ostatnio czytana</span>
+                <strong>{last.title}</strong>
+                <small>{last.bookLabel}</small>
+              </span>
+              <span className="lib-resume-go" aria-hidden="true">
+                Otwórz →
+              </span>
+            </Link>
+            <button type="button" className="lib-resume-clear" onClick={clearLastLesson} aria-label="Wyczyść ostatnio czytaną lekcję" title="Ukryj ten skrót">
+              ✕
+            </button>
+          </div>
+        )}
+      </Collapse>
 
-      {focusedSubject && (
-        <div className="lib-focus-bar">
-          <span>
-            Wybrany przedmiot: <strong>{focusedSubjObj?.name ?? focusedSubject}</strong>
-          </span>
-          <button type="button" className="btn btn-sm" onClick={() => setSearch({}, { replace: true })}>
-            Pokaż wszystkie przedmioty
-          </button>
-        </div>
-      )}
+      <Collapse open={Boolean(focusedSubject)}>
+        {focusedSubject && (
+          <div className="lib-focus-bar">
+            <span>
+              Wybrany przedmiot: <strong>{focusedSubjObj?.name ?? focusedSubject}</strong>
+            </span>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() =>
+                setSearch(
+                  (prev) => {
+                    const p = new URLSearchParams(prev);
+                    p.delete("przedmiot");
+                    return p;
+                  },
+                  { replace: true },
+                )
+              }
+            >
+              Pokaż wszystkie przedmioty
+            </button>
+          </div>
+        )}
+      </Collapse>
 
       <div className="lib-filters">
         <Segmented role="group" aria-label="Etap szkoły">
@@ -748,50 +713,45 @@ export function LibraryPage() {
           </div>
         )}
 
-        {hasOtherBasis && (
-          <div className="lib-basis-quiet">
-            <span className="lib-basis-text">
-              {basis === "current" ? `Podstawa: obecna (${year})` : "Podgląd: nowa podstawa programowa"}
-            </span>
-            <button
-              type="button"
-              className="lib-basis-btn"
-              onClick={() => setBasis((b) => (b === "current" ? "next" : "current"))}
-            >
-              {basis === "current" ? "Zobacz nową podstawę" : "Wróć do obecnej"}
-            </button>
-          </div>
-        )}
+        {compactBasisSwitch}
+
+        <span className="lib-year-pill">
+          {basis === "current" ? `Podstawa obecna · ${year}` : "Podgląd: nowa podstawa"}
+        </span>
       </div>
 
-      {basis === "next" && (
+      <Collapse open={basis === "next"}>
         <p className="lib-basis-banner">
           Oglądasz podręczniki do nowej podstawy programowej (wchodzi rocznikami od kolejnych lat szkolnych; dla liceum to na razie projekt).{" "}
           <button type="button" onClick={() => setBasis("current")}>
-            Przełącz na podstawę obowiązującą w roku {year}
+            Wróć do podstawy obecnej ({year})
           </button>
         </p>
-      )}
+      </Collapse>
 
       <div className="cat-desktop">
-        {stageFilter !== "lo" && spView && (
-          <CatalogMatrix
-            view={spView}
-            subjects={subjects}
-            focusedSubject={focusedSubject}
-            groupBucket={groupBucket}
-            onPickGrade={(ref, vId) => switchToClass(ref, vId)}
-          />
-        )}
-        {stageFilter !== "sp" && loView && (
-          <CatalogMatrix
-            view={loView}
-            subjects={subjects}
-            focusedSubject={focusedSubject}
-            groupBucket={groupBucket}
-            onPickGrade={(ref, vId) => switchToClass(ref, vId)}
-          />
-        )}
+        <Collapse open={stageFilter !== "lo" && Boolean(spView)}>
+          {spView && (
+            <CatalogMatrix
+              view={spView}
+              subjects={subjects}
+              focusedSubject={focusedSubject}
+              groupBucket={groupBucket}
+              onPickGrade={(ref) => navigate(classUrl(ref, basis))}
+            />
+          )}
+        </Collapse>
+        <Collapse open={stageFilter !== "sp" && Boolean(loView)}>
+          {loView && (
+            <CatalogMatrix
+              view={loView}
+              subjects={subjects}
+              focusedSubject={focusedSubject}
+              groupBucket={groupBucket}
+              onPickGrade={(ref) => navigate(classUrl(ref, basis))}
+            />
+          )}
+        </Collapse>
       </div>
 
       <CatalogMobileCards
@@ -804,105 +764,63 @@ export function LibraryPage() {
       />
 
       <p className="lib-foot">
-        Nie wiesz, która podstawa programowa obowiązuje Twoją klasę? <Link to="/wersje">Sprawdź w harmonogramie podstaw →</Link>
-        <span aria-hidden="true"> · </span>
-        <Link to="/mapa">Stan prac nad projektem →</Link>
+        Nie wiesz, która podstawa programowa obowiązuje dany rocznik? <Link to="/wersje">Sprawdź harmonogram podstaw →</Link>
       </p>
     </div>
   ) : (
-    <div className="lib">
-      {topBar}
-
+    <div key={`${current.school}-${current.grade}`} className="lib view-enter">
       <header className="lib-hero is-compact">
-        <p className="lib-over">{school?.name ?? (current.school === "sp" ? "Szkoła podstawowa" : "Liceum ogólnokształcące")}</p>
-        <div className="lib-title-row">
-          <h1>{`${title[0]!.toUpperCase()}${title.slice(1)}`}</h1>
-          <div className="lib-pin-controls">
-            {isCurrentPinned ? (
-              <>
-                <span className="lib-pin-badge" title="Zapisano wyłącznie w tej przeglądarce, bez konta">
-                  ★ Moja klasa
-                </span>
-                <button type="button" className="lib-pin-clear" onClick={unpinClass}>
-                  Odłącz
-                </button>
-              </>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  className="lib-pin-btn"
-                  onClick={() => pinClass(current)}
-                  title="Zapisuje skrót do tej klasy wyłącznie lokalnie w przeglądarce (bez konta). Możesz w każdej chwili odłączyć."
-                >
-                  {pinned ? `☆ Ustaw jako moją klasę (zamiast ${shortClassTag(pinned)})` : "☆ Zapamiętaj jako moją klasę"}
-                </button>
-                {pinned && (
-                  <button type="button" className="lib-pin-clear" onClick={unpinClass}>
-                    Odłącz ({shortClassTag(pinned)})
-                  </button>
-                )}
-              </>
-            )}
-          </div>
-        </div>
+        <p className="lib-over">
+          {school?.name ?? (current.school === "sp" ? "Szkoła podstawowa" : "Liceum ogólnokształcące")}
+          {active && <> · {basis === "current" ? `podstawa obecna (${year})` : "nowa podstawa"}</>}
+        </p>
+        <h1>{`${title[0]!.toUpperCase()}${title.slice(1)}`}</h1>
         <p className="lib-lead">
           {active
             ? `${active.subjects} ${plural(active.subjects, "podręcznik", "podręczniki", "podręczników")}, ${active.lessons} ${plural(active.lessons, "temat", "tematy", "tematów")} – wybierz przedmiot.`
             : "W tej klasie nie ma jeszcze lekcji."}
         </p>
-        {/* Pasek klas widoczny zawsze u góry – zarówno na komputerze, jak i na telefonie */}
-        <nav className="lib-class-bar" aria-label="Wybierz klasę">
-          {schools.map((s) => (
-            <div key={s.school} className="lib-class-group">
-              <span className="lib-class-group-name">{s.school === "sp" ? "SP" : "LO"}</span>
-              <span className="class-chips">
-                {s.classes.map((c) => (
-                  <Link
-                    key={c.grade}
-                    to={hrefFor(c, wanted)}
-                    className="class-chip"
-                    aria-current={sameClass(current, c) ? "page" : undefined}
-                    aria-label={gradeLabel(c.school, c.grade)}
-                  >
-                    {gradeNo(c.school, c.grade)}
-                  </Link>
-                ))}
-              </span>
-            </div>
-          ))}
-        </nav>
+
+        {/* Widoczne WYŁĄCZNIE na telefonie/tablecie (<1024 px) lub przy zwiniętym menu (rail) – zero dublowania na desktopie */}
+        <div className="lib-compact-controls">
+          <nav className="lib-class-bar" aria-label="Wybierz klasę">
+            {schools.map((s) => (
+              <div key={s.school} className="lib-class-group">
+                <span className="lib-class-group-name">{s.school === "sp" ? "SP" : "LO"}</span>
+                <span className="class-chips">
+                  {s.classes.map((c) => (
+                    <Link
+                      key={c.grade}
+                      to={classUrl(c, basis)}
+                      className="class-chip"
+                      aria-current={sameClass(current, c) ? "page" : undefined}
+                      aria-label={gradeLabel(c.school, c.grade)}
+                    >
+                      {gradeNo(c.school, c.grade)}
+                    </Link>
+                  ))}
+                </span>
+              </div>
+            ))}
+          </nav>
+          {compactBasisSwitch}
+        </div>
       </header>
 
-      {info && active && (info.versions.length > 1 || !active.inForce) && (
-        <div className="lib-version">
-          {info.versions.length > 1 && (
-            <>
-              <span className="lib-version-label" id="lib-version-label">
-                Podstawa programowa
-              </span>
-              <Segmented role="group" aria-labelledby="lib-version-label">
-                {info.versions.map((v) => (
-                  <button key={v.versionId} aria-pressed={v === active} onClick={() => chooseVersion(v.versionId)}>
-                    {versionWord(v)}
-                    {(v.inForce || v.since) && (
-                      <small>
-                        <span className="lib-version-sep"> · </span>
-                        {v.inForce ? year : `od ${shortYear(v.since!)}`}
-                      </small>
-                    )}
-                  </button>
-                ))}
-              </Segmented>
-            </>
-          )}
-          {versionNote && <p className="lib-version-note">{versionNote}</p>}
-        </div>
-      )}
+      <Collapse open={Boolean(classNextNote)}>
+        {classNextNote && (
+          <p className="lib-basis-banner">
+            {classNextNote}{" "}
+            <button type="button" onClick={() => setBasis("current")}>
+              Wróć do podstawy obecnej ({year})
+            </button>
+          </p>
+        )}
+      </Collapse>
 
       {shelf.ready.length > 0 && active ? (
-        <ul className="lib-books">
-          {shelf.ready.map((b) => (
+        <ul key={`books-${current.school}-${current.grade}-${active.versionId}`} className="lib-books">
+          {shelf.ready.map((b, idx) => (
             <BookTile
               key={`${current.school}-${current.grade}-${active.versionId}-${b.subjectId}`}
               book={b}
@@ -910,6 +828,7 @@ export function LibraryPage() {
               cls={current}
               versionId={active.versionId}
               featured={shelf.ready.length === 1}
+              index={idx}
             />
           ))}
         </ul>
@@ -919,7 +838,7 @@ export function LibraryPage() {
 
       {shelf.upcoming.length > 0 && (
         <Disclosure
-          key={`${current.school}-${current.grade}-${active?.versionId}`}
+          key={`upcoming-${current.school}-${current.grade}-${active?.versionId}`}
           className="lib-upcoming"
           defaultOpen={shelf.ready.length <= 2}
           summary={`W przygotowaniu: ${shelf.upcoming.length} ${plural(shelf.upcoming.length, "przedmiot", "przedmioty", "przedmiotów")}`}
@@ -934,14 +853,6 @@ export function LibraryPage() {
           </ul>
         </Disclosure>
       )}
-
-      <p className="lib-foot">
-        <Link to="/podreczniki?widok=wszystkie" onClick={() => rememberCatalogMode("wszystkie")}>
-          ← Wszystkie podręczniki (pełna siatka)
-        </Link>
-        <span aria-hidden="true"> · </span>
-        <Link to="/wersje">Podstawy programowe →</Link>
-      </p>
     </div>
   );
 
@@ -949,7 +860,8 @@ export function LibraryPage() {
     <AppFrame
       side={side}
       inCatalog={!current}
-      back={current ? { to: "/podreczniki?widok=wszystkie", label: "Wszystkie podręczniki" } : undefined}
+      catalogHref={catalogHref}
+      back={current ? { to: catalogHref, label: "Wszystkie podręczniki" } : undefined}
       bar={{
         where: current ? (school?.name ?? "Podręczniki") : "Podręcznik XXI",
         now: current ? `${title[0]!.toUpperCase()}${title.slice(1)}` : "Wszystkie podręczniki",

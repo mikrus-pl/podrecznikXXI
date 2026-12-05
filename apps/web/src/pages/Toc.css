@@ -313,6 +313,10 @@
   gap: 20px;
   padding: 18px 22px;
   text-align: left;
+  transition: background 0.18s var(--ease-out);
+}
+.chapter-head:hover {
+  background: var(--surface);
 }
 .chapter-no {
   width: 46px;
@@ -406,7 +410,7 @@
   gap: 14px;
   padding: 9px 10px;
   border-radius: 14px;
-  transition: background 0.2s;
+  transition: background 0.18s var(--ease-out), transform 0.18s var(--ease-out);
 }
 /* widok ucznia: zaznaczenie, temat, strzałka */
 .toc:not([data-teacher]) .lesson-row {
@@ -414,6 +418,9 @@
 }
 .lesson-row:hover {
   background: var(--surface-2);
+}
+.lesson-row.has-content:active {
+  transform: scale(0.995);
 }
 .lesson-check {
   width: 24px;

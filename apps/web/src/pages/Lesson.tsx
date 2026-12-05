@@ -9,7 +9,7 @@ import { AppFrame, BookCard, ICON } from "../components/shell/AppFrame";
 import { ApiError, useCatalog, useLesson, useToc } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
 import { LESSON_STATUS } from "../lib/labels";
-import { findClass, rememberClass, useClasses } from "../lib/library";
+import { findClass, useClasses } from "../lib/library";
 import { recordLastLesson, useProgress } from "../lib/progress";
 import "./Lesson.css";
 
@@ -122,8 +122,7 @@ export function LessonPage() {
   useEffect(() => {
     if (!data || !textbookId || !lessonId) return;
     recordLastLesson({ textbookId, lessonId, title: data.frontmatter.title, bookLabel, href: `/lekcja/${textbookId}/${lessonId}` });
-    if (parts) rememberClass({ school: parts.school as SchoolId, grade: Number(parts.grade) });
-  }, [data, textbookId, lessonId, bookLabel, parts?.school, parts?.grade]);
+  }, [data, textbookId, lessonId, bookLabel]);
 
   useEffect(() => {
     // Pasek postępu ustawiamy wprost w DOM, a stan Reacta zmieniamy tylko, gdy zmienia się bieżąca część lekcji —
@@ -184,8 +183,9 @@ export function LessonPage() {
       to={backHref}
     />
   );
+  const lessonCatalogHref = bookVersion && !bookVersion.inForce ? "/podreczniki?podstawa=nowa" : "/podreczniki";
   const frame = (side: ReactNode, bar: { where: string; now: string }, children: ReactNode) => (
-    <AppFrame color={color} side={side} bar={bar} back={{ to: backHref, label: `Wróć do spisu tematów: ${subject?.name ?? "Podręcznik"}` }}>
+    <AppFrame color={color} side={side} bar={bar} catalogHref={lessonCatalogHref} back={{ to: backHref, label: `Wróć do spisu tematów: ${subject?.name ?? "Podręcznik"}` }}>
       {children}
     </AppFrame>
   );
@@ -293,7 +293,7 @@ export function LessonPage() {
   );
 
   const renderPart = (p: LessonPart, i: number) => (
-    <section key={p.id} id={p.id} className="sheet part" aria-labelledby={`${p.id}-t`}>
+    <section key={p.id} id={p.id} className="sheet part view-enter" aria-labelledby={`${p.id}-t`}>
       <header className="part-head">
         <span className="part-no" aria-hidden="true">
           {i + 1}
